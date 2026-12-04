@@ -2525,6 +2525,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800e8778,101,0,1,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"game_asm=asm void; raw_fields=40 sites; pseudo_c=3 reg-named vars, 1 goto; machine_tuned=draft:FP/smFLT1_800e8778_perm.c"
 800e890c,91,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800e8a78,89,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+800e8bf0,333,0,0,0,0,0,0,0,1,1,1,1,clean,unnamed+raw,"raw_fields=9 sites; pseudo_c=10 reg-named vars, 0 goto; unset_read=READS UNSET"
 800e9124,7,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 800e9140,90,0,1,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"game_asm=asm void; raw_fields=36 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=draft:FP/smFLT1_800e9140_perm.c"
 800e92ec,523,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=26 sites
