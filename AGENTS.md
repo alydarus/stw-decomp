@@ -89,6 +89,10 @@ the claim issue, release the claim and move on. Notes of failed shapes save the 
 
 ## Clean register and scheduling techniques
 
+More detailed notes from the matching work so far are in `docs/notes/`: `TECHNIQUES.md` (levers that produced
+matches on this game), `RESEARCH.md`, `COMPILER_ID.md`, `TYPES.md` and `ENUMS_FROM_DOL.md`. `data/census.csv`
+has a short note per function in its `why` column.
+
 These are legitimate source changes - things an original programmer could plausibly have written. Several were
 learned on other compilers (MIPS / ARM CodeWarrior and GCC projects): **probe each on mwcceppc first** with a small
 test before relying on it.
