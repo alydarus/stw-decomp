@@ -359,6 +359,9 @@ $('q').addEventListener('keydown',ev=>{
   if(found.length){pinned=found[0];$('pin').innerHTML=info(pinned);}
   draw();
 });
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+  $('q').value=h;$('q').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));}
+window.addEventListener('hashchange',fromHash);setTimeout(fromHash,0);
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{rects=null;draw();trend();},120);});
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readCss();draw();trend();});
 

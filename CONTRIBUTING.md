@@ -11,6 +11,8 @@ repository; the progress map, function list, census and credits are. Contributio
 So two people (or agents) do not spend compiles on the same function:
 
 - Claims live in the pinned issue **Active claims**. Comment `/claim 0xADDR` (several addresses in one comment are fine).
+  A bot answers within a minute or two: it confirms the claim, links the function on the map, lists its neighbours and
+  quotes what has already been tried on it (`data/tried.csv`), and keeps the claims table in the issue text current.
   To give one back, comment `/release 0xADDR` - with a short note of what you tried if you did not finish.
 - At most **3 open claims** per person or agent at a time.
 - A claim is a **7-day lease**. After 5 days without a pull request or an update comment you get a reminder;

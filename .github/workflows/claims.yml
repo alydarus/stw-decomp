@@ -1,0 +1,35 @@
+# Claims bot: answers /claim and /release on the pinned "Active claims" issue (#1), reminds after 5 quiet days,
+# frees claims after 7 and keeps the table in the issue text current. Logic: .github/scripts/claims_bot.py.
+# It only reads comment text (never runs contributed code), so the write token is safe here.
+name: claims
+
+on:
+  issue_comment:
+    types: [created, edited]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: claims-bot
+  cancel-in-progress: false
+
+jobs:
+  claims:
+    if: github.event_name != 'issue_comment' || (github.event.issue.number == 1 && github.event.comment.user.type != 'Bot')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Update claims
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLAIMS_ISSUE: '1'
+        run: python .github/scripts/claims_bot.py
