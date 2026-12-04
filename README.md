@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,538 of 9,882 | 96.5% | 84.0% |
-| **Clean matches** (no tricks, see below) | 8,109 | 82.1% | 57.9% |
+| **Matched (byte-identical)** | 9,541 of 9,882 | 96.5% | 84.0% |
+| **Clean matches** (no tricks, see below) | 8,112 | 82.1% | 58.0% |
 | Matched, but using tricks | 1,429 | 14.5% | 26.1% |
-| Not matched yet | 344 | 3.5% | 16.0% |
+| Not matched yet | 341 | 3.5% | 16.0% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,7 +44,7 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,538 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,541 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
@@ -60,8 +60,8 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,901 | 72.4% | 77.6% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,107 | 53.5% | 64.2% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,904 | 72.4% | 77.6% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,108 | 53.5% | 64.2% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,479 | 15.5% | 16.4% |
 | `unset_read` | reproduces the original reading a variable that is never set | 99 | 1.0% | 3.6% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,698 | 17.8% | 16.5% |
