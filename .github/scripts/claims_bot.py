@@ -26,6 +26,7 @@ ISSUE = int(os.environ.get('CLAIMS_ISSUE', '1'))
 NOW = datetime.now(timezone.utc)
 if os.environ.get('BOT_NOW'): NOW = datetime.fromisoformat(os.environ['BOT_NOW'].replace('Z', '+00:00'))
 LEASE, REMIND, MAXOPEN, ANSWER_WINDOW = timedelta(days=7), timedelta(days=5), 3, timedelta(days=14)
+GROUP = 10   # one claim = the addresses listed in one comment (a group of related functions), at most 10
 PAGE = 'https://alydarus.github.io/stw-decomp/'
 BLOB = 'https://github.com/%s/blob/master/' % REPO
 CMD = re.compile(r'(?im)^[ \t>*-]*/?(claim|release|unclaim)\b[ \t:]*((?:[\s,]*(?:0x)?[0-9a-f]{8}\b)+)')
@@ -117,7 +118,8 @@ def replay(comments, fn, idx, pr_touch):
                     if matched(r): res.append(('matched', a, ''))
                     elif a in active and active[a]['user'] == who: res.append(('renewed', a, ''))
                     elif a in active: res.append(('taken', a, active[a]['user']))
-                    elif sum(1 for v in active.values() if v['user'] == who) >= MAXOPEN: res.append(('limit', a, ''))
+                    elif len({v['cid'] for v in active.values() if v['user'] == who} - {c['id']}) >= MAXOPEN: res.append(('limit', a, ''))
+                    elif sum(1 for v in active.values() if v['cid'] == c['id']) >= GROUP: res.append(('group', a, ''))
                     else:
                         active[a] = {'user': who, 'since': when, 'last': when, 'cid': c['id']}
                         res.append(('claimed', a, ''))
@@ -167,7 +169,8 @@ def reply(c, res, fn, idx, tried, active):
         elif kind == 'renewed': lines += ['', '%s is already yours - lease renewed.' % fdesc(r)]
         elif kind == 'matched': lines += ['', '%s is already matched; nothing to claim. Unmatched functions are the grey blocks on the [map](%s).' % (fdesc(r), PAGE)]
         elif kind == 'taken': lines += ['', '%s is claimed by @%s right now. It frees up when they release it or after 7 quiet days.' % (fdesc(r), d)]
-        elif kind == 'limit': lines += ['', 'Not claimed: %s - you already hold %d claims (the limit). Release one first with `/release 0xADDR`.' % (fdesc(r), MAXOPEN)]
+        elif kind == 'limit': lines += ['', 'Not claimed: %s - you already hold %d claims (the limit; all addresses in one comment count as one claim). Release one first with `/release 0xADDR`.' % (fdesc(r), MAXOPEN)]
+        elif kind == 'group': lines += ['', 'Not claimed: %s - one claim can list at most %d related functions.' % (fdesc(r), GROUP)]
         elif kind == 'unknown': lines += ['', '`0x%s` is not a function start or inside one in `data/functions.csv`.' % a]
         elif kind == 'released':
             lines += ['', 'Released %s%s. Thanks - notes on what you tried help the next person.' % (fdesc(r), '' if d == who else ' (held by @%s)' % d)]
@@ -183,7 +186,7 @@ def reply(c, res, fn, idx, tried, active):
 def table(active, fn, idx):
     rows = sorted(active.items(), key=lambda kv: (kv[1]['user'].lower(), kv[0]))
     out = [TABLE, '', '### Active claims (%d)' % len(rows), '',
-           '_Updated %s UTC by the claims bot. Comment `/claim 0xADDR` to claim (max %d each), `/release 0xADDR` to give back._' % (NOW.strftime('%Y-%m-%d %H:%M'), MAXOPEN), '']
+           '_Updated %s UTC by the claims bot. Comment `/claim 0xADDR` to claim (max %d claims each; the addresses in one comment, such as twins or one class, count as one claim), `/release 0xADDR` to give back._' % (NOW.strftime('%Y-%m-%d %H:%M'), MAXOPEN), '']
     if not rows: return '\n'.join(out + ['Nothing claimed right now.'])
     out += ['| Function | Words | Claimed by | Since | Lease ends |', '|---|---|---|---|---|']
     for a, c in rows:
@@ -199,6 +202,10 @@ def main():
     allc = get_all('/repos/%s/issues/%d/comments' % (REPO, ISSUE))
     human = [c for c in allc if not is_bot(c)]
     done = set(m for c in allc if is_bot(c) for m in re.findall(r'<!-- claimsbot (\S+) -->', c['body'] or ''))
+    answered = {}
+    for c in allc:
+        if is_bot(c):
+            for m in re.findall(r'<!-- claimsbot (?:reply|update):(\d+)\b', c['body'] or ''): answered[int(m)] = answered.get(int(m), '') + c['body']
     pr_touch = {}
     for pr in get_all('/repos/%s/pulls?state=open' % REPO):
         for f in get_all('/repos/%s/pulls/%d/files' % (REPO, pr['number'])):
@@ -206,8 +213,17 @@ def main():
             if m: pr_touch[(pr['user']['login'], m.group(1).lower())] = t(pr['updated_at'])
     active, results, ended = replay(human, fn, idx, pr_touch)
     for c in human:
-        if c['id'] in results and ('reply:%d' % c['id']) not in done and NOW - t(c['created_at']) <= ANSWER_WINDOW:
-            post(reply(c, results[c['id']], fn, idx, tried, active))
+        if c['id'] not in results or NOW - t(c['created_at']) > ANSWER_WINDOW: continue
+        if ('reply:%d' % c['id']) not in done:
+            post(reply(c, results[c['id']], fn, idx, tried, active)); continue
+        # answered before: if the rules now give this comment more functions than the old answer said, say so once
+        had = set(re.findall(r'You have \*\*0x([0-9a-f]{8})', answered.get(c['id'], '')))
+        new = [x for x in results[c['id']] if x[0] == 'claimed' and x[1] not in had and x[1] in active]
+        key = 'update:%d:%s' % (c['id'], '-'.join(sorted(a for _, a, _ in new)))
+        if new and key not in done:
+            body = reply(c, new, fn, idx, tried, active).replace(MARK % ('reply:%d' % c['id']), MARK % key)
+            post(body.replace('@%s' % c['user']['login'], '@%s **Correction:** the claim limit counted each address separately, but '
+                 'related functions listed in one comment are one claim (CONTRIBUTING.md). So this one is yours too:' % c['user']['login'], 1))
     for kind, a, c in ended:
         key = '%s:%s:%s:%d' % (kind, a, c['user'], int(c['since'].timestamp()))
         if key in done or NOW - c['last'] > LEASE + ANSWER_WINDOW: continue
