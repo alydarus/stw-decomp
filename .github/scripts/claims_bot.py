@@ -164,8 +164,11 @@ def reply(c, res, fn, idx, tried, active):
             until = active[a]['last'] + LEASE if a in active else t(c['created_at']) + LEASE
             lines += ['', 'You have %s until **%s** (7-day lease; any comment here, or an open pull request for it, renews it).' % (fdesc(r), day(until)),
                       '- **Map:** %s#%s' % (PAGE, a),
-                      '- **Neighbours:** %s' % neighbours(fn, i),
-                      tried_line(tried, a)]
+                      '- **Neighbours:** %s' % neighbours(fn, i)]
+            if os.path.isfile(os.path.join(ROOT, 'context', a + '.md')):
+                lines += ['- **Context pack:** [context/%s.md](%scontext/%s.md) - callers and their call lines, callees with prototypes, '
+                          'types and helpers from nearby matches, and the best clean draft so far' % (a, BLOB, a)]
+            lines += [tried_line(tried, a)]
         elif kind == 'renewed': lines += ['', '%s is already yours - lease renewed.' % fdesc(r)]
         elif kind == 'matched': lines += ['', '%s is already matched; nothing to claim. Unmatched functions are the grey blocks on the [map](%s).' % (fdesc(r), PAGE)]
         elif kind == 'taken': lines += ['', '%s is claimed by @%s right now. It frees up when they release it or after 7 quiet days.' % (fdesc(r), d)]

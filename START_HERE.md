@@ -31,10 +31,16 @@ python tools/setup_check.py --dol /path/to/main.dol --mwcc-dir /path/to/compiler
 `--save` writes your paths to `tools/config.ini`, which git ignores. Every line must say `OK` and the last line must be
 `setup_check: OK - ready to verify matches`. A SHA-1 mismatch means a different game version or a bad dump.
 
+## Before you start a function
+
+Read its context pack, `context/<addr>.md` (callers, callees, nearby types and helpers, best clean draft so far,
+what has been tried). The claims bot links it when you claim.
+
 ## Verify one function
 
 ```
 python tools/verify.py --src work/try.c 80123456                 # your attempt at a function
+python tools/verify.py --src work/try.c 80123456 --diff          # same, plus both versions side by side (OP / REG lines)
 python tools/verify.py --src work/try.c 80123456 --compiler 1.2.5n --flags "..."   # non-default compiler / options
 ```
 

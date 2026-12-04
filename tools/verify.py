@@ -8,6 +8,7 @@
   python tools/verify.py --all                  check every exact function (slow: one compile per source file)
   python tools/verify.py --src my.c 80123456    try your own file against one DOL function (size from functions.csv);
         add --compiler 1.2.5n / --flags "..." to change the defaults (GC 2.7, the game's usual options)
+  python tools/verify.py --src my.c 80123456 --diff   also print both versions side by side, marking OP / REG lines
 
 Settings come from tools/config.ini (copy config.example.ini) or the environment variables
 STW_MWCC_DIR and STW_DOL. Needs Python 3.8+ and pyelftools (pip install pyelftools).
@@ -111,15 +112,71 @@ def check(dol, funcs, row):
     return bad == 0, '%s: %d/%d words differ' % (n, bad, size // 4)
 
 
+def disasm(words, base):
+    """[(mnemonic, operands)] for big-endian PowerPC words; capstone if installed, else raw hex."""
+    try:
+        import capstone
+        md = capstone.Cs(capstone.CS_ARCH_PPC, capstone.CS_MODE_32 | capstone.CS_MODE_BIG_ENDIAN)
+    except Exception:
+        md = None
+    out = []
+    for i, w in enumerate(words):
+        ins = next(md.disasm(struct.pack('>I', w), base + 4 * i), None) if md else None
+        if ins is None:
+            op = w >> 26
+            out.append(('ps/op%d' % op if op == 4 else '.word', '0x%08x' % w))
+        else:
+            out.append((ins.mnemonic, ins.op_str))
+    return out
+
+
+def show_diff(cb, cm, ref, base):
+    """print the DOL and the compiled function side by side; mark OP / REG differences and say if it is only order"""
+    import difflib, re
+    n = min(len(cb), len(ref)) // 4
+    cw = [struct.unpack('>I', cb[i:i + 4])[0] for i in range(0, len(cb), 4)]
+    mw = [struct.unpack('>I', cm[i:i + 4])[0] for i in range(0, len(cm), 4)]
+    rw = [struct.unpack('>I', ref[i:i + 4])[0] for i in range(0, len(ref), 4)]
+    mine, dol = disasm(cw, base), disasm(rw, base)
+    # relocated fields (call targets, address halves, small-data offsets) are filled in by the linker: compare masked
+    def key(ins, k, words, masks):
+        m = masks[k] if masks is not None and k < len(masks) else 0
+        return ins[0], words[k] & ~m & 0xFFFFFFFF
+    regs = re.compile(r'\b(?:r|f|cr)\d+\b')
+    nums = re.compile(r'-?(?:0x[0-9a-f]+|\d+)')
+    def shape(ins): return ins[0], nums.sub('N', regs.sub('R', ins[1])).replace('(N)', '(R)')   # structure only: registers and numbers blanked
+    sm = difflib.SequenceMatcher(None, [shape(x) for x in dol], [shape(x) for x in mine], autojunk=False)
+    nop = nreg = 0
+    print('    %-6s %-34s | %-34s' % ('', 'DOL (target)', 'yours'))
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        for k in range(max(i2 - i1, j2 - j1)):
+            i, j = i1 + k, j1 + k
+            d = dol[i] if i < i2 else None; y = mine[j] if j < j2 else None
+            if tag == 'equal':
+                m = mw[j] if j < len(mw) else 0
+                if (rw[i] & ~m) == (cw[j] & ~m): mark = '   '
+                elif regs.findall(d[1]) != regs.findall(y[1]): mark = 'REG'; nreg += 1
+                else: mark = 'OP '; nop += 1          # same registers, different constant / offset
+                if m: y = (y[0], '<filled in by linker>') if y[0].startswith('b') else y
+            else:
+                mark = 'OP '; nop += 1
+            fmt = lambda x: ('%-7s %s' % x)[:34] if x else ''
+            print('%s %04x %-34s | %-34s' % (mark, 4 * (i if d else j), fmt(d), fmt(y)))
+    order = sorted(shape(x) for x in dol) == sorted(shape(x) for x in mine)
+    kind = 'REG only - register numbers' if nop == 0 and nreg else ('PERM - same instructions, different order' if order and nop else 'OP - structural')
+    print('summary: %d OP line(s), %d REG line(s), %d vs %d words -> %s' % (nop, nreg, len(dol), len(mine), kind if (nop or nreg) else 'match'))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('addrs', nargs='*'); ap.add_argument('--file'); ap.add_argument('--sample', type=int); ap.add_argument('--all', action='store_true')
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--src'); ap.add_argument('--compiler', default='2.7'); ap.add_argument('--flags', default=GAME_FLAGS)
+    ap.add_argument('--diff', action='store_true', help='with --src: show the instructions side by side (pip install capstone for mnemonics)')
     a = ap.parse_args()
     if a.src:   # try a file of your own against one or more DOL functions
         allrows = {r['addr']: r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'functions.csv')))}
-        rows = [dict(allrows[x.lower().replace('0x', '')], source=os.path.relpath(os.path.abspath(a.src), REPO), compiler=a.compiler, flags=a.flags, symbol='')
+        rows = [dict(allrows[x.lower().replace('0x', '')], source=os.path.abspath(a.src), compiler=a.compiler, flags=a.flags, symbol='')
                 for x in a.addrs]
     else:
         rows = [r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'functions.csv'))) if r['status'] == 'exact']
@@ -145,6 +202,9 @@ def main():
                 else: good, msg = check(dol, funcs, r)
                 ok += good; fail += not good
                 if not good or len(rows) <= 20: print('%s %s %s (%s)' % (r['addr'], 'OK  ' if good else 'FAIL', src, msg))
+                if a.diff and funcs is not None and not good:
+                    n = pick(funcs, r['symbol'] or r['name'], r['addr'], int(r['size_words']) * 4)
+                    if n: show_diff(funcs[n][0], funcs[n][1], dol.read(int(r['addr'], 16), int(r['size_words']) * 4), int(r['addr'], 16))
     print('%d checked: %d match, %d differ' % (ok + fail, ok, fail))
     sys.exit(1 if fail else 0)
 

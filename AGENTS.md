@@ -25,11 +25,10 @@ or giving a clean match real names backed by evidence (see "Names" below).
 ## The per-function loop
 
 1. **Pick** a function: unmatched (`status` = `nonexact` in `data/functions.csv`) or tricked (`cls` = `hacked` in
-   `data/census.csv`). Prefer functions that look like ones already matched (same class, same call pattern). The
-   maintainer's matched sources are not published here, so ask in your claim for relevant matched neighbours; the
-   maintainer may share them - they show the types, headers and style that work. Claim it (`CONTRIBUTING.md`).
-2. **Compile and diff.** Write a first version, compile with `tools/verify.py --src`, compare with the DOL in a
-   disassembly diff (objdiff or similar). Classify what is left:
+   `data/census.csv`). Prefer functions that look like ones already matched (same class, same call pattern). Read its
+   context pack `context/<addr>.md` first (callers, callees, nearby types and helpers, best clean draft, what failed). Claim it (`CONTRIBUTING.md`).
+2. **Compile and diff.** Write a first version, compile with `tools/verify.py --src`, and add `--diff` to see your
+   version and the DOL side by side, each differing line marked OP or REG (objdiff also works). Classify what is left:
    - **OP** - at least one instruction differs. This is structural: wrong type, construct, callee, constant or control flow.
    - **REG** - same instructions, only register numbers differ.
    - **PERM** - same instructions in a different order.

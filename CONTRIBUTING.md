@@ -19,8 +19,9 @@ So two people (or agents) do not spend compiles on the same function:
   after 7 days the function is free again. Comment on the claim to renew it if you are still working.
 - A group of related functions (same class, twins, one source file) can be one claim; list every address.
 - Unclaimed work is fine to try, but a claimed function goes to the claimer first.
-- Want to see matched neighbours (same class, twins, callers)? Ask for them in your claim; the maintainer may share
-  relevant ones.
+- Every unmatched function has a **context pack**, `context/<addr>.md`: its callers and their call lines, its callees
+  with prototypes, the types / externs / inline helpers declared by nearby clean matches, and the best clean draft so
+  far. Shared headers are in `include/match/`. Need more (a whole matched neighbour)? Ask in your claim.
 
 ## Pull requests
 

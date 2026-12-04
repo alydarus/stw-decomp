@@ -1,0 +1,18 @@
+/* ringm.h - macro form of the exact ring-Post expansion (80142994 / rg1.c).
+ * The caller declares   struct Ring *r_ = (struct Ring *)(MGR + 8); struct Slot *s; s8 i_; s8 st_; s32 k_;   (in this order)
+ * MGR is an expression for the manager pointer (char *), SLOT receives the slot (NULL when the ring is full). */
+extern char D_802FFAC8[];
+struct Slot { f32 arg; s32 sender; u8 isfree; u8 flag; u8 p[2]; s32 type; s32 listeners; };
+struct Ring { struct Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; };
+int fn_8007bad8(const char *, ...);
+void fn_8007bb7c(void);
+#define RING_POST(MGR, TYPE, MSG, SLOT) \
+    if ((*(u32 *)((MGR) + 0xD0)) & (TYPE)) { \
+        for (k_ = 0; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_]; \
+            if (t_->isfree == 0 && t_->type == (TYPE)) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } } } \
+    r_->pending |= (TYPE); i_ = r_->write; st_ = i_; \
+    do { (SLOT) = &r_->slot[i_]; \
+        if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; } \
+        i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
+    fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL; \
+    done_##SLOT:

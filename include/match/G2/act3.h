@@ -1,0 +1,79 @@
+/* G2: C++ activity model v3 (byte bit-field structs B8: b0 = 0x80 ... b7 = 0x01; rlwimi mb 0x18+k = bk).
+   Owner animation timer at 0xe0..0x1b0; start() takes TWO args (r5 holds the b7 constant, not an argument). */
+#include "match/ctx.h"
+struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Tm { char d[0x10]; };
+struct V4 { float x, y, z, w; };
+struct Owner {
+    char p0[0x14]; V4 v; V4 v24; char pad[0x44 - 0x34]; unsigned char x44; char pad45[0x50 - 0x45]; float x50; char pad54[0x58 - 0x54]; float x58, x5c, x60; char pad64[0xbc - 0x64];
+    B8 *xbc; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; char padc4[0xe0 - 0xc4];
+    Tm tm; char pad2[0x188 - 0xf0]; char *x188; char *x18c; char pad2b[0x194 - 0x190];
+    int n; float t1; float t2; float t3; float t4; int n2; int state; B8 f1b0;
+    char pad3[0x1c4 - 0x1b1]; unsigned char x1c4; char pad3b[0x233 - 0x1c5];
+    B8 f233; B8 f234; B8 f235; B8 f236; char x237, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
+    unsigned char x240; char pad5[0x2e4 - 0x241]; V4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
+    struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; } *x310; char pad7[0x4fa - 0x314]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
+    void *x544; void *x548; char pad7c[0x5d0 - 0x54c]; B8 f5d0; B8 f5d1;
+};
+extern void stop(Tm *);
+extern void start(Tm *, Tm *);
+struct Activity {
+    unsigned short flags;
+    Owner *owner; int id;
+    virtual void d0();
+    Activity(Owner *o, int i) {
+        flags = __rlwimi(flags, 0, 13, 18, 18);
+        flags = __rlwimi(flags, 0, 12, 19, 19);
+        flags = __rlwimi(flags, 1, 11, 20, 20);
+        flags = __rlwimi(flags, 0, 10, 21, 21);
+        flags = __rlwimi(flags, 0, 4, 27, 27);
+        owner = o; id = i;
+    }
+    B8 &bf() { return *(B8 *)this; }
+};
+static inline void play(Owner *o, int st) {
+    if (o->f1b0.b0) stop(&o->tm);
+    o->state = st;
+    o->t1 = 0.0f;
+    o->t2 = 1.0f;
+    o->n = (int)(o->t1 / 0.05f);
+    o->f1b0.b0 = 0;
+    start(&o->tm, &o->tm);
+}
+static inline void rewind(Owner *o) {
+    o->t1 = 0.0f;
+    o->n = 0;
+    start(&o->tm, &o->tm);
+}
+static inline void loopS(Owner *o, int st, float sp) {
+    if (o->f1b0.b0) stop(&o->tm);
+    o->state = st;
+    o->t1 = 0.0f;
+    o->t2 = sp;
+    o->n = (int)(o->t1 / 0.05f);
+    o->f1b0.b0 = 1;
+    o->t3 = o->t1;
+    o->n2 = o->n + 2;
+    { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
+    start(&o->tm, &o->tm);
+}
+struct Rnd { int a, b; };
+extern Rnd gRnd;
+extern int chance(Rnd *, int);
+extern int range(Rnd *, int, int);
+extern int rnd(Rnd *, int);
+extern float frand(Rnd *);
+/* anim table entry present */
+#define HASANIM(o, st) (*(void **)((o)->x188 + (st) * 4 + 0xc))
+static inline void loop(Owner *o, int st) {
+    if (o->f1b0.b0) stop(&o->tm);
+    o->state = st;
+    o->t1 = 0.0f;
+    o->t2 = 1.0f;
+    o->n = (int)(o->t1 / 0.05f);
+    o->f1b0.b0 = 1;
+    o->t3 = o->t1;
+    o->n2 = o->n + 2;
+    { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
+    start(&o->tm, &o->tm);
+}
