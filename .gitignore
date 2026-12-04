@@ -1,0 +1,56 @@
+# game files - never commit (bring your own legally obtained copy)
+*.dol
+*.DOL
+*.iso
+*.ISO
+*.gcm
+*.rvz
+*.wbfs
+*.ciso
+*.nkit.*
+*.elf
+*.rel
+*.map
+# extracted disc contents / asset dumps
+files/
+sys/
+disc/
+assets/
+dump/
+extracted/
+*.pak
+*.str
+*.bnk
+*.tpl
+*.thp
+# compiler binaries (Metrowerks CodeWarrior) - not distributed
+mwcc*/
+toolchains/
+compilers/
+*.exe
+*.dll
+mwcceppc*
+mwldeppc*
+license.dat
+# local settings
+tools/config.ini
+.env
+# build outputs and scratch
+build/
+out/
+*.o
+*.obj
+*.a
+*.pyc
+__pycache__/
+scratch/
+tmp/
+*.log
+*.tmp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# per-agent scratch space (drafts, logs, objects)
+work/

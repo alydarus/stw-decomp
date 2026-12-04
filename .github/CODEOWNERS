@@ -1,0 +1,8 @@
+# Protected paths: changes need review by the maintainer.
+/tools/            @alydarus
+/data/             @alydarus
+/config/           @alydarus
+/.github/          @alydarus
+/AGENTS.md         @alydarus
+/CONTRIBUTING.md   @alydarus
+/PROVENANCE.md     @alydarus
