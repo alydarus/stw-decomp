@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,553 of 9,882 | 96.7% | 84.6% |
+| **Matched (byte-identical)** | 9,553 of 9,879 | 96.7% | 84.6% |
 | **Clean matches** (no tricks, see below) | 8,124 | 82.2% | 58.6% |
 | Matched, but using tricks | 1,429 | 14.5% | 26.1% |
-| Not matched yet | 329 | 3.3% | 15.4% |
+| Not matched yet | 326 | 3.3% | 15.4% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
