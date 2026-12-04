@@ -25,7 +25,7 @@ existing matched sources are kept privately and are not published here. Function
 ![Functions matched over time](docs/trend.svg)
 
 An interactive version (hover any block for its address, name, size, contributor and census flags; leaderboard,
-progress over time, what is left) is in [`docs/index.html`](docs/index.html) - download it and open it in a browser.
+progress over time, what is left) is live at **https://alydarus.github.io/stw-decomp/** (source: [`docs/index.html`](docs/index.html)).
 
 ### What "uses tricks" means
 
