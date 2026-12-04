@@ -1,0 +1,177 @@
+/* fn_8014bad4 @ 8014bad4  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Carbon; review and rotY rewrite: Claude Opus 5.5; review and fixes: GPT-6.1 Sol) */
+/* Xbox partner 0xebf20, tier B, calls V4::rotY 0x1ada20 three times.
+   ORIGINAL READS UNSET VALUES: V4's 3-float constructor leaves .w unset; assigning to local V4 d copies that unset .w (DOL stfs f30,0x30(r1); f30 is saved in the prologue and never written).
+   Names: offsets/addresses, except Skeleton bone_count/bone_map (+0x04/+0x624) and Character skeleton/bone_matrices (+0x188/+0x18c) from include/include (skeleton_generated.h, character_generated.h);
+   the same bone_map[6] / bone_count / 0x40-byte matrix lookup appears in 8014cbe8. cos/sin are the SDK symbols at 802d17a8/802d1d10, cosf/sinf the MSL_C cmath inlines. */
+#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+#include "include/health_generated.h"
+#include "include/character_generated.h"
+#define MSL_INLINE inline
+#include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
+#undef MSL_INLINE
+
+extern "C" {
+f64 cos(f64);
+f64 sin(f64);
+f32 fn_80012ad0(const f32 *);
+}
+
+/* MSL_C cmath float forms: cosf/sinf call the double function */
+
+struct V4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
+    V4() {}
+    V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    V4 operator-(const V4 &o) const {
+        return V4(x - o.x, y - o.y, z - o.z);
+    }
+    V4 &operator+=(const V4 &o) {
+        x += o.x;
+        y += o.y;
+        z += o.z;
+        return *this;
+    }
+    void rotY(f32 a) {
+        f32 tx = x;
+        f32 c = cosf(a);
+        f32 s = sinf(a);
+        x = x * c + z * s;
+        z = tx * -s + z * c;
+    }
+    f32 mag2() const {
+        return x * x + y * y + z * z;
+    }
+};
+
+struct M44 {
+    f32 m[4][4];
+};
+
+extern "C" M44 D_803a89d0;
+
+struct S_chr_8014bad4 : Character {
+    u8 bone6_idx() const {
+        if (!skeleton) {
+            return 0;
+        }
+        u8 b = skeleton->bone_map[6];
+        if (b >= skeleton->bone_count) {
+            b = skeleton->bone_map[0];
+        }
+        return b;
+    }
+    V4 bone6_pos() const {
+        M44 *mtx;
+        if (!skeleton) {
+            mtx = &D_803a89d0;
+        } else {
+            u8 b = skeleton->bone_map[6];
+            if (b >= skeleton->bone_count) {
+                b = skeleton->bone_map[0];
+            }
+            mtx = &((M44 *)bone_matrices)[b];
+        }
+        return V4(mtx->m[0][3], mtx->m[1][3], mtx->m[2][3]);
+    }
+};
+
+struct S_node_801b89a0 {
+    V4 x0;
+    u8 pad10[0x58];
+};
+
+struct S_803c76ec {
+    u8 pad0[0x38];
+    S_node_801b89a0 *x38;
+};
+
+struct S_8014cbe8 {
+    u8 pad0[0x7c];
+};
+
+struct T_8014bad4 {
+    u8 pad0[0x211];
+    u8 x211;
+    u8 pad212[0x2e3 - 0x212];
+    u8 x2e3;
+    u8 pad2e4[0x2ec - 0x2e4];
+    S_chr_8014bad4 *x2ec[8];
+    S_8014cbe8 *x30c[8];
+    u8 pad32c[0x358 - 0x32c];
+};
+
+extern "C" {
+extern S_803c76ec D_803c76ec;
+S_node_801b89a0 *fn_801b89a0(S_803c76ec *, s32 *, f32 *, u8 *, u8 *);
+void fn_8014cbe8(S_8014cbe8 *);
+}
+
+extern "C" void fn_8014bad4(T_8014bad4 *self, s8 idx, V4 *out) {
+    if (!out) {
+        return;
+    }
+    bool found = false;
+    S_chr_8014bad4 *chr = self->x2ec[idx];
+    V4 best;
+    f32 best_d2 = 0.0f;
+    s32 iter = 0;
+
+    do {
+        f32 ang;
+        u8 b1, b2;
+        S_node_801b89a0 *n = fn_801b89a0(&D_803c76ec, &iter, &ang, &b1, &b2);
+        if (!b2 && b1 && self->x2e3) {
+            b1 = 0;
+        }
+        if (n && (b1 || b2)) {
+            f32 max_x, max_z;
+            if (b2) {
+                max_x = 3.5f;
+                max_z = 22.0f;
+            } else {
+                max_x = 2.5f;
+                max_z = 18.0f;
+            }
+            for (s8 bone = chr->bone6_idx(); bone >= 0; bone--) {
+                M44 *m = &((M44 *)chr->bone_matrices)[bone];
+                V4 d;
+                d = V4(m->m[0][3] - n->x0.x, m->m[1][3] - n->x0.y, m->m[2][3] - n->x0.z);
+                d.rotY(-ang);
+                if (d.z < -5.0f || d.z > 30.0f) {
+                    continue;
+                }
+                if (fn_80012ad0(&d.x) < max_x && (b2 || self->x211 < 4) && d.z < max_z) {
+                    fn_8014cbe8(self->x30c[idx]);
+                    return;
+                }
+                if (fn_80012ad0(&d.x) > 12.0f) {
+                    continue;
+                }
+                V4 v2 = chr->bone6_pos() - n->x0;
+                v2.rotY(-ang);
+                if (v2.x > 0.0f) {
+                    d.x = 12.0f - fn_80012ad0(&d.x);
+                } else {
+                    d.x = -12.0f + fn_80012ad0(&d.x);
+                }
+                V4 v3(d.x, 0.0f, 0.0f);
+                v3.rotY(ang);
+                f32 m2 = v3.mag2();
+                if (m2 > best_d2) {
+                    best_d2 = m2;
+                    best = v3;
+                    found = true;
+                }
+            }
+        }
+    } while (iter >= 0);
+
+    if (found) {
+        *out += best;
+    }
+}
