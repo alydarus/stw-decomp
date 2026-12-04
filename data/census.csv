@@ -2199,6 +2199,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800cd2f8,57,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=50 sites
 800cd3dc,25,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=5 reg-named vars, 0 goto"
 800cd440,19,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=3 reg-named vars, 0 goto"
+800cd48c,666,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
 800cdef4,116,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=24 sites; pseudo_c=15 reg-named vars, 26 goto"
 800ce0c4,96,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=19 sites; pseudo_c=8 reg-named vars, 20 goto"
 800ce244,468,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=7 sites; machine_tuned=draft:FP/smNR8_800ce244.c
