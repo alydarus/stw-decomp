@@ -1,0 +1,313 @@
+# Context pack for 0x800bfcec `FUN_800bfcec`
+
+178 words. Compiler GC 2.7, options `default` (from `data/functions.csv`; blank = the game defaults in `tools/verify.py`). [On the map](https://alydarus.github.io/stw-decomp/#800bfcec).
+
+Generated reference, not a header to include as-is: copy what you need into your file. Everything here comes from clean matches (no tricks).
+
+## What has been tried
+
+18 logged attempts, best logged about 92.7% (older attempts may have used now-banned tricks).
+
+> near 92.7 (draft, missing //@ header; copy <draft>): REG-only, both residual groups show the SAME rotation DOL r4,r5,r6 -> ours r5,r6,r4 (uv Set block and x180 block) = probably one allocator-order cause, not local. NEG: Set via &uv[off]+j / C4* SetC (34.8), x180 as array index forms (79.8), q built in 3 steps (76.4), VBlk *d local (92.7 flat)
+
+## Called by (1)
+
+- `0x800be3e4` not matched
+
+## Calls (2)
+
+- `0x800bffb4` `unsigned fn_800bffb4(unsigned n, float x);`
+- `0x802c3318` `asm u32 __cvt_fp2unsigned(__REGISTER f64 d);`
+
+## Declarations from nearby clean matches
+
+Types, externs, prototypes and inline helpers declared above these functions (bodies not included). Lines already shown for an earlier function are not repeated.
+
+```cpp
+// from 0x800bf9a8 (Hud_score_popup_close)
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+void fn_800bf9a8(int r3);
+// from 0x800bfa14 (FUN_800bfa14)
+extern char D_80361BF8[];
+void fn_800765fc(int, int, int);
+int fn_800bffb4(int, f32);
+void fn_800bfa14(int r3, int r4, int r5);
+// from 0x800bfb04 (fn_800bfb04)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct { char p[0xc]; u32 xc; } Q;
+typedef struct { char *x0; char p4[2]; u16 x6; } H;
+typedef struct { H *x0; u32 x4; H *x8; u32 xc; int x14_pad; int x14; int x18; char p1c[0x2c - 0x1c]; u8 x2c, x2d, x2e; char p2f[0x3c - 0x2f]; int x3c, x40, x44; char p48[4]; int x4c; char p50[0x60 - 0x50]; u8 x60; char p61[0x78 - 0x61]; int x78; char x7c[0xc]; char x88[0x9c - 0x88]; int x9c, xa0, xa4; char pa8[0xcc - 0xa8]; u8 xcc; } O0;
+typedef struct { H *x0; u32 x4; H *x8; u32 xc; char p10[4]; int x14; int x18; char p1c[0x2c - 0x1c]; u8 x2c, x2d, x2e; char p2f[0x3c - 0x2f]; int x3c, x40, x44; char p48[4]; int x4c; char p50[0x60 - 0x50]; u8 x60; char p61[0x78 - 0x61]; int x78; char x7c[0xc]; char x88[0x9c - 0x88]; int x9c, xa0, xa4; char pa8[0xcc - 0xa8]; u8 xcc; } O;
+typedef struct { char p[0x109]; u8 x109; } S;
+extern char D_80361bf8[];
+extern S D_803a64dc;
+extern int sda_m7010;
+extern void fn_800765fc(char *, int, int);
+extern void fn_800c0044(char *);
+static inline void freeh(int *p) {
+    if (*p != -1) {
+        fn_800765fc(D_80361bf8, *p, 0);
+        *p = -1;
+    }
+}
+static inline void clr(H *h, u32 k, int n) {
+    u32 m = 0xffffffff;
+    int i;
+    for (i = 0; i < n; i++) {
+        if (k == 16) {
+            k = 0;
+            h++;
+        }
+        (&((Q *)h->x0)[h->x6])[k].xc = m;
+        k++;
+    }
+}
+void fn_800bfb04(O *o);
+// from 0x800bfcd4 (FUN_800bfcd4)
+void fn_800bfcd4(void *arg0, s32 *arg1, s32 arg2, s32 arg3);
+// from 0x800bffb4 (s1)
+typedef struct G { unsigned char a, b, c, d; } G;
+extern G D_802f60a8[];
+extern unsigned fn_helper(float);
+unsigned fn_800bffb4(unsigned n, float x);
+// from 0x800c0044 (fn_800c0044)
+typedef struct {
+    char *base;
+    char p[2];
+    u16 h;
+} E;
+typedef struct {
+    E *x0;
+    unsigned x4;
+    u8 n;
+} O;
+typedef struct {
+    int a, b, c, d;
+} S;
+void fn_800c0044(O *o);
+// from 0x800c0098 (FUN_800c0098)
+M2C_UNK fn_80268d78();
+s32 fn_800c0098(s32 arg0, s16 arg1);
+// from 0x800c065c (fn_800c065c)
+typedef struct { u8 *data; u16 x4; u16 base; } Blk;
+typedef struct { Blk *blk; } Src;
+typedef struct { u8 r, g, b, a; } Col;
+    Blk *blk;
+    u32 idx;
+    u8 x8;
+    u8 x9[4];
+    char pad[0x50 - 0xd];
+    int w;
+    int h;
+} Quad;
+typedef struct { char pad[0x1a4]; Col c; } Gfx;
+extern const Gfx D_802f60a8;
+#define NG (*(Gfx *)&D_802f60a8)
+#define NP ((Gfx *)&D_802f60a8)
+static inline void setcol(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
+    u8 *d;
+    d = b->data + (b->base * 4);
+    { __typeof__(k * 4) _rp22 = k * 4; d = d + (_rp22); }
+    d[0x100] = r;
+    d[0x101] = g;
+    d[0x102] = bb;
+    d[0x103] = a;
+static inline void setB(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
+    u8 *d;
+    d = b->data + (b->base * 4);
+    d = (u8 *)((u32)d + k * 4);
+    d[0x100] = r; d[0x101] = g; d[0x102] = bb; d[0x103] = a;
+static inline void setC(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
+    u8 *d;
+    d = b->data + (b->base * 4);
+    b = (Blk *)(d + k * 4); d = (u8 *)b;
+    d[0x100] = r; d[0x101] = g; d[0x102] = bb; d[0x103] = a;
+static inline void setD(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
+    u8 *d;
+    d = b->data + (b->base * 4);
+    k = (u32)d + k * 4; d = (u8 *)k;
+    d[0x100] = r; d[0x101] = g; d[0x102] = bb; d[0x103] = a;
+static inline void setA(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
+    Col *c = &(&((Col *)(b->data + 0x100))[b->base])[k];
+    c->r = r; c->g = g; c->b = bb; c->a = a;
+void fn_800c065c(Quad *q, Src *s, int i, u32 n);
+// from 0x802c3318 (__cvt_fp2unsigned)
+#ifdef __REVOLUTION_SDK__
+#include <revolution.h>
+#else
+#include "refs/tp/libs/dolphin/include/dolphin/dolphin.h"
+#endif
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* macros for GPR/FPR resting and saving */
+#define SAVE_FPR(reg)    _savefpr_##reg
+#define RESTORE_FPR(reg) _restfpr_##reg
+#define SAVE_GPR(reg)    _savegpr_##reg
+#define RESTORE_GPR(reg) _restgpr_##reg
+#define ENTRY_SAVE_FPR(reg)    entry SAVE_FPR(reg)
+#define ENTRY_RESTORE_FPR(reg) entry RESTORE_FPR(reg)
+#define ENTRY_SAVE_GPR(reg)    entry SAVE_GPR(reg)
+#define ENTRY_RESTORE_GPR(reg) entry RESTORE_GPR(reg)
+#define save_restore_reg r11
+void SAVE_FPR(14)(void);
+void SAVE_FPR(15)(void);
+void SAVE_FPR(16)(void);
+void SAVE_FPR(17)(void);
+void SAVE_FPR(18)(void);
+void SAVE_FPR(19)(void);
+void SAVE_FPR(20)(void);
+void SAVE_FPR(21)(void);
+void SAVE_FPR(22)(void);
+void SAVE_FPR(23)(void);
+void SAVE_FPR(24)(void);
+void SAVE_FPR(25)(void);
+void SAVE_FPR(26)(void);
+void SAVE_FPR(27)(void);
+void SAVE_FPR(28)(void);
+void SAVE_FPR(29)(void);
+void SAVE_FPR(30)(void);
+void SAVE_FPR(31)(void);
+void RESTORE_FPR(14)(void);
+void RESTORE_FPR(15)(void);
+void RESTORE_FPR(16)(void);
+void RESTORE_FPR(17)(void);
+void RESTORE_FPR(18)(void);
+void RESTORE_FPR(19)(void);
+void RESTORE_FPR(20)(void);
+void RESTORE_FPR(21)(void);
+void RESTORE_FPR(22)(void);
+void RESTORE_FPR(23)(void);
+void RESTORE_FPR(24)(void);
+void RESTORE_FPR(25)(void);
+void RESTORE_FPR(26)(void);
+void RESTORE_FPR(27)(void);
+void RESTORE_FPR(28)(void);
+void RESTORE_FPR(29)(void);
+void RESTORE_FPR(30)(void);
+void RESTORE_FPR(31)(void);
+void SAVE_GPR(14)(void);
+void SAVE_GPR(15)(void);
+void SAVE_GPR(16)(void);
+void SAVE_GPR(17)(void);
+void SAVE_GPR(18)(void);
+void SAVE_GPR(19)(void);
+void SAVE_GPR(20)(void);
+void SAVE_GPR(21)(void);
+void SAVE_GPR(22)(void);
+void SAVE_GPR(23)(void);
+void SAVE_GPR(24)(void);
+void SAVE_GPR(25)(void);
+void SAVE_GPR(26)(void);
+void SAVE_GPR(27)(void);
+void SAVE_GPR(28)(void);
+void SAVE_GPR(29)(void);
+void SAVE_GPR(30)(void);
+void SAVE_GPR(31)(void);
+void RESTORE_GPR(14)(void);
+void RESTORE_GPR(15)(void);
+void RESTORE_GPR(16)(void);
+void RESTORE_GPR(17)(void);
+void RESTORE_GPR(18)(void);
+void RESTORE_GPR(19)(void);
+void RESTORE_GPR(20)(void);
+void RESTORE_GPR(21)(void);
+void RESTORE_GPR(22)(void);
+void RESTORE_GPR(23)(void);
+void RESTORE_GPR(24)(void);
+void RESTORE_GPR(25)(void);
+void RESTORE_GPR(26)(void);
+void RESTORE_GPR(27)(void);
+void RESTORE_GPR(28)(void);
+void RESTORE_GPR(29)(void);
+void RESTORE_GPR(30)(void);
+void RESTORE_GPR(31)(void);
+static const u32 __constants[] = {
+	0x00000000, 0x00000000, 0x41F00000, 0x00000000, 0x41E00000, 0x00000000,
+};
+asm u32 __cvt_fp2unsigned(__REGISTER f64 d);
+```
+
+## Best clean draft so far
+
+Logged result: near 92.7 (vf2t draft, missing //@ header; copy cl47t/p0.c): REG-only, both residual groups show the SAME rotation DOL r4,r5,r6 -> ours r5,r6,r4 (uv Set block a
+
+```cpp
+//@ 800bfcec
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+typedef struct { f32 x, y, z; u32 w; } V4;
+typedef struct { u8 r, g, b, a; } C4;
+typedef struct { V4 pos[16]; C4 uv[16]; C4 col[16]; u8 x180[16]; } VBlk;
+typedef struct { VBlk *d; u16 n; u16 off; } Slot;
+typedef struct { Slot *slot; u32 idx; } Text;
+typedef struct { f32 x, y, z; } V3;
+extern const C4 D_802f60a8[];
+u32 fn_800bffb4(u32 num, f32 scale);
+extern const float sda2_m68cc;
+static inline void Set(u8 *b, const C4 *c) { b[0] = c->r; b[1] = c->g; b[2] = c->b; b[3] = c->a; }
+
+/* 800bfcec: emit the digits of num right to left as glyph quads; returns the width */
+u32 fn_800bfcec(Text *o, u32 num, C4 *col, V3 *pos, int u, int align, f32 scale)
+{
+    u32 j4;
+    const C4 *gl;
+    u32 j;
+    Slot *s;
+    u32 w;
+    u32 gw;
+    f32 x, y, z;
+    j = o->idx - (o->idx / 16) * 16;
+    s = &o->slot[o->idx / 16];
+    x = pos->x;
+    y = pos->y;
+    z = pos->z;
+    w = fn_800bffb4(num, scale);
+    if (align == 1) {
+        x += (f32)w;
+    } else if (align == 0) {
+        x += (f32)w * sda2_m68cc;
+    }
+    while (num != 0) {
+        u32 gh;
+        f32 half;
+        u8 *b;
+        f32 fw;
+        gl = &D_802f60a8[num % 10 + 0x24];
+        j4 = j * 4;
+        Set((u8 *)&(&((C4 *)((u8 *)s->d + 0x100))[s->off])[j], gl);
+        fw = scale * (f32)(((C4 *)gl)->b - ((C4 *)gl)->r + 1);
+        gw = (u32)fw >> 5;
+        gh = (u32)(scale * (f32)(gl->a - gl->g + 1)) >> 5;
+        {
+            u8 *q = (u8 *)s->d + s->off;
+            q += j;
+            q[0x180] = 0;
+        }
+        half = (f32)gw * sda2_m68cc;
+        b = (u8 *)s->d + s->off * 4;
+        b += j4;
+        b[0x140] = col->r; b[0x141] = col->g; b[0x142] = col->b; b[0x143] = col->a;
+        x -= half;
+        {
+            V4 *p = &(&s->d->pos[s->off])[j];
+            p->x = x;
+            x -= half;
+            p->y = y;
+            p->z = z;
+        }
+        (&s->d->pos[s->off])[j].w = (gw << 16) | gh;
+        if (++j == 16) {
+            j = 0;
+            s++;
+        }
+        num /= 10;
+    }
+    return w;
+}
+```
