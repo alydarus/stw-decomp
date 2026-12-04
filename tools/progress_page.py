@@ -359,7 +359,7 @@ $('q').addEventListener('keydown',ev=>{
   if(found.length){pinned=found[0];$('pin').innerHTML=info(pinned);}
   draw();
 });
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(!/^(0x)?[0-9a-fA-F]{6,8}$/.test(h))return;
   $('q').value=h;$('q').dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));}
 window.addEventListener('hashchange',fromHash);setTimeout(fromHash,0);
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{rects=null;draw();trend();},120);});
