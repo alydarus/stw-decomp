@@ -5966,6 +5966,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801eccd4,321,0,0,0,0,0,0,0,1,1,1,1,clean,unnamed+raw,"raw_fields=35 sites; pseudo_c=2 reg-named vars, 0 goto; unset_read=READS UNSET"
 801ed1d8,15,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 801ed214,45,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=8 sites
+801ed2c8,62,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=7 sites; unset_read=unset value
 801ed3c0,109,0,0,1,0,0,0,0,1,1,1,0,hacked,unnamed+raw,"opt_pragma=opt_propagation off; raw_fields=40 sites; pseudo_c=2 reg-named vars, 5 goto"
 801ed57c,34,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801ed604,34,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
