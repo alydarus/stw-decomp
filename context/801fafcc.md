@@ -6,9 +6,9 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## What has been tried
 
-17 logged attempts, best logged about 99.3% (older attempts may have used now-banned tricks).
+18 logged attempts, best logged about 99.3% (older attempts may have used now-banned tricks).
 
-> not retried: best 99.3 relies on pragma opt_lifetimes + volatile + 5 identity inlines + unset reads; clean rewrite needed first
+> near 99.3 only with tricks (volatile V4 *s + 5 identity inlines + #pragma opt_lifetimes off). Clean ablation: no pragma 97.9; no volatile 436/437 (s->x CSE'd into pos.x copy; DOL reloads all 4 s fields); o->pos = *s 437/437 eq 95.0 but lwz/stw copy (DOL lfs/stfs); full-path o->x24->x copy 439 w; direct pd->z = s->z - pos.z 436 w. Lead: find a clean reason for the s->x reload (aliasing store between diff and copy)
 
 ## Called by (1)
 

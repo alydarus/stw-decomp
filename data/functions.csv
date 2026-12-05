@@ -6281,7 +6281,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 801f1078,78,__sinit_b_801f1078_cpp,exact,,__sinit_b_801f1078_cpp,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801f11b0,76,fn_801f11b0,exact,,fn_801f11b0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801f12e0,176,fn_801f12e0,exact,,fn_801f12e0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
-801f15a0,99,FUN_801f15a0,nonexact,,,,
+801f15a0,99,fn_801f15a0,exact,,fn_801f15a0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801f172c,246,fn_801f172c,exact,,fn_801f172c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801f1b04,24,LeashEye_limit_distance,exact,,LeashEye_limit_distance,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 801f1b64,52,LeashEye_limit_distance_b,exact,,LeashEye_limit_distance_b,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"

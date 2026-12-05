@@ -6033,6 +6033,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801f1078,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801f11b0,76,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=33 sites
 801f12e0,176,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=43 sites
+801f15a0,99,0,0,0,0,0,0,0,1,1,1,1,clean,unnamed+raw,"raw_fields=7 sites; pseudo_c=7 reg-named vars, 0 goto; unset_read=READS UNSET"
 801f172c,246,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=11 sites; unset_read=READS UNSET
 801f1b04,24,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=9 sites
 801f1b64,52,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=18 sites; pseudo_c=6 reg-named vars, 3 goto"

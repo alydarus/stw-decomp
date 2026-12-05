@@ -6,9 +6,9 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## What has been tried
 
-12 logged attempts, best logged about 98.3% (older attempts may have used now-banned tricks).
+13 logged attempts, best logged about 98.3% (older attempts may have used now-banned tricks).
 
-> flat 98.3: y=s in x/z decl list, V4 temp + y copy before store, block-scoped V4 temp, x34.x pre-store (77.6): flat or worse
+> flat 98.3 clean (member fn D::enter of the 801ea66c twin class, loopN shape, static s = kS): s gets f0, DOL f4; NEG 10 forms (V4 temp before/after store, y=s copy early, -30 local, V4* p, x/z/y decl orders) flat; s store/x reads swapped 94.8
 
 ## Called by (1)
 
@@ -204,90 +204,76 @@ void fn_802d1ea0(void);
 
 ## Best clean draft so far
 
-Logged result: seed flat (98.3, 100.0, 98.3, 100.0) (merge/inline/perm sweep, MVSEC cap)
+Logged result: flat 98.3 clean (member fn D::enter of the 801ea66c twin class, loopN shape, static s = kS): s gets f0, DOL f4; NEG 10 forms (V4 temp before/after store, y=s co
 
 ```cpp
-//@ 801eafac finish1 N2 best (colour wall)
+//@ 801eafac enter__1DFv
 //CPP
-//CPP
-#include "ctx.h"
-#include "ctx.h"
 typedef unsigned char u8;
 typedef float f32;
-struct F8 { u8 a0 : 1; u8 a1 : 1; u8 a2 : 1; u8 a3 : 1; u8 a4 : 1; u8 a5 : 1; u8 a6 : 1; u8 a7 : 1; };
+struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct V4 {
     f32 x, y, z, w;
     V4() {}
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
-    V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-struct A {
+struct Tm { char d[0x10]; };
+struct Owner {
     char p0[0x24];
-    f32 x24, x28, x2c;
-    char p30[4];
+    V4 v24;
     V4 x34;
     char p44[0xe0 - 0x44];
-    char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
-    F8 f1b0;
+    Tm tm;
+    char pf0[0x194 - 0xf0];
+    int n; f32 t1; f32 t2; f32 t3; f32 t4; int n2; int state; B8 f1b0;
     char p1b1[0x233 - 0x1b1];
-    F8 f233;
+    B8 f233;
     char p234[5];
-    F8 f239;
+    B8 f239;
 };
-struct O {
-    F8 f0;
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void fn_800abb38(Tm *, Tm *);
+extern "C" double fn_802d1ea0(double, double);
+static inline void loopN(Owner *o, int st, int k) {
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    o->state = st;
+    o->t1 = 0.0f;
+    o->t2 = 1.0f;
+    o->n = (int)(o->t1 / 0.05f);
+    o->f1b0.b0 = 1;
+    o->t3 = o->t1;
+    o->n2 = o->n + k;
+    { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
+    fn_800abb38(&o->tm, &o->tm);
+}
+struct D {
+    B8 f0;
     char p1[3];
-    A *x4;
+    Owner *owner;
     char p8[0x1c - 8];
     f32 x1c, x20, x24;
-    F8 f28;
+    B8 f28;
+    void enter();
 };
-extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
-extern "C" double fn_802d1ea0(double, double);
-inline static void play(A *a, int s, float t, float r, u8 loop) {
-    if (a->f1b0.a0)
-        fn_8007b3ec(a->xe0);
-    a->x1ac = s;
-    a->x198 = t;
-    a->x19c = r;
-    a->x194 = (int) (a->x198 / 0.05f);
-    a->f1b0.a0 = loop;
-    if (loop)
-    {
-        a->x1a0 = a->x198;
-        a->x1a8 = a->x194 + 2;
-        {
-            float d = 0.05f * ((float) a->x1a8);
-            a->x1a4 = d - a->x1a0;
-        }
-    }
-    fn_800abb38(a->xe0, a->xe0);
-}
-inline f32 zero() { return 0.0f; }
-extern "C" void fn_801eafac(O *o) {
-    o->f0.a1 = 1;
-    o->f0.a2 = 0;
-    o->f28.a0 = 0;
-    o->f28.a1 = 0;
-    o->f28.a3 = 0;
-    o->f28.a2 = 1;
-    play(o->x4, 0x80, 0.0f, 1.0f, 1);
-    o->x4->f239.a6 = 1;
-    {
-        static f32 s = zero();
-        A *e = o->x4;
-        f32 x = e->x24, z = e->x2c;
-        e->x28 = s;
-        o->x4->x34 = V4(0.0f, - 30.0f, 0.0f);
-        o->x4->f233.a6 = 0;
-        o->x4->f233.a7 = 1;
-        o->x1c = 0.0f;
-        o->x24 = fn_802d1ea0(x, z);
-        o->x20 = 0.0f;
-    }
+static const float kS = 0.0f;
+void D::enter() {
+    f0.b1 = 1;
+    f0.b2 = 0;
+    f28.b0 = 0;
+    f28.b1 = 0;
+    f28.b3 = 0;
+    f28.b2 = 1;
+    loopN(owner, 0x80, 2);
+    owner->f239.b6 = 1;
+    static float s = kS;
+    Owner *o = owner;
+    f32 x = o->v24.x, z = o->v24.z;
+    o->v24.y = s;
+    owner->x34 = V4(0.0f, -30.0f, 0.0f);
+    owner->f233.b6 = 0;
+    owner->f233.b7 = 1;
+    x1c = 0.0f;
+    x24 = fn_802d1ea0(x, z);
+    x20 = 0.0f;
 }
 ```
