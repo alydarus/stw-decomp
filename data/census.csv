@@ -3582,6 +3582,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80127128,19,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=3 sites; pseudo_c=2 reg-named vars, 1 goto"
 80127174,11,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801271a0,660,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,steer_inline=identity __gi; raw_fields=114 sites
+80127bf0,212,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=56 sites
 80127f40,48,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=6 sites; pseudo_c=2 reg-named vars, 0 goto"
 80128000,232,0,0,0,0,1,0,1,1,1,0,0,hacked,unnamed+raw,steer_inline=identity __gi; raw_fields=92 sites; machine_tuned=log:nr2_gfsweep.log
 801288a8,175,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=41 sites
