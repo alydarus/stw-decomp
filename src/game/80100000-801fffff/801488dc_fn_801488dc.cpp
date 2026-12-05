@@ -1,0 +1,61 @@
+/* fn_801488dc @ 801488dc  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5) */
+/* x24 = V4(0, 2.25, 0) copies the never-set .w of the temporary (GC stores f1 there). The original provably did the same:
+   the Xbox partner builds the vector with the 3-float constructor and copies all 16 bytes with movaps.
+   V4::operator= returns by value, as on Xbox (the copy helper there takes a hidden return slot); that gives the chained copies. */
+struct V4 {
+    float x, y, z, w;
+    V4(float ax, float ay, float az) { x = ax; y = ay; z = az; }
+    V4 operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+};
+
+struct S90 {
+    unsigned char x0;
+    unsigned char x1;
+    char pad_02[2];
+    V4 x4;
+};
+
+struct C;
+extern "C" {
+void fn_80163904(C *, void *);
+void fn_80163a2c(C *, V4 *);
+void fn_80167e4c(S90 *, int);
+float fn_80163be0(C *);
+void fn_80148514(void *, V4 *, float);
+}
+
+struct C {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(float);
+
+    V4 x4;
+    float x14;
+    char pad_18[0xc];
+    V4 x24;
+    char pad_34[0x8];
+    V4 x3c;
+    V4 x4c;
+    char x5c[0x34];
+    S90 x90;
+    char pad_a4[0x10];
+    V4 xb4;
+    float xc4;
+
+    void fn_801488dc(void *target, float f);
+};
+
+void C::fn_801488dc(void *target, float f) {
+    x24 = V4(0.0f, 2.25f, 0.0f);
+    fn_80163904(this, target);
+    fn_80163a2c(this, &x4);
+    xb4 = x4c = x3c = x4;
+    xc4 = 0.0f;
+    v3(f);
+    x90.x0 = 1;
+    x90.x1 = 0;
+    x90.x4 = x4;
+    fn_80167e4c(&x90, 2);
+    fn_80148514(x5c, &x4, fn_80163be0(this));
+}
