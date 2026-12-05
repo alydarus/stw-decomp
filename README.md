@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,560 of 9,879 | 96.8% | 84.9% |
-| **Clean matches** (no tricks, see below) | 8,131 | 82.3% | 58.8% |
+| **Matched (byte-identical)** | 9,562 of 9,879 | 96.8% | 84.9% |
+| **Clean matches** (no tricks, see below) | 8,133 | 82.3% | 58.8% |
 | Matched, but using tricks | 1,429 | 14.5% | 26.1% |
-| Not matched yet | 319 | 3.2% | 15.1% |
+| Not matched yet | 317 | 3.2% | 15.1% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,11 +44,11 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,560 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,562 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 15.3% |
+| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 15.2% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 400 | 4.2% | 9.2% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 215 | 2.2% | 5.3% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 158 | 1.7% | 5.8% |
@@ -60,9 +60,9 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,923 | 72.4% | 77.8% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,125 | 53.6% | 64.5% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,486 | 15.5% | 16.5% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,924 | 72.4% | 77.8% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,127 | 53.6% | 64.5% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,487 | 15.6% | 16.6% |
 | `unset_read` | reproduces the original reading a variable that is never set | 106 | 1.1% | 4.0% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,698 | 17.8% | 16.3% |
 
