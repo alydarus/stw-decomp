@@ -6,9 +6,9 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## What has been tried
 
-19 logged attempts, best logged about 92.7% (older attempts may have used now-banned tricks).
+20 logged attempts, best logged about 93.3% (older attempts may have used now-banned tricks).
 
-> 92.7 -> 93.3: Set() reads c->r, c->g into u8 locals before the stores (first byte r4 like DOL). Left: colour address r6 vs DOL r5 + 0x180 block d/off/0 regs. NEG: C4 *c local pointer, *(C4*)=*c (41.6), address via j4 forms (89-91), q block moved/one-expression (stbx), fw before Set
+> flat 93.3: q = (u8*)d; q += off; q += j (77.0), q = off + (u8*)d (93.3 same). Draft <draft> also carries a const-cast ((C4 *)gl)->b and a raw-offset (C4 *)((u8 *)s->d + 0x100) for the c0 array - must be replaced by real fields before any record
 
 ## Called by (1)
 
@@ -233,7 +233,7 @@ asm u32 __cvt_fp2unsigned(__REGISTER f64 d);
 
 ## Best clean draft so far
 
-Logged result: 92.7 -> 93.3: Set() reads c->r, c->g into u8 locals before the stores (first byte r4 like DOL). Left: colour address r6 vs DOL r5 + 0x180 block d/off/0 regs. NE
+Logged result: flat 93.3: q = (u8*)d; q += off; q += j (77.0), q = off + (u8*)d (93.3 same). Draft cl87t/v1.c also carries a const-cast ((C4 *)gl)->b and a raw-offset (C4 *)((
 
 ```cpp
 //@ 800bfcec fn_800bfcec
@@ -285,7 +285,7 @@ u32 fn_800bfcec(Text *o, u32 num, C4 *col, V3 *pos, int u, int align, f32 scale)
         gw = (u32)fw >> 5;
         gh = (u32)(scale * (f32)(gl->a - gl->g + 1)) >> 5;
         {
-            u8 *q = (u8 *)s->d + s->off;
+            u8 *q = s->off + (u8 *)s->d;
             q += j;
             q[0x180] = 0;
         }
