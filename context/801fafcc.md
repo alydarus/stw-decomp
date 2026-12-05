@@ -8,7 +8,7 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 18 logged attempts, best logged about 99.3% (older attempts may have used now-banned tricks).
 
-> near 99.3 only with tricks (volatile V4 *s + 5 identity inlines + #pragma opt_lifetimes off). Clean ablation: no pragma 97.9; no volatile 436/437 (s->x CSE'd into pos.x copy; DOL reloads all 4 s fields); o->pos = *s 437/437 eq 95.0 but lwz/stw copy (DOL lfs/stfs); full-path o->x24->x copy 439 w; direct pd->z = s->z - pos.z 436 w. Lead: find a clean reason for the s->x reload (aliasing store between diff and copy)
+> near CLEAN 437/437 eq 96.3 op 100 vn2 0 (first clean draft; tricked best 99.3 had volatile + 5 identity inlines + opt_lifetimes off): [CL65b] s-block reads via const f32 *p = &s->x (dz=p[2]-pos.z, dx, dy; stores x,z,y) keeps the s-field reloads without volatile; loops: block-local G28 *g = &o->aNN[i]; if (wof(o->aNN[i]<draft>) ...); real accessors o_tab(o), o_emitter(o, n), g_h(g) replace the identity inlines; h->arr cursor (c = h->arr; c += idx << 2; c + 0x100) replaces the cast chain. Left ...
 
 ## Called by (1)
 
@@ -208,4 +208,207 @@ void fn_80206100(void);
 // from 0x80206140 (Rng_range)
 M2C_UNK fn_8007c218();
 void fn_80206140(void);
+```
+
+## Best clean draft so far
+
+Logged result: near CLEAN 437/437 eq 96.3 op 100 vn2 0 (first clean draft; tricked best 99.3 had volatile + 5 identity inlines + opt_lifetimes off): [CL65b] s-block reads via 
+
+```cpp
+//@ 801fafcc bg3
+static inline void s3p_(float *x, float *y, float *z, float a, float b, float c) { *x = a; *y = b; *z = c; }
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+typedef struct { f32 x, y, z; } V3;
+typedef struct { f32 x, y, z, w; } V4;
+typedef struct { char *arr; short h4; u16 idx; } T;
+typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; } G28;
+typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; f32 x28; } G2c;
+typedef struct { u16 n; } Path;
+typedef struct { int a, b, c, d, e, f; } Tab;
+typedef struct {
+    u8 x0; char p1[3]; f32 x4; int x8; int xc; V4 pos; V4 *x20; V4 *x24; u8 x28; char p29[7]; int x30;
+    int x34, x38, x3c; char *x40; char p44[4]; Path *x48; char p4c[4];
+    G28 a50[8]; G2c a190[8]; G28 a2f0[8]; Tab *x430;
+} O;
+extern int sda_m6630;
+extern int fn_80206140(void *, int, int);
+extern f32 fn_80206100(void *);
+extern u8 fn_801fd21c(G28 *, V4 *, void *, f32, f32);
+extern u8 fn_801fb98c(G2c *, V4 *, void *, void *, f32, f32);
+extern u8 fn_801fd1e8(G28 *, V4 *, void *, f32, f32);
+extern void fn_80191fe4(Path *);
+extern void fn_801921fc(V4 *, Path *, u16);
+extern u16 fn_801f8c24(int, int, void *);
+extern void fn_8019a8f8(void *, int, void *);
+static inline u32 wof(T *t) { return *(u32 *)(t->arr + t->idx * 16 + 0xc); }
+static inline void inv(T *t) { *(int *)(t->arr + t->idx * 16 + 0xc) = -1; }
+static inline void place(T **ph, f32 x, f32 y, f32 z) {
+    V4 *v = (V4 *)((*ph)->arr + (*ph)->idx * 16);
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    *(f32 *)((*ph)->arr + (*ph)->idx * 16 + 0xc) = 0.0f;
+}
+static inline Tab *o_tab(O *o) { return o->x430; }
+static inline char *o_emitter(O *o, int n) { return o->x40 + n * 0x38; }
+static inline T *g_h(G28 *g) { return g->h; }
+static inline void bf4o_33(T * h, char * em) { char *c = h->arr; c += h->idx << 2; fn_8019a8f8(em, 0, c + 0x100); }
+u8 fn_801fafcc(O *o, void *arg, f32 f) {
+    V4 d;
+    V4 p;
+    f32 ww;
+    f32 dw;
+    f32 k;
+    if (o->x24) {
+        V4 *s = o->x24;
+        f32 dz, dy, dx;
+        V4 *pd = &d;
+        const f32 *p = &s->x;
+        dz = p[2] - o->pos.z;
+        dx = p[0] - o->pos.x;
+        dy = p[1] - o->pos.y;
+        pd->x = dx;
+        pd->z = dz;
+        pd->y = dy;
+        { f32 dw1; pd->w = dw1; }
+        o->pos.x = s->x;
+        o->pos.y = s->y;
+        o->pos.z = s->z;
+        o->pos.w = s->w;
+    } else {
+        { f32 dw2; d.w = dw2; }
+        d.x = 0.0f;
+        d.y = 0.0f;
+        d.z = 0.0f;
+    }
+    k = 1.0f;
+    {
+        int n = o->x8;
+        if (n > 0) {
+            k = (o->x4 - k) * ((f32)n / (f32)o->xc) + k;
+            o->x8 = n - 1;
+        }
+    }
+    {
+        int left = o->x34;
+        int i;
+        for (i = 0; left && i < 8; i++) {
+            G28 *g = &o->a50[i];
+            if (wof(o->a50[i].h) != 0xffffffff) {
+                left--;
+                if (!fn_801fd21c(g, &d, arg, k, f)) {
+                    inv(g->h);
+                    o->x34--;
+                }
+            }
+        }
+    }
+    {
+        int left = o->x38;
+        int i;
+        for (i = 0; left && i < 8; i++) {
+            G2c *g2 = &o->a190[i];
+            if (wof(o->a190[i].h) != 0xffffffff) {
+                left--;
+                if (!fn_801fb98c(g2, &d, o->x40 + 0x1c, arg, k, f)) {
+                    inv(g2->h);
+                    o->x38--;
+                }
+            }
+        }
+    }
+    if (o->x0) {
+        int left = o->x3c;
+        int i;
+        for (i = 0; left && i < 8; i++) {
+            G28 *g3 = &o->a2f0[i];
+            if (wof(o->a2f0[i].h) != 0xffffffff) {
+                left--;
+                if (!fn_801fd1e8(g3, &d, arg, k, f)) {
+                    inv(g3->h);
+                    o->x3c--;
+                }
+            }
+        }
+    }
+    if (!o->x28) {
+        f32 py, px, pz;
+        fn_80191fe4(o->x48);
+        if (++o->x30 >= o->x48->n) o->x30 = 0;
+        {
+            V4 *t = o->x20;
+            if (t) {
+                t->x = 0.0f;
+                t->y = 0.0f;
+                t->z = 0.0f;
+                t->w = ww;
+            }
+        }
+        fn_801921fc(&p, o->x48, o->x30);
+        s3p_(&px, &py, &pz, o->pos.x + p.x, o->pos.y + p.y, o->pos.z + p.z);
+        if (o->x34 < 8) {
+            int i;
+            for (i = 0; i < 8; i++) {
+                if (wof(o->a50[i].h) == 0xffffffff) {
+                    G28 *g = &o->a50[i];
+                    T *h;
+                    char *em = o_emitter(o, 0);
+                    g->id = fn_801f8c24(o->x430->a, o->x430->b, g->d);
+                    h = g_h(g);
+                    { int ix = fn_80206140(&sda_m6630, 0, 2); char *c = h->arr; c += h->idx << 2; fn_8019a8f8(em, ix, c + 0x100); }
+                    place(&g->h, px, py, pz);
+                    o->x34++;
+                    {
+                        V4 *t = o->x20;
+                        if (t) {
+                            t->x = px;
+                            t->y = py;
+                            t->z = pz;
+                            t->w = ww;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+        if (o->x38 < 8 && fn_80206140(&sda_m6630, 0, 10) == 0) {
+            int i;
+            for (i = 0; i < 8; i++) {
+                if (wof(o->a190[i].h) == 0xffffffff) {
+                    G2c *g = &o->a190[i];
+                    Tab *tb = o_tab(o);
+                    g->x28 = 15.0f * fn_80206100(&sda_m6630);
+                    g->id = fn_801f8c24(tb->c, tb->d, g->d);
+                    place(&g->h, px, py, pz);
+                    o->x38++;
+                    break;
+                }
+            }
+        }
+        if (o->x0 && o->x3c < 8 && fn_80206140(&sda_m6630, 0, 5) == 0) {
+            int i;
+            for (i = 0; i < 8; i++) {
+                if (wof(o->a2f0[i].h) == 0xffffffff) {
+                    G28 *g = &o->a2f0[i];
+                    char *em = o_emitter(o, 1);
+                    T *h;
+                    g->id = fn_801f8c24(o->x430->e, o->x430->f, g->d);
+                    h = g->h;
+                    { bf4o_33(h, em); }
+                    place(&g->h, px, py, pz);
+                    o->x3c++;
+                    break;
+                }
+            }
+        }
+    }
+    {
+        u8 r = 0;
+        if (o->x28 && !o->x34 && !o->x38 && !o->x3c) r = 1;
+        return r;
+    }
+}
 ```

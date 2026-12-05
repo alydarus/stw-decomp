@@ -206,6 +206,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80017e34,145,0,0,1,0,0,0,1,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=5 sites; machine_tuned=draft:FP/smN2B13_80017e34.cpp
 80018078,31,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=7 sites; pseudo_c=4 reg-named vars, 1 goto"
 800180f4,184,0,0,0,1,0,0,0,1,1,0,0,hacked,unnamed+raw,volatile=if (*(volatile int *)&x1c != o->state || o->t2 != o->x310->s; raw_fields=7 sites
+800183d4,528,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=18 sites
 80018c14,17,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80018c58,136,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80018e78,210,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
