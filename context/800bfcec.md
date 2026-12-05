@@ -6,9 +6,9 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## What has been tried
 
-18 logged attempts, best logged about 92.7% (older attempts may have used now-banned tricks).
+19 logged attempts, best logged about 92.7% (older attempts may have used now-banned tricks).
 
-> near 92.7 (draft, missing //@ header; copy <draft>): REG-only, both residual groups show the SAME rotation DOL r4,r5,r6 -> ours r5,r6,r4 (uv Set block and x180 block) = probably one allocator-order cause, not local. NEG: Set via &uv[off]+j / C4* SetC (34.8), x180 as array index forms (79.8), q built in 3 steps (76.4), VBlk *d local (92.7 flat)
+> 92.7 -> 93.3: Set() reads c->r, c->g into u8 locals before the stores (first byte r4 like DOL). Left: colour address r6 vs DOL r5 + 0x180 block d/off/0 regs. NEG: C4 *c local pointer, *(C4*)=*c (41.6), address via j4 forms (89-91), q block moved/one-expression (stbx), fw before Set
 
 ## Called by (1)
 
@@ -233,10 +233,10 @@ asm u32 __cvt_fp2unsigned(__REGISTER f64 d);
 
 ## Best clean draft so far
 
-Logged result: near 92.7 (vf2t draft, missing //@ header; copy cl47t/p0.c): REG-only, both residual groups show the SAME rotation DOL r4,r5,r6 -> ours r5,r6,r4 (uv Set block a
+Logged result: 92.7 -> 93.3: Set() reads c->r, c->g into u8 locals before the stores (first byte r4 like DOL). Left: colour address r6 vs DOL r5 + 0x180 block d/off/0 regs. NE
 
 ```cpp
-//@ 800bfcec
+//@ 800bfcec fn_800bfcec
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -250,7 +250,7 @@ typedef struct { f32 x, y, z; } V3;
 extern const C4 D_802f60a8[];
 u32 fn_800bffb4(u32 num, f32 scale);
 extern const float sda2_m68cc;
-static inline void Set(u8 *b, const C4 *c) { b[0] = c->r; b[1] = c->g; b[2] = c->b; b[3] = c->a; }
+static inline void Set(u8 *b, const C4 *c) { u8 r = c->r; u8 g = c->g; b[0] = r; b[1] = g; b[2] = c->b; b[3] = c->a; }
 
 /* 800bfcec: emit the digits of num right to left as glyph quads; returns the width */
 u32 fn_800bfcec(Text *o, u32 num, C4 *col, V3 *pos, int u, int align, f32 scale)
