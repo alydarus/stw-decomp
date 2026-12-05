@@ -6540,6 +6540,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8021a588,21,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8021a5dc,245,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=11 sites; pseudo_c=5 reg-named vars, 0 goto"
 8021a9b0,440,0,0,0,1,0,0,1,1,1,1,0,hacked,unnamed+raw,"volatile=s = lo = *(volatile f32 *)&D_803dff94.f20;; raw_fields=28 sites; pseudo_c=3 reg-named vars, 0 goto; machine_tuned=note:n2anneal|log:n2_mut_log.jsonl"
+8021b090,246,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=3 sites; pseudo_c=3 reg-named vars, 0 goto"
 8021b468,262,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=7 sites; pseudo_c=3 reg-named vars, 0 goto"
 8021b880,218,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=17 sites; pseudo_c=3 reg-named vars, 0 goto"
 8021bbe8,19,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites

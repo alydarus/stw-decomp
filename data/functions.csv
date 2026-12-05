@@ -6804,7 +6804,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8021a588,21,FUN_8021a588,exact,,FUN_8021a588,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 8021a5dc,245,fn_8021a5dc,exact,,fn_8021a5dc,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8021a9b0,440,fn_8021a9b0,exact,,fn_8021a9b0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
-8021b090,246,FUN_8021b090,nonexact,,,,
+8021b090,246,fn_8021b090,exact,,fn_8021b090,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8021b468,262,fn_8021b468,exact,,fn_8021b468,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8021b880,218,fn_8021b880,exact,,fn_8021b880,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8021bbe8,19,FUN_8021bbe8,exact,,FUN_8021bbe8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
