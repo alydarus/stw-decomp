@@ -5285,6 +5285,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801b8dbc,39,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=4 sites; pseudo_c=11 reg-named vars, 3 goto"
 801b8e58,32,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=2 sites; pseudo_c=6 reg-named vars, 1 goto"
 801b8ed8,60,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=draft:FP/smNR19_801b8ed8.c
+801b8fc8,259,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=6 sites; unset_read=READS UNSET
 801b93d4,19,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 801b9420,79,0,0,0,1,0,0,0,0,0,0,0,hacked,named,"volatile=void *x1(void *, int); void y1(void *, int, int); void fin(v"
 801b955c,4,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites

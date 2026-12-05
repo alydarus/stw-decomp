@@ -220,7 +220,6 @@ addr,tries,best,note
 801a802c,11,94.8,"flat 89.6 clean: ID::get() member inline (with/without id local) 88.7/89.6, hi via local + lo direct (and reverse) 89.6, key local 88.7, all-direct 88.7; DOL id base r11 vs ours r9 (h/v element temps r9/r10)"
 801a855c,4,37.0,"not worked (NR32 draft 12.7 eq / 269 w, 88.0 soup; frame and saved-reg count differ)"
 801a89a8,7,31.0,"improved clean 0.9 -> 4.8 (1384 -> 1385/1385 words): param int n (DOL clrlwi r6 at the fn_801a855c(u16) call, n kept in r14) + lerp helpers take int n. Left: frame 0x580 vs DOL 0x570 shifts every stack offset (16 B extra, spill area); not rewritten further"
-801b8fc8,9,91.1,"EXACT clean 100.0 (fptry + argcheck ok + chk ok + vn2 0) but --rec GATE REFUSED machine_tuned: path regex hits ""_best."" in my own scratch file name (hand draft, not permuter output); NOT recorded, needs tracker rec. Lever: real V4::withLen(l) member { V4 r; f32 s = l / len(); r.x = x*s; r.y = y*s; r.z = z*s; return r; } replaces mf1id identity on k1; fs/fc float sin/cos wrappers (precedent in game/)"
 801bcfd4,9,99.1,"flat 99.1: s->a load r3 vs DOL r5 (r3/r4 still busy in DOL); on(A*) / who(S*) accessors 99.1, whole first test as inline 5.1"
 801c0bc8,7,76.4,"cmpscan hit (fcmpu const,f0 vs DOL f0,const at 475: NaN-class inline result vs sda2 const), 66% draft, not worked"
 801c2de4,12,77.9,"77.9 (draft not clean: one-trip for z<1 loop, char* casts, np/dp steering)"
@@ -229,7 +228,7 @@ addr,tries,best,note
 801c8d60,5,95.2,"flat 95.2 clean: twin 801c8a80 Turn() shape (ang/cur block, d=wrap(ang-cur), d=wrap(d+cur)) 94.8; ns=-step local 95.2; r result local 93.9; a+=d 94.3; wrap(t-a) one-liner 95.2; uninit decl orders 94.3-94.8"
 801ca6f4,19,99.5,"near 99.5 (flat). DOL nz = ez*inv in NEW f2 (not ez's f5), nx f1, inv f0. NEG: nx+nz both new (inv->f1, 99.0; all 6 decl orders same), ex/ez both in place (99.0), nz-first stmt order, inline ez*inv / ex*inv in the compare, d2 = 1/d2, function-scope inv, dot2() inline, V3 nv ctor/operator*, swapped dot terms: 98.8-99.0"
 801cad60,12,98.0,not worked (76.1 permuter soup; needs clean rewrite)
-801cb2bc,19,98.8,"not started (spawned 23:10 ET, brief stop 23:15 ET)"
+801cb2bc,20,98.8,"flat 98.8: nz stored in dy/dot/dz (web split, identical), inv*dx operand order 98.8, dot nz-term first (nz->f0 nx->f1), no nx/nz 98.8; allocator reuses dying first operand reg; DOL nz=f1 implies inv live past nz def"
 801ce1e4,12,97.9,"flat 97.9 clean (<draft>): else-branch inv f9 / sda_m7d40 f4 vs DOL f4/f9 (DOL fdivs f4,f0,f4 = inv takes l's register). NEG cl70: extern const sda, o= before inv, pm store order z,y,x (95.3), l = 1/l in place, block-local k, no (f32) casts (46.6)"
 801da984,11,78.8,not worked (best draft 78.8 uses #pragma opt_common_subs off = banned; 538 w)
 801de6e0,10,90.4,not worked (N2 owned C++ 90.4; twin best 80150a2c 0.36)
@@ -311,7 +310,7 @@ addr,tries,best,note
 802892f8,9,96.5,"near 96.5 (soup only; needs steering ptr new_var=&p->x1e; clean rewrites from twin 80293a18 shape 92.6, decl/stmt orders flat)"
 8028970c,13,96.7,"skipped: wrong code 11.5 (static init, missing call)"
 8028b790,16,99.6,near 99.6 unchanged (<draft>; 1 word fadds x18+tz operand/colour); not reworked beyond diff check (CL52 NEG list ~450 forms)
-8028bc64,12,84.1,"near clean 76.2 -> 78.7 op 95.1 (ang = 0.157f*Rand()+0.1f; ang = 0.008f*ang; fixes in-place fmadds; left FPR colours: RandS product f1/2.0 in f0, k f4, ang f29; RandS forms x6, decl orders x4, k/n splits flat)"
+8028bc64,13,84.1,"near clean 82.3 op 95.1 (+ x668 via block V4 t field copy incl unset t.w [CL50c]; left RandS f1/f0, k/lensq f5/f4, ang f29; k/ang/len splits, late C++ decls, y/z order flat)"
 8028f9c8,9,97.5,"skipped after look: 117 diff words (GPR+FPR colour wall over whole 475 w body, op 97.5), too large for a hand pass"
 80290f08,13,92.7,"67.3 -> 74.5 value-correct, no dummy local: u8 *c declared first (w4/c regs now DOL), (d + w2)[0]/(d + w2)[1] stores give add r4,r7,r8 [CL87a]; left = prologue schedule (DOL lis temp r4 after lha *y; ours lis first). NEG: e = d + w2, table local tab (70.9), off temp (60), sda in one cast (72.7), *y*w32, w2 = m*2"
-80291cd4,8,70.3,"not worked (twin of 8028f9c8, same LICM constant order)"
+80291cd4,9,70.5,clean (identity __wi/__wf removed) 70.5 op 96.4 (72.2 needs them); still has vx self-reassign + *(u32 *)&c2 cast - not recordable as-is; FPR colour wall + x/z/y store order in set4f; not worked further (time)
