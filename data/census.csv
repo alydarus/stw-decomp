@@ -8265,7 +8265,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802885cc,23,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80288628,28,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80288768,24,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
-802887c8,174,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
+802887c8,174,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,raw_fields=15 sites; steer_inline=review: copy local j = k only steers registers (issue #8)
 80288a80,65,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80288b84,38,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 80288c1c,47,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
