@@ -1,0 +1,106 @@
+/* fn_8002a328 @ 8002a328  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5, rewriting an earlier Gemini 4 Neon draft)
+ * Structural twin 800a2d3c (the same post with value 5, 146 words); related posts 8002a10c 800a2f84 800a31a0 801dfcc8:
+ * the diagnostic address and the value stored in the new slot's second word differ (here 4).
+ * Posts message type 8 on the combat manager's 10-slot ring
+ * (Character::combat_mgr, +0x548): the callers walk characters and pass character->combat_mgr and a Character.
+ * Ring code: RING_REL / RING_POSTR from include/match/FP/n17t/ring17.h, with the slot's first two words
+ * typed for this ring (the header's own float/int pair is the 80142994 ring); offsets as w6_types.h CombatManager.
+ * The navigator (CombatManager +0x104, w6_types.h; T_80125414 as in 801283a0) target test x2c_x98 is inline at multiple
+ * sites (80127750, 80128470, 8012895c, 801d86c0, 801283a0, ...). Its handle path
+ * calls vtable offset 0xb0 (slot 42, VO::s42 from the shared include/match/N1/vt.h) on the entity returned by
+ * EntityManager_get_entity_mapped: the default body 80012ac8 returns 0, Character's override 80049d40 returns this.
+ * The Xbox build makes the same call at +0xa8 (after FUN_00133390, the counterpart of 8006a218) and reads the result's u16 at +6
+ * (Character::uid). Here the result is only tested against 0. */
+//CPP
+#include "match/ctx.h"
+#include "match/N1/critical/ctx_crit.h"
+#include "match/N1/vt.h"
+#define RING17_STRUCTS
+#include "match/FP/n17t/ring17.h"
+
+/* Ring slot (0x14 bytes) as this ring uses it: the posting character and a value at +0, +4. */
+struct Slot { Character *sender; int arg; u8 isfree; u8 flag; u8 p[2]; int type; int listeners; };
+struct Ring { Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; };
+
+struct EntityManager;
+
+struct Nav_3c {
+    u8 : 4;
+    u8 b4 : 1; /* only bit 0x08 is read here */
+    u8 : 3;
+};
+
+/* Navigator (CombatManager +0x104, built by fn_80125414, 0xd0 bytes): +0x2c target, +0x3c bit 0x08 = target held
+ * by handle, +0x98 that handle (80125ba4 compares it with a character's uid). */
+struct T_80125414 {
+    u8 pad0[0x2c];
+    Character *x2c;
+    u8 pad30[0x3c - 0x30];
+    Nav_3c x3c;
+    u8 pad3d[0x98 - 0x3d];
+    u32 x98;
+    u8 pad9c[0xd0 - 0x9c];
+    inline void *x2c_x98();
+};
+
+struct CombatManager {
+    u8 x0;
+    u8 pad1[7];
+    Ring ring;
+    u8 pade0[0x24];
+    T_80125414 *navigator;
+};
+
+extern EntityManager D_8035b330;
+extern char D_802df758[];
+extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
+extern "C" void FUN_800e786c(CombatManager *, int, int, int);
+extern "C" int fn_8007bad8(const char *, ...);
+extern "C" void fn_8007bb7c(void);
+
+/* The release half of RING_REL, as an inline function: with the slot pointer declared inside the loop
+ * (as RING_REL does) the slot and ring pointers swap r4/r5 here; RING_POSTR below keeps the macro. */
+static inline void ring_rel(CombatManager *m, int type) {
+    Slot *t;
+    Ring *r = &m->ring;
+    int k;
+    for (k = 0; k < 10; k++) {
+        t = &r->slot[k];
+        if (t->isfree == 0 && t->type == type) {
+            t->isfree = 1;
+            t->type = 1;
+            t->flag = 0;
+            r->live -= 1;
+            break;
+        }
+    }
+}
+
+inline void *T_80125414::x2c_x98() {
+    if (x3c.b4) {
+        if (x98 != 0) {
+            return EntityManager_get_entity_mapped(&D_8035b330, x98)->s42();
+        }
+        return 0;
+    }
+    return x2c;
+}
+
+extern "C" void fn_8002a328(CombatManager *m, Character *c) {
+    Ring *r_;
+    Slot *s;
+    s8 i_;
+    s8 st_;
+    int k_;
+    if (m->x0 == 0) {
+        ring_rel(m, 8);
+    }
+    if (m->navigator->x2c_x98() == 0 && c != 0) {
+        FUN_800e786c(m, c->uid, 1, 0);
+    }
+    r_ = &m->ring;
+    RING_POSTR(8, D_802df758 + 0x172, s)
+    s->sender = c;
+    s->arg = 4;
+    s->flag = 1;
+}
