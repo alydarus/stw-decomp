@@ -1,0 +1,8 @@
+/* fn_8000e47c @ 8000e47c  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5; independent final review: GPT-6.1 Sol)
+ * Rewritten from its structural twin 80228514 (src/game/80200000-802fffff/80228514_Ent_TYPE_102_init.c), in the earlier public revision e42a817. */
+typedef struct { int x0, x4, x8; } S8000e47c;
+void fn_8000e47c(S8000e47c *dst, const S8000e47c *src) {
+    dst->x0 = src->x0;
+    dst->x4 = src->x4;
+    dst->x8 = src->x8;
+}
