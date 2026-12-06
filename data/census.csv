@@ -2424,7 +2424,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800e0768,11,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800e0794,11,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800e07c0,38,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-800e0858,5,0,0,0,1,0,0,1,1,0,1,0,hacked,unnamed+raw,"volatile=volatile int fn_800e0858(void); pseudo_c=2 reg-named vars, 0 goto; machine_tuned=variant:permuter|dir:permuted|header"
+800e0858,5,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=variant:permuter|dir:permuted|header
 800e086c,26,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 800e08d4,8,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 800e0b74,158,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=36 sites

@@ -50,7 +50,7 @@ Shares below are of the 9,591 matched functions and of their code. A function ca
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 15.1% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 394 | 4.1% | 9.1% |
-| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 199 | 2.1% | 5.2% |
+| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 198 | 2.1% | 5.2% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 153 | 1.6% | 5.6% |
 | `game_asm` | assembly in game code | 129 | 1.3% | 2.3% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 115 | 1.2% | 1.1% |
@@ -62,7 +62,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,956 | 72.5% | 78.0% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,147 | 53.7% | 64.6% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,465 | 15.3% | 16.4% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,464 | 15.3% | 16.4% |
 | `unset_read` | reproduces the original reading a variable that is never set | 115 | 1.2% | 4.2% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,695 | 17.7% | 16.2% |
 
