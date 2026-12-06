@@ -69,6 +69,49 @@ Made-with: AI-assisted (<model name>)
 Matches are credited per function in `data/credits.csv` with your handle and that tag. Existing matches are credited
 to alydarus (AI-assisted).
 
+## Rulings
+
+Decisions on grey areas, so you do not have to ask each time. New rulings are added here.
+
+**Your judgement in grey areas.** These rules cannot foresee every case. Where a construct is not clearly banned
+or clearly fine, use your judgement and decide yourself - you do not need to ask first - as long as you:
+
+1. state the evidence in a one-line comment in the file header (an address in the GC DOL or the Xbox build, the
+   call sites, a string, an SDK symbol), and
+2. say in the pull request which grey-area calls you made, in a few words each.
+
+The reviewer may still ask for a change, but a well-argued call in good faith will not be held against you.
+Only the banned list in `AGENTS.md` (asm, optimisation pragmas, non-hardware `volatile`, steering-only helpers,
+permuter output, undefined behaviour) stays absolute.
+
+**Constructs that look like steering.** A copy local, a cast, a type pun or an unread block is fine when the
+original binary (GC or Xbox) shows it was really there - cite where. Without such evidence it counts as a trick.
+(Issue #8: 800725d8 and 802096ac accepted, 801a5040 and 80071118 not.)
+
+**Constants and tables.** Static initialisers that write constants (palettes, tables) and data the code really
+uses are fine: they are facts of the binary, not copied assets. A string array is fine when the strings really
+sit in that unit's data in the original, in that order; an array that exists only to shift string addresses is
+banned padding. (Issue #6.)
+
+**Prototypes of callees.** A caller may declare an `extern` the way the binary proves it (a `u8` return when every
+call site tests only the low byte, an extra parameter that is really read), with a one-line comment citing the
+evidence. The callee's own source does not have to be fixed first. Keep address or type names where the names
+are only guesses. (Issue #14.)
+
+**Signatures of matched functions.** `data/signatures_800.csv`, `_801.csv` and `_802.csv` (by address range) list the declaration line of every matched function
+(no bodies). Type names in it are often local to that file (`O`, `Q`, `Tb`); what matters is the shape - pointer,
+integer or float, `const`, number of parameters. If your call site proves a different shape, say so in the pull
+request.
+
+**Names of static initialisers.** Keep the catalogue's name (`fn_<addr>`, or an existing `__sinit_b_<addr>_cpp`).
+The `__sinit_..._cpp` symbol the compiler emits is built from our file name, so it is not evidence of an
+original name. (PR #16.)
+
+**Unset reads.** Reading a value that is never set is allowed only where the original does it: mark it in the
+file and list it in the pull request (the maintainer adds it to `data/unset_reads.tsv`).
+
+**Rewrites of hacked functions.** A clean rewrite replaces the old file and is credited like a new match.
+
 ## Review
 
 1. CI runs the disc-free scan.
