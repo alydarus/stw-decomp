@@ -74,9 +74,7 @@ struct S_ret_8005cf7c {
     f32 x8;
 };
 
-struct S_80358f58 {
-    u8 pad0[0x10];
-};
+#include "include/s_80358f58.h"
 
 struct S_80365d8c {
     u8 pad0[0xa4];
