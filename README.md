@@ -49,7 +49,7 @@ Shares below are of the 9,578 matched functions and of their code. A function ca
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 15.2% |
-| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 400 | 4.2% | 9.2% |
+| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 399 | 4.2% | 9.2% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 212 | 2.2% | 5.3% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 159 | 1.7% | 5.8% |
 | `game_asm` | assembly in game code | 131 | 1.4% | 2.3% |
@@ -60,11 +60,11 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,940 | 72.5% | 77.9% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,140 | 53.7% | 64.6% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,484 | 15.5% | 16.6% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,942 | 72.5% | 77.9% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,141 | 53.7% | 64.6% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,481 | 15.5% | 16.5% |
 | `unset_read` | reproduces the original reading a variable that is never set | 115 | 1.2% | 4.2% |
-| fully readable | named, no raw offsets, no pseudo-C | 1,698 | 17.7% | 16.3% |
+| fully readable | named, no raw offsets, no pseudo-C | 1,696 | 17.7% | 16.3% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 
