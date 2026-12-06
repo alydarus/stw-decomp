@@ -1,0 +1,91 @@
+/* fn_8005d634 @ 8005d634  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; starting draft: upstream context best clean draft, 95.9)
+ * Find the pivot first. Search both remaining ranges, applying the vertical weight and the optional predicate before replacing the best candidate. */
+#include "match/ctx.h"
+
+struct T_8005d634 { char p[0x104]; void *x104; };
+struct O_8005d634 {
+    char p0[0x14];
+    f32 x14, x18, x1c;
+    char p20[0x233 - 0x20];
+    u8 b233_0 : 1, b233_1 : 1, b233_2 : 1, b233_3 : 5;
+    char p234[0x548 - 0x234];
+    T_8005d634 *x548;
+};
+struct L_8005d634 { O_8005d634 **x0; char p4[0xc]; u32 x10; };
+extern "C" {
+extern f32 sda2_m7310;
+extern f32 sda2_m730c;
+extern f32 sda2_m7308;
+u8 fn_8012b418(void *, O_8005d634 *);
+}
+
+static inline f32 inl_8005d634_b(O_8005d634 *a, O_8005d634 *b) {
+    f32 dy = a->x18 - b->x18;
+    f32 dy2 = dy * dy;
+    if (dy2 > sda2_m730c) {
+        f32 dx = a->x14 - b->x14;
+        f32 x2 = dx * dx;
+        dy = dy * sda2_m7308;
+        f32 dz = a->x1c - b->x1c;
+        f32 z2 = dz * dz;
+        return dy * dy + (x2 + z2);
+    } else {
+        f32 dx = a->x14 - b->x14;
+        f32 dz = a->x1c - b->x1c;
+        f32 x2 = dx * dx;
+        f32 z2 = dz * dz;
+        return dy2 + (x2 + z2);
+    }
+}
+
+static inline void inl_8005d634_a(const L_8005d634 *l, O_8005d634 *me, u32 &i) {
+    u32 n;
+    O_8005d634 **a;
+    n = l->x10;
+    a = l->x0;
+    for (i = 0; i < n; i++) {
+        if (me == a[i]) break;
+    }
+}
+
+extern "C" O_8005d634 *fn_8005d634(L_8005d634 *l, O_8005d634 *me) {
+    O_8005d634 **arr;
+    u32 n;
+    u32 i;
+    O_8005d634 *bo;
+    f32 best;
+    O_8005d634 *e;
+    u32 j;
+    int k;
+    inl_8005d634_a(l, me, i);
+    best = sda2_m7310;
+    arr = l->x0;
+    n = l->x10;
+    bo = 0;
+    for (j = i + 1; j < n; j++) {
+        e = arr[j];
+        if (!e->b233_2) {
+            f32 d = inl_8005d634_b(me, e);
+            if (!(best <= d)) {
+                if (!me->x548 || fn_8012b418(me->x548->x104, e)) {
+                    best = d;
+                    bo = e;
+                }
+            }
+        }
+    }
+    arr = l->x0;
+    for (k = i - 1; k > -1; k--) {
+        e = arr[k];
+        if (!e->b233_2) {
+            f32 d = inl_8005d634_b(me, e);
+            if (!(best <= d)) {
+                if (!me->x548 || fn_8012b418(me->x548->x104, e)) {
+                    best = d;
+                    bo = e;
+                }
+            }
+        }
+    }
+    return bo;
+}
