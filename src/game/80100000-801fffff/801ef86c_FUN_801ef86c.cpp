@@ -1,0 +1,71 @@
+/* FUN_801ef86c @ 801ef86c  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* GC 801ef920 stores unset f3 in pos.w; Xbox 1ad6f4..714 assigns 16 bytes and returns a copy by value. */
+/* Target update: while the target is attached (flag bit 0), validate the entity handle (+0x10 pointer, +0x14 id
+ * against the entity's u16 id at +6); a dead handle clears flag bit 1 and the pointer. Unless the entity is in
+ * state 0x47, the target becomes a fixed point: the translation of the entity's current bone matrix (bone index
+ * +0x62a of the skeleton, falling back to +0x624 when out of range; the static matrix D_803cc888 without a
+ * skeleton), then the handle and flag bit 0 are cleared. Xbox pair 0x101e60 (first call of 0x102650, pair of
+ * fn_801ee918): same tests (Xbox bits 0/1 of +0x19 = GC MSB-first bitfields), row +0x30 copied through the V4
+ * assignment 0x1ad6f0. On GC the translation is a column built with the 3-argument V4 constructor, so w is the
+ * never-written register f3 (the "f32 f3" of the published signature). Same bone lookup as fn_801a00f8. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct V4 {
+    float x, y, z, w;
+    V4(float a, float b, float c) : x(a), y(b), z(c) {}
+    V4 operator=(const V4 &r) { x = r.x; y = r.y; z = r.z; w = r.w; return *this; }
+};
+
+struct Mtx {
+    float m[4][4];
+    V4 trans() const { return V4(m[0][3], m[1][3], m[2][3]); }
+};
+
+extern Mtx D_803cc888; /* used when the entity has no skeleton */
+
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+#include "include/health_generated.h"
+#include "include/character_generated.h"
+
+struct Ent : Character {
+    const Mtx &bone() const
+    {
+        if (!skeleton)
+            return D_803cc888;
+        u8 i = skeleton->bone_map[6];
+        if (i >= skeleton->bone_count)
+            i = skeleton->bone_map[0];
+        return static_cast<Mtx *>(bone_matrices)[i];
+    }
+};
+
+struct Tgt {
+    V4 pos;
+    Ent *x10;
+    u32 x14;
+    u8 x18;
+    u8 b0 : 1;
+    u8 b1 : 1;
+    u8 b2 : 6;
+};
+
+extern "C" void FUN_801ef86c(Tgt *t)
+{
+    if (!t->b0)
+        return;
+    if (t->x10 && t->x14 != t->x10->uid)
+        t->x10 = 0;
+    if (!t->x10) {
+        t->b1 = 0;
+        t->x10 = 0;
+        return;
+    }
+    if (t->x10->activity.id == 0x47)
+        return;
+    t->pos = t->x10->bone().trans();
+    t->x10 = 0;
+    t->b0 = 0;
+}

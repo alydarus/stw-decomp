@@ -1,0 +1,65 @@
+/* fn_801eeb10 @ 801eeb10  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* The same int-to-byte alliance helper is recorded for 80035d04. GC 801eeb48..58 tests the target-team word against the owner-team bit; 801eeb78..a8 rejects the set flags, as in Xbox 101b49..7f. */
+/* Returns the first live, targetable entity of the owner's list that the alliance table lets `me` attack.
+ * Xbox pair 0x101b20 (called from 0x102650, pair of fn_801ee918): count loaded once, result cleared first, s8 counter,
+ * alliance word table indexed by the entity's team byte, then four flag bits (Xbox masks 0x10/+0x213, 3/+0x20c,
+ * 2/+0x20b = GC MSB-first bitfields at +0x23b, +0x234 (two), +0x233). The 0x3fc mask on the team index (rlwinm, not
+ * slwi) needs the int parameter narrowed to u8 inside the helper; the DOL reloads the element through the accessor
+ * (lwzx reused, no extra extsb at the loop top), hence get(i) at each use. */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned int u32;
+
+struct T {
+    char x0[0x232];
+    u8 team;
+    u8 b233_0 : 1;
+    u8 dead : 1;
+    u8 b233_2 : 6;
+    u8 b234_0 : 1;
+    u8 b234_1 : 1;
+    u8 b234_2 : 6;
+    char x235[6];
+    u8 b23b_0 : 4;
+    u8 untargetable : 1;
+    u8 b23b_5 : 3;
+};
+
+struct P {
+    char x0[0x570];
+    T **x570;
+    char x574[0xc];
+    int x580;
+    T *get(int i) { return x570[i]; }
+};
+
+extern u32 D_8038ca98[];
+
+static inline bool attack_mask(int a, int b) { return D_8038ca98[(u8)a] & (1u << b); }
+
+static inline bool targetable(T *me, T *e)
+{
+    if (!attack_mask(e->team, me->team))
+        return false;
+    if (e->untargetable)
+        return false;
+    if (e->b234_1)
+        return false;
+    if (e->b234_0)
+        return false;
+    if (e->dead)
+        return false;
+    return true;
+}
+
+extern "C" T *fn_801eeb10(void *o, P *p, T *me)
+{
+    T *r = 0;
+    for (s8 i = 0; i < p->x580; i++) {
+        if (p->get(i) && targetable(me, p->get(i))) {
+            r = p->get(i);
+            break;
+        }
+    }
+    return r;
+}
