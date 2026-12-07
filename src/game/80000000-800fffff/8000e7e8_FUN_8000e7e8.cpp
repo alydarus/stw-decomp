@@ -1,0 +1,28 @@
+/* FUN_8000e7e8 @ 8000e7e8  EXACT GC/2.7 (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5)
+ * Walks the list from *first to *last (next at +0x40) and stores the node equal to n, or *last, at *ret.
+ * Written from the binary (no twin with this shape).
+ * GC caller 8000ae0c..8000ae20 passes the address of the result in r3 and reloads the returned node from the stack.
+ */
+#include "match/ctx.h"
+
+extern "C" {
+
+/* list node, next at +0x40 */
+typedef struct N8000e7e8 {
+    char p0[0x40];
+    struct N8000e7e8 *x40;
+} N8000e7e8;
+
+void FUN_8000e7e8(N8000e7e8 **ret, N8000e7e8 *n, N8000e7e8 *const *first, N8000e7e8 *const *last) {
+    N8000e7e8 *p = *first;
+    N8000e7e8 *end = *last;
+
+    for (; p != end; p = p->x40) {
+        if (n == p) {
+            *ret = p;
+            return;
+        }
+    }
+    *ret = end;
+}
+}
