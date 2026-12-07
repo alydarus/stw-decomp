@@ -1,0 +1,58 @@
+/* fn_8016b270 @ 8016b270  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; Xbox helper 0x25740)
+   AI-generated. Casts a segment from the second object's position to the first one's position plus the bone offset
+   and, if it crosses the plane at +0x60, passes the hit point on to fn_8016ae84.
+   The plane test is the Xbox helper 0x25740 written inline: den = n.dot(d) (0x1ad4d0); den == 0 prints a message
+   (string 0x281ba0) and fails; t = -(n.dot(q) - (w + off)) / den (the Xbox multiplies by -1/den); out = q + t * d
+   (0x1adb00, 0x1ad720, 0x1ad6f0 with its 4-field copy, so the result's w is never written, as in the DOL).
+   GC 8016b2b8/e8 dispatches +0x98 on two objects; both return xyz through r3, as at 8016b200..22c.
+   At 8016b364 the fourth output word comes from unsupplied f31. The final destination is a vector:
+   8016b144..150 writes all four components, and caller 8016b18c..1b8 adjusts xyz. */
+typedef unsigned char u8;
+typedef float f32;
+struct V4 {
+    f32 x, y, z, w;
+    V4(f32 px, f32 py, f32 pz) : x(px), y(py), z(pz) {}
+    V4() {}
+    V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    V4 operator-(const V4 &v) const { return V4(x - v.x, y - v.y, z - v.z); }
+    V4 operator+(const V4 &v) const { return V4(x + v.x, y + v.y, z + v.z); }
+    f32 dot(const V4 &v) const { return x * v.x + y * v.y + z * v.z; }
+};
+inline V4 operator*(f32 s, const V4 &v) { return V4(v.x * s, v.y * s, v.z * s); }
+struct Plane {
+    V4 n;
+    bool hit(const V4 &q, const V4 &d, V4 *out, f32 off) const;
+};
+extern "C" char D_802fdc60[];
+extern "C" void fn_8007bad8(const char *, ...);
+inline bool Plane::hit(const V4 &q, const V4 &d, V4 *out, f32 off) const
+{
+    f32 den = n.dot(d);
+    if (0.0f == den) {
+        fn_8007bad8(D_802fdc60 + 0x172);
+        return false;
+    }
+    f32 t = -(n.dot(q) - (off + n.w)) / den;
+    *out = q + t * d;
+    return true;
+}
+struct W {
+    virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03(); virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07(); virtual void slot08();
+    virtual void slot09(); virtual void slot10(); virtual void slot11(); virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15(); virtual void slot16(); virtual void slot17();
+    virtual void slot18(); virtual void slot19(); virtual void slot20(); virtual void slot21(); virtual void slot22(); virtual void slot23(); virtual void slot24(); virtual void slot25(); virtual void slot26();
+    virtual void slot27(); virtual void slot28(); virtual void slot29(); virtual void slot30(); virtual void slot31(); virtual void slot32(); virtual void slot33(); virtual void slot34(); virtual void slot35();
+    virtual V4 *pos();
+};
+struct N { char p[0x24]; V4 x24; };
+struct A { char p[0x58]; N *x58; };
+struct O { char p[0x20]; A *x20; V4 x24; V4 x34; W *x44; W *x48; char p4c[0x60 - 0x4c]; Plane x60; };
+extern "C" void fn_8016ae84(const V4 *, const V4 *, const V4 *, V4 *);
+extern "C" void fn_8016b270(O *o, int b, V4 *out);
+void fn_8016b270(O *o, int b, V4 *out)
+{
+    V4 v;
+    N *n = o->x20->x58;
+    V4 a = *o->x48->pos() + n->x24;
+    V4 *q = o->x44->pos();
+    if (o->x60.hit(*q, a - *q, &v, 0.0f)) fn_8016ae84(&o->x24, &o->x34, &v, out);
+}
