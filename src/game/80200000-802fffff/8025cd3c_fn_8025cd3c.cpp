@@ -1,0 +1,100 @@
+/* fn_8025cd3c @ 8025cd3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+   AI-generated. Trail start: clears +0x3c, calls fn_80066840, takes the camera position and yaw
+   (sda_m62a8->cam, two separate reads of the global as in the DOL), records a trail point and stores the owner.
+   GC 8025cda4..cec4 and 8025ca00..cb20 implement the same 73 instructions with different object registers and branch encodings:
+   the yaw is read back right after the store, the point is added on the first call or
+   when the stored point is 0.5 away in x/z, every fourth tick fn_80213198 is called with the yaw.
+   As an inline the yaw reload and the shared zero in r4 come out by themselves (no volatile, no pragma);
+   `i` declared before `add` and `n` as int give the DOL registers (A/B: 4 and 11 words without each).
+   The head test compares the incremented index with the old one, exactly as the DOL does (cmplw after clrlwi).
+   .sdata2 values checked in the DOL: 0.0, 0.25, 1.0.
+   Xbox 9ba6b..7b supplies scale, position, kind, zero and yaw to 151c40. GC 802131ec/f4 returns a word or -1. */
+#include "match/ctx.h"
+
+struct V4 {
+    f32 x, y, z, w;
+};
+
+struct Body {
+    char p0[0x14];
+    V4 pos;
+    char p24[0x50 - 0x24];
+    f32 yaw;
+};
+
+struct Game {
+    char p0[0xc8];
+    Body *cam;
+};
+
+struct Trail {
+    char p0[0x20];
+    V4 pos;
+    f32 yaw;
+    f32 x34;
+    Body *owner;
+    u8 x3c;
+    char p3d[3];
+    V4 point[50];
+    f32 time[50];
+    u16 head;
+    char p42a[2];
+    u8 tick;
+    u8 wrapped;
+    u8 started;
+};
+
+extern "C" Game *sda_m62a8;
+extern "C" char *sda_m69c0;
+extern "C" f32 D_80360434[];
+extern "C" void fn_80066840(Trail *);
+extern "C" int fn_80213198(void *, f32, V4 *, int, int, f32);
+
+static inline void record(Trail *t)
+{
+    u16 i;
+    u8 add = 0;
+    f32 h = t->yaw;
+    if (!t->started) {
+        t->wrapped = 0;
+        t->head = 0;
+        t->started = 1;
+        add = 1;
+        t->tick = 4;
+    } else {
+        i = t->head;
+        V4 *p = &t->point[i];
+        f32 dz = p->z - t->pos.z;
+        f32 dx = p->x - t->pos.x;
+        if (dx * dx + dz * dz >= 0.25f) {
+            add = 1;
+        } else {
+            int n = i + 1;
+            t->head = n;
+            if ((u16)n >= i) {
+                t->head = 0;
+                t->wrapped = 1;
+            }
+        }
+    }
+    if (add) {
+        t->point[t->head] = t->pos;
+        t->time[t->head] = D_80360434[0];
+    }
+    t->tick++;
+    if (t->tick >= 4) {
+        fn_80213198(sda_m69c0 + 0x188, 1.0f, &t->pos, 6, 0, h);
+        t->tick = 0;
+    }
+}
+
+extern "C" void fn_8025cd3c(Trail *t, Body *owner)
+{
+    t->x3c = 0;
+    fn_80066840(t);
+    t->x34 = 0.0f;
+    t->pos = sda_m62a8->cam->pos;
+    t->yaw = sda_m62a8->cam->yaw;
+    record(t);
+    t->owner = owner;
+}
