@@ -1,0 +1,89 @@
+/* fn_8006b580 @ 8006b580  EXACT GC/2.7 - AI-generated (Claude Opus 5.5)
+ * Flushes the deferred message queue: two parallel ring arrays (receiver id, value) of 2000 entries. Each message is
+ * delivered to receivers[id]->receive(value) unless blocked (player flag, cutscene, not ready, disabled); while
+ * `deferring` is set the message is pushed back at the tail instead.
+ * Evidence:
+ * - ids/values are Arr<u32,2000> members: the DOL forms `add r4,this,i*4` and stores at +0x48 / +0x1f88.
+ * - GC 80066f40 also delivers id/value; Xbox 133f2b..47 pushes the two array elements for 133e50.
+ * - 800dc374 reads the external cutscene object at +0x7c; 8028ed24 reads its object argument at +0x30.
+ * - step(): the DOL stores the incremented index, then the index modulo 2000, without reloading it.
+ * - receive() is the virtual at slot +0x18; the earlier slots are placeholders. */
+#include "match/ctx.h"
+
+template <class T, int N> struct Arr {
+    T m[N];
+    T &operator[](unsigned int i) { return m[i]; }
+};
+
+struct Bits {
+    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
+};
+
+/* Only slot +0x18 is used here; the earlier slots are placeholders. */
+struct Receiver {
+    virtual void s08();
+    virtual void s0c();
+    virtual void s10();
+    virtual void s14();
+    virtual void receive(u32 value);
+};
+
+struct Player {
+    char p0[0x233];
+    Bits f233;
+};
+
+struct Cutscene;
+struct UpdateObject;
+
+struct Dispatch {
+    char p0[9];
+    u8 enabled;
+    char pa[2];
+    Receiver **receivers;
+    char p10[0x48 - 0x10];
+    Arr<u32, 2000> ids;
+    Arr<u32, 2000> values;
+    u32 tail;
+    u32 head;
+    u8 deferring;
+    u8 pd1;
+    u8 ready;
+    u8 flushing;
+};
+
+extern "C" {
+extern Player *sda_m7708;
+extern Cutscene D_8038d3c8;
+u8 fn_800dc374(Cutscene *);
+void fn_8028ed08(UpdateObject *);
+}
+
+static inline void step(u32 &i) {
+    u32 n = ++i;
+    i = n % 2000;
+}
+
+static inline void deliver(Dispatch *d, u32 id, u32 value) {
+    if (id && !sda_m7708->f233.m40 && !fn_800dc374(&D_8038d3c8) && d->ready && d->enabled) {
+        if (d->deferring) {
+            d->ids[d->tail] = id;
+            d->values[d->tail] = value;
+            step(d->tail);
+        } else {
+            d->receivers[id]->receive(value);
+        }
+    }
+}
+
+extern "C" void fn_8006b580(Dispatch *d, UpdateObject *arg) {
+    d->deferring = 0;
+    d->flushing = 1;
+    while (d->head != d->tail) {
+        deliver(d, d->ids[d->head], d->values[d->head]);
+        step(d->head);
+    }
+    fn_8028ed08(arg);
+    d->deferring = 1;
+    d->flushing = 0;
+}
