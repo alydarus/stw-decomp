@@ -1,0 +1,113 @@
+/* fn_8003986c @ 8003986c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+   AI-generated. Clean C++ rewrite of the opt_propagation/opt_lifetimes/opt_common_subs-off register
+   transliteration (no pragmas): update of a grab between two fighters.
+   Evidence:
+   - release() is the same block three times in the DOL (clear flag 0x40 at +0x1c; x50 -> holder flag 0x10 at
+     +0x239; fn_800666ac(this); fn_800440ec(f, f->x554, 1) when still held by this): one inline member.
+   - engaged() (react flags 0x20 || 0x40 into a u8, li/li/clrlwi.) always reads the byte relative to the fighter
+     (lbz 0x24c(f)), so it is a Fighter member; the state reads go through `React *r = &f->react` (addi first,
+     load folded to 0x254 by the peephole) and r is the call argument.
+   - 80021bb4/80021bd0 read React +0x0c/+0x80. The second argument to 800440ec is a pointer (lwz +0x18 at 80044140).
+   - Xbox 934ea/93562/9356f call the same release routine at 90660.
+   - 3.0f checked by hand in .sdata2 (r2-0x7c18); dt = D_80360434[1]. */
+#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+
+struct Bits {
+    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
+};
+
+struct Action;
+
+struct React {
+    Bits b0;
+    Bits b1;
+    u8 p2[6];
+    int state;
+    u8 p0c[0x84 - 0x0c];
+};
+
+struct Stats {
+    u8 p0[0x1a];
+    s16 x1a;
+};
+
+struct Grab;
+
+struct Fighter {
+    u8 p0[0xc0];
+    Stats *stats;
+    u8 pc4[0x234 - 0xc4];
+    Bits f234;
+    u8 p235[0x239 - 0x235];
+    Bits f239;
+    u8 p23a[0x24c - 0x23a];
+    React react;
+    u8 p2d0[0x53c - 0x2d0];
+    Grab *holder;
+    u8 p540[0x554 - 0x540];
+    Action *x554;
+    u8 engaged() {
+        u8 r = 0;
+        if (react.b0.m20 || react.b0.m40) r = 1;
+        return r;
+    }
+};
+
+extern "C" {
+extern f32 D_80360434[];
+void fn_800666ac(Grab *g);
+void fn_800440ec(Fighter *f, Action *a, int b);
+void fn_80021b9c(React *r);
+void fn_800226bc(React *r, Fighter *by);
+void fn_80022718(React *r, Fighter *by);
+}
+
+struct Grab {
+    u8 p0[0x1c];
+    Bits flags;
+    u8 p1d[3];
+    Fighter *f;
+    u8 p24[0x50 - 0x24];
+    void *x50;
+    u8 p54[4];
+    Fighter *other;
+    f32 timer;
+    u8 x60;
+
+    void release() {
+        flags.m40 = 0;
+        Fighter *fi = f;
+        if (x50) fi->f239.m10 = 1;
+        fn_800666ac(this);
+        if (!flags.m40 && fi->holder == this) fn_800440ec(fi, fi->x554, 1);
+    }
+};
+
+extern "C" void fn_8003986c(Grab *g)
+{
+    if (g->x60) {
+        g->release();
+    } else if (g->f->engaged()) {
+        if (g->other->stats->x1a <= 0) {
+            g->timer += D_80360434[1];
+            if (g->timer > 3.0f && g->f->f234.m80) {
+                Fighter *f = g->f;
+                f->react.b0.m40 = 1;
+                f->react.b0.m08 = 1;
+                f->react.b1.m10 = 1;
+                fn_80021b9c(&g->f->react);
+                g->release();
+            } else if (!g->f->f234.m80) {
+                g->release();
+            }
+        } else {
+            React *r = &g->f->react;
+            if (r->state != 0x65 && g->f->engaged()) fn_800226bc(r, g->other);
+        }
+    }
+    Fighter *o = g->other;
+    if (o->stats->x1a > 0 && g->f->react.state == 0x65) {
+        React *r = &o->react;
+        if (r->state != 0x66 && o->engaged()) fn_80022718(r, g->f);
+    }
+}
