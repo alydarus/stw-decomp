@@ -1,0 +1,91 @@
+/* fn_8016c074 @ 8016c074  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+ * Same reader as 8016bdd8 without '.', converted with atoi; -1 when a comment is met and comments are
+ * not allowed. Structural twin 8016c5b4 in e42a817; Xbox shape as for 8016bdd8 (0x0009e550).
+ * GC vtable 803115f0 has the destructor at +8 (8000ba74) and the refill method at +0x20 (8000bee4); Xbox 0x9e550 calls the stream methods out of line.
+ * GC 8016c07c lis r3, -0x7fc4 references D_803c5b88.
+ * GC 8016c0a0 stb r0, -0x6b88(r13) references D_804790f8.
+ * GC 8016c2dc calls atoi at 802ce480.
+ */
+#include "match/ctx.h"
+
+/* character stream: +0x8 end of the loaded part, +0x10 end of data, +0x14 cursor; the virtual at +0x20 loads more */
+struct T8016c074 {
+    char p0[8];
+    char *x8;
+    char pc[4];
+    char *x10;
+    char *x14;
+    char p18[4];
+    /* vtable 0x803115f0 (vptr at +0x1c); the slot types are those the GC bodies show, as in 80188430 */
+    virtual ~T8016c074();                  /* +08 fn_8000ba74 */
+    virtual u8 xc_(u16 *, u8);           /* +0c FUN_8000b0e8 */
+    virtual u8 x10_();                   /* +10 FUN_8000bbc8 */
+    virtual u8 x14_();                   /* +14 fn_8000bc7c */
+    virtual u8 x18_(u8);                 /* +18 fn_8000c120 */
+    virtual u32 x1c_(void *, u32);       /* +1c fn_8000bcac */
+    virtual u8 x20_();                   /* +20 fn_8000bee4 */
+
+    bool at_end() { return x14 == x10; }
+    char next() {
+        if (x14 == x8 && !x20_()) {
+            return -1;
+        }
+        return *x14++;
+    }
+};
+
+extern "C" char D_803c5b88[];
+extern "C" bool D_804790f8;
+
+extern "C" int atoi(const char *);
+
+/* digits and '-' */
+static inline u8 c_num(char c) {
+    u8 r = 0;
+
+    if ((c >= '0' && c <= '9') || c == '-') {
+        r = 1;
+    }
+    return r;
+}
+
+extern "C" int fn_8016c074(void *self, T8016c074 *s, u8 comments, u8 *ok) {
+    char *p = D_803c5b88;
+
+    D_804790f8 = 0;
+    *p = s->next();
+    while (!s->at_end()) {
+        if (*p == '#') {
+            p = D_803c5b88;
+            if (!comments) {
+                *ok = 0;
+                return -1;
+            }
+            if (!D_804790f8) {
+                while (!s->at_end() && s->next() != '\n') {
+                }
+            }
+        }
+        if (c_num(*p)) {
+            break;
+        }
+        *p = s->next();
+    }
+    if (ok) {
+        *ok = 1;
+    }
+    while (!s->at_end()) {
+        if (!(c_num(*p))) {
+            break;
+        }
+        p++;
+        *p = s->next();
+    }
+    {
+        int last = *p;
+
+        *p = 0;
+        D_804790f8 = last == '\n';
+    }
+    return atoi(D_803c5b88);
+}
