@@ -1,0 +1,36 @@
+/* near2_801d878c @ 801d878c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+ * Without the object passed: clears the byte at +0x55 when +0x6c is set and the byte at +0x56 is clear. With it:
+ * +0x5c = 2 plus a random float from Rng_float on the generator at 0x80479650.
+ * Written from the binary (no twin with this shape). The only caller, fn_801d8698, passes a pointer it got from a
+ * virtual call, from +0x2c of an object, or 0; only its nullness is used here.
+ * GC 8020610c forwards the seed pointer: 8007c198/8007c1b4 load/store its word and 8007c1d0 returns the scaled result in f1.
+ * GC 801d87cc addi r3, r13, -0x6630 references D_80479650.
+ * GC 801d87d0 calls Rng_float at 80206100.
+ */
+#include "match/ctx.h"
+
+extern "C" {
+
+typedef struct {
+    char p0[0x55];
+    u8 x55;
+    u8 x56;
+    char p57[0x5c - 0x57];
+    f32 x5c;
+    char p60[0x6c - 0x60];
+    u32 x6c;
+} O801d878c;
+
+extern s32 D_80479650;
+extern f32 Rng_float(s32 *seed);
+
+void near2_801d878c(O801d878c *o, void *p) {
+    if (!p) {
+        if (o->x6c && !o->x56) {
+            o->x55 = 0;
+        }
+    } else {
+        o->x5c = 2.0f + Rng_float(&D_80479650);
+    }
+}
+}
