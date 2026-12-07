@@ -1,0 +1,72 @@
+/* fn_8014cbe8 @ 8014cbe8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
+/* Xbox pair 0xeb0d0: tests char_type against 0x43/0x27 and 0x44/0x27, then state +0x58 < 10, then the
+   z of the bone-6 position (Xbox 0x22d40 copies the matrix translation; GC reads only +0x2c, so the inline returns the
+   matrix) against -144; on success it sets state 9 (inlined there,
+   GC calls v1 = 8014ccc4) and +0x78 = 1.5. The two type tests are materialised bools in the DOL (li 0 / li 1 /
+   clrlwi.), hence the bool inlines. Bone lookup as in published caller 8014bad4, which declares fn_8014cbe8.
+   Names: char_type/skeleton/bone_matrices from include/include/character_generated.h, enum values from
+   game_enums.h; other fields keep their offsets. */
+#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+#include "include/health_generated.h"
+#include "include/character_generated.h"
+#include "include/game_enums.h"
+
+struct M44 {
+    f32 m[4][4];
+};
+
+extern "C" M44 D_803a89d0;
+
+struct HydraChr : Character {
+    bool type_43_or_27() const {
+        return char_type == CT_HYDRA_MOTHERHEAD || char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK;
+    }
+    bool type_44_or_27() const {
+        return char_type == CT_HYDRA_HEADLESS_NECK || char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK;
+    }
+    M44 *bone6_mtx() const {
+        M44 *mtx;
+        if (!skeleton) {
+            mtx = &D_803a89d0;
+        } else {
+            u8 b = skeleton->bone_map[6];
+            if (b >= skeleton->bone_count) {
+                b = skeleton->bone_map[0];
+            }
+            mtx = &((M44 *)bone_matrices)[b];
+        }
+        return mtx;
+    }
+};
+
+struct S_8014cbe8 {
+    u8 pad0[0x20];
+    HydraChr *x20;
+    u8 pad24[0x58 - 0x24];
+    s32 x58;
+    u8 pad5c[0x78 - 0x5c];
+    f32 x78;
+};
+
+extern "C" {
+void v1(S_8014cbe8 *t, int n);
+void fn_8014cbe8(S_8014cbe8 *self);
+}
+
+extern "C" void fn_8014cbe8(S_8014cbe8 *self) {
+    if (self->x20->type_43_or_27()) {
+        return;
+    }
+    if (self->x20->type_44_or_27()) {
+        return;
+    }
+    if (self->x58 >= 10) {
+        return;
+    }
+    if (self->x20->bone6_mtx()->m[2][3] > -144.0f) {
+        v1(self, 9);
+        self->x78 = 1.5f;
+    }
+}
