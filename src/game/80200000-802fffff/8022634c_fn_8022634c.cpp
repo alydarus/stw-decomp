@@ -1,0 +1,42 @@
+/* fn_8022634c @ 8022634c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
+ * Cutscene path setter: for a non-empty name, builds "DATA\ENV\<env>\CUTSCENE\<name>" in a 200-byte stack buffer,
+ * allocates a copy (fn_80268b30 with the unit's file name and line 0x4d), stores it in slot `slot` of +0x14, passes
+ * it to FUN_801aecac and copies the bumped counter +0x28 to +0x29; always clears +0x3c.
+ * Evidence:
+ * - Callee names from data/functions.csv (strlen, sprintf, strcpy; EntLoad_TYPE_199_helper1 is the memset used
+ *   by other matches).
+ * - Both strings are in the unit's string pool 0x803085e0 (+0x172 format, +0x18a source file name), read from the
+ *   DOL; the heap argument is the global at 0x80339bc8, as in the other fn_80268b30 callers.
+ * 80270858 allocates 0x40; 802708a0..b0 passes slots 0..3, and 80226584 reads a byte at +0x24.
+ * 80005420..28 preserves the filled destination; 8018c330 returns the string address; 801aecac returns zero after the caller passes the path.
+ */
+#include "match/ctx.h"
+typedef struct Cut { char p0[0x14]; char *path[4]; u8 at24[4]; u8 count; u8 shown; char p2a[0x3c - 0x2a]; u8 busy; char p3d[3]; } Cut;
+extern "C" {
+u32 strlen(const char *s);
+int sprintf(char *buf, const char *fmt, ...);
+char *strcpy(char *d, const char *s);
+void *EntLoad_TYPE_199_helper1(void *d, int c, u32 n);
+void *fn_80268b30(u32 size, char *heap, const char *file, int line, u32 align);
+char *FUN_8018c330(void);
+int FUN_801aecac(const char *path);
+extern char D_803085e0[];
+extern char D_80339bc8[];
+void fn_8022634c(Cut *c, const char *name, int slot) {
+    if (strlen(name)) {
+        char buf[200];
+        u32 n;
+        EntLoad_TYPE_199_helper1(buf, 0, sizeof(buf));
+        c->count++;
+        sprintf(buf, D_803085e0 + 0x172, FUN_8018c330(), name);
+        n = strlen(buf);
+        c->path[slot] = static_cast<char *>(
+            fn_80268b30(n + 1, D_80339bc8, D_803085e0 + 0x18a, 0x4d, 4));
+        EntLoad_TYPE_199_helper1(c->path[slot], 0, n + 1);
+        strcpy(c->path[slot], buf);
+        FUN_801aecac(c->path[slot]);
+        c->shown = c->count;
+    }
+    c->busy = 0;
+}
+}

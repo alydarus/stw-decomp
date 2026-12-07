@@ -1,0 +1,23 @@
+/* entity_classes_squads_new_802341ec @ 802341ec  EXACT GC/2.7 -O4,s -str reuse,pool - gama20000 (AI-generated: Claude Opus 5.5; review: GPT-6.2 Astra) */
+/* Array owner setup: x0 = block from the prefix-header allocator 80268b30 (n pointers), the unit's file name
+ * (D_8033c208), the prefix-header name as an offset in the unit's string pool (D_8030a168 + 0x257, as in the
+ * published 8027d904 and in 8026af38), line 0x38, alignment 4; x4 = n. Same family as 80205f98. */
+/* GC 80233e2c stores the activity pointer in the table; the label at 8030a2da identifies the entries. */
+/* GC 80233dfc passes a label at 8030a2da in r5; 802341f4 replaces it. */
+#include "match/ctx.h"
+
+struct Activity_802341ec;
+struct Arr {
+    Activity_802341ec **x0;
+    s32 x4;
+};
+
+extern char D_8033c208[];
+extern char D_8030a168[];
+extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
+
+extern "C" void entity_classes_squads_new_802341ec(Arr *a, s32 n, const char *)
+{
+    a->x0 = (Activity_802341ec **)fn_80268b30(n * sizeof(Activity_802341ec *), D_8033c208, D_8030a168 + 0x257, 0x38, 4);
+    a->x4 = n;
+}
