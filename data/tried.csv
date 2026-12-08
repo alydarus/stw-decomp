@@ -252,7 +252,7 @@ addr,tries,best,note
 8027b080,12,78.7,clean 74.0 op 96.4 = one-trip loops replaced (tricked 78.7); late p = &e->part[i] worse (61.7)
 8027e7c4,9,67.8,"not worked deeply (67.8 fin draft): colour/row-order wall across both bone transforms (DOL computes z-row of second transform first into f10), prior perms flat; too far for budget"
 8027f710,6,86.1,"not worked: best 78.2 is machine soup (nzid_ identity, GETM macro, if(pc) guard); needs a full clean rewrite"
-80281240,11,86.0,"looked, not worked: 86 diff words, vn2 4 (wrong code left in the mode-0 count loop + conversion slots); too large for tonight"
+80281240,12,86.0,"improved 74.3 -> 81.7 eq (<draft>, op 97.0): first compare p->timer <= 0.0f literal (DOL keeps f0 free: the const-extern compare kept 0.0 live and shifted every early FPR by one); later sda2_m2c18 uses must stay extern (all-literal folds 0-0*ratio, 339 w). Left: mode-0 DOL computes t=cnt-1 in r5, lens[t] via slwi/lwzx and k=copy (mr r8,r5) + conversion slots n@0x4c/lens@0x54 swapped; FPR colours in the main loop. NEG (13 forms): lens[k] / last local / for(k=last) / k=last / acc-before-k / ..."
 802830ec,22,95.2,"skipped: 95.2 schedule wall, ~1,300 forms logged ; twin 8018e504 only 0.51"
 80284404,6,68.5,"not reworked: 370 w N2 soup (68.5, sort element offsets wrong); needs full clean rewrite, out of fair-try budget"
 80286788,12,94.3,skipped: only draft (88.7) uses opt_common_subs off + identity helpers; 542 w clean rewrite needs more than this session
