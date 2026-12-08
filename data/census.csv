@@ -129,7 +129,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800102f4,82,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8001043c,51,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80010508,50,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-800105d0,188,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=3 sites; machine_tuned=draft:FP/smFAR5_800105d0.cpp
+800105d0,188,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smFAR5_800105d0.cpp
 800108c0,525,0,0,0,1,0,0,0,1,1,1,0,hacked,unnamed+raw,"volatile=if (*(volatile f32 *)&o->x50 != d) o->x1c4 = 1;; raw_fields=23 sites; pseudo_c=4 reg-named vars, 0 goto"
 800110f4,151,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 80011350,48,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=9 sites; pseudo_c=4 reg-named vars, 3 goto"
@@ -3882,7 +3882,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80143060,823,0,0,0,1,1,0,1,1,1,0,0,hacked,unnamed+raw,volatile=char p0[0xc4]; int xc4; char pc8[0x188 - 0xc8]; G *x188; cha; steer_inline=identity gi; raw_fields=145 sites; machine_tuned=draft:FP/smN2B7_80143060.c
 80143d3c,78,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=16 sites; pseudo_c=11 reg-named vars, 22 goto"
 80143e74,170,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=23 sites
-8014411c,116,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=29 sites; machine_tuned=draft:FP/smFAR4_8014411c.c
+8014411c,116,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=7 sites; machine_tuned=draft:FP/smFAR4_8014411c.c
 801442ec,19,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80144338,271,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=1 sites; pseudo_c=8 reg-named vars, 0 goto"
 80144774,83,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
@@ -4030,7 +4030,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8014dbc4,11,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8014dbf0,12,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8014dc20,17,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
-8014dc64,167,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=37 sites; machine_tuned=draft:FP/smOTH_8014dc64_best.c
+8014dc64,167,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smOTH_8014dc64_best.c
 8014df00,125,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=8 sites; pseudo_c=2 reg-named vars, 0 goto"
 8014e118,162,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=33 sites
 8014e3a0,20,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
@@ -4090,7 +4090,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80152d34,39,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 80152dd0,199,0,1,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,game_asm=asm {; opt_pragma=optimizewithasm on; raw_fields=44 sites
 80153404,15,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
-80153440,117,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=7 sites; machine_tuned=draft:FP/smNR4_80153440_var.c|draft:FP/smNR4_80153440.c
+80153440,117,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=11 sites; machine_tuned=draft:FP/smNR4_80153440_var.c|draft:FP/smNR4_80153440.c
 80153614,183,0,1,1,0,0,0,0,0,1,0,0,hacked,named+raw,game_asm=asm {; opt_pragma=optimizewithasm on; raw_fields=11 sites
 8015390c,60,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 801539fc,84,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
@@ -4870,7 +4870,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8018dda4,71,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=17 sites; pseudo_c=5 reg-named vars, 3 goto"
 8018dec0,38,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 8018df58,260,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=30 sites; unset_read=never-set
-8018e368,103,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=16 sites; machine_tuned=draft:FP/smNR13_8018e368.c
+8018e368,103,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=draft:FP/smNR13_8018e368.c
 8018e504,385,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 8018eb08,121,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 8018ecec,9,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
