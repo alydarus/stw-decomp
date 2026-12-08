@@ -1,0 +1,82 @@
+/* idx_801f565c @ 801f565c  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5) */
+/* Constructor with its three base constructors inlined: the vtable pointer goes 80314708, 80316cf0 (the entity
+   base, as in Character's constructor), 8031b858, then 803320c8. Xbox 0x131800 (the pair) clears the same
+   fields in the same order (+4 .. +0x10, the two flag bits of +0x12, then +0x1c, +0x18, +0x14, +0x44 .. +0x50,
+   the six words from +0x2c and the byte +0x55). The destructor 801f5704 / Xbox 0x131850 deletes the six objects
+   at +0x2c and frees the buffers at +0x44 and +0x4c. GC bitfields count from the top bit: 0x80 and 0x40 of +0x12. */
+/* GC 8026dee8 allocates 0x58 bytes and 8026df34 consumes the constructor result in r3. Xbox 0x131800 returns this in eax. Reviewed by GPT-6.2 Astra. */
+#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+
+struct Flags_801f565c {
+    u8 m80 : 1;
+    u8 m40 : 1;
+    u8 rest : 6;
+};
+
+struct Child_801f565c;
+
+struct T_801f565c {
+    void *vtbl;
+    s16 x4;
+    u16 x6;
+    int x8;
+    int xc;
+    s16 x10;
+    Flags_801f565c x12;
+    int x14;
+    int x18;
+    u8 x1c;
+    u8 pad1d[0x2c - 0x1d];
+    Child_801f565c *x2c[6];
+    void *x44;
+    int x48;
+    void *x4c;
+    int x50;
+    u8 pad54;
+    u8 x55;
+};
+
+extern "C" {
+extern u8 D_80314708[];
+extern u8 D_80316cf0[];
+extern u8 D_8031b858[];
+extern u8 D_803320c8[];
+}
+
+static inline void base0_ctor_801f565c(T_801f565c *t) {
+    t->vtbl = D_80314708;
+}
+
+static inline void entity_ctor_801f565c(T_801f565c *t) {
+    base0_ctor_801f565c(t);
+    t->vtbl = D_80316cf0;
+    t->x4 = 0;
+    t->x6 = 0;
+    t->x8 = 0;
+    t->xc = 0;
+    t->x10 = 0;
+    t->x12.m80 = 1;
+    t->x12.m40 = 1;
+}
+
+static inline void base2_ctor_801f565c(T_801f565c *t) {
+    entity_ctor_801f565c(t);
+    t->vtbl = D_8031b858;
+    t->x1c = 0;
+    t->x18 = 0;
+    t->x14 = 0;
+}
+
+extern "C" T_801f565c *idx_801f565c(T_801f565c *t) {
+    base2_ctor_801f565c(t);
+    t->vtbl = D_803320c8;
+    t->x44 = 0;
+    t->x48 = 0;
+    t->x4c = 0;
+    t->x50 = 0;
+    for (int i = 0; i < 6; i++) {
+        t->x2c[i] = 0;
+    }
+    t->x55 = 0;
+    return t;
+}
