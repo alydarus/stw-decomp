@@ -1,0 +1,39 @@
+/* fn_8014c31c @ 8014c31c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile match)
+ * Xbox pair 0xe8740: when 80066998 accepts the object and its character at +0x48 is dead (flags233 0x40,
+ * character_generated.h) or has flag 0x80, calls 80155e18 and clears +0x48. The Xbox tests both bits at once
+ * (0xe8753 test byte [+0x20b], 3).
+ * Grey-area call: the DEAD bit is read through a const predicate. Evidence: GC 0x8014c354 reloads +0x233 for the 0x80
+ * bit right after the DEAD test's load at 0x8014c348; a plain bit read reuses the byte. The same reload of +0x233
+ * between the two bits sits in 802025b8 (0x80202750 / 0x8020275c). */
+#include "match/ctx.h"
+
+struct Flags233_8014c31c {
+    u8 x80 : 1;
+    u8 dead : 1;
+    u8 : 6;
+};
+struct Character_8014c31c {
+    u8 pad0[0x233];
+    Flags233_8014c31c x233;
+};
+struct O_8014c31c {
+    u8 pad0[0x48];
+    Character_8014c31c *x48;
+};
+
+/* issue #14: only the low byte of the result is tested (GC 0x8014c334 clrlwi.; Xbox 0xe8748 test al, al after 0x115980) */
+extern "C" u8 FUN_80066998(O_8014c31c *o);
+void *fn_80155e18(); /* shape as data/signatures_801.csv; the result is unused here */
+
+static inline bool IsDead(const Character_8014c31c *c)
+{
+    return c->x233.dead;
+}
+
+extern "C" void fn_8014c31c(O_8014c31c *o)
+{
+    if (FUN_80066998(o) && o->x48 != NULL && (IsDead(o->x48) || o->x48->x233.x80)) {
+        fn_80155e18();
+        o->x48 = NULL;
+    }
+}
