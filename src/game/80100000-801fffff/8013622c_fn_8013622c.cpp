@@ -1,0 +1,119 @@
+/* fn_8013622c @ 8013622c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+   AI-generated. Clean rewrite of the catalogued source (36 padding virtuals and raw offsets removed).
+   Follow/turn step: marks +0x65 bit 0x02, clears the level flag, and while the character's mover (+0x24c) has
+   bit 0x20 or 0x40 set it steers toward the target's position, the entity slot +0x98 (shared header
+   entity_iface_803145bc.h, PR #69 block: base returns 0, the Character override returns this + 0x14).
+   Then the timer at +0x80 counts down by the level's dt; at zero it drops the target and restarts the mover.
+   The li r4,0 shared by the bit clear and the predicate result is the u8 inline (r = 0; if (..) r = 1).
+   80020aac reads the activity owner at +0x80. 8001ad58..80 reads all four components of brain+0x54.
+   Constant 0.0f checked in .sdata2 at r2-0x6100. Depends on include/entity_iface_803145bc.h. */
+#include "match/ctx.h"
+#include "include/entity_iface_803145bc.h"
+
+namespace {
+struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
+
+struct Chr;
+struct Mover {
+    Bits f0;
+    Bits f1;
+    char p02[6];
+    int anim;
+    char p0c[0x80 - 0xc];
+    Chr *owner;
+};
+extern "C" {
+void fn_8001fdd8(Mover *m, V *to, int how, f32 t);
+void fn_800209f4(Mover *m, V *to);
+void fn_80020a5c(Mover *m, void *path, void *at, f32 a, f32 b);
+void fn_8001edc4(Mover *m);
+}
+
+struct Skel {
+    char p0[0x50];
+    void *x50;
+    char p54[0x9c - 0x54];
+    void *x9c;
+};
+struct Chr {
+    char p0[0x188];
+    Skel *skel;
+    char p18c[0x24c - 0x18c];
+    Mover mover;
+    char p2d0[0x352 - 0x2d0];
+    Bits f352;
+    u8 moving() {
+        u8 r = 0;
+        if (mover.f0.b20 || mover.f0.b40) r = 1;
+        return r;
+    }
+};
+struct Lvl {
+    char p0[0x118];
+    f32 dt;
+    char p11c[0x128 - 0x11c];
+    Bits f128;
+};
+struct FollowPoint { f32 x, y, z, w; };
+struct Brain {
+    char p0[0x3c];
+    Bits f3c;
+    char p3d[0x54 - 0x3d];
+    FollowPoint x54;
+};
+struct Follow {
+    char p0[0x24];
+    Chr *chr;
+    Lvl *lvl;
+    Brain *brain;
+    char p30[0x50 - 0x30];
+    void *path;
+    char p54[4];
+    u8 face;
+    char p59[3];
+    Class_v80316cf0 *target;
+    char p60[5];
+    Bits f65;
+    char p66[2];
+    f32 x68, x6c, x70;
+    char p74[0x80 - 0x74];
+    f32 time;
+};
+
+}
+
+extern "C" void fn_8013622c(Follow *f) {
+    f->f65.b02 = 1;
+    f->lvl->f128.b80 = 0;
+    if (f->chr->moving()) {
+        if (f->face) {
+            fn_8001fdd8(&f->chr->mover, f->target->vf098(), 0x1a, 0.0f);
+        } else {
+            Skel *s = f->chr->skel;
+            if (!s->x9c && !s->x50) {
+                f->time = 0.0f;
+                return;
+            }
+            fn_800209f4(&f->chr->mover, f->target->vf098());
+        }
+    }
+    f->time = f->time - f->lvl->dt;
+    if (f->time <= 0.0f) {
+        f->time = 0.0f;
+        f->target = 0;
+        f->brain->f3c.b20 = 0;
+        f->chr->f352.b20 = 1;
+        Chr *c = f->chr;
+        if (c->moving() || c->mover.anim == 0x33) {
+            c->mover.f0.b40 = 1;
+            c->mover.f0.b08 = 1;
+            c->mover.f1.b10 = 1;
+            if (f->path) {
+                fn_80020a5c(&f->chr->mover, f->path, &f->brain->x54, f->x68, f->x70);
+                f->x6c = f->x68;
+            } else {
+                fn_8001edc4(&f->chr->mover);
+            }
+        }
+    }
+}
