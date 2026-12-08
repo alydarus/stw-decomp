@@ -1,0 +1,61 @@
+/* fn_80165204 @ 80165204  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* GC 801652a4 stores the unset fourth lane from f31; 80164dc8..de4 repeats the same six reset stores as 801652a8..bc. */
+/* GC 80165784..8c/cc..e0 forwards the receiver and both vector addresses to the virtual bone query. */
+/* Probe: in mode 0x10 (+0x64) FUN_80165774 fills the hit point and the probe always succeeds (and clears *flag);
+ * otherwise fn_801652e4 says whether there was a hit. On a hit, *out = hit - a built with the 3-argument V4
+ * constructor (w left unset: the DOL stores the never-written f31), the state words +0x20..+0x30 and the mode
+ * are reset and 1 is returned; 0 otherwise. No Xbox pair. */
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+struct V3 { float x, y, z; };
+
+struct V4 {
+    float x, y, z, w;
+    V4() {}
+    V4(float a, float b, float c) : x(a), y(b), z(c) {}
+    V4 operator=(const V4 &r) { x = r.x; y = r.y; z = r.z; w = r.w; return *this; }
+};
+
+struct O {
+    char x0[0x20];
+    int x20;
+    int x24;
+    int x28;
+    int x2c;
+    int x30;
+    char x34[0x64 - 0x34];
+    u32 x64;
+    void reset()
+    {
+        x20 = 1;
+        x24 = 1;
+        x28 = 0;
+        x2c = 0;
+        x30 = 0;
+        x64 = 0;
+    }
+};
+
+extern "C" void FUN_80165774(O *o, const V3 *a, V4 *hit);
+extern "C" u8 fn_801652e4(O *o, const V3 *a, V4 *hit);
+
+extern "C" int fn_80165204(O *o, const V3 *a, V4 *out, u8 *flag)
+{
+    V4 hit;
+    u8 ok;
+    *flag = 1;
+    if (o->x64 == 0x10) {
+        FUN_80165774(o, a, &hit);
+        *flag = 0;
+        ok = 1;
+    } else {
+        ok = fn_801652e4(o, a, &hit);
+    }
+    if (ok) {
+        *out = V4(hit.x - a->x, hit.y - a->y, hit.z - a->z);
+        o->reset();
+        return 1;
+    }
+    return 0;
+}

@@ -1,0 +1,55 @@
+/* Ent_TYPE_151_init @ 801bf6a0  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* UNSET READ: 8026f60c/14/1c sets only xyz at sp+8; 801bf6d8 reads the fourth lane and 801bf6ec stores it at +0xa4. */
+/* 8026f5dc allocates 0xb4 bytes and 801bf5a4 writes the last word. */
+/* 800624f4..8006250c clears 0x52 pointers at table+0xc; 801bf72c/73c dereference the two returned words. */
+/* Xbox pair 0x131ed0 (same store sequence: +0x28/+0x2c = 2, +0x30 = 0, copy of the position, y += 0.5, ground probe
+ * with the result discarded (fstp st0), y += 0.1, table entry 0x14 of the global table object, two byte flags).
+ * Table_get_word returns the entry pointer (lwz 0xc(r3+i*4)); the DOL copies two words from it, so it is declared
+ * returning Pair * (ruling #14). The table lives at +0x18 of the object at 80359ce0 (lis/addi then addi 0x18). */
+typedef unsigned char u8;
+
+struct V3 { float x, y, z; };
+struct V4 : V3 { float w; };
+struct Pair { int a, b; };
+struct Tab { char pad[0xc]; Pair *e[0x52]; };
+struct Owner { char pad[0x18]; Tab tab; };
+
+extern Owner D_80359ce0;
+extern char *sda_m7538;
+extern "C" float fn_8005fe0c(char *o, V3 *p);
+extern "C" Pair *Table_get_word(Tab *t, int i);
+
+struct T {
+    char x0[0x28];
+    int x28;
+    int x2c;
+    int x30;
+    char x34[0x10];
+    Pair x44;
+    char x4c[8];
+    u8 x54;
+    char x55[0x43];
+    V4 x98;
+    u8 xa8;
+    char xa9[3];
+    float xac;
+    int xb0;
+};
+
+extern "C" void Ent_TYPE_151_init(T *t, const V4 *v, float w)
+{
+    t->x28 = 2;
+    t->x2c = 2;
+    t->x30 = 0;
+    t->x98.x = v->x;
+    t->x98.y = v->y;
+    t->x98.z = v->z;
+    t->x98.w = v->w;
+    t->xac = w;
+    t->x98.y += 0.5f;
+    fn_8005fe0c(sda_m7538, &t->x98);
+    t->x98.y += 0.1f;
+    t->x44 = *Table_get_word(&D_80359ce0.tab, 0x14);
+    t->x54 = 1;
+    t->xa8 = 0;
+}

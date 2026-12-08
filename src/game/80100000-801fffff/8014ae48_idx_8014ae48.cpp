@@ -1,0 +1,45 @@
+/* idx_8014ae48 @ 8014ae48  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* 8014df18/1c reads the owner and its +0x34c; 8014e0d4 passes the owner pointer in r4; 80149540/44/48 and 80149584 address the dedicated eighth slot, and 8014c93c reads the part. */
+/* Stores a at +0x24 and passes b to FUN_8014c924 for every active part (byte flags from +0x2dc, count u8 +0x20e)
+ * whose entity (+0x2ec[i]) is of a type other than 0x44 or 0x27, then to the extra part +0x34c when +0x2e3 is set. The
+ * type test is an inline bool (the DOL builds 0/1 and tests it). No Xbox pair. */
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+#include "include/health_generated.h"
+#include "include/character_generated.h"
+
+struct Ent : Character {
+    bool excludedType() const { return char_type == 0x44 || char_type == 0x27; }
+};
+
+struct Part;
+
+struct O {
+    char x0[0x24];
+    Ent *x24;
+    char x28[0x20e - 0x28];
+    u8 x20e;
+    char x20f[0x2dc - 0x20f];
+    u8 x2dc[8];
+    char x2e4[8];
+    Ent *x2ec[8];
+    Part *x30c[8];
+    char x32c[0x20];
+    Part *x34c;
+};
+
+extern "C" void FUN_8014c924(Part *p, int b);
+
+extern "C" void idx_8014ae48(O *o, Ent *a, int b)
+{
+    o->x24 = a;
+    for (u32 i = 0; i < o->x20e; i++) {
+        if (o->x2dc[i] && !o->x2ec[i]->excludedType())
+            FUN_8014c924(o->x30c[i], b);
+    }
+    if (o->x2dc[7])
+        FUN_8014c924(o->x34c, b);
+}
