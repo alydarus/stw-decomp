@@ -1,0 +1,131 @@
+/* fn_800bd2f8 @ 800bd2f8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+   AI-generated. Scene update: unless skipped, ticks three sub-systems; if active, either runs the per-frame
+   update chain (step_all) or, while fading in (fade < 1, +0.05 per frame, clamped), first resets the 16 colour
+   alphas of every part to 0x80 and runs three extra updates, then scales those alphas by the fade.
+   Evidence: the step_all call chain appears twice in the DOL with the same order and arguments; the alpha address
+   is model + first*4 + j*4 with 0x143 folded into the store displacement, the Arr<T,N>::operator[] shape
+   (a plain C4 array gives addi 0x140/addi 3/stbx, 168 words). The scaled alpha is written as one
+   expression (a C4 * local for the row gives 9 REG). Constants checked: 1.0, 0.05 and the u32 0x4330 double.
+   80078a90 clears first. 80220adc builds the 0x198-byte sprite; the next array starts at +0x180. Xbox 197e49..63 writes 16 alphas from first. */
+typedef float f32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+
+struct C4 { u8 r, g, b, a; };
+template <class T, int N> struct Arr {
+    T d[N];
+    T &operator[](u32 i) { return d[i]; }
+};
+struct Model { char p0[0x140]; Arr<C4, 16> col; };
+struct Part {
+    Model *model;
+    char p4[2];
+    u16 first;
+    C4 *colours() { return &model->col[first]; }
+};
+struct Banner { void *text; f32 age; u8 shown; u8 pad9[3]; int handle; };
+struct Game { char p0[0xbc]; void *pad; };
+struct Unit { u8 raw[4]; };
+struct Scene {
+    u8 gap0[0xd0];
+    Unit mixer;
+    u8 gap1[0x20];
+    Unit lights;
+    u8 gap2[0xc];
+    Unit shadows;
+    u8 gap3[0x54];
+    Unit camera;
+    u8 gap4[0x28];
+    Unit hud;
+    u8 gap5[0x38];
+    Unit menu;
+    u8 gap6[0x30];
+    Unit actors;
+    u8 gap7[0xaa4];
+    Unit fx;
+    u8 gap8[0x30];
+    Unit world;
+    u8 gap9[0xdf0];
+    Unit audio;
+    u8 gap10[0x154];
+    Unit stream;
+    u8 gap11[0x10];
+    Banner input;
+    Unit props;
+    u8 gap13[0xc];
+    Part *parts;
+    u32 part_count;
+    u8 active;
+    u8 tail[3];
+    f32 fade;
+};
+
+extern "C" {
+extern Game *sda_m7708;
+void fn_800cff8c(Unit *);
+void fn_800d0ec8(Unit *);
+void fn_800d1374(Banner *);
+void fn_800cd1f8(Unit *);
+void fn_800bf8cc(Scene *);
+void fn_800c6568(Unit *);
+void fn_800c7c9c(Unit *);
+void fn_800c12ec(Unit *, int);
+u8 fn_80056a7c(void *);
+void fn_800c2b40(Unit *, int);
+void fn_800c3b40(Unit *, int);
+void fn_800cb5f0(Unit *);
+void fn_800be3e4(Scene *);
+void fn_800c080c(Unit *);
+void fn_800c00d4(Unit *);
+void fn_800c62b4(Unit *);
+void fn_800c52c4(Unit *);
+void fn_800c911c(Unit *);
+void fn_800bd2f8(Scene *s, int a, int b, int c, u8 skip);
+}
+
+static inline void step_all(Scene *s, int a, int b, int c)
+{
+    fn_800c7c9c(&s->actors);
+    fn_800c12ec(&s->camera, a);
+    if (fn_80056a7c(sda_m7708->pad))
+        fn_800c2b40(&s->hud, b);
+    fn_800c3b40(&s->menu, c);
+    fn_800cb5f0(&s->world);
+    fn_800be3e4(s);
+    fn_800c080c(&s->shadows);
+    fn_800c00d4(&s->lights);
+    fn_800c62b4(&s->props);
+    fn_800c52c4(&s->mixer);
+    fn_800c911c(&s->fx);
+}
+
+void fn_800bd2f8(Scene *s, int a, int b, int c, u8 skip)
+{
+    if (skip)
+        return;
+    fn_800cff8c(&s->audio);
+    fn_800d0ec8(&s->stream);
+    fn_800d1374(&s->input);
+    if (!s->active)
+        return;
+    if (s->fade < 1.0f) {
+        s->fade += 0.05f;
+        if (s->fade >= 1.0f)
+            s->fade = 1.0f;
+        for (u8 i = 0; i < s->part_count; i++)
+            for (u8 j = 0; j < 16; j++)
+                s->parts[i].colours()[j].a = 0x80;
+        fn_800cd1f8(&s->world);
+        fn_800bf8cc(s);
+        fn_800c6568(&s->props);
+        step_all(s, a, b, c);
+        if (s->fade < 1.0f) {
+            for (u8 i = 0; i < s->part_count; i++)
+                for (u8 j = 0; j < 16; j++)
+                    s->parts[i].colours()[j].a = s->fade * s->parts[i].colours()[j].a;
+        }
+    } else {
+        step_all(s, a, b, c);
+    }
+}
