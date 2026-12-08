@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,605 of 9,879 | 97.2% | 86.1% |
-| **Clean matches** (no tricks, see below) | 8,217 | 83.2% | 60.4% |
-| Matched, but using tricks | 1,388 | 14.1% | 25.7% |
+| **Clean matches** (no tricks, see below) | 8,227 | 83.3% | 60.6% |
+| Matched, but using tricks | 1,378 | 13.9% | 25.5% |
 | Not matched yet | 274 | 2.8% | 13.9% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -51,7 +51,7 @@ Shares below are of the 9,605 matched functions and of their code. A function ca
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 15.0% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 383 | 4.0% | 9.0% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 186 | 1.9% | 5.0% |
-| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 142 | 1.5% | 5.3% |
+| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 132 | 1.4% | 5.1% |
 | `game_asm` | assembly in game code | 55 | 0.6% | 1.3% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 115 | 1.2% | 1.1% |
 | `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 112 | 1.2% | 1.3% |
@@ -62,8 +62,8 @@ Readability is reported separately and does not affect clean / uses tricks:
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,970 | 72.6% | 78.1% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,094 | 53.0% | 63.8% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,378 | 14.3% | 15.2% |
-| `unset_read` | reproduces the original reading a variable that is never set | 115 | 1.2% | 4.2% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,376 | 14.3% | 15.2% |
+| `unset_read` | reproduces the original reading a variable that is never set | 113 | 1.2% | 4.1% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,695 | 17.6% | 16.1% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
