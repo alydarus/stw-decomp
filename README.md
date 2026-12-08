@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,633 of 9,879 | 97.5% | 86.9% |
-| **Clean matches** (no tricks, see below) | 8,405 | 85.1% | 63.7% |
+| **Matched (byte-identical)** | 9,634 of 9,879 | 97.5% | 86.9% |
+| **Clean matches** (no tricks, see below) | 8,406 | 85.1% | 63.7% |
 | Matched, but using tricks | 1,228 | 12.4% | 23.2% |
-| Not matched yet | 246 | 2.5% | 13.1% |
+| Not matched yet | 245 | 2.5% | 13.1% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,7 +44,7 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,633 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,634 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
@@ -60,8 +60,8 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,998 | 72.6% | 78.3% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,032 | 52.2% | 61.9% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,999 | 72.6% | 78.3% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,033 | 52.2% | 61.9% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,235 | 12.8% | 13.3% |
 | `unset_read` | reproduces the original reading a variable that is never set | 143 | 1.5% | 4.8% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,688 | 17.5% | 16.0% |
