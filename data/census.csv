@@ -1591,7 +1591,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80089a44,20,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80089a94,33,0,0,0,1,0,0,1,1,1,0,0,hacked,unnamed+raw,volatile=((volatile struct F8 *)&o->f76)->b6 = !o->x62;; raw_fields=2 sites; machine_tuned=draft:FP/smFAR1_80089a94.c
 80089b18,10,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-80089b40,128,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=26 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header"
+80089b40,128,0,0,0,0,0,0,1,1,0,0,1,hacked,unnamed,unset_read=READS UNSET; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header
 80089d40,157,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
 80089fb4,17,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80089ff8,28,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
@@ -1604,7 +1604,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8008ab1c,142,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=4 sites; machine_tuned=draft:FP/smFAR6_8008ab1c.cpp
 8008ad54,16,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=2 sites; pseudo_c=2 reg-named vars, 1 goto"
 8008ad94,47,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8008ae50,102,0,0,1,0,0,0,1,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=1 sites; machine_tuned=draft:FP/smNR12_8008ae50.c
+8008ae50,102,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=draft:FP/smNR12_8008ae50.c
 8008afe8,49,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8008b0ac,104,0,0,1,0,0,0,1,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=1 sites; machine_tuned=draft:FP/smNR12_8008b0ac.c
 8008b24c,43,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=3 sites; machine_tuned=draft:FP/smNR22_8008b24c.c
@@ -4330,7 +4330,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801669c0,100,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
 80166b50,109,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 80166d04,88,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,steer_inline=identity cb; raw_fields=11 sites
-80166e64,61,0,0,0,0,1,0,1,1,1,0,0,hacked,unnamed+raw,steer_inline=identity gc; raw_fields=4 sites; machine_tuned=draft:FP/smNR2_80166e64.c
+80166e64,61,0,0,0,0,0,0,1,1,0,0,1,hacked,unnamed,unset_read=READS UNSET; machine_tuned=draft:FP/smNR2_80166e64.c
 80166f58,50,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 80167020,54,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 801670f8,98,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
@@ -4370,7 +4370,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8016ae84,182,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8016b15c,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 8016b1d0,40,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
-8016b270,96,0,0,1,0,0,0,0,1,1,0,1,hacked,unnamed+raw,opt_pragma=opt_common_subs off; raw_fields=14 sites; unset_read=READS UNSET
+8016b270,96,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 8016b3f0,290,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=25 sites
 8016b878,39,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8016b914,25,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -4653,7 +4653,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80177ee4,6,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80177efc,112,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 801780bc,19,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=7 sites; pseudo_c=2 reg-named vars, 0 goto"
-80178108,89,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_common_subs off; raw_fields=5 sites
+80178108,89,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 8017826c,119,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 80178448,216,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
 801787a8,74,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=4 sites; unset_read=READS UNSET
@@ -5586,7 +5586,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801d05b8,19,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801d0604,19,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801d0650,29,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=8 reg-named vars, 3 goto"
-801d06c4,112,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=fp_contract off; raw_fields=21 sites
+801d06c4,112,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801d0884,15,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 801d08c0,49,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 801d0984,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -6221,7 +6221,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801f7fd4,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801f84f8,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801f8534,229,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_common_subs off; raw_fields=7 sites
-801f88c8,67,0,0,0,1,0,0,0,1,1,0,0,hacked,unnamed+raw,volatile=if (((volatile F8 *)&o->f233)->a1) return 0;; raw_fields=8 sites
+801f88c8,67,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801f89d4,139,0,0,0,0,1,0,0,1,0,0,1,hacked,unnamed,steer_inline=identity fl; unset_read=un()
 801f8c00,4,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801f8c24,285,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=3 sites; pseudo_c=4 reg-named vars, 0 goto"
@@ -7361,7 +7361,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8024057c,67,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80240688,76,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 802407b8,75,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-802408e4,212,0,0,1,0,0,0,1,1,0,0,0,hacked,unnamed,opt_pragma=optimization_level 2; machine_tuned=draft:FP/smN2B14_802408e4.c
+802408e4,212,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smN2B14_802408e4.c
 80240c34,77,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80240d68,403,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=45 sites
 802413b4,169,0,0,0,1,0,0,0,1,1,0,0,hacked,unnamed+raw,volatile=if (r >= *(volatile f32 *)&sda2_m36e0) {; raw_fields=1 sites
