@@ -6,9 +6,9 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## What has been tried
 
-21 logged attempts, best logged about 96.0% (older attempts may have used now-banned tricks).
+22 logged attempts, best logged about 96.0% (older attempts may have used now-banned tricks).
 
-> skipped after look: open family wall [FP-CL96] (base+index lands in base reg in every clean form; 800c080c same), 93.3 clean draft <draft> still carries casts
+> flat 93.3 (fair try): twin 800c17d0 b180() shapes (one-expression = stbx 97.2 op; q-form inline with v param / u8 z local = 93.3 flat); DOL r4/r5/r6 rotation in both the 0x100 colour block and the 0x180 block stays
 
 ## Called by (1)
 
