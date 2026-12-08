@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,617 of 9,879 | 97.3% | 86.5% |
-| **Clean matches** (no tricks, see below) | 8,310 | 84.1% | 61.8% |
-| Matched, but using tricks | 1,307 | 13.2% | 24.7% |
+| **Clean matches** (no tricks, see below) | 8,312 | 84.1% | 61.8% |
+| Matched, but using tricks | 1,305 | 13.2% | 24.7% |
 | Not matched yet | 262 | 2.7% | 13.5% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -49,8 +49,8 @@ Shares below are of the 9,617 matched functions and of their code. A function ca
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 15.0% |
-| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 356 | 3.7% | 8.5% |
-| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 152 | 1.6% | 4.6% |
+| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 354 | 3.7% | 8.5% |
+| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 151 | 1.6% | 4.6% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 116 | 1.2% | 4.8% |
 | `game_asm` | assembly in game code | 53 | 0.6% | 1.3% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 110 | 1.1% | 1.0% |
@@ -62,7 +62,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,982 | 72.6% | 78.2% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,100 | 53.0% | 63.8% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,299 | 13.5% | 14.6% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,293 | 13.4% | 14.5% |
 | `unset_read` | reproduces the original reading a variable that is never set | 127 | 1.3% | 4.5% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,687 | 17.5% | 16.0% |
 
