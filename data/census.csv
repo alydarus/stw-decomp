@@ -4299,7 +4299,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80163c74,78,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smFLT1_80163c74_perm.c
 80163dac,98,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80163f34,154,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
-8016419c,59,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=9 sites; machine_tuned=draft:FP/smOTH_8016419c_best.c
+8016419c,59,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=12 sites; machine_tuned=draft:FP/smOTH_8016419c_best.c
 80164288,172,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=19 sites; machine_tuned=draft:FP/smNR8_80164288.c
 80164538,11,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80164564,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -7801,7 +7801,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80265494,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80265498,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8026549c,363,0,0,0,1,0,0,0,1,1,0,0,hacked,unnamed+raw,volatile=extern volatile u8 sda_m620c;; raw_fields=6 sites
-80265a54,42,0,0,0,1,0,0,0,1,0,0,0,hacked,unnamed,volatile=extern volatile u8 sda_m6204;
+80265a54,42,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80265afc,16,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80265b3c,221,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=inline_depth 4 auto_inline on
 80265eb0,34,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=5 reg-named vars, 0 goto"
