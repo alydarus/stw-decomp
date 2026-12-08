@@ -6,9 +6,9 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## What has been tried
 
-20 logged attempts, best logged about 93.3% (older attempts may have used now-banned tricks).
+21 logged attempts, best logged about 96.0% (older attempts may have used now-banned tricks).
 
-> flat 93.3: q = (u8*)d; q += off; q += j (77.0), q = off + (u8*)d (93.3 same). Draft <draft> also carries a const-cast ((C4 *)gl)->b and a raw-offset (C4 *)((u8 *)s->d + 0x100) for the c0 array - must be replaced by real fields before any record
+> skipped after look: open family wall [FP-CL96] (base+index lands in base reg in every clean form; 800c080c same), 93.3 clean draft <draft> still carries casts
 
 ## Called by (1)
 
