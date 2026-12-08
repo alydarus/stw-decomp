@@ -61,8 +61,8 @@ Readability is reported separately and does not affect clean / uses tricks:
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,998 | 72.6% | 78.3% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,071 | 52.6% | 62.8% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,254 | 13.0% | 13.7% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,069 | 52.6% | 62.8% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,248 | 13.0% | 13.6% |
 | `unset_read` | reproduces the original reading a variable that is never set | 143 | 1.5% | 4.9% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,686 | 17.5% | 15.9% |
 
