@@ -4393,6 +4393,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8016e894,1528,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,steer_inline=identity fd2id_0; identity fd2id_1; raw_fields=156 sites
 80170074,19,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=6 sites
 801700c0,126,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+801702b8,148,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80170514,10,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 8017053c,24,0,0,0,0,0,0,1,0,1,0,0,hacked,named+raw,raw_fields=3 sites; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header
 8017059c,16,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites

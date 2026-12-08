@@ -4540,7 +4540,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8016e894,1528,fn_8016e894,exact,,fn_8016e894,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 80170074,19,battle_stats_copy_from,exact,,battle_stats_copy_from,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 801700c0,126,__as__1SFRC1S,exact,,__as__1SFRC1S,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
-801702b8,148,FUN_801702b8,nonexact,,,,
+801702b8,148,fun_801702b8,exact,src/game/80100000-801fffff/801702b8_FUN_801702b8.cpp,fun_801702b8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 80170514,10,Ent_UNKNOWN_112_Trigger,exact,,Ent_UNKNOWN_112_Trigger,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 8017053c,24,EntLoad_UNKNOWN_116_helper1,exact,src/game/80100000-801fffff/8017053c_EntLoad_UNKNOWN_116_helper1.cpp,EntLoad_UNKNOWN_116_helper1,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 8017059c,16,FUN_8017059c,exact,,FUN_8017059c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
