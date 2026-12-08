@@ -4063,7 +4063,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8014ef64,50,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8014f02c,8,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 8014f04c,22,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=3 sites; pseudo_c=2 reg-named vars, 1 goto"
-8014f0a4,65,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=1 sites
+8014f0a4,65,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8014f1a8,36,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8014f238,211,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=46 sites
 8014f584,47,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites

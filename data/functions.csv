@@ -4201,7 +4201,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8014ef64,50,fn,exact,,fn,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8014f02c,8,FUN_8014f02c,exact,,FUN_8014f02c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 8014f04c,22,Act93_Hydra147_vm10,exact,,Act93_Hydra147_vm10,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
-8014f0a4,65,fn_8014f0a4,exact,,fn_8014f0a4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
+8014f0a4,65,fn_8014f0a4,exact,src/game/80100000-801fffff/8014f0a4_fn_8014f0a4.cpp,fn_8014f0a4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8014f1a8,36,ctor_gen_8014f1a8,exact,,ctor_gen_8014f1a8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 8014f238,211,fn_8014f238,exact,,fn_8014f238,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8014f584,47,FUN_8014f584,exact,,FUN_8014f584,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
