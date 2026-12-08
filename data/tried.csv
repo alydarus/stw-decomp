@@ -23,7 +23,6 @@ addr,tries,best,note
 8003cc60,4,50.0,"not worked (773 w; no clean value-correct base, listed 27.7 vn2 50; time went to 8000c3e0)"
 8003fa74,10,99.0,"near 84.7 clean (needs trick: #pragma opt_common_subs off for 99.0). Without it constant 1 (li r5,1 for 0x239.a0/0x235.a7) is hoisted to block top after clr() loop instead of at first use, plus the old r6/r7 const-1 wall; draft is offset-macro soup, would need full struct rewrite"
 80041050,12,64.9,"skipped: known wall (DOL mr r5,r6 const-1 CSE) after ~25 forms in"
-800419a4,5,68.6,"part2 flat: 68.6 once the N2 ctx header is stripped (<draft>); d->z,y,x order and dd/ee swap 60.5-68.6"
 8004279c,13,80.0,"not worked (68.5, 486 w, NONREG 76: far from exact; PART2 y/z store wall)"
 80044474,19,99.7,"flat 99.7 clean (base): x350 via int *cnt, &x350[k] pointer, G*+Mx80* locals, cnt[k]=cnt[k]+1: all 99.6-99.7 (addr r5 vs DOL r4, x80 swap)"
 80049d68,15,97.2,"flat 97.2 (<draft> clean; sn f3 vs DOL f0, zero lfs hoisted). NEG (+8): sn=0/c=0 reuse for zero stores (propagated, 97.2), named float z local 3 placements 97.2, extern const zero 97.2, non-const extern zero 25.0 / read into local after m02 store 70.8 (also a type fib, dropped)"
@@ -34,7 +33,6 @@ addr,tries,best,note
 80050680,1,80.0,"[BIGFN12] 9.5 (smSW soup) -> 80.0 NONREG2 0 vn2 0 chk ok, 803/803: clean C rewrite from the DOL listing using the same-TU exact siblings 800523a8 (dd[4] + V4* vector so d stays in memory) and 80054124 (set4 call args, hitA/hitB inline, opt_propagation off); jump table needed filler labels; NEW + seeded (left = FPR colours of the four normalise blocks, f4/f3/f5 vs ours f5/f4/f6); unset_reads row added"
 8005130c,13,97.9,"EXACT clean (recorded): [CL120a] scl(V4 *o, V4 *v, f32 s, f32 w){o->x=v->x*s; o->y; o->z; o->w=w;} called with block-local f32 w = d->w - named w passed through an inline param keeps w above inv (f4/f3) while x,y,z stay in statement order"
 8005331c,18,99.5,"not reworked: known wall (dmg = bonus mr r31,r0 needs opt_propagation off; 40+ logged forms); clean 97.0"
-8005363c,11,98.3,"flat 97.8 clean (no pragma; 98.3 needs opt_common_subs off): mode-3 pos.y/x224 f0/f1 vs DOL f1/f4; fn-scope x,y,z shared with else-branch v.y/v.z-new (DOL f1/f4 there) = identical (webs split), 2 more forms worse"
 800545d4,11,93.4,"flat 83.8 op 100 (<draft> clean; i r6 vs DOL r5, scratch r5 vs r6). NEG (+4): nested a0 filter, merged a1||a0 filter, block-local int off (all identical bytes), i declared last 73.5"
 80054e20,7,73.2,"not worked (register-only, many-register rotation, )"
 8005d27c,13,96.2,"flat 96.2 (10 compiles): loop-2 pa/pd r9/r10 vs DOL r6/r7. NEG: node() with named local r (92.0); n = node(m,i) at loop-2 top; (n = node(m,i))->cnt in cond; u8 nb temp; Obj *ob block copy; pd assigned first; reuse j as counter (94.5); *pa++ (86.1); x580 store moved after pa/pd (80.7); Node *p in body (84.9)"
@@ -91,7 +89,6 @@ addr,tries,best,note
 800c0bfc,13,97.0,skipped: needs trick per CL97/vf2 (two access paths to const D_802f60a8). CL120 NEG: union view {C4 c; RC r;} for the x18 width read - const 30.9 / non-const 27.9 (CSE merges)
 800c0e1c,11,97.0,"not worked (far 13.0-14.9, 308 w, NONREG 158; twin search none >= 0.2); vertex/colour family walls (CL97a const-cast second view) apply"
 800c12ec,13,85.0,"skipped: colour-only 85.0 wall, VF2 search flat"
-800c1c0c,11,89.5,"not improved (reviewed only: k r30 saved-reg pressure wall, history has 5040 decl perms + split k + scoped k flat; no new idea)"
 800c1f08,11,95.2,"flat 95.2; the cp2r() identity helper in best is NOT needed (direct sda2_m68cc = same 95.2, clean draft <draft>). NEG: p = col() moved earlier (81.6-84.4), block-local pc in 10 decl positions, 6 col() spellings (55.8-91.2), w/h/x/y statement orders (78.2-95.2)"
 800c2530,16,80.3,skipped: same D_802f60a8 two-view trick family as 800c0bfc (clean 3.3)
 800c2718,10,92.9,"flat 92.9 (r7/r8 tab->s vs 0x4330 chain): o->slot forms 4, x/y/j/s/len statement orders 120, Slot *t decl position 14 all flat"
@@ -105,10 +102,8 @@ addr,tries,best,note
 800c723c,4,69.0,"unchanged 18.1 NONREG 177: <draft> best (NONREG 166) used u2f on an s16 field = WRONG CODE (DOL xoris = signed), rejected"
 800c7c9c,1,,"not worked: only an m2c register soup exists (3.1, opt pragmas); 1131-word clean rewrite does not fit one pass"
 800c8fe0,17,84.4,"(cont) NEG (+11): tail as inline two(e,k,g,c0..c3) gets c1-c3 colours right but e r8 (61.0); param orders 53-61; named e/k + two() 82 w"
-800c9608,16,98.5,"flat 90.9 clean (<draft>): col.r * fade (runtime int->float, 27.3), int literal 0x80 * fade / fade * 0x80 90.9 (same k/x regime as 128.0f)"
 800c9c1c,9,89.5,"near 89.5 flat (8 forms: 0.5f*w operand order, y decl after x/y3 and after kk, y stmt before k/e (82.4) / after kk, w2 before w 78.9); y f2 vs magic f3 colour swap with temps"
 800ca01c,12,51.3,"clean rewrite 51.3 -> 99.6 (265/265, 1 word): [CL126c] per-case colours via setc(&C..),setc(&B..),setc(&A..) inline (C first; gives the DOL li/mr constant sharing), putc(bk, n, r, g, b, a) value params, bk from blk(S *s, u32 *pn) lookup inline (bk then takes saved r28 like DOL), uvc(ch) accessor for the uv colour, q = p + n*4; q += xc*4 (two-step), lo-first w = (v1-v0+1) | ((u1-u0+1)<<16). Left: 'or r5,r3,r0' vs DOL 'or r5,r0,r3' - hi-first text gives the right operand order but shifts all ..."
-800ca670,11,91.6,"flat 86.5 (draft also carries banned mf1id_0 identity): cases 3-6 SetC c/arg colour r4/r5; per-case u8 locals (84.2/85.2), c+start+k forms (68.9/5.3) - NEG"
 800d17bc,9,99.0,"flat: put(u32 i) / u32 n = i copy gives 99/99 words op 96.0 eq 65.7 (= m8); colour wall (c r30, iv r7 in DOL); NEG: x14 int, int i param, decl orders of c/iv/e/t, colour locals after p, c/iv function scope, (iv<<16)|iv, c+float conversion moved into put: all identical 65.7"
 800d2194,3,39.0,unchanged 20.9 NONREG 318 (<draft>: no cast form helps)
 800d2e10,8,55.2,"(REWRITEB1 not-reached, closest) N2 abest 39.7 vn2 6 -> 40.9 vn2 0 (250/252): 0x140 colour as 800c3a64 two-step u8 pointer, both id stores as (pos + idx)[k].w / ((P4*)buf)[idx+k].w; still mutator soup, 2 words short"
@@ -157,7 +152,6 @@ addr,tries,best,note
 80179114,16,95.3,"flat 93.7 clean: add() store-order forms (92.6), k/s locals around the call (93.7 or switch breaks 189 w); DOL loads o->x18 between x and y adds"
 801797d8,8,87.8,"clean-shape 87.8 -> 88.3 (<draft>): tail x120 loop counter u32 n (DOL cmplwi, was int -> cmpwi); xb1 loop squares as f32 xx = v.x * v.x (sda_m7528 const now f3 like DOL). Left: loop-1 IV init mr r18,r20, x114 r5/r6 + normalise colours, xb1 squares not in place. NOT recordable as is: PP *pp = (PP *)((char *)o + i * 16) is a raw-offset alias of the named pos[] field, plus V4 *pn/*pdir pointers. NEG: k after the sum / after sqrt / inline 2.0f*sda (76.1), yy-first decl (87.8), uninit xx/yy/zz ..."
 8017bdf8,12,90.7,"flat 68.5 op 100 (clean: tab r6/e r4/q r5 vs DOL tab r5, e=q r6, r4 unused). NEG (+4): q=&tab[i]<draft>; if(!q->b) q=0 (53 w), same with tab[i]<draft>.b test (53 w), if/else direct 90.7 op 96.3 (addi in branch), act without r local 64.8"
-8017ca08,12,88.3,"clean 84.5 -> 85.4 (c4: mx = a-b; mx *= k in place like DOL fmuls f7,f7,f8; k now f8 like DOL). Left: tm f7 vs f6, sums reuse left operand (bx) in DOL, 0.0f const in f0 vs f2. NEG: all in-place bx += mx (80.6, breaks first block), o->x10 = bx+mx then -= (212 w), px/py/pz or k/tm decl moves (84.5-85.4). twin 8005e148 0.674 not a real twin"
 80181718,12,73.3,"cmpscan hit at 109/134 (cmplw r8/r9 vs r0) looks like colour, 73% draft, not worked"
 801841fc,9,99.5,"flat 99.5 (C++ form; [x1d0 = x1cc = b] chain in reset fixes b->f0 but a/c then swap f2/f1; 8 store orders, 12 local decl/assign orders, ctor/member Reset flat)"
 80188430,22,99.1,"flat 99.1 (int return, cmpwi) / 81.4 op 100 (u8 return: bin r31 n r30 avail r29 vs DOL bin r29 n r31 avail r30). Twin 80188250 (exact, identical loadbin u8) differs only by caller else-branch. NEG (+22, all u8 ret 81.4 unless noted): bool ret, bin decl first, r decl first, u32 n 84.1, n uninit decl, ok local (3 forms), u8** out, p local 43.4, early return 49.6, ok flag 24.8, bin=0 in caller 78.8/62.8, (u8)/(bool) cast on int ret test 81.4/99.1, !=0, ==1 69.0, avail decl top, u32 read(), int ..."
