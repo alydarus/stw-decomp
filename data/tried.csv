@@ -1,14 +1,14 @@
 addr,tries,best,note
 800071f0,7,99.0,"near 9.7 eq / op 99.0 287/290 (draft minus volatile/typeof/register/pragmas, srch body in fn; still uses the pre pad for D_802df2c0+0x172 - a dead pad, so not recordable as is; D_802df2c0+0x172 extern form CSEs the address 286/290; left: DOL reloads Pool::base for hi after the cnt?base:0 mask (old draft volatile), if/else and hi-first begin() 290/290 but 9.0 branchy)"
 8000795c,9,93.4,"near (needs trick: volatile base reload in Pool::begin, as family twin 800076c4). NEG clean (258/259, base CSE'd): ctor-call begin, template It(Pool*) ctor, reordered field stores, &r pointer, last() inline, u32 n local, if/else cur"
-80008d30,9,93.5,"near 92.9 clean-er (fd2id_0 identity inline removed; with it 93.5 = trick). j-loop: DOL data r6/f r4/n r7, ours data r4/f r7/n r6; copy loop: DOL saved order offset<&t.cap<i<old<&t.n<c, ours i<&t.cap<old<&t.n<c<offset (strength-reduced offset numbered last). NEG: d before f (2 forms), back() as d[n-1], i decl before/after Stack t / outer scope / int / while form - all flat 92.9"
+80008d30,10,93.5,not worked: best clean-er draft <draft> (92.9) still has #pragma inline_depth/auto_inline + goto loop shape + unused identity inline; needs a full pragma-free rewrite (beyond a fair try)
 8000a760,7,61.0,REAL-PART unchanged (19 DOL loop words missing)
 8000ade4,13,82.6,"skipped: needs trick (dead dtor-loop compare only survives under opt_dead_assignments off, see notes)"
 8000b0e8,16,98.5,"flat 98.5 (clean m1): toup(char) inline 96.5 (same extsb-into-value shape, regs shift), direct c>=0x61&&c<=0x7a 8.5 (structural), ternary 9.8; r27/r28 pk wall untouched"
 8000c3e0,8,97.8,"near 97.8 (909/909 op 100; was 900/909 eq 3.1 flat C, frame-order wall since FINISH72/74). Rewritten in the exact twin 8000d31c's C++ form (free keq(K b, K a) by value, kget/khash getters) + [CL61a] put(O *o, int i, ...) inline with an INT index for the del-path stores (u32 index or open-coded stores let CSE reuse &tab[i]/the i*12 IV across the inner loops: 904 words; int index = DOL mulli + stwx, 909 words, eq 19 -> 97) + [CL61b] slot model confirmed: all inline-param bindings sit above all ..."
 8000ec30,10,95.5,"skipped: known [FP-CPP] ctor-chain wall (Mid this-copy r8), C draft 176/178 op 95.5 unchanged"
 8000f9c8,10,80.6,"flat 80.6 (draft): FPR colour wall - DOL sp f31 ang f30 w f29 k f28, ours k/w always coloured first (k,w take f31/f30 in declaration order; sp/ang order flips with sp decl position). NEG: dif() with V4 r fields, named f32 w at top/end/in-block (w f30-f31), sp/w/k decl orders (3)"
-80011410,12,98.4,"flat 94.9 (<draft>, __rlwimi as in clean 80014dcc; note u5 still uses the ad()/adm() add-wrapper inlines - review before any record): head = 2nd vtable lis/addi hoisted above the first lhz in DOL; else-branch py f9/rz f5 vs DOL f3/f6. NEG cl70: rot oz operand order (87.8), px/py/pz init orders x3 flat"
+80011410,13,98.4,"flat 94.9 (CL128 12 forms, base <draft>; still has ad() wrapper + head schedule): else-branch rz f5 vs DOL f6 (DOL coalesces rz with -cs, ours with oz*sn), py f9 vs DOL f3. NEG: twin 800108c0 V4 off in-place rotation with direct dst stores 80.0/88.6 (pos reloads), in-place ox/oz rotation keeping px/py/pz block 94.9 (same), +rx=ox copies 79.5, set3(V4*,x,y,z) inline 4 forms 94.1-94.9, oz*sn + x*-cs 90.5, -cs*x first 94.9, named nc=-cs 94.9"
 80011cf4,10,92.5,"flat 92.5 (e5_0 clean-rewrite level; note it still has sqw() identity wrapper + pd/pg pointers). Normalise block: DOL puts d*inv into fresh f8/f11/f10, ours in place. NEG: named x,y,z products then d.x = x (532 w, 49.3), pd->x = d.x*inv (535 w), V4 n = d*inv + cp3 (535 w)"
 80017ab8,11,77.4,"moved 57.9 -> 67.4 eq / 97.4 op (<draft> = <draft> with `double lim;`); product now lands straight in f5, DOL keeps fmuls f0 + fmr f2,f0; float temp p -> lim (w6/w7) flat; earlier: lim decl position, float *k table, two-step lim, rate() inline forms all flat"
 800183d4,19,98.7,"EXACT recorded (clean C++): [CL72a] angle code moved into value-returning inline angto(A*) (dz,dx,atan2,x28 store, return wrap(v,2pi)) -> dz shares dt f31; wrap() keeps the 2pi reload"
@@ -24,7 +24,6 @@ addr,tries,best,note
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
 8003cc60,4,50.0,"not worked (773 w; no clean value-correct base, listed 27.7 vn2 50; time went to 8000c3e0)"
 8003fa74,10,99.0,"near 84.7 clean (needs trick: #pragma opt_common_subs off for 99.0). Without it constant 1 (li r5,1 for 0x239.a0/0x235.a7) is hoisted to block top after clr() loop instead of at first use, plus the old r6/r7 const-1 wall; draft is offset-macro soup, would need full struct rewrite"
-80040bec,7,89.0,"near 88.6 machine-ish base (smSC1x, scale-pass soup, not clean-ready); rotation-block forms r1-r5 63.0-88.3 flat/worse (nx-first, c/s locals, ty local, tot.y direct)"
 80041050,12,64.9,"skipped: known wall (DOL mr r5,r6 const-1 CSE) after ~25 forms in"
 800419a4,5,68.6,"part2 flat: 68.6 once the N2 ctx header is stripped (<draft>); d->z,y,x order and dd/ee swap 60.5-68.6"
 8004279c,13,80.0,"not worked (68.5, 486 w, NONREG 76: far from exact; PART2 y/z store wall)"
@@ -108,7 +107,6 @@ addr,tries,best,note
 800c723c,4,69.0,"unchanged 18.1 NONREG 177: <draft> best (NONREG 166) used u2f on an s16 field = WRONG CODE (DOL xoris = signed), rejected"
 800c7c9c,1,,"not worked: only an m2c register soup exists (3.1, opt pragmas); 1131-word clean rewrite does not fit one pass"
 800c8fe0,17,84.4,"(cont) NEG (+11): tail as inline two(e,k,g,c0..c3) gets c1-c3 colours right but e r8 (61.0); param orders 53-61; named e/k + two() 82 w"
-800c911c,9,92.4,"not worked: N2 best is permuter soup (90+ new_var locals), needs a full clean rewrite; no twin (0.32)"
 800c9608,16,98.5,"flat 90.9 clean (<draft>): col.r * fade (runtime int->float, 27.3), int literal 0x80 * fade / fade * 0x80 90.9 (same k/x regime as 128.0f)"
 800c9c1c,9,89.5,"near 89.5 flat (8 forms: 0.5f*w operand order, y decl after x/y3 and after kk, y stmt before k/e (82.4) / after kk, w2 before w 78.9); y f2 vs magic f3 colour swap with temps"
 800ca01c,11,51.3,not reached: FARREST1 47.9 vn2 4 (phi only) is the newest
@@ -117,7 +115,7 @@ addr,tries,best,note
 800d2194,3,39.0,unchanged 20.9 NONREG 318 (<draft>: no cast form helps)
 800d2e10,8,55.2,"(REWRITEB1 not-reached, closest) N2 abest 39.7 vn2 6 -> 40.9 vn2 0 (250/252): 0x140 colour as 800c3a64 two-step u8 pointer, both id stores as (pos + idx)[k].w / ((P4*)buf)[idx+k].w; still mutator soup, 2 words short"
 800d3568,8,46.4,"not reworked: far 46.4 (op 93.5), NV byte load order/colours + vertex block address forms differ from the start of the tail; vertex family needs a full rewrite"
-800d3d6c,12,97.7,"clean 91.7 -> 97.7 register-only: real accessor getBlk(s,k){return &s->x4[k];} replaces fd2id identity (b r31 OK); left cp r6 vs DOL r3 (cp coalesce with base temp). NEG: cp decl first, c->* into u8 locals (before/after cp), setc(Col*,const Col*) / setc(Col*,r,g,b,a) inline, cp = base+n+r, n + base, two-step cp (op loss), b->p->c0 (op loss). Not reseeded (CL40a no )"
+800d3d6c,13,97.7,"(cont) NEG: c0at(b,r)/c0at(b)+r accessor (also named-local return), 120 perms of block decls c/w/j/v/cp: all 97.7"
 800d50e8,8,59.0,"not worked (14.9 schedule-level draft, too far for the time left)"
 800d6060,17,97.9,"near (needs trick: opt_propagation off + opt_dead_assignments off + v fold guard); pragmas stripped = 85.9, 1722/1726 words (tail field-copy block + L40 string sites); not reworked"
 800d906c,12,90.0,"not worked (REG-only 84.4 soup / clean 78.2 <draft>, earlier helpers flat)"
@@ -153,7 +151,6 @@ addr,tries,best,note
 8015c424,5,73.0,"fn_80264810 prototype int (int) (callee reads r3 only; draft passed r3, f1 K&R): 36.2 -> 41.5, words 2066/2066 (was 2072); still a register soup NONREG 934. fn_802668e8 cut to (int, int) is worse (35.3) - keep its f1 sites"
 8015ea40,7,87.6,"flat 87.2 without the opt_propagation pragma (draft also has qa() steering + raw-offset casts; not recordable as is). Float block tr-=pos/*=k/+=pos: k gets f3 vs DOL f6 regardless. NEG: no k local, k decl moves (3 scopes), named px/py/pz, ScaleAbout() inline, sda_m7708->pos direct, tr z/y/x assignment (86.8)"
 80162370,11,97.3,"not re-worked (595 w, op 100 eq 91.4 clean h20): DOL getline q = r25 in all 6 parse blocks, ours r26/r28/r29 per block (earlier NEG: fn-scope q at 3 ranks)"
-801660fc,11,81.4,"clean 67.8 -> 69.4 op 98.1 (b6: V4 3-arg ctor, *a = V4(tgt+d..), s->x58 = V4(b-tgt..), unused fd4id0_0 dropped); NEG: register kw on w/t/act flat, V4 d with d.w as the unset w 65.5; wall: unset w f0 vs DOL f4 colours every FPR (soup 81.4 has w f3)"
 80167fb0,5,59.8,flat 59.8: DOL keeps 3 dead stores of Tp - T into a never-read V4 at 0x18 (draft uses volatile); V4 / array / operator- / const-ref / pointer forms all drop them
 80169cb4,11,80.4,"80.4 -> 81.1 clean: read atan2 args into block locals dx,dz before x4 = t (DOL loads dir->x/z before the x4 stores). Left: t built from all-loads-first (ours) vs DOL sequential pos.x+dir.x interleaved with x3c stores (p.x f6 reused for t.y); t.w unset f31 vs DOL f30; dir->y loaded before x60 store in DOL. NEG: x3c=p before t (in or out of block) 18.2 (146 w, pos CSE), branch float decls at function scope (81.1)"
 801702b8,10,98.6,not reworked: draft (best 95.9) relies on fl()/ki()/un() identity inlines; clean-family M44 ctor form (as exact 801e7e68) gives 153/148 here (TU pools all statics on one .data base); needs full clean rewrite
@@ -244,7 +241,7 @@ addr,tries,best,note
 80260574,16,90.6,"not reworked beyond a look (90.6 clean <draft> still has cu() helper): tail DOL computes b-a in place into the b load register (fsubs f0,f0,f4) and sth o->x4 after the first fmadds; col f5/f6 rotation unchanged"
 8026238c,12,96.1,"not worked: only draft is soup (__typeof mt temps, cp2r identity); needs clean rewrite"
 80262f28,13,91.8,"skipped (time): known wall = DOL reloads s->xba9c, only volatile gets it"
-802643a0,6,90.2,"flat 90.2 clean (<draft> = lead). Diagnosis: DOL colours the upd lock s BELOW rel()s lk (s r27/lk r29 in a[0], s r26/lk r28 in c/d loops), ours the reverse; also b-loop i/offset r30/r29 swap. NEG: rel inlined by hand in upd (63.6), lk uninit decl (90.2), rel(C *ch) param (90.2), s in its own block after fade (90.2)"
+802643a0,7,90.2,flat 90.2: NEG upd-level s decl first / uninit s+t / uninit lk (all 90.2) - lock order not decl-driven
 80266318,14,64.0,not worked: 60.0 NONREG 15 iterator wall (120 field orders flat); best op96.2 needs volatile mask
 8026b5ec,13,96.0,"flat 96.0: S *&s ref (22), b,a multi-declarator (86), x38 local before call (88); colour law unchanged"
 8026f3d4,16,92.5,"flat 92.5 (scheduler, 5 w). NEG: set4i(int/unsigned params, conversion in the body), & 0xff args, (u8) inside the body, % 256, C4 byte struct by value (51.6-84.9)"
@@ -260,8 +257,7 @@ addr,tries,best,note
 80284404,6,68.5,"not reworked: 370 w N2 soup (68.5, sort element offsets wrong); needs full clean rewrite, out of fair-try budget"
 80286788,12,94.3,skipped: only draft (88.7) uses opt_common_subs off + identity helpers; 542 w clean rewrite needs more than this session
 80287b88,8,98.6,"flat 98.6 clean (<draft>, only d.z store early, 4 words). NEG cl70: all 14 valid interleavings of p0.x/y/z/w and d.x/y/z with store order p0.w<d.x<d.y<d.z (94.2-96.2; colours rotate whenever dz is not computed before p0.w), Set3(&d,..) inline (args right-to-left) 96.2, named dz + Set3 92.8, assign-in-arg p0.z 92.2"
-8028970c,13,96.7,"skipped: wrong code 11.5 (static init, missing call)"
-8028b790,18,99.6,"still 99.6, C++ form now: static M44 ident(1.0f) local static (sda_m7939 = compiler guard @7939, as twins 801b03ac/801b0b8c) instead of hand-written guard = same bytes, more natural. NEG: z18 local read before tz with tz+z18 (85.6) / z18+tz (84.9), pz=o->x18 then pz+tz (98.9), uninit tx,ty,tz (99.6)"
+8028b790,19,99.6,"(cont) finding: fadds operand order is NOT source order - posz(o)+tz accessor still emits fadds f2,f30(tz),f9(x18); x18 gets f9 but must come first => needs x18 vreg created before tz. NEG: posx/posy/posz accessors (97.4), addz(o,t) (87.8), scl() inline product (98.9), (pz = o->x18) + tz (99.6), uninit z18,tz,tx,ty (84.9)"
 8028f9c8,9,97.5,"skipped after look: 117 diff words (GPR+FPR colour wall over whole 475 w body, op 97.5), too large for a hand pass"
 80290f08,15,92.7,"flat 76.4: Gl glyph-struct table, u32 *tb + idx*8, tb first statement (70.9-76.4)"
 80291cd4,9,70.5,clean (identity __wi/__wf removed) 70.5 op 96.4 (72.2 needs them); still has vx self-reassign + *(u32 *)&c2 cast - not recordable as-is; FPR colour wall + x/z/y store order in set4f; not worked further (time)
