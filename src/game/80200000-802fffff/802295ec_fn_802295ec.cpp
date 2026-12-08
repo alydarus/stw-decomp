@@ -1,0 +1,55 @@
+/* fn_802295ec @ 802295ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+ * Rewrite of a tricked match. Override of slot +0x10 (vf010 in entity_iface_803145bc.h) for the vtable 0x8033a7a4
+ * (entry 0x8033a7b4). It counts the object in the shared total at r13-0x64c0 when its kind at +0xb4 is 0x18, calls
+ * slot +0x94 (vf094) of the part at +0xf8 and clears its +0x20, resets +0x94 to -1, passes the mode word at
+ * r13-0x7c4c (kind 2) or r13-0x7c48 (any other) to FUN_80229b48, stores the matching flag in +0x34 and leaves the
+ * update list.
+ * - The kind test is a switch with one case and a default: the DOL branches cmpwi; beq; b (80229648..50); if/else
+ *   inverts the test (1 compare shape off).
+ * - The part's slot +0x94 is the empty base 80066a48 in the header, called with no argument. */
+#include "match/ctx.h"
+#include "include/entity_iface_803145bc.h"
+
+struct Part_8033a7a4 : Class_v80316cf0 {
+    char pad4[0x20 - 0x4];
+    int x20;
+};
+
+struct Ent_8033a7a4 : Class_v80316cf0 {
+    char pad4[0x34 - 0x4];
+    int x34;
+    char pad38[0x94 - 0x38];
+    int x94;
+    char pad98[0xb0 - 0x98];
+    int xb0;
+    int xb4;
+    char padb8[0xf8 - 0xb8];
+    Part_8033a7a4 *xf8;
+};
+
+extern "C" {
+extern int sda_m64c0;
+extern s32 sda_m7c4c;
+extern s32 sda_m7c48;
+void FUN_80229b48(Ent_8033a7a4 *o, s32 *mode);
+void Entity_remove_from_update_list(Ent_8033a7a4 *o);
+}
+
+extern "C" void fn_802295ec(Ent_8033a7a4 *o)
+{
+    sda_m64c0 += (o->xb4 == 0x18);
+    o->xf8->vf094();
+    o->xf8->x20 = 0;
+    o->x94 = -1;
+    switch (o->xb0) {
+    case 2:
+        FUN_80229b48(o, &sda_m7c4c);
+        o->x34 = 1;
+        break;
+    default:
+        FUN_80229b48(o, &sda_m7c48);
+        o->x34 = 0;
+        break;
+    }
+    Entity_remove_from_update_list(o);
+}
