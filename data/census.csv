@@ -5295,7 +5295,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801b153c,119,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 801b1718,140,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 801b1948,254,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=23 sites
-801b1d40,81,0,0,1,0,0,0,0,1,1,1,0,hacked,unnamed+raw,"opt_pragma=opt_propagation off fp_contract off; raw_fields=12 sites; pseudo_c=5 reg-named vars, 0 goto"
+801b1d40,81,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801b1e84,399,0,0,1,0,0,0,1,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off opt_lifetimes off; raw_fields=65 sites; machine_tuned=draft:FP/smNR27_801b1e84.cpp
 801b24c0,16,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801b2500,534,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=80 sites
