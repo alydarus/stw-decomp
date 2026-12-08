@@ -1,0 +1,79 @@
+/* fn_80225b28 @ 80225b28  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.2 Astra; from the DOL)
+   AI-generated. Starts an emitter at *p: resets its counters (x10 = 1, both timers from the table D_80339b84),
+   registers it with fn_80199c64, sets an 8x8x8 box whose corner is p - 4, and for both particle handles: a random
+   spin byte, re-links the handle (fn_8019a710), writes colour cols[kind] (green or blue) and the position with
+   w = 0, a random byte at x180 and hands the slot word at x100 to fn_8019a8f8 on channel 3. Returns x2c.
+   Rewrite of the old source without its optimisation pragma (same behaviour including the unset box.w).
+   Same particle buffer types as 8024d398 / 801a2d54.
+   Constants checked in the DOL .sdata2: 4.0 (r2-0x3b38), 8.0 (r2-0x3b34), 0.0 (r2-0x3b50); the colour table
+     (0x64c86464, 0x6464ff64) is copied from r2-0x3b40 to 8(r1) after the box is written (80225c20..80225c30).
+   Box: w is stored from f29, which is never written (80225c10), the 3-argument V4 plus operator= form.
+   Grey call, Arr<T, N>: the buffer arrays are reached as buf + idx*k first and the member offset in the
+     displacement: col at 0x140 (80225c8c..80225c94), x180 (80225cfc..80225d00), x100 (80225d14..80225d18);
+     plain arrays fold the offset into the index.
+   ORIGINAL READS UNSET VALUES: 80225c10 stores incoming f29 as box.w with no assignment. Xbox 1622d9/1622f6 constructs xyz and copies four floats. 
+   8019a7d0 consumes the handle passed via 80225c68/70; 8019a8f8 reads the descriptor in r3 and four byte outputs are written through r5. */
+#include "match/ctx.h"
+#include "include/gc_types.h"
+
+template <class T, int N> struct Arr { T m[N]; T &operator[](u32 k) { return m[k]; } };
+struct BoxCorner {
+    Vec3 point;
+    f32 w;
+    BoxCorner(f32 x, f32 y, f32 z) { point.x = x; point.y = y; point.z = z; }
+    BoxCorner &operator=(const BoxCorner &v) { point = v.point; w = v.w; return *this; }
+};
+struct C4 { u8 r, g, b, a; };
+struct Buf { Vec4 pos[16]; Arr<u32, 16> x100; Arr<C4, 16> col; Arr<u8, 16> x180; };
+struct Handle {
+    Buf *buf; u16 x4; u16 idx;
+    void set_col(const C4 &c) { C4 &d = buf->col[idx]; d.r = c.r; d.g = c.g; d.b = c.b; d.a = c.a; }
+    void set_pos(const Vec3 *p) { Vec4 &d = buf->pos[idx]; d.x = p->x; d.y = p->y; d.z = p->z; }
+};
+struct Emitter {
+    u8 x0; char p1[3]; int kind; int x8; int xc; int x10; u16 x14; char p16[2]; f32 x18; f32 x1c; Vec3 at; int x2c;
+    char p30[4]; f32 spin[2]; Handle *h[2]; char *x44; BoxCorner box; Vec3 size; char p64[4]; char x68[0xc]; const void *x74;
+};
+extern "C" {
+extern char D_803849c8[];
+extern f32 D_80339b84[];
+extern int sda_m6630;
+int fn_80199c64(void *, const Vec3 *, const void *);
+void fn_8019a710(char *, Handle *);
+int Rng_range(int *, int, int);
+void fn_8019a8f8(const void *, u32, u32 *);
+int fn_80225b28(Emitter *o, const Vec3 *p, int kind, int a);
+}
+int fn_80225b28(Emitter *o, const Vec3 *p, int kind, int a)
+{
+    Handle *e;
+    o->at = *p;
+    o->x0 = 0;
+    o->kind = kind;
+    o->xc = a;
+    o->x8 = a;
+    o->x14 = 0;
+    o->x10 = 1;
+    o->x18 = o->x1c = D_80339b84[o->x10];
+    fn_80199c64(o->x68, &o->at, D_803849c8 + 0x1c);
+    o->box = BoxCorner(o->at.x - 4.0f, o->at.y - 4.0f, o->at.z - 4.0f);
+    o->size.x = 8.0f;
+    o->size.y = 8.0f;
+    o->size.z = 8.0f;
+    C4 cols[2] = { { 0x64, 0xc8, 0x64, 0x64 }, { 0x64, 0x64, 0xff, 0x64 } };
+    const C4 &c = cols[kind];
+    const void *l = o->x74;
+    u32 i;
+    for (i = 0; i < 2; i++) {
+        o->spin[i] = (u8)Rng_range(&sda_m6630, 0, 0xff);
+        e = o->h[i];
+        fn_8019a710(o->x44 + 0xc, e);
+        e->set_col(c);
+        e->set_pos(&o->at);
+        e->buf->pos[e->idx].w = 0.0f;
+        u8 r = Rng_range(&sda_m6630, 0, 0xff);
+        e->buf->x180[e->idx] = r;
+        fn_8019a8f8(l, 3, &e->buf->x100[e->idx]);
+    }
+    return o->x2c;
+}
