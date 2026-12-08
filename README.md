@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,613 of 9,879 | 97.3% | 86.3% |
-| **Clean matches** (no tricks, see below) | 8,264 | 83.7% | 61.2% |
-| Matched, but using tricks | 1,349 | 13.7% | 25.1% |
+| **Clean matches** (no tricks, see below) | 8,265 | 83.7% | 61.2% |
+| Matched, but using tricks | 1,348 | 13.6% | 25.1% |
 | Not matched yet | 266 | 2.7% | 13.7% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -49,7 +49,7 @@ Shares below are of the 9,613 matched functions and of their code. A function ca
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 15.0% |
-| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 373 | 3.9% | 8.8% |
+| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 372 | 3.9% | 8.8% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 172 | 1.8% | 4.8% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 119 | 1.2% | 4.8% |
 | `game_asm` | assembly in game code | 54 | 0.6% | 1.3% |
@@ -62,7 +62,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,978 | 72.6% | 78.2% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,108 | 53.1% | 63.9% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,328 | 13.8% | 14.8% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,326 | 13.8% | 14.8% |
 | `unset_read` | reproduces the original reading a variable that is never set | 121 | 1.3% | 4.3% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,692 | 17.6% | 16.1% |
 
