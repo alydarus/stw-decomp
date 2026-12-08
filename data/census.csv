@@ -7538,7 +7538,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8024ebfc,148,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8024ee4c,24,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8024eeac,64,0,0,0,0,0,0,1,1,0,1,0,hacked,unnamed+raw,"pseudo_c=5 reg-named vars, 0 goto; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl"
-8024efac,153,0,0,0,0,0,0,1,1,0,1,0,hacked,unnamed+raw,"pseudo_c=3 reg-named vars, 0 goto; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header"
+8024efac,153,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header
 8024f210,151,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8024f46c,277,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 8024f8c0,199,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,

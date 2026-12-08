@@ -62,7 +62,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,998 | 72.6% | 78.3% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,038 | 52.3% | 62.0% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,243 | 12.9% | 13.5% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,242 | 12.9% | 13.5% |
 | `unset_read` | reproduces the original reading a variable that is never set | 143 | 1.5% | 4.8% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,686 | 17.5% | 15.9% |
 
