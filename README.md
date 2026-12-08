@@ -52,7 +52,7 @@ Shares below are of the 9,613 matched functions and of their code. A function ca
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 373 | 3.9% | 8.8% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 172 | 1.8% | 4.8% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 119 | 1.2% | 4.8% |
-| `game_asm` | assembly in game code | 55 | 0.6% | 1.3% |
+| `game_asm` | assembly in game code | 54 | 0.6% | 1.3% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 115 | 1.2% | 1.1% |
 | `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 112 | 1.2% | 1.3% |
 
@@ -62,7 +62,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,978 | 72.6% | 78.2% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,108 | 53.1% | 63.9% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,333 | 13.9% | 14.9% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,328 | 13.8% | 14.8% |
 | `unset_read` | reproduces the original reading a variable that is never set | 121 | 1.3% | 4.3% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,692 | 17.6% | 16.1% |
 
