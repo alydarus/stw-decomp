@@ -1,0 +1,87 @@
+/* fn_80216e04 @ 80216e04  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+   AI-generated. Clean rewrite of the catalogued source (no opt_propagation pragma, no char * views; the
+   catalogue symbol of this function is the shared name `fn`). Resets the object, then starts it: id c,
+   range lo/hi, mode 3, position from p lifted by 1 before and after fn_80071118; returns 4/3 + hi.
+   - The reset is the Xbox method 0x158610 written inline: clears +0x18/+0x1c/+0xc/+0x8/+0x14, the ten `a` slots, the four
+     timers (CL_80217614, an out-of-line call here), the `on` byte of the ten `b` slots and +0x14c/+0x1a8/
+     +0x3c/+0x34, in that order.
+   - Grey, arrays: Arr<T, N> with `operator[](unsigned int)`. The DOL forms the timer
+     as add o,j*8 then addi 0x1b0 (80216e80/84) and the `b` slot as add o,k*0x5c then stb 0x5bc
+     (80216eac/b4); a native array or an int index folds the offset into the index (addi + stbx).
+   - .sdata2 (checked by hand): 0.0f r2-0x3f80, 1.0f r2-0x3f70, 1.3333334f r2-0x3f3c. */
+#include "match/ctx.h"
+
+template <class T, int N> struct Arr {
+    T m[N];
+    T &operator[](unsigned int i) { return m[i]; }
+};
+struct V4 { f32 x, y, z, w; };
+struct Slot { char p0[0x2c]; u8 on; u8 hit; char p2e[2]; f32 t; char p34[0x5c - 0x34]; };
+struct Timer { char p0[8]; };
+struct O {
+    char p0[4];
+    int x4;
+    f32 elapsed;
+    f32 rate;
+    char p10[4];
+    int mode;
+    f32 spin;
+    u8 state;
+    char p1d[0x28 - 0x1d];
+    f32 x28, x2c, x30;
+    int flags;
+    char p38[4];
+    int count;
+    V4 pos;
+    char p50[0x14c - 0x50];
+    u8 x14c;
+    char p14d[0x1a8 - 0x14d];
+    u8 x1a8;
+    char p1a9[0x1b0 - 0x1a9];
+    Arr<Timer, 4> timers;
+    char p1d0[0x1f8 - 0x1d0];
+    Arr<Slot, 10> a;
+    Arr<Slot, 10> b;
+};
+extern "C" void *sda_m7538;
+extern "C" void CL_80217614(Timer *);
+extern "C" void fn_80071118(void *, V4 *, V4 *);
+
+static inline void reset(O *o)
+{
+    o->spin = 0.0f;
+    o->state = 0;
+    o->rate = 0.0f;
+    o->elapsed = 0.0f;
+    o->mode = 0;
+    for (int i = 0; i < 10; i++) {
+        o->a[i].on = 0;
+        o->a[i].hit = 0;
+        o->a[i].t = 0.0f;
+    }
+    for (int j = 0; j < 4; j++)
+        CL_80217614(&o->timers[j]);
+    for (int k = 0; k < 10; k++)
+        o->b[k].on = 0;
+    o->x14c = 0;
+    o->x1a8 = 0;
+    o->count = 0;
+    o->flags = 0;
+}
+
+extern "C" f32 fn_80216e04(O *o, const V4 *p, int c, f32 lo, f32 hi)
+{
+    V4 t;
+    reset(o);
+    o->x4 = c;
+    o->x2c = hi;
+    o->x30 = hi;
+    o->x28 = lo;
+    o->elapsed = 0.0f;
+    o->mode = 3;
+    o->pos = *p;
+    o->pos.y += 1.0f;
+    fn_80071118(sda_m7538, &o->pos, &t);
+    o->pos.y += 1.0f;
+    return 1.3333334f + o->x2c;
+}
