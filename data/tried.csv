@@ -6,7 +6,7 @@ addr,tries,best,note
 8000ade4,13,82.6,"skipped: needs trick (dead dtor-loop compare only survives under opt_dead_assignments off, see notes)"
 8000b0e8,16,98.5,"flat 98.5 (clean m1): toup(char) inline 96.5 (same extsb-into-value shape, regs shift), direct c>=0x61&&c<=0x7a 8.5 (structural), ternary 9.8; r27/r28 pk wall untouched"
 8000c3e0,8,97.8,"near 97.8 (909/909 op 100; was 900/909 eq 3.1 flat C, frame-order wall since FINISH72/74). Rewritten in the exact twin 8000d31c's C++ form (free keq(K b, K a) by value, kget/khash getters) + [CL61a] put(O *o, int i, ...) inline with an INT index for the del-path stores (u32 index or open-coded stores let CSE reuse &tab[i]/the i*12 IV across the inner loops: 904 words; int index = DOL mulli + stwx, 909 words, eq 19 -> 97) + [CL61b] slot model confirmed: all inline-param bindings sit above all ..."
-8000ec30,9,95.5,skipped: known [FP-CPP] 3-level ctor-chain wall (Mid this-copy r8); clean C needs __rlwimi; 176/178
+8000ec30,10,95.5,"skipped: known [FP-CPP] ctor-chain wall (Mid this-copy r8), C draft 176/178 op 95.5 unchanged"
 8000f9c8,10,80.6,"flat 80.6 (draft): FPR colour wall - DOL sp f31 ang f30 w f29 k f28, ours k/w always coloured first (k,w take f31/f30 in declaration order; sp/ang order flips with sp decl position). NEG: dif() with V4 r fields, named f32 w at top/end/in-block (w f30-f31), sp/w/k decl orders (3)"
 8000fe0c,8,84.8,"flat 84.1-84.8 (pure GPR colour: DOL o r29 under has r30 / r r31). NEG: dirTo(o,&dx,&dz) inline returning has (78.8, has to r28). Twin 80055e64 (0.50) not structurally related"
 80011410,12,98.4,"flat 94.9 (<draft>, __rlwimi as in clean 80014dcc; note u5 still uses the ad()/adm() add-wrapper inlines - review before any record): head = 2nd vtable lis/addi hoisted above the first lhz in DOL; else-branch py f9/rz f5 vs DOL f3/f6. NEG cl70: rot oz operand order (87.8), px/py/pz init orders x3 flat"
@@ -42,7 +42,7 @@ addr,tries,best,note
 8005363c,11,98.3,"flat 97.8 clean (no pragma; 98.3 needs opt_common_subs off): mode-3 pos.y/x224 f0/f1 vs DOL f1/f4; fn-scope x,y,z shared with else-branch v.y/v.z-new (DOL f1/f4 there) = identical (webs split), 2 more forms worse"
 800545d4,11,93.4,"flat 83.8 op 100 (<draft> clean; i r6 vs DOL r5, scratch r5 vs r6). NEG (+4): nested a0 filter, merged a1||a0 filter, block-local int off (all identical bytes), i declared last 73.5"
 80054e20,7,73.2,"not worked (register-only, many-register rotation, )"
-8005d27c,11,95.4,"skipped: permuter soup (new_var*), clean 87.8 known; no budget for full rewrite this round"
+8005d27c,12,95.4,"clean 87.8 -> 96.2 op 100 (old soup 95.4): node(Mgr*, u16) accessor (u16 param stops CSE of zext(i) so objs[i] index fuses into rlwinm like the DOL); loop-1 j-node read directly (m->nodes[j].x, no o local until the store part) puts o temp in r9 like DOL; second n re-derivation as block-local Node *p; loop 2 uses node(m,i)-> everywhere (no n local). Left: loop-2 pa/pd r9/r10 vs DOL r6/r7 (temps rowptr/k4 take r6/r7). NEG: decl perms (k last best), pa/pd at function scope, nested init block ..."
 8005ed4c,9,90.3,"not worked: entry schedule wall, 720+ orders logged before"
 800601dc,11,97.2,"not attempted (time; clean eq 47.8 / op 97.2, 5 words structural)"
 800614dc,14,95.4,"skipped: mem/n swap wall, 720-order decl search + twin 8006199c already done"
@@ -68,7 +68,7 @@ addr,tries,best,note
 8007b79c,7,72.9,"clean 66.7-68.2 eq / op 89.9 (b79c_c: hd(a,b){s=a+b;d=a-b;return d*d-s*s} inline, r = hd(w); r += hd(x).. with a-first locals: hemisphere ops now match except fneg grouping); q22 (72.9 eq / 86.8 op) still best eq. NEG: 9 decl orders of the 8 load locals flat (66.7, one 68.2), pointer hd(&a->w,&b->w) 14.0 (130 w), direct hd(a->w,b->w) loads b first. Caller 8018b9a8 says Q fn(Q *a, Q b, float t) (by-value b, Q return) - not tried in C"
 8007bc74,8,53.2,not reached: rwa1 a_ 31.8 vn2 0 (295/299); listed 53.2 vn2 4
 8007ec28,6,69.7,"not worked: listed clean-ish draft r6 uses #pragma opt_propagation off (banned) at 69.7 op 95.9, 117 diff lines; far"
-8007f230,11,84.7,not moved: only 84.7 draft needs #pragma opt_propagation off (tail n++ as addi+clrlwi each with hoisted D+K field bases / stwx); clean form folds n+1..n+3 (57.1 per history). Logged as near (needs trick: opt pragma)
+8007f230,12,84.7,"near (needs trick: opt_propagation off) confirmed: DOL keeps u16 n unmasked and increments it between the 3 tail blocks; clean forms fold n+1/n+2; NEG: &D[n++] in sda assignment (52.5), per-block R *e = &D[n] (165 w)"
 800812ec,13,93.4,"not reworked (REG-only 93.4, 4 earlier helpers flat)"
 80082114,14,93.5,not improved 93.5: u16 1-bit flag stores in Bs ctor narrow to lbz/stb (short / unsigned+pad16 containers also narrow); known open activity-ctor family (MATCHING_PATTERNS 1345/2029)
 80084d20,12,72.0,skipped (64.0 clean; prior work: only matches with const-cast view trick; DOL reads a/b twice without CSE yet hoists float loads past o stores)
@@ -152,7 +152,7 @@ addr,tries,best,note
 8014b7c8,17,99.5,"NEGATIVE: UB form fn((g=sda)->x14, g->x1c) scores 97.4 only because args evaluate right to left (g read unset) - do not use"
 8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 801517d8,14,98.1,"near (needs trick: asm rlwimi helpers in the Activity flag head; 98.1 with asm). Clean C++ ctor D::D : Act(a,0x97) with __rlwimi head = 93.5 (const 0 lands in r0, DOL r11 because DOL keeps derived vt in r0); C fallback rotate-mask helpers 93.5; init-list / store-order flat"
-801530ec,15,97.5,flat 97.0 clean: py-first / dz-first / decl orders flat; V3 d + add3(Set) tail 94.4 (worse)
+801530ec,16,97.5,"clean 88.4/97.0 -> 89.4/97.5 (<draft>): Set4(V4*,x,y,z) real setter for the d*t vector (args right-to-left = DOL z,x,y fmuls/stores order). Lead <draft>: separate V4 dir (kept in memory by a dead V4 *pd like clean twin 8001782c) + V4 res with o->x+off.x read inside Set4 args reproduces the whole DOL tail schedule (py/px/pz loads before the dir stores, f2/f0 position regs) but head colours rotate (72.2); 24 dy/dz/dx/len decl perms on d5 flat, pd/dir placement flat"
 801586a0,13,89.6,"flat 89.6: clearA() g=this r31 vs DOL r27, (u16)i copy r27 vs r31; 24 decl perms of clearA, no g (this->), u16 ii copy: identical"
 8015c424,5,73.0,"fn_80264810 prototype int (int) (callee reads r3 only; draft passed r3, f1 K&R): 36.2 -> 41.5, words 2066/2066 (was 2072); still a register soup NONREG 934. fn_802668e8 cut to (int, int) is worse (35.3) - keep its f1 sites"
 8015ea40,7,87.6,"flat 87.2 without the opt_propagation pragma (draft also has qa() steering + raw-offset casts; not recordable as is). Float block tr-=pos/*=k/+=pos: k gets f3 vs DOL f6 regardless. NEG: no k local, k decl moves (3 scopes), named px/py/pz, ScaleAbout() inline, sda_m7708->pos direct, tr z/y/x assignment (86.8)"
