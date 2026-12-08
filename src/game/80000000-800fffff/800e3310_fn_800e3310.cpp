@@ -1,0 +1,89 @@
+// fn_800e3310 @ 800e3310  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+// AI-generated. Clean rewrite of the catalogued source: no `volatile` struct and no pool padding strings.
+// Twin of 801a31d0/80242250: count = n * 19 handles, a used-bit byte array and 16 texture-coordinate sub-handles each.
+// GC 800e3528..548 writes an 8-byte reference on the stack and passes its fields to the sub-entry.
+// 800e358c..35ac indexes 16 sets of four UV bytes at +0x100. 8019a8f8 fills the local rectangle.
+// 800e3388..33e4 supplies the destructor 80074914 and constructor 80078a88 to the runtime.
+// The latter clears the buffer pointer and index, and the neighbour 800e38f8 destroys these same arrays.
+#include "match/ctx.h"
+#include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/MWCPlusLib.h"
+
+struct UvRect { u8 left, top, right, bottom; };
+template <class E, int N> struct Arr { E a[N]; E &operator[](unsigned int i) { return a[i]; } };
+struct Buf { char pos[0x100]; Arr<UvRect, 16> rect; };
+struct Handle {
+    Buf *buf;
+    u16 x4;
+    u16 idx;
+};
+struct Ob { char p0[0x14]; u16 tex; };
+struct T { u8 ready; int pos; s16 cursor; int count; Handle *entries; u8 *used; Handle *subs; };
+
+extern "C" void *fn_80268b30(u32, const char *, const char *, int, u32);
+extern "C" void *FUN_80074914(void *, s16);
+extern "C" void fn_80078a88(void *, int);
+extern const char D_8031cc00[];
+extern const char D_802f97c0[];
+extern char D_8038b774[];
+extern "C" void fn_8019a8f8(const Ob *o, int a, u8 *uv);
+extern "C" void fn_800a92fc(char *src, Handle *out);
+extern "C" void FUN_800a94d8(char *src, int id, int tex);
+extern "C" void fn_80268d78(void *p);
+
+void fn_800e3310(T *t, int n, const Ob *o)
+{
+    u8 uv[4];
+    u32 c;
+    u32 tex;
+    int k;
+    if (t->ready == 0) {
+        tex = o->tex;
+        uv[0] = 0;
+        uv[1] = 0;
+        uv[2] = 255;
+        uv[3] = 255;
+        fn_8019a8f8(o, 0, uv);
+        t->count = (n & 0xffff) * 0x13;
+        t->pos = 0;
+        t->cursor = 0;
+        c = t->count;
+        if (t->entries) { __destroy_new_array(t->entries, (ConstructorDestructor)FUN_80074914); t->entries = 0; }
+        if (c) t->entries = (Handle *)__construct_new_array(
+            fn_80268b30(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
+            (ConstructorDestructor)fn_80078a88, (ConstructorDestructor)FUN_80074914, sizeof(Handle), c);
+        c = t->count << 4;
+        if (t->subs) { __destroy_new_array(t->subs, (ConstructorDestructor)FUN_80074914); t->subs = 0; }
+        if (c) t->subs = (Handle *)__construct_new_array(
+            fn_80268b30(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
+            (ConstructorDestructor)fn_80078a88, (ConstructorDestructor)FUN_80074914, sizeof(Handle), c);
+        c = (int)(t->count + 7) >> 3;
+        if (t->used) { fn_80268d78(t->used); t->used = 0; }
+        if (c) t->used = (u8 *)fn_80268b30(c, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
+        for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
+        k = 0;
+        for (int i = 0; i < t->count; i++) {
+            fn_800a92fc(D_8038b774, &t->entries[i]);
+            for (int j = 0; (u32)j < 16 && (u32)k < (u32)(t->count << 4); j++) {
+                Handle *s = &t->entries[i];
+                Handle e;
+                Handle *pe = &e;
+                Buf *b = s->buf;
+                Handle *d = &t->subs[k];
+                u16 x4 = s->x4;
+                pe->idx = j;
+                pe->buf = b;
+                pe->x4 = x4;
+                *d = e;
+                if (j == 0) FUN_800a94d8(D_8038b774, t->subs[k].x4, tex);
+                d = &t->subs[k];
+                UvRect &r = d->buf->rect[d->idx];
+                r.left = uv[0];
+                r.top = uv[1];
+                r.right = uv[2];
+                r.bottom = uv[3];
+                k++;
+            }
+        }
+        t->ready = 1;
+    }
+}
