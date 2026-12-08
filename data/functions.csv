@@ -2354,7 +2354,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 800d1624,6,FUN_800d1624,exact,,FUN_800d1624,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 800d163c,25,FUN_800d163c,exact,,FUN_800d163c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 800d16a0,71,fn_800d16a0,exact,,fn_800d16a0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
-800d17bc,99,FUN_800d17bc,nonexact,,,,
+800d17bc,99,fun_800d17bc,exact,src/game/80000000-800fffff/800d17bc_FUN_800d17bc.cpp,fun_800d17bc,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 800d1948,14,FUN_800d1948,exact,src/game/80000000-800fffff/800d1948_FUN_800d1948.c,FUN_800d1948,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 800d1980,30,fn_800d1980,exact,,fn_800d1980,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 800d19f8,24,each_entry_u8,exact,,each_entry_u8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
@@ -5668,7 +5668,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 801c6e94,194,fn_801c6e94,exact,,fn_801c6e94,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801c719c,127,__ct__1DFP5OwnerPUs,exact,,__ct__1DFP5OwnerPUs,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801c7398,29,Act65_ImpactLevel3Back_dtor,exact,,Act65_ImpactLevel3Back_dtor,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
-801c740c,162,fn_801c740c,exact,,fn_801c740c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
+801c740c,162,fn_801c740c,exact,src/game/80100000-801fffff/801c740c_fn_801c740c.cpp,fn_801c740c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801c7694,62,near_anim_start_cond,exact,,near_anim_start_cond,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 801c778c,107,__ct__1D,exact,,__ct__1D,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801c7938,65,fn_801c7938,exact,,fn_801c7938,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
@@ -6462,7 +6462,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 801fe60c,114,fn_801fe60c,exact,,fn_801fe60c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801fe7d4,47,fn_801fe7d4,exact,,fn_801fe7d4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801fe890,13,FUN_801fe890,exact,,FUN_801fe890,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
-801fe8c4,115,fn_801fe8c4,exact,,fn_801fe8c4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
+801fe8c4,115,fn_801fe8c4,exact,src/game/80100000-801fffff/801fe8c4_fn_801fe8c4.cpp,fn_801fe8c4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801fea90,483,FUN_801fea90,nonexact,,,,
 801ff21c,67,fn_801ff21c,exact,,fn_801ff21c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801ff328,56,fn_801ff328,exact,,fn_801ff328,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"

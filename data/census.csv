@@ -2249,6 +2249,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800d1624,6,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 800d163c,25,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 4 goto"
 800d16a0,71,0,0,0,1,0,0,0,1,1,1,0,hacked,unnamed+raw,"volatile=volatile int pad4;; raw_fields=2 sites; pseudo_c=4 reg-named vars, 0 goto"
+800d17bc,99,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 800d1948,14,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header
 800d1980,30,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 800d19f8,24,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -5489,7 +5490,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801c6e94,194,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=28 sites
 801c719c,127,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 801c7398,29,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=3 sites; pseudo_c=3 reg-named vars, 3 goto"
-801c740c,162,0,0,1,0,0,0,1,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=39 sites; machine_tuned=draft:FP/smN2B7_801c740c.c
+801c740c,162,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=draft:FP/smN2B7_801c740c.c
 801c7694,62,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=15 sites
 801c778c,107,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801c7938,65,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
@@ -6269,7 +6270,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801fe60c,114,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=18 sites; unset_read=READS UNSET
 801fe7d4,47,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 801fe890,13,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
-801fe8c4,115,0,0,1,1,0,0,1,1,1,1,0,hacked,unnamed+raw,"opt_pragma=opt_lifetimes off; volatile=volatile long long pad;; raw_fields=8 sites; pseudo_c=3 reg-named vars, 0 goto; machine_tuned=draft:FP/smNR26_801fe8c4.c"
+801fe8c4,115,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=3 sites; machine_tuned=draft:FP/smNR26_801fe8c4.c
 801ff21c,67,0,0,1,1,0,0,0,1,0,0,0,hacked,unnamed,opt_pragma=opt_common_subs off; volatile=P *p = ((volatile B *)b)->p;
 801ff328,56,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smNR6_801ff328.c
 801ff408,98,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=1 sites; pseudo_c=3 reg-named vars, 0 goto; machine_tuned=draft:FP/smNR26_801ff408.c"
