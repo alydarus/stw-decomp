@@ -6229,7 +6229,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801f8c00,4,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801f8c24,285,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=3 sites; pseudo_c=4 reg-named vars, 0 goto"
 801f9098,40,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801fa3c4,196,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=34 sites; pseudo_c=23 reg-named vars, 22 goto; machine_tuned=variant:nearauto2:call48:post:t2"
+801fa3c4,196,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=variant:nearauto2:call48:post:t2
 801fa6d4,44,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=3 sites; machine_tuned=draft:FP/smNR4_801fa6d4.c
 801fa784,32,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=4 sites; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header
 801fa804,45,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
