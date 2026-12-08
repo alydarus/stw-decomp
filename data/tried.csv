@@ -21,7 +21,7 @@ addr,tries,best,note
 800306d4,13,98.5,"near 98.5 (needs trick: identity fd4id0_0 on b = a->x570[k]); [CL68a] volatile on sda_m7708 removed cleanly: real helper sub3(V4 *d, const A *a, const A *b) called sub3(pd, t->x20, sda_m7708) - args right-to-left load the sda pointer first (= DOL lwz order); &pos-pointer form / named p first / p as near() param / negated operands: flat or rotate r29-r31. Without identity: a/b r27/r28 swap (b decl at fn scope in 6 positions, t->x20->x570[k], (*a).x570) flat; left also i r27 vs r31 + xb4 after ..."
 8003306c,10,69.2,"flat 69.2 (volatile draft, banned). NEG: x54 = *(V4 *)p / V4 v(*(V4 *)p) / q alias pointer / plain copies: all CSE to 129 w (struct copy loads merge even through the cast)"
 80035d04,14,97.0,"flat 97.0 (6 w): shared li 1 temp r4 vs DOL r5 / x20 reload r5 vs DOL r4; BA *f pointer local, A *a for x31a line, H *h local, true, split block: flat (CSE temp, statement-level levers only)"
-8003b414,8,92.1,"near 88.8 WITHOUT #pragma opt_propagation off (soup 90.8/92.1 needs it): __stwbrx(b, &o->x4, 0) intrinsic store instead of o->x4 = Sw(b) keeps the DOL stwbrx + o->x4 reload (plain Sw store is forwarded: 43.3). Needs ruling: compiler intrinsic, not asm. Left: pf r29/k r28 swap (DOL r28/r29) + loop stwbrx addr regs; draft still has the dead strpad sink. NEG: pf at function/top/block scope (88.8), F &rf reference (88.8), rd32()/rdsw() helpers (32.9/32.1)"
+8003b414,9,92.1,"not reworked: 88.8 draft still relies on strpad sink + intrinsic; 4 separate reg walls (pf/k, stwbrx addr regs, new[] arg sched)"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
 8003cc60,4,50.0,"not worked (773 w; no clean value-correct base, listed 27.7 vn2 50; time went to 8000c3e0)"
 8003fa74,10,99.0,"near 84.7 clean (needs trick: #pragma opt_common_subs off for 99.0). Without it constant 1 (li r5,1 for 0x239.a0/0x235.a7) is hoisted to block top after clr() loop instead of at first use, plus the old r6/r7 const-1 wall; draft is offset-macro soup, would need full struct rewrite"
@@ -56,7 +56,7 @@ addr,tries,best,note
 80071118,13,78.6,"not worked further (78.6 soup; [SW1b] grid-cell schedule family, 9000+ variants flat; twins 801675dc 0.62 not same family)"
 800714f0,8,61.4,"not worked: px/pz colour (x1 = px + c reuses px reg in the DOL here), same family as 800ddb6c"
 80071c04,18,97.3,"flat 97.3 (CL120): fcmpo x0 scheduled before fadds x1 (DOL after). Bounded search all 24 orders of x0/z0/z1/x1 x 2 load orders: best 97.3 (8 orders), others 87.8-90.5; direct p->x reads 74-76, ternary clamps 8.1"
-80074950,6,85.1,skipped after review: static-init row; only draft (<draft> 85.1) relies on identity element inlines fl()/ki() + gpad pool padding = needs trick; remaining diff is r11/r12 + r29/r30 colour
+80074950,7,85.1,skipped: static-init pool needs identity element inlines + gpad padding (trick); no clean shape found by sc12/sc13/si9
 80075044,16,83.8,"EXACT clean (recorded): lo() as early-return form (if (up) return *p + 0x20; return *p;) + sicmp(a=name, b=entry) param order + eq(a,b) helper copied from clean twin 8006a260 (int y = lo(b); int x = lo(a); return x == y;); at() row view kept with DOL citation. NEG: eqf(lo,lo) is in hacked 80074f68 (dropped), lo(a)==lo(b) direct 83.8, o->arr[i] 70.6"
 80075524,11,77.3,"not moved: 77.3 needs #pragma opt_propagation/opt_lifetimes off (trick) + raw f[7]/(F *) casts; without the pragmas 56.4 (394 w, schedule of the header swaps and sda loads) - needs a full clean rewrite, not started"
 8007675c,17,90.0,"not worked (lwzu wall, 10+ helpers, nothing new to try)"
@@ -239,7 +239,7 @@ addr,tries,best,note
 8023ee1c,14,96.5,"not worked: best 96.5 is soup (int fb[8] casts, rd() wrapper, strpad sink); needs full clean rewrite; no twin (best 0.36)"
 8023f624,11,92.3,(cont) NEG (+6): same-TU sibling 8023f574 non-member operator+/- mixes with member/non-member operator* (45.1-86.8); flat 92.3
 8023fa7c,9,77.0,"near EXACT only with #pragma optimization_level 2 (needs trick: opt pragma, not recorded). Clean structure found: separate pooled statics (static char pad[0xcc] + static V4 g_cc,g_dc,g_ec,g_fc) give the DOL per-object base regs (first field via base+off, rest via addi ptr); const V4 *a + by-value V4 b; ec/fc written through block-scoped V4 *pe/*pf (fixes r31/r12 colours); setd(V4*, double..) for dc. At -O4 frsp of the b loads is folded (77 words) and every frsp form failed (K&R/double ..."
-8023ffd0,8,81.5,"far 64.7 op 94.4 (draft unchanged): NEG nested if / else-if for the (fl&0x13)&&(x12d&3) beq+b form; walls left: head lis sched, k-block colours, beq+b, unset-w temp slot order"
+8023ffd0,9,81.5,not reworked: far (op 81.5) with 4+ structural walls per notes
 80242efc,6,88.7,"near clean 88.7 (<draft>) flat: part[i] direct reads 85.3, pp=&part[i] first 85.3; wall = DOL reuses base reg for pp (in-place addi after last q load = one var two defs), no clean spelling found"
 80244524,9,92.2,skipped: best needs opt_propagation pragma
 80245ac4,16,92.2,skipped after look: every 85+ draft needs opt_propagation off (clean ceiling 81.9 per cr19 sweep); twin 801c2b18 is itself hacked (same pragma)
