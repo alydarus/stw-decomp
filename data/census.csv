@@ -4444,7 +4444,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80171cd0,22,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 80171d28,41,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=14 sites; pseudo_c=1 reg-named vars, 2 goto"
 80171dcc,32,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=5 sites
-80171e4c,61,0,0,0,1,0,0,1,1,1,1,0,hacked,unnamed+raw,"volatile=volatile char pad;; raw_fields=9 sites; pseudo_c=4 reg-named vars, 0 goto; machine_tuned=note:n2anneal|log:n2_mut_log.jsonl"
+80171e4c,61,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=16 sites; machine_tuned=note:n2anneal|log:n2_mut_log.jsonl
 80171f40,14,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 80171f78,12,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 80171fa8,12,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites

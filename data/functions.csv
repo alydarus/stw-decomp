@@ -4589,7 +4589,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 80171cd0,22,for_each_call2,exact,,for_each_call2,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 80171d28,41,Ent_TYPE_2_ctor,exact,,Ent_TYPE_2_ctor,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 80171dcc,32,Ent_POSITION_MARKER_vm31,exact,,Ent_POSITION_MARKER_vm31,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
-80171e4c,61,fn_80171e4c,exact,,fn_80171e4c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
+80171e4c,61,fn_80171e4c,exact,src/game/80100000-801fffff/80171e4c_fn_80171e4c.cpp,fn_80171e4c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 80171f40,14,Ent_POSITION_MARKER_Trigger,exact,,Ent_POSITION_MARKER_Trigger,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 80171f78,12,Ent_POSITION_MARKER_vm26,exact,,Ent_POSITION_MARKER_vm26,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 80171fa8,12,maybe_call1,exact,,maybe_call1,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
