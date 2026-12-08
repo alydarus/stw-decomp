@@ -1,0 +1,48 @@
+/* fn_801d7644 @ 801d7644  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+   AI-generated. Clean rewrite of the catalogued source (raw struct, single-letter fields). Dismount check:
+   if the rider is mounted (bit 0x40 of +0x56c) and not in animation 0x3b it resets the controller at +0x450
+   (unless bit 0x20 of +0x56d is set) and succeeds; otherwise fn_801d7e9c must allow it and fn_801d7838 or
+   fn_801d7b84 decide. On success the mount fields are cleared, bit 0x20 of +0x4c6 is set, the stable's bit
+   0x80 at +0xb4 is cleared for team 0 and fn_801d810c(s->list, r) is called. The two bit pairs written with a
+   bit read back from the byte just stored (rlwinm at 801d77bc and 801d77d8) are chained assignments.
+   ORIGINAL READS UNSET VALUES: the call at 801d7754 supplies no float; 801d7bd0 stores incoming f2 as rider+0x30. */
+#include "include/dismount_801d7644.h"
+
+extern char D_8038f4f4[];
+void fn_800e309c(void *q, void *ctl);
+void fn_8008ad54(void *ctl, int on);
+u8 fn_801d7e9c(Stable *s, Rider *r);
+u8 fn_801d7b84(Stable *s, Rider *r);
+
+u8 fn_801d7644(Stable *s, Rider *r)
+{
+    u8 done = 0;
+    if (r->mount.b40 && r->move.anim != 0x3b) {
+        if (!r->mount2.b20) {
+            fn_800e309c(D_8038f4f4, &r->ctl);
+            r->x4fb = 0;
+            r->x4fa = 0;
+            fn_8008ad54(&r->ctl, 0);
+            r->ctl.f76.b10 = 0;
+            r->ctl.f76.b02 = 0;
+            r->ctl.f76.b04 = 1;
+            r->ctl.f77.b80 = 0;
+            r->ctl.f76.b01 = 1;
+            r->ctl.f77.b40 = 0;
+            r->ctl.x90 = 0;
+        }
+        done = 1;
+    } else {
+        if (!fn_801d7e9c(s, r)) return 0;
+        if (!r->mount.b40) {
+            fn_801d7838(s, r);
+        } else if (r->move.anim == 0x3b) {
+            done = fn_801d7b84(s, r);
+        }
+    }
+    if (done) {
+        clear_mount(s, r);
+        return 1;
+    }
+    return 0;
+}
