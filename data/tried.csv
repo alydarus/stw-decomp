@@ -35,7 +35,7 @@ addr,tries,best,note
 8004a1ac,14,97.5,(+2) return p[i].x0 / (p+i)->x0 again lose a word (29.0)
 8004c5d8,17,98.3,"not worked: 879 w; only 98.3 draft is N2 mut soup (not recordable), clean rewrite r 77.6 - too large for a fair hand try"
 8004dedc,10,98.5,"flat 98.5 (zero/add r0 vs activity r3): add=0 hoisted to block top (93.6) / dmg top (59.0), add+h (98.2), add before scale (98.5)"
-8004e4f4,9,96.4,"near clean 90.5 eq / op 98.6 (was 84.6/96.4): stop(const O *c) u8 form + separate if (o->x233.b1) return; gives the DOL x233 reload; else branch H24c *h = &o->h24c; flags(h); fn_8001ea34(h). Left: add=0 in r0 copied to v (mr r31,r0; v=add const-folds), knockback FPR colours (roty inline, x/z locals, decl swaps flat); NEG h-pointer in the if branch (67.0)"
+8004e4f4,10,96.4,"flat 90.5 (best): add/v zero block: DOL keeps add=0 in r0 and copies v from it (mr r31,r0); NEG: v=0/add=100 swap, v=add, short add=0 init (81.9), add=0 before f read, add decl at fn/branch/after-f scope, int add + (short) cast - all flat 90.5; float knockback colours not reached"
 80050680,1,80.0,"[BIGFN12] 9.5 (smSW soup) -> 80.0 NONREG2 0 vn2 0 chk ok, 803/803: clean C rewrite from the DOL listing using the same-TU exact siblings 800523a8 (dd[4] + V4* vector so d stays in memory) and 80054124 (set4 call args, hitA/hitB inline, opt_propagation off); jump table needed filler labels; NEW + seeded (left = FPR colours of the four normalise blocks, f4/f3/f5 vs ours f5/f4/f6); unset_reads row added"
 8005130c,13,97.9,"EXACT clean (recorded): [CL120a] scl(V4 *o, V4 *v, f32 s, f32 w){o->x=v->x*s; o->y; o->z; o->w=w;} called with block-local f32 w = d->w - named w passed through an inline param keeps w above inv (f4/f3) while x,y,z stay in statement order"
 8005331c,17,99.5,"not gained: twin 80052efc sc() inline after the bonus test = 81.5 (DOL loads f before the test, so the draft's order is right); wall stays (needs opt_propagation off for mr r31,r0)"
@@ -69,7 +69,7 @@ addr,tries,best,note
 8007bc74,8,53.2,not reached: rwa1 a_ 31.8 vn2 0 (295/299); listed 53.2 vn2 4
 8007ec28,6,69.7,"not worked: listed clean-ish draft r6 uses #pragma opt_propagation off (banned) at 69.7 op 95.9, 117 diff lines; far"
 8007f230,11,84.7,not moved: only 84.7 draft needs #pragma opt_propagation off (tail n++ as addi+clrlwi each with hoisted D+K field bases / stwx); clean form folds n+1..n+3 (57.1 per history). Logged as near (needs trick: opt pragma)
-800812ec,12,93.4,"flat 93.4 (k|8 r8 vs DOL r9, w r9 vs DOL r8). NEG: w = sda_m7ff4 as own stmt after fn_802b7e4c (77.0) / before c copy (154 w), alpha-first RGBA4 operand order (93.4), e/w decl swap (93.4), inline pos()+col() like exact sibling 80081ce0 (66.4), inline col(u16/int/unsigned) only (93.4 = same, usable form), compiler versions same"
+800812ec,13,93.4,"not reworked (REG-only 93.4, 4 earlier helpers flat)"
 80082114,14,93.5,not improved 93.5: u16 1-bit flag stores in Bs ctor narrow to lbz/stb (short / unsigned+pad16 containers also narrow); known open activity-ctor family (MATCHING_PATTERNS 1345/2029)
 80084d20,12,72.0,skipped (64.0 clean; prior work: only matches with const-cast view trick; DOL reads a/b twice without CSE yet hoists float loads past o stores)
 80087bc4,16,95.7,"note: DOL j-loop has no stores; it hoists o->idx but re-reads idx[i+1] each pass (no ctr). NEG: non-const Mesh *o 440 w, bound o->idx[i + 1] 438, idx[i1] 438 (clean c7bc4_e1 = 439)"
@@ -79,7 +79,7 @@ addr,tries,best,note
 8008bf9c,5,,"not worked (time): listed draft 360/358 26.8, two sqrt branches"
 8008c704,10,85.7,"(round 2) flat: y-offset expression passed as inline arg (6 param orders 83.7/42.9), non-inline z/y/x statement orders 83.7, decl orders 77.6-83.7: float locals take FPRs by declaration order (last declared = highest); DOL needs x below the 0.5/x78 temps"
 8008cbc8,8,98.0,"flat 66.0: V4 *q copy for mk+index (57.4), cell(const V4*) inline (66.0); loads still CSEd with the x98 copy"
-8008d79c,6,73.2,"clean rewrite 67.0 op 97.9 (no pragmas; soup 73.2 needs 3 opt pragmas): union E {fields; int w[2]} word swap, p declared before e. Left: copy-loop store DOL add q,j2 + sth 0xc vs ours addi j2,0xc + sthx (NEG: s16/u16/u32 j, while, d=q->arr, *(arr+j), (&arr[0])[j], base++ in index, j<q->x6a-1), and k/i/p colours (24 decl orders: only p-before-e matters)"
+8008d79c,7,73.2,"flat 67.0 (clean). NEG (+3): (&q->arr[j])[0], s16 *d = q->arr + j (both identical), pointer-walk loop 51.5"
 8008f2e0,7,90.4,"flat clean 47.5 (<draft> 920/920, op 78.7): FP spill/schedule wall (BIGFN15-18). NEG: at-diff store order y,x,z (47.0), decl order ay,ax,az (46.8), uninitialised decls in 2 orders (46.6/46.8), chained at->y = ay = ... (46.1)"
 80090930,14,96.6,"flat 96.6 (late m r27 = f/src reg, DOL r25 = cnt reg). NEG: block-local mm in p blocks (before/after P *p), cnt/i hoisted (cnt-first 96.6, i-first 94.4 swaps i/cnt) x separate function-scope mm in 4 positions, src at function scope 4 positions, p-blocks as inline updp(o, &p1) with P **pp re-read (same 96.6 bytes; updp(o, p1) by value loses the p1 stack reload 71.8), f-block as inline tex(o,k) 88.0"
 80098fdc,12,91.3,"flat 91.3. NEG (+9): direct o->rad reads in x0/z0/x1/z1 subsets (88.9; puts rad in DOL f4 but x1/z1 swap), x1-before-z1 + direct (87.3), rad+pos operand order (91.3), r2 from o->rad*o->rad (88.9). Twin-ish clean 800de220 (px local + if clamps) already tried by others"
@@ -205,7 +205,7 @@ addr,tries,best,note
 801da984,11,78.8,not worked (best draft 78.8 uses #pragma opt_common_subs off = banned; 538 w)
 801de6e0,10,90.4,not worked (N2 owned C++ 90.4; twin best 80150a2c 0.36)
 801e0480,10,92.2,"flat 92.2 clean (frac(c) accessor 92.2/91.1, Snd *sn local 26.5, drop 2nd xc4 test 26.1, sda scale local / k after set3 92.2, 1/len inline 90.8)"
-801e4590,9,73.5,"near 73.5 (no gain): G::Set inline, no-dd, x44 position (top/before b50/after x4c), all same or worse; FPR wall: DOL -10.0 in f0 + conv in f0, ours 0.15 in f0 coalesced with x18 result"
+801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 801e4a54,11,89.2,skipped after review (both bases are permuter soup: 62 new_var names + volatile pad + volatile u8 isA0; addic/subfe bool value needs a real non-folding spelling; no clean base to tune)
 801e84cc,8,98.3,"near clean-er 98.3 (<draft>): pragma opt_strength_reduction off dropped (not needed) and cf() identity static inits replaced by static const f32 kN = v; static f32 lN = kN; (same bytes). Still uses __cntlzw intrinsic for ok = !b6 (C++ !b6 / == 0 give bool -> rlwinm mask, 97.7). Left: x28 r4 / sda_m7708 r6 swap (prior NEG list stands; CL65: 6 Tgt/P local decl forms + 484-move line search flat)"
 801ea860,10,73.0,"clean C++ rewrite 2.9->40.8 eq (375/375 w, op 80.0). Tail structure matches except an extra d.w stack store from field-wise operator-; head FPR colours differ (0.0 kept in f1 in the DOL, tgt loaded in y,x,z order). Unset-w markers on v.w/x34.w/d.w. NEG: copy ctor without w 0.8; d from named dx/dy/dz 13.3"
@@ -261,7 +261,7 @@ addr,tries,best,note
 802779c0,2,,scored only: N2 <draft> 26.9 vn2 13; not rewritten
 80279ae4,14,82.4,"near 82.4 -> 85.3 clean: fn_801956f0 really gets (sda, q, k) - DOL leaves r4/r5 untouched and callee reads a,b (fixes r6 for o->xc). Left: call block schedule (DOL m=&q->x18c[k] in r3->r7 before e->xc store, sda load after lfs; ours m in r9). NEG: m before/after stores (85.3/79.4), non-const sda (76-82), direct p.x= (80.9), s zero before set4 (75.0), m at outer scope (85.3)"
 8027b080,12,78.7,clean 74.0 op 96.4 = one-trip loops replaced (tricked 78.7); late p = &e->part[i] worse (61.7)
-8027e7c4,8,66.7,"flat: Xform/Set rewrite 1.1 (structure worse), not pursued"
+8027e7c4,9,67.8,"not worked deeply (67.8 fin draft): colour/row-order wall across both bone transforms (DOL computes z-row of second transform first into f10), prior perms flat; too far for budget"
 8027f710,6,86.1,"not worked: best 78.2 is machine soup (nzid_ identity, GETM macro, if(pc) guard); needs a full clean rewrite"
 80281240,11,86.0,"looked, not worked: 86 diff words, vn2 4 (wrong code left in the mode-0 count loop + conversion slots); too large for tonight"
 802830ec,22,95.2,"skipped: 95.2 schedule wall, ~1,300 forms logged ; twin 8018e504 only 0.51"
