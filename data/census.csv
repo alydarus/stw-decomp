@@ -2068,7 +2068,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800b3298,136,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=18 sites
 800b34b8,295,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=48 sites
 800b3954,44,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=9 sites; pseudo_c=7 reg-named vars, 3 goto"
-800b3a04,89,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=5 sites; machine_tuned=draft:FP/smNR3_800b3a04.c
+800b3a04,89,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=draft:FP/smNR3_800b3a04.c
 800b3b68,73,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=21 sites; pseudo_c=7 reg-named vars, 1 goto"
 800b3c8c,136,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800b3eac,63,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=11 sites; pseudo_c=10 reg-named vars, 13 goto"
@@ -6423,7 +6423,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8020bb0c,37,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8020bba0,54,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header
 8020bc78,73,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-8020bebc,105,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=2 sites; machine_tuned=draft:FP/smNR2_8020bebc.c
+8020bebc,105,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smNR2_8020bebc.c
 8020c060,19,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header
 8020c0ac,6,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8020c0c4,16,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -7575,7 +7575,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802524b4,74,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
 802525dc,88,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 8025273c,93,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
-80252910,91,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=11 sites; machine_tuned=draft:FP/nz1t/c2_2910.cpp|draft:FP/nz1t/x_80252910.cpp
+80252910,91,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/nz1t/c2_2910.cpp|draft:FP/nz1t/x_80252910.cpp
 80252a7c,41,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=3 sites; pseudo_c=6 reg-named vars, 6 goto"
 80252b20,57,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 802530a8,49,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
