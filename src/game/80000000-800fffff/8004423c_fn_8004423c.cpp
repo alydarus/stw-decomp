@@ -1,0 +1,111 @@
+/* fn_8004423c @ 8004423c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
+ * Written from the binary. Starts an activity on a character: registers it when the target height is above the
+ * limit at 0x80358f58 + 0x4b0, stores the animation table (+0x1c0) and plays its entries 0..count on the animation
+ * player (+0xe0, Tm::set / Tm::setX, catalogue set__2TmFP4Anim 8003c23c and setX__2TmFf 8003bb6c), then sets the
+ * speed (+0x54), the type (+0xc4), the flag cleared for the hydra types and Ladon's fixed 8.0, and the derived
+ * values at +0xa8..+0xb0 and +0x5a0.
+ * The hydra test is the six equality tests of the Xbox build in its order (0xa55a0..0xa55c4: 1, 0x43, 0x45, 0x44,
+ * 0x26, 0x27), with the CharacterType names of include/game_enums.h; MWCC folds the middle three into the single
+ * unsigned compare of the DOL (80044358..60).
+ * Callees as in data/signatures_800.csv (fn_8005a91c takes an unsigned second argument; FUN_8008c868 two pointers);
+ * reg_char_add (80161df4) receives the list at 803c1b50 and the character.
+ * GC 800e8c04 and 8003c254 read Tm+0xa8, the pointer at Character+0x188; 8005a940/44 write both words at +0x5f4. Tm::set stores its handle at +0xdc in 8003c278 and loads Anim+0x61c in 8003c298.
+ * GC 8008e904..18 clears ten animation slots then sets the byte at +0x28; 80091310/1c stores 4 in that byte. */
+#include "match/ctx.h"
+#include "include/game_enums.h"
+
+struct Anim { u8 prefix[0x61c]; int x61c; };
+struct Tm {
+    u8 p0[0x40];
+    f32 m40[16];
+    u8 p80[0xa4 - 0x80];
+    f32 xa4;
+    Anim *xa8;
+    u8 pac[0xe0 - 0xac];
+    void set(Anim *a);
+    void setX(float f);
+};
+
+struct V3 { f32 x, y, z; };
+struct Tb { Anim *e[10]; u8 x28; };
+struct T98 { u8 p0[0x98]; };
+struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct G { u8 p0[0x4b0]; f32 x4b0; };
+
+struct O {
+    u8 p0[0x54];
+    f32 x54;
+    u8 p58[0xa8 - 0x58];
+    f32 xa8, xac, xb0;
+    u8 pb4[0xbc - 0xb4];
+    void *xbc;
+    u8 pc0[4];
+    int xc4;
+    u8 pc8[0xe0 - 0xc8];
+    Tm xe0;
+    Tb *x1c0;
+    u8 p1c4[0x233 - 0x1c4];
+    F8 f233;
+    u8 p234[2];
+    F8 f236;
+    u8 p237[0x450 - 0x237];
+    u8 x450[0x5a0 - 0x450];
+    f32 x5a0;
+    u8 p5a4[0x5d1 - 0x5a4];
+    F8 f5d1;
+    u8 p5d2[0x5f4 - 0x5d2];
+    int x5f4[2];
+};
+
+extern "C" {
+extern G D_80358f58;
+extern u8 D_803c1b50[];
+extern T98 D_803a314c[];
+void reg_char_add(void *list, O *o);
+void fn_800e8bf0(T98 *t, Tm *tm);
+void fn_8005a91c(int *k, unsigned int st);
+void FUN_8008c868(void *arg0, void *arg1);
+void fn_8004423c(O *o, Tb *t, int st, const V3 *p, f32 s);
+}
+
+void fn_8004423c(O *o, Tb *t, int st, const V3 *p, f32 s) {
+    u8 n;
+    o->f5d1.b0 = 0;
+    if (p->z > D_80358f58.x4b0) {
+        reg_char_add(D_803c1b50, o);
+    }
+    o->x1c0 = t;
+    n = o->x1c0->x28;
+    if (n > 1) {
+        for (u8 i = 0; i <= n; i++) {
+            if (o->x1c0->e[i]) {
+                o->xe0.set(o->x1c0->e[i]);
+                fn_800e8bf0(&D_803a314c[o->xe0.xa8->x61c], &o->xe0);
+            }
+        }
+    }
+    o->xe0.set(o->x1c0->e[0]);
+    o->xe0.setX(s);
+    o->x54 = s;
+    o->xc4 = st;
+    if (st != 0) {
+        o->xbc = 0;
+    }
+    o->f236.b2 = 1;
+    if (o->xc4 == CT_HYDRA || o->xc4 == CT_HYDRA_MOTHERHEAD ||
+        o->xc4 == CT_HYDRA_DECAPITATED_HEAD || o->xc4 == CT_HYDRA_HEADLESS_NECK ||
+        o->xc4 == CT_HYDRA_MOTHERHEAD_DECAPITATED_HEAD || o->xc4 == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) {
+        o->f236.b2 = 0;
+    }
+    o->f233.b6 = 0;
+    o->xa8 = p->x;
+    o->xac = s * p->y;
+    if (o->xc4 == CT_LADON) {
+        o->xa8 = 8.0f;
+    }
+    o->xb0 = o->xa8 * o->xa8 + 0.35f * (p->y * p->y);
+    fn_8005a91c(o->x5f4, o->xc4);
+    o->x5a0 = 0.35f + p->z;
+    FUN_8008c868(o->x450, o);
+    fn_800e8bf0(&D_803a314c[o->xe0.xa8->x61c], &o->xe0);
+}
