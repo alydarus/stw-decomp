@@ -3886,7 +3886,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801442ec,19,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80144338,271,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=1 sites; pseudo_c=8 reg-named vars, 0 goto"
 80144774,83,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
-801448c0,84,0,0,0,0,1,0,1,1,1,0,0,hacked,unnamed+raw,steer_inline=identity __gi; raw_fields=22 sites; machine_tuned=draft:FP/smNR11_801448c0_gf.c
+801448c0,84,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=3 sites; machine_tuned=draft:FP/smNR11_801448c0_gf.c
 80144a10,96,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=9 sites
 80144b90,15,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 80144bcc,24,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=1 sites; pseudo_c=2 reg-named vars, 9 goto"
@@ -5092,7 +5092,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8019a6b0,24,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=5 reg-named vars, 1 goto"
 8019a710,22,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 8019a768,22,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
-8019a7c0,20,0,0,0,0,0,0,1,1,0,1,0,hacked,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto; machine_tuned=draft:FP/smNR15_8019a7c0_var.c|log:near15_drive.log"
+8019a7c0,20,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smNR15_8019a7c0_var.c|log:near15_drive.log
 8019a810,7,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 8019a82c,21,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites
 8019a8bc,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -7189,7 +7189,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80237644,79,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=19 sites
 80237780,67,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 8023788c,241,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
-80237c50,111,0,0,0,1,1,0,1,1,1,1,0,hacked,unnamed+raw,"volatile=volatile unsigned char pad;; steer_inline=identity __wf; raw_fields=13 sites; pseudo_c=4 reg-named vars, 0 goto; machine_tuned=note:n2anneal|log:n2_mut_log.jsonl"
+80237c50,111,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=3 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=note:n2anneal|log:n2_mut_log.jsonl"
 80237e0c,59,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80237ef8,43,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80237fa4,38,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=21 sites; pseudo_c=10 reg-named vars, 2 goto"
