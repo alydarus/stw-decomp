@@ -6339,10 +6339,10 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80205b78,59,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80205c64,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80205d9c,21,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-80205df0,87,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=8 sites
+80205df0,87,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80205f4c,3,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80205f58,16,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
-80205f98,22,0,0,0,0,0,1,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=2 sites; flags_outlier=-str reuse,pool vs pool"
+80205f98,22,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80205ff0,17,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80206034,23,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 80206090,12,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -7076,7 +7076,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80234014,33,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=2 sites; pseudo_c=2 reg-named vars, 0 goto"
 80234098,49,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 8023415c,36,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=2 sites; pseudo_c=2 reg-named vars, 0 goto"
-802341ec,22,0,0,0,0,0,1,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=2 sites; flags_outlier=-str reuse,pool vs pool"
+802341ec,22,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80234244,17,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80234288,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802343c0,26,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
@@ -7121,7 +7121,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802356ec,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8023570c,14,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80235744,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-80235768,29,0,0,0,0,0,1,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=2 sites; flags_outlier=-str reuse,pool vs pool"
+80235768,29,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802357dc,19,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=1 sites; pseudo_c=2 reg-named vars, 2 goto"
 80235828,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80235960,24,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -7789,7 +7789,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80265afc,16,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80265b3c,221,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=inline_depth 4 auto_inline on
 80265eb0,34,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=5 reg-named vars, 0 goto"
-80265f38,18,0,0,0,0,0,1,0,1,0,0,0,hacked,unnamed,"flags_outlier=-str reuse,pool vs pool"
+80265f38,18,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80265f80,48,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 80266040,25,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=1 sites; pseudo_c=4 reg-named vars, 3 goto"
 802660a4,98,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -7815,7 +7815,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80266b3c,69,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80266c50,228,0,0,1,0,0,0,0,1,0,1,0,hacked,unnamed+raw,"opt_pragma=inline_max_size 600; pseudo_c=2 reg-named vars, 0 goto"
 80266fe0,34,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=5 reg-named vars, 0 goto"
-80267068,18,0,0,0,0,0,1,0,1,0,0,0,hacked,unnamed,"flags_outlier=-str reuse,pool vs pool"
+80267068,18,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802670b0,168,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=inline_depth 4 auto_inline on
 80267350,89,0,0,1,0,0,0,0,1,0,0,0,hacked,unnamed,opt_pragma=inline_depth 8 auto_inline on
 802674b4,193,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=inline_depth 4 auto_inline on
