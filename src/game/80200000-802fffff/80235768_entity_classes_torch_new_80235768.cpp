@@ -1,0 +1,31 @@
+/* entity_classes_torch_new_80235768 @ 80235768  EXACT GC/2.7 -O4,s -str reuse,pool - gama20000 (AI-generated: Claude Opus 5.5; review: GPT-6.2 Astra) */
+/* Array owner setup: x0 = block from the prefix-header allocator 80268b30 (n objects of 0x10 bytes plus the
+ * 0x10-byte array header), the unit's file name (D_8033cb58), the prefix-header name as an offset in the unit's
+ * string pool (D_8030a650 + 0x26f, as in the published 8027d904 and in 8026af38), line 0x38, alignment 4; x4 = n.
+ * The objects are then built by __construct_new_array with the 0x10-byte constructor at 80160a00 (clears
+ * +0/+4/+0xc and one flag bit at +8) and no destructor; the explicit calls are what the DOL shows (a new[]
+ * expression would need the allocator declared as operator new[]). */
+/* GC 802351dc passes a null label in r5; 80235770 replaces it, as in 802341ec. */
+/* In the external constructor, 80160a0c..14 reads the new element byte at +8 to preserve its other flag bits. */
+#include "match/ctx.h"
+#include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/MWCPlusLib.h"
+
+/* GC 80235234/38 validates the element stride and unsigned count. */
+/* GC 802c3274..80 calls the constructor with the element and 1; the SDK runtime stores its address as void *. */
+struct Element_80235768 { char x0[0x10]; };
+struct Arr {
+    Element_80235768 *x0;
+    u32 x4;
+};
+
+extern char D_8033cb58[];
+extern char D_8030a650[];
+extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
+extern "C" void fn_80160a00(void *, int);
+
+extern "C" void entity_classes_torch_new_80235768(Arr *a, u32 n, const char *)
+{
+    a->x0 = (Element_80235768 *)__construct_new_array(fn_80268b30(n * sizeof(Element_80235768) + 0x10, D_8033cb58, D_8030a650 + 0x26f, 0x38, 4),
+                                           reinterpret_cast<ConstructorDestructor>(fn_80160a00), 0, sizeof(Element_80235768), n);
+    a->x4 = n;
+}
