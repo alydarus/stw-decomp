@@ -4710,7 +4710,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 80175a64,32,foreach_lookup_vcall_80175a64,exact,,foreach_lookup_vcall_80175a64,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 80175ae4,32,foreach_lookup_vcall_80175ae4,exact,,foreach_lookup_vcall_80175ae4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 80175b64,32,foreach_lookup_vcall_80175b64,exact,,foreach_lookup_vcall_80175b64,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
-80175be4,40,fn_80175be4,exact,,fn_80175be4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
+80175be4,40,fn_80175be4,exact,src/game/80100000-801fffff/80175be4_fn_80175be4.cpp,fn_80175be4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 80175c84,29,fn80175c84,exact,,fn80175c84,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 80175cf8,5,EntLoad_FORMATION_AREA_helper1,exact,,EntLoad_FORMATION_AREA_helper1,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 80175d24,50,near_switch3_timer,exact,,near_switch3_timer,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"

@@ -4564,7 +4564,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80175a64,32,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80175ae4,32,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80175b64,32,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
-80175be4,40,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=5 sites; machine_tuned=draft:FP/smNR4_80175be4.c
+80175be4,40,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smNR4_80175be4.c
 80175c84,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 80175cf8,5,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 80175d24,50,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=7 sites
