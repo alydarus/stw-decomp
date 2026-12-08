@@ -2452,7 +2452,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800e1218,5,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800e122c,81,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 800e1370,67,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-800e147c,46,0,0,1,0,0,0,0,1,0,0,0,hacked,unnamed,opt_pragma=opt_common_subs off
+800e147c,46,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800e1534,132,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smN2B19_800e1534.c
 800e1744,14,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800e177c,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
