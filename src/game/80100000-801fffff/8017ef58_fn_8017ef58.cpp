@@ -1,0 +1,76 @@
+/* fn_8017ef58 @ 8017ef58  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+   AI-generated. Clean rewrite of the catalogued source (string-pool padding function and raw struct removed).
+   When the flag at r13-0x6cbd is set: clears the link count at +0x6, appends a 12-byte link holding
+   fn_80267de0(name) to the list at +0x8/+0xc and copies the parameters into the record. The two allocator calls
+   (fn_80268b30 with D_8032e2b0, header name at D_802feb78 + 0x172, line 0x33, align 4) followed by a null test
+   and the field stores are a `new` with an inline constructor; the tail is re-read after the allocation
+   (lwz 0xc before the stores), so it is the constructor argument. The flag stored at bit 0x20 of +0x5 goes
+   through subfe without clrlwi, i.e. a `bool` bit-field (a u8 bit-field adds clrlwi). 80186334..64 supplies the name, eight floats and a final byte in r8
+   unused here. 80267e10..18 writes the loaded sample ID through the slot pointer it returns. */
+#include "match/ctx.h"
+
+extern "C" {
+extern u8 sda_m6cbd;
+extern char D_8032e2b0[];
+extern char D_802feb78[];
+void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
+int *fn_80267de0(const char *name);
+}
+
+struct Link {
+    int *sample;
+    Link *prev;
+    Link *next;
+    Link(int *s, Link *p) : sample(s), prev(p), next(0) {}
+    void *operator new(unsigned long size) { return fn_80268b30(size, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4); }
+};
+
+struct Track {
+    char p0[4];
+    u8 slot;
+    bool b80 : 1, b40 : 1, active : 1;
+    u8 b1f : 5;
+    u8 count;
+    char p7;
+    Link *head;
+    Link *tail;
+    char p10[8];
+    f32 x18;
+    char p1c[4];
+    f32 x20, x24, x28, x2c;
+    int x30;
+    f32 x34, x38, x3c, x40;
+
+    void push(int *sample) {
+        if (tail) {
+            Link *n = new Link(sample, tail);
+            tail->next = n;
+            tail = n;
+        } else {
+            Link *n = new Link(sample, 0);
+            head = n;
+            tail = n;
+        }
+        count++;
+    }
+};
+
+extern "C" void fn_8017ef58(Track *t, const char *name, u8 slot, f32 a, f32 b, f32 c, f32 d, f32 e,
+                            int on, f32 f, f32 g, f32 h, int w, u8) {
+    if (sda_m6cbd) {
+        t->count = 0;
+        t->push(fn_80267de0(name));
+        t->x20 = b * b;
+        t->x24 = a;
+        t->x2c = d;
+        t->x18 = c;
+        t->slot = slot;
+        t->x34 = f;
+        t->x38 = f;
+        t->x30 = w;
+        t->x40 = g;
+        t->x3c = h;
+        t->x28 = e;
+        t->active = on != 0;
+    }
+}
