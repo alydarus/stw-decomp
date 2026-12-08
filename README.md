@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,630 of 9,879 | 97.5% | 86.8% |
-| **Clean matches** (no tricks, see below) | 8,327 | 84.3% | 62.2% |
-| Matched, but using tricks | 1,303 | 13.2% | 24.6% |
+| **Clean matches** (no tricks, see below) | 8,330 | 84.3% | 62.2% |
+| Matched, but using tricks | 1,300 | 13.2% | 24.6% |
 | Not matched yet | 249 | 2.5% | 13.2% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -49,7 +49,7 @@ Shares below are of the 9,630 matched functions and of their code. A function ca
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 14.9% |
-| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 352 | 3.7% | 8.5% |
+| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 348 | 3.6% | 8.4% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 150 | 1.6% | 4.5% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 115 | 1.2% | 4.7% |
 | `game_asm` | assembly in game code | 53 | 0.6% | 1.3% |
@@ -63,7 +63,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 6,995 | 72.6% | 78.3% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,112 | 53.1% | 63.9% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,291 | 13.4% | 14.5% |
-| `unset_read` | reproduces the original reading a variable that is never set | 134 | 1.4% | 4.7% |
+| `unset_read` | reproduces the original reading a variable that is never set | 132 | 1.4% | 4.7% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,686 | 17.5% | 15.9% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
