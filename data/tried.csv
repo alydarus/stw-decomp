@@ -57,7 +57,7 @@ addr,tries,best,note
 80075044,16,83.8,"EXACT clean (recorded): lo() as early-return form (if (up) return *p + 0x20; return *p;) + sicmp(a=name, b=entry) param order + eq(a,b) helper copied from clean twin 8006a260 (int y = lo(b); int x = lo(a); return x == y;); at() row view kept with DOL citation. NEG: eqf(lo,lo) is in hacked 80074f68 (dropped), lo(a)==lo(b) direct 83.8, o->arr[i] 70.6"
 80075524,12,77.3,not reworked: 77.3 needs opt pragmas; clean 56.4 needs full rewrite
 8007675c,17,90.0,"not worked (lwzu wall, 10+ helpers, nothing new to try)"
-80077174,7,48.0,"VALUE-CORRECT: 17.8 (360/349, vn2 26) -> 35.2 349/349 vn2 0 op 93.4: l->end = (hi<<4)+len+lo; V via ((V*)c + base)[j&15]; id RMW through a V* local per statement; k++ inside each first/else arm; colours/byte via 800c3a64 two-step u8 pointer (d = c + (base<<2); d = d + ((j&15)<<2); d[0x100]); last loop (int)j < (int)(total-moved) (DOL subf.); left NONREG2 61 (copy-loop head schedule)"
+80077174,8,48.0,not worked: clean rewrite <draft> 17.8 eq; far
 8007774c,7,34.5,"not worked (475 w, 33.7): the only other [LS1a] customer below 80200000 - words 176-190 = V4(x + h*0.5, y + 0.0, z + 0.0, w) with one shared 0.0 (f0) and sums in new registers"
 80077eb8,14,92.9,"looked only: clean 79.5 (<draft>) 81 diff words; DOL moves param r4 to r28 FIRST and calls with mr r3,r28 (ours copy s=str moved last) + head byte-store scheduling"
 8007a2e8,3,64.0,"not worked (far: 487/542, needs __construct_array + volatile spin like 8007abfc)"
@@ -73,7 +73,7 @@ addr,tries,best,note
 80089018,8,99.6,"clean rewrite 229/230 op 99.6 (was soup/value-wrong 86.5; prior clean one-word wall): fixed value bug (vertex y order t,t,b,b,b,t), c = d->c1; c += j two-step, row = d->tab[0]; row += g*64 before top/bot, GX pos()+col16() inlines at call site (removes hoisted c+1/c+2 addresses). Left 1 word: DOL addi r19,r29,0 (cnt base kept apart from d). NEG cnt: d->cnt, &d->cnt[0], (u32*)d, const, nested struct, global name, second D* local, init at decl - all fold into r29"
 8008a920,14,84.3,"flat 81.1 with explicit V4 d(b.x - a.x, ..) (known); NEG: py/pz decl and assignment orders (6, insensitive: propagated), a/b via at(e, h) inline (129 w), d via -= / per-field orders (78-80.3)"
 8008bcd8,7,55.0,"first clean rewrite (no soup): 43.5 eq / 77.4 op (old soup 45.8): structure right (diff y,x,z order; D w unset marker; sq() inline gives the unfused fmuls+fadds; 320.0f + p->x >> 4 cells; tail inline go(p) for the else branch). Left: DOL loads all of a (copy x,y,z,w) AND reloads a->x/a->z for the cells before ANY store (scaled D stores, D2 stores); in every clean order ours either CSEs the a->x load (174 w) or keeps memory order (u2). NEG: Set4 args (reverse loads), V4 t = *a (lwz/stw), q = ..."
-8008bf9c,5,,"not worked (time): listed draft 360/358 26.8, two sqrt branches"
+8008bf9c,6,54.5,"not worked: only drafts are soups (lead 54.5 uses nzid_ identities, typeof temps, bg12 global padding); clean rewrite of 358 w beyond a fair try"
 8008cbc8,8,98.0,"flat 66.0: V4 *q copy for mk+index (57.4), cell(const V4*) inline (66.0); loads still CSEd with the x98 copy"
 8008d79c,7,73.2,"flat 67.0 (clean). NEG (+3): (&q->arr[j])[0], s16 *d = q->arr + j (both identical), pointer-walk loop 51.5"
 8008f2e0,7,90.4,"flat clean 47.5 (<draft> 920/920, op 78.7): FP spill/schedule wall (BIGFN15-18). NEG: at-diff store order y,x,z (47.0), decl order ay,ax,az (46.8), uninitialised decls in 2 orders (46.6/46.8), chained at->y = ay = ... (46.1)"
@@ -100,7 +100,7 @@ addr,tries,best,note
 800c2b40,6,46.3,"round 2: 45.3 vn2 11 -> 50.7 vn2 2: two-step colour pointers, byte BX = ((u8*)p + n) + 0x180)[j], REAL value fix: the h != 0 branch assigns the outer y (y = (t - h) * 0.5f + x26; the else branch then uses the stale y), not a fresh yy"
 800c31d0,3,32.0,"eq 19.5 -> 20.9, NONREG 272 unchanged: u2f(q->x14 * q->x14) (u32 operand, same meaning) via <draft>"
 800c3b40,6,70.0,"big (1130 w) soup, vn2 53 store sinks, not worked"
-800c4d30,11,76.9,"skipped after look: only drafts are volatile/new_var soups (7.2 eq, 343/347 w); a clean rewrite of 347 w is beyond a hand pass tonight"
+800c4d30,12,76.9,"not worked: best clean <draft> 0.6 eq / op 76.9 (scheduling soup, extra saved reg); far"
 800c52c4,3,63.8,"clean draft 63.6 (op 96.2, 880/880; was soup 8.1)"
 800c62b4,26,98.8,"flat 98.8 (lha h0/xoris schedule). NEG (+5): operand swap (xc>>1)+h0 93.6, D1 *d=&D_8038d1b4 98.8, d + u32 h=xc>>1 local 84.4, (float)(int)h2 98.8, u32 hx local 84.4"
 800c6618,13,95.3,"skipped after look: best 95.3 uses opt_common_subs off + always_inline + constant wrapper body(o,obj,col,0,0x80); whole 800c6xxx family (6998/6bd0/6d2c/6fdc/691c) is hacked with the same pragma, so no clean twin; clean level ~86 op (CL77c)"
@@ -109,7 +109,7 @@ addr,tries,best,note
 800c8fe0,17,84.4,"(cont) NEG (+11): tail as inline two(e,k,g,c0..c3) gets c1-c3 colours right but e r8 (61.0); param orders 53-61; named e/k + two() 82 w"
 800c9608,16,98.5,"flat 90.9 clean (<draft>): col.r * fade (runtime int->float, 27.3), int literal 0x80 * fade / fade * 0x80 90.9 (same k/x regime as 128.0f)"
 800c9c1c,9,89.5,"near 89.5 flat (8 forms: 0.5f*w operand order, y decl after x/y3 and after kk, y stmt before k/e (82.4) / after kk, w2 before w 78.9); y f2 vs magic f3 colour swap with temps"
-800ca01c,11,51.3,not reached: FARREST1 47.9 vn2 4 (phi only) is the newest
+800ca01c,12,51.3,"clean rewrite 51.3 -> 99.6 (265/265, 1 word): [CL126c] per-case colours via setc(&C..),setc(&B..),setc(&A..) inline (C first; gives the DOL li/mr constant sharing), putc(bk, n, r, g, b, a) value params, bk from blk(S *s, u32 *pn) lookup inline (bk then takes saved r28 like DOL), uvc(ch) accessor for the uv colour, q = p + n*4; q += xc*4 (two-step), lo-first w = (v1-v0+1) | ((u1-u0+1)<<16). Left: 'or r5,r3,r0' vs DOL 'or r5,r0,r3' - hi-first text gives the right operand order but shifts all ..."
 800ca670,11,91.6,"flat 86.5 (draft also carries banned mf1id_0 identity): cases 3-6 SetC c/arg colour r4/r5; per-case u8 locals (84.2/85.2), c+start+k forms (68.9/5.3) - NEG"
 800d17bc,9,99.0,"flat: put(u32 i) / u32 n = i copy gives 99/99 words op 96.0 eq 65.7 (= m8); colour wall (c r30, iv r7 in DOL); NEG: x14 int, int i param, decl orders of c/iv/e/t, colour locals after p, c/iv function scope, (iv<<16)|iv, c+float conversion moved into put: all identical 65.7"
 800d2194,3,39.0,unchanged 20.9 NONREG 318 (<draft>: no cast form helps)
@@ -173,7 +173,7 @@ addr,tries,best,note
 8019d990,5,59.0,"not worked (1329 w, 58.8 op 97.2 register soup)"
 801a03c8,7,90.8,not worked: only draft soup (_rp temps + opt_dead_code pragma)
 801a2478,10,87.5,"flat 87.5. NEG (+3): flag var joined after if/else (141 w), block u8 f = 0 in else (87.5), clrflag(e) inline storing literal 0 (87.5). DOL else-branch keeps 0 in r4 (same reg as if-branch call arg li r4,0)"
-801a27cc,12,81.9,"not reached (time): best tricked 80.8 (dbl() helper), clean 33.9; twin 800389f8 0.50 untried"
+801a27cc,13,81.9,"clean 33.9 -> 66.9 (<draft>, op 93.8): the 80.8 draft (<draft>) with identity mf1id_0/1 removed and dbl() replaced by (float)(double) casts as in exact twin 800389f8 (64.7; plain ap->x 33.9 / 351 w), then float dz, dy, dx; uninit + dy/dx/dz assignment order 66.9. Left: FPR colours of dx/dy/dz/len (DOL dy f0 dx f9 dz f1 len f10) and the sqrt temps. NEG: dx,dy,dz decl with z-first or y-first assignment 65.0"
 801a5040,4,63.6,"EXACT 198 w clean (<draft>): fresh C rewrite from DOL + exact 801a5400 (scan inline, walk = its body as inline); levers: separate loop counters + decl order (i,e1,j,k2,e2), u8 ok = call; int res = 0; if (ok) gives DOL li r3,0 after the call, real rec() accessor for the second lookup keeps k (DOL recomputes k<<5), literal 0.5f"
 801a54cc,7,77.7,not reworked: clean 71.0 (<draft>) wide saved-GPR colour wall; 77.7 uses identity inlines (banned)
 801a584c,11,49.8,"far 49.8 (was 43.8): isl() inline fixes loop-top extsh CSE (53.7 in <draft> by another route); decl climb on <draft> 43.8 -> 49.8; DOL spills p5 at 0x10 and keeps p7*8 in r14, ours the reverse"
@@ -191,9 +191,9 @@ addr,tries,best,note
 801c64e0,10,99.1,"flat 99.1 (isSwim e r3 / r r4 vs DOL r4/r3). NEG (+27 forms): ternary / if-else / return 1;return 0 (534-535 w), id read late, no id local, C++ bool returns (all 5 shapes, 534-536 w), whole function as C++ (flat), caller-scope r/e/id in 6 decl+statement orders, shared sw variable for both branches (u8/int, 4 forms), setSwim(o, v) bitfield setter / setter doing the whole check ([CL120a] idea, 3 forms)"
 801c8300,7,81.6,"near clean 78.6 op 97.4 (soup 81.6): readable rewrite (<draft>, pick() inline kept: its param copy gives the DOL mr r26,r31 it-copy; inlined loop loses it). Left: block-1 dx f7/sum f4 (DOL dx f4/sum f7), ux..uz+best colours reversed, c/a r26/r28. NEG: u decl orders flat, V3 u by const& flat, sum local d 52.1, sq2_0 for block 1 78.6/78.2, dx,dy,dz uninit forms 77.4, best decl moves flat, block-2 as loop-body copy 78.6; inlined loop + ux-first fixes u colours (8300o 67.9) but breaks saved GPRs"
 801c8d60,6,95.2,"not reworked: float colour wall (x50 f7, wrap result f1 in DOL) already ~20 forms in"
-801cad60,12,98.0,not worked (76.1 permuter soup; needs clean rewrite)
+801cad60,13,98.0,"flat 72.6 eq (CL128 14 forms; structural fixes kept in <draft> 70.8 op 93.0): separate nx=dx*inv / ny / nz locals put the raw dx/dy/dz in volatile FPRs like the DOL (in-place *= keeps them saved); s8 x232 field + (u8) casts at both uses gives the DOL rlwinm 2,0x16,0x1d index mask. Left: ny gets f26 (DOL f30) -> px/py/pz shifted one FPR, inner loop colours. NEG: uninit dx,dy,dz with reverse/y-first assignment 69.4-70.8, V4 nv struct same, q.x = px + nx*dist inline (340 w), & operand order flat"
 801da984,11,78.8,not worked (best draft 78.8 uses #pragma opt_common_subs off = banned; 538 w)
-801de6e0,10,90.4,not worked (N2 owned C++ 90.4; twin best 80150a2c 0.36)
+801de6e0,11,90.4,"not worked: all drafts are permuter soups (74.9, typeof temps); clean rewrite of 343 w beyond a fair try"
 801e0480,10,92.2,"flat 92.2 clean (frac(c) accessor 92.2/91.1, Snd *sn local 26.5, drop 2nd xc4 test 26.1, sda scale local / k after set3 92.2, 1/len inline 90.8)"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 801e4a54,11,89.2,skipped after review (both bases are permuter soup: 62 new_var names + volatile pad + volatile u8 isA0; addic/subfe bool value needs a real non-folding spelling; no clean base to tune)
