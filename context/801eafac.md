@@ -19,7 +19,7 @@ Generated reference, not a header to include as-is: copy what you need into your
 ## Calls (3)
 
 - `0x8007b3ec` fn_8007b3ec (matched, uses tricks)
-- `0x800abb38` FUN_800abb38 (not matched)
+- `0x800abb38` `extern "C" void FUN_800abb38(N *s, N *a);`
 - `0x802d1ea0` `void fn_802d1ea0(void);`
 
 ## Declarations from nearby clean matches
@@ -27,6 +27,62 @@ Generated reference, not a header to include as-is: copy what you need into your
 Types, externs, prototypes and inline helpers declared above these functions (bodies not included). Lines already shown for an earlier function are not repeated.
 
 ```cpp
+// from 0x800abb38 (fun_800abb38)
+/* FUN_800abb38 @ 800abb38  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, from an earlier draft with the const predicate)
+ * Anim stream start (8003bec0..8003bec8 passes the anim player twice). The ARQ path is specific to GC.
+ * post_x20 is the ARQ posting sequence also seen in the matched sibling fn_800abe0c (mask test, min of the two counts
+ * through EntLoad_TYPE_85_helper1, rounded size, fn_80088d7c, ARQPostRequest with FUN_800ab958). x0[2] and x1a[2]
+ * are arrays as fn_800abe0c indexes them (lwzx/lhz with slot*4, slot*2).
+ * Grey-area call 1: the read-only animation entry lookup uses the id after the range check. Evidence: GC 0x800abb60
+ * reloads +0xcc for the table index after the test's load at 0x800abb4c, with no store in between; a plain read
+ * (getter, predicate, InRange, copy: data/tried.csv) reuses the value.
+ * stores it (GC 0x800ab984 sth +0x14 of the request owner) while this loop polls it for 0xffff. */
+/* 8003b870..8003b8a0 initialise the 0x184 animation entries. 800abc18 forms a biased byte address; 8007ad50..8007ad60 adds back the frame offset. Reviewed by GPT-6.2 Astra. */
+#include "refs/tp/libs/dolphin/include/dolphin/ar.h"
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct V4 { f32 x, y, z, w; };
+struct M44 { f32 m[16]; };
+struct E { V4 *x0; char p4[0xc - 4]; u16 xc; char pe[0x60 - 0xe]; u32 x60; };
+struct N {
+    V4 *x0[2]; u32 x8; u16 xc; char pe[2]; E *x10;
+    u16 x16; u16 x18; u16 x1a[2]; char p1e[2];
+    ARQRequest x20; char p40[0xa8 - 0x40];
+    Skeleton *xa8; M44 *xac; char pb0[4];
+    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[0xe0 - 0xd1];
+};
+extern "C" {
+s32 EntLoad_TYPE_85_helper1(s32 *a, s32 *b);
+void fn_80088d7c(void);
+void FUN_800ab958(u32 req); /* ARQCallback shape; catalogue: (int) */
+}
+static inline void post_x20(N *s, int k, int o, int n)
+{
+    if (s->x1a[k] & n & 1) {
+        if (s->x1a[o] == s->x1a[k]) s->x1a[o]--;
+        s->x1a[k]--;
+    }
+    s32 left = s->x10->xc - s->x1a[k];
+    s32 cap = s->x18 + 1;
+    int m = EntLoad_TYPE_85_helper1(&cap, &left);
+    u16 w = s->x16;
+    int size = w * m;
+    u32 src = s->x10->x60 + w * s->x1a[k];
+    u32 dst = (u32)s->x0[k];
+    if (size > 0) {
+        size = (size + 0x3ff) & ~0x3ff;
+        fn_80088d7c();
+        ARQPostRequest(&s->x20, (u32)s, 1, 0, src, dst, size, FUN_800ab958);
+    } else {
+        s->x14 = 0xffff;
+    }
+}
+static inline E *current_entry(const Skeleton *skeleton, const N *player)
+{
+    return static_cast<E *>(skeleton->anim_data[player->xcc]);
+}
+extern "C" void FUN_800abb38(N *s, N *a);
 // from 0x801eae3c (set_bits)
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
@@ -79,10 +135,8 @@ static inline void setState(P *p, int s) {
     p->x1a8 = p->x194 + 2;
     { f32 e = sda2_m4908 * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
     fn_800abb38(p->xe0, p->xe0);
-}
 static inline void _blk0(O * o) {
         setState(o->x4, 0xb);
-}
 void fn_801eb17c(O *o, f32 v);
 // from 0x801eb470 (fn_801eb470)
 //CPP
@@ -99,7 +153,6 @@ static inline f32 My_sqrtf(f32 x) {
         return (f32)(x * guess);
     } else if (x < 0.0) {
         return D_804782E0[0];
-    } else {
         f32 tmp = x;
         int bits = *(int *)&tmp;
         int cls;
@@ -116,7 +169,6 @@ static inline f32 My_sqrtf(f32 x) {
         }
         if (cls == 1) return D_804782E0[0];
         return x;
-    }
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline f32 sq(f32 a) { return a * a; }
@@ -135,20 +187,15 @@ struct T {
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual V4 *f98();
-};
 struct O {
     char p0[0x24]; V4 x24; char p34[0x50 - 0x34]; f32 x50; char p54[0x68 - 0x54]; M x68;
     char pa8[0x1c4 - 0xa8]; u8 x1c4;
     void setyaw(f32 y) {
         if (x50 != y) x1c4 = 1;
         x50 = y;
-    }
-};
 struct S {
     F8 f0; char p1[3]; O *x4; char p8[8]; T *x10; f32 x14; char p18[4]; f32 x1c; f32 x20; f32 x24; F8 f28;
-};
 struct D { char p[0x28]; f32 x28; };
-extern "C" {
 extern f32 D_80360434[];
 extern D D_803cc81c;
 extern M D_8034c0fc;
@@ -171,14 +218,12 @@ static inline void rotA(f32 *a, f32 *b, f32 c, f32 s) {
         f32 x = a[k];
         a[k] = x * c - s * b[k];
         b[k] = x * s + c * b[k];
-    }
 static inline void rotB(f32 *a, f32 *b, f32 c, f32 s) {
     int k;
     for (k = 0; k < 4; k++) {
         f32 x = a[k];
         a[k] = x * c + s * b[k];
         b[k] = c * b[k] - x * s;
-    }
 static inline f32 ldf2(f32 v) { f32 r = v; return r; }
 extern "C" void fn_801eb470(S *s);
 // from 0x801ec430 (ctor_gen_801ec430)

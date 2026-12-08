@@ -122,6 +122,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8000f6a4,106,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=1 sites; pseudo_c=2 reg-named vars, 0 goto"
 8000f84c,90,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=1 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=draft:FP/smOTH_8000f84c_best.c"
 8000f9b4,5,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+8000fe0c,132,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=19 sites
 8001001c,108,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 800101cc,24,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 8001022c,50,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=16 sites; pseudo_c=10 reg-named vars, 2 goto"
@@ -822,6 +823,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80047150,40,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800471f0,67,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=15 sites; unset_read=never set
 800472fc,51,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=7 sites; machine_tuned=draft:FP/smN2B4_800472fc.c
+800473c8,98,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 80047550,67,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=15 sites; unset_read=never set
 8004765c,93,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=11 sites; unset_read=never set
 800477d0,58,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -1612,6 +1614,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8008bbfc,55,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8008c534,39,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8008c5e8,71,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=draft:FP/smOTH_8008c5e8_best.c
+8008c704,49,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8008c7c8,40,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=4 sites; machine_tuned=draft:FP/smFAR1_8008c7c8.c
 8008c868,6,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8008c880,56,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
@@ -1990,6 +1993,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800ab9d8,18,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800aba20,25,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=6 sites
 800aba84,45,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=9 sites; pseudo_c=8 reg-named vars, 2 goto"
+800abb38,181,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=39 sites
 800abe0c,125,0,0,1,1,1,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; volatile=while (*(volatile u16 *)&b->x14 != 0xffff) {; steer_inline=identity __wi; raw_fields=33 sites
 800ac000,84,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smFLT1_800ac000_perm.c
 800ac150,83,0,1,1,0,0,0,0,1,0,0,0,hacked,unnamed,game_asm=asm {; opt_pragma=optimizewithasm on
@@ -4320,6 +4324,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80166f58,50,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 80167020,54,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 801670f8,98,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+80167280,215,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 801675dc,143,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80167818,210,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=2 sites
 80167b60,33,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -5513,6 +5518,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801cdb60,284,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=32 sites
 801cdfd0,111,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801ce18c,22,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=3 sites; pseudo_c=2 reg-named vars, 1 goto"
+801ce1e4,384,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=9 sites; unset_read=READS UNSET
 801ce7e4,86,0,0,0,1,0,0,1,1,1,1,0,hacked,unnamed+raw,"volatile=if (((volatile E *) e)->x50 != a); raw_fields=20 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=note:n2anneal|log:anneal_bench.jsonl|log:n2_mut_log.jsonl"
 801ce958,85,0,0,0,0,0,0,1,1,0,0,1,hacked,unnamed,unset_read=never set; machine_tuned=draft:FP/smFLT1_801ce958_perm.c
 801ceaac,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -5951,6 +5957,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801e8314,31,0,0,0,0,0,0,0,0,1,1,0,clean,named+raw,"raw_fields=2 sites; pseudo_c=2 reg-named vars, 4 goto"
 801e8390,30,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 801e8408,49,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
+801e84cc,351,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=48 sites; unset_read=READS UNSET
 801e8a48,258,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=15 sites; unset_read=READS UNSET
 801e8e50,76,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=8 sites; machine_tuned=draft:FP/smNR1_801e8e50.c|draft:FP/smNR1_801e8e50_s2.c
 801e8f80,196,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=61 sites
