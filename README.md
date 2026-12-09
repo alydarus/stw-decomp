@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,643 of 9,879 | 97.6% | 87.1% |
-| **Clean matches** (no tricks, see below) | 8,417 | 85.2% | 64.1% |
+| **Matched (byte-identical)** | 9,649 of 9,879 | 97.7% | 87.4% |
+| **Clean matches** (no tricks, see below) | 8,423 | 85.3% | 64.3% |
 | Matched, but using tricks | 1,226 | 12.4% | 23.1% |
-| Not matched yet | 236 | 2.4% | 12.9% |
+| Not matched yet | 230 | 2.3% | 12.6% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,12 +44,12 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,643 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,649 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.9% | 14.9% |
-| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 281 | 2.9% | 6.8% |
+| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 757 | 7.8% | 14.8% |
+| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 281 | 2.9% | 6.7% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 110 | 1.1% | 3.6% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 103 | 1.1% | 4.5% |
 | `game_asm` | assembly in game code | 53 | 0.5% | 1.3% |
@@ -60,11 +60,11 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,041 | 73.0% | 78.5% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,038 | 52.2% | 61.9% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,236 | 12.8% | 13.3% |
-| `unset_read` | reproduces the original reading a variable that is never set | 145 | 1.5% | 4.9% |
-| fully readable | named, no raw offsets, no pseudo-C | 1,662 | 17.2% | 15.9% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,047 | 73.0% | 78.5% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,043 | 52.3% | 62.0% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,237 | 12.8% | 13.3% |
+| `unset_read` | reproduces the original reading a variable that is never set | 147 | 1.5% | 5.0% |
+| fully readable | named, no raw offsets, no pseudo-C | 1,662 | 17.2% | 15.8% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 
