@@ -4220,6 +4220,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8015c1b0,74,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=7 sites; pseudo_c=13 reg-named vars, 15 goto"
 8015c2d8,74,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=8 sites; pseudo_c=13 reg-named vars, 15 goto"
 8015c400,9,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
+8015c424,2066,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=32 sites
 8015e46c,284,0,0,0,1,0,0,0,1,1,0,1,hacked,unnamed+raw,volatile=a = *(volatile f32 *)&c->p.x;; raw_fields=31 sites; unset_read=READS UNSET
 8015e8dc,50,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl
 8015e9a4,39,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
