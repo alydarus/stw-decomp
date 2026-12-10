@@ -54,17 +54,7 @@ struct V4 {
 struct E_8033ac10;
 extern E_8033ac10 D_8033ac10[];
 
-struct T_804792e0;
-extern "C" void FUN_8022b8ac(T_804792e0 *o, E_8033ac10 *p, int n, int x8);
-
-extern "C" void FUN_8022b900(struct T_804792e0 *);
-
-struct T_804792e0 {
-    E_8033ac10 *x0;
-    int x4;
-    T_804792e0(E_8033ac10 *p, int n) { FUN_8022b8ac(this, p, n, 0); }
-    ~T_804792e0() { FUN_8022b900(this); }
-};
+#include "include/game/table_804792e0.h"
 
 static H16 sda_m64a8(0x7fff);
 static H16 sda_m64a4(0x4000);
