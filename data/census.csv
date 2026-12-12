@@ -5500,7 +5500,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801c4bfc,25,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 801c4c60,252,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smN2B10_801c4c60.cpp
 801c5050,137,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
-801c5274,48,0,0,1,0,0,0,1,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off; raw_fields=2 sites; machine_tuned=draft:FP/smNR3_801c5274.c
+801c5274,48,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=4 sites; machine_tuned=draft:FP/smNR3_801c5274.c
 801c5334,67,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 801c5440,272,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=64 sites; machine_tuned=draft:FP/smNR5_801c5440.c
 801c5880,226,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=23 sites

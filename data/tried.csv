@@ -92,7 +92,7 @@ addr,tries,best,note
 800c7c9c,2,,not worked (time spent on 801f9138; only m2c soup exists; looks like repeated inline vertex-write helper)
 800c8fe0,17,84.4,"(cont) NEG (+11): tail as inline two(e,k,g,c0..c3) gets c1-c3 colours right but e r8 (61.0); param orders 53-61; named e/k + two() 82 w"
 800c9c1c,9,89.5,"near 89.5 flat (8 forms: 0.5f*w operand order, y decl after x/y3 and after kk, y stmt before k/e (82.4) / after kk, w2 before w 78.9); y f2 vs magic f3 colour swap with temps"
-800d2194,6,76.6,"76.6 clean, all callee-saved right (<draft>); cast view of the const table as in clean 800c17d0"
+800d2194,7,76.6,"EXACT clean recorded: int params on C4::set, ht (one local) and w21 read before each uv, dest pointer local in uv()"
 800d2e10,8,55.2,"(REWRITEB1 not-reached, closest) N2 abest 39.7 vn2 6 -> 40.9 vn2 0 (250/252): 0x140 colour as 800c3a64 two-step u8 pointer, both id stores as (pos + idx)[k].w / ((P4*)buf)[idx+k].w; still mutator soup, 2 words short"
 800d3568,8,46.4,"not reworked: far 46.4 (op 93.5), NV byte load order/colours + vertex block address forms differ from the start of the tail; vertex family needs a full rewrite"
 800d3d6c,16,97.7,"flat 97.7 (~14 compiles): cp named r33 coloured after the c->b load temp. NEG: col0(b,r) accessor (cp becomes mid vreg r56, still below the load temps r88-r95), u8 locals + accessor, *col0(b,r) = *c (97.7, cleaner), direct struct copy (97.7), Col t copy (28.4), direct-address stores (31.4, no CSE through byte stores)"
