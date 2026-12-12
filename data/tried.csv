@@ -195,7 +195,7 @@ addr,tries,best,note
 8025b008,11,89.9,"EXACT clean (89.4 -> 100): Vec class local built by its ctor (args right to left give the DOL z-then-x loads and guard-byte schedule), step = direct product not a helper result, turn/cur named locals updated in place, d.Len() everywhere (inline depth = stack slots), case 3 via k local"
 80260574,16,90.6,"not reworked beyond a look (90.6 clean <draft> still has cu() helper): tail DOL computes b-a in place into the b load register (fsubs f0,f0,f4) and sth o->x4 after the first fmadds; col f5/f6 rotation unchanged"
 8026238c,15,99.3,"EXACT recorded 591 w. [CL178e] Xbox twin 0x14af50 found by scanning xbe text for its float constants; all three cases as V4 methods; operator- as a difference constructor V4(a, b) with body stores (plain V4(x-o.x,..) hoists y/z temps); in-place Normalise returns *this; RotY with nx temp; 0.5f literal"
-80262f28,15,91.8,final = clean s draft 31.7 (only clean form; old read as s->xba9c - dt keeps 610 w)
+80262f28,16,91.8,"EXACT recorded clean (609w), gate ok, ck/vn2 0, unset w marked"
 802643a0,7,90.2,flat 90.2: NEG upd-level s decl first / uninit s+t / uninit lk (all 90.2) - lock order not decl-driven
 80266318,14,64.0,not worked: 60.0 NONREG 15 iterator wall (120 field orders flat); best op96.2 needs volatile mask
 8026b5ec,14,96.0,"flat 96.0 (a r29 / b r31). NEG CL143: CL139 accessors isA/isB(const S*) for a, b, both (b accessor drops DOL mr: 99 w; a accessor flat 96), desc(pp) accessor for s x 3 decl orders x a init/uninit (36 forms, 88/96), S &s = **pp (88/96), (s = *pp)->x44 (96), whole body as create(S*) inline (99 w). a stays the coalesced conversion coloured last whenever s is a local"

@@ -1962,7 +1962,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800a94a8,12,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800a94d8,12,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 800a9508,34,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
-800a9590,43,0,0,0,0,1,0,0,1,0,0,0,hacked,unnamed,steer_inline=identity cu8
+800a9590,43,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a963c,18,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a9684,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a9704,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -6468,7 +6468,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8020dd04,199,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 8020e020,37,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8020e0b4,20,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-8020e104,54,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=20 sites; machine_tuned=variant:idx_trick
+8020e104,54,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=variant:idx_trick
 8020e1dc,107,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8020e388,39,0,0,0,0,0,1,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=6 sites; flags_outlier=-str reuse,pool vs pool"
 8020e424,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
