@@ -12,7 +12,11 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## Called by (1)
 
-- `0x800be3e4` not matched
+- `0x800be3e4` matched: `extern "C" void fn_800be3e4(O *o);`
+  - `extern "C" void fn_800bfcec(char *, u32, C4 *, V4 *, int, int, f32);`
+  - `fn_800bfcec(o->x7c, o->x74, &col1, &p1, 0, 0, o->x20);`
+  - `fn_800bfcec(o->x7c, o->x74, &col10, &p2, 0, 0, o->x20);`
+  - `fn_800bfcec(o->x88, o->x78, &col78, &p3, 0, 0, o->x24);`
 
 ## Calls (2)
 
