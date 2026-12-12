@@ -1,0 +1,161 @@
+/* fn_80036f3c @ 80036f3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+   Grab state machine: 1 waits for the react flags, 2 throws or releases, 3 holds while the react state is 0xbb.
+   Evidence and grey-area calls (CONTRIBUTING "Rulings"):
+   - The react state (activity+8) is read twice in case 2 (80036fac and 800370a0, no CSE); the first test reads it
+     through a free inline taking a const React * (MWCC then keeps both loads). The repeated cleanup also occurs at 8003988c.
+   - 80037158..64 calls vtable slot +0x108 of the victim with the fighter in r4; Xbox 00096468 calls the matching slot
+     +0x100 (Xbox offsets are the GC ones minus 8). The victim's DOL vtable 0x8032e4c4 equals the entity base
+     0x80316cf0 in every slot it does not override, so the victim is declared as a subclass of Class_v80316cf0.
+     The shared entity interface records the slot evidence: each slot is named by its offset and commented
+     with the body the DOL installs there and the Xbox argument count (ret N). Only +0x108 is called here. The other direct calls use the exports of their reference objects.
+   - fn_80191a08 is declared u8: its result is tested with clrlwi. at 80037140 (#14 ruling).
+   - 80021980 reads the activity owner at +0x80. 80167e50 writes shout+0x20. 8047a740/44 hold 0.15f and 0.25f.
+   - 80146d5c and 80037584 keep address names: their catalogue labels (a, f__1AFv) are shared by several functions. */
+#include "include/character_hit_800468e0.h"
+
+struct V4 {
+    f32 x, y, z, w;
+};
+
+struct Fighter;
+struct React {
+    Flags8 flags;
+    u8 p1[7];
+    int state;
+    char p0c[0x80 - 0xc];
+    Fighter *owner;
+};
+
+struct GrabState;
+
+struct Fighter {
+    u8 p0[0xbc];
+    Flags8 *xbc;
+    u8 pc0[0x239 - 0xc0];
+    Flags8 f239;
+    u8 p23a[0x24c - 0x23a];
+    React react;
+    u8 p2d0[0x53c - 0x2d0];
+    GrabState *current_order;
+    u8 p540[0x554 - 0x540];
+    void *x554;
+};
+
+
+/* The victim: entity subclass of DOL vtable 0x8032e4c4 (entity base 0x80316cf0 up to +0x11c, own slots from +0x120).
+   Its +0x108 override 80190fb8 compares the argument with the entity held at this+0x194 -> +0x20 and passes it on to
+   80191080. */
+struct Class_v8032e4c4 : Class_v80316cf0 {
+    u8 p4[0x138 - 4];
+    V4 pos;
+    char following[0x1a8 - 0x148];
+};
+
+struct Shout {
+    u8 kind;
+    u8 x99;
+    u8 p9a[2];
+    V4 pos;
+    char settings[0x10];
+};
+
+struct Pace {
+    f32 len;
+    f32 step;
+    void set(f32 l, f32 s) {
+        len = l;
+        step = s;
+    }
+};
+
+extern "C" {
+extern char D_803a871c[];
+extern f32 sda_m7528;
+void fn_800666ac(GrabState *g);
+void fn_800440ec(Fighter *f, void *target, u8 flag);
+void fn_80021948(React *r, Class_v8032e4c4 *v);
+void fn_80021a18(React *r, Class_v8032e4c4 *v);
+void fn_80146d5c(char *fx, Fighter *f, Class_v8032e4c4 *v);
+void fn_80167e4c(Shout *s, int n);
+void fn_80037584(GrabState *g);
+void fn_800389f8(GrabState *g);
+u8 fn_80191a08(Class_v8032e4c4 *v);
+}
+
+static inline int state_of(const React *r) { return r->state; }
+
+struct GrabState {
+    u8 p0[0x1c];
+    Flags8 flags;
+    u8 p1d[3];
+    Fighter *fighter;
+    u8 p24[0x50 - 0x24];
+    void *x50;
+    u8 p54[4];
+    int state;
+    Class_v8032e4c4 *victim;
+    u8 x60;
+    u8 p61[0x98 - 0x61];
+    Shout shout;
+    Pace pace;
+    u8 pc4[4];
+    int xc8;
+    int xcc;
+
+    void release() {
+        flags.f40 = 0;
+        Fighter *actor = fighter;
+        if (x50) actor->f239.f10 = 1;
+        fn_800666ac(this);
+        if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->x554, 1);
+    }
+};
+
+
+extern "C" void fn_80036f3c(GrabState *g)
+{
+    switch (g->state) {
+    case 1: {
+        React *r = &g->fighter->react;
+        if (r->flags.f40 || r->flags.f20) {
+            fn_80021948(r, g->victim);
+            g->state = 2;
+        }
+        break;
+    }
+    case 2: {
+        React *r = &g->fighter->react;
+        if (state_of(r) == 0xb9 && r->flags.f20) {
+            fn_80021a18(r, g->victim);
+            if (g->x60) {
+                fn_80146d5c(D_803a871c, g->fighter, g->victim);
+                Class_v8032e4c4 *v = g->victim;
+                g->shout.kind = 1;
+                g->shout.x99 = 0;
+                g->shout.pos = v->pos;
+                fn_80167e4c(&g->shout, 4);
+                g->pace.set(0.25f, 0.15f * sda_m7528);
+                g->xcc = (int)(g->pace.len / g->pace.step);
+                if (g->xcc < 0) g->xcc = 0;
+                g->xc8 = 0;
+                g->fighter->xbc->f20 = 1;
+            }
+            g->state = 3;
+        } else if (r->state != 0xb9) {
+            g->release();
+        }
+        break;
+    }
+    case 3:
+        if (g->fighter->react.state == 0xbb) {
+            if (g->x60)
+                fn_80037584(g);
+            else
+                fn_800389f8(g);
+            if (fn_80191a08(g->victim) || (g->fighter && !g->victim->vf108(g->fighter))) g->release();
+        } else {
+            g->state = 1;
+        }
+        break;
+    }
+}
