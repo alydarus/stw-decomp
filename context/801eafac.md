@@ -6,7 +6,7 @@ Generated reference, not a header to include as-is: copy what you need into your
 
 ## What has been tried
 
-15 logged attempts, best logged about 98.3% (older attempts may have used now-banned tricks).
+16 logged attempts, best logged about 98.3% (older attempts may have used now-banned tricks).
 
 > flat 98.3. Colouring runs on the FIRST schedule (AFTER INSTRUCTION SCHEDULING pass): s gets f4 in the DOL only if the -30 lfs is scheduled above the stfs s there; ours puts it after (0.0f is hoisted, -30 is not). NEG (+4): extern const sda2_m48f4 for -30 (93.1, grey anyway), V4 v built after x/z, at block top, before the static (81.0)
 
@@ -249,7 +249,7 @@ void fn_802d1ea0(void);
 
 ## Best clean draft so far
 
-Logged result: flat 98.3. Colouring runs on the FIRST schedule (AFTER INSTRUCTION SCHEDULING pass): s gets f4 in the DOL only if the -30 lfs is scheduled above the stfs s ther
+Logged result: flat 98.3 (+87 forms)
 
 ```cpp
 //@ 801eafac rp1best
