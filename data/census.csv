@@ -4769,7 +4769,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8017dd10,22,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 8017dd68,10,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 8017dd90,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8017ddbc,120,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=13 sites; machine_tuned=draft:FP/smFAR4_8017ddbc.cpp
+8017ddbc,120,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=25 sites; machine_tuned=draft:FP/smFAR4_8017ddbc.cpp
 8017df9c,44,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites
 8017e04c,44,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8017e0fc,44,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
@@ -6667,7 +6667,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8021db20,64,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8021dc20,20,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8021dc70,85,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smNR16_8021dc70.c
-8021ddc4,80,0,0,0,1,0,0,1,1,1,1,0,hacked,unnamed+raw,"volatile=volatile char pad2;; raw_fields=18 sites; pseudo_c=5 reg-named vars, 0 goto; machine_tuned=draft:FP/smNR16_8021ddc4.c"
+8021ddc4,80,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=11 sites; machine_tuned=draft:FP/smNR16_8021ddc4.c
 8021e6ac,79,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8021e7e8,38,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 8021e880,27,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
@@ -6894,7 +6894,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8022a594,23,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8022a5f0,23,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8022a64c,23,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-8022a6a8,165,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=21 sites; machine_tuned=draft:FP/smNR13_8022a6a8.c
+8022a6a8,165,0,0,0,0,0,0,1,1,1,0,1,hacked,unnamed+raw,raw_fields=24 sites; unset_read=never set; machine_tuned=draft:FP/smNR13_8022a6a8.c
 8022a93c,42,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=15 sites
 8022aa3c,22,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8022aa94,46,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; machine_tuned=draft:FP/smNR4_8022aa94.c
