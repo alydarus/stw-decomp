@@ -824,7 +824,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 80043ff4,16,find_by_id,exact,,find_by_id,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 80044034,35,m3,exact,,m3,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
 800440c0,11,FUN_800440c0,exact,,FUN_800440c0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
-800440ec,67,fn_800440ec,exact,,fn_800440ec,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
+800440ec,67,fn_800440ec,exact,src/game/80000000-800fffff/800440ec_fn_800440ec.cpp,fn_800440ec,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 800441f8,17,FUN_800441f8,exact,,FUN_800441f8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 8004423c,128,fn_8004423c,exact,src/game/80000000-800fffff/8004423c_fn_8004423c.cpp,fn_8004423c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 8004443c,14,FUN_8004443c,exact,,FUN_8004443c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -str pool"
@@ -5683,7 +5683,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 801c8d60,230,FUN_801c8d60,nonexact,,,,
 801c90f8,62,fn_801c90f8,exact,,fn_801c90f8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801c91f0,286,fn_801c91f0,exact,,fn_801c91f0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
-801c9668,315,fn_801c9668,exact,,fn_801c9668,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
+801c9668,315,fn_801c9668,exact,src/game/80100000-801fffff/801c9668_fn_801c9668.cpp,fn_801c9668,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801c9b54,15,Actbf_ExplosiveDeath_vm10,exact,,Actbf_ExplosiveDeath_vm10,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
 801c9b90,124,__ct__1D,exact,,__ct__1D,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool"
 801c9d80,39,Actc0_ImpactLevel1Front3_dtor,exact,,Actc0_ImpactLevel1Front3_dtor,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s"
