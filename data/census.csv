@@ -7406,7 +7406,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80242000,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80242020,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80242040,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-80242060,124,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+80242060,124,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=9 sites; unset_read=READS UNSET
 80242250,185,0,0,0,1,0,0,0,1,0,0,0,hacked,unnamed,volatile=struct P8 { volatile int w0; volatile unsigned short h4; vol
 80242534,11,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80242578,124,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=14 sites; machine_tuned=draft:FP/smNR10_80242578.c
