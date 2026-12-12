@@ -7862,7 +7862,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80266fe0,34,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=5 reg-named vars, 0 goto"
 80267068,18,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802670b0,168,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=inline_depth 4 auto_inline on
-80267350,89,0,0,1,0,0,0,0,1,0,0,0,hacked,unnamed,opt_pragma=inline_depth 8 auto_inline on
+80267350,89,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802674b4,193,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=inline_depth 4 auto_inline on
 802677b8,34,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=5 reg-named vars, 0 goto"
 80267840,18,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
