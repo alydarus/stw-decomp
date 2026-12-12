@@ -1,4 +1,4 @@
-/* DVDCancel @ 802a1340  EXACT GC/2.7 (catalogue flags) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* DVDCancel @ 802a1340  EXACT GC/1.2.5n (catalogue flags) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Rewrite of a tricked match. The parameter is volatile because the SDK prototype is (dvd.h in the tp reference,
  * line 173: s32 DVDCancel(volatile DVDCommandBlock* block)); the DVD interrupt updates block->state while this waits.
  * The callback address passed at this site resolves to cbForReadSync (802a13ec) in the catalogue. */
