@@ -1,0 +1,59 @@
+/* fn_801545f4 @ 801545f4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+ * Rewrite of a tricked match. Destructor body of an activity whose vtable is 0x803239d4: it reinstalls that vtable,
+ * resets the arena slot named by its byte at +0x10 and chains to the base destructor 80022bbc (Activity_base_dtor)
+ * with zero, as its twin 80153440 does for the vtable 0x80323a24.
+ * - GC 80154604 tests this, 8015460c..14 installs the vtable, 801546bc passes 0 to the base destructor.
+ * - The slot byte is read before the call to the arena singleton fn_80155e18 (80154618) and sign-extended after it
+ *   (80154620): s8 slot local passed to the reset.
+ * - Slots 0..6 get the default four floats at 0x803a8a1c and the two floats at r13-0x7e24/-0x7e28; the others copy
+ *   slot 15 and get 2 and 100. Each four-float copy is one float at a time through f0 (non-const source).
+ * - .sdata2 (checked by hand): 2.0f r2-0x5d88, 100.0f r2-0x5d78. */
+#include "match/ctx.h"
+
+struct Quad { f32 x, y, z, w; };
+
+struct Arena_801545f4 {
+    char pad0[0xcc];
+    Quad xcc[16];
+    f32 x1cc[8];
+    f32 x1ec[8];
+};
+
+struct Act_801545f4 {
+    char pad0[0xc];
+    void *vtbl;
+    s8 x10;
+};
+
+extern "C" {
+extern char D_803239d4[];
+extern Quad D_803a8a1c;
+extern f32 sda_m7e24;
+extern f32 sda_m7e28;
+Act_801545f4 *Activity_base_dtor(Act_801545f4 *a, int del);
+}
+Arena_801545f4 *fn_80155e18();
+
+static inline void restore_slot(Arena_801545f4 *ar, s8 k)
+{
+    if (k < 7) {
+        ar->xcc[k] = D_803a8a1c;
+        ar->x1cc[k] = sda_m7e24;
+        ar->x1ec[k] = sda_m7e28;
+    } else {
+        ar->xcc[k] = ar->xcc[15];
+        ar->x1cc[k] = 2.0f;
+        ar->x1ec[k] = 100.0f;
+    }
+}
+
+extern "C" Act_801545f4 *fn_801545f4(Act_801545f4 *a)
+{
+    if (a != 0) {
+        a->vtbl = D_803239d4;
+        s8 k = a->x10;
+        restore_slot(fn_80155e18(), k);
+        Activity_base_dtor(a, 0);
+    }
+    return a;
+}
