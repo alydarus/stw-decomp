@@ -95,49 +95,51 @@ void fn_800c0044(O *o);
 // from 0x800c0098 (FUN_800c0098)
 M2C_UNK fn_80268d78();
 s32 fn_800c0098(s32 arg0, s16 arg1);
-// from 0x800c065c (fn_800c065c)
-typedef struct { u8 *data; u16 x4; u16 base; } Blk;
-typedef struct { Blk *blk; } Src;
-typedef struct { u8 r, g, b, a; } Col;
-    Blk *blk;
-    u32 idx;
-    u8 x8;
-    u8 x9[4];
-    char pad[0x50 - 0xd];
-    int w;
-    int h;
-} Quad;
-typedef struct { char pad[0x1a4]; Col c; } Gfx;
-extern const Gfx D_802f60a8;
-#define NG (*(Gfx *)&D_802f60a8)
-#define NP ((Gfx *)&D_802f60a8)
-static inline void setcol(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
-    u8 *d;
-    d = b->data + (b->base * 4);
-    { __typeof__(k * 4) _rp22 = k * 4; d = d + (_rp22); }
-    d[0x100] = r;
-    d[0x101] = g;
-    d[0x102] = bb;
-    d[0x103] = a;
-static inline void setB(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
-    u8 *d;
-    d = b->data + (b->base * 4);
-    d = (u8 *)((u32)d + k * 4);
-    d[0x100] = r; d[0x101] = g; d[0x102] = bb; d[0x103] = a;
-static inline void setC(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
-    u8 *d;
-    d = b->data + (b->base * 4);
-    b = (Blk *)(d + k * 4); d = (u8 *)b;
-    d[0x100] = r; d[0x101] = g; d[0x102] = bb; d[0x103] = a;
-static inline void setD(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
-    u8 *d;
-    d = b->data + (b->base * 4);
-    k = (u32)d + k * 4; d = (u8 *)k;
-    d[0x100] = r; d[0x101] = g; d[0x102] = bb; d[0x103] = a;
-static inline void setA(Blk *b, u32 k, u8 r, u8 g, u8 bb, u8 a) {
-    Col *c = &(&((Col *)(b->data + 0x100))[b->base])[k];
-    c->r = r; c->g = g; c->b = bb; c->a = a;
-void fn_800c065c(Quad *q, Src *s, int i, u32 n);
+// from 0x800c00d4 (FUN_800c00d4)
+/* FUN_800c00d4 @ 800c00d4  EXACT GC/2.7 -O4,s -str pool (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5)
+   AI-generated. Clean C++ rewrite of the permuter-derived opt_propagation-off match (no pragmas): colours the
+   four vertices of a HUD quad.
+   Evidence:
+   - Strip {x0 segment table, x4 first vertex} and Seg::at as in the accepted 800c1c0c/800c911c (vertex colour at
+     +0xc, segment = x4 >> 4, slot = x4 - (x4 & ~15), wrap to the next segment at 16).
+   - flag: bit 0x20 of the byte behind r13-0x7708 +0xbc (rlwinm. 27,31,31); set -> four writes of
+     (x8 << 16) | xc, both words re-read after each store; clear -> ctr loop of 4 writing -1, wrap test first.
+   - Xbox 18de9c..18dec1 also takes the unsplit index and advances the segment at 16.
+   - grey area: the clear path uses x0/x4 as segment and slot without the >> 4 split, exactly as the DOL does
+     (lwz 0(r3)/4(r3), no rlwinm); k is read before s (declared after it, as the DOL colours r7/r6). */
+#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+struct Vtx {
+    f32 x, y, z;
+    u32 c;
+};
+struct Seg {
+    Vtx *x0;
+    u16 x4;
+    u16 x6;
+    Vtx *at(u32 k) { return &(&x0[x6])[k]; }
+};
+static inline void SetCol(Seg *s, u32 k, u32 c)
+{
+    s->at(k)->c = c;
+struct Strip {
+    Seg *x0;
+    u32 x4;
+};
+static inline Seg *blk(Strip *s) { return &s->x0[s->x4 >> 4]; }
+static inline u32 blk_first(Strip *s) { return (s->x4 >> 4) * 16; }
+struct Bits {
+    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
+};
+struct Game {
+    u8 p0[0xbc];
+    Bits *xbc;
+};
+extern "C" Game *sda_m7708;
+struct Quad : Strip {
+    u32 x8;
+    u32 xc;
+};
+extern "C" void FUN_800c00d4(Quad *o);
 // from 0x802c3318 (__cvt_fp2unsigned)
 #ifdef __REVOLUTION_SDK__
 #include <revolution.h>
@@ -231,7 +233,6 @@ void RESTORE_GPR(30)(void);
 void RESTORE_GPR(31)(void);
 static const u32 __constants[] = {
 	0x00000000, 0x00000000, 0x41F00000, 0x00000000, 0x41E00000, 0x00000000,
-};
 asm u32 __cvt_fp2unsigned(__REGISTER f64 d);
 ```
 

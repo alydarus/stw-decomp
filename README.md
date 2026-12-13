@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,706 of 9,879 | 98.2% | 91.7% |
-| **Clean matches** (no tricks, see below) | 8,483 | 85.9% | 68.6% |
-| Matched, but using tricks | 1,223 | 12.4% | 23.1% |
+| **Clean matches** (no tricks, see below) | 8,977 | 90.9% | 74.5% |
+| Matched, but using tricks | 729 | 7.4% | 17.2% |
 | Not matched yet | 173 | 1.8% | 8.3% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -48,7 +48,7 @@ Shares below are of the 9,706 matched functions and of their code. A function ca
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 754 | 7.8% | 14.0% |
+| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 260 | 2.7% | 7.6% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 200 | 2.1% | 4.7% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 86 | 0.9% | 2.9% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 264 | 2.7% | 9.0% |
