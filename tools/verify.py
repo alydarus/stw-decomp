@@ -20,7 +20,7 @@ import argparse, configparser, csv, os, random, shlex, struct, subprocess, sys, 
 from elftools.elf.elffile import ELFFile
 
 # the options most game code was built with (the per-function options in functions.csv are authoritative)
-GAME_FLAGS = '-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -O4,s -relax_pointers -str pool'
+GAME_FLAGS = '-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 

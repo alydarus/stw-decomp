@@ -82,7 +82,7 @@ or clearly fine, use your judgement and decide yourself - you do not need to ask
 
 The reviewer may still ask for a change, but a well-argued call in good faith will not be held against you.
 Only the banned list in `AGENTS.md` (asm, optimisation pragmas, non-hardware `volatile`, steering-only helpers,
-permuter output, undefined behaviour) stays absolute.
+permuter output, undefined behaviour the original does not have) stays absolute.
 
 **Constructs that look like steering.** A copy local, a cast, a type pun or an unread block is fine when the
 original binary (GC or Xbox) shows it was really there - cite where. Without such evidence it counts as a trick.
@@ -109,6 +109,17 @@ original name. (PR #16.)
 
 **Unset reads.** Reading a value that is never set is allowed only where the original does it: mark it in the
 file and list it in the pull request (the maintainer adds it to `data/unset_reads.tsv`).
+
+**Undefined behaviour of the original.** A rewrite may keep something C++ leaves undefined (an index or shift that is
+not range-checked, a store through a null pointer on an error path) when the binary itself does it. Cite the GC
+address in the header (and Xbox, if it shows the same), list it in the pull request, and do not add a guard or mask
+that is not in the DOL. Undefined behaviour that only serves to get a match stays banned. (Issue #1.)
+
+**C++ exceptions.** The game was built with them off, and `-Cpp_exceptions off` is part of the usual game options: the
+DOL's `extabindex` lists only MSL runtime functions. (Issue #1; found by gama20000.)
+
+**SDK, MSL and debugger code.** Text shared with other public versions of the same library is fine where the binary
+forces it; say so in the header. (Issue #8.)
 
 **Rewrites of hacked functions.** A clean rewrite replaces the old file and is credited like a new match.
 
