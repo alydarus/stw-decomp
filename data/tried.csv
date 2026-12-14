@@ -93,7 +93,6 @@ addr,tries,best,note
 80138b04,19,98.0,not worked: <draft> 80.8 (82 w off)
 8013ad08,19,99.4,"near 99.4 op 100, 6 words; RING_POST macro replaced by Post/Send methods; Cancel type load r5 / zero r4 swapped, 13 forms flat"
 8013c19c,16,99.7,"flat 99.7 (1 w, fmadds operand order). NEG (+18): frand(b / 2) + 0.5f*b and swaps, frange(lo, w), (1 + r) * half, b - half. Needs trick: no-op cast"
-8013ee14,12,94.5,skipped: needs clean form of the double c->x11c read (40+ logged tries)
 8013f990,12,99.4,"near 99.4 op 100, 6 words; v r0 / t->xc4 r3 swapped, 21 more forms flat"
 80140e48,20,98.6,"about 140 more forms by <draft> numbers (named/initialised count, sub-object helpers, C++ bool helpers): 98.3; 98.9 only with an unnatural u16 n = n - 1. Not recorded"
 8014b7c8,18,99.5,skipped: being compiled by n2mut_cpp PC job

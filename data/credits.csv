@@ -918,7 +918,7 @@ addr,contributor,tag,date_matched
 800519ac,alydarus,AI-assisted,2026-11-20
 80051cc4,alydarus,AI-assisted,2026-11-06
 80051ea0,gama20000,AI-generated,2026-10-28
-80051ffc,alydarus,AI-assisted,2026-11-12
+80051ffc,gama20000,AI-generated,2026-11-12
 800523a8,alydarus,AI-assisted,2026-11-27
 800525c0,alydarus,AI-assisted,2026-11-04
 800529e0,alydarus,AI-assisted,2026-10-28
@@ -1478,7 +1478,7 @@ addr,contributor,tag,date_matched
 8007c218,gama20000,AI-generated,2026-10-15
 8007c25c,alydarus,AI-assisted,2026-10-15
 8007c284,alydarus,AI-assisted,2026-10-15
-8007c2a8,alydarus,AI-assisted,2026-11-12
+8007c2a8,gama20000,AI-generated,2026-11-12
 8007c580,alydarus,AI-assisted,2026-10-27
 8007cab4,alydarus,AI-assisted,2026-11-18
 8007cfe0,alydarus,AI-assisted,2026-10-14
@@ -1875,7 +1875,7 @@ addr,contributor,tag,date_matched
 800a10f8,alydarus,AI-assisted,2026-10-14
 800a1138,alydarus,AI-assisted,2026-11-27
 800a1324,alydarus,AI-assisted,2026-10-23
-800a13dc,alydarus,AI-assisted,2026-11-26
+800a13dc,gama20000,AI-generated,2026-11-26
 800a1580,alydarus,AI-assisted,2026-10-30
 800a1650,alydarus,AI-assisted,2026-10-14
 800a174c,alydarus,AI-assisted,2026-10-25
@@ -3727,7 +3727,7 @@ addr,contributor,tag,date_matched
 8012f6c8,gama20000,AI-generated,2026-10-28
 8012f7b0,alydarus,AI-assisted,2026-10-14
 8012f824,alydarus,AI-assisted,2026-10-25
-8012fac0,alydarus,AI-assisted,2026-10-30
+8012fac0,gama20000,AI-generated,2026-10-30
 801302c4,alydarus,AI-assisted,2026-10-14
 801302e4,alydarus,AI-assisted,2026-10-14
 80130304,alydarus,AI-assisted,2026-10-14
@@ -3884,14 +3884,15 @@ addr,contributor,tag,date_matched
 8013eb4c,gama20000,AI-generated,2026-11-21
 8013ec84,alydarus,AI-assisted,2026-10-14
 8013ede0,alydarus,AI-assisted,2026-10-14
+8013ee14,gama20000,AI-generated,2026-12-14
 8013f0a4,alydarus,AI-assisted,2026-11-20
 8013f270,alydarus,AI-assisted,2026-12-11
 80140970,alydarus,AI-assisted,2026-10-14
 801409d8,alydarus,AI-assisted,2026-11-20
 80140b84,alydarus,AI-assisted,2026-10-30
-801413c0,alydarus,AI-assisted,2026-11-28
+801413c0,gama20000,AI-generated,2026-11-28
 80141728,alydarus,AI-assisted,2026-10-14
-8014172c,alydarus,AI-assisted,2026-10-30
+8014172c,gama20000,AI-generated,2026-10-30
 80141990,alydarus,AI-assisted,2026-10-14
 801419d0,alydarus,AI-assisted,2026-10-14
 801419d4,gama20000,AI-generated,2026-11-21

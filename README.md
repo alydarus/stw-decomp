@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,709 of 9,879 | 98.3% | 91.7% |
-| **Clean matches** (no tricks, see below) | 9,009 | 91.2% | 74.7% |
-| Matched, but using tricks | 700 | 7.1% | 17.0% |
-| Not matched yet | 170 | 1.7% | 8.3% |
+| **Matched (byte-identical)** | 9,710 of 9,879 | 98.3% | 91.7% |
+| **Clean matches** (no tricks, see below) | 9,016 | 91.3% | 74.9% |
+| Matched, but using tricks | 694 | 7.0% | 16.8% |
+| Not matched yet | 169 | 1.7% | 8.3% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,14 +44,14 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,709 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,710 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 248 | 2.6% | 7.5% |
-| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 198 | 2.0% | 4.7% |
-| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 84 | 0.9% | 2.8% |
-| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 263 | 2.7% | 9.0% |
+| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 194 | 2.0% | 4.6% |
+| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 82 | 0.8% | 2.7% |
+| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 260 | 2.7% | 8.9% |
 | `game_asm` | assembly in game code | 24 | 0.2% | 0.7% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 98 | 1.0% | 1.0% |
 | `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 112 | 1.2% | 1.3% |
@@ -60,10 +60,10 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,097 | 73.1% | 79.0% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,061 | 52.1% | 62.7% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,229 | 12.7% | 13.6% |
-| `unset_read` | reproduces the original reading a variable that is never set | 171 | 1.8% | 6.6% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,098 | 73.1% | 79.0% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,060 | 52.1% | 62.7% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,228 | 12.6% | 13.5% |
+| `unset_read` | reproduces the original reading a variable that is never set | 173 | 1.8% | 6.7% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,667 | 17.2% | 15.3% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
