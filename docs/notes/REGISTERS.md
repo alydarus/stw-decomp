@@ -192,6 +192,22 @@ struct PartIter {
 Both parts are needed: the class alone, or `list` alone, does not match. The binary proves the effect, not the class
 itself, so say in the file header that the class is inferred.
 
+### More single changes worth trying
+
+Each of these made or nearly made a real function match. Use them only where the binary shows the sign.
+
+| Sign in the binary | Try |
+|---|---|
+| A loop counter sits in r30 or r31, above the parameters | Declare the locals used inside the loop at function scope first, and the counter last (80224b54) |
+| Only the order of the `li rX, 0` lines before a loop is wrong | Count the output slot separately: `n = 0; for (i = 0; i < 12; n++, i++)` with `out[n]` and `table[i]` (80224b54) |
+| A table value used as an array index has the wrong register | Put it in a named local of the enum type first: `BoneId bone = table[i]; x = bones[bone];` (800918ac) |
+| A pointer that is read once is loaded before a flag test (`lwz`, then `subfe`) | `Q *q = o->p; f(q, o->flag ? true : false);` A conditional between definition and use keeps `q` as its own variable; `o->flag != 0` does not (801c0bc8) |
+| A 0/1 result goes into `rlwimi` without a `clrlwi` mask | Flag bytes as `bool a : 1` bit-fields, set from a `bool` inline that keeps the tested value in a local (801c64e0) |
+| Random or maths calls with each sum finished right after its own call | Write the call directly inside the sum, without a helper function around it (80050680) |
+| A member is loaded a second time | Read one of the two uses through a small inline that takes a `const` pointer; leave the other direct (8013ce10, 801271a0) |
+| A template method is expanded into itself | Define it inside the class and add a small caller, so the compiler writes the one copy (80009af0, 802674b4). No inline pragma needed |
+| One variable set in two branches has the wrong register | Swap `k = c ? a : b;` and `if (c) k = a; else k = b;`: the first result is a temporary, the second keeps the variable's number |
+
 ## 4. What does not work
 Do not spend time on these; many attempts over many functions changed nothing:
 - naming a value that is read once, or adding braces around it (see step 1 for the exceptions);
