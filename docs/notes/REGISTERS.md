@@ -164,6 +164,34 @@ Read the slot order before you invent helpers. (8003cc60)
 4. Which block was a helper, which value was a vector object.
 5. Only then single expressions.
 
+### Iterator objects for pool loops
+
+A loop over a pool may come from a small iterator class. Its members count as separate values, so the registers are
+handed out in this order: pool pointer, result of `get()`, counter. With a plain local pointer and counter, the result
+of `get()` comes before the pool pointer.
+
+Signs: the pool pointer is loaded once before the loop and has the lowest free register, and a pointer that was just
+set to 0 is tested again. Example: 8017bdf8.
+
+```cpp
+struct PartIter {
+    Pool *pool;
+    u8 i;
+    PartIter(Pool *p) : pool(p), i(0) { }
+    bool more() const { return i < 6; }
+    void next() { i++; }
+    Part *get() const {
+        Part *list = pool->part;   /* take the array first */
+        Part *p = list + i;
+        if (p->live) return p;
+        return 0;
+    }
+};
+```
+
+Both parts are needed: the class alone, or `list` alone, does not match. The binary proves the effect, not the class
+itself, so say in the file header that the class is inferred.
+
 ## 4. What does not work
 Do not spend time on these; many attempts over many functions changed nothing:
 - naming a value that is read once, or adding braces around it (see step 1 for the exceptions);
