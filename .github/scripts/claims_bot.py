@@ -180,8 +180,8 @@ def reply(c, res, fn, idx, tried, active):
         elif kind == 'notheld': lines += ['', '%s was not claimed by you%s; nothing changed.' % (fdesc(r), (' (held by @%s)' % d) if d else '')]
     if any(k == 'claimed' for k, _, _ in res):
         lines += ['', 'Getting started: [START_HERE.md](%sSTART_HERE.md) (setup), [AGENTS.md](%sAGENTS.md) (rules, no tricks), '
-                  '[TECHNIQUES.md](%sdocs/notes/TECHNIQUES.md) (levers that worked here). Matched neighbours as reference? '
-                  'Ask in a comment here; the maintainer may share them. Give it back with `/release 0xADDR` plus a note of what you tried.' % (BLOB, BLOB, BLOB)]
+                  '[TECHNIQUES.md](%sdocs/notes/TECHNIQUES.md) (levers that worked here), [REGISTERS.md](%sdocs/notes/REGISTERS.md) (when only register numbers differ). Matched neighbours as reference? '
+                  'Ask in a comment here; the maintainer may share them. Give it back with `/release 0xADDR` plus a note of what you tried.' % (BLOB, BLOB, BLOB, BLOB)]
     lines += ['', MARK % ('reply:%d' % c['id'])]
     return '\n'.join(lines)
 

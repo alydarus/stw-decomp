@@ -88,7 +88,8 @@ the claim issue, release the claim and move on. Notes of failed shapes save the 
 
 ## Clean register and scheduling techniques
 
-More detailed notes from the matching work so far are in `docs/notes/`: `TECHNIQUES.md` (levers that produced
+More detailed notes from the matching work so far are in `docs/notes/`: `REGISTERS.md` (how the
+compiler picks registers, read it when only register numbers differ), `TECHNIQUES.md` (levers that produced
 matches on this game), `RESEARCH.md`, `COMPILER_ID.md`, `TYPES.md` and `ENUMS_FROM_DOL.md`. `data/census.csv`
 has a short note per function in its `why` column.
 
