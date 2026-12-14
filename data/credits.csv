@@ -36,7 +36,7 @@ addr,contributor,tag,date_matched
 80007678,alydarus,AI-assisted,2026-10-15
 800076c4,alydarus,AI-assisted,2026-11-20
 80007868,alydarus,AI-assisted,2026-10-14
-800078a0,alydarus,AI-assisted,2026-11-27
+800078a0,gama20000,AI-generated,2026-11-27
 80007d68,alydarus,AI-assisted,2026-10-15
 80007dfc,alydarus,AI-assisted,2026-10-22
 80007e84,alydarus,AI-assisted,2026-10-14
@@ -2367,7 +2367,7 @@ addr,contributor,tag,date_matched
 800daec8,alydarus,AI-assisted,2026-10-14
 800daf24,gama20000,AI-generated,2026-10-28
 800db0b0,alydarus,AI-assisted,2026-11-12
-800db25c,alydarus,AI-assisted,2026-10-28
+800db25c,gama20000,AI-generated,2026-10-28
 800db324,alydarus,AI-assisted,2026-10-25
 800db564,alydarus,AI-assisted,2026-10-14
 800db568,alydarus,AI-assisted,2026-11-12
@@ -2419,7 +2419,7 @@ addr,contributor,tag,date_matched
 800de05c,gama20000,AI-generated,2026-11-24
 800de200,alydarus,AI-assisted,2026-10-14
 800de220,alydarus,AI-assisted,2026-11-24
-800de4b0,alydarus,AI-assisted,2026-11-21
+800de4b0,gama20000,AI-generated,2026-11-21
 800de614,alydarus,AI-assisted,2026-10-14
 800de6a8,alydarus,AI-assisted,2026-10-14
 800de6d8,alydarus,AI-assisted,2026-10-25
@@ -3410,7 +3410,7 @@ addr,contributor,tag,date_matched
 801018ac,alydarus,AI-assisted,2026-11-12
 80101a40,alydarus,AI-assisted,2026-11-19
 80101b1c,gama20000,AI-generated,2026-12-08
-80101c00,alydarus,AI-assisted,2026-10-14
+80101c00,gama20000,AI-generated,2026-10-14
 80101c84,alydarus,AI-assisted,2026-10-15
 80101d6c,alydarus,AI-assisted,2026-10-15
 80101df8,alydarus,AI-assisted,2026-10-28
@@ -3636,7 +3636,7 @@ addr,contributor,tag,date_matched
 80124c84,gama20000,AI-generated,2026-11-14
 80124ff0,alydarus,AI-assisted,2026-10-14
 80125050,alydarus,AI-assisted,2026-10-14
-80125078,alydarus,AI-assisted,2026-11-21
+80125078,gama20000,AI-generated,2026-11-21
 801251dc,alydarus,AI-assisted,2026-10-14
 8012526c,alydarus,AI-assisted,2026-10-25
 80125414,alydarus,AI-assisted,2026-10-15
@@ -4143,7 +4143,7 @@ addr,contributor,tag,date_matched
 80154220,alydarus,AI-assisted,2026-10-14
 801542ac,alydarus,AI-assisted,2026-10-30
 80154504,alydarus,AI-assisted,2026-10-14
-801545f4,alydarus,AI-assisted,2026-10-28
+801545f4,gama20000,AI-generated,2026-10-28
 801546dc,alydarus,AI-assisted,2026-10-28
 80154a0c,alydarus,AI-assisted,2026-10-14
 80154adc,alydarus,AI-assisted,2026-11-12
@@ -4741,7 +4741,7 @@ addr,contributor,tag,date_matched
 8017b204,alydarus,AI-assisted,2026-10-14
 8017b23c,alydarus,AI-assisted,2026-10-15
 8017b2a0,alydarus,AI-assisted,2026-10-14
-8017b2dc,alydarus,AI-assisted,2026-10-30
+8017b2dc,gama20000,AI-generated,2026-10-30
 8017b514,alydarus,AI-assisted,2026-10-28
 8017b608,alydarus,AI-assisted,2026-10-14
 8017b684,alydarus,AI-assisted,2026-10-14
@@ -5418,7 +5418,7 @@ addr,contributor,tag,date_matched
 801bb098,alydarus,AI-assisted,2026-10-14
 801bb0fc,alydarus,AI-assisted,2026-11-20
 801bb160,alydarus,AI-assisted,2026-10-14
-801bb1cc,alydarus,AI-assisted,2026-11-21
+801bb1cc,gama20000,AI-generated,2026-11-21
 801bb320,alydarus,AI-assisted,2026-11-20
 801bb8e8,alydarus,AI-assisted,2026-11-06
 801bbbdc,alydarus,AI-assisted,2026-10-25
@@ -5604,7 +5604,7 @@ addr,contributor,tag,date_matched
 801cef68,alydarus,AI-assisted,2026-10-23
 801cf01c,alydarus,AI-assisted,2026-10-23
 801cf0d0,alydarus,AI-assisted,2026-10-28
-801cf1ac,alydarus,AI-assisted,2026-10-29
+801cf1ac,gama20000,AI-generated,2026-10-29
 801cf294,alydarus,AI-assisted,2026-10-14
 801cf304,alydarus,AI-assisted,2026-10-14
 801cf374,alydarus,AI-assisted,2026-10-15
@@ -5724,7 +5724,7 @@ addr,contributor,tag,date_matched
 801d3f70,alydarus,AI-assisted,2026-10-23
 801d4034,gama20000,AI-generated,2026-10-25
 801d41a4,alydarus,AI-assisted,2026-10-24
-801d42a4,alydarus,AI-assisted,2026-10-28
+801d42a4,gama20000,AI-generated,2026-10-28
 801d4394,alydarus,AI-assisted,2026-10-25
 801d45fc,alydarus,AI-assisted,2026-11-24
 801d49b0,alydarus,AI-assisted,2026-10-14
@@ -6896,7 +6896,7 @@ addr,contributor,tag,date_matched
 8022947c,alydarus,AI-assisted,2026-10-14
 802294cc,alydarus,AI-assisted,2026-10-15
 80229570,alydarus,AI-assisted,2026-10-14
-802295ec,alydarus,AI-assisted,2026-10-30
+802295ec,gama20000,AI-generated,2026-10-30
 8022969c,alydarus,AI-assisted,2026-10-14
 802296dc,alydarus,AI-assisted,2026-10-14
 802297c8,alydarus,AI-assisted,2026-10-14
@@ -8430,7 +8430,7 @@ addr,contributor,tag,date_matched
 8028acfc,alydarus,AI-assisted,2026-10-15
 8028ae88,alydarus,AI-assisted,2026-10-14
 8028afa0,alydarus,AI-assisted,2026-10-15
-8028b458,alydarus,AI-assisted,2026-11-03
+8028b458,gama20000,AI-generated,2026-11-03
 8028b648,gama20000,AI-generated,2026-10-15
 8028b790,alydarus,AI-assisted,2026-12-11
 8028bbcc,alydarus,AI-assisted,2026-10-14
@@ -8867,7 +8867,7 @@ addr,contributor,tag,date_matched
 802a1064,alydarus,AI-assisted,2026-10-14
 802a1074,alydarus,AI-assisted,2026-10-15
 802a10c4,alydarus,AI-assisted,2026-10-15
-802a1340,alydarus,AI-assisted,2026-10-15
+802a1340,gama20000,AI-generated,2026-10-15
 802a13ec,alydarus,AI-assisted,2026-10-15
 802a1410,alydarus,AI-assisted,2026-10-14
 802a1418,alydarus,AI-assisted,2026-10-15
