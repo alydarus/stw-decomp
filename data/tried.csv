@@ -9,7 +9,6 @@ addr,tries,best,note
 80025f8c,20,96.6,"flat 96.6, needs trick: opt_dead_assignments off for the switch tree; 2nd argument of fn_8018a99c / 870 added, no change"
 80026a18,12,94.7,"94.3 -> 97.9 clean: fn_8018a99c / fn_8018a870 take the owner as 2nd argument (exact callers 800456fc, 80239b0c). Left: idx r0 / base r3 / xc4 r4 pair; ~90 getter / bool / named forms flat"
 8002c7e0,18,66.9,"65.5 -> 68.7 clean (op 97.8): 2nd argument of 800563d8 (DOL or. r4,r3,r3), real literals, decl order t / none neg isfar kind / mode. Left: the actor pointer a is coloured last (r24, DOL r31), simulator: +6 merged copies fix all 9 saved registers (member getters and bool inlines do not add any); float order of the pos difference"
-8003306c,11,69.2,"flat 69.2 (volatile draft, banned). NEG: x54 = *(V4 *)p / V4 v(*(V4 *)p) / q alias pointer / plain copies: all CSE to 129 w (struct copy loads merge even through the cast)"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
 8003fa74,11,99.0,"near 84.7 clean (no change; needs trick: #pragma opt_common_subs off for 99.0). NEG: dead store, typed (u8)1 / u32-bitfield constant, inline with `on` param (CW refuses to inline >~50-statement blocks, C and C++), split inlines, local `one`, setTop() accessors (value/pointer forms) for the 0x450 r6/r7 swap. FACT: every u16/u32 1-bit field store is narrowed to lbz/stb (C and C++, any layout, via inline param too); natural `HF(s,0x76).h0 = 1` gives the DOL r7/r6 colours but lbz, so the DOL ..."
 80041050,12,64.9,"skipped: known wall (DOL mr r5,r6 const-1 CSE) after ~25 forms in"
@@ -62,14 +61,13 @@ addr,tries,best,note
 80137a28,17,93.8,"not worked: 417-w permuter soup (<draft> 91.8, new_var names, do{}while(0) fillers) needs a full readable rewrite"
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
 8013ad08,20,99.4,"flat 99.4, macro replaced by the Queue inline of 8013f990"
-8013c19c,18,99.7,not retried: only the operand order of one fmadds
-8013f990,13,99.4,"clean near 99.4, not recorded (6 words); second try flat: xc4 as named local in 4 places, const ref / bool accessor, whole test in an Allowed(O*, v) inline (1015 w)"
+8013c19c,18,99.7,"flat 99.7 (1 w, fmadds operand order). NEG (+18): frand(b / 2) + 0.5f*b and swaps, frange(lo, w), (1 + r) * half, b - half. Needs trick: no-op cast"
+8013f990,13,99.4,"flat 99.4, +250 forms with bool types / ternaries"
 80140e48,26,98.6,"byte-exact draft HELD BACK, not recorded: needs a decrement whose result is never used ((u8)(n-- - 1)), no evidence for it; clean best 98.6 with n = n - 1 on its own line"
 8014b7c8,19,99.5,"92.3 -> 96.4 clean without pragma: global position read through a pointer getter camP() { return &cam->pos; } puts m in r4 / cam in r3. Left: 7 float words in the last block (zero f4, o->x f2, x sum f3; ~90 tail forms flat; DOL has the x sum evaluated before o->x is loaded)"
 8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 80167fb0,6,59.8,"flat 40.9 clean 296/296 (<draft>; <draft> in-place sqrt 294). Left: first *out=*T copy reloads T.y/T.z (only T.x forwarded) and t/dist FPR colours. NEG: const/non-const Sp/T, lim local, copy forms (see s*<draft>)"
-80169cb4,11,80.4,"80.4 -> 81.1 clean: read atan2 args into block locals dx,dz before x4 = t (DOL loads dir->x/z before the x4 stores). Left: t built from all-loads-first (ours) vs DOL sequential pos.x+dir.x interleaved with x3c stores (p.x f6 reused for t.y); t.w unset f31 vs DOL f30; dir->y loaded before x60 store in DOL. NEG: x3c=p before t (in or out of block) 18.2 (146 w, pos CSE), branch float decls at function scope (81.1)"
 80172270,18,98.3,"flat 98.3 (clean form). NEG (+170): o->x24 = V4(*p, t) / set / copy + w, V4 v copy-ctor / operator= / by-value locals, chained assignments both ways, place() helper: best 92.2"
 8018b320,10,92.8,flat: V3 d head (temps) 88.5 - d temps f5-f7 + sum f4 vs DOL d f4-f6 + sum f7; l2 local adds fmr (420 w); k = sqrt; k = 1/k 88.5
 8018ba98,17,95.7,not reworked (n2mut busy; xx/yy forward-substitution wall)
@@ -79,9 +77,7 @@ addr,tries,best,note
 801a27cc,14,81.9,"clean 33.9 -> 66.9 (<draft>, op 93.8): the 80.8 draft (<draft>) with identity mf1id_0/1 removed and dbl() replaced by (float)(double) casts as in exact twin 800389f8 (64.7; plain ap->x 33.9 / 351 w), then float dz, dy, dx; uninit + dy/dx/dz assignment order 66.9. Left: FPR colours of dx/dy/dz/len (DOL dy f0 dx f9 dz f1 len f10) and the sqrt temps. NEG: dx,dy,dz decl with z-first or y-first assignment 65.0"
 801a54cc,7,77.7,not reworked: clean 71.0 (<draft>) wide saved-GPR colour wall; 77.7 uses identity inlines (banned)
 801a584c,11,49.8,"far 49.8 (was 43.8): isl() inline fixes loop-top extsh CSE (53.7 in <draft> by another route); decl climb on <draft> 43.8 -> 49.8; DOL spills p5 at 0x10 and keeps p7*8 in r14, ours the reverse"
-801a5d50,11,87.8,not tried: same slot/buffer family as 801a6fe8
 801a639c,7,38.9,"scored only: listed 38.9 vn2 23, N2 <draft> 29.3 vn2 9; not rewritten"
-801a6fe8,13,94.0,"unsigned/int index split gives the DOL buffer address (addi 0x94 + lwzx) but the slot address is needed before the random call as p + k*4 with 0x52 as displacement; every &p->slot[k] form folds 0x52 in (160 forms, clean best 27.9)"
 801a7714,9,91.9,"flat 91.9 (CL120 12 forms): j r31/e r11 swap stays. NEG: j<b*16+16 (83.9), e first then j=;for(;;) (91.9), e outer/j block (91.9), while j=b*16;e=j+16 (51.6), int j/u32 e and u32 j/int e (91.9), u32 b (82.3), clr(p,from,to) range inline 3 param orders (83.9), no b local (82.3), i before n (45.2)"
 801a802c,14,94.8,"flat 89.6 (CL120 6 forms): id base r9/h r10/v r11 vs DOL r11/r9/r10. NEG: HP *ph=&h[k] (88.7), ph declared before id (80.0), V4 *pv + ph (82.6), ID *id at function scope 3 positions (89.6)"
 801a89a8,9,66.9,"not moved (4.8, op 66.9): only the propagation diagnostic this session"
@@ -90,7 +86,6 @@ addr,tries,best,note
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 801e4a54,12,89.2,"flat 87.5 (<draft>): DOL materialises the a0 bit test as bool (rlwinm + addic/subfe + clrlwi.); every spelling folds: C++ bool isA0 (return bit / != 0 / shift), bool local f = bit / = isA0(), u8 r = bit != 0 / u8 r = bit; r != 0 / int r, isA0(F8*), isA0(u8 byte), ?: 1 : 0, == 0 test. DOL scan (<draft>): same pattern only in 80011cf4, 8012ed40, 80135100 (all unmatched) and 8012eaac (exact but opt-level-2 pragma, bool on = s->f7a.b0) - so this likely needs optimization_level 2 = banned"
 801ea860,11,73.0,"clean C++ rewrite 2.9->40.8 eq (375/375 w, op 80.0). Tail structure matches except an extra d.w stack store from field-wise operator-; head FPR colours differ (0.0 kept in f1 in the DOL, tgt loaded in y,x,z order). Unset-w markers on v.w/x34.w/d.w. NEG: copy ctor without w 0.8; d from named dx/dy/dz 13.3"
-801f1ee0,8,89.6,"flat 86.9 (<draft>): pure FPR colour: DOL k f4, dx f5, dz f6, sum/d/inv f7; ours dx f4, dz f5, sum f6, k f7. NEG: k declared at fn / case-block / before q (3) flat; prior 50+ forms flat"
 801f4210,9,70.0,"round 2: assessed only, far (9.8, 402/396, vn2 35)"
 801f77e4,14,90.6,"flat 81.3 clean (h1 stripped of unused nzid_/getm__w/fd4id), 0 OP diffs = pure colour wall. DOL FPR rank ax31 az30 w2 29 hi2 28 lo2 27 k26 ay25 dx24 dy23 dz22 vx21 vz20 xx19 zz18; ours tracks declaration order but vx/vz (copy-propagated from D3 temp) stay f30/f31. NEG: function-scope decls in exact DOL order (flat), getm decl swap / SB *t local (81.1), P::Get member (flat)"
 801f8010,13,94.9,"skipped: 94.9 flat, 289-variant line-move search done"
@@ -103,7 +98,7 @@ addr,tries,best,note
 80212bbc,8,60.8,"not reworked: clean 60.8 rewrite exists (notes), far"
 802180e0,9,90.8,index-type and loop-counter forms flat too (27 forms); zero must be created late and the element first
 80220e98,6,83.0,clean 50.1 -> 52.5 (op 89): matrix * vector as a V3 operator returning V3. Full vector classes for corners and distances: op 89.7 but 7-11 words short (30)
-80223d24,26,97.9,"looked only: head schedule, 59 earlier forms flat, no new idea"
+80223d24,26,97.9,"flat 93.2 clean (op 97.4). NEG (+59): C++ V3/V4 ctor, operator+, += , sum-ctor in 6 store orders, per-field += in 6 orders; <draft>: no single renumbering helps, the DOL loads p->y after both x/z adds (schedule)"
 8023e3e8,13,98.5,"near 98.5 op 100, 4 words, case 0 swap temps"
 8023ee1c,18,97.6,"new clean draft 97.6, op 100, 1 value wrong: File class + OpenFile (returns IsOpen) + ReadHeader of exact 8003b414, real string pool 8030af08 (old draft had padding + rd() helper). Left: the second file's size wants r27, not r28 (~60 forms flat)"
 8023f624,12,92.3,"flat 92.3 (a.y f7 / dx f6). NEG CL143: compound operator- forms X = x; X -= b.x (all/X/Y/Z/XY subsets 85.7-90.1), V4 r member compound (92 w), uninit X,Y,Z / Z,Y,X (83.5-85.7), operator-= on a named V4 (88 w), function-level dx,dy,dz named (+compound, z-first) (94 w: DOL keeps the V4 temps on stack). a.y/a.x loads are CSE values numbered f32-34, below the operator- inline locals"
