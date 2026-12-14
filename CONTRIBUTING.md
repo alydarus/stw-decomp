@@ -121,6 +121,11 @@ DOL's `extabindex` lists only MSL runtime functions. (Issue #1; found by gama200
 **SDK, MSL and debugger code.** Text shared with other public versions of the same library is fine where the binary
 forces it; say so in the header. (Issue #8.)
 
+**Compiler options.** An option that differs from the neighbours is accepted when the DOL itself proves it for that
+function; the evidence is kept in the maintainer's `data/flag_evidence.csv`. Example: 8007c2a8 is a recursive `atoi`
+expanded into itself, which needs `-inline auto`. SDK functions take the compiler and options of the library functions
+around them. (PRs #123, #137, #139.)
+
 **Rewrites of hacked functions.** A clean rewrite replaces the old file and is credited like a new match.
 
 ## Review

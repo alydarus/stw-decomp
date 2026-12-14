@@ -1,6 +1,8 @@
 ## Functions
 
 <!-- One line per function: address, name, source file, compiler version, options if not the usual game set -->
+<!-- Options: "usual", "usual without -x", "usual plus -x", or "same as row 8xxxxxxx" (compiler and options of that
+     matched function in data/functions.csv). Columns are read by their headings; extra columns are fine. -->
 | address | name | file | compiler | options |
 |---|---|---|---|---|
 | 0x8xxxxxxx | fn_8xxxxxxx | src/game/.../8xxxxxxx_name.c | 2.7 | usual |

@@ -4,10 +4,13 @@ Short notes from matching work on this game with mwcceppc (GC 2.7). Each was fou
 legitimate source change under the rules in `AGENTS.md`. Codes like CL15a are just labels. Function addresses refer
 to functions in `data/functions.csv`. Probe each on your own function before relying on it.
 
-- NEW LEVERS (CLEAN11, 2026-12-02): stack vector kept in memory via `V3 *pv = &v` + real Set() helper (args evaluated right to left); named x,y,z base locals let a dot product fuse without pragmas; never-set .w written as a field of a local V4 struct (not a plain float w) fixes float register order. <local path> lists rows with dead float stack stores / unset .w — good next targets.
+**Only register numbers wrong?** Read [REGISTERS.md](REGISTERS.md) first: how the compiler chooses registers, and which
+source change moves which value.
+
+- NEW LEVERS (CLEAN11, 2026-12-02): stack vector kept in memory via `V3 *pv = &v` + real Set() helper (args evaluated right to left); named x,y,z base locals let a dot product fuse without pragmas; never-set .w written as a field of a local V4 struct (not a plain float w) fixes float register order.
 - CLEAN13 lever: if two loop-counter increments come out in swapped order, give the array its own point counter used only by it (8027ec50 88.9->97.1). Read the base pointer through o->ac->x188 then ac->x188 to keep a reload without casts.
 - CLEAN16 lever: when a draft is within 1 word of the target, check which statements sit inside vs after the last if (branch targets) before any colour work (8024ad28: o->f70.a4/a5=0 belong after the if).
-- CL15a: a D_xxx+off string address rebuilt at every use (lis/addi/addi) is a string literal; pad the pool with the unit's pre_[] strings (also replaces #pragma opt_common_subs off). CL15b: read via self->obj->... first, then via local o->..., to keep a reload (confirms CLEAN13). CL15c: a local copy char *s = str can put s in the DOL's register.
+- CL15a: a D_xxx+off string address rebuilt at every use (lis/addi/addi) is a string literal (also replaces #pragma opt_common_subs off). The other strings of the unit may stand before it only if they really are in the unit's data in that order; filler strings are banned. CL15b: read via self->obj->... first, then via local o->..., to keep a reload (confirms CLEAN13). CL15c: a local copy char *s = str can put s in the DOL's register.
 - CL17a: if the target computes the same expression twice (no CSE), write one copy with the locals and the other with direct field reads. CL17b: in a switch whose cases are copies of each other, give each case its own block-scoped locals.
 - CL18a: mulli 0x14 + addi + lfsx = a real 2D array (float t[N][5]) read via a row pointer with the constant column held in a local (int j=2). CL18b: an r8/r9 swap on a reused pointer can vanish when the second use takes it from a named local (Q *q = ac->x188;).
 - CL14a: a float-returning real inline (posy(q)) loads the first compare operand before the second inline's branches. CL14b: V4 v[2] keeps a vector on the stack without an unused pointer. CL14c: when the DOL computes a product before a sqrt inline, give the product its own local before the compare.
@@ -29,5 +32,5 @@ to functions in `data/functions.csv`. Probe each on your own function before rel
 - NEG CL34: swaps between compiler temporaries (not named locals) ignore declaration order; only statement order or argument order changes them.
 - CL32a: two floats swapped in a late loop -> declare dx/dy/dz once in the enclosing block, shared by the earlier length block and the loop; the earlier block's statement order then sets the loop's registers (80047eac exact).
 - CL39a: row 0 of float m[4][4] written as ((float *)o->m)[i] reproduces add-plus-offset addressing; declaring float *r2, *r1 and assigning r2 first fixes row-pointer registers.
-- CL40a: in a copy loop write dst[j] = src[base]; base++; as two statements, not src[base++] - puts the increments in the original order (8008d79c 64.9->73.2). REMINDER: never seed or use the register permuter (rp1t) for new work.
+- CL40a: in a copy loop write dst[j] = src[base]; base++; as two statements, not src[base++] - puts the increments in the original order (8008d79c 64.9->73.2). Never use a permuter.
 - CL41a: declare float dx, dy, dz; uninitialised, assign in reverse (dz, dy, dx), then sum dx*dx+dy*dy+dz*dz - gives y-first loads and the DOL's dy/dx registers where initialised declarations in all orders fail.
