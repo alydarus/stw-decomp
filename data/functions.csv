@@ -271,7 +271,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8001d464,34,FUN_8001d464,exact,,FUN_8001d464,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 8001d4ec,245,fn_8001d4ec,exact,,fn_8001d4ec,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
 8001d8c0,59,FUN_8001d8c0,exact,,FUN_8001d8c0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
-8001d9ac,215,fn_8001d9ac,exact,,fn_8001d9ac,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
+8001d9ac,215,__ct__3DerFP3OwniiPC2V4,exact,,__ct__3DerFP3OwniiPC2V4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
 8001dd08,28,Act6a_AnimImpactEffect_dtor,exact,,Act6a_AnimImpactEffect_dtor,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 8001dd78,64,Act6a_AnimImpactEffect_update,exact,,Act6a_AnimImpactEffect_update,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 8001de78,59,Act6a_AnimImpactEffect_vm10,exact,,Act6a_AnimImpactEffect_vm10,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"

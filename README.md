@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,766 of 9,879 | 98.9% | 94.3% |
-| **Clean matches** (no tricks, see below) | 9,445 | 95.6% | 88.7% |
-| Matched, but using tricks | 321 | 3.2% | 5.6% |
+| **Clean matches** (no tricks, see below) | 9,452 | 95.7% | 88.9% |
+| Matched, but using tricks | 314 | 3.2% | 5.4% |
 | Not matched yet | 113 | 1.1% | 5.7% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -48,8 +48,8 @@ Shares below are of the 9,766 matched functions and of their code. A function ca
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 160 | 1.6% | 3.6% |
-| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 75 | 0.8% | 1.1% |
+| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 154 | 1.6% | 3.4% |
+| `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 74 | 0.8% | 1.1% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 33 | 0.3% | 0.8% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 53 | 0.5% | 0.9% |
 | `game_asm` | assembly in game code | 23 | 0.2% | 0.7% |
@@ -60,10 +60,10 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,130 | 73.0% | 78.2% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,035 | 51.6% | 60.7% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,129 | 73.0% | 78.2% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,034 | 51.5% | 60.7% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,177 | 12.1% | 12.2% |
-| `unset_read` | reproduces the original reading a variable that is never set | 206 | 2.1% | 8.0% |
+| `unset_read` | reproduces the original reading a variable that is never set | 208 | 2.1% | 8.1% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,683 | 17.2% | 15.8% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.

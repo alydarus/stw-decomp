@@ -46,11 +46,11 @@ addr,tries,best,note
 800c2b40,22,93.8,"near, op 93.8 -> 100 (404/404, eq 59.2; form with a nested put() 87.9 but op 95.3). Fixes: Hd helpers, named uv table local after left, x180 taken first then indexed. Open: one CSE value (j << 4 of the full bar) is coloured after `full`; about 90 scoping/helper forms flat"
 800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
 800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
-800c62b4,44,98.8,"flat 98.8 (+212 forms: two-step sums, offset helpers, C++ build)"
+800c62b4,44,98.8,"flat 98.8. NEG (+48): set3 right-to-left args, z/y/x, x/y/z and D1 *pd block forms x 4 x-spellings x 3 y-spellings"
 800d6060,31,97.9,"flat 86.0 (no clean gain). Tail s=0/v=1 stay constant-folded in every clean form: Cur struct w/ enum fields (goes to memory, 80.4), plain enum locals SpI(u8-sized)/SpV (s unfolded but shares li 0 with setsp; v+2 still folded, 86.1 w1745), enumerator SPV_1, enum-param inline linkall() (not inlined: call, 86.0 op 91.4), reuse u8 i as s, init before setsp / at function top, register keyword, pointer/ref/by-value/return-value adv, Cur member fns, Cur ctor, {0,1} aggregate / static const copy ..."
 800ddb6c,12,97.6,"near, unchanged 96.4 (251/251). Open: z1 must be computed before x1 (pz f4, px f6) and the grid base is loaded before the offset add in ours. About 300 forms flat (grid types, box orders, clamp helpers)"
 800e08f4,10,87.5,flat 87.5 (CL120 first look; no new forms beyond prior NEG list)
-800e3d24,23,94.6,"flat 94.6: 14 more transform shapes (row(), out pointer, V3c point, kept rx/ry) none gives row1 the lower registers"
+800e3d24,23,94.6,"near, unchanged 94.6 (411/411, instructions equal apart from reloc text); that draft uses slot() in the loop only, the form without it is 85.9 and is the honest figure. Open: the x row of the 2D point transform must be created before the y row with both kept until the stores; the compiler forwards x into its store. About 100 forms flat"
 800e4390,19,85.4,"near, 72 -> 81.6 (485/485) with h and e declared at function scope. Open: same transform order as 800e3d24, plus loop register colours"
 801265e4,32,98.8,"flat 98.8, but the filler string is gone: real header string table in DOL order (0x802fab8c). 50 more cancel-helper forms flat"
 8012b22c,19,96.7,"(+3 more) rel() inlined as plain expression, D[ta]&(1<<tb) order, int params: identical 96.7"
@@ -58,7 +58,7 @@ addr,tries,best,note
 80137a28,19,94.5,NEAR 94.5 clean hand rewrite [CL178 part 18]
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
 8013ad08,20,99.4,"flat 99.4, macro replaced by the Queue inline of 8013f990"
-8013c19c,18,99.7,not retried: only the operand order of one fmadds
+8013c19c,18,99.7,"flat 99.7 (1 w, fmadds operand order). NEG (+18): frand(b / 2) + 0.5f*b and swaps, frange(lo, w), (1 + r) * half, b - half. Needs trick: no-op cast"
 8013f990,15,99.4,"flat 99.4, +250 forms with bool types / ternaries"
 80140e48,34,98.6,"byte-exact draft HELD BACK, not recorded: needs a decrement whose result is never used ((u8)(n-- - 1)), no evidence for it; clean best 98.6 with n = n - 1 on its own line"
 8014b7c8,19,99.5,"92.3 -> 96.4 clean without pragma: global position read through a pointer getter camP() { return &cam->pos; } puts m in r4 / cam in r3. Left: 7 float words in the last block (zero f4, o->x f2, x sum f3; ~90 tail forms flat; DOL has the x sum evaluated before o->x is loaded)"
@@ -91,12 +91,12 @@ addr,tries,best,note
 80212bbc,12,61.1,"not reworked: clean 60.8 rewrite exists (notes), far"
 802180e0,9,90.8,index-type and loop-counter forms flat too (27 forms); zero must be created late and the element first
 80220e98,6,83.0,clean 50.1 -> 52.5 (op 89): matrix * vector as a V3 operator returning V3. Full vector classes for corners and distances: op 89.7 but 7-11 words short (30)
-80223d24,26,97.9,"looked only: head schedule, 59 earlier forms flat, no new idea"
+80223d24,26,97.9,"flat 93.2 clean (op 97.4). NEG (+59): C++ V3/V4 ctor, operator+, += , sum-ctor in 6 store orders, per-field += in 6 orders; <draft>: no single renumbering helps, the DOL loads p->y after both x/z adds (schedule)"
 8023e3e8,13,98.5,"near 98.5 op 100, 4 words, case 0 swap temps"
 8023ee1c,18,97.6,"new clean draft 97.6, op 100, 1 value wrong: File class + OpenFile (returns IsOpen) + ReadHeader of exact 8003b414, real string pool 8030af08 (old draft had padding + rd() helper). Left: the second file's size wants r27, not r28 (~60 forms flat)"
 8023f624,13,92.3,"flat 92.3 (a.y f7 / dx f6). NEG CL143: compound operator- forms X = x; X -= b.x (all/X/Y/Z/XY subsets 85.7-90.1), V4 r member compound (92 w), uninit X,Y,Z / Z,Y,X (83.5-85.7), operator-= on a named V4 (88 w), function-level dx,dy,dz named (+compound, z-first) (94 w: DOL keeps the V4 temps on stack). a.y/a.x loads are CSE values numbered f32-34, below the operator- inline locals"
 8023fa7c,14,77.0,"near EXACT only with #pragma optimization_level 2 (needs trick: opt pragma, not recorded). Clean structure found: separate pooled statics (static char pad[0xcc] + static V4 g_cc,g_dc,g_ec,g_fc) give the DOL per-object base regs (first field via base+off, rest via addi ptr); const V4 *a + by-value V4 b; ec/fc written through block-scoped V4 *pe/*pf (fixes r31/r12 colours); setd(V4*, double..) for dc. At -O4 frsp of the b loads is folded (77 words) and every frsp form failed (K&R/double ..."
-8023ffd0,9,81.5,not reworked: far (op 81.5) with 4+ structural walls per notes
+8023ffd0,10,81.5,"not improved (best stays <draft> 69.0, but it defines fake static data for D_804481e8 parts, so not recordable)"
 802474bc,17,98.3,"98.3 -> 98.4 clean: angle product in two steps on one local fixes word 502; only loop-entry order words 75-85 left, about 600 forms and combinations flat"
 80260574,16,90.6,"not reworked beyond a look (90.6 clean <draft> still has cu() helper): tail DOL computes b-a in place into the b load register (fsubs f0,f0,f4) and sth o->x4 after the first fmadds; col f5/f6 rotation unchanged"
 802643a0,7,90.2,flat 90.2: NEG upd-level s decl first / uninit s+t / uninit lk (all 90.2) - lock order not decl-driven
