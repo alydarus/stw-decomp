@@ -1138,7 +1138,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80062b00,488,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
 800632a0,62,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=18 sites
 80063398,114,0,0,0,0,0,0,0,0,0,1,0,clean,named+raw,"pseudo_c=2 reg-named vars, 0 goto"
-80063560,109,0,0,0,1,0,0,1,1,1,0,0,hacked,unnamed+raw,volatile=if (e->x88 != 0xffffffff && o->x1ac[((volatile E *)e)->x88] ; raw_fields=16 sites; machine_tuned=draft:FP/smNR1_80063560.c
+80063560,109,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=16 sites
 80063714,4,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=2 sites; pseudo_c=3 reg-named vars, 0 goto"
 80063724,33,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=2 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header"
 800637a8,27,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
