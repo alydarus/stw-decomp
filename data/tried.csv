@@ -5,7 +5,7 @@ addr,tries,best,note
 8000ade4,13,82.6,"skipped: needs trick (dead dtor-loop compare only survives under opt_dead_assignments off, see notes)"
 8000b0e8,22,99.2,"flat 99.2 (5 w, pk r27 vs DOL r28), <draft> gives no hint; no new forms beyond the 45 of batch 1"
 8000c3e0,11,97.8,"flat 97.0. DOL slot order ek k fk1 em fk2 | ek2 k2 fk3 em2: em is created after the first scan key. NEG: const K & binding of ek/k/em/fk (48 forms, 916-922 w), getter depth em 0-4 x fk 0-3 x ek 1-3 x k 1-3 (180 forms, max 97.0)"
-80017ab8,11,77.4,"moved 57.9 -> 67.4 eq / 97.4 op (<draft> = <draft> with `double lim;`); product now lands straight in f5, DOL keeps fmuls f0 + fmr f2,f0; float temp p -> lim (w6/w7) flat; earlier: lim decl position, float *k table, two-step lim, rate() inline forms all flat"
+80017ab8,12,77.4,"moved 57.9 -> 67.4 eq / 97.4 op (<draft> = <draft> with `double lim;`); product now lands straight in f5, DOL keeps fmuls f0 + fmr f2,f0; float temp p -> lim (w6/w7) flat; earlier: lim decl position, float *k table, two-step lim, rate() inline forms all flat"
 80025f8c,20,96.6,"flat 96.6, needs trick: opt_dead_assignments off for the switch tree; 2nd argument of fn_8018a99c / 870 added, no change"
 80026a18,12,94.7,"94.3 -> 97.9 clean: fn_8018a99c / fn_8018a870 take the owner as 2nd argument (exact callers 800456fc, 80239b0c). Left: idx r0 / base r3 / xc4 r4 pair; ~90 getter / bool / named forms flat"
 8002c7e0,18,66.9,"65.5 -> 68.7 clean (op 97.8): 2nd argument of 800563d8 (DOL or. r4,r3,r3), real literals, decl order t / none neg isfar kind / mode. Left: the actor pointer a is coloured last (r24, DOL r31), simulator: +6 merged copies fix all 9 saved registers (member getters and bool inlines do not add any); float order of the pos difference"
@@ -46,7 +46,7 @@ addr,tries,best,note
 800c2b40,22,93.8,"near, op 93.8 -> 100 (404/404, eq 59.2; form with a nested put() 87.9 but op 95.3). Fixes: Hd helpers, named uv table local after left, x180 taken first then indexed. Open: one CSE value (j << 4 of the full bar) is coloured after `full`; about 90 scoping/helper forms flat"
 800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
 800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
-800c62b4,44,98.8,"flat 98.8. NEG (+48): set3 right-to-left args, z/y/x, x/y/z and D1 *pd block forms x 4 x-spellings x 3 y-spellings"
+800c62b4,44,98.8,"flat 98.8 (+212 forms: two-step sums, offset helpers, C++ build)"
 800d6060,31,97.9,"flat 86.0 (no clean gain). Tail s=0/v=1 stay constant-folded in every clean form: Cur struct w/ enum fields (goes to memory, 80.4), plain enum locals SpI(u8-sized)/SpV (s unfolded but shares li 0 with setsp; v+2 still folded, 86.1 w1745), enumerator SPV_1, enum-param inline linkall() (not inlined: call, 86.0 op 91.4), reuse u8 i as s, init before setsp / at function top, register keyword, pointer/ref/by-value/return-value adv, Cur member fns, Cur ctor, {0,1} aggregate / static const copy ..."
 800ddb6c,12,97.6,"near, unchanged 96.4 (251/251). Open: z1 must be computed before x1 (pz f4, px f6) and the grid base is loaded before the offset add in ours. About 300 forms flat (grid types, box orders, clamp helpers)"
 800e08f4,10,87.5,flat 87.5 (CL120 first look; no new forms beyond prior NEG list)
@@ -58,7 +58,7 @@ addr,tries,best,note
 80137a28,19,94.5,NEAR 94.5 clean hand rewrite [CL178 part 18]
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
 8013ad08,20,99.4,"flat 99.4, macro replaced by the Queue inline of 8013f990"
-8013c19c,18,99.7,"flat 99.7 (1 w, fmadds operand order). NEG (+18): frand(b / 2) + 0.5f*b and swaps, frange(lo, w), (1 + r) * half, b - half. Needs trick: no-op cast"
+8013c19c,18,99.7,not retried: only the operand order of one fmadds
 8013f990,15,99.4,"flat 99.4, +250 forms with bool types / ternaries"
 80140e48,34,98.6,"byte-exact draft HELD BACK, not recorded: needs a decrement whose result is never used ((u8)(n-- - 1)), no evidence for it; clean best 98.6 with n = n - 1 on its own line"
 8014b7c8,19,99.5,"92.3 -> 96.4 clean without pragma: global position read through a pointer getter camP() { return &cam->pos; } puts m in r4 / cam in r3. Left: 7 float words in the last block (zero f4, o->x f2, x sum f3; ~90 tail forms flat; DOL has the x sum evaluated before o->x is loaded)"
@@ -91,7 +91,7 @@ addr,tries,best,note
 80212bbc,12,61.1,"not reworked: clean 60.8 rewrite exists (notes), far"
 802180e0,9,90.8,index-type and loop-counter forms flat too (27 forms); zero must be created late and the element first
 80220e98,6,83.0,clean 50.1 -> 52.5 (op 89): matrix * vector as a V3 operator returning V3. Full vector classes for corners and distances: op 89.7 but 7-11 words short (30)
-80223d24,26,97.9,"flat 93.2 clean (op 97.4). NEG (+59): C++ V3/V4 ctor, operator+, += , sum-ctor in 6 store orders, per-field += in 6 orders; <draft>: no single renumbering helps, the DOL loads p->y after both x/z adds (schedule)"
+80223d24,26,97.9,"looked only: head schedule, 59 earlier forms flat, no new idea"
 8023e3e8,13,98.5,"near 98.5 op 100, 4 words, case 0 swap temps"
 8023ee1c,18,97.6,"new clean draft 97.6, op 100, 1 value wrong: File class + OpenFile (returns IsOpen) + ReadHeader of exact 8003b414, real string pool 8030af08 (old draft had padding + rd() helper). Left: the second file's size wants r27, not r28 (~60 forms flat)"
 8023f624,13,92.3,"flat 92.3 (a.y f7 / dx f6). NEG CL143: compound operator- forms X = x; X -= b.x (all/X/Y/Z/XY subsets 85.7-90.1), V4 r member compound (92 w), uninit X,Y,Z / Z,Y,X (83.5-85.7), operator-= on a named V4 (88 w), function-level dx,dy,dz named (+compound, z-first) (94 w: DOL keeps the V4 temps on stack). a.y/a.x loads are CSE values numbered f32-34, below the operator- inline locals"
