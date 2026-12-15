@@ -842,7 +842,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8004639c,29,field_switch,exact,,field_switch,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 80046410,152,fn_80046410,exact,,fn_80046410,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
 80046670,11,character_peek_damage_result,exact,,character_peek_damage_result,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
-8004669c,145,kill__2ChFP2Ch,exact,,kill__2ChFP2Ch,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
+8004669c,145,Kill__9CharacterFP9Character,exact,,Kill__9CharacterFP9Character,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
 800468e0,124,fn_800468e0,exact,src/game/80000000-800fffff/800468e0_fn_800468e0.cpp,fn_800468e0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
 80046ad0,25,reset_state,exact,,reset_state,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 80046b34,116,death_drop_pickups,exact,,death_drop_pickups,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
