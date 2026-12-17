@@ -44,7 +44,6 @@ struct S_24c {
 };
 
 struct C : Class_v80316cf0 {
-    char x4[0x10];
     Vec4 x14;
     char x24[0x233 - 0x24];
     Bits x233, x234;

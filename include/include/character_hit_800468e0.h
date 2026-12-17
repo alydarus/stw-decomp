@@ -11,7 +11,7 @@ struct Ch;
 struct V3 { f32 x, y, z; };
 struct Flags8 { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
 struct CharacterOrderState : Class_v803145bc {
-    char p4[0x18 - 4];
+    char p14[0x18 - 0x14];
     int type;
     Flags8 f1c;
     char p1d[3];
@@ -115,9 +115,6 @@ struct Health {
     char p43;
 };
 struct Ch : Class_v80316cf0 {
-    char p4[6 - 4];
-    u16 uid;
-    char p8[0x14 - 8];
     V3 pos;
     char p20[0xbc - 0x20];
     PlayerProgress *progress;

@@ -43,13 +43,10 @@ struct Order : Class_v803145bc {
     virtual Class_v80316cf0 *vf150();
     virtual Class_v80316cf0 *vf154();
     virtual u8 vf158();
-    char p4[0x54 - 4];
+    char p14[0x54 - 0x14];
     Flags8 f54;
 };
 struct Character : Class_v80316cf0 {
-    char p4[6 - 4];
-    u16 uid;
-    char p8[0x14 - 8];
     V3 pos;
     char p20[0xe0 - 0x20];
     AnimPlayer anim;

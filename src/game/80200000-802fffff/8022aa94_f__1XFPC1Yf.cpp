@@ -51,7 +51,7 @@ struct X : Class_v80316cf0 {
     virtual void vf140();                     /* +140 8022af08 */
     virtual f32 vf144(const V3 *, V4 *);      /* +144 8022a440 */
     virtual void vf148(u32 n, const Y *y);    /* +148 8022ab4c */
-    char p4[0x34 - 4];
+    char p14[0x34 - 0x14];
     u32 x34;
     char p38[0x44 - 0x38];
     int x44;

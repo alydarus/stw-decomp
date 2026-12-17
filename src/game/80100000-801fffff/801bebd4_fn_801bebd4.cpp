@@ -15,7 +15,7 @@ struct HitList { Ch *head; char p4[0x10]; };
 struct Health { void *stats; Ch *owner; char rest[0x44 - 8]; };
 struct CombatState { Health health; char p44[0x64 - 0x44]; HitList lists[8]; };
 struct Ch : Class_v80316cf0 {
-    char p4[0x233 - 4];
+    char p14[0x233 - 0x14];
     Bits8 flags233;
     char p234[0x24c - 0x234];
     Activity activity;
@@ -35,7 +35,7 @@ struct BloodGush : Class_v80316cf0 {
     virtual void vf124();                           /* +124 80066a40 */
     virtual void vf128();                           /* +128 80066a44 */
     virtual void vf12c(Ch *c, u8 enabled);            /* +12c 801be9d4 */
-    char p4[0x44 - 4];
+    char p14[0x44 - 0x14];
     V4 pos;
     char p54[0x10];
     u8 x64;

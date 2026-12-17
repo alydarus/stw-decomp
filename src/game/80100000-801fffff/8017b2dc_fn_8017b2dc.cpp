@@ -30,7 +30,7 @@ struct Char_8017b2dc {
 };
 
 struct Ent_8017b2dc : Class_v80316cf0 {
-    char pad4[0x1c - 4];
+    char pad14[0x1c - 0x14];
     V x1c;
     char pad2c[0xb4 - 0x2c];
     V xb4[3];
@@ -47,7 +47,6 @@ struct Ent_8017b2dc : Class_v80316cf0 {
 };
 
 struct Ent_8032de10 : Class_v80316cf0 {
-    char pad4[0x14 - 4];
     u32 x14;
     int x18;
     int x1c;

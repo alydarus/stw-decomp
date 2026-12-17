@@ -51,7 +51,6 @@ struct Progress { char p0[0x10]; f32 x10; };
 struct Stats { char p0[0x63]; s8 x63; };
 struct Order;
 struct Character : Class_v80316cf0 {
-    char p4[0x14 - 4];
     V3 pos;
     char p20[0xbc - 0x20];
     Progress *progress;
@@ -67,7 +66,7 @@ struct Character : Class_v80316cf0 {
     CombatManager *combat_mgr;
 };
 struct Order : Class_v803145bc {
-    char p4[0x20 - 4];
+    char p14[0x20 - 0x14];
     Character *owner;
     char p24[0x2c - 0x24];
     int reaction[6];

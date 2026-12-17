@@ -54,7 +54,7 @@ struct Activity {
 struct F233 { u8 f80 : 1, dead : 1, f20 : 1, : 5; };
 struct F236 { u8 : 2, f20 : 1, f10 : 1, : 2, f02 : 1, : 1; };
 struct Character : Class_v80316cf0 {
-    char p4[0xc4 - 4];
+    char p14[0xc4 - 0x14];
     int char_type;
     char pc8[0x232 - 0xc8];
     u8 alliance;

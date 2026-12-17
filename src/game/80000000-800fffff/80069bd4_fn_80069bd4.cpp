@@ -6,7 +6,7 @@
    - Queue arrays: two 2000-entry arrays at +0x48 and +0x1f88 (index wrap % 2000, Xbox 0x133070). Typed as the
      project's fixed-array wrapper Arr<T,N>: each push store is add base,i*4 + stw off(rX) as in the DOL;
      native arrays give addi off + stwx (4 OP), and a separate queue struct hoists &args into a saved register.
-   - Entities: root class of vtable 0x80314708. The prefix ends at the last called slot. This function calls +0xc, +0x10 and +0x18:
+   - Entities: root class of vtable 0x80314708. See the shared entity interface. This function calls +0xc, +0x10 and +0x18:
      +0x8 is null in the root (pure) and its override 800666a4 returns the word at +8; +0xc/+0x10/+0x14/+0x18 are
      empty root bodies 8002e550..8002e55c; +0x18 takes the message argument (call site; Xbox [vtbl+0x10], ret 4).
    - fn_8006b3e0 is an empty logging stub taking (this, text). Direct calls use the reference exports.
@@ -14,6 +14,7 @@
      The call at 80069d84 passes it in r4.
      The globals passed by address are opaque here: 800dc374 reads +0x7c and 8020599c writes +0xa0. */
 #include "match/ctx.h"
+#include "include/entity_iface_803145bc.h"
 
 namespace {
 template <class T, int N> struct Arr {
@@ -21,14 +22,6 @@ template <class T, int N> struct Arr {
     T &operator[](u32 i) { return m[i]; }
 };
 }
-
-struct Class_v80314708 {
-    virtual int v08() = 0;
-    virtual void v0c();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(Class_v80314708 *arg);
-};
 
 struct Flags233 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Player {
@@ -61,7 +54,7 @@ struct EntitySystem {
     u32 count;
     char p14[0x48 - 0x14];
     Arr<u32, 2000> ids;
-    Arr<Class_v80314708 *, 2000> args;
+    Arr<Class_v80316cf0 *, 2000> args;
     u32 head;
     u32 tail;
     u8 deferring;
@@ -80,13 +73,13 @@ struct EntitySystem {
         deferring = 1;
         flushing = 0;
     }
-    void push(u32 id, Class_v80314708 *arg) {
+    void push(u32 id, Class_v80316cf0 *arg) {
         ids[head] = id;
         args[head] = arg;
         u32 n = ++head;
         head = n % 2000;
     }
-    void send(u32 id, Class_v80314708 *arg) {
+    void send(u32 id, Class_v80316cf0 *arg) {
         if (id == 0) return;
         if (D_80478578->x233.b1 || fn_800dc374(&D_8038d3c8)) return;
         if (!started) return;
@@ -94,7 +87,7 @@ struct EntitySystem {
         if (deferring) {
             push(id, arg);
         } else {
-            entities[id]->v18(arg);
+            entities[id]->vf018(arg);
         }
     }
     void flush() {
@@ -121,12 +114,12 @@ extern "C" void fn_80069bd4(EntitySystem *m) {
     fn_8028f054(&D_804575a0);
     for (u32 i = 0; i < m->count; i++) {
         if (m->entities[i]) {
-            m->entities[i]->v0c();
+            m->entities[i]->vf00c();
         }
     }
     for (u32 i = 0; i < m->count; i++) {
         if (m->entities[i]) {
-            m->entities[i]->v10();
+            m->entities[i]->vf010();
         }
     }
     fn_8020599c(&D_803d837c);

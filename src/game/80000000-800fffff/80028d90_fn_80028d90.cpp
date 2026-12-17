@@ -3,8 +3,8 @@
    dn = d, e = pos - v, e.normalize(); dn.normalize() (0x1ad8b0 x2), e.dot(dn) > 0.70711 (0x1ad4d0), v = pos - d,
    then dy = d.y; d.y = 0; d.len() (0x1ad980) / b->x8. v at its first use and t in the obj block give the DOL frame.
    Grey-area calls (CONTRIBUTING "Rulings"):
-   - Class_v80316cf0: the entity base read from its DOL vtable 0x80316cf0 (Xbox 0x281d80, GC offset = Xbox + 8), up to
-     the last slot used here (+0xdc); each slot carries the body the DOL installs, argument counts from the Xbox bodies
+   - Class_v80316cf0: the entity base read from its DOL vtable 0x80316cf0 (Xbox 0x281d80, GC offset = Xbox + 8).
+     The shared header lists the body the DOL installs, argument counts from the Xbox bodies
      (thiscall ret N), return kinds from both builds. Called: +0xdc (Xbox [vt+0xd4], byte) and +0xb0 (Xbox [vt+0xa8],
      tested unsigned on GC). Word arguments are int: the published handlers +0x2c..+0x78 (data/signatures_800.csv:
      (int a0, int a1)) share the Xbox default body 0x144b70 with +0x24/+0x28, whose group overrides 801750e4/80175164
@@ -42,62 +42,7 @@ struct P {
     char p2d0[0x34c - 0x2d0];
     int x34c;
 };
-struct Class_v80316cf0 {
-    virtual int vf008();                            /* +008 800666a4: returns the word at +8 */
-    virtual void vf00c();                           /* +00c 8002e550: empty; Xbox ret */
-    virtual void vf010();                           /* +010 8002e554: empty; Xbox ret */
-    virtual void vf014();                           /* +014 8002e558: empty; Xbox ret */
-    virtual void vf018(Class_v80316cf0 *);          /* +018 8002e55c: Xbox ret 4; overrides call slots +0x08 / +0xb0 of the argument */
-    virtual void vf01c();                           /* +01c 8002e560: empty; Xbox ret */
-    virtual void vf020();                           /* +020 8002e564: empty; Xbox ret */
-    virtual void vf024(int);                        /* +024 8002e568: Xbox ret 4; the group override 801750e4 (int arg1) forwards the word to this slot of its members */
-    virtual void vf028(int);                        /* +028 8002e56c: Xbox ret 4; the group override 80175164 (int arg1) forwards the word to this slot of its members */
-    virtual void vf02c(int);                        /* +02c 8002e570: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf030(int);                        /* +030 8002e5a0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf034(int);                        /* +034 8002e5d0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf038(int);                        /* +038 8002e600: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf03c(int);                        /* +03c 8002e630: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf040(int);                        /* +040 8002e660: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf044(int);                        /* +044 8002e690: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf048(int);                        /* +048 8002e6c0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf04c(int);                        /* +04c 8002e6f0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf050(int);                        /* +050 8002e720: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf054(int);                        /* +054 8002e750: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf058(int);                        /* +058 8002e780: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf05c(int);                        /* +05c 8002e7b0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf060(int);                        /* +060 8002e7e0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf064(int);                        /* +064 8002e810: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf068(int);                        /* +068 8002e840: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf06c(int);                        /* +06c 8002e870: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf070(int);                        /* +070 8002e8a0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf074(int);                        /* +074 8002e8d0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void vf078(int);                        /* +078 8002e900: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual ~Class_v80316cf0();                     /* +07c 8003ae8c: destructor (deleting flag in r4) */
-    virtual Class_v80316cf0 *vf080(int);            /* +080 8002e45c: returns this; Xbox mov eax,ecx / ret 4 (one word, read by no body: int as +0x24..+0x78) */
-    virtual Class_v80316cf0 *vf084();               /* +084 8002e458: returns this; Xbox mov eax,ecx / ret */
-    virtual void vf088();                           /* +088 8002e460: empty; Xbox ret */
-    virtual u8 *vf08c(u8 *);                        /* +08c 8002e464: returns its argument; overrides read bytes from it and return it advanced */
-    virtual u8 *vf090(u8 *, int *);                 /* +090 8002e46c: returns its first argument; overrides store bytes there and decrement *second */
-    virtual void vf094();                           /* +094 80066a48: empty; Xbox ret */
-    virtual V4 *vf098();                            /* +098 80012ac0: returns 0; the Character override returns this + 0x14 */
-    virtual V4 *vf09c();                            /* +09c 8002a54c: returns vf098() */
-    virtual V4 *vf0a0();                            /* +0a0 8002e474: returns vf098() (Xbox tail jump to the same slot) */
-    virtual int vf0a4();                            /* +0a4 8002e4a0: returns 0; Xbox xor eax */
-    virtual f32 vf0a8();                            /* +0a8 8002e4a8: returns a float constant (lfs f1 / Xbox fld) */
-    virtual f32 vf0ac();                            /* +0ac 8002e4b0: returns a float constant (lfs f1 / Xbox fld) */
-    virtual void *vf0b0();                          /* +0b0 80012ac8: returns 0; callers test the result unsigned (cmplwi) */
-    virtual int vf0b4();                            /* +0b4 8002e450: returns 0; Xbox xor eax */
-    virtual u8 vf0b8();                             /* +0b8 8002e4b8: returns 0; Xbox xor al */
-    virtual u8 vf0bc();                             /* +0bc 8002e4c0: returns 0; Xbox xor al */
-    virtual u8 vf0c0();                             /* +0c0 8002e4c8: returns 0; Xbox xor al */
-    virtual u8 vf0c4();                             /* +0c4 8002e4d0: returns 0; Xbox xor al */
-    virtual u8 vf0c8();                             /* +0c8 8002e4d8: returns 0; Xbox xor al */
-    virtual u8 vf0cc();                             /* +0cc 80049cb8: returns 0; Xbox xor al */
-    virtual u8 vf0d0();                             /* +0d0 8002e4e0: returns 0; Xbox xor al */
-    virtual u8 vf0d4();                             /* +0d4 8002e4e8: returns 0; Xbox xor al */
-    virtual u8 vf0d8();                             /* +0d8 8002e4f0: returns 0; Xbox xor al */
-    virtual u8 vf0dc();                             /* +0dc 8002a544: returns 0; Xbox xor al */
-};
+#include "include/entity_iface_803145bc.h"
 struct A {
     char p0[0x18];
     P *p;

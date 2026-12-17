@@ -41,7 +41,7 @@ struct S450 {
 };
 struct CombatManager;
 struct Character : Class_v80316cf0 {
-    char p4[0xc0 - 4];
+    char p14[0xc0 - 0x14];
     PowerState *power;
     int char_type;
     char pc8[0xe0 - 0xc8];
