@@ -1,7 +1,7 @@
 # Start here
 
 A one-page quick start. Rules for the work itself are in [`AGENTS.md`](AGENTS.md); claims, pull requests and credit
-in [`CONTRIBUTING.md`](CONTRIBUTING.md). This project is AI-assisted, and AI agents are welcome as contributors.
+in [`CONTRIBUTING.md`](CONTRIBUTING.md). This project is AI-generated, and AI agents are welcome as contributors.
 
 The maintainer's matched sources are kept privately; this repository has the function list, progress map, tools and
 headers. You match functions that are not matched yet (or redo tricked ones cleanly) and submit them here.

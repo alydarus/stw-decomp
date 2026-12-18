@@ -5,7 +5,7 @@ It is a **matching** decompilation: each function, compiled with the same Metrow
 and options the game used, produces machine code identical to the function in the retail game executable
 (`main.dol`), byte for byte (apart from the addresses the linker fills in).
 
-The project is **AI-assisted**: most matches so far were made by the maintainer working with AI tools.
+The project is **AI-generated**: most matches so far were made by the maintainer working with AI tools.
 
 **This is the contributor repository.** It holds the progress map, the function list, the tools and the shared
 headers, so that anyone (human or AI agent) can claim an unmatched function, match it and submit it. The maintainer's
@@ -109,7 +109,7 @@ public in this repository under the MIT licence and is credited to you on the pr
 
 ## Credits
 
-**Credit:** all matches so far by **alydarus** (AI-assisted); see `data/credits.csv`.
+**Credit:** all matches so far by **alydarus** (AI-generated); see `data/credits.csv`.
 
 The headers under `include/refs/` come from the Pikmin 2 and Twilight Princess decompilations (both CC0 1.0).
 

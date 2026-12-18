@@ -3,7 +3,7 @@
 Read [`START_HERE.md`](START_HERE.md) to get set up and [`AGENTS.md`](AGENTS.md) for how matching work is done.
 This file covers claims, pull requests, what counts, names, AI disclosure and review.
 
-This project is AI-assisted. The maintainer's matched sources are kept privately and are not published in this
+This project is AI-generated. The maintainer's matched sources are kept privately and are not published in this
 repository; the progress map, function list, census and credits are. Contributions that are merged are published here.
 
 ## Claims
@@ -67,7 +67,7 @@ Made-with: AI-assisted (<model name>)
 ```
 
 Matches are credited per function in `data/credits.csv` with your handle and that tag. Existing matches are credited
-to alydarus (AI-assisted).
+to alydarus (AI-generated).
 
 ## Rulings
 
