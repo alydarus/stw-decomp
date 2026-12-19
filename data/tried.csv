@@ -5,21 +5,12 @@ addr,tries,best,note
 8000b0e8,22,99.2,"flat 99.2 (5 w, pk r27 vs DOL r28), <draft> gives no hint; no new forms beyond the 45 of batch 1"
 80017ab8,12,77.4,"moved 57.9 -> 67.4 eq / 97.4 op (<draft> = <draft> with `double lim;`); product now lands straight in f5, DOL keeps fmuls f0 + fmr f2,f0; float temp p -> lim (w6/w7) flat; earlier: lim decl position, float *k table, two-step lim, rate() inline forms all flat"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
-8004dedc,17,98.5,skipped: clean 98.5 draft relies on volatile x34c read (trick) + known li r3/r0 dmg() family wall (8005331c/8004e4f4)
-8004e4f4,10,96.4,"flat 90.5 (best): add/v zero block: DOL keeps add=0 in r0 and copies v from it (mr r31,r0); NEG: v=0/add=100 swap, v=add, short add=0 init (81.9), add=0 before f read, add decl at fn/branch/after-f scope, int add + (short) cast - all flat 90.5; float knockback colours not reached"
-8005331c,35,99.5,"flat 96.5: bonus temp r0 / ok li-vs-mr; ~250 forms (bonus as local, inline param, by reference, short/int/u16, C/C++)"
 800601dc,13,97.8,"near 97.8 op, clean C++ (was 97.2). Needs trick: the dead b after return 0 needs the whole body in a #pragma always_inline wrapper (banned). Also open: addi c+8 / c+0x18 pair; a nested Box member gives only one of the two"
 8006c124,20,96.5,"bounded single-line-move search body lines 123-162: 1491 moves, max 96.5 (no gain)"
-80070064,27,78.0,"skipped after 2 probes (38.0; draft uses __rlwimi intrinsic - needs full clean rewrite with real bit-field struct: DOL writes bit 0x2000 twice, 16-bit for z=0 via a zero register then byte-wide for d==1). n decl after i/z flat 38.0"
-800701d4,9,78.3,"flat 74.4 clean (<draft>; 78.3 draft has identity mf1id_0 = banned): inner copy loop e-before-q / k4 index local flat, element-wise o->x38.p[i+j] 40.4, struct copy 71.9 (q r8/offset r7 vs DOL r7/r8 stays); head: DOL builds &t.x (addi r4,r1,8) before the m word load and schedules the two rdv blocks differently (t.z stored after x/y swaps in block 2) - not tried further"
-800714f0,9,61.4,far 61.4 flat: x0/z0/x1/z1 uninit decl orders (3) flat; flg u8 param r29 vs DOL r15 and all params shifted one register; no clean twin (80071450/80071394 differ)
 8007675c,17,90.0,"not worked (lwzu wall, 10+ helpers, nothing new to try)"
-8007774c,8,77.9,"fair try flat: pragma-free r6 = 465/475 eq 10.5 op 77.9 (with the banned opt_loop_invariants off it was 470/475); `u32 tok = (u32)scale;` is the real meaning of the fn_802c3318 (__cvt_fp2unsigned) call (same code as the arg-less call). Wall: MWCC hoists (int)depth / the 0.0 adds out of the inner loop, the DOL keeps them in the loop; inner do-while shape flat (464/475). Needs a different loop/inline structure, not reached"
 8007a2e8,5,81.9,"NEAR clean lead, not recorded: 546/542, eq 43.2 (0.9 before), 4 stfs too many, class of CL177ap"
 8007abfc,7,81.0,"NEAR clean lead, not recorded: 508/508, eq 63.2, all opcode counts equal, quaternion block now plain operators (CL177ap); open: stack slot order and float registers"
 8007ec28,7,69.7,not reworked: 69.7 draft uses opt_propagation off; far
-80087bc4,17,95.7,"not fixed: twin 80086818 (exact clean, 0.77 shape) uses u16 *b = &o->x30[i1] + __restrict and its DOL IS a ctr loop; row DOL is not (bound lhzx reloaded at loop bottom, b-to-test entry). Applying twin form to <draft> 43.2 (still ctr). o->idx[i1] > j, idx[i + 1] inline, v + j: flat. Likely a different loop shape in the original (non-ctr), not found"
-8008bf9c,6,54.5,"not worked: only drafts are soups (lead 54.5 uses nzid_ identities, typeof temps, bg12 global padding); clean rewrite of 358 w beyond a fair try"
 8008f2e0,17,90.4,"not moved (47.5, op 78.7): only the propagation diagnostic this session"
 800c0e1c,40,98.1,"not worked (far 13.0-14.9, 308 w, NONREG 158; twin search none >= 0.2); vertex/colour family walls (CL97a const-cast second view) apply"
 800c2718,39,92.9,"flat 92.9 (r7/r8 tab->s vs 0x4330 chain): o->slot forms 4, x/y/j/s/len statement orders 120, Slot *t decl position 14 all flat"
@@ -27,38 +18,29 @@ addr,tries,best,note
 800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
 800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
 800c62b4,48,98.8,"flat 98.8 (+212 forms: two-step sums, offset helpers, C++ build)"
-800e08f4,10,87.5,flat 87.5 (CL120 first look; no new forms beyond prior NEG list)
 800e3d24,25,94.6,"flat 94.6: 14 more transform shapes (row(), out pointer, V3c point, kept rx/ry) none gives row1 the lower registers"
 800e4390,19,85.4,"near, 72 -> 81.6 (485/485) with h and e declared at function scope. Open: same transform order as 800e3d24, plus loop register colours"
 801265e4,34,98.8,"flat 98.8, but the filler string is gone: real header string table in DOL order (0x802fab8c). 50 more cancel-helper forms flat"
 8012ed40,21,94.7,not reworked: n2mut job compiling it today; known c/x310 r4/r5 swap (91.7)
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
-8013ad08,20,99.4,"flat 99.4, macro replaced by the Queue inline of 8013f990"
 8013c19c,18,99.7,not retried: only the operand order of one fmadds
 8013f990,17,99.4,"clean near 99.4, not recorded (6 words); second try flat: xc4 as named local in 4 places, const ref / bool accessor, whole test in an Allowed(O*, v) inline (1015 w)"
-80140e48,36,98.6,"byte-exact draft HELD BACK, not recorded: needs a decrement whose result is never used ((u8)(n-- - 1)), no evidence for it; clean best 98.6 with n = n - 1 on its own line"
 8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 8018b320,10,92.8,flat: V3 d head (temps) 88.5 - d temps f5-f7 + sum f4 vs DOL d f4-f6 + sum f7; l2 local adds fmr (420 w); k = sqrt; k = 1/k 88.5
-8018ba98,32,98.9,not reworked (n2mut busy; xx/yy forward-substitution wall)
 80192a3c,9,99.2,"flat 99.5. Xbox real twin = 0x16ab30 (xbmap entry 168a30 is the inlined lib loader): order d=x44, ents=x48, x8=0, x0=0; ~75 forms: 24 statement orders x extern/literal zero, early zero local, keys pointer, member function, ClearIds(), LoadLib(ents,res) method, 8 loop forms. Wall: first scheduling pass issues li -1 (ids fill) before stfs x0"
-801a2478,21,94.4,"flat 87.5. NEG (+3): flag var joined after if/else (141 w), block u8 f = 0 in else (87.5), clrflag(e) inline storing literal 0 (87.5). DOL else-branch keeps 0 in r4 (same reg as if-branch call arg li r4,0)"
-801a584c,11,49.8,"far 49.8 (was 43.8): isl() inline fixes loop-top extsh CSE (53.7 in <draft> by another route); decl climb on <draft> 43.8 -> 49.8; DOL spills p5 at 0x10 and keeps p7*8 in r14, ours the reverse"
 801a7714,10,91.9,"flat 91.9 (CL120 12 forms): j r31/e r11 swap stays. NEG: j<b*16+16 (83.9), e first then j=;for(;;) (91.9), e outer/j block (91.9), while j=b*16;e=j+16 (51.6), int j/u32 e and u32 j/int e (91.9), u32 b (82.3), clr(p,from,to) range inline 3 param orders (83.9), no b local (82.3), i before n (45.2)"
-801a802c,24,94.8,"flat 89.6 (CL120 6 forms): id base r9/h r10/v r11 vs DOL r11/r9/r10. NEG: HP *ph=&h[k] (88.7), ph declared before id (80.0), V4 *pv + ph (82.6), ID *id at function scope 3 positions (89.6)"
 801a89a8,9,66.9,"not moved (4.8, op 66.9): only the propagation diagnostic this session"
 801c8d60,6,95.2,"not reworked: float colour wall (x50 f7, wrap result f1 in DOL) already ~20 forms in"
 801de6e0,11,90.4,"not worked: all drafts are permuter soups (74.9, typeof temps); clean rewrite of 343 w beyond a fair try"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 801f4210,9,70.0,"round 2: assessed only, far (9.8, 402/396, vn2 35)"
-801fea90,18,94.0,"flat 94.0 clean (<draft>). NEG: Rg {hi,lo} range struct + Rand(const Rg*) inline for t / z / v.y (94.0 same code, <draft>), + pitch() 93.8, RandS(h) symmetric inline breaks schedule (479 w), rr(lo,hi) value inline 93.4 (loads hi before the call)"
 8020a18c,4,66.2,"clean try 28.3 (523/523, op 66.2) with Rot() returning M33; pointer draft 32.5 kept as best; far"
 8020c844,12,99.8,"near 99.4 clean (<draft> stays the clean draft); needs trick for 100.0: invented by-value ListSize() with (u16)nt cast on one count only + ""Rd &q = s >> mi; q >> ni;"" alias, all chosen by score over ~500 forms. No evidence: no Xbox twin (no .sam / character_display string in the XBE), sibling 8023e3e8 (0x8023e5a0) has a one-count version of the sum, which supports the formula but not the helper, the one-sided cast or the alias. NOT recorded."
 80220e98,6,83.0,clean 50.1 -> 52.5 (op 89): matrix * vector as a V3 operator returning V3. Full vector classes for corners and distances: op 89.7 but 7-11 words short (30)
 8023e3e8,13,98.5,"near 98.5 op 100, 4 words, case 0 swap temps"
 8023ee1c,18,97.6,"new clean draft 97.6, op 100, 1 value wrong: File class + OpenFile (returns IsOpen) + ReadHeader of exact 8003b414, real string pool 8030af08 (old draft had padding + rd() helper). Left: the second file's size wants r27, not r28 (~60 forms flat)"
 8023fa7c,16,77.0,"near EXACT only with #pragma optimization_level 2 (needs trick: opt pragma, not recorded). Clean structure found: separate pooled statics (static char pad[0xcc] + static V4 g_cc,g_dc,g_ec,g_fc) give the DOL per-object base regs (first field via base+off, rest via addi ptr); const V4 *a + by-value V4 b; ec/fc written through block-scoped V4 *pe/*pf (fixes r31/r12 colours); setd(V4*, double..) for dc. At -O4 frsp of the b loads is folded (77 words) and every frsp form failed (K&R/double ..."
-802474bc,17,98.3,"98.3 -> 98.4 clean: angle product in two steps on one local fixes word 502; only loop-entry order words 75-85 left, about 600 forms and combinations flat"
 80260574,16,90.6,"not reworked beyond a look (90.6 clean <draft> still has cu() helper): tail DOL computes b-a in place into the b load register (fsubs f0,f0,f4) and sth o->x4 after the first fmadds; col f5/f6 rotation unchanged"
 802643a0,7,90.2,flat 90.2: NEG upd-level s decl first / uninit s+t / uninit lk (all 90.2) - lock order not decl-driven
 802738f0,5,56.8,"not moved (56.8, op 92.9): only notes, opcode diff and the propagation diagnostic looked at this session"
