@@ -7937,6 +7937,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802603fc,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8026041c,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8026043c,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+80260574,191,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=4 sites; pseudo_c=2 reg-named vars, 0 goto"
 80260870,61,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80260964,53,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80260a38,18,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
