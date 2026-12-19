@@ -1,5 +1,4 @@
 addr,tries,best,note
-80008d30,12,95.5,not worked: best clean-er draft <draft> (92.9) still has #pragma inline_depth/auto_inline + goto loop shape + unused identity inline; needs a full pragma-free rewrite (beyond a fair try)
 8000a760,9,61.0,not worked: drafts carry opt_common_subs off + strpad; 19 DOL loop words missing
 8000ade4,13,82.6,"skipped: needs trick (dead dtor-loop compare only survives under opt_dead_assignments off, see notes)"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
