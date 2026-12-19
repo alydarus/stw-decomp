@@ -5660,6 +5660,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801c8784,19,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801c87d0,172,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801c8a80,184,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
+801c8d60,230,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=31 sites
 801c90f8,62,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 801c91f0,286,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smNR5_801c91f0.c
 801c9668,315,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
