@@ -15,7 +15,6 @@ addr,tries,best,note
 800e4390,19,85.4,"near, 72 -> 81.6 (485/485) with h and e declared at function scope. Open: same transform order as 800e3d24, plus loop register colours"
 8012ed40,21,94.7,not reworked: n2mut job compiling it today; known c/x310 r4/r5 swap (91.7)
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
-8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 801a89a8,9,66.9,"not moved (4.8, op 66.9): only the propagation diagnostic this session"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
