@@ -2267,7 +2267,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800c2b40,404,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
 800c3190,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800c3194,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-800c3a64,55,0,0,0,0,0,0,1,1,0,1,0,hacked,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto; machine_tuned=draft:FP/smNR28_800c3a64.c"
+800c3a64,55,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 800c3b40,1130,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 800c4ce8,3,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800c4cf4,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -5991,7 +5991,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801dd4cc,164,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 801dd75c,160,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801dd9dc,38,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=11 sites
-801dda74,280,0,0,1,0,1,0,0,1,1,0,1,hacked,unnamed+raw,opt_pragma=opt_lifetimes off; steer_inline=identity __wf; raw_fields=8 sites; unset_read=READS UNSET
+801dda74,280,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=4 sites; unset_read=never set
 801dded4,150,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=20 sites
 801de12c,144,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=25 sites
 801de36c,56,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
@@ -7092,7 +7092,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8022b900,4,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8022b910,23,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022b96c,26,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
-8022b9d4,212,0,0,1,1,1,0,1,1,1,0,1,hacked,unnamed+raw,opt_pragma=opt_common_subs off; volatile=volatile Bt x233;; steer_inline=identity fd2id_0; raw_fields=14 sites; unset_read=READS UNSET; machine_tuned=draft:FP/nz5t/b9_a.cpp|draft:FP/nz5t/x_8022b9d4.cpp
+8022b9d4,212,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=8 sites; unset_read=READS AN UNSET
 8022bd24,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022be5c,23,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022beb8,26,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
