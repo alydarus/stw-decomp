@@ -146,6 +146,19 @@ function still lists its proof in `data/flag_evidence.csv`.
 the same kind of helper, or the GC or Xbox build shows it; cite that address. A byte-identical copy of the same function
 is not evidence, and neither is "it only matches this way".
 
+**Plain getters in the AI / message family (2026-12-19).** A small `const` member that only returns one field, such as
+`Rival()` or `Mode()`, is accepted in this family (80126404 8012af04 801265e4 801271a0 80128000 80140e48 8013f270).
+Evidence: in 8013f270 the getter `Mode()` changes the instruction count (456 as in the DOL, 453 with the field read
+directly), so this code does use such getters. This replaces the stricter reading given earlier the same day in PR #144.
+
+**Search counter set before the flags (2026-12-19).** In the same family the counter of the message search may be set to 0
+before the order flags are cleared, with the loop and the post written out after it (80125638 801257d0 8012a358 801271a0
+801265e4).
+
+**Loop over a one-entry table (2026-12-19).** A loop that runs once is accepted when the data shows a table it walks.
+8028f9c8 and 80291cd4 have one count (5) followed by one radius (4.0) that is never read, the layout of the five-ring
+tables of 802474bc. A one-trip loop without such data is still a trick.
+
 **Size of enums and type information (2026-12-19).** The usual game options now include `-enum int` (an enum is always
 four bytes, as in the SDK code) and `-RTTI off` (no C++ type information). Every exact function was recompiled with
 both: none was lost, and 34 sources no longer need a made-up value such as `X_FORCE = 0x7fffffff` to widen an enum. Do
