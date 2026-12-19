@@ -791,6 +791,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80042248,4,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80042258,198,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 80042570,139,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+8004279c,486,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=10 sites; unset_read=READS UNSET
 80042f34,109,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=17 sites
 800430e8,50,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800431b0,147,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -1371,6 +1372,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80071978,54,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80071a50,54,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80071b28,55,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+80071c04,74,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80071d2c,104,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 80071ecc,96,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8007204c,287,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -1446,6 +1448,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800776e8,17,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8007772c,3,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80077738,5,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+80077eb8,396,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=8 sites; unset_read=READS UNSET
 800784e8,219,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80078854,30,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800788cc,23,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -8407,6 +8410,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80283f64,53,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80284038,111,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802841f4,132,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=1 sites; pseudo_c=6 reg-named vars, 0 goto"
+80284404,235,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 802847b0,30,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80284828,64,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=18 sites
 80284928,26,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
