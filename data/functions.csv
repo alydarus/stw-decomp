@@ -689,7 +689,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 80039480,46,FUN_80039480,exact,,FUN_80039480,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 80039538,55,Ent_TYPE_212_ctor,exact,,Ent_TYPE_212_ctor,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 80039614,4,Ent_TYPE_212_init,exact,,Ent_TYPE_212_init,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s"
-80039630,56,f__1TFv,exact,,f__1TFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
+80039630,56,f__1TFv,exact,src/game/80000000-800fffff/80039630_f__1TFv.cpp,f__1TFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"
 80039710,55,Ent_UNKNOWN_216_ctor,exact,,Ent_UNKNOWN_216_ctor,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -str pool"
 800397ec,2,Ent_UNKNOWN_216_init,exact,,Ent_UNKNOWN_216_init,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s"
 800397f8,28,f__1AFv,exact,,f__1AFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool"

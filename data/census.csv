@@ -679,7 +679,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80039480,46,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=13 sites; pseudo_c=9 reg-named vars, 6 goto"
 80039538,55,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80039614,4,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites
-80039630,56,0,0,0,0,1,0,1,1,1,0,0,hacked,unnamed+raw,steer_inline=identity gi; raw_fields=4 sites; machine_tuned=draft:FP/smNR11_80039630.c
+80039630,56,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80039710,55,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800397ec,2,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 800397f8,28,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
