@@ -5,7 +5,6 @@ addr,tries,best,note
 80017ab8,12,77.4,"moved 57.9 -> 67.4 eq / 97.4 op (<draft> = <draft> with `double lim;`); product now lands straight in f5, DOL keeps fmuls f0 + fmr f2,f0; float temp p -> lim (w6/w7) flat; earlier: lim decl position, float *k table, two-step lim, rate() inline forms all flat"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
 800601dc,13,97.8,"near 97.8 op, clean C++ (was 97.2). Needs trick: the dead b after return 0 needs the whole body in a #pragma always_inline wrapper (banned). Also open: addi c+8 / c+0x18 pair; a nested Box member gives only one of the two"
-8006c124,20,96.5,"bounded single-line-move search body lines 123-162: 1491 moves, max 96.5 (no gain)"
 8007675c,17,90.0,"not worked (lwzu wall, 10+ helpers, nothing new to try)"
 8007a2e8,5,81.9,"NEAR clean lead, not recorded: 546/542, eq 43.2 (0.9 before), 4 stfs too many, class of CL177ap"
 8007abfc,7,81.0,"NEAR clean lead, not recorded: 508/508, eq 63.2, all opcode counts equal, quaternion block now plain operators (CL177ap); open: stack slot order and float registers"

@@ -1313,6 +1313,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8006bc14,95,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS AN UNSET
 8006bd90,198,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8006c0a8,31,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+8006c124,344,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8006c684,25,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8006c6e8,22,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 8006c740,22,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
