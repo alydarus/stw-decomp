@@ -18,7 +18,6 @@ addr,tries,best,note
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 801a89a8,9,66.9,"not moved (4.8, op 66.9): only the propagation diagnostic this session"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
-801f4210,9,70.0,"round 2: assessed only, far (9.8, 402/396, vn2 35)"
 8020a18c,4,66.2,"clean try 28.3 (523/523, op 66.2) with Rot() returning M33; pointer draft 32.5 kept as best; far"
 8020c844,12,99.8,"near 99.4 clean (<draft> stays the clean draft); needs trick for 100.0: invented by-value ListSize() with (u16)nt cast on one count only + ""Rd &q = s >> mi; q >> ni;"" alias, all chosen by score over ~500 forms. No evidence: no Xbox twin (no .sam / character_display string in the XBE), sibling 8023e3e8 (0x8023e5a0) has a one-count version of the sum, which supports the formula but not the helper, the one-sided cast or the alias. NOT recorded."
 80220e98,6,83.0,clean 50.1 -> 52.5 (op 89): matrix * vector as a V3 operator returning V3. Full vector classes for corners and distances: op 89.7 but 7-11 words short (30)
