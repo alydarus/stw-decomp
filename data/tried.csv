@@ -4,7 +4,6 @@ addr,tries,best,note
 8000ade4,13,82.6,"skipped: needs trick (dead dtor-loop compare only survives under opt_dead_assignments off, see notes)"
 8000b0e8,22,99.2,"flat 99.2 (5 w, pk r27 vs DOL r28), <draft> gives no hint; no new forms beyond the 45 of batch 1"
 80017ab8,12,77.4,"moved 57.9 -> 67.4 eq / 97.4 op (<draft> = <draft> with `double lim;`); product now lands straight in f5, DOL keeps fmuls f0 + fmr f2,f0; float temp p -> lim (w6/w7) flat; earlier: lim decl position, float *k table, two-step lim, rate() inline forms all flat"
-80026a18,12,94.7,"94.3 -> 97.9 clean: fn_8018a99c / fn_8018a870 take the owner as 2nd argument (exact callers 800456fc, 80239b0c). Left: idx r0 / base r3 / xc4 r4 pair; ~90 getter / bool / named forms flat"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
 8004dedc,17,98.5,skipped: clean 98.5 draft relies on volatile x34c read (trick) + known li r3/r0 dmg() family wall (8005331c/8004e4f4)
 8004e4f4,10,96.4,"flat 90.5 (best): add/v zero block: DOL keeps add=0 in r0 and copies v from it (mr r31,r0); NEG: v=0/add=100 swap, v=add, short add=0 init (81.9), add=0 before f read, add decl at fn/branch/after-f scope, int add + (short) cast - all flat 90.5; float knockback colours not reached"

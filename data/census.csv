@@ -471,6 +471,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80026250,280,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 800266b0,54,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80026788,164,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=5 sites
+80026a18,281,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 80026e7c,99,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80027008,83,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80027154,163,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -517,7 +518,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8002d6e4,141,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8002d918,246,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=25 sites; unset_read=READS UNSET
 8002dcf0,131,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=31 sites
-8002defc,135,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off opt_lifetimes off; raw_fields=18 sites
+8002defc,135,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=1 sites; unset_read=READS UNSET
 8002e118,100,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=31 sites
 8002e2a8,13,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8002e2dc,18,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
@@ -5489,7 +5490,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801bb0fc,25,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 801bb160,27,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=5 sites
 801bb1cc,85,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801bb320,357,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=18 sites
+801bb320,357,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,raw_fields=18 sites; steer_inline=review: the jump table of another function is written out only to place the data behind it
 801bb8e8,189,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=30 sites
 801bbbdc,145,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
 801bbe20,159,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=23 sites
@@ -8947,7 +8948,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8029f928,53,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029f9fc,12,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029fa2c,25,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8029fa90,10,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n inline=auto -O4,p vs cc1.2.5n -O4,p inline=auto"
+8029fa90,10,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029fab8,59,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029fba4,186,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029fe8c,208,0,0,0,0,0,0,0,0,0,0,0,clean,named,

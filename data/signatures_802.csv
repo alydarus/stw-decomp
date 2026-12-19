@@ -1,27 +1,27 @@
 addr,name,signature,cls
-802000e8,FUN_802000e8,void FUN_802000e8(void),hacked
+802000e8,FUN_802000e8,void FUN_802000e8(void),clean
 802001dc,fn_802001dc,void fn_802001dc(O *o),clean
 80200268,fn_80200268,void fn_80200268(O *o),clean
 80200560,fn_80200560,"f32 fn_80200560(C *c, M44 *m)",clean
-80200cf8,FUN_80200cf8,void fn_80200cf8(int r3),clean
+80200894,fn_80200894,"void fn_80200894(Obj *o, P4 *pts, M44 *out, f32 (*m)[4], f32 scale)",clean
 80200dbc,act,void fn_80200dbc(T *t),clean
-80200ee4,FUN_80200ee4,"void fn_80200ee4(int r3, int r4)",clean
+80200ee4,fn_80200ee4,"void fn_80200ee4(Plasma *p, void *from)",clean
 80200fe8,FUN_80200fe8,void fn_80200fe8(s32 arg0),clean
-8020100c,FUN_8020100c,"void fn_8020100c(int r3, int r4, int r5)",clean
+8020100c,fn_8020100c,"void fn_8020100c(Plasma *p, void *from, void *to)",clean
 80201118,act,"void fn_80201118(T *t, char *a, int b)",clean
-802012c4,FUN_802012c4,"void fn_802012c4(int r3, int r4)",clean
+802012c4,fn_802012c4,"void fn_802012c4(Plasma *p, void *from)",clean
 802013c4,act,void fn_802013c4(T *t),clean
 80201488,FUN_80201488,"void fn_80201488(s32 arg0, s32 arg1)",clean
-802014dc,FUN_802014dc,"void fn_802014dc(int r3, int r4, int r5, int r6)",clean
+802014dc,fn_802014dc,"void fn_802014dc(Plasma *p, Vec4 *left, Vec4 *right, Vec4 *end)",clean
 802015dc,fn_802015dc,"void fn_802015dc(O *o, void *a, void *b, void *c)",clean
-80201678,FUN_80201678,void fn_80201678(int r3),clean
-80201748,FUN_80201748,void fn_80201748(int r3),clean
+80201678,fn_80201678,void fn_80201678(Plasma *p),clean
+80201748,fn_80201748,void fn_80201748(Plasma *p),clean
 8020182c,act,void fn_8020182c(T *t),clean
 8020192c,fn8020192cc,s32 fn_8020192c(char *p),clean
 80201988,fn80201988,"void fn_80201988(char *p, u8 idx, s32 a, s32 b)",clean
 802019c8,CL_802019c8,"void fn_802019c8(struct S *p, u8 i)",clean
 802019e8,CL_802019e8,"void fn_802019e8(char *t, int a, struct R *arr, u8 n)",clean
-80201a4c,fn_80201a4c,"u8 fn_80201a4c(O *o, S *s, u8 n)",clean
+80201a4c,fn_80201a4c,"u8 fn_80201a4c(O *o, Voice *v, u8 n)",clean
 80201c54,fn_80201c54,"void fn_80201c54(O *o, float *out, A *arr, u8 n)",clean
 80201de8,fn_80201de8,"void fn_80201de8(O *o, A *a)",clean
 802021c8,FUN_802021c8,void fn_802021c8(char *arg0),clean
@@ -32,10 +32,10 @@ addr,name,signature,cls
 802025b8,fn_802025b8,"void fn_802025b8(O_802025b8 *o, f32 *out, Ent_802025b8 *arr, u8 n)",clean
 802027e4,FUN_802027e4,"void fn_802027e4(char *arg0, s32 arg1)",clean
 802027f4,fn_802027f4,"void fn_802027f4(O *o, float sp, void *q, A *arr)",clean
-80202dd4,fn_80202dd4,"void fn_80202dd4(T_80202dd4 *self, f32 *out, E_80202dd4 *arr, u8 n)",hacked
+80202dd4,fn_80202dd4,"void fn_80202dd4(T_80202dd4 *self, f32 *out, E_80202dd4 *arr, u8 n)",clean
 80202f78,fn_80202f78,"void fn_80202f78(void *o, void *a, void *b, void *c, E *tab, u8 n)",clean
 80203088,fn_80203088,"void fn_80203088(void *self, const V4 *a, const V4 *b, O *o)",clean
-80203140,FUN_80203140,"void fn_80203140(int r3, int r4, int r5, int r6)",clean
+80203140,fn_80203140,"void fn_80203140(Pattern_32c *p, Character *owner, u8 delay, Bolt *bolt)",clean
 80203450,FUN_80203450,"void fn_80203450(char *arg0, s8 arg1, s8 arg2, char *arg3, u8 arg4)",clean
 802034b4,CL_802034b4,"void fn_802034b4(void *x, struct E *arr)",clean
 8020352c,FUN_8020352c,"void fn_8020352c(char *arg0, const char *arg1, const char *arg2, char *arg3)",clean
@@ -43,22 +43,18 @@ addr,name,signature,cls
 802039d0,FUN_802039d0,"void fn_802039d0(s32 arg0, s32 arg1)",clean
 80203a18,act,void fn_80203a18(T *t),clean
 80203aec,FUN_80203aec,void fn_80203aec(char *arg0),clean
-80203d30,fn_80203d30,"void fn_80203d30(O *o, P *p, E *e, u8 n)",clean
+80203d30,fn_80203d30,"void fn_80203d30(Swarm *o, Parent *parent, Member *e, u8 n)",clean
 80203f98,fn_80203f98,"void fn_80203f98(A *a, B *b, int i)",clean
-80204168,FUN_80204168,int fn_80204168(int r3),clean
 802041d0,FUN_802041d0,void fn_802041d0(void),clean
-802041d4,fn_802041d4,void fn_802041d4(O *o),hacked
-80204340,fn_80204340,"void fn_80204340(Tab *t, int idx, Pp *p)",clean
-8020468c,fn_8020468c,"void fn_8020468c(Tab *t, int idx, V3 *p)",hacked
+802041d4,fn_802041d4,void fn_802041d4(O *o),clean
+80204340,fn_80204340,"void fn_80204340(Table *t, int idx, Source *p)",clean
+8020468c,fn_8020468c,"void fn_8020468c(Table *t, int idx, Vec4 *p)",clean
 802049ac,Table_RandomNode_802049ac,"void *fn_802049ac(Tab *t, int idx)",clean
 80204a78,fn_80204a78,struct O *fn_80204a78(struct O *o),clean
-80204ac8,FUN_80204ac8,"int fn_80204ac8(int r3, int r4)",clean
-80204b88,FUN_80204b88,void fn_80204b88(int r3),clean
 80204c28,fn,"void fn(O *o, char *name)",clean
 80204d8c,FUN_80204d8c,void fn_80204d8c(char *arg0),clean
 80204da0,FUN_80204da0,"void fn_80204da0(s32 *arg0, s32 arg1)",clean
-80204da8,FUN_80204da8,void fn_80204da8(int r3),clean
-80204dfc,FUN_80204dfc,void fn_80204dfc(int r3),clean
+80204dfc,fn_80204dfc,void fn_80204dfc(O *o),clean
 80204f70,FUN_80204f70,s32 fn_80204f70(char *arg0),clean
 802050f0,fn_802050f0,"void fn_802050f0(O *o, S a)",clean
 8020522c,FUN_8020522c,"void fn_8020522c(char *arg0, const char *arg1, s32 arg2, f32 farg0)",clean
@@ -83,9 +79,9 @@ addr,name,signature,cls
 80206140,Rng_range,void fn_80206140(void),clean
 80206204,FUN_80206204,void fn_80206204(char *arg0),clean
 80206254,fn_80206254,void fn_80206254(O *o),clean
-80206340,fn,void fn_80206340(O *o),hacked
+80206340,fn,void fn_80206340(O *o),clean
 802064a0,fn_802064a0,void fn_802064a0(O *o),clean
-80206594,fn_80206594,void fn_80206594(O *o),hacked
+80206594,fn_80206594,void fn_80206594(Brain *b),clean
 80206690,CL_80206690,void fn_80206690(int r3),clean
 80206810,FUN_80206810,void fn_80206810(char *arg0),clean
 80206860,FUN_80206860,void fn_80206860(char *arg0),clean
@@ -99,9 +95,8 @@ addr,name,signature,cls
 802074c0,CL_802074c0,void fn_802074c0(int r3),clean
 80207648,FUN_80207648,void fn_80207648(char *arg0),clean
 802076e8,CL_802076e8,void fn_802076e8(char *t),clean
-80207828,fn_80207828,void fn_80207828(O *o),hacked
+80207828,fn_80207828,void fn_80207828(Knockdown *k),clean
 802080b4,fn_802080b4,void fn_802080b4(O *o),clean
-802081c0,EntLoad_UNKNOWN_39_helper1,int fn_802081c0(int r3),clean
 80208254,arity_80208254,void fn_80208254(int r3),clean
 802082e0,FUN_802082e0,"char *fn_802082e0(char *arg0, s16 arg1)",clean
 802086cc,fn_802086cc,"void fn_802086cc(O *o, u16 key, const Cfg *cfg)",clean
@@ -116,10 +111,11 @@ addr,name,signature,cls
 80208efc,fn_80208efc,void fn_80208efc(O *o),clean
 80208f84,fn_80208f84,"R fn_80208f84(P *p, int x)",clean
 8020902c,fn_8020902c,"void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag)",clean
-802093b4,fn_802093b4 (catalogue: FUN_802093b4),void fn_802093b4(S802093b4 *o),hacked
+80209298,fn_80209298,"void fn_80209298(O *o, V4 *__restrict v)",clean
+802093b4,fn_802093b4 (catalogue: FUN_802093b4),void fn_802093b4(S802093b4 *o),clean
 80209434,FUN_80209434,"void FUN_80209434(O *t, unsigned int i, f32 dt)",clean
 802096ac,FUN_802096ac,"void FUN_802096ac(T *t, unsigned int i, f32 dt)",clean
-80209b74,fn_80209b74,"int fn_80209b74(Field *s, f32 dt)",hacked
+80209b74,fn_80209b74,"int fn_80209b74(Field *s, f32 dt)",clean
 80209f3c,FUN_80209f3c,int fn_80209f3c(char *p),clean
 80209f8c,FUN_80209f8c,char *fn_80209f8c(char *arg0),clean
 80209ff4,FUN_80209ff4,"s32 fn_80209ff4(s32 arg0, s16 arg1)",clean
@@ -128,46 +124,47 @@ addr,name,signature,cls
 8020a188,FUN_8020a188,void fn_8020a188(void),clean
 8020a9b8,fn_8020a9b8,"void fn_8020a9b8(Mesh *o, M *__restrict src, u8 tex, u8 sel)",clean
 8020b12c,fn_8020b12c,"void fn_8020b12c(S *s, char *mats, void *cam)",clean
-8020b398,fn_8020b398,"void fn_8020b398(O *o, M44 *mats, int unused, u8 lit, u8 alt)",hacked
+8020b398,fn_8020b398,"void fn_8020b398(O *o, M44 *mats, int unused, u8 lit, u8 alt)",clean
+8020b89c,fn_8020b89c,void fn_8020b89c(void),clean
 8020bb0c,CL_8020bb0c,int fn_8020bb0c(void),clean
-8020bba0,FUN_8020bba0,"void FUN_8020bba0(int i, int mode)",hacked
+8020bba0,FUN_8020bba0,"void FUN_8020bba0(int i, int mode)",clean
 8020bc78,fn_8020bc78,"void fn_8020bc78(int i, const V3 *p)",clean
 8020bd9c,fn_8020bd9c,"void fn_8020bd9c(int i, const V3 *p)",clean
-8020bebc,fn_8020bebc,"void fn_8020bebc(int k, const Rgb *c)",hacked
-8020c060,FUN_8020c060,void FUN_8020c060(int id),hacked
+8020bebc,fn_8020bebc,"void fn_8020bebc(int k, const Rgb *c)",clean
+8020c060,FUN_8020c060,void FUN_8020c060(int id),clean
 8020c0ac,CL_8020c0ac,void fn_8020c0ac(void),clean
 8020c0c4,CL_8020c0c4,"void fn_8020c0c4(struct V *s, int b)",clean
 8020c104,fn_8020c104,"void fn_8020c104(int i, float *c)",clean
 8020c2c0,fn_8020c2c0,void fn_8020c2c0(void),clean
 8020c4a0,CL_8020c4a0,int fn_8020c4a0(void),clean
 8020c4e4,FUN_8020c4e4,void fn_8020c4e4(s32 arg0),clean
-8020c4f8,fn_8020c4f8,"void fn_8020c4f8(int i, const float *v)",hacked
+8020c4f8,fn_8020c4f8,"void fn_8020c4f8(int slot, const Vec4 *light)",clean
 8020c65c,FUN_8020c65c,void fn_8020c65c(s32 arg0),clean
 8020c698,FUN_8020c698,"void fn_8020c698(char *arg0, char *arg1, s32 arg2)",clean
 8020c6d4,fn_8020c6d4,void fn_8020c6d4(void),clean
-8020c7f8,idx_8020c7f8,void idx_8020c7f8(O8020c7f8 *o),hacked
+8020c7f8,idx_8020c7f8,void idx_8020c7f8(O8020c7f8 *o),clean
 8020d9e8,FUN_8020d9e8,"s32 fn_8020d9e8(s32 arg0, s16 arg1)",clean
 8020da30,CL_8020da30,void fn_8020da30(char *t),clean
-8020daf8,fn_8020daf8,"void fn_8020daf8(O *o, char *name, int f)",clean
+8020daf8,fn_8020daf8,"void fn_8020daf8(Character *c, char *name, int few)",clean
 8020dd04,fn_8020dd04,void fn_8020dd04(O *o),clean
 8020e020,fn_8020e020,"int fn_8020e020(O *o, int a, const V *v, int b, int c)",clean
 8020e0b4,fn_8020e0b4,"void fn_8020e0b4(O *o, int a, int b, u8 flag)",clean
-8020e104,idx_8020e104,int fn_8020e104(int r3),hacked
-8020e388,gc_character_display_new_8020e388,"void fn_8020e388(char *arg0, s32 arg1)",hacked
+8020e104,idx_8020e104,Display *idx_8020e104(Display *self),clean
+8020e388,gc_character_display_new_8020e388,"void fn_8020e388(char *arg0, s32 arg1)",clean
 8020e424,FUN_8020e424,void fn_8020e424(char *arg0),clean
-8020e660,fn_8020e660,void fn_8020e660(u16 *p),hacked
-8020e678,fn_8020e678,void fn_8020e678(u16 *p),hacked
+8020e660,fn_8020e660,void fn_8020e660(u16 *p),clean
+8020e678,fn_8020e678,void fn_8020e678(u16 *p),clean
 8020e69c,fn_8020e69c,"O *fn_8020e69c(O *o, u16 *out)",clean
-8020e748,fn_8020e748,"void fn_8020e748(O *o, u16 key, const Cfg *cfg)",hacked
+8020e748,fn_8020e748,"void fn_8020e748(O *o, u16 key, const Cfg *cfg)",clean
 8020e994,FUN_8020e994,void fn_8020e994(char *arg0),clean
 8020e9fc,CL_8020e9fc,void fn_8020e9fc(char *p),clean
 8020ea90,FUN_8020ea90,"void fn_8020ea90(char *p, int r4)",clean
 8020eb34,FUN_8020eb34,void fn_8020eb34(s32 arg0),clean
 8020eb58,CL_8020eb58,"void fn_8020eb58(P *p, int idx)",clean
 8020ec04,fn_8020ec04,"void fn_8020ec04(O *o, Q *q, const R *r)",clean
-8020ecbc,idx_8020ecbc,void idx_8020ecbc(Obj *o),hacked
-8020ecf8,FUN_8020ecf8,void fn_8020ecf8(int r3),clean
-8020ed50,fn_8020ed50,int fn_8020ed50(O *o),hacked
+8020ecbc,idx_8020ecbc,void idx_8020ecbc(Obj *o),clean
+8020ecf8,fn_8020ecf8,void fn_8020ecf8(Spark *s),clean
+8020ed50,fn_8020ed50,int fn_8020ed50(O *o),clean
 8020ee80,FUN_8020ee80,s8 fn_8020ee80(char *arg0),clean
 8020eef4,FUN_8020eef4,int fn_8020eef4(char *p),clean
 8020ef44,FUN_8020ef44,int fn_8020ef44(char *p),clean
@@ -179,18 +176,18 @@ addr,name,signature,cls
 8020f344,FUN_8020f344,"s32 fn_8020f344(char *arg0, s32 arg1, s32 arg2)",clean
 8020f3f0,fn_8020f3f0,"int fn_8020f3f0(S8020f3f0 *l, u32 key, int v)",clean
 8020f628,FUN_8020f628,"s32 fn_8020f628(s32 arg0, s16 arg1)",clean
-8020f668,fn_8020f668,"u8 fn_8020f668(P *p, f32 dt)",hacked
+8020f668,fn_8020f668,"u8 fn_8020f668(Thrower *p, f32 dt)",clean
 8020f9ec,FUN_8020f9ec,void fn_8020f9ec(char *p),clean
 8020fa80,FUN_8020fa80,void fn_8020fa80(char *p),clean
-8020fadc,idx_8020fadc,void idx_8020fadc(O8020fadc *o),hacked
+8020fadc,idx_8020fadc,void idx_8020fadc(O8020fadc *o),clean
 8020fb50,fn_8020fb50,"int fn_8020fb50(O *o, float dt)",clean
 8020fed8,fn_8020fed8,"void fn_8020fed8(O *o, float k)",clean
+80210020,fn_80210020,"void fn_80210020(f32 k, f32 alpha, O *o)",clean
 80210bfc,CL_80210bfc,"void fn_80210bfc(char *p, int a, f32 f)",clean
 80210c8c,fn_80210c8c,"int fn_80210c8c(O *o, const V4 *v)",clean
 80210da0,fn_80210da0,"void fn_80210da0(Pool *p, int *h)",clean
 80210e9c,FUN_80210e9c,void fn_80210e9c(char *p),clean
 80210ef0,fn_80210ef0,void fn_80210ef0(Rig *o),clean
-80210ff4,FUN_80210ff4,"int fn_80210ff4(int r3, int r4)",clean
 80211144,FUN_80211144,"char *fn_80211144(char *arg0, s16 arg1)",clean
 802111b0,fn_802111b0,T *fn_802111b0(T *t),clean
 80211508,FUN_80211508,"char *fn_80211508(char *arg0, s16 arg1)",clean
@@ -199,7 +196,7 @@ addr,name,signature,cls
 80211824,FUN_80211824,void fn_80211824(char *arg0),clean
 802118a0,CL_802118a0,void fn_802118a0(char *p),clean
 802118c0,FUN_802118c0,void fn_802118c0(char *p),clean
-80211914,fn_80211914,"u8 fn_80211914(O *o, f32 dt)",hacked
+80211914,fn_80211914,"u8 fn_80211914(O *o, f32 dt)",clean
 80211b14,FUN_80211b14,void fn_80211b14(s32 arg0),clean
 80211b40,fn_80211b40__FP1ORC2V4f,"void fn_80211b40(O *o, const V4 &q, float f)",clean
 80211d54,CL_80211d54,"void fn_80211d54(Pool *t, int n)",clean
@@ -215,18 +212,18 @@ addr,name,signature,cls
 80212a38,FUN_80212a38,void fn_80212a38(char *p),clean
 80212a8c,fn_80212a8c,void fn_80212a8c(O *o),clean
 80212b28,fn_80212b28,"void fn_80212b28(O *o, int v)",hacked
+80212bbc,fn_80212bbc,"bool fn_80212bbc(O *o, f32 dt)",hacked
 80213198,FUN_80213198,"s32 fn_80213198(char *arg0, s32 arg1, s32 arg2, s32 arg3)",clean
-8021320c,fn_8021320c,"void fn_8021320c(O *o, int k, u8 flag)",hacked
-80213304,fn_80213304,"void fn_80213304(Obj *o, int idx)",hacked
+8021320c,fn_8021320c,"void fn_8021320c(O *o, int k, u8 flag)",clean
+80213304,fn_80213304,"void fn_80213304(Obj *o, int idx)",clean
 802134b4,FUN_802134b4,"s32 fn_802134b4(s32 arg0, s16 arg1)",clean
 80213518,FUN_80213518,"char *fn_80213518(char *arg0, s16 arg1)",clean
-80213584,FUN_80213584,int fn_80213584(int r3),clean
 802136c0,FUN_802136c0,void fn_802136c0(char *arg0),clean
 8021373c,CL_8021373c,void fn_8021373c(char *p),clean
 8021375c,FUN_8021375c,void fn_8021375c(char *p),clean
 802137b0,fn_802137b0,"void fn_802137b0(O *o, void *key)",clean
-80213838,fn_80213838,"void fn_80213838(O *o, V3 *p, int kind)",hacked
-80213d10,FUN_80213d10,void FUN_80213d10(Rig *r),hacked
+80213838,fn_80213838,"void fn_80213838(Blades *b, const Vec3 *pos, int kind)",clean
+80213d10,FUN_80213d10,void FUN_80213d10(Rig *r),clean
 80213f38,fn_80213f38,"void fn_80213f38(O *o, float d)",clean
 80214090,FUN_80214090,"s32 fn_80214090(char *arg0, s32 arg1, s32 arg2)",clean
 802140fc,CL_802140fc,"void fn_802140fc(struct E *t, int a)",clean
@@ -235,6 +232,7 @@ addr,name,signature,cls
 802143e8,FUN_802143e8,s32 fn_802143e8(s32 arg0),clean
 80214450,fn_80214450,void fn_80214450(S *s),clean
 80214534,CL_80214534,void fn_80214534(char *p),clean
+80214554,fn_80214554,"int fn_80214554(T *t, f32 dt)",clean
 80214aa4,fn_80214aa4,"void fn_80214aa4(Dust *d, int n)",clean
 80214eb0,FUN_80214eb0,"void fn_80214eb0(char *p, int r4, f32 f1)",clean
 80214f50,fn_80214f50,"int fn_80214f50(Pool *p, const V4 *pos, int kind, float f1, float f2)",clean
@@ -246,8 +244,8 @@ addr,name,signature,cls
 802157e0,fn_802157e0,"int fn_802157e0(O *o, float dt, u8 flag)",clean
 802158c4,fn_802158c4,"u8 fn_802158c4(E *e, float dt, u8 f)",clean
 802159dc,fn_802159dc,"void fn_802159dc(T *t, V4 b)",clean
-80215c90,fn_80215c90,"void fn_80215c90(int p3, int p4)",hacked
-802163ec,fn_802163ec,"void fn_802163ec(Burst *o, f32 dt)",hacked
+80215c90,fn_80215c90,Span fn_80215c90(Beam *o),clean
+802163ec,fn_802163ec,"void fn_802163ec(Burst *o, f32 dt)",clean
 802165a0,fn_802165a0,"void fn_802165a0(T *t, f32 dt)",clean
 80216840,FUN_80216840,void fn_80216840(char *p),clean
 802168d4,FUN_802168d4,void fn_802168d4(char *p),clean
@@ -263,40 +261,40 @@ addr,name,signature,cls
 80217090,fn_80217090,"void fn_80217090(O *o, int a)",clean
 80217314,fn_80217314,void fn_80217314(O *o),clean
 80217414,fn_80217414,"void fn_80217414(O *o, int idx)",clean
-8021754c,FUN_8021754c,"void FUN_8021754c(Light *l, const f32 *v, f32 f)",hacked
+8021754c,FUN_8021754c,"void FUN_8021754c(Light *l, const f32 *v, f32 f)",clean
 802175c4,CL_802175c4,void fn_802175c4(struct T *t),clean
 80217614,CL_80217614,void fn_80217614(struct T *t),clean
 80217664,CL_80217664,"void fn_80217664(struct T *t, const float *v)",clean
 802176a8,fn_802176a8,"void fn_802176a8(T *t, V4 *v, f32 f)",clean
-80217844,FUN_80217844,"int fn_80217844(int r3, int r4)",clean
 80217990,FUN_80217990,"char *fn_80217990(char *arg0, s16 arg1)",clean
 802179fc,FUN_802179fc,"char *fn_802179fc(char *arg0, s16 arg1)",clean
 80217a68,fn_80217a68,O *fn_80217a68(O *o),clean
 80217fd8,FUN_80217fd8,"char *fn_80217fd8(char *arg0, s16 arg1)",clean
 80218044,FUN_80218044,void fn_80218044(char *arg0),clean
 802180c0,CL_802180c0,void fn_802180c0(char *p),clean
+802180e0,fn_802180e0,"void fn_802180e0(E *o, V3 *pos)",clean
+80218444,fn_80218444,"void fn_80218444(E *o, u8 flag, float dt)",clean
 80219760,FUN_80219760,"void fn_80219760(char *p, int r4, f32 f1)",clean
 802197cc,FUN_802197cc,"s32 fn_802197cc(char *arg0, s32 arg1)",clean
 80219838,CL_80219838,"void CL_80219838(S_80219838 *s, int *h)",clean
 802198c0,FUN_802198c0,void fn_802198c0(char *p),clean
 80219914,fn_80219914,void fn_80219914(O *o),clean
-80219ba0,FUN_80219ba0,"int fn_80219ba0(int r3, int r4)",clean
 80219c94,FUN_80219c94,"char *fn_80219c94(char *arg0, s16 arg1)",clean
-80219ff0,fn_80219ff0,void fn_80219ff0(Vec3 *v),hacked
-8021a120,fn_8021a120,f32 fn_8021a120(const V3 *v),hacked
-8021a224,fn_8021a224,"float *fn_8021a224(float *m, float a)",hacked
+80219ff0,fn_80219ff0,void fn_80219ff0(Vec3 *v),clean
+8021a120,fn_8021a120,f32 fn_8021a120(const V3 *v),clean
+8021a224,fn_8021a224,"M44 *fn_8021a224(M44 *o, f32 a)",clean
 8021a2c4,CL_8021a2c4,"M *fn_8021a2c4(M *m, float ang)",clean
 8021a364,fn_8021a364,"float *fn_8021a364(float *m, float a)",clean
 8021a404,fn_8021a404,"void fn_8021a404(float (*m)[4], V3 *v)",hacked
-8021a45c,fn_8021a45c,M44 *fn_8021a45c(M44 *out),hacked
+8021a45c,fn_8021a45c,M44 *fn_8021a45c(M44 *out),clean
 8021a4ec,FUN_8021a4ec,void fn_8021a4ec(char *arg0),clean
 8021a568,CL_8021a568,void fn_8021a568(char *p),clean
 8021a588,FUN_8021a588,void fn_8021a588(char *p),clean
 8021a5dc,fn_8021a5dc,"u8 fn_8021a5dc(S *s, u8 en)",clean
-8021a9b0,fn_8021a9b0,int fn_8021a9b0(O *o),hacked
+8021a9b0,fn_8021a9b0,int fn_8021a9b0(Column *column),clean
 8021b090,fn_8021b090,"void fn_8021b090(O *o, Col cin, f32 f)",clean
 8021b468,fn_8021b468,"void fn_8021b468(O *o, Col *cin, f32 f)",clean
-8021b880,fn_8021b880,"void fn_8021b880(O *o, int i, C4 *col, f32 t)",clean
+8021b880,fn_8021b880,"void fn_8021b880(O *o, int i, const Col *cin, f32 f)",clean
 8021bbe8,FUN_8021bbe8,void fn_8021bbe8(char *arg0),clean
 8021bc34,CL_8021bc34,"void fn_8021bc34(Pool *t, int n)",clean
 8021bd70,fn_8021bd70,"void fn_8021bd70(O *o, int a, float s)",clean
@@ -315,7 +313,7 @@ addr,name,signature,cls
 8021c71c,FUN_8021c71c,"void fn_8021c71c(char *arg0, s32 arg1)",clean
 8021c774,FUN_8021c774,void fn_8021c774(char *arg0),clean
 8021c7bc,fn_8021c7bc,"void fn_8021c7bc(L *l, float dt)",clean
-8021c9ac,FUN_8021c9ac,"void fn_8021c9ac(int r3, int r4)",clean
+8021c9ac,fn_8021c9ac,"void fn_8021c9ac(EffectLightList *list, int *id)",clean
 8021ca20,fn_8021ca20,"void fn_8021ca20(S8021ca20 *l, int *ip)",clean
 8021ce48,FUN_8021ce48,"s32 fn_8021ce48(s32 arg0, s16 arg1)",clean
 8021ce88,FUN_8021ce88,void fn_8021ce88(char *p),clean
@@ -333,8 +331,9 @@ addr,name,signature,cls
 8021dacc,FUN_8021dacc,void fn_8021dacc(char *p),clean
 8021db20,fn_8021db20,"u8 fn_8021db20(O *o, float dt)",clean
 8021dc20,FUN_8021dc20,void fn_8021dc20(char *arg0),clean
-8021dc70,fn_8021dc70,"void fn_8021dc70(O *o, V4 a, V3 b, C4 c, f32 k, f32 s)",hacked
-8021ddc4,fn_8021ddc4,"void fn_8021ddc4(O *o, u8 flag, float dt)",hacked
+8021dc70,fn_8021dc70,"void fn_8021dc70(O *o, V4 a, V3 b, C4 c, f32 k, f32 s)",clean
+8021ddc4,fn_8021ddc4,"void fn_8021ddc4(O *o, u8 flag, f32 dt)",clean
+8021df04,fn_8021df04__FP1OPC1Pf,"void fn_8021df04(O *o, const P *p, float t)",clean
 8021e6ac,CL_8021e6ac,"void fn_8021e6ac(Pool *t, int n)",clean
 8021e7e8,FUN_8021e7e8,"void fn_8021e7e8(char *p, f32 f1)",clean
 8021e880,FUN_8021e880,"s32 fn_8021e880(char *arg0, s32 arg1)",clean
@@ -347,7 +346,7 @@ addr,name,signature,cls
 8021ef18,CL_8021ef18,"void fn_8021ef18(char *p, int a, f32 f)",clean
 8021ef84,fn_8021ef84,"void fn_8021ef84(O *o, u8 on)",clean
 8021f290,FUN_8021f290,"s32 fn_8021f290(char *arg0, s32 arg1)",clean
-8021f2fc,fn_8021f2fc,"void fn_8021f2fc(Cmd *c, const V4 *pos)",hacked
+8021f2fc,fn_8021f2fc,"void fn_8021f2fc(Cmd *c, const V4 *pos)",clean
 8021f370,fn_8021f370,"void fn_8021f370(S_8021f370 *s, int *h)",clean
 8021f530,FUN_8021f530,"s32 fn_8021f530(s32 arg0, s16 arg1)",clean
 8021f570,FUN_8021f570,void fn_8021f570(char *arg0),clean
@@ -360,21 +359,18 @@ addr,name,signature,cls
 8021fbc4,fn_8021fbc4,"int fn_8021fbc4(O *o, const V3 *p, int u, Q *q)",clean
 8021fcc4,CL_8021fcc4,"void fn_8021fcc4(char *t, int a)",clean
 8021fe5c,FUN_8021fe5c,"char *fn_8021fe5c(char *arg0, s16 arg1)",clean
-8021ff90,fn_8021ff90,"void fn_8021ff90(O *o, u16 key, const Cfg *cfg)",hacked
+8021ff90,fn_8021ff90,"void fn_8021ff90(O *o, u16 key, const Cfg *cfg)",clean
 802201dc,FUN_802201dc,void fn_802201dc(char *arg0),clean
 80220244,CL_80220244,void fn_80220244(char *p),clean
 802202d8,FUN_802202d8,"void fn_802202d8(char *p, int r4, f32 f1)",clean
 8022038c,FUN_8022038c,void fn_8022038c(s32 arg0),clean
 802203b0,CL_802203b0,"void fn_802203b0(P *p, int idx)",clean
-8022045c,fn_8022045c,"void fn_8022045c(O *o, R *r, Q *q)",clean
+8022045c,fn_8022045c,"void fn_8022045c(O *o, Bank *bank, const Model *m)",clean
 802204f0,FUN_802204f0,void fn_802204f0(void),clean
 80220510,fn_80220510,"void fn_80220510(O_80220510 *o, const V3 *v, const V3 *a, const Settings_80192404 *b, Bytes_80192404 *c)",clean
-802205c0,fn_802205c0,"void fn_802205c0(O *o, V3 p, int c, X x, int d, Q q)",hacked
-8022074c,FUN_8022074c,void fn_8022074c(int r3),clean
-802207a4,fn_802207a4,"int fn_802207a4(Mote *m, u8 age_it, f32 dt)",hacked
+802205c0,fn_802205c0,"void fn_802205c0(Puff *o, const V3 *p, const V3 *scale, const Style *s, const u8 *flags, const Params *q)",clean
+802207a4,fn_802207a4,"int fn_802207a4(Mote *m, u8 age_it, f32 dt)",clean
 80220a8c,FUN_80220a8c,"s32 fn_80220a8c(s32 arg0, s16 arg1)",clean
-80220adc,FUN_80220adc,"int fn_80220adc(int r3, int r4)",clean
-80220b74,FUN_80220b74,"void fn_80220b74(int r3, int r4)",clean
 80220b94,FUN_80220b94,void fn_80220b94(void),clean
 80220b98,FUN_80220b98,void fn_80220b98(void),clean
 80220b9c,fn_80220b9c,void fn_80220b9c(O *o),clean
@@ -398,17 +394,19 @@ addr,name,signature,cls
 80222590,fn_80222590,"void fn_80222590(char *o, const V3 *p)",clean
 80222624,fn_80222624,"void fn_80222624(OB *o, const V3 *p, unsigned type)",clean
 80222738,FUN_80222738,void fn_80222738(s32 arg0),clean
-80222760,fn_80222760,"void fn_80222760(char *o, const E *e)",hacked
+80222760,fn_80222760,"void fn_80222760(char *o, const E *e)",clean
 80222874,FUN_80222874,"s32 fn_80222874(s32 arg0, s32 arg1)",clean
 802228c8,fn_802228c8,"int fn_802228c8(char *o, E *e)",clean
 802229f4,fn_802229f4,"int fn_802229f4(char *o, E *e)",clean
+80222b20,fn_80222b20,"void fn_80222b20(void *a, void *b, const V3 *d)",clean
 80222f54,fn_80222f54__FiPC2V3lif,"void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f)",clean
 802233e4,fn_802233e4,"void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a)",clean
 802237a8,fn_802237a8,"void fn_802237a8(void *receiver, const V4 *p, bool flag)",clean
 802239f4,fn_802239f4,"void fn_802239f4(void *a, const V3 *p)",clean
 80223a84,fn_80223a84,"void fn_80223a84(int unused, const V3 *p, float f)",clean
+80223d24,fn_80223d24,"void fn_80223d24(int unused, const P *p, f32 sp)",clean
 80224024,fn_80224024,"void fn_80224024(void *receiver, const V4 *p, f32 speed)",clean
-8022430c,FUN_8022430c,"void fn_8022430c(int r3, int r4, int r5, f32 f1)",clean
+8022430c,fn_8022430c,"void fn_8022430c(void *, const Vec4 *at, int type, f32 scale)",clean
 80224428,FUN_80224428,void fn_80224428(s32 arg0),clean
 8022444c,FUN_8022444c,void fn_8022444c(s32 arg0),clean
 80224470,FUN_80224470,void fn_80224470(s32 arg0),clean
@@ -417,15 +415,16 @@ addr,name,signature,cls
 802246a0,FUN_802246a0,void fn_802246a0(char *p),clean
 802246f4,fn_802246f4,"u8 fn_802246f4(O *o, float dt)",clean
 802247f4,FUN_802247f4,void fn_802247f4(char *arg0),clean
-80224844,fn_80224844,"void fn_80224844(O *o, V4 a, V3 b, C4 c, f32 k, f32 s, f32 u)",hacked
+80224844,fn_80224844,"void fn_80224844(O *o, V4 a, V3 b, C4 c, f32 k, f32 s, f32 u)",clean
 8022499c,fn_8022499c,"void fn_8022499c(O *o, u8 a, float dt)",clean
+80224b54,fn_80224b54,"void fn_80224b54(float s, O *o, const P *p, void *q)",clean
 80224d88,CL_80224d88,"void fn_80224d88(Pool *t, int n)",clean
 80224ec4,FUN_80224ec4,"void fn_80224ec4(char *p, f32 f1)",clean
 80224f5c,FUN_80224f5c,"s32 fn_80224f5c(char *arg0, s32 arg1, s32 arg2)",clean
 80224fc8,fn_80224fc8,"void fn_80224fc8(Obj *o, int a)",clean
 8022536c,FUN_8022536c,"s32 fn_8022536c(s32 arg0, s16 arg1)",clean
 802253a8,FUN_802253a8,"char *fn_802253a8(char *arg0, s16 arg1)",clean
-80225420,fn_80225420,"void fn_80225420(O *o, u16 key, const Cfg *cfg)",hacked
+80225420,fn_80225420,"void fn_80225420(O *o, u16 key, const Cfg *cfg)",clean
 80225674,FUN_80225674,void fn_80225674(char *arg0),clean
 802256dc,fn_802256dc,void fn_802256dc(P *p),clean
 8022577c,FUN_8022577c,"void fn_8022577c(char *p, int r4)",clean
@@ -440,9 +439,8 @@ addr,name,signature,cls
 80225de0,FUN_80225de0,void fn_80225de0(char *arg0),clean
 80225e3c,fn_80225e3c,int fn_80225e3c(O *o),clean
 802261ac,FUN_802261ac,"s32 fn_802261ac(s32 arg0, s16 arg1)",clean
-80226220,Ent_UNKNOWN_180_ctor,int fn_80226220(int r3),clean
-8022634c,fn_8022634c,"void fn_8022634c(Cut *c, const char *name, int slot)",hacked
-8022643c,FUN_8022643c,"int fn_8022643c(int r3, int r4, int r5, int r6)",clean
+8022634c,fn_8022634c,"void fn_8022634c(Cut *c, const char *name, int slot)",clean
+8022643c,fn_8022643c,"int fn_8022643c(const char *name, int, int, NameChecklist *list)",clean
 802264b8,FUN_802264b8,s32 fn_802264b8(void),clean
 802264c0,CL_802264c0,int fn_802264c0(int *p),clean
 80226548,CL_80226548,"int fn_80226548(struct T *t, int x)",clean
@@ -456,7 +454,7 @@ addr,name,signature,cls
 80226cf8,Ent_UNKNOWN_170_vm5,void fn_80226cf8(void),clean
 80226d18,Ent_UNKNOWN_170_vm7,void fn_80226d18(void),clean
 80226d3c,Ent_UNKNOWN_170_OnEnable,void fn_80226d3c(void),clean
-80226d60,fn_80226d60,"void fn_80226d60(O *o, X *x, u8 b)",hacked
+80226d60,fn_80226d60,"void fn_80226d60(Sender *s, Character *c, u8 who)",clean
 80227094,Ent_UNKNOWN_170_vm31,"char *fn_80227094(char *arg0, s16 arg1)",clean
 8022711c,FUN_8022711c,"void fn_8022711c(s32 arg0, char *arg1, u8 arg2)",clean
 80227198,Ent_TYPE_140_vm7,void fn_80227198(void),clean
@@ -481,31 +479,28 @@ addr,name,signature,cls
 80227fb0,FUN_80227fb0,"char *fn_80227fb0(char *arg0, char *arg1, s32 *arg2)",clean
 8022803c,fn_8022803c,void fn_8022803c(O *o),clean
 80228128,fn_80228128,void fn_80228128(O *o),clean
-8022822c,FUN_8022822c,void fn_8022822c(int r3),clean
 802284a4,Ent_ARTILLERY_vm31,"char *fn_802284a4(char *arg0, s16 arg1)",clean
 80228514,Ent_TYPE_102_init,"void fn_80228514(char *arg0, const char *arg1)",clean
 80228530,FUN_80228530,void fn_80228530(void),clean
 80228548,fn_80228548,void fn_80228548(O *o),clean
 80228620,FUN_80228620,"void fn_80228620(char *arg0, s32 arg1)",clean
 802287fc,Ent_UNKNOWN_138_vm31,"char *fn_802287fc(char *arg0, s16 arg1)",clean
-80228864,Ent_UNKNOWN_138_Trigger,void fn_80228864(int r3),clean
 80228964,Ent_ACT_CHANGE_ALLIANCE_vm31,"char *fn_80228964(char *arg0, s16 arg1)",clean
 802289cc,Ent_SQUAD_ACT_IDLE_init,"void fn_802289cc(char *arg0, s32 arg1, s8 arg2, s32 arg3)",clean
 802289dc,FUN_802289dc,void fn_802289dc(void),clean
-802289e0,Ent_ACT_CHANGE_ALLIANCE_Trigger,void fn_802289e0(int r3),clean
+802289e0,Ent_ACT_CHANGE_ALLIANCE_Trigger,void fn_802289e0(O *o),clean
 80228d5c,CL_80228d5c,"void fn_80228d5c(D *self, const Src *s)",clean
-80229214,fn_80229214,void fn_80229214(O *o),hacked
+80229214,fn_80229214,void fn_80229214(Item *o),clean
 802293b0,FUN_802293b0,s32 fn_802293b0(char *arg0),clean
 8022940c,fn_8022940c,"float fn_8022940c(O *o, const V3 *p, V4 *out)",clean
 8022947c,FUN_8022947c,void fn_8022947c(char *arg0),clean
 802294cc,CL_802294cc,"u8 fn_802294cc(VT *t, VT *o, u8 a, u8 b)",clean
 80229570,Ent_CHEST_vm4,void fn_80229570(char *arg0),clean
-802295ec,fn_802295ec,void fn_802295ec(O *o),hacked
+802295ec,fn_802295ec,void fn_802295ec(Ent_8033a7a4 *o),clean
 8022969c,FUN_8022969c,void fn_8022969c(char *arg0),clean
-802296dc,FUN_802296dc,"void fn_802296dc(int r3, int r4)",clean
 802297c8,FUN_802297c8,void fn_802297c8(s32 arg0),clean
 80229800,act,void fn_80229800(T *t),clean
-80229938,fn_80229938,void fn_80229938(O_80229938 *o),hacked
+80229938,fn_80229938,void fn_80229938(O_80229938 *o),clean
 802299c8,FUN_802299c8,void fn_802299c8(s32 arg0),clean
 80229a0c,FUN_80229a0c,void fn_80229a0c(void),clean
 80229a2c,FUN_80229a2c,void fn_80229a2c(s32 arg0),clean
@@ -527,7 +522,6 @@ addr,name,signature,cls
 8022a25c,Ent_TYPE_64_vm26,void fn_8022a25c(char *arg0),clean
 8022a284,FUN_8022a284,void fn_8022a284(char *arg0),clean
 8022a2e0,FUN_8022a2e0,void fn_8022a2e0(char *arg0),clean
-8022a320,FUN_8022a320,"int fn_8022a320(int r3, int r4)",clean
 8022a3cc,FUN_8022a3cc,"void fn_8022a3cc(char *arg0, const char *arg1, s32 arg2)",clean
 8022a3f4,FUN_8022a3f4,s32 fn_8022a3f4(char *arg0),clean
 8022a440,fn_8022a440,"float fn_8022a440(O *o, const V3 *p, V4 *out)",clean
@@ -535,11 +529,10 @@ addr,name,signature,cls
 8022a594,FUN_8022a594,s32 fn_8022a594(s32 arg0),clean
 8022a5f0,FUN_8022a5f0,s32 fn_8022a5f0(s32 arg0),clean
 8022a64c,FUN_8022a64c,s32 fn_8022a64c(s32 arg0),clean
-8022a6a8,fn_8022a6a8__FP1T1S,"void fn_8022a6a8(T *t, S s0)",hacked
+8022a6a8,fn_8022a6a8__FP1T1S,"void fn_8022a6a8(T *t, S s)",clean
 8022a93c,Ent_TYPE_25_vm35,"char *fn_8022a93c(char *arg0, char *arg1)",clean
 8022aa3c,FUN_8022aa3c,int fn_8022aa3c(int r3),clean
 8022ab4c,FUN_8022ab4c,"void fn_8022ab4c(char *arg0, u32 arg1, s32 arg2)",clean
-8022ae44,FUN_8022ae44,"void fn_8022ae44(int r3, int r4)",clean
 8022aed8,FUN_8022aed8,"void fn_8022aed8(char *arg0, s32 arg1, f32 farg0)",clean
 8022aee4,FUN_8022aee4,void fn_8022aee4(char *arg0),clean
 8022af08,FUN_8022af08,void fn_8022af08(char *arg0),clean
@@ -547,7 +540,6 @@ addr,name,signature,cls
 8022af50,FUN_8022af50,s32 fn_8022af50(char *arg0),clean
 8022afa8,FUN_8022afa8,void fn_8022afa8(char *arg0),clean
 8022b070,Ent_TYPE_25_vm5,void fn_8022b070(char *arg0),clean
-8022b0bc,Ent_TYPE_25_Trigger,"void fn_8022b0bc(int r3, int r4)",clean
 8022b198,fn_8022b198,void fn_8022b198(O *o),clean
 8022b438,fn,void fn(O *o),clean
 8022b500,FUN_8022b500,void fn_8022b500(char *arg0),clean
@@ -568,18 +560,14 @@ addr,name,signature,cls
 8022bf20,Ent_SNOW_init,"void fn_8022bf20(char *arg0, const char *arg1)",clean
 8022bf6c,fn_8022bf6c,void fn_8022bf6c(O *o),clean
 8022c224,Ent_TYPE_87_vm31,"char *fn_8022c224(char *arg0, s16 arg1)",clean
-8022c28c,Ent_TYPE_87_Trigger,void fn_8022c28c(int r3),clean
 8022c31c,Ent_TYPE_88_vm31,"char *fn_8022c31c(char *arg0, s16 arg1)",clean
-8022c384,Ent_TYPE_88_Trigger,void fn_8022c384(int r3),clean
-8022c578,Ent_FLAMMABLE_AREA_vm31,"int fn_8022c578(int r3, int r4)",clean
-8022c658,FUN_8022c658,"void fn_8022c658(int r3, int r4, int r5)",clean
-8022c6c4,fn_8022c6c4,"void fn_8022c6c4(O *o, const In *s)",hacked
-8022c88c,fn,void fn(O *o),clean
+8022c6c4,fn_8022c6c4,"void fn_8022c6c4(O *o, const In *s)",clean
+8022c88c,fn,void fn_8022c88c(O *o),clean
 8022c9f0,fn_8022c9f0,void fn_8022c9f0(O *o),clean
 8022cbcc,CL_8022cbcc,void fn_8022cbcc(char *t),clean
 8022cca8,CL_8022cca8,void fn_8022cca8(S *s),clean
 8022ce64,act,void fn_8022ce64(T *t),clean
-8022d004,Ent_FLAMMABLE_AREA_vm7,void fn_8022d004(int r3),clean
+8022d004,Ent_FLAMMABLE_AREA_vm7,void fn_8022d004(Entity *area),clean
 8022d054,Ent_FLAMMABLE_AREA_vm8,void fn_8022d054(char **arg0),clean
 8022d080,fn,void fn(O *o),clean
 8022d178,Ent_FLAMMABLE_AREA_OnDisable,void fn_8022d178(char **arg0),clean
@@ -592,7 +580,6 @@ addr,name,signature,cls
 8022d5e8,Ent_UNKNOWN_131_vm31,"char *fn_8022d5e8(char *arg0, s16 arg1)",clean
 8022d690,EntLoad_TYPE_32_helper1,"void fn_8022d690(char *arg0, const char *arg1)",clean
 8022d6e8,Ent_TYPE_32_vm4,void fn_8022d6e8(char **arg0),clean
-8022d714,Ent_TYPE_32_Trigger,"void fn_8022d714(int r3, int r4)",clean
 8022d788,CL_8022d788,void fn_8022d788(struct T *t),clean
 8022d854,Ent_TYPE_32_vm7,void fn_8022d854(void),clean
 8022d874,Ent_TYPE_32_vm8,void fn_8022d874(char **arg0),clean
@@ -610,36 +597,31 @@ addr,name,signature,cls
 8022e1b4,FUN_8022e1b4,void fn_8022e1b4(void),clean
 8022e1b8,Ent_IGNITE_AREA_vm3,void fn_8022e1b8(char *arg0),clean
 8022e1f0,FUN_8022e1f0,"int fn_8022e1f0(char *a, int b)",clean
-8022e270,FUN_8022e270,void fn_8022e270(int r3),clean
-8022e2c0,FUN_8022e2c0,"void fn_8022e2c0(int r3, int r4)",clean
 8022e33c,FUN_8022e33c,"char *fn_8022e33c(char *arg0, u8 *arg1)",clean
 8022e5e4,Ent_INANIMATE_OBJECT_vm35,"char *fn_8022e5e4(char *arg0, char *arg1)",clean
-8022e6a8,fn_8022e6a8,"void fn_8022e6a8(O *o, V4 *pos, int a, u32 b, int c, int d, u32 *ids, u32 *vals, int e, int f, char *name)",hacked
+8022e6a8,fn_8022e6a8,"void fn_8022e6a8(Thing *o, V4 *pos, int kind, u32 strength, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name)",clean
 8022e830,FUN_8022e830,void fn_8022e830(void),clean
 8022e914,FUN_8022e914,void fn_8022e914(void),clean
 8022e934,FUN_8022e934,void fn_8022e934(void),clean
 8022e954,FUN_8022e954,void fn_8022e954(void),clean
-8022e97c,fn_8022e97c,"void fn_8022e97c(O *o, float r, float a0, float lim0)",hacked
+8022e97c,fn_8022e97c,"void fn_8022e97c(Ring *o, f32 r, f32 from, f32 to)",clean
 8022eb18,fn_8022eb18,"void fn_8022eb18(Ed *e, u32 flags, float w, float h)",clean
 8022f000,fn_8022f000,"u8 fn_8022f000(O *o, V4 *out, f32 *f, Tg *t)",clean
 8022f274,CL_8022f274,"void fn_8022f274(struct S *p, u8 idx)",clean
-8022f29c,fn_8022f29c,"void fn_8022f29c(S *o, u32 dt, P *p)",hacked
-8022f3c0,FUN_8022f3c0,void fn_8022f3c0(int r3),clean
-8022f6ac,fn_8022f6ac,"void fn_8022f6ac(int p3, int p4, int p5)",hacked
+8022f29c,fn_8022f29c,"void fn_8022f29c(AmbientSound *s, u32 dt, Player *p)",clean
+8022f3c0,fn_8022f3c0,void fn_8022f3c0(O *o),clean
+8022f6ac,fn_8022f6ac,"f32 fn_8022f6ac(O *o, const V4 &p, V4 *out)",clean
 8022f76c,CL_8022f76c,int fn_8022f76c(struct P *p),clean
 8022f794,fn,void fn(O *o),clean
-8022f99c,Ent_INANIMATE_OBJECT_Trigger,void fn_8022f99c(int r3),clean
+8022f99c,Ent_INANIMATE_OBJECT_Trigger,void fn_8022f99c(O *o),clean
 8022fb8c,fn_8022fb8c,"void fn_8022fb8c(O *o, const P *p)",clean
-8022fc78,fn_8022fc78,void fn_8022fc78(O *o),hacked
-8022fe48,FUN_8022fe48,void fn_8022fe48(int r3),clean
+8022fc78,fn_8022fc78,void fn_8022fc78(O *o),clean
 8022fee4,FUN_8022fee4,void fn_8022fee4(void),clean
-8022ff04,FUN_8022ff04,"void fn_8022ff04(int r3, int r4)",clean
 8022ffdc,FUN_8022ffdc,void fn_8022ffdc(void),clean
 8022fffc,FUN_8022fffc,void fn_8022fffc(s32 arg0),clean
 80230040,FUN_80230040,void fn_80230040(s32 arg0),clean
 80230074,FUN_80230074,void fn_80230074(s32 arg0),clean
 802300b0,FUN_802300b0,void fn_802300b0(void),clean
-802300d0,FUN_802300d0,void fn_802300d0(int r3),clean
 80230158,Ent_KICKABLE_vm7,void fn_80230158(s32 arg0),clean
 8023019c,fn_8023019c,void fn_8023019c(O *o),clean
 80230294,CL_80230294,void fn_80230294(char *t),clean
@@ -648,18 +630,16 @@ addr,name,signature,cls
 80230390,FUN_80230390,s32 fn_80230390(char *arg0),clean
 802303dc,fn_802303dc,void fn_802303dc(O *o),clean
 80230484,fn_80230484,"void fn_80230484(O *o, int a)",clean
-80230530,fn_80230530,"u8 *fn_80230530(O *o, u8 *p)",hacked
+80230530,fn_80230530,"u8 *fn_80230530(O *o, u8 *p)",clean
 80230978,Ent_LEVER_init,"void fn_80230978(char *arg0, const char *arg1)",clean
-80230cb8,Ent_LEVER_vm6,"void fn_80230cb8(int r3, int r4)",clean
-80230ddc,Ent_LEVER_vm13,void fn_80230ddc(int r3),clean
+80230a0c,fn_80230a0c,void fn_80230a0c(O *o),clean
 80230ec4,FUN_80230ec4,void fn_80230ec4(void),clean
 80230ec8,fn_80230ec8,void fn_80230ec8(O *o),clean
 80230fcc,fn_80230fcc,void fn_80230fcc(O *o),clean
 80231124,fn80231124,void fn_80231124(char *p),clean
-80231188,Ent_LEVER_vm7,void fn_80231188(int r3),clean
-80231204,Ent_LEVER_vm3,void fn_80231204(int r3),clean
+80231188,Ent_LEVER_vm7,void fn_80231188(Lever *l),clean
+80231204,Ent_LEVER_vm3,void fn_80231204(Lever *l),clean
 80231288,fn,"u8 fn(O *o, P *p)",clean
-80231380,Ent_LEVER_vm35,"int fn_80231380(int r3, int r4)",clean
 8023168c,Ent_LIGHTSOURCE_vm31,"char *fn_8023168c(char *arg0, s16 arg1)",clean
 802316f4,Ent_UNKNOWN_149_init,"void fn_802316f4(char *arg0, const char *arg1)",clean
 80231760,FUN_80231760,void fn_80231760(char *arg0),clean
@@ -673,25 +653,21 @@ addr,name,signature,cls
 802319b0,__OSUnlockSram,int __OSUnlockSram(int commit),clean
 802319e8,CL_802319e8,"void fn_802319e8(Dst *d, const Src *s, const char *nm)",clean
 80231b2c,fn_80231b2c,void fn_80231b2c(S *o),clean
-80231e4c,FUN_80231e4c,"int fn_80231e4c(int r3, int r4)",clean
 80231f60,fn_80231f60,void fn_80231f60(O *o),clean
 80232044,CL_80232044,void fn_80232044(S *s),clean
 80232220,FUN_80232220,void fn_80232220(char *arg0),clean
 802322ac,CL_802322ac,void fn_802322ac(char *t),clean
 80232330,CL_80232330,void fn_80232330(char *t),clean
-802323b4,FUN_802323b4,void fn_802323b4(int r3),clean
 80232440,fn_80232440,void fn_80232440(T *t),clean
 80232694,FUN_80232694,void fn_80232694(void),clean
 802326b4,init_flags,void fn_802326b4(char *p),clean
 80232710,FUN_80232710,void fn_80232710(char **arg0),clean
 8023273c,CL_8023273c,void fn_8023273c(struct T *t),clean
-80232b6c,Ent_SHRINE_vm31,"int fn_80232b6c(int r3, int r4)",clean
 80232c10,Ent_TYPE_191_init,"void fn_80232c10(char *arg0, const char *arg1)",clean
 80232c6c,FUN_80232c6c,void fn_80232c6c(char *arg0),clean
 80232c8c,Ent_SHRINE_vm4,void fn_80232c8c(char *arg0),clean
 80232d0c,FUN_80232d0c,void fn_80232d0c(char *arg0),clean
 80232e10,Ent_SHRINE_vm5,void fn_80232e10(char *arg0),clean
-80232e48,Ent_SHRINE_vm6,"void fn_80232e48(int r3, int r4)",clean
 80232ed8,fn_80232ed8,void fn_80232ed8(O *o),clean
 802331e8,Ent_SHRINE_vm7,void fn_802331e8(char *arg0),clean
 80233228,Ent_SHRINE_vm8,void fn_80233228(s32 arg0),clean
@@ -699,7 +675,6 @@ addr,name,signature,cls
 80233294,FUN_80233294,s32 fn_80233294(char *arg0),clean
 802332a4,fn_802332a4,"void fn_802332a4(Pickup *pk, Fighter *who)",clean
 80233568,fn_80233568,void fn_80233568(O *o),clean
-80233610,Ent_SHRINE_vm35,"int fn_80233610(int r3, int r4)",clean
 802336ac,fn_802336ac,void fn_802336ac(O *o),clean
 80233938,Ent_UNKNOWN_184_vm31,"char *fn_80233938(char *arg0, s16 arg1)",clean
 802339b0,EntLoad_UNKNOWN_184_helper1,"void fn_802339b0(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1)",clean
@@ -710,13 +685,10 @@ addr,name,signature,cls
 80233c20,Ent_UNKNOWN_184_OnEnable,void fn_80233c20(void),clean
 80233c40,Ent_UNKNOWN_184_OnDisable,void fn_80233c40(void),clean
 80233c60,FUN_80233c60,void fn_80233c60(char *arg0),clean
-80233d54,Ent_SQUAD_MANAGER_vm31,"int fn_80233d54(int r3, int r4)",clean
-80233de4,Ent_TYPE_111_init,"void fn_80233de4(int r3, int r4)",clean
 80233e14,FUN_80233e14,"void fn_80233e14(char *r3, char *r4)",clean
 80233e38,FUN_80233e38,"void fn_80233e38(char *arg0, s32 arg1)",clean
 80233ea8,fn_80233ea8,void fn_80233ea8(int a),clean
-80233ee8,FUN_80233ee8,void fn_80233ee8(int r3),clean
-80233f8c,FUN_80233f8c,"void fn_80233f8c(int r3, int r4)",clean
+80233f8c,fn_80233f8c,"void fn_80233f8c(O *o, Obj *obj)",clean
 80234014,CL_80234014,void fn_80234014(char *t),clean
 80234098,fn,void fn(O *o),clean
 8023415c,CL_8023415c,void fn_8023415c(char *t),clean
@@ -745,7 +717,6 @@ addr,name,signature,cls
 80234e00,fn80234e00,void fn_80234e00(char *p),clean
 80234e5c,CL_80234e5c,void fn_80234e5c(char *t),clean
 80234eb4,CL_80234eb4,void fn_80234eb4(char *t),clean
-802350e4,Ent_TORCH_vm31,"int fn_802350e4(int r3, int r4)",clean
 802351a4,fn_802351a4,"void fn_802351a4(O *o, const V4 *src, E *x, unsigned n)",clean
 802352b8,fn_802352b8,void fn_802352b8(O *o),clean
 8023536c,Ent_TORCH_vm4,void fn_8023536c(s32 arg0),clean
@@ -761,7 +732,7 @@ addr,name,signature,cls
 8023570c,Ent_TORCH_vm12,void fn_8023570c(s32 arg0),clean
 80235744,__OSUnlockSram,int __OSUnlockSram(int commit),clean
 80235768,entity_classes_torch_new_80235768,"void entity_classes_torch_new_80235768(Arr *a, u32 n, const char *)",clean
-802357dc,FUN_802357dc,void fn_802357dc(int r3),clean
+802357dc,fn_802357dc,void fn_802357dc(Buffer *b),clean
 802359c0,Ent_ACT_TOGGLE_VIP_vm31,"char *fn_802359c0(char *arg0, s16 arg1)",clean
 80235a28,Ent_UNKNOWN_186_init,"void fn_80235a28(char *arg0, s32 arg1, s32 arg2)",clean
 80235a34,FUN_80235a34,void fn_80235a34(void),clean
@@ -771,7 +742,7 @@ addr,name,signature,cls
 80235b48,Ent_ACT_TOGGLE_VIP_vm8,void fn_80235b48(void),clean
 80235b68,Ent_ACT_TOGGLE_VIP_OnEnable,void fn_80235b68(void),clean
 80235b88,Ent_ACT_TOGGLE_VIP_OnDisable,void fn_80235b88(void),clean
-80235ba8,FUN_80235ba8,void fn_80235ba8(int r3),clean
+80235ba8,fn_80235ba8,void fn_80235ba8(O *o),clean
 80235d9c,EntLoad_TYPE_79_helper1,"void fn_80235d9c(char *arg0, s32 arg1, s32 arg2)",clean
 80235da8,FUN_80235da8,void fn_80235da8(void),clean
 80235dac,Ent_ACT_TOGGLE_INVINCIBILITY_vm4,void fn_80235dac(char *arg0),clean
@@ -780,18 +751,17 @@ addr,name,signature,cls
 80235ebc,Ent_ACT_TOGGLE_INVINCIBILITY_vm8,void fn_80235ebc(void),clean
 80235edc,Ent_ACT_TOGGLE_INVINCIBILITY_OnEnable,void fn_80235edc(void),clean
 80235efc,Ent_ACT_TOGGLE_INVINCIBILITY_OnDisable,void fn_80235efc(void),clean
-80235f1c,FUN_80235f1c,void fn_80235f1c(int r3),clean
+80235f1c,fn_80235f1c,void fn_80235f1c(O *o),clean
 80236110,Ent_ACT_TOGGLE_INVINCIBILITY_vm31,"char *fn_80236110(char *arg0, s16 arg1)",clean
 80236178,fn_80236178,"O *fn_80236178(O *o, int a)",clean
 802361fc,Ent_TYPE_45_vm31,"char *fn_802361fc(char *arg0, s16 arg1)",clean
-80236264,Ent_TYPE_45_Trigger,"void Ent_TYPE_45_Trigger(Ent *self, u32 on)",hacked
-80236330,Ent_SQUAD_ACT_KILLZONE_init,"int fn_80236330(int r3, int r4, int r5)",clean
+80236264,Ent_TYPE_45_Trigger,"void Ent_TYPE_45_Trigger(Ent *self, u32 on)",clean
 80236360,fn_80236360,"O *fn_80236360(O *o, A *a, int p)",clean
 80236504,act,int fn_80236504(A1 *a),clean
 80236638,Act3b_WalkToPoint_dtor,char *fn_80236638(char *arg0),clean
 802366c0,FUN_802366c0,s32 fn_802366c0(char *arg0),clean
 802366d8,Act3b_WalkToPoint_update,void fn_802366d8(char *arg0),clean
-80236728,fn_80236728,void fn_80236728(Ctl *c),hacked
+80236728,fn_80236728,void fn_80236728(Ctl *c),clean
 80236918,fn_80236918,int fn_80236918(O *o),clean
 80236a14,FUN_80236a14,void fn_80236a14(s32 arg0),clean
 80236a90,CL_80236a90,int fn_80236a90(struct T *t),clean
@@ -810,12 +780,12 @@ addr,name,signature,cls
 80237644,fn_80237644,"void fn_80237644(O *o, int a, int b, float f)",clean
 80237780,fn_80237780,"float fn_80237780(O *o, u8 f)",clean
 8023788c,fn_8023788c,"void fn_8023788c(T *t, V3 *pos)",clean
-80237c50,fn_80237c50,"void fn_80237c50(Ctl *c, V4 *out)",hacked
+80237c50,fn_80237c50,"void fn_80237c50(Ctl *c, V4 *out)",clean
 80237e0c,fn_80237e0c,"void fn_80237e0c(O *o, V3 *out)",clean
 80237ef8,FUN_80237ef8,"s32 fn_80237ef8(char *arg0, s32 *arg1)",clean
 80237fa4,CL_80237fa4,"void fn_80237fa4(int r3, int r4, f32 f1, f32 f2, f32 f3)",clean
 8023803c,fn_8023803c,void fn_8023803c(O *o),clean
-8023824c,fn_8023824c,u8 fn_8023824c(O *o),hacked
+8023824c,fn_8023824c,u8 fn_8023824c(Approach *a),clean
 80238a68,fn_80238a68,"void fn_80238a68(O *o, u8 flag, f32 target)",clean
 80238c34,fn_80238c34,"void fn_80238c34(Probe *o, u8 grounded, int idx, float base)",clean
 80238db0,CL_80238db0,int fn_80238db0(char *p),clean
@@ -852,9 +822,7 @@ addr,name,signature,cls
 802393a0,FUN_802393a0,"s32 fn_802393a0(char *arg0, s32 arg1)",clean
 802393d8,FUN_802393d8,"s32 fn_802393d8(char *arg0, s32 arg1)",clean
 802393fc,FUN_802393fc,"s32 fn_802393fc(char *arg0, s32 arg1)",clean
-80239420,FUN_80239420,"int fn_80239420(int r3, int r4)",clean
 80239480,FUN_80239480,"s32 fn_80239480(char *arg0, s32 arg1)",clean
-802394a0,FUN_802394a0,"int fn_802394a0(int r3, int r4)",clean
 80239538,FUN_80239538,"s32 fn_80239538(s32 arg0, s32 arg1)",clean
 80239590,FUN_80239590,"s32 fn_80239590(s32 arg0, s32 arg1)",clean
 802395e8,FUN_802395e8,"s32 fn_802395e8(s32 arg0, s32 arg1)",clean
@@ -881,10 +849,10 @@ addr,name,signature,cls
 8023a024,CL_8023a024,void fn_8023a024(char *p),clean
 8023a044,FUN_8023a044,void fn_8023a044(char *p),clean
 8023a098,fn_8023a098,"u8 fn_8023a098(S *s, u8 en)",clean
-8023a460,fn_8023a460,int fn_8023a460(O *o),hacked
+8023a460,fn_8023a460,int fn_8023a460(Column *column),clean
 8023ab3c,fn_8023ab3c,"void fn_8023ab3c(O *o, Col cin, f32 f)",clean
 8023af14,fn_8023af14,"void fn_8023af14(O *o, Col *cin, f32 f)",clean
-8023b32c,fn_8023b32c,"void fn_8023b32c(O *o, int i, C4 *col, f32 t)",clean
+8023b32c,fn_8023b32c,"void fn_8023b32c(O *o, int i, const Col *cin, f32 f)",clean
 8023b694,FUN_8023b694,void fn_8023b694(char *arg0),clean
 8023b6e0,CL_8023b6e0,"void fn_8023b6e0(Pool *t, int n)",clean
 8023b81c,fn_8023b81c,"void fn_8023b81c(O *o, int a, float s)",clean
@@ -911,17 +879,15 @@ addr,name,signature,cls
 8023ca7c,CL_8023ca7c,void fn_8023ca7c(char *p),clean
 8023ca94,fn_8023ca94,"int fn_8023ca94(Table *tb, u32 key, int value)",clean
 8023cccc,FUN_8023cccc,"s32 fn_8023cccc(s32 arg0, s16 arg1)",clean
-8023ce18,fn_8023ce18,"void fn_8023ce18(Node *o, const Place *p)",hacked
+8023ce18,fn_8023ce18,"void fn_8023ce18(Node *o, const Place *p)",clean
 8023d010,fn_8023d010,void fn_8023d010(O *o),clean
-8023d09c,Ent_DOOR_vm3,void fn_8023d09c(int r3),clean
+8023d09c,Ent_DOOR_vm3,void fn_8023d09c(Door *d),clean
 8023d21c,FUN_8023d21c,void fn_8023d21c(char *arg0),clean
 8023d260,CL_8023d260,void fn_8023d260(char *t),clean
 8023d350,fn_8023d350,void fn_8023d350(T *t),clean
 8023d604,FUN_8023d604,void fn_8023d604(char *arg0),clean
 8023d648,FUN_8023d648,void fn_8023d648(char *arg0),clean
 8023d674,FUN_8023d674,void fn_8023d674(char *arg0),clean
-8023d6a4,FUN_8023d6a4,void fn_8023d6a4(int r3),clean
-8023d6f4,FUN_8023d6f4,void fn_8023d6f4(int r3),clean
 8023d884,EntLoad_TYPE_197_helper1,"void fn_8023d884(char *arg0, const char *arg1)",clean
 8023d8c4,Ent_TYPE_197_vm5,void fn_8023d8c4(void),clean
 8023d8f0,Ent_TYPE_197_vm7,void fn_8023d8f0(void),clean
@@ -938,7 +904,7 @@ addr,name,signature,cls
 8023dedc,fn_8023dedc,int fn_8023dedc(Cell (*in)[64]),clean
 8023e1f0,fn_8023e1f0,"void fn_8023e1f0(u32 a, u32 b)",clean
 8023e904,FUN_8023e904,"s32 fn_8023e904(s32 arg0, s16 arg1)",clean
-8023e94c,FUN_8023e94c,void fn_8023e94c(int r3),clean
+8023e94c,fn_8023e94c,void fn_8023e94c(O *o),clean
 8023e9d4,FUN_8023e9d4,void fn_8023e9d4(char *arg0),clean
 8023ea40,FUN_8023ea40,void fn_8023ea40(void),clean
 8023ea44,FUN_8023ea44,void fn_8023ea44(char *arg0),clean
@@ -946,7 +912,7 @@ addr,name,signature,cls
 8023eae0,fn_8023eae0,int fn_8023eae0(O_8023eae0 *o),clean
 8023ebc4,FUN_8023ebc4,s32 fn_8023ebc4(char *arg0),clean
 8023ebe4,FUN_8023ebe4,s32 fn_8023ebe4(char *arg0),clean
-8023ec04,fn_8023ec04,void fn_8023ec04(Rec *r),hacked
+8023ec04,fn_8023ec04,void fn_8023ec04(Rec *r),clean
 8023ec8c,CL_8023ec8c,void fn_8023ec8c(char *t),clean
 8023ece8,fn_8023ece8,void fn_8023ece8(O *o),clean
 8023edd4,CL_8023edd4,void fn_8023edd4(char *t),clean
@@ -958,60 +924,59 @@ addr,name,signature,cls
 8023f360,FUN_8023f360,void fn_8023f360(char *arg0),clean
 8023f36c,fn_8023f36c,"void fn_8023f36c(O *o, const char *s)",clean
 8023f574,fn_8023f574,void fn_8023f574(V4 *o),clean
+8023f624,FUN_8023f624,"O *FUN_8023f624(O *o, int a, int b, int c, int d)",clean
 8023f790,fn_8023f790,void *fn_8023f790(void *o),clean
 8023f7fc,FUN_8023f7fc,void fn_8023f7fc(char *arg0),clean
 8023f830,fn,void fn(O *o),clean
 8023f990,FUN_8023f990,void fn_8023f990(int arg0),clean
 8023f9cc,FUN_8023f9cc,void fn_8023f9cc(int arg0),clean
-8023fa14,FUN_8023fa14,void fn_8023fa14(int r3),clean
 8023fbc0,fn_8023fbc0,"void fn_8023fbc0(O *o, void *p)",clean
 8023fdc8,fn_8023fdc8,"void fn_8023fdc8(O *o, const V *v, u8 flag)",clean
 8023fe4c,fn_8023fe4c,void fn_8023fe4c(O *o),clean
-80240370,FUN_80240370,"void fn_80240370(int r3, int r4, int r5, f32 f1)",clean
-802403c8,fn_802403c8,"void fn_802403c8(O *, V4 *out, V4 *p)",hacked
+8023ffd0,fn_8023ffd0,"void fn_8023ffd0(O *o, const V4 *p)",clean
+802403c8,fn_802403c8,"void fn_802403c8(O *, V4 *out, V4 *p)",clean
 802404b4,fn_802404b4,"u8 fn_802404b4(void *t, float *p, float *lo, float *hi)",clean
 80240528,CL_80240528,"u8 fn_80240528(int self, u8 f)",clean
 8024057c,fn_8024057c,"void fn_8024057c(void *self, V3 *a, V3 *b, const V3 *c, u8 f, const Box *box)",clean
 80240688,fn_80240688,"void fn_80240688(void *a, V4 *o1, V4 *o2, const V4 *p, int fl, V4 *b)",clean
 802407b8,fn_802407b8,"void fn_802407b8(void *a, V4 *o1, V4 *o2, const V4 *p, int fl, const V4 *b)",clean
-802408e4,fn_802408e4,"void fn_802408e4(void *self, Point *p0, Point *p1, Point *probe, u8 mask, u8 side, const f32 *box)",hacked
+802408e4,fn_802408e4,"void fn_802408e4(void *self, Point *p0, Point *p1, Point *probe, u8 mask, u8 side, const f32 *box)",clean
 80240c34,fn_80240c34,void fn_80240c34(O *o),clean
 80240d68,FUN_80240d68,void FUN_80240d68(O *o),clean
-802413b4,fn_802413b4,"void fn_802413b4(O *o, V4 *box, V4 *pos)",hacked
+802413b4,fn_802413b4,"void fn_802413b4(Camera *c, Box *box, const Vec4 *pos)",clean
 80241658,FUN_80241658,void fn_80241658(char *arg0),clean
 80241714,fn_80241714,"int fn_80241714(int u, float *a, float *b, u8 f)",clean
 802417a0,FUN_802417a0,"void fn_802417a0(char *arg0, char *arg1, char *arg2, const char *arg3, s32 arg4, const char *arg5)",clean
 80241870,fn_80241870,"void fn_80241870(int u, float *a, float *b, const float *c, u8 flags, const float *d)",clean
 80241944,CL_80241944,"void fn_80241944(int u, float *a, float *b, const float *c, u8 flags, const float *d)",clean
 80241af4,fn_80241af4,void fn_80241af4(O *o),clean
-80241cd8,fn_80241cd8,void fn_80241cd8(O80241cd8 *o),hacked
+80241cd8,fn_80241cd8,void fn_80241cd8(O80241cd8 *o),clean
 80242000,FUN_80242000,void fn_80242000(void),clean
 80242020,FUN_80242020,void fn_80242020(void),clean
 80242040,FUN_80242040,void fn_80242040(void),clean
-80242250,fn_80242250__FP1TiPC2Ob,"void fn_80242250(T *t, int n, const Ob *o)",hacked
+80242250,fn_80242250__FP7SpritesiPC5Owner,"void fn_80242250(Sprites *t, int amount, const Owner *owner)",clean
 80242534,FUN_80242534,"void fn_80242534(char *arg0, s32 arg1)",clean
-80242578,fn_80242578,"void fn_80242578(O *o, int key, const Cfg *cfg)",hacked
+80242578,fn_80242578,"void fn_80242578(O *o, int key, const Cfg *cfg)",clean
 80242768,fn_80242768,void fn_80242768(O *o),clean
 80242930,FUN_80242930,"void fn_80242930(char *p, int r4, f32 f1)",clean
-802429f8,FUN_802429f8,void fn_802429f8(int r3),clean
 80242b64,clear128,void fn_80242b64(char *p),clean
 80242bc4,CL_80242bc4,void fn_80242bc4(struct T *t),clean
-80242c2c,fn_80242c2c__FP1T1DP1Q,"void fn_80242c2c(T *t, D d, Q *q0)",hacked
-80242ea8,idx_80242ea8,void idx_80242ea8(O80242ea8 *o),hacked
+80242c2c,fn_80242c2c,"void fn_80242c2c(T *t, D d, Q *q0)",clean
+80242ea8,idx_80242ea8,void idx_80242ea8(O80242ea8 *o),clean
 80243598,FUN_80243598,s32 fn_80243598(char *arg0),clean
 802435e4,FUN_802435e4,int fn_802435e4(char *p),clean
 80243634,FUN_80243634,void fn_80243634(char *arg0),clean
 802436c4,FUN_802436c4,char *fn_802436c4(char *arg0),clean
 8024373c,FUN_8024373c,"s32 fn_8024373c(s32 arg0, s16 arg1)",clean
 8024377c,FUN_8024377c,"s32 fn_8024377c(s32 arg0, s16 arg1)",clean
-80243b78,fn_80243b78,"void fn_80243b78(O *o, int cnt, L *l)",hacked
+80243b78,fn_80243b78,"void fn_80243b78(O *o, int cnt, L *l)",clean
 8024415c,fn_8024415c,void fn_8024415c(O *o),clean
 80244250,fn_80244250,void fn_80244250(O *o),clean
 802442e4,FUN_802442e4,"void fn_802442e4(char *p, int r4, f32 f1)",clean
 802443a0,fn802443a0,void fn_802443a0(char *p),clean
 80244404,fn_80244404,"u8 fn_80244404(O_80244404 *o, u8 a, f32 t)",clean
-802444c0,FUN_802444c0,"void fn_802444c0(int r3, int r4)",clean
-802446f0,fn_802446f0,void fn_802446f0(S802446f0 *p),hacked
+80244524,fn_80244524,"void fn_80244524(T *t, Pool *p0, Q *q0, int a, int b, float f)",clean
+802446f0,fn_802446f0,void fn_802446f0(S802446f0 *p),clean
 80244744,fn_80244744,int fn_80244744(int a0),clean
 80244790,FUN_80244790,void fn_80244790(char *arg0),clean
 802447d0,fn_802447d0,void fn_802447d0(O *o),clean
@@ -1019,18 +984,16 @@ addr,name,signature,cls
 80244bf4,fn_80244bf4,int fn_80244bf4(O *o),clean
 80244c84,fn_80244c84,"void fn_80244c84(O *o, u8 *out, float f)",clean
 80244fa8,FUN_80244fa8,"s32 fn_80244fa8(s32 arg0, s16 arg1)",clean
-80244fe8,FUN_80244fe8,"int fn_80244fe8(int r3, int r4)",clean
-80245050,fn_80245050__FP1TiPC2Ob,"void fn_80245050(T *t, int n, const Ob *o)",hacked
+80245050,fn_80245050__FP7SpritesiPC5Owner,"void fn_80245050(Sprites *t, int amount, const Owner *owner)",clean
 80245334,FUN_80245334,void fn_80245334(void),clean
-80245354,FUN_80245354,"void FUN_80245354(Pool_80245354 *l, int idx)",hacked
+80245354,FUN_80245354,"void FUN_80245354(Pool_80245354 *l, int idx)",clean
 80245418,FUN_80245418,"void fn_80245418(char *arg0, s32 arg1, s32 arg2)",clean
-80245448,fn_80245448,"void fn_80245448(O *o, int key, const Cfg *cfg)",hacked
+80245448,fn_80245448,"void fn_80245448(O *o, int key, const Cfg *cfg)",clean
 80245638,fn_80245638,void fn_80245638(O *o),clean
 80245800,FUN_80245800,"void fn_80245800(char *p, int r4, f32 f1)",clean
-802458b8,FUN_802458b8,void fn_802458b8(int r3),clean
 80245a24,clear16,void fn_80245a24(char *p),clean
 80245a84,FUN_80245a84,void fn_80245a84(char *arg0),clean
-80245d5c,FUN_80245d5c,void fn_80245d5c(int r3),clean
+80245ac4,fn_80245ac4,"void fn_80245ac4(T *t, const D &d, Q *q0)",clean
 80245d98,fn_80245d98,"int fn_80245d98(E *e, u8 full, f32 dt)",clean
 8024627c,FUN_8024627c,s32 fn_8024627c(char *arg0),clean
 802462c8,FUN_802462c8,int fn_802462c8(char *p),clean
@@ -1065,14 +1028,14 @@ addr,name,signature,cls
 80248dec,FUN_80248dec,"char *fn_80248dec(char *arg0, s16 arg1)",clean
 80248e64,fn_80248e64,"s16 fn_80248e64(S a, S *b, S *o)",hacked
 802492a8,fn_802492a8__FP8ParticleRC2V3sP4SlotUcf,"bool fn_802492a8(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 dt)",clean
-802495e8,fn_802495e8,"void fn_802495e8(O *o, const V3 *p)",hacked
+802495e8,fn_802495e8,"void fn_802495e8(Em *e, const V3 *p)",clean
 80249678,fn_80249678,void fn_80249678(O *o),clean
-80249718,fn_80249718,"void fn_80249718(O *o, u16 key, const Cfg *cfg)",hacked
+80249718,fn_80249718,"void fn_80249718(O *o, u16 key, const Cfg *cfg)",clean
 8024996c,FUN_8024996c,void fn_8024996c(char *arg0),clean
-802499d4,FUN_802499d4,void fn_802499d4(char *o),hacked
+802499d4,FUN_802499d4,void FUN_802499d4(Pool *o),clean
 80249a0c,fn80249a0c,void fn_80249a0c(char *p),clean
-80249a70,fn_80249a70,"R fn_80249a70(L *l, unsigned a)",clean
-80249b30,fn_80249b30,"void fn_80249b30(O *o, int a, T *e, const Q *q)",hacked
+80249a70,fn_80249a70,"Handle fn_80249a70(Pool *o, unsigned a)",clean
+80249b30,fn_80249b30,"void fn_80249b30(Pool *o, int owner, M *m, const N *n)",clean
 80249c1c,fn_80249c1c,"void fn_80249c1c(L *l, int idx)",clean
 80249cc4,FUN_80249cc4,"void fn_80249cc4(char *arg0, char *arg1)",clean
 80249d00,FUN_80249d00,"void fn_80249d00(char *p, int r4, f32 f1)",clean
@@ -1092,11 +1055,12 @@ addr,name,signature,cls
 8024a900,FUN_8024a900,"s32 fn_8024a900(s32 arg0, s16 arg1)",clean
 8024aa4c,ModuleCtorTail_8024aa4c,void fn_8024aa4c(T *t),clean
 8024ac4c,fn_8024ac4c,void fn_8024ac4c(O *o),clean
+8024ad28,fn_8024ad28,void fn_8024ad28(O *o),clean
 8024b1b0,fn_8024b1b0,void fn_8024b1b0(O *o),clean
-8024b3bc,FUN_8024b3bc,void FUN_8024b3bc(Ai *ai),hacked
-8024b6c0,CL_8024b6c0,void fn_8024b6c0(int r3),clean
-8024b864,fn_8024b864,void fn_8024b864(O *o),hacked
-8024bbb4,fn_8024bbb4,void fn_8024bbb4(Ctl *o),hacked
+8024b3bc,FUN_8024b3bc,void FUN_8024b3bc(Ai *ai),clean
+8024b6c0,CL_8024b6c0,void fn_8024b6c0(O *o),clean
+8024b864,fn_8024b864,void fn_8024b864(O *o),clean
+8024bbb4,fn_8024bbb4,void fn_8024bbb4(Ctl *o),clean
 8024bf1c,fn_8024bf1c,void fn_8024bf1c(O *o),clean
 8024c010,fn_8024c010,void fn_8024c010(O *o),clean
 8024c2dc,FUN_8024c2dc,void fn_8024c2dc(void),clean
@@ -1104,7 +1068,6 @@ addr,name,signature,cls
 8024c31c,FUN_8024c31c,void fn_8024c31c(void),clean
 8024c33c,FUN_8024c33c,void fn_8024c33c(void),clean
 8024c35c,FUN_8024c35c,void fn_8024c35c(void),clean
-8024c37c,FUN_8024c37c,int fn_8024c37c(int r3),clean
 8024c3e8,fn_8024c3e8,"void fn_8024c3e8(O *o, u16 key, const Cfg *cfg)",clean
 8024c684,FUN_8024c684,void fn_8024c684(char *arg0),clean
 8024c6ec,CL_8024c6ec,void fn_8024c6ec(char *p),clean
@@ -1113,7 +1076,7 @@ addr,name,signature,cls
 8024c84c,CL_8024c84c,"void fn_8024c84c(P *p, int idx)",clean
 8024c8f8,fn_8024c8f8,"void fn_8024c8f8(O *o, R *r, const S *s)",clean
 8024ca60,fn_8024ca60,"void fn_8024ca60(O *o, const V3 *v, int a, float f1, float f2, float f3, float f4, float f5, float w)",clean
-8024cb14,fn_8024cb14,"void fn_8024cb14(S *o, const V3 *a, int type, const P *p, void *e)",hacked
+8024cb14,fn_8024cb14,"void fn_8024cb14(S *o, const V3 *a, int type, const P *p, void *e)",clean
 8024cfd0,fn_8024cfd0,void fn_8024cfd0(O *o),clean
 8024d0d8,fn_8024d0d8,"u8 fn_8024d0d8(S *s, u8 flag, f32 dt)",clean
 8024d398,fn_8024d398,"void fn_8024d398(O *o, const V3 *v, const V3 *p, const C4 *c, void *q)",clean
@@ -1127,15 +1090,15 @@ addr,name,signature,cls
 8024eb68,FUN_8024eb68,void fn_8024eb68(void),clean
 8024ebfc,fn_8024ebfc,void fn_8024ebfc(void),clean
 8024ee4c,fn_8024ee4c,void fn_8024ee4c(void),clean
-8024eeac,fn_8024eeac,"void fn_8024eeac(u8 a, u8 b, u8 c)",hacked
-8024efac,FUN_8024efac,"void FUN_8024efac(f32 r, f32 g, f32 b)",hacked
+8024eeac,fn_8024eeac,"void fn_8024eeac(u8 a, u8 b, u8 c)",clean
+8024efac,FUN_8024efac,"void FUN_8024efac(f32 r, f32 g, f32 b)",clean
 8024f210,CL_8024f210,"void fn_8024f210(float a1, float a2)",clean
 8024f46c,fn_8024f46c,"void fn_8024f46c(f32 h, f32 w)",clean
 8024f8c0,CL_8024f8c0,"void fn_8024f8c0(float a1, float a2)",clean
 8024fbdc,CL_8024fbdc,"void fn_8024fbdc(float a1, float a2)",clean
 8024fef8,FUN_8024fef8,void fn_8024fef8(void),clean
 8024ff04,FUN_8024ff04,void fn_8024ff04(void),clean
-8024ff10,fn_8024ff10,void fn_8024ff10(void),hacked
+8024ff10,fn_8024ff10,void fn_8024ff10(),clean
 80251038,FUN_80251038,"void fn_80251038(char *arg0, char *arg1, s32 arg2)",clean
 80251074,FUN_80251074,"void fn_80251074(char *arg0, char *arg1, s32 arg2)",clean
 802510b0,FUN_802510b0,"s16 fn_802510b0(s16 *arg0, s16 *arg1)",clean
@@ -1162,16 +1125,14 @@ addr,name,signature,cls
 802524b4,FUN_802524b4,s32 fn_802524b4(s32 arg0),clean
 802525dc,FUN_802525dc,s32 fn_802525dc(s32 arg0),clean
 8025273c,FUN_8025273c,s32 fn_8025273c(s32 arg0),clean
-80252910,fn_80252910,bool fn_80252910(Hint *h),hacked
-80252a7c,FUN_80252a7c,int fn_80252a7c(int r3),clean
+80252910,fn_80252910,bool fn_80252910(Hint *h),clean
 80252b20,CL_80252b20,int fn_80252b20(struct T *t),clean
 802530a8,fn,"O *fn(O *o, short f)",clean
-8025316c,fn_8025316c,"void fn_8025316c(O *o, unsigned n)",hacked
+8025316c,fn_8025316c,"void fn_8025316c(TextScreen *list, u32 n)",clean
 80254020,fn_80254020,"void fn_80254020(O *o, unsigned n)",clean
 80254ff8,CL_80254ff8,void fn_80254ff8(T *t),clean
-802550a4,fn_802550a4,void fn_802550a4(Game *g),hacked
+802550a4,fn_802550a4,void fn_802550a4(Game *g),clean
 80255178,fn_80255178,void fn_80255178(O *o),clean
-80255260,FUN_80255260,void fn_80255260(int r3),clean
 802553f4,CL_802553f4,void fn_802553f4(O *o),clean
 8025561c,FUN_8025561c,void fn_8025561c(char *arg0),clean
 802556a0,FUN_802556a0,"void fn_802556a0(char *arg0, u8 arg1)",clean
@@ -1180,8 +1141,6 @@ addr,name,signature,cls
 8025618c,FUN_8025618c,"s32 *fn_8025618c(s32 *arg0, s16 arg1)",clean
 802561d4,FUN_802561d4,void fn_802561d4(char *arg0),clean
 802561f4,FUN_802561f4,void fn_802561f4(char *arg0),clean
-80256204,FUN_80256204,int fn_80256204(int r3),clean
-802562a4,FUN_802562a4,int fn_802562a4(int r3),clean
 802562fc,FUN_802562fc,"void fn_802562fc(char *arg0, u32 arg1)",clean
 80256320,FUN_80256320,"s32 *fn_80256320(s32 *arg0, s16 arg1)",clean
 8025637c,FUN_8025637c,"s32 *fn_8025637c(s32 *arg0, s16 arg1)",clean
@@ -1217,32 +1176,30 @@ addr,name,signature,cls
 80256e44,FUN_80256e44,"s32 *fn_80256e44(s32 *arg0, s16 arg1)",clean
 80256ea0,FUN_80256ea0,"s32 *fn_80256ea0(s32 *arg0, s16 arg1)",clean
 8025712c,CL_8025712c,struct T *fn_8025712c(struct T *t),clean
-802571a8,FUN_802571a8,void fn_802571a8(int r3),clean
 80257208,CL_80257208,void fn_80257208(struct Q *q),clean
 80257240,CL_80257240,void fn_80257240(struct Q *q),clean
 8025726c,CL_8025726c,void fn_8025726c(struct Q *q),clean
 802572a0,CL_802572a0,void fn_802572a0(struct T *t),clean
 802572e4,FUN_802572e4,"void fn_802572e4(char *arg0, s32 arg1, s32 arg2)",clean
-802573a4,FUN_802573a4,"void fn_802573a4(int r3, int r4, int r5)",clean
+802573a4,fn_802573a4,"void fn_802573a4(Probe *probe, void *a, const Vec4 *position)",clean
 80257470,fn_80257470,"void fn_80257470(O *o, void *a, const V4 *p)",clean
 802575f4,FUN_802575f4,int fn_802575f4(char *arg0),clean
 80257694,fn_80257694,"void fn_80257694(T *t, A * __restrict a, int r5, u8 f6, int r7, u8 f8, A * __restrict b)",clean
 80257858,fn_80257858,"void fn_80257858(O *o, void *a, const V4 *p)",clean
 802579cc,FUN_802579cc,int fn_802579cc(char *arg0),clean
 80257a54,FUN_80257a54,"void fn_80257a54(char *arg0, char *arg1, char *arg2, u8 arg3, char *arg4, u8 arg5)",clean
-80257adc,fn_80257adc,"void fn_80257adc(int p3, int p4, float pf1, float pf2, float pf3, float pf4, float pf5, float pf6, float pf7)",hacked
+80257adc,fn_80257adc,"void fn_80257adc(Camera *o, const V4 *p)",clean
 80257b58,FUN_80257b58,"void fn_80257b58(char *arg0, char *arg1, const char *arg2)",clean
-80257c38,fn_80257c38,"void fn_80257c38(O *o, V3 *p)",hacked
+80257c38,fn_80257c38,"void fn_80257c38(O *o, const V4 *p)",clean
 80257dc0,CL_80257dc0,void fn_80257dc0(struct Q *q),clean
 80257df8,fn80257df8c,void fn_80257df8(struct Y4c *p),clean
 80257e38,CL_80257e38,void fn_80257e38(struct T *t),clean
-80257e8c,fn_80257e8c,"void fn_80257e8c(O *o, const V4 *p, const V4 *q)",hacked
+80257e8c,fn_80257e8c,"void fn_80257e8c(Zone *z, const Vec4 *p, const Vec4 *q)",clean
 80257f78,fn_80257f78,"void fn_80257f78(O *o, const V3 *p, const V3 *s)",clean
 802580b0,fn_802580b0,void fn_802580b0(O *o),clean
 80258190,FUN_80258190,void fn_80258190(void),clean
-802582cc,Ares_new_802582cc,void fn_802582cc(void),hacked
+802582cc,Ares_new_802582cc,void fn_802582cc(void),clean
 80258328,FUN_80258328,void fn_80258328(void),clean
-80258354,FUN_80258354,void fn_80258354(int r3),clean
 802583b4,fn_802583b4,void *fn_802583b4(O *o),clean
 80258434,FUN_80258434,void fn_80258434(char *arg0),clean
 80258528,FUN_80258528,void fn_80258528(char *arg0),clean
@@ -1254,7 +1211,7 @@ addr,name,signature,cls
 802587b8,EntLoad_UNKNOWN_204_helper2,"void fn_802587b8(char *arg0, s32 arg1)",clean
 802587c0,fn_802587c0,void fn_802587c0(Spawn *s),clean
 80258a00,FUN_80258a00,void fn_80258a00(char *arg0),clean
-80258a8c,fn_80258a8c,void fn_80258a8c(O *o),hacked
+80258a8c,fn_80258a8c,void fn_80258a8c(O *o),clean
 80258b74,FUN_80258b74,"void fn_80258b74(s32 arg0, s32 arg1, s32 arg2, f32 farg0)",clean
 80258be8,FUN_80258be8,"void fn_80258be8(s32 arg0, s32 arg1)",clean
 80258c44,FUN_80258c44,"void fn_80258c44(s32 arg0, s32 arg1)",clean
@@ -1265,17 +1222,16 @@ addr,name,signature,cls
 80259338,fn_80259338,"int fn_80259338(O *o, u8 flag, float r)",hacked
 802596e8,fn_802596e8,"int fn_802596e8(O *o, int key)",clean
 802597a8,arity_802597a8,int fn_802597a8(int r3),clean
-80259818,Actc5_VictimThrownGog_update,void Actc5_VictimThrownGog_update(Throw *t),hacked
+80259818,Actc5_VictimThrownGog_update,void Actc5_VictimThrownGog_update(Throw *t),clean
 80259ad0,fn_80259ad0,void fn_80259ad0(O *o),clean
-80259e2c,fn_80259e2c,void fn_80259e2c(Task *task),hacked
+80259e2c,fn_80259e2c,void fn_80259e2c(Task *task),clean
 8025a1cc,Actc6_DespairAlert_v1_dtor,char *fn_8025a1cc(char *arg0),clean
-8025a26c,fn_8025a26c,void fn_8025a26c(O *o),hacked
+8025a26c,fn_8025a26c,void fn_8025a26c(O *o),clean
 8025a3a8,fn_8025a3a8,void fn_8025a3a8(S *s),clean
-8025a6e0,fn_8025a6e0,"A *fn_8025a6e0(A *s, Owner *o, u8 c)",hacked
-8025aaac,Actc6_DespairAlert_v2_dtor,int fn_8025aaac(int r3),clean
 8025ab54,fn_8025ab54,void fn_8025ab54(O *o),clean
 8025accc,ignite,void fn_8025accc(int r3),clean
 8025afa0,arity_8025afa0,int fn_8025afa0(int r3),clean
+8025b008,fn_8025b008,void fn_8025b008(S *s),clean
 8025b8e4,act,void fn_8025b8e4(A1 *a),clean
 8025ba00,fn_8025ba00,"O *fn_8025ba00(O *o, P *p, Q *q)",clean
 8025bc60,arity_8025bc60,int fn_8025bc60(int r3),clean
@@ -1284,8 +1240,7 @@ addr,name,signature,cls
 8025c158,ctor_gen2_8025c158,char *fn_8025c158(char *p),clean
 8025c1f0,fn_8025c1f0,void fn_8025c1f0(O *o),clean
 8025c338,act,void fn_8025c338(A1 *a),clean
-8025c54c,FUN_8025c54c,void fn_8025c54c(int r3),clean
-8025c588,fn_8025c588,void fn_8025c588(O *o),hacked
+8025c588,fn_8025c588,void fn_8025c588(O *o),clean
 8025c7a8,fn_8025c7a8,void fn_8025c7a8(Trail *t),clean
 8025cb50,fn_8025cb50,"void fn_8025cb50(O *o, V4 *out, f32 t)",clean
 8025cd3c,fn_8025cd3c,"void fn_8025cd3c(Trail *t, Body *owner)",clean
@@ -1297,20 +1252,21 @@ addr,name,signature,cls
 8025d634,FUN_8025d634,void fn_8025d634(char *arg0),clean
 8025d640,fn_8025d640,void fn_8025d640(O *o),clean
 8025d7ec,fn_8025d7ec,void fn_8025d7ec(O *o),clean
-8025dc34,fn_8025dc34,void fn_8025dc34(O *o),hacked
+8025d898,fn_8025d898,void fn_8025d898(O *o),clean
+8025dc34,fn_8025dc34,void fn_8025dc34(Action *o),clean
 8025dd8c,fn_8025dd8c,void fn_8025dd8c(O *o),clean
 8025de68,FUN_8025de68,void fn_8025de68(char *arg0),clean
 8025dee4,fn_8025dee4,void fn_8025dee4(T *t),clean
-8025e158,fn_8025e158,void fn_8025e158(O *o),hacked
+8025e158,fn_8025e158,void fn_8025e158(FighterControl *h),clean
 8025f37c,FUN_8025f37c,f32 fn_8025f37c(char *arg0),clean
 8025f3dc,FUN_8025f3dc,f32 fn_8025f3dc(char *arg0),clean
-8025f43c,fn_8025f43c,int fn_8025f43c(S *s),hacked
+8025f43c,fn_8025f43c,int fn_8025f43c(Boss *s),clean
 8025f860,fn_8025f860,void fn_8025f860(O *o),clean
 8025fa68,FUN_8025fa68,void fn_8025fa68(char *arg0),clean
 8025fad0,CL_8025fad0,"void fn_8025fad0(T *t, int a, int b)",clean
 8025fb80,CL_8025fb80,"void fn_8025fb80(T *t, int a, int b)",clean
 8025fc38,FUN_8025fc38,s32 fn_8025fc38(char *arg0),clean
-8025fd10,fn_8025fd10,void fn_8025fd10(O8025fd10 *o),hacked
+8025fd10,fn_8025fd10,void fn_8025fd10(O8025fd10 *o),clean
 802600b4,fn_802600b4,void fn_802600b4(T *t),clean
 80260330,ModuleMethod_80260330,void fn_80260330(T *t),clean
 8026039c,FUN_8026039c,void fn_8026039c(void),clean
@@ -1324,34 +1280,33 @@ addr,name,signature,cls
 80260a80,fn_80260a80,void fn_80260a80(O *o),clean
 80260b20,fn_80260b20,"void fn_80260b20(O *o, u16 key, const Cfg *cfg)",clean
 80260dd4,FUN_80260dd4,void fn_80260dd4(char *arg0),clean
-80260e3c,fn_80260e3c,void fn_80260e3c(O *o),hacked
+80260e3c,fn_80260e3c,void fn_80260e3c(Display *display),clean
 80260f10,FUN_80260f10,void fn_80260f10(s32 arg0),clean
-80260f34,fn_80260f34,"R fn_80260f34(L *l, int a, int b, int c)",clean
+80260f34,fn_80260f34,"Handle fn_80260f34(Pool *o, int at, int kind, int owner)",clean
 80260fe4,fn_80260fe4,"void fn_80260fe4(O *o, u16 a, X *x, Y *y)",clean
 802610f4,fn_802610f4,"void fn_802610f4(Pool *o, int k)",clean
-8026125c,fn_8026125c,"void fn_8026125c(Ent *e, const V3 *at, int k, int x)",hacked
+8026125c,fn_8026125c,"void fn_8026125c(Ent *e, const V3 *at, int k, int x)",clean
 8026137c,fn_8026137c,"void fn_8026137c(O *o, int a, float f)",clean
 802614d4,FUN_802614d4,"s32 fn_802614d4(char *arg0, s32 arg1, s32 arg2, s32 arg3)",clean
 80261578,fn_80261578,"int fn_80261578(Mote *s, V3 *push, const Handle *h, u8 full, f32 lift, f32 dt)",clean
-802617dc,fn_802617dc,"u8 fn_802617dc(O *o, u8 flag, f32 f)",hacked
+802617dc,fn_802617dc,"u8 fn_802617dc(O *o, u8 flag, f32 f)",clean
 80261b88,FUN_80261b88,s32 fn_80261b88(s32 arg0),clean
 80261bf4,FUN_80261bf4,"s32 fn_80261bf4(s32 arg0, s16 arg1)",clean
-80261c30,FUN_80261c30,"void fn_80261c30(int r3, int r4, int r5)",clean
 8026222c,fn_8026222c,void fn_8026222c(O *o),clean
 802622f8,fn_802622f8,void fn_802622f8(O *o),clean
+8026238c,fn_8026238c,"void fn_8026238c(S *s, int mode, E *o, f32 w0)",clean
 80262cc8,CL_80262cc8,"void fn_80262cc8(Pool *t, int n)",clean
 80262e14,CL_80262e14,"void fn_80262e14(char *p, int a, f32 f)",clean
 80262ea0,fn_80262ea0,"void fn_80262ea0(O *o, int a)",hacked
+80262f28,fn_80262f28,"bool fn_80262f28(S *s, f32 dt)",clean
 802638ac,FUN_802638ac,"s32 fn_802638ac(char *arg0, s32 arg1, s32 arg2)",clean
 80263920,fn_80263920,"void fn_80263920(O *o, int idx, u8 flag)",clean
 80263a28,fn_80263a28,"void fn_80263a28(O *o, int idx)",clean
 80263d84,FUN_80263d84,"s32 fn_80263d84(s32 arg0, s16 arg1)",clean
 80263de8,FUN_80263de8,"char *fn_80263de8(char *arg0, s16 arg1)",clean
-80263e54,FUN_80263e54,int fn_80263e54(int r3),clean
 80263f90,FUN_80263f90,void fn_80263f90(f32 farg0),clean
-80263f98,fn_80263f98,void fn_80263f98(P *p),hacked
-802640b4,FUN_802640b4,void fn_802640b4(int r3),clean
-80264100,fn_80264100,void fn_80264100(O *o),hacked
+80263f98,fn_80263f98,void fn_80263f98(Level *level),clean
+80264100,fn_80264100,void fn_80264100(Voice3D_80264100 *vc),clean
 802647ec,FUN_802647ec,void fn_802647ec(char *arg0),clean
 80264810,SoundStream_is_active,s32 fn_80264810(char **arg0),clean
 80264864,FUN_80264864,s32 fn_80264864(char *arg0),clean
@@ -1360,8 +1315,6 @@ addr,name,signature,cls
 802649f4,fn_802649f4,void fn_802649f4(void),clean
 80264b54,fn_80264b54,void fn_80264b54(void),clean
 80264d08,FUN_80264d08,void fn_80264d08(void),clean
-80264d20,FUN_80264d20,"void fn_80264d20(int r3, f32 f1, f32 f2)",clean
-80264de8,FUN_80264de8,"void fn_80264de8(int r3, f32 f1, f32 f2)",clean
 80264fc4,copyret,"void fn_80264fc4(struct B *d, struct B *s)",clean
 8026503c,FUN_8026503c,M44 *FUN_8026503c(M44 *a),clean
 80265314,FUN_80265314,void fn_80265314(void),clean
@@ -1373,16 +1326,16 @@ addr,name,signature,cls
 802653dc,FUN_802653dc,void fn_802653dc(void),clean
 80265494,FUN_80265494,void fn_80265494(void),clean
 80265498,FUN_80265498,void fn_80265498(void),clean
-8026549c,fn_8026549c,int fn_8026549c(char *name),hacked
+8026549c,fn_8026549c,int fn_8026549c(const char *name),clean
 80265a54,fn_80265a54,void fn_80265a54(void),clean
 80265afc,FUN_80265afc,void fn_80265afc(void),clean
 80265eb0,FUN_80265eb0,"int fn_80265eb0(int r3, unsigned r4, int r5, int r6, int r7, int r8)",clean
 80265f38,gc_lg_snd_samples_new_80265f38,"void *gc_lg_snd_samples_new_80265f38(void *, u32 n)",clean
 80265f80,FUN_80265f80,"void fn_80265f80(char *r3, unsigned r4)",clean
-80266040,FUN_80266040,"int fn_80266040(int r3, int r4)",clean
 802660a4,CL_802660a4,void fn_802660a4(Block_802660a4 *block),clean
+80266318,fn_80266318,Sound *fn_80266318(const char *s),clean
 802664bc,FUN_802664bc,"void fn_802664bc(int r3, f32 f1, f32 f2)",clean
-80266510,fn_80266510,void fn_80266510(void),hacked
+80266510,fn_80266510,void fn_80266510(void),clean
 802666d4,FUN_802666d4,void fn_802666d4(void),clean
 80266738,fn_80266738,void fn_80266738(void),clean
 802667e0,FUN_802667e0,void fn_802667e0(void),clean
@@ -1399,30 +1352,26 @@ addr,name,signature,cls
 80266b30,FUN_80266b30,void fn_80266b30(void),clean
 80266b34,FUN_80266b34,void fn_80266b34(void),clean
 80266b38,FUN_80266b38,void fn_80266b38(void),clean
-80266c50,fn_80266c50__3BlkFv,E *Blk::fn_80266c50(),hacked
+80266c50,fn_80266c50__3BlkFv,E *Blk::fn_80266c50(),clean
 80266fe0,FUN_80266fe0,"int fn_80266fe0(int r3, unsigned r4, int r5, int r6, int r7, int r8)",clean
 80267068,gc_lg_snd_stereo_new_80267068,"void *gc_lg_snd_stereo_new_80267068(void *, u32 n)",clean
-80267350,CL_80267350,"unsigned *fn_80267350(N *n, unsigned i)",hacked
+80267350,CL_80267350,"unsigned int *CL_80267350(Pool<unsigned int> *blk, unsigned int index)",clean
 802677b8,FUN_802677b8,"int fn_802677b8(int r3, unsigned r4, int r5, int r6, int r7, int r8)",clean
 80267840,fn_80267840,"void *fn_80267840(void *self, unsigned int n)",clean
 80267888,FUN_80267888,"void fn_80267888(char *r3, unsigned r4)",clean
-80267948,FUN_80267948,"int fn_80267948(int r3, int r4)",clean
 802679ac,FUN_802679ac,"void fn_802679ac(char *r3, unsigned r4)",clean
-80267a6c,FUN_80267a6c,"int fn_80267a6c(int r3, int r4)",clean
 80267ad0,CL_80267ad0,void fn_80267ad0(Block_80267ad0 *block),clean
 80267c58,CL_80267c58,void fn_80267c58(Block_80267c58 *block),clean
-80267de0,FUN_80267de0,int fn_80267de0(int r3),clean
+80267de0,fn_80267de0,void **fn_80267de0(const char *name),clean
 80267e30,FUN_80267e30,void fn_80267e30(void),clean
 80267e34,FUN_80267e34,void fn_80267e34(void),clean
 80267e38,FUN_80267e38,"void fn_80267e38(s32 arg0, const s32 *arg1)",clean
 80267e5c,FUN_80267e5c,void fn_80267e5c(void),clean
-80267e9c,fn_80267e9c__3BlkFv,void **Blk::fn_80267e9c(),hacked
+80267e9c,fn_80267e9c__3BlkFv,void **Blk::fn_80267e9c(),clean
 8026822c,FUN_8026822c,"int fn_8026822c(int r3, unsigned r4, int r5, int r6, int r7, int r8)",clean
 802682b4,fn_802682b4,"void *fn_802682b4(void *self, unsigned int n)",clean
 802682fc,FUN_802682fc,"void fn_802682fc(char *r3, unsigned r4)",clean
-802683bc,FUN_802683bc,"int fn_802683bc(int r3, int r4)",clean
 80268420,CL_80268420,void fn_80268420(Block_80268420 *block),clean
-802686d4,FUN_802686d4,"int fn_802686d4(int r3, int r4)",clean
 80268738,CL_80268738,void fn_80268738(Block_80268738 *block),clean
 802688c0,FUN_802688c0,void fn_802688c0(void),clean
 80268934,FUN_80268934,s32 fn_80268934(void),clean
@@ -1430,11 +1379,11 @@ addr,name,signature,cls
 80268954,FUN_80268954,s32 fn_80268954(void),clean
 80268964,CL_80268964,void fn_80268964(int n),clean
 802689cc,fn_802689cc,int fn_802689cc(int n),clean
-80268a34,FUN_80268a34,int fn_80268a34(void),clean
-80268a48,FUN_80268a48,int fn_80268a48(void),clean
+80268a34,fn_80268a34,int fn_80268a34(),clean
+80268a48,fn_80268a48,int fn_80268a48(),clean
 80268ac0,FUN_80268ac0,void fn_80268ac0(void),clean
 80268b30,fn_80268b30,"void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align)",clean
-80268d78,fn_80268d78,void fn_80268d78(void *ptr),hacked
+80268d78,fn_80268d78,void fn_80268d78(void *ptr),clean
 80268f30,fn_80268f30,void fn_80268f30(void),clean
 80269024,FUN_80269024,void fn_80269024(void),clean
 80269028,FUN_80269028,void fn_80269028(void),clean
@@ -1460,7 +1409,7 @@ addr,name,signature,cls
 80269f30,CL_80269f30,"L2 *fn_80269f30(char *self, char **argp)",clean
 8026a048,EntLoad_ACT_GROUP_MOVE,s32 fn_8026a048(void),clean
 8026a050,fn_8026a050__FiP1A,"X *fn_8026a050(int u, A *a)",clean
-8026a154,fn_8026a154,"void *fn_8026a154(void *mgr, L **pp)",clean
+8026a154,fn_8026a154,"Object *fn_8026a154(Loader *loader, Record **records)",clean
 8026a27c,EntLoad_TYPE_19,"s32 fn_8026a27c(char *arg0, char **arg1)",clean
 8026a310,CL_8026a310,"L1 *fn_8026a310(char *self, char **argp)",clean
 8026a3e8,fn_8026a3e8__FP1TPP1S,"L3 *fn_8026a3e8(T *self, S **argp)",clean
@@ -1474,7 +1423,7 @@ addr,name,signature,cls
 8026ab34,fn_8026ab34,"int fn_8026ab34(G *g, R **pr)",clean
 8026ad58,CL_8026ad58,"L3 *fn_8026ad58(char *self, char **argp)",clean
 8026aeb4,CL_8026aeb4,"T *fn_8026aeb4(char *self, char **argp)",clean
-8026af38,fn_8026af38__FP1SP1U,"Ent3 *fn_8026af38(S *s, U *u)",hacked
+8026af38,fn_8026af38__FP1SP1U,"Ent3 *fn_8026af38(S *s, U *u)",clean
 8026b008,EntLoad_TYPE_36,"s32 fn_8026b008(char *arg0, char **arg1)",clean
 8026b074,CL_8026b074,"int fn_8026b074(char *a, char *b)",clean
 8026b098,EntLoad_TYPE_38,"char *fn_8026b098(char *arg0, char **arg1)",clean
@@ -1485,6 +1434,7 @@ addr,name,signature,cls
 8026b46c,EntLoad_TYPE_43,s32 fn_8026b46c(char *arg0),clean
 8026b4d8,CL_8026b4d8,"T *fn_8026b4d8(char *self, char **argp)",clean
 8026b570,EntLoad_ACT_CHANGE_ALLIANCE,"s32 fn_8026b570(char *arg0, char **arg1)",clean
+8026b5ec,FUN_8026b5ec,"Class_v8031b72c *FUN_8026b5ec(void *, S **pp)",clean
 8026b77c,fn_8026b77c__FPcPP1S,"L1 *fn_8026b77c(char *self, S **argp)",clean
 8026b844,CL_8026b844,"L3 *fn_8026b844(char *self, char **argp)",clean
 8026b99c,EntLoad_ACT_KILLZONE,"char *fn_8026b99c(char *arg0, char **arg1)",clean
@@ -1509,7 +1459,7 @@ addr,name,signature,cls
 8026c894,fn_8026c894__FP1TPP1S,"X *fn_8026c894(T *self, S **argp)",clean
 8026ca68,EntLoad_UNKNOWN_83,"s32 fn_8026ca68(char *arg0, char **arg1)",clean
 8026cafc,EntLoad_TYPE_84,"char *fn_8026cafc(char *arg0, char **arg1)",clean
-8026cb98,fn_8026cb98,"int fn_8026cb98(Self *self, Ctx *ctx)",hacked
+8026cb98,fn_8026cb98,"int fn_8026cb98(Self *self, Ctx *ctx)",clean
 8026cd20,EntLoad_UNKNOWN_86,"s32 fn_8026cd20(char *arg0, char **arg1)",clean
 8026cd90,fn_8026cd90,"void *fn_8026cd90(void *unused, Q **pp)",clean
 8026ce30,EntLoad_TYPE_88,"s32 fn_8026ce30(char *arg0, char **arg1)",clean
@@ -1531,18 +1481,18 @@ addr,name,signature,cls
 8026d998,CL_8026d998,"C *fn_8026d998(char *self, char **argp)",clean
 8026da60,EntLoad_SQUAD_MANAGER,"s32 fn_8026da60(char *arg0, char **arg1)",clean
 8026dacc,EntLoad_SQUAD_ACT_ATTACK,"s32 fn_8026dacc(char *arg0, char **arg1)",clean
-8026db3c,EntLoad_SQUAD_ACT_ATTACK_INANIMATE,"void fn_8026db3c(int r3, int r4)",clean
+8026db3c,EntLoad_SQUAD_ACT_ATTACK_INANIMATE,"SquadAct *fn_8026db3c(void *, Record **record)",clean
 8026dc30,EntLoad_SQUAD_ACT_PATROL,"s32 fn_8026dc30(char *arg0, char **arg1)",clean
-8026dca0,EntLoad_SQUAD_ACT_GUARD,"void fn_8026dca0(int r3, int r4)",clean
+8026dca0,EntLoad_SQUAD_ACT_GUARD,"SquadAct *fn_8026dca0(void *, Record **record)",clean
 8026dd94,CL_8026dd94,"L3 *fn_8026dd94(char *self, char **argp)",clean
 8026dedc,fn_8026dedc,"W *fn_8026dedc(int u, A **pa)",clean
-8026df6c,fn_8026df6c,"void *fn_8026df6c(void *mgr, L **pp)",clean
+8026df6c,fn_8026df6c,"Placed *fn_8026df6c(void *, Record **record)",clean
 8026e0c0,CL_8026e0c0,"L2 *fn_8026e0c0(char *self, char **argp)",clean
-8026e1b4,EntLoad_UNKNOWN_121,"void fn_8026e1b4(int r3, int r4)",clean
+8026e1b4,EntLoad_UNKNOWN_121,"Entity *fn_8026e1b4(void *, Record **record)",clean
 8026e270,CL_8026e270,"C *fn_8026e270(char *self, char **argp)",clean
 8026e32c,CL_8026e32c,"C *fn_8026e32c(char *self, char **argp)",clean
 8026e3f4,fn_8026e3f4,"T *fn_8026e3f4(void *unused, Q **pp)",clean
-8026e47c,fn_8026e47c,"void *fn_8026e47c(void *mgr, L **pp)",clean
+8026e47c,fn_8026e47c,"Placed *fn_8026e47c(void *, Record **record)",clean
 8026e5ac,CL_8026e5ac,"D *fn_8026e5ac(char *self, char **argp)",clean
 8026e654,EntLoad_TYPE_129,"s32 fn_8026e654(char *arg0, char **arg1)",clean
 8026e714,CL_8026e714,"L2 *fn_8026e714(char *self, char **argp)",clean
@@ -1550,21 +1500,22 @@ addr,name,signature,cls
 8026e854,fn_8026e854,"C *fn_8026e854(X *o, Q **pa)",clean
 8026e954,fn_8026e954__FiPP1Q,"C *fn_8026e954(int u, Q **pa)",clean
 8026ea54,fn_8026ea54,"C *fn_8026ea54(X *o, Y *y)",clean
-8026eb54,fn_8026eb54,"void *fn_8026eb54(void *mgr, L **pp)",clean
-8026ebc4,fn_8026ebc4,"void *fn_8026ebc4(void *mgr, L **pp)",clean
+8026eb54,fn_8026eb54,"Object *fn_8026eb54(void *, Record **record)",clean
+8026ebc4,fn_8026ebc4,"Object *fn_8026ebc4(void *, Record **record)",clean
 8026ec34,EntLoad_UNKNOWN_139,s32 fn_8026ec34(void),clean
 8026ec3c,CL_8026ec3c,"L3 *fn_8026ec3c(char *self, char **argp)",clean
-8026ed7c,EntLoad_SQUAD_ACT_KILLZONE,"void fn_8026ed7c(int r3, int r4)",clean
-8026ee70,EntLoad_SQUAD_ACT_IDLE,"void fn_8026ee70(int r3, int r4)",clean
-8026ef64,EntLoad_SQUAD_ACT_ANIMATE,"void fn_8026ef64(int r3, int r4)",clean
-8026f058,EntLoad_SQUAD_ACT_CHANGE_ALLIANCE,"void fn_8026f058(int r3, int r4)",clean
-8026f14c,EntLoad_SQUAD_ACT_TOGGLE_INVINCIBILITY,"void fn_8026f14c(int r3, int r4)",clean
-8026f240,EntLoad_SQUAD_ACT_MURDER,"void fn_8026f240(int r3, int r4)",clean
+8026ed7c,EntLoad_SQUAD_ACT_KILLZONE,"SquadAct *fn_8026ed7c(void *, Record **record)",clean
+8026ee70,EntLoad_SQUAD_ACT_IDLE,"SquadAct *fn_8026ee70(void *, Record **record)",clean
+8026ef64,EntLoad_SQUAD_ACT_ANIMATE,"SquadAct *fn_8026ef64(void *, Record **record)",clean
+8026f058,EntLoad_SQUAD_ACT_CHANGE_ALLIANCE,"SquadAct *fn_8026f058(void *, Record **record)",clean
+8026f14c,EntLoad_SQUAD_ACT_TOGGLE_INVINCIBILITY,"SquadAct *fn_8026f14c(void *, Record **record)",clean
+8026f240,EntLoad_SQUAD_ACT_MURDER,"SquadAct *fn_8026f240(void *, Record **record)",clean
 8026f334,CL_8026f334,"T *fn_8026f334(char *self, char **argp)",clean
+8026f3d4,fn_8026f3d4,"void *fn_8026f3d4(void *, LoadContext *ctx)",clean
 8026f548,EntLoad_UNKNOWN_150,"s32 fn_8026f548(char *arg0, char **arg1)",clean
 8026f5b4,CL_8026f5b4,"T *fn_8026f5b4(char *self, char **argp)",clean
-8026f658,fn_8026f658,"void *fn_8026f658(void *mgr, L **pp)",clean
-8026f790,fn_8026f790,"void *fn_8026f790(void *mgr, L **pp)",clean
+8026f658,fn_8026f658,"Object *fn_8026f658(Loader *loader, Record **record)",clean
+8026f790,fn_8026f790,"Object *fn_8026f790(void *, Record **record)",clean
 8026f83c,fn_8026f83c,"void *fn_8026f83c(O *o, const P **pp)",clean
 8026f92c,EntLoad_TYPE_155,"char *fn_8026f92c(char *arg0, char **arg1)",clean
 8026f994,fn_8026f994,"O *fn_8026f994(A *a, B *b)",clean
@@ -1573,7 +1524,7 @@ addr,name,signature,cls
 8026fcac,EntLoad_UNKNOWN_159,s32 fn_8026fcac(void),clean
 8026fd00,EntLoad_TYPE_160,"char *fn_8026fd00(char *arg0, char **arg1)",clean
 8026fda4,EntLoad_UNKNOWN_161,s32 fn_8026fda4(void),clean
-8026fdac,EntLoad_SQUAD_ACT_CELEBRATE,"void fn_8026fdac(int r3, int r4)",clean
+8026fdac,EntLoad_SQUAD_ACT_CELEBRATE,"SquadAct *fn_8026fdac(void *, Record **record)",clean
 8026fea0,EntLoad_UNKNOWN_164,"s32 fn_8026fea0(char *arg0, char **arg1)",clean
 8026ff48,EntLoad_ACT_CIVILIAN_PANIC,"s32 fn_8026ff48(char *arg0, char **arg1)",clean
 8026ffe8,EntLoad_TARGET_ACQUIRE_AREA,"s32 fn_8026ffe8(char *arg0, char *arg1)",clean
@@ -1595,25 +1546,25 @@ addr,name,signature,cls
 80270a80,EntLoad_UNKNOWN_183,s32 fn_80270a80(void),clean
 80270ad4,CL_80270ad4,"T *fn_80270ad4(char *self, char **argp)",clean
 80270b54,EntLoad_ACT_TOGGLE_VIP,"s32 fn_80270b54(char *arg0, char **arg1)",clean
-80270bc8,EntLoad_SQUAD_ACT_TOGGLE_VIP,"void fn_80270bc8(int r3, int r4)",clean
-80270cbc,EntLoad_SQUAD_ACT_PATHFIND_TO_POINT,"void fn_80270cbc(int r3, int r4)",clean
+80270bc8,EntLoad_SQUAD_ACT_TOGGLE_VIP,"SquadAct *fn_80270bc8(void *, Record **record)",clean
+80270cbc,EntLoad_SQUAD_ACT_PATHFIND_TO_POINT,"SquadAct *fn_80270cbc(void *, Record **record)",clean
 80270db0,EntLoad_TYPE_190,"s32 fn_80270db0(char *arg0, char **arg1)",clean
-80270e34,fn_80270e34,"void *fn_80270e34(void *mgr, L **pp)",clean
-80270efc,fn_80270efc,"void *fn_80270efc(void *mgr, L **pp)",clean
+80270e34,fn_80270e34,"Object *fn_80270e34(void *, Record **record)",clean
+80270efc,fn_80270efc,"Object *fn_80270efc(void *, Record **record)",clean
 80270fcc,CL_80270fcc,"C *fn_80270fcc(char *self, char **argp)",clean
-8027109c,fn_8027109c,"void *fn_8027109c(void *mgr, L **pp)",clean
-802711d0,fn_802711d0,"void *fn_802711d0(void *mgr, L **pp)",clean
+8027109c,fn_8027109c,"Object *fn_8027109c(void *, Record **record)",clean
+802711d0,fn_802711d0,"void *fn_802711d0(void *mgr, L **pp)",hacked
 802712c4,fn_802712c4,"O *fn_802712c4(M *m, S **pp)",hacked
 80271384,CL_80271384,"L3 *fn_80271384(char *self, char **argp)",clean
 802714e8,CL_802714e8,"T *fn_802714e8(char *self, char **argp)",clean
-802715cc,fn_802715cc,"void *fn_802715cc(O *o, C *c)",hacked
+802715cc,fn_802715cc,"void *fn_802715cc(Strings *s, BankRef *ref)",clean
 8027171c,EntLoad_UNKNOWN_200,"s32 fn_8027171c(char *arg0, char **arg1)",clean
 802717ac,EntLoad_BREAKPOINT,s32 fn_802717ac(void),clean
 80271814,EntLoad_ACT_HURT,"s32 fn_80271814(char *arg0, char **arg1)",clean
 8027188c,EntLoad_TYPE_203,"s32 fn_8027188c(char *arg0, char **arg1)",clean
 80271908,EntLoad_UNKNOWN_204,"s32 fn_80271908(char *arg0, char **arg1)",clean
 80271990,EntLoad_UNKNOWN_205,"s32 fn_80271990(char *arg0, char **arg1)",clean
-80271a20,fn_80271a20,"void *fn_80271a20(void *mgr, L **pp)",clean
+80271a20,fn_80271a20,"Object *fn_80271a20(void *, Record **record)",clean
 80271acc,EntLoad_ARES_FIREBALL,s32 fn_80271acc(void),clean
 80271b20,EntLoad_GENERIC_CHAT_MANAGER,s32 fn_80271b20(void),clean
 80271b84,EntLoad_TYPE_209,s32 fn_80271b84(void),clean
@@ -1653,16 +1604,16 @@ addr,name,signature,cls
 802731e8,fn_802731e8,"void fn_802731e8(O *o, const char *name)",clean
 8027339c,FUN_8027339c,void fn_8027339c(char *arg0),clean
 802733ec,fn_802733ec,"void fn_802733ec(M **a, char *mt, float *w)",clean
-80273660,FUN_80273660,"int fn_80273660(int r3, int r4)",clean
 802736cc,FUN_802736cc,u32 *fn_802736cc(u32 *arg0),clean
 80273778,fn_80273778,void fn_80273778(O *o),clean
 8027384c,fn_8027384c,void fn_8027384c(O *o),clean
 80274510,CL_80274510,"void fn_80274510(Pool *t, int n)",clean
 80274654,fn_80274654,"void fn_80274654(O *o, void *b, float s)",clean
 802746ec,FUN_802746ec,"void fn_802746ec(char *arg0, s32 arg1)",clean
-80275374,fn_80275374,"int fn_80275374(O *o, int type, E *e, void *p, float f)",hacked
-80275488,fn_80275488,"void fn_80275488(O *o, int *h)",hacked
-802755d0,fn_802755d0,"void fn_802755d0(O *o, int *h)",hacked
+802746f4,fn_802746f4,"int fn_802746f4(S *s, f32 dt)",clean
+80275374,fn_80275374,"int fn_80275374(O_80275374 *pool, int type, E *t, void *at, f32 value)",clean
+80275488,fn_80275488,"void fn_80275488(Pool_80275488 *pool, s32 *slot)",clean
+802755d0,fn_802755d0,"void fn_802755d0(Pool_802755d0 *pool, s32 *slot)",clean
 8027571c,fn8027571c,"s32 fn_8027571c(struct Lq *l, u32 key)",clean
 8027575c,fn,"int fn(O *o, unsigned key)",clean
 80276614,FUN_80276614,"s32 fn_80276614(s32 arg0, s16 arg1)",clean
@@ -1671,20 +1622,21 @@ addr,name,signature,cls
 80276708,FUN_80276708,"void fn_80276708(char *arg0, const char *arg1)",clean
 8027672c,FUN_8027672c,"void fn_8027672c(char *arg0, s32 arg1, const char *arg2)",clean
 8027674c,fn_8027674c,"void fn_8027674c(const P *a, const P *b, Q *q, void *ctx, const C8 *fl)",hacked
-802769c4,fn_802769c4,"void fn_802769c4(O *o, const V3 *v, int x, const P *p)",hacked
-80276b24,fn_80276b24,"void fn_80276b24(O *o, const V3 *v, void *x, const P *p, int y)",hacked
-80276c6c,fn_80276c6c,"void fn_80276c6c(O *o, V3 v, P *p, int x)",hacked
+802769c4,fn_802769c4,"void fn_802769c4(Particle *o, const V3 *pos, const void *descriptor, const KeySet *keys)",clean
+80276b24,fn_80276b24,"void fn_80276b24(Particle *o, const V3 *v, const void *node, const Keys *k, const Flags *fl)",clean
+80276c6c,fn_80276c6c,"void fn_80276c6c(Spawned *p, const V3 *at, const Emitter *em, const u8 *flags)",clean
 80276d98,CL_80276d98,void fn_80276d98(char *t),clean
 80276e3c,fn_80276e3c,"void fn_80276e3c(O *o, u16 key, const Cfg *cfg)",clean
 802770f0,FUN_802770f0,void fn_802770f0(char *arg0),clean
-80277158,fn_80277158,"void fn_80277158(Unit *u, Host *q)",hacked
+80277158,fn_80277158,"void fn_80277158(Unit *u, Host *q)",clean
 802772b8,FUN_802772b8,void fn_802772b8(s32 arg0),clean
-802772dc,fn_802772dc,"R fn_802772dc(L *l, int a, int b, int c)",clean
+802772dc,fn_802772dc,"Handle fn_802772dc(Pool *o, int a, int b, int c)",clean
 80277390,fn_80277390,"void fn_80277390(O *o, int idx)",clean
-80277568,fn_80277568,"void fn_80277568(O *o, u16 a, R *r, const MD *m)",hacked
+80277568,fn_80277568,"void fn_80277568(Fx *o, u16 id, Pool *p, const Def *d)",clean
 80277714,FUN_80277714,void fn_80277714(void),clean
 80277750,fn_80277750,"void fn_80277750(O *o, u8 u, float *s, const W2 *w)",clean
 802777c4,fn_802777c4,"void fn_802777c4(O *o, void *q, float f)",clean
+802779c0,fn_802779c0,"u8 fn_802779c0(E *e, char *a, char *b, Tbl *tb, u8 on, f32 dt)",clean
 80278178,fn_80278178,"int fn_80278178(Spark *s, V3 *push, const void *table, u8 full, f32 lift, f32 dt)",clean
 80278458,fn_80278458,"int fn_80278458(O *o, const V3 *v, void *out, u8 flag, float s)",clean
 802786e0,fn_802786e0,"int fn_802786e0(Spark *s, V3 *push, u8 full, f32 lift, f32 dt)",clean
@@ -1696,7 +1648,8 @@ addr,name,signature,cls
 80279820,CL_80279820,void fn_80279820(char *p),clean
 8027988c,FUN_8027988c,"void fn_8027988c(char *arg0, s32 arg1)",clean
 802798bc,fn_802798bc,"void fn_802798bc(S *p, int cap)",clean
-802799fc,fn_802799fc,"void fn_802799fc(O *o, u8 on)",hacked
+802799fc,fn_802799fc,"void fn_802799fc(O *o, u8 on)",clean
+80279ae4,fn_80279ae4,"int fn_80279ae4(Pool *pool, const Source *source, s8 index)",clean
 80279bf4,CL_80279bf4,"void fn_80279bf4(L *l, int *ip)",clean
 80279dec,FUN_80279dec,"s32 fn_80279dec(s32 arg0, s16 arg1)",clean
 80279e2c,FUN_80279e2c,void fn_80279e2c(char *p),clean
@@ -1707,20 +1660,20 @@ addr,name,signature,cls
 8027a0fc,FUN_8027a0fc,void fn_8027a0fc(char *arg0),clean
 8027a14c,CL_8027a14c,"void fn_8027a14c(L *l, int *ip)",clean
 8027a35c,FUN_8027a35c,"s32 fn_8027a35c(s32 arg0, s16 arg1)",clean
-8027a39c,fn_8027a39c__FP1TiPC2Ob,"void fn_8027a39c(T *t, int n, const Ob *o)",hacked
+8027a39c,fn_8027a39c__FP7SpritesiPC5Owner,"void fn_8027a39c(Sprites *t, int amount, const Owner *owner)",clean
 8027a684,FUN_8027a684,"void fn_8027a684(char *arg0, s32 arg1)",clean
 8027a6c8,FUN_8027a6c8,"void fn_8027a6c8(char *arg0, s32 arg1, s32 arg2)",clean
-8027a6f8,fn_8027a6f8,"void fn_8027a6f8(O *o, int key, const Cfg *cfg)",hacked
+8027a6f8,fn_8027a6f8,"void fn_8027a6f8(O *o, int key, const Cfg *cfg)",clean
 8027a8e8,fn_8027a8e8,void fn_8027a8e8(O *o),clean
 8027aab0,FUN_8027aab0,"void fn_8027aab0(char *p, int r4, f32 f1)",clean
-8027ab78,FUN_8027ab78,void fn_8027ab78(int r3),clean
 8027ace4,fn_8027ace4,void fn_8027ace4(char *p),clean
 8027ad44,CL_8027ad44,void fn_8027ad44(struct T *t),clean
-8027adac,fn_8027adac__FP1T1DP1Q,"void fn_8027adac(T *t, D d, Q *q0)",hacked
-8027b02c,idx_8027b02c,void idx_8027b02c(O8027b02c *o),hacked
+8027adac,fn_8027adac,"void fn_8027adac(T *t, D d, Q *q0)",clean
+8027b02c,idx_8027b02c,void idx_8027b02c(O8027b02c *o),clean
+8027b080,fn_8027b080__FP1EfUc,"u8 fn_8027b080(E *e, f32 dt, u8 tick)",clean
 8027bcc0,fn_8027bcc0,"u32 fn_8027bcc0(O *o, u32 f)",clean
 8027be34,FUN_8027be34,s8 fn_8027be34(char *arg0),clean
-8027bea0,fn_8027bea0__FPf,void fn_8027bea0(f32 *v),hacked
+8027bea0,fn_8027bea0__FPf,void fn_8027bea0(f32 *v),clean
 8027beec,fn_8027beec,"u8 fn_8027beec(O *o, V *p, f32 r)",clean
 8027c0b8,FUN_8027c0b8,char *fn_8027c0b8(char *arg0),clean
 8027c130,FUN_8027c130,"s32 fn_8027c130(s32 arg0, s16 arg1)",clean
@@ -1735,31 +1688,31 @@ addr,name,signature,cls
 8027c578,Ent_UNKNOWN_192_OnDisable,void fn_8027c578(void),clean
 8027c598,FUN_8027c598,void fn_8027c598(char *r3),clean
 8027c5c8,FUN_8027c5c8,void fn_8027c5c8(char *r3),clean
-8027c6e0,fn_8027c6e0,"void fn_8027c6e0(O *o, u16 key, const Cfg *cfg)",hacked
+8027c6e0,fn_8027c6e0,"void fn_8027c6e0(O *o, u16 key, const Cfg *cfg)",clean
 8027c974,fn_8027c974,void fn_8027c974(S *s),clean
 8027ca44,CL_8027ca44,void fn_8027ca44(char *p),clean
 8027cad8,fn_8027cad8,"void fn_8027cad8(O *o, void *a, float f)",clean
 8027cba8,FUN_8027cba8,void fn_8027cba8(s32 arg0),clean
-8027cc6c,fn_8027cc6c,"void fn_8027cc6c(O *o, Q *q, const R *r)",hacked
-8027cce8,idx_8027cce8,void idx_8027cce8(Item *it),hacked
+8027cc6c,fn_8027cc6c,"void fn_8027cc6c(O *o, Q *q, const R *r)",clean
+8027cce8,idx_8027cce8,void idx_8027cce8(Item *it),clean
 8027cd08,fn_8027cd08,"void fn_8027cd08(struct Obj *o, const struct V4 *pos, void *p3)",clean
 8027ceb4,fn_8027ceb4,"void fn_8027ceb4(struct Obj *o, const struct V4 *pos, void *p3)",clean
-8027d060,fn_8027d060,"void fn_8027d060(Mote *m, const V3 *at, V3 pos, V3 dir, Style st, System *sys)",hacked
+8027d060,fn_8027d060,"void fn_8027d060(Mote *m, const V3 *at, V3 pos, V3 dir, Style st, System *sys)",clean
 8027d200,fn_8027d200,"int fn_8027d200(S *s, u8 en, char *list, float dt)",hacked
 8027d5d8,FUN_8027d5d8,"s32 fn_8027d5d8(s32 arg0, s16 arg1)",clean
 8027d614,FUN_8027d614,"s32 fn_8027d614(s32 arg0, s16 arg1)",clean
-8027d904,fn_8027d904,"void fn_8027d904(S8027d904 *o, u16 key, const C8027d904 *cfg)",hacked
+8027d904,fn_8027d904,"void fn_8027d904(S8027d904 *o, u16 key, const C8027d904 *cfg)",clean
 8027db98,FUN_8027db98,void fn_8027db98(char *arg0),clean
 8027dc18,fn_8027dc18,void fn_8027dc18(char *s),clean
 8027dcb0,fn_8027dcb0,"void fn_8027dcb0(O *o, int a, float f)",clean
 8027ddbc,FUN_8027ddbc,void fn_8027ddbc(s32 arg0),clean
 8027dde0,fn_8027dde0,"void fn_8027dde0(O *o, int a, Tb *t, const Q *q)",clean
-8027deb4,fn_8027deb4,"R80194d78 fn_8027deb4(S8027deb4 *q, const V8027deb4 *v, const W8027deb4 *w)",hacked
+8027deb4,fn_8027deb4,"R80194d78 fn_8027deb4(S8027deb4 *q, const V8027deb4 *v, const W8027deb4 *w)",clean
 8027df64,fn_8027df64,"void fn_8027df64(O *o, const V4 *s, int a, int b)",hacked
 8027dfa8,FUN_8027dfa8,"s32 fn_8027dfa8(s32 arg0, s32 arg1, s32 arg2)",clean
-8027dfec,FUN_8027dfec,"void fn_8027dfec(int r3, int r4)",clean
-8027e064,fn_8027e064,"void fn_8027e064(Smoke *s, const V3 *pos, const V3 *vel, char *owner)",hacked
-8027e3a0,fn_8027e3a0,"int fn_8027e3a0(Particle *p, u8 spin, System *s, f32 dt)",hacked
+8027dfec,fn_8027dfec,"void fn_8027dfec(O *o, char *list)",clean
+8027e064,fn_8027e064,"void fn_8027e064(Smoke *s, const V3 *pos, const V3 *vel, char *owner)",clean
+8027e3a0,fn_8027e3a0,"int fn_8027e3a0(Particle *p, u8 spin, System *s, f32 dt)",clean
 8027e558,FUN_8027e558,char *fn_8027e558(char *arg0),clean
 8027e5c0,FUN_8027e5c0,"s32 fn_8027e5c0(s32 arg0, s16 arg1)",clean
 8027e600,FUN_8027e600,"s32 fn_8027e600(s32 arg0, s16 arg1)",clean
@@ -1794,75 +1747,67 @@ addr,name,signature,cls
 80280f9c,FUN_80280f9c,"void fn_80280f9c(char *arg0, const char *arg1, s32 arg2, s32 arg3, const char *arg4, f32 farg0)",clean
 80280ff4,fn_80280ff4,"void fn_80280ff4(S80280ff4 *l, int *ip)",clean
 80281200,FUN_80281200,"s32 fn_80281200(s32 arg0, s16 arg1)",clean
+80281240,fn_80281240,"u8 fn_80281240(Ring *p, int id, f32 dt)",clean
 80281778,FUN_80281778,void fn_80281778(char *p),clean
 8028180c,FUN_8028180c,void fn_8028180c(char *p),clean
 80281868,FUN_80281868,void fn_80281868(char *arg0),clean
 80281874,fn_80281874,"void fn_80281874(S *p, int cap)",clean
 802819b0,fn_802819b0,"void fn_802819b0(struct S *p, int a, f32 x)",clean
-80281a38,FUN_80281a38,"int FUN_80281a38(S_80281a38 *s, const V4 *v, int type, u8 flag)",hacked
+80281a38,FUN_80281a38,"int FUN_80281a38(S_80281a38 *s, const V4 *v, int type, u8 flag)",clean
 80281af8,FUN_80281af8,"void fn_80281af8(char *arg0, s32 arg1)",clean
 80281b08,rm,"void rm(S_80281b08 *s, int h)",clean
 80281b8c,FUN_80281b8c,void fn_80281b8c(void),clean
 80281d5c,FUN_80281d5c,"s32 fn_80281d5c(s32 arg0, s16 arg1)",clean
-80281d9c,FUN_80281d9c,"int fn_80281d9c(int r3, int r4)",clean
-80281e18,fn_80281e18,"O *fn_80281e18(O *o, f32 a, f32 b, f32 c, f32 d, f32 e)",hacked
-802822dc,FUN_802822dc,int fn_802822dc(int r3),clean
-80282320,chk,"u8 fn_80282320(T *t, f32 *out, u8 *flag)",hacked
+80282320,chk,"u8 fn_80282320(T *t, f32 *out, u8 *flag)",clean
 802823d8,fn_802823d8,void fn_802823d8(T *t),clean
 802827e0,fn_802827e0,void fn_802827e0(T *t),clean
-80282988,fn_80282988,void fn_80282988(T *t),hacked
-80282f1c,fn_80282f1c,u8 fn_80282f1c(O *o),hacked
+80282988,fn_80282988,void fn_80282988(Strike *s),clean
+80282f1c,fn_80282f1c,u8 fn_80282f1c(O *o),clean
 80283760,fn_80283760,void fn_80283760(T *t),clean
 8028396c,fn_8028396c,void fn_8028396c(O *o),clean
 80283d80,fn_80283d80,void fn_80283d80(T80283d80 *t),clean
 80283e90,dtor,Der *fn_80283e90(Der *p),clean
 80283f64,fn_80283f64,void fn_80283f64(O *o),clean
 802841f4,fn_802841f4,void fn_802841f4(T *t),clean
+80284404,fn_80284404,void fn_80284404(O80284404 *o),clean
 802847b0,rec_find,"u32 fn_802847b0(O *o, f32 f)",clean
 80284828,fn_80284828,void fn_80284828(T80284828 *t),clean
 80284928,ctor_gen_80284928,char *fn_80284928(char *p),clean
 80284990,fn80284990b,void fn_80284990(char *t),clean
 802849ec,fn_802849ec,"u8 fn_802849ec(T *t, V3 *a, V3 *b)",clean
 80284c68,mtx,"void fn_80284c68(T *t, const f32 *p)",clean
-80284d90,fn_80284d90,"void fn_80284d90(O *o, int a)",hacked
+80284d90,fn_80284d90,"void fn_80284d90(Faller *f, int harm)",clean
 80284f88,init,void fn_80284f88(char *p),clean
-80285058,FUN_80285058,void fn_80285058(int r3),clean
 8028509c,FUN_8028509c,"void fn_8028509c(char *arg0, s32 arg1)",clean
 802850a4,fn802850a4,s32 fn_802850a4(char *p),clean
-802850e4,FUN_802850e4,"void fn_802850e4(int r3, int r4)",clean
-80285174,FUN_80285174,"void fn_80285174(int r3, int r4)",clean
-80285204,FUN_80285204,int fn_80285204(int r3),clean
 8028527c,fn_8028527c,void fn_8028527c(u8 *p),clean
-802852f0,fn_802852f0,"T *fn_802852f0(T *t, O *o)",hacked
 80285488,fn_80285488,void fn_80285488(T *t),clean
 802856d4,fn_802856d4,"void fn_802856d4(O *o, V4 *out)",clean
 80285790,fn_80285790,void fn_80285790(T80285790 *t),clean
 80285890,fn_80285890,Mid *fn_80285890(Mid *p),clean
-80285940,fn_80285940,"T *fn_80285940(T *t, O *o)",hacked
-80285af4,fn_80285af4,void fn_80285af4(T *t),hacked
+80285af4,fn_80285af4,void fn_80285af4(T *t),clean
 802860cc,fn_802860cc,void fn_802860cc(T802860cc *t),clean
 802861cc,ctor_gen_802861cc,char *fn_802861cc(char *p),clean
-80286254,g,"T *fn_80286254(T *t, O *o)",hacked
 80286400,sw,void fn_80286400(T *t),clean
 80286480,fn_80286480,void fn_80286480(T80286480 *t),clean
 80286580,arity_80286580,int fn_80286580(int r3),clean
-80287000,FUN_80287000,void fn_80287000(int r3),clean
+80286788,fn_80286788,void fn_80286788(T *t),clean
 80287038,fn_80287038,void fn_80287038(T80287038 *t),clean
 80287138,ctor_gen2_80287138,char *fn_80287138(char *p),clean
-802871e0,fn_802871e0,"T *fn_802871e0(T *t, O *o)",hacked
 8028738c,fn8028738ca,void fn_8028738c(char *p),clean
 802873d8,arity_802873d8,int fn_802873d8(int r3),clean
 8028770c,fn_8028770c,O *fn_8028770c(O *p),clean
-80287854,fn_80287854,void fn_80287854(int r3),hacked
+80287854,fn_80287854,void fn_80287854(S *s),clean
 80287a3c,FUN_80287a3c,void fn_80287a3c(char *arg0),clean
 80287a78,upd,void fn_80287a78(T *t),clean
+80287b88,fn_80287b88,void fn_80287b88(T *t),clean
 8028801c,upd,void fn_8028801c(T *t),clean
 80288158,fn_80288158,void fn_80288158(T *t),clean
 802882e0,fn_802882e0,void fn_802882e0(T *t),clean
 802885cc,FUN_802885cc,"s32 fn_802885cc(s32 arg0, s16 arg1)",clean
 80288628,FUN_80288628,"char *fn_80288628(char *arg0, s16 arg1)",clean
 80288768,FUN_80288768,"char *fn_80288768(char *arg0, s16 arg1)",clean
-802887c8,fn_802887c8,"void fn_802887c8(O *o, u16 key, const Cfg *cfg)",hacked
+802887c8,fn_802887c8,"void fn_802887c8(O *o, u16 key, const Cfg *cfg)",clean
 80288a80,clr,void clr(Arr *a),clean
 80288b84,fnH4_88b84_a,void fn_80288b84(char *s),clean
 80288c1c,fn_80288c1c,"void fn_80288c1c(struct S *p, int a, f32 x)",clean
@@ -1870,7 +1815,6 @@ addr,name,signature,cls
 80288cfc,fn_80288cfc (catalogue: g),"void fn_80288cfc(S80288cfc *p, int idx)",clean
 80288dac,fn_80288dac,"void fn_80288dac(S *s, C *c, const M *m)",clean
 80288e24,FUN_80288e24,void fn_80288e24(void),clean
-80288e44,FUN_80288e44,"void fn_80288e44(int r3, int r4)",clean
 80288e9c,spawn,"void fn_80288e9c(char *s, s32 a4, s32 a5)",clean
 80288f58,fnH4_88f58_b,"void fn_80288f58(char *s, s32 a4, s32 a5)",clean
 80289014,fnH4_89014_b,"void fn_80289014(char *s, s32 a4, s32 a5)",clean
@@ -1879,13 +1823,13 @@ addr,name,signature,cls
 80289694,FUN_80289694,"s32 fn_80289694(s32 arg0, s16 arg1)",clean
 802896d0,FUN_802896d0,"s32 fn_802896d0(s32 arg0, s16 arg1)",clean
 802899e8,init,int fn_802899e8(int a),clean
-80289afc,FUN_80289afc,void fn_80289afc(void),clean
+80289afc,fn_80289afc,void fn_80289afc(void),clean
 80289b50,fn_80289b50,int fn_80289b50(void *file),clean
 80289e60,FUN_80289e60,s32 fn_80289e60(void),clean
 80289ef0,size,u32 fn_80289ef0(void),clean
 80289f74,layout,int fn_80289f74(u8 *buf),clean
-8028a0d4,fn_8028a0d4,"void fn_8028a0d4(int r, void *fi)",hacked
-8028a250,fn_8028a250,int fn_8028a250(int f),hacked
+8028a0d4,fn_8028a0d4,"void fn_8028a0d4(long result, void *file)",clean
+8028a250,fn_8028a250,BOOL fn_8028a250(BOOL loop),clean
 8028a3d0,FUN_8028a3d0,void fn_8028a3d0(void),clean
 8028a3e4,FUN_8028a3e4,void fn_8028a3e4(void),clean
 8028a3f8,reset,int fn_8028a3f8(void),clean
@@ -1899,16 +1843,14 @@ addr,name,signature,cls
 8028acfc,fn_8028acfc,void fn_8028acfc(void),clean
 8028ae88,FUN_8028ae88,void fn_8028ae88(void),clean
 8028afa0,fn_8028afa0,void fn_8028afa0(RM *rm),clean
-8028b458,fn_8028b458,"void fn_8028b458(void *yi, void *ui, void *vi, short x, short y, short w, short h, short sx, short sy)",hacked
-8028b648,FUN_8028b648,void FUN_8028b648(T_8028b648 *o),hacked
-8028bbcc,FUN_8028bbcc,void fn_8028bbcc(int r3),clean
+8028b458,fn_8028b458,"void fn_8028b458(void *yImage, void *uImage, void *vImage, s16 x, s16 y, s16 w, s16 h, s16 dw, s16 dh)",clean
+8028b648,FUN_8028b648,void FUN_8028b648(T_8028b648 *o),clean
+8028b790,fn_8028b790,void fn_8028b790(O *o),clean
 8028bbe0,FUN_8028bbe0,"void fn_8028bbe0(char *arg0, const char *arg1, f32 farg0)",clean
 8028bc64,FUN_8028bc64,"void FUN_8028bc64(P *p, int i)",clean
-8028c148,Ent_TYPE_66_vm31,"int fn_8028c148(int r3, int r4)",clean
 8028c208,Ent_BREAKPOINT_init,"void fn_8028c208(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, s32 arg7, s32 arg_sp8, s32 arg_spC, s32 arg_sp10, s32 arg_sp14, s32 arg_sp18, s32 arg_sp1C, s32 arg_sp20, s32 arg_sp24, s32 arg_sp28)",clean
 8028c328,Ent_TYPE_66_vm4,void fn_8028c328(char *arg0),clean
 8028c374,Ent_TYPE_66_vm5,void fn_8028c374(char *arg0),clean
-8028c3ac,Ent_TYPE_66_Trigger,void fn_8028c3ac(int r3),clean
 8028c45c,fn_8028c45c,void fn_8028c45c(T *t),clean
 8028ca80,Ent_TYPE_66_vm7,void fn_8028ca80(void),clean
 8028caa0,Ent_TYPE_66_vm8,void fn_8028caa0(void),clean
@@ -1919,17 +1861,14 @@ addr,name,signature,cls
 8028cb60,arity_8028cb60,void fn_8028cb60(int r3),clean
 8028cc0c,FUN_8028cc0c,void fn_8028cc0c(s32 arg0),clean
 8028cd94,Ent_TYPE_66_vm35,"char *fn_8028cd94(char *arg0, char *arg1)",clean
-8028cdf8,Ent_TYPE_66_vm36,"int fn_8028cdf8(int r3, int r4, int r5)",clean
-8028d008,Ent_TYPE_101_vm31,"int fn_8028d008(int r3, int r4)",clean
 8028d0e0,fnH4_8d0e0_a,"void fn_8028d0e0(char *o, const char *src, char *a5, char *a6)",clean
 8028d178,FUN_8028d178,"void fn_8028d178(char *arg0, s32 arg1)",clean
-8028d190,fn_8028d190,void fn_8028d190(int p3),hacked
+8028d190,fn_8028d190,void fn_8028d190(Screen *s),clean
 8028d224,fn_8028d224,void fn_8028d224(T *t),hacked
 8028d47c,FUN_8028d47c,void fn_8028d47c(char *arg0),clean
 8028d50c,FUN_8028d50c,void fn_8028d50c(char *arg0),clean
 8028d568,fn8028d568,s32 fn_8028d568(u32 x),clean
-8028d758,Ent_TYPE_73_vm31,"int fn_8028d758(int r3, int r4)",clean
-8028d7f4,Ent_TYPE_73_init,"void fn_8028d7f4(char *arg0, s32 arg1)",hacked
+8028d7f4,Ent_TYPE_73_init,"void fn_8028d7f4(char *arg0, s32 arg1)",clean
 8028d84c,Ent_TYPE_73_vm5,void fn_8028d84c(char *arg0),clean
 8028d884,fnH4_8d884_a,void fn_8028d884(char *o),clean
 8028d954,Ent_TYPE_74_vm31,"char *fn_8028d954(char *arg0, s16 arg1)",clean
@@ -1939,8 +1878,6 @@ addr,name,signature,cls
 8028dac0,Ent_UNKNOWN_86_Trigger,void fn_8028dac0(char *arg0),clean
 8028ddb0,Ent_UNKNOWN_150_vm31,"char *fn_8028ddb0(char *arg0, s16 arg1)",clean
 8028de18,Ent_UNKNOWN_150_Trigger,void fn_8028de18(char *arg0),clean
-8028dfd8,Ent_TYPE_199_ctor,void fn_8028dfd8(int r3),clean
-8028e2f0,Ent_TYPE_199_vm4,void fn_8028e2f0(int r3),clean
 8028e338,__OSUnlockSram,int __OSUnlockSram(int commit),clean
 8028e35c,Ent_TYPE_199_Trigger,void fn_8028e35c(s32 arg0),clean
 8028e39c,__OSUnlockSram,int __OSUnlockSram(int commit),clean
@@ -1950,25 +1887,21 @@ addr,name,signature,cls
 8028e644,Ent_TYPE_199_OnEnable,void fn_8028e644(void),clean
 8028e664,Ent_TYPE_199_OnDisable,void fn_8028e664(void),clean
 8028e684,fn_8028e684,void fn_8028e684(T *t),clean
-8028e980,Ent_CHECKPOINT_vm31,"int fn_8028e980(int r3, int r4)",clean
 8028eaf8,fn_8028eaf8,void fn_8028eaf8(T *t),clean
 8028ec88,FUN_8028ec88,void fn_8028ec88(void),clean
 8028ecd4,FUN_8028ecd4,void fn_8028ecd4(void),clean
 8028ece4,FUN_8028ece4,void fn_8028ece4(void),clean
 8028ed08,fn_8028ed08,void fn_8028ed08(T *t),clean
 8028f018,FUN_8028f018,"s32 fn_8028f018(s32 arg0, s16 arg1)",clean
-8028f054,FUN_8028f054,void fn_8028f054(int r3),clean
 8028f0a0,FUN_8028f0a0,void fn_8028f0a0(s32 *arg0),clean
 8028f0ac,start,"void fn_8028f0ac(S *s, P *p)",clean
 8028f1e0,FUN_8028f1e0,"void fn_8028f1e0(s32 *arg0, char *arg1)",clean
 8028f268,fn8028f268a,"s32 fn_8028f268(int a, struct S8f *p)",clean
-8028f28c,FUN_8028f28c,"void fn_8028f28c(int r3, int r4)",clean
 8028f2d4,fn_8028f2d4,"void fn_8028f2d4(T *t, int flag)",clean
 8028f3f0,fn_8028f3f0,void fn_8028f3f0(T8028f3f0 *t),clean
 8028f4f8,FUN_8028f4f8,"void fn_8028f4f8(char *arg0, s32 arg1)",clean
 8028f6a0,EntLoad_TYPE_211_helper1,"void fn_8028f6a0(char *arg0, const char *arg1)",clean
 8028f6dc,FUN_8028f6dc,"bool fn_8028f6dc(char *arg0, VX *arg1)",clean
-8028f754,Ent_TYPE_211_vm31,"int fn_8028f754(int r3, int r4)",clean
 8028f958,FUN_8028f958,"s32 fn_8028f958(char *arg0, s32 arg1, s32 arg2)",clean
 80290134,ptcl_update,"int ptcl_update(Obj *o, float dt)",clean
 80290728,g,void fn_80290728(struct S *p),clean
@@ -1992,7 +1925,7 @@ addr,name,signature,cls
 802914a8,fnH4_914a8_d,void fn_802914a8(char *s),clean
 80291524,g,"void fn_80291524(S *p, int cap)",clean
 80291664,g,"void fn_80291664(struct S *p, f32 x)",clean
-80291728,fn_80291728,"u8 fn_80291728(T *t, f32 dt)",hacked
+80291728,fn_80291728,"u8 fn_80291728(Spawner *t, f32 dt)",clean
 80291920,FUN_80291920,"s32 fn_80291920(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0)",clean
 802919c0,FUN_802919c0,"void fn_802919c0(char *arg0, const char *arg1, s32 arg2, s32 arg3, const char *arg4, f32 farg0)",clean
 80291a18,fn_80291a18,"void fn_80291a18(S80291a18 *l, int *ip)",clean
@@ -2008,10 +1941,10 @@ addr,name,signature,cls
 80292d18,fn_80292d18,"void fn_80292d18(Obj *o, int a)",clean
 802930bc,FUN_802930bc,"s32 fn_802930bc(s32 arg0, s16 arg1)",clean
 802930f8,FUN_802930f8,"char *fn_802930f8(char *arg0, s16 arg1)",clean
-80293170,fn_80293170,"void fn_80293170(O *o, u16 key, const Cfg *cfg)",hacked
+80293170,fn_80293170,"void fn_80293170(O *o, u16 key, const Cfg *cfg)",clean
 802933bc,FUN_802933bc,void fn_802933bc(char *arg0),clean
 80293424,fnH4_93424_a,void fn_80293424(char *s),clean
-802934bc,fn_802934bc (catalogue: FUN_802934bc),"void fn_802934bc(S802934bc *p, u8 a, f32 b)",hacked
+802934bc,fn_802934bc (catalogue: FUN_802934bc),"void fn_802934bc(S802934bc *p, u8 a, f32 b)",clean
 802935a4,FUN_802935a4,void fn_802935a4(s32 arg0),clean
 802935c8,fn_802935c8,"void fn_802935c8(S *p, int idx)",clean
 802936a8,fn_802936a8,"void fn_802936a8(S *s, C *c, const M *m)",clean
@@ -2029,7 +1962,7 @@ addr,name,signature,cls
 80294068,__DSP_debug_printf,"void __DSP_debug_printf(const char* fmt, ...)",clean
 802940b8,__OSFPRInit,ASM void __OSFPRInit(void),clean
 802941e0,OSGetConsoleType,u32 OSGetConsoleType(),clean
-80294244,OSInit,void OSInit(void),hacked
+80294244,OSInit,void OSInit(void),clean
 80294724,OSExceptionInit,void OSExceptionInit(void),clean
 802949cc,__OSSetExceptionHandler,"__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler)",clean
 802949e8,__OSGetExceptionHandler,__OSExceptionHandler __OSGetExceptionHandler(__OSException exception),clean
@@ -2081,11 +2014,11 @@ addr,name,signature,cls
 80296bdc,OSSetErrorHandler,"OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler)",clean
 80296df4,__OSUnhandledException,"void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar)",clean
 802970dc,PackArgs,"int PackArgs(void* addr, s32 argc, char** argv)",clean
-802972a0,ReadDisc,"void ReadDisc(void* addr, s32 length, s32 offset)",hacked
+802972a0,ReadDisc,"void ReadDisc(void* addr, s32 length, s32 offset)",clean
 80297318,__OSGetExecParams,void __OSGetExecParams(OSExecParams* params),hacked
-80297358,GetApploaderPosition,int GetApploaderPosition(void),hacked
-8029741c,__OSBootDolSimple,"void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* regionEnd, BOOL argsUseDefault, s32 argc, char** argv)",hacked
-802978a0,__OSBootDol,"void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv)",hacked
+80297358,GetApploaderPosition,int GetApploaderPosition(void),clean
+8029741c,__OSBootDolSimple,"void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* regionEnd, BOOL argsUseDefault, s32 argc, char** argv)",clean
+802978a0,__OSBootDol,"void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv)",clean
 80297a3c,GetFontCode,"int GetFontCode(u16 encode, u16 code)",clean
 80297bb0,OSGetFontEncode,u16 OSGetFontEncode(void),clean
 80297c14,ParseStringS,"char* ParseStringS(u16 encode, const unsigned char* string, OSFontHeader** pfont, int* pfontCode)",clean
@@ -2108,7 +2041,7 @@ addr,name,signature,cls
 80298a28,__OSCheckDeadLock,int __OSCheckDeadLock(OSThread* thread),clean
 80298a60,__OSCheckMutexes,int __OSCheckMutexes(OSThread* thread),clean
 80298ad4,__OSReboot,"void __OSReboot(u32 resetCode, u32 bootDol)",clean
-80298b44,FUN_80298b44,"void fn_80298b44(s32 *arg0, s32 *arg1)",hacked
+80298b44,FUN_80298b44,"void fn_80298b44(int *outA, int *outB)",clean
 80298b58,OSRegisterResetFunction,void OSRegisterResetFunction(OSResetFunctionInfo* info),clean
 80298bdc,__OSCallResetFunctions,int __OSCallResetFunctions(BOOL final),clean
 80298c84,Reset,ASM static void Reset(register s32 resetCode),clean
@@ -2122,7 +2055,7 @@ addr,name,signature,cls
 80298cf0,Reset,ASM static void Reset(register s32 resetCode),clean
 80298cf4,KillThreads,void KillThreads(),clean
 80298d5c,__OSDoHotReset,void __OSDoHotReset(s32 code),clean
-80298da4,OSResetSystem,"void OSResetSystem(BOOL reset, u32 resetCode, BOOL forceMenu)",hacked
+80298da4,OSResetSystem,"void OSResetSystem(BOOL reset, u32 resetCode, BOOL forceMenu)",clean
 80298fa4,fn_80298fa4,u32 fn_80298fa4(void),hacked
 80298fdc,__OSResetSWInterruptHandler,"void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
 802990d0,OSGetResetButtonState,BOOL OSGetResetButtonState(),clean
@@ -2134,7 +2067,7 @@ addr,name,signature,cls
 802996d4,UnlockSram,"BOOL UnlockSram(BOOL commit, u32 offset)",clean
 80299a10,__OSUnlockSram,BOOL __OSUnlockSram(BOOL commit),clean
 80299a34,__OSUnlockSramEx,BOOL __OSUnlockSramEx(BOOL commit),clean
-80299a58,FUN_80299a58,s32 fn_80299a58(void),hacked
+80299a58,FUN_80299a58,s32 fn_80299a58(void),clean
 80299a68,OSGetSoundMode,u32 OSGetSoundMode(),clean
 80299ae8,OSGetProgressiveMode,u32 OSGetProgressiveMode(),clean
 80299b58,OSSetProgressiveMode,void OSSetProgressiveMode(u32 mode),clean
@@ -2147,12 +2080,12 @@ addr,name,signature,cls
 80299f1c,OSSetGbsMode,void OSSetGbsMode(u16 mode),clean
 80299ff4,__OSInitSystemCall,void __OSInitSystemCall(),clean
 8029a05c,__OSThreadInit,void __OSThreadInit(),clean
-8029a1b4,FUN_8029a1b4,void fn_8029a1b4(char *arg0),hacked
+8029a1b4,FUN_8029a1b4,void fn_8029a1b4(char *arg0),clean
 8029a1c4,OSGetCurrentThread,OSThread* OSGetCurrentThread(),clean
 8029a1d0,OSDisableScheduler,s32 OSDisableScheduler(),clean
 8029a210,OSEnableScheduler,s32 OSEnableScheduler(),clean
-8029a250,FUN_8029a250,void fn_8029a250(char *arg0),hacked
-8029a2b8,FUN_8029a2b8,int fn_8029a2b8(int r3),hacked
+8029a250,FUN_8029a250,void fn_8029a250(OSThread *c),clean
+8029a2b8,fn_8029a2b8,s32 fn_8029a2b8(Thread *thread),clean
 8029a2f4,SetEffectivePriority,"OSThread* SetEffectivePriority(OSThread* thread, OSPriority priority)",clean
 8029a4b4,SelectThread,OSThread* SelectThread(BOOL yield),clean
 8029a6dc,__OSReschedule,void __OSReschedule(),clean
@@ -2184,14 +2117,14 @@ addr,name,signature,cls
 8029cc3c,AXARTPitchEnv,void AXARTPitchEnv(AXART_PITCH_ENV* articulator),clean
 8029cc98,AXARTPitchEnv,void AXARTPitchEnv(AXART_PITCH_ENV* articulator),clean
 8029ccf4,AXARTLfo,void AXARTLfo(AXART_LFO* lfo),hacked
-8029cda8,FUN_8029cda8,void fn_8029cda8(f32 farg0),hacked
-8029cdb0,FUN_8029cdb0,void fn_8029cdb0(f32 farg0),hacked
+8029cda8,FUN_8029cda8,void fn_8029cda8(f32 farg0),clean
+8029cdb0,FUN_8029cdb0,void fn_8029cdb0(f32 farg0),clean
 8029cdb8,AXART3DSound,void AXART3DSound(AXART_3D* articulator),hacked
 8029cf3c,AXARTLpf,"void AXARTLpf(AXART_LPF* articulator, AXVPB* voice)",clean
 8029cfc4,PSMTXIdentity,void PSMTXIdentity(__REGISTER Mtx m),clean
 8029d0bc,PSMTXTrans,"void PSMTXTrans(__REGISTER Mtx m, __REGISTER f32 xT, __REGISTER f32 yT, __REGISTER f32 zT)",clean
 8029d0f0,PSMTXScale,"void PSMTXScale(__REGISTER Mtx m, __REGISTER f32 xS, __REGISTER f32 yS, __REGISTER f32 zS)",clean
-8029d118,C_MTXLookAt,"void C_MTXLookAt(Mtx m, const Point3d* camPos, const Vec* camUp, const Point3d* target)",hacked
+8029d118,C_MTXLookAt,"void C_MTXLookAt(Mtx m, const Point3d* camPos, const Vec* camUp, const Point3d* target)",clean
 8029d2f8,C_MTXFrustum,"void C_MTXFrustum(Mtx44 m, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6)",clean
 8029d394,C_MTXOrtho,"void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f)",clean
 8029d42c,PSVECNormalize,"void PSVECNormalize(const register Vec* vec1, register Vec* ret)",clean
@@ -2232,12 +2165,12 @@ addr,name,signature,cls
 8029ed54,cbForStateReadingFST,void cbForStateReadingFST(u32 intType),clean
 8029edd4,cbForStateError,void cbForStateError(u32 intType),clean
 8029ee80,stateTimeout,void stateTimeout(),clean
-8029eeb4,TRKNubWelcome,void TRKNubWelcome(void),clean
-8029eedc,CategorizeError,u32 CategorizeError(u32 error),hacked
+8029eeb4,stateGettingError,void stateGettingError(),clean
+8029eedc,CategorizeError,u32 CategorizeError(u32 error),clean
 8029ef90,cbForStateGettingError,void cbForStateGettingError(u32 intType),clean
 8029f1f4,cbForUnrecoveredError,void cbForUnrecoveredError(u32 intType),clean
 8029f250,cbForUnrecoveredErrorRetry,void cbForUnrecoveredErrorRetry(u32 intType),clean
-8029f2d0,TRKNubWelcome,void TRKNubWelcome(void),clean
+8029f2d0,stateGoToRetry,void stateGoToRetry(),clean
 8029f2f8,cbForStateGoToRetry,void cbForStateGoToRetry(u32 intType),clean
 8029f438,stateCheckID,void stateCheckID(),clean
 8029f518,stateCheckID2a,void stateCheckID2a(),clean
@@ -2251,7 +2184,7 @@ addr,name,signature,cls
 8029f928,stateCoverClosed,void stateCoverClosed(),clean
 8029f9fc,stateCoverClosed_CMD,void stateCoverClosed_CMD(DVDCommandBlock* command),clean
 8029fa2c,cbForStateCoverClosed,void cbForStateCoverClosed(u32 intType),clean
-8029fa90,TRKNubWelcome,void TRKNubWelcome(void),hacked
+8029fa90,stateMotorStopped,void stateMotorStopped(),clean
 8029fab8,cbForStateMotorStopped,void cbForStateMotorStopped(u32 intType),clean
 8029fba4,stateReady,void stateReady(),clean
 8029fe8c,stateBusy,void stateBusy(DVDCommandBlock* block),clean
@@ -2268,7 +2201,7 @@ addr,name,signature,cls
 802a0f28,DVDReset,void DVDReset(void),clean
 802a0f6c,DVDGetCommandBlockStatus,s32 DVDGetCommandBlockStatus(const DVDCommandBlock* block),clean
 802a0fb8,DVDGetDriveStatus,s32 DVDGetDriveStatus(void),clean
-802a1064,FUN_802a1064,s32 fn_802a1064(s32 arg0),hacked
+802a1064,FUN_802a1064,int fn_802a1064(int next),clean
 802a1074,DVDResume,void DVDResume(void),clean
 802a10c4,DVDCancelAsync,"int DVDCancelAsync(DVDCommandBlock* block, DVDCBCallback callback)",clean
 802a13ec,cbForReadSync,"void cbForReadSync(s32 result, DVDCommandBlock* block)",clean
@@ -2299,7 +2232,7 @@ addr,name,signature,cls
 802a3440,VIFlush,void VIFlush(void),clean
 802a3570,VISetNextFrameBuffer,void VISetNextFrameBuffer(void* fb),clean
 802a35dc,VISetBlack,void VISetBlack(BOOL isBlack),clean
-802a3658,FUN_802a3658,s32 fn_802a3658(void),hacked
+802a3658,FUN_802a3658,u32 fn_802a3658(void),clean
 802a3660,GetCurrentDisplayPosition,"void GetCurrentDisplayPosition(u32* hct, u32* vct)",clean
 802a369c,getCurrentFieldEvenOdd,u32 getCurrentFieldEvenOdd(),clean
 802a3704,VIGetNextField,u32 VIGetNextField(void),clean
@@ -2308,7 +2241,7 @@ addr,name,signature,cls
 802a38a0,VIGetDTVStatus,u32 VIGetDTVStatus(void),clean
 802a38dc,__VIDisplayPositionToXY,"void __VIDisplayPositionToXY(u32 hcount, u32 vcount, s16* x, s16* y)",clean
 802a3af8,__VIGetCurrentPosition,"void __VIGetCurrentPosition(s16* x, s16* y)",clean
-802a3b58,ClampCircle,"void ClampCircle(s8* px, s8* py, s8 radius, s8 min)",hacked
+802a3b58,ClampCircle,"void ClampCircle(s8* px, s8* py, s8 radius, s8 min)",clean
 802a3d00,PADClampCircle,void PADClampCircle(PADStatus* status),clean
 802a3e0c,UpdateOrigin,void UpdateOrigin(s32 chan),clean
 802a3fb0,PADOriginCallback,"void PADOriginCallback(s32 chan, u32 error, OSContext* context)",clean
@@ -2321,7 +2254,7 @@ addr,name,signature,cls
 802a48a8,PADInit,BOOL PADInit(void),clean
 802a49f8,PADRead,u32 PADRead(PADStatus* status),clean
 802a4cf8,PADControlMotor,"void PADControlMotor(s32 chan, u32 command)",clean
-802a4db0,PADSetSpec,void PADSetSpec(u32 model),hacked
+802a4db0,PADSetSpec,void PADSetSpec(u32 model),clean
 802a5568,OnReset,BOOL OnReset(BOOL f),clean
 802a5624,SamplingHandler,"void SamplingHandler(__OSInterrupt interrupt, OSContext* context)",clean
 802a5684,PADSetSamplingCallback,PADSamplingCallback PADSetSamplingCallback(PADSamplingCallback callback),clean
@@ -2331,7 +2264,7 @@ addr,name,signature,cls
 802a5820,FUN_802a5820,void fn_802a5820(void),clean
 802a5838,FUN_802a5838,void fn_802a5838(void),clean
 802a5850,AIGetDMAStartAddr,u32 AIGetDMAStartAddr(void),clean
-802a586c,AIRegisterDMACallback,AIDCallback AIRegisterDMACallback(AIDCallback callback),hacked
+802a586c,AIRegisterStreamCallback,AISCallback AIRegisterStreamCallback(AISCallback callback),clean
 802a58b0,FUN_802a58b0,void fn_802a58b0(void),clean
 802a58c8,FUN_802a58c8,void fn_802a58c8(s32 arg0),clean
 802a58d4,AISetStreamPlayState,void AISetStreamPlayState(u32 playState),clean
@@ -2364,7 +2297,7 @@ addr,name,signature,cls
 802a7dd4,ARQInit,void ARQInit(),clean
 802a7e44,ARQPostRequest,"void ARQPostRequest(ARQRequest* task, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length, ARQCallback callback)",clean
 802a7fa0,FUN_802a7fa0,void fn_802a7fa0(s32 arg0),clean
-802a7fc0,__OSLockSram,OSSram* __OSLockSram(),hacked
+802a7fc0,AXInit,void AXInit(void),clean
 802a7fe4,AXInitEx,void AXInitEx(u32 outputBufferMode),clean
 802a8030,AXQuit,void AXQuit(void),clean
 802a8064,__AXGetStackHead,AXVPB* __AXGetStackHead(u32 priority),clean
@@ -2372,7 +2305,7 @@ addr,name,signature,cls
 802a80f0,__AXInitVoiceStacks,void __AXInitVoiceStacks(void),clean
 802a81a4,__AXInitVoiceStacks,void __AXInitVoiceStacks(void),clean
 802a8258,__AXPushFreeStack,void __AXPushFreeStack(AXVPB* p),clean
-802a8278,__AXPushCallbackStack,void __AXPushCallbackStack(AXVPB* p),hacked
+802a8278,__AXPushCallbackStack,void __AXPushCallbackStack(AXVPB* p),clean
 802a8288,__AXPopCallbackStack,AXVPB* __AXPopCallbackStack(void),clean
 802a82a4,__AXRemoveFromStack,void __AXRemoveFromStack(AXVPB* p),clean
 802a8338,AXFreeVoice,void AXFreeVoice(AXVPB* p),clean
@@ -2409,7 +2342,7 @@ addr,name,signature,cls
 802a9904,__AXPrintStudio,void __AXPrintStudio(void),clean
 802a9cfc,FUN_802a9cfc,void fn_802a9cfc(void),clean
 802a9d28,FUN_802a9d28,void fn_802a9d28(void),clean
-802a9d2c,__AXDepopVoice,void __AXDepopVoice(AXPB* p),hacked
+802a9d2c,__AXDepopVoice,void __AXDepopVoice(AXPB* p),clean
 802a9dc0,FUN_802a9dc0,s32 fn_802a9dc0(void),clean
 802a9dc8,__AXServiceVPB,void __AXServiceVPB(AXVPB* pvpb),clean
 802aa514,__AXSyncPBs,void __AXSyncPBs(u32 lessDlpfycles),clean
@@ -2435,8 +2368,8 @@ addr,name,signature,cls
 802abd58,MIXSetPan,"void MIXSetPan(AXVPB* p, int pan)",clean
 802abdc4,MIXSetSPan,"void MIXSetSPan(AXVPB* p, int span)",clean
 802abe30,MIXUpdateSettings,void MIXUpdateSettings(void),clean
-802aceac,FUN_802aceac,s32 fn_802aceac(void),hacked
-802acebc,FUN_802acebc,s32 fn_802acebc(void),hacked
+802aceac,FUN_802aceac,s32 fn_802aceac(void),clean
+802acebc,FUN_802acebc,s32 fn_802acebc(void),clean
 802acecc,DSPReadMailFromDSP,u32 DSPReadMailFromDSP(),clean
 802acee4,DSPSendMailToDSP,void DSPSendMailToDSP(u32 mail),clean
 802acef8,DSPInit,void DSPInit(),clean
@@ -2448,7 +2381,7 @@ addr,name,signature,cls
 802ad18c,__DSPHandler,"void __DSPHandler(__OSInterrupt intr, OSContext* context)",clean
 802ad5b0,__DSP_exec_task,"void __DSP_exec_task(DSPTaskInfo* curr, DSPTaskInfo* next)",clean
 802ad750,__DSP_boot_task,void __DSP_boot_task(DSPTaskInfo* task),clean
-802ad8dc,__DSP_insert_task,void __DSP_insert_task(DSPTaskInfo* task),hacked
+802ad8dc,__DSP_insert_task,void __DSP_insert_task(DSPTaskInfo* task),clean
 802ad97c,__DSP_remove_task,void __DSP_remove_task(DSPTaskInfo* task),clean
 802ada2c,__DTKCallbackForRun,"void __DTKCallbackForRun(s32 result, DVDFileInfo* fileInfo)",clean
 802adab0,__DTKCallbackForPreparePaused,"void __DTKCallbackForPreparePaused(s32 result, DVDFileInfo* fileInfo)",clean
@@ -2457,9 +2390,9 @@ addr,name,signature,cls
 802add84,__DTKCallbackForStop,"void __DTKCallbackForStop(s32 result, DVDCommandBlock* block)",clean
 802addd4,DTKInit,void DTKInit(void),clean
 802ade4c,DTKQueueTrack,"u32 DTKQueueTrack(char* fileName, DTKTrack* track, u32 eventMask, DTKCallback callback)",clean
-802adf68,FUN_802adf68,void fn_802adf68(s32 arg0),hacked
+802adf68,FUN_802adf68,void fn_802adf68(s32 arg0),clean
 802adf70,DTKSetState,int DTKSetState(u32 state),clean
-802ae160,FUN_802ae160,s32 fn_802ae160(void),hacked
+802ae160,FUN_802ae160,unsigned int fn_802ae160(void),clean
 802ae168,DTKSetVolume,"void DTKSetVolume(u8 left, u8 right)",clean
 802ae1b4,__CARDSyncCallback,"void __CARDSyncCallback(s32 channel, s32 result)",clean
 802ae1e8,__CARDExtHandler,"void __CARDExtHandler(s32 channel, OSContext* context)",clean
@@ -2478,11 +2411,11 @@ addr,name,signature,cls
 802aeffc,__CARDWritePage,"s32 __CARDWritePage(s32 chan, CARDCallback callback)",clean
 802af138,__CARDEraseSector,"s32 __CARDEraseSector(s32 chan, u32 addr, CARDCallback callback)",clean
 802af248,CARDInit,void CARDInit(),clean
-802af2f4,FUN_802af2f4,u16 fn_802af2f4(void),hacked
+802af2f4,FUN_802af2f4,u16 fn_802af2f4(void),clean
 802af2fc,__CARDSetDiskID,void __CARDSetDiskID(const DVDDiskID* diskID),clean
 802af334,__CARDGetControlBlock,"s32 __CARDGetControlBlock(s32 channel, CARDControl** card)",clean
 802af3ec,__CARDPutControlBlock,"s32 __CARDPutControlBlock(CARDControl* card, s32 result)",clean
-802af450,FUN_802af450,s32 fn_802af450(s32 arg0),hacked
+802af450,FUN_802af450,int fn_802af450(int idx),clean
 802af480,CARDFreeBlocks,"s32 CARDFreeBlocks(s32 channel, s32* byteNotUsed, s32* filesNotUsed)",clean
 802af5d0,__CARDSync,s32 __CARDSync(s32 channel),clean
 802af668,OnReset,BOOL OnReset(BOOL f),clean
@@ -2497,13 +2430,13 @@ addr,name,signature,cls
 802b0a10,__CARDRead,"int __CARDRead(s32 channel, u32 addr, s32 length, void* dst, CARDCallback callback)",clean
 802b0a74,BlockWriteCallback,"void BlockWriteCallback(s32 chan, s32 result)",clean
 802b0b5c,__CARDWrite,"s32 __CARDWrite(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback)",clean
-802b0bc4,FUN_802b0bc4,s32 fn_802b0bc4(char *arg0),hacked
+802b0bc4,FUN_802b0bc4,s32 fn_802b0bc4(char *arg0),clean
 802b0bcc,WriteCallback,"void WriteCallback(s32 channel, s32 result)",clean
 802b0ca0,EraseCallback,"void EraseCallback(s32 channel, s32 result)",clean
 802b0d68,__CARDAllocBlock,"s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback)",clean
 802b0e80,__CARDFreeBlock,"s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback)",clean
 802b0f1c,__CARDUpdateFatBlock,"s32 __CARDUpdateFatBlock(s32 channel, CARDFatBlock* fat, CARDCallback callback)",clean
-802b0fc8,FUN_802b0fc8,s32 fn_802b0fc8(char *arg0),hacked
+802b0fc8,FUN_802b0fc8,s32 fn_802b0fc8(char *arg0),clean
 802b0fd0,WriteCallback,"void WriteCallback(s32 channel, s32 result)",clean
 802b10a0,EraseCallback,"void EraseCallback(s32 channel, s32 result)",clean
 802b1168,__CARDUpdateDir,"s32 __CARDUpdateDir(s32 channel, CARDCallback callback)",clean
@@ -2533,7 +2466,7 @@ addr,name,signature,cls
 802b37c8,__CARDGetFileNo,"s32 __CARDGetFileNo(CARDControl* card, char* fileName, s32* outFileNo)",clean
 802b3918,CARDOpen,"s32 CARDOpen(s32 chan, char* fileName, CARDFileInfo* fileInfo)",clean
 802b3a34,CARDClose,s32 CARDClose(CARDFileInfo* fileInfo),clean
-802b3a88,FUN_802b3a88,s32 fn_802b3a88(void),hacked
+802b3a88,FUN_802b3a88,s32 fn_802b3a88(void),clean
 802b3a90,CreateCallbackFat,"void CreateCallbackFat(s32 channel, s32 result)",clean
 802b3bc0,CARDCreateAsync,"s32 CARDCreateAsync(s32 channel, char* fileName, u32 size, CARDFileInfo* fileInfo, CARDCallback callback)",clean
 802b3de0,__CARDSeek,"s32 __CARDSeek(CARDFileInfo* fileInfo, s32 length, s32 offset, CARDControl** outCard)",clean
@@ -2556,7 +2489,7 @@ addr,name,signature,cls
 802b5f48,GXCPInterruptHandler,"void GXCPInterruptHandler(s16 p1, OSContext* context)",clean
 802b607c,GXInitFifoBase,"void GXInitFifoBase(GXFifoObj* fifo, void* base, u32 size)",clean
 802b60e8,GXInitFifoPtrs,"void GXInitFifoPtrs(GXFifoObj* fifo, void* readPtr, void* writePtr)",clean
-802b6158,FUN_802b6158,"void fn_802b6158(char *arg0, s32 arg1, s32 arg2)",hacked
+802b6158,FUN_802b6158,"void fn_802b6158(__GXFifoObj *obj, u32 a, u32 b)",clean
 802b6164,GXSetCPUFifo,void GXSetCPUFifo(GXFifoObj* fifo),clean
 802b628c,vi,void fn_802b628c(C *c),clean
 802b642c,GXSaveCPUFifo,void GXSaveCPUFifo(GXFifoObj* fifo),clean
@@ -2570,18 +2503,18 @@ addr,name,signature,cls
 802b6684,__GXWriteFifoIntEnable,"void __GXWriteFifoIntEnable(u8 hiWatermarkEn, u8 loWatermarkEn)",clean
 802b66b4,__GXWriteFifoIntReset,"void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr)",clean
 802b66e4,__GXCleanGPFifo,void __GXCleanGPFifo(void),clean
-802b67e4,FUN_802b67e4,s32 fn_802b67e4(void),hacked
-802b67ec,FUN_802b67ec,s32 fn_802b67ec(void),hacked
-802b67f4,FUN_802b67f4,s32 fn_802b67f4(void),hacked
+802b67e4,FUN_802b67e4,s32 fn_802b67e4(void),clean
+802b67ec,FUN_802b67ec,GXFifoObj *fn_802b67ec(void),clean
+802b67f4,FUN_802b67f4,s32 fn_802b67f4(void),clean
 802b67fc,GXSetVtxDesc,"void GXSetVtxDesc(GXAttr attr, GXAttrType type)",clean
 802b6a68,__GXSetVCD,void __GXSetVCD(void),clean
 802b6b24,__GXCalculateVLim,void __GXCalculateVLim(void),clean
-802b6c48,GXClearVtxDesc,void GXClearVtxDesc(void),hacked
+802b6c48,GXClearVtxDesc,void GXClearVtxDesc(void),clean
 802b6c80,GXSetVtxAttrFmt,"void GXSetVtxAttrFmt(GXVtxFmt format, GXAttr attr, GXCompCnt count, GXCompType type, u8 frac)",clean
 802b6edc,GXSetVtxAttrFmtv,"void GXSetVtxAttrFmtv(GXVtxFmt format, GXVtxAttrFmtList* list)",clean
 802b715c,__GXSetVAT,void __GXSetVAT(void),clean
 802b71e4,GXSetArray,"void GXSetArray(GXAttr attr, void* base_ptr, u8 stride)",clean
-802b7228,FUN_802b7228,void fn_802b7228(void),hacked
+802b7228,FUN_802b7228,void fn_802b7228(void),clean
 802b7238,GXSetTexCoordGen2,"void GXSetTexCoordGen2(GXTexCoordID id, GXTexGenType type, GXTexGenSrc src, u32 texMtxIdx, GXBool normalize, u32 dualTexMtxIdx)",clean
 802b74b8,GXSetNumTexGens,void GXSetNumTexGens(u8 count),clean
 802b74f4,GXSetMisc,"void GXSetMisc(GXMiscToken token, u32 val)",clean
@@ -2629,12 +2562,12 @@ addr,name,signature,cls
 802b8aa0,GXCopyDisp,"void GXCopyDisp(void* dest, GXBool doClear)",clean
 802b8c08,GXCopyTex,"void GXCopyTex(void* dest, GXBool doClear)",clean
 802b8d94,GXClearBoundingBox,void GXClearBoundingBox(void),clean
-802b8dcc,FUN_802b8dcc,"void fn_802b8dcc(char *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5)",hacked
-802b8de8,GXInitLightSpot,"void GXInitLightSpot(GXLightObj* lt_obj, f32 cutoff, GXSpotFn spot_func)",hacked
-802b8f78,GXInitLightDistAttn,"void GXInitLightDistAttn(GXLightObj* lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func)",hacked
-802b9048,FUN_802b9048,"void fn_802b9048(char *arg0, f32 farg0, f32 farg1, f32 farg2)",hacked
-802b9058,FUN_802b9058,"void fn_802b9058(char *arg0, f32 farg0, f32 farg1, f32 farg2)",hacked
-802b9074,FUN_802b9074,"void fn_802b9074(char *arg0, s32 *arg1)",hacked
+802b8dcc,FUN_802b8dcc,"void fn_802b8dcc(struct St *o, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f)",clean
+802b8de8,GXInitLightSpot,"void GXInitLightSpot(GXLightObj* lt_obj, f32 cutoff, GXSpotFn spot_func)",clean
+802b8f78,GXInitLightDistAttn,"void GXInitLightDistAttn(GXLightObj* lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func)",clean
+802b9048,FUN_802b9048,"void fn_802b9048(char *arg0, f32 farg0, f32 farg1, f32 farg2)",clean
+802b9058,FUN_802b9058,"void fn_802b9058(char *arg0, f32 farg0, f32 farg1, f32 farg2)",clean
+802b9074,FUN_802b9074,"void fn_802b9074(char *arg0, s32 *arg1)",clean
 802b9080,GXLoadLightObjImm,"void GXLoadLightObjImm(const GXLightObj* lt_obj, GXLightID light)",clean
 802b90fc,GXSetChanAmbColor,"void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color)",clean
 802b91e4,GXSetChanMatColor,"void GXSetChanMatColor(GXChannelID chan, GXColor mat_color)",clean
@@ -2644,9 +2577,9 @@ addr,name,signature,cls
 802b9514,__GetImageTileCount,"void __GetImageTileCount(GXTexFmt format, u16 width, u16 height, u32* a, u32* b, u32* c)",clean
 802b95dc,GXInitTexObj,"void GXInitTexObj(GXTexObj* obj, void* imagePtr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode sWrap, GXTexWrapMode tWrap, GXBool useMIPmap)",clean
 802b9828,GXInitTexObjLOD,"void GXInitTexObjLOD(GXTexObj* obj, GXTexFilter minFilter, GXTexFilter maxFilter, f32 minLOD, f32 maxLOD, f32 lodBias, GXBool doBiasClamp, GXBool doEdgeLOD, GXAnisotropy maxAniso)",clean
-802b998c,GXInitTexObjWrapMode,"void GXInitTexObjWrapMode(GXTexObj* obj, GXTexWrapMode sm, GXTexWrapMode tm)",hacked
+802b998c,GXInitTexObjWrapMode,"void GXInitTexObjWrapMode(GXTexObj *obj, GXTexWrapMode sm, GXTexWrapMode tm)",clean
 802b99a8,FUN_802b99a8,s32 fn_802b99a8(char *arg0),clean
-802b99b0,FUN_802b99b0,u8 fn_802b99b0(char *arg0),clean
+802b99b0,fn_802b99b0,u8 fn_802b99b0(Obj *obj),clean
 802b99c8,GXLoadTexObjPreLoaded,"void GXLoadTexObjPreLoaded(GXTexObj* obj, GXTexRegion* region, GXTexMapID map)",clean
 802b9b44,GXLoadTexObj,"void GXLoadTexObj(GXTexObj* obj, GXTexMapID map)",clean
 802b9b98,GXInitTexCacheRegion,"void GXInitTexCacheRegion(GXTexRegion* region, GXBool is32bMIPmap, u32 memEven, GXTexCacheSize sizeEven, u32 memOdd, GXTexCacheSize sizeOdd)",clean
@@ -2659,9 +2592,9 @@ addr,name,signature,cls
 802b9f50,__GXSetTmemConfig,void __GXSetTmemConfig(u32 config),clean
 802ba2a4,GXSetTevIndirect,"void GXSetTevIndirect(GXTevStageID tevStage, GXIndTexStageID texStage, GXIndTexFormat texFmt, GXIndTexBiasSel biasSel, GXIndTexMtxID mtxId, GXIndTexWrap wrapS, GXIndTexWrap wrapT, u8 addPrev, u8 utcLod, GXIndTexAlphaSel alphaSel)",clean
 802ba310,GXSetIndTexCoordScale,"void GXSetIndTexCoordScale(GXIndTexStageID stage, GXIndTexScale scaleS, GXIndTexScale scaleT)",clean
-802ba454,GXSetNumIndStages,void GXSetNumIndStages(u8 nIndStages),hacked
+802ba454,GXSetNumIndStages,void GXSetNumIndStages(u8 nIndStages),clean
 802ba478,GXSetTevDirect,void GXSetTevDirect(GXTevStageID stage),clean
-802ba4c0,FUN_802ba4c0,void fn_802ba4c0(void),hacked
+802ba4c0,FUN_802ba4c0,void fn_802ba4c0(void),clean
 802ba4c4,__GXSetIndirectMask,void __GXSetIndirectMask(u32 mask),clean
 802ba4f4,__GXFlushTextureState,void __GXFlushTextureState(),clean
 802ba518,GXSetTevOp,"void GXSetTevOp(GXTevStageID stage, GXTevMode mode)",clean
@@ -2679,7 +2612,7 @@ addr,name,signature,cls
 802ba9a4,GXSetAlphaCompare,"void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1)",clean
 802ba9e8,GXSetZTexture,"void GXSetZTexture(GXZTexOp op, GXTexFmt format, u32 bias)",clean
 802baa74,GXSetTevOrder,"void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color)",clean
-802bac10,GXSetNumTevStages,void GXSetNumTevStages(u8 nStages),hacked
+802bac10,GXSetNumTevStages,void GXSetNumTevStages(u8 count),clean
 802bac38,GXSetFog,"void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)",clean
 802bae4c,GXSetFogRangeAdj,"void GXSetFogRangeAdj(GXBool enable, u16 center, const GXFogAdjTable *table)",clean
 802baf70,GXSetBlendMode,"void GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op)",clean
@@ -2721,7 +2654,7 @@ addr,name,signature,cls
 802bc6d8,Strcpy,"void Strcpy(char* dst, char* src)",clean
 802bc6f4,Strcmp,"s8 Strcmp(char* str1, char* str2)",clean
 802bc744,FUN_802bc744,int fn_802bc744(int r3),clean
-802bc778,TRKNubMainLoop,void TRKNubMainLoop(void),hacked
+802bc778,TRKNubMainLoop,void TRKNubMainLoop(void),clean
 802bc870,FUN_802bc870,void fn_802bc870(char *arg0),clean
 802bc894,FUN_802bc894,"void fn_802bc894(char *arg0, s32 arg1)",clean
 802bc8ac,TRKPostEvent,DSError TRKPostEvent(TRKEvent* event),clean
@@ -2729,7 +2662,7 @@ addr,name,signature,cls
 802bca40,TRKInitializeEventQueue,DSError TRKInitializeEventQueue(),clean
 802bca98,FUN_802bca98,void fn_802bca98(void),clean
 802bcac0,FUN_802bcac0,s32 fn_802bcac0(void),clean
-802bcae4,TRKInitializeNub,DSError TRKInitializeNub(void),hacked
+802bcae4,TRKInitializeNub,DSError TRKInitializeNub(void),clean
 802bcc30,TRKMessageSend,DSError TRKMessageSend(MessageBuffer* msg),clean
 802bcc74,TRKReadBuffer_ui32,"DSError TRKReadBuffer_ui32(MessageBuffer* buffer, u32* data, int count)",clean
 802bcd64,TRKReadBuffer_ui8,"DSError TRKReadBuffer_ui8(MessageBuffer* buffer, u8* data, int count)",clean
@@ -2793,11 +2726,11 @@ addr,name,signature,cls
 802bfa40,w,"int fn_802bfa40(int a, int b)",clean
 802bfaec,TRKTargetAddExceptionInfo,void TRKTargetAddExceptionInfo(MessageBuffer* b),clean
 802bfb70,TRKTargetAddStopInfo,DSError TRKTargetAddStopInfo(MessageBuffer* b),clean
-802bfbfc,fn_802bfbfc,int fn_802bfbfc(Ev *ev),hacked
+802bfbfc,fn_802bfbfc,int fn_802bfbfc(Ev *ev),clean
 802bfd8c,TRKPostInterruptEvent,void TRKPostInterruptEvent(void),clean
-802bfe38,TRKTargetAccessExtended2,"DSError TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registerStorageSize, BOOL read)",hacked
+802bfe38,TRKTargetAccessExtended2,"DSError TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registerStorageSize, BOOL read)",clean
 802c0270,TRKTargetAccessExtended1,"DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registersLengthPtr, BOOL read)",clean
-802c03e0,TRKTargetAccessFP,"DSError TRKTargetAccessFP(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registersLengthPtr, BOOL read)",hacked
+802c03e0,TRKTargetAccessFP,"DSError TRKTargetAccessFP(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registersLengthPtr, BOOL read)",clean
 802c08ec,TRKTargetAccessDefault,"DSError TRKTargetAccessDefault(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registersLengthPtr, BOOL read)",clean
 802c09e0,TRKTargetReadInstruction,"DSError TRKTargetReadInstruction(void* data, u32 start)",clean
 802c0a2c,TRKTargetAccessMemory,"DSError TRKTargetAccessMemory(void* data, u32 start, size_t* length, MemoryAccessOptions accessOptions, BOOL read)",clean
@@ -2831,7 +2764,7 @@ addr,name,signature,cls
 802c1de0,FUN_802c1de0,void fn_802c1de0(s8 arg0),clean
 802c1dec,w,"int fn_802c1dec(int a, int b, int c)",clean
 802c1ec8,__close_file,"DSIOResult __close_file(u32 handle, u8* buffer, size_t* count, void* ref_con)",clean
-802c1f4c,fn_802c1f4c,"int fn_802c1f4c(const char *name, Modes mode, int *handle)",hacked
+802c1f4c,fn_802c1f4c,"int fn_802c1f4c(const char *name, Modes mode, int *handle)",clean
 802c20c8,w,"int fn_802c20c8(int a, int b, int *p)",clean
 802c217c,w,"int fn_802c217c(int a, int b, int *p)",clean
 802c2230,__close_file,"DSIOResult __close_file(u32 handle, u8* buffer, size_t* count, void* ref_con)",clean
@@ -2862,7 +2795,7 @@ addr,name,signature,cls
 802c2e14,__va_arg,"void* __va_arg(_va_list_struct* list, int type)",clean
 802c2edc,__destroy_global_chain,void __destroy_global_chain(void),clean
 802c2f24,__register_global_object,"void* __register_global_object(void* object, void* destructor, void* regmem)",clean
-802c2f3c,__copy,"void* __copy(char* dest, char* src, size_t size)",hacked
+802c2f3c,__copy,"void* __copy(char* dest, char* src, size_t size)",clean
 802c2f6c,__destroy_new_array,"extern void __destroy_new_array(void* block, ConstructorDestructor dtor)",clean
 802c2fe8,__destroy_arr,"extern void __destroy_arr(void* block, ConstructorDestructor* dtor, size_t size, size_t n)",clean
 802c3060,__construct_array,"extern void __construct_array(void* ptr, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n)",clean
@@ -2899,17 +2832,17 @@ addr,name,signature,cls
 802c5e70,fn_802c5e70,"void fn_802c5e70(const decform *f, decimal *d, double x)",clean
 802c6014,fn_802c6014,"void fn_802c6014(decimal *d, double x)",clean
 802c63c8,fn_802c63c8,"void fn_802c63c8(decimal *z, const decimal *x, const decimal *y)",clean
-802c68c4,fn_802c68c4,"int fn_802c68c4(const decimal *x, const decimal *y)",hacked
-802c69d0,fn_802c69d0,"void fn_802c69d0(decimal *result, long exp)",hacked
+802c68c4,fn_802c68c4,"int fn_802c68c4(const decimal *x, const decimal *y)",clean
+802c69d0,fn_802c69d0,"void fn_802c69d0(decimal *result, long exp)",clean
 802c8154,fn_802c8154,"void fn_802c8154(decimal *result, const decimal *x, const decimal *y)",clean
-802c83cc,fn_802c83cc,"int fn_802c83cc(F *file, char *buff, int mode, unsigned size)",hacked
+802c83cc,fn_802c83cc,"int fn_802c83cc(F *file, char *buff, int mode, unsigned size)",clean
 802c8530,__flush_buffer,"int __flush_buffer(FILE* file, size_t* bytes_flushed)",clean
-802c85f4,FUN_802c85f4,void fn_802c85f4(char *arg0),hacked
+802c85f4,FUN_802c85f4,void fn_802c85f4(FILE *o),clean
 802c8628,fn_802c8628,"int fn_802c8628(const char *s, F *f)",clean
 802c86fc,__put_char,"int __put_char(int c, FILE* stream)",clean
-802c88b4,FUN_802c88b4,void fn_802c88b4(void),hacked
-802c88b8,FUN_802c88b8,void fn_802c88b8(void),hacked
-802c88bc,FUN_802c88bc,void fn_802c88bc(void),hacked
+802c88b4,FUN_802c88b4,void fn_802c88b4(void),clean
+802c88b8,FUN_802c88b8,void fn_802c88b8(void),clean
+802c88bc,FUN_802c88bc,void fn_802c88bc(void),clean
 802c88c0,toupper,int fn_802c88c0(int c),clean
 802c88e4,fn_802c88e4,"size_t fn_802c88e4(const void *ptr, size_t memb_size, size_t num_memb, F *file)",clean
 802c8bf0,fnH4_c8bf0_a,"s32 fn_802c8bf0(void *a, s32 b, s32 c, s32 d)",clean
@@ -2932,8 +2865,8 @@ addr,name,signature,cls
 802c9cd0,__copy_longs_unaligned,"void __copy_longs_unaligned(void* dst, const void* src, size_t n)",clean
 802c9d90,__copy_longs_rev_aligned,"void __copy_longs_rev_aligned(void* dst, const void* src, size_t n)",clean
 802c9e38,__copy_longs_aligned,"void __copy_longs_aligned(void* dst, const void* src, size_t n)",clean
-802c9ef4,FUN_802c9ef4,void fn_802c9ef4(void),hacked
-802c9f04,FUN_802c9f04,void fn_802c9f04(char *arg0),hacked
+802c9ef4,FUN_802c9ef4,void fn_802c9ef4(void),clean
+802c9f04,FUN_802c9f04,void fn_802c9f04(char *arg0),clean
 802c9f14,sprintf,"int sprintf(char* s, const char* format, ...)",clean
 802c9ff4,vsprintf,"int vsprintf(char* s, const char* format, va_list arg)",clean
 802ca06c,vprintf,"int vprintf(const char* pFormat, va_list arg)",clean
@@ -2941,13 +2874,13 @@ addr,name,signature,cls
 802ca1ec,fnH4_ca1ec_a,"s32 fn_802ca1ec(char *s, s32 dummy, u32 arg)",clean
 802ca258,__FileWrite,"void* __FileWrite(void* pFile, const char* pBuffer, size_t char_num)",clean
 802ca2b0,fn_802ca2b0,"int fn_802ca2b0(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, void *arg)",clean
-802caa24,fn_802caa24,"char *fn_802caa24(double num, char *buff, print_format format)",hacked
+802caa24,fn_802caa24,"char *fn_802caa24(double num, char *buff, print_format format)",clean
 802cb140,round_decimal,"void round_decimal(decimal* dec, int new_length)",clean
-802cb26c,double2hex,"char *double2hex(double num, char *buff, print_format format)",hacked
+802cb26c,double2hex,"char *double2hex(double num, char *buff, print_format format)",clean
 802cb5a4,fn_802cb5a4,"char *fn_802cb5a4(long long num, char *buff, print_format format)",clean
 802cb8b8,fn_802cb8b8,"char *fn_802cb8b8(long num, char *buff, print_format format)",clean
 802cbb10,fn_802cbb10,"const char *fn_802cbb10(const char *format_string, void *arg, print_format *format)",clean
-802cc014,sscanf,"int sscanf(const char* buffer, const char* format, ...)",hacked
+802cc014,sscanf,"int sscanf(const char* buffer, const char* format, ...)",clean
 802cc168,fn_802cc168,"int fn_802cc168(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, void *arg)",clean
 802ccb14,fn_802ccb14,"const char *fn_802ccb14(const char *format_string, scan_format *format)",clean
 802cd05c,strstr,"char *fn_802cd05c(const char *str, const char *pat)",clean
@@ -2958,7 +2891,7 @@ addr,name,signature,cls
 802cd2a4,strcat,"char* strcat(char* dst, const char* src)",clean
 802cd2d0,strncpy,"char* strncpy(char* dst, const char* src, size_t n)",clean
 802cd3cc,strlen,size_t strlen(const char* str),clean
-802cd3e8,fn_802cd3e8,double fn_802cd3e8(const char *str),hacked
+802cd3e8,fn_802cd3e8,double fn_802cd3e8(const char *str),clean
 802cd474,__strtold,"f128 __strtold(int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned, int* overflow)",clean
 802ce480,atoi,int atoi(const char* str),clean
 802ce540,fn_802ce540,"unsigned long long fn_802ce540(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *negative, int *overflow)",clean
@@ -3027,7 +2960,7 @@ addr,name,signature,cls
 802d551c,SIInit,void SIInit(void),clean
 802d55d0,__SITransfer,"BOOL __SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes, SICallback callback)",clean
 802d57dc,SIGetStatus,u32 SIGetStatus(s32 chan),clean
-802d5858,SISetCommand,"void SISetCommand(s32 chan, u32 command)",hacked
+802d5858,SISetCommand,"void SISetCommand(s32 chan, u32 command)",clean
 802d586c,SITransferCommands,void SITransferCommands(void),clean
 802d587c,SISetXY,"u32 SISetXY(u32 x, u32 y)",clean
 802d58e8,SIEnablePolling,u32 SIEnablePolling(u32 poll),clean
@@ -3050,16 +2983,16 @@ addr,name,signature,cls
 802d6448,FUN_802d6448,void fn_802d6448(void),clean
 802d644c,FUN_802d644c,void fn_802d644c(void),clean
 802d6450,FUN_802d6450,s32 fn_802d6450(void),clean
-802d6458,fn_802d6458,"s32 fn_802d6458(void *file, void *tileY, void *tileU, void *tileV, void *work)",hacked
+802d6458,fn_802d6458,"s32 fn_802d6458(void *file, void *tileY, void *tileU, void *tileV, void *work)",clean
 802d669c,init,void fn_802d669c(void),clean
 802d66e0,jpg,int fn_802d66e0(void),clean
-802d681c,fn_802d681c,u8 fn_802d681c(void),hacked
+802d681c,fn_802d681c,u8 fn_802d681c(void),clean
 802d6938,__THPReadQuantizationTable,u8 __THPReadQuantizationTable(void),clean
 802d6cf4,__THPReadHuffmanTableSpecification,u8 __THPReadHuffmanTableSpecification(void),clean
-802d6ed4,fn_802d6ed4,void fn_802d6ed4(void),hacked
+802d6ed4,fn_802d6ed4,void fn_802d6ed4(void),clean
 802d6fc4,__THPHuffGenerateCodeTable,void __THPHuffGenerateCodeTable(void),clean
 802d702c,__THPHuffGenerateDecoderTables,void __THPHuffGenerateDecoderTables(u8 tabIndex),clean
-802d71e8,rd16,void fn_802d71e8(void),hacked
+802d71e8,rd16,void fn_802d71e8(void),clean
 802d723c,__THPPrepBitStream,void __THPPrepBitStream(void),clean
 802d7488,fn_802d7488,"void fn_802d7488(u32 a, u32 b, u32 c)",clean
 802d7594,__THPDecompressiMCURow512x448,void __THPDecompressiMCURow512x448(void),clean
@@ -3069,5 +3002,5 @@ addr,name,signature,cls
 802dcbd0,__THPHuffDecodeDCTCompU,"void __THPHuffDecodeDCTCompU(register THPFileInfo* info, THPCoeff* block)",clean
 802dd278,__THPHuffDecodeDCTCompV,"void __THPHuffDecodeDCTCompV(register THPFileInfo* info, THPCoeff* block)",clean
 802dd9c0,THPAudioDecode,"u32 THPAudioDecode(s16* audioBuffer, u8* audioFrame, s32 flag)",clean
-802dde24,fn_802dde24,int fn_802dde24(S *s),hacked
-802ddeb4,FUN_802ddeb4,"void fn_802ddeb4(char *arg0, u8 *arg1)",hacked
+802dde24,fn_802dde24,s32 fn_802dde24(THPAudioDecodeInfo *info),clean
+802ddeb4,FUN_802ddeb4,"void fn_802ddeb4(char *arg0, u8 *arg1)",clean
