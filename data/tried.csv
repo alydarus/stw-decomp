@@ -17,7 +17,6 @@ addr,tries,best,note
 800e4390,19,85.4,"near, 72 -> 81.6 (485/485) with h and e declared at function scope. Open: same transform order as 800e3d24, plus loop register colours"
 8012ed40,21,94.7,not reworked: n2mut job compiling it today; known c/x310 r4/r5 swap (91.7)
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
-8013f990,17,99.4,"clean near 99.4, not recorded (6 words); second try flat: xc4 as named local in 4 places, const ref / bool accessor, whole test in an Allowed(O*, v) inline (1015 w)"
 8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 80192a3c,9,99.2,"flat 99.5. Xbox real twin = 0x16ab30 (xbmap entry 168a30 is the inlined lib loader): order d=x44, ents=x48, x8=0, x0=0; ~75 forms: 24 statement orders x extern/literal zero, early zero local, keys pointer, member function, ClearIds(), LoadLib(ents,res) method, 8 loop forms. Wall: first scheduling pass issues li -1 (ids fill) before stfs x0"

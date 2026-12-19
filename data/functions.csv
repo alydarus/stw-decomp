@@ -3981,7 +3981,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8013ee14,164,FUN_8013ee14,exact,src/game/80100000-801fffff/8013ee14_FUN_8013ee14.cpp,FUN_8013ee14,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8013f0a4,115,ring_cancel_post_2000_b,exact,,ring_cancel_post_2000_b,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 8013f270,456,fn_8013f270,exact,,fn_8013f270,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
-8013f990,1016,FUN_8013f990,nonexact,,,,
+8013f990,1016,FUN_8013f990,exact,,fn_8013f990,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80140970,26,FUN_80140970,exact,,FUN_80140970,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 801409d8,107,ring_cancel_post_2000,exact,,ring_cancel_post_2000,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 80140b84,177,fn_80140b84,exact,,fn_80140b84,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"

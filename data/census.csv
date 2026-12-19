@@ -2615,7 +2615,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800e3bf4,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800e3c68,26,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 800e3cd0,21,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
-800e3d24,411,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=39 sites; unset_read=Reads an unset
+800e3d24,411,0,0,0,0,1,0,0,1,1,0,1,hacked,unnamed+raw,raw_fields=39 sites; unset_read=Reads an unset; steer_inline=review: getter slot() is used once and only moves registers; no evidence (direct read 91.2)
 800e4b24,20,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 800e4b74,27,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 800e4be0,226,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
@@ -3792,7 +3792,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8012e9ec,48,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=20 sites
 8012eaac,118,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8012ec84,47,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=9 sites
-8012ef50,51,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=6 sites; machine_tuned=draft:FP/smN2B7_8012ef50.c
+8012ef50,51,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8012f01c,73,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=24 sites; pseudo_c=2 reg-named vars, 0 goto"
 8012f140,77,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=6 sites; pseudo_c=4 reg-named vars, 0 goto"
 8012f274,87,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
@@ -3963,6 +3963,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8013ee14,164,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 8013f0a4,115,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 8013f270,456,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=47 sites
+8013f990,1016,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=78 sites
 80140970,26,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 801409d8,107,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 80140b84,177,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=38 sites
