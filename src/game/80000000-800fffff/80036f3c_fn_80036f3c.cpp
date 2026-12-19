@@ -46,7 +46,7 @@ struct Fighter {
    Its +0x108 override 80190fb8 compares the argument with the entity held at this+0x194 -> +0x20 and passes it on to
    80191080. */
 struct Class_v8032e4c4 : Class_v80316cf0 {
-    u8 p4[0x138 - 4];
+    u8 p14[0x138 - 0x14];
     V4 pos;
     char following[0x1a8 - 0x148];
 };

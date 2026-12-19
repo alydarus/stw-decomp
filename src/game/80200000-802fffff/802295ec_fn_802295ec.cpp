@@ -11,12 +11,12 @@
 #include "include/entity_iface_803145bc.h"
 
 struct Part_8033a7a4 : Class_v80316cf0 {
-    char pad4[0x20 - 0x4];
+    char pad14[0x20 - 0x14];
     int x20;
 };
 
 struct Ent_8033a7a4 : Class_v80316cf0 {
-    char pad4[0x34 - 0x4];
+    char pad14[0x34 - 0x14];
     int x34;
     char pad38[0x94 - 0x38];
     int x94;
