@@ -211,6 +211,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800173d8,223,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 80017754,54,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8001782c,163,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=17 sites
+80017ab8,190,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80017db0,33,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80017e34,145,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 80018078,31,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -2615,7 +2616,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800e3bf4,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800e3c68,26,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 800e3cd0,21,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
-800e3d24,411,0,0,0,0,1,0,0,1,1,0,1,hacked,unnamed+raw,raw_fields=39 sites; unset_read=Reads an unset; steer_inline=review: getter slot() is used once and only moves registers; no evidence (direct read 91.2)
+800e3d24,411,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=40 sites; unset_read=READS UNSET
 800e4b24,20,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 800e4b74,27,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 800e4be0,226,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites

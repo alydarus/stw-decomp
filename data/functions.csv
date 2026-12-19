@@ -214,7 +214,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 800173d8,223,f__1AFv,exact,,f__1AFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80017754,54,AnimEnded__15Act05_SteerBaseFv,exact,,AnimEnded__15Act05_SteerBaseFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8001782c,163,fn_8001782c,exact,,fn_8001782c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
-80017ab8,190,FUN_80017ab8,nonexact,,,,
+80017ab8,190,fn_80017ab8__13Activity_turnFv,exact,,fn_80017ab8__13Activity_turnFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80017db0,33,__dt__15Act05_SteerBaseFv,exact,,__dt__15Act05_SteerBaseFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80017e34,145,__ct__1DFP5OwneriiUcUcff,exact,,__ct__1DFP5OwneriiUcUcff,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80018078,31,__dt__17Activity_803118A4Fv,exact,,__dt__17Activity_803118A4Fv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
