@@ -17,7 +17,7 @@ C/C++ that compiles to the same bytes as the function in the retail `main.dol`. 
 ```
 
 Compiler and options for each function come from `data/functions.csv` (most game code: GC 2.7,
-`-O4,s -str pool`, see `GAME_FLAGS` in `tools/verify.py`). Do not pick other options to make a function fit.
+`-O4,s -str pool`, four-byte enums, no exceptions or type information, see `GAME_FLAGS` in `tools/verify.py`). Do not pick other options to make a function fit.
 
 Improving an existing match also counts: replacing a "uses tricks" match with a clean one (see `data/census.csv`),
 or giving a clean match real names backed by evidence (see "Names" below).

@@ -15,12 +15,16 @@ STW_MWCC_DIR and STW_DOL. Needs Python 3.8+ and pyelftools (pip install pyelftoo
 
 A function passes when the compiled code has the same length as the DOL function and every 32-bit word is
 equal after masking the fields that the linker fills in (relocated branch targets, address halves, small-data offsets).
+The data behind those fields is compared too (tools/constcheck.py): a text, constant, starting value or table defined in
+the source that clearly differs from the DOL is a failure; one that cannot be decided is only shown as a note.
 """
 import argparse, configparser, csv, os, random, shlex, struct, subprocess, sys, tempfile
 from elftools.elf.elffile import ELFFile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import constcheck  # noqa: E402
 
 # the options most game code was built with (the per-function options in functions.csv are authoritative)
-GAME_FLAGS = '-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -O4,s -relax_pointers -str pool'
+GAME_FLAGS = '-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool'
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
@@ -112,6 +116,22 @@ def check(dol, funcs, row):
     return bad == 0, '%s: %d/%d words differ' % (n, bad, size // 4)
 
 
+def check_values(dol, obj, row):
+    """(errors, notes): the stored values a function with matching instructions reaches, compared with the DOL"""
+    constcheck.load(dol.b)
+    try: return constcheck.problems(constcheck.check(obj, int(row['addr'], 16), int(row['size_words']) * 4, row['symbol'] or row['name']))
+    except Exception as e: return [], ['stored values could not be checked: %r' % e]
+
+
+def check_all(dol, funcs, obj, row):
+    """(ok, message, notes): instructions, then the stored values behind them"""
+    good, msg = check(dol, funcs, row)
+    if not good: return good, msg, []
+    err, notes = check_values(dol, obj, row)
+    if err: return False, msg + '; wrong stored value: ' + '; '.join(err), notes
+    return True, msg, notes
+
+
 def disasm(words, base):
     """[(mnemonic, operands)] for big-endian PowerPC words; capstone if installed, else raw hex."""
     try:
@@ -198,10 +218,13 @@ def main():
             rc, log = compile_file(mwcc, wine, ver, os.path.join(REPO, src), flags, obj)
             funcs = extract(obj) if rc == 0 and os.path.exists(obj) else None
             for r in rs:
+                notes = []
                 if funcs is None: good, msg = False, 'compile failed: ' + ' '.join(log.split())[:300]
-                else: good, msg = check(dol, funcs, r)
+                else: good, msg, notes = check_all(dol, funcs, obj, r)
                 ok += good; fail += not good
                 if not good or len(rows) <= 20: print('%s %s %s (%s)' % (r['addr'], 'OK  ' if good else 'FAIL', src, msg))
+                if len(rows) <= 20:
+                    for n in notes: print('         note: ' + n[:300])
                 if a.diff and funcs is not None and not good:
                     n = pick(funcs, r['symbol'] or r['name'], r['addr'], int(r['size_words']) * 4)
                     if n: show_diff(funcs[n][0], funcs[n][1], dol.read(int(r['addr'], 16), int(r['size_words']) * 4), int(r['addr'], 16))

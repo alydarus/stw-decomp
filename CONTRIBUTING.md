@@ -128,6 +128,54 @@ around them. (PRs #123, #137, #139.)
 
 **Rewrites of hacked functions.** A clean rewrite replaces the old file and is credited like a new match.
 
+**Small accessors in the hull tests (2026-12-17).** A small function that only returns one element or field of an
+array (for example `HullAt(i)` or `FirstPlane()`) is ordinary source, not steering, in the hull-test family: the
+DOL reads the element again at each use, exactly as such an accessor naturally makes the compiler do. Covers
+800b7aec 800b71c4 800b77f4 800b7dc8 800b74b4 800b80f4 800882b4 80087250 80085eb8 80088704 800876a8 80086d28 and
+80085a68. It does not decide "Lerp returning double" (8007b3ec 8027674c) or "single-use getters forcing a reload"
+(800238e8 801d72d0 80046b34 80023444 801a7714 80212b28 80262ea0); those stay open.
+
+**Build options of the TRK debugging library (2026-12-17).** The MetroTRK library (`TRK_MINNOW_DOLPHIN`) may be built
+with `-sdata 0 -sdata2 0` although the code around it uses the defaults: the original evidently built that library
+separately. Evidence: the DOL reaches TRK's small globals absolutely (for example 802bc818 `lis r3,0x8048` /
+802bc81c `addi` for `gTRKInputPendingPtr` at 0x8047a140, where the default options would use r13), and the Twilight
+Princess decomp's `configure.py` (line 346, `cflags_trk`) builds the whole TRK library with these options. Each
+function still lists its proof in `data/flag_evidence.csv`.
+
+**Helpers used once (2026-12-19).** A small helper used only once is fine when a related, already matched function uses
+the same kind of helper, or the GC or Xbox build shows it; cite that address. A byte-identical copy of the same function
+is not evidence, and neither is "it only matches this way".
+
+**Size of enums and type information (2026-12-19).** The usual game options now include `-enum int` (an enum is always
+four bytes, as in the SDK code) and `-RTTI off` (no C++ type information). Every exact function was recompiled with
+both: none was lost, and 34 sources no longer need a made-up value such as `X_FORCE = 0x7fffffff` to widen an enum. Do
+not add such values any more. For a field the DOL reads as one or two bytes use `u8` / `s16` and the like, not an enum.
+Evidence for `-RTTI off`: the two words in front of the functions of every class table that was checked are zero in the DOL.
+
+**Stored values count (2026-12-19).** An exact function must also get its data right: the texts, constants, starting
+values and tables its source defines are compared with the DOL by `tools/verify.py` (see `tools/constcheck.py`). A clear
+difference is a failure. What the tool cannot decide, such as a class table slot known only by a guessed name, is
+printed as a note and does not fail. Declare data you do not know as `extern` instead of inventing its contents.
+
+**Building an object over an existing local (2026-12-19).** Standard placement `new` on a local variable is ordinary
+C++ and allowed, in the family 80197674 80197884 80197d44.
+
+**Parameter and counter types (2026-12-19).** A `double` parameter or return value, or a `long` loop counter, needs
+evidence outside the match itself (a caller, the Xbox build, a sibling). Without it the function counts as a trick:
+8021a404, 8007b3ec, 8027674c and 80212bbc for now.
+
+**Dropping `const` (2026-12-19).** Allowed only where the DOL itself shows its effect, such as the same text byte loaded
+twice; cite the two loads. Otherwise it counts as a trick (8023fa7c).
+
+**Constants by storage name (2026-12-19).** New work writes the number (`0.5f`), not a name for the place it is stored.
+The older files that read constants by name stay counted and are fixed gradually.
+
+**Converter-written files (2026-12-19).** Matches produced by a converter stay counted as exact while they are being
+rewritten as readable source.
+
+**Who is credited (2026-12-19).** By proportion of the work on the function. When it is about even between a contributor
+and the maintainer, the contributor gets the credit.
+
 ## Review
 
 1. CI runs the disc-free scan.
