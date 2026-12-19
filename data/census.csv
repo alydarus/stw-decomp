@@ -3699,7 +3699,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80129ac0,97,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80129c44,100,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=19 sites
 80129dd4,186,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS UNSET
-8012a0bc,167,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=12 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header"
+8012a0bc,167,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
 8012a358,131,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 8012a564,168,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=47 sites
 8012a804,143,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=24 sites
