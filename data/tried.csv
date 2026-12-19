@@ -17,7 +17,6 @@ addr,tries,best,note
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
 8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
-80192a3c,9,99.2,"flat 99.5. Xbox real twin = 0x16ab30 (xbmap entry 168a30 is the inlined lib loader): order d=x44, ents=x48, x8=0, x0=0; ~75 forms: 24 statement orders x extern/literal zero, early zero local, keys pointer, member function, ClearIds(), LoadLib(ents,res) method, 8 loop forms. Wall: first scheduling pass issues li -1 (ids fill) before stfs x0"
 801a89a8,9,66.9,"not moved (4.8, op 66.9): only the propagation diagnostic this session"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 801f4210,9,70.0,"round 2: assessed only, far (9.8, 402/396, vn2 35)"

@@ -5106,7 +5106,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 80192904,47,SpriteEffectsManager_reset,exact,,SpriteEffectsManager_reset,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 801929c0,18,nq_two_cond,exact,,nq_two_cond,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 80192a08,13,SpriteEffects_spawn,exact,,fn_80192a08,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
-80192a3c,1068,FUN_80192a3c,nonexact,,,,
+80192a3c,1068,FUN_80192a3c,exact,,fn_80192a3c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80193aec,207,fn_80193aec,exact,,fn_80193aec,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80193e28,79,fn_80193e28,exact,,fn_80193e28,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80193f64,22,fn_80193f64 (catalogue: arr_80193f64),exact,src/game/80100000-801fffff/80193f64_fn_80193f64.cpp,fn_80193f64 (catalogue: arr_80193f64),2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
