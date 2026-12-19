@@ -4843,7 +4843,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8017b990,39,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 8017ba2c,136,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
 8017bc4c,56,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
-8017bd2c,51,0,0,1,0,0,0,0,1,1,1,0,hacked,unnamed+raw,"opt_pragma=opt_propagation off opt_lifetimes off; raw_fields=20 sites; pseudo_c=2 reg-named vars, 0 goto"
+8017bd2c,51,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS UNSET
 8017bdf8,54,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8017bed0,96,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8017c050,38,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
@@ -6690,7 +6690,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802129ac,35,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80212a38,21,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80212a8c,39,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-80212b28,37,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_common_subs off; raw_fields=3 sites
+80212b28,37,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80212bbc,375,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS UNSET
 80213198,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 8021320c,62,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
@@ -7965,7 +7965,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8026238c,591,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=39 sites; unset_read=READS UNSET
 80262cc8,83,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80262e14,35,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
-80262ea0,34,0,0,1,0,0,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_common_subs off; raw_fields=3 sites
+80262ea0,34,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80262f28,609,0,0,0,0,0,0,0,1,1,1,1,clean,unnamed+raw,"raw_fields=37 sites; pseudo_c=2 reg-named vars, 0 goto; unset_read=READS UNSET"
 802638ac,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 80263920,66,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
