@@ -3711,7 +3711,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80125638,102,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 801257d0,102,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 80125968,679,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=68 sites; unset_read=READS UNSET
-80126404,96,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=51 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=note:n2anneal|log:n2_mut_log.jsonl"
+80126404,96,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=28 sites
 80126584,24,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80127128,19,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80127174,11,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,

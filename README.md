@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,834 of 9,879 | 99.5% | 97.5% |
-| **Clean matches** (no tricks, see below) | 9,730 | 98.5% | 95.7% |
-| Matched, but using tricks | 104 | 1.1% | 1.7% |
+| **Clean matches** (no tricks, see below) | 9,731 | 98.5% | 95.7% |
+| Matched, but using tricks | 103 | 1.0% | 1.7% |
 | Not matched yet | 45 | 0.5% | 2.5% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -48,7 +48,7 @@ Shares below are of the 9,834 matched functions and of their code. A function ca
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 32 | 0.3% | 0.9% |
+| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 31 | 0.3% | 0.9% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 47 | 0.5% | 0.6% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 7 | 0.1% | 0.1% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 16 | 0.2% | 0.4% |
@@ -62,7 +62,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 |---|---|---:|---:|---:|
 | `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,040 | 71.6% | 78.1% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,468 | 45.4% | 57.8% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 318 | 3.2% | 6.5% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 317 | 3.2% | 6.4% |
 | `unset_read` | reproduces the original reading a variable that is never set | 274 | 2.8% | 10.1% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,989 | 20.2% | 16.7% |
 
