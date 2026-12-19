@@ -3390,7 +3390,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80100364,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80100384,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801003a4,9,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801003c8,24,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc2.7 -O4,s inline=auto vs cc2.7 -O4,p inline=deferred"
+801003c8,24,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80100428,9,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8010044c,9,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80100470,46,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -4349,7 +4349,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80161d1c,36,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=9 sites; pseudo_c=2 reg-named vars, 0 goto"
 80161db0,14,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80161de8,3,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-80161df4,15,0,0,0,1,0,0,0,0,1,0,0,hacked,named+raw,"volatile=void fn_80161df4(char *p, struct FB2 *c) { s32 i; for (i = *; raw_fields=3 sites"
+80161df4,15,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80161e30,33,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80161eb4,21,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 80161f08,32,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
@@ -4360,7 +4360,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80162230,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8016226c,65,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80162370,595,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-80162cbc,87,0,0,1,0,0,0,1,1,0,0,0,hacked,unnamed,opt_pragma=opt_common_subs off; machine_tuned=draft:FP/smNR3_80162cbc.c
+80162cbc,87,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 80162e18,88,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80162f78,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80162fb4,110,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -4904,7 +4904,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801885f4,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801885f8,125,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801887ec,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801887f0,26,0,0,1,0,0,0,0,1,0,0,0,hacked,unnamed,opt_pragma=opt_propagation off
+801887f0,26,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80188858,11,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80188884,809,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=64 sites
 80189528,193,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -7102,7 +7102,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8022f29c,73,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022f3c0,31,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=4 sites; pseudo_c=4 reg-named vars, 1 goto"
 8022f43c,154,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
-8022f6ac,48,0,0,1,0,0,0,0,1,1,1,0,hacked,unnamed+raw,"opt_pragma=opt_propagation off opt_lifetimes off; raw_fields=16 sites; pseudo_c=2 reg-named vars, 4 goto"
+8022f6ac,48,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8022f76c,10,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022f794,49,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=11 sites
 8022f85c,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -8992,7 +8992,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802a5820,6,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 802a5838,6,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802a5850,7,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802a586c,17,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n inline=auto -O4,p vs cc1.2.5n -O4,p inline=auto"
+802a586c,17,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a58b0,6,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802a58c8,3,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802a58d4,54,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -9026,7 +9026,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802a7dd4,28,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a7e44,87,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a7fa0,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-802a7fc0,9,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n -O4,p inline=deferred vs cc1.2.5n -O4,p inline=auto"
+802a7fc0,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a7fe4,19,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a8030,13,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a8064,6,0,0,0,0,0,0,0,0,0,0,0,clean,named,
