@@ -2619,6 +2619,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800e3c68,26,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 800e3cd0,21,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 800e3d24,411,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=40 sites; unset_read=READS UNSET
+800e4390,485,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=47 sites; unset_read=READS UNSET
 800e4b24,20,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 800e4b74,27,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 800e4be0,226,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
@@ -3841,7 +3842,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8013264c,89,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
 801327b0,501,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=59 sites
 80132f84,112,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=31 sites
-80133144,235,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=44 sites; machine_tuned=draft:FP/smNR27_80133144.c
+80133144,235,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=44 sites
 801334f0,483,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=46 sites
 80133c7c,51,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80133d48,100,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=10 sites
@@ -5666,7 +5667,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801c8a80,184,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
 801c8d60,230,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=31 sites
 801c90f8,62,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
-801c91f0,286,0,0,0,0,0,0,1,1,0,0,0,hacked,unnamed,machine_tuned=draft:FP/smNR5_801c91f0.c
+801c91f0,286,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801c9668,315,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801c9b54,15,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites
 801c9b90,124,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -6149,7 +6150,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801e92e0,17,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 801e9324,21,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801e93e4,5,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801e93f8,700,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=85 sites; machine_tuned=draft:FP/nz3t/n2_93.cpp|draft:FP/nz3t/fin_801e93f8.cpp
+801e93f8,700,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=85 sites
 801e9ee8,91,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=16 sites
 801ea054,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801ea074,41,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
@@ -8242,7 +8243,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80270efc,52,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=3 sites; unset_read=never set
 80270fcc,52,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8027109c,77,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=17 sites; unset_read=never set
-802711d0,61,0,0,0,0,1,0,0,1,1,1,0,hacked,unnamed+raw,"steer_inline=padding string ""xxxxxxxx...""; raw_fields=28 sites; pseudo_c=13 reg-named vars, 0 goto"
+802711d0,61,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=9 sites; unset_read=never set
 802712c4,48,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 80271384,89,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 802714e8,57,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
@@ -9771,29 +9772,29 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802d2874,55,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802d2950,43,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802d29fc,166,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802d2c94,61,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d2d88,151,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d2fe4,40,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3084,59,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3170,147,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d33bc,18,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3404,31,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3480,93,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d35f4,32,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3674,45,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3728,67,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3834,47,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d38f0,75,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3a1c,68,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3b2c,50,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3bf4,134,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3e0c,52,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d3edc,117,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d40b0,61,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d41a4,55,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d4280,6,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d4298,10,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
-802d42c0,236,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=scheduling off
+802d2c94,61,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d2d88,151,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d2fe4,40,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3084,59,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3170,147,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d33bc,18,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3404,31,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3480,93,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d35f4,32,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3674,45,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3728,67,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3834,47,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d38f0,75,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3a1c,68,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3b2c,50,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3bf4,134,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3e0c,52,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d3edc,117,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d40b0,61,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d41a4,55,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d4280,6,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d4298,10,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802d42c0,236,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802d4670,99,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802d47fc,111,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802d49b8,28,0,0,0,0,0,0,0,0,0,0,0,clean,named,

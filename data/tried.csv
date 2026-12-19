@@ -11,7 +11,6 @@ addr,tries,best,note
 800c0e1c,40,98.1,"not worked (far 13.0-14.9, 308 w, NONREG 158; twin search none >= 0.2); vertex/colour family walls (CL97a const-cast second view) apply"
 800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
 800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
-800e4390,19,85.4,"near, 72 -> 81.6 (485/485) with h and e declared at function scope. Open: same transform order as 800e3d24, plus loop register colours"
 8012ed40,21,94.7,not reworked: n2mut job compiling it today; known c/x310 r4/r5 swap (91.7)
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
