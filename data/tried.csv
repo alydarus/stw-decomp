@@ -11,15 +11,12 @@ addr,tries,best,note
 8007ec28,7,69.7,not reworked: 69.7 draft uses opt_propagation off; far
 8008f2e0,17,90.4,"not moved (47.5, op 78.7): only the propagation diagnostic this session"
 800c0e1c,40,98.1,"not worked (far 13.0-14.9, 308 w, NONREG 158; twin search none >= 0.2); vertex/colour family walls (CL97a const-cast second view) apply"
-800c2718,39,92.9,"flat 92.9 (r7/r8 tab->s vs 0x4330 chain): o->slot forms 4, x/y/j/s/len statement orders 120, Slot *t decl position 14 all flat"
 800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
 800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
 800c62b4,48,98.8,"flat 98.8 (+212 forms: two-step sums, offset helpers, C++ build)"
-800e3d24,25,94.6,"flat 94.6: 14 more transform shapes (row(), out pointer, V3c point, kept rx/ry) none gives row1 the lower registers"
 800e4390,19,85.4,"near, 72 -> 81.6 (485/485) with h and e declared at function scope. Open: same transform order as 800e3d24, plus loop register colours"
 8012ed40,21,94.7,not reworked: n2mut job compiling it today; known c/x310 r4/r5 swap (91.7)
 80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
-8013c19c,18,99.7,not retried: only the operand order of one fmadds
 8013f990,17,99.4,"clean near 99.4, not recorded (6 words); second try flat: xc4 as named local in 4 places, const ref / bool accessor, whole test in an Allowed(O*, v) inline (1015 w)"
 8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
