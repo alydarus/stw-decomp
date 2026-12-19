@@ -2,7 +2,6 @@ addr,tries,best,note
 80008d30,12,95.5,not worked: best clean-er draft <draft> (92.9) still has #pragma inline_depth/auto_inline + goto loop shape + unused identity inline; needs a full pragma-free rewrite (beyond a fair try)
 8000a760,9,61.0,not worked: drafts carry opt_common_subs off + strpad; 19 DOL loop words missing
 8000ade4,13,82.6,"skipped: needs trick (dead dtor-loop compare only survives under opt_dead_assignments off, see notes)"
-8000b0e8,22,99.2,"flat 99.2 (5 w, pk r27 vs DOL r28), <draft> gives no hint; no new forms beyond the 45 of batch 1"
 80017ab8,12,77.4,"moved 57.9 -> 67.4 eq / 97.4 op (<draft> = <draft> with `double lim;`); product now lands straight in f5, DOL keeps fmuls f0 + fmr f2,f0; float temp p -> lim (w6/w7) flat; earlier: lim decl position, float *k table, two-step lim, rate() inline forms all flat"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
 800601dc,13,97.8,"near 97.8 op, clean C++ (was 97.2). Needs trick: the dead b after return 0 needs the whole body in a #pragma always_inline wrapper (banned). Also open: addi c+8 / c+0x18 pair; a nested Box member gives only one of the two"
@@ -44,8 +43,6 @@ addr,tries,best,note
 80260574,16,90.6,"not reworked beyond a look (90.6 clean <draft> still has cu() helper): tail DOL computes b-a in place into the b load register (fsubs f0,f0,f4) and sth o->x4 after the first fmadds; col f5/f6 rotation unchanged"
 802643a0,7,90.2,flat 90.2: NEG upd-level s decl first / uninit s+t / uninit lk (all 90.2) - lock order not decl-driven
 802738f0,5,56.8,"not moved (56.8, op 92.9): only notes, opcode diff and the propagation diagnostic looked at this session"
-8027e7c4,9,67.8,"not worked deeply (67.8 fin draft): colour/row-order wall across both bone transforms (DOL computes z-row of second transform first into f10), prior perms flat; too far for budget"
-8027f710,7,86.1,"flat 86.1 (<draft>). col load order: DOL x,y,z,w -> f3,f2,f1,f0 (first-loaded gets highest = left-to-right evaluation); ctor/Set4 args give exact reverse (w f3..x f0, 85.1); 48 decl x assign orders of cx..cw locals flat 86.1 (<draft>); user copy ctor V4(const V4&) interleaves loads/stores 84.2; aggregate POD init copies a template (5.9); field stores / inv before/after col flat. e r4 vs DOL r6 (GETM area): E *e decl moved after ms / first flat"
 802830ec,23,95.2,"looked only: clean best 93.5 has 4 separate diffs (stfs order 270-274, load/fsub schedule 349-364, two stack-slot swaps) - known 1,300-form wall, not worked"
 8028f9c8,26,97.5,"not reworked: same wall as 80291cd4 (111 diff words, op 97.5); step compound 476 w"
 80290f08,16,92.7,"flat 76.4. CL143: no-tb forms (glyph(u8) lookup accessor, plain D_803407c0[..] in loop, tb in loop body) give DOL colours tb r6 / w2 r7 but LICM puts lis/addi at block top (74.5); tb-after-c family keeps schedule but tb (r59) numbers below folded w2 (r61). NEG: w2 = w4; w2 /= 2 or >>= 1 (still folded), w4/w32 compound (60/76.4), font() getter, glyph(tb,ch), (d+w2) via u8 *e local, d[w2] (57 w), while / for(;;s++,c+=32) loop forms, for (tb = D..; ..) init, w2 statement next to tb (both ..."
