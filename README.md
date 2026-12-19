@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,834 of 9,879 | 99.5% | 97.5% |
-| **Clean matches** (no tricks, see below) | 9,731 | 98.5% | 95.7% |
+| **Matched (byte-identical)** | 9,836 of 9,879 | 99.6% | 97.6% |
+| **Clean matches** (no tricks, see below) | 9,733 | 98.5% | 95.9% |
 | Matched, but using tricks | 103 | 1.0% | 1.7% |
-| Not matched yet | 45 | 0.5% | 2.5% |
+| Not matched yet | 43 | 0.4% | 2.4% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,7 +44,7 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,834 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,836 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
@@ -60,8 +60,8 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,040 | 71.6% | 78.1% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,468 | 45.4% | 57.8% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,042 | 71.6% | 78.1% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,470 | 45.4% | 57.9% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 317 | 3.2% | 6.4% |
 | `unset_read` | reproduces the original reading a variable that is never set | 274 | 2.8% | 10.1% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,989 | 20.2% | 16.7% |
