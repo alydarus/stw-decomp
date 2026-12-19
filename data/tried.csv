@@ -12,7 +12,6 @@ addr,tries,best,note
 8008f2e0,17,90.4,"not moved (47.5, op 78.7): only the propagation diagnostic this session"
 800c0e1c,40,98.1,"not worked (far 13.0-14.9, 308 w, NONREG 158; twin search none >= 0.2); vertex/colour family walls (CL97a const-cast second view) apply"
 800c2718,39,92.9,"flat 92.9 (r7/r8 tab->s vs 0x4330 chain): o->slot forms 4, x/y/j/s/len statement orders 120, Slot *t decl position 14 all flat"
-800c2b40,24,93.8,"near, op 93.8 -> 100 (404/404, eq 59.2; form with a nested put() 87.9 but op 95.3). Fixes: Hd helpers, named uv table local after left, x180 taken first then indexed. Open: one CSE value (j << 4 of the full bar) is coloured after `full`; about 90 scoping/helper forms flat"
 800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
 800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
 800c62b4,48,98.8,"flat 98.8 (+212 forms: two-step sums, offset helpers, C++ build)"
@@ -24,12 +23,10 @@ addr,tries,best,note
 8013f990,17,99.4,"clean near 99.4, not recorded (6 words); second try flat: xc4 as named local in 4 places, const ref / bool accessor, whole test in an Allowed(O*, v) inline (1015 w)"
 8014bf58,10,69.0,not worked: removing the __typeof__ vc8 / _p2 steering from <draft> drops to 1.9 (145-148 w) - no clean base yet
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
-8018b320,10,92.8,flat: V3 d head (temps) 88.5 - d temps f5-f7 + sum f4 vs DOL d f4-f6 + sum f7; l2 local adds fmr (420 w); k = sqrt; k = 1/k 88.5
 80192a3c,9,99.2,"flat 99.5. Xbox real twin = 0x16ab30 (xbmap entry 168a30 is the inlined lib loader): order d=x44, ents=x48, x8=0, x0=0; ~75 forms: 24 statement orders x extern/literal zero, early zero local, keys pointer, member function, ClearIds(), LoadLib(ents,res) method, 8 loop forms. Wall: first scheduling pass issues li -1 (ids fill) before stfs x0"
 801a7714,10,91.9,"flat 91.9 (CL120 12 forms): j r31/e r11 swap stays. NEG: j<b*16+16 (83.9), e first then j=;for(;;) (91.9), e outer/j block (91.9), while j=b*16;e=j+16 (51.6), int j/u32 e and u32 j/int e (91.9), u32 b (82.3), clr(p,from,to) range inline 3 param orders (83.9), no b local (82.3), i before n (45.2)"
 801a89a8,9,66.9,"not moved (4.8, op 66.9): only the propagation diagnostic this session"
 801c8d60,6,95.2,"not reworked: float colour wall (x50 f7, wrap result f1 in DOL) already ~20 forms in"
-801de6e0,11,90.4,"not worked: all drafts are permuter soups (74.9, typeof temps); clean rewrite of 343 w beyond a fair try"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 801f4210,9,70.0,"round 2: assessed only, far (9.8, 402/396, vn2 35)"
 8020a18c,4,66.2,"clean try 28.3 (523/523, op 66.2) with Rot() returning M33; pointer draft 32.5 kept as best; far"
