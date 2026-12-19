@@ -16,8 +16,8 @@ existing matched sources are kept privately and are not published here. Function
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,809 of 9,879 | 99.3% | 96.3% |
-| **Clean matches** (no tricks, see below) | 9,657 | 97.8% | 93.6% |
-| Matched, but using tricks | 152 | 1.5% | 2.7% |
+| **Clean matches** (no tricks, see below) | 9,704 | 98.2% | 94.6% |
+| Matched, but using tricks | 105 | 1.1% | 1.7% |
 | Not matched yet | 70 | 0.7% | 3.7% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -48,10 +48,10 @@ Shares below are of the 9,809 matched functions and of their code. A function ca
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 80 | 0.8% | 2.0% |
+| `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 32 | 0.3% | 0.9% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 48 | 0.5% | 0.6% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 7 | 0.1% | 0.1% |
-| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 14 | 0.1% | 0.3% |
+| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 15 | 0.2% | 0.4% |
 | `game_asm` | assembly in game code | 0 | 0.0% | 0.0% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 19 | 0.2% | 0.1% |
 | `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 112 | 1.1% | 1.2% |
