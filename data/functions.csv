@@ -5387,7 +5387,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 801a8210,78,fn_801a8210,exact,src/game/80100000-801fffff/801a8210_fn_801a8210.cpp,fn_801a8210,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 801a8348,119,fn_801a8348,exact,,fn_801a8348,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 801a855c,275,fn_801a855c,exact,,fn_801a855c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
-801a89a8,1385,FUN_801a89a8,nonexact,,,,
+801a89a8,1385,FUN_801a89a8,exact,,fn_801a89a8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 801a9f4c,124,fn_801a9f4c__4ClipFUsUsRC5Space,exact,,fn_801a9f4c__4ClipFUsUsRC5Space,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 801aa160,32,fn_801aa160,exact,src/game/80100000-801fffff/801aa160_fn_801aa160.c,fn_801aa160,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 801aa1e0,199,Init__1XFPP3EntP3ResPCc,exact,,Init__1XFPP3EntP3ResPCc,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"

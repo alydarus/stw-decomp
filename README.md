@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,853 of 9,879 | 99.7% | 98.5% |
-| **Clean matches** (no tricks, see below) | 9,765 | 98.8% | 97.0% |
+| **Matched (byte-identical)** | 9,854 of 9,879 | 99.7% | 98.6% |
+| **Clean matches** (no tricks, see below) | 9,766 | 98.9% | 97.2% |
 | Matched, but using tricks | 88 | 0.9% | 1.5% |
-| Not matched yet | 26 | 0.3% | 1.5% |
+| Not matched yet | 25 | 0.3% | 1.4% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,7 +44,7 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,853 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,854 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
@@ -60,11 +60,11 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,059 | 71.6% | 78.3% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,479 | 45.5% | 58.0% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 314 | 3.2% | 6.4% |
-| `unset_read` | reproduces the original reading a variable that is never set | 279 | 2.8% | 10.2% |
-| fully readable | named, no raw offsets, no pseudo-C | 1,989 | 20.2% | 16.6% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,060 | 71.6% | 78.4% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,480 | 45.5% | 58.1% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 314 | 3.2% | 6.3% |
+| `unset_read` | reproduces the original reading a variable that is never set | 280 | 2.8% | 10.3% |
+| fully readable | named, no raw offsets, no pseudo-C | 1,989 | 20.2% | 16.5% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 
