@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,772 of 9,879 | 98.9% | 94.4% |
-| **Clean matches** (no tricks, see below) | 9,531 | 96.5% | 90.3% |
+| **Matched (byte-identical)** | 9,773 of 9,879 | 98.9% | 94.5% |
+| **Clean matches** (no tricks, see below) | 9,532 | 96.5% | 90.3% |
 | Matched, but using tricks | 241 | 2.4% | 4.2% |
-| Not matched yet | 107 | 1.1% | 5.6% |
+| Not matched yet | 106 | 1.1% | 5.5% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,7 +44,7 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,772 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,773 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
@@ -60,10 +60,10 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,134 | 73.0% | 78.2% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,019 | 51.4% | 60.4% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,135 | 73.0% | 78.2% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 5,020 | 51.4% | 60.4% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 1,160 | 11.9% | 11.9% |
-| `unset_read` | reproduces the original reading a variable that is never set | 222 | 2.3% | 8.3% |
+| `unset_read` | reproduces the original reading a variable that is never set | 223 | 2.3% | 8.4% |
 | fully readable | named, no raw offsets, no pseudo-C | 1,684 | 17.2% | 15.8% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.

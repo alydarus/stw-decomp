@@ -96,7 +96,6 @@ addr,tries,best,note
 802474bc,17,98.3,"98.3 -> 98.4 clean: angle product in two steps on one local fixes word 502; only loop-entry order words 75-85 left, about 600 forms and combinations flat"
 80260574,16,90.6,"not reworked beyond a look (90.6 clean <draft> still has cu() helper): tail DOL computes b-a in place into the b load register (fsubs f0,f0,f4) and sth o->x4 after the first fmadds; col f5/f6 rotation unchanged"
 802643a0,7,90.2,flat 90.2: NEG upd-level s decl first / uninit s+t / uninit lk (all 90.2) - lock order not decl-driven
-8026b5ec,17,96.0,"counter last / named double read do not apply (no loop, nothing read twice); still near 96.0. The draft also carries a filler string in its pool table: not recordable as it stands"
 802738f0,5,56.8,"not moved (56.8, op 92.9): only notes, opcode diff and the propagation diagnostic looked at this session"
 8027e7c4,9,67.8,"not worked deeply (67.8 fin draft): colour/row-order wall across both bone transforms (DOL computes z-row of second transform first into f10), prior perms flat; too far for budget"
 8027f710,7,86.1,"flat 86.1 (<draft>). col load order: DOL x,y,z,w -> f3,f2,f1,f0 (first-loaded gets highest = left-to-right evaluation); ctor/Set4 args give exact reverse (w f3..x f0, 85.1); 48 decl x assign orders of cx..cw locals flat 86.1 (<draft>); user copy ctor V4(const V4&) interleaves loads/stores 84.2; aggregate POD init copies a template (5.9); field stores / inv before/after col flat. e r4 vs DOL r6 (GETM area): E *e decl moved after ms / first flat"
