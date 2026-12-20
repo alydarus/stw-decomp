@@ -5536,7 +5536,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801bb0fc,25,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 801bb160,27,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=5 sites
 801bb1cc,85,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801bb320,357,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,raw_fields=18 sites; steer_inline=review: the jump table of another function is written out only to place the data behind it
+801bb320,357,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=28 sites
 801bb8e8,189,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=30 sites
 801bbbdc,145,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
 801bbe20,159,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=23 sites
