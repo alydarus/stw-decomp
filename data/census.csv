@@ -79,6 +79,8 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8000a2a4,203,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8000a5d0,19,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8000a61c,81,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
+8000a760,417,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+8000ade4,86,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8000af3c,99,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8000b0c8,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8000b0e8,603,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=42 sites
@@ -101,7 +103,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8000d764,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8000d7bc,141,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8000d9f0,18,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-8000da38,128,0,0,1,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"opt_pragma=opt_dead_assignments off; steer_inline=padding string ""xxxxxxxx...""; raw_fields=8 sites"
+8000da38,128,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8000dc38,74,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8000dd60,85,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8000deb4,135,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
