@@ -2164,7 +2164,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800b5a50,53,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 800b5b24,49,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800b5be8,312,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-800b60c8,209,0,0,0,0,0,0,1,1,1,1,0,hacked,unnamed+raw,"raw_fields=11 sites; pseudo_c=2 reg-named vars, 0 goto; machine_tuned=dir:N2/mut|log:n2_mut_log.jsonl|header"
+800b60c8,209,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 800b640c,45,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800b64c0,79,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=20 sites
 800b65fc,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
