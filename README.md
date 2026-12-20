@@ -18,8 +18,8 @@ here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,879 of 9,879 | 100.0% | 100.0% |
-| **Clean matches** (no tricks, see below) | 9,852 | 99.7% | 99.5% |
-| Matched, but using tricks | 27 | 0.3% | 0.5% |
+| **Clean matches** (no tricks, see below) | 9,851 | 99.7% | 99.5% |
+| Matched, but using tricks | 28 | 0.3% | 0.5% |
 | Not matched yet | 0 | 0.0% | 0.0% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -55,18 +55,18 @@ Shares below are of the 9,879 matched functions and of their code. A function ca
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 0 | 0.0% | 0.0% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 4 | 0.0% | 0.1% |
 | `game_asm` | assembly in game code | 22 | 0.2% | 0.4% |
-| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 0 | 0.0% | 0.0% |
+| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 1 | 0.0% | 0.0% |
 | `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 112 | 1.1% | 1.2% |
 
 Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,139 | 72.3% | 80.4% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,160 | 72.5% | 80.4% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,402 | 44.6% | 56.5% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 4 | 0.0% | 0.3% |
 | `unset_read` | reproduces the original reading a variable that is never set | 289 | 2.9% | 10.6% |
-| fully readable | named, no raw offsets, no pseudo-C | 1,955 | 19.8% | 15.0% |
+| fully readable | named, no raw offsets, no pseudo-C | 1,934 | 19.6% | 14.9% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 
