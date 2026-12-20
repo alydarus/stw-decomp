@@ -1,6 +1,5 @@
 addr,tries,best,note
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
-8007ec28,7,69.7,not reworked: 69.7 draft uses opt_propagation off; far
 8008f2e0,17,90.4,"not moved (47.5, op 78.7): only the propagation diagnostic this session"
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 8020a18c,4,66.2,"clean try 28.3 (523/523, op 66.2) with Rot() returning M33; pointer draft 32.5 kept as best; far"
