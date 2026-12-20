@@ -3,7 +3,6 @@ addr,tries,best,note
 8007ec28,7,69.7,not reworked: 69.7 draft uses opt_propagation off; far
 8008f2e0,17,90.4,"not moved (47.5, op 78.7): only the propagation diagnostic this session"
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
-801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 8020a18c,4,66.2,"clean try 28.3 (523/523, op 66.2) with Rot() returning M33; pointer draft 32.5 kept as best; far"
 8023e3e8,13,98.5,"near 98.5 op 100, 4 words, case 0 swap temps"
 802738f0,5,56.8,"not moved (56.8, op 92.9): only notes, opcode diff and the propagation diagnostic looked at this session"
