@@ -1,0 +1,9 @@
+/* Activities_StartShieldBash @ 800213ac  EXACT with GC/2.7 -O4,s -str pool (clone of template v2.cpp @ 800213ac) */
+#include "match/ctx.h"
+struct B { int a, b, c; };
+struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; int x80; };
+extern "C" void fn_800831d8(T *, int, int);
+extern "C" void fn_800213ac(T *t, int a) {
+    if (t) t->d0(1);
+    if (t) fn_800831d8(t, t->x80, a);
+}

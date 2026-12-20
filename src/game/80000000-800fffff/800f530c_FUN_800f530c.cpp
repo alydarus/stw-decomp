@@ -1,0 +1,27 @@
+/* 800f530c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__8MenuPageFv */
+//CPP
+#include "match/ctx.h"
+
+struct String {
+    char *text;
+    ~String();    /* 0x80007fb4 */
+};
+struct MenuItemList {
+    int x0[5];
+    ~MenuItemList();    /* 0x800fff8c */
+};
+struct NameList {
+    int x0[5];
+    ~NameList();    /* 0x80100060 */
+};
+/* vtable 0x80322dbc */
+struct MenuPage {
+    String name;
+    MenuItemList items;
+    NameList x18;
+    NameList x2c;
+    int x40[11];
+    virtual ~MenuPage();
+    void operator delete(void *);    /* 0x800f43c4 */
+};
+MenuPage::~MenuPage() {}

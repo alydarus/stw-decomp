@@ -1,0 +1,28 @@
+/* 802882e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH (g) func fn_802882e0 from t802882e0.c */
+#include "match/ctx.h"
+typedef struct { u8 pad[0x5f4]; int s5f4; } O;
+typedef struct { int pad0; O *o; u8 pad8[0x2c - 8]; int w2c; s8 b30; } T;
+extern char D_8038d9e0[];
+extern char *sda13_m69c0;
+void fn_800e0794(void *, u8);
+void fn_802755d0(void *, void *);
+void fn_802882e0(T *t) {
+    switch (t->o->s5f4) {
+    case 0:
+    case 0x19:
+        {
+            u8 b = t->b30;
+            if ((s8)b != -1) {
+            fn_800e0794(D_8038d9e0 + 0x14, b);
+            t->b30 = -1;
+            }
+        }
+        break;
+    case 2:
+    case 3:
+        break;
+    case 1:
+        fn_802755d0(sda13_m69c0 + 0x134, &t->w2c);
+        break;
+    }
+}

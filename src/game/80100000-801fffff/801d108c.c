@@ -1,0 +1,25 @@
+/* 801d108c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d108c */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef struct { char p[0x20]; void *x20; int x24; unsigned x28; u8 b2c; char p2d[3]; char x30[4]; } O;
+extern int sda_m7d28;
+extern float sda_m8000;
+extern float sda2_m4cd8;
+extern void fn_8018383c(void *, void *, int);
+extern void fn_8015f5c4(void *, void *);
+extern unsigned fn_802cd3cc(void *);
+extern unsigned fn_802c3318(float);
+extern unsigned fn_8003c95c(void *, unsigned *);
+void fn_801d108c(O *o, void *a, unsigned b, void *c, u8 d) {
+    o->x20 = a;
+    fn_8018383c(c, o->x30, 0);
+    fn_8015f5c4(o->x30, c);
+    o->x24 = 0;
+    o->x28 = b;
+    o->b2c = d;
+    if (o->x28 == 0) {
+        unsigned t = fn_802c3318(sda2_m4cd8 * (float)fn_802cd3cc(o->x20));
+        o->x28 = fn_8003c95c(&sda_m7d28, &t);
+    }
+    o->x28 = fn_802c3318((float)o->x28 * sda_m8000);
+}

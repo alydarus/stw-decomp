@@ -1,0 +1,13 @@
+/* FUN_802736cc @ 802736cc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+s32 fn_8020d9e8(M2C_UNK, s32);
+u32 *fn_802736cc(u32 *arg0) {
+    u32 temp_r3;
+
+    temp_r3 = *arg0;
+    if (temp_r3 != 0U) {
+        fn_8020d9e8((s32) temp_r3, 1);
+    }
+    *arg0 = 0U;
+    return arg0;
+}

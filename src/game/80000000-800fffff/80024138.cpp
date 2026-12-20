@@ -1,0 +1,189 @@
+/* 80024138 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80024138 */
+//CPP
+#include "match/ctx.h"
+
+/* 80024138: chase / attack-chain update of an activity. While the owner's x235.a5 flag is set it runs at the target
+   (velocity = flat unit vector to the target * 7), and near the end of the current animation (x194 + 2 < frame count)
+   it queues the same animation again: Start(0x9c) first, then Tick() restarts x44 after 1/12 s.
+   canim() takes a const owner: the DOL reads the animation index x1ac for the table lookup at 80024444 and reads it
+   again for t->x44 at 8002446c with no store or call between (same const-accessor reload as 80016d34, 8013f270). */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+extern "C" double __frsqrte(double);
+extern "C" f32 D_804782E0[16];
+static inline f32 My_sqrtf(f32 x) {
+    const double _half = .5;
+    const double _three = 3.0;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        return (f32)(x * guess);
+    } else if (x < 0.0) {
+        return D_804782E0[0];
+    } else {
+        f32 tmp = x;
+        int bits = *(int *)&tmp;
+        int cls;
+        switch (bits & 0x7f800000) {
+        case 0x7f800000:
+            if (bits & 0x7fffff) cls = 1; else cls = 2;
+            break;
+        case 0:
+            if (bits & 0x7fffff) cls = 5; else cls = 3;
+            break;
+        default:
+            cls = 4;
+            break;
+        }
+        if (cls == 1) return D_804782E0[0];
+        return x;
+    }
+}
+struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
+struct V4 { f32 x, y, z, w; };
+struct An { char p[0xc]; u16 xc; };
+struct Tb { char p[0xc]; An *arr[0x100]; };
+struct S310 { char p[0x2c]; f32 x2c; };
+struct K { char p[4]; f32 x4; char p8[8]; };
+extern "C" {
+void fn_8007b3ec(void *);
+void fn_800abb38(void *, void *);
+extern K D_80360434;
+}
+struct Own {
+    char p0[6]; u16 x6; char p8[0x14 - 8]; f32 x, y, z; char p20[4]; V4 vel; char p34[0xc4 - 0x34]; int xc4; char pc8[0xe0 - 0xc8];
+    char xe0[0x188 - 0xe0]; Tb *x188; char p18c[0x194 - 0x18c];
+    int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac;
+    F8 k; char p1b1[0x233 - 0x1b1]; F8 x233; char p234; F8 x235; char p236[0x310 - 0x236]; S310 *x310;
+    char p314[0x5e4 - 0x314]; Own *x5e4; u32 x5e8;
+    void CheckTarget() {
+        if (x5e4 && x5e8 != x5e4->x6) x5e4 = 0;
+    }
+    Own *GetTarget() {
+        CheckTarget();
+        return x5e4;
+    }
+    void Start(int s, f32 d, f32 e, int n) {
+        if (k.a0) fn_8007b3ec(xe0);
+        x1ac = s;
+        x198 = d;
+        x19c = e;
+        x194 = (int)(x198 / 0.05f);
+        k.a0 = 1;
+        x1a0 = x198;
+        x1a8 = x194 + n;
+        f32 t = 0.05f * (f32)x1a8;
+        x1a4 = t - x1a0;
+        fn_800abb38(xe0, xe0);
+    }
+    void StartOnce(int s, f32 d, f32 e) {
+        if (k.a0) fn_8007b3ec(xe0);
+        x1ac = s;
+        x198 = d;
+        x19c = e;
+        x194 = (int)(x198 / 0.05f);
+        k.a0 = 0;
+        fn_800abb38(xe0, xe0);
+    }
+};
+static inline An *canim(const Own *o) { return o->x188->arr[o->x1ac]; }
+static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
+static inline void Diff(V4 *d, Own *a, Own *b) { set3(d, a->x - b->x, a->y - b->y, a->z - b->z); }
+struct T { F8 f0; char p1[3]; Own *x4; char p8[0x3c - 8]; f32 x3c; f32 x40; int x44; F8 x48;
+    Own *Owner() { return x4; }
+};
+static inline void Tick(T *t) {
+    t->x40 += D_80360434.x4;
+    static f32 s2 = 0.083333336f;
+    if (t->x40 >= s2) {
+        Own *me = t->x4;
+        f32 spd = me->x310->x2c;
+        me->Start(t->x44, t->x3c, spd, 1);
+        t->x48.a0 = 0;
+    }
+}
+extern "C" void fn_80024138(T *t) {
+    Own *o;
+    Own *me;
+    int st;
+    if (t->f0.a2 || t->f0.a1) return;
+    o = t->x4;
+    st = o->xc4;
+    if (st == 9 || st == 0x34 || (u32)(st - 0xe) <= 1 || st == 0x37) {
+        o->x235.a5 = 0;
+        return;
+    }
+    if (o->x235.a5) {
+        if (o->GetTarget()) {
+            V4 d;
+            t->x4->x233.a7 = 1;
+            Own *me;
+            Own *tg;
+            o = t->Owner();
+            o->CheckTarget();
+            me = t->x4;
+            tg = o->x5e4;
+            Diff(&d, me, tg);
+            if (d.x * d.x + d.z * d.z > 1.0f) {
+                f32 inv = 1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+                d.x *= inv;
+                d.y *= inv;
+                d.z *= inv;
+            }
+            d.y = 0.0f;
+            {
+                static f32 s = 7.0f;
+                d.x *= s; d.y *= s; d.z *= s; t->x4->vel = d;
+            }
+        }
+    } else if (o->x233.a7) {
+        V4 v;
+        v = o->vel;
+        v.x *= 0.9f;
+        v.y *= 0.0f;
+        v.z *= 0.9f;
+        if (v.x * v.x + v.z * v.z < 1.0f) {
+            o->x233.a6 = 1;
+            v.x = 0.0f;
+            v.y = 0.0f;
+            v.z = 0.0f;
+            o->x233.a7 = 0;
+        }
+        t->x4->vel = v;
+    }
+    o = t->x4;
+    if (o->x235.a5) {
+        if (!t->x48.a0) {
+            An *a = canim(o);
+            if (o->x194 + 2 < a->xc) {
+                t->x44 = o->x1ac;
+                t->x48.a0 = 1;
+                t->x3c = t->x4->x198;
+                t->x40 = 0.0f;
+                st = t->x44;
+                if (st != 0x49) {
+                    me = t->x4;
+                    me->Start(0x9c, 0.0f, 1.0f, 8);
+                } else if (t->x3c < 0.1f) {
+                    me = t->x4;
+                    me->Start(st, 0.0f, me->x310->x2c, 2);
+                } else {
+                    me = t->x4;
+                    if (me->x194 < a->xc - 2) {
+                        me->Start(st, t->x3c - 0.1f, me->x310->x2c, 2);
+                    } else {
+                        f32 time = t->x3c - 0.1f;
+                        me->StartOnce(st, time, me->x310->x2c);
+                    }
+                }
+            }
+        }
+        t->x4->x235.a5 = 0;
+        return;
+    }
+    if (t->x48.a0) Tick(t);
+}

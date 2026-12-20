@@ -1,0 +1,28 @@
+/* start_fx @ 8008154c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+typedef unsigned short u16;
+struct T { char d[0x30]; };
+struct U { char d[0x40]; };
+struct O { char pad[0xa0]; unsigned char a0; unsigned char a1; };
+extern char gG[0x100];
+extern u16 gw1, gw2;
+extern void fa(void *, int); extern void fb(void *, int);
+extern void tctor(struct T *); extern void tf(struct T *, int); extern void tg(struct T *, int);
+extern void mk(struct U *, float, float, float, float, float, float);
+extern void uh(struct U *, int);
+extern void fc(int, int, int, int);
+void fn_8008154c(struct O *o) {
+    struct T t;
+    struct U u;
+    if (o->a0 && !o->a1) return;
+    o->a0 = 1;
+    fa(gG, 0);
+    fb(gG, 0);
+    tctor(&t);
+    tf(&t, 0);
+    tg(&t, 0);
+    mk(&u, 0.0f, 448.0f, 0.0f, (float)gw1, 0.0f, 1.0f);
+    uh(&u, 1);
+    fc(0, 0, gw1, gw2);
+}

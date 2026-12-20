@@ -1,0 +1,46 @@
+/* 800f3950 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Set__16FakeInt_80322e80FUc */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef float f32;
+struct String {
+    char *text;
+    String();     /* 0x80007f3c */
+    ~String();    /* 0x80007fb4 */
+};
+/* a number of the menu, vtable 0x8032322c */
+struct FakeInt {
+    String name;
+    u8 value;
+    int key;
+    virtual void Set(u8 v);    /* 0x800f501c */
+};
+struct Screen { char p0[0xb4]; f32 scaleY; };
+struct Game;
+struct Clock;
+extern "C" {
+extern Screen *sda_m74e0;
+extern Game D_80365d8c;
+extern Clock D_80360434;
+void fn_80005d34(Game *, int mode);     /* sets the video mode, 1 is 60 Hz */
+void fn_80072fc8(Clock *, int mode);    /* sets the frame rate */
+}
+struct FakeInt_80322e80 : FakeInt {
+    virtual void Set(u8 v);
+};
+void FakeInt_80322e80::Set(u8 v) {
+    switch (v) {
+    case 1:
+        sda_m74e0->scaleY = 1.0f;
+        fn_80005d34(&D_80365d8c, 1);
+        fn_80072fc8(&D_80360434, 1);
+        break;
+    case 0:
+        fn_80005d34(&D_80365d8c, 0);
+        fn_80072fc8(&D_80360434, 0);
+        sda_m74e0->scaleY = 1.0f;
+        break;
+    }
+    FakeInt::Set(v);
+}

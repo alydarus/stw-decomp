@@ -1,0 +1,29 @@
+/* 801ec7a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__1DFP5Ownerff */
+//CPP
+#include "match/ctx.h"
+
+#include "match/G3/act.h"
+struct OwX { char p[0x34]; float x34, x38, x3c; char p40[4]; u8 x44; };
+struct D : Activity {
+    virtual void d0();
+    D(Owner *o, float a, float w);
+};
+D::D(Owner *o, float a, float w) : Activity(o, 0xaf) {
+    o->f30c.b4 = 1;
+    o->f236.b5 = 1;
+    o->f234.b0 = 0;
+    o->f236.b6 = 0;
+    o->f233.b7 = 1;
+    o->f235.b6 = 1;
+    ((OwX *)o)->x44 = 1;
+    ((OwX *)o)->x34 = 0.0f;
+    ((OwX *)o)->x38 = -30.0f;
+    ((OwX *)o)->x3c = 0.0f;
+    o->v24.x = 0.0f;
+    o->v24.y = 0.0f;
+    o->v24.z = 0.0f;
+    o->v24.w = w;
+    loopN(o, 0x80, 10);
+    ((BF *)this)->f6 = 1;
+    ((BF *)this)->f5 = 0;
+}

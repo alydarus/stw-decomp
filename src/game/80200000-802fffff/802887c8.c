@@ -1,0 +1,124 @@
+/* 802887c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802887c8 */
+#include "match/ctx.h"
+/* Changed from the earlier exact source only in the record search: the table is indexed as recs[i] / &cfg->recs[i]
+   instead of byte offsets, and the unused off counter is gone; the widened k is cited at the loop. Same 174 words. */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct { u8 a0; char p1[3]; int a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+typedef struct { Rec *recs; u32 n; } Cfg;
+typedef struct { char *name; int x4; } K;
+typedef struct { int a; int b; } L;
+typedef struct { int p; char *q; } M;
+typedef struct { float x, y, z, w; } V3;
+typedef struct { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char x10[0x1c]; u8 x2c; char q2d[3]; int x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; char p46[2]; u32 x48; } O;
+extern const K sda2_m2ae8;
+extern float sda2_m2ad4;
+extern float sda2_m2ad0;
+typedef struct { int a, b; } S8;
+extern S8 sda_m60c0;
+extern S8 sda_m60b8;
+extern S8 sda_m60b0;
+extern char D_8033fae8[];
+extern char D_8030f350[];
+extern void fn_80289690(void);
+extern void fn_80289694(void);
+extern int fn_802d2188(int, char *);
+extern void fn_802c2f6c(void *, void *);
+extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void fn_80268d78(void *);
+extern void fn_80199d18(M *, L *);
+extern void fn_80199fd4(void *, M *);
+extern void fn_80288dac(void *, void *, u8 *);
+extern void fn_80192334(void *, int, V3 *);
+static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+void fn_802887c8(O *o, u16 key, const Cfg *cfg) {
+    u32 cnt;
+    Rec *recs;
+    u32 n2;
+    u32 n;
+    const K *kp;
+    u32 i;
+    u16 k;
+    M m;
+    L l;
+    recs = cfg->recs;
+    cnt = cfg->n;
+    i = 0;
+    kp = &sda2_m2ae8;
+    for (; i < cnt; i++) {
+        if (fn_802d2188(recs[i].a4, kp->name) == 0) {
+            Rec *r = &cfg->recs[i];
+            o->x2c = r->a0;
+            o->x30 = r->a4;
+            o->x34 = r->a8;
+            o->x36 = r->aa;
+            o->x38 = r->ac;
+            o->x3c = r->a10;
+            o->x40 = r->a14;
+            o->x42 = r->a16;
+            o->x44 = r->a18;
+            break;
+        }
+    }
+    m.q = 0;
+    m.p = 0;
+    l.a = o->x40;
+    l.b = key * sda2_m2ae8.x4;
+    fn_80199d18(&m, &l);
+    fn_80199fd4(o->x10, &m);
+    o->x6 = 0;
+    o->x4 = key;
+    o->x48 = (u32)(o->x4 + 15) >> 4;
+    n = o->x4;
+    if (o->x8) {
+        fn_802c2f6c(o->x8, fn_80289694);
+        o->x8 = 0;
+    }
+    if (n) {
+        o->x8 = fn_802c3214(fn_80268b30(n * 0x24 + 0x10, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4), fn_80289690, fn_80289694, 0x24, n);
+    }
+    n2 = o->x4;
+    if (o->xc) {
+        fn_80268d78(o->xc);
+        o->xc = 0;
+    }
+    if (n2) {
+        o->xc = fn_80268b30(n2 * 4, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4);
+    }
+    for (k = 0; k < o->x4; k++) {
+        int sz;
+        int j;
+        j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x10 at 0x8028899c) */
+        sz = j * 0x24;
+        fn_80288dac(o->x8 + sz, o->x10, &o->x2c);
+        o->xc[j] = o->x8 + sz;
+    }
+    {
+        V3 c;
+        c.x = sda2_m2ad4;
+        c.y = sda2_m2ad0;
+        c.z = sda2_m2ad4;
+        fn_80192334(&sda_m60c0, 1, &c);
+    }
+    {
+        V3 a;
+        a.x = sda2_m2ad4;
+        a.y = sda2_m2ad4;
+        a.z = sda2_m2ad0;
+        fn_80192334(&sda_m60b8, 1, &a);
+    }
+    {
+        V3 b;
+        b.x = sda2_m2ad4;
+        b.y = sda2_m2ad4;
+        b.z = sda2_m2ad0;
+        fn_80192334(&sda_m60b0, 1, &b);
+    }
+    if (m.q) {
+        del(m.q);
+        m.q = 0;
+    }
+}

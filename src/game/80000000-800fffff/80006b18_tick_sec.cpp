@@ -1,0 +1,16 @@
+/* tick_sec @ 80006b18  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+//CPP
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+
+typedef unsigned long long u64; typedef unsigned int u32;
+extern "C" u64 OSGetTime(void);
+extern "C" void on_tick(void);
+extern "C" void fn_80006b18(void) {
+    static u32 last = 0;
+    u32 v = (u32)(OSGetTime() / (u64)((*(u32 *)0x800000f8) >> 2));
+    if (v != last) {
+        last = v;
+        on_tick();
+    }
+}

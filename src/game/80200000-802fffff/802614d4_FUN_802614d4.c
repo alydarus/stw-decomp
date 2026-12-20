@@ -1,0 +1,14 @@
+/* FUN_802614d4 @ 802614d4 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) &((int*)(base+0x100))[idx] */
+#include "match/ctx.h"
+s32 fn_8019a8f8(s32, s32, s32);
+u8 fn_80261578(s32, s32, s32, s32);
+s32 fn_802614d4(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (fn_80261578((s32) (arg0 + 4), arg1, *(s32 *)arg0, arg3) == 0) return 0;
+    if ((u8) arg3 != 0) {
+        *(u16 *)(arg0 + 0x20) = (u16)(*(u16 *)(arg0 + 0x20) + 0x8000);
+        { u16 t3 = *(u16 *)(arg0 + 0x20); if (t3 > 0xF00U) *(u16 *)(arg0 + 0x20) = (u16)(t3 - 0xF00); }
+        { char *t5 = *(char **)arg0;
+        fn_8019a8f8(arg2, (s32)*(u16 *)(arg0 + 0x20) >> 8, (s32)&((int *)(*(char **)t5 + 0x100))[*(u16 *)(t5 + 6)]); }
+    }
+    return 1;
+}

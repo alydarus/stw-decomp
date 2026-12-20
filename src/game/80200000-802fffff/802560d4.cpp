@@ -1,0 +1,24 @@
+/* 802560d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1XFiiii */
+//CPP
+#include "match/ctx.h"
+
+extern char D_80361bf8[];
+extern "C" int fn_80076740(void *, int, int);
+struct X {
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void s4();
+    virtual void s5();
+    int f4, f8, fc, f10;
+    X(int e, int a, int b, int c);
+};
+X::X(int e, int a, int b, int c) {
+    f4 = fn_80076740(D_80361bf8, a, 0);
+    f8 = fn_80076740(D_80361bf8, b, 0);
+    fc = fn_80076740(D_80361bf8, c, 0);
+    f10 = e;
+    s5();
+    s4();
+}

@@ -1,0 +1,47 @@
+/* 801dd380 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dd380 */
+#include "match/ctx.h"
+typedef float f32;
+typedef struct { float x, y, z, w; } V4;
+extern double __frsqrte(double);
+extern f32 D_804782E0[16];
+static inline f32 My_sqrtf(f32 x) {
+    const double _half = .5;
+    const double _three = 3.0;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        return (f32)(x * guess);
+    } else if (x < 0.0) {
+        return D_804782E0[0];
+    } else {
+        f32 tmp = x;
+        int bits = *(int *)&tmp;
+        int cls;
+        switch (bits & 0x7f800000) {
+        case 0x7f800000:
+            if (bits & 0x7fffff) cls = 1; else cls = 2;
+            break;
+        case 0:
+            if (bits & 0x7fffff) cls = 5; else cls = 3;
+            break;
+        default:
+            cls = 4;
+            break;
+        }
+        if (cls == 1) return D_804782E0[0];
+        return x;
+    }
+}
+typedef struct { char p[0x18]; float x18; char p1c[0x24 - 0x1c]; V4 v; } E;
+typedef struct { int x0; E *x4; char p8[0x70 - 8]; float x70; float x74; } O;
+extern void fn_8004f4b8(E *, float);
+static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
+void fn_801dd380(O *o, float a, float b, float c, float w) {
+    float v = o->x70;
+    float s = My_sqrtf(v * v - -60.0f * (o->x74 - o->x4->x18));
+    float t = (-v - s) / -30.0f;
+    set4(&o->x4->v, 0.0f, -30.0f * t + o->x70, 0.0f, w);
+    fn_8004f4b8(o->x4, 0.0f);
+}

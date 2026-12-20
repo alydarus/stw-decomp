@@ -1,0 +1,73 @@
+/* 80035b9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80035b9c */
+//CPP
+#include "match/ctx.h"
+
+/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef float f32;
+struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+struct Order_80312934;
+struct Place;
+struct Actor {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual Place *v36();
+};
+struct Activity {
+    Bits x0;
+    Bits x1;
+    char p2[0x8 - 0x2];
+    int id;
+    void *vtable;       /* declared as virtual functions where they are called */
+    void Restart() {
+        x0.b6 = 1;
+        x0.b3 = 1;
+        x1.b4 = 1;
+    }
+};
+struct Character {
+    char p0[0x239 - 0x0];
+    Bits x239;
+    char p23a[0x24c - 0x23a];
+    Activity activity;      /* the running one, in a slot of 0x80 bytes */
+    char p25c[0x2cc - 0x25c];
+    char p2cc[0x53c - 0x2cc];
+    Order_80312934 *order;
+    char p540[0x554 - 0x540];
+    int x554;
+};
+/* vtable 80312934 */
+struct Order_80312934 {
+    char p0[0x1c - 0x0];
+    Bits x1c;
+    char p1d[0x20 - 0x1d];
+    Character *owner;
+    char p24[0x50 - 0x24];
+    u32 x50;
+    int target;
+    Actor *entity;
+    f32 x5c;
+};
+extern "C" {
+void fn_800440ec(Character *, int, int);
+void fn_800666ac(Order_80312934 *);
+}
+/* the order ends: its owner goes on to the next one */
+static inline void Finish(Order_80312934 *o) {
+    o->x1c.b6 = 0;
+    Character *c = o->owner;
+    if (o->x50) c->x239.b4 = 1;
+    fn_800666ac(o);
+    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
+}
+extern char D_8035b330[];
+extern "C" {
+void fn_8001eb28(Activity *, Place *, f32);
+Actor *fn_8006a218(void *, int);
+}
+extern "C" void fn_80035b9c(Order_80312934 *o) {
+    if (!o->entity) o->entity = fn_8006a218(D_8035b330, o->target);
+    o->owner->activity.Restart();
+    fn_8001eb28(&o->owner->activity, o->entity->v36(), o->x5c);
+    Finish(o);
+}

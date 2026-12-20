@@ -1,0 +1,255 @@
+/* 800731bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Load__5LevelFv */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+
+/* SlotTable::Reset written out in Load gives the same code with r3, r4 and r5 assigned the other way
+   (0x800734cc to 0x800734f4). */
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef unsigned long size_t;
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802eece8
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+extern "C" {
+extern const char D_80317500[];    /* name of this file */
+void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+}
+inline void *operator new(size_t size) { return fn_80268b30(size, D_80317500, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+/* writes how long each step of loading took */
+struct LoadLog {
+    char p0[0x10];    /* size not known */
+    void Mark(const char *step);    /* 0x80205df0 */
+    void Finish();                  /* 0x80205f4c */
+};
+struct Random { int state; };
+struct Page;
+struct PageSet { Page *Find(const char *name); };    /* 0x8007faf4 */
+struct Counter { int x0; int loads; };
+struct Game {
+    char p0[0x20];
+    Counter *counter;
+    char p24[0xcc - 0x24];
+    PageSet pages;
+};
+struct Font;
+struct TextDatabase;
+struct Texts {
+    int language;
+    char p4[8];
+    Font *font;
+    void Install(Font *);                                    /* 0x8007670c */
+    void Load(const char *name, int, int);                   /* 0x80076970 */
+    void Add(TextDatabase *);                                /* 0x800766cc */
+};
+struct TextDatabase {
+    char p0[0x2c];
+    TextDatabase(int *, int language, const char *name);    /* 0x800aa14c */
+};
+struct Environment {
+    char p0[0x6a404];
+    Environment();                  /* 0x80070cd8 */
+};
+/* a part of the screen that shows something; built by 0x8005aec0 */
+struct Gauge {
+    char p0[0x10];
+    Gauge();
+};
+struct Hud {                        /* 0x800bdf20 */
+    char p0[0xd0];
+    Hud();
+};
+struct Part0d0 { char p0[0x44]; Part0d0(); };       /* 0x800c4ce8 */
+struct Part188 { char p0[0x3c]; Part188(); };       /* 0x800c248c */
+struct Part1c4 { char p0[0x34]; Part1c4(); };       /* 0x800c3190 */
+struct Part1f8 { char p0[0xab8]; Part1f8(); };      /* 0x800c65b4 */
+struct Partcbc { char p0[0x18]; Partcbc(); };       /* 0x800d1624 */
+struct Partcd4 { char p0[0xdf4]; Partcd4(); };      /* 0x800caca8 */
+struct Part1ac8 { char p0[0x158]; Part1ac8(); };    /* 0x800cd2f8 */
+struct Part1c20 { char p0[0x14]; Part1c20(); };     /* 0x800d0e98 */
+struct Part1c34 { char p0[0x10]; Part1c34(); };     /* 0x800d1324 */
+struct Part1c44 { char p0[0x10]; Part1c44(); };     /* 0x800c6084 */
+/* the screen shown over the game */
+struct UserInterface : Hud {
+    Part0d0 x0d0;
+    Gauge gauge[4];
+    char p154[0x188 - 0x154];
+    Part188 x188;
+    Part1c4 x1c4;
+    Part1f8 x1f8;
+    u8 xcb0;
+    char pcb1[7];
+    int xcb8;
+    Partcbc xcbc;
+    Partcd4 xcd4;
+    Part1ac8 x1ac8;
+    Part1c20 x1c20;
+    Part1c34 x1c34;
+    Part1c44 x1c44;
+    int x1c54;
+    int x1c58;
+    char p1c5c[8];
+    UserInterface() : xcb0(0), xcb8(-1), x1c54(0), x1c58(0) {}
+    void SetPages(Page *, Page *, Page *);    /* 0x800bd634 */
+    void Start();                             /* 0x800bd888 */
+};
+struct InGameMenu {
+    char p0[0x100];
+    InGameMenu(Page *);             /* 0x800d6060 */
+};
+struct Slot { u8 a, b; char p2[0x96]; };
+struct SlotTable {
+    Slot slot[0x55];
+    void Reset() {
+        for (int i = 0; i < 0x55; i++) slot[i].b = slot[i].a = 0;
+    }
+};
+struct Level {
+    char p0[0x24];
+    char x24[0x230 - 0x24];
+    u8 reloaded;    /* hard reload from a checkpoint: the screens are kept */
+    void Load();
+};
+extern "C" {
+extern Game D_80365d8c;
+extern Texts D_80361bf8;
+extern SlotTable D_803a314c;
+extern LoadLog D_803d843c;
+extern char D_80447ecc[], D_8038b774[], D_803a8210[], D_803c2e54[], D_803c6124[], D_803c1b50[], D_8038d280[], D_80358f58[],
+    D_80448bc0[], D_803c8678[], D_803c76ec[], D_803d5988[], D_803a871c[], D_8038d9e0[], D_8035b330[], D_803a64dc[];
+extern Random sda_m6630;
+extern int sda_m7ef0;
+extern Environment *sda_m7538;
+extern UserInterface *sda_m7504;
+extern InGameMenu *sda_m7500;
+extern void *sda_m602c;
+extern Font *sda_m6ff8;
+void fn_80006e64();
+void fn_8023e9d4(void *);
+int fn_8023ebc4(void *);
+void fn_80206090(Random *, int seed);
+void fn_8018c238(void *);
+void fn_800a90cc(void *);
+void fn_80124ff0(void *);
+void fn_8016d204(void *);
+void fn_8006c0a8(Environment *);
+void fn_80076b94(Font *);
+void fn_801aecb4();
+void fn_801586a0();
+void fn_8015aba0();
+void fn_80187d0c();
+void fn_801efbec();
+void fn_8018a2b8(void *);
+void fn_80161de8(void *);
+void fn_800da324(void *);
+void fn_8006bd90(Environment *);
+void fn_80075524();
+void fn_80006ed4(int);
+void fn_8005b004(void *);
+void fn_80075b58();
+void fn_802550a4(void *);
+void fn_801bcf2c(void *);
+void fn_801b9844(void *);
+void fn_801f6fc4(void *);
+void fn_8015abc0();
+void fn_8015ac98();
+void fn_80146854(void *);
+void fn_800df2d4(void *);
+void fn_80069bd4(void *);
+void fn_8006b580(void *, void *);
+void fn_800ebffc(void *);
+void fn_8024ebfc();
+void fn_80268f30();
+void fn_8018c32c();
+void fn_8018c33c();
+void fn_801aefdc();
+void fn_800737e0(Level *);
+}
+void Level::Load() {
+    fn_80006e64();
+    fn_8023e9d4(D_80447ecc);
+    fn_80206090(&sda_m6630, fn_8023ebc4(D_80447ecc));
+    D_803d843c.Mark("Start of level loading");
+    D_803d843c.Mark("Hard reload checkpoint");
+    fn_8018c238(x24);
+    fn_800a90cc(D_8038b774);
+    D_803d843c.Mark("After sprite manager init");
+    if (!reloaded) {
+        fn_80124ff0(D_803a8210);
+        D_803d843c.Mark("After loading level display data");
+        fn_8016d204(D_803c2e54);
+        D_803d843c.Mark("After battle data init");
+        sda_m7538 = new Environment;
+        D_803d843c.Mark("After loading environment");
+        D_80361bf8.Install(sda_m6ff8);
+        D_80361bf8.Load("APP_ps2font", -1, 0);
+        D_803d843c.Mark("After installing font");
+        sda_m7504 = new UserInterface;
+        D_803d843c.Mark("After loading UI");
+    } else {
+        fn_8006c0a8(sda_m7538);
+        fn_80076b94(D_80361bf8.font);
+        reloaded = 0;
+    }
+    PageSet &pages = D_80365d8c.pages;
+    sda_m7504->SetPages(pages.Find("ui_page1"), pages.Find("ui_page2"), pages.Find("ui_page3"));
+    fn_801aecb4();
+    fn_801586a0();
+    fn_8015aba0();
+    fn_80187d0c();
+    D_803d843c.Mark("After loading level SFX");
+    fn_801efbec();
+    D_803a314c.Reset();
+    fn_8018a2b8(D_803c6124);
+    fn_80161de8(D_803c1b50);
+    D_803d843c.Mark("After setting up weapon trails");
+    fn_800da324(D_8038d280);
+    D_803d843c.Mark("After initialising big anims");
+    D_80361bf8.Add(new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
+    D_803d843c.Mark("After installing global text database");
+    fn_8006bd90(sda_m7538);
+    D_803d843c.Mark("After initialising waypoint indices");
+    fn_80075524();
+    D_803d843c.Mark("After initialising waypoints");
+    fn_80006ed4(0x2222);
+    fn_8005b004(D_80358f58);
+    fn_80006ed4(0x8000);
+    D_803d843c.Mark("After active characters initialised");
+    fn_80075b58();
+    D_803d843c.Mark("After initialising entity-related waypoints");
+    fn_802550a4(D_80448bc0);
+    D_803d843c.Mark("After loading tutorial manager");
+    fn_801bcf2c(D_803c8678);
+    fn_801b9844(D_803c76ec);
+    fn_801f6fc4(D_803d5988);
+    fn_8015abc0();
+    fn_8015ac98();
+    fn_80146854(D_803a871c);
+    fn_800df2d4(D_8038d9e0);
+    fn_80069bd4(D_8035b330);
+    sda_m7504->Start();
+    D_803d843c.Mark("After initialising UI");
+    sda_m7500 = new InGameMenu(pages.Find("ui_page1"));
+    D_803d843c.Mark("After initialising in-game menu");
+    if (sda_m602c) fn_8006b580(D_8035b330, sda_m602c);
+    D_80365d8c.counter->loads++;
+    fn_800ebffc(D_803a64dc);
+    fn_8024ebfc();
+    fn_80268f30();
+    D_803d843c.Mark("After entire level loaded");
+    D_803d843c.Finish();
+    fn_8018c32c();
+    fn_8018c33c();
+    fn_801aefdc();
+    fn_800737e0(this);
+}

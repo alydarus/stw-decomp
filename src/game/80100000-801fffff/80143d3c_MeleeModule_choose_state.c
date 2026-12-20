@@ -1,0 +1,90 @@
+/* MeleeModule_choose_state @ 80143d3c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+/* picks the next melee state through fn_80142738 (the state setter) */
+typedef struct Flags80143d3c {
+    u8 bit7 : 1, bit6 : 1, bit5 : 1, lo : 5;
+} Flags80143d3c;
+typedef struct Body80143d3c {
+    u8 x0[0x24c];
+    Flags80143d3c x24c;
+} Body80143d3c;
+typedef struct Actor80143d3c {
+    u8 x0[0xfc];
+    Body80143d3c *body;
+    u8 x100[0x11c - 0x100];
+    int x11c;
+    u8 x120[0x12c - 0x120];
+    int x12c;
+} Actor80143d3c;
+typedef struct Host80143d3c {
+    u8 x0[0x30c];
+    Flags80143d3c x30c;
+} Host80143d3c;
+typedef struct Target80143d3c {
+    u8 x0[0x3c];
+    Flags80143d3c x3c;
+} Target80143d3c;
+typedef struct Melee80143d3c {
+    u8 x0[0x28];
+    Actor80143d3c *actor;
+    Host80143d3c *host;
+    Target80143d3c *target;
+    u8 x34[0x3c - 0x34];
+    u32 x3c;
+    u8 x40[4];
+    int x44;
+    u8 x48[0x64 - 0x48];
+    u8 x64;
+    Flags80143d3c x65;
+    u8 x66[2];
+    int x68;
+} Melee80143d3c;
+int fn_80142738(Melee80143d3c *, int);
+static inline u8 IsBusy(Body80143d3c *body) {
+    u8 busy = 1;
+    if (!body->x24c.bit5) {
+        if (!body->x24c.bit6) {
+            busy = 0;
+        }
+    }
+    return busy;
+}
+void fn_80143d3c(Melee80143d3c *m) {
+    Actor80143d3c *actor;
+    if (m->x3c == 0 || (m->x64 & 1)) {
+        fn_80142738(m, 1);
+        return;
+    }
+    if (m->x65.bit7) {
+        switch (m->actor->x12c) {
+        case 2:
+            fn_80142738(m, 2);
+            return;
+        case 1:
+            fn_80142738(m, 7);
+            return;
+        }
+        m->x65.bit7 = 0;
+    }
+    actor = m->actor;
+    if (actor->x11c != 1) {
+        if (m->x44 != 1) {
+            fn_80142738(m, 0);
+        }
+        return;
+    }
+    if (m->target->x3c.bit7) {
+        fn_80142738(m, 9);
+        return;
+    }
+    if (m->host->x30c.bit7 && !IsBusy(actor->body)) {
+        fn_80142738(m, 10);
+        return;
+    }
+    if (m->x68 != 3) {
+        fn_80142738(m, m->x68);
+    } else {
+        fn_80142738(m, 3);
+    }
+}

@@ -1,0 +1,31 @@
+/* 8026622c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8026622c_cpp */
+//CPP
+#include "match/ctx.h"
+
+static inline unsigned int al4w(unsigned int s) { unsigned int w = (s + 3) >> 2; return w * 4; }
+typedef unsigned short u16;
+extern char D_8033e268[];
+extern char D_8030d168[];
+extern "C" void *fn_80268b30(unsigned, void *, char *, int, int);
+struct H { u16 v; H(u16 x) : v(x) {} };
+struct Mtx {
+    float m[16];
+    Mtx() {
+        m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f;
+        m[4] = 0.0f; m[5] = 1.0f; m[6] = 0.0f; m[7] = 0.0f;
+        m[8] = 0.0f; m[9] = 0.0f; m[10] = 1.0f; m[11] = 0.0f;
+        m[12] = 0.0f; m[13] = -2000.0f; m[14] = 0.0f; m[15] = 1.0f;
+    }
+};
+struct Pool {
+    void *x0; int x4; int x8; int xc; int x10;
+    Pool(int n) {
+        x4 = 0; x8 = 0; xc = n; x10 = 0;
+        x0 = fn_80268b30(al4w(xc * 0x50), D_8033e268, D_8030d168 + 0x19b, 0x38, 4);
+    }
+    ~Pool();
+};
+H g1(0x7fff);
+H g2(0x4000);
+Mtx gm;
+Pool gp(8);

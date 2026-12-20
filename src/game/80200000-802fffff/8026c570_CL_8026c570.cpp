@@ -1,0 +1,50 @@
+/* CL_8026c570 @ 8026c570  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+//CPP
+#include "match/ctx.h"
+static const char *const pre_8030daf8[] = {
+"PIXEL_FORMAT_555 ",
+"PIXEL_FORMAT_565 ",
+"PIXEL_FORMAT_1555",
+"PIXEL_FORMAT_4444",
+"PIXEL_FORMAT_888 ",
+"PIXEL_FORMAT_8888",
+"PIXEL_FORMAT_X888",
+"PIXEL_FORMAT_GREY",
+"PIXEL_FORMAT_DXT1",
+"PIXEL_FORMAT_DXT2",
+"PIXEL_FORMAT_DXT3",
+"PIXEL_FORMAT_DXT4",
+"PIXEL_FORMAT_DXT5",
+"PIXEL_FORMAT_COUNT",
+"COMPRESSED_PIXEL_FORMAT_DXT1",
+"COMPRESSED_PIXEL_FORMAT_DXT3",
+"COMPRESSED_PIXEL_FORMAT_DXT5",
+"COMPRESSED_PIXEL_FORMAT_COUNT",
+"<",
+">",
+"=",
+"<=",
+">=",
+"!=",
+"+",
+"-",
+"*",
+"/",
+"KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+"GC_HW2_Release_Prefix.h"
+};
+struct T { char pad[24]; T(); };
+void *operator new(unsigned long, const char *, const char *, int, int);
+extern char D_8033E328[];
+extern char D_80361bf8[];
+int fn_8006af5c(char *, int);
+int fn_8007675c(char *, int, int);
+void fn_8028d9bc(T *, int, int);
+T *fn_8026c570(char *self, char **argp) {
+    char *s = *argp;
+    T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T;
+    int a = fn_8006af5c(self, *(int *)(s + 0x3c));
+    int off = *(int *)(self + 0x3c) + *(int *)(s + 0x44);
+    fn_8028d9bc(o, fn_8007675c(D_80361bf8, off, a), off);
+    return o;
+}

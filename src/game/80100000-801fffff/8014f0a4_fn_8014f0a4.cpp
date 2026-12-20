@@ -3,13 +3,16 @@
    step: sets a random delay 0.5 * Rng_float, then, unless the owner's player already runs clip 0xe6,
    starts it looping from time 0 at speed 1 with the loop end 10 frames after the start frame, and returns
    1 (0 when the clip was already playing).
-   - The clip id is a `long` local: MWCC keeps it in a register (li r3,0xe6 + cmpw at 8014f0c4/8014f0d8)
-     instead of folding it into cmpwi, as for s32 locals; with int it is propagated.
+   - The clip id is an animation id: label 0xe6 of the 388 at 8031c408 is ANIM_IDLE_1 and +0x1ac indexes that table
+     (80173ef0..80173f10). The enum type of the field, the local and the helper's parameter is inferred (CONTRIBUTING.md,
+     rulings); MWCC keeps such a constant in a register (li r3,0xe6 + cmpw at 8014f0c4/8014f0d8), an int is folded.
    - Loop start sequence written on the owner's embedded player (+0xe0) like the play() routine of
      801c740c / 801c9668, with a hold of 10 frames instead of 2 (addi r0,r5,0xa at 8014f158).
    - .sdata2 (checked by hand): 0.5f r2-0x5d24, 0.0f r2-0x5dc0, 1.0f r2-0x5db8, 0.05f r2-0x5d38,
      0x4330000080000000 r2-0x5d80. */
 #include "match/ctx.h"
+enum AnimId { ANIM_IDLE_1 = 0xe6, ANIM_ID_COUNT = 0x184 };
+
 
 struct AnimPlayer {
     char p0[0xb4];
@@ -17,7 +20,7 @@ struct AnimPlayer {
     f32 time, speed;
     f32 loop_start, loop_duration;
     int loop_end_frame;
-    int clip_id;
+    AnimId clip_id;
     u8 looping : 1, : 7;
     char pd1[0xe0 - 0xd1];
 };
@@ -43,7 +46,7 @@ int fn_8014f0a4(Act *a);
 
 static inline f32 frames_to_time(int n) { return 0.05f * (f32)n; }
 
-static inline void loop_clip(Character *c, int id, int hold)
+static inline void loop_clip(Character *c, AnimId id, int hold)
 {
     if (c->anim.looping)
         fn_8007b3ec(&c->anim);
@@ -62,7 +65,7 @@ int fn_8014f0a4(Act *a)
 {
     a->delay = 0.5f * Rng_float(&sda_m6630);
     Character *c = a->owner;
-    long id = 0xe6;
+    AnimId id = ANIM_IDLE_1;
     if (id != c->anim.clip_id) {
         loop_clip(c, id, 10);
         return 1;

@@ -25,7 +25,7 @@ struct Kind {
     virtual void k98(); virtual void k9c(); virtual void ka0(); virtual void ka4(); virtual void ka8(); virtual void kac(); virtual unsigned kb0();
 };
 struct T { char p0[0x38]; int id; f32 lift; char p40[8]; f32 x48; char p4c[0x70 - 0x4c]; f32 x70; };
-struct Fx { virtual void f08(); virtual void f0c(Kind *, V4 *, f32); int x4; };
+struct Fx { virtual void x08(); virtual void x0c(Kind *, V4 *, f32); int x4; };
 struct Body {
     virtual void b08(); virtual void b0c(); virtual void b10(); virtual void b14(); virtual void b18(); virtual void b1c(); virtual void b20(); virtual void b24(); virtual void b28();
     virtual void b2c(); virtual void b30(); virtual void b34(); virtual void b38(); virtual void b3c(); virtual void b40(); virtual void b44(); virtual void b48(); virtual void b4c();
@@ -48,12 +48,12 @@ void fn_80146bd4(O *o, const T *t, const V4 *p, int k, int m)
     if (k == 0)
         o->x5c->b84(t);
     Kind *q = fn_8006a218(&D_8035b330, t->id);
-    f32 f48 = t->x48;
-    f32 f70 = t->x70;
+    f32 x48 = t->x48;
+    f32 x70 = t->x70;
     V4 a(0.0f, t->lift, 0.0f);
     if (q->kb0() && t->lift == 0.0f)
         a.y = 2.25f;
-    o->x58->f0c(q, &a, f70);
-    o->x5c->b60(&v, &o->x58->x4, f48);
+    o->x58->x0c(q, &a, x70);
+    o->x5c->b60(&v, &o->x58->x4, x48);
     o->x60->s0c();
 }

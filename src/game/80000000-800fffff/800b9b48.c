@@ -1,0 +1,64 @@
+/* 800b9b48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800b9b48 */
+#include "match/ctx.h"
+typedef struct 
+{
+  int a;
+  int b;
+  int c;
+  int d;
+} V4i;
+typedef struct 
+{
+  V4i *data;
+  char p4[2];
+  u16 h6;
+} X;
+typedef struct 
+{
+  char p[0x10];
+  X *x10;
+  char p14[0xc];
+} S;
+typedef struct 
+{
+  char p[6];
+  u16 n;
+  S *x8;
+  S **tab;
+  char p10[0xc];
+  char x1c[4];
+} O;
+extern void fn_8019a768(void *, X *);
+inline static void body(O *o, int k, int z)
+{
+  int i;
+  S *s = &o->x8[k];
+  X *x = s->x10;
+  if ((*((u32 *) (0xc + (((int) s->x10->data) + (s->x10->h6 << 4))))) != 0xffffffffu)
+  {
+    *((int *) (0xc + (((int) x->data) + (s->x10->h6 << 4)))) = -1;
+    fn_8019a768(o->x1c, s->x10);
+  }
+  for (i = z; i < o->n; i++)
+  {
+    if (o->tab[i] == (&o->x8[k]))
+    {
+      o->n--;
+      if (i != o->n)
+      {
+        S *t = o->tab[o->n];
+        o->tab[o->n] = o->tab[i];
+        o->tab[i] = t;
+      }
+      break;
+    }
+  }
+
+}
+
+void fn_800b9b48(O *o, int k)
+{
+  body(o, k, 0);
+}
+
+

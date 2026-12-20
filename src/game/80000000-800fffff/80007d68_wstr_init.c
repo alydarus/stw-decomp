@@ -1,0 +1,18 @@
+/* wstr_init @ 80007d68  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+struct D { unsigned short a; unsigned short b; unsigned short c; unsigned short s[1]; };
+struct N { struct D *d; };
+extern struct N *alloc(unsigned short);
+struct N **fn_80007d68(struct N **h, const char *str) {
+    const char *e = str;
+    unsigned short *w;
+    while (*e++) ;
+    *h = alloc((unsigned short)(e - str - 1));
+    (*h)->d->b = (*h)->d->c;
+    w = (*h)->d->s;
+    do {
+        *w = *str++;
+    } while (*w++);
+    return h;
+}

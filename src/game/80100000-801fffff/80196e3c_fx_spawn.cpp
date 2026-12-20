@@ -1,0 +1,14 @@
+/* fx_spawn @ 80196e3c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+//CPP
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+
+struct R { int w[11]; };
+struct C3 { unsigned char r, g, b; };
+struct V { float x, y, z, w; };
+struct S;
+struct O { char pad[0x1f6c]; S *s; };
+R *fn_8019d1c0(R *, C3 *, const void *, int, V *, float, float, float);
+void fn_8019d66c(S *, int, R *);
+static const char KK[8] = { 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+void fn_80196e3c(O *o, int a, const C3 *col, float x, float y) { S *s = o->s; if (s) { R r; V v; v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; C3 c = *col; fn_8019d66c(s, a, fn_8019d1c0(&r, &c, KK, 0, &v, y, x, 1.0f)); } }

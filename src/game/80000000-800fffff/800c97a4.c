@@ -1,0 +1,34 @@
+/* 800c97a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c97a4 */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef struct { float x, y, z; } V3;
+typedef struct { V3 v; float w; } V4;
+typedef struct { int w, h; } S2;
+typedef struct { u8 r, g, b, a; } C4;
+typedef struct { char p[0x14]; short h14; short h16; } D1;
+typedef struct { char p[0xc]; void *xc; } D2;
+typedef struct { char p[0x18]; int x18; } O;
+extern D1 D_8038d1b4;
+extern D2 D_80361bf8;
+extern char D_802f6288[];
+extern const S2 sda2_m6804;
+extern void fn_800765fc(D2 *, int, int);
+extern int fn_80077eb8(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
+void fn_800c97a4(O *o) {
+    if (o->x18 != -1) {
+        C4 col;
+        S2 sz;
+        V4 pv;
+        V3 *pp = &pv.v;
+        pp->x = D_8038d1b4.h14 - 0x32;
+        pp->y = D_8038d1b4.h16 + 0x23;
+        pp->z = 0.0f;
+        sz = sda2_m6804;
+        col.r = 0x80;
+        col.g = 0;
+        col.b = 0;
+        col.a = 0;
+        fn_800765fc(&D_80361bf8, o->x18, 0);
+        o->x18 = fn_80077eb8(D_80361bf8.xc, D_802f6288 + 0x1e6, pp, &sz, &col, 0, 2, 16.0f, 0.0f);
+    }
+}

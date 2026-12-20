@@ -1,0 +1,54 @@
+/* 800c9c1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c9c1c__1OFv */
+//CPP
+#include "match/ctx.h"
+
+// Meter widget: place the bar, the two caps and the icon next to it.
+// The halves are written as a division: the DOL multiplies value by 0.5 in that operand order (800c9d54, 800c9ea4).
+#include "match/ctx.h"
+typedef float f32; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16;
+struct C4 { u8 r, g, b, a; };
+struct Ent { f32 x, y, z; u32 xc; };
+struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Hd {
+    Blk *tab; u16 pad; u16 h6;
+    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
+    void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
+    void size(u32 i, u32 w, u32 h) { at(i)->xc = (w << 16) | h; }
+};
+static inline int rnd(f32 x) { if (x >= 0.0f) return (int)(0.5f + x); return (int)(x - 0.5f); }
+#define NEXT if (++k == 16) { k = 0; h++; }
+struct O {
+    Hd *x0; u32 x4; Hd *x8; u32 xc; f32 x10; char p14[8]; u32 x1c, x20, x24, x28, x2c; char p30[8]; s16 x38, x3a;
+    Hd *slot(u32 &k) { k += x4; u32 q = k >> 4; k -= q * 16; return &x0[q]; }
+    void fn_800c9c1c();
+};
+extern "C" void fn_800cac5c(O *);
+void O::fn_800c9c1c() {
+    u32 w2;
+    u32 w = rnd(x10) - 3;
+    w2 = rnd(x10);
+    x38 -= x20 - 0x21;
+    x3a += x2c >> 1;
+    u32 k;
+    Hd *h;
+    f32 x, y;
+    y = x3a;
+    k = 0; h = slot(k);
+    h->pos(k, x38 - w / 2.0f, y);
+    h->size(k, w, x2c);
+    x = x38 - (w2 >> 1);
+    NEXT
+    h->pos(k, x, y);
+    h->size(k, w2, x1c);
+    x = x20 / 2.0f + (x38 - 33.5f); y = x3a - 4.5f;
+    k = 4; h = slot(k);
+    h->pos(k, x, y);
+    h->size(k, x20, x24);
+    x = 1.0f + (x38 - w - (x28 >> 1)); y = x3a;
+    NEXT
+    h->pos(k, x, y);
+    h->size(k, x28, x2c);
+    x8->pos(xc, 14.0f + x38, x3a - 2.5f);
+    x38++;
+    fn_800cac5c(this);
+}

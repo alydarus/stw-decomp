@@ -1,0 +1,23 @@
+/* 8001faf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001faf4 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef float f32;
+struct Character;
+struct Activity {
+    int flags;
+    Character *owner;
+    int id;
+    virtual ~Activity();
+    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
+};
+struct ActivitySlot { char storage[0x80]; Character *owner; };
+inline void *operator new(unsigned long, void *place) { return place; }
+extern "C" void fn_80022bb8(void *, int);
+struct Activity_801df288 : Activity { Activity_801df288(Character *, f32 f); virtual ~Activity_801df288(); };    /* constructor 0x801df288 */
+extern "C" void fn_8001faf4(ActivitySlot *slot, f32 f) {
+    delete (Activity *)slot->storage;
+    new (slot->storage) Activity_801df288(slot->owner, f);
+    fn_80022bb8(slot->storage, 0);
+}

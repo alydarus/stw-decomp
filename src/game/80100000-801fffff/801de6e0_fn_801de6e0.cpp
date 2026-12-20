@@ -1,7 +1,7 @@
 /* fn_801de6e0 @ 801de6e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised by GPT-6.3 Astra) */
 /* Per-frame update of a grab. Drops a stale target, stops tracking one further away than 5, then runs the state: 2 wind-up,
    3 reach (near the weapon point at the last frame: the grab takes, 801dee5c; otherwise it missed), 4 recovery, 1 and 7
-   wait for the end of the clip. No pragma, no enum.
+   wait for the end of the clip. No pragma.
    Evidence:
    - Xbox partner 0x749f0 has the same tests and calls in the same order. It calls what is in line here: 0x43460 and 0x43400
      (weapon points of the clip), 0x22cf0 (bone matrix), 0x1e080 (matrix position), 0x1ad760 and 0x1ad530 (V4 difference and
@@ -26,9 +26,9 @@
      8005ab20 dereferences the first and 8005ab28 forwards all three to 8005ab3c (also see 802035cc).
    - loop_anim follows Xbox 0x74c8c. GC 801debd4..801debdc multiplies then subtracts, as in 801dee5c.
    - Points buffer: V4[4], Xbox 0x74b2c..3a (four elements of 0x10 bytes).
-   Grey area, `s32 id`: the SDK s32 (signed long), as in the published 801dc768. MWCC keeps an s32 local that is compared with a
-   literal; an int local is folded into the test, and then t and clip swap r31 and r30. One ordinary load and one ordinary
-   signed compare (801deaf0 lwz, 801deaf4 cmpwi 0x45).
+   The activity id is an enum: the type has evidence outside this function (constructors 8000ec30, 8000f9c8 and 80026788, see
+   the rulings in CONTRIBUTING.md). An int local is folded into the test, and then t and clip swap r31 and r30. One ordinary
+   load and one ordinary signed compare (801deaf0 lwz, 801deaf4 cmpwi 0x45).
    ORIGINAL READS AN UNSET VALUE (CONTRIBUTING "Unset reads"): the three-float constructor leaves w unset; 801de77c reads
    it at sp+0x24 and 801de7bc copies it to sp+0x14. It is not used after that.
    ORIGINAL UNDEFINED BEHAVIOUR (kept on purpose): D_80351b98 is indexed with the weapon kind (801de914) and with the weapon
@@ -111,10 +111,11 @@ struct Character;
 
 struct ActFlags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1; u16 state : 4, rest : 6; };
 
+enum ActivityId { ACTIVITY_45 = 0x45, ACTIVITY_NONE = -1 };
 struct Activity {
     ActFlags flags;
     Character *owner;
-    s32 id;
+    ActivityId id;
     void *vtable;
 };
 
@@ -279,8 +280,8 @@ extern "C" void fn_801de6e0(Grab *t)
     case 7: {
         Character *target = t->target;
         if (target) {
-            s32 id = target->activity.id;
-            if (id != 0x45)
+            ActivityId id = target->activity.id;
+            if (id != ACTIVITY_45)
                 t->target = 0;
         }
         if (!t->target) {

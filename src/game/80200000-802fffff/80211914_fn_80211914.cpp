@@ -40,14 +40,14 @@ struct M44 {
         m[2][3] = z;
     }
     void rotx(f32 a) {
-        f32 *r1 = m[1];
-        f32 *r2 = m[2];
+        f32 *row1 = m[1];
+        f32 *row2 = m[2];
         f32 c = cosf(a);
         f32 s = sinf(a);
         for (int i = 0; i < 4; i++) {
-            f32 y = r1[i];
-            r1[i] = y * c - s * r2[i];
-            r2[i] = y * s + c * r2[i];
+            f32 y = row1[i];
+            row1[i] = y * c - s * row2[i];
+            row2[i] = y * s + c * row2[i];
         }
     }
 };

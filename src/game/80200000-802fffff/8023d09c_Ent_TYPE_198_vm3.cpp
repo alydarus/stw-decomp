@@ -1,0 +1,79 @@
+/* 8023d09c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023d09c */
+//CPP
+#include "match/ctx.h"
+
+/* class, field and method names are guesses from use; names and comments with an address come from the DOL */
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef float f32;
+struct Motion;
+struct Sound {
+    virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18();
+    virtual void v1c();
+    virtual u8 v20();
+};
+struct RigidBody;
+extern "C" {
+void fn_800d9660(RigidBody *);      /* back to the start */
+}
+/* 164 bytes, constructor 0x800dad1c; one of the "rigid body animations" of 0x800da324 */
+struct RigidBody {
+    int x0;
+    Motion *motion;
+    Sound *sound;
+    char pc[0x20 - 0xc];
+    int frame;
+    f32 time;
+    char p28[0x54 - 0x28];
+    u8 active, moving;
+    char p56[0xa4 - 0x56];
+    void Halt() {
+        active = 0;
+        moving = 0;
+        if (sound && sound->v20()) sound->v1c();
+    }
+};
+/* 0x28 bytes, set up by 0x800daa08 */
+struct RigidBodies {
+    RigidBody *body;
+    int count;
+    int x8[8];      /* three more arrays and two counters */
+};
+extern "C" RigidBodies D_8038d280;
+struct Door;
+struct EntityManager { char p0[0x14]; };
+/* vtable 0x8033d2b8 */
+struct Door {
+    char p0[0x44];
+    int x44, x48, x4c, x50, x54;
+    char p58[0x98 - 0x58];
+    int openBody, closeBody;
+    u8 open, moving, xa2;
+    f32 timer;
+    u32 inside;
+};
+extern "C" {
+extern EntityManager D_8035b330;
+void fn_800668a0(Door *);       /* takes it out of the list of active ones */
+void fn_80066f40(EntityManager *, int id, Door *by);       /* triggers an entity */
+void fn_8023d21c(Door *);
+}
+/* the motion has ended: turns the door over */
+/* called through the thunk 0x8023d87c (r3 - 0x20): a virtual function of the base class at +0x20, left out above */
+extern "C" void fn_8023d09c(Door *d) {
+    d->moving = 0;
+    if (!d->open) {
+        d->open = 1;
+        D_8038d280.body[d->openBody].Halt();
+        fn_800d9660(&D_8038d280.body[d->closeBody]);
+        fn_80066f40(&D_8035b330, d->x48, d);
+    } else {
+        d->open = 0;
+        D_8038d280.body[d->closeBody].Halt();
+        fn_800d9660(&D_8038d280.body[d->openBody]);
+        fn_80066f40(&D_8035b330, d->x50, d);
+        if (!d->inside) fn_800668a0(d);
+    }
+    d->xa2 = 0;
+    fn_8023d21c(d);
+}

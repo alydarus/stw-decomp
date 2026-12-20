@@ -3,9 +3,10 @@
    GC 800a1158 loads a list head and 800a12f4 follows next. Character+0x548 is combat_mgr.
    The same cancel search runs under the manager byte and the posted bit (type loads 800a1194, 800a11fc).
    Xbox 0xa1300 expands the first search. The call at 0xa134d enters 0x6ebc0, which tests posted
-   and calls 0x6eb60 at 0x6ebd4. The method boundaries follow combat_note_ring.h with cancel on the manager.
-   GC 80127304 and 80136c0c dispatch the slot word at +0xc with signed comparisons. The SDK s32 field
-   and local, int parameters and declaration order are inferred. Both signed types are 32 bits here.
+   and calls 0x6eb60 at 0x6ebd4. The method boundaries follow combat_note_ring.h (drop, send, cancel, take).
+   GC 80127304 and 80136c0c dispatch the slot word at +0xc with signed comparisons, hence int.
+   Grey area: the slot type is read through a plain const getter of the ring. With the field read directly 5 register
+   words of the first search differ (the slot offset and the type). The getter is inferred from the match, nothing else shows it.
    DOL 802f54d8..802f5660 holds the format and operator names in order before the diagnostic at 802f5661.
    The pointer lists are inferred from other units (80311588, 80323264). Only the pool is known here.
    ORIGINAL UNDEFINED BEHAVIOUR at 800a12dc..800a12f0. After 8007bad8 and the returning stub 8007bb7c,
@@ -31,12 +32,12 @@ struct Character;
 
 struct Note {
     Character *from;
-    s32 value;
+    int value;
     u8 is_free;
     u8 flag;
     u8 pa[2];
-    s32 type;
-    s32 listeners;
+    int type;
+    int listeners;
 };
 
 struct NoteRing {
@@ -45,6 +46,21 @@ struct NoteRing {
     u8 pcc[9];
     u8 live;
     s8 write;
+
+    int type_of(int k) const { return note[k].type; }
+
+    void cancel(int type)
+    {
+        for (int k = 0; k < 10; k++) {
+            if (note[k].is_free == 0 && type_of(k) == type) {
+                note[k].is_free = 1;
+                note[k].type = 1;
+                note[k].flag = 0;
+                live--;
+                break;
+            }
+        }
+    }
 
     Note *take(int type)
     {
@@ -79,37 +95,24 @@ struct CombatManager {
     char p1[7];
     NoteRing ring;
 
-    void cancel(int wanted)
+    void drop(int type)
     {
-        s32 type;
         NoteRing *r = &ring;
-        int k;
-        for (k = 0; k < 10; k++) {
-            if (r->note[k].is_free == 0) {
-                type = r->note[k].type;
-                if (type == wanted) {
-                    r->note[k].is_free = 1;
-                    r->note[k].type = 1;
-                    r->note[k].flag = 0;
-                    r->live--;
-                    break;
-                }
-            }
-        }
+        r->cancel(type);
     }
 
     Note *send(int type)
     {
         NoteRing *r = &ring;
         if (r->posted & type)
-            cancel(type);
+            r->cancel(type);
         return r->take(type);
     }
 
-    void post(Character *from, s32 value)
+    void post(Character *from, int value)
     {
         if (x0 == 0)
-            cancel(0x800000);
+            drop(0x800000);
         Note *n = send(0x800000);
         n->from = from;
         n->value = value;

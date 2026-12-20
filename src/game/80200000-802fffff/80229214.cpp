@@ -1,0 +1,68 @@
+/* 80229214 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80229214 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned int u32;
+struct Item {
+    char p0[6];
+    u16 number;
+    char p8[0x98 - 8];
+    char position[0x1c];
+    int effect;
+    char pb8[0xf4 - 0xb8];
+    void *model;
+    char pf8[4];
+    int state;
+    float time;
+};
+struct World { char p0[0x40]; float time; };
+extern "C" {
+extern World D_8035b330;
+extern char sda_m7c60[4], sda_m7c5c[4];
+extern char sda_m6630[4];
+extern int sda_m64c0;
+void fn_80229b48(Item *, char *);
+void fn_801780bc(void *, char *);
+void fn_80066724(void *, int);
+int fn_80206140(char *, int, int);
+void fn_8006a8f0(World *, Item *, char *, int, int, int, int, u16, int);
+void fn_800666e8(Item *, Item *);
+u8 fn_80229ae0(Item *);
+void fn_80066840(Item *);
+void fn_80229214(Item *o);
+}
+static inline int HasEffect24(const Item *o) { return o->effect == 0x18; }
+static inline int HasEffect(const Item *o) { return o->effect != 0; }
+void fn_80229214(Item *o) {
+    if (o->state == 2) {
+        fn_80229b48(o, sda_m7c60);
+        if (o->model) {
+            fn_801780bc(o->model, o->position);
+            fn_80066724(o->model, 1);
+        } else if (HasEffect24(o)) {
+            u8 done = 0;
+            if (sda_m64c0 > 0) {
+                if (sda_m64c0 < 3 && fn_80206140(sda_m6630, 0, sda_m64c0 - 1) == 0) {
+                    fn_8006a8f0(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
+                    done = 1;
+                    sda_m64c0 = 0;
+                } else {
+                    sda_m64c0--;
+                }
+            }
+            if (!done) fn_8006a8f0(&D_8035b330, o, o->position, 14, 10, 0, 0, o->number, 0);
+        } else if (HasEffect(o)) {
+            fn_8006a8f0(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
+        }
+        fn_800666e8(o, o);
+        if (fn_80229ae0(o)) {
+            o->time = D_8035b330.time;
+            fn_80066840(o);
+        }
+    } else {
+        fn_80229b48(o, sda_m7c5c);
+    }
+}

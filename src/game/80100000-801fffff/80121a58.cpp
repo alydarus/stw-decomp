@@ -1,0 +1,88 @@
+/* 80121a58 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func insert__2HTFRC3StrRCi */
+//CPP
+#include "match/ctx.h"
+
+// variant 0: u32 n = size * 2 + 1;     Ent 
+// variant 1: u32 i;     u32 tomb;     u32 j
+#pragma exceptions off
+typedef unsigned long size_t;
+struct Str { int p; Str(const Str &); ~Str(); Str &operator=(const Str &); };
+extern "C" u16 *fn_80008ab0(const Str *);
+extern "C" u16 fn_80008d00(const Str *);
+extern "C" u8 fn_80008ac0(const Str *, const void *);
+bool operator!=(const Str &, const Str &);
+void *operator new(size_t, void *);
+inline void *operator new(size_t, void *p, int) { return p; }
+extern "C" void *fn_8000a184(u32);
+struct Ent { Str k; int v; };
+template <class T> void SafeDelete(T *&p);
+struct HT {
+    u32 size; Ent *ents; int pad; Str empty; Str deleted;
+    Ent *at(u32 i);
+    int insert(const Str &key, const int &val);
+    void grow() {
+    u32 n = size * 2 + 1;
+    Ent *old = ents;
+    Ent *b = at(0);
+    Ent *e = at(size);
+    size = n;
+    ents = (Ent *)fn_8000a184((size * sizeof(Ent) + 3) & ~3);
+    for (u32 k = 0; k < size; k++) new (at(k)) Str(empty);
+    for (; b != e; b++) {
+        if (b->k != empty && b->k != deleted) insert(b->k, b->v);
+        b->k.~Str();
+    }
+    SafeDelete(old);
+    }
+    int &val_(u32 i) { return ents[i].v; }
+    void put(u32 i, const Str &key, const int &val) { ents[i].k = key; new (&ents[i].v, 0) int(val); }
+};
+static inline u32 hash(const Str *key) {
+    u32 h = 0;
+    const u16 *c = fn_80008ab0(key);
+    int n = fn_80008d00(key);
+    u16 *p = (u16 *)&h;
+    for (int i = n - 1; i >= 0; i--) p[i & 1] += c[i];
+    return h;
+}
+int HT::insert(const Str &key, const int &val) {
+    u32 start = hash(&key) % size;
+    u32 i;
+    u32 tomb;
+    u32 j;
+    for (i = start; i < size; i++) {
+        if (fn_80008ac0(&key, &ents[i])) { val_(i) = val; return 0; }
+        if (fn_80008ac0(&empty, &ents[i])) { put(i, key, val); return 1; }
+        if (fn_80008ac0(&deleted, &ents[i])) {
+            tomb = i;
+            for (; i < size; i++) {
+                if (fn_80008ac0(&key, &ents[i])) { val_(i) = val; return 0; }
+                if (fn_80008ac0(&empty, &ents[i])) { put(tomb, key, val); return 1; }
+            }
+            for (u32 k = 0; k < start; k++) {
+                if (fn_80008ac0(&key, &ents[k])) { val_(k) = val; return 0; }
+                if (fn_80008ac0(&empty, &ents[k])) { put(tomb, key, val); return 1; }
+            }
+            put(tomb, key, val);
+            return 1;
+        }
+    }
+    for (j = 0; j < start; j++) {
+        if (fn_80008ac0(&key, &ents[j])) { val_(j) = val; return 0; }
+        if (fn_80008ac0(&empty, &ents[j])) { put(j, key, val); return 1; }
+        if (fn_80008ac0(&deleted, &ents[j])) {
+            tomb = j;
+            for (; j < start; j++) {
+                if (fn_80008ac0(&key, &ents[j])) { val_(j) = val; return 0; }
+                if (fn_80008ac0(&empty, &ents[j])) { put(tomb, key, val); return 1; }
+            }
+            put(tomb, key, val);
+            return 1;
+        }
+    }
+    grow();
+    return insert(key, val);
+}
+
+
+

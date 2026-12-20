@@ -1,0 +1,45 @@
+/* 80016808 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerPC2V4 */
+//CPP
+#include "match/ctx.h"
+
+#define ACT_ASM
+#include "match/FP/bitf1t/act1a.h"
+extern "C" void fn_80043a44(Owner *);
+extern "C" int sda_m6630;
+extern "C" int fn_80206120(void *, int);
+static inline void loop4(Owner *o, int st, float sp) {
+    if (o->f1b0.b0) stop(&o->tm);
+    o->state = st;
+    o->t1 = 0.0f;
+    o->t2 = sp;
+    o->n = (int)(o->t1 / 0.05f);
+    o->f1b0.b0 = 1;
+    o->t3 = o->t1;
+    o->n2 = o->n + 4;
+    { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
+    start(&o->tm, &o->tm);
+}
+struct D : Activity { unsigned char x10, x11; D(Owner *o, const V4 *p); virtual void d0(); };
+D::D(Owner *o, const V4 *p) : Activity(o, 6) {
+    o->f30c.b4 = 1;
+    bf().b1 = 1;
+    bf().b2 = 1;
+    o->v2e4.x = p->x;
+    o->v2e4.y = p->y;
+    o->v2e4.z = p->z;
+    o->v2e4.w = p->w;
+    o->f308.b2 = 1;
+    if (o->state != 0x14 && o->state != 0x15) {
+        int a;
+        fn_80043a44(o);
+        a = 0x184;
+        while (a == 0x184) {
+            a = fn_80206120(&sda_m6630, 1) + 0x14;
+            if (!HASANIM(o, a)) a = 0x184;
+        }
+        loop4(o, a, o->x310->speed);
+        x10 = 0;
+        x11 = 0;
+    }
+}
+void use_d(Owner *o, const V4 *p) { new D(o, p); }

@@ -1,0 +1,9 @@
+/* FUN_80160f38 @ 80160f38  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+extern char D_803B5E98[];
+extern char D_80160F70[];
+M2C_UNK fn_802c2fe8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+
+void fn_80160f38(void) {
+    fn_802c2fe8(((s32)D_803B5E98), ((s32)D_80160F70), 0x44, 0x244);
+}

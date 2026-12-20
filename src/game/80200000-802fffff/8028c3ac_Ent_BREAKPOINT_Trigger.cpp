@@ -1,0 +1,38 @@
+/* 8028c3ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Trigger__15Entity_8033FC90Fv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct Entity {
+    char p0[0x14];
+    u8 IsEnabled();               /* 0x80066434 */
+    void SetEnabled(int on);      /* 0x80066724 */
+    void Forward(Entity *from);   /* 0x800666e8 */
+};
+struct Player { char p0[0x2e9]; u8 x2e9; };
+struct Character { char p0[0xbc]; Player *player; };
+extern Character *sda_m7708;
+extern "C" void fn_800570d8(Player *);    /* counts x2e9 up */
+extern "C" void fn_80159cc4(int sound);
+struct Entity_8033FC90 : Entity {    /* vtable 0x8033FC90, entity type 66 */
+    char p14[0x1c];
+    u8 state;
+    u8 x31;
+    u8 triggersNeeded;    /* 0: the first one is enough */
+    u8 triggers;
+    u8 x34;
+    void Trigger();
+    void Stop();    /* 0x8028cc0c */
+};
+void Entity_8033FC90::Trigger() {
+    if (!IsEnabled()) {
+        SetEnabled(1);
+    } else if (state == 0) {
+        if (x34 == 1) fn_800570d8(sda_m7708->player);
+        if (triggersNeeded && ++triggers != triggersNeeded) return;
+        fn_80159cc4(0x5e);
+        state = 1;
+        Stop();
+        Forward(this);
+    }
+}

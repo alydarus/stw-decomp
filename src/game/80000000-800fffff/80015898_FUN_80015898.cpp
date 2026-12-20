@@ -1,0 +1,118 @@
+/* 80015898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4JumpFP5Actor2V4 */
+//CPP
+#include "match/ctx.h"
+
+/* Constructor of a jump activity, same base class and style as the exact siblings 80011410 and 80011cf4 (base vtable
+ * 80311958, own vtable 803117e0). SetAnim is the method of the exact 800ad180, inlined; class and field names are guesses.
+ * ORIGINAL READS UNSET VALUE: the w of the velocity is never set (DOL stfs f4, 0x30(r31) at 80015984, f4 is never
+ * written). Fix for a PC port: set w to 0 in the V4 constructor. */
+struct Flags {
+    u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1;
+};
+struct V4 {
+    f32 x, y, z, w;
+    V4() {}
+    V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+};
+struct Target {
+    Flags x0;
+    char p1[0x198 - 1];
+    u8 x198;
+};
+struct Skeleton {
+    char p0[0x448];
+    void *x448;
+};
+extern "C" {
+void fn_8007b3ec(void *);
+void fn_800abb38(void *, void *);
+}
+static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
+struct Actor {
+    char p0[0x24];
+    V4 vel;
+    char p34[0xbc - 0x34];
+    Target *target;
+    char pc0[0xe0 - 0xc0];
+    char stream[0x188 - 0xe0];
+    Skeleton *skeleton;
+    char p18c[0x194 - 0x18c];
+    int x194;
+    f32 x198;
+    f32 x19c;
+    f32 x1a0;
+    f32 x1a4;
+    int x1a8;
+    int anim;
+    Flags x1b0;
+    char p1b1[0x233 - 0x1b1];
+    Flags x233;
+    Flags x234;
+    char p235[0x240 - 0x235];
+    u8 x240;
+    char p241[0x30c - 0x241];
+    Flags x30c;
+    char p30d[3];
+    char x310[4];
+    void SetAnim(int id, f32 start, f32 speed, u8 loop)
+    {
+        if (x1b0.b7) fn_8007b3ec(stream);
+        anim = id;
+        x198 = start;
+        x19c = speed;
+        x194 = (int)(x198 / 0.05f);
+        x1b0.b7 = loop;
+        if (loop) {
+            x1a0 = x198;
+            x1a8 = x194 + 2;
+            x1a4 = FrameTime(x1a8) - x1a0;
+        }
+        fn_800abb38(stream, stream);
+    }
+};
+struct Activity {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
+    Actor *owner;
+    int id;
+    virtual void v0();
+    Activity(Actor *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+};
+struct Jump : Activity {
+    int x10;
+    int x14;
+    int x18;
+    Flags x1c;
+    int x20;
+    Jump(Actor *a, V4 p);
+    virtual void v0();
+};
+extern "C" {
+void fn_8015e46c(Actor *, int, int);
+void fn_800a0798(void *, int, int);
+}
+Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
+{
+    x14 = 0;
+    x18 = 0;
+    x1c.b7 = 0;
+    x20 = 0;
+    a->x30c.b1 = 1;
+    f2 = 0;
+    f1 = 0;
+    a->vel = V4(p.x * 2.0f, 9.5f, p.z * 2.0f); /* ORIGINAL READS UNSET VALUE: w */
+    fn_8015e46c(a, 0x22, -1);
+    if (a->skeleton->x448) {
+        a->SetAnim(0x10f, 0.0f, 1.0f, 1);
+        x10 = 0;
+    } else {
+        a->x234.b7 = 1;
+        a->x240 = 0;
+        a->x233.b1 = 0;
+        a->x233.b0 = 1;
+        a->SetAnim(0x110, 0.0f, 1.0f, 1);
+        x10 = 1;
+    }
+    if (a->target->x198) fn_800a0798(a->x310, 1, 1);
+    a->target->x0.b3 = 1;
+}
+void use_d(Actor *a, V4 p) { new Jump(a, p); }

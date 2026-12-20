@@ -1,0 +1,77 @@
+/* 8002dcf0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002dcf0 */
+#include "match/ctx.h"
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } F8;
+typedef struct { F8 b; F8 c; char p2[6]; int x8; } S;
+typedef struct { char p0[0xc0]; void *xc0; char pc4[0x24c - 0xc4]; S x24c; char p258[0x5c0 - 0x258]; void *x5c0; } A;
+typedef struct { F8 f; char p1[0xb]; } T;
+typedef struct { int *x0; int x4; } H;
+typedef struct { H *x0; u8 x4; } HH;
+typedef struct O {
+    char p0[0x20];
+    A *x20;
+    char p24[0x58 - 0x24];
+    HH *x58;
+    char p5c[4];
+    float x60;
+    char p64[0xc4 - 0x64];
+    float xc4;
+} O;
+typedef struct { char p0[4]; float x4; char p8[8]; } DT;
+extern DT D_80360434;
+extern T D_80385940[];
+extern T D_80385970[];
+extern u8 fn_80040be4(A *);
+extern u8 fn_8007964c(int);
+extern u8 fn_801edda8(void *);
+extern void fn_8001ef88(S *, void *, float);
+extern void fn_8001ee8c(S *, int, float);
+extern void fn_8001ee28(S *);
+u8 fn_8002dcf0(O *o) {
+    A *a;
+    u8 f;
+    if (fn_80040be4(o->x20)) return 0;
+    a = o->x20;
+    f = 0;
+    if (*(int *)((char *)a + 0x254) == 0x20 || *(int *)((char *)a + 0x254) == 0x2b) f = 1;
+    if (!a->x24c.b.b1 && (a->x24c.x8 == 0x3d || a->x24c.x8 == 0x3e)) {
+        o->xc4 += D_80360434.x4;
+        if (o->xc4 > 1.3f && o->x20->x24c.x8 == 0x3d) f = 1;
+    } else {
+        o->xc4 = 0.0f;
+    }
+    if (o->x20->x24c.b.b1 || f) {
+        if (fn_8007964c(*o->x58->x0->x0) || fn_801edda8(o->x20->xc0)) {
+            u8 g;
+            HH *hh;
+            H *h;
+            if (f) {
+                A *b = o->x20;
+                b->x24c.b.b1 = 1;
+                b->x24c.b.b4 = 1;
+                b->x24c.c.b3 = 1;
+            }
+            hh = o->x58;
+            h = hh->x0;
+            if (h->x4 >= 0) {
+                int k = *h->x0;
+                g = 0;
+                if (!D_80385940[k].f.b4 && D_80385970[k].f.b4) g = 1;
+            } else {
+                g = 0;
+            }
+            if (g) {
+                fn_8001ef88(&o->x20->x24c, o->x20->x5c0, 0.0f);
+                return 1;
+            }
+            if (hh->x4) {
+                fn_8001ee8c(&o->x20->x24c, 0, o->x60);
+                return 1;
+            }
+            { S *s = &o->x20->x24c; if (s->x8 != 0x1b) fn_8001ee28(s); }
+            return 1;
+        }
+    }
+    return 0;
+}

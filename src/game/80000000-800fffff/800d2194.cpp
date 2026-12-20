@@ -1,0 +1,141 @@
+/* 800d2194 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d2194 */
+//CPP
+#include "match/ctx.h"
+
+/* Sprite corner colours = texel bounds, read from the const table D_802f60a8. The x34 and x2c reads go through a plain
+   C4 pointer: the DOL loads sprite 29 .r/.b at 800d2298/800d229c and again at 800d22d8/800d22e0 across the x34 store, and
+   sprite 19 .g/.a at 800d2904/800d290c and again at 800d2918/800d2928 before the x2c store (same view as 800c17d0). */
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+typedef struct { float x, y, z; } V3;
+struct V4 { f32 x, y, z, w; void set(f32 ax, f32 ay, f32 az, f32 aw) { x = ax; y = ay; z = az; w = aw; } };
+struct C4 { u8 r, g, b, a; void set(int ar, int ag, int ab, int aa) { r = ar; g = ag; b = ab; a = aa; } };
+struct Ent { f32 x, y, z; u32 xc; void set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
+struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Hd {
+    Blk *tab; u16 pad; u16 h6;
+    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
+    C4 *x100() { return tab->x100; }
+    C4 *x140() { return tab->x140; }
+    u8 *x180() { return tab->x180; }
+    void uv(u32 i, const C4 &c) { C4 *d = &(x100() + h6)[i]; d->set(c.r, c.g, c.b, c.a); }
+    void uvflip(u32 i, const C4 &c) { C4 *d = &(x100() + h6)[i]; d->set(c.b, c.g, c.r, c.a); }
+    void fin(u32 i, u8 m) { (x180() + h6)[i] = m; (x140() + h6)[i].set(0x80, 0x80, 0x80, 0x80); }
+};
+static inline void set(f32 *d, f32 x, f32 y, f32 z) { d[0] = x; d[1] = y; d[2] = z; }
+struct T { u32 a; int b; };
+struct G { char p[0x3ee0]; int x3ee0; };
+struct H { char p[0xc]; int xc; };
+struct O { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual u32 v8();
+    f32 x4, x8, xc; char p10[4]; Hd *x14; u32 x18; int x1c; int x20; u8 *x24; u8 x28; char p29; u8 x2a; char p2b; u32 x2c; u32 x30; u32 x34; u32 x38;
+    Hd *blk(u32 b) { return &x14[b]; }
+};
+extern "C" G D_8035b330;
+extern "C" H D_80361bf8;
+extern "C" const C4 D_802f60a8[];
+
+extern "C" u32 sda_m7118;
+extern "C" int fn_80077eb8(int, int, V4 *, T *, int *, int, int, float, float);
+extern "C" void fn_800d2194(O *o, V3 *p);
+
+void fn_800d2194(O *o, V3 *p)
+{
+    f32 ww; /* ORIGINAL READS UNSET VALUE (used for v.w only, DOL stfs f31 0x20(r1) at 800d231c; fix for PC port) */
+    int u;
+    V4 v;
+    o->x2a = *o->x24;
+    set(&o->x4, p->x, p->y, p->z);
+    o->x8 += 8.0f;
+    v.x = o->x4;
+    v.y = o->x8;
+    v.z = o->xc;
+    v.x += (f32)sda_m7118;
+    T t = { 0, 100 };
+    t.a = o->v8() >> 1;
+    u = D_8035b330.x3ee0;
+    o->x20 = fn_80077eb8(D_80361bf8.xc, o->x1c, &v, &t, &u, 1, 2, 16.0f, 0.0f);
+
+    u32 n0 = o->x18;
+    u32 q = n0 >> 4;
+    u32 k = n0 - q * 16;
+    Hd *h = o->blk(q);
+    o->x34 = ((C4 *)D_802f60a8)[29].b - ((C4 *)D_802f60a8)[29].r + 1;
+    u32 ht = D_802f60a8[29].a - D_802f60a8[29].g + 1;
+    h->uv(k, D_802f60a8[29]);
+    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    v.x += (f32)(o->v8() >> 1);
+    v.x += (f32)(o->x34 >> 1);
+    { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
+    h->at(k)->xc = (o->x34 << 16) | ht;
+    h->fin(k, 0xc0);
+
+    ht = D_802f60a8[29].a - D_802f60a8[29].g + 1;
+    k = o->x18 + 1;
+    q = k >> 4;
+    k -= q * 16;
+    h = o->blk(q);
+    h->uv(k, D_802f60a8[29]);
+    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    v.x += (f32)(o->v8() - (o->x34 >> 1));
+    { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
+    h->at(k)->xc = (o->x34 << 16) | ht;
+    h->fin(k, 0x40);
+
+    u32 w21 = (D_802f60a8[21].b - D_802f60a8[21].r) | 1;
+    ht = D_802f60a8[21].a - D_802f60a8[21].g + 1;
+    k = o->x18 + 2;
+    q = k >> 4;
+    k -= q * 16;
+    h = o->blk(q);
+    h->uv(k, D_802f60a8[21]);
+    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    v.x += (f32)(o->x34 + ((w21 + o->v8()) >> 1) + 8);
+    { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
+    h->at(k)->xc = (w21 << 16) | ht;
+    h->fin(k, 0);
+
+    ht = D_802f60a8[21].a - D_802f60a8[21].g + 1;
+    k = o->x18 + 4;
+    q = k >> 4;
+    k -= q * 16;
+    h = o->blk(q);
+    h->uvflip(k, D_802f60a8[21]);
+    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    v.x += (f32)(o->v8() - (w21 >> 1) - o->x34 - 8);
+    { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
+    h->at(k)->xc = (w21 << 16) | ht;
+    h->fin(k, 0);
+
+    k = o->x18 + 3;
+    q = k >> 4;
+    k -= q * 16;
+    h = o->blk(q);
+    const C4 *c = &D_802f60a8[15];
+    o->x30 = ((o->v8() >> 1) - (o->x34 << 1) - 16 - (w21 << 1)) | 1;
+    ht = c->a - c->g + 1;
+    h->uv(k, *c);
+    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    v.x += (f32)((o->v8() * 3) >> 2);
+    { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
+    h->at(k)->xc = (o->x30 << 16) | ht;
+    h->fin(k, 0);
+
+    u32 h19 = ((C4 *)D_802f60a8)[19].a - ((C4 *)D_802f60a8)[19].g + 1;
+    k = o->x18 + 5;
+    q = k >> 4;
+    k -= q * 16;
+    h = o->blk(q);
+    u32 n = *o->x24 * o->x30 / o->x28;
+    o->x2c = h19;
+    h->uv(k, D_802f60a8[19]);
+    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    o->x38 = w21 + (o->v8() >> 1) + o->x34 + 8;
+    v.x += (f32)(n / 2 + o->x38);
+    { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
+    h->at(k)->xc = (n << 16) | o->x2c;
+    h->fin(k, 0);
+}

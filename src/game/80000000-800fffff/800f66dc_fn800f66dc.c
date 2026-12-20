@@ -1,0 +1,10 @@
+/* fn800f66dc @ 800f66dc  EXACT GC/2.7 -O4,s -str pool (worker H3) */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+void fn_800f66dc(s32 *o, const s32 *s, s32 v) {
+    o[0] = v;
+    o[1] = s[0] - 8;
+    o[2] = s[0] + (s[4] << 3);
+    o[3] = s[2];
+    o[4] = s[1];
+}

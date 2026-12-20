@@ -1,0 +1,56 @@
+/* 801d1590 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9VoiceOverFv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
+    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
+    virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
+    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
+    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
+    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
+    virtual void f78();
+    virtual ~Entity() {
+        x8 = 0;
+        parent = 0;
+    }
+    u16 id, x6;
+    void *x8;
+    Entity *parent;
+    u16 x10;
+    Bits flags12;
+};
+struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
+    int x14, x18;
+    u8 x1c;
+    virtual ~Entity_8031B858() {}    /* 0x8009a544 */
+};
+struct Object {
+    virtual ~Object();
+};
+/* vtable 0x803307F8: a voice-over in the level; names are guesses from use */
+struct VoiceOver : Entity_8031B858 {
+    char p20[0x10];
+    u8 x30;
+    char p31[0x17];
+    Object *x48;
+    Entity *speaker;
+    virtual void f14();    /* 0x801d1744 */
+    virtual void Trigger(Entity *who);    /* 0x801d1790 */
+    virtual void f1C();    /* 0x801d1af4 */
+    virtual void f20();    /* 0x801d1b14 */
+    virtual void OnEnable();    /* 0x801d1b34 */
+    virtual void OnDisable();    /* 0x801d1b54 */
+    virtual ~VoiceOver();
+};
+extern VoiceOver *sda_m6888;    /* the one that speaks */
+VoiceOver::~VoiceOver() {
+    if (x48) {
+        delete x48;
+        x48 = 0;
+    }
+    sda_m6888 = 0;
+}

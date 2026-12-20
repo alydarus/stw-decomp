@@ -1,0 +1,14 @@
+/* 8000c1a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__4FileFv */
+//CPP
+#include "match/ctx.h"
+
+struct File {    /* vtable 0x803115E4 */
+    void *handle;
+    char p4[0x14];
+    bool failed;
+    bool Close();    /* 0x8000c208 */
+    virtual ~File();
+};
+File::~File() {
+    if (handle) Close();
+}

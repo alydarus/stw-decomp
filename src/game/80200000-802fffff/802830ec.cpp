@@ -1,0 +1,180 @@
+/* 802830ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802830ec */
+//CPP
+#include "match/ctx.h"
+
+/* Written from the Xbox twin, default.xbe 0x82250 (switch on o->[0x6c0], cases 0/0x19, 1, 2, 3 as here):
+   - the bone matrix is an array of four V4 (0x823b6..0x823c7: array constructor called with size 0x10, count 4);
+   - case 1: p0 is a copy of m[0]; d = m[2] - m[0] through operator- (0x1ad760), then normalised in place by the
+     member 0x1ad8b0 (1.0f / length, times x, y, z);
+   - case 2: (pos - target pos) * 0.1f through operator- and operator* (0x1ad760, 0x1ad7a0, scale by value);
+     the GC build keeps the 0.1 in .sdata (r13 - 0x7b10), so it stays a variable here;
+   - spawn() is the Xbox function 0x806a0 (object, bone, vector, 100, colour by value, 1): it tests the position and
+     passes everything on with a last 0. 80239b0c has the same pair, col() and emit().
+   Grey area: colOf() returns the three colour bytes by value (the GC code makes that copy at 8(r1) and a second one at
+   0x10(r1) for the call; the Xbox code reads them through a pointer). The same getter is col() in 80239b0c.
+   With the field read directly the same instructions come out, 9 of them in another order or register (97.8).
+   The w of both difference vectors is never set by the three-value constructor. */
+
+extern "C" double __frsqrte(double);
+extern f32 D_804782E0[16];
+static inline void sqrt_ip(f32 *px) {
+    f32 x = *px;
+    const double _half = .5;
+    const double _three = 3.0;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        *px = x * guess;
+    } else if (x < 0.0) {
+        *px = D_804782E0[0];
+    } else {
+        f32 tmp = x;
+        int bits = *(int *)&tmp;
+        int cls;
+        switch (bits & 0x7f800000) {
+        case 0x7f800000: if (bits & 0x7fffff) cls = 1; else cls = 2; break;
+        case 0: if (bits & 0x7fffff) cls = 5; else cls = 3; break;
+        default: cls = 4; break;
+        }
+        if (cls == 1) *px = D_804782E0[0];
+    }
+}
+static inline f32 Sqrt(f32 s) { sqrt_ip(&s); return s; }
+struct V4 {
+    f32 x, y, z, w;
+    V4() {}
+    V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
+    f32 Length() const { return Sqrt(z * z + (x * x + y * y)); }
+    void Normalize() { *this *= 1.0f / Length(); }
+    void operator*=(f32 k) { x *= k; y *= k; z *= k; }
+    V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
+    V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
+};
+struct RGBA { u8 r, g, b, a; };
+struct LC {
+    RGBA c0, c1;
+    LC(const RGBA &a, const RGBA &b) {
+        c1 = b; c0 = a;
+        if (c0.a > 0x7f) c0.a = 0x7f;
+        c0.a |= 0x80;
+    }
+};
+typedef f32 Mtx[3][4];
+struct M64 { Mtx m; f32 pad[4]; };
+struct E;
+struct Q { u8 pad0[4]; int w4; int w8; E *a[(0x624 - 0xc) / 4]; u8 map[0x23]; };
+struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[0xb]; s8 b3c; };
+struct C3 { u8 r, g, b; };
+struct XS { char p[0x3c]; C3 col; };
+struct O { char pad[0x14]; V4 pos; char pad2[0x188 - 0x24]; Q *q; M64 *mats; char pad3[0x1ac - 0x190]; int x1ac; char pad4[0x310 - 0x1b0]; XS *x310; char pad5[0x5f4 - 0x314]; int s5f4; };
+struct T { int a; O *o; char pad[0x10]; O *hp; char pad2[0x20]; f32 f3c; int x40; char pad3[4]; u8 b48; };
+extern Mtx D_80454bc0;
+extern int D_80351b98[];
+extern f32 sda13_m7b10;
+extern void *g_effects;
+extern char *g_world;
+extern char D_80455eec[], D_8038d9e0[];
+struct E750 { char d[0x750]; };
+extern E750 D_803d6c24[3];
+struct BIG { char d[0x106c]; char x106c[0x10]; };
+extern BIG D_8035a138;
+extern "C" {
+void fn_8028bbe0(void *, V4 *, f32);
+void fn_80065f54(void *, V4 *, V4 *, int, f32, f32);
+int fn_80275374(void *, int, f32, O *, LC *);
+void fn_8005ab0c(int *, f32 *, Mtx *);
+void fn_8005ab3c(int *, int, f32 *, Mtx *);
+void fn_800dff4c(void *, f32 *, f32);
+void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
+void fn_80200ee4(void *, O *);
+u8 fn_800e0354(void *, V4 *, C3 *, int, int, f32, f32);
+u8 fn_801ab124(char *, V4 *);
+void fn_801958f0(void *, O *, int, V4 *, int, C3, int, int);
+}
+static inline Mtx *getm(O *o, int j) {
+    Mtx *m;
+    Q *q = o->q;
+    if (q == 0) {
+        m = &D_80454bc0;
+    } else {
+        s8 sj = j;
+        u8 idx = sj;
+        if (sj < 0x23) idx = q->map[sj];
+        if (idx >= q->w4) idx = q->map[0];
+        m = &o->mats[idx].m;
+    }
+    return m;
+}
+static inline void bone(O *o, f32 *mm) {
+    E *e = o->q->a[o->x1ac];
+    int k = e->lo == 1 ? e->b3c : 0x3c;
+    if (k == 0x3c) fn_8005ab0c(&o->s5f4, mm, getm(o, D_80351b98[o->s5f4]));
+    else fn_8005ab3c(&o->s5f4, k, mm, getm(o, D_80351b98[k]));
+}
+static inline s8 bidx(O *o) {
+    Q *q = o->q;
+    u8 idx;
+    if (q == 0) {
+        idx = 0;
+    } else {
+        idx = q->map[0];
+        if (idx >= q->w4) idx = q->map[0];
+    }
+    return idx;
+}
+static inline C3 colOf(const O *p) { return p->x310->col; }
+static inline void spawn(O *o, int n, V4 *v, int k, C3 c, int f) {
+    if (fn_801ab124(g_world, &o->pos)) fn_801958f0(g_effects, o, n, v, k, c, f, 0);
+}
+extern "C" void fn_802830ec(T *t) {
+    switch (t->o->s5f4) {
+    case 0:
+    case 0x19: {
+        V4 m[4];
+        bone(t->o, (f32 *)m);
+        {
+            V4 a = t->hp->pos;
+            a.y = m[0].y;
+            fn_8028bbe0(D_80455eec, &a, t->f3c);
+            {
+                static const C3 kc = {0x80, 0x80, 0xff};
+                C3 c = kc;
+                t->b48 = fn_800e0354(D_8038d9e0, &a, &c, 0, 0, 6.0f, 0.0f);
+            }
+            {
+                V4 c(200.0f, 200.0f, 250.0f, 128.0f);
+                fn_80065f54(D_8035a138.x106c, &a, &c, 0x1e, 15.0f, 1.5f);
+            }
+        }
+        break;
+    }
+    case 1: {
+        static const RGBA ka = {0x64, 0x64, 0x96, 0x40};
+        static const RGBA kb = {0x64, 0x64, 0xff, 0x60};
+        static LC lc(ka, kb);
+        V4 m[4];
+        t->x40 = fn_80275374(g_world + 0x134, 5, -1.0f, t->hp, &lc);
+        bone(t->o, (f32 *)m);
+        fn_800dff4c(D_8038d9e0, (f32 *)m, 1.0f);
+        {
+            V4 p0 = m[0];
+            V4 d = m[2] - m[0];    /* ORIGINAL READS UNSET VALUE: d.w (0x80283538 stfs f31,0x44(r1); f31 never written) */
+            d.Normalize();
+            fn_8021d4f4(g_world + 0x1f8, &p0, 0x14, 0x64, 0, &d);
+        }
+        break;
+    }
+    case 2: {
+        /* ORIGINAL READS UNSET VALUE: v.w (0x80283688 stfs f5,0x34(r1); f5 never written) */
+        V4 v = (t->o->pos - t->hp->pos) * sda13_m7b10;
+        spawn(t->o, bidx(t->o), &v, 100, colOf(t->hp), 1);
+        break;
+    }
+    case 3:
+        fn_80200ee4(&D_803d6c24[0], t->o);
+        break;
+    }
+}

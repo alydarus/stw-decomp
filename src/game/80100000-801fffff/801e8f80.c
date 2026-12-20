@@ -1,0 +1,97 @@
+/* 801e8f80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e8f80 */
+#include "match/ctx.h"
+typedef float f32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct BF { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } BF;
+typedef struct Ch { char p0[6]; u16 x6; char p8[0x31a - 8]; short x31a; } Ch;
+typedef struct W { char p0[0x20]; Ch *x20; char p24[0x68 - 0x24]; BF x68; char p69[3]; u32 x6c, x70; } W;
+typedef struct It { char p0[6]; u16 x6; } It;
+typedef struct O {
+    char p0[0x28]; W *x28; W *x2c;
+    char p30[4]; BF x34;
+    char p35[0xb7c - 0x35]; u32 xb7c;
+    char pb80[0xba8 - 0xb80]; u32 xba8;
+} O;
+extern char D_803d5988[], D_8035b330[];
+extern int sda_m7708;
+void fn_801ea054(W *, f32);
+void fn_801ea25c(W *, int, int);
+void fn_801f70a0(char *, Ch *, int);
+It *fn_8006a218(char *, u32);
+void fn_80066f40(char *, u16, int);
+void fn_801f7188(char *, int);
+void fn_801f7104(char *, Ch *, int, int);
+void fn_801e93e4(W *);
+void fn_801ea19c(W *);
+void fn_801f7164(char *);
+void fn_801f7194(char *);
+void fn_8022748c(It *, int, int, u16, int);
+static inline u8 Busy(O *o) {
+    return o->x34.f || o->x34.d || o->x34.e;
+}
+void fn_801e8f80(O *o, u32 type, u32 arg) {
+    if (o->x34.a) return;
+    switch (type) {
+    case 0: case 1: case 2: case 3: case 5: case 6: case 7:
+        o->xba8 = arg;
+        o->xb7c = type;
+        o->x34.c = 1;
+        break;
+    case 4:
+        if (!o->x34.f && !o->x34.d && !o->x34.e && o->x28) fn_801ea054(o->x28, (f32)arg);
+        break;
+    case 9:
+        if (!o->x34.f && !o->x34.d && !o->x34.e && o->x2c) fn_801ea25c(o->x2c, 0, 1);
+        break;
+    case 0xb:
+        if (!o->x34.f && !o->x34.d && !o->x34.e && o->x2c) fn_801f70a0(D_803d5988, o->x2c->x20, sda_m7708);
+        break;
+    case 0xa:
+        if (!o->x34.f && !o->x34.d && !o->x34.e) {
+            It *p = fn_8006a218(D_8035b330, arg);
+            if (p) fn_80066f40(D_8035b330, p->x6, 0);
+        }
+        break;
+    case 0xc:
+        if (!o->x34.f && !o->x34.d && !o->x34.e && o->x2c) {
+            fn_801f7188(D_803d5988, 1);
+            fn_801f7104(D_803d5988, o->x2c->x20, sda_m7708, 5);
+        }
+        break;
+    case 0x10:
+        if (!o->x34.f && arg) {
+            if (o->x28) fn_801e93e4(o->x28);
+            if (o->x2c) fn_801ea19c(o->x2c);
+            fn_801f7164(D_803d5988);
+            fn_801f7194(D_803d5988);
+            o->x34.d = 1;
+        } else {
+            o->x34.d = 0;
+        }
+    case 0xd:
+        o->xba8 = 0;
+        o->xb7c = 0;
+        o->x34.c = 1;
+        if (o->x28) fn_801e93e4(o->x28);
+        if (o->x2c) fn_801ea19c(o->x2c);
+        fn_801f7164(D_803d5988);
+        fn_801f7194(D_803d5988);
+        break;
+    case 0xe: {
+        It *p = fn_8006a218(D_8035b330, arg);
+        if (p && o->x28) fn_8022748c(p, o->x28->x20->x31a - 0x271, 1, o->x28->x20->x6, 1);
+        break;
+    }
+    case 0xf:
+        if (o->x28) o->x28->x6c = arg;
+        break;
+    case 0x11:
+        if (o->x28) o->x28->x68.d = arg != 0;
+        break;
+    case 0x12:
+        if (o->x28) o->x28->x70 = arg;
+        break;
+    }
+}

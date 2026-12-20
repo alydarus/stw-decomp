@@ -1,0 +1,59 @@
+/* 8026b290 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026b290 */
+//CPP
+#include "match/ctx.h"
+
+/* Written from the Xbox twin, default.xbe 0x13a670 (an unoptimised copy, so every local is visible): new Made (0x100 there),
+   three vectors built from d->xc, x48 and x54 (constructor 0x1ad1f0), the bank id and the sound handle in their own
+   variables, d->x80 and d->x84 in their own variables, d->x60 converted to a vector as a temporary of the call
+   (destroyed right after it), the argument order of the call, then ref->count++.
+   operator new is an inline of the shared prefix header: 729 allocations in the DOL pass the file name
+   "GC_HW2_Release_Prefix.h" with line 51 (and 548 pass line 56, new[]), which only a function inside that header gives.
+   Grey area: the members are still raw offsets; the file string of operator new is an offset into the pool D_8030daf8. */
+typedef unsigned int u32;
+struct Vec3 { float x, y, z; };
+struct Vec4 { float x, y, z, w; Vec4(const Vec3 &v) : x(v.x), y(v.y), z(v.z) {} };
+struct Data {
+    char p0[0xc];
+    Vec3 xc;
+    float x18;
+    char p1c[0x38 - 0x1c];
+    int x38, x3c, x40, x44;
+    Vec3 x48, x54, x60;
+    int x6c;
+    char p70[4];
+    int x74;
+    char p78[4];
+    int x7c;
+    float x80, x84;
+};
+struct Ref { Data *data; char p4[0x40 - 4]; int count; };
+struct Loader { char p0[0x38]; int x38, x3c; };
+struct Made {
+    char p0[0xe8];
+    Made();
+};
+extern "C" {
+extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
+void *fn_80268b30(u32, char *, const char *, int, int);
+int fn_8006af5c(Loader *, int);
+int fn_8007675c(void *, int, int);
+void fn_801d5c54(Made *, const Vec4 &, const Vec4 &, float, const Vec4 &, const Vec4 &, int, int, int, int, float, float);
+void fn_801cfc58(Made *, int, int);
+Made *fn_8026b290(Loader *o, Ref *ref);
+}
+inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
+Made *fn_8026b290(Loader *o, Ref *ref) {
+    Data *d = ref->data;
+    Made *x = new Made;
+    Vec4 a(d->xc);
+    Vec4 b(d->x48);
+    Vec4 c(d->x54);
+    int id = fn_8006af5c(o, d->x74);
+    int u = fn_8007675c(D_80361bf8, o->x3c + d->x7c, id);
+    float f = d->x80;
+    float g = d->x84;
+    fn_801d5c54(x, a, d->x60, d->x18, b, c, d->x44, ref->count, d->x6c, u, f, g);
+    fn_801cfc58(x, d->x38, o->x38 + d->x40);
+    ref->count++;
+    return x;
+}

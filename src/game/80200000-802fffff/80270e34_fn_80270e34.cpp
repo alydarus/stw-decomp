@@ -1,0 +1,59 @@
+/* 80270e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80270e34 */
+//CPP
+#include "match/ctx.h"
+
+/* Makes the object of a placement record: constructor 0x80232a6c, then its setup function 0x80232c10.
+   The position is copied from three floats, so its w is never set: the DOL stores f31, which nothing sets, at 0x80270ea4. */
+typedef unsigned char u8;
+extern "C" char D_8033e328[];
+void *operator new(unsigned long size, const char *pool, const char *file, int line, int align);    /* 0x80268b30 */
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+struct Vector3 { float x, y, z; };
+struct Vector4 {
+    float x, y, z, w;
+    Vector4() {}
+    Vector4(const Vector3 &v) : x(v.x), y(v.y), z(v.z) {}
+};
+struct Setup {
+    Vector4 pos;
+    int x10, x14, x18, x1c, x20, x24;
+};
+struct Record {
+    char p0[0xc];
+    Vector3 pos;
+    char p18[0x38 - 0x18];
+    int x38;
+    int p3c;
+    int x40, x44, x48, x4c, x50;
+};
+class Object {
+public:
+    char p0[0x68];
+    Object();    /* 0x80232a6c */
+    void setup(const Setup &s);    /* 0x80232c10 */
+};
+extern "C" Object *fn_80270e34(void *, Record **record) {
+    Record *r = *record;
+    Object *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object;
+    Setup s;
+    s.pos = r->pos;
+    s.x10 = r->x38;
+    s.x14 = r->x40;
+    s.x18 = r->x44;
+    s.x1c = r->x48;
+    s.x20 = r->x4c;
+    s.x24 = r->x50;
+    o->setup(s);
+    return o;
+}

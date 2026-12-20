@@ -1,0 +1,31 @@
+/* CL_80251ab4 @ 80251ab4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+//CPP
+#include "match/ctx.h"
+struct G {
+    char p0[0xf2]; u8 a0:1; u8 a1:1; u8 a2:1; u8 a3:1; u8 a4:1; u8 a5:1; u8 a6:1; u8 a7:1;
+    char p1[0x64d]; u16 h740; char p2[0x11]; u8 b0:1; u8 b1:1; u8 b2:1; u8 b3:1; u8 b4:1; u8 b5:1; u8 b6:1; u8 b7:1;
+    char p3[0xa]; u16 h75e; u16 h760; char p4[0x14];
+};
+struct Z { char p0[0xbc]; int m_bc; char p1[0x30]; int m_f0; };
+struct Zz { char p0[0xbc]; int m_bc; int m_c0; char p1[0x530]; int m_5f4; };
+struct S { char p0[0x10]; int m10; unsigned m14; char p1[4]; u8 m1c; };
+extern G g_G;
+extern unsigned g_arr[];
+extern Zz *g_Z;
+extern float g_f;
+void fn_802562fc(S *, int);
+u8 fn_80056a70(int, int);
+u8 fn_801edb18(int);
+int fn_80251ab4(S *s) {
+    fn_802562fc(s, g_G.h75e);
+    fn_802562fc(s, g_G.h760);
+    if (s->m1c) return 0;
+    if (g_arr[s->m10] >= 3) return 0;
+    if (!g_G.b4) return 0;
+    if (g_G.h740 < 0xf) return 0;
+    if (!fn_80056a70(g_Z->m_bc, g_Z->m_5f4)) return 0;
+    if (!fn_801edb18(g_Z->m_c0)) { s->m14 = 0; return 0; }
+    s->m14++;
+    if ((float)s->m14 < 60.0f * g_f) return 0;
+    return g_G.a2;
+}

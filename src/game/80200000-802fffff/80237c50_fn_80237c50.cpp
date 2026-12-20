@@ -29,16 +29,16 @@ struct Entry {
 
 struct Table {
     u8 pad0[0xc];
-    Entry *xc[0x184];
+    Entry *clips[0x184];
 };
 
 struct Owner {
     u8 pad0[0x188];
-    Table *x188;
+    Table *clips;
     u8 pad18c[0x198 - 0x18c];
     f32 time;
     u8 pad19c[0x1ac - 0x19c];
-    int x1ac;
+    int anim;   /* animation id (CONTRIBUTING.md, animation id ruling) */
 };
 
 struct Strafe {
@@ -52,7 +52,7 @@ struct Ctl {
     u8 pad0[4];
     Owner *owner;
     u8 pad8[0x10 - 8];
-    Strafe *x10;
+    Strafe *strafe;
 };
 
 struct Clock {
@@ -71,22 +71,22 @@ static inline bool near_zero(f32 x)
 extern "C" void fn_80237c50(Ctl *c, V4 *out)
 {
     Owner *ow = c->owner;
-    Entry *e = ow->x188->xc[ow->x1ac];
-    f32 t0 = e->start;
-    f32 t1 = e->end;
-    if (ow->time < t0 || ow->time > t1)
+    Entry *e = ow->clips->clips[ow->anim];
+    f32 start = e->start;
+    f32 end = e->end;
+    if (ow->time < start || ow->time > end)
         return;
-    Strafe *s = c->x10;
+    Strafe *s = c->strafe;
     f32 amount = s->amount;
     if (near_zero(amount))
         return;
     V4 v;
     v = s->dir;
-    f32 rate = amount / (t1 - t0);
+    f32 rate = amount / (end - start);
     f32 step = rate * D_80360434.dt;
-    f32 t = v.x;
+    f32 x = v.x;
     v.x = -v.z;
-    v.z = t;
+    v.z = x;
     v *= step / v.len();
     *out += v;
 }

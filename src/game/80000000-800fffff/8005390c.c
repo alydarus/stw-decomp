@@ -1,0 +1,85 @@
+/* 8005390c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005390c */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
+typedef struct V3 { float x, y, z; } V3;
+typedef struct B { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; } B;
+typedef struct C { char p[0x58]; float x58; char p5c[0x84 - 0x5c]; float x84; } C;
+typedef struct A {
+    char p[0x18];
+    float x18;
+    char p1c[0xc4 - 0x1c];
+    int xc4;
+    char pc8[0x233 - 0xc8];
+    struct F8 x233;
+    char p234[0x23a - 0x234];
+    struct F8 x23a;
+    char p23b[0x24c - 0x23b];
+    struct F8 x24c;
+    struct F8 x24d;
+    char p24e[0x310 - 0x24e];
+    char x310[0x370 - 0x310];
+    B *x370;
+    char p374[0x5e4 - 0x374];
+    B *x5e4;
+    int x5e8;
+    char p5ec[0xe50 - 0x5ec];
+    char xe50[4];
+} A;
+extern B *sda_m7708;
+extern void fn_8015a234(B *, A *);
+extern void fn_8015e46c(A *, int, int);
+extern void fn_801cee08(A *);
+extern void fn_801cef68(B *);
+extern void fn_8009f650(void *, B *);
+extern void fn_80040824(A *, B *, int);
+extern void fn_800e288c(void *);
+extern void fn_800404ac(B *);
+extern void fn_80021b9c(struct F8 *);
+extern void fn_80020e54(struct F8 *, B *, V3 *, int);
+extern double fn_802d17a8(double);
+extern double fn_802d1d10(double);
+void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
+    a->x370 = b;
+    a->x5e4 = b;
+    if (b) a->x5e8 = b->x6;
+    if (a->x233.a1) return;
+    fn_8015a234(b, a);
+    if (!a->x23a.a6) {
+        fn_8015e46c(a, 0xf, -1);
+        if (b) {
+            if (b == sda_m7708) fn_801cee08(a);
+            else fn_801cef68(b);
+        }
+    }
+    fn_8009f650(a->x310, b);
+    fn_80040824(a, b, 0);
+    if (a->xc4 == 0 || b->xc4 == 0) {
+        fn_800e288c(a->xe50);
+        fn_800404ac(sda_m7708);
+    }
+    if (f7) {
+        struct F8 *p = &a->x24c;
+        p[0].a1 = 1;
+        p[0].a4 = 1;
+        p[1].a3 = 1;
+        if (!f6 && a->x18 < 2.0f + c->x58) {
+            fn_80021b9c(p);
+        } else {
+            V3 v;
+            float vx, ang, s, co;
+            v.x = 0.0f;
+            v.y = 0.0f;
+            v.z = 1.5f;
+            if (f6) v.y = 1.5f;
+            ang = 3.1415927f + c->x84;
+            vx = v.x;
+            s = fn_802d17a8(ang);
+            co = fn_802d1d10(ang);
+            v.x = v.x * s + v.z * co;
+            v.z = vx * -co + v.z * s;
+            fn_80020e54(&a->x24c, b, &v, 1);
+        }
+    }
+}

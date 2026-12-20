@@ -1,0 +1,367 @@
+/* 80286788 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80286788 */
+//CPP
+#include "match/ctx.h"
+
+
+#include "match/G1/pool_8030f148.h"
+#include "match/G1/ringm_b.h"
+struct Msgs {
+    struct Slot slot[10];
+    u32 pending;
+    u8 pad[9];
+    u8 live;
+    s8 write;
+    void cancel(int type) {
+        int k;
+        for (k = 0; k < 10; k++) {
+            struct Slot *p = &slot[k];
+            if (!p->isfree && p->type == type) {
+                p->isfree = 1;
+                p->type = 1;
+                p->flag = 0;
+                live--;
+                break;
+            }
+        }
+    }
+    struct Slot *alloc(int type) {
+        s8 start = write;
+        s8 k = start;
+        do {
+            struct Slot *p = &slot[k];
+            if (p->isfree) {
+                p->isfree = 0;
+                p->flag = 0;
+                p->listeners = 0;
+                p->type = type;
+                live++;
+                write = k + 1;
+                if (write == 10) write = 0;
+                return p;
+            }
+            k++;
+            if (k == 10) k = 0;
+        } while (k != start);
+        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+        fn_8007bb7c();
+        return 0;
+    }
+    struct Slot *post(int type) {
+        if (pending & type) cancel(type);
+        pending |= type;
+        return alloc(type);
+    }
+};
+struct Mgr { u8 on; char p1[7]; Msgs m; };
+struct F8 {
+u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1;
+};
+struct V3 {
+f32 x, y, z;
+};
+struct Tm {
+char d[0x10];
+};
+struct C0 {
+char p[0x1d];
+u8 b1d;
+};
+struct E {
+u8 pad[0x38];
+f32 v38;
+};
+struct TB {
+char pad[0xc];
+E *a[1];
+};
+struct VV {
+virtual void v0();
+virtual void v1();
+virtual void v2();
+virtual void v3();
+virtual void v4();
+virtual void v5();
+virtual void v6();
+virtual void v7();
+virtual void v8();
+virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+virtual void v41();
+virtual void v42();
+virtual void v43();
+virtual u8 v44();
+};
+struct Act {
+    F8 f0;
+    F8 f1;
+    void stun() { f0.a1 = 1; f0.a4 = 1; f1.a3 = 1; }
+};
+struct O : VV {
+    u16 h4, h6;
+    char p8[0xc];
+    V3 pos;
+    char p20[0xbc - 0x20];
+    void *xbc;
+    C0 *xc0;
+    int xc4;
+    char pc8[0xe0 - 0xc8];
+    Tm tm;
+    char pf0[0x188 - 0xf0];
+    TB *tab;
+    char *x18c;
+    char p190[4];
+    int n;
+    f32 animTime;
+    f32 animSpeed;
+    f32 v1a0;
+    f32 v1a4;
+    int n2;
+    int state;
+    F8 f1b0;
+    char p1b1[0x23b - 0x1b1];
+    F8 f23b;
+    char p23c[0x24c - 0x23c];
+    Act act;
+    char p24e[0x30c - 0x24e];
+    F8 f30c;
+    char p30d[0x548 - 0x30d];
+    char *x548;
+    char p54c[0x5d0 - 0x54c];
+    union { F8 f5d0; u8 b5d0; };
+    char p5d1[0x5f4 - 0x5d1];
+    int x5f4;
+};
+struct T {
+unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4;
+unsigned short pad;
+O *o;
+char p8[0x10];
+O *hp;
+u32 hid;
+char p20[0x1a];
+F8 f3a;
+char p3b;
+f32 f3c;
+f32 v40;
+u8 b44;
+u8 b45;
+char p46[2];
+f32 v48;
+};
+struct TM {
+f32 a, dt, pad[2];
+};
+extern TM D_80360434;
+extern f32 sda13_m7528;
+extern char *g_world;
+extern void *g_effects;
+extern void *sda13_m62a8;
+extern char D_803af484[], D_803a871c[], D_8038d9e0[];
+extern "C" {
+void fn_8002312c(T *);
+u8 fn_801edb18(C0 *);
+u8 fn_80056a70(void *, int);
+u8 fn_80282320(T *, f32 *, u8 *);
+void fn_8001f654(Act *, O *, f32);
+void fn_8001f8b4(Act *);
+void fn_80287000(T *);
+void fn_801edaac(C0 *, int);
+void fn_801472a8(void *, int);
+void fn_80159b1c(int, V3 *);
+void fn_80281a38(void *, V3 *, int, int);
+void fn_800df710(void *, u8);
+void fn_800df73c(void *);
+void fn_8019740c(void *, V3 *);
+void fn_80197bb0(void *, V3 *);
+void fn_800dfe78(void *, V3 *, f32);
+void fn_80020e54(Act *, O *, V3 *, int);
+void fn_80020b5c(Act *, O *, int, int, int);
+void fn_80204340(void *, int, O *);
+void fn_802585cc(void *, int);
+}
+static inline E *curAnim(O *o) { E *r = o->tab->a[o->state]; return r; }
+static inline V3 *getPos(O *o) { V3 *r = &o->pos; return r; }
+static inline bool hok(T *t) {
+    if (t->hp == 0) return false;
+    if (t->hid != t->hp->h6) {
+t->hp = 0;
+return false;
+}
+    return true;
+}
+static inline u8 canA(T *t) {
+    u8 a, b, c;
+    O *p;
+    p = t->hp;
+    a = 0;
+    b = a;
+    c = 0;
+    if (p->f5d0.a1 && p->xc0) c = 1;
+    if (c) {
+if (fn_801edb18(p->xc0)) b = 1;
+}
+    if (b) {
+if (fn_80056a70(t->hp->xbc, t->hp->x5f4)) a = 1;
+}
+    return a;
+}
+static inline u8 canB(T *t) {
+    u8 a, c;
+    O *p;
+    p = t->hp;
+    a = 1;
+    if (!(p->b5d0 >> 5 & 1)) {
+        c = 0;
+        if (p->xc0 && (p->b5d0 >> 6 & 1) && p->xc0->b1d) c = a;
+        if (!c) a = 0;
+    }
+    return a;
+}
+static inline u8 grab(T *t) {
+    u8 a;
+    if (t->hp->v44()) a = canA(t);
+else a = canB(t);
+    if (a) t->hp->v44();
+    return a;
+}
+static inline void alpha(u8 v) {
+    if (v >= 0x80) fn_800df73c(D_8038d9e0);
+    else fn_800df710(D_8038d9e0, v);
+}
+static inline void msg(T *t) {
+    Mgr *c;
+    t->o->f5d0.a3 = 0;
+    t->hp->act.stun();
+    if (t->hp->f5d0.a2) fn_80020b5c(&t->hp->act, t->o, 3, 4, 0);
+    else fn_80020b5c(&t->hp->act, t->o, 3, 3, 0);
+    if (t->hp->xc4 == 0x34 && sda13_m62a8) {
+        fn_80204340(D_803af484, 0x8e, t->hp);
+        fn_802585cc(sda13_m62a8, 0x28);
+    }
+    c = (Mgr *)t->hp->x548;
+    if (c && c->on) c->m.post(0x1000)->flag = 1;
+}
+extern "C" void fn_80286788(T *t) {
+    O *o;
+    E *e;
+    o = t->o;
+    e = curAnim(o);
+    o->f30c.a0 = 1;
+    if (!hok(t)) t->f3a.a0 = 0;
+    switch (t->f) {
+    case 0: {
+        if (t->f3a.a0) fn_8002312c(t);
+        f32 lim;
+        lim = 0.0f;
+        if (t->hp) {
+            if (grab(t)) lim = sda13_m7528;
+        }
+        if (t->o->animTime >= e->v38 - lim) {
+            t->f = 1;
+            fn_801edaac(t->o->xc0, 100);
+            if (t->hp) {
+                u8 flag;
+                flag = 1;
+                t->hp->act.stun();
+                if (grab(t)) t->b45 = fn_80282320(t, &t->v48, &flag);
+                if (t->b45) {
+                    if (flag) fn_8001f654(&t->hp->act, t->o, t->v48);
+                    fn_80287000(t);
+                } else {
+                    fn_8001f8b4(&t->hp->act);
+                }
+            }
+            if (!t->b45) {
+                t->f3c = 0.0f;
+                fn_801472a8(D_803a871c, 1);
+                t->b44 = 0x10;
+                fn_80159b1c(0x76, getPos(t->o));
+            }
+        }
+        break;
+    }
+    case 1:
+        t->f3c = t->f3c - D_80360434.dt;
+        if (t->f3c <= 0.0f) {
+            fn_80281a38(g_world + 0x178, getPos(t->hp), 0, 0);
+            t->f = 2;
+            t->v40 = 0.25f;
+        }
+        t->b44 += 2;
+        alpha(t->b44);
+        break;
+    case 2:
+        t->v40 = t->v40 - D_80360434.dt;
+        if (t->v40 <= 0.0f) {
+            if (t->hp) {
+                V3 *pp;
+                int i;
+                pp = getPos(t->hp);
+                fn_8019740c(g_effects, pp);
+                for (i = 0; i < 2; i++) fn_80197bb0(g_effects, pp);
+                fn_800dfe78(D_8038d9e0, getPos(t->hp), 1.0f);
+                if (t->b45) {
+                    msg(t);
+                } else {
+                    fn_801472a8(D_803a871c, 6);
+                    {
+                        V3 v;
+                        v.x = 0.0f;
+                        v.y = 20.0f;
+                        v.z = 0.0f;
+                        t->hp->act.stun();
+                        fn_80020e54(&t->hp->act, t->o, &v, 0);
+                    }
+                    t->hp->f23b.a2 = 1;
+                }
+            }
+            t->f = 3;
+        }
+        t->b44 += 2;
+        alpha(t->b44);
+        break;
+    case 3:
+        t->b44 += 2;
+        alpha(t->b44);
+        break;
+    case 4:
+        t->f3c = t->f3c - D_80360434.dt;
+        if (t->f3c <= 0.0f) {
+            fn_80281a38(g_world + 0x178, getPos(t->hp), 0, 0);
+            t->v40 = 0.25f;
+            t->f = 2;
+        }
+        fn_800df710(D_8038d9e0, t->b44);
+        break;
+    }
+}

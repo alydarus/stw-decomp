@@ -1,0 +1,25 @@
+/* FUN_80249d00 @ 80249d00 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) update loop */
+#include "match/ctx.h"
+u8 fn_80249db4(int, int, f32);
+void fn_80249fa8(int);
+/* item list with the count at +8 and the item array at +0x10; finished items are released and
+   swapped behind the end */
+struct List { char pad0[8]; int count; char padc[4]; int *items; };
+
+void fn_80249d00(struct List *list, int arg, f32 dt)
+{
+    int i;
+    for (i = 0; i < list->count; i++) {
+        if (fn_80249db4(list->items[i], arg, dt) != 0) {
+            int last, item;
+            list->count = list->count - 1;
+            fn_80249fa8(list->items[i]);
+            last = list->count;
+            if (last != i) {
+                item = list->items[last];
+                list->items[last] = list->items[i];
+                list->items[i] = item;
+            }
+        }
+    }
+}

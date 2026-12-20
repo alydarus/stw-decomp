@@ -1,0 +1,87 @@
+/* 8026f658 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026f658 */
+//CPP
+#include "match/ctx.h"
+
+/* Makes the object of a placement record: constructor 0x80228be8, then its setup function 0x80228d5c.
+   The position is copied from three floats, so its w is never set: the DOL stores f31, which nothing sets, at 0x8026f6c4.
+   x44 is cleared and then filled, as in the DOL (0x8026f73c and 0x8026f74c). */
+typedef unsigned char u8;
+extern "C" char D_8033e328[];
+void *operator new(unsigned long size, const char *pool, const char *file, int line, int align);    /* 0x80268b30 */
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+struct Vector3 { float x, y, z; };
+struct Vector4 {
+    float x, y, z, w;
+    Vector4() {}
+    Vector4(const Vector3 &v) : x(v.x), y(v.y), z(v.z) {}
+};
+struct Loader {
+    char p0[0x3c];
+    char *strings;    /* records hold offsets into it; 0x8026f994 compares the text at strings + offset */
+};
+extern "C" u8 sda13_m6ffc;    /* r13 - 0x6ffc: counts the records with x64 >= 0x23 */
+extern "C" u8 fn_80177ee4(int);    /* returns x >= 0x23; the caller tests the low byte (0x8026f6ec) */
+struct Setup {
+    Vector4 pos;
+    float x10, x14;
+    int x18, x1c, x20;
+    char *x24;
+    int x28;
+    char *x2c;
+    int x30, x34, x38, x3c, x40, x44;
+};
+struct Record {
+    char p0[0xc];
+    Vector3 pos;
+    float x18;
+    char p1c[0x44 - 0x1c];
+    float x44;
+    int x48;
+    int p4c;
+    int x50, x54, x58, x5c;
+    int p60;
+    int x64, x68, x6c, x70;
+    int p74;
+    int x78, x7c, x80;
+};
+class Object {
+public:
+    char p0[0x108];
+    Object();    /* 0x80228be8 */
+    void setup(const Setup &s);    /* 0x80228d5c */
+};
+extern "C" Object *fn_8026f658(Loader *loader, Record **record) {
+    Record *r = *record;
+    Object *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object;
+    Setup s;
+    s.pos = r->pos;
+    s.x10 = r->x18;
+    s.x14 = r->x44;
+    s.x18 = r->x5c;
+    s.x1c = r->x64;
+    if (fn_80177ee4(s.x1c)) sda13_m6ffc++;
+    s.x20 = r->x48;
+    s.x24 = loader->strings + r->x50;
+    s.x28 = r->x54;
+    s.x34 = r->x58;
+    s.x3c = r->x68;
+    s.x44 = 0;
+    s.x40 = r->x6c;
+    s.x44 = r->x70;
+    s.x2c = loader->strings + r->x78;
+    s.x30 = r->x7c;
+    s.x38 = r->x80;
+    o->setup(s);
+    return o;
+}

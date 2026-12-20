@@ -1,0 +1,23 @@
+/* 80168490 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80168490 */
+#include "match/ctx.h"
+typedef struct { float x, y, z; } V3;
+typedef struct { float x, y, z, w; } V4;
+typedef struct { char p[0x10]; V4 v10; V4 v20; float x30; } O;
+extern void fn_8018ba98(V3 *, O *, V3 *, V4 *, V4 *, V4 *, float);
+void fn_80168490(O *o, float f) {
+    V3 t;
+    V4 q;
+    t.x = 0.0f;
+    t.y = 0.0f;
+    t.z = 0.0f;
+    if (f >= 1.0f) {
+        o->x30 = 1.0f;
+        o->v20.x = o->v10.x;
+        o->v20.y = o->v10.y;
+        o->v20.z = o->v10.z;
+        o->v20.w = o->v10.w;
+    } else {
+        fn_8018ba98(&t, o, &t, &o->v10, &q, &o->v20, f);
+        o->x30 = f;
+    }
+}

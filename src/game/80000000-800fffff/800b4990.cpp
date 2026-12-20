@@ -1,0 +1,41 @@
+/* 800b4990 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP2Bxf */
+//CPP
+#include "match/ctx.h"
+
+#define ACT_ASM
+#include "match/FP/bitf1t/act1a.h"
+struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
+struct Bx { char p[6]; unsigned short x6; };
+extern "C" void *fn_8015e8dc(Owner *, int);
+extern "C" void fn_801806ac(void *, void *);
+extern "C" void fn_80180b20(void *, void *);
+extern "C" unsigned char fn_801ee234(void *);
+extern "C" void fn_801ee260(void *);
+struct L { int a; unsigned int b; B8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
+struct D : Activity {
+    Bx *x10; int x14; float x18; float x1c; int x20; L l;
+    D(Owner *o, Bx *b, float f); virtual void d0();
+};
+D::D(Owner *o, Bx *b, float f) : Activity(o, 0x47), x10(0) {
+    x10 = b;
+    if (b) x14 = b->x6;
+    bf().b3 = 0;
+    bf().b1 = 0;
+    bf().b2 = 0;
+    bf().b4 = 0;
+    o->f236.b5 = 1;
+    o->f30c.b0 = 1;
+    loop(o, 0xc4);
+    x18 = 0.0f;
+    x1c = f;
+    ((HF *)this)->h6 = 0;
+    {
+        void *r = fn_8015e8dc(o, 0x12);
+        if (r) {
+            fn_801806ac(&l, r);
+            if (l.b) fn_80180b20(&l, &o->v);
+        }
+    }
+    if (o->xc0 && fn_801ee234(o->xc0)) fn_801ee260(o->xc0);
+}
+void use_d(Owner *o, Bx *b, float f) { new D(o, b, f); }

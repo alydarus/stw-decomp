@@ -1,0 +1,67 @@
+/* 8026d5e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026d5e8__FiPP1Q */
+//CPP
+#include "match/ctx.h"
+
+static const char *const pre_8030daf8[] = {
+"PIXEL_FORMAT_555 ",
+"PIXEL_FORMAT_565 ",
+"PIXEL_FORMAT_1555",
+"PIXEL_FORMAT_4444",
+"PIXEL_FORMAT_888 ",
+"PIXEL_FORMAT_8888",
+"PIXEL_FORMAT_X888",
+"PIXEL_FORMAT_GREY",
+"PIXEL_FORMAT_DXT1",
+"PIXEL_FORMAT_DXT2",
+"PIXEL_FORMAT_DXT3",
+"PIXEL_FORMAT_DXT4",
+"PIXEL_FORMAT_DXT5",
+"PIXEL_FORMAT_COUNT",
+"COMPRESSED_PIXEL_FORMAT_DXT1",
+"COMPRESSED_PIXEL_FORMAT_DXT3",
+"COMPRESSED_PIXEL_FORMAT_DXT5",
+"COMPRESSED_PIXEL_FORMAT_COUNT",
+"<",
+">",
+"=",
+"<=",
+">=",
+"!=",
+"+",
+"-",
+"*",
+"/",
+"KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+"GC_HW2_Release_Prefix.h"
+};
+typedef unsigned long size_t;
+struct V3 { float x, y, z; };
+struct Q { char p[0xc]; V3 pos; char p18[0x44 - 0x18]; int x44; int x48; };
+extern char D_8033E328[];
+void *operator new(size_t, const char *, const char *, int, int);
+inline void *operator new(size_t, void *p) { return p; }
+struct A { virtual ~A(); A() {} };
+struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
+struct C : B { char p14[0x28 - 0x14]; int x28; C() { x28 = 0; } virtual ~C(); };
+struct D : C { char p2c[0x34 - 0x2c]; D() {} virtual ~D(); };
+struct M { char p[0x358]; M(); void init(); void add(int, int, V3 *); };
+extern M *sda_m6ee8;
+static inline M *getM() {
+    if (!sda_m6ee8) {
+        sda_m6ee8 = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) M;
+        sda_m6ee8->init();
+    }
+    return sda_m6ee8;
+}
+D *fn_8026d5e8(int u, Q **pa) {
+    void *p = operator new(0x34, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    D *o = new (p) D;
+    Q *a = *pa;
+    V3 v;
+    getM();
+    v.x = a->pos.x;
+    v.y = a->pos.y;
+    v.z = a->pos.z;
+    sda_m6ee8->add(a->x48, a->x44, &v);
+    return o;
+}

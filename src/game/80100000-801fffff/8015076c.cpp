@@ -1,0 +1,44 @@
+/* 8015076c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_8015076c */
+//CPP
+#include "match/ctx.h"
+
+#include "match/G2/act3.h"
+struct H;
+extern "C" u8 fn_80264810(void *);
+struct Q {
+    u32 w0; char p[0x74]; H *owner; char pad[6]; u16 h82; u32 id;
+    bool alive() { return h82 || (w0 && fn_80264810(this)); }
+    bool match(H *h, u32 k) {
+        bool r = false;
+        if (h == owner && k == id) r = alive();
+        return r;
+    }
+};
+struct P { Q *q; };
+struct H {
+    u32 id; void *obj; u8 f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; P *p;
+    bool valid() {
+        if (!f0) return false;
+        if (p) return p->q->match(this, id);
+        return false;
+    }
+};
+extern "C" void fn_8018109c(H *);
+static inline void loopN(Owner *o, int st, int k) {
+    if (o->f1b0.b0) stop(&o->tm);
+    o->state = st;
+    o->t1 = 0.0f;
+    o->t2 = 1.0f;
+    o->n = (int)(o->t1 / 0.05f);
+    o->f1b0.b0 = 1;
+    o->t3 = o->t1;
+    o->n2 = o->n + k;
+    { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
+    start(&o->tm, &o->tm);
+}
+struct A1 : Activity { char p10[0x28 - 0x10]; int x28; char p2c[0x3c - 0x2c]; H h; A1(); };
+extern "C" void fn_8015076c(A1 *a) {
+    if (a->h.valid()) fn_8018109c(&a->h);
+    loopN(a->owner, 0xe6, 5);
+    a->x28 = 9;
+}

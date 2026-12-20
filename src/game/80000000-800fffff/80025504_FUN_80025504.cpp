@@ -1,0 +1,30 @@
+/* 80025504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80025504 */
+//CPP
+#include "match/ctx.h"
+
+/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
+typedef unsigned char u8;
+struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+struct Character {
+    char p0[0xc4 - 0x0];
+    int character;
+    char pc8[0x5d1 - 0xc8];
+    Bits x5d1;
+};
+struct Reaction {
+    char p0[0x4 - 0x0];
+    Character *owner;
+};
+extern char D_803c6124[];
+extern "C" {
+void fn_8018a804(void *, Character *, int);
+void fn_8018a8d4(void *, Character *, int);
+}
+extern "C" void fn_80025504(Reaction *r) {
+    Character *c = r->owner;
+    if (!c->x5d1.b6 && c->x5d1.b7) {
+        if (c->character != 0) fn_8018a8d4(D_803c6124, c, 60);
+        else fn_8018a804(D_803c6124, c, 60);
+        c->x5d1.b6 = 1;
+    }
+}

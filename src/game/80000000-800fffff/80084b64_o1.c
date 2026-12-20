@@ -1,0 +1,24 @@
+/* o1 @ 80084b64 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
+typedef struct E22 { char p[4]; void *x4; void *x8; char q[4]; } E22;
+extern E22 D_80384bc8[];
+extern unsigned sda13_m73d0;
+extern int sda13_m6550;
+extern void gcfree22(void *);
+extern void fn_80269024(void);
+extern void fn_80269028(void);
+void fn_80084b64(void) {
+    void **pp;
+    unsigned i;
+    int z = 0;
+    int off = 0;
+    for (i = 0; i < sda13_m73d0; i++) {
+        pp = (void **)((char *)D_80384bc8 + i * 16);
+        gcfree22(pp[2]);
+        fn_80269024();
+        gcfree22(*++pp);
+        *pp = (void *)z;
+        fn_80269028();
+    }
+    sda13_m6550 = 0;
+    sda13_m73d0 = 0;
+}

@@ -1,0 +1,18 @@
+/* 800d418c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d418c */
+//CPP
+#include "match/ctx.h"
+
+/* Runs the second virtual method of every child, then marks one slot of a paged list as free.
+   Pages hold 16 slots; the page start is a variable declared before the slot number: the DOL gives it r4 (0x800d41e8) and the slot number r6. 800d3200 uses the same list. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+struct Vt { float x, y, z; int c; };
+struct Mesh { Vt *b; u16 p4, h6; Vt &At(u32 i) { return (b + h6)[i]; } };
+struct Obj { virtual void v0(); virtual void v1(); };
+struct O { int x0; Mesh *x4; u32 x8; char pc[0x10]; Obj **x1c; u8 x20; };
+extern "C" void fn_800d418c(O *o) {
+    for (u8 i = 0; i < o->x20; i++) o->x1c[i]->v1();
+    u32 base; u32 n = o->x8; base = n & ~15; Mesh *m = &o->x4[base / 16]; m->At(n - base).c = -1;
+}
+

@@ -1,0 +1,46 @@
+/* 8020c2c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020c2c0 */
+#include "match/ctx.h"
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef struct { char p0[0x18]; int x18; u8 x1c; char p1d[3]; } L;
+typedef struct { char p[0x40]; } LO;
+extern int D_8033967c[3];
+extern int D_80339670[3];
+extern L D_803d8a28[];
+extern LO D_803daa28[];
+extern u32 sda_m6604;
+extern float sda_m7ca8;
+extern float sda_m7ca4;
+extern void fn_802b9058(LO *, float, float, float);
+extern void fn_802b9048(LO *, float, float, float);
+extern void fn_802b8de8(LO *, float, int);
+extern void fn_802b8f78(LO *, float, float, int);
+extern void fn_802b9080(LO *, u32);
+extern void fn_802b9308(int, int, int, int, u32, int, int);
+void fn_8020c2c0(void) {
+    u32 bit;
+    int i;
+    for (i = 0; i < 3; i++) {
+        if (D_8033967c[i] == -1 || D_803d8a28[D_8033967c[i]].x1c) {
+            sda_m6604 &= ~(1 << i);
+        } else {
+            int type;
+            type = D_803d8a28[D_8033967c[i]].x18;
+            sda_m6604 |= (bit = 1 << i);
+            if (type == 1) {
+                fn_802b9058(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
+                fn_802b8de8(&D_803daa28[D_8033967c[i]], 180.0f, 0);
+                fn_802b8f78(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 3);
+            } else {
+                fn_802b9048(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 0.0f);
+                fn_802b9058(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
+                fn_802b8de8(&D_803daa28[D_8033967c[i]], 89.9f, 0);
+                fn_802b8f78(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 0);
+            }
+            fn_802b9080(&D_803daa28[D_8033967c[i]], bit);
+        }
+        D_80339670[i] = D_8033967c[i];
+    }
+    fn_802b9308(0, 1, 0, 0, sda_m6604, 2, 1);
+}

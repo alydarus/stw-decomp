@@ -1,0 +1,8 @@
+/* Ent_LIGHTSOURCE_vm12 @ 80231978  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+M2C_UNK fn_80066724(s32, s32);
+s32 fn_800667dc();
+
+void fn_80231978(s32 arg0) {
+    fn_80066724(arg0, fn_800667dc());
+}

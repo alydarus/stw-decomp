@@ -1,0 +1,35 @@
+/* 80196c1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80196c1c */
+#include "match/ctx.h"
+/* [FP-SOUP1] clean rewrite in the style of exact sibling 80197770: colour copied to a second C3 (d = c) after the V4 stores, x1f6c reloaded into q right before the call (the u8 copy blocks the load from moving up). */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef struct { u8 r, g, b; } C3;
+typedef struct { float x, y, z, w; } V4;
+typedef struct { char p[0x28]; } X;
+typedef struct { char p[0x1f6c]; void *x1f6c; } O;
+extern char sda_m6630;
+extern const C3 sda2_m54d0;
+extern const float sda2_m5330;
+extern float fn_80206100(void *);
+extern X *fn_8019d1c0(X *, C3 *, const float *, int, V4 *, float, float, float);
+extern void fn_8019d66c(void *, int, X *);
+void fn_80196c1c(O *o, int a, float f1, float f2) {
+    if (o->x1f6c != 0) {
+        C3 c = sda2_m54d0;
+        float y, x, z;
+        V4 v;
+        X b;
+        C3 d;
+        x = 1.0f + fn_80206100(&sda_m6630);
+        y = 1.0f + fn_80206100(&sda_m6630);
+        z = 1.0f + fn_80206100(&sda_m6630);
+        v.x = z;
+        v.y = y;
+        v.z = x;
+        d = c;
+        {
+            void *q = o->x1f6c;
+            fn_8019d66c(q, a, fn_8019d1c0(&b, &d, &sda2_m5330, 0, &v, f2, f1, 1.0f));
+        }
+    }
+}

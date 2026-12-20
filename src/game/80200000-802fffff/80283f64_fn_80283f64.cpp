@@ -1,0 +1,33 @@
+/* fn_80283f64 @ 80283f64  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+struct P { char pad[0x5f4]; int mode; };
+struct O { int x0; P *p; char pad[0x38]; int x40; int x44; unsigned char b48; };
+struct W { char pad[0x134]; char sub[0x40]; };
+extern char D_80455eec[];
+extern char D_803d6c24[];
+struct Gx { char pad[0x14]; char f14[0x40]; };
+extern Gx g_x;
+extern W *sda13_m69c0;
+extern "C" void fn_8028bbcc(void *);
+extern "C" void fn_800e0794(void *, int);
+extern "C" void fn_802755d0(void *, void *);
+extern "C" void fn_80200fe8(void *);
+extern "C" void fn_80283f64(O *o) {
+    switch (o->p->mode) {
+    case 0:
+    case 0x19:
+        fn_8028bbcc(D_80455eec);
+        if ((signed char)o->b48 != -1) {
+            fn_800e0794(g_x.f14, o->b48);
+            *(signed char *)&o->b48 = -1;
+        }
+        break;
+    case 1:
+        fn_802755d0(sda13_m69c0->sub, &o->x44);
+        if (o->x40 != -1)
+            fn_802755d0(sda13_m69c0->sub, &o->x40);
+        break;
+    case 3:
+        fn_80200fe8(D_803d6c24);
+        break;
+    }
+}

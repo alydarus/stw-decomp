@@ -1,0 +1,15 @@
+/* FUN_8005718c @ 8005718c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+extern char D_800570F0[];
+extern char D_8005712C[];
+extern char D_80059064[];
+extern char D_80059028[];
+M2C_UNK fn_80057284(s32);
+M2C_UNK fn_802c3060(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+
+s32 fn_8005718c(s32 arg0) {
+    fn_802c3060(arg0 + 4, ((s32)D_800570F0), ((s32)D_8005712C), 0x18, 0xF);
+    fn_802c3060(arg0 + 0x170, ((s32)D_80059064), ((s32)D_80059028), 0x14, 4);
+    fn_80057284(arg0);
+    return arg0;
+}

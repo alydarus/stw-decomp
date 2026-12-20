@@ -1,0 +1,81 @@
+/* 8017c1a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017c1a8 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+/* four floats wide: the DOL keeps the vel * s temporary at 0x10(r1) in a 16-byte slot */
+struct V3 { float x, y, z, w; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {}
+    V3 operator*(float k) const { return V3(x * k, y * k, z * k); }
+    V3 operator-(const V3 &b) const { return V3(x - b.x, y - b.y, z - b.z); } };
+/* vector times a whole number, converted once inside: the DOL finishes converting i (0x8017c408) after the products with s (0x8017c3f0, 0x8017c3f8);
+   converting at the call gives 208 words for 193 */
+static inline V3 operator*(const V3 &a, int n) { float k = (float)n; return V3(a.x * k, a.y * k, a.z * k); }
+typedef struct { float x, y, z, w; } V4;
+typedef struct { float now, dt; int flag; float xc, x10; } GameClock;
+typedef struct { u8 p[0x28]; u8 x28; } T_803a7b14;
+typedef struct {
+    char p[0x50]; float x50; char p54[0x1ac - 0x54]; int x1ac; char p1b0[0x30c - 0x1b0]; u8 x30c;
+    char p30d[0x348 - 0x30d]; int x348;
+} E;
+typedef struct { float x0, x4, x8, xc; float x10, x14, x18; float x1c; int x20; E *x24; float x28; float x2c; } O;
+extern GameClock D_80360434;
+extern T_803a7b14 D_803a7b14;
+extern float sda_m7dd4;
+extern double fn_802d1ea0(double, double);
+extern u8 fn_8004ad9c(E *, O *);
+extern float fn_80012ad0(float *);
+extern void fn_8017c4ac(O *, int);
+extern u8 fn_8003af04(float, E *, O *);
+extern u8 fn_80048858(E *, V4 *, int, void *, int, float);
+extern void fn_8017c9c4(O *, int, E *);
+static inline int Rnd(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
+/* 8017c1a8: projectile/hit test against the owner entity */
+extern "C" void fn_8017c1a8(O *p, V3 *v) {
+    float r;
+    float y;
+    float x;
+    float z;
+    float a;
+    float dt;
+    float s;
+    float w;
+
+    int tmp;
+    V4 pts[4];
+    int i;
+    u8 front;
+    y = v->y;
+    x = v->x;
+    z = v->z;
+    if (x * p->x10 + y * p->x14 + z * p->x18 < 0.0f) return;
+    if ((p->x24->x30c >> 6) & 1) {
+        if (x * x + y * y + z * z > 1.5f) return;
+        a = (float)fn_802d1ea0(p->x10, p->x18) - p->x24->x50;
+        r = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
+        front = fn_8004ad9c(p->x24, p);
+        if (fn_80012ad0(&r) > 1.5707964f && front && ((p->x24->x30c >> 6) & 1) &&
+            (p->x24->x348 > 1 || D_803a7b14.x28 == 0)) {
+            if (p->x24->x1ac == 0x62) {
+                fn_8017c4ac(p, 1);
+            } else if (fn_8003af04(0.5f, p->x24, p)) {
+                fn_8017c4ac(p, 0);
+            }
+            return;
+        }
+    }
+    if (v->x * v->x + v->y * v->y + v->z * v->z > 1.0f) return;
+    if (p->x2c < 0.0f) return;
+    if ((p->x24->x30c >> 5) & 1) return;
+    pts[0].x = p->x0;
+    pts[0].y = p->x4;
+    pts[0].z = p->x8;
+    pts[0].w = p->xc;
+    dt = D_80360434.dt;
+    s = sda_m7dd4;
+    for (i = 1; i < 4; i++) {
+        { V3 r = *(V3 *)&p->x0 - *(V3 *)&p->x10 * s * dt * i; pts[i].x = r.x; pts[i].y = r.y; pts[i].z = r.z; }
+        /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written f31 to pts[i].w (fix for PC port) */
+        pts[i].w = w;
+    }
+    if (fn_80048858(p->x24, pts, 4, &tmp, 0, 0.5f)) fn_8017c9c4(p, p->x20, p->x24);
+}

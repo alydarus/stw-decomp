@@ -1,0 +1,12 @@
+/* FUN_800a7500 @ 800a7500  EXACT with GC/2.7 -O4,s -str pool (clone of template t11.c @ 80012a7c) */
+#include "match/ctx.h"
+extern char D_8031BB94[];
+typedef struct Act { int a[3]; void *vtbl; } Act;
+void fn_80022bbc(Act *, int);
+Act *fn_800a7500(Act *a) {
+    if (a != NULL) {
+        a->vtbl = D_8031BB94;
+        fn_80022bbc(a, 0);
+    }
+    return a;
+}

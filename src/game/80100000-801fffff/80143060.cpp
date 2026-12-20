@@ -1,0 +1,393 @@
+/* 80143060 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80143060 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned int u32;
+struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+/* one message: who or what it is about, a value, its kind and who has read it */
+struct Message {
+    u32 about;
+    int value;
+    u8 isFree;
+    u8 flag;
+    int type;
+    int readers;
+};
+/* ten messages in a ring; a message that every reader has seen is thrown away */
+struct MessageRing {
+    Message message[10];
+    int pending;
+    int wanted;
+    int reader;
+    s8 at;
+    u8 live;
+    s8 start;
+    int Wants(int type) {
+        type = wanted & type;
+        return type;
+    }
+    int WantsThis() { return Wants(message[at].type); }
+    Message *Find() {
+        u8 again;
+        do {
+            again = 0;
+            while (message[at].isFree) {
+                if (++at == 10) at = 0;
+                if (at == start) return 0;
+            }
+            {
+                Message *m = &message[at];
+                if (m->readers & reader) {
+                    again = 1;
+                    m->isFree = 1;
+                    m->type = 1;
+                    m->flag = 0;
+                    live--;
+                } else {
+                    m->readers |= reader;
+                    if (!WantsThis()) {
+                        again = 1;
+                        if (++at == 10) at = 0;
+                        if (at == start) return 0;
+                    }
+                }
+            }
+        } while (again);
+        return &message[at];
+    }
+    Message *First(int who) {
+        at = start;
+        reader = who;
+        return Find();
+    }
+    Message *Next() {
+        if (++at == 10) at = 0;
+        if (at == start) return 0;
+        return Find();
+    }
+};
+struct Stats {
+    char p0[0x5c];
+    s8 x5c;
+    char p5d[3];
+    s8 x60;
+    s8 x61;
+    char p62[4];
+    s8 x66;
+    char p67[0x77 - 0x67];
+    u8 x77a : 4, x77 : 2, x77b : 2;
+    char p78;
+    Bits x79;
+    Bits x7a;
+};
+struct Skeleton { char p0[0x61c]; int battleTable; };
+struct Fighter {
+    char p0[0xc4];
+    int type;
+    char pc8[0x188 - 0xc8];
+    Skeleton *skeleton;
+    char p18c[0x24c - 0x18c];
+    Bits activity;
+    Bits activity2;
+    char p24e[0x254 - 0x24e];
+    int activityId;
+    char p258[0x310 - 0x258];
+    Stats *stats;
+    char p314[0x334 - 0x314];
+    float x334;
+    char p338[0x340 - 0x338];
+    s8 x340;
+    s8 x341;
+    s8 x342;
+    char p343[0x34c - 0x343];
+    int mode;
+    u8 x350;
+};
+struct Squad { char p0[0xc0]; void *xc0; };
+struct Soldier {
+    u8 x0;
+    char p1[7];
+    MessageRing ring;
+    char pe0[0xfc - 0xe0];
+    Squad *squad;
+    int id;
+    int x104;
+    int x108;
+    char p10c[0x11c - 0x10c];
+    int x11c;
+    char p120[0x134 - 0x120];
+    int x134;
+};
+struct Legs { char p0[0xac]; int xac; };
+struct ComboTable { char p0[0x48]; float from[10]; float to[10]; };
+/* decides when a computer fighter strikes */
+struct Attacker {
+    char p0[0x1c];
+    int reader;
+    char p20[0x28 - 0x20];
+    Soldier *soldier;
+    Fighter *fighter;
+    Legs *legs;
+    char p34[0x3c - 0x34];
+    Fighter *target;
+    char p40[4];
+    int state;
+    char p48[4];
+    float wait;
+    float x50;
+    float x54;
+    char p58[0x60 - 0x58];
+    int x60;
+    Bits x64;
+    Bits x65;
+    char p66[0x6c - 0x66];
+    u8 x6c;
+    u8 blocked;
+    u8 blockLimit;
+    char p6f[0x78 - 0x6f];
+    u8 comboState;
+    Bits x79;
+    u8 x7a;
+    u8 combo;
+    int x7c;
+    float comboTime;
+    float comboFrom;
+    float comboTo;
+    char p8c[4];
+    int x90;
+};
+struct FogState { u8 active; u8 forced; };
+extern "C" {
+extern FogState sda_m7068;
+extern s8 sda_m6f19;
+extern u8 sda_m6f1a;
+extern char sda_m6630;
+float fn_80206100(char *);
+void fn_80142738(Attacker *, int);
+void fn_80143d3c(Attacker *);
+u8 fn_8003aee0(Fighter *, Fighter *, float);
+ComboTable *fn_800e9124(Fighter *);
+void fn_80134e9c(int, u32, float);
+void fn_80127128(int);
+void fn_80143060(Attacker *a);
+}
+static inline u8 FogIsOn() {
+    u8 on = 0;
+    if (sda_m7068.forced != 0 || sda_m7068.active != 0) on = 1;
+    return on;
+}
+static inline void StopCombo(Attacker *a) {
+    if (a->comboState) {
+        a->x7a = 0;
+        a->combo = 0;
+        a->x79.b4 = 0;
+        a->comboTime = 1e30f;
+        a->comboState = 0;
+        a->x7c = 0;
+    }
+}
+static inline u8 IsWornDown(Fighter *f) {
+    u8 worn;
+    if (f->x340 >= f->stats->x5c || f->x341 >= f->stats->x61) worn = 1;
+    else worn = 0;
+    return worn;
+}
+/* a chance part of the wait */
+static inline void SetWait(Attacker *a) {
+    float least = 0.0f;
+    float span;
+    span = 0.1f * (float)a->fighter->x350;
+    if (a->target && a->target->x334 > 0.1f * (float)a->target->x350) span = 1.0f;
+    a->wait = 0.5f * (span * fn_80206100(&sda_m6630)) + least;
+}
+/* the same, and a fixed part on top */
+static inline void SetLongWait(Attacker *a) {
+    float least = 0.0f;
+    float span;
+    span = 0.1f * (float)a->fighter->x350;
+    if (a->target && a->target->x334 > 0.1f * (float)a->target->x350) span = 1.0f;
+    a->wait = 0.5f * (span * fn_80206100(&sda_m6630)) + least;
+    a->wait = 0.5f * span + a->wait;
+}
+static inline int IdOf(const Soldier *s) { return s->id; }
+static inline int Mode(const Fighter *f) { return f->mode; }
+static inline s8 HitsToBlock(Fighter *f) {
+    s8 n;
+    if (f->mode == 5) n = 5;
+    else n = f->stats->x60;
+    return n;
+}
+static inline s8 HitsToDodge(Fighter *f) {
+    s8 n;
+    if (Mode(f) == 5) n = 5;
+    else n = f->stats->x66;
+    return n;
+}
+/* reads the messages for this fighter and acts on them */
+void fn_80143060(Attacker *a) {
+    Message *m;
+    for (m = a->soldier->ring.First(1 << a->reader); m != 0; m = a->soldier->ring.Next()) {
+        switch (m->type) {
+        case 3:
+            break;
+        case 2:
+            if (a->target != (Fighter *)m->about) {
+                a->target = (Fighter *)m->about;
+                StopCombo(a);
+                a->x90 = 0;
+                a->x64.b3 = 0;
+                a->wait = 0.0f;
+                a->x50 = 0.0f;
+                fn_80143d3c(a);
+            }
+            break;
+        case 4:
+            if (a->target && a->target == (Fighter *)m->about && m->value <= 2) {
+                Fighter *f = a->fighter;
+                if (IsWornDown(f)) {
+                    if (a->x64.b0 && !fn_8003aee0(f, a->target, 0.0f)) {
+                        if (a->blocked >= a->blockLimit) fn_80142738(a, 0x10);
+                        else {
+                            a->blocked++;
+                            fn_80142738(a, 10);
+                        }
+                    } else if (a->x64.b1 && (a->fighter->x341 >= a->fighter->stats->x61 || fn_80206100(&sda_m6630) < 0.333f)) {
+                        fn_80142738(a, 0x12);
+                    } else {
+                        fn_80142738(a, 10);
+                    }
+                } else {
+                    fn_80142738(a, 10);
+                }
+            }
+            break;
+        case 0x100:
+            if (a->target && m->value == IdOf(a->soldier) && a->soldier->x11c == 1) {
+                int n = m->about;
+                if (n != 0) {
+                    ComboTable *t;
+                    StopCombo(a);
+                    a->x90 = 0;
+                    a->comboTime = 0.0f;
+                    a->combo = n - 0x31;
+                    a->x79.b3 = 1;
+                    a->x79.b4 = 1;
+                    t = fn_800e9124(a->fighter);
+                    a->comboFrom = t->from[a->combo];
+                    a->comboTo = t->to[a->combo];
+                    a->comboState = 3;
+                    fn_80142738(a, 7);
+                } else {
+                    StopCombo(a);
+                    a->x90 = 0;
+                    fn_80142738(a, 3);
+                }
+            }
+            break;
+        case 0x800:
+            if (a->target && m->about != 5 && !*(u8 *)&m->value) {
+                SetLongWait(a);
+                if (m->about == 0x13) a->wait += 2.5f;
+            }
+            break;
+        case 0x2000:
+            a->x60 = 0;
+            if (a->soldier->x11c == 1) {
+                int k = a->soldier->x134;
+                if (k == 1 || k == 2) {
+                    a->wait = 0.0f;
+                } else if (*(u8 *)&m->about || !a->fighter->stats->x7a.b3) {
+                    SetWait(a);
+                } else {
+                    a->wait = 0.0f;
+                }
+            } else {
+                a->legs->xac = 0x184;
+                StopCombo(a);
+                a->x90 = 0;
+                a->wait = 0.0f;
+            }
+            fn_80143d3c(a);
+            break;
+        case 0x20000:
+            fn_80143d3c(a);
+            break;
+        case 0x80000: {
+            u8 b = 0;
+            Stats *s = a->fighter->stats;
+            if (s->x79.b7 || s->x7a.b0) b = 1;
+            if (b) {
+                a->x64.b6 = *(u8 *)&m->value;
+                a->x6c = m->about;
+            }
+            break;
+        }
+        case 0x40000:
+            if (a->soldier->x11c == 1) a->x54 = 1.0f;
+            if (*(u8 *)&m->value || (a->target && a->target->x334 > 2.0f * (0.1f * (float)a->target->x350))) a->wait = 0.0f;
+            break;
+        case 8:
+            switch (m->value) {
+            case 3:
+                if (!sda_m6f19) {
+                    sda_m6f1a = 1;
+                    sda_m6f19 = 1;
+                }
+                if (sda_m6f1a) {
+                    Fighter *t = a->target;
+                    if (t == (Fighter *)m->about && t->activityId == 0x21 && a->soldier->x11c == 1) {
+                        SetLongWait(a);
+                        if (a->state == 7 || a->state == 8) fn_80142738(a, 3);
+                    }
+                }
+            case 0:
+            case 1:
+            case 2: {
+                Fighter *f = a->fighter;
+                if ((HitsToBlock(f) == 0 && HitsToDodge(f) == 0) || f->stats->x77) {
+                    Stats *s = f->stats;
+                    if ((IsWornDown(f) || f->x342 > s->x61) && a->soldier->x11c == 1) {
+                        if (f->activityId == 0x3d) {
+                            f->activity.b1 = 1;
+                            f->activity.b4 = 1;
+                            f->activity2.b3 = 1;
+                        }
+                        a->wait = 0.0f;
+                        a->x54 = 1.0f;
+                        a->x65.b2 = 1;
+                        fn_80142738(a, 0x10);
+                    }
+                }
+                if (a->x64.b2 && ((Fighter *)m->about)->type == 0 && (m->value == 2 || m->value == 0) && ((Fighter *)m->about)->skeleton->battleTable == 0x53) {
+                    if (!a->x65.b2) {
+                        a->wait -= 0.25f * (0.1f * (float)a->fighter->x350);
+                        if (a->wait <= 0.0f) {
+                            fn_80142738(a, 0x10);
+                            a->x65.b2 = IsWornDown(a->fighter);
+                        }
+                    } else {
+                        a->wait = 0.0f;
+                    }
+                }
+                if (m->value == 0 && a->fighter->type == 0x24) {
+                    Soldier *w = a->soldier;
+                    u32 id = m->about;
+                    if (w->x0 && w->squad->xc0 == 0) {
+                        if (!FogIsOn()) {
+                            fn_80134e9c(w->x108, id, 1.0f);
+                            fn_80127128(w->x104);
+                        }
+                    }
+                }
+                break;
+            }
+            }
+            break;
+        case 0x2000000:
+            fn_80143d3c(a);
+            break;
+        }
+    }
+}

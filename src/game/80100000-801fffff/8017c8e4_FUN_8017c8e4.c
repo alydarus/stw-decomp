@@ -1,0 +1,35 @@
+/* FUN_8017c8e4 @ 8017c8e4  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), (0, 0), (0, 0), 'bitf']) - worker B */
+#include "match/ctx.h"
+struct BF30 { char pad[48]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
+extern s32 sda13_m69c0;
+extern char D_803AF484[];
+M2C_UNK fn_801806ac();
+M2C_UNK fn_80180b20();
+u32 fn_802049ac();
+s32 fn_802197cc();
+
+void fn_8017c8e4(char *arg0, s32 arg1, s32 arg2, char *arg3) {
+    f32 temp_f0;
+    u32 temp_r3;
+
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg3, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg3, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg3, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg3, f32 *, 0xC);
+    temp_r3 = fn_802049ac(((s32)D_803AF484), 0xF);
+    if (temp_r3 != 0U) {
+        fn_801806ac(arg0 + 0x3C, temp_r3);
+        fn_80180b20(arg0 + 0x3C, arg0);
+    }
+    temp_f0 = (0.0f);
+    M2C_FIELD(arg0, f32 *, 0x28) = temp_f0;
+    ((struct BF30 *)arg0)->b1 = 1;
+    ((struct BF30 *)arg0)->b0 = 0;
+    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    M2C_FIELD(arg0, s32 *, 0x24) = arg2;
+    M2C_FIELD(arg0, f32 *, 0x2C) = temp_f0;
+    ((struct BF30 *)arg0)->b4 = 0;
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x38) == -1) {
+        M2C_FIELD(arg0, s32 *, 0x38) = fn_802197cc(sda13_m69c0 + 0x104, arg0);
+    }
+}

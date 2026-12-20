@@ -1,0 +1,180 @@
+/* 8001c8e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func update__2MvFv */
+//CPP
+#include "match/ctx.h"
+
+/* Update of a "walk to a point, then play" activity: follows the point at +0x24 plus the part of the animation's own
+   movement already played (turned by +0x34, scaled by the time passed over its length), turns toward +0x34 by at most
+   one step a frame, restarts the animation when both are reached, and starts the action object at its start time. */
+#include "match/ctx.h"
+struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct V3 {
+    f32 x, y, z;
+    V3() {}
+    V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+};
+inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
+struct V4 : V3 { f32 w; V4() {} void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } V4(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
+struct Tm { char d[0x10]; };
+struct Anim { char p[0x28]; f32 x28; char p2c[0x31 - 0x2c]; u8 x31; char p32[0x38 - 0x32]; f32 x38; };
+struct ATab { char p[0xc]; Anim *anim[0x40]; };
+struct Lim { char p[0x10]; f32 x10; };
+struct VB {
+    virtual void v0();
+};
+struct Owner : VB {
+    char p4[0x14 - 4]; V3 x14; char p20[0x50 - 0x20]; f32 x50; char p54[0xe0 - 0x54];
+    Tm tm; char pf0[0x184 - 0xf0]; f32 x184; ATab *x188; char p18c[0x194 - 0x18c];
+    int n; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int n2; int state; B8 x1b0;
+    char p1b1[0x1c4 - 0x1b1]; u8 x1c4; char p1c5[0x236 - 0x1c5]; B8 x236; char p237[3]; B8 x23a;
+    char p23b[0x2e4 - 0x23b]; V4 v2e4; char p2f4[0x308 - 0x2f4]; B8 x308; char p309[3]; B8 x30c;
+    char p30d[0x310 - 0x30d]; Lim *x310; char p314[0x34c - 0x314]; int x34c;
+    void setAngle(f32 v);
+};
+struct Obj {
+    virtual void o0(); virtual void o1(); virtual void o2(); virtual void kick();
+};
+extern "C" {
+void fn_8007b3ec(Tm *);
+void fn_800abb38(Tm *, Tm *);
+void fn_8003d900(Anim *, V3 *, int, int);
+void fn_8001e704(void *, V3 *);
+void fn_8015e46c(Owner *, int, int);
+double fn_802d17a8(double);
+double fn_802d1d10(double);
+double __frsqrte(double);
+extern f32 sda_m7fc0;
+}
+extern f32 D_804782E0[16];
+extern f32 D_80360434[];
+static inline void sqrtInPlace(f32 &x)
+{
+    const double _half = .5;
+    const double _three = 3.0;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        x = (f32)(x * guess);
+    } else if (x < 0.0) {
+        x = D_804782E0[0];
+    } else {
+        f32 tmp = x;
+        int bits = *(int *)&tmp;
+        int cls;
+        switch (bits & 0x7f800000) {
+        case 0x7f800000:
+            if (bits & 0x7fffff) cls = 1; else cls = 2;
+            break;
+        case 0:
+            if (bits & 0x7fffff) cls = 5; else cls = 3;
+            break;
+        default:
+            cls = 4;
+            break;
+        }
+        if (cls == 1) x = D_804782E0[0];
+    }
+}
+static inline void mul(V3 *v, f32 s) { v->x *= s; v->y *= s; v->z *= s; }
+static inline void normalize(V3 *v) { f32 l = v->z * v->z + (v->x * v->x + v->y * v->y); sqrtInPlace(l); f32 s = 1.0f / l; mul(v, s); }
+static inline f32 lenXZ(const V3 *v) { return v->x * v->x + v->z * v->z; }
+static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
+static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
+inline void Owner::setAngle(f32 v) { v = wrap(v); if (x50 != v) x1c4 = 1; x50 = v; }
+/* whole turns in an angle, rounded */
+static inline int turns(f32 a) { return rnd(a / 6.2831855f); }
+static inline f32 cosf(f32 a) { return fn_802d17a8(a); }
+static inline f32 sinf(f32 a) { return fn_802d1d10(a); }
+static inline void rotY(V3 *v, f32 a) {
+    f32 x = v->x;
+    f32 c = cosf(a);
+    f32 s = sinf(a);
+    v->x = v->x * c + v->z * s;
+    v->z = x * -s + v->z * c;
+}
+static inline void scaleRatio(V3 *v, f32 a, f32 b) { v->x *= a / b; v->y *= a / b; v->z *= a / b; }
+static inline void loop(Owner *o, int st) {
+    if (o->x1b0.b0) fn_8007b3ec(&o->tm);
+    o->state = st;
+    o->x198 = 0.0f;
+    o->x19c = 1.0f;
+    o->n = (int)(o->x198 / 0.05f);
+    o->x1b0.b0 = 1;
+    o->x1a0 = o->x198;
+    o->n2 = o->n + 2;
+    { f32 e = 0.05f * (f32)o->n2; o->x1a4 = e - o->x1a0; }
+    fn_800abb38(&o->tm, &o->tm);
+}
+struct Activity {
+    unsigned short flags;
+    Owner *owner; int id;
+    virtual void d0();
+    B8 &bf() { return *(B8 *)this; }
+};
+struct Mv : Activity {
+    int x10;
+    V4 x14;
+    V4 x24;
+    f32 x34;
+    int x38;
+    Obj *x3c;
+    u8 x40, x41, x42, x43;
+    void update();
+};
+void Mv::update() {
+    if (bf().b2) return;
+    if (!x40 || !x41) {
+        V4 t;
+        f32 w;   /* ORIGINAL READS UNSET VALUE: p.w = never-set w (DOL stfs x31 0x28(r1) at 8001ca48, x31 never written) (fix for PC port) */
+        Anim *an = owner->x188->anim[owner->state];
+        if (owner->n > 0) {
+            fn_8003d900(an, &t, 0, owner->n);
+            rotY(&t, x34);
+            scaleRatio(&t, 0.05f * (f32)owner->n, owner->x198);
+        } else {
+            t.z = t.y = t.x = 0.0f;
+        }
+        V4 p;
+        p.set(x24.x + t.x, x24.y + t.y, x24.z + t.z, w);
+        Owner *o = owner;
+        V3 d(p.x - o->x14.x, p.y - o->x14.y, p.z - o->x14.z);
+        if (lenXZ(&d) > 0.1f * 0.1f) {
+            normalize(&d);
+            V4 q;
+            mul(&d, sda_m7fc0);
+            (V3 &)q = owner->x14 + d;
+            fn_8001e704(this, &q);
+        } else {
+            fn_8001e704(this, &p);
+            x40 = 1;
+        }
+    } else if (!x43) {
+        loop(owner, x10);
+        x3c->kick();
+        x43 = 1;
+        fn_8015e46c(owner, 0xe, -1);
+    }
+    if (!x41) {
+        f32 to = x34;
+        f32 from = owner->x50;
+        int n = turns(to - from);
+        f32 d = to - from - 6.2831855f * n;
+        f32 m = owner->x310->x10 * D_80360434[1];
+        f32 c = d;
+        if (d < -m) c = -m;
+        else if (d > m) c = m;
+        else x41 = 1;
+        owner->setAngle(c + owner->x50);
+    }
+    if (!x42 && x43) {
+        if (owner->x198 > 0.05f * (f32)owner->x188->anim[owner->state]->x31) {
+            x3c->o0();
+            x42 = 1;
+            owner->x23a.b5 = 1;
+        }
+    }
+}
+
+
+

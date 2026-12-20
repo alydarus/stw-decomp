@@ -2,12 +2,13 @@
    AI-generated. Per-frame update of a unit action: drops a stale target reference, puts the unit into the
    falling state when hp - damage <= 0 (restarts animation 0x115 at 0.05 s per frame), then for states 2/3/4
    compares the animation time with the marks of the current stage. Unit/stage layout as in 801cc26c.
-   - `s32 mode` (SDK signed long) compared with 0: MWCC keeps such a local instead of folding the load into the
-     test, so the DOL loads the mode before the stage index (index r0, mode r4); an int local or a direct
-     u->mode test gives the opposite colours.
+   - The word at +0xc4 is the character type, compared with 0 (THE_SPARTAN). CharacterType follows the keyword
+     records at 803271ec (CONTRIBUTING.md, rulings); that the field and the local have the enum type is inferred.
+     MWCC then loads the type before the stage index, as the DOL does (index r0, type r4); with int the two swap.
    - The stage pointer is taken before the first calls and kept in r31 for the state checks.
    - The skeleton has 0x184 clip pointers from +0x0c (8003b890). Both animation calls use unit+0xe0; 8007b3ec reads +0xb8 and +0xc0. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/game_enums.h"
 struct Bits8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Stage { char p0[0x32]; u8 full; u8 end; char p34[4]; f32 last; };
 struct Stages { char p0[0xc]; Stage *list[0x184]; };
@@ -16,7 +17,7 @@ struct Anim {
     f32 time, rate, start, span; int last_frame, stage; Bits8 f1b0;
 };
 struct Unit {
-    char p0[0x18]; f32 hp; char p1c[0xc4 - 0x1c]; int mode; char pc8[0xe0 - 0xc8]; Anim anim; char p1b4[0x224 - 0x1b4]; f32 dmg; char p228[0x233 - 0x228]; Bits8 f233; Bits8 f234;
+    char p0[0x18]; f32 hp; char p1c[0xc4 - 0x1c]; CharacterType char_type; char pc8[0xe0 - 0xc8]; Anim anim; char p1b4[0x224 - 0x1b4]; f32 dmg; char p228[0x233 - 0x228]; Bits8 f233; Bits8 f234;
     char p235[0x5d0 - 0x235]; Bits8 f5d0;
     Stage *cur_stage() { return anim.stages->list[anim.stage]; }
 };
@@ -45,9 +46,9 @@ void fn_801dc768(Act *a)
     if (a->ref && a->ref_id != a->ref->id)
         a->ref = 0;
     Unit *u = a->who;
-    s32 mode = u->mode;
+    CharacterType type = u->char_type;
     Stage *s = u->cur_stage();
-    if (mode == 0)
+    if (type == CT_THE_SPARTAN)
         fn_80025130(a);
     fn_80025f8c(a);
     u = a->who;

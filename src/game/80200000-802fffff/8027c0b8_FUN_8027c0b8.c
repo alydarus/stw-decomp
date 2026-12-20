@@ -1,0 +1,22 @@
+/* FUN_8027c0b8 @ 8027c0b8  EXACT with GC/2.7 -O4,s (variant noproto) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+extern char D_8027C16C[];
+extern char D_8027C130[];
+M2C_UNK fn_802c3060();
+
+char *fn_8027c0b8(char *arg0) {
+    f32 temp_f1;
+
+    fn_802c3060(arg0 + 0x170, ((s32)D_8027C16C), ((s32)D_8027C130), 0x20, 0x50);
+    temp_f1 = (0.0f);
+    M2C_FIELD(arg0, f32 *, 0xB74) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB78) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB7C) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB84) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB88) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB8C) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB9C) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB98) = temp_f1;
+    M2C_FIELD(arg0, f32 *, 0xB94) = (f32) (1.0f);
+    return arg0;
+}

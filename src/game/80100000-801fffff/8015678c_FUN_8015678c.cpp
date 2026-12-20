@@ -1,0 +1,12 @@
+/* 8015678c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8015678c */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(int, int); };
+struct O { char p0[4]; Obj *x4; u8 x8; };
+extern "C" void fn_801887f0(u8);
+extern "C" void fn_8015678c(O *o, int a, int b) {
+    if (o->x8 != 255) fn_801887f0(o->x8);
+    if (o->x4) o->x4->v3(a, b);
+}

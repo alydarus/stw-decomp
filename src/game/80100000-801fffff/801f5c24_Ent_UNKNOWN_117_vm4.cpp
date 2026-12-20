@@ -1,0 +1,12 @@
+/* 801f5c24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f5c24 */
+//CPP
+#include "match/ctx.h"
+
+typedef float f32;
+struct StopWatch { char p0[0x20]; f32 length, left; };
+extern "C" void fn_80066724(StopWatch *, int on);    /* switches an entity on or off */
+/* vtable 0x803320C8, slot +0x10 */
+extern "C" void fn_801f5c24(StopWatch *w) {
+    w->left = w->length;
+    fn_80066724(w, 0);
+}

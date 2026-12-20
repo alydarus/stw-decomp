@@ -1,0 +1,34 @@
+/* CL_80237fa4 @ 80237fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+/* field names are address names; vb8..vc4 is a plane (normal and distance) */
+struct Plane { f32 x, y, z, d; };
+struct Owner { char pad0[0x568]; int v568; };
+struct Src { char pad0[0xb8]; struct Plane plane; };
+struct Obj { char pad0[4]; struct Owner *owner; char pad8[8]; struct Src *src; char pad14[0x2c]; int v40; };
+
+void fn_80237fa4(struct Obj *obj, struct Plane *out, f32 a, f32 b, f32 d)
+{
+    int side = obj->owner->v568;
+    if (side == -1) {
+        struct Src *src = obj->src;
+        f32 x = src->plane.x;
+        f32 y = src->plane.y;
+        f32 z = src->plane.z;
+        x = -x; y = -y; z = -z;
+        out->x = x;
+        out->y = y;
+        out->z = z;
+        out->d = d;
+        obj->v40 = -1;
+    } else if (side == 1) {
+        struct Src *src = obj->src;
+        out->x = src->plane.x;
+        out->y = src->plane.y;
+        out->z = src->plane.z;
+        out->d = src->plane.d;
+        obj->v40 = 1;
+    } else if (obj->v40 != 0) {
+        obj->v40 = 0;
+    }
+}

@@ -1,0 +1,52 @@
+/* 801ba410 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801ba410 */
+//CPP
+#include "match/ctx.h"
+
+struct H;
+extern "C" u8 fn_80264810(void *);
+struct Q {
+    u32 w0; char p[0x74]; H *owner; char pad[6]; u16 h82; u32 id;
+    bool alive() { return h82 || (w0 && fn_80264810(this)); }
+    bool match(H *h, u32 k) {
+        bool r = false;
+        if (h == owner && k == id) r = alive();
+        return r;
+    }
+};
+struct P { Q *q; };
+struct H {
+    u32 id; void *obj; u8 f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; P *p;
+    bool valid() {
+        if (!f0) return false;
+        if (p) return p->q->match(this, id);
+        return false;
+    }
+};
+extern "C" void fn_8018109c(H *);
+struct N { char p0[0x30]; N *next; char p1[0x18]; H h; H *hp; char p3[4]; u8 g0:1, g1:1, g2:1, g3:1, g4:1, g5:1, g6:1, g7:1; char p4[0xb]; int w70; s8 c74; char p5[3]; };
+struct T { char p0[0x10]; N *ent; N *free; N *head; int used; u32 cnt; };
+#define Z(t, o) (*(int *)((char *)(t) + (o)) = 0)
+extern void *sda13_m6a54; extern char D_8038d9e0[]; extern int sda13_m6948;
+extern "C" u8 fn_80194268(void *, int); extern "C" void fn_80193e28(void *, int *); extern "C" void fn_800e0794(void *, u8);
+static inline void lnk(T *t, int z) { u32 i; for (i = z; i < t->cnt - 1; i++) t->ent[i].next = &t->ent[i + 1]; }
+extern "C" void fn_801ba410(T *t) {
+    N *n;
+    char *g = D_8038d9e0 + 0x14;
+    for (n = t->head; n; n = n->next) {
+        int *w = &n->w70;
+        if (fn_80194268(sda13_m6a54, *w)) fn_80193e28(sda13_m6a54, w);
+        if (n->c74 != -1) { fn_800e0794(g, n->c74); n->c74 = -1; }
+        if (n->h.obj && n->h.valid()) fn_8018109c(&n->h);
+        if (n->hp && n->hp->obj && n->hp->valid()) fn_8018109c(n->hp);
+        n->g5 = 0;
+    }
+    t->free = t->ent;
+    lnk(t, 0);
+    t->ent[t->cnt - 1].next = 0;
+    t->head = 0; t->used = 0;
+    Z(t, 0x8);
+    Z(t, 0x44);
+    Z(t, 0x3c);
+    sda13_m6948 = 0;
+}
+

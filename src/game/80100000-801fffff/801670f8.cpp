@@ -1,0 +1,49 @@
+/* 801670f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801670f8 */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+typedef unsigned char u8;
+struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct H { V4 v; V4 *x10; };
+struct A { char p[0x18]; float x18; };
+extern "C" void *sda_m7538;
+extern "C" V4 fn_80163650(A *, void *, const V4 *, int);
+extern "C" u8 fn_8005f818(void *, const V4 *, V4 *, H *, int, float);
+static inline bool ray(A *a, const V4 *p, float tx, float ty, float tz, H *h) { V4 d(tx - p->x, ty - p->y, tz - p->z); return fn_8005f818(sda_m7538, p, &d, h, 0, a->x18) != 0; }
+extern "C" bool fn_801670f8(A *a, const V4 *p, void *b, V4 *out, V4 *nrm);
+bool fn_801670f8(A *a, const V4 *p, void *b, V4 *out, V4 *nrm) {
+    V4 t;
+    H h;
+    bool hit;
+    float tx;
+    float ty;
+    float tz;
+    float tw;
+    t = fn_80163650(a, b, p, 1);
+    tx = t.x;
+    ty = t.y;
+    tz = t.z;
+    tw = t.w;
+    hit = ray(a, p, tx, ty, tz, &h);
+    if (hit) {
+        out->x = h.v.x;
+        out->y = h.v.y;
+        out->z = h.v.z;
+        out->w = h.v.w;
+        if (nrm) {
+            V4 *n = h.x10;
+            nrm->x = n->x;
+            nrm->y = n->y;
+            nrm->z = n->z;
+            nrm->w = n->w;
+        }
+    } else {
+        out->x = tx;
+        out->y = ty;
+        out->z = tz;
+        out->w = tw;
+    }
+    *out = fn_80163650(a, out, p, 0);
+    return hit;
+}

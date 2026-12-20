@@ -1,0 +1,20 @@
+/* 800dcf50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800dcf50 */
+//CPP
+#include "match/ctx.h"
+
+struct O { char p0[8]; void *x8; void *xc; char x10[4]; };
+extern "C" void fn_800dd810();
+extern "C" void fn_80199f24(void *);
+extern "C" void fn_80268d78(void *);
+extern "C" void fn_802c2f6c(void *, void (*)());
+extern "C" void fn_800dcf50(O *o) {
+    if (o->x8) {
+        fn_802c2f6c(o->x8, fn_800dd810);
+        o->x8 = 0;
+    }
+    if (o->xc) {
+        fn_80268d78(o->xc);
+        o->xc = 0;
+    }
+    fn_80199f24(o->x10);
+}

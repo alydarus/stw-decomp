@@ -4,7 +4,7 @@
 
 struct Node { u32 x0, x4; Node *x8; };
 extern "C" void fn_80268d78(void *);
-extern "C" void *EntLoad_TYPE_199_helper1(void *, int, u32);
+extern "C" void *fn_8000540c(void *, int, u32);
 struct List {
     Node *head, *next;
     u8 count;
@@ -39,6 +39,6 @@ extern "C" void fn_802041d4(O *o) {
     o->x914 = -1;
     o->x0.clear();
     o->x8.clear();
-    EntLoad_TYPE_199_helper1(o->x10, 0, sizeof(o->x10));
-    EntLoad_TYPE_199_helper1(o->x918, 0, sizeof(o->x918));
+    fn_8000540c(o->x10, 0, sizeof(o->x10));
+    fn_8000540c(o->x918, 0, sizeof(o->x918));
 }

@@ -1,0 +1,153 @@
+/* 8021a5dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8021a5dc */
+#include "match/ctx.h"
+typedef struct C4
+{
+  u8 r;
+  u8 g;
+  u8 b;
+  u8 a;
+} C4;
+typedef struct V4
+{
+  float x;
+  float y;
+  float z;
+  float w;
+} V4;
+typedef struct P
+{
+  char p[0x14];
+  float x14;
+  float x18;
+  float x1c;
+  float x20;
+} P;
+typedef struct S
+{
+  char p0[0x3d0];
+  int t;
+  char p3d4[4];
+  P *p;
+  char p3dc[0xc];
+  float x3e8;
+  float x3ec;
+  float x3f0;
+  float x3f4;
+  float x3f8;
+  float x3fc;
+  char p400[4];
+  int x404;
+  unsigned int st;
+} S;
+typedef struct T
+{
+  char p0[0x14];
+  int x14;
+  int x18;
+  u8 b1c;
+  u8 b1d;
+  float v20;
+  float v24;
+  char p28[0xc];
+  float v34;
+  int x38;
+} T;
+extern T D_803dff94;
+extern const C4 sda2_m3e88;
+extern const float sda2_m3e84;
+extern const float sda2_m3e80;
+extern const float sda2_m3e7c;
+extern void fn_8021b468(S *, C4, float);
+extern void fn_8021b090(S *, C4, float);
+extern u8 fn_8021a9b0(S *);
+u8 fn_8021a5dc(S *s, u8 en)
+{
+  int a;
+  u8 r = 0;
+  if (en != 0)
+  {
+    C4 c;
+    float f;
+    P *p = s->p;
+    s->x3e8 = p->x14;
+    s->x3ec = p->x18;
+    s->x3f0 = p->x1c;
+    c = sda2_m3e88;
+    s->x3f4 = p->x20;
+    switch (s->st)
+    {
+      case 0:
+        c.a = D_803dff94.b1c;
+        fn_8021b468(s, c, D_803dff94.v20);
+        break;
+      case 1:
+        s->t = D_803dff94.x14;
+        s->st = 2;
+      case 2:
+      {
+        float k = (float)D_803dff94.b1d / D_803dff94.x14;
+        a = s->t * k;
+        c.a = D_803dff94.b1d - (u8)a;
+        c.r = 0x80;
+        c.g = 0x80;
+        c.b = 0x80;
+        f = (D_803dff94.v24 - D_803dff94.v20) / D_803dff94.x14 * (D_803dff94.x14 - s->t) + D_803dff94.v20;
+        if (--s->t < 0)
+        {
+          s->t = D_803dff94.x18;
+          s->st = 3;
+        }
+        fn_8021b468(s, c, f);
+        break;
+      }
+      case 3:
+      {
+        float k = (float)(D_803dff94.b1d - D_803dff94.b1c) / D_803dff94.x18;
+        a = s->t * k;
+        c.a = D_803dff94.b1c + (u8)a;
+        c.r = 0x80;
+        c.g = 0x80;
+        c.b = 0x80;
+        f = (D_803dff94.v20 - D_803dff94.v24) / D_803dff94.x18 * (D_803dff94.x18 - s->t) + D_803dff94.v24;
+        if (--s->t < 0)
+        {
+          s->st = 0;
+        }
+        fn_8021b468(s, c, f);
+        break;
+      }
+      case 4:
+        if (fn_8021a9b0(s))
+        {
+          s->x3f8 = sda2_m3e84;
+          s->x3fc = sda2_m3e80;
+          s->x404 = 0;
+          s->st = 0;
+        }
+        break;
+      case 5:
+        s->t = D_803dff94.x38;
+        s->st = 6;
+      case 6:
+      {
+        float k = sda2_m3e7c / D_803dff94.x38;
+        a = k * s->t;
+        c.a = (u8)a;
+        c.r = 0x80;
+        c.g = 0x80;
+        c.b = 0x80;
+        f = (D_803dff94.v34 - D_803dff94.v20) / D_803dff94.x38 * (D_803dff94.x38 - s->t) + D_803dff94.v20;
+        if (--s->t < 0)
+        {
+          s->st = 7;
+        }
+        fn_8021b090(s, c, f);
+        break;
+      }
+      case 7:
+        r = 1;
+        break;
+    }
+  }
+  return r;
+}

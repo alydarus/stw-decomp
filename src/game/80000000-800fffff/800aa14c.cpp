@@ -1,0 +1,186 @@
+/* 800aa14c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11fn_800aa14cFiiPc */
+//CPP
+#include "match/ctx.h"
+
+
+/* 800aa14c: text database constructor.
+ * Convert() is inlined here. Evidence that it is a real method: fn_800a9d00(self, text, len, kind) is the
+ * game's out-of-line copy (same switch on 5, same loop and constants, same two new[] sites, same default copy).
+ * That copy takes one length and uses (len - 2) >> 1. Here the DOL uses the unpadded length directly, so both
+ * lengths are passed; this parameter list is inferred, not proven by the sibling.
+ * new[] is the header inline (GC_HW2_Release_Prefix.h line 0x38), spelled as in 8003cc60 / 80111704. */
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+extern "C" void *memcpy(void *, const void *, u32);
+struct F {
+    F();
+    ~F();
+    int x0, x4;
+    char *end;
+    char *xc;
+    char *x10;
+    char *cur;
+    int x18;
+    virtual void v0();
+    virtual u8 open(char *, int);
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void read(void *, u32);
+    virtual u8 fill();
+    u8 Open(char *p) { return open(p, 0); }
+    void Read(void *d, u32 n) {
+        if (cur + n >= end) {
+            u32 k = end - cur;
+            memcpy(d, cur, k);
+            cur += k;
+            if (n != k) read((char *)d + k, n - k);
+        } else {
+            memcpy(d, cur, n);
+            cur += n;
+        }
+    }
+};
+typedef struct T { int a; } T;
+struct A0 { int x0; A0() { x0 = 0; } ~A0(); };
+extern "C" char *fn_802cd314(char *, const char *);
+extern char D_8031bcc0[];
+struct M0 { char x4[4]; M0() { fn_802cd314(x4, " "); } };
+struct B0 : A0, M0 { virtual ~B0(); int xc, x10, x14; char *x18; int x1c, x20;
+    B0() { x10 = 0; x14 = 0; x1c = 0; x20 = 0; x18 = 0; xc = 0; } };
+struct fn_800aa14c : B0 { char p24[4]; int x28; fn_800aa14c(int a, int sel, char *ext); char *Convert(u16 *text, u32 n, int len, int language); virtual ~fn_800aa14c(); };
+extern char D_8031bc78[];
+extern char *D_8031bc8c[];
+extern "C" void fn_80007d68(T *, char *);
+extern "C" char *fn_80008ab0(T *);
+extern "C" void fn_80007fb4(T *, int);
+extern "C" void fn_8000bbc8(F *);
+extern "C" char *fn_802cd314(char *, const char *);
+extern "C" void fn_8007bad8(const void *, ...);
+extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void fn_80268d78(void *);
+extern "C" void *fn_800054f4(void *, const void *, u32);
+extern "C" void fn_800aa648(fn_800aa14c *, char *);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
+   (a pointer table of the same 18 names survived, at 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* text of the functions that come before this one in the file, in pool order from 0x802f5b12 */
+static const char *earlierText[15] = {
+    "English",
+    "French",
+    "German",
+    "Italian",
+    "Spanish",
+    "Japanese",
+    "Polish",
+    "Czech",
+    " ",
+    "",
+    "TEXT\\",
+    "DATA\\TEXT\\",
+    "\\",
+    "GC_HW2_Release_Prefix.h",
+    "Loading text database %s\n",
+};
+static inline char *cpy(char *d, const char *s) {
+    while ((*d++ = *s++) != 0);
+    return d - 1;
+}
+static inline void mk(char *d, const char *path, const char *name, const char *ext, const char *sfx) {
+    cpy(cpy(cpy(cpy(cpy(d, path), name), "\\"), ext), sfx);
+}
+void *operator new(unsigned long, const char *, const char *, int, int);
+inline void *operator new[](unsigned long s) { return operator new(s, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline char *fn_800aa14c::Convert(u16 *text, u32 n, int len, int language) {
+    char *out;
+    switch (language) {
+    case 5: {
+        u16 *s;
+        char *d;
+        d = new char[n >> 1];
+        out = d;
+        for (s = text; *s; s++) {
+            u16 c = *s;
+            if (!(c & 0xff00)) {
+                *d++ = c;
+            } else if ((c & 0x3000) == 0x3000) {
+                u8 lo = c;
+                if (c < 0x30a1) {
+                    lo = (u8)(lo - 0x3021);
+                    lo += 0x20;
+                } else {
+                    lo = (u8)(lo - 0x3081);
+                    lo += 0x73;
+                }
+                *d++ = lo;
+            }
+        }
+        break;
+    }
+    default:
+        out = new char[len];
+        fn_800054f4(out, text, len);
+        break;
+    }
+    return out;
+}
+fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
+    char full[0x100];
+    char *buf;
+    fn_8007bad8("Loading text database %s\n", ext);
+    u8 i;
+    this->xc = 0;
+    this->x10 = 0;
+    this->x14 = 0;
+    this->x1c = 0;
+    this->x20 = 0;
+    this->x18 = 0;
+    this->x28 = a;
+    {
+        char sfx[] = ".txt";
+        char path[0x100] = "DATA\\TEXT\\";
+        for (i = 0; i < 8; i++) {
+            if (i != sel) {
+                u8 ok;
+                T tmp;
+                this->x0 = i;
+                mk(full, path, D_8031bc8c[this->x0], ext, sfx);
+                F f;
+                fn_80007d68(&tmp, full);
+                ok = f.Open(fn_80008ab0(&tmp));
+                fn_80007fb4(&tmp, -1);
+                if (ok) {
+                    fn_8000bbc8(&f);
+                }
+            }
+        }
+        this->x0 = sel;
+        mk(full, path, D_8031bc8c[this->x0], ext, sfx);
+        {
+            T tmp;
+            int n2;
+            F f;
+            fn_80007d68(&tmp, full);
+            f.Open(fn_80008ab0(&tmp));
+            fn_80007fb4(&tmp, -1);
+            u32 n = f.x10 - f.xc;
+            n2 = 2 + n;
+            buf = new char[n2];
+            f.Read(buf, n);
+            buf[n] = 0;
+            buf[1 + n] = 0;
+            fn_8000bbc8(&f);
+            this->x18 = Convert((u16 *)buf, n, n2, this->x0);
+            fn_80268d78(buf);
+            fn_800aa648(this, this->x18);
+        }
+    }
+}

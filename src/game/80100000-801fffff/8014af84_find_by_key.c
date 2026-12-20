@@ -1,0 +1,6 @@
+/* find_by_key @ 8014af84  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+struct E { char pad[0x20]; u32 k; };
+struct S { char pad[0x2e4]; u8 b[8]; u32 k[8]; u32 k2[8]; struct E *e[8]; };
+u8 fn_8014af84(struct S *p, u32 key) { s8 i; for (i = 0; i <= 7; i++) { if (p->k[i] == key) return p->b[i]; } for (i = 0; i <= 7; i++) { if (p->e[i]->k == key) return p->b[i]; } return 0; }

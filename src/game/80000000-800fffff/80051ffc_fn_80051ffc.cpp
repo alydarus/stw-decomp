@@ -1,4 +1,5 @@
 /* fn_80051ffc @ 80051ffc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
+#include "match/ctx.h"
 /* Computes five world points; when the body (or its partner) has kind 0 it sends either the first point of a second
    sample or a point `xA8` behind the body, turned by `ang` about y and moved to joint j, to fn_80221d78.
    Evidence:
@@ -12,19 +13,15 @@
    - the joint lookup is a method of the body on the Xbox (0x22cf0, called with the body in ECX).
    - 802d17a8 = cos, 802d1d10 = sin; 0.0f checked in the DOL .sdata2.
    ORIGINAL READS UNSET VALUES (CONTRIBUTING "Unset reads"):
-   - the sum built by operator+ leaves w unset and operator= copies four floats, so `at.w` stores f29, which the
+   - the sum built by operator+ leaves w unset and operator= copies four floats, so `at.w` stores x29, which the
      function saves in its prologue but never writes (DOL 80052354);
-   - in the sample branch, again[3] is read at 8005229c and copied at 800522ac. 8005ad2c stores f30
-     to that lane. 8005ac68 saves f30 at 8005ac74 but never defines it before the store.
+   - in the sample branch, again[3] is read at 8005229c and copied at 800522ac. 8005ad2c stores x30
+     to that lane. 8005ac68 saves x30 at 8005ac74 but never defines it before the store.
    ORIGINAL UNDEFINED BEHAVIOUR (kept on purpose, it is what both binaries do): Body::joint() indexes the bone map
    with a signed char and only tests the upper bound 0x23 (DOL 80052304..18: extsb, cmpwi 0x23, bge, then
    add + lbz 0x624 with the sign-extended index; Xbox 0x22d02..0d: cmp al,0x23 / jge / movsx, same signed test).
    A negative index reads before map[0] (still inside the rig object). No lower-bound test exists in either build,
    so none is added. */
-typedef float f32;
-typedef double f64;
-typedef signed char s8;
-typedef unsigned char u8;
 
 typedef f32 Mtx34[3][4];
 

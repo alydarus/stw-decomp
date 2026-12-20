@@ -3,7 +3,7 @@
  * allocates a copy (fn_80268b30 with the unit's file name and line 0x4d), stores it in slot `slot` of +0x14, passes
  * it to FUN_801aecac and copies the bumped counter +0x28 to +0x29; always clears +0x3c.
  * Evidence:
- * - Callee names from data/functions.csv (strlen, sprintf, strcpy; EntLoad_TYPE_199_helper1 is the memset used
+ * - Callee names from data/functions.csv (strlen, sprintf, strcpy; fn_8000540c is the memset used
  *   by other matches).
  * - Both strings are in the unit's string pool 0x803085e0 (+0x172 format, +0x18a source file name), read from the
  *   DOL; the heap argument is the global at 0x80339bc8, as in the other fn_80268b30 callers.
@@ -16,7 +16,7 @@ extern "C" {
 u32 strlen(const char *s);
 int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *d, const char *s);
-void *EntLoad_TYPE_199_helper1(void *d, int c, u32 n);
+void *fn_8000540c(void *d, int c, u32 n);
 void *fn_80268b30(u32 size, char *heap, const char *file, int line, u32 align);
 char *FUN_8018c330(void);
 int FUN_801aecac(const char *path);
@@ -26,13 +26,13 @@ void fn_8022634c(Cut *c, const char *name, int slot) {
     if (strlen(name)) {
         char buf[200];
         u32 n;
-        EntLoad_TYPE_199_helper1(buf, 0, sizeof(buf));
+        fn_8000540c(buf, 0, sizeof(buf));
         c->count++;
         sprintf(buf, D_803085e0 + 0x172, FUN_8018c330(), name);
         n = strlen(buf);
         c->path[slot] = static_cast<char *>(
             fn_80268b30(n + 1, D_80339bc8, D_803085e0 + 0x18a, 0x4d, 4));
-        EntLoad_TYPE_199_helper1(c->path[slot], 0, n + 1);
+        fn_8000540c(c->path[slot], 0, n + 1);
         strcpy(c->path[slot], buf);
         FUN_801aecac(c->path[slot]);
         c->shown = c->count;

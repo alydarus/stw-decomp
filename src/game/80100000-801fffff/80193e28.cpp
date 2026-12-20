@@ -1,0 +1,65 @@
+/* 80193e28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80193e28 */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+/* Tells the system of an effect to remove it and takes it out of the table.
+   release() is in this function and in 80194014 with the same code; it tests the handle again (80193e44, then 80193e84).
+   Array is the class of 8006cc64: the original adds the index to the table first and keeps 0xc and 0x7dc apart (80193ea4). */
+typedef unsigned char u8;
+class System {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void stop(int);
+};
+struct Slot { int index; };
+struct Effect { int type; int id; System *system; };
+template <class T, int N> struct Array {
+    T item[N];
+    T &operator[](int i) {
+        T *first = item;
+        return first[i];
+    }
+};
+struct EffectTable {
+    int x0;
+    int x4;
+    int count;
+    Array<Slot, 500> slot;
+    Array<Effect, 500> effect;
+};
+extern "C" void fn_80193aec(EffectTable *, Effect *, char *);
+extern "C" void fn_80193e28(EffectTable *o, int *handle);
+/* takes the effect out of the table: the last one moves to its place */
+static inline void release(EffectTable *o, int *handle) {
+    char name[0x108];
+    if (*handle == -1) return;
+    int k = o->slot[*handle].index;
+    Effect *e = &o->effect[k];
+    fn_80193aec(o, e, name);
+    o->count--;
+    if (k != o->count) {
+        Effect *last = &o->effect[o->count];
+        e->id = last->id;
+        e->system = last->system;
+        e->type = last->type;
+        o->effect[o->count].system = 0;
+        for (int i = 0; i < 500; i++) {
+            if (o->count == o->slot[i].index) {
+                o->slot[i].index = k;
+                break;
+            }
+        }
+    } else {
+        e->system = 0;
+    }
+    o->slot[*handle].index = -1;
+    *handle = -1;
+}
+void fn_80193e28(EffectTable *o, int *handle) {
+    if (*handle == -1) return;
+    if (o->slot[*handle].index != -1) {
+        o->effect[o->slot[*handle].index].system->stop(o->effect[o->slot[*handle].index].id);
+    }
+    release(o, handle);
+}

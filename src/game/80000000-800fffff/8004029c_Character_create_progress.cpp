@@ -1,0 +1,46 @@
+/* 8004029c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004029c */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+
+typedef unsigned int u32;
+struct Progress;
+struct Meter { int x0; int x4; };
+struct O { char p0[0xbc]; Progress *xbc; char pc0[0x4b0]; Meter x570; Meter x578; char p580[4]; int x584; Meter x588; Meter x590; char p598[4]; int x59c; };
+extern "C" char D_80315fc8[];
+extern "C" void fn_80049b80(Meter *, int, int);
+extern "C" void fn_80049bd8(Meter *);
+extern "C" void fn_80049c1c(Meter *, int, int);
+extern "C" void fn_80049c74(Meter *);
+extern "C" Progress *fn_800565a8(Progress *, O *);
+extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ebbf0
+   (a pointer table that survived: 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* string of an earlier function of this file, in pool order */
+static const char *keyText = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+static inline Progress *NewProgress(O *o) {
+    Progress *p = (Progress *)fn_80268b30(760, D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
+    if (p) p = fn_800565a8(p, o);
+    return p;
+}
+extern "C" void fn_8004029c(O *o) {
+    fn_80049c74(&o->x588);
+    fn_80049bd8(&o->x590);
+    fn_80049c74(&o->x570);
+    fn_80049bd8(&o->x578);
+    o->x59c = 50;
+    o->x584 = 50;
+    fn_80049c1c(&o->x588, o->x59c, 0);
+    fn_80049b80(&o->x590, o->x59c, 0);
+    fn_80049c1c(&o->x570, o->x584, 0);
+    fn_80049b80(&o->x578, o->x584, 0);
+    o->xbc = NewProgress(o);
+}

@@ -1,0 +1,48 @@
+/* 8026e1b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026e1b4 */
+//CPP
+#include "match/ctx.h"
+
+/* Makes the object of a placement record of type 121. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+extern "C" char D_8033e328[];
+void *operator new(unsigned long size, const char *pool, const char *file, int line, int align);    /* 0x80268b30 */
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+struct Object {    /* vtable 0x80314708 */
+    Object() {}
+    virtual ~Object();
+};
+struct Entity : Object {    /* vtable 0x80316CF0; its other virtual functions are left out */
+    u16 x4, x6;
+    void *x8, *xc;
+    u16 x10;
+    u8 x12a : 1, x12b : 1;
+    Entity() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
+    virtual ~Entity();
+};
+struct Entity_8033C6A4 : Entity {    /* vtable 0x8033C6A4 */
+    int x14;
+    float x18;
+    Entity_8033C6A4(int a, float b) : x14(a), x18(b) {}
+    virtual ~Entity_8033C6A4();
+};
+struct Record {
+    char p0[0x38];
+    int x38;
+    float x3c;
+};
+extern "C" Entity *fn_8026e1b4(void *, Record **record) {
+    Record *r = *record;
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Entity_8033C6A4(r->x38, r->x3c);
+}

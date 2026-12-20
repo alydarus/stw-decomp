@@ -1,0 +1,58 @@
+/* 801c2654 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c2654 */
+#include "match/ctx.h"
+typedef struct 
+{
+  char p0[8];
+  void *x8;
+  void *xc;
+  char p10[0xc];
+  int x1c;
+  char *x20;
+  void *x24;
+  void *x28;
+} O;
+extern char D_8038b774[];
+void fn_802c2f6c(void *, void *);
+void fn_80268d78(void *);
+void fn_800a9508(void *, int);
+void fn_dtor1(void);
+void fn_dtor2(void);
+inline static void fn_801c2654_h(O *o, int z)
+{
+  int i;
+  if (o->x8)
+  {
+    fn_802c2f6c(o->x8, fn_dtor1);
+    o->x8 = 0;
+  }
+  if (o->xc)
+  {
+    fn_80268d78(o->xc);
+    o->xc = 0;
+  }
+  for (i = z; i < o->x1c; i++)
+    fn_800a9508(D_8038b774, *((u16 *) ((o->x20 + (i * 8)) + 4)));
+
+  if (o->x20)
+  {
+    fn_802c2f6c(o->x20, fn_dtor2);
+    o->x20 = 0;
+  }
+  if (o->x28)
+  {
+    fn_802c2f6c(o->x28, fn_dtor2);
+    o->x28 = 0;
+  }
+  if (o->x24)
+  {
+    fn_80268d78(o->x24);
+    o->x24 = 0;
+  }
+}
+
+void fn_801c2654(O *o)
+{
+  fn_801c2654_h(o, 0);
+}
+
+

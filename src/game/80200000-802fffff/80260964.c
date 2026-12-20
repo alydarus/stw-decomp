@@ -1,0 +1,38 @@
+/* 80260964 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80260964 */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef struct { float x, y, z, w; } V4;
+typedef struct { u8 r, g, b, a; } C4;
+typedef struct { V4 pos[20]; C4 col[20]; } B;
+typedef struct { B *x0; u16 h4; u16 h6; } E;
+typedef struct { E *x0; char x4[0x1c]; u16 h20; } O;
+typedef struct { char p[8]; int x8; int xc; } X;
+extern int sda_m6630;
+extern int fn_80206140(void *, int, int);
+extern void fn_80260574(int, int, void *, C4 *);
+void fn_80260964(O *o, const V4 *p, X *x) {
+    C4 c;
+    fn_80260574(x->x8, x->xc, o->x4, &c);
+    o->h20 = fn_80206140(&sda_m6630, 0, 0xf) << 16;
+    {
+        float pz, py, px;
+        px = p->x;
+        py = p->y;
+        pz = p->z;
+        {
+            B *q = (B *)((C4 *)o->x0->x0 + o->x0->h6);
+            q->col[0].r = c.r;
+            q->col[0].g = c.g;
+            q->col[0].b = c.b;
+            q->col[0].a = c.a;
+        }
+        {
+            V4 *v = &o->x0->x0->pos[o->x0->h6];
+            v->x = px;
+            v->y = py;
+            v->z = pz;
+        }
+        ((float *)o->x0->x0)[o->x0->h6 * 4 + 3] = 0.0f;
+    }
+}

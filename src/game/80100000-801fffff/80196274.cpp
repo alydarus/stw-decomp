@@ -1,0 +1,64 @@
+/* 80196274 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80196274 */
+//CPP
+#include "match/ctx.h"
+
+/* Starts an effect and puts it into the first free slot of the effect table.
+   The effect comes back by value: fn_801fa8b8 builds it on its own stack and copies it to the address in r3.
+   Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
+   Array has operator[]: the original adds the index to the table first and keeps 0xc and 0x7dc apart, as in 80194014.
+   name has the size used in 801956f0, which ends the same way. */
+struct Vec4 { float x, y, z, w; };
+struct FireSystem {
+    char p0[0x88];
+    int x88[9];
+};
+struct Effect { int type; int id; void *system; };
+struct Slot { int index; };
+template <class T, int N> struct Array {
+    T item[N];
+    T &operator[](int i) {
+        return item[i];
+    }
+};
+struct EffectTable {
+    int x0;
+    int x4;
+    int count;
+    Array<Slot, 500> slot;
+    Array<Effect, 500> effect;
+    char p1f4c[0x1f78 - 0x1f4c];
+    FireSystem *x1f78;
+    int FreeSlot();
+    int Add(const Effect *e);
+};
+extern "C" Effect fn_801fa8b8(FireSystem *, const Vec4 *, int, int, int);
+/* writes the name of the effect type into the buffer */
+extern "C" void fn_80193aec(EffectTable *, const Effect *, char *);
+inline int EffectTable::FreeSlot() {
+    int i = 0;
+    while (i < 500 && slot[i].index != -1) i++;
+    return i;
+}
+inline int EffectTable::Add(const Effect *e) {
+    char name[0x100];
+    fn_80193aec(this, e, name);
+    int i = FreeSlot();
+    if (i < 500) {
+        Effect *to = &effect[count];
+        to->id = e->id;
+        to->system = e->system;
+        to->type = e->type;
+        slot[i].index = count;
+        count++;
+        return i;
+    }
+    return -1;
+}
+extern "C" int fn_80196274(EffectTable *o, const Vec4 *at, int a) {
+    if (o->x1f78 && 500 - o->count >= 1) {
+        const Effect &e = fn_801fa8b8(o->x1f78, at, o->x1f78->x88[2], 2, a);
+        if (e.system) return o->Add(&e);
+    }
+    return -1;
+}
+

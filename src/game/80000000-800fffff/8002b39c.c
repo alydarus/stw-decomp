@@ -1,0 +1,96 @@
+/* 8002b39c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002b39c */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
+typedef struct Snd Snd;
+typedef struct V { void *x0; char p4[0x78 - 4]; Snd *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } V;
+struct Snd { u32 x0; u32 x4; BF x8; char p9[3]; V **xc; };
+typedef struct Pad { BF x0; char p1[11]; } Pad;
+extern Pad D_80385970[4];
+extern Pad D_80385940[4];
+typedef struct Q { int *x0; int x4; } Q;
+typedef struct C0 { char p[0x1d]; u8 x1d; } C0;
+typedef struct A {
+    char p0[0x14]; char x14[0xbc - 0x14]; void *xbc; C0 *xc0; char pc4[0x24c - 0xc4]; BF x24c;
+    char p24d[0x254 - 0x24d]; int x254; char p258[0x5f4 - 0x258]; int x5f4;
+} A;
+typedef struct O {
+    char p0[0x20]; A *x20; char p24[0x58 - 0x24]; Q **x58; char p5c[0x77 - 0x5c]; u8 x77; Snd s78, s88, s98;
+    char pa8[0xb8 - 0xa8]; BF xb8;
+} O;
+extern u8 fn_801edb18(C0 *);
+extern void fn_801edb4c(C0 *);
+extern u8 fn_80079474(int);
+extern u8 fn_80056a70(void *, int);
+extern u8 fn_80264810(V *);
+extern void fn_8015a14c(int, void *, int);
+extern void fn_80180b20(Snd *, void *);
+extern void fn_8018109c(Snd *);
+extern void fn_8017fec0(Snd *);
+extern void fn_8018072c(Snd *, void *);
+static inline u8 vok(Snd *s) {
+    if (s->xc) {
+        V *v = *s->xc;
+        u32 id = s->x0;
+        u8 r = 0;
+        if (s == v->x78 && id == v->x84) {
+            if (v->x82 || (v->x0 && fn_80264810(v))) r = 1;
+        }
+        return r;
+    }
+    return 0;
+}
+static inline u8 playing(Snd *s) {
+    if (!s->x8.b0) return 0;
+    return vok(s);
+}
+static inline u8 released(Q *p) {
+    if (p->x4 >= 0) {
+        int i = *p->x0;
+        u8 r = 0;
+        if (!D_80385970[i].x0.b6 && D_80385940[i].x0.b6) r = 1;
+        return r;
+    }
+    return 0;
+}
+void fn_8002b39c(O *o) {
+    u8 st;
+    u8 k;
+    o->x77 = 0;
+    st = fn_801edb18(o->x20->xc0);
+    k = 0;
+    if (o->x20->x254 == 0x20 || o->x20->x254 == 0x2b) k = 1;
+    if ((o->x20->x24c.b1 || k) && fn_80079474(*(*o->x58)->x0) && fn_80056a70(o->x20->xbc, o->x20->x5f4)) {
+        if (st) {
+            fn_801edb4c(o->x20->xc0);
+            o->x77 = 1;
+            st = playing(&o->s78);
+            if (!st && o->xb8.b0) {
+                fn_8015a14c(0x39, o->x20->x14, 0);
+                fn_80180b20(&o->s78, o->x20->x14);
+            }
+            o->xb8.b0 = 0;
+        } else {
+            st = playing(&o->s78);
+            if (st) fn_8018109c(&o->s78);
+            st = vok(&o->s98);
+            if (!st && o->xb8.b0) {
+                fn_8017fec0(&o->s98);
+                o->xb8.b0 = 0;
+            }
+        }
+    } else {
+        o->x20->xc0->x1d = 0;
+        o->xb8.b0 = 1;
+        st = playing(&o->s78);
+        if (st) fn_8018109c(&o->s78);
+    }
+    st = playing(&o->s78);
+    if (st) fn_8018072c(&o->s78, o->x20->x14);
+    if (o->s88.x4) fn_8018072c(&o->s88, o->x20->x14);
+    {
+        if (released(*o->x58)) o->xb8.b2 = 1;
+    }
+}

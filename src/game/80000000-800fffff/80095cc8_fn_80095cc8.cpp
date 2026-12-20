@@ -5,10 +5,9 @@
    Evidence: the two 13 x V3 tables are copied from static tables to the stack on every call (word-copy loop, 0x13
    pairs + 1) = local arrays with initialisers (values read from the DOL at 802f41e8 / 802f4284); the identity
    behind guard r13-0x7939 is the shared identity static (one matrix and guard used by multiple functions); cos/sin at
-   802d17a8/802d1d10 with the angle kept in f30 = values passed to the turn inlines; declaration order
+   802d17a8/802d1d10 with the angle kept in x30 = values passed to the turn inlines; declaration order
    c, a, x, s; row 0 used as m.m[0] directly (a row-0 pointer local swaps r25/r26). */
-typedef signed char s8;
-typedef float f32;
+#include "match/ctx.h"
 struct V3 { f32 x, y, z; };
 struct Matrix44 { f32 m[4][4]; };
 extern "C" Matrix44 D_8034c0fc;
@@ -83,7 +82,7 @@ extern "C" void fn_80095cc8(Debris *d) {
         { -2.793f, 0.146f, 0.023f },
         { -2.654f, 0.183f, 0.578f },
     };
-    f32 *r1, *r2, *r3;
+    f32 *row1, *row2, *row3;
     Piece *p;
     int n;
     int k;
@@ -93,33 +92,33 @@ extern "C" void fn_80095cc8(Debris *d) {
         n = 0;
         for (; p; p = p->next) {
             m = identity();
-            r1 = m.m[1];
-            r2 = m.m[2];
-            r3 = m.m[3];
+            row1 = m.m[1];
+            row2 = m.m[2];
+            row3 = m.m[3];
             for (k = 0; k < 4; k++) {
                 m.m[0][k] *= 3.5f;
-                r1[k] *= 3.5f;
-                r2[k] *= 3.5f;
+                row1[k] *= 3.5f;
+                row2[k] *= 3.5f;
             }
             a = spin[n].x;
             c = cos(a);
             s = sin(a);
-            turn_a(r1, r2, c, s);
+            turn_a(row1, row2, c, s);
             a = spin[n].y;
             c = cos(a);
             s = sin(a);
-            turn_a(m.m[0], r1, c, s);
+            turn_a(m.m[0], row1, c, s);
             a = spin[n].z;
             c = cos(a);
             s = sin(a);
-            turn_b(m.m[0], r2, c, s);
+            turn_b(m.m[0], row2, c, s);
             z = where[n].z;
             y = where[n].y;
             x = where[n].x;
             for (k = 0; k < 4; k++) {
-                m.m[0][k] += x * r3[k];
-                r1[k] += y * r3[k];
-                r2[k] += z * r3[k];
+                m.m[0][k] += x * row3[k];
+                row1[k] += y * row3[k];
+                row2[k] += z * row3[k];
             }
             fn_800472fc(p, &m);
             n++;

@@ -1,0 +1,17 @@
+/* 8022d004 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8022d004 */
+//CPP
+#include "match/ctx.h"
+
+/* class, field and method names are guesses from use; names and comments with an address come from the DOL */
+typedef unsigned char u8;
+struct Entity {
+    virtual void v08(); virtual void v0c();
+    virtual void Start();       /* +0x10 */
+};
+extern "C" u8 fn_80066434(Entity *);        /* enabled? */
+extern "C" void fn_801cfbc4(Entity *);      /* the same function of the base class, vtable 0x803301e8 */
+/* vtable 0x8033b2c4, +0x1c */
+extern "C" void fn_8022d004(Entity *area) {
+    fn_801cfbc4(area);
+    if (fn_80066434(area)) area->Start();
+}

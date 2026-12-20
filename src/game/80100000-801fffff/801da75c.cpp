@@ -1,0 +1,63 @@
+/* 801da75c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func f__1DFv */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+#include "match/G3/act.h"
+extern u32 D_803cc944[];
+extern "C" void fn_8001e704(void *, V4 *);
+struct D : Activity {
+    u32 x10; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
+    virtual void d0();
+    void f();
+};
+void D::f() {
+    if (x10 != 0xffffffff) {
+        D_803cc944[x10] = 0;
+        x10 = 0xffffffff;
+        if (x27 == 0) owner->f5d0.b3 = 0;
+    }
+    x23 = 1;
+    ((BF *)this)->f6 = 1;
+    *(int *)(owner->x188 + 0x620) = 0;
+    {
+        Owner *o = owner;
+        if (o->f1b0.b0) stop(&o->tm);
+        o->state = 0;
+        o->t1 = 0.0f;
+        o->t2 = 1.0f;
+        o->n = (int)(o->t1 / 0.05f);
+        o->f1b0.b0 = 0;
+        start(&o->tm, &o->tm);
+    }
+    {
+        V4 v;
+        v.x = owner->v.x; v.y = owner->v.y; v.z = owner->v.z; v.w = owner->v.w;
+        v.y = *(float *)((char *)owner + 0x224);
+        v.y += 0.1f;
+        fn_8001e704(this, &v);
+    }
+    if (x24 == 0) {
+        owner->f234.b0 = 0;
+    } else {
+        Owner *p = owner;
+        p->f234.b0 = 1;
+        p->x240 = 0;
+    }
+    if (x25 == 0) owner->f236.b6 = 0; else owner->f236.b6 = 1;
+    if (x26 == 0) owner->f236.b5 = 0; else owner->f236.b5 = 1;
+    {
+        Owner *p = owner;
+        float s = x28;
+        if (p->x50 != s) {
+            p->x1c4 = 1;
+        }
+        p->x50 = s;
+    }
+    BF *bf = (BF *)this;
+    bf->f5 = 1;
+    bf->f6 = 1;
+}
+
+
+

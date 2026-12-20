@@ -1,0 +1,63 @@
+/* 80075dd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80075dd0 */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+// After loading: turns the ids in the list of links (sda_m7348: two nodes a and b, one object) into object handles, gives
+// each object its link there and back, copies its two states into the flags of both nodes, then turns the ids in the list
+// of nodes (sda_m733c) as well.
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+#define D10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
+struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
+struct T {
+    D10(a) D10(b) D10(c) D10(d) D10(e)
+    virtual u8 ok();
+    char p4[0x98 - 4]; int x98; int x9c; int xa0;
+};
+struct E { u16 a, b; int x4; };
+struct EL { E *p; u32 n; E &operator[](u32 i) { return p[i]; } };
+struct Q { char p[0x1a]; F8 f1a; char p1b; int x1c; };
+struct QL { Q *p; u32 n; };
+extern EL sda_m7348;
+extern QL sda_m733c;
+extern char D_8035b330[];
+extern "C" {
+int fn_8006b4c4(char *, int);
+void fn_80075fe4(u16, u16, int *);
+void fn_801d7d60(T *, int);
+int fn_801d7df0(T *, u16);
+}
+extern T *fn_8006a218(char *, int);
+
+extern "C" void fn_80075dd0(void) {
+    if (!sda_m7348.n) return;
+    for (u32 i = 0; i < sda_m7348.n; i++) {
+        int id = fn_8006b4c4(D_8035b330, sda_m7348[i].x4);
+        T *t = fn_8006a218(D_8035b330, id);
+        if (t && t->ok()) {
+            int there, back;
+            sda_m7348[i].x4 = id;
+            E *e = &sda_m7348[i];
+            fn_80075fe4(e->a, e->b, &there);
+            fn_80075fe4(e->b, e->a, &back);
+            t->x9c = there;
+            t->xa0 = back;
+            fn_801d7d60(t, t->x98);
+            int openA = fn_801d7df0(t, e->a);
+            u8 openB = fn_801d7df0(t, e->b);
+            sda_m733c.p[e->a].f1a.a1 = openA;
+            sda_m733c.p[e->b].f1a.a1 = openB;
+            sda_m733c.p[e->a].f1a.a2 = openA;
+            sda_m733c.p[e->b].f1a.a2 = openB;
+            sda_m733c.p[e->a].f1a.a3 = 1;
+            sda_m733c.p[e->b].f1a.a3 = 1;
+        }
+    }
+    for (u32 j = 0; j < sda_m733c.n; j++) {
+        Q *q = &sda_m733c.p[j];
+        if (q->x1c > -1) sda_m733c.p[j].x1c = fn_8006b4c4(D_8035b330, sda_m733c.p[j].x1c);
+    }
+}

@@ -1,0 +1,148 @@
+/* 80024c2c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80024c2c */
+//CPP
+#include "match/ctx.h"
+
+/* Attack activity, once per frame (windup, strike, recover).
+   Type() is the accessor of the character type (Character+0xc4, int as in the exact siblings), used at both places that
+   read it (0x80024c80 and case 2). */
+struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct H16 { u16 h0 : 6, h6 : 4, h10 : 6; };
+struct OV {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual bool isBusy();
+};
+struct Stats { char p0[0x5b]; u8 reach; char p5c[0x79 - 0x5c]; B8 f79; };
+struct Grab { char p0[0x12c]; int held; };
+struct Owner : OV {
+    char p4[0xc4 - 4];
+    int xc4;
+    char pc8[0x188 - 0xc8];
+    char *anims;
+    char p18c[0x198 - 0x18c];
+    f32 t1;
+    char p19c[0x1ac - 0x19c];
+    int state;
+    char p1b0[0x235 - 0x1b0];
+    B8 f235;
+    char p236[0x310 - 0x236];
+    Stats *stats;
+    char p314[0x348 - 0x314];
+    int x348;
+    char p34c[0x548 - 0x34c];
+    Grab *grab;
+    int Type() const { return xc4; }
+};
+struct Target { char p0[6]; u16 id; char p8[0x234 - 8]; B8 f234; char p235[0x340 - 0x235]; s8 x340; s8 x341; };
+struct Anim { char p0[0x30]; u8 hi : 1, kind : 7; char p31; u8 start; u8 end; char p34[4]; f32 hitEnd; };
+inline bool tooFar(Target *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->x340 >= r || t->x341 >= r2) return true; return false; }
+struct Attack {
+    H16 fl;
+    char p2[2];
+    Owner *owner;
+    char p8[0x18 - 8];
+    Target *tgt;
+    u32 tgtId;
+    char p20[0x3a - 0x20];
+    B8 f3a;
+    u8 x3b;
+    char p3c[0x70 - 0x3c];
+    B8 f70;
+    char p71[3];
+    int knock;
+    u16 x78;
+};
+extern u8 sda_m7ffc;
+extern "C" {
+void fn_80024138(Attack *);
+void fn_80025330(Attack *, Anim *);
+void fn_80025588(Attack *, Anim *);
+void fn_80025130(Attack *);
+void fn_80025f8c(Attack *);
+void fn_80025504(Attack *);
+void fn_8002312c(Attack *);
+void fn_80023ccc(Attack *);
+void fn_80025044(Attack *);
+void fn_800251a0(Attack *);
+u8 fn_80026250(Attack *, u8);
+void fn_80025334(Attack *);
+void fn_800a03f4(Stats **);
+}
+
+extern "C" void fn_80024c2c(Attack *a)
+{
+    if (a->tgt && a->tgtId != a->tgt->id) a->tgt = 0;
+    if (a->knock) fn_80024138(a);
+    int type = a->owner->Type();
+    Anim *w = ((Anim **)(a->owner->anims + 0xc))[a->owner->state];
+    if (type == 0) {
+        fn_80025330(a, w);
+        fn_80025588(a, w);
+        fn_80025130(a);
+    }
+    fn_80025f8c(a);
+    switch (a->fl.h6) {
+    case 2:
+        fn_80025504(a);
+        if (a->f3a.b0) fn_8002312c(a);
+        if (!(a->x78 & 0x100) && a->f3a.b0 && a->tgt) {
+            Owner *o = a->owner;
+            if (o->Type() && !o->stats->f79.b6) {
+                if (a->x3b > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
+                    fn_80023ccc(a);
+                    return;
+                }
+                if (!o->isBusy() && tooFar(a->tgt, a->owner->stats->reach)) {
+                    fn_80023ccc(a);
+                    return;
+                }
+            }
+        }
+        if (w->kind == 1 && a->owner->t1 >= (f32)w->start * 0.05f) {
+            a->fl.h6 = 3;
+            if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->x348 = 0;
+            else a->owner->x348 = 3;
+            fn_80025044(a);
+            fn_800251a0(a);
+        }
+        break;
+    case 3:
+        if (w->kind == 1) {
+            if (a->f3a.b0 && a->fl.h6 == 3) fn_8002312c(a);
+            a->f70.b0 |= fn_80026250(a, a->x78);
+            if (a->owner->t1 >= w->hitEnd) {
+                a->fl.h6 = 4;
+                if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->x348 = 0;
+                else a->owner->x348 = 3;
+                if (a->f70.b0) fn_80025334(a);
+            }
+        }
+        break;
+    case 4:
+        if (w->kind == 1) {
+            if (a->owner->t1 >= (f32)w->end * 0.05f) {
+                a->fl.h6 = 5;
+                a->owner->f235.b4 = 0;
+                fn_800a03f4(&a->owner->stats);
+                a->owner->x348 = 0;
+            }
+            a->f70.b0 |= fn_80026250(a, a->x78);
+        }
+        break;
+    case 8:
+        break;
+    case 6:
+        if (++a->x3b > 3) {
+            ((B8 *)a)->b2 = 1;
+            ((B8 *)a)->b1 = 1;
+        }
+        break;
+    }
+}

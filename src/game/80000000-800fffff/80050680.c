@@ -1,0 +1,289 @@
+/* 80050680 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80050680 */
+#include "match/ctx.h"
+/* 80050680: reaction of a hit object (a) to its attacker (b): knock-back direction, then dust and blood effects.
+   The two random vectors are helpers because the DOL repeats the same eight-call block at 0x80050da8 and 0x80051074 (and the first
+   five calls of it at 0x80050cc4); each random sum is finished right after its own call, so the calls stand directly in the sums.
+   Effect helpers have the same shape as in exact 800517f8 (colour read, then bone index, then the visibility test).
+   ORIGINAL READS UNSET VALUE: float w is never written but stored to vel.w / v2.w (DOL stfs f31, 0xa8 / 0xb8(r1), f31 never written; fix for PC port: w = 0). */
+#include "match/ctx.h"
+typedef float f32;
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef struct { float x, y, z, w; } V4;
+typedef struct { u8 r, g, b; } C3;
+typedef struct { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Bt;
+typedef struct { f32 m[16]; } Mtx;
+typedef struct { char p[4]; int x4; char p8[0x61c - 8]; int x61c; char p620[4]; u8 x624[6]; u8 x62a; } T;
+typedef struct { char p[0x3c]; C3 x3c; char p3f[0x7a - 0x3f]; Bt x7a; } S;
+typedef struct {
+    char p[0x14]; float x14, x18, x1c; char p20[0xb4 - 0x20]; int xb4; char pb8[0xc4 - 0xb8]; int xc4;
+    char pc8[0x188 - 0xc8]; T *x188; Mtx *x18c; char p190[0x1ac - 0x190]; int x1ac; char p1b0[0x233 - 0x1b0]; Bt x233;
+    char p234[0x310 - 0x234]; S *x310; char p314[0x544 - 0x314]; int x544; char p548[0x5f4 - 0x548]; int x5f4;
+    char p5f8[0xe50 - 0x5f8]; char xe50[4];
+} O;
+double __frsqrte(double);
+extern f32 D_804782E0[16];
+inline static f32 My_sqrtf(f32 x)
+{
+  const double _half = .5;
+  const double _three = 3.0;
+  if (x > 0.0f)
+  {
+    double guess = __frsqrte((double) x);
+    guess = (_half * guess) * (_three - ((guess * guess) * x));
+    guess = (_half * guess) * (_three - ((guess * guess) * x));
+    guess = (_half * guess) * (_three - ((guess * guess) * x));
+    return (f32) (x * guess);
+  }
+  else
+    if (x < 0.0)
+  {
+    return D_804782E0[0];
+  }
+  else
+  {
+    f32 tmp = x;
+    int bits = *((int *) (&tmp));
+    int cls;
+    switch (bits & 0x7f800000)
+    {
+      case 0x7f800000:
+        if (bits & 0x7fffff)
+        cls = 1;
+      else
+        cls = 2;
+        break;
+
+      case 0:
+        if (bits & 0x7fffff)
+        cls = 5;
+      else
+        cls = 3;
+        break;
+
+      default:
+        cls = 4;
+        break;
+
+    }
+
+    if (cls == 1)
+      return D_804782E0[0];
+    return x;
+  }
+}
+extern int sda_m6630;
+extern void *sda_m69c0;
+extern void *sda_m6a54;
+extern f32 sda_m7f68;
+extern f32 sda_m7f64;
+extern f32 sda_m7f60;
+extern f32 sda_m7f5c;
+extern const C3 sda2_m7924;
+extern Mtx D_80350938;
+extern void fn_800e2920(char *);
+extern void fn_800e288c(char *);
+extern f32 fn_80206100(int *);
+extern void fn_80053c74(O *);
+extern void fn_80053cf0(O *);
+extern void fn_80206810(int);
+extern double fn_802d17a8(double);
+extern double fn_802d1d10(double);
+extern void fn_802223d8(void *, float *, C3 *);
+extern void fn_80054124(void *, O *);
+extern u8 fn_801ab124(void *, float *);
+extern void fn_801959cc(void *, O *, int, V4 *, s16, C3, int, int);
+extern void fn_801958f0(void *, O *, int, V4 *, int, C3, int, int);
+static inline float sq(float v) { return v * v; }
+static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
+static inline void dustPos(V4 *v, float w) {
+    set4(v, -fn_80206100(&sda_m6630) + fn_80206100(&sda_m6630), 3.0f * fn_80206100(&sda_m6630) + 7.0f, -fn_80206100(&sda_m6630) + fn_80206100(&sda_m6630), w);
+}
+static inline void dustVel(V4 *v, float w) {
+    set4(v, 2.0f * fn_80206100(&sda_m6630) - 1.0f, 5.0f * fn_80206100(&sda_m6630) + 1.0f, 2.0f * fn_80206100(&sda_m6630) - 1.0f, w);
+}
+static inline void set3(V4 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
+static inline void scale(V4 *t, V4 *e, float k) {
+    float x, y, z;
+    x = e->x * k;
+    y = e->y * k;
+    z = e->z * k;
+    t->x = x;
+    t->y = y;
+    t->z = z;
+}
+static inline void scl(V4 *d, float k) { d->x *= k; d->y *= k; d->z *= k; }
+static inline float len2(V4 *v) { return sq(v->z) + (sq(v->x) + sq(v->y)); }
+static inline V4 *norm(V4 *d) { scl(d, 1.0f / My_sqrtf(len2(d))); return d; }
+static inline V4 *subv(V4 *d, O *p, O *q) {
+    float dz, dy, dx;
+    dz = p->x1c - q->x1c;
+    dy = p->x18 - q->x18;
+    dx = p->x14 - q->x14;
+    d->x = dx;
+    d->y = dy;
+    d->z = dz;
+    return d;
+}
+static inline V4 *mulk(V4 *t, V4 *e, float *kp) {
+    float k = *kp;
+    float x, z, y;
+    x = e->x * k;
+    y = e->y * k;
+    z = e->z * k;
+    t->x = x;
+    t->y = y;
+    t->z = z;
+    return t;
+}
+static inline f32 Cos(f32 a) { return fn_802d17a8(a); }
+static inline f32 Sin(f32 a) { return fn_802d1d10(a); }
+static inline void roty(V4 *v, f32 a) {
+    float ox = v->x;
+    float c = Cos(a);
+    float s = Sin(a);
+    v->x = v->x * c + v->z * s;
+    v->z = ox * -s + v->z * c;
+}
+static inline u8 idx(O *o) {
+    u8 i;
+    if (o->x188 == 0) return 0;
+    i = o->x188->x62a;
+    if (i >= o->x188->x4) i = o->x188->x624[0];
+    return i;
+}
+static inline int idx2(O *o) { return (s8)idx(o); }
+static inline Mtx *bone(O *o) {
+    u8 i;
+    if (o->x188 == 0) return &D_80350938;
+    i = o->x188->x62a;
+    if (i >= o->x188->x4) i = o->x188->x624[0];
+    return &o->x18c[i];
+}
+static inline C3 col(O *o) { return o->x310->x3c; }
+
+static inline void hitA(O *a, V4 *v, s16 n) {
+    C3 c = col(a);
+    int i = idx2(a);
+    if (fn_801ab124(sda_m69c0, &a->x14)) fn_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
+}
+static inline void hitB(O *a, V4 *v, int n) {
+    C3 c = col(a);
+    int i = idx2(a);
+    if (fn_801ab124(sda_m69c0, &a->x14)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
+}
+void fn_80050680(O *a, O *b, u8 flag)
+{
+    V4 v2;
+    V4 vel;
+    float d[4];
+    float w;   /* ORIGINAL READS UNSET VALUE: never written, stored to vel.w / v2.w (DOL stfs f31, f31 never written; fix for PC port) */
+    u8 spec;
+    s16 kind;
+    int ty;
+    int n;
+
+    if (a->xc4 == 0 || b->xc4 == 0) {
+        if (flag) fn_800e2920(a->xe50);
+        else fn_800e288c(a->xe50);
+    }
+    spec = 0;
+    kind = 0;
+    n = 8;
+    mulk(&vel, norm(subv((V4 *)d, b, a)), &sda_m7f68); vel.w = w;
+    vel.y = fn_80206100(&sda_m6630);
+    ty = b->x1ac;
+    if (b->xc4 == 0) {
+        switch (ty) {
+        case 0x31: case 0x34: case 0x35: case 0x3a: case 0x3b:
+        default:
+            break;
+        case 0x32:
+            if (b->x188->x61c == 0x52) {
+                set4(&vel, 0.0f, 3.0f * fn_80206100(&sda_m6630) + 3.0f, 0.0f, w);
+                n = 0xf;
+            } else {
+                set4(&vel, 0.0f, 3.0f * fn_80206100(&sda_m6630) + 3.0f, 0.0f, w);
+                n = 0xf;
+            }
+            break;
+        case 0x33: {
+            float e[4];
+            mulk(&vel, norm(subv((V4 *)e, a, b)), &sda_m7f64); vel.w = w;
+            vel.y = 4.0f * fn_80206100(&sda_m6630) + 2.0f;
+            break;
+        }
+        case 0x36: case 0x37: case 0x38: case 0x39: {
+            float t[4];
+            float e[4];
+            scale(&vel, mulk((V4 *)t, norm(subv((V4 *)e, b, a)), &sda_m7f60), 3.0f * fn_80206100(&sda_m6630)); vel.w = w;
+            vel.y = 2.0f * fn_80206100(&sda_m6630) + 1.0f;
+            roty(&vel, 1.5707964f);
+            n = 0xf;
+            break;
+        }
+        case 0x40: {
+            if (flag && (b->x5f4 == 2 || a->xc4 == 0x14 || a->xc4 == 0x15)) {
+                fn_80053c74(a);
+                fn_80206810(a->x544);
+                return;
+            }
+            kind = 6;
+            dustPos(&v2, w);
+            n = 0x14;
+            set4(&vel, 0.0f, 4.0f * fn_80206100(&sda_m6630) + 2.0f, 0.0f, w);
+            break;
+        }
+        case 0x66:
+            if (flag && a->x310->x7a.b1) {
+                fn_80053cf0(a);
+                fn_80206810(a->x544);
+                return;
+            }
+        case 0x45: case 0x48: case 0x49: case 0x4a:
+            if (flag && a->x310->x7a.b0) {
+                a->x233.b3 = 1;
+                kind = 0xc;
+                dustPos(&v2, w);
+                dustVel(&vel, w);
+                n = 0x1e;
+                spec = 1;
+            } else {
+                float t[4];
+                float e[4];
+                scale(&vel, mulk((V4 *)t, norm(subv((V4 *)e, b, a)), &sda_m7f5c), 3.0f * fn_80206100(&sda_m6630)); vel.w = w;
+                vel.y = 2.0f * fn_80206100(&sda_m6630) + 1.0f;
+                roty(&vel, 1.5707964f);
+            }
+            break;
+        }
+    } else if (flag && b->x310->x7a.b3) {
+        a->x233.b3 = 1;
+        kind = 0xc;
+        dustPos(&v2, w);
+        dustVel(&vel, w);
+        n = 0x1e;
+        spec = 1;
+    } else {
+        n = 4;
+    }
+    if (a->xb4 & 0x10) {
+        V4 p;
+        C3 c = sda2_m7924;
+        Mtx *m = bone(a);
+        set3(&p, m->m[3], m->m[7], m->m[11]);
+        fn_802223d8(sda_m69c0, &p.x, &c);
+        return;
+    }
+    if (spec) {
+        fn_80054124(sda_m69c0, a);
+        return;
+    }
+    if (kind != 0) {
+        hitA(a, &v2, kind);
+    }
+    {
+        hitB(a, &vel, n);
+    }
+}

@@ -1,0 +1,25 @@
+/* 800f3534 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f3534 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+/* something a menu item does; next runs after it. Vtable 0x80322e58 */
+struct Action {
+    int x0, x4;
+    Action *next;
+    virtual ~Action();
+    virtual void Run(int a, int b);    /* 0x800f4614 */
+};
+extern "C" {
+extern int sda_m6fe8;
+extern int sda_m6fec;
+extern Action *sda_m6ff0;    /* waits for the sound */
+u8 fn_8015b128(int);
+}
+extern "C" void fn_800f3534() {
+    if (sda_m6ff0 && !fn_8015b128(1)) {
+        Action *action = sda_m6ff0;
+        sda_m6ff0 = 0;
+        action->Run(sda_m6fec, sda_m6fe8);
+    }
+}

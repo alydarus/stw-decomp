@@ -1,0 +1,14 @@
+/* CL_802262a8 @ 802262a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+//CPP
+struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
+    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
+    virtual void Trigger(B *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
+    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
+    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
+    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
+    virtual void f78();
+    short a, b; int c, d; int e; virtual ~B() { c = 0; d = 0; } };
+void fn_80268d78(void *);
+struct D : B { void *arr[4]; virtual void f10(); /* 0x80226618 */ virtual void Trigger(B *who); /* 0x80226644 */ virtual void f1C(); /* 0x80226694 */ virtual void f20(); /* 0x802267e0 */ virtual void OnEnable(); /* 0x8022692c */ virtual void OnDisable(); /* 0x80226a78 */ virtual ~D(); };
+D::~D() { unsigned i; for (i = 0; i < 4; i++) { if (arr[i]) { fn_80268d78(arr[i]); arr[i] = 0; } } }

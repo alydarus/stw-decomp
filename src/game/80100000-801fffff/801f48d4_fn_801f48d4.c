@@ -13,8 +13,8 @@ typedef struct Ramp {
     f32 x1;
     f32 z0;
     f32 z1;
-    f32 r0;
-    f32 r1;
+    f32 len0;
+    f32 len1;
     f32 x18;
     f32 x1c;
     f32 slope;
@@ -38,10 +38,10 @@ void fn_801f48d4(Ramp *r, f32 x0, f32 z0, f32 x1)
 {
     r->x0 = x0;
     r->z0 = z0;
-    r->r0 = len(r->z0, r->x0);
+    r->len0 = len(r->z0, r->x0);
     r->x1 = x1;
     r->z1 = z0 + r->slope * (x1 - x0);
-    r->r1 = My_sqrtf(len_sq(r->z1, r->x1));
+    r->len1 = My_sqrtf(len_sq(r->z1, r->x1));
     {
         f32 dx = r->x1 - r->x0;
         f32 dz = r->z1 - r->z0;

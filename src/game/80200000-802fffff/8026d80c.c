@@ -1,0 +1,26 @@
+/* 8026d80c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026d80c */
+#include "match/ctx.h"
+extern char D_8030daf8[];
+extern char D_8033e328[];
+extern char D_80361bf8[];
+int fn_8006af5c(void *, int);
+int fn_8007675c(char *, int, int);
+int fn_801f5058(int, unsigned char, int, int, int);
+int fn_80268b30(int, char *, char *, int, int);
+typedef struct { char p0[0x38]; int x38; int p3c; int x40; int p44; int x48; int x4c; int x50; } I25;
+typedef struct { char p0[0x3c]; int x3c; } O25;
+int fn_8026d80c(O25 *o, I25 **pp)
+{
+    I25 *in;
+    int h;
+    int pos;
+    int fl;
+    in = *pp;
+    fl = (unsigned char)(in->x50 != 0);
+    h = fn_80268b30(0x20, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    if (h) {
+        pos = o->x3c + in->x48;
+        h = fn_801f5058(h, in->x38, in->x4c, fn_8007675c(D_80361bf8, pos, fn_8006af5c(o, in->x40)), fl);
+    }
+    return h;
+}

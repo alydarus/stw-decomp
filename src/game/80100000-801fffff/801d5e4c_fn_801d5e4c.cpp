@@ -39,13 +39,13 @@ struct Squad {
     char pb5[0xcc - 0xb5]; int xcc;
 };
 
-extern "C" void Ent_ACT_GUARD_vm37(Squad *s);
+extern "C" void fn_801cf754(Squad *s);
 extern "C" void FUN_801d7d60(Squad *s, s32 arg1);
 
 extern "C" void fn_801d5e4c(Squad *s)
 {
     Entry e;
-    Ent_ACT_GUARD_vm37(s);
+    fn_801cf754(s);
     FUN_801d7d60(s, s->x98);
     s->xb4.m80 = 0;
     s->xcc = 0;

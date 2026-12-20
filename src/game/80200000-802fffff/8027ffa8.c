@@ -1,0 +1,38 @@
+/* 8027ffa8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027ffa8 */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef struct { char p[0x204]; int x204; char p208[0x218 - 0x208]; int x218[32]; char rest[0x2a0 - 0x298]; } E;
+typedef struct { int x0; int x4; E *x8; E **xc; } O;
+extern void *sda_m6a54;
+extern u8 fn_80194268(void *, int);
+extern void fn_80193e28(void *, int *);
+static inline void rel(O *o, int idx, int z) {
+    int *p;
+    E *e;
+    int i = z;
+    e = &o->x8[idx];
+    for (; i < 32; i++) {
+        p = &((int *)e->x218)[i];
+        if (!fn_80194268(sda_m6a54, *p)) break;
+        fn_80193e28(sda_m6a54, p);
+    }
+    e->x204 = 3;
+}
+void fn_8027ffa8(O *o, int *h) {
+    int i;
+    if (*h != -1) {
+        rel(o, *h, 0);
+        for (i = 0; i < o->x4; i++) {
+            if (o->xc[i] == &o->x8[*h]) {
+                o->x4--;
+                if (i != o->x4) {
+                    E *t = o->xc[o->x4];
+                    o->xc[o->x4] = o->xc[i];
+                    o->xc[i] = t;
+                }
+                break;
+            }
+        }
+    }
+    *h = -1;
+}

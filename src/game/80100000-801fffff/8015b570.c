@@ -1,0 +1,138 @@
+/* 8015b570 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8015b570 */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct X2 { char p[0x5c]; float x5c; } X2;
+typedef struct X1 { X2 *x0; } X1;
+typedef struct S {
+    X1 *x0;
+    char p4[0x1c - 4];
+    float x1c;
+    float x20;
+    char p24[0x34 - 0x24];
+    float x34;
+    float x38;
+} S;
+typedef struct Node { S *x0; int x4; struct Node *x8; } Node;
+typedef struct Ent { Node *first; int x4; u8 cnt; } Ent;
+typedef struct Tbl { u16 x0; u16 stride; Ent *e; } Tbl;
+extern u8 sda13_m6cbd;
+extern int sda13_m6cdc;
+extern u8 sda13_m6cc0;
+extern float sda13_m6cd0;
+extern float sda13_m6cd8;
+extern Tbl sda13_m6e08;
+extern Tbl sda13_m6e30;
+extern Tbl sda13_m6e18;
+extern Tbl sda13_m6e20;
+extern Tbl sda13_m6e10;
+extern S *sda13_m6d8c;
+extern S *sda13_m6d98;
+extern S *sda13_m6d94;
+extern S *sda13_m6d90;
+extern int sda13_m6630;
+extern struct { char p[8]; Tbl t; } D_803af484;
+extern struct { char p[0x14]; float x14; } D_8044ab24;
+extern struct { char p[4]; float x4; char p8[4]; float xc; } D_803a92a4;
+extern char D_803afe30[];
+int fn_80206120(int *, int);
+void fn_80266898(X2 *, float);
+void fn_8017e784(S *);
+void fn_802647ec(X2 *);
+void fn_8017ec84(S *);
+int fn_802c3318(float);
+void fn_8015c400(void *, int, int, float);
+void fn_8017f610(S *, int, int);
+
+static inline S *Pick(Tbl *t, int row, int col) {
+    int r = fn_80206120(&sda13_m6630, *((u8 *)t->e + (row * t->stride + col) * 12 + 8) - 1);
+    Node *n = t->e[row * t->stride + col].first;
+    int i = 0;
+    while (n) {
+        if (i == r) return n->x0;
+        n = n->x8;
+        i++;
+    }
+    return 0;
+}
+
+static inline void Vol(void) {
+    if (!sda13_m6cc0 && D_8044ab24.x14 > 0.0f) {
+        fn_8015c400(D_803afe30, 3, fn_802c3318(sda13_m6cd0), D_803a92a4.xc * sda13_m6cd8);
+        fn_8015c400(D_803afe30 + 0x10, 1, fn_802c3318(sda13_m6cd0), D_803a92a4.x4 * sda13_m6cd8);
+    }
+}
+
+void fn_8015b570(u32 a, int b, int c)
+{
+    S *s;
+    if (!sda13_m6cbd) return;
+    switch (b) {
+    case 0:
+        break;
+    case 1:
+        if (sda13_m6cdc) {
+            s = Pick(&sda13_m6e08, a, 0);
+            sda13_m6d8c = s;
+            s->x1c = s->x20;
+            if (s->x0) fn_80266898(s->x0->x0, s->x1c);
+            fn_8017e784(sda13_m6d8c);
+        }
+        break;
+    case 2:
+        if (a & 0x80000000) {
+            a &= 0x7fffffff;
+            s = Pick(&sda13_m6e30, a, 0);
+            sda13_m6d98 = s;
+            s->x1c = s->x20;
+            if (s->x0) {
+                X2 *p = s->x0->x0;
+                p->x5c = s->x1c;
+                fn_802647ec(p);
+            }
+            fn_8017ec84(sda13_m6d98);
+        } else {
+            Vol();
+            s = Pick(&sda13_m6e18, a, 0);
+            sda13_m6d98 = s;
+            s->x1c = s->x20;
+            if (s->x0) {
+                X2 *p = s->x0->x0;
+                p->x5c = s->x1c;
+                fn_802647ec(p);
+            }
+            fn_8017ec84(sda13_m6d98);
+        }
+        break;
+    case 3:
+        if ((a & 0xc0000000) == 0xc0000000) {
+            sda13_m6d94 = Pick(&D_803af484.t, a & 0x3fffffff, 0);
+        } else if (a & 0x80000000) {
+            sda13_m6d94 = Pick(&sda13_m6e20, (a >> 16) & 0x7fff, a & 0xffff);
+        } else {
+            sda13_m6d94 = Pick(&sda13_m6e10, a, 0);
+            Vol();
+        }
+        s = sda13_m6d94;
+        s->x34 = s->x38;
+        if (s->x0) {
+            X2 *p = s->x0->x0;
+            p->x5c = s->x34;
+            fn_802647ec(p);
+        }
+        fn_8017f610(sda13_m6d94, c, b);
+        break;
+    case 4:
+        s = Pick(&sda13_m6e10, a, 0);
+        sda13_m6d90 = s;
+        s->x34 = s->x38;
+        if (s->x0) {
+            X2 *p = s->x0->x0;
+            p->x5c = s->x34;
+            fn_802647ec(p);
+        }
+        fn_8017f610(sda13_m6d90, c, b);
+        break;
+    }
+}

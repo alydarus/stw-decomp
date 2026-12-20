@@ -1,0 +1,171 @@
+/* 8013a504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a504 */
+//CPP
+#include "match/ctx.h"
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned int u32;
+/* shared header string table; the linker kept only its strings, which open this file's pool at 0x802fb6c8
+   (the table that survived: 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+extern "C" {
+void fn_8007bad8(const char *, ...);
+void fn_8007bb7c();
+}
+struct Message {
+    int what;
+    union { int sender; u8 more; };
+    u8 isFree;
+    u8 flag;
+    int type;
+    int readers;
+};
+/* ten messages in a ring */
+struct MessageRing {
+    Message message[10];
+    u32 pending;
+    int reader;
+    char pd0[4];
+    s8 at;
+    u8 live;
+    s8 next;
+    /* how many wait when one of these kinds is among them */
+    s8 Waiting(int kinds) {
+        reader = kinds;
+        return (pending & kinds) ? live : 0;
+    }
+};
+struct Mailbox { char p0[8]; MessageRing ring; char pe0[0x118 - 0xe0]; float x118; };
+struct Stats { char p0[0x52]; short maxHealth; };
+struct Grip { char p0[0x18]; short most; short x1a; };
+struct Fighter {
+    char p0[0xc0];
+    Grip *grip;
+    char pc4[0x30c - 0xc4];
+    Bits x30c;
+    char p30d[0x310 - 0x30d];
+    Stats *stats;
+    char p314[0x31a - 0x314];
+    short health;
+    char p31c[0x320 - 0x31c];
+    float x320;
+    int MaxHealth() const { return stats->maxHealth; }
+};
+struct Moves { char p0[0x74]; float x74; };
+struct Brain {
+    char p0[0x28];
+    Mailbox *mailbox;
+    Fighter *fighter;
+    char p30[4];
+    Moves *moves;
+    short state;
+    char p3a[2];
+    Fighter *target;
+    char p40[0x84 - 0x40];
+    float time;
+    char p88[4];
+    int step;
+    float limit;
+};
+extern "C" {
+void fn_8013a940(Brain *);
+void fn_80136abc(Brain *);
+void fn_801eda98(Grip *, short);
+void fn_8013a504(Brain *b);
+}
+/* a message replaces an older one of its kind; written as a macro because the DOL keeps the locals of every use
+   apart (0x8013a6e8 and 0x8013a824 use other registers) */
+#define SEND(RING, TYPE, MESSAGE) \
+    ring = &(RING); \
+    if ((RING).pending & (TYPE)) { \
+        for (k = 0; k < 10; k++) { \
+            Message *old = &ring->message[k]; \
+            if (!old->isFree && old->type == (TYPE)) { \
+                old->isFree = 1; \
+                old->type = 1; \
+                old->flag = 0; \
+                ring->live--; \
+                break; \
+            } \
+        } \
+    } \
+    ring->pending |= (TYPE); \
+    i = ring->next; \
+    first = i; \
+    do { \
+        MESSAGE = &ring->message[i]; \
+        if (MESSAGE->isFree) { \
+            MESSAGE->isFree = 0; \
+            MESSAGE->flag = 0; \
+            MESSAGE->readers = 0; \
+            MESSAGE->type = (TYPE); \
+            ring->live++; \
+            ring->next = i + 1; \
+            if (ring->next == 10) ring->next = 0; \
+            goto sent_##MESSAGE; \
+        } \
+        i++; \
+        if (i == 10) i = 0; \
+    } while (i != first); \
+    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); \
+    fn_8007bb7c(); \
+    MESSAGE = 0; \
+    sent_##MESSAGE:
+/* one step of the brain */
+void fn_8013a504(Brain *b) {
+    Grip *grip;
+    if (b->mailbox->ring.Waiting(0x2004)) fn_8013a940(b);
+    b->limit = 10.0f * ((float)b->fighter->health / (float)b->fighter->MaxHealth()) + 10.0f;
+    grip = b->fighter->grip;
+    if (grip && b->step == 0) {
+        int now = (int)(100.0f * b->time / (b->limit - 2.0f));
+        if (now > grip->most) now = grip->most;
+        if (grip->x1a < now) fn_801eda98(grip, now);
+    }
+    if (b->mailbox->ring.Waiting(0x40ba23a)) fn_80136abc(b);
+    if (b->target == 0) {
+        b->state = 0;
+        b->step = 0;
+        return;
+    }
+    b->time += b->mailbox->x118;
+    if (b->step > 7) {
+        b->state = 0x43;
+        return;
+    }
+    b->state = 3;
+    if (b->step != 3) return;
+    if (b->fighter->x30c.b1) return;
+    if (!b->target->x30c.b0 && !(b->fighter->x320 > 16.0f)) return;
+    {
+        MessageRing *ring;
+        Message *hello;
+        s8 i;
+        s8 first;
+        int k;
+        SEND(b->mailbox->ring, 0x100000, hello)
+        hello->what = 1;
+        hello->sender = 3;
+        hello->flag = 1;
+    }
+    b->moves->x74 = 1.5f;
+    b->step = 4;
+    {
+        MessageRing *ring;
+        Message *order;
+        s8 i;
+        s8 first;
+        int k;
+        SEND(b->mailbox->ring, 0x800, order)
+        order->what = 14;
+        order->more = 0;
+        order->flag = 1;
+    }
+}
