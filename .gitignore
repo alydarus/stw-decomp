@@ -54,3 +54,5 @@ Thumbs.db
 
 # per-agent scratch space (drafts, logs, objects)
 work/
+# a source header folder that happens to be called work (needed by src/game/80200000-802fffff/8028f2d4.c)
+!include/match/CH/work/
