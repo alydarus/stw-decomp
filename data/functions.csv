@@ -7568,7 +7568,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8023f990,15,FUN_8023f990,exact,,FUN_8023f990,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -str pool"
 8023f9cc,18,FUN_8023f9cc,exact,,FUN_8023f9cc,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -str pool"
 8023fa14,26,Wait__5ChaseFv,exact,,Wait__5ChaseFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
-8023fa7c,81,FUN_8023fa7c,nonexact,,,,
+8023fa7c,81,FUN_8023fa7c,exact,,fn_8023fa7c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8023fbc0,130,fn_8023fbc0,exact,,fn_8023fbc0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8023fdc8,33,fn_8023fdc8,exact,,fn_8023fdc8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8023fe4c,97,fn_8023fe4c,exact,,fn_8023fe4c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
@@ -8700,7 +8700,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 80290c5c,121,__sinit_b_80290c5c_cpp,exact,src/game/80200000-802fffff/80290c5c___sinit_b_80290c5c_cpp.cpp,__sinit_b_80290c5c_cpp,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80290e40,15,FUN_80290e40,exact,,FUN_80290e40,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 80290e7c,27,FUN_80290e7c,exact,,FUN_80290e7c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
-80290f08,55,FUN_80290f08,nonexact,,,,
+80290f08,55,FUN_80290f08,exact,,fn_80290f08,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 80290fe4,3,FUN_80290fe4,exact,,FUN_80290fe4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 80290ff0,2,FUN_80290ff0,exact,,FUN_80290ff0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 80290ff8,43,dbg_printf,exact,,dbg_printf,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
