@@ -1,0 +1,208 @@
+/* fn_8020a18c @ 8020a18c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3-astra) */
+/* Draw skinned triangle strips. GC 8020a2b0..8020a330 sets direct position/normal and indexed UV.
+   GC 8020a3ac..8020a410 and 8020a8d4..8020a910 walk groups, strip lengths and eight-byte vertices.
+   The four slots follow the array spacing. As at 8020a3d0..8020a3e0, strip lengths must be positive.
+   settex and loadmtx follow the 8020a9b8 context. GC 8020a34c..8020a380 fills ten matrix slots.
+   MatrixAt follows gm in 8020b398. GC 8020a40c..8020a440 indexes two 64-byte matrices.
+   __restrict is inferred from caller 8020a9b8, which forwards src at 8020aa20 and 8020b0b8..8020b0c0.
+   The affine product names *this by reference. GC 8020a524/8020a52c forms addresses for a[0][1..2].
+   Mutable element references preserve the loads at 8020a574/8020a5bc and reloads at 8020a668/8020a694.
+   DotRow shares nine coefficients over six dots at 8020a480..8020a500. Only position adds translation.
+   The scalar Dot signature is inferred. Xbox 1ad4d0 takes a vector. GC 8020a510..8020a634 weights
+   xyz by the byte and its complement. V3 collects the affine sums stored at 8020a654..8020a65c.
+   M33 and Set model the three transposed blocks at 8020a5dc..8020a64c, 8020a6f8..8020a768 and
+   8020a774..8020a794. The split between gathering rows and storing columns is inferred.
+   Xbox 1ad190, 1ad7a0 and 1ad720 write xyz only. Xbox 1ad6f0 copies four lanes on assignment.
+   Unit follows 800515fc and Xbox 1ad8f0, which preserves w while normalising xyz as in Xbox 1ad8b0.
+   GC 8020a7c4..8020a8b8 uses the shared MSL sqrtf as in 8021a120 and divides without a zero guard.
+   ORIGINAL READS UNSET VALUES (hex stack offsets):
+   GC 8020a6d0 reads the weighted position's w at SP+140 and 8020a6dc stores it at SP+58.
+   GC 8020a6a4 reads the normal sum's w at SP+48. It spills to SP+158 at 8020a6bc, reloads at
+   8020a730 and reaches SP+18 at 8020a7bc. The volatile cast targets the GX FIFO (8020a3a0, 8020a8bc..8020a8e0). */
+#include "match/CH/sdk/tpshim/global.h"
+#include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
+
+typedef f32 Mtx34[3][4];
+
+struct V4 {
+    f32 x, y, z, w;
+    V4() {}
+    V4(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
+    V4(f32 ax, f32 ay, f32 az, f32 aw) { x = ax; y = ay; z = az; w = aw; }
+    V4 operator+(const V4 &b) const { return V4(x + b.x, y + b.y, z + b.z); }
+    V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
+    f32 Dot(f32 ax, f32 ay, f32 az) const { return x * ax + y * ay + z * az; }
+    V4 Unit() const { return V4(*this).Normalise(); }
+    f32 Length() const { return sqrtf(x * x + y * y + z * z); }
+    V4 &Normalise() { f32 k = 1.0f / Length(); x *= k; y *= k; z *= k; return *this; }
+};
+
+struct V3 {
+    f32 x, y, z;
+};
+
+struct M44;
+
+struct M33 {
+    f32 m[3][3];
+    const f32 &operator()(int r, int c) const { return m[c][r]; }
+    M33(const M44 &t);
+    void Set(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 i) {
+        m[0][0] = a; m[1][0] = b; m[2][0] = c;
+        m[0][1] = d; m[1][1] = e; m[2][1] = f;
+        m[0][2] = g; m[1][2] = h; m[2][2] = i;
+    }
+    V4 operator*(const V4 &v) const {
+        return V4(v.x * (*this)(0, 0) + v.y * (*this)(0, 1) + v.z * (*this)(0, 2),
+                  v.x * (*this)(1, 0) + v.y * (*this)(1, 1) + v.z * (*this)(1, 2),
+                  v.x * (*this)(2, 0) + v.y * (*this)(2, 1) + v.z * (*this)(2, 2));
+    }
+};
+
+struct M44 {
+    f32 m[4][4];
+    f32 *operator[](int r) { return m[r]; }
+    const f32 *operator[](int r) const { return m[r]; }
+    f32 operator()(int r, int c) const { return (*this)[r][c]; }
+    f32 &operator()(int r, int c) { return (*this)[r][c]; }
+    f32 DotRow(int r, const V4 &v) const {
+        return v.Dot((*this)(r, 0), (*this)(r, 1), (*this)(r, 2));
+    }
+    V4 operator*(const V4 &v) {
+        M44 &t = *this;
+        V3 r;
+        r.x = v.x * t(0, 0) + v.y * t(0, 1) + v.z * t(0, 2) + t(0, 3);
+        r.y = v.x * t(1, 0) + v.y * t(1, 1) + v.z * t(1, 2) + t(1, 3);
+        r.z = v.x * t(2, 0) + v.y * t(2, 1) + v.z * t(2, 2) + t(2, 3);
+        return V4(r.x, r.y, r.z, v.w);
+    }
+};
+inline M33::M33(const M44 &t) {
+    Set(t[0][0], t[0][1], t[0][2], t[1][0], t[1][1], t[1][2], t[2][0], t[2][1], t[2][2]);
+}
+
+static inline M44 &MatrixAt(M44 *m, int i) { return m[i]; }
+struct S3 { s16 x, y, z; };
+struct Vtx { u16 pos; u8 m0, m1; u8 w; u8 nrm; u16 uv; };
+
+struct Mesh {
+    u8 p0[0x16c];
+    u16 groupCount;
+    u8 p16e[2];
+    S3 *positions;
+    u8 p174[4];
+    void *texCoords;
+    u8 p17c[0x18c - 0x17c];
+    Vtx *vertices[4];
+    u16 stripCounts[4];
+    u16 *stripLengths[4];
+};
+
+typedef union { u16 u16; f32 f32; } WG;
+#define FIFO (*(volatile WG *)0xCC008000)
+
+struct RenderState;
+extern "C" {
+extern Mtx34 D_803848a8;
+extern V3 D_80338aa0[];
+extern int sda_m744c;
+extern RenderState *sda_m743c;
+void fn_8007d420(RenderState *);
+void fn_8007d4b0(u32);
+void fn_8007df54(u32);
+void fn_8020c2c0(void);
+void fn_802b6c48(void);
+void fn_802b67fc(int, int);
+void fn_802b6c80(int, int, int, int, u8);
+void fn_802b71e4(int, void *, u8);
+void fn_8029cfc4(Mtx34);
+void fn_8029cff0(const Mtx34, const Mtx34, Mtx34);
+void fn_802bb5a0(Mtx34, u32);
+void fn_802bb5f0(Mtx34, u32);
+void fn_802b7e4c(int, int, u16);
+}
+
+static inline void settex(int t) {
+    if (sda_m744c != t) {
+        if (sda_m744c) {
+            fn_8007d4b0(sda_m744c);
+            sda_m744c = 0;
+        }
+        if (t) {
+            fn_8007df54(t);
+            sda_m744c = t;
+        }
+    }
+}
+
+static inline void loadmtx(Mtx34 m, int n) {
+    Mtx34 t;
+    fn_8029cff0(D_803848a8, m, t);
+    fn_802bb5a0(t, n);
+    fn_802bb5f0(t, n);
+}
+
+extern "C" void fn_8020a18c(Mesh *o, M44 *__restrict src, u8 tex) {
+    Mtx34 id;
+    Vtx *end;
+    void *uv;
+    fn_8007d420(sda_m743c);
+    if (tex) settex(0xf);
+    else settex(0x10);
+    fn_8020c2c0();
+    uv = o->texCoords;
+    fn_802b6c48();
+    fn_802b67fc(9, 1);
+    fn_802b6c80(0, 9, 1, 4, 0);
+    fn_802b67fc(10, 1);
+    fn_802b6c80(0, 10, 0, 4, 0);
+    fn_802b67fc(13, 3);
+    fn_802b6c80(0, 13, 1, 3, 0);
+    fn_802b71e4(13, uv, 4);
+    fn_8029cfc4(id);
+    for (int k = 0; k < 10; k++) {
+        loadmtx(id, k * 3);
+    }
+    int i;
+    for (i = 0; i < o->groupCount; i++) {
+        Vtx *v = o->vertices[i];
+        int j;
+        for (j = 0; j < o->stripCounts[i]; j++) {
+            u16 n = o->stripLengths[i][j];
+            end = v + n;
+            fn_802b7e4c(0x98, 0, n);
+            do {
+                M44 &a = MatrixAt(src, v->m0);
+                M44 &b = MatrixAt(src, v->m1);
+                S3 *s = &o->positions[v->pos];
+                V4 p(s->x * 0.0009765625f, s->y * 0.0009765625f, s->z * 0.0009765625f);
+                V3 *d = &D_80338aa0[v->nrm];
+                V4 q(d->x, d->y, d->z);
+                V4 pos, nrm;
+                if (v->w == 0xff) {
+                    pos.x = a(0, 3) + a.DotRow(0, p);
+                    pos.y = a(1, 3) + a.DotRow(1, p);
+                    pos.z = a(2, 3) + a.DotRow(2, p);
+                    nrm = V4(a.DotRow(0, q), a.DotRow(1, q), a.DotRow(2, q));
+                } else {
+                    f32 w0 = 0.003921569f * v->w;
+                    f32 w1 = 0.003921569f * (0xff - v->w);
+                    V4 p0 = p * w0;
+                    V4 p1 = p * w1;
+                    V4 q0 = q * w0;
+                    V4 q1 = q * w1;
+                    pos = a * p0 + M33(b) * p1;
+                    nrm = (M33(a) * q0 + M33(b) * q1).Unit();
+                }
+                FIFO.f32 = pos.x;
+                FIFO.f32 = pos.y;
+                FIFO.f32 = pos.z;
+                FIFO.f32 = nrm.x;
+                FIFO.f32 = nrm.y;
+                FIFO.f32 = nrm.z;
+                FIFO.u16 = v->uv;
+                v++;
+            } while (v != end);
+        }
+    }
+}
