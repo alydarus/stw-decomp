@@ -1,0 +1,123 @@
+/* fn_80138374 @ 80138374  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review and revisions by GPT-6.3 Astra)
+ * Sets two flag bits of the owner (+0x44c) and its value at +0x23c from two squared distances: the owner's +0x320
+ * (dist_sq in the published 80135ffc) and the target's +0x78. Called once per update by 801374a0 (GC 801375e4).
+ * The old int(int) declaration is misleading. GC 801375e0..e8 passes the object and overwrites r3 on return.
+ * At 801384b8 r3 becomes the owner for the last store. Xbox 0xbd0d0 uses ecx as this and ends with a plain
+ * ret at 0xbd1ec. The two decisions live in cl and dl through 0xbd1b7..1e5. The helper boundary and the
+ * reference parameter are inferred. Xbox 0xbd16c..175 also retains the separate tests against 1 and 5.
+ * The flag bytes are `bool` bit-fields: GC 801384b0 and 801384c0 insert the two flags without a clrlwi mask.
+ * GC 80138448..58 tests the byte at +0x71 of the stats against 1 and then against 5; both tests are in the DOL.
+ * GREY AREA, inferred: `decide` is an inline member used once, which returns the proximity flag and writes bit 0x80
+ * through a reference. The DOL shows the result of the three tests built in r5 and then copied to the flag's own
+ * register (GC 80138438 `mr r6,r5`), and the flag tested at 801383a0 kept in r7 although r0 would be free for it if
+ * it were a local of the function itself. Single-use predicates of this kind: should_fire, locked in 80135ffc.
+ */
+#include "match/ctx.h"
+
+struct Bits {
+    bool b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
+};
+
+struct Stats {
+    char p0[0x71];
+    u8 x71;
+    char p72[0x78 - 0x72];
+    Bits x78;
+};
+
+struct Chr {
+    char p0[0x18];
+    f32 x18;
+    char p1c[0x23c - 0x1c];
+    f32 x23c;
+    char p240[0x30c - 0x240];
+    Bits x30c;
+    char p30d[0x310 - 0x30d];
+    Stats *stats;
+    char p314[0x320 - 0x314];
+    f32 dist_sq;
+    char p324[0x44c - 0x324];
+    Bits x44c;
+};
+
+struct Target {
+    char p0[0x58];
+    f32 x58;
+    char p5c[0x78 - 0x5c];
+    f32 x78;
+};
+
+struct Brain {
+    char p0[0x11c];
+    int x11c;
+};
+
+struct Obj3c {
+    char p0[0x42c];
+    u32 x42c;
+};
+
+struct O {
+    char p0[0x28];
+    Brain *brain;
+    Chr *chr;
+    Target *target;
+    char p34[0x3c - 0x34];
+    Obj3c *x3c;
+    char p40[0x6c - 0x40];
+    f32 x6c;
+    char p70[0x7c - 0x70];
+    Bits x7c;
+
+    bool decide(bool &flag80);
+};
+
+inline bool O::decide(bool &flag80)
+{
+    Stats *stats;
+    bool close = true;
+    Chr *c;
+
+    if (!(chr->dist_sq < 225.0f)) {
+        if (!(target->x78 < 225.0f)) {
+            close = false;
+        }
+    }
+
+    if (!close) {
+        flag80 = false;
+    } else {
+        if (x7c.b04 && !chr->x30c.b80) {
+            x7c.b04 = false;
+        }
+        if (!x7c.b04) {
+            c = chr;
+            stats = c->stats;
+            if (stats->x78.b40) {
+                flag80 = true;
+            } else {
+                flag80 = x3c->x42c == 1 || c->dist_sq < x6c || target->x78 < x6c;
+                if (brain->x11c != 1 && stats->x71 > 1 && stats->x71 > 5) {
+                    flag80 = false;
+                }
+            }
+        } else {
+            flag80 = false;
+        }
+    }
+    return close;
+}
+
+extern "C" void fn_80138374(O *o)
+{
+    bool flag80;
+    bool close = o->decide(flag80);
+
+    if (flag80 && o->chr->x18 < 0.5f + o->target->x58) {
+        o->chr->x23c = -0.5f;
+    } else {
+        o->chr->x23c = -6.0f;
+    }
+    o->chr->x44c.b80 = flag80;
+    o->chr->x44c.b40 = close;
+}
