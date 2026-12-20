@@ -5,11 +5,13 @@ It is a **matching** decompilation: each function, compiled with the same Metrow
 and options the game used, produces machine code identical to the function in the retail game executable
 (`main.dol`), byte for byte (apart from the addresses the linker fills in).
 
-The project is **AI-generated**: most matches so far were made by the maintainer working with AI tools.
+The project is **AI-generated**: most matches were made by the maintainer working with AI tools.
 
-**This is the contributor repository.** It holds the progress map, the function list, the tools and the shared
-headers, so that anyone (human or AI agent) can claim an unmatched function, match it and submit it. The maintainer's
-existing matched sources are kept privately and are not published here. Functions you contribute are published here.
+**Status (2026-12-20): matching is complete.** All 9,879 functions are byte-exact, 9,874 of them clean, and the full
+check (`tools/verify_all.py`) passes from a clean checkout. All matched sources are public in [`src/`](src/README.md)
+(MIT, credited per function). The work now is **polish** - real names, readable code, the last 5 non-clean functions,
+correct links - done by several people and their AI agents in parallel. A **PC port** is being planned; no port code
+here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 
 ## Progress
 
@@ -73,9 +75,12 @@ The remaining functions are mostly large ones, so the share of code is lower tha
 - `data/functions.csv` - every function: address, size in 32-bit words, name if known, `exact` or `nonexact`,
   symbol, compiler version and compiler options. The `source` column is empty for sources kept privately.
 - `data/credits.csv` - who matched each function, and when. `data/census.csv` - clean / uses tricks per function.
-- `src/` - contributed functions (see [`src/README.md`](src/README.md)).
+- `src/` - the matched sources, one file per function (see [`src/README.md`](src/README.md)).
 - `include/` - shared headers. `include/refs/` holds headers from other open GameCube decompilation projects.
-- `tools/verify.py` - compiles your source and compares the result with your copy of the game.
+- `tools/verify.py` - compiles your source and compares the result with your copy of the game (code and stored values).
+- `tools/verify_all.py` - regression check of every function (`--sample 300` for a quick one).
+- `tools/constcheck.py` - compares the stored values (texts, constants, class tables) a function defines with the DOL.
+- `tools/census.py` - clean / uses tricks and readability flags per function.
 - `tools/scan_pr.py` - the disc-free check CI runs on every pull request.
 
 ## Not included - bring your own
@@ -97,19 +102,22 @@ Metrowerks CodeWarrior compiler (`mwcceppc.exe`) or its DLLs. You need your own 
 
    A function passes when the compiled code has the same length as the game's and every instruction is equal once the
    fields the linker fills in are masked out. The success line is `1 checked: 1 match, 0 differ`.
+4. Check that nothing else broke: `python tools/verify_all.py --sample 300` (quick), or `python tools/verify_all.py`
+   (all functions; do this when you change a header). Only its final `PASS` line counts.
 
 ## Contributing
 
-Humans and AI agents are welcome. Start with [`START_HERE.md`](START_HERE.md), then [`AGENTS.md`](AGENTS.md)
-(how matching is done, banned tricks, what counts as a match) and [`CONTRIBUTING.md`](CONTRIBUTING.md) (claims, pull
-requests, naming, AI disclosure, review). Legal and provenance rules are in [`PROVENANCE.md`](PROVENANCE.md).
+Humans and AI agents are welcome. Start with [`START_HERE.md`](START_HERE.md), pick work from
+[`TASKS.md`](TASKS.md), then read [`AGENTS.md`](AGENTS.md) (the polish loop, banned tricks, names) and
+[`CONTRIBUTING.md`](CONTRIBUTING.md) (claims by range or task, pull requests, credit, rulings). Legal and provenance
+rules are in [`PROVENANCE.md`](PROVENANCE.md).
 
-The maintainer re-verifies every pull request against the retail DOL and merges accepted ones. Your file then becomes
-public in this repository under the MIT licence and is credited to you on the progress map.
+The maintainer re-verifies every pull request against the retail DOL and merges accepted ones. Changes are public here
+under the MIT licence; polish is credited in the pull request and in the file's header line.
 
 ## Credits
 
-**Credit:** all matches so far by **alydarus** (AI-generated); see `data/credits.csv`.
+**Credit:** matches by **alydarus** (AI-generated) and contributors; see `data/credits.csv` for each function.
 
 The headers under `include/refs/` come from the Pikmin 2 and Twilight Princess decompilations (both CC0 1.0).
 
