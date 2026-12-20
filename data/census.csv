@@ -3758,8 +3758,8 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8012aecc,14,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8012af04,106,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=47 sites; pseudo_c=2 reg-named vars, 0 goto"
 8012b0ac,96,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
-8012b22c,123,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-8012b418,124,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+8012b22c,123,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; steer_inline=review: the TeamId enum type of the team parameter has no evidence beyond the match (801cad60, 8012b22c, 8012b418 and 801e2838 only cite each other; eleven exact users of the table take int)"
+8012b418,124,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; steer_inline=review: the TeamId enum type of the team parameter has no evidence beyond the match (801cad60, 8012b22c, 8012b418 and 801e2838 only cite each other; eleven exact users of the table take int)"
 8012b608,144,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=43 sites
 8012b848,31,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=6 sites
 8012b8c4,15,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
@@ -5687,7 +5687,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801c9e1c,469,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=68 sites; pseudo_c=2 reg-named vars, 0 goto"
 801ca570,97,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801ca6f4,411,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=12 sites; unset_read=READS UNSET
-801cad60,343,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=21 sites
+801cad60,343,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=21 sites; steer_inline=review: the TeamId enum type of the team parameter has no evidence beyond the match (801cad60, 8012b22c, 8012b418 and 801e2838 only cite each other; eleven exact users of the table take int)"
 801cb2bc,327,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=26 sites
 801cb7d8,115,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 801cb9a4,39,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
