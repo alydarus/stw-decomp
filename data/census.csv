@@ -6,7 +6,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800032b0,36,1,0,0,0,0,0,0,1,0,0,0,clean,unnamed,sdk_asm=asm void
 80003340,48,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80003400,9,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
-80003424,13,1,0,0,0,0,1,0,0,0,0,0,hacked,named,"sdk_asm=asm void; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
+80003424,13,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 80003458,12,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80003488,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800053e0,11,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -8777,7 +8777,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802949e8,5,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80294af0,21,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm {
 80294b44,5,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-80294b58,11,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n -O4,p inline=deferred vs cc1.2.5n -O4,p inline=auto"
+80294b58,11,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80294b84,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80294bdc,4,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 80294bec,148,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -8835,7 +8835,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802970dc,98,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 80297264,15,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802972a0,27,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-80297318,16,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n -O3,p inline=auto vs cc1.2.5n -O4,p inline=auto"
+80297318,16,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80297358,49,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029741c,289,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802978a0,103,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -8878,7 +8878,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80298cf4,26,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80298d5c,18,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80298da4,128,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-80298fa4,14,0,0,1,0,0,0,0,1,0,0,0,hacked,unnamed,opt_pragma=peephole off optimization_level 2
+80298fa4,14,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80298fdc,61,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802990d0,166,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80299368,24,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -8919,11 +8919,11 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8029aeb0,39,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029af4c,468,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029b69c,43,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8029b748,6,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm s64 OSGetTime(
-8029b760,2,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm u32
+8029b748,6,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm OSTime OSGetTime(
+8029b760,2,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm OSTick OSGetTick(
 8029b768,25,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029b7cc,103,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8029b968,129,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=dont_inline on dont_inline on
+8029b968,129,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029bb6c,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029bb8c,21,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029bbe0,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -8940,10 +8940,10 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8029cb40,63,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029cc3c,23,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029cc98,23,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8029ccf4,45,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n inline=auto -O4,p fpc=off vs cc1.2.5n -O4,p inline=auto"
+8029ccf4,45,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029cda8,2,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8029cdb0,2,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-8029cdb8,97,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n inline=auto -O4,p fpc=off vs cc1.2.5n -O4,p inline=auto"
+8029cdb8,97,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029cf3c,34,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8029cfc4,11,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm {
 8029cff0,51,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
@@ -9042,16 +9042,16 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802a1704,40,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a17a4,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a17fc,24,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802a185c,71,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=dont_inline on dont_inline on
+802a185c,71,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1978,31,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a19f4,62,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802a1aec,12,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n inline=auto -O4,p vs cc1.2.5n -O4,p inline=auto"
+802a1aec,12,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1b1c,54,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1bf4,90,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1d5c,157,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1fd0,17,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802a2014,42,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=dont_inline on dont_inline on
-802a20bc,129,0,0,0,1,0,0,0,0,0,0,0,hacked,named,volatile=volatile u32 a;
+802a2014,42,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802a20bc,129,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a22c0,300,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a2770,21,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a27c4,181,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -9417,7 +9417,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802b9d0c,5,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802b9d20,5,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802b9d34,40,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802b9dd4,95,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=dont_inline on dont_inline on
+802b9dd4,95,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802b9f50,213,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802ba2a4,27,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802ba310,81,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -9463,10 +9463,10 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802bb5f0,20,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb640,13,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb674,45,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802bb728,36,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n inline=auto -O4,p fpc=off vs cc1.2.5n -O4,p inline=auto"
+802bb728,36,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb7b8,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb810,18,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802bb858,27,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc1.2.5n inline=auto -O4,p fpc=off vs cc1.2.5n -O4,p inline=auto"
+802bb858,27,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb8c4,30,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb93c,16,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb97c,10,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -9543,11 +9543,11 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802bf100,2,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802bf108,38,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bf1a0,14,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=nofralloc
-802bf1d8,46,0,0,1,0,0,0,0,0,0,0,0,hacked,named,opt_pragma=dont_inline on dont_inline on
+802bf1d8,46,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bf290,2,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm u32
 802bf298,2,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802bf2a0,15,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
-802bf50c,70,1,0,0,0,0,1,0,0,0,0,0,hacked,named,"sdk_asm=asm void; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
+802bf50c,70,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802bf624,9,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802bf648,9,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802bf66c,49,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -9574,10 +9574,10 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802c0e28,2,1,0,0,0,0,0,0,1,0,0,0,clean,unnamed,sdk_asm=asm void
 802c0e30,2,1,0,0,0,0,0,0,1,0,0,0,clean,unnamed,sdk_asm=asm void
 802c0e38,2,1,0,0,0,0,0,0,1,0,0,0,clean,unnamed,sdk_asm=asm void
-802c0e40,82,1,0,0,0,0,1,0,1,0,0,0,hacked,unnamed,"sdk_asm=nofralloc; flags_outlier=cc1.2.5n -O4,p inline=auto vs cc2.7 -O4,p inline=auto"
-802c0ff8,110,1,0,0,0,0,1,0,1,0,0,0,hacked,unnamed,"sdk_asm=nofralloc; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
-802c11b0,38,1,0,0,0,0,1,0,0,0,0,0,hacked,named,"sdk_asm=nofralloc; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
-802c1248,37,1,0,0,0,0,1,0,0,0,0,0,hacked,named,"sdk_asm=nofralloc; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
+802c0e40,110,1,0,0,0,0,0,0,1,0,0,0,clean,unnamed,sdk_asm=nofralloc
+802c0ff8,110,1,0,0,0,0,0,0,1,0,0,0,clean,unnamed,sdk_asm=nofralloc
+802c11b0,38,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=nofralloc
+802c1248,37,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=nofralloc
 802c12dc,123,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c14c8,77,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c15fc,19,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
@@ -9585,7 +9585,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802c1774,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c17cc,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802c17ec,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802c1844,34,1,0,0,0,0,1,0,0,0,0,0,hacked,named,"sdk_asm=nofralloc; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
+802c1844,34,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=nofralloc
 802c18cc,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802c18d0,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c1928,12,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -9647,7 +9647,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802c33f4,6,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=nofralloc
 802c340c,59,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802c34f8,78,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
-802c3630,56,1,0,0,0,0,1,0,0,0,0,0,hacked,named,"sdk_asm=nofralloc; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
+802c3630,56,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=nofralloc
 802c3714,67,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802c3820,9,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
 802c3844,9,1,0,0,0,0,0,0,0,0,0,0,clean,named,sdk_asm=asm void
@@ -9670,8 +9670,8 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802c44e8,54,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802c45c0,55,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802c469c,45,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802c4750,121,0,0,0,0,0,1,0,0,1,0,0,hacked,named+raw,"raw_fields=1 sites; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
-802c4934,142,0,0,0,0,0,1,0,0,1,0,0,hacked,named+raw,"raw_fields=2 sites; flags_outlier=cc2.7 inline=auto -O4,p vs cc2.7 -O4,p inline=auto"
+802c4750,121,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
+802c4934,142,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 802c4b6c,28,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c4bdc,42,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c4c84,55,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -9703,7 +9703,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802c943c,156,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c96ac,57,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c9790,70,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802c98a8,72,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc2.7 -O4,p inline=deferred vs cc2.7 -O4,p inline=auto"
+802c98a8,72,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c99c8,59,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c9ab4,19,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c9b00,11,0,0,0,0,0,0,0,0,0,0,0,clean,named,

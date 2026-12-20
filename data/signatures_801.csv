@@ -155,6 +155,7 @@ addr,name,signature,cls
 801244b8,FUN_801244b8,"s32 fn_801244b8(s32 arg0, s16 arg1)",clean
 80124540,hash_find_by_key_80124540,int fn_80124540(char *p),clean
 801246ac,FUN_801246ac,"s32 fn_801246ac(s32 arg0, s16 arg1)",clean
+80124734,fn_80124734,"void fn_80124734(char *dst, const u16 *src)",clean
 80124758,FUN_80124758,"s32 fn_80124758(M2C_UNK *arg0, s32 *arg1)",clean
 80124820,wcmp_ne,"int fn_80124820(int a, signed char *s)",clean
 80124890,wcmp_eq,"int fn_80124890(int a, signed char *s)",clean
@@ -168,7 +169,8 @@ addr,name,signature,cls
 80125638,fn_80125638,void fn_80125638(O *o),clean
 801257d0,fn_801257d0,void fn_801257d0(O *o),clean
 80125968,fn_80125968,"void fn_80125968(O *o, A *t, u8 flag, f32 f)",clean
-80126404,fn_80126404,void fn_80126404(O *o),hacked
+80126404,fn_80126404,void fn_80126404(Brain *o),clean
+801265e4,FUN_801265e4,void fn_801265e4(Brain *o),clean
 80127128,fn_80127128,void fn_80127128(TargetModule *m),clean
 80127174,FUN_80127174,void fn_80127174(s32 arg0),clean
 801271a0,fn_801271a0,void fn_801271a0(Brain *o),clean
@@ -233,7 +235,8 @@ addr,name,signature,cls
 8012e9ec,BlockModule_retarget,"void fn_8012e9ec(char *arg0, char *arg1)",clean
 8012eaac,fn_8012eaac,"bool fn_8012eaac(Attack *o, Hit *hit, int mode, bool again)",clean
 8012ec84,BlockModule_decide,"s32 fn_8012ec84(char *arg0, char *arg1, s32 arg2)",clean
-8012ef50,fn_8012ef50,"void fn_8012ef50(O *o, float lim)",hacked
+8012ed40,FUN_8012ed40,"void fn_8012ed40(Attack *o, Hit *hit, int force)",clean
+8012ef50,fn_8012ef50,"void fn_8012ef50(Obj *o, float least)",clean
 8012f01c,fn_8012f01c,"void fn_8012f01c(O *o, A *b)",clean
 8012f140,fn_8012f140,void fn_8012f140(O *o),clean
 8012f274,fn,void fn(O *o),clean
@@ -273,7 +276,7 @@ addr,name,signature,cls
 80131fc8,fn_80131fc8,void fn_80131fc8(T *t),clean
 801327b0,fn_801327b0,void fn_801327b0(O *o),clean
 80132f84,fn_80132f84,"void fn_80132f84(O *o, u8 f)",clean
-80133144,fn_80133144,void fn_80133144(O *o),hacked
+80133144,fn_80133144,void fn_80133144(O *o),clean
 801334f0,fn_801334f0,void fn_801334f0(O *o),clean
 80133d48,ring_post_obj_state,void fn_80133d48(char *host),clean
 80133ed8,FUN_80133ed8,void fn_80133ed8(void),clean
@@ -332,6 +335,7 @@ addr,name,signature,cls
 80138374,fn_80138374,int fn_80138374(int p3),hacked
 801384cc,fn_801384cc,void fn_801384cc(Obj *o),clean
 801385e8,fn_801385e8,void fn_801385e8(O *o),clean
+80138b04,fn_80138b04__FP1O,void fn_80138b04(O *o),clean
 801395f0,ModuleInit_801395f0,void fn_801395f0(T *t),clean
 8013965c,FUN_8013965c,void fn_8013965c(char *arg0),clean
 801396c8,FUN_801396c8,void fn_801396c8(char *arg0),clean
@@ -345,11 +349,13 @@ addr,name,signature,cls
 8013a940,fn_8013a940,void fn_8013a940(O *o),clean
 8013ac98,FUN_8013ac98,void fn_8013ac98(void),clean
 8013ac9c,FUN_8013ac9c,void fn_8013ac9c(char *arg0),clean
+8013ad08,FUN_8013ad08,void fn_8013ad08(O *o),clean
 8013bd5c,ModuleMethod_8013bd5c,void fn_8013bd5c(T *t),clean
 8013c070,FUN_8013c070,void fn_8013c070(char *arg0),clean
 8013c0dc,FUN_8013c0dc,void fn_8013c0dc(char *arg0),clean
 8013c12c,FUN_8013c12c,void fn_8013c12c(void),clean
 8013c130,FUN_8013c130,void fn_8013c130(char *arg0),clean
+8013c19c,fn_8013c19c__FP1T,void fn_8013c19c(T *t),clean
 8013c778,fn_8013c778,bool fn_8013c778(Module_8013c19c *m),clean
 8013c7f8,ModuleBaseInit_8013c7f8,"void *fn_8013c7f8(void *t, int a, int b, int c, int d, int e, FP p6, FP p7, FP p8, FP p9, FP p10)",clean
 8013c854,FUN_8013c854,void fn_8013c854(char *arg0),clean
@@ -361,9 +367,9 @@ addr,name,signature,cls
 8013d894,state_set,"void fn_8013d894(char *p, int s)",clean
 8013d990,a,void fn_8013d990(T *t),clean
 8013da44,fn_8013da44,u8 fn_8013da44(O *o),clean
-8013e23c,fn_8013e23c,"u8 fn_8013e23c(O *o, float f0)",hacked
+8013e23c,fn_8013e23c,"u8 fn_8013e23c(Attack *o, f32 angle)",clean
 8013e3b4,fn8013e3b4,"s32 fn_8013e3b4(char *p, u8 b)",clean
-8013e40c,fn_8013e40c,"void fn_8013e40c(f32 v, f32 t, V4 *o, u8 k)",hacked
+8013e40c,fn_8013e40c,"void fn_8013e40c(V4 *o, u8 k, f32 length, f32 t)",clean
 8013e7c0,FUN_8013e7c0,void fn_8013e7c0(void),clean
 8013e7e0,FUN_8013e7e0,void fn_8013e7e0(void),clean
 8013e800,FUN_8013e800,void fn_8013e800(void),clean
@@ -384,9 +390,11 @@ addr,name,signature,cls
 8013ee14,FUN_8013ee14,void FUN_8013ee14(P *p),clean
 8013f0a4,ring_cancel_post_2000_b,void fn_8013f0a4(char *p),clean
 8013f270,fn_8013f270,void fn_8013f270(T *t),clean
+8013f990,FUN_8013f990,void fn_8013f990(O *o),clean
 80140970,FUN_80140970,"void fn_80140970(char *arg0, u32 arg1)",clean
 801409d8,ring_cancel_post_2000,void fn_801409d8(char *host),clean
 80140b84,fn_80140b84,void fn_80140b84(O *o),clean
+80140e48,FUN_80140e48,"void fn_80140e48(Watch *w, u8 always, int flag)",clean
 801413c0,fn_801413c0,void fn_801413c0(Watch *w),clean
 80141728,FUN_80141728,void fn_80141728(void),clean
 8014172c,fn_8014172c,void fn_8014172c(Watch *w),clean
@@ -530,6 +538,7 @@ addr,name,signature,cls
 8014b7c8,FUN_8014b7c8,"void FUN_8014b7c8(T_8014b0d8 *o, S_chr_8014b0d8 *a, S_chr_8014b0d8 *b, V4 *out)",clean
 8014bad4,fn_8014bad4,"void fn_8014bad4(T_8014bad4 *self, s8 idx, V4 *out)",clean
 8014bef0,a,"void fn_8014bef0(T *t, signed char i, int a, unsigned b)",clean
+8014bf58,FUN_8014bf58,"void fn_8014bf58(T *t, u8 idx, E *e, V4 *out, V4 *p, f32 r, f32 lim)",clean
 8014c1c4,fn_8014c1c4,"void fn_8014c1c4(int a0, int a1)",clean
 8014c2fc,Ent_UNKNOWN_105_vm4,void fn_8014c2fc(void),clean
 8014c31c,a,void fn_8014c31c(O_8014c31c *o),clean
@@ -1063,7 +1072,7 @@ addr,name,signature,cls
 8017b990,find_free_slot,"int fn_8017b990(char *p, int a, int b, int c)",clean
 8017ba2c,fn_8017ba2c,void fn_8017ba2c(O *o),clean
 8017bc4c,fn_8017bc4c,void fn_8017bc4c(O *o),clean
-8017bd2c,fn_8017bd2c,"void fn_8017bd2c(int p3, int p4, float pf1, float pf2, float pf3, float pf4)",hacked
+8017bd2c,fn_8017bd2c,"void fn_8017bd2c(Thrown *o, V4 *n)",clean
 8017bdf8,fn_8017bdf8,void fn_8017bdf8(Part *o),clean
 8017bed0,fn_8017bed0,"void fn_8017bed0(O *o, void *p)",clean
 8017c050,fn_8017c050,"void fn_8017c050(O *o, T *t)",clean
@@ -1180,7 +1189,9 @@ addr,name,signature,cls
 8018aeb4,fn_8018aeb4__1PFP2V4Pf,"int P::fn_8018aeb4(V4 *out, f32 *tp)",clean
 8018af80,fn_8018af80,"void fn_8018af80(C *c, V4 *out, f32 *t)",clean
 8018b0fc,fn_8018b0fc,void fn_8018b0fc(C *c),clean
+8018b320,FUN_8018b320,"void fn_8018b320(const V4 *eye, const V4 *at, const V4 *up, const V4 *up2, f32 *m)",clean
 8018b9a8,fn_8018b9a8,"void fn_8018b9a8(void *a, void *b, void *c, void *d, Q *out, float t)",clean
+8018ba98,FUN_8018ba98,"void fn_8018ba98(void *a, void *b, void *c, void *d, V4 *o1, V4 *o2, float f)",clean
 8018bc10,FUN_8018bc10,s32 fn_8018bc10(s32 arg0),clean
 8018bc40,fn_8018bc40,"void fn_8018bc40(Q *q, const f32 *m)",clean
 8018c18c,fn_8018c18c__FP1VPC1VPC1Vf,"void fn_8018c18c(V *out, const V *a, const V *b, float t)",clean
@@ -1280,6 +1291,7 @@ addr,name,signature,cls
 80192904,SpriteEffectsManager_reset,char *fn_80192904(char *arg0),clean
 801929c0,nq_two_cond,void fn_801929c0(char *p),clean
 80192a08,SpriteEffects_spawn,"int fn_80192a08(SpriteEffects *e, void *points, u16 kind, Count *count)",clean
+80192a3c,FUN_80192a3c,"void fn_80192a3c(O *o, const S18 *p)",clean
 80193aec,fn_80193aec,"void fn_80193aec(void *self, int *t, char *buf)",clean
 80193e28,fn_80193e28,"void fn_80193e28(EffectTable *o, int *handle)",clean
 80193f64,fn_80193f64 (catalogue: arr_80193f64),"void fn_80193f64(S80194d78 *t, int h, int a, f32 b)",clean
@@ -1486,6 +1498,7 @@ addr,name,signature,cls
 801a2394,fn_801a2394,void fn_801a2394(S801a2394 *p),clean
 801a23e8,fn_801a23e8,void fn_801a23e8(S801a23e8 *p),clean
 801a243c,FUN_801a243c,"s32 fn_801a243c(char *arg0, char *arg1)",clean
+801a2478,FUN_801a2478,"int fn_801a2478(Glow *o, int a, V4 *at, int kind)",clean
 801a26b8,fn_801a26b8,void fn_801a26b8(O *o),clean
 801a2740,fn_801a2740,void fn_801a2740(O *o),clean
 801a27cc,fn_801a27cc,"void fn_801a27cc(O *o, u8 flag)",clean
@@ -1523,6 +1536,7 @@ addr,name,signature,cls
 801a5358,fn_801a5358,void fn_801a5358(O *o),clean
 801a5400,fn_801a5400,"void fn_801a5400(O *o, int k)",clean
 801a54cc,fn_801a54cc,"int fn_801a54cc(O *o, void *p2, u16 p3, Cnt *c)",clean
+801a584c,FUN_801a584c,"Ret fn_801a584c(O *o, void *p2, u16 p3, int k, Cnt *c, u8 flag)",clean
 801a5b70,FUN_801a5b70,char *fn_801a5b70(char *arg0),clean
 801a5be0,FUN_801a5be0,"s32 fn_801a5be0(s32 arg0, s16 arg1)",clean
 801a5c44,fn_801a5c44,"void fn_801a5c44(Emitter *em, int which, Table *tab, Params *par)",clean
@@ -1536,14 +1550,17 @@ addr,name,signature,cls
 801a6be0,fn_801a6be0,"void fn_801a6be0(O *o, const float *p4, u8 a5, u16 a6, u16 a7, u32 a8, const P9 *p9, const W3 *p10, float *p11, O *p12, float f1, float f2)",clean
 801a6fe8,fn_801a6fe8,"u8 fn_801a6fe8(P *p, Src *s, int *cnt, Ctx *ctx, u8 full, f32 dt)",clean
 801a75e8,fn_801a75e8,"int fn_801a75e8(O *o, float dt)",clean
+801a7714,FUN_801a7714,void fn_801a7714(Node *o),clean
 801a780c,FUN_801a780c,"void fn_801a780c(char *arg0, u16 *arg1)",clean
 801a7824,fn,"void fn(R *r, V4 *b)",clean
 801a7b20,fn_801a7b20,void fn_801a7b20(O *o),clean
 801a7bc4,fn_801a7bc4,"void fn_801a7bc4(Extent *e, const Box *p)",clean
 801a7cb8,FUN_801a7cb8,"s32 fn_801a7cb8(s32 arg0, s16 arg1)",clean
 801a7cf4,FUN_801a7cf4,"s32 fn_801a7cf4(s32 arg0, s16 arg1)",clean
+801a802c,FUN_801a802c,S34 fn_801a802c(P *p),clean
 801a8348,fn_801a8348,"u16 fn_801a8348(O *o, K **list, u8 flag)",clean
 801a855c,fn_801a855c,"void fn_801a855c(E **out, int unused, X *x, u16 n)",clean
+801a89a8,FUN_801a89a8,"void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count)",clean
 801a9f4c,fn_801a9f4c__4ClipFUsUsRC5Space,"void Clip::fn_801a9f4c(u16 first, u16 last, const Space &space)",clean
 801aa160,fn_801aa160,void fn_801aa160(S801aa160 *o),clean
 801aa4fc,fn_801aa4fc,"int fn_801aa4fc(SampledEffect *e, Stream *s, Track **track, u16 expected)",clean
@@ -1708,7 +1725,7 @@ addr,name,signature,cls
 801be0c4,act,"void fn_801be0c4(T *t, void *key)",clean
 801be180,fn_801be180,"void fn_801be180(M *m, P *p, short s, float f, int c)",clean
 801be3dc,act,"void fn_801be3dc(T *t, Ow *key)",clean
-801be794,fn_801be794,"void fn_801be794(O *o, const P *p)",hacked
+801be794,fn_801be794,"void fn_801be794(Launcher *o, const Launch *p)",clean
 801be988,fn_801be988,void fn_801be988(Entity_8032FC7C *e),clean
 801be9d4,FUN_801be9d4,"void fn_801be9d4(char *arg0, u32 arg1, u8 arg2)",clean
 801bea48,fn_801bea48,"void fn_801bea48(O *o, VO *a, u8 b)",clean
@@ -1748,7 +1765,7 @@ addr,name,signature,cls
 801c0bc8,fn_801c0bc8__FP1OUcf,"int fn_801c0bc8(O *o, u8 flag, float dt)",clean
 801c1acc,frac_accumulate_s16,"int fn_801c1acc(char *p, s16 n)",clean
 801c1b38,frac_accum_b,s8 fn_801c1b38(char *p),clean
-801c1b88,fn_801c1b88,"u8 fn_801c1b88(O *o, V3 *p, float rad)",hacked
+801c1b88,fn_801c1b88,"u8 fn_801c1b88(O *o, V3 *p, float rad)",clean
 801c1e24,FUN_801c1e24,"void fn_801c1e24(char *arg0, const char *arg1)",clean
 801c1ed8,FUN_801c1ed8,char *fn_801c1ed8(char *arg0),clean
 801c1f2c,FUN_801c1f2c,"s32 fn_801c1f2c(s32 arg0, s16 arg1)",clean
@@ -1796,8 +1813,9 @@ addr,name,signature,cls
 801c8300,fn_801c8300,void fn_801c8300(O *o),clean
 801c8784,fn_801c8784,void fn_801c8784(Activity *a),clean
 801c87d0,fn_801c87d0,void fn_801c87d0(Wander *w),clean
+801c8d60,FUN_801c8d60,void fn_801c8d60(S *s),clean
 801c90f8,fn_801c90f8,void fn_801c90f8(O *o),clean
-801c91f0,fn_801c91f0,void fn_801c91f0(Whirl *w),hacked
+801c91f0,fn_801c91f0,void fn_801c91f0(Whirl *w),clean
 801c9668,fn_801c9668,void fn_801c9668(O *s),clean
 801c9b54,Actbf_ExplosiveDeath_vm10,void fn_801c9b54(char *arg0),clean
 801c9d80,Actc0_ImpactLevel1Front3_dtor,char *fn_801c9d80(char *arg0),clean
@@ -1980,6 +1998,7 @@ addr,name,signature,cls
 801d7140,a,"int fn_801d7140(void *a, B *b, void *x, int y)",clean
 801d71ac,fn_801d71ac,"int fn_801d71ac(Table *o, void *a, void *b, u8 c, u8 team, u32 skip)",clean
 801d729c,fn_801d729c,"int fn_801d729c(Ladder *l, Character *a, Character *b, int up)",clean
+801d72d0,flag_set,"int fn_801d72d0(void *, Actor *o)",clean
 801d7310,fn_801d7310,void fn_801d7310(O *o),clean
 801d7448,fn_801d7448,"int fn_801d7448(void *unused, E *a, E *b, float r)",clean
 801d7528,FUN_801d7528,"s32 fn_801d7528(char *arg0, char *arg1)",clean
@@ -2047,7 +2066,6 @@ addr,name,signature,cls
 801da584,fn801da584c,"s32 fn_801da584(u32 a, s32 x, s32 f, char *p)",clean
 801da5ec,near_anim_state_step,void fn_801da5ec(char *p),clean
 801da984,fn_801da984,void fn_801da984(Self *self),clean
-801db370,fn_801db370,"O *fn_801db370(O *o, A *a, int p, int q, int s)",hacked
 801db518,flag_update_event,"int fn_801db518(char *p, int a, u8 *out)",clean
 801db5b0,fn_801db5b0,void fn_801db5b0(T *t),clean
 801db824,FUN_801db824,void fn_801db824(char *arg0),clean
@@ -2059,7 +2077,7 @@ addr,name,signature,cls
 801dc50c,fn_801dc50c,"O *fn_801dc50c(O *o, P *p, int a, int b, int c)",clean
 801dc768,fn_801dc768,void fn_801dc768(Act *a),clean
 801dca60,fn_801dca60,void fn_801dca60(Walk *o),clean
-801dcd14,fn_801dcd14,"void fn_801dcd14(O *o, const V4 *p, const S *s, V4 *out)",hacked
+801dcd14,fn_801dcd14,"void fn_801dcd14(Walk *o, const Vector4 *way, const Animation *animation, Vector4 *out)",clean
 801dcdb4,fn_801dcdb4,void fn_801dcdb4(S *s),clean
 801dd0b4,act,void fn_801dd0b4(A1 *a),clean
 801dd2b0,ctor_gen2_801dd2b0,char *fn_801dd2b0(char *p),clean
@@ -2067,13 +2085,14 @@ addr,name,signature,cls
 801dd4cc,fn_801dd4cc,"Act *fn_801dd4cc(Act *o, Fighter *e)",clean
 801dd75c,FUN_801dd75c,void FUN_801dd75c(Attack *a),clean
 801dd9dc,FUN_801dd9dc,void fn_801dd9dc(char *arg0),clean
-801dda74,fn_801dda74,int fn_801dda74(S *s),hacked
+801dda74,fn_801dda74,int fn_801dda74(Swing *s),clean
 801dded4,fn_801dded4,"void fn_801dded4(OO *o, QQ *q)",clean
 801de12c,fn_801de12c,void fn_801de12c(O *o),clean
 801de36c,ctor_gen2_801de36c,char *fn_801de36c(char *p),clean
 801de44c,fn_801de44c,"O *fn_801de44c(O *o, void *a, B *b)",clean
 801de530,near_anim_start_prefix,void fn_801de530(char *p),clean
 801de648,FUN_801de648,void fn_801de648(char *arg0),clean
+801de6e0,FUN_801de6e0,void fn_801de6e0(T *t),clean
 801dec3c,act,void fn_801dec3c(A1 *a),clean
 801dee5c,fn_801dee5c,void fn_801dee5c(Grab *g),clean
 801df14c,fn_801df14c,O *fn_801df14c(O *o),clean
@@ -2171,7 +2190,6 @@ addr,name,signature,cls
 801e5888,FUN_801e5888,void fn_801e5888(char *arg0),clean
 801e58d0,state_cleanup_by_type,void state_cleanup_by_type(Task *t),clean
 801e59d0,fn_801e59d0,"u8 fn_801e59d0(O *o, T *t, T *pl, f32 d)",clean
-801e5bd8,fn_801e5bd8,"u8 fn_801e5bd8(O *o, int arg)",hacked
 801e62c8,CameraModule_init_801e62c8,void CameraModule_init_801e62c8(CameraModule_801e62c8 *m),clean
 801e6434,act,void fn_801e6434(T *t),clean
 801e66cc,FUN_801e66cc,void fn_801e66cc(void),clean
@@ -2208,7 +2226,7 @@ addr,name,signature,cls
 801e92e0,Ent_UNKNOWN_178_Trigger,void fn_801e92e0(char *arg0),clean
 801e9324,ctor_clear_flag,char *fn_801e9324(char *p),clean
 801e93e4,FUN_801e93e4,void fn_801e93e4(char *arg0),clean
-801e93f8,fn_801e93f8,void fn_801e93f8(O *o),hacked
+801e93f8,fn_801e93f8,void fn_801e93f8(O *o),clean
 801e9ee8,fn,"void fn(O *o, W *p)",clean
 801ea054,FUN_801ea054,void fn_801ea054(void),clean
 801ea074,fn_801ea074,void fn_801ea074(O *o),clean
@@ -2336,6 +2354,7 @@ addr,name,signature,cls
 801f3bb0,fn_801f3bb0,"void fn_801f3bb0(Orbit *o, f32 p)",clean
 801f3f10,fn_801f3f10,"void fn_801f3f10(float t, O *o, const V3 *p, V4 *out)",clean
 801f4078,fn_801f4078__FPC1OPC2V3f,"float fn_801f4078(const O *o, const V3 *p, float f)",clean
+801f4210,FUN_801f4210,"f32 fn_801f4210(const O *o, const V4 *p, const V4 *q, f32 angle)",clean
 801f4840,FUN_801f4840,void fn_801f4840(char *arg0),clean
 801f4858,FUN_801f4858,"void fn_801f4858(char *arg0, f32 farg0)",clean
 801f48d4,fn_801f48d4,"void fn_801f48d4(Ramp *r, f32 x0, f32 z0, f32 x1)",clean
@@ -2424,7 +2443,7 @@ addr,name,signature,cls
 801f7fd4,FUN_801f7fd4,"s32 fn_801f7fd4(s32 arg0, s16 arg1)",clean
 801f8010,fn_801f8010,"void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to)",clean
 801f84f8,fn_801f84f8,void fn_801f84f8(Beam *b),clean
-801f8534,fn_801f8534,"void fn_801f8534(V4 *out, void *a, V4 *p, V4 *q, O **hit)",hacked
+801f8534,fn_801f8534,"void fn_801f8534(V4 *out, void *a, V4 *p, V4 *q, Unit **hit)",clean
 801f88c8,fn_801f88c8,"u8 fn_801f88c8(void *self, Actor *o, const V3 *from, const V3 *to)",clean
 801f8c00,FUN_801f8c00,void fn_801f8c00(void),clean
 801f8c24,fn_801f8c24,"short fn_801f8c24(const P *a, const P *b, P *out)",clean
@@ -2469,6 +2488,7 @@ addr,name,signature,cls
 801fe7d4,fn_801fe7d4,"R fn_801fe7d4(L *l, int a, int sel, int c)",clean
 801fe890,FUN_801fe890,"void fn_801fe890(char *arg0, s32 arg1, s32 arg2, s32 arg3)",clean
 801fe8c4,fn_801fe8c4,"u8 fn_801fe8c4(Pack *p, int *cnt, f32 dt)",clean
+801fea90,FUN_801fea90,"void fn_801fea90(Emitter *o, int k)",clean
 801ff21c,fn_801ff21c,void fn_801ff21c(Pack *p),clean
 801ff328,fn_801ff328,"void fn_801ff328(O *o, const V3 *a, const V3 *b, const C4 *c, int w, char *x)",clean
 801ff408,fn_801ff408,"u8 fn_801ff408(Trail *o, Pool *pool, f32 scale, f32 drag, f32 weight, f32 dt)",clean
