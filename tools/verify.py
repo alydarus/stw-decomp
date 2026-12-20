@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """verify.py - compile matched sources and compare them byte-for-byte with the game's DOL.
 
-  (public repository: matched sources are not published, so only --src works there)
   python tools/verify.py 8008e1e4 80100018      check specific functions (hex addresses)
   python tools/verify.py --file src/game/...c   check every function whose source is that file
   python tools/verify.py --sample 200           check a random sample of exact functions
@@ -15,6 +14,8 @@ STW_MWCC_DIR and STW_DOL. Needs Python 3.8+ and pyelftools (pip install pyelftoo
 
 A function passes when the compiled code has the same length as the DOL function and every 32-bit word is
 equal after masking the fields that the linker fills in (relocated branch targets, address halves, small-data offsets).
+A row that is only a piece of a compiled function (the symbol map cut it at an internal label) passes when the whole
+compiled function matches the DOL at the one place that covers the row.
 The data behind those fields is compared too (tools/constcheck.py): a text, constant, starting value or table defined in
 the source that clearly differs from the DOL is a failure; one that cannot be decided is only shown as a note.
 """
@@ -102,12 +103,34 @@ def pick(funcs, sym, addr, size):
     return c[0] if c else None
 
 
+def words_differ(cb, ref, cm, i):
+    c, r, m = (struct.unpack('>I', x[i:i + 4])[0] for x in (cb, ref, cm))
+    return (c & ~m) != (r & ~m)
+
+
+def find_whole(dol, cb, cm, a, size):
+    """DOL address where the whole compiled function (cb) matches and covers the piece a..a+size, if exactly one does"""
+    hits = []
+    for start in range(a + size - len(cb), a + 1, 4):
+        try: ref = dol.read(start, len(cb))
+        except ValueError: continue
+        if not any(words_differ(cb, ref, cm, i) for i in range(0, len(cb), 4)): hits.append(start)
+    return hits[0] if len(hits) == 1 else None
+
+
 def check(dol, funcs, row):
     addr = row['addr']; size = int(row['size_words']) * 4
     n = pick(funcs, row['symbol'] or row['name'], addr, size)
     if n is None: return False, 'function not found in object'
     cb, cm = funcs[n]
     ref = dol.read(int(addr, 16), size)
+    if len(cb) > size:
+        # fragment row: the symbol map cut one function of this source (e.g. Reset, __save_fpr) at internal labels, so the
+        # row is a piece of it. It passes only if the WHOLE compiled function matches the DOL at exactly one start that
+        # covers the row; the row is then the slice at offset = row - start.
+        start = find_whole(dol, cb, cm, int(addr, 16), size)
+        if start is not None:
+            return True, '%s+%x: piece of the whole function at %08x (%d words, 0 differ)' % (n, int(addr, 16) - start, start, len(cb) // 4)
     if len(cb) != size: return False, '%s: %d words, DOL has %d' % (n, len(cb) // 4, size // 4)
     bad = 0
     for i in range(0, size, 4):
@@ -127,6 +150,10 @@ def check_all(dol, funcs, obj, row):
     """(ok, message, notes): instructions, then the stored values behind them"""
     good, msg = check(dol, funcs, row)
     if not good: return good, msg, []
+    n = pick(funcs, row['symbol'] or row['name'], row['addr'], int(row['size_words']) * 4)
+    if len(funcs[n][0]) > int(row['size_words']) * 4:     # fragment row: check the stored values of the whole function
+        start = find_whole(dol, funcs[n][0], funcs[n][1], int(row['addr'], 16), int(row['size_words']) * 4)
+        row = dict(row, addr='%08x' % start, size_words=str(len(funcs[n][0]) // 4), symbol=n)
     err, notes = check_values(dol, obj, row)
     if err: return False, msg + '; wrong stored value: ' + '; '.join(err), notes
     return True, msg, notes
@@ -204,8 +231,6 @@ def main():
         elif a.file: f = a.file.replace(chr(92), '/'); rows = [r for r in rows if r['source'] == f]
         elif a.sample: random.seed(a.seed); rows = random.sample(rows, min(a.sample, len(rows)))
         elif not a.all: ap.print_help(); return
-        rows = [r for r in rows if r['source'] and os.path.isfile(os.path.join(REPO, r['source']))]
-        if not rows: sys.exit('no matched source for that here (most are kept by the maintainer); use --src <your file> <addr>')
     mwcc, dolp, wine = settings()
     dol = Dol(dolp)
     groups = {}

@@ -1,0 +1,5 @@
+addr,flag,why
+801e2fa8,steer_inline,"the s32 (signed long) type of the compared value has no evidence beyond the match: with int only registers or order differ, and nothing else in the DOL tells long from int (ruling on long and s32, CONTRIBUTING.md)"
+80226d60,steer_inline,"the s32 (signed long) type of the compared value has no evidence beyond the match: with int only registers or order differ, and nothing else in the DOL tells long from int (ruling on long and s32, CONTRIBUTING.md)"
+8014d7ec,steer_inline,"the s32 (signed long) type of the compared value has no evidence beyond the match: with int only registers or order differ, and nothing else in the DOL tells long from int (ruling on long and s32, CONTRIBUTING.md)"
+8028d224,steer_inline,"the s32 (signed long) type of the compared value has no evidence beyond the match: with int only registers or order differ, and nothing else in the DOL tells long from int (ruling on long and s32, CONTRIBUTING.md)"

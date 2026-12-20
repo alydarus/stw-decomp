@@ -8,7 +8,7 @@ r"""census.py - per-function "how authentic is this match" census for the exact 
 
 Flags (1 = present). "Hacked" = any of: game_asm, opt_pragma, volatile, steer_inline, flags_outlier, machine_tuned.
 sdk_asm (asm in Nintendo SDK / runtime / MSL / debugger code, where the real library used asm too) is reported but
-does not make a function hacked. Readability flags (unnamed, raw_fields, pseudo_c, unset_read) are a separate class.
+does not make a function hacked. steer_inline also covers padding strings that only shift string addresses. Readability flags (unnamed, raw_fields, pseudo_c, unset_read) are a separate class.
 Run from the repository root; all paths are relative to it."""
 import csv, os, re, sys, collections, json, glob
 
@@ -17,6 +17,7 @@ FUNCS = os.path.join(ROOT, 'data', 'functions.csv')
 PROV = os.path.join(ROOT, 'data', 'provenance.csv')
 OUT = os.path.join(ROOT, 'data', 'census.csv')
 
+PADDING_RE = re.compile(r'"[^"\n]*?([A-Za-z])\1{19,}')
 HACK_FLAGS = ['game_asm', 'opt_pragma', 'volatile', 'steer_inline', 'flags_outlier', 'machine_tuned']
 READ_FLAGS = ['unnamed', 'raw_fields', 'pseudo_c', 'unset_read']
 ALL_FLAGS = ['sdk_asm'] + HACK_FLAGS + READ_FLAGS
@@ -180,6 +181,11 @@ def detect(r, code_full, sdk):
         if len(b) > 12: bodies[(sig, b)].append(m.group(1))
     for k, v in bodies.items():
         if len(set(v)) >= 2: st.append('duplicate ' + '/'.join(sorted(set(v)))[:40])
+    # a run of 20+ equal letters in a string literal is padding that only shifts string addresses (CONTRIBUTING.md,
+    # "Constants and tables"): as much a steering construct as a do-nothing inline
+    if game_file:
+        m = PADDING_RE.search(code_full)
+        if m: st.insert(0, 'padding string "%s..."' % (m.group(1) * 8))
     if st: f['steer_inline'] = 1; why['steer_inline'] = '; '.join(st)[:80]
     # readability
     nm = r['name'] or r['symbol']
@@ -198,8 +204,21 @@ def detect(r, code_full, sdk):
 
 # ---------------------------------------------------------------- compiler flags outliers
 NEUTRAL = {'-nodefaults', '-relax_pointers', '-multibyte', '-nosyspath', '-maxerrors', '-msgstyle', '-w', '-warnings'}
+def proved_options(addr):
+    """options the DOL itself proves for one function (data/flag_evidence.csv: addr,option,evidence; maintainer review)"""
+    if not hasattr(proved_options, 'rows'):
+        p = os.path.join(ROOT, 'data', 'flag_evidence.csv')
+        proved_options.rows = {r['addr']: r['option'] for r in csv.DictReader(open(p, encoding='utf-8'))} if os.path.exists(p) else {}
+    return proved_options.rows.get(addr or '')
+
 def flag_key(r, has_str):
-    t = r['flags'].replace('"', ' ').split(); k = ['cc' + r['compiler']]; strv = 'none' if has_str else None
+    fl = r['flags']; pv = proved_options(r.get('addr'))
+    if pv: fl = (fl + ' ').replace(' ' + pv + ' ', ' ', 1)   # exactly the proved option does not count as a difference
+    # a -str option proved by the DOL (pool base + offset addressing) leaves the -str comparison: strv None, like a function without strings
+    t = fl.replace('"', ' ').split(); k = ['cc' + r['compiler']]
+    # a flag_evidence row 'compiler X' (X = this row's compiler) proves the compiler from the DOL: the compiler leaves the comparison
+    if (pv or '').split() == ['compiler', r['compiler']]: k = ['cc*']
+    strv = 'none' if has_str and not (pv or '').startswith('-str ') else None
     i = 0; sdata = {'-sdata': '8', '-sdata2': '8'}; fpc = 'on'
     while i < len(t):
         a = t[i]; v = t[i + 1] if i + 1 < len(t) else ''
@@ -228,6 +247,8 @@ def outliers(rows, keys2, sdk_of):
     flag set, and (library files) no other function in its own source file shares it. The -str setting is compared the
     same way, but only among neighbours that also contain string literals."""
     keys = {a: k for a, (k, s) in keys2.items()}
+    def eq(x, y):   # 'cc*' (proved compiler) matches any compiler with the same remaining key
+        return x == y or ((x.startswith('cc* ') or x == 'cc*' or y.startswith('cc* ') or y == 'cc*') and x.split(' ', 1)[1:] == y.split(' ', 1)[1:])
     strs = {a: s for a, (k, s) in keys2.items()}
     out = {}
     by_dom = collections.defaultdict(list)
@@ -239,10 +260,10 @@ def outliers(rows, keys2, sdk_of):
         L.sort(key=lambda a: int(a, 16))
         for i, a in enumerate(L):
             nb = L[max(0, i - 20):i] + L[i + 1:i + 21]
-            same = sum(1 for b in nb if keys[b] == keys[a])
+            same = sum(1 for b in nb if eq(keys[b], keys[a]))
             dominant = collections.Counter(keys[b] for b in nb).most_common(1)[0][0] if nb else keys[a]
             filemates = [b for b in byfile[src[a]] if b != a]
-            ok_file = src[a].startswith('src/lib/') and filemates and any(keys[b] == keys[a] for b in filemates)
+            ok_file = src[a].startswith('src/lib/') and filemates and any(eq(keys[b], keys[a]) for b in filemates)
             out[a] = (0, '') if (same >= 0.15 * len(nb) or ok_file) else (1, '%s vs %s' % (keys[a], dominant))
         S = [a for a in L if strs[a] is not None]
         for i, a in enumerate(S):
@@ -315,6 +336,10 @@ def main():
         build_provenance(sys.argv[sys.argv.index('--provenance') + 1]); return
     rows = [r for r in csv.DictReader(open(FUNCS)) if r['status'] == 'exact']
     prov = {r['addr']: r for r in csv.DictReader(open(PROV))} if os.path.exists(PROV) else {}
+    # data/review_flags.csv: hack flags set by maintainer review where the scan cannot see the trick (addr,flag,why)
+    REV = os.path.join(ROOT, 'data', 'review_flags.csv')
+    review = {r['addr']: r for r in csv.DictReader(open(REV, encoding='utf-8'))} if os.path.exists(REV) else {}
+    for rv in review.values(): assert rv['flag'] in HACK_FLAGS, rv
     sdk_of = {}; res = {}; keys = {}
     for r in rows:
         a = int(r['addr'], 16); sdk = is_sdk(a, r['source']); sdk_of[r['addr']] = int(sdk)
@@ -327,6 +352,8 @@ def main():
         if w: why['flags_outlier'] = w
         p = prov.get(r['addr'])
         if p and int(p['machine_tuned']): f['machine_tuned'] = 1; why['machine_tuned'] = p['machine_reason']
+        rv = review.get(r['addr'])
+        if rv: f[rv['flag']] = 1; why[rv['flag']] = 'review: ' + rv['why']
     if '--show' in sys.argv:
         a = sys.argv[sys.argv.index('--show') + 1].lower()
         f, why = res[a]; print(a, 'sdk' if sdk_of[a] else 'game', {k: v for k, v in f.items() if v}); [print('  %s: %s' % kv) for kv in why.items()]; return
