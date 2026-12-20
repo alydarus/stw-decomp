@@ -1742,7 +1742,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80091770,2,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80091778,66,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80091880,11,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-800918ac,48,0,0,0,0,1,0,0,1,0,0,0,hacked,unnamed,"steer_inline=review: the enum type of the local or parameter has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
+800918ac,48,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8009196c,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80091990,137,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=33 sites
 80091bb4,24,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
