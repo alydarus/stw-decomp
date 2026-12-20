@@ -2260,6 +2260,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800c080c,227,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=12 sites; pseudo_c=3 reg-named vars, 0 goto"
 800c0b98,25,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 800c0bfc,136,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
+800c0e1c,308,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 800c12ec,313,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800c17d0,271,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
 800c1c0c,191,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
@@ -2273,10 +2274,12 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800c2b40,404,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
 800c3190,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800c3194,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+800c31d0,549,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
 800c3a64,55,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 800c3b40,1130,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 800c4ce8,3,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800c4cf4,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+800c4d30,347,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 800c529c,10,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 800c52c4,880,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 800c6084,3,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
@@ -3705,7 +3708,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80124540,91,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 801246ac,20,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801246fc,14,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-80124734,9,0,0,0,1,0,0,0,1,0,1,0,hacked,unnamed+raw,"volatile=void fn_80124734(char *d, volatile u16 *s); pseudo_c=2 reg-named vars, 0 goto"
+80124734,9,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80124758,50,0,0,0,0,0,0,0,1,0,1,0,clean,unnamed+raw,"pseudo_c=2 reg-named vars, 0 goto"
 80124820,28,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80124890,28,0,0,0,0,0,0,0,0,0,0,0,clean,named,

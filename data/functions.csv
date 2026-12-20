@@ -2263,7 +2263,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 800c080c,227,fn_800c080c,exact,,fn_800c080c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c0b98,25,ring_push,exact,,ring_push,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -str pool"
 800c0bfc,136,fn_800c0bfc,exact,,fn_800c0bfc,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
-800c0e1c,308,FUN_800c0e1c,nonexact,,,,
+800c0e1c,308,FUN_800c0e1c,exact,,fn_800c0e1c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c12ec,313,fn_800c12ec,exact,,fn_800c12ec,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c17d0,271,fn_800c17d0,exact,,fn_800c17d0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c1c0c,191,fn_800c1c0c,exact,src/game/80000000-800fffff/800c1c0c_fn_800c1c0c.cpp,fn_800c1c0c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
@@ -2277,12 +2277,12 @@ addr,size_words,name,status,source,symbol,compiler,flags
 800c2b40,404,FUN_800c2b40,exact,,fn_800c2b40,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c3190,1,FUN_800c3190,exact,,FUN_800c3190,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 800c3194,15,FUN_800c3194,exact,,FUN_800c3194,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
-800c31d0,549,FUN_800c31d0,nonexact,,,,
+800c31d0,549,FUN_800c31d0,exact,,fn_800c31d0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c3a64,55,fn_800c3a64,exact,,fn_800c3a64,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c3b40,1130,fn_800c3b40__1OFUi,exact,,fn_800c3b40__1OFUi,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c4ce8,3,FUN_800c4ce8,exact,,FUN_800c4ce8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 800c4cf4,15,FUN_800c4cf4,exact,,FUN_800c4cf4,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
-800c4d30,347,FUN_800c4d30,nonexact,,,,
+800c4d30,347,fn_800c4d30__1OFP4PooliUi,exact,,fn_800c4d30__1OFP4PooliUi,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c529c,10,FUN_800c529c,exact,,FUN_800c529c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 800c52c4,880,fn_800c52c4__1OFv,exact,,fn_800c52c4__1OFv,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 800c6084,3,FUN_800c6084,exact,,FUN_800c6084,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"

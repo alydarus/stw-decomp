@@ -2,9 +2,6 @@ addr,tries,best,note
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
 8007ec28,7,69.7,not reworked: 69.7 draft uses opt_propagation off; far
 8008f2e0,17,90.4,"not moved (47.5, op 78.7): only the propagation diagnostic this session"
-800c0e1c,40,98.1,"not worked (far 13.0-14.9, 308 w, NONREG 158; twin search none >= 0.2); vertex/colour family walls (CL97a const-cast second view) apply"
-800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
-800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
 8012ed40,21,94.7,not reworked: n2mut job compiling it today; known c/x310 r4/r5 swap (91.7)
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked

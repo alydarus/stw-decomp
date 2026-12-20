@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,866 of 9,879 | 99.9% | 99.2% |
-| **Clean matches** (no tricks, see below) | 9,826 | 99.5% | 98.6% |
-| Matched, but using tricks | 40 | 0.4% | 0.7% |
-| Not matched yet | 13 | 0.1% | 0.8% |
+| **Matched (byte-identical)** | 9,869 of 9,879 | 99.9% | 99.4% |
+| **Clean matches** (no tricks, see below) | 9,830 | 99.5% | 98.7% |
+| Matched, but using tricks | 39 | 0.4% | 0.7% |
+| Not matched yet | 10 | 0.1% | 0.6% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,13 +44,13 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,866 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,869 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 8 | 0.1% | 0.4% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 11 | 0.1% | 0.1% |
-| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 2 | 0.0% | 0.0% |
+| `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 1 | 0.0% | 0.0% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 5 | 0.1% | 0.2% |
 | `game_asm` | assembly in game code | 0 | 0.0% | 0.0% |
 | `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 18 | 0.2% | 0.1% |
@@ -60,11 +60,11 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,070 | 71.7% | 78.4% |
-| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,480 | 45.4% | 57.9% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 307 | 3.1% | 6.2% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,073 | 71.7% | 78.5% |
+| `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,483 | 45.4% | 58.0% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 306 | 3.1% | 6.2% |
 | `unset_read` | reproduces the original reading a variable that is never set | 284 | 2.9% | 10.4% |
-| fully readable | named, no raw offsets, no pseudo-C | 1,990 | 20.2% | 16.5% |
+| fully readable | named, no raw offsets, no pseudo-C | 1,990 | 20.2% | 16.4% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 
