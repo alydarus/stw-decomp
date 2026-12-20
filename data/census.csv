@@ -6612,6 +6612,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8020a034,25,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8020a0ac,55,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8020a188,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+8020a18c,523,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS UNSET
 8020a9b8,477,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=1 sites; pseudo_c=2 reg-named vars, 0 goto"
 8020b12c,155,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8020b398,237,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
