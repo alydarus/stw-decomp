@@ -2,7 +2,6 @@ addr,tries,best,note
 8000a760,9,61.0,not worked: drafts carry opt_common_subs off + strpad; 19 DOL loop words missing
 8000ade4,13,82.6,"skipped: needs trick (dead dtor-loop compare only survives under opt_dead_assignments off, see notes)"
 8003ba70,11,96.8,"flat 85.7 -> lead 87.3 (not clean-readable): decl sweeps 48 (inline/direct) flat; user byte-offset IV off (E *)((char *)t + off) puts the IV low like the DOL (all but i r26/off r25 swap + preheader li-before-addi); DOL IV is user-level, not strength-reduced"
-800601dc,13,97.8,"near 97.8 op, clean C++ (was 97.2). Needs trick: the dead b after return 0 needs the whole body in a #pragma always_inline wrapper (banned). Also open: addi c+8 / c+0x18 pair; a nested Box member gives only one of the two"
 8007675c,17,90.0,"not worked (lwzu wall, 10+ helpers, nothing new to try)"
 8007a2e8,5,81.9,"NEAR clean lead, not recorded: 546/542, eq 43.2 (0.9 before), 4 stfs too many, class of CL177ap"
 8007abfc,7,81.0,"NEAR clean lead, not recorded: 508/508, eq 63.2, all opcode counts equal, quaternion block now plain operators (CL177ap); open: stack slot order and float registers"
@@ -12,11 +11,9 @@ addr,tries,best,note
 800c31d0,7,99.6,"one more look, 8 forms flat, stays near 99.6"
 800c4d30,13,76.9,"near, clean rewrite 0.6 -> 42.4, op 76.9 -> 83.0 (347/347). Class of 800c52c4; widths read through a non-const view of the uv table, copies const. Open: DOL makes 0 and 0.0f much earlier (words 10, 18) and loads the third uv in r,g,b,a order"
 8012ed40,21,94.7,not reworked: n2mut job compiling it today; known c/x310 r4/r5 swap (91.7)
-80138b04,20,98.0,"near 96.5 op 100, numbering in the first block; 2026-12-14 +60 forms flat"
 8015ea40,11,99.0,"clean stays 99.0; void * form ruled a trick, not recorded"
 801e4590,10,73.5,looked only (73.5 op 85.5): ctor prologue lis/addi schedule + float const colours (-10.0 f1 vs DOL f0); not worked
 8020a18c,4,66.2,"clean try 28.3 (523/523, op 66.2) with Rot() returning M33; pointer draft 32.5 kept as best; far"
-8020c844,12,99.8,"near 99.4 clean (<draft> stays the clean draft); needs trick for 100.0: invented by-value ListSize() with (u16)nt cast on one count only + ""Rd &q = s >> mi; q >> ni;"" alias, all chosen by score over ~500 forms. No evidence: no Xbox twin (no .sam / character_display string in the XBE), sibling 8023e3e8 (0x8023e5a0) has a one-count version of the sum, which supports the formula but not the helper, the one-sided cast or the alias. NOT recorded."
 80220e98,6,83.0,clean 50.1 -> 52.5 (op 89): matrix * vector as a V3 operator returning V3. Full vector classes for corners and distances: op 89.7 but 7-11 words short (30)
 8023e3e8,13,98.5,"near 98.5 op 100, 4 words, case 0 swap temps"
 802738f0,5,56.8,"not moved (56.8, op 92.9): only notes, opcode diff and the propagation diagnostic looked at this session"
