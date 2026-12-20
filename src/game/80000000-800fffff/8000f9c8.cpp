@@ -1,0 +1,142 @@
+/* 8000f9c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1OFP1AiUcf */
+//CPP
+#include "match/ctx.h"
+
+/* ORIGINAL READS UNSET VALUE: w of the velocity is never set (DOL stfs f29, 0x30(r31), never written) - give it a value in the PC port */
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
+extern "C" double fn_802d17a8(double);
+extern "C" double fn_802d1d10(double);
+struct V4 {
+    f32 x, y, z, w;
+    V4() {}
+    V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
+    V4 operator*(f32 k) const { return V4(x * k, y * k, z * k, w); }
+    V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z, b.w); }
+    void operator*=(f32 k) { x *= k; y *= k; z *= k; }
+    void operator/=(f32 k) { f32 m = 1.0f / k; x *= m; y *= m; z *= m; }
+    void operator-=(const V4 &b) { x -= b.x; y -= b.y; z -= b.z; }
+};
+static inline void rot(f32 *x, f32 *z, f32 a) { f32 c, s, t; t = *x; s = fn_802d17a8(a); c = fn_802d1d10(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
+/* the second turn goes through this one-level wrapper in the original: x50 is coloured (f25, lfs at 0x8000fc48) between cos #1 (f26) and sin #2 (f24) */
+static inline void rotV(V4 *v, f32 a) { rot(&v->x, &v->z, a); }
+struct P { char p[8]; f32 x8; char pc[4]; f32 x10, x14, x18, x1c; };
+struct PT { char p[0xc]; P *xc[1]; };
+struct S { char p[0xc]; f32 xc; };
+struct A {
+    char p0[0x24];
+    V4 x24;
+    char p34[0x44 - 0x34];
+    u8 x44;
+    char p45[0x50 - 0x45];
+    f32 x50;
+    char p54[0xbc - 0x54];
+    F8 *xbc;
+    char pc0[4];
+    int xc4;
+    char pc8[0xe0 - 0xc8];
+    char xe0[0x188 - 0xe0];
+    PT *x188;
+    char p18c[0x194 - 0x18c];
+    int x194;
+    f32 x198, x19c, x1a0, x1a4;
+    int x1a8, x1ac;
+    F8 f1b0;
+    char p1b1[0x233 - 0x1b1];
+    F8 f233;
+    char p234[0x30c - 0x234];
+    F8 f30c;
+    char p30d[0x310 - 0x30d];
+    S *x310;
+    char p314[0x5c0 - 0x314];
+    unsigned int x5c0;
+    char p5c4[0x5d0 - 0x5c4];
+    F8 f5d0;
+};
+enum Id { ID_A = 0x1c, ID_B = 0x1d };
+struct R {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
+    A *x4;
+    Id x8;
+    virtual ~R();
+    R(A *a, int type) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(type == 2 ? ID_B : ID_A) {}
+};
+struct M : R {
+    virtual void v0();
+    M(A *a, int type) : R(a, type) {}
+};
+struct O : M {
+    int x10;
+    int x14;
+    u8 x18;
+    O(A *a, int type, u8 c, f32 ang);
+    virtual ~O();
+};
+extern "C" {
+u8 fn_8001001c(O *, f32);
+int fn_800102f4(O *, f32);
+void fn_80056324(A *);
+void fn_8007b3ec(void *);
+void fn_800abb38(void *, void *);
+}
+static inline int rndi(f32 q) {
+    if (q >= 0.0f) return (int)(0.5f + q);
+    return (int)(q - 0.5f);
+}
+static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
+static inline void setState(A *p, int s, f32 k) {
+    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
+    p->x1ac = s;
+    p->x198 = 0.0f;
+    p->x19c = k;
+    p->x194 = (int)(p->x198 / 0.05f);
+    p->f1b0.a0 = 1;
+    p->x1a0 = p->x198;
+    p->x1a8 = p->x194 + 2;
+    { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
+    fn_800abb38(p->xe0, p->xe0);
+}
+O::O(A *a, int type, u8 c, f32 ang) : M(a, type) {
+    int st;
+    P *p;
+    V4 d, o;
+    f32 k;
+    if (type == 1) a->f30c.a3 = 1;
+    a->f30c.a4 = 1;
+    a->f30c.a7 = 1;
+    x18 = c;
+    f1 = 1;
+    f2 = 1;
+    x14 = type;
+    if (x14 == 1) {
+        a->f5d0.a1 = 1;
+        if (a->xc4 == 0 && a->x5c0 == 0) fn_8001001c(this, ang);
+    } else if (x14 == 2) {
+        fn_80056324(a);
+        a->xbc->a1 = 1;
+    }
+    st = fn_800102f4(this, wrap(ang - a->x50, 6.2831855f));
+    d = V4(0.0f, 0.0f, a->x310->xc);
+    p = a->x188->xc[st];
+    k = 1.0f;
+    if (d.z > 0.0f) {
+        k = d.z / (p->x10 / p->x8);
+        if (k > 1.2f) k = 1.2f;
+        rot(&d.x, &d.z, ang);
+        o.x = p->x14;
+        o.y = p->x18;
+        o.z = p->x1c;
+        rotV(&o, a->x50);
+        o *= k;
+        o /= p->x8;
+        a->f233.a7 = 1;
+        a->x44 = 0;
+        a->x24 = d - o;
+    }
+    if (st != a->x1ac) setState(a, st, k);
+}
+void use_d(A *a, int t, u8 c, f32 f) { new O(a, t, c, f); }

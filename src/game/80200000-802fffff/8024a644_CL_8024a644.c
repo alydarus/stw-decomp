@@ -1,0 +1,17 @@
+/* CL_8024a644 @ 8024a644  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+#include "match/ctx.h"
+typedef struct E { int a; int h; int c; } E;
+typedef struct L { int p0; int cnt; E *arr; E **items; } L;
+extern int g2;
+void fn_80194014(int, int *, int);
+void fn_8024a644(L *l, int idx) {
+    E *e = &l->arr[idx]; int i; E **a; E *t;
+    fn_80194014(g2, &e->h, 1);
+    for (i = 0; i < l->cnt; i++) {
+        if (l->items[i] == e) {
+            l->cnt--;
+            if (i != l->cnt) { a = l->items; t = a[l->cnt]; a[l->cnt] = a[i]; l->items[i] = t; }
+            break;
+        }
+    }
+}

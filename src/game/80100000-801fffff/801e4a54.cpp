@@ -1,0 +1,157 @@
+/* 801e4a54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e4a54 */
+//CPP
+#include "match/ctx.h"
+
+/* 801e4a54 - AI brain update (PACE1218f clean rewrite, types and message-queue inlines from the exact sibling 801e47bc.cpp).
+   isA0()/canAct() follow the Is234()/Cant() bool idiom of the exact 80135100.cpp: the DOL materialises the bit test as a bool
+   (rlwinm; addic -1; subfe; clrlwi. at 0x801e500c), which MWCC keeps only when the inline gets a member expression, not a named pointer.
+   ready() is true when either control byte is set (DOL bne at 0x801e502c to li 1 at 0x801e5038); earlier drafts had the && form. */
+#include "match/ctx.h"
+struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Msg { union { f32 f; u8 b; } arg; u8 x4; char p5[3]; u8 isFree; u8 flag; int type; int listeners; };
+struct MsgQueue { Msg slot[10]; u32 pending; int wanted; char pd0[0xd5 - 0xd0]; s8 live; s8 write; };
+struct Brain { u8 x0; char p1[7]; MsgQueue q; char pe0[0x118 - 0xe0]; f32 dt; };
+struct Ctrl { char p0[0x1c]; u8 x1c; u8 x1d; };
+struct Player { char p0[0xc0]; Ctrl *xc0; int xc4; char pc8[0x30c - 0xc8]; Flags x30c; char p30d[3]; char x310[0xa]; s16 x31a; char p31c[4]; f32 x320; };
+struct Other { char p0[0xc0]; Ctrl *xc0; char pc4[0x234 - 0xc4]; Flags x234; };
+struct T { char p0[0x28]; Brain *x28; Player *x2c; char p30[8]; s16 x38; char p3a[2]; Other *x3c; char p40[4]; f32 x44; f32 x48; u16 x4c; u8 x4e; Flags x4f; u8 x50; };
+struct G { char p0[0x753]; Flags x753; };
+struct Settings { char p0[0x3c]; Flags x3c; };
+extern "C" {
+extern G D_80448bc0;
+extern Settings D_803cc540;
+extern f32 D_80360434[3];
+extern char D_80302cc0[];
+extern int sda_m6630;
+void fn_800a22a0(void *, s16);
+u8 fn_801ee234(Ctrl *);
+u8 fn_801edb18(Ctrl *);
+void fn_802556a0(G *, int);
+void fn_801e50b0(T *);
+int fn_80206120(int *, int);
+void fn_8007bad8(const char *, ...);
+void fn_8007bb7c(void);
+}
+static inline void freeMsg(MsgQueue *q, int type) {
+    for (int i = 0; i < 10; i++) {
+        Msg *m = &q->slot[i];
+        if (!m->isFree && m->type == type) {
+            m->isFree = 1;
+            m->type = 1;
+            m->flag = 0;
+            q->live--;
+            break;
+        }
+    }
+}
+static inline Msg *allocMsg(MsgQueue *q, int type) {
+    s8 i = q->write;
+    s8 start = i;
+    do {
+        Msg *m = &q->slot[i];
+        if (m->isFree) {
+            m->isFree = 0;
+            m->flag = 0;
+            m->listeners = 0;
+            m->type = type;
+            q->live++;
+            q->write = i + 1;
+            if (q->write == 10) q->write = 0;
+            return m;
+        }
+        i++;
+        if (i == 10) i = 0;
+    } while (i != start);
+    fn_8007bad8(D_80302cc0 + 0x172);
+    fn_8007bb7c();
+    return 0;
+}
+static inline Msg *postMsg(Brain *b, int type) {
+    MsgQueue *q = &b->q;
+    if (b->q.pending & type) freeMsg(q, type);
+    q->pending |= type;
+    return allocMsg(q, type);
+}
+static inline s8 count(MsgQueue *q) { if (q->pending & 2) return q->live; return 0; }
+static inline bool isA0(Player *a) { bool b = a->x30c.b0; return b; }
+static inline bool ready(Ctrl *c) {
+    bool r = 0;
+    if (c->x1d || c->x1c) r = 1;
+    return r;
+}
+static inline bool canAct(T *t) {
+    bool r = 0;
+    bool h = isA0(t->x2c);
+    if (!h) {
+        if (ready(t->x2c->xc0)) r = 1;
+    }
+    return r;
+}
+extern "C" void fn_801e4a54(T *t) {
+    int last = t->x4c;
+    Player *a = t->x2c;
+    if (last < a->x31a) fn_800a22a0(a->x310, (s16)((a->x31a - last) * 2));
+    t->x4c = t->x2c->x31a;
+    if (D_80448bc0.x753.b2 && t->x2c->xc0->x1c == 0 && !fn_801ee234(t->x2c->xc0)) fn_802556a0(&D_80448bc0, 0);
+    if (fn_801ee234(t->x2c->xc0)) t->x50 = 4;
+    Brain *b = t->x28;
+    b->q.wanted = 2;
+    if (count(&b->q)) fn_801e50b0(t);
+    if (t->x3c == 0) {
+        t->x38 = 0;
+        return;
+    }
+    t->x4f.b6 = 0;
+    u8 was = 0;
+    Ctrl *c = t->x3c->xc0;
+    if (c != 0) {
+        t->x4f.b6 = fn_801edb18(c);
+        if (t->x4f.b6) {
+            if (!t->x4f.b0) {
+                t->x4f.b0 = 1;
+                if (fn_80206120(&sda_m6630, 100) < t->x4e) {
+                    t->x4f.b1 = 1;
+                    t->x48 = 5.0f + (f32)fn_80206120(&sda_m6630, 20);
+                }
+            }
+            if (t->x4f.b1) {
+                if (t->x48 <= 0.0f) t->x4f.b6 = 0;
+                else t->x48 = t->x48 - t->x28->dt;
+            }
+        }
+        was = D_803cc540.x3c.b2;
+    }
+    if (was) D_803cc540.x3c.b3 = 1;
+    u8 n = 0;
+    if (fn_801edb18(t->x2c->xc0)) {
+        if (D_80360434[0] - t->x44 > 8.0f) n = 1;
+    }
+    if (!n) t->x4f.b3 = 0;
+    else t->x4f.b3 = 1;
+    if (t->x4f.b3 && t->x2c->x320 < 25.0f && !t->x2c->x30c.b0) {
+        if (fn_801edb18(t->x2c->xc0)) D_803cc540.x3c.b3 = 1;
+    } else if (!was) D_803cc540.x3c.b3 = 0;
+    if (D_803cc540.x3c.b3 && t->x4f.b3) {
+        Msg *m = postMsg(t->x28, 0x40);
+        m->arg.f = 2.5f;
+        m->flag = 1;
+    }
+    a = t->x2c;
+    if (a->xc4 == 0x38 && fn_801ee234(a->xc0)) {
+        t->x38 = 0;
+        b = t->x28;
+        if (b->x0 != 0) {
+            Msg *m = postMsg(b, 0x40000);
+            m->arg.b = 0;
+            m->x4 = 1;
+            m->flag = 1;
+        }
+        return;
+    }
+    if (t->x2c->xc0->x1c) {
+        t->x38 = 0x5a;
+        return;
+    }
+    if (canAct(t) && !t->x2c->x30c.b3 && D_803cc540.x3c.b3 && t->x2c->x320 < 9.0f && !t->x3c->x234.b0) t->x38 = 0x5a;
+    else t->x38 = 0;
+}

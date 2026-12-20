@@ -1,0 +1,40 @@
+/* 801542ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerSc */
+//CPP
+#include "match/ctx.h"
+
+#define ACT_ASM
+#include "match/FP/bitf1t/act1a.h"
+extern "C" V4 D_803a8a1c;
+extern float sda_m7e24;
+struct Ar { char p[0xcc]; V4 v[0x10]; float f1cc[8]; float f1ec[8]; };
+extern "C" Ar *fn_80155e18(void);
+struct D : Activity { signed char x10; D(Owner *o, signed char c); virtual void d0(); };
+D::D(Owner *o, signed char c) : Activity(o, 0x9e) {
+    o->f30c.b0 = 1;
+    o->f308.b2 = 0;
+    bf().b2 = 0;
+    bf().b1 = 0;
+    o->f234.b0 = 1;
+    o->x240 = 0;
+    o->f236.b6 = 1;
+    o->f233.b6 = 1;
+    o->f233.b7 = 0;
+    if (o->state != 0xe6) loop(o, 0xe6);
+    x10 = c;
+    {
+        float x, y, z, w;
+        z = D_803a8a1c.z - 0.5f * sda_m7e24;
+        x = o->v.x;
+        y = o->v.y;
+        w = o->v.w;
+        signed char i = x10;
+        Ar *a = fn_80155e18();
+        a->v[i].x = x;
+        a->v[i].y = y;
+        a->v[i].z = z;
+        a->v[i].w = w;
+        a->f1cc[i] = 10.0f;
+        a->f1ec[i] = 1000.0f;
+    }
+}
+void use_d(Owner *o, signed char c) { new D(o, c); }

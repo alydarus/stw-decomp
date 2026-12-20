@@ -1,0 +1,5 @@
+/* adjust_counts @ 800ab484  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+struct A { char pad[0x58]; s16 v[1]; };
+void fn_800ab484(struct A *p, u8 a, u8 b) { if (a < 0x13) p->v[a] = p->v[a] - 1; if (b < 0x13) p->v[b] = p->v[b] + 1; }

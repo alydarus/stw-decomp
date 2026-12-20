@@ -1,0 +1,10 @@
+/* FUN_80060e38 @ 80060e38  EXACT with GC/2.7 -O4,s -str pool (clone of template k2.cpp @ 80060d64) */
+#include "match/ctx.h"
+
+struct O { virtual void m0(); };
+extern "C" O *D_80359724[];
+extern "C" unsigned char sda13_m75c2;
+extern "C" void fn_80060e38(void) {
+    int i;
+    for (i = 0; i < sda13_m75c2; i++) D_80359724[i]->m0();
+}

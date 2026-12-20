@@ -1,0 +1,23 @@
+/* FUN_8024c780 @ 8024c780 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) update loop u16 */
+#include "match/ctx.h"
+u8 fn_8024d0d8(int, int, f32);
+/* item list with a 16-bit count at +6 and the item array at +0xc; finished items are swapped behind the end */
+struct List { char pad0[6]; u16 count; char pad8[4]; int *items; };
+
+void fn_8024c780(struct List *list, int arg, f32 dt)
+{
+    int i;
+    for (i = 0; i < list->count; i++) {
+        if (fn_8024d0d8(list->items[i], arg, dt) == 0) {
+            u16 last;
+            int item;
+            list->count = list->count - 1;
+            last = list->count;
+            if (last != i) {
+                item = list->items[last];
+                list->items[last] = list->items[i];
+                list->items[i] = item;
+            }
+        }
+    }
+}

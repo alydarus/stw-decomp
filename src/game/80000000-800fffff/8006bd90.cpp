@@ -1,0 +1,118 @@
+/* 8006bd90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006bd90 */
+//CPP
+#include "match/ctx.h"
+
+
+#include "match/ctx.h"
+/* Loads the map grid file: reads its size (big-endian), then the 40 x 40 cells, and notes the largest cell value. */
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+extern "C" void *memcpy(void *, const void *, u32);
+/* the buffer of a file */
+struct Buffer {
+    int x0;
+    char *start;
+    char *end;
+    char *pos;
+    int x10;
+    char *cur;
+    u8 x18;
+    char p19[3];
+    Buffer() { x0 = 0; x10 = 0; x18 = 0; }
+};
+/* a file read through its buffer (vtable 0x803115f0) */
+struct File : Buffer {
+    File() {}
+    ~File();    /* 0x8000ba74 */
+    virtual void v0();
+    virtual u8 open(char *, int);
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void read(void *, u32);
+    virtual void v6();
+    virtual void v7();
+    void Read(void *d, u32 n) {
+        if (cur + n >= end) {
+            u32 k = end - cur;
+            memcpy(d, cur, k);
+            cur += k;
+            if (n != k) read((char *)d + k, n - k);
+        } else {
+            memcpy(d, cur, n);
+            cur += n;
+        }
+    }
+    u8 OpenRead(char *name) { return open(name, 0); }
+    void Rewind() {
+        cur = pos;
+        if (cur < start || end <= cur) v7();
+    }
+};
+struct Str { char *p; };
+struct Disc { char p0[0x24]; char name[1]; };    /* name: the root folder */
+struct Cell { char p[0x110]; };
+struct Grid { Cell cell[0x28][0x28]; };
+extern "C" {
+void fn_8000ba74(File *, int);
+void fn_8000bbc8(File *);
+void fn_80007d68(Str *, const char *);
+char *fn_80008ab0(Str *);
+void fn_80007fb4(Str *, int);
+void fn_800718a0(Grid *);
+Disc *fn_80075154(char *);
+char *strcat(char *, const char *);
+char *fn_80268b30(u32, char *, char *, int, int);
+void fn_80268d78(char *);
+int fn_80070064(Cell *, char **);
+void fn_8006c798(void *, int, char *);
+}
+extern char D_803115f0[];
+extern char D_80361984[];
+extern char D_802ee728[];
+extern char D_803174d0[];
+extern int sda_m7354;
+/* copies s to d */
+static inline void StrCopy(char *d, const char *s) {
+    while ((*d++ = *s++) != 0);
+}
+extern "C" void fn_8006bd90(Grid *o) {
+    u32 n;    /* size of the data */
+    char *p;
+    Str tmp;
+    char path[0x100];
+    char *buf;
+    int max;
+    u32 i, j;
+    fn_800718a0(o);
+    if (fn_80075154(D_80361984)) StrCopy(path, fn_80075154(D_80361984)->name);
+    else StrCopy(path, D_802ee728 + 0x172);
+    strcat(path, D_802ee728 + 0x173);
+    File file;
+    fn_80007d68(&tmp, path);
+    file.OpenRead(fn_80008ab0(&tmp));
+    fn_80007fb4(&tmp, -1);
+    file.Read(&n, 4);
+    n = (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24);
+    if (n == 0) {
+        fn_8000bbc8(&file);
+        return;
+    }
+    n += 4;
+    p = fn_80268b30(n, D_803174d0, D_802ee728 + 0x18a, 0xd1, 0x40);
+    buf = p;
+    file.Rewind();
+    file.Read(p, n);
+    p += 4;
+    max = -1;
+    for (i = 0; i < 0x28; i++) {
+        for (j = 0; j < 0x28; j++) {
+            int v = fn_80070064(&o->cell[i][j], &p);
+            if (v > max) max = v;
+        }
+    }
+    fn_8006c798(&sda_m7354, max, D_802ee728 + 0x19f);
+    fn_80268d78(buf);
+    fn_8000bbc8(&file);
+}

@@ -1,0 +1,88 @@
+/* 800197dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFv */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+#include "match/G2/act3.h"
+extern "C" double atan2(double, double);
+struct G4 { float a, b, c, d, e; };
+extern G4 gG;
+static inline int rndi(float q) {
+    if (q >= 0.0f) return (int)(0.5f + q);
+    return (int)(q - 0.5f);
+}
+static inline float wrap(float v) { return v - 6.2831855f * rndi(v / 6.2831855f); }
+static inline float sq(double a) { return (float)a * (float)a; }
+static inline void seta(Owner *e, float a) {
+    if (e->x50 != a) e->x1c4 = 1;
+    e->x50 = a;
+}
+struct A : Activity {
+    int x10; float x14, x18, x1c, x20; float x24; float x28;
+    void f();
+};
+void A::f() {
+    x28 = x28 - gG.b;
+    if (x28 <= 0.0f) {
+        x10 = 3;
+        bf().b2 = 1;
+        bf().b1 = 1;
+    }
+    switch (x10) {
+    case 0:
+        {
+            Owner *o = owner;
+            if (o->f235.b2) {
+                x10 = 1;
+                loop(owner, 1);
+            } else {
+                {
+                    float a = (float)atan2(o->v.x - x14, o->v.z - x1c);
+                    Owner *p = owner;
+                    float d = wrap(a - p->x50);
+                    float rate = 4.0f * (p->x310->x10 * gG.b);
+                    if (d > rate) d = rate;
+                    else if (d < -rate) d = -rate;
+                    seta(owner, wrap(d + p->x50));
+                }
+                {
+                    V4 tv;
+                    V4 *t = &tv;
+                    V4 dv;
+                    V4 *d = &dv;
+                    Owner *q = owner;
+                    {
+                        float dy = q->v.y - x18;
+                        float dx = q->v.x - x14;
+                        float dz = q->v.z - x1c;
+                        t->x = dx;
+                        t->y = dy;
+                        t->z = dz;
+                    }
+                    *d = *t;
+                    if (sq(d->x) + sq(d->y) + sq(d->z) > x24) {
+                        x10 = 2;
+                        loop(owner, 0x1a);
+                    }
+                }
+            }
+            break;
+        }
+    case 2:
+        {
+            Owner *o = owner;
+            float a = (float)atan2(x14 - o->v.x, x1c - o->v.z);
+            Owner *p = owner;
+            float d = wrap(a - p->x50);
+            float rate = 4.0f * (p->x310->x10 * gG.b);
+            if (d > rate) d = rate;
+            else if (d < -rate) d = -rate;
+            seta(owner, wrap(d + p->x50));
+            break;
+        }
+    case 3:
+        break;
+    default:
+        break;
+    }
+}

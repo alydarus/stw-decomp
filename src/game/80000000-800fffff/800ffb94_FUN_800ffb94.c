@@ -1,0 +1,7 @@
+/* FUN_800ffb94 @ 800ffb94  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+u8 fn_800ffbcc(s32, s32);
+
+s32 fn_800ffb94(s32 arg0, s32 arg1) {
+    return fn_800ffbcc(arg1, arg0) == 0;
+}

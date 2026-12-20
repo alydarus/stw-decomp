@@ -1,0 +1,167 @@
+/* 8002fa08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002fa08 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef float f32;
+extern "C" double __frsqrte(double);
+extern "C" f32 D_804782E0[16];
+static inline f32 My_sqrtf(f32 x) {
+    const double _half = .5;
+    const double _three = 3.0;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        return (f32)(x * guess);
+    } else if (x < 0.0) {
+        return D_804782E0[0];
+    } else {
+        f32 tmp = x;
+        int bits = *(int *)&tmp;
+        int cls;
+        switch (bits & 0x7f800000) {
+        case 0x7f800000:
+            if (bits & 0x7fffff) cls = 1; else cls = 2;
+            break;
+        case 0:
+            if (bits & 0x7fffff) cls = 5; else cls = 3;
+            break;
+        default:
+            cls = 4;
+            break;
+        }
+        if (cls == 1) return D_804782E0[0];
+        return x;
+    }
+}
+struct V3 { f32 x, y, z; };
+struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); } };
+struct Bt { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
+struct Cam {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual V4 *pos();
+    virtual void w0();
+    virtual void w1();
+    virtual void w2();
+    virtual void fa8();
+};
+struct S;
+struct A {
+    char p0[0x14];
+    V4 pos;
+    char p24[0x50 - 0x24];
+    f32 x50;
+    char p54[0x1c4 - 0x54];
+    u8 x1c4;
+    char p1c5[0x239 - 0x1c5];
+    Bt x239;
+    char p23a[0x24c - 0x23a];
+    Bt x24c;
+    char p24d[0x254 - 0x24d];
+    int x254;
+    char p258[0x53c - 0x258];
+    S *x53c;
+    char p540[0x554 - 0x540];
+    int x554;
+};
+struct S {
+    char p0[0x1c];
+    Bt x1c;
+    char p1d[0x20 - 0x1d];
+    A *x20;
+    char p24[0x50 - 0x24];
+    void *x50;
+    u8 x54;
+    char p55[0x5c - 0x55];
+    Cam *x5c;
+    char p60[0x70 - 0x60];
+    int x70;
+};
+extern "C" int sda_m7030;
+extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
+extern "C" u8 fn_800ed2d4(int *, A *);
+extern "C" void fn_800ed284(int *, A *, int);
+extern "C" void fn_80048e18(A *, int);
+extern "C" void fn_800666ac(S *);
+extern "C" void fn_800440ec(A *, int, int);
+extern "C" double fn_802d1ea0(double, double);
+extern "C" void fn_80021bfc(Bt *, V3 *);
+extern "C" void fn_8002fa08(S *s) {
+    A *a = s->x20;
+    u8 ok = 0;
+    if (a->x24c.c || a->x24c.b) ok = 1;
+    if (!ok) return;
+    if (s->x54) {
+        if (a->x254 == 5) {
+            s->x5c->fa8();
+            if (!fn_800ed2d4(&sda_m7030, s->x20)) return;
+            fn_80048e18(s->x20, s->x70);
+            s->x1c.b = 0;
+            a = s->x20;
+            if (s->x50) a->x239.d = 1;
+            fn_800666ac(s);
+            if (s->x1c.b) return;
+            if (a->x53c != s) return;
+            fn_800440ec(a, a->x554, 1);
+        } else {
+            s->x5c->fa8();
+            fn_800ed284(&sda_m7030, s->x20, 0);
+        }
+        return;
+    }
+    {
+        V4 *p = s->x5c->pos();
+        V4 d = *p - a->pos;
+        f32 dx = d.x, dz = d.z, dy = d.y;
+        f32 ang = fn_802d1ea0(dx, dz);
+        f32 k;
+        V4 v;
+        A *b = s->x20;
+        if (b->x50 != ang) b->x1c4 = 1;
+        b->x50 = ang;
+        k = sda2_m7c6c * (sda2_m7c48 + My_sqrtf(sda2_m7c6c * (sda2_m7c68 - dy) / sda2_m7c64));
+        v.y = sda2_m7c44;
+        v.x = dx / k;
+        v.z = dz / k;
+        fn_80021bfc(&s->x20->x24c, (V3 *)&v);
+        s->x54 = 1;
+    }
+}

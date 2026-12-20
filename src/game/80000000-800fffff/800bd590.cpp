@@ -1,0 +1,43 @@
+/* 800bd590 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1WFv */
+//CPP
+#include "match/ctx.h"
+
+
+#include "match/ctx.h"
+
+
+
+typedef unsigned char u8;
+
+typedef unsigned int u32;
+
+extern "C" void fn_800a94a8(void *, void *);
+
+extern "C" void fn_800d19f8(void *);
+
+extern char D_8038b774[];
+
+struct W {
+
+    char p[0xcbc]; char x0cbc[0x1c54 - 0xcbc]; char *x1c54; u32 x1c58; u8 x1c5c;
+
+    void f();
+
+};
+
+void W::f() {
+
+    if (x1c5c) {
+
+        int i;
+
+        for (i = 0; (u8)i < x1c58; i++) fn_800a94a8(D_8038b774, x1c54 + ((i << 3) & 0x7f8));
+
+    }
+
+    fn_800d19f8(&p[0xcbc]);
+
+}
+
+
+

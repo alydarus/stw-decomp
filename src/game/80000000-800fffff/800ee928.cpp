@@ -1,0 +1,243 @@
+/* 800ee928 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__8FrontendFv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+/* what a menu item can be told; the order of the words in the menu scripts (UP, DOWN, ... at 0x802fa9ef) */
+enum Event { UP, DOWN, LEFT, RIGHT, TRIANGLE, CROSS, SQUARE, CIRCLE, START };
+/* the first pad */
+struct PadReader {
+    u8 SquarePressed();      /* 0x800ff9bc */
+    u8 CrossPressed();       /* 0x800ff978 */
+    u8 TrianglePressed();    /* 0x800ff934 */
+    u8 CirclePressed();      /* 0x800ff8f0 */
+    u8 StartPressed();       /* 0x800ff8ac */
+    u8 UpPressed();          /* 0x800ff860 */
+    u8 DownPressed();        /* 0x800ff814 */
+    u8 LeftPressed();        /* 0x800ff7c8 */
+    u8 RightPressed();       /* 0x800ff77c */
+    u8 UpHeld();             /* 0x800ff730 */
+    u8 DownHeld();           /* 0x800ff6e4 */
+    u8 LeftHeld();           /* 0x800ff698 */
+    u8 RightHeld();          /* 0x800ff64c */
+    float StickX();          /* 0x800ff59c */
+    float StickY();          /* 0x800ff548, down is positive */
+    float SecondStickY();    /* 0x800ff5f8 */
+};
+struct Vertex {
+    float x, y, z;
+    int size;                /* -1: not drawn */
+    void Hide();             /* 0x800ffa7c */
+    u8 IsShown();            /* 0x800ffa68 */
+};
+struct VertexBlock {
+    Vertex *vertex;
+    u16 count;
+    u16 first;
+    Vertex *First();         /* 0x800ffa88 */
+};
+/* the sprites of one texture, 16 vertices in a block */
+struct SpriteBatch {
+    char p0[8];
+    u16 vertexCount;
+    char pa[2];
+    VertexBlock *block;
+    u32 BlockCount() const { return (vertexCount + 15u) >> 4; }
+};
+struct BatchMap {
+    struct Iterator {
+        SpriteBatch *batch;
+        int x4, x8, xc, x10;
+        Iterator(const Iterator &);              /* 0x800f626c */
+        SpriteBatch *operator->();               /* 0x800f6264 */
+        void operator++();                       /* 0x800f61dc */
+        u8 operator!=(const Iterator &);         /* 0x800f6104 */
+    };
+    Iterator Begin();                            /* 0x800f62c8 */
+    Iterator End();                              /* 0x800f6154 */
+    char p0[4];
+};
+struct Renderer {
+    char p0[0xc];
+    void *list[1];                               /* one for each texture, number not known */
+    void Reset();                                /* 0x80220b98 */
+    void Begin();                                /* 0x800a9484 */
+    void Add(VertexBlock *);                     /* 0x800a94a8 */
+    void End();                                  /* 0x800a949c */
+};
+struct Menu {
+    void Tell(int event);                        /* 0x80101c00 */
+    void Update();                               /* 0x80101a40 */
+    void Place();                                /* 0x80101b1c */
+};
+struct MenuScreen {
+    char p0[0xc];
+    Menu *menu;
+    char p10[0x318 - 0x10];
+    BatchMap batches;
+};
+struct Input {
+    char p0[0xc4];
+    PadReader *Pad();                            /* 0x800ff5f0 */
+};
+struct Picture { char p0[4]; };
+struct Game {
+    char p0[2];
+    char x2[6];
+    Input input;
+    Picture picture;
+};
+struct Answer {
+    char p0[0xc];
+    virtual void v0();
+    virtual void Give(int, int);
+};
+extern "C" {
+extern Game D_80365d8c;
+extern Renderer D_8038b774;
+extern char D_80361bf8[];    /* the texts */
+extern struct Frontend *sda_m74e0;
+void fn_800ffb58(int red, int green, int blue);    /* colour of the time bar */
+void fn_80006b18();
+void fn_8007d1e4(Game *, int);
+void fn_8007d114(Game *);
+void fn_8007d20c(Game *, int);
+void fn_800f32c4();
+void fn_80076634(void *);
+u8 fn_801fdfec();
+void fn_801ad848();
+void fn_800f3534();
+void fn_80080908(Picture *, int);
+void fn_80080c20(Picture *);
+void fn_800ffa20(Game *);
+void fn_8015ea40();
+void fn_800ffa00(void *);
+}
+struct Frontend {
+    char p0[0xa4];
+    int leaving;
+    MenuScreen *screen;
+    u8 xac;
+    char pad[3];
+    int xb0;                  /* -1: the menu listens to the pad */
+    char pb4[4];
+    Answer *answer;           /* waits for what the player chose */
+    int choice, choice2;
+    char pc4;
+    u8 answerDelay;
+    u8 answerReady;
+    char pc7;
+    float scroll;             /* of a long text: up or down */
+    float stickX, stickY;     /* one frame ago */
+    u8 repeatDelay;
+    u8 repeated;              /* the direction held, plus 1; 0: none */
+    void Tell(int event) { screen->menu->Tell(event); }
+    /* a direction held: again after 50 frames, then every 10 */
+    void Repeat(u32 event) {
+        if (repeated != event + 1) {
+            repeated = event + 1;
+            repeatDelay = 50;
+        } else if (repeatDelay) {
+            repeatDelay--;
+        } else {
+            repeatDelay = 10;
+            Tell(event);
+        }
+    }
+    bool Update();
+};
+bool Frontend::Update() {
+    fn_800ffb58(0, 0xff, 0);
+    fn_80006b18();
+    fn_8007d1e4(&D_80365d8c, 0);
+    fn_8007d114(&D_80365d8c);
+    fn_800f32c4();
+    if (screen->menu) {
+        PadReader *pad = D_80365d8c.input.Pad();
+        if (xb0 == -1) {
+            if (pad->SquarePressed()) Tell(SQUARE);
+            if (pad->CrossPressed()) Tell(CROSS);
+            if (pad->TrianglePressed()) Tell(TRIANGLE);
+            if (pad->CirclePressed()) Tell(CIRCLE);
+            if (pad->StartPressed()) Tell(START);
+            if (pad->UpPressed()) Tell(UP);
+            else if (pad->DownPressed()) Tell(DOWN);
+            else if (pad->LeftPressed()) Tell(LEFT);
+            else if (pad->RightPressed()) Tell(RIGHT);
+            else if (pad->UpHeld()) Repeat(UP);
+            else if (pad->DownHeld()) Repeat(DOWN);
+            else if (pad->LeftHeld()) Repeat(LEFT);
+            else if (pad->RightHeld()) Repeat(RIGHT);
+            else if (pad->StickX() > 0.8f) {
+                if (stickX <= 0.8f) Tell(RIGHT);
+                else Repeat(RIGHT);
+            } else if (pad->StickX() < -0.8f) {
+                if (stickX >= -0.8f) Tell(LEFT);
+                else Repeat(LEFT);
+            } else if (pad->StickY() > 0.8f) {
+                if (stickY <= 0.8f) Tell(DOWN);
+                else Repeat(DOWN);
+            } else if (pad->StickY() < -0.8f) {
+                if (stickY >= -0.8f) Tell(UP);
+                else Repeat(UP);
+            } else {
+                repeated = 0;
+            }
+            scroll = pad->StickY();
+            if (scroll > -0.35f && scroll < 0.35f) {
+                scroll = pad->SecondStickY();
+                if (scroll > -0.35f && scroll < 0.35f) {
+                    if (pad->UpHeld()) scroll = -0.8f;
+                    else if (pad->DownHeld()) scroll = 0.8f;
+                    else scroll = 0.0f;
+                }
+            }
+            stickX = pad->StickX();
+            stickY = pad->StickY();
+        }
+        for (BatchMap::Iterator it = screen->batches.Begin(); it != screen->batches.End(); ++it) {
+            for (u32 i = 0; i < it->BlockCount(); i++) {
+                for (u32 k = 0; k < 16; k++) it->block[i].First()[k].Hide();
+            }
+        }
+        D_8038b774.Reset();
+        D_8038b774.Begin();
+        screen->menu->Update();
+        screen->menu->Place();
+        for (BatchMap::Iterator it = screen->batches.Begin(); it != screen->batches.End(); ++it) {
+            for (u32 i = 0; i < it->BlockCount(); i++) {
+                for (u32 k = 0; k < 16; k++) {
+                    if (it->block[i].First()[k].IsShown()) {
+                        D_8038b774.Add(&it->block[i]);
+                        break;
+                    }
+                }
+            }
+        }
+        fn_80076634(D_80361bf8);
+        D_8038b774.End();
+    }
+    if (!fn_801fdfec()) {
+        fn_801ad848();
+        if (answer) {
+            if (answerDelay) answerDelay--;
+            if (answerReady && !answerDelay) {
+                Answer *a = answer;
+                answer = 0;
+                a->Give(sda_m74e0->choice, sda_m74e0->choice2);
+            }
+        }
+    }
+    fn_800f3534();
+    fn_80080908(&D_80365d8c.picture, 0);
+    fn_80080c20(&D_80365d8c.picture);
+    fn_800ffa20(&D_80365d8c);
+    fn_8015ea40();
+    fn_800ffb58(0xff, 0xff, 0xff);
+    fn_800ffa00(D_80365d8c.x2);
+    fn_800ffb58(0xff, 0, 0);
+    fn_8007d20c(&D_80365d8c, 1);
+    return leaving == 0;
+}

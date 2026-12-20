@@ -1,0 +1,28 @@
+/* 80094c84 EXACT GC/2.7 -O4,s -str pool -RTTI off - worker FP func __dt__2DdFv */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+
+struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct S3 { virtual void a() = 0; }; struct S4 { virtual void a() = 0; }; struct S5 { virtual void a() = 0; };    /* 0 in vtable 0x80316C4C */
+struct D0 { void *q; char d[0x28]; };
+struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
+struct Y { ~Y(); char d[0xc]; };
+struct M { void f(); ~M(); char d[8]; };
+struct W { M m; ~W() {} };
+struct T { void clear(); char d[12]; };
+extern T *gArr;
+extern char tag[];
+void operator delete(void *, char *);
+extern void fn(void *, int);
+struct Dd : P, Y { W w; virtual void a(); virtual ~Dd(); };
+Dd::~Dd() {
+    w.m.f();
+    if (gArr) {
+        for (int i = 0; i < 5; i++) gArr[i].clear();
+        operator delete(gArr, tag);
+        gArr = 0;
+    }
+    fn(q, 1);
+}

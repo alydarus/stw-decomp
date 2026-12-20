@@ -1,0 +1,17 @@
+/* 800c8f80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17TextLine_800c8f80Fv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned int u32;
+void operator delete(void *);    /* 0x80268d78 */
+struct Texts { char p0[0x3c]; };    /* fonts and text databases, see 0x800765fc */
+extern "C" Texts D_80361BF8;
+extern "C" void fn_800765fc(Texts *, int handle, u32 font);    /* gives a text sprite back */
+struct TextLine_800c8f80 {
+    int x0[6];
+    int text;    /* a text sprite, -1: none */
+    ~TextLine_800c8f80();
+};
+TextLine_800c8f80::~TextLine_800c8f80() {
+    if (text != -1) fn_800765fc(&D_80361BF8, text, 0);
+}

@@ -1,0 +1,58 @@
+/* 802715cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802715cc */
+//CPP
+#include "match/ctx.h"
+
+/* 802715cc: makes a new object (constructor 8028dfd8) and fills it from a request: one number, four entries with
+   their names, and the name of the whole */
+#include "match/ctx.h"
+
+typedef unsigned int u32;
+extern "C" {
+extern char D_8033e328[], D_8030daf8[];
+void fn_8000540c(void *, int, u32);
+void *fn_80268b30(u32, char *, const char *, int, int);
+char *fn_802cd314(char *, const char *);
+}
+struct Name {
+    char text[0x32];
+    void Clear() { fn_8000540c(text, 0, 0x32); }
+    void Set(const char *s) { fn_802cd314(text, s); }
+};
+struct Request {
+    int x0;
+    u32 sample[4];
+    Name file[4];
+    Name name;
+    Request() {
+        x0 = 0;
+        name.Clear();
+        for (u32 i = 0; i < 4; i++) {
+            sample[i] = 0;
+            file[i].Clear();
+        }
+    }
+};
+struct Bank { char p0[0x38]; int x38; u32 sample[4]; int x4c; struct { int name, x4; } set[4]; int name; };
+struct BankRef { Bank *bank; };
+struct Strings { char p0[0x3c]; char *text; const char *At(int i) const { return text + i; } };
+extern "C" {
+void fn_8028e168(void *, Request *);
+void *fn_802715cc(Strings *s, BankRef *ref);
+}
+inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
+struct Loaded { char p[0x50]; Loaded(); };
+void *fn_802715cc(Strings *s, BankRef *ref) {
+    Bank *bank = ref->bank;
+    Request r;
+    Loaded *made = new Loaded;
+    r.x0 = bank->x38;
+    for (u32 i = 0; i < 4; i++) {
+        r.sample[i] = bank->sample[i];
+        if (r.sample[i] != 0) r.file[i].Set(s->At(bank->set[i].name));
+    }
+    r.name.Set(s->At(bank->name));
+    fn_8028e168(made, &r);
+    return made;
+}
+
+

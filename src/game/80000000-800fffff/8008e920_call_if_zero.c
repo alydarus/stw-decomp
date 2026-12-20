@@ -1,0 +1,5 @@
+/* call_if_zero @ 8008e920  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+int fn_8008e95c(char *, int, int);
+int fn_8008e920(char *p, int a, int b, int c) { switch (a) { case 0: return fn_8008e95c(p, b, c); } return 0; }

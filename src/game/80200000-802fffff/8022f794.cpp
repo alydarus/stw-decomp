@@ -1,0 +1,22 @@
+/* 8022f794 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();  virtual void f(); };
+struct O { char p0[0x34]; unsigned x34; W *x38; char p3c[0xc]; unsigned x48; u8 x4c; u8 x4d; char p4e[0xa]; unsigned *x58; unsigned x5c; };
+struct P { char p[0x158]; unsigned arr[1]; };
+extern "C" void fn_80066724(O *, int);
+extern "C" void fn(O *o) {
+    u8 i;
+    unsigned j;
+    o->x34 = o->x48;
+    o->x4c = o->x4d;
+    fn_80066724(o, 1);
+    if (o->x38) o->x38->f();
+    for (i = 0; i < o->x4d; i++) ((P *)o)->arr[i] = 0;
+    for (j = 0; j < o->x5c; j++) {
+        unsigned *p = o->x58;
+        if (p[j] >= o->x48) p[j] = p[j] - o->x48;
+    }
+}

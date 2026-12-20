@@ -1,0 +1,55 @@
+/* 8018dda4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5RiderFP9Character */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef short s16;
+typedef float f32;
+struct Vec4_8005aebc { f32 x, y, z, w; Vec4_8005aebc(); };    /* empty constructor 0x8005aebc */
+struct Character { char p0[0xc4]; int type; };
+struct FrameTask {    /* vtable 0x8032369C; all of them hang in one list */
+    FrameTask *next;
+    void *owner;
+    void (*call)(FrameTask *);
+    FrameTask(void *owner, void (*call)(FrameTask *));
+    virtual ~FrameTask();
+};
+extern FrameTask *sda_m7078;    /* the list */
+inline FrameTask::FrameTask(void *owner_, void (*call_)(FrameTask *)) : owner(owner_), call(call_) {
+    next = sda_m7078;
+    sda_m7078 = this;
+}
+struct Handle {
+    int x0, sound;
+    u8 x8 : 1, x8b : 7;
+    int xc;
+    Handle() { x0 = 0; sound = 0; x8 = 0; xc = 0; }
+};
+extern "C" {
+void fn_8018f0a0(FrameTask *);
+void *fn_8015e8dc(Character *, int kind);    /* a sound of the character */
+void fn_801806ac(Handle *, void *sound);     /* plays it */
+}
+struct Rider : FrameTask {    /* vtable 0x8032E478 */
+    f32 x10;
+    s16 x14;
+    char p16[10];
+    Handle handle;
+    Vec4_8005aebc point[8];
+    u8 xb0a : 1, xb0b : 1, xb0c : 1, xb0d : 1, xb0e : 4;
+    Rider(Character *c);
+    virtual ~Rider();    /* 0x8018dec0 */
+};
+Rider::Rider(Character *c) : FrameTask(c, fn_8018f0a0), x10(0.0f) {
+    xb0a = 0;
+    xb0b = 0;
+    xb0c = 0;
+    xb0d = 0;
+    if (((Character *)owner)->type == 9) {
+        x14 = 36;
+    } else {
+        void *sound = fn_8015e8dc(c, 48);
+        if (sound) fn_801806ac(&handle, sound);
+        x14 = 4;
+    }
+}

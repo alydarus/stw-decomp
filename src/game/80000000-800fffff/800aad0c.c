@@ -1,0 +1,29 @@
+/* 800aad0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800aad0c */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef struct { char name[0x180]; u8 b180; char p[0x1a0 - 0x181]; unsigned x1a0, x1a4; } O;
+extern void fn_800aaffc(O *, char *, int);
+int fn_800aad0c(O *o) {
+    char buf[0x400];
+    o->b180 = 0;
+    while (o->x1a4 != o->x1a0) {
+        fn_800aaffc(o, buf, 0x400);
+        if (buf[0] == '[') {
+            char c;
+            int j = 0;
+            int k = 1;
+            while ((c = buf[k]) != 0) {
+                if (c != ' ') {
+                    if (c == ']') {
+                        o->name[j] = 0;
+                        return 1;
+                    }
+                    o->name[j] = c;
+                    j++;
+                }
+                k++;
+            }
+        }
+    }
+    return 0;
+}

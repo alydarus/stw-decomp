@@ -1,0 +1,187 @@
+/* 801e1c5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e1c5c */
+#include "match/ctx.h"
+#include "match/ctx.h"
+#include "match/ctx.h"
+#include "match/B/ringm.h"
+typedef struct Ent {
+    float x0;
+    int x4;
+    u8 free;
+    u8 x9;
+    char pad[2];
+    int xc;
+    int x10;
+} Ent;
+typedef struct T {
+    Ent e[10];
+    u32 xc8;
+    int xcc;
+    char padd0[0xd5 - 0xd0];
+    u8 count;
+    s8 next;
+} T;
+typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
+typedef struct X { char p[0x24c]; BF x24c; } X;
+typedef struct A { char p[8]; T t; char pe0[0xfc - 0xe0]; X *xfc; char p100[0x118 - 0x100]; float x118; } A;
+typedef struct P { char p[0x50]; float x50; char p54[0x254 - 0x54]; int x254; char p258[0x320 - 0x258]; float x320; char p324[0x350 - 0x324]; u8 x350; char p351[0x444 - 0x351]; u8 x444; } P;
+typedef struct C { char p[0x234]; BF x234; char p235[0x23a - 0x235]; BF x23a; char p23b[0x310 - 0x23b]; char x310[0x564 - 0x310]; void *x564; char p568[4]; BF x56c; char p56d[0x5d1 - 0x56d]; BF x5d1; } C;
+typedef struct D { char p[0x450]; char x450[0x4fb - 0x450]; u8 x4fb; } D;
+typedef struct S { char p[0x24]; D *x24; char p28[4]; void *x2c; char p30[0x40 - 0x30]; char x40[0x50 - 0x40]; C *x50; char p54[0x65 - 0x54]; BF x65; BF x66; } S;
+typedef struct O {
+    char p[0x28];
+    A *x28;
+    P *x2c;
+    char p30[4];
+    S *x34;
+    char p38[4];
+    C *x3c;
+    char p40[4];
+    int x44;
+    float x48;
+} O;
+extern char D_80302ac0[];
+extern int sda_m6630;
+extern float sda2_m4b38;
+extern float sda2_m4ad8;
+extern float sda2_m4b24;
+extern float sda2_m4ad4;
+extern float sda2_m4ad0;
+extern float sda2_m4acc;
+extern float sda2_m4b1c;
+extern void fn_801e22b8(O *);
+extern void fn_801e2230(O *, int);
+extern void fn_800a1d80(void *, int);
+extern u8 fn_801ca6f4(P *, float, float, C *, float *);
+extern void fn_80127174(void *);
+extern void fn_8008c880(void *, void *, void *);
+extern float fn_80206100(int *);
+static inline s8 chk(A *a, int m) {
+    a->t.xcc = m;
+    return (a->t.xc8 & m) ? a->t.count : 0;
+}
+static inline void rel(T *t, int m) {
+    int k;
+    for (k = 0; k < 10; k++) {
+        Ent *en = &t->e[k];
+        if (!en->free && en->xc == m) {
+            en->free = 1;
+            en->xc = 1;
+            en->x9 = 0;
+            t->count--;
+            break;
+        }
+    }
+}
+static inline Ent *alloc(T *t, int m) {
+    s8 start = t->next;
+    s8 k = start;
+    do {
+        Ent *en = &t->e[k];
+        if (en->free) {
+            en->free = 0;
+            en->x9 = 0;
+            en->x10 = 0;
+            en->xc = m;
+            t->count++;
+            t->next = k + 1;
+            if (t->next == 10) t->next = 0;
+            return en;
+        }
+        k++;
+        if (k == 10) k = 0;
+    } while (k != start);
+    fn_8007bad8(D_80302ac0 + 0x1a2);
+    fn_8007bb7c();
+    return 0;
+}
+static inline u8 on(D *d) { return d->x4fb; }
+static inline u8 busy(C *c) {
+    u8 r = 0;
+    if (c->x564 != 0 && !c->x56c.b2) r = 1;
+    return r;
+}
+void fn_801e1c5c(O *o) {
+    if (chk(o->x28, 6)) fn_801e22b8(o);
+    if (o->x3c != 0 && o->x44 != 0) {
+        int k = o->x2c->x444;
+        if (k < 8) fn_800a1d80(o->x3c->x310, k);
+    }
+    switch (o->x44) {
+    case 1:
+        o->x48 -= o->x28->x118;
+        if (o->x48 <= 0.0f && o->x2c->x320 < sda2_m4ad8) {
+            A *a = o->x28;
+            T *t = &a->t;
+            Ent *e;
+            {
+                struct Ring *r_;
+                struct Slot *s_1;
+                s8 i_;
+                s8 st_;
+                s32 k_;
+                r_ = (struct Ring *)((char *)a + 8);
+                RING_POST((char *)a, 0x40, D_80302ac0 + 0x1a2, s_1)
+                e = (void *)s_1;
+            }
+            e->x0 = sda2_m4b24;
+            e->x9 = 1;
+            fn_801e2230(o, 2);
+        }
+        break;
+    case 2: {
+        float d = sda2_m4ad4;
+        if (o->x2c->x320 < sda2_m4ad8 && fn_801ca6f4(o->x2c, sda2_m4ad0, o->x2c->x50, o->x3c, &d)) {
+            fn_801e2230(o, 3);
+            o->x48 = sda2_m4b38;
+        } else {
+            fn_801e2230(o, 1);
+            if (d > sda2_m4b38) {
+                S *s = o->x34;
+                s->x65.b0 = 1;
+                s->x65.b1 = 1;
+                {
+                    u8 v;
+                    if (s->x66.b3) v = 1; else v = on(s->x24);
+                    if (v) return;
+                }
+                {
+                    C *c;
+                    char *q;
+                    s->x66.b3 = 0;
+                    q = s->x40;
+                    s->x66.b2 = 0;
+                    c = s->x50;
+                    if (c && c->x23a.b3) {
+                        s->x66.b2 = 1;
+                        fn_80127174(s->x2c);
+                    } else if (c && c->x234.b0 && !busy(c) && !c->x5d1.b2) {
+                        s->x66.b3 = 1;
+                    } else if (c) {
+                        fn_8008c880(s->x24->x450, q, c);
+                    }
+                }
+            }
+        }
+        break;
+    }
+    case 3:
+        break;
+    case 4: {
+        u8 ok = 1;
+        BF *b = &o->x28->xfc->x24c;
+        if (!b->b2 && !b->b1) ok = 0;
+        if (ok || o->x2c->x254 != 0xc0) {
+            float a, r;
+            fn_801e2230(o, 1);
+            a = sda2_m4acc * (float)o->x2c->x350;
+            r = fn_80206100(&sda_m6630);
+            r *= a;
+            o->x48 = sda2_m4b1c * a + sda2_m4b1c * r;
+        }
+        break;
+    }
+    case 5:
+    case 6:
+        break;
+    }
+}

@@ -1,4 +1,4 @@
-/* Ent_ACT_JOIN_SQUAD_vm7 @ 80176858  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5)
+/* Ent_MASTER_vm7 @ 80176858  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5)
  * Rewritten from its structural twin 801768e4 (src/game/80100000-801fffff/801768e4.c), in the earlier public revision e42a817. */
 #include "match/ctx.h"
 /* Only the address of the manager is needed. */
@@ -15,7 +15,7 @@ typedef struct {
     u32 *x1c;
     u32 x20;
 } S80176858;
-void Ent_ACT_JOIN_SQUAD_vm7(S80176858 *t) {
+void Ent_MASTER_vm7(S80176858 *t) {
     u32 i;
     if (t->x14) {
         Entity_set_enabled(EntityManager_get_entity_mapped(&D_8035b330, t->x14), 1);

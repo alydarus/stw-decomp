@@ -1,0 +1,91 @@
+/* 801f002c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f002c */
+#include "match/ctx.h"
+typedef float f32;
+typedef unsigned char u8;
+typedef unsigned int u32;
+extern double __frsqrte(double);
+extern f32 D_804782E0[16];
+static inline f32 My_sqrtf(f32 x) {
+    const double _half = .5;
+    const double _three = 3.0;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        return (f32)(x * guess);
+    } else if (x < 0.0) {
+        return D_804782E0[0];
+    } else {
+        f32 tmp = x;
+        int bits = *(int *)&tmp;
+        int cls;
+        switch (bits & 0x7f800000) {
+        case 0x7f800000:
+            if (bits & 0x7fffff) cls = 1; else cls = 2;
+            break;
+        case 0:
+            if (bits & 0x7fffff) cls = 5; else cls = 3;
+            break;
+        default:
+            cls = 4;
+            break;
+        }
+        if (cls == 1) return D_804782E0[0];
+        return x;
+    }
+}
+typedef struct V4 { f32 x, y, z, w; } V4;
+typedef struct O {
+    char p0[0x28];
+    f32 x28, x2c;
+    char p30[0xc];
+    V4 a, b, c;
+    u32 x6c, x70, x74;
+} O;
+extern void fn_801f02d4(O *, f32, f32, u8 *);
+extern f32 sda2_m4840;
+void fn_801f002c(O *o, f32 s) {
+    u8 flag;
+    f32 dx, dz, len, k, f, t, kk;
+    int nx, nz;
+    dx = o->x28 - s;
+    dz = o->x2c - s;
+    flag = 0;
+    fn_801f02d4(o, dx, dz, &flag);
+    o->b.x = o->a.x;
+    o->b.y = o->a.y;
+    o->b.z = o->a.z;
+    o->b.w = o->a.w;
+    t = o->b.x;
+    o->b.x = o->b.z;
+    o->b.z = -t;
+    len = My_sqrtf(o->b.x * o->b.x + o->b.z * o->b.z);
+    kk = sda2_m4840;
+    k = kk * s;
+    f = k / len;
+    o->b.x *= f;
+    o->b.z *= f;
+    o->c.x = o->b.x;
+    o->c.y = o->b.y;
+    o->c.z = o->b.z;
+    o->c.w = o->b.w;
+    t = o->c.x;
+    o->c.x = o->c.z;
+    o->c.z = -t;
+    if (flag) {
+        nz = kk * dz / k;
+        nx = kk * dx / k;
+        o->x74 = nz + 1;
+        o->x70 = nx + 1;
+    } else {
+        nx = kk * dx / k;
+        nz = kk * dz / k;
+        o->x74 = nx + 1;
+        o->x70 = nz + 1;
+    }
+    if (o->x74 > 3 && !(o->x74 & 1)) {
+        o->x74 = o->x74 - 1;
+    }
+    o->x6c = o->x70 * o->x74;
+}

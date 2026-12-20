@@ -1,0 +1,37 @@
+/* fn_801f3450 @ 801f3450  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* when fn_801f38d4 accepts the four floats at a2, they are copied to +0x10 and +0x26 is set; then the angle at
+   +0xac of the object at +0x20 is shifted by pi, wrapped by whole turns (rounded to nearest) and passed on */
+extern char D_43300000[];
+struct Vec801f3450 {
+    float x, y, z, w;
+};
+struct Target801f3450 {
+    char x0[0xac];
+    float angle;
+};
+struct Obj801f3450 {
+    char x0[0x10];
+    Vec801f3450 x10;
+    Target801f3450 *x20;
+    char x24[2];
+    unsigned char x26;
+};
+extern "C" void *fn_801f353c(Obj801f3450 *, int, int, float, float, float);
+extern "C" unsigned char fn_801f38d4(Obj801f3450 *, int, Vec801f3450 *);
+extern "C" void fn_801f3450(Obj801f3450 *obj, int arg, Vec801f3450 *v) {
+    int turns;
+    if (fn_801f38d4(obj, arg, v) != 0) {
+        obj->x26 = 1;
+        obj->x10.x = v->x;
+        obj->x10.y = v->y;
+        obj->x10.z = v->z;
+        obj->x10.w = v->w;
+    }
+    float a = 3.1415927f + obj->x20->angle;
+    if (a / 6.2831855f >= 0.0f) {
+        turns = (int)(0.5f + a / 6.2831855f);
+    } else {
+        turns = (int)(a / 6.2831855f - 0.5f);
+    }
+    fn_801f353c(obj, arg, 0, -(6.2831855f * (float)turns - a), 6.2831855f, a);
+}

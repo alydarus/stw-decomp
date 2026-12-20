@@ -15,19 +15,19 @@ void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
 
 struct Settings {
     int size, version, i08;
-    f32 f0c, f10, f14, f18;
+    f32 x0c, x10, x14, x18;
     int i1c, i20, i24, i28, i2c, i30, i34, i38;
-    f32 f3c;
+    f32 x3c;
     int i40, i44;
-    f32 f48;
+    f32 x48;
     int i4c;
-    f32 f50;
+    f32 x50;
     int i54;
-    f32 f58, f5c, f60;
+    f32 x58, x5c, x60;
     int i64, i68, i6c;
-    f32 f70;
+    f32 x70;
     int i74, i78, i7c, i80;
-    f32 f84;
+    f32 x84;
     int i88;
 
     void *operator new(unsigned long n) { return fn_80268b30(n, D_8032b3e8, D_802fe050 + 0x172, 0x33, 4); }
@@ -44,10 +44,10 @@ struct Settings {
         size = 0;
         version = 0;
         i08 = 1;
-        f0c = -10000.0f;
-        f10 = -10000.0f;
-        f14 = -10000.0f;
-        f18 = 0.0f;
+        x0c = -10000.0f;
+        x10 = -10000.0f;
+        x14 = -10000.0f;
+        x18 = 0.0f;
         i1c = 1;
         i34 = 0;
         i38 = 0;

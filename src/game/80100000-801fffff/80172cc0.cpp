@@ -1,0 +1,91 @@
+/* 80172cc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80172cc0__FP1AUi */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+struct Q { virtual char *name(); };
+struct C { char p0[4]; u16 x4; char p6[0x558 - 6]; Q *x558; };
+struct P { char p0[4]; u16 x4; char p6[0x14 - 6]; char x14[0x70 - 0x14]; u8 x70; char p71[7]; void *x78; void *x7c; struct { char p[0x1c]; void *x1c; } *x80; C *x84; Q **x88; char p8c[4]; s8 x90; };
+struct A { char p0[0x1c]; u8 x1c; char p1d[3]; u32 x20; u32 x24; char p28[0x38 - 0x28]; void *x38; char p3c[0x44 - 0x3c]; P **x44; char p48[4]; u8 *x4c; u32 x50; u32 x54; u32 x58; char p5c[5]; u8 x61; };
+extern "C" {
+extern char D_80358f58[];
+extern char D_8035b330[];
+extern char D_8038ca98[];
+extern char D_802fe2b0[];
+u8 fn_8005c600(void *, int);
+u8 fn_800ab524(void *, u8);
+void fn_80066724(P *, int);
+C *fn_8005bf10(void *, void *, void *);
+int fn_802cd17c(const char *, const char *);
+void fn_80044034(C *, s8, Q **);
+void fn_80044474(C *, P *, void *, int);
+void fn_80066f40(void *, void *, void *);
+}
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fe2b0
+   (a pointer table of the same 18 names survived, at 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static inline u8 hasFree(A *a) {
+    u32 i;
+    for (i = 0; i < a->x50; i++) {
+        if (a->x4c[i] == 0) return 1;
+    }
+    return 0;
+}
+static inline u32 firstFree(A *a) {
+    u32 i;
+    for (i = 0; i < a->x50; i++) {
+        if (a->x4c[i] == 0) return i;
+    }
+    return 0;
+}
+static inline u8 spawn(A *a) {
+    u32 i;
+    P *p;
+    Q *found;
+    u32 j;
+    if (!a->x1c) return 0;
+    if (a->x54 == a->x20) return 0;
+    if (a->x24 && a->x58 == a->x24) return 0;
+    if (!hasFree(a)) return 0;
+    if (!fn_8005c600(D_80358f58, 1)) return 0;
+    i = firstFree(a);
+    p = a->x44[i];
+    if (!fn_800ab524(D_8038ca98, p->x70)) {
+    fn_80066724(p, 1);
+    p->x7c = a;
+    p->x84 = fn_8005bf10(D_80358f58, p->x80->x1c, p->x14);
+    found = 0;
+    for (j = 0; j < p->x90; j++) {
+        Q *q = p->x88[j];
+        if (fn_802cd17c(q->name(), "") == 0) found = q;
+    }
+    if (p->x90) fn_80044034(p->x84, p->x90, p->x88);
+    p->x84->x558 = found;
+    p->x84->x4 = p->x4;
+    fn_80044474(p->x84, p, p->x14, 0);
+    if (p->x78) fn_80066f40(D_8035b330, p->x78, p);
+    a->x4c[i] = 1;
+    a->x54++;
+    a->x58++;
+    return 1;
+    }
+    return 0;
+}
+void fn_80172cc0(A *a, u32 n) {
+    u32 start = a->x54;
+    while (n--) {
+        if (!spawn(a)) a->x61 = 0;
+    }
+    if (a->x54 != start && a->x38) fn_80066f40(D_8035b330, a->x38, a);
+}

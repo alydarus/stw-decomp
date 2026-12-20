@@ -1,0 +1,90 @@
+/* 8026a3e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026a3e8__FP1TPP1S */
+//CPP
+#include "match/ctx.h"
+
+static const char *const pre_8030daf8[] = {
+"PIXEL_FORMAT_555 ",
+"PIXEL_FORMAT_565 ",
+"PIXEL_FORMAT_1555",
+"PIXEL_FORMAT_4444",
+"PIXEL_FORMAT_888 ",
+"PIXEL_FORMAT_8888",
+"PIXEL_FORMAT_X888",
+"PIXEL_FORMAT_GREY",
+"PIXEL_FORMAT_DXT1",
+"PIXEL_FORMAT_DXT2",
+"PIXEL_FORMAT_DXT3",
+"PIXEL_FORMAT_DXT4",
+"PIXEL_FORMAT_DXT5",
+"PIXEL_FORMAT_COUNT",
+"COMPRESSED_PIXEL_FORMAT_DXT1",
+"COMPRESSED_PIXEL_FORMAT_DXT3",
+"COMPRESSED_PIXEL_FORMAT_DXT5",
+"COMPRESSED_PIXEL_FORMAT_COUNT",
+"<",
+">",
+"=",
+"<=",
+">=",
+"!=",
+"+",
+"-",
+"*",
+"/",
+"KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+"GC_HW2_Release_Prefix.h"
+};
+typedef unsigned char u8;
+struct A { virtual ~A(); A() {} };
+struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
+struct L1 : B {
+    char pad14[8];
+    unsigned char m1c;
+    L1() { m1c = 0; *(int *)((char *)this + 0x18) = 0; *(int *)((char *)this + 0x14) = 0; }
+    virtual ~L1();
+};
+void *operator new(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long, void *p) { return p; }
+extern char D_8033E328[];
+struct L2 : L1 { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; L2() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~L2(); };
+struct P;
+struct L3 : L2 { char padz[0xb0 - 0x44]; L3() {} virtual ~L3(); void set(P *); };
+struct V4 { float x, y, z, w; };
+struct V3 { float x, y, z; };
+struct S { int x0, x4, x8; V3 pos; float x18; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int x70; int x74; int x78; float x7c, x80; V3 v84; int x90; };
+struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j, k, l, m, n, o, q; };
+extern char D_80361bf8[];
+int fn_8006af5c(char *, int);
+int fn_8007675c(char *, int, int);
+void fn_801cfc58(void *, int, int);
+struct T { char p[0x38]; int x38; int x3c; };
+L3 *fn_8026a3e8(T *self, S **argp) {
+    S *s = *argp;
+    P d;
+    V4 t, u;
+    d.c = s->x48 != 0;
+    d.d = s->x18;
+    d.e = s->x44;
+    d.f = s->x7c;
+    d.g = s->x80;
+    d.k = fn_8007675c(D_80361bf8, self->x3c + s->x78, fn_8006af5c((char *)self, s->x70));
+    d.h = s->x4c;
+    if (d.h == 1) d.h = 10;
+    d.i = s->x60;
+    d.j = s->x64;
+    d.l = s->x68;
+    t.x = s->pos.x; t.y = s->pos.y; t.z = s->pos.z;
+    d.a.x = t.x; d.a.y = t.y; d.a.z = t.z; d.a.w = t.w;
+    u.x = s->v84.x; u.y = s->v84.y; u.z = s->v84.z;
+    d.b.x = u.x; d.b.y = u.y; d.b.z = u.z; d.b.w = u.w;
+    d.m = s->x50;
+    d.n = self->x3c + s->x58;
+    d.o = s->x5c;
+    d.q = 0;
+    if ((unsigned)s->x8 >= 2) d.q = s->x90;
+    void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    L3 *o = new (p) L3;
+    o->set(&d);
+    fn_801cfc58(o, s->x38, self->x38 + s->x40);
+    return o;
+}

@@ -1,0 +1,51 @@
+/* 800e832c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Resume__10DebugPauseFv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+struct Display;
+struct Menus;
+struct Mission;
+/* state manager of the game (800db568) */
+struct GameState {
+    char p0[0x7c];
+    int state;
+    u8 IsOver() const { return state != 0 && state != 6; }
+};
+/* the debug menu (800e9d48); the items have their names in the table at 0x8031d160 */
+struct DebugMenu {
+    char p0[0x65];
+    u8 toggleUI;      /* item 61, "Toggle UI" */
+};
+extern "C" {
+extern GameState D_8038d3c8;
+extern Mission D_8038d9e0;
+extern DebugMenu D_803a64dc;
+extern u32 D_804575a0[];
+extern Menus *sda_m7500;
+extern Display *sda_m7504;
+void fn_800bdd98(Display *);
+void fn_800db564(GameState *);
+void fn_800e9b18(DebugMenu *);
+void fn_800d8450(Menus *);
+void fn_800dfbe8(Mission *);
+}
+/* stops the game for the debug menu */
+struct DebugPause {
+    u8 paused;
+    u8 x1;
+    u8 wasPaused;
+    u8 delay;
+    void Resume();
+};
+void DebugPause::Resume() {
+    if (paused) {
+        if (!D_804575a0[0] && !D_8038d3c8.IsOver() && !D_803a64dc.toggleUI) fn_800bdd98(sda_m7504);
+        fn_800db564(&D_8038d3c8);
+        fn_800e9b18(&D_803a64dc);
+        fn_800d8450(sda_m7500);
+        fn_800dfbe8(&D_8038d9e0);
+        paused = 0;
+    }
+}

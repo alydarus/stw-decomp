@@ -1,0 +1,114 @@
+/* 801f8010 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f8010 */
+//CPP
+#include "match/ctx.h"
+
+/* two points beside *from, at right angles to the line from -> to, and the end of the line (fn_801f8010 of the 801f8534 unit);
+   the three points go to fn_802014dc the first time and to fn_802015dc afterwards.
+   Unset read: V4(x, y, z) leaves w unset, so d.w stores an unset value both times (DOL 0x801f8094 stfs f5 and 0x801f83bc
+   stfs f28) and B(A) copies the unset A.w (DOL 0x801f81f4 lfs f0 0x48(r1), never stored).
+   Hit is the 0x20 byte result fn_8005f108 fills; its frame room is in the DOL (0x5c..0x7b, stwu -0x140). */
+struct V4 {
+    float x, y, z, w;
+    V4() {}
+    V4(float a, float b, float c) { x = a; y = b; z = c; }
+    V4(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+    V4 &operator+=(const V4 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+    V4 operator+(const V4 &o) const { return V4(x + o.x, y + o.y, z + o.z); }
+    V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
+};
+/* layout of 8005f108.cpp */
+struct Hit {
+    V4 pos;
+    int x10;
+    float x14;
+    short x18, x1a;
+    unsigned char x1c[4];
+};
+struct Grid;
+struct Unit;
+/* object inside D_803c76ec with its vtable pointer at 0x2c */
+struct VO {
+    char p0[0x2c];
+    virtual void f0();
+    virtual void f1(V4 *from, V4 *to);
+};
+struct S {
+    unsigned char x0;
+    char p1[3];
+    float x4;
+};
+struct Tm { char p0[4]; float x4; char p8[8]; };
+extern "C" {
+extern char D_803c76ec[];
+extern char D_803d6c24[];
+extern Tm D_80360434;
+extern Grid *sda_m7538;
+double fn_802d1ea0(double, double);
+double fn_802d17a8(double);
+double fn_802d1d10(double);
+unsigned char fn_8005f108(Grid *, float, V4 *, V4 *, Hit *, int, int);
+void fn_801f8534(V4 *out, S *, V4 *p, V4 *q, Unit **hit);
+void fn_802014dc(void *, V4 *, V4 *, V4 *);
+void fn_802015dc(void *, V4 *, V4 *, V4 *);
+void fn_800531f4(Unit *, int);
+void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to);
+}
+
+inline int Round(float x) {
+    int n;
+    if (x >= 0.0f) n = (int)(0.5f + x);
+    else n = (int)(x - 0.5f);
+    return n;
+}
+
+inline float Wrap(float a) { return a - 6.2831855f * (float)Round(a / 6.2831855f); }
+
+inline void RotY(V4 &v, float a) {
+    float ox = v.x;
+    float s = (float)fn_802d17a8(a);
+    float c = (float)fn_802d1d10(a);
+    v.x = v.x * s + v.z * c;
+    v.z = ox * -c + v.z * s;
+}
+
+void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to) {
+    Hit hit;
+    V4 d = *to - *from;
+    float heading = (float)fn_802d1ea0(d.x, d.z);
+    float left = 1.5707964f + heading;
+    float leftAng = Wrap(left);
+    float rightAng = Wrap(heading - 1.5707964f);
+    float backAng = Wrap(1.5707964f + left);
+
+    V4 p0(0.0f, 0.0f, 1.25f);
+    V4 p1(p0);
+    V4 back(0.0f, 0.0f, 0.5f);
+    RotY(p0, leftAng);
+    RotY(p1, rightAng);
+    RotY(back, backAng);
+    p0 += *from + back;
+    p1 += *from + back;
+
+    Unit *unit = 0;
+    V4 end(*to);
+    ((VO *)(D_803c76ec + 0xad4))->f1(eye, &end);
+    d = *to - *eye;
+    if (fn_8005f108(sda_m7538, 0.0f, eye, &d, &hit, 1, 0)) end = hit.pos;
+    V4 stop;
+    fn_801f8534(&stop, s, from, &end, &unit);
+    end = stop;
+
+    if (s->x0 == 0) {
+        s->x0 = 1;
+        fn_802014dc(D_803d6c24, &p0, &p1, &end);
+        s->x4 = -1.0f;
+    } else {
+        fn_802015dc(D_803d6c24, &p0, &p1, &end);
+    }
+    if (s->x4 <= 0.0f) {
+        if (unit != 0) fn_800531f4(unit, a);
+    } else {
+        s->x4 -= D_80360434.x4;
+    }
+}

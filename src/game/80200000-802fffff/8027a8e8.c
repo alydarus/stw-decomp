@@ -1,0 +1,60 @@
+/* 8027a8e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027a8e8 */
+#include "match/ctx.h"
+/* releases the buffers of the object (fn_802c2f6c: array delete with a destructor, fn_80268d78: free);
+   field names are address names; v20 holds 8-byte entries with an id at +4 */
+typedef struct 
+{
+  char pad0[8];
+  void *v8;
+  void *vc;
+  char pad10[0xc];
+  int count;
+  char *v20;
+  void *v24;
+  void *v28;
+} O;
+extern char D_8038b774[];
+void fn_802c2f6c(void *, void *);
+void fn_80268d78(void *);
+void fn_800a9508(void *, int);
+void fn_dtor1(void);
+void fn_dtor2(void);
+inline static void fn_8027a8e8_h(O *o, int z)
+{
+  int i;
+  if (o->v8)
+  {
+    fn_802c2f6c(o->v8, fn_dtor1);
+    o->v8 = 0;
+  }
+  if (o->vc)
+  {
+    fn_80268d78(o->vc);
+    o->vc = 0;
+  }
+  for (i = z; i < o->count; i++)
+    fn_800a9508(D_8038b774, ((u16 *)(o->v20 + i * 8))[2]);
+
+  if (o->v20)
+  {
+    fn_802c2f6c(o->v20, fn_dtor2);
+    o->v20 = 0;
+  }
+  if (o->v28)
+  {
+    fn_802c2f6c(o->v28, fn_dtor2);
+    o->v28 = 0;
+  }
+  if (o->v24)
+  {
+    fn_80268d78(o->v24);
+    o->v24 = 0;
+  }
+}
+
+void fn_8027a8e8(O *o)
+{
+  fn_8027a8e8_h(o, 0);
+}
+
+

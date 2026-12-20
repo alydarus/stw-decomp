@@ -1,0 +1,41 @@
+/* 8028801c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_8028801c */
+#include "match/ctx.h"
+/* t->o->v5f4 is a state number; v20 counts down by the frame time (dt of D_80360434), v24 counts up.
+   Field names are address names. */
+typedef struct { char pad0[0x5f4]; int state; } O;
+typedef struct { char pad0[0x14]; char v14[4]; } Target;
+typedef struct { char pad0[0x178]; char v178[4]; } World;
+typedef struct { int a; O *o; int b, c; Target *target; char pad14[0xc]; f32 timer; f32 time; char pad28[8]; s8 slot; u8 v31; u8 v32; } T;
+typedef struct { f32 a; f32 dt; f32 pad[2]; } TM;
+extern TM D_80360434;
+typedef struct { char pad0[0xe0]; f32 ve0; char pade4[0x1c]; } SE;
+extern SE D_8038d9e0[];
+extern World *g_world;
+void fn_800df73c(void *, int);
+void fn_800df710(void *, int);
+void fn_80281a38(void *, void *, int, int);
+void fn_8028801c(T *t) {
+    switch (t->o->state) {
+    case 0:
+    case 0x19:
+        t->time = t->time + D_80360434.dt;
+        if (t->slot != -1) D_8038d9e0[t->slot].ve0 = 6.0f * t->time;
+        break;
+    case 1:
+    case 3:
+        break;
+    case 2:
+        t->v31 += 2;
+        if (t->v31 >= 0x80) fn_800df73c(D_8038d9e0, t->v31);
+        else fn_800df710(D_8038d9e0, t->v31);
+        if (t->v32 == 0) {
+            t->timer = t->timer - D_80360434.dt;
+            if (t->timer <= 0.0f) {
+                t->v32 = 1;
+                fn_80281a38(g_world->v178, t->target->v14, 0, 0);
+            }
+        }
+        break;
+    }
+}
+

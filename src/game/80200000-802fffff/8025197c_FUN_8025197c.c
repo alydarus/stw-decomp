@@ -1,0 +1,39 @@
+/* FUN_8025197c @ 8025197c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+extern void * sda13_m7708;
+extern f32 sda13_m8000;
+extern char D_80448BC0[];
+extern char D_80449338[];
+u8 fn_80056a70(s32, s32);
+u8 fn_801edb18(s32);
+s32 fn_802562fc(s32, u16);
+s32 fn_8025197c(s32 arg0) {
+    char *temp_r4;
+
+    fn_802562fc(arg0, (*(u16 *)(D_80448BC0 + 1888)));
+    if ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+        return 0;
+    }
+    if ((u32) (*(u32 *)(((M2C_FIELD(arg0, s32 *, 0x10) * 4) + ((s32)D_80449338)))) >= 3U) {
+        return 0;
+    }
+    if (!(((u8) (*(u8 *)(D_80448BC0 + 1875)) >> 3U) & 1)) {
+        return 0;
+    }
+    if ((u16) (*(u16 *)(D_80448BC0 + 1856)) < 0xFU) {
+        return 0;
+    }
+    temp_r4 = sda13_m7708;
+    if (fn_80056a70(M2C_FIELD(temp_r4, s32 *, 0xBC), M2C_FIELD(temp_r4, s32 *, 0x5F4)) == 0) {
+        return 0;
+    }
+    if (fn_801edb18(M2C_FIELD(sda13_m7708, s32 *, 0xC0)) == 0) {
+        M2C_FIELD(arg0, u32 *, 0x14) = 0U;
+        return 0;
+    }
+    M2C_FIELD(arg0, u32 *, 0x14) = (u32) (M2C_FIELD(arg0, u32 *, 0x14) + 1);
+    if ((f32) M2C_FIELD(arg0, u32 *, 0x14) < ((10.0f) * sda13_m8000)) {
+        return 0;
+    }
+    return (*(u8 *)(D_80448BC0 + 242)) & 1;
+}

@@ -1,0 +1,159 @@
+/* 801bda40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Light__5BurnsFP9Charactersfi */
+//CPP
+#include "match/ctx.h"
+
+/* Puts a character on fire (or renews its burning): one entry in the table of burning characters.
+   The new entry is filled through one setter per field: the DOL indexes the table again for every field
+   and stores with an indexed address (stwx / stfsx / sthx / stbx from 0x801bdc34 to 0x801bdda4). */
+typedef unsigned char u8;
+typedef signed char s8;
+struct Kind {
+    char p0[0x77];
+    u8 x77a : 2, screams : 2, x77b : 4;
+    u8 x78a : 2, fireproof : 1, halfFire : 1, x78b : 4;
+};
+struct Character {
+    char p0[0x14];
+    char at[0xc0 - 0x14];
+    void *rider;
+    int kind;
+    char pc8[0x233 - 0xc8];
+    u8 x233a : 1, big : 1, x233b : 6;
+    char p234[5];
+    u8 x239a : 6, burning : 1, x239b : 1;
+    u8 x23aa : 6, gone : 1, x23ab : 1;
+    char p23b[0x310 - 0x23b];
+    Kind *type;
+    char p314[6];
+    short stagger;
+    char p31c[0xe50 - 0x31c];
+    char xe50[4];
+};
+struct Flags8 { u8 b[8]; };
+struct Link {    /* 0x801806ac links, 0x80180b20 places */
+    int x0;
+    void *x4;
+};
+struct Clock { float now; float step; float x8; };
+struct Random { int state; };
+extern "C" {
+extern Clock D_80360434;
+extern char *sda_m69c0;
+extern Random sda_m6630;
+u8 fn_801ee234(void *);
+int fn_80275374(char *, int, float, Character *, Flags8 *);    /* starts a sound */
+int fn_80206120(Random *, int top);
+void *fn_8015e8dc(Character *, int);
+void fn_801806ac(Link *, void *);
+void fn_80180b20(Link *, const void *);
+void fn_800e2d24(void *);
+}
+struct Burn {
+    Character *who;
+    int by;
+    float start;
+    float end;
+    float lit;
+    int sound;
+    short screamIn;
+    u8 x1a : 4, scream : 1, spread : 1, x1ae : 2;
+    char p1b;
+    int over;
+    Link flame;
+    char p28[8];
+    int Sound() { return sound; }
+    void PickTone() { x1a = fn_80206120(&sda_m6630, 8); }
+    void Light(Character *c) { fn_801806ac(&flame, fn_8015e8dc(c, 0x1d)); }
+    void Place(const void *at) {
+        if (flame.x4) fn_80180b20(&flame, at);
+    }
+    void SetSound(int s) { sound = s; }
+    void SetWho(Character *c) { who = c; }
+    void SetLit(float t) { lit = t; }
+    void SetEnd(float t) { end = t; }
+    void SetStart(float t) { start = t; }
+    void SetScreamIn(short t) { screamIn = t; }
+    void SetBy(int b) { by = b; }
+    void SetScream(int s) { scream = s; }
+    void SetScreamTone(int t) { x1a = t; }
+    void SetOver(int o) { over = o; }
+    void SetSpread(int s) { spread = s; }
+};
+struct Burns {
+    Burn burn[170];
+    s8 count;
+    char p1fe1[3];
+    int silent;
+    void Spread(Character *);    /* 0x801be3dc */
+    void Light(Character *who, short time, float length, int by);
+};
+void Burns::Light(Character *who, short time, float length, int by) {
+    int screamIn;
+    int scream;
+    int spread;
+    int i;
+    if (who->kind == 0x34 || who->gone) return;
+    if (who->rider && fn_801ee234(who->rider)) return;
+    screamIn = 6.99993f + time;
+    spread = 1;
+    scream = who->type->screams ? 0 : 1;
+    if (!who->big && who->type->fireproof) {
+        if (length < 10.0f) length = 10.0f;
+        screamIn = 0;
+        who->stagger = 1;
+    }
+    if (who->type->halfFire) {
+        length = 0.5f * length;
+        screamIn = 0;
+        scream = 0;
+    }
+    if (time < 0) {
+        screamIn = 0;
+        scream = 0;
+        spread = 0;
+    }
+    if (who->x239b) Spread(who);
+    if (who->burning) {
+        for (i = 0; i < count; i++) {
+            Burn *b = &burn[i];
+            if (b->over == 0 && b->who == who) {
+                if (length + D_80360434.now > b->end) {
+                    b->end = length + D_80360434.now;
+                    b->start = D_80360434.now;
+                    b->by = by;
+                }
+                return;
+            }
+        }
+        return;
+    }
+    {
+        Flags8 none;
+        none.b[0] = 0;
+        none.b[1] = 0;
+        none.b[2] = 0;
+        none.b[3] = 0;
+        none.b[4] = 0;
+        none.b[5] = 0;
+        none.b[6] = 0;
+        none.b[7] = 0;
+        burn[count].SetSound(fn_80275374(sda_m69c0 + 0x134, 0, -1.0f, who, &none));
+    }
+    if (burn[count].Sound() == -1) silent++;
+    burn[count].SetWho(who);
+    burn[count].SetLit(D_80360434.now);
+    burn[count].SetEnd(length + D_80360434.now);
+    burn[count].SetStart(D_80360434.now);
+    burn[count].SetScreamIn(screamIn);
+    burn[count].SetBy(by);
+    burn[count].SetScream(scream);
+    if (who->kind != 0 && (u8)scream) burn[count].PickTone();
+    else burn[count].SetScreamTone(0);
+    burn[count].SetOver(0);
+    burn[count].SetSpread(spread);
+    burn[count].Light(who);
+    burn[count].Place(who->at);
+    count++;
+    who->burning = 1;
+    if (who->big) fn_800e2d24(who->xe50);
+}

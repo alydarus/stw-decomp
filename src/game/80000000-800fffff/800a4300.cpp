@@ -1,0 +1,72 @@
+/* 800a4300 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a4300 */
+//CPP
+#include "match/ctx.h"
+
+/* Draws one step of entry i at the position of the model's bone matrix.
+   ORIGINAL READS UNSET VALUE: q.w is stored from a never-written FPR (DOL stfs f31, 0x14(r1) at 0x800a43d0; f31 is only
+   saved and restored) (fix for PC port: set w).
+   k: the DOL loads the 0.0f once in each arm (0x800a43f4, 0x800a4450) and uses it for the compare and as the argument. */
+typedef unsigned char u8; typedef signed char s8;
+struct W {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void *v42();
+};
+struct V4 { float x, y, z, w; void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
+struct M { float m[4][4]; };
+struct Q { char p0[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24]; };
+struct B { char p0[8]; float x8; };
+extern "C" M D_8038b718;
+extern "C" const float sda2_m6b80; /* 0.0f */
+struct E {
+    char p0[0xbc]; B *xbc; char pc0[0x188 - 0xc0]; Q *x188; M *x18c;
+    u8 moving(float k) const {
+        u8 r = 0;
+        if (xbc && xbc->x8 != k) r = 1;
+        return r;
+    }
+};
+struct O {
+    char p0[4]; E *x4; char p8[0x14 - 8]; W **x14; int x18; char p1c[0x2d - 0x1c]; u8 x2d;
+    M *bone() {
+        int idx;
+        E *e = x4;
+        if (e->x188 == 0) return &D_8038b718;
+        idx = e->x188->x624[9];
+        if (idx >= e->x188->x4) idx = e->x188->x624[0];
+        return &e->x18c[(u8)idx];
+    }
+};
+struct G { int x; char p[0x40]; };
+extern "C" {
+extern G D_803c76ec;
+extern int D_802f56c0[5];
+extern s8 sda_m72a9;
+extern u8 sda_m72aa;
+void fn_801b86f8(G *, V4 *, E *, void *, int, u8, u8 *, float);
+void fn_801b87d4(G *, V4 *, E *, W *, u8, u8 *, float);
+void fn_800a4300(O *o, int i);
+}
+void fn_800a4300(O *o, int i) {
+    float w;
+    V4 q;
+    if (!sda_m72a9) {
+        sda_m72aa = 0;
+        sda_m72a9 = 1;
+    }
+    if (++sda_m72aa == 5) sda_m72aa = 0;
+    void *r = o->x14[i]->v42();
+    M *m = o->bone();
+    q.set(m->m[0][3], m->m[1][3], m->m[2][3], w);
+    if (r) {
+        float k = sda2_m6b80;
+        fn_801b86f8(&D_803c76ec, &q, o->x4, r, D_802f56c0[sda_m72aa], o->x4->moving(k), &o->x2d, k);
+    } else {
+        float k = sda2_m6b80;
+        fn_801b87d4(&D_803c76ec, &q, o->x4, o->x14[i], o->x4->moving(k), &o->x2d, k);
+    }
+    o->x18++;
+}

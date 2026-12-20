@@ -1,0 +1,13 @@
+/* fn801f1e7c @ 801f1e7c  EXACT GC/2.7 -O4,s -str pool (worker H2) */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+extern const f32 sda2_m479c;
+void fn_80167edc(char *a, char *b, f32 *c, f32 *d, f32 e);
+void fn_801f1e7c(char *p, f32 *out) {
+    f32 tmp[4];
+    fn_80167edc(p + 0x98, p + 0x10, out, tmp, sda2_m479c);
+    out[0] = tmp[0];
+    out[1] = tmp[1];
+    out[2] = tmp[2];
+    out[3] = tmp[3];
+}

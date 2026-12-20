@@ -1,0 +1,68 @@
+/* 8012ed40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ed40 */
+//CPP
+#include "match/ctx.h"
+
+/* Block module: answers a kick or bash order (event 0x4000 in 8012d744). Xbox twin 0xb3530, same logic.
+   Special() takes a const Man * while the owner is a Man *: the DOL loads the record pointer again from the same register with no
+   store or call between (8012edf8, 8012ee48), but the owner only once (8012edf0); with equal types both loads are one (123 words, not 132).
+   Same kind of helper: has_24c_08(const Fighter *) of 8012fac0; 8012eaac is exact with this very helper too.
+   Start() is the tail of the function: guard tests that leave early, then the state change. Inlines of this shape are shared in the
+   AI modules: setstate() of 801327b0, 80132f84, 80133144, 801334f0 and body() of 801324e8, 8013264c begin with such tests; in 801334f0
+   the caller goes on after the early return (o->x54 = ..), so the tests belong to the inline. start() of 80130c50 (dodge module) is
+   the same step there. Where exactly the inline begins is not visible: any place after the last hit test gives the same code. */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Move { char p[0x61]; s8 cost; char p62[0x79 - 0x62]; F8 f79; F8 f7a; bool Guarded() const { return f7a.b0; } };
+struct Man {
+    char p[0x310]; Move *move; char p314[0x320 - 0x314]; float x320; char p324[0x352 - 0x324]; F8 f352;
+    bool Free() const { return f352.b0 || !move->f79.b7; }
+    bool Can() const { return move->f79.b7 || move->f7a.b0; }
+};
+struct Hit { char p[6]; u16 time; };
+struct Lock { char p[0x2c]; Hit *hit; };
+struct Mode { char p[0x11c]; int x11c; };
+struct Attack {
+    char p[0x28]; Mode *x28; Man *man; Lock *x30; char p34[0x44 - 0x34]; Hit *hit; int time; char p4c[0x60 - 0x4c]; float start;
+    char p64[0x70 - 0x64]; int x70; F8 f74; F8 f75;
+};
+extern "C" {
+void fn_8012e9ec(Attack *, Hit *, int);
+u8 fn_8003aee0(Man *, Hit *, float);
+void fn_8012ef50(Attack *, float);
+void fn_8012dc28(Attack *);
+void fn_8012ed40(Attack *o, Hit *hit, int force);
+}
+static inline bool Special(const Man *m) { return m->move->Guarded() && m->Free(); }
+static inline void Start(Attack *o, Hit *hit, int force) {
+    Man *man = o->man;
+    if (!man->Can()) return;
+    if (!force) {
+        if (!(man->x320 < 20.25f)) return;
+        if (o->x28->x11c != 1) return;
+    }
+    o->f75.b0 = Special(man);
+    o->f74.b3 = 1;
+    o->start = -1.0f;
+    o->f74.b2 = 0;
+    o->f74.b5 = 1;
+    o->hit = hit;
+    if (hit) o->time = hit->time;
+    o->f75.b2 = o->f75.b0 && o->man->f352.b0;
+    o->f74.b7 = 1;
+    fn_8012ef50(o, 2.0f);
+    fn_8012dc28(o);
+}
+void fn_8012ed40(Attack *o, Hit *hit, int force) {
+    if (o->man->f352.b0 && !o->man->move->f7a.b0) return;
+    if (!hit) hit = o->x30->hit;
+    if (!hit) return;
+    if (o->f74.b3) {
+        fn_8012e9ec(o, hit, o->x70);
+        o->f74.b7 = 1;
+        return;
+    }
+    if (!force && hit != o->x30->hit && !fn_8003aee0(o->man, hit, 0.0f)) return;
+    Start(o, hit, force);
+}

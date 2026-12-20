@@ -1,0 +1,101 @@
+/* 802708cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802708cc__FiPP1S */
+//CPP
+#include "match/ctx.h"
+
+
+static const char *const pre_8030daf8[] = {
+"PIXEL_FORMAT_555 ",
+"PIXEL_FORMAT_565 ",
+"PIXEL_FORMAT_1555",
+"PIXEL_FORMAT_4444",
+"PIXEL_FORMAT_888 ",
+"PIXEL_FORMAT_8888",
+"PIXEL_FORMAT_X888",
+"PIXEL_FORMAT_GREY",
+"PIXEL_FORMAT_DXT1",
+"PIXEL_FORMAT_DXT2",
+"PIXEL_FORMAT_DXT3",
+"PIXEL_FORMAT_DXT4",
+"PIXEL_FORMAT_DXT5",
+"PIXEL_FORMAT_COUNT",
+"COMPRESSED_PIXEL_FORMAT_DXT1",
+"COMPRESSED_PIXEL_FORMAT_DXT3",
+"COMPRESSED_PIXEL_FORMAT_DXT5",
+"COMPRESSED_PIXEL_FORMAT_COUNT",
+"<",
+">",
+"=",
+"<=",
+">=",
+"!=",
+"+",
+"-",
+"*",
+"/",
+"KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+"GC_HW2_Release_Prefix.h"
+};
+typedef unsigned char u8;
+struct V4 { float x, y, z, w; };
+struct S { char p0[0x38]; void *x38; float x3c, x40, x44; void *x48; int x4c; float x50; };
+struct A { virtual ~A(); A() {} };
+struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
+struct C : B {
+    V4 x14;
+    u8 x24;
+    void *x28;
+    int x2c;
+    char p30[0x14];
+    float x44;
+    float x48;
+    u8 x4c;
+    u8 x4d;
+    char p4e[6];
+    C() {}
+    void init(S *s) {
+        void *p;
+        bool f;
+        V4 t;
+        p = s->x48;
+        f = false;
+        if (p == 0) {
+            t.x = 0.0f;
+            t.y = t.x;
+            t.z = t.x;
+            f = true;
+            p = s->x38;
+        } else {
+            t.x = s->x3c;
+            t.y = s->x40;
+            t.z = s->x44;
+        }
+        int k;
+        float r;
+        k = s->x4c;
+        r = s->x50;
+        x14.x = t.x;
+        x14.y = t.y;
+        x14.z = t.z;
+        x14.w = t.w;
+        x28 = p;
+        x24 = f;
+        x44 = r;
+        x4c = (r == 0.0f);
+        x4d = 0;
+        x48 = 0.0f;
+        x2c = k;
+    }
+    virtual ~C();
+};
+void *operator new(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long, void *p) { return p; }
+extern char D_8033E328[];
+C *fn_802708cc(int a, S **pp) {
+    S *s;
+    void *m;
+    s = *pp;
+    m = operator new(0x54, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    C *c = new (m) C();
+    c->init(s);
+    return c;
+}

@@ -1,0 +1,131 @@
+/* 8001d9ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3OwniiPC2V4 */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+/* Constructor of a follow action (base vtable 80311958, own vtable 8031191c; same Base as 8000ec30): starts the
+   owner's animation k, turns the offset point by the angle from the owner to the target, raises it and hands it on.
+   ORIGINAL READS UNSET VALUE: x24.w gets `ang` before the angle is computed (stfs f31, 0x30 at 8001dbb8, atan2 call
+   after it); fix for PC port: pass 0.0f. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+struct V4 {
+    f32 x, y, z, w;
+    void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
+    void add(f32 a, f32 b, f32 c) { x += a; y += b; z += c; }
+    void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
+};
+struct LV { f32 x, y, z; };
+struct R { char p0[0x28]; f32 x28; char p2c[0xc]; f32 x38; };
+struct RT { char p0[0xc]; R *e[1]; };
+extern "C" void fn_8007b3ec(void *);
+extern "C" void fn_800abb38(void *, void *);
+extern "C" void fn_8003bccc(void *, LV *, f32);
+extern "C" double fn_802d1ea0(double, double);
+extern "C" double fn_802d17a8(double);
+extern "C" double fn_802d1d10(double);
+extern "C" void fn_8005fe0c(int, V4 *);
+extern int sda_m7538;
+struct Own {
+    char p0[0x14];
+    f32 x14, x18, x1c;
+    char p20[0x50 - 0x20];
+    f32 x50;
+    char p54[0xe0 - 0x54];
+    char xe0[0x188 - 0xe0];
+    RT *x188;
+    char p18c[0x194 - 0x18c];
+    int x194;
+    f32 x198, x19c, x1a0, x1a4;
+    int x1a8;
+    int x1ac;
+    u8 k0 : 1, k1 : 1, k2 : 1, k3 : 1, k4 : 1, k5 : 1, k6 : 1, k7 : 1;
+    char p1b1[0x1c4 - 0x1b1];
+    u8 x1c4;
+    char p1c5[0x236 - 0x1c5];
+    u8 n0 : 1, n1 : 1, n2 : 1, n3 : 1, n4 : 1, n5 : 1, n6 : 1, n7 : 1;
+    char p237[3];
+    u8 m0 : 1, m1 : 1, m2 : 1, m3 : 1, m4 : 1, m5 : 1, m6 : 1, m7 : 1;
+    char p23b[0x2e4 - 0x23b];
+    V4 x2e4;
+    char p2f4[0x308 - 0x2f4];
+    u8 r0 : 1, r1 : 1, r2 : 1, r3 : 1, r4 : 1, r5 : 1, r6 : 1, r7 : 1;
+    char p309[3];
+    u8 q0 : 1, q1 : 1, q2 : 1, q3 : 1, q4 : 1, q5 : 1, q6 : 1, q7 : 1;
+    void start(int id, f32 d) {
+        if (k0) fn_8007b3ec(xe0);
+        x1ac = id;
+        x198 = d;
+        x19c = 1.0f;
+        x194 = (int)(x198 / 0.05f);
+        k0 = 1;
+        x1a0 = x198;
+        x1a8 = x194 + 2;
+        f32 tt = 0.05f * (f32)x1a8;
+        x1a4 = tt - x1a0;
+        fn_800abb38(xe0, xe0);
+    }
+};
+struct Base {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
+    Own *x4;
+    int x8;
+    virtual ~Base();
+    Base(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+};
+struct Der : Base {
+    int x10;
+    V4 x14;
+    V4 x24;
+    int x34;
+    u8 x38;
+    int x3c;
+    int x40;
+    u8 g0 : 1, g1 : 1, g2 : 1, g3 : 1, g4 : 1, g5 : 1, g6 : 1, g7 : 1;
+    int x48;
+    virtual ~Der();
+    Der(Own *o, int k, int m, const V4 *v);
+};
+extern "C" void fn_8001e704(Der *, V4 *);
+Der::Der(Own *o, int k, int m, const V4 *v) : Base(o, 0x6a), x3c(0), x40(0), g0(0), x48(0) {
+    f32 ang;
+    o->q5 = 1;
+    f2 = 0;
+    f1 = 0;
+    x38 = 0;
+    x34 = m;
+    x10 = k;
+    x14 = *v;
+    o->start(k, 0.0f);
+    o->n5 = 1;
+    o->m5 = 0;
+    {
+        LV l;
+        R *r = o->x188->e[o->x1ac];
+        fn_8003bccc(o->xe0, &l, r->x38);
+        x24.set(0.0f, 0.0f, -(l.z + r->x28), ang);
+    }
+    {
+        f32 dx, dz;
+        dz = x14.z;
+        dz -= o->x1c;
+        dx = x14.x - o->x14;
+        ang = fn_802d1ea0(dx, dz);
+    }
+    {
+        f32 x = x24.x;
+        f32 c = fn_802d17a8(ang);
+        f32 s = fn_802d1d10(ang);
+        x24.x = x24.x * c + x24.z * s;
+        x24.z = x * -s + x24.z * c;
+    }
+    x24.add(x14);
+    x24.add(0.0f, 0.2f, 0.0f);
+    fn_8005fe0c(sda_m7538, &x24);
+    o->x2e4 = x24;
+    o->r2 = 1;
+    if (o->x50 != ang) o->x1c4 = 1;
+    o->x50 = ang;
+    fn_8001e704(this, &x24);
+}

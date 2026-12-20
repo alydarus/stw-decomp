@@ -1,0 +1,28 @@
+/* 80255178 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80255178 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct V { virtual void d(int); };
+/* abstract base: the DOL table 8031c3d0 holds 0 in the destructor slot (+8), as CodeWarrior writes for a pure virtual */
+struct B { virtual ~B() = 0; char p[0x1c]; };
+inline B::~B() {}
+struct D : B { virtual ~D() {} };
+struct O { char p[0xc8]; V **xc8; unsigned xcc; char pd0[0x738 - 0xd0]; D *x738; unsigned x73c; };
+extern "C" void fn_80255178(O *o) {
+    u8 i;
+    for (i = 0; i < o->xcc; i++) {
+        V *x = o->xc8[i];
+        if (x) {
+            if (x) x->d(1);
+            o->xc8[i] = 0;
+        }
+    }
+    while (o->xcc != 0) o->xcc--;
+    while (o->x73c != 0) {
+        D *e;
+        o->x73c--;
+        e = &o->x738[o->x73c];
+        e->D::~D();
+    }
+}

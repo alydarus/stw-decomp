@@ -1,0 +1,58 @@
+/* 800173d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+//CPP
+#include "match/ctx.h"
+
+// variant 11: t.z = o->v2e4.z - o->v.z;      / if (x18 != o->state) loop(o, x
+// variant 1: int st;     int st0;
+#include "match/G2/act3.h"
+extern "C" double atan2(double, double);
+extern float fdt(float *);
+static inline int rndi(float q) {
+    if (q >= 0.0f) return (int)(0.5f + q);
+    return (int)(q - 0.5f);
+}
+static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
+struct A : Activity {
+    float x10; char p14[4]; int x18; unsigned char x1c, x1d, x1e;
+    int pick();
+    void f();
+};
+void A::f() {
+    Owner *o2;
+    int s;
+    Owner *o;
+    x1d = 1;
+    int st0;
+    int st;
+    st0 = owner->state;
+    st = st0;
+    if (st0 < 3 || st0 > 10) st = pick();
+    {
+        float tt[4]; V4 &t = *(V4 *)tt;
+        float dd[4]; V4 &d = *(V4 *)dd;
+        float ang = 0.0f;
+        if (x1c) {
+            ang = wrap(x10 - owner->x50, 6.2831855f);
+        } else {
+            o = owner;
+            t.z = o->v2e4.z - o->v.z;
+    t.y = o->v2e4.y - o->v.y;
+    t.x = o->v2e4.x - o->v.x;
+            d = t;
+            o->x2fc = (float)atan2(d.x, d.z);
+            ang = o->x300 = wrap(o->x2fc - o->x50, 6.2831855f);
+        }
+        if (fdt(&ang) < 0.08726646f) {
+            bf().b2 = 1;
+            bf().b1 = 1;
+            if (!x1e) {
+                o = owner;
+                s = x18;
+                if (s != o->state) loop(o, s);
+            }
+        } else if (st != st0 && (x1e || st != 0)) {
+            o2 = owner;
+            loopS(o2, st, 2.0f);
+        }
+    }
+}

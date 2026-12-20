@@ -1,0 +1,17 @@
+/* TacticalModule_ctor @ 800e7f14 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+extern "C" {
+void fn_800e7fe0();
+void fn_800e8000();
+void fn_800e8020();
+void fn_800e8040();
+void fn_800e8060();
+extern char D_80320000[]; extern char D_8031CCF0[];
+void fn_801368c4(void *, int, int, int, int);}
+typedef void (*FP)();
+struct A { virtual ~A(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
+    A() { f0 = fn_800e8060; z = fn_800e8040; f1 = fn_800e8020; f2 = fn_800e8000; f3 = fn_800e7fe0; n = 2; } };
+struct B : A { int p20; int a24; int a28, a2c, a30, a34; short s38; unsigned char c3a; int a3c, a40;
+    B(int a, int b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B(); };
+struct C : B { 
+    C(int a, int b, int c, int d); virtual ~C(); };
+C::C(int a, int b, int c, int d) : B(a, b, c, d) { fn_801368c4(this, a, b, c, d); }

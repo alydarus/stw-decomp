@@ -1,0 +1,168 @@
+/* 8005b5ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005b5ac */
+#include "match/ctx.h"
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef struct { void *a[10]; u8 x28; } C;
+typedef struct { char p0[0x24]; void *arr[0x20]; u32 xa4; C *xa8[0x55]; int x1fc[0x55]; } O;
+extern char D_80316af8[];
+extern char D_8034df78[];
+extern void *fn_80268b30(int, char *, const char *, int, int);
+extern void *fn_800910f0(void *);
+extern void *fn_800920dc(void *);
+extern void *fn_80092bc4(void *);
+extern void *fn_80093604(void *);
+extern void *fn_80093b04(void *, int, int);
+extern void *fn_800942a0(void *, int);
+extern void *fn_80094a38(void *, int);
+extern void *fn_80094f78(void *, int, int);
+extern void *fn_80095504(void *);
+extern void *fn_800959b4(void *);
+extern void *fn_80096084(void *, int);
+extern void *fn_80096528(void *);
+extern void *fn_80096ca4(void *);
+extern void *fn_80097504(void *, int, int);
+extern void *fn_80097b68(void *, int, int, int);
+extern void *fn_80098304(void *, int, int, int);
+extern void fn_80060c50(void *);
+extern void fn_8003c3dc(char *, void *);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec560
+   (a pointer table of the same 18 names survived, at 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* text of the functions that come before this one in the file, in pool order from 0x802ec6d2 */
+static const char *earlierText[1] = {
+    "GC_HW2_Release_Prefix.h",
+};
+#define new_(n) fn_80268b30(n, D_80316af8, "GC_HW2_Release_Prefix.h", 0x33, 4)
+void fn_8005b5ac(O *o, u32 type, int flag) {
+    void *p;
+    u32 k;
+    if (!flag) return;
+    switch (type) {
+    case 0:
+        p = new_(0x5b64);
+        if (p) p = fn_800910f0(p);
+        o->arr[0] = p;
+        break;
+    case 1: case 38: case 39: case 67: case 68: case 69:
+        p = new_(0x27c);
+        if (p) p = fn_80094a38(p, type);
+        o->arr[o->xa4] = p;
+        break;
+    case 10:
+        p = new_(0x280);
+        if (p) p = fn_800959b4(p);
+        o->arr[o->xa4] = p;
+        break;
+    case 22:
+        p = new_(0x6c);
+        if (p) p = fn_800942a0(p, 0x16);
+        o->arr[o->xa4] = p;
+        break;
+    case 32:
+        p = new_(0x6c);
+        if (p) p = fn_80093b04(p, 0x20, 0);
+        o->arr[o->xa4] = p;
+        break;
+    case 26:
+        p = new_(0xf54);
+        if (p) p = fn_80096084(p, flag);
+        o->arr[o->xa4] = p;
+        break;
+    case 57:
+        p = new_(0x4a4);
+        if (p) p = fn_80096528(p);
+        o->arr[o->xa4] = p;
+        break;
+    case 63: case 72:
+        p = new_(0x280);
+        if (p) p = fn_80094f78(p, type, flag);
+        o->arr[o->xa4] = p;
+        break;
+    case 52:
+        p = new_(0xb54);
+        if (p) p = fn_80096ca4(p);
+        o->arr[o->xa4] = p;
+        break;
+    case 16:
+        p = new_(0x24b4);
+        if (p) p = fn_80092bc4(p);
+        o->arr[o->xa4] = p;
+        break;
+    case 56:
+        p = new_(0x1188);
+        if (p) p = fn_800920dc(p);
+        o->arr[o->xa4] = p;
+        break;
+    case 53:
+        p = new_(0x1a34);
+        if (p) p = fn_80093604(p);
+        o->arr[o->xa4] = p;
+        break;
+    case 76:
+        p = new_(0x7c8);
+        if (p) p = fn_80097504(p, type, 0);
+        o->arr[o->xa4] = p;
+        break;
+    case 9:
+        p = new_(0x6b0);
+        if (p) p = fn_80095504(p);
+        o->arr[o->xa4] = p;
+        break;
+    case 47:
+        p = new_(0x6c);
+        if (p) p = fn_80093b04(p, type, 0xa);
+        o->arr[o->xa4] = p;
+        break;
+    case 41:
+        p = new_(0x6c);
+        if (p) p = fn_80093b04(p, type, 4);
+        o->arr[o->xa4] = p;
+        break;
+    case 15: case 18: case 78:
+        p = new_(0xf5c);
+        if (p) p = fn_80097b68(p, type, 0xb, 1);
+        o->arr[o->xa4] = p;
+        break;
+    case 14:
+        p = new_(0x15a4);
+        if (p) p = fn_80098304(p, type, 0xb, 1);
+        o->arr[o->xa4] = p;
+        break;
+    case 55:
+        p = new_(0xf5c);
+        if (p) p = fn_80097b68(p, type, 5, 0);
+        o->arr[o->xa4] = p;
+        break;
+    case 17: case 51:
+        p = new_(0xf5c);
+        if (p) p = fn_80097b68(p, type, 4, 0);
+        o->arr[o->xa4] = p;
+        break;
+    case 25: case 49: case 50:
+        p = new_(0xf5c);
+        if (p) p = fn_80097b68(p, type, 0, 0);
+        o->arr[o->xa4] = p;
+        break;
+    case 12: case 13: case 20: case 23: case 24: case 31: case 33: case 34: case 35: case 36: case 37: case 40: case 46: case 48: case 70: case 71: case 74: case 75:
+        p = new_(0x6c);
+        if (p) p = fn_80093b04(p, type, 0);
+        o->arr[o->xa4] = p;
+        break;
+    default:
+        p = new_(0x6c);
+        if (p) p = fn_80093b04(p, type, 0);
+        o->arr[o->xa4] = p;
+        break;
+    }
+    o->xa8[type] = o->arr[o->xa4];
+    o->x1fc[type] = flag;
+    fn_80060c50(o->arr[o->xa4]);
+    o->xa4++;
+    for (k = 0; k < o->xa8[type]->x28; k++) fn_8003c3dc(D_8034df78, o->xa8[type]->a[(u8)k]);
+}

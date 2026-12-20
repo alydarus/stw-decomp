@@ -1,0 +1,71 @@
+/* 80017e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwneriiUcUcff */
+//CPP
+#include "match/ctx.h"
+
+/* Constructor of an activity; id (0xe, 0xf, 0x10 ... in callers 8001fed0, 8001ffb8, 800200a0) and stance come from the
+   caller. Keeps the squared ground distance from the owner (0x14) to the point at 0x2e4, and the squared limit at 0x14.
+   Flag bits are set in the initialiser list ([CL180a]). base is the base-class pointer: the DOL keeps it in r3 beside this in
+   r30 (mr r3, r30 at 0x80017fac, stw 0x24(r3) at 0x80018050), and fn_80018c58, which takes it, reads 0x20 and writes 0x24, so
+   the fields up to 0x24 belong to the base class. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct V4 { float x, y, z, w; };
+struct AT { char p[0xc]; void *e[1]; };
+struct Sp { char p0[0x24]; float x24; };
+struct Owner {
+    char p0[0x14]; V4 v; char p24[0x188 - 0x24]; AT *x188; char p18c[0x1ac - 0x18c]; int state; char p1b0[0x2e4 - 0x1b0]; V4 v2e4;
+    char p2f4[0x304 - 0x2f4]; float x304; char p308[0x30c - 0x308]; B8 f30c; char p30d[3]; Sp *x310;
+};
+struct Activity {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
+    Owner *owner; int id;
+    virtual void d0();
+    Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+    char p10[4]; float x14; char p18[4]; int x1c; u8 x20, x21; char p22[2]; int x24;
+};
+extern "C" int sda_m6630;
+extern "C" int fn_80206120(void *, int);
+extern "C" float fn_80206100(void *);
+extern "C" void fn_80018c58(Activity *);
+struct D : Activity {
+    float x28; char p2c[8]; float x34, x38;
+    D(Owner *o, int id, int st, u8 a, u8 b, float r, float r2);
+    virtual void d0();
+};
+D::D(Owner *o, int id, int st, unsigned char a, unsigned char b, float r, float r2) : Activity(o, id) {
+    int alt, cur, s;
+    o->f30c.b4 = 1;
+    f1 = 1;
+    f2 = 0;
+    if (r > 0.1f) o->x304 = r * r;
+    else o->x304 = 0.1f * 0.1f;
+    if (r2 < 0.1f) r2 = 0.1f;
+    x14 = r2 * r2;
+    x20 = a;
+    x21 = b;
+    x38 = 0.0f;
+    alt = 0x184;
+    if (st == 0x14) alt = 0x15;
+    else if (st == 0x15) alt = 0x14;
+    cur = o->state;
+    s = st;
+    if (cur != st && cur != alt && (st == 0x14 || st == 0x15) && o->x188->e[alt]) {
+        if (fn_80206120(&sda_m6630, 100) > 0x32) s = alt;
+    }
+    Activity *base = this;
+    {
+        float dz = o->v2e4.z - o->v.z;
+        float dx = o->v2e4.x - o->v.x;
+        x28 = dx * dx + dz * dz;
+    }
+    if (x28 <= r * r || x28 <= x14) fn_80018c58(base);
+    else if (cur != s && cur != alt) {
+        x34 = o->x310->x24;
+        if (x34 > 0.0f) {
+            x34 = x34 * fn_80206100(&sda_m6630);
+            x24 = 0;
+        } else x24 = 1;
+    } else base->x24 = 4;
+    x1c = s;
+}

@@ -1,0 +1,29 @@
+/* dtor_chain @ 800a3d58  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+//CPP
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+
+struct X { unsigned char a : 1, f6 : 1, c : 6; unsigned char b0 : 1, b1 : 1, fl : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct O { char pad[0xbc]; X *x; char pad2[0xc4 - 0xc0]; int busy; char pad3[0x5cc - 0xc8]; int mode; };
+struct B0 { int a; O *o; int b; };
+extern void f1(O *); extern bool q(X *); extern void r(X *);
+struct Base : B0 { virtual ~Base(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
+struct Mid : Base {
+    ~Mid() {
+        if (o && o->busy == 0 && q(o->x)) {
+            bool b = o->x->fl;
+            o->x->fl = 0;
+            if (!b) r(o->x);
+        }
+    }
+};
+struct Der : Mid {
+    virtual void v1();    /* 0x800a3b40 */
+    virtual void v2();    /* 0x800a3c04 */
+    ~Der() {
+        f1(o);
+        o->mode = 0;
+        o->x->f6 = 0;
+    }
+};
+extern "C" Der *fn_800a3d58(Der *p) { p->Der::~Der(); return p; }

@@ -1,0 +1,42 @@
+/* 80106974 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80106974 */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+struct WC { u16 c; WC(const WC &o); };
+struct Str {
+    void *p;
+    Str(const Str &s, int a, u16 n);
+    ~Str();
+    WC at(u16 i) const;
+    int len() const;
+    bool toInt(int *v) const;
+};
+extern "C" Str *fn_80112284(void);
+static inline u8 parse(Str *s, int *v) {
+    int t;
+    int t2;
+    if (s->at(0).c == 0x2d) {
+        bool r;
+        {
+            Str sub(*s, 1, s->len() - 1);
+            r = sub.toInt(&t);
+        }
+        if (r) {
+            *v = -t;
+            return 1;
+        }
+    } else {
+        if (s->toInt(&t2)) {
+            *v = t2;
+            return 1;
+        }
+    }
+    return 0;
+}
+extern "C" u8 fn_80106974(void) {
+    int v = -1;
+    if (!parse(fn_80112284(), &v) || v < -0x8000 || v > 0x7fff) return 0;
+    return 1;
+}

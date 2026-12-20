@@ -1,0 +1,88 @@
+/* near_switch3_timer @ 80175d24  EXACT GC/2.7 -O4,s (hand-size+1(blr beyond index size)) - worker B */
+//CPP
+struct VT {
+    virtual unsigned v0();
+    virtual unsigned v1();
+    virtual unsigned v2();
+    virtual unsigned v3();
+    virtual unsigned v4();
+    virtual unsigned v5();
+    virtual unsigned v6();
+    virtual unsigned v7();
+    virtual unsigned v8();
+    virtual unsigned v9();
+    virtual unsigned v10();
+    virtual unsigned v11();
+    virtual unsigned v12();
+    virtual unsigned v13();
+    virtual unsigned v14();
+    virtual unsigned v15();
+    virtual unsigned v16();
+    virtual unsigned v17();
+    virtual unsigned v18();
+    virtual unsigned v19();
+    virtual unsigned v20();
+    virtual unsigned v21();
+    virtual unsigned v22();
+    virtual unsigned v23();
+    virtual unsigned v24();
+    virtual unsigned v25();
+    virtual unsigned v26();
+    virtual unsigned v27();
+    virtual unsigned v28();
+    virtual unsigned v29();
+    virtual unsigned v30();
+    virtual unsigned v31();
+    virtual unsigned v32();
+    virtual unsigned v33();
+    virtual unsigned v34();
+    virtual unsigned v35();
+    virtual unsigned v36();
+    virtual unsigned v37();
+    virtual unsigned v38();
+    virtual unsigned v39();
+    virtual unsigned v40();
+    virtual unsigned v41();
+    virtual unsigned v42();
+    virtual unsigned v43();
+    virtual unsigned v44();
+    virtual unsigned v45();
+    virtual unsigned v46();
+    virtual unsigned v47();
+    virtual unsigned v48();
+    virtual unsigned v49();
+    virtual unsigned v50();
+    virtual unsigned v51();
+    virtual unsigned v52();
+    virtual unsigned v53();
+    virtual unsigned v54();
+    virtual unsigned v55();
+    virtual unsigned v56();
+    virtual unsigned v57();
+    virtual unsigned v58();
+};
+extern char D_8035B330[];
+int fn_800669d8(void);
+VT *fn_8006a218(char *, unsigned);
+void fn_800666e8(void *, int);
+void fn_80066724(void *, int);
+void fn_80175d24(char *p, int a) {
+    if ((unsigned char)fn_800669d8() != 0) {
+        unsigned n;
+        unsigned cur;
+        if (*(unsigned *)(p + 0x24) != 0) n = fn_8006a218(D_8035B330, *(unsigned *)(p + 0x24))->v58();
+        else n = *(unsigned *)(p + 0x18);
+        cur = *(unsigned *)(p + 0x1C);
+        if (cur != n) {
+            *(unsigned *)(p + 0x1C) = cur + 1;
+            if (cur + 1 == n) {
+                fn_800666e8(p, a);
+                switch (*(int *)(p + 0x20)) {
+                case 0: fn_80066724(p, 0); break;
+                case 1: *(unsigned *)(p + 0x1C) = 0; break;
+                case 2: break;
+                }
+            }
+        }
+    }
+}

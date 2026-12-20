@@ -1,0 +1,157 @@
+/* 801c7ef0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Act801c7ef0FP1AP1GUcUc */
+//CPP
+#include "match/ctx.h"
+
+
+struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
+typedef struct { char p[0x54]; struct F8 f54; } Q544;
+typedef struct { char p[0x77]; struct F8 f77; } Q310;
+typedef struct { char p[0x77]; u8 b0 : 2, m : 2, b4 : 4; } Q310b;
+typedef struct {
+    char p[0x14];
+    char x14[0xe0 - 0x14];
+    char xe0[0x194 - 0xe0];
+    int x194;
+    f32 x198, x19c, x1a0, x1a4;
+    int x1a8, x1ac;
+    struct F8 f1b0;
+    char p1b1[0x22c - 0x1b1];
+    f32 x22c;
+    char p230[0x233 - 0x230];
+    struct F8 f233;
+    struct F8 f234;
+    char p235[0x308 - 0x235];
+    struct F8 f308;
+    char p309[0x30c - 0x309];
+    struct F8 f30c;
+    char p30d[0x310 - 0x30d];
+    Q310b *x310;
+    char p314[0x31a - 0x314];
+    short x31a;
+    char p31c[0x450 - 0x31c];
+    char x450[0x544 - 0x450];
+    Q544 *x544;
+} A;
+typedef struct { char p0[6]; u16 x6; } G;
+struct VO {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
+    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
+    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual int f98();
+};
+/* what an actor is doing; vtable 0x80311958 */
+struct Activity {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, state : 4, f10 : 1, f11 : 1;
+    A *actor;
+    int kind;
+    virtual ~Activity();
+    Activity(A *a, int kind) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), kind(kind) {}
+};
+/* vtable 0x8032ff00 */
+struct Act801c7ef0 : Activity {
+    G *x10;
+    int x14;
+    f32 x18;
+    char p1c[0x28 - 0x1c];
+    u8 x28;
+    char p29[3];
+    VO *x2c;
+    int x30;
+    int x34;
+    void *x38;
+    struct F8 f3c;
+    char p3d[3];
+    int x40;
+    Act801c7ef0(A *a, G *g, u8 f, u8 s);
+    virtual ~Act801c7ef0();
+};
+typedef Act801c7ef0 O;
+extern "C" {
+extern char D_803c8678[];
+extern int sda_m6630;
+void fn_801c8300(O *);
+void fn_800468e0(A *, int, int, int);
+void fn_801c8784(O *);
+void fn_801bda40(void *, A *, int, G *, f32);
+f32 fn_80206100(void *);
+void *fn_8015e8dc(A *, int);
+void fn_801806ac(int *, void *);
+void fn_80180b20(int *, void *);
+void fn_8007b3ec(void *);
+void fn_800abb38(void *, void *);
+void fn_8008cbc8(void *, int, int);
+void fn_801c87d0(O *);
+}
+static inline void setState(A *p, int s) {
+    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
+    p->x1ac = s;
+    p->x198 = 0.0f;
+    p->x19c = 1.0f;
+    p->x194 = (int)(p->x198 / 0.05f);
+    p->f1b0.a0 = 1;
+    p->x1a0 = p->x198;
+    p->x1a8 = p->x194 + 2;
+    { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
+    fn_800abb38(p->xe0, p->xe0);
+}
+Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x34(0), x38(0) {
+    f3c.a0 = 0;
+    x40 = 0;
+    a->f30c.a0 = 1;
+    a->f308.a2 = 0;
+    x28 = 0;
+    f2 = 0;
+    f1 = 0;
+    x10 = g;
+    if (g) x14 = g->x6;
+    if (a->f233.a3) {
+        x30 = 10;
+    } else {
+        fn_801c8300(this);
+        u8 hurt = 0;
+        if (a->f233.a1 && !a->f233.a3) hurt = 1;
+        if (!hurt) fn_800468e0(a, a->x31a, 0, 0);
+        fn_801c8784(this);
+        if (x2c) {
+            f3 = 0;
+            s = 0;
+        } else {
+            f3 = 1;
+        }
+        if (a->f234.a0 || s) {
+            if (x2c) x30 = 7;
+            else x30 = 7;
+        } else {
+            fn_801bda40(D_803c8678, a, 0, g, 30.0f);
+            if (f && a->f233.a1) {
+                if (a->x1ac == 1 || a->x1ac == 2) x18 = 0.1f * fn_80206100(&sda_m6630) + 0.05f;
+                else x18 = 0.25f * fn_80206100(&sda_m6630) + 0.2f;
+                x30 = 4;
+            } else {
+                fn_801806ac(&x34, fn_8015e8dc(a, 0x1e));
+                if (x38) fn_80180b20(&x34, a->x14);
+                if (f || a->x310->m == 2) {
+                    x18 = 0.5f + fn_80206100(&sda_m6630);
+                } else {
+                    f32 r = fn_80206100(&sda_m6630);
+                    x18 = 2.0f * r + 2.0f;
+                }
+                x18 = x18 - a->x22c;
+                if (x18 > 0.0f) {
+                    setState(a, 0x17);
+                    if (x2c) {
+                        fn_8008cbc8(a->x450, x2c->f98(), 0);
+                        x30 = 2;
+                    } else {
+                        x30 = 0;
+                    }
+                    fn_801c87d0(this);
+                    a->x544->f54.a3 = 1;
+                } else {
+                    x18 = 0.25f * fn_80206100(&sda_m6630);
+                    x30 = 4;
+                }
+            }
+        }
+    }
+}

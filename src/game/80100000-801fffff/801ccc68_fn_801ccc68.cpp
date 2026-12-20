@@ -11,7 +11,7 @@ typedef struct Anim { char p0[0x30]; u8 b7 : 1, fmt : 7; u8 at031; u8 at032; } A
 #include "include/skeleton_generated.h"
 typedef struct Tm {
     char p0[0xa8]; Skeleton *at188; char p18c[8];
-    int n; f32 t1; f32 t2; char p1a0[0xc]; int state; B8 f1b0; char tail[0xe0 - 0xd1];
+    int n; f32 time; f32 speed; char p1a0[0xc]; int state; B8 x1b0; char tail[0xe0 - 0xd1];
 } Tm;
 typedef struct Chr { char p0[6]; u16 at006; char p8[0x14 - 8]; f32 at014; char p18[0x1c - 0x18]; f32 at01c;
     char p20[0x50 - 0x20]; f32 at050; char p54[0xe0 - 0x54]; Tm tm; char p1c0[4]; u8 at1c4; } Chr;
@@ -22,9 +22,9 @@ static inline Anim *current_clip(const Chr *o) {
     return static_cast<Anim *>(o->tm.at188->anim_data[o->tm.state]);
 }
 static inline void play_from(Chr *o, int st, f32 t) {
-    if (o->tm.f1b0.b0) fn_8007b3ec(&o->tm);
-    o->tm.state = st; o->tm.t1 = t; o->tm.t2 = 1.0f;
-    o->tm.n = (int)(o->tm.t1 / 0.05f); o->tm.f1b0.b0 = 0;
+    if (o->tm.x1b0.b0) fn_8007b3ec(&o->tm);
+    o->tm.state = st; o->tm.time = t; o->tm.speed = 1.0f;
+    o->tm.n = (int)(o->tm.time / 0.05f); o->tm.x1b0.b0 = 0;
     FUN_800abb38(&o->tm, &o->tm);
 }
 static inline f32 heading_to(const Chr *from, const Chr *to) { return (f32)atan2(to->at014 - from->at014, to->at01c - from->at01c); }
@@ -41,7 +41,7 @@ extern "C" void fn_801ccc68(Ac *a) {
     if (a->at018) {
         Chr *o = a->owner;
         Anim *an = current_clip(o);
-        if (an->fmt == 3 && o->tm.t1 >= 0.05f * an->at032) {
+        if (an->fmt == 3 && o->tm.time >= 0.05f * an->at032) {
             play_from(o, o->tm.state, 0.05f * an->at031);
         }
     }

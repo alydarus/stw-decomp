@@ -1,0 +1,19 @@
+/* i1 @ 800a9508 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
+typedef struct Sl10 { char p[0x100]; char a[0x80]; char b[4]; } Sl10;
+typedef struct Mg10 { char p[4]; int cnt; char q[4]; Sl10 *slots[8]; } Mg10;
+extern void fn_802c2fe8(void *, void *, int, int);
+extern void fn_800a9684(void);
+extern void fn_80078a4c(void);
+extern void gc_free10(void *);
+void fn_800a9508(Mg10 *m, int idx) {
+    Sl10 *s;
+    Sl10 **sp = (Sl10 **)((char *)m + idx * 4);
+    s = sp[3];
+    if (s) {
+        fn_802c2fe8((char *)s + 0x180, (void *)fn_800a9684, 1, 0x10);
+        fn_802c2fe8((char *)s + 0x100, (void *)fn_80078a4c, 4, 0x10);
+        gc_free10(s);
+    }
+    sp[3] = 0;
+    m->cnt = m->cnt - 1;
+}

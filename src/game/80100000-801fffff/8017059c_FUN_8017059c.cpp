@@ -1,0 +1,15 @@
+/* 8017059c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Register__11SquadEntityFv */
+//CPP
+#include "match/ctx.h"
+
+struct SquadManager;
+/* the squad formation and every squad act (see 0x8006901c) */
+struct SquadEntity {
+    char p0[0x20];
+    int managerId;
+    void Register();
+};
+extern char D_8035b330[];    /* the entity manager */
+extern "C" SquadManager *fn_8006a218(void *manager, int id);    /* finds an entity */
+extern "C" void fn_80233e14(SquadManager *, SquadEntity *);
+void SquadEntity::Register() { fn_80233e14(fn_8006a218(D_8035b330, managerId), this); }

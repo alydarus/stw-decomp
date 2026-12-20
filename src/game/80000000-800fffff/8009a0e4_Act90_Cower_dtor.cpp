@@ -1,0 +1,50 @@
+/* 8009a0e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__11Act90_CowerFv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+struct Unit544 {
+    char p0[0x54];
+    Bits flags54;
+};
+struct Character {
+    char p0[0x233];
+    Bits flags233, flags234, flags235, flags236;
+    char p237[0x3];
+    Bits flags23a;
+    char p23b[0x309];
+    Unit544 *x544;
+    /* one owner load for both bits in the original, unlike every other owner access (0x8009a108, as at 0x80010258) */
+    void EndLock() {
+        flags233.b1 = 1;
+        flags233.b0 = 0;
+    }
+};
+struct Activity {
+    Bits flags; u8 x1[3];
+    Character *owner;
+    int id;
+    virtual ~Activity();
+    virtual void Update() = 0;
+    virtual void AnimEnded() = 0;
+    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
+};
+extern "C" char D_80358F58[];
+extern "C" u8 fn_8004adf0(Character *, int, void *);
+extern "C" void fn_8005c524(void *, Character *, int);
+struct Act90_Cower : Activity {    /* vtable 0x8031B718 */
+    char p10[0xc];
+    int x1c;
+    virtual void Update();    /* 0x8009a1b8 */
+    virtual void AnimEnded();    /* 0x8009a4e4 */
+    virtual ~Act90_Cower();
+};
+Act90_Cower::~Act90_Cower() {
+    owner->EndLock();
+    owner->flags234.b7 = 0;
+    owner->flags236.b2 = 0;
+    if (!owner->x544->flags54.b2) fn_8004adf0(owner, 0, 0);
+    owner->flags23a.b1 = 0;
+    fn_8005c524(D_80358F58, owner, x1c);
+}

@@ -7,9 +7,7 @@
    (MSL cosf/sinf swap f30/f31: 6 REG); row pointers declared pos, up, back.
    8023cf68/78 and 8023cfb8/c0: row 0 is read as o + k*4 with 0x58 in the displacement, which only the byte-offset accessor top()
    gives (e[0][k], *(e[0] + k), Arr::operator[] and a reference accessor all give addi 0x58 + lfsx: 22 words). */
-typedef float f32;
-typedef double f64;
-typedef unsigned char u8;
+#include "match/ctx.h"
 
 extern "C" f64 cos(f64);
 extern "C" f64 sin(f64);

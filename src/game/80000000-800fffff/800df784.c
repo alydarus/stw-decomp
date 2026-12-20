@@ -1,0 +1,30 @@
+/* 800df784 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800df784 */
+#include "match/ctx.h"
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef struct Colour { u8 r, g, b, a; } Colour;
+typedef struct Screen { char p0[0x1160]; char overlay[0x10]; Colour tint; } Screen;
+typedef struct Clock { char p0[8]; u8 paused; char p9[3]; float scale; } Clock;
+extern Screen D_8038d9e0;
+extern Clock D_80360434;
+extern Colour sda_m7ff0;          /* colour that the screen fades with */
+extern void *sda_m6d88;
+extern const float sda2_m65c8;
+extern void fn_800e19e0(void *);
+extern void fn_8015bdfc(void *);
+static inline void SetFade(const Colour *c) {
+    sda_m7ff0.r = c->r;
+    sda_m7ff0.g = c->g;
+    sda_m7ff0.b = c->b;
+    sda_m7ff0.a = c->a;
+}
+/* stops the clock behind a quarter-strength tint */
+void fn_800df784(void) {
+    D_8038d9e0.tint.a = 0x40;
+    SetFade(&D_8038d9e0.tint);
+    fn_800e19e0(D_8038d9e0.overlay);
+    D_80360434.paused = 1;
+    D_80360434.scale = sda2_m65c8;
+    if (sda_m6d88) fn_8015bdfc(sda_m6d88);
+}

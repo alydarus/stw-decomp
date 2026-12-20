@@ -1,0 +1,45 @@
+/* 800a91e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a91e4 */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+
+typedef unsigned int u32;
+extern "C" char D_8031bc60[];
+extern "C" void fn_80078a4c();
+extern "C" void fn_800a9684();
+extern "C" void fn_800a96c0();
+extern "C" void fn_800a96cc();
+extern "C" void fn_800a96e8();
+struct Sheet { char x0[16][16]; char x100[16][4]; char p140[0x40]; char x180[16]; int x190; char p194[4]; };
+extern "C" void fn_80220b74(Sheet *, int);
+extern "C" void fn_80220b94(Sheet *);
+extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void fn_802c3060(void *, void (*)(), void (*)(), u32, u32);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f5710
+   (a pointer table that survived: 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+struct O { int x0; u32 count; u32 most; Sheet *sheet[1]; };
+static inline Sheet *NewSheet() {
+    Sheet *s = (Sheet *)fn_80268b30(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
+    if (s) {
+        fn_802c3060(s->x0, fn_800a96e8, 0, 16, 16);
+        fn_802c3060(s->x100, fn_800a96cc, fn_80078a4c, 4, 16);
+        fn_802c3060(s->x180, fn_800a96c0, fn_800a9684, 1, 16);
+        s->x190 = 0x7fffffff;
+    }
+    return s;
+}
+extern "C" void fn_800a91e4(O *o) {
+    o->sheet[o->count] = NewSheet();
+    fn_80220b94(o->sheet[o->count]);
+    fn_80220b74(o->sheet[o->count], 0x7fffffff);
+    o->count++;
+    if (o->count > o->most) o->most = o->count;
+}

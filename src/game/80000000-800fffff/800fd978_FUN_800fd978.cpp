@@ -1,0 +1,16 @@
+/* 800fd978 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9NamedItemFv */
+//CPP
+#include "match/ctx.h"
+
+struct String {
+    char *text;
+    ~String();    /* 0x80007fb4 */
+};
+/* an element of the list that 800fd90c clears: 8 bytes */
+struct NamedItem {
+    String name;
+    void *item;
+    ~NamedItem();
+    void operator delete(void *);    /* 0x800f43c4 */
+};
+NamedItem::~NamedItem() {}

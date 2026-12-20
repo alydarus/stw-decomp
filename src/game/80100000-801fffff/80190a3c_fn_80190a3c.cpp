@@ -78,20 +78,20 @@ static inline void movev_80190a3c(f32 *ra, f32 *rb, f32 *rc, f32 *rw, const V3_8
 
 extern "C" void fn_80190a3c(O_80190a3c *o, V4_80190a3c *out, f32 a, f32 b) {
     M_80190a3c m;
-    f32 *r1;
-    f32 *r2;
-    f32 *r3;
+    f32 *row1;
+    f32 *row2;
+    f32 *row3;
     m.r[0][0] = m.r[1][1] = m.r[2][2] = m.r[3][3] = 1.0f;
     m.r[0][1] = m.r[2][1] = m.r[1][0] = m.r[2][0] = 0.0f;
     m.r[3][0] = m.r[3][1] = m.r[3][2] = m.r[0][2] = m.r[1][2] = 0.0f;
     m.r[1][3] = m.r[0][3] = 0.0f;
     m.r[2][3] = 2.0f;
-    r1 = m.r[1];
-    r2 = m.r[2];
-    r3 = m.r[3];
-    turn_80190a3c(r1, r2, a);
-    movev_80190a3c(m.r[0], r1, r2, r3, o->x88 + V3_80190a3c(0.0f, 1.25f, 0.0f));
-    turn2_80190a3c(m.r[0], r2, b);
-    movev_80190a3c(m.r[0], r1, r2, r3, o->x48);
+    row1 = m.r[1];
+    row2 = m.r[2];
+    row3 = m.r[3];
+    turn_80190a3c(row1, row2, a);
+    movev_80190a3c(m.r[0], row1, row2, row3, o->x88 + V3_80190a3c(0.0f, 1.25f, 0.0f));
+    turn2_80190a3c(m.r[0], row2, b);
+    movev_80190a3c(m.r[0], row1, row2, row3, o->x48);
     *out = V4_80190a3c(m.r[0][3], m.r[1][3], m.r[2][3]);
 }

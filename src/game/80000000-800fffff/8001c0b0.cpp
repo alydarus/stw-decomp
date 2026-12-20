@@ -1,0 +1,209 @@
+/* 8001c0b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__2MvFP3OwniRC2V4P3Objf */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+/* Mv constructor (base vtable 80311958, same Base as 8000ec30, 8001d064 and 8001d9ac): starts the owner's animation
+   st, turns the offset point by ang, raises it and hands it on; written like the clean sibling 8001d064.
+   ORIGINAL READS UNSET VALUE: x24.w is stored from w, which is never set in this function (stfs f29, 0x30 at
+   0x8001c230, f29 written only later by the cos call); fix for PC port: pass 0.0f.
+   The DOL clears f1 twice (two identical lbz/rlwimi/stb at 0x8001c188 and 0x8001c194), kept as written. */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+struct V4 {
+    f32 x, y, z, w;
+    void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
+    void add(f32 a, f32 b, f32 c) { x += a; y += b; z += c; }
+    void sub(f32 a, f32 b, f32 c) { x -= a; y -= b; z -= c; }
+    void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
+    void scale(f32 s) { x *= s; y *= s; z *= s; }
+};
+struct P { char p[0x28]; f32 x28; char p2c[0x38 - 0x2c]; f32 x38; };
+struct PT { char p[0xc]; P *xc[3]; void *x18; void *x1c; };
+extern "C" void fn_8007b3ec(void *);
+extern "C" void fn_800abb38(void *, void *);
+extern "C" void fn_8003d900(P *, V4 *, int, int);
+extern "C" double fn_802d17a8(double);
+extern "C" double fn_802d1d10(double);
+extern "C" void fn_8005fe0c(void *, V4 *);
+extern "C" void *sda_m7538;
+struct Own {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22();
+    virtual void s23();
+    virtual void s24();
+    virtual void s25();
+    virtual void s26();
+    virtual void s27();
+    virtual void s28();
+    virtual void s29();
+    virtual void s30();
+    virtual void s31();
+    virtual void s32();
+    virtual void s33();
+    virtual void s34();
+    virtual void s35();
+    virtual void s36();
+    virtual void s37();
+    virtual void s38();
+    virtual void s39();
+    virtual void s40();
+    virtual void s41();
+    virtual void s42();
+    virtual void s43();
+    virtual u8 vb8();
+    char p4[0x50 - 4];
+    f32 x50;
+    char p54[0xc4 - 0x54];
+    int xc4;
+    char pc8[0xe0 - 0xc8];
+    char xe0[0x184 - 0xe0];
+    f32 x184;
+    PT *x188;
+    char p18c[0x194 - 0x18c];
+    int x194;
+    f32 x198, x19c, x1a0, x1a4;
+    int x1a8, x1ac;
+    u8 k0 : 1, k1 : 1, k2 : 1, k3 : 1, k4 : 1, k5 : 1, k6 : 1, k7 : 1;
+    char p1b1[0x1c4 - 0x1b1];
+    u8 x1c4;
+    char p1c5[0x236 - 0x1c5];
+    u8 n0 : 1, n1 : 1, n2 : 1, n3 : 1, n4 : 1, n5 : 1, n6 : 1, n7 : 1;
+    char p237[3];
+    u8 m0 : 1, m1 : 1, m2 : 1, m3 : 1, m4 : 1, m5 : 1, m6 : 1, m7 : 1;
+    char p23b[0x2e4 - 0x23b];
+    V4 x2e4;
+    char p2f4[0x308 - 0x2f4];
+    u8 r0 : 1, r1 : 1, r2 : 1, r3 : 1, r4 : 1, r5 : 1, r6 : 1, r7 : 1;
+    char p309[3];
+    u8 q0 : 1, q1 : 1, q2 : 1, q3 : 1, q4 : 1, q5 : 1, q6 : 1, q7 : 1;
+    char p30d[0x34c - 0x30d];
+    int x34c;
+    void start(int id, f32 d) {
+        if (k0) fn_8007b3ec(xe0);
+        x1ac = id;
+        x198 = d;
+        x19c = 1.0f;
+        x194 = (int)(x198 / 0.05f);
+        k0 = 1;
+        x1a0 = x198;
+        x1a8 = x194 + 2;
+        f32 tt = 0.05f * (f32)x1a8;
+        x1a4 = tt - x1a0;
+        fn_800abb38(xe0, xe0);
+    }
+};
+struct Obj {
+    virtual void o0();
+    virtual void o1();
+    virtual void o2();
+    virtual void kick();
+};
+struct Base {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
+    Own *x4;
+    int x8;
+    virtual ~Base();
+    Base(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+};
+static inline int rndi(f32 q) {
+    if (q >= 0.0f) return (int)(0.5f + q);
+    return (int)(q - 0.5f);
+}
+static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
+struct Mv : Base {
+    int x10;
+    V4 x14;
+    V4 x24;
+    f32 x34;
+    int x38;
+    Obj *x3c;
+    u8 x40, x41, x42, x43;
+    virtual ~Mv();
+    Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang);
+};
+extern "C" void fn_8001e704(Mv *, V4 *);
+Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base(o, 0x68) {
+    f32 x, c, s, w;
+    o->q5 = 1;
+    f2 = 0;
+    f1 = 0;
+    f1 = 0;
+    x10 = st;
+    x14 = pos;
+    x34 = ang;
+    x3c = cb;
+    x42 = 0;
+    o->n5 = 1;
+    o->n6 = 1;
+    o->m5 = 0;
+    {
+        V4 t;
+        P *p = o->x188->xc[st];
+        fn_8003d900(p, &t, 0, (int)(p->x38 / 0.05f));
+        x24.set(0.0f, 0.0f, -(t.z + p->x28), w);
+    }
+    x24.scale(o->x184);
+    if (st == 0x145) x24.sub(0.0f, 0.0f, 0.5f);
+    {
+        x = x24.x;
+        c = fn_802d17a8(ang);
+        s = fn_802d1d10(ang);
+        x24.x = x24.x * c + x24.z * s;
+        x24.z = x * -s + x24.z * c;
+    }
+    x24.add(x14);
+    x24.add(0.0f, 0.5f, 0.0f);
+    fn_8005fe0c(sda_m7538, &x24);
+    o->x2e4 = x24;
+    o->r2 = 1;
+    if (o->vb8()) {
+        if (o->x50 != ang) o->x1c4 = 1;
+        o->x50 = ang;
+        fn_8001e704(this, &x24);
+        x40 = 1;
+        x41 = 1;
+        x43 = 1;
+        o->start(st, 0.0f);
+        x3c->kick();
+    } else {
+        f32 d = wrap(x34 - o->x50, 6.2831855f);
+        if (d < -0.7853982f) {
+            if (o->x188->x18 != 0) o->start(3, 0.0f);
+            else o->start(0, 0.0f);
+        } else if (d > 0.7853982f) {
+            if (o->x188->x1c != 0) o->start(4, 0.0f);
+            else o->start(0, 0.0f);
+        } else {
+            o->start(0, 0.0f);
+        }
+        x40 = 0;
+        x43 = 0;
+        x41 = 0;
+    }
+    x38 = o->x34c;
+    if (x38 == 0) o->x34c = 4;
+    if (x38 == 3) o->x34c = 2;
+}

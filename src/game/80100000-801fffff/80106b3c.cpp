@@ -1,0 +1,102 @@
+/* 80106b3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__6ScriptFiPv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef unsigned long size_t;
+/* shared header string table; the linker kept only its strings, which open this file's pool at 0x802fa548
+   (the table that survived: 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* the operators of the script language, next in the pool at 0x802fa6ba (the table: 0x80323264) */
+static const char *operatorName[10] = {"<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/"};
+extern "C" {
+extern const char D_80323258[];    /* "fe_menu.cpp" */
+void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+}
+inline void *operator new(size_t, void *place) { return place; }
+/* memory in whole words */
+inline void *Allocate(u32 bytes) {
+    return fn_80268b30((bytes + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
+}
+/* not a table in the game: the texts of the functions before this one, as they lie in the pool from 0x802fa6d1 on */
+static const char *message[6] = {
+    "GC_HW2_Release_Prefix.h",
+    "names (%s) must begin with a..z",
+    "names (%s) must only contain the letters a..z, the digits 0..9 and _",
+    "true", "false", "%s multiply defined",
+};
+/* counted string (0x80007f3c, 0x80007d68, 0x80007ee0, 0x80007fb4) */
+struct String {
+    struct Text *text;
+    String();
+    String(const char *s);
+    String(const String &s);
+    ~String();
+};
+template <class K> struct Hash {};
+template <class K> struct Equal {};
+/* open hash table; two keys are set aside for a free slot and for a removed one */
+template <class K, class V, class H, class E> struct HashTable {
+    struct Entry {
+        K key;
+        V value;
+    };
+    u32 size;
+    Entry *entry;
+    H hash;
+    E equal;
+    K free;
+    K removed;
+    HashTable(u32 n, const K &f, const K &r, H h = H(), E e = E()) : size(n), hash(h), equal(e), free(f), removed(r) {
+        entry = (Entry *)Allocate(size * sizeof(Entry));
+        for (u32 i = 0; i < size; i++) new (&entry[i].key) K(f);
+    }
+};
+typedef HashTable<String, int, Hash<String>, Equal<String> > NameTable;
+/* things handed out one after the other */
+struct Token { char p0[0x18]; };
+struct TokenPool {
+    Token *token;
+    int x4;
+    int x8;
+    u32 size;
+    int x10;
+    TokenPool(u32 n) : x4(0), x8(0), size(n), x10(0) { token = (Token *)Allocate(size * sizeof(Token)); }
+};
+struct Script;
+extern "C" {
+u8 fn_800f1ac4(Script *, void *);
+u8 fn_801081d4(Script *);
+u8 fn_8010a758(Script *);
+u8 fn_8010e688(Script *);
+u8 fn_800f1970(Script *);
+u8 fn_800f335c(Script *);
+}
+/* a menu script: a table of names for each kind of thing in it */
+struct Script {
+    int x0;    /* 0: could not be read */
+    int x4;
+    int x8;
+    char pc[8];
+    NameTable name0, name1, name2, name3, name4, name5, name6, name7, name8, name9;
+    TokenPool pool;
+    int xf0, xf4, xf8, xfc;
+    Script(int a, void *file);
+};
+Script::Script(int a, void *file)
+    : x0(0), x4(0), x8(a),
+      name0(31, String(), String(" ")), name1(7, String(), String(" ")), name2(7, String(), String(" ")),
+      name3(7, String(), String(" ")), name4(7, String(), String(" ")), name5(7, String(), String(" ")),
+      name6(7, String(), String(" ")), name7(31, String(), String(" ")), name8(1000, String(), String(" ")),
+      name9(127, String(), String(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
+    if (!fn_800f1ac4(this, file) || !fn_801081d4(this) || !fn_8010a758(this) || !fn_8010e688(this) ||
+        !fn_800f1970(this) || !fn_800f335c(this))
+        x0 = 0;
+}

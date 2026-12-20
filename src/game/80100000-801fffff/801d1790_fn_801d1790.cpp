@@ -1,5 +1,5 @@
 /* fn_801d1790 @ 801d1790  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
- * Slot 6 of the Ent_TYPE_173 vtable (entry 80330810, between Ent_TYPE_173_vm5 and _vm7). Xbox pair 0x121820:
+ * Slot 6 of the Ent_TYPE_173 vtable (entry 80330810, between Ent_VOICEOVER_vm5 and _vm7). Xbox pair 0x121820:
  * when the base test (FUN_80066998, Xbox 0x115980) passes and the linked entity at +0x4c is set and enabled (all_flag,
  * Xbox 0x1156d0), slot 42 (+0xb0, VO::s42 from include/match/N1/vt.h; Xbox +0xa8) gives its character; unless that
  * character is dead (+0x233 bit 0x40, Xbox +0x20b bit 0x02) or flagged at +0x23a bit 0x02 (Xbox +0x212 bit 0x40), the

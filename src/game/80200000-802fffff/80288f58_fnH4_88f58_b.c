@@ -1,0 +1,40 @@
+/* fnH4_88f58_b @ 80288f58  EXACT GC/2.7 -O4,s -str pool (worker H4) */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+typedef struct {
+    u8 a;
+    u16 b;
+    u16 c;
+    u16 d;
+    u16 e;
+    f32 v8;
+    u32 g;
+    f32 v10;
+    u8 h;
+    u32 z;
+    void *p;
+} S3H4;
+extern S3H4 D_804556e0;
+extern char sda13_m60b8;
+void fn_802890d0(void *o, s32 a, s32 b, S3H4 *v, void *c);
+/* list of objects: capacity at +4, used count at +6, object array at +0xc, shared data at +0x10 */
+typedef struct { char pad0[4]; u16 capacity; u16 used; char pad8[4]; u32 *items; char v10[4]; } List;
+void fn_80288f58(List *list, s32 a4, s32 a5) {
+    const S3H4 *t = &D_804556e0;
+    S3H4 v;
+    v.a = t->a;
+    v.b = t->b;
+    v.c = t->c;
+    v.d = t->d;
+    v.e = t->e;
+    v.v8 = t->v8;
+    v.g = t->g;
+    v.v10 = t->v10;
+    v.h = t->h;
+    v.z = 0;
+    v.p = &sda13_m60b8;
+    if (list->used < list->capacity) {
+        fn_802890d0((void *)list->items[list->used], a4, a5, &v, list->v10);
+        list->used = list->used + 1;
+    }
+}

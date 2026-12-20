@@ -1,0 +1,100 @@
+/* 8004a1ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004a1ac__FP1AUc */
+//CPP
+#include "match/ctx.h"
+
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned int u32;
+typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
+typedef struct A A;
+struct Ob { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual A *get(); };
+typedef struct T { char p[0x2c]; A *x2c; char p30[0x3c - 0x30]; BF x3c; char p3d[0x88 - 0x3d]; A *x88; char p8c[0x98 - 0x8c]; unsigned int x98; } T;
+typedef struct M { char p[0x104]; T *x104; } M;
+typedef struct Sl { A *x0; char p4[0x13 - 4]; BF x13; } Sl;
+struct A {
+    char p0[0xbc]; char *xbc; char pc0[4]; int xc4; char pc8[0x232 - 0xc8]; u8 x232;
+    char p233[0x30c - 0x233]; BF x30c; char p30d[0x31a - 0x30d]; short x31a; char p31c[0x374 - 0x31c];
+    Sl x374[8]; char p414[0x548 - 0x414]; M *x548; char p54c[0x5d0 - 0x54c]; BF x5d0;
+};
+extern A *sda_m7708;
+extern u32 D_8038ca98[];
+extern char D_8035b330[];
+extern Ob *fn_8006a218(void *, int);
+extern u8 fn_8004a5fc(A *, A *);
+extern u8 fn_8003aee0(A *, A *, float);
+extern void fn_80058058(void *, int, int, int, int, int, int);
+static inline A *getT(T *t) {
+    if (t->x3c.b4) {
+        if (t->x98) {
+            Ob *o = fn_8006a218(D_8035b330, t->x98);
+            return o->get();
+        }
+        return 0;
+    }
+    return t->x2c;
+}
+static inline u8 isX(int k) {
+    u8 r;
+    switch (k) {
+    case 0x17: case 0x18: case 0x21: case 0x22: case 0x4a: case 0x4b:
+        r = 1;
+        break;
+    default:
+        r = 0;
+        break;
+    }
+    return r;
+}
+static inline bool ok(Sl *s, A *self) { return s->x0 && s->x0 != self && s->x13.b0; }
+static inline u32 hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
+static inline A *slot(A *e, A *self) {
+    Sl *p = e->x374;
+    int off;
+    Sl *q;
+    s8 i;
+    for (i = 0; i < 8; i += 2) {
+        off = i * sizeof(Sl);
+        q = &p[i];
+        if (q->x0 && q->x0 != self && q->x13.b0) return *(A **)((char *)p + off);
+    }
+    return 0;
+}
+static inline void play(int x) {
+    if (x) fn_80058058(sda_m7708->xbc + 0xd0, 0, 0x96, 0x17, 0, 0, -1);
+    else fn_80058058(sda_m7708->xbc + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
+}
+void fn_8004a1ac(A *self, u8 flag) {
+    A *t;
+    if (!self->x548) return;
+    t = getT(self->x548->x104);
+    if (flag) {
+        A *e;
+        if (t == 0 || t == sda_m7708) e = self->x548->x104->x88;
+        else if (fn_8004a5fc(t, self)) e = t;
+        else e = 0;
+        if (!e) return;
+        if (!isX(e->xc4)) {
+            if (hostile(e->x232, sda_m7708->x232)) return;
+        }
+        if (slot(e, self)) return;
+        play(isX(e->xc4));
+    } else {
+        A *p;
+        if (!t) return;
+        p = sda_m7708;
+        if (t == p) {
+            A *n = self->x548->x104->x88;
+            t = n;
+            if (!n) return;
+        }
+        if (hostile(t->x232, p->x232)) return;
+        if (!self->x30c.b1) return;
+        if (fn_8003aee0(t, self, 0.0f) && !isX(t->xc4)) {
+            if (t->x5d0.b1) return;
+            if (!t->x548) return;
+            if (t->x30c.b1 && getT(t->x548->x104) == self && t->x31a > 0x32) return;
+        }
+        play(isX(t->xc4));
+    }
+}

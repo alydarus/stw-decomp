@@ -1,0 +1,22 @@
+/* 800f1200 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RemoveB__5LabelFv */
+//CPP
+#include "match/ctx.h"
+
+/* prints texts that stay until they are taken away */
+struct Texts;
+extern "C" Texts D_80361bf8;
+extern "C" void fn_800765fc(Texts *, int text, int font);    /* takes a text away */
+/* a text in a box of the menu (800f124c), vtable 0x80323044 */
+struct Label {
+    char p0[0xf0];
+    char pf0[0x120 - 0xf0];
+    int font;
+    int printed;    /* -1: none */
+    void RemoveB();    /* vtable slot +0x34; slots +0x28, +0x30 and +0x34 have the same body */
+};
+void Label::RemoveB() {
+    if (printed != -1) {
+        fn_800765fc(&D_80361bf8, printed, font);
+        printed = -1;
+    }
+}

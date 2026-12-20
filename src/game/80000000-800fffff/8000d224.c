@@ -1,0 +1,33 @@
+/* 8000d224 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000d224 */
+#include "match/ctx.h"
+typedef unsigned int u32;
+typedef struct { u32 x0; u32 x4; u32 x8; } E;
+typedef struct { u32 n; E *tab; int x8; u32 xc; u32 x10; } O;
+typedef struct { E *p; } H;
+extern char D_803115d0[];
+extern char D_802df550[];
+extern E *fn_80268b30(u32, void *, char *, int, int);
+extern void fn_8000c3e0(O *, E *, u32 *);
+extern void fn_8000e818(H *);
+void fn_8000d224(O *o, u32 n) {
+    H h;
+    E *end;
+    E *p;
+    E *e;
+    u32 i;
+    E *old;
+    h.p = o->tab;
+    old = o->tab;
+    p = old;
+    end = old + o->n;
+    o->n = n;
+    o->tab = fn_80268b30((o->n * sizeof(E) + 3) & ~3, D_803115d0, D_802df550 + 0x19c, 0x38, 4);
+    for (i = 0; i < o->n; i++) {
+        e = &o->tab[i];
+        if (e) e->x0 = o->xc;
+    }
+    for (; p != end; p++) {
+        if (p->x0 != o->xc && p->x0 != o->x10) fn_8000c3e0(o, p, &p->x4);
+    }
+    fn_8000e818(&h);
+}

@@ -1,0 +1,10 @@
+/* static_init @ 80146490  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+struct S { int a, b, c; };
+extern struct S D_803A8674;
+extern char D_803A8668[];
+extern short sda13_m6f18, sda13_m6f14;
+void fn_801464e4(void);
+void fn_802c2f24(void *, void *, void *);
+void fn_80146490(void) { sda13_m6f18 = 0x7fff; sda13_m6f14 = 0x4000; D_803A8674.a = 0; D_803A8674.b = 0; D_803A8674.c = 0; fn_802c2f24(&D_803A8674, (void *)fn_801464e4, D_803A8668); }

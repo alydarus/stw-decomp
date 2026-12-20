@@ -1,0 +1,28 @@
+/* 801c6d34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
+typedef struct P { char p[0x14]; float x, y, z; } P;
+typedef struct O { char p[4]; P *x4; char p8[8]; P *x10; char p14[0x28 - 0x14]; float x28, x2c, x30; char p34[0x44 - 0x34]; float x44, x48; char p4c[4]; float x50; char p54[4]; F8 f58; } O;
+extern char sda_m6630;
+extern float fn_80206100(void *);
+extern double fn_802d1ea0(double, double);
+void fn(O *o) {
+    float dx, dz, a;
+    P *t;
+    if (o->f58.b && (t = o->x10) != 0) {
+        dx = t->x - o->x4->x;
+        dz = t->z - o->x4->z;
+    } else {
+        dx = o->x28 - o->x4->x;
+        dz = o->x30 - o->x4->z;
+    }
+    if (o->f58.b || dx * dx + dz * dz > 225.0f) {
+        a = (float)fn_802d1ea0(dx, dz) - o->x44;
+    if (o->f58.b && a > 0.7853982f) o->x50 = -1.0f;
+    if (a < -0.3926991f) o->x48 = -0.09817477f - 0.5f * (0.0625f * (3.1415927f * fn_80206100(&sda_m6630)));
+    else if (a > 0.3926991f) o->x48 = 0.5f * (0.0625f * (3.1415927f * fn_80206100(&sda_m6630))) + 0.09817477f;
+    } else {
+        o->x48 = 0.0625f * (3.1415927f * (2.0f * fn_80206100(&sda_m6630))) - 0.19634955f;
+    }
+}

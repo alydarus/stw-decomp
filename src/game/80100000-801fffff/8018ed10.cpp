@@ -1,0 +1,26 @@
+/* 8018ed10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f1__1TFv */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
+struct G { char p[0x3d - 0]; u8 b3d; char p3e[0x58 - 0x3e]; int x58; };
+extern G D_803a871c;
+extern int sda13_m7708;
+extern "C" void fn_80163904(int, int);
+struct T { char p[0xb0]; B8 f; void f1(); };
+void T::f1() {
+    if (f.b3) {
+        G *g = &D_803a871c;
+        if (g->b3d) {
+            g->b3d = 0;
+            f.b3 = 0;
+        }
+        if (f.b5) {
+            fn_80163904(D_803a871c.x58, sda13_m7708);
+            f.b5 = 0;
+        }
+    }
+}

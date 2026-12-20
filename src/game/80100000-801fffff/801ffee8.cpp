@@ -1,0 +1,83 @@
+/* 801ffee8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1OFv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+static const char *const pre_[] = {
+"PIXEL_FORMAT_555 ",
+"PIXEL_FORMAT_565 ",
+"PIXEL_FORMAT_1555",
+"PIXEL_FORMAT_4444",
+"PIXEL_FORMAT_888 ",
+"PIXEL_FORMAT_8888",
+"PIXEL_FORMAT_X888",
+"PIXEL_FORMAT_GREY",
+"PIXEL_FORMAT_DXT1",
+"PIXEL_FORMAT_DXT2",
+"PIXEL_FORMAT_DXT3",
+"PIXEL_FORMAT_DXT4",
+"PIXEL_FORMAT_DXT5",
+"PIXEL_FORMAT_COUNT",
+"COMPRESSED_PIXEL_FORMAT_DXT1",
+"COMPRESSED_PIXEL_FORMAT_DXT3",
+"COMPRESSED_PIXEL_FORMAT_DXT5",
+"COMPRESSED_PIXEL_FORMAT_COUNT",
+"GC_HW2_Release_Prefix.h"
+};
+extern "C" char D_80337680[];
+extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
+extern "C" void fn_800da704(void);
+inline void *Alloc(u32 s) { return fn_80268b30(s, D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct E48 { char p[0x48]; E48(); };
+struct E54 { char p[0x54]; E54(); };
+struct E10 { char p[0x10]; E10(); };
+struct VB { virtual void f(); VB() {} };
+struct D1 : VB { char p[8]; virtual void f(); D1() {} };
+struct D2 : VB { char p[12]; virtual void f(); D2() {} };
+struct D3 : VB { char p[40]; virtual void f(); D3() {} };
+struct D4 : VB { char p[36]; virtual void f(); D4() {} };
+struct D5 : VB { virtual void f(); D5() {} };
+struct D6 : VB { char p[8]; virtual void f(); D6() {} };
+struct D7 : VB { virtual void f(); D7() {} };
+struct D8 : VB { char p[40]; virtual void f(); D8() {} };
+struct D9 : VB { char p[4]; virtual void f(); D9() {} };
+static inline E48 *newarr(u32 c) { return (E48 *)fn_802c3214(Alloc(c * 0x48 + 0x10), (void *)fn_800da704, 0, 0x48, c); }
+struct P {
+    u32 n; u32 m; int x8; E48 *p;
+    P() : n(0xa0), m(0x3e), x8(0), p(0) {
+        p = newarr(n);
+        for (u32 i = 0; i < n; i++) {}
+    }
+};
+struct B1 { u8 b; B1() : b(0) {} };
+struct BF { u8 b7 : 1; u8 r : 7; };
+struct O {
+    P x0;
+    int x10;
+    E54 a[8];
+    B1 x2b4;
+    D1 d1; D2 d2; D3 d3; D4 d4; D5 d5; D6 d6; D7 d7; D8 d8; D9 d9;
+    E10 b[8];
+    E10 c[8];
+    E10 d[8];
+    int x4f0, x4f4;
+    E48 e[8];
+    int x738;
+    int x73c, x740;
+    BF x744;
+    int x748, x74c;
+    O();
+    void f1();
+    void f2();
+};
+O::O() {
+    x73c = 0;
+    x740 = 0;
+    x744.b7 = 0;
+    x748 = 0;
+    x74c = 0;
+    f1();
+    f2();
+}

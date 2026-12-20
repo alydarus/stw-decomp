@@ -1,0 +1,23 @@
+/* 8024415c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024415c */
+#include "match/ctx.h"
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef struct { char p0[16]; void *xa; void *xb;  int xc; char pq[12]; char *xd; void *xe; void *xf; } O;
+extern char D_8038b774[];
+void fn_802c2f6c(void *, void *);
+void fn_80268d78(void *);
+void fn_800a9508(void *, int);
+void fn_dtor1(void);
+void fn_dtor2(void);
+inline static void h(O *o, int z)
+{
+  int i;
+  if (o->xa) { fn_802c2f6c(o->xa, fn_dtor1); o->xa = 0; }
+  if (o->xb) { fn_80268d78(o->xb); o->xb = 0; }
+  for (i = z; i < o->xc; i++) fn_800a9508(D_8038b774, *((u16 *) ((o->xd + (i * 8)) + 4)));
+  if (o->xd) { fn_802c2f6c(o->xd, fn_dtor2); o->xd = 0; }
+  if (o->xe) { fn_80268d78(o->xe); o->xe = 0; }
+  if (o->xf) { fn_802c2f6c(o->xf, fn_dtor2); o->xf = 0; }
+}
+void fn_8024415c(O *o) { h(o, 0); }
+

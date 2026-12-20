@@ -1,0 +1,15 @@
+/* 800dd810 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__4PathFv */
+//CPP
+#include "match/ctx.h"
+
+typedef float f32;
+struct V4 { f32 x, y, z, w; };
+struct Handle { int x0; Handle(); ~Handle(); };    /* constructor 800dd80c, destructor 800dd7d0, both empty */
+struct Handles { Handle item[1]; };
+struct Path {
+    char p0[0x1c];
+    Handles x1c;
+    V4 x20, x30, x40;
+    ~Path();
+};
+Path::~Path() {}

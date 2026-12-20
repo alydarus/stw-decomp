@@ -1,0 +1,51 @@
+/* 8002985c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP5OwnerUci */
+//CPP
+#include "match/ctx.h"
+
+#define ACT_AFS
+#include "match/FP/fam11/act1f.h"
+struct RA { char p[0x3c]; unsigned char x3c; };
+struct AT { char p[0xc]; RA *e[1]; };
+static inline int rndi(float q) {
+    if (q >= 0.0f) return (int)(0.5f + q);
+    return (int)(q - 0.5f);
+}
+static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
+struct D : Activity {
+    char p10[0x10]; Owner *x20; int x24; float x28; int x2c; unsigned char x30, x31;
+    D(Owner *o, Owner *t, unsigned char f, int st);
+    virtual void d0();
+};
+D::D(Owner *o, Owner *t, unsigned char f, int st) : Activity(o, 0xb8) {
+    x20 = 0;
+    owner->f30c.b0 = 1;
+    owner->f308.b2 = 0;
+    bf().b2 = 0;
+    bf().b1 = 0;
+    owner->f236.b2 = 0;
+    owner->f236.b5 = 0;
+    x20 = t;
+    if (t) x24 = *(unsigned short *)((char *)t + 6);
+    x31 = f;
+    if (t->xc4 == 0x34) x28 = 3.1415927f;
+    else x28 = 0.0f;
+    if (f) {
+        x30 = ((RA **)(x20->x188 + 0xc))[x20->state]->x3c;
+        owner->f233.b6 = 0;
+        owner->f233.b7 = 0;
+        bf().b4 = 0;
+        { Owner *w = owner; w->f234.b0 = 1; w->x240 = 0; }
+        loopS(owner, st, 1.0f);
+        x2c = 1;
+        {
+            float a = wrap(x28 + x20->x50, 6.2831855f);
+            Owner *w = owner;
+            if (w->x50 != a) w->x1c4 = 1;
+            w->x50 = a;
+        }
+        owner->f5d0.b3 = 1;
+    } else {
+        loopS(owner, st, 1.0f);
+        x2c = 0;
+    }
+}

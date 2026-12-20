@@ -1,6 +1,6 @@
 /* fn_80070ae8 @ 80070ae8  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: GPT-6.1 Sol) */
-/* The original stores an unset value to out->w: f10 is never written anywhere in the function before
-   stfs f10,0xc(r6), so cross() copies a.w, which no path assigns. */
+/* The original stores an unset value to out->w: x10 is never written anywhere in the function before
+   stfs x10,0xc(r6), so cross() copies a.w, which no path assigns. */
 #include "match/ctx.h"
 
 struct V4 {
@@ -39,9 +39,9 @@ extern "C" f32 fn_80070ae8(f32 *g, int ix, int iz, V4 *out, f32 tx, f32 tz) {
     if (tx + tz < 1.0f) {
         f32 *r = g + ix * 5;
         h0 = r[iz + 1];
-        f32 t2 = r[iz + 2];
+        f32 h2 = r[iz + 2];
         h1 = r[iz + 6];
-        a.y = t2 - h0;
+        a.y = h2 - h0;
         b.y = h1 - h0;
         b.x = 4.0f;
         b.z = 0.0f;
@@ -52,9 +52,9 @@ extern "C" f32 fn_80070ae8(f32 *g, int ix, int iz, V4 *out, f32 tx, f32 tz) {
         f32 *r = g + ix * 5;
         tz = 1.0f - tz;
         h1 = r[iz + 7];
-        f32 t5 = r[iz + 6];
+        f32 h2 = r[iz + 6];
         h0 = r[iz + 2];
-        a.y = t5 - h1;
+        a.y = h2 - h1;
         b.y = h0 - h1;
         b.x = -4.0f;
         b.z = 0.0f;

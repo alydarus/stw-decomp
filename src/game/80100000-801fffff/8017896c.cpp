@@ -1,0 +1,241 @@
+/* 8017896c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017896c */
+//CPP
+#include "match/ctx.h"
+
+/* 8017896c item pickup (CL178). D_803a7ed0 rows are x69[25] (kinds 35..59) and x82[] (kinds 60..62, three per level):
+ * exact siblings read the same bases (8006b3f4 D_803a7ed0[i + 0x69], 800f21b8 / 800f1e80 members x69 / x82). */
+static inline void set3__(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef struct { u8 b7:1, b6:1, b5:1, b4:1, b3:1, b2:1, b1:1, b0:1; } BF;
+typedef struct { float x, y, z, w; } V4;
+typedef struct { float x, y, z; } V3;
+typedef struct { char p[0x2c]; unsigned int x2c; char q[0xd0 - 0x30]; char xd0[1]; } XB;
+typedef struct { char p[0x18]; short x18, x1a; } XC;
+typedef struct { char p[0x52]; short x52; } X310;
+typedef struct { char p[0xd0]; char xd0[1]; } XD;
+typedef struct { char p[0xbc]; XD *xbc; } PL;
+typedef struct O {
+    char p[0x14]; V4 x14; char q[0xbc - 0x24]; XB *xbc; XC *xc0; int xc4;
+    char r[0x233 - 0xc8]; BF x233; char s[0x23a - 0x234]; BF x23a; char t[0x24c - 0x23b]; char x24c[4];
+    char u[0x310 - 0x250]; X310 *x310; char v[0x31a - 0x314]; short x31a; char w[0x614 - 0x31c]; void *x614;
+    char x_[0xe50 - 0x618]; char xe50[4];
+} O;
+struct Ent {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual O *get();
+};
+typedef struct { char p[4]; u16 x4; char q[0x18 - 6]; unsigned int x18; char r[0xb0 - 0x1c]; u8 xb0; char s[3]; float xb4, xb8, xbc; } S;
+typedef struct { char p[0x2cdc]; u8 a[1]; } T1;
+typedef struct { char p[0x69]; u8 x69[0x19]; u8 x82[0x2a]; } T2;
+extern T1 D_803c2e54;
+#define T(i) ((u8 *)&D_803c2e54)[(i) + 0x2cdc]
+extern T2 D_803a7ed0;
+extern char D_803af484[];
+extern char D_8035b330[];
+extern O *sda_m7708;
+extern int sda_m7508;
+extern char *sda_m69c0;
+extern const float sda2_m5814, sda2_m5810;
+extern "C" void fn_8015a14c(int, V4 *, int);
+extern "C" void fn_80159cc4(int);
+extern "C" void fn_800a22a0(X310 **, int);
+extern "C" void fn_80021b08(void *);
+extern "C" void fn_800e2b00(void *);
+extern "C" void fn_800e2b68(void *);
+extern "C" void fn_80159b1c(int, V4 *);
+extern "C" void fn_80204340(char *, int, O *);
+extern "C" void fn_801eda30(XC *, u8);
+extern "C" void fn_80258a8c(O *);
+extern "C" void fn_80055d08(O *);
+extern "C" void fn_80055cd4(O *);
+extern "C" u8 fn_800570d0(XB *);
+extern "C" void fn_8006cfc0(void *);
+extern "C" void fn_800570b0(XB *);
+extern "C" void fn_80055c1c(O *);
+extern "C" void fn_80055c60(O *);
+extern "C" void fn_80055ca4(O *);
+extern "C" void fn_80055cc4(O *);
+extern "C" void fn_80058058(char *, int, int, int, int, int, int);
+extern "C" void fn_800570d8(XB *);
+extern "C" void fn_80066f40(char *, u16, Ent *);
+extern "C" void fn_80066724(S *, int);
+extern "C" void fn_80214f50(char *, V4 *, int, float, float);
+extern "C" void fn_8017896c(S *s, Ent *e) {
+    O *o;
+    V4 pos;
+    V4 v;
+    if (e && (o = e->get()) && !o->x233.b6) {
+        V4 *op = &o->x14;
+        pos.x = op->x;
+        pos.y = op->y;
+        pos.z = op->z;
+        pos.w = op->w;
+        switch (s->x18) {
+        case 1: case 2: case 3:
+            if (!o->x23a.b6) {
+                if (o->x31a < o->x310->x52) {
+                    fn_8015a14c(0x31, &o->x14, 0);
+                    if (o == sda_m7708 && o->x31a + T(s->x18) >= o->x310->x52) fn_80159cc4(0x4e);
+                }
+                {
+                    fn_800a22a0(&o->x310, (short)T(s->x18));
+                    fn_80021b08(o->x24c);
+                    fn_800e2b00(o->xe50);
+                }
+            }
+            break;
+        case 4: case 5: case 6:
+            fn_80159b1c(0x6a, &o->x14);
+            break;
+        case 7: case 8: case 9:
+            if (o->xc4 == 0x1f) fn_80204340(D_803af484, 0x10, o);
+            if (o->xc0->x1a < o->xc0->x18) {
+                fn_8015a14c(0x32, &o->x14, 0);
+                if (o == sda_m7708 && o->xc0->x1a + T(s->x18) >= o->xc0->x18) fn_80159cc4(0x4c);
+            }
+            {
+                fn_801eda30(o->xc0, T(s->x18));
+                fn_80021b08(o->x24c);
+                fn_800e2b68(o->xe50);
+            }
+            break;
+        case 33: case 34:
+            fn_80258a8c(o);
+            break;
+        case 10: case 11: case 12: {
+            XB *xb;
+            fn_80159b1c(0x6b, &o->x14);
+            xb = o->xbc;
+            xb->x2c += T(s->x18);
+            if (xb->x2c > 0x1e) xb->x2c = 0x1e;
+            break;
+        }
+        case 13: case 14: case 15: {
+            XB *xb;
+            fn_80159b1c(0x6c, &o->x14);
+            xb = o->xbc;
+            xb->x2c += T(s->x18);
+            if (xb->x2c > 0x1e) xb->x2c = 0x1e;
+            fn_80055d08(o);
+            break;
+        }
+        case 16:
+            fn_80159b1c(0x6a, &o->x14);
+            fn_80055cd4(o);
+            break;
+        case 24:
+            fn_80159b1c(0x6d, &o->x14);
+            if (!fn_800570d0(o->xbc)) fn_8006cfc0(o->x614);
+            fn_800570b0(o->xbc);
+            break;
+        case 25:
+            fn_80159b1c(0x6f, &o->x14);
+            fn_80055c1c(o);
+            break;
+        case 26:
+            fn_80159b1c(0x70, &o->x14);
+            fn_80055c60(o);
+            break;
+        case 27:
+            fn_80159b1c(0x6e, &o->x14);
+            fn_80055ca4(o);
+            break;
+        case 20:
+            fn_80159b1c(0x6e, &o->x14);
+            fn_80055cc4(o);
+            break;
+        case 29:
+            fn_80159b1c(0x66, &pos);
+            fn_80058058(sda_m7708->xbc->xd0, 0, 0x1f4, 0x3d, 0, 0, 0);
+            break;
+        case 30:
+            fn_80159b1c(0x67, &pos);
+            fn_80058058(sda_m7708->xbc->xd0, 1, 0x1f4, 0x3e, 0, 0, 0);
+            break;
+        case 31:
+            fn_80159b1c(0x68, &pos);
+            fn_80058058(sda_m7708->xbc->xd0, 2, 0x1f4, 0x3f, 0, 0, 0);
+            break;
+        case 32:
+            fn_80159b1c(0x69, &pos);
+            fn_80058058(sda_m7708->xbc->xd0, 3, 0x1f4, 0x40, 0, 0, 0);
+            break;
+        case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44:
+        case 45: case 46: case 47: case 48: case 49: case 50: case 51: case 52: case 53: case 54:
+        case 55: case 56: case 57: case 58: case 59: {
+            fn_80159b1c(0x69, &pos);
+            fn_800570d8(sda_m7708->xbc);
+            int k = s->x18 - 35;
+            if (D_803a7ed0.x69[k] == 0 || D_803a7ed0.x69[k] == 3) {
+                D_803a7ed0.x69[k] = 3;
+                fn_80058058(sda_m7708->xbc->xd0, 3, 0x1f4, 0x58, 0, 0, 0);
+            } else {
+                fn_80058058(sda_m7708->xbc->xd0, 3, 0x64, 0x58, 0, 0, 0);
+            }
+            break;
+        }
+        case 60: case 61: case 62: {
+            u8 *q;
+            int k;
+            fn_80159b1c(0x71, &pos);
+            fn_800570d8(sda_m7708->xbc);
+            k = (sda_m7508 - 1) * 3 + s->x18 - 60;
+            if (D_803a7ed0.x82[k] == 0) {
+                D_803a7ed0.x82[k] = 3;
+                fn_80058058(sda_m7708->xbc->xd0, 3, 0x1f4, 0x57, 0, 0, 0);
+            } else {
+                fn_80058058(sda_m7708->xbc->xd0, 3, 0x64, 0x57, 0, 0, 0);
+            }
+            break;
+        }
+        }
+    }
+    if (s->x4) fn_80066f40(D_8035b330, s->x4, e);
+    if (!s->xb0) {
+        fn_80066724(s, 0);
+        set3__((float *)&v.x, s->xb4 + sda2_m5814, s->xb8 + sda2_m5810, s->xbc + sda2_m5814);
+        fn_80214f50(sda_m69c0 + 0x1c8, &v, 0, sda2_m5814, sda2_m5814);
+    }
+}

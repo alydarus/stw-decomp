@@ -1,0 +1,6 @@
+/* vcall_slot4_o @ 80156e24  EXACT GC/2.7 -O4,s (hand) - worker B */
+//CPP
+struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int); };
+struct S { char pad[4]; O *o; };
+void fn_8018072c(void *);
+void fn_80156e24(S *p, int a) { fn_8018072c((char *)p + 8); if (p->o != 0) p->o->v4(a); }

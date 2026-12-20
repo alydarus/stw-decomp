@@ -1,0 +1,78 @@
+/* 801cebe0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cebe0 */
+#include "match/ctx.h"
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef struct A {
+    char p0[0xc4];
+    int xc4;
+    char pc8[0x232 - 0xc8];
+    u8 x232;
+} A;
+typedef struct P {
+    char p0[0x232];
+    u8 x232;
+    char p233[0x570 - 0x233];
+    A **x570;
+    char p574[0x580 - 0x574];
+    int x580;
+} P;
+extern u8 D_803caaec[];
+extern u8 D_803cab44[];
+extern u32 D_8038ca98[];
+extern P *sda_m7708;
+extern u32 sda_m68a8;
+extern float sda_m8000;
+extern char sda_m6630;
+extern int fn_802060e0(void *);
+extern int fn_802c3318(float);
+extern u8 fn_8015b128(int);
+extern u8 fn_8015b440(int);
+extern void fn_8015e46c(A *, int, int);
+extern void fn_801cedd8(void);
+static inline void clr(A **c, int z) {
+    int i;
+    for (i = z; i < 6; i++) c[i] = (A *)z;
+}
+static inline A *pick(A **c) {
+    int k;
+    for (k = 0; k < 6; k++) {
+        A *e;
+        e = c[k];
+        if (e && fn_802060e0(&sda_m6630) < D_803cab44[k]) return e;
+    }
+    return 0;
+}
+static inline void act(const A *o, const A *e) {
+    u8 b;
+    if (e) {
+        b = e->x232;
+        sda_m68a8 = fn_802c3318(sda_m8000);
+        if (!fn_8015b128(3) && !fn_8015b440(3)) {
+            if (D_8038ca98[b] & (1 << sda_m7708->x232)) {
+                if (!(D_8038ca98[b] & (1 << o->x232))) fn_8015e46c((A *)e, 7, -1);
+                else fn_8015e46c((A *)e, 0xc, -1);
+            } else {
+                if (D_8038ca98[b] & (1 << o->x232)) fn_8015e46c((A *)e, 0xb, -1);
+                else fn_8015e46c((A *)e, 0xc, -1);
+            }
+        }
+    }
+}
+void fn_801cebe0(A *o) {
+    if (D_803caaec[o->xc4] != 1) {
+        if (!sda_m68a8) {
+            A *c[6];
+            int i;
+            clr(c, 0);
+            for (i = 0; i < sda_m7708->x580; i++) {
+                A *x;
+                x = sda_m7708->x570[i];
+                if (x != o) c[D_803caaec[x->xc4]] = x;
+            }
+            act(o, pick(c));
+        }
+    } else {
+        fn_801cedd8();
+    }
+}

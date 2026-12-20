@@ -1,0 +1,22 @@
+/* 80033308 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80033308 */
+//CPP
+#include "match/ctx.h"
+
+/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
+typedef unsigned char u8;
+typedef short s16;
+struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+/* vtable 8031362c */
+struct Order_8031362c {
+    char p0[0x4 - 0x0];
+    s16 x4;
+    char p6[0x1c - 0x6];
+    Bits x1c;
+    char p1d[0x20 - 0x1d];
+    int x20;
+};
+extern "C" void fn_80033308(Order_8031362c *o) {
+    o->x1c.b7 = 0;
+    o->x20 = 0;
+    o->x4 = 0;
+}

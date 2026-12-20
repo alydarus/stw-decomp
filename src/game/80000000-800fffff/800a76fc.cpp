@@ -1,0 +1,39 @@
+/* 800a76fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+//CPP
+#include "match/ctx.h"
+
+#include "match/G2/act3.h"
+extern "C" double atan2(double, double);
+struct G4 { float a, b, c, d, e; };
+extern G4 gG;
+static inline float yawTo(Owner *a, Owner *b) { return (float)atan2(b->v.x - a->v.x, b->v.z - a->v.z); }
+struct Tgt { float x, y, z; };
+struct L1 { char p[8]; float x8; };
+struct A : Activity {
+    Owner **x10; float *x14; float x18;
+    void f();
+};
+void A::f() {
+    Owner *t = *x10;
+    if (!t) return;
+    {
+        float a = yawTo(owner, t);
+        Owner *q = owner;
+        if (q->x50 != a) q->x1c4 = 1;
+        q->x50 = a;
+    }
+    if (x14 == 0) {
+        Owner *o = owner;
+        if (o->state != 0x1a) return;
+        if (x18 <= 0.0f) {
+            loop(o, 0x71);
+            x18 = 10.0f * frand(&gRnd) + 2.0f;
+        } else {
+            x18 = x18 - gG.b;
+        }
+    } else {
+        Owner *o = owner;
+        if (o->state != 0x1a) return;
+        if ((*(L1 **)(o->x188 + 0x1d0))->x8 >= *x14) loop(o, 0x71);
+    }
+}

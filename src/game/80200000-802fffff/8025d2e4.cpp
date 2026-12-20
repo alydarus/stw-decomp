@@ -1,0 +1,86 @@
+extern "C" { void fn_8026039c(); void fn_802603bc(); void fn_802603dc(); void fn_802603fc(); void fn_8026041c();
+int sprintf(char *, const char *, ...);
+void *fn_8006a260(void *, char *, int);
+float fn_8025f3dc(void *);
+void fn_8025d628(void *);
+extern char D_8035B330[]; }
+static const char *const pre_[] = {
+"PIXEL_FORMAT_555 ",
+"PIXEL_FORMAT_565 ",
+"PIXEL_FORMAT_1555",
+"PIXEL_FORMAT_4444",
+"PIXEL_FORMAT_888 ",
+"PIXEL_FORMAT_8888",
+"PIXEL_FORMAT_X888",
+"PIXEL_FORMAT_GREY",
+"PIXEL_FORMAT_DXT1",
+"PIXEL_FORMAT_DXT2",
+"PIXEL_FORMAT_DXT3",
+"PIXEL_FORMAT_DXT4",
+"PIXEL_FORMAT_DXT5",
+"PIXEL_FORMAT_COUNT",
+"COMPRESSED_PIXEL_FORMAT_DXT1",
+"COMPRESSED_PIXEL_FORMAT_DXT3",
+"COMPRESSED_PIXEL_FORMAT_DXT5",
+"COMPRESSED_PIXEL_FORMAT_COUNT"
+};
+typedef void (*FP)();
+struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Gb { char pad[0x753]; Bits f; };
+extern Gb D_80448BC0;
+struct G { char pad[0x14]; float v14, v18; char pad1c[8]; float v24, v28, v2c; char pad30[8]; float v38; };
+extern G D_803CC540;
+extern "C" void fn_801e3810(G *); extern "C" void fn_801e37b8(G *);
+struct Sub { char pad[0x52]; short s52; };
+struct Own { virtual const char *name(); char pad4[0x231]; Bits v235; char pad236[0xda]; Sub *s310; };
+struct Pl { char pad[0xc8]; Own *c8; };
+extern Pl *sda13_m62a8;
+extern unsigned char sda13_m627a;
+struct A { virtual ~A(); int p4; FP v0; FP z; FP v1; FP v2; FP v3; int n;
+    A() { v0 = fn_8026041c; z = fn_802603fc; v1 = fn_802603dc; v2 = fn_802603bc; v3 = fn_8026039c; n = 16; } };
+struct B : A { int p20; int a24; int a28; Own *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
+    B(int a, Own *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B(); };
+struct C : B { float m44; char pad48[4]; float m4c; int m50; char pad54[4]; int m58, m5c, m60, m64; void *arr68[5]; Bits v7c; char pad7d[3]; int m80;
+    C(int a, Own *b, int c, int d); virtual ~C(); };
+C::C(int a, Own *b, int c, int d) : B(a, b, c, d) {
+    sda13_m627a++;
+    m4c = -1.0f;
+    static float s0 = 0.15f;
+    static float s1 = 0.15f;
+    static float s2 = 0.15f;
+    static float s3 = 0.225f;
+    D_803CC540.v14 = s0;
+    D_803CC540.v18 = s1;
+    fn_801e3810(&D_803CC540);
+    D_803CC540.v24 = s2;
+    D_803CC540.v28 = s3;
+    D_803CC540.v38 = 0.0f;
+    fn_801e37b8(&D_803CC540);
+    D_803CC540.v2c = 1.0f;
+    int z = 0;
+    a2c->v235.b7 = z;
+    v7c.b1 = 0; v7c.b2 = 0;
+    if (a2c == sda13_m62a8->c8) {
+        v7c.b0 = 1;
+        m58 = z;
+        for (char i = 0; i < 5; i++) {
+            char buf[0x40];
+            sprintf(buf, "%s_m%d", a2c->name(), i + 1);
+            arr68[i] = fn_8006a260(D_8035B330, buf, 1);
+            v7c.b1 = v7c.b1 | (arr68[i] != 0);
+        }
+        D_80448BC0.f.b1 = 1;
+    } else {
+        v7c.b0 = z;
+        m58 = 18;
+        for (char i = 0; i < 5; i++) arr68[i] = (void *)z;
+    }
+    int v58local = m58; m60 = v58local; m5c = v58local;
+    m80 = z;
+    m50 = a2c->s310->s52;
+    m64 = z;
+    v7c.b3 = 0; v7c.b4 = 0; v7c.b6 = 0;
+    m44 = fn_8025f3dc(this);
+    m5c = m58;
+    fn_8025d628(this);
+}

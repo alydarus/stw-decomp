@@ -1,0 +1,15 @@
+/* 800640a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__7DerivedFv */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+/* vtables 0x80316cc4 (Item, destructor 800641cc, named as in its source) and 0x80316cd0 (this class); constructor 80064100 */
+struct Item {
+    int x0, x4;
+    virtual ~Item() {}
+};
+struct Derived : Item {
+    char pc[0x48];    /* 0x54 bytes in all, see the array new 80063b68 */
+    ~Derived();
+};
+Derived::~Derived() {}

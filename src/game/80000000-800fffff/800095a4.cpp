@@ -1,0 +1,38 @@
+/* 800095a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func push__7Pool<i>FRCiUi */
+//CPP
+#include "match/ctx.h"
+
+#include "match/ctx.h"
+
+#pragma exceptions off
+typedef unsigned long size_t;
+typedef unsigned int u32;
+extern "C" char D_80311570[];
+extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df2c0
+   (a pointer table of the same 18 names survived, at 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+inline void *operator new(size_t s) { return fn_80268b30(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t, void *p) { return p; }
+inline void *Alloc(u32 s) { return fn_80268b30(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+template <class T> struct Pool {
+    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
+    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
+    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
+    Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
+    void push(const T &v, u32 n) {
+        if (cnt + n <= cap) { while (n--) new (&base[cnt++]) T(v); return; }
+        while (cnt < cap) { new (&base[cnt++]) T(v); n--; }
+        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
+        next->push(v, n);
+    }
+};
+
+/* one caller, so that the compiler writes the member function out */
+void Use(Pool<int> *p, const int &v, u32 n) { p->push(v, n); }

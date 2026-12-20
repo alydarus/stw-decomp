@@ -1,0 +1,76 @@
+/* 800b14d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3OwnP1Q */
+//CPP
+#include "match/ctx.h"
+
+/* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
+   lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
+struct M18c { char p[8]; f32 x8; char pc[0xc]; f32 x18; char p1c[0xc]; f32 x28; };
+struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
+extern "C" void fn_8007b3ec(void *);
+extern "C" void fn_800abb38(void *, void *);
+struct Own; extern "C" void fn_80040524(Own *);
+extern "C" void fn_800404ac(void);
+struct Own {
+    char p0[0xc4]; int xc4; char pc8[0xe0 - 0xc8]; char xe0[0x18c - 0xe0];
+    M18c *x18c; char p190[0x194 - 0x190];
+    int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac;
+    u8 k0 : 1; u8 k1 : 1; u8 k2 : 1; u8 k3 : 1; u8 k4 : 1; u8 k5 : 1; u8 k6 : 1; u8 k7 : 1;
+    char p1b1[0x234 - 0x1b1];
+    u8 m0 : 1; u8 m1 : 1; u8 m2 : 1; u8 m3 : 1; u8 m4 : 1; u8 m5 : 1; u8 m6 : 1; u8 m7 : 1;
+    char p235;
+    u8 n0 : 1; u8 n1 : 1; u8 n2 : 1; u8 n3 : 1; u8 n4 : 1; u8 n5 : 1; u8 n6 : 1; u8 n7 : 1;
+    char p237[0x308 - 0x237];
+    u8 r0 : 1; u8 r1 : 1; u8 r2 : 1; u8 r3 : 1; u8 r4 : 1; u8 r5 : 1; u8 r6 : 1; u8 r7 : 1;
+    char p309[3];
+    u8 q0 : 1; u8 q1 : 1; u8 q2 : 1; u8 q3 : 1; u8 q4 : 1; u8 q5 : 1; u8 q6 : 1; u8 q7 : 1;
+    void start(int id, f32 d) {
+        if (k0) fn_8007b3ec(xe0);
+        x1ac = id;
+        x198 = d;
+        x19c = 1.0f;
+        x194 = (int)(x198 / 0.05f);
+        k0 = 1;
+        x1a0 = x198;
+        x1a8 = x194 + 2;
+        f32 tt = 0.05f * (f32)x1a8;
+        x1a4 = tt - x1a0;
+        fn_800abb38(xe0, xe0);
+    }
+};
+struct Base {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
+    Own *x4; int x8;
+    virtual ~Base(); virtual void v0();
+    Base(Own *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(k) {}
+};
+struct Mid : Base { virtual ~Mid();
+    virtual void v0();
+    Mid(Own *o) : Base(o, 0x44) { o->q0 = 1; o->r2 = 0; }
+};
+struct Der : Mid { virtual ~Der();
+    Q *x10; int x14;
+    u8 c0 : 1; u8 c1 : 1;
+    virtual void v0();
+    Der(Own *o, Q *q);
+};
+Der::Der(Own *o, Q *q) : Mid(o), x10(0) {
+    x10 = q;
+    if (q) x14 = q->x6;
+    f1 = 0;
+    c0 = 0;
+    M18c *m = o->x18c;
+    V3 vv(m->x8, m->x18, m->x28); V3 *v = &vv;
+    if (v->y > 0.0f) {
+        o->start(0xb4, 0.0f);
+    } else {
+        o->start(0xb5, 0.0f);
+    }
+    o->n2 = 0;
+    o->m1 = 1;
+    if (o->xc4 == 0) fn_80040524(o);
+    if (x10 && x10->xc4 == 0) fn_800404ac();
+}

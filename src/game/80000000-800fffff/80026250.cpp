@@ -1,0 +1,180 @@
+/* 80026250 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Test__4BlowFUc */
+//CPP
+#include "match/ctx.h"
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef unsigned int u32;
+struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Matrix { float m[4][4]; };
+/* the matrix of a fighter without a model */
+extern Matrix D_8034de30;
+/* one of the moves of a model */
+struct Move {
+    char p0[0x30];
+    u8 x30 : 1;
+    u8 kind : 7;
+    char p31[0x3c - 0x31];
+    s8 hitVolume;
+    int HitVolume() const { return kind == 1 ? hitVolume : OWN_WEAPON; }
+    enum { OWN_WEAPON = 0x3c };
+};
+struct Model {
+    char p0[4];
+    int boneCount;
+    char p8[4];
+    Move *move[0x40];
+    char p10c[0x624 - 0x10c];
+    u8 boneOf[0x24];    /* for each place of a body */
+};
+/* where a weapon can hit: three points (0x8005ab0c, 0x8005ab3c) */
+struct HitPoints { float v[4][4]; };
+struct Weapon { int kind; };
+struct Fighter;
+struct Activity {
+    Bits x0;
+    Bits x1;
+    void End() {
+        x0.b1 = 1;
+        x0.b4 = 1;
+        x1.b3 = 1;
+    }
+};
+struct Fighter {
+    char p0[0xc4];
+    int type;    /* 0: the player */
+    char pc8[0x188 - 0xc8];
+    Model *model;
+    Matrix *bone;
+    char p190[0x1ac - 0x190];
+    int move;
+    char p1b0[0x234 - 0x1b0];
+    Bits x234;
+    char p235[0x24c - 0x235];
+    Activity activity;
+    char p24e[0x570 - 0x24e];
+    Fighter **around;
+    char p574[0x580 - 0x574];
+    int aroundCount;
+    char p584[0x588 - 0x584];
+    Fighter **near;
+    char p58c[0x598 - 0x58c];
+    int nearCount;
+    char p59c[0x5f4 - 0x59c];
+    Weapon weapon;
+    const Matrix *Bone(int number) const {
+        if (!model) return &D_8034de30;
+        s8 place = number;
+        u8 index = place;
+        if (place < 0x23) index = model->boneOf[place];
+        if (index >= model->boneCount) index = model->boneOf[0];
+        return &bone[index];
+    }
+};
+extern "C" {
+extern int D_80351b98[];    /* the place of a body that holds a weapon, for each kind */
+void fn_8005ab0c(Weapon *, HitPoints *, const Matrix *);
+void fn_8005ab3c(Weapon *, int volume, HitPoints *, const Matrix *);
+u8 fn_800266b0(void *, Fighter *, HitPoints *);
+u8 fn_80047eac(Fighter *, HitPoints *, int *where, Fighter *by);
+u8 fn_80047c3c(Fighter *, Fighter *by);
+void fn_8004ac08(Fighter *by, Fighter *);
+void fn_80020d5c(Activity *, Fighter *by, int, int);
+void fn_80021268(Activity *);
+void fn_80051ea0(Fighter *, Fighter *by);
+int fn_8004b050(Fighter *, Fighter *by, int);    /* takes the blow */
+}
+/* one blow of a fighter */
+struct Blow {
+    enum { MOST = 5 };
+    char p0[4];
+    Fighter *fighter;
+    char p8[0x18 - 8];
+    Fighter *target;
+    char p1c[4];
+    Fighter *hit[MOST];
+    u8 hitCount;
+    char p35[3];
+    u8 landed;
+    u8 blocked;
+    Bits x3a;
+    char p3b[0x4c - 0x3b];
+    char trail[4];
+    u8 HasHit(Fighter *f) const {
+        for (int i = 0; i < hitCount; i++) {
+            if (hit[i] == f) return 1;
+        }
+        return 0;
+    }
+    u8 Test(u8 flags);
+};
+/* looks for fighters that the weapon touches now; 1: hit something */
+u8 Blow::Test(u8 flags) {
+    u8 touched = 0;
+    int count = 1;
+    u8 allAround = 0;
+    Fighter *f = fighter;
+    if (fighter->type == 0) {
+        switch (fighter->move) {
+        case 0x40:
+        case 0x4b:
+            if (target && x3a.b4) count = 1;
+            else count = 0;
+            break;
+        case 0x3a:
+        case 0x61:
+            break;
+        case 0x36:
+        case 0x37:
+        case 0x38:
+        case 0x39:
+        case 0x3b:
+            count = MOST;
+            break;
+        }
+    } else if (flags & 0x10) {
+        count = MOST;
+        if (fighter->aroundCount < MOST) {
+            count = f->aroundCount;
+            allAround = 1;
+        }
+    } else if (flags & 0x40) {
+        count = MOST;
+        if (f->nearCount < MOST) count = f->nearCount;
+    }
+    HitPoints points;
+    int volume = f->model->move[f->move]->HitVolume();
+    if (volume == Move::OWN_WEAPON) fn_8005ab0c(&f->weapon, &points, f->Bone(D_80351b98[f->weapon.kind]));
+    else fn_8005ab3c(&f->weapon, volume, &points, f->Bone(D_80351b98[volume]));
+    if (fighter->type == 0 || !target) touched = fn_800266b0(trail, fighter, &points);
+    Fighter *other;
+    for (int i = 0; i < count; i++) {
+        if (count == 1 && target && x3a.b4) other = target;
+        else if (allAround) other = fighter->around[i];
+        else if (i < fighter->nearCount) other = fighter->near[i];
+        else other = 0;
+        if (!other) break;
+        if (HasHit(other)) continue;
+        if (other->x234.b1 && fighter->move != 0x40 && fighter->move != 0x4b) continue;
+        int where;
+        if (other->model && hitCount < MOST && fn_80047eac(other, &points, &where, fighter)) {
+            touched = 1;
+            hit[hitCount] = other;
+            hitCount++;
+            if (fn_80047c3c(other, fighter)) {
+                landed++;
+                fn_8004ac08(fighter, other);
+                Activity *activity = &other->activity;
+                activity->End();
+                if (other->x234.b0) fn_80020d5c(activity, fighter, 0xf, 0);
+                else fn_80021268(activity);
+                if (fighter->type == 0 || other->type == 0) fn_80051ea0(other, fighter);
+            } else {
+                int result = fn_8004b050(other, fighter, 0);
+                if (result == 0) landed++;
+                else if (result == 2) blocked++;
+            }
+        }
+    }
+    return touched;
+}

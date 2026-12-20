@@ -1,0 +1,27 @@
+/* 8023548c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023548c */
+#include "match/ctx.h"
+typedef unsigned short u16;
+typedef struct { float x, y, z, w; } V4;
+typedef struct { int x0; void *x4; char p8[8]; } E;
+typedef struct { char p[0x24]; V4 *x24; char p28[4]; E *x2c; char p30[4]; int *x34; unsigned x38; u16 *x3c; unsigned x40; } O;
+extern void *sda_m6a54;
+extern float sda2_m38dc;
+extern char D_8035a138[];
+extern int fn_80194d78(void *, V4 *, float);
+extern void fn_800658d0(void *, u16);
+extern void fn_80180b20(E *, V4 *);
+static inline void body(O *o, unsigned z) {
+    unsigned i, j;
+    for (i = z; i < o->x38; i++) {
+        if (o->x34[i] == -1) o->x34[i] = fn_80194d78(sda_m6a54, &o->x24[i], sda2_m38dc);
+    }
+    for (i = 0; i < o->x40; i++) {
+        fn_800658d0(D_8035a138, o->x3c[i]);
+    }
+    for (j = 0; j < o->x38; j++) {
+        if (o->x2c[j].x4) fn_80180b20(&o->x2c[j], &o->x24[j]);
+    }
+}
+void fn_8023548c(O *o) {
+    body(o, 0);
+}

@@ -1,0 +1,133 @@
+/* 8013c19c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013c19c__FP1T */
+//CPP
+#include "match/ctx.h"
+
+/* 8013c19c: turns the unit toward a heading that is picked anew now and then, looks 4 units ahead along it, and every few
+   moments (x84) starts action 0x31 when the target is near enough.
+   Grey area: the delay is kept in two floats of equal value, set by one chained assignment (low = spread = ...).
+   The Xbox twin shows both: default.xbe 0x0c0bac and 0x0c0bb2 store the same value in two stack slots, 0x0c0bbd reads the
+   first for the random half and 0x0c0bd4 the second for the fixed half. 8013f990 (Xbox 0x0c5732 / 0x0c5739) and 8012ef50
+   (Xbox 0x0b3a64 / 0x0b3a6b) likewise keep the value twice for the same formula. */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
+typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
+typedef struct V3 { f32 x, y, z; } V3;
+typedef struct { char p0[0x118]; f32 x118; } B;
+typedef struct {
+    char p0[0x14]; f32 x14, x18, x1c; char p20[0x50 - 0x20]; f32 x50; char p54[0x233 - 0x54]; F8 x233;
+    char p234[0x24c - 0x234]; F8 x24c; F8 x24d; char p24e[0x350 - 0x24e]; u8 x350;
+} A;
+typedef struct { char p0[0x7c]; f32 x7c; } D;
+typedef struct { char p0[0x2a]; u16 x2a; char p2c[0x48 - 0x2c]; f32 x48; char p4c[0x70 - 0x4c]; f32 x70; } X;
+typedef struct { char p0[0x24]; void *x24; char p28[0x3c - 0x28]; F8 x3c; char p3d[0x54 - 0x3d]; char x54[0x74 - 0x54]; F8 x74; char p75[0xac - 0x75]; int xac; f32 xb0; f32 xb4; char pb8[0xc8 - 0xb8]; u8 xc8; } C;
+typedef struct T {
+    char p0[0x28]; B *x28; A *x2c; C *x30; D *x34; char p38[4]; A *x3c; char p40[0x74 - 0x40];
+    f32 x74; char p78[0x84 - 0x78]; f32 x84; f32 x88; f32 x8c; f32 x90;
+} T;
+extern int sda_m6630;
+extern void fn_801374a0(T *);
+extern f32 fn_80206100(int *);
+static inline f32 frand(f32 a) { f32 r = fn_80206100(&sda_m6630); return r * a; }
+static inline f32 frange(f32 lo, f32 w) { return lo + fn_80206100(&sda_m6630) * w; }
+extern X *fn_800e9124(void *);
+extern void fn_8012a564(C *, u32, bool);
+struct D3 { float x, y, z; D3(float a, float b, float c) { x = a; y = b; z = c; } };
+extern double fn_802d1ea0(double, double);
+extern double fn_802d17a8(double);
+extern double fn_802d1d10(double);
+extern void fn_80136414(D *, V3 *, void *, int);
+extern u8 fn_8013c778(T *);
+static inline int rndi(float q) {
+    if (q >= 0.0f) return (int)(0.5f + q);
+    return (int)(q - 0.5f);
+}
+static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
+static inline void setr(C *c, f32 r, f32 s) {
+    c->xb4 = r * r;
+    c->xb0 = s;
+}
+static inline void tick(T *t) {
+    t->x74 -= t->x28->x118;
+    if (t->x3c) fn_801374a0(t);
+}
+static inline f32 angTo(A *to, A *from) { return (f32)fn_802d1ea0(to->x14 - from->x14, to->x1c - from->x1c); }
+void fn_8013c19c(T *t) {
+    A *a = t->x2c;
+    if (a->x233.a4) {
+        f32 ang, an, sn, w;
+        if (t->x90 > 3.1415927f || t->x8c > 3.1415927f) {
+            t->x8c = a->x50;
+            ang = t->x2c->x50;
+            f32 r = fn_80206100(&sda_m6630) - 0.5f;
+            t->x90 = wrap(r + ang, 6.2831855f);
+            t->x88 = 0.031415928f + 0.25f * (3.1415927f * fn_80206100(&sda_m6630));
+        }
+        {
+            f32 d = wrap(t->x90 - t->x8c, 6.2831855f);
+            f32 step = t->x88 * t->x28->x118;
+            if (d < -step) {
+                t->x8c -= step;
+                t->x8c = wrap(t->x8c, 6.2831855f);
+            } else if (d > step) {
+                t->x8c += step;
+                t->x8c = wrap(t->x8c, 6.2831855f);
+            } else {
+                w = wrap(angTo(t->x3c, t->x2c) - t->x90, 6.2831855f);
+                w *= 0.5f + fn_80206100(&sda_m6630);
+                w = (1.5707964f - 0.5f * fn_80206100(&sda_m6630) * 3.1415927f) + w;
+                t->x90 = wrap(w + t->x90, 6.2831855f);
+                t->x88 = 0.25f * (3.1415927f * fn_80206100(&sda_m6630)) + 0.031415928f;
+            }
+        }
+        {
+            an = t->x8c;
+            sn = fn_802d17a8(an);
+            f32 c = fn_802d1d10(an);
+            f32 x = 4.0f;
+            f32 y = 0.0f;
+            f32 z = 0.0f;
+            C *cc = t->x30;
+            void *dst = cc->x54;
+            f32 fz = z * -c + x * sn;
+            f32 fx = z * sn + x * c;
+            A *p = t->x2c;
+            V3 v;
+            {
+                D3 w(p->x14 + fx, p->x18 + y, p->x1c + fz);
+                v.x = w.x;
+                v.y = w.y;
+                v.z = w.z;
+            }
+            fn_80136414(t->x34, &v, dst, 0);
+        }
+    } else {
+        tick(t);
+    }
+    if (!t->x30->x3c.a0) {
+        t->x84 -= t->x28->x118;
+        if (t->x84 <= 0.0f) {
+            f32 low, spread;
+            low = spread = 0.1f * (f32)t->x2c->x350;
+            t->x84 = 0.5f * low + frand(0.5f * spread);
+            if (t->x34->x7c < 400.0f && fn_8013c778(t)) {
+                A *q = t->x2c;
+                C *c;
+                X *x;
+                q->x24c.a1 = 1;
+                q->x24c.a4 = 1;
+                q->x24d.a3 = 1;
+                c = t->x30;
+                c->xac = 0x31;
+                x = fn_800e9124(c->x24);
+                setr(c, x->x48, x->x70);
+                c->x3c.a3 = 1;
+                c->xc8 = 1;
+                c->x74.a7 = (x->x2a >> 5) & 1;
+                fn_8012a564(t->x30, 0xd, !t->x2c->x233.a4);
+            }
+        }
+    }
+}

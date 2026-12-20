@@ -1,0 +1,49 @@
+/* CL_80228d5c @ 80228d5c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+//CPP
+#include "match/ctx.h"
+static const char *const pre_80306be8[] = {
+"PIXEL_FORMAT_555 ",
+"PIXEL_FORMAT_565 ",
+"PIXEL_FORMAT_1555",
+"PIXEL_FORMAT_4444",
+"PIXEL_FORMAT_888 ",
+"PIXEL_FORMAT_8888",
+"PIXEL_FORMAT_X888",
+"PIXEL_FORMAT_GREY",
+"PIXEL_FORMAT_DXT1",
+"PIXEL_FORMAT_DXT2",
+"PIXEL_FORMAT_DXT3",
+"PIXEL_FORMAT_DXT4",
+"PIXEL_FORMAT_DXT5",
+"PIXEL_FORMAT_COUNT",
+"COMPRESSED_PIXEL_FORMAT_DXT1",
+"COMPRESSED_PIXEL_FORMAT_DXT3",
+"COMPRESSED_PIXEL_FORMAT_DXT5",
+"COMPRESSED_PIXEL_FORMAT_COUNT",
+"GC_HW2_Release_Prefix.h"
+};
+
+struct Base { virtual ~Base(); char d0[0x20]; float v24, v28, v2c, v30; char d1[8]; };
+struct S1 { virtual void p0(); };
+struct Src { float a0, a1, a2, a3, a4, a5; int b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11; };
+struct D : Base, S1 { char pad[0x44]; float v84, v88, v8c, v90; int pad3; Src blk; char pad2[0x18]; void *mf8; };
+void *operator new(unsigned long, const char *, const char *, int, int);
+extern char D_8033A788[];
+double fn_802d17a8(double); double fn_802d1d10(double);
+void *fn_800338d0(void *, float *, int, S1 *, float);
+void fn_80228d5c(D *self, const Src *s) {
+    self->blk = *s;
+    self->v24 = self->blk.a0; self->v28 = self->blk.a1; self->v2c = self->blk.a2; self->v30 = self->blk.a3;
+    self->v84 = self->blk.a0; self->v88 = self->blk.a1; self->v8c = self->blk.a2; self->v90 = self->blk.a3;
+    float a = self->blk.a4;
+    float sn = (float)fn_802d17a8(a);
+    float cs = (float)fn_802d1d10(a);
+    float x = 0.0f, z = -1.3f;
+    self->v84 += x * sn + z * cs;
+    self->v88 += x;
+    self->v8c += x * -cs + z * sn;
+    void *o = operator new(0x74, D_8033A788, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (o) o = fn_800338d0(o, &self->blk.a0, 0x11a, self, self->blk.a4);
+    self->mf8 = o;
+    *(void **)((char *)self->mf8 + 0x14) = self;
+}

@@ -1,0 +1,169 @@
+/* 800c31d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c31d0 */
+//CPP
+#include "match/ctx.h"
+
+/* 800c31d0: lays out a HUD bar in the sprite pages: the two end caps, the four copies of the middle piece, the marker and its two glow
+   sprites, then the marker's radius and the shown level. Caller: 800bd888. Xbox twin: default.xbe 0x18f0b0, same statements in the same
+   order (both positions are converted before the vertex is looked up).
+   - Slot with pos / color / angle / setUv / setSize / setColor and GLYPHS (the table read through a non-const pointer): as in the exact
+     siblings 800c2530, 800c2718, 800c12ec, 800c1f08.
+   - at() is the locator slot(u32 &k) of the exact siblings 800c6618, 800c7c9c, 800c9c1c, 800d2cdc, 800d3200 (k holds the vertex on entry and
+     the index in the block on return). Used for vertices 0, 1, 2 and 5.
+   - grey area: for vertex 6 the same three steps stand in place, like AT(N) next to find() in the exact 800c3b40 and 800c52c4. The GC code
+     tells them apart: the compiler cuts a long block after about 100 raw instructions, and with at() the cut falls before the angle store of
+     vertex 6, so its li 0 is no longer lifted to 800c35c8. The Xbox build looks the same for both.
+   - My_sqrtf is the MSL sqrtf with one exit. */
+typedef float f32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef short s16;
+struct V4 { f32 x, y, z; u32 size; void set(f32 X, f32 Y, f32 Z) { x = X; y = Y; z = Z; } };
+struct C4 { u8 r, g, b, a; };
+struct Rc { u8 x0, y0, x1, y1; };
+struct Ang8 { u8 a; };
+extern "C" const Rc D_802f60a8[];
+#define GLYPHS ((Rc *)D_802f60a8)
+struct Slot {
+    u8 *d; u16 n; u16 first;
+    V4 &pos(u32 j) { return (&((V4 *)d)[first])[j]; }
+    C4 &color(u32 j) { return (&((C4 *)(d + 0x140))[first])[j]; }
+    Ang8 &angle(u32 j) { return (&((Ang8 *)(d + 0x180))[first])[j]; }
+    void setUv(u32 j, int x0, int y0, int x1, int y1) { Rc *q = (&((Rc *)(d + 0x100))[first]) + j; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
+    void setUv(u32 j, const Rc &c) { setUv(j, c.x0, c.y0, c.x1, c.y1); }
+    void setSize(u32 j, u32 w, u32 h) { pos(j).size = w << 16 | h; }
+    void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
+};
+struct Pos { s16 x, y; };
+struct Match { char p[0xc0]; void *xc0; };
+extern "C" {
+extern Pos D_8038d1b4[];
+extern Match *sda_m7708;
+extern f32 sda_m7528;
+int fn_801ede28(void *);
+int fn_801ede20(void *);
+}
+extern "C" double __frsqrte(double);
+extern "C" f32 D_804782E0[16];
+static inline f32 My_sqrtf(f32 x) {
+    const double _half = .5;
+    const double _three = 3.0;
+    if (x > 0.0f) {
+        double guess = __frsqrte((double)x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        guess = _half * guess * (_three - guess * guess * x);
+        x = (f32)(x * guess);
+    } else if (x < 0.0) {
+        x = D_804782E0[0];
+    } else {
+        f32 tmp = x;
+        int bits = *(int *)&tmp;
+        int cls;
+        switch (bits & 0x7f800000) {
+        case 0x7f800000:
+            if (bits & 0x7fffff) cls = 1; else cls = 2;
+            break;
+        case 0:
+            if (bits & 0x7fffff) cls = 5; else cls = 3;
+            break;
+        default:
+            cls = 4;
+            break;
+        }
+        if (cls == 1) x = D_804782E0[0];
+    }
+    return x;
+}
+struct Row {
+    Slot *slot; u32 idx; char p8[8]; Pos pos; u32 x14; f32 x18; u32 x1c, x20, x24; f32 x28; u32 x2c; u8 x30, x31, x32;
+    /* block of vertex k of this row; k becomes the index in that block */
+    Slot *at(u32 &k) { k += idx; u32 q = k >> 4; k -= q * 16; return &slot[q]; }
+};
+extern "C" void fn_800c31d0(Row *o, Slot **tab, int first, u32 idx);
+#define NEXT if (++j == 16) { j = 0; s++; }
+void fn_800c31d0(Row *o, Slot **tab, int first, u32 idx)
+{
+    Slot *s;
+    u32 j, q;
+    Rc *c;
+    u32 w, h;
+    f32 x, y;
+    o->slot = *tab + first;
+    o->idx = idx;
+    o->pos = D_8038d1b4[0];
+    o->pos.y = (f32)o->pos.y - 3.0f;
+    c = &GLYPHS[12];
+    w = c->x1 - c->x0 + 1;
+    h = c->y1 - c->y0 + 1;
+    x = (f32)(o->pos.x + (w >> 1) - 4);
+    y = (f32)(o->pos.y + (h >> 1));
+    j = 5;
+    s = o->at(j);
+    s->setUv(j, *c);
+    s->pos(j).set(x, y, 0.0f);
+    s->setSize(j, w, h);
+    s->angle(j).a = 0;
+    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
+    c = &GLYPHS[10];
+    u32 w2 = c->x1 - c->x0 + 1;
+    u32 h2 = c->y1 - c->y0 + 1;
+    x = (f32)(o->pos.x + (w2 >> 1));
+    y = (f32)(o->pos.y + (h2 >> 1));
+    j = 1;
+    s = o->at(j);
+    s->setUv(j, *c);
+    s->pos(j).set(x, y, 0.0f);
+    s->setSize(j, w2, h2);
+    s->angle(j).a = 0;
+    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
+    c = &GLYPHS[11];
+    o->x14 = c->x1 - c->x0 + 1;
+    j = 0;
+    s = o->at(j);
+    s->setUv(j, *c);
+    j = 2;
+    s = o->at(j);
+    s->setUv(j, *c);
+    NEXT
+    s->setUv(j, *c);
+    NEXT
+    s->setUv(j, *c);
+    o->pos.x += w2 - 1;
+    o->pos.y += h2 - 1;
+    c = &GLYPHS[13];
+    w = c->x1 - c->x0 + 1;
+    h = c->y1 - c->y0 + 1;
+    x = (f32)(o->pos.x - 1);
+    y = (f32)(o->pos.y - 1);
+    j = o->idx + 6;
+    q = j >> 4;
+    j -= q * 16;
+    s = &o->slot[q];
+    s->setUv(j, *c);
+    s->pos(j).set(x, y, 0.0f);
+    s->setSize(j, w, h);
+    s->angle(j).a = 0;
+    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
+    c = &GLYPHS[14];
+    o->x2c = c->x1 - c->x0 + 1;
+    x = (f32)(o->pos.x - 1);
+    y = (f32)(o->pos.y - 1);
+    NEXT
+    s->setUv(j, *c);
+    s->pos(j).set(x, y, 0.0f);
+    s->angle(j).a = 0;
+    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
+    NEXT
+    s->setUv(j, *c);
+    s->pos(j).set(x, y, 0.0f);
+    s->angle(j).a = 0;
+    s->setColor(j, 0x80, 0x80, 0x80, 0x80);
+    o->x28 = sda_m7528;
+    o->x18 = My_sqrtf((f32)(o->x14 * o->x14) / 2.0f);
+    o->x20 = fn_801ede28(sda_m7708->xc0);
+    o->x1c = o->x20 * 4 / 3;
+    o->x24 = fn_801ede20(sda_m7708->xc0);
+    if (o->x24 >= o->x20) { o->x30 = 0x20; o->x31 = 0x40; } else { o->x30 = 0; o->x31 = 0; }
+    o->x32 = 0;
+}

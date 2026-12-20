@@ -1,0 +1,26 @@
+/* spawn_one @ 800b9e84  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+typedef unsigned short u16;
+struct V3 { float x, y, z; };
+struct Cfg { char d[0x20]; };
+struct Sub { int w[4]; };
+struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };
+extern char gRng[8];
+extern struct Cfg gCfg;
+extern float frand(void *);
+extern void spawn(void *, int, struct V3 *, struct Cfg *, struct Sub *);
+void fn_800b9e84(struct Obj *o, int arg) {
+    struct V3 v;
+    float a, b, c, d, e;
+    a = frand(gRng);
+    b = frand(gRng) - a;
+    c = frand(gRng);
+    d = frand(gRng);
+    e = frand(gRng) - d;
+    v.x = e; v.y = c; v.z = b;
+    if (o->idx < o->cap) {
+        spawn(o->objs[o->idx], arg, &v, &gCfg, &o->sub);
+        o->idx++;
+    }
+}

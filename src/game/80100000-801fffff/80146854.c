@@ -1,0 +1,51 @@
+/* 80146854 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80146854 */
+#include "match/ctx.h"
+typedef struct { char p[0x1c]; int x1c; } S1c;
+typedef struct { char p[0x20]; int x20; } S20;
+typedef struct { char p[0x38]; int x38; } S38;
+extern S38 D_803c2410;
+extern S20 D_803c24d8;
+extern S1c D_803c2660;
+extern S38 D_803c2718;
+extern S20 D_803c2754;
+extern S1c D_803c2778;
+extern S38 D_803c2798;
+extern S20 D_803c27fc;
+extern S1c D_803c2830;
+extern S38 D_803c2850;
+extern S20 D_803c2890;
+extern S1c D_803c28c8;
+extern S38 D_803c28e8;
+extern S20 D_803c297c;
+extern S1c D_803c2a10;
+extern S38 D_803c2a30;
+extern S20 D_803c2a7c;
+extern S1c D_803c2aa0;
+extern S38 D_803c2ac0;
+extern S20 D_803c2b00;
+extern S1c D_803c2b28;
+extern void fn_80146f80(void);
+void fn_80146854(int v) {
+    D_803c2410.x38 = v;
+    D_803c24d8.x20 = v;
+    D_803c2660.x1c = v;
+    D_803c2718.x38 = v;
+    D_803c2754.x20 = v;
+    D_803c2778.x1c = v;
+    D_803c2798.x38 = v;
+    D_803c27fc.x20 = v;
+    D_803c2830.x1c = v;
+    D_803c2850.x38 = v;
+    D_803c2890.x20 = v;
+    D_803c28c8.x1c = v;
+    D_803c28e8.x38 = v;
+    D_803c297c.x20 = v;
+    D_803c2a10.x1c = v;
+    D_803c2a30.x38 = v;
+    D_803c2a7c.x20 = v;
+    D_803c2aa0.x1c = v;
+    D_803c2ac0.x38 = v;
+    D_803c2b00.x20 = v;
+    D_803c2b28.x1c = v;
+    fn_80146f80();
+}

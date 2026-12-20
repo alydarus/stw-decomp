@@ -1,0 +1,34 @@
+/* 802712c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802712c4 */
+//CPP
+#include "match/ctx.h"
+
+/* Written from the Xbox twin, default.xbe 0x141420 (an unoptimised copy, so every local is visible): the bank id, the sound
+   handle, the new object and the entry of m->x0c each have their own variable, in this order; new of 0x60 bytes with the
+   constructor taking (s->x70, sound). operator new is an inline of the shared prefix header: 729 allocations in the DOL pass the file name
+   "GC_HW2_Release_Prefix.h" with line 51 (and 548 pass line 56, new[]), which only a function inside that header gives.
+   Grey area: the members are still raw offsets; the file string of operator new is an offset into the pool D_8030daf8. */
+typedef unsigned int u32;
+struct Spec { char p0[0x38]; int x38; char p3c[4]; char x40[0x18]; char x58[0x18]; u32 x70; char p74[4]; int x78; char p7c[4]; int x80; };
+struct Made { char p0[0x60]; Made(u32, int); };
+struct Group;
+struct Loader { char p0[0xc]; Group **x0c; char p10[0x3c - 0x10]; int x3c; };
+extern "C" {
+extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
+void *fn_80268b30(u32, char *, const char *, int, int);
+int fn_8006af5c(Loader *, int);
+int fn_8007675c(void *, int, int);
+void fn_80172114(Group *, Made *);
+void fn_8002ecd4(Made *, void *, void *);
+Made *fn_802712c4(Loader *o, Spec **pp);
+}
+inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
+Made *fn_802712c4(Loader *o, Spec **pp) {
+    Spec *s = *pp;
+    int id = fn_8006af5c(o, s->x78);
+    int sound = fn_8007675c(D_80361bf8, o->x3c + s->x80, id);
+    Made *x = new Made(s->x70, sound);
+    Group *g = o->x0c[s->x38];
+    fn_80172114(g, x);
+    fn_8002ecd4(x, s->x40, s->x58);
+    return x;
+}

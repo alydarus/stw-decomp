@@ -1,0 +1,50 @@
+/* 80096084 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80096084 */
+#include "match/ctx.h"
+struct O { void *x0; char p4[0x2c - 4]; char *x2c, *x30, *x34, *x38, *x3c; float x40, x44, x48; int x4c; char *x50; int x54; int x58; int x5c; char x60[0xf44 - 0x60]; int xf44, xf48, xf4c, xf50; };
+extern char D_8031b308[];
+extern char D_80318280[];
+extern char D_803197c0[];
+extern char D_802f4320[];
+extern char D_8031af98[];
+extern void fn_8008e79c(struct O *);
+extern void fn_8020e104(void *);
+extern void fn_802cd314(char *, const char *);
+extern void fn_802cd2a4(char *, const char *);
+extern void *fn_80268b30(int, void *, const char *, int, int);
+extern void *fn_8003b85c(void *, int, char *);
+extern void fn_8020daf8(void *, char *, int);
+extern void fn_8020e388(void *, char *);
+struct O *fn_80096084(struct O *o, int a) {
+    char buf[0x108];
+    void *p;
+    fn_8008e79c(o);
+    o->x50 = D_8031b308;
+    o->x2c = D_8031b308 + 8;
+    o->x30 = D_8031b308 + 0x14;
+    o->x34 = D_8031b308 + 0x20;
+    o->x38 = D_8031b308 + 0x2c;
+    o->x3c = D_8031b308 + 0x38;
+    o->x54 = 0;
+    o->x58 = 0;
+    fn_8020e104(o->x60);
+    o->xf44 = a;
+    o->xf4c = 0;
+    o->xf48 = 0;
+    o->xf50 = 0;
+    fn_802cd314(buf, D_80318280 + 0x680);
+    fn_802cd2a4(buf, D_803197c0 + 0x680);
+    fn_802cd2a4(buf, D_802f4320 + 0x241);
+    p = fn_80268b30(0x67c, D_8031af98, D_802f4320 + 0x1b9, 0x33, 4);
+    if (p) p = fn_8003b85c(p, 0x1a, buf);
+    o->x0 = p;
+    fn_802cd314(buf, D_80318280 + 0x680);
+    fn_802cd2a4(buf, D_803197c0 + 0x680);
+    fn_8020daf8(o->x60, buf, 0);
+    fn_802cd314(buf, D_80318280 + 0x680);
+    fn_802cd2a4(buf, D_803197c0 + 0x680);
+    fn_8020e388(&o->x54, buf);
+    o->x40 = 0.01f;
+    o->x44 = 0.01f;
+    o->x48 = 0.01f;
+    return o;
+}

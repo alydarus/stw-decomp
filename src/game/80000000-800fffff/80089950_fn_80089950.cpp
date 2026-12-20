@@ -1,0 +1,20 @@
+/* fn_80089950 @ 80089950  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+struct Mat { float m[16]; };
+struct E { char b[0xc]; };
+Mat gm;
+E ga[4];
+E gb[4];
+extern short g1;
+extern short g2;
+extern "C" void fn_802c3060(void *, void *, void *, int, int);
+extern "C" void fn_80089a14(void);
+extern "C" void fn_80089950(void) {
+    g1 = 0x7fff;
+    g2 = 0x4000;
+    gm.m[0] = 1.0f; gm.m[1] = 0.0f; gm.m[2] = 0.0f; gm.m[3] = 0.0f;
+    gm.m[4] = 0.0f; gm.m[5] = 1.0f; gm.m[6] = 0.0f; gm.m[7] = 0.0f;
+    gm.m[8] = 0.0f; gm.m[9] = 0.0f; gm.m[10] = 1.0f; gm.m[11] = 0.0f;
+    gm.m[12] = 0.0f; gm.m[13] = -2000.0f; gm.m[14] = 0.0f; gm.m[15] = 1.0f;
+    fn_802c3060(ga, (void *)fn_80089a14, 0, 0xc, 4);
+    fn_802c3060(gb, (void *)fn_80089a14, 0, 0xc, 4);
+}

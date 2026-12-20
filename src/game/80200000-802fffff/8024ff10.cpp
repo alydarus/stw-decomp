@@ -1,0 +1,340 @@
+/* 8024ff10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024ff10 */
+//CPP
+#include "match/ctx.h"
+
+extern "C" {
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed char s8;
+typedef short s16;
+typedef float f32;
+typedef unsigned int u32;
+struct ColorPair {
+    int a, b;
+};
+struct ColorS10 {
+    s16 r, g, b, a;
+};
+struct Color {
+    u8 r, g, b, a;
+};
+struct Mtx {
+    f32 m[3][4];
+};
+extern void *sda_m62f0;
+extern void *sda_m62ec, *sda_m62e8, *sda_m62e4, *sda_m62e0;
+extern s8 sda_m62d0;
+extern f32 sda_m62d4;
+extern u8 sda_m62d8, sda_m62d9, sda_m62da, sda_m62db, sda_m62dc;
+extern Color sda_m7ff0;
+extern ColorS10 sda_m7ba0, sda_m7ba8;
+extern f32 sda_m7bac, sda_m7bb0, sda_m7bb4;
+extern u16 sda_m7bb8;
+extern int sda_m73e8;
+extern int sda_m744c;
+extern int sda_m7458;
+extern u32 sda_m791c;
+extern int sda_m6550;
+extern const ColorS10 sda2_m32d8, sda2_m32d4, sda2_m32cc;
+extern const u32 sda2_m20b8, sda2_m20b4;
+extern const ColorPair sda2_m32b0;
+struct TexObj { u32 x0[8]; };
+struct Textures {
+    char p[0xc];
+    TexObj pass[5];
+};
+extern Textures D_804489a0;
+extern char D_803849c8[];
+void fn_80088c8c(const void *, int);
+void fn_802bac38(int, f32, f32, f32, f32, u32 *);    /* GXSetFog */
+void fn_802b880c(u32 *, u32);    /* GXSetCopyClear */
+void fn_8007d4b0(int);
+void fn_8007df54(int);
+void fn_8008154c(void *);
+void fn_8029cfc4(Mtx *);    /* PSMTXIdentity */
+void fn_802bb5a0(Mtx *, int);    /* GXLoadPosMtxImm */
+void fn_802bb5f0(Mtx *, int);    /* GXLoadNrmMtxImm */
+void fn_802bafc4(int);    /* GXSetColorUpdate */
+void fn_802baff0(int);    /* GXSetAlphaUpdate */
+void fn_802bb01c(int, int, int);    /* GXSetZMode */
+void fn_802bb050(int);    /* GXSetZCompLoc */
+void fn_802bb810(f32, f32, f32, f32, f32, f32);    /* GXSetViewport */
+void fn_802bb8c4(u32, u32, u32, u32);    /* GXSetScissor */
+void fn_802baf70(int, int, int, int);    /* GXSetBlendMode */
+void fn_802b9b44(void *, int);    /* GXLoadTexObj */
+void fn_802ba75c(int, ColorPair *);    /* GXSetTevColorS10 */
+void fn_802b74b8(int);    /* GXSetNumTexGens */
+void fn_802b7238(int, int, int, int, int, int);    /* GXSetTexCoordGen2 */
+void fn_802bac10(int);    /* GXSetNumTevStages */
+void fn_802baa74(int, int, int, int);    /* GXSetTevOrder */
+void fn_802ba62c(int, int, int, int, int, int);    /* GXSetTevColorOp */
+void fn_802ba5a4(int, int, int, int, int);    /* GXSetTevColorIn */
+void fn_802ba694(int, int, int, int, int, int);    /* GXSetTevAlphaOp */
+void fn_802ba5e8(int, int, int, int, int);    /* GXSetTevAlphaIn */
+void fn_802b7588();
+void fn_802b6c48();    /* GXClearVtxDesc */
+void fn_802b6c80(int, int, int, int, int);    /* GXSetVtxAttrFmt */
+void fn_802b67fc(int, int);    /* GXSetVtxDesc */
+void fn_802b7e4c(int, int, int);    /* GXBegin */
+void fn_802b9cc4();    /* GXInvalidateTexAll */
+void fn_802b82ac(u16, u16, u16, u16);    /* GXSetTexCopySrc */
+void fn_802b835c(u16, u16, int, u8);    /* GXSetTexCopyDst */
+void fn_802b8c08(void *, bool);    /* GXCopyTex */
+void fn_802b7a80();    /* GXPixModeSync */
+void fn_8024f46c(f32, f32);
+void fn_8024f210(f32, f32);
+void fn_8024f8c0(f32, f32);
+void fn_8024fbdc(f32, f32);
+void fn_800056c0();
+void fn_800816cc(void *);
+void fn_80081620(void *);
+void fn_80081b58(void *);
+}
+static inline bool HasBorder() { return sda_m73e8 != 0; }
+/* the height of the screen at 1/2, 1/4 and 1/8 */
+#define PART(n) ((int)((u32)sda_m7bb8 >> (n)))
+// VOLATILE-OK: graphics FIFO, a hardware register that the GPU reads 0xCC008000
+#define W16(x) (*(volatile u16 *)0xCC008000 = (x))
+#define WF(x) (*(volatile f32 *)0xCC008000 = (x))
+static inline void Corner(f32 x, f32 y, f32 z, f32 s, f32 t) {
+    WF(x);
+    WF(y);
+    WF(z);
+    WF(s);
+    WF(t);
+}
+static inline void Corner(u16 x, u16 y, f32 s, f32 t) {
+    W16(x);
+    W16(y);
+    WF(s);
+    WF(t);
+}
+/* the whole screen, textured from..to across */
+static inline void DrawQuad(f32 from, f32 to) {
+    u16 left = 0, right = 0x200, low = 0x1c0;
+    f32 zero = 0.0f, one = 1.0f;
+    f32 s1 = from, s2 = to;
+    Corner(left, left, s1, zero);
+    Corner(right, left, s2, zero);
+    Corner(right, low, s2, one);
+    Corner(left, low, s1, one);
+}
+static inline void DrawBright(f32 a1, f32 a2) {
+    fn_802b74b8(1);
+    fn_802b7238(0, 1, 4, 0x3c, 0, 0x7d);
+    fn_802bac10(1);
+    fn_802baa74(0, 0, 6, 4);
+    fn_802ba62c(0, 0, 0, 0, 1, 0);
+    fn_802ba5a4(0, 0xf, 8, 6, 0xf);
+    {
+        ColorPair color = sda2_m32b0;
+        fn_802ba75c(3, &color);
+    }
+    fn_802ba694(0, 0, 0, 0, 1, 0);
+    fn_802ba5e8(0, 6, 7, 7, 7);
+    fn_802b7588();
+    fn_802b6c48();
+    fn_802b6c80(0, 9, 0, 2, 0);
+    fn_802b67fc(9, 1);
+    fn_802b6c80(0, 0xd, 1, 4, 0);
+    fn_802b67fc(0xd, 1);
+    fn_802b7e4c(0x80, 0, 6);
+    DrawQuad(a1, a2);
+    fn_802b7588();
+}
+static inline void SetFadeColor() {
+    ColorPair color = *(ColorPair *)&sda_m7ba8;
+    fn_802ba75c(2, &color);
+}
+static inline void CopyScreen(Textures *work) {
+    fn_802b9cc4();
+    fn_802b82ac(0, 0, 0x200, sda_m7bb8);
+    fn_802b835c(0x100, PART(1), 4, 1);
+    fn_802b8c08(sda_m62f0, 0);
+    fn_802b7a80();
+    sda_m6550 = 0;
+    fn_802b9b44(&work->pass[0], 6);
+    fn_802baf70(0, 1, 0, 5);
+}
+/* the glow: copies the screen, shrinks and blurs it in four sizes and lays them over the picture */
+extern "C" void fn_8024ff10() {
+    Textures *work = &D_804489a0;
+    if (sda_m62f0 == 0) return;
+    if (!sda_m62d0) {
+        sda_m62d0 = 1;
+        sda_m62d4 = 1.0f;
+    }
+    sda_m7ba0.r = (s16)((f32)(sda_m7ff0.r - 0x80) * sda_m62d4 + (f32)sda_m7ba0.r);
+    sda_m7ba0.g = (s16)((f32)(sda_m7ff0.g - 0x80) * sda_m62d4 + (f32)sda_m7ba0.g);
+    sda_m7ba0.b = (s16)((f32)(sda_m7ff0.b - 0x80) * sda_m62d4 + (f32)sda_m7ba0.b);
+    fn_80088c8c(&sda2_m32d8, 0);
+    {
+        u32 color = sda2_m20b8;
+        fn_802bac38(0, 0.0f, 1.0f, 0.1f, 1.0f, &color);
+    }
+    bool border = HasBorder();
+    if (border) {
+        u32 color = sda2_m20b4;
+        fn_802b880c(&color, 0xffffff);
+    }
+    if (sda_m744c != 0x17) {
+        if (sda_m744c != 0) {
+            fn_8007d4b0(sda_m744c);
+            sda_m744c = 0;
+        }
+        fn_8007df54(0x17);
+        sda_m744c = 0x17;
+    }
+    fn_8008154c(D_803849c8);
+    {
+        Mtx m;
+        fn_8029cfc4(&m);
+        fn_802bb5a0(&m, 0);
+        fn_802bb5f0(&m, 0);
+    }
+    fn_802bafc4(1);
+    fn_802baff0(0);
+    fn_802bb01c(0, 7, 0);
+    if (sda_m7ff0.a < 0x80) {
+        fn_802bb810(0.0f, 0.0f, 512.0f, (f32)sda_m7bb8, 0.0f, 1.0f);
+        fn_802bb8c4(0, sda_m73e8, 0x200, sda_m7bb8 - sda_m73e8 * 2);
+        fn_802baf70(1, 4, 5, 5);
+        fn_802b9b44(&work->pass[0], 6);
+        sda_m7ba8.a = (u8)(0xff - sda_m7ff0.a * 2);
+        SetFadeColor();
+        fn_802b74b8(1);
+        fn_802b7238(0, 1, 4, 0x3c, 0, 0x7d);
+        fn_802bac10(1);
+        fn_802baa74(0, 0, 6, 4);
+        fn_802ba62c(0, 0, 0, 0, 1, 0);
+        fn_802ba5a4(0, 8, 0xf, 0xf, 0xf);
+        fn_802ba694(0, 0, 0, 0, 1, 0);
+        fn_802ba5e8(0, 2, 7, 7, 7);
+        fn_802b7588();
+        fn_802b6c48();
+        fn_802b6c80(0, 9, 0, 2, 0);
+        fn_802b67fc(9, 1);
+        fn_802b6c80(0, 0xd, 1, 4, 0);
+        fn_802b67fc(0xd, 1);
+        fn_802b7e4c(0x80, 0, 4);
+        DrawQuad(0.0f, 1.0f);
+        fn_802b7588();
+    }
+    CopyScreen(work);
+    if (sda_m62d8 && sda_m791c == 0) {
+        int i;
+        for (i = 0; i < 3; i++) {
+            fn_8024f46c(0.00390625f, 1.0f / (f32)sda_m7bb8);
+            CopyScreen(work);
+        }
+    }
+    fn_802bb810(512.0f, 0.0f, 128.0f, (f32)PART(1), 0.0f, 1.0f);
+    fn_802bb8c4(0x200, sda_m73e8 / 2, 0x80, PART(1) - (sda_m73e8 * 2) / 2);
+    if (sda_m62d9) DrawBright(0.0f, 0.5f);
+    else fn_8024f210(0.0f, 0.5f);
+    fn_802bb810(512.0f, (f32)PART(1), 128.0f, (f32)PART(1), 0.0f, 1.0f);
+    fn_802bb8c4(0x200, PART(1) + sda_m73e8 / 2, 0x80, PART(1) - (sda_m73e8 * 2) / 2);
+    if (sda_m62d9) DrawBright(0.5f, 1.0f);
+    else fn_8024f210(0.5f, 1.0f);
+    fn_802b82ac(0x200, 0, 0x80, PART(1));
+    fn_802b835c(0x80, PART(1), 4, 0);
+    fn_802b8c08(sda_m62ec, border);
+    fn_802b82ac(0x200, PART(1), 0x80, PART(1));
+    fn_802b835c(0x80, PART(1), 4, 0);
+    fn_802b8c08(sda_m62e8, border);
+    fn_802b9cc4();
+    if (sda_m73e8 != 0) {
+        f32 z;
+        fn_802bb810(0.0f, 0.0f, 512.0f, (f32)sda_m7bb8, 0.0f, 1.0f);
+        fn_802bb8c4(0, sda_m73e8, 0x200, sda_m7bb8 - sda_m73e8 * 2);
+        fn_802bb050(1);
+        fn_802bb01c(1, 3, 0);
+        fn_802baf70(1, 4, 5, 5);
+        z = 0.005f * (f32)sda_m73e8 / 64.0f - 1.0f;
+        sda_m7ba8.a = (u8)(sda_m73e8 * 2 - 1);
+        SetFadeColor();
+        fn_802b74b8(1);
+        fn_802b7238(0, 1, 4, 0x3c, 0, 0x7d);
+        fn_802bac10(1);
+        fn_802baa74(0, 0, 6, 4);
+        fn_802ba62c(0, 0, 0, 0, 1, 0);
+        fn_802ba5a4(0, 8, 0xf, 0xf, 0xf);
+        fn_802ba694(0, 0, 0, 0, 1, 0);
+        fn_802ba5e8(0, 2, 7, 7, 7);
+        fn_802b7588();
+        fn_802b6c48();
+        fn_802b6c80(0, 9, 1, 4, 0);
+        fn_802b67fc(9, 1);
+        fn_802b6c80(0, 0xd, 1, 4, 0);
+        fn_802b67fc(0xd, 1);
+        fn_802b7e4c(0x80, 0, 4);
+        {
+            f32 zero = 0.0f, width = 512.0f, one = 1.0f, height = 448.0f;
+            Corner(zero, zero, z, zero, zero);
+            Corner(width, zero, z, one, zero);
+            Corner(width, height, z, one, one);
+            Corner(zero, height, z, zero, one);
+        }
+        fn_802b7588();
+        fn_802bb01c(0, 7, 0);
+    }
+    fn_802b7a80();
+    fn_802baf70(0, 1, 0, 5);
+    fn_802b9b44(&work->pass[1], 6);
+    fn_802bb810(512.0f, 0.0f, 64.0f, (f32)PART(2), 0.0f, 1.0f);
+    fn_802bb8c4(0x200, sda_m73e8 / 4, 0x40, PART(2) - (sda_m73e8 * 2) / 4);
+    fn_8024f46c(0.0078125f, 2.0f / (f32)sda_m7bb8);
+    fn_802b9b44(&work->pass[2], 6);
+    fn_802bb810(576.0f, 0.0f, 64.0f, (f32)PART(2), 0.0f, 1.0f);
+    fn_802bb8c4(0x240, sda_m73e8 / 4, 0x40, PART(2) - (sda_m73e8 * 2) / 4);
+    fn_8024f46c(0.0078125f, 2.0f / (f32)sda_m7bb8);
+    fn_802b82ac(0x200, 0, 0x80, PART(2));
+    fn_802b835c(0x80, PART(2), 4, 0);
+    fn_802b8c08(sda_m62e4, border);
+    fn_802b7a80();
+    fn_802baf70(0, 1, 0, 5);
+    fn_802b9b44(&work->pass[3], 6);
+    fn_802bb810(512.0f, 0.0f, 64.0f, (f32)PART(3), 0.0f, 1.0f);
+    fn_802bb8c4(0x200, sda_m73e8 / 8, 0x40, PART(3) - (sda_m73e8 * 2) / 8);
+    fn_8024f46c(0.0078125f, 4.0f / (f32)sda_m7bb8);
+    fn_802b82ac(0x200, 0, 0x40, PART(3));
+    fn_802b835c(0x40, PART(3), 4, 0);
+    fn_802b8c08(sda_m62e0, border);
+    fn_802b7a80();
+    fn_802baf70(1, 1, 1, 5);
+    fn_802b9b44(&work->pass[1], 5);
+    fn_802b9b44(&work->pass[3], 6);
+    fn_802b9b44(&work->pass[4], 7);
+    fn_802bb810(0.0f, 0.0f, 256.0f, (f32)sda_m7bb8, 0.0f, 1.0f);
+    fn_802bb8c4(0, sda_m73e8, 0x100, sda_m7bb8 - sda_m73e8 * 2);
+    if (sda_m62d8 && sda_m791c == 0) fn_8024f8c0(0.0f, 0.5f);
+    else fn_8024fbdc(0.0f, 0.5f);
+    fn_802b9b44(&work->pass[2], 5);
+    fn_802bb810(256.0f, 0.0f, 256.0f, (f32)sda_m7bb8, 0.0f, 1.0f);
+    fn_802bb8c4(0x100, sda_m73e8, 0x100, sda_m7bb8 - sda_m73e8 * 2);
+    if (sda_m62d8 && sda_m791c == 0) fn_8024f8c0(0.5f, 1.0f);
+    else fn_8024fbdc(0.5f, 1.0f);
+    fn_800056c0();
+    fn_802bb8c4(0, 0, 0x200, sda_m7bb8);
+    fn_800816cc(D_803849c8);
+    fn_80081620(D_803849c8);
+    sda_m7458 = 0;
+    fn_802b7588();
+    sda_m62d9 = 0;
+    if (border) fn_80081b58(D_803849c8);
+    sda_m62da = 0;
+    sda_m62db = 0;
+    sda_m62dc = 0;
+    sda_m7bac = 1.0f;
+    sda_m7bb0 = 1.0f;
+    sda_m7bb4 = 1.0f;
+    sda_m7ba8.a = 0;
+    sda_m7ba8.b = 0;
+    sda_m7ba8.g = 0;
+    sda_m7ba8.r = 0;
+    sda_m7ba0.r = sda2_m32cc.r;
+    sda_m7ba0.g = sda2_m32cc.g;
+    sda_m7ba0.b = sda2_m32cc.b;
+    sda_m7ba0.a = sda2_m32cc.a;
+    fn_80088c8c(&sda2_m32d4, 0);
+}

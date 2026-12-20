@@ -8,7 +8,7 @@
  * The names at +0x40 and +0x52 follow battlestats_generated.h; the record stride here is 0x84. */
 #include "match/ctx.h"
 
-extern "C" void *EntLoad_TYPE_199_helper1(void *, int, u32);
+extern "C" void *fn_8000540c(void *, int, u32);
 
 struct H16 {
     explicit H16(u16 value) : v(value) {}
@@ -71,8 +71,8 @@ struct Table_803c2e54 {
         x2d1b = 1;
         x2d1c = 50;
         x2d20 = 10;
-        EntLoad_TYPE_199_helper1(x2cdc, 0, sizeof(x2cdc));
-        EntLoad_TYPE_199_helper1(rec, 0, sizeof(rec));
+        fn_8000540c(x2cdc, 0, sizeof(x2cdc));
+        fn_8000540c(rec, 0, sizeof(rec));
         for (i = 0; i < 87; i++) {
             rec[i].init_x40();
         }

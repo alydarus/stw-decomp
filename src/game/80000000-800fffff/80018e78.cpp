@@ -1,0 +1,69 @@
+/* 80018e78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFfPUc */
+//CPP
+#include "match/ctx.h"
+
+// variant 1: sq(a->x) + sq(a->y) + sq(a->z) / d.y = o->x5c - o->v.y; d.x = o
+// variant 1: float r = x28;         float dd[4]; V3 &d = *(V3 *)dd; / d.x = o->x58 - o->v.x; d.y = o
+#include "match/G2/act3.h"
+struct V3 { float x, y, z; };
+static inline void sub(V3 *r, const V3 *a, const V3 *b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; }
+static inline float sq(float a) { return a * a; }
+static inline float mag2(const V3 *a) { return sq(a->x) + sq(a->y) + sq(a->z); }
+extern float fdt(float *);
+extern void fc(Owner *);
+struct A : Activity {
+    int x10; int x14; int x18; int x1c; unsigned char x20; int x24; float x28;
+    void upd() {
+        bf().b2 = 1;
+        bf().b1 = 1;
+        owner->f308.b3 = 1;
+        owner->f308.b1 = 0;
+        if (x20) {
+            Owner *o = owner;
+            unsigned char ok = o->x4fb && !o->x4fc;
+            if (!ok && !o->f308.b5) {
+                x24 = 7;
+                return;
+            }
+        }
+        {
+            Owner *o = owner;
+            if (o->state == 0xae) loop(o, 0xaf);
+            else loop(o, 0);
+        }
+        x24 = 6;
+    }
+    void f(float dt, unsigned char *out);
+};
+void A::f(float dt, unsigned char *out) {
+    unsigned char done = 0;
+    *out = 0;
+    {
+        Owner *o = owner;
+        float dd[4]; V3 &d = *(V3 *)dd;
+        { float dy = o->x5c - o->v.y; float dx = o->x58 - o->v.x; float dz = o->x60 - o->v.z; d.x = dx; d.y = dy; d.z = dz; }
+        float r = x28;
+        float m = mag2(&d);
+        if (r <= 0.010000001f || r <= m) {
+            done = 1;
+        } else {
+            unsigned char ok = (!o->x4fa && o->x4fb) || o->f308.b4;
+            if (ok) fc(o);
+            else *out = 1;
+            if (x24 != 4 && x24 != 5) {
+                if (x28 <= owner->x304) {
+                    *out = 0;
+                    done = 1;
+                }
+            } else {
+                if (fdt(&dt) > 1.5707964f) {
+                    *out = 0;
+                    done = 1;
+                }
+            }
+        }
+    }
+    if (done) upd();
+}
+
+

@@ -1,0 +1,65 @@
+/* 8022f29c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8022f29c */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+struct Voice {
+    virtual void f00(); virtual void f01(); virtual void f02(); virtual void f03(); virtual void f04();
+    virtual void f05(); virtual void f06(); virtual void f07(); virtual void f08(); virtual void f09();
+    virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14();
+    virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual void f19();
+    virtual void f20(); virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24();
+    virtual void f25(); virtual void f26(); virtual void f27(); virtual void f28(); virtual void f29();
+    virtual void f30(); virtual void f31(); virtual void f32(); virtual void f33(); virtual void f34();
+    virtual void f35(); virtual void f36(); virtual void f37(); virtual void f38(); virtual void f39();
+    virtual void f40(); virtual void f41(); virtual void f42(); virtual void f43(); virtual void f44();
+    virtual void f45(); virtual void f46(); virtual void f47(); virtual void f48(); virtual void f49();
+    virtual void f50(); virtual void f51();
+    virtual u8 busy();
+};
+struct Player { char pad[0xc4]; int indoors; };
+struct AmbientSound {
+    char pad0[0x20];
+    int where;
+    char pad24[0x34 - 0x24];
+    u32 timeLeft;
+    char pad38[0x48 - 0x38];
+    u32 length;
+    char pad4c[0x50 - 0x4c];
+    int *cueIds;
+    u32 cueCount;
+    u32 *cueTimes;
+    char pad5c[0x60 - 0x5c];
+    int loopId;
+};
+
+extern "C" {
+extern char D_8035b330[];
+Voice *fn_8006a218(void *mixer, int id);
+void fn_80066f40(void *mixer, int id, AmbientSound *s);
+void fn_8022f3c0(AmbientSound *s);
+}
+
+extern "C" void fn_8022f29c(AmbientSound *s, u32 dt, Player *p)
+{
+    u8 i;
+
+    if (p && ((s->where == 0 && p->indoors != 0) || (s->where == 2 && p->indoors == 0)))
+        return;
+
+    if (dt < s->timeLeft) {
+        s->timeLeft -= dt;
+        if (!fn_8006a218(D_8035b330, s->loopId)->busy())
+            fn_80066f40(D_8035b330, s->loopId, s);
+    } else {
+        fn_8022f3c0(s);
+    }
+    for (i = 0; i < s->cueCount; i++) {
+        if (s->length - s->timeLeft >= s->cueTimes[i]) {
+            fn_80066f40(D_8035b330, s->cueIds[i], s);
+            s->cueTimes[i] += s->length;
+        }
+    }
+}
