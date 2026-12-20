@@ -1927,9 +1927,9 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800a0bc4,129,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 800a0dc8,45,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 800a0e7c,37,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
-800a0f10,122,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
+800a0f10,122,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a10f8,16,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
-800a1138,123,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
+800a1138,123,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a1324,46,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 800a13dc,105,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800a1580,52,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
@@ -2120,7 +2120,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800b0604,124,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=20 sites
 800b07f4,51,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 800b08c0,67,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
-800b09cc,78,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=8 sites; unset_read=READS UNSET
+800b09cc,78,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS UNSET
 800b0b04,71,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 800b0c20,54,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800b0cf8,233,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
@@ -4628,7 +4628,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801734f0,32,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80173570,30,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801735e8,16,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-80173628,94,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=11 sites
+80173628,94,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801737a0,15,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801737dc,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801737fc,15,0,0,0,0,0,0,0,0,0,0,0,clean,named,
