@@ -4161,7 +4161,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8014cbe8,55,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 8014ccc4,61,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8014cdb8,653,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=39 sites
-8014d7ec,173,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
+8014d7ec,173,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8014daa0,43,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 8014db4c,16,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8014db8c,14,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
@@ -6013,7 +6013,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801de44c,57,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 801de530,70,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=18 sites
 801de648,38,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
-801de6e0,343,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=43 sites
+801de6e0,343,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS AN UNSET
 801dec3c,136,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites
 801dee5c,188,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801df14c,79,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
