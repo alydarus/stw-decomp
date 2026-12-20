@@ -476,7 +476,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80026250,280,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 800266b0,54,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80026788,164,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=5 sites
-80026a18,281,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
+80026a18,281,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80026e7c,99,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80027008,83,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80027154,163,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -3981,7 +3981,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8013ee14,164,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 8013f0a4,115,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 8013f270,456,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=47 sites
-8013f990,1016,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=78 sites
+8013f990,1016,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80140970,26,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 801409d8,107,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 80140b84,177,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=38 sites
@@ -6075,7 +6075,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801e2d64,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801e2d84,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801e2e70,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801e2fa8,189,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
+801e2fa8,189,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801e329c,177,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=uninitialised local
 801e3560,133,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=24 sites
 801e3774,17,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
@@ -6982,7 +6982,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80226cf8,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80226d18,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80226d3c,8,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-80226d60,127,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
+80226d60,127,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80226f5c,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80227094,34,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=6 sites
 8022711c,31,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
