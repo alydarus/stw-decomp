@@ -15,10 +15,10 @@ existing matched sources are kept privately and are not published here. Function
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,861 of 9,879 | 99.8% | 99.0% |
-| **Clean matches** (no tricks, see below) | 9,816 | 99.4% | 98.3% |
+| **Matched (byte-identical)** | 9,862 of 9,879 | 99.8% | 99.1% |
+| **Clean matches** (no tricks, see below) | 9,817 | 99.4% | 98.4% |
 | Matched, but using tricks | 45 | 0.5% | 0.7% |
-| Not matched yet | 18 | 0.2% | 1.0% |
+| Not matched yet | 17 | 0.2% | 0.9% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
 
@@ -44,7 +44,7 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,861 matched functions and of their code. A function can carry several flags.
+Shares below are of the 9,862 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
@@ -60,7 +60,7 @@ Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,066 | 71.7% | 78.4% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,067 | 71.7% | 78.4% |
 | `raw_fields` | uses offset-named fields or pointer + offset access (`->x1c`, `*(int *)(p + 0x10)`) | 4,481 | 45.4% | 58.0% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 309 | 3.1% | 6.3% |
 | `unset_read` | reproduces the original reading a variable that is never set | 283 | 2.9% | 10.4% |

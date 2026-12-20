@@ -1500,6 +1500,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800798b0,430,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=24 sites
 80079f68,219,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 8007ab60,39,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+8007abfc,508,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8007b3ec,87,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 8007b548,100,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8007b6d8,49,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
