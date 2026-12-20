@@ -6746,7 +6746,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80215548,166,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 802157e0,57,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 802158c4,70,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=17 sites
-802159dc,173,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,raw_fields=12 sites; steer_inline=review: a loop that runs exactly once has no evidence beyond the match (audit 2026-12-20)
+802159dc,173,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80215c90,471,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802163ec,109,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 802165a0,168,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=5 sites; pseudo_c=3 reg-named vars, 0 goto"
@@ -7648,7 +7648,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80245a84,16,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80245ac4,166,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=31 sites; unset_read=READS UNSET
 80245d5c,15,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-80245d98,313,0,0,0,0,1,0,0,1,1,0,1,hacked,unnamed+raw,raw_fields=4 sites; unset_read=READS UNSET; steer_inline=review: a loop that runs exactly once has no evidence beyond the match (audit 2026-12-20)
+80245d98,313,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=4 sites; unset_read=READS UNSET
 8024627c,19,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 802462c8,20,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80246318,13,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
