@@ -87,7 +87,7 @@ static const int D_802ec1d0[3] = {13, 4, 1};
 static const float D_802ec1dc[3] = {1.0f, 2.0f, 3.0f};
 void pad_data(const void **p) { p[0] = D_802ec138; p[1] = D_802ec174; p[2] = D_802ec1b0; p[3] = D_802ec1d0; p[4] = D_802ec1dc; }
 extern "C" char *strcat(char *, const char *);
-extern "C" int strcmp(const char *, const char *);
+extern "C" int stricmp(const char *, const char *);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
@@ -140,37 +140,37 @@ extern "C" void fn_80056aec(O *o) {
         n2 = 0;
         if (sscanf(s, "%s%n", key, &n2) != 1) continue;
         s += n2;
-        if (strcmp(key, "SWORD") == 0) {
+        if (stricmp(key, "SWORD") == 0) {
             sscanf(s, " %d%s", &a, val);
             if (--a >= 0) o->x0[0] = a;
-            if (strcmp(val, "OFF") == 0) o->b20[0] = 0;
+            if (stricmp(val, "OFF") == 0) o->b20[0] = 0;
             else o->b20[0] = 1;
         }
-        if (strcmp(key, "BOW") == 0) {
+        if (stricmp(key, "BOW") == 0) {
             sscanf(s, " %d%s", &b, val);
             if (--b >= 0) o->x0[4] = b;
-            if (strcmp(val, "OFF") == 0) o->b20[4] = 0;
+            if (stricmp(val, "OFF") == 0) o->b20[4] = 0;
             else o->b20[4] = 1;
         }
-        if (strcmp(key, "SPEAR") == 0) {
+        if (stricmp(key, "SPEAR") == 0) {
             sscanf(s, " %d%s", &c, val);
             if (--c >= 0) o->x0[1] = c;
-            if (strcmp(val, "OFF") == 0) o->b20[1] = 0;
+            if (stricmp(val, "OFF") == 0) o->b20[1] = 0;
             else o->b20[1] = 1;
         }
-        if (strcmp(key, "AXE") == 0) {
+        if (stricmp(key, "AXE") == 0) {
             sscanf(s, " %d%s", &d, val);
             if (--d >= 0) o->x0[2] = d;
-            if (strcmp(val, "OFF") == 0) o->b20[2] = 0;
+            if (stricmp(val, "OFF") == 0) o->b20[2] = 0;
             else o->b20[2] = 1;
         }
-        if (strcmp(key, "TWIN_SWORDS") == 0) {
+        if (stricmp(key, "TWIN_SWORDS") == 0) {
             sscanf(s, " %d%s", &e, val);
             if (--e >= 0) {
                 o->x0[3] = e;
                 o->x0[5] = e;
             }
-            if (strcmp(val, "OFF") == 0) {
+            if (stricmp(val, "OFF") == 0) {
                 o->b20[3] = 0;
                 o->b20[5] = 0;
             } else {
@@ -178,7 +178,7 @@ extern "C" void fn_80056aec(O *o) {
                 o->b20[5] = 1;
             }
         }
-        if (strcmp(key, "CHARACTER_PROG") == 0) {
+        if (stricmp(key, "CHARACTER_PROG") == 0) {
             sscanf(s, " %d", &v);
         }
     }

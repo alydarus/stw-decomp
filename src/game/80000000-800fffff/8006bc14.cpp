@@ -41,10 +41,10 @@ struct V4 {
     V4(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
 };
 
-struct Obj {
+struct O {
     u8 x0[0x3f4c];
-    Obj();
-    ~Obj();
+    O();
+    ~O();
 };
 
 static H16 sda_m7570(0x7fff);
@@ -52,4 +52,4 @@ static H16 sda_m756c(0x4000);
 static RGB5A1 D_8035b2c8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_8035b2d4(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static V4 D_8035b314 = V4(0.0f, 1.5f, 0.0f);
-static Obj D_8035b330;
+static O D_8035b330;

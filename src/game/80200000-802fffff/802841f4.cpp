@@ -15,7 +15,7 @@ struct T { unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4; unsigned shor
 extern char D_803d6c24[];
 extern "C" {
 void stop(Tm *);
-void start(Tm *, Tm *);
+void FUN_800abb38(Tm *, Tm *);
 void fn_80284404(T *);
 void fn_801edaac(void *, int);
 void *fn_802847b0(T *, f32);
@@ -30,7 +30,7 @@ static inline void playAt(O *o, int st, float t) {
     o->animSpeed = 0.0f;
     o->n = (int)(o->animTime / 0.05f);
     o->f1b0.b0 = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 extern "C" void fn_802841f4(T *t) {
     E *e = t->o->tab->a[t->o->state];

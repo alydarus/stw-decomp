@@ -8,8 +8,8 @@ struct B0 { int a; E *e; int b; };
 extern void stop(Tm *);
 extern void start(Tm *, Tm *);
 extern void pre(void *);
-struct Base : B0 { virtual ~Base(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
-struct Der : Base {
+struct Activity : B0 { virtual ~Activity(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
+struct Der : Activity {
     virtual void v1();    /* 0x800b5b24 */
     virtual void v2();    /* 0x800b6964 */
     ~Der() {

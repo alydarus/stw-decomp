@@ -10,7 +10,7 @@ void fn_800148c8(struct Act *a) {
         struct Owner *o = a->o;
         o->t1 = 0.0f;
         o->n = 0;
-        start(&o->tm, &o->tm);
+        FUN_800abb38(&o->tm, &o->tm);
     } else {
         loop(a->o, range(&gRnd, 1, 2));
     }

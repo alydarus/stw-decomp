@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef unsigned long long u64;
+typedef long long OSTime;   /* signed: the DOL divides it with __div2i */
 typedef struct { char p0[6]; u16 x6; } RM;
 extern u32 sda_m78c8;
 extern u32 sda_m78cc;
 extern u16 *sda_m7930;
 extern u16 *sda_m7934;
 extern RM *sda_m7ff8;
-extern u64 fn_8029b748(void);
+extern OSTime fn_8029b748(void);   /* OSGetTime */
 extern int fn_802985d4(void);
 extern int fn_80269130(void);
 extern int fn_80268934(void);

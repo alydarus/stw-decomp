@@ -51,7 +51,7 @@ typedef struct O {
 typedef struct C { char p0[0x24]; char name[1]; } C;
 extern char D_80361984[];
 extern "C" char *strcat(char *, const char *);
-extern "C" int strcmp(const char *, const char *);
+extern "C" int stricmp(const char *, const char *);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
@@ -93,33 +93,33 @@ extern "C" void fn_8008ed4c(O *o) {
         n2 = 0;
         if (sscanf(s, "%s%n", key, &n2) != 1) continue;
         s += n2;
-        if (strcmp(key, "SWORD") == 0) {
+        if (stricmp(key, "SWORD") == 0) {
             sscanf(s, " %d", &v);
             o->x100[0] = v;
         }
-        if (strcmp(key, "SPEAR") == 0) {
+        if (stricmp(key, "SPEAR") == 0) {
             sscanf(s, " %d", &v);
             o->x100[1] = v;
         }
-        if (strcmp(key, "AXE") == 0) {
+        if (stricmp(key, "AXE") == 0) {
             sscanf(s, " %d", &v);
             o->x100[2] = v;
         }
-        if (strcmp(key, "BOW") == 0) {
+        if (stricmp(key, "BOW") == 0) {
             sscanf(s, " %d", &v);
             o->x100[4] = v;
             o->x100[6] = v;
         }
-        if (strcmp(key, "SHIELD") == 0) {
+        if (stricmp(key, "SHIELD") == 0) {
             sscanf(s, " %d", &v);
             o->x100[5] = v;
         }
-        if (strcmp(key, "TWIN_SWORDS") == 0) {
+        if (stricmp(key, "TWIN_SWORDS") == 0) {
             sscanf(s, " %d", &v);
             o->x100[7] = v;
             o->x100[3] = v;
         }
-        if (strcmp(key, "SPARTAN_DISPLAY") == 0) {
+        if (stricmp(key, "SPARTAN_DISPLAY") == 0) {
             sscanf(s, " %d", &v);
             o->x100[8] = v;
         }

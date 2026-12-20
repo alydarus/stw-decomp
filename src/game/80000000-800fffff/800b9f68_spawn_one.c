@@ -9,7 +9,7 @@ struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Su
 extern char gRng[8];
 extern struct Cfg gCfg2;
 extern float frand(void *);
-extern void spawn(void *, int, struct V3 *, struct Cfg *, struct Sub *);
+extern void fn_800bc058(void *, int, struct V3 *, struct Cfg *, struct Sub *);
 void fn_800b9f68(struct Obj *o, int arg) {
     struct V3 v;
     float a, b, c, d, e;
@@ -20,7 +20,7 @@ void fn_800b9f68(struct Obj *o, int arg) {
     e = frand(gRng) - d;
     v.x = e; v.y = c; v.z = b;
     if (o->idx < o->cap) {
-        spawn(o->objs[o->idx], arg, &v, &gCfg2, &o->sub);
+        fn_800bc058(o->objs[o->idx], arg, &v, &gCfg2, &o->sub);
         o->idx++;
     }
 }

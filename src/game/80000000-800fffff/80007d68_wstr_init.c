@@ -3,12 +3,12 @@
 #include "match/A/ctx_A.h"
 struct D { unsigned short a; unsigned short b; unsigned short c; unsigned short s[1]; };
 struct N { struct D *d; };
-extern struct N *alloc(unsigned short);
+extern struct N *fn_800078a0(unsigned short);
 struct N **fn_80007d68(struct N **h, const char *str) {
     const char *e = str;
     unsigned short *w;
     while (*e++) ;
-    *h = alloc((unsigned short)(e - str - 1));
+    *h = fn_800078a0((unsigned short)(e - str - 1));
     (*h)->d->b = (*h)->d->c;
     w = (*h)->d->s;
     do {

@@ -4,7 +4,6 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef unsigned long long u64;
 struct TI { u32 n; TI() : n(0) {} };
 struct GXColor { u8 r, g, b, a; };
 struct PS { u8 x0, x1; };
@@ -39,7 +38,7 @@ extern OP D_803a64dc;
 extern CS D_803d837c;
 extern AU D_80447ecc;
 extern DT D_80360434;
-u64 fn_8029b748(void);
+long long fn_8029b748(void);   /* OSGetTime: OSTime is signed (the DOL divides with __div2i) */
 void fn_80006890(void);
 void fn_80080908(void *, int);
 void fn_80124c84(void *, int);

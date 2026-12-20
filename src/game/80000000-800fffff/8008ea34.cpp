@@ -49,7 +49,7 @@ typedef struct O {
 extern char D_8031af40[];
 char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
-extern "C" int strcmp(const char *, const char *);
+extern "C" int stricmp(const char *, const char *);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
@@ -85,22 +85,22 @@ extern "C" void fn_8008ea34(void *self, O *o) {
         n2 = 0;
         if (sscanf(s, "%s%n", key, &n2) != 1) continue;
         s += n2;
-        if (strcmp(key, "mutiweighted") == 0) {
+        if (stricmp(key, "mutiweighted") == 0) {
             sscanf(s, " %d", &v);
             o->x0 = v != 0;
         }
-        if (strcmp(key, "standard") == 0) {
+        if (stricmp(key, "standard") == 0) {
             sscanf(s, " %d", &v);
             o->x1 = 0;
             o->x105 = 0;
             if (v == 1) o->x1 = 1;
             else if (v == 2) o->x105 = 1;
         }
-        if (strcmp(key, "shiney") == 0) {
+        if (stricmp(key, "shiney") == 0) {
             sscanf(s, " %d", &v);
             o->x2 = v;
         }
-        if (strcmp(key, "metallic") == 0) {
+        if (stricmp(key, "metallic") == 0) {
             sscanf(s, " %d", &v);
             o->x3 = v != 0;
         }

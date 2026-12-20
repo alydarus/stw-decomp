@@ -10,7 +10,7 @@ extern struct Params gP;
 extern struct Arr gA;
 struct Ob { char pad[0x38]; int v38; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; struct Ob **objs; };
-extern void spawn(struct Ob *, struct V4 *, void *, struct V4 *, struct Params *, int);
+extern void fn_8027d060(struct Ob *, struct V4 *, void *, struct V4 *, struct Params *, int);
 void fn_8027cd08(struct Obj *o, const struct V4 *pos, void *p3) {
     struct Params prm;
     struct V4 b;
@@ -28,7 +28,7 @@ void fn_8027cd08(struct Obj *o, const struct V4 *pos, void *p3) {
         a.x = px; a.y = py; a.z = pz; a.w = pw;
         if (prm.h) { struct V3 *e; float ex, ey, ez; e = &prm.h->v[i]; ey = e->y; ez = e->z; ex = e->x; a.x = px + ex; a.y = py + ey; a.z = pz + ez; }
         { struct V3 *e; e = &prm.i->v[i]; b.x = e->x; b.y = e->y; b.z = e->z; }
-        spawn(o->objs[o->idx], &a, p3, &b, &prm, o->objs[o->idx]->v38);
+        fn_8027d060(o->objs[o->idx], &a, p3, &b, &prm, o->objs[o->idx]->v38);
         o->idx++;
         n--;
         i++;

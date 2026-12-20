@@ -8,7 +8,7 @@ extern char D_802fe2b0[];
 extern char D_8032b8a0[];
 extern char *D_8031c408[];
 extern int sda_m61a0;
-extern int strcmp(const char *, const char *);
+extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern int sprintf(char *, const char *, ...);
 extern void fn_8018383c(char *, unsigned int *, int);
@@ -38,16 +38,16 @@ void fn_80173bb8(O *o, int a, char *name) {
     char buf[100];
     int i;
     o->x28 = a;
-    if (strcmp(name, "GOG") == 0) {
+    if (stricmp(name, "GOG") == 0) {
         strcpy(buf, "GIG_WARRIOR");
         flag = 1;
     } else {
         strcpy(buf, name);
-        if (strcmp(name, "ARES") == 0) o->f24.a3 = 1;
+        if (stricmp(name, "ARES") == 0) o->f24.a3 = 1;
     }
     for (i = 0; i < 0x184; i++) {
         sprintf(buf2, "%s_%s", buf, D_8031c408[i]);
-        if (strcmp("GIG_WARRIOR_ANIM_ATTACK19", buf2) == 0 && flag) sprintf(buf2, "GIG_BOSS_ANIM_ATTACK19");
+        if (stricmp("GIG_WARRIOR_ANIM_ATTACK19", buf2) == 0 && flag) sprintf(buf2, "GIG_BOSS_ANIM_ATTACK19");
         fn_8018383c(buf2, &h, 0);
         if (h) {
             if (o->x34) {

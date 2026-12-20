@@ -31,9 +31,9 @@ extern "C" void fn_800e0794(char *, unsigned char);
 
 struct B0 { int a; O *o; int b; };
 
-struct Base : B0 { virtual ~Base(); virtual void v1(); };
+struct Activity : B0 { virtual ~Activity(); virtual void v1(); };
 
-struct Mid : Base {
+struct Mid : Activity {
 
     char pad[0x18 - 0x10];
 

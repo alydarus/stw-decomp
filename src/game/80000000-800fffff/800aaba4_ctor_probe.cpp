@@ -4,9 +4,9 @@
 #include "match/A/ctx_A.h"
 
 struct B0 { char d[0x1c]; };
-struct M : B0 { M(); virtual void v0(); virtual unsigned char v1(const char *, int); ~M(); };
+struct PackedFile : B0 { PackedFile(); virtual void v0(); virtual unsigned char v1(const char *, int); ~PackedFile(); };
 struct X { X(int); ~X(); const char *get(); char d[8]; };
-struct T { char pad[0x184]; int z; int a; unsigned char f; char p[3]; M m; T(int); };
+struct T { char pad[0x184]; int z; int a; unsigned char f; char p[3]; PackedFile m; T(int); };
 T::T(int a_) {
     unsigned char r;
     {
