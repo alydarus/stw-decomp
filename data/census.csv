@@ -676,7 +676,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80036f3c,173,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 80037208,57,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=15 sites; pseudo_c=9 reg-named vars, 1 goto"
 800372ec,166,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=11 sites
-80037584,593,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=92 sites; machine_tuned=draft:FP/smFAR23_80037584.cpp_var.c|draft:FP/smFAR23_80037584.cpp
+80037584,593,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=44 sites; unset_read=READS UNSET
 80037ec8,454,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=49 sites; unset_read=READS UNSET
 800385e0,262,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=18 sites
 800389f8,327,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=22 sites; unset_read=READS UNSET
@@ -3800,7 +3800,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8012dd2c,74,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=19 sites; pseudo_c=2 reg-named vars, 0 goto"
 8012de54,287,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 8012e2d0,30,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8012e348,85,0,0,1,0,1,0,0,1,1,0,0,hacked,unnamed+raw,opt_pragma=opt_propagation off opt_common_subs off; steer_inline=identity gi; raw_fields=19 sites
+8012e348,85,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=16 sites
 8012e49c,132,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=23 sites
 8012e6ac,208,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8012e9ec,48,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=20 sites
@@ -3914,7 +3914,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801380ac,118,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=11 sites
 80138284,44,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 80138334,16,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites
-80138374,86,0,0,1,0,0,0,0,1,1,1,0,hacked,unnamed+raw,"opt_pragma=opt_propagation off opt_lifetimes off opt_common_subs off; raw_fields=33 sites; pseudo_c=2 reg-named vars, 19 goto"
+80138374,86,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 801384cc,71,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 801385e8,327,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=83 sites
 80138b04,428,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=41 sites; unset_read=READS UNSET
