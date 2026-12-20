@@ -48,6 +48,17 @@ def changed(base):
     return names, added
 
 
+def _marked():
+    """{addr: census row} of functions data/census.csv already lists as not clean (their tricks are disclosed)"""
+    import csv
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'census.csv')
+    if not os.path.isfile(p): return {}
+    return {r['addr']: r for r in csv.DictReader(open(p, encoding='utf-8')) if r.get('cls') not in ('clean', None)}
+
+
+MARKED = _marked()
+
+
 def scan_source(path, rows_by_src):
     """list of (flag, reason) for the banned constructs in one source file"""
     code = census.read(path)
@@ -61,7 +72,10 @@ def scan_source(path, rows_by_src):
         sdk = census.is_sdk(int(r['addr'], 16), path) if r['addr'] != '0' else path.startswith('src/lib/')
         f, why, _ = census.detect(r, code, sdk)
         for k in FAIL_FLAGS:
-            if f[k]: hits.append((k, '%s %s' % (r['addr'], why.get(k, ''))))
+            if not f[k]: continue
+            if MARKED.get(r['addr'], {}).get(k, '0') not in ('', '0'):   # already disclosed as not clean in data/census.csv
+                print('  note %s: %s %s is already marked as not clean (allowed): %s' % (path, r['addr'], k, why.get(k, '')))
+            else: hits.append((k, '%s %s' % (r['addr'], why.get(k, ''))))
         if f['sdk_asm']: print('  note %s: assembly in SDK/runtime code (allowed): %s' % (path, why.get('sdk_asm', '')))
     return sorted(set(hits))
 
