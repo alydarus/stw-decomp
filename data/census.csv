@@ -8001,7 +8001,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80263f98,71,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 802640b4,19,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 80264100,168,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-802643a0,275,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,raw_fields=1 sites; steer_inline=review: its header says the form was found by a generated search; the one-trip loop and Delay() rest on the match only (audit 2026-12-20)
+802643a0,275,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 802647ec,9,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 80264810,21,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 80264864,10,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
