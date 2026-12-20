@@ -3805,6 +3805,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8012e9ec,48,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=20 sites
 8012eaac,118,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8012ec84,47,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=9 sites
+8012ed40,132,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8012ef50,51,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8012f01c,73,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=24 sites; pseudo_c=2 reg-named vars, 0 goto"
 8012f140,77,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=6 sites; pseudo_c=4 reg-named vars, 0 goto"
