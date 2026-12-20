@@ -6056,7 +6056,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801e27cc,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801e27d0,18,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801e2818,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801e2838,150,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+801e2838,150,0,0,0,0,1,0,0,1,0,0,0,hacked,unnamed,steer_inline=review: the Team enum type of the row parameter has no evidence beyond the match (with int 5 of 150 words differ; eleven exact users of the table take int)
 801e2a90,85,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801e2be4,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801e2c04,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
