@@ -5986,7 +5986,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801dc50c,151,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=36 sites
 801dc768,190,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801dca60,173,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=6 sites; unset_read=never set
-801dcd14,40,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=3 sites; machine_tuned=draft:FP/smN2B20_801dcd14.c
+801dcd14,40,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=1 sites; unset_read=never set
 801dcdb4,192,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=34 sites; pseudo_c=5 reg-named vars, 0 goto"
 801dd0b4,127,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801dd2b0,52,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
@@ -6783,7 +6783,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8021a224,40,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8021a2c4,40,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8021a364,40,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
-8021a404,22,0,0,0,0,0,0,1,1,0,1,0,hacked,unnamed+raw,"pseudo_c=4 reg-named vars, 0 goto; machine_tuned=note:n2anneal|log:n2_mut_log.jsonl"
+8021a404,22,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8021a45c,36,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8021a4ec,31,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8021a568,8,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
@@ -7153,7 +7153,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8022df5c,34,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=6 sites
 8022dfe4,29,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022e058,41,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-8022e0fc,46,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=4 sites; machine_tuned=draft:FP/smNR7_8022e0fc.c
+8022e0fc,46,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022e1b4,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8022e1b8,14,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 8022e1f0,29,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
