@@ -11,9 +11,9 @@ void fn_800abb38(void *, void *);
             o->st = 0; \
             o->f198 = 0.0f; \
             o->f19c = 1.0f; \
-            o->i194 = (int)(((volatile O *)o)->f198 / 0.05f); \
+            o->i194 = (int)(o->f198 / 0.05f); \
             o->fl.a0 = 1; \
-            o->f1a0 = ((volatile O *)o)->f198; \
-            o->i1a8 = ((volatile O *)o)->i194 + 2; \
-            o->f1a4 = (f32)(0.05f * (f32)((volatile O *)o)->i1a8) - ((volatile O *)o)->f1a0; \
+            o->f1a0 = o->f198; \
+            o->i1a8 = o->i194 + 2; \
+            o->f1a4 = (f32)(0.05f * (f32)o->i1a8) - o->f1a0; \
             fn_800abb38(&o->x, &o->x);

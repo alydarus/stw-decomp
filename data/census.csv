@@ -171,7 +171,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80013aa8,27,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80013b14,158,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80013e30,30,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-80013ea8,131,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+80013ea8,131,0,1,0,0,0,0,0,1,0,0,0,hacked,unnamed,"game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see it. Plain C bit-fiel"
 800140b4,42,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8001415c,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80014198,31,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -199,16 +199,16 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80016174,299,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 80016620,44,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800166d0,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-80016808,129,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+80016808,129,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 80016a0c,45,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80016ac0,21,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-80016b14,110,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+80016b14,110,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 80016ccc,11,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 80016cf8,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80016d34,192,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=7 sites
 80017038,73,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 8001715c,26,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800171c4,51,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+800171c4,51,0,1,0,0,0,0,0,1,0,0,0,hacked,unnamed,"game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see it. Plain C bit-fiel"
 80017290,42,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80017338,40,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800173d8,223,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
@@ -232,16 +232,16 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80019dd4,39,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80019e70,16,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80019eb0,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-80019ed0,109,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+80019ed0,109,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 8001a084,152,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8001a2e4,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-8001a320,109,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+8001a320,109,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 8001a4d4,163,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 8001a760,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-8001a79c,160,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
+8001a79c,160,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=2 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 8001aa1c,76,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
 8001ab4c,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-8001aba4,93,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+8001aba4,93,0,1,0,0,0,0,0,1,0,0,0,hacked,unnamed,"game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see it. Plain C bit-fiel"
 8001ad3c,68,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8001ae4c,257,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=38 sites
 8001b250,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -493,7 +493,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80029264,45,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80029318,187,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=12 sites
 80029604,150,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-8002985c,234,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
+8002985c,234,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=9 sites; game_asm=review: inline asm from a header: the flag head act2_afs in include/match/FP/fam11/act1f.h (lhz/rlwimi/sth asm blocks, under #pragma optimizewithasm on) sets the Activity flag bits; the census scan of this file alone cannot see it. Plain C bit-field and __rlwimi forms do"
 80029c04,39,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 80029ca0,268,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 8002a0d0,15,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -1981,7 +1981,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800a5380,103,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a5544,62,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a563c,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800a5694,94,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+800a5694,94,0,1,0,0,0,0,0,1,0,0,0,hacked,unnamed,"game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see it. Plain C bit-fiel"
 800a580c,141,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 800a5a40,67,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a5b4c,28,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
@@ -2149,19 +2149,19 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800b3954,44,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 800b3a04,89,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800b3b68,73,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800b3c8c,136,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+800b3c8c,136,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 800b3eac,63,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800b3fa8,107,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=19 sites
 800b4154,450,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=39 sites
 800b485c,77,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-800b4990,146,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
+800b4990,146,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=3 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 800b4bd8,147,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800b4e24,172,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=37 sites
 800b50d4,60,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800b51c4,107,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
 800b5370,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800b53fc,25,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800b5460,100,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
+800b5460,100,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=5 sites; game_asm=review: inline asm from a header: the flag head act2_afs in include/match/FP/fam11/act1f.h (lhz/rlwimi/sth asm blocks, under #pragma optimizewithasm on) sets the Activity flag bits; the census scan of this file alone cannot see it. Plain C bit-field and __rlwimi forms do"
 800b55f0,280,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=47 sites; unset_read=READS UNSET
 800b5a50,53,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 800b5b24,49,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -4216,7 +4216,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80150a2c,309,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=36 sites
 80150f00,54,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80150fd8,240,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=40 sites
-80151398,149,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
+80151398,149,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=6 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 801515ec,22,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80151644,86,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8015179c,15,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites
@@ -4224,7 +4224,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80152548,113,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 8015270c,100,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=1 sites
 8015289c,92,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-80152a0c,128,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+80152a0c,128,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 80152c10,73,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80152d34,39,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 80152dd0,199,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=39 sites
@@ -4240,7 +4240,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80153f2c,119,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 80154124,63,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80154220,35,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801542ac,150,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
+801542ac,150,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=1 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 80154504,60,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 801545f4,58,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 801546dc,204,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=36 sites
@@ -5653,7 +5653,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801c4bb8,17,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801c4bfc,25,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 801c4c60,252,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801c5050,137,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
+801c5050,137,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=2 sites; game_asm=review: inline asm from a header: the flag head act2_afs in include/match/FP/fam11/act1f.h (lhz/rlwimi/sth asm blocks, under #pragma optimizewithasm on) sets the Activity flag bits; the census scan of this file alone cannot see it. Plain C bit-field and __rlwimi forms do"
 801c5274,48,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 801c5334,67,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 801c5440,272,0,0,0,0,0,0,0,0,1,0,1,clean,named+raw,raw_fields=1 sites; unset_read=never set
@@ -5666,7 +5666,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801c64e0,533,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=61 sites
 801c6d34,88,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 801c6e94,194,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=28 sites
-801c719c,127,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
+801c719c,127,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=2 sites; game_asm=review: inline asm from a header: the flag head act2_afs in include/match/FP/fam11/act1f.h (lhz/rlwimi/sth asm blocks, under #pragma optimizewithasm on) sets the Activity flag bits; the census scan of this file alone cannot see it. Plain C bit-field and __rlwimi forms do"
 801c7398,29,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801c740c,162,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 801c7694,62,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=15 sites
@@ -5712,7 +5712,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801cd768,79,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 801cd8a4,175,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=16 sites
 801cdb60,284,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=32 sites
-801cdfd0,111,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+801cdfd0,111,0,1,0,0,0,0,0,1,0,0,0,hacked,unnamed,"game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see it. Plain C bit-fiel"
 801ce18c,22,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801ce1e4,384,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=9 sites; unset_read=READS UNSET
 801ce7e4,86,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -6200,7 +6200,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801ec7a4,116,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=4 sites
 801ec974,41,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=5 sites
 801eca18,15,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
-801eca54,138,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
+801eca54,138,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=10 sites; game_asm=review: inline asm from a header: with ACT_HM the Activity constructor in include/match/FP/this1t/act1h.h uses the asm helpers ri13/ri12/ri11 (rlwimi asm blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see it. The ACT_NOASM and plain"
 801ecc7c,22,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=13 sites
 801eccd4,321,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=35 sites; unset_read=READS UNSET
 801ed1d8,15,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
@@ -7905,7 +7905,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802597a8,28,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80259818,174,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80259ad0,107,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=16 sites
-80259c7c,108,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
+80259c7c,108,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=2 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
 80259e2c,232,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8025a1cc,40,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=7 sites
 8025a26c,79,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -8507,7 +8507,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80283d80,68,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=18 sites
 80283e90,53,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80283f64,53,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
-80284038,111,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
+80284038,111,0,1,0,0,0,0,0,1,0,0,0,hacked,unnamed,"game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see it. Plain C bit-fiel"
 802841f4,132,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80284404,235,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 802847b0,30,0,0,0,0,0,0,0,0,0,0,0,clean,named,
