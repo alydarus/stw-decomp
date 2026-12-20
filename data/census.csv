@@ -828,7 +828,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800441f8,17,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8004423c,128,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=35 sites
 8004443c,14,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-80044474,1166,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=250 sites; unset_read=READS UNSET
+80044474,1166,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=12 sites; unset_read=READS UNSET
 800456b0,19,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800456fc,260,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=15 sites
 80045b0c,72,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=24 sites
