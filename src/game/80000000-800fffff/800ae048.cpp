@@ -55,14 +55,14 @@ struct Root {
     virtual ~Root();
     Root(A *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(id) {}
 };
-struct Base : Root {
-    Base(A *a) : Root(a, 0x40) {
+struct Base_8031c1b8 : Root {
+    Base_8031c1b8(A *a) : Root(a, 0x40) {
         a->f30c.a0 = 1;
         a->f308.a2 = 0;
     }
-    virtual ~Base();
+    virtual ~Base_8031c1b8();
 };
-struct D : Base { D(A *a, A *other, u8 flag); virtual ~D(); };
+struct D_8031c17c : Base_8031c1b8 { D_8031c17c(A *a, A *other, u8 flag); virtual ~D_8031c17c(); };
 extern void fn_8007b3ec(void *);
 extern void fn_800abb38(void *, void *);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
@@ -99,7 +99,7 @@ static inline u8 up(Mx *m) {
     else c = 0;
     return c;
 }
-D::D(A *a, A *other, u8 flag) : Base(a) {
+D_8031c17c::D_8031c17c(A *a, A *other, u8 flag) : Base_8031c1b8(a) {
     u8 c;
     int s;
     if (a->xc4 == 0x15) fn_8004b000(a, other);

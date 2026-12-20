@@ -21,9 +21,9 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Element {
+struct Element_8006bbd0 {
     char p0[0x20];
-    Element();    /* 0x8006bbd0 */
+    Element_8006bbd0();    /* 0x8006bbd0 */
 };
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -35,4 +35,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_8006b6cc(Array<Element> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void fn_8006b6cc(Array<Element_8006bbd0> *a, u32 n, const char *name) { a->Allocate(n, name); }

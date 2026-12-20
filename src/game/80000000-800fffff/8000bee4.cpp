@@ -39,7 +39,7 @@ struct O {
 };
 extern "C" int fn_8000e8a0(const int *, const int *);
 extern "C" int fn_8000a61c(char *, int, R *);
-extern "C" void fn_8007c25c(char *, u32, int);
+extern "C" void CopyBytes(char *, u32, int);
 extern "C" int sda_m7fe0;
 extern "C" int sda_m7fdc;
 extern "C" bool fn_8000bee4(O *o);
@@ -63,11 +63,11 @@ bool fn_8000bee4(O *o) {
             buf = o->x0->x40;
             if (t->x14 + want >= t->x8) {
                 n = t->x8 - t->x14;
-                fn_8007c25c(buf, t->x14, n);
+                CopyBytes(buf, t->x14, n);
                 t->x14 += n;
                 if (want != n) n += t->v4(buf + n, want - n);
             } else {
-                fn_8007c25c(buf, t->x14, want);
+                CopyBytes(buf, t->x14, want);
                 t->x14 += want;
                 n = want;
             }

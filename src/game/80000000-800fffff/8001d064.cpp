@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
-/* Constructor of an aimed follow action (base vtable 80311958, own vtable 80311930; same Base as 8000ec30 and
+/* Constructor of an aimed follow action (base vtable 80311958, own vtable 80311930; same Base_80311958 as 8000ec30 and
    8001d9ac): starts the owner's animation st, turns the offset point by ang, raises it and hands it on.
    ORIGINAL READS UNSET VALUE: x24.w is stored from f31, which is never set in this function (stfs f31, 0x30 at
    8001d288); fix for PC port: pass 0.0f. */
@@ -117,14 +117,14 @@ struct S {
     virtual void s0();
     virtual f32 vc();
 };
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Own *x4;
     int x8;
-    virtual ~Base();
-    Base(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+    virtual ~Base_80311958();
+    Base_80311958(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
 };
-struct Der : Base {
+struct Der_80311930 : Base_80311958 {
     int x10;
     V4 x14;
     V4 x24;
@@ -132,11 +132,11 @@ struct Der : Base {
     int x38;
     S *x3c;
     u8 g0 : 1, g1 : 1, g2 : 1, g3 : 1, g4 : 1, g5 : 1, g6 : 1, g7 : 1;
-    virtual ~Der();
-    Der(Own *o, int st, S *s, V4 v, f32 ang);
+    virtual ~Der_80311930();
+    Der_80311930(Own *o, int st, S *s, V4 v, f32 ang);
 };
-extern "C" void fn_8001e704(Der *, V4 *);
-Der::Der(Own *o, int st, S *s, V4 v, f32 ang) : Base(o, 0x69) {
+extern "C" void fn_8001e704(Der_80311930 *, V4 *);
+Der_80311930::Der_80311930(Own *o, int st, S *s, V4 v, f32 ang) : Base_80311958(o, 0x69) {
     f32 w;
     o->q5 = 1;
     f2 = 0;

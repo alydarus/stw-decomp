@@ -5,14 +5,14 @@
 #include "match/G2/act3.h"
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Base { char p[0xc]; virtual void d0(); Base(Owner *o, int id, int a, int b); };
-struct D : Base {
+struct Activity_801df288 : Base {
     char p10[0x70 - 0x10]; unsigned char x70;
     virtual void d0();
-    D(Owner *o);
-    void f();
+    Activity_801df288(Owner *o);
 };
 extern "C" void fn_801edfd4(void *);
-D::D(Owner *o) : Base(o, 0x2d, 0, 0) {
+extern "C" void fn_801df770(struct Activity_801df288 *);
+Activity_801df288::Activity_801df288(Owner *o) : Base(o, 0x2d, 0, 0) {
     o->f30c.b1 = 1;
     ((BF *)this)->f6 = 0;
     ((BF *)this)->f5 = 0;
@@ -20,5 +20,5 @@ D::D(Owner *o) : Base(o, 0x2d, 0, 0) {
     fn_801edfd4(o->xc0);
     loop(o, 0x4a);
     x70 = 0;
-    f();
+    fn_801df770(this);
 }

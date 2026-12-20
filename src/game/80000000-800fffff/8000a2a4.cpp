@@ -46,13 +46,13 @@ extern "C" void fn_80007d68(WStr *, const char *);
 extern "C" void fn_80007dfc(WStr *, u16 *, u16);
 extern "C" u32 sda_m7fe8;
 extern "C" u16 *sda_m786c;
-extern "C" void fn_8007c25c(void *, void *, u32);
+extern "C" void CopyBytes(void *, void *, u32);
 /* two earlier functions of this file, shown because they put the file name and "0" in the string pool first.
    0x800076c4, start only: make the shared character buffer larger */
 void GrowBuffer(u32 n) {
     u16 *old = sda_m786c;
     sda_m786c = (u16 *)Alloc(n * sizeof(u16));
-    fn_8007c25c(sda_m786c, old, sda_m7fe8 * sizeof(u16));
+    CopyBytes(sda_m786c, old, sda_m7fe8 * sizeof(u16));
     sda_m7fe8 = n;
     fn_80268d78(old);
 }

@@ -1,7 +1,7 @@
 /* safe_delete_801983f8 @ 801983f8  EXACT GC/2.7 -O4,s (safedel) - worker B */
 //CPP
-struct V { virtual void f(); ~V() {} };
-V** fn_801983f8(V **pp) {
+struct V_8031cc14 { virtual void f(); ~V_8031cc14() {} };
+V_8031cc14** fn_801983f8(V_8031cc14 **pp) {
     if (*pp) delete *pp;
     *pp = 0;
     return pp;

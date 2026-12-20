@@ -33,8 +33,8 @@ template <class T> struct Pool {
     }
 };
 
-struct Elem { char p[0x128]; Elem(); };
+struct Label { char p[0x128]; Label(); };
 
 /* one caller, so that the compiler writes the member function out */
-Elem *Use(Pool<Elem> *p) { return p->alloc(); }
+Label *Use(Pool<Label> *p) { return p->alloc(); }
 

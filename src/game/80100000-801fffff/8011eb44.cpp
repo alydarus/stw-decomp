@@ -21,8 +21,8 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base { virtual void f(); };
-struct Elem : Base { char x[12]; virtual void f(); Elem() {} };
+struct Base_8032328c { virtual void f(); };
+struct Elem_80323298 : Base_8032328c { char x[12]; virtual void f(); Elem_80323298() {} };
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
@@ -35,4 +35,4 @@ template <class T> struct Pool {
 };
 
 /* one caller, so that the compiler writes the member function out */
-Elem *Use(Pool<Elem> *p) { return p->alloc(); }
+Elem_80323298 *Use(Pool<Elem_80323298> *p) { return p->alloc(); }

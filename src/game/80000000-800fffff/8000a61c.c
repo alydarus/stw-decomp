@@ -7,7 +7,7 @@ extern void fn_80006ed8(void);
 extern void fn_8029af4c(void);
 extern int fn_80006b84(F *, void *, int, int);
 extern int fn_8000e8d4(const int *, int *);
-extern void fn_8007c25c(void *, void *, int);
+extern void CopyBytes(void *, void *, int);
 int fn_8000a61c(char *dst, int len, F *f) {
     int rem;
     int a;
@@ -35,7 +35,7 @@ int fn_8000a61c(char *dst, int len, F *f) {
         if (r >= 0) {
         tmp = r - mis;
         c = fn_8000e8d4(&tmp, &rem);
-        fn_8007c25c(p, buf + mis, c);
+        CopyBytes(p, buf + mis, c);
         f->x3c += c;
         p += c;
         rem -= c;

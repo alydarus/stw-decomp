@@ -6,8 +6,8 @@ struct V4 { float x, y, z, w; };
 struct Arr { int n; struct V3 *v; };
 struct Arr2 { int pad; struct V3 *v; };
 struct Params { u8 a; u16 b; u16 c; float d; u32 e; u32 e2; float f; u8 g; float k; float l; struct Arr2 *h; struct Arr *i; };
-extern struct Params gP;
-extern struct Arr gA;
+extern struct Params gP_80454218;
+extern struct Arr gA_80479b44;
 struct Ob { char pad[0x38]; int v38; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; struct Ob **objs; };
 extern void fn_8027d060(struct Ob *, struct V4 *, void *, struct V4 *, struct Params *, int);
@@ -18,10 +18,10 @@ void fn_8027cd08(struct Obj *o, const struct V4 *pos, void *p3) {
     int n;
     int i;
     float pw, pz, py, px;
-    prm.a = gP.a; prm.b = gP.b; prm.c = gP.c; prm.d = gP.d; prm.e = gP.e; prm.e2 = gP.e2; prm.f = gP.f; prm.g = gP.g;
-    prm.k = gP.k; prm.l = gP.l;
+    prm.a = gP_80454218.a; prm.b = gP_80454218.b; prm.c = gP_80454218.c; prm.d = gP_80454218.d; prm.e = gP_80454218.e; prm.e2 = gP_80454218.e2; prm.f = gP_80454218.f; prm.g = gP_80454218.g;
+    prm.k = gP_80454218.k; prm.l = gP_80454218.l;
     px = pos->x; py = pos->y; pz = pos->z; pw = pos->w;
-    prm.h = 0; prm.i = &gA;
+    prm.h = 0; prm.i = &gA_80479b44;
     n = prm.i->n;
     i = 0;
     while (n != 0 && o->idx < o->cap) {

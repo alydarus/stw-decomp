@@ -20,14 +20,14 @@ char gpad[0x4000];
 Mat gm;
 char greg[12];
 Obj gobj;
-extern short g1;
-extern short g2;
+extern short g1_80478810;
+extern short g2_80478814;
 extern "C" void fn_80079738(void *);
 extern "C" void fn_802c2f24(void *, void *, void *);
 extern "C" void fn_8007d3a4(void);
 extern "C" void fn_8007d270(void) {
-    g1 = 0x7fff;
-    g2 = 0x4000;
+    g1_80478810 = 0x7fff;
+    g2_80478814 = 0x4000;
     gm.m[0] = 1.0f; gm.m[1] = 0.0f; gm.m[2] = 0.0f; gm.m[3] = 0.0f;
     gm.m[4] = 0.0f; gm.m[5] = 1.0f; gm.m[6] = 0.0f; gm.m[7] = 0.0f;
     gm.m[8] = 0.0f; gm.m[9] = 0.0f; gm.m[10] = 1.0f; gm.m[11] = 0.0f;

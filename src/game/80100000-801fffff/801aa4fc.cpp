@@ -18,7 +18,7 @@ static const char *pixelFormatName[18] = {
 static const char *samplesFileName = "samples.dat";    /* 0x803011ca, the next string of the pool */
 extern "C" {
 extern char D_8032eab8[];
-void fn_8007c25c(void *, u32, u32);
+void CopyBytes(void *, u32, u32);
 void fn_80268d78(void *);
 void *fn_80268b30(u32, char *, const char *, int, int);
 }
@@ -45,11 +45,11 @@ struct Stream {
     void Read(void *to, u32 size) {
         if (at + size >= end) {
             u32 left = end - at;
-            fn_8007c25c(to, at, left);
+            CopyBytes(to, at, left);
             at += left;
             if (size != left) ReadOn((char *)to + left, size - left);
         } else {
-            fn_8007c25c(to, at, size);
+            CopyBytes(to, at, size);
             at += size;
         }
     }

@@ -10,11 +10,11 @@ void *operator new(size_t, void *, const char *, int, int);
 inline void *operator new(size_t, void *p) { return p; }
 struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct C : B { char p14[0x28 - 0x14]; int x28; C() { x28 = 0; } virtual ~C(); };
-struct D : C { char p2c[0x10]; D() {} virtual ~D(); void init(int, int, V3 *, float, int, int); };
-extern "C" D *fn_8026c6d0(int u, Q **pa) {
+struct C_8033a0b0 : B { char p14[0x28 - 0x14]; int x28; C_8033a0b0() { x28 = 0; } virtual ~C_8033a0b0(); };
+struct D_80330dfc : C_8033a0b0 { char p2c[0x10]; D_80330dfc() {} virtual ~D_80330dfc(); void init(int, int, V3 *, float, int, int); };
+extern "C" D_80330dfc *fn_8026c6d0(int u, Q **pa) {
     void *p = operator new(0x3c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    D *o = new (p) D;
+    D_80330dfc *o = new (p) D_80330dfc;
     Q *a = *pa;
     V3 v;
     v.x = a->xc.x;

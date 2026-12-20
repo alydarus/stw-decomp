@@ -9,13 +9,13 @@ struct ModelBase {
     int x0, x4;
     virtual ~ModelBase() {}
 };
-struct Model : ModelBase {
+struct Model_80064100 : ModelBase {
     int xc[18];
-    Model();     /* 80064100 */
-    ~Model();
+    Model_80064100();     /* 80064100 */
+    ~Model_80064100();
 };
 struct Light {
-    Model model[2];
+    Model_80064100 model[2];
     char pa8[0xc8 - 0xa8];
     Flags flags;
     char pc9[0xf4 - 0xc9];

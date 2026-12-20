@@ -31,15 +31,15 @@ struct R { char p[0x10c]; Q *x10c; char q[0x128 - 0x110]; u8 c0:1, c1:1, c2:1, c
 struct Q { int x0; W *x4; int x8; char pc[8]; u8 b14, b15, b16;
     virtual ~Q(); int x1c;
     Q(W *w) { x4 = w; x0 = 0; float f = 0.1f * (float)x4->x310->b6a; if (f > 0.0f) x8 = fn_80206120(&sda_m6630, (int)(sda_m8000 * f)) + 1; else x8 = 0; b15 = 0; b14 = 0; b16 = 0; } };
-struct A { virtual ~A(); int x4; A() {} };
+struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { F x8; int xc; F x10, x14, x18; int x1c; M() { x8 = f80; xc = 0; x10 = f60; x14 = f40; x18 = f20; x1c = 0x16; } };
-struct B : A, M {
+struct B_8031ccf0 : A_8031cd00, M {
     int x20; int x24; R *x28; W *x2c; int x30, x34; short x38; u8 x3a; int x3c, x40;
-    B(R *a, W *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }
-    virtual ~B();
+    B_8031ccf0(R *a, W *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }
+    virtual ~B_8031ccf0();
 };
-struct D : B { int x44; u8 b48; D(R *a, W *b, int c, int d); virtual ~D(); };
-D::D(R *a, W *b, int c, int d) : B(a, b, c, d) {
+struct D_80323498 : B_8031ccf0 { int x44; u8 b48; D_80323498(R *a, W *b, int c, int d); virtual ~D_80323498(); };
+D_80323498::D_80323498(R *a, W *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     b48 = 0;
     x28->x10c = new (&x2c->pool) Q(x2c);
     x28->c6 = 1;

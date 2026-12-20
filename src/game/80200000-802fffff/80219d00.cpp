@@ -14,17 +14,17 @@ struct M {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct B {
+struct B_80316cc4 {
     int x0;
     int x4;
-    B() { x0 = 0; }
+    B_80316cc4() { x0 = 0; }
     virtual void v0();
 };
-struct D : B {
+struct D_80316cd0 : B_80316cc4 {
     C4 c;
     u8 b;
     M m;
-    D() {
+    D_80316cd0() {
         static M ident(1.0f);
         m = ident;
         b = 0;
@@ -42,8 +42,8 @@ struct X {
 };
 struct O_80219d00 {
     char p[0x28];
-    D a;
-    D b;
+    D_80316cd0 a;
+    D_80316cd0 b;
     X x1[10];
     X x2[10];
     X x3[4];

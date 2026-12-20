@@ -61,8 +61,8 @@ struct Activity {
     virtual void v0();
     Activity(A *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(i) {}
 };
-struct D : Activity { D(A *a); virtual void v0(); };
-D::D(A *a) : Activity(a, 0x4a) {
+struct D_8031c118 : Activity { D_8031c118(A *a); virtual void v0(); };
+D_8031c118::D_8031c118(A *a) : Activity(a, 0x4a) {
     u8 t;
     a->f30c.a6 = 1;
     a->f234.a1 = 1;
@@ -89,4 +89,4 @@ D::D(A *a) : Activity(a, 0x4a) {
     }
     a->f234.a1 = 1;
 }
-void use_d(A *a) { new D(a); }
+void use_d(A *a) { new D_8031c118(a); }

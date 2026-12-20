@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
-/* Mv constructor (base vtable 80311958, same Base as 8000ec30, 8001d064 and 8001d9ac): starts the owner's animation
+/* Mv constructor (base vtable 80311958, same Base_80311958 as 8000ec30, 8001d064 and 8001d9ac): starts the owner's animation
    st, turns the offset point by ang, raises it and hands it on; written like the clean sibling 8001d064.
    ORIGINAL READS UNSET VALUE: x24.w is stored from w, which is never set in this function (stfs f29, 0x30 at
    0x8001c230, f29 written only later by the cos call); fix for PC port: pass 0.0f.
@@ -121,19 +121,19 @@ struct Obj {
     virtual void o2();
     virtual void kick();
 };
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Own *x4;
     int x8;
-    virtual ~Base();
-    Base(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+    virtual ~Base_80311958();
+    Base_80311958(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
 };
 static inline int rndi(f32 q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
-struct Mv : Base {
+struct Mv : Base_80311958 {
     int x10;
     V4 x14;
     V4 x24;
@@ -145,7 +145,7 @@ struct Mv : Base {
     Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang);
 };
 extern "C" void fn_8001e704(Mv *, V4 *);
-Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base(o, 0x68) {
+Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68) {
     f32 x, c, s, w;
     o->q5 = 1;
     f2 = 0;

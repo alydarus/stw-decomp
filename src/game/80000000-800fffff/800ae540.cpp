@@ -12,18 +12,18 @@ struct Ow {
     u8 c0 : 1, c1 : 1, c2 : 1, c3 : 1, c4 : 1, c5 : 1, c6 : 1, c7 : 1;
 };
 
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Ow *owner;
     int kind;
 
-    Base(Ow *a, int n) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), kind(n) {}
-    virtual ~Base();
+    Base_80311958(Ow *a, int n) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), kind(n) {}
+    virtual ~Base_80311958();
     virtual void v0();
 };
 
-struct Mid : Base {
-    Mid(Ow *a, int n) : Base(a, n)
+struct Mid : Base_80311958 {
+    Mid(Ow *a, int n) : Base_80311958(a, n)
     {
         a->c0 = 1;
         a->d2 = 0;
@@ -35,16 +35,16 @@ struct Mid : Base {
 struct V4 { float x, y, z, w; };
 struct Target { char pad[0x14]; V4 pos; };
 
-struct D : Mid {
+struct D_8031c168 : Mid {
     int state;
 
-    D(Ow *owner, Target *target, int c, int d, int e);
-    virtual ~D();
+    D_8031c168(Ow *owner, Target *target, int c, int d, int e);
+    virtual ~D_8031c168();
     virtual void v0();
     void init(const V4 *at, Target *target, int c, int d, int e);
 };
 
-D::D(Ow *owner, Target *target, int c, int d, int e) : Mid(owner, 0x42), state(0)
+D_8031c168::D_8031c168(Ow *owner, Target *target, int c, int d, int e) : Mid(owner, 0x42), state(0)
 {
     if (target)
         init(&target->pos, target, c, d, e);

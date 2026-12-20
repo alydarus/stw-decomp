@@ -22,9 +22,9 @@ static const char *pixelFormatName[18] = {
 /* the unit's next string, 0x803011ca: the name of the sample file */
 static const char *sampleFileName = "samples.dat";
 
-struct File {
-    File();
-    ~File();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *x8;
     int xc;
@@ -39,7 +39,7 @@ struct File {
 struct Name { int x0; };
 struct Ent { char p0[0x7c]; s16 x7c; u16 x7e; };
 struct Res { char p0[0x14]; u16 x14; char p16[6]; };
-struct Part { char p0[0x32]; u16 x32; char p34[0x10]; Part(); ~Part(); };
+struct Part_801aae94 { char p0[0x32]; u16 x32; char p34[0x10]; Part_801aae94(); ~Part_801aae94(); };
 struct User { char p0[0x20]; User(); ~User(); };
 extern "C" {
 extern char D_8032eab8[];
@@ -49,7 +49,7 @@ void fn_80268d78(void *);
 void fn_80007d68(Name *, char *);
 char *fn_80008ab0(Name *);
 void fn_80007fb4(Name *, int);
-void fn_8000bbc8(File *);
+void fn_8000bbc8(PackedFile *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 }
@@ -68,23 +68,23 @@ template <class E> struct Array {
 };
 struct X {
     u16 x0, x2, x4, x6, x8, xa;
-    Array<Part> part;
+    Array<Part_801aae94> part;
     Array<u16> order;
     Array<User> user;
     Res *res;
     u16 count(Ent **list, u8 ok);
-    u8 load(File *f, Ent **list, u16 n);
+    u8 load(PackedFile *f, Ent **list, u16 n);
     void mark(int i, Ent *e, u16 v);
     void Init(Ent **list, Res *r, const char *name);
 
     /* an open file changes which entries count */
-    u16 countIn(File *f, Ent **list, u8 &ok) {
+    u16 countIn(PackedFile *f, Ent **list, u8 &ok) {
         ok = f->isOpen();
         u16 n = count(list, ok);
         return n;
     }
     /* opens the sample file that belongs to name; ok tells whether there is one */
-    u16 openList(File &f, const char *name, Ent **list, u8 &ok) {
+    u16 openList(PackedFile &f, const char *name, Ent **list, u8 &ok) {
         Name tmp;
         char path[0x100];
         strcpy(path, name);
@@ -125,7 +125,7 @@ void X::Init(Ent **list, Res *r, const char *name) {
         u8 loaded, ok;
         makeParts(n);
 
-        File f;
+        PackedFile f;
         c = openList(f, name, list, ok);
         loaded = 0;
         if (ok) {

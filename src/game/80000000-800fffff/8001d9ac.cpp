@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
-/* Constructor of a follow action (base vtable 80311958, own vtable 8031191c; same Base as 8000ec30): starts the
+/* Constructor of a follow action (base vtable 80311958, own vtable 8031191c; same Base_80311958 as 8000ec30): starts the
    owner's animation k, turns the offset point by the angle from the owner to the target, raises it and hands it on.
    ORIGINAL READS UNSET VALUE: x24.w gets `ang` before the angle is computed (stfs f31, 0x30 at 8001dbb8, atan2 call
    after it); fix for PC port: pass 0.0f. */
@@ -67,14 +67,14 @@ struct Own {
         fn_800abb38(xe0, xe0);
     }
 };
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Own *x4;
     int x8;
-    virtual ~Base();
-    Base(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+    virtual ~Base_80311958();
+    Base_80311958(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
 };
-struct Der : Base {
+struct Der_8031191c : Base_80311958 {
     int x10;
     V4 x14;
     V4 x24;
@@ -84,11 +84,11 @@ struct Der : Base {
     int x40;
     u8 g0 : 1, g1 : 1, g2 : 1, g3 : 1, g4 : 1, g5 : 1, g6 : 1, g7 : 1;
     int x48;
-    virtual ~Der();
-    Der(Own *o, int k, int m, const V4 *v);
+    virtual ~Der_8031191c();
+    Der_8031191c(Own *o, int k, int m, const V4 *v);
 };
-extern "C" void fn_8001e704(Der *, V4 *);
-Der::Der(Own *o, int k, int m, const V4 *v) : Base(o, 0x6a), x3c(0), x40(0), g0(0), x48(0) {
+extern "C" void fn_8001e704(Der_8031191c *, V4 *);
+Der_8031191c::Der_8031191c(Own *o, int k, int m, const V4 *v) : Base_80311958(o, 0x6a), x3c(0), x40(0), g0(0), x48(0) {
     f32 ang;
     o->q5 = 1;
     f2 = 0;

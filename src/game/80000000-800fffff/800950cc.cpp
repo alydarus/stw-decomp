@@ -10,5 +10,5 @@ struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct M { void clear(); ~M(); char d[8]; };
 extern void fn(void *, int);
-struct Dd : P { M m; virtual void a(); virtual ~Dd(); };
-Dd::~Dd() { fn(q, 1); m.clear(); }
+struct Dd_8031b440 : P { M m; virtual void a(); virtual ~Dd_8031b440(); };
+Dd_8031b440::~Dd_8031b440() { fn(q, 1); m.clear(); }

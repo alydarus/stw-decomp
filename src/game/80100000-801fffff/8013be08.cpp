@@ -10,12 +10,12 @@ struct Node { Node *next; int b; FP fn; char *vt; };
 extern Node *sda13_m7078;
 struct Own1 { char pad[0x114]; Bits f114; };
 struct Own2 { char pad[0xc4]; int idx; };
-struct A { virtual ~A(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
-    A() { f0 = fn_8013e9a0; z = fn_8013e980; f1 = fn_8013e960; f2 = fn_8013e940; f3 = fn_8013e920; n = 13; } };
-struct B : A { int p20; int a24; Own1 *a28; Own2 *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
-    B(Own1 *a, Own2 *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B(); };
-struct C : B { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; float m68, m6c, m70, m74; int m78; Bits f7c; unsigned char m7d, m7e; char pad7f[1]; unsigned char m80;
-    C(Own1 *a, Own2 *b, int c, int d) : B(a, b, c, d) {
+struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
+    A_8031cd00() { f0 = fn_8013e9a0; z = fn_8013e980; f1 = fn_8013e960; f2 = fn_8013e940; f3 = fn_8013e920; n = 13; } };
+struct B_8031ccf0 : A_8031cd00 { int p20; int a24; Own1 *a28; Own2 *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
+    B_8031ccf0(Own1 *a, Own2 *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
+struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; float m68, m6c, m70, m74; int m78; Bits f7c; unsigned char m7d, m7e; char pad7f[1]; unsigned char m80;
+    C_803236c8(Own1 *a, Own2 *b, int c, int d) : B_8031ccf0(a, b, c, d) {
         a28->f114.b0 = 1;
         f7c.b5 = 0; m7d = 0; m80 = 0; m64 = 0; m74 = -1.0f;
         f7c.b0 = 0; f7c.b1 = 1; f7c.b3 = 0; f7c.b6 = 0; f7c.b7 = 0;
@@ -27,10 +27,10 @@ struct C : B { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; fl
         if (m6c < 4.0f) m6c = 4.0f;
         m6c = m6c * m6c;
     }
-    virtual ~C(); };
-struct D : C { float m84; char pad88[4]; float m8c, m90; Node n94;
-    D(Own1 *a, Own2 *b, int c, int d); virtual ~D(); };
-D::D(Own1 *a, Own2 *b, int c, int d) : C(a, b, c, d) {
+    virtual ~C_803236c8(); };
+struct D_80323680 : C_803236c8 { float m84; char pad88[4]; float m8c, m90; Node n94;
+    D_80323680(Own1 *a, Own2 *b, int c, int d); virtual ~D_80323680(); };
+D_80323680::D_80323680(Own1 *a, Own2 *b, int c, int d) : C_803236c8(a, b, c, d) {
     Node *p = &n94;
     p->vt = D_8032369C; p->b = (int)b; p->fn = fn_8013e900;
     p->next = sda13_m7078; sda13_m7078 = p;

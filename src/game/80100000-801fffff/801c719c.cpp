@@ -14,9 +14,9 @@ struct Root {
     Root(Owner *o, int i) { act2_afs((unsigned short *)&flags, 1, 0); owner = o; id = i; }
     B8 &bf() { return *(B8 *)this; }
 };
-struct Base : Root {
+struct Base_8032ff64 : Root {
     void *x10; int x14; float x18, x1c, x20; void *x24;
-    Base(Owner *o) : Root(o, 0x65) {
+    Base_8032ff64(Owner *o) : Root(o, 0x65) {
         x10 = 0;
         x1c = 0.4f;
         x18 = 0.4f;
@@ -26,14 +26,14 @@ struct Base : Root {
             x24 = fn_80291920(sda_m69c0->x218, &o->v, 0, o, &t, -1.0f);
         }
     }
-    virtual ~Base();
+    virtual ~Base_8032ff64();
 };
-struct D : Base {
+struct D_8032ff28 : Base_8032ff64 {
     u8 x28, x29;
-    D(Owner *o, unsigned short *k);
-    virtual ~D();
+    D_8032ff28(Owner *o, unsigned short *k);
+    virtual ~D_8032ff28();
 };
-D::D(Owner *o, unsigned short *k) : Base(o) {
+D_8032ff28::D_8032ff28(Owner *o, unsigned short *k) : Base_8032ff64(o) {
     o->f30c.b1 = 1;
     x10 = k;
     if (k) x14 = k[3];

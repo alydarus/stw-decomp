@@ -25,7 +25,7 @@ static const char *const pre_pool[] = {
 };
 struct WStr { u16 *p; WStr(const char *s); ~WStr(); u16 *get(); };
 struct OB { int a0; int a4, a8, ac; int a10; int a14; u8 b18; OB() { a0 = 0; a10 = 0; b18 = 0; } };
-struct Obj : OB { virtual void v0(); virtual void v1(u16 *, int); Obj() {} void load(u16 *s) { v1(s, 0); } virtual ~Obj(); void f(); };
+struct PackedFile : OB { virtual void v0(); virtual void v1(u16 *, int); PackedFile() {} void load(u16 *s) { v1(s, 0); } virtual ~PackedFile(); void Close(); };
 struct P { int x0; void *x4[4]; char names[4][0x32]; char xdc[4]; };
 struct Str { char d[0x10]; };
 struct T { char pad[0x20]; int x20; void *x24[4]; char *x34[4]; Str x44; };
@@ -41,7 +41,7 @@ void *fn_80268b30(int, const char *, const char *, int, int);
 char *fn_802cd314(char *, const char *);
 void fn_801aecac(char *);
 }
-static inline void run(char *s) { Obj o; o.load(WStr(s).get()); o.f(); fn_801aecac(s); }
+static inline void run(char *s) { PackedFile o; o.load(WStr(s).get()); o.Close(); fn_801aecac(s); }
 struct M {
     char pad[0x20]; int x20; void *x24[4]; char *x34[4]; Str x44;
     void load(P *p);
@@ -64,9 +64,9 @@ void M::load(P *p) {
             fn_802cd314(x34[i], buf);
             {
                 char *s = x34[i];
-                Obj o;
+                PackedFile o;
                 o.load(WStr(s).get());
-                o.f();
+                o.Close();
                 fn_801aecac(x34[i]);
             } 
         }

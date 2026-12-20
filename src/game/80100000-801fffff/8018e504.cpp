@@ -25,7 +25,7 @@ extern int D_80351b98[];
 extern f32 D_804782E0[16];
 void fn_8005ab3c(void *, int, M44 *, M44 *);
 u8 fn_8018eb08(T *, Obj *, V4 *, V4 *, f32);
-void fn_800054f4(void *, void *, int);
+void memcpy(void *, void *, int);
 extern double __frsqrte(double);
 }
 static inline u8 bidx(Sk *t, int c) {
@@ -140,6 +140,6 @@ void fn_8018e504(T *t)
             }
         }
     }
-    fn_800054f4(t->prev, m, 0x80);
+    memcpy(t->prev, m, 0x80);
 }
 

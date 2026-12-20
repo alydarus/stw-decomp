@@ -11,12 +11,12 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-struct D : Activity {
+struct D_80311b48 : Activity {
     char p10[0x10]; Owner *x20; int x24; float x28; int x2c; unsigned char x30, x31;
-    D(Owner *o, Owner *t, unsigned char f, int st);
+    D_80311b48(Owner *o, Owner *t, unsigned char f, int st);
     virtual void d0();
 };
-D::D(Owner *o, Owner *t, unsigned char f, int st) : Activity(o, 0xb8) {
+D_80311b48::D_80311b48(Owner *o, Owner *t, unsigned char f, int st) : Activity(o, 0xb8) {
     x20 = 0;
     owner->f30c.b0 = 1;
     owner->f308.b2 = 0;

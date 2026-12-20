@@ -16,7 +16,7 @@ extern THPPlayer D_80455800;
 #define ActivePlayer D_80455800
 extern u16 D_8033fb30[];
 #define VolumeTable D_8033fb30
-void fn_800054f4(void *, const void *, u32);
+void memcpy(void *, const void *, u32);
 void fn_8000540c(void *, int, u32);
 void MixAudio(s16 *destination, s16 *source, u32 sample) {
     u32 sampleNum, requestSample, i;
@@ -65,12 +65,12 @@ void MixAudio(s16 *destination, s16 *source, u32 sample) {
                     }
                     if (!requestSample) break;
                 } else {
-                    fn_800054f4(dst, libsrc, requestSample << 2);
+                    memcpy(dst, libsrc, requestSample << 2);
                     break;
                 }
             }
         } else {
-            fn_800054f4(destination, source, sample << 2);
+            memcpy(destination, source, sample << 2);
         }
     } else {
         if (ActivePlayer.open && ActivePlayer.state == 1 && ActivePlayer.audioExist) {

@@ -9,13 +9,13 @@ extern "C" char D_803c8678[], D_80358f58[];
 extern "C" float fn_80206100(void *);
 extern "C" void fn_801bd950(void *, Owner *);
 extern "C" void fn_8005c4a4(void *, Owner *);
-struct D : Activity {
+struct D_8031c08c : Activity {
     int x10; float x14; float x18; int x1c; int x20; unsigned char x24; char p25[0x2c - 0x25]; int x2c;
-    D(Owner *o, int u, float f, int a, void *b, void *c);
+    D_8031c08c(Owner *o, int u, float f, int a, void *b, void *c);
     void go(void *b, void *c);
     virtual void d0();
 };
-D::D(Owner *o, int u, float f, int a, void *b, void *c) : Activity(o, 0xcd) {
+D_8031c08c::D_8031c08c(Owner *o, int u, float f, int a, void *b, void *c) : Activity(o, 0xcd) {
     bf().b2 = 0;
     bf().b1 = 0;
     bf().b4 = 0;
@@ -37,4 +37,4 @@ D::D(Owner *o, int u, float f, int a, void *b, void *c) : Activity(o, 0xcd) {
         fn_8005c4a4(D_80358f58, o);
     }
 }
-void use_d(Owner *o, int u, float f, int a, void *b, void *c) { new D(o, 0, f, a, b, c); }
+void use_d(Owner *o, int u, float f, int a, void *b, void *c) { new D_8031c08c(o, 0, f, a, b, c); }

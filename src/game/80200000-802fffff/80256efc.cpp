@@ -65,12 +65,12 @@ template <class T, int N> struct List {
     }
 };
 
-struct Obj {
+struct Obj_802530a8 {
     List<W *, 0x32> x0;
     char pd0[0x28];
     List<Elem, 0x32> xf8;
-    Obj() { clear(); }
-    ~Obj();
+    Obj_802530a8() { clear(); }
+    ~Obj_802530a8();
     void clear()
     {
         for (u8 i = 0; i < x0.n; i++) {
@@ -88,4 +88,4 @@ static H16 sda_m62c0(0x7fff);
 static H16 sda_m62bc(0x4000);
 static M44 D_80448b68(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_80448ba8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj D_80448bc0;
+static Obj_802530a8 D_80448bc0;

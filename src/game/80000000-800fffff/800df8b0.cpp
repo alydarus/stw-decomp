@@ -9,11 +9,11 @@ extern "C" DD D_8038d9e0;
 extern "C" C4 sda13_m7ff0;
 extern "C" T D_80360434;
 extern "C" void *sda13_m6d88;
-extern "C" void fn_a(void *);
+extern "C" void FUN_800e19fc(void *);
 extern "C" void fn_b(void *);
 extern "C" void fn_800df8b0(void) {
     void *g;
-    fn_a(D_8038d9e0.x1160);
+    FUN_800e19fc(D_8038d9e0.x1160);
     g = sda13_m6d88;
     D_8038d9e0.c2 = D_8038d9e0.c1;
     sda13_m7ff0 = D_8038d9e0.c2;

@@ -9,7 +9,7 @@
 // Grey area: the Xbox version (0x107ef0) shows the two header reads as plain calls, so it neither shows nor excludes ReadHeader.
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 // The strings that come first in this unit's pool (DOL 0x8030af08 to 0x8030b1ce, in this order).
 static const char *const pool[] = {
     "PIXEL_FORMAT_555 ",
@@ -59,9 +59,9 @@ struct FileBuf {
     int x0; char *lo; char *end; char *base; int x10; char *cur; u8 x18;
     FileBuf() { x0 = 0; x10 = 0; x18 = 0; }
 };
-struct File : FileBuf {    // vtable 803115f0, dtor 8000ba74
-    File() {}
-    ~File();
+struct PackedFile : FileBuf {    // vtable 803115f0, dtor 8000ba74
+    PackedFile() {}
+    ~PackedFile();
     virtual void v0();
     virtual u8 open(char *, int);
     virtual void v2();
@@ -75,11 +75,11 @@ struct File : FileBuf {    // vtable 803115f0, dtor 8000ba74
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) read((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -88,13 +88,13 @@ struct File : FileBuf {    // vtable 803115f0, dtor 8000ba74
         if (cur < lo || end <= cur) refill();
     }
 };
-static inline u32 Read32(File *f) {
+static inline u32 Read32(PackedFile *f) {
     u32 v;
     f->Read(&v, 4);
     return v;
 }
-static inline void ReadHeader(File *f, u32 *version, int *size) {
-    File *p;
+static inline void ReadHeader(PackedFile *f, u32 *version, int *size) {
+    PackedFile *p;
     u32 n;
     *version = Read32(f);
     p = f;
@@ -122,7 +122,7 @@ extern D D_803a7b14;
 
 extern "C" u8 fn_8023ee1c(O *o) {
     {
-        File f;
+        PackedFile f;
         f.Open(o->path);
         if (!f.IsOpen()) return 0;
         u32 version;
@@ -140,7 +140,7 @@ extern "C" u8 fn_8023ee1c(O *o) {
         fn_8007bad8("\nReplay system: loaded replay from '%s' - checkpoint %d\n\n", o->path, D_803a7b14.x1c);
     }
     {
-        File f;
+        PackedFile f;
         f.Open(o->checkPath);
         if (f.IsOpen()) {
             int size = Read32(&f);

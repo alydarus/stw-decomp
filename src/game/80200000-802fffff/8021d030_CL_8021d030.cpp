@@ -22,23 +22,23 @@ static const char *const pre_80306be8[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "GC_HW2_Release_Prefix.h"
 };
-/* E: 0x40-byte entry with constructor and destructor; v24..v2c start as -1 (address names) */
-struct E { char pad0[0x20]; int id; int v24; int v28; int v2c; char pad30[0x10]; E(); ~E(); };
-struct Pool { int cap; int cnt; E *arr; E **ptrs; };
+/* E_8021d9f4: 0x40-byte entry with constructor and destructor; v24..v2c start as -1 (address names) */
+struct E_8021d9f4 { char pad0[0x20]; int id; int v24; int v28; int v2c; char pad30[0x10]; E_8021d9f4(); ~E_8021d9f4(); };
+struct Pool { int cap; int cnt; E_8021d9f4 *arr; E_8021d9f4 **ptrs; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_803399b0[];
 void fn_80268d78(void *);
 void fn_8021d030(Pool *t, int n) {
-    unsigned c; int i; E *e;
+    unsigned c; int i; E_8021d9f4 *e;
     t->cap = n;
     t->cnt = 0;
     c = t->cap;
     if (t->arr) { delete[] t->arr; t->arr = 0; }
-    if (c) t->arr = new (D_803399b0, "GC_HW2_Release_Prefix.h", 0x38, 4) E[c];
+    if (c) t->arr = new (D_803399b0, "GC_HW2_Release_Prefix.h", 0x38, 4) E_8021d9f4[c];
     c = t->cap;
     if (t->ptrs) { fn_80268d78(t->ptrs); t->ptrs = 0; }
-    if (c) t->ptrs = (E **)operator new(c << 2, D_803399b0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    if (c) t->ptrs = (E_8021d9f4 **)operator new(c << 2, D_803399b0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < t->cap; i++) {
         e = &t->arr[i];
         e->id = i;

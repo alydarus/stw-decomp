@@ -6,13 +6,13 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" float sda2_m7eb8;
-struct Base {
+struct Base_80311958 {
     u16 h0;
     char p2[2];
     int x4;
     int x8;
-    virtual ~Base();    /* first slot of every class table of this family */
-    Base(int a) {
+    virtual ~Base_80311958();    /* first slot of every class table of this family */
+    Base_80311958(int a) {
         h0 = __rlwimi(h0, 0, 13, 18, 18);
         h0 = __rlwimi(h0, 0, 12, 19, 19);
         h0 = __rlwimi(h0, 1, 11, 20, 20);
@@ -22,16 +22,16 @@ struct Base {
         x8 = 5;
     }
 };
-struct D : Base {
+struct D_803118b8 : Base_80311958 {
     float f10;
     char p14[8];
     u8 b1c;
-    D(int a, void *b, float f);
-    virtual ~D();    /* 0x80017db0; class table 0x803118b8 */
+    D_803118b8(int a, void *b, float f);
+    virtual ~D_803118b8();    /* 0x80017db0; class table 0x803118b8 */
 
 };
-extern "C" void fn_80017338(D *, void *, float);
-D::D(int a, void *b, float f) : Base(a) {
+extern "C" void fn_80017338(D_803118b8 *, void *, float);
+D_803118b8::D_803118b8(int a, void *b, float f) : Base_80311958(a) {
     float c;
     f10 = f;
     c = sda2_m7eb8;

@@ -2,13 +2,13 @@
 //CPP
 #include "match/ctx.h"
 
-struct Base {
-    virtual ~Base();
+struct Base_8031c3d0 {
+    virtual ~Base_8031c3d0();
     virtual void update();
-    Base() {}
+    Base_8031c3d0() {}
 };
 
-struct Queue : Base {
+struct Queue : Base_8031c3d0 {
     char pad[0x10];
     int capacity;
     int headId;

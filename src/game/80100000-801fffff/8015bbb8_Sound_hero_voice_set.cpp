@@ -266,16 +266,16 @@ static const char *earlierText[253] = {
     "Allocated memory for sound.\012",
     "game_sound_system.cpp",
 };
-/* command queue; constructor 0x80204a78 and destructor 0x80204ac8 are in another unit */
-struct Queue {
+/* the sounds of a character's animations (game_sound_character_anim.cpp: constructor 0x80204a78, destructor 0x80204ac8) */
+struct AnimSounds {
     char p0[0x1c];
 };
 struct QueueSet {    /* constructor in 0x8015f7dc, destructor 0x8015bb28 */
-    Queue castor, pollux, elektra, spartan;
+    AnimSounds castor, pollux, elektra, spartan;
     void Load();
 };
-extern "C" void fn_80204c28(Queue *, const char *name);
-extern "C" void fn_80204d8c(Queue *);
+extern "C" void fn_80204c28(AnimSounds *, const char *name);
+extern "C" void fn_80204d8c(AnimSounds *);
 void QueueSet::Load() {
     fn_80204c28(&castor, "CASTOR");
     fn_80204c28(&pollux, "POLLUX");

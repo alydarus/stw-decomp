@@ -7,13 +7,13 @@ struct Vector {
     f32 x, y, z, w;
     void Set(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
 };
-struct Entry {
+struct Entry_800e501c {
     int x0[19];
-    Entry();     /* 0x800e501c, empty */
-    ~Entry();    /* 0x800e4fe0 */
+    Entry_800e501c();     /* 0x800e501c, empty */
+    ~Entry_800e501c();    /* 0x800e4fe0 */
 };
 struct EntrySet {
-    Entry entry[304];
+    Entry_800e501c entry[304];
     EntrySet() {}
 };
 /* the object of 800e3b88 and 800e3bf4 */

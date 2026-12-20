@@ -6,12 +6,12 @@
 struct X { char p[6]; unsigned short h6; };
 extern void fa(Owner *);
 extern void fb(Owner *);
-struct D : Activity {
+struct D_80311718 : Activity {
     X *x; int h;
     virtual void d0();
-    D(Owner *o, X *p, int st, unsigned char b);
+    D_80311718(Owner *o, X *p, int st, unsigned char b);
 };
-D::D(Owner *o, X *p, int st, unsigned char b) : Activity(o, 0x36) {
+D_80311718::D_80311718(Owner *o, X *p, int st, unsigned char b) : Activity(o, 0x36) {
     x = 0;
     if (st >= 0xf5 && st <= 0xff) fa(o);
     else if (st == 0x100) fb(o);

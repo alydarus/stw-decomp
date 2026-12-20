@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 /* owns one block of memory */
-struct Owner {
+struct Owner_80061268 {
     int *p;
-    ~Owner();
+    ~Owner_80061268();
 };
-Owner::~Owner() {
+Owner_80061268::~Owner_80061268() {
     if (p) {
         delete[] p;
         p = 0;

@@ -52,15 +52,15 @@ struct Record {
     int x7c, x80, x84;
     float x88;
 };
-class Object {
+class Object_802345c8 {
 public:
     char p0[0x4c];
-    Object();    /* 0x802345c8 */
+    Object_802345c8();    /* 0x802345c8 */
     void setup(const Setup &s);    /* 0x8023468c */
 };
-extern "C" Object *fn_8027109c(void *, Record **record) {
+extern "C" Object_802345c8 *fn_8027109c(void *, Record **record) {
     Record *r = *record;
-    Object *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object;
+    Object_802345c8 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_802345c8;
     Setup s;
     s.x0 = r->x38;
     s.x10 = r->x44;

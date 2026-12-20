@@ -16,7 +16,7 @@ struct M18 { char p[8]; ~M18() { fn_8006b8d0(this); } };
 struct M20 { char p[8]; ~M20() { fn_8006b834(this); } };
 struct M28 { char p[8]; ~M28() { fn_8006b798(this); } };
 struct Arr { void *p; int a; unsigned n; ~Arr() { while (n != 0) n--; fn_80268d78(p); } };
-struct X { char p[0x34]; ~X(); };
+struct Parser { char p[0x34]; ~Parser(); };
 struct B { char p[8]; ~B() { fn_80063de4(this); } };
 struct O : Base {
     M0c m0c;
@@ -26,7 +26,7 @@ struct O : Base {
     char pad[0x3ef0 - 0x30];
     Arr a3ef0;
     Arr a3efc;
-    X x3f08;
+    Parser x3f08;
     B b3f3c;
     B b3f44;
     ~O();

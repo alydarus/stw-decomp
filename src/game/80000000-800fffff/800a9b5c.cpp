@@ -5,7 +5,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 struct F {
     F();
     ~F();
@@ -26,11 +26,11 @@ struct F {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) read((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }

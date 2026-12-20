@@ -10,12 +10,12 @@ struct L : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50;
     L() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
     virtual ~L(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
-struct D : L {
+struct D_80312fb0 : L {
     char p54[0xc]; int x60; u8 b64;
-    D();
-    virtual ~D();
+    D_80312fb0();
+    virtual ~D_80312fb0();
 };
-D::D() {
+D_80312fb0::D_80312fb0() {
     x60 = 0;
     b64 = 0;
     v94();

@@ -1,16 +1,25 @@
-/* 8000ba74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000ba74 */
+/* 8000ba74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__10PackedFileFv */
 //CPP
 #include "match/ctx.h"
 
-#include "match/ctx.h"
-
 #pragma exceptions off
+/* PackedFile: ctor 8000ba54, Close 8000bbc8, vtable 803115f0 (layout as in exact 8000b0e8). Its destructor closes an
+   open file record and gives the record back to the free list; the deleting form frees the object (80268d78). */
+typedef unsigned short u16;
 typedef unsigned int u32;
+typedef unsigned char u8;
 extern "C" void *fn_80268b30(u32, char *, char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" char D_803115d0[], D_802df550[], D_803115f0[];
+extern "C" char D_803115d0[], D_802df550[];
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115d0, D_802df550 + 0x19c, 0x38, 4); }
-struct T { char p[0x34]; u32 x34; char p38[0x4c - 0x38]; u32 x4c; };
+inline void operator delete(void *p) { fn_80268d78(p); }
+struct PackFile;
+struct FileRecord {
+    char p0[0x34];
+    void *handle;
+    char p38[0x4c - 0x38];
+    PackFile *pack;
+};
 template <class E> struct Vec {
     E *arr;
     u32 cap;
@@ -30,24 +39,20 @@ template <class E> struct Vec {
         arr[n++] = t;
     }
 };
-extern "C" Vec<T *> D_8034da9c;
-struct O {
-    T *x0;
-    char p4[0x1c - 4];
-    virtual void d0();
-    virtual void d1();
-    virtual void v2();
+extern "C" Vec<FileRecord *> D_8034da9c;    /* free file records */
+struct FileState {
+    FileRecord *record;
+    char p4[0x1c - 0x4];
 };
-extern "C" O *fn_8000ba74(O *o, short f);
-O *fn_8000ba74(O *o, short f) {
-    if (o) {
-        *(char **)((char *)o + 0x1c) = D_803115f0;
-        if (o->x0) {
-            if (o->x0->x34 || o->x0->x4c) o->v2();
-            D_8034da9c.push(o->x0);
-            o->x0 = 0;
-        }
-        if (f > 0) fn_80268d78(o);
+struct PackedFile : FileState {
+    virtual ~PackedFile();
+    virtual u8 Open(const u16 *);
+    virtual u8 Close();
+};
+PackedFile::~PackedFile() {
+    if (record) {
+        if (record->handle || record->pack) Close();
+        D_8034da9c.push(record);
+        record = 0;
     }
-    return o;
 }

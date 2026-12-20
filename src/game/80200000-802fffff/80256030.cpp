@@ -4,7 +4,7 @@
 
 extern char D_80361bf8[];
 extern "C" int fn_80076740(void *, int, int);
-struct O {
+struct O_8033d900 {
     virtual void a0();
     virtual void a1();
     virtual void a2();
@@ -12,9 +12,9 @@ struct O {
     virtual void s18();
     virtual void s1c();
     int x4, x8, xc, x10;
-    O(int a, int b, int c);
+    O_8033d900(int a, int b, int c);
 };
-O::O(int a, int b, int c) {
+O_8033d900::O_8033d900(int a, int b, int c) {
     x4 = fn_80076740(D_80361bf8, b, 0);
     x8 = fn_80076740(D_80361bf8, c, 0);
     xc = 0;

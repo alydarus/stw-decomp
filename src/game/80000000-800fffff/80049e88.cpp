@@ -46,10 +46,10 @@ inline double sqrt(double x)
     return 0.0;
 }
 
-struct Obj {
+struct Obj_8004a0f4 {
     u8 x0[0x18c];
-    Obj();
-    ~Obj();
+    Obj_8004a0f4();
+    ~Obj_8004a0f4();
 };
 
 static H16 sda_m7780(0x7fff);
@@ -58,5 +58,5 @@ static M44 D_8034fec0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f
 static RGB5A1 D_8034ff00[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static f32 sda_m7778 = -(f32)sqrt(720.0);
 static f32 sda_m7774 = -(f32)sqrt(360.0);
-static Obj D_8034ff18;
-static Obj D_803500b0[5];
+static Obj_8004a0f4 D_8034ff18;
+static Obj_8004a0f4 D_803500b0[5];

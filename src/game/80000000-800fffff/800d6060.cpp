@@ -43,21 +43,21 @@ struct W { void *vp; char p4[0x10]; void *x14; u32 x18; };
 struct Mn { void *vp; void *x4; int x8; };
 struct Menu { char p[0x2c]; Menu(void *parent, void **a, u8 n); };
 struct Menu2 { char p[0x34]; Menu2(void *parent); };
-struct Base { Base() {} virtual ~Base(); };
-struct A14 : Base { char p4[0x10]; virtual ~A14(); A14() { } };
-struct B20 : Base { virtual ~B20(); char p4[0x10]; float x14; int x18; int x1c; B20() { x1c = -1; x14 = 18.0f; x18 = 0; } };
-struct L40 : Base { virtual ~L40(); char p4[0x18]; int x1c; u8 x20; char p21[3]; M m24; u8 x2c; char p2d[0x13];
+struct Base_8031c3d0 { Base_8031c3d0() {} virtual ~Base_8031c3d0(); };
+struct A14 : Base_8031c3d0 { char p4[0x10]; virtual ~A14(); A14() { } };
+struct B20 : Base_8031c3d0 { virtual ~B20(); char p4[0x10]; float x14; int x18; int x1c; B20() { x1c = -1; x14 = 18.0f; x18 = 0; } };
+struct L40 : Base_8031c3d0 { virtual ~L40(); char p4[0x18]; int x1c; u8 x20; char p21[3]; M m24; u8 x2c; char p2d[0x13];
     L40(int n) { fn_800d88e0(&m24, n, "UI option scroll box items"); x1c = 0xc0; x20 = 0; x2c = 0; } };
-struct Btn : Base { virtual ~Btn(); char p4[0x10]; u8 x14; char p15[3]; int x18; int x1c; void *x20;
+struct Btn : Base_8031c3d0 { virtual ~Btn(); char p4[0x10]; u8 x14; char p15[3]; int x18; int x1c; void *x20;
     Btn(int t, u8 f, void (*cb)(void)) { x18 = t; x14 = f; x1c = -1; x20 = (void *)cb; } };
-struct C4c : Base { virtual ~C4c(); char p4[0x18]; int x1c; int x20; char *x24; u8 x28; u8 x29; char p2a[0x12]; int x3c; int x40;
+struct C4c : Base_8031c3d0 { virtual ~C4c(); char p4[0x18]; int x1c; int x20; char *x24; u8 x28; u8 x29; char p2a[0x12]; int x3c; int x40;
     u8 b44 : 1; u8 r44 : 7; char p45[3]; int x48;
     C4c(int t, int k) {
         x24 = D_803a7ed0 + k; x3c = 0; x40 = 0; b44 = 0; x48 = 0; x1c = t; x20 = -1; x28 = 0xff; x29 = 0x11;
         ld(fn_80159a54(0x5a, 0));
     }
     void ld(void *r) { if (r) fn_8017fd78(&x3c, r); } };
-struct C38 : Base { virtual ~C38(); char p4[0x18]; int x1c; int x20; void *x24; int x28; u8 x2c; char p2d[3]; char *x30; char p34[4];
+struct C38 : Base_8031c3d0 { virtual ~C38(); char p4[0x18]; int x1c; int x20; void *x24; int x28; u8 x2c; char p2d[3]; char *x30; char p34[4];
     C38(int t, int k, int *v, u8 m) { x30 = D_803a7ed0 + k; x1c = t; x24 = v; x2c = m; x20 = -1; x28 = -1; } };
 struct O {
     void *x0; void *x4; void *x8; void *xc; void *x10; void *x14; void *x18; void *x1c; void *x20; void *x24; void *x28; void *x2c;

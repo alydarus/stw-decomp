@@ -31,7 +31,7 @@ inline void *operator new[](size_t s) { return fn_80268b30(s, D_80330590, "GC_HW
 struct A { virtual void v0(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
 struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
-struct D : L1 {
+struct D_803305ac : L1 {
     char p20[8];
     char *x28, *x2c, *x30, *x34, *x38, *x3c, *x40, *x44;
     int x48, x4c, x50, x54, x58;
@@ -40,9 +40,9 @@ struct D : L1 {
     int x64;
     char p68[4];
     u8 x6c;
-    D(); virtual ~D();
+    D_803305ac(); virtual ~D_803305ac();
 };
-D::D() {
+D_803305ac::D_803305ac() {
     x5c = 0;
     x64 = 0;
     x28 = new char[0x14];

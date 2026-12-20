@@ -30,9 +30,9 @@ static const char *earlierText[9] = {
     "ladder indices",
 };
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_80317550, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Element {
+struct Element_80076478 {
     char p0[0xc];
-    Element();    /* 0x80076478 */
+    Element_80076478();    /* 0x80076478 */
 };
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -44,4 +44,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_800760cc(Array<Element> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void fn_800760cc(Array<Element_80076478> *a, u32 n, const char *name) { a->Allocate(n, name); }

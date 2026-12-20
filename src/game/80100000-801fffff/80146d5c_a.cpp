@@ -7,13 +7,13 @@ struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 struct S { char p[0x128]; float f[4]; };
 struct T { char p[0x5c]; Obj *o; };
 struct GA { char p[0x3c]; void *f; }; struct GB { char p[0x24]; void *f; };
-extern char gB[]; extern GA gA; extern GB gB2;
+extern char gB_803a87cc[]; extern GA gA_803c2850; extern GB gB2;
 void pre(T *, int);
 void fn_80146d5c(T *t, int a, S *s) {
   float v[4]; char buf[0x20];
-  gB[0] = 0;
+  gB_803a87cc[0] = 0;
   pre(t, 8);
   v[0] = s->f[0]; v[1] = s->f[1]; v[2] = s->f[2]; v[3] = s->f[3];
-  gA.f = s; gB2.f = s;
+  gA_803c2850.f = s; gB2.f = s;
   t->o->v22(v, buf, 0.0f);
 }

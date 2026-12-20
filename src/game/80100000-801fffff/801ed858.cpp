@@ -2,36 +2,55 @@
 //CPP
 #include "match/ctx.h"
 
+/* Constructor of Obj_8004a0f4 (destructor 8004a0f4): the static initialiser 80049e88 builds one at 8034ff18 and five at
+   803500b0. Base part 801eddd4; five records at +0x3c (80039c44 / 80014400) and eight at +0x80 (801ed918 / 8004a170);
+   ends with 801ed9a8. */
 typedef unsigned char u8;
 typedef unsigned short u16;
-extern "C" char D_80039c44[];
-extern "C" char D_80014400[];
-extern "C" char D_801ed918[];
-extern "C" char D_8004a170[];
-extern "C" void fn_801eddd4(void *);
 extern "C" void fn_801ed9a8(void *);
-extern "C" void fn_802c3060(char *, char *, char *, int, int);
 struct F { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
-struct O {
-    char p0[0x18]; u16 s18, s1a; u8 b1c; char p1d[3]; int x20, x24, x28; F f2c; char p2d[3]; int x30; char p34[8];
-    char A[0x28]; char p64[4]; int x68, x6c; char p70[0x7c - 0x70]; F f7c; char p7d[3]; char B[0xe0];
+struct Cleared { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; Cleared() { a = 0; } };
+struct Base_801eddd4 {
+    char p0[0x18];
+    Base_801eddd4();
 };
-static inline O *body(O *o) {
-    fn_801eddd4(o);
-    o->x24 = 0;
-    o->x28 = 0;
-    o->f2c.a = 0;
-    o->x30 = 0;
-    fn_802c3060(o->A, D_80039c44, D_80014400, 8, 5);
-    fn_802c3060(o->B, D_801ed918, D_8004a170, 0x1c, 8);
-    o->s18 = 0;
-    o->s1a = 0;
-    o->b1c = 0;
-    o->x20 = 0;
-    o->f7c.b = 0;
-    o->x6c = -1;
-    o->x68 = -1;
-    fn_801ed9a8(o);
-    return o;
+struct Item_80014400 {
+    char p[8];
+    Item_80014400();
+    ~Item_80014400();
+};
+struct Elem_8004a170 {
+    char p[0x1c];
+    Elem_8004a170();
+    ~Elem_8004a170();
+};
+struct Slots {
+    Elem_8004a170 e[8];
+};
+struct Obj_8004a0f4 : Base_801eddd4 {
+    u16 s18, s1a;
+    u8 b1c;
+    int x20, x24, x28;
+    Cleared f2c;
+    int x30;
+    char p34[8];
+    Item_80014400 a[5];
+    char p64[4];
+    int x68, x6c;
+    char p70[0x7c - 0x70];
+    F f7c;
+    char p7d[3];
+    Slots b;
+    Obj_8004a0f4();
+    ~Obj_8004a0f4();
+};
+Obj_8004a0f4::Obj_8004a0f4() : x24(0), x28(0), x30(0) {
+    s18 = 0;
+    s1a = 0;
+    b1c = 0;
+    x20 = 0;
+    f7c.b = 0;
+    x6c = -1;
+    x68 = -1;
+    fn_801ed9a8(this);
 }
-extern "C" O *fn_801ed858(O *o) { return body(o); }

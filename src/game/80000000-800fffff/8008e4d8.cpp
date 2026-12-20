@@ -62,13 +62,13 @@ struct ListC {
     ~ListC() { fn_800761dc(this); }
 };
 
-struct Elem {
+struct Elem_8008d920 {
     u8 x0[8];
-    Elem();
+    Elem_8008d920();
 };
 
 struct Pool {
-    Elem x0[0x400];
+    Elem_8008d920 x0[0x400];
     u8 x2000[0xaac];
 };
 

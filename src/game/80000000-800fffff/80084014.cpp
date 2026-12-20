@@ -5,12 +5,12 @@
 #include "match/G2/act3.h"
 extern void fa(void *);
 extern void fh(V4 *);
-struct D : Activity {
+struct D_803181f8 : Activity {
     unsigned char x10; V4 v;
     virtual void d0();
-    D(Owner *o, const V4 *p);
+    D_803181f8(Owner *o, const V4 *p);
 };
-D::D(Owner *o, const V4 *p) : Activity(o, 0xca) {
+D_803181f8::D_803181f8(Owner *o, const V4 *p) : Activity(o, 0xca) {
     bf().b2 = 0;
     bf().b1 = 0;
     v = *p;

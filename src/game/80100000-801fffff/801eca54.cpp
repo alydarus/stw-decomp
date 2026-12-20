@@ -16,11 +16,11 @@ static inline Mt *mat(Pp *p) {
     if (i >= p->x188->n) i = p->x188->x624;
     return &p->x18c[i];
 }
-struct D : Activity {
+struct D_80331854 : Activity {
     int x10; Pp *x14; int x18; unsigned char x1c; char p1d[0x2c - 0x1d]; V4 x2c; int x3c; unsigned char x40;
-    D(Owner *o, Pp *p); virtual void d0();
+    D_80331854(Owner *o, Pp *p); virtual void d0();
 };
-D::D(Owner *o, Pp *p) : Activity(o, 170) {
+D_80331854::D_80331854(Owner *o, Pp *p) : Activity(o, 170) {
     o->f30c.b4 = 1;
     bf().b1 = 1;
     bf().b2 = 0;
@@ -43,4 +43,4 @@ D::D(Owner *o, Pp *p) : Activity(o, 170) {
     x10 = -1;
     loop(o, 0xcd);
 }
-void use_d(Owner *o, Pp *p) { new D(o, p); }
+void use_d(Owner *o, Pp *p) { new D_80331854(o, p); }

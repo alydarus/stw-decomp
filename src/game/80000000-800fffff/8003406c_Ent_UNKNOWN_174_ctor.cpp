@@ -20,9 +20,9 @@ struct C3 : C2 {
         for (signed char i = 0; i < 6; i++) { a2c[i] = 1; b44[i] = 0; }
     }
 };
-struct D : C3 {
+struct D_803130fc : C3 {
     char p54[4]; unsigned char f58;
     virtual void f4();
-    D();
+    D_803130fc();
 };
-D::D() { f58 = 0; }
+D_803130fc::D_803130fc() { f58 = 0; }

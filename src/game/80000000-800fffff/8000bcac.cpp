@@ -32,7 +32,7 @@ struct R {
 };
 extern "C" u32 fn_8000e8a0(const u32 *, const u32 *);
 extern "C" u32 fn_8000a61c(char *, u32, R *);
-extern "C" void fn_8007c25c(char *, u32, u32);
+extern "C" void CopyBytes(char *, u32, u32);
 extern "C" u32 fn_8000bcac(S *o, char *dst, u32 n);
 u32 fn_8000bcac(S *o, char *dst, u32 n) {
     R *r;
@@ -48,7 +48,7 @@ u32 fn_8000bcac(S *o, char *dst, u32 n) {
         avail = o->v5() ? o->x8 - o->x14 : 0;
         want = n;
         res = fn_8000e8a0(&want, &avail);
-        fn_8007c25c(dst, o->x4, res);
+        CopyBytes(dst, o->x4, res);
         o->x14 += res;
         return res;
     }
@@ -70,11 +70,11 @@ u32 fn_8000bcac(S *o, char *dst, u32 n) {
                 t = o->x0->x4c;
                 if (t->x14 + n >= t->x8) {
                     k = t->x8 - t->x14;
-                    fn_8007c25c(dst, t->x14, k);
+                    CopyBytes(dst, t->x14, k);
                     t->x14 += k;
                     if (n != k) k += t->v4(dst + k, n - k);
                 } else {
-                    fn_8007c25c(dst, t->x14, n);
+                    CopyBytes(dst, t->x14, n);
                     t->x14 += n;
                     k = n;
                 }

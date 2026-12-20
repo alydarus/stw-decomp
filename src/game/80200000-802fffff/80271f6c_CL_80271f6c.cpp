@@ -33,16 +33,16 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T { char pad0[0x4c]; T(); };
+struct T_8017d384 { char pad0[0x4c]; T_8017d384(); };
 struct V { int v[12]; };
 extern u8 sda13_m6ffc;
 u8 fn_80177ee4(int);
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8017d448(T *, V *);
-T *fn_80271f6c(char *self, char **argp) {
+void fn_8017d448(T_8017d384 *, V *);
+T_8017d384 *fn_80271f6c(char *self, char **argp) {
     char *s = *argp;
-    T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T;
+    T_8017d384 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8017d384;
     V v;
     v.v[0] = *(int *)(s + 0x38);
     if (fn_80177ee4(v.v[0])) sda13_m6ffc++;

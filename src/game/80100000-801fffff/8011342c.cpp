@@ -38,6 +38,6 @@ template <class T> struct Pool {
 struct P4 { int a; };
 struct M0 { int x; M0(); ~M0(); };
 
-struct E { M0 m; Pool<P4> a, b, c; int arr[10]; int x68; virtual void f(); E() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
+struct E_80322dbc { M0 m; Pool<P4> a, b, c; int arr[10]; int x68; virtual void f(); E_80322dbc() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
 /* one caller, so that the compiler writes the member function out */
-E *Use(Pool<E> *p) { return p->alloc(); }
+E_80322dbc *Use(Pool<E_80322dbc> *p) { return p->alloc(); }

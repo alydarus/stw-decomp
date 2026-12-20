@@ -23,7 +23,7 @@ struct Palette {
     Colour green, blue, red, cyan, white;
     Palette() : green(0, 255, 0), blue(0, 0, 255), red(255, 0, 0), cyan(0, 255, 255), white(255, 255, 255) {}
 };
-struct Grid {
+struct Grid_8020d9e8 {
     u16 x0, x2;
     char x4[0xa0];
     u16 slot[16];
@@ -40,7 +40,7 @@ struct Grid {
         x2 = 0;
         for (int i = 0; i < 16; i++) slot[i] = 0;
     }
-    Grid() {
+    Grid_8020d9e8() {
         Reset();
         x16c = 0;
         x178 = 0;
@@ -50,7 +50,7 @@ struct Grid {
         x164 = 0;
         x168 = 0;
     }
-    ~Grid();   /* fn_8020d9e8 */
+    ~Grid_8020d9e8();   /* fn_8020d9e8 */
 };
 struct Counter { int n; Counter() : n(0) {} };
 /* shared header statics */
@@ -58,5 +58,5 @@ Half g1(0x7fff);
 Half g2(0x4000);
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
-static Grid go;
+static Grid_8020d9e8 go;
 Counter gs;

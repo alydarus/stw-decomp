@@ -4,11 +4,11 @@
 
 #include "match/G3/act.h"
 extern "C" void fn_8001e704(void *, void *);
-struct D : Activity {
+struct D_8033187c : Activity {
     virtual void d0();
-    D(Owner *o, float yaw, void *arg);
+    D_8033187c(Owner *o, float yaw, void *arg);
 };
-D::D(Owner *o, float yaw, void *arg) : Activity(o, 0xaf) {
+D_8033187c::D_8033187c(Owner *o, float yaw, void *arg) : Activity(o, 0xaf) {
     o->f30c.b4 = 1;
     o->f236.b5 = 1;
     o->f234.b0 = 1;

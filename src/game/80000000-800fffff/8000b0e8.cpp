@@ -61,7 +61,7 @@ extern "C" FR *fn_8000af3c(void);
 extern "C" E *fn_8000d31c(void *, K *);
 extern "C" char *fn_8000e8bc(char **, char **);
 extern "C" u32 fn_8000a61c(char *, int, FR *);
-extern "C" void fn_8007c25c(void *, const void *, int);
+extern "C" void CopyBytes(void *, const void *, int);
 extern "C" char *fn_80075154(void *);
 extern "C" int fn_8029e360(char *);
 extern "C" int fn_8029e654(int, FR *);
@@ -115,11 +115,11 @@ static inline int rdx(PK *s, char *dst, u32 n) {
     u32 avail;
     if (s->cur + n >= s->end) {
         avail = s->end - s->cur;
-        fn_8007c25c(dst, s->cur, avail);
+        CopyBytes(dst, s->cur, avail);
         s->cur += avail;
         if (n != avail) avail += s->read(dst + avail, n - avail);
     } else {
-        fn_8007c25c(dst, s->cur, n);
+        CopyBytes(dst, s->cur, n);
         s->cur += n;
         avail = n;
     }

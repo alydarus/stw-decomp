@@ -62,12 +62,12 @@ struct Activity {
     virtual void v0();
     Activity(A *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(i) {}
 };
-struct D : Activity {
+struct D_80323a24 : Activity {
     float x10; int x14; signed char x18;
-    D(A *a, u8 b, unsigned m);
+    D_80323a24(A *a, u8 b, unsigned m);
     virtual void v0();
 };
-D::D(A *a, u8 b, unsigned m) : Activity(a, 0x99) {
+D_80323a24::D_80323a24(A *a, u8 b, unsigned m) : Activity(a, 0x99) {
     float w;
     a->x30c.a0 = 1;
     a->x308.a2 = 0;
@@ -100,4 +100,4 @@ D::D(A *a, u8 b, unsigned m) : Activity(a, 0x99) {
         setState(a, fn_80206120(&sda_m6630, 2) + 0xc5, 5);
     }
 }
-void use_d(A *a, u8 b, unsigned m) { new D(a, b, m); }
+void use_d(A *a, u8 b, unsigned m) { new D_80323a24(a, b, m); }

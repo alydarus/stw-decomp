@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 /* Waypoint loader (OLFS\\WAYPTS3D.PT2). Sw masks before it shifts: only that spelling leaves the DOL's stwbrx stores
    (0x80075a88, 0x80075a94); shift-first gives 56.4. String table is the unit's real pool, DOL 802ef8b8. */
 /* buffered file reader (vtable D_803115f0, destructor 8000ba74) */
@@ -25,8 +25,8 @@ struct FileBase {
         x18 = 0;
     }
 };
-struct File : FileBase {
-    ~File();
+struct PackedFile : FileBase {
+    ~PackedFile();
     virtual void v0();
     virtual u8 Open(char *name, int mode);
     virtual void v2();
@@ -43,11 +43,11 @@ struct File : FileBase {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) ReadRaw((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -72,7 +72,7 @@ Level *fn_80075154(char *);
 char *strcat(char *, const char *);
 void *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
-void *fn_800054f4(void *, const void *, u32);
+void *memcpy(void *, const void *, u32);
 void fn_8007bad8(const char *, ...);
 void fn_8007627c(Waypoint **, int, char *);
 void fn_80076140(void *, int, char *);
@@ -119,7 +119,7 @@ static const char *const pre_802ef8b8[] = {
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) ;
 }
-static inline void OpenFile(File *f, const char *path) {
+static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
@@ -140,7 +140,7 @@ extern "C" void fn_80075524(void) {
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
     else scpy(path, "");
     strcat(path, "OLFS\\WAYPTS3D.PT2");
-    File file;
+    PackedFile file;
     OpenFile(&file, path);
     file.Read(&size, 4);
     file.Read(&off, 4);
@@ -161,7 +161,7 @@ extern "C" void fn_80075524(void) {
         file.Read(p, sz);
         if (sz - off) {
             sda_m7340 = fn_80268b30(sz - off, D_80317550, "a_star_load.cpp", 0xd5, 0x40);
-            fn_800054f4(sda_m7340, (char *)p + off, sz - off);
+            memcpy(sda_m7340, (char *)p + off, sz - off);
         }
         count = p[3];
         sda_m74c8 = p[4];

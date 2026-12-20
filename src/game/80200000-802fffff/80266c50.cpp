@@ -25,18 +25,18 @@ inline void *operator new(size_t s) { return operator new(s, D_8033e280, "GC_HW2
 inline void *operator new[](size_t s) { return operator new(s, D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 struct E { char b[0x84]; };
-struct Blk {
+struct Blk_80266fe0 {
     E *data;
-    Blk *next;
-    Blk *prev;
+    Blk_80266fe0 *next;
+    Blk_80266fe0 *prev;
     u32 cap;
     u32 used;
-    Blk(u32 n);
+    Blk_80266fe0(u32 n);
     E *fn_80266c50();
     E *Alloc(u32 n) { return (E *)new char[(n * sizeof(E) + 3) & ~3]; }
 };
 
-inline Blk::Blk(u32 n) {
+inline Blk_80266fe0::Blk_80266fe0(u32 n) {
     next = 0;
     prev = 0;
     cap = n ? n : 8;
@@ -44,14 +44,14 @@ inline Blk::Blk(u32 n) {
     data = Alloc(cap);
 }
 
-inline E *Blk::fn_80266c50() {
+inline E *Blk_80266fe0::fn_80266c50() {
     if (used < cap) return &data[used++];
     if (!next) {
-        next = new Blk(cap * 2);
+        next = new Blk_80266fe0(cap * 2);
         next->prev = this;
     }
     return next->fn_80266c50();
 }
 
-E *dummy_get(Blk *b) { return b->fn_80266c50(); }
+E *dummy_get(Blk_80266fe0 *b) { return b->fn_80266c50(); }
 

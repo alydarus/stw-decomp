@@ -55,15 +55,15 @@ struct Record {
     int p50;
     int x54, x58, x5c, x60, x64;
 };
-class Object {
+class Object_8022fa30 {
 public:
     char p0[0xbc];
-    Object();    /* 0x8022fa30 */
+    Object_8022fa30();    /* 0x8022fa30 */
     void setup(const Setup &s);    /* 0x8022fb8c */
 };
-extern "C" Object *fn_802711d0(Loader *loader, Record **record) {
+extern "C" Object_8022fa30 *fn_802711d0(Loader *loader, Record **record) {
     Record *r = *record;
-    Object *o = new Object;
+    Object_8022fa30 *o = new Object_8022fa30;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x18;

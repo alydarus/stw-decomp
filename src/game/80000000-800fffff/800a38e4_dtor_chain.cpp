@@ -17,13 +17,13 @@ struct Mid : Activity {
         }
     }
 };
-struct Der : Mid {
+struct Der_8031bc34 : Mid {
     virtual void v1();    /* 0x800a36a0 */
     virtual void v2();    /* 0x800a3774 */
-    ~Der() {
+    ~Der_8031bc34() {
         f1(o);
         o->mode = 0;
         o->x->f6 = 0;
     }
 };
-extern "C" Der *fn_800a38e4(Der *p) { p->Der::~Der(); return p; }
+extern "C" Der_8031bc34 *fn_800a38e4(Der_8031bc34 *p) { p->Der_8031bc34::~Der_8031bc34(); return p; }

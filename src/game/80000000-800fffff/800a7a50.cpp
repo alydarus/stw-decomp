@@ -4,13 +4,13 @@
 
 #include "match/G2/act3.h"
 struct X { char p[0x15c]; float a; char p2[0x164 - 0x160]; V4 v; };
-struct D : Activity {
+struct D_8031bb6c : Activity {
     X *x10;
     virtual void d0();
-    D(Owner *o, X *x);
+    D_8031bb6c(Owner *o, X *x);
     void set(V4 *);
 };
-D::D(Owner *o, X *x) : Activity(o, 0xb9) {
+D_8031bb6c::D_8031bb6c(Owner *o, X *x) : Activity(o, 0xb9) {
     o->f30c.b6 = 1;
     bf().b2 = 0;
     bf().b1 = 0;

@@ -60,11 +60,11 @@ struct Root {
     virtual ~Root();
     Root(A *a, int t) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(t) {}
 };
-struct Mid : Root {
+struct Mid_8031bc48 : Root {
     virtual void v1();
-    Mid(A *a, int t) : Root(a, t) {}
+    Mid_8031bc48(A *a, int t) : Root(a, t) {}
 };
-struct Der : Mid {
+struct Der_8031bc0c : Mid_8031bc48 {
     f32 x10;
     int x14;
     unsigned int x18;
@@ -75,7 +75,7 @@ struct Der : Mid {
     F8 f2c;
     F8 f2d;
     virtual void v1();
-    Der(A *a, int x14, unsigned int x1c, unsigned int x20, int type);
+    Der_8031bc0c(A *a, int x14, unsigned int x1c, unsigned int x20, int type);
     void clr2d() { f2d.a0 = 0; f2d.a1 = 0; f2d.a2 = 0; f2d.a3 = 0; }
     void f4300(unsigned int);
     void f461c();
@@ -105,7 +105,7 @@ static inline M *getm(A *e) {
     if (idx >= e->x188->x4) idx = e->x188->x624;
     return &e->x18c[(u8)idx];
 }
-Der::Der(A *a, int px14, unsigned int px1c, unsigned int px20, int type) : Mid(a, type) {
+Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20, int type) : Mid_8031bc48(a, type) {
     f32 w; /* ORIGINAL READS UNSET VALUE: never written, stored to d.w / q.w by set4 (fix for PC port) */
     V4 d;
     V4 q;

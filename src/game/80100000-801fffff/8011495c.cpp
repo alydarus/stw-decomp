@@ -39,6 +39,6 @@ struct P4 { int a; };
 struct M0 { int x; M0(); ~M0(); };
 
 struct Base { int a, b, c; virtual void f(); Base() : a(0), b(0), c(0) {} };
-struct E : Base { M0 m; Pool<P4> p; virtual void f(); E() {} };
+struct E_803232b0 : Base { M0 m; Pool<P4> p; virtual void f(); E_803232b0() {} };
 /* one caller, so that the compiler writes the member function out */
-E *Use(Pool<E> *p) { return p->alloc(); }
+E_803232b0 *Use(Pool<E_803232b0> *p) { return p->alloc(); }

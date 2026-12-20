@@ -33,15 +33,15 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T { char pad0[0x50]; int m50; char pad1[8]; int m5c; char pad2[8]; int m68, m6c; T(); };
+struct T_80034310 { char pad0[0x50]; int m50; char pad1[8]; int m5c; char pad2[8]; int m68, m6c; T_80034310(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8003443c(T *, int, int);
-void fn_8002ecd4(T *, char *, char *);
-void fn_80172114(int, T *);
-T *fn_80269acc(char *self, char **argp) {
+void fn_8003443c(T_80034310 *, int, int);
+void fn_8002ecd4(T_80034310 *, char *, char *);
+void fn_80172114(int, T_80034310 *);
+T_80034310 *fn_80269acc(char *self, char **argp) {
     char *s = *argp;
-    T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T;
+    T_80034310 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80034310;
     fn_8003443c(o, *(int *)(s + 0x74), *(int *)(s + 0x78));
     o->m50 = *(int *)(s + 0x3c);
     o->m5c = *(int *)(s + 0x70);

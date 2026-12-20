@@ -10,23 +10,23 @@ struct Ow { char p[0x308]; u8 d0:1, d1:1, d2:1, d3:1, d4:1, d5:1, d6:1, d7:1; ch
 struct B1 { char p[0x14]; };
 struct B2 { int y; };
 struct S { char p[0x14]; B2 b2; };
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Ow *x4;
     int x8;
-    virtual ~Base(); virtual void v0();
-    Base(Ow *a) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(0x3f) {}
+    virtual ~Base_80311958(); virtual void v0();
+    Base_80311958(Ow *a) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(0x3f) {}
 };
-struct Mid : Base {
-    Mid(Ow *a) : Base(a) { a->c0 = 1; a->d2 = 0; }
+struct Mid : Base_80311958 {
+    Mid(Ow *a) : Base_80311958(a) { a->c0 = 1; a->d2 = 0; }
     virtual ~Mid(); virtual void v0();
 };
-struct D : Mid {
-    D(Ow *a, S *s, int c);
-    virtual ~D(); virtual void v0();
+struct D_8031c190 : Mid {
+    D_8031c190(Ow *a, S *s, int c);
+    virtual ~D_8031c190(); virtual void v0();
     void init(B2 *, S *, int);
 };
-D::D(Ow *a, S *s, int c) : Mid(a) {
+D_8031c190::D_8031c190(Ow *a, S *s, int c) : Mid(a) {
     if (s) init(&s->b2, s, c);
     else init(0, 0, c);
 }

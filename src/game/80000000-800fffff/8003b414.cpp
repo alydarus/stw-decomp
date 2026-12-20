@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 typedef unsigned long size_t;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 /* Skeleton loader (.bns). Reader class and the ReadHeader shape (second read through its own file pointer, DOL 0x8003b554) come from the
    exact siblings 8003cc60 and 800d9728. Swaps mask before they shift, which keeps the DOL's plain stwbrx. String table = DOL pool 802dfea0. */
 /* buffered file reader (vtable D_803115f0, destructor 8000ba74) */
@@ -21,9 +21,9 @@ struct FileBase {
     char *cur;
     u8 x18;
 };
-struct File : FileBase {
-    File();
-    ~File();
+struct PackedFile : FileBase {
+    PackedFile();
+    ~PackedFile();
     virtual void v0();
     virtual u8 Open(char *name, int mode);
     virtual void v2();
@@ -38,11 +38,11 @@ struct File : FileBase {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) ReadRaw((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -56,11 +56,11 @@ void fn_80007fb4(WStr *, int);
 }
 struct V4 { f32 x, y, z, w; };
 /* one body: rest position, parent, flag (constructor 8003b7d4) */
-struct Body { f32 x, y, z, w; int x10; u8 x14; Body(); void SetPos(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
-struct Skeleton { Body *bodies; int count; int refs; char pc[0x624 - 0xc]; u8 map[0x23]; };
+struct Body_8003b7d4 { f32 x, y, z, w; int x10; u8 x14; Body_8003b7d4(); void SetPos(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
+struct Skeleton { Body_8003b7d4 *bodies; int count; int refs; char pc[0x624 - 0xc]; u8 map[0x23]; };
 struct Rec { f32 x, y, z; u32 parent; };
 void *operator new(size_t, const char *, const char *, int, int);
-extern "C" void fn_8003c8bc(File *, Rec *);
+extern "C" void fn_8003c8bc(PackedFile *, Rec *);
 extern char D_80314788[];
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -84,7 +84,7 @@ static const char *const pre_[] = {
 "bns",
 "GC_HW2_Release_Prefix.h"
 };
-static inline void OpenFile(File *f, const char *path) {
+static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
@@ -92,14 +92,14 @@ static inline void OpenFile(File *f, const char *path) {
 }
 static inline void SwapIn(u32 *p) { *p = ((*p & 0xff000000) >> 24) | ((*p & 0xff0000) >> 8) | ((*p & 0xff00) << 8) | ((*p & 0xff) << 24); }
 static inline u32 Swap(u32 n) { return ((n & 0xff000000) >> 24) | ((n & 0xff0000) >> 8) | ((n & 0xff00) << 8) | ((n & 0xff) << 24); }
-static inline u32 Read32(File *f) {
+static inline u32 Read32(PackedFile *f) {
     u32 v;
     f->Read(&v, 4);
     return v;
 }
 /* file header: returns the version word, then the body count */
-static inline u32 ReadHeader(File *f, int *count) {
-    File *p;
+static inline u32 ReadHeader(PackedFile *f, int *count) {
+    PackedFile *p;
     u32 n;
     u32 ver = Read32(f);
     p = f;
@@ -114,10 +114,10 @@ extern "C" void fn_8003b414(Skeleton *o, char *name) {
     for (i = 0; i < 0x23; i++) o->map[i] = i;
     char path[256];
     copy(copy(path, name) - 4, "bns");
-    File file;
+    PackedFile file;
     OpenFile(&file, path);
     u32 ver = ReadHeader(&file, &o->count);
-    o->bodies = new Body[o->count];
+    o->bodies = new Body_8003b7d4[o->count];
     int j;
     for (j = 0; j < o->count; j++) {
         Rec r;

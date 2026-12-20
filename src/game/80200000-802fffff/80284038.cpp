@@ -9,8 +9,8 @@ extern "C" char D_803af484[], D_803d6c24[];
 extern "C" int fn_80159b1c(int, V4 *);
 extern "C" void fn_8020468c(void *, int, V4 *);
 extern "C" void fn_802012c4(void *, Owner *);
-struct D : Activity { unsigned char x10, x11; char p12[2]; float x14; D(Owner *o); virtual void d0(); };
-D::D(Owner *o) : Activity(o, 206) {
+struct D_8033faac : Activity { unsigned char x10, x11; char p12[2]; float x14; D_8033faac(Owner *o); virtual void d0(); };
+D_8033faac::D_8033faac(Owner *o) : Activity(o, 206) {
     o->f30c.b1 = 1;
     o->f5d0.b3 = 1;
     bf().b1 = 0;
@@ -23,4 +23,4 @@ D::D(Owner *o) : Activity(o, 206) {
     x14 = 2.0f;
     fn_802012c4(D_803d6c24, o);
 }
-void use_d(Owner *o) { new D(o); }
+void use_d(Owner *o) { new D_8033faac(o); }

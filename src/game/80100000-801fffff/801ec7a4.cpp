@@ -4,11 +4,11 @@
 
 #include "match/G3/act.h"
 struct OwX { char p[0x34]; float x34, x38, x3c; char p40[4]; u8 x44; };
-struct D : Activity {
+struct D_80331868 : Activity {
     virtual void d0();
-    D(Owner *o, float a, float w);
+    D_80331868(Owner *o, float a, float w);
 };
-D::D(Owner *o, float a, float w) : Activity(o, 0xaf) {
+D_80331868::D_80331868(Owner *o, float a, float w) : Activity(o, 0xaf) {
     o->f30c.b4 = 1;
     o->f236.b5 = 1;
     o->f234.b0 = 0;

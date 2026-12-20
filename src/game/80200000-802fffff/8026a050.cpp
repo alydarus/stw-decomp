@@ -40,13 +40,13 @@ struct V4 { float x, y, z, w; };
 struct S { char p[0xc]; V3 pos; char q[0x1c - 0x18]; int x1c; char r[0x28 - 0x20]; int x28; char t[0x38 - 0x2c]; int x38; };
 struct A { S *s; char p[0x44]; int x48; };
 struct Desc { int x8; V4 p; float a, b, c; int pad; int x2c; bool x30; int x34; int x38; u8 x3c; u8 x3d; };
-struct X { X(); void init(Desc *); char p[0x13c]; };
+struct X_80177efc { X_80177efc(); void init(Desc *); char p[0x13c]; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern u8 sda_m6ffc;
 extern float sda2_m2f28;
 u8 fn_80177ee4(int);
-X *fn_8026a050(int u, A *a) {
+X_80177efc *fn_8026a050(int u, A *a) {
     a->x48++;
     S *s = a->s;
     Desc d;
@@ -64,7 +64,7 @@ X *fn_8026a050(int u, A *a) {
     d.x38 = 0;
     d.x3c = 1;
     d.x3d = 0;
-    X *x = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) X;
+    X_80177efc *x = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) X_80177efc;
     x->init(&d);
     return x;
 }

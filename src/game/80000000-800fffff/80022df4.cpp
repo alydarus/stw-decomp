@@ -6,11 +6,11 @@
 struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 struct HX { char p[0x658]; float x658; };
 struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *x188; };
-struct D : Activity {
+struct D_80311bc0 : Activity {
     float x10; float x14; H *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; B8 x3a; unsigned char x3b;
-    D(Owner *o, int id, H *h, const V4 *v); virtual void d0();
+    D_80311bc0(Owner *o, int id, H *h, const V4 *v); virtual void d0();
 };
-D::D(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x18(0), x34(0), x38(0), x39(0) {
+D_80311bc0::D_80311bc0(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x18(0), x34(0), x38(0), x39(0) {
     x3a.b0 = 1;
     x3a.b2 = 1;
     if (h) {
@@ -49,4 +49,4 @@ D::D(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x18(0), x34(0), x38
     x3a.b3 = 1;
     x3a.b5 = 0;
 }
-void use_d(Owner *o, int id, H *h, const V4 *v) { new D(o, id, h, v); }
+void use_d(Owner *o, int id, H *h, const V4 *v) { new D_80311bc0(o, id, h, v); }

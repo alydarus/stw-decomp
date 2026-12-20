@@ -21,14 +21,14 @@ struct Base {
     }
 };
 struct A : Base { int x84; int x88; A() { x88 = 0; } };
-struct C1 : Base { int x84; C1() { x84 = 0; } };
+struct C1_80265264 : Base { int x84; C1_80265264() { x84 = 0; } };
 struct C2 : Base { int x84; C2() { x84 = 0; } };
-struct S { int x0; float x4; S() : x0(0), x4(0.0f) {} };
+struct S_802651f8 { int x0; float x4; S_802651f8() : x0(0), x4(0.0f) {} };
 H g1(0x7fff);
 H g2(0x4000);
 A g_a;
 A g_aa[2];
-C1 g_c1[4];
+C1_80265264 g_c1[4];
 C2 g_c2[0x18];
-S g_s[5];
+S_802651f8 g_s[5];
 static const float g_f = fn_802d1ec0(2.0);

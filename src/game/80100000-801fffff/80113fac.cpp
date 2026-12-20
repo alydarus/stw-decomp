@@ -22,7 +22,7 @@ inline void *operator new(size_t s) { return fn_80268b30(s, D_80323258, "GC_HW2_
 inline void *operator new(size_t, void *p) { return p; }
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct B0 { char d[0xec]; B0(); };
-struct Elem : B0 { virtual void f(); Elem() {} };
+struct Elem_803231dc : B0 { virtual void f(); Elem_803231dc() {} };
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
@@ -35,4 +35,4 @@ template <class T> struct Pool {
 };
 
 /* one caller, so that the compiler writes the member function out */
-Elem *Use(Pool<Elem> *p) { return p->alloc(); }
+Elem_803231dc *Use(Pool<Elem_803231dc> *p) { return p->alloc(); }

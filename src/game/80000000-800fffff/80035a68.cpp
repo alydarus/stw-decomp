@@ -10,11 +10,11 @@ struct L : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50;
     L() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
     virtual ~L(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
-struct D : L {
+struct D_80312934 : L {
     int x54; char p58[4]; float x5c;
-    D(int a, float f);
-    virtual ~D();
+    D_80312934(int a, float f);
+    virtual ~D_80312934();
 };
-D::D(int a, float f) : x54(a), x5c(f) {
+D_80312934::D_80312934(int a, float f) : x54(a), x5c(f) {
     v94();
 }

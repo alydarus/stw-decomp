@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct D : Activity {
+struct D_8031bbbc : Activity {
     virtual void d0();
-    D(Owner *o);
+    D_8031bbbc(Owner *o);
 };
-D::D(Owner *o) : Activity(o, 0x5d) {
+D_8031bbbc::D_8031bbbc(Owner *o) : Activity(o, 0x5d) {
     o->f30c.b5 = 1;
     bf().b2 = 1;
     bf().b1 = 1;

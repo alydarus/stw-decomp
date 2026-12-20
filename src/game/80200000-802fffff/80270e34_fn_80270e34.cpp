@@ -37,15 +37,15 @@ struct Record {
     int p3c;
     int x40, x44, x48, x4c, x50;
 };
-class Object {
+class Object_80232a6c {
 public:
     char p0[0x68];
-    Object();    /* 0x80232a6c */
+    Object_80232a6c();    /* 0x80232a6c */
     void setup(const Setup &s);    /* 0x80232c10 */
 };
-extern "C" Object *fn_80270e34(void *, Record **record) {
+extern "C" Object_80232a6c *fn_80270e34(void *, Record **record) {
     Record *r = *record;
-    Object *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object;
+    Object_80232a6c *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_80232a6c;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x38;

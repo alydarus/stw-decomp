@@ -1,12 +1,13 @@
 /* 802c93d0 EXACT GC/2.7 -proc gekko -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH2 func fn_802c93d0 */
 #include "match/ctx.h"
-void fn_x(int);
-int fn_y(int, int, int);
-void fn_z(int);
-int fn_802c93d0(int a, int b, int c) {
+/* MSL fseek: _fseek (802c943c) inside the file-system critical region (2) */
+void __begin_critical_region(int);
+int _fseek(int, int, int);
+void __end_critical_region(int);
+int fseek(int file, int offset, int whence) {
     int r;
-    fn_x(2);
-    r = fn_y(a, b, c);
-    fn_z(2);
+    __begin_critical_region(2);
+    r = _fseek(file, offset, whence);
+    __end_critical_region(2);
     return r;
 }

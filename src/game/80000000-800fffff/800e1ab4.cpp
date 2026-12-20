@@ -33,27 +33,27 @@ struct M44 {
     }
 };
 
-struct Entry {
+struct Light {
     u8 x0[0x100];
-    Entry();
-    ~Entry();
+    Light();
+    ~Light();
 };
 
-struct Obj {
+struct SceneLighting {
     u8 x0[0x14];
-    Entry x14[0x11];
+    Light x14[0x11];
     u8 x1114[0x18];
     f32 x112c, x1130, x1134;
     u8 x1138[0x14];
     f32 x114c, x1150;
     u8 x1154[0x844];
     u8 x1998;
-    Obj() { x112c = 20.0f; x1130 = 40.0f; x1134 = 0.1f; x114c = 250.0f; x1150 = 40.0f; x1998 = 0; }
-    ~Obj();
+    SceneLighting() { x112c = 20.0f; x1130 = 40.0f; x1134 = 0.1f; x114c = 250.0f; x1150 = 40.0f; x1998 = 0; }
+    ~SceneLighting();
 };
 
 static H16 sda_m70a8(0x7fff);
 static H16 sda_m70a4(0x4000);
 static RGB5A1 D_8038d988[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_8038d994(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-static Obj D_8038d9e0;
+static SceneLighting D_8038d9e0;

@@ -28,7 +28,7 @@ static const char *pixelFormatName[18] = {
 };
 /* text of the function before this one, pool offset 0x172 */
 static const char *earlierText[1] = { "s_cache/" };
-extern "C" void *fn_8007c25c(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 /* a text; the characters live elsewhere */
 struct String {
     char *text;
@@ -47,9 +47,9 @@ struct FileBlock {
     u8 open;
     FileBlock() : size(0), end(0), open(0) {}
 };
-struct File : FileBlock {
-    File() {}
-    virtual ~File();
+struct PackedFile : FileBlock {
+    PackedFile() {}
+    virtual ~PackedFile();
     virtual u8 Open(const char *name, int how);
     virtual void Close();
     virtual u8 IsOpen();
@@ -62,11 +62,11 @@ struct File : FileBlock {
         u32 done;
         if (at + bytes >= blockEnd) {
             done = blockEnd - at;
-            fn_8007c25c(to, at, done);
+            CopyBytes(to, at, done);
             at += done;
             if (bytes != done) done += Fetch((char *)to + done, bytes - done);
         } else {
-            fn_8007c25c(to, at, bytes);
+            CopyBytes(to, at, bytes);
             at += bytes;
             done = bytes;
         }
@@ -79,7 +79,7 @@ struct SampleHeader { u32 version; char p4[0x4e - 4]; };
 enum { HEADER_BYTES = 0x4e };
 struct Request { char p0[0x20]; };
 extern "C" {
-void fn_8000bbc8(File *);
+void fn_8000bbc8(PackedFile *);
 void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
 void *fn_80268964(u32);
@@ -132,13 +132,13 @@ int fn_8026549c(const char *name) {
     for (int i = 0; i < sda_m6208; i++) {
         if (fn_802d2168(sample_8044acc0[i].name, shortName, 8) == 0) return sample_8044acc0[i].id;
     }
-    File headerFile;
+    PackedFile headerFile;
     headerFile.Use(headerName);
     if (!headerFile.IsReady()) return 0;
     if (headerFile.Length() != HEADER_BYTES) return 0;
     headerFile.Read(&header, HEADER_BYTES);
     fn_8000bbc8(&headerFile);
-    File soundFile;
+    PackedFile soundFile;
     soundFile.Use(soundName);
     if (!soundFile.IsReady()) return 0;
     if (header.version != 1) return 0;

@@ -6,8 +6,8 @@ struct S1 { virtual void p0(); virtual void p1(); virtual void p2(); virtual voi
 struct S2 { virtual void q0(); };
 struct Obj { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void o13(); virtual void o14(); virtual void o15(); virtual void o16(); virtual void o17(); virtual void o18(); virtual void o19(); virtual void o20(); virtual void o21(); virtual void o22(); virtual void o23(); virtual void o24(); virtual void o25(); virtual void o26(); virtual void o27(); virtual void o28(); virtual ~Obj() {} };
 struct Obj0 { virtual ~Obj0() {} };
-struct D : L, S1, S2 { Obj *m28; char pad[0x64]; Obj0 *m90; virtual void v1(); /* 0x80230c90 */ virtual void v3(); /* 0x80230cb8 */ virtual void v10(); /* 0x80230ddc */ virtual ~D(); };
-D::~D() {
+struct D_8033bbdc : L, S1, S2 { Obj *m28; char pad[0x64]; Obj0 *m90; virtual void v1(); /* 0x80230c90 */ virtual void v3(); /* 0x80230cb8 */ virtual void v10(); /* 0x80230ddc */ virtual ~D_8033bbdc(); };
+D_8033bbdc::~D_8033bbdc() {
     if (m28) { delete m28; m28 = 0; }
     if (m90) { delete m90; m90 = 0; }
 }

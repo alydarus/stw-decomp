@@ -33,14 +33,14 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T { char pad0[48]; T(); };
+struct T_80176458 { char pad0[48]; T_80176458(); };
 struct V { float a, b; int c; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80176544(T *, V *);
-T *fn_8026aeb4(char *self, char **argp) {
+void fn_80176544(T_80176458 *, V *);
+T_80176458 *fn_8026aeb4(char *self, char **argp) {
     char *s = *argp;
-    T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T;
+    T_80176458 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80176458;
     V v;
     v.a = *(float *)(s + 0x3c);
     v.b = *(float *)(s + 0x40);

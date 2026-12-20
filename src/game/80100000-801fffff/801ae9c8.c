@@ -9,7 +9,7 @@ extern G *sda_m6988;
 extern int sda_m6970;
 extern int sda_m696c;
 extern u8 sda_m698a;
-extern void *memcpy(void *, const void *, unsigned long);
+extern void *__copy(char *, char *, unsigned long);    /* the DOL calls the runtime's __copy (802c2f3c) here, not memcpy */
 extern void fn_801ad848(void);
 void fn_801ae9c8(u8 i, E *s) {
     E *d;
@@ -21,7 +21,7 @@ void fn_801ae9c8(u8 i, E *s) {
     d->x22 = s->x22;
     d->x24 = s->x24;
     d->x28 = s->x28;
-    memcpy(d->buf, s->buf, 0x320);
+    __copy(d->buf, s->buf, 0x320);
     d->c = s->c;
     d->x3b8 = s->x3b8;
     sda_m6970 = 15;

@@ -70,14 +70,14 @@ struct D { N *x0; char p4[4]; u8 x8; char p9; u8 xa; char pb; float xc; float x1
 struct O { u32 x0; D *x4; F8 f8; char p9[3]; P *xc; };
 extern "C" {
 extern u8 sda_m6cbd;
-extern Matrix camera_8044ac0c;
+extern Matrix camera_8044ac18;
 u8 fn_80264810(E *);
 void fn_80180b20(O *, const Vec4 *);
 void fn_8018109c(O *);
 void fn_8018072c(O *o, const Vec4 *pos);
 }
-static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac0c.Position() - v).LengthSq(); }
-static inline float EarDistance(const Vec4 &v) { return (camera_8044ac0c.Position() - v).Length(); }
+static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac18.Position() - v).LengthSq(); }
+static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Position() - v).Length(); }
 static inline u8 playing(O *o, E *e, u32 id) {
     u8 r = 0;
     if (o == e->x78 && id == e->x84) {

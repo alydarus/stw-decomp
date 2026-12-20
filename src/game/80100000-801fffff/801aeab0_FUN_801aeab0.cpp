@@ -6,9 +6,9 @@ struct CardBuffer { char p0[0x800]; char saves[5][0x3bc]; char settings[0xc0]; c
 extern CardBuffer *sda_m6988;
 extern int sda_m6970;    /* result of the card work */
 extern void (*sda_m69a4)(int);
-extern "C" void *fn_8007c25c(void *to, const void *from, int size);    /* memcpy */
+extern "C" void *CopyBytes(void *to, const void *from, int size);    /* memcpy */
 extern "C" void fn_801aeab0(void *to) {
-    fn_8007c25c(to, sda_m6988->settings, 0xc0);
+    CopyBytes(to, sda_m6988->settings, 0xc0);
     sda_m6970 = 0;
     sda_m69a4(0);
 }

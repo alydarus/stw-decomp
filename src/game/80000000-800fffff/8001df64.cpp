@@ -3,12 +3,12 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct D : Activity {
+struct D_80311908 : Activity {
     int x10; float x14; unsigned char x18;
     virtual void d0();
-    D(Owner *o, int a);
+    D_80311908(Owner *o, int a);
 };
-D::D(Owner *o, int a) : Activity(o, 0x6b) {
+D_80311908::D_80311908(Owner *o, int a) : Activity(o, 0x6b) {
     o->f236.b5 = 1;
     o->f30c.b6 = 1;
     x10 = a;

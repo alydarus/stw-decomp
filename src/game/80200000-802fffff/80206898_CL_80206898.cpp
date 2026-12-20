@@ -15,6 +15,6 @@ struct M : Base {
     M() : Base(8, 0) { v34(); for (char i = 0; i < 6; i++) arr[i] = 2; }
     virtual ~M();
 };
-struct D : M { D(); virtual ~D(); };
-D::D() {}
+struct D_80338784 : M { D_80338784(); virtual ~D_80338784(); };
+D_80338784::D_80338784() {}
 #define fn_80206898 D_dummy

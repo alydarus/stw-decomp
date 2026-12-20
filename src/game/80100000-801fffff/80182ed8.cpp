@@ -50,10 +50,10 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-class Rd {
+class Rd_800aac94 {
 public:
-    Rd(const char *name);
-    ~Rd();
+    Rd_800aac94(const char *name);
+    ~Rd_800aac94();
     u8 sect();
     u8 line();
     char *key();
@@ -109,7 +109,7 @@ static inline void cpyup(char *d, char *s) {
     } while (*s++);
 }
 extern "C" void fn_80182ed8(void) {
-    Rd r("DATA\\SOUND\\SCRIPTS\\MISC.TXT");
+    Rd_800aac94 r("DATA\\SOUND\\SCRIPTS\\MISC.TXT");
     char buf[0x64];
     int w, h;
     sda_m6da4 = 0;

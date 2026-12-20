@@ -13,7 +13,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 struct F {
     F();
     ~F();
@@ -34,11 +34,11 @@ struct F {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) read((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -48,9 +48,9 @@ struct A0 { int x0; A0() { x0 = 0; } ~A0(); };
 extern "C" char *fn_802cd314(char *, const char *);
 extern char D_8031bcc0[];
 struct M0 { char x4[4]; M0() { fn_802cd314(x4, " "); } };
-struct B0 : A0, M0 { virtual ~B0(); int xc, x10, x14; char *x18; int x1c, x20;
-    B0() { x10 = 0; x14 = 0; x1c = 0; x20 = 0; x18 = 0; xc = 0; } };
-struct fn_800aa14c : B0 { char p24[4]; int x28; fn_800aa14c(int a, int sel, char *ext); char *Convert(u16 *text, u32 n, int len, int language); virtual ~fn_800aa14c(); };
+struct B0_8031bcc0 : A0, M0 { virtual ~B0_8031bcc0(); int xc, x10, x14; char *x18; int x1c, x20;
+    B0_8031bcc0() { x10 = 0; x14 = 0; x1c = 0; x20 = 0; x18 = 0; xc = 0; } };
+struct fn_800aa14c : B0_8031bcc0 { char p24[4]; int x28; fn_800aa14c(int a, int sel, char *ext); char *Convert(u16 *text, u32 n, int len, int language); virtual ~fn_800aa14c(); };
 extern char D_8031bc78[];
 extern char *D_8031bc8c[];
 extern "C" void fn_80007d68(T *, char *);
@@ -61,7 +61,7 @@ extern "C" char *fn_802cd314(char *, const char *);
 extern "C" void fn_8007bad8(const void *, ...);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void *fn_800054f4(void *, const void *, u32);
+extern "C" void *memcpy(void *, const void *, u32);
 extern "C" void fn_800aa648(fn_800aa14c *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -127,7 +127,7 @@ inline char *fn_800aa14c::Convert(u16 *text, u32 n, int len, int language) {
     }
     default:
         out = new char[len];
-        fn_800054f4(out, text, len);
+        memcpy(out, text, len);
         break;
     }
     return out;

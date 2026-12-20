@@ -5,13 +5,13 @@ void fn_801e62c8(void *);
 extern char D_803AF484[]; extern char D_803317D8[]; }
 typedef void (*FP)();
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct A { virtual ~A(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
-    A() { f0 = fn_801e76e8; z = fn_801e76c8; f1 = fn_801e76a8; f2 = fn_801e7688; f3 = fn_801e7668; n = 16; } };
-struct B : A { int p20; int a24; int a28, a2c, a30, a34; short s38; unsigned char c3a; int a3c, a40;
-    B(int a, int b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B(); };
-struct C : B { char pad44[0x2c]; char *m70; char pad74[0x20]; float m94; Bits f98; char pad99[3]; int m9c; unsigned char ma0; char pada1[7]; int ma8, mac; Bits fb0; char padb1[3]; int mb4, mb8, mbc; Bits fc0; char padc1[3]; int mc4;
-    C(int a, int b, int c, int d); virtual ~C(); };
-C::C(int a, int b, int c, int d) : B(a, b, c, d) {
+struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
+    A_8031cd00() { f0 = fn_801e76e8; z = fn_801e76c8; f1 = fn_801e76a8; f2 = fn_801e7688; f3 = fn_801e7668; n = 16; } };
+struct B_8031ccf0 : A_8031cd00 { int p20; int a24; int a28, a2c, a30, a34; short s38; unsigned char c3a; int a3c, a40;
+    B_8031ccf0(int a, int b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
+struct C_803317c8 : B_8031ccf0 { char pad44[0x2c]; char *m70; char pad74[0x20]; float m94; Bits f98; char pad99[3]; int m9c; unsigned char ma0; char pada1[7]; int ma8, mac; Bits fb0; char padb1[3]; int mb4, mb8, mbc; Bits fc0; char padc1[3]; int mc4;
+    C_803317c8(int a, int b, int c, int d); virtual ~C_803317c8(); };
+C_803317c8::C_803317c8(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) {
     m70 = D_803317D8; m9c = b; ma0 = 0;
     f98.b1 = 0; f98.b2 = 1; f98.b6 = 0;
     m94 = -100.0f;

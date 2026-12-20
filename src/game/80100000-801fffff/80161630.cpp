@@ -5,12 +5,12 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Node { char p[8]; Node *x8; };
-struct Cell { Node *x0; Node *x4; u8 x8; ~Cell(); };
+struct Cell_801619e0 { Node *x0; Node *x4; u8 x8; ~Cell_801619e0(); };
 struct Sub {
     u16 w, h;
-    Cell *c;
+    Cell_801619e0 *c;
     ~Sub() {
-        Cell *e;
+        Cell_801619e0 *e;
         u16 i, j;
         for (i = 0; i < w; i++) {
             for (j = 0; j < h; j++) {
@@ -30,11 +30,11 @@ struct Sub {
 };
 struct SubB {
     u16 w, h;
-    Cell *c;
+    Cell_801619e0 *c;
     ~SubB() {
         u16 i;
         u16 j;
-        Cell *e;
+        Cell_801619e0 *e;
         for (i = 0; i < w; i++) {
             for (j = 0; j < h; j++) {
                 e = &c[j + i * h];

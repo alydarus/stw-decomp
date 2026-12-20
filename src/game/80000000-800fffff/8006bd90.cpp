@@ -8,7 +8,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 /* the buffer of a file */
 struct Buffer {
     int x0;
@@ -22,9 +22,9 @@ struct Buffer {
     Buffer() { x0 = 0; x10 = 0; x18 = 0; }
 };
 /* a file read through its buffer (vtable 0x803115f0) */
-struct File : Buffer {
-    File() {}
-    ~File();    /* 0x8000ba74 */
+struct PackedFile : Buffer {
+    PackedFile() {}
+    ~PackedFile();    /* 0x8000ba74 */
     virtual void v0();
     virtual u8 open(char *, int);
     virtual void v2();
@@ -36,11 +36,11 @@ struct File : Buffer {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) read((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -55,8 +55,8 @@ struct Disc { char p0[0x24]; char name[1]; };    /* name: the root folder */
 struct Cell { char p[0x110]; };
 struct Grid { Cell cell[0x28][0x28]; };
 extern "C" {
-void fn_8000ba74(File *, int);
-void fn_8000bbc8(File *);
+void fn_8000ba74(PackedFile *, int);
+void fn_8000bbc8(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -89,7 +89,7 @@ extern "C" void fn_8006bd90(Grid *o) {
     if (fn_80075154(D_80361984)) StrCopy(path, fn_80075154(D_80361984)->name);
     else StrCopy(path, D_802ee728 + 0x172);
     strcat(path, D_802ee728 + 0x173);
-    File file;
+    PackedFile file;
     fn_80007d68(&tmp, path);
     file.OpenRead(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);

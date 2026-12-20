@@ -32,3 +32,12 @@ void __sys_free(void* p) {
 
     OSFreeToHeap(__OSCurrHeap, p);
 }
+
+/* 802c3aec: the DOL calls OSAllocFromHeap here, so this is the allocating twin of __sys_free */
+void* __sys_alloc(u32 size) {
+    if (__OSCurrHeap == -1) {
+        InitDefaultHeap();
+    }
+
+    return OSAllocFromHeap(__OSCurrHeap, size);
+}

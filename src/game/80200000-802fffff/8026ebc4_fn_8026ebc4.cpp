@@ -18,20 +18,20 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-class Object {
+class Object_802287a0 {
 public:
     char p0[0x14];
     int x14, x18;
-    Object();    /* 0x802287a0 */
+    Object_802287a0();    /* 0x802287a0 */
     void setup(int a, int b) { x14 = a; x18 = b; }
 };
 struct Record {
     char p0[0x38];
     int x38, x3c;
 };
-extern "C" Object *fn_8026ebc4(void *, Record **record) {
+extern "C" Object_802287a0 *fn_8026ebc4(void *, Record **record) {
     Record *r = *record;
-    Object *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object;
+    Object_802287a0 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_802287a0;
     o->setup(r->x38, r->x3c);
     return o;
 }

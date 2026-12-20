@@ -8,12 +8,12 @@ struct M { int a, b; B8 f; int c; M() : a(0), b(0) { f.b0 = 0; c = 0; } };
 struct V3 { float x, y, z; };
 extern char *sda13_m69c0;
 extern "C" int fn_8021d4f4(void *, void *, int, int, Owner *, V3 *);
-struct D : Activity {
+struct D_8032feec : Activity {
     R *x10; int x14; int x18, x1c, x20; float x24; char p28[4]; int x2c; M m;
     virtual void d0();
-    D(Owner *o, R *r);
+    D_8032feec(Owner *o, R *r);
 };
-D::D(Owner *o, R *r) : Activity(o, 0xc0), x10(0) {
+D_8032feec::D_8032feec(Owner *o, R *r) : Activity(o, 0xc0), x10(0) {
     x10 = r;
     if (r) x14 = r->x6;
     o->f30c.b1 = 1;

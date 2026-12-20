@@ -43,7 +43,7 @@ struct Pair {
     Pair() { b = 0; a = 0; }
 };
 
-struct Effect {
+struct EffectSettings {
     u8 x0;
     u16 x2;
     u16 x4;
@@ -51,11 +51,11 @@ struct Effect {
     Colour xc;
     f32 x10;
     u8 x14;
-    Effect(u8 a, u16 b, u16 c, f32 d, const Colour &col, f32 e, u8 f) : x0(a), x2(b), x4(c), x8(d), x10(e), x14(f)
+    EffectSettings(u8 a, u16 b, u16 c, f32 d, const Colour &col, f32 e, u8 f) : x0(a), x2(b), x4(c), x8(d), x10(e), x14(f)
     {
         xc = col;
     }
-    ~Effect() {}
+    ~EffectSettings();    /* 800bc608 */
 };
 
 
@@ -99,27 +99,27 @@ static Pair sda_m71b0;
 static Pair sda_m71a8;
 static Pair sda_m71a0;
 static Pair sda_m7198;
-static Effect D_8038cd48(30, 100, 300, 0.9f, colour_m6a04, 1.2275f, 0);
-static Effect D_8038cd6c(30, 50, 150, 0.9f, colour_m6a00, 1.2275f, 0);
-static Effect D_8038cd90(100, 50, 350, 0.9f, colour_m6a10, 1.2275f, 0);
-static Effect D_8038cdb4(120, 100, 700, 0.9f, colour_m69fc, 1.2275f, 0);
-static Effect D_8038cdd8(30, 100, 800, 0.95f, colour_m6a14, 9.82f, 10);
-static Effect D_8038cdfc(120, 20, 400, 0.999f, colour_m6a18, 19.64f, 10);
-static Effect D_8038ce20(60, 50, 200, 0.8f, colour_m6a20, 1.2275f, 4);
-static Effect D_8038ce44(80, 20, 100, 0.9f, colour_m6a1c, 1.2275f, 10);
-static Effect D_8038ce68(80, 20, 100, 0.9f, colour_m6a1c, 1.2275f, 10);
-static Effect D_8038ce8c(80, 20, 100, 0.9f, colour_m69f8, 1.2275f, 10);
-static Effect D_8038ceb0(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
-static Effect D_8038ced4(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
-static Effect D_8038cef8(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
-static Effect D_8038cf1c(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
-static Effect D_8038cf40(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
-static Effect D_8038cf64(120, 150, 1500, 0.9f, colour_m69f4, 1.2275f, 10);
-static Effect D_8038cf88(120, 20, 120, 0.95f, colour_m6a1c, 1.2275f, 10);
-static Effect D_8038cfac(120, 100, 300, 0.9f, colour_m6a1c, 1.2275f, 10);
-static Effect D_8038cfd0(100, 20, 150, 0.92f, colour_m6a1c, 1.2275f, 0);
-static Effect D_8038cff4(100, 200, 350, 0.97f, colour_m6a0c, 1.2275f, 0);
-static Effect D_8038d018(100, 200, 500, 0.97f, colour_m6a08, 1.2275f, 0);
-static Effect D_8038d03c(60, 20, 300, 0.9f, colour_m69f0, 1.2275f, 10);
-static Effect D_8038d060(120, 60, 400, 0.9f, colour_m69ec, 1.2275f, 0);
-static Effect D_8038d084(120, 40, 300, 0.999f, colour_m69e8, 1.2275f, 0);
+static EffectSettings D_8038cd48(30, 100, 300, 0.9f, colour_m6a04, 1.2275f, 0);
+static EffectSettings D_8038cd6c(30, 50, 150, 0.9f, colour_m6a00, 1.2275f, 0);
+static EffectSettings D_8038cd90(100, 50, 350, 0.9f, colour_m6a10, 1.2275f, 0);
+static EffectSettings D_8038cdb4(120, 100, 700, 0.9f, colour_m69fc, 1.2275f, 0);
+static EffectSettings D_8038cdd8(30, 100, 800, 0.95f, colour_m6a14, 9.82f, 10);
+static EffectSettings D_8038cdfc(120, 20, 400, 0.999f, colour_m6a18, 19.64f, 10);
+static EffectSettings D_8038ce20(60, 50, 200, 0.8f, colour_m6a20, 1.2275f, 4);
+static EffectSettings D_8038ce44(80, 20, 100, 0.9f, colour_m6a1c, 1.2275f, 10);
+static EffectSettings D_8038ce68(80, 20, 100, 0.9f, colour_m6a1c, 1.2275f, 10);
+static EffectSettings D_8038ce8c(80, 20, 100, 0.9f, colour_m69f8, 1.2275f, 10);
+static EffectSettings D_8038ceb0(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
+static EffectSettings D_8038ced4(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
+static EffectSettings D_8038cef8(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
+static EffectSettings D_8038cf1c(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
+static EffectSettings D_8038cf40(120, 100, 1000, 0.9f, colour_m69f4, 1.2275f, 10);
+static EffectSettings D_8038cf64(120, 150, 1500, 0.9f, colour_m69f4, 1.2275f, 10);
+static EffectSettings D_8038cf88(120, 20, 120, 0.95f, colour_m6a1c, 1.2275f, 10);
+static EffectSettings D_8038cfac(120, 100, 300, 0.9f, colour_m6a1c, 1.2275f, 10);
+static EffectSettings D_8038cfd0(100, 20, 150, 0.92f, colour_m6a1c, 1.2275f, 0);
+static EffectSettings D_8038cff4(100, 200, 350, 0.97f, colour_m6a0c, 1.2275f, 0);
+static EffectSettings D_8038d018(100, 200, 500, 0.97f, colour_m6a08, 1.2275f, 0);
+static EffectSettings D_8038d03c(60, 20, 300, 0.9f, colour_m69f0, 1.2275f, 10);
+static EffectSettings D_8038d060(120, 60, 400, 0.9f, colour_m69ec, 1.2275f, 0);
+static EffectSettings D_8038d084(120, 40, 300, 0.999f, colour_m69e8, 1.2275f, 0);

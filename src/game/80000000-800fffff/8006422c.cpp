@@ -70,28 +70,28 @@ template <class T> struct Array {
     }
 };
 
-struct Ent40a4 {
+struct Entry_800640a4 {
     u8 x0[4];
-    ~Ent40a4();
+    ~Entry_800640a4();
 };
-struct Ent1038 {
+struct Item_80061038 {
     u8 x0[4];
-    ~Ent1038();
+    ~Item_80061038();
 };
-struct Ent1268 {
+struct Owner_80061268 {
     u8 x0[4];
-    ~Ent1268();
+    ~Owner_80061268();
 };
-struct Ent41cc {
+struct Item_800641cc {
     u8 x0[4];
-    ~Ent41cc();
+    ~Item_800641cc();
 };
 struct Plain {
     u8 x0[4];
     Plain();
 };
 
-struct Pool : Array<Ent41cc> {
+struct Pool : Array<Item_800641cc> {
     int count;
     u8 xc[0x148];
     int x154;
@@ -108,14 +108,14 @@ struct Pool : Array<Ent41cc> {
 };
 
 struct PairA {
-    Array<Ent1038> x0;
+    Array<Item_80061038> x0;
     Array<int> x8;
 };
 
 struct PairB {
-    Array<Ent40a4> x0;
+    Array<Entry_800640a4> x0;
     int x8;
-    Array<Ent1268> xc;
+    Array<Owner_80061268> xc;
     int x14;
     PairB() : x8(0), x14(0) {}
 };
@@ -129,7 +129,7 @@ struct Group {
     Group() : x0(0), x24(0) {}
 };
 
-struct Obj {
+struct Obj_80064470 {
     int x0;
     void *x4;
     Array<int> x8, x10;
@@ -137,8 +137,8 @@ struct Obj {
     PairA x170;
     PairB x180;
     Group x198;
-    Obj() : x0(0), x4(0) {}
-    ~Obj() { fn_800632a0(this); }
+    Obj_80064470() : x0(0), x4(0) {}
+    ~Obj_80064470();    /* 80064470 */
 };
 
 struct Timer {
@@ -155,5 +155,5 @@ static H16 sda_m75b0(0x7fff);
 static H16 sda_m75ac(0x4000);
 static RGB5A1 D_80359c88[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_80359c94(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-static Obj D_80359ce0;
+static Obj_80064470 D_80359ce0;
 static Timer D_80359ea8("flipbook think()");

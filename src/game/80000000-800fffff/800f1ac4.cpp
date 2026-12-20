@@ -20,12 +20,12 @@ struct List {
     u32 cnt() const;
     void clear();
 };
-struct T {
+struct T_800f6ca4 {
     char p[0x18];
-    T(const Str &k, List &l);
-    ~T();
+    T_800f6ca4(const Str &k, List &l);
+    ~T_800f6ca4();
 };
-struct TL { void add(const T &t); };
+struct TL { void add(const T_800f6ca4 &t); };
 struct F {
     char p[0x1c];
     F(const char *name, int m);
@@ -63,7 +63,7 @@ bool X::load(const char *name) {
                 s = Str();
             }
             if (l.cnt()) {
-                xdc.add(T(sda_m7e48, l));
+                xdc.add(T_800f6ca4(sda_m7e48, l));
                 l.clear();
             }
         } else {
@@ -75,7 +75,7 @@ bool X::load(const char *name) {
         s = Str();
     }
     if (l.cnt()) {
-        xdc.add(T(sda_m7e44, l));
+        xdc.add(T_800f6ca4(sda_m7e44, l));
         l.clear();
     }
     return true;

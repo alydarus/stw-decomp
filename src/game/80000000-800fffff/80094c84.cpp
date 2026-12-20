@@ -16,8 +16,8 @@ extern T *gArr;
 extern char tag[];
 void operator delete(void *, char *);
 extern void fn(void *, int);
-struct Dd : P, Y { W w; virtual void a(); virtual ~Dd(); };
-Dd::~Dd() {
+struct Dd_8031b4a8 : P, Y { W w; virtual void a(); virtual ~Dd_8031b4a8(); };
+Dd_8031b4a8::~Dd_8031b4a8() {
     w.m.f();
     if (gArr) {
         for (int i = 0; i < 5; i++) gArr[i].clear();

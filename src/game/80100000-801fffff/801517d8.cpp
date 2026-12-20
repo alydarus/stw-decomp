@@ -68,11 +68,11 @@ struct Activity {
     Activity(A *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
     virtual void d0();
 };
-struct D : Activity {
+struct D_80323a4c : Activity {
     f32 x10;
     f32 x14;
     s8 x18;
-    D(A *a, u8 p3, u8 p4, s8 p5, int p6);
+    D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6);
     virtual void d0();
 };
 typedef struct { char p[0xc2]; u8 xc2; } D64;
@@ -174,7 +174,7 @@ static inline M44 *ident(void) {
 static inline u8 isA(A *a) { int x = a->xc4; u8 t = 0; if (x == 0x44 || x == 0x27) t = 1; return t; }
 static inline u8 isB(A *a) { int x = a->xc4; u8 t = 0; if (x == 0x43 || x == 0x27) t = 1; return t; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-D::D(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
+D_80323a4c::D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
     u8 f;
     u8 done;
     s8 n;
@@ -332,4 +332,4 @@ tail:
         fn_80247450(1.0f, sda_m69c0->x44, a, (s8)idx);
     }
 }
-void use_d(A *a, u8 p3, u8 p4, s8 p5, int p6) { new D(a, p3, p4, p5, p6); }
+void use_d(A *a, u8 p3, u8 p4, s8 p5, int p6) { new D_80323a4c(a, p3, p4, p5, p6); }

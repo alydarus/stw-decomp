@@ -36,16 +36,16 @@ static const char *const pre_8030daf8[] = {
 struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
 struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
-struct L2 : L1 { int m20; unsigned char g24_0:1, g24_1:1, g24_2:1, g24_3:1, g24_4:1, g24_5:1, g24_6:1, g24_7:1; int m28; L2() { m20 = 0; g24_0 = 0; g24_1 = 0; m28 = 0; } virtual ~L2(); char padz[0x24]; };
+struct L2_8032e180 : L1 { int m20; unsigned char g24_0:1, g24_1:1, g24_2:1, g24_3:1, g24_4:1, g24_5:1, g24_6:1, g24_7:1; int m28; L2_8032e180() { m20 = 0; g24_0 = 0; g24_1 = 0; m28 = 0; } virtual ~L2_8032e180(); char padz[0x24]; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_8017dc94(void *, float *, int, int);
 void fn_80183708(int, int);
-L2 *fn_8026bb88(char *self, char **argp) {
+L2_8032e180 *fn_8026bb88(char *self, char **argp) {
     char *s = *argp;
     void *p = operator new(80, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L2 *o = new (p) L2;
+    L2_8032e180 *o = new (p) L2_8032e180;
     float loc[3];
     int sum = *(int *)(self + 0x3c) + *(int *)(s + 0x3c);
     loc[0] = *(float *)(s + 0xc);

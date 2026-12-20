@@ -4,8 +4,8 @@ struct E { u8 pad[0x24]; int w24; };
 struct S { int pad0; int n; struct E *a8; struct E **arr; };
 extern void *sda13_m6a54;
 u8 fn_u(struct E *, f32);
-u8 fn_a(void *, int);
-void fn_b(void *, void *, int);
+u8 neg_minus_one(void *, int);
+void fn_80194014(void *, void *, int);
 void fn_80291664(struct S *p, f32 x) {
     struct E *e;
     int i;
@@ -13,7 +13,7 @@ void fn_80291664(struct S *p, f32 x) {
         if (!fn_u(p->arr[i], x)) {
             int k;
             e = p->arr[i];
-            if (fn_a(sda13_m6a54, e->w24)) fn_b(sda13_m6a54, &e->w24, 1);
+            if (neg_minus_one(sda13_m6a54, e->w24)) fn_80194014(sda13_m6a54, &e->w24, 1);
             p->n = p->n - 1;
             k = p->n;
             {

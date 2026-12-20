@@ -80,8 +80,8 @@ static const char *earlierText[36] = {
     "spear1",
     "spear2",
 };
-struct B0 { void *x0; char p4[0x28]; void *x2c, *x30, *x34, *x38, *x3c; char p40[0x10]; B0(); };
-struct M : B0 { M(); ~M(); };
+struct B0_8008e79c { void *x0; char p4[0x28]; void *x2c, *x30, *x34, *x38, *x3c; char p40[0x10]; B0_8008e79c(); };
+struct M : B0_8008e79c { M(); ~M(); };
 struct O : M { void *x50; char x54[0xf38 - 0x54]; int xf38, xf3c; char pf40[4]; int xf44; int xf48; int xf4c, xf50, xf54, xf58;
     O(int k, int a); };
 struct X80098304 : O { char xf5c[3][0x218]; X80098304(int k, int a); };

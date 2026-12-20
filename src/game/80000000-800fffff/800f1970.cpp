@@ -13,14 +13,14 @@ extern "C" void fn_80078a88(void);
 extern "C" void fn_80074914(void);
 void *operator new[](unsigned long);
 static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(operator new[](c * 8 + 16), (void *)fn_80078a88, (void *)fn_80074914, 8, c); }
-struct It {
+struct It_800f626c {
     char p[0x14];
-    It(const It &o);
+    It_800f626c(const It_800f626c &o);
     V *operator->();
-    It &operator++();
-    bool operator!=(const It &o);
+    It_800f626c &operator++();
+    bool operator!=(const It_800f626c &o);
 };
-struct Map { It begin(); It end(); };
+struct Map { It_800f626c begin(); It_800f626c end(); };
 struct H { char p[0x318]; Map m; };
 extern "C" char D_8038b774[];
 extern "C" void fn_800a93c0(void *, E8 *, int);
@@ -32,7 +32,7 @@ struct X {
     int Init();
 };
 int X::Init() {
-    for (It it = x8->m.begin(); it != x8->m.end(); ++it) {
+    for (It_800f626c it = x8->m.begin(); it != x8->m.end(); ++it) {
         u32 n;
         it->xc = newarr(n = (u32)(it->x8 + 15) >> 4);
         for (u32 i = 0; i < n; i++) {

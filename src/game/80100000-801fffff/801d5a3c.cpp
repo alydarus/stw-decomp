@@ -15,11 +15,11 @@ struct Arr {
     void Init(int, int);
 };
 extern int sda_m7d20;
-struct D : L2 {
+struct D_80330f20 : L2 {
     char p44[0x9c - 0x44]; int x9c, xa0; Arr arr;
-    D(); virtual ~D();
+    D_80330f20(); virtual ~D_80330f20();
 };
-D::D() {
+D_80330f20::D_80330f20() {
     x9c = 0;
     xa0 = 0;
     arr.Init(sda_m7d20, 0);

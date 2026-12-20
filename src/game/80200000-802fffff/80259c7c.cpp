@@ -6,7 +6,7 @@
 #include "match/FP/bitf1t/act1a.h"
 extern "C" void fn_80046410(Owner *);
 struct X544 { char p[0x54]; B8 f54; };
-struct D : Activity { float x10; unsigned char x14; D(Owner *o, unsigned char f); void go(); virtual void d0(); };
+struct D_8033dfa4 : Activity { float x10; unsigned char x14; D_8033dfa4(Owner *o, unsigned char f); void go(); virtual void d0(); };
 static inline void resume(Owner *o) {
     float t1, t2;
     t2 = o->t2;
@@ -20,7 +20,7 @@ static inline void resume(Owner *o) {
     o->f1b0.b0 = 0;
     start(&o->tm, &o->tm);
 }
-D::D(Owner *o, unsigned char f) : Activity(o, 0xc6) {
+D_8033dfa4::D_8033dfa4(Owner *o, unsigned char f) : Activity(o, 0xc6) {
     o->f30c.b6 = 1;
     bf().b1 = 0;
     bf().b2 = 0;
@@ -34,4 +34,4 @@ D::D(Owner *o, unsigned char f) : Activity(o, 0xc6) {
     resume(o);
     if (!f) go();
 }
-void use_d(Owner *o, unsigned char f) { new D(o, f); }
+void use_d(Owner *o, unsigned char f) { new D_8033dfa4(o, f); }

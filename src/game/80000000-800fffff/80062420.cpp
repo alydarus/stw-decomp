@@ -46,7 +46,7 @@ extern Level *fn_80075154(char *);
 extern char *fn_802cd2a4(char *, const char *);
 extern char *fn_802cd314(char *, const char *);
 extern int fn_802c9f14(char *, const char *, ...);
-extern void fn_8007c25c(void *, void *, u32);
+extern void CopyBytes(void *, void *, u32);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void fn_80268d78(void *);
 extern void fn_8023dedc(char *);
@@ -85,11 +85,11 @@ static inline void scpy(char *d, const char *s) {
 static inline void rd(St *s, void *dst, u32 n) {
     if (s->pos + n >= s->end) {
         u32 k = s->end - s->pos;
-        fn_8007c25c(dst, s->pos, k);
+        CopyBytes(dst, s->pos, k);
         s->pos += k;
         if (n != k) s->fill((char *)dst + k, n - k);
     } else {
-        fn_8007c25c(dst, s->pos, n);
+        CopyBytes(dst, s->pos, n);
         s->pos += n;
     }
 }

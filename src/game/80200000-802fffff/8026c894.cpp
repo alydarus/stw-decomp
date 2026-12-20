@@ -47,7 +47,7 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 struct Sx { virtual void s0(); Sx() {} };
-struct X : B, Sx { char pad[0x9c - 0x18]; int m9c, ma0, ma4, ma8, mac; X() { m9c = 0; ma0 = 0; ma4 = 0; ma8 = 0; mac = 0; } virtual ~X(); };
+struct X_8033be60 : B, Sx { char pad[0x9c - 0x18]; int m9c, ma0, ma4, ma8, mac; X_8033be60() { m9c = 0; ma0 = 0; ma4 = 0; ma8 = 0; mac = 0; } virtual ~X_8033be60(); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float x18; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int x70; int x74; int x78; int x7c; };
@@ -55,10 +55,10 @@ struct Desc { V4 p; float a; int x1c, x20, x24, x28, x2c, x30, x34, x38, x3c, x4
 struct T { char p[0x3c]; int x3c; };
 void *fn_802cd3cc(int);
 void fn_802319e8(void *, Desc *, int);
-X *fn_8026c894(T *self, S **argp) {
+X_8033be60 *fn_8026c894(T *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    X *o = new (p) X;
+    X_8033be60 *o = new (p) X_8033be60;
     bool b = s->x6c != 0;
     int k = s->x70;
     Desc d;

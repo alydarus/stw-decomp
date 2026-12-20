@@ -42,8 +42,8 @@ static inline void Play(Owner *o, int anim, float start_t, int ahead) {
 }
 /* the state is read again here in the original (lwz 0x1ac at 0x80016f68): a const-pointer accessor */
 static inline bool moving(const Owner *o) { return o->state != 0; }
-struct D : Activity { D(Owner *o); virtual void d0(); };
-D::D(Owner *o) : Activity(o, 10) {
+struct D_803118cc : Activity { D_803118cc(Owner *o); virtual void d0(); };
+D_803118cc::D_803118cc(Owner *o) : Activity(o, 10) {
     o->f30c.b5 = 1;
     f1 = 1;
     f2 = 1;
@@ -58,4 +58,4 @@ D::D(Owner *o) : Activity(o, 10) {
         }
     }
 }
-void use_d(Owner *o) { new D(o); }
+void use_d(Owner *o) { new D_803118cc(o); }

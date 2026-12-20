@@ -15,8 +15,8 @@ struct Activity {
     }
     void Init(int a0, int a1, int a2);
 };
-struct D : Activity {
+struct D_803117cc : Activity {
     virtual void d0();
-    D(Owner *o, int a, int b);
+    D_803117cc(Owner *o, int a, int b);
 };
-D::D(Owner *o, int a, int b) : Activity(o, 0) { Init(a, b, 0); }
+D_803117cc::D_803117cc(Owner *o, int a, int b) : Activity(o, 0) { Init(a, b, 0); }

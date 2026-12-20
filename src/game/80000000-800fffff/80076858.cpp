@@ -2,10 +2,10 @@
 //CPP
 #include "match/ctx.h"
 
-struct X { ~X(); };
+struct X_80076ee8 { ~X_80076ee8(); };
 struct Y { char p[8]; virtual ~Y(); };
-struct O { char p[8]; unsigned n8; X *a[4]; unsigned n1c; Y *b[8]; };
-extern "C" void fn_80076f84(X *);
+struct O { char p[8]; unsigned n8; X_80076ee8 *a[4]; unsigned n1c; Y *b[8]; };
+extern "C" void fn_80076f84(X_80076ee8 *);
 static inline void rest(O *o) {
     Y **p;
     unsigned j;
@@ -26,7 +26,7 @@ static inline void rest(O *o) {
 extern "C" void fn_80076858(O *o) {
     unsigned i;
     for (i = 0; i < o->n8; i++) {
-        X **q = &o->a[i];
+        X_80076ee8 **q = &o->a[i];
         if (*q) {
             delete *q;
             *q = 0;

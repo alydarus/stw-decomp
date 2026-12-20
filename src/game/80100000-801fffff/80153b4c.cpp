@@ -25,8 +25,8 @@ struct Activity {
     virtual void v0();
     Activity(P *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(i) {}
 };
-struct D;
-extern "C" void fn_8001e704(D *, V4 *);
+struct D_803239fc;
+extern "C" void fn_8001e704(D_803239fc *, V4 *);
 extern "C" void fn_80204340(void *, int, P *);
 static inline s8 find(P *p) {
     s8 i;
@@ -36,8 +36,8 @@ static inline s8 find(P *p) {
     }
     return 0;
 }
-struct D : Activity { D(P *p); virtual void v0(); };
-D::D(P *p) : Activity(p, 0x9c) {
+struct D_803239fc : Activity { D_803239fc(P *p); virtual void v0(); };
+D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
     int st;
     float a;
     float s;
@@ -81,4 +81,4 @@ D::D(P *p) : Activity(p, 0x9c) {
     p->x2c = 0.0f;
     p->x30 = u;
 }
-void use_d(P *p) { new D(p); }
+void use_d(P *p) { new D_803239fc(p); }

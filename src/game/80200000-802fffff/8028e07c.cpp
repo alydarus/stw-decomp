@@ -15,16 +15,16 @@ struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by thei
     virtual void f78();
     short a, b; int c, d; virtual ~B() { c = 0; d = 0; } };
 struct M : B { virtual ~M() {} };
-struct D;
-extern D *sda13_m6040;
-struct D : M {
+struct D_803403dc;
+extern D_803403dc *sda13_m6040;
+struct D_803403dc : M {
     char pad[0x34 - 0x10];
     void *arr[4];
     V *v;
-    virtual void f10(); /* 0x8028e2f0 */ virtual void f14(); /* 0x8028e338 */ virtual void Trigger(B *who); /* 0x8028e35c */ virtual void f1C(); /* 0x8028e604 */ virtual void f20(); /* 0x8028e624 */ virtual void OnEnable(); /* 0x8028e644 */ virtual void OnDisable(); /* 0x8028e664 */ virtual ~D();
+    virtual void f10(); /* 0x8028e2f0 */ virtual void f14(); /* 0x8028e338 */ virtual void Trigger(B *who); /* 0x8028e35c */ virtual void f1C(); /* 0x8028e604 */ virtual void f20(); /* 0x8028e624 */ virtual void OnEnable(); /* 0x8028e644 */ virtual void OnDisable(); /* 0x8028e664 */ virtual ~D_803403dc();
     void operator delete(void *p) { fn_80268d78(p); }
 };
-D::~D() {
+D_803403dc::~D_803403dc() {
     if (sda13_m6040 == this) sda13_m6040 = 0;
     if (v) delete v;
     for (u32 i = 0; i < 4; i++) { if (arr[i]) { fn_80268d78(arr[i]); arr[i] = 0; } }

@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Constructor part of a rigid body: loads its file, sets the start matrix and allocates one aligned matrix and one Body
+/* Constructor part of a rigid body: loads its file, sets the start matrix and allocates one aligned matrix and one Body_800da704
  * (0x48 bytes, constructor 800da704) per part. Names are guesses, except the file name rigid_body.cpp.
  * Identity() is the shared start-once matrix (flag sda_m7939, matrix 8034c0fc), inlined twice in the DOL (800d93f0,
  * 800d94e4). The last loop is empty in the DOL too (bdnz to itself, 800d95e0). */
@@ -18,9 +18,9 @@ struct Desc {
     int x0;
     int count;
 };
-struct Body {
+struct Body_800da704 {
     char p0[0x48];
-    Body();
+    Body_800da704();
 };
 struct RigidBody {
     Desc *x0;
@@ -28,7 +28,7 @@ struct RigidBody {
     char x8[8];
     char *x10;
     M44 *x14;
-    Body *x18;
+    Body_800da704 *x18;
     char *x1c;
     char p20[0x2c - 0x20];
     int x2c;
@@ -119,7 +119,7 @@ void fn_800d92b8(RigidBody *o, int idx, char *name, Desc *d, int x4, int x30, in
         M44 &m = o->x14[i];
         m = Identity();
     }
-    o->x18 = new Body[o->x0->count];
+    o->x18 = new Body_800da704[o->x0->count];
     for (int j = 0; j < o->x0->count; j++) { /* empty in the DOL, 800d95d4-800d95e0 */
     }
     fn_800d9660(o);

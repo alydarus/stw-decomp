@@ -10,12 +10,12 @@ struct C1 : C0 {
     virtual void f1();
     C1() { a4 = 0; a6 = 0; a8 = 0; ac = 0; a10 = 0; b12a = 1; b12b = 1; }
 };
-struct D : C1 {
+struct D_803402a0 : C1 {
     int x18; u8 b1c; u8 b1d;
     virtual void f2();
-    D(unsigned type, signed char n);
+    D_803402a0(unsigned type, signed char n);
 };
-D::D(unsigned type, signed char n) {
+D_803402a0::D_803402a0(unsigned type, signed char n) {
     x14 = (n + 1) * 100;
     b1c = 0;
     b1d = 0;

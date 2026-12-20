@@ -10,12 +10,12 @@ struct L : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50;
     L() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
     virtual ~L(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
-struct D : L {
+struct D_80313248 : L {
     int x54; u8 b58; int x5c; u8 b60, b61; bool b62; u8 b63; float x64; char p68[0xc]; int x74;
-    D(int a, u8 b, int c, u8 d, u8 e, u8 f, float g, int h, int k);
-    virtual ~D();
+    D_80313248(int a, u8 b, int c, u8 d, u8 e, u8 f, float g, int h, int k);
+    virtual ~D_80313248();
 };
-D::D(int a, u8 b, int c, u8 d, u8 e, u8 f, float g, int h, int k) : x54(a), b58(b), x5c(c), b60(d), b61(e), b63(f), x64(g), x74(h) {
+D_80313248::D_80313248(int a, u8 b, int c, u8 d, u8 e, u8 f, float g, int h, int k) : x54(a), b58(b), x5c(c), b60(d), b61(e), b63(f), x64(g), x74(h) {
     b62 = k;
     v94();
 }

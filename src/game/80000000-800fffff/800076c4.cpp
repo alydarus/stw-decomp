@@ -70,7 +70,7 @@ extern u16 *sda_m7868;
 extern u16 *sda_m7864;
 extern TextBlock D_8034c18c;
 extern char D_80311570[];
-void fn_8007c25c(void *, void *, u32);
+void CopyBytes(void *, void *, u32);
 void fn_80268d78(void *);
 int fn_800076c4(u32 letters, int slack);
 }
@@ -81,7 +81,7 @@ int fn_800076c4(u32 letters, int slack) {
     sda_m7fe8 = letters;
     u16 *old = sda_m786c;
     sda_m786c = (u16 *)new (D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4) Letter[letters];
-    fn_8007c25c(sda_m786c, old, (sda_m7868 - old) * 2);
+    CopyBytes(sda_m786c, old, (sda_m7868 - old) * 2);
     int moved = (char *)sda_m786c - (char *)old;
     for (TextIterator it = D_8034c18c.Begin(); !it.AtEnd(D_8034c18c); it.Next()) {
         if (*it.at) *(char **)it.at += moved;

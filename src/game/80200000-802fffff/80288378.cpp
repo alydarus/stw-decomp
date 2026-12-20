@@ -28,12 +28,12 @@ struct Palette {
     Palette() : green(0, 255, 0), blue(0, 0, 255), red(255, 0, 0), cyan(0, 255, 255), white(255, 255, 255) {}
 };
 struct Rgba { u8 r, g, b, a; };
-struct Node {
+struct Node_80316cc4 {
     int x0, x4;
-    Node() : x0(0) {}
-    virtual ~Node();
+    Node_80316cc4() : x0(0) {}
+    virtual ~Node_80316cc4();
 };
-struct Glow : Node {
+struct Glow : Node_80316cc4 {
     Rgba col;
     u8 x10;
     Mtx m;

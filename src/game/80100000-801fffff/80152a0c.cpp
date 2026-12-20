@@ -18,12 +18,12 @@ static inline void loopSp(Owner *o, int st, float sp) {
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
     start(&o->tm, &o->tm);
 }
-struct D : Activity {
+struct D_80323a38 : Activity {
     u8 x10;
     virtual void d0();
-    D(Owner *o, u8 x);
+    D_80323a38(Owner *o, u8 x);
 };
-D::D(Owner *o, u8 x) : Activity(o, 0x98) {
+D_80323a38::D_80323a38(Owner *o, u8 x) : Activity(o, 0x98) {
     o->f30c.b0 = 1;
     o->f308.b2 = 0;
     bf().b2 = 0;

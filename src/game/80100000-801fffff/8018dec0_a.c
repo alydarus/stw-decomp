@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct B { struct B *next; } B;
-extern B *gHead; extern char vtD[], vtB[];
+extern B *gHead_80478c08; extern char vtD[], vtB[];
 void cl(void *); void mid(void *);
 void *fn_8018dec0(char *t) {
   if (t) {
@@ -12,7 +12,7 @@ void *fn_8018dec0(char *t) {
     mid(t);
     if (t) {
       *(void **)(t + 0xc) = vtB;
-      for (pp = &gHead; *pp; pp = &(*pp)->next) { if (*pp == (B *)t) { *pp = ((B *)t)->next; break; } }
+      for (pp = &gHead_80478c08; *pp; pp = &(*pp)->next) { if (*pp == (B *)t) { *pp = ((B *)t)->next; break; } }
     }
   }
   return t;

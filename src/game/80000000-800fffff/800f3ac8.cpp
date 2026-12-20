@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct M0 { char d[0x10]; M0(); };
+struct M0_800ff17c { char d[0x10]; M0_800ff17c(); };
 struct M1 { char d[0x10]; M1(); };
 struct M2 { char d[0x10]; M2(); };
 struct M3 { char d[0x10]; M3(); };
@@ -76,12 +76,12 @@ struct M69 { char d[0x14]; M69(int); };
 struct M70 { char d[0x14]; M70(int); };
 struct M71 { char d[0x14]; M71(int); };
 struct O;
-struct X { int x0, x4, x8, xc, x10; char p[0x100 - 0x14]; X(O *, char *); ~X(); };
+struct Section { int x0, x4, x8, xc, x10; char p[0x100 - 0x14]; Section(O *, char *); ~Section(); };
 extern "C" { extern char D_80361984[]; extern char D_802fa2b8[]; void fn_800f4354(char *, char *); void fn_800ff300(char *, const char *); int fn_800f0a80(O *); }
 struct O {
     int x0, x4, x8, xc, x10, x14;
     char p18[0xb8 - 0x18];
-    M0 mb8;
+    M0_800ff17c mb8;
     M1 mc8;
     M2 md8;
     M3 me8;
@@ -163,7 +163,7 @@ O::O(char *name) : x0(0), x8(0), xc(0), x10(0), x14(0), mb8(), mc8(), md8(), me8
     fn_800ff300(buf, D_802fa2b8 + 0x282);
     fn_800ff300(buf, name);
     fn_800ff300(buf, D_802fa2b8 + 0x289);
-    X t(this, buf);
+    Section t(this, buf);
     x0 = t.x0;
     x4 = t.x4;
     x10 = t.xc;

@@ -6,15 +6,15 @@
 struct Obj { virtual void v0(); virtual void v1(int, float *, float); };
 struct Dst { char p[0x10]; float f[4]; };
 struct T { char p[0x58]; Obj *o; Dst *d; };
-extern char gB[]; extern float gT[];
+extern char gB_803a87cc[]; extern float gT_803849c8[];
 void pre(T *, int);
 void fn_80147db8(T *t) {
   float v[3];
-  gB[0] = 0;
+  gB_803a87cc[0] = 0;
   pre(t, 3);
   v[0] = 0.0f; v[1] = 0.0f; v[2] = 0.0f;
   t->o->v1(0, v, 45.0f);
   Dst *d = t->d;
-  const float *s = gT + 7;
+  const float *s = gT_803849c8 + 7;
   d->f[0] = s[0]; d->f[1] = s[1]; d->f[2] = s[2]; d->f[3] = s[3];
 }

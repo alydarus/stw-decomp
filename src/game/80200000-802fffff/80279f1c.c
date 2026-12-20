@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { int i0; int pad; int ic; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char D_a[], D_s[], D_b[], D_c[];
+extern char D_a_8027a35c[], D_s_8027a398[], D_b_8033f788[], D_c_8030e478[];
 void *fn_alloc(int, char *, char *, int, int);
 void *fn_new(void *, char *, char *, int, unsigned);
 void fn_free(void *, char *);
@@ -15,12 +15,12 @@ void fn_80279f1c(S *p, int cap) {
     p->n = 0;
     c = p->cap;
     if (p->items) {
-        fn_free(p->items, D_a);
+        fn_free(p->items, D_a_8027a35c);
         p->items = 0;
     }
     if (c) {
-        void *m = fn_alloc(c * 0xc + 0x10, D_b, D_c + 0x172, 0x38, 4);
-        p->items = fn_new(m, D_s, D_a, 0xc, c);
+        void *m = fn_alloc(c * 0xc + 0x10, D_b_8033f788, D_c_8030e478 + 0x172, 0x38, 4);
+        p->items = fn_new(m, D_s_8027a398, D_a_8027a35c, 0xc, c);
     }
     c = p->cap;
     if (p->arr) {
@@ -28,7 +28,7 @@ void fn_80279f1c(S *p, int cap) {
         p->arr = 0;
     }
     if (c) {
-        p->arr = fn_alloc(c * 4, D_b, D_c + 0x172, 0x38, 4);
+        p->arr = fn_alloc(c * 4, D_b_8033f788, D_c_8030e478 + 0x172, 0x38, 4);
     }
     for (i = 0; i < p->cap; i++) {
         E *e = &p->items[i];

@@ -12,11 +12,11 @@ extern "C" void fn_80180b20(void *, void *);
 extern "C" unsigned char fn_801ee234(void *);
 extern "C" void fn_801ee260(void *);
 struct L { int a; unsigned int b; B8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
-struct D : Activity {
+struct D_8031c0b4 : Activity {
     Bx *x10; int x14; float x18; float x1c; int x20; L l;
-    D(Owner *o, Bx *b, float f); virtual void d0();
+    D_8031c0b4(Owner *o, Bx *b, float f); virtual void d0();
 };
-D::D(Owner *o, Bx *b, float f) : Activity(o, 0x47), x10(0) {
+D_8031c0b4::D_8031c0b4(Owner *o, Bx *b, float f) : Activity(o, 0x47), x10(0) {
     x10 = b;
     if (b) x14 = b->x6;
     bf().b3 = 0;
@@ -38,4 +38,4 @@ D::D(Owner *o, Bx *b, float f) : Activity(o, 0x47), x10(0) {
     }
     if (o->xc0 && fn_801ee234(o->xc0)) fn_801ee260(o->xc0);
 }
-void use_d(Owner *o, Bx *b, float f) { new D(o, b, f); }
+void use_d(Owner *o, Bx *b, float f) { new D_8031c0b4(o, b, f); }

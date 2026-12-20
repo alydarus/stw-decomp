@@ -50,16 +50,16 @@ struct Item {
     Item();
 };
 
-struct Obj {
+struct RigidBodies {
     Array<Item> x0;
     Array<int> x8;
     Array<Item> x10, x18;
     int x20, x24;
-    Obj() : x20(0), x24(0) {}
+    RigidBodies() : x20(0), x24(0) {}
 };
 
 static H16 sda_m7108(0x7fff);
 static H16 sda_m7104(0x4000);
 static M44 D_8038d228(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_8038d268[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj D_8038d280;
+static RigidBodies D_8038d280;

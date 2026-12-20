@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct T { unsigned short n; char p[6]; unsigned short *arr; } T;
-extern int gR;
+extern int gR_80479650;
 int rnd(void *, int, int);
-void fn_80191fe4(T *t) { int a = rnd(&gR, 0, t->n - 1); int b = rnd(&gR, 0, t->n - 1); unsigned short x = t->arr[a]; t->arr[a] = t->arr[b]; t->arr[b] = x; }
+void fn_80191fe4(T *t) { int a = rnd(&gR_80479650, 0, t->n - 1); int b = rnd(&gR_80479650, 0, t->n - 1); unsigned short x = t->arr[a]; t->arr[a] = t->arr[b]; t->arr[b] = x; }

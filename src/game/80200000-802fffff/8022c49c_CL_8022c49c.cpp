@@ -23,7 +23,7 @@ struct L2 : L1 {
     L2() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; }
     virtual ~L2();
 };
-struct L3 : L2 {
+struct L3_8033b2c4 : L2 {
     char pad44[40];
     int m6c;
     char pad70[20];
@@ -33,7 +33,7 @@ struct L3 : L2 {
     int mcc;
     unsigned char gd0_0:1, gd0_1:1, gd0_2:1, gd0_3:1, gd0_4:1, gd0_5:1, gd0_6:1, gd0_7:1;
     int md4;
-    L3();
-    virtual ~L3();
+    L3_8033b2c4();
+    virtual ~L3_8033b2c4();
 };
-L3::L3() { mc8 = 0; mcc = 0; gd0_0 = 0; md4 = 0; m28 = 2; m2c = 2; m30 = 9; m6c = 0; m84 = 0; }
+L3_8033b2c4::L3_8033b2c4() { mc8 = 0; mcc = 0; gd0_0 = 0; md4 = 0; m28 = 2; m2c = 2; m30 = 9; m6c = 0; m84 = 0; }

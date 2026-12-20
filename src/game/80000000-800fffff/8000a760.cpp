@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern "C" void fn_80268d78(void *);
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" void fn_8007c25c(void *, void *, u32);
+extern "C" void CopyBytes(void *, void *, u32);
 extern "C" u32 fn_8007c128(u32 *);
 extern char D_803115d0[];
 extern "C" int sda_m61a0;
@@ -68,11 +68,11 @@ struct Stream {
     void Read(void *d, u32 n) {
         if (pos + n >= end) {
             u32 k = end - pos;
-            fn_8007c25c(d, pos, k);
+            CopyBytes(d, pos, k);
             pos += k;
             if (n != k) refill((char *)d + k, n - k);
         } else {
-            fn_8007c25c(d, pos, n);
+            CopyBytes(d, pos, n);
             pos += n;
         }
     }

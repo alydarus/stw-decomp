@@ -16,14 +16,14 @@ struct Base {
     char p10[8]; T18 *x18; char p1c[0x28]; u8 x44; u8 x45;
     Base(E *e, int n, int c, int z);
 };
-struct Mid : Base { Mid(E *e, int c) : Base(e, 0x28, c, 0) {} virtual ~Mid(); };
-struct D : Mid { D(E *e, int c); virtual ~D(); };
+struct Mid_8033fad4 : Base { Mid_8033fad4(E *e, int c) : Base(e, 0x28, c, 0) {} virtual ~Mid_8033fad4(); };
+struct D_8033fa5c : Mid_8033fad4 { D_8033fa5c(E *e, int c); virtual ~D_8033fa5c(); };
 extern "C" void fn_8007b3ec(char *);
 extern "C" void fn_800abb38(char *, char *);
 extern "C" void fn_80159b1c(int, char *);
 extern "C" void fn_8002a10c(void *, E *);
 extern "C" void fn_801edb58(int);
-D::D(E *e, int c) : Mid(e, c) {
+D_8033fa5c::D_8033fa5c(E *e, int c) : Mid_8033fad4(e, c) {
     e->f30c.a1 = 1;
     e->f5d0.a3 = 1;
     e->f236.a5 = 1;

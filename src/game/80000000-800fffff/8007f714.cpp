@@ -3,12 +3,12 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
-/* File::IsOpen() is a non-virtual member over the virtual IsOpenV(); the DOL makes that call through the vtable on the local file
+/* PackedFile::IsOpen() is a non-virtual member over the virtual IsOpenV(); the DOL makes that call through the vtable on the local file
    (lwz r12, 0x14(r12) at 0x8007f798, bctrl at 0x8007f7a0), after buf = 0 is stored. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 /* buffered file reader (vtable D_803115f0, destructor 8000ba74) */
 struct FileBase {
     int x0;
@@ -20,9 +20,9 @@ struct FileBase {
     u8 x18;
     FileBase() { x0 = 0; x10 = 0; x18 = 0; }
 };
-struct File : FileBase {
-    File() {}
-    ~File();
+struct PackedFile : FileBase {
+    PackedFile() {}
+    ~PackedFile();
     virtual void v0();
     virtual u8 Open(char *name, int mode);
     virtual void v2();
@@ -35,11 +35,11 @@ struct File : FileBase {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) ReadRaw((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -107,7 +107,7 @@ static inline int rfind(char *s, char c) {
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
-static inline void OpenFile(File *f, const char *path) {
+static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
@@ -121,7 +121,7 @@ extern "C" int fn_8007f714(void *self, char *name) {
     int b;
     u8 *p;
     fn_80006ed4(0x6060);
-    File f;
+    PackedFile f;
     OpenFile(&f, name);
     buf = 0;
     if (f.IsOpen()) {

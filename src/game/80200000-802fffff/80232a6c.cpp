@@ -20,13 +20,13 @@ void *operator new(size_t, char *, const char *, int, int);
 struct A { virtual void v0(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
 struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
-struct D;
-struct X { char p[0x70]; X(D *); };
-struct D : L1 {
+struct D_8033bfac;
+struct X { char p[0x70]; X(D_8033bfac *); };
+struct D_8033bfac : L1 {
     char p20[0x4c - 0x20]; X *x4c; int x50; char p54[4]; int x58, x5c; u8 c0:1, c1:1; int x64;
-    D(); virtual ~D();
+    D_8033bfac(); virtual ~D_8033bfac();
 };
-D::D() : x58(0), x5c(0) {
+D_8033bfac::D_8033bfac() : x58(0), x5c(0) {
     c0 = 0;
     x64 = 0;
     x4c = new (D_8033bf90, "GC_HW2_Release_Prefix.h", 0x33, 4) X(this);

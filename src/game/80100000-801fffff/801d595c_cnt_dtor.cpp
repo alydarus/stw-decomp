@@ -8,5 +8,5 @@ struct F : A { virtual ~F() {} };
 struct G : F { virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */ virtual void f30(); /* 0x801cfc4c */ virtual ~G() {} };
 struct M1 { char pad[0x2ac]; u32 cnt; ~M1() { while (cnt) cnt--; } };
 struct M2 { char pad[0x7fc]; u32 cnt; ~M2() { while (cnt) cnt--; } };
-struct N : G { char pad[0x5c - 0x10]; M1 m1; M2 m2; virtual void f10(); /* 0x801d3398 */ virtual void f14(); /* 0x801d33e4 */ virtual void f1C(); /* 0x801d35c8 */ virtual void f20(); /* 0x801d3644 */ virtual void OnEnable(); /* 0x801d369c */ virtual void OnDisable(); /* 0x801d3718 */ virtual ~N(); };
-N::~N() {}
+struct N_80330ca8 : G { char pad[0x5c - 0x10]; M1 m1; M2 m2; virtual void f10(); /* 0x801d3398 */ virtual void f14(); /* 0x801d33e4 */ virtual void f1C(); /* 0x801d35c8 */ virtual void f20(); /* 0x801d3644 */ virtual void OnEnable(); /* 0x801d369c */ virtual void OnDisable(); /* 0x801d3718 */ virtual ~N_80330ca8(); };
+N_80330ca8::~N_80330ca8() {}

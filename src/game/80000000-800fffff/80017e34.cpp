@@ -28,12 +28,12 @@ extern "C" int sda_m6630;
 extern "C" int fn_80206120(void *, int);
 extern "C" float fn_80206100(void *);
 extern "C" void fn_80018c58(Activity *);
-struct D : Activity {
+struct D_803118a4 : Activity {
     float x28; char p2c[8]; float x34, x38;
-    D(Owner *o, int id, int st, u8 a, u8 b, float r, float r2);
+    D_803118a4(Owner *o, int id, int st, u8 a, u8 b, float r, float r2);
     virtual void d0();
 };
-D::D(Owner *o, int id, int st, unsigned char a, unsigned char b, float r, float r2) : Activity(o, id) {
+D_803118a4::D_803118a4(Owner *o, int id, int st, unsigned char a, unsigned char b, float r, float r2) : Activity(o, id) {
     int alt, cur, s;
     o->f30c.b4 = 1;
     f1 = 1;

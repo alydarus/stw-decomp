@@ -6,15 +6,15 @@ typedef unsigned char u8;
 /* vtables 0x8031C3D0 (base), 0x8031C398 and 0x8031C220 */
 struct Element { virtual void v08(); ~Element() {} };
 struct Image : Element { virtual void v08(); int x4[9]; ~Image() {} };
-struct Label : Element { virtual void v08(); int x4[4]; ~Label() {} };
-struct Buffer { void *p; int n; void Free(); ~Buffer() { Free(); } };    /* Free: 800dc4d0 */
+struct Label_8031c220 : Element { virtual void v08(); int x4[4]; ~Label_8031c220() {} };
+struct Buffer_800dc4d0 { void *p; int n; void Free(); ~Buffer_800dc4d0() { Free(); } };    /* Free: 800dc4d0 */
 struct Images { Image *p; int n; void Free(); ~Images() { Free(); } };   /* Free: 800dc484 */
 struct Screen { virtual ~Screen(); };
 struct Panel {
     int x0;
-    Buffer x4;
+    Buffer_800dc4d0 x4;
     Images xc;
-    Label x14;
+    Label_8031c220 x14;
     Image x28;
     Image x50;
     char p78[0xa8 - 0x78];

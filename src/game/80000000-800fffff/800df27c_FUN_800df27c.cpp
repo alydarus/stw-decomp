@@ -7,9 +7,9 @@ struct ModelBase {
     int x0, x4;
     virtual ~ModelBase() {}
 };
-struct Model : ModelBase {
+struct Entry_800640a4 : ModelBase {
     int xc[18];
-    ~Model();
+    ~Entry_800640a4();
 };
-struct Light { Model model[2]; ~Light(); };
+struct Light { Entry_800640a4 model[2]; ~Light(); };
 Light::~Light() {}

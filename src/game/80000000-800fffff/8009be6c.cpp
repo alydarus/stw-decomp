@@ -83,7 +83,7 @@ extern "C" char *fn_802cd314(char *, const char *);
 extern "C" char *fn_802cd2a4(char *, const char *);
 extern "C" int fn_802d2188(const char *, const char *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void fn_8007c25c(void *, const void *, u32);
+extern "C" void CopyBytes(void *, const void *, u32);
 extern "C" void fn_8000bbc8(F *);
 extern "C" void fn_8009efbc(V *, int, int);
 extern "C" void fn_8009f058(E **, int, int);
@@ -93,11 +93,11 @@ extern "C" u16 fn_80063714(void *, u8);
 static inline void rdn(F *f, char *dst, u32 len) {
     if (f->cur + len >= f->end) {
         u32 rem = f->end - f->cur;
-        fn_8007c25c(dst, f->cur, rem);
+        CopyBytes(dst, f->cur, rem);
         f->cur += rem;
         if (len != rem) f->refill(dst + rem, len - rem);
     } else {
-        fn_8007c25c(dst, f->cur, len);
+        CopyBytes(dst, f->cur, len);
         f->cur += len;
     }
 }

@@ -76,15 +76,15 @@ struct Root {
     virtual ~Root();
     Root(A *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(id) {}
 };
-struct Mid : Root {
+struct Mid_80318234 : Root {
     int x10; f32 x14; int x18; int x1c; F8 f20; char p21[3]; int x24;
-    virtual ~Mid();
-    Mid(A *a) : Root(a, 0x46) { x14 = 0.2f; x18 = 0; x1c = 0; f20.a0 = 0; x24 = 0; x10 = 0; }
+    virtual ~Mid_80318234();
+    Mid_80318234(A *a) : Root(a, 0x46) { x14 = 0.2f; x18 = 0; x1c = 0; f20.a0 = 0; x24 = 0; x10 = 0; }
 };
-struct D : Mid {
+struct D_80318220 : Mid_80318234 {
     char p28[4]; f32 x2c;
-    D(A *a, V4 *p);
-    virtual ~D();
+    D_80318220(A *a, V4 *p);
+    virtual ~D_80318220();
 };
 static inline void setState(A *p, int s) {
     if (p->f1b0.a0) fn_8007b3ec(p->xe0);
@@ -100,7 +100,7 @@ static inline void setState(A *p, int s) {
 }
 static inline void s234(A *a) { a->f234.a0 = 1; a->x240 = 0; }
 static inline void s233(A *a) { a->f233.a6 = 0; a->f233.a7 = 1; }
-D::D(A *a, V4 *p) : Mid(a) {
+D_80318220::D_80318220(A *a, V4 *p) : Mid_80318234(a) {
     f32 w;
     f32 lim = -(f32)dsqrt(360.0);
     a->f308.a2 = 0;

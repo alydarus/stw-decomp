@@ -40,7 +40,7 @@ struct V4 { float x, y, z, w; };
 struct S { char p0[0x38]; void *x38; float x3c, x40, x44; void *x48; int x4c; float x50; };
 struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct C : B {
+struct C_8032fb58 : B {
     V4 x14;
     u8 x24;
     void *x28;
@@ -51,7 +51,7 @@ struct C : B {
     u8 x4c;
     u8 x4d;
     char p4e[6];
-    C() {}
+    C_8032fb58() {}
     void init(S *s) {
         void *p;
         bool f;
@@ -85,17 +85,17 @@ struct C : B {
         x48 = 0.0f;
         x2c = k;
     }
-    virtual ~C();
+    virtual ~C_8032fb58();
 };
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-C *fn_802708cc(int a, S **pp) {
+C_8032fb58 *fn_802708cc(int a, S **pp) {
     S *s;
     void *m;
     s = *pp;
     m = operator new(0x54, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    C *c = new (m) C();
+    C_8032fb58 *c = new (m) C_8032fb58();
     c->init(s);
     return c;
 }

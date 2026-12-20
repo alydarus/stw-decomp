@@ -27,18 +27,18 @@ extern char D_8030d4b0[];
 inline void *operator new(size_t s) { return operator new(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new[](size_t s) { return operator new(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
-struct Blk {
+struct Blk_8026822c {
     void **data;
-    Blk *next;
-    Blk *prev;
+    Blk_8026822c *next;
+    Blk_8026822c *prev;
     u32 cap;
     u32 used;
-    Blk(u32 n);
+    Blk_8026822c(u32 n);
     void **fn_80267e9c();
     void **Alloc(u32 n) { return (void **)new char[(n * 4 + 3) & ~3]; }
 };
 
-inline Blk::Blk(u32 n) {
+inline Blk_8026822c::Blk_8026822c(u32 n) {
     next = 0;
     prev = 0;
     cap = n ? n : 8;
@@ -46,13 +46,13 @@ inline Blk::Blk(u32 n) {
     data = Alloc(cap);
 }
 
-inline void **Blk::fn_80267e9c() {
+inline void **Blk_8026822c::fn_80267e9c() {
     if (used < cap) return &data[used++];
     if (!next) {
-        next = new Blk(cap * 2);
+        next = new Blk_8026822c(cap * 2);
         next->prev = this;
     }
     return next->fn_80267e9c();
 }
 
-void **dummy_get(Blk *b) { return b->fn_80267e9c(); }
+void **dummy_get(Blk_8026822c *b) { return b->fn_80267e9c(); }

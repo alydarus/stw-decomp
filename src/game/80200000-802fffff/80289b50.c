@@ -31,7 +31,7 @@ extern G D_80455800;
 extern u8 D_804559a0[];
 extern int sda13_m60a0;
 void fn_8000540c(void *, int, u32);
-void fn_800054f4(void *, void *, u32);
+void memcpy(void *, void *, u32);
 int fn_8029e6c8(void *, G *);
 int fn_80006b84(G *, void *, int, int);
 void fn_8029e790(G *);
@@ -48,7 +48,7 @@ int fn_80289b50(void *file) {
         fn_8029e790(&D_80455800);
         return 0;
     }
-    fn_800054f4(D_80455800.x3c, D_804559a0, 0x30);
+    memcpy(D_80455800.x3c, D_804559a0, 0x30);
     if (fn_802cd17c(D_80455800.x3c, "THP") != 0) {
         fn_8029e790(&D_80455800);
         return 0;
@@ -62,7 +62,7 @@ int fn_80289b50(void *file) {
         fn_8029e790(&D_80455800);
         return 0;
     }
-    fn_800054f4(&D_80455800.h6c, D_804559a0, 0x14);
+    memcpy(&D_80455800.h6c, D_804559a0, 0x14);
     off += 0x14;
     D_80455800.ba7 = 0;
     for (i = 0; i < D_80455800.h6c.n; i++) {
@@ -72,7 +72,7 @@ int fn_80289b50(void *file) {
                 fn_8029e790(&D_80455800);
                 return 0;
             }
-            fn_800054f4(D_80455800.x80, D_804559a0, 0xc);
+            memcpy(D_80455800.x80, D_804559a0, 0xc);
             off += 0xc;
             break;
         case 1:
@@ -80,7 +80,7 @@ int fn_80289b50(void *file) {
                 fn_8029e790(&D_80455800);
                 return 0;
             }
-            fn_800054f4(D_80455800.x8c, D_804559a0, 0x10);
+            memcpy(D_80455800.x8c, D_804559a0, 0x10);
             off += 0x10;
             D_80455800.ba7 = 1;
             break;

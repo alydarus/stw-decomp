@@ -35,12 +35,12 @@ static const char *const pre_8030daf8[] = {
 };
 struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct C : B { int g, h, i; C() { g = 0; h = 0; } virtual ~C(); };
+struct C_8033c464 : B { int g, h, i; C_8033c464() { g = 0; h = 0; } virtual ~C_8033c464(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-C *fn_8026d8c8(char *self, char **argp) {
+C_8033c464 *fn_8026d8c8(char *self, char **argp) {
     int c, b, a; char *s;
-    C *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C;
+    C_8033c464 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c464;
     s = *argp;
 
     a = *(int *)(s + 0x40);

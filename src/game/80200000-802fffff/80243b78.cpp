@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 
-/* Loads the 15 particle effect files (name list at sda_m7c0c..) and byte-swaps their records. File is the reader class of the
+/* Loads the 15 particle effect files (name list at sda_m7c0c..) and byte-swaps their records. PackedFile is the reader class of the
    exact siblings 8006bd90, 80075524 and 8007f714; Ok() is a plain member over the virtual IsOpen(), as in 8007f714
    (the DOL calls it through the vtable on the local file at 0x80243f6c..).
    Array is the array class of 80194014 (exact); its operator[] works out each record's address again for every field, as the
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 /* buffered file reader (vtable 0x803115f0, destructor 0x8000ba74); same class as in 8006bd90 and 80075524 */
 struct FileBase {
     int x0;
@@ -25,9 +25,9 @@ struct FileBase {
     u8 x18;
     FileBase() { x0 = 0; x10 = 0; x18 = 0; }
 };
-struct File : FileBase {
-    File() {}
-    ~File();
+struct PackedFile : FileBase {
+    PackedFile() {}
+    ~PackedFile();
     virtual void v0();
     virtual u8 Open(char *name, int mode);
     virtual void v2();
@@ -39,11 +39,11 @@ struct File : FileBase {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) ReadRaw((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -60,7 +60,7 @@ struct L { Ent *ents; u32 cnt; };
 struct E { char p[0x1a4]; V3 x1a4; char x1b0[0x240 - 0x1b0]; char x240[0x2c0 - 0x240]; };
 struct O { char p0[4]; u8 x4; char p5[3]; int x8; int xc; E *x10; E **x14; char x18[0x34 - 0x18]; Blk x34[15]; Blk *x9d0[15]; Ent xa0c; };
 extern "C" {
-void fn_8000bbc8(File *);
+void fn_8000bbc8(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -140,7 +140,7 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
             char path[0x100];
             strcpy(path, sda_m7c10);
             strcat(path, names[k]);
-            File file;
+            PackedFile file;
             fn_80007d68(&tmp, path);
             file.OpenRead(fn_80008ab0(&tmp));
             fn_80007fb4(&tmp, -1);

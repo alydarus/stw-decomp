@@ -15,5 +15,5 @@ struct M : Base {
     M() : Base(8, 0) { v34(); for (char i = 0; i < 6; i++) arr[i] = 2; }
     virtual ~M();
 };
-struct D : M { char padx[0x18]; u8 m5c; int m60; D(); virtual ~D(); };
-D::D() { m5c = 0; m60 = 0; }
+struct D_80338204 : M { char padx[0x18]; u8 m5c; int m60; D_80338204(); virtual ~D_80338204(); };
+D_80338204::D_80338204() { m5c = 0; m60 = 0; }

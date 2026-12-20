@@ -11,12 +11,12 @@ struct X {
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual Y *get();
 };
-struct D : Activity {
+struct D_8031bb30 : Activity {
     X *x10; Y *x14; int x18; int x1c;
     virtual void d0();
-    D(Owner *o, X *p, int st);
+    D_8031bb30(Owner *o, X *p, int st);
 };
-D::D(Owner *o, X *p, int st) : Activity(o, 0x67) {
+D_8031bb30::D_8031bb30(Owner *o, X *p, int st) : Activity(o, 0x67) {
     x14 = 0;
     o->f30c.b1 = 1;
     x14 = 0;

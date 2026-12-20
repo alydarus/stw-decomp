@@ -35,15 +35,15 @@ struct Record {
     char p18[0x3c - 0x18];
     int x3c;
 };
-class Object {
+class Object_8022dfe4 {
 public:
     char p0[0x38];
-    Object();    /* 0x8022dfe4 */
+    Object_8022dfe4();    /* 0x8022dfe4 */
     void setup(const Setup &s);    /* 0x8022e0fc */
 };
-extern "C" Object *fn_8026f790(void *, Record **record) {
+extern "C" Object_8022dfe4 *fn_8026f790(void *, Record **record) {
     Record *r = *record;
-    Object *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object;
+    Object_8022dfe4 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_8022dfe4;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x3c == 1;

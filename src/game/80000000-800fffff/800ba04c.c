@@ -6,7 +6,7 @@ struct V4 { float x, y, z, w; };
 struct Arr { int n; struct V3 *v; };
 struct Arr2 { int pad; struct V3 *v; };
 struct Params { u8 a; u16 b; u16 c; float d; u32 e; float f; u8 g; struct Arr2 *h; struct Arr *i; };
-extern struct Params gP;
+extern struct Params gP_8038ceb0;
 extern struct Arr gA; extern struct Arr2 gB;
 struct Sub { int w[4]; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };
@@ -18,7 +18,7 @@ void fn_800ba04c(struct Obj *o, const struct V4 *pos) {
     int n;
     int i;
     float pw, pz, py, px;
-    prm.a = gP.a; prm.b = gP.b; prm.c = gP.c; prm.d = gP.d; prm.e = gP.e; prm.f = gP.f; prm.g = gP.g;
+    prm.a = gP_8038ceb0.a; prm.b = gP_8038ceb0.b; prm.c = gP_8038ceb0.c; prm.d = gP_8038ceb0.d; prm.e = gP_8038ceb0.e; prm.f = gP_8038ceb0.f; prm.g = gP_8038ceb0.g;
     px = pos->x; py = pos->y; pz = pos->z; pw = pos->w;
     prm.h = 0; prm.i = &gA;
     n = prm.i->n;

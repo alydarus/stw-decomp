@@ -23,11 +23,8 @@ int __put_char(int c, FILE* stream) {
 
     if (stream->file_state.io_state == __neutral && (stream->file_mode.io_mode & __write)) {
         if ((stream->file_mode.io_mode & __append)) {
-            #if PLATFORM_GCN
+            /* the DOL calls fseek (802c93d0), the locked form */
             if (fseek(stream, 0, 2) != 0)
-            #else
-            if (_fseek(stream, 0, 2) != 0)
-            #endif
             {
                 return 0;
             }

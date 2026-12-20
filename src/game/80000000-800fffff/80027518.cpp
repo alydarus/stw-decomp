@@ -28,11 +28,11 @@ struct Base {
     B8 &bf() { return *(B8 *)this; }
     Base(Owner *o, int n, Owner *h, const V4 *z);
 };
-struct Mid : Base {
-    Mid(Owner *o, Owner *h) : Base(o, 0xb7, h, 0) { x48.b0 = 0; o->f235.b5 = 0; }
-    virtual ~Mid();
+struct Mid_80311bac : Base {
+    Mid_80311bac(Owner *o, Owner *h) : Base(o, 0xb7, h, 0) { x48.b0 = 0; o->f235.b5 = 0; }
+    virtual ~Mid_80311bac();
 };
-struct X : Mid { X(Owner *o, Owner *h, Tg *t); virtual ~X(); };
+struct X_80311b5c : Mid_80311bac { X_80311b5c(Owner *o, Owner *h, Tg *t); virtual ~X_80311b5c(); };
 extern "C" double fn_802d1ea0(double, double);
 extern "C" float fn_80012ad0(float *);
 extern "C" void fn_8001fc3c(B8 *, Owner *, int, int);
@@ -41,8 +41,8 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-X::X(Owner *o, Owner *h, Tg *t) : Mid(o, h) {
-    X *x = this;
+X_80311b5c::X_80311b5c(Owner *o, Owner *h, Tg *t) : Mid_80311bac(o, h) {
+    X_80311b5c *x = this;
     x->x60.b0 = 0;
     x->owner->f30c.b1 = 1;
     x->x4c = 0;

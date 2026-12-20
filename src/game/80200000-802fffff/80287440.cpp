@@ -41,9 +41,9 @@ double fn_802d1ea0(double, double);
 u8 fn_801ee234(void *);
 void fn_801ee260(void *);
 }
-struct D;
-extern "C" void fn_80287a78(D *);
-extern "C" void fn_80287b88(D *);
+struct D_8033fa34;
+extern "C" void fn_80287a78(D_8033fa34 *);
+extern "C" void fn_80287b88(D_8033fa34 *);
 static inline void Play(Owner *o, int anim, float start_t) {
     if (o->f1b0.b0) stop(&o->tm);
     o->state = anim;
@@ -58,12 +58,12 @@ static inline void Face(Owner *o, const Owner *at) {
     if (o->x50 != yaw) o->x1c4 = 1;
     o->x50 = yaw;
 }
-struct D : Activity {
+struct D_8033fa34 : Activity {
     Owner *tp; u32 tid; float x18; float x1c; char pad[0x10]; signed char b30;
     virtual void d0();
-    D(Owner *o, float f, Owner *t);
+    D_8033fa34(Owner *o, float f, Owner *t);
 };
-D::D(Owner *o, float f, Owner *t) : Activity(o, 0x2a) {
+D_8033fa34::D_8033fa34(Owner *o, float f, Owner *t) : Activity(o, 0x2a) {
     tp = 0;
     o->f236.b5 = 1;
     o->f5d0.b3 = 1;

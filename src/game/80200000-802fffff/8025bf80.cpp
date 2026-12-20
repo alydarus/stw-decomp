@@ -10,11 +10,11 @@ extern char *sda13_m69c0;
 extern char D_80448bc0[];
 extern "C" int fn_802638ac(void *, int, float, int);
 extern "C" void fn_802556a0(void *, int);
-struct D : Activity {
+struct D_8033df54 : Activity {
     virtual void d0();
-    D(Owner *o);
+    D_8033df54(Owner *o);
 };
-D::D(Owner *o) : Activity(o, 0xc9) {
+D_8033df54::D_8033df54(Owner *o) : Activity(o, 0xc9) {
     ((BF2 *)this)->f5 = 0;
     ((BF2 *)this)->f6 = 0;
     o->f30c.b6 = 1;

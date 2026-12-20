@@ -25,9 +25,9 @@ static const char *earlierText[4] = {
     "collision type indices",
 };
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_803174e8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Element {
+struct Element_800707c0 {
     int x0;
-    Element();    /* 0x800707c0 */
+    Element_800707c0();    /* 0x800707c0 */
 };
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -39,4 +39,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_8007074c(Array<Element> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void fn_8007074c(Array<Element_800707c0> *a, u32 n, const char *name) { a->Allocate(n, name); }

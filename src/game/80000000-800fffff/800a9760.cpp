@@ -9,9 +9,9 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct File {
-    File();
-    ~File();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *end;
     int xc;
@@ -37,7 +37,7 @@ extern char D_802f59a0[];
 extern "C" void fn_80007d68(String *, char *);
 extern "C" char *fn_80008ab0(String *);
 extern "C" void fn_80007fb4(String *, int);
-extern "C" void fn_8000bbc8(File *);
+extern "C" void fn_8000bbc8(PackedFile *);
 extern "C" Disc *fn_80075154(char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int sprintf(char *, const char *, ...);
@@ -101,7 +101,7 @@ extern "C" Text *fn_800a9760(Text *o, int sel, char *ext, u8 flag) {
             u8 ok;
             o->language = i;
             MakeName(full, path, D_8031bc8c[o->language], ext, sfx);
-            File f;
+            PackedFile f;
             fn_80007d68(&tmp, full);
             ok = f.OpenRead(fn_80008ab0(&tmp));
             fn_80007fb4(&tmp, -1);

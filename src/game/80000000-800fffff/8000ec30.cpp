@@ -90,24 +90,24 @@ u8 s1 : 1;
     }
 };
 enum Id { ID_A = 0x1b, ID_B = 0x1c };
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Own *x4;
     Id x8;
-    virtual ~Base();
-    Base(Own *o, int m) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(m == 2 ? ID_B : ID_A) {}
+    virtual ~Base_80311958();
+    Base_80311958(Own *o, int m) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(m == 2 ? ID_B : ID_A) {}
 };
-struct Mid : Base {
+struct Mid_8031bc48 : Base_80311958 {
     virtual void v0();
-    Mid(Own *o, int m) : Base(o, m) {}
+    Mid_8031bc48(Own *o, int m) : Base_80311958(o, m) {}
 };
-struct Der : Mid {
+struct Der_803116a4 : Mid_8031bc48 {
     int x10;
     f32 x14;
-    virtual ~Der();
-    Der(Own *o, int m);
+    virtual ~Der_803116a4();
+    Der_803116a4(Own *o, int m);
 };
-Der::Der(Own *o, int m) : Mid(o, m) {
+Der_803116a4::Der_803116a4(Own *o, int m) : Mid_8031bc48(o, m) {
     int a, b2;
     x14 = 0.0f;
     if (m == 1) {

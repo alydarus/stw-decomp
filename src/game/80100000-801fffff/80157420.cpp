@@ -85,7 +85,7 @@ struct SoundPlayer {
     u8 asked;
 };
 extern "C" {
-extern Matrix camera_8044ac0c;
+extern Matrix camera_8044ac18;
 /* for each sound group: the least volume, the loudest sound so far, its player and its place */
 extern float groupVolume_803a9268[10];
 extern float groupLoudest_803a9290[10];
@@ -97,8 +97,8 @@ u8 fn_8015b128(u32 group);
 u8 fn_8015b440(u32 group);
 void fn_80157420(SoundPlayer *p, const Vec4 *where, Actor *a);
 }
-static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac0c.Position() - v).LengthSq(); }
-static inline float EarDistance(const Vec4 &v) { return (camera_8044ac0c.Position() - v).Length(); }
+static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac18.Position() - v).LengthSq(); }
+static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Position() - v).Length(); }
 /* asks to play a sound at a place or on an actor; the loudest one of a group wins */
 void fn_80157420(SoundPlayer *p, const Vec4 *where, Actor *a) {
     p->asked = 1;

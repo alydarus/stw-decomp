@@ -426,16 +426,16 @@ struct Buffer {
 struct Request;
 struct Cue;
 
-/* command queue; constructor 80204a78 and destructor 80204ac8 are in another unit */
-struct Queue {
+/* the sounds of a character's animations (game_sound_character_anim.cpp: constructor 80204a78, destructor 80204ac8) */
+struct AnimSounds {
     char p0[0x1c];
-    Queue();
-    ~Queue();
-    void Close();   /* 80204da8 */
+    AnimSounds();
+    ~AnimSounds();
+    void StopAll();   /* 80204da8 */
 };
 
 struct QueueSet {
-    Queue x0, x1c, x38, x54;
+    AnimSounds x0, x1c, x38, x54;
     int x70, x74, x78;
     u8 x7c;
     QueueSet()
@@ -447,10 +447,10 @@ struct QueueSet {
     }
     ~QueueSet()   /* 8015bb28 */
     {
-        x0.Close();
-        x1c.Close();
-        x38.Close();
-        x54.Close();
+        x0.StopAll();
+        x1c.StopAll();
+        x38.StopAll();
+        x54.StopAll();
     }
 };
 

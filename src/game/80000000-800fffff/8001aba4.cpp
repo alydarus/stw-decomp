@@ -4,10 +4,10 @@
 
 #define ACT_ASM
 #include "match/FP/bitf1t/act1a.h"
-struct D : Activity { D(Owner *o, float sp); virtual void d0(); };
-D::D(Owner *o, float sp) : Activity(o, 0x34) {
+struct D_8031182c : Activity { D_8031182c(Owner *o, float sp); virtual void d0(); };
+D_8031182c::D_8031182c(Owner *o, float sp) : Activity(o, 0x34) {
     o->f30c.b6 = 1;
     bf().b1 = 1;
     if (o->state != 0x76) loopS(o, 0x76, sp);
 }
-void use_d(Owner *o, float sp) { new D(o, sp); }
+void use_d(Owner *o, float sp) { new D_8031182c(o, sp); }

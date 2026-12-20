@@ -23,9 +23,9 @@ extern "C" char D_80316cb0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 56, 4); }
 /* constructor 80064450, no destructor */
-struct Item { int x0[8]; Item(); };
-struct Array { Item *p; int n; };
+struct Item_80064450 { int x0[8]; Item_80064450(); };
+struct Array { Item_80064450 *p; int n; };
 extern "C" void fn_80063998(Array *a, int n) {
-    a->p = new Item[n];
+    a->p = new Item_80064450[n];
     a->n = n;
 }

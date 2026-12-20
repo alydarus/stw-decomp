@@ -6,7 +6,7 @@
 // pf: DOL 0x800674dc keeps &f in r26 (addi r26,r1,0x1c) for the second header read; vopen/seek as in clean twin 8006199c
 typedef unsigned int u32;
 typedef unsigned char u8;
-extern "C" void fn_8007c25c(void *, u32, u32);
+extern "C" void CopyBytes(void *, u32, u32);
 struct F {
     F(); ~F(); void close();
     char p0[4]; u32 start; u32 end; u32 base; char p10[4]; u32 cur; char p18[4];
@@ -14,12 +14,12 @@ struct F {
     int read(void *dst, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            fn_8007c25c(dst, cur, k);
+            CopyBytes(dst, cur, k);
             cur += k;
             if (n != k) return k + fill((char *)dst + k, n - k);
             return k;
         } else {
-            fn_8007c25c(dst, cur, n);
+            CopyBytes(dst, cur, n);
             cur += n;
             return n;
         }

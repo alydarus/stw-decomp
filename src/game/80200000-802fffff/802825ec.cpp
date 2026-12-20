@@ -18,11 +18,11 @@ struct Base {
     float f3c; int w40; int w44; char p48[4]; float f4c; u8 b50; u8 b51; u8 b52;
     Base(O *o, int n, void *a, int z);
 };
-struct Mid : Base { Mid(O *o, void *a) : Base(o, 0x27, a, 0) {} virtual ~Mid(); };
-struct D : Mid { D(O *o, void *a); virtual ~D(); };
+struct Mid_8033fad4 : Base { Mid_8033fad4(O *o, void *a) : Base(o, 0x27, a, 0) {} virtual ~Mid_8033fad4(); };
+struct D_8033fac0 : Mid_8033fad4 { D_8033fac0(O *o, void *a); virtual ~D_8033fac0(); };
 extern "C" void fn_801edb58(int);
-extern "C" void fn_802827e0(D *);
-extern "C" void fn_80023b50(D *);
+extern "C" void fn_802827e0(D_8033fac0 *);
+extern "C" void fn_80023b50(D_8033fac0 *);
 extern "C" void fn_8002a10c(void *, O *);
 extern "C" void fn_8007b3ec(Tm *);
 extern "C" void fn_800abb38(Tm *, Tm *);
@@ -38,7 +38,7 @@ static inline void loopS(O *o, int st, float sp) {
     { float e = 0.05f * (float)o->n2; o->v1a4 = e - o->v1a0; }
     fn_800abb38(&o->tm, &o->tm);
 }
-D::D(O *o, void *a) : Mid(o, a) {
+D_8033fac0::D_8033fac0(O *o, void *a) : Mid_8033fad4(o, a) {
     fn_801edb58(o->xc0);
     o->b30c.a1 = 1;
     o->b5d0.a3 = 1;

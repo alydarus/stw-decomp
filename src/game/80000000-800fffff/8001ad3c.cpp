@@ -26,7 +26,7 @@ struct Root {
     virtual void d0();
     Root(Ent *e, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(e), x8(id) {}
 };
-struct O : Root {
+struct O_80311818 : Root {
     char p10[0x10];
     int x20;
     float x24;
@@ -38,7 +38,7 @@ struct O : Root {
     char p45[3];
     int x48;
     float x4c;
-    O(Ent *e, int x, const V4 *v, float x24Value, float x28Value);
+    O_80311818(Ent *e, int x, const V4 *v, float x24Value, float x28Value);
     virtual void d0();
 };
 extern char D_80311958[];
@@ -46,7 +46,7 @@ extern char D_80311818[];
 extern float sda2_m7e40, sda2_m7eb8;
 static inline u8 isK(Ent *e) { return (unsigned)(e->x1ac - 3) <= 1; }
 static inline void s48(int *p) { p[0] = 0; ((float *)p)[1] = 0.0f; }
-static inline void setup(O *o, Ent *e, int x, const V4 *v, float x24Value, float x28Value, int z, int one) {
+static inline void setup(O_80311818 *o, Ent *e, int x, const V4 *v, float x24Value, float x28Value, int z, int one) {
     e->f30c.a4 = one;
     e->f30c.a7 = one;
     o->f1 = one;
@@ -67,6 +67,6 @@ static inline void setup(O *o, Ent *e, int x, const V4 *v, float x24Value, float
     }
     s48(&o->x48);
 }
-O::O(Ent *e, int x, const V4 *v, float x24Value, float x28Value) : Root(e, 0x4f) {
+O_80311818::O_80311818(Ent *e, int x, const V4 *v, float x24Value, float x28Value) : Root(e, 0x4f) {
     setup(this, e, x, v, x24Value, x28Value, 0, 1);
 }

@@ -33,9 +33,9 @@ struct M44 {
     }
 };
 
-struct Elem {
+struct Elem_801d5a30 {
     u8 x0[0x20];
-    Elem();
+    Elem_801d5a30();
 };
 
 extern "C" u8 sda_m7ffc;
@@ -45,4 +45,4 @@ static H16 sda_m687c(0x4000);
 static M44 D_803cac40(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803cac80[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static int sda_m6878 = sda_m7ffc >> 1;
-static Elem D_803cac8c[0xaa];
+static Elem_801d5a30 D_803cac8c[0xaa];

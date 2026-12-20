@@ -44,15 +44,15 @@ public:
     virtual void v0();
 };
 /* vtable 0x8031b858 */
-class Entity : public Node {
+class Entity_8031b858 : public Node {
 public:
     int x14, x18;
     u8 x1c;
-    Entity() { x1c = 0; x18 = 0; x14 = 0; }
+    Entity_8031b858() { x1c = 0; x18 = 0; x14 = 0; }
     virtual void v0();
 };
 /* vtable 0x80330b7c */
-class Placed : public Entity {
+class Placed_80330b7c : public Entity_8031b858 {
 public:
     int pad20;
     Vector4 pos;
@@ -60,7 +60,7 @@ public:
     int pad48[3];
     float x54;
     u8 x58, x59;
-    Placed(const Vector4 &p, int a, int b, int c, float d, u8 e) : pos(p), x34(a), x38(b), x3c(c), x54(d), x58(e) { x40 = 0; x44 = 0; x59 = 0; }
+    Placed_80330b7c(const Vector4 &p, int a, int b, int c, float d, u8 e) : pos(p), x34(a), x38(b), x3c(c), x54(d), x58(e) { x40 = 0; x44 = 0; x59 = 0; }
     virtual void v0();
 };
 struct Record {
@@ -70,8 +70,8 @@ struct Record {
     float x38;
     int x3c, x40, x44, x48;
 };
-extern "C" Placed *fn_8026df6c(void *, Record **record) {
+extern "C" Placed_80330b7c *fn_8026df6c(void *, Record **record) {
     Record *r = *record;
     Vector4 pos(r->pos);
-    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Placed(pos, r->x40, r->x44, r->x48, r->x38, r->x3c);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Placed_80330b7c(pos, r->x40, r->x44, r->x48, r->x38, r->x3c);
 }

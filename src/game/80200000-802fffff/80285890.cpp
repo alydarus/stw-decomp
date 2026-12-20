@@ -33,7 +33,7 @@ struct B0 { int a; O *o; int b; };
 
 struct Activity : B0 { virtual ~Activity(); virtual void v1(); };
 
-struct Mid : Activity {
+struct Mid_8033fa98 : Activity {
 
     char pad[0x18 - 0x10];
 
@@ -41,7 +41,7 @@ struct Mid : Activity {
 
     virtual void key();
 
-    ~Mid() {
+    ~Mid_8033fa98() {
 
         ((F1 *)&o->b5d0)->b = 0;
 
@@ -63,5 +63,5 @@ struct Mid : Activity {
 
 };
 
-extern "C" Mid *fn_80285890(Mid *p) { p->Mid::~Mid(); return p; }
+extern "C" Mid_8033fa98 *fn_80285890(Mid_8033fa98 *p) { p->Mid_8033fa98::~Mid_8033fa98(); return p; }
 

@@ -17,9 +17,9 @@ struct Root {
     virtual void d0();
     Root(P *p, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(p), x8(id) {}
 };
-struct O : Root {
+struct O_8031b718 : Root {
     float x10; float x14; float x18; int x1c; u8 x20; u8 x21;
-    O(P *p);
+    O_8031b718(P *p);
     virtual void d0();
 };
 extern char D_80311958[];
@@ -46,7 +46,7 @@ static inline R *cur(P *p) {
         return (R *)(p->x18c + i * 64);
     }
 }
-O::O(P *p) : Root(p, 0x90) {
+O_8031b718::O_8031b718(P *p) : Root(p, 0x90) {
     float u;
     R *r;
     f2 = 0;

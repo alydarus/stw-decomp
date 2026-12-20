@@ -17,14 +17,14 @@ extern char D_8038b774[];
 void fn_802c2f6c(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
-void fn_dtor1(void);
+void fn_dtor1_802465d0(void);
 void fn_dtor2(void);
 inline static void fn_80245638_h(O *o, int z)
 {
   int i;
   if (o->v8)
   {
-    fn_802c2f6c(o->v8, fn_dtor1);
+    fn_802c2f6c(o->v8, fn_dtor1_802465d0);
     o->v8 = 0;
   }
   if (o->vc)

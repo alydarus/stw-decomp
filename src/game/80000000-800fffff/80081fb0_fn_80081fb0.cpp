@@ -4,8 +4,8 @@ Mat gA;
 Mat gB;
 char go1[0xe0 - 0x0 ];
 char go2[0x40];
-extern short g1;
-extern short g2;
+extern short g1_80478890;
+extern short g2_80478894;
 extern Mat sA;
 extern Mat sB;
 extern char sda13_m7939;
@@ -13,8 +13,8 @@ extern char sda13_m793a;
 extern "C" void fn_8008f240(void *);
 extern "C" void fn_8008104c(void *);
 extern "C" void fn_80081fb0(void) {
-    g1 = 0x7fff;
-    g2 = 0x4000;
+    g1_80478890 = 0x7fff;
+    g2_80478894 = 0x4000;
     if (sda13_m7939 == 0) {
         sA.m[0] = 1.0f; sA.m[1] = 0.0f; sA.m[2] = 0.0f; sA.m[3] = 0.0f;
         sA.m[4] = 0.0f; sA.m[5] = 1.0f; sA.m[6] = 0.0f; sA.m[7] = 0.0f;

@@ -29,9 +29,9 @@ struct X1a4 { char p[0x32]; u8 level; };
 struct X188 { char p[0x1a4]; X1a4 *x1a4; };
 struct X310 { char p[0x52]; short h52; };
 struct Unit { char p0[0xc0]; Xc0 *xc0; char pc4[0xc4]; X188 *x188; char p18c[0x184]; X310 *x310; };
-struct A { virtual ~A(); int x4; A() {} };
+struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { Handler x8; int xc; Handler x10, x14, x18; int x1c; M() { x8 = f80; xc = 0; x10 = f60; x14 = f40; x18 = f20; x1c = 0x13; } };
-struct B : A, M {
+struct B_8031ccf0 : A_8031cd00, M {
     int x20;
     int x24;
     int x28;
@@ -40,20 +40,20 @@ struct B : A, M {
     short x38;
     u8 x3a;
     int x3c, x40;
-    B(int a, Unit *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }
-    virtual ~B();
+    B_8031ccf0(int a, Unit *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }
+    virtual ~B_8031ccf0();
 };
-struct D : B {
+struct D_80331780 : B_8031ccf0 {
     float x44;
     float x48;
     u16 x4c;
     u8 x4e;
     u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1;
     u8 x50;
-    D(int a, Unit *b, int c, int d);
-    virtual ~D();
+    D_80331780(int a, Unit *b, int c, int d);
+    virtual ~D_80331780();
 };
-D::D(int a, Unit *b, int c, int d) : B(a, b, c, d) {
+D_80331780::D_80331780(int a, Unit *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     x38 = 0;
     x2c->xc0->b1d = 0;
     c3 = 0;

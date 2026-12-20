@@ -27,14 +27,14 @@ struct Own {
         fn_800abb38(xe0, xe0);
     }
 };
-struct Base {
+struct Base_80311958 {
     union {
         u16 hw;
         struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; } b;
     };
     Own *x4; int x8;
     virtual void f0();
-    Base(Own *o) {
+    Base_80311958(Own *o) {
         hw = __rlwimi(hw, 0, 13, 18, 18);
         hw = __rlwimi(hw, 0, 12, 19, 19);
         hw = __rlwimi(hw, 1, 11, 20, 20);
@@ -43,13 +43,13 @@ struct Base {
         x4 = o; x8 = 0xc2;
     }
 };
-struct Der : Base {
+struct Der_8032fec4 : Base_80311958 {
     Q *x10; int x14; int x18; f32 x1c; int x20; u8 x24;
     u8 c0 : 1; u8 c1 : 1; u8 c2 : 1; u8 c3 : 1;
     virtual void f0();
-    Der(Own *o, Q *q, int m);
+    Der_8032fec4(Own *o, Q *q, int m);
 };
-Der::Der(Own *o, Q *q, int m) : Base(o), x10(0) {
+Der_8032fec4::Der_8032fec4(Own *o, Q *q, int m) : Base_80311958(o), x10(0) {
     o->q7 = 1;
     b.b2 = 0;
     b.b1 = 0;

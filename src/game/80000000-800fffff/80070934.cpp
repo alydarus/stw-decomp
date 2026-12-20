@@ -9,16 +9,16 @@ struct S {
     int x0, x4; char *x8; int xc, x10; char *x14; int x18;
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void v5(void *, u32);
 };
-extern "C" void fn_8007c25c(void *, char *, u32);
+extern "C" void CopyBytes(void *, char *, u32);
 extern "C" void fn_80070934(T *t, S *s);
 static inline void rd(S *s, void *d, u32 n) {
     if (s->x14 + n >= s->x8) {
         u32 k = s->x8 - s->x14;
-        fn_8007c25c(d, s->x14, k);
+        CopyBytes(d, s->x14, k);
         s->x14 += k;
         if (k != n) s->v5((char *)d + k, n - k);
     } else {
-        fn_8007c25c(d, s->x14, n);
+        CopyBytes(d, s->x14, n);
         s->x14 += n;
     }
 }

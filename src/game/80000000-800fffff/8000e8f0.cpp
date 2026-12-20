@@ -66,11 +66,11 @@ template <class E> struct Vec {
 };
 struct B { char c[100]; char rest[0x17d4 - 100]; B() { for (int i = 0; i < 100; i++) c[i] = 0; } };
 struct D;
-struct L { D *head; D *cur; L() : head(0), cur(0) {} ~L(); };
+struct L_8000d9f0 { D *head; D *cur; L_8000d9f0() : head(0), cur(0) {} ~L_8000d9f0(); };
 H g1(0x7fff);
 H g2(0x4000);
 B gb;
 u32 gticks = *(u32 *)0x800000f8 / 4 / 1000;
-L gl;
+L_8000d9f0 gl;
 Pool<S58> gpool(1, S58());
 Vec<T *> gvec(1, gpool[0]);

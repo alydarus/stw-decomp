@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { int w[3]; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char D_a[], D_b[];
+extern char D_a_80342558[], D_b_803102e0[];
 void *fn_80268b30(int, char *, char *, int, int);
 void *fn_802c3214(void *, void *, void *, int, int);
 void fn_802c2f6c(void *, void *);
@@ -21,7 +21,7 @@ void fn_80292b3c(S *p, int cap) {
         p->items = 0;
     }
     if (c) {
-        void *m = fn_80268b30(c * 0xc + 0x10, D_a, D_b + 0x172, 0x38, 4);
+        void *m = fn_80268b30(c * 0xc + 0x10, D_a_80342558, D_b_803102e0 + 0x172, 0x38, 4);
         p->items = fn_802c3214(m, fn_80293164, fn_802930bc, 0xc, c);
     }
     c = p->cap;
@@ -30,7 +30,7 @@ void fn_80292b3c(S *p, int cap) {
         p->arr = 0;
     }
     if (c) {
-        p->arr = fn_80268b30(c * 4, D_a, D_b + 0x172, 0x38, 4);
+        p->arr = fn_80268b30(c * 4, D_a_80342558, D_b_803102e0 + 0x172, 0x38, 4);
     }
     for (i = 0; i < p->cap; i++) {
         fn_80292d18(&p->items[i], i);

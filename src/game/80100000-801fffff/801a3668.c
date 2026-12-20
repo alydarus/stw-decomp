@@ -7,12 +7,12 @@ extern char D_8038b774[];
 void fn_802c2f6c(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
-void fn_dtor1(void);
+void fn_dtor1_801a479c(void);
 void fn_dtor2(void);
 inline static void h(O *o, int z)
 {
   int i;
-  if (o->xa) { fn_802c2f6c(o->xa, fn_dtor1); o->xa = 0; }
+  if (o->xa) { fn_802c2f6c(o->xa, fn_dtor1_801a479c); o->xa = 0; }
   if (o->xb) { fn_80268d78(o->xb); o->xb = 0; }
   for (i = z; i < o->xc; i++) fn_800a9508(D_8038b774, *((u16 *) ((o->xd + (i * 8)) + 4)));
   if (o->xd) { fn_802c2f6c(o->xd, fn_dtor2); o->xd = 0; }

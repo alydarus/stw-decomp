@@ -8,7 +8,7 @@ extern char D_802f59a0[];
 extern char D_8031bc78[];
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern char *fn_800aa0cc(T *, char *, int);
-extern void fn_800054f4(void *, void *, u32);
+extern void memcpy(void *, void *, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -59,7 +59,7 @@ void fn_800a9e0c(T *o, char *str) {
             } else {
                 s++;
                 k = e - s + 1;
-                fn_800054f4(o->x10 + pa, s, k - 1);
+                memcpy(o->x10 + pa, s, k - 1);
                 o->x10[pa + k - 1] = 0;
                 o->x14[n] = o->x10 + pa;
                 pa += k;
@@ -72,7 +72,7 @@ void fn_800a9e0c(T *o, char *str) {
                     int k2;
                     s++;
                     k2 = e - s + 1;
-                    fn_800054f4(o->x1c + pb, s, k2 - 1);
+                    memcpy(o->x1c + pb, s, k2 - 1);
                     o->x1c[pb + k2 - 1] = 0;
                     o->x20[n] = o->x1c + pb;
                     pb += k2;

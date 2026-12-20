@@ -41,22 +41,22 @@ struct L1 : B {
     L1() { m1c = 0; *(int *)((char *)this + 0x18) = 0; *(int *)((char *)this + 0x14) = 0; }
     virtual ~L1();
 };
-struct L2 : L1 {
+struct L2_8032b404 : L1 {
     int m20;
     int m24;
-    L2() { m20 = 0; m24 = 0; }
+    L2_8032b404() { m20 = 0; m24 = 0; }
     char padz[12];
-    virtual ~L2();
+    virtual ~L2_8032b404();
 };
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_80171204(void *, int, int);
-L2 *fn_8026e714(char *self, char **argp) {
+L2_8032b404 *fn_8026e714(char *self, char **argp) {
 
     char *s = *argp;
     void *p = operator new(52, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L2 *o = new (p) L2;
+    L2_8032b404 *o = new (p) L2_8032b404;
     fn_80171204(o, *(int *)(self + 0x38) + *(int *)(s + 0x3c), *(int *)(s + 0x40));
     return o;
 }

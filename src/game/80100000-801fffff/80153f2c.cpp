@@ -4,12 +4,12 @@
 
 #include "match/G3/act.h"
 struct OwX { char p[0x34c]; int x34c; };
-struct D : Activity {
+struct D_803239e8 : Activity {
     V4 v;
     virtual void d0();
-    D(Owner *o);
+    D_803239e8(Owner *o);
 };
-D::D(Owner *o) : Activity(o, 0x9d) {
+D_803239e8::D_803239e8(Owner *o) : Activity(o, 0x9d) {
     o->f30c.b0 = 1;
     o->f308.b2 = 0;
     ((BF *)this)->f5 = 0;

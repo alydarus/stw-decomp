@@ -6,11 +6,11 @@
 typedef unsigned long size_t;
 void *operator new(size_t, void *);
 void *operator new(size_t);
-struct Elem { Elem(int); char d[24]; };
-struct Pool { Elem *base; Pool *next; Pool *owner; unsigned cap; unsigned cnt; Pool(int); Elem *alloc(int); };
+struct Elem_800f69f0 { Elem_800f69f0(int); char d[24]; };
+struct Pool { Elem_800f69f0 *base; Pool *next; Pool *owner; unsigned cap; unsigned cnt; Pool(int); Elem_800f69f0 *alloc(int); };
 Pool *initPool(Pool *, int);
-Elem *Pool::alloc(int a) {
-    if (cnt < cap) return new (&base[cnt++]) Elem(a);
+Elem_800f69f0 *Pool::alloc(int a) {
+    if (cnt < cap) return new (&base[cnt++]) Elem_800f69f0(a);
     if (next == 0) { Pool *p = (Pool *)operator new(0x14); if (p) p = initPool(p, cap * 2); next = p; next->owner = this; }
     return next->alloc(a);
 }

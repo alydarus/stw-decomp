@@ -22,11 +22,11 @@ struct Activity {
         owner = o; id = i;
     }
 };
-struct D : Activity {
+struct D_80311640 : Activity {
     virtual void d0();
-    D(Owner *o);
+    D_80311640(Owner *o);
 };
-D::D(Owner *o) : Activity(o, 0x6f) {
+D_80311640::D_80311640(Owner *o) : Activity(o, 0x6f) {
     o->c5 = 1;
     ((BF *)this)->f5 = 1;
     ((BF *)this)->f6 = 1;

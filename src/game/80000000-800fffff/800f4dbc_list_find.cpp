@@ -4,11 +4,11 @@
 #include "match/A/ctx_A.h"
 
 struct Node { int a; unsigned char v; int key; };
-struct It { int p[5]; It(); It(const It &); Node *get(); void next(); bool ne(const It &); };
-struct List { It begin() const; It end() const; };
-struct O { char pad[0x2c8]; List list; };
+struct It_800f6070 { int p[5]; It_800f6070(); It_800f6070(const It_800f6070 &); Node *get(); void next(); bool ne(const It_800f6070 &); };
+struct List_800f60cc { It_800f6070 begin() const; It_800f6070 end() const; };
+struct O { char pad[0x2c8]; List_800f60cc list; };
 extern "C" unsigned char fn_800f4dbc(O *o, int key) {
-    It c = o->list.begin();
+    It_800f6070 c = o->list.begin();
     for (; c.ne(o->list.end()); c.next()) {
         if (c.get()->key == key) return c.get()->v;
     }

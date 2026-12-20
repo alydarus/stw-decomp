@@ -16,7 +16,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 typedef unsigned long size_t;
-extern "C" void *memcpy(void *, const void *, u32);
+extern "C" void *CopyBytes(void *, const void *, u32);
 extern "C" double __frsqrte(double);
 /* buffered file reader (vtable D_803115f0, destructor 8000ba74) */
 struct FileBase {
@@ -33,8 +33,8 @@ struct FileBase {
         x18 = 0;
     }
 };
-struct File : FileBase {
-    ~File();
+struct PackedFile : FileBase {
+    ~PackedFile();
     virtual void v0();
     virtual u8 Open(char *name, int mode);
     virtual void v2();
@@ -44,11 +44,11 @@ struct File : FileBase {
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
-            memcpy(d, cur, k);
+            CopyBytes(d, cur, k);
             cur += k;
             if (n != k) ReadRaw((char *)d + k, n - k);
         } else {
-            memcpy(d, cur, n);
+            CopyBytes(d, cur, n);
             cur += n;
         }
     }
@@ -112,7 +112,7 @@ void fn_80268d78(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 char *fn_802cd05c(const char *, const char *);
-void fn_8003f84c(File *, Rec *);
+void fn_8003f84c(PackedFile *, Rec *);
 int fn_800ab8c8(void *, u32);
 void fn_8003e6c4(Anim *, char *, int);
 void fn_8003f25c(Anim *, char *, int);
@@ -1667,7 +1667,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 /* open a file by its narrow path; the engine's Open takes the wide-string object's data */
-static inline u8 OpenFile(File *f, const char *path) {
+static inline u8 OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
@@ -1676,7 +1676,7 @@ static inline u8 OpenFile(File *f, const char *path) {
 }
 static inline u32 Swap(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
 static inline void SwapIn(u32 *p) { *p = (*p >> 24) | ((*p >> 8) & 0xff00) | ((*p << 8) & 0xff0000) | (*p << 24); }
-static inline u32 Read32(File *f) {
+static inline u32 Read32(PackedFile *f) {
     u32 v;
     f->Read(&v, 4);
     return v;
@@ -1684,9 +1684,9 @@ static inline u32 Read32(File *f) {
 /* horizontal length of a vector */
 static inline f32 LengthXZ(const V3 &v) { return My_sqrtf(v.x * v.x + v.z * v.z); }
 /* file header: version (unused), bone count, frame count, then the returned flags word; all big-endian-swapped by the caller */
-static inline u32 ReadHeader(File *f, u32 *nb, u32 *nf) {
+static inline u32 ReadHeader(PackedFile *f, u32 *nb, u32 *nf) {
     u32 fl;
-    File *p;
+    PackedFile *p;
     Read32(f);
     *nb = Read32(f);
     *nf = Read32(f);
@@ -1714,7 +1714,7 @@ extern "C" Anim *fn_8003cc60(Db *db, short idx, int cfg) {
             strcpy(path, "DATA\\ANIMS\\");
             strcat(path, sda_m7788[idx]);
             strcat(path, ".ANM");
-            File file;
+            PackedFile file;
             if (!OpenFile(&file, path)) return 0;
             u32 nb, nf, fl;
             fl = ReadHeader(&file, &nb, &nf);
@@ -1755,8 +1755,8 @@ extern "C" Anim *fn_8003cc60(Db *db, short idx, int cfg) {
                     SwapIn(&k->z);
                     SwapIn(&k->w);
                 }
-                memcpy(a->keys, buf, bones * 16);
-                memcpy(a->keys + (int)bones, buf + bones * 2, bones * 16);
+                CopyBytes(a->keys, buf, bones * 16);
+                CopyBytes(a->keys + (int)bones, buf + bones * 2, bones * 16);
                 a->x60 = fn_800ab8c8(buf, bytes);
                 fn_80268d78(buf);
             }

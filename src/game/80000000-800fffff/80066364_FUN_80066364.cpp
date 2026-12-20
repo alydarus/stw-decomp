@@ -22,22 +22,22 @@ template <class T> struct Array {
         count = 0;
     }
 };
-struct PointLight {
+struct SlotLight {
     char p0[0x24];
     u8 active;
     int id;
-    ~PointLight() {
+    ~SlotLight() {
         if (active) {
             sda_m7580--;
             fn_8020c060(id);
         }
     }
 };
-struct Slot : PointLight {};
+struct Slot : SlotLight {};
 struct Entry { u8 x0[0x10]; };
-struct Item { char p0[0x2c]; ~Item(); };    /* destructor 0x80065780 */
+struct PointLight { char p0[0x2c]; ~PointLight(); };    /* destructor 0x80065780 */
 struct Lists {
-    Array<Item> lights;
+    Array<PointLight> lights;
     int x8[3];
     Array<int> x14;
     Entry x1c[0x100];

@@ -3,13 +3,13 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-/* vtables 0x80316cc4 (Item, destructor 800641cc, named as in its source) and 0x80316cd0 (this class); constructor 80064100 */
-struct Item {
+/* vtables 0x80316cc4 (Item_800641cc, destructor 800641cc, named as in its source) and 0x80316cd0 (this class); constructor 80064100 */
+struct Item_800641cc {
     int x0, x4;
-    virtual ~Item() {}
+    virtual ~Item_800641cc() {}
 };
-struct Derived : Item {
+struct Entry_800640a4 : Item_800641cc {
     char pc[0x48];    /* 0x54 bytes in all, see the array new 80063b68 */
-    ~Derived();
+    ~Entry_800640a4();
 };
-Derived::~Derived() {}
+Entry_800640a4::~Entry_800640a4() {}

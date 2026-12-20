@@ -39,15 +39,15 @@ struct C : B {
     C() { x18 = 0xd; f1c.a0 = 1; f1c.a2 = 0; }
     virtual ~C(); virtual void f94();
 };
-struct D : C {
+struct D_803145bc : C {
     int x20, x24, x28; int x2c[6]; u16 x44[6]; int x50;
-    D() {
+    D_803145bc() {
         x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0;
         for (s8 i = 0; i < 6; i++) { x2c[i] = 1; x44[i] = 0; }
     }
-    virtual ~D(); virtual void f94();
+    virtual ~D_803145bc(); virtual void f94();
 };
-struct E_8003306c : D {
+struct E_8003306c : D_803145bc {
     V4 x54; V4 x64; char p74[0x84 - 0x74]; float x84; int x88;
     E_8003306c(const V4 *p, float f, int k);
     virtual ~E_8003306c(); virtual void f94();

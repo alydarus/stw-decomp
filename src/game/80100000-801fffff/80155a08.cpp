@@ -5,12 +5,12 @@
 #include "match/G3/act.h"
 struct OwX { char p[0x54]; float x54; };
 extern "C" void fn_80048ac4(Owner *, int);
-struct D : Activity {
+struct D_80323970 : Activity {
     int x10; float x14, x18; u8 x1c;
     virtual void d0();
-    D(Owner *o, u8 x);
+    D_80323970(Owner *o, u8 x);
 };
-D::D(Owner *o, u8 x) : Activity(o, 0xa7) {
+D_80323970::D_80323970(Owner *o, u8 x) : Activity(o, 0xa7) {
     o->f30c.b5 = 1;
     o->f234.b0 = 1;
     o->x240 = 0;

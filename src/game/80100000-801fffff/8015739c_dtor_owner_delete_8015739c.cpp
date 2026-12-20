@@ -1,10 +1,10 @@
-/* dtor_owner_delete_8015739c @ 8015739c  EXACT GC/2.7 -O4,s (fam-apply) - worker B */
+/* dtor_owner_delete_8015739c @ 8015739c  EXACT GC/2.7 -O4,s (fam-apply) - worker B_803250d4 */
 //CPP
 struct O { virtual ~O(); };
-struct B {    /* vtable 0x803250D4: destructor 0x801565e8, then f 0x80156560 */
-    virtual ~B() { if (owner) delete owner; }
+struct B_803250d4 {    /* vtable 0x803250D4: destructor 0x801565e8, then f 0x80156560 */
+    virtual ~B_803250d4() { if (owner) delete owner; }
     virtual void f();
     O *owner;
 };
-struct C : B { virtual void f(); /* 0x80157394 */ virtual ~C(); };
-C::~C() {}
+struct C_80324f94 : B_803250d4 { virtual void f(); /* 0x80157394 */ virtual ~C_80324f94(); };
+C_80324f94::~C_80324f94() {}

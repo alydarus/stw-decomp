@@ -49,14 +49,14 @@ extern "C" void *fn_8015e8dc(Owner *, int);
 extern "C" void fn_801806ac(Hd *, void *);
 extern "C" void fn_80180b20(Hd *, V4 *);
 extern "C" float fn_80206100(int *);
-struct D : Activity {
+struct D_8032fe9c : Activity {
     V4 x10; Owner *x20; int x24; Hd x28; int x38; float x3c; float x40; int x44; B8i x48;
-    D(Owner *o, Owner *t, const V4 *v);
+    D_8032fe9c(Owner *o, Owner *t, const V4 *v);
     void go();
     virtual void d0();
 };
 static inline bool notb(B8i *b) { return !b->b0; }
-D::D(Owner *o, Owner *t, const V4 *v) : Activity(o, 0x1a) {
+D_8032fe9c::D_8032fe9c(Owner *o, Owner *t, const V4 *v) : Activity(o, 0x1a) {
     bool k;
     x20 = 0;
     x28.a = 0;

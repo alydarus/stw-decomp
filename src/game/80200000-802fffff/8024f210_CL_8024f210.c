@@ -8,7 +8,7 @@ void fn_802ba62c();
 void fn_802ba5a4();
 void fn_802ba75c();
 typedef struct C8 { int a, b; } C8;
-extern C8 gA, gB;
+extern C8 gA_804780e0, gB_804780d8;
 void fn_802ba694();
 void fn_802ba5e8();
 void fn_802b7588();
@@ -27,10 +27,10 @@ void fn_8024f210(float a1, float a2) {
     fn_802baa74(1, 0, 6, 4);
     fn_802ba62c(0, 0, 0, 0, 1, 0);
     fn_802ba5a4(0, 0xf, 8, 8, 6);
-    { C8 t = gA; fn_802ba75c(3, &t); }
+    { C8 t = gA_804780e0; fn_802ba75c(3, &t); }
     fn_802ba62c(1, 0, 0, 0, 1, 0);
     fn_802ba5a4(1, 0xf, 0, 0, 4);
-    { C8 t = gB; fn_802ba75c(2, &t); }
+    { C8 t = gB_804780d8; fn_802ba75c(2, &t); }
     fn_802ba694(0, 0, 0, 0, 1, 0);
     fn_802ba5e8(0, 6, 7, 7, 7);
     fn_802ba694(1, 0, 0, 0, 1, 0);

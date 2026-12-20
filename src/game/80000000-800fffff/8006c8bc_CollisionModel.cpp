@@ -1,0 +1,37 @@
+/* FUN_8006c8bc @ 8006c8bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+//CPP
+/* Destructor of CollisionModel (the elements of the table destroyed by 800dcc94): the three owned buffers at +0x14,
+   +8 and +0 are released (8006c930, 8006b834, 8006c974); the deleting form frees the object (80268d78). */
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
+struct Buf_8006c974;
+struct Buf_8006b834;
+struct Buf_8006c930;
+extern "C" {
+void fn_8006c974(Buf_8006c974 *);
+void fn_8006b834(Buf_8006b834 *);
+void fn_8006c930(Buf_8006c930 *);
+}
+struct Buf_8006c974 {
+    void *p;
+    int n;
+    ~Buf_8006c974() { fn_8006c974(this); }
+};
+struct Buf_8006b834 {
+    void *p;
+    int n;
+    ~Buf_8006b834() { fn_8006b834(this); }
+};
+struct Buf_8006c930 {
+    void *p;
+    int n;
+    ~Buf_8006c930() { fn_8006c930(this); }
+};
+struct CollisionModel {
+    Buf_8006c974 x0;
+    Buf_8006b834 x8;
+    int x10;
+    Buf_8006c930 x14;
+    ~CollisionModel();
+};
+CollisionModel::~CollisionModel() {}

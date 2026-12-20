@@ -54,7 +54,7 @@ extern char D_80361bf8[];
 int fn_8006af5c(Own *, int);
 int fn_8007675c(char *, int, int);
 extern int sda_m6888;
-struct D : L1 {
+struct D_803307f8 : L1 {
     int o20, o24, o28, o2c;
     bool o30;
     int o34;
@@ -63,10 +63,10 @@ struct D : L1 {
     int o48, o4c;
     char p50[9];
     u8 o59;
-    D(Own *a, const S *s);
-    virtual ~D();
+    D_803307f8(Own *a, const S *s);
+    virtual ~D_803307f8();
 };
-D::D(Own *a, const S *s) {
+D_803307f8::D_803307f8(Own *a, const S *s) {
     o4c = 0;
     o48 = 0;
     o59 = 0;

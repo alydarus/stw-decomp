@@ -16,11 +16,11 @@ static inline void loopN(Owner *o, int st, int k) {
     start(&o->tm, &o->tm);
 }
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
-struct D : Activity {
+struct D_803239ac : Activity {
     virtual void d0();
-    D(Owner *o);
+    D_803239ac(Owner *o);
 };
-D::D(Owner *o) : Activity(o, 0xa0) {
+D_803239ac::D_803239ac(Owner *o) : Activity(o, 0xa0) {
     o->f30c.b5 = 1;
     ((BF *)this)->f5 = 1;
     ((BF *)this)->f6 = 1;

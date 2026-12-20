@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 extern char D_8031bc78[];
-extern "C" void *fn_800054f4(void *, const void *, u32);
+extern "C" void *memcpy(void *, const void *, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -29,7 +29,7 @@ inline void *operator new[](unsigned long s) { return operator new(s, D_8031bc78
 /* allocates a copy of n bytes */
 static inline void Duplicate(char *&copy, const void *from, u32 n) {
     copy = new char[n];
-    fn_800054f4(copy, from, n);
+    memcpy(copy, from, n);
 }
 enum Language { JAPANESE = 5 };
 struct TextDatabase { char *Convert(u16 *text, int len, int language); };

@@ -5,7 +5,7 @@ struct W { char pad[0x134]; char sub[0x40]; };
 extern char D_80455eec[];
 extern char D_803d6c24[];
 struct Gx { char pad[0x14]; char f14[0x40]; };
-extern Gx g_x;
+extern Gx g_x_8038d9e0;
 extern W *sda13_m69c0;
 extern "C" void fn_8028bbcc(void *);
 extern "C" void fn_800e0794(void *, int);
@@ -17,7 +17,7 @@ extern "C" void fn_80283f64(O *o) {
     case 0x19:
         fn_8028bbcc(D_80455eec);
         if ((signed char)o->b48 != -1) {
-            fn_800e0794(g_x.f14, o->b48);
+            fn_800e0794(g_x_8038d9e0.f14, o->b48);
             *(signed char *)&o->b48 = -1;
         }
         break;

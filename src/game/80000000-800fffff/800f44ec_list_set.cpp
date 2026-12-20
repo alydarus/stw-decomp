@@ -24,11 +24,11 @@ static const char *earlierText[4] = {
 };
 struct Str { int p; Str(const char *); ~Str(); Str &operator=(const Str &); };
 struct Node { Str name; unsigned char v; int key; };
-struct It { int p[5]; It(); It(const It &); Node *get(); void next(); bool ne(const It &); };
-struct List { It begin() const; It end() const; Node *add(); };
-struct O { char pad[0x2c8]; List list; };
+struct It_800f6070 { int p[5]; It_800f6070(); It_800f6070(const It_800f6070 &); Node *get(); void next(); bool ne(const It_800f6070 &); };
+struct List_800f60cc { It_800f6070 begin() const; It_800f6070 end() const; Node *add(); };
+struct O { char pad[0x2c8]; List_800f60cc list; };
 extern "C" void fn_800f44ec(O *o, int key, unsigned char val) {
-    It c = o->list.begin();
+    It_800f6070 c = o->list.begin();
     for (; c.ne(o->list.end()); c.next()) {
         if (c.get()->key == key) { c.get()->v = val; return; }
     }

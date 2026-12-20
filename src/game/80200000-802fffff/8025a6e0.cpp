@@ -84,15 +84,15 @@ struct Activity {
     virtual void v0();
     Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
-struct D : Activity {
+struct D_8033df90 : Activity {
     int x10;
     u8 x14;
     u8 x15;
     u8 x16;
-    D(Owner *o, u8 c);
+    D_8033df90(Owner *o, u8 c);
     virtual void v0();
 };
-D::D(Owner *o, u8 c) : Activity(o, 0xc6) {
+D_8033df90::D_8033df90(Owner *o, u8 c) : Activity(o, 0xc6) {
     Owner *p;
     o->f30c.a6 = 1;
     f2 = 0;
@@ -122,4 +122,4 @@ D::D(Owner *o, u8 c) : Activity(o, 0xc6) {
     }
     x14 = 0;
 }
-void use_d(Owner *o, u8 c) { new D(o, c); }
+void use_d(Owner *o, u8 c) { new D_8033df90(o, c); }

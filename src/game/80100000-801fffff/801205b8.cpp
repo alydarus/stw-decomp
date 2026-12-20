@@ -16,7 +16,7 @@ inline void *operator new(size_t, void *p, int) { return p; }
 extern "C" void *fn_8000a184(u32);
 struct Ent { Str k; int v; };
 template <class T> void SafeDelete(T *&p);
-struct HT {
+struct HT_80100dbc {
     u32 size; Ent *ents; int pad; Str empty; Str deleted;
     Ent *at(u32 i);
     int insert(const Str &key, const int &val);
@@ -45,7 +45,7 @@ static inline u32 hash(const Str *key) {
     for (int i = n - 1; i >= 0; i--) p[i & 1] += c[i];
     return h;
 }
-int HT::insert(const Str &key, const int &val) {
+int HT_80100dbc::insert(const Str &key, const int &val) {
     u32 start = hash(&key) % size;
     u32 i;
     u32 tomb;

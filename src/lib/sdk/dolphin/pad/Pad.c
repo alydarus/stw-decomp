@@ -8,12 +8,12 @@ void SPEC0_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 void SPEC1_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 void SPEC2_MakeStatus(s32 chan, PADStatus* status, u32 data[2]);
 
-extern u32 __PADFixBits;
+extern u32 __PADSpec;
 static u32 Spec = 5;
 static StatusBuilder MakeStatus = SPEC2_MakeStatus;
 
 void PADSetSpec(u32 model) {
-    __PADFixBits = 0;
+    __PADSpec = 0;
     switch (model) {
     case 0:
         MakeStatus = SPEC0_MakeStatus;

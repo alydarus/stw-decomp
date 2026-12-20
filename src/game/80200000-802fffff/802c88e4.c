@@ -23,7 +23,7 @@ extern int fn_802c93d0(F *, long, int);
 extern void fn_802c85f4(F *);
 extern int fn_802c8530(F *, size_t *);
 extern void *fn_802c9b00(const void *, int, size_t);
-extern void *fn_800054f4(void *, const void *, size_t);
+extern void *memcpy(void *, const void *, size_t);
 size_t fn_802c88e4(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
     int always_buffer;
     u8 *write_ptr;
@@ -60,7 +60,7 @@ size_t fn_802c88e4(const void *ptr, size_t memb_size, size_t num_memb, F *file) 
             if (file->mode.buffer_mode == 1 && num_bytes)
                 if ((newline = (u8 *)fn_802c9b00(write_ptr, '\n', num_bytes)) != 0) num_bytes = newline + 1 - write_ptr;
             if (num_bytes) {
-                fn_800054f4(file->buffer_ptr, write_ptr, num_bytes);
+                memcpy(file->buffer_ptr, write_ptr, num_bytes);
                 write_ptr += num_bytes;
                 bytes_written += num_bytes;
                 bytes_to_go -= num_bytes;

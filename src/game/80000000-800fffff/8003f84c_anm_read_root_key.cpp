@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-extern "C" void fn_8007c25c(void *, const void *, u32);
+extern "C" void CopyBytes(void *, const void *, u32);
 struct Stream {
     char p0[8];
     u32 end;
@@ -15,11 +15,11 @@ struct Stream {
     void Read(void *to, u32 n) {
         if (pos + n >= end) {
             u32 have = end - pos;
-            fn_8007c25c(to, (void *)pos, have);
+            CopyBytes(to, (void *)pos, have);
             pos += have;
             if (have != n) Refill((char *)to + have, n - have);
         } else {
-            fn_8007c25c(to, (void *)pos, n);
+            CopyBytes(to, (void *)pos, n);
             pos += n;
         }
     }

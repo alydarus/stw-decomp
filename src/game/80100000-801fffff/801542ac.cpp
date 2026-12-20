@@ -8,8 +8,8 @@ extern "C" V4 D_803a8a1c;
 extern float sda_m7e24;
 struct Ar { char p[0xcc]; V4 v[0x10]; float f1cc[8]; float f1ec[8]; };
 extern "C" Ar *fn_80155e18(void);
-struct D : Activity { signed char x10; D(Owner *o, signed char c); virtual void d0(); };
-D::D(Owner *o, signed char c) : Activity(o, 0x9e) {
+struct D_803239d4 : Activity { signed char x10; D_803239d4(Owner *o, signed char c); virtual void d0(); };
+D_803239d4::D_803239d4(Owner *o, signed char c) : Activity(o, 0x9e) {
     o->f30c.b0 = 1;
     o->f308.b2 = 0;
     bf().b2 = 0;
@@ -37,4 +37,4 @@ D::D(Owner *o, signed char c) : Activity(o, 0x9e) {
         a->f1ec[i] = 1000.0f;
     }
 }
-void use_d(Owner *o, signed char c) { new D(o, c); }
+void use_d(Owner *o, signed char c) { new D_803239d4(o, c); }

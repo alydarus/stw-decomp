@@ -33,13 +33,13 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T { char pad0[0x40]; T(); };
+struct NameChecklist { char pad0[0x40]; NameChecklist(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8022634c(T *, char *, u32);
-T *fn_80270840(char *self, char **argp) {
+void fn_8022634c(NameChecklist *, char *, u32);
+NameChecklist *fn_80270840(char *self, char **argp) {
     char *s = *argp;
-    T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T;
+    NameChecklist *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) NameChecklist;
     u32 i;
     for (i = 0; i < 4; i++) fn_8022634c(o, &((char *)s + 0x38)[i * 0x32], i);
     return o;

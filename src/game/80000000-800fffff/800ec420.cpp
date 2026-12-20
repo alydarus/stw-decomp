@@ -4,10 +4,10 @@
 
 /* The debug menu: loads the saved item states from debug_menu.sav and applies the ones that changed.
    OpenRead is a plain member wrapper; its effect is that Open stays a virtual call, as in the DOL
-   (bctrl at 0x800ec46c); written as file.Open(name, 0) the compiler calls File::Open directly. */
+   (bctrl at 0x800ec46c); written as file.Open(name, 0) the compiler calls PackedFile::Open directly. */
 typedef unsigned char u8;
 /* a file read through a buffer */
-class File {
+class PackedFile {
 public:
     char p0[8];
     char *end;    /* end of the buffered bytes */
@@ -15,8 +15,8 @@ public:
     char *eof;    /* end of the file */
     char *cur;
     char p18[4];
-    File();     /* 0x8000ba54 */
-    ~File();    /* 0x8000ba74 */
+    PackedFile();     /* 0x8000ba54 */
+    ~PackedFile();    /* 0x8000ba74 */
     virtual void v0();
     virtual u8 Open(char *name, int mode);
     virtual void v2();
@@ -27,7 +27,7 @@ public:
     void Close();    /* 0x8000bbc8 */
 };
 /* the text file the menu saves to (vtable 0x80311618) */
-class TextFile : public File {
+class TextFile : public PackedFile {
 public:
     TextFile() {}
     ~TextFile() {}
@@ -85,7 +85,7 @@ static const char *earlierText[20] = {
     "MOVIE.LRF",
 };
 }
-static inline char ReadChar(File *f) {
+static inline char ReadChar(PackedFile *f) {
     if (f->cur == f->end && !f->Fill()) return -1;
     return *f->cur++;
 }
@@ -95,7 +95,7 @@ static inline u8 IsNumberChar(char c) {
     return r;
 }
 /* reads the next number of the file as text */
-static inline void ReadNumber(File *f, char *p) {
+static inline void ReadNumber(PackedFile *f, char *p) {
     *p = ReadChar(f);
     while (f->cur != f->eof) {
         if (IsNumberChar(*p)) break;

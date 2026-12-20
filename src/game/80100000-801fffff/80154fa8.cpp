@@ -7,12 +7,12 @@ struct OwX { char p[0x34c]; int x34c; };
 extern Owner *sda13_m7708;
 extern char D_803af484[];
 extern "C" void fn_80204340(void *, int, Owner *);
-struct D : Activity {
+struct D_80323998 : Activity {
     float x10; u8 x14; char p15[3]; int x18; u8 x1c, x1d; char p1e[2]; V4 v;
     virtual void d0();
-    D(Owner *o);
+    D_80323998(Owner *o);
 };
-D::D(Owner *o) : Activity(o, 0xa3) {
+D_80323998::D_80323998(Owner *o) : Activity(o, 0xa3) {
     o->f30c.b0 = 1;
     o->f308.b2 = 0;
     ((BF *)this)->f5 = 0;

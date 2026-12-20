@@ -42,7 +42,7 @@ extern u32 sda_m7f44;
 char *fn_80075154(char *);
 char *fn_802cd2a4(char *, const char *);
 char *fn_802cd314(char *, const char *);
-void fn_8007c25c(void *, void *, u32);
+void CopyBytes(void *, void *, u32);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void fn_80063cc8(Set *, u32, char *);
@@ -57,11 +57,11 @@ static inline void scpy(char *d, const char *s) {
 static inline void rd(St *s, void *dst, u32 n) {
     if (s->pos + n >= s->end) {
         u32 k = s->end - s->pos;
-        fn_8007c25c(dst, s->pos, k);
+        CopyBytes(dst, s->pos, k);
         s->pos += k;
         if (n != k) s->fill((char *)dst + k, n - k);
     } else {
-        fn_8007c25c(dst, s->pos, n);
+        CopyBytes(dst, s->pos, n);
         s->pos += n;
     }
 }

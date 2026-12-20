@@ -33,14 +33,14 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T { char pad0[0x48]; T(); };
+struct T_8028cf80 { char pad0[0x48]; T_8028cf80(); };
 struct V { int a; bool b; int c, d; bool e; int f; V() { c = 0; d = 0; e = 1; } };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8028d0e0(T *, V *, int, int);
-T *fn_8026d3cc(char *self, char **argp) {
+void fn_8028d0e0(T_8028cf80 *, V *, int, int);
+T_8028cf80 *fn_8026d3cc(char *self, char **argp) {
     char *s = *argp;
-    T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T;
+    T_8028cf80 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8028cf80;
     V v;
     v.a = *(int *)(s + 0x3c);
     v.b = *(int *)(s + 0x44) == 1;
@@ -49,6 +49,6 @@ T *fn_8026d3cc(char *self, char **argp) {
     v.e = *(int *)(s + 0x64) == 1;
     v.f = *(int *)(s + 0x38);
     fn_8028d0e0(o, &v, *(int *)(self + 0x3c) + *(int *)(s + 0x50), *(int *)(self + 0x3c) + *(int *)(s + 0x58));
-    if (*(u32 *)(s + 0x24) == 0) *(T **)(self + 0x3edc) = o;
+    if (*(u32 *)(s + 0x24) == 0) *(T_8028cf80 **)(self + 0x3edc) = o;
     return o;
 }

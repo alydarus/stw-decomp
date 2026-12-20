@@ -10,17 +10,17 @@ struct L : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50;
     L() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
     virtual ~L(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
-struct M : L {
+struct M_80313ca8 : L {
     char p54[4]; float x58; int x5c; char p60[4]; int x64; char p68[0x75 - 0x68]; u8 b75; char p76[0x8c - 0x76]; int x8c;
-    M() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; b75 = 0; }
-    virtual ~M();
+    M_80313ca8() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; b75 = 0; }
+    virtual ~M_80313ca8();
 };
-struct D : M {
+struct D_80313b5c : M_80313ca8 {
     char p90[0xc0 - 0x90]; int xc0;
-    D();
-    virtual ~D();
+    D_80313b5c();
+    virtual ~D_80313b5c();
 };
-D::D() {
+D_80313b5c::D_80313b5c() {
     x18 = 0x1d;
     x64 = 0;
     x8c = 0;

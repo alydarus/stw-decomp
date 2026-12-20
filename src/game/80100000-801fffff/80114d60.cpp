@@ -12,16 +12,16 @@ struct Base {
     virtual void Run(int a, int b);    /* 0x800f4614 */
     Base() { x0 = 0; x4 = 0; x8 = 0; }
 };
-struct D : Base {
+struct D_803232b0 : Base {
     WString m;
     int *x14;
     int x18, x1c, x20, x24;
-    D();
-    virtual ~D();                     /* 0x800fe290; class table 0x803232b0 */
+    D_803232b0();
+    virtual ~D_803232b0();                     /* 0x800fe290; class table 0x803232b0 */
     virtual void Run(int a, int b);    /* 0x80105ff8 */
 };
 
-D::D() {
+D_803232b0::D_803232b0() {
     x18 = 0;
     x1c = 0;
     x20 = 8;

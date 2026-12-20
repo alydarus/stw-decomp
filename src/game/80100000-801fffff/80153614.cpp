@@ -55,19 +55,19 @@ struct Own {
         fn_800abb38(xe0, xe0);
     }
 };
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Own *x4;
     int x8;
     virtual void v0();
-    Base(Own *o) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(0x9b) {}
+    Base_80311958(Own *o) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(0x9b) {}
 };
-struct Der : Base {
+struct Der_80323a10 : Base_80311958 {
     u8 x10;
     virtual void v0();
-    Der(Own *o, u8 c, u8 fast);
+    Der_80323a10(Own *o, u8 c, u8 fast);
 };
-Der::Der(Own *o, u8 c, u8 fast) : Base(o) {
+Der_80323a10::Der_80323a10(Own *o, u8 c, u8 fast) : Base_80311958(o) {
     f32 k = 1.0f;
     int st;
     o->x30c.a0 = 1;

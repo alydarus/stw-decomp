@@ -4,13 +4,13 @@ struct E { char b[0xc]; };
 Mat gm;
 E ga[4];
 E gb[4];
-extern short g1;
-extern short g2;
+extern short g1_804788f0;
+extern short g2_804788f4;
 extern "C" void fn_802c3060(void *, void *, void *, int, int);
 extern "C" void fn_80089a14(void);
 extern "C" void fn_80089950(void) {
-    g1 = 0x7fff;
-    g2 = 0x4000;
+    g1_804788f0 = 0x7fff;
+    g2_804788f4 = 0x4000;
     gm.m[0] = 1.0f; gm.m[1] = 0.0f; gm.m[2] = 0.0f; gm.m[3] = 0.0f;
     gm.m[4] = 0.0f; gm.m[5] = 1.0f; gm.m[6] = 0.0f; gm.m[7] = 0.0f;
     gm.m[8] = 0.0f; gm.m[9] = 0.0f; gm.m[10] = 1.0f; gm.m[11] = 0.0f;

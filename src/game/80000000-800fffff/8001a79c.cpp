@@ -4,8 +4,8 @@
 
 #define ACT_ASM
 #include "match/FP/bitf1t/act1a.h"
-struct D : Activity { V4 v; D(Owner *o, const V4 *p); virtual void d0(); };
-D::D(Owner *o, const V4 *p) : Activity(o, 0x33) {
+struct D_80311840 : Activity { V4 v; D_80311840(Owner *o, const V4 *p); virtual void d0(); };
+D_80311840::D_80311840(Owner *o, const V4 *p) : Activity(o, 0x33) {
     o->f30c.b4 = 1;
     bf().b1 = 1;
     o->v2e4.x = p->x;
@@ -23,4 +23,4 @@ D::D(Owner *o, const V4 *p) : Activity(o, 0x33) {
         if (o->state != 0x24) loopS(o, 0x24, o->x310->speed);
     }
 }
-void use_d(Owner *o, const V4 *p) { new D(o, p); }
+void use_d(Owner *o, const V4 *p) { new D_80311840(o, p); }

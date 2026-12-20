@@ -62,9 +62,9 @@ extern "C" void fn_80205df0(void *, const char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
-struct E { char p[0x110]; E(); ~E(); void load(F *f); };
+struct E_8006cb18 { char p[0x110]; E_8006cb18(); ~E_8006cb18(); void load(F *f); };
 struct O {
-    E arr[40][40];
+    E_8006cb18 arr[40][40];
     O();
     void post();
     void all(F &f) { int j, i; for (i = 0; i < 40; i++) for (j = 0; j < 40; j++) arr[i][j].load(&f); }

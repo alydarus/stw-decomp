@@ -2,9 +2,9 @@
 //CPP
 #include "match/ctx.h"
 
-struct Item { int x0; ~Item(); };    /* destructor 8006c8bc */
+struct CollisionModel { int x0; ~CollisionModel(); };    /* destructor 8006c8bc */
 struct Array {
-    Item *p;
+    CollisionModel *p;
     int n;
     ~Array() {
         if (p) delete[] p;

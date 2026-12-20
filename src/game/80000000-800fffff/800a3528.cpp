@@ -74,8 +74,8 @@ static inline void loop(Owner *o, int st) {
 }
 
 struct M1 : Activity { M1(Owner *o, int i) : Activity(o, i) {} virtual ~M1(); virtual void d1(); };
-struct M2 : M1 { M2(Owner *o); virtual ~M2(); virtual void d2(); };
-M2::M2(Owner *o) : M1(o, 0x50) {
+struct M2_8031bc34 : M1 { M2_8031bc34(Owner *o); virtual ~M2_8031bc34(); virtual void d2(); };
+M2_8031bc34::M2_8031bc34(Owner *o) : M1(o, 0x50) {
     o->f30c.b5 = 1;
     f1 = 0;
     f2 = 0;

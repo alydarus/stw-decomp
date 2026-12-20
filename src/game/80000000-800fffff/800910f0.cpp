@@ -63,9 +63,9 @@ static const char *earlierText[4] = { "standard", "shiney", "metallic", "shadow"
 /* the memory version of new; its file and line come from the shared prefix header (arguments at 0x80091210) */
 inline void *operator new(unsigned long size) { return fn_80268b30(size, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* the textures of one part of the outfit */
-struct Part {
-    Part();     /* 0x800989a8 */
-    ~Part();    /* 0x80098908 */
+struct ModelSet {
+    ModelSet();     /* 0x800989a8 */
+    ~ModelSet();    /* 0x80098908 */
     u8 on;
     char p1[3];
     Texture standard, shiney, metallic, second;
@@ -150,7 +150,7 @@ struct ItemList { int x0; ItemList(); };    /* 0x8009171c */
 struct Faces { int a, b, c; Faces() : a(0), b(0), c(0) {} };
 struct Files { int a, b; Files() : a(0), b(0) {} };
 struct Body : BodyBase {
-    Part part[8];
+    ModelSet part[8];
     int x5454;
     Files files;
     char p5460[4];

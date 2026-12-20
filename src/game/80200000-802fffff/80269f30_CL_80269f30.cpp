@@ -41,7 +41,7 @@ struct L1 : B {
     L1() { m1c = 0; *(int *)((char *)this + 0x18) = 0; *(int *)((char *)this + 0x14) = 0; }
     virtual ~L1();
 };
-struct L2 : L1 {
+struct L2_8032d3a8 : L1 {
     int m20;
     int m24;
     int m28;
@@ -53,17 +53,17 @@ struct L2 : L1 {
     int m40;
     int m44;
     int m48;
-    L2() { m20 = 0; m24 = 0; m28 = 0; m2c = 0; m30 = 0; m34 = 0; m38 = 0; m3c = 0; m40 = 0; m44 = 0; m48 = 0; }
-    virtual ~L2();
+    L2_8032d3a8() { m20 = 0; m24 = 0; m28 = 0; m2c = 0; m30 = 0; m34 = 0; m38 = 0; m3c = 0; m40 = 0; m44 = 0; m48 = 0; }
+    virtual ~L2_8032d3a8();
 };
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_80174d3c(void *, int, int);
-L2 *fn_80269f30(char *self, char **argp) {
+L2_8032d3a8 *fn_80269f30(char *self, char **argp) {
 
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L2 *o = new (p) L2;
+    L2_8032d3a8 *o = new (p) L2_8032d3a8;
     char *s = *argp;
     fn_80174d3c(o, *(int *)(self + 0x38) + *(int *)(s + 0x3c), *(int *)(s + 0x40));
     return o;

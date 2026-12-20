@@ -19,8 +19,8 @@ static inline void loop4(Owner *o, int st, float sp) {
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
     start(&o->tm, &o->tm);
 }
-struct D : Activity { unsigned char x10, x11; D(Owner *o, const V4 *p); virtual void d0(); };
-D::D(Owner *o, const V4 *p) : Activity(o, 6) {
+struct D_803118f4 : Activity { unsigned char x10, x11; D_803118f4(Owner *o, const V4 *p); virtual void d0(); };
+D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
     o->f30c.b4 = 1;
     bf().b1 = 1;
     bf().b2 = 1;
@@ -42,4 +42,4 @@ D::D(Owner *o, const V4 *p) : Activity(o, 6) {
         x11 = 0;
     }
 }
-void use_d(Owner *o, const V4 *p) { new D(o, p); }
+void use_d(Owner *o, const V4 *p) { new D_803118f4(o, p); }

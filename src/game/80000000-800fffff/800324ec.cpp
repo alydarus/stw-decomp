@@ -26,21 +26,21 @@ struct C : B {
     C(int t) { x18 = t; c0 = 1; c2 = 0; }
     virtual ~C();
 };
-struct D : C {
+struct D_803145bc : C {
     int x20, x24, x28; int x2c[6]; short x44[6]; int x50;
-    D(int t) : C(t) {
+    D_803145bc(int t) : C(t) {
         s8 i;
         x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0;
         for (i = 0; i < 6; i++) { x2c[i] = 1; x44[i] = 0; }
     }
-    virtual ~D();
+    virtual ~D_803145bc();
 };
-struct E : D {
+struct E_803138c4 : D_803145bc {
     float x54; char p58[4]; int x5c; u8 x60; char p61[3]; float x64, x68, x6c; char p70[4]; u8 x74; u8 x75; u8 x76;
-    E(int a, u8 c, float r, float ang);
-    virtual ~E();
+    E_803138c4(int a, u8 c, float r, float ang);
+    virtual ~E_803138c4();
 };
-E::E(int a, u8 c, float r, float ang) : D(0xc) {
+E_803138c4::E_803138c4(int a, u8 c, float r, float ang) : D_803145bc(0xc) {
     x54 = r;
     x74 = c;
     x76 = 0;

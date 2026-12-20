@@ -3,15 +3,15 @@
 #include "match/ctx.h"
 
 /* pool block; the rest of the chain is freed before this block's items. Same layout as the repo's 8000e660_fn_8000e660.cpp (gama20000) */
-struct Block {
+struct Block_8000e660 {
     void *items;
-    Block *next;
-    Block *previous;
+    Block_8000e660 *next;
+    Block_8000e660 *previous;
     unsigned int capacity, used;
     void Clear();    /* 0x8000e660 */
-    ~Block();
+    ~Block_8000e660();
 };
-Block::~Block() {
+Block_8000e660::~Block_8000e660() {
     Clear();
     if (next) delete next;
     operator delete(items);    /* 0x80268d78 */

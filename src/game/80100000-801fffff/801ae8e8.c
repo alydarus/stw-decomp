@@ -7,7 +7,7 @@ typedef struct { A a; u8 x20, x21, x22; int x24; u8 x28; char buf[0x320]; C c; i
 typedef struct { char p[0x800]; E e[1]; } G;
 extern G *sda_m6988;
 extern int sda_m6970;
-extern void *memcpy(void *, const void *, unsigned long);
+extern void *__copy(char *, char *, unsigned long);    /* the DOL calls the runtime's __copy (802c2f3c) here, not memcpy */
 extern void fn_801ad848(void);
 void fn_801ae8e8(E *d, u8 i) {
     E *s = &sda_m6988->e[i];
@@ -17,7 +17,7 @@ void fn_801ae8e8(E *d, u8 i) {
     d->x22 = s->x22;
     d->x24 = s->x24;
     d->x28 = s->x28;
-    memcpy(d->buf, s->buf, 0x320);
+    __copy(d->buf, s->buf, 0x320);
     d->c = s->c;
     d->x3b8 = s->x3b8;
     sda_m6970 = 15;

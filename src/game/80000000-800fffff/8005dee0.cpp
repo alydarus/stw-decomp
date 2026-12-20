@@ -69,7 +69,7 @@ struct G {
 extern "C" char D_80361d40[];
 static G sda_m6c50;
 
-struct Obj {
+struct Obj_8005aec4 {
     Array<int> x0;
     Array<Item> x8;
     int x10;
@@ -97,7 +97,7 @@ struct Obj {
         xa4 = 0;
         x10 = 0;
     }
-    Obj() : x10(0), xa4(0)
+    Obj_8005aec4() : x10(0), xa4(0)
     {
         x4a4 = 0;
         x4bc = 0;
@@ -120,7 +120,7 @@ struct Obj {
         sda_m6c50.b4 = 1;
         sda_m6c50.x0 = 0;
     }
-    ~Obj();
+    ~Obj_8005aec4();
 };
 
 struct Ptr {
@@ -132,5 +132,5 @@ static H16 sda_m7608(0x7fff);
 static H16 sda_m7604(0x4000);
 static M44 D_80358f00(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_80358f40[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj D_80358f58;
+static Obj_8005aec4 D_80358f58;
 static Ptr sda_m7600;

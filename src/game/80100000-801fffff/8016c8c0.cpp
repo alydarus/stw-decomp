@@ -6,18 +6,18 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
-/* stream buffer base; S adds the vtable after it (vptr at 0x1c) */
+/* stream buffer base; PackedFile adds the vtable after it (vptr at 0x1c) */
 struct Buf {
     char p0[8]; char *x8; char pc[4]; char *x10; char *x14; char p18[4];
     bool eof() const { return x14 == x10; }
 };
-struct S : Buf {
-    S();
-    ~S();
+struct PackedFile : Buf {
+    PackedFile();
+    ~PackedFile();
     void close();
     virtual void v0(); virtual u8 open(char *, int); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual u8 fill();
 };
-struct FS : S {
+struct FS : PackedFile {
     FS() {}
     ~FS() {}
     virtual void v0();
@@ -32,9 +32,9 @@ extern "C" void fn_802cd314(char *, const char *);
 extern "C" void fn_802cd2a4(char *, const char *);
 extern "C" void fn_800591c0(void);
 extern "C" u16 fn_800e8a78(KT *, char *);
-extern "C" void fn_8016e894(void *, s16, S *);
+extern "C" void fn_8016e894(void *, s16, PackedFile *);
 extern "C" void fn_8016e88c(void *, s16);
-extern "C" void fn_8016d2f0(void *, S *);
+extern "C" void fn_8016d2f0(void *, PackedFile *);
 extern "C" void fn_8016e634(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fde20
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -52,7 +52,7 @@ static const char *earlierText[1] = {
     "data\\",
 };
 
-static inline char get(S *s) {
+static inline char get(PackedFile *s) {
     if (s->x14 == s->x8 && !s->fill()) return -1;
     return *s->x14++;
 }
@@ -67,7 +67,7 @@ static inline u8 isid(char c) {
     if ((c >= 0x41 && c <= 0x5a) || (0x61 <= c && c <= 0x7a) || c == 0x5f || (c >= 0x30 && c <= 0x39) || c == 0x2d) r = 1;
     return r;
 }
-static inline char *tokid(S *s, u8 cm, u8 *ok) {
+static inline char *tokid(PackedFile *s, u8 cm, u8 *ok) {
     char c;
     char *p;
     sda_m6b88 = 0;
@@ -96,7 +96,7 @@ static inline char *tokid(S *s, u8 cm, u8 *ok) {
     { s8 k = *p; *p = 0; sda_m6b88 = k == '\n'; }
     return D_803c5b88;
 }
-static inline void openPath(S *st, char *path) {
+static inline void openPath(PackedFile *st, char *path) {
     Str s(path);
     st->open(s.c_str(), 0);
 }

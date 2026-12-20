@@ -6,8 +6,8 @@
 #include "match/FP/bitf1t/act1a.h"
 extern "C" char D_8035b330[];
 extern "C" int fn_8006a218(void *, int);
-struct D : Activity { int x10; int x14; int x18; int x1c; int x20; D(Owner *o, int a, int b, int c); virtual void d0(); };
-D::D(Owner *o, int a, int b, int c) : Activity(o, 210) {
+struct D_8032fe88 : Activity { int x10; int x14; int x18; int x1c; int x20; D_8032fe88(Owner *o, int a, int b, int c); virtual void d0(); };
+D_8032fe88::D_8032fe88(Owner *o, int a, int b, int c) : Activity(o, 210) {
     o->f30c.b6 = 1;
     o->f236.b2 = 1;
     o->f236.b5 = 1;
@@ -21,4 +21,4 @@ D::D(Owner *o, int a, int b, int c) : Activity(o, 210) {
     loop(o, 0xcd);
     o->f5d0.b3 = 1;
 }
-void use_d(Owner *o, int a, int b, int c) { new D(o, a, b, c); }
+void use_d(Owner *o, int a, int b, int c) { new D_8032fe88(o, a, b, c); }

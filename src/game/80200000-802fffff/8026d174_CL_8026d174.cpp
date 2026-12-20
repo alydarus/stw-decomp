@@ -34,16 +34,16 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct Base { Base(int, int); virtual ~Base(); };
-struct C : Base { char pad[0x90]; C() : Base(35, 0) {  } virtual ~C(); };
+struct C_803127e8 : Base { char pad[0x90]; C_803127e8() : Base(35, 0) {  } virtual ~C_803127e8(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_80035c98(void *, int, int, float *);
 void fn_80172114(int, void *);
-C *fn_8026d174(char *self, char **argp) {
+C_803127e8 *fn_8026d174(char *self, char **argp) {
     const char *s = *argp;
     void *p = operator new(148, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    C *o = new (p) C;
+    C_803127e8 *o = new (p) C_803127e8;
     float loc[3];
     float x, y, z;
     z = *(const float *)(s + 0x4c);

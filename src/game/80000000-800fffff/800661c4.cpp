@@ -52,9 +52,9 @@ struct Item {
     ~Item();
 };
 
-struct Entry {
+struct Entry_80066430 {
     u8 x0[0x10];
-    Entry();
+    Entry_80066430();
 };
 
 extern "C" int sda_m7580;
@@ -80,10 +80,10 @@ struct Lists {
     Array<Item> x0;
     int x8[3];
     Array<int> x14;
-    Entry x1c[0x100];
+    Entry_80066430 x1c[0x100];
 };
 
-struct Obj {
+struct Lighting {
     u8 x0[0x4c];
     Lists x4c;
     u8 x1068[4];
@@ -94,4 +94,4 @@ static H16 sda_m7588(0x7fff);
 static H16 sda_m7584(0x4000);
 static RGB5A1 D_8035a0e0[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_8035a0ec(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-static Obj D_8035a138;
+static Lighting D_8035a138;

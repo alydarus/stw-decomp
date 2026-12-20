@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-struct M { M(); f32 m[16]; };
+struct M_801bcf08 { M_801bcf08(); f32 m[16]; };
 typedef struct { f32 m[12]; } M3;
 typedef struct { u8 b, a, w; } Blend;
 typedef struct {
@@ -25,7 +25,7 @@ typedef union { u8 u8; u16 u16; u32 u32; f32 f32; } WG;
 typedef struct { char p0[0x115]; u8 x115; } Opt;
 extern "C" {
 extern Opt D_803a64dc;
-extern M D_803848a8;
+extern M_801bcf08 D_803848a8;
 extern char D_80338aa0[];
 extern int sda_m744c;
 extern int sda_m743c;
@@ -44,7 +44,7 @@ extern void fn_802b7588(void);
 extern void fn_8029cff0(void *, void *, void *);
 extern void fn_802bb5a0(void *, int);
 extern void fn_802bb5f0(void *, int);
-extern void fn_8020a18c(Mesh *, M *, u8);
+extern void fn_8020a18c(Mesh *, M_801bcf08 *, u8);
 }
 
 static inline void settex(int t) {
@@ -82,7 +82,7 @@ static inline void setup(Mesh *o, u8 tex) {
     fn_802b7588();
 }
 static inline void calldl(u32 a, u32 s) { W.u8 = 0x40; W.u32 = a; W.u32 = s; }
-static inline void draw(Mesh *o, M *m, u8 sel, M3 *buf) {
+static inline void draw(Mesh *o, M_801bcf08 *m, u8 sel, M3 *buf) {
     if (!D_803a64dc.x115) {
         int n = sel ? o->n1 : o->n0;
         int i;
@@ -99,19 +99,19 @@ static inline void draw(Mesh *o, M *m, u8 sel, M3 *buf) {
 }
 
 /* 8020a9b8: draw a skinned mesh: optional blended bone matrices, vertex format setup, per-group matrix loads + display lists */
-extern "C" void fn_8020a9b8(Mesh *o, M *__restrict src, u8 tex, u8 sel)
+extern "C" void fn_8020a9b8(Mesh *o, M_801bcf08 *__restrict src, u8 tex, u8 sel)
 {
     M3 b2;
     M3 b1;
 
     if (o->nblend) {
         int i;
-        M mats[64];
+        M_801bcf08 mats[64];
         for (i = 0; i < o->nbase; i++) mats[i] = src[i];
         for (i = 0; i < o->nblend; i++) {
-            M *b = &src[o->bl[i].b];
-            M *d = &mats[o->nbase + i];
-            M *a = &src[o->bl[i].a];
+            M_801bcf08 *b = &src[o->bl[i].b];
+            M_801bcf08 *d = &mats[o->nbase + i];
+            M_801bcf08 *a = &src[o->bl[i].a];
             f32 w = 0.003921569f * (f32)o->bl[i].w;
             f32 v = 1.0f - w;
             d->m[0] = w * b->m[0] + v * a->m[0];

@@ -6,8 +6,8 @@ char gb[0x6000 - 0x2000];
 Mat gdst;
 char gpad[0x40];
 char gz[0x10];
-extern short g1;
-extern short g2;
+extern short g1_80479670;
+extern short g2_80479674;
 extern Mat gsm;
 extern char sda13_m793a;
 extern "C" void fn_802c3060(void *, void *, void *, int, int);
@@ -16,8 +16,8 @@ extern "C" void fn_802b91e4(int, int *);
 extern "C" void fn_802b71e4(int, void *, int);
 extern "C" void *memset(void *, int, unsigned);
 extern "C" void fn_8020c6d4(void) {
-    g1 = 0x7fff;
-    g2 = 0x4000;
+    g1_80479670 = 0x7fff;
+    g2_80479674 = 0x4000;
     fn_802c3060(ga, (void *)fn_8020c7ec, 0, 0x20, 0x100);
     if (sda13_m793a == 0) {
         gsm.m[0] = 1.0f; gsm.m[1] = 0.0f; gsm.m[2] = 0.0f; gsm.m[3] = 0.0f;

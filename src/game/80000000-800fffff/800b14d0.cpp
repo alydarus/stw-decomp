@@ -41,23 +41,23 @@ struct Own {
         fn_800abb38(xe0, xe0);
     }
 };
-struct Base {
+struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Own *x4; int x8;
-    virtual ~Base(); virtual void v0();
-    Base(Own *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(k) {}
+    virtual ~Base_80311958(); virtual void v0();
+    Base_80311958(Own *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(k) {}
 };
-struct Mid : Base { virtual ~Mid();
+struct Mid : Base_80311958 { virtual ~Mid();
     virtual void v0();
-    Mid(Own *o) : Base(o, 0x44) { o->q0 = 1; o->r2 = 0; }
+    Mid(Own *o) : Base_80311958(o, 0x44) { o->q0 = 1; o->r2 = 0; }
 };
-struct Der : Mid { virtual ~Der();
+struct Der_8031c12c : Mid { virtual ~Der_8031c12c();
     Q *x10; int x14;
     u8 c0 : 1; u8 c1 : 1;
     virtual void v0();
-    Der(Own *o, Q *q);
+    Der_8031c12c(Own *o, Q *q);
 };
-Der::Der(Own *o, Q *q) : Mid(o), x10(0) {
+Der_8031c12c::Der_8031c12c(Own *o, Q *q) : Mid(o), x10(0) {
     x10 = q;
     if (q) x14 = q->x6;
     f1 = 0;

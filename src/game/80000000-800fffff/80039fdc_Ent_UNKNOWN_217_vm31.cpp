@@ -5,9 +5,9 @@
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned short u16;
 /* destructor 80014400 */
-struct Item {
+struct Item_80014400 {
     int x0, x4;
-    ~Item();
+    ~Item_80014400();
 };
 /* vtable 80316cf0 */
 struct Entity {
@@ -37,7 +37,7 @@ struct Order_803145bc : Order {
 /* vtable 80311e94 */
 struct Order_80311e94 : Order_803145bc {
     char p10[0x68 - 0x10];
-    Item items[5];
+    Item_80014400 items[5];
     virtual ~Order_80311e94();
 };
 Order_80311e94::~Order_80311e94() {}

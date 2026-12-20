@@ -46,8 +46,8 @@ struct L1 : B {
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-struct L2 : L1 { int m20, m24, m28, m2c, m30, m34; int m38; L2() { m38 = 0; } virtual ~L2(); };
-struct L3 : L2 { char padz[0xa0 - 0x3c]; int ma0; L3() { ma0 = 0; } virtual ~L3(); };
+struct L2_8033aa88 : L1 { int m20, m24, m28, m2c, m30, m34; int m38; L2_8033aa88() { m38 = 0; } virtual ~L2_8033aa88(); };
+struct L3_8033acb8 : L2_8033aa88 { char padz[0xa0 - 0x3c]; int ma0; L3_8033acb8() { ma0 = 0; } virtual ~L3_8033acb8(); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float pw; char q[0x38 - 0x1c]; int k; int idx; float a, b; int d; int f; int g, h, i; };
@@ -57,10 +57,10 @@ struct Desc { int e; int k; V4 p; float a, b, c; int d; bool f; int g, h, i, j;
   Desc(int e_, const int &k_, const V3 &p_, const float &a_, const float &b_, const float &c_, int d_, bool f_, int g_, int h_, int i_, int j_) {
     e = e_; k = k_; V4 t; t.x = p_.x; t.y = p_.y; t.z = p_.z; p.x = t.x; p.y = t.y; p.z = t.z; p.w = t.w; a = a_; b = b_; c = c_; d = d_; f = f_; g = g_; h = h_; i = i_; j = j_; } };
 void fn_8022a6a8(void *, Desc *);
-L3 *fn_8026a78c(char *self, S **argp) {
+L3_8033acb8 *fn_8026a78c(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0xa4, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3 *o = new (p) L3;
+    L3_8033acb8 *o = new (p) L3_8033acb8;
     int dd = s->d; bool ff = s->f == 1; int gg = s->g; int hh = s->h; int ii = s->i;
     Desc d((int)(D_80359ce0.base + s->idx * 0x68), s->k, s->pos, s->a, s->pos.y, s->b, dd, ff, gg, hh, ii, 0);
     fn_8022a6a8(o, &d);
