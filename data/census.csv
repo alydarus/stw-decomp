@@ -6056,7 +6056,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801e27cc,1,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801e27d0,18,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801e2818,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
-801e2838,150,0,0,0,0,1,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=12 sites; machine_tuned=draft:FP/smNR27_801e2838.c; steer_inline=review: the Team enum type of the row parameter has no evidence beyond the match (with int 5 of 150 words differ; eleven exact users of the table take int)
+801e2838,150,0,0,0,0,0,0,1,1,1,0,0,hacked,unnamed+raw,raw_fields=12 sites; machine_tuned=draft:FP/smNR27_801e2838.c
 801e2a90,85,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801e2be4,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 801e2c04,8,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -7556,7 +7556,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8023f32c,13,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
 8023f360,3,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8023f36c,24,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
-8023f3cc,106,0,0,1,0,1,0,0,1,0,1,0,hacked,unnamed+raw,"opt_pragma=opt_propagation off; steer_inline=padding string ""xxxxxxxx...""; pseudo_c=2 reg-named vars, 0 goto"
+8023f3cc,106,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 8023f574,44,0,0,0,0,0,0,0,1,0,0,1,clean,unnamed,unset_read=READS UNSET
 8023f624,91,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=9 sites; unset_read=READS UNSET
 8023f790,27,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=3 sites
