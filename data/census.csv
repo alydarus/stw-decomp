@@ -1927,9 +1927,9 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800a0bc4,129,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 800a0dc8,45,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 800a0e7c,37,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
-800a0f10,122,0,0,0,0,1,0,0,1,0,0,0,hacked,unnamed,"steer_inline=review: the s32 (signed long) type of the compared value has no evidence beyond the match: with int only registers or order differ, and nothing else in the DOL tells long from int (ruling on long and s32, CONTRIBUTING.md)"
+800a0f10,122,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a10f8,16,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
-800a1138,123,0,0,0,0,1,0,0,1,0,0,0,hacked,unnamed,"steer_inline=review: the s32 (signed long) type of the compared value has no evidence beyond the match: with int only registers or order differ, and nothing else in the DOL tells long from int (ruling on long and s32, CONTRIBUTING.md)"
+800a1138,123,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800a1324,46,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=2 sites
 800a13dc,105,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 800a1580,52,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
