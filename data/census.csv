@@ -9468,7 +9468,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802bb728,36,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb7b8,22,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb810,18,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802bb858,27,0,0,0,0,0,0,0,0,0,0,0,clean,named,
+802bb858,27,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
 802bb8c4,30,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb93c,16,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802bb97c,10,0,0,0,0,0,0,0,0,0,0,0,clean,named,
