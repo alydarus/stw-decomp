@@ -7536,7 +7536,7 @@ addr,size_words,name,status,source,symbol,compiler,flags
 8023de64,30,fn_8023de64,exact,,fn_8023de64,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8023dedc,197,fn_8023dedc,exact,,fn_8023dedc,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8023e1f0,126,fn_8023e1f0,exact,,fn_8023e1f0,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
-8023e3e8,269,FUN_8023e3e8,nonexact,,,,
+8023e3e8,269,fn_8023e3e8,exact,src/game/80200000-802fffff/8023e3e8_fn_8023e3e8.cpp,fn_8023e3e8,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8023e81c,58,__sinit_b_8023e81c_cpp,exact,,__sinit_b_8023e81c_cpp,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
 8023e904,18,FUN_8023e904,exact,,FUN_8023e904,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s"
 8023e94c,34,fn_8023e94c,exact,,fn_8023e94c,2.7,"-proc gekko -nodefaults -fp hard -sdata 8 -sdata2 8 -fp_contract on -use_lmw_stmw on -Cpp_exceptions off -enum int -RTTI off -O4,s -relax_pointers -str pool"
