@@ -9039,7 +9039,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802a10c4,159,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1340,43,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a13ec,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802a1410,2,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc2.7 -O4,p inline=auto vs cc1.2.5n -O4,p inline=auto"
+802a1410,2,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1418,62,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a1510,71,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802a162c,14,0,0,0,0,0,0,0,0,0,0,0,clean,named,
