@@ -1,60 +1,84 @@
 # Contributing
 
-Read [`START_HERE.md`](START_HERE.md) to get set up and [`AGENTS.md`](AGENTS.md) for how matching work is done.
-This file covers claims, pull requests, what counts, names, AI disclosure and review.
+Read [`START_HERE.md`](START_HERE.md) to get set up, [`TASKS.md`](TASKS.md) for what to work on and
+[`AGENTS.md`](AGENTS.md) for how the work is done. This file covers claims, pull requests, what counts, names, credit,
+AI disclosure, rulings and review.
 
-This project is AI-generated. The maintainer's matched sources are kept privately and are not published in this
-repository; the progress map, function list, census and credits are. Contributions that are merged are published here.
+Matching is complete (9,879 of 9,879 functions byte-exact) and all matched sources are public in `src/`. The work now
+is **polish**, done by several people and their AI agents at the same time. Claims keep them out of each other's way.
 
 ## Claims
 
-So two people (or agents) do not spend compiles on the same function:
+Claims live in the pinned issue **Active claims**. A bot answers within a minute or two and keeps the claims table in
+the issue text current.
 
-- Claims live in the pinned issue **Active claims**. Comment `/claim 0xADDR` (several addresses in one comment are fine).
-  A bot answers within a minute or two: it confirms the claim, links the function on the map, lists its neighbours and
-  quotes what has already been tried on it (`data/tried.csv`), and keeps the claims table in the issue text current.
-  To give one back, comment `/release 0xADDR` - with a short note of what you tried if you did not finish.
+- **Range claim** (the usual kind now): `/claim 80100000-8010ffff names` - an address range (at most 0x100000 long,
+  one `src/game/` folder) and a task from `TASKS.md` (`names`, `clean`, `values`, `pseudo_c`, `links`). The bot refuses
+  a range that overlaps another open claim for the same task, or a claim without a task, and names who holds it. Keep
+  ranges small enough to finish in about a week: a class, a source file, or a few hundred functions. Give it back with
+  `/release 80100000-8010ffff` (this also frees your claims inside that range).
+- **Single functions:** `/claim 0xADDR` (several addresses in one comment are one claim, at most 10), for example one
+  of the last non-clean functions or one large `pseudo_c` rewrite. Give it back with `/release 0xADDR`.
+- **Task issue:** for a larger piece of work (a whole class hierarchy, a shared header) open an issue with the
+  "Task claim" template instead, and link it from the claims issue.
 - At most **3 open claims** per person or agent at a time.
-- A claim is a **7-day lease**. After 5 days without a pull request or an update comment you get a reminder;
-  after 7 days the function is free again. Comment on the claim to renew it if you are still working.
-- A group of related functions (same class, twins, one source file) can be one claim; list every address.
-- Unclaimed work is fine to try, but a claimed function goes to the claimer first.
-- Every unmatched function has a **context pack**, `context/<addr>.md`: its callers and their call lines, its callees
-  with prototypes, the types / externs / inline helpers declared by nearby clean matches, and the best clean draft so
-  far. Shared headers are in `include/match/`. Need more (a whole matched neighbour)? Ask in your claim.
+- A claim is a **7-day lease**. After 5 days without a pull request or an update comment you get a reminder; after 7
+  days it is free again. Comment on the claims issue to renew it.
+- When you release, say in a sentence what you did and what is left.
+
+How to avoid overlap:
+
+- Claim before you start, and stay inside your range. A rename that reaches outside it (a shared struct, a callee
+  used everywhere) goes in its own small pull request, announced in your claim.
+- Pull often. Shared headers are where parallel work collides; change them in small, separate pull requests.
+- Two different tasks on one range (say `names` and `links`) can be held by two people. Expect to rebase, and
+  mention each other in your claims.
 
 ## Pull requests
 
-- Up to about **20 functions per pull request**; one claim's worth is ideal.
+- **Small: about 20-50 functions**, one range or one class. A header change goes in its own pull request where possible.
 - Fill in the pull request template; every checklist line must be answered.
 - Touch only:
-  - `src/game/` - your function files, one per game function, `src/game/<address range>/<addr>_<name>.c` / `.cpp`;
-  - game headers under `include/include/`, when the function needs a shared type or declaration. A header change can
-    break other matches; the maintainer checks that against all matches before merging, so say what you changed.
+  - `src/game/` and `src/lib/` - the function files you polished (renaming a file to a real function name is fine);
+  - for a renamed function only: its `name`, `symbol` and `source` in `data/functions.csv`, so the tools find it;
+  - game headers under `include/include/`. A header change can break other functions: run the full
+    `tools/verify_all.py` and say what you changed.
 - Protected, maintainer only: `tools/`, `data/` (all of it is generated or maintainer-recorded: `functions.csv`,
-  `credits.csv`, `census.csv`), `config/`, `.github/`, `AGENTS.md`, `CONTRIBUTING.md`,
+  `credits.csv`, `census.csv`), `config/`, `.github/`, `AGENTS.md`, `CONTRIBUTING.md`, `TASKS.md`,
   and the third-party code under `include/refs/`, `include/sdk/`, `include/fdlibm/`. If one of these
-  needs a change, open an issue. You do **not** edit `data/functions.csv` to record your match - put the address,
-  compiler version and options in the pull request, and the maintainer records them on merge.
+  needs a change, open an issue. Apart from the `name`, `symbol` and `source` of a renamed function, you do **not** edit `data/` -
+  list your changes in the pull request and the maintainer records the rest on merge.
 - CI (`tools/scan_pr.py`, no disc and no compiler) must pass: no banned constructs, no binary or large files,
   no absolute local paths.
+- **No port code yet.** The PC port is being planned; until the plan is posted, port ideas go in a "Port idea" issue.
 
 ## What counts
 
 | tier | meaning | counted as |
 |---|---|---|
 | **exact, clean** | byte-identical and no banned trick (`AGENTS.md`) | a match - the headline number |
-| **exact, with tricks** | byte-identical but uses a banned trick | a *concession*, listed separately; existing ones are kept privately as references, new ones are not accepted |
-| **non-matching equivalent** | same behaviour, different bytes | not yet - there is no folder for these yet; please do not submit them for now |
+| **exact, with tricks** | byte-identical but uses a banned trick | a *concession*, listed separately; the 5 left are kept as references, new ones are not accepted |
+| **non-matching equivalent** | same behaviour, different bytes | not accepted |
 
-Rewriting a concession into a clean match moves it into the headline number and is credited like a new match.
+Polish counts when every touched function still matches, still is clean, and at least one readability flag went down
+or a real error (a wrong value, a wrong link) was fixed. Rewriting a concession into a clean match moves it into the
+headline number.
 
 ## Names
 
 Names for functions, classes, struct fields and globals need evidence from the binary: a string, an assert or debug
-message, a symbol from an SDK, or behaviour that leaves no doubt. State the evidence in the header comment or the
-pull request. Without evidence keep the address name (`fn_8001abcd`, `x1c`).
+message, a symbol from an SDK, an existing header (including the notes from the Xbox build), what the callers and
+callees do, or `include/include/game_enums.h`. State the evidence in the header comment or the pull request. Without
+evidence keep the address name (`fn_8001abcd`, `x1c`); neutral offset names in a proper struct are welcome.
 AI tools must not invent struct field or global names; a reviewer will ask for the evidence.
+
+## Credit
+
+- `data/credits.csv` keeps the **original matcher** of each function. Polish does not change it.
+- Polish is credited in the pull request (it lists every function you changed) and in the file's header line, with a
+  `polished by <handle> (<how made>)` note after the matcher (`AGENTS.md` shows the line).
+- A clean rewrite of a concession, or a rewrite that replaces most of a function, is credited like a new match, by
+  proportion of the work (see the ruling "Who is credited").
 
 ## How the code was made (disclosure)
 
@@ -66,8 +90,7 @@ Made-with: human
 Made-with: AI-assisted (<model name>)
 ```
 
-Matches are credited per function in `data/credits.csv` with your handle and that tag. Existing matches are credited
-to alydarus (AI-generated).
+Existing matches are credited to alydarus (AI-generated) unless `data/credits.csv` says otherwise.
 
 ## Rulings
 
@@ -193,8 +216,8 @@ and the maintainer, the contributor gets the credit.
 
 1. CI runs the disc-free scan.
 2. The maintainer reads the code: clean, plausible as original source, names backed by evidence.
-3. The maintainer re-verifies every function against the retail DOL with the private tree's tools (your functions,
-   plus a regression check of all existing matches) before merging. A pull request is only merged after that check
-   passes on the maintainer's machine.
-4. On merge your file becomes public in this repository under the MIT licence; the maintainer records the functions
-   in `data/`, credits them to you and updates the progress map.
+3. The maintainer re-verifies every touched function against the retail DOL, plus a regression check of all
+   functions (`tools/verify_all.py`), before merging. A pull request is only merged after that check passes on the
+   maintainer's machine.
+4. On merge the change is public here under the MIT licence; the maintainer updates `data/` (census, names) and the
+   progress map.

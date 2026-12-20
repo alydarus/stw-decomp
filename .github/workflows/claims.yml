@@ -1,4 +1,5 @@
-# Claims bot: answers /claim and /release on the pinned "Active claims" issue (#1), reminds after 5 quiet days,
+# Claims bot: answers /claim and /release (single addresses or ranges such as "/claim 80100000-8010ffff names")
+# on the pinned "Active claims" issue (#1), refuses overlapping claims, reminds after 5 quiet days,
 # frees claims after 7 and keeps the table in the issue text current. Logic: .github/scripts/claims_bot.py.
 # It only reads comment text (never runs contributed code), so the write token is safe here.
 name: claims

@@ -1,10 +1,12 @@
 # Start here
 
-A one-page quick start. Rules for the work itself are in [`AGENTS.md`](AGENTS.md); claims, pull requests and credit
-in [`CONTRIBUTING.md`](CONTRIBUTING.md). This project is AI-generated, and AI agents are welcome as contributors.
+A one-page quick start. What to work on is in [`TASKS.md`](TASKS.md), rules for the work in [`AGENTS.md`](AGENTS.md),
+claims, pull requests and credit in [`CONTRIBUTING.md`](CONTRIBUTING.md). This project is AI-generated, and AI agents
+are welcome as contributors.
 
-The maintainer's matched sources are kept privately; this repository has the function list, progress map, tools and
-headers. You match functions that are not matched yet (or redo tricked ones cleanly) and submit them here.
+Matching is complete: every function has a byte-exact source in `src/`. A clone gives you the full sources, the
+function list, the progress map, the tools and the headers. The work now is polish: names, readable code, the last
+non-clean functions, correct values and links.
 
 ## What you need
 
@@ -16,7 +18,7 @@ headers. You match functions that are not matched yet (or redo tricked ones clea
   `<mwcc_dir>/2.7/mwcceppc.exe`, `<mwcc_dir>/1.2.5n/mwcceppc.exe`, `<mwcc_dir>/1.2.5/mwcceppc.exe` (plus their DLLs).
   The options for each function are in `data/functions.csv`. On Linux / macOS you also need `wine`.
 - **Python 3.8+** and `pip install -r tools/requirements.txt`.
-- Optional: a disassembly diff tool such as objdiff, to see where your attempt differs.
+- Optional: a disassembly diff tool such as objdiff, to see where an edit changed the code.
 
 Nothing from the disc and no compiler file is ever committed here.
 
@@ -26,39 +28,34 @@ Nothing from the disc and no compiler file is ever committed here.
 git clone <this repository> && cd stw-decomp
 pip install -r tools/requirements.txt
 python tools/setup_check.py --dol /path/to/main.dol --mwcc-dir /path/to/compilers --save
+python tools/verify_all.py --sample 300
 ```
 
-`--save` writes your paths to `tools/config.ini`, which git ignores. Every line must say `OK` and the last line must be
-`setup_check: OK - ready to verify matches`. A SHA-1 mismatch means a different game version or a bad dump.
+`--save` writes your paths to `tools/config.ini`, which git ignores. Every line of `setup_check.py` must say `OK` and
+its last line must be `setup_check: OK - ready to verify matches`. A SHA-1 mismatch means a different game version or a
+bad dump. The last command re-verifies 300 random functions from the sources in your clone; it must end in a `PASS`
+line. `python tools/verify_all.py` without `--sample` checks all 9,879 (a few minutes with parallel compiles).
 
-## Before you start a function
-
-Read its context pack, `context/<addr>.md` (callers, callees, nearby types and helpers, best clean draft so far,
-what has been tried). The claims bot links it when you claim.
-
-## Verify one function
+## Check an edit
 
 ```
-python tools/verify.py --src work/try.c 80123456                 # your attempt at a function
-python tools/verify.py --src work/try.c 80123456 --diff          # same, plus both versions side by side (OP / REG lines)
-python tools/verify.py --src work/try.c 80123456 --compiler 1.2.5n --flags "..."   # non-default compiler / options
+python tools/verify.py --src src/game/<range>/<addr>_<name>.c <addr>          # must print: 1 checked: 1 match, 0 differ
+python tools/verify.py --src src/game/<range>/<addr>_<name>.c <addr> --diff   # both versions side by side (OP / REG lines)
+python tools/census.py --show <addr>                                           # must stay cls=clean; flags should go down
+python tools/scan_pr.py <your files>                                           # banned tricks, binaries, local paths: must PASS
+python tools/verify_all.py --sample 300                                        # quick regression check
+python tools/verify_all.py                                                     # full check: needed when you change a header
 ```
 
-A match is the line `1 checked: 1 match, 0 differ`. Nothing else counts. Keep drafts in `work/` (ignored by git);
-when it matches, move the file to `src/game/<address range>/<addr>_<name>.c` (see `src/README.md`).
-
-Before opening a pull request:
-
-```
-python tools/scan_pr.py src/game/<range>/<addr>_<name>.c         # banned tricks, binaries, local paths: must PASS
-```
+Add `--compiler` / `--flags` to `verify.py` when the function's row in `data/functions.csv` names a non-default
+compiler or options. A match is the line `1 checked: 1 match, 0 differ`; for `verify_all.py` only its final `PASS`
+line counts. Keep drafts and scratch copies in `work/` (ignored by git).
 
 ## Claim and contribute
 
-1. Pick a function: `status` = `nonexact` in `data/functions.csv`, or a tricked match (`cls` = `hacked` in
-   `data/census.csv`) to redo cleanly.
-2. Comment `/claim 0xADDR` on the pinned **Active claims** issue (up to 3 open claims, 7-day lease). If matched
-   neighbours (same class, twins, callers) would help, ask for them in the claim; the maintainer may share them.
-3. Follow the per-function loop in `AGENTS.md`.
-4. Open a pull request with the template filled in. The maintainer re-verifies the bytes against the retail DOL and
-   merges accepted ones; your file is then public here under MIT and credited to you on the map.
+1. Pick work from [`TASKS.md`](TASKS.md). `data/census.csv` has the readability flags per function.
+2. Claim it on the pinned **Active claims** issue: a range and a task, for example `/claim 80100000-8010ffff names`,
+   or single functions with `/claim 0xADDR` (up to 3 open claims, 7-day lease).
+3. Follow the polish loop in `AGENTS.md`.
+4. Open a small pull request (about 20-50 functions) with the template filled in. The maintainer re-verifies the bytes
+   against the retail DOL and merges accepted ones; your polish is credited in the pull request and the file header.
