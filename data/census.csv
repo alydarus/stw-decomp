@@ -920,8 +920,8 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 8004d500,33,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
 8004d584,58,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=1 sites
 8004d66c,540,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=2 sites
-8004dedc,390,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=20 sites; steer_inline=review: the enum type of the activity parameter has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
-8004e4f4,221,0,0,0,0,1,0,0,1,1,0,1,hacked,unnamed+raw,"raw_fields=3 sites; unset_read=READS UNSET; steer_inline=review: the enum type of the activity parameter has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
+8004dedc,390,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=20 sites
+8004e4f4,221,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=3 sites; unset_read=READS UNSET
 8004e868,67,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 8004e974,436,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=11 sites
 8004f044,148,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
@@ -947,7 +947,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80052e80,31,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80052efc,190,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=33 sites; pseudo_c=2 reg-named vars, 0 goto"
 800531f4,74,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=5 sites
-8005331c,200,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=9 sites; steer_inline=review: the enum type of the activity parameter has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
+8005331c,200,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 8005363c,180,0,0,0,0,0,0,0,1,1,0,1,clean,unnamed+raw,raw_fields=8 sites; unset_read=never-set
 8005390c,126,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=14 sites
 80053b04,92,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
@@ -2705,10 +2705,10 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 800ed2d4,6,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 800ed2ec,117,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800ed4c0,276,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800ed910,162,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=9 sites; steer_inline=review: the enum type of the activity id (+0x254) has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
+800ed910,162,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
 800edb98,32,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-800edc18,162,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=9 sites; steer_inline=review: the enum type of the activity id (+0x254) has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
-800edea0,111,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=4 sites; steer_inline=review: the enum type of the activity id (+0x254) has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
+800edc18,162,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=9 sites
+800edea0,111,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
 800ee05c,78,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 800ee194,17,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=8 sites
 800ee1d8,5,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -3845,15 +3845,15 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801319f0,49,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80131ab4,61,0,0,0,0,0,0,0,1,1,1,0,clean,unnamed+raw,"raw_fields=18 sites; pseudo_c=7 reg-named vars, 3 goto"
 80131ba8,26,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=4 sites
-80131c10,60,0,0,0,0,1,0,0,1,0,0,0,hacked,unnamed,"steer_inline=review: the enum type of the activity id (+0x254) has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
+80131c10,60,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80131d00,91,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=26 sites
 80131e6c,87,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=21 sites
 80131fc8,328,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=26 sites
 801324e8,89,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
 8013264c,89,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=22 sites
 801327b0,501,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=59 sites
-80132f84,112,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=31 sites; steer_inline=review: the enum type of the activity id (+0x254) has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
-80133144,235,0,0,0,0,1,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=44 sites; steer_inline=review: the enum type of the activity id (+0x254) has no evidence beyond the match: with int only registers or order differ, and the headers cite each other or the register order (audit 2026-12-20)"
+80132f84,112,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=31 sites
+80133144,235,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=44 sites
 801334f0,483,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=46 sites
 80133c7c,51,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 80133d48,100,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=10 sites
