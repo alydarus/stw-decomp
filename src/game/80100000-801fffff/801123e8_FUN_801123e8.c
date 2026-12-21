@@ -1,9 +1,32 @@
-/* FUN_801123e8 @ 801123e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801123e8 @ 801123e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801123f4 compute the pre-start sentinel as an address, never dereferenced here. */
+/* 80112424 advances by 0x18 and follows next, as 800ffe68 does for actions. The address before data is a sentinel (80101b1c). */
 #include "match/ctx.h"
-void fn_801123e8(char *arg0, char *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 0) - 0x18);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) (M2C_FIELD(arg1, s32 *, 0) + (M2C_FIELD(arg1, s32 *, 0x10) * 0x18));
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 4);
+
+struct Element {
+    char bytes[0x18];
+};
+
+struct Block {
+    struct Element *data;
+    struct Block *next;
+    struct Block *prev;
+    u32 room;
+    u32 count;
+};
+
+struct Iterator {
+    struct Element *at;
+    u32 before;
+    struct Element *past;
+    struct Block *prev;
+    struct Block *next;
+};
+
+void fn_801123e8(struct Iterator *it, struct Block *block) {
+    it->at = NULL;
+    it->before = (u32)block->data - sizeof(struct Element);
+    it->past = block->data + block->count;
+    it->prev = block->prev;
+    it->next = block->next;
 }

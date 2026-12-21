@@ -1,13 +1,20 @@
-/* FUN_80112240 @ 80112240  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80112240 @ 80112240  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80112284 (chunkidx) repeats this lookup in the next WordBlock. 80111b1c allocates words with this layout. */
 #include "match/ctx.h"
-s32 fn_80112284(s32, s32);
 
-s32 fn_80112240(char *arg0, u32 arg1) {
-    u32 temp_r0;
+struct WordBlock {
+    u32 *words;
+    struct WordBlock *next;
+    struct WordBlock *prev;
+    u32 capacity;
+    u32 used;
+};
 
-    temp_r0 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (arg1 >= temp_r0) {
-        return fn_80112284(M2C_FIELD(arg0, s32 *, 4), arg1 - temp_r0);
+extern u32 *fn_80112284(struct WordBlock *, u32);
+
+const u32 *fn_80112240(const struct WordBlock *block, u32 index) {
+    if (index >= block->capacity) {
+        return fn_80112284(block->next, index - block->capacity);
     }
-    return M2C_FIELD(arg0, s32 *, 0) + (arg1 * 4);
+    return &block->words[index];
 }

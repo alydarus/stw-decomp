@@ -1,67 +1,120 @@
-/* 80101df8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80101df8__FP1CP1NP1L */
+/* 80101df8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80101df8__FP1CP1NP1L; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801020f8, 801023dc compute the pre-start sentinel as an address, never dereferenced here. */
+/* 800ef4bc draws x/y, width/height, angle and colour. 800f47d4 adds each step until its target and fires the corresponding action at +b8..+c8. */
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
+/* 800f4614 chains actions through +8. 80101b1c walks the menu at +4.
+   GC 801020e0..8010210c stores the five-word end iterator on the stack. 8010240c assumes a last
+   widget when a next action is present. 80102118..2c tests b but still accesses the null widget in r3. */
 struct N;
-struct Ob { char p[0xc]; virtual void v0(); virtual void f(N *, void *); };
-struct N {
-    char p0[8]; int x8; int xc; char p10[4]; int x14; int x18; char p1c[4]; int x20; int x24; char p28[4];
-    int x2c; int x30; int x34; int x38; int x3c; int x40; int x44; int x48; int x4c; char p50[0xb0 - 0x50];
-    struct N *xb0; void *xb4; Ob *xb8; int xbc; int xc0; int xc4; char pc8[0xec - 0xc8];
-    virtual void v0(); virtual u8 f();
+struct L;
+struct Ob {
+    char p[0xc];
+    virtual void v0();
+    virtual void f(N *, L *);
 };
-typedef struct Ch { N **data; struct Ch *next; int x8; int xc; unsigned cnt; } Ch;
-typedef struct { char p0[4]; Ch ch; } L;
-typedef struct { N **p; N **lo; N **hi; int x; Ch *next; } It;
-typedef struct { N *x0; L *x4; Ob *x8; char pc[4]; int x10; int x14; int x18; int x1c; int x20; int x24; } C;
+
+struct N {
+    char p0[8];
+    int x, y, x10;
+    int dx, dy, x1c;
+    int targetX, targetY, x28;
+    int width, height, angle;
+    int dWidth, dHeight, dAngle;
+    int targetWidth, targetHeight, targetAngle;
+    int colour[4], colourStep[4], targetColour[4];
+    char p80[0xb0 - 0x80];
+    N *widget;
+    L *menu;
+    Ob *onAnimationEnd;
+    Ob *onMoveEnd;
+    Ob *onResizeEnd;
+    Ob *onRotationEnd;
+    Ob *onColourEnd;
+    char pcc[0xec - 0xcc];
+    virtual void v0();
+    virtual u8 f();
+};
+
+struct Ch {
+    N **data;
+    Ch *next;
+    Ch *prev;
+    u32 room;
+    u32 cnt;
+};
+
+struct L {
+    char p0[4];
+    Ch ch;
+};
+
+struct It {
+    N **p;
+    u32 before;
+    N **hi;
+    Ch *prev;
+    Ch *next;
+};
+
+struct C {
+    N *widget;
+    L *menu;
+    Ob *next;
+    char pc[4];
+    int dx, dy, dWidth, dHeight, dAngle, steps;
+};
+
 static inline void reset(N *n, C *c) {
-    n->x20 = n->x8;
-    n->x14 = -c->x10 / c->x24;
-    n->x8 = n->x8 - n->x14 * c->x24;
-    n->x24 = n->xc;
-    n->x18 = -c->x14 / c->x24;
-    n->xc = n->xc - n->x18 * c->x24;
-    n->x44 = n->x2c;
-    n->x38 = -c->x18 / c->x24;
-    n->x2c = n->x2c - n->x38 * c->x24;
-    n->x48 = n->x30;
-    n->x3c = -c->x1c / c->x24;
-    n->x30 = n->x30 - n->x3c * c->x24;
-    n->x4c = n->x34;
-    n->x40 = -c->x20 / c->x24;
-    n->x34 = n->x34 - n->x40 * c->x24;
-    n->xbc = 0;
-    n->xc0 = 0;
-    n->xc4 = 0;
+    n->targetX = n->x;
+    n->dx = -c->dx / c->steps;
+    n->x = n->x - n->dx * c->steps;
+    n->targetY = n->y;
+    n->dy = -c->dy / c->steps;
+    n->y = n->y - n->dy * c->steps;
+    n->targetWidth = n->width;
+    n->dWidth = -c->dWidth / c->steps;
+    n->width = n->width - n->dWidth * c->steps;
+    n->targetHeight = n->height;
+    n->dHeight = -c->dHeight / c->steps;
+    n->height = n->height - n->dHeight * c->steps;
+    n->targetAngle = n->angle;
+    n->dAngle = -c->dAngle / c->steps;
+    n->angle = n->angle - n->dAngle * c->steps;
+    n->onMoveEnd = 0;
+    n->onResizeEnd = 0;
+    n->onRotationEnd = 0;
 }
+
 static inline N **endp(It *e, L *l) {
     e->p = 0;
-    e->lo = l->ch.data - 1;
+    e->before = (u32)l->ch.data - sizeof(N *);
     e->hi = l->ch.data + l->ch.cnt;
-    e->x = l->ch.x8;
+    e->prev = l->ch.prev;
     e->next = l->ch.next;
     return e->p;
 }
+
 void fn_80101df8(C *c, N *b, L *d) {
     N *last = 0;
     It e1;
     It e2;
     It *pe1 = &e1;
     It *pe2 = &e2;
-    if (c->x24 != 0) {
-        if (c->x0 != 0) {
-            last = c->x0;
+    if (c->steps != 0) {
+        if (c->widget != 0) {
+            last = c->widget;
             reset(last, c);
-        } else if (c->x4 != 0) {
-            L *l = c->x4;
+        } else if (c->menu != 0) {
+            L *l = c->menu;
             Ch *nx;
             N **end;
             N **p;
             p = l->ch.cnt ? l->ch.data : 0;
             end = l->ch.data + l->ch.cnt;
             nx = l->ch.next;
-            while (p != endp(pe1, c->x4)) {
+            while (p != endp(pe1, c->menu)) {
                 last = *p++;
                 reset(last, c);
                 if (p == end) {
@@ -73,7 +126,7 @@ void fn_80101df8(C *c, N *b, L *d) {
                 }
             }
         } else if (b != 0) {
-            last = c->x0;
+            last = c->widget;
             reset(last, c);
         } else if (d != 0) {
             Ch *nx;
@@ -95,13 +148,13 @@ void fn_80101df8(C *c, N *b, L *d) {
             }
         }
     }
-    if (c->x8 != 0) {
+    if (c->next != 0) {
         if (!last->f()) {
-            c->x8->f(b, d);
+            c->next->f(b, d);
         } else {
-            if (d != 0) last->xb4 = d;
-            if (b != 0) last->xb0 = b;
-            last->xb8 = c->x8;
+            if (d != 0) last->menu = d;
+            if (b != 0) last->widget = b;
+            last->onAnimationEnd = c->next;
         }
     }
 }
