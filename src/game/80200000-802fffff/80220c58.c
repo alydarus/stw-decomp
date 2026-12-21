@@ -1,4 +1,4 @@
-/* 80220c58 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80220c58 */
+/* 80220c58 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80220c58; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef struct O { char p[0x194]; unsigned char x194; } O;
 typedef struct G { O *a[1000]; unsigned b[1000]; unsigned c[80]; } G;
@@ -19,7 +19,7 @@ extern void fn_8024ff10(void);
 extern void fn_80081ce0(int, int, int, int);
 extern void fn_8008154c(char *);
 extern void fn_80081620(char *);
-extern void fn_8000540c(void *, int, int);
+extern void memset(void *, int, int);
 static inline void walk(int f) {
     O **a = lbl_803e05c0; unsigned *b = lbl_803e1560; unsigned *c = lbl_803e2500;
     unsigned i, k;
@@ -61,7 +61,7 @@ void fn_80220c58(void) {
             if (lbl_803e05c0[k]->x194 != 0) fn_80220e98(lbl_803e05c0[k]);
         }
     }
-    fn_8000540c(lbl_803e2500, -1, 0x140);
+    memset(lbl_803e2500, -1, 0x140);
     sda_m7c68 = 0;
     fn_80081620(D_803849c8);
 }

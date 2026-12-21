@@ -1,10 +1,10 @@
-/* fn_802041d4 @ 802041d4  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: GPT-6.2 Astra) */
+/* fn_802041d4 @ 802041d4  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* GC 8000540c returns the original destination and forwards the fill byte and length to 8000543c. The two calls clear the ranges +0x10..+0x90f and +0x918..+0x96c. */
 #include "match/ctx.h"
 
 struct Node { u32 x0, x4; Node *x8; };
 extern "C" void fn_80268d78(void *);
-extern "C" void *fn_8000540c(void *, int, u32);
+extern "C" void *memset(void *, int, u32);
 struct List {
     Node *head, *next;
     u8 count;
@@ -39,6 +39,6 @@ extern "C" void fn_802041d4(O *o) {
     o->x914 = -1;
     o->x0.clear();
     o->x8.clear();
-    fn_8000540c(o->x10, 0, sizeof(o->x10));
-    fn_8000540c(o->x918, 0, sizeof(o->x918));
+    memset(o->x10, 0, sizeof(o->x10));
+    memset(o->x918, 0, sizeof(o->x918));
 }

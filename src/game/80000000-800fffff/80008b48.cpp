@@ -1,4 +1,4 @@
-/* 80008b48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80008b48 */
+/* 80008b48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80008b48; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -31,11 +31,11 @@ static inline void push(Vec *v, A *const &x) {
     new (&D_8034c1ac.data[v->n++]) A *(x);
 }
 struct S { A *x0; };
-extern "C" void fn_80007868(S *, u16);
-extern "C" void fn_80007ee0(S *, S *);
+extern "C" void __ct__10UNI_STRINGFUs(S *, u16);
+extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(S *, S *);
 extern "C" void fn_80008b48(S *d, S *src, u16 start, u16 len) {
     S t;
-    fn_80007868(&t, len);
+    __ct__10UNI_STRINGFUs(&t, len);
     {
         u16 *s = &src->x0->b->s[start];
         u16 *p = t.x0->b->s;
@@ -44,7 +44,7 @@ extern "C" void fn_80008b48(S *d, S *src, u16 start, u16 len) {
         *p = sda_m78b8;
     }
     t.x0->b->len = len;
-    fn_80007ee0(d, &t);
+    __ct__10UNI_STRINGFRC10UNI_STRING(d, &t);
     if (t.x0->b->cnt-- == 0) {
         if (t.x0->b < sda_m7864) sda_m7864 = t.x0->b;
     }

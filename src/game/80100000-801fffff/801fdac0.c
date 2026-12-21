@@ -1,4 +1,4 @@
-/* 801fdac0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fdac0 */
+/* 801fdac0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fdac0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -48,14 +48,14 @@ void fn_8028ac90(Inf *);
 u32 fn_80289ef0(void);
 void *fn_80268b30(u32, void *, const char *, int, int);
 void fn_80289f74(void *);
-void fn_8000664c(void);
+void DEMODoneRender(void);
 int fn_8028a250(int);
 u32 fn_8029b760(void);
 u32 fn_802a3658(void);
 u32 fn_8028acd8(void);
 void fn_800894fc(int);
 void fn_80006b18(void);
-void fn_800063d0(void);
+void DEMOBeforeRender(void);
 u32 fn_8028a504(u32);
 void fn_8028a85c(Rm *, u32, u32, u32, u32);
 void fn_8028a3d0(void);
@@ -142,7 +142,7 @@ void fn_801fdac0(const char *name) {
     buf = fn_80268b30(fn_80289ef0(), D_803375b8, "gc_internal_movie_interface.cpp", 0x195, 0x20);
     if (!buf) fn_80296ab0("gc_internal_movie_interface.cpp", 0x199, "Can't allocate the memory\n");
     fn_80289f74(buf);
-    fn_8000664c();
+    DEMODoneRender();
     if (!fn_8028a250(0)) fn_80296ab0("gc_internal_movie_interface.cpp", 0x1a5, "THPSimplePreLoad fail");
     frame = fn_8029b760() % inf.d;
     first = 1;
@@ -154,12 +154,12 @@ void fn_801fdac0(const char *name) {
         int k;
         fn_800894fc(0);
         fn_80006b18();
-        fn_800063d0();
+        DEMOBeforeRender();
         if (fn_8028a504(frame) == 1) fn_80296ab0("gc_internal_movie_interface.cpp", 0x1c1, "Something wrong with video.");
         fn_8028a85c(sda13_m7ff8, x, y, sz.w, sz.h);
         tick++;
         while (fn_802a3658() < tick) fn_802a2770();
-        fn_8000664c();
+        DEMODoneRender();
         tick = fn_802a3658();
         if (first) {
             fn_8028a3d0();
@@ -192,5 +192,5 @@ void fn_801fdac0(const char *name) {
     fn_802ba694(0, 0, 0, 0, 1, 0);
     fn_802baf70(0, 0, 0, 5);
     fn_802bb084(1, 0);
-    fn_800063d0();
+    DEMOBeforeRender();
 }

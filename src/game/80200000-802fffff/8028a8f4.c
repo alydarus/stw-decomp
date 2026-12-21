@@ -1,4 +1,4 @@
-/* 8028a8f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MixAudio */
+/* 8028a8f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MixAudio; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern THPPlayer D_80455800;
 extern u16 D_8033fb30[];
 #define VolumeTable D_8033fb30
 void memcpy(void *, const void *, u32);
-void fn_8000540c(void *, int, u32);
+void memset(void *, int, u32);
 void MixAudio(s16 *destination, s16 *source, u32 sample) {
     u32 sampleNum, requestSample, i;
     s32 mix;
@@ -109,12 +109,12 @@ void MixAudio(s16 *destination, s16 *source, u32 sample) {
                     }
                     if (!requestSample) break;
                 } else {
-                    fn_8000540c(dst, 0, requestSample << 2);
+                    memset(dst, 0, requestSample << 2);
                     break;
                 }
             }
         } else {
-            fn_8000540c(destination, 0, sample << 2);
+            memset(destination, 0, sample << 2);
         }
     }
 }

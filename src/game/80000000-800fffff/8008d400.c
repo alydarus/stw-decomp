@@ -1,4 +1,4 @@
-/* 8008d400 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008d400 */
+/* 8008d400 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008d400; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef struct Ent
 {
@@ -30,7 +30,7 @@ typedef struct Obj
 extern Cache *sda_m7ebc;
 extern Cache *sda_m7eb8;
 void fn_8008d138(Cache *, s16, s16, Cache *);
-void fn_8000540c(void *, int, int);
+void memset(void *, int, int);
 inline static Ent *Find(Cache *c, int x, int y)
 {
   u32 b;
@@ -117,7 +117,7 @@ void fn_8008d400(s16 x, s16 y, Obj * __restrict o)
     Cache *t = sda_m7ebc;
     t->numEntries = 0;
     t->numData = 0;
-    fn_8000540c(t, 0, 0x2000);
+    memset(t, 0, 0x2000);
     t = sda_m7ebc;
     sda_m7ebc = sda_m7eb8;
     sda_m7eb8 = t;

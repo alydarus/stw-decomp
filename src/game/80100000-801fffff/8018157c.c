@@ -1,10 +1,10 @@
-/* 8018157c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018157c */
+/* 8018157c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018157c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 extern unsigned char sda13_m6cbc;
 extern unsigned char sda13_m6cbd;
 extern const float sda2_m5720;
 extern const float sda2_m5738;
-void fn_8000540c(void *, int, int);
+void memset(void *, int, int);
 void *fn_801596c4(int, int);
 typedef struct {
     unsigned char on : 1;
@@ -77,7 +77,7 @@ void fn_8018157c(Mgr *m)
             else m->x70[i - 0x80] = sda2_m5738;
         }
     }
-    fn_8000540c(m->x5d4c, 0, 0x1e0);
-    fn_8000540c(m->x5f2c, 0, 0x1e0);
+    memset(m->x5d4c, 0, 0x1e0);
+    memset(m->x5f2c, 0, 0x1e0);
     }
 }

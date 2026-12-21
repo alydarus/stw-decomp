@@ -1,4 +1,4 @@
-/* 8010a758 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010a758 */
+/* 8010a758 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010a758; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -152,7 +152,7 @@ typedef struct { unsigned int size; Ent *ents; int pad; Str empty; int pad2; } H
 typedef struct { char p0[0xc]; int xc; int x10; HT t[10]; Ch ch; } O;
 extern unsigned short sda_m78b8;
 extern void FUN_80007d68(Str *, const char *);
-extern void FUN_80007ee0(Str *, void *);
+extern void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, void *);
 extern void FUN_80007fb4(Str *, int);
 extern void FUN_800081f0(Str *, Str *);
 extern void FUN_800086bc(Str *, void *, Str *);
@@ -258,7 +258,7 @@ extern "C" int FUN_8010a758(O *o) {
             FUN_80007fb4(&t, -1);
             FUN_80007fb4(&sp, -1);
         }
-        FUN_80007ee0(&kw, FUN_80112284(tk, 0));
+        __ct__10UNI_STRINGFRC10UNI_STRING(&kw, FUN_80112284(tk, 0));
         s = (const signed char *)"/" "/"; p = (unsigned short *)FUN_80008ab0(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
             s = (const signed char *)"ITEMS"; p = (unsigned short *)FUN_80008ab0(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
                 s = (const signed char *)"ACTIONS"; p = (unsigned short *)FUN_80008ab0(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {

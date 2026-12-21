@@ -1,4 +1,4 @@
-/* 8023e1f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023e1f0 */
+/* 8023e1f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023e1f0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef union 
 {
@@ -25,7 +25,7 @@ extern char D_8033d530[];
 extern char D_8030ad88[];
 extern void *D_80443e80[64][64];
 extern void *fn_80268b30(u32, char *, char *, int, int);
-extern void fn_8000540c(void *, int, int);
+extern void memset(void *, int, int);
 extern void fn_80295c70(void *, int);
 extern void fn_802bb270(void *, int);
 extern void fn_802b75e4(void);
@@ -52,7 +52,7 @@ void fn_8023e1f0(u32 a, u32 b)
     return;
   }
   D_80443e80[b][a] = fn_80268b30(0x120, D_8033d530, D_8030ad88 + 0x172, 0xa1, 0x20);
-  fn_8000540c(D_80443e80[b][a], 0, 0x120);
+  memset(D_80443e80[b][a], 0, 0x120);
   fn_80295c70(D_80443e80[b][a], 0x120);
   k = (a * 4) + (b * 0x400);
   fn_802bb270(D_80443e80[b][a], 0x120);

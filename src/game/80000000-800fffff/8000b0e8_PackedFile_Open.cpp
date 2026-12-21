@@ -1,4 +1,6 @@
-/* 8000b0e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000b0e8__1FFPCUs */
+/* PackedFile::Open @ 8000b0e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000b0e8__1FFPCUs; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   PackedFile::Open: slot +0xc of the class table 0x803115f0, between the destructor 8000ba74 and Close 8000bbc8, whose
+   sources already declare it as Open; it opens through DVDConvertPathToEntrynum and DVDFastOpen. */
 //CPP
 #include "match/ctx.h"
 
@@ -30,16 +32,16 @@ static const char *earlierText[3] = {
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 struct FR { char p0[0x34]; u32 x34; char p38[4]; int x3c; char *x40; u32 x44; int x48; struct PK *x4c; int x50; int x54; };
-struct F {
+struct PackedFile {
     FR *x0; char *beg; char *end; char *base; char *fend; char *cur; char p18[4];
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual ~PackedFile(); virtual u8 Open(const u16 *name); virtual u8 Close();
+    virtual void v3(); virtual void v4();
     virtual int read(void *, int); virtual u8 fill(); virtual u8 seek();
-    u8 fn_8000b0e8(const u16 *name);
     inline void setpk(struct PK *pk, int off, int end);
 };
-struct PK : F { int x20; char tab[0x1c]; PK *next; };
+struct PK : PackedFile { int x20; char tab[0x1c]; PK *next; };
 struct E { int off; int end; };
-inline void F::setpk(PK *pk, int off, int end) { FR *f = x0; f->x4c = pk; f->x50 = off; f->x54 = end; }
+inline void PackedFile::setpk(PK *pk, int off, int end) { FR *f = x0; f->x4c = pk; f->x50 = off; f->x54 = end; }
 struct K { char *s; };
 struct PV { FR **data; u32 cap; u32 n; };
 extern "C" PV D_8034da9c;
@@ -63,9 +65,9 @@ extern "C" char *fn_8000e8bc(char **, char **);
 extern "C" u32 fn_8000a61c(char *, int, FR *);
 extern "C" void CopyBytes(void *, const void *, int);
 extern "C" char *fn_80075154(void *);
-extern "C" int fn_8029e360(char *);
-extern "C" int fn_8029e654(int, FR *);
-extern "C" void fn_8029e790(FR *);
+extern "C" int DVDConvertPathToEntrynum(char *);
+extern "C" int DVDFastOpen(int, FR *);
+extern "C" void DVDClose(FR *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" int strncmp(const char *, const char *, size_t);
 extern "C" char *strstr(const char *, const char *);
@@ -96,7 +98,7 @@ static inline void cpyup(char *d, char *s) {
         *d++ = upper(*s);
     } while (*s++);
 }
-static inline void push(F *o) {
+static inline void push(PackedFile *o) {
     if (D_8034da9c.n == D_8034da9c.cap) {
         u32 on = D_8034da9c.n;
         u32 w = (D_8034da9c.cap * 2 * sizeof(FR *) + 3) >> 2;
@@ -125,7 +127,7 @@ static inline int rdx(PK *s, char *dst, u32 n) {
     }
     return avail;
 }
-u8 F::fn_8000b0e8(const u16 *wname) {
+u8 PackedFile::Open(const u16 *wname) {
     char fn[0x400];
     char path[0x12c];
     char name[0x100];
@@ -229,13 +231,13 @@ u8 F::fn_8000b0e8(const u16 *wname) {
             *p = '/';
         }
     }
-    int h = fn_8029e360(fn);
-    if (h == -1 || !fn_8029e654(h, x0)) {
+    int h = DVDConvertPathToEntrynum(fn);
+    if (h == -1 || !DVDFastOpen(h, x0)) {
         push(this);
         return 0;
     }
     if (x0->x34 == 0) {
-        fn_8029e790(x0);
+        DVDClose(x0);
         x0->x34 = 0;
         push(this);
         return 0;
@@ -267,7 +269,7 @@ u8 F::fn_8000b0e8(const u16 *wname) {
     }
     fend = base + x0->x34;
     if (fn_8000a61c(beg, end - beg, x0) != end - beg) {
-        fn_8029e790(x0);
+        DVDClose(x0);
         x0->x34 = 0;
         push(this);
         return 0;

@@ -1,4 +1,4 @@
-/* 80289b50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_80289b50 */
+/* 80289b50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_80289b50; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 static const char *const pre_pool[] = {
 "PIXEL_FORMAT_555 ",
@@ -30,7 +30,7 @@ typedef struct {
 extern G D_80455800;
 extern u8 D_804559a0[];
 extern int sda13_m60a0;
-void fn_8000540c(void *, int, u32);
+void memset(void *, int, u32);
 void memcpy(void *, void *, u32);
 int fn_8029e6c8(void *, G *);
 int fn_80006b84(G *, void *, int, int);
@@ -41,8 +41,8 @@ int fn_80289b50(void *file) {
     u32 i;
     if (sda13_m60a0 == 0) return 0;
     if (D_80455800.wa0 != 0) return 0;
-    fn_8000540c(D_80455800.x80, 0, 0xc);
-    fn_8000540c(D_80455800.x8c, 0, 0x10);
+    memset(D_80455800.x80, 0, 0xc);
+    memset(D_80455800.x8c, 0, 0x10);
     if (fn_8029e6c8(file, &D_80455800) == 0) return 0;
     if (fn_80006b84(&D_80455800, D_804559a0, 0x40, 0) < 0) {
         fn_8029e790(&D_80455800);

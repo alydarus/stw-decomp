@@ -1,4 +1,4 @@
-/* 8010c1ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010c1ec */
+/* 8010c1ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010c1ec; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 extern void sink(const char *);
 void strpad_fn(void) {
@@ -143,7 +143,7 @@ extern char D_8032327c[];
 extern char D_80323280[];
 extern char D_80323284[];
 extern char D_80323288[];
-extern int FUN_80007ee0();
+extern int __ct__10UNI_STRINGFRC10UNI_STRING();
 extern int FUN_80007fb4();
 extern int FUN_800088c0();
 extern int FUN_80008ab0();
@@ -247,7 +247,7 @@ int FUN_8010c1ec(int param_1,int *param_2,int param_3,unsigned int param_4)
                     return 0;
                 }
                 *(int *)(iVar5 + 4) = *puVar4;
-                FUN_80007ee0(auStack_2c,FUN_80112284(param_3,param_4 + 2));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_2c,FUN_80112284(param_3,param_4 + 2));
                 *(int *)(iVar5 + 8) = FUN_80112164(auStack_2c);
                 FUN_80007fb4(auStack_2c,0xffffffff);
                 if (*(void **)(iVar5 + 4) == 0) {

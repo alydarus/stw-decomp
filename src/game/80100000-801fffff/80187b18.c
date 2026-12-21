@@ -1,4 +1,4 @@
-/* 80187b18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80187b18 */
+/* 80187b18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80187b18; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 static const char *const pre_[] = {
@@ -79,7 +79,7 @@ extern float sda_m6ccc, sda_m6cc8, sda_m8000, sda_m6cd4, sda_m6cd0;
 extern int sda_m6ff8;
 extern u8 sda_m6cbc;
 extern char *fn_802cd314(char *, const char *);
-extern void fn_8000540c(void *, int, int);
+extern void memset(void *, int, int);
 extern char *fn_8018c330(void);
 extern int fn_802d2188(const char *, const char *);
 extern void fn_80188250(void);
@@ -89,8 +89,8 @@ void fn_80187b18(void) {
     fn_802cd314(D_803af43c, "frontend");
     sda_m6cd4 = sda_m6ccc * sda_m8000;
     sda_m6cd0 = sda_m6cc8 * sda_m8000;
-    fn_8000540c(D_803afdf4, 0, 0x14);
-    fn_8000540c(D_803afe08, 0, 0x28);
+    memset(D_803afdf4, 0, 0x14);
+    memset(D_803afe08, 0, 0x28);
     fn_802cd314(D_803afdf4, "DATA\\SOUND\\EW\\");
     switch (sda_m6ff8) {
     case 0:

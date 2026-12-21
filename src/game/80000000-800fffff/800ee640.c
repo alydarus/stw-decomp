@@ -1,4 +1,4 @@
-/* 800ee640 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ee640 */
+/* 800ee640 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ee640; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 /* 800ee640 DRAFT GC/2.7 -O4,s -relax_pointers -str pool - PORT11 from FP/game/800ee640.c: fn_800f43bc returns fe+0x24 (the section name) and fn_8018c238 takes it (r3 flows from one call into the next on the GameCube) */
 #include "match/ctx.h"
@@ -44,7 +44,7 @@ extern u8 fn_8007fba0(Gfx *, char *, char *, char *, int);
 extern void fn_8007fc34(void *);
 extern void fn_800dfb4c(void *);
 extern void fn_800ff250(void *);
-extern void *fn_8000a148(int);
+extern void *__nw__FUl(int);
 extern int fn_800f434c(Fe *);
 extern Sub *fn_800f3ac8(void *, int);
 extern void fn_800f2654(Fe *), fn_800f21b8(Fe *);
@@ -98,7 +98,7 @@ void fn_800ee640(Fe *fe) {
     fn_8007fc34(D_80365d8c.xcc);
     fn_800dfb4c(D_8038d9e0);
     fn_800ff250(fn_800ff5f0(D_80365d8c.x8));
-    p = fn_8000a148(0x778);
+    p = __nw__FUl(0x778);
     if (p) p = fn_800f3ac8(p, fn_800f434c(fe));
     fe->xa8 = p;
     if (fe->xa8->x0) {

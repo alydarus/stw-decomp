@@ -1,4 +1,4 @@
-/* 8000a2a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8000a2a4_cpp */
+/* 8000a2a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8000a2a4_cpp; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -43,7 +43,7 @@ struct G { ~G(); };
 struct WStr;
 extern H gz, gc0;
 extern "C" void fn_80007d68(WStr *, const char *);
-extern "C" void fn_80007dfc(WStr *, u16 *, u16);
+extern "C" void __ct__10UNI_STRINGFPCUsUs(WStr *, u16 *, u16);
 extern "C" u32 sda_m7fe8;
 extern "C" u16 *sda_m786c;
 extern "C" void CopyBytes(void *, void *, u32);
@@ -69,7 +69,7 @@ void AppendDecimal(WStr *out, u32 n) {
         digit[--i] = n % 10 + gc0.v;
         n /= 10;
     }
-    fn_80007dfc(out, &digit[i], 31 - i);
+    __ct__10UNI_STRINGFPCUsUs(out, &digit[i], 31 - i);
 }
 H g1(0x7fff);
 H g2(0x4000);

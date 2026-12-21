@@ -1,12 +1,12 @@
-/* FUN_801ceacc @ 801ceacc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801ceacc @ 801ceacc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 extern s32 sda13_m68a8;
 extern char D_803CAAEC[];
 extern char D_803CAB44[];
-M2C_UNK fn_8000540c(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK memset(M2C_UNK, M2C_UNK, M2C_UNK);
 
 void fn_801ceacc(void) {
-    fn_8000540c(((s32)D_803CAAEC), 5, 0x55);
+    memset(((s32)D_803CAAEC), 5, 0x55);
     (*(s8 *)(D_803CAAEC + 14)) = 0;
     (*(s8 *)(D_803CAAEC + 15)) = 0;
     (*(s8 *)(D_803CAAEC + 55)) = 0;

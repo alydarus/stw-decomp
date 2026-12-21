@@ -1,4 +1,4 @@
-/* 801841fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801841fc */
+/* 801841fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801841fc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -56,7 +56,7 @@ extern List sda13_m6cb0;
 extern int sda13_m6cc4;
 extern float sda13_m8000;
 extern const float sda2_m5708; // 0.0f; DOL compare loads it as an operand (literal 0.0f is commuted)
-void fn_8000540c(void *, int, int);
+void memset(void *, int, int);
 void fn_80187ad0(void *, void *, int);
 void *fn_80268b30(u32, char *, const char *, int, int);
 int fn_802c3318(float);
@@ -138,7 +138,7 @@ static const char *const pre_802fed08[] = {
 static inline void reset(State *s)
 {
     u8 k = s->x0;
-    fn_8000540c(s, 0, 0x2c0);
+    memset(s, 0, 0x2c0);
     s->x0 = k;
     s->x1c = 10.0f;
     s->x24 = 0.0f;

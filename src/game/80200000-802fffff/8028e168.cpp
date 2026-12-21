@@ -1,4 +1,4 @@
-/* 8028e168 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func load__1MFP1P */
+/* 8028e168 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func load__1MFP1P; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -33,7 +33,7 @@ extern char D_803403c0[];
 extern "C" {
 void fn_8018383c(char *, Str *, int);
 void fn_8015f5c4(Str *, char *);
-void fn_8000540c(void *, int, u32);
+void memset(void *, int, u32);
 char *fn_8018c330(void);
 int fn_802c9f14(char *, const char *, ...);
 u32 fn_802cd3cc(const char *);
@@ -56,11 +56,11 @@ void M::load(P *p) {
         if (x24[i]) {
             char buf[200];
             int n;
-            fn_8000540c(buf, 0, 200);
+            memset(buf, 0, 200);
             fn_802c9f14(buf, "DATA\\ENV\\%s\\CUTSCENE\\%s", fn_8018c330(), p->names[i]);
             n = fn_802cd3cc(buf);
             x34[i] = (char *)fn_80268b30(n + 1, D_803403c0, "entity_classes_mocap.cpp", 0x49, 4);
-            fn_8000540c(x34[i], 0, n + 1);
+            memset(x34[i], 0, n + 1);
             fn_802cd314(x34[i], buf);
             {
                 char *s = x34[i];

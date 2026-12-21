@@ -1,4 +1,4 @@
-/* 8010e688 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010e688 */
+/* 8010e688 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010e688; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -147,7 +147,7 @@ struct V0 { char p0[0xc]; virtual void f0(unsigned char); };
 struct V1 { char p0[8]; virtual void g0(); virtual int f1(void *); };
 extern int FUN_80007d68(const void *, const char *);
 extern int FUN_80007e84(int, int);
-extern int FUN_80007ee0(const void *, int);
+extern int __ct__10UNI_STRINGFRC10UNI_STRING(const void *, int);
 extern int FUN_80007fb4(const void *, int);
 extern int FUN_800081a0(int, int);
 extern int FUN_800081f0(const void *, const void *);
@@ -313,7 +313,7 @@ extern "C" int FUN_8010e688(int param_1)
                             FUN_80007e84(iv0,FUN_80112284(puVar13,1));
                             ((V0 *)iv0)->f0(FUN_80124890(FUN_80112284(puVar13,2),"true"));
                             if (3 < FUN_800f6cf4(puVar13)) {
-                                FUN_80007ee0(auStack_45c,FUN_80112284(puVar13,3));
+                                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_45c,FUN_80112284(puVar13,3));
                                 *(int *)(iv0 + 8) = FUN_80106488(auStack_45c);
                                 FUN_80007fb4(auStack_45c,0xffffffff);
                             }
@@ -327,11 +327,11 @@ extern "C" int FUN_8010e688(int param_1)
                         FUN_801244b8(auStack_3c0,0xffffffff);
                         if (!((!FUN_801067fc(puVar13,3)) || !FUN_8010691c(puVar13,2))) {
                             FUN_80007e84(iv1,FUN_80112284(puVar13,1));
-                            FUN_80007ee0(auStack_460,FUN_80112284(puVar13,2));
+                            __ct__10UNI_STRINGFRC10UNI_STRING(auStack_460,FUN_80112284(puVar13,2));
                             *(char *)(iv1 + 4) = FUN_80106488(auStack_460);
                             FUN_80007fb4(auStack_460,0xffffffff);
                             if (3 < FUN_800f6cf4(puVar13)) {
-                                FUN_80007ee0(auStack_464,FUN_80112284(puVar13,3));
+                                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_464,FUN_80112284(puVar13,3));
                                 *(int *)(iv1 + 8) = FUN_80106488(auStack_464);
                                 FUN_80007fb4(auStack_464,0xffffffff);
                             }

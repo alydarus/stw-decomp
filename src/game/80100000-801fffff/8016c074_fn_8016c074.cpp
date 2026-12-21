@@ -1,4 +1,4 @@
-/* fn_8016c074 @ 8016c074  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_8016c074 @ 8016c074  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Same reader as 8016bdd8 without '.', converted with atoi; -1 when a comment is met and comments are
  * not allowed. Structural twin 8016c5b4 in e42a817; Xbox shape as for 8016bdd8 (0x0009e550).
  * GC vtable 803115f0 has the destructor at +8 (8000ba74) and the refill method at +0x20 (8000bee4); Xbox 0x9e550 calls the stream methods out of line.
@@ -18,7 +18,7 @@ struct T8016c074 {
     char p18[4];
     /* vtable 0x803115f0 (vptr at +0x1c); the slot types are those the GC bodies show, as in 80188430 */
     virtual ~T8016c074();                  /* +08 fn_8000ba74 */
-    virtual u8 xc_(u16 *, u8);           /* +0c FUN_8000b0e8 */
+    virtual u8 xc_(u16 *, u8);           /* +0c Open__10PackedFileFPCUs */
     virtual u8 x10_();                   /* +10 FUN_8000bbc8 */
     virtual u8 x14_();                   /* +14 fn_8000bc7c */
     virtual u8 x18_(u8);                 /* +18 fn_8000c120 */
