@@ -1,0 +1,18 @@
+/* EntLoad_STOPWATCH @ 8026dedc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026dedc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: 80067ad0 calls this for entity type 0x75 (switch on word 1 of the record), and 8006901c names type 0x75
+ * "ET_STOPWATCH". */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned long size_t;
+struct A { char p[0x38]; float x38; char v3c[0x68]; char va4[4]; char q[0x10c - 0xa8]; float x10c; int x110; };
+extern char D_8030daf8[], D_8033e328[];
+void *operator new(size_t, void *, const char *, int, int);
+struct W { W(); void set(float, float, void *, void *, bool); char p[0x58]; };
+extern "C" W *fn_8026dedc(int u, A **pa) {
+    A *a = *pa;
+    bool f = a->x110;
+    W *p = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) W;
+    p->set(a->x38, a->x10c, a->v3c, a->va4, f);
+    return p;
+}

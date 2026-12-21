@@ -1,0 +1,21 @@
+/* EntLoad_FADE_OUT @ 8026cd90  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026cd90; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: 80067ad0 calls this for entity type 0x57 (switch on word 1 of the record). The Xbox loader switch (table
+ * at 0x138791) runs the partner 0x13adc0 for 0x57 next to the text "ET_FADE_OUT"; the 69 types named in both
+ * builds have the same numbers (GC names: 8006901c). */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef struct { u8 r, g, b; } C3;
+typedef struct { char p[0x38]; float x38; int x3c; int x40; int x44; } Q;
+extern char D_8033e328[];
+extern char D_8030daf8[];
+extern "C" void *fn_80268b30(int, void *, void *, int, int);
+extern "C" void *fn_8022c1ac(void *, C3, float);
+extern "C" void *fn_8026cd90(void *unused, Q **pp) {
+    Q *q = *pp;
+    C3 c = { (u8)q->x3c, (u8)q->x40, (u8)q->x44 };
+    void *m = fn_80268b30(0x1c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    if (m) m = fn_8022c1ac(m, c, q->x38);
+    return m;
+}
