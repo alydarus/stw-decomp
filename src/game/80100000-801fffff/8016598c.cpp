@@ -42,7 +42,7 @@ typedef struct O
 {
   char p0[0x58];
   S *x58;
-  char *x5c;
+  struct { char p[0x10]; V4 v; } *x5c;
   char p60[4];
   float x64;
   char p68[0xa8 - 0x68];
@@ -107,7 +107,7 @@ extern "C" void fn_8016598c(O *o)
         fn_8016602c(o, &a, &b);
     } else {
         fn_80166504(o);
-        set4(&a, (V4 *)(o->x5c + 0x10));
+        set4(&a, &o->x5c->v);
         set4(&b, fn_80163bd8(o->x58));
     }
     o->xa8 = 0;

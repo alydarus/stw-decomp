@@ -11,7 +11,7 @@ struct Owner {
     int n; float t1; float t2; float t3; float t4; int n2; int state; B8 f1b0;
     char pad3[0x1c4 - 0x1b1]; unsigned char x1c4; char pad3b[0x233 - 0x1c5];
     B8 f233; B8 f234; B8 f235; B8 f236; char x237, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
-    unsigned char x240; char pad5[0x2e4 - 0x241]; V4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
+    unsigned char x240; char pad5[0x24c - 0x241]; B8 f24c; B8 f24d; char pad5b[0x2e4 - 0x24e]; V4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
     struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; } *x310; char pad7[0x4fa - 0x314]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
     void *x544; void *x548; char pad7c[0x5d0 - 0x54c]; B8 f5d0; B8 f5d1;
 };

@@ -1,5 +1,7 @@
 /* 801296a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801296a8__FP1TUc */
 //CPP
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 
 /* 801296a8: picks a new target for an AI fighter: its first candidate when close and in view, else the best of its
@@ -35,12 +37,12 @@ struct E {
     int x598;
 };
 typedef struct { char p0[0x66]; BA b66; } Q2;
-typedef struct { char p0[0x108]; Q2 *x108; char p10c[0x118 - 0x10c]; f32 x118; int x11c; } Q;
+typedef struct { char p0[0x108]; Q2 *x108; char p10c[0x118 - 0x10c]; f32 frame_time; int melee_flag; } Q;
 typedef struct {
     char p0[0x24];
     E *x24;
-    Q *x28;
-    E *x2c;
+    Q *control;
+    E *host;
     char p30[0x74 - 0x30];
     BA x74;
     char p75[0xa0 - 0x75];
@@ -89,8 +91,8 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
     if (t->x24->x598 != 0) {
         E *a;
         a = t->x24->x588[0];
-        if (a != t->x2c && a->x520 == t->xa0 && fn_8012b0ac(t, a, 144.0f)) {
-            if (t->x2c == 0) {
+        if (a != t->host && a->x520 == t->xa0 && fn_8012b0ac(t, a, 144.0f)) {
+            if (t->host == 0) {
                 fn_80125968(t, a, 1, *t->x24->x590);
             } else {
                 E *p;
@@ -109,20 +111,20 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
             }
         }
     }
-    t->xbc -= t->x28->x118;
+    t->xbc -= t->control->frame_time;
     if (!flag && !t->x74.b1) return;
-    if (t->x2c != 0 && !(t->xbc < 0.0f) && !t->x28->x108->b66.b0) return;
+    if (t->host != 0 && !(t->xbc < 0.0f) && !t->control->x108->b66.b0) return;
     t->xbc = 5.0f * fn_80206100(&sda_m6630) + 5.0f;
-    if (!flag && t->x28->x11c == 1) return;
+    if (!flag && t->control->melee_flag == 1) return;
     if (!flag) {
         E *c;
-        c = t->x2c;
+        c = t->host;
         if (!c) return;
         if (!c->x430.b0) return;
-        if (fn_800a1884(&t->x24->m, (int)(t->x2c))) return;
+        if (fn_800a1884(&t->x24->m, (int)(t->host))) return;
     }
     best = Pick(t->xc6, &t->x24->m);
-    if (best && best != t->x2c && best->x520 == t->xa0 && fn_8012b22c(t, best, 1, 1, best->m.x320)) {
+    if (best && best != t->host && best->x520 == t->xa0 && fn_8012b22c(t, best, 1, 1, best->m.x320)) {
         fn_80125968(t, best, 1, best->m.x320);
         return;
     }
@@ -138,7 +140,7 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
         n = t->x24->x598;
         for (i = 0; i < n; i++) {
             c = t->x24->x588[i];
-            if (c != t->x2c && c->x520 == t->xa0 && fn_8012b0ac(t, c, 144.0f)) {
+            if (c != t->host && c->x520 == t->xa0 && fn_8012b0ac(t, c, 144.0f)) {
                 int d;
                 d = c->m.ai->x73 - c->x434;
                 if (d > bd) {

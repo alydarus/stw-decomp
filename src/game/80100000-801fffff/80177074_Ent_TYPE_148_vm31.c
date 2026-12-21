@@ -1,24 +1,26 @@
 /* Ent_TYPE_148_vm31 @ 80177074  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/entity_base.h"
 extern char D_8032C970[];
 extern char D_80316CF0[];
-M2C_UNK fn_8006b834(char *);
-M2C_UNK fn_80268d78(char *);
-
-char *fn_80177074(char *arg0, s16 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8032C970);
-        if ((arg0 + 0x18) != 0) {
-            fn_8006b834(arg0 + 0x18);
+/* destructor of entity type 148: member at +0x18 (8006b834), then the base; frees when asked */
+typedef struct Ent148 { EntBase base; u8 x14[4]; u8 x18[8]; s32 x20; } Ent148;
+void fn_8006b834(u8 *);
+void fn_80268d78(Ent148 *);
+Ent148 *fn_80177074(Ent148 *e, s16 del) {
+    if (e != NULL) {
+        e->base.vtbl = D_8032C970;
+        if (e->x18 != 0) {
+            fn_8006b834(e->x18);
         }
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-            M2C_FIELD(arg0, s32 *, 8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        if (e != NULL) {
+            e->base.vtbl = D_80316CF0;
+            e->base.x8 = 0;
+            e->base.xc = 0;
         }
-        if (arg1 > 0) {
-            fn_80268d78(arg0);
+        if (del > 0) {
+            fn_80268d78(e);
         }
     }
-    return arg0;
+    return e;
 }

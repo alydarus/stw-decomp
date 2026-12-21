@@ -1,5 +1,7 @@
 /* 8013c19c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013c19c__FP1T */
 //CPP
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 /* 8013c19c: turns the unit toward a heading that is picked anew now and then, looks 4 units ahead along it, and every few
@@ -17,8 +19,8 @@ typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct { char p0[0x118]; f32 x118; } B;
 typedef struct {
-    char p0[0x14]; f32 x14, x18, x1c; char p20[0x50 - 0x20]; f32 x50; char p54[0x233 - 0x54]; F8 x233;
-    char p234[0x24c - 0x234]; F8 x24c; F8 x24d; char p24e[0x350 - 0x24e]; u8 x350;
+    char p0[0x14]; f32 pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; f32 yaw; char p54[0x233 - 0x54]; F8 flags233;
+    char p234[0x24c - 0x234]; F8 x24c; F8 x24d; char p24e[0x350 - 0x24e]; u8 retaliate_level;
 } A;
 typedef struct { char p0[0x7c]; f32 x7c; } D;
 typedef struct { char p0[0x2a]; u16 x2a; char p2c[0x48 - 0x2c]; f32 x48; char p4c[0x70 - 0x4c]; f32 x70; } X;
@@ -53,14 +55,14 @@ static inline void tick(T *t) {
     t->x74 -= t->x28->x118;
     if (t->x3c) fn_801374a0(t);
 }
-static inline f32 angTo(A *to, A *from) { return (f32)fn_802d1ea0(to->x14 - from->x14, to->x1c - from->x1c); }
+static inline f32 angTo(A *to, A *from) { return (f32)fn_802d1ea0(to->pos_x - from->pos_x, to->pos_z - from->pos_z); }
 extern "C" void fn_8013c19c(T *t) {
     A *a = t->x2c;
-    if (a->x233.a4) {
+    if (a->flags233.a4) {
         f32 ang, an, sn, w;
         if (t->x90 > 3.1415927f || t->x8c > 3.1415927f) {
-            t->x8c = a->x50;
-            ang = t->x2c->x50;
+            t->x8c = a->yaw;
+            ang = t->x2c->yaw;
             f32 r = fn_80206100(&sda_m6630) - 0.5f;
             t->x90 = wrap(r + ang, 6.2831855f);
             t->x88 = 0.031415928f + 0.25f * (3.1415927f * fn_80206100(&sda_m6630));
@@ -96,7 +98,7 @@ extern "C" void fn_8013c19c(T *t) {
             A *p = t->x2c;
             V3 v;
             {
-                D3 w(p->x14 + fx, p->x18 + y, p->x1c + fz);
+                D3 w(p->pos_x + fx, p->pos_y + y, p->pos_z + fz);
                 v.x = w.x;
                 v.y = w.y;
                 v.z = w.z;
@@ -110,7 +112,7 @@ extern "C" void fn_8013c19c(T *t) {
         t->x84 -= t->x28->x118;
         if (t->x84 <= 0.0f) {
             f32 low, spread;
-            low = spread = 0.1f * (f32)t->x2c->x350;
+            low = spread = 0.1f * (f32)t->x2c->retaliate_level;
             t->x84 = 0.5f * low + frand(0.5f * spread);
             if (t->x34->x7c < 400.0f && fn_8013c778(t)) {
                 A *q = t->x2c;
@@ -126,7 +128,7 @@ extern "C" void fn_8013c19c(T *t) {
                 c->x3c.a3 = 1;
                 c->xc8 = 1;
                 c->x74.a7 = (x->x2a >> 5) & 1;
-                fn_8012a564(t->x30, 0xd, !t->x2c->x233.a4);
+                fn_8012a564(t->x30, 0xd, !t->x2c->flags233.a4);
             }
         }
     }

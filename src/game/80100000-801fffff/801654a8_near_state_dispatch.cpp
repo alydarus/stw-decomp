@@ -39,26 +39,29 @@ struct VT {
     virtual void v35();
     virtual void v36(void *, int, int);
 };
-void fn_801656b0(char *, int, int);
-void fn_801655ec(char *, int, int);
-extern "C" void fn_801654a8(char *p, int a, int b) {
-    if (*(unsigned *)(p + 0x64) == 0xF) {
-        ((VT *)*(char **)(*(char **)(p + 0x1C) + 0x5C))->v36(p + 0x54, a, b);
-    } else if (*(int *)(p + 0x20) == 3) {
-        if (*(int *)(p + 0x24) == 0) {
-            if (*(unsigned *)(p + 0x30) == *(unsigned *)(p + 0x28)) *(int *)(p + 0x24) = 3;
+/* the part at +0x1c holds at +0x5c the object whose virtual 36 handles kind 15 (given +0x54) */
+struct Part1c { char x0[0x5c]; VT *x5c; };
+struct Dispatch { char x0[0x1c]; Part1c *x1c; int x20; int x24; unsigned x28; unsigned x2c; unsigned x30; char x34[0x54 - 0x34]; char x54[0x64 - 0x54]; unsigned x64; };
+void fn_801656b0(Dispatch *, int, int);
+void fn_801655ec(Dispatch *, int, int);
+extern "C" void fn_801654a8(Dispatch *p, int a, int b) {
+    if (p->x64 == 0xF) {
+        p->x1c->x5c->v36(p->x54, a, b);
+    } else if (p->x20 == 3) {
+        if (p->x24 == 0) {
+            if (p->x30 == p->x28) p->x24 = 3;
             else fn_801656b0(p, a, b);
         }
-        if (*(int *)(p + 0x24) == 2) {
-            if (*(unsigned *)(p + 0x30) == *(unsigned *)(p + 0x2C)) *(int *)(p + 0x24) = 3;
+        if (p->x24 == 2) {
+            if (p->x30 == p->x2c) p->x24 = 3;
             else fn_801655ec(p, a, b);
         }
-        if (*(int *)(p + 0x24) == 3) {
-            if (*(unsigned *)(p + 0x28) == *(unsigned *)(p + 0x2C)) fn_801656b0(p, a, b);
-            else if (*(unsigned *)(p + 0x28) > *(unsigned *)(p + 0x2C)) fn_801655ec(p, a, b);
+        if (p->x24 == 3) {
+            if (p->x28 == p->x2c) fn_801656b0(p, a, b);
+            else if (p->x28 > p->x2c) fn_801655ec(p, a, b);
             else fn_801656b0(p, a, b);
         }
-    } else if (*(int *)(p + 0x20) == 0) {
+    } else if (p->x20 == 0) {
         fn_801656b0(p, a, b);
     } else {
         fn_801655ec(p, a, b);
