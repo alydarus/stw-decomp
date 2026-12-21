@@ -1,29 +1,34 @@
-/* 801768e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801768e4 */
+/* 801768e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801768e4; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 0x80176808 stores the first ID and sets up the span via 0x80177bac.
+ * 0x80176904 and 0x80176908 form 0x8035b330 for the ID lookup at 0x8006a218. */
 #include "match/ctx.h"
-extern char D_TBL[0x40];
-void *fn_8006a218(void *, u32);
-void fn_80066724(void *, int);
-void fn_80066814(void *);
-typedef struct 
-{
-  char p[0x14];
-  u32 x14;
-  char p18[4];
-  u32 *x1c;
-  u32 x20;
-} T;
-void fn_801768e4(T *t)
-{
-  char *tb;
-  u32 i;
-  if (t->x14)
-    fn_80066724(fn_8006a218(D_TBL, t->x14), 0);
-  for (i = 0, tb = D_TBL; i < t->x20; i++)
-  {
-    void *o = fn_8006a218(D_TBL, t->x1c[i]);
-    if (o)
-      fn_80066814(o);
-  }
 
+typedef struct {
+    u32 *data;
+    u32 count;
+} HandleSpan;
+
+typedef struct {
+    char pad[0x14];
+    u32 id;
+    char pad18[4];
+    HandleSpan handles;
+} Entity_8032CDFC;
+
+extern char D_8035b330[];
+void *fn_8006a218(void *manager, u32 id);
+void fn_80066724(void *entity, int enabled);
+void fn_80066814(void *entity);
+
+void fn_801768e4(Entity_8032CDFC *self) {
+    u32 i;
+    if (self->id) {
+        fn_80066724(fn_8006a218(D_8035b330, self->id), 0);
+    }
+    for (i = 0; i < self->handles.count; i++) {
+        void *entity = fn_8006a218(D_8035b330, self->handles.data[i]);
+        if (entity) {
+            fn_80066814(entity);
+        }
+    }
 }
-

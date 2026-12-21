@@ -1,16 +1,38 @@
-/* 80174f1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80174f1c */
+/* 80174f1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80174f1c; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 0x80269f30 constructs vtable 0x8032D3A8 and calls 0x80174d3c, whose labels
+ * include "relay handles", "relay framecounts" and "relay triggered flags".
+ * 0x80174ea0 saves who at +0x48. 0x80174f1c compares +0x40 with frameCounts and increments it.
+ * The handle test at 0x80174f68 is unsigned (cmplwi). */
 #include "match/ctx.h"
-typedef unsigned char u8;
+
+typedef struct Entity Entity;
+typedef struct { u32 *data; u32 count; } HandleSpan;
+typedef struct { unsigned *data; u32 count; } IntArray;
+typedef struct { u8 *data; u32 count; } ByteArray;
+
+typedef struct {
+    char pad[0x20];
+    HandleSpan handles;
+    ByteArray activity;
+    IntArray frameCounts;
+    ByteArray triggered;
+    u32 frame;
+    char pad44[4];
+    Entity *who;
+} Relay;
+
 extern char D_8035b330[];
-typedef struct { char p[0x20]; unsigned *x20; unsigned x24; char q[8]; unsigned *x30; char r[4]; u8 *x38; char s[4]; unsigned x40; char t[4]; int x48; } O;
-extern void fn_80066f40(void *, unsigned, int);
-void fn_80174f1c(O *o) {
-    unsigned i;
-    for (i = 0; i < o->x24; i++) {
-        if (o->x38[i] == 0 && o->x30[i] <= o->x40) {
-            if (o->x20[i] != 0) fn_80066f40(D_8035b330, o->x20[i], o->x48);
-            o->x38[i] = 1;
+void fn_80066f40(void *manager, u32 id, Entity *who);
+
+void fn_80174f1c(Relay *self) {
+    u32 i;
+    for (i = 0; i < self->handles.count; i++) {
+        if (!self->triggered.data[i] && self->frameCounts.data[i] <= self->frame) {
+            if (self->handles.data[i]) {
+                fn_80066f40(D_8035b330, self->handles.data[i], self->who);
+            }
+            self->triggered.data[i] = 1;
         }
     }
-    o->x40++;
+    self->frame++;
 }
