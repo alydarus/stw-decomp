@@ -1,6 +1,10 @@
 /* CL_80269f30 @ 80269f30  EXACT GC/2.7 -O4,s -relax_pointers -str pool (factory-CL) - worker B */
 //CPP
 #include "match/ctx.h"
+typedef struct S80269f30 {
+    char p0[0x38];
+    int x38;
+} S80269f30;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -60,11 +64,16 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_80174d3c(void *, int, int);
-extern "C" L2_8032d3a8 *fn_80269f30(char *self, char **argp) {
+typedef struct S80269f30b {
+    char p0[0x3c];
+    int  x3c;
+    int  x40;
+} S80269f30b;
+extern "C" L2_8032d3a8 *fn_80269f30(S80269f30 *self, S80269f30b **argp) {
 
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_8032d3a8 *o = new (p) L2_8032d3a8;
-    char *s = *argp;
-    fn_80174d3c(o, *(int *)(self + 0x38) + *(int *)(s + 0x3c), *(int *)(s + 0x40));
+    S80269f30b *s = *argp;
+    fn_80174d3c(o, self->x38 + s->x3c, s->x40);
     return o;
 }

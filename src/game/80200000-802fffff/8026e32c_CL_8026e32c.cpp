@@ -38,13 +38,18 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct C_8033c224 : B { int g, h; C_8033c224() { g = 0; h = 0; } virtual ~C_8033c224(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-extern "C" C_8033c224 *fn_8026e32c(char *self, char **argp) {
-    int a, b; char *s;
+typedef struct S8026e32c {
+    char p0[0x38];
+    int  x38;
+    int  x3c;
+} S8026e32c;
+extern "C" C_8033c224 *fn_8026e32c(char *self, S8026e32c **argp) {
+    int a, b; S8026e32c *s;
     C_8033c224 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c224;
     s = *argp;
 
-    a = *(int *)(s + 0x3c);
-    b = *(int *)(s + 0x38);
+    a = s->x3c;
+    b = s->x38;
     o->g = b;
     o->h = a;
     return o;

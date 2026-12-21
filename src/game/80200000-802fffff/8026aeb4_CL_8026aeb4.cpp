@@ -38,13 +38,19 @@ struct V { float a, b; int c; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_80176544(T_80176458 *, V *);
-extern "C" T_80176458 *fn_8026aeb4(char *self, char **argp) {
-    char *s = *argp;
+typedef struct S8026aeb4 {
+    char p0[0x3c];
+    f32  x3c;
+    f32  x40;
+    int  x44;
+} S8026aeb4;
+extern "C" T_80176458 *fn_8026aeb4(char *self, S8026aeb4 **argp) {
+    S8026aeb4 *s = *argp;
     T_80176458 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80176458;
     V v;
-    v.a = *(float *)(s + 0x3c);
-    v.b = *(float *)(s + 0x40);
-    v.c = *(int *)(s + 0x44);
+    v.a = s->x3c;
+    v.b = s->x40;
+    v.c = s->x44;
     fn_80176544(o, &v);
     return o;
 }

@@ -1,6 +1,10 @@
 /* CL_8026b844 @ 8026b844  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
 #include "match/ctx.h"
+typedef struct S8026b844 {
+    char p0[0x38];
+    int x38;
+} S8026b844;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -44,11 +48,20 @@ extern char D_8033E328[];
 void fn_801cfc58(void *, int, int);
 int fn_800ab310(char *, int, int);
 void fn_801d330c(void *, unsigned char, int, float);
-extern "C" L3_80330ca8 *fn_8026b844(char *self, char **argp) {
-    char *s = *argp;
+typedef struct S8026b844b {
+    char p0[0x38];
+    int  x38;
+    char p3c[0x4];
+    int  x40;
+    int  x44;
+    int  x48;
+    f32  x4c;
+} S8026b844b;
+extern "C" L3_80330ca8 *fn_8026b844(S8026b844 *self, S8026b844b **argp) {
+    S8026b844b *s = *argp;
     void *p = operator new(0xb0c, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_80330ca8 *o = new (p) L3_80330ca8;
-    fn_801d330c(o, (unsigned char)fn_800ab310((char *)0x8038ca98, *(int *)(s + 0x44), 0x55), *(int *)(s + 0x48), *(float *)(s + 0x4c));
-    fn_801cfc58(o, *(int *)(s + 0x38), *(int *)(self + 0x38) + *(int *)(s + 0x40));
+    fn_801d330c(o, (unsigned char)fn_800ab310((char *)0x8038ca98, s->x44, 0x55), s->x48, s->x4c);
+    fn_801cfc58(o, s->x38, self->x38 + s->x40);
     return o;
 }

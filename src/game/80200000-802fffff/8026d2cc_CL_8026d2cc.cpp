@@ -1,6 +1,10 @@
 /* CL_8026d2cc @ 8026d2cc  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
 #include "match/ctx.h"
+typedef struct S8026d2cc {
+    char p0[0x3c];
+    int x3c;
+} S8026d2cc;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -39,15 +43,39 @@ extern char D_8033E328[];
 void fn_8022e6a8(T_8022e4e8 *, float *, int, int, int, int, char *, char *, int, int, int);
 void fn_8022e97c(T_8022e4e8 *, float, float, float);
 void fn_8022eb18(T_8022e4e8 *, float, float, int);
-extern "C" T_8022e4e8 *fn_8026d2cc(char *self, char **argp) {
+typedef struct S8026d2ccb {
+    char p0[0xc];
+    f32  xc;
+    f32  x10;
+    f32  x14;
+    char p18[0xc];
+    int  x24;
+    char p28[0x10];
+    u32  x38;
+    int  x3c;
+    int  x40;
+    f32  x44;
+    char p48[0x4];
+    f32  x4c;
+    int  x50;
+    f32  x54;
+    f32  x58;
+    int  x5c;
+    int  x60;
+    char x64[0x28];
+    char x8c[0x28];
+    int  xb4;
+    int  xb8;
+} S8026d2ccb;
+extern "C" T_8022e4e8 *fn_8026d2cc(S8026d2cc *self, S8026d2ccb **argp) {
     T_8022e4e8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8022e4e8;
-    char *s = *argp;
+    S8026d2ccb *s = *argp;
     float loc[3];
-    loc[0] = *(float *)(s + 0xc);
-    loc[1] = *(float *)(s + 0x10);
-    loc[2] = *(float *)(s + 0x14);
-    fn_8022e6a8(o, loc, *(int *)(s + 0x3c), *(int *)(s + 0x40), *(int *)(s + 0xb8), *(int *)(s + 0x5c), s + 0x8c, s + 0x64, *(int *)(s + 0xb4), *(int *)(s + 0x60), *(int *)(self + 0x3c) + *(int *)(s + 0x24));
-    if (*(u32 *)(s + 0x38) != 0) fn_8022e97c(o, *(float *)(s + 0x44), *(float *)(s + 0x54), *(float *)(s + 0x58));
-    else fn_8022eb18(o, *(float *)(s + 0x44), *(float *)(s + 0x4c), *(int *)(s + 0x50));
+    loc[0] = s->xc;
+    loc[1] = s->x10;
+    loc[2] = s->x14;
+    fn_8022e6a8(o, loc, s->x3c, s->x40, s->xb8, s->x5c, s->x8c, s->x64, s->xb4, s->x60, self->x3c + s->x24);
+    if (s->x38 != 0) fn_8022e97c(o, s->x44, s->x54, s->x58);
+    else fn_8022eb18(o, s->x44, s->x4c, s->x50);
     return o;
 }

@@ -1,6 +1,10 @@
 /* CL_802714e8 @ 802714e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
 #include "match/ctx.h"
+typedef struct S802714e8 {
+    char p0[0x3c];
+    int x3c;
+} S802714e8;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -38,23 +42,42 @@ struct V { float a, b, c, d; int e, f, g, h, i, j, k, l, m; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_8023ce18(T_8023cd0c *, V *);
-extern "C" T_8023cd0c *fn_802714e8(char *self, char **argp) {
-    char *s = *argp;
+typedef struct S802714e8b {
+    char p0[0xc];
+    f32  xc;
+    f32  x10;
+    f32  x14;
+    f32  x18;
+    char p1c[0x1c];
+    int  x38;
+    char p3c[0x4];
+    int  x40;
+    int  x44;
+    int  x48;
+    int  x4c;
+    char p50[0x8];
+    int  x58;
+    int  x5c;
+    int  x60;
+    int  x64;
+} S802714e8b;
+extern "C" T_8023cd0c *fn_802714e8(S802714e8 *self, S802714e8b **argp) {
+    S802714e8b *s = *argp;
     T_8023cd0c *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8023cd0c;
     V v;
     float x, y, z;
-    y = *(float *)(s + 0x10); z = *(float *)(s + 0x14); x = *(float *)(s + 0xc);
+    y = s->x10; z = s->x14; x = s->xc;
     v.a = x; v.b = y; v.c = z;
-    v.d = *(float *)(s + 0x18);
-    v.e = *(int *)(self + 0x3c) + *(int *)(s + 0x40);
-    v.f = *(int *)(s + 0x44);
-    v.g = *(int *)(self + 0x3c) + *(int *)(s + 0x58);
-    v.h = *(int *)(s + 0x5c);
-    v.i = *(int *)(s + 0x48);
-    v.j = *(int *)(s + 0x4c);
-    v.k = *(int *)(s + 0x60);
-    v.l = *(int *)(s + 0x64);
-    v.m = *(int *)(s + 0x38);
+    v.d = s->x18;
+    v.e = self->x3c + s->x40;
+    v.f = s->x44;
+    v.g = self->x3c + s->x58;
+    v.h = s->x5c;
+    v.i = s->x48;
+    v.j = s->x4c;
+    v.k = s->x60;
+    v.l = s->x64;
+    v.m = s->x38;
     fn_8023ce18(o, &v);
     return o;
 }

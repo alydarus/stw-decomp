@@ -37,18 +37,40 @@ struct T_8028cf80 { char pad0[0x48]; T_8028cf80(); };
 struct V { int a; bool b; int c, d; bool e; int f; V() { c = 0; d = 0; e = 1; } };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
+typedef struct S8026d3cca {
+    char p0[0x24];
+    u32  x24;
+    char p28[0x10];
+    int  x38;
+    int  x3c;
+    char p40[0x4];
+    int  x44;
+    char p48[0x8];
+    int  x50;
+    char p54[0x4];
+    int  x58;
+    int  x5c;
+    int  x60;
+    int  x64;
+} S8026d3cca;
+typedef struct S8026d3ccb {
+    char p0[0x3c];
+    int  x3c;
+    char p40[0x3e9c];
+    T_8028cf80 *x3edc;
+} S8026d3ccb;
 void fn_8028d0e0(T_8028cf80 *, V *, int, int);
-extern "C" T_8028cf80 *fn_8026d3cc(char *self, char **argp) {
-    char *s = *argp;
+extern "C" T_8028cf80 *fn_8026d3cc(S8026d3ccb *self, S8026d3cca **argp) {
+    S8026d3cca *s = *argp;
     T_8028cf80 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8028cf80;
     V v;
-    v.a = *(int *)(s + 0x3c);
-    v.b = *(int *)(s + 0x44) == 1;
-    v.c = *(int *)(s + 0x5c);
-    v.d = *(int *)(s + 0x60);
-    v.e = *(int *)(s + 0x64) == 1;
-    v.f = *(int *)(s + 0x38);
-    fn_8028d0e0(o, &v, *(int *)(self + 0x3c) + *(int *)(s + 0x50), *(int *)(self + 0x3c) + *(int *)(s + 0x58));
-    if (*(u32 *)(s + 0x24) == 0) *(T_8028cf80 **)(self + 0x3edc) = o;
+    v.a = s->x3c;
+    v.b = s->x44 == 1;
+    v.c = s->x5c;
+    v.d = s->x60;
+    v.e = s->x64 == 1;
+    v.f = s->x38;
+    fn_8028d0e0(o, &v, self->x3c + s->x50, self->x3c + s->x58);
+    if (s->x24 == 0) self->x3edc = o;
     return o;
 }

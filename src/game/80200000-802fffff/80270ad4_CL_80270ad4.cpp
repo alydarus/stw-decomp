@@ -37,9 +37,18 @@ struct T_802338c4 { char pad0[0x3c]; T_802338c4(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_802339b0(T_802338c4 *, int, int, float, float, int, int);
-extern "C" T_802338c4 *fn_80270ad4(char *self, char **argp) {
-    char *s = *argp;
+typedef struct S80270ad4 {
+    char p0[0x38];
+    int  x38;
+    int  x3c;
+    f32  x40;
+    f32  x44;
+    int  x48;
+    int  x4c;
+} S80270ad4;
+extern "C" T_802338c4 *fn_80270ad4(char *self, S80270ad4 **argp) {
+    S80270ad4 *s = *argp;
     T_802338c4 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_802338c4;
-    fn_802339b0(o, *(int *)(s + 0x38), *(int *)(s + 0x3c), *(float *)(s + 0x40), *(float *)(s + 0x44), *(int *)(s + 0x48), *(int *)(s + 0x4c));
+    fn_802339b0(o, s->x38, s->x3c, s->x40, s->x44, s->x48, s->x4c);
     return o;
 }

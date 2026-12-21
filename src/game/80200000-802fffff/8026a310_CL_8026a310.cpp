@@ -38,12 +38,18 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct L1_8032b650 : B { float a, b, c, d; L1_8032b650() {} virtual ~L1_8032b650(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-extern "C" L1_8032b650 *fn_8026a310(char *self, char **argp) {
-    const char *s = *argp;
+typedef struct S8026a310 {
+    char p0[0xc];
+    f32  xc;
+    f32  x10;
+    f32  x14;
+} S8026a310;
+extern "C" L1_8032b650 *fn_8026a310(char *self, S8026a310 **argp) {
+    const S8026a310 *s = *argp;
     float u;
     float x; float y; float z;
     L1_8032b650 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) L1_8032b650;
-    y = *(const float *)(s + 0x10); z = *(const float *)(s + 0x14); x = *(const float *)(s + 0xc);
+    y = s->x10; z = s->x14; x = s->xc;
     o->a = x; o->b = y; o->c = z;
     o->d = u;
     return o;

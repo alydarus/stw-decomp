@@ -38,14 +38,20 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct C_8033c464 : B { int g, h, i; C_8033c464() { g = 0; h = 0; } virtual ~C_8033c464(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-extern "C" C_8033c464 *fn_8026d8c8(char *self, char **argp) {
-    int c, b, a; char *s;
+typedef struct S8026d8c8 {
+    char p0[0x38];
+    int  x38;
+    int  x3c;
+    int  x40;
+} S8026d8c8;
+extern "C" C_8033c464 *fn_8026d8c8(char *self, S8026d8c8 **argp) {
+    int c, b, a; S8026d8c8 *s;
     C_8033c464 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c464;
     s = *argp;
 
-    a = *(int *)(s + 0x40);
-    b = *(int *)(s + 0x3c);
-    c = *(int *)(s + 0x38);
+    a = s->x40;
+    b = s->x3c;
+    c = s->x38;
     o->g = c;
     o->h = b;
     o->i = a;
