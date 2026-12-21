@@ -1,4 +1,15 @@
-/* 80192a3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80192a3c */
+/* 80192a3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80192a3c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* The pools have the names that 80193aec writes for the effect type each one is built for in 80192a3c (k of its switch;
+   the debug overlay 8019ad50 prints the counts of each, some under the text of an older pool: vaporised as "Gassings",
+   priestessBall as "Fireballs", hydrafire as "Flamethrowers", ladonDecay as "character fire"):
+   0 sample, 1 dust, 2 powerdust, 3 magicDust, 4 deathfog, 5 pickup, 6 torch, 7 impact, 8 sparks, 9 flash,
+   10 gassed, 11 vaporised, 12 fire, 14 fireball, 16 priestessBall, 17 priestessSteam, 19 flamethrower,
+   20 ladon, 22 bloodgush, 24 dirtPlume, 25 shrine, 26 characterBreath, 27 minataurSnort, 28 bang, 29 aresFire,
+   30 characterFire, 31 hydrafire, 32 ladonDecay. */
+/* <pool>Memory: the overlay 8019ad50 prints it on the line of that pool as "Mem allocated: %dk"; memoryForSamples is its
+   "Memory for samples : %dk". count and the 500 slots: "Total handles in use : %d of %d" there, and 80194014.
+   sampledData: 801aa1e0 references "sampled_effects_data.cpp" at 8032eab8. Case 0 passes this object to 801a4b94.
+   owner and list are the names 80199a60 gives the two pointers it stores behind the 33 keys of this argument. */
 //CPP
 #include "match/ctx.h"
 
@@ -6,7 +17,7 @@
    Xbox partner: 0x16ab30 (one pointer argument, ret 4), called at 0x135cd9; its constructor is 0x16aa60. Case 0's library
    loading is a separate member there (0x168a30) and inlined here.
    The key table is a const argument: the function only reads it. Evidence for const in the DOL:
-   80192a60/80192a64 load p->x48 and p->x44 ahead of the store to o->x8 (80192a68), although the same two loads follow that
+   80192a60/80192a64 load p->list and p->owner ahead of the store to o->count (80192a68), although the same two loads follow that
    store when the argument is not const. Exact 80199a60, which fills this same table, also takes its read-only input as a
    const pointer. Passing the table by value gives the same code but is ruled out: the exact caller 80066cd0 passes
    its address without a copy (80066ef0), and the Xbox caller pushes only a pointer (00135ccf).
@@ -92,7 +103,7 @@ struct E31 : Fx { int x4; MC m; char p2c[0x1c]; E31() { } virtual void Update();
 struct E32 : Fx { int x4; MA m; char p2c[0x20]; int x4c; E32() { x4c = 0;} virtual void Update(); };
 extern "C" {
 void fn_801a4b94(E00 *o, u16 key, X *lib, struct D44 *d);
-void fn_8019ad28(struct O *o);
+void fn_8019ad28(struct EffectTable *o);
 void fn_800b8704(E01 *o, u16 key, const Cfg *cfg);
 void fn_802887c8(E02 *o, u16 key, const Cfg *cfg);
 void fn_8021ff90(E03 *o, u16 key, const Cfg *cfg);
@@ -123,41 +134,41 @@ void fn_8027d904(E32 *o, u16 key, const Cfg *cfg);
 }
 
 struct D44 { char p0[0x14]; Cfg cfg; };
-struct S18 { u16 keys[33]; char p42[2]; D44 *x44; Ent **x48; };
-struct O {
+struct S18 { u16 keys[33]; char p42[2]; D44 *owner; Ent **list; };
+struct EffectTable {
     float x0;
     int x4;
-    int x8;
-    int ids[500];
-    char p7dc[0x1f4c - 0x7dc];
-    X *x1f4c;
-    E00 *x1f50;
-    E01 *x1f54; E02 *x1f58; E03 *x1f5c; E04 *x1f60; E05 *x1f64; E06 *x1f68; E07 *x1f6c;
-    E10 *x1f70; E11 *x1f74; E12 *x1f78; E14 *x1f7c; E16 *x1f80; E17 *x1f84; E19 *x1f88; E20 *x1f8c;
-    E22 *x1f90; E24 *x1f94; E08 *x1f98; E09 *x1f9c; E25 *x1fa0; E26 *x1fa4; E27 *x1fa8; E28 *x1fac;
-    E29 *x1fb0; E30 *x1fb4; E31 *x1fb8; E32 *x1fbc;
-    int x1fc0, x1fc4, x1fc8, x1fcc, x1fd0, x1fd4, x1fd8, x1fdc, x1fe0, x1fe4, x1fe8, x1fec, x1ff0;
-    int x1ff4, x1ff8, x1ffc, x2000, x2004, x2008, x200c, x2010, x2014, x2018, x201c, x2020, x2024;
-    int x2028, x202c, x2030;
+    int count;
+    int slot[500];
+    char effect[0x1f4c - 0x7dc];    /* 500 of 0xc bytes */
+    X *sampledData;
+    E00 *sample;
+    E01 *dust; E02 *powerdust; E03 *magicDust; E04 *deathfog; E05 *pickup; E06 *torch; E07 *impact;
+    E10 *gassed; E11 *vaporised; E12 *fire; E14 *fireball; E16 *priestessBall; E17 *priestessSteam; E19 *flamethrower; E20 *ladon;
+    E22 *bloodgush; E24 *dirtPlume; E08 *sparks; E09 *flash; E25 *shrine; E26 *characterBreath; E27 *minataurSnort; E28 *bang;
+    E29 *aresFire; E30 *characterFire; E31 *hydrafire; E32 *ladonDecay;
+    int memoryForSamples, sampleMemory, dustMemory, powerdustMemory, magicDustMemory, deathfogMemory, pickupMemory, torchMemory, impactMemory, sparksMemory, flashMemory, shrineMemory, gassedMemory;
+    int vaporisedMemory, fireMemory, fireballMemory, priestessBallMemory, priestessSteamMemory, flamethrowerMemory, ladonMemory, bloodgushMemory, dirtPlumeMemory, characterBreathMemory, minataurSnortMemory, bangMemory, aresFireMemory;
+    int hydrafireMemory, ladonDecayMemory, characterFireMemory;
 };
 
-extern "C" void fn_80192a3c(O *o, const S18 *p) {
+extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
     Ent **ents;
     D44 *d;
-    o->x8 = 0;
-    ents = p->x48;
-    d = p->x44;
+    o->count = 0;
+    ents = p->list;
+    d = p->owner;
     o->x0 = 0.0f;
-    o->x1f4c = 0; o->x1f50 = 0; o->x1f54 = 0; o->x1f58 = 0; o->x1f5c = 0; o->x1f60 = 0; o->x1f64 = 0; o->x1f68 = 0;
-    o->x1f6c = 0; o->x1f98 = 0; o->x1f9c = 0; o->x1fa0 = 0; o->x1f70 = 0; o->x1f74 = 0; o->x1f78 = 0; o->x1f7c = 0;
-    o->x1f80 = 0; o->x1f84 = 0; o->x1f88 = 0; o->x1f8c = 0; o->x1f90 = 0; o->x1f94 = 0; o->x1fa4 = 0; o->x1fa8 = 0;
-    o->x1fac = 0; o->x1fb0 = 0; o->x1fb4 = 0; o->x1fb8 = 0; o->x1fbc = 0;
-    o->x1fc0 = 0; o->x1fc4 = 0; o->x1fc8 = 0; o->x1fcc = 0; o->x1fd0 = 0; o->x1fd4 = 0; o->x1fd8 = 0; o->x1fdc = 0;
-    o->x1fe0 = 0; o->x1fe4 = 0; o->x1fe8 = 0; o->x1fec = 0; o->x1ff0 = 0; o->x1ff4 = 0; o->x1ff8 = 0; o->x1ffc = 0;
-    o->x2000 = 0; o->x2004 = 0; o->x2008 = 0; o->x200c = 0; o->x2010 = 0; o->x2014 = 0; o->x2018 = 0; o->x201c = 0;
-    o->x2020 = 0; o->x2024 = 0;
-    o->x2030 = 0; o->x2028 = 0; o->x202c = 0;
-    for (int i = 0; i < 500; i++) o->ids[i] = -1;
+    o->sampledData = 0; o->sample = 0; o->dust = 0; o->powerdust = 0; o->magicDust = 0; o->deathfog = 0; o->pickup = 0; o->torch = 0;
+    o->impact = 0; o->sparks = 0; o->flash = 0; o->shrine = 0; o->gassed = 0; o->vaporised = 0; o->fire = 0; o->fireball = 0;
+    o->priestessBall = 0; o->priestessSteam = 0; o->flamethrower = 0; o->ladon = 0; o->bloodgush = 0; o->dirtPlume = 0; o->characterBreath = 0; o->minataurSnort = 0;
+    o->bang = 0; o->aresFire = 0; o->characterFire = 0; o->hydrafire = 0; o->ladonDecay = 0;
+    o->memoryForSamples = 0; o->sampleMemory = 0; o->dustMemory = 0; o->powerdustMemory = 0; o->magicDustMemory = 0; o->deathfogMemory = 0; o->pickupMemory = 0; o->torchMemory = 0;
+    o->impactMemory = 0; o->sparksMemory = 0; o->flashMemory = 0; o->shrineMemory = 0; o->gassedMemory = 0; o->vaporisedMemory = 0; o->fireMemory = 0; o->fireballMemory = 0;
+    o->priestessBallMemory = 0; o->priestessSteamMemory = 0; o->flamethrowerMemory = 0; o->ladonMemory = 0; o->bloodgushMemory = 0; o->dirtPlumeMemory = 0; o->characterBreathMemory = 0; o->minataurSnortMemory = 0;
+    o->bangMemory = 0; o->aresFireMemory = 0;
+    o->characterFireMemory = 0; o->hydrafireMemory = 0; o->ladonDecayMemory = 0;
+    for (int i = 0; i < 500; i++) o->slot[i] = -1;
     fn_8019ad28(o);
     Cfg *cfg = &d->cfg;
     for (u16 k = 0; k < 33; k++) {
@@ -166,130 +177,130 @@ extern "C" void fn_80192a3c(O *o, const S18 *p) {
         switch (k) {
         case 0: {
             R *res = d->cfg.res;
-            if (o->x1f4c == 0) {
+            if (o->sampledData == 0) {
                 char dir[0x100];
                 if (fn_80075154(D_80361984)) scpy(dir, fn_80075154(D_80361984)->dir);
                 else scpy(dir, "");
                 strcat(dir, "particles\\");
-                o->x1f4c = new X;
-                o->x1f4c->Init(ents, res, dir);
-                o->x1fc0 = 0;
-                fn_801aa160(o->x1f4c);
-                delete o->x1f4c;
-                o->x1f4c = new X;
-                o->x1f4c->Init(ents, res, dir);
+                o->sampledData = new X;
+                o->sampledData->Init(ents, res, dir);
+                o->memoryForSamples = 0;
+                fn_801aa160(o->sampledData);
+                delete o->sampledData;
+                o->sampledData = new X;
+                o->sampledData->Init(ents, res, dir);
             }
-            o->x1f50 = new E00;
-            fn_801a4b94(o->x1f50, key, o->x1f4c, d);
+            o->sample = new E00;
+            fn_801a4b94(o->sample, key, o->sampledData, d);
             break;
         }
         case 1:
-            o->x1f54 = new E01;
-            fn_800b8704(o->x1f54, key, cfg);
+            o->dust = new E01;
+            fn_800b8704(o->dust, key, cfg);
             break;
         case 2:
-            o->x1f58 = new E02;
-            fn_802887c8(o->x1f58, key, cfg);
+            o->powerdust = new E02;
+            fn_802887c8(o->powerdust, key, cfg);
             break;
         case 3:
-            o->x1f5c = new E03;
-            fn_8021ff90(o->x1f5c, key, cfg);
+            o->magicDust = new E03;
+            fn_8021ff90(o->magicDust, key, cfg);
             break;
         case 4:
-            o->x1f60 = new E04;
-            fn_802086cc(o->x1f60, key, cfg);
+            o->deathfog = new E04;
+            fn_802086cc(o->deathfog, key, cfg);
             break;
         case 5:
-            o->x1f64 = new E05;
-            fn_801a181c(o->x1f64, key, cfg);
+            o->pickup = new E05;
+            fn_801a181c(o->pickup, key, cfg);
             break;
         case 6:
-            o->x1f68 = new E06;
-            fn_800dcd00(o->x1f68, key, cfg);
+            o->torch = new E06;
+            fn_800dcd00(o->torch, key, cfg);
             break;
         case 7:
-            o->x1f6c = new E07;
-            fn_8019d244(o->x1f6c, key, cfg);
+            o->impact = new E07;
+            fn_8019d244(o->impact, key, cfg);
             break;
         case 8:
-            o->x1f98 = new E08;
-            fn_801fe014(o->x1f98, key, cfg);
+            o->sparks = new E08;
+            fn_801fe014(o->sparks, key, cfg);
             break;
         case 9:
-            o->x1f9c = new E09;
-            fn_8020e748(o->x1f9c, key, cfg);
+            o->flash = new E09;
+            fn_8020e748(o->flash, key, cfg);
             break;
         case 30:
-            o->x1fb4 = new E30;
-            fn_80276e3c(o->x1fb4, key, cfg);
+            o->characterFire = new E30;
+            fn_80276e3c(o->characterFire, key, cfg);
             break;
         case 10:
-            o->x1f70 = new E10;
-            fn_80249718(o->x1f70, key, cfg);
+            o->gassed = new E10;
+            fn_80249718(o->gassed, key, cfg);
             break;
         case 11:
-            o->x1f74 = new E11;
-            fn_8027c6e0(o->x1f74, key, cfg);
+            o->vaporised = new E11;
+            fn_8027c6e0(o->vaporised, key, cfg);
             break;
         case 12:
-            o->x1f78 = new E12;
-            fn_801f9138(o->x1f78, key, cfg);
+            o->fire = new E12;
+            fn_801f9138(o->fire, key, cfg);
             break;
         case 29:
-            o->x1fb0 = new E29;
-            fn_80260b20(o->x1fb0, key, cfg);
+            o->aresFire = new E29;
+            fn_80260b20(o->aresFire, key, cfg);
             break;
         case 14:
-            o->x1f7c = new E14;
-            fn_8019f480(o->x1f7c, key, cfg);
+            o->fireball = new E14;
+            fn_8019f480(o->fireball, key, cfg);
             break;
         case 16:
-            o->x1f80 = new E16;
-            fn_801a3474(o->x1f80, key, cfg);
+            o->priestessBall = new E16;
+            fn_801a3474(o->priestessBall, key, cfg);
             break;
         case 17:
-            o->x1f84 = new E17;
-            fn_80293170(o->x1f84, key, cfg);
+            o->priestessSteam = new E17;
+            fn_80293170(o->priestessSteam, key, cfg);
             break;
         case 19:
-            o->x1f88 = new E19;
-            fn_801c2464(o->x1f88, key, cfg);
+            o->flamethrower = new E19;
+            fn_801c2464(o->flamethrower, key, cfg);
             break;
         case 20:
-            o->x1f8c = new E20;
-            fn_800e3704(o->x1f8c, key, cfg);
+            o->ladon = new E20;
+            fn_800e3704(o->ladon, key, cfg);
             break;
         case 22:
-            o->x1f90 = new E22;
-            fn_801c0208(o->x1f90, key, cfg);
+            o->bloodgush = new E22;
+            fn_801c0208(o->bloodgush, key, cfg);
             break;
         case 24:
-            o->x1f94 = new E24;
-            fn_80243b78(o->x1f94, key, cfg);
+            o->dirtPlume = new E24;
+            fn_80243b78(o->dirtPlume, key, cfg);
             break;
         case 25:
-            o->x1fa0 = new E25;
-            fn_80225420(o->x1fa0, key, cfg);
+            o->shrine = new E25;
+            fn_80225420(o->shrine, key, cfg);
             break;
         case 26:
-            o->x1fa4 = new E26;
-            fn_80245448(o->x1fa4, key, cfg);
+            o->characterBreath = new E26;
+            fn_80245448(o->characterBreath, key, cfg);
             break;
         case 27:
-            o->x1fa8 = new E27;
-            fn_80242578(o->x1fa8, key, cfg);
+            o->minataurSnort = new E27;
+            fn_80242578(o->minataurSnort, key, cfg);
             break;
         case 28:
-            o->x1fac = new E28;
-            fn_8024c3e8(o->x1fac, key, cfg);
+            o->bang = new E28;
+            fn_8024c3e8(o->bang, key, cfg);
             break;
         case 31:
-            o->x1fb8 = new E31;
-            fn_8027a6f8(o->x1fb8, key, cfg);
+            o->hydrafire = new E31;
+            fn_8027a6f8(o->hydrafire, key, cfg);
             break;
         case 32:
-            o->x1fbc = new E32;
-            fn_8027d904(o->x1fbc, key, cfg);
+            o->ladonDecay = new E32;
+            fn_8027d904(o->ladonDecay, key, cfg);
             break;
         }
     }

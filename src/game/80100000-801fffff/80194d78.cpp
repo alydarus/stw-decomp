@@ -1,7 +1,9 @@
-/* 80194d78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80194d78 */
+/* 80194d78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80194d78; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
+/* torch (+0x1f68): 80192a3c builds it as effect type 6, which 80193aec names "torch"; the debug overlay
+   8019ad50 prints its counts as "Torches", and its loader 800dcd00 is in "torch_effects.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The float goes on to 800dd374, which reads it at 800dd3b0.
    The effect comes back by value: fn_800dd128 builds it on its own stack and copies it to the address in r3.
@@ -24,7 +26,7 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1f68 - 0x1f4c];
-    void *x1f68;
+    void *torch;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -52,8 +54,8 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 extern "C" int fn_80194d78(EffectTable *o, const Vec4 *at, float size) {
-    if (o->x1f68 && 500 - o->count >= 1) {
-        const Effect &e = fn_800dd128(o->x1f68, at, size);
+    if (o->torch && 500 - o->count >= 1) {
+        const Effect &e = fn_800dd128(o->torch, at, size);
         if (e.system) return o->Add(&e);
     }
     return -1;

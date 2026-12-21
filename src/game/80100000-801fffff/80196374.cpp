@@ -1,7 +1,9 @@
-/* 80196374 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80196374 */
+/* 80196374 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80196374; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
+/* characterFire (+0x1fb4): 80192a3c builds it as effect type 30, which 80193aec names "character fire"; the debug overlay
+   8019ad50 prints its counts as "character fire", and its loader 80276e3c is in "character_fire.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value: fn_802772dc builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
@@ -22,7 +24,7 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1fb4 - 0x1f4c];
-    void *x1fb4;
+    void *characterFire;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -50,8 +52,8 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 extern "C" int fn_80196374(EffectTable *o, int a, const void *b, const void *c) {
-    if (o->x1fb4 && 500 - o->count >= 1) {
-        const Effect &e = fn_802772dc(o->x1fb4, a, b, c);
+    if (o->characterFire && 500 - o->count >= 1) {
+        const Effect &e = fn_802772dc(o->characterFire, a, b, c);
         if (e.system) return o->Add(&e);
     }
     return -1;

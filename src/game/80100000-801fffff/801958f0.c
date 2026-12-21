@@ -1,23 +1,25 @@
-/* 801958f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801958f0 */
+/* 801958f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801958f0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* bloodgush (+0x1f90): 80192a3c builds it as effect type 22, which 80193aec names "bloodgush"; the debug overlay
+   8019ad50 prints its counts as "Bloodgushes", and its loader 801c0208 is in "bloodgush_effect.cpp". */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u8 a, b, c; } S;
 typedef struct { char p[0x48]; } B;
 typedef struct { char p[0xc]; } R;
-typedef struct { char p[0x1f90]; void *x1f90; } O;
+typedef struct { char p[0x1f90]; void *bloodgush; } EffectTable;
 extern int sda_m6630;
 extern int fn_80206140(void *, int, int);
 extern void fn_801c1d88(B *, int, int, u16, u16, int, short, int, S *, int, int, int, int, int, int, float);
 extern void fn_801c06c4(R *, void *, B *);
-void fn_801958f0(O *o, int a1, int a2, int a3, int a4, S s, int a6, int a7) {
-    if (o->x1f90 != 0) {
+void fn_801958f0(EffectTable *o, int a1, int a2, int a3, int a4, S s, int a6, int a7) {
+    if (o->bloodgush != 0) {
         S t = s;
         R r;
         B b;
         u16 r1 = fn_80206140(&sda_m6630, 0x32, 0x64);
         u16 r2 = fn_80206140(&sda_m6630, 0xa, 0x14);
         fn_801c1d88(&b, a1, a2, r2, r1, 0x32, a4, a3, &t, a6, a7, 0, 0, 0, 0, 0.99f);
-        fn_801c06c4(&r, o->x1f90, &b);
+        fn_801c06c4(&r, o->bloodgush, &b);
     }
 }

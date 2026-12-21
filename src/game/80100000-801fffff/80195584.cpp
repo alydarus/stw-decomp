@@ -1,9 +1,11 @@
-/* 80195584 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80195584 */
+/* 80195584 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80195584; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
 #include "match/ctx.h"
 
+/* flamethrower (+0x1f88): 80192a3c builds it as effect type 19, which 80193aec names "flamethrower"; the debug overlay
+   8019ad50 prints its counts as "Flamethrowers", and its loader 801c2464 is in "flamethrowing_effects.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value (801c2938 is a pool that returns the 12-byte struct).
    Add() is one function of the table: the same code ends the starters between 80194d78 and 80197dfc, for example 80196074.
@@ -24,7 +26,7 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1f88 - 0x1f4c];
-    void *x1f88;
+    void *flamethrower;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -53,10 +55,10 @@ inline int EffectTable::Add(const Effect *e) {
 }
 static const Settings defaults = { 0, 40, 200, 21.0f, 30, 0.97f };
 extern "C" int fn_80195584(EffectTable *o, int owner) {
-    if (o->x1f88 && 500 - o->count >= 1) {
+    if (o->flamethrower && 500 - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;
-        const Effect &e = fn_801c2938(o->x1f88, &s);
+        const Effect &e = fn_801c2938(o->flamethrower, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;

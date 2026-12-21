@@ -1,7 +1,9 @@
-/* 8019667c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019667c */
+/* 8019667c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019667c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
+/* gassed (+0x1f70): 80192a3c builds it as effect type 10, which 80193aec names "gassed"; the debug overlay
+   8019ad50 prints its counts as "Gassings", and its loader 80249718 is in "gassed_effects.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value: fn_80249a70 builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
@@ -22,7 +24,7 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1f70 - 0x1f4c];
-    void *x1f70;
+    void *gassed;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -50,8 +52,8 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 extern "C" int fn_8019667c(EffectTable *o, const void *from) {
-    if (o->x1f70 && 500 - o->count >= 1) {
-        const Effect &e = fn_80249a70(o->x1f70, from);
+    if (o->gassed && 500 - o->count >= 1) {
+        const Effect &e = fn_80249a70(o->gassed, from);
         if (e.system) return o->Add(&e);
     }
     return -1;

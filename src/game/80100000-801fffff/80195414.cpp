@@ -1,9 +1,11 @@
-/* 80195414 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80195414 */
+/* 80195414 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80195414; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
 #include "match/ctx.h"
 
+/* characterBreath (+0x1fa4): 80192a3c builds it as effect type 26, which 80193aec names "character breath"; the debug overlay
+   8019ad50 prints its counts as "Character breaths", and its loader 80245448 is in "character_breath.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value (8024590c is a pool that returns the 12-byte struct).
    Add() is one function of the table: the same code ends the starters between 80194d78 and 80197dfc, for example 80196074.
@@ -25,7 +27,7 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1fa4 - 0x1f4c];
-    void *x1fa4;
+    void *characterBreath;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -55,7 +57,7 @@ inline int EffectTable::Add(const Effect *e) {
 static const Settings light = { 0, 10, 100, 0.75f, 120, 0.99f };
 static const Settings heavy = { 0, 20, 200, 3.0f, 60, 0.99f };
 extern "C" int fn_80195414(EffectTable *o, int owner, unsigned char big) {
-    if (o->x1fa4 && 500 - o->count >= 1) {
+    if (o->characterBreath && 500 - o->count >= 1) {
         /* both colours are copied as one word (lwz / stw at 0x80195470, 0x8019548c) */
         static const Colour grey = { 0x80, 0x80, 0x80, 0x20 };
         static const Colour green = { 0x20, 0x40, 0x20, 0x80 };
@@ -65,7 +67,7 @@ extern "C" int fn_80195414(EffectTable *o, int owner, unsigned char big) {
         Settings b = heavy;
         b.owner = owner;
         b.colour = green;
-        const Effect &e = fn_8024590c(o->x1fa4, big ? &b : &a);
+        const Effect &e = fn_8024590c(o->characterBreath, big ? &b : &a);
         if (e.system) return o->Add(&e);
     }
     return -1;

@@ -1,43 +1,49 @@
-/* 8019433c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019433c */
-#include "match/ctx.h"
+/* 8019433c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019433c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* The pools have the names that 80193aec writes for the effect type each one is built for in 80192a3c (k of its switch;
+   the debug overlay 8019ad50 prints the counts of each, some under the text of an older pool: vaporised as "Gassings",
+   priestessBall as "Fireballs", hydrafire as "Flamethrowers", ladonDecay as "character fire"):
+   0 sample, 1 dust, 2 powerdust, 3 magicDust, 4 deathfog, 5 pickup, 6 torch, 7 impact, 8 sparks, 9 flash,
+   10 gassed, 11 vaporised, 12 fire, 14 fireball, 16 priestessBall, 17 priestessSteam, 19 flamethrower,
+   20 ladon, 22 bloodgush, 24 dirtPlume, 25 shrine, 26 characterBreath, 27 minataurSnort, 28 bang, 29 aresFire,
+   30 characterFire, 31 hydrafire, 32 ladonDecay. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef float f32;
-typedef struct O {
+typedef struct EffectTable {
     f32 x0;
     char p4[0x1f50 - 4];
-    void *x1f50;
-    void *x1f54;
-    void *x1f58;
-    void *x1f5c;
-    void *x1f60;
-    void *x1f64;
-    void *x1f68;
-    void *x1f6c;
-    void *x1f70;
-    void *x1f74;
-    void *x1f78;
-    void *x1f7c;
-    void *x1f80;
-    void *x1f84;
-    void *x1f88;
-    void *x1f8c;
-    void *x1f90;
-    void *x1f94;
-    void *x1f98;
-    void *x1f9c;
-    void *x1fa0;
-    void *x1fa4;
-    void *x1fa8;
-    void *x1fac;
-    void *x1fb0;
-    void *x1fb4;
-    void *x1fb8;
-    void *x1fbc;
-} O;
+    void *sample;
+    void *dust;
+    void *powerdust;
+    void *magicDust;
+    void *deathfog;
+    void *pickup;
+    void *torch;
+    void *impact;
+    void *gassed;
+    void *vaporised;
+    void *fire;
+    void *fireball;
+    void *priestessBall;
+    void *priestessSteam;
+    void *flamethrower;
+    void *ladon;
+    void *bloodgush;
+    void *dirtPlume;
+    void *sparks;
+    void *flash;
+    void *shrine;
+    void *characterBreath;
+    void *minataurSnort;
+    void *bang;
+    void *aresFire;
+    void *characterFire;
+    void *hydrafire;
+    void *ladonDecay;
+} EffectTable;
 extern struct { f32 t, dt; char pad[0x10]; } D_80360434;
 extern f32 sda_m7528;
-extern void fn_8019ad50(O *);
+extern void fn_8019ad50(EffectTable *);
 extern void fn_801a5040(void *, f32, u8);
 extern void fn_800b9a3c(void *, f32, u8);
 extern void fn_80288c1c(void *, f32, u8);
@@ -66,7 +72,7 @@ extern void fn_8026137c(void *, f32, u8);
 extern void fn_802777c4(void *, f32, u8);
 extern void fn_8027aab0(void *, f32, u8);
 extern void fn_8027dcb0(void *, f32, u8);
-void fn_8019433c(O *o, u8 paused) {
+void fn_8019433c(EffectTable *o, u8 paused) {
     fn_8019ad50(o);
     if (!paused) {
         u8 tick = 0;
@@ -77,33 +83,33 @@ void fn_8019433c(O *o, u8 paused) {
             o->x0 -= 1.0f;
             tick = 1;
         }
-        if (o->x1f50) fn_801a5040(o->x1f50, s, tick);
-        if (o->x1f54) fn_800b9a3c(o->x1f54, dt, tick);
-        if (o->x1f58) fn_80288c1c(o->x1f58, dt, tick);
-        if (o->x1f5c) fn_802202d8(o->x1f5c, dt, tick);
-        if (o->x1f60) fn_80208bdc(o->x1f60, dt);
-        if (o->x1f64) fn_801a1d1c(o->x1f64, tick);
-        if (o->x1f68) fn_800dd04c(o->x1f68, tick);
-        if (o->x1f6c) fn_8019d594(o->x1f6c, dt, tick);
-        if (o->x1f98) fn_801fe414(o->x1f98, dt, tick);
-        if (o->x1f9c) fn_8020ea90(o->x1f9c, tick);
-        if (o->x1f70) fn_80249d00(o->x1f70, dt, tick);
-        if (o->x1f74) fn_8027cad8(o->x1f74, dt, tick);
-        if (o->x1f78) fn_801fae70(o->x1f78, dt, tick);
-        if (o->x1f7c) fn_8019f81c(o->x1f7c, tick);
-        if (o->x1f80) fn_801a38e0(o->x1f80, tick);
-        if (o->x1f84) fn_802934bc(o->x1f84, dt, tick);
-        if (o->x1f88) fn_801c281c(o->x1f88, dt, tick);
-        if (o->x1f8c) fn_800e3ab4(o->x1f8c, s, tick);
-        if (o->x1f90) fn_801c05b4(o->x1f90, dt, tick);
-        if (o->x1f94) fn_802442e4(o->x1f94, dt, tick);
-        if (o->x1fa0) fn_8022577c(o->x1fa0, tick);
-        if (o->x1fa4) fn_80245800(o->x1fa4, dt, tick);
-        if (o->x1fa8) fn_80242930(o->x1fa8, dt, tick);
-        if (o->x1fac) fn_8024c780(o->x1fac, dt, tick);
-        if (o->x1fb0) fn_8026137c(o->x1fb0, dt, tick);
-        if (o->x1fb4) fn_802777c4(o->x1fb4, dt, tick);
-        if (o->x1fb8) fn_8027aab0(o->x1fb8, s, tick);
-        if (o->x1fbc) fn_8027dcb0(o->x1fbc, s, tick);
+        if (o->sample) fn_801a5040(o->sample, s, tick);
+        if (o->dust) fn_800b9a3c(o->dust, dt, tick);
+        if (o->powerdust) fn_80288c1c(o->powerdust, dt, tick);
+        if (o->magicDust) fn_802202d8(o->magicDust, dt, tick);
+        if (o->deathfog) fn_80208bdc(o->deathfog, dt);
+        if (o->pickup) fn_801a1d1c(o->pickup, tick);
+        if (o->torch) fn_800dd04c(o->torch, tick);
+        if (o->impact) fn_8019d594(o->impact, dt, tick);
+        if (o->sparks) fn_801fe414(o->sparks, dt, tick);
+        if (o->flash) fn_8020ea90(o->flash, tick);
+        if (o->gassed) fn_80249d00(o->gassed, dt, tick);
+        if (o->vaporised) fn_8027cad8(o->vaporised, dt, tick);
+        if (o->fire) fn_801fae70(o->fire, dt, tick);
+        if (o->fireball) fn_8019f81c(o->fireball, tick);
+        if (o->priestessBall) fn_801a38e0(o->priestessBall, tick);
+        if (o->priestessSteam) fn_802934bc(o->priestessSteam, dt, tick);
+        if (o->flamethrower) fn_801c281c(o->flamethrower, dt, tick);
+        if (o->ladon) fn_800e3ab4(o->ladon, s, tick);
+        if (o->bloodgush) fn_801c05b4(o->bloodgush, dt, tick);
+        if (o->dirtPlume) fn_802442e4(o->dirtPlume, dt, tick);
+        if (o->shrine) fn_8022577c(o->shrine, tick);
+        if (o->characterBreath) fn_80245800(o->characterBreath, dt, tick);
+        if (o->minataurSnort) fn_80242930(o->minataurSnort, dt, tick);
+        if (o->bang) fn_8024c780(o->bang, dt, tick);
+        if (o->aresFire) fn_8026137c(o->aresFire, dt, tick);
+        if (o->characterFire) fn_802777c4(o->characterFire, dt, tick);
+        if (o->hydrafire) fn_8027aab0(o->hydrafire, s, tick);
+        if (o->ladonDecay) fn_8027dcb0(o->ladonDecay, s, tick);
     }
 }

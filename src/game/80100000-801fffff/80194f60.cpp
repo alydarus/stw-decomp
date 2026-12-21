@@ -1,7 +1,9 @@
-/* 80194f60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80194f60 */
+/* 80194f60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80194f60; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
+/* fireball (+0x1f7c): 80192a3c builds it as effect type 14, which 80193aec names "fireball"; the debug overlay
+   8019ad50 prints its counts as "Fireballs", and its loader 8019f480 is in "fireball_effects.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value: fn_8019f8e8 builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
@@ -22,7 +24,7 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1f7c - 0x1f4c];
-    void *x1f7c;
+    void *fireball;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -50,8 +52,8 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 extern "C" int fn_80194f60(EffectTable *o, const void *owner, int a, int b) {
-    if (o->x1f7c && 500 - o->count >= 1) {
-        const Effect &e = fn_8019f8e8(o->x1f7c, owner, a, b);
+    if (o->fireball && 500 - o->count >= 1) {
+        const Effect &e = fn_8019f8e8(o->fireball, owner, a, b);
         if (e.system) return o->Add(&e);
     }
     return -1;
