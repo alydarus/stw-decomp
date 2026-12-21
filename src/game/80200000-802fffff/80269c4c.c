@@ -1,4 +1,5 @@
-/* 80269c4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* fn @ 80269c4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* GC 80269c4c calls 80033b88 (__ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii). See the type switch at 80067ad0. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -15,7 +16,7 @@ extern short fn_8003cbf0(u32);
 extern void fn_8007bad8(const char *, ...);
 extern int fn_8003b7d8(int, short);
 extern void *fn_80268b30(u32, void *, char *, int, int);
-extern N *fn_80033b88(void *, int, int, int, int, int, int, float, int, int);
+extern N *__ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(void *, int, int, int, int, int, int, float, int, int);
 extern void fn_80172114(X *, N *);
 extern void fn_8002ecd4(N *, char *, char *);
 N *fn(M *m, D **pd) {
@@ -32,7 +33,7 @@ N *fn(M *m, D **pd) {
     if (k) t = fn_8003b7d8(y, k) - 0xdd;
     a88 = d->x88;
     n = (N *)fn_80268b30(0x78, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (n) n = fn_80033b88(n, t, (u8)(d->x74 != 0), d->x78, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->x84 != 0), d->x18, d->x8c, a88);
+    if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->x74 != 0), d->x78, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->x84 != 0), d->x18, d->x8c, a88);
     n->x50 = d->x3c;
     fn_80172114(x, n);
     fn_8002ecd4(n, d->x40, d->x58);

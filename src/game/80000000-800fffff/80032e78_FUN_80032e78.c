@@ -1,8 +1,15 @@
-/* FUN_80032e78 @ 80032e78  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80032e78 @ 80032e78  EXACT GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Class: 8006901c calls this for entity type 0x16 under its own text "ET_ACT_USE". entity_id, entity: 8006a218
+   looks an entity up by its id in 8035b330. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-s32 fn_8006a218(M2C_UNK, s32);
-
-void fn_80032e78(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x58) = fn_8006a218(((s32)D_8035B330), M2C_FIELD(arg0, s32 *, 0x54));
+struct Entity;
+extern char D_8035b330[];
+extern struct Entity *fn_8006a218(void *, int);
+typedef struct {
+    char p0[0x54];
+    int entity_id;
+    struct Entity *entity;
+} Ent_ACT_USE;
+void fn_80032e78(Ent_ACT_USE *o) {
+    o->entity = fn_8006a218(D_8035b330, o->entity_id);
 }

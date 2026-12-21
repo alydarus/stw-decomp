@@ -1,0 +1,33 @@
+/* Ent_ACT_CIVILIAN_PATROL_ctor @ 80030434  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Class: the loader switch of 80067ad0 sends entity type 164 to 8026fea0, which builds this class (vtable
+   80313b5c); the Xbox build names type 164 ET_ACT_CIVILIAN_PATROL; its think tests the kind (+0x18) of its
+   neighbours for the panic activity, 0x1e. */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct A { virtual void v00(); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v94(); A() {} };
+struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
+struct C : B { int x14; int x18; u8 c0:1, c1:1, c2:1, c3:1; C() { x18 = 0xb; c0 = 1; c2 = 0; } virtual ~C(); };
+struct L : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50;
+    L() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
+    virtual ~L(); };
+struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
+struct M_80313ca8 : L {
+    char p54[4]; float x58; int x5c; char p60[4]; int x64; char p68[0x75 - 0x68]; u8 b75; char p76[0x8c - 0x76]; int x8c;
+    M_80313ca8() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; b75 = 0; }
+    virtual ~M_80313ca8();
+};
+struct Ent_ACT_CIVILIAN_PATROL : M_80313ca8 {
+    char p90[0xc0 - 0x90]; int xc0;
+    Ent_ACT_CIVILIAN_PATROL();
+    virtual ~Ent_ACT_CIVILIAN_PATROL();
+};
+Ent_ACT_CIVILIAN_PATROL::Ent_ACT_CIVILIAN_PATROL() {
+    x18 = 0x1d;
+    x64 = 0;
+    x8c = 0;
+    x58 = 0.0f;
+    x5c = 0;
+    xc0 = 0;
+}
