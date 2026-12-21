@@ -1,4 +1,5 @@
-/* 800c6618 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func add__1OFP3KeyUc */
+/* 800c6618 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func add__1OFP3KeyUc; polished by CosmicDaddy420 (AI-generated: Claude Opus 5.5)
+   Polish: Blk fields named after this file's own accessors (+0x140 col); getters renamed to match. Layout unchanged. */
 //CPP
 #include "match/ctx.h"
 
@@ -9,11 +10,11 @@
 typedef float f32; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16;
 struct C4 { u8 r, g, b, a; void set(u8 ar, u8 ag, u8 ab, u8 aa) { r = ar; g = ag; b = ab; a = aa; } };
 struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Blk { Ent e[16]; C4 x100[16]; C4 col[16]; u8 x180[16]; };
 struct Hd {
     Blk *tab; u16 pad; u16 h6;
-    C4 *x140() { return tab->x140; }
-    C4 &col(u32 i) { return (x140() + h6)[i]; }
+    C4 *cols() { return tab->col; }
+    C4 &col(u32 i) { return (cols() + h6)[i]; }
 };
 #define V(n) virtual void v##n();
 #define V8(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7)

@@ -1,4 +1,5 @@
-/* 800c4d30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c4d30__1OFP4PooliUi */
+/* 800c4d30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c4d30__1OFP4PooliUi; polished by CosmicDaddy420 (AI-generated: Claude Opus 5.5)
+   Polish: Blk fields named after this file's own accessors (+0x100 uv, +0x140 rgba, +0x180 mtx); getters renamed to match. Layout unchanged. */
 //CPP
 #include "match/ctx.h"
 
@@ -18,17 +19,17 @@
 typedef float f32; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16;
 struct C4 { u8 r, g, b, a; void set(int ar, int ag, int ab, int aa) { r = ar; g = ag; b = ab; a = aa; } };
 struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 rgba[16]; u8 mtx[16]; };
 struct Hd {
     Blk *tab; u16 pad; u16 h6;
     Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
-    C4 *x100() { return tab->x100; }
-    C4 *x140() { return tab->x140; }
-    u8 *x180() { return tab->x180; }
-    void uv(u32 i, const C4 &c) { (x100() + h6)[i].set(c.r, c.g, c.b, c.a); }
+    C4 *uvs() { return tab->uv; }
+    C4 *rgbas() { return tab->rgba; }
+    u8 *mtxs() { return tab->mtx; }
+    void uv(u32 i, const C4 &c) { (uvs() + h6)[i].set(c.r, c.g, c.b, c.a); }
     void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
-    void mtx(u32 i, u8 m) { (x180() + h6)[i] = m; }
-    void rgba(u32 i, int r, int g, int b, int a) { (x140() + h6)[i].set(r, g, b, a); }
+    void mtx(u32 i, u8 m) { (mtxs() + h6)[i] = m; }
+    void rgba(u32 i, int r, int g, int b, int a) { (rgbas() + h6)[i].set(r, g, b, a); }
 };
 struct P2 { s16 x, y; };
 struct Pool { Hd *x0; };

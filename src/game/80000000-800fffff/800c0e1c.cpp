@@ -1,4 +1,4 @@
-/* 800c0e1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c0e1c */
+/* 800c0e1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c0e1c; polished by CosmicDaddy420 (AI-generated: Claude Opus 5.5) */
 //CPP
 #include "match/ctx.h"
 
@@ -10,7 +10,11 @@
    - width() / height() are members of the rectangle in the exact sibling 800bfcec, iround() is that of the exact 800c12ec.
    - GLYPHS, the table read through a non-const pointer, is that of the exact 800bdfc8, 800c0bfc, 800c2530 and 800c2718. The DOL shows its
      effect: both y bytes of cell 2 are loaded twice, for the height at 800c0f58 / 800c0f60 and, after the stores to the bar, again for
-     setUv at 800c1000 / 800c1010 (a const pointer merges the two pairs). */
+     setUv at 800c1000 / 800c1010 (a const pointer merges the two pairs).
+   - Page (polish): the sprite page behind Slot::d, laid out as its accessors already read it: 16 vertices of 16 bytes, uv rects at
+     +0x100, colours at +0x140, angle bytes at +0x180. Field names are those of the accessors (pos, setUv, color, angle).
+     Each accessor takes the array first (C4 *p = d->color;) and indexes from it: the DOL adds the page pointer before the index and
+     keeps 0x100 / 0x140 / 0x180 in the store; indexing d->color[first] directly computes the index first (+4 words, measured on 800c8fe0). */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -23,12 +27,13 @@ struct Ang8 { u8 a; };
 extern "C" const Rc D_802f60a8[];
 #define GLYPHS ((Rc *)D_802f60a8)
 static inline int iround(f32 v) { if (v >= 0.0f) return (int)(0.5f + v); return (int)(v - 0.5f); }
+struct Page { V4 pos[16]; Rc uv[16]; C4 color[16]; Ang8 angle[16]; };
 struct Slot {
-    u8 *d; u16 n; u16 first;
-    V4 &pos(u32 j) { return (&((V4 *)d)[first])[j]; }
-    C4 &color(u32 j) { return (&((C4 *)(d + 0x140))[first])[j]; }
-    Ang8 &angle(u32 j) { return (&((Ang8 *)(d + 0x180))[first])[j]; }
-    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) { Rc *q = (&((Rc *)(d + 0x100))[first]) + j; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
+    Page *d; u16 n; u16 first;
+    V4 &pos(u32 j) { V4 *p = d->pos; return (&p[first])[j]; }
+    C4 &color(u32 j) { C4 *p = d->color; return (&p[first])[j]; }
+    Ang8 &angle(u32 j) { Ang8 *p = d->angle; return (&p[first])[j]; }
+    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) { Rc *u = d->uv; Rc *q = (&u[first]) + j; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
     void setSize(u32 j, u32 w, u32 h) { pos(j).size = w << 16 | h; }
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
