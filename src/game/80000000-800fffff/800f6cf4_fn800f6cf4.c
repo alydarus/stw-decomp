@@ -1,11 +1,18 @@
-/* fn800f6cf4 @ 800f6cf4  EXACT GC/2.7 -O4,s -str pool (worker H2) */
-#include "match/ctx.h"
-#include "match/A/ctx_A.h"
-s32 fn_800f6cf4(char *p) {
-    char *q = *(char **)(p + 4);
-    if (q != 0 && *(u32 *)(q + 0x10) != 0) {
-        s32 t = fn_800f6cf4(q);
-        return *(s32 *)(p + 0x10) + t;
+/* fn800f6cf4 @ 800f6cf4  EXACT GC/2.7 -O4,s -str pool (worker H2); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* StringList (800f6ef0, 800f6b84) links blocks at +4 and stores count at +0x10. The script loader checks this total at 800f1be4 and 800f1c80. */
+typedef struct StringList {
+    struct String *data;
+    struct StringList *next;
+    struct StringList *prev;
+    unsigned int room;
+    unsigned int count;
+} StringList;
+
+unsigned int fn_800f6cf4(const StringList *list) {
+    const StringList *next = list->next;
+    if (next && next->count) {
+        unsigned int rest = fn_800f6cf4(next);
+        return list->count + rest;
     }
-    return *(s32 *)(p + 0x10);
+    return list->count;
 }

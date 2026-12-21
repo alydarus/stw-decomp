@@ -1,4 +1,5 @@
-/* 800f375c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Set__16FakeInt_80322ec8FUc */
+/* Set__12IntSfxVolumeFUc @ 800f375c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Set__16FakeInt_80322ec8FUc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC "int_sfx_volume" (802fa7da) selects MenuScreen +0xb8 at 80109288. 800f3ac8 constructs it with 800ff17c, which sets vtable 80322ec8. FakeInt::Set is 800f501c. */
 //CPP
 #include "match/ctx.h"
 
@@ -18,10 +19,10 @@ struct FakeInt {
 };
 extern "C" f32 sda_m6ce8;
 extern "C" void fn_80159668(int channel, f32 volume);
-struct FakeInt_80322ec8 : FakeInt {
+struct IntSfxVolume : FakeInt {
     virtual void Set(u8 v);
 };
-void FakeInt_80322ec8::Set(u8 v) {
+void IntSfxVolume::Set(u8 v) {
     FakeInt::Set(v);
     sda_m6ce8 = v / 255.0f;
     fn_80159668(3, sda_m6ce8);
