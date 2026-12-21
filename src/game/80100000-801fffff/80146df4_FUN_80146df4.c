@@ -1,6 +1,23 @@
-/* FUN_80146df4 @ 80146df4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80146df4 @ 80146df4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80147108 passes CameraState.next (+0x40), special (+0x48) and current (+0x50) to 801471c8.
+   801471d8 tests ModeRequest.wanted and compares its mode with CameraState.mode. */
 #include "match/ctx.h"
-void fn_80146df4(char *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 7;
+
+typedef struct ModeRequest {
+    u8 wanted;
+    int mode;
+} ModeRequest;
+
+typedef struct CameraState {
+    int mode;
+    char p4[0x40 - 4];
+    ModeRequest next;
+    ModeRequest special;
+    ModeRequest current;
+} CameraState;
+
+void fn_80146df4(CameraState *camera)
+{
+    camera->special.wanted = 0;
+    camera->special.mode = 7;
 }

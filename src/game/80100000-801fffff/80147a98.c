@@ -1,4 +1,7 @@
-/* 80147a98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80147a98 */
+/* 80147a98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80147a98; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80147a98 subtracts dt from remaining and divides elapsed time by duration. It interpolates
+   amplitude across four phase boundaries and attenuates it by distance / radius.
+   80147338 multiplies elapsed time by the phase rate to index the waveform. */
 #include "match/ctx.h"
 inline static void set3__(float *v, float x, float y, float z)
 {
@@ -73,54 +76,50 @@ inline static f32 len(const V3 *v)
   return My_sqrtf((xx + yy) + zz);
 }
 
-typedef struct T
-{
-  V3 p;
-  char pc[4];
-  f32 x10;
-  f32 x14;
-  f32 x18;
-  f32 x1c;
-  f32 x20;
-  f32 x24;
-  f32 x28;
-  f32 x2c;
-  char p30[4];
-  f32 x34;
+typedef struct T {
+    V3 pos;
+    char pc[4];
+    f32 remaining, duration;
+    f32 amplitude;
+    f32 phase[4];
+    f32 sustain;
+    f32 phaseRate;
+    f32 radius;
 } T;
+
 extern char D_80358f58[];
 extern void fn_8005cf58(void *);
 extern void fn_8005cf34(void *);
 f32 fn_80147a98(T *t, f32 dt, V3 *pos)
 {
-  f32 r;
-  f32 u;
-  if (t->x10 <= 0.0f)
+  f32 amplitude;
+  f32 phase;
+  if (t->remaining <= 0.0f)
     return 0.0f;
-  t->x10 = t->x10 - dt;
-  r = 0.0f;
-  u = (t->x14 - t->x10) / t->x14;
-  if (u < 0.0f || u > 1.0f)
-    r = 0.0f;
-  if (u <= t->x1c)
-    r = t->x18 * (u / t->x1c);
-  else if (u <= t->x20)
-    r = t->x18 * (1.0f - (u - t->x1c) / (t->x20 - t->x1c)) + t->x2c;
-  else if (u <= t->x24)
-    r = t->x2c;
-  else if (u <= t->x28)
-    r = t->x2c * (1.0f - (u - t->x24) / (t->x28 - t->x24));
-  if (t->x34 > 0.0f)
+  t->remaining = t->remaining - dt;
+  amplitude = 0.0f;
+  phase = (t->duration - t->remaining) / t->duration;
+  if (phase < 0.0f || phase > 1.0f)
+    amplitude = 0.0f;
+  if (phase <= t->phase[0])
+    amplitude = t->amplitude * (phase / t->phase[0]);
+  else if (phase <= t->phase[1])
+    amplitude = t->amplitude * (1.0f - (phase - t->phase[0]) / (t->phase[1] - t->phase[0])) + t->sustain;
+  else if (phase <= t->phase[2])
+    amplitude = t->sustain;
+  else if (phase <= t->phase[3])
+    amplitude = t->sustain * (1.0f - (phase - t->phase[2]) / (t->phase[3] - t->phase[2]));
+  if (t->radius > 0.0f)
   {
     f32 dd[3];
-    set3__(dd, t->p.x - pos->x, t->p.y - pos->y, t->p.z - pos->z);
-    r = r * (1.0f - len((V3 *)dd) / t->x34);
-    if (r < 0.0f)
-      r = 0.0f;
+    set3__(dd, t->pos.x - pos->x, t->pos.y - pos->y, t->pos.z - pos->z);
+    amplitude = amplitude * (1.0f - len((V3 *)dd) / t->radius);
+    if (amplitude < 0.0f)
+      amplitude = 0.0f;
   }
-  if (r > 0.5f)
+  if (amplitude > 0.5f)
     fn_8005cf58(D_80358f58);
-  else if (r > 0.1f)
+  else if (amplitude > 0.1f)
     fn_8005cf34(D_80358f58);
-  return r;
+  return amplitude;
 }

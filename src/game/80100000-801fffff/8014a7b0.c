@@ -1,15 +1,35 @@
-/* 8014a7b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014a7b0 */
+/* 8014a7b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014a7b0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80155e18 builds HydraHeads (HHM strings at 802fbe0a). 8014aa84 raises the count
+   at +0x20e to seven and passes entries at +0x30c to 8014e3a0. 8014cdb8 reads
+   reached at +0x2dc and switches on Guide.state (+0x58). */
 #include "match/ctx.h"
-typedef unsigned char u8; typedef short s16;
-typedef struct { char p[0x58]; int x58; } E;
-typedef struct { char p[0x20e]; u8 n; char q[0x2dc - 0x20f]; u8 f[0x30]; E *e[0x20]; } O;
-extern void fn_8014ccc4(E *, int);
-void fn_8014a7b0(O *o, u8 flag) {
+
+typedef struct Guide {
+    char p0[0x58];
+    int state;
+} Guide;
+
+typedef struct HydraHeads {
+    char p0[0x20e];
+    u8 childCount;
+    char p20f[0x2dc - 0x20f];
+    u8 reached[8];
+    char p2e4[0x30c - 0x2e4];
+    Guide *children[8];
+} HydraHeads;
+
+void fn_8014ccc4(Guide *, int state);
+
+void fn_8014a7b0(HydraHeads *heads, u8 force)
+{
     unsigned i;
-    for (i = 0; i < o->n; i++) {
-        if (o->f[i]) {
-            E *e = o->e[i];
-            if (flag) e->x58 = 8; else fn_8014ccc4(e, 8);
+    for (i = 0; i < heads->childCount; i++) {
+        if (heads->reached[i]) {
+            Guide *child = heads->children[i];
+            if (force)
+                child->state = 8;
+            else
+                fn_8014ccc4(child, 8);
         }
     }
 }

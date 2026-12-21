@@ -1,11 +1,37 @@
-/* clear_chain_flag @ 801466c4  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* clear_chain_flag @ 801466c4  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801462ec writes the key at entry +4. 80146550 copies it to +0x51c and stores the
+   group at +0x520. 8016bbd0 links the member through +0x524, prev and next follow
+   at +0x528 and +0x52c (8016bc70).
+   80146550 sets bit 0x10 in the byte at +0x239 on insertion. */
 #include "match/ctx.h"
-struct BCx { char pad[8]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-struct BEx { char pad[0x352]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-extern s32 sda13_m68a8;
-extern char D_80448BC0[];
-extern char D_803A871C[];
-extern u8 sda13_m6cbd;
-//@ 801466c4 clear_chain_flag
-struct BFx { char pad[0x239]; u8 a:1,b:1,c:1,d:1,e:1,f:1,g:1,h:1; };
-void fn_801466c4(struct BFx ***p) { struct BFx *q = (struct BFx *)*p; while (q != NULL) { q->d = 0; q = *(struct BFx **)((char *)q + 0x52C); } }
+
+typedef struct Member Member;
+typedef struct Group {
+    Member *first;
+    u32 key;
+    int index;
+    u16 count;
+    u16 maxCount;
+} Group;
+
+typedef struct GroupLink {
+    Member *member;
+    Member *prev;
+    Member *next;
+} GroupLink;
+
+struct Member {
+    char p0[0x239];
+    u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1;
+    char p23a[0x51c - 0x23a];
+    u32 key;
+    Group *list;
+    GroupLink link;
+};
+
+void fn_801466c4(Group *group)
+{
+    Member *item;
+    for (item = group->first; item; item = item->link.next)
+        item->d = 0;
+}

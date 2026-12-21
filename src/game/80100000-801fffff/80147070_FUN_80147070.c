@@ -1,9 +1,26 @@
-/* FUN_80147070 @ 80147070  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
+/* FUN_80147070 @ 80147070  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80147108 passes CameraState.next (+0x40), special (+0x48) and current (+0x50) to 801471c8.
+   801471d8 tests ModeRequest.wanted and compares its mode with CameraState.mode. */
 #include "match/ctx.h"
-M2C_UNK fn_801471d8();
 
-void fn_80147070(char *arg0) {
-    fn_801471d8(arg0, arg0 + 0x40);
-    M2C_FIELD(arg0, s8 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 7;
+typedef struct ModeRequest {
+    u8 wanted;
+    int mode;
+} ModeRequest;
+
+typedef struct CameraState {
+    int mode;
+    char p4[0x40 - 4];
+    ModeRequest next;
+    ModeRequest special;
+    ModeRequest current;
+} CameraState;
+
+void fn_801471d8(CameraState *, ModeRequest *);
+
+void fn_80147070(CameraState *camera)
+{
+    fn_801471d8(camera, &camera->next);
+    camera->special.wanted = 0;
+    camera->special.mode = 7;
 }
