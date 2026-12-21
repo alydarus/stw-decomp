@@ -1,4 +1,5 @@
-/* FUN_8019ee54 @ 8019ee54  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* FUN_8019ee54 @ 8019ee54  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8019d990 links sprites via pool+0xc and sets spin at +0x180. 8019ef78 updates that byte. The +0x17 test gates floor bounce.
  * dec_first: GC 0x8019ef1c passes the sprite in r4; 0x8019a77c forwards it and 0x8019a7d0 reads the key at +4.
  * FUN_8019f01c: GC 0x8019f01c indexes by the particle byte at +0, adjusts y at 0x8019f040 and scales xyz by the float read at 0x8019f03c.
  * GC 0x8019ef58 and 0x8019ef78 preserve the indexed byte addresses across the accumulator calls; both receive the same particle base.
@@ -16,12 +17,13 @@ struct V3 {
     V3 operator*(f32 k) const { return V3(x * k, y * k, z * k); }
 };
 struct Vtx { V3 pos; u32 w; };
-struct Blk { Vtx pos[16]; char p100[0x40]; GXColor col[16]; u8 x180[16]; };
+struct Blk { Vtx pos[16]; char p100[0x40]; GXColor col[16]; u8 spin[16]; };
 struct Spr { Blk *b; u16 x4; u16 idx; };
 struct Part { u8 x0; char p1[3]; V3 vel; f32 x10; s16 life; char p16[0x30 - 0x16]; };
+struct Pool { char pad[0xc]; char chain[0x10]; };
 struct E {
     char p0[0x17];
-    u8 x17;
+    u8 bounce;
     char p18[0x38 - 0x18];
     f32 floor;
     char p3c[0x44 - 0x3c];
@@ -29,7 +31,7 @@ struct E {
     char p48[0x68 - 0x48];
     Part part[16];
     Spr *spr[16];
-    char *x3a8;
+    Pool *pool;
 };
 extern "C" {
 extern f32 sda13_m7d90;
@@ -57,16 +59,16 @@ extern "C" u8 FUN_8019ee54(E *e, u8 spawn, f32 dt) {
                 if (--pp->life <= 0) {
                     pv->w = 0xffffffff;
                     e->count--;
-                    dec_first(e->x3a8 + 0xc, s);
+                    dec_first(e->pool->chain, s);
                 } else {
                     FUN_8019f01c(pp);
                     GXColor *col = s->b->col;
                     GXColor &c = col[s->idx];
                     c.a += frac_accumulate_u32((char *)pp);
-                    u8 *flags = s->b->x180;
-                    u8 &flag = flags[s->idx];
-                    flag += frac_accum_a((char *)pp);
-                    if (e->x17) {
+                    u8 *spin = s->b->spin;
+                    u8 &angle = spin[s->idx];
+                    angle += frac_accum_a((char *)pp);
+                    if (e->bounce) {
                         if (pv->pos.y < e->floor) {
                             pv->pos = V3(pv->pos.x, e->floor, pv->pos.z);
                             pp->vel = pp->vel * sda13_m7d90;

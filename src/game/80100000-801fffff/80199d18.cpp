@@ -1,4 +1,6 @@
-/* 80199d18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func add__1VFRC1E */
+/* 80199d18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func add__1VFRC1E; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80199e18 and 80199ed8 subtract the 16-byte allocation header before freeing the block. */
+/* GC 802c3214 (__construct_new_array) stores element size and count, then advances the block by ARRAY_HEADER_SIZE (16). */
 //CPP
 #include "match/ctx.h"
 
@@ -30,9 +32,14 @@ extern "C" void fn_80268d78(void *);
 extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
 extern "C" void fn_8019a894(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+enum { ARRAY_HEADER_SIZE = 16 };
+
 struct E { u32 key; int val; };
-static inline E *newarr(u32 c) { return (E *)fn_802c3214(Alloc(c * 8 + 0x10), (void *)fn_8019a894, 0, 8, c); }
-static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - 0x10); }
+static inline E *newarr(u32 count) {
+    void *block = Alloc(count * sizeof(E) + ARRAY_HEADER_SIZE);
+    return (E *)fn_802c3214(block, (void *)fn_8019a894, 0, sizeof(E), count);
+}
+static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - ARRAY_HEADER_SIZE); }
 static inline E *mk(u32 c) { E *p = 0; if (c) p = newarr(c); return p; }
 struct V { int n; E *d;
     void set(u32 c) { if (d) { delarr(d); d = 0; } if (c) d = newarr(c); }

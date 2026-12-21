@@ -1,7 +1,6 @@
-/* 8018072c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018072c */
+/* 8018072c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018072c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8017fec0 and 80180b20 install owner (+0x78) and sample (+0x84). 802643a0 counts the delay (+0x82) down to playback. 80180b20 uses the same range, volume and falloff. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 // Keeps a looping sound at a place going: starts it when the listener (the camera) is near enough, sets its volume by the
 // distance and moves it along, and stops it when it is out of range. The distance helpers are those of 80157420.
@@ -59,55 +58,78 @@ struct Matrix {
     float m[4][4];
     Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
 };
-struct O;
-struct E { u32 x0; char p4[0x44]; Vec4 x48; int x58; float x5c; char p60[4]; float x64; float x68; char p6c[4]; float x70; float x74; O *x78;
-    char p7c[0x82 - 0x7c]; u16 x82; u32 x84; };
-struct P { E *x0; float x4; float x8; };
-struct N { int x0; int x4; struct N *x8; };
-struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
-struct D { N *x0; char p4[4]; u8 x8; char p9; u8 xa; char pb; float xc; float x10; float x14; float x18; int x1c; float x20;
-    float x24; float x28; float x2c; float x30; float x34; };
-struct O { u32 x0; D *x4; F8 f8; char p9[3]; P *xc; };
+struct Sound;
+struct Voice {
+    void *ax;
+    char p4[0x44];
+    Vec4 position;
+    char p58[0x78 - 0x58];
+    Sound *owner;
+    char p7c[0x82 - 0x7c];
+    u16 delay;
+    u32 sample;
+};
+struct Channel {
+    Voice *voice;
+    float x4;
+    float volume;
+};
+struct F8 { u8 active : 1, rest : 7; };
+struct SoundDef {
+    char p0[0xc];
+    float rangeSquared;
+    char p10[0x1c - 0x10];
+    int mode;
+    float volume;
+    float falloff;
+};
+struct Sound {
+    u32 sample;
+    SoundDef *def;
+    F8 flags;
+    char p9[3];
+    Channel *channel;
+};
 extern "C" {
 extern u8 sda_m6cbd;
 extern Matrix camera_8044ac18;
-u8 fn_80264810(E *);
-void fn_80180b20(O *, const Vec4 *);
-void fn_8018109c(O *);
-void fn_8018072c(O *o, const Vec4 *pos);
+u8 fn_80264810(Voice *);
+void fn_80180b20(Sound *, const Vec4 *);
+void fn_8018109c(Sound *);
+void fn_8018072c(Sound *o, const Vec4 *pos);
 }
 static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac18.Position() - v).LengthSq(); }
 static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Position() - v).Length(); }
-static inline u8 playing(O *o, E *e, u32 id) {
+static inline u8 playing(Sound *o, Voice *e, u32 id) {
     u8 r = 0;
-    if (o == e->x78 && id == e->x84) {
-        if (e->x82 != 0 || (e->x0 && fn_80264810(e))) r = 1;
+    if (o == e->owner && id == e->sample) {
+        if (e->delay != 0 || (e->ax && fn_80264810(e))) r = 1;
     }
     return r;
 }
-static inline u8 busy(O *o, u8 on) {
+static inline u8 busy(Sound *o, u8 on) {
     u8 r;
     if (!on) r = 0;
-    else if (o->xc) r = playing(o, o->xc->x0, o->x0);
+    else if (o->channel) r = playing(o, o->channel->voice, o->sample);
     else r = 0;
     return r;
 }
-static inline void stop(O *o) {
-    u8 a = o->f8.a;
+static inline void stop(Sound *o) {
+    u8 a = o->flags.active;
     fn_8018109c(o);
-    o->f8.a = a;
+    o->flags.active = a;
 }
-void fn_8018072c(O *o, const Vec4 *pos) {
-    if (sda_m6cbd && o->x4) {
-        u8 on = o->f8.a;
-        if (on && EarDistanceSq(*pos) < o->x4->xc) {
-            if (!busy(o, on) && (o->x4->x1c & 0x100)) {
+void fn_8018072c(Sound *o, const Vec4 *pos) {
+    if (sda_m6cbd && o->def) {
+        u8 on = o->flags.active;
+        if (on && EarDistanceSq(*pos) < o->def->rangeSquared) {
+            if (!busy(o, on) && (o->def->mode & 0x100)) {
                 fn_80180b20(o, pos);
-            } else if (o->xc && (o->x4->x1c & 0x2000)) {
-                E *e = o->xc->x0;
-                if (playing(o, e, o->x0) && (o->x4->x1c & 0x2000)) {
-                    if (0.0f != o->x4->x24) o->xc->x8 = o->x4->x20 - o->x4->x24 * EarDistance(*pos);
-                    e->x48 = *pos;
+            } else if (o->channel && (o->def->mode & 0x2000)) {
+                Voice *e = o->channel->voice;
+                if (playing(o, e, o->sample) && (o->def->mode & 0x2000)) {
+                    if (0.0f != o->def->falloff) o->channel->volume = o->def->volume - o->def->falloff * EarDistance(*pos);
+                    e->position = *pos;
                 } else {
                     stop(o);
                 }

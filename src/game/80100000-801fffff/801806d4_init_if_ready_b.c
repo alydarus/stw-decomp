@@ -1,8 +1,25 @@
-/* init_if_ready_b @ 801806d4  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* init_if_ready_b @ 801806d4  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018072c reads the definition at +4 and tests bit 0x80 at +8. 80180b20 stores the channel at +0xc. */
 #include "match/ctx.h"
+
+typedef struct SoundDef SoundDef;
+typedef struct Channel Channel;
+
+typedef struct {
+    u32 sample;
+    SoundDef *def;
+    u8 active : 1;
+    u8 rest : 7;
+    Channel *channel;
+} Sound;
+
 extern u8 sda13_m6cbd;
-extern u8 sda13_m6cb4;
-struct BC { char pad[8]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-//@ 801806d4 init_if_ready_b
-s32 fn_801596c4(s32, s32);
-void fn_801806d4(char *p, s32 a, s32 b) { if (sda13_m6cbd != 0) { *(s32 *)(p + 4) = fn_801596c4(a, b); *(s32 *)(p + 0xC) = 0; ((struct BC *)p)->a = 0; } }
+SoundDef *fn_801596c4(s32, s32);
+
+void fn_801806d4(Sound *sound, s32 kind, s32 column) {
+    if (sda13_m6cbd) {
+        sound->def = fn_801596c4(kind, column);
+        sound->channel = 0;
+        sound->active = 0;
+    }
+}

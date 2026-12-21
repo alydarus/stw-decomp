@@ -1,7 +1,6 @@
-/* 8019d990 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019d990 */
+/* 8019d990 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019d990; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80199c64 takes Falloff (strength, farSq, nearSq) at +0x3cc. 8019d778 sets the squared distances to 48400 and 40000. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 /* Starts an explosion effect at pos: seven groups of sprite particles (counts in the Config), each with its own
@@ -65,7 +64,7 @@ struct Emitter {
     Pool *pool;
     V4 corner;
     f32 ex, ey, ez, ew;
-    f32 x3cc[3];
+    f32 falloff[3];
     Texture *texture;
     /* links the sprite of slot k into the texture pool's draw chain */
     Sprite *Link(int k) {
@@ -123,7 +122,7 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
     o->pos = pos;
     fn_8019f390(o, c);
     o->count = c->n[1] + c->n[0] + c->n[4] + c->n[5] + c->n[6] + c->n[7] + c->n[2];
-    fn_80199c64(o->x3cc, &o->pos, &D_803849c8.x1c);
+    fn_80199c64(o->falloff, &o->pos, &D_803849c8.x1c);
     k = 0;
     o->corner = V4(o->pos.x - 8.0f, o->pos.y - 8.0f, o->pos.z - 8.0f);
     o->ex = 16.0f;

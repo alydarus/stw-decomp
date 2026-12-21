@@ -1,52 +1,73 @@
-/* FUN_8018c688 @ 8018c688  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
+/* FUN_8018c688 @ 8018c688  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC w6_types.h gives manager +0x100. 8018c7e4 gates the two range tests and counts edges, 8018d0d0 and 8018cee0 use the limits, 8018da04 counts grabs and 8018d5b4 counts type 4 notes. */
 #include "match/ctx.h"
-struct BF114 { char pad[276]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-void fn_8018c688(char *arg0) {
-    s32 temp_r0;
 
-    M2C_FIELD(arg0, s8 *, 0x117) = 0;
-    M2C_FIELD(arg0, s8 *, 0x118) = 0;
-    ((struct BF114 *)arg0)->b1 = 0;
-    M2C_FIELD(arg0, s8 *, 0x11A) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
-    M2C_FIELD(arg0, s8 *, 0x119) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, f32 *, 0x110) = (f32) (-1.0f);
-    temp_r0 = M2C_FIELD(M2C_FIELD(arg0, char **, 0x28), s32 *, 0x100);
-    switch (temp_r0) {
+typedef struct {
+    char p0[0x100];
+    int charClass;
+} CombatManager;
+
+typedef struct {
+    char p0[0x28];
+    CombatManager *manager;
+    char p2c[0xf8 - 0x2c];
+    void *victim;
+    int victimId;
+    void *lastVictim;
+    f32 maxDistance;
+    f32 cooldown;
+    f32 range2;
+    f32 timer;
+    u8 b0 : 1, edgeLatched : 1, allowFar : 1, allowNear : 1, rest : 4;
+    s8 grabLimit, edgeLimit, grabCount, edgeCount;
+    s8 qualifyingPlayerNotes, type4Count;
+    int mode;
+} Grab;
+
+void fn_8018c688(Grab *grab) {
+    grab->grabCount = 0;
+    grab->edgeCount = 0;
+    grab->edgeLatched = 0;
+    grab->type4Count = 0;
+    grab->mode = 0;
+    grab->lastVictim = 0;
+    grab->qualifyingPlayerNotes = 0;
+    grab->victim = 0;
+    grab->timer = -1.0f;
+
+    switch (grab->manager->charClass) {
     case 47:
-        M2C_FIELD(arg0, s8 *, 0x115) = 1;
-        M2C_FIELD(arg0, s8 *, 0x116) = 2;
-        M2C_FIELD(arg0, f32 *, 0x104) = (f32) (900.0f);
-        M2C_FIELD(arg0, f32 *, 0x10C) = (f32) (10.5625f);
-        ((struct BF114 *)arg0)->b2 = 1;
-        ((struct BF114 *)arg0)->b3 = 1;
+        grab->grabLimit = 1;
+        grab->edgeLimit = 2;
+        grab->maxDistance = 900.0f;
+        grab->range2 = 10.5625f;
+        grab->allowFar = 1;
+        grab->allowNear = 1;
         break;
     case 48:
-        M2C_FIELD(arg0, s8 *, 0x115) = 3;
-        M2C_FIELD(arg0, s8 *, 0x116) = 2;
-        M2C_FIELD(arg0, f32 *, 0x104) = (f32) (900.0f);
-        M2C_FIELD(arg0, f32 *, 0x10C) = (f32) (10.5625f);
-        ((struct BF114 *)arg0)->b2 = 0;
-        ((struct BF114 *)arg0)->b3 = 0;
+        grab->grabLimit = 3;
+        grab->edgeLimit = 2;
+        grab->maxDistance = 900.0f;
+        grab->range2 = 10.5625f;
+        grab->allowFar = 0;
+        grab->allowNear = 0;
         break;
     case 46:
-        M2C_FIELD(arg0, s8 *, 0x115) = 2;
-        M2C_FIELD(arg0, s8 *, 0x116) = 3;
-        M2C_FIELD(arg0, f32 *, 0x104) = (f32) (900.0f);
-        M2C_FIELD(arg0, f32 *, 0x10C) = (f32) (10.5625f);
-        ((struct BF114 *)arg0)->b2 = 1;
-        ((struct BF114 *)arg0)->b3 = 1;
+        grab->grabLimit = 2;
+        grab->edgeLimit = 3;
+        grab->maxDistance = 900.0f;
+        grab->range2 = 10.5625f;
+        grab->allowFar = 1;
+        grab->allowNear = 1;
         break;
     case 9:
-        M2C_FIELD(arg0, s8 *, 0x115) = 6;
-        M2C_FIELD(arg0, s8 *, 0x116) = 1;
-        M2C_FIELD(arg0, f32 *, 0x104) = (f32) (225.0f);
-        M2C_FIELD(arg0, f32 *, 0x10C) = (f32) (20.25f);
-        ((struct BF114 *)arg0)->b2 = 0;
-        ((struct BF114 *)arg0)->b3 = 0;
+        grab->grabLimit = 6;
+        grab->edgeLimit = 1;
+        grab->maxDistance = 225.0f;
+        grab->range2 = 20.25f;
+        grab->allowFar = 0;
+        grab->allowNear = 0;
         break;
     }
-    M2C_FIELD(arg0, f32 *, 0x108) = (f32) (0.0f);
+    grab->cooldown = 0.0f;
 }

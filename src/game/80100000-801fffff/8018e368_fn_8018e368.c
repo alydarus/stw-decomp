@@ -1,9 +1,10 @@
-/* fn_8018e368 @ 8018e368  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_8018e368 @ 8018e368  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8004dedc uses the third argument as impact flags (kind in low four bits, mask 0x30).
    AI-generated. Clean rewrite of the catalogued source (no char * offsets into the two neighbour arrays).
    For each neighbour of the entity (+0x570 list, +0x578 squared distances, +0x580 count) that is inside
    (1 + both radii)^2, is not a type-0x3e entity owned by this one, lies in front after rotating the offset
    by -yaw (z >= -0.5) and has a absolute lateral offset (fabsf_ptr) of at most 3, calls fn_8004dedc(neighbour,
-   entity, o->x14).
+   entity, o->impactFlags).
    - The entity is read again from o for the loop test (8018e4c0) and for the call (8018e4a4).
    - 802d17a8 / 802d1d10 are cos / sin in the catalogue; the y of the offset is 0 through a 3-float setter.
    - .sdata2 (checked by hand): 1.0f r2-0x55f0, 0.0f r2-0x5634, 3.0f r2-0x5630, -0.5f r2-0x55b8.
@@ -30,7 +31,7 @@ typedef struct E {
     char p57c[4];
     int near_n;
 } E;
-typedef struct { char p0[4]; E *e; char p8[0x14 - 8]; u16 x14; } O;
+typedef struct { char p0[4]; E *e; char p8[0x14 - 8]; u16 impactFlags; } O;
 extern double cos(double);
 extern double sin(double);
 extern f32 fabsf_ptr(f32 *);
@@ -67,7 +68,7 @@ void fn_8018e368(O *o)
                         ok = 0;
                 }
                 if (ok)
-                    fn_8004dedc(o->e->near[i], o->e, o->x14);
+                    fn_8004dedc(o->e->near[i], o->e, o->impactFlags);
             }
         }
     }

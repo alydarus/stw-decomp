@@ -1,4 +1,6 @@
-/* 8018d5b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018d5b4 */
+/* 8018d5b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018d5b4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018d5dc shifts the listener bit by the module index without checking its range. */
+/* GC w6_types.h defines MsgSlot, CombatManager and Activity. 8018c7e4 selects type 4, 8018da04 resets both counters. Character 803164dc +0xb8 calls 8001bd58 (type zero). */
 //CPP
 #include "match/ctx.h"
 
@@ -16,73 +18,102 @@ public:
     virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34();
     virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
     virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43();
-    virtual u8 ok();
+    virtual u8 isPlayer();
 };
-typedef struct E { Tg *x0; int x4; u8 used; u8 x9; int type; int mask; } E;
-typedef struct Q { E e[10]; int pad; int cmask; int accum; s8 cur; u8 count; s8 start; } Q;
-typedef struct H { char p[8]; Q q; } H;
-typedef struct P { char p0[0xc4]; int xc4; char pc8[0x24c - 0xc8]; BF x24c; BF x24d; char p24e[0x254 - 0x24e]; int x254; } P;
-typedef struct O { char p0[0x1c]; int x1c; char p20[8]; H *x28; P *x2c; char p30[0x119 - 0x30]; s8 x119; u8 x11a; } O;
+struct MsgSlot {
+    Tg *sender;
+    int arg;
+    u8 isFree;
+    u8 flag;
+    int type;
+    int listeners;
+};
+struct MsgRing {
+    MsgSlot slot[10];
+    int postedTypes, pumpMask, pumpBit;
+    s8 cursor;
+    u8 live;
+    s8 write;
+};
+struct CombatManager { char p[8]; MsgRing ring; };
+struct Character {
+    char p0[0xc4];
+    int charType;
+    char pc8[0x24c - 0xc8];
+    BF activityFlags[2];
+    char p24e[0x254 - 0x24e];
+    int activityId;
+};
+struct Grab {
+    char p0[0x1c];
+    int moduleIndex;
+    char p20[8];
+    CombatManager *manager;
+    Character *character;
+    char p30[0x119 - 0x30];
+    s8 qualifyingPlayerNotes;
+    u8 type4Count;
+};
 extern "C" void fn_80020b5c(BF *, Tg *, int, int, int);
 
-static inline int has(Q *q, int f) { f = q->cmask & f; return f; }
-static inline int Cur(Q *q) { return has(q, q->e[q->cur].type); }
+static inline int has(MsgRing *q, int f) { f = q->pumpMask & f; return f; }
+static inline int Cur(MsgRing *q) { return has(q, q->slot[q->cursor].type); }
 
-static inline E *Find(Q *q) {
+static inline MsgSlot *Find(MsgRing *q) {
     u8 again;
     do {
         again = 0;
-        while (q->e[q->cur].used) {
-            if (++q->cur == 10) q->cur = 0;
-            if (q->cur == q->start) return 0;
+        while (q->slot[q->cursor].isFree) {
+            if (++q->cursor == 10) q->cursor = 0;
+            if (q->cursor == q->write) return 0;
         }
         {
-            E *e = &q->e[q->cur];
-            if (e->mask & q->accum) {
+            MsgSlot *e = &q->slot[q->cursor];
+            if (e->listeners & q->pumpBit) {
                 again = 1;
-                e->used = 1;
+                e->isFree = 1;
                 e->type = 1;
-                e->x9 = 0;
-                q->count--;
+                e->flag = 0;
+                q->live--;
             } else {
-                e->mask |= q->accum;
+                e->listeners |= q->pumpBit;
                 if (!Cur(q)) {
                     again = 1;
-                    if (++q->cur == 10) q->cur = 0;
-                    if (q->cur == q->start) return 0;
+                    if (++q->cursor == 10) q->cursor = 0;
+                    if (q->cursor == q->write) return 0;
                 }
             }
         }
     } while (again);
-    return &q->e[q->cur];
+    return &q->slot[q->cursor];
 }
 
-static inline E *First(Q *q, int m) {
-    q->cur = q->start;
-    q->accum = m;
+static inline MsgSlot *First(MsgRing *q, int m) {
+    q->cursor = q->write;
+    q->pumpBit = m;
     return Find(q);
 }
 
-static inline E *Next(Q *q) {
-    if (++q->cur == 10) q->cur = 0;
-    if (q->cur == q->start) return 0;
+static inline MsgSlot *Next(MsgRing *q) {
+    if (++q->cursor == 10) q->cursor = 0;
+    if (q->cursor == q->write) return 0;
     return Find(q);
 }
 
-extern "C" void fn_8018d5b4(O *o) {
-    E *e;
-    for (e = First(&o->x28->q, 1 << o->x1c); e != 0; e = Next(&o->x28->q)) {
+extern "C" void fn_8018d5b4(Grab *o) {
+    MsgSlot *e;
+    for (e = First(&o->manager->ring, 1 << o->moduleIndex); e != 0; e = Next(&o->manager->ring)) {
         switch (e->type) {
         case 4:
-            o->x11a++;
-            if (o->x2c->x254 == 0xb7 && o->x2c->xc4 != 9 && e->x4 <= 4 && e->x0 && e->x0->ok()) {
-                o->x119++;
-                if (o->x119 >= 3) {
-                    P *p = o->x2c;
-                    p->x24c.b1 = 1;
-                    p->x24c.b4 = 1;
-                    p->x24d.b3 = 1;
-                    fn_80020b5c(&o->x2c->x24c, e->x0, 1, 0xf, 0);
+            o->type4Count++;
+            if (o->character->activityId == 0xb7 && o->character->charType != 9 && e->arg <= 4 && e->sender && e->sender->isPlayer()) {
+                o->qualifyingPlayerNotes++;
+                if (o->qualifyingPlayerNotes >= 3) {
+                    Character *p = o->character;
+                    p->activityFlags[0].b1 = 1;
+                    p->activityFlags[0].b4 = 1;
+                    p->activityFlags[1].b3 = 1;
+                    fn_80020b5c(&o->character->activityFlags[0], e->sender, 1, 0xf, 0);
                 }
             }
             break;

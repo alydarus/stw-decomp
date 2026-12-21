@@ -1,7 +1,6 @@
-/* 8018a2b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 8018a2b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018a2b8 allocates five slots ("weapon_trail.cpp", 8032e410). 8018a674 claims a free slot, 8018a790 releases it. 8018a420 clears +0x19 on teardown. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 #pragma exceptions off
@@ -25,7 +24,7 @@ struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
 struct A10 { char d[0x10]; A10(); };
 struct C6c { char d[0x6c]; C6c(); };
 struct E1 { E1() {} };
-struct Big {
+struct WeaponTrail {
     A10 a[0x28];
     A10 b[0x28];
     char p500[0xc];
@@ -41,17 +40,21 @@ struct Big {
     E1 *xf54;
     static u32 sn;
     static int sx;
-    Big() : x510(0), xa2c(0xc), xf48(0xc) {
+    WeaponTrail() : x510(0), xa2c(0xc), xf48(0xc) {
         if (sn++ == 0) sx = 0;
         xf54 = new E1;
     }
 };
-struct O { Big *p[5]; u8 x14[5]; u8 x19; };
-extern "C" void fn(O *o) {
+struct WeaponTrails {
+    WeaponTrail *slots[5];
+    u8 used[5];
+    u8 initialized;
+};
+extern "C" void fn(WeaponTrails *o) {
     s8 i;
     for (i = 0; i < 5; i++) {
-        o->x14[i] = 0;
-        o->p[i] = new Big;
+        o->used[i] = 0;
+        o->slots[i] = new WeaponTrail;
     }
-    o->x19 = 1;
+    o->initialized = 1;
 }

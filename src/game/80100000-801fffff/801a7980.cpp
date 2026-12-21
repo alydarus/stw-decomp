@@ -1,4 +1,5 @@
-/* 801a7980 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func push__1VFRC1E */
+/* 801a7980 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func push__1VFRC1E; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 802c3214 (__construct_new_array) stores element size and count, then advances the block by ARRAY_HEADER_SIZE (16). */
 //CPP
 #include "match/ctx.h"
 
@@ -31,8 +32,13 @@ extern "C" void fn_802c2f6c(void *, void *);
 extern "C" void fn_801a81f8(void);
 extern "C" void fn_801a7cb8(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+enum { ARRAY_HEADER_SIZE = 16 };
+
 struct E { int a, b; };
-static inline E *newarr(u32 c) { return (E *)fn_802c3214(Alloc(c * 8 + 0x10), (void *)fn_801a81f8, (void *)fn_801a7cb8, 8, c); }
+static inline E *newarr(u32 count) {
+    void *block = Alloc(count * sizeof(E) + ARRAY_HEADER_SIZE);
+    return (E *)fn_802c3214(block, (void *)fn_801a81f8, (void *)fn_801a7cb8, sizeof(E), count);
+}
 struct V { int n; E *d; void push(const E &v); };
 void V::push(const E &v) {
     E *tmp = 0;

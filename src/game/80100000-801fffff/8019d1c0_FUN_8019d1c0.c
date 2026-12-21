@@ -1,22 +1,32 @@
-/* FUN_8019d1c0 @ 8019d1c0  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
+/* FUN_8019d1c0 @ 8019d1c0  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8019d990 uses the group counts, RGB, speed, size, life and XYZ scales. 8019ee54 tests +0x17 for bounce and +0x24 is copied with the scales. */
 #include "match/ctx.h"
-void fn_8019d1c0(char *arg0, const char *arg1, const char *arg2, s8 arg3, const char *arg4, f32 farg0, f32 farg1, f32 farg2) {
-    M2C_FIELD(arg0, f32 *, 0) = farg0;
-    M2C_FIELD(arg0, f32 *, 4) = farg1;
-    M2C_FIELD(arg0, f32 *, 8) = farg2;
-    M2C_FIELD(arg0, u8 *, 0x14) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x15) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0x16) = (u8) M2C_FIELD(arg1, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0xD) = (u8) M2C_FIELD(arg2, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0xC) = (u8) M2C_FIELD(arg2, u8 *, 1);
-    M2C_FIELD(arg0, u8 *, 0xE) = (u8) M2C_FIELD(arg2, u8 *, 2);
-    M2C_FIELD(arg0, u8 *, 0x10) = (u8) M2C_FIELD(arg2, u8 *, 3);
-    M2C_FIELD(arg0, u8 *, 0x11) = (u8) M2C_FIELD(arg2, u8 *, 4);
-    M2C_FIELD(arg0, u8 *, 0x12) = (u8) M2C_FIELD(arg2, u8 *, 5);
-    M2C_FIELD(arg0, u8 *, 0x13) = (u8) M2C_FIELD(arg2, u8 *, 6);
-    M2C_FIELD(arg0, s8 *, 0x17) = arg3;
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_FIELD(arg4, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg4, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg4, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(arg4, f32 *, 0xC);
+
+typedef struct {
+    f32 speed, size, life;
+    u8 count[8];
+    u8 r, g, b, bounce;
+    f32 scale[4];
+} Config;
+
+void fn_8019d1c0(Config *cfg, const u8 *rgb, const u8 *counts, u8 bounce, const f32 *scale,
+                 f32 speed, f32 size, f32 life) {
+    cfg->speed = speed;
+    cfg->size = size;
+    cfg->life = life;
+    cfg->r = rgb[0];
+    cfg->g = rgb[1];
+    cfg->b = rgb[2];
+    cfg->count[1] = counts[0];
+    cfg->count[0] = counts[1];
+    cfg->count[2] = counts[2];
+    cfg->count[4] = counts[3];
+    cfg->count[5] = counts[4];
+    cfg->count[6] = counts[5];
+    cfg->count[7] = counts[6];
+    cfg->bounce = bounce;
+    cfg->scale[0] = scale[0];
+    cfg->scale[1] = scale[1];
+    cfg->scale[2] = scale[2];
+    cfg->scale[3] = scale[3];
 }
