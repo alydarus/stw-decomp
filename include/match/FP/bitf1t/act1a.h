@@ -21,7 +21,9 @@ extern void start(Tm *, Tm *);
 struct AF { unsigned short f0 : 2, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4; };
 #endif
 #ifdef __MWERKS__
+#ifdef ACT_ASM
 #pragma optimizewithasm on
+#endif
 #define ACT_REG register
 #else
 #define ACT_REG
@@ -31,7 +33,7 @@ struct Activity;
    Other compilers (PC port): the same five bit writes in plain C on the u16 at offset 0:
    bit 0x2000 = z, 0x1000 = z, 0x0800 = one, 0x0400 = z, 0x0010 = z. */
 static inline void afs(ACT_REG Activity *p, ACT_REG int one, ACT_REG int z) {
-#if !defined(__MWERKS__)
+#if !defined(__MWERKS__) || !defined(ACT_ASM)
     unsigned short *h = (unsigned short *)p, v = *h;
     v = (unsigned short)((v & ~0x2000) | ((z & 1) << 13));
     v = (unsigned short)((v & ~0x1000) | ((z & 1) << 12));

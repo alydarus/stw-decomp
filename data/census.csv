@@ -4216,7 +4216,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 80150a2c,309,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=36 sites
 80150f00,54,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=10 sites
 80150fd8,240,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=40 sites
-80151398,149,0,1,0,0,0,0,0,1,1,0,0,hacked,unnamed+raw,"raw_fields=6 sites; game_asm=review: inline asm from a header: with #define ACT_ASM the Activity constructor in include/match/FP/bitf1t/act1a.h sets its five flag bits through the asm helper afs (lhz/rlwimi/sth blocks, under #pragma optimizewithasm on); the census scan of this file alone cannot see "
+80151398,149,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 801515ec,22,0,0,0,0,0,0,0,1,0,0,0,clean,unnamed,
 80151644,86,0,0,0,0,0,0,0,1,1,0,0,clean,unnamed+raw,raw_fields=6 sites
 8015179c,15,0,0,0,0,0,0,0,0,1,0,0,clean,named+raw,raw_fields=3 sites

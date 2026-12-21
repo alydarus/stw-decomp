@@ -2,7 +2,6 @@
 //CPP
 #include "match/ctx.h"
 
-#define ACT_ASM
 #include "match/FP/bitf1t/act1a.h"
 struct Mt { float m[16]; };
 extern "C" Mt D_803a89d0;
