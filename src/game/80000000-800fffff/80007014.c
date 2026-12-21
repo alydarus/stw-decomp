@@ -1,4 +1,4 @@
-/* 80007014 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80007014 */
+/* 80007014 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80007014; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -18,11 +18,11 @@ void fn_802aad60(void);
 void fn_8029c3e4(void);
 void fn_802a49f8(PADStatus *);
 unsigned fn_80299a68(void);
-void fn_802a90d0(int);
-void fn_802aae28(int);
-void fn_8029cda8(float);
-void fn_8029cdb0(float);
-void fn_802a90e4(int);
+void AXSetMode(int);
+void MIXSetSoundMode(int);
+void AXARTSet3DDopplerScale(float);
+void AXARTSet3DDistanceScale(float);
+void AXSetCompressor(int);
 void fn_802a98b4(void (*)(void));
 void fn_80006e40(void);
 void fn_80007014(void) {
@@ -42,12 +42,12 @@ void fn_80007014(void) {
     do {
         fn_802a49f8(st.s);
     } while (st.s[0].err != 0 && st.s[0].err != -1);
-    if (fn_80299a68() == 0) { fn_802a90d0(0); fn_802aae28(0); }
-    else if (st.s[0].err == 0 && (st.s[0].button & 0x400)) { fn_802a90d0(0); fn_802aae28(1); }
-    else if (st.s[0].err == 0 && (st.s[0].button & 0x800)) { fn_802a90d0(1); fn_802aae28(2); }
-    else { fn_802a90d0(2); fn_802aae28(3); }
-    fn_8029cda8(40.0f);
-    fn_8029cdb0(25.0f);
-    fn_802a90e4(1);
+    if (fn_80299a68() == 0) { AXSetMode(0); MIXSetSoundMode(0); }
+    else if (st.s[0].err == 0 && (st.s[0].button & 0x400)) { AXSetMode(0); MIXSetSoundMode(1); }
+    else if (st.s[0].err == 0 && (st.s[0].button & 0x800)) { AXSetMode(1); MIXSetSoundMode(2); }
+    else { AXSetMode(2); MIXSetSoundMode(3); }
+    AXARTSet3DDopplerScale(40.0f);
+    AXARTSet3DDistanceScale(25.0f);
+    AXSetCompressor(1);
     fn_802a98b4(fn_80006e40);
 }

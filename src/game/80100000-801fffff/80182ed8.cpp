@@ -1,4 +1,4 @@
-/* 80182ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80182ed8 */
+/* 80182ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80182ed8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -89,8 +89,8 @@ int fn_8007c2a8(const char *);
 f32 fn_8007c580(const char *);
 void fn_80159668(int);
 f32 fn_80159650(int);
-void fn_8029cda8(f32);
-void fn_8029cdb0(f32);
+void AXARTSet3DDopplerScale(f32);
+void AXARTSet3DDistanceScale(f32);
 void fn_80263f90(f32);
 void fn_80181454(Grid *, int, int);
 }
@@ -156,8 +156,8 @@ extern "C" void fn_80182ed8(void) {
                         fn_80159668(2);
                         sda_m6cec = fn_80159650(2);
                     }
-                    if (fn_802cd17c(r.val(), "GC_DOPPLER_SCALE") == 0) fn_8029cda8(fn_8007c580(r.next()));
-                    if (fn_802cd17c(r.val(), "GC_DISTANCE_SCALE") == 0) fn_8029cdb0(fn_8007c580(r.next()));
+                    if (fn_802cd17c(r.val(), "GC_DOPPLER_SCALE") == 0) AXARTSet3DDopplerScale(fn_8007c580(r.next()));
+                    if (fn_802cd17c(r.val(), "GC_DISTANCE_SCALE") == 0) AXARTSet3DDistanceScale(fn_8007c580(r.next()));
                     if (fn_802cd17c(r.val(), "GC_PITCH_SCALE") == 0) fn_80263f90(fn_8007c580(r.next()));
                 }
                 if (fn_802cd17c(buf, "SPEECH") == 0) {
