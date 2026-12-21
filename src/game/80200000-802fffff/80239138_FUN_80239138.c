@@ -1,7 +1,13 @@
-/* FUN_80239138 @ 80239138  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80239138 @ 80239138  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80236360 sets Activity.owner at +4. The load at 80239148 reads Character.anim_id
+ * (+0x1ac in w6_types.h). GC 8023675c tests the low byte returned through 802393d8. */
 #include "match/ctx.h"
-#include "match/C/ctx_C.h"
-s32 fn_802393d8(s32, s32);
-void fn_80239138(const char *arg0) {
-    fn_802393d8((s32) arg0, M2C_FIELD(M2C_CFIELDP(arg0, 4), s32 *, 0x1AC));
+
+#include "include/w6_types.h"
+
+u8 fn_802393d8(const Activity *activity, s32 anim_id);
+
+u8 fn_80239138(const Activity *activity)
+{
+    return fn_802393d8(activity, activity->owner->anim_id);
 }

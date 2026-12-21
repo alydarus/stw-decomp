@@ -1,11 +1,18 @@
-/* FUN_8023da14 @ 8023da14  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8023da14 @ 8023da14  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8023da38 tests Character.flags233 (w6_types.h). GC 8023da80 checks the same
+ * character's type at +0xc4. GC 8023da2c passes the receiver unchanged to 800669d8.
+ * GC 8023da58..60 also passes both arguments to 8023dbc4. */
 #include "match/ctx.h"
-u8 fn_800669d8();
-u8 fn_8023da80(s32, char *);
-M2C_UNK fn_8023dbc4(s32, char *);
 
-void fn_8023da14(s32 arg0, char *arg1) {
-    if ((fn_800669d8() != 0) && !(((u8) M2C_FIELD(arg1, u8 *, 0x233) >> 4U) & 1) && (fn_8023da80(arg0, arg1) != 0)) {
-        fn_8023dbc4(arg0, arg1);
+#include "include/w6_types.h"
+
+u8 fn_800669d8(void *entity);
+u8 fn_8023da80(void *entity, Character *character);
+void fn_8023dbc4(void *entity, Character *character);
+
+void fn_8023da14(void *entity, Character *character)
+{
+    if (fn_800669d8(entity) && !((character->flags233 >> 4) & 1) && fn_8023da80(entity, character)) {
+        fn_8023dbc4(entity, character);
     }
 }
