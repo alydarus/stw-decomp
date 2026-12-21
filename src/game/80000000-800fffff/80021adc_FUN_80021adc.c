@@ -1,9 +1,13 @@
-/* FUN_80021adc @ 80021adc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80021adc @ 80021adc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* owner and id: Activity in include/include/w6_types.h; 0x6b is the id the constructor 8001df64 sets;
+   8001e0f4 is Stop */
 #include "match/ctx.h"
-M2C_UNK fn_8001e0f4();
+typedef struct Character Character;
+typedef struct Activity { u16 flags; u16 pad2; Character *owner; int id; } Activity;
+void fn_8001e0f4(Activity *);
 
-void fn_80021adc(void *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 8) == 0x6B) {
-        fn_8001e0f4();
+void fn_80021adc(Activity *activity) {
+    if (activity->id == 0x6B) {
+        fn_8001e0f4(activity);
     }
 }
