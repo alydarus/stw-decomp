@@ -1,4 +1,5 @@
-/* fn_8015e8dc @ 8015e8dc  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5, after a Gemini 4 Neon draft)
+/* fn_8015e8dc @ 8015e8dc  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5, after a Gemini 4 Neon draft); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * +0xc4 is char_type in include/include/character_generated.h.
  * Xbox pair 0x22280: when the byte r13-0x6cbd is set and idx >= 0xf, asks the table at r13-0x6e28 (Xbox 0x2e1658,
  * method 0x15700 called with o->xc4 (Xbox +0xdc) and idx - 0xf) for a random item of the cell (row, col): cells of
  * 12 bytes (list head +0, count byte +8) at row * cols + col (cols = halfword +2, cells = word +4); a random index
@@ -46,7 +47,7 @@ struct Table_8015e8dc {
 
 struct O_8015e8dc {
     u8 p0[0xc4];
-    u32 xc4;
+    u32 char_type;
 };
 
 extern u8 sda_m6cbd;
@@ -58,7 +59,7 @@ extern "C" void *fn_8015e8dc(O_8015e8dc *o, u32 idx)
         if (idx < 0xf) {
             return 0;
         }
-        void *item = sda_m6e28.pick(o->xc4, idx - 0xf);
+        void *item = sda_m6e28.pick(o->char_type, idx - 0xf);
         if (item != 0) {
             return item;
         }

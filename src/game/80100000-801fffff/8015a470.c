@@ -1,11 +1,12 @@
-/* 8015a470 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* fn @ 8015a470  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * +0xc4 is char_type in include/include/character_generated.h. */
 #include "match/ctx.h"
-typedef struct O { char p[0xc4]; int xc4; } O;
+typedef struct O { char p[0xc4]; int char_type; } O;
 extern char D_803af484[];
 extern int fn_8015b00c(O *);
 extern void fn_80204340(void *, int, O *);
 void fn(O *o) {
-    if (o->xc4 != 0) return;
+    if (o->char_type != 0) return;
     switch (fn_8015b00c(o)) {
     case 1:
         fn_80204340(D_803af484, 0x20, o);

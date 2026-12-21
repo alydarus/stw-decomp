@@ -1,13 +1,14 @@
-/* 8015b070 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8015b070 */
+/* FUN_8015b070 @ 8015b070  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * +0x5f4 is weapon_kind in include/include/character_generated.h. */
 #include "match/ctx.h"
 typedef struct S {
     char pad[0x5f4];
-    unsigned x5f4;
+    unsigned weapon_kind;
 } S;
 int FUN_8015b070(S *s)
 {
     unsigned k;
-    switch (s->x5f4) {
+    switch (s->weapon_kind) {
     case 0: case 6: case 7: case 8: case 12: case 25: case 29: case 30: case 35:
         k = 1; break;
     case 3: case 5: case 9: case 10:

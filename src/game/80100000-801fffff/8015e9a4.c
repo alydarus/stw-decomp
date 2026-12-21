@@ -1,10 +1,11 @@
-/* 8015e9a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8015e9a4 */
+/* fn_8015e9a4 @ 8015e9a4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * The stream fields are those of 0x80159da8 (id at +0x88, playing at +0x82). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { void *x0; char p4[0x7e]; u16 h82; char p84[4]; unsigned x88; } R;
+typedef struct { void *open; char p4[0x7e]; u16 playing; char p84[4]; unsigned id; } R;
 typedef struct { R *r; } P;
-typedef struct { P *p; char p4[0xc]; unsigned x10; } Q;
+typedef struct { P *p; char p4[0xc]; unsigned id; } Q;
 extern void *sda_m6ca4;
 extern Q *sda_m6d94;
 extern u8 fn_80264810(R *);
@@ -17,8 +18,8 @@ static inline void body(Q *q, int z) {
         P *p = q->p;
         if (p) {
             R *r = p->r;
-            if (q->x10 == r->x88) {
-                if (r->h82 != 0 || (r->x0 != 0 && fn_80264810(r))) ok = 1;
+            if (q->id == r->id) {
+                if (r->playing != 0 || (r->open != 0 && fn_80264810(r))) ok = 1;
             }
         }
     }
