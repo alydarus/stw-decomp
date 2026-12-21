@@ -1,4 +1,7 @@
-/* 801aa1e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__1XFPP3EntP3ResPCc */
+/* 801aa1e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__1XFPP3EntP3ResPCc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The member names of the particle system are the keywords of the particle files, read into the same offsets by 0x8009d200 (EMITTER) and
+   0x8009d79c (PARTICLE, which starts at +0x78). 0x80066cd0 loads the systems with 0x8009cc08 and passes the list on through 0x80192a3c.
+   texture_slot: 0x80220e98 loads a GX texture with this number, after 0x800a94d8 has put it into the sprite page (+0x190). */
 //CPP
 #include "match/ctx.h"
 
@@ -37,9 +40,9 @@ struct PackedFile {
     virtual u8 isOpen();
 };
 struct Name { int x0; };
-struct Ent { char p0[0x7c]; s16 x7c; u16 x7e; };
-struct Res { char p0[0x14]; u16 x14; char p16[6]; };
-struct Part_801aae94 { char p0[0x32]; u16 x32; char p34[0x10]; Part_801aae94(); ~Part_801aae94(); };
+struct Ent { char p0[0x7c]; s16 samples; u16 texture; };
+struct Res { char p0[0x14]; u16 texture_slot; char p16[6]; };
+struct Part_801aae94 { char p0[0x32]; u16 texture_slot; char p34[0x10]; Part_801aae94(); ~Part_801aae94(); };
 struct User { char p0[0x20]; User(); ~User(); };
 extern "C" {
 extern char D_8032eab8[];
@@ -105,7 +108,7 @@ struct X {
     }
     void markAll(Ent **list) {
         for (int i = 0; list[i]; i++) {
-            u16 v = list[i]->x7c;
+            u16 v = list[i]->samples;
             if (v) mark(i, list[i], v);
         }
     }
@@ -137,6 +140,6 @@ void X::Init(Ent **list, Res *r, const char *name) {
             user.set(x2);
             markAll(list);
         }
-        for (int i = 0; list[i]; i++) part.p[i].x32 = res[list[i]->x7e].x14;
+        for (int i = 0; list[i]; i++) part.p[i].texture_slot = res[list[i]->texture].texture_slot;
     }
 }

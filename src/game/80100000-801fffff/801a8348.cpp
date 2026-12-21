@@ -1,14 +1,20 @@
-/* 801a8348 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a8348 */
+/* 801a8348 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a8348; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The member names of the particle system are the keywords of the particle files, read into the same offsets by 0x8009d200 (EMITTER) and
+   0x8009d79c (PARTICLE, which starts at +0x78). 0x80066cd0 loads the systems with 0x8009cc08 and passes the list on through 0x80192a3c.
+   texture_slot: 0x80220e98 loads a GX texture with this number, after 0x800a94d8 has put it into the sprite page (+0x190).
+   view_info_third is the first float in the view_info scan at 0x8009d200.
+   last_sample, last_box and boxes are kept by 0x801a9f4c. */
 //CPP
 #include "match/ctx.h"
 
 /* Writes one entry for every kind of strip in the list and returns how many quads they need together: between
-   60 * xa0 and 60 * xa4 for each strip of the kind, spread evenly.
+   60 * min_lifetime and 60 * max_lifetime for each strip of the kind, spread evenly.
    sda2_m50d4 is 0.5f. It is read under its pool name because the original loads it inside the loop (0x801a844c); a
    literal is moved out of the loop together with the conversions. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
+struct Vec4 { float x, y, z, w; };
 typedef struct {
     u8 b0 : 1;
     u8 b1 : 1;
@@ -20,48 +26,36 @@ typedef struct {
     u8 b7 : 1;
 } F8;
 typedef struct {
-    float x0;
-    float x4;
+    float min_start_rel_rate;
+    float max_start_rel_rate;
     char p8[8];
-    float x10;
-    float x14;
-    float x18;
-    float x1c;
-    float x20;
-    float x24;
-    float x28;
-    float x2c;
+    Vec4 min_start_spawn_disp;
+    Vec4 max_start_spawn_disp;
     char p30[0x54 - 0x30];
-    float x54;
+    float view_info_third;    /* third number of view_info */
     char p58[8];
-    F8 f60;
+    F8 flags;    /* b0 using_worldwind, b1 start_mid_flow */
     char p61[0x74 - 0x61];
-    int x74;
+    int emissions;    /* 0 sequencial, 1 random, 2 synchronised */
     char p78[4];
-    s16 x7c;
+    s16 samples;
     char p7e[0xa0 - 0x7e];
-    float xa0;
-    float xa4;
+    float min_lifetime;
+    float max_lifetime;
 } K;
 typedef struct {
-    float x0;
-    float x4;
-    float x8;
-    float xc;
-    float x10;
-    float x14;
-    float x18;
-    float x1c;
-    float x20;
-    float x24;
-    int x28;
-    float x2c;
-    u8 x30;
+    float min_start_rel_rate;
+    float max_start_rel_rate;
+    Vec4 min_start_spawn_disp;
+    Vec4 max_start_spawn_disp;
+    int emissions;
+    float view_info_third;
+    u8 start_mid_flow;
     char p31;
-    u16 x32;
-    int x34;
-    int x38;
-    int x3c;
+    u16 texture_slot;
+    int last_sample;
+    int last_box;
+    int boxes;
     char p40[4];
 } E;
 typedef struct {
@@ -80,8 +74,8 @@ static inline int Round(float f) {
 }
 /* adds up how many quads the n strips of one kind need: from low to high steps, evenly spread, at least one each */
 static inline void CountQuads(O *o, const K *k, u16 *total, u8 flag, u16 n) {
-    float low = 60.0f * k->xa0;
-    float high = 60.0f * k->xa4;
+    float low = 60.0f * k->min_lifetime;
+    float high = 60.0f * k->max_lifetime;
     for (u16 j = 0; j < n; j++) {
         u16 from = Round(low);
         u16 to = Round(high);
@@ -94,25 +88,25 @@ static inline void CountQuads(O *o, const K *k, u16 *total, u8 flag, u16 n) {
 /* the entry of one kind of strip */
 static inline void AddKind(O *o, const K *k, u16 *total, u8 flag) {
     E *e = &o->xc[o->xa];
-    e->x28 = k->x74;
-    e->x0 = k->x0;
-    e->x4 = k->x4;
-    e->x8 = k->x10;
-    e->xc = k->x14;
-    e->x10 = k->x18;
-    e->x14 = k->x1c;
-    e->x18 = k->x20;
-    e->x1c = k->x24;
-    e->x20 = k->x28;
-    e->x24 = k->x2c;
-    e->x2c = k->x54;
-    e->x30 = k->f60.b1 != 0;
-    e->x38 = 0;
-    e->x3c = 0;
-    e->x32 = 0;
-    e->x34 = 0;
+    e->emissions = k->emissions;
+    e->min_start_rel_rate = k->min_start_rel_rate;
+    e->max_start_rel_rate = k->max_start_rel_rate;
+    e->min_start_spawn_disp.x = k->min_start_spawn_disp.x;
+    e->min_start_spawn_disp.y = k->min_start_spawn_disp.y;
+    e->min_start_spawn_disp.z = k->min_start_spawn_disp.z;
+    e->min_start_spawn_disp.w = k->min_start_spawn_disp.w;
+    e->max_start_spawn_disp.x = k->max_start_spawn_disp.x;
+    e->max_start_spawn_disp.y = k->max_start_spawn_disp.y;
+    e->max_start_spawn_disp.z = k->max_start_spawn_disp.z;
+    e->max_start_spawn_disp.w = k->max_start_spawn_disp.w;
+    e->view_info_third = k->view_info_third;
+    e->start_mid_flow = k->flags.b1 != 0;
+    e->last_box = 0;
+    e->boxes = 0;
+    e->texture_slot = 0;
+    e->last_sample = 0;
     o->xa++;
-    u16 n = k->x7c;
+    u16 n = k->samples;
     if (n != 0) CountQuads(o, k, total, flag, n);
 }
 extern "C" u16 fn_801a8348(O *o, K **list, u8 flag) {

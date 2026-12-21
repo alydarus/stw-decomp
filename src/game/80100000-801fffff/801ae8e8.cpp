@@ -1,25 +1,21 @@
-/* 801ae8e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ae8e8 */
+/* 801ae8e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ae8e8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The whole record is copied by the assignment of its class: member by member, and __copy (0x802c2f3c) for the array of bytes. */
+//CPP
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { int d[8]; } A;
 typedef struct { int d[0x1b]; } C;
 typedef struct { A a; u8 x20, x21, x22; int x24; u8 x28; char buf[0x320]; C c; int x3b8; } E;
 typedef struct { char p[0x800]; E e[1]; } G;
+extern "C" {
 extern G *sda_m6988;
 extern int sda_m6970;
-extern void *__copy(char *, char *, unsigned long);    /* the DOL calls the runtime's __copy (802c2f3c) here, not memcpy */
 extern void fn_801ad848(void);
+void fn_801ae8e8(E *d, u8 i);
+}
 void fn_801ae8e8(E *d, u8 i) {
     E *s = &sda_m6988->e[i];
-    d->a = s->a;
-    d->x20 = s->x20;
-    d->x21 = s->x21;
-    d->x22 = s->x22;
-    d->x24 = s->x24;
-    d->x28 = s->x28;
-    __copy(d->buf, s->buf, 0x320);
-    d->c = s->c;
-    d->x3b8 = s->x3b8;
+    *d = *s;
     sda_m6970 = 15;
     fn_801ad848();
     sda_m6970 = 0;
