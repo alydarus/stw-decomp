@@ -1,29 +1,36 @@
-/* FUN_80208ac8 @ 80208ac8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-extern char D_8020A034[];
-s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
-M2C_UNK fn_80199f24(char *);
+/* FUN_80208ac8 @ 80208ac8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 802086cc allocates +8 (0x1308 per entry) and +0xc (pointers) using +4.
+   80208cec removes from the active prefix counted at +5. Field as in 80209b74.
+   GC 802086cc passes +0x10 to 80199fd4 and then to 80208d98 as the particle pool. +0x68 has one pointer per 16 particles.
+   GC 802c2f6c is __destroy_new_array (NMWException.cp). */
+typedef struct {
+    char pad0[8];
+    void *items;
+    void **entries;
+    char pool[0x1c];
+    char pad2c[0x68 - 0x2c];
+    void **blocks;
+} S802086cc;
 
-void fn_80208ac8(char *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
-    u32 temp_r3_3;
+void fn_8020a034(void *, int);
+/* GC 802c2fb0..802c2fbc call the destructor with the element and -1.
+   DTORCALL_COMPLETE in MWCPlusLib.h uses an int argument. */
+void __destroy_new_array(void *, void (*)(void *, int));
+void fn_80268d78(void *);
+void fn_80199f24(void *);
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 8);
-    if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_8020A034));
-        M2C_FIELD(arg0, u32 *, 8) = 0U;
+void fn_80208ac8(S802086cc *p) {
+    if (p->items) {
+        __destroy_new_array(p->items, fn_8020a034);
+        p->items = 0;
     }
-    temp_r3_2 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
-        M2C_FIELD(arg0, u32 *, 0xC) = 0U;
+    if (p->entries) {
+        fn_80268d78(p->entries);
+        p->entries = 0;
     }
-    temp_r3_3 = M2C_FIELD(arg0, u32 *, 0x68);
-    if (temp_r3_3 != 0U) {
-        fn_80268d78((s32) temp_r3_3);
-        M2C_FIELD(arg0, u32 *, 0x68) = 0U;
+    if (p->blocks) {
+        fn_80268d78(p->blocks);
+        p->blocks = 0;
     }
-    fn_80199f24(arg0 + 0x10);
+    fn_80199f24(p->pool);
 }

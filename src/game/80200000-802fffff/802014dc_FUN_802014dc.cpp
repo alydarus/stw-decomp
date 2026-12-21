@@ -1,4 +1,7 @@
-/* 802014dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802014dc */
+/* 802014dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802014dc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80337680 identifies plasma.cpp. 80200cf8 places the sound link at +0x73c.
+   80200dbc passes the +0x74c object position (+0x14) to 8018072c for the looping sound.
+   Pattern at +0x328. 801f8010 supplies the beam endpoints. 80202f78 alternates start points. */
 //CPP
 #include "match/ctx.h"
 
@@ -58,16 +61,16 @@ struct Plasma {
     Pattern_2c4 x2c4;
     Pattern_2d4 x2d4;
     Pattern_300 x300;
-    Pattern_328 x328;
+    Pattern_328 beam;
     Pattern_32c x32c;
     Pattern_338 x338;
     char p33c[0x3fc];
     Pattern *pattern;    /* the one in use */
     Link sound;
-    int x74c;
+    void *soundSource;
     void StopSound() {
         if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
-        x74c = 0;
+        soundSource = 0;
     }
 };
 struct Vec4;
@@ -76,7 +79,7 @@ extern "C" void fn_80202f78(Pattern_328 *, Vec4 *, Vec4 *, Vec4 *, Bolt *, u8 co
 extern "C" void fn_802014dc(Plasma *p, Vec4 *left, Vec4 *right, Vec4 *end) {
     p->StopSound();
     p->kind = 4;
-    p->pattern = &p->x328;
+    p->pattern = &p->beam;
     p->count = 6;
-    fn_80202f78(&p->x328, left, right, end, p->bolt, p->count);
+    fn_80202f78(&p->beam, left, right, end, p->bolt, p->count);
 }

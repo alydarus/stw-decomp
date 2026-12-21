@@ -1,4 +1,7 @@
-/* 8020100c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020100c */
+/* 8020100c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020100c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80337680 identifies plasma.cpp. 80200cf8 places the sound link at +0x73c.
+   80200dbc passes the +0x74c object position (+0x14) to 8018072c for the looping sound.
+   Pattern at +0x2c4. 802021d4 stores both endpoints, used at 802022dc to obtain the two bone positions. */
 //CPP
 #include "match/ctx.h"
 
@@ -55,7 +58,7 @@ struct Plasma {
     Bolt bolt[8];
     u8 count;
     Pattern_2b8 x2b8;
-    Pattern_2c4 x2c4;
+    Pattern_2c4 fromToPattern;
     Pattern_2d4 x2d4;
     Pattern_300 x300;
     Pattern_328 x328;
@@ -64,10 +67,10 @@ struct Plasma {
     char p33c[0x3fc];
     Pattern *pattern;    /* the one in use */
     Link sound;
-    int x74c;
+    void *soundSource;
     void StopSound() {
         if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
-        x74c = 0;
+        soundSource = 0;
     }
 };
 struct CharacterSounds;
@@ -79,7 +82,7 @@ extern "C" void fn_8020100c(Plasma *p, void *from, void *to) {
     p->StopSound();
     fn_80204340(&D_803af484, 27, sda_m7708);
     p->kind = 1;
-    p->pattern = &p->x2c4;
+    p->pattern = &p->fromToPattern;
     p->count = 8;
-    fn_802021d4(&p->x2c4, from, to, p->bolt, p->count);
+    fn_802021d4(&p->fromToPattern, from, to, p->bolt, p->count);
 }

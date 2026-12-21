@@ -1,4 +1,7 @@
-/* 802012c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802012c4 */
+/* 802012c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802012c4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80337680 identifies plasma.cpp. 80200cf8 places the sound link at +0x73c.
+   80200dbc passes the +0x74c object position (+0x14) to 8018072c for the looping sound.
+   Pattern at +0x2d4. 802027f4 uses the owner and eight targets of the weapon trail (802035cc). */
 //CPP
 #include "match/ctx.h"
 
@@ -56,7 +59,7 @@ struct Plasma {
     u8 count;
     Pattern_2b8 x2b8;
     Pattern_2c4 x2c4;
-    Pattern_2d4 x2d4;
+    Pattern_2d4 weaponPattern;
     Pattern_300 x300;
     Pattern_328 x328;
     Pattern_32c x32c;
@@ -64,10 +67,10 @@ struct Plasma {
     char p33c[0x3fc];
     Pattern *pattern;    /* the one in use */
     Link sound;
-    int x74c;
+    void *soundSource;
     void StopSound() {
         if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
-        x74c = 0;
+        soundSource = 0;
     }
 };
 struct CharacterSounds;
@@ -79,7 +82,7 @@ extern "C" void fn_802012c4(Plasma *p, void *from) {
     p->StopSound();
     fn_80204340(&D_803af484, 25, sda_m7708);
     p->kind = 2;
-    fn_802027e4(&p->x2d4, from);
-    p->pattern = &p->x2d4;
+    fn_802027e4(&p->weaponPattern, from);
+    p->pattern = &p->weaponPattern;
     p->count = 0;
 }

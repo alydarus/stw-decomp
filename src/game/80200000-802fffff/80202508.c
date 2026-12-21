@@ -1,13 +1,22 @@
-/* 80202508 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80202508 */
+/* 80202508 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80202508; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80200268 passes bolt +0x48 to 80200894 as scale and reduces the last segment offsets
+   when the high bit at +0x50 is set. 80202248 decrements +0x4c. 802022dc uses +0x51 to index the bone table. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-typedef struct { char p[0x48]; float f48; int x4c; struct B8 f50; u8 x51; } O;
+
+typedef struct {
+    char pad0[0x48];
+    f32 scale;
+    s32 timer;
+    u8 taper : 1;
+    u8 boneIndex;
+} Bolt;
+
 extern int sda13_m6630;
-extern int fn_802060c0(int *);
-void fn_80202508(int a, O *o) {
-    o->x51 = fn_802060c0(&sda13_m6630) % 16;
-    o->x4c = fn_802060c0(&sda13_m6630) % 8;
-    o->f48 = 2.0f;
-    o->f50.b0 = 1;
+int fn_802060c0(int *);
+
+void fn_80202508(void *pattern, Bolt *bolt) {
+    bolt->boneIndex = fn_802060c0(&sda13_m6630) % 16;
+    bolt->timer = fn_802060c0(&sda13_m6630) % 8;
+    bolt->scale = 2.0f;
+    bolt->taper = 1;
 }

@@ -1,5 +1,10 @@
-/* 80201748 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80201748 */
+/* 80201748 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80201748; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80337680 identifies plasma.cpp. 80200cf8 places the sound link at +0x73c.
+   80200dbc passes the +0x74c object position (+0x14) to 8018072c for the looping sound.
+   Pattern at +0x338. 802034b4 initializes eight bolts. 80201988 passes the same pattern to 8020352c. */
 //CPP
+/* GC 801ee68c reserves eight slots with 8020192c. 801ef498 calls 80201988
+   to connect adjacent targets. 80201998..802019b4 use the slot without a bounds check. */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -60,21 +65,21 @@ struct Plasma {
     Pattern_300 x300;
     Pattern_328 x328;
     Pattern_32c x32c;
-    Pattern_338 x338;
+    Pattern_338 linkPattern;
     char p33c[0x3fc];
     Pattern *pattern;    /* the one in use */
     Link sound;
-    int x74c;
+    void *soundSource;
     void StopSound() {
         if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
-        x74c = 0;
+        soundSource = 0;
     }
 };
 extern "C" void fn_802034b4(Pattern_338 *, Bolt *);
 extern "C" void fn_80201748(Plasma *p) {
     p->StopSound();
     p->kind = 6;
-    p->pattern = &p->x338;
-    fn_802034b4(&p->x338, p->bolt);
+    p->pattern = &p->linkPattern;
+    fn_802034b4(&p->linkPattern, p->bolt);
     p->count = 8;
 }

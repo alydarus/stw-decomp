@@ -1,15 +1,25 @@
-/* fn8020192cc @ 8020192c  EXACT GC/2.7 -O4,s -str pool (worker H3) */
+/* fn8020192cc @ 8020192c  EXACT GC/2.7 -O4,s -str pool (worker H3); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ffee8 constructs eight bolts at +0x14. 802034f0 decrements +0x4c per bolt.
+   80200268 skips a negative timer or the second flag at +0x50, cleared by 8020352c. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct BF8 { u8 b7 : 1; u8 b6 : 1; };
-s32 fn_8020192c(char *p) {
-    char *e;
+
+typedef struct {
+    char pad0[0x4c];
+    s32 timer;
+    u8 b7 : 1;
+    u8 hidden : 1;
+} Bolt;
+typedef struct {
+    char pad0[0x14];
+    Bolt bolt[8];
+} Plasma;
+
+s32 fn_8020192c(Plasma *p) {
     s32 i;
     for (i = 0; (u8)i < 8; i++) {
-        e = p + (u8)i * 0x54;
-        if (*(s32 *)(e + 0x60) < 0) {
-            *(s32 *)(e + 0x60) = 1000000;
-            ((struct BF8 *)(e + 0x64))->b6 = 1;
+        if (p->bolt[(u8)i].timer < 0) {
+            p->bolt[(u8)i].timer = 1000000;
+            p->bolt[(u8)i].hidden = 1;
             return i;
         }
     }

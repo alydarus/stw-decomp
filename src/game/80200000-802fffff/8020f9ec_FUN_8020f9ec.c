@@ -1,21 +1,34 @@
-/* FUN_8020f9ec @ 8020f9ec EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor: foreach + frees */
-#include "match/ctx.h"
-void fn_8020fadc(int);
-void fn_802c2f6c(int, int);
-void fn_80268d78(int);
-void fn_80210ff4(void);
-void fn_8020f9ec(char *p) {
+/* FUN_8020f9ec @ 8020f9ec EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor: foreach + frees; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80210da0 indexes +8 and removes from the live pointer list at +0xc using count +4.
+   8020fadc clears one such element and releases its effect handle. GC 802c2f6c is __destroy_new_array. */
+typedef struct O8020fadc O8020fadc;
+
+typedef struct {
+    char pad0[4];
+    int live;
+    O8020fadc *items;
+    O8020fadc **list;
+} Pool;
+
+void idx_8020fadc(O8020fadc *);
+void __dt__15Effect_802111b0Fv(void *, int);
+/* GC 802c2fb0..802c2fbc call the destructor with the element and -1.
+   DTORCALL_COMPLETE in MWCPlusLib.h uses an int argument. */
+void __destroy_new_array(void *, void (*)(void *, int));
+void fn_80268d78(void *);
+
+void fn_8020f9ec(Pool *p) {
     int i;
-    for (i = 0; i < *(int *)(p + 4); i++) {
-        fn_8020fadc(((int *)*(char **)(p + 0xc))[i]);
+    for (i = 0; i < p->live; i++) {
+        idx_8020fadc(p->list[i]);
     }
-    *(int *)(p + 4) = 0;
-    if (*(u32 *)(p + 8) != 0) {
-        fn_802c2f6c(*(u32 *)(p + 8), (int)fn_80210ff4);
-        *(int *)(p + 8) = 0;
+    p->live = 0;
+    if (p->items) {
+        __destroy_new_array(p->items, __dt__15Effect_802111b0Fv);
+        p->items = 0;
     }
-    if (*(u32 *)(p + 0xc) != 0) {
-        fn_80268d78(*(u32 *)(p + 0xc));
-        *(int *)(p + 0xc) = 0;
+    if (p->list) {
+        fn_80268d78(p->list);
+        p->list = 0;
     }
 }

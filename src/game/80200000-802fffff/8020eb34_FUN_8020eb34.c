@@ -1,7 +1,12 @@
-/* FUN_8020eb34 @ 8020eb34  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-M2C_UNK fn_80199f00(s32);
+/* FUN_8020eb34 @ 8020eb34  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8020e748 passes +0x10 to 80199fd4 and then to 8020ec04 as the particle pool. */
+typedef struct {
+    char pad0[0x10];
+    char pool[0x1c];
+} S8020e748;
 
-void fn_8020eb34(s32 arg0) {
-    fn_80199f00(arg0 + 0x10);
+void fn_80199f00(void *);
+
+void fn_8020eb34(S8020e748 *p) {
+    fn_80199f00(p->pool);
 }

@@ -1,24 +1,34 @@
-/* 80202f78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80202f78 */
+/* 80202f78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80202f78; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80200268 passes bolt +0x48 to 80200894 as scale and reduces the last segment offsets
+   when the high bit at +0x50 is set. 802014dc supplies beam endpoints. 8020304c decrements +0x4c.
+   The base scale at 8047dfbc (r2 - 0x4344) is 4.5f. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { char p[0x48]; float f48; int x4c; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; char p51[3]; } E;
+
+typedef struct {
+    char pad0[0x48];
+    f32 scale;
+    s32 timer;
+    u8 taper : 1;
+} Bolt;
+typedef struct { f32 x, y, z, w; } Vec4;
+
 extern int sda_m6630;
-extern float sda2_m4344;
-extern float fn_80206100(void *);
-extern void fn_80203088(void *, void *, void *, E *);
-void fn_80202f78(void *o, void *a, void *b, void *c, E *tab, u8 n) {
+float fn_80206100(void *);
+void fn_80203088(void *, const Vec4 *, const Vec4 *, Bolt *);
+
+void fn_80202f78(void *pattern, const Vec4 *left, const Vec4 *right, const Vec4 *end,
+                 Bolt *bolts, u8 count) {
     int i;
-    float k = sda2_m4344;
-    for (i = 0; i < n; i++) {
-        float r = fn_80206100(&sda_m6630);
-        E *e = &tab[i];
-        e->a = 1;
-        e->f48 = k + r;
-        e->x4c = 100000000;
+    for (i = 0; i < count; i++) {
+        float random = fn_80206100(&sda_m6630);
+        Bolt *bolt = &bolts[i];
+        bolt->taper = 1;
+        bolt->scale = 4.5f + random;
+        bolt->timer = 100000000;
         if (i % 2) {
-            fn_80203088(o, a, c, e);
+            fn_80203088(pattern, left, end, bolt);
         } else {
-            fn_80203088(o, b, c, e);
+            fn_80203088(pattern, right, end, bolt);
         }
     }
 }

@@ -1,4 +1,7 @@
-/* 80200560 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80200560 */
+/* 80200560 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80200560; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80337680 identifies plasma.cpp. 801ffee8 constructs eight 0x54-byte bolts at +0x14.
+   GC 80200268 passes one bolt. 80203088 copies the endpoints at +0x28/+0x38.
+   This routine takes end minus start and places start in the translation column. */
 //CPP
 #include "match/ctx.h"
 
@@ -24,11 +27,11 @@ static inline f32 My_sqrtf(f32 x) {
         switch (bits & 0x7f800000) {
         case 0x7f800000:
             if (bits & 0x7fffff) cls = 1;
-else cls = 2;
+            else cls = 2;
             break;
         case 0:
             if (bits & 0x7fffff) cls = 5;
-else cls = 3;
+            else cls = 3;
             break;
         default:
             cls = 4;
@@ -40,23 +43,22 @@ else cls = 3;
 }
 inline float D3::Len() const { return My_sqrtf(x * x + y * y + z * z); }
 typedef struct {
-f32 m[16];
+    f32 m[16];
 } M44;
-typedef struct {
-char p0[0x28];
-f32 x28, x2c, x30;
-char p34[4];
-f32 x38, x3c, x40;
-} C;
-extern "C" f32 fn_80200560(C *c, M44 *m);
-f32 fn_80200560(C *c, M44 *m) {
+struct Bolt {
+    char pad0[0x28];
+    f32 startX, startY, startZ, startW;
+    f32 endX, endY, endZ, endW;
+};
+extern "C" f32 fn_80200560(Bolt *bolt, M44 *m);
+f32 fn_80200560(Bolt *bolt, M44 *m) {
     f32 a;
     static char init;
     static M44 id;
     f32 dx, dy, dz, d, h, cs, sn, cy, sy, r;
     f32 px, py, pz;
     int i;
-    D3 d3(c->x38 - c->x28, c->x3c - c->x2c, c->x40 - c->x30);
+    D3 d3(bolt->endX - bolt->startX, bolt->endY - bolt->startY, bolt->endZ - bolt->startZ);
     dz = d3.z;
     dy = d3.y;
     dx = d3.x;
@@ -69,21 +71,21 @@ f32 fn_80200560(C *c, M44 *m) {
     sy = dx / h;
     if (!init) {
         id.m[0] = 1.0f;
-id.m[1] = 0.0f;
-id.m[2] = 0.0f;
-id.m[3] = 0.0f;
+        id.m[1] = 0.0f;
+        id.m[2] = 0.0f;
+        id.m[3] = 0.0f;
         id.m[4] = 0.0f;
-id.m[5] = 1.0f;
-id.m[6] = 0.0f;
-id.m[7] = 0.0f;
+        id.m[5] = 1.0f;
+        id.m[6] = 0.0f;
+        id.m[7] = 0.0f;
         id.m[8] = 0.0f;
-id.m[9] = 0.0f;
-id.m[10] = 1.0f;
-id.m[11] = 0.0f;
+        id.m[9] = 0.0f;
+        id.m[10] = 1.0f;
+        id.m[11] = 0.0f;
         id.m[12] = 0.0f;
-id.m[13] = 0.0f;
-id.m[14] = 0.0f;
-id.m[15] = 1.0f;
+        id.m[13] = 0.0f;
+        id.m[14] = 0.0f;
+        id.m[15] = 1.0f;
         init = 1;
     }
     *m = id;
@@ -97,9 +99,9 @@ id.m[15] = 1.0f;
         m->m[i] = a * cy + sy * m->m[8 + i];
         m->m[8 + i] = cy * m->m[8 + i] - a * sy;
     }
-    pz = c->x30;
-    py = c->x2c;
-    px = c->x28;
+    pz = bolt->startZ;
+    py = bolt->startY;
+    px = bolt->startX;
     m->m[3] = px;
     m->m[7] = py;
     m->m[11] = pz;

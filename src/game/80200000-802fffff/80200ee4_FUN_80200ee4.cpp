@@ -1,4 +1,7 @@
-/* 80200ee4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80200ee4 */
+/* 80200ee4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80200ee4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80337680 identifies plasma.cpp. 80200cf8 places the sound link at +0x73c.
+   80200dbc passes the +0x74c object position (+0x14) to 8018072c for the looping sound.
+   Pattern at +0x2b8. 802019e8 stores the unit used at 80201a4c. */
 //CPP
 #include "match/ctx.h"
 
@@ -54,7 +57,7 @@ struct Plasma {
     int kind;
     Bolt bolt[8];
     u8 count;
-    Pattern_2b8 x2b8;
+    Pattern_2b8 unitPattern;
     Pattern_2c4 x2c4;
     Pattern_2d4 x2d4;
     Pattern_300 x300;
@@ -64,10 +67,10 @@ struct Plasma {
     char p33c[0x3fc];
     Pattern *pattern;    /* the one in use */
     Link sound;
-    int x74c;
+    void *soundSource;
     void StopSound() {
         if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
-        x74c = 0;
+        soundSource = 0;
     }
 };
 struct CharacterSounds;
@@ -79,7 +82,7 @@ extern "C" void fn_80200ee4(Plasma *p, void *from) {
     p->StopSound();
     fn_80204340(&D_803af484, 24, sda_m7708);
     p->kind = 0;
-    p->pattern = &p->x2b8;
+    p->pattern = &p->unitPattern;
     p->count = 4;
-    fn_802019e8(&p->x2b8, from, p->bolt, p->count);
+    fn_802019e8(&p->unitPattern, from, p->bolt, p->count);
 }
