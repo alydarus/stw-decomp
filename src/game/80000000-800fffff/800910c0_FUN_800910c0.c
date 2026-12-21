@@ -1,9 +1,22 @@
-/* FUN_800910c0 @ 800910c0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800910c0 @ 800910c0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Queues the shown items for drawing unless the Spartan is turned to stone (vtable slot +0x64).
+   TheSpartanKind: 8005b5ac builds this class for character type 0 (CT_THE_SPARTAN) only, and its constructor 800910f0 loads
+   "DATA\CHR_MDLS\SPARTAN\".
+   stone: 8008e85c sets +0x4d when 8005c4a4 turns the kind to stone. */
 #include "match/ctx.h"
-M2C_UNK fn_800918ac(char *);
 
-void fn_800910c0(char *arg0) {
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x4D) == 0) {
-        fn_800918ac(arg0 + 0x58A8);
+typedef struct ItemList { char p0[0x2b8]; } ItemList;    /* constructor 8009171c */
+typedef struct {
+    char p0[0x4d];
+    u8 stone;
+    char p4e[0x58a8 - 0x4e];
+    ItemList items;
+} TheSpartanKind;
+
+void fn_800918ac(ItemList *);
+
+void fn_800910c0(TheSpartanKind *kind) {
+    if (kind->stone == 0) {
+        fn_800918ac(&kind->items);
     }
 }

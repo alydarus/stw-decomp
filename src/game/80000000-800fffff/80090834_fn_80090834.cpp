@@ -1,33 +1,41 @@
-/* fn_80090834 @ 80090834  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.2 Astra)
+/* fn_80090834 @ 80090834  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    GC 0x80081bd4..0x80081be8 passes a separate three-float stack copy and tests the low byte of the result.
-   The three dot products project the translated point onto the axes at +0x80, +0x98 and +0x8c. */
+   Returns 1 when the point is outside the view frustum: its depth along forward against the near and far limits, then
+   its offset along right and up, divided by the depth, against the slopes.
+   Frustum: the caller passes 0x803848e8, the object 8008f2e0 fills; field names are the ones of that source. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
-typedef struct { char p0[0x80]; Vec3 x80, x8c, x98, xa4; f32 xb0, xb4, xb8, xbc, xc0, xc4; } O;
 
-static inline f32 dot_80090834(const Vec3 &a, const Vec3 &b)
+typedef struct {
+    char p0[0x80];
+    Vec3 forward, up, right, eye;
+    f32 nearLimit, farLimit;
+    f32 negativeHorizontalSlope, horizontalSlope, negativeVerticalSlope, verticalSlope;
+} Frustum;
+
+static inline f32 Dot(const Vec3 &a, const Vec3 &b)
 {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-extern "C" u8 fn_80090834(O *o, Vec3 p)
+extern "C" u8 fn_80090834(Frustum *frustum, Vec3 p)
 {
-    f32 d;
-    f32 t;
+    f32 depth;
+    f32 slope;
 
-    p.x -= o->xa4.x;
-    p.y -= o->xa4.y;
-    p.z -= o->xa4.z;
-    d = dot_80090834(o->x80, p);
-    if (d < o->xb0 || d > o->xb4) {
+    p.x -= frustum->eye.x;
+    p.y -= frustum->eye.y;
+    p.z -= frustum->eye.z;
+    depth = Dot(frustum->forward, p);
+    if (depth < frustum->nearLimit || depth > frustum->farLimit) {
         return 1;
     }
-    t = dot_80090834(o->x98, p) / d;
-    if (t < o->xb8 || t > o->xbc) {
+    slope = Dot(frustum->right, p) / depth;
+    if (slope < frustum->negativeHorizontalSlope || slope > frustum->horizontalSlope) {
         return 1;
     }
-    t = dot_80090834(o->x8c, p) / d;
-    if (t < o->xc0 || t > o->xc4) {
+    slope = Dot(frustum->up, p) / depth;
+    if (slope < frustum->negativeVerticalSlope || slope > frustum->verticalSlope) {
         return 1;
     }
     return 0;

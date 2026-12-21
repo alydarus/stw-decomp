@@ -1,0 +1,113 @@
+/* CrassusKind_dtor @ 800930e0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800930e0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Destructor (vtable slot +0x44): sets the tables of the class, frees the meshes, destroys the members and the base class
+   and frees the object when the second argument asks for it.
+   CrassusKind: 8005b5ac builds this class for character type 0x10 (CT_CRASSUS) only, and its constructor 80092bc4 loads
+   from "DATA\CHR_MDLS\CRASSUS\". */
+#include "match/ctx.h"
+
+typedef struct { f32 m[4][4]; } Mtx44;
+
+typedef struct Character Character;
+
+/* base class of all kinds, constructor 8008e79c; stone: set by 8008e85c when 8005c4a4 turns the kind to stone */
+typedef struct {
+    void *skeletons[10];
+    u8 skeleton_count;
+    char p29[3];
+    char *interfaces[5];
+    f32 size[3];
+    u8 x4c, stone;
+    char *vtable;
+} CharacterKind;
+
+/* the meshes of one weapon, named after the files the constructors load ("standard", "shiney", "metallic", "shadow") */
+typedef struct { u16 count, x2; u32 x4[0x85]; } SkinMesh;    /* 0x218 bytes, see 8020c844 */
+typedef struct {
+    u8 on;
+    SkinMesh standard, shiney, metallic, second;
+    u8 gloss;
+    SkinMesh shadow;
+} ModelSet;
+
+/* a model queued for drawing (800808b8 takes value and list; 80080474 draws it with colour and matrix) */
+typedef struct { u8 r, g, b, a; } Colour;
+typedef struct {
+    int value, list;
+    char *vtable;
+    Colour colour;
+    u8 x10;
+    Mtx44 matrix;
+} Entry_800640a4;
+
+/* base class of the kinds with one character, constructor 80097b68, vtable 0x8031b168 */
+typedef struct {
+    CharacterKind base;
+    char p54[0xf44 - 0x54];
+    int type, xf48;
+    char pf4c[0xf58 - 0xf4c];
+    Character *character;
+} Kind_8031B168;
+
+/* vtable 0x8031b648, 0x24b4 bytes */
+typedef struct {
+    Kind_8031B168 single;
+    ModelSet shield;    /* "shield\variation_2\" */
+    ModelSet sword;     /* "sword\variation_2\" */
+    u8 show_item;
+    Entry_800640a4 item;
+} CrassusKind;
+
+/* the class table and the five interface tables behind it */
+static inline void SetVtable(CharacterKind *kind, char *vtable) {
+    kind->vtable = vtable;
+    kind->interfaces[0] = vtable + 8;
+    kind->interfaces[1] = vtable + 0x14;
+    kind->interfaces[2] = vtable + 0x20;
+    kind->interfaces[3] = vtable + 0x2c;
+    kind->interfaces[4] = vtable + 0x38;
+}
+
+extern char D_8031b648[];                  /* class table of CrassusKind */
+extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
+extern void fn_8020da30(SkinMesh *);       /* frees a mesh */
+extern void fn_8020d9e8(SkinMesh *, int);  /* its destructor */
+extern void fn_80268d78(void *);           /* operator delete */
+extern void fn_80097df8(Kind_8031B168 *, int);    /* ~Kind_8031B168 */
+
+CrassusKind *CrassusKind_dtor(CrassusKind *kind, short release) {
+    SkinMesh *sword_shadow, *sword_second, *shield_shadow, *shield_second;
+    if (kind != 0) {
+        SetVtable(&kind->single.base, D_8031b648);
+        fn_8020da30(&kind->shield.standard);
+        fn_8020da30(&kind->shield.shiney);
+        fn_8020da30(&kind->shield.metallic);
+        fn_8020da30(shield_shadow = &kind->shield.shadow);
+        fn_8020da30(shield_second = &kind->shield.second);
+        fn_8020da30(&kind->sword.standard);
+        fn_8020da30(&kind->sword.shiney);
+        fn_8020da30(&kind->sword.metallic);
+        fn_8020da30(sword_shadow = &kind->sword.shadow);
+        fn_8020da30(sword_second = &kind->sword.second);
+        if (&kind->item != 0) {
+            kind->item.vtable = D_80316cd0;
+            if (&kind->item != 0) kind->item.vtable = D_80316cc4;
+        }
+        if (&kind->sword != 0) {
+            if (sword_shadow != 0) fn_8020d9e8(sword_shadow, -1);
+            if (sword_second != 0) fn_8020d9e8(sword_second, -1);
+            fn_8020d9e8(&kind->sword.metallic, -1);
+            fn_8020d9e8(&kind->sword.shiney, -1);
+            fn_8020d9e8(&kind->sword.standard, -1);
+        }
+        if (&kind->shield != 0) {
+            if (shield_shadow != 0) fn_8020d9e8(shield_shadow, -1);
+            if (shield_second != 0) fn_8020d9e8(shield_second, -1);
+            fn_8020d9e8(&kind->shield.metallic, -1);
+            fn_8020d9e8(&kind->shield.shiney, -1);
+            fn_8020d9e8(&kind->shield.standard, -1);
+        }
+        fn_80097df8(&kind->single, 0);
+        if (release > 0) fn_80268d78(kind);
+    }
+    return kind;
+}

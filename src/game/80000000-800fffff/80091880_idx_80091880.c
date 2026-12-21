@@ -1,20 +1,21 @@
-/* idx_80091880 @ 80091880  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
- * Clears the eight bytes at +0x2a8, then the byte at +0x4.
+/* idx_80091880 @ 80091880  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Clears the eight "shown" bytes that fn_80091778 sets, and the byte that says any item is shown.
+ * ItemList: constructor 8009171c.
  * Written from the binary; the counted byte loop is the one of 80056a10 (e42a817). */
 #include "match/ctx.h"
 
 typedef struct {
     char p0[4];
-    u8 x4;
+    u8 any_shown;
     char p5[0x2a8 - 5];
-    u8 x2a8[8];
-} O80091880;
+    u8 shown[8];
+} ItemList;
 
-void idx_80091880(O80091880 *o) {
+void idx_80091880(ItemList *list) {
     int i;
 
     for (i = 0; i < 8; i++) {
-        o->x2a8[i] = 0;
+        list->shown[i] = 0;
     }
-    o->x4 = 0;
+    list->any_shown = 0;
 }
