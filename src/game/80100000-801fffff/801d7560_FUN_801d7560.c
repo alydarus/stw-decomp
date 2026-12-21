@@ -1,10 +1,25 @@
-/* FUN_801d7560 @ 801d7560  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d7560 @ 801d7560  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * character_generated.h and gc_types.h put activity at +0x24c and its id at +8.
+ * GC 80239188 follows the owner at +4 to anim_id. GC 801d6ae8 tests the low byte of this result. */
 #include "match/ctx.h"
-s32 fn_80239188(char *);
 
-s32 fn_801d7560(char *arg0, char *arg1) {
-    if ((s32) M2C_FIELD(arg1, s32 *, 0x254) != 0x3B) {
+typedef struct Activity {
+    u8 flags;
+    char p1[7];
+    int id;
+} Activity;
+
+typedef struct Character {
+    char p0[0x24c];
+    Activity activity;
+} Character;
+
+s32 fn_80239188(const Activity *);
+
+s32 fn_801d7560(void *unused, Character *character)
+{
+    if (character->activity.id != 0x3b) {
         return 0;
     }
-    return fn_80239188(arg1 + 0x24C);
+    return fn_80239188(&character->activity);
 }

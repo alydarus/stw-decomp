@@ -1,26 +1,36 @@
-/* FUN_801d6ae8 @ 801d6ae8  EXACT with GC/2.7 -O4,s (variant base-np) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d6ae8 @ 801d6ae8  EXACT with GC/2.7 -O4,s (variant base-np) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d69d4 passes both characters, including the first to 801d7560 in r4.
+ * The low byte of each activity test is checked here. See character_generated.h for char_type and pos_y. */
 #include "match/ctx.h"
-u8 fn_801d7528();
-u8 fn_801d7560();
 
-char *fn_801d6ae8(s32 arg0, char *arg1, char *arg2) {
-    char *var_r31;
+typedef struct Character {
+    char p0[0x18];
+    f32 pos_y;
+    char p1c[0xc4 - 0x1c];
+    int char_type;
+} Character;
 
-    var_r31 = NULL;
-    if ((fn_801d7560() == 0) && (fn_801d7560(arg0, arg2) == 0)) {
-        if ((s32) M2C_FIELD(arg1, s32 *, 0xC4) == 0) {
-            if (fn_801d7528(arg0, arg2) == 0) {
-                var_r31 = arg2;
+u8 fn_801d7528(void *, Character *);
+u8 fn_801d7560(void *, Character *);
+
+Character *fn_801d6ae8(void *ladder, Character *a, Character *b)
+{
+    Character *selected = NULL;
+
+    if (!fn_801d7560(ladder, a) && !fn_801d7560(ladder, b)) {
+        if (a->char_type == 0) {
+            if (!fn_801d7528(ladder, b)) {
+                selected = b;
             }
-        } else if ((s32) M2C_FIELD(arg2, s32 *, 0xC4) == 0) {
-            if (fn_801d7528(arg0, arg1) == 0) {
-                var_r31 = arg1;
+        } else if (b->char_type == 0) {
+            if (!fn_801d7528(ladder, a)) {
+                selected = a;
             }
-        } else if (M2C_FIELD(arg1, f32 *, 0x18) > M2C_FIELD(arg2, f32 *, 0x18)) {
-            var_r31 = arg2;
+        } else if (a->pos_y > b->pos_y) {
+            selected = b;
         } else {
-            var_r31 = arg1;
+            selected = a;
         }
     }
-    return var_r31;
+    return selected;
 }

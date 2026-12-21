@@ -1,34 +1,67 @@
-/* 801d7034 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d7034 */
+/* 801d7034 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d7034; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d75e4 walks the 12-byte ladder users at +0xa4. GC 801d71ac sets the second
+ * character and flag passed to 801d729c as 'up' by 801d7034. GC 801d67f8 sets the used bit.
+ * See character_generated.h and gc_types.h for activity and id. GC 801d708c tests a byte. GC 801d7110 narrows up to u8. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { char p[0x24c]; char x24c[8]; int x254; } E;
-typedef struct { E *e; void *p; F8 f; } R;
-typedef struct { char p[0xa4]; R *xa4; char pa8[4]; unsigned xac; } O;
-extern u8 fn_80239250(void *);
-extern void fn_801d7140(O *, E *, void *, unsigned);
-extern void fn_801d72d0(O *, E *);
-extern void fn_801d729c(O *, void *, E *, u8);
-static inline u8 get(R *r, E **e) {
-    if (!r->f.a1) return 0;
-    *e = r->e;
+
+typedef struct Activity {
+    char p0[8];
+    int id;
+} Activity;
+
+typedef struct Character {
+    char p0[0x24c];
+    Activity activity;
+} Character;
+
+typedef struct LadderUser {
+    Character *character;
+    Character *other;
+    u8 up : 1, used : 1, : 6;
+} LadderUser;
+
+typedef struct Ladder {
+    char p0[0xa4];
+    LadderUser *users;
+    u32 capacity, count;
+} Ladder;
+
+static inline u8 get(LadderUser *user, Character **out)
+{
+    if (!user->used) {
+        return 0;
+    }
+    *out = user->character;
     return 1;
 }
-void fn_801d7034(O *o) {
-    unsigned i;
-    E *e;
-    for (i = 0; i < o->xac; i++) {
-        if (get(&o->xa4[i], &e)) {
-            void *q = e->x24c;
-            if (fn_80239250(q)) fn_801d7140(o, e, q, i);
-            else fn_801d72d0(o, e);
+
+extern u8 fn_80239250(const Activity *);
+extern int fn_801d7140(Ladder *, Character *, Activity *, u32);
+extern int fn_801d72d0(Ladder *, Character *);
+extern int fn_801d729c(Ladder *, Character *, Character *, u8);
+
+void fn_801d7034(Ladder *ladder)
+{
+    u32 i;
+    Character *character;
+
+    for (i = 0; i < ladder->count; i++) {
+        if (get(&ladder->users[i], &character)) {
+            Activity *activity = &character->activity;
+            if (fn_80239250(activity)) {
+                fn_801d7140(ladder, character, activity, i);
+            } else {
+                fn_801d72d0(ladder, character);
+            }
         }
     }
     {
-        unsigned k;
-        for (k = 0; k < o->xac; k++) {
-            R *r = &o->xa4[k];
-            if (r->e->x254 == 0x3b && r->p != 0) fn_801d729c(o, r->p, r->e, r->f.a0 != 0);
+        u32 j;
+        for (j = 0; j < ladder->count; j++) {
+            LadderUser *user = &ladder->users[j];
+            if (user->character->activity.id == 0x3b && user->other) {
+                fn_801d729c(ladder, user->other, user->character, user->up != 0);
+            }
         }
     }
 }

@@ -1,20 +1,45 @@
-/* 801d8854 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d8854 */
+/* 801d8854 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d8854; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d8698 passes the navigator target, and 801d8994 passes owner +0x2d8
+ * to WalkTo::Step (800ed4c0, action and state). GC 801d88e0 counts down +0x60
+ * using the same frame delta. GC 801d88a8 calls Rng_float (80206100).
+ * GC 801d8670..84 selects target tracking (801d8698) when +0x54 is set,
+ * otherwise the walk update (801d88e0). GC 801d88a4 switches back to walking. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-extern float D_80360434[]; extern char sda13_m6630;
-extern float fn_80206100(void *);
-typedef struct { char p[0x2d8]; int a, b; } T;
-typedef struct { char p[0x20]; T *x20; char q[0x30]; u8 b54; char r[7]; float f5c, f60; } O;
-void fn_801d8854(O *o, unsigned r4) {
-    if (r4 == 0) {
-        o->f5c = o->f5c - D_80360434[1];
-        if (o->f5c <= 0.0f) {
-            T *t;
-            o->b54 = 0;
-            o->f60 = 1.0f + fn_80206100(&sda13_m6630);
-            t = o->x20;
-            t->a = 211;
-            t->b = 0;
+
+typedef struct WalkTo {
+    int action;
+    int state;
+} WalkTo;
+
+typedef struct Character {
+    char p0[0x2d8];
+    WalkTo walker;
+} Character;
+
+typedef struct Order {
+    char p0[0x20];
+    Character *owner;
+    char p24[0x54 - 0x24];
+    u8 track_target;
+    char p55[0x5c - 0x55];
+    f32 timer, delay;
+} Order;
+
+extern f32 D_80360434[];
+extern s32 D_80479650;
+extern f32 Rng_float(s32 *);
+
+void fn_801d8854(Order *order, void *target)
+{
+    if (!target) {
+        order->timer -= D_80360434[1];
+        if (order->timer <= 0.0f) {
+            Character *owner;
+            order->track_target = 0;
+            order->delay = 1.0f + Rng_float(&D_80479650);
+            owner = order->owner;
+            owner->walker.action = 211;
+            owner->walker.state = 0;
         }
     }
 }

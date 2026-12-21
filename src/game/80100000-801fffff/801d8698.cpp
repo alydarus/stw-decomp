@@ -1,37 +1,69 @@
-/* 801d8698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d8698 */
-//CPP
+/* 801d8698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d8698; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801dfcc8 uses the same navigator (+0x104), target (+0x2c), handle flag
+ * (+0x3c, 0x08) and handle (+0x98, checked against uid at 80125bb8..c0). GC 801d87f4
+ * queues the combat manager. See character_generated.h for combat_mgr at +0x548.
+ * GC 801d86e8 and 801d8748 load slot +0xb0 (s42). GC 801d8a18 checks the state
+ * at +0x78. GC 801d870c calls near2_801d878c.
+ * GC 801d86e4..f0 and 801d8744..50 dispatch through the lookup result without a null check. */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void *v42(); };
-typedef struct { char p[0x2c]; void *x2c; char p30[0xc]; struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } f3c; char p3d[0x98 - 0x3d]; void *x98; } X;
-typedef struct { char p[0x104]; X *x104; } R;
-typedef struct { char p[0x548]; R *x548; } Q;
-typedef struct { char p[0x20]; Q *x20; char p24[0x6c - 0x24]; void *x6c; char p70[8]; int x78; } O;
+#include "match/N1/vt.h"
+
+struct Navigator {
+    char p0[0x2c];
+    void *target;
+    char p30[0x3c - 0x30];
+    u8 : 4, by_handle : 1, : 3;
+    char p3d[0x98 - 0x3d];
+    u32 handle;
+};
+
+struct CombatManager {
+    u8 queued;
+    CombatManager *next;
+    char p8[0x104 - 8];
+    Navigator *navigator;
+};
+
 extern "C" char D_8035b330[];
-extern "C" Obj *fn_8006a218(void *, void *);
-extern "C" void fn_801d878c(O *, void *);
-extern "C" void fn_801d87f4(O *, R *);
-extern "C" void fn_801d8854(O *, void *);
-static inline void *get(X *x) {
-    if (x->f3c.e) {
-        if (x->x98) {
-            Obj *b = fn_8006a218(D_8035b330, x->x98);
-            return b->v42();
+extern "C" VO *fn_8006a218(void *, u32);
+
+static inline void *get_target(Navigator *nav)
+{
+    if (nav->by_handle) {
+        if (nav->handle) {
+            return fn_8006a218(D_8035b330, nav->handle)->s42();
         }
         return 0;
     }
-    return x->x2c;
+    return nav->target;
 }
-extern "C" void fn_801d8698(O *o) {
-    R *r;
-    o->x78 = 1;
-    r = o->x20->x548;
-    fn_801d878c(o, get(r->x104));
-    fn_801d87f4(o, r);
-    {
-        void *v = get(r->x104);
-        fn_801d8854(o, v);
-        o->x6c = v;
-    }
+
+struct Character {
+    char p0[0x548];
+    CombatManager *combat_mgr;
+};
+
+struct Order {
+    char p0[0x20];
+    Character *owner;
+    char p24[0x6c - 0x24];
+    void *target;
+    char p70[8];
+    int state;
+};
+
+extern "C" void near2_801d878c(Order *, void *);
+extern "C" void fn_801d87f4(Order *, CombatManager *);
+extern "C" void fn_801d8854(Order *, void *);
+
+extern "C" void fn_801d8698(Order *order)
+{
+    order->state = 1;
+    CombatManager *manager = order->owner->combat_mgr;
+    near2_801d878c(order, get_target(manager->navigator));
+    fn_801d87f4(order, manager);
+    void *target = get_target(manager->navigator);
+    fn_801d8854(order, target);
+    order->target = target;
 }

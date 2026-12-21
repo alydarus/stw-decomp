@@ -1,18 +1,48 @@
-/* ctor_gen2_801dc46c @ 801dc46c  EXACT GC/2.7 -O4,s -str pool (ctor_gen2) - worker B */
+/* ctor_gen2_801dc46c @ 801dc46c  EXACT GC/2.7 -O4,s -str pool (ctor_gen2) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80025c84 is the base Reaction destructor. See gc_types.h for owner and vtbl,
+ * character_generated.h for the flag bytes and health, and character_hit_800468e0.h
+ * for attack_state (+0x310 + 0x38). Bit names give the GC masks. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct B235 { char pad[565]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B5d0 { char pad[1488]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
+
+typedef struct Bits {
+    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
+} Bits;
+
+typedef struct Health {
+    char p0[0x38];
+    int attack_state;
+} Health;
+
+typedef struct Character {
+    char p0[0x233];
+    Bits flags233, flags234, flags235;
+    char p236[0x310 - 0x236];
+    Health health;
+    char p34c[0x5d0 - 0x34c];
+    Bits flags5d0;
+} Character;
+
+typedef struct Reaction {
+    char p0[4];
+    Character *owner;
+    int id;
+    void *vtbl;
+} Reaction;
+
 extern char D_80331724[];
-void fn_80025c84(char *, int);
-char *fn_801dc46c(char *p) {
-    if (p != 0) {
-        *(char **)(p + 12) = D_80331724;
-        *(s32 *)(*(char **)(p + 4) + 840) = 0;
-        ((struct B235 *)*(char **)(p + 4))->a4 = 0;
-        { struct B5d0 *q_ = (struct B5d0 *)*(char **)(p + 4); q_->a7 = q_->a5 = q_->a6 = 0; }
-        ((struct B5d0 *)*(char **)(p + 4))->a4 = 0;
-        fn_80025c84(p, 0);
+void fn_80025c84(Reaction *, int);
+
+Reaction *fn_801dc46c(Reaction *reaction)
+{
+    if (reaction) {
+        Character *owner;
+        reaction->vtbl = D_80331724;
+        reaction->owner->health.attack_state = 0;
+        reaction->owner->flags235.b08 = 0;
+        owner = reaction->owner;
+        owner->flags5d0.b01 = owner->flags5d0.b04 = owner->flags5d0.b02 = 0;
+        reaction->owner->flags5d0.b08 = 0;
+        fn_80025c84(reaction, 0);
     }
-    return p;
+    return reaction;
 }

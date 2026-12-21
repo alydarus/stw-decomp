@@ -1,21 +1,39 @@
-/* ctor_gen_801cb9a4 @ 801cb9a4  EXACT GC/2.7 -O4,s -str pool (ctor_gen) - worker B */
+/* ctor_gen_801cb9a4 @ 801cb9a4  EXACT GC/2.7 -O4,s -str pool (ctor_gen) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801cb7d8 installs D_8032FED8 on the Activity. See gc_types.h for owner and vtbl,
+ * character_generated.h for flags233, flags234, flags236 and flags5d0. GC 80022bbc clears owner state. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct B233 { char pad[563]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B234 { char pad[564]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B236 { char pad[566]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B5d0 { char pad[1488]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
+
+typedef struct Bits {
+    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
+} Bits;
+
+typedef struct Character {
+    char p0[0x233];
+    Bits flags233, flags234, flags235, flags236;
+    char p237[0x5d0 - 0x237];
+    Bits flags5d0;
+} Character;
+
+typedef struct Activity {
+    char p0[4];
+    Character *owner;
+    int id;
+    void *vtbl;
+} Activity;
+
 extern char D_8032FED8[];
-void fn_80022bbc(char *, int);
-char *fn_801cb9a4(char *p) {
-    if (p != 0) {
-        *(char **)(p + 12) = D_8032FED8;
-        ((struct B236 *)*(char **)(p + 4))->a5 = 0;
-        ((struct B236 *)*(char **)(p + 4))->a2 = 1;
-        ((struct B5d0 *)*(char **)(p + 4))->a3 = 0;
-        ((struct B233 *)*(char **)(p + 4))->a6 = 1;
-        ((struct B234 *)*(char **)(p + 4))->a0 = 0;
-        fn_80022bbc(p, 0);
+void fn_80022bbc(Activity *, int);
+
+Activity *fn_801cb9a4(Activity *activity)
+{
+    if (activity) {
+        activity->vtbl = D_8032FED8;
+        activity->owner->flags236.b04 = 0;
+        activity->owner->flags236.b20 = 1;
+        activity->owner->flags5d0.b10 = 0;
+        activity->owner->flags233.b02 = 1;
+        activity->owner->flags234.b80 = 0;
+        fn_80022bbc(activity, 0);
     }
-    return p;
+    return activity;
 }

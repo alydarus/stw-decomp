@@ -1,74 +1,120 @@
-/* 801db5b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801db5b0 */
+/* 801db5b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801db5b0; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801dd75c uses the same Attack states, target uid check, swing bit and Move
+ * timing (wind +0x32, hold +0x33, length +0x38). See character_generated.h for
+ * animation time, id and skeleton. skeleton_generated.h gives 0x184 anim_data entries
+ * and identifies the low seven bits at +0x30 as the format.
+ * GC 801dd75c clears the same three bits at +0x5d0. DOL r2-0x4bb0 = 0.05f,
+ * r2-0x4ba0 = 0.6f. Character +0x5f4 is weapon_kind (character_generated.h).
+ * GC 801db5f0..600 indexes anim_data directly with anim_id, without a bounds check. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct C { char p[0x30]; u8 h : 1; u8 lo : 7; char p31; u8 x32; u8 x33; char p34[4]; float x38; } C;
-typedef struct L { char p[0xc]; C *arr[1]; } L;
-typedef struct O {
-    char p[0x188]; L *x188; char p18c[0xc]; float x198; char p19c[0x10]; int x1ac; char p1b0[0x420];
-    u8 g7 : 1; u8 g6 : 1; u8 g5 : 1; u8 g4 : 1; u8 g3 : 1; u8 g2 : 1; u8 g1 : 1; u8 g0 : 1;
-    char p5d1[0x23]; int x5f4;
-} O;
-typedef struct U { char p[6]; u16 x6; } U;
-typedef struct T {
-    u16 b15 : 1; u16 b14 : 1; u16 b13 : 1; u16 b12 : 3; u16 state : 4; u16 rest : 6;
-    char p2[2]; O *x4; char p8[0x10]; U *x18; u32 x1c; char p20[0x1a];
-    u8 a7 : 1; u8 a6 : 1; u8 a5 : 1; u8 a4 : 1; u8 a3 : 1; u8 a2 : 1; u8 a1 : 1; u8 a0 : 1;
-    u8 x3b;
-} T;
-extern float sda2_m4bb0, sda2_m4ba0;
-extern void fn_80025f8c(T *);
-extern void fn_801db824(T *);
-extern void fn_801db8bc(T *);
-extern void fn_80025504(T *);
-extern void fn_8002312c(T *);
-extern void fn_80023bec(T *);
-extern void fn_80025044(T *);
-extern void fn_801dbb80(T *, int);
-extern void fn_80023c28(T *);
-extern void fn_80023c68(T *);
-void fn_801db5b0(T *t) {
-    C *c;
-    if (t->x18 && t->x1c != t->x18->x6) t->x18 = 0;
-    c = t->x4->x188->arr[t->x4->x1ac];
-    fn_80025f8c(t);
-    switch (t->state) {
+
+typedef struct Move {
+    char p0[0x30];
+    u8 : 1, format : 7;
+    char p31;
+    u8 wind, hold;
+    char p34[4];
+    f32 length;
+} Move;
+
+typedef struct Skeleton {
+    char p0[0xc];
+    Move *anim_data[0x184];
+} Skeleton;
+
+typedef struct Character {
+    char p0[0x188];
+    Skeleton *skeleton;
+    char p18c[0x198 - 0x18c];
+    f32 anim_time;
+    char p19c[0x1ac - 0x19c];
+    int anim_id;
+    char p1b0[0x5d0 - 0x1b0];
+    u8 : 5, b04 : 1, b02 : 1, b01 : 1;
+    char p5d1[0x5f4 - 0x5d1];
+    int weapon_kind;
+} Character;
+
+typedef struct Tag {
+    char p0[6];
+    u16 uid;
+} Tag;
+
+typedef struct Attack {
+    u16 : 1, done : 1, cancel : 1, : 3, state : 4, : 6;
+    char p2[2];
+    Character *owner;
+    char p8[0x18 - 8];
+    Tag *target;
+    u32 target_id;
+    char p20[0x3a - 0x20];
+    u8 swing : 1, : 7;
+    u8 ticks;
+} Attack;
+
+void fn_80025f8c(Attack *);
+void fn_801db824(Attack *);
+void fn_801db8bc(Attack *);
+void fn_80025504(Attack *);
+void fn_8002312c(Attack *);
+void fn_80023bec(Attack *);
+void fn_80025044(Attack *);
+void fn_801dbb80(Attack *, int);
+void fn_80023c28(Attack *);
+void fn_80023c68(Attack *);
+
+void fn_801db5b0(Attack *attack)
+{
+    Move *move;
+
+    if (attack->target && attack->target_id != attack->target->uid) {
+        attack->target = NULL;
+    }
+    move = attack->owner->skeleton->anim_data[attack->owner->anim_id];
+    fn_80025f8c(attack);
+    switch (attack->state) {
     case 0:
-        fn_801db824(t);
+        fn_801db824(attack);
         break;
     case 1:
-        fn_801db8bc(t);
+        fn_801db8bc(attack);
         break;
     case 2:
-        fn_80025504(t);
-        if (t->a7) fn_8002312c(t);
-        if (t->x4->x198 >= sda2_m4bb0 * (float)c->x32) {
-            fn_80023bec(t);
-            fn_80025044(t);
+        fn_80025504(attack);
+        if (attack->swing) {
+            fn_8002312c(attack);
+        }
+        if (attack->owner->anim_time >= 0.05f * (f32)move->wind) {
+            fn_80023bec(attack);
+            fn_80025044(attack);
         }
         break;
     case 3:
-        if (t->a7 && t->state == 3) fn_8002312c(t);
-        fn_801dbb80(t, 0);
-        if (t->x4->x198 >= c->x38) fn_80023c28(t);
+        if (attack->swing && attack->state == 3) {
+            fn_8002312c(attack);
+        }
+        fn_801dbb80(attack, 0);
+        if (attack->owner->anim_time >= move->length) {
+            fn_80023c28(attack);
+        }
         break;
     case 4:
-        if (t->x4->x198 >= sda2_m4bb0 * (float)c->x33) {
-            O *o = t->x4;
-            o->g0 = o->g2 = o->g1 = 0;
-            fn_80023c68(t);
+        if (attack->owner->anim_time >= 0.05f * (f32)move->hold) {
+            Character *owner = attack->owner;
+            owner->b01 = owner->b04 = owner->b02 = 0;
+            fn_80023c68(attack);
         }
         break;
     case 5:
-        if (c->lo == 1 && t->x4->x5f4 != 2 && t->x4->x198 >= sda2_m4bb0 * (float)c->x33 + sda2_m4ba0) {
-            t->b14 = 1;
+        if (move->format == 1 && attack->owner->weapon_kind != 2 &&
+            attack->owner->anim_time >= 0.05f * (f32)move->hold + 0.6f) {
+            attack->done = 1;
         }
         break;
     case 6:
-        if (++t->x3b > 3) {
-            t->b13 = 1;
-            t->b14 = 1;
+        if (++attack->ticks > 3) {
+            attack->cancel = 1;
+            attack->done = 1;
         }
         break;
     case 7:

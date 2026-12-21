@@ -1,63 +1,110 @@
-/* 801df3cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801df3cc */
-//CPP
+/* 801df3cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801df3cc; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801dd75c uses the same Attack states, target uid check, swing bit and Move
+ * timing (wind +0x32, hold +0x33, length +0x38). See character_generated.h for
+ * animation time, id and skeleton. skeleton_generated.h gives 0x184 anim_data entries
+ * and identifies the low seven bits at +0x30 as the format.
+ * GC 801dd75c also reads the current move through cur_move before dispatch.
+ * GC 801df40c..24 uses anim_id directly as an unchecked anim_data index. */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct C { char p[0x30]; u8 h30 : 1, x30 : 7; char p31; u8 x32; u8 x33; char p34[4]; float x38; };
-struct L { char p[0xc]; C *arr[1]; };
-struct O { char p[0x188]; L *x188; char p18c[0x198 - 0x18c]; float x198; char p19c[0x1ac - 0x19c]; int x1ac; };
-struct E { char p[6]; u16 x6; };
-struct T {
-    u16 b15 : 1; u16 b14 : 1; u16 b13 : 1; u16 b12 : 3; u16 state : 4; u16 rest : 6;
-    char p2[2]; O *x4; char p8[0x10]; E *x18; u32 x1c; char p20[0x1a];
-    F8 f3a;
-};
+typedef struct Move {
+    char p0[0x30];
+    u8 : 1, format : 7;
+    char p31;
+    u8 wind, hold;
+    char p34[4];
+    f32 length;
+} Move;
+
+typedef struct Skeleton {
+    char p0[0xc];
+    Move *anim_data[0x184];
+} Skeleton;
+
+typedef struct Character {
+    char p0[0x188];
+    Skeleton *skeleton;
+    char p18c[0x198 - 0x18c];
+    f32 anim_time;
+    char p19c[0x1ac - 0x19c];
+    int anim_id;
+} Character;
+
+typedef struct Tag {
+    char p0[6];
+    u16 uid;
+} Tag;
+
+typedef struct Attack {
+    u16 : 1, done : 1, cancel : 1, : 3, state : 4, : 6;
+    char p2[2];
+    Character *owner;
+    char p8[0x18 - 8];
+    Tag *target;
+    u32 target_id;
+    char p20[0x3a - 0x20];
+    u8 swing : 1, : 7;
+} Attack;
+
 extern "C" {
-void fn_80023c68(T *);
-void fn_8002312c(T *);
-void fn_80023bec(T *);
-void fn_80023c28(T *);
-void fn_80025044(T *);
-void fn_80025504(T *);
-void fn_801df59c(T *);
+void fn_80023c68(Attack *);
+void fn_8002312c(Attack *);
+void fn_80023bec(Attack *);
+void fn_80023c28(Attack *);
+void fn_80025044(Attack *);
+void fn_80025504(Attack *);
+void fn_801df59c(Attack *);
 }
-static inline C *cur(O *o) { return o->x188->arr[o->x1ac]; }
-extern "C" void fn_801df3cc(T *t) {
-    C *c;
-    O *o;
-    if (t->x18 && t->x1c != t->x18->x6) t->x18 = 0;
-    o = t->x4;
-    c = cur(o);
-    switch (t->state) {
+
+static inline Move *cur_move(Character *owner)
+{
+    return owner->skeleton->anim_data[owner->anim_id];
+}
+
+extern "C" void fn_801df3cc(Attack *attack)
+{
+    Move *move;
+    Character *owner;
+
+    if (attack->target && attack->target_id != attack->target->uid) {
+        attack->target = 0;
+    }
+    owner = attack->owner;
+    move = cur_move(owner);
+
+    switch (attack->state) {
     case 2:
-        fn_80025504(t);
-        if (t->f3a.a0) fn_8002312c(t);
-        if (c->x30 == 1) {
-            if (t->x4->x198 >= 0.05f * (float)c->x32) {
-                fn_80023bec(t);
-                fn_80025044(t);
-            }
+        fn_80025504(attack);
+        if (attack->swing) {
+            fn_8002312c(attack);
+        }
+        if (move->format == 1 && attack->owner->anim_time >= 0.05f * (f32)move->wind) {
+            fn_80023bec(attack);
+            fn_80025044(attack);
         }
         break;
     case 3:
-        if (c->x30 == 1) {
-            if (t->f3a.a0 && t->state == 3) fn_8002312c(t);
-            fn_801df59c(t);
-            if (t->x4->x198 >= c->x38) fn_80023c28(t);
+        if (move->format == 1) {
+            if (attack->swing && attack->state == 3) {
+                fn_8002312c(attack);
+            }
+            fn_801df59c(attack);
+            if (attack->owner->anim_time >= move->length) {
+                fn_80023c28(attack);
+            }
         }
         break;
     case 4:
-        if (c->x30 == 1) {
-            if (o->x198 >= 0.05f * (float)c->x33) fn_80023c68(t);
-            fn_801df59c(t);
+        if (move->format == 1) {
+            if (owner->anim_time >= 0.05f * (f32)move->hold) {
+                fn_80023c68(attack);
+            }
+            fn_801df59c(attack);
         }
         break;
     case 6:
-        t->b13 = 1;
-        t->b14 = 1;
+        attack->cancel = 1;
+        attack->done = 1;
         break;
     case 8:
         break;

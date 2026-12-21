@@ -1,18 +1,24 @@
-/* 801d5f7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d5f7c */
+/* 801d5f7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d5f7c; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d5c54 copies Vec4s at +0x54 and +0x64 and the heading at +0x84, then calls
+ * 801d5f7c and 801d60a0. GC 801d7838 tests their x/z results with the two y components
+ * (entry and exit in dismount_801d7644.h).
+ * Ladder vtable 80330f20: trigger 801d5ed0 at +0x18, destructor 801d5bac at +0x7c.
+ * GC 801d637c removes the character from this ladder at +0xa4 after the endpoint test. */
 #include "match/ctx.h"
-/* copies +0x54 / +0x5c to +0xd0 / +0xd4 and moves them by 1.2 against the heading at +0x84 when it lies within
-   0.05 of 0, pi/2, pi or -pi/2 */
-typedef struct Obj801d5f7c {
-    u8 x0[0x54];
-    f32 x54;
-    f32 x58;
-    f32 x5c;
-    u8 x60[0x84 - 0x60];
+
+typedef struct Vec4 {
+    f32 x, y, z, w;
+} Vec4;
+
+typedef struct Ladder {
+    char p0[0x54];
+    Vec4 entry, exit;
+    char p74[0x84 - 0x74];
     f32 heading;
-    u8 x88[0xd0 - 0x88];
-    f32 xd0;
-    f32 xd4;
-} Obj801d5f7c;
+    char p88[0xd0 - 0x88];
+    f32 x_in, z_in, x_out, z_out;
+} Ladder;
+
 static inline u8 InRange(f32 v, f32 lo, f32 hi) {
     u8 in = 0;
     if (v <= hi && lo <= v) {
@@ -20,19 +26,21 @@ static inline u8 InRange(f32 v, f32 lo, f32 hi) {
     }
     return in;
 }
-void fn_801d5f7c(Obj801d5f7c *obj) {
+
+void fn_801d5f7c(Ladder *obj)
+{
     f32 step = 1.2f;
     f32 heading;
-    obj->xd0 = obj->x54;
-    obj->xd4 = obj->x5c;
+    obj->x_in = obj->entry.x;
+    obj->z_in = obj->entry.z;
     heading = obj->heading;
     if (InRange(heading, -0.05f, 0.05f)) {
-        obj->xd4 = obj->xd4 - step;
+        obj->z_in = obj->z_in - step;
     } else if (InRange(heading, 1.5207964f, 1.6207963f)) {
-        obj->xd0 = obj->xd0 - step;
+        obj->x_in = obj->x_in - step;
     } else if (InRange(heading, 3.0915928f, 3.1915927f)) {
-        obj->xd4 = obj->xd4 + step;
+        obj->z_in = obj->z_in + step;
     } else if (InRange(heading, -1.6207963f, -1.5207964f)) {
-        obj->xd0 = obj->xd0 + step;
+        obj->x_in = obj->x_in + step;
     }
 }
