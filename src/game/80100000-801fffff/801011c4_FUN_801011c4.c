@@ -1,5 +1,11 @@
-/* FUN_801011c4 @ 801011c4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801011c4 @ 801011c4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80100764 passes the colour to 80101158, which packs bytes 0, 1 and 2 into bits 15..11, 10..6 and 5..1. */
 #include "match/ctx.h"
-u8 fn_801011c4(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 2);
+
+struct Colour {
+    u8 channel[3];
+};
+
+u8 fn_801011c4(const struct Colour *colour) {
+    return colour->channel[2];
 }
