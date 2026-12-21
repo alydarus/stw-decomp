@@ -1,4 +1,5 @@
-/* worker CH: compiled with mwcc GC/2.7 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off -DMSL_INLINE=inline ; byte-exact per function in match_db_CH.json */
+/* worker CH: compiled with mwcc GC/2.7 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off -DMSL_INLINE=inline ; byte-exact per function in match_db_CH.json; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 802cff74 calls ldexp at 802d1a50, the same target as __dec2num at 802c52a4. GC 802cff60..802cff6c adjusts the high word directly. */
 /* @(#)e_pow.c 1.2 95/01/04 */
 /*
  * ====================================================
@@ -365,11 +366,7 @@ double x, y;
     j = __HI(z);
     j += (n << 20);
     if ((j >> 20) <= 0) {
-        #if PLATFORM_GCN
         z = ldexp(z, n); /* subnormal output */
-        #else
-        z = scalbn(z, n); /* subnormal output */
-        #endif
     } else {
         __HI(z) += (n << 20);
     }

@@ -1,4 +1,4 @@
-/* 8020bd9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020bd9c */
+/* 8020bd9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020bd9c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -13,7 +13,7 @@ static M4 D_803daa28[0x100];
 static float D_803dea28[3][4];
 extern "C" {
 extern int D_80339670[3];
-void fn_802b9048(M4 *, float, float, float);
+void GXInitLightPos(M4 *, float, float, float);
 void fn_80295c70(void *, int);
 }
 static inline float xf(const float *r, const V3 &v) { return r[3] + (v.x * r[0] + v.y * r[1] + v.z * r[2]); }
@@ -32,7 +32,7 @@ extern "C" void fn_8020bd9c(int i, const V3 *p) {
         float z = xf(D_803dea28[2], D_803d8a28[i].pos);
         float y = xf(D_803dea28[1], D_803d8a28[i].pos);
         t = &D_803daa28[i];
-        fn_802b9048(t, x, y, z);
+        GXInitLightPos(t, x, y, z);
         fn_80295c70(t, 0x40);
         clr(i);
     }

@@ -1,4 +1,4 @@
-/* 801fd340 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fd340 */
+/* 801fd340 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fd340; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,7 +11,7 @@ extern GXRenderModeObj *sda_m7ff8;
 void fn_802b7238(int, int, int, int, int, int);
 void fn_802b74b8(int);
 void fn_802b6c48(void);
-void fn_802b7228(void);
+void GXInvalidateVtxCache(void);
 void fn_802b7fa4(int, int);
 void fn_802b7fe4(int, int);
 void fn_802b8024(int, int, int);
@@ -85,7 +85,7 @@ void fn_801fd340(void) {
     fn_802b7238(7, 1, 11, 0x3c, 0, 0x7d);
     fn_802b74b8(1);
     fn_802b6c48();
-    fn_802b7228();
+    GXInvalidateVtxCache();
     fn_802b7fa4(6, 0);
     fn_802b7fe4(6, 0);
     fn_802b8024(0, 0, 0);

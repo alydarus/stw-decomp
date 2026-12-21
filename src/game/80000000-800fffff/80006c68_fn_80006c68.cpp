@@ -1,4 +1,4 @@
-/* 80006c68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80006c68 */
+/* 80006c68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80006c68; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -9,7 +9,7 @@ extern unsigned sda13_m78d4;
 extern unsigned sda13_m7900;
 extern unsigned sda13_m78fc;
 extern "C" void fn_802b6528(unsigned char *, char *, char *, char *, char *);
-extern "C" unsigned fn_802b67f4(void);
+extern "C" unsigned GXGetOverflowCount(void);
 extern "C" void fn_80296a30(const char *, ...);
 extern "C" void fn_80296ab0(const char *, int, const char *, ...);
 extern "C" void fn_80006470(void);
@@ -73,7 +73,7 @@ extern "C" void fn_80006c68(void) {
     if (sda13_m78d0 == 0) { sda13_m78d4 = 0; sda13_m78d0 = 1; }
     sda13_m7900 = sda13_m7900 + 1;
     fn_802b6528(&ok, &c, &c, &c, &c);
-    t = fn_802b67f4();
+    t = GXGetOverflowCount();
     if (ok && t == sda13_m78d4) {
         sda13_m78dc = sda13_m78dc + 1;
         if ((unsigned)sda13_m78dc >= sda13_m78fc) {
