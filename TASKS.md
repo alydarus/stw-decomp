@@ -44,7 +44,7 @@ About **4,400** read fields by raw offset (`->x1c`, `*(int *)(p + 0x10)`) - cens
   That alone clears `raw_fields`.
 - A shared struct changes many functions at once. Run the full `verify_all.py` after a header change.
 
-## 2. The 27 functions that are not clean
+## 2. The 26 functions that are not clean
 
 `data/census.csv` lists them with `cls` = `hacked`; the `why` column says what is wrong.
 
@@ -52,13 +52,14 @@ About **4,400** read fields by raw offset (`->x1c`, `*(int *)(p + 0x10)`) - cens
 |---|---|
 | 8014d7ec, 801e2fa8, 80226d60, 8028d224 | an `s32` type with no evidence outside the match; the best plain `int` forms are 5-6 words off |
 | 802bc280 | uses an optimisation `#pragma` (scheduling off) |
-| 80013ea8 80016808 80016b14 800171c4 80019ed0 8001a320 8001a79c 8001aba4 800a5694 800b3c8c 800b4990 80151398 80152a0c 801542ac 801cdfd0 80259c7c 80284038 | the Activity constructor reaches inline asm (`afs`) through `include/match/FP/bitf1t/act1a.h` (`ACT_ASM`) |
+| 80013ea8 80016808 80016b14 800171c4 80019ed0 8001a320 8001a79c 8001aba4 800a5694 800b3c8c 800b4990 80152a0c 801542ac 801cdfd0 80259c7c 80284038 | the Activity constructor reaches inline asm (`afs`) through `include/match/FP/bitf1t/act1a.h` (`ACT_ASM`) |
 | 8002985c 800b5460 801c5050 801c719c | inline asm helper `act2_afs` from `include/match/FP/fam11/act1f.h` |
 | 801eca54 | inline asm helpers `ri11`-`ri13` from `include/match/FP/this1t/act1h.h` |
 
-For the 22 asm ones: plain C bit-fields get the order right but the compiler narrows the halfword loads and stores to
-byte ones (closest try 14 of 131 words off), and the `__rlwimi` form schedules differently. A clean form that keeps the
-halfword accesses would fix all of them at once, since they share the same constructor code.
+For the 21 asm ones: plain C bit-fields get the order right but MWCC 2.7 always turns single-bit bit-field stores into byte
+loads and stores (lbz/stb) instead of the game's halfword ones (lhz/sth). The `__rlwimi` form keeps the halfword accesses, but the
+compiler folds the constants 0 and 1 into it after the `lhz`, while the game loads them first (`li` before `lhz`), which shifts register
+choice (best tries 7-54 words off; ask in an issue for the per-function notes). 80151398 matched with the plain `__rlwimi` head and is clean. A natural C form that materialises the 0/1 constants before the load would likely fix all of them.
 
 A clean rewrite, or real evidence for the `s32` (a caller, a sibling, the Xbox build), moves a function to clean.
 
