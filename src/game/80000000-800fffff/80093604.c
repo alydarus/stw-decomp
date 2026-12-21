@@ -1,4 +1,4 @@
-/* 80093604 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80093604 */
+/* 80093604 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80093604; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -91,12 +91,12 @@ typedef struct Q {
 } Q;
 extern char D_8031b5e0[];
 extern R D_802f40e0;
-extern void fn_80097b68(Q *, int, int, int);
+extern void *__ct__13Kind_8031B168Fiii(Q *, int, int, int);
 Q *fn_80093604(Q *o) {
     struct { int w[0x46]; } tmp;
     R L;
     char sbuf[0x80];
-    fn_80097b68(o, 0x35, 10, 0);
+    __ct__13Kind_8031B168Fiii(o, 0x35, 10, 0);
     o->x50 = D_8031b5e0;
     o->x2c = D_8031b5e0 + 8;
     o->x30 = D_8031b5e0 + 0x14;

@@ -1,4 +1,4 @@
-/* fn_800991d4 @ 800991d4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra; review and fixes: GPT-6.3 Astra) */
+/* fn_800991d4 @ 800991d4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra; review and fixes: GPT-6.3 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Reaction of a body to a hit, by mode: 2 shakes it (fn_80020ed4, or Activities_StartImpactAnim_v2 for the other branch),
    1 hands it to fn_8005008c, 0 makes it flinch at random or posts a message to its brain (+0x548).
    Evidence:
@@ -6,7 +6,8 @@
    - 80099578..88 passes body, hit, dist2 and hit+0x44 in r3,r4,f1,f2. The published callee uses only r3.
    - 80099540..5c and 8009965c..70 use hit+0x20 as an address (k2 reads floats at 80020660/68).
      80020ed4 has a non-unique catalogue name (also 80020ddc). 800993b4..c4 passes +0x108, hit and +0x104
-     as pointers (80134e9c, 80134ebc, 8012713c). +0x548 is the combat manager (character_generated.h).
+     as pointers (80134e9c, 80134ebc, 8012713c). +0x548 is the combat manager (character_generated.h);
+     its members navigator and steering are those of include/include/w6_types.h.
    - 8009959c..f0 tests bit 0x10 and modes 8, 2 and 3. 80099454..58 and 800994c4..c8 load 804782e0 (7fffffff).
    - Only three floats are initialized at 800994f0, 80099500 and 80099504. The fourth is read downstream.
    - the square root is the MSL_C cmath sqrtf inline (frsqrte and three Newton steps on 0.5/3.0, NaN from
@@ -17,6 +18,8 @@
      0x802f4638, "...Failed to find a message??????"); the release loop is its own inline; the post stores the hit in
      word 0, a zero byte at +4 and flag 1. Xbox pair of the brain post: 0xf7030 (ring post method 0x6ebc0).
    - float constants checked in the DOL .sdata2: 0.2, 0.0, 10, 5, 12, 0.75, 0.3, 0.6 (single), 0.5, 3.0, 0.0 (double).
+   - Hit is the entity of 80099928 and 80099ad0 (both pass it on through 80098fdc): position +0x20, radius +0x44 and
+     blast_time +0x38, the time at which 80099ad0 starts the blast; the delays here are blast_time minus the current time.
    - bit fields are named by mask (m80 = most significant bit, as MWCC packs them).
    ORIGINAL READS AN UNSET VALUE (CONTRIBUTING "Unset reads"): only shake[0..2] are written; the array reaches
    fn_80020ed4 at 80099544..4c, then 800aecc4 and 800aedc0. 800aee1c puts it in r27 and 800af358 reads shake[3].
@@ -65,8 +68,8 @@ struct Brain {
     char pe0[0xfc - 0xe0];
     Body *body;
     char p100[4];
-    void *x104;
-    void *x108;
+    void *navigator;
+    void *steering;
 };
 
 struct React {
@@ -100,11 +103,11 @@ struct V4 { f32 x, y, z, w; };
 
 struct Hit {
     char p0[0x20];
-    V4 v20;
+    V4 position;
     char p30[8];
-    f32 x38;
+    f32 blast_time;
     char p3c[0x44 - 0x3c];
-    f32 x44;
+    f32 radius;
     char p48[4];
     Bits opts;
 };
@@ -115,7 +118,6 @@ extern "C" {
 extern f32 D_80360434[];
 extern int sda_m6630;
 extern u8 sda_m7068[2];
-extern char D_802f4638[];
 f32 Rng_float(int *seed);
 void FUN_80134e9c(void *, Hit *, f32);
 void FUN_80127128(void *);
@@ -126,6 +128,17 @@ void k2(React *, const V4 &, f32, f32);
 void fn_8007bad8(const char *, ...);
 s32 debug_flush_stub(void);
 }
+
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4638 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* text of 80098e34, which comes before this function in the file */
+static const char *earlierText[1] = { "MEDUSA_BEAM_SOUND" };
 
 static inline void release(MsgRing *ring, int kind) {
     int n;
@@ -145,7 +158,7 @@ static inline void tell(Hit *h, Body *b) {
     f32 now = D_80360434[0];
     f32 rnd = Rng_float(&sda_m6630);
     Brain *br = b->brain;
-    f32 delay = 0.2f * rnd + (h->x38 - now);
+    f32 delay = 0.2f * rnd + (h->blast_time - now);
     if (!br->on)
         return;
     if (br->body->kind == 0x10) {
@@ -171,7 +184,7 @@ static inline void tell(Hit *h, Body *b) {
             }
             if (++at == 10) at = 0;
         } while (at != first);
-        fn_8007bad8(D_802f4638 + 0x184);
+        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
         debug_flush_stub();
         m = 0; /* ring full: the original stores through the null slot below (see header) */
     post:
@@ -182,8 +195,8 @@ static inline void tell(Hit *h, Body *b) {
         u8 busy = 0;
         if (sda_m7068[1] || sda_m7068[0]) busy = 1;
         if (!busy) {
-            FUN_80134e9c(br->x108, h, delay);
-            FUN_80127128(br->x104);
+            FUN_80134e9c(br->steering, h, delay);
+            FUN_80127128(br->navigator);
         }
     }
 }
@@ -194,7 +207,7 @@ static inline void flinch(Hit *h, Body *b) {
     b->react.b0.m08 = 1;
     b->react.b1.m10 = 1;
     now = D_80360434[0];
-    k2(&b->react, h->v20, h->x44 * h->x44, 0.2f * Rng_float(&sda_m6630) + (h->x38 - now));
+    k2(&b->react, h->position, h->radius * h->radius, 0.2f * Rng_float(&sda_m6630) + (h->blast_time - now));
 }
 
 static inline u8 mode8_or_bit10(Body *b) {
@@ -229,14 +242,14 @@ extern "C" void fn_800991d4(Hit *h, Body *b, int mode, f32 range, f32 dist2) {
             rx->b0.m08 = 1;
             b->react.b1.m10 = 1;
             if (t > 0.75f || b->f234.m80)
-                fn_80020ed4(&b->react, h->v20, shake, 1);
+                fn_80020ed4(&b->react, h->position, shake, 1);
             else
-                Activities_StartImpactAnim_v2(rx, h->v20, 2);
+                Activities_StartImpactAnim_v2(rx, h->position, 2);
         }
         return;
     }
     if (mode == 1) {
-        if (dist2 < range * range) fn_8005008c(b, h, dist2, h->x44);
+        if (dist2 < range * range) fn_8005008c(b, h, dist2, h->radius);
         return;
     }
     if (!b->brain) return;

@@ -1,4 +1,4 @@
-/* 800928a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func draw__1HFv */
+/* 800928a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func draw__1HFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -28,7 +28,7 @@ extern "C" {
 extern u8 sda_m7eb0;
 extern G *sda_m7310;
 extern PP *sda_m72d4;
-void fn_8009809c(void *);
+void Draw__13Kind_8031B168Fv(void *);
 void fn_800845c0(void *, void *);
 void fn_8020a9b8(Spr *, void *, int, int);
 void fn_8020b398(Spr *, void *, int, int, int);
@@ -43,7 +43,7 @@ void H::draw() {
     u8 r;
     void *v;
     if (!xf58) return;
-    fn_8009809c(this);
+    Draw__13Kind_8031B168Fv(this);
     A *a = xf58;
     if (!a->x233.a5) return;
     if (!sda_m7eb0) return;

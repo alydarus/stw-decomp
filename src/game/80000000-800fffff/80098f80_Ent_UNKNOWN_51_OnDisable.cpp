@@ -1,14 +1,13 @@
-/* 80098f80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnDisable__15Entity_8031B72CFv */
+/* 80098f80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnDisable__15Entity_8031B72CFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   effects: the pool of 80216f88, which counts the used ones at +0x14; 80217314 resets those and sets the count to 0. */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct World {
-    char p0[0x74];
-    char x74[4];
-};
-extern "C" World *sda13_m69c0;
-extern "C" void fn_80217314(void *);
+struct EffectPool { char p0[0x10]; int size, used; };
+struct World { char p0[0x74]; EffectPool effects; };
+extern "C" World *sda_m69c0;
+extern "C" void fn_80217314(EffectPool *);
 struct Entity_8031B72C {    /* vtable 0x8031B72C */
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
@@ -21,7 +20,7 @@ struct Entity_8031B72C {    /* vtable 0x8031B72C */
 };
 void Entity_8031B72C::OnDisable() {
     if (active) {
-        fn_80217314(sda13_m69c0->x74);
+        fn_80217314(&sda_m69c0->effects);
         RemoveFromUpdateList();
     }
     Reset();

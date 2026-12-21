@@ -1,4 +1,4 @@
-/* 80093398 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80093398 */
+/* 80093398 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80093398; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,7 +15,7 @@ extern G *sda_m7310;
 extern T *sda_m72d4;
 extern int sda_m7010;
 extern H *sda_m7708;
-void fn_8009809c(O *);
+void Draw__13Kind_8031B168Fv(O *);
 void fn_800845c0(int, int);
 u8 fn_80056a38(void *, int);
 void fn_8020a9b8(void *, int, int, int);
@@ -32,7 +32,7 @@ static inline C4 mk(u8 r, u8 g, u8 b, u8 a) { C4 c; c.r = r; c.g = g; c.b = b; c
 static inline void set(C4 *d, C4 s) { d->r = s.r; d->g = s.g; d->b = s.b; d->a = s.a; }
 void fn_80093398(O *o) {
     if (!o->xf58) return;
-    fn_8009809c(o);
+    Draw__13Kind_8031B168Fv(o);
     if (!(o->xf58->x233 >> 2 & 1)) return;
     if (!o->x4d) bind(sda_m7310->x8);
     if (sda_m7010 == 3 || !fn_80056a38(sda_m7708->xbc, 2)) {
