@@ -1,7 +1,8 @@
-/* 8006cc64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006cc64 */
+/* fn_8006cc64 @ 8006cc64  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006cc64; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Evidence: +0x44 is the list that 8026a914 fills and +0x4c the one that 8026ab34 fills without a trigger kind (Xbox names of entity types:
+   ET_GRID_COLLISION_CYLINDERS and ET_GRID_COLLISION_RECTANGLES); same names as in 8006e838 and 8006ea44. 8026ab34 puts a box (0x1c bytes) or, for kinds 0 and 1 with +0x54 equal to 1, a height band (0xc bytes) in the list of the cell that word
+   +0x4c (kind) selects: 0 = +0x68 / +0x70, 1 = +0x78 / +0x80, 8 = +0x88, 15 = +0x90; without word +0x50 the box goes to +0x4c. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 // Turns the ids in the six plain lists and in the two lists of typed objects into objects, sorts the last list by kind
@@ -26,15 +27,15 @@ template <class T, int N> struct Array {
 };
 typedef struct O {
     char p0[0x44];
-    List<E3> x44;
-    List<E3> x4c;
-    Array<int, 5> x54;
-    List<E1> x68;
-    List<E2> x70;
-    List<E1> x78;
-    List<E2> x80;
-    List<E1> x88;
-    List<E1> x90;
+    List<E3> cylinders;
+    List<E3> boxes;
+    Array<int, 5> kind_start;    /* first cylinder of each kind, 0x54 */
+    List<E1> kind0_boxes;        /* 0x68 */
+    List<E2> kind0_bands;
+    List<E1> kind1_boxes;
+    List<E2> kind1_bands;
+    List<E1> kind8_boxes;
+    List<E1> kind15_boxes;
 } O;
 typedef struct SP { int a, b, c, d; char p10[0xc]; float e, f, g, h; char p2c[0x10]; } SP;
 extern "C" char D_8035b330[];
@@ -52,21 +53,21 @@ template <class T> inline void Resolve(List<T> &list) {
 extern "C" void fn_8006cc64(O *o) {
     unsigned i;
     int k;
-    Resolve(o->x68);
-    Resolve(o->x78);
-    Resolve(o->x88);
-    Resolve(o->x90);
-    Resolve(o->x70);
-    Resolve(o->x80);
-    for (i = 0; i < o->x4c.count; i++) {
-        E3 *a = o->x4c.item;
+    Resolve(o->kind0_boxes);
+    Resolve(o->kind1_boxes);
+    Resolve(o->kind8_boxes);
+    Resolve(o->kind15_boxes);
+    Resolve(o->kind0_bands);
+    Resolve(o->kind1_bands);
+    for (i = 0; i < o->boxes.count; i++) {
+        E3 *a = o->boxes.item;
         a[i].x0 = ((V *)fn_8006a218(D_8035b330, a[i].x0))->fb4();
     }
-    for (i = 0; i < o->x44.count; i++) {
-        E3 *a = o->x44.item;
+    for (i = 0; i < o->cylinders.count; i++) {
+        E3 *a = o->cylinders.item;
         a[i].x0 = ((V *)fn_8006a218(D_8035b330, a[i].x0))->fb4();
     }
-    if (o->x44.count) {
+    if (o->cylinders.count) {
         SP s;
         s.e = sda2_m7188;
         s.f = sda2_m7188;
@@ -76,13 +77,13 @@ extern "C" void fn_8006cc64(O *o) {
         s.b = 0xd;
         s.c = 4;
         s.d = 1;
-        fn_8006fdb4(&s, o->x44.item, 0, o->x44.count - 1, fn_8006cc04);
+        fn_8006fdb4(&s, o->cylinders.item, 0, o->cylinders.count - 1, fn_8006cc04);
     }
-    for (k = 0; k < 5; k++) o->x54.item[k] = sda_m7f00;
-    for (i = 0; i < o->x44.count; i++) {
-        V *v = o->x44.item[i].x0;
-        o->x54[v->f12c()]++;
+    for (k = 0; k < 5; k++) o->kind_start.item[k] = sda_m7f00;
+    for (i = 0; i < o->cylinders.count; i++) {
+        V *v = o->cylinders.item[i].x0;
+        o->kind_start[v->f12c()]++;
     }
-    for (i = 1; i < 5; i++) o->x54[i] += o->x54[i - 1];
-    for (i = 4; i > 0; i--) o->x54[i] = o->x54[i - 1];
+    for (i = 1; i < 5; i++) o->kind_start[i] += o->kind_start[i - 1];
+    for (i = 4; i > 0; i--) o->kind_start[i] = o->kind_start[i - 1];
 }

@@ -1,4 +1,5 @@
-/* WaypointList_alloc @ 8006b7dc EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* WaypointList_alloc @ 8006b7dc EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Evidence: 8006c124 passes the text "dependent waypoints". 80067ad0 also uses this four-byte array for "ladder handles". */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802edc2c[] = {
@@ -34,10 +35,15 @@ static const char *const pre_802edc2c[] = {
 "GC_HW2_Release_Prefix.h"
 };
 
-extern char D_80316E10[];
-int fn_80268b30(int, int, int, int, int);
-void fn_8006b7dc(int a0, int a1) {
-    int c0 = fn_80268b30((a1 << 2), ((int)D_80316E10), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
-    (*(int *)(a0)) = c0;
-    (*(int *)((char *)a0 + 0x4)) = a1;
+/* owned array: pointer and element count */
+typedef struct IntArray {
+    int *data;
+    int count;
+} IntArray;
+extern char D_80316E10[];    /* name of this file */
+extern void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+/* name says what the memory is for; the release build does not use it */
+void fn_8006b7dc(IntArray *a, int n, const char *name) {
+    a->data = fn_80268b30(n * 4, D_80316E10, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    a->count = n;
 }

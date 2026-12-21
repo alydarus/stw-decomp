@@ -1,4 +1,4 @@
-/* 800731bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Load__5LevelFv */
+/* 800731bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Load__5LevelFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -152,7 +152,7 @@ void fn_801efbec();
 void fn_8018a2b8(void *);
 void fn_80161de8(void *);
 void fn_800da324(void *);
-void fn_8006bd90(Environment *);
+void Environment_load_waypoint_indices(Environment *);
 void fn_80075524();
 void fn_80006ed4(int);
 void fn_8005b004(void *);
@@ -166,7 +166,7 @@ void fn_8015ac98();
 void fn_80146854(void *);
 void fn_800df2d4(void *);
 void fn_80069bd4(void *);
-void fn_8006b580(void *, void *);
+void EntityManager_send_queued_triggers(void *, void *);
 void fn_800ebffc(void *);
 void fn_8024ebfc();
 void fn_80268f30();
@@ -217,7 +217,7 @@ void Level::Load() {
     D_803d843c.Mark("After initialising big anims");
     D_80361bf8.Add(new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
     D_803d843c.Mark("After installing global text database");
-    fn_8006bd90(sda_m7538);
+    Environment_load_waypoint_indices(sda_m7538);
     D_803d843c.Mark("After initialising waypoint indices");
     fn_80075524();
     D_803d843c.Mark("After initialising waypoints");
@@ -241,7 +241,7 @@ void Level::Load() {
     D_803d843c.Mark("After initialising UI");
     sda_m7500 = new InGameMenu(pages.Find("ui_page1"));
     D_803d843c.Mark("After initialising in-game menu");
-    if (sda_m602c) fn_8006b580(D_8035b330, sda_m602c);
+    if (sda_m602c) EntityManager_send_queued_triggers(D_8035b330, sda_m602c);
     D_80365d8c.counter->loads++;
     fn_800ebffc(D_803a64dc);
     fn_8024ebfc();
