@@ -1,4 +1,5 @@
-/* 80170dc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80170dc4 */
+/* 80170dc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80170dc4; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80170d20 sets CameraEntity::target at +0x58 from info (+0x20). GC 80171100 is CameraEntity::Start. */
 //CPP
 #include "match/ctx.h"
 
@@ -66,23 +67,30 @@ struct VO {
     char p[2]; u16 h6;
 };
 struct G { char p[0x3c]; u8 b3c; };
-struct O { char p[0x20]; int x20; char q[0x58 - 0x24]; VO *x58; u8 b5c, b5d; };
-extern "C" void fn_80146978(void *, int);
+struct CameraInfo;
+struct CameraEntity {
+    char pad[0x20];
+    CameraInfo *info;
+    char pad24[0x58 - 0x24];
+    VO *target;
+    u8 b5c, b5d;
+};
+extern "C" void fn_80146978(void *, CameraInfo *);
 extern "C" void fn_800df578(void *, float);
 extern "C" void fn_80066f40(void *, unsigned, void *);
-extern "C" void fn_80171100(O *);
-extern "C" void fn_80170dc4(O *o) {
-    fn_80146978(D_803a871c, o->x20);
+extern "C" void fn_80171100(CameraEntity *);
+extern "C" void fn_80170dc4(CameraEntity *o) {
+    fn_80146978(D_803a871c, o->info);
     sda13_m6b70 = o;
     o->b5c = 0;
     o->b5d = 0;
-    if (o->x58->g()) {
+    if (o->target->g()) {
         G *z = (G *)D_803a871c;
         if (z->b3c) {
             fn_800df578(D_8038d9e0, sda2_m5860);
             z->b3c = 0;
         }
     }
-    fn_80066f40(D_8035b330, o->x58->h6, o);
+    fn_80066f40(D_8035b330, o->target->h6, o);
     fn_80171100(o);
 }

@@ -1,8 +1,11 @@
-/* init_register_singleton @ 8017122c  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* init_register_singleton @ 8017122c  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801685c0 places Camera80325420 at 803c2ac0 and C80325458 at 803c2b00. Their tables point to
+ * 8016998c/801699e0 and 80169b54. GC 8017122c stores Entity_8032B404 at +0x3c and +0x24 respectively.
+ * GC 801685c0 also places C80325140 at 803c2b28. GC 801712a4 updates time, index and fraction. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-struct O {
+struct Entity_8032B404 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -74,19 +77,28 @@ struct O {
     virtual void v68();
     virtual void v69();
     virtual void v70();
+    char pad[0x28 - 4];
+    f32 time;
+    u32 index;
+    f32 fraction;
 };
-extern char D_803C2AC0[];
-extern char D_803C2B00[];
-extern char D_803C2B28[];
-extern "C" void fn_80066840();
-extern "C" void fn_8017122c(O *p) {
-    *(f32 *)((char *)p + 0x28) = 0.0f;
-    *(s32 *)((char *)p + 0x2c) = 0;
-    *(f32 *)((char *)p + 0x30) = 0.0f;
-    O *q = (O *)(int)p;
-    *(O **)(D_803C2AC0 + 0x3c) = q;
-    *(O **)(D_803C2B00 + 0x24) = q;
-    *(O **)(D_803C2B28 + 0x20) = q;
-    fn_80066840();
-    q->v70();
+
+struct Camera80325420 { char pad[0x3c]; Entity_8032B404 *entity; };
+struct C80325458 { char pad[0x24]; Entity_8032B404 *entity; };
+struct C80325140 { char pad[0x20]; Entity_8032B404 *entity; };
+
+extern Camera80325420 D_803C2AC0;
+extern C80325458 D_803C2B00;
+extern C80325140 D_803C2B28;
+extern "C" void fn_80066840(Entity_8032B404 *);
+
+extern "C" void fn_8017122c(Entity_8032B404 *entity) {
+    entity->time = 0.0f;
+    entity->index = 0;
+    entity->fraction = 0.0f;
+    D_803C2AC0.entity = entity;
+    D_803C2B00.entity = entity;
+    D_803C2B28.entity = entity;
+    fn_80066840(entity);
+    entity->v70();
 }

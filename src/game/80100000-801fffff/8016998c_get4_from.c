@@ -1,10 +1,25 @@
-/* get4_from @ 8016998c  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* get4_from @ 8016998c  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801685c0 places Camera80325420 at 803c2ac0 and C80325458 at 803c2b00. Their tables point to
+ * 8016998c/801699e0 and 80169b54. GC 8017122c stores Entity_8032B404 at +0x3c and +0x24 respectively.
+ * GC 8017140c writes a V4, copied here to Camera::pos (+4, see 801685c0). */
 #include "match/ctx.h"
-extern char D_8035B330[];
-extern f32 sda13_m7528;
-extern char D_803007C8[];
-extern u32 sda13_m6888;
-extern s32 sda13_m7504;
-//@ 8016998c get4_from
-void fn_8017140c(s32, f32 *);
-void fn_8016998c(char *p) { f32 v[4]; fn_8017140c(*(s32 *)(p + 0x3C), v); *(f32 *)(p + 4) = v[0]; *(f32 *)(p + 8) = v[1]; *(f32 *)(p + 0xC) = v[2]; *(f32 *)(p + 0x10) = v[3]; }
+
+typedef struct Entity_8032B404 Entity_8032B404;
+typedef struct { f32 x, y, z, w; } V4;
+typedef struct {
+    char pad[4];
+    V4 pos;
+    char pad14[0x3c - 0x14];
+    Entity_8032B404 *entity;
+} Camera80325420;
+
+void fn_8017140c(Entity_8032B404 *, V4 *);
+
+void fn_8016998c(Camera80325420 *camera) {
+    V4 pos;
+    fn_8017140c(camera->entity, &pos);
+    camera->pos.x = pos.x;
+    camera->pos.y = pos.y;
+    camera->pos.z = pos.z;
+    camera->pos.w = pos.w;
+}
