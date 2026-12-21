@@ -59,8 +59,7 @@ About **4,400** read fields by raw offset (`->x1c`, `*(int *)(p + 0x10)`) - cens
 For the 21 asm ones: plain C bit-fields get the order right but MWCC 2.7 always turns single-bit bit-field stores into byte
 loads and stores (lbz/stb) instead of the game's halfword ones (lhz/sth). The `__rlwimi` form keeps the halfword accesses, but the
 compiler folds the constants 0 and 1 into it after the `lhz`, while the game loads them first (`li` before `lhz`), which shifts register
-choice (best tries 7-54 words off; details per function in the 2026-12-21 notes of the pull request that cleaned 80151398, which matched
-with the plain `__rlwimi` head). A natural C form that materialises the 0/1 constants before the load would likely fix all of them.
+choice (best tries 7-54 words off; ask in an issue for the per-function notes). 80151398 matched with the plain `__rlwimi` head and is clean. A natural C form that materialises the 0/1 constants before the load would likely fix all of them.
 
 A clean rewrite, or real evidence for the `s32` (a caller, a sibling, the Xbox build), moves a function to clean.
 
