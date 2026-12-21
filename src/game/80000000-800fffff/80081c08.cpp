@@ -1,4 +1,6 @@
-/* 80081c08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80081c08 */
+/* fn_80081c08 @ 80081c08  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
+ * Evidence: 80064cbc (DrawWhole__4NodeFv) defines the Box struct (centre, size, view) and states fn_80081c08 computes view via 80090140 frustum test.
+ */
 //CPP
 #include "match/ctx.h"
 
@@ -15,24 +17,24 @@ struct Vec4 {
     Vec3 &Xyz() { return *(Vec3 *)this; }
 };
 inline Vec4 Sum(const Vec3 &a, const Vec3 &b) { return Vec4(a.x + b.x, a.y + b.y, a.z + b.z); }
-struct Entry {    /* 0x20 bytes */
-    Vec3 at;
-    float xc;
-    Vec3 speed;
-    void *x1c;
+struct Box {    /* 0x20 bytes */
+    Vec3 centre;
+    float pad_c;
+    Vec3 size;
+    int view;
 };
 extern "C" {
 extern char D_803848e8[];
 extern float sda_m7ecc;
-void *fn_80090140(void *, Vec3 *, Vec3 *);
+int fn_80090140(void *, Vec3 *, const Vec3 *);
 }
-extern "C" void fn_80081c08(void *, Entry *table, unsigned count) {
-    Entry *e;
+extern "C" void fn_80081c08(void *, Box *table, unsigned count) {
+    Box *e;
     unsigned i;
     for (i = 0; i < count; i++) {
         e = &table[i];
-        Vec3 step = e->speed * (1.0f / sda_m7ecc);
-        Vec3 to = Sum(e->at, step).Xyz();
-        e->x1c = fn_80090140(D_803848e8, &to, &step);
+        Vec3 step = e->size * (1.0f / sda_m7ecc);
+        Vec3 to = Sum(e->centre, step).Xyz();
+        e->view = fn_80090140(D_803848e8, &to, &step);
     }
 }

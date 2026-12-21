@@ -1,11 +1,14 @@
-/* 80080c20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80080c20 */
+/* fn_80080c20 @ 80080c20  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
+ * Evidence: RenderState fields (cullMode..zOffset) passed directly to GXSetCullMode, GXSetBlendMode, GXSetAlphaCompare,
+ * GXSetZCompLoc, GXSetZMode, GXSetZScaleOffset (same layout as 8007d420).
+ */
 #include "match/ctx.h"
 typedef float Mtx[3][4];
 /* One material state: the arguments of the GX calls below. */
-typedef struct { int x0; int x4, x8, xc, x10; int x14, x18, x1c; u8 x20, x21, x22, x23, x24; char p25[3]; float x28; } R;
+typedef struct { int cullMode; int blendType, blendSrc, blendDst, blendOp; int alphaComp0, alphaOp, alphaComp1; u8 alphaRef0, alphaRef1, zCompLoc, zTest, zWrite; char p25[3]; float zOffset; } RenderState;
 typedef struct { char p0[0x112]; u8 x112; } G;
 extern G D_803a64dc;
-extern R *sda_m7444, *sda_m7458; /* wanted / last sent */
+extern RenderState *sda_m7444, *sda_m7458; /* wanted / last sent */
 extern int sda_m744c;
 extern char sda2_m6f2c;
 extern Mtx D_803848a8, D_803180a4;
@@ -26,14 +29,14 @@ extern void fn_80220c58(void);
 
 /* Sends the wanted material state when it is not the last one sent. */
 static inline void sendState(void) {
-    R *s = sda_m7444;
+    RenderState *s = sda_m7444;
     if (sda_m7458 != s) {
-        fn_802b806c(s->x0);
-        fn_802baf70(s->x4, s->x8, s->xc, s->x10);
-        fn_802ba9a4(s->x14, s->x20, s->x18, s->x1c, s->x21);
-        fn_802bb050(s->x22);
-        fn_802bb01c(s->x23, 3, s->x24);
-        fn_802bb858(1.0f, s->x28);
+        fn_802b806c(s->cullMode);
+        fn_802baf70(s->blendType, s->blendSrc, s->blendDst, s->blendOp);
+        fn_802ba9a4(s->alphaComp0, s->alphaRef0, s->alphaOp, s->alphaComp1, s->alphaRef1);
+        fn_802bb050(s->zCompLoc);
+        fn_802bb01c(s->zTest, 3, s->zWrite);
+        fn_802bb858(1.0f, s->zOffset);
         sda_m7458 = s;
     }
 }

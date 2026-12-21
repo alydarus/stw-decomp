@@ -1,12 +1,19 @@
-/* 80084670 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80084670 */
+/* fn_80084670 @ 80084670  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80084670; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
+/* TEXGetPalette calls this at 80084918. SDK texPalette.h and texPalette.c give the layout and version.
+ * 800847d8 selects the panic text at 802f3b86. File layout and virtual table 803115f0 follow 8000b0e8 and 8000ba54. */
 //CPP
-#include "match/ctx.h"
+#include "refs/tp/libs/dolphin/include/dolphin/charPipeline/texPalette.h"
 
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
 extern "C" void *CopyBytes(void *, const void *, u32);
-struct F { int x0; char *x4; char *end; char *xc; int x10; char *cur; u8 x18; char p19[3];
+struct PackedFile {
+    struct FileRecord *record;
+    char *x4;
+    char *end;
+    char *base;
+    int limit;
+    char *cur;
+    u8 x18;
+    char p19[3];
     virtual void v0();
     virtual u8 open(char *, int);
     virtual void v2();
@@ -15,6 +22,7 @@ struct F { int x0; char *x4; char *end; char *xc; int x10; char *cur; u8 x18; ch
     virtual void read(void *, u32);
     virtual void v6();
     virtual void v7();
+    void Init(int *raw);
     void Read(void *d, u32 n) {
         if (cur + n >= end) {
             u32 k = end - cur;
@@ -27,11 +35,12 @@ struct F { int x0; char *x4; char *end; char *xc; int x10; char *cur; u8 x18; ch
         }
     }
     void Rewind() {
-        cur = xc;
+        cur = base;
         if (cur < x4 || end <= cur) v7();
     }
 };
 typedef struct Str { char *p; } Str;
+/* Shared format names start the DOL pool at 802f3a00. */
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -55,7 +64,7 @@ static const char *const pre_[] = {
 "invalid version number for texture palette"
 };
 extern "C" {
-void fn_8000ba74(F *, int);
+void fn_8000ba74(PackedFile *, int);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -65,46 +74,46 @@ void fn_80296ab0(const char *, int, const char *, ...);
 }
 extern char D_803115f0[];
 extern char D_80318248[];
-extern char D_802f3a00[];
-static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->x10 = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
-struct A { char p[8]; u32 x8; char p0c[0x23 - 0xc]; u8 x23; };
-struct B { char p[2]; u8 x2; char p3[5]; u32 x8; };
-struct P { A *a; B *b; };
-struct H { u32 x0; u32 x4; P *x8; };
-struct O { H *x0; };
-static inline void fix(H *h) {
+inline void PackedFile::Init(int *raw) {
+    record = 0;
+    limit = 0;
+    x18 = 0;
+    *(char **)&raw[7] = D_803115f0;
+}
+#define PALETTE_VERSION 0x20AF30
+static inline void UnpackDescriptors(TEXPalettePtr pal) {
     u16 i;
-    for (i = 0; i < h->x4; i++) {
-        if (h->x8[i].a) {
-            h->x8[i].a = (A *)((u32)h + (u32)h->x8[i].a);
-            if (!h->x8[i].a->x23) {
-                h->x8[i].a->x8 = (u32)h + h->x8[i].a->x8;
-                h->x8[i].a->x23 = 1;
+    for (i = 0; i < pal->numDescriptors; i++) {
+        if (pal->descriptorArray[i].textureHeader) {
+            pal->descriptorArray[i].textureHeader = (TEXHeaderPtr)((u32)pal + (u32)pal->descriptorArray[i].textureHeader);
+            if (!pal->descriptorArray[i].textureHeader->unpacked) {
+                pal->descriptorArray[i].textureHeader->data = (Ptr)((u32)pal + (u32)pal->descriptorArray[i].textureHeader->data);
+                pal->descriptorArray[i].textureHeader->unpacked = 1;
             }
         }
-        if (h->x8[i].b) {
-            h->x8[i].b = (B *)((u32)h + (u32)h->x8[i].b);
-            if (!h->x8[i].b->x2) {
-                h->x8[i].b->x8 = (u32)h + h->x8[i].b->x8;
-                h->x8[i].b->x2 = 1;
+        if (pal->descriptorArray[i].CLUTHeader) {
+            pal->descriptorArray[i].CLUTHeader = (CLUTHeaderPtr)((u32)pal + (u32)pal->descriptorArray[i].CLUTHeader);
+            if (!pal->descriptorArray[i].CLUTHeader->unpacked) {
+                pal->descriptorArray[i].CLUTHeader->data = (Ptr)((u32)pal + (u32)pal->descriptorArray[i].CLUTHeader->data);
+                pal->descriptorArray[i].CLUTHeader->unpacked = 1;
             }
         }
     }
 }
-extern "C" void fn_80084670(O *o, const char *name) {
+extern "C" void fn_80084670(TEXPalettePtr *pal, const char *name) {
     Str tmp;
     int fb[8];
-    H *h;
-    init(fb);
+    TEXPalettePtr h;
+    ((PackedFile *)fb)->Init(fb);
     fn_80007d68(&tmp, name);
-    ((F *)fb)->open(fn_80008ab0(&tmp), 0);
+    ((PackedFile *)fb)->open(fn_80008ab0(&tmp), 0);
     fn_80007fb4(&tmp, -1);
-    o->x0 = (H *)fn_80268b30((((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f, D_80318248, "gc_texture_file.cpp", 0x98, 0x20);
-    ((F *)fb)->Read(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
-    fn_80295c70(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
-    h = o->x0;
-    if (h->x0 != 0x20af30) fn_80296ab0("gc_texture_file.cpp", 0x52, "invalid version number for texture palette");
-    h->x8 = (P *)((u32)h->x8 + (u32)h);
-    fix(h);
-    fn_8000ba74((F *)fb, -1);
+    *pal = (TEXPalettePtr)fn_80268b30((((PackedFile *)fb)->limit - (int)((PackedFile *)fb)->base + 0x1f) & ~0x1f, D_80318248, "gc_texture_file.cpp", 0x98, 0x20);
+    ((PackedFile *)fb)->Read(*pal, (((PackedFile *)fb)->limit - (int)((PackedFile *)fb)->base + 0x1f) & ~0x1f);
+    fn_80295c70(*pal, (((PackedFile *)fb)->limit - (int)((PackedFile *)fb)->base + 0x1f) & ~0x1f);
+    h = *pal;
+    if (h->versionNumber != PALETTE_VERSION) fn_80296ab0("gc_texture_file.cpp", 0x52, "invalid version number for texture palette");
+    h->descriptorArray = (TEXDescriptorPtr)((u32)h->descriptorArray + (u32)h);
+    UnpackDescriptors(h);
+    fn_8000ba74((PackedFile *)fb, -1);
 }

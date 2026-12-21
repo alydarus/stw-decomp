@@ -1,5 +1,7 @@
-/* 80080908 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80080908 */
-#include "match/ctx.h"
+/* fn_80080908 @ 80080908  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
+ * Evidence: RenderState fields (cullMode..zOffset) passed directly to GXSetCullMode, GXSetBlendMode, GXSetAlphaCompare,
+ * GXSetZCompLoc, GXSetZMode, GXSetZScaleOffset (same layout as 8007d420).
+ */
 #include "match/ctx.h"
 typedef struct St
 {
@@ -8,44 +10,44 @@ typedef struct St
   u8 x112;
   u8 x113;
 } St;
-typedef struct Mat
+typedef struct RenderState
 {
-  int x0;
-  int x4;
-  int x8;
-  int xc;
-  int x10;
-  int x14;
-  int x18;
-  int x1c;
-  u8 x20;
-  u8 x21;
-  u8 x22;
-  u8 x23;
-  u8 x24;
+  int cullMode;
+  int blendType;
+  int blendSrc;
+  int blendDst;
+  int blendOp;
+  int alphaComp0;
+  int alphaOp;
+  int alphaComp1;
+  u8 alphaRef0;
+  u8 alphaRef1;
+  u8 zCompLoc;
+  u8 zTest;
+  u8 zWrite;
   char p25[3];
-  float x28;
-} Mat;
-typedef struct Nd
+  float zOffset;
+} RenderState;
+typedef struct Node
 {
-  struct Nd *x0;
+  struct Node *next;
   int x4;
-  u32 x8;
-} Nd;
-typedef struct Bk
+  u32 dl;
+} Node;
+typedef struct Bucket
 {
-  Nd *x0;
+  Node *head;
   int x4;
   int x8;
-} Bk;
+} Bucket;
 extern s8 sda_m73fe;
 extern s8 sda_m73f8;
 extern u8 sda_m73ff;
 extern u32 sda_m73fc;
 extern u32 sda_m742c;
 extern int sda_m744c;
-extern Mat *sda_m7444;
-extern Mat *sda_m7458;
+extern RenderState *sda_m7444;
+extern RenderState *sda_m7458;
 extern const char sda2_m6f30[4];
 extern const char sda2_m6f2c[4];
 extern const char sda2_m6f28[4];
@@ -55,7 +57,7 @@ extern char D_803849c8[];
 extern char D_803848a8[];
 extern char D_803180a4[];
 extern char D_803e3e80[];
-extern Bk D_80367224[];
+extern Bucket D_80367224[];
 typedef union 
 {
   u8 u8;
@@ -102,12 +104,12 @@ inline static void setMode(int m)
 
 void fn_80080908(void)
 {
-  Nd *n;
+  Node *n;
   u8 j;
   u8 i;
   int k4;
   int k;
-  Mat * __restrict m;
+  RenderState * __restrict m;
   if (!sda_m73fe)
   {
     sda_m73ff = 1;
@@ -153,12 +155,12 @@ void fn_80080908(void)
     {
       if (sda_m7458 != m)
       {
-        fn_802b806c(m->x0);
-        fn_802baf70(m->x4, m->x8, m->xc, m->x10);
-        fn_802ba9a4(m->x14, m->x20, m->x18, m->x1c, m->x21);
-        fn_802bb050(m->x22);
-        fn_802bb01c(m->x23, 3, m->x24);
-        fn_802bb858(sda2_m6f24, m->x28);
+        fn_802b806c(m->cullMode);
+        fn_802baf70(m->blendType, m->blendSrc, m->blendDst, m->blendOp);
+        fn_802ba9a4(m->alphaComp0, m->alphaRef0, m->alphaOp, m->alphaComp1, m->alphaRef1);
+        fn_802bb050(m->zCompLoc);
+        fn_802bb01c(m->zTest, 3, m->zWrite);
+        fn_802bb858(sda2_m6f24, m->zOffset);
         sda_m7458 = m;
       }
     }
@@ -174,15 +176,15 @@ void fn_80080908(void)
       k4 = k * 4;
       for (j = 0; j < 4; j++)
       {
-        n = D_80367224[j + k4].x0;
+        n = D_80367224[j + k4].head;
         if (n)
         {
           fn_802baa74(1, 0, j, 4);
           do
           {
-            calldl(n->x8, 0x120);
+            calldl(n->dl, 0x120);
           }
-          while ((n = n->x0) != 0);
+          while ((n = n->next) != 0);
         }
       }
 
@@ -192,4 +194,3 @@ void fn_80080908(void)
   }
   fn_8026902c();
 }
-

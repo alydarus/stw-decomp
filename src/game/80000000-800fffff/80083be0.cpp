@@ -1,18 +1,58 @@
-/* 80083be0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* f__1AFv @ 80083be0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
+/* 8031820c + 0x10. Owner is the Character in character_generated.h (progress +0xbc, anim +0xe0, anim_id +0x1ac). */
 //CPP
 #include "match/ctx.h"
 
-#include "match/G2/act3.h"
+struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Tm { char d[0xa8]; };
+struct Owner {
+    char p0[0xbc];
+    B8 *progress;
+    char pc0[0xe0 - 0xc0];
+    Tm anim;
+    char p188[0x194 - 0x188];
+    int anim_frame;
+    float anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end;
+    int anim_id;
+    B8 anim_flags;
+};
+extern void stop(Tm *);
+extern void start(Tm *, Tm *);
+static inline void rewind(Owner *o) {
+    o->anim_time = 0.0f;
+    o->anim_frame = 0;
+    start(&o->anim, &o->anim);
+}
+static inline void loop(Owner *o, int st) {
+    if (o->anim_flags.b0) stop(&o->anim);
+    o->anim_id = st;
+    o->anim_time = 0.0f;
+    o->anim_rate = 1.0f;
+    o->anim_frame = (int)(o->anim_time / 0.05f);
+    o->anim_flags.b0 = 1;
+    o->anim_time_prev = o->anim_time;
+    o->anim_frame_end = o->anim_frame + 2;
+    { float e = 0.05f * (float)o->anim_frame_end; o->anim_frame_err = e - o->anim_time_prev; }
+    start(&o->anim, &o->anim);
+}
+struct Activity {
+    unsigned short flags;
+    Owner *owner;
+    int id;
+    virtual void d0();
+    B8 &bf() { return *(B8 *)this; }
+};
 struct A : Activity {
     int x10;
     void f();
 };
 void A::f() {
     Owner *o = owner;
-    switch (o->state) {
+    switch (o->anim_id) {
     case 0x11c:
         if (x10 == 0) {
-            if (o->xbc->b0) {
+            if (o->progress->b0) {
                 loop(o, 0);
                 bf().b2 = 1;
                 bf().b1 = 1;

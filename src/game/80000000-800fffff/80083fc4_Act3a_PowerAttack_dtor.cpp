@@ -1,30 +1,18 @@
-/* 80083fc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Act3a_PowerAttackFv */
+/* __dt__17Act3a_PowerAttackFv @ 80083fc4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Act3a_PowerAttackFv; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
+/* 80083ff4 sets the signed countdown at Character +0x240 decremented by 800431b0. */
 //CPP
 #include "match/ctx.h"
 
 
 typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Actor {
-    char p0[0xbc];
-    Bits *xbc;
-    char pc0[0xe0 - 0xc0];
-    char timer[0x194 - 0xe0];
-    int frame;
-    f32 time, rate, loopFrom, loopTime;
-    int loopEnd;
-    int motion;
-    Bits x1b0;
-    char p1b1[0x233 - 0x1b1];
-    Bits x233, x234, x235, x236;
-    char p237[0x240 - 0x237];
-    u8 x240;
-    char p241[0x30c - 0x241];
-    Bits x30c;
+struct Character {
+    char p0[0x240];
+    signed char hang_time;
 };
 struct Activity {
     Bits flags;
-    Actor *owner;
+    Character *owner;
     int id;
     virtual ~Activity();                 /* 0x80022bbc */
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
@@ -32,4 +20,4 @@ struct Activity {
 struct Act3a_PowerAttack : Activity {    /* vtable 0x8031820c */
     virtual ~Act3a_PowerAttack();
 };
-Act3a_PowerAttack::~Act3a_PowerAttack() { owner->x240 = 2; }
+Act3a_PowerAttack::~Act3a_PowerAttack() { owner->hang_time = 2; }

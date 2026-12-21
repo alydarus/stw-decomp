@@ -1,4 +1,10 @@
-/* 80080474 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80080474 */
+/* fn_80080474 @ 80080474  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
+ * Evidence:
+ * - RenderState fields (cullMode..zOffset) passed directly to GXSetCullMode, GXSetBlendMode, GXSetAlphaCompare,
+ *   GXSetZCompLoc, GXSetZMode, GXSetZScaleOffset (same layout as 8007d420).
+ * - Geometry fields (pos, uv, usePosArray, useUVArray) from 8007ec28 in the same gc_material_database.cpp unit;
+ *   8007f4f4 builds the material table. GXSetArray uses attributes 9 and 13.
+ */
 #include "match/ctx.h"
 typedef struct 
 {
@@ -7,91 +13,84 @@ typedef struct
   u8 b;
   u8 a;
 } GXColor;
-typedef struct Mat
+typedef struct RenderState
 {
-  int x0;
-  int x4;
-  int x8;
-  int xc;
-  int x10;
-  int x14;
-  int x18;
-  int x1c;
-  u8 x20;
-  u8 x21;
-  u8 x22;
-  u8 x23;
-  u8 x24;
+  int cullMode;
+  int blendType;
+  int blendSrc;
+  int blendDst;
+  int blendOp;
+  int alphaComp0;
+  int alphaOp;
+  int alphaComp1;
+  u8 alphaRef0;
+  u8 alphaRef1;
+  u8 zCompLoc;
+  u8 zTest;
+  u8 zWrite;
   char p25[3];
-  float x28;
-} Mat;
-typedef struct S32
+  float zOffset;
+} RenderState;
+typedef struct Texture
 {
   char p[0x20];
-} S32;
-typedef struct ME
+} Texture;
+typedef struct Material
 {
-  Mat *x0;
-  S32 *x4;
+  RenderState *state;
+  Texture *texture;
   char p8[0xc];
-} ME;
-typedef struct B
-{
-  char p0[0x3bc];
-  ME mats[80];
-  u16 idx[80];
-  S32 arr[1];
-} B;
+} Material;
 typedef struct M44
 {
   float m[4][4];
 } M44;
-typedef struct X
+typedef struct Instance
 {
-  GXColor x0;
-  u8 x4;
+  GXColor color;
+  u8 hasColor;
   char p5[3];
-  M44 m;
-} X;
-typedef struct DL
+  M44 mtx;
+} Instance;
+typedef struct DisplayList
 {
-  void *x0;
-  u32 x4;
-} DL;
-typedef struct L
+  void *data;
+  u32 size;
+} DisplayList;
+typedef struct Node
 {
-  struct L *x0;
-  X *x4;
-  DL *x8;
-} L;
-typedef struct H
+  struct Node *next;
+  Instance *inst;
+  DisplayList *dl;
+} Node;
+typedef struct Bucket
 {
-  L *x0;
+  Node *head;
   char p4[8];
-} H;
-typedef struct TT
+} Bucket;
+typedef struct Geometry
 {
-  int x0;
+  int pos;
   char p4[0xc];
-  int x10;
+  int uv;
   char p14[4];
-  u8 x18;
+  u8 usePosArray;
   char p19;
-  u8 x1a;
+  u8 useUVArray;
   char p1b;
-} TT;
+} Geometry;
 static char D_80365f28[0x3bc] = {0};
-static ME D_mats[80] = {0};
+static Material D_mats[80] = {0};
 static u16 D_idx[80] = {0};
-static S32 D_arr[4] = {0};
-extern H D_80367224[];
+static Texture D_arr[4] = {0};
+extern Bucket D_80367224[];
 extern char D_803848a8[];
 extern char D_803180a4[];
 extern u32 sda_m7ed8;
 extern u32 sda_m7404;
-extern Mat *sda_m7458;
+extern RenderState *sda_m7458;
 extern int sda_m7424;
-extern TT *sda_m7428;
+extern Geometry *sda_m7428;
 extern int sda_m744c;
 extern u32 sda_m7434;
 extern void fn_802b806c(int);
@@ -100,7 +99,7 @@ extern void fn_802ba9a4(int, u8, int, int, u8);
 extern void fn_802bb050(u8);
 extern void fn_802bb01c(u8, int, u8);
 extern void fn_802bb858(float, float);
-extern void fn_802b9b44(S32 *, int);
+extern void fn_802b9b44(Texture *, int);
 extern void fn_802b6c48(void);
 extern void fn_802b6c80(int, int, int, int, int);
 extern void fn_802b67fc(int, int);
@@ -137,16 +136,16 @@ void fn_80080474(void)
   u32 i;
   for (i = 0; i < sda_m7434; i++)
   {
-    Mat *mt;
-    ME *me;
-    L *l;
-    S32 **pt;
+    RenderState *mt;
+    Material *me;
+    Node *l;
+    Texture **pt;
     u32 tex0;
     u16 id;
-    TT *t;
+    Geometry *t;
     unsigned long tex1;
     id = D_idx[i];
-    l = D_80367224[id].x0;
+    l = D_80367224[id].head;
     if (0 == l)
     {
       continue;
@@ -160,7 +159,7 @@ void fn_80080474(void)
       continue;
     }
     me = &D_mats[id];
-    pt = &me->x4;
+    pt = &me->texture;
     if (*pt == 0)
     {
       ma = 0xb;
@@ -171,15 +170,15 @@ void fn_80080474(void)
       ma = 9;
       mb = 0xa;
     }
-    mt = me->x0;
+    mt = me->state;
     if (sda_m7458 != mt)
     {
-      fn_802b806c(mt->x0);
-      fn_802baf70(mt->x4, mt->x8, mt->xc, mt->x10);
-      fn_802ba9a4(mt->x14, mt->x20, mt->x18, mt->x1c, mt->x21);
-      fn_802bb050(mt->x22);
-      fn_802bb01c(mt->x23, 3, mt->x24);
-      fn_802bb858(1.0f, mt->x28);
+      fn_802b806c(mt->cullMode);
+      fn_802baf70(mt->blendType, mt->blendSrc, mt->blendDst, mt->blendOp);
+      fn_802ba9a4(mt->alphaComp0, mt->alphaRef0, mt->alphaOp, mt->alphaComp1, mt->alphaRef1);
+      fn_802bb050(mt->zCompLoc);
+      fn_802bb01c(mt->zTest, 3, mt->zWrite);
+      fn_802bb858(1.0f, mt->zOffset);
       sda_m7458 = mt;
     }
     if ((*pt) != 0)
@@ -194,8 +193,8 @@ void fn_80080474(void)
     {
       t = &sda_m7428[((*pt) - D_arr) - 4];
     }
-    tex1 = (t->x1a) ? (t->x10) : (0);
-    tex0 = (t->x18) ? (t->x0) : (0);
+    tex1 = (t->useUVArray) ? (t->uv) : (0);
+    tex0 = (t->usePosArray) ? (t->pos) : (0);
     fn_802b6c48();
     fn_802b6c80(0, 9, 1, 3, 0);
     fn_802b67fc(9, (tex0) ? (3) : (1));
@@ -213,14 +212,14 @@ void fn_80080474(void)
     }
     do
     {
-      X *x;
-      DL *d = l->x8;
-      x = l->x4;
+      Instance *x;
+      DisplayList *d = l->dl;
+      x = l->inst;
       if (x)
       {
         M44 m;
         float o[3][4];
-        m = x->m;
+        m = x->mtx;
         m.m[0][0] *= 0.0009765625f;
         m.m[0][1] *= 0.0009765625f;
         m.m[0][2] *= 0.0009765625f;
@@ -232,12 +231,12 @@ void fn_80080474(void)
         m.m[2][2] *= 0.0009765625f;
         fn_8029cff0(D_803848a8, &m, o);
         fn_802bb5a0(o, 0);
-        if (l->x4->x4)
+        if (l->inst->hasColor)
         {
           setMode(mb);
           fn_802ba824(0, 0xc);
           fn_802ba880(0, 0x1c);
-          fn_802ba7c0(0, l->x4->x0);
+          fn_802ba7c0(0, l->inst->color);
         }
         else
         {
@@ -251,11 +250,10 @@ void fn_80080474(void)
         fn_802bb5a0(o2, 0);
         setMode(ma);
       }
-      fn_802bb400(d->x0, d->x4);
-      l = l->x0;
+      fn_802bb400(d->data, d->size);
+      l = l->next;
     }
     while (l);
   }
 
 }
-

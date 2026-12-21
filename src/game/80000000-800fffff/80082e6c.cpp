@@ -1,8 +1,15 @@
-/* 80082e6c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* f__1AFv @ 80082e6c  EXACT GC/2.7 - alydarus (AI-generated, worker G2); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
+ * Table 80318234 + 0x10. The animation 0x113 case clears Character::last_attacker
+ * at +0x5e4, as in 80082658 and include/include/w6_types.h.
+ */
 //CPP
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
+struct Character : Owner {
+    char pad[0x5e4 - sizeof(Owner)];
+    Character *last_attacker;
+};
 extern void g(Owner *);
 struct A : Activity {
     void f();
@@ -15,7 +22,7 @@ void A::f() {
         break;
     case 0x113:
         loop(o, 0);
-        *(int *)((char *)owner + 0x5e4) = 0;
+        ((Character *)owner)->last_attacker = 0;
         bf().b2 = 1;
         bf().b1 = 1;
         break;

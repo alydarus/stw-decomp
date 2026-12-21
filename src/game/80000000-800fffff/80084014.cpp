@@ -1,12 +1,60 @@
-/* 80084014 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__1DFP5OwnerPC2V4 */
+/* __ct__1DFP5OwnerPC2V4 @ 80084014  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__1DFP5OwnerPC2V4; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
+/* 803181f8. Owner fields follow character_generated.h (anim +0xe0, flags23a +0x23a, order_next +0x544). */
 //CPP
 #include "match/ctx.h"
 
-#include "match/G2/act3.h"
+struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Tm { char d[0xa8]; };
+struct V4 { float x, y, z, w; };
+struct Owner {
+    char p0[0xe0];
+    Tm anim;
+    char p188[0x194 - 0x188];
+    int anim_frame;
+    float anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end;
+    int anim_id;
+    B8 anim_flags;
+    char p1b1[0x23a - 0x1b1];
+    B8 flags23a;
+    char p23b[0x544 - 0x23b];
+    void *order_next;
+};
+extern void stop(Tm *);
+extern void start(Tm *, Tm *);
+static inline void play(Owner *o, int st) {
+    if (o->anim_flags.b0) stop(&o->anim);
+    o->anim_id = st;
+    o->anim_time = 0.0f;
+    o->anim_rate = 1.0f;
+    o->anim_frame = (int)(o->anim_time / 0.05f);
+    o->anim_flags.b0 = 0;
+    start(&o->anim, &o->anim);
+}
+struct Rnd { int a, b; };
+extern Rnd gRnd;
+extern float frand(Rnd *);
 extern void fa(void *);
 extern void fh(V4 *);
+struct Activity {
+    unsigned short flags;
+    Owner *owner;
+    int id;
+    virtual void d0();
+    Activity(Owner *o, int i) {
+        flags = __rlwimi(flags, 0, 13, 18, 18);
+        flags = __rlwimi(flags, 0, 12, 19, 19);
+        flags = __rlwimi(flags, 1, 11, 20, 20);
+        flags = __rlwimi(flags, 0, 10, 21, 21);
+        flags = __rlwimi(flags, 0, 4, 27, 27);
+        owner = o;
+        id = i;
+    }
+    B8 &bf() { return *(B8 *)this; }
+};
 struct D_803181f8 : Activity {
-    unsigned char x10; V4 v;
+    unsigned char x10;
+    V4 v;
     virtual void d0();
     D_803181f8(Owner *o, const V4 *p);
 };
@@ -15,8 +63,8 @@ D_803181f8::D_803181f8(Owner *o, const V4 *p) : Activity(o, 0xca) {
     bf().b1 = 0;
     v = *p;
     x10 = 1;
-    if (o->f23a.b1) {
-        fa(o->x544);
+    if (o->flags23a.b1) {
+        fa(o->order_next);
         bf().b2 = 1;
         bf().b1 = 1;
         return;

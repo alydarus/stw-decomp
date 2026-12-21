@@ -1,17 +1,35 @@
-/* Act39_ShieldAction_dtor @ 8008317c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Act39_ShieldAction_dtor @ 8008317c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
+/* 80318234 + 8. As at 8008372c, 800831a0 tests sound.started before passing sound (+0x18) to 8018109c. */
 #include "match/ctx.h"
 #include "include/w6_types.h"
-extern char D_80318234[];
-M2C_UNK fn_80022bbc(Activity *, M2C_UNK);
-M2C_UNK fn_8018109c(u8 *);
 
-Activity *fn_8008317c(Activity *arg0) {
-    if (arg0 != NULL) {
-        arg0->vtbl = (char *)D_80318234;
-        if ((u32) M2C_FIELD(arg0, u32 *, 0x1C) != 0U) {
-            fn_8018109c(&arg0->data[8]);
+typedef struct Sound {
+    u32 id;
+    u32 started;
+} Sound;
+
+typedef struct Activity_80318234 {
+    ushort flags;
+    ushort pad2;
+    Character *owner;
+    int id;
+    void *vtbl;
+    int x10;
+    f32 x14;
+    Sound sound;
+} Activity_80318234;
+
+extern char D_80318234[];
+void fn_80022bbc(Activity_80318234 *, int);
+void fn_8018109c(Sound *);
+
+Activity_80318234 *fn_8008317c(Activity_80318234 *self) {
+    if (self != NULL) {
+        self->vtbl = (char *)D_80318234;
+        if (self->sound.started != 0U) {
+            fn_8018109c(&self->sound);
         }
-        fn_80022bbc(arg0, 0);
+        fn_80022bbc(self, 0);
     }
-    return arg0;
+    return self;
 }
