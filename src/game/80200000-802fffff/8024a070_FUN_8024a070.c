@@ -1,7 +1,16 @@
-/* FUN_8024a070 @ 8024a070  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8024a070 @ 8024a070  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Steps one slot of the effect 80193aec calls "gassed" (type 10). life and particle: written by 802495e8. quad: set by
+   80249b30. 802492a8 takes the start life as its total; 80249db4 passes the direction and time step (f1) and tests the low byte
+   of the result. 8024a094 calls 802492a8 and leaves its result in r3. */
 #include "match/ctx.h"
-M2C_UNK fn_802492a8(char *, s32, s16, s32, s32);
-
-void fn_8024a070(char *arg0, s32 arg1, s32 arg2) {
-    fn_802492a8(arg0 + 0x18, arg2, (s16) M2C_FIELD(arg0, u16 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), arg1);
+typedef struct {
+    char p0[0x10];
+    u16 life;
+    void *quad;
+    char particle[0x28];
+} Slot;
+typedef struct { f32 x, y, z; } V3;
+u8 fn_802492a8(char *particle, const V3 *drift, s16 total, void *quad, u8 update, f32 dt);
+u8 fn_8024a070(Slot *slot, u8 update, const V3 *drift, f32 dt) {
+    return fn_802492a8(slot->particle, drift, (s16)slot->life, slot->quad, update, dt);
 }

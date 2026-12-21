@@ -1,26 +1,29 @@
-/* 8024c3e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024c3e8 */
+/* 8024c3e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024c3e8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Pool of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c). capacity, count, items and
+   active: as used by 8024c84c and 8024ca60. Each item takes 32 sprites of app_projectile and 2 of app_smoke (8024c8f8);
+   pages is three for each item, sixteen sprites to a page.
+   Sprite is the 0x1c-byte record of particle_system_parser.cpp (8009f058). 8019a9bc fills it from the material: cell_width
+   and cell_height are the cell in pixels, columns and rows how many of them the texture holds, cell_u and cell_v the cell
+   over the texture size times 256. texture: set by 8009be6c. NeedList is the argument of 80199fd4. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; int a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
-typedef struct { Rec *recs; u32 n; } Cfg;
-typedef struct { char *name; int x4; } K;
-typedef struct { int a; int b; } L;
-typedef struct { int p; char *q; } M;
-typedef struct { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char x10[0x1c]; Rec slot[2]; u32 x64; } O;
-extern const K D_8030c388[2];
+typedef struct { u8 x0; char *name; u16 columns, rows; float cell_u, cell_v; u16 texture; u16 cell_width, cell_height; } Sprite;
+typedef struct { Sprite *entries; u32 count; } SpriteArray;
+typedef struct { char *name; int sprites; } Kind;
+typedef struct { int key; int sprites; } Need;
+typedef struct { int count; char *need; } NeedList;
+typedef struct { char p0[4]; u16 capacity; u16 count; char *items; void **active; char store[0x1c]; Sprite sprite[2]; u32 pages; } O;
+extern const Kind D_8030c388[2];
 extern char D_8033d740[];
 extern void fn_8024dbd8(void);
 extern void fn_8024dce0(void);
-extern int fn_802d2188(int, char *);
+extern int fn_802d2188(char *, char *);
 extern void fn_802c2f6c(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *fn_802c3214(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(M *, L *);
-extern void fn_80199fd4(void *, M *);
-extern void fn_8024c8f8(void *, void *, Rec *);
+extern void fn_80199d18(NeedList *, Need *);
+extern void fn_80199fd4(void *, NeedList *);
+extern void fn_8024c8f8(void *, void *, Sprite *);
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
 "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4",
@@ -28,10 +31,10 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "app_projectile", "app_smoke", "GC_HW2_Release_Prefix.h"
 };
 static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
-void fn_8024c3e8(O *o, u16 key, const Cfg *cfg) {
+void fn_8024c3e8(O *o, u16 key, const SpriteArray *sprites) {
     int off;
     u32 cnt;
-    Rec *recs;
+    Sprite *entries;
     u32 n2;
     u32 n;
     int j;
@@ -39,64 +42,64 @@ void fn_8024c3e8(O *o, u16 key, const Cfg *cfg) {
     int k;
     u32 kv;
     u16 kk;
-    M m;
-    L l;
+    NeedList list;
+    Need need;
     for (j = 0; j < 2; j++) {
-        for (i = 0; i < cfg->n; i++) {
-            if (fn_802d2188(*(int *)((char *)cfg->recs + i * 0x1c + 4), D_8030c388[j].name) == 0) {
-                Rec *r = (Rec *)((char *)cfg->recs + i * 0x1c);
-                Rec *t = (Rec *)((char *)o->slot + j * sizeof(Rec));
-                t->a0 = r->a0;
-                t->a4 = r->a4;
-                t->a8 = r->a8;
-                t->aa = r->aa;
-                t->ac = r->ac;
-                t->a10 = r->a10;
-                t->a14 = r->a14;
-                t->a16 = r->a16;
-                t->a18 = r->a18;
+        for (i = 0; i < sprites->count; i++) {
+            if (fn_802d2188(((Sprite *)((char *)sprites->entries + i * 0x1c))->name, D_8030c388[j].name) == 0) {
+                Sprite *r = (Sprite *)((char *)sprites->entries + i * 0x1c);
+                Sprite *t = (Sprite *)((char *)o->sprite + j * sizeof(Sprite));
+                t->x0 = r->x0;
+                t->name = r->name;
+                t->columns = r->columns;
+                t->rows = r->rows;
+                t->cell_u = r->cell_u;
+                t->cell_v = r->cell_v;
+                t->texture = r->texture;
+                t->cell_width = r->cell_width;
+                t->cell_height = r->cell_height;
                 break;
             }
         }
     }
     kv = key;
-    m.q = 0;
-    m.p = 0;
+    list.need = 0;
+    list.count = 0;
     for (k = 0; k < 2; k++) {
-        l.a = o->slot[k].a14;
-        l.b = kv * D_8030c388[k].x4;
-        fn_80199d18(&m, &l);
+        need.key = o->sprite[k].texture;
+        need.sprites = kv * D_8030c388[k].sprites;
+        fn_80199d18(&list, &need);
     }
-    fn_80199fd4(o->x10, &m);
-    o->x6 = 0;
-    o->x4 = key;
-    o->x64 = o->x4 * 3;
-    n = o->x4;
-    if (o->x8) {
-        fn_802c2f6c(o->x8, fn_8024dce0);
-        o->x8 = 0;
+    fn_80199fd4(o->store, &list);
+    o->count = 0;
+    o->capacity = key;
+    o->pages = o->capacity * 3;
+    n = o->capacity;
+    if (o->items) {
+        fn_802c2f6c(o->items, fn_8024dce0);
+        o->items = 0;
     }
     if (n) {
-        o->x8 = fn_802c3214(fn_80268b30(n * 0x27c + 0x10, D_8033d740, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8024dbd8, fn_8024dce0, 0x27c, n);
+        o->items = fn_802c3214(fn_80268b30(n * 0x27c + 0x10, D_8033d740, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8024dbd8, fn_8024dce0, 0x27c, n);
     }
-    n2 = o->x4;
-    if (o->xc) {
-        fn_80268d78(o->xc);
-        o->xc = 0;
+    n2 = o->capacity;
+    if (o->active) {
+        fn_80268d78(o->active);
+        o->active = 0;
     }
     if (n2) {
-        o->xc = fn_80268b30(n2 * 4, D_8033d740, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->active = fn_80268b30(n2 * 4, D_8033d740, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    for (kk = 0; kk < o->x4; kk++) {
+    for (kk = 0; kk < o->capacity; kk++) {
         int sz;
         int jj;
         jj = kk;
         sz = jj * 0x27c;
-        fn_8024c8f8(o->x8 + sz, o->x10, o->slot);
-        o->xc[jj] = o->x8 + sz;
+        fn_8024c8f8(o->items + sz, o->store, o->sprite);
+        o->active[jj] = o->items + sz;
     }
-    if (m.q) {
-        del(m.q);
-        m.q = 0;
+    if (list.need) {
+        del(list.need);
+        list.need = 0;
     }
 }

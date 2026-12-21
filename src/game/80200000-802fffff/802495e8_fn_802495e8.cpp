@@ -1,5 +1,5 @@
-/* fn_802495e8 @ 802495e8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   AI-generated. Starts one pool entry (called from fn_80249db4): draws the entry's particle state between
+/* fn_802495e8 @ 802495e8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   AI-generated. life: 8024a070 hands it to 802492a8 as the start life. Starts one pool entry (called from fn_80249db4): draws the entry's particle state between
    the two 0x28-byte templates at 8044864c and 80448674 through fn_80248e64 and keeps its result, then writes
    the start position into the entry's current track record and clears the record's fourth float.
    - The templates are passed by address with no stack copy (frame 0x10), so the callee takes pointers.
@@ -15,7 +15,7 @@ struct Rec { V3 pos; f32 w; };
 struct Track { Rec *rec; u16 x4; u16 cur; };
 struct Em {
     char p0[0x10];
-    s16 x10;
+    s16 life;
     char p12[2];
     Track *t;
     Fx fx;
@@ -30,7 +30,7 @@ void fn_802495e8(Em *e, const V3 *p);
 }
 void fn_802495e8(Em *e, const V3 *p)
 {
-    e->x10 = fn_80248e64(&D_8044864c, &D_80448674, &e->fx);
+    e->life = fn_80248e64(&D_8044864c, &D_80448674, &e->fx);
     V3 &d = e->pos();
     d.x = p->x;
     d.y = p->y;

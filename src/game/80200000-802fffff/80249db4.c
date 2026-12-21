@@ -1,34 +1,35 @@
-/* 80249db4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80249db4 */
+/* 80249db4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80249db4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Item of the effect 80193aec calls "gassed" (type 10, returned by 80249a70).
+   Steps it: starts one particle a frame at the next bone of the owner while stop is 0. Returns 1 once stopped and empty.
+   A is the Character: pos, skeleton and bone_matrices are the fields of character_generated.h, bone_count that of
+   skeleton_generated.h. size: fourth word of a quad, -1 when unused. */
 #include "match/ctx.h"
-#include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
 typedef struct V3 { float x, y, z; } V3;
 typedef struct V4 { float x, y, z, w; } V4;
-typedef struct Q { char p[0xc]; unsigned int xc; } Q;
-typedef struct H { Q *x0; char p4[2]; u16 x6; } H;
-typedef struct E { char p[0x14]; H *x14; char p18[0x40 - 0x18]; } E;
+typedef struct Q { char p[0xc]; unsigned int size; } Q;
+typedef struct H { Q *block; u16 page; u16 slot; } H;
+typedef struct E { char p[0x14]; H *quad; char p18[0x40 - 0x18]; } E;
 typedef struct Mx { char p[0xc]; float x; char p10[0xc]; float y; char p20[0xc]; float z; char p30[0x10]; } Mx;
-typedef struct Cnt { char p[4]; int x4; } Cnt;
+typedef struct Cnt { char p[4]; int bone_count; } Cnt;
 typedef struct A {
     char p[0x14];
-    float x14, x18, x1c, x20;
+    V4 pos;
     char p24[0x188 - 0x24];
-    Cnt *x188;
-    Mx *x18c;
+    Cnt *skeleton;
+    Mx *bone_matrices;
 } A;
 typedef struct O {
-    float x0, x4, x8, xc;
-    u8 x10;
+    V4 pos;
+    u8 stop;
     char p11[7];
-    int x18;
-    int x1c;
+    int bone;
+    int live;
     char p20[8];
-    A *x28;
+    A *owner;
     E e[32];
 } O;
 extern void fn_802495e8(E *, V3 *);
-extern u8 fn_8024a070(E *, void *, V3 *, float);
+extern u8 fn_8024a070(E *, u8, const V3 *, float);
 static inline E *slot(O *o, int i) {
     E *first = o->e;
     return &first[i];
@@ -38,52 +39,52 @@ static inline void setv(V3 *d, float x, float y, float z) {
     d->y = y;
     d->z = z;
 }
-u8 fn_80249db4(O *o, void *arg, float f) {
+u8 fn_80249db4(O *o, u8 update, float f) {
     V3 v;
     V4 z;
     int left;
     int i;
     u8 r;
-    if (!o->x10) {
-        int n = o->x18 + 1;
-        o->x18 = n;
-        if (n >= o->x28->x188->x4) o->x18 = 0;
-        if (o->x1c < 0x20) {
+    if (!o->stop) {
+        int n = o->bone + 1;
+        o->bone = n;
+        if (n >= o->owner->skeleton->bone_count) o->bone = 0;
+        if (o->live < 0x20) {
             int k;
             for (k = 0; k < 0x20; k++) {
                 E *e = slot(o, k);
-                if (e->x14->x0[e->x14->x6].xc == 0xffffffff) {
-                    Mx *m = &o->x28->x18c[o->x18];
+                if (e->quad->block[e->quad->slot].size == 0xffffffff) {
+                    Mx *m = &o->owner->bone_matrices[o->bone];
                     setv(&v, m->x, m->y, m->z);
                     fn_802495e8(e, &v);
-                    o->x1c++;
+                    o->live++;
                     break;
                 }
             }
         }
     }
-    left = o->x1c;
+    left = o->live;
     for (i = 0; left != 0 && i < 0x20; i++) {
         E *e = slot(o, i);
-        if (e->x14->x0[e->x14->x6].xc != 0xffffffff) {
+        if (e->quad->block[e->quad->slot].size != 0xffffffff) {
             z.x = 0.0f;
             z.y = 0.0f;
             z.z = 0.0f;
             left--;
-            if (!fn_8024a070(e, arg, (V3 *)&z, f)) {
-                e->x14->x0[e->x14->x6].xc = 0xffffffff;
-                o->x1c--;
+            if (!fn_8024a070(e, update, (V3 *)&z, f)) {
+                e->quad->block[e->quad->slot].size = 0xffffffff;
+                o->live--;
             }
         }
     }
     {
-        A *a = o->x28;
-        o->x0 = a->x14;
-        o->x4 = a->x18;
-        o->x8 = a->x1c;
-        o->xc = a->x20;
+        A *a = o->owner;
+        o->pos.x = a->pos.x;
+        o->pos.y = a->pos.y;
+        o->pos.z = a->pos.z;
+        o->pos.w = a->pos.w;
     }
     r = 0;
-    if (o->x10 && o->x1c == 0) r = 1;
+    if (o->stop && o->live == 0) r = 1;
     return r;
 }

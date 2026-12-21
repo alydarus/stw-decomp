@@ -1,9 +1,9 @@
-/* 8024d964 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024d964 */
+/* 8024d964 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024d964; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* Smoke sprite of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c).
+   full_size: size the sprite moves towards. */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef float f32;
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 static inline f32 My_sqrtf(f32 x) {
@@ -36,7 +36,6 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef unsigned short u16;
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V3 operator*(f32 k) const { return V3(x * k, y * k, z * k); }
     V3 operator+(const V3 &o) const { return V3(x + o.x, y + o.y, z + o.z); }
@@ -45,7 +44,7 @@ struct V4 { V3 p; int w; };
 struct Col { u8 r, g, b, a; };
 struct Buf { V4 pos[16]; int x100[16]; Col col[16]; };
 struct Em { Buf *buf; char p4[2]; u16 idx; V4 &Pos() { return buf->pos[idx]; } };
-struct Pt { V3 v; unsigned int xc; V3 d; f32 x1c;
+struct Pt { V3 v; unsigned int xc; V3 d; f32 full_size;
     Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); } };
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 extern "C" void fn_8019a768(char *, Em *);
@@ -69,12 +68,12 @@ extern "C" u8 fn_8024d964(Pt *p, int n, u8 flag, u8 upd, char *out, f32 damp, f3
                     p->xc |= 0x40000000;
                 }
                 if (n > 0) {
-                    p->x1c = 1.5f * (f32)(u16)n;
+                    p->full_size = 1.5f * (f32)(u16)n;
                 }
                 f32 m = (f32)cb[0x143];
                 m += (f32)(int)((p->xc & 0x40000000) >> 24);
                 u16 lo = q->w;
-                f32 step = 0.0078125f * (p->x1c - (f32)lo);
+                f32 step = 0.0078125f * (p->full_size - (f32)lo);
                 int s = rnd(step * m) + lo;
                 s |= s << 16;
                 q->w = s;

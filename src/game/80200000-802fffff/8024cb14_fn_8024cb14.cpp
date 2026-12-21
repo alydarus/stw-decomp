@@ -1,4 +1,4 @@
-/* fn_8024cb14 @ 8024cb14  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build)
+/* fn_8024cb14 @ 8024cb14  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Clean rewrite of the opt_lifetimes-off / opt_propagation-off match: no pragmas, no casts on the elements.
    Xbox partner 0x45730: stores the type, clears +0xc, copies the V3 at p+0x10 and the V4 at p, a colour
      {0x80, 0x80, 0x80, 0x40}, then a 13-way switch (default first) and a 32-pass loop: V4(0, 0, z) (0x1ad190 sets
@@ -11,6 +11,9 @@
      pass (8024ce3c); `v = V4(...)` copies the temporary's unset w. Copy-initialisation elides that store.
    Grey call, Arr<T, N>: &pts[i] is (o + i*16) then +0x3c in the same register (8024cf0c..8024cf14), as in
      8024d0d8 for the same object; a native array folds the 0x3c into the index. */
+/* Item of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c).
+   time: 8024d0d8 adds the step to it. alpha_scale: 8024d4c4 multiplies the speed by it for the alpha. end_size: size
+   8024d4c4 gives a sprite as it slows down. corner and extent: the box 8024ca60 makes. */
 #include "match/ctx.h"
 
 extern "C" double cos(double x);
@@ -41,15 +44,15 @@ struct Pt {
     u32 xc;
     Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); }
 };
-struct P { V4 x0; V3 x10; };
+struct P { V4 corner; V3 extent; };
 struct S {
     u8 x0;
     char *x4;
     char *x8;
-    f32 xc, x10, x14;
-    int x18;
-    V4 x1c;
-    V3 x2c;
+    f32 time, alpha_scale, end_size;
+    int type;
+    V4 corner;
+    V3 extent;
     char p38[4];
     Arr<Pt, 32> pts;
 };
@@ -66,39 +69,39 @@ void inc_first(char *p, Em *e);
 extern "C" void fn_8024cb14(S *o, const V3 *a, int type, const P *p, void *e) {
     f32 dz, dy, zhi, zlo, yhi, ylo;
     int i;
-    o->x18 = type;
-    o->xc = 0.0f;
-    o->x2c = p->x10;
-    o->x1c = p->x0;
+    o->type = type;
+    o->time = 0.0f;
+    o->extent = p->extent;
+    o->corner = p->corner;
     C4 col = { 0x80, 0x80, 0x80, 0x40 };
     o->x0 = 1;
     switch (type) {
     default:
-        o->x10 = D_80479958; o->x14 = 100.0f; zhi = 6.0f; zlo = 3.0f; yhi = 12.0f; ylo = 6.0f; break;
+        o->alpha_scale = D_80479958; o->end_size = 100.0f; zhi = 6.0f; zlo = 3.0f; yhi = 12.0f; ylo = 6.0f; break;
     case 1:
-        o->x10 = D_8047995c; o->x14 = 150.0f; zhi = 10.0f; zlo = 5.0f; yhi = 25.0f; ylo = 10.0f; break;
+        o->alpha_scale = D_8047995c; o->end_size = 150.0f; zhi = 10.0f; zlo = 5.0f; yhi = 25.0f; ylo = 10.0f; break;
     case 2:
-        o->x10 = D_80479960; o->x14 = 300.0f; zhi = 25.0f; zlo = 15.0f; yhi = 40.0f; ylo = 10.0f; break;
+        o->alpha_scale = D_80479960; o->end_size = 300.0f; zhi = 25.0f; zlo = 15.0f; yhi = 40.0f; ylo = 10.0f; break;
     case 3:
-        o->x10 = D_80479964; o->x14 = 400.0f; zhi = 35.0f; zlo = 25.0f; yhi = 60.0f; ylo = 10.0f; break;
+        o->alpha_scale = D_80479964; o->end_size = 400.0f; zhi = 35.0f; zlo = 25.0f; yhi = 60.0f; ylo = 10.0f; break;
     case 4:
-        o->x10 = D_80479968; o->x14 = 500.0f; zhi = 45.0f; zlo = 25.0f; yhi = 80.0f; ylo = 10.0f; break;
+        o->alpha_scale = D_80479968; o->end_size = 500.0f; zhi = 45.0f; zlo = 25.0f; yhi = 80.0f; ylo = 10.0f; break;
     case 5:
-        o->x10 = D_8047996c; o->x14 = 750.0f; zhi = 65.0f; zlo = 35.0f; yhi = 120.0f; ylo = 20.0f; break;
+        o->alpha_scale = D_8047996c; o->end_size = 750.0f; zhi = 65.0f; zlo = 35.0f; yhi = 120.0f; ylo = 20.0f; break;
     case 6:
-        o->x10 = D_80479970; o->x14 = 100.0f; zhi = 8.0f; zlo = 6.0f; yhi = 6.0f; ylo = 1.0f; break;
+        o->alpha_scale = D_80479970; o->end_size = 100.0f; zhi = 8.0f; zlo = 6.0f; yhi = 6.0f; ylo = 1.0f; break;
     case 7:
-        o->x10 = D_80479974; o->x14 = 150.0f; zhi = 15.0f; zlo = 10.0f; yhi = 10.0f; ylo = 2.0f; break;
+        o->alpha_scale = D_80479974; o->end_size = 150.0f; zhi = 15.0f; zlo = 10.0f; yhi = 10.0f; ylo = 2.0f; break;
     case 8:
-        o->x10 = D_80479978; o->x14 = 250.0f; zhi = 30.0f; zlo = 20.0f; yhi = 25.0f; ylo = 10.0f; break;
+        o->alpha_scale = D_80479978; o->end_size = 250.0f; zhi = 30.0f; zlo = 20.0f; yhi = 25.0f; ylo = 10.0f; break;
     case 9:
-        o->x10 = D_8047997c; o->x14 = 400.0f; zhi = 60.0f; zlo = 30.0f; yhi = 50.0f; ylo = 10.0f; break;
+        o->alpha_scale = D_8047997c; o->end_size = 400.0f; zhi = 60.0f; zlo = 30.0f; yhi = 50.0f; ylo = 10.0f; break;
     case 10:
-        o->x10 = D_80479980; o->x14 = 700.0f; zhi = 75.0f; zlo = 40.0f; yhi = 60.0f; ylo = 10.0f; break;
+        o->alpha_scale = D_80479980; o->end_size = 700.0f; zhi = 75.0f; zlo = 40.0f; yhi = 60.0f; ylo = 10.0f; break;
     case 11:
-        o->x10 = D_80479984; o->x14 = 1000.0f; zhi = 100.0f; zlo = 60.0f; yhi = 80.0f; ylo = 30.0f; break;
+        o->alpha_scale = D_80479984; o->end_size = 1000.0f; zhi = 100.0f; zlo = 60.0f; yhi = 80.0f; ylo = 30.0f; break;
     case 12:
-        o->x10 = D_80479984; o->x14 = 1000.0f; zhi = 100.0f; zlo = 60.0f; yhi = 80.0f; ylo = 30.0f;
+        o->alpha_scale = D_80479984; o->end_size = 1000.0f; zhi = 100.0f; zlo = 60.0f; yhi = 80.0f; ylo = 30.0f;
         col.r = 0;
         col.g = 0x80;
         col.b = 0;
