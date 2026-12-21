@@ -1,4 +1,8 @@
-/* 801f59a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f59a4 */
+/* 801f59a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f59a4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801f57ec sets both +0x20 and +0x24 from f1. 801f5958 restores the initial time.
+ * 801f59a4 updates it against the stopwatch times and targets (80303602, 80303612)
+ * and uses COUNTDOWN_0 through COUNTDOWN_5 (80303660..80303624) in descending time order.
+ * 8006b7dc stores the count at targets +4. The flag at +0x54 selects subtraction of the frame time. */
 //CPP
 #include "match/ctx.h"
 
@@ -11,52 +15,52 @@ struct Fx {
     virtual void v2();
     virtual void v3(V3 *, int);
 };
-struct O {
+struct Stopwatch {
     char p[0x24];
-    float x24;
+    float time;
     char p28[4];
-    Fx *x2c[6];
-    float *x44;
+    Fx *countdown[6];
+    float *times;
     char p48[4];
-    void **x4c;
-    u32 x50;
-    u8 x54;
+    void **targets;
+    u32 count;
+    u8 countingDown;
 };
 struct G { float x0; float x4; char p[8]; };
 extern "C" {
 extern G D_80360434;
 extern char D_8035b330[];
-void fn_80066f40(char *, void *, O *);
-void fn_800666ac(O *);
-void fn_800668a0(O *);
-void fn_80066724(O *, int);
+void fn_80066f40(char *, void *, Stopwatch *);
+void fn_800666ac(Stopwatch *);
+void fn_800668a0(Stopwatch *);
+void fn_80066724(Stopwatch *, int);
 }
-extern "C" void fn_801f59a4(O *o) {
-    float prev = o->x24;
+extern "C" void fn_801f59a4(Stopwatch *o) {
+    float previous = o->time;
     u32 i;
-    if (o->x54) {
-        o->x24 = prev - D_80360434.x4;
-        for (i = 0; i < o->x50; i++) {
-            if (prev > o->x44[i] && o->x24 <= o->x44[i]) fn_80066f40(D_8035b330, o->x4c[i], o);
+    if (o->countingDown) {
+        o->time = previous - D_80360434.x4;
+        for (i = 0; i < o->count; i++) {
+            if (previous > o->times[i] && o->time <= o->times[i]) fn_80066f40(D_8035b330, o->targets[i], o);
         }
         for (i = 0; i < 6; i++) {
-            if (prev >= (float)(i + 1) && o->x24 < (float)(i + 1) && o->x2c[i]) {
+            if (previous >= (float)(i + 1) && o->time < (float)(i + 1) && o->countdown[i]) {
                 V3 z;
                 z.x = 0.0f;
                 z.y = 0.0f;
                 z.z = 0.0f;
-                o->x2c[i]->v3(&z, 0);
+                o->countdown[i]->v3(&z, 0);
             }
         }
-        if (o->x24 <= 0.0f) {
+        if (o->time <= 0.0f) {
             fn_800666ac(o);
             fn_800668a0(o);
             fn_80066724(o, 0);
         }
     } else {
-        o->x24 = prev + D_80360434.x4;
-        for (i = 0; i < o->x50; i++) {
-            if (prev < o->x44[i] && o->x24 >= o->x44[i]) fn_80066f40(D_8035b330, o->x4c[i], o);
+        o->time = previous + D_80360434.x4;
+        for (i = 0; i < o->count; i++) {
+            if (previous < o->times[i] && o->time >= o->times[i]) fn_80066f40(D_8035b330, o->targets[i], o);
         }
     }
 }

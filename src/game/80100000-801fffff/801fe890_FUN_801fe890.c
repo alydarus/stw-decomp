@@ -1,11 +1,24 @@
-/* FUN_801fe890 @ 801fe890  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801fe890 @ 801fe890  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801fe7d4 passes the two pointers and selected descriptor. 801fea90 uses Emitter.pos, dir
+ * and desc at +4, +8 and +0x10. 801fe8c4 tests frozen at +0xc before calling 801fea90. */
 #include "match/ctx.h"
-M2C_UNK fn_801ff21c();
 
-void fn_801fe890(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg3;
-    M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    fn_801ff21c();
+typedef struct Vec4 Vec4;
+typedef struct Desc Desc;
+typedef struct Emitter {
+    char p0[4];
+    const Vec4 *pos;
+    const Vec4 *dir;
+    u8 frozen;
+    const Desc *desc;
+} Emitter;
+
+void fn_801ff21c(Emitter *);
+
+void fn_801fe890(Emitter *e, const Vec4 *pos, const Desc *desc, const Vec4 *dir) {
+    e->pos = pos;
+    e->dir = dir;
+    e->frozen = 0;
+    e->desc = desc;
+    fn_801ff21c(e);
 }

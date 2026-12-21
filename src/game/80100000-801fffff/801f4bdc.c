@@ -1,52 +1,40 @@
-/* 801f4bdc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f4bdc */
+/* 801f4bdc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f4bdc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801f23f8 passes the same Ramp to 801f4858 and 801f4bdc. See 801f48d4 for endpoints and slope,
+ * 801f3bb0 for dir_z/dir_x. sin (802d1d10) and cos (802d17a8) give slope and its reciprocal. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-extern double __frsqrte(double);
-extern float D_804782E0[16];
-static inline float My_sqrtf(float x) {
-    const double _half = .5;
-    const double _three = 3.0;
-    if (x > 0.0f) {
-        double guess = __frsqrte((double)x);
-        guess = _half * guess * (_three - guess * guess * x);
-        guess = _half * guess * (_three - guess * guess * x);
-        guess = _half * guess * (_three - guess * guess * x);
-        return (float)(x * guess);
-    } else if (x < 0.0) {
-        return D_804782E0[0];
-    } else {
-        float tmp = x;
-        int bits = *(int *)&tmp;
-        int cls;
-        switch (bits & 0x7f800000) {
-        case 0x7f800000:
-            if (bits & 0x7fffff) cls = 1; else cls = 2;
-            break;
-        case 0:
-            if (bits & 0x7fffff) cls = 5; else cls = 3;
-            break;
-        default:
-            cls = 4;
-            break;
-        }
-        if (cls == 1) return D_804782E0[0];
-        return x;
-    }
+
+#include "include/game/inl_shared.h"
+
+typedef struct Ramp {
+    f32 x0, x1, z0, z1;
+    f32 len0, len1;
+    f32 dir_z, dir_x;
+    f32 slope, inverse_slope;
+    f32 angle, length;
+} Ramp;
+
+static inline f32 len_sq(f32 z, f32 x)
+{
+    x *= x;
+    z *= z;
+    return x + z;
 }
-static inline float len2(float z, float x) { x *= x; z *= z; return x + z; }
-static inline float dist(float z, float x) { return My_sqrtf(len2(z, x)); }
-static inline float mul(float a, float b) { return a * b; }
-typedef struct { float x0, x4, x8, xc, x10, x14, x18, x1c; char p20[0xc]; float x2c; } O;
-void fn_801f4bdc(O *o, float a, float b, float c) {
-    o->x0 = a;
-    o->x8 = b;
-    o->x10 = dist(o->x8, o->x0);
+
+static inline f32 len(f32 z, f32 x)
+{
+    return My_sqrtf(len_sq(z, x));
+}
+
+void fn_801f4bdc(Ramp *r, f32 x0, f32 z0, f32 length) {
+    r->x0 = x0;
+    r->z0 = z0;
+    r->len0 = len(r->z0, r->x0);
     {
-        float t4 = a + mul(c, o->x1c);
-        float tc = b + mul(c, o->x18);
-        o->x4 = t4;
-        o->xc = tc;
+        f32 dx = length * r->dir_x;
+        f32 dz = length * r->dir_z;
+        r->x1 = x0 + dx;
+        r->z1 = z0 + dz;
     }
-    o->x14 = My_sqrtf(len2(o->xc, o->x4));
-    o->x2c = c;
+    r->len1 = My_sqrtf(len_sq(r->z1, r->x1));
+    r->length = length;
 }
