@@ -1,6 +1,13 @@
-/* EntLoad_TYPE_30_helper3 @ 80272338  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* EntLoad_TYPE_30_helper3 @ 80272338  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Stores two words; 8026ab34 passes the address of an 8-byte pair in the table sda_m7538. */
 #include "match/ctx.h"
-void fn_80272338(char *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+
+typedef struct Pair {
+    s32 x0;
+    s32 x4;
+} Pair;
+
+void fn_80272338(Pair *pair, s32 arg1, s32 arg2) {
+    pair->x0 = arg1;
+    pair->x4 = arg2;
 }

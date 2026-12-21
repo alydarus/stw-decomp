@@ -1,4 +1,7 @@
-/* CL_802714e8 @ 802714e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* EntLoad_DOOR @ 802714e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 198, calls this loader at 0x80068a04. Xbox 0x136277, case 198 (0x137ddf),
+ * calls 0x1415b0 and records ET_DOOR (0x2a4c88). GC 8006901c also names this type.
+ * Keep the fn_802714e8 linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -38,7 +41,7 @@ struct V { float a, b, c, d; int e, f, g, h, i, j, k, l, m; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_8023ce18(T_8023cd0c *, V *);
-T_8023cd0c *fn_802714e8(char *self, char **argp) {
+extern "C" T_8023cd0c *fn_802714e8(char *self, char **argp) {
     char *s = *argp;
     T_8023cd0c *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8023cd0c;
     V v;

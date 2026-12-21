@@ -1,4 +1,7 @@
-/* CL_80271f6c @ 80271f6c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* EntLoad_PICKUP_RANDOMISER @ 80271f6c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 213, calls this loader at 0x80068b30. Xbox 0x136277, case 213 (0x138064),
+ * calls 0x13c690 and records ET_PICKUP_RANDOMISER (0x2a5370).
+ * Keep the fn_80271f6c linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -40,7 +43,7 @@ u8 fn_80177ee4(int);
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_8017d448(T_8017d384 *, V *);
-T_8017d384 *fn_80271f6c(char *self, char **argp) {
+extern "C" T_8017d384 *fn_80271f6c(char *self, char **argp) {
     char *s = *argp;
     T_8017d384 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8017d384;
     V v;

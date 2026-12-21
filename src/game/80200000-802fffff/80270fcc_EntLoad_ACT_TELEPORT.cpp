@@ -1,4 +1,7 @@
-/* CL_80270fcc @ 80270fcc  EXACT GC/2.7 -O4,s -relax_pointers -str pool (factory-base-CL) - worker B */
+/* EntLoad_ACT_TELEPORT @ 80270fcc  EXACT GC/2.7 -O4,s -relax_pointers -str pool (factory-base-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 193, calls this loader at 0x800689a0. Xbox 0x136277, case 193 (0x137d08),
+ * calls 0x1411f0 and records ET_ACT_TELEPORT (0x2a5484).
+ * Keep the fn_80270fcc linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -40,7 +43,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_8002ecd4(void *, const char *, const char *);
 void fn_80172114(int, void *);
-C_80312278 *fn_80270fcc(char *self, char **argp) {
+extern "C" C_80312278 *fn_80270fcc(char *self, char **argp) {
     const char *s = *argp;
     void *p = operator new(104, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     C_80312278 *o = new (p) C_80312278;

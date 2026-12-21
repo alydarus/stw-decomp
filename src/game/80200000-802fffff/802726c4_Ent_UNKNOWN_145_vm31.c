@@ -1,29 +1,38 @@
-/* Ent_SQUAD_ACT_CHANGE_ALLIANCE_vm31 @ 802726c4  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_SQUAD_ACT_CHANGE_ALLIANCE_vm31 @ 802726c4  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Deleting destructor: slot +0x7c of the vtable 8033ea84. Entity layout and the deleting flag:
+ * include/include/entity_iface_803145bc.h and the base destructor 8003ae8c, which clears +8 and +0xc. */
 #include "match/ctx.h"
+
+typedef struct Entity {
+    void *vtbl;
+    s16 x4;
+    u16 uid;
+    int x8, xc;
+} Entity;
+
 extern char D_8033EA84[];
 extern char D_8032B2B8[];
 extern char D_80311D24[];
 extern char D_80316CF0[];
-M2C_UNK fn_80268d78(char *);
+void fn_80268d78(void *ptr);
 
-char *fn_802726c4(char *arg0, s16 arg1) {
-
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8033EA84);
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8032B2B8);
-            if (arg0 != NULL) {
-                M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80311D24);
-                if (arg0 != NULL) {
-                    M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-                    M2C_FIELD(arg0, s32 *, 8) = 0;
-                    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+Entity *fn_802726c4(Entity *entity, s16 deleting) {
+    if (entity != NULL) {
+        entity->vtbl = D_8033EA84;
+        if (entity != NULL) {
+            entity->vtbl = D_8032B2B8;
+            if (entity != NULL) {
+                entity->vtbl = D_80311D24;
+                if (entity != NULL) {
+                    entity->vtbl = D_80316CF0;
+                    entity->x8 = 0;
+                    entity->xc = 0;
                 }
             }
         }
-        if (arg1 > 0) {
-            fn_80268d78(arg0);
+        if (deleting > 0) {
+            fn_80268d78(entity);
         }
     }
-    return arg0;
+    return entity;
 }

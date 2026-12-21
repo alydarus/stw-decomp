@@ -1,4 +1,7 @@
-/* CL_802706c0 @ 802706c0  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* EntLoad_LADON_MESSAGE @ 802706c0  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 178, calls this loader at 0x8006889c. Xbox 0x136277, case 178 (0x137ad9),
+ * calls 0x140b80 and records ET_LADON_MESSAGE (0x2a5524).
+ * Keep the fn_802706c0 linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -38,7 +41,7 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct L1_80331b3c : B { int a, b; L1_80331b3c(int x, int y) { a = x; b = y; } virtual ~L1_80331b3c(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-L1_80331b3c *fn_802706c0(char *self, char **argp) {
+extern "C" L1_80331b3c *fn_802706c0(char *self, char **argp) {
     char *s = *argp;
     int v;
     switch (*(unsigned *)(s + 0x38)) {

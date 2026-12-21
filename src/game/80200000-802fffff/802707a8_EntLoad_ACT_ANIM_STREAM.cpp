@@ -1,4 +1,7 @@
-/* CL_802707a8 @ 802707a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* EntLoad_ACT_ANIM_STREAM @ 802707a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 179, calls this loader at 0x800688b0. Xbox 0x136277, case 179 (0x137b04),
+ * calls 0x140c40 and records ET_ACT_ANIM_STREAM (0x2a5510).
+ * Keep the fn_802707a8 linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -39,7 +42,7 @@ extern char D_8033E328[];
 void fn_8002f6f4(T_8002f524 *, char *);
 void fn_8002ecd4(T_8002f524 *, char *, char *);
 void fn_80172114(int, T_8002f524 *);
-T_8002f524 *fn_802707a8(char *self, char **argp) {
+extern "C" T_8002f524 *fn_802707a8(char *self, char **argp) {
     char *s = *argp;
     T_8002f524 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8002f524;
     fn_8002f6f4(o, s + 0x70);

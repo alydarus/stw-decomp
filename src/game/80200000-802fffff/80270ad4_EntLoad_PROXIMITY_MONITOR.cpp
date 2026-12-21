@@ -1,4 +1,7 @@
-/* CL_80270a04 @ 80270a04  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* EntLoad_PROXIMITY_MONITOR @ 80270ad4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 184, calls this loader at 0x80068914. Xbox 0x136277, case 184 (0x137bdb),
+ * calls 0x13c080 and records ET_PROXIMITY_MONITOR (0x2a54bc).
+ * Keep the fn_80270ad4 linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -33,17 +36,13 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_801d1e00 { char pad0[0x20]; T_801d1e00(); };
-struct V { int a, b; };
-void fn_801d1ed0(T_801d1e00 *, V *);
+struct T_802338c4 { char pad0[0x3c]; T_802338c4(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-T_801d1e00 *fn_80270a04(char *self, char **argp) {
+void fn_802339b0(T_802338c4 *, int, int, float, float, int, int);
+extern "C" T_802338c4 *fn_80270ad4(char *self, char **argp) {
     char *s = *argp;
-    T_801d1e00 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_801d1e00;
-    V v;
-    v.a = *(int *)(s + 0x38);
-    v.b = *(int *)(s + 0x3c);
-    fn_801d1ed0(o, &v);
+    T_802338c4 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_802338c4;
+    fn_802339b0(o, *(int *)(s + 0x38), *(int *)(s + 0x3c), *(float *)(s + 0x40), *(float *)(s + 0x44), *(int *)(s + 0x48), *(int *)(s + 0x4c));
     return o;
 }
