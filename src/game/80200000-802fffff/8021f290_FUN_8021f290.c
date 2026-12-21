@@ -1,16 +1,34 @@
-/* FUN_8021f290 @ 8021f290  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8021f290 @ 8021f290  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8021ede0 (se_zombie_rise.cpp at 0x803399f0) sets capacity and clears count at +0x0/+0x4,
+ * allocates entries at +0x8 and fills the pointer array at +0xc with their addresses.
+ * The same loop stores the array index at entry +0x4.
+ */
 #include "match/ctx.h"
-s32 fn_8021f2fc(s32, s32);
-s32 fn_8021f290(char *arg0, s32 arg1) {
-    s32 temp_r4;
-    s32 temp_r5;
 
-    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r5 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        fn_8021f2fc((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5 * 4)))), arg1);
-        temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r4 + 1);
-        return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r4 * 4)))), s32 *, 4);
+typedef struct {
+    char pad[0x4];
+    int index;
+} Entry;
+
+typedef struct {
+    int capacity;
+    int count;
+    Entry *entries;
+    Entry **ptrs;
+} Pool;
+
+typedef struct { float x, y, z, w; } Vec4;
+
+void fn_8021f2fc(Entry *entry, const Vec4 *pos);
+
+int fn_8021f290(Pool *pool, const Vec4 *pos)
+{
+    int slot;
+
+    if (pool->count < pool->capacity) {
+        fn_8021f2fc(pool->ptrs[pool->count], pos);
+        slot = pool->count++;
+        return pool->ptrs[slot]->index;
     }
     return -1;
 }
