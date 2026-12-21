@@ -1,4 +1,5 @@
-/* fn_8007441c @ 8007441c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_8007441c @ 8007441c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * The call at 800745b8 uses the first font at +0xc. Its callee 800776e8 iterates all 72 handles.
    80074534..54 copies the eye. 80074558..60 reloads z/y/x, and 80074564..6c adds the float at 8047b270.
    ORIGINAL READS UNSET VALUES: 80074570 stores f31 into target.w with no assignment to f31 in this function.
    8005c798..a4 sets the list tail to the address of the empty head at +0x4c4. FUN_800e80c8 writes four single bytes.
@@ -48,7 +49,7 @@ extern Sys D_803c8678;
 extern Camera D_803849c8;
 extern Sys D_803a871c;
 extern Sys D_803a3028;
-extern struct { char p0[0xc]; void *xc; } D_80361bf8;
+extern struct { char p0[0xc]; void *font; } D_80361bf8;
 extern Sys D_80448bc0;
 extern Sys D_803d5988;
 extern Sys D_8038d9e0;
@@ -80,7 +81,7 @@ void fn_80146f80(Sys *);
 void FUN_800e80c8(ModeBytes *);
 void fn_800d8450(void *);
 void FUN_800e86e8(Sys *);
-void FUN_800776e8(void *);
+void Font_RemoveAllTexts(void *);
 void FUN_80255260(Sys *);
 void FUN_801f7000(Sys *);
 void FUN_800bde68(void *);
@@ -125,7 +126,7 @@ extern "C" void fn_8007441c(void) {
     FUN_800e80c8(&sda_m7068);
     fn_800d8450(sda_m7500);
     FUN_800e86e8(&D_803a3028);
-    FUN_800776e8(D_80361bf8.xc);
+    Font_RemoveAllTexts(D_80361bf8.font);
     FUN_80255260(&D_80448bc0);
     FUN_801f7000(&D_803d5988);
     FUN_800bde68(sda_m7504);

@@ -1,9 +1,10 @@
-/* 8007774c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007774c */
+/* Font_AddRun @ 8007774c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007774c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
 
-/* Writes the glyphs of one line into the font's sprite pages: x, y, z, size, texture rectangle, colour and depth per
+/* Font: a font of the text manager (80076970); Run: the page, first sprite and count this writes, kept per line by 80077eb8.
+   Writes the glyphs of one line into the font's sprite pages: x, y, z, size, texture rectangle, colour and depth per
    glyph. '|' toggles the 0x8000 sprite flag, the 0xa6 escape picks a colour ('0'..'6') or draws an icon ('A'..'N').
    Glyphs are cut at the top edge (sda13_m74b8) and the bottom edge (sda13_m7ef8). Returns 0 when the pages are full.
    TexRect: default constructor 0x800a96cc (0, 0, 0xff, 0xff) and empty destructor 0x80078a4c, which lies in the code of
@@ -93,7 +94,7 @@ extern "C" u32 fn_802cd3cc(const char *);
 extern "C" void fn_800d17bc(char *, u8, const Vector4 &, u8, float);
 /* ORIGINAL READS UNSET VALUE: Vector4(a, b, c) and Vector4(v) leave w unset, so the w of p + offset below is copied
    unset (DOL 0x80077a20 stfs f27, f27 is never written; fix for PC port: set w) */
-extern "C" u8 fn_8007774c(Font *o, const char *s, const Vector3 *pos, Run *out, float scale, float depth) {
+extern "C" u8 Font_AddRun(Font *o, const char *s, const Vector3 *pos, Run *out, float scale, float depth) {
     Vector4 p(*pos);
     u32 first = o->Index();
     u32 page = o->page;

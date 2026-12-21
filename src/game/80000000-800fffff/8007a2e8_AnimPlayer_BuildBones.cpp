@@ -1,4 +1,5 @@
-/* 8007a2e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007a2e8 */
+/* AnimPlayer_BuildBones @ 8007a2e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007a2e8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * AnimPlayer (gc_types.h): the animation player a character holds at +0xe0; 80047550 passes that address. */
 //CPP
 #include "match/ctx.h"
 
@@ -93,7 +94,7 @@ struct Bone { V3 pos; char pc[4]; int parent; char p14[4]; };
 struct Anim { Bone *bones; int count; int stride; Track *track[1]; };
 struct Extra { Quat turn[40]; f32 scale[40]; u8 on[1]; };
 struct Flags { u8 blend : 1, turn : 1, restart : 1, rest : 5; };
-struct Pose {
+struct AnimPlayer {
     char p0[8];
     Quat *frames;
     char pc[8];
@@ -136,11 +137,11 @@ struct Pose {
 };
 extern "C" {
 void fn_8007b6d8(const Quat *, Mtx *); // rotation to matrix
-void fn_8007ab60(Pose *, Mtx *); // bounds
+void AnimPlayer_GrowBounds(AnimPlayer *, Mtx *); // 8007ab60
 void fn_8007b548(Mtx *, const Mtx *, const Mtx *); // product
 }
 
-extern "C" void fn_8007a2e8(Pose *o)
+extern "C" void AnimPlayer_BuildBones(AnimPlayer *o)
 {
     u32 f = o->frame;
     u32 nf = f + 1;
@@ -203,7 +204,7 @@ extern "C" void fn_8007a2e8(Pose *o)
     }
     o->min.Set(1000.0f, 1000.0f, 1000.0f);
     o->max.Set(-1000.0f, -1000.0f, -1000.0f);
-    fn_8007ab60(o, o->bones);
+    AnimPlayer_GrowBounds(o, o->bones);
     if (o->extra) {
         for (i = 0; i < o->anim->count; i++) {
             V3 pos = o->bones[i].Pos();

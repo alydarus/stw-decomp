@@ -1,4 +1,6 @@
-/* 800731bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Load__5LevelFv */
+/* 800731bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Load__5LevelFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 80073308 passes the language from 8007d00c, not a pointer. 80073328 calls 80076970 with slot -1.
+   80073430 recreates sprite lists. 800735a4 adds the Globals database via 800766cc. */
 //CPP
 #include "match/ctx.h"
 
@@ -44,13 +46,11 @@ struct Game {
 };
 struct Font;
 struct TextDatabase;
-struct Texts {
+struct TextManager {
     int language;
     char p4[8];
     Font *font;
-    void Install(Font *);                                    /* 0x8007670c */
-    void Load(const char *name, int, int);                   /* 0x80076970 */
-    void Add(TextDatabase *);                                /* 0x800766cc */
+    int LoadFont(const char *name, u32 idx, bool localised);
 };
 struct TextDatabase {
     char p0[0x2c];
@@ -122,7 +122,9 @@ struct Level {
 };
 extern "C" {
 extern Game D_80365d8c;
-extern Texts D_80361bf8;
+extern TextManager D_80361bf8;
+void TextManager_Init(TextManager *, int language);
+int fn_800766cc(TextManager *, TextDatabase *);
 extern SlotTable D_803a314c;
 extern LoadLog D_803d843c;
 extern char D_80447ecc[], D_8038b774[], D_803a8210[], D_803c2e54[], D_803c6124[], D_803c1b50[], D_8038d280[], D_80358f58[],
@@ -133,7 +135,7 @@ extern Environment *sda_m7538;
 extern UserInterface *sda_m7504;
 extern InGameMenu *sda_m7500;
 extern void *sda_m602c;
-extern Font *sda_m6ff8;
+extern int sda_m6ff8;
 void fn_80006e64();
 void fn_8023e9d4(void *);
 int fn_8023ebc4(void *);
@@ -143,7 +145,7 @@ void fn_800a90cc(void *);
 void fn_80124ff0(void *);
 void fn_8016d204(void *);
 void fn_8006c0a8(Environment *);
-void fn_80076b94(Font *);
+void Font_CreateSpriteLists(Font *);
 void fn_801aecb4();
 void fn_801586a0();
 void fn_8015aba0();
@@ -191,14 +193,14 @@ void Level::Load() {
         D_803d843c.Mark("After battle data init");
         sda_m7538 = new Environment;
         D_803d843c.Mark("After loading environment");
-        D_80361bf8.Install(sda_m6ff8);
-        D_80361bf8.Load("APP_ps2font", -1, 0);
+        TextManager_Init(&D_80361bf8, sda_m6ff8);
+        D_80361bf8.LoadFont("APP_ps2font", -1, false);
         D_803d843c.Mark("After installing font");
         sda_m7504 = new UserInterface;
         D_803d843c.Mark("After loading UI");
     } else {
         fn_8006c0a8(sda_m7538);
-        fn_80076b94(D_80361bf8.font);
+        Font_CreateSpriteLists(D_80361bf8.font);
         reloaded = 0;
     }
     PageSet &pages = D_80365d8c.pages;
@@ -215,7 +217,7 @@ void Level::Load() {
     D_803d843c.Mark("After setting up weapon trails");
     fn_800da324(D_8038d280);
     D_803d843c.Mark("After initialising big anims");
-    D_80361bf8.Add(new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
+    fn_800766cc(&D_80361bf8, new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
     D_803d843c.Mark("After installing global text database");
     fn_8006bd90(sda_m7538);
     D_803d843c.Mark("After initialising waypoint indices");

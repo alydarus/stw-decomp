@@ -1,4 +1,5 @@
-/* 8010e688 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010e688 */
+/* 8010e688 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010e688; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 8010ec04 calls the same TextManager method as 80073328, with the localised flag set. */
 //CPP
 #include "match/ctx.h"
 
@@ -142,7 +143,15 @@ void strpad_fn(void) {
     sink("SPEAK"); /* 0x62e */
 }
 extern char D_80323258[];
-extern char D_80361bf8[];
+struct Font;
+struct TextManager {
+    int language;
+    char p4[4];
+    int fontCount;
+    Font *fonts[4];
+    int LoadFont(const char *name, unsigned int idx, bool localised);
+};
+extern TextManager D_80361bf8;
 struct V0 { char p0[0xc]; virtual void f0(unsigned char); };
 struct V1 { char p0[8]; virtual void g0(); virtual int f1(void *); };
 extern int FUN_80007d68(const void *, const char *);
@@ -155,7 +164,6 @@ extern int FUN_800086bc(const void *, int, const void *);
 extern int FUN_800088c0(const void *, int, int);
 extern int FUN_80008ab0();
 extern int FUN_80008ab0(int);
-extern int FUN_80076970(const void *, const void *, int, int);
 extern int FUN_8007faf4(const void *, const void *);
 extern unsigned int FUN_800f6cf4(const void *);
 extern unsigned int FUN_800ff1b8(int);
@@ -377,7 +385,7 @@ extern "C" int FUN_8010e688(int param_1)
                         FUN_80124734(auStack_138,FUN_80008ab0());
                         iVar7 = *(int *)(param_1 + 0xfc);
                         *(int *)(param_1 + 0xfc) = iVar7 + 1;
-                        FUN_80076970(D_80361bf8,auStack_138,iVar7,1);
+                        D_80361bf8.LoadFont(auStack_138, iVar7, true);
                     } else if (FUN_80124890(FUN_80112284(puVar13,0),"TPAGE")) {
                         FUN_80124120(auStack_3d0,param_1 + 0x8c,FUN_80112284(puVar13,1));
                         iv3 = FUN_80123f64(auStack_3d0);
