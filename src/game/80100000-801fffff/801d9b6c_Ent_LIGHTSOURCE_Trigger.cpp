@@ -1,14 +1,20 @@
-/* 801d9b6c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d9b6c */
+/* Ent_ACT_KILLZONE_Trigger @ 801d9b6c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d9b6c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 55 to 8026b99c, which builds this class (vtable 80331494);
+   8006901c holds "ET_ACT_KILLZONE" for the same number, and so does the Xbox build.
+   It is the first slot of the listener table (thunk 801da26c): the target, the time pointer and the weight.
+   ranged_helper: +0x10c of the object at Character +0x548; 8012bebc keeps the target, the time and the weight there. */
 //CPP
 #include "match/ctx.h"
 
-struct Light;
-struct Model { char p0[0x10c]; Light *x10c; };
-struct Unit { char p0[0x548]; Model *x548; };
-struct O { char p0[0x20]; Unit *x20; char p24[0x58]; int x7c; int x80; int x84; };
-extern "C" void fn_8012bebc(Light *);
-extern "C" void fn_801d9b6c(O *o, int a, int b) {
-    o->x7c = a;
-    if (o->x20 && o->x20->x548 && o->x20->x548->x10c) fn_8012bebc(o->x20->x548->x10c);
-    o->x84 = b;
+struct RangedHelper;
+struct CombatManager { char p0[0x10c]; RangedHelper *ranged_helper; };
+struct Character { char p0[0x548]; CombatManager *combat_mgr; };
+struct Ent_ACT_KILLZONE { char p0[0x20]; Character *owner; char p24[0x7c - 0x24]; Character *target; void *killzone; f32 *time; };
+extern "C" void fn_8012bebc(RangedHelper *helper, Character *target, f32 *time, f32 weight);
+
+extern "C" void fn_801d9b6c(Ent_ACT_KILLZONE *order, Character *target, f32 *time, f32 weight) {
+    order->target = target;
+    if (order->owner && order->owner->combat_mgr && order->owner->combat_mgr->ranged_helper)
+        fn_8012bebc(order->owner->combat_mgr->ranged_helper, target, time, weight);
+    order->time = time;
 }

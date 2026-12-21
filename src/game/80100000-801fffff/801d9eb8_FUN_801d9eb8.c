@@ -1,8 +1,18 @@
-/* FUN_801d9eb8 @ 801d9eb8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d9eb8 @ 801d9eb8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   8006901c calls this on the entities of type 128 and names them ET_ACT_FIRE_ONE_ARROW (case 0x80). 8006a218 looks an
+   entity up by its id. target: 801d9f38 and 801da028 shoot at the entity at +0x58. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-s32 fn_8006a218(M2C_UNK, s32);
 
-void fn_801d9eb8(char *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x58) = fn_8006a218(((s32)D_8035B330), M2C_FIELD(arg0, s32 *, 0x54));
+struct Entity;
+typedef struct {
+    char p0[0x54];
+    int target_id;
+    struct Entity *target;
+} Ent_ACT_FIRE_ONE_ARROW;
+
+extern char D_8035B330[];
+extern struct Entity *fn_8006a218(void *manager, int id);
+
+void fn_801d9eb8(Ent_ACT_FIRE_ONE_ARROW *order) {
+    order->target = fn_8006a218(D_8035B330, order->target_id);
 }

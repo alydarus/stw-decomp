@@ -1,59 +1,92 @@
-/* 801d3c24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d3c24 */
+/* fn_801d3c24 @ 801d3c24  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d3c24; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   801d4394 saves the target user count before incrementing it. 801d41a4 sets the limit to the minimum plus two.
+   801d3c24 sets +0x58 for a listener that receives the selected owner in 801d42a4.
+   killzone: the ET_KILLZONE object (its functions, e.g. 801d3450, 801d37fc and 801d4a80, pass it here).
+   A link is one of the 170 records of 0x20 bytes at D_803cac8c: +0 a Character, +4 its current target, +8 a listener,
+   +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use.
+   picks_target (+0x1e): 801d41a4 gives a target only to the links that have it; 801d42a4 tells the others about the first one.
+   failed_count: Character +0x5fe, raised by 801d9bc8 each time 8012be0c returns 0.
+   The listener is the second base of the ET_ACT_KILLZONE order (801d9d20). D_80358f58+8 is a Character; +6 its uid. */
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct W { virtual void s0(int, float *, float); virtual u8 s1(); virtual int s2(); virtual u8 s3(); };
-struct E { char p[0x5fe]; u8 x5fe; };
-struct O;
-struct S { E *x0; int x4; W *x8; int xc; O *x10; int x14; int x18; u8 x1c; u8 x1d; u8 x1e; u8 x1f; };
-struct H { char p[6]; u16 x6; };
-struct G { char p[8]; H *x8; };
-struct O { char p[0x44]; u16 x44; char p46[0x4c - 0x46]; float x4c; char p50[0x58 - 0x50]; u8 x58; char p59[0x304 - 0x59]; S **x304; u32 x308; };
-extern "C" S D_803cac8c[0xaa];
-extern "C" G D_80358f58;
-static inline S *alloc() {
+struct Ent_KILLZONE;
+struct Character { char p0[6]; u16 uid; char p8[0x5fe - 8]; u8 failed_count; };
+struct Listener {
+    virtual void notify(Character *target, f32 *time, f32 weight);
+    virtual u8 target_mode();
+    virtual int target_uid();
+    virtual u8 picks_target();
+};
+struct KillzoneLink {
+    Character *owner;
+    Character *target;
+    Listener *listener;
+    void *shooter;
+    Ent_KILLZONE *killzone;
+    int target_uid;
+    Character *last_target;
+    u8 target_mode;
+    u8 users_at_assignment;
+    u8 picks_target;
+    u8 in_use;
+};
+struct Ent_KILLZONE {
+    char p0[0x44];
+    u16 countdown;
+    char p46[0x4c - 0x46];
+    f32 time_left;
+    char p50[0x58 - 0x50];
+    u8 has_owner_listener;
+    char p59[0x304 - 0x59];
+    KillzoneLink **links;
+    u32 link_count;
+};
+struct Globals { char p0[8]; Character *character; };
+extern "C" KillzoneLink D_803cac8c[0xaa];
+extern "C" Globals D_80358f58;
+
+static inline KillzoneLink *alloc_link() {
     int i;
     for (i = 0; i < 0xaa; i++) {
-        S *s = &D_803cac8c[i];
-        if (s->x1f == 0) {
-            s->x1f = 1;
-            return s;
+        KillzoneLink *link = &D_803cac8c[i];
+        if (link->in_use == 0) {
+            link->in_use = 1;
+            return link;
         }
     }
     return 0;
 }
-extern "C" void fn_801d3c24(O *o, E *e, W *w) {
-    S *s;
-    S **slot;
-    if (o->x308 >= 0xaa) return;
-    s = alloc();
-    s->x0 = e;
-    s->x8 = w;
-    s->x10 = o;
-    s->x4 = 0;
-    s->x18 = 0;
-    s->xc = 0;
-    if (e) e->x5fe = 0;
-    s->x1d = 0;
-    if (w) {
-        s->x1e = w->s3();
-        s->x1c = w->s1();
-        s->x14 = w->s2();
-        if (s->x1c == 0) {
-            s->x1c = 3;
-            s->x14 = D_80358f58.x8->x6;
+
+extern "C" void fn_801d3c24(Ent_KILLZONE *killzone, Character *owner, Listener *listener) {
+    KillzoneLink *link;
+    KillzoneLink **slot;
+    if (killzone->link_count >= 0xaa) return;
+    link = alloc_link();
+    link->owner = owner;
+    link->listener = listener;
+    link->killzone = killzone;
+    link->target = 0;
+    link->last_target = 0;
+    link->shooter = 0;
+    if (owner) owner->failed_count = 0;
+    link->users_at_assignment = 0;
+    if (listener) {
+        link->picks_target = listener->picks_target();
+        link->target_mode = listener->target_mode();
+        link->target_uid = listener->target_uid();
+        if (link->target_mode == 0) {
+            link->target_mode = 3;
+            link->target_uid = D_80358f58.character->uid;
         }
     } else {
-        s->x1e = 0;
+        link->picks_target = 0;
     }
-    slot = &o->x304[o->x308++];
-    if (slot) *slot = s;
-    if (w && o->x4c > 0.0f && !w->s3()) {
-        o->x58 = 1;
-        w->s0(0, &o->x4c, 0.0f);
+    slot = &killzone->links[killzone->link_count++];
+    if (slot) *slot = link;
+    if (listener && killzone->time_left > 0.0f && !listener->picks_target()) {
+        killzone->has_owner_listener = 1;
+        listener->notify(0, &killzone->time_left, 0.0f);
     }
-    o->x44 = 0;
+    killzone->countdown = 0;
 }

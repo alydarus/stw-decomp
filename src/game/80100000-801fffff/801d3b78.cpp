@@ -1,25 +1,30 @@
-/* 801d3b78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d3b78 */
+/* fn_801d3b78 @ 801d3b78  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d3b78; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   killzone: the ET_KILLZONE object (its functions, e.g. 801d3450, 801d37fc and 801d4a80, pass it here).
+   A link is one of the 170 records of 0x20 bytes at D_803cac8c: +0 a Character, +4 its current target, +8 a listener,
+   +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use. The listener call is the one of 801d4034. */
 //CPP
 #include "match/ctx.h"
 
-struct P { virtual void v0(int, int, float); };
-struct E { int x0; void *x4; P *x8; void *xc; };
-struct O { char p[0x304]; E **x304; unsigned x308; };
-extern "C" float sda2_m4cb8;
-extern "C" void fn_801d4bf8(void *);
-extern "C" void fn_801d3b78(O *o, void *x) {
-    E *e;
-    unsigned i;
-    for (i = 0; i < o->x308; i++) {
-        e = o->x304[i];
-        if ((e->x4 != 0 && e->x4 == x) || x == 0) {
-            P *p = e->x8;
-            if (p) {
-                p->v0(0, 0, sda2_m4cb8);
+struct Character;
+struct Ent_SHOOTER;
+struct Listener { virtual void notify(Character *target, f32 *time, f32 weight); };
+struct KillzoneLink { Character *owner; Character *target; Listener *listener; Ent_SHOOTER *shooter; };
+struct Ent_KILLZONE { char p0[0x304]; KillzoneLink **links; u32 link_count; };
+extern "C" void fn_801d4bf8(Ent_SHOOTER *shooter);
+
+extern "C" void fn_801d3b78(Ent_KILLZONE *killzone, Character *target) {
+    KillzoneLink *link;
+    u32 i;
+    for (i = 0; i < killzone->link_count; i++) {
+        link = killzone->links[i];
+        if ((link->target != 0 && link->target == target) || target == 0) {
+            Listener *listener = link->listener;
+            if (listener) {
+                listener->notify(0, 0, 0.0f);
             } else {
-                fn_801d4bf8(e->xc);
+                fn_801d4bf8(link->shooter);
             }
-            e->x4 = 0;
+            link->target = 0;
         }
     }
 }

@@ -1,31 +1,37 @@
-/* 801d41a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d41a4 */
+/* fn_801d41a4 @ 801d41a4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d41a4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   801d4394 saves the target user count before incrementing it. 801d41a4 sets the limit to the minimum plus two.
+   801d3c24 sets +0x58 for a listener that receives the selected owner in 801d42a4.
+   killzone: the ET_KILLZONE object (its functions, e.g. 801d3450, 801d37fc and 801d4a80, pass it here).
+   A link is one of the 170 records of 0x20 bytes at D_803cac8c: +0 a Character, +4 its current target, +8 a listener,
+   +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use.
+   +0xa of a target entry is the user count 801d388c lowers and 801d4394 / 801d45fc raise. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char p[0xa]; u8 b0a; char pb; } E;
-typedef struct { char p[0x1c]; u8 b1c; char p1d; u8 b1e; } P;
-typedef struct { char p[0x44]; short h44; char p46; u8 b47; char p48[8]; u32 x50; char p54[4]; u8 b58; char p59[0x304 - 0x59]; P **x304; u32 x308; char p30c[0xb04 - 0x30c]; E *xb04; u32 xb08; } O;
+typedef struct { char p[0xa]; u8 users; char pb; } KillzoneTarget;
+typedef struct { char p[0x1c]; u8 target_mode; char p1d; u8 picks_target; } KillzoneLink;
+typedef struct { char p[0x44]; short countdown; char p46; u8 user_limit; char p48[8]; struct Character *link_owner; char p54[4]; u8 has_owner_listener; char p59[0x304 - 0x59]; KillzoneLink **links; u32 link_count; char p30c[0xb04 - 0x30c]; KillzoneTarget *targets; u32 target_count; } Ent_KILLZONE;
 extern const int sda_m6878;
-extern void fn_801d4394(O *, P *);
-extern void fn_801d45fc(O *, P *);
-extern void fn_801d42a4(O *);
-void fn_801d41a4(O *o) {
+extern void fn_801d4394(Ent_KILLZONE *, KillzoneLink *);
+extern void fn_801d45fc(Ent_KILLZONE *, KillzoneLink *);
+extern void fn_801d42a4(Ent_KILLZONE *);
+void fn_801d41a4(Ent_KILLZONE *killzone) {
     u32 i;
     u32 j;
-    o->h44 = sda_m6878;
-    if (o->xb08) {
-        o->b47 = 200;
-        for (i = 0; i < o->xb08; i++) {
-            if (o->xb04[i].b0a < o->b47) o->b47 = o->xb04[i].b0a;
+    killzone->countdown = sda_m6878;
+    if (killzone->target_count) {
+        killzone->user_limit = 200;
+        for (i = 0; i < killzone->target_count; i++) {
+            if (killzone->targets[i].users < killzone->user_limit) killzone->user_limit = killzone->targets[i].users;
         }
-        o->b47 += 2;
-        for (j = 0; j < o->x308; j++) {
-            P *p = o->x304[j];
-            if (p->b1e) {
-                if (p->b1c == 3) fn_801d4394(o, p);
-                else fn_801d45fc(o, p);
+        killzone->user_limit += 2;
+        for (j = 0; j < killzone->link_count; j++) {
+            KillzoneLink *link = killzone->links[j];
+            if (link->picks_target) {
+                if (link->target_mode == 3) fn_801d4394(killzone, link);
+                else fn_801d45fc(killzone, link);
             }
         }
-        if (o->b58 && o->x50 == 0) fn_801d42a4(o);
+        if (killzone->has_owner_listener && killzone->link_owner == 0) fn_801d42a4(killzone);
     }
 }

@@ -1,4 +1,7 @@
-/* fn_801d42a4 @ 801d42a4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801d42a4 @ 801d42a4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   killzone: the ET_KILLZONE object (its functions, e.g. 801d3450, 801d37fc and 801d4a80, pass it here).
+   A link is one of the 170 records of 0x20 bytes at D_803cac8c: +0 a Character, +4 its current target, +8 a listener,
+   +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use.
  * Rewrite of a tricked match. On the owner's link table (+0x304, count +0x308) it records at +0x50 the target of the
  * first link that has the byte at +0x1e set and a target at +0; then every link with +0x1e clear and a listener is
  * notified with that target and the time at +0x4c when it is positive, or with no time.
@@ -13,39 +16,39 @@ struct Target;
 struct Listener {
     virtual void notify(Target *target, f32 *time, f32 weight);
 };
-struct Link {
-    Target *x0;
+struct KillzoneLink {
+    Target *owner;
     Target *target;
     Listener *listener;
     char padc[0x1e - 0xc];
-    u8 x1e;
+    u8 picks_target;
 };
-struct Host_801d42a4 {
+struct Ent_KILLZONE {
     char pad0[0x4c];
-    f32 x4c;
-    Target *x50;
+    f32 time_left;
+    Target *link_owner;
     char pad54[0x304 - 0x54];
-    Link **links;
-    u32 nlinks;
+    KillzoneLink **links;
+    u32 link_count;
 };
 
-extern "C" void fn_801d42a4(Host_801d42a4 *h)
+extern "C" void fn_801d42a4(Ent_KILLZONE *h)
 {
     u32 i;
-    for (i = 0; i < h->nlinks; i++) {
-        Link *l = h->links[i];
-        if (l->x1e && l->x0) {
-            h->x50 = l->x0;
+    for (i = 0; i < h->link_count; i++) {
+        KillzoneLink *l = h->links[i];
+        if (l->picks_target && l->owner) {
+            h->link_owner = l->owner;
             break;
         }
     }
-    for (i = 0; i < h->nlinks; i++) {
-        Link *l = h->links[i];
-        if (!l->x1e && l->listener) {
-            if (h->x4c > 0.0f) {
-                l->listener->notify(h->x50, &h->x4c, 0.0f);
+    for (i = 0; i < h->link_count; i++) {
+        KillzoneLink *l = h->links[i];
+        if (!l->picks_target && l->listener) {
+            if (h->time_left > 0.0f) {
+                l->listener->notify(h->link_owner, &h->time_left, 0.0f);
             } else {
-                l->listener->notify(h->x50, 0, 0.0f);
+                l->listener->notify(h->link_owner, 0, 0.0f);
             }
         }
     }

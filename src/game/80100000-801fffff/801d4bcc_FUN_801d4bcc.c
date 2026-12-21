@@ -1,10 +1,22 @@
-/* FUN_801d4bcc @ 801d4bcc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d4bcc @ 801d4bcc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   shooter: the ET_SHOOTER object; 801d4a80 (reached from its slots +0x1c..+0x28) registers it with a killzone at +0xc of a link.
+   target / time / weight: the arguments a listener of the same link gets instead (801d388c, 801d4394, 801d45fc). */
 #include "match/ctx.h"
-M2C_UNK fn_80066840();
 
-void fn_801d4bcc(char *arg0, s32 arg1, s32 arg2, f32 farg0) {
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x48) = farg0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg2;
-    fn_80066840();
+typedef struct Character Character;
+typedef struct {
+    char p0[0x40];
+    Character *target;
+    char p44[4];
+    f32 weight;
+    f32 *time;
+} Ent_SHOOTER;
+
+extern void fn_80066840(Ent_SHOOTER *shooter);
+
+void FUN_801d4bcc(Ent_SHOOTER *shooter, Character *target, f32 *time, f32 weight) {
+    shooter->target = target;
+    shooter->weight = weight;
+    shooter->time = time;
+    fn_80066840(shooter);
 }

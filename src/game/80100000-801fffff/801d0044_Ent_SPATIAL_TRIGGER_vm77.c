@@ -1,0 +1,42 @@
+/* Ent_SPATIAL_TRIGGER_vm77 @ 801d0044  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 59 to 8026bcc8, which builds this class (vtable 803300b0);
+   the Xbox build names type 59 ET_SPATIAL_TRIGGER.
+   vm77: slot +0x134 of that vtable. active: +0x1c is the byte 80066840 / 800668a0 set and clear.
+   801cfcd4 clears +0x64 and +0x68 in the same way. +0x40 of the entity manager is a float copied to +0x68. */
+#include "match/ctx.h"
+
+typedef struct {
+    char p0[4];
+    u16 id;
+    char p6[0x1c - 6];
+    u8 active;
+    char p1d[0x48 - 0x1d];
+    u32 x48;
+    u32 x4c;
+    char p50[0x64 - 0x50];
+    void *x64;
+    f32 start_time;
+} Ent_SPATIAL_TRIGGER;
+
+typedef struct {
+    char p0[0x40];
+    f32 time;
+} EntityManager;
+
+extern EntityManager D_8035b330;
+extern void fn_80066840(Ent_SPATIAL_TRIGGER *entity);
+extern void fn_80066f40(EntityManager *manager, u16 id, Ent_SPATIAL_TRIGGER *sender);
+
+void Ent_SPATIAL_TRIGGER_vm77(Ent_SPATIAL_TRIGGER *trigger) {
+    if (trigger->active == 0) {
+        if (trigger->x48 != 0) {
+            trigger->x64 = trigger;
+        } else {
+            fn_80066f40(&D_8035b330, trigger->id, trigger);
+        }
+        if (trigger->x48 != 0 || trigger->x4c != 0) {
+            fn_80066840(trigger);
+            trigger->start_time = D_8035b330.time;
+        }
+    }
+}
