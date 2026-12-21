@@ -1,4 +1,7 @@
-/* FUN_800473c8 @ 800473c8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, earlier draft fixed after review)
+/* FUN_800473c8 @ 800473c8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, earlier draft fixed after review); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The vector at +0x1d8 is Camera eye (803849c8 +0x1c, "eye" in 8007d114) minus position.
+   yaw, char_type and anim follow character_generated.h. The xform cursor starts at +0x64 but the first
+   matrix store is at +0x68 (80045404, also 8003fa74). scale multiplies the matrix rows.
  * Twin of 800471f0/800472fc (flags233 at +0x233): unless 0x80, stores the offset to D_803849c8 in +0x1d8; unless
  * 0x10, counts in sda_m74f0 and builds the anim matrix at +0xe0 (+0x40) either from +0x68 scaled by +0x54 with the
  * position as translation (+0x239 0x04) or through 80049d68 (reads f1, f2, r4), then 8007abfc; char type 0x39 ends
@@ -8,6 +11,7 @@
  * Review fix: the matrix is a flat f32[16], so the row pointers r1 = r0 + 4 and r2 = r0 + 8 stay inside the array.
  * Unset read: v1d8.w is left undefined by the 3-float V4 constructor, as in 800472fc. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/game_enums.h"
 
 struct V3 { f32 x, y, z; };
 struct V4 {
@@ -25,16 +29,16 @@ struct O {
     char p[0x14];
     V3 pos;
     char p20[0x50 - 0x20];
-    f32 x50;
-    f32 x54;
+    f32 yaw;
+    f32 scale;
     char p58[0x68 - 0x58];
-    M44 m68;
+    M44 xform;
     char pa8[0xc4 - 0xa8];
-    int xc4;
+    int char_type;
     char pc8[0xe0 - 0xc8];
-    Xe0 xe0;
+    Xe0 anim;
     char p1b8[0x1d8 - 0x1b8];
-    V4 v1d8;
+    V4 to_eye;
     char p1e8[0x233 - 0x1e8];
     BF f233;
     char p234[0x239 - 0x234];
@@ -75,9 +79,9 @@ extern "C" void FUN_800473c8(O *o) {
         return;
     }
     V3 *p = &o->pos;
-    o->v1d8 = V4(D_803849c8.pos.x - p->x, D_803849c8.pos.y - p->y, D_803849c8.pos.z - p->z);
+    o->to_eye = V4(D_803849c8.pos.x - p->x, D_803849c8.pos.y - p->y, D_803849c8.pos.z - p->z);
     if (o->f233.b3) {
-        if (o->xc4 == 0x39)
+        if (o->char_type == CT_LADON)
             fn_800478b8(o);
         else
             fn_800477d0(o);
@@ -85,11 +89,11 @@ extern "C" void FUN_800473c8(O *o) {
     }
     sda_m74f0++;
     if (o->f239.b5)
-        scale_trans(&o->xe0.m, &o->m68, o->x54, p);
+        scale_trans(&o->anim.m, &o->xform, o->scale, p);
     else
-        FUN_80049d68(&o->xe0, o->x50, o->x54, p);
-    FUN_8007abfc(&o->xe0);
-    if (o->xc4 == 0x39)
+        FUN_80049d68(&o->anim, o->yaw, o->scale, p);
+    FUN_8007abfc(&o->anim);
+    if (o->char_type == CT_LADON)
         fn_800478b8(o);
     else
         fn_800477d0(o);

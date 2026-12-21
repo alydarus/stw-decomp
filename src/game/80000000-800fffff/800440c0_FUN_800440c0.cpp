@@ -1,11 +1,12 @@
-/* 800440c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800440c0 */
+/* 800440c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800440c0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   queue_n / queue as in 800456fc and 80044474. */
 //CPP
 #include "match/ctx.h"
 
 typedef signed char s8;
 struct Order;
-struct Character { char p0[0x530]; s8 x530; char p531[0x3]; Order **x534; };
+struct Character { char p0[0x530]; s8 queue_n; char p531[0x3]; Order **queue; };
 extern "C" Order *fn_800440c0(Character *c, s8 i) {
-    if (i >= c->x530) return 0;
-    return c->x534[i];
+    if (i >= c->queue_n) return 0;
+    return c->queue[i];
 }

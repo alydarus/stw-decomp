@@ -1,4 +1,6 @@
-/* death_drop_pickups @ 80046b34  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5, GLM-5.3-Flash. Review and header edits by GPT-6.3 Astra)
+/* death_drop_pickups @ 80046b34  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5, GLM-5.3-Flash. Review and header edits by GPT-6.3 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   drop_types: this function passes death_drop_pickup_type and _count of BattleStats to 80046d04, which stores them at
+   +0x5b8 and +0x5bc. The four bytes hold PICKUP_TYPE_ values (game_enums.h).
    Rewrite of a machine-tuned match. With flag 0x40 of +0x239 and a nonzero kill_flag, try the character's
    drop. Unless its type is zero and chance >= 100, also try the player's drop. A further type-1 roll requires
    no 1, 2 or 3 among the four bytes at +0x5b8 and a health sum below the limit. Always call fn_80046fa0.
@@ -42,7 +44,7 @@ struct Character {
     char pad23a[0x310 - 0x23a];
     Health health;
     char pad31c[0x5b8 - 0x31c];
-    u8 x5b8[4];
+    u8 drop_types[4];
 };
 
 struct Tuning { char pad0[0x2d1c]; u16 x2d1c; };
@@ -77,7 +79,7 @@ void death_drop_pickups(Character *c)
             }
             ok = 1;
             for (i = 0; i < 4; i++) {
-                if (c->x5b8[i] == 3 || c->x5b8[i] == 2 || c->x5b8[i] == 1) {
+                if (c->drop_types[i] == 3 || c->drop_types[i] == 2 || c->drop_types[i] == 1) {
                     ok = 0;
                     break;
                 }

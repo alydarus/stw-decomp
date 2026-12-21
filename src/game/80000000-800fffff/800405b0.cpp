@@ -1,9 +1,14 @@
-/* 800405b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800405b0 */
+/* 800405b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800405b0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Field names: include/include/character_generated.h (char_type, health, order_next, module_pool) and battle_stats_bits.h (+0x77
+   masks 0xc0 / 0x30). owner (+0x20): the DOL text 802ebe22 "Activity has no owning character" tests it at 80043dc8.
+   The pool text at 802ebdca is "out of character memory pool data". */
 //CPP
 #include "match/ctx.h"
+#include "include/game_enums.h"
 
 typedef unsigned char u8;
-struct C {
+struct T;
+struct Order {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -40,22 +45,23 @@ struct C {
     virtual void v33();
     virtual void v34();
     virtual void f94();
-    char p4[0x1c]; void *x20;
+    char p4[0x1c]; T *owner;
 };
-struct D { char p[0x77]; u8 hi : 2; u8 mid : 2; u8 lo : 4; };
+struct BattleStats { char p[0x77]; u8 unblockable_attacks : 2; u8 explosive : 2; u8 : 4; };
+struct Health { BattleStats *stats; char p4[0x40]; };
 struct T {
-    char p[0xc4]; int xc4; char pc8[0x248]; D *x310; char p314[0x230]; C *x544; char p548[0xd8];
-    struct Pool { char buf[0x81c]; int used; } pool;
+    char p[0xc4]; int char_type; char pc8[0x248]; Health health; char p354[0x1f0]; Order *order_next; char p548[0xd8];
+    struct Pool { char buf[0x81c]; int used; } module_pool;
 };
 extern "C" {
 extern char D_802ebbf0[];
 void fn_8007bad8(char *, ...);
-C *fn_8020773c(void *);
-C *fn_802071b4(void *);
-C *fn_80206898(void *);
-C *fn_80206c14(void *);
-C *fn_80206ef4(void *);
-C *fn_80206180(void *);
+Order *fn_8020773c(void *);
+Order *fn_802071b4(void *);
+Order *fn_80206898(void *);
+Order *fn_80206c14(void *);
+Order *fn_80206ef4(void *);
+Order *fn_80206180(void *);
 }
 static inline void *palloc(T::Pool *pl, int sz) {
     int old = pl->used;
@@ -67,34 +73,34 @@ static inline void *palloc(T::Pool *pl, int sz) {
     return pl->buf + old;
 }
 extern "C" void fn_800405b0(T *t) {
-    if (t->x544 == 0) {
+    if (t->order_next == 0) {
         void *p;
-        if (t->xc4 == 0x15) {
-            p = palloc(&t->pool, 0x70);
+        if (t->char_type == CT_ROMAN_ZOMBIE_WARRIOR) {
+            p = palloc(&t->module_pool, 0x70);
             if (p) p = fn_8020773c(p);
-            t->x544 = (C *)p;
-        } else if (t->x310->mid) {
-            p = palloc(&t->pool, 0x90);
+            t->order_next = (Order *)p;
+        } else if (t->health.stats->explosive) {
+            p = palloc(&t->module_pool, 0x90);
             if (p) p = fn_802071b4(p);
-            t->x544 = (C *)p;
-        } else if (t->xc4 == 0x2e || t->xc4 == 0x2f || t->xc4 == 0x30) {
-            p = palloc(&t->pool, 0x60);
+            t->order_next = (Order *)p;
+        } else if (t->char_type == CT_GIGANTES_WARRIOR || t->char_type == CT_GIGANTES_BOSS || t->char_type == CT_GIGANTES_PET) {
+            p = palloc(&t->module_pool, 0x60);
             if (p) p = fn_80206898(p);
-            t->x544 = (C *)p;
-        } else if (t->xc4 == 0x11 || t->xc4 == 0x33) {
-            p = palloc(&t->pool, 0x60);
+            t->order_next = (Order *)p;
+        } else if (t->char_type == CT_SEJANUS || t->char_type == CT_UNDEAD_SEJANUS) {
+            p = palloc(&t->module_pool, 0x60);
             if (p) p = fn_80206c14(p);
-            t->x544 = (C *)p;
-        } else if (t->xc4 == 0x1f) {
-            p = palloc(&t->pool, 0x60);
+            t->order_next = (Order *)p;
+        } else if (t->char_type == CT_ROMAN_PRIEST) {
+            p = palloc(&t->module_pool, 0x60);
             if (p) p = fn_80206ef4(p);
-            t->x544 = (C *)p;
+            t->order_next = (Order *)p;
         } else {
-            p = palloc(&t->pool, 0x60);
+            p = palloc(&t->module_pool, 0x60);
             if (p) p = fn_80206180(p);
-            t->x544 = (C *)p;
+            t->order_next = (Order *)p;
         }
     }
-    t->x544->x20 = t;
-    t->x544->f94();
+    t->order_next->owner = t;
+    t->order_next->f94();
 }

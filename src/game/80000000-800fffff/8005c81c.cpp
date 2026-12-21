@@ -1,17 +1,18 @@
-/* 8005c81c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__3MgrFv */
+/* 8005c81c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__3MgrFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   80043dc8 takes just the Character pointer. The array base and count are used for indexing here. */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct E { char p[0x233]; B8 f233; char pad[0xea0 - 0x234]; };
+struct Character { char p[0x233]; B8 flags233; char pad[0xea0 - 0x234]; };
 struct RGBA { u8 r, g, b, a; };
 extern signed char sda13_m75f4;
 extern u32 sda13_m75f8;
 extern RGBA sda2_m7340;
-struct Mgr { char p[8]; E *x8; char pc[4]; u32 x10; void f(); };
-extern "C" void fn_80043dc8(E *, E *, u32);
+struct Mgr { char p[8]; Character *characters; char pc[4]; u32 count; void f(); };
+extern "C" void Character_think(Character *);
 extern "C" void fn_80088c8c(RGBA *, int);
 extern "C" void fn_80164564(void);
 void Mgr::f() {
@@ -20,9 +21,9 @@ void Mgr::f() {
         sda13_m75f8 = 0;
         sda13_m75f4 = 1;
     }
-    for (i = 0; i < x10; i++) {
-        E *e = &x8[(i + sda13_m75f8) % x10];
-        if (!e->f233.b0) fn_80043dc8(e, x8, x10);
+    for (i = 0; i < count; i++) {
+        Character *e = &characters[(i + sda13_m75f8) % count];
+        if (!e->flags233.b0) Character_think(e);
     }
     {
         RGBA c = sda2_m7340;

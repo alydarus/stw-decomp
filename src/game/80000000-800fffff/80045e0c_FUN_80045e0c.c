@@ -1,7 +1,13 @@
-/* FUN_80045e0c @ 80045e0c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80045e0c @ 80045e0c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The word at +0x614 is the cell of the CellLink at +0x610 (80049390, 800494a0; 80044474 fills it from the 40 x 40 grid).
+   8006fad4 walks the trigger boxes of that 0x110-byte cell. */
 #include "match/ctx.h"
-M2C_UNK fn_8006fad4(s32, void *, s32, s32, void *);
+struct Cell;
+struct CellLink { struct Character *self; struct Cell *cell; struct Character *prev; struct Character *next; };
+struct Character { char p0[0x610]; struct CellLink link; };
+void fn_8006fad4(struct Cell *, struct Character *, int, int, struct Character *);
 
-void fn_80045e0c(void *arg0, s32 arg1, s32 arg2) {
-    fn_8006fad4(M2C_FIELD(arg0, s32 *, 0x614), arg0, arg1, arg2, arg0);
+void fn_80045e0c(struct Character *c, int a, int b)
+{
+    fn_8006fad4(c->link.cell, c, a, b, c);
 }
