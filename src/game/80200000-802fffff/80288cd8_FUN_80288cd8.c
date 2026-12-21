@@ -1,7 +1,16 @@
-/* FUN_80288cd8 @ 80288cd8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80288cd8 @ 80288cd8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80288b84 passes the same +0x10 member through 80288e24 to Sprite::Release (80288e44), whose second argument is a FreeList. */
 #include "match/ctx.h"
-M2C_UNK fn_80199f00(s32);
 
-void fn_80288cd8(s32 arg0) {
-    fn_80199f00(arg0 + 0x10);
+typedef struct { u8 pad0[0xc]; int blocks; u8 pad10[0xc]; } FreeList;
+typedef struct {
+    u8 pad0[0x10];
+    FreeList freeList;
+} List;
+
+void fn_80199f00(FreeList *);
+
+void fn_80288cd8(List *list)
+{
+    fn_80199f00(&list->freeList);
 }

@@ -1,10 +1,14 @@
-/* 80285af4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80285af4 */
+/* 80285af4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80285af4; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80285e34 stores untouched f31 as d.w. GC 80285cb0..80285cb8 sets only xyz before 80285cec calls 80281a38.
+ * GC 80285b28..80285b40 indexes anim_data directly. GC 80285bd4 and 80285c40 use signed bone indices.
+ * GC 80285d44..80285d58 checks only the upper bound. GC 80285d98 divides by k and 80285e60 shifts by the group unguarded.
+ * w6_types.h gives Character fields, Skeleton.bone_map and Health.mode (+0x310 + 0x3c), and game_enums.h gives CT_THE_SPARTAN. */
 //CPP
 #include "match/ctx.h"
+#include "include/game_enums.h"
 
 /* 80285af4: a timed blow at a bone of the owner: when the animation reaches the hit time it finds the characters
    around that point, pushes friends away and hurts enemies; afterwards the effect fades out */
-#include "match/ctx.h"
 extern "C" double __frsqrte(double);
 extern f32 D_804782E0[16];
 static inline f32 My_sqrtf(f32 x) {
@@ -43,15 +47,52 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b),
 typedef f32 Mtx[3][4];
 struct M64 { Mtx m; f32 pad[4]; };
 struct E;
-struct Q { u8 pad0[4]; int w4; int w8; E *a[(0x624 - 0xc) / 4]; u8 map[0x23]; };
+struct Q {
+    u8 pad0[4];
+    int bone_count;
+    int file_count;
+    E *anim_data[0x184];
+    int battle_table;
+    int field_620;
+    u8 bone_map[0x23];
+};
 struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[7]; f32 v38; s8 b3c; };
 struct BC { char p[0x60]; f32 k[6][3]; char p2[8]; int w[6]; };
 struct C0;
 struct O {
-    char pad[0x14]; V3 pos; char pad2[0xbc - 0x24]; BC *xbc; C0 *xc0; int xc4; char pad3[0x188 - 0xc8]; Q *q; M64 *mats; char p190[0x198 - 0x190]; f32 animTime; char pad4[0x1ac - 0x19c]; int x1ac;
-    char p1b0[0x232 - 0x1b0]; u8 b232; F8 f233; F8 f234; char p235[0x24c - 0x235]; F8 f24c; F8 f24d; char p24e[0x34c - 0x24e]; int x34c; char pad5[0x5f4 - 0x350]; int s5f4;
+    char pad[0x14];
+    V3 pos;
+    char pad2[0xbc - 0x24];
+    BC *progress;
+    C0 *power;
+    int char_type;
+    char pad3[0x188 - 0xc8];
+    Q *skeleton;
+    M64 *bone_matrices;
+    char p190[0x198 - 0x190];
+    f32 anim_time;
+    char pad4[0x1ac - 0x19c];
+    int anim_id;
+    char p1b0[0x232 - 0x1b0];
+    u8 alliance_group;
+    F8 f233;
+    F8 f234;
+    char p235[0x24c - 0x235];
+    F8 f24c;
+    F8 f24d;
+    char p24e[0x310 - 0x24e];
+    struct Health { char pad[0x3c]; int mode; } health;
+    char pad5[0x5f4 - 0x350];
+    int weapon_kind;
 };
-struct T { unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4; unsigned short pad; O *o; char p8[8]; u8 b10; u8 b11; };
+struct T {
+    unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4;
+    unsigned short pad;
+    O *o;
+    char p8[8];
+    u8 b10;
+    u8 b11;
+};
 extern Mtx D_80454bc0;
 extern int D_80351b98[];
 extern u32 D_8038ca98[];
@@ -64,7 +105,7 @@ void fn_8005ab0c(int *, f32 *, Mtx *);
 void fn_8005ab3c(int *, int, f32 *, Mtx *);
 void fn_8019740c(void *, V3 *);
 void fn_80197bb0(void *, V3 *);
-void fn_80281a38(void *, V3 *, int, int);
+void FUN_80281a38(void *, V3 *, int, int);
 void fn_801472a8(void *, int);
 void fn_80071ecc(f32, void *, V4 *, O **, u8 *, int);
 f32 fn_80012ad0(const f32 &);
@@ -78,28 +119,28 @@ void fn_800df73c(void *);
 }
 static inline Mtx *getm(O *o, int j) {
     Mtx *m;
-    Q *q = o->q;
+    Q *q = o->skeleton;
     if (q == 0) {
         m = &D_80454bc0;
     } else {
         s8 sj = j;
         u8 idx = sj;
-        if (sj < 0x23) idx = q->map[sj];
-        if (idx >= q->w4) idx = q->map[0];
-        m = &o->mats[idx].m;
+        if (sj < 0x23) idx = q->bone_map[sj];
+        if (idx >= q->bone_count) idx = q->bone_map[0];
+        m = &o->bone_matrices[idx].m;
     }
     return m;
 }
 static inline void bone(O *o, f32 *mm) {
-    E *e = o->q->a[o->x1ac];
+    E *e = o->skeleton->anim_data[o->anim_id];
     int k = e->lo == 1 ? e->b3c : 0x3c;
-    if (k == 0x3c) fn_8005ab0c(&o->s5f4, mm, getm(o, D_80351b98[o->s5f4]));
-    else fn_8005ab3c(&o->s5f4, k, mm, getm(o, D_80351b98[k]));
+    if (k == 0x3c) fn_8005ab0c(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
+    else fn_8005ab3c(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
 static inline unsigned ally(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 static inline u8 held(O *q) {
     u8 c = 0;
-    if (q->x34c == 2 || q->x34c == 3) c = 1;
+    if (q->health.mode == 2 || q->health.mode == 3) c = 1;
     return c;
 }
 static inline void alpha(u8 v) {
@@ -108,13 +149,13 @@ static inline void alpha(u8 v) {
 }
 extern "C" void fn_80285af4(T *t) {
     O *o = t->o;
-    Q *bones = o->q;
-    E *e = bones->a[o->x1ac];
+    Q *bones = o->skeleton;
+    E *e = bones->anim_data[o->anim_id];
     switch (t->f) {
     case 2:
         break;
     case 0:
-        if (t->o->animTime >= e->v38) {
+        if (t->o->anim_time >= e->v38) {
             O *list[50];
             f32 mm[16];
             V4 pos;
@@ -145,7 +186,7 @@ extern "C" void fn_80285af4(T *t) {
                 world = g_world;
                 fn_8019740c(g_effects, &a);
                 for (i = 0; i < 2; i++) fn_80197bb0(g_effects, &a);
-                fn_80281a38(world + 0x178, &a, 0, 1);
+                FUN_80281a38(world + 0x178, &a, 0, 1);
             }
             fn_801472a8(D_803a871c, 6);
             t->b10 = 0;
@@ -154,9 +195,9 @@ extern "C" void fn_80285af4(T *t) {
                 O *p = t->o;
                 f32 k = 1.0f;
                 f32 inv, m = 100.0f;
-                if (p->xc4 == 0) {
-                    BC *bc = p->xbc;
-                    int s = p->s5f4;
+                if (p->char_type == CT_THE_SPARTAN) {
+                    BC *bc = p->progress;
+                    int s = p->weapon_kind;
                     if (s >= 6) s = 0;
                     u8 g = bc->w[s];
                     if (g >= 3) g = 0;
@@ -179,7 +220,7 @@ extern "C" void fn_80285af4(T *t) {
                 if (q != t->o && !q->f234.a0 && !q->f233.a3) {
                     d = V4(q->pos.x - pos.x, q->pos.y - pos.y, q->pos.z - pos.z, w);
                     if (!(fn_80012ad0(d.y) > 2.0f)) {
-                        if (!ally(q->b232, t->o->b232) || held(q)) {
+                        if (!ally(q->alliance_group, t->o->alliance_group) || held(q)) {
                             imp.x = 0.0f;
                             imp.y = 6.0f;
                             imp.z = 0.0f;
@@ -198,7 +239,7 @@ extern "C" void fn_80285af4(T *t) {
             t->b11 = 0x10;
             fn_80159b1c(0x76, &t->o->pos);
             t->f = 1;
-            fn_801edaac(t->o->xc0, 100);
+            fn_801edaac(t->o->power, 100);
         }
         break;
     case 1:

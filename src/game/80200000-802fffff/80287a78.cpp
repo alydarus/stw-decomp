@@ -1,11 +1,21 @@
-/* 80287a78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_80287a78 */
+/* 80287a78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_80287a78; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80275374 returns a pool slot or -1. GC 80287b54 stores it at +0x2c and 802882e0 releases it via 802755d0. Character fields follow w6_types.h. */
 //CPP
 #include "match/ctx.h"
 
-// variant 2: c1 = b; c0 = a; / f32, O *, LC * / static const RGBA ka = {0x64,  / -1.0f, t->o, &c
 struct RGBA { u8 r, g, b, a; };
-struct O { char pad[0x5f4]; int s5f4; };
-struct T { int a; O *o; char pad[0x14]; f32 f1c; f32 f20; char pad2[8]; int x2c; char pad3[2]; u8 b32; };
+struct O { char pad[0x5f4]; int weapon_kind; };
+struct T {
+    int a;
+    O *o;
+    char pad[0x14];
+    f32 f1c;
+    f32 f20;
+    char pad2[8];
+    int ownerSlot;
+    char pad3[2];
+    u8 b32;
+};
 struct LC {
     RGBA c0, c1;
     LC(const RGBA &a, const RGBA &b) {
@@ -17,12 +27,12 @@ struct LC {
 extern char *g_world;
 extern "C" int fn_80275374(void *, int, f32, O *, LC *);
 extern "C" void fn_80287a78(T *t) {
-    switch (t->o->s5f4) {
+    switch (t->o->weapon_kind) {
     case 1: {
         static const RGBA ka = {0x64, 0x64, 0x96, 0x40};
         static const RGBA kb = {0x64, 0x64, 0xff, 0x60};
         static LC c(ka, kb);
-        t->x2c = fn_80275374(g_world + 0x134, 9, -1.0f, t->o, &c);
+        t->ownerSlot = fn_80275374(g_world + 0x134, 9, -1.0f, t->o, &c);
         break;
     }
     case 2:
@@ -34,4 +44,3 @@ extern "C" void fn_80287a78(T *t) {
         break;
     }
 }
-

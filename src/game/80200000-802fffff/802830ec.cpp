@@ -1,4 +1,7 @@
-/* 802830ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802830ec */
+/* 802830ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802830ec; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80283140..80283150 and 802833b0..802833c0 index anim_data directly. Signed bone indices reach the map at
+ * 802831b8, 80283224, 80283428 and 80283494. GC 8028361c normalizes without testing for zero.
+ * GC 802827e0 and 802830ec store pool slots from 80275374 at +0x44 and +0x40. GC 80283f64 releases both via 802755d0. See w6_types.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -65,12 +68,42 @@ struct LC {
 typedef f32 Mtx[3][4];
 struct M64 { Mtx m; f32 pad[4]; };
 struct E;
-struct Q { u8 pad0[4]; int w4; int w8; E *a[(0x624 - 0xc) / 4]; u8 map[0x23]; };
+struct Q {
+    u8 pad0[4];
+    int bone_count;
+    int file_count;
+    E *anim_data[0x184];
+    int battle_table;
+    int field_620;
+    u8 bone_map[0x23];
+};
 struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[0xb]; s8 b3c; };
 struct C3 { u8 r, g, b; };
 struct XS { char p[0x3c]; C3 col; };
-struct O { char pad[0x14]; V4 pos; char pad2[0x188 - 0x24]; Q *q; M64 *mats; char pad3[0x1ac - 0x190]; int x1ac; char pad4[0x310 - 0x1b0]; XS *x310; char pad5[0x5f4 - 0x314]; int s5f4; };
-struct T { int a; O *o; char pad[0x10]; O *hp; char pad2[0x20]; f32 f3c; int x40; char pad3[4]; u8 b48; };
+struct O {
+    char pad[0x14];
+    V4 pos;
+    char pad2[0x188 - 0x24];
+    Q *skeleton;
+    M64 *bone_matrices;
+    char pad3[0x1ac - 0x190];
+    int anim_id;
+    char pad4[0x310 - 0x1b0];
+    XS *stats;
+    char pad5[0x5f4 - 0x314];
+    int weapon_kind;
+};
+struct T {
+    int a;
+    O *o;
+    char pad[0x10];
+    O *victim;
+    char pad2[0x20];
+    f32 f3c;
+    int victimSlot;
+    char pad3[4];
+    u8 b48;
+};
 extern Mtx D_80454bc0;
 extern int D_80351b98[];
 extern f32 sda13_m7b10;
@@ -96,47 +129,47 @@ void fn_801958f0(void *, O *, int, V4 *, int, C3, int, int);
 }
 static inline Mtx *getm(O *o, int j) {
     Mtx *m;
-    Q *q = o->q;
+    Q *q = o->skeleton;
     if (q == 0) {
         m = &D_80454bc0;
     } else {
         s8 sj = j;
         u8 idx = sj;
-        if (sj < 0x23) idx = q->map[sj];
-        if (idx >= q->w4) idx = q->map[0];
-        m = &o->mats[idx].m;
+        if (sj < 0x23) idx = q->bone_map[sj];
+        if (idx >= q->bone_count) idx = q->bone_map[0];
+        m = &o->bone_matrices[idx].m;
     }
     return m;
 }
 static inline void bone(O *o, f32 *mm) {
-    E *e = o->q->a[o->x1ac];
+    E *e = o->skeleton->anim_data[o->anim_id];
     int k = e->lo == 1 ? e->b3c : 0x3c;
-    if (k == 0x3c) fn_8005ab0c(&o->s5f4, mm, getm(o, D_80351b98[o->s5f4]));
-    else fn_8005ab3c(&o->s5f4, k, mm, getm(o, D_80351b98[k]));
+    if (k == 0x3c) fn_8005ab0c(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
+    else fn_8005ab3c(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
 static inline s8 bidx(O *o) {
-    Q *q = o->q;
+    Q *q = o->skeleton;
     u8 idx;
     if (q == 0) {
         idx = 0;
     } else {
-        idx = q->map[0];
-        if (idx >= q->w4) idx = q->map[0];
+        idx = q->bone_map[0];
+        if (idx >= q->bone_count) idx = q->bone_map[0];
     }
     return idx;
 }
-static inline C3 colOf(const O *p) { return p->x310->col; }
+static inline C3 colOf(const O *p) { return p->stats->col; }
 static inline void spawn(O *o, int n, V4 *v, int k, C3 c, int f) {
     if (fn_801ab124(g_world, &o->pos)) fn_801958f0(g_effects, o, n, v, k, c, f, 0);
 }
 extern "C" void fn_802830ec(T *t) {
-    switch (t->o->s5f4) {
+    switch (t->o->weapon_kind) {
     case 0:
     case 0x19: {
         V4 m[4];
         bone(t->o, (f32 *)m);
         {
-            V4 a = t->hp->pos;
+            V4 a = t->victim->pos;
             a.y = m[0].y;
             fn_8028bbe0(D_80455eec, &a, t->f3c);
             {
@@ -156,7 +189,7 @@ extern "C" void fn_802830ec(T *t) {
         static const RGBA kb = {0x64, 0x64, 0xff, 0x60};
         static LC lc(ka, kb);
         V4 m[4];
-        t->x40 = fn_80275374(g_world + 0x134, 5, -1.0f, t->hp, &lc);
+        t->victimSlot = fn_80275374(g_world + 0x134, 5, -1.0f, t->victim, &lc);
         bone(t->o, (f32 *)m);
         fn_800dff4c(D_8038d9e0, (f32 *)m, 1.0f);
         {
@@ -169,8 +202,8 @@ extern "C" void fn_802830ec(T *t) {
     }
     case 2: {
         /* ORIGINAL READS UNSET VALUE: v.w (0x80283688 stfs f5,0x34(r1); f5 never written) */
-        V4 v = (t->o->pos - t->hp->pos) * sda13_m7b10;
-        spawn(t->o, bidx(t->o), &v, 100, colOf(t->hp), 1);
+        V4 v = (t->o->pos - t->victim->pos) * sda13_m7b10;
+        spawn(t->o, bidx(t->o), &v, 100, colOf(t->victim), 1);
         break;
     }
     case 3:
