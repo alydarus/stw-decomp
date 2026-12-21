@@ -1,16 +1,43 @@
-/* Ent_TYPE_191_init @ 80232c10  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_TYPE_191_init @ 80232c10  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8033bf90 names entity_classes_shrine.cpp. 80232ed8 uses position,
+   kind and effect id. 80232c6c indexes 0x68-byte records with +0x34. 80233568
+   selects the two group ranges by timer state (800dc820/800dc870).
+   8023317c/80 saves the 8021c5fc result. 8021c694 creates the effect. */
 #include "match/ctx.h"
-#include "match/C/ctx_C.h"
-void fn_80232c10(char *arg0, const char *arg1) {
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_CFIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_CFIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x28) = (f32) M2C_CFIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_CFIELD(arg1, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_CFIELD(arg1, s32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_CFIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) M2C_CFIELD(arg1, s32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) M2C_CFIELD(arg1, s32 *, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) M2C_CFIELD(arg1, s32 *, 0x24);
-    M2C_FIELD(arg0, s32 *, 0x50) = -1;
+
+typedef struct { float x, y, z, w; } Vec4;
+
+typedef struct {
+    int first;
+    u32 count;
+} GroupRange;
+
+typedef struct {
+    Vec4 position;
+    int kind;
+    int recordIndex;
+    GroupRange timerRunning;
+    GroupRange timerExpired;
+} ShrineData;
+
+typedef struct {
+    char pad0[0x20];
+    ShrineData data;
+    char pad48[0x50 - 0x48];
+    int effectId;
+} Shrine;
+
+void fn_80232c10(Shrine *shrine, const ShrineData *data)
+{
+    shrine->data.position.x = data->position.x;
+    shrine->data.position.y = data->position.y;
+    shrine->data.position.z = data->position.z;
+    shrine->data.position.w = data->position.w;
+    shrine->data.kind = data->kind;
+    shrine->data.recordIndex = data->recordIndex;
+    shrine->data.timerRunning.first = data->timerRunning.first;
+    shrine->data.timerRunning.count = data->timerRunning.count;
+    shrine->data.timerExpired.first = data->timerExpired.first;
+    shrine->data.timerExpired.count = data->timerExpired.count;
+    shrine->effectId = -1;
 }

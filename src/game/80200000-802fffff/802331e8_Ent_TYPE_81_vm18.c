@@ -1,11 +1,21 @@
-/* Ent_SHRINE_vm7 @ 802331e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_SHRINE_vm7 @ 802331e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8033bf90 names entity_classes_shrine.cpp. 80232d0c initializes
+   +0x54 from the duration at +0x56. 802332a4 decrements this timer
+   and collects when it reaches zero.
+   802331fc passes the shrine in r3 to 80233568. */
 #include "match/ctx.h"
-M2C_UNK fn_80066840(char *);
-M2C_UNK fn_80233568();
 
-void fn_802331e8(char *arg0) {
-    fn_80233568();
-    if ((u16) M2C_FIELD(arg0, u16 *, 0x54) != 0) {
-        fn_80066840(arg0);
-    }
+typedef struct {
+    char pad[0x54];
+    u16 timer;
+} Shrine;
+
+extern void fn_80066840(Shrine *);
+extern void fn_80233568(Shrine *);
+
+void fn_802331e8(Shrine *shrine)
+{
+    fn_80233568(shrine);
+    if (shrine->timer)
+        fn_80066840(shrine);
 }

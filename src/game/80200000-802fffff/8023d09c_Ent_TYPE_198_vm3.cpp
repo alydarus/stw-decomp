@@ -1,4 +1,7 @@
-/* 8023d09c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023d09c */
+/* 8023d09c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023d09c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8023d350 triggers +0x44/+0x4c at motion start and checks the
+   force-close flag at +0xa2. Here 80066f40 receives +0x48 after opening
+   and +0x50 after closing. 8023d21c passes +0x54 to the group routines. */
 //CPP
 #include "match/ctx.h"
 
@@ -45,10 +48,12 @@ struct EntityManager { char p0[0x14]; };
 /* vtable 0x8033d2b8 */
 struct Door {
     char p0[0x44];
-    int x44, x48, x4c, x50, x54;
+    int openingTrigger, openedTrigger;
+    int closingTrigger, closedTrigger;
+    int groupIndex;
     char p58[0x98 - 0x58];
     int openBody, closeBody;
-    u8 open, moving, xa2;
+    u8 open, moving, forceClose;
     f32 timer;
     u32 inside;
 };
@@ -66,14 +71,14 @@ extern "C" void fn_8023d09c(Door *d) {
         d->open = 1;
         D_8038d280.body[d->openBody].Halt();
         fn_800d9660(&D_8038d280.body[d->closeBody]);
-        fn_80066f40(&D_8035b330, d->x48, d);
+        fn_80066f40(&D_8035b330, d->openedTrigger, d);
     } else {
         d->open = 0;
         D_8038d280.body[d->closeBody].Halt();
         fn_800d9660(&D_8038d280.body[d->openBody]);
-        fn_80066f40(&D_8035b330, d->x50, d);
+        fn_80066f40(&D_8035b330, d->closedTrigger, d);
         if (!d->inside) fn_800668a0(d);
     }
-    d->xa2 = 0;
+    d->forceClose = 0;
     fn_8023d21c(d);
 }

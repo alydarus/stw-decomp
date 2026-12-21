@@ -1,35 +1,73 @@
-/* 80237780 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80237780 */
+/* 80237780 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80237780; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8003bccc and 8007b3ec use skeleton+8 as the frame stride for
+   clip positions at +4. Clip count and character fields follow
+   skeleton_generated.h and character_generated.h. 80238c34 scales
+   clip Y by +0x184, 800b3a04 tests ground height at +0x224. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { float x, y, z, w; } V4;
-typedef struct { float x, y, z; } V3;
-typedef struct { char p[4]; V3 *x4; char p8[0x18 - 8]; float x18; } S;
-typedef struct { char p[8]; int x8; S *xc[1]; } A;
-typedef struct { char p[0x14]; V4 v; char p24[0x184 - 0x24]; float x184; A *x188; char p18c[0x194 - 0x18c]; int x194; char p198[0x1ac - 0x198]; int x1ac; char p1b0[0x224 - 0x1b0]; float x224; } E;
-typedef struct { char p[4]; E *x4; } O;
-extern u8 fn_80239318(O *);
-extern void fn_8001e704(O *, V4 *);
-float fn_80237780(O *o, u8 f) {
-    V4 v;
-    v.x = o->x4->v.x;
-    v.y = o->x4->v.y;
-    v.z = o->x4->v.z;
-    v.w = o->x4->v.w;
-    if (o->x4->x1ac == 0 || fn_80239318(o)) return v.y;
+
+typedef struct { float x, y, z; } Vec3;
+typedef struct { float x, y, z, w; } Vec4;
+
+typedef struct {
+    char pad0[4];
+    Vec3 *positions;
+    char pad8[0x18 - 8];
+    float y;
+} Clip;
+
+typedef struct {
+    char pad[8];
+    int stride;
+    Clip *clips[0x184];
+} Skeleton;
+
+typedef struct {
+    char pad0[0x14];
+    Vec4 pos;
+    char pad24[0x184 - 0x24];
+    float scale;
+    Skeleton *skeleton;
+    char pad18c[0x194 - 0x18c];
+    int anim_frame;
+    char pad198[0x1ac - 0x198];
+    int anim_id;
+    char pad1b0[0x224 - 0x1b0];
+    float groundY;
+} Character;
+
+typedef struct {
+    char pad[4];
+    Character *owner;
+} LadderState;
+
+extern u8 fn_80239318(LadderState *);
+extern void fn_8001e704(LadderState *, Vec4 *);
+
+float fn_80237780(LadderState *state, u8 fullClip)
+{
+    Vec4 goal;
+    goal.x = state->owner->pos.x;
+    goal.y = state->owner->pos.y;
+    goal.z = state->owner->pos.z;
+    goal.w = state->owner->pos.w;
+    if (state->owner->anim_id == 0 || fn_80239318(state))
+        return goal.y;
+
     {
-        A *a;
-        S *s;
-        E *e;
-        e = o->x4;
-        a = e->x188;
-        s = a->xc[e->x1ac];
-        if (f) {
-            v.y += s->x18 * e->x184;
+        Skeleton *skeleton;
+        Clip *clip;
+        Character *owner = state->owner;
+        skeleton = owner->skeleton;
+        clip = skeleton->clips[owner->anim_id];
+        if (fullClip) {
+            goal.y += clip->y * owner->scale;
         } else {
-            v.y += e->x184 * (s->x4[a->x8 * (e->x194 + 1)].y - s->x4[a->x8].y);
+            goal.y += owner->scale * (clip->positions[skeleton->stride * (owner->anim_frame + 1)].y
+                                    - clip->positions[skeleton->stride].y);
         }
     }
-    if (v.y < o->x4->x224) v.y = o->x4->x224;
-    fn_8001e704(o, &v);
-    return v.y;
+    if (goal.y < state->owner->groundY)
+        goal.y = state->owner->groundY;
+    fn_8001e704(state, &goal);
+    return goal.y;
 }

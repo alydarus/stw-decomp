@@ -1,28 +1,66 @@
-/* 80237e0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80237e0c */
+/* 80237e0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80237e0c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80238c34 writes the ratio and height and uses scale at +0x184.
+   80237c50 uses the same clip array and end time. 80239138 calls 802393d8
+   for the four GET_OFF_TOP clips at 8031c408[292..295]. At the end,
+   clip+0x3c is the Y offset scaled and subtracted from the landing height.
+   80237350 passes a Vec4 goal. 8023824c uses duration at clip+8. Character fields follow character_generated.h. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { char p[8]; float x8; char q[0x18 - 0xc]; float x18; char r[0x38 - 0x1c]; float x38; float x3c; } E;
-typedef struct { char p[0xc]; E *e[1]; } L;
-typedef struct { char p[0x184]; float x184; L *x188; char q[0x198 - 0x18c]; float x198; char r[0x1ac - 0x19c]; int x1ac; } P;
-typedef struct { int x0; P *x4; char p[0x20 - 8]; float x20; float x24; } O;
-typedef struct { float x, y, z; } V3;
+
+typedef struct {
+    char pad0[8];
+    float duration;
+    char padC[0x18 - 0xc];
+    float y;
+    char pad1c[0x38 - 0x1c];
+    float endTime;
+    float landingOffsetY;
+} Clip;
+
+typedef struct {
+    char pad[0xc];
+    Clip *clips[0x184];
+} Skeleton;
+
+typedef struct {
+    char pad0[0x184];
+    float scale;
+    Skeleton *skeleton;
+    char pad18c[0x198 - 0x18c];
+    float anim_time;
+    char pad19c[0x1ac - 0x19c];
+    int anim_id;
+} Character;
+
+typedef struct {
+    char pad0[4];
+    Character *owner;
+    char pad8[0x20 - 8];
+    float ratio;
+    float height;
+} LadderState;
+
+typedef struct { float x, y, z, w; } Vec4;
+
 extern float D_80360434[];
-extern u8 fn_80239138(O *);
-void fn_80237e0c(O *o, V3 *out) {
-    P *p = o->x4;
-    E *e = p->x188->e[p->x1ac];
-    float h = e->x18 * p->x184;
-    float w = e->x8;
-    u8 ok = 1;
-    if (fn_80239138(o) && o->x4->x198 >= e->x38) {
-        h = o->x4->x184 * e->x3c;
-        ok = 0;
-        out->y = o->x24 - h;
+extern u8 fn_80239138(LadderState *);
+
+void fn_80237e0c(LadderState *state, Vec4 *out)
+{
+    Character *owner = state->owner;
+    Clip *clip = owner->skeleton->clips[owner->anim_id];
+    float height = clip->y * owner->scale;
+    float duration = clip->duration;
+    u8 applyStep = 1;
+
+    if (fn_80239138(state) && state->owner->anim_time >= clip->endTime) {
+        height = state->owner->scale * clip->landingOffsetY;
+        applyStep = 0;
+        out->y = state->height - height;
     }
-    if (ok) {
-        float k = h / w;
-        float t = k * D_80360434[1];
-        float m = t * o->x20;
-        out->y += m - t;
+    if (applyStep) {
+        float speed = height / duration;
+        float step = speed * D_80360434[1];
+        float scaledStep = step * state->ratio;
+        out->y += scaledStep - step;
     }
 }
