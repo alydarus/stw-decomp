@@ -1,4 +1,5 @@
-/* PoseCache_array_alloc @ 8003c820 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* PoseCache_array_alloc @ 8003c820  EXACT GC/2.7 -O4,s -str pool (lin.py lifter) - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* data, count: 8003c878 frees the first word and clears both; 8003c450 fills the second with the number of bytes. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802dfea0[] = {
@@ -25,9 +26,13 @@ static const char *const pre_802dfea0[] = {
 };
 
 extern char D_80314788[];
-int fn_80268b30(int, int, int, int, int);
-void fn_8003c820(int a0, int a1) {
-    int c0 = fn_80268b30(a1, ((int)D_80314788), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
-    (*(int *)(a0)) = c0;
-    (*(int *)((char *)a0 + 0x4)) = a1;
+typedef struct {
+    void *data;
+    int count;
+} ByteArray;
+void *fn_80268b30(int, void *, const char *, int, int);
+void fn_8003c820(ByteArray *a, int count) {
+    void *data = fn_80268b30(count, D_80314788, "GC_HW2_Release_Prefix.h", 56, 4);
+    a->data = data;
+    a->count = count;
 }

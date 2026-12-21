@@ -1,14 +1,16 @@
-/* 8003c658 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003c658 */
+/* fn_8003c658 @ 8003c658  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* flags: the text "SSSM flags" of 8003c450; first/rest: the two rows of blocks that 8003c758 and 8003c798 hand
+   out, the first ones for the types 8003c6f0 does not list. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { unsigned x0, x4; char p[8]; u8 *x10; } O;
+typedef struct { unsigned restCount, firstCount; char p[8]; u8 *flags; } O;
 extern u8 fn_8003c6f0(O *);
 int fn_8003c658(O *o) {
     u8 f = fn_8003c6f0(o);
-    int i = f ? o->x4 : 0;
-    unsigned end = f ? o->x0 + o->x4 : o->x4;
+    int i = f ? o->firstCount : 0;
+    unsigned end = f ? o->restCount + o->firstCount : o->firstCount;
     for (; (unsigned)i < end; i++) {
-        if (o->x10[i] == 0) { o->x10[i] = 1; goto out; }
+        if (o->flags[i] == 0) { o->flags[i] = 1; goto out; }
     }
     i = -1;
 out:

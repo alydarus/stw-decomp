@@ -1,10 +1,11 @@
-/* 8003c73c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003c73c */
+/* fn_8003c73c @ 8003c73c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* flags: 8003c450 allocates +0x10 under the text "SSSM flags". */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct Pool { char p0[0x10]; u8 *x10; };
+struct Pool { char p0[0x10]; u8 *flags; };
 extern "C" void fn_8003c73c(Pool *p, u32 i) {
-    if (i != 0xffffffff) p->x10[i] = 0;
+    if (i != 0xffffffff) p->flags[i] = 0;
 }

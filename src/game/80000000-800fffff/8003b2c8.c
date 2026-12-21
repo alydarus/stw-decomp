@@ -1,16 +1,18 @@
-/* 8003b2c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003b2c8 */
+/* fn_8003b2c8 @ 8003b2c8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Skeleton: the constructor 8003b85c passes itself here; names from skeleton_generated.h. */
 #include "match/ctx.h"
-typedef unsigned char u8;
 typedef struct { int id; short h4; short h6; } E;
-typedef struct { int x0, x4, x8; void *arr[0x184]; int x61c; } O;
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+typedef struct Skeleton Skeleton;
 typedef struct { int a, b; } S8;
 typedef struct { E *r[4]; } Row;
 extern Row D_80336fc8[];
 extern S8 sda_m7790;
-extern void fn_8003b414(O *, int);
+extern void fn_8003b414(Skeleton *, int);
 extern void *memset(void *, int, unsigned long);
-extern void *fn_8003cc60(S8 *, int, int);
-void fn_8003b2c8(O *o, int a, int b) {
+extern void *AnimDb_Load(S8 *, int, int);
+void fn_8003b2c8(Skeleton *o, int a, int b) {
     u8 seen[0x184];
     int j;
     int id;
@@ -19,7 +21,7 @@ void fn_8003b2c8(O *o, int a, int b) {
     E **row;
     u8 i;
     E *e;
-    o->x61c = a;
+    o->battle_table = a;
     fn_8003b414(o, b);
     memset(seen, 0, 0x184);
     row = D_80336fc8[a].r;
@@ -29,7 +31,7 @@ void fn_8003b2c8(O *o, int a, int b) {
             for (j = 0; (k = (e = &l[j])->id) != 0x184; j++) {
                 if (e->h4 && !seen[k]) {
                     id = e->id;
-                    o->arr[id] = fn_8003cc60(&sda_m7790, e->h4, o->x61c);
+                    o->anim_data[id] = AnimDb_Load(&sda_m7790, e->h4, o->battle_table);
                 }
                 seen[e->id] = 1;
             }

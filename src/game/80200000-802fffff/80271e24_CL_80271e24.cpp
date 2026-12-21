@@ -1,4 +1,5 @@
-/* CL_80271e24 @ 80271e24  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* CL_80271e24 @ 80271e24  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* GC 80271e24 calls 800397ec (Ent_SUCK_POWER_init). See the type switch at 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -36,13 +37,13 @@ static const char *const pre_8030daf8[] = {
 struct T_80039710 { char pad0[0x64]; T_80039710(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_800397ec(T_80039710 *, int);
+extern "C" void Ent_SUCK_POWER_init(T_80039710 *, int);
 void fn_8002ecd4(T_80039710 *, char *, char *);
 void fn_80172114(int, T_80039710 *);
 T_80039710 *fn_80271e24(char *self, char **argp) {
     char *s = *argp;
     T_80039710 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80039710;
-    fn_800397ec(o, *(int *)(s + 0x70));
+    Ent_SUCK_POWER_init(o, *(int *)(s + 0x70));
     int d = ((int *)*(char **)(self + 0xc))[*(int *)(s + 0x38)];
     fn_8002ecd4(o, s + 0x40, s + 0x58);
     fn_80172114(d, o);

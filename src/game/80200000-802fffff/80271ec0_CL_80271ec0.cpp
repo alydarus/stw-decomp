@@ -1,4 +1,5 @@
-/* CL_80271ec0 @ 80271ec0  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* CL_80271ec0 @ 80271ec0  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* GC 80271ec0 calls 80039c50 (Ent_COMPOSITE_HEALTH_init). See the type switch at 80067ad0. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -33,16 +34,16 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_80039b18 { char pad0[152]; T_80039b18(); };
+struct __ct__20Ent_COMPOSITE_HEALTHFv { char pad0[152]; __ct__20Ent_COMPOSITE_HEALTHFv(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80039c50(T_80039b18 *, int, int, int, int, int);
-void fn_8002ecd4(T_80039b18 *, char *, char *);
-void fn_80172114(int, T_80039b18 *);
-T_80039b18 *fn_80271ec0(char *self, char **argp) {
+extern "C" void Ent_COMPOSITE_HEALTH_init(__ct__20Ent_COMPOSITE_HEALTHFv *, int, int, int, int, int);
+void fn_8002ecd4(__ct__20Ent_COMPOSITE_HEALTHFv *, char *, char *);
+void fn_80172114(int, __ct__20Ent_COMPOSITE_HEALTHFv *);
+__ct__20Ent_COMPOSITE_HEALTHFv *fn_80271ec0(char *self, char **argp) {
     char *s = *argp;
-    T_80039b18 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80039b18;
-    fn_80039c50(o, *(int *)(s + 0x70), *(int *)(s + 0x74), *(int *)(s + 0x78), *(int *)(s + 0x7c), *(int *)(s + 0x80));
+    __ct__20Ent_COMPOSITE_HEALTHFv *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) __ct__20Ent_COMPOSITE_HEALTHFv;
+    Ent_COMPOSITE_HEALTH_init(o, *(int *)(s + 0x70), *(int *)(s + 0x74), *(int *)(s + 0x78), *(int *)(s + 0x7c), *(int *)(s + 0x80));
     int d = ((int *)*(char **)(self + 0xc))[*(int *)(s + 0x38)];
     fn_8002ecd4(o, s + 0x40, s + 0x58);
     fn_80172114(d, o);

@@ -1,35 +1,37 @@
-/* 8003bf9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003bf9c */
+/* fn_8003bf9c @ 8003bf9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* The callers pass Character +0xe0 (ActorAnimView of anim_player.h), so +0xa8 and +0xac are Character +0x188
+   (skeleton) and +0x18c (bone_matrices) of character_generated.h; bone_count and bone_map: skeleton_generated.h. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef signed char s8;
-typedef struct { float x0, x4, x8, xc, x10, x14, x18, x1c, x20, x24, x28, x2c, x30, x34, x38, x3c; } M;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x23]; } Tb;
-typedef struct { char p[0xa8]; Tb *xa8; M *xac; } O;
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+typedef struct Skeleton Skeleton;
+typedef struct { float m[4][4]; } M;
+typedef struct { char p[0xa8]; Skeleton *skeleton; M *bone_matrices; } ActorAnimView;
 extern const float sda2_m7b58;
 extern const float sda2_m7b70;
-static inline u8 bone(Tb *t, int c) {
+static inline u8 bone(Skeleton *t, int c) {
     u8 idx = (s8)c;
-    if ((s8)c < 0x23) idx = t->x624[(s8)c];
-    if (idx >= t->x4) idx = t->x624[0];
+    if ((s8)c < 0x23) idx = t->bone_map[(s8)c];
+    if (idx >= t->bone_count) idx = t->bone_map[0];
     return idx;
 }
-static inline M *mat(O *o, int idx) { return &o->xac[bone(o->xa8, idx)]; }
+static inline M *mat(ActorAnimView *o, int idx) { return &o->bone_matrices[bone(o->skeleton, idx)]; }
 static inline void ident(M *m, float a, float b) {
-    m->x0 = a; m->x14 = a; m->x28 = a; m->x3c = b;
-    m->x30 = a; m->x20 = a; m->x10 = a;
-    m->x34 = a; m->x24 = a; m->x4 = a;
-    m->x38 = a; m->x18 = a; m->x8 = a;
-    m->x2c = a; m->x1c = a; m->xc = a;
+    m->m[0][0] = a; m->m[1][1] = a; m->m[2][2] = a; m->m[3][3] = b;
+    m->m[3][0] = a; m->m[2][0] = a; m->m[1][0] = a;
+    m->m[3][1] = a; m->m[2][1] = a; m->m[0][1] = a;
+    m->m[3][2] = a; m->m[1][2] = a; m->m[0][2] = a;
+    m->m[2][3] = a; m->m[1][3] = a; m->m[0][3] = a;
 }
-void fn_8003bf9c(O *o, int idx) {
+void fn_8003bf9c(ActorAnimView *o, int idx) {
     float x, y, z;
     M *m = mat(o, idx);
-    z = m->x2c;
-    y = m->x1c;
-    x = m->xc;
+    z = m->m[2][3];
+    y = m->m[1][3];
+    x = m->m[0][3];
     ident(mat(o, idx), sda2_m7b58, sda2_m7b70);
-    mat(o, idx)->xc = x;
-    mat(o, idx)->x1c = y;
-    mat(o, idx)->x2c = z;
-    mat(o, idx)->x3c = sda2_m7b70;
+    mat(o, idx)->m[0][3] = x;
+    mat(o, idx)->m[1][3] = y;
+    mat(o, idx)->m[2][3] = z;
+    mat(o, idx)->m[3][3] = sda2_m7b70;
 }
