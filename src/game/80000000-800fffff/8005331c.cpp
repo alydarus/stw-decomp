@@ -1,4 +1,6 @@
-/* 8005331c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005331c */
+/* 8005331c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005331c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   flags233, flags234, flags235, flags239, flags23a, last_hitter, last_attacker, last_attacker_uid, flags5d0: character_generated.h.
+   health_owner, shield_strength: health_generated.h (+4 and +0xc of the block at +0x310). flags_77, flags_79: battlestats_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -24,17 +26,17 @@ struct Activity {
 static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 rage_mode; };
-struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 x77; char p78; Bits x79; };
+struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags_77; char p78; Bits flags_79; };
 struct CombatManager { char p0[0x138]; int battle_mode; };
 struct Skeleton { char p0[0x61c]; int damage_table; };
 struct Character {
     char p0[6]; u16 uid; char p8[0x14 - 8]; float x, y, z; char p20[0x50 - 0x20]; float yaw; char p54[0xbc - 0x54];
     PlayerProgress *progress; PowerState *power; int char_type; char pc8[0x188 - 0xc8]; Skeleton *skeleton;
-    char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x233 - 0x1b0]; Bits x233, x234, x235;
-    char p236[0x239 - 0x236]; Bits x239, x23a; char p23b[0x24c - 0x23b]; Activity activity;
-    char p258[0x30c - 0x258]; Bits x30c; char p30d[3]; HealthStats *stats; void *x314; char p318[2]; short hp, x31c;
-    char p31e[0x34c - 0x31e]; int health_mode; char p350[0x370 - 0x350]; Character *x370; char p374[0x548 - 0x374];
-    CombatManager *combat_mgr; char p54c[0x5d0 - 0x54c]; Bits x5d0; char p5d1[0x5e4 - 0x5d1]; Character *x5e4; int x5e8;
+    char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x233 - 0x1b0]; Bits flags233, flags234, flags235;
+    char p236[0x239 - 0x236]; Bits flags239, flags23a; char p23b[0x24c - 0x23b]; Activity activity;
+    char p258[0x30c - 0x258]; Bits x30c; char p30d[3]; HealthStats *stats; void *health_owner; char p318[2]; short hp, shield_strength;
+    char p31e[0x34c - 0x31e]; int health_mode; char p350[0x370 - 0x350]; Character *last_hitter; char p374[0x548 - 0x374];
+    CombatManager *combat_mgr; char p54c[0x5d0 - 0x54c]; Bits flags5d0; char p5d1[0x5e4 - 0x5d1]; Character *last_attacker; int last_attacker_uid;
     char p5ec[0x5f4 - 0x5ec]; int weapon_kind;
     u32 GetAttackDamage(u16 *impact, u8 *deny_remap, Character *victim);
 };
@@ -98,14 +100,14 @@ u8 fn_8005331c(Character *victim, Character *attacker) {
     case 9: case 0x2a: case 0x2e: case 0x2f: case 0x30: case 0x33: case 0x34: case 0x3f: case 0x48: case 0x4c:
         can_die = 0;
     }
-    if (victim->x234.b0) can_die = 0;
+    if (victim->flags234.b0) can_die = 0;
     if (kill && can_die) {
-        if ((victim->x5d0.b1 || victim->x235.b4) && victim->stats->x79.b4) {
-            if (victim->stats->x79.b4) {
-                victim->x31c = victim->x31c - 4000;
-                if (victim->x31c <= 0) {
+        if ((victim->flags5d0.b1 || victim->flags235.b4) && victim->stats->flags_79.b4) {
+            if (victim->stats->flags_79.b4) {
+                victim->shield_strength = victim->shield_strength - 4000;
+                if (victim->shield_strength <= 0) {
                     fn_800a0954(&victim->stats, 0);
-                    fn_8015e46c(victim->x314, 0x20, -1);
+                    fn_8015e46c(victim->health_owner, 0x20, -1);
                 }
             }
             fn_80051cc4(victim, attacker);

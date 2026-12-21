@@ -1,4 +1,5 @@
-/* 800531f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800531f4 */
+/* 800531f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800531f4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   char_type, flags233, order_cur, flags5d0: character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -132,25 +133,24 @@ struct C {
     virtual void d75();
     virtual void f76(B *, int, int, int);
 };
-struct O { char p[0xc4]; int xc4; char pc8[0x233 - 0xc8]; F8 x233; char p234[0x53c - 0x234]; C *x53c; char p540[0x5d0 - 0x540]; F8 x5d0; };
+struct O { char p[0xc4]; int char_type; char pc8[0x233 - 0xc8]; F8 flags233; char p234[0x53c - 0x234]; C *order_cur; char p540[0x5d0 - 0x540]; F8 flags5d0; };
 extern "C" void fn_8004c5d8(O *, int, int, B *, int, u8, int, int, F8 *, float);
 extern "C" void fn_800531f4(O *o, B *b);
 void fn_800531f4(O *o, B *b) {
-    int t = o->xc4;
+    int t = o->char_type;
     u8 k;
     F8 f;
     if (t == 0x39) return;
-    if (o->x233.a1) return;
+    if (o->flags233.a1) return;
     if (t == 0x3f || t == 0x48) {
-        o->x53c->f76(b, 0x14, 5, 0);
+        o->order_cur->f76(b, 0x14, 5, 0);
         return;
     }
-    o->x5d0.a1 = k = 0;
-    if (o->xc4 == 0) k = b->f46();
+    o->flags5d0.a1 = k = 0;
+    if (o->char_type == 0) k = b->f46();
     f.a0 = 0;
     f.a1 = 0;
     f.a2 = 0;
     f.a3 = 0;
     fn_8004c5d8(o, b->f36(), 0, b, 5, k, 1, 1, &f, 0.0f);
 }
-

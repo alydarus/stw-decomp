@@ -1,4 +1,6 @@
-/* 80054124 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054124 */
+/* 80054124 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054124; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   skeleton, bone_matrices, anim_id, char_type, pos: character_generated.h. stats: the block at +0x310 starts with it (health_generated.h);
+   gore_colour: GORE_COLOUR of battlestats_generated.h, +0x3c. bone_count and bone_map: skeleton_generated.h. */
 #include "match/ctx.h"
 /* Dust and blood effects at bone 6 of o; the helpers are those of the clean caller 80050680 (same calls, same constants).
    ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the saved f31 to a.w / b.w (800541c4, 8005421c). Fix for a
@@ -6,9 +8,9 @@
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { f32 m[4][4]; } Mtx;
-typedef struct { int x0; int x4; char p8[0x624 - 8]; u8 x624[0x23]; } T;
-typedef struct { char p0[0x3c]; C3 x3c; } S;
-typedef struct { char p0[0x14]; V4 x14; char p24[0x188 - 0x24]; T *x188; Mtx *x18c; char p190[0x310 - 0x190]; S *x310; } O;
+typedef struct { int x0; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } T;
+typedef struct { char p0[0x3c]; C3 gore_colour; } S;
+typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; T *skeleton; Mtx *bone_matrices; char p190[0x310 - 0x190]; S *stats; } O;
 extern Mtx D_80350938;
 extern void *sda_m6a54;
 extern int sda_m6630;
@@ -30,39 +32,39 @@ static inline void dustVel(V4 *v, f32 w)
 static inline u8 idx(const O *o)
 {
     u8 i;
-    if (o->x188 == 0) return 0;
-    i = o->x188->x624[6];
-    if (i >= o->x188->x4) i = o->x188->x624[0];
+    if (o->skeleton == 0) return 0;
+    i = o->skeleton->bone_map[6];
+    if (i >= o->skeleton->bone_count) i = o->skeleton->bone_map[0];
     return i;
 }
 static inline int idx2(const O *o) { return (s8)idx(o); }
 static inline Mtx *bone(const O *o)
 {
     u8 i;
-    if (o->x188 == 0) return &D_80350938;
-    i = o->x188->x624[6];
-    if (i >= o->x188->x4) i = o->x188->x624[0];
-    return &o->x18c[i];
+    if (o->skeleton == 0) return &D_80350938;
+    i = o->skeleton->bone_map[6];
+    if (i >= o->skeleton->bone_count) i = o->skeleton->bone_map[0];
+    return &o->bone_matrices[i];
 }
-static inline C3 col(const O *o) { return o->x310->x3c; }
+static inline C3 col(const O *o) { return o->stats->gore_colour; }
 static inline void hitA(void *e, const O *a, V4 *v, s16 n)
 {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(e, &a->x14)) fn_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
+    if (fn_801ab124(e, &a->pos)) fn_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
 }
 static inline void hitB(void *e, const O *a, V4 *v, int n)
 {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(e, &a->x14)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
+    if (fn_801ab124(e, &a->pos)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
 }
 void fn_80054124(void *e, const O *o)
 {
     V4 a;
     V4 b;
     f32 w; /* ORIGINAL READS UNSET VALUE */
-    if (fn_801ab124(e, &o->x14)) {
+    if (fn_801ab124(e, &o->pos)) {
         dustPos(&a, w);
         dustVel(&b, w);
         {

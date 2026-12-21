@@ -1,4 +1,7 @@
-/* 800545d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800545d4 */
+/* 800545d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800545d4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   enemies, enemy_dist2, enemy_count: 8005d87c fills them, nearest first, with the neighbours whose alliance bit is set in the row of 8038ca98.
+   pos, flags234 (0x40 lying on the ground), char_type: character_generated.h.
+   stats, max_health: Character +0x310 and +0x52 of it, as in 8005331c. */
 //CPP
 #include "match/ctx.h"
 
@@ -20,33 +23,33 @@ extern "C" float D_804782E0[16];
 typedef struct 
 {
   char p[0x52];
-  short x52;
+  short max_health;
 } S;
 typedef struct 
 {
   char p[0x14];
-  float x14;
-  float x18;
-  float x1c;
+  float pos_x;
+  float pos_y;
+  float pos_z;
   char p20[0xc4 - 0x20];
-  int xc4;
+  int char_type;
   char pc8[0x234 - 0xc8];
-  F8 f234;
+  F8 flags234;
   char p235[0x310 - 0x235];
-  S *x310;
+  S *stats;
 } E;
 typedef struct 
 {
   char p[0x14];
-  float x14;
-  float x18;
-  float x1c;
+  float pos_x;
+  float pos_y;
+  float pos_z;
   char p20[0x588 - 0x20];
-  E **x588;
+  E **enemies;
   char p58c[4];
-  float *x590;
+  float *enemy_dist2;
   char p594[4];
-  int x598;
+  int enemy_count;
   char p59c[0x614 - 0x59c];
   void *x614;
 } O;
@@ -80,17 +83,17 @@ E *fn_800545d4(O *o, V3 *dir, float r)
   r2 = r * r;
   res = 0;
   best = r2;
-  n = o->x598;
+  n = o->enemy_count;
   for (i = 0; i < n; i++)
   {
     off = i * 4;
-    e = *(E **)((char *)o->x588 + off);
+    e = *(E **)((char *)o->enemies + off);
     if (e == 0)
       break;
-    if (e->f234.a1 || (e->f234.a0 && e->xc4 != 0x3f && e->xc4 != 0x48))
+    if (e->flags234.a1 || (e->flags234.a0 && e->char_type != 0x3f && e->char_type != 0x48))
       continue;
-    D3 d(e->x14 - o->x14, e->x18 - o->x18, e->x1c - o->x1c);
-    w = *(float *)((char *)o->x590 + off);
+    D3 d(e->pos_x - o->pos_x, e->pos_y - o->pos_y, e->pos_z - o->pos_z);
+    w = *(float *)((char *)o->enemy_dist2 + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;
@@ -136,7 +139,7 @@ E *fn_800545d4(O *o, V3 *dir, float r)
       w += 100.0f;
     else
       w = w - r2 * dot;
-    h = (float)e->x310->x52;
+    h = (float)e->stats->max_health;
     if (h > 1000.0f)
       h = 2000.0f;
     h *= 0.01f;

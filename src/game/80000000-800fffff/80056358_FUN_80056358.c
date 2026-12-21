@@ -1,15 +1,18 @@
-/* FUN_80056358 @ 80056358  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80056358 @ 80056358  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   weapon_kind: character_generated.h; 0x3c is none (800519ac tests for it the same way).
+   saved_weapon: this function moves weapon_kind there before it writes 0x3c. handle: 8005670c. */
 #include "match/ctx.h"
-#include "include/w6_types.h"
-u8 fn_8005670c(struct PlayerProgress *);
-M2C_UNK fn_80056720(struct PlayerProgress *);
+typedef struct PlayerProgress { char p0[0x30]; s32 saved_weapon; } PlayerProgress;
+typedef struct Character { char p0[0xbc]; PlayerProgress *progress; char pc0[0x5f4 - 0xc0]; s32 weapon_kind; } Character;
+u8 fn_8005670c(PlayerProgress *);
+void fn_80056720(PlayerProgress *);
 
-void fn_80056358(Character *arg0) {
-    if ((s32) arg0->weapon_kind != 0x3C) {
-        if (fn_8005670c(arg0->progress) != 0) {
-            fn_80056720(arg0->progress);
+void fn_80056358(Character *c) {
+    if (c->weapon_kind != 0x3C) {
+        if (fn_8005670c(c->progress) != 0) {
+            fn_80056720(c->progress);
         }
-        M2C_FIELD(arg0->progress, s32 *, 0x30) = (s32) arg0->weapon_kind;
-        arg0->weapon_kind = 0x3C;
+        c->progress->saved_weapon = c->weapon_kind;
+        c->weapon_kind = 0x3C;
     }
 }
