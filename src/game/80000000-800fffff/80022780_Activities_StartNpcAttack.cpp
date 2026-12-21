@@ -1,11 +1,25 @@
-/* Activities_StartNpcAttack @ 80022780  EXACT with GC/2.7 -O4,s -str pool (clone of template u5.cpp @ 8001e874) */
+/* Activities_StartNpcAttack @ 80022780  EXACT with GC/2.7 -O4,s -str pool (clone of template u5.cpp @ 8001e874); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* slot and owner: Character.activity (+0x24c, 0x80 bytes) and Character.activity_owner (+0x2cc) in include/include/w6_types.h;
+   the old activity is destroyed through its table, the new one is built in place by the constructor 0x800a835c */
 #include "match/ctx.h"
-struct B { int a, b, c; };
-struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; int x80; };
-extern "C" void fn_800a835c(T *, int, int, int);
-extern "C" void fn_80022bb8(T *, int);
-extern "C" void fn_80022780(T *t, int a, int b) {
-    if (t) t->d0(1);
-    if (t) fn_800a835c(t, t->x80, a, b);
-    fn_80022bb8(t, 0);
+struct Character;
+struct Activity {
+    u16 flags;
+    u16 pad2;
+    Character *owner;
+    int id;
+    virtual ~Activity();
+    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
+};
+struct ActivitySlot { char storage[0x80]; Character *owner; };
+inline void *operator new(unsigned long, void *place) { return place; }
+extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+struct Activity_800a835c : Activity {
+    Activity_800a835c(Character *, void *, int);
+    virtual ~Activity_800a835c();
+};
+extern "C" void fn_80022780(ActivitySlot *slot, void *a, int b) {
+    delete reinterpret_cast<Activity *>(slot->storage);
+    new (slot->storage) Activity_800a835c(slot->owner, a, b);
+    fn_80022bb8(slot->storage, 0);
 }
