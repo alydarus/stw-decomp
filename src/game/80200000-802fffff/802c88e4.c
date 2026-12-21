@@ -1,4 +1,5 @@
 /* 802c88e4 EXACT GC/2.7 -O4,p -str pool - worker FP func fn_802c88e4 */
+/* __fwrite (MSL direct_io.c; fwrite 802c8bf0 calls it). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned long size_t;
@@ -24,7 +25,7 @@ extern void fn_802c85f4(F *);
 extern int fn_802c8530(F *, size_t *);
 extern void *fn_802c9b00(const void *, int, size_t);
 extern void *memcpy(void *, const void *, size_t);
-size_t fn_802c88e4(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
+size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
     int always_buffer;
     u8 *write_ptr;
     size_t bytes_to_go;
