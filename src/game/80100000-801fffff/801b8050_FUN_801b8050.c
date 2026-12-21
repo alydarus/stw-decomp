@@ -1,22 +1,42 @@
-/* FUN_801b8050 @ 801b8050  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801b8050 @ 801b8050  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801b98b0 builds the free list at emitter+0x14 and clears the list and used count.
+ * 801b2d58 unlinks the same next/back links. 801bb320 identifies Projectile.state at +0x68. */
 #include "match/ctx.h"
-char *fn_801b8050(char *arg0) {
-    char *temp_r4;
-    char *temp_r5;
 
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x1C) >= (u32) M2C_FIELD(arg0, u32 *, 0x20)) {
+typedef struct Projectile {
+    char p0[0x30];
+    struct Projectile *next;
+    struct Projectile *previous;
+    char p38[0x68 - 0x38];
+    int state;
+} Projectile;
+
+typedef struct Emitter {
+    char p0[0x10];
+    Projectile *items;
+    Projectile *free;
+    Projectile *list;
+    u32 used;
+    u32 size;
+} Emitter;
+
+Projectile *fn_801b8050(Emitter *emitter)
+{
+    Projectile *first;
+    Projectile *shot;
+
+    if (emitter->used >= emitter->size)
         return NULL;
-    }
-    temp_r5 = M2C_FIELD(arg0, char **, 0x14);
-    M2C_FIELD(temp_r5, s32 *, 0x68) = 0;
-    M2C_FIELD(arg0, char **, 0x14) = (char *) M2C_FIELD(M2C_FIELD(arg0, char **, 0x14), char **, 0x30);
-    M2C_FIELD(temp_r5, char **, 0x30) = (char *) M2C_FIELD(arg0, char **, 0x18);
-    temp_r4 = M2C_FIELD(arg0, char **, 0x18);
-    if (temp_r4 != NULL) {
-        M2C_FIELD(temp_r4, char **, 0x34) = temp_r5;
-    }
-    M2C_FIELD(arg0, char **, 0x18) = temp_r5;
-    M2C_FIELD(temp_r5, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, u32 *, 0x1C) = (u32) (M2C_FIELD(arg0, u32 *, 0x1C) + 1);
-    return temp_r5;
+
+    shot = emitter->free;
+    shot->state = 0;
+    emitter->free = emitter->free->next;
+    shot->next = emitter->list;
+    first = emitter->list;
+    if (first)
+        first->previous = shot;
+    emitter->list = shot;
+    shot->previous = NULL;
+    emitter->used++;
+    return shot;
 }

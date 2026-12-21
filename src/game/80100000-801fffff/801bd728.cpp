@@ -1,23 +1,60 @@
-/* 801bd728 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801bd728 */
+/* 801bd728 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801bd728; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801bda40 defines Burns::Light and the 0x30-byte Burn layout.
+ * 801be5b4 constructs 170 entries, with the signed count at +0x1fe0.
+ * 801bda40 places the flame handle at +0x20 using Character.at at +0x14.
+ * GC 801bd830 forms count - 1 without a bounds check. 801bd844 tests that entry,
+ * but 801bd860 releases the handle at the removal index.
+ * GC 801bd7c0 copies screamIn with an unsigned halfword load. */
 //CPP
 #include "match/ctx.h"
-
 #include "match/G3/hnd.h"
-extern "C" void fn_80180b20(H *, void *);
-struct E { char *a; int b; float c, d, e; int x14; u16 x18; u8 x1a; int x1c; H h; };
-struct T { E e[170]; s8 cnt; };
-extern "C" void fn_801bd728(T *t, int *idx) {
-    { E *e = &t->e[*idx]; if (e->h.obj) fn_8018109c(&e->h); }
-    int k;
-    for (int i = *idx; i < (k = t->cnt - 1); i++) {
-        E *n = &t->e[i + 1];
-        if (n->h.obj) fn_8018109c(&n->h);
-        E *d = &t->e[i];
-        *d = *n;
-        if (d->h.obj && d->x1c == 0) fn_80180b20(&d->h, d->a + 0x14);
-    }
-    if (*(void **)((char *)t + k * 0x30 + 0x24)) fn_8018109c(&t->e[*idx].h);
-    t->cnt--;
-    (*idx)--;
-}
 
+struct Character {
+    char p0[0x14];
+    char at[0xc0 - 0x14];
+};
+
+typedef struct Burn {
+    Character *who;
+    int by;
+    float start;
+    float end;
+    float lit;
+    int sound;
+    u16 screamIn;
+    u8 flags;
+    int over;
+    H flame;
+} Burn;
+
+typedef struct Burns {
+    Burn burn[170];
+    s8 count;
+    char p1fe1[3];
+    int silent;
+} Burns;
+
+extern "C" void fn_80180b20(H *, void *);
+
+extern "C" void fn_801bd728(Burns *burns, int *index)
+{
+    Burn *burn = &burns->burn[*index];
+    if (burn->flame.obj)
+        fn_8018109c(&burn->flame);
+
+    int last;
+    for (int i = *index; i < (last = burns->count - 1); i++) {
+        Burn *next = &burns->burn[i + 1];
+        if (next->flame.obj)
+            fn_8018109c(&next->flame);
+        Burn *dest = &burns->burn[i];
+        *dest = *next;
+        if (dest->flame.obj && dest->over == 0)
+            fn_80180b20(&dest->flame, dest->who->at);
+    }
+    H *tail = &burns->burn[last].flame;
+    if (tail->obj)
+        fn_8018109c(&burns->burn[*index].flame);
+    burns->count--;
+    (*index)--;
+}

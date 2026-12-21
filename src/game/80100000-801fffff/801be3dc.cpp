@@ -1,38 +1,91 @@
-/* 801be3dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801be3dc */
+/* 801be3dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801be3dc; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801bda40 supplies the Character and Burn layout. 801be180 sets b7 for over == 1.
+ * 801be474 and 801be488 both call 8018109c. The subsequent shift matches 801bd728.
+ * 801abeac takes the member at +4 and passes its list at +0xc0 to 8024a528 and 8024a6f4.
+ * GC 801be55c forms count - 1 without a bounds check. 801be570 tests that entry,
+ * but 801be580 releases the handle at the removal index.
+ * GC 801bb320 also uses World for sda13_m69c0. The handle follows match/G3/hnd.h.
+ * GC 801be4ec copies screamIn with an unsigned halfword load. */
 //CPP
 #include "match/ctx.h"
-
 #include "match/G3/hnd.h"
+
+struct Character {
+    char p0[0x14];
+    char at[0xc0 - 0x14];
+    char pc0[0x239 - 0xc0];
+    u8 rest : 6, burning : 1, b7 : 1;
+};
+struct Burn {
+    Character *who;
+    int by;
+    float start, end, lit;
+    int sound;
+    u16 screamIn;
+    u8 flags;
+    int over;
+    H flame;
+};
 extern "C" void fn_80180b20(H *, void *);
-extern "C" void fn_801abeac(void *, void *);
-extern char *sda13_m69c0;
-struct Ow { char p[0x239]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct E { Ow *a; int b; float c, d, e; int x14; u16 x18; u8 x1a; int x1c; H h; };
-struct T {
-    E e[170]; s8 cnt; char pad[3]; int x1fe4;
-    void removeAt(int idx) {
-        { E *e0 = &e[idx]; if (e0->h.obj) fn_8018109c(&e0->h); }
-        int k;
-        for (int i = idx; i < (k = cnt - 1); i++) {
-            E *n = &e[i + 1];
-            if (n->h.obj) fn_8018109c(&n->h);
-            E *d = &e[i];
-            *d = *n;
-            if (d->h.obj && d->x1c == 0) fn_80180b20(&d->h, (char *)d->a + 0x14);
+
+struct Burns {
+    Burn burn[170];
+    s8 count;
+    char p1fe1[3];
+    int silent;
+
+    void removeAt(int index)
+    {
+        Burn *removed = &burn[index];
+        if (removed->flame.obj)
+            fn_8018109c(&removed->flame);
+
+        int last;
+        for (int j = index; j < (last = count - 1); j++) {
+            Burn *next = &burn[j + 1];
+            if (next->flame.obj)
+                fn_8018109c(&next->flame);
+            Burn *dest = &burn[j];
+            *dest = *next;
+            if (dest->flame.obj && dest->over == 0)
+                fn_80180b20(&dest->flame, dest->who->at);
         }
-        if (*(void **)((char *)this + k * 0x30 + 0x24)) fn_8018109c(&e[idx].h);
-        cnt--;
+        H *tail = &burn[last].flame;
+        if (tail->obj)
+            fn_8018109c(&burn[index].flame);
+        count--;
     }
 };
-extern "C" void fn_801be3dc(T *t, Ow *key) {
-    for (int i = 0; i < t->cnt; i++) {
-        E *e = &t->e[i];
-        if (e->x1c == 1 && e->a == key) {
-            if (e->x14 == -1) t->x1fe4--;
-            else fn_801abeac(sda13_m69c0 + 4, e->a);
-            e->a->b7 = 0;
-            if (e->h.obj) fn_8018109c(&e->h);
-            t->removeAt(i);
+
+struct Lst {
+    int x0, n, x8;
+    char **arr;
+};
+struct S_801abeac {
+    char p0[0xc0];
+    struct Lst list;
+};
+struct World {
+    char p0[4];
+    struct S_801abeac x4;
+};
+
+extern struct World *sda13_m69c0;
+extern "C" void fn_801abeac(struct S_801abeac *, Character *);
+
+extern "C" void fn_801be3dc(Burns *burns, Character *who)
+{
+    for (int i = 0; i < burns->count; i++) {
+        Burn *burn = &burns->burn[i];
+        if (burn->over == 1 && burn->who == who) {
+            if (burn->sound == -1)
+                burns->silent--;
+            else
+                fn_801abeac(&sda13_m69c0->x4, burn->who);
+            burn->who->b7 = 0;
+            if (burn->flame.obj)
+                fn_8018109c(&burn->flame);
+            burns->removeAt(i);
             return;
         }
     }

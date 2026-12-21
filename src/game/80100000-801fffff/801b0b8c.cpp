@@ -1,29 +1,58 @@
-/* 801b0b8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b0b8c */
+/* 801b0b8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b0b8c; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801bb320 (projectiles.cpp at 8032f950) includes the same 801b0b8c update with
+ * Emitter, Projectile and Sprite layouts. 8018072c takes the sound and current position.
+ * GC 801b0da4 stores the float at sp+8 and 801b0dac reads its bits as an integer.
+ * 801b0e10 divides by the length without a zero check. */
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef float f32;
-struct M {
+struct M44 {
     float m[4][4];
-    M() {}
-    M(float d) {
+    M44() {}
+    M44(float d) {
         m[0][0] = d; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
         m[1][0] = 0.0f; m[1][1] = d; m[1][2] = 0.0f; m[1][3] = 0.0f;
         m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = d; m[2][3] = 0.0f;
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct P { float x0, x4, x8, xc, x10, x14, x18, x1c; float x20, x24, x28, x2c; P *x30; char p34[4]; float x38, x3c; char p40[0x4c - 0x40]; char x4c[4]; unsigned int x50; };
-struct E { char p[8]; M m; };
-struct O { char p[8]; int x8; E *xc; char p10[8]; P *x18; char p1c[0xc]; float x28; };
+
+struct V4 { float x, y, z, w; };
+struct Range;
+struct Sound {
+    u32 id;
+    Range *range;
+    char p8[8];
+};
+struct Projectile {
+    V4 pos, vel, prev;
+    Projectile *next;
+    char p34[4];
+    float yaw, pitch;
+    char p40[0x4c - 0x40];
+    Sound sound;
+};
+struct Sprite {
+    char p0[8];
+    M44 m;
+};
+struct Emitter {
+    u32 count;
+    int kind;
+    int used;
+    Sprite *sprites;
+    char p10[8];
+    Projectile *list;
+    char p1c[0xc];
+    float gravity;
+};
 struct DT { float x0, x4; char p8[8]; };
 extern DT D_80360434;
 extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
-void fn_8018072c(char *, P *);
-void fn_801b1948(O *, int);
+void fn_8018072c(Sound *, const V4 *);
+void fn_801b1948(Emitter *, int);
 double fn_802d1e80(double);
 double fn_802d17a8(double);
 double fn_802d1d10(double);
@@ -58,45 +87,42 @@ static inline void SqrtIn(f32 &x)
         if (cls == 1) x = D_804782E0[0];
     }
 }
-extern "C" void fn_801b0b8c(O *o) {
+extern "C" void fn_801b0b8c(Emitter *o) {
     float dt = D_80360434.x4;
-    float g = 0.5f * o->x28;
-    float dy, dv;
-    P *p;
-    dy = dt * (g * dt);
-    dv = o->x28 * dt;
-    static M ident(1.0f);
-    M m = ident;
-    p = o->x18;
-    o->x8 = 0;
-    for (; p; p = p->x30) {
-        p->x20 = p->x0;
-        p->x24 = p->x4;
-        p->x28 = p->x8;
-        p->x2c = p->xc;
+    float g = 0.5f * o->gravity;
+    float drop, dv;
+    Projectile *p;
+    drop = dt * (g * dt);
+    dv = o->gravity * dt;
+    static M44 ident(1.0f);
+    M44 m = ident;
+    p = o->list;
+    o->used = 0;
+    for (; p; p = p->next) {
+        p->prev = p->pos;
         {
-            float dx = p->x10 * dt;
-            float dz = p->x18 * dt;
-            float dyy = p->x14 * dt;
-            p->x0 += dx;
-            p->x4 += dyy;
-            p->x8 += dz;
+            float dx = p->vel.x * dt;
+            float dz = p->vel.z * dt;
+            float stepY = p->vel.y * dt;
+            p->pos.x += dx;
+            p->pos.y += stepY;
+            p->pos.z += dz;
         }
-        p->x4 += dy;
-        p->x14 += dv;
+        p->pos.y += drop;
+        p->vel.y += dv;
         {
-            float vx = p->x10, vy = p->x14, vz = p->x18;
+            float vx = p->vel.x, vy = p->vel.y, vz = p->vel.z;
             float len = vx * vx + vy * vy + vz * vz;
             SqrtIn(len);
             {
                 float inv = 1.0f / len;
                 vy = vy * inv;
             }
-            p->x3c = -(f32)fn_802d1e80(vy);
+            p->pitch = -(f32)fn_802d1e80(vy);
         }
         {
-            float pa = p->x3c;
-            float ya = p->x38;
+            float pa = p->pitch;
+            float ya = p->yaw;
             float sp = (f32)fn_802d17a8(pa);
             float cp = (f32)fn_802d1d10(pa);
             float sy = (f32)fn_802d17a8(ya);
@@ -112,13 +138,13 @@ extern "C" void fn_801b0b8c(O *o) {
             m.m[2][0] = -cy;
             m.m[2][1] = sy * cp;
             m.m[2][2] = sy * sp;
-            m.m[0][3] = p->x0;
-            m.m[1][3] = p->x4;
-            m.m[2][3] = p->x8;
+            m.m[0][3] = p->pos.x;
+            m.m[1][3] = p->pos.y;
+            m.m[2][3] = p->pos.z;
         }
-        o->xc[o->x8].m = m;
-        o->x8++;
-        if (p->x50) fn_8018072c(p->x4c, p);
+        o->sprites[o->used].m = m;
+        o->used++;
+        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
     }
     fn_801b1948(o, 1);
 }

@@ -1,72 +1,110 @@
-/* 801b1948 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b1948 */
+/* 801b1948 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b1948; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801bb320 includes 801b2500 with the same Projectile, Sound and Voice layouts.
+ * 801b86f8 stores the index from 80194e68 at +0x70, released here by 80194014.
+ * GC 801b1a2c and 801b1acc test the low byte from 801b1d40 and 80264810.
+ * 801b1bb0 tests the low byte of the integer returned by 80194268. */
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { float x, y, z; } V3;
-typedef struct H H;
-typedef struct { void *x0; char p4[0x78 - 4]; H *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } R;
-struct H { u32 x0; void *x4; u8 b80 : 1; u8 r8 : 7; R **xc; };
-struct O {
-    float x0; float x4; float x8; float xc; float x10; float x14; float x18; char p1c[4]; float x20; float x24; float x28; float x2c; O *x30; O *x34; char p38[0x4c - 0x38];
-    H x4c; H *x5c; int x60;
-    u8 b80 : 1; u8 b40 : 1; u8 r64 : 3; u8 b4 : 1; u8 r64b : 2;
-    char p65[0x68 - 0x65]; int x68; char p6c[0x70 - 0x6c]; int x70;
+struct EffectTable;
+struct Sound;
+struct Voice {
+    void *stream;
+    char p4[0x78 - 4];
+    Sound *owner;
+    char p7c[6];
+    u16 busy;
+    u32 handle;
 };
-struct M { char p0[0x18]; O *x18; };
-extern int sda13_m6a54;
+struct Sound {
+    u32 id;
+    void *range;
+    u8 on : 1, rest : 7;
+    Voice **voice;
+};
+struct V4 { float x, y, z, w; };
+struct Projectile {
+    V4 pos, vel, prev;
+    Projectile *next;
+    char p34[0x4c - 0x34];
+    Sound sound;
+    Sound *sound2;
+    int kind;
+    u8 alt : 1, b40 : 1, r64 : 3, landed : 1, r64b : 2;
+    char p65[3];
+    int state;
+    char p6c[4];
+    int effect;
+};
+struct Emitter {
+    char p0[0x18];
+    Projectile *list;
+};
+
+extern EffectTable *sda13_m6a54;
 extern int sda13_m7538;
 extern "C" {
-u8 fn_80194268(int, int);
-void fn_80194014(int, int *, int);
-u8 fn_80264810(R *);
-void fn_8018109c(H *);
-u8 fn_801b1d40(O *, int, int);
-void fn_801b2500(O *, int);
-void fn_8006e624(int, O *);
+int fn_80194268(EffectTable *, int);
+void fn_80194014(EffectTable *, int *, int);
+u8 fn_80264810(Voice *);
+void fn_8018109c(Sound *);
+u8 fn_801b1d40(Projectile *, int, int);
+void fn_801b2500(Projectile *, int);
+void fn_8006e624(int, Projectile *);
 }
-static inline u8 Valid(H *h) {
+
+static inline u8 Valid(Sound *sound)
+{
     u8 ok;
-    if (!h->b80) {
+    if (!sound->on) {
         ok = 0;
-    } else if (h->xc) {
-        R *r = *h->xc;
-        u32 id = h->x0;
+    } else if (sound->voice) {
+        Voice *voice = *sound->voice;
+        u32 id = sound->id;
         ok = 0;
-        if (h == r->x78 && id == r->x84) {
-            if (r->x82 != 0 || (r->x0 != 0 && fn_80264810(r))) ok = 1;
+        if (sound == voice->owner && id == voice->handle) {
+            if (voice->busy || (voice->stream && fn_80264810(voice)))
+                ok = 1;
         }
     } else {
         ok = 0;
     }
     return ok;
 }
-static inline void Drop(O *o) {
-    if (o->x4c.x4 && Valid(&o->x4c)) fn_8018109c(&o->x4c);
-    if (o->x5c && o->x5c->x4 && Valid(o->x5c)) fn_8018109c(o->x5c);
-    o->b4 = 0;
+
+static inline void Drop(Projectile *shot)
+{
+    if (shot->sound.range && Valid(&shot->sound))
+        fn_8018109c(&shot->sound);
+    if (shot->sound2 && shot->sound2->range && Valid(shot->sound2))
+        fn_8018109c(shot->sound2);
+    shot->landed = 0;
 }
-extern "C" void fn_801b1948(M *m, int w) {
-    int c;
-    O *o;
-    for (o = m->x18; o; o = o->x30) {
-        if (o->x0 < -320.0f) o->x68 = 8;
-        else if (o->x0 > 320.0f) o->x68 = 8;
-        if (o->x8 < -320.0f) o->x68 = 8;
-        else if (o->x8 > 320.0f) o->x68 = 8;
-        if (o->x68 == 0) {
-            c = sda13_m7538 + ((u32)(int)(320.0f + o->x0) >> 4) * 0x2a80 + ((u32)(int)(320.0f + o->x8) >> 4) * 0x110;
-            if (!fn_801b1d40(o, c, w)) fn_801b2500(o, c);
-            if (o->x68 != 0) {
-                if (o->x68 != 1 && o->x68 != 2) Drop(o);
-                if (o->x70 != -1 && fn_80194268(sda13_m6a54, o->x70)) fn_80194014(sda13_m6a54, &o->x70, 1);
-                fn_8006e624(c, o);
+
+extern "C" void fn_801b1948(Emitter *emitter, int w)
+{
+    int cell;
+    Projectile *shot;
+
+    for (shot = emitter->list; shot; shot = shot->next) {
+        if (shot->pos.x < -320.0f) shot->state = 8;
+        else if (shot->pos.x > 320.0f) shot->state = 8;
+        if (shot->pos.z < -320.0f) shot->state = 8;
+        else if (shot->pos.z > 320.0f) shot->state = 8;
+        if (shot->state == 0) {
+            cell = sda13_m7538 + ((u32)(int)(320.0f + shot->pos.x) >> 4) * 0x2a80
+                                  + ((u32)(int)(320.0f + shot->pos.z) >> 4) * 0x110;
+            if (!fn_801b1d40(shot, cell, w))
+                fn_801b2500(shot, cell);
+            if (shot->state != 0) {
+                if (shot->state != 1 && shot->state != 2)
+                    Drop(shot);
+                if (shot->effect != -1 && (u8)fn_80194268(sda13_m6a54, shot->effect))
+                    fn_80194014(sda13_m6a54, &shot->effect, 1);
+                fn_8006e624(cell, shot);
             }
         } else {
-            Drop(o);
+            Drop(shot);
         }
     }
 }

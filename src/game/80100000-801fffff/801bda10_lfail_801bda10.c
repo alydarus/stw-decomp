@@ -1,6 +1,34 @@
-/* lfail_801bda10 @ 801bda10  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* lfail_801bda10 @ 801bda10  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801bd890 passes a Burn. 801bda40 sets start and end at +8 and +0xc.
+ * 801bda1c reads Clock.now at 80360434. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-extern f32 D_80360434[];
-int fn_800f6cf4(int);
-int fn_801bda10(int a, char *p) { f32 t = *(f32 *)(p + 0xc); return (t - D_80360434[0]) < 0.5f * (t - *(f32 *)(p + 8)); }
+
+typedef struct Character Character;
+typedef struct Burn {
+    Character *who;
+    int by;
+    float start;
+    float end;
+    float lit;
+    int sound;
+    short screamIn;
+    char p1a[2];
+    int over;
+    char p20[0x10];
+} Burn;
+
+typedef struct Burns {
+    Burn burn[170];
+    s8 count;
+    char p1fe1[3];
+    int silent;
+} Burns;
+
+typedef struct Clock { float now, step, x8; } Clock;
+extern Clock D_80360434;
+
+int fn_801bda10(Burns *burns, const Burn *burn)
+{
+    float end = burn->end;
+    return end - D_80360434.now < 0.5f * (end - burn->start);
+}
