@@ -1,6 +1,15 @@
-/* FUN_800d1360 @ 800d1360  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800d1360 @ 800d1360  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800d1374 checks Banner.shown, advances age by dt and stores the text handle released by 800d15d8. Byte +9 is unidentified. */
 #include "match/ctx.h"
-void fn_800d1360(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 8) = 1;
-    M2C_FIELD(arg0, s8 *, 9) = 0;
+
+typedef struct Banner {
+    void *text;
+    f32 age;
+    u8 shown, x9;
+    int handle;
+} Banner;
+
+void fn_800d1360(Banner *banner) {
+    banner->shown = 1;
+    banner->x9 = 0;
 }

@@ -1,4 +1,4 @@
-/* fn_800ec238 @ 800ec238  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5)
+/* fn_800ec238 @ 800ec238  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * Written from the binary. Menu list redraw: for groups 1..23 of the range table 0x80322ae0 (12-byte entries: own
  * slot, first and end item), a group is marked when any of its items is marked (+0x28 flags); then every item of the
  * current group (+0x78c) is drawn from the start position (+0x10) one step (+0x8) lower each time, in the marked (+4)
@@ -6,8 +6,9 @@
  * 0x8031d160 is not empty; the text handle goes to +0x1f0. The DOL copies the position as four floats and the colour
  * as four bytes. V4 has a member-wise copy constructor (the float copy needs it; the Xbox build has the V4 copy
  * operation out of line at 0x1ad6f0); C4's implicit copy is already member-wise in C++.
- * FUN_80077eb8 is declared as in the draft of its own context file (80077eb8.md); its first argument is the text object held at 0x80361bf8 + 0xc. Array sizes come from
- * the gaps between the fields. */
+ * FUN_80077eb8 is declared as in the draft of its own context file (80077eb8.md); its first argument is the text object held at 0x80361bf8 + 0xc. 800ebffc initializes 0x166 flags and
+ * handles and the 24 saved page selections between them. */
+/* 800e9d48 defines Page and DebugMenu.item/page/changed. 800ec1a8 releases the handles returned by 80077eb8, which takes position, size, colour and scale. */
 #include "match/ctx.h"
 
 struct V4 {
@@ -20,60 +21,61 @@ struct C4 {
 };
 
 struct T_80077eb8;
-struct T_80361bf8 { u8 pad0[0xc]; T_80077eb8 *xc; };
-struct T_80322ae0 { int x0, x4, x8; };
+struct T_80361bf8 { u8 pad0[0xc]; T_80077eb8 *face; };
+struct Page { int title, first, end; };
 
-struct O {
-    C4 x0;
-    C4 x4;
-    f32 x8;
-    f32 xc;
-    V4 x10;
-    u32 x20[2];
-    u8 x28[0x1f0 - 0x28];
-    int x1f0[(0x788 - 0x1f0) / 4];
-    int x788;
-    int x78c;
+struct DebugMenu {
+    C4 normal;
+    C4 marked;
+    f32 step;
+    f32 scale;
+    V4 pos;
+    u32 size[2];
+    u8 changed[0x166];
+    u32 saved[24];
+    int handles[0x166];
+    int item;
+    int page;
 };
 
 extern "C" {
-extern T_80322ae0 D_80322ae0[];
+extern Page D_80322ae0[];
 extern T_80361bf8 D_80361bf8;
 extern char D_8031d160[][64];
 int FUN_80077eb8(T_80077eb8 *o, char *str, V4 *pos, u32 *size, C4 *col, int align, u32 gap, float scale, float f2);
-void fn_800ec238(O *o);
+void fn_800ec238(DebugMenu *menu);
 }
 
-void fn_800ec238(O *o) {
-    T_80322ae0 *r;
+void fn_800ec238(DebugMenu *menu) {
+    Page *r;
     u32 i;
     for (i = 1; i < 24; i++) {
         u8 on = 0;
         u32 k;
         r = &D_80322ae0[i];
-        for (k = r->x4; k < r->x8; k++) {
-            if (o->x28[k]) {
+        for (k = r->first; k < r->end; k++) {
+            if (menu->changed[k]) {
                 on = 1;
             }
         }
-        o->x28[r->x0] = on;
+        menu->changed[r->title] = on;
     }
-    V4 pos(o->x10);
-    for (int j = D_80322ae0[o->x78c].x4; j < D_80322ae0[o->x78c].x8; j++) {
+    V4 pos(menu->pos);
+    for (int j = D_80322ae0[menu->page].first; j < D_80322ae0[menu->page].end; j++) {
         C4 c;
-        if (o->x28[j]) {
-            c = o->x4;
+        if (menu->changed[j]) {
+            c = menu->marked;
         } else {
-            c = o->x0;
+            c = menu->normal;
         }
-        if (j == o->x788) {
+        if (j == menu->item) {
             c.r += c.r / 2;
             c.b += c.b / 2;
             c.g += c.g / 2;
         }
         if (D_8031d160[j][0]) {
-            o->x1f0[j] = FUN_80077eb8(D_80361bf8.xc, D_8031d160[j], &pos, o->x20, &c, 0, 2, o->xc, 0.0f);
+            menu->handles[j] = FUN_80077eb8(D_80361bf8.face, D_8031d160[j], &pos, menu->size, &c, 0, 2, menu->scale, 0.0f);
         }
-        pos.y += o->x8;
+        pos.y += menu->step;
     }
 }

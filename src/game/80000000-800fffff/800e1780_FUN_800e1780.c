@@ -1,8 +1,13 @@
-/* FUN_800e1780 @ 800e1780  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800e1780 @ 800e1780  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800df2d4 passes SceneLighting.zoom. 800e17bc tests its active byte and uses Clock D_80360434. */
 #include "match/ctx.h"
-extern char D_80360434[];
-void fn_800e1780(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    (*(s8 *)(D_80360434 + 8)) = 0;
-    (*(f32 *)(D_80360434 + 12)) = (f32) (1.0f);
+
+typedef struct Zoom { f32 speed, end, pos; u8 active; int done; } Zoom;
+typedef struct Clock { f32 x0, step; u8 slowed; f32 rate, real; } Clock;
+extern Clock D_80360434;
+
+void fn_800e1780(Zoom *zoom) {
+    zoom->active = 0;
+    D_80360434.slowed = 0;
+    D_80360434.rate = 1.0f;
 }

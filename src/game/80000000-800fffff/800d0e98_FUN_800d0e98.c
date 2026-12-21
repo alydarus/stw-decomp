@@ -1,8 +1,17 @@
-/* FUN_800d0e98 @ 800d0e98  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800d0e98 @ 800d0e98  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* TextPair::Hide (800d12b4) releases first and second. 800d0ec8 draws text twice and advances age by the frame step. */
 #include "match/ctx.h"
-void fn_800d0e98(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = -1;
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s8 *, 4) = 0;
+
+typedef struct TextPair {
+    char *text;
+    u8 x4;
+    f32 age;
+    int first, second;
+} TextPair;
+
+void fn_800d0e98(TextPair *pair) {
+    pair->text = NULL;
+    pair->first = -1;
+    pair->second = -1;
+    pair->x4 = 0;
 }

@@ -1,8 +1,20 @@
-/* 800ec0d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ec0d4 */
+/* 800ec0d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ec0d4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800e9d48 gives changed, saved and open. 800ec238 stores text handles, 800eace0 uses target and hasTarget, and 800ebe44 tests keepDebugLines. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { char p[0x28]; u8 b[0x168]; int x190[0x18]; int x1f0[0x166]; char p788[8]; int x790; u8 b794; char p795[2]; u8 b797; char p798; u8 b799; } O;
-void fn_800ec0d4(O *o) {
+
+typedef struct Fighter Fighter;
+typedef struct DebugMenu {
+    char p0[0x28];
+    u8 changed[0x166];
+    u32 saved[24];
+    int handles[0x166];
+    int item;
+    u32 page;
+    Fighter *target;
+    u8 hasTarget, rebuild, built, open, redraw, keepDebugLines;
+} DebugMenu;
+
+void fn_800ec0d4(DebugMenu *menu) {
     int i;
     for (i = 0; i < 0x166; i++) {
         switch (i) {
@@ -14,17 +26,17 @@ void fn_800ec0d4(O *o) {
         case 0xe1: case 0xe2: case 0xe3:
             break;
         default:
-            o->b[i] = 0;
+            menu->changed[i] = 0;
             break;
         }
-        o->x1f0[i] = -1;
+        menu->handles[i] = -1;
     }
     {
         int j;
-        for (j = 0; j < 0x18; j++) o->x190[j] = 0;
+        for (j = 0; j < 0x18; j++) menu->saved[j] = 0;
     }
-    o->x790 = 0;
-    o->b794 = 0;
-    o->b799 = 0;
-    o->b797 = 0;
+    menu->target = NULL;
+    menu->hasTarget = 0;
+    menu->keepDebugLines = 0;
+    menu->open = 0;
 }

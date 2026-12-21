@@ -1,19 +1,50 @@
-/* 800e0268 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e0268 */
+/* 800e0268 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e0268; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800dfd78 places Lights at +0x14. 800dfcb8 assigns the slot IDs used by 800e06e0. 80065f54 takes an S21 at D_8035a138+0x106c. */
 #include "match/ctx.h"
-typedef unsigned char u8;
+
+typedef struct Light { int x0[64]; } Light;
+typedef struct Lights { Light light[17]; s8 next; } Lights;
+typedef struct Ambient { u8 r, g, b; } Ambient;
+typedef struct LightList {
+    u8 id[8];
+    s8 next;
+    u8 x9, xa, xb[3];
+    s8 xe;
+    s8 xf[4];
+    Lights lights;
+    Ambient ambient;
+} LightList;
+
 typedef struct { u8 r, g, b; } C3;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0xa]; u8 xa; char pb[0x14 - 0xb]; char x14[4]; } O;
-extern char D_8035a138[];
-extern void fn_800e06e0(void *, void *, C3 *, int, u8, int, float, float, float);
-extern void fn_80065f54(void *, void *, V4 *, int, float, float);
-void fn_800e0268(O *o, void *p) {
+typedef struct S21 {
+    V4 v;
+    float x10;
+    char p14[0x24 - 0x14];
+    u8 x24;
+    int x28;
+    float x2c;
+    char p30[0x50 - 0x30];
+    int x50;
+    float x54;
+    u8 x58;
+} S21;
+struct G_8035a138 {
+    char p0[0x106c];
+    S21 x106c;
+};
+
+extern struct G_8035a138 D_8035a138;
+extern void fn_800e06e0(Lights *, void *, C3 *, int, u8, int, float, float, float);
+extern void fn_80065f54(S21 *, void *, V4 *, int, float, float);
+
+void fn_800e0268(LightList *list, void *p) {
     C3 c = { 0x80, 0x80, 0x80 };
     V4 v;
-    fn_800e06e0(o->x14, p, &c, 0, o->xa, 0, 1.0f, 1.0f, 0.04f);
+    fn_800e06e0(&list->lights, p, &c, 0, list->xa, 0, 1.0f, 1.0f, 0.04f);
     v.x = 200.0f;
     v.y = 200.0f;
     v.z = 200.0f;
     v.w = 128.0f;
-    fn_80065f54(D_8035a138 + 0x106c, p, &v, 0x19, 8.0f, 0.1f);
+    fn_80065f54(&D_8035a138.x106c, p, &v, 0x19, 8.0f, 0.1f);
 }
