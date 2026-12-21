@@ -1,4 +1,4 @@
-/* 8006a1b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a1b4 */
+/* 8006a1b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a1b4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -132,11 +132,11 @@ struct EntityManager {
 };
 extern char D_803d837c[];
 extern "C" {
-void fn_8006b3e0(EntityManager *, const char *);    /* empty in this build */
+void EntityManager_log(EntityManager *, const char *);    /* empty in this build */
 void fn_8020599c(void *);
 }
 extern "C" void fn_8006a1b4(EntityManager *m) {
-    fn_8006b3e0(m, "Resetting entity system\n");
+    EntityManager_log(m, "Resetting entity system\n");
     m->tail = 0;
     m->head = 0;
     m->locked = 0;

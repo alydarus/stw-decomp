@@ -1,4 +1,4 @@
-/* 800eace0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800eace0 */
+/* 800eace0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800eace0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -165,8 +165,8 @@ void fn_8023f298(char *, char *, int);
 void fn_8023f2c4(char *);
 void fn_8023f2f8(char *);
 void fn_8023f32c(char *, char *);
-u32 fn_8006b4e4(char *);
-Spawner *fn_8006b4ec(char *, u32);
+u32 EntityManager_get_scripted_master_count(char *);
+Spawner *EntityManager_get_scripted_master(char *, u32);
 void fn_802cd2d0(char *, char *, int);
 void fn_802cd314(char *, char *);
 u8 fn_80066434(Spawner *);
@@ -179,8 +179,8 @@ static inline u8 IsBlocked(const Fighter *f) { return f->x233.b0; }
 inline void ListSpawners(DebugMenu *menu) {
     u32 slot, i;
     slot = FirstSpawn;
-    for (i = menu->firstSpawn; slot < NextPage && i < fn_8006b4e4(D_8035b330);) {
-        Spawner *o = fn_8006b4ec(D_8035b330, i++);
+    for (i = menu->firstSpawn; slot < NextPage && i < EntityManager_get_scripted_master_count(D_8035b330);) {
+        Spawner *o = EntityManager_get_scripted_master(D_8035b330, i++);
         fn_802cd2d0(D_8031d160[slot].text, o->Name(), 0x28);
         D_8031d160[slot].text[0x28] = 0;
         menu->on[slot] = fn_80066434(o);
@@ -540,8 +540,8 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == PrevPage) {
         menu->on[item] = 0;
         if (menu->firstSpawn == 0) {
-            u32 n = fn_8006b4e4(D_8035b330);
-            menu->firstSpawn = n - fn_8006b4e4(D_8035b330) % 20;
+            u32 n = EntityManager_get_scripted_master_count(D_8035b330);
+            menu->firstSpawn = n - EntityManager_get_scripted_master_count(D_8035b330) % 20;
         } else {
             menu->firstSpawn -= 20;
         }
@@ -550,11 +550,11 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == NextPage) {
         menu->on[item] = 0;
         menu->firstSpawn += 20;
-        if (menu->firstSpawn >= fn_8006b4e4(D_8035b330)) menu->firstSpawn = 0;
+        if (menu->firstSpawn >= EntityManager_get_scripted_master_count(D_8035b330)) menu->firstSpawn = 0;
         ListSpawners(menu);
     }
     if (item >= FirstSpawn && item < NextPage) {
-        Spawner *o = fn_8006b4ec(D_8035b330, menu->firstSpawn + item - FirstSpawn);
+        Spawner *o = EntityManager_get_scripted_master(D_8035b330, menu->firstSpawn + item - FirstSpawn);
         fn_80066724(o, fn_80066434(o) ? 0 : 1);
     }
     if (item == Star) menu->on[Star] = 0;

@@ -1,4 +1,4 @@
-/* 801d1434 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP3OwnPC1S */
+/* 801d1434 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP3OwnPC1S; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -51,7 +51,7 @@ int x60, x64;
 float x68;
 };
 extern char D_80361bf8[];
-int fn_8006af5c(Own *, int);
+int EntityManager_find_text_database(Own *, int);
 int fn_8007675c(char *, int, int);
 extern int sda_m6888;
 struct D_803307f8 : L1 {
@@ -73,7 +73,7 @@ D_803307f8::D_803307f8(Own *a, const S *s) {
     o24 = 0;
     o28 = 0;
     o2c = 0;
-    int t = fn_8006af5c(a, s->x3c);
+    int t = EntityManager_find_text_database(a, s->x3c);
     o24 = s->x50;
     o28 = fn_8007675c(D_80361bf8, a->x3c + s->x44, t);
     o30 = s->x54 != 0;

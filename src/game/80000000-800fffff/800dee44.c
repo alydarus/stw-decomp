@@ -1,4 +1,4 @@
-/* 800dee44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800dee44 */
+/* 800dee44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800dee44; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 extern int fn_802cd17c(const char *, const char *);
@@ -14,7 +14,7 @@ extern int fn_80075044(void *, char *);
 extern void fn_80074d18(void *, int);
 extern int fn_8007c2a8(char *);
 extern void fn_800e8708(void *);
-extern void fn_8006b3e4(void *, int);
+extern void EntityManager_set_entity_log(void *, int);
 extern void fn_8023f298(void *, char *, int);
 extern void fn_8023f2c4(void *, char *);
 extern void fn_8023f32c(void *, char *);
@@ -73,7 +73,7 @@ void fn_800dee44(int argc, char **argv) {
         } else if (fn_802cd17c(s, "-qa") == 0) {
             fn_800e8708(D_803a3028);
         } else if (fn_802cd17c(s, "-entlog") == 0) {
-            fn_8006b3e4(D_8035b330, 1);
+            EntityManager_set_entity_log(D_8035b330, 1);
         } else if (fn_802cd17c(s, "-savereplay") == 0) {
             fn_8023f298(D_80447ecc, argv[i + 1], D_803a7b14.x1c);
             i++;

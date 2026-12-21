@@ -1,4 +1,4 @@
-/* 80075dd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80075dd0 */
+/* 80075dd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80075dd0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -25,7 +25,7 @@ extern EL sda_m7348;
 extern QL sda_m733c;
 extern char D_8035b330[];
 extern "C" {
-int fn_8006b4c4(char *, int);
+int EntityManager_get_ladder_handle(char *, int);
 void fn_80075fe4(u16, u16, int *);
 void fn_801d7d60(T *, int);
 int fn_801d7df0(T *, u16);
@@ -35,7 +35,7 @@ extern T *fn_8006a218(char *, int);
 extern "C" void fn_80075dd0(void) {
     if (!sda_m7348.n) return;
     for (u32 i = 0; i < sda_m7348.n; i++) {
-        int id = fn_8006b4c4(D_8035b330, sda_m7348[i].x4);
+        int id = EntityManager_get_ladder_handle(D_8035b330, sda_m7348[i].x4);
         T *t = fn_8006a218(D_8035b330, id);
         if (t && t->ok()) {
             int there, back;
@@ -58,6 +58,6 @@ extern "C" void fn_80075dd0(void) {
     }
     for (u32 j = 0; j < sda_m733c.n; j++) {
         Q *q = &sda_m733c.p[j];
-        if (q->x1c > -1) sda_m733c.p[j].x1c = fn_8006b4c4(D_8035b330, sda_m733c.p[j].x1c);
+        if (q->x1c > -1) sda_m733c.p[j].x1c = EntityManager_get_ladder_handle(D_8035b330, sda_m733c.p[j].x1c);
     }
 }

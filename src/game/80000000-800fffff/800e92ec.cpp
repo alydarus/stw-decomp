@@ -1,4 +1,4 @@
-/* 800e92ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e92ec */
+/* 800e92ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e92ec; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -35,9 +35,9 @@ extern CP *sda_m6030;
 extern f32 sda_m7020;
 extern f32 sda_m7e50;
 void fn_800dfbe8(void *);
-u8 fn_8006b3ec(Lst *);
-u32 fn_8006b4e4(Lst *);
-Nm *fn_8006b4ec(Lst *, u32);
+u8 EntityManager_get_entity_log(Lst *);
+u32 EntityManager_get_scripted_master_count(Lst *);
+Nm *EntityManager_get_scripted_master(Lst *, u32);
 u8 fn_80066434(Nm *);
 void fn_80205afc(Env *, void *);
 u16 fn_8005ad5c(int, int);
@@ -97,7 +97,7 @@ extern "C" void fn_800e92ec(O *o) {
         Env c;
         f32 px, py, pz, tx, ty, tz;
         fn_800dfbe8(D_8038d9e0);
-        q->xf2 = fn_8006b3ec(&D_8035b330);
+        q->xf2 = EntityManager_get_entity_log(&D_8035b330);
         o->x7b8 = D_8035b330.n;
         o->x7bc = D_80361984.xd0;
         for (i = 0x122; i < 0x166; i++) fn_802cd314(D_8031d160[i], "");
@@ -142,8 +142,8 @@ extern "C" void fn_800e92ec(O *o) {
         fn_802c9f14(D_8031d160[0x8c] + 0xd, "%.02f", sda_m7020);
         fn_802c9f14(D_8031d160[0x8d] + 0xd, "%.03f", sda_m7e50);
         j = o->x7b0;
-        for (k = 0x10c; k < 0x120 && j < fn_8006b4e4(&D_8035b330); k++) {
-            p = fn_8006b4ec(&D_8035b330, j++);
+        for (k = 0x10c; k < 0x120 && j < EntityManager_get_scripted_master_count(&D_8035b330); k++) {
+            p = EntityManager_get_scripted_master(&D_8035b330, j++);
             fn_802cd2d0(d = D_8031d160[k], p->name(), 0x28);
             d[0x28] = 0;
             o->x28[k] = fn_80066434(p);

@@ -1,9 +1,9 @@
-/* 8026d80c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026d80c */
+/* 8026d80c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026d80c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 extern char D_8030daf8[];
 extern char D_8033e328[];
 extern char D_80361bf8[];
-int fn_8006af5c(void *, int);
+int EntityManager_find_text_database(void *, int);
 int fn_8007675c(char *, int, int);
 int fn_801f5058(int, unsigned char, int, int, int);
 int fn_80268b30(int, char *, char *, int, int);
@@ -20,7 +20,7 @@ int fn_8026d80c(O25 *o, I25 **pp)
     h = fn_80268b30(0x20, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (h) {
         pos = o->x3c + in->x48;
-        h = fn_801f5058(h, in->x38, in->x4c, fn_8007675c(D_80361bf8, pos, fn_8006af5c(o, in->x40)), fl);
+        h = fn_801f5058(h, in->x38, in->x4c, fn_8007675c(D_80361bf8, pos, EntityManager_find_text_database(o, in->x40)), fl);
     }
     return h;
 }

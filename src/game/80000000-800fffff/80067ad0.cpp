@@ -1,4 +1,4 @@
-/* 80067ad0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80067ad0 */
+/* 80067ad0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80067ad0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -37,7 +37,7 @@ struct Ctx;
 extern "C" {
 void fn_8006b7dc(void *, u32, const char *);
 void fn_8006b834(void *);
-void fn_8006b740(void *, u32, const char *);
+void PfLinkers_alloc(void *, u32, const char *);
 Ent *fn_80269470(O *, Ctx *);
 Ent *fn_80269478(O *, Ctx *);
 Ent *fn_802695ac(O *, Ctx *);
@@ -226,7 +226,7 @@ Ent *fn_80272190(O *, Ctx *);
 void fn_8007bad8(const char *, ...);
 void fn_800665f8(Ent *, int);
 void fn_80268d78(int *);
-void fn_8006b9b0(O *, int, const char *);
+void Checkpoints_alloc(O *, int, const char *);
 void fn_8018f250(void *, int);
 void fn_80063d8c(void *, int, const char *);
 void fn_802050f0(char *, float *);
@@ -238,7 +238,7 @@ void fn_8005af3c(char *, int, int);
 void fn_8017a848(int, int);
 void fn_800ab43c(char *);
 void fn_800ab460(char *);
-void fn_8006b6cc(char *, int, const char *);
+void SquadList_alloc(char *, int, const char *);
 void fn_8006cc64(void *);
 void fn_80066cd0(O *);
 void fn_8028ecd4(void);
@@ -513,7 +513,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     }
     p->x8 = 1;
     fn_80268d78(s->data);
-    fn_8006b9b0(p, ctx.checkpoints, "checkpoints");
+    Checkpoints_alloc(p, ctx.checkpoints, "checkpoints");
     if (ctx.x258) fn_8018f250(&sda13_m6ac8, ctx.x258);
     fn_80063d8c(p->x3f3c, ctx.smasters, "scripted masters");
     fn_80063d8c(p->x3f44, ctx.masters, "masters");
@@ -551,7 +551,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     fn_8017a848(p->x3ee4, ctx.x250);
     fn_800ab43c(D_8038ca98);
     fn_800ab460(D_8038ca98);
-    fn_8006b6cc(D_803a8674, ctx.squads, "squad list");
+    SquadList_alloc(D_803a8674, ctx.squads, "squad list");
     fn_80205df0(D_803d843c, "after creating squads");
     {
         u32 b; u32 a; Cell (*g)[40] = sda13_m7538;
@@ -564,7 +564,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     fn_80066cd0(p);
     fn_80205df0(D_803d843c, "after initialising particle manager");
     if (ctx.ladders) fn_8006b7dc(p->x20, ctx.ladders, "ladder handles");
-    if (ctx.linkers) fn_8006b740(p->x28, ctx.linkers, "pf linkers");
+    if (ctx.linkers) PfLinkers_alloc(p->x28, ctx.linkers, "pf linkers");
     if (sda13_m6030) fn_8028ecd4();
     else fn_8028ece4();
 }

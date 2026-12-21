@@ -1,4 +1,4 @@
-/* 802712c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802712c4 */
+/* 802712c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802712c4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -15,7 +15,7 @@ struct Loader { char p0[0xc]; Group **x0c; char p10[0x3c - 0x10]; int x3c; };
 extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
-int fn_8006af5c(Loader *, int);
+int EntityManager_find_text_database(Loader *, int);
 int fn_8007675c(void *, int, int);
 void fn_80172114(Group *, Made *);
 void fn_8002ecd4(Made *, void *, void *);
@@ -24,7 +24,7 @@ Made *fn_802712c4(Loader *o, Spec **pp);
 inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
 Made *fn_802712c4(Loader *o, Spec **pp) {
     Spec *s = *pp;
-    int id = fn_8006af5c(o, s->x78);
+    int id = EntityManager_find_text_database(o, s->x78);
     int sound = fn_8007675c(D_80361bf8, o->x3c + s->x80, id);
     Made *x = new Made(s->x70, sound);
     Group *g = o->x0c[s->x38];

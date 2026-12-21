@@ -1,4 +1,4 @@
-/* CL_802720f8 @ 802720f8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* CL_802720f8 @ 802720f8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -37,11 +37,11 @@ struct C_801f5344 { char pad0[0x1c]; C_801f5344(int); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern char D_80361bf8[];
-int fn_8006af5c(char *, int);
+int EntityManager_find_text_database(char *, int);
 int fn_8007675c(char *, int, int);
 C_801f5344 *fn_802720f8(char *self, char **argp) {
     char *s = *argp;
-    int v = fn_8006af5c(self, *(int *)(s + 0x3c));
+    int v = EntityManager_find_text_database(self, *(int *)(s + 0x3c));
     C_801f5344 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_801f5344(fn_8007675c(D_80361bf8, *(int *)(self + 0x3c) + *(int *)(s + 0x44), v));
     return o;
 }

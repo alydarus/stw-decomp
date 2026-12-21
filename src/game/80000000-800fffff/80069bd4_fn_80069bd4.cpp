@@ -1,4 +1,4 @@
-/* fn_80069bd4 @ 80069bd4  EXACT GC/2.7 (135/135 words) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_80069bd4 @ 80069bd4  EXACT GC/2.7 (135/135 words) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Starts the entity system (log string pool+0x8e0, "Starting entity system"): resets the deferred-message queue and
    the flags, calls slot +0xc and then slot +0x10 on every registered entity, and flushes the queued messages.
    Xbox twin 0x1340a0 with methods 0x132c50 (queue reset), 0x132c80 (flags), 0x133e50 (send), 0x133ef0 (flush) and
@@ -9,7 +9,7 @@
    - Entities: root class of vtable 0x80314708. See the shared entity interface. This function calls +0xc, +0x10 and +0x18:
      +0x8 is null in the root (pure) and its override 800666a4 returns the word at +8; +0xc/+0x10/+0x14/+0x18 are
      empty root bodies 8002e550..8002e55c; +0x18 takes the message argument (call site; Xbox [vtbl+0x10], ret 4).
-   - fn_8006b3e0 is an empty logging stub taking (this, text). Direct calls use the reference exports.
+   - EntityManager_log is an empty logging stub taking (this, text). Direct calls use the reference exports.
    - Slot +0x18 of table 8032ca90 is 80176ee4: it dispatches through slot +8 of the supplied entity.
      The call at 80069d84 passes it in r4.
      The globals passed by address are opaque here: 800dc374 reads +0x7c and 8020599c writes +0xa0. */
@@ -39,7 +39,7 @@ extern S_804575a0 D_804575a0;
 extern S_803d837c D_803d837c;
 extern S_8038d3c8 D_8038d3c8;
 extern Player *D_80478578;
-void fn_8006b3e0(EntitySystem *m, const char *s);
+void EntityManager_log(EntitySystem *m, const char *s);
 void fn_801d32e0(void);
 void fn_8028f054(S_804575a0 *p);
 void fn_8020599c(S_803d837c *p);
@@ -102,7 +102,7 @@ struct EntitySystem {
 };
 
 extern "C" void fn_80069bd4(EntitySystem *m) {
-    fn_8006b3e0(m, D_802edc2c + 0x8e0);
+    EntityManager_log(m, D_802edc2c + 0x8e0);
     m->started = 1;
     fn_801d32e0();
     m->reset_queue();
