@@ -1,7 +1,8 @@
-/* fn_800d8450 @ 800d8450  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra).
-   Xbox 0x193d4c..b2 reloads the HUD for its two sound groups. GC 0x800d86c4/8710 loads the receivers for
+/* fn_800d8450 @ 800d8450  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   Xbox 0x193d4c..b2 reloads the HUD for the text pair and line. GC 0x800d86c4/8710 loads the receivers for
    handles at +0x1c2c/+0x1c30 and +0x1c40. GC 0x800d86a4 selects vtable+0x10 (Xbox 0x193d36 uses +8).
-   The panel reset writes through +0x151 (0x800cf83c); the sound manager uses its bank count at +8 and banks at +0xc. */
+   The panel reset writes through +0x151 (0x800cf83c); the text manager uses its font count at +8 and fonts at +0xc. */
+/* GC 800d8290 hides TextPair and TextLine_800d15d8 on the same HUD. 800d12b4 and 800d15d8 release their handles via the font lookup in 800765fc. */
 typedef float f32;
 typedef unsigned char u8;
 struct Tint { u8 pad0[0x20]; u8 r, g, b, a; };
@@ -9,21 +10,27 @@ struct Effect { virtual void e0(); virtual void e1(); virtual void stop(); };
 struct Slot { Effect *fx; };
 struct Count { int total, left; };
 struct Scene { u8 pad0[0x98]; Count *lights; };
-struct Snd1c20 { u8 pad0[0xc]; int sound_a, sound_b; void release_all(); };
-struct Snd1c40 { int sound; void release_all(); };
-struct Hud { u8 pad0[0x1ac8]; u8 panel[0x152]; u8 p1c1a[0x1c20 - 0x1c1a]; Snd1c20 x1c20; u8 pad1c34[0x1c40 - 0x1c34]; Snd1c40 x1c40; };
+struct TextPair { u8 pad0[0xc]; int first, second; void Hide(); };
+struct TextLine_800d15d8 { u8 pad0[0xc]; int text; void Hide(); };
+struct Hud {
+    u8 pad0[0x1ac8];
+    u8 panel[0x152];
+    u8 p1c1a[0x1c20 - 0x1c1a];
+    TextPair pair;
+    TextLine_800d15d8 line;
+};
 extern "C" {
 extern Tint D_803a7ed0;
 extern Scene D_80365d8c;
 extern Hud *sda_m7504;
 extern u8 sda_m6dbb;
 extern f32 sda_m6cf0, sda_m6cec, sda_m6ce8;
-struct SoundBanks { char p0[8]; unsigned count; void *banks[4]; };
-extern SoundBanks D_80361bf8;
+struct Texts { char p0[8]; unsigned fonts; void *font[4]; };
+extern Texts D_80361bf8;
 void FUN_80159668(int, f32);
 f32 FUN_80159650(int);
 void fn_800cf83c(void *);
-void FUN_800765fc(SoundBanks *, int, int);
+void FUN_800765fc(Texts *, int, int);
 }
 static inline void release(int *h) {
     if (*h != -1) {
@@ -31,12 +38,12 @@ static inline void release(int *h) {
         *h = -1;
     }
 }
-inline void Snd1c20::release_all() {
-    release(&sound_a);
-    release(&sound_b);
+inline void TextPair::Hide() {
+    release(&first);
+    release(&second);
 }
-inline void Snd1c40::release_all() {
-    release(&sound);
+inline void TextLine_800d15d8::Hide() {
+    release(&text);
 }
 extern "C" void fn_800d8450(Slot *s) {
     if (s->fx == 0) return;
@@ -62,6 +69,6 @@ extern "C" void fn_800d8450(Slot *s) {
     s->fx->stop();
     s->fx = 0;
     fn_800cf83c(sda_m7504->panel);
-    sda_m7504->x1c20.release_all();
-    sda_m7504->x1c40.release_all();
+    sda_m7504->pair.Hide();
+    sda_m7504->line.Hide();
 }

@@ -1,19 +1,20 @@
-/* 800e3000 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e3000 */
+/* 800e3000 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e3000; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80089b40 tests Walker.slot (+0x94) before claiming a path slot here and releasing it at 800e309c. 800e310c builds this ten-slot pool. */
 #include "match/ctx.h"
 typedef signed char s8;
 typedef struct { char p[0x15ec]; } A;
 typedef struct { char p[0x960]; } B;
-typedef struct { s8 slot[10]; char pa[2]; A a[10]; B b[10]; } O;
-typedef struct { A *a; char x4[0x94 - 4]; s8 x94; } R;
+typedef struct { s8 slot[10]; char pa[2]; A a[10]; B b[10]; } Pool;
+typedef struct { A *a; char x4[0x94 - 4]; s8 slot; } Walker;
 extern void fn_800e3100(void *, B *, int, int);
-s8 fn_800e3000(O *o, R *r) {
+s8 fn_800e3000(Pool *pool, Walker *walker) {
     s8 i;
     for (i = 0; i < 10; i++) {
-        if (o->slot[i] == -1) {
-            r->a = &o->a[i];
-            fn_800e3100(r->x4, &o->b[i], 0x12c, 0);
-            o->slot[i] = i;
-            r->x94 = i;
+        if (pool->slot[i] == -1) {
+            walker->a = &pool->a[i];
+            fn_800e3100(walker->x4, &pool->b[i], 0x12c, 0);
+            pool->slot[i] = i;
+            walker->slot = i;
             return i;
         }
     }

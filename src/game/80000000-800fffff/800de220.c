@@ -1,4 +1,6 @@
-/* 800de220 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800de220 */
+/* 800de220 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800de220; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Original unset read: GC 800de38c loads the fourth component at stack +0x24 and 800de3cc copies it. The cell index (800de36c), group table lookup (800de404) and shift (800de408) are unchecked. */
+/* GC character_generated.h names the alliance_group byte at +0x232. 800ab148 populates the group relation masks at D_8038ca98. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -9,7 +11,7 @@ typedef struct E {
     char p0[0x14];
     V4 v;
     char p24[0x232 - 0x24];
-    u8 x232;
+    u8 alliance_group;
     char p233;
     B8 f234;
     char p235[0x61c - 0x235];
@@ -36,8 +38,7 @@ static inline void cpy4(V4 *d, V4 *s)
     d->z = s->z;
     d->w = s->w;
 }
-static inline float sq(v)
-float v;
+static inline float sq(float v)
 {
     return v * v;
 }
@@ -45,7 +46,7 @@ static inline float len2(V4 *v)
 {
     return sq(v->z) + (sq(v->x) + sq(v->y));
 }
-static inline unsigned ally(int a, int b)
+static inline unsigned relation(int a, int b)
 {
     return (1 << a) & D_8038ca98[(u8)b];
 }
@@ -98,7 +99,7 @@ void fn_800de220(G *g, const V3 *p, int type, float r, E *src)
                 cpy4(pv, pt);
                 l = len2(pv);
                 if (e != src && l <= r2 && !e->f234.b0) {
-                    if (ally(e->x232, src->x232))
+                    if (relation(e->alliance_group, src->alliance_group))
                         fn_8004bd64(e, 4, src, dmg, 0);
                     else if (hit)
                         fn_8004bd64(e, 4, src, 0, 0);

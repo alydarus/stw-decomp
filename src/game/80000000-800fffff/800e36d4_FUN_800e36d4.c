@@ -1,7 +1,14 @@
-/* FUN_800e36d4 @ 800e36d4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800e36d4 @ 800e36d4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800e3704 builds the Emitter array at +8 with stride 0x5fb0. 800e4be0 reads the point and radius in r4 and f1 and returns its test in r3. GC 800e36e0..800e36ec uses the index unchecked. No caller establishes a return value for this wrapper. */
 #include "match/ctx.h"
-M2C_UNK fn_800e4be0(s32, s32);
 
-void fn_800e36d4(void *arg0, s32 arg1, s32 arg2) {
-    fn_800e4be0(M2C_FIELD(arg0, s32 *, 8) + (arg1 * 0x5FB0), arg2);
+typedef struct { char p0[0x5fb0]; } Emitter;
+typedef struct { char p0[8]; Emitter *emitters; } TrackSet;
+typedef struct { f32 x, y, z; } V;
+
+int fn_800e4be0(Emitter *, V *, f32);
+
+void fn_800e36d4(TrackSet *set, s32 index, V *point, f32 radius)
+{
+    fn_800e4be0(&set->emitters[index], point, radius);
 }

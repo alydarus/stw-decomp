@@ -1,22 +1,27 @@
-/* 800e4be0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e4be0 */
+/* 800e4be0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e4be0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800e4c48..800e4c60 and 800e4e04..800e4e1c store XYZ on the stack. The original reads float bits as integers at 800e4cd0..800e4cd8 and 800e4e8c..800e4e94. */
+/* GC 800e3d24 and 800e4390 maintain live counts for Emitter slots 0..79 and 80..303 at +0x5f98 and +0x5f9c. Constructor 800e4f68. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 #include "match/FP/study/fps.h"
 struct Q { f32 x, y, z; u32 xc; };
 struct P { Q *x0; char p4[2]; u16 x6; };
 struct V { f32 x, y, z; };
-struct O { char p0[0x68]; P *x68[0x130]; char p[0x5f98 - 0x68 - 0x130 * 4]; int x5f98; int x5f9c; };
-extern "C" int fn_800e4be0(O *o, V *p, f32 r);
-int fn_800e4be0(O *o, V *p, f32 r) {
+struct Emitter {
+    char p0[0x68];
+    P *slots[0x130];
+    char p[0x5f98 - 0x68 - 0x130 * 4];
+    int live[2];
+};
+extern "C" int fn_800e4be0(Emitter *o, V *p, f32 r);
+int fn_800e4be0(Emitter *o, V *p, f32 r) {
     P *e;
     Q *q;
     int bits;
-    int n = o->x5f98;
+    int n = o->live[0];
     u32 i;
     for (i = 0; i < 0x50 && n != 0; i ++) {
-        e = o->x68[i];
+        e = o->slots[i];
         q = &e->x0[e->x6];
         if (q->xc != 0xffffffff) {
             f32 dd[4];
@@ -71,10 +76,10 @@ int fn_800e4be0(O *o, V *p, f32 r) {
         }
     }
     {
-    int n = o->x5f9c;
+    int n = o->live[1];
     u32 i;
     for (i = 0x50; i < 0x130 && n != 0; i ++) {
-        e = o->x68[i];
+        e = o->slots[i];
         q = &e->x0[e->x6];
         if (q->xc != 0xffffffff) {
             f32 dd[4];

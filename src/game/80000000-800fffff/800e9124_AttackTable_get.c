@@ -1,6 +1,21 @@
-/* AttackTable_get @ 800e9124  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* AttackTable_get @ 800e9124  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC character_generated.h and w6_types.h identify skeleton and battle_table. 800e9140 builds 0x98-byte entries and 8012a358 dereferences the returned pointer. GC 800e9130..800e9138 uses the table index unchecked. */
 #include "match/ctx.h"
-extern char D_803A314C[];
-s32 fn_800e9124(void *arg0) {
-    return (M2C_FIELD(M2C_FIELD(arg0, void **, 0x188), s32 *, 0x61C) * 0x98) + ((s32)D_803A314C);
+
+typedef struct {
+    char p0[0x61c];
+    int battle_table;
+} Skeleton;
+
+typedef struct {
+    char p0[0x188];
+    Skeleton *skeleton;
+} Character;
+
+typedef struct { char p0[0x98]; } Entry;
+extern Entry D_803A314C[];
+
+Entry *fn_800e9124(Character *character)
+{
+    return &D_803A314C[character->skeleton->battle_table];
 }

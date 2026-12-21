@@ -1,8 +1,17 @@
-/* FUN_800df55c @ 800df55c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800df55c @ 800df55c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800df410 updates SceneLighting via 800df594, which scales RGB by 1 - remaining/duration for +0x1186 and remaining/duration for +0x1187. */
 #include "match/ctx.h"
-void fn_800df55c(void *arg0, f32 farg0) {
-    M2C_FIELD(arg0, s8 *, 0x1186) = 0;
-    M2C_FIELD(arg0, f32 *, 0x1188) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x118C) = farg0;
-    M2C_FIELD(arg0, s8 *, 0x1187) = 1;
+
+typedef struct {
+    char p0[0x1186];
+    u8 fadingIn, fadingOut;
+    f32 remaining, duration;
+} SceneLighting;
+
+void fn_800df55c(SceneLighting *lighting, f32 duration)
+{
+    lighting->fadingIn = 0;
+    lighting->remaining = duration;
+    lighting->duration = duration;
+    lighting->fadingOut = 1;
 }

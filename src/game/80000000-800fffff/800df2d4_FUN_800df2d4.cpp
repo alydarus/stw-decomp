@@ -1,4 +1,5 @@
-/* 800df2d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800df2d4 */
+/* 800df2d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800df2d4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800df578 and 800df55c select opposite fades. 800df594 scales RGB by 1 - remaining/duration for +0x1186 and remaining/duration for +0x1187. */
 //CPP
 #include "match/ctx.h"
 
@@ -24,7 +25,7 @@ struct SceneLighting {
     u32 flashTime;
     u8 flashUp;
     u8 flashing;
-    u8 x1186, x1187;
+    u8 fadingIn, fadingOut;
 };
 extern "C" void fn_800dfcb8(SceneLighting *);
 extern "C" void fn_800e1884(SlowDown *);
@@ -38,8 +39,8 @@ extern "C" void fn_800df2d4(SceneLighting *l) {
     l->pulsing = 0;
     l->returning = 0;
     l->flashing = 0;
-    l->x1186 = 0;
-    l->x1187 = 0;
+    l->fadingIn = 0;
+    l->fadingOut = 0;
     fn_800dfcb8(l);
     fn_800e1884(&l->slowDown);
     fn_800e1780(&l->zoom);
