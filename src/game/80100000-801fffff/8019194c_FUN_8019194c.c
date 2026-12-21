@@ -1,17 +1,41 @@
-/* FUN_8019194c @ 8019194c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8019194c @ 8019194c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018f9b0 fills shots and reserves from +0xc4/+0xd4. 80191a80 spends a shot, 80190d94 refills on expiry. 80037584 passes held input. 80191970 tests the low byte. 80066f40 dispatches the trigger. */
 #include "match/ctx.h"
+
+typedef struct {
+    u8 pad[0x44];
+    int mode;
+    u8 pad48[0xb8 - 0x48];
+    u8 padB8[0xc];
+    u32 shotsPerLoad;
+    f32 reloadTime;
+    u8 padCC[8];
+    u32 loadCount;
+    int reloadStartTrigger;
+    int reloadEndTrigger;
+    f32 postReloadDelay;
+    u8 padE4[0x1a0 - 0xe4];
+    u32 shotsLeft;
+    u32 loadsLeft;
+    u32 reloadTicks;
+    u32 shotDelay;
+    u8 pad1b0[2];
+    u8 pad01Held;
+} Ballista3;
+
 extern f32 sda13_m8000;
 extern char D_8035B330[];
-M2C_UNK fn_80066f40(M2C_UNK, s32, char *);
-u8 fn_801919c4();
-M2C_UNK fn_801919ec(char *);
+void fn_80066f40(void *, int, Ballista3 *);
 u32 fn_802c3318(f32);
 
-void fn_8019194c(char *arg0) {
-    if (((u32) M2C_FIELD(arg0, u32 *, 0x1A8) == 0U) && (fn_801919c4() != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x1A0) = 0;
-        M2C_FIELD(arg0, u32 *, 0x1A8) = fn_802c3318(M2C_FIELD(arg0, f32 *, 0xC8) * sda13_m8000);
-        fn_80066f40(((s32)D_8035B330), M2C_FIELD(arg0, s32 *, 0xD8), arg0);
-        fn_801919ec(arg0);
+u8 fn_801919c4(Ballista3 *);
+void fn_801919ec(Ballista3 *);
+
+void fn_8019194c(Ballista3 *ballista) {
+    if (!ballista->reloadTicks && fn_801919c4(ballista)) {
+        ballista->shotsLeft = 0;
+        ballista->reloadTicks = fn_802c3318(ballista->reloadTime * sda13_m8000);
+        fn_80066f40(D_8035B330, ballista->reloadStartTrigger, ballista);
+        fn_801919ec(ballista);
     }
 }

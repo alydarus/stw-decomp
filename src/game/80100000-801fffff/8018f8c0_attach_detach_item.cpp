@@ -1,4 +1,5 @@
-/* attach_detach_item @ 8018f8c0  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* attach_detach_item @ 8018f8c0  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018f8c0 stores the attached player at +0x198. Character 803164dc+0xb8 calls 8001bd58 (char_type == 0). 801912f0 skips hidden ballistas. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
@@ -49,29 +50,36 @@ struct O {
     virtual int v43();
     virtual int v44();
 };
+struct Ballista3 {
+    u8 pad[0x198];
+    O *attachedPlayer;
+    u8 pad19c[0x1b1 - 0x19c];
+    u8 hidden;
+};
+
 extern char D_80361BF8[];
 extern "C" {
 u8 fn_800669d8(void);
-u8 fn_80191a08(char *);
-int fn_80191bc4(char *);
-int fn_80191bcc(char *);
+u8 fn_80191a08(Ballista3 *);
+int fn_80191bc4(Ballista3 *);
+int fn_80191bcc(Ballista3 *);
 int fn_80076740(char *, int, int);
-void fn_800498c0(O *, char *, int);
+void fn_800498c0(O *, Ballista3 *, int);
 void fn_800498e8(O *);
 }
-extern "C" void fn_8018f8c0(char *p, O *o, u8 on) {
+extern "C" void fn_8018f8c0(Ballista3 *p, O *o, u8 on) {
     if (fn_800669d8() != 0) {
         if (o != 0) {
             if (on != 0) {
-                if (*(u8 *)(p + 0x1b1) == 0) {
+                if (p->hidden == 0) {
                     int r;
                     if (fn_80191a08(p) != 0) r = fn_80191bc4(p); else r = fn_80191bcc(p);
                     fn_800498c0(o, p, fn_80076740(D_80361BF8, r, 0));
-                    if ((u8)o->v44() != 0) *(O **)(p + 0x198) = o;
+                    if ((u8)o->v44() != 0) p->attachedPlayer = o;
                 }
             } else {
                 fn_800498e8(o);
-                if ((u8)o->v44() != 0) *(int *)(p + 0x198) = 0;
+                if ((u8)o->v44() != 0) p->attachedPlayer = 0;
             }
         }
     }

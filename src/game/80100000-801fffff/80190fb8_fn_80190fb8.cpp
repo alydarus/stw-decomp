@@ -1,4 +1,5 @@
-/* fn_80190fb8 @ 80190fb8  EXACT GC/2.7 (0/50) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra; Xbox pair 0x118240)
+/* fn_80190fb8 @ 80190fb8  EXACT GC/2.7 (0/50) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra; Xbox pair 0x118240); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8018f428/8018f598 own the child at +0x194. 801910e0 sets its occupant at +0x20, 80190fb8 checks it. 801912f0 tests hidden.
    AI-generated. True when the slot is free (or already p's), the owner check passes, the 0x1b1 flag is clear and
    p accepts. The Xbox folds the flags into a test chain; the GC build keeps them, so they are written as flags.
    - Grey, inline body: the DOL makes one zero (li r30,0) and copies it to two flags and to ok's false (mr);
@@ -9,7 +10,7 @@
    - fn_80066434: catalogue symbol all_flag is shared by two rows, so it is called by address. */
 #include "match/ctx.h"
 
-struct Slot { char p0[0x20]; void *x20; };
+struct Slot { char p0[0x20]; void *occupant; };
 struct O;
 extern "C" {
 u8 fn_80066434(O *o);
@@ -18,9 +19,9 @@ u8 FUN_80191080(O *o, void *p);
 
 struct O {
     char p0[0x194];
-    Slot *x194;
+    Slot *child;
     char p198[0x1b1 - 0x198];
-    u8 x1b1;
+    u8 hidden;
 };
 
 static inline bool can_take(O *o, void *p)
@@ -30,9 +31,9 @@ static inline bool can_take(O *o, void *p)
     idle = false;
     ready = false;
     ok = true;
-    if (o->x194->x20 && o->x194->x20 != p) ok = false;
+    if (o->child->occupant && o->child->occupant != p) ok = false;
     if (ok && fn_80066434(o)) ready = true;
-    if (ready && !o->x1b1) idle = true;
+    if (ready && !o->hidden) idle = true;
     if (idle) {
         bool acc = false;
         if (p && FUN_80191080(o, p)) acc = true;

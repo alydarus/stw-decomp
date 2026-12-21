@@ -1,4 +1,6 @@
-/* 8018f598 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Entity_8032E4C4Fv */
+/* 8018f598 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__13Ent_BALLISTA3Fv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8032e4f4 and 80330218 (both tables +0x30) point to the inherited 801cfc4c, which clears +0x20. */
+/* GC 8018f428 installs 8032e4c4 and uses "entity_classes_ballista.cpp" (8032e4a8). 8006901c names type 0x9c ET_BALLISTA3. 8018f598 reinstalls that table and deletes the child at +0x194. */
 //CPP
 #include "match/ctx.h"
 
@@ -37,15 +39,15 @@ struct Entity_803301E8 : Entity_8031B858 {    /* vtable 0x803301E8 */
     virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */
     virtual void f30(); /* 0x801cfc4c */
 };
-struct Entity_8032E4C4 : Entity_803301E8 {    /* vtable 0x8032E4C4 */
+struct Ent_BALLISTA3 : Entity_803301E8 {    /* vtable 0x8032E4C4 */
     char p44[0x150];
     Entity *child;
-    virtual ~Entity_8032E4C4();
+    virtual ~Ent_BALLISTA3();
     virtual void f10(); /* 0x8018f9b0 */ virtual void f14(); /* 0x8018fc90 */
     virtual void Trigger(Entity *who); /* 0x8018fce0 */ virtual void f1C(); /* 0x80190034 */
     virtual void f20(); /* 0x80190068 */ virtual void OnEnable(); /* 0x80190088 */
     virtual void OnDisable(); /* 0x801900bc */
 };
-Entity_8032E4C4::~Entity_8032E4C4() {
+Ent_BALLISTA3::~Ent_BALLISTA3() {
     delete child;
 }

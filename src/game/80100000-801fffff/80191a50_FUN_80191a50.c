@@ -1,11 +1,19 @@
-/* FUN_80191a50 @ 80191a50  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80191a50 @ 80191a50  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800389f8 and 80037584 test this before 80191a80 spends a shot and starts the delay. 80190d94 counts the delay down. */
 #include "match/ctx.h"
-s32 fn_80191a50(char *arg0) {
-    s32 var_r4;
 
-    var_r4 = 0;
-    if (((u32) M2C_FIELD(arg0, u32 *, 0x1A0) != 0U) && ((u32) M2C_FIELD(arg0, u32 *, 0x1AC) == 0U)) {
-        var_r4 = 1;
+typedef struct {
+    u8 pad[0x1a0];
+    u32 shotsLeft;
+    u8 pad1a4[8];
+    u32 shotDelay;
+} Ballista3;
+
+s32 fn_80191a50(Ballista3 *ballista) {
+    s32 ready = 0;
+
+    if (ballista->shotsLeft && !ballista->shotDelay) {
+        ready = 1;
     }
-    return var_r4;
+    return ready;
 }

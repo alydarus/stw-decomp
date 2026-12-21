@@ -1,12 +1,19 @@
-/* FUN_80191810 @ 80191810  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80191810 @ 80191810  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018f8c0 stores the attached player at +0x198. Character 803164dc+0xb8 calls 8001bd58 (char_type == 0). 80066434 tests the enabled chain. */
 #include "match/ctx.h"
-extern s32 sda13_m7504;
-u8 fn_80066434();
-M2C_UNK fn_800ce0c4(s32, M2C_UNK);
 
-void fn_80191810(char *arg0) {
-    if ((fn_80066434() == 0) && ((u32) M2C_FIELD(arg0, u32 *, 0x198) != 0U)) {
-        M2C_FIELD(arg0, u32 *, 0x198) = 0U;
-        fn_800ce0c4(sda13_m7504 + 0x1AC8, 2);
+typedef struct {
+    u8 pad[0x198];
+    void *attachedPlayer;
+} Ballista3;
+
+extern s32 sda13_m7504;
+u8 fn_80066434(Ballista3 *);
+void fn_800ce0c4(s32, int);
+
+void fn_80191810(Ballista3 *ballista) {
+    if (!fn_80066434(ballista) && ballista->attachedPlayer) {
+        ballista->attachedPlayer = 0;
+        fn_800ce0c4(sda13_m7504 + 0x1ac8, 2);
     }
 }
