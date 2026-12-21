@@ -1,4 +1,5 @@
-/* 80063ec4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063ec4 */
+/* FlipbookArray_Alloc @ 80063cc8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063cc8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: the only caller, 800614dc, sizes it with the text "flipbooks" for the records of MODELS.FLP. */
 //CPP
 #include "match/ctx.h"
 
@@ -22,10 +23,10 @@ static const char *modelDatabaseText[] = {
 extern "C" char D_80316cb0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 56, 4); }
-/* constructor 80063f38, no destructor */
-struct Item_80063f38 { int x0[37]; Item_80063f38(); };
-struct Array { Item_80063f38 *p; int n; };
-extern "C" void fn_80063ec4(Array *a, int n) {
-    a->p = new Item_80063f38[n];
+/* constructor 80060f5c, destructor 80061038 */
+struct Item_80061038 { int x0[26]; Item_80061038(); ~Item_80061038(); };
+struct Array { Item_80061038 *p; int n; };
+extern "C" void FlipbookArray_Alloc(Array *a, int n) {
+    a->p = new Item_80061038[n];
     a->n = n;
 }

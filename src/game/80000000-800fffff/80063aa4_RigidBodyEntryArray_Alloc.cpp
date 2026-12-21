@@ -1,4 +1,5 @@
-/* 80063998 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063998 */
+/* RigidBodyEntryArray_Alloc @ 80063aa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063aa4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: fills +0x18c of 80359ce0 (caller 8006199c), the table that 800da324 uses to size "rigid body animations". */
 //CPP
 #include "match/ctx.h"
 
@@ -22,10 +23,10 @@ static const char *modelDatabaseText[] = {
 extern "C" char D_80316cb0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 56, 4); }
-/* constructor 80064450, no destructor */
-struct Item_80064450 { int x0[8]; Item_80064450(); };
-struct Array { Item_80064450 *p; int n; };
-extern "C" void fn_80063998(Array *a, int n) {
-    a->p = new Item_80064450[n];
+/* constructor 8006125c, destructor 80061268 */
+struct Owner_80061268 { int x0[4]; Owner_80061268(); ~Owner_80061268(); };
+struct Array { Owner_80061268 *p; int n; };
+extern "C" void RigidBodyEntryArray_Alloc(Array *a, int n) {
+    a->p = new Owner_80061268[n];
     a->n = n;
 }

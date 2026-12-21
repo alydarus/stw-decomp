@@ -1,14 +1,15 @@
-/* 800614dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800614dc */
+/* Flipbooks_Load @ 800614dc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800614dc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: reads "\MODELS.FLP" (0x802ec980), allocates "flipbooks" and "thinking flipbooks" and prints "Flipbooks: %d Thinkers: %d". */
 //CPP
 #include "match/ctx.h"
 
 /* Flipbook loader; classes and helpers as in the exact siblings 8006199c and 80061e04. The align helper adds to its own parameter
    (DOL 0x800616f0..0x80061710 keeps the raw block in r27 and the rounded one in r31). Sw masks before it shifts = the DOL's plain stwbrx. */
-#include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
+struct Level { char p0[0x24]; char name[1]; };
 struct St {
     St();
     ~St();
@@ -26,30 +27,42 @@ struct St {
 struct Str { Str(char *); ~Str(); char *c_str(); int x0; };
 struct Ext { int a, b, c; };
 struct Mx { f32 m[4][4]; };
-struct Mesh { f32 m[4][4]; u32 x40, tex, x48, big; };
-struct Obj { char p[0x68]; };
-struct Set { Obj *objs; char p4[4]; Obj **big; };
-struct G { char p[0x18]; char *x18; };
+/* one record of MODELS.FLP */
+struct Record { f32 m[4][4]; u32 x40, modelIndex, frameCount, thinks; };
+struct StaticModel { char p0[0xc]; };
+struct Flipbook { char p0[0x68]; };
+struct Flipbooks { Flipbook *flipbooks; char p4[4]; Flipbook **thinkers; };
+struct ModelDatabase { char p0[0x18]; StaticModel *staticModels; };
+/* External string pool at 802ec9e0. Each field includes its terminator. */
+struct ModelDatabaseText {
+    char p0[0x1ab];
+    char empty[1];
+    char world[6];
+    char sourceFile[19];
+    char flipbooks[10];
+    char flipbookCounts[28];
+    char thinkingFlipbooks[19];
+};
 extern "C" {
+extern ModelDatabaseText D_802ec9e0;
 extern char D_80361984[];
-extern char D_802ec9e0[];
 extern Ext D_802ec980;
 extern char D_80316cb0[];
-extern G D_80359ce0;
+extern ModelDatabase D_80359ce0;
 extern const u32 sda2_m7258;
 extern u32 sda_m7f48;
 extern u32 sda_m7f44;
-char *fn_80075154(char *);
+Level *fn_80075154(char *);
 char *fn_802cd2a4(char *, const char *);
 char *fn_802cd314(char *, const char *);
 void CopyBytes(void *, void *, u32);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
-void fn_80063cc8(Set *, u32, char *);
-void fn_80063814(Mesh *);
-void fn_80061074(Obj *, Mesh *, char *);
+void FlipbookArray_Alloc(Flipbooks *, u32, char *);
+void ByteSwapMatrix(Record *);
+void fn_80061074(Flipbook *, Record *, StaticModel *);
 void fn_8007bad8(char *, ...);
-void fn_80063c2c(Obj ***, u32, char *);
+void FlipbookPointerArray_Alloc(Flipbook ***, u32, char *);
 }
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
@@ -67,7 +80,6 @@ static inline void rd(St *s, void *dst, u32 n) {
 }
 static inline void vrefill(St *s) { s->refill(); }
 static inline u32 Sw(u32 x) { return ((x & 0xff000000) >> 24) | ((x & 0xff0000) >> 8) | ((x & 0xff00) << 8) | ((x & 0xff) << 24); }
-static inline char *ent(u32 i) { return D_80359ce0.x18 + i * 0xc; }
 static inline u32 roundup(u32 x) {
     u32 r = x % sda2_m7258;
     if (r == 0) return x;
@@ -80,7 +92,7 @@ static inline char *align(char *x) {
     if (r == 0) return x;
     x += sda2_m7258 - r;
     return x;
-   
+
 }
 static inline u8 OpenFile(St *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
 static inline u32 Read32(St *s) {
@@ -88,20 +100,20 @@ static inline u32 Read32(St *s) {
     rd(s, &v, 4);
     return v;
 }
-extern "C" void fn_800614dc(Set *t) {
+extern "C" void Flipbooks_Load(Flipbooks *t) {
     char path[0x100];
     char full[0x100];
     Ext ext;
     u32 *p;
     u32 n;
     u32 cnt;
-    Mesh *e;
+    Record *e;
     char *mem;
     u32 size;
     u8 ok;
-    if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
-    else scpy(path, D_802ec9e0 + 0x1ab);
-    fn_802cd2a4(path, D_802ec9e0 + 0x1ac);
+    if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
+    else scpy(path, D_802ec9e0.empty);
+    fn_802cd2a4(path, D_802ec9e0.world);
     ext = D_802ec980;
     fn_802cd314(full, path);
     fn_802cd2a4(full, (char *)&ext);
@@ -112,18 +124,18 @@ extern "C" void fn_800614dc(Set *t) {
     size = ((size & 0xff) << 24) | ((size & 0xff00) << 8) | ((size & 0xff0000) >> 8) | ((size & 0xff000000) >> 24);
     st.pos = st.base;
     if (st.pos < st.lo || st.end <= st.pos) vrefill(&st);
-    mem = fn_80268b30(size + 0x10, D_80316cb0, D_802ec9e0 + 0x1b2, 0x61, 0x20);
+    mem = fn_80268b30(size + 0x10, D_80316cb0, D_802ec9e0.sourceFile, 0x61, 0x20);
     p = (u32 *)align(mem);
     rd(&st, p, size);
     st.close();
     p[0] = Sw(p[0]);
     p[1] = Sw(p[1]);
     n = p[1];
-    fn_80063cc8(t, n, D_802ec9e0 + 0x1c5);
+    FlipbookArray_Alloc(t, n, D_802ec9e0.flipbooks);
     cnt = 0;
-    e = (Mesh *)((char *)p + roundup(sda_m7f48));
+    e = (Record *)((char *)p + roundup(sda_m7f48));
     for (u32 k = 0; k < n; k++, e++) {
-        fn_80063814(e);
+        ByteSwapMatrix(e);
         SWF(e->m[0][1], e->m[1][0])
         SWF(e->m[0][2], e->m[2][0])
         SWF(e->m[0][3], e->m[3][0])
@@ -131,18 +143,18 @@ extern "C" void fn_800614dc(Set *t) {
         SWF(e->m[1][3], e->m[3][1])
         SWF(e->m[2][3], e->m[3][2])
         e->x40 = Sw(e->x40);
-        e->tex = Sw(e->tex);
-        e->x48 = Sw(e->x48);
-        e->big = Sw(e->big);
-        fn_80061074(&t->objs[k], e, D_80359ce0.x18 + e->tex * 0xc);
-        if (e->big) cnt++;
+        e->modelIndex = Sw(e->modelIndex);
+        e->frameCount = Sw(e->frameCount);
+        e->thinks = Sw(e->thinks);
+        fn_80061074(&t->flipbooks[k], e, &D_80359ce0.staticModels[e->modelIndex]);
+        if (e->thinks) cnt++;
     }
-    fn_8007bad8(D_802ec9e0 + 0x1cf, n, cnt);
-    fn_80063c2c(&t->big, cnt, D_802ec9e0 + 0x1eb);
+    fn_8007bad8(D_802ec9e0.flipbookCounts, n, cnt);
+    FlipbookPointerArray_Alloc(&t->thinkers, cnt, D_802ec9e0.thinkingFlipbooks);
     u32 j = 0;
-    e = (Mesh *)((char *)p + roundup(sda_m7f44));
+    e = (Record *)((char *)p + roundup(sda_m7f44));
     for (u32 k = 0; k < n; k++, e++) {
-        if (e->big) t->big[j++] = &t->objs[k];
+        if (e->thinks) t->thinkers[j++] = &t->flipbooks[k];
     }
     fn_80268d78(mem);
 }

@@ -1,4 +1,5 @@
-/* 80062420 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80062420 */
+/* StaticModels_Load @ 80062420  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80062420; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: allocates "static models" and prints "after initialising all models". */
 //CPP
 #include "match/ctx.h"
 
@@ -50,10 +51,10 @@ extern void CopyBytes(void *, void *, u32);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void fn_80268d78(void *);
 extern void fn_8023dedc(char *);
-extern void fn_800638d4(Models *, u32, const char *);
+extern void StaticModelArray_Alloc(Models *, u32, const char *);
 extern void fn_8023e3e8(Mesh *, char *, int, Record *);
 extern void fn_80205df0(char *, const char *);
-void fn_80062420(Models *m, int lang);
+void StaticModels_Load(Models *m, int lang);
 }
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec9e0
@@ -108,7 +109,7 @@ static inline char *align(char *x, u32 a) {
 }
 static inline u8 OpenFile(St *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
 
-void fn_80062420(Models *m, int lang)
+void StaticModels_Load(Models *m, int lang)
 {
     char path[0x100];
     char name[0x100];
@@ -150,7 +151,7 @@ void fn_80062420(Models *m, int lang)
     rd(&st, data, size);
     st.close();
     sda_m7508 = h->x10;
-    fn_800638d4(m, h->count, "static models");
+    StaticModelArray_Alloc(m, h->count, "static models");
     u32 n = m->count;
     data -= start;
     Record *r = records;
