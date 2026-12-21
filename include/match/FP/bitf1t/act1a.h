@@ -1,4 +1,5 @@
-/* BITF1 copy of act1t/act1.h with ACT_ASM (inline-asm flag head). G2: C++ activity model v3 (byte bit-field structs B8: b0 = 0x80 ... b7 = 0x01; rlwimi mb 0x18+k = bk).
+/* BITF1 - alydarus (AI-generated); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* C++ activity model v3 (byte bit-field structs B8: b0 = 0x80 ... b7 = 0x01; rlwimi mb 0x18+k = bk).
    Owner animation timer at 0xe0..0x1b0; start() takes TWO args (r5 holds the b7 constant, not an argument). */
 #include "match/ctx.h"
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
@@ -17,115 +18,17 @@ struct Owner {
 };
 extern void stop(Tm *);
 extern void start(Tm *, Tm *);
-#ifndef AF_DEFINED
-struct AF { unsigned short f0 : 2, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4; };
-#endif
-#ifdef __MWERKS__
-#pragma optimizewithasm on
-#define ACT_REG register
-#else
-#define ACT_REG
-#endif
-struct Activity;
-/* afs: Activity flag head. GameCube (MWCC): one inline-asm step + temp per flag step ([FP-BITF1]).
-   Other compilers (PC port): the same five bit writes in plain C on the u16 at offset 0:
-   bit 0x2000 = z, 0x1000 = z, 0x0800 = one, 0x0400 = z, 0x0010 = z. */
-static inline void afs(ACT_REG Activity *p, ACT_REG int one, ACT_REG int z) {
-#if !defined(__MWERKS__)
-    unsigned short *h = (unsigned short *)p, v = *h;
-    v = (unsigned short)((v & ~0x2000) | ((z & 1) << 13));
-    v = (unsigned short)((v & ~0x1000) | ((z & 1) << 12));
-    v = (unsigned short)((v & ~0x0800) | ((one & 1) << 11));
-    v = (unsigned short)((v & ~0x0400) | ((z & 1) << 10));
-    v = (unsigned short)((v & ~0x0010) | ((z & 1) << 4));
-    *h = v;
-#elif defined(ASM_B)
-    register int a, b, c, d, e;
-    asm { lhz a, 0(p) } asm { rlwimi a, z, 13, 18, 18 } asm { sth a, 0(p) }
-    asm { lhz b, 0(p) } asm { rlwimi b, z, 12, 19, 19 } asm { sth b, 0(p) }
-    asm { lhz c, 0(p) } asm { rlwimi c, one, 11, 20, 20 } asm { sth c, 0(p) }
-    asm { lhz d, 0(p) } asm { rlwimi d, z, 10, 21, 21 } asm { sth d, 0(p) }
-    asm { lhz e, 0(p) } asm { rlwimi e, z, 4, 27, 27 } asm { sth e, 0(p) }
-#else
-    register int a, b, c, d, e;
-    asm { lhz a, 0(p); rlwimi a, z, 13, 18, 18; sth a, 0(p) }
-    asm { lhz b, 0(p); rlwimi b, z, 12, 19, 19; sth b, 0(p) }
-    asm { lhz c, 0(p); rlwimi c, one, 11, 20, 20; sth c, 0(p) }
-    asm { lhz d, 0(p); rlwimi d, z, 10, 21, 21; sth d, 0(p) }
-    asm { lhz e, 0(p); rlwimi e, z, 4, 27, 27; sth e, 0(p) }
-#endif
-}
+/* As in 801517d8 and 801c5c08, initialisers update the 16-bit flag word.
+   Assignments in the derived constructor bodies access individual bytes. */
 struct Activity {
-#if defined(ACT_DM)
-    unsigned short f0 : 2, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
-#elif defined(ACT_BF)
-    AF af;
-#else
-    unsigned short flags;
-#endif
-    Owner *owner; int id;
+    unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1;
+    unsigned short f6 : 4, f10 : 1, f11 : 1, f12 : 4;
+    Owner *owner;
+    int id;
     virtual void d0();
-#ifdef ACT_VD
-    virtual ~Activity();
-#endif
-#if defined(ACT_DM)
-    Activity(Owner *o, int i) {
-        f2 = 0; f3 = 0; f4 = 1; f5 = 0; f11 = 0;
-        owner = o; id = i;
-    }
-#elif defined(ACT_BF) && defined(ACT_CP)
-    Activity(Owner *o, int i) {
-        { AF t = af; t.f2 = 0; af = t; }
-        { AF t = af; t.f3 = 0; af = t; }
-        { AF t = af; t.f4 = 1; af = t; }
-        { AF t = af; t.f5 = 0; af = t; }
-        { AF t = af; t.f11 = 0; af = t; }
-        owner = o; id = i;
-    }
-#elif defined(ACT_VOL)
-    Activity(Owner *o, int i) {
-        *(volatile unsigned short *)&flags = __rlwimi(flags, 0, 13, 18, 18);
-        flags = __rlwimi(flags, 0, 12, 19, 19);
-        flags = __rlwimi(flags, 1, 11, 20, 20);
-        flags = __rlwimi(flags, 0, 10, 21, 21);
-        flags = __rlwimi(flags, 0, 4, 27, 27);
-        owner = o; id = i;
-    }
-#elif defined(ACT_VOL2)
-    Activity(Owner *o, int i) {
-        flags = __rlwimi(*(volatile unsigned short *)&flags, 0, 13, 18, 18);
-        flags = __rlwimi(flags, 0, 12, 19, 19);
-        flags = __rlwimi(flags, 1, 11, 20, 20);
-        flags = __rlwimi(flags, 0, 10, 21, 21);
-        flags = __rlwimi(flags, 0, 4, 27, 27);
-        owner = o; id = i;
-    }
-#elif defined(ACT_BF)
-    Activity(Owner *o, int i) {
-        af.f2 = 0; af.f3 = 0; af.f4 = 1; af.f5 = 0; af.f11 = 0;
-        owner = o; id = i;
-    }
-#elif defined(ACT_ASM)
-    Activity(Owner *o, int i) {
-        afs(this, 1, 0);
-        owner = o; id = i;
-    }
-#elif !defined(__MWERKS__)
-    Activity(Owner *o, int i) {   /* plain-C fallback (PC port): same bits as the __rlwimi head below */
-        afs(this, 1, 0);
-        owner = o; id = i;
-    }
-#else
-    Activity(Owner *o, int i) {
-        flags = __rlwimi(flags, 0, 13, 18, 18);
-        flags = __rlwimi(flags, 0, 12, 19, 19);
-        flags = __rlwimi(flags, 1, 11, 20, 20);
-        flags = __rlwimi(flags, 0, 10, 21, 21);
-        flags = __rlwimi(flags, 0, 4, 27, 27);
-        owner = o; id = i;
-    }
-#endif
-    B8 &bf() { return *(B8 *)this; }
+
+    Activity(Owner *o, int i)
+        : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 static inline void play(Owner *o, int st) {
     if (o->f1b0.b0) stop(&o->tm);

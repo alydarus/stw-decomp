@@ -1,8 +1,7 @@
-/* 80152a0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerUc */
+/* __ct__1DFP5OwnerUc @ 80152a0c  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
-#define ACT_ASM
 #include "match/FP/bitf1t/act1a.h"
 typedef unsigned char u8;
 extern "C" void fn_80048ac4(Owner *, int);
@@ -26,8 +25,8 @@ struct D_80323a38 : Activity {
 D_80323a38::D_80323a38(Owner *o, u8 x) : Activity(o, 0x98) {
     o->f30c.b0 = 1;
     o->f308.b2 = 0;
-    bf().b2 = 0;
-    bf().b1 = 1;
+    f2 = 0;
+    f1 = 1;
     x10 = x;
     o->f234.b0 = 1;
     o->x240 = 0;
