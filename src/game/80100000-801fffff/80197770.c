@@ -1,16 +1,18 @@
-/* 80197770 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80197770 */
+/* 80197770 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80197770; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* impact (+0x1f6c): 80192a3c builds it as effect type 7, which 80193aec names "impact"; the debug overlay
+   8019ad50 prints its counts as "Impacts", and its loader 8019d244 is in "environment_effects.cpp". */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; } X;
-typedef struct { char p[0x1f6c]; void *x1f6c; } O;
+typedef struct { char p[0x1f6c]; void *impact; } EffectTable;
 extern const C3 sda2_m2100;
 extern const float sda2_m52f8;
 extern X *fn_8019d1c0(X *, C3 *, const float *, int, V4 *, float, float, float);
 extern void fn_8019d66c(void *, int, X *);
-void fn_80197770(O *o, int a, const C3 *col) {
-    void *q = o->x1f6c;
+void fn_80197770(EffectTable *o, int a, const C3 *col) {
+    void *q = o->impact;
     if (q != 0) {
         int r = 0.75f * col->r;
         u8 g = 0.75f * col->g;

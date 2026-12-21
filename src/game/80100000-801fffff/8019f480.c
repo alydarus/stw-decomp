@@ -1,4 +1,7 @@
-/* 8019f480 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019f480 */
+/* 8019f480 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8019f480; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* capacity and used: the debug overlay 8019ad50 prints them for the fireball pool (+0x1f7c of the effect table) as
+   "Fireballs : %d of %d". store is the SpriteStore that 80199fd4 fills.
+   fireballs: the 0x374-byte elements made here (802c3214 is __construct_new_array); index is set by 8019fa44. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -8,7 +11,8 @@ typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
-typedef struct { char p0[4]; u32 x4; int x8; char *xc; void **x10; char x14[0x1c]; Rec slot[2]; } O;
+typedef struct { char p0[0xc]; u32 index; char p10[0x374 - 0x10]; } Fireball;
+typedef struct { char p0[4]; u32 capacity; int used; char *fireballs; void **item; char store[0x1c]; Rec slot[2]; } FireballPool;
 extern const K D_80300978[2];
 extern char D_8032e970[];
 extern void fn_801a1548(void);
@@ -28,10 +32,7 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "app_fire", "app_smoke", "GC_HW2_Release_Prefix.h"
 };
 static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
-void fn_8019f480(O *o, u32 key, const Cfg *cfg) {
-    int off;
-    u32 cnt;
-    Rec *recs;
+void fn_8019f480(FireballPool *o, u32 key, const Cfg *cfg) {
     u32 n2;
     u32 n;
     int j;
@@ -68,32 +69,32 @@ void fn_8019f480(O *o, u32 key, const Cfg *cfg) {
         l.b = kv * D_80300978[k].x4;
         fn_80199d18(&m, &l);
     }
-    fn_80199fd4(o->x14, &m);
-    o->x8 = 0;
-    o->x4 = kv;
-    n = o->x4;
-    if (o->xc) {
-        fn_802c2f6c(o->xc, fn_801a1660);
-        o->xc = 0;
+    fn_80199fd4(o->store, &m);
+    o->used = 0;
+    o->capacity = kv;
+    n = o->capacity;
+    if (o->fireballs) {
+        fn_802c2f6c(o->fireballs, fn_801a1660);
+        o->fireballs = 0;
     }
     if (n) {
-        o->xc = fn_802c3214(fn_80268b30(n * 0x374 + 0x10, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801a1548, fn_801a1660, 0x374, n);
+        o->fireballs = fn_802c3214(fn_80268b30(n * sizeof(Fireball) + 0x10, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801a1548, fn_801a1660, sizeof(Fireball), n);
     }
-    n2 = o->x4;
-    if (o->x10) {
-        fn_80268d78(o->x10);
-        o->x10 = 0;
+    n2 = o->capacity;
+    if (o->item) {
+        fn_80268d78(o->item);
+        o->item = 0;
     }
     if (n2) {
-        o->x10 = fn_80268b30(n2 * 4, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->item = fn_80268b30(n2 * 4, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    for (q = 0; (kk = q) < o->x4; q++) {
+    for (q = 0; (kk = q) < o->capacity; q++) {
         int sz;
         int jj;
         jj = (u8)q;
-        sz = jj * 0x374;
-        fn_8019fa44(o->xc + sz, kk, o->x14, o->slot);
-        o->x10[jj] = o->xc + sz;
+        sz = jj * sizeof(Fireball);
+        fn_8019fa44(o->fireballs + sz, kk, o->store, o->slot);
+        o->item[jj] = o->fireballs + sz;
     }
     if (m.q) {
         del(m.q);

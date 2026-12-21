@@ -1,7 +1,17 @@
-/* state_code @ 80191bcc  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* state_code @ 80191bcc  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* kind (+0x44): 2 is the lighting gun. The numbers returned by 80191bcc, 80191bec and 80191c0c are ids of the text table at
+   0x803175f0 ({id, name} pairs): 4 MOUNT_BALLISTA, 5 DISMOUNT_BALLISTA, 6 MOUNT_LIGHTING_GUN, 7 DISMOUNT_LIGHTING_GUN,
+   0x126 LIGHTING_GUN_AMMO, 0x127 BALLISTA_SHOTS. The object is the entity 8006901c lists as ET_BALLISTA3. */
 #include "match/ctx.h"
-extern char D_80323258[];
-extern char D_802FA6D1[];
-void *fn_80268b30(s32, char *, char *, s32, s32);
-//@ 80191bcc state_code
-s32 fn_80191bcc(char *p) { switch (*(s32 *)(p + 0x44)) { case 2: return 6; default: return 4; } }
+typedef struct {
+    char p0[0x44];
+    s32 kind;
+} Ballista;
+s32 fn_80191bcc(Ballista *ballista) {
+    switch (ballista->kind) {
+    case 2:
+        return 6;
+    default:
+        return 4;
+    }
+}
