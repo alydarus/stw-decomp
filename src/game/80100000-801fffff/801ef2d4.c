@@ -1,4 +1,6 @@
-/* 801ef2d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ef2d4 */
+/* 801ef2d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ef2d4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Character.alliance_group at +0x232 (character_generated.h) selects the mask and bit as in GC 801eeb10. */
+/* GC 801ef364 shifts by the unchecked alliance index. GC 801ef408 stores untouched f30 as d.w. */
 #include "match/ctx.h"
 /* [FP-CL80a] 801ef2d4: nearest visible enemy in the grid cells around pos. The visibility chain is a real early-return inline sees(me, q)
    (team mask then four flag bits); its "return 1" shares the constant-1 register with the shift, which the old ok-flag form could not
@@ -13,7 +15,7 @@ struct E {
     char p[0x14];
     V3 pos;
     char p20[0x232 - 0x20];
-    u8 x232;
+    u8 alliance_group;
     F8 f233;
     F8 f234;
     char p235[6];
@@ -27,7 +29,7 @@ extern u32 D_8038ca98[];
 extern void fn_80071c04(char *, V3 *, float, L **, int, u8 *);
 extern u8 fn_8005f108(char *, V3 *, V4 *, char *, int, int, float);
 static inline u8 sees(E *me, E *q) {
-    if (!((1 << me->x232) & D_8038ca98[(u8)(signed char)q->x232])) return 0;
+    if (!((1 << me->alliance_group) & D_8038ca98[(u8)(signed char)q->alliance_group])) return 0;
     if (q->f23b.b4) return 0;
     if (q->f234.b1) return 0;
     if (q->f234.b0) return 0;

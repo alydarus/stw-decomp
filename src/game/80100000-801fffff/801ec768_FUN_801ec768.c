@@ -1,14 +1,22 @@
-/* FUN_801ec768 @ 801ec768  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801ec768 @ 801ec768  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* gc_types.h and character_generated.h give Activity.owner, anim and its frame/time. GC 800abb38 uses the two anim pointers. */
 #include "match/ctx.h"
-M2C_UNK fn_800abb38(char *, char *, char *);
+#include "include/gc_types.h"
 
-void fn_801ec768(char *arg0) {
-    char *temp_r3;
-    char *temp_r5;
+struct Character {
+    char p0[0xe0];
+    AnimPlayer anim;
+    char p188[0x194 - 0x188];
+    s32 anim_frame;
+    f32 anim_time;
+};
 
-    temp_r5 = M2C_FIELD(arg0, char **, 4);
-    M2C_FIELD(temp_r5, f32 *, 0x198) = (f32) (0.0f);
-    temp_r3 = temp_r5 + 0xE0;
-    M2C_FIELD(temp_r5, s32 *, 0x194) = 0;
-    fn_800abb38(temp_r3, temp_r3, temp_r5);
+void fn_800abb38(AnimPlayer *, AnimPlayer *);
+
+void fn_801ec768(Activity *activity) {
+    Character *owner = activity->owner;
+
+    owner->anim_time = 0.0f;
+    owner->anim_frame = 0;
+    fn_800abb38(&owner->anim, &owner->anim);
 }

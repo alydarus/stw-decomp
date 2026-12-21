@@ -1,5 +1,12 @@
-/* FUN_801edb64 @ 801edb64  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801edb64 @ 801edb64  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* PowerState.rage_mode at +0x1c in character_hit_800468e0.h. GC 80285890 passes Character.power. */
 #include "match/ctx.h"
-void fn_801edb64(char *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x1C) = 0;
+
+typedef struct PowerState {
+    char p0[0x1c];
+    u8 rage_mode;
+} PowerState;
+
+void fn_801edb64(PowerState *power) {
+    power->rage_mode = 0;
 }

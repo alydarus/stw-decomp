@@ -1,4 +1,5 @@
-/* FUN_801ef498 @ 801ef498  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* FUN_801ef498 @ 801ef498  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ee918 advances the current slot at +0xe4. GC 801ee68c passes the resource index to 801ef66c for +0x18. */
 /* 801ef5d0..d8 returns zero or a zero-extended byte; 801eeaf0 stores that byte directly. */
 /* GC 801ef50c/18 passes just the two pointers as Xbox 102527/33; 80203544/64 reads w of both V4s. 801ef640 stores unset f3 on the attached path; Xbox 10255f forwards both vector addresses. */
 /* Draws the links of the eight-target ring of fn_801ee918: starting at the current slot, for seven steps, when a
@@ -29,7 +30,7 @@ struct Tgt {
     V4 pos;
     Ent *x10;
     u32 x14;
-    u8 x18;
+    u8 resource_index;
     u8 b0 : 1;
     u8 b1 : 1;
     u8 b2 : 6;
@@ -39,7 +40,7 @@ struct Tgt {
 struct Swarm {
     Tgt t[8];
     Me *xe0;
-    u8 xe4;
+    u8 current;
     u32 xe8;
     u32 xec;
     float xf0;
@@ -49,28 +50,30 @@ struct Swarm {
     u8 b108_1 : 7;
 };
 
-extern char D_803d6c24[];
+/* GC 80073fb8 sets up the three channels, each 0x750 bytes. */
+struct Channel { char p0[0x750]; };
+extern Channel D_803d6c24[3];
 
 extern "C" {
 u8 lfail_801ef5c0(Swarm *o, u8 i);
 void fn_801ef5e0(Tgt *t, V4 *out);
-void fn80201988(char *p, u8 idx, V4 *a, V4 *b);
-void CL_802019c8(char *p, u8 idx);
+void fn80201988(Channel *p, u8 idx, V4 *a, V4 *b);
+void CL_802019c8(Channel *p, u8 idx);
 }
 
 extern "C" void FUN_801ef498(Swarm *o)
 {
     u8 i, cur;
-    for (i = 0, cur = o->xe4; i < 7; i++) {
+    for (i = 0, cur = o->current; i < 7; i++) {
         u8 next = lfail_801ef5c0(o, cur);
         if (o->t[cur].b1 && o->t[next].b1) {
             V4 a, b;
             fn_801ef5e0(&o->t[cur], &a);
             fn_801ef5e0(&o->t[next], &b);
             if (a != b)
-                fn80201988(D_803d6c24 + 0x750, o->t[cur].x18, &a, &b);
+                fn80201988(&D_803d6c24[1], o->t[cur].resource_index, &a, &b);
         } else {
-            CL_802019c8(D_803d6c24 + 0x750, o->t[cur].x18);
+            CL_802019c8(&D_803d6c24[1], o->t[cur].resource_index);
         }
         cur = next;
     }

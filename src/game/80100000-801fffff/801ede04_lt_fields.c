@@ -1,10 +1,14 @@
-/* lt_fields @ 801ede04  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* lt_fields @ 801ede04  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800c31d0 reads the threshold and current value from Character.power via 801ede28 and 801ede20. GC 801edf44 checks the crossing. */
 #include "match/ctx.h"
-struct BCx { char pad[8]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-struct BEx { char pad[0x352]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-extern s32 sda13_m68a8;
-extern char D_80448BC0[];
-extern char D_803A871C[];
-extern u8 sda13_m6cbd;
-//@ 801ede04 lt_fields
-u8 fn_801ede04(char *p) { return *(u32 *)(p + 0xC) > *(u32 *)(p + 4); }
+
+typedef struct PowerState {
+    char p0[4];
+    u32 threshold;
+    char p8[4];
+    u32 current;
+} PowerState;
+
+u8 fn_801ede04(const PowerState *power) {
+    return power->current > power->threshold;
+}

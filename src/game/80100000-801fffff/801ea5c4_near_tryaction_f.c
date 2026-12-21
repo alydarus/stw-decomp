@@ -1,11 +1,23 @@
-/* near_tryaction_f @ 801ea5c4  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_tryaction_f @ 801ea5c4  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ea508 uses ActivitySlot.owner at +0x80. GC 801ec4f4 takes the owner, yaw in f1 and a pointer in r5. */
 #include "match/ctx.h"
-void fn_8001e6c4(char *);
-u32 fn_8001e6fc(s32, char *);
-void fn_801ec4f4(u32, s32, s32, f32);
-void fn_801ea5c4(char *p, s32 a, f32 x) {
-    u32 r;
-    fn_8001e6c4(p);
-    r = fn_8001e6fc(0x10, p);
-    if (r != 0) fn_801ec4f4(r, *(s32 *)(p + 0x80), a, x);
+#include "include/gc_types.h"
+
+typedef struct ActivitySlot {
+    char storage[0x80];
+    Character *owner;
+} ActivitySlot;
+
+void fn_8001e6c4(ActivitySlot *);
+void *fn_8001e6fc(u32, ActivitySlot *);
+void fn_801ec4f4(void *, Character *, f32, void *);
+
+void fn_801ea5c4(ActivitySlot *slot, void *arg, f32 yaw) {
+    void *state;
+
+    fn_8001e6c4(slot);
+    state = fn_8001e6fc(0x10, slot);
+    if (state) {
+        fn_801ec4f4(state, slot->owner, yaw, arg);
+    }
 }

@@ -1,5 +1,12 @@
-/* FUN_801ede28 @ 801ede28  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801ede28 @ 801ede28  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800c31d0 reads both values from Character.power. GC 801edf44 checks current (+0xc) crossing the threshold (+4). */
 #include "match/ctx.h"
-s32 fn_801ede28(char *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+
+typedef struct PowerState {
+    char p0[4];
+    s32 threshold;
+} PowerState;
+
+s32 fn_801ede28(const PowerState *power) {
+    return power->threshold;
 }

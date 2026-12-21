@@ -1,12 +1,14 @@
-/* FUN_801ea590 @ 801ea590  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801ea590 @ 801ea590  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801e9ee8 passes Character.activity (+0x24c). Activity.id is at +8 (gc_types.h). GC 801eafac receives the same pointer. */
 #include "match/ctx.h"
-M2C_UNK fn_801eafac();
+#include "include/gc_types.h"
 
-void fn_801ea590(char *arg0) {
-    s32 temp_r0;
+void fn_801eafac(Activity *);
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 8);
-    if ((temp_r0 == 0xAB) || (temp_r0 == 0xAE)) {
-        fn_801eafac();
+void fn_801ea590(Activity *activity) {
+    s32 id = activity->id;
+
+    if (id == 0xab || id == 0xae) {
+        fn_801eafac(activity);
     }
 }

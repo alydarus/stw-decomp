@@ -1,7 +1,9 @@
-/* fn_801ef694 @ 801ef694  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra) */
+/* fn_801ef694 @ 801ef694  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ef86c validates target and uid. Character and Skeleton headers give skeleton, bone_matrices, activity and bone_map. GC 801eeb64..6c rejects untargetable (mask 8 at +0x23b). */
 /* GC 800214a8 reads this+0x80 and 800214b0 forwards the target to 800b4990, which reads target+6 at 800b4a44; Xbox 0x8ca90 and 0x8786d confirm the chain. */
 /* GC 8007c198/8007c1b4 read and update the seed through r3, and 8007c1d0 returns f1; Xbox 0x101dd2 calls 0x11270. */
 /* GC 801ef760..801ef770 reads z/y/x, then 801ef778..801ef780 writes x/y/z only; 800e0028 forwards r4 to 800e06e0 and 80065f54, with reads of the unset w at 800e0e20 and 80065fd8. Xbox 0x101e30..0x101e42 supplies four lanes. */
+/* GC 801ef6cc reads the target even after the conditional uid copy. GC 801eea4c calls only on a hit. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 
@@ -10,14 +12,7 @@ struct BA {
     u8 b4 : 1, b5 : 1, : 2;
 };
 struct M44 { f32 m[4][4]; };
-struct P {
-    int x0;
-    int x4;
-    char p8[0x624 - 0x8];
-    u8 x624;
-    char p625[0x62a - 0x625];
-    u8 x62a;
-};
+#include "include/skeleton_generated.h"
 struct S24c {
     BA x0;
     BA x1;
@@ -29,23 +24,23 @@ struct S24c {
 };
 struct A {
     char p0[0x6];
-    u16 x6;
+    u16 uid;
     char p8[0x188 - 0x8];
-    P *x188;
-    M44 *x18c;
+    Skeleton *skeleton;
+    M44 *bone_matrices;
     char p190[0x233 - 0x190];
-    BA x233;
+    BA flags233;
     char p234[0x23b - 0x234];
-    BA x23b;
+    u8 : 4, untargetable : 1, : 3;
     char p23c[0x24c - 0x23c];
-    S24c x24c;
+    S24c activity;
 };
 struct O {
     char p0[0x10];
-    A *x10;
-    u32 x14;
+    A *target;
+    u32 uid;
     char p18;
-    BA x19;
+    BA flags;
 };
 
 extern "C" {
@@ -60,12 +55,12 @@ void FUN_80021464(S24c *, A *, float);
 inline static M44 *bone(A *a)
 {
     u8 k;
-    if (!a->x188)
+    if (!a->skeleton)
         return &D_803cc888;
-    k = a->x188->x62a;
-    if (k >= a->x188->x4)
-        k = a->x188->x624;
-    return a->x18c + k;
+    k = a->skeleton->bone_map[6];
+    if (k >= a->skeleton->bone_count)
+        k = a->skeleton->bone_map[0];
+    return a->bone_matrices + k;
 }
 
 inline static void Pos(Vec4 *out, const M44 *mat)
@@ -80,18 +75,18 @@ inline static void Pos(Vec4 *out, const M44 *mat)
 
 extern "C" void fn_801ef694(O *o, A *a, A *p)
 {
-    o->x10 = a;
+    o->target = a;
     if (a)
-        o->x14 = a->x6;
-    o->x10->x23b.b4 = 1;
-    o->x10->x24c.set_bits();
-    FUN_80021464(&o->x10->x24c, p, 1.0f);
-    if (o->x10->x233.b5) {
+        o->uid = a->uid;
+    o->target->untargetable = 1;
+    o->target->activity.set_bits();
+    FUN_80021464(&o->target->activity, p, 1.0f);
+    if (o->target->flags233.b5) {
         f32 t = FUN_8007c188(&sda_m662c);
         Vec4 v;
-        Pos(&v, bone(o->x10));
+        Pos(&v, bone(o->target));
         fn_800e0028(D_8038d9e0, &v, t);
     }
-    o->x19.b1 = 1;
-    o->x19.b0 = 1;
+    o->flags.b1 = 1;
+    o->flags.b0 = 1;
 }

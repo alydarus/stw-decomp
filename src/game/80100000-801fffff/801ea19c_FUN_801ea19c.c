@@ -1,7 +1,20 @@
-/* FUN_801ea19c @ 801ea19c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801ea19c @ 801ea19c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ea118 and 801ea1d0 place the order owner at +0x20. Character.activity at +0x24c (character_generated.h) goes to 801ea564. */
 #include "match/ctx.h"
-M2C_UNK fn_801ea564(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+#include "include/gc_types.h"
 
-void fn_801ea19c(char *arg0) {
-    fn_801ea564(M2C_FIELD(arg0, s32 *, 0x20) + 0x24C, 0, 4, 0);
+struct Character {
+    char p0[0x24c];
+    Activity activity;
+};
+
+typedef struct Order_803318A4 {
+    char p0[0x20];
+    Character *owner;
+} Order_803318A4;
+
+void fn_801ea564(Activity *, Character *, u32, s32);
+
+void fn_801ea19c(Order_803318A4 *order) {
+    fn_801ea564(&order->owner->activity, NULL, 4, 0);
 }
