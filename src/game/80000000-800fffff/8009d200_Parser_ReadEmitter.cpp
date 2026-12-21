@@ -1,31 +1,8 @@
-/* 8009d200 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8009d200 */
+/* ReadEmitter__6ParserFPcP7Emitter @ 8009d200 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8009d200; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Reads one line of the EMITTER block of an effect file: a keyword and its values. The caller 8009cc7c recognises the
+   block by the word "EMITTER". Every field is named after the keyword that fills it. */
 #include "match/ctx.h"
-typedef struct P {
-    float min_start_rel_rate;
-    float max_start_rel_rate;
-    float min_end_rel_rate;
-    float max_end_rel_rate;
-    float min_start_spawn_disp[4];
-    float max_start_spawn_disp[4];
-    float min_end_spawn_disp[4];
-    float max_end_spawn_disp[4];
-    unsigned char view;
-    unsigned char view_a;
-    unsigned char view_b;
-    unsigned char pad53;
-    float v54;
-    int v58;
-    float v5c;
-    unsigned char worldwind : 1;
-    unsigned char midflow : 1;
-    unsigned char pad60 : 6;
-    float local_wind[4];
-    int emissions;
-} P;
-extern int sscanf(const char *, const char *, ...);
-extern int stricmp(const char *, const char *);
-extern int fn_802d2168(const char *, const char *, unsigned long);  /* the DOL calls 802d2168 here (a thunk to 802c8c6c), not MSL strncmp */
-extern unsigned long strlen(const char *);
+
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f48f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -105,8 +82,35 @@ static const char *earlierText[67] = {
     "** WARNING: %s sample min start release rate greater than its max please fix this!! Swapping them for now\n",
     "** WARNING: %s sample min end release rate greater than its max please fix this!! Swapping them for now\n",
 };
-
-void fn_8009d200(void *self, char *src, P *p)
+struct Vec4 {
+    f32 x, y, z, w;
+    Vec4() {}
+};
+/* the EMITTER block of an effect file; the names are its keywords (8009d200) */
+struct Emitter {
+    f32 min_start_rel_rate, max_start_rel_rate, min_end_rel_rate, max_end_rel_rate;
+    Vec4 min_start_spawn_disp, max_start_spawn_disp, min_end_spawn_disp, max_end_spawn_disp;
+    u8 has_view_info;
+    u8 view_a, view_b;
+    f32 view_x54;
+    s32 view_x58;
+    f32 view_x5c;
+    u8 using_worldwind : 1;
+    u8 start_mid_flow : 1;
+    Vec4 local_wind;
+    s32 emissions;    /* 0 sequencial, 1 random, 2 synchronised */
+    Emitter();
+};
+struct Parser {
+    void ReadEmitter(char *line, Emitter *emitter);
+};
+extern "C" {
+int sscanf(const char *, const char *, ...);
+int stricmp(const char *, const char *);
+int fn_802d2168(const char *, const char *, unsigned long);    /* the DOL calls 802d2168 here (a thunk to 802c8c6c), not MSL strncmp */
+unsigned long strlen(const char *);
+}
+void Parser::ReadEmitter(char *src, Emitter *p)
 {
     int n;
     char buf[4096];
@@ -132,38 +136,38 @@ void fn_8009d200(void *self, char *src, P *p)
             sscanf(src, " %f", &p->min_end_rel_rate);
             p->max_end_rel_rate = p->min_end_rel_rate;
         } else if (stricmp(buf, "min_start_spawn_disp") == 0) {
-            sscanf(src, " %f %f %f", &p->min_start_spawn_disp[0], &p->min_start_spawn_disp[1], &p->min_start_spawn_disp[2]);
+            sscanf(src, " %f %f %f", &p->min_start_spawn_disp.x, &p->min_start_spawn_disp.y, &p->min_start_spawn_disp.z);
         } else if (stricmp(buf, "max_start_spawn_disp") == 0) {
-            sscanf(src, " %f %f %f", &p->max_start_spawn_disp[0], &p->max_start_spawn_disp[1], &p->max_start_spawn_disp[2]);
+            sscanf(src, " %f %f %f", &p->max_start_spawn_disp.x, &p->max_start_spawn_disp.y, &p->max_start_spawn_disp.z);
         } else if (stricmp(buf, "min_spawn_disp") == 0) {
-            sscanf(src, " %f %f %f", &p->min_start_spawn_disp[0], &p->min_start_spawn_disp[1], &p->min_start_spawn_disp[2]);
-            p->min_end_spawn_disp[0] = p->min_start_spawn_disp[0];
-            p->min_end_spawn_disp[1] = p->min_start_spawn_disp[1];
-            p->min_end_spawn_disp[2] = p->min_start_spawn_disp[2];
-            p->min_end_spawn_disp[3] = p->min_start_spawn_disp[3];
+            sscanf(src, " %f %f %f", &p->min_start_spawn_disp.x, &p->min_start_spawn_disp.y, &p->min_start_spawn_disp.z);
+            p->min_end_spawn_disp.x = p->min_start_spawn_disp.x;
+            p->min_end_spawn_disp.y = p->min_start_spawn_disp.y;
+            p->min_end_spawn_disp.z = p->min_start_spawn_disp.z;
+            p->min_end_spawn_disp.w = p->min_start_spawn_disp.w;
         } else if (stricmp(buf, "min_end_spawn_disp") == 0) {
-            sscanf(src, " %f %f %f", &p->min_end_spawn_disp[0], &p->min_end_spawn_disp[1], &p->min_end_spawn_disp[2]);
+            sscanf(src, " %f %f %f", &p->min_end_spawn_disp.x, &p->min_end_spawn_disp.y, &p->min_end_spawn_disp.z);
         } else if (stricmp(buf, "max_end_spawn_disp") == 0) {
-            sscanf(src, " %f %f %f", &p->max_end_spawn_disp[0], &p->max_end_spawn_disp[1], &p->max_end_spawn_disp[2]);
+            sscanf(src, " %f %f %f", &p->max_end_spawn_disp.x, &p->max_end_spawn_disp.y, &p->max_end_spawn_disp.z);
         } else if (stricmp(buf, "max_spawn_disp") == 0) {
-            sscanf(src, " %f %f %f", &p->max_start_spawn_disp[0], &p->max_start_spawn_disp[1], &p->max_start_spawn_disp[2]);
-            p->max_end_spawn_disp[0] = p->max_start_spawn_disp[0];
-            p->max_end_spawn_disp[1] = p->max_start_spawn_disp[1];
-            p->max_end_spawn_disp[2] = p->max_start_spawn_disp[2];
-            p->max_end_spawn_disp[3] = p->max_start_spawn_disp[3];
+            sscanf(src, " %f %f %f", &p->max_start_spawn_disp.x, &p->max_start_spawn_disp.y, &p->max_start_spawn_disp.z);
+            p->max_end_spawn_disp.x = p->max_start_spawn_disp.x;
+            p->max_end_spawn_disp.y = p->max_start_spawn_disp.y;
+            p->max_end_spawn_disp.z = p->max_start_spawn_disp.z;
+            p->max_end_spawn_disp.w = p->max_start_spawn_disp.w;
         } else if (stricmp(buf, "view_info") == 0) {
-            p->view = 1;
-            sscanf(src, " %d %d %f %d %f", &a, &b, &p->v54, &p->v58, &p->v5c);
+            p->has_view_info = 1;
+            sscanf(src, " %d %d %f %d %f", &a, &b, &p->view_x54, &p->view_x58, &p->view_x5c);
             p->view_a = a != 0;
             p->view_b = b != 0;
         } else if (stricmp(buf, "using_worldwind") == 0) {
             sscanf(src, " %d", &c);
-            p->worldwind = c != 0;
+            p->using_worldwind = c != 0;
         } else if (fn_802d2168(buf, "start_mid_flow", strlen("start_mid_flow")) == 0) {
             sscanf(src, " %d", &d);
-            p->midflow = d != 0;
+            p->start_mid_flow = d != 0;
         } else if (stricmp(buf, "local_wind") == 0) {
-            sscanf(src, " %f %f %f", &p->local_wind[0], &p->local_wind[1], &p->local_wind[2]);
+            sscanf(src, " %f %f %f", &p->local_wind.x, &p->local_wind.y, &p->local_wind.z);
         } else if (stricmp(buf, "sequencial_emissions") == 0) {
             p->emissions = 0;
         } else if (stricmp(buf, "random_emissions") == 0) {
