@@ -1,4 +1,6 @@
-/* fn_801a1fc4 @ 801a1fc4  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5)
+/* fn_801a1fc4 @ 801a1fc4  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Effect of the material "app_glowballs" (0x801a181c): glows of 0x5c bytes with three sprites, and partners of 0x1e0 bytes with 64 sprites.
+   The orders list the ones in use first.
  * Written from the binary; both live-list removals are the removal body of 80214174 (this lot), here for two
  * pools: the element first releases its 0x1e0-byte partner (fn_801a26b8 + removal), then itself (fn_801a2740 + removal). */
 #include "match/ctx.h"
@@ -10,26 +12,26 @@ typedef struct { char p0[0x1e0]; } B_801a1fc4;
 typedef struct {
     char p0[0xc];
     int xc;
-    int x10;
-    E_801a1fc4 *x14;
-    B_801a1fc4 *x18;
-    E_801a1fc4 **x1c;
-    B_801a1fc4 **x20;
+    int partners_used;
+    E_801a1fc4 *glow;
+    B_801a1fc4 *partner;
+    E_801a1fc4 **glow_order;
+    B_801a1fc4 **partner_order;
 } O_801a1fc4;
 
 void fn_801a26b8(B_801a1fc4 *);
 void fn_801a2740(E_801a1fc4 *);
 
 static inline void unlist_b_801a1fc4(O_801a1fc4 *o, int k) {
-    int n = o->x10;
+    int n = o->partners_used;
     int i;
     for (i = 0; i < n; i++) {
-        if (o->x20[i] == &o->x18[k]) {
-            o->x10--;
-            if (i != o->x10) {
-                B_801a1fc4 *last = o->x20[o->x10];
-                o->x20[o->x10] = o->x20[i];
-                o->x20[i] = last;
+        if (o->partner_order[i] == &o->partner[k]) {
+            o->partners_used--;
+            if (i != o->partners_used) {
+                B_801a1fc4 *last = o->partner_order[o->partners_used];
+                o->partner_order[o->partners_used] = o->partner_order[i];
+                o->partner_order[i] = last;
             }
             break;
         }
@@ -40,12 +42,12 @@ static inline void unlist_e_801a1fc4(O_801a1fc4 *o, int k) {
     int n = o->xc;
     int i;
     for (i = 0; i < n; i++) {
-        if (o->x1c[i] == &o->x14[k]) {
+        if (o->glow_order[i] == &o->glow[k]) {
             o->xc--;
             if (i != o->xc) {
-                E_801a1fc4 *last = o->x1c[o->xc];
-                o->x1c[o->xc] = o->x1c[i];
-                o->x1c[i] = last;
+                E_801a1fc4 *last = o->glow_order[o->xc];
+                o->glow_order[o->xc] = o->glow_order[i];
+                o->glow_order[i] = last;
             }
             break;
         }
@@ -55,14 +57,14 @@ static inline void unlist_e_801a1fc4(O_801a1fc4 *o, int k) {
 static inline void free_b_801a1fc4(O_801a1fc4 *o, E_801a1fc4 *e) {
     if (e->xc != -1) {
         int b = e->xc;
-        fn_801a26b8(&o->x18[b]);
+        fn_801a26b8(&o->partner[b]);
         unlist_b_801a1fc4(o, b);
         e->xc = -1;
     }
 }
 
 void fn_801a1fc4(O_801a1fc4 *o, int k) {
-    free_b_801a1fc4(o, &o->x14[k]);
-    fn_801a2740(&o->x14[k]);
+    free_b_801a1fc4(o, &o->glow[k]);
+    fn_801a2740(&o->glow[k]);
     unlist_e_801a1fc4(o, k);
 }

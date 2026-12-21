@@ -1,4 +1,7 @@
-/* 801a27cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a27cc */
+/* 801a27cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a27cc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Effect of the material "app_glowballs" (0x801a181c): glows of 0x5c bytes with three sprites, and partners of 0x1e0 bytes with 64 sprites.
+   The orders list the ones in use first.
+   A sprite is a page and its index in the page (0x80220e98 draws the page: size word at +0xc of an entry, picture at +0x100, colour at +0x140, angle at +0x180). */
 //CPP
 #include "match/ctx.h"
 
@@ -24,18 +27,18 @@ struct V4 {
 
 typedef struct C4 { u8 r, g, b, a; } C4;
 typedef struct Vx { float x, y, z; union { u32 i; float f; } w; } Vx;
-struct Buf { Vx v[20]; C4 c[16]; u8 kind[16]; };
+struct Buf { Vx v[20]; C4 c[16]; u8 angle[16]; };
 struct E {
     Buf *buf; char p4[2]; u16 h;
     Vx *V() const { return (Vx *)((char *)buf->v + h * (int)sizeof(Vx)); }
     bool Free() const { return V()->w.i == 0xffffffff; }
     void SetPos(float x, float y, float z) { Vx *v = V(); v->x = x; v->y = y; v->z = z; }
     void SetW(float w) { V()->w.f = w; }
-    void SetKind(int k) { *(u8 *)((char *)buf->kind + h * (int)sizeof(u8)) = k; }
+    void SetAngle(int k) { *(u8 *)((char *)buf->angle + h * (int)sizeof(u8)) = k; }
     void SetColor(u8 r, u8 g, u8 b, u8 a) { C4 *c = (C4 *)((char *)buf->c + h * (int)sizeof(C4)); c->r = r; c->g = g; c->b = b; c->a = a; }
 };
 
-typedef struct T { char p0[0x18]; V4 *x18; } T;
+typedef struct T { char p0[0x18]; V4 *at; } T;
 typedef struct P { char p0[0xc]; char xc[4]; } P;
 typedef struct O {
     P *x0;
@@ -45,7 +48,7 @@ typedef struct O {
     s8 life[64];
     E *tab[64];
     V4 pos;
-    T *x1dc;
+    T *glow;
     E *Get(u32 i) const { return tab[i]; }
 } O;
 extern double __frsqrte(double);
@@ -90,7 +93,7 @@ inline void V4::Normalize() { float k = 1.0f / Len(); Scale(k); }
 inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline float Per(float a, int n) { float r = a / (float)n; return r; }
 extern "C" void fn_801a27cc(O *o, u8 flag) {
-    V4 *tp = o->x1dc->x18;
+    V4 *tp = o->glow->at;
     u32 raw;
     int n;
     V4 d = *tp - o->pos;
@@ -135,7 +138,7 @@ extern "C" void fn_801a27cc(O *o, u8 flag) {
                     o->x8++;
                     e->SetPos(px, py, pz);
                     e->SetW(wv);
-                    e->SetKind(0);
+                    e->SetAngle(0);
                     e->SetColor(c.r, c.g, c.b, c.a);
                     *(s8 *)((char *)o->life + slot * (int)sizeof(s8)) = 6;
                     break;

@@ -1,7 +1,9 @@
-/* 801a1dcc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a1dcc */
+/* 801a1dcc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a1dcc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Effect of the material "app_glowballs" (0x801a181c): glows of 0x5c bytes with three sprites, and partners of 0x1e0 bytes with 64 sprites.
+   The orders list the ones in use first. */
 #include "match/ctx.h"
 typedef struct { int tag; int val; void *src; } R;
-typedef struct { char p[4]; int x4; char q[4]; int xc; char r[0x1c - 0x10]; void **x1c; } L;
+typedef struct { char p[4]; int x4; char q[4]; int xc; char r[0x1c - 0x10]; void **glow_order; } L;
 extern int fn_801a2478(void *, int, int, int);
 R fn_801a1dcc(L *l, int a0, int a1, int a2) {
     int new_var6;
@@ -18,7 +20,7 @@ R fn_801a1dcc(L *l, int a0, int a1, int a2) {
     new_var3 = l->x4;
     if (l->xc < new_var3) {
         new_var5 = l;
-        new_var2 = fn_801a2478(new_var5->x1c[new_var5->xc], a0, a1, a2);
+        new_var2 = fn_801a2478(new_var5->glow_order[new_var5->xc], a0, a1, a2);
         t.val = new_var2;
         l->xc = l->xc + 1;
         t.src = new_var5;

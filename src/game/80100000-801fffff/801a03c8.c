@@ -1,4 +1,6 @@
-/* 801a03c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a03c8 */
+/* 801a03c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a03c8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The material names of this effect are app_fire with 32 sprites and app_smoke with 64 (table 0x80300978, read by 0x8019f480).
+   settings and bone_matrices: 0x801a00f8. angle: 0x80220e98 turns the sprite by it. strength is the result of 0x80199c64 on +0x344. */
 #include "match/ctx.h"
 /* 801a03c8 clean rewrite (CL146, finished CL178). Tail, colour copy and the function-scope fade value (sc) follow exact sibling 801a0c4c.
    mulk() takes a double: the DOL rounds the already-float components with frsp before the multiply (0x801a0598..0x801a05a4); exact sibling 8019fe6c has the same helper.
@@ -11,29 +13,29 @@ typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct C4 { u8 r, g, b, a; } C4;
 typedef struct Ent { u8 x0; u8 x1; u16 x2; u16 x4; u16 x6; f32 x8; f32 xc; } Ent;
 typedef struct R { f32 x, y, z; u32 xc; } R;
-typedef struct Pool { R r[20]; C4 c[16]; u8 x180[16]; } Pool;
+typedef struct Pool { R r[20]; C4 c[16]; u8 angle[16]; } Pool;
 typedef struct H { Pool *x0; u16 x4; u16 x6; } H;
-typedef struct A { s8 x24; s8 x25; char p[2]; H *x28; } A;
-typedef struct M { char p[0xc]; f32 xc; char p10[0xc]; f32 x1c; char p20[0xc]; f32 x2c; char p30[0x10]; } M;
+typedef struct A { s8 life; s8 max_life; char p[2]; H *sprite; } A;
+typedef struct M { f32 m[4][4]; } M;    /* the place is column 3 */
 typedef struct Q { V4 v0; V4 v10; } Q;
-typedef struct S { char p[0x18c]; M *x18c; } S;
+typedef struct S { char p[0x18c]; M *bone_matrices; } S;
 typedef struct X { char p[0xc]; char xc[4]; } X;
 typedef struct O {
     u8 x0; char p1[3];
     X *x4;
     int x8;
     char pc[4];
-    Q *x10;
-    S *x14;
-    int x18;
-    u32 x1c;
+    Q *settings;
+    S *character;
+    int bone;
+    u32 fires;
     char p20[4];
-    A a[32];
+    A fire[32];
     char p124[0x344 - 0x124];
-    f32 x344;
+    f32 strength;
     char p348[8];
     V3 pos;
-    u32 x35c;
+    u32 next_fire;
 } O;
 extern Ent D_80300988[];
 extern char sda_m6630;
@@ -107,14 +109,14 @@ inline static f32 mag2(const V4 *v)
 static inline V4 *getpos(V4 *out, O *o) {
     float z, y, x;
     M *m;
-    if (o->x10) {
-        V4 *p = &o->x10->v0; out->x = p->x; out->y = p->y; out->z = p->z; out->w = p->w;
+    if (o->settings) {
+        V4 *p = &o->settings->v0; out->x = p->x; out->y = p->y; out->z = p->z; out->w = p->w;
         return out;
     }
-    m = &o->x14->x18c[o->x18];
-    z = m->x2c;
-    y = m->x1c;
-    x = m->xc;
+    m = &o->character->bone_matrices[o->bone];
+    z = m->m[2][3];
+    y = m->m[1][3];
+    x = m->m[0][3];
     out->x = x;
     out->y = y;
     out->z = z;
@@ -147,7 +149,7 @@ int fn_801a03c8(O *o) {
         if (o->x8 == 2) {
             V4 *pq = &q;
             V4 *pq2 = &q2;
-            Q *s = o->x10;
+            Q *s = o->settings;
             pq->x = s->v10.x;
             pq->y = s->v10.y;
             pq->z = s->v10.z;
@@ -188,7 +190,7 @@ int fn_801a03c8(O *o) {
         b = 0.25f * (f32)e->x2;
         a2 = 2.0f * a; na = -a; b2 = 2.0f * b; nb = -b;
         px = o->pos.x; py = o->pos.y; pz = o->pos.z;
-        idx = o->x35c;
+        idx = o->next_fire;
         for (i = 0; i < n; i++) {
             H *h;
             R *q;
@@ -198,14 +200,14 @@ int fn_801a03c8(O *o) {
             {
                 int d = rnd(fn_80206100(&sda_m6630) * a2 + na);
                 px += sx; py += sy; pz += sz;
-                o->a[idx].x24 = o->a[idx].x25 = e->x0 + d;
+                o->fire[idx].life = o->fire[idx].max_life = e->x0 + d;
             }
-            h = o->a[idx].x28;
+            h = o->fire[idx].sprite;
             q = &h->x0->r[h->x6];
             alive = q->xc != 0xffffffff;
             q->x = px; q->y = py; q->z = pz;
             q->xc = life;
-            *(u8 *)((char *)h->x0->x180 + h->x6 * (int)sizeof(u8)) = r;
+            *(u8 *)((char *)h->x0->angle + h->x6 * (int)sizeof(u8)) = r;
             {
                 C4 *cp = (C4 *)((char *)h->x0->c + h->x6 * (int)sizeof(C4));
                 cp->r = col.r;
@@ -214,33 +216,33 @@ int fn_801a03c8(O *o) {
                 cp->a = col.a;
             }
             if (!alive) {
-                o->x1c++;
-                fn_8019a710(o->x4->xc, o->a[idx].x28);
+                o->fires++;
+                fn_8019a710(o->x4->xc, o->fire[idx].sprite);
             }
             if (++idx >= 0x20) idx = 0;
         }
-        o->x35c = idx;
+        o->next_fire = idx;
         o->pos.x = px; o->pos.y = py; o->pos.z = pz;
     }
     {
         f32 l2 = (f32)e->x2;
         u32 cnt;
         u32 i;
-        sc = o->x344;
-        cnt = o->x1c;
+        sc = o->strength;
+        cnt = o->fires;
         for (i = 0; i < 0x20 && cnt != 0; i++) {
             H *h;
             A *s;
-            s = (A *)((char *)o->a + i * 8);
-            h = s->x28;
+            s = (A *)((char *)o->fire + i * 8);
+            h = s->sprite;
             if (h->x0->r[h->x6].xc != 0xffffffff) {
                 u8 keep;
                 cnt--;
-                if (--s->x24 <= 0) {
+                if (--s->life <= 0) {
                     h->x0->r[h->x6].xc = -1;
                     keep = 0;
                 } else {
-                    f32 t = (f32)s->x24 / (f32)s->x25;
+                    f32 t = (f32)s->life / (f32)s->max_life;
                     int l = rnd(l2 * t);
                     u8 c;
                     l = l | (l << 16);
@@ -254,11 +256,11 @@ int fn_801a03c8(O *o) {
                     ((C4 *)((char *)h->x0->c + h->x6 * (int)sizeof(C4)))->a = (f32)c * sc;
                 }
                 if (!keep) {
-                    o->x1c--;
-                    fn_8019a768(o->x4->xc, s->x28);
+                    o->fires--;
+                    fn_8019a768(o->x4->xc, s->sprite);
                 }
             }
         }
     }
-    return o->x1c != 0;
+    return o->fires != 0;
 }

@@ -1,4 +1,6 @@
-/* fn_801a2208 @ 801a2208  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801a2208 @ 801a2208  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Effect of the material "app_glowballs" (0x801a181c): glows of 0x5c bytes with three sprites, and partners of 0x1e0 bytes with 64 sprites.
+   The orders list the ones in use first. falloff: 0x80199c64 takes strength, square of the far distance, square of the near distance. corner and size: 0x801a2478 sets the box.
    AI-generated. Clean rewrite of the catalogued source (no byte-offset pointer arithmetic, no float-array
    pun). Three-handle twin of fn_800dd26c: stores the pool and the id, then for each of three channels
    computes the UV rectangle (tile 1 first, then tile 3) through fn_8019a8f8, allocates a handle (8019a390),
@@ -46,15 +48,15 @@ struct O {
     Q *q;
     int first, last;
     int xc;
-    int x10;
+    int index;
     char p14[0x1c - 0x14];
     u16 key[3];
     char p22[2];
     Arr<Cell *, 3> item;
-    V4 x30;
-    f32 x40, x44, x48;
+    V4 corner;
+    V3 size;
     char p4c[4];
-    V3 x50;
+    V3 falloff;
 };
 
 extern G D_803849c8;
@@ -68,7 +70,7 @@ void fn_801a2208(O *o, int a, Q *q, const Desc *d)
     TileRect c;
     o->q = q;
     o->xc = -1;
-    o->x10 = a;
+    o->index = a;
     u16 key = d->key;
     c.x0 = 0;
     c.y0 = 0;
@@ -93,9 +95,9 @@ void fn_801a2208(O *o, int a, Q *q, const Desc *d)
     v->x = 1.0f;
     v->z = g * g;
     v->y = outer * outer;
-    o->x50 = *v;
-    o->x30 = V4(0.0f, 0.0f, 0.0f);
-    o->x40 = 0.0f;
-    o->x44 = 0.0f;
-    o->x48 = 0.0f;
+    o->falloff = *v;
+    o->corner = V4(0.0f, 0.0f, 0.0f);
+    o->size.x = 0.0f;
+    o->size.y = 0.0f;
+    o->size.z = 0.0f;
 }
