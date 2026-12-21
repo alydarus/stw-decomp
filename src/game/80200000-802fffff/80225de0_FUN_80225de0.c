@@ -1,17 +1,27 @@
-/* FUN_80225de0 @ 80225de0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) base + i*S + off left-assoc */
-#include "match/ctx.h"
-extern char D_80339B84[];
-void fn_80225de0(char *arg0) {
-    f32 temp_f0;
-    char *temp_r8;
+/* FUN_80225de0 @ 80225de0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) base + i*S + off left-assoc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80225b28 sets up the Emitter and both handles. GC 80225e3c interpolates the packed size from +0x14 using remaining / duration in phase 2. GC 80225e04 adds the word offset before the indexed load. Slot layout: game/particle.h. */
+#include "include/game/particle.h"
 
-    temp_r8 = M2C_FIELD(arg0, char **, 0x3C);
-    M2C_FIELD(arg0, s16 *, 0x14) = (s16) ((u32) (*(u32 *)(((char *)M2C_FIELD(temp_r8, s32 *, 0) + M2C_FIELD(temp_r8, u16 *, 6) * 0x10 + 0xC))) >> 0x10U);
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 2;
-    temp_f0 = (*(f32 *)(((M2C_FIELD(arg0, s32 *, 0x10) * 4) + ((s32)D_80339B84))));
-    M2C_FIELD(arg0, f32 *, 0x1C) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x18) = temp_f0;
-    M2C_FIELD(arg0, s8 *, 0) = 1;
+typedef struct {
+    u8 x0;
+    u8 pad[7];
+    int x8, xc;
+    int phase;
+    u16 startSize;
+    f32 duration, remaining;
+    u8 pad20[0x3c - 0x20];
+    Handle *h[2];
+} Emitter;
+
+extern f32 D_80339B84[];
+
+void fn_80225de0(Emitter *emitter) {
+    Handle *handle = emitter->h[0];
+    const Word *packed = &handle->buf->pos[handle->idx].w;
+    emitter->startSize = packed->u >> 16;
+    emitter->xc = 0;
+    emitter->x8 = 0;
+    emitter->phase = 2;
+    emitter->duration = emitter->remaining = D_80339B84[emitter->phase];
+    emitter->x0 = 1;
 }

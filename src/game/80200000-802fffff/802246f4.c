@@ -1,20 +1,37 @@
-/* 802246f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802246f4 */
+/* 802246f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802246f4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80224d88 (se_skeletal_gib.cpp at 80339b50) builds the pool. GC 80224fc8 sets the index and allocates 12 pieces of 0x7c bytes. GC 80224b54 sets the delay and both lifetimes. GC 8022499c writes the byte to the alpha channel at +0xf. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { char p[0x7c]; } E;
-typedef struct { char p[4]; float x4; float x8; float xc; E *x10; } O;
-extern void fn_8022499c(E *, u8, float);
-u8 fn_802246f4(O *o, float dt) {
-    if (o->x4 > 0.0f) {
-        o->x4 -= dt;
+
+typedef struct { int value, list; } Key;
+typedef struct { u8 r, g, b, a; } RGBA;
+typedef struct {
+    Key key;
+    void *vtbl;
+    RGBA colour;
+    u8 pad[0x7c - 0x10];
+} Piece;
+
+typedef struct {
+    int index;
+    f32 delay, remaining, duration;
+    Piece *pieces;
+} SkeletalGib;
+
+void fn_8022499c(Piece *piece, u8 alpha, f32 dt);
+
+u8 fn_802246f4(SkeletalGib *gib, f32 dt) {
+    if (gib->delay > 0.0f) {
+        gib->delay -= dt;
         return 1;
     }
-    o->x8 -= dt;
-    if (o->x8 > 0.0f) {
-        float r = 128.0f * (o->x8 / o->xc);
-        u8 v = (r >= 0.0f) ? (int)(r + 0.5f) : (int)(r - 0.5f);
+    gib->remaining -= dt;
+    if (gib->remaining > 0.0f) {
+        float fade = 128.0f * (gib->remaining / gib->duration);
+        u8 alpha = (fade >= 0.0f) ? (int)(fade + 0.5f) : (int)(fade - 0.5f);
         int i;
-        for (i = 0; i < 0xc; i++) fn_8022499c(&o->x10[i], v, dt);
+        for (i = 0; i < 12; i++) {
+            fn_8022499c(&gib->pieces[i], alpha, dt);
+        }
     }
-    return o->x8 > 0.0f;
+    return gib->remaining > 0.0f;
 }

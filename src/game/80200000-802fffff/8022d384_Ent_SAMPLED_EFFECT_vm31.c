@@ -1,21 +1,29 @@
-/* Ent_TYPE_19_vm31 @ 8022d384  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_TYPE_19_vm31 @ 8022d384  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8033b400+0x7c points here. Entity layout and deleting flag: entity_iface_803145bc.h, base destructor 8003ae8c. Each vtable store follows a null check. */
 #include "match/ctx.h"
+
+typedef struct Entity {
+    void *vtbl;
+    s16 x4;
+    u16 uid;
+    int x8, xc;
+} Entity;
+
 extern char D_8033B400[];
 extern char D_80316CF0[];
-M2C_UNK fn_80268d78(char *);
+void fn_80268d78(void *ptr);
 
-char *fn_8022d384(char *arg0, s16 arg1) {
-
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8033B400);
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-            M2C_FIELD(arg0, s32 *, 8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
+Entity *fn_8022d384(Entity *entity, s16 deleting) {
+    if (entity != NULL) {
+        entity->vtbl = D_8033B400;
+        if (entity != NULL) {
+            entity->vtbl = D_80316CF0;
+            entity->x8 = 0;
+            entity->xc = 0;
         }
-        if (arg1 > 0) {
-            fn_80268d78(arg0);
+        if (deleting > 0) {
+            fn_80268d78(entity);
         }
     }
-    return arg0;
+    return entity;
 }

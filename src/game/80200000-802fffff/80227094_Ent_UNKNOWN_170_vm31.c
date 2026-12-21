@@ -1,29 +1,37 @@
-/* Ent_UNKNOWN_170_vm31 @ 80227094  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_UNKNOWN_170_vm31 @ 80227094  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80339d10+0x7c points here. Entity layout and deleting flag: entity_iface_803145bc.h, base destructor 8003ae8c. Each vtable store follows a null check. */
 #include "match/ctx.h"
+
+typedef struct Entity {
+    void *vtbl;
+    s16 x4;
+    u16 uid;
+    int x8, xc;
+} Entity;
+
 extern char D_80339D10[];
 extern char D_803301E8[];
 extern char D_8031B858[];
 extern char D_80316CF0[];
-M2C_UNK fn_80268d78(char *);
+void fn_80268d78(void *ptr);
 
-char *fn_80227094(char *arg0, s16 arg1) {
-
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80339D10);
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_803301E8);
-            if (arg0 != NULL) {
-                M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8031B858);
-                if (arg0 != NULL) {
-                    M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-                    M2C_FIELD(arg0, s32 *, 8) = 0;
-                    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+Entity *fn_80227094(Entity *entity, s16 deleting) {
+    if (entity != NULL) {
+        entity->vtbl = D_80339D10;
+        if (entity != NULL) {
+            entity->vtbl = D_803301E8;
+            if (entity != NULL) {
+                entity->vtbl = D_8031B858;
+                if (entity != NULL) {
+                    entity->vtbl = D_80316CF0;
+                    entity->x8 = 0;
+                    entity->xc = 0;
                 }
             }
         }
-        if (arg1 > 0) {
-            fn_80268d78(arg0);
+        if (deleting > 0) {
+            fn_80268d78(entity);
         }
     }
-    return arg0;
+    return entity;
 }
