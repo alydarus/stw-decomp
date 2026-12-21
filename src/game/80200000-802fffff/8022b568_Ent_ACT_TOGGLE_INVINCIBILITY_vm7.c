@@ -1,10 +1,19 @@
-/* Ent_TYPE_25_vm7 @ 8022b568  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_TYPE_25_vm7 @ 8022b568  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC vtable 8033acb8: 8022afa8 restores the +34 counter from the table.
+   8022ab4c subtracts the amount or calls 8022ae44, which clears the counter.
+   8022aa94 identifies the +fc getter and the +148 subtraction method. */
 #include "match/ctx.h"
-u8 fn_80066434();
-M2C_UNK fn_8022b634(char *);
 
-void fn_8022b568(char *arg0) {
-    if ((fn_80066434() != 0) && ((u32) M2C_FIELD(arg0, u32 *, 0x34) != 0U)) {
-        fn_8022b634(arg0);
+struct Entity_8033ACB8 {
+    char base[0x34];
+    u32 counter;
+};
+
+u8 fn_80066434(struct Entity_8033ACB8 *);
+void fn_8022b634(struct Entity_8033ACB8 *);
+
+void fn_8022b568(struct Entity_8033ACB8 *entity) {
+    if (fn_80066434(entity) && entity->counter) {
+        fn_8022b634(entity);
     }
 }

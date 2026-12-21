@@ -1,21 +1,44 @@
-/* 80226a78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80226a78 */
+/* 80226a78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80226a78; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8022634c builds CUTSCENE paths and clears +3c. 8022643c decrements +29
+   and sets state 2 for the completed path. 801efa70 allocates the four 0x8000-byte
+   buffers at D_803cc924. 80226694 advances +2a and records each buffer index at +24,
+   returned by 80226548. The preload pass sets +3c to prevent another submission.
+   GC 80226b0c..80226b14 supplies two trailing zeros to 801aed28.
+   801aecb8 dispatches the stored callback with the entity in r6.
+   8022643c consumes four arguments and returns zero. */
 //CPP
 #include "match/ctx.h"
 
+struct Entity_80339BF0 {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void v35();
+    char base[0x14 - 4];
+    char *path[4];
+    u8 bufferIndex[4];
+    u8 count;
+    u8 remaining;
+    u8 nextPath;
+    int state[4];
+    u8 busy;
+};
 
-
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct O { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void v35(); char p4[0x14 - 4]; void *x14[4]; u8 x24[4]; u8 x28; u8 x29; u8 x2a; u8 x2b; int x2c[4]; u8 x3c; };
-extern "C" O *sda_m6518;
-extern "C" O *sda_m6710;
-extern "C" int D_803cc924[];
-extern "C" u8 fn_80066434(O *);
-extern "C" void *fn_802cd3cc(void *);
-extern "C" void fn_801aed28(void *, int, int, void (*)(), O *, int, int);
+extern "C" Entity_80339BF0 *sda_m6518;
+extern "C" Entity_80339BF0 *sda_m6710;
+extern "C" void *D_803cc924[4];
+extern "C" u8 fn_80066434(Entity_80339BF0 *);
+extern "C" u32 fn_802cd3cc(const char *);
+typedef int (*Callback_8022643c)(const char *, int, int, Entity_80339BF0 *);
+extern "C" int fn_801aed28(const char *, void *, int, Callback_8022643c, Entity_80339BF0 *, int, int);
 extern "C" void fn_8007bad8(char *, ...);
-extern "C" void fn_800666ac(O *);
-extern "C" void fn_8022643c();
+extern "C" void fn_800666ac(Entity_80339BF0 *);
+extern "C" int fn_8022643c(const char *, int, int, Entity_80339BF0 *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803085e0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -30,35 +53,39 @@ static const char *earlierText[2] = {
     "DATA\\ENV\\%s\\CUTSCENE\\%s",
     "entity_classes_preload_anim_stream.cpp",
 };
-extern "C" void fn_80226a78(O *o);
-static inline void body(O *o, u32 z) {
-    u8 j;
-    u32 i;
-    sda_m6518 = o;
-    for (i = z; i < 4; i++) {
-        if (o->x29 != 0) {
-            for (j = o->x2a; j < 4; j++) {
-                if (o->x14[j] != 0 && fn_802cd3cc(o->x14[j]) != 0) {
-                    fn_801aed28(o->x14[j], D_803cc924[i], 0x8000, fn_8022643c, o, 0, 0);
-                    fn_8007bad8("Preloading [%s].\n", o->x14[j]);
-                    o->x2c[j] = 1;
-                    o->x2a = j + 1;
-                    o->x24[j] = i;
+
+static inline void preload(Entity_80339BF0 *entity, u32 firstBuffer) {
+    u8 slot;
+    u32 buffer;
+    sda_m6518 = entity;
+    for (buffer = firstBuffer; buffer < 4; buffer++) {
+        if (entity->remaining != 0) {
+            for (slot = entity->nextPath; slot < 4; slot++) {
+                if (entity->path[slot] && fn_802cd3cc(entity->path[slot])) {
+                    fn_801aed28(entity->path[slot], D_803cc924[buffer], 0x8000,
+                                fn_8022643c, entity, 0, 0);
+                    fn_8007bad8("Preloading [%s].\n", entity->path[slot]);
+                    entity->state[slot] = 1;
+                    entity->nextPath = slot + 1;
+                    entity->bufferIndex[slot] = buffer;
                     break;
                 }
             }
         } else {
             sda_m6710 = 0;
-            fn_800666ac(o);
+            fn_800666ac(entity);
         }
     }
-    sda_m6710 = o;
-    o->x3c = 1;
+    sda_m6710 = entity;
+    entity->busy = 1;
 }
-extern "C" void fn_80226a78(O *o) {
-    if (fn_80066434(o)) {
-        if (o->x3c == 0) body(o, 0);
-    } else if (o->x3c != 0) {
-        o->v35();
+
+extern "C" void fn_80226a78(Entity_80339BF0 *entity) {
+    if (fn_80066434(entity)) {
+        if (entity->busy == 0) {
+            preload(entity, 0);
+        }
+    } else if (entity->busy) {
+        entity->v35();
     }
 }

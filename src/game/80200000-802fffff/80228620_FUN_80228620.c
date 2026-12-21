@@ -1,10 +1,29 @@
-/* FUN_80228620 @ 80228620  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80228620 @ 80228620  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8026d4bc passes three words to 80228514. 80228548 resolves the first
+   two as entity IDs via 8006a218 and passes the position and target to the
+   missile launch at 801b8b2c. 80228620 passes +1c to the type switch in 8022430c.
+   8022430c also identifies EffectManager::blasts at +188. */
 #include "match/ctx.h"
-extern s32 sda13_m69c0;
-s32 fn_8022430c(s32, s32, s32, f32);
-M2C_UNK fn_800666e8(char *, char *);
 
-void fn_80228620(char *arg0, s32 arg1) {
-    fn_8022430c(sda13_m69c0 + 0x188, arg1, M2C_FIELD(arg0, s32 *, 0x1C), (10.0f));
-    fn_800666e8(arg0, arg0);
+struct Entity_8033A428 {
+    char base[0x14];
+    int originId;
+    int targetId;
+    int blastType;
+};
+
+struct Vec4;
+struct Blasts { char base[4]; };
+struct EffectManager {
+    char base[0x188];
+    struct Blasts blasts;
+};
+
+extern struct EffectManager *sda13_m69c0;
+void fn_8022430c(void *, const struct Vec4 *, int, f32);
+void fn_800666e8(void *, void *);
+
+void fn_80228620(struct Entity_8033A428 *entity, const struct Vec4 *at) {
+    fn_8022430c(&sda13_m69c0->blasts, at, entity->blastType, 10.0f);
+    fn_800666e8(entity, entity);
 }

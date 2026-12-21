@@ -1,9 +1,18 @@
-/* FUN_8022b664 @ 8022b664  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8022b664 @ 8022b664  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8022b634/8022b664 pass the same pair to 800dc870/800dc820.
+   Both callees iterate count times from firstIndex, passing firstIndex + i
+   to 800dc984/800dc8c0 respectively. */
 #include "match/ctx.h"
+
+struct Entity_8033ACB8 {
+    char base[0x70];
+    s32 firstIndex;
+    u32 count;
+};
+
 extern char sda13_m70d8;
+void fn_800dc820(void *, int, u32);
 
-M2C_UNK fn_800dc820(s32, s32, s32);
-
-void fn_8022b664(char *arg0) {
-    fn_800dc820(((s32)&sda13_m70d8), M2C_FIELD(arg0, s32 *, 0x70), M2C_FIELD(arg0, s32 *, 0x74));
+void fn_8022b664(struct Entity_8033ACB8 *entity) {
+    fn_800dc820(&sda13_m70d8, entity->firstIndex, entity->count);
 }

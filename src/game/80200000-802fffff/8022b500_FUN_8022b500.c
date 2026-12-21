@@ -1,19 +1,48 @@
-/* FUN_8022b500 @ 8022b500  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8022b500 @ 8022b500  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8022b438 passes +a0 to 80180b20 as the Sound that owns the voice.
+   8018109c releases that voice. 8022a518 frees the Sound before calling
+   the base destructor 8022a320.
+   8022b438 also increments the +3ed4 count and stores the 8021d4f4
+   effect index at +3c. 8021d654 removes it from the +1f8 pool.
+   GC 8022b54c decrements the count without a lower bound. */
 #include "match/ctx.h"
-extern s32 sda13_m69c0;
-extern char D_8035B330[];
-s32 fn_8018109c(s32);
-M2C_UNK fn_8021d654(s32, char *);
 
-void fn_8022b500(char *arg0) {
-    u32 temp_r3;
+struct Sound;
+struct Entity_8033ACB8 {
+    char base[0x3c];
+    int effectIndex;
+    char pad[0xa0 - 0x40];
+    struct Sound *sound;
+};
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0xA0);
-    if (temp_r3 != 0U) {
-        fn_8018109c((s32) temp_r3);
+struct EffectPool {
+    int capacity;
+    int count;
+    void *entries;
+    void **items;
+};
+
+struct EffectManager {
+    char base[0x1f8];
+    struct EffectPool effects;
+};
+
+struct EntityManager {
+    char base[0x3ed4];
+    int count;
+};
+
+extern struct EffectManager *sda13_m69c0;
+extern struct EntityManager D_8035B330;
+void fn_8018109c(struct Sound *);
+void fn_8021d654(struct EffectPool *, int *);
+
+void fn_8022b500(struct Entity_8033ACB8 *entity) {
+    if (entity->sound) {
+        fn_8018109c(entity->sound);
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x3C) != -1) {
-        fn_8021d654(sda13_m69c0 + 0x1F8, arg0 + 0x3C);
+    if (entity->effectIndex != -1) {
+        fn_8021d654(&sda13_m69c0->effects, &entity->effectIndex);
     }
-    (*(s32 *)(D_8035B330 + 16084)) = (s32) ((*(s32 *)(D_8035B330 + 16084)) - 1);
+    D_8035B330.count--;
 }

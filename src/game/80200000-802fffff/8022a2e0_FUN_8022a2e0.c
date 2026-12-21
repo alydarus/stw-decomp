@@ -1,9 +1,19 @@
-/* FUN_8022a2e0 @ 8022a2e0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8022a2e0 @ 8022a2e0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8026c08c passes an index and a boolean to 8022a128. 8022a138 restores +14 to +15,
+   which 8022a284 passes to Entity_set_enabled (80066724). 800dc8c0/800dc984 index
+   their table with +18 and clear/set the corresponding entries. */
 #include "match/ctx.h"
+
+typedef struct Entity_8033A968 {
+    char base[0x14];
+    u8 initialEnabled;
+    u8 enabled;
+    s32 tableIndex;
+} Entity_8033A968;
+
 extern char sda13_m70d8;
+void fn_800dc8c0(void *, int);
 
-M2C_UNK fn_800dc8c0(s32, s32);
-
-void fn_8022a2e0(char *arg0) {
-    fn_800dc8c0(((s32)&sda13_m70d8), M2C_FIELD(arg0, s32 *, 0x18));
+void fn_8022a2e0(Entity_8033A968 *entity) {
+    fn_800dc8c0(&sda13_m70d8, entity->tableIndex);
 }
