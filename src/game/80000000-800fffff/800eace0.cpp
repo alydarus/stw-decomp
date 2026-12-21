@@ -1,4 +1,5 @@
-/* 800eace0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800eace0 */
+/* 800eace0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800eace0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Menu entries 48-50 at 8031d160 select 80055d08, 80055c1c and 80055cd4. The middle definition used FUN_ instead of fn_. */
 //CPP
 #include "match/ctx.h"
 
@@ -150,9 +151,9 @@ void fn_8006cfc0(int);
 void fn_800570b0(Keys *);
 void fn_8007d26c(int, int);
 int fn_802c9f14(char *, char *, ...);
-void fn_80055d08(Fighter *);
-void fn_80055c1c(Fighter *);
-void fn_80055cd4(Fighter *);
+void Character_FlamingArrows(Fighter *);
+void Character_Invisible(Fighter *);
+void Character_RagePickup(Fighter *);
 void fn_800ec41c(DebugMenu *);
 void fn_800ec420(DebugMenu *);
 u8 fn_800ebe0c(DebugMenu *, int);
@@ -446,15 +447,15 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         menu->wait = 10;
     }
     if (menu->on[FlamingArrows]) {
-        fn_80055d08(sda13_m7708);
+        Character_FlamingArrows(sda13_m7708);
         menu->wait = 10;
     }
     if (menu->on[Invisible]) {
-        fn_80055c1c(sda13_m7708);
+        Character_Invisible(sda13_m7708);
         menu->wait = 10;
     }
     if (menu->on[RagePickup]) {
-        fn_80055cd4(sda13_m7708);
+        Character_RagePickup(sda13_m7708);
         menu->wait = 10;
     }
     if (item == Easy) {

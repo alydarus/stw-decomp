@@ -1,4 +1,5 @@
-/* shutdown @ 80055648  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* shutdown @ 80055648  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The call on progress +0xd0 branches to 80058a28. Replace the unrelated C++ symbol fd with its C entry point. */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
@@ -7,14 +8,14 @@ struct Q { virtual void a0(); virtual void a1(); virtual void a2(); virtual void
 struct Pp { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32(); virtual void b33(); virtual void b34(); virtual void b35(); virtual void b36(); virtual void b37(); virtual void b38(); virtual void b39(); virtual void b40(); virtual void b41(); virtual void b42(); virtual Q *q(); };
 struct Z { char pad[0x20]; float f; unsigned char flag; char pad2[0xd0 - 0x25]; char sub[4]; };
 struct O { char pad[0xbc]; Z *z; void *c0; char pad2[0x5f0 - 0xc4]; Pp *p; };
-extern void fa(Z *); extern void fb(O *, int); extern void fc(O *); extern void fd(void *); extern void fe(void *);
+extern void fa(Z *); extern void fb(O *, int); extern void fc(O *); extern "C" void Score_update(void *); extern void fe(void *);
 extern void ff(); extern void fg(O *);
 static inline bool chk(Z *z) { bool b = false; if (z->flag) { if (z->f <= 0.0f) b = true; } return b; }
 extern "C" void fn_80055648(O *o) {
     fa(o->z);
     if (chk(o->z)) { fb(o, 1); o->z->flag = 0; }
     fc(o);
-    fd(o->z->sub);
+    Score_update(o->z->sub);
     fe(o->c0);
     if (o->p) { Q *q = o->p->q(); if (q) { q->q160(); ff(); } }
     fg(o);

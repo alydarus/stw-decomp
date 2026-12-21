@@ -1,6 +1,7 @@
-/* fn_800670c0 @ 800670c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_800670c0 @ 800670c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The tick calls 8005c81c on 80358f58. Use the member symbol instead of the undefined fn_8005c81c.
    AI-generated. Scheduler tick: advances the clock by the frame time, drains the command ring (handlers[cmd]->
-   run(arg), or re-queues the command while a tick is running and the game is not paused), runs fn_8005c81c inside
+   run(arg), or re-queues the command while a tick is running and the game is not paused), runs think__16ActiveCharactersFv inside
    the in_tick window, then snapshots the task list into D_8035f280 and calls update() (vtable +0x120) on every
    active task.
    Evidence: ring slots are addressed as add base,i*4 with 0x48/0x1f88 in the displacement = the ring subscript
@@ -62,7 +63,7 @@ extern char D_8038d3c8[], D_80358f58[], D_803d837c[];
 extern Task *D_8035f280[];
 extern "C" {
 u8 fn_800dc374(char *);
-void fn_8005c81c(char *);
+void think__16ActiveCharactersFv(char *);
 void fn_802052c0(char *);
 void fn_800670c0(Scheduler *o);
 }
@@ -90,7 +91,7 @@ void fn_800670c0(Scheduler *o)
         o->tail = t % 2000;
     }
     o->in_tick = 1;
-    fn_8005c81c(D_80358f58);
+    think__16ActiveCharactersFv(D_80358f58);
     o->in_tick = 0;
     static int spare = 0;
     u32 n = 0;

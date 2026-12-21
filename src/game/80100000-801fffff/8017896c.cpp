@@ -1,4 +1,5 @@
-/* 8017896c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017896c */
+/* 8017896c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017896c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Same pickup calls as 800eace0. The definition at 80055c1c used FUN_ instead of the referenced fn_. */
 //CPP
 #include "match/ctx.h"
 
@@ -88,12 +89,12 @@ extern "C" void fn_80159b1c(int, V4 *);
 extern "C" void fn_80204340(char *, int, O *);
 extern "C" void fn_801eda30(XC *, u8);
 extern "C" void fn_80258a8c(O *);
-extern "C" void fn_80055d08(O *);
-extern "C" void fn_80055cd4(O *);
+extern "C" void Character_FlamingArrows(O *);
+extern "C" void Character_RagePickup(O *);
 extern "C" u8 fn_800570d0(XB *);
 extern "C" void fn_8006cfc0(void *);
 extern "C" void fn_800570b0(XB *);
-extern "C" void fn_80055c1c(O *);
+extern "C" void Character_Invisible(O *);
 extern "C" void fn_80055c60(O *);
 extern "C" void fn_80055ca4(O *);
 extern "C" void fn_80055cc4(O *);
@@ -158,12 +159,12 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             xb = o->xbc;
             xb->x2c += T(s->x18);
             if (xb->x2c > 0x1e) xb->x2c = 0x1e;
-            fn_80055d08(o);
+            Character_FlamingArrows(o);
             break;
         }
         case 16:
             fn_80159b1c(0x6a, &o->x14);
-            fn_80055cd4(o);
+            Character_RagePickup(o);
             break;
         case 24:
             fn_80159b1c(0x6d, &o->x14);
@@ -172,7 +173,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             break;
         case 25:
             fn_80159b1c(0x6f, &o->x14);
-            fn_80055c1c(o);
+            Character_Invisible(o);
             break;
         case 26:
             fn_80159b1c(0x70, &o->x14);

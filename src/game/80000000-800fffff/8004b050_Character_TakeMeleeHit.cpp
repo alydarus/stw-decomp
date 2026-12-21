@@ -1,4 +1,5 @@
-/* 8004b050 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeMeleeHit__FP9CharacterP9CharacterPv */
+/* 8004b050 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeMeleeHit__FP9CharacterP9CharacterPv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The call to 8005847c used Score_finisher_streak, but the object defined fn. Use C linkage for both score calls (80058058 and 8005847c). */
 //CPP
 #include "match/ctx.h"
 
@@ -28,7 +29,7 @@ void Rage_apply_to_victim(void *power, Character *c);
 void Character_register_combat_pair(Character *a, Character *b);
 bool attack_comes_from_front(Character *victim, void *pt);
 int character_get_attack_damage(Character *attacker, unsigned short *impact, unsigned char *deny, Character *victim);
-void Score_award(void *score, int a, int dmg, int id, int b, int c, int d);
+extern "C" void fn_80058058(void *score, int a, int dmg, int id, int b, int c, int d);
 int hit_scale_difficulty(Character *victim, Character *attacker, int dmg);
 int hit_resolve_block(Character *victim, Character *attacker, void *pt, int *dmg, bool forced);
 void Tracker_record_event(void *t, int ev);
@@ -45,7 +46,7 @@ void fn_8009f650(Health *h, Character *a);
 void Character_notify_ai_of_hit(Character *v, Character *a, int x);
 void Health_break_shield(Health *h, int x);
 void fn_80051cc4(Character *v, Character *a);
-void Score_finisher_streak(void *score, int exp, int maxhp);
+extern "C" void Score_fatality(void *score, int exp, int maxhp);
 void fn_801cebe0(Character *c);
 bool character_apply_damage_check_death(Character *c, int dmg, Character *by);
 int character_apply_damage_notify(Character *c, int dmg, Character *by, int force);
@@ -149,11 +150,11 @@ ret0:
     if (rump > 1.0f && !front) {
         dmg = (int)((float)dmg * rump);
         if (a == g_player && self->char_type != 0x3f && self->char_type != 0x48)
-            Score_award((char *)a->progress + 0xd0, 0, dmg, 0x2e, 0, 0, -1);
+            fn_80058058((char *)a->progress + 0xd0, 0, dmg, 0x2e, 0, 0, -1);
     }
     if (self->activity.id == 0x20 && front && self->health.attack_state == 2 && a == g_player
         && self->char_type != 0x3f && self->char_type != 0x48)
-        Score_award((char *)a->progress + 0xd0, 0, dmg, 0x2d, 0, 0, -1);
+        fn_80058058((char *)a->progress + 0xd0, 0, dmg, 0x2d, 0, 0, -1);
     if (a->char_type == 0) {
         if (a->anim_id == 0x45 && ((PowerState *)a->power)->rage_mode) forced = true;
         if (a->weapon_kind == 2 && self->char_type != 0x34) forced = true;
@@ -239,7 +240,7 @@ ret0:
         if (!FB(((StatsX *)self->health.stats)->x7b)->b10) return 0;
         if (a->char_type == 0) {
             fn_801cebe0(self);
-            Score_finisher_streak((char *)a->progress + 0xd0, ((StatsX *)self->health.stats)->x76, *(short *)&self->health.stats->max_health);
+            Score_fatality((char *)a->progress + 0xd0, ((StatsX *)self->health.stats)->x76, *(short *)&self->health.stats->max_health);
         }
     }
     goto after_react;

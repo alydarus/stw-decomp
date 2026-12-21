@@ -1,4 +1,5 @@
-/* 8004bd64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004bd64 */
+/* 8004bd64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004bd64; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The DOL calls 8005847c, formerly defined as fn rather than the referenced fn_8005847c. */
 //CPP
 #include "match/ctx.h"
 
@@ -42,7 +43,7 @@ extern "C" {
 u16 fn_80052e80(u16);
 int fn_800468e0(Ch *, u32, Ch *, int);
 u8 fn_8004adf0(Ch *, u32, Ch *);
-void fn_8005847c(int, u8, int);
+void Score_fatality(int, u8, int);
 void fn_8015e46c(Ch *, int, int);
 void fn_801cee08(Ch *);
 void fn_801cef68(Ch *);
@@ -83,7 +84,7 @@ extern "C" void fn_8004bd64(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
     if (c->x31a == 0) {
         killed = true;
         type = fn_80052e80(type);
-        if (type == 10 && src->xc4 == 0) fn_8005847c(src->xbc + 0xd0, c->x310->x76, c->x310->x52);
+        if (type == 10 && src->xc4 == 0) Score_fatality(src->xbc + 0xd0, c->x310->x76, c->x310->x52);
     }
     if (!c->x23a) {
         if (!killed) {
