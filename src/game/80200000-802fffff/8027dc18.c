@@ -1,16 +1,36 @@
-/* 8027dc18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027dc18 */
+/* 8027dc18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027dc18; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Pool layout from its set-up function 8027d904: capacity +4, count +6, an array of 0x54-byte items at +8 and an
+ * array of item pointers at +0xc. The object at +0x10 is set up by 80199fd4 and named Host, with its bank at +0xc,
+ * in the reviewed 80277158. Releases every active item, puts the item pointers back in array order and clears the
+ * count. */
 #include "match/ctx.h"
-typedef unsigned short u16;
-typedef unsigned int u32;
-void fn_8027dfec(void *a, void *b);
-void fn_8027dc18(char *s) {
+
+typedef struct Item {
+    char p0[0x54];
+} Item;
+typedef struct Host {
+    char p0[0xc];
+    char bank[0x10];
+} Host;
+typedef struct Pool {
+    int x0;
+    u16 capacity;
+    u16 count;
+    Item *items;
+    Item **active;
+    Host host;
+} Pool;
+
+void fn_8027dfec(Item *item, Host *host);
+
+void fn_8027dc18(Pool *pool) {
     u16 i;
     u16 k;
-    for (i = 0; i < *(u16 *)(s + 6); i++) {
-        fn_8027dfec((void *)((u32 *)*(char **)(s + 0xc))[i], s + 0x10);
+    for (i = 0; i < pool->count; i++) {
+        fn_8027dfec(pool->active[i], &pool->host);
     }
-    for (k = 0; k < *(u16 *)(s + 4); k++) {
-        ((char **)*(char **)(s + 0xc))[k] = *(char **)(s + 8) + k * 0x54;
+    for (k = 0; k < pool->capacity; k++) {
+        pool->active[k] = &pool->items[k];
     }
-    *(u16 *)(s + 6) = 0;
+    pool->count = 0;
 }

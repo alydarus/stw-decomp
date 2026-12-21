@@ -1,20 +1,45 @@
-/* FUN_8027977c @ 8027977c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) init-loop container dtor */
+/* FUN_8027977c @ 8027977c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) init-loop container dtor; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Pool layout from its set-up function 802798bc: capacity +0, count +4, an array of 0x10-byte items at +0x8 and an
+ * array of item pointers at +0xc; it writes each item's position in the array to the item's first word. The table
+ * sda_m6a54 holds effect handles (80195584 starts an effect and returns its slot, -1 = none; 80193e28 releases a
+ * handle). The item's handle is at +0x8. Releases every active item, then frees both arrays. */
 #include "match/ctx.h"
-extern int sda13_m6a54;
-void fn_80193e28(int, int);
-void fn_80268d78(int);
-void fn_802c2f6c(int, int);
+
+typedef struct Item {
+    s32 index;
+    int x4;
+    s32 handle;
+    int xc;
+} Item;
+typedef struct Pool {
+    s32 capacity;
+    s32 count;
+    Item *items;
+    Item **active;
+} Pool;
+
+extern s32 sda13_m6a54;
+void fn_80193e28(s32 table, s32 *handle);
+void fn_80268d78(void *ptr);
+void fn_802c2f6c(void *array, void (*dtor)(void));
 void fn_80279dec(void);
-#define TAIL \
-    *(int *)(p + 4) = 0; \
-    if (*(u32 *)(p + 8) != 0) { fn_802c2f6c(*(u32 *)(p + 8), (int)fn_80279dec); *(int *)(p + 8) = 0; } \
-    if (*(u32 *)(p + 0xc) != 0) { fn_80268d78(*(u32 *)(p + 0xc)); *(int *)(p + 0xc) = 0; }
-void fn_8027977c(char *p) {
-    char *e; int z = 0; int i;
-    for (i = z; i < *(int *)(p + 4); i++) {
-        e = ((char **)*(char **)(p + 0xc))[i];
-        fn_80193e28(sda13_m6a54, (int)(e + 8));
-        *(int *)(e + 0xc) = z;
+
+void fn_8027977c(Pool *pool) {
+    Item *item;
+    int zero = 0;
+    int i;
+    for (i = zero; i < pool->count; i++) {
+        item = pool->active[i];
+        fn_80193e28(sda13_m6a54, &item->handle);
+        item->xc = zero;
     }
-    TAIL
+    pool->count = 0;
+    if (pool->items != NULL) {
+        fn_802c2f6c(pool->items, fn_80279dec);
+        pool->items = NULL;
+    }
+    if (pool->active != NULL) {
+        fn_80268d78(pool->active);
+        pool->active = NULL;
+    }
 }
