@@ -1,107 +1,113 @@
-/* 80134924 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80134924 */
+/* 80134924 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80134924; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80134b18 consumes type 2 from manager +8. Layout follows MsgSlot
+ * and CombatManager in w6_types.h. GC 8013622c follows the target at +0x5c,
+ * and 80135b74..80135ba0 compares squared distance with the squared radius
+ * to set +0x65 mask 0x10. See 8012b900 for Navigator flags at +0x3c.
+ * On a full ring GC 80134acc..80134adc reports "Failed to find a message"
+ * (pool 802fb4f8 + 0x172), then stores the flag through a null slot. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
-typedef struct Ent {
-    int x0;
-    int x4;
-    u8 free;
-    u8 x9;
+typedef struct MsgSlot {
+    int sender;
+    int arg;
+    u8 is_free;
+    u8 flag;
     char pad[2];
-    int xc;
-    int x10;
-} Ent;
-/* slot pool; o->x28 + 8 (same view as fn_80134b18's Q) */
-typedef struct T {
-    Ent e[10];
-    u32 xc8;
-    int xcc;
+    int type;
+    int listeners;
+} MsgSlot;
+/* The ten slots start at manager +8, as in 80134b18. */
+typedef struct MsgRing {
+    MsgSlot ring[10];
+    u32 posted_types;
+    int pump_mask;
     char padd0[0xd5 - 0xd0];
-    u8 count;
-    s8 next;
-} T;
+    u8 ring_live;
+    s8 ring_write;
+} MsgRing;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct A {
+typedef struct CombatManager {
     char p[8];
-    T t;
-} A;
-typedef struct C { char p[0x3c]; struct F8 x3c; } C;
-typedef struct O {
+    MsgRing messages;
+} CombatManager;
+typedef struct Navigator { char p[0x3c]; struct F8 flags3c; } Navigator;
+typedef struct Steering {
     char p[0x28];
-    A *x28;
-    C *x2c;
+    CombatManager *manager;
+    Navigator *navigator;
     char p30[0x5c - 0x30];
-    void *x5c;
+    void *target;
     char p60[0x65 - 0x60];
-    struct F8 x65;
-} O;
-extern void fn_80134b18(O *);
-extern void fn_8013622c(O *);
-extern void fn_80135100(O *);
+    struct F8 flags65;
+} Steering;
+extern void fn_80134b18(Steering *);
+extern void fn_8013622c(Steering *);
+extern void fn_80135100(Steering *);
 extern char D_802fb4f8[];
 extern void fn_8007bad8(char *, ...);
-extern void fn_8007bb7c(void);
-static inline void rel(T *t) {
+extern int fn_8007bb7c(void);
+static inline void cancel(MsgRing *t) {
     int k;
     for (k = 0; k < 10; k++) {
-        Ent *en = &t->e[k];
-        if (!en->free && en->xc == 0x8000) {
-            en->free = 1;
-            en->xc = 1;
-            en->x9 = 0;
-            t->count--;
+        MsgSlot *en = &t->ring[k];
+        if (!en->is_free && en->type == 0x8000) {
+            en->is_free = 1;
+            en->type = 1;
+            en->flag = 0;
+            t->ring_live--;
             break;
         }
     }
 }
-static inline Ent *alloc(T *t) {
+static inline MsgSlot *allocate(MsgRing *t) {
     s8 k;
-    s8 start = t->next;
+    s8 start = t->ring_write;
     k = start;
     do {
-        Ent *en = &t->e[k];
-        if (en->free) {
-            en->free = 0;
-            en->x9 = 0;
-            en->x10 = 0;
-            en->xc = 0x8000;
-            t->count++;
-            t->next = k + 1;
-            if (t->next == 10) t->next = 0;
+        MsgSlot *en = &t->ring[k];
+        if (en->is_free) {
+            en->is_free = 0;
+            en->flag = 0;
+            en->listeners = 0;
+            en->type = 0x8000;
+            t->ring_live++;
+            t->ring_write = k + 1;
+            if (t->ring_write == 10) t->ring_write = 0;
             return en;
         }
         k++;
         if (k == 10) k = 0;
     } while (k != start);
-    fn_8007bad8(D_802fb4f8 + 0x172); /* "alloc failed" */
+    fn_8007bad8(&D_802fb4f8[0x172]);
     fn_8007bb7c();
     return 0;
 }
-static inline s8 used(T *t) {
-    return (t->xc8 & 2) ? t->count : 0;
+static inline s8 pending(MsgRing *t) {
+    return (t->posted_types & 2) ? t->ring_live : 0;
 }
-void fn_80134924(O *o) {
-    u8 c = o->x2c->x3c.a0;
-    T *t = &o->x28->t;
-    t->xcc = 2;
-    if (used(t)) fn_80134b18(o);
-    if (!c) {
-        if (o->x5c) fn_8013622c(o);
-        if (!o->x65.a6) {
-            u8 c2 = o->x65.a3;
+void fn_80134924(Steering *o) {
+    u8 flag80 = o->navigator->flags3c.a0;
+    MsgRing *t = &o->manager->messages;
+    t->pump_mask = 2;
+    if (pending(t)) fn_80134b18(o);
+    if (!flag80) {
+        if (o->target) fn_8013622c(o);
+        if (!o->flags65.a6) {
+            u8 wasInRange = o->flags65.a3;
             fn_80135100(o);
-            if (o->x65.a3 && !c2) {
-                T *p = &o->x28->t;
-                Ent *en;
-                if (p->xc8 & 0x8000) rel(p);
-                p->xc8 |= 0x8000;
-                en = alloc(p);
-                en->x9 = 1;
+            if (o->flags65.a3 && !wasInRange) {
+                MsgRing *p = &o->manager->messages;
+                MsgSlot *en;
+                if (p->posted_types & 0x8000) cancel(p);
+                p->posted_types |= 0x8000;
+                en = allocate(p);
+                en->flag = 1;
             }
         }
     } else {
-        o->x65.a5 = 0;
+        o->flags65.a5 = 0;
     }
-    o->x65.a6 = 0;
+    o->flags65.a6 = 0;
 }

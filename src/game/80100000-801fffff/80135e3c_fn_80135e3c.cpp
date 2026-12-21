@@ -1,4 +1,7 @@
-/* fn_80135e3c @ 80135e3c  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5) */
+/* fn_80135e3c @ 80135e3c  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8012a564 passes Navigator +0x64 as a point (four components read
+ * at 80022ee4..80022f04). GC 80135b74..80135b80 stores dx*dx + dz*dz at +0x7c
+ * and compares it with the squared radius. This step clears it after 80136654. */
 /* The heading difference is a V4 subtraction returned by value, as the Xbox calls V4::operator- (0x1ad760) on
    +0x2c's vector and the owner's position before fpatan. The target pointer is formed before the random call on both
    builds (GC 80135f40..80135f48, kept in r30; Xbox 0xbc35c..0xbc364, kept in edi), hence the local pos.
@@ -78,20 +81,20 @@ struct Chr_80135e3c {
     }
 };
 
-struct Target_80135e3c {
+struct Navigator_80135e3c {
     char pad0[0x64];
-    V4 x64;
+    V4 point;
 };
 
 struct O_80135e3c {
     char pad0[0x24];
     Chr_80135e3c *owner;
     char pad28[4];
-    Target_80135e3c *x2c;
+    Navigator_80135e3c *navigator;
     char pad30[0x65 - 0x30];
     Bits8 f65;
     char pad66[0x7c - 0x66];
-    f32 x7c;
+    f32 distanceSq;
     char pad80[0xb0 - 0x80];
     s32 state;
 };
@@ -113,11 +116,11 @@ void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other) {
     case 1:
         if (other && other->state30c.m20) {
             if (o->owner->activity.f0.m40) {
-                V4 to = o->x2c->x64 - o->owner->pos;
+                V4 to = o->navigator->point - o->owner->pos;
                 f32 a = (f32)atan2(to.x, to.z);
                 f32 d = wrap(a - o->owner->yaw, 6.2831855f);
                 if (fabsf_ptr(&d) > 1.0461504f) {
-                    const V4 *pos = &o->x2c->x64;
+                    const V4 *pos = &o->navigator->point;
                     FUN_8001fdd8(&o->owner->activity, pos, 0x1a, 0.1f * Rng_float(&sda_m6630));
                 }
             }
@@ -138,5 +141,5 @@ void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other) {
         break;
     }
     FUN_80136654(o);
-    o->x7c = 0.0f;
+    o->distanceSq = 0.0f;
 }

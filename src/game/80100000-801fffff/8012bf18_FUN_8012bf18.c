@@ -1,22 +1,42 @@
-/* FUN_8012bf18 @ 8012bf18  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8012bf18 @ 8012bf18  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a5cf4..800a5d30 and 800a6cf8..800a6d38 increment the owner's +0x5c8 counter
+ * up to BattleStats.missile_skill (+0x67, battlestats_generated.h). GC 8012bebc and
+ * 8012bf18 clear it on a target change. The target's +0x355 counts attackers (8012cb54).
+ * GC 8012bf78 and 8012c1e8 test the timer pointer at +0x10 before a shot. The byte at
+ * +0x15 selects a supplied shot parameter (+0xc) instead of computing it from attackers.
+ * GC 8012cc24 decrements +8 for firing activities. */
 #include "match/ctx.h"
-void fn_8012bf18(char *arg0, char *arg1) {
-    char *temp_r5;
-    char *temp_r6;
 
-    temp_r6 = M2C_FIELD(arg0, char **, 0);
-    if (temp_r6 != arg1) {
-        if (temp_r6 != NULL) {
-            M2C_FIELD(temp_r6, u8 *, 0x355) = (u8) (M2C_FIELD(temp_r6, u8 *, 0x355) - 1);
+typedef struct Character {
+    char p0[0x355];
+    u8 attackers;
+    char p356[0x5c8 - 0x356];
+    u8 missileSkillCount;
+} Character;
+
+typedef struct Shooting {
+    Character *target;
+    Character *owner;
+    int shotCountdown;
+    f32 shotParam;
+    f32 *timer;
+    u8 x14;
+    u8 useShotParam;
+} Shooting;
+
+void fn_8012bf18(Shooting *shooting, Character *target)
+{
+    if (shooting->target != target) {
+        if (shooting->target) {
+            shooting->target->attackers--;
         }
-        M2C_FIELD(arg0, char **, 0) = arg1;
-        temp_r5 = M2C_FIELD(arg0, char **, 0);
-        if (temp_r5 != NULL) {
-            M2C_FIELD(temp_r5, u8 *, 0x355) = (u8) (M2C_FIELD(temp_r5, u8 *, 0x355) + 1);
+        shooting->target = target;
+        if (shooting->target) {
+            shooting->target->attackers++;
         }
-        M2C_FIELD(M2C_FIELD(arg0, char **, 4), s8 *, 0x5C8) = 0;
+        shooting->owner->missileSkillCount = 0;
     }
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (0.0f);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s8 *, 0x15) = 0;
+    shooting->shotParam = 0.0f;
+    shooting->timer = NULL;
+    shooting->useShotParam = 0;
 }

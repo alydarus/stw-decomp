@@ -1,49 +1,81 @@
-/* 80129238 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80129238 */
+/* 80129238 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80129238; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801271a0 identifies the Crowd head and the shared selection at +0x18,
+ * copied to Navigator +0xa0. GC 8012b22c filters the head against the current
+ * target. Character position is +0x14 in w6_types.h. GC 8012aecc and 8012af04
+ * write the same crowd pointers. The registry stride is 0x20. */
 #include "match/ctx.h"
-#include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned int u32;
-typedef struct N { char p0[0x14]; float x, y, z; char p20[0x50c]; struct N *next; } N;
-typedef struct S { N *head; char p4[0x1c]; } S;
-typedef struct T { S *s; u32 n; } T;
-typedef struct Q { char p0[0x14]; float x, y, z; char p20[0x500]; S *x520; } Q;
-typedef struct F { char p0[0x128]; u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 3; } F;
-typedef struct P { char p0[0x24]; Q *q; F *f; N *x2c; char p30[0x70]; S *xa0; } P;
-typedef struct R { char p0[0x18]; S *x18; } R;
-extern T D_803a8674[];
-extern u8 fn_8012b22c(P *, N *, int, int, float);
 
-void fn_80129238(P *p)
+typedef struct Character Character;
+typedef struct Crowd {
+    Character *head;
+    char p4[0x18 - 4];
+    struct Crowd *targetCrowd;
+    char p1c[4];
+} Crowd;
+
+struct Character {
+    char p0[0x14];
+    f32 x, y, z;
+    char p20[0x520 - 0x20];
+    Crowd *crowd;
+    char p524[8];
+    Character *next;
+};
+
+typedef struct CombatManager {
+    char p0[0x128];
+    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1;
+} CombatManager;
+
+typedef struct Navigator {
+    char p0[0x24];
+    Character *owner;
+    CombatManager *manager;
+    Character *target;
+    char p30[0xa0 - 0x30];
+    Crowd *targetCrowd;
+} Navigator;
+
+typedef struct {
+    Crowd *crowds;
+    u32 count;
+} Registry;
+
+extern Registry D_803a8674[];
+extern u8 fn_8012b22c(Navigator *, Character *, int, int, float);
+
+void fn_80129238(Navigator *nav)
 {
-    S *s;
-    S *bs;
-    unsigned int i;
-    N *e;
-    F *f;
-    float best;
-    f = p->f;
-    f->a4 = 1;
-    f->a3 = 0;
+    Crowd *crowd;
+    Crowd *closest;
+    u32 i;
+    Character *member;
+    CombatManager *manager;
+    f32 best;
+
+    manager = nav->manager;
+    manager->b4 = 1;
+    manager->b3 = 0;
     best = 1e30f;
-    bs = 0;
-    for (i = 0; D_803a8674[0].n > i; i += 1) {
-        s = &D_803a8674[0].s[i];
-        if (s == p->q->x520) continue;
-        e = s->head;
-        if (e == 0 || e == p->x2c || !fn_8012b22c(p, e, 1, 1, -1.0f)) continue;
-        for (; e; e = e->next) {
-            float dy, dx, dz, d;
-            dy = p->q->y - e->y;
-            dz = p->q->z - e->z;
-            dx = p->q->x - e->x;
-            d = dx * dx + dy * dy + dz * dz;
-            if (d < best) {
-                best = d;
-                bs = s;
+    closest = NULL;
+    for (i = 0; D_803a8674[0].count > i; i++) {
+        crowd = &D_803a8674[0].crowds[i];
+        if (crowd == nav->owner->crowd) continue;
+        member = crowd->head;
+        if (!member || member == nav->target || !fn_8012b22c(nav, member, 1, 1, -1.0f)) continue;
+        for (; member; member = member->next) {
+            f32 dy, dx, dz, distanceSq;
+            dy = nav->owner->y - member->y;
+            dz = nav->owner->z - member->z;
+            dx = nav->owner->x - member->x;
+            distanceSq = dx * dx + dy * dy + dz * dz;
+            if (distanceSq < best) {
+                best = distanceSq;
+                closest = crowd;
             }
         }
     }
-    p->xa0 = bs;
-    if (p->q->x520) ((R *)p->q->x520)->x18 = bs;
-    p->f->a4 = 0;
+    nav->targetCrowd = closest;
+    if (nav->owner->crowd) nav->owner->crowd->targetCrowd = closest;
+    nav->manager->b4 = 0;
 }

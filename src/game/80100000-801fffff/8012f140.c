@@ -1,33 +1,73 @@
-/* 8012f140 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012f140 */
+/* 8012f140 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012f140; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8012ef50 sets +0x4c from BattleStats.block_up_time, then 8012d4b4
+ * subtracts frame_time. GC 8012e348 timestamps guard requests at +0x64,
+ * tested against now - 0.5 in 8012d4b4. GC 8012de54 compares +0x60 (until)
+ * with now. GC 8012f3d0 accumulates frame_time at +0x58 while state30c bit
+ * 0x10 is set. See w6_types.h for battle_mode_b, Health.mode and block_skill.
+ * GC 8012e348 saves the foe at +0x44. GC 8012e6ac sets +0x70 to the guard mode. */
 #include "match/ctx.h"
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { char p[0x60]; s8 b60; } Q;
-typedef struct { char p[0x310]; Q *x310; char p314[0x34c - 0x314]; int x34c; } T;
-typedef struct { char p[0x2c]; T *x2c; char p30[0x44 - 0x30]; int x44; char p48[4]; float x4c; float x50; char p54[4]; float x58; char p5c[4]; float x60; float f64; char p68[8]; int x70; F8 x74; F8 x75; } O;
+
+typedef struct {
+    u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
+} Bits;
+
+typedef struct {
+    char p0[0x60];
+    s8 block_skill;
+} BattleStats;
+
+typedef struct {
+    char p0[0x310];
+    BattleStats *stats;
+    char p314[0x34c - 0x314];
+    int mode;
+} Character;
+
+typedef struct {
+    char p0[0x2c];
+    Character *owner;
+    char p30[0x44 - 0x30];
+    Character *foe;
+    char p48[4];
+    f32 blockTimeLeft, next_time;
+    char p54[4];
+    f32 elapsed;
+    char p5c[4];
+    f32 until, lastGuardTime;
+    char p68[8];
+    int mode;
+    Bits flags, flags2;
+} Block;
+
 extern float D_80360434[];
 extern char sda_m6630;
 extern float fn_80206100(char *);
-extern void fn_8012dc28(O *);
-void fn_8012f140(O *o) {
-    s8 v;
-    float d;
-    o->x44 = 0;
-    o->x74.a3 = 0;
-    o->x60 = -1.0f;
-    o->x74.a5 = 0;
-    o->x74.a0 = 0;
-    o->f64 = -1.0f;
-    o->x75.a1 = 0;
-    o->x58 = 0.0f;
-    o->x4c = 0.0f;
-    o->x75.a2 = 0;
-    o->x75.a0 = 0;
-    o->x75.a3 = 0;
-    o->x70 = 11;
-    o->f64 = -1.0f;
-    if (o->x2c->x34c == 5) v = 5;
-    else v = o->x2c->x310->b60;
-    if (v >= 0x50) { d = D_80360434[0]; o->x50 = 0.15f + (d + 0.25f * fn_80206100(&sda_m6630)); }
-    else { d = D_80360434[0]; o->x50 = 0.5f + (d + 0.5f * fn_80206100(&sda_m6630)); }
-    fn_8012dc28(o);
+extern void fn_8012dc28(Block *);
+void fn_8012f140(Block *block) {
+    s8 skill;
+    float now;
+    block->foe = 0;
+    block->flags.a3 = 0;
+    block->until = -1.0f;
+    block->flags.a5 = 0;
+    block->flags.a0 = 0;
+    block->lastGuardTime = -1.0f;
+    block->flags2.a1 = 0;
+    block->elapsed = 0.0f;
+    block->blockTimeLeft = 0.0f;
+    block->flags2.a2 = 0;
+    block->flags2.a0 = 0;
+    block->flags2.a3 = 0;
+    block->mode = 11;
+    block->lastGuardTime = -1.0f;
+    if (block->owner->mode == 5) skill = 5;
+    else skill = block->owner->stats->block_skill;
+    if (skill >= 80) {
+        now = D_80360434[0];
+        block->next_time = 0.15f + (now + 0.25f * fn_80206100(&sda_m6630));
+    } else {
+        now = D_80360434[0];
+        block->next_time = 0.5f + (now + 0.5f * fn_80206100(&sda_m6630));
+    }
+    fn_8012dc28(block);
 }

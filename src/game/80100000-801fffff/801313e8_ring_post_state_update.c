@@ -1,32 +1,121 @@
-/* ring_post_state_update @ 801313e8  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* ring_post_state_update @ 801313e8  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* MsgSlot and CombatManager follow w6_types.h. GC 8012a564 and
+ * include/game/combat_note_ring.h show the same cancel and post loop.
+ * Xbox 0x6ebc0 calls cancel at 0x6eb60. Preserve the original full-ring
+ * path: 8007bb7c returns, then GC 80131534..44 stores through a null slot.
+ * GC 80130c50 and 80130bd8 use the same Counter timer, cooldown and kind.
+ * GC 80131538..40 reads CombatManager.char_class for the second word.
+ * The diagnostic is at 802fb158 + 0x172 (80131510..18). */
 #include "match/ctx.h"
-#include "match/B/ringm.h"
+
+typedef struct {
+    int sender, arg;
+    u8 is_free;
+    u8 flag;
+    char pa[2];
+    int type;
+    int listeners;
+} MsgSlot;
+
+typedef struct {
+    MsgSlot slot[10];
+    u32 posted;
+    char pcc[9];
+    u8 live;
+    s8 write;
+} MsgRing;
+
 extern char D_802FB158[];
-struct B4c { char pad[0x4c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B30c { char pad[0x30c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_801313e8(char *p, u8 flag) {
-    char *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
-    ((struct B4c *)p)->a0 = 0;
-    ((struct B4c *)p)->a2 = 0;
+extern void fn_8007bad8(const char *, ...);
+extern s32 debug_flush_stub(void);
+
+typedef struct {
+    char p0[8];
+    MsgRing ring;
+    char pe0[0x100 - 0xe0];
+    int char_class;
+} CombatManager;
+
+typedef struct {
+    char p0[0x30c];
+    u8 : 2, impact : 1;
+} Character;
+
+typedef struct {
+    char p0[0x28];
+    CombatManager *manager;
+    Character *owner;
+    char p30[8];
+    s16 timer;
+    char p3a[0x48 - 0x3a];
+    f32 cooldown;
+    u8 b80 : 1, b40 : 1, b20 : 1;
+    char p4d;
+    u8 kind;
+} Counter;
+
+void fn_801313e8(Counter *counter, u8 flag)
+{
+    CombatManager *manager;
+    MsgRing *ring;
+    MsgSlot *slot;
+    s8 at, first;
+    int k;
+
+    counter->b80 = 0;
+    counter->b20 = 0;
     if (flag) {
-        c = *(char **)(p + 0x28);
-        r_ = (struct Ring *)(c + 8);
-        RING_POST(c, 0x100, D_802FB158 + 0x172, s)
-        *(s32 *)s = 0;
-        *(s32 *)((char *)s + 4) = *(s32 *)(*(char **)(p + 0x28) + 0x100);
-        s->flag = 1;
+        manager = counter->manager;
+        ring = &manager->ring;
+        if (manager->ring.posted & 0x100) {
+            for (k = 0; k < 10; k++) {
+                MsgSlot *old = &ring->slot[k];
+                if (!old->is_free && old->type == 0x100) {
+                    old->is_free = 1;
+                    old->type = 1;
+                    old->flag = 0;
+                    ring->live--;
+                    break;
+                }
+            }
+        }
+        ring->posted |= 0x100;
+        at = ring->write;
+        first = at;
+        do {
+            slot = &ring->slot[at];
+            if (slot->is_free) {
+                slot->is_free = 0;
+                slot->flag = 0;
+                slot->listeners = 0;
+                slot->type = 0x100;
+                ring->live++;
+                ring->write = at + 1;
+                if (ring->write == 10) ring->write = 0;
+                goto found;
+            }
+            at++;
+            if (at == 10) at = 0;
+        } while (at != first);
+        fn_8007bad8(&D_802FB158[0x172]);
+        debug_flush_stub();
+        slot = NULL;
+    found:
+        slot->sender = 0;
+        slot->arg = counter->manager->char_class;
+        slot->flag = 1;
     }
-    if (*(f32 *)(p + 0x48) > 0.0f) {
-        *(s16 *)(p + 0x38) = 0;
-        *(u8 *)(p + 0x4e) = 3;
-    } else if (!((struct B4c *)p)->a0) {
-        *(s16 *)(p + 0x38) = 0;
-        *(u8 *)(p + 0x4e) = 0;
-    } else if (((struct B30c *)*(char **)(p + 0x2c))->a2) {
-        *(s16 *)(p + 0x38) = 0x1f;
-        *(u8 *)(p + 0x4e) = 2;
+    if (counter->cooldown > 0.0f) {
+        counter->timer = 0;
+        counter->kind = 3;
+    } else if (!counter->b80) {
+        counter->timer = 0;
+        counter->kind = 0;
+    } else if (counter->owner->impact) {
+        counter->timer = 31;
+        counter->kind = 2;
     } else {
-        *(s16 *)(p + 0x38) = 0;
-        *(u8 *)(p + 0x4e) = 1;
+        counter->timer = 0;
+        counter->kind = 1;
     }
 }

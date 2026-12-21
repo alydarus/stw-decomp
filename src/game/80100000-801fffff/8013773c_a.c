@@ -1,17 +1,51 @@
-/* a @ 8013773c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* a @ 8013773c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80137784 calls fn_801384cc (formerly labelled ca), which switches to the
+ * slot at +0x7d and applies the weight at +0x68. GC 80138284 also picks a slot
+ * relative to +0xc5. GC 801377d8 uses the clamped value as the XZ step and
+ * reads the owner slot at +0x445 (assigned by 800a13dc). The navigator
+ * at +0x30 and owner at +0x2c are also used by 801374a0. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-typedef struct M { char p[0x445]; unsigned char f; } M;
-typedef struct C { char p[0xc5]; unsigned char b; } C;
-typedef struct T { char p[0x2c]; M *m; C *c; int w34, w38; void *w3c; char q[0x28]; float x68; char r[4]; float x70; char s[8]; unsigned char a0:1,a1:1,a2:1,a3:1,a4:1,a5:1,a6:1,a7:1; unsigned char b7d; } T;
-void ca(T *); void fn_801377d8(T *, float);
-void fn_8013773c(T *t) {
-  float x;
-  if (!t->a6) t->a6 = 1;
-  if (t->w3c) { t->b7d = t->c->b; ca(t); }
-  x = t->x68;
-  if (x > t->x70) x = t->x70;
-  if (x <= 0.1f) x = 1.5f;
-  t->m->f = 1;
-  fn_801377d8(t, x);
+
+typedef struct {
+    char p0[0x445];
+    u8 slot;
+} Character;
+
+typedef struct {
+    char p0[0xc5];
+    u8 slot;
+} Navigator;
+
+typedef struct {
+    char p0[0x2c];
+    Character *owner;
+    Navigator *navigator;
+    char p34[8];
+    void *body;
+    char p40[0x68 - 0x40];
+    f32 weight;
+    char p6c[4];
+    f32 maxWeight;
+    char p74[8];
+    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
+    u8 slot;
+} TacticalModule;
+
+extern void fn_801384cc(TacticalModule *);
+extern void fn_801377d8(TacticalModule *, f32);
+
+void fn_8013773c(TacticalModule *module)
+{
+    f32 step;
+
+    if (!module->b02) module->b02 = 1;
+    if (module->body) {
+        module->slot = module->navigator->slot;
+        fn_801384cc(module);
+    }
+    step = module->weight;
+    if (step > module->maxWeight) step = module->maxWeight;
+    if (step <= 0.1f) step = 1.5f;
+    module->owner->slot = 1;
+    fn_801377d8(module, step);
 }
