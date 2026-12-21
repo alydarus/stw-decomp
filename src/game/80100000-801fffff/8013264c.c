@@ -1,47 +1,92 @@
-/* 8013264c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 8013264c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80131c10 and 80131ab4 give Task fields. See character_generated.h for progress and char_type,
+   GC 80130c50 and 8012e6ac for armour at progress +0x10, battlestats_generated.h for taunt_interval.
+   GC 8012dc28 and 8013123c use the common module halfword at +0x38 as hold. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
-typedef struct U { char p[0x10]; float x10; } U;
-typedef struct T { char p[0xbc]; U *xbc; char pc0[4]; int xc4; } T;
-typedef struct W { char p[0x5f]; u8 x5f; } W;
-typedef struct R { char p[0x310]; W *x310; } R;
-typedef struct O { char p[0x2c]; R *x2c; char p30[8]; u16 x38; char p3a[2]; T *x3c; char p40[0xc]; int x4c; float x50; u16 x54; F8 f56; } O;
+
+typedef struct PlayerProgress {
+    char p0[0x10];
+    f32 armour;
+} PlayerProgress;
+
+typedef struct Character {
+    char p0[0xbc];
+    PlayerProgress *progress;
+    char pc0[4];
+    int char_type;
+} Character;
+
+typedef struct BattleStats {
+    char p0[0x5f];
+    u8 taunt_interval;
+} BattleStats;
+
+typedef struct Owner {
+    char p0[0x310];
+    BattleStats *stats;
+} Owner;
+
+typedef struct Task {
+    char p0[0x2c];
+    Owner *owner;
+    char p30[8];
+    u16 hold;
+    char p3a[2];
+    Character *target;
+    char p40[0xc];
+    int state;
+    f32 timer;
+    u16 wantedAnim;
+    u8 bit7 : 1, bit6 : 1, bit5 : 1, rest : 5;
+} Task;
+
 extern char sda_m6630;
 extern float fn_80206100(void *);
-static inline void set(O *o, int s) {
-    if (o->x4c != s) {
-        o->x4c = s;
-        switch (s) {
+
+static inline void set(Task *task, int state) {
+    if (task->state != state) {
+        task->state = state;
+        switch (state) {
         case 1: {
-            int n = o->x2c->x310->x5f;
-            float r = fn_80206100(&sda_m6630); o->x50 = r * (float)(n >> 1) + (float)((u8)n >> 1);
+            int interval = task->owner->stats->taunt_interval;
+            float random = fn_80206100(&sda_m6630);
+            task->timer = random * (float)(interval >> 1) + (float)((u8)interval >> 1);
+            /* fall through */
         }
         case 0:
-            o->x38 = 1;
-            o->x54 = 0;
-            if (!o->f56.c) o->x4c = 8;
+            task->hold = 1;
+            task->wantedAnim = 0;
+            if (!task->bit5) task->state = 8;
             break;
-        case 2: case 3: case 4: case 5:
-            o->x38 = 0x14;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            task->hold = 0x14;
             break;
         case 6:
-            o->x38 = 0x62;
+            task->hold = 0x62;
             break;
         case 7:
-            o->x38 = 1;
+            task->hold = 1;
             break;
         case 8:
-            o->x38 = 1;
+            task->hold = 1;
             break;
         }
     }
 }
-static inline void body(O *o, int s) {
-    int old = o->x4c;
-    if (old == 6 && o->x3c != 0 && o->x3c->xc4 == 0 && o->x3c->xbc->x10 > 0.0f) return;
-    if (o->x3c == 0) s = 0;
-    if (old != s) set(o, s);
+
+static inline void body(Task *task, int state) {
+    int old = task->state;
+    if (old == 6 && task->target && task->target->char_type == 0 && task->target->progress->armour > 0.0f) {
+        return;
+    }
+    if (!task->target) state = 0;
+    if (old != state) set(task, state);
 }
-static inline void w(O *o, int s) { o->x3c = (T *)s; body(o, s); } void fn(O *o) { w(o, 0); }
+
+void fn(Task *task) {
+    task->target = NULL;
+    body(task, 0);
+}

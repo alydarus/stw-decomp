@@ -1,20 +1,36 @@
-/* FUN_80133ee0 @ 80133ee0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80133ee0 @ 80133ee0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80133f44 consumes the queue at +8. See w6_types.h for CombatManager and GC 80136abc for the module state at +0x38. */
 #include "match/ctx.h"
-M2C_UNK fn_80133f44(char *);
 
-void fn_80133ee0(char *arg0) {
-    u8 var_r0;
-    char *temp_r3;
+typedef struct CombatManager {
+    char p0[0xd0];
+    u32 posted_types;
+    u32 pump_mask;
+    char pd8[5];
+    u8 ring_live;
+} CombatManager;
 
-    temp_r3 = M2C_FIELD(arg0, char **, 0x28);
-    M2C_FIELD(temp_r3, s32 *, 0xD4) = 2;
-    if (M2C_FIELD(temp_r3, s32 *, 0xD0) & 2) {
-        var_r0 = M2C_FIELD(temp_r3, u8 *, 0xDD);
+typedef struct Module {
+    char p0[0x28];
+    CombatManager *manager;
+    char p2c[0x38 - 0x2c];
+    s16 state;
+} Module;
+
+void fn_80133f44(Module *);
+
+void fn_80133ee0(Module *module) {
+    CombatManager *manager = module->manager;
+    u8 live;
+
+    manager->pump_mask = 2;
+    if (manager->posted_types & 2) {
+        live = manager->ring_live;
     } else {
-        var_r0 = 0;
+        live = 0;
     }
-    if ((s8) var_r0 != 0) {
-        fn_80133f44(arg0);
+    if ((s8)live != 0) {
+        fn_80133f44(module);
     }
-    M2C_FIELD(arg0, s16 *, 0x38) = 1;
+    module->state = 1;
 }

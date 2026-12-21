@@ -1,13 +1,18 @@
-/* for_each_next @ 801348c0  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* for_each_next @ 801348c0  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80134900 reads CombatManager.steering (+0x108, w6_types.h) for each node. The traversal follows the link at +4. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-extern char D_80360000[];
-extern s32 sda13_m69a4;
-extern s32 sda13_m6998;
-extern f32 sda13_m7528;
-extern char D_80448BC0[];
-extern char D_803236C8[];
-struct GB { char pad[0x753]; u8 a:1,b:1,c:1,d:1,e:1,f:1,g:1,h:1; };
-//@ 801348c0 for_each_next
-void fn_80134900(char *);
-void fn_801348c0(char **p) { char *q = *p; while (q != NULL) { fn_80134900(q); q = *(char **)(q + 4); } }
+
+typedef struct CombatManager {
+    char p0[4];
+    struct CombatManager *next;
+} CombatManager;
+
+void fn_80134900(CombatManager *);
+
+void fn_801348c0(CombatManager **head) {
+    CombatManager *manager;
+
+    for (manager = *head; manager != NULL; manager = manager->next) {
+        fn_80134900(manager);
+    }
+}

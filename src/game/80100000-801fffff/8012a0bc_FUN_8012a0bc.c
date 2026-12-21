@@ -1,5 +1,8 @@
-/* FUN_8012a0bc @ 8012a0bc  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5, GLM-5.3-Flash)
-   Clean rewrite of a machine-tuned match. Xbox partner 0xc6210. Turns the angle at +0x50 of the object at +0x2c into an
+/* FUN_8012a0bc @ 8012a0bc  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5, GLM-5.3-Flash); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8012b22c gives Navigator.target (+0x2c). GC 801265e4 stores the owner's yaw sector at +0xc6,
+   8012f3d0 reads the direction octant at +0xc5, and character_generated.h names yaw (+0x50).
+   GC 8012a308..8012a324 tests for a difference of four octants and writes mask 0x08. */
+/* Clean rewrite of a machine-tuned match. Xbox partner 0xc6210. Turns the angle at +0x50 of the object at +0x2c into an
    octant (+0xc4) and the direction v into another (+0xc5), sets flag 0x08 of +0x74 when +0xc6 is the octant opposite to
    +0xc5, and stores the distance between the two octants, 0..4, at +0xc7.
    - octant() is copied from the published 800a1898. The Xbox build has it as one function, 0xa0550, with five callers,
@@ -8,21 +11,20 @@
      const V3 * the x load is scheduled before the 0.0f constant (8012a1bc..8012a1c0).
    - The Xbox compares +0xc6 (its 0xd2) with the opposite octant in this operand order (0xc62aa, 0xc62c3).
    - The angle is reduced by wrap() of include/game/inl_shared.h (8012a0c0..8012a130).
-   - Fields are named by offset. Octant limits are pi/8, 3pi/8, 5pi/8 and 7pi/8. */
+   - Octant limits are pi/8, 3pi/8, 5pi/8 and 7pi/8. */
 #include "include/game/inl_shared.h"
 typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 x, y, z; } V3;
-typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF8; /* b0 = 0x80 */
-typedef struct { char p0[0x50]; f32 x50; } Q;
+typedef struct { char p0[0x50]; f32 yaw; } Character;
 typedef struct {
     char p0[0x2c];
-    Q *x2c;
+    Character *target;
     char p30[0x74 - 0x30];
-    BF8 x74;
+    u8 : 4, facingOpposite : 1, : 3;
     char p75[0xc4 - 0x75];
-    u8 xc4, xc5, xc6, xc7;
-} T;
+    u8 targetOctant, directionOctant, ownerOctant, octantDistance;
+} Navigator;
 
 #define TAN_22_5 0.41421357f
 #define TAN_67_5 2.4142134f
@@ -81,9 +83,9 @@ static inline int octant(V3 *p)
     return oct;
 }
 
-void FUN_8012a0bc(T *t, V3 *v)
+void FUN_8012a0bc(Navigator *nav, V3 *v)
 {
-    f32 angle = wrap(t->x2c->x50, 6.2831855f);
+    f32 angle = wrap(nav->target->yaw, 6.2831855f);
     u8 oct;
     if (angle < -0.3926991f) {
         angle += 3.1415927f;
@@ -100,9 +102,9 @@ void FUN_8012a0bc(T *t, V3 *v)
     } else if (angle >= 0.3926991f) {
         oct |= 1;
     }
-    t->xc4 = oct;
-    t->xc5 = octant(v);
-    t->x74.b4 = t->xc6 == ((t->xc5 + 4) & 7);
-    t->xc7 = (t->xc5 - t->xc4) & 7;
-    if (t->xc7 > 4) t->xc7 = 8 - t->xc7;
+    nav->targetOctant = oct;
+    nav->directionOctant = octant(v);
+    nav->facingOpposite = nav->ownerOctant == ((nav->directionOctant + 4) & 7);
+    nav->octantDistance = (nav->directionOctant - nav->targetOctant) & 7;
+    if (nav->octantDistance > 4) nav->octantDistance = 8 - nav->octantDistance;
 }

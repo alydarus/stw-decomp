@@ -1,7 +1,7 @@
-/* 8012c4a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP1RP1Wii */
+/* 8012c4a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP1RP1Wii; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* CombatManager.ranged_helper (+0x10c) follows w6_types.h. GC 8012cb54 gives Shooting.target, owner and shots.
+   GC 8012c1e8 reads the same signed missile_rof byte (battlestats_generated.h) for the next shot count. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -24,13 +24,46 @@ extern float sda_m8000;
 struct Pool { char buf[0x81c]; int used;
     void *Alloc(int n) { int o = used; used += n; if (used >= 0x81c) { fn_8007bad8("Fatal Error - out of character memory pool data: this character type needs at least %d\n", used); return 0; } return buf + o; } };
 inline void *operator new(size_t n, Pool *p) { return p->Alloc(n); }
-struct T6 { char p[0x6a]; signed char b6a; };
-struct W { char p[0x310]; T6 *x310; char q[0x620 - 0x314]; Pool pool; };
+struct BattleStats {
+    char p0[0x6a];
+    signed char missile_rof;
+};
+struct W {
+    char p0[0x310];
+    BattleStats *stats;
+    char p314[0x620 - 0x314];
+    Pool pool;
+};
 struct Q;
-struct R { char p[0x10c]; Q *x10c; char q[0x128 - 0x110]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
-struct Q { int x0; W *x4; int x8; char pc[8]; u8 b14, b15, b16;
-    virtual ~Q(); int x1c;
-    Q(W *w) { x4 = w; x0 = 0; float f = 0.1f * (float)x4->x310->b6a; if (f > 0.0f) x8 = fn_80206120(&sda_m6630, (int)(sda_m8000 * f)) + 1; else x8 = 0; b15 = 0; b14 = 0; b16 = 0; } };
+struct R {
+    char p0[0x10c];
+    Q *ranged_helper;
+    char p110[0x128 - 0x110];
+    u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1;
+};
+struct Q {
+    W *target;
+    W *owner;
+    int shots;
+    char pc[8];
+    u8 b14, b15, b16;
+    virtual ~Q();
+    int x1c;
+
+    Q(W *w) {
+        owner = w;
+        target = 0;
+        float rate = 0.1f * (float)owner->stats->missile_rof;
+        if (rate > 0.0f) {
+            shots = fn_80206120(&sda_m6630, (int)(sda_m8000 * rate)) + 1;
+        } else {
+            shots = 0;
+        }
+        b15 = 0;
+        b14 = 0;
+        b16 = 0;
+    }
+};
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { F x8; int xc; F x10, x14, x18; int x1c; M() { x8 = f80; xc = 0; x10 = f60; x14 = f40; x18 = f20; x1c = 0x16; } };
 struct B_8031ccf0 : A_8031cd00, M {
@@ -41,6 +74,6 @@ struct B_8031ccf0 : A_8031cd00, M {
 struct D_80323498 : B_8031ccf0 { int x44; u8 b48; D_80323498(R *a, W *b, int c, int d); virtual ~D_80323498(); };
 D_80323498::D_80323498(R *a, W *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     b48 = 0;
-    x28->x10c = new (&x2c->pool) Q(x2c);
+    x28->ranged_helper = new (&x2c->pool) Q(x2c);
     x28->c6 = 1;
 }
