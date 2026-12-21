@@ -1,4 +1,4 @@
-/* __sinit_b_80242060_cpp @ 80242060  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5, revised by GPT-6.2 Astra)
+/* __sinit_b_80242060_cpp @ 80242060  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5, revised by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Static initialiser of one C++ unit. Structural twin: 80293d74 (clean): the same two small-data shorts, 5:5:5:1 colour
  * table and 4x4 matrix. Here they are file statics in .bss, so one base register reaches the matrix (+0x0), the colour
  * table (+0x40) and the unit's vectors (+0x4c onwards). The vectors are built in place by V4(x, y, z), so their w is not
@@ -6,6 +6,7 @@
  * The matrix and the vectors 0x80448254, 0x80448264, 0x804482d4, 0x804482e4 and 0x804482f4 are addressed directly by
  * other functions of the unit (for example fn_8023f574, fn_80240688, fn_802407b8, FUN_80240d68), as is the destination at 0x804482a4 in FUN_80240d68, so they have external
  * linkage; the other statics stay file-local. */
+/* 80134670 initializes steering +0x78 to 1. 80135100 passes move_mode == 1 to 800ecdbc. */
 #include "match/ctx.h"
 
 struct U16Obj {
@@ -64,7 +65,7 @@ V4 D_804482d4(0.0f, 0.0f, 0.0f);
 V4 D_804482e4(0.0f, 0.0f, 0.0f);
 V4 D_804482f4(0.0f, 0.0f, 0.0f);
 
-/* FUN_8023f624 @ 8023f624  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build)
+/* FUN_8023f624 @ 8023f624  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Constructor of a game module: base constructor 8018c5c4 with id 0x17 and three callbacks, vtable 0x8033d5b8, the
  * fields at +0x120..+0x12f, the unit's flag byte, mode_set(4), x34->x78 = 0, then one unit vector is set to
  *   (D_80448244 - D_80448234) * k + D_80448234
@@ -76,27 +77,30 @@ V4 D_804482f4(0.0f, 0.0f, 0.0f);
  * ORIGINAL READS UNSET VALUE: the three-float V4 constructor never sets w, so the w stored into D_80448274 (8023f724)
  * comes from a register that is never written; the Xbox does the same (0x1ad720 writes three lanes, 0x1ad6f0 copies
  * four). Fix for a PC port: set w.
+  next_time, reach, state, count: 80241658 sets next_time from the clock and adds to count, 802413b4 multiplies the grid
+ * size by reach, 80241af4 switches on state. owner: the Character; +0x338 lies in its Health (+0x310, health_generated.h).
  * The base constructor takes the same storage. The store at 8023f688 installs the derived table at +0. */
 struct Flags12f {
     u8 hi : 3;
     u8 b3 : 1; /* mask 0x10 */
     u8 lo : 4;
 };
-struct S2c { char p0[0x338]; f32 x338; };
-struct S34 { char p0[0x78]; int x78; };
+struct Health { char p0[0x28]; f32 x28; };
+struct Character { char p0[0x310]; Health health; };
+struct SteeringHelper { char p0[0x78]; int move_mode; };
 struct O {
     void *vt;
     char p4[0x28];
-    S2c *x2c;
+    Character *owner;
     char p30[4];
-    S34 *x34;
+    SteeringHelper *steering;
     char p38[0x120 - 0x38];
-    f32 x120;
-    f32 x124;
-    int x128;
-    u8 x12c;
+    f32 next_time;
+    f32 reach;
+    int state;
+    u8 count;
     char p12d[2];
-    Flags12f x12f;
+    Flags12f flags;
 };
 struct G8038f4f4 {
     char p0[0x1390e];
@@ -121,18 +125,18 @@ void mode_set(O *o, u32 mode);
 extern "C" O *FUN_8023f624(O *o, int a, int b, int c, int d) {
     ModuleBaseCtor_8018c5c4(o, a, b, c, d, 0x17, FUN_80242040, FUN_80242020, FUN_80242000, 0, 0);
     o->vt = D_8033d5b8;
-    o->x120 = 0.0f;
-    o->x124 = 8.0f;
-    o->x128 = 0;
-    o->x12c = 0;
-    o->x12f.b3 = 0;
+    o->next_time = 0.0f;
+    o->reach = 8.0f;
+    o->state = 0;
+    o->count = 0;
+    o->flags.b3 = 0;
     sda_m638a = 1;
     mode_set(o, 4);
-    o->x34->x78 = 0;
+    o->steering->move_mode = 0;
     D_80448274 = (D_80448244 - D_80448234) * sda_m7c1c + D_80448234;
     D_8038f4f4.x1390e = 0x1e;
     D_8038f4f4.x13912 = 0x12c;
     D_8038f4f4.x13910 = 0x64;
-    o->x2c->x338 = 4.0f;
+    o->owner->health.x28 = 4.0f;
     return o;
 }

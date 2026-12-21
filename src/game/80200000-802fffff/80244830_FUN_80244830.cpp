@@ -1,4 +1,4 @@
-/* FUN_80244830 @ 80244830  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and corrected by GPT-6.2 Astra)
+/* FUN_80244830 @ 80244830  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and corrected by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Xbox 0x391b0 constructs xyz with 0x1ad190, scales with 0x1ad7a0, adds with 0x1ad260, subtracts with
    0x1ad760 and assigns with 0x1ad6f0 (four lanes copied and returned by value). GC 0x80244a38/0x80244a74
    store the unwritten f28. At 0x393e2 Xbox reloads the packed word as float; 0x392e4 sign-extends the low half.
@@ -6,6 +6,9 @@
    input and output handles. GC 0x80244b10/0x80244b34/0x80244b3c apply the +0x143 displacement.
    GC 0x80243cc8 sets the object stride to 0x2c0. 0x80244f20..0x80244f28 constructs eight particles of
    0x20 bytes, and 0x802446ac..0x802446bc fills the sixteen handles. Arguments follow Xbox 0x391b0. */
+/* Item of the "dirt plume" effect (type 0x18 in 80193aec; the files are dirt_plume_*.dat, 80243b78).
+   count and live: set when the plume starts; live drops with each particle that ends. tab: the quad handles of 80244524.
+   directions: each is scaled by the growth of the quad and added to its position. */
 #include "refs/tp/libs/dolphin/include/dolphin/gx/GXStruct.h"
 
 struct V3 {
@@ -36,13 +39,13 @@ struct E {
 struct O { V4 v; s16 h10; s16 h12; char p14; u8 b15; char p16[2]; f32 x18; f32 x1c; };
 struct O_80244830 {
     char p0[8];
-    u32 x8;
-    u32 xc;
+    u32 count;
+    u32 live;
     char p10[4];
     O p[8];
     E *tab[16];
     char p154[0x180 - 0x154];
-    V4 *x180;
+    V4 *directions;
     char p184[0x2c0 - 0x184];
 };
 
@@ -57,9 +60,9 @@ extern "C" u8 FUN_80244830(O_80244830 *o, f32 f, f32 t, u8 flag) {
     E *d;
     O *p;
     V4 acc(0.0f, 0.0f, 0.0f);
-    int left = o->xc;
+    int left = o->live;
     int i;
-    for (i = 0; i < o->x8 && left != 0; i++) {
+    for (i = 0; i < o->count && left != 0; i++) {
         s = o->tab[i];
         Vtx *v = &s->base->v[s->h];
         if (v->w.i != 0xffffffff) {
@@ -78,7 +81,7 @@ extern "C" u8 FUN_80244830(O_80244830 *o, f32 f, f32 t, u8 flag) {
                     int r = fn_80244bf4(p);
                     f32 k = 0.005f * (s16)r;
                     if (!late) {
-                        acc += o->x180[i] * k;
+                        acc += o->directions[i] * k;
                         s->base->v[s->h].pos += acc;
                         p->v = V4(0.0f, 0.0f, 0.0f);
                     } else {
@@ -97,11 +100,11 @@ extern "C" u8 FUN_80244830(O_80244830 *o, f32 f, f32 t, u8 flag) {
                 } else {
                     s->base->v[s->h].w.i = 0xffffffff;
                     d->base->v[d->h].w.i = 0xffffffff;
-                    o->xc--;
+                    o->live--;
                 }
             }
         }
     }
-    if (o->xc != 0) return 1;
+    if (o->live != 0) return 1;
     return 0;
 }

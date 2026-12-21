@@ -1,17 +1,13 @@
-/* 80242efc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func update__1OFfUc */
+/* 80242efc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func update__1OFfUc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
-#include "match/ctx.h"
-/* Smoke/dust trail emitter update (same TU as the exact 80242af8 O::fn / 80243918 O::init):
+/* Item of the effect 80193aec calls "minataur snort" (type 0x1b). alpha_step and size_step with the fractions kept in
+   alpha_rest and size_rest: added by 802435e4 and 80243598. drag goes from start_drag to 1 in 80243634.
+   Snort emitter update (initialized by 80242af8 and 80242c2c):
    1) move every live particle by vel*dt, keep it above the ground (half its size), age it, fade/grow it;
    2) when spawning is on, every frame emit two new particles from the owner's bone, fanned left/right
       and jittered by a random yaw. Returns whether any particle is still alive. */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef float f32;
 struct V4 { f32 x, y, z, w; };
 union UF { u32 i; f32 f; };
 struct C4 { u8 r, g, b, a; };
@@ -28,11 +24,10 @@ struct Sk { char p0[4]; int n; char p8[0x624 - 8]; u8 def; char p625[5]; u8 cur;
 struct Own { char p0[0x188]; Sk *sk; M44 *mtx; };
 struct Part {
     V4 vel;                 /* 0x00 */
-    f32 x10, x14;
+    f32 drag, start_drag;
     int life, left;         /* 0x18, 0x1c */
-    f32 x20, x24, x28, x2c;
+    f32 alpha_step, alpha_rest, size_step, size_rest;
 };
-struct O;
 struct O {
     int timer;              /* 0x00 */
     int x4;
@@ -40,7 +35,7 @@ struct O {
     u16 size0, size1;       /* 0x0c, 0x0e */
     f32 speed;              /* 0x10 */
     int life;               /* 0x14 */
-    f32 x18;
+    f32 drag;
     u8 off;                 /* 0x1c */
     char p1d[0x34 - 0x1d];
     Spr *spr[0x80];         /* 0x34 */
@@ -218,11 +213,11 @@ u8 O::update(f32 dt, u8 spawn)
                 q->vel.w = v.w; /* ORIGINAL READS UNSET VALUE: v.w never written (DOL lfs f0, 0x60(r1)); fix for PC port */
                 q->life = lf;
                 q->left = lf;
-                q->x20 = da;
-                q->x24 = 0.0f;
-                q->x28 = ds;
-                q->x2c = 0.0f;
-                q->x10 = q->x14 = x18;
+                q->alpha_step = da;
+                q->alpha_rest = 0.0f;
+                q->size_step = ds;
+                q->size_rest = 0.0f;
+                q->drag = q->start_drag = drag;
                 u.i = size0;
                 u.i = u.i | (u.i << 16);
                 c = (u8 *)s->b + (s->idx << 2);

@@ -1,27 +1,24 @@
-/* 80245d98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80245d98 */
+/* 80245d98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80245d98; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* Item of the effect 80193aec calls "character breath" (type 0x1a). life and drag: the settings 80195414 fills; 80246318
+   multiplies the velocity of a particle by drag. random_byte: a random byte for each quad. */
 #include "match/ctx.h"
 
 /* Steps a trail of 16 sprites: moves and fades the live ones, then starts the next one when the timer runs out.
    Parts() returns the particle array; it is used for the walk over all 16 and for the new particle. Our reading: the DOL
    makes the entry address in two steps on one register (add r24 at 0x80245e48, addi r24,r24,0x6c at 0x80245e6c); with
    &e->part[i] written in place they are two registers. The names are ours. */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
-typedef float f32;
-typedef unsigned int u32;
 struct Col { u8 r, g, b, a; };
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
-struct Pd { V4 pos[16]; Col c0[16]; Col c1[16]; u8 x180[16]; };
+struct Pd { V4 pos[16]; Col c0[16]; Col c1[16]; u8 random_byte[16]; };
 struct Buf { Pd *d; char p4[2]; u16 idx; };
-struct Part { V4 vel; f32 x10; u32 life; int cnt; f32 da; f32 a; f32 dk; f32 k; };
+struct Part { V4 vel; f32 drag; u32 life; int cnt; f32 da; f32 a; f32 dk; f32 k; };
 struct Mtx { char p[0x180]; f32 m[3][4]; };
 struct Obj { char p[0x18c]; Mtx *mtx; };
 struct Rng { int a; };
-struct E { f32 timer; char p4[4]; Obj *obj; u16 xc, xe; f32 scale; int x14; f32 x18; Col col; u8 stop; char p21[0x2c - 0x21];
+struct E { f32 timer; char p4[4]; Obj *obj; u16 xc, xe; f32 scale; int life; f32 drag; Col col; u8 stop; char p21[0x2c - 0x21];
     Buf *buf[16]; Part part[16]; char p32c[0x360 - 0x32c]; int live; u32 next; };
 extern "C" f32 sda13_m7528;
 extern "C" Rng sda13_m6630;
@@ -110,7 +107,7 @@ int fn_80245d98(E *e, u8 full, f32 dt)
                 }
                 r = fn_80206100(&sda13_m6630);
                 r = sda2_m3598 * r + sda2_m359c;
-                life = (int)(e->x14 * r);
+                life = (int)(e->life * r);
                 inv = sda2_m35b4 / life;
                 da = -(f32)e->col.a * inv;
                 dk = inv * (e->xe - e->xc);
@@ -137,7 +134,7 @@ int fn_80245d98(E *e, u8 full, f32 dt)
                 q->a = sda2_m35b8;
                 q->dk = dk;
                 q->k = sda2_m35b8;
-                q->x10 = e->x18;
+                q->drag = e->drag;
                 k2 = e->xc;
                 k2 |= k2 << 16;
                 {
@@ -154,7 +151,7 @@ int fn_80245d98(E *e, u8 full, f32 dt)
                     v->z = tz;
                 }
                 ((f32 *)&b->d->pos[b->idx])[3] = *(f32 *)&k2;
-                b->d->x180[b->idx] = fn_80206140(&sda13_m6630, 0, 0xff);
+                b->d->random_byte[b->idx] = fn_80206140(&sda13_m6630, 0, 0xff);
                 if (++e->next >= 16) {
                     e->next = 0;
                 }
