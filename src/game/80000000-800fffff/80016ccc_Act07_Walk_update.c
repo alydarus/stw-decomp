@@ -1,7 +1,10 @@
-/* Act07_Walk_update @ 80016ccc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Act07_Walk_update @ 80016ccc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: class table 0x803118e0 of Act07_Walk_dtor (8001be78), id 7; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slot 0xb, played by the constructor 80016b14, is COMMON\WALK. */
 #include "match/ctx.h"
-M2C_UNK fn_800436a0(s32, M2C_UNK, f32);
+struct Character;
+struct Activity { int flags; struct Character *owner; };
+void fn_800436a0(struct Character *, u8, f32);    /* prototype as in the matched 80018c14 */
 
-void fn_80016ccc(void *arg0) {
-    fn_800436a0(M2C_FIELD(arg0, s32 *, 4), 0, (0.0f));
+void Act07_Walk_update(struct Activity *activity) {
+    fn_800436a0(activity->owner, 0, 0.0f);
 }

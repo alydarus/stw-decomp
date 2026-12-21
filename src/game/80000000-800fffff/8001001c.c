@@ -1,9 +1,10 @@
-/* 8001001c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001001c */
+/* 8001001c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001001c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Field names as in the matched siblings 80017ab8 and 80013e30 (pos, yaw, yawChanged, targetPos, targetAngle, targetDelta, stats->turnRate). */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x10]; float x10; } S;
-typedef struct { char p[0x50]; float x50; char p54[0x1c4 - 0x54]; u8 x1c4; char p1c5[0x310 - 0x1c5]; S *x310; } A;
-typedef struct { char p[4]; A *x4; } O;
+typedef struct { char p[0x10]; float turnRate; } S;
+typedef struct { char p[0x50]; float yaw; char p54[0x1c4 - 0x54]; u8 yawChanged; char p1c5[0x310 - 0x1c5]; S *stats; } A;
+typedef struct { char p[4]; A *owner; } O;
 extern float D_80360434[];
 extern float fn_80012ad0(float *);
 static inline int rndi(float q) {
@@ -13,9 +14,9 @@ static inline int rndi(float q) {
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 u8 fn_8001001c(O *o, float t) {
     u8 r = 0;
-    float cur = o->x4->x50;
-    float d = wrap(t - o->x4->x50, 6.2831855f);
-    float step = o->x4->x310->x10 * D_80360434[1];
+    float cur = o->owner->yaw;
+    float d = wrap(t - o->owner->yaw, 6.2831855f);
+    float step = o->owner->stats->turnRate * D_80360434[1];
     if (fn_80012ad0(&d) > step) {
         if (d > step) cur += step;
         else if (d < -step) cur -= step;
@@ -25,9 +26,9 @@ u8 fn_8001001c(O *o, float t) {
     }
     cur = wrap(cur, 6.2831855f);
     {
-        A *a = o->x4;
-        if (a->x50 != cur) a->x1c4 = 1;
-        a->x50 = cur;
+        A *a = o->owner;
+        if (a->yaw != cur) a->yawChanged = 1;
+        a->yaw = cur;
     }
     return r;
 }

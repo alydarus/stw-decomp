@@ -1,9 +1,23 @@
-/* Activities_StartFallLand @ 8001eba0  EXACT GC/2.7 -O4,s -str pool (gen:start) */
+/* Activities_StartFallLand @ 8001eba0  EXACT GC/2.7 -O4,s -str pool (gen:start); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * The slot layout is the one of the matched siblings 8001ee8c, 8001ef08 and 8001f080: the activity is built in place, and the owner at +0x80 is the character every activity constructor stores at +4. */
 #include "match/ctx.h"
-struct B { int a, b, c; };
-struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; int x80; };
-extern "C" void fn_80014214(T *, int, int, int, int, int);
-extern "C" void fn_8001eba0(T *t, int p1, int p2, int p3) {
-    if (t) t->d0(1);
-    if (t) fn_80014214(t, t->x80, 0, p1, p2, p3);
+
+typedef unsigned char u8;
+typedef float f32;
+struct Character;
+struct V4;
+struct X;
+struct Activity {
+    int flags;
+    Character *owner;
+    int id;
+    virtual ~Activity();
+    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
+};
+struct ActivitySlot { char storage[0x80]; Character *owner; };
+inline void *operator new(unsigned long, void *place) { return place; }
+struct Activity_80014214 : Activity { Activity_80014214(Character *, int, X *, int, V4 *); virtual ~Activity_80014214(); };    /* constructor 0x80014214 */
+extern "C" void fn_8001eba0(ActivitySlot *slot, X *p1, int p2, V4 *p3) {
+    delete (Activity *)slot->storage;
+    new (slot->storage) Activity_80014214(slot->owner, 0, p1, p2, p3);
 }
