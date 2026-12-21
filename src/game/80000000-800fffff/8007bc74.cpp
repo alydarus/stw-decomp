@@ -1,4 +1,4 @@
-/* 8007bc74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007bc74__FiPCce */
+/* 8007bc74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007bc74__FiPCce; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -13,7 +13,7 @@ extern W *sda_m7478;
 extern char D_802f33c8[];
 extern char *D_80317ff8[];
 extern int fn_802c9ff4(char *, const char *, va_list);
-extern void fn_802c8628(char *, W *);
+extern "C" int fputs(const char *, W *);
 extern void fn_802c90dc(W *);
 extern void fn_80296a30(const char *, ...);
 extern char *fn_802cd05c(char *, char *);
@@ -44,7 +44,7 @@ int fn_8007bc74(int a, const char *fmt, ...)
   buf = D_802f23c8;
   fn_802c9ff4(buf.c, fmt, ap);
   if (sda_m7478 && (int)sda_m7478->b0a == 0) {
-    fn_802c8628(buf.c, sda_m7478);
+    fputs(buf.c, sda_m7478);
     fn_802c90dc(sda_m7478);
   }
   d = buf.c;
