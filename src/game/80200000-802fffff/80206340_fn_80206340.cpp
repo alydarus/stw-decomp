@@ -1,4 +1,5 @@
-/* fn_80206340 @ 80206340  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra) */
+/* fn_80206340 @ 80206340  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra); polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* Character::flags234 (+0x234, bit7 = airborne) from include/include/character_generated.h. */
 /* Xbox 0x96cb2 calls the owner's predicate at 0x96bd0; GC 8020634c..80206404 tests the same 22 activity IDs. */
 /* Named IDs come from Activities_Start* constructors writing activity+8, including GC 800aed50, 800ad89c, 800832ac and 801c7f74. */
 /* Position: GC 80049d30 returns actor+0x58; 80206444 passes that address through 80020ddc to X/Z reads in 800aeed8/800aeee0. */
@@ -46,7 +47,7 @@ struct Actor {
     char p0[0x58];
     Vec3 pos;
     char p64[0x234 - 0x64];
-    Flags x234;
+    Flags flags234;
     char p235[0x24c - 0x235];
     ActivitySlot activity;
     const Vec3 *GetPosition() const { return &pos; }
@@ -92,7 +93,7 @@ extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *, int, int);
 
 extern "C" void fn_80206340(O *o) {
     if (o->excluded()) return;
-    if (o->actor->x234.b7) {
+    if (o->actor->flags234.b7) {
         o->actor->activity.start();
         fn_80020ddc(&o->actor->activity, o->actor->GetPosition());
     } else {

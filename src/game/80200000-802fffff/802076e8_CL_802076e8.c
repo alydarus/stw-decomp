@@ -1,4 +1,7 @@
-/* CL_802076e8 @ 802076e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* CL_802076e8 @ 802076e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* Vtable 0x80338364 slot 83: copies name buffer at +0x5c (populated via strcpy from the virtual call at GC 802076c4),
+   appends "_mark" and looks up the entity via 8006a260. strcpy @ 0x802cd314, strcat @ 0x802cd2a4 (data/functions.csv). */
+/* GC 80207700 and 80207714 copy and append without bounds checks into the stack buffer. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_80306038[] = {
@@ -23,13 +26,18 @@ static const char *const pre_80306038[] = {
 "_mark"
 };
 
+typedef struct O80338364 {
+    char p0[0x5c];
+    char name[];
+} O80338364;
+
 extern char D_8035B330[];
 void fn_8006a260(char *, char *, int);
-void fn_802cd2a4(char *, char *);
-void fn_802cd314(char *, char *);
-void fn_802076e8(char *t) {
+char *strcat(char *, const char *);
+char *strcpy(char *, const char *);
+void fn_802076e8(O80338364 *t) {
     char loc[56];
-    fn_802cd314(loc, t + 0x5c);
-    fn_802cd2a4(loc, "_mark");
+    strcpy(loc, t->name);
+    strcat(loc, "_mark");
     fn_8006a260(D_8035B330, loc, 1);
 }

@@ -1,8 +1,30 @@
-/* 80204c28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 80204c28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* game_sound_character_anim.cpp (D_80338068 @ 0x80338068): AnimSounds/SoundList/SoundNode/SoundEntry layout
+   from siblings 80204a78, 80204ac8, 80204b88, 80204da8; sprintf is 0x802c9f14. */
+/* GC 80204c70 formats into a fixed buffer. The allocation checks at 80204ccc/80204d2c skip initialization on failure, but 80204d50..60 still writes through last. */
 #include "match/ctx.h"
-#include "match/ctx.h"
-typedef struct N { int x0; int x4; struct N *x8; struct N *xc; } N;
-typedef struct O { char p[0xc]; N *xc; N *x10; } O;
+
+typedef struct SoundEntry {
+    struct Sound *sound;
+    int animation;
+} SoundEntry;
+
+typedef struct SoundNode {
+    SoundEntry entry;
+    struct SoundNode *previous;
+    struct SoundNode *next;
+} SoundNode;
+
+typedef struct SoundList {
+    SoundNode *first;
+    SoundNode *last;
+} SoundList;
+
+typedef struct AnimSounds {
+    char p0[0xc];
+    SoundList sounds;
+} AnimSounds;
+
 extern int sda_m61a0;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80305ce0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -14,30 +36,43 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern char D_80338068[];
-extern int D_8031c408[];
-extern int fn_802c9f14(char *, const char *, ...);
-extern void fn_8018383c(char *, unsigned *, int);
+extern const char *D_8031c408[];
+extern int sprintf(char *, const char *, ...);
+extern void fn_8018383c(char *, struct Sound **, u32 *);
 extern void *fn_80268b30(int, void *, const char *, int, int);
-static inline void ct(N *n, N *p) { n->x0 = 0; n->x8 = p; n->xc = 0; }
-#define NW(PREV) { int s = sda_m61a0; sda_m61a0 = 0x20; n = (N *)fn_80268b30(0x10, D_80338068, "GC_HW2_Release_Prefix.h", 0x33, 4); if (n != 0) ct(n, PREV); sda_m61a0 = s; }
-void fn(O *o, char *name) {
-    unsigned h = 0;
+
+static inline void init_sound_node(SoundNode *n, SoundNode *prev) {
+    n->entry.sound = 0;
+    n->previous = prev;
+    n->next = 0;
+}
+
+#define ALLOC_NODE(PREV) { \
+    int s = sda_m61a0; \
+    sda_m61a0 = 0x20; \
+    n = (SoundNode *)fn_80268b30(0x10, D_80338068, "GC_HW2_Release_Prefix.h", 0x33, 4); \
+    if (n != 0) init_sound_node(n, PREV); \
+    sda_m61a0 = s; \
+}
+
+void fn(AnimSounds *o, char *name) {
+    struct Sound *h = 0;
     int i;
     char buf[0x58];
     for (i = 0; i < 0x184; i++) {
-        fn_802c9f14(buf, "%s_%s", name, D_8031c408[i]);
+        sprintf(buf, "%s_%s", name, D_8031c408[i]);
         fn_8018383c(buf, &h, 0);
         if (h) {
-            if (o->x10) {
-                N *n; NW(o->x10)
-                o->x10->xc = n;
-                o->x10 = n;
+            if (o->sounds.last) {
+                SoundNode *n; ALLOC_NODE(o->sounds.last)
+                o->sounds.last->next = n;
+                o->sounds.last = n;
             } else {
-                N *n; NW(0)
-                o->xc = n;
-                o->x10 = n;
+                SoundNode *n; ALLOC_NODE(0)
+                o->sounds.first = n;
+                o->sounds.last = n;
             }
-            { N *t = o->x10; t->x0 = h; t->x4 = i; }
+            { SoundNode *t = o->sounds.last; t->entry.sound = h; t->entry.animation = i; }
             h = 0;
         }
     }
