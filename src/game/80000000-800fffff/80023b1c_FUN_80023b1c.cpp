@@ -1,4 +1,5 @@
-/* 80023b1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80023b1c */
+/* 80023b1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80023b1c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Health.attack_state (+0x310 +0x38) */
 //CPP
 #include "match/ctx.h"
 
@@ -6,7 +7,7 @@
 typedef unsigned short u16;
 struct Character {
     char p0[0x348 - 0x0];
-    int x348;
+    int attack_state;
 };
 struct Reaction {
     u16 x0_10 : 6, state : 4, x0_0 : 6;
@@ -15,5 +16,5 @@ struct Reaction {
 };
 extern "C" void fn_80023b1c(Reaction *r) {
     r->state = 0;
-    r->owner->x348 = 1;
+    r->owner->attack_state = 1;
 }

@@ -1,4 +1,5 @@
-/* 8002defc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002defc */
+/* 8002defc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002defc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Character.can_jump (+0xe84), Character.flags234 */
 //CPP
 #include "match/ctx.h"
 
@@ -51,13 +52,13 @@ struct Character {
     char p[0x50];
     f32 angle;
     char p54[0x234 - 0x54];
-    u8 x234;
+    u8 flags234;
     char p235[0x24c - 0x235];
     Flags flags;
     char p24e[0x254 - 0x24e];
     ActivityId activity;
     char p258[0xe84 - 0x258];
-    u8 xe84;
+    u8 can_jump;
     bool Is3AOr3B()
     {
         bool r = true;
@@ -68,7 +69,7 @@ struct Character {
     {
         bool r = false;
         ActivityId now = activity;
-        if (now == ACTIVITY_39 && (x234 & 1)) r = true;
+        if (now == ACTIVITY_39 && (flags234 & 1)) r = true;
         return r;
     }
     bool CanPush()
@@ -96,7 +97,7 @@ extern "C" u8 fn_8002defc(PlayerInput *o)
 {
     if (o->stick->moves->Allowed()) {
         Character *c = o->character;
-        if (c->xe84) {
+        if (c->can_jump) {
             if (c->CanPush()) c->StartPush();
             if (o->character->flags.b40) {
                 Stick *s = o->stick;

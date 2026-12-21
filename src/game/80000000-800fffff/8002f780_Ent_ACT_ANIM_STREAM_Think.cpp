@@ -1,4 +1,7 @@
-/* fn_8002f780 @ 8002f780  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* Ent_ACT_ANIM_STREAM_Think @ 8002f780  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 179 to 802707a8, which builds the class of vtable 80313f40;
+   Xbox switch 138791, case 137b04, names type 179 ET_ACT_ANIM_STREAM.
+   Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character".
  * Activity update: while the owner's current activity (in-place slot at +0x24c, id at +0x254) has flag 0x20 or
  * 0x40: if its id is not 0xbc, notify the listener at +0x58 (slot +0x14 with the owner's position and the owner)
  * and start the effect-load wait; if it is 0xbc and 0x20 is still set, notify (slot +0x1c), start the frame wait
@@ -69,7 +72,7 @@ struct Act_8002f780 {
     }
 };
 
-extern "C" void fn_8002f780(Act_8002f780 *a)
+extern "C" void Ent_ACT_ANIM_STREAM_Think(Act_8002f780 *a)
 {
     if (a->owner->activity.flags.b20 || a->owner->activity.flags.b40) {
         Character_8002f780 *c = a->owner;

@@ -1,12 +1,13 @@
-/* 80025e28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 80025e28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Activity.owner (+0x04, w6_types.h), Character.char_type (+0xc4), anim_id (+0x1ac) */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct E { char p[0xc4]; int xc4; char pc8[0x1ac - 0xc8]; int x1ac; } E;
-typedef struct O { int x0; E *x4; } O;
+typedef struct E { char p[0xc4]; int char_type; char pc8[0x1ac - 0xc8]; int anim_id; } E;
+typedef struct O { int x0; E *owner; } O;
 int fn(O *o, u8 flag) {
     int r = 0x184;
-    int c = o->x4->xc4;
-    int s = o->x4->x1ac;
+    int c = o->owner->char_type;
+    int s = o->owner->anim_id;
     switch (c) {
     case 7:
         if (s == 0x31) r = 0x4c;

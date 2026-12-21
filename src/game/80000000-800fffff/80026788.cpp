@@ -1,4 +1,5 @@
-/* 80026788 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11HitReactionFP5ActorP3HitPC2V4iUc */
+/* 80026788 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11HitReactionFP5ActorP3HitPC2V4iUc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Health.attack_state (+0x310 +0x38), Character.combat_mgr (+0x548), Character.power (+0xc0) */
 //CPP
 #include "match/ctx.h"
 
@@ -19,7 +20,7 @@ struct Actor {
     char p0[0x14];
     char place[0xbc - 0x14];
     char *effects;
-    void *xc0;
+    void *power;
     char pc4[0xe0 - 0xc4];
     Pose pose;
     char pf0[0x194 - 0xf0];
@@ -38,9 +39,9 @@ struct Actor {
     char p30d[3];
     Walk *walk;
     char p314[0x348 - 0x314];
-    int x348;
+    int attack_state;
     char p34c[0x548 - 0x34c];
-    Actor *x548;
+    struct CombatManager *combat_mgr;
     char p54c[0x5d0 - 0x54c];
     Bits f5d0;
 };
@@ -48,7 +49,8 @@ struct Game { char p0[0x750]; u16 hits; char p752; u8 hit : 1; };
 extern "C" {
 extern Game D_80448bc0;
 extern Actor *sda13_m7708;        /* the player */
-void fn_8002a328(Actor *, Actor *);
+/* 8002a328 posts to the CombatManager ring at the first argument. */
+void fn_8002a328(CombatManager *, Actor *);
 void fn_800574e4(char *, int);
 void fn_8007b3ec(Pose *);
 void fn_800a0bc4(Walk **);
@@ -91,8 +93,8 @@ struct HitReaction : HitBase {
     virtual void d0();
     void Begin() {
         state = 2;
-        if (actor->animation == 0x40 || actor->animation == 0x4b) actor->x348 = 0;
-        else actor->x348 = 2;
+        if (actor->animation == 0x40 || actor->animation == 0x4b) actor->attack_state = 0;
+        else actor->attack_state = 2;
         if (Victim() == sda13_m7708) {
             D_80448bc0.hit = 1;
             D_80448bc0.hits++;
@@ -110,12 +112,12 @@ HitReaction::HitReaction(Actor *o, Hit *h, const V4 *v, int animation, u8 flag)
     if (animation == 0x62 || animation == 0x64) isHard = 1;
     else isHard = 0;
     if (victim) {
-        if (victim->x548) fn_8002a328(victim->x548, o);
+        if (victim->combat_mgr) fn_8002a328(victim->combat_mgr, o);
     } else if (isHard == 1) {
         fn_800a0bc4(&o->walk);
     }
     loop(o, animation, o->walk->speed);
-    if (o->xc0) fn_8015a14c(0x18, o->place, 0);
+    if (o->power) fn_8015a14c(0x18, o->place, 0);
     Begin();
     o->f30c.b1 = 1;
     if (flag) o->f5d0.b1 = 1;

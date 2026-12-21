@@ -1,4 +1,6 @@
-/* fn_8002e6c0 @ 8002e6c0 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* Entity_pf_ab @ 8002e660 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* default of slot +0x040 of the entity class table 80314708 (include/include/entity_iface_803145bc.h). The name is the
+   event text ".pf_ab" it hands to 80066a28, which is empty in this build. The preceding strings are in DOL pool order from 802df928. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802df928[] = {
@@ -37,12 +39,10 @@ static const char *const pre_802df928[] = {
 ".minus",
 ".pf_on",
 ".pf_off",
-".pf_ab",
-".pf_ba",
-".ladder_on"
+".pf_ab"
 };
 
-void fn_80066a28(int, int, int);
-void fn_8002e6c0(int a0, int a1) {
-    fn_80066a28(a0, ((int)".ladder_on"), a1);
+void fn_80066a28(void *, const char *, int);
+void Entity_pf_ab(void *entity, int arg) {
+    fn_80066a28(entity, ".pf_ab", arg);
 }

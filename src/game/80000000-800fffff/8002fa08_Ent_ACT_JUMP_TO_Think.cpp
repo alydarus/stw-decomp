@@ -1,4 +1,7 @@
-/* 8002fa08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002fa08 */
+/* Ent_ACT_JUMP_TO_Think @ 8002fa08  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 83 to 8026ca68, which builds the class of vtable 80313df4;
+   Xbox switch 138791, case 136d3e, names type 83 ET_ACT_JUMP_TO.
+   Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 //CPP
 #include "match/ctx.h"
 
@@ -124,7 +127,7 @@ extern "C" void fn_800666ac(S *);
 extern "C" void fn_800440ec(A *, int, int);
 extern "C" double fn_802d1ea0(double, double);
 extern "C" void fn_80021bfc(Bt *, V3 *);
-extern "C" void fn_8002fa08(S *s) {
+extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
     A *a = s->x20;
     u8 ok = 0;
     if (a->x24c.c || a->x24c.b) ok = 1;

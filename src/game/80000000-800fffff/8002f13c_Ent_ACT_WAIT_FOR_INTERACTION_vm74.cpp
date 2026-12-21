@@ -1,10 +1,13 @@
-/* 8002f13c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002f13c */
+/* Ent_ACT_WAIT_FOR_INTERACTION_vm74 @ 8002f13c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 196 to 802712c4, which builds the class of vtable 80314324;
+   Xbox switch 138791, case 137d89, names type 196 ET_ACT_WAIT_FOR_INTERACTION.
+   vm74: slot +0x128 of that table. */
 //CPP
 #include "match/ctx.h"
 
 #include "match/ctx.h"
 
-/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
+/* other class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 struct Character {
     char p0[0xc8];
@@ -15,7 +18,7 @@ struct Display {
     char x1f8[4];
 };
 /* vtable 80314324 */
-struct Order_80314324 {
+struct Ent_ACT_WAIT_FOR_INTERACTION {
     char p0[0x20];
     Character *owner;
     char p24[0x5c - 0x24];
@@ -27,7 +30,7 @@ extern Character *sda_m7708;        /* the player's character */
 extern "C" void fn_800c6bd0(void *, int);
 extern "C" void fn_800498e8(Character *);
 /* undoes what the order put on the display and on the player */
-extern "C" void fn_8002f13c(Order_80314324 *o) {
+extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm74(Ent_ACT_WAIT_FOR_INTERACTION *o) {
     if (o->shown) {
         fn_800c6bd0(sda_m7504->x1f8, o->owner->xc8);
         o->shown = 0;

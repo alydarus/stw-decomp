@@ -1,4 +1,6 @@
-/* fn_8002e870 @ 8002e870 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* Entity_pf_off @ 8002e630 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* default of slot +0x03c of the entity class table 80314708 (include/include/entity_iface_803145bc.h). The name is the
+   event text ".pf_off" it hands to 80066a28, which is empty in this build. The preceding strings are in DOL pool order from 802df928. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802df928[] = {
@@ -36,22 +38,10 @@ static const char *const pre_802df928[] = {
 ".reset",
 ".minus",
 ".pf_on",
-".pf_off",
-".pf_ab",
-".pf_ba",
-".ladder_on",
-".ladder_off",
-".ladder_up",
-".ladder_down",
-".limit_up",
-".limit_down",
-".limiter_limit_up",
-".limiter_limit_down",
-".remove",
-".unreachable_on"
+".pf_off"
 };
 
-void fn_80066a28(int, int, int);
-void fn_8002e870(int a0, int a1) {
-    fn_80066a28(a0, ((int)".unreachable_on"), a1);
+void fn_80066a28(void *, const char *, int);
+void Entity_pf_off(void *entity, int arg) {
+    fn_80066a28(entity, ".pf_off", arg);
 }

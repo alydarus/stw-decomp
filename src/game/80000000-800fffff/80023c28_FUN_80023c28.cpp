@@ -1,4 +1,5 @@
-/* 80023c28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80023c28 */
+/* 80023c28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80023c28; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Health.attack_state (+0x310 +0x38) */
 //CPP
 #include "match/ctx.h"
 
@@ -8,7 +9,7 @@ struct Character {
     char p0[0x1ac - 0x0];
     int animation;
     char p1b0[0x348 - 0x1b0];
-    int x348;
+    int attack_state;
 };
 struct Reaction {
     u16 x0_10 : 6, state : 4, x0_0 : 6;
@@ -18,6 +19,6 @@ struct Reaction {
 extern "C" void fn_80023c28(Reaction *r) {
     r->state = 4;
     Character *c = r->owner;
-    if (c->animation == 64 || c->animation == 75) c->x348 = 0;
-    else c->x348 = 3;
+    if (c->animation == 64 || c->animation == 75) c->attack_state = 0;
+    else c->attack_state = 3;
 }

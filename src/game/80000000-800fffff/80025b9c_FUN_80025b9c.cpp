@@ -1,4 +1,5 @@
-/* 80025b9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311b98Fv */
+/* 80025b9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311b98Fv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Health.attack_state (+0x310 +0x38), Character.flags5d0 */
 //CPP
 #include "match/ctx.h"
 
@@ -7,9 +8,9 @@ typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Character {
     char p0[0x348 - 0x0];
-    int x348;
+    int attack_state;
     char p34c[0x5d0 - 0x34c];
-    Bits x5d0;
+    Bits flags5d0;
 };
 struct Activity {
     int x0;
@@ -27,7 +28,7 @@ struct Activity_80311b98 : Reaction_80311b84 {
     virtual ~Activity_80311b98();
 };
 Activity_80311b98::~Activity_80311b98() {
-    owner->x348 = 0;
-    owner->x5d0.b4 = 0;
-    owner->x5d0.b3 = 0;
+    owner->attack_state = 0;
+    owner->flags5d0.b4 = 0;
+    owner->flags5d0.b3 = 0;
 }

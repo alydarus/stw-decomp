@@ -1,4 +1,7 @@
-/* 8002ef3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* Ent_ACT_WAIT_FOR_INTERACTION_Think @ 8002ef3c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 196 to 802712c4, which builds the class of vtable 80314324;
+   Xbox switch 138791, case 137d89, names type 196 ET_ACT_WAIT_FOR_INTERACTION.
+   Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
@@ -13,7 +16,7 @@ extern void fn_800498e8(P *);
 extern void fn_800498c0(P *, O *, int);
 extern void fn_800c6998(char *, int);
 extern void fn_800c6bd0(char *, int);
-void fn(O *o) {
+void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
     E *e;
     float dx, dy, dz, d;
     if (o->x20->f24c.c || o->x20->f24c.b) fn_80048efc(o->x20, o->x54);
