@@ -1,26 +1,48 @@
-/* state_toggle_a @ 8017df9c  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* state_toggle_a @ 8017df9c  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8017dc94 passes +0x20 to the controller factory 8018383c. GC 8017ddbc uses its vector,
+ * spread and counter (+0x4c, incremented up to 20). GC 8032e180 links the state handlers.
+ * GC 80156528 forwards controller slot +0x1c. GC 80066434 tests this entity and its parents. */
 //CPP
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct B24 { char pad[0x24]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); };
+
+struct V4;
+struct Class_v803250d4 {
+    virtual ~Class_v803250d4();
+    virtual void *vf0c();
+    virtual void vf10();
+    virtual void vf14(V4 *, int);
+    virtual void vf18(V4 *);
+    virtual void vf1c();
+};
+
+struct Entity_8032E180 {
+    char pad[0x20];
+    Class_v803250d4 *controller;
+    u8 b7 : 1, b6 : 1, b5 : 1;
+    char pad25[0x4c - 0x25];
+    u32 counter;
+};
+
 extern "C" {
-u8 fn_80066434(void);
-void fn_80066840(char *);
-void fn_800668a0(char *);
+u8 fn_80066434(Entity_8032E180 *);
+void fn_80066840(Entity_8032E180 *);
+void fn_800668a0(Entity_8032E180 *);
 }
-extern "C" void fn_8017df9c(char *p) {
-    if (fn_80066434() != 0) {
-        if (!((B24 *)p)->a1) {
-            ((B24 *)p)->a1 = 1;
-            ((B24 *)p)->a2 = 1;
-            *(s32 *)(p + 0x4c) = 0;
+
+extern "C" void fn_8017df9c(Entity_8032E180 *entity) {
+    if (fn_80066434(entity)) {
+        if (!entity->b6) {
+            entity->b6 = 1;
+            entity->b5 = 1;
+            entity->counter = 0;
         }
-        fn_80066840(p);
+        fn_80066840(entity);
     } else {
-        ((B24 *)p)->a1 = 0;
-        ((B24 *)p)->a2 = 1;
-        if (*(O **)(p + 0x20) != 0) (*(O **)(p + 0x20))->v5();
-        fn_800668a0(p);
+        entity->b6 = 0;
+        entity->b5 = 1;
+        if (entity->controller) {
+            entity->controller->vf1c();
+        }
+        fn_800668a0(entity);
     }
 }

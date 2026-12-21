@@ -1,11 +1,23 @@
-/* FUN_8017fd78 @ 8017fd78  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
+/* FUN_8017fd78 @ 8017fd78  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8017fec0 reads a sound definition at +4, acquires a stream reference at +0xc and sets bit 7 of +8.
+ * GC 8017cd40 checks stream ownership at +0x78/+0x84 and the queued count at +0x82. */
 #include "match/ctx.h"
-struct BF8 { char pad[8]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
+
+typedef struct SoundDefinition SoundDefinition;
+typedef struct StreamRef StreamRef;
+typedef struct {
+    u32 id;
+    SoundDefinition *definition;
+    u8 streamed : 1;
+    StreamRef *stream;
+} Voice;
+
 extern u8 sda13_m6cbd;
-void fn_8017fd78(char *arg0, s32 arg1) {
-    if ((u8) sda13_m6cbd != 0) {
-        M2C_FIELD(arg0, s32 *, 4) = arg1;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        ((struct BF8 *)arg0)->b0 = 0;
+
+void fn_8017fd78(Voice *voice, SoundDefinition *definition) {
+    if (sda13_m6cbd) {
+        voice->definition = definition;
+        voice->stream = 0;
+        voice->streamed = 0;
     }
 }

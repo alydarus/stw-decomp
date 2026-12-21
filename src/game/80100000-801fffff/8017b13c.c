@@ -1,22 +1,47 @@
-/* 8017b13c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 8017b13c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8017a848 and 8017a248 label the placed and dynamic pickup arrays. GC 8017acd8 indexes 0x13c-byte Pickups.
+ * GC 80178448 sets +0xb0 from the pickup type. 80178538 stores this flag.
+ * GC 80178fa0..80178fb0 dispatches to 801797d8 when set. That update walks three part bits at +0x14. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct E { char p[0xb0]; u8 b0; char pad[0x13c - 0xb1]; } E;
-typedef struct O { char p[0x20]; E **x20; unsigned x24; char *x28; unsigned x2c; } O;
-extern u8 fn_80066434(E *);
-extern void fn_801794b4(E *);
-void fn(O *o) {
-    unsigned i;
-    for (i = 0; i < o->x24; i++) {
-        E *e = o->x20[i];
-        if (e != 0 && e->b0 == 0) {
-            if (fn_80066434(e)) fn_801794b4(o->x20[i]);
+
+typedef struct {
+    char pad[0xb0];
+    u8 usesParts;
+    char padB1[0x13c - 0xb1];
+} Pickup;
+
+typedef struct {
+    char pad[0x20];
+    struct {
+        Pickup **item;
+        u32 count;
+    } placed;
+    struct {
+        Pickup *item;
+        u32 count;
+    } dynamic;
+} PickupManager;
+
+u8 fn_80066434(Pickup *);
+void fn_801794b4(Pickup *);
+
+void fn(PickupManager *manager) {
+    u32 i;
+
+    for (i = 0; i < manager->placed.count; i++) {
+        Pickup *pickup = manager->placed.item[i];
+        if (pickup != 0 && pickup->usesParts == 0) {
+            if (fn_80066434(pickup)) {
+                fn_801794b4(manager->placed.item[i]);
+            }
         }
     }
-    for (i = 0; i < o->x2c; i++) {
-        if (fn_80066434((E *)(o->x28 + i * 0x13c))) {
-            E *p = (E *)(o->x28 + i * 0x13c);
-            if (p->b0 == 0) fn_801794b4(p);
+    for (i = 0; i < manager->dynamic.count; i++) {
+        if (fn_80066434(&manager->dynamic.item[i])) {
+            Pickup *pickup = &manager->dynamic.item[i];
+            if (pickup->usesParts == 0) {
+                fn_801794b4(pickup);
+            }
         }
     }
 }
