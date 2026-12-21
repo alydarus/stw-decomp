@@ -1,4 +1,5 @@
-/* 8015076c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_8015076c */
+/* fn_8015076c @ 8015076c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * +0x28 is a state number: 0x8014f640 switches on it and the destructor 0x80150fd8 compares it with 6. */
 //CPP
 #include "match/ctx.h"
 
@@ -36,9 +37,9 @@ static inline void loopN(Owner *o, int st, int k) {
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
     start(&o->tm, &o->tm);
 }
-struct A1 : Activity { char p10[0x28 - 0x10]; int x28; char p2c[0x3c - 0x2c]; H h; A1(); };
+struct A1 : Activity { char p10[0x28 - 0x10]; int phase; char p2c[0x3c - 0x2c]; H h; A1(); };
 extern "C" void fn_8015076c(A1 *a) {
     if (a->h.valid()) fn_8018109c(&a->h);
     loopN(a->owner, 0xe6, 5);
-    a->x28 = 9;
+    a->phase = 9;
 }
