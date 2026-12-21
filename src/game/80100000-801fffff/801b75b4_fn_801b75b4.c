@@ -1,5 +1,8 @@
-/* fn_801b75b4 @ 801b75b4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   AI-generated. Clean rewrite of the catalogued source (repeated typedef blocks, chained zero stores). Records
+/* fn_801b75b4 @ 801b75b4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801b7604..18 uses signed indices into skeleton_generated.h's bone_map.
+   character_generated.h identifies skeleton and bone_matrices at +188 and +18c.
+   The 0x80 preceding bytes stay inside the lookup array even for index -128. */
+/* AI-generated. Clean rewrite of the catalogued source (repeated typedef blocks, chained zero stores). Records
    one frame of a 10-entry matrix trail: takes the shot's bone matrix (bone map at +0x188/+0x624, 0x40-byte
    matrices at +0x18c, D_803c76ac when there is no map), the offset of the shot from the bone (zero when `still`),
    inverts the bone rotation with FUN_800e1d28 after clearing translation and turn = fn_801bcda0(yaw, pitch, 0) moved by
@@ -12,16 +15,17 @@
 #include "match/ctx.h"
 
 typedef struct Mtx44 { f32 m[4][4]; } Mtx44;
+enum { BONE_MAP_ORIGIN = 0x80, BONE_MAP_COUNT = 0x23 };
 typedef struct Rig {
     char p0[4];
-    int count;
+    int bone_count;
     char p8[0x5a4 - 8];
-    u8 lookup[0x80 + 0x23];
+    u8 lookup[BONE_MAP_ORIGIN + BONE_MAP_COUNT];
 } Rig;
 typedef struct Body {
     char p0[0x188];
-    Rig *rig;
-    Mtx44 *bones;
+    Rig *skeleton;
+    Mtx44 *bone_matrices;
 } Body;
 typedef struct Shot {
     f32 x, y, z;
@@ -49,13 +53,13 @@ void fn_8007b548(Mtx44 *out, const Mtx44 *a, const Mtx44 *b);
 
 static inline Mtx44 *bone_of(Body *b, int j)
 {
-    Rig *r = b->rig;
+    Rig *r = b->skeleton;
     u8 k;
     if (!r) return D_803c76ac;
     k = (s8)j;
-    if ((s8)j < 0x23) k = (r->lookup + 0x80)[(s8)j];
-    if (k >= r->count) k = r->lookup[0x80];
-    return &b->bones[k];
+    if ((s8)j < BONE_MAP_COUNT) k = r->lookup[BONE_MAP_ORIGIN + (s8)j];
+    if (k >= r->bone_count) k = r->lookup[BONE_MAP_ORIGIN];
+    return &b->bone_matrices[k];
 }
 
 static inline Mtx44 *shot_bone(const Shot *s)

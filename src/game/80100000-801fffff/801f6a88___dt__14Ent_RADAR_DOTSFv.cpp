@@ -1,4 +1,6 @@
-/* 801f69d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Entity_80331E68Fv */
+/* 801f6a88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__14Ent_RADAR_DOTSFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80067ad0 case 125 -> 8026e3f4 -> 801f5d7c installs 80331f98 (destructor 801f6a88).
+   Xbox 0x138791[125] -> 0x1372f4, ET_RADAR_DOTS at 0x2a5708, agrees with the GC labels at 8030366c/7e/94 for targets, HP counters and pulse timers. */
 //CPP
 #include "match/ctx.h"
 
@@ -41,18 +43,20 @@ struct EntityArray {
     void Free();    /* 0x8006b834 */
     ~EntityArray() { Free(); }
 };
-struct Entity_80331E68 : Entity_8031B858 {    /* vtable 0x80331E68 */
-    FloatArray x20;
-    FloatArray x28;
-    EntityArray x30;
-    virtual void f10();    /* 0x801f67a4 */
-    virtual void f14();    /* 0x801f67b0 */
-    virtual void Trigger(Entity *who);    /* 0x801f65d8 */
-    virtual void f1C();    /* 0x801f67f0 */
-    virtual void f20();    /* 0x801f681c */
-    virtual void OnEnable();    /* 0x801f6848 */
-    virtual void OnDisable();    /* 0x801f6874 */
-    virtual ~Entity_80331E68();
+struct Ent_RADAR_DOTS : Entity_8031B858 {    /* vtable 0x80331F98 */
+    int x20, x24;
+    EntityArray targets;
+    EntityArray hpCounters;
+    FloatArray pulseTimers;
+    virtual void f10();    /* 0x801f62bc */
+    virtual void f14();    /* 0x801f62c8 */
+    virtual void Trigger(Entity *who);    /* 0x801f5f28 */
+    virtual void f1C();    /* 0x801f6308 */
+    virtual void f20();    /* 0x801f6334 */
+    virtual void OnEnable();    /* 0x801f6360 */
+    virtual void OnDisable();    /* 0x801f638c */
+    virtual void f34();    /* 0x801f5f68 */
+    virtual ~Ent_RADAR_DOTS();
 };
-Entity_80331E68::~Entity_80331E68() {
+Ent_RADAR_DOTS::~Ent_RADAR_DOTS() {
 }

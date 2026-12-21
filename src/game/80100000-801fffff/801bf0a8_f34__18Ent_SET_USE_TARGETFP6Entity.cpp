@@ -1,4 +1,7 @@
-/* 801bf0a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f34__15Entity_8032FC7CFP6Entity */
+/* 801bf0a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f34__18Ent_SET_USE_TARGETFP6Entity; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8006901c names type 21 ET_SET_USE_TARGET. 80067ad0 case 21 uses 8026a3e8, which installs
+   8032fc7c (OnDisable 801beff0, f34 801bf0a8, destructor 801bfe14).
+   801be988 resolves +88 into +a8. 801bebd4 switches on +a0 and uses +a8 for the clip sequence. */
 //CPP
 #include "match/ctx.h"
 
@@ -20,17 +23,17 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on an
     Entity *prev, *next;    /* list of the active ones, 0x80066840 */
     u8 active;
 };
-struct Entity_8032FC7C : Entity_8031B858 {    /* vtable 0x8032FC7C */
+struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     char p20[0x68];
-    u32 x88;    /* number of an entity, or 0 */
+    u32 markerId;    /* number of an entity, or 0 */
     char p8c[0x14];
-    u32 xa0;
+    u32 state;
     char pa4[4];
     Entity *marker;
     virtual void f34(Entity *who);
 };
 extern char D_8035b330[];    /* the entity manager */
 extern "C" void fn_80067038(void *manager, int id, Entity *who);
-void Entity_8032FC7C::f34(Entity *who) {
+void Ent_SET_USE_TARGET::f34(Entity *who) {
     fn_80067038(D_8035b330, x4, who);
 }

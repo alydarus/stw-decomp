@@ -1,11 +1,25 @@
-/* 801bf928 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bf928 */
-#include "match/ctx.h"
+/* 801bf928 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bf928; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801bf43c links +b0 and initializes the matrix at +58. 801bf6a0 stores the +44
+   pair, position and scale. 800808b8 reads the pair as a Key, 80066840 sets active, and 801bf7bc fades alpha. */
 #include "match/ctx.h"
 typedef struct { u8 r, g, b, a; } C8;
 typedef struct { f32 m[4][4]; } M44;
+typedef struct { int value, list; } Key;
 typedef struct E {
-    char p0[0x1c]; u8 x1c; char p1d[0x44 - 0x1d]; char x44[0x50 - 0x44]; C8 x50; char p54[4]; M44 x58;
-    f32 x98, x9c, xa0; char pa4[4]; u8 xa8; char pa9[3]; f32 xac; struct E *xb0;
+    char p0[0x1c];
+    u8 active;
+    char p1d[0x44 - 0x1d];
+    Key key;
+    char p4c[4];
+    C8 colour;
+    char p54[4];
+    M44 matrix;
+    f32 x, y, z;
+    char pa4[4];
+    u8 alpha;
+    char pa9[3];
+    f32 scale;
+    struct E *next;
 } E;
 extern f32 sda_m6904;
 extern f32 sda2_m4f38;
@@ -18,13 +32,12 @@ static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
     return (int)(x - 0.5f);
 }
-#define WRAP(x) ((x) - 6.2831855f * (float)rnd((x) / 6.2831855f))
-static inline void setc(E *e, C8 c) { e->x50.r = c.r; e->x50.g = c.g; e->x50.b = c.b; e->x50.a = c.a; }
+static inline void setc(E *e, C8 c) { e->colour.r = c.r; e->colour.g = c.g; e->colour.b = c.b; e->colour.a = c.a; }
 void fn_801bf928(void) {
     M44 m;
     C8 col;
     E *e;
-    f32 *r1, *r2, *r3;
+    f32 *row1, *row2, *row3;
     {
         f32 t;
         sda_m6904 = t = sda_m6904 + sda2_m4f38;
@@ -34,17 +47,17 @@ void fn_801bf928(void) {
     col.g = 0x80;
     col.b = 0x80;
     col.a = 0;
-    r3 = m.m[3];
-    r2 = m.m[2];
-    r1 = m.m[1];
-    for (e = sda_m6908; e; e = e->xb0) {
-        if (e->x1c && fn_800669d8(e) && e->xa8) {
+    row3 = m.m[3];
+    row2 = m.m[2];
+    row1 = m.m[1];
+    for (e = sda_m6908; e; e = e->next) {
+        if (e->active && fn_800669d8(e) && e->alpha) {
             f32 x, c, s;
             f32 a = sda_m6904;
             int j;
-            m.m[0][0] = e->xac;
+            m.m[0][0] = e->scale;
             m.m[1][1] = 1.0f;
-            m.m[2][2] = e->xac;
+            m.m[2][2] = e->scale;
             m.m[3][3] = 1.0f;
             m.m[1][0] = m.m[2][0] = m.m[3][0] = 0.0f;
             m.m[0][1] = m.m[2][1] = m.m[3][1] = 0.0f;
@@ -54,18 +67,18 @@ void fn_801bf928(void) {
             s = (float)fn_802d1d10(a);
             for (j = 0; j < 4; j++) {
                 x = m.m[0][j];
-                m.m[0][j] = x * c + s * r2[j];
-                r2[j] = c * r2[j] - x * s;
+                m.m[0][j] = x * c + s * row2[j];
+                row2[j] = c * row2[j] - x * s;
             }
             for (j = 0; j < 4; j++) {
-                m.m[0][j] += e->x98 * r3[j];
-                r1[j] += e->x9c * r3[j];
-                r2[j] += e->xa0 * r3[j];
+                m.m[0][j] += e->x * row3[j];
+                row1[j] += e->y * row3[j];
+                row2[j] += e->z * row3[j];
             }
-            col.a = e->xa8;
+            col.a = e->alpha;
             setc(e, col);
-            e->x58 = m;
-            fn_800808b8(e->x44, &e->x50);
+            e->matrix = m;
+            fn_800808b8(&e->key, &e->colour);
         }
     }
 }

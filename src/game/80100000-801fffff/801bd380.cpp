@@ -1,32 +1,64 @@
-/* 801bd380 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801bd380 */
+/* 801bd380 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801bd380; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801bda40 defines Burns and populates the 0x30-byte entries. 8027571c and 802755d0
+   find and release a voice in the pool at +134. character_generated.h and health_generated.h
+   identify position, stats, hp and order_next. 801bd728 copies the flame handle at +20. */
 //CPP
 #include "match/ctx.h"
 
 #include "match/G3/hnd.h"
 struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct S310 { char p[0x78]; B8 f78; };
-struct Ow { char p[0xc4]; int xc4; char p2[0x233 - 0xc8]; B8 f233; char p3[0x239 - 0x234]; B8 f239; char p4[0x310 - 0x23a]; S310 *x310; char p5[0x31a - 0x314]; s16 x31a; char p6[0x544 - 0x31c]; void *x544; };
-extern "C" void fn_8004f294(Ow *, int, int, int);
+struct BattleStats { char p[0x78]; B8 f78; };
+struct Character {
+    char p0[0x14];
+    float pos[4];
+    char p24[0xc4 - 0x24];
+    int kind;
+    char pc8[0x233 - 0xc8];
+    B8 f233;
+    char p234[5];
+    B8 f239;
+    char p23a[0x310 - 0x23a];
+    BattleStats *stats;
+    char p314[6];
+    s16 hp;
+    char p31c[0x544 - 0x31c];
+    void *order_next;
+};
+struct VoicePool { char p0[0x14]; };
+struct EffectManager { char p0[0x134]; VoicePool voices; };
+extern "C" void fn_8004f294(Character *, int, int, int);
 extern "C" void fn_80206810(void *);
-extern "C" int fn_8027571c(void *, Ow *);
+extern "C" int fn_8027571c(void *, Character *);
 extern "C" void fn_802755d0(void *, int *);
-extern char *sda13_m69c0;
-struct E { Ow *a; int b; float c, d, e; int x14; u16 x18; u8 x1a; int x1c; H h; };
-struct T {
-    E e[170]; s8 cnt; char pad[3]; int x1fe4;
-    void stopE(E *e, int f) {
-        Ow *o = e->a;
-        if (!o->f233.b1 && o->x310->f78.b2) fn_8004f294(o, o->x31a, e->b, f);
-        if (e->a->xc4 == 0x15) fn_80206810(e->a->x544);
-        if (e->x14 == -1) x1fe4--;
+extern EffectManager *sda13_m69c0;
+struct Burn {
+    Character *who;
+    int by;
+    float start, end, lit;
+    int sound;
+    u16 screamIn;
+    u8 x1a;
+    int over;
+    H flame;
+};
+struct Burns {
+    Burn burn[170];
+    s8 count;
+    char pad[3];
+    int silent;
+    void stopE(Burn *e, int f) {
+        Character *o = e->who;
+        if (!o->f233.b1 && o->stats->f78.b2) fn_8004f294(o, o->hp, e->by, f);
+        if (e->who->kind == 0x15) fn_80206810(e->who->order_next);
+        if (e->sound == -1) silent--;
         else {
-            char *g = sda13_m69c0;
-            int r = fn_8027571c(g + 0x134, e->a);
-            fn_802755d0(g + 0x134, &r);
-            e->x14 = -1;
+            EffectManager *g = sda13_m69c0;
+            int r = fn_8027571c(&g->voices, e->who);
+            fn_802755d0(&g->voices, &r);
+            e->sound = -1;
         }
-        e->a->f239.b6 = 0;
-        if (e->h.obj) fn_8018109c(&e->h);
+        e->who->f239.b6 = 0;
+        if (e->flame.obj) fn_8018109c(&e->flame);
     }
 };
-extern "C" void fn_801bd380(T *t, E *e) { t->stopE(e, 1); }
+extern "C" void fn_801bd380(Burns *t, Burn *e) { t->stopE(e, 1); }

@@ -1,48 +1,84 @@
-/* 801bdeac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bdeac */
+/* 801bdeac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bdeac; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801bda40 defines Burns and populates the 0x30-byte entries. 8027571c and 802755d0
+   find and release a voice in the pool at +134. character_generated.h and health_generated.h
+   identify position, stats, hp and order_next. 801bd728 copies the flame handle at +20.
+   801be078..80 forms the last object offset (index * 0x30 + 0x24) before the indexed load. */
 //CPP
 #include "match/ctx.h"
 
 #include "match/G3/hnd.h"
 extern "C" void fn_80180b20(H *, void *);
 struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct S310 { char p[0x78]; B8 f78; };
-struct Ow { char p[0xc4]; int xc4; char p2[0x233 - 0xc8]; B8 f233; char p3[0x239 - 0x234]; B8 f239; char p4[0x310 - 0x23a]; S310 *x310; char p5[0x31a - 0x314]; s16 x31a; };
-extern "C" void fn_8004f294(Ow *, short, int, unsigned char);
-extern "C" int fn_8027571c(void *, Ow *);
+struct BattleStats { char p[0x78]; B8 f78; };
+struct Character {
+    char p0[0x14];
+    float pos[4];
+    char p24[0xc4 - 0x24];
+    int kind;
+    char pc8[0x233 - 0xc8];
+    B8 f233;
+    char p234[5];
+    B8 f239;
+    char p23a[0x310 - 0x23a];
+    BattleStats *stats;
+    char p314[6];
+    s16 hp;
+    char p31c[0x544 - 0x31c];
+    void *order_next;
+};
+struct VoicePool { char p0[0x14]; };
+struct EffectManager { char p0[0x134]; VoicePool voices; };
+extern "C" void fn_8004f294(Character *, short, int, unsigned char);
+extern "C" int fn_8027571c(void *, Character *);
 extern "C" void fn_802755d0(void *, int *);
-extern char *sda13_m69c0;
-struct E { Ow *a; int b; float c, d, e; int x14; u16 x18; u8 x1a; int x1c; H h; };
-struct T { E e[170]; s8 cnt; char pad[3]; int x1fe4; };
-extern "C" void fn_801bdeac(T *t, Ow *key) {
+extern EffectManager *sda13_m69c0;
+struct Burn {
+    Character *who;
+    int by;
+    float start, end, lit;
+    int sound;
+    u16 screamIn;
+    u8 x1a;
+    int over;
+    H flame;
+};
+struct Burns {
+    Burn burn[170];
+    s8 count;
+    char pad[3];
+    int silent;
+};
+extern "C" void fn_801bdeac(Burns *t, Character *key) {
     int i;
-    for (i = 0; i < t->cnt; i++) {
-        E *e = &t->e[i];
-        if (e->x1c == 0 && e->a == key) {
-            if (!key->f233.b1 && key->x310->f78.b2) fn_8004f294(key, (short)(key->x31a), e->b, (unsigned char)(0));
+    for (i = 0; i < t->count; i++) {
+        Burn *e = &t->burn[i];
+        if (e->over == 0 && e->who == key) {
+            if (!key->f233.b1 && key->stats->f78.b2) fn_8004f294(key, (short)(key->hp), e->by, (unsigned char)(0));
 
-            if (e->x14 == -1) t->x1fe4--;
+            if (e->sound == -1) t->silent--;
             else {
-                char *g = sda13_m69c0;
-                int r = fn_8027571c(g + 0x134, e->a);
-                fn_802755d0(g + 0x134, &r);
+                EffectManager *g = sda13_m69c0;
+                int r = fn_8027571c(&g->voices, e->who);
+                fn_802755d0(&g->voices, &r);
             }
-            e->a->f239.b6 = 0;
-            if (e->h.obj) fn_8018109c(&e->h);
-            if (e->h.obj) fn_8018109c(&e->h);
+            e->who->f239.b6 = 0;
+            if (e->flame.obj) fn_8018109c(&e->flame);
+            if (e->flame.obj) fn_8018109c(&e->flame);
             {
                 int k;
                 int j;
-                for (j = i; j < (k = t->cnt - 1); j++) {
-                    E *n = &t->e[j + 1];
-                    E *d;
-                    if (n->h.obj) fn_8018109c(&n->h);
-                    d = &t->e[j];
+                for (j = i; j < (k = t->count - 1); j++) {
+                    Burn *n = &t->burn[j + 1];
+                    Burn *d;
+                    if (n->flame.obj) fn_8018109c(&n->flame);
+                    d = &t->burn[j];
                     *d = *n;
-                    if (d->h.obj && d->x1c == 0) fn_80180b20(&d->h, (char *)d->a + 0x14);
+                    if (d->flame.obj && d->over == 0) fn_80180b20(&d->flame, d->who->pos);
                 }
-                if (*(void **)((char *)t + k * 0x30 + 0x24)) fn_8018109c(&e->h);
+                void **lastObject = &t->burn[k].flame.obj;
+                if (*lastObject) fn_8018109c(&e->flame);
             }
-            t->cnt--;
+            t->count--;
             return;
         }
     }

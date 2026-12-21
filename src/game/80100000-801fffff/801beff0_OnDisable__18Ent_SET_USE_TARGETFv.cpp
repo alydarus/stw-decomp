@@ -1,4 +1,7 @@
-/* 801beff0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnDisable__15Entity_8032FC7CFv */
+/* 801beff0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnDisable__18Ent_SET_USE_TARGETFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8006901c names type 21 ET_SET_USE_TARGET. 80067ad0 case 21 uses 8026a3e8, which installs
+   8032fc7c (OnDisable 801beff0, f34 801bf0a8, destructor 801bfe14).
+   801be988 resolves +88 into +a8. 801bebd4 switches on +a0 and uses +a8 for the clip sequence. */
 //CPP
 #include "match/ctx.h"
 
@@ -24,19 +27,19 @@ extern "C" {
 void fn_800668a0(Entity *);    /* switches an entity off */
 u8 fn_801bf380(Entity *);
 }
-struct Entity_8032FC7C : Entity_8031B858 {    /* vtable 0x8032FC7C */
+struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     char p20[0x68];
-    u32 x88;    /* number of an entity, or 0 */
+    u32 markerId;    /* number of an entity, or 0 */
     char p8c[0x14];
-    u32 xa0;
+    u32 state;
     char pa4[4];
     Entity *marker;
     virtual void OnDisable();
     bool IsIdle() {
-        if (!xa0 || !marker || !D_804575a0[0] || !fn_801bf380(marker)) return true;
+        if (!state || !marker || !D_804575a0[0] || !fn_801bf380(marker)) return true;
         return false;
     }
 };
-void Entity_8032FC7C::OnDisable() {
+void Ent_SET_USE_TARGET::OnDisable() {
     if (IsIdle()) fn_800668a0(this);
 }

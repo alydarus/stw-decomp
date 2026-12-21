@@ -1,34 +1,45 @@
-/* 801bd890 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bd890 */
+/* 801bd890 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bd890; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801bda40 fills Burns.burn[170], count and silent. 801bda10 tests end at +c.
+   The only direct caller (80073ccc) overwrites r3 at 80073cd0, including when the table is empty. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef signed char s8;
-typedef struct { char p[0xc]; float f0c; char q[0x1c - 0x10]; int x1c; char r[0x30 - 0x20]; } E;
-typedef struct { char p[0x1fe0]; s8 n; char q[3]; unsigned x1fe4; } O;
+
+typedef struct {
+    char p0[0xc];
+    float end;
+    char p10[0x1c - 0x10];
+    int over;
+    char p20[0x10];
+} Burn;
+typedef struct {
+    Burn burn[170];
+    s8 count;
+    char p1fe1[3];
+    unsigned silent;
+} Burns;
+
 extern float sda2_m4fb0;
-extern u8 fn_801bda10(O *, E *);
-extern u8 fn_801bcfd4(O *, E *, int);
-extern u8 fn_801bd460(O *, E *, int);
-u8 fn_801bd890(O *o) {
-    u8 r;
-    int off;
-    E *e;
-    int i;
-    i = 0;
-    off = 0;
-    while (i < o->n) {
-        if (o->x1fe4) {
-            e = (E *)((char *)o + off);
-            if (fn_801bda10(o, e)) e->f0c = sda2_m4fb0;
+extern u8 fn_801bda10(Burns *, Burn *);
+extern u8 fn_801bcfd4(Burns *, Burn *, int);
+extern u8 fn_801bd460(Burns *, Burn *, int);
+
+void fn_801bd890(Burns *burns) {
+    Burn *burn;
+    int i = 0;
+    while (i < burns->count) {
+        u8 advance;
+        if (burns->silent) {
+            burn = &burns->burn[i];
+            if (fn_801bda10(burns, burn)) burn->end = sda2_m4fb0;
         }
-        r = 0;
-        switch (((E *)((char *)o + off))->x1c) {
-        case 0: r = fn_801bcfd4(o, (E *)((char *)o + off), i); break;
-        case 1: r = fn_801bd460(o, (E *)((char *)o + off), i); break;
+        advance = 0;
+        switch (burns->burn[i].over) {
+        case 0:
+            advance = fn_801bcfd4(burns, &burns->burn[i], i);
+            break;
+        case 1:
+            advance = fn_801bd460(burns, &burns->burn[i], i);
+            break;
         }
-        if (r) {
-            i++;
-            off += 0x30;
-        }
+        if (advance) i++;
     }
-    return r;
 }

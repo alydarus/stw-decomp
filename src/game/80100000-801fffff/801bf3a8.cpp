@@ -1,4 +1,6 @@
-/* 801bf3a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bf3a8 */
+/* 801bf3a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bf3a8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8006901c case 0xb5 (ET_USE_PACKAGE) calls 801bf1b8, which writes the ground probe
+   result to +30 and calls here. 801bf2bc tests +24 to trigger +28. 801bf27c copies +14..1c as xyz. */
 //CPP
 #include "match/ctx.h"
 
@@ -9,18 +11,26 @@ struct T { char p[0x14]; V4 v; };
 extern char D_8035b330[];
 extern "C" W *fn_8006a218(void *, int);
 extern const float sda2_m4f50, sda2_m4f54;
-struct O { char p[0x18]; float x18; char p1c[0x24 - 0x1c]; u8 b24; char p25[3]; int x28; char p2c[0x34 - 0x2c]; float x34; };
-extern "C" void fn_801bf3a8(O *o) {
-    if (o->b24 == 0) {
+struct Ent_USE_PACKAGE {
+    char p0[0x14];
+    V4 position;
+    u8 triggerEntity;
+    char p25[3];
+    int entityId;
+    char p2c[4];
+    V4 groundPosition;
+};
+extern "C" void fn_801bf3a8(Ent_USE_PACKAGE *o) {
+    if (o->triggerEntity == 0) {
         float y, x, z, ww, yy;
-        W *w = fn_8006a218(D_8035b330, o->x28);
+        W *w = fn_8006a218(D_8035b330, o->entityId);
         T *t = (T *)w;
         V4 *v = w->f();
         x = v->x; z = v->z; ww = v->w;
-        y = o->x34;
-        o->x18 = y;
+        y = o->groundPosition.y;
+        o->position.y = y;
         yy = y + sda2_m4f54;
-        o->x18 = o->x18 + sda2_m4f50;
+        o->position.y = o->position.y + sda2_m4f50;
         t->v.x = x;
         t->v.y = yy;
         t->v.z = z;

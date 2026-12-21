@@ -1,41 +1,55 @@
-/* FUN_801f7700 @ 801f7700  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801f7700 @ 801f7700  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801f7644 initializes both characters and the target bone. 801f7700 checks active,
+   subtracts the time step and caps the count. 801f77e4 reads the source and target matrices,
+   saves the aim point and increments the count after the call to 801b7c90.
+   character_generated.h and health_generated.h put health.flags42 at 0x310 + 0x42 = 0x352. */
 #include "match/ctx.h"
+
+typedef struct {
+    char p0[0x352];
+    u8 flags42;
+} Character;
+
+typedef struct {
+    char p0[4];
+    u8 active;
+    char p5[3];
+    u32 count;
+    f32 timer;
+    char p10[0x10];
+    Character *source;
+    Character *target;
+} Throw;
+
 extern u8 sda13_m66b0;
 extern u32 sda13_m66b4;
-extern char D_80360434[];
-M2C_UNK fn_801f77e4(char *);
+extern f32 D_80360434[];
+void fn_801f77e4(Throw *);
 
-void fn_801f7700(char *arg0) {
-    f32 temp_f1;
-    u8 temp_r3;
-    u8 var_r4;
-
-    if ((s8) sda13_m66b0 == 0) {
-        sda13_m66b4 = 0xFU;
-        sda13_m66b0 = 1U;
+void fn_801f7700(Throw *effect) {
+    if ((s8)sda13_m66b0 == 0) {
+        sda13_m66b4 = 15;
+        sda13_m66b0 = 1;
     }
-    if ((u8) M2C_FIELD(arg0, u8 *, 4) != 0) {
-        var_r4 = 0;
-        temp_r3 = M2C_FIELD(M2C_FIELD(arg0, char **, 0x24), u8 *, 0x352);
-        if (((temp_r3 >> 6U) & 1) && ((temp_r3 >> 5U) & 1)) {
-            var_r4 = 1;
-        }
-        if (var_r4 == 0) {
-            M2C_FIELD(arg0, u32 *, 8) = 0U;
-            M2C_FIELD(arg0, f32 *, 0xC) = (f32) (-1.0f);
-            M2C_FIELD(arg0, s32 *, 0x20) = 0;
-            M2C_FIELD(arg0, char **, 0x24) = NULL;
-            M2C_FIELD(arg0, u8 *, 4) = 0U;
+    if (effect->active) {
+        u8 valid = 0;
+        u8 flags = effect->target->flags42;
+        f32 timer;
+        if (((flags >> 6) & 1) && ((flags >> 5) & 1)) valid = 1;
+        if (!valid) {
+            effect->count = 0;
+            effect->timer = -1.0f;
+            effect->source = 0;
+            effect->target = 0;
+            effect->active = 0;
             return;
         }
-        temp_f1 = M2C_FIELD(arg0, f32 *, 0xC);
-        if (temp_f1 <= (0.0f)) {
-            fn_801f77e4(arg0);
+        timer = effect->timer;
+        if (timer <= 0.0f) {
+            fn_801f77e4(effect);
         } else {
-            M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_f1 - (*(f32 *)(D_80360434 + 4)));
+            effect->timer = timer - D_80360434[1];
         }
-        if ((u32) M2C_FIELD(arg0, u32 *, 8) >= (u32) sda13_m66b4) {
-            M2C_FIELD(arg0, u8 *, 4) = 0U;
-        }
+        if (effect->count >= sda13_m66b4) effect->active = 0;
     }
 }

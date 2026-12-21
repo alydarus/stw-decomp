@@ -1,4 +1,6 @@
-/* near_vcall64_flag @ 801beb48  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_vcall64_flag @ 801beb48  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801beb74 passes +4 to the entity lookup at 8006a218. The +a0 state tested here
+   is set by 801bea48 and switched on by 801bebd4. 80066434 tests the receiver's enabled flag. */
 //CPP
 struct VT {
     virtual int v0(int);
@@ -68,13 +70,19 @@ struct VT {
     virtual int v64(int);
 };
 extern char D_8035B330[];
-int fn_80066434(void);
-VT *fn_8006a218(char *, unsigned short);
-unsigned char fn_801beb48(char *p, int a) {
+struct Entity_8032FC7C {
+    char p0[4];
+    unsigned short id;
+    char p6[0xa0 - 6];
+    unsigned state;
+};
+extern "C" int fn_80066434(Entity_8032FC7C *);
+extern "C" VT *fn_8006a218(char *, unsigned short);
+unsigned char fn_801beb48(Entity_8032FC7C *p, int a) {
     unsigned char r = 0;
-    if ((unsigned char)fn_80066434() != 0) {
-        if ((unsigned char)fn_8006a218(D_8035B330, *(unsigned short *)(p + 4))->v64(a) != 0) {
-            if (*(unsigned *)(p + 0xA0) == 0) r = 1;
+    if ((unsigned char)fn_80066434(p) != 0) {
+        if ((unsigned char)fn_8006a218(D_8035B330, p->id)->v64(a) != 0) {
+            if (p->state == 0) r = 1;
         }
     }
     return r;

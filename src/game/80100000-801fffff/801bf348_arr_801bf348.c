@@ -1,32 +1,37 @@
-/* arr_801bf348 @ 801bf348  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
- * +0x48 = (float at +0x8 of entry +0x1ac of the pointer list - +0x198) / +0x19c, then sets +0x4d.
- * The list at +0x188 starts at word 3 of its block; its length is not known, so it is indexed as a pointer.
- * Written from the binary (no twin with this shape). */
+/* arr_801bf348 @ 801bf348  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* character_generated.h gives skeleton, anim_time, anim_rate and anim_id. skeleton_generated.h
+   puts anim_data at +0xc. 801bebd4 state 3 calls here for the remaining time and tests duration_set. */
 #include "match/ctx.h"
 
+/* GC 801bf348..801bf364 indexes anim_data without a bounds check. GC 801bf368 reads +8. */
 typedef struct {
     char p0[8];
     f32 x8;
 } R801bf348;
 
 typedef struct {
+    char p0[0xc];
+    R801bf348 *anim_data[0x184];
+} Skeleton;
+
+typedef struct {
     char p0[0x188];
-    R801bf348 **x188;   /* block whose pointer list starts at word 3 (+0xc) */
+    Skeleton *skeleton;
     char p18c[0x198 - 0x18c];
-    f32 x198;
-    f32 x19c;
+    f32 anim_time;
+    f32 anim_rate;
     char p1a0[0x1ac - 0x1a0];
-    int x1ac;
-} P801bf348;
+    int anim_id;
+} Character;
 
 typedef struct {
     char p0[0x48];
-    f32 x48;
-    char p4c;
-    u8 x4d;
-} O801bf348;
+    f32 remaining;
+    u8 use_animation;
+    u8 duration_set;
+} Gush;
 
-void arr_801bf348(O801bf348 *o, P801bf348 *p) {
-    o->x48 = (p->x188[p->x1ac + 3]->x8 - p->x198) / p->x19c;
-    o->x4d = 1;
+void arr_801bf348(Gush *gush, Character *who) {
+    gush->remaining = (who->skeleton->anim_data[who->anim_id]->x8 - who->anim_time) / who->anim_rate;
+    gush->duration_set = 1;
 }
