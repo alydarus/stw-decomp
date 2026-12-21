@@ -1,5 +1,12 @@
-/* FUN_800ffa7c @ 800ffa7c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800ffa7c @ 800ffa7c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Frontend::Update calls this at 800eef88 to hide each Vertex. The test at 800ffa68 checks for size -1. */
 #include "match/ctx.h"
-void fn_800ffa7c(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = -1;
+
+typedef struct Vertex {
+    f32 x, y, z;
+    u32 size;
+} Vertex;
+
+void fn_800ffa7c(Vertex *vertex) {
+    vertex->size = 0xffffffff;
 }

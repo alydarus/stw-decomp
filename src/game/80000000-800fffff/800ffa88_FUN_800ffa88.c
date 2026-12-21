@@ -1,5 +1,18 @@
-/* FUN_800ffa88 @ 800ffa88  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800ffa88 @ 800ffa88  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* VertexBlock::First in Frontend::Update (800ee928), called at 800eef80 and 800ef060 for 16-byte vertices. */
 #include "match/ctx.h"
-s32 fn_800ffa88(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0) + (M2C_FIELD(arg0, u16 *, 6) * 0x10);
+
+typedef struct Vertex {
+    f32 x, y, z;
+    u32 size;
+} Vertex;
+
+typedef struct VertexBlock {
+    Vertex *vertex;
+    u16 count;
+    u16 first;
+} VertexBlock;
+
+Vertex *fn_800ffa88(VertexBlock *block) {
+    return &block->vertex[block->first];
 }

@@ -1,13 +1,29 @@
-/* fn800fd90c_b @ 800fd90c  EXACT GC/2.7 -O4,s -str pool (worker H3) */
+/* fn800fd90c_b @ 800fd90c  EXACT GC/2.7 -O4,s -str pool (worker H3); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* NamedItemIterator at 800f6710 traverses this layout. Each element is destroyed by 800fd978. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-void fn_800fd978(char *p, s32 n);
-void fn_800fd90c(char *p) {
-    while (*(u32 *)(p + 0x10)) {
-        *(u32 *)(p + 0x10) -= 1;
-        fn_800fd978(*(char **)p + *(u32 *)(p + 0x10) * 8, -1);
+
+typedef struct String { char *text; } String;
+typedef struct NamedItem {
+    String name;
+    void *item;
+} NamedItem;
+
+typedef struct NamedItemList {
+    NamedItem *data;
+    struct NamedItemList *next;
+    struct NamedItemList *prev;
+    u32 room;
+    u32 count;
+} NamedItemList;
+
+extern void fn_800fd978(NamedItem *, s32);
+
+void fn_800fd90c(NamedItemList *list) {
+    while (list->count) {
+        --list->count;
+        fn_800fd978(&list->data[list->count], -1);
     }
-    if (*(char **)(p + 4)) {
-        fn_800fd90c(*(char **)(p + 4));
+    if (list->next) {
+        fn_800fd90c(list->next);
     }
 }

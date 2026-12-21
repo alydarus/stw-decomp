@@ -1,30 +1,51 @@
-/* 800f6a30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f6a30 */
+/* 800f6a30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f6a30; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* StringList constructor 800f6ef0 calls the same allocator. StringIterator at 800f6b84 advances the source. */
+/* GC 800f6b34 passes a null position to 800f6b50 for end. The test after 800f6adc uses only the low byte. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { char p[0x14]; } It;
-typedef struct { void *x0; int x4; int x8; int xc; int x10; } O;
-extern void *fn_800f6c78(O *, int);
-extern It *fn_800f6c40(It *, void *);
-extern It *fn_800f6c14(It *, It *);
-extern void *fn_800f6c0c(It *);
-extern void fn_800f6d48(O *, void *);
-extern void fn_800f6b84(It *);
-extern It *fn_800f6b2c(It *, void *);
-extern u8 fn_800f6adc(It *, It *);
-O *fn_800f6a30(O *o, void *x) {
-    It it2;
-    It it1;
-    It tmp;
-    o->x4 = 0;
-    o->x8 = 0;
-    o->xc = 8;
-    o->x10 = 0;
-    o->x0 = fn_800f6c78(o, o->xc);
-    fn_800f6c40(&it1, x);
-    fn_800f6c14(&it2, &it1);
-    while (fn_800f6b2c(&tmp, x), fn_800f6adc(&it2, &tmp)) {
-        fn_800f6d48(o, fn_800f6c0c(&it2));
-        fn_800f6b84(&it2);
+
+typedef struct String { char *text; } String;
+
+typedef struct StringList {
+    String *data;
+    struct StringList *next;
+    struct StringList *prev;
+    u32 room;
+    u32 count;
+} StringList;
+
+typedef struct StringIterator {
+    String *at;
+    String *before;
+    String *past;
+    StringList *prev;
+    StringList *next;
+} StringIterator;
+
+extern String *fn_800f6c78(StringList *, u32);
+extern void fn_800f6c40(StringIterator *, StringList *);
+extern void fn_800f6c14(StringIterator *, const StringIterator *);
+extern String *fn_800f6c0c(StringIterator *);
+extern void fn_800f6d48(StringList *, String *);
+extern void fn_800f6b84(StringIterator *);
+extern void fn_800f6b2c(StringIterator *, StringList *);
+extern u8 fn_800f6adc(StringIterator *, StringIterator *);
+
+StringList *fn_800f6a30(StringList *list, StringList *source) {
+    StringIterator it;
+    StringIterator begin;
+    StringIterator end;
+
+    list->next = 0;
+    list->prev = 0;
+    list->room = 8;
+    list->count = 0;
+    list->data = fn_800f6c78(list, list->room);
+
+    fn_800f6c40(&begin, source);
+    fn_800f6c14(&it, &begin);
+    while (fn_800f6b2c(&end, source), fn_800f6adc(&it, &end)) {
+        fn_800f6d48(list, fn_800f6c0c(&it));
+        fn_800f6b84(&it);
     }
-    return o;
+    return list;
 }
