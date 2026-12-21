@@ -1,4 +1,6 @@
-/* fn_8000f1ec @ 8000f1ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_8000f1ec @ 8000f1ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Actor+0xc0 is PowerState with guard at +0x1d (character_hit_800468e0.h). GC 8000f6a4 clamps the pitch toward -atan2(y, horizontal length) plus drop and stores it at +0x1b4. */
+/*
  * The Xbox partner 0x772f0 subtracts the actor position from a virtual result. GC 8000f25c retains the
  * actor before the call through slot +0x98, then reads xyz from that actor and the returned pointer.
  * 8000f2a8 writes f29 to out.w with no local definition. The 3-component difference preserves this original unset read.
@@ -69,9 +71,9 @@ struct Holder {
     virtual const V4 *grip() = 0;
 };
 
-struct Cfg {
+struct PowerState {
     char p0[0x1d];
-    u8 x1d;
+    u8 guard;
 };
 
 struct Player {
@@ -90,10 +92,10 @@ struct Actor {
     char p24[0x50 - 0x24];
     f32 heading;
     char p54[0xc0 - 0x54];
-    Cfg *cfg;
+    PowerState *power;
     char pc4[0xe0 - 0xc4];
     Player anim;
-    f32 x1b4;
+    f32 pitch;
     char p1b8[0x5f0 - 0x1b8];
     Holder *held;
 };
@@ -127,7 +129,7 @@ struct Ctrl {
     char p0[4];
     Actor *actor;
     char p8[0x14 - 8];
-    f32 x14;
+    f32 pitch;
 };
 
 struct Stick {
@@ -152,7 +154,7 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
     Holder *h;
     Actor *a;
     int id;
-    if (c->actor->cfg->x1d)
+    if (c->actor->power->guard)
         FUN_800495f0(c->actor, 0x100);
     else
         FUN_800495f0(c->actor, 8);
@@ -160,7 +162,7 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
     if (h) {
         *out = *h->grip() - c->actor->pos;
         *ok = 1;
-        fn_8000f6a4(&c->x14, c->actor, out);
+        fn_8000f6a4(&c->pitch, c->actor, out);
         id = 0x6c;
     } else {
         f32 turn = FUN_8005cf7c(D_80358f58)->x;

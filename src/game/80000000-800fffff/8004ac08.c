@@ -1,13 +1,15 @@
-/* 8004ac08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004ac08 */
+/* 8004ac08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004ac08; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8015a14c takes a Vec3 position and measures distance to sda_m7708->position at the same offset (+0x14). */
 #include "match/ctx.h"
 /* switch values from the jump tables 80316684 (first) and 8031665c (second); the third is a compare tree with its own 3..4 range */
-typedef struct E { char p0[0x14]; char x14[4]; } E;
+typedef struct Vec3 { float x, y, z; } Vec3;
+typedef struct E { char p0[0x14]; Vec3 position; } E;
 typedef struct G { int x; char p[0x40]; } G;
 extern E *sda_m7708;
 extern G D_803af484;
 extern void fn_8015b070(const E *, E *);
 extern int fn_8015b00c(const E *);
-extern void fn_8015a14c(u32, char *, u32);
+extern void fn_8015a14c(int, const Vec3 *, int);
 extern void fn_80204340(G *, int, E *);
 void fn_8004ac08(const E *a, E *b)
 {
@@ -25,7 +27,8 @@ void fn_8004ac08(const E *a, E *b)
             case 8: j = 7; break;
             case 9: j = 8; break;
             }
-            if (j != 0xffffffff && k != 0xffffffff) fn_8015a14c(j, b->x14, k);
+            if (j != 0xffffffff && k != 0xffffffff)
+                fn_8015a14c(j, &b->position, k);
         } else {
             int t = fn_8015b00c(sda_m7708);
             int u = fn_8015b00c(a != sda_m7708 ? a : b);

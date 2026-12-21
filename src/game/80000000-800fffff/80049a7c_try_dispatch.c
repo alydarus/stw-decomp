@@ -1,6 +1,21 @@
-/* try_dispatch @ 80049a7c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* try_dispatch @ 80049a7c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80330f20 (Ladder, 801d5bac) dispatches +0x12c to 801d6240. Via 801d62c8, 801d6424 stores the ladder at Character+0x564 and sets bit 0x20 at +0x56c. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct B56c { char pad[0x56c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-int fn_801d637c(char *, char *);
-int fn_80049a7c(char *p) { if (((struct B56c *)p)->a2 && *(u32 *)(p + 0x564) != 0) { fn_801d637c(*(char **)(p + 0x564), p); return 1; } return 0; }
+
+typedef struct Ladder Ladder;
+typedef struct {
+    char p0[0x564];
+    Ladder *ladder;
+    char p568[4];
+    u8 : 2, b20 : 1, : 5;
+} Character;
+
+extern u8 fn_801d637c(Ladder *, Character *);
+
+int fn_80049a7c(Character *c) {
+    if (c->b20 && c->ladder) {
+        fn_801d637c(c->ladder, c);
+        return 1;
+    }
+    return 0;
+}

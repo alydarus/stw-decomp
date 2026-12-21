@@ -1,5 +1,7 @@
-/* fn_800555f0 @ 800555f0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
- * Moves the vector at +0x24 towards the one passed: x and z are scaled by 0.85, then 1.1 of the parameter's x and z
+/* fn_800555f0 @ 800555f0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8002add4 passes its fighter. GC 80040bec integrates the same Character velocity vector at +0x24 (include/character_generated.h). */
+/*
+ * Updates the horizontal velocity: x and z are scaled by 0.85, then 1.1 of the parameter's x and z
  * is added; the result is kept only while its squared length in the x-z plane stays below 100.
  * Written from the binary and its Xbox counterpart 0x0010a330, which copies the vector to a local, scales x and z
  * first, then adds, tests the x-z squared length (0x001ad550) and assigns back with an operator= that returns the
@@ -15,19 +17,19 @@ struct V4 {
     f32 len2_xz() const { return x * x + z * z; }
 };
 
-struct O800555f0 {
+struct Character {
     char p0[0x24];
-    V4 x24;
+    V4 vel;
 };
 
-extern "C" void fn_800555f0(O800555f0 *o, const V4 &v) {
-    V4 t = o->x24;
+extern "C" void fn_800555f0(Character *o, const V4 &v) {
+    V4 t = o->vel;
 
     t.x *= 0.85f;
     t.z *= 0.85f;
     t.x += 1.1f * v.x;
     t.z += 1.1f * v.z;
     if (t.len2_xz() < 100.0f) {
-        o->x24 = t;
+        o->vel = t;
     }
 }

@@ -1,9 +1,18 @@
-/* FUN_800498e8 @ 800498e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800498e8 @ 800498e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Character+0x2d0 is carried_object (character_generated.h). GC 80049998 passes +0x2d4 to 800cd48c as message text for line 2. The call here keeps the Character in r3. */
 #include "match/ctx.h"
-M2C_UNK fn_80049998();
 
-void fn_800498e8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2D0) = 0;
-    fn_80049998();
-    M2C_FIELD(arg0, s32 *, 0x2D4) = 0;
+typedef struct Carried Carried;
+typedef struct {
+    char p0[0x2d0];
+    Carried *carried_object;
+    char *text;
+} Character;
+
+extern void fn_80049998(Character *);
+
+void fn_800498e8(Character *c) {
+    c->carried_object = 0;
+    fn_80049998(c);
+    c->text = 0;
 }

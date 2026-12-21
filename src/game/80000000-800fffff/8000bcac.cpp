@@ -1,17 +1,17 @@
-/* 8000bcac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000bcac */
+/* 8000bcac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000bcac; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
+/* GC 8000b150 gets the FileRecord from 8000af3c. GC 8000b0e8 adds end - begin to +0x48, 8000bcac and 8000bee4 advance it by the read count and 8000c0b8 resets it to cur - base. PackedFile fields follow 8000c0b8. GC 8000b0e8 sets +0x50 from the pack entry offset. */
 #include "match/ctx.h"
 
-#include "match/ctx.h"
 typedef unsigned int u32;
-struct R;
-struct S {
-    R *x0;
-    u32 x4;
-    u32 x8;
-    u32 xc;
-    u32 x10;
-    u32 x14;
+struct FileRecord;
+struct PackedFile {
+    FileRecord *record;
+    u32 begin;
+    u32 end;
+    u32 base;
+    u32 limit;
+    u32 cur;
     char p18[4];
     virtual void v0();
     virtual void v1();
@@ -22,74 +22,74 @@ struct S {
     virtual bool v5();
     virtual bool v6();
 };
-struct R {
+struct FileRecord {
     char p0[0x40];
-    u32 x40;
+    u32 buffer;
     char p44[4];
-    int x48;
-    S *x4c;
-    int x50;
+    int streamOffset;
+    PackedFile *pack;
+    int packOffset;
 };
 extern "C" u32 fn_8000e8a0(const u32 *, const u32 *);
-extern "C" u32 fn_8000a61c(char *, u32, R *);
+extern "C" u32 fn_8000a61c(char *, u32, FileRecord *);
 extern "C" void CopyBytes(char *, u32, u32);
-extern "C" u32 fn_8000bcac(S *o, char *dst, u32 n);
-u32 fn_8000bcac(S *o, char *dst, u32 n) {
-    R *r;
-    S *s;
-    u32 p;
-    u32 lim;
-    u32 k;
-    S *t;
-    u32 d;
-    u32 res;
-    if (o->x14 == o->x8 && n < 0x800) {
+extern "C" u32 fn_8000bcac(PackedFile *file, char *dst, u32 n);
+u32 fn_8000bcac(PackedFile *file, char *dst, u32 n) {
+    FileRecord *record;
+    PackedFile *pack;
+    u32 position;
+    u32 length;
+    u32 copied;
+    PackedFile *source;
+    u32 offset;
+    u32 bytesRead;
+    if (file->cur == file->end && n < 0x800) {
         u32 avail, want;
-        avail = o->v5() ? o->x8 - o->x14 : 0;
+        avail = file->v5() ? file->end - file->cur : 0;
         want = n;
-        res = fn_8000e8a0(&want, &avail);
-        CopyBytes(dst, o->x4, res);
-        o->x14 += res;
-        return res;
+        bytesRead = fn_8000e8a0(&want, &avail);
+        CopyBytes(dst, file->begin, bytesRead);
+        file->cur += bytesRead;
+        return bytesRead;
     }
     {
-        r = o->x0;
-        s = r->x4c;
-        if (s) {
+        record = file->record;
+        pack = record->pack;
+        if (pack) {
             bool ok;
-            s->x14 = r->x50 + (o->x14 - o->xc) + s->xc;
-            if (s->x14 < s->x4 || s->x8 <= s->x14) ok = s->v6();
+            pack->cur = record->packOffset + (file->cur - file->base) + pack->base;
+            if (pack->cur < pack->begin || pack->end <= pack->cur) ok = pack->v6();
             else ok = true;
             if (!ok) return 0;
             {
-                p = o->x14 - o->xc;
-                lim = o->x10 - o->xc;
-                if (n > lim - p) n = lim - p;
+                position = file->cur - file->base;
+                length = file->limit - file->base;
+                if (n > length - position) n = length - position;
             }
             {
-                t = o->x0->x4c;
-                if (t->x14 + n >= t->x8) {
-                    k = t->x8 - t->x14;
-                    CopyBytes(dst, t->x14, k);
-                    t->x14 += k;
-                    if (n != k) k += t->v4(dst + k, n - k);
+                source = file->record->pack;
+                if (source->cur + n >= source->end) {
+                    copied = source->end - source->cur;
+                    CopyBytes(dst, source->cur, copied);
+                    source->cur += copied;
+                    if (n != copied) copied += source->v4(dst + copied, n - copied);
                 } else {
-                    CopyBytes(dst, t->x14, n);
-                    t->x14 += n;
-                    k = n;
+                    CopyBytes(dst, source->cur, n);
+                    source->cur += n;
+                    copied = n;
                 }
-                res = k;
+                bytesRead = copied;
             }
         } else {
-            res = fn_8000a61c(dst, n, r);
+            bytesRead = fn_8000a61c(dst, n, record);
         }
     }
     {
-        d = res + (o->x14 - o->xc);
-        o->x10 = o->x0->x40 + (o->x10 - o->xc) - d;
-        o->xc = o->x0->x40 - d;
+        offset = bytesRead + (file->cur - file->base);
+        file->limit = file->record->buffer + (file->limit - file->base) - offset;
+        file->base = file->record->buffer - offset;
     }
-    o->x4 = o->x8 = o->x14 = o->x0->x40;
-    o->x0->x48 += res;
-    return res;
+    file->begin = file->end = file->cur = file->record->buffer;
+    file->record->streamOffset += bytesRead;
+    return bytesRead;
 }
