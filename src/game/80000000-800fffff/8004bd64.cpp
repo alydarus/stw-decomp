@@ -1,4 +1,7 @@
-/* 8004bd64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004bd64 */
+/* 8004bd64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004bd64; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Field names: include/include/character_generated.h and include/include/battlestats_generated.h. airborne = +0x234 bit 0x80, simple_damage = +0x23a bit 0x02 and invulnerable =
+   +0x5d0 bit 0x10 there; force_impact_remap = +0x79 bit 0x20 in include/include/battle_stats_bits.h.
+   score at +0xd0 (8004036c). 8005847c accumulates awards and adds to score+0x30 every fifth hit, as in 80058058. */
 //CPP
 #include "match/ctx.h"
 
@@ -7,42 +10,46 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 struct V3 { f32 x, y, z; };
-struct Info {
+struct Progress {
+    char p0[0xd0];
+    char score[1];
+};
+struct BattleStats {
     char p[0x40];
-    u16 x40[9];
-    short x52;
+    u16 impact_level_remap[9];
+    short max_health;
     char p54[0x76 - 0x54];
-    u8 x76;
+    u8 experience;
     char p77[0x79 - 0x77];
-    u8 : 2, x79b : 1, : 5;
+    u8 : 2, force_impact_remap : 1, : 5;
 };
 struct Ch {
     char p[0xbc];
-    int xbc;
+    Progress *progress;
     char pc0[0xc4 - 0xc0];
-    int xc4;
+    int char_type;
     char pc8[0x1ac - 0xc8];
-    int x1ac;
+    int anim_id;
     char p1b0[0x233 - 0x1b0];
-    u8 x233 : 1, : 7;
-    u8 x234 : 1, : 7;
+    struct { u8 b80 : 1, : 7; } flags233;
+    u8 airborne : 1, : 7;
     char p235[0x23a - 0x235];
-    u8 : 6, x23a : 1, : 1;
+    u8 : 6, simple_damage : 1, : 1;
     char p23b[0x310 - 0x23b];
-    Info *x310;
+    BattleStats *stats;
     char p314[0x31a - 0x314];
-    short x31a;
+    short hp;
     char p31c[0x34c - 0x31c];
-    int x34c;
+    int health_mode;
     char p350[0x5d0 - 0x350];
-    u8 : 3, x5d0 : 1, : 4;
+    u8 : 3, invulnerable : 1, : 4;
 };
 extern Ch *sda_m7708;
 extern "C" {
 u16 fn_80052e80(u16);
 int fn_800468e0(Ch *, u32, Ch *, int);
 u8 fn_8004adf0(Ch *, u32, Ch *);
-void fn_8005847c(int, u8, int);
+void fn_8005847c(char *, u8, int);
 void fn_8015e46c(Ch *, int, int);
 void fn_801cee08(Ch *);
 void fn_801cef68(Ch *);
@@ -53,39 +60,39 @@ void fn_800525c0(Ch *, u16, Ch *, V3 *, int);
 inline bool Downed(Ch *c)
 {
     bool r = false;
-    if (c->x5d0 || c->x34c == 2 || c->x34c == 3) r = true;
+    if (c->invulnerable || c->health_mode == 2 || c->health_mode == 3) r = true;
     return r;
 }
 inline bool Dead(Ch *c)
 {
     bool r = false;
-    if (c->x5d0 || c->x34c == 2 || c->x34c == 4 || c->x233) r = true;
+    if (c->invulnerable || c->health_mode == 2 || c->health_mode == 4 || c->flags233.b80) r = true;
     return r;
 }
-inline u16 Remap(Info *t, u16 k)
+inline u16 Remap(BattleStats *t, u16 k)
 {
     if (k >= 9) return k;
-    u16 v = t->x40[k & 0xf];
+    u16 v = t->impact_level_remap[k & 0xf];
     if (v != (k & 0xf)) return v;
     return k;
 }
 extern "C" void fn_8004bd64(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
 {
-    if (c->xc4 == 0x3f || c->xc4 == 0x48) return;
+    if (c->char_type == 0x3f || c->char_type == 0x48) return;
     if (Downed(c) && Dead(c)) return;
-    if (c->x23a) {
+    if (c->simple_damage) {
         fn_8004adf0(c, dmg, src);
         return;
     }
     if (!Downed(c)) fn_800468e0(c, dmg, src, 0);
-    if (c->x234) type = 4;
+    if (c->airborne) type = 4;
     bool killed = false;
-    if (c->x31a == 0) {
+    if (c->hp == 0) {
         killed = true;
         type = fn_80052e80(type);
-        if (type == 10 && src->xc4 == 0) fn_8005847c(src->xbc + 0xd0, c->x310->x76, c->x310->x52);
+        if (type == 10 && src->char_type == 0) fn_8005847c(src->progress->score, c->stats->experience, c->stats->max_health);
     }
-    if (!c->x23a) {
+    if (!c->simple_damage) {
         if (!killed) {
             fn_8015e46c(c, 0xf, -1);
             if (src) {
@@ -96,7 +103,7 @@ extern "C" void fn_8004bd64(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
             fn_8015e46c(c, 0x2b, -1);
             if (src) {
                 fn_801cf01c(src);
-                if (src->x1ac == 0x66) fn_8015e46c(c, 0x2f, -1);
+                if (src->anim_id == 0x66) fn_8015e46c(c, 0x2f, -1);
                 else fn_8015e46c(c, 0x11, -1);
             } else {
                 fn_8015e46c(c, 0x11, -1);
@@ -104,7 +111,7 @@ extern "C" void fn_8004bd64(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
         }
     }
     if (type != 9) {
-        if (c->x310->x79b && !c->x234) type = Remap(c->x310, type);
+        if (c->stats->force_impact_remap && !c->airborne) type = Remap(c->stats, type);
         if (type == 0xe) type = 1;
     }
     if (type != 9) {

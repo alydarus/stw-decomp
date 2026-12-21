@@ -1,4 +1,6 @@
-/* 8004d66c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeHit2__FP9CharacterP9CharacterUsiiUc */
+/* 8004d66c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeHit2__FP9CharacterP9CharacterUsiiUc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   counters (progress +0x108) as in include/include/character_hit_800468e0.h; impact_level_remap from
+   include/include/battlestats_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -58,7 +60,8 @@ static inline void ShowHit(Character *hit, Character *by) {
         }
     }
 }
-static inline char *StatsOf(Character *c) { return (char *)c->progress + 0x108; }
+struct PlayerProgress { char p0[0x108]; char counters[1]; };
+static inline char *StatsOf(Character *c) { return c->progress->counters; }
 /* a raging fighter cannot be hurt; the hit falls back on the other one */
 static inline bool RageTurnsHit(Character *self, Character *a) {
     if (self->power && Rage_is_active(self->power)) {
@@ -84,7 +87,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
 /* the impact this kind of fighter takes instead; its table lies at 0x40 of its numbers */
 static inline unsigned short ImpactFor(Character *c, unsigned short impact) {
     if (impact >= 9) return impact;
-    unsigned short *table = (unsigned short *)((char *)c->health.stats + 0x40);
+    unsigned short *table = c->health.stats->impact_level_remap;
     int other = table[impact & 0xf];
     if (other != (impact & 0xf)) return other;
     return impact;
