@@ -1,16 +1,30 @@
-/* FUN_800fb66c @ 800fb66c  EXACT with GC/2.7 -O4,s -str pool (clone of template t2.cpp @ 800f6e64) */
+/* FUN_800fb66c @ 800fb66c  EXACT with GC/2.7 -O4,s -str pool (clone of template t2.cpp @ 800f6e64); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800fb688 calls 800fb6f8. Its definition takes C * with C++ linkage
+ * (fn_800fb6f8__FP1C). Keep the same block declaration here. */
 #include "match/ctx.h"
-struct V { void *data; struct V *p; };
-extern "C" void fn_800fb6f8(V *);
-extern "C" void fn_800fb6d4(V *, void *);
-extern "C" void fn_800f43c4(V *);
-extern "C" V *fn_800fb66c(V *t, short f);
-extern "C" V *fn_800fb66c(V *t, short f) {
-    if (t) {
-        fn_800fb6f8(t);
-        if (t->p) fn_800fb66c(t->p, 1);
-        fn_800fb6d4(t, t->data);
-        if (f > 0) fn_800f43c4(t);
+
+struct T;
+struct C {
+    T *e;
+    C *next;
+    int a, b;
+    u32 n;
+};
+
+void fn_800fb6f8(C *);
+extern "C" void fn_800fb6d4(C *, void *);
+extern "C" void fn_800f43c4(C *);
+
+extern "C" C *fn_800fb66c(C *block, short releaseBlock) {
+    if (block) {
+        fn_800fb6f8(block);
+        if (block->next) {
+            fn_800fb66c(block->next, 1);
+        }
+        fn_800fb6d4(block, block->e);
+        if (releaseBlock > 0) {
+            fn_800f43c4(block);
+        }
     }
-    return t;
+    return block;
 }
