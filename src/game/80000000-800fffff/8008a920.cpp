@@ -1,4 +1,5 @@
-/* 8008a920 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008a920 */
+/* fn_8008a920 @ 8008a920 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008a920; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 8008ab1c reads the same owner and radius. 8008c868 initializes the height. The original copies the unset fourth component below. */
 //CPP
 #include "match/ctx.h"
 
@@ -47,27 +48,32 @@ struct V4 {
     V4 operator*(float k) const { return V4(x * k, y * k, z * k); }
     float len() const { return My_sqrtf(x * x + y * y + z * z); }
 };
-typedef struct { char p[0x14]; float x14, x18, x1c; char q[0xa8 - 0x20]; float xa8; } E;
-typedef struct { char p[0x78]; float x78; char q[0x8c - 0x7c]; E *x8c; } O;
+typedef struct { char p[0x14]; float x, y, z; char q[0xa8 - 0x20]; float radius; } Character;
+typedef struct {
+    char p[0x78];
+    float height;
+    char q[0x8c - 0x7c];
+    Character *owner;
+} Path;
 extern "C" u8 fn_8008b3a4(void *, void *);
 extern "C" u8 fn_8008ab1c(const void *, const void *, const void *, int, void *);
-extern "C" u8 fn_8008a920(const O *o, const E *p);
-u8 fn_8008a920(const O *o, const E *p)
+extern "C" u8 fn_8008a920(const Path *path, const Character *other);
+u8 fn_8008a920(const Path *path, const Character *other)
 {
     char out[0x2c];   /* hit record filled by 8008ab1c */
-    E *e = o->x8c;
-    V4 a(e->x14, o->x78 + e->x18, e->x1c);
-    V4 b(p->x14, o->x78 + p->x18, p->x1c);
+    Character *owner = path->owner;
+    V4 a(owner->x, path->height + owner->y, owner->z);
+    V4 b(other->x, path->height + other->y, other->z);
     /* ORIGINAL READS UNSET VALUE: b = a + .. copies the never-set .w of the operator+ temp (fix for PC port) */
-    if (e->xa8 > 0.5f) {
+    if (owner->radius > 0.5f) {
         V4 d(b.x - a.x, b.y - a.y, b.z - a.z);
         float len = d.len();
         float inv = 1.0f / len;
-        float k = len - o->x8c->xa8;
+        float k = len - path->owner->radius;
         b = a + (d * k) * inv;
     }
     if (fn_8008b3a4(&a, &b)) {
-        return fn_8008ab1c(o, &a, &b, 1, out);
+        return fn_8008ab1c(path, &a, &b, 1, out);
     }
     return 1;
 }

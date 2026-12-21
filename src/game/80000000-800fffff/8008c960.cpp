@@ -1,7 +1,6 @@
-/* 8008c960 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008c960 */
+/* fn_8008c960 @ 8008c960 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008c960; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 80085488 appends +0x66 last. 80075524 loads the waypoint table. 8008cd7c passes +0x98 as the goal to 80089b40. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 typedef unsigned int u32;
@@ -41,31 +40,31 @@ inline static f32 My_sqrtf(f32 x)
     }
 }
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} float LengthSq() const { return x * x + y * y + z * z; } };
-struct T { float x, y, z; char pc[0x20 - 0xc]; };
-struct E { char p[0x14]; float x14, x18, x1c; };
-struct O {
+struct Waypoint { float x, y, z; char pc[0x20 - 0xc]; };
+struct Character { char p[0x14]; float x, y, z; };
+struct Path {
     char p[0x66];
-    short x66;
+    short last;
     char p68[0x8c - 0x68];
-    E *x8c;
+    Character *owner;
     char p90[0x98 - 0x90];
-    float x98, x9c, xa0;
+    V3 goalPosition;
 };
-struct TB { T *b; unsigned int n; };
-extern "C" TB sda_m733c;
-extern "C" void fn_8008cb80(O *, float *);
+struct WaypointArray { Waypoint *data; unsigned int count; };
+extern "C" WaypointArray sda_m733c;
+extern "C" void fn_8008cb80(Path *, float *);
 
-extern "C" int fn_8008c960(O *o, float *p);
-int fn_8008c960(O *o, float *p)
+extern "C" int fn_8008c960(Path *path, float *p);
+int fn_8008c960(Path *path, float *p)
 {
-    s16 i = o->x66;
-    if (i < 0 || (u32)i >= sda_m733c.n) return 1;
-    T *t = &sda_m733c.b[i];
+    s16 i = path->last;
+    if (i < 0 || (u32)i >= sda_m733c.count) return 1;
+    Waypoint *t = &sda_m733c.data[i];
     if (V3(t->x - p[0], t->y - p[1], t->z - p[2]).LengthSq() > 100.0f) return 1;
-    V3 a(p[0] - o->x98, p[1] - o->x9c, p[2] - o->xa0);
+    V3 a(p[0] - path->goalPosition.x, p[1] - path->goalPosition.y, p[2] - path->goalPosition.z);
     float len = My_sqrtf(a.x * a.x + a.y * a.y + a.z * a.z);
-    E *e = o->x8c;
-    V3 b(o->x98 - e->x14, o->x9c - e->x18, o->xa0 - e->x1c);
+    Character *owner = path->owner;
+    V3 b(path->goalPosition.x - owner->x, path->goalPosition.y - owner->y, path->goalPosition.z - owner->z);
     float inv = 1.0f / len;
     a.x *= inv;
     a.y *= inv;
@@ -75,7 +74,7 @@ int fn_8008c960(O *o, float *p)
     b.y *= r;
     b.z *= r;
     if (b.x * a.x + b.y * a.y + b.z * a.z > 0.0f) {
-        fn_8008cb80(o, p);
+        fn_8008cb80(path, p);
         return 0;
     }
     return 1;

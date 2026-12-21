@@ -1,7 +1,6 @@
-/* 8008ed4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008ed4c */
+/* fn_8008ed4c @ 8008ed4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008ed4c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 8008ed04 passes its FileName. 8008e95c formats variation_%d from +0x100 and the part number. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 
@@ -44,10 +43,10 @@ struct F {
     char Get() { if (x14 == x8 && !fill()) return -1; return *x14++; }
 };
 typedef struct T { int a; } T;
-typedef struct O {
-    char p0[0x100];
-    u8 x100[9];
-} O;
+typedef struct FileName {
+    char name[0x100];
+    u8 variation[9];
+} FileName;
 typedef struct C { char p0[0x24]; char name[1]; } C;
 extern char D_80361984[];
 extern "C" char *strcat(char *, const char *);
@@ -60,7 +59,7 @@ extern "C" C *fn_80075154(char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
-extern "C" void fn_8008ed4c(O *o) {
+extern "C" void fn_8008ed4c(FileName *fileName) {
     int v;
     int n;
     int n2;
@@ -69,7 +68,7 @@ extern "C" void fn_8008ed4c(O *o) {
     char line[0x1000];
     char key[0x1000];
     int i;
-    for (i = 0; i < 9; i++) o->x100[i] = 0;
+    for (i = 0; i < 9; i++) fileName->variation[i] = 0;
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
     else scpy(path, "");
     strcat(path, "ENTITIES\\character_progression.txt");
@@ -95,33 +94,33 @@ extern "C" void fn_8008ed4c(O *o) {
         s += n2;
         if (stricmp(key, "SWORD") == 0) {
             sscanf(s, " %d", &v);
-            o->x100[0] = v;
+            fileName->variation[0] = v;
         }
         if (stricmp(key, "SPEAR") == 0) {
             sscanf(s, " %d", &v);
-            o->x100[1] = v;
+            fileName->variation[1] = v;
         }
         if (stricmp(key, "AXE") == 0) {
             sscanf(s, " %d", &v);
-            o->x100[2] = v;
+            fileName->variation[2] = v;
         }
         if (stricmp(key, "BOW") == 0) {
             sscanf(s, " %d", &v);
-            o->x100[4] = v;
-            o->x100[6] = v;
+            fileName->variation[4] = v;
+            fileName->variation[6] = v;
         }
         if (stricmp(key, "SHIELD") == 0) {
             sscanf(s, " %d", &v);
-            o->x100[5] = v;
+            fileName->variation[5] = v;
         }
         if (stricmp(key, "TWIN_SWORDS") == 0) {
             sscanf(s, " %d", &v);
-            o->x100[7] = v;
-            o->x100[3] = v;
+            fileName->variation[7] = v;
+            fileName->variation[3] = v;
         }
         if (stricmp(key, "SPARTAN_DISPLAY") == 0) {
             sscanf(s, " %d", &v);
-            o->x100[8] = v;
+            fileName->variation[8] = v;
         }
     }
 }

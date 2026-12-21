@@ -1,5 +1,13 @@
-/* FUN_8008e868 @ 8008e868  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8008e868 @ 8008e868  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 80091bb4 identifies CharacterKind. 80090930 tests +0x4d to select the STONE texture loaded at 8009799c. */
 #include "match/ctx.h"
-void fn_8008e868(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x4D) = 0;
+
+typedef struct {
+    char p0[0x4d];
+    s8 stone;
+} CharacterKind;
+
+void fn_8008e868(CharacterKind *kind)
+{
+    kind->stone = 0;
 }
