@@ -1,4 +1,8 @@
-/* 80288158 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_80288158 */
+/* fn_80288158 @ 80288158  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* GC 80288268 stores incoming f31 as w without setting it first. GC 80288280..80288290 takes +0x14 without a null check in case 2. */
+/* Evidence: called from 8028770c (Activity vtable 0x8033fa34); +0x28 is the voice slot index passed to
+   fn_802755d0(g_world + 0x134, &t->voice_slot) (802755d0_fn_802755d0.cpp: "Releases the voice whose index is
+   in *slot"); &t->p10->pos replaces (char *)t->p10 + 0x14 (pos at +0x14 of struct O). */
 //CPP
 #include "match/ctx.h"
 
@@ -6,7 +10,7 @@ struct V3 { f32 x, y, z, q; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {
 inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
 struct V4 { f32 x, y, z, w; V4() {} V4(const V3 &v, f32 d) : x(v.x), y(v.y), z(v.z), w(d) {} };
 struct O { char pad[0x14]; V3 pos; char pad2[0x5f4 - 0x24]; int s5f4; };
-struct T { int a; O *o; char pad[8]; O *p10; char pad2[0x14]; char x28[8]; s8 b30; };
+struct T { int a; O *o; char pad[8]; O *p10; char pad2[0x14]; s32 voice_slot; s32 pad2c; s8 b30; };
 typedef struct { char d[0x750]; } E750;
 extern E750 D_803d6c24[3];
 struct SE { char pad[0x14]; char x14[4]; };
@@ -18,11 +22,11 @@ extern void *sda13_m6a54;
 extern "C" {
 void fn_8028bbcc(void *);
 void fn_800e0794(void *, int);
-void fn_802755d0(void *, void *);
+void fn_802755d0(void *, s32 *);
 void fn_80222f54(void *, V4 *, int, int, f32);
 void fn_800df73c(void *);
-void fn_8019740c(void *, void *);
-void fn_80197bb0(void *, void *);
+void fn_8019740c(void *, V3 *);
+void fn_80197bb0(void *, V3 *);
 void fn_80200fe8(void *);
 }
 extern "C" void fn_80288158(T *t) {
@@ -36,7 +40,7 @@ extern "C" void fn_80288158(T *t) {
         }
         break;
     case 1:
-        fn_802755d0(g_world + 0x134, t->x28);
+        fn_802755d0(g_world + 0x134, &t->voice_slot);
         if (t->p10) {
             f32 w;
             V4 v((t->o->pos + t->p10->pos) * sda13_m7b04, w);
@@ -45,9 +49,9 @@ extern "C" void fn_80288158(T *t) {
         break;
     case 2: {
         int i;
-        char *q;
+        V3 *q;
         fn_800df73c(&D_8038d9e0);
-        q = (char *)t->p10 + 0x14;
+        q = &t->p10->pos;
         fn_8019740c(sda13_m6a54, q);
         for (i = 0; i < 2; i++) fn_80197bb0(sda13_m6a54, q);
         break;

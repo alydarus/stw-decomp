@@ -1,22 +1,35 @@
-/* FUN_8028bbe0 @ 8028bbe0  EXACT with GC/2.7 -O4,s (variant bf+cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "match/C/ctx_C.h"
-#include "match/C/ctx_C.h"
-M2C_UNK fn_8028bc64(char *, u32);
+/* FUN_8028bbe0 @ 8028bbe0  EXACT GC/2.7 -O4,s - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* Evidence: member of Particles (object at 0x80455eec); +0x24 bitfields active/spawning match sibling
+   8028bbcc_FUN_8028bbcc.cpp (Stop__9ParticlesFv), +0x20 timer matches sibling 8028b648_FUN_8028b648.c,
+   and +0x10..+0x1c holds a Vec4 position; loops 100 slots calling 8028bc64. */
+#include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
-void fn_8028bbe0(char *arg0, const char *arg1, f32 farg0) {
-    u32 var_r31;
+typedef struct Vec4 {
+    f32 x, y, z, w;
+} Vec4;
 
-    var_r31 = 0U;
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_CFIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_CFIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_CFIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
-    ((BF8 *)((char *)(arg0) + 0x24))->b0 = 1;
-    ((BF8 *)((char *)(arg0) + 0x24))->b1 = 1;
+typedef struct Particles {
+    char pad0[0x10];
+    Vec4 pos;
+    f32 timer;
+    u8 active : 1, spawning : 1;
+} Particles;
+
+void fn_8028bc64(Particles *self, u32 index);
+
+void fn_8028bbe0(Particles *self, const Vec4 *pos, f32 duration) {
+    u32 i;
+
+    i = 0;
+    self->pos.x = pos->x;
+    self->pos.y = pos->y;
+    self->pos.z = pos->z;
+    self->pos.w = pos->w;
+    self->timer = duration;
+    self->active = 1;
+    self->spawning = 1;
     do {
-        fn_8028bc64(arg0, var_r31);
-        var_r31 += 1;
-    } while (var_r31 < 0x64U);
+        fn_8028bc64(self, i);
+        i += 1;
+    } while (i < 100U);
 }
