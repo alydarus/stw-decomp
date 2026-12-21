@@ -1,11 +1,13 @@
-/* 800701d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800701d4 */
+/* 800701d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800701d4; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
 /* Reads a collision hull from the big data stream (little-endian words): plane count, model count, the box corners
    lo / hi, the planes in groups, five type starts and the model starts. Without planes the box is +-10000.
    - The byte swap with the four masks is the one of the matched neighbour 80075524 (800614dc uses it too).
-   - 80070680 and 800706f4 are the array allocators (matched); texts at 802ee958 + 0x183, 0x18a, 0x198.
+   - 80070680 and 800706f4 are the array allocators (matched); strings "planes" (DOL 0x802eeadb = 0x802ee958 + 0x183),
+     "model indices" (DOL 0x802eeae2 = +0x18a), "collision type indices" (DOL 0x802eeaf0 = +0x198) in
+     grid_element_load.cpp's string pool (as in 80070680_PlaneArray_alloc.cpp).
    - (n * 2 + 2) / 2 - 1 is computed in the DOL at 8007020c..80070218 and kept as it is.
    ORIGINAL READS UNSET VALUE: V4(a, b, c) leaves w alone, so lo.w / hi.w get an unset value (DOL stfs f2, 0x14(r31) at
    80070238 and 0x24(r31) at 80070248, f2 is never written). Names are guesses from use. */
@@ -13,6 +15,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
+/* header string table and earlier function text in grid_element_load.cpp's pool at 0x802ee958 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *earlierText = "waypoint indices";
 struct V3 {
     f32 x, y, z;
     void Set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
@@ -25,7 +36,6 @@ struct V4 {
 struct U16Array { u16 *p; int n; u16 &operator[](int i) { return p[i]; } };
 struct PlaneArray { V4 *p; int n; V4 &operator[](int i) { return p[i]; } };
 struct Hull { char p0[8]; V4 lo; V4 hi; U16Array types; U16Array models; PlaneArray planes; };
-extern char D_802ee958[];
 extern "C" {
 void fn_80070680(PlaneArray *a, u32 n, const char *name);
 void fn_800706f4(U16Array *a, u32 n, const char *name);
@@ -69,9 +79,9 @@ u32 fn_800701d4(Hull *o, char **pp) {
     ReadV3(pp, t);
     o->hi = V4(t.x, t.y, t.z);
     *pp += 0x10;
-    fn_80070680(&o->planes, n, D_802ee958 + 0x183);
-    fn_800706f4(&o->models, m + 1, D_802ee958 + 0x18a);
-    fn_800706f4(&o->types, 6, D_802ee958 + 0x198);
+    fn_80070680(&o->planes, n, "planes");
+    fn_800706f4(&o->models, m + 1, "model indices");
+    fn_800706f4(&o->types, 6, "collision type indices");
     o->models[0] = 0;
     o->types[0] = 0;
     for (i = 0; i < n;) {

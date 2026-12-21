@@ -1,13 +1,17 @@
-/* find_rec @ 80075fe4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* find_rec @ 80075fe4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Waypoint { links @ +0x10, linkCount @ +0x14 } and Link { to @ +0x0, size 0xc } from sibling 80075524.cpp
+   and 800760cc_WaypointLinkArray_alloc.cpp in a_star_load.cpp. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-extern char *sda13_m733c;
-void fn_80075fe4(int i, u32 key, char **out) {
-    char *e; u32 k;
+typedef struct Link { u32 to; f32 cost; int c; } Link;
+typedef struct Waypoint { char p0[0x10]; Link *links; u32 linkCount; char p18[8]; } Waypoint;
+extern Waypoint *sda13_m733c;
+void fn_80075fe4(int i, u32 key, Link **out) {
+    Waypoint *e; u32 k;
     *out = 0;
-    e = sda13_m733c + i * 32;
-    for (k = 0; k < *(u32 *)(e + 0x14); k++) {
-        char *r = *(char **)(e + 0x10) + k * 12;
-        if (*(u32 *)r == key) { *out = r; return; }
+    e = &sda13_m733c[i];
+    for (k = 0; k < e->linkCount; k++) {
+        Link *r = &e->links[k];
+        if (r->to == key) { *out = r; return; }
     }
 }

@@ -1,4 +1,5 @@
-/* 8007627c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007627c */
+/* 8007627c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WaypointArray_alloc; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Allocator for "waypoints" array (DOL 0x802efa63 in a_star_load.cpp, DOL 0x80317550), called by 80075524.cpp. */
 //CPP
 #include "match/ctx.h"
 
@@ -45,4 +46,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_8007627c(Array<Element_8007648c> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void WaypointArray_alloc(Array<Element_8007648c> *a, u32 n, const char *name) { a->Allocate(n, name); }

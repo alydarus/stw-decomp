@@ -1,32 +1,17 @@
-/* 80070cd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1OFv */
+/* 80070cd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11EnvironmentFv; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Environment constructor: DOL "environment_load.cpp" (0x803174d0), DOL "After loading environment" (0x802eef42),
+   and caller 800731bc.cpp (Level::Load: struct Environment { char p0[0x6a404]; Environment(); } at 0x80070cd8). */
 //CPP
 #include "match/ctx.h"
 
-extern void sink(const char *);
-void strpad_fn(void) {
-    sink("PIXEL_FORMAT_555 "); /* 0x0 */
-    sink("PIXEL_FORMAT_565 "); /* 0x12 */
-    sink("PIXEL_FORMAT_1555"); /* 0x24 */
-    sink("PIXEL_FORMAT_4444"); /* 0x36 */
-    sink("PIXEL_FORMAT_888 "); /* 0x48 */
-    sink("PIXEL_FORMAT_8888"); /* 0x5a */
-    sink("PIXEL_FORMAT_X888"); /* 0x6c */
-    sink("PIXEL_FORMAT_GREY"); /* 0x7e */
-    sink("PIXEL_FORMAT_DXT1"); /* 0x90 */
-    sink("PIXEL_FORMAT_DXT2"); /* 0xa2 */
-    sink("PIXEL_FORMAT_DXT3"); /* 0xb4 */
-    sink("PIXEL_FORMAT_DXT4"); /* 0xc6 */
-    sink("PIXEL_FORMAT_DXT5"); /* 0xd8 */
-    sink("PIXEL_FORMAT_COUNT"); /* 0xea */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT1"); /* 0xfd */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT3"); /* 0x11a */
-    sink("COMPRESSED_PIXEL_FORMAT_DXT5"); /* 0x137 */
-    sink("COMPRESSED_PIXEL_FORMAT_COUNT"); /* 0x154 */
-    sink("");
-    sink("WORLD");
-    sink("after loading terrain patches");
-    sink("after loading 3D collision data");
-}
+/* Pixel format table at the start of the environment_load.cpp string pool, DOL 0x802eeb2c. */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 typedef unsigned char u8;
 struct F {
     F();
@@ -63,13 +48,13 @@ static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
 struct E_8006cb18 { char p[0x110]; E_8006cb18(); ~E_8006cb18(); void load(F *f); };
-struct O {
+struct Environment {
     E_8006cb18 arr[40][40];
-    O();
+    Environment();
     void post();
     void all(F &f) { int j, i; for (i = 0; i < 40; i++) for (j = 0; j < 40; j++) arr[i][j].load(&f); }
 };
-O::O() {
+Environment::Environment() {
     char ext[] = "\\LAND.HMP";
     char full[0x100];
     char path[0x100];

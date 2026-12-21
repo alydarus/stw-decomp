@@ -1,4 +1,6 @@
-/* a_star_load_new_80076030 @ 80076030 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* LadderIndexArray_alloc @ 80076030 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Allocator for "ladder indices" array (DOL 0x802efaea in a_star_load.cpp, DOL 0x80317550), called by 80075b58.c;
+   Array { data, count } layout from sibling allocators 800760cc, 80076140, 8007627c. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802ef8b8[] = {
@@ -32,10 +34,16 @@ static const char *const pre_802ef8b8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 
+typedef struct E { short a; short b; float f; } E;
+typedef struct Array8 {
+    E *data;
+    u32 count;
+} Array8;
+
 extern char D_80317550[];
-int fn_80268b30(int, int, int, int, int);
-void fn_80076030(int a0, int a1) {
-    int c0 = fn_80268b30((a1 << 3), ((int)D_80317550), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
-    (*(int *)(a0)) = c0;
-    (*(int *)((char *)a0 + 0x4)) = a1;
+void *fn_80268b30(u32, const char *, const char *, int, int);
+void LadderIndexArray_alloc(Array8 *a0, u32 a1, const char *name) {
+    void *c0 = fn_80268b30((a1 << 3), D_80317550, "GC_HW2_Release_Prefix.h", 56, 4);
+    a0->data = c0;
+    a0->count = a1;
 }

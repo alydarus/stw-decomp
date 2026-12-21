@@ -1,23 +1,25 @@
-/* 80070500 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80070500 */
+/* 80070500 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80070500; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Hull { models @ +0x30, modelCount @ +0x34, planes @ +0x38 } from sibling 800701d4.cpp in grid_element_load.cpp. */
 #include "match/ctx.h"
 typedef unsigned char u8; typedef unsigned short u16;
-typedef struct { char p[0x30]; char *x30; unsigned x34; char *x38; } O;
-extern u8 fn_80070598(O *, char *);
-extern void fn_8007061c(O *, char *, int);
-void fn_80070500(O *o) {
-    if (o->x34 != 0) {
-        int off; int k; unsigned i; i = 0; off = 0;
-        for (; i < o->x34 - 1; ) {
-            char *t = o->x30;
-            char *base = o->x38;
+typedef struct Plane { float x, y, z, w; } Plane;
+typedef struct Hull { char p[0x30]; u16 *models; unsigned modelCount; Plane *planes; } Hull;
+extern u8 fn_80070598(Hull *, Plane *);
+extern void fn_8007061c(Hull *, Plane *, int);
+void fn_80070500(Hull *o) {
+    if (o->modelCount != 0) {
+        unsigned i = 0;
+        int off = 0;
+        for (; i < o->modelCount - 1; ) {
+            u16 *t = o->models;
+            Plane *base = o->planes;
             int a, b, n;
             i++;
-            a = *(u16 *)(t + off);
-            off += 2;
-            b = *(u16 *)(t + off);
-            k = a << 4;
+            a = t[off];
+            off++;
+            b = t[off];
             n = b - a;
-            if (fn_80070598(o, base + k)) fn_8007061c(o, o->x38 + k, n);
+            if (fn_80070598(o, base + a)) fn_8007061c(o, o->planes + a, n);
         }
     }
 }
