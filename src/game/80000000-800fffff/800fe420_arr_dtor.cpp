@@ -1,10 +1,22 @@
-/* arr_dtor @ 800fe420  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
-//CPP
+/* arr_dtor @ 800fe420  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800fe480 calls 800fe420 recursively with the next block at +4. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
 
 struct B { char d[24]; };
-struct T : B {  virtual ~T(); char pad[0]; };
-void fn_ffff0000(void *);
-struct C { T *e; void *buf; int a, b; u32 n; };
-void fn_800fe420(C *c) { while (c->n) { c->n--; c->e[c->n].~T(); } if (c->buf) fn_ffff0000(c->buf); }
+struct T : B { virtual ~T(); };
+struct C {
+    T *e;
+    C *next;
+    int a, b;
+    u32 n;
+};
+
+void fn_800fe420(C *block) {
+    while (block->n) {
+        --block->n;
+        block->e[block->n].~T();
+    }
+    if (block->next) {
+        fn_800fe420(block->next);
+    }
+}
