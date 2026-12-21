@@ -1,25 +1,48 @@
-/* 801c06c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func alloc__4PoolFi */
-//CPP
+/* 801c06c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func alloc__4PoolFi; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801c0770 stores the array index at +0x50. This function returns it alongside the pool and type 0x16.
+ * 801c0208 copies a 0x1c-byte config record to pool +0x2c. 801c070c passes that address in r5.
+ * 801c0a40 forwards the second argument to 801c1e24, which reads the parameter block through it. */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-struct Item { char p[0x50]; void *x50; };
-struct Ret { int a; void *b; void *c; };
-extern "C" void fn_801c0a20(Item *, int, void *);
+struct Item {
+    char pad[0x50];
+    int index;
+};
+
+struct Pool;
+struct Ret {
+    int type;
+    int index;
+    Pool *pool;
+};
+
+struct Params;
+extern "C" void fn_801c0a20(Item *, const Params *, void *);
+
 struct Pool {
-    char p0[4]; u8 cap; u8 count; char p6[6]; Item **items; char p10[0x2c - 0x10]; char x2c[4];
+    char pad[4];
+    u8 cap;
+    u8 count;
+    char pad6[2];
+    Item *base;
+    Item **items;
+    char pad10[0x2c - 0x10];
+    char config[0x1c];
+
     Ret alloc(int arg);
 };
+
 Ret Pool::alloc(int arg) {
-    Ret r;
-    r.a = -1;
-    r.b = 0;
-    r.c = 0;
+    Ret result;
+    result.type = -1;
+    result.index = 0;
+    result.pool = 0;
     if (count < cap) {
-        fn_801c0a20(items[count], arg, x2c);
-        r.b = items[count]->x50; r.c = this; r.a = 0x16;
+        fn_801c0a20(items[count], reinterpret_cast<const Params *>(arg), config);
+        result.index = items[count]->index;
+        result.pool = this;
+        result.type = 0x16;
         count++;
     }
-    return r;
+    return result;
 }
-

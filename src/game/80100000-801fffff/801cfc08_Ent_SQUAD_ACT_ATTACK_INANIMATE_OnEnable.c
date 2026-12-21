@@ -1,10 +1,24 @@
-/* fn_801cfc08 @ 801cfc08  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* fn_801cfc08 @ 801cfc08  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 80066434 tests the entity and its parents. 800670c0 increments frames at +0x44. 801cf734 compares the saved frame at +0x24. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-u8 fn_80066434();
 
-void fn_801cfc08(char *arg0) {
-    if (fn_80066434() != 0) {
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) (*(s32 *)(D_8035B330 + 68));
+typedef struct {
+    char pad[0x20];
+    u32 count;
+    s32 enabledFrame;
+} Trigger;
+
+typedef struct {
+    char pad[0x40];
+    f32 clock;
+    s32 frames;
+} Scheduler;
+
+extern Scheduler D_8035B330;
+u8 fn_80066434(Trigger *);
+
+void fn_801cfc08(Trigger *trigger) {
+    if (fn_80066434(trigger)) {
+        trigger->enabledFrame = D_8035B330.frames;
     }
 }

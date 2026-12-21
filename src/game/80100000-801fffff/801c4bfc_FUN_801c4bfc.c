@@ -1,17 +1,37 @@
-/* FUN_801c4bfc @ 801c4bfc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801c4bfc @ 801c4bfc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801c5274 repeats this teardown with the same vtable and +0x24 handle. 80291a18 indexes the pool at +0x218 using that handle. */
 #include "match/ctx.h"
-extern s32 sda13_m69c0;
-extern char D_8032FF64[];
-M2C_UNK fn_80022bbc(char *, M2C_UNK);
-M2C_UNK fn_80291a18(s32, char *);
 
-char *fn_801c4bfc(char *arg0) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0xC) = ((s32)D_8032FF64);
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x24) != -1) {
-            fn_80291a18(sda13_m69c0 + 0x218, arg0 + 0x24);
+typedef struct {
+    char pad[0xc];
+    void *vt;
+    char gap[0x24 - 0x10];
+    int handle;
+} Activity;
+
+typedef struct {
+    int x0, x4;
+    void *base;
+    void **items;
+} Pool;
+
+typedef struct {
+    char pad[0x218];
+    Pool pool;
+} M;
+
+extern M *sda13_m69c0;
+extern char D_8032FF64[];
+void fn_80022bbc(Activity *, int);
+void fn_80291a18(Pool *, int *);
+
+Activity *fn_801c4bfc(Activity *activity) {
+    if (activity != NULL) {
+        activity->vt = D_8032FF64;
+        if (activity->handle != -1) {
+            fn_80291a18(&sda13_m69c0->pool, &activity->handle);
         }
-        fn_80022bbc(arg0, 0);
+        fn_80022bbc(activity, 0);
     }
-    return arg0;
+    return activity;
 }

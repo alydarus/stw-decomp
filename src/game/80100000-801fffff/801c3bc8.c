@@ -1,22 +1,24 @@
-/* 801c3bc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c3bc8 */
+/* 801c3bc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c3bc8; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801c2de4 counts live particles at +0xba0 and marks unused slots with -1. This test adds the upper size halfword times 0.01 to the radius.
+ * GC 801c3c30, 801c3c38 and 801c3c48 store the vector components. 801c3cb8/801c3cc0 reinterpret the float as an integer. */
 #include "match/ctx.h"
 double __frsqrte(double);
 extern f32 D_804782E0[16];
 typedef struct { f32 x, y, z; } V3;
-typedef struct { f32 x, y, z; u32 xc; } E;
-typedef struct { char *x0; char p4[2]; u16 x6; } H;
-typedef struct { char p[0x2c]; H *x2c[0x50]; char p16c[0xba0 - 0x16c]; int xba0; } O;
+typedef struct { f32 x, y, z; u32 packedSize; } E;
+typedef struct { E *block; u16 page; u16 slot; } H;
+typedef struct { char p[0x2c]; H *quads[80]; char p16c[0xba0 - 0x16c]; int liveCount; } O;
 static inline f32 sq(f32 v) { return v * v; }
-u8 fn_801c3bc8(O *o, V3 *p, f32 r) {
+u8 fn_801c3bc8(O *o, V3 *p, f32 radius) {
     E *e;
     int bits;
     H *h;
-    int n = o->xba0;
+    int n = o->liveCount;
     u32 i;
     for (i = 0; i < 0x50 && n != 0; i++) {
-        h = o->x2c[i];
-        e = (E *)(h->x0 + h->x6 * 16);
-        if (e->xc != 0xffffffff) {
+        h = o->quads[i];
+        e = &h->block[h->slot];
+        if (e->packedSize != 0xffffffff) {
             f32 dd[4];
             V3 *pd = (V3 *)dd;
             f32 x;
@@ -61,8 +63,8 @@ u8 fn_801c3bc8(O *o, V3 *p, f32 r) {
                 }
             }
             {
-                f32 k = 0.01f * (f32)(e->xc >> 16);
-                if (x < r + k) return 1;
+                f32 k = 0.01f * (f32)(e->packedSize >> 16);
+                if (x < radius + k) return 1;
             }
         }
     }

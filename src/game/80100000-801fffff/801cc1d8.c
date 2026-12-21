@@ -1,17 +1,31 @@
-/* 801cc1d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cc1d8 */
+/* 801cc1d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cc1d8; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801cc51c dispatches by phase at +0x18, calling 801cc26c in phase 2. At 801cc45c a null target skips 801f7104,
+ * but 801cc47c still sets bit 7 at +0x25. */
 #include "match/ctx.h"
-typedef struct { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct { char p[0xc]; char *vt; char q[0x18 - 0x10]; int x18; char r[0x25 - 0x1c]; B8 b25; } O;
+
+typedef struct {
+    char pad[0xc];
+    char *vt;
+    char gap[0x18 - 0x10];
+    int phase;
+    char pad1c[0x25 - 0x1c];
+    u8 b7 : 1;
+} Charge;
+
 extern char D_8032fec4[];
 extern char D_803d5988[];
-extern void fn_801f7164(void *), fn_801f7194(void *);
+extern void fn_801f7164(void *);
+extern void fn_801f7194(void *);
 extern void fn_80022bbc(void *, int);
-O *fn_801cc1d8(O *o) {
-    if (o != 0) {
-        o->vt = D_8032fec4;
-        switch (o->x18) {
+
+Charge *fn_801cc1d8(Charge *charge) {
+    if (charge != NULL) {
+        charge->vt = D_8032fec4;
+        switch (charge->phase) {
         case 2:
-            if (o->b25.b0) fn_801f7164(D_803d5988);
+            if (charge->b7) {
+                fn_801f7164(D_803d5988);
+            }
             break;
         case 1:
             fn_801f7194(D_803d5988);
@@ -20,7 +34,7 @@ O *fn_801cc1d8(O *o) {
         case 3:
             break;
         }
-        fn_80022bbc(o, 0);
+        fn_80022bbc(charge, 0);
     }
-    return o;
+    return charge;
 }

@@ -1,4 +1,6 @@
-/* 801c5440 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__6VolleyFv */
+/* 801c5440 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__6VolleyFv; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * character_generated.h puts position at +0x14. 801c4c60 copies all four components of that vector and returns a float. 801c5480 loads the shot pool,
+ * passed in r5 at 801c548c and 801c559c to 801c5334. */
 //CPP
 #include "match/ctx.h"
 
@@ -38,7 +40,8 @@ void fn_800abb38(void *, void *);
 }
 struct Model {
     char p0[0x14];
-    char x14[0xe0 - 0x14];
+    Vector position;
+    char pad24[0xe0 - 0x24];
     char player[0x188 - 0xe0];
     Skeleton *skeleton;
     Matrix *bones;
@@ -74,15 +77,16 @@ struct Model {
         fn_800abb38(player, player);
     }
 };
+struct Shot;
 struct Target { char p0[6]; u16 id; };
 struct Clock { float now; float step; float x8; };
 extern "C" {
 extern char D_803af484[];    /* the sounds of this character */
 extern Clock D_80360434;
-extern int sda_m6b50;
+extern Shot *sda_m6b50;
 void fn_80204340(void *sounds, int which, Model *);
-s8 fn_8017b990(int, Model *, Target *, Vector *at);    /* fires; gives the shot */
-void fn_8017b954(int, int shot, int left);            /* lets the shot go */
+s8 fn_8017b990(Shot *, Model *, Target *, Vector *at);    /* fires; gives the shot */
+void fn_8017b954(Shot *, int shot, int left);            /* lets the shot go */
 }
 enum { AIM, X1, WAIT, VOLLEY, DONE };
 struct Volley {
@@ -98,15 +102,16 @@ struct Volley {
     float interval;
     float wait;
     int state;
-    void Hold(s8 shot, int);              /* 0x801c5334 */
-    void Show(int, void *, int, int);     /* 0x801c4c60 */
     void Update();
 };
+extern "C" void fn_801c5334(Volley *, s8, Shot *);
+extern "C" float fn_801c4c60(Volley *, u8, const Vector *, u8, u8);
+
 void Volley::Update() {
-    int k;
+    Shot *pool;
     float w;
     if (target && targetId != target->id) target = 0;
-    Hold(shot, k = sda_m6b50);
+    fn_801c5334(this, shot, pool = sda_m6b50);
     switch (state) {
     case AIM: {
         Model *m = model;
@@ -115,13 +120,13 @@ void Volley::Update() {
             const Matrix *bone = model->Bone(9);
             Vector at;
             at.Set(bone->m[0][3], bone->m[1][3], bone->m[2][3], w);
-            shot = fn_8017b990(k, model, target, &at);
+            shot = fn_8017b990(pool, model, target, &at);
             state = X1;
         }
         break;
     }
     case WAIT: {
-        Hold(shot, k);
+        fn_801c5334(this, shot, pool);
         Model *m = model;
         if (!(m->time >= 0.05f * (float)m->Playing()->fire)) break;
         state = VOLLEY;
@@ -134,14 +139,14 @@ void Volley::Update() {
         if (wait <= 0.0f) {
             fn_80204340(D_803af484, 3, model);
             fn_80204340(D_803af484, 4, model);
-            fn_8017b954(k, shot, left);
+            fn_8017b954(pool, shot, left);
             left--;
             wait = interval;
             if (left != 0) {
                 const Matrix *bone = model->Bone(9);
                 Vector at;
                 at.Set(bone->m[0][3], bone->m[1][3], bone->m[2][3], w);
-                shot = fn_8017b990(k, model, target, &at);
+                shot = fn_8017b990(pool, model, target, &at);
             } else {
                 shot = -1;
                 state = DONE;
@@ -154,5 +159,5 @@ void Volley::Update() {
         break;
     }
     }
-    Show(state < DONE, model->x14, 1, 1);
+    fn_801c4c60(this, state < DONE, &model->position, 1, 1);
 }

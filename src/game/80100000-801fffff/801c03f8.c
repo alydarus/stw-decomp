@@ -1,58 +1,65 @@
-/* 801c03f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c03f8 */
+/* 801c03f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c03f8; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801bfeb4 builds the blocks, quads and bitmap. 800a9508 takes the page. The two handle arrays use destructor 80074914 (lis/addi into r4). */
 #include "match/ctx.h"
-typedef struct 
-{
-  char p0[8];
-  void *x8;
-  void *xc;
-  char p10[0xc];
-  int x1c;
-  char *x20;
-  void *x24;
-  void *x28;
-} O;
+
+typedef struct {
+    void *block;
+    u16 page;
+    u16 slot;
+} QuadHandle;
+
+typedef struct {
+    u8 ready;
+    int inUse;
+    u16 nextFree;
+    int count;
+    QuadHandle *blocks;
+    u8 *used;
+    QuadHandle *quads;
+} Sprites;
+
+typedef struct {
+    char pad[8];
+    void *base;
+    void **items;
+    Sprites sprites;
+} Pool;
+
 extern char D_8038b774[];
 void fn_802c2f6c(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
-void fn_dtor1_801c1f6c(void);
-void fn_dtor2(void);
-inline static void fn_801c03f8_h(O *o, int z)
-{
-  int i;
-  if (o->x8)
-  {
-    fn_802c2f6c(o->x8, fn_dtor1_801c1f6c);
-    o->x8 = 0;
-  }
-  if (o->xc)
-  {
-    fn_80268d78(o->xc);
-    o->xc = 0;
-  }
-  for (i = z; i < o->x1c; i++)
-    fn_800a9508(D_8038b774, *((u16 *) ((o->x20 + (i * 8)) + 4)));
+void fn_801c1f6c(void);
+void fn_80074914(void);
 
-  if (o->x20)
-  {
-    fn_802c2f6c(o->x20, fn_dtor2);
-    o->x20 = 0;
-  }
-  if (o->x28)
-  {
-    fn_802c2f6c(o->x28, fn_dtor2);
-    o->x28 = 0;
-  }
-  if (o->x24)
-  {
-    fn_80268d78(o->x24);
-    o->x24 = 0;
-  }
+static inline void fn_801c03f8_h(Pool *pool, int first) {
+    int i;
+
+    if (pool->base) {
+        fn_802c2f6c(pool->base, fn_801c1f6c);
+        pool->base = NULL;
+    }
+    if (pool->items) {
+        fn_80268d78(pool->items);
+        pool->items = NULL;
+    }
+    for (i = first; i < pool->sprites.count; i++) {
+        fn_800a9508(D_8038b774, pool->sprites.blocks[i].page);
+    }
+    if (pool->sprites.blocks) {
+        fn_802c2f6c(pool->sprites.blocks, fn_80074914);
+        pool->sprites.blocks = NULL;
+    }
+    if (pool->sprites.quads) {
+        fn_802c2f6c(pool->sprites.quads, fn_80074914);
+        pool->sprites.quads = NULL;
+    }
+    if (pool->sprites.used) {
+        fn_80268d78(pool->sprites.used);
+        pool->sprites.used = NULL;
+    }
 }
 
-void fn_801c03f8(O *o)
-{
-  fn_801c03f8_h(o, 0);
+void fn_801c03f8(Pool *pool) {
+    fn_801c03f8_h(pool, 0);
 }
-
-

@@ -1,26 +1,56 @@
-/* near_anim_start_cond2 @ 801c4abc  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_anim_start_cond2 @ 801c4abc  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * game/player_800a8204.h and 801c740c place the animation player at +0xe0. 800abb38 takes that player twice. The activity bits match G3/act.h. */
 #include "match/ctx.h"
-struct Qb { char pad[0x1b0]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct Pb { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_8007b3ec(char *);
-void fn_800abb38(char *, char *, s32);
-void fn_801c4abc(char *p) {
-    char *q;
-    s32 base;
-    if (*(s32 *)(*(char **)(p + 4) + 0x1AC) == 0xDD) {
-        ((struct Pb *)p)->a1 = 1;
-        ((struct Pb *)p)->a2 = 1;
+
+typedef struct {
+    char pad[0xb4];
+    s32 frame;
+    f32 time;
+    f32 speed;
+    f32 loopStart;
+    f32 loopDuration;
+    s32 loopEndFrame;
+    s32 clipId;
+    u8 looping : 1;
+} AnimPlayer;
+
+typedef struct {
+    char pad[0xe0];
+    AnimPlayer anim;
+} Actor;
+
+typedef struct {
+    u8 b7 : 1, b6 : 1, b5 : 1;
+    char pad[3];
+    Actor *owner;
+} Activity;
+
+void fn_8007b3ec(AnimPlayer *);
+void fn_800abb38(AnimPlayer *, AnimPlayer *);
+
+void fn_801c4abc(Activity *activity) {
+    Actor *owner;
+    s32 frame;
+
+    if (activity->owner->anim.clipId == 0xdd) {
+        activity->b6 = 1;
+        activity->b5 = 1;
     }
-    q = *(char **)(p + 4);
-    if (((struct Qb *)q)->a0 != 0) fn_8007b3ec(q + 0xE0);
-    *(s32 *)(q + 0x1AC) = 0x1A;
-    *(f32 *)(q + 0x198) = 0.0f;
-    *(f32 *)(q + 0x19C) = 1.0f;
-    *(s32 *)(q + 0x194) = (s32)(*(f32 *)(q + 0x198) / 0.05f);
-    ((struct Qb *)q)->a0 = 1;
-    *(f32 *)(q + 0x1A0) = *(f32 *)(q + 0x198);
-    base = *(s32 *)(q + 0x194);
-    *(s32 *)(q + 0x1A8) = base + 2;
-    *(f32 *)(q + 0x1A4) = (f32)(0.05f * (f32)*(s32 *)(q + 0x1A8)) - *(f32 *)(q + 0x1A0);
-    fn_800abb38(q + 0xE0, q + 0xE0, base);
+    owner = activity->owner;
+    if (owner->anim.looping) {
+        fn_8007b3ec(&owner->anim);
+    }
+    owner->anim.clipId = 0x1a;
+    owner->anim.time = 0.0f;
+    owner->anim.speed = 1.0f;
+    owner->anim.frame = (s32)(owner->anim.time / 0.05f);
+    owner->anim.looping = 1;
+    owner->anim.loopStart = owner->anim.time;
+    frame = owner->anim.frame;
+    owner->anim.loopEndFrame = frame + 2;
+    {
+        f32 endTime = 0.05f * (f32)owner->anim.loopEndFrame;
+        owner->anim.loopDuration = endTime - owner->anim.loopStart;
+    }
+    fn_800abb38(&owner->anim, &owner->anim);
 }
