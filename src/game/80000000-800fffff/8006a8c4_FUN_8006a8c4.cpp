@@ -1,13 +1,12 @@
-/* 8006a8c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a8c4 */
-//CPP
+/* fn_8006a8c4 @ 8006a8c4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a8c4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 8017a7d8 calls slot +0x14 of every dynamic pickup and clears the three counters. pickup_manager at +0x3ee4: the callee belongs to PickupManager (destructor 8017a17c; its tables are "dynamic pickups" and "queued pickups"). Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
 #include "match/ctx.h"
-
 
 struct EntityManager {
     char p0[0x3ee4];
-    void *x3ee4;
+    struct PickupManager *pickup_manager;
 };
-extern "C" void fn_8017a7d8(void *);
+extern "C" void fn_8017a7d8(PickupManager *);
 extern "C" void fn_8006a8c4(EntityManager *m) {
-    if (m->x3ee4) fn_8017a7d8(m->x3ee4);
+    if (m->pickup_manager) fn_8017a7d8(m->pickup_manager);
 }

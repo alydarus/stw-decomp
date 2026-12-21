@@ -1,7 +1,7 @@
-/* 80066100 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80066100 */
-//CPP
+/* Array_PointLight_alloc @ 80066100  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80066100; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: the only caller 80065c34 passes the text "static point lights"; the elements have the constructor 8006576c and destructor 80065780 of
+ * PointLight and 0x2c bytes. */
 #include "match/ctx.h"
-
 
 typedef unsigned int u32;
 typedef unsigned long size_t;
@@ -38,4 +38,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_80066100(Array<PointLight> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void Array_PointLight_alloc(Array<PointLight> *a, u32 n, const char *name) { a->Allocate(n, name); }

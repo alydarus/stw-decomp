@@ -1,7 +1,6 @@
-/* 8006a1b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a1b4 */
-//CPP
+/* EntityManager_reset @ 8006a1b4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a1b4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: logs "Resetting entity system" (0x802ee53c). clock, frames: 800670c0 adds the frame time to +0x40 and counts +0x44 up. Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
 #include "match/ctx.h"
-
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -119,29 +118,29 @@ static const char *earlierText[100] = {
     "Starting entity system\n",
     "Stopping entity system\n",
 };
-/* member names of the event queue as in 8006b580 */
+/* 80066ff4 writes head at +0x3ec8. 800670c0 advances tail at +0x3ecc and sets in_tick around 8005c81c. */
 struct EntityManager {
     char p0[0x40];
-    f32 x40;
-    int x44;
+    f32 clock;
+    int frames;
     u32 type[2000];
     u32 data[2000];
-    u32 tail, head;
-    u8 locked;
-    u8 x3ed1;
+    u32 head, tail;
+    u8 deferring;
+    u8 in_tick;
 };
 extern char D_803d837c[];
 extern "C" {
 void fn_8006b3e0(EntityManager *, const char *);    /* empty in this build */
 void fn_8020599c(void *);
 }
-extern "C" void fn_8006a1b4(EntityManager *m) {
+extern "C" void EntityManager_reset(EntityManager *m) {
     fn_8006b3e0(m, "Resetting entity system\n");
-    m->tail = 0;
     m->head = 0;
-    m->locked = 0;
-    m->x3ed1 = 0;
-    m->x40 = 0.0f;
-    m->x44 = 0;
+    m->tail = 0;
+    m->deferring = 0;
+    m->in_tick = 0;
+    m->clock = 0.0f;
+    m->frames = 0;
     fn_8020599c(D_803d837c);
 }

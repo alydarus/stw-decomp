@@ -1,29 +1,31 @@
-/* fn_8006a3a8 @ 8006a3a8  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5)
- * Written from the binary. Pointer table at +0xc: returns the index of p in the 200-slot window that starts at +0x30;
- * otherwise puts p in the first free slot from the hint +0x34 (which moves past it) and returns that index; 0 when
+/* fn_8006a3a8 @ 8006a3a8  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Written from the binary. Pointer table at +0xc: returns the index of entity in the 200-slot window that starts at +0x30;
+ * otherwise puts entity in the first free slot from the hint +0x34 (which moves past it) and returns that index; 0 when
  * full. The caller 801480b8 passes the address of a local object, and the unsigned pointer compare (cmplw) matches a
- * table of pointers. */
+ * table of pointers.
+ * 801480b8 puts a local entity in the table with this and gives the number back with 8006a43c. The 200 places after the loaded entities: 80067368
+ * allocates loaded count + 200 under the text "entities". Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
 #include "match/ctx.h"
 
-typedef struct T {
+typedef struct EntityManager {
     u8 pad0[0xc];
-    void **xc;
+    void **entities;
     u8 pad10[0x30 - 0x10];
-    u32 x30;
-    u32 x34;
-} T;
+    u32 loaded_count;
+    u32 first_free;
+} EntityManager;
 
-int fn_8006a3a8(T *t, void *p) {
+int fn_8006a3a8(EntityManager *m, void *entity) {
     u32 i;
-    for (i = t->x30; i < t->x30 + 200; i++) {
-        if (t->xc[i] == p) {
+    for (i = m->loaded_count; i < m->loaded_count + 200; i++) {
+        if (m->entities[i] == entity) {
             return i;
         }
     }
-    for (i = t->x34; i < t->x30 + 200; i++) {
-        if (t->xc[i] == 0) {
-            t->xc[i] = p;
-            t->x34 = i + 1;
+    for (i = m->first_free; i < m->loaded_count + 200; i++) {
+        if (m->entities[i] == 0) {
+            m->entities[i] = entity;
+            m->first_free = i + 1;
             return i;
         }
     }
