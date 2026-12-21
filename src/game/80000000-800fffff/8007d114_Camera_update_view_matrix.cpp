@@ -1,4 +1,5 @@
-/* fn_8007d114 @ 8007d114  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated, Claude Opus 5.5) */
+/* Camera_update_view_matrix @ 8007d114  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated, Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: C_MTXLookAt from the camera block; see below. */
 /* Rebuilds the view matrix D_803848a8 from the camera block D_803849c8 (eye at +0x1c, target at +0x2c, up at
  * +0x64) with the SDK's C_MTXLookAt (mtx.h), then copies the 64-byte matrix to D_80384868.
  * Evidence: eye and target are copied into stack vectors before the call (GC 8007d134..68: sp+8 and sp+0x14),
@@ -26,10 +27,10 @@ extern "C" {
 extern Camera D_803849c8;
 extern ViewMtx D_803848a8;
 extern ViewMtx D_80384868;
-void fn_8007d114(void);
+void Camera_update_view_matrix(void);
 }
 
-extern "C" void fn_8007d114(void)
+extern "C" void Camera_update_view_matrix(void)
 {
     const CamVec &cam_eye = D_803849c8.eye;
     const CamVec &cam_target = D_803849c8.target;

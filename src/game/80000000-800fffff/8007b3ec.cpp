@@ -1,4 +1,6 @@
-/* 8007b3ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007b3ec */
+/* fn_8007b3ec @ 8007b3ec  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007b3ec; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * ActorAnimView (anim_player.h) and play() (anim_play.h) supply the clip and loop fields.
+ * 8007abfc uses the same root matrix (+0x40), height (+0xa0) and scale (+0xa4). */
 //CPP
 #include "match/ctx.h"
 
@@ -24,32 +26,32 @@ struct Stream {
     V4 *frames;
     char pc[8];
     volatile u16 ready; // VOLATILE-OK: the ARAM callback fn_800ab958 sets it when a transfer ends 0x800ab984
-    char p16[0x5c - 0x16];
-    f32 x5c;
-    char p60[0xa0 - 0x60];
-    f32 xa0;
-    f32 xa4;
+    char p16[0x40 - 0x16];
+    f32 root[4][4];
+    char p80[0xa0 - 0x80];
+    f32 height;
+    f32 scale;
     Anim *anim;
     char pac[4];
     V4 *pose;
     char pb4[4];
-    f32 xb8;
+    f32 time;
     char pbc[4];
-    f32 xc0;
-    f32 xc4;
-    u32 frame;
-    int xcc;
+    f32 loop_start;
+    f32 loop_duration;
+    u32 loop_end_frame;
+    int clip_id;
 };
 extern "C" void fn_8007b3ec(Stream *o);
 void fn_8007b3ec(Stream *o)
 {
-    f32 t = (o->xb8 - o->xc0) / o->xc4;
+    f32 t = (o->time - o->loop_start) / o->loop_duration;
     V4 *pose = o->pose;
-    u32 frame = o->frame;
-    f32 y = o->xa0;
-    y += t * (o->anim->track[o->xcc]->pos[o->anim->stride * frame][1] - y);
-    o->xa0 = y;
-    o->x5c += y * o->xa4;
+    u32 frame = o->loop_end_frame;
+    f32 y = o->height;
+    y += t * (o->anim->track[o->clip_id]->pos[o->anim->stride * frame][1] - y);
+    o->height = y;
+    o->root[1][3] += y * o->scale;
     // polls the field the callback writes, 8007b454-8007b45c
     while (o->ready <= frame) {
     }
