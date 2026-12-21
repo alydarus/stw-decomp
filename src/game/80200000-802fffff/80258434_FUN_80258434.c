@@ -1,45 +1,42 @@
-/* FUN_80258434 @ 80258434  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80258434 @ 80258434  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80258354 resets the three EffectSlot records at +0xdc, +0xe8 and +0xf4. 80258434 decrements
+   each countdown before testing on and releasing its id. See 8025aaac for leader and Level::effects. */
 #include "match/ctx.h"
-extern s32 sda13_m69c0;
-s32 fn_80263a28(s32, s32);
-void fn_80258434(char *arg0) {
-    s32 temp_r3;
-    s32 temp_r3_2;
-    s32 temp_r3_3;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r4_3;
 
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0xE0);
-    if (temp_r3 > 0) {
-        M2C_FIELD(arg0, s32 *, 0xE0) = (s32) (temp_r3 - 1);
-    } else if ((u8) M2C_FIELD(arg0, u8 *, 0xE4) == 0) {
-        temp_r4 = M2C_FIELD(arg0, s32 *, 0xDC);
-        if (temp_r4 != -1) {
-            fn_80263a28(sda13_m69c0 + 0x124, temp_r4);
-            M2C_FIELD(arg0, s32 *, 0xDC) = -1;
-        }
+typedef struct {
+    int id;
+    int countdown;
+    u8 on;
+} EffectSlot;
+
+typedef struct {
+    char p0[0xc8];
+    struct Character *leader;
+    char pcc[0xdc - 0xcc];
+    EffectSlot effect0, effect1, effect2;
+} Band;
+
+typedef struct {
+    char p0[0x124];
+    char effects[0x10];
+} Level;
+
+extern Level *sda13_m69c0;
+void fn_80263a28(void *, int);
+
+static inline void updateEffect(EffectSlot *effect)
+{
+    if (effect->countdown > 0) {
+        --effect->countdown;
+    } else if (!effect->on && effect->id != -1) {
+        fn_80263a28(sda13_m69c0->effects, effect->id);
+        effect->id = -1;
     }
-    temp_r3_2 = M2C_FIELD(arg0, s32 *, 0xEC);
-    if (temp_r3_2 > 0) {
-        M2C_FIELD(arg0, s32 *, 0xEC) = (s32) (temp_r3_2 - 1);
-    } else if ((u8) M2C_FIELD(arg0, u8 *, 0xF0) == 0) {
-        temp_r4_2 = M2C_FIELD(arg0, s32 *, 0xE8);
-        if (temp_r4_2 != -1) {
-            fn_80263a28(sda13_m69c0 + 0x124, temp_r4_2);
-            M2C_FIELD(arg0, s32 *, 0xE8) = -1;
-        }
-    }
-    temp_r3_3 = M2C_FIELD(arg0, s32 *, 0xF8);
-    if (temp_r3_3 > 0) {
-        M2C_FIELD(arg0, s32 *, 0xF8) = (s32) (temp_r3_3 - 1);
-        return;
-    }
-    if ((u8) M2C_FIELD(arg0, u8 *, 0xFC) == 0) {
-        temp_r4_3 = M2C_FIELD(arg0, s32 *, 0xF4);
-        if (temp_r4_3 != -1) {
-            fn_80263a28(sda13_m69c0 + 0x124, temp_r4_3);
-            M2C_FIELD(arg0, s32 *, 0xF4) = -1;
-        }
-    }
+}
+
+void fn_80258434(Band *band)
+{
+    updateEffect(&band->effect0);
+    updateEffect(&band->effect1);
+    updateEffect(&band->effect2);
 }

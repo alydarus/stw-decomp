@@ -1,8 +1,10 @@
-/* 8026f240 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026f240 */
+/* 8026f240 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026f240; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80067ad0 and 8006901c case 0x93 pair this loader with 8017059c. It resolves the ID
+   copied from record +0x74 to action +0x20, then 80233e14 stores the manager at +0x24. */
 //CPP
 #include "match/ctx.h"
 
-/* Makes the object of a SQUAD_ACT_MURDER record (entity type 48). */
+/* Makes the object of a SQUAD_ACT_MURDER record (entity type 147, action type 48). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" char D_8033e328[];
@@ -39,22 +41,22 @@ struct Entity_80311D24 : Entity {    /* vtable 0x80311D24 */
     virtual ~Entity_80311D24();
 };
 struct SquadAct : Entity_80311D24 {    /* vtable 0x8032B2B8 */
-    int x20;
-    int x24;
+    int managerId;
+    struct SquadManager *manager;
     u8 x28;
-    SquadAct(int type_) : Entity_80311D24(type_) { x28 = 0; x24 = 0; }
+    SquadAct(int type_) : Entity_80311D24(type_) { x28 = 0; manager = 0; }
     virtual ~SquadAct();
 };
 struct SquadAct_MURDER : SquadAct {    /* vtable 0x8033E82C */
     char p2c[0x30];    /* not set here */
-    SquadAct_MURDER(int x) : SquadAct(48) { x20 = x; }
+    SquadAct_MURDER(int id) : SquadAct(48) { managerId = id; }
     virtual ~SquadAct_MURDER();
 };
 struct Record {
     char p0[0x74];
-    int x74;
+    int managerId;
 };
 extern "C" SquadAct *fn_8026f240(void *, Record **record) {
     Record *r = *record;
-    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) SquadAct_MURDER(r->x74);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) SquadAct_MURDER(r->managerId);
 }

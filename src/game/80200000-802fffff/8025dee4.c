@@ -1,6 +1,7 @@
-/* 8025dee4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8025dee4 */
-#include "match/ctx.h"
-/* two RING_POSTs (ringm.h macro form, [FP-CODDOG2] rule 1) */
+/* 8025dee4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8025dee4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8025e158 uses the same mailbox and sends 0x100000 with zero to clear holds. 8025fd10
+   reads that payload into +0x80. The second post uses 8.0f at r2-0x3108. A full ring leaves r6
+   null before the original stores at 8025e010 and 8025e134. Both paths are preserved. */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030cb48
@@ -16,34 +17,45 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "%s_m%d",
 };
-typedef struct T { char p[0x28]; char *x28; char p2c[0x54]; int x80; } T;
-extern float sda2_m3108;
-void fn_8025dee4(T *t) {
+
+typedef struct {
+    char p0[8];
+    struct Ring ring;
+} Mailbox;
+
+typedef struct {
+    char p0[0x28];
+    Mailbox *mailbox;
+    char p2c[0x80 - 0x2c];
+    int holds;
+} FighterControl;
+
+void fn_8025dee4(FighterControl *control) {
     {
-        char *m = t->x28;
+        Mailbox *box = control->mailbox;
         struct Ring *r_;
         struct Slot *s;
         s8 i_;
         s8 st_;
         s32 k_;
-        r_ = (struct Ring *)(m + 8);
-        RING_POST(m, 0x100000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
-        *(int *)s = 1;
+        r_ = &box->ring;
+        RING_POST((char *)box, 0x100000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
+        *(int *)&s->arg = 1;
         s->sender = 1;
         s->flag = 1;
     }
     {
-        char *m = t->x28;
+        Mailbox *box = control->mailbox;
         struct Ring *r_;
         struct Slot *s2;
         s8 i_;
         s8 st_;
         s32 k_;
-        r_ = (struct Ring *)(m + 8);
-        RING_POST(m, 0x20, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s2)
-        s2->arg = sda2_m3108;
-        *((u8 *)s2 + 4) = 1;
+        r_ = &box->ring;
+        RING_POST((char *)box, 0x20, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s2)
+        s2->arg = 8.0f;
+        *(u8 *)&s2->sender = 1;
         s2->flag = 1;
     }
-    t->x80 = 1;
+    control->holds = 1;
 }

@@ -1,18 +1,24 @@
-/* 802583b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802583b4 */
+/* 802583b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802583b4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8030ca5a holds "_Spawner_%s_Cloners". 8025ab54 uses the same lookup at +0xcc
+   with the leader at +0xc8 (Band layout in 80258354). */
 //CPP
 #include "match/ctx.h"
 
 struct V { virtual int v0(); };
-struct O { char p[0xc8]; V *x; void *xcc; };
+struct Band {
+    char p0[0xc8];
+    V *leader;
+    void *clonerSpawner;
+};
 extern char D_8030c8d0[];
 extern char D_8035b330[];
 extern "C" int fn_802c9f14(char *, const char *, ...);
-extern "C" int fn_8006a260(void *, char *, int);
-extern "C" void *fn_802583b4(O *o) {
+extern "C" void *fn_8006a260(void *, char *, int);
+extern "C" void *fn_802583b4(Band *band) {
     char buf[0x40];
-    if (o->xcc == 0) {
-        fn_802c9f14(buf, D_8030c8d0 + 0x18a, o->x->v0());
-        o->xcc = (void *)fn_8006a260(D_8035b330, buf, 1);
+    if (band->clonerSpawner == 0) {
+        fn_802c9f14(buf, D_8030c8d0 + 0x18a, band->leader->v0());
+        band->clonerSpawner = fn_8006a260(D_8035b330, buf, 1);
     }
-    return o->xcc;
+    return band->clonerSpawner;
 }

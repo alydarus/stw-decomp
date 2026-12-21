@@ -1,24 +1,34 @@
-/* 8027bcc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027bcc0 */
+/* 8027bcc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027bcc0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8027b080 sets the particle sizes s0 and s1, initializes life0 and life, then decrements life
+   and writes the two packed size components returned here to the vertex word. */
 #include "match/ctx.h"
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { char p[0x10]; u16 x10; u16 x12; short x14; short x16; } O;
+
+typedef struct {
+    char p0[0x10];
+    u16 s0, s1;
+    s16 life0, life;
+} Particle;
+
 extern double fn_802d1d10(double);
-u32 fn_8027bcc0(O *o, u32 f) {
-    u32 v;
-    u32 r;
-    short c = o->x14 - (o->x14 >> 4);
-    v = o->x10;
-    if (o->x16 <= c) {
-        float s = (float)fn_802d1d10(1.5707963705062866f * (1.0f - (float)o->x16 / (float)c));
-        float d = (float)(o->x12 - o->x10);
-        v = o->x10 + (int)(d * s);
+
+u32 fn_8027bcc0(Particle *particle, u32 flags)
+{
+    u32 high;
+    u32 low;
+    s16 limit = particle->life0 - (particle->life0 >> 4);
+
+    high = particle->s0;
+    if (particle->life <= limit) {
+        f32 scale = (f32)fn_802d1d10(1.5707963705062866f * (1.0f - (f32)particle->life / limit));
+        f32 difference = particle->s1 - particle->s0;
+        high = particle->s0 + (int)(difference * scale);
     }
-    r = (int)((float)v - 0.75f * (float)v * ((float)o->x16 / (float)o->x14));
-    if (f & 1) {
-        v <<= 1;
-        if (f & 2) v += v >> 1;
-        r = v;
+    low = (int)(high - 0.75f * high * ((f32)particle->life / particle->life0));
+    if (flags & 1) {
+        high <<= 1;
+        if (flags & 2)
+            high += high >> 1;
+        low = high;
     }
-    return (v << 16) | r;
+    return (high << 16) | low;
 }

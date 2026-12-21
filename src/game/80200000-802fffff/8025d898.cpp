@@ -1,7 +1,9 @@
-/* 8025d898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8025d898 */
+/* 8025d898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8025d898; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8025e158 supplies the FighterControl layout and activity at +0x24c. 8025dc34 uses the
+   same position at +0x14 and five part pointers at +0x68. GC 8025d94c reads the unset fourth
+   component at stack +0x28 and 8025d9ac copies it. The pointer from v36 goes through 80258ca0
+   to 8025adfc, which reads its fourth float at 8025ae40. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -40,55 +42,72 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
-struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V3 *v36(); };
-struct E { char p[0x14]; float x14, x18, x1c; char p20[0x24c - 0x20]; char f24c[4]; };
-struct O { char p[0x2c]; E *x2c; char p30[0x38 - 0x30]; short x38; char p3a[2]; E *x3c; char p40[0x58 - 0x40]; int x58; char p5c[0x68 - 0x5c]; R *x68[5]; };
-extern "C" void fn_80258ca0(void *, V3 *);
-extern "C" void fn_8025d898(O *o);
+struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *v36(); };
+struct Fighter {
+    char p0[0x14];
+    V3 pos;
+    char p20[0x24c - 0x20];
+    char activity[0x80];
+};
+struct FighterControl {
+    char p0[0x2c];
+    Fighter *fighter;
+    char p30[8];
+    s16 order;
+    char p3a[2];
+    Fighter *enemy;
+    char p40[0x18];
+    int step;
+    char p5c[0xc];
+    R *part[5];
+};
+extern "C" void fn_80258ca0(void *, const V4 *);
+extern "C" void fn_8025d898(FighterControl *control);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline float rlen3(const V4 *v) { return 1.0f / My_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z); }
 
-static inline float sq(double v) { float f = (float)v; return f * f; }
-static inline float mag2(V4 b) { return sq(b.z) + (sq(b.x) + sq(b.y)); }
-void fn_8025d898(O *o) {
+void fn_8025d898(FighterControl *control) {
     float d;
     float dx, dy, dz;
     float best, best2;
-    s8 bi, bi2, i;
+    s8 selected, farthest, i;
     best = 0.0f;
     best2 = best;
-    bi = -1;
-    bi2 = -1;
+    selected = -1;
+    farthest = -1;
     {
-        E *m;
-        E *t;
-        t = o->x3c;
-        m = o->x2c;
-        dx = m->x14 - t->x14;
-        dy = m->x18 - t->x18;
-        dz = m->x1c - t->x1c;
+        Fighter *m;
+        Fighter *t;
+        t = control->enemy;
+        m = control->fighter;
+        dx = m->pos.x - t->pos.x;
+        dy = m->pos.y - t->pos.y;
+        dz = m->pos.z - t->pos.z;
     }
     for (i = 0; i < 5; ++i) {
-        E *me;
-        R **w = &o->x68[i];
+        Fighter *me;
+        R **w = &control->part[i];
         if (*w) {
-            V3 *p = (*w)->v36();
-            me = o->x2c;
+            V4 *p = (*w)->v36();
+            me = control->fighter;
             V4 a;
             V4 *pa = &a;
             V4 b;
             V4 *pb;
-            set3(pa, me->x14 - p->x, me->x18 - p->y, me->x1c - p->z);
+            set3(pa, me->pos.x - p->x, me->pos.y - p->y, me->pos.z - p->z);
             pb = &b;
             pb->x = pa->x;
             pb->y = pa->y;
             pb->z = pa->z;
             pb->w = pa->w; /* ORIGINAL READS UNSET VALUE: a.w never written, copied to b.w (DOL lfs 0x28(r1)); fix for PC port */
-            { float y = sq(pb->y); float x = sq(pb->x); float z = sq(pb->z); d = z + (x + y); }
+            float y = pb->y * pb->y;
+            float x = pb->x * pb->x;
+            float z = pb->z * pb->z;
+            d = z + (x + y);
             if (d > best) {
-                V3 *q = (*w)->v36();
+                V4 *q = (*w)->v36();
                 V4 v;
-                set3(&v, q->x - me->x14, q->y - me->x18, q->z - me->x1c);
+                set3(&v, q->x - me->pos.x, q->y - me->pos.y, q->z - me->pos.z);
                 float nx, ny, nz;
                 float inv = rlen3(&v);
                 nx = v.x;
@@ -99,33 +118,33 @@ void fn_8025d898(O *o) {
                 nz *= inv;
                 if (nx * dx + ny * dy + nz * dz > 0.5f) {
                     best = d;
-                    bi = i;
+                    selected = i;
                 }
             }
             if (d > best2) {
                 best2 = d;
-                bi2 = i;
+                farthest = i;
             }
         }
     }
-    if (bi2 >= 0 && 0 <= bi) {
+    if (farthest >= 0 && 0 <= selected) {
         if (best < 900.0f && best2 > best) {
             best = best2;
-            bi = bi2;
+            selected = farthest;
         } else if (best2 > 1.5f * (1.5f * best)) {
-            bi = bi2;
+            selected = farthest;
             best = best2;
         }
-    } else if (0 <= bi2) {
+    } else if (0 <= farthest) {
         best = best2;
-        bi = bi2;
+        selected = farthest;
     }
-    if (bi >= 0 && best > 400.0f) {
-        fn_80258ca0(o->x2c->f24c, o->x68[bi]->v36());
-        o->x58 = 0xd;
+    if (selected >= 0 && best > 400.0f) {
+        fn_80258ca0(control->fighter->activity, control->part[selected]->v36());
+        control->step = 0xd;
     } else {
-        o->x38 = 0;
-        o->x58 = 2;
+        control->order = 0;
+        control->step = 2;
     }
-    o->x38 = 0;
+    control->order = 0;
 }
