@@ -1,17 +1,42 @@
-/* s3 @ 8009420c EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
-typedef struct Ch32 { char p[0x18c]; int x18c; char q[0x233 - 0x190]; unsigned char b0 : 5, bt : 1, b1 : 2; char r[0x608 - 0x234]; struct Ch32 *x608; } Ch32;
-typedef struct S32 { char p[0x58]; Ch32 *x58; int x5c; unsigned x60; int x64; } S32;
-extern int D_8038B370[];
-extern int fn_800479a0(Ch32 *, float *, unsigned char *);
-extern void fn_8020e0b4(int, int, float *, int);
-void fn_8009420c(S32 *s) {
-    unsigned char f; float v[17];
-    Ch32 *c;
-    if (s->x60) {
-        for (c = s->x58; c; c = c->x608) {
-            if (c->bt) {
-                if (fn_800479a0(c, v, &f) & 0xff) {
-                    fn_8020e0b4(D_8038B370[s->x64], c->x18c, v, f);
+/* s3 @ 8009420c  EXACT GC/2.7 -O4,s -str pool - hand, smA.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Kind_8031B578: 8005b5ac makes this class (vtable 0x8031b578) for every type without a class of its own (game_enums.h).
+   DrawShadow: vtable slot +0x58; 800479a0 makes a matrix from the ground plane under the
+   character (80065618), and the twin 80095498 draws the mesh its constructor 80095504 loads from the file "shadow".
+   bone_matrices, flags233: character_generated.h. */
+typedef unsigned char u8;
+typedef struct Flags8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Flags8;
+typedef struct Matrix44 Matrix44;
+typedef struct Character {
+    char p0[0x18c];
+    Matrix44 *bone_matrices;
+    char p190[0xa3];
+    Flags8 flags233;
+    char p234[0x3d4];
+    struct Character *next;
+} Character;
+typedef struct CharacterList {
+    Character *first, *last;
+    unsigned count;
+} CharacterList;
+typedef struct Kind_8031B578 {
+    char p0[0x58];
+    CharacterList list;
+    int type;
+} Kind_8031B578;
+typedef struct LodMeshes LodMeshes;
+extern LodMeshes *D_8038b370[];
+extern int fn_800479a0(Character *, float *matrix, u8 *nearby);
+extern void fn_8020e0b4(LodMeshes *, Matrix44 *bones, float *matrix, u8 nearby);
+
+void s3(Kind_8031B578 *kind) {
+    u8 nearby;
+    float matrix[16];
+    Character *c;
+    if (kind->list.count) {
+        for (c = kind->list.first; c; c = c->next) {
+            if (c->flags233.b2) {
+                if (fn_800479a0(c, matrix, &nearby) & 0xff) {
+                    fn_8020e0b4(D_8038b370[kind->type], c->bone_matrices, matrix, nearby);
                 }
             }
         }
