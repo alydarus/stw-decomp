@@ -1,4 +1,7 @@
-/* CL_8026ad58 @ 8026ad58  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* CL_8026ad58 @ 8026ad58  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* GC 8026ae80 calls 8022d690 even after the null branch at 8026ad98.
+ * GC 8022d690 overwrites r5 immediately. Xbox 13dea0 passes one block
+ * besides this, and 11fcc8 returns with ret 4. */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -42,19 +45,21 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_801cfc58(void *, int, int);
-void fn_8022d690(void *, int *, int);
+struct Ent_HURT;
+struct Ent_HURT_InitData { int x0, x4, x8, xc, x10, x14; };
+extern "C" void EntLoad_HURT_helper1(Ent_HURT *, const Ent_HURT_InitData *);
 L3_8033b640 *fn_8026ad58(char *self, char **argp) {
     char *s = *argp;
     void *p = operator new(256, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033b640 *o = new (p) L3_8033b640;
-    int loc[6];
-    loc[0] = *(int *)(s + 0x44);
-    loc[1] = *(int *)(s + 0x48);
-    loc[2] = *(int *)(s + 0x4c);
-    loc[3] = *(int *)(s + 0x50);
-    loc[4] = *(int *)(self + 0x3c) + *(int *)(s + 0x58);
-    loc[5] = *(int *)(s + 0x5c);
-    fn_8022d690(o, loc, *(int *)(self + 0x3c));
+    Ent_HURT_InitData loc;
+    loc.x0 = *(int *)(s + 0x44);
+    loc.x4 = *(int *)(s + 0x48);
+    loc.x8 = *(int *)(s + 0x4c);
+    loc.xc = *(int *)(s + 0x50);
+    loc.x10 = *(int *)(self + 0x3c) + *(int *)(s + 0x58);
+    loc.x14 = *(int *)(s + 0x5c);
+    EntLoad_HURT_helper1((Ent_HURT *)o, &loc);
     fn_801cfc58(o, *(int *)(s + 0x38), *(int *)(self + 0x38) + *(int *)(s + 0x40));
     return o;
 }

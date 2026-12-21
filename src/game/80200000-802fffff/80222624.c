@@ -1,5 +1,10 @@
-/* 80222624 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80222624 */
-#include "match/ctx.h"
+/* 80222624 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80222624; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* GC 80051ca0..ac passes sda_m69c0. GC 80066ea4..b0 and 801ab1d0..d4 initialise
+ * its +0x188 block. GC 801ab668..84 sets up +0x70 there and logs m_sparks (803015f4).
+ * The next pool starts at +0x80 (801ab68c). GC 802226d8 and 80222704 use +0x1f8.
+ * GC 80222674, 80222680 and 80222688 materialise the delta at sp+0x38..40.
+ * GC 802226e4..f8 and 80222710..24 supply xyz only. With pool space, 8021d528
+ * forwards the vector and 8021d5ac also loads its unwritten fourth lane. */
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
 typedef struct { char p[0x1c]; V3 v; } G;
@@ -8,12 +13,12 @@ extern unsigned D_804575a0[];
 extern void fn_80222b20(void *, const V3 *, V3 *);
 extern void fn_8021d4f4(char *, const V3 *, int, int, int, V3 *);
 static inline void set3(V3 *t, float x, float y, float z) { t->x = x; t->y = y; t->z = z; }
-typedef struct { char p[0x1f8]; char x1f8[4]; } OB;
+typedef struct { char p[0x1f8]; char m_sparks[0x10]; } OB;
 static inline float sq(float v) { return v * v; }
 void fn_80222624(OB *o, const V3 *p, unsigned type) {
-    float dd[4];
-    V3 *d = (V3 *)dd;
-    float a, b, c, s;
+    V3 delta;
+    V3 *d = &delta;
+    float s;
     if (D_804575a0[0] != 0 || (set3(d, p->x - D_803849c8.v.x, p->y - D_803849c8.v.y, p->z - D_803849c8.v.z),
         s = sq(d->x) + sq(d->y) + sq(d->z), s < 1600.0f)) {
         {
@@ -69,7 +74,7 @@ void fn_80222624(OB *o, const V3 *p, unsigned type) {
                 z.v.x = 0.0f;
                 z.v.y = 0.0f;
                 z.v.z = 0.0f;
-                fn_8021d4f4(o->x1f8, p, 0x11, 1, 0, &z.v);
+                fn_8021d4f4(o->m_sparks, p, 0x11, 1, 0, &z.v);
                 break;
             }
             case 33:
@@ -78,7 +83,7 @@ void fn_80222624(OB *o, const V3 *p, unsigned type) {
                 z.v.x = 0.0f;
                 z.v.y = 0.0f;
                 z.v.z = 0.0f;
-                fn_8021d4f4(o->x1f8, p, 0x12, 1, 0, &z.v);
+                fn_8021d4f4(o->m_sparks, p, 0x12, 1, 0, &z.v);
                 break;
             }
             }
