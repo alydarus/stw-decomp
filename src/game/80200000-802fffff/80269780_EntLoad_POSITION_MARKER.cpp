@@ -1,0 +1,26 @@
+/* EntLoad_POSITION_MARKER @ 80269780  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80269780; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: 80067ad0 calls this for entity type 0x5 (switch on word 1 of the record), and 8006901c names type 0x5
+ * "ET_POSITION_MARKER". */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned long size_t;
+struct V3 { float x, y, z; };
+struct Q { char p[0xc]; V3 xc; float x18; char p1c[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; };
+extern char D_8033e328[], D_8030daf8[];
+void *operator new(size_t, void *, const char *, int, int);
+inline void *operator new(size_t, void *p) { return p; }
+struct A { virtual ~A(); A() {} };
+struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
+struct C_8033a0b0 : B { char p14[0x28 - 0x14]; int x28; char p2c[0x34 - 0x2c]; C_8033a0b0() { x28 = 0; } virtual ~C_8033a0b0(); void init(int, int, V3 *, float, int); };
+extern "C" C_8033a0b0 *fn_80269780(int u, Q **pa) {
+    Q *a = *pa;
+    void *p = operator new(0x34, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    C_8033a0b0 *o = new (p) C_8033a0b0;
+    V3 v;
+    v.x = a->xc.x;
+    v.y = a->xc.y;
+    v.z = a->xc.z;
+    o->init(a->x3c, a->x40, &v, a->x18, a->x38);
+    return o;
+}

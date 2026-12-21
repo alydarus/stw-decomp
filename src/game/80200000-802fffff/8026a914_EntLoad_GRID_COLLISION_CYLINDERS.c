@@ -1,0 +1,11 @@
+/* EntLoad_GRID_COLLISION_CYLINDERS @ 8026a914  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026a914; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: 80067ad0 calls this for entity type 0x1a (switch on word 1 of the record). The Xbox loader switch (table
+ * at 0x138791) runs the partner 0x13d910 for 0x1a next to the text "ET_GRID_COLLISION_CYLINDERS"; the 69 types
+ * named in both builds have the same numbers (GC names: 8006901c). */
+#include "match/ctx.h"
+extern int sda13_m7538;
+typedef struct { char p[0x38]; int x38, x3c; char q[4]; int x44, x48; } E;
+typedef struct { char p[0x38]; int x38; } T;
+void fn_8027235c(int, int, int, int, int, int, int);
+
+int fn_8026a914(T *t, E **pe) { E *e = *pe; int a = e->x38 * 10880, b = e->x3c * 272; fn_8027235c(sda13_m7538 + a + b + 68, t->x38 + e->x44, e->x48, 0, b, a, sda13_m7538); return 0; }

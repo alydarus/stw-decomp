@@ -1,4 +1,5 @@
-/* 80262ea0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80262ea0 */
+/* 80262ea0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80262ea0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * index: 80262cc8 passes the array index of the effect. */
 //CPP
 #include "match/ctx.h"
 
@@ -31,7 +32,7 @@ template <class T, int N> struct Array {
 };
 struct Effect {
     char p[0x210];
-    int x210;
+    int index;
     char p214[0x298 - 0x214];
     Array<Sprite, 0x200> sprites;
     int &Life(unsigned int i) { return sprites.item[i].x54; }
@@ -42,7 +43,7 @@ extern "C" Tex *fn_80062af0(void *bank, int id);
 
 extern "C" void fn_80262ea0(Effect *o, int a)
 {
-    o->x210 = a;
+    o->index = a;
     for (int i = 0; i < 0x200; i++) {
         o->Life(i) = o->Color(i) = 0;
         o->sprites[i].SetTex(*fn_80062af0(D_80359ce0.textures, 0x34));
