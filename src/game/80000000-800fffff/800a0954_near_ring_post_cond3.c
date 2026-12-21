@@ -1,25 +1,50 @@
-/* near_ring_post_cond3 @ 800a0954  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_ring_post_cond3 @ 800a0954  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Full ring: if 8007bb7c returns, GC 800a0aa8..b0 retains the store through a null slot. */
+/* health_generated.h identifies shield_strength and flags42 bit 0x80 (shield broken). character_generated.h gives combat_mgr and flags5d0 bit 0x40 (blocking). */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 extern char D_802F54D8[];
-struct B42 { char pad[0x42]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B5d0 { char pad[0x5d0]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_800a0954(char *p) {
-    char *m;
+
+/* w6_types.h places the message ring at CombatManager +8. */
+struct CombatManager {
+    u8 x0;
+    char p1[7];
+    struct Ring ring;
+};
+
+struct Character {
+    char p0[0x548];
+    struct CombatManager *combat_mgr;
+    char p54c[0x5d0 - 0x54c];
+    u8 : 1, blocking : 1;
+};
+
+struct Health {
+    char p0[4];
+    struct Character *owner;
+    char p8[4];
+    s16 shield_strength;
+    char pe[0x42 - 0xe];
+    u8 shield_broken : 1;
+};
+
+void fn_800a0954(struct Health *health)
+{
+    struct CombatManager *m;
     s32 one = 1;
     s32 zero = 0;
-    *(s16 *)(p + 0xC) = zero;
-    ((struct B42 *)p)->a0 = one;
-    ((struct B5d0 *)*(char **)(p + 4))->a1 = zero;
-    m = *(char **)(*(char **)(p + 4) + 0x548);
+    health->shield_strength = zero;
+    health->shield_broken = one;
+    health->owner->blocking = zero;
+    m = health->owner->combat_mgr;
     if (m != NULL) {
-        if (*(u8 *)m != 0) {
-            struct Ring *r_ = (struct Ring *)(m + 8);
+        if (m->x0 != 0) {
+            struct Ring *r_ = &m->ring;
             struct Slot *s;
             s8 i_;
             s8 st_;
             s32 k_;
-            RING_POST(m, 0x1000, D_802F54D8 + 0x189, s)
+            RING_POST((char *)m, 0x1000, D_802F54D8 + 0x189, s)
             s->flag = 1;
         }
     }

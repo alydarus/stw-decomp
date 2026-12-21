@@ -1,62 +1,62 @@
-/* 800a05a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a05a8 */
+/* 800a05a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a05a8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a05f8..061c passes a handle to 8006a218 (index scaled at 8006a224) and calls slot +0xb0 without checking the result. */
+/* Full ring: if 8007bb7c returns, GC 800a075c..60 retains the store through a null slot. */
+/* GC 800a2f84 documents the same navigator target, flag 0x08 and handle (80125ba4), sender and arg. w6_types.h and ringm.h give combat_mgr, navigator, uid and the message ring. */
 //CPP
-#include "match/ctx.h"
-
-
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef struct Ent {
-    int x0;
-    int x4;
+    int sender;
+    int arg;
     u8 free;
-    u8 x9;
+    u8 flag;
     char pad[2];
-    int xc;
-    int x10;
+    int type;
+    int listeners;
 } Ent;
-typedef struct T {
+typedef struct Ring {
     Ent e[10];
-    u32 xc8;
+    u32 pending;
     char padcc[0xd5 - 0xcc];
     u8 count;
     s8 next;
-} T;
+} Ring;
 struct VO { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void *get(); };
-typedef struct X {
+typedef struct Navigator {
     char p[0x2c];
-    void *x2c;
+    void *target;
     char p30[0x3c - 0x30];
-    u8 x3c;
+    u8 flags;
     char p3d[0x98 - 0x3d];
-    void *x98;
-} X;
-typedef struct S {
+    u32 target_handle;
+} Navigator;
+typedef struct CombatManager {
     u8 x0;
     char pad[7];
-    T t;
-    char padt[0x104 - 8 - sizeof(T)];
-    X *x104;
-} S;
-typedef struct Vv { char p[6]; unsigned short x6; } Vv;
-typedef struct E {
+    Ring ring;
+    char padt[0x104 - 8 - sizeof(Ring)];
+    Navigator *navigator;
+} CombatManager;
+typedef struct Character { char p[6]; unsigned short uid; } Character;
+typedef struct Fighter {
     char pad0[0x43c];
-    struct E *next;
+    struct Fighter *next;
     char pad1[0x548 - 0x440];
-    S *s;
-} E;
-typedef struct L {
-    E *head;
+    CombatManager *combat_mgr;
+} Fighter;
+typedef struct Group {
+    Fighter *head;
     char pad[0x10];
-} L;
-typedef struct O {
+} Group;
+typedef struct Health {
     char pad0[4];
-    Vv *x4;
+    Character *owner;
     char pad1[0x64 - 8];
-    L l[8];
-} O;
+    Group groups[8];
+} Health;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -70,34 +70,34 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern "C" {
 extern char D_8035b330[];
-extern VO *fn_8006a218(void *, void *);
-extern void fn_800e786c(S *, int, int, int);
+extern VO *fn_8006a218(void *, u32);
+extern void fn_800e786c(CombatManager *, int, int, int);
 extern void fn_8007bad8(char *, ...);
 extern void fn_8007bb7c(void);
 }
-static inline void rel(T *t) {
+static inline void rel(Ring *t) {
     int k;
     for (k = 0; k < 10; k++) {
         Ent *en = &t->e[k];
-        if (!en->free && en->xc == 0x4000) {
+        if (!en->free && en->type == 0x4000) {
             en->free = 1;
-            en->xc = 1;
-            en->x9 = 0;
+            en->type = 1;
+            en->flag = 0;
             t->count--;
             break;
         }
     }
 }
-static inline Ent *alloc(T *t) {
+static inline Ent *alloc(Ring *t) {
     s8 start = t->next;
     s8 k = start;
     do {
         Ent *en = &t->e[k];
         if (en->free) {
             en->free = 0;
-            en->x9 = 0;
-            en->x10 = 0;
-            en->xc = 0x4000;
+            en->flag = 0;
+            en->listeners = 0;
+            en->type = 0x4000;
             t->count++;
             t->next = k + 1;
             if (t->next == 10) t->next = 0;
@@ -110,34 +110,34 @@ static inline Ent *alloc(T *t) {
     fn_8007bb7c();
     return 0;
 }
-static inline void *getp(X *x) {
-    if (x->x3c >> 3 & 1) {
-        if (x->x98) {
-            VO *p = fn_8006a218(D_8035b330, x->x98);
+static inline void *getp(Navigator *x) {
+    if (x->flags >> 3 & 1) {
+        if (x->target_handle) {
+            VO *p = fn_8006a218(D_8035b330, x->target_handle);
             return p->get();
         }
         return 0;
     }
-    return x->x2c;
+    return x->target;
 }
-extern "C" void fn_800a05a8(O *o) {
-    Vv *v; int i;
+extern "C" void fn_800a05a8(Health *o) {
+    Character *v; int i;
     for (i = 0; i < 8; i++) {
-        E *e = o->l[i].head;
-        S *s;
+        Fighter *e = o->groups[i].head;
+        CombatManager *s;
         Ent *en;
-        T *t;
+        Ring *t;
         if (e == 0) continue;
-        s = e->s;
-        v = o->x4;
+        s = e->combat_mgr;
+        v = o->owner;
         if (s->x0 == 0) continue;
-        if (getp(s->x104) == 0 && v != 0) fn_800e786c(s, v->x6, 1, 0);
-        t = &s->t;
-        if (s->t.xc8 & 0x4000) rel(t);
-        t->xc8 |= 0x4000;
+        if (getp(s->navigator) == 0 && v != 0) fn_800e786c(s, v->uid, 1, 0);
+        t = &s->ring;
+        if (s->ring.pending & 0x4000) rel(t);
+        t->pending |= 0x4000;
         en = alloc(t);
-        en->x0 = (int)v;
-        en->x4 = 0;
-        en->x9 = 1;
+        en->sender = (int)v;
+        en->arg = 0;
+        en->flag = 1;
     }
 }

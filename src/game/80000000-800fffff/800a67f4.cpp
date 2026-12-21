@@ -1,11 +1,16 @@
-/* 800a67f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__1DFP5Owner */
+/* 800a67f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__1DFP5Owner; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* character_generated.h gives the animation player at +0xe0 and frame/time/rate at +0x194..19c. anim_player.h identifies loop start, duration and end frame. GC 800abb38 reads the clip id at player +0xcc. */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
 struct Tm { char d[0x10]; };
-struct Owner { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int n; float x198; float x19c; float x1a0; float x1a4; int n2; int state;
-    unsigned char b7 : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
+struct Owner {
+    char pad[0xe0];
+    Tm tm;
+    char pad2[0x194 - 0xf0];
+    int anim_frame;
+    float anim_time, anim_rate, loop_start, loop_duration;
+    int anim_frame_end, anim_id;
+    unsigned char looping : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
 extern void stop(Tm *);
 extern void start(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
@@ -30,14 +35,14 @@ D_8031bba8::D_8031bba8(Owner *o) : Activity(o, 0x5e) {
     o->c5 = 1;
     ((BF *)this)->f6 = 1;
     ((BF *)this)->f5 = 1;
-    if (o->b7) stop(&o->tm);
-    o->state = 0x1a;
-    o->x198 = 0.0f;
-    o->x19c = 1.0f;
-    o->n = (int)(o->x198 / 0.05f);
-    o->b7 = 1;
-    o->x1a0 = o->x198;
-    o->n2 = o->n + 2;
-    { float e = 0.05f * (float)o->n2; o->x1a4 = e - o->x1a0; }
+    if (o->looping) stop(&o->tm);
+    o->anim_id = 0x1a;
+    o->anim_time = 0.0f;
+    o->anim_rate = 1.0f;
+    o->anim_frame = (int)(o->anim_time / 0.05f);
+    o->looping = 1;
+    o->loop_start = o->anim_time;
+    o->anim_frame_end = o->anim_frame + 2;
+    { float e = 0.05f * (float)o->anim_frame_end; o->loop_duration = e - o->loop_start; }
     start(&o->tm, &o->tm);
 }

@@ -1,5 +1,12 @@
-/* FUN_800a1884 @ 800a1884  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800a1884 @ 800a1884  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a13dc assigns slot 1 or the next free bit in the group mask at Fighter +0x445. GC 800a1580 frees that slot. */
 #include "match/ctx.h"
-s32 fn_800a1884(void *arg0, void *arg1) {
-    return M2C_FIELD(arg1, u8 *, 0x445) == 1;
+struct Fighter {
+    char p0[0x445];
+    u8 slot;
+};
+
+s32 fn_800a1884(void *unused, struct Fighter *fighter)
+{
+    return fighter->slot == 1;
 }

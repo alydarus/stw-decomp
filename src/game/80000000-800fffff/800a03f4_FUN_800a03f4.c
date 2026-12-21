@@ -1,7 +1,16 @@
-/* FUN_800a03f4 @ 800a03f4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800a03f4 @ 800a03f4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* health_generated.h names the counters and reserved2c. GC 800a1a74 stores the float parameter at +0x2c, and 800a0288 clears the same three fields. */
 #include "match/ctx.h"
-void fn_800a03f4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x30) = 0;
-    M2C_FIELD(arg0, s8 *, 0x31) = 0;
-    M2C_FIELD(arg0, f32 *, 0x2C) = (f32) (0.0f);
+struct Health {
+    char p0[0x2c];
+    f32 reserved2c;
+    u8 muller_count_a;
+    u8 muller_count_b;
+};
+
+void fn_800a03f4(struct Health *health)
+{
+    health->muller_count_a = 0;
+    health->muller_count_b = 0;
+    health->reserved2c = 0.0f;
 }

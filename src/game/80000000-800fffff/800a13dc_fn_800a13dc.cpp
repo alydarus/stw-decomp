@@ -1,4 +1,5 @@
-/* fn_800a13dc @ 800a13dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
+/* fn_800a13dc @ 800a13dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a13dc copies the manager owner to Member +0x448 on joining a group. GC 800a1580 clears it on removal. */
 /* Gives an object a free slot number in group `id` of the manager (1..15, 0x10 = no slot).
    Evidence:
    - Health +4 is owner and BattleStats +0x71 is preferred_pos_ref (health_generated.h, battlestats_generated.h).
@@ -48,7 +49,7 @@ struct Member {
     u8 group;
     u8 slot;
     u8 p446[2];
-    Member *x448;
+    Member *group_owner;
     Bits flags;
 };
 
@@ -79,7 +80,7 @@ extern "C" u8 fn_800a13dc(Manager *m, u8 id, Member *o)
     m->count++;
     Member *owner = m->owner;
     o->group = id;
-    o->x448 = owner;
+    o->group_owner = owner;
     FUN_800a1650(m);
     if (!o->flags.m40) {
         o->slot = 0x10;

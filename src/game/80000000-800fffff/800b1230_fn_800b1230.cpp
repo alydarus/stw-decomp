@@ -1,4 +1,5 @@
-/* fn_800b1230 @ 800b1230  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
+/* fn_800b1230 @ 800b1230  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * anim_player.h and character_generated.h give the playback fields, Skeleton and flags234. GC 800b69cc also takes the length from clip +8.
  * Xbox pair 0x860f0, same steps: for animation states 0xb9, 0xba and 0xbb alike, clear the top bit of
  * +0x234 of the entity at +0x4, restart its current state from just before the end of its clip (clip length - 0.001,
  * speed 0, frame index, looping bit cleared; the timer is stopped first when it was looping) and call reset_state.
@@ -13,50 +14,50 @@
 #include "include/skeleton_generated.h"
 
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Clip { char p0[8]; f32 x8; };
-struct N {
-    char p0[0xa8]; Skeleton *xa8; char pac[0xb4 - 0xac];
-    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[0xe0 - 0xd1];
+struct Clip { char p0[8]; f32 length; };
+struct Playback {
+    char p0[0xa8]; Skeleton *skeleton; char pac[0xb4 - 0xac];
+    int frame; f32 time; f32 speed; f32 loop_start; f32 loop_duration; int loop_end_frame; int clip_id; B8 flags; char pd1[0xe0 - 0xd1];
 };
 struct Ent {
     char p0[0xe0];
-    N xe0;
+    Playback anim;
     char p1c0[0x234 - 0x1c0];
-    B8 x234;
+    B8 flags234;
     char p235[0x5cc - 0x235];
     int x5cc;
 };
-struct O {
+struct Act {
     char p0[4];
-    Ent *x4;
+    Ent *owner;
 };
 
 extern "C" {
-void fn_8007b3ec(N *p);
-void FUN_800abb38(N *p, N *q);
+void fn_8007b3ec(Playback *p);
+void FUN_800abb38(Playback *p, Playback *q);
 void reset_state(Ent *p);
 }
 
 static inline void restart(Ent *e, int st, f32 t) {
-    if (e->xe0.xd0.b0) fn_8007b3ec(&e->xe0);
-    e->xe0.xcc = st;
-    e->xe0.xb8 = t;
-    e->xe0.xbc = 0.0f;
-    e->xe0.xb4 = (int)(e->xe0.xb8 / 0.05f);
-    e->xe0.xd0.b0 = 0;
-    FUN_800abb38(&e->xe0, &e->xe0);
+    if (e->anim.flags.b0) fn_8007b3ec(&e->anim);
+    e->anim.clip_id = st;
+    e->anim.time = t;
+    e->anim.speed = 0.0f;
+    e->anim.frame = (int)(e->anim.time / 0.05f);
+    e->anim.flags.b0 = 0;
+    FUN_800abb38(&e->anim, &e->anim);
 }
 
-static inline int state_of(const Ent *e) { return e->xe0.xcc; }
+static inline int state_of(const Ent *e) { return e->anim.clip_id; }
 
-static inline void replay(O *o) {
-    o->x4->x234.b0 = 0;
-    restart(o->x4, state_of(o->x4), static_cast<const Clip *>(o->x4->xe0.xa8->anim_data[o->x4->xe0.xcc])->x8 - 0.001f);
-    reset_state(o->x4);
+static inline void replay(Act *o) {
+    o->owner->flags234.b0 = 0;
+    restart(o->owner, state_of(o->owner), static_cast<const Clip *>(o->owner->anim.skeleton->anim_data[o->owner->anim.clip_id])->length - 0.001f);
+    reset_state(o->owner);
 }
 
-extern "C" void fn_800b1230(O *o) {
-    switch (o->x4->xe0.xcc) {
+extern "C" void fn_800b1230(Act *o) {
+    switch (o->owner->anim.clip_id) {
     case 0xb9:
         replay(o);
         break;
