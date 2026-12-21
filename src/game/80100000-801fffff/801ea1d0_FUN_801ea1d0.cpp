@@ -1,4 +1,7 @@
-/* 801ea1d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ea1d0 */
+/* 801ea1d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ea1d0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Xbox ET_ACT_RIDE_LADON, GC 80067ad0 case 177 -> 80270640 -> 801ea118.
+   +0x54 is the entity ID passed to 8006a218. GetCharacter supplies the mount at +0x58
+   for the ride activity (801ea508 -> 801eca54). */
 //CPP
 #include "match/ctx.h"
 
@@ -23,14 +26,15 @@ struct Entity {
 };
 struct EntityManager;
 extern "C" EntityManager D_8035b330;
-struct Order_803318A4 { char p0[0x20]; Character *owner; char p24[0x30]; int x54; Character *x58; };
+struct ActRideLadon { char p0[0x20]; Character *owner; char p24[0x30]; int ladonId; Character *ladon; };
 extern "C" Entity *fn_8006a218(EntityManager *, int id);
 extern "C" void fn_801ea508(ActivitySlot *, Character *);
 /* vtable 0x803318A4, slot +0x120 */
-extern "C" void fn_801ea1d0(Order_803318A4 *o) {
-    if (!o->x58) o->x58 = fn_8006a218(&D_8035b330, o->x54)->GetCharacter();
+extern "C" void fn_801ea1d0(ActRideLadon *o) {
+    if (!o->ladon)
+        o->ladon = fn_8006a218(&D_8035b330, o->ladonId)->GetCharacter();
     Character *owner = o->owner;
     u8 busy = 0;
     if (owner->activity.flags.b5 || owner->activity.flags.b6) busy = 1;
-    if (busy) fn_801ea508(&owner->activity, o->x58);
+    if (busy) fn_801ea508(&owner->activity, o->ladon);
 }

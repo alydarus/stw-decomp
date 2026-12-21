@@ -1,26 +1,40 @@
-/* ctor_attach_b @ 801ec974  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* ctor_attach_b @ 801ec974  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* w6_types.h: Activity flags, owner and vtbl. character_generated.h gives the flag bytes.
+   GC 801ec7a4 installs 80331868 and sets the corresponding owner flags. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct B0 { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B236 { char pad[0x236]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B234 { char pad[0x234]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B233 { char pad[0x233]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
+
+struct Bits {
+    u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1;
+};
+
+struct Character {
+    char p0[0x233];
+    struct Bits flags233, flags234;
+    char p235;
+    struct Bits flags236;
+};
+
+struct Activity {
+    struct Bits flags;
+    char p1[3];
+    struct Character *owner;
+    int id;
+    char *vtbl;
+};
+
 extern char D_80331868[];
-void fn_80022bbc(char *, int);
-char *fn_801ec974(char *p) {
-    s32 one;
-    s32 zero;
-    if (p != 0) {
-        one = 1;
-        zero = 0;
-        *(char **)(p + 0xc) = D_80331868;
-        ((struct B0 *)p)->a2 = one;
-        ((struct B0 *)p)->a1 = one;
-        ((struct B236 *)*(char **)(p + 4))->a5 = zero;
-        ((struct B236 *)*(char **)(p + 4))->a6 = zero;
-        ((struct B234 *)*(char **)(p + 4))->a0 = zero;
-        ((struct B233 *)*(char **)(p + 4))->a7 = one;
-        fn_80022bbc(p, 0);
+void fn_80022bbc(struct Activity *, int);
+
+struct Activity *fn_801ec974(struct Activity *activity) {
+    if (activity) {
+        activity->vtbl = D_80331868;
+        activity->flags.b2 = 1;
+        activity->flags.b1 = 1;
+        activity->owner->flags236.b5 = 0;
+        activity->owner->flags236.b6 = 0;
+        activity->owner->flags234.b0 = 0;
+        activity->owner->flags233.b7 = 1;
+        fn_80022bbc(activity, 0);
     }
-    return p;
+    return activity;
 }

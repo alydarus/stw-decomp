@@ -1,4 +1,8 @@
-/* 801e1a60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e1a60 */
+/* 801e1a60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e1a60; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801e0094 fills 803cc4c4 with the numbered %s_m%d entities and stores their
+   count at +0xdc. 801e0480 uses +0xc8 as a position marker. 801e1128 stores the
+   projectile at +0xc0. 801e148c passes the target at +0x3c to 80022a8c.
+   The position accessor is slot +0x98 as in 801e441c. */
 //CPP
 #include "match/ctx.h"
 
@@ -44,20 +48,29 @@ struct VO {
     virtual void v33();
     virtual void v34();
     virtual void v35();
-    virtual float *g();
+    virtual float *position();
 };
-struct O { char p[0x3c]; void *x3c; char q[0xc0 - 0x40]; void *xc0; char r[4]; VO *xc8; char s[0xdc - 0xcc]; s8 xdc; };
-extern "C" void *fn_801e1a60(O *o) {
+struct TacticalModule {
+    char p[0x3c];
+    void *target;
+    char q[0xc0 - 0x40];
+    void *projectile;
+    char r[4];
+    VO *marker;
+    char s[0xdc - 0xcc];
+    s8 markerCount;
+};
+extern "C" void *fn_801e1a60(TacticalModule *o) {
     s8 i;
-    if (!o->x3c) return 0;
-    if (o->xc0) return o->xc0;
-    if (o->xc8) return o->xc8;
+    if (!o->target) return 0;
+    if (o->projectile) return o->projectile;
+    if (o->marker) return o->marker;
     for (i = 0; i < 5; i++) {
-        o->xc8 = (VO *)D_803cc4c4[fn_80206120(&sda13_m6630, o->xdc - 1)];
-        if (o->xc8) {
-            float *v = o->xc8->g();
+        o->marker = (VO *)D_803cc4c4[fn_80206120(&sda13_m6630, o->markerCount - 1)];
+        if (o->marker) {
+            float *v = o->marker->position();
             D_8038b5dc.a = v[0]; D_8038b5dc.b = v[1]; D_8038b5dc.c = v[2]; D_8038b5dc.d = v[3];
-            return o->xc8;
+            return o->marker;
         }
     }
     return 0;
