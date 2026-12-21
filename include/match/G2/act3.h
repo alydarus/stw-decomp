@@ -20,7 +20,7 @@ extern void start(Tm *, Tm *);
 struct Activity {
     unsigned short flags;
     Owner *owner; int id;
-    virtual void d0();
+    virtual ~Activity();    /* vtable 80311958: the first virtual is the destructor 80022bbc */
     Activity(Owner *o, int i) {
         flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);

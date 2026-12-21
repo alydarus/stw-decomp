@@ -37,7 +37,7 @@ struct T_802338c4 { char pad0[0x3c]; T_802338c4(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_802339b0(T_802338c4 *, int, int, float, float, int, int);
-T_802338c4 *fn_80270ad4(char *self, char **argp) {
+extern "C" T_802338c4 *fn_80270ad4(char *self, char **argp) {
     char *s = *argp;
     T_802338c4 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_802338c4;
     fn_802339b0(o, *(int *)(s + 0x38), *(int *)(s + 0x3c), *(float *)(s + 0x40), *(float *)(s + 0x44), *(int *)(s + 0x48), *(int *)(s + 0x4c));

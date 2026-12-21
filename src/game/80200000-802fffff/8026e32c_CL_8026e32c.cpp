@@ -38,7 +38,7 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct C_8033c224 : B { int g, h; C_8033c224() { g = 0; h = 0; } virtual ~C_8033c224(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-C_8033c224 *fn_8026e32c(char *self, char **argp) {
+extern "C" C_8033c224 *fn_8026e32c(char *self, char **argp) {
     int a, b; char *s;
     C_8033c224 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c224;
     s = *argp;

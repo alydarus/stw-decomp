@@ -60,7 +60,7 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_80174d3c(void *, int, int);
-L2_8032d3a8 *fn_80269f30(char *self, char **argp) {
+extern "C" L2_8032d3a8 *fn_80269f30(char *self, char **argp) {
 
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_8032d3a8 *o = new (p) L2_8032d3a8;

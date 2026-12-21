@@ -7,7 +7,7 @@ struct P { char pad[0x58]; O58 *o58; O5c *o5c; };
 V4 *fn_80163bd8(O58 *);
 unsigned char fn_801660fc(void *, V4 *, V4 *, V4 *);
 extern char D_803A87CC[];
-void fn_8016602c(P *p, V4 *a, V4 *b) {
+extern "C" void fn_8016602c(P *p, V4 *a, V4 *b) {
     V4 loc;
     p->o58->v0();
     {

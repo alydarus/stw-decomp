@@ -38,7 +38,7 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct L1_8032b650 : B { float a, b, c, d; L1_8032b650() {} virtual ~L1_8032b650(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-L1_8032b650 *fn_8026a310(char *self, char **argp) {
+extern "C" L1_8032b650 *fn_8026a310(char *self, char **argp) {
     const char *s = *argp;
     float u;
     float x; float y; float z;

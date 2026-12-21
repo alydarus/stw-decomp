@@ -97,7 +97,7 @@ static inline void clampv(float *v, float lo) {
     else { float h = 319.95f; if (*v > h) *v = h; }
 }
 static inline void set4(V4 *d, const V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
-void fn_8016598c(O *o)
+extern "C" void fn_8016598c(O *o)
 {
     V4 a;
     V4 b;

@@ -84,7 +84,7 @@ static inline E *Pick(u8 s, const Mem *m) {
     }
     return best;
 }
-void fn_801296a8(T *t, u8 flag) {
+extern "C" void fn_801296a8(T *t, u8 flag) {
     E *best;
     if (t->x24->x598 != 0) {
         E *a;

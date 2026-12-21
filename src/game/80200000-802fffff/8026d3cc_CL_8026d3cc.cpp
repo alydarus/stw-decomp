@@ -38,7 +38,7 @@ struct V { int a; bool b; int c, d; bool e; int f; V() { c = 0; d = 0; e = 1; } 
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_8028d0e0(T_8028cf80 *, V *, int, int);
-T_8028cf80 *fn_8026d3cc(char *self, char **argp) {
+extern "C" T_8028cf80 *fn_8026d3cc(char *self, char **argp) {
     char *s = *argp;
     T_8028cf80 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8028cf80;
     V v;

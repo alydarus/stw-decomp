@@ -39,7 +39,7 @@ extern char D_8033E328[];
 void fn_8022e6a8(T_8022e4e8 *, float *, int, int, int, int, char *, char *, int, int, int);
 void fn_8022e97c(T_8022e4e8 *, float, float, float);
 void fn_8022eb18(T_8022e4e8 *, float, float, int);
-T_8022e4e8 *fn_8026d2cc(char *self, char **argp) {
+extern "C" T_8022e4e8 *fn_8026d2cc(char *self, char **argp) {
     T_8022e4e8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8022e4e8;
     char *s = *argp;
     float loc[3];

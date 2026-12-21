@@ -53,7 +53,7 @@ struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float x18; char q[0x2c - 0x1c]; int x2c; char r[0x38 - 0x30]; int x38; int x3c; int x40; int x44; int x48; };
 struct Desc { V4 p; float a; int b; int c; unsigned char d; unsigned char e; int f; };
 void fn_80227ac8(void *, Desc *);
-X_8033a2f8 *fn_8026ba40(char *self, S **argp) {
+extern "C" X_8033a2f8 *fn_8026ba40(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0x40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     X_8033a2f8 *o = new (p) X_8033a2f8;

@@ -54,7 +54,7 @@ static inline void tick(T *t) {
     if (t->x3c) fn_801374a0(t);
 }
 static inline f32 angTo(A *to, A *from) { return (f32)fn_802d1ea0(to->x14 - from->x14, to->x1c - from->x1c); }
-void fn_8013c19c(T *t) {
+extern "C" void fn_8013c19c(T *t) {
     A *a = t->x2c;
     if (a->x233.a4) {
         f32 ang, an, sn, w;

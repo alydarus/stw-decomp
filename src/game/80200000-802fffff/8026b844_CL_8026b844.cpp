@@ -44,7 +44,7 @@ extern char D_8033E328[];
 void fn_801cfc58(void *, int, int);
 int fn_800ab310(char *, int, int);
 void fn_801d330c(void *, unsigned char, int, float);
-L3_80330ca8 *fn_8026b844(char *self, char **argp) {
+extern "C" L3_80330ca8 *fn_8026b844(char *self, char **argp) {
     char *s = *argp;
     void *p = operator new(0xb0c, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_80330ca8 *o = new (p) L3_80330ca8;

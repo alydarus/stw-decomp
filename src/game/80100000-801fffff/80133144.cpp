@@ -76,7 +76,7 @@ static inline u8 ok(O *o) {
     return r;
 }
 static inline int isWanted(const O *o, ActivityId id) { return o->x54 == id; }
-void fn_80133144(O *o) {
+extern "C" void fn_80133144(O *o) {
     if (!o->x3c) o->x58 = 0;
     else if (o->x3c->x233.b1) o->x58 = 0;
     switch (o->x4c) {

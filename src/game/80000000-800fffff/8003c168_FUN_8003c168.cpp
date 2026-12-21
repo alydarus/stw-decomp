@@ -22,7 +22,7 @@ struct Reader {
     int current;
     Bits xd0;
 };
-extern "C" void fn_800abb38(Reader *, Reader *);
+extern "C" void FUN_800abb38(Reader *, Reader *);
 extern "C" void fn_8003c168(Reader *r) {
     r->current = 0;
     r->xb8 = 0.0f;
@@ -31,5 +31,5 @@ extern "C" void fn_8003c168(Reader *r) {
     r->xd0.b7 = 0;
     r->xa0 = r->set->list[r->current]->track->x4;
     r->xd0.b5 = 1;
-    fn_800abb38(r, r);
+    FUN_800abb38(r, r);
 }

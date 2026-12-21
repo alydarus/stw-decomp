@@ -71,7 +71,7 @@ extern "C" {
 extern char *sda_m69c0;
 extern f32 D_80360434[];
 void fn_8007b3ec(AnimState *);
-void fn_800abb38(Tm *, AnimState *);
+void FUN_800abb38(Tm *, AnimState *);
 void fn_80045e44(Owner *, const V4 *, u8);
 int fn_8023c474(char *, const V4 *);
 void fn_801cba40(Pickup *a);
@@ -86,7 +86,7 @@ static inline void play(Owner *o, int anim)
     o->state.rate = 1.0f;
     o->state.frame = (int)(o->state.time / 0.05f);
     o->state.ab.playing = 0;
-    fn_800abb38(&o->state.tm, &o->state);
+    FUN_800abb38(&o->state.tm, &o->state);
 }
 
 static inline void notify_at(const V4 *p)

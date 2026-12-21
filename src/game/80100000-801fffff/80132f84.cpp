@@ -67,7 +67,7 @@ static inline void setstate(O *o, int s) {
 typedef enum { ANIM_NONE = -1, ANIM_0 } AnimId;
 static inline AnimId getWanted(O *o) { return (AnimId)o->x54; }
 static inline AnimId getAnim(P *p) { return (AnimId)p->x254; }
-void fn_80132f84(O *o, u8 f) {
+extern "C" void fn_80132f84(O *o, u8 f) {
     if (f) {
         switch (o->x4c) {
         case 2:

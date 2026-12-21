@@ -36,7 +36,7 @@ static const char *const pre_8030daf8[] = {
 struct T { char pad0[0x60]; T(int, float *, int); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-T *fn_8026d788(char *self, char **argp) {
+extern "C" T *fn_8026d788(char *self, char **argp) {
     char *s = *argp;
     float loc[3];
     loc[0] = *(float *)(s + 0xc);

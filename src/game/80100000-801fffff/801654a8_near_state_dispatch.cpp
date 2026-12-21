@@ -41,7 +41,7 @@ struct VT {
 };
 void fn_801656b0(char *, int, int);
 void fn_801655ec(char *, int, int);
-void fn_801654a8(char *p, int a, int b) {
+extern "C" void fn_801654a8(char *p, int a, int b) {
     if (*(unsigned *)(p + 0x64) == 0xF) {
         ((VT *)*(char **)(*(char **)(p + 0x1C) + 0x5C))->v36(p + 0x54, a, b);
     } else if (*(int *)(p + 0x20) == 3) {

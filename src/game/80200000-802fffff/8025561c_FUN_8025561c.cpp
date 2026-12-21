@@ -8,7 +8,7 @@ void fn_80047100(int, int);
 void fn_800bdd98(int);
 void fn_800dfb2c(int);
 struct SG { char pad[1]; signed char x; };
-void fn_8025561c(char *arg0) {
+extern "C" void fn_8025561c(char *arg0) {
     if (*(VO **)(arg0 + 0xD0) != 0) {
         fn_80047100(sda13_m7708, 0);
         fn_800dfb2c((int)D_8038D9E0);

@@ -40,7 +40,7 @@ u8 fn_80177ee4(int);
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_8017d448(T_8017d384 *, V *);
-T_8017d384 *fn_80271f6c(char *self, char **argp) {
+extern "C" T_8017d384 *fn_80271f6c(char *self, char **argp) {
     char *s = *argp;
     T_8017d384 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8017d384;
     V v;

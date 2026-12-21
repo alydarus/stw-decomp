@@ -156,7 +156,7 @@ static inline void stepTo(V3 *d, const V3 *a, const V3 *b, float k, float &x, fl
 static inline int slotAt(u32 i) { return D_803e03f4[i].bone; }
 static inline const V3 *at(V3 *v, const E *e) { set3(v, e->xc, e->x1c, e->x2c); return v; }
 static inline const V3 *at4(V4 *v, const E *e, float w) { set4(v, e->xc, e->x1c, e->x2c, w); return (V3 *)v; }
-void fn_8021df04(O *o, const P *p, float t) {
+extern "C" void fn_8021df04(O *o, const P *p, float t) {
     u8 gm;
     int *lst;
     SB *lsb;

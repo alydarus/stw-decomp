@@ -9,8 +9,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern "C" double fn_802d17a8(double); // cos
-extern "C" double fn_802d1d10(double); // sin
+extern "C" double cos(double); // cos
+extern "C" double sin(double); // sin
 
 struct Quat {
     f32 x, y, z, w;
@@ -29,12 +29,12 @@ struct Quat {
         f32 hy = 0.5f * ay;
         f32 hz = 0.5f * az;
         f32 sz, cz, sy, cy, cx, sx; // sy, cy, cx, sx are the Xbox stack order as well
-        cx = fn_802d17a8(hx);
-        sx = fn_802d1d10(hx);
-        cy = fn_802d17a8(hy);
-        sy = fn_802d1d10(hy);
-        cz = fn_802d17a8(hz);
-        sz = fn_802d1d10(hz);
+        cx = cos(hx);
+        sx = sin(hx);
+        cy = cos(hy);
+        sy = sin(hy);
+        cz = cos(hz);
+        sz = sin(hz);
         f32 ss = sy * sz;
         f32 cc = cy * cz;
         f32 cs = cy * sz;

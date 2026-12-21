@@ -40,7 +40,7 @@ extern char D_8033E328[];
 void fn_80172114(int, void *);
 void fn_801d9eb0(void *, int);
 void fn_8002ecd4(void *, char *, char *);
-D_80331348 *fn_8026e5ac(char *self, char **argp) {
+extern "C" D_80331348 *fn_8026e5ac(char *self, char **argp) {
     char *s = *argp;
     D_80331348 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80331348;
     fn_801d9eb0(o, *(int *)(s + 0x70));

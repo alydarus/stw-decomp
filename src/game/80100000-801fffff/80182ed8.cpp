@@ -84,7 +84,7 @@ extern f32 sda_m6ccc;
 extern f32 sda_m6cc8;
 extern f32 sda_m8000;
 extern Grid D_803a92b8;
-int fn_802cd17c(const char *, const char *);
+int strcmp(const char *, const char *);
 int fn_8007c2a8(const char *);
 f32 fn_8007c580(const char *);
 void fn_80159668(int);
@@ -119,76 +119,76 @@ extern "C" void fn_80182ed8(void) {
         while (r.sect()) {
             while (r.line()) {
                 cpyup(buf, r.key());
-                if (fn_802cd17c(buf, "SOUND_CAMERA") == 0) {
-                    if (fn_802cd17c(r.val(), "SCALE") == 0) sda_m6ce4 = fn_8007c580(r.next());
+                if (strcmp(buf, "SOUND_CAMERA") == 0) {
+                    if (strcmp(r.val(), "SCALE") == 0) sda_m6ce4 = fn_8007c580(r.next());
                 }
-                if (fn_802cd17c(buf, "CHARACTER_SOUND") == 0) {
-                    if (fn_802cd17c(r.val(), "FALL_SPEED") == 0) {
+                if (strcmp(buf, "CHARACTER_SOUND") == 0) {
+                    if (strcmp(r.val(), "FALL_SPEED") == 0) {
                         sda_m6df0 = fn_8007c580(r.next());
                         sda_m6dec = -My_sqrtf(-30.0f * (2.0f * sda_m6df0));
                     }
                 }
-                if (fn_802cd17c(buf, "GENERAL_SETTINGS") == 0) {
-                    if (fn_802cd17c(r.val(), "SOUND_ENABLED") == 0) {
+                if (strcmp(buf, "GENERAL_SETTINGS") == 0) {
+                    if (strcmp(r.val(), "SOUND_ENABLED") == 0) {
                         if (fn_8007c2a8(r.next())) sda_m6cbd = 1;
                         else sda_m6cbd = 0;
                     }
-                    if (fn_802cd17c(r.val(), "DO_WE_PLAY_MUSIC") == 0) sda_m6cdc = fn_8007c2a8(r.next());
-                    if (fn_802cd17c(r.val(), "DO_WE_PLAY_GRID") == 0) D_803a92b8.x0 = fn_8007c2a8(r.next());
-                    if (fn_802cd17c(r.val(), "SET_GC_VOLUME_ROLLOFF") == 0) fn_8007c580(r.next());
+                    if (strcmp(r.val(), "DO_WE_PLAY_MUSIC") == 0) sda_m6cdc = fn_8007c2a8(r.next());
+                    if (strcmp(r.val(), "DO_WE_PLAY_GRID") == 0) D_803a92b8.x0 = fn_8007c2a8(r.next());
+                    if (strcmp(r.val(), "SET_GC_VOLUME_ROLLOFF") == 0) fn_8007c580(r.next());
                     sda_m6cbe = 0;
-                    if (fn_802cd17c(r.val(), "GC_SFX_VOLUME") == 0) {
+                    if (strcmp(r.val(), "GC_SFX_VOLUME") == 0) {
                         fn_8007c580(r.next());
                         fn_80159668(3);
                         sda_m6ce8 = fn_80159650(3);
                     }
-                    if (fn_802cd17c(r.val(), "GC_CUTSCENE_VOLUME") == 0) {
+                    if (strcmp(r.val(), "GC_CUTSCENE_VOLUME") == 0) {
                         fn_8007c580(r.next());
                         fn_80159668(4);
                     }
-                    if (fn_802cd17c(r.val(), "GC_MUSIC_VOLUME") == 0) {
+                    if (strcmp(r.val(), "GC_MUSIC_VOLUME") == 0) {
                         fn_8007c580(r.next());
                         fn_80159668(1);
                         sda_m6cf0 = fn_80159650(1);
                     }
-                    if (fn_802cd17c(r.val(), "GC_SPEECH_VOLUME") == 0) {
+                    if (strcmp(r.val(), "GC_SPEECH_VOLUME") == 0) {
                         fn_8007c580(r.next());
                         fn_80159668(2);
                         sda_m6cec = fn_80159650(2);
                     }
-                    if (fn_802cd17c(r.val(), "GC_DOPPLER_SCALE") == 0) fn_8029cda8(fn_8007c580(r.next()));
-                    if (fn_802cd17c(r.val(), "GC_DISTANCE_SCALE") == 0) fn_8029cdb0(fn_8007c580(r.next()));
-                    if (fn_802cd17c(r.val(), "GC_PITCH_SCALE") == 0) fn_80263f90(fn_8007c580(r.next()));
+                    if (strcmp(r.val(), "GC_DOPPLER_SCALE") == 0) fn_8029cda8(fn_8007c580(r.next()));
+                    if (strcmp(r.val(), "GC_DISTANCE_SCALE") == 0) fn_8029cdb0(fn_8007c580(r.next()));
+                    if (strcmp(r.val(), "GC_PITCH_SCALE") == 0) fn_80263f90(fn_8007c580(r.next()));
                 }
-                if (fn_802cd17c(buf, "SPEECH") == 0) {
-                    if (fn_802cd17c(r.val(), "DO_WE_FADE_STREAMS") == 0) sda_m6ce0 = fn_8007c2a8(r.next());
-                    if (fn_802cd17c(r.val(), "GC_MUSIC_AND_AMBIENT_VOLUME") == 0) sda_m6cd8 = fn_8007c580(r.next());
-                    if (fn_802cd17c(r.val(), "FADE_IN_AMOUNT") == 0) sda_m6ccc = fn_8007c580(r.next());
-                    if (fn_802cd17c(r.val(), "FADE_OUT_AMOUNT") == 0) sda_m6cc8 = fn_8007c580(r.next());
+                if (strcmp(buf, "SPEECH") == 0) {
+                    if (strcmp(r.val(), "DO_WE_FADE_STREAMS") == 0) sda_m6ce0 = fn_8007c2a8(r.next());
+                    if (strcmp(r.val(), "GC_MUSIC_AND_AMBIENT_VOLUME") == 0) sda_m6cd8 = fn_8007c580(r.next());
+                    if (strcmp(r.val(), "FADE_IN_AMOUNT") == 0) sda_m6ccc = fn_8007c580(r.next());
+                    if (strcmp(r.val(), "FADE_OUT_AMOUNT") == 0) sda_m6cc8 = fn_8007c580(r.next());
                 }
-                if (fn_802cd17c(buf, "SOUND_GRID") == 0) {
-                    if (fn_802cd17c(r.val(), "WIDTH") == 0) w = fn_8007c2a8(r.next());
-                    if (fn_802cd17c(r.val(), "HEIGHT") == 0) h = fn_8007c2a8(r.next());
-                    if (fn_802cd17c(r.val(), "SMALL_THRESHOLD") == 0) D_803a92b8.x1c = fn_8007c580(r.next());
-                    if (fn_802cd17c(r.val(), "MEDIUM_THRESHOLD") == 0) D_803a92b8.x20 = fn_8007c580(r.next());
-                    if (fn_802cd17c(r.val(), "LARGE_THRESHOLD") == 0) D_803a92b8.x24 = fn_8007c580(r.next());
-                    if (fn_802cd17c(r.val(), "NUMBER_OF_FRAMES_PER_UPDATE") == 0)
+                if (strcmp(buf, "SOUND_GRID") == 0) {
+                    if (strcmp(r.val(), "WIDTH") == 0) w = fn_8007c2a8(r.next());
+                    if (strcmp(r.val(), "HEIGHT") == 0) h = fn_8007c2a8(r.next());
+                    if (strcmp(r.val(), "SMALL_THRESHOLD") == 0) D_803a92b8.x1c = fn_8007c580(r.next());
+                    if (strcmp(r.val(), "MEDIUM_THRESHOLD") == 0) D_803a92b8.x20 = fn_8007c580(r.next());
+                    if (strcmp(r.val(), "LARGE_THRESHOLD") == 0) D_803a92b8.x24 = fn_8007c580(r.next());
+                    if (strcmp(r.val(), "NUMBER_OF_FRAMES_PER_UPDATE") == 0)
                         D_803a92b8.x28 = (u32)(w * h) / fn_8007c2a8(r.next());
-                    if (fn_802cd17c(r.val(), "MAXIMUM_NUMBER_OF_CHARACTERS_PER_GRID_TO_CHECK") == 0) {
+                    if (strcmp(r.val(), "MAXIMUM_NUMBER_OF_CHARACTERS_PER_GRID_TO_CHECK") == 0) {
                         D_803a92b8.x2c = fn_8007c2a8(r.next());
                         if (D_803a92b8.x2c == 0) D_803a92b8.x2c = 1000;
                     }
-                    if (fn_802cd17c(r.val(), "DURATION_OF_SAMPLES") == 0)
+                    if (strcmp(r.val(), "DURATION_OF_SAMPLES") == 0)
                         { f32 t = fn_8007c580(r.next()); D_803a92b8.xe0 = t * sda_m8000; }
-                    if (fn_802cd17c(r.val(), "FADE_IN_AMOUNT") == 0) {
+                    if (strcmp(r.val(), "FADE_IN_AMOUNT") == 0) {
                         D_803a92b8.xd8 = fn_8007c580(r.next());
                         D_803a92b8.xd8 *= sda_m8000;
                     }
-                    if (fn_802cd17c(r.val(), "FADE_OUT_AMOUNT") == 0) {
+                    if (strcmp(r.val(), "FADE_OUT_AMOUNT") == 0) {
                         D_803a92b8.xdc = fn_8007c580(r.next());
                         D_803a92b8.xdc *= sda_m8000;
                     }
-                    if (fn_802cd17c(r.val(), "NUMBER_OF_NODES") == 0) {
+                    if (strcmp(r.val(), "NUMBER_OF_NODES") == 0) {
                         D_803a92b8.xc = fn_8007c2a8(r.next());
                         fn_80181454(&D_803a92b8, w, h);
                     }

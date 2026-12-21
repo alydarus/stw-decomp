@@ -42,7 +42,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_8017dc94(void *, float *, int, int);
 void fn_80183708(int, int);
-L2_8032e180 *fn_8026bb88(char *self, char **argp) {
+extern "C" L2_8032e180 *fn_8026bb88(char *self, char **argp) {
     char *s = *argp;
     void *p = operator new(80, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_8032e180 *o = new (p) L2_8032e180;
