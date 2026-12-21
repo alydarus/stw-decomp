@@ -18,8 +18,8 @@ here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 9,879 of 9,879 | 100.0% | 100.0% |
-| **Clean matches** (no tricks, see below) | 9,851 | 99.7% | 99.5% |
-| Matched, but using tricks | 28 | 0.3% | 0.5% |
+| **Clean matches** (no tricks, see below) | 9,853 | 99.7% | 99.6% |
+| Matched, but using tricks | 26 | 0.3% | 0.4% |
 | Not matched yet | 0 | 0.0% | 0.0% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -55,7 +55,7 @@ Shares below are of the 9,879 matched functions and of their code. A function ca
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 0 | 0.0% | 0.0% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 4 | 0.0% | 0.1% |
 | `game_asm` | assembly in game code | 21 | 0.2% | 0.4% |
-| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 2 | 0.0% | 0.0% |
+| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 0 | 0.0% | 0.0% |
 | `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 112 | 1.1% | 1.2% |
 
 Readability is reported separately and does not affect clean / uses tricks:

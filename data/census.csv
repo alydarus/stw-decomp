@@ -9619,7 +9619,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802c2498,28,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2508,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c252c,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802c2550,48,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc2.7 -O4,p inline=deferred vs cc2.7 -O4,p inline=auto"
+802c2550,48,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2610,59,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2730,34,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c27b8,66,0,0,0,0,0,0,0,0,0,0,0,clean,named,
@@ -9630,7 +9630,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 802c2a44,28,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2ab4,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2ad8,9,0,0,0,0,0,0,0,0,0,0,0,clean,named,
-802c2afc,48,0,0,0,0,0,1,0,0,0,0,0,hacked,named,"flags_outlier=cc2.7 -O4,p inline=deferred vs cc2.7 -O4,p inline=auto"
+802c2afc,48,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2bbc,61,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2ce4,34,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 802c2d6c,20,0,0,0,0,0,0,0,0,0,0,0,clean,named,
