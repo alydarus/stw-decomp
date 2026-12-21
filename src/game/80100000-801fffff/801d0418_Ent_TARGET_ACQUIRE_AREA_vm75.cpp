@@ -1,4 +1,7 @@
-/* fn_801d0418 @ 801d0418  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5)
+/* Ent_TARGET_ACQUIRE_AREA_vm75 @ 801d0418  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 166 to 8026ffe8, which builds this class (vtable 80330458);
+   8006901c holds "ET_TARGET_ACQUIRE_AREA" for the same number, and so does the Xbox build.
+   vm75: slot +0x12c of that vtable.
  * Xbox pair 0x11f750: when the alliance row of k (+0x232, Xbox +0x20a) in the table at 0x8038ca98 (Xbox 0x30f970)
  * has the bit of the group at +0x38: with the flag, 801d0594 (forwards k in r4 to 801e79a8 on o+0x5c; Xbox 0xcbff0 on
  * this+0x5c with k) and, once (+0x90), EntityManager_trigger with the id at +0x94 and o (Xbox 0x133e50, push esi);
@@ -14,41 +17,41 @@ static inline bool includes_group(int row, int group) {
     return (D_8038ca98[(u8)row] & (1u << (u8)group)) != 0;
 }
 
-struct K_801d0418 {
+struct Character {
     u8 p0[0x232];
     u8 alliance_group;
 };
 
 struct EntityManager;
 
-struct O_801d0418 {
+struct Ent_TARGET_ACQUIRE_AREA {
     u8 p0[0x38];
-    int group;
+    int alliance_group;
     u8 p3c[0x90 - 0x3c];
-    u8 x90;
+    u8 triggered;
     u8 p91[3];
-    int x94;
+    int trigger_id;
 };
 
 extern EntityManager D_8035b330;
 
 extern "C" {
-void FUN_801d0594(O_801d0418 *o, K_801d0418 *k);
-void FUN_801d05b8(O_801d0418 *o, K_801d0418 *k);
+void FUN_801d0594(Ent_TARGET_ACQUIRE_AREA *area, Character *character);
+void FUN_801d05b8(Ent_TARGET_ACQUIRE_AREA *area, Character *character);
 void EntityManager_trigger(EntityManager *m, int idx, void *arg);
 }
 
-extern "C" void fn_801d0418(O_801d0418 *o, K_801d0418 *k, u8 flag)
+extern "C" void Ent_TARGET_ACQUIRE_AREA_vm75(Ent_TARGET_ACQUIRE_AREA *area, Character *character, u8 flag)
 {
-    if (includes_group(k->alliance_group, o->group)) {
+    if (includes_group(character->alliance_group, area->alliance_group)) {
         if (flag) {
-            FUN_801d0594(o, k);
-            if (!o->x90) {
-                EntityManager_trigger(&D_8035b330, o->x94, o);
-                o->x90 = 1;
+            FUN_801d0594(area, character);
+            if (!area->triggered) {
+                EntityManager_trigger(&D_8035b330, area->trigger_id, area);
+                area->triggered = 1;
             }
         } else {
-            FUN_801d05b8(o, k);
+            FUN_801d05b8(area, character);
         }
     }
 }

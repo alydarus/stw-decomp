@@ -1,7 +1,23 @@
-/* FUN_801d0594 @ 801d0594  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d0594 @ 801d0594  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   targets: +0x5c, the reference-counted map 801e79a8 / 801e7a20 / 801e7b08 work on (keys +0, counts +8, count +0x10).
+   The caller 801d0418 passes the Character in r4 and it reaches 801e79a8. */
 #include "match/ctx.h"
-M2C_UNK fn_801e79a8(s32);
 
-void fn_801d0594(s32 arg0) {
-    fn_801e79a8(arg0 + 0x5C);
+typedef struct Character Character;
+typedef struct {
+    Character **keys;
+    u32 capacity;
+    u32 *refs;
+    u32 ref_capacity;
+    u32 count;
+} TargetMap;
+typedef struct {
+    char p0[0x5c];
+    TargetMap targets;
+} Ent_TARGET_ACQUIRE_AREA;
+
+extern int fn_801e79a8(TargetMap *map, Character *character);
+
+void FUN_801d0594(Ent_TARGET_ACQUIRE_AREA *area, Character *character) {
+    fn_801e79a8(&area->targets, character);
 }

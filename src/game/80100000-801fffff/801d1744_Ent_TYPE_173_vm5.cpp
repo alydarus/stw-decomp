@@ -1,4 +1,9 @@
-/* 801d1744 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d1744 */
+/* Ent_VOICEOVER_vm5 @ 801d1744  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d1744; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 173 to 8027041c, which builds this class (vtable 803307f8);
+   8006901c holds "ET_VOICEOVER" for the same number, and so does the Xbox build.
+   vm5: slot +0x14 of that vtable.
+   sda_m6888: the voice-over that speaks (801d1834). show_speaker: when +0x30 is set the speaker at +0x4c is marked in the HUD
+   slots (800c6d2c, 800c6fdc). */
 //CPP
 #include "match/ctx.h"
 
@@ -24,20 +29,20 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
 struct Object {
     virtual ~Object();
 };
-/* vtable 0x803307F8: a voice-over in the level; names are guesses from use */
+/* vtable 0x803307F8: a voice-over in the level (ET_VOICEOVER, 8006901c) */
 struct VoiceOver : Entity_8031B858 {
     char p20[0x10];
-    u8 x30;
+    u8 show_speaker;
     char p31[0x17];
-    Object *x48;
+    Object *sound;
     Entity *speaker;
     virtual ~VoiceOver();
 };
 extern VoiceOver *sda_m6888;    /* the one that speaks */
-struct Display { char p0[0x1f8]; int x1f8; };
+struct Display { char p0[0x1f8]; int speaker_slots; };
 extern Display *sda_m7504;
 extern "C" void fn_800c6fdc(int *, Entity *);
 /* vtable 0x803307F8, slot +0x14 */
 extern "C" void fn_801d1744(VoiceOver *v) {
-    if (sda_m6888 == v && v->x30 && v->speaker) fn_800c6fdc(&sda_m7504->x1f8, v->speaker);
+    if (sda_m6888 == v && v->show_speaker && v->speaker) fn_800c6fdc(&sda_m7504->speaker_slots, v->speaker);
 }

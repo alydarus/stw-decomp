@@ -1,4 +1,7 @@
-/* Ent_dtor_801d1e68 @ 801d1e68  EXACT GC/2.7 -O4,s (dtor-fam) - worker B */
+/* __dt__16Ent_CONVERSATIONFv @ 801d1e68  EXACT GC/2.7 -O4,s (dtor-fam) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 182 to 80270a04, which builds this class (vtable 803306d8);
+   the Xbox build names type 182 ET_CONVERSATION.
+   Destructor: slot +0x7c of that vtable. */
 //CPP
 struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -9,5 +12,5 @@ struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by thei
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
     short a, b; int c, d; virtual ~B() { c = 0; d = 0; } };
-struct C0_801d1e68 : B { virtual void Trigger(B *who); /* 0x801d1ef8 */ virtual void f1C(); /* 0x801d2030 */ virtual void f20(); /* 0x801d2098 */ virtual void OnEnable(); /* 0x801d2100 */ virtual void OnDisable(); /* 0x801d2168 */ virtual ~C0_801d1e68(); };
-C0_801d1e68::~C0_801d1e68() {}
+struct Ent_CONVERSATION : B { virtual void Trigger(B *who); /* 0x801d1ef8 */ virtual void f1C(); /* 0x801d2030 */ virtual void f20(); /* 0x801d2098 */ virtual void OnEnable(); /* 0x801d2100 */ virtual void OnDisable(); /* 0x801d2168 */ virtual ~Ent_CONVERSATION(); };
+Ent_CONVERSATION::~Ent_CONVERSATION() {}

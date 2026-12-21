@@ -1,31 +1,52 @@
-/* FUN_801d134c @ 801d134c  EXACT with GC/2.7 -O4,s (variant base-np) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d134c @ 801d134c  EXACT with GC/2.7 -O4,s (variant base-np) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   infotext: the ET_INFOTEXT_LABELLED object; its slots +0x10 and +0x1c..+0x28 (801d1168, 801d128c..801d12ec) call this.
+   active: +0x1c is the byte 80066840 / 800668a0 set and clear. messages / text_pair: 800cdef4 and 800d12b4 are the methods
+   that take a text off again, on the same two members of the object at sda13_m7504. */
 #include "match/ctx.h"
-extern s32 sda13_m7504;
-u8 fn_80066434();
-M2C_UNK fn_80066840();
-M2C_UNK fn_800668a0();
-M2C_UNK fn_800cd48c(s32, s32, M2C_UNK, M2C_UNK, f32);
-M2C_UNK fn_800cdef4();
-M2C_UNK fn_800d0eb4();
-M2C_UNK fn_800d12b4();
 
-void fn_801d134c(char *arg0) {
-    if ((fn_80066434() != 0) && ((u8) M2C_FIELD(arg0, u8 *, 0x1C) == 0)) {
-        M2C_FIELD(arg0, s32 *, 0x24) = 0;
-        fn_80066840(arg0);
-        if ((u8) M2C_FIELD(arg0, u8 *, 0x2C) != 0) {
-            fn_800d0eb4(sda13_m7504 + 0x1C20, M2C_FIELD(arg0, s32 *, 0x20), 1);
+typedef struct {
+    char p0[0x1c];
+    u8 active;
+    char p1d[3];
+    s32 text;
+    u32 frame;
+    u32 frames;
+    u8 as_text_pair;
+} Ent_INFOTEXT_LABELLED;
+typedef struct { char p0[0x158]; } Messages;
+typedef struct { char p0[0x14]; } TextPair;
+typedef struct {
+    char p0[0x1ac8];
+    Messages messages;
+    TextPair text_pair;
+} Display;
+
+extern Display *sda13_m7504;
+extern u8 fn_80066434(Ent_INFOTEXT_LABELLED *infotext);
+extern void fn_80066840(Ent_INFOTEXT_LABELLED *infotext);
+extern void fn_800668a0(Ent_INFOTEXT_LABELLED *infotext);
+extern void fn_800cd48c(Messages *messages, s32 text, int kind, u32 priority, f32 time);
+extern void fn_800cdef4(Messages *messages, s32 text, int kind);
+extern void fn_800d0eb4(TextPair *pair, s32 text, int);
+extern void fn_800d12b4(TextPair *pair);
+
+void fn_801d134c(Ent_INFOTEXT_LABELLED *infotext) {
+    if (fn_80066434(infotext) != 0 && infotext->active == 0) {
+        infotext->frame = 0;
+        fn_80066840(infotext);
+        if (infotext->as_text_pair != 0) {
+            fn_800d0eb4(&sda13_m7504->text_pair, infotext->text, 1);
             return;
         }
-        fn_800cd48c(sda13_m7504 + 0x1AC8, M2C_FIELD(arg0, s32 *, 0x20), 0, 0, (0.0f));
+        fn_800cd48c(&sda13_m7504->messages, infotext->text, 0, 0, 0.0f);
         return;
     }
-    if ((fn_80066434(arg0) == 0) && ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0)) {
-        fn_800668a0(arg0);
-        if ((u8) M2C_FIELD(arg0, u8 *, 0x2C) != 0) {
-            fn_800d12b4(sda13_m7504 + 0x1C20);
+    if (fn_80066434(infotext) == 0 && infotext->active != 0) {
+        fn_800668a0(infotext);
+        if (infotext->as_text_pair != 0) {
+            fn_800d12b4(&sda13_m7504->text_pair);
             return;
         }
-        fn_800cdef4(sda13_m7504 + 0x1AC8, M2C_FIELD(arg0, s32 *, 0x20), 0);
+        fn_800cdef4(&sda13_m7504->messages, infotext->text, 0);
     }
 }

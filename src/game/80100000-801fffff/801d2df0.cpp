@@ -1,4 +1,10 @@
-/* 801d2df0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d2df0 */
+/* fn_801d2df0 @ 801d2df0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d2df0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   chat: the ET_GENERIC_CHAT_MANAGER object (its slot +0x120, 801d2944, works on the same state).
+   The member names are those of the sound names 801d2664 builds for each array: "MaleMaleConvStart%d", "MaleMaleConvEnd%d",
+   "MaleFemaleConvStart%d", "MaleFemaleConvEnd%d", "FemaleFemaleConvStart%d", "FemaleFemaleConvEnd%d", "MaleGenChat%d",
+   "FemaleGenChat%d"; +0x48..+0x58 count the ones that exist.
+   state: 1 "Playing Ambient one liner", 3 "Playing start of conversation", 4 "Playing end of conversation" (texts of 801d29f4,
+   801d2df0, 801d2fc4); 2 a pair is chosen (801d2b98); 0 none. */
 //CPP
 #include "match/ctx.h"
 
@@ -7,10 +13,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct H;
-struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void v3(char *, struct H *); };
-struct H { char p[6]; u16 x6; char p8[0xc]; char x14[4]; };
-struct O { char p[0x20]; int x20; int x24; W **x28; char p2c[4]; W **x30; char p34[4]; W **x38; char p3c[0x48 - 0x3c]; u32 x48; u32 x4c; u32 x50; char p54[0x5c - 0x54]; H *x5c; u32 x60; char p64[0x6c - 0x64]; u8 x6c; };
+struct Character;
+struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual void start(char *, struct Character *); };
+struct Character { char p[6]; u16 uid; char p8[0xc]; char pos[4]; };
+struct Ent_GENERIC_CHAT_MANAGER { char p[0x20]; int pair_kind; int state; Sound **male_male_start; char p2c[4]; Sound **male_female_start; char p34[4]; Sound **female_female_start; char p3c[0x48 - 0x3c]; u32 male_male_count; u32 male_female_count; u32 female_female_count; char p54[0x5c - 0x54]; Character *starter; u32 starter_uid; char p64[0x6c - 0x64]; u8 start_pending; };
 extern "C" u32 D_804575a0[];
 extern "C" char sda_m6630;
 extern "C" u8 fn_8015b128(int);
@@ -46,34 +52,34 @@ static inline u8 busy() {
     else r = 0;
     return r;
 }
-static inline u8 check(O *o) {
-    if (!o->x5c) return 0;
-    if (o->x60 != o->x5c->x6) { o->x5c = 0; return 0; }
+static inline u8 check(Ent_GENERIC_CHAT_MANAGER *chat) {
+    if (!chat->starter) return 0;
+    if (chat->starter_uid != chat->starter->uid) { chat->starter = 0; return 0; }
     return 1;
 }
-extern "C" void fn_801d2df0(O *o);
-void fn_801d2df0(O *o) {
-    W *w = 0;
+extern "C" void fn_801d2df0(Ent_GENERIC_CHAT_MANAGER *chat);
+void fn_801d2df0(Ent_GENERIC_CHAT_MANAGER *chat) {
+    Sound *w = 0;
     u8 r = 0;
-    if (o->x24 == 2 && check(o) && !busy()) {
-        switch (o->x20) {
+    if (chat->state == 2 && check(chat) && !busy()) {
+        switch (chat->pair_kind) {
         case 0:
-            if (o->x48) w = o->x28[fn_80206120(&sda_m6630, o->x48 - 1)];
+            if (chat->male_male_count) w = chat->male_male_start[fn_80206120(&sda_m6630, chat->male_male_count - 1)];
             break;
         case 1:
-            if (o->x4c) w = o->x30[fn_80206120(&sda_m6630, o->x4c - 1)];
+            if (chat->male_female_count) w = chat->male_female_start[fn_80206120(&sda_m6630, chat->male_female_count - 1)];
             break;
         case 2:
-            if (o->x50) w = o->x38[fn_80206120(&sda_m6630, o->x50 - 1)];
+            if (chat->female_female_count) w = chat->female_female_start[fn_80206120(&sda_m6630, chat->female_female_count - 1)];
             break;
         }
         if (w) {
             fn_8007bad8("SIMON: Playing start of conversation.\n");
-            o->x24 = 3;
-            o->x6c = 1;
-            w->v3(o->x5c->x14, o->x5c);
+            chat->state = 3;
+            chat->start_pending = 1;
+            w->start(chat->starter->pos, chat->starter);
             r = 1;
         }
     }
-    if (!r) o->x24 = 0;
+    if (!r) chat->state = 0;
 }

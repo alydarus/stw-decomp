@@ -1,4 +1,10 @@
-/* 801d29f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d29f4 */
+/* fn_801d29f4 @ 801d29f4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d29f4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   chat: the ET_GENERIC_CHAT_MANAGER object (its slot +0x120, 801d2944, works on the same state).
+   The member names are those of the sound names 801d2664 builds for each array: "MaleMaleConvStart%d", "MaleMaleConvEnd%d",
+   "MaleFemaleConvStart%d", "MaleFemaleConvEnd%d", "FemaleFemaleConvStart%d", "FemaleFemaleConvEnd%d", "MaleGenChat%d",
+   "FemaleGenChat%d"; +0x48..+0x58 count the ones that exist.
+   state: 1 "Playing Ambient one liner", 3 "Playing start of conversation", 4 "Playing end of conversation" (texts of 801d29f4,
+   801d2df0, 801d2fc4); 2 a pair is chosen (801d2b98); 0 none. */
 //CPP
 #include "match/ctx.h"
 
@@ -6,15 +12,15 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct E;
-struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void v3(char *, struct E *); };
-struct E { char p[0x14]; char x14[0xb0]; int xc4; };
-struct O { char p[0x24]; int x24; char p28[0x40 - 0x28]; W **x40; W **x44; char p48[0x54 - 0x48]; u32 x54; u32 x58; };
+struct Character;
+struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual void start(char *, struct Character *); };
+struct Character { char p0[0x14]; char pos[0xb0]; int char_type; };
+struct Ent_GENERIC_CHAT_MANAGER { char p[0x24]; int state; char p28[0x40 - 0x28]; Sound **male_chat; Sound **female_chat; char p48[0x54 - 0x48]; u32 male_chat_count; u32 female_chat_count; };
 extern "C" u32 D_804575a0[];
 extern "C" char sda_m6630;
 extern "C" u8 fn_8015b128(int);
 extern "C" u8 fn_8015b440(int);
-extern "C" u8 fn_80066434(E *);
+extern "C" u8 fn_80066434(Character *);
 extern "C" int fn_80206120(char *, int);
 extern "C" void fn_8007bad8(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98
@@ -45,30 +51,30 @@ static inline u8 busy() {
     else r = 0;
     return r;
 }
-extern "C" u8 fn_801d29f4(O *o, E *e);
-u8 fn_801d29f4(O *o, E *e) {
-    if (o->x24) return 0;
+extern "C" u8 fn_801d29f4(Ent_GENERIC_CHAT_MANAGER *chat, Character *e);
+u8 fn_801d29f4(Ent_GENERIC_CHAT_MANAGER *chat, Character *e) {
+    if (chat->state) return 0;
     if (!busy() && fn_80066434(e)) {
-        W *w = 0;
-        switch (e->xc4) {
+        Sound *w = 0;
+        switch (e->char_type) {
         case 0x17:
         case 0x21:
         case 0x4a:
-            if (o->x54) w = o->x40[fn_80206120(&sda_m6630, o->x54 - 1)];
+            if (chat->male_chat_count) w = chat->male_chat[fn_80206120(&sda_m6630, chat->male_chat_count - 1)];
             break;
         case 0x18:
         case 0x22:
         case 0x4b:
-            if (o->x58) w = o->x44[fn_80206120(&sda_m6630, o->x58 - 1)];
+            if (chat->female_chat_count) w = chat->female_chat[fn_80206120(&sda_m6630, chat->female_chat_count - 1)];
             break;
         }
         if (w) {
             fn_8007bad8("SIMON: Playing Ambient one liner.\n");
-            o->x24 = 1;
-            w->v3(e->x14, e);
+            chat->state = 1;
+            w->start(e->pos, e);
             return 1;
         }
     }
-    o->x24 = 0;
+    chat->state = 0;
     return 0;
 }

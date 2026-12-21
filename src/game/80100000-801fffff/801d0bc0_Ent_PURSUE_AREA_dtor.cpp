@@ -1,4 +1,7 @@
-/* Ent_dtor_801d0bc0 @ 801d0bc0  EXACT GC/2.7 -O4,s (dtor-fam) - worker B */
+/* __dt__15Ent_PURSUE_AREAFv @ 801d0bc0  EXACT GC/2.7 -O4,s (dtor-fam) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 167 to 8027007c, which builds this class (vtable 80330320);
+   8006901c holds "ET_PURSUE_AREA" for the same number, and so does the Xbox build.
+   Destructor: slot +0x7c of that vtable. */
 //CPP
 struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -11,5 +14,5 @@ struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by thei
     short a, b; int c, d; virtual ~B() { c = 0; d = 0; } };
 struct C2_801d0bc0 : B { virtual ~C2_801d0bc0() {} };
 struct C1_801d0bc0 : C2_801d0bc0 { virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */ virtual void f30(); /* 0x801cfc4c */ virtual ~C1_801d0bc0() {} };
-struct C0_801d0bc0 : C1_801d0bc0 { virtual void f1C(); /* 0x801d0984 */ virtual void f20(); /* 0x801d09a4 */ virtual void OnEnable(); /* 0x801d09a8 */ virtual void OnDisable(); /* 0x801d09c8 */ virtual ~C0_801d0bc0(); };
-C0_801d0bc0::~C0_801d0bc0() {}
+struct Ent_PURSUE_AREA : C1_801d0bc0 { virtual void f1C(); /* 0x801d0984 */ virtual void f20(); /* 0x801d09a4 */ virtual void OnEnable(); /* 0x801d09a8 */ virtual void OnDisable(); /* 0x801d09c8 */ virtual ~Ent_PURSUE_AREA(); };
+Ent_PURSUE_AREA::~Ent_PURSUE_AREA() {}

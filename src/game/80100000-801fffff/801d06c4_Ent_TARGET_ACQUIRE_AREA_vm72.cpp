@@ -1,4 +1,7 @@
-/* fn_801d06c4 @ 801d06c4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* Ent_TARGET_ACQUIRE_AREA_vm72 @ 801d06c4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 166 to 8026ffe8, which builds this class (vtable 80330458);
+   8006901c holds "ET_TARGET_ACQUIRE_AREA" for the same number, and so does the Xbox build.
+   vm72: slot +0x120 of that vtable.
    AI-generated. Budgeted scan: once per frame (tick() on the stats block at D_8038f4f4 + 0x13914..0x13918)
    and while tests < budget, walks up to five entities from the iterator; the first awake AI of kind 0x1b
    checks whether the player (sda_m7708) is within 50 units in x/z (2500 squared, .sdata2 value checked) and
@@ -45,7 +48,7 @@ struct Iterator {
     u8 reset;
 };
 
-struct Scan {
+struct Ent_TARGET_ACQUIRE_AREA {
     char p0[0x44];
     Iterator iter;
 };
@@ -78,7 +81,7 @@ static inline u8 tick(Stats *g)
     return g->done;
 }
 
-extern "C" void fn_801d06c4(Scan *o)
+extern "C" void Ent_TARGET_ACQUIRE_AREA_vm72(Ent_TARGET_ACQUIRE_AREA *o)
 {
     Ent *e;
     Ai *a;
