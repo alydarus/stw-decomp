@@ -77,8 +77,8 @@ extern "C" void fn_801b84e0(O *, V4 *, P *, V4 *, float);
 extern "C" void fn_80040aac(Ob *, int, float);
 extern "C" int fn_80194e68(void *, P *, int);
 extern "C" double fn_802d1ea0(double, double);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline void SqrtIn(f32 &x)
 {
     const double _half = .5;
@@ -184,10 +184,10 @@ extern "C" void fn_801af14c(O *o) {
         {
             float pa = p->x3c;
             float ya = p->x38;
-            float sp = (f32)fn_802d17a8(pa);
-            float cp = (f32)fn_802d1d10(pa);
-            float sy = (f32)fn_802d17a8(ya);
-            float cy = (f32)fn_802d1d10(ya);
+            float sp = (f32)cos(pa);
+            float cp = (f32)sin(pa);
+            float sy = (f32)cos(ya);
+            float cy = (f32)sin(ya);
             m.m[0][0] = sy;
             m.m[0][1] = cy * cp;
             m.m[0][2] = cy * sp;

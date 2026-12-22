@@ -1,8 +1,4 @@
-/* FUN_80240d68 @ 80240d68  EXACT GC/2.7 - gama20000 (AI-generated: Kimi k3.1-pro draft, finished with Claude Opus 5.5, GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* The object is the module 800e55f4 calls GigantesHeadSpecial (constructor 8023f624). manager is its CombatManager
-   (w6_types.h), owner its Character and target the Character 80241cd8 stores: pos, power, activity, state30c and the
-   Health at +0x310 are the fields of character_generated.h. reach: 802413b4 multiplies the grid size by it.
-   next_time: compared with the clock at 80360434. state: switched on in 80241af4. guard: name of 8024bbb4. */
+/* FUN_80240d68 @ 80240d68  EXACT GC/2.7 - gama20000 (AI-generated: Kimi k3.1-pro draft, finished with Claude Opus 5.5, GPT-6.2 Astra) */
 /* GC 8023fd60 and 802412c4 test the low byte from 80241714; Xbox 0xbb4c6 tests AL from 0xba030. GC 80241950..80241968 reads the two inputs and writes both outputs. */
 /* Xbox 0xbb330 snaps the position and calculates the direction. GC 802413b4 writes two consecutive vectors and reads the third argument. The guarded local byte is initialised on first use; GC stores an unset fourth component in D_804482f4. */
 /* Xbox 0xb9c46..0xb9c66 copies four lanes before scaling the temporary by value; GC 80241368/80241370 pass the same vector as both vector arguments to 80136414. */
@@ -24,14 +20,15 @@ struct V4 {
     }
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
 };
-struct PowerState { char p0[0x1d]; u8 guard; };
-struct Health { char p0[0x10]; f32 dist_sq; };
-struct Character { char p0[0x14]; V4 pos; char p24[0xc0 - 0x24]; PowerState *power; char pc4[0x24c - 0xc4]; u8 activity; char p24d[0x30c - 0x24d]; u8 state30c; char p30d[3]; Health health; };
-struct CombatManager { char p0[0xfc]; Character *owner; };
-struct SteeringHelper { char p0[0x78]; int move_mode; };
+struct Oc0 { char p0[0x1d]; u8 x1d; };
+struct O3c { char p0[0x14]; V4 x14; char p24[0xc0 - 0x24]; Oc0 *xc0; };
+struct O2c { char p0[0x14]; V4 x14; char p24[0x30c - 0x24]; u8 state30c; char p30d[0x320 - 0x30d]; f32 x320; };
+struct Ofc { char p0[0x24c]; u8 activity; };
+struct O28 { char p0[0xfc]; Ofc *xfc; };
+struct O34 { char p0[0x78]; int x78; };
 struct O {
-    char p0[0x28]; CombatManager *manager; Character *owner; char p30[4]; SteeringHelper *steering; char p38[4]; Character *target;
-    char p40[0x120 - 0x40]; f32 next_time; f32 reach; int state; char p12c[3]; u8 flags;
+    char p0[0x28]; O28 *x28; O2c *x2c; char p30[4]; O34 *x34; char p38[4]; O3c *x3c;
+    char p40[0x120 - 0x40]; f32 x120; f32 x124; int x128; char p12c[3]; u8 x12f;
 };
 struct T0 { float x0; float x4; float x8; };
 extern "C" T0 D_80360434;
@@ -44,7 +41,7 @@ void CL_80241944(O *, V4 *, V4 *, const V4 *, u8, const V4 *);
 u8 fn_80241714(O *, V4 *, V4 *, u8);
 void FUN_8023fa7c(O *, V4 *, V4 *, u8);
 void mode_set(O *, u32);
-void fn_80136414(SteeringHelper *, V4 *, V4 *, u8);
+void fn_80136414(O34 *, V4 *, V4 *, u8);
 }
 extern "C" double atan2(double, double);
 
@@ -78,49 +75,49 @@ void FUN_80240d68(O *o)
     u8 d;
     u8 k;
     u8 f;
-    r = sda13_m7c28 * o->reach;
-    D_804482f4 = xb9c30(o->target->pos);
+    r = sda13_m7c28 * o->x124;
+    D_804482f4 = xb9c30(o->x3c->x14);
     fn_802413b4(o, t, &D_804482f4);
-    if ((o->flags >> 5) & 1) {
-        V4 g = xb9c30(o->owner->pos);
-        d = xb9f00(&g, &o->owner->pos);
+    if ((o->x12f >> 5) & 1) {
+        V4 g = xb9c30(o->x2c->x14);
+        d = xb9f00(&g, &o->x2c->x14);
     } else {
-        d = xb9f00(&o->target->pos, &o->owner->pos);
+        d = xb9f00(&o->x3c->x14, &o->x2c->x14);
     }
     CL_80241944(o, &v, &b, &D_804482f4, d, t);
     k = 0;
     f = 1;
     {
-        if (!((o->manager->owner->activity >> 5) & 1)) { if (!((o->manager->owner->activity >> 6) & 1)) f = 0; }
+        if (!((o->x28->xfc->activity >> 5) & 1)) { if (!((o->x28->xfc->activity >> 6) & 1)) f = 0; }
     }
-    if (f || ((o->flags >> 5) & 1 && (o->owner->state30c >> 7) & 1)) {
-        if ((o->flags >> 5) & 1) {
+    if (f || ((o->x12f >> 5) & 1 && (o->x2c->state30c >> 7) & 1)) {
+        if ((o->x12f >> 5) & 1) {
             k = 1;
         } else {
-            PowerState *p = o->target->power;
-            if (p && p->guard) k = 1;
+            Oc0 *p = o->x3c->xc0;
+            if (p && p->x1d) k = 1;
         }
-        if (o->owner->health.dist_sq < 49.0f) {
+        if (o->x2c->x320 < 49.0f) {
             mode_set(o, 0);
         } else {
             mode_set(o, 0);
-            if (o->owner->health.dist_sq < 225.0f || o->owner->health.dist_sq > r * r) k = 1;
-            else if (o->next_time <= D_80360434.x0) k = 1;
+            if (o->x2c->x320 < 225.0f || o->x2c->x320 > r * r) k = 1;
+            else if (o->x120 <= D_80360434.x0) k = 1;
         }
     }
     static u8 s = 1;
     f = 0;
     if (k && s) f = 1;
-    if (f && fn_80241714(o, &b, &o->owner->pos, d)) {
+    if (f && fn_80241714(o, &b, &o->x2c->x14, d)) {
         FUN_8023fa7c(o, &v, &b, d);
-        if ((o->flags >> 5) & 1) o->state = 9;
-        else o->state = 7;
+        if ((o->x12f >> 5) & 1) o->x128 = 9;
+        else o->x128 = 7;
     } else {
         f = 0;
-        if (o->owner->health.dist_sq > r * r || 10.0f + o->next_time < D_80360434.x0) f = 1;
-        if (f) o->steering->move_mode = 1;
-        else o->steering->move_mode = 0;
-        fn_80136414(o->steering, &v, &v, 0);
+        if (o->x2c->x320 > r * r || 10.0f + o->x120 < D_80360434.x0) f = 1;
+        if (f) o->x34->x78 = 1;
+        else o->x34->x78 = 0;
+        fn_80136414(o->x34, &v, &v, 0);
         D_804482a4 = v;
     }
 }

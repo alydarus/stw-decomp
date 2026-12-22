@@ -12,6 +12,8 @@
    - The arena read before the last test sits in the local `p`: the DOL loads the owner after the call and
      then +0x24 (801535d8/dc).
    - .sdata2 (checked by hand): 2.0f r2-0x5d88, 100.0f r2-0x5d78. */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 template <class T, int N> struct Arr {
@@ -20,7 +22,7 @@ template <class T, int N> struct Arr {
 };
 struct Bits8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct V4 { f32 x, y, z, w; };
-struct Owner { char p0[0x233]; Bits8 x233; char p234[0x34c - 0x234]; int x34c; };
+struct Owner { char p0[0x233]; Bits8 flags233; char p234[0x34c - 0x234]; int health_mode; };
 struct Q { char p0[0x54]; Bits8 x54; };
 struct Arena {
     char p0[0x24];
@@ -60,12 +62,12 @@ struct O : B {
         Q *q;
         Arena *p;
         vtable = D_80323a24;
-        x4->x233.b6 = 1;
-        x4->x233.b7 = 1;
+        x4->flags233.b6 = 1;
+        x4->flags233.b7 = 1;
         f0.b2 = 1;
         f0.b1 = 1;
-        x4->x34c = 0;
-        x4->x233.b2 = 0;
+        x4->health_mode = 0;
+        x4->flags233.b2 = 0;
         fn_80048ac4(x4, 9);
         i = x18;
         q = fn_80155e18()->slot(i);

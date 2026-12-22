@@ -1,21 +1,23 @@
-/* FUN_80243634 @ 80243634  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* Particle of the effect 80193aec calls "minataur snort" (type 0x1b); 80242efc fills it and calls this once a frame.
-   Slows the particle: drag multiplies the velocity, then moves from start_drag to 1 as the life runs out. */
+/* FUN_80243634 @ 80243634  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct {
-    f32 velocity[4];
-    f32 drag;
-    f32 start_drag;
-    s32 life, left;
-    f32 alpha_step, alpha_rest;
-    f32 size_step, size_rest;
-} Particle;
-void fn_80243634(Particle *p) {
-    f32 one = 1.0f;
-    f32 start;
-    p->velocity[0] *= p->drag;
-    p->velocity[1] *= p->drag;
-    p->velocity[2] *= p->drag;
-    start = p->start_drag;
-    p->drag = (one - start) * (one - (f32)p->left / (f32)p->life) + start;
+typedef struct S80243634 {
+    f32 x0;
+    f32 x4;
+    f32 x8;
+    char pc[0x4];
+    f32 x10;
+    f32 x14;
+    s32 x18;
+    s32 x1c;
+} S80243634;
+void fn_80243634(S80243634 *arg0) {
+    f32 temp_f4;
+    f32 temp_f5;
+
+    temp_f4 = (1.0f);
+    arg0->x0 = (f32) (arg0->x0 * arg0->x10);
+    arg0->x4 = (f32) (arg0->x4 * arg0->x10);
+    arg0->x8 = (f32) (arg0->x8 * arg0->x10);
+    temp_f5 = arg0->x14;
+    arg0->x10 = (f32) (((temp_f4 - temp_f5) * (temp_f4 - ((f32) arg0->x1c / (f32) arg0->x18))) + temp_f5);
 }

@@ -17,7 +17,7 @@
    ORIGINAL READS UNSET w. GC 800af1bc stores f31 before assignment, 8001e728 reads that fourth float.
    The default velocity sets xyz only at 800af428..800af430 before 800af4dc stores f31. Xbox 0x85b8d
    calls the three-float constructor 0x1ad160 and 0x85c28 copies all four. Xbox copies a full ladder goal.
-   GC 800aeef0..800aeef8 uses the double atan2 result. GC 800af378..800af384 passes a pointer to 801806ac.
+   GC 800aeef0..800aeef8 uses the double fn_802d1ea0 result. GC 800af378..800af384 passes a pointer to 801806ac.
    GC 800af510..800af53c passes owner and attacker in r3 (Xbox 0x85c60..0x85c78 sets ECX for each call).
    The two owner reads for the final flag groups are at 800af4e0 and 800af4fc. GC 800af25c..800af26c
    sets +0x1c4 on a change of yaw. Character and mass fields follow character_generated.h and battlestats_generated.h. */
@@ -150,9 +150,9 @@ struct Act_800aedc0 {
 extern "C" Mtx44 D_8038cc50;
 
 extern "C" {
-double atan2(double, double);
+double fn_802d1ea0(double, double);
 f32 fn_80012ad0(f32 *);
-void FUN_800af584(int *first_anim, int back);
+void fn_800af584(int *first_anim, int back);
 void fn_8001e704(Act_800aedc0 *a, const V4 *goal);
 void fn_8007b3ec(void *anim);
 void FUN_800abb38(void *anim, void *anim2);
@@ -222,7 +222,7 @@ static inline void set_yaw(Character *c, f32 yaw)
     c->yaw = yaw;
 }
 
-static inline f32 yaw_to(const Character *c, const V4 *p) { return atan2(p->x - c->pos.x, p->z - c->pos.z); }
+static inline f32 yaw_to(const Character *c, const V4 *p) { return fn_802d1ea0(p->x - c->pos.x, p->z - c->pos.z); }
 
 static inline u8 facing(Act_800aedc0 *a, const V4 *from, f32 *ang)
 {
@@ -279,7 +279,7 @@ extern "C" void fn_800aedc0(Act_800aedc0 *a, const V4 *from, Character *attacker
         yaw = r;
         dir = r;
     }
-    FUN_800af584(&a->first_anim, back);
+    fn_800af584(&a->first_anim, back);
     {
         Character *c = a->owner;
         V4 *axis = &up;

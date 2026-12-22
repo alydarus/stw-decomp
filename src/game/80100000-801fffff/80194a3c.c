@@ -27,7 +27,7 @@ extern void fn_801aa160(Part *),
             fn_8020e994(Part *),
             fn_8024996c(Part *),
             fn_8027c974(Part *),
-            fn_801fa3c4(Part *),
+            near2_801fa3c4(Part *),
             fn_8019f70c(Part *),
             fn_801a3668(Part *),
             fn_802933bc(Part *),
@@ -89,7 +89,7 @@ void fn_80194a3c(Level *level) {
     if (level->part[20]) fn_8020e994(level->part[20]);
     if (level->part[9]) fn_8024996c(level->part[9]);
     if (level->part[10]) fn_8027c974(level->part[10]);
-    if (level->part[11]) fn_801fa3c4(level->part[11]);
+    if (level->part[11]) near2_801fa3c4(level->part[11]);
     if (level->part[12]) fn_8019f70c(level->part[12]);
     if (level->part[13]) fn_801a3668(level->part[13]);
     if (level->part[14]) fn_802933bc(level->part[14]);

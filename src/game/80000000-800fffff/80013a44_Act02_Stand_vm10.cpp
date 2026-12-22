@@ -13,7 +13,7 @@ struct AnimPlayer {
     int frame;
     f32 time;
 };
-extern "C" void fn_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 struct Vec4 { f32 x, y, z, w; };
 struct Character {
     char p0[0xe0];
@@ -24,7 +24,7 @@ struct Character {
     void RestartAnim() {
         anim.time = 0.0f;
         anim.frame = 0;
-        fn_800abb38(&anim, &anim);
+        FUN_800abb38(&anim, &anim);
     }
 };
 struct Activity {

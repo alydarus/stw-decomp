@@ -17,7 +17,7 @@ struct BB { char p[0x2c]; T *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 -
 struct A { char p[0x104]; BB *x104; };
 struct E { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float x50; char p54[0x235 - 0x54]; F8 f235; char p236[0x24c - 0x236]; F8 f24c; char p24d[0x548 - 0x24d]; A *x548; char p54c[0x570 - 0x54c]; E **x570; char p574[4]; float *x578; char p57c[4]; u32 x580; };
 extern char D_8035b330[];
-extern G *fn_8006a218(char *, u32);
+extern "C" G *fn_8006a218(char *, u32);
 extern "C" {
 float fn_80012ad0(float *);
 double fn_802d1ea0(double, double);

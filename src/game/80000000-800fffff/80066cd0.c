@@ -49,7 +49,7 @@ extern u16 sda_m7f20;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
 extern E *fn_80075154(char *);
-extern void fn_802cd2a4(char *, const char *);
+extern void strcat(char *, const char *);
 extern int fn_8009be6c(void *, char *);
 extern void fn_8009aa14(void *, u16 *, char *);
 extern void fn_8009c940(void *, char *);
@@ -88,7 +88,7 @@ void fn_80066cd0(T *t) {
     } else {
         scpy(buf, "");
     }
-    fn_802cd2a4(buf, "PARTICLES\\");
+    strcat(buf, "PARTICLES\\");
     r = fn_8009be6c(t->x3f08, buf);
     if (r != 0xffff) sda_m7290 = r;
     fill(arr);

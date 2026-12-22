@@ -1,9 +1,17 @@
 /* CL_80208b48 @ 80208b48  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
+typedef struct S80208b48 {
+    char p0[0x4];
+    u8  x4;
+    u8  x5;
+    char p6[0x2];
+    char *x8;
+    char *xc;
+} S80208b48;
 void fn_80208efc(int);
-void fn_80208b48(char *p) {
+void fn_80208b48(S80208b48 *p) {
     u8 i; u8 j;
-    for (i = 0; i < *(u8 *)(p + 5); i++) fn_80208efc(((int *)*(char **)(p + 0xc))[i]);
-    for (j = 0; j < *(u8 *)(p + 4); j++) ((char **)*(char **)(p + 0xc))[j] = *(char **)(p + 8) + j * 0x1308;
-    *(u8 *)(p + 5) = 0;
+    for (i = 0; i < p->x5; i++) fn_80208efc(((int *)p->xc)[i]);
+    for (j = 0; j < p->x4; j++) ((char **)p->xc)[j] = p->x8 + j * 0x1308;
+    p->x5 = 0;
 }

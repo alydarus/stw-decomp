@@ -11,7 +11,7 @@ struct M { char p[0xc]; void *xc; };
 extern "C" M D_80361bf8;
 extern "C" char D_8035B330[];
 extern "C" unsigned short sda_m7ff4;
-extern "C" int fn_80077eb8(void *, int, V3 *, S8 *, C4 *, int, int, float, float);
+extern "C" int FUN_80077eb8(void *, int, V3 *, S8 *, C4 *, int, int, float, float);
 extern "C" void fn_800d1e4c(O *o, V3 *p) {
     float z = p->z, y = p->y, x = p->x;
     o->x = x;
@@ -26,5 +26,5 @@ extern "C" void fn_800d1e4c(O *o, V3 *p) {
     v.x = o->x;
     v.y = o->y;
     v.z = o->z;
-    o->x1c = fn_80077eb8(D_80361bf8.xc, o->x18, &v, &s, &c, 0, 2, 16.0f, 0.0f);
+    o->x1c = FUN_80077eb8(D_80361bf8.xc, o->x18, &v, &s, &c, 0, 2, 16.0f, 0.0f);
 }

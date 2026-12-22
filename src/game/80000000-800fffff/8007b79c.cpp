@@ -10,7 +10,7 @@ struct Q {
     Q(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
 };
 extern "C" double fn_802d1e60(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double sin(double);
 
 /* |a - b|^2 - |a + b|^2 > 0: the other sign of b is closer to a */
 static inline void takeNearer(const Q *a, Q &b) {
@@ -43,8 +43,8 @@ extern "C" Q fn_8007b79c(const Q *a, Q b, f32 t)
         return Q(t * (b.x - a->x) + a->x, t * (b.y - a->y) + a->y, t * (b.z - a->z) + a->z, t * (b.w - a->w) + a->w);
     }
     f32 th = fn_802d1e60(dot);
-    f32 inv = 1.0f / (f32)fn_802d1d10(th);
-    f32 s0 = inv * (f32)fn_802d1d10((1.0f - t) * th);
-    f32 s1 = inv * (f32)fn_802d1d10(t * th);
+    f32 inv = 1.0f / (f32)sin(th);
+    f32 s0 = inv * (f32)sin((1.0f - t) * th);
+    f32 s1 = inv * (f32)sin(t * th);
     return Q(s0 * a->x + s1 * b.x, s0 * a->y + s1 * b.y, s0 * a->z + s1 * b.z, s0 * a->w + s1 * b.w);
 }

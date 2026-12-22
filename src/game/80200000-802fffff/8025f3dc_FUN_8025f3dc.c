@@ -1,9 +1,13 @@
 /* FUN_8025f3dc @ 8025f3dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-f32 fn_8025f3dc(char *arg0) {
+typedef struct S8025f3dc {
+    char p0[0x64];
+    s32 x64;
+} S8025f3dc;
+f32 fn_8025f3dc(S8025f3dc *arg0) {
     s32 temp_r0;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x64);
+    temp_r0 = arg0->x64;
     switch (temp_r0) {
     case 0:
         return (25.0f);

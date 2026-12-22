@@ -19,7 +19,7 @@ void fn_800dd104(void *s);
 void fn_8019d648(void *s);
 void fn_80249a0c(void *s);
 void fn_8027cba8(void *s);
-void fn_801fa784(void *s);
+void FUN_801fa784(void *s);
 void fn_8019fd54(void *s);
 void fn_801a39dc(void *s);
 void fn_802935a4(void *s);
@@ -77,7 +77,7 @@ void fn_8019465c(World *w)
         fn_8027cba8(w->sys[9]);
     }
     if (w->sys[10]) {
-        fn_801fa784(w->sys[10]);
+        FUN_801fa784(w->sys[10]);
     }
     if (w->sys[11]) {
         fn_8019fd54(w->sys[11]);

@@ -1,17 +1,18 @@
 /* ctor_gen_8014f1a8 @ 8014f1a8  EXACT GC/2.7 -O4,s -str pool (ctor_gen) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-struct B0 { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B233 { char pad[563]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B236 { char pad[566]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
+#include "match/ai_character.h"
 extern char D_80323A88[];
-void fn_80022bbc(char *, int);
-char *fn_8014f1a8(char *p) {
+/* activity destructor: restores the owner's state bits (and health mode +0x34c) before the base destructor */
+typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; int id; const void *vtbl; } Act;
+void fn_80022bbc(Act *, int);
+Act *fn_8014f1a8(Act *p) {
     if (p != 0) {
-        *(char **)(p + 12) = D_80323A88;
-        ((struct B236 *)*(char **)(p + 4))->a5 = 0;
-        { struct B233 *q_ = (struct B233 *)*(char **)(p + 4); q_->a6 = 1; q_->a7 = 0; }
-        { struct B0 *q_ = (struct B0 *)p; q_->a2 = 1; q_->a1 = 1; }
+        p->vtbl = D_80323A88;
+        p->owner->flags236.b5 = 0;
+        { AIChar *o = p->owner; o->flags233.b6 = 1; o->flags233.b7 = 0; }
+        p->x0.b2 = 1;
+        p->x0.b1 = 1;
         fn_80022bbc(p, 0);
     }
     return p;

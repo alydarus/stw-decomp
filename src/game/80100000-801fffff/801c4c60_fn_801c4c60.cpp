@@ -4,7 +4,7 @@
    Evidence: the bob speed is an lfs from r13-0x68e8 (guard byte at r13-0x68e4) after h += 1.8f = function static float 0.5f declared there.
    Evidence: the copy of *v is lfs/stfs per field = C++ memberwise assignment.
    Evidence: the yaw tail is the same as exact 801c7a3c: yaw re-read for the compare = const get_yaw + old local; wrap result kept apart from d = ang - cur.
-   Evidence: target loaded before actor for atan2 = yaw_to(from, to) inline over const pointers. */
+   Evidence: target loaded before actor for fn_802d1ea0 = yaw_to(from, to) inline over const pointers. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 
@@ -32,13 +32,13 @@ struct Cam { char p0[4]; Actor *actor; char p8[0x10 - 8]; Actor *target; char p1
 extern "C" {
 extern f32 D_80360434[];
 double sin(double);
-double atan2(double, double);
+double fn_802d1ea0(double, double);
 f32 Character_set_move_goal(Cam *c, const V4 &at);
 }
 
 static inline f32 yaw_to(const Actor *from, const Actor *to)
 {
-    return atan2(to->x - from->x, to->z - from->z);
+    return fn_802d1ea0(to->x - from->x, to->z - from->z);
 }
 
 static inline f32 get_yaw(const Actor *a) { return a->yaw; }

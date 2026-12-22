@@ -1,14 +1,11 @@
-/* FUN_80242534 @ 80242534  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* Pool of the effect 80193aec calls "minataur snort" (type 0x1b); layout and item size from the init 80242578. */
+/* FUN_80242534 @ 80242534  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct { char p[0x1a78]; } Item;
-typedef struct {
-    s32 x0;
-    u8 capacity, count;
-    Item *items;
-    Item **active;
-} Pool;
-void fn_80242ea8(Item *);
-void fn_80242534(Pool *pool, s32 index) {
-    fn_80242ea8(&pool->items[index]);
+typedef struct S80242534 {
+    char p0[0x8];
+    s32 x8;
+} S80242534;
+M2C_UNK fn_80242ea8(s32);
+
+void fn_80242534(S80242534 *arg0, s32 arg1) {
+    fn_80242ea8(arg0->x8 + (arg1 * 0x1A78));
 }

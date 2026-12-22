@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern void fn_802bc280(u32 *, u32 *, u32 *, u32 *);
-extern void fn_802b6528(u8 *, u8 *, u8 *, u8 *, u8 *);
-extern void fn_80296a30(const char *, ...);
+extern void GXReadXfRasMetric(u32 *, u32 *, u32 *, u32 *);
+extern void GXGetGPStatus(u8 *, u8 *, u8 *, u8 *, u8 *);
+extern void OSReport(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802de600
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -32,23 +32,23 @@ void fn_80006470(void) {
     u32 b0, a0, d0, c0, b1, a1, d1, c1;
     u8 readIdle, cmdIdle, junk;
     u8 xfTop, xfBot, suRdy, r0Rdy;
-    fn_802bc280(&a0, &b0, &c0, &d0);
-    fn_802bc280(&a1, &b1, &c1, &d1);
+    GXReadXfRasMetric(&a0, &b0, &c0, &d0);
+    GXReadXfRasMetric(&a1, &b1, &c1, &d1);
     xfTop = (b1 - b0) == 0;
     xfBot = (a1 - a0) == 0;
     suRdy = (d1 - d0) != 0;
     r0Rdy = (c1 - c0) != 0;
-    fn_802b6528(&junk, &junk, &readIdle, &cmdIdle, &junk);
-    fn_80296a30("GP status %d%d%d%d%d%d --> ", readIdle, cmdIdle, xfTop, xfBot, suRdy, r0Rdy);
+    GXGetGPStatus(&junk, &junk, &readIdle, &cmdIdle, &junk);
+    OSReport("GP status %d%d%d%d%d%d --> ", readIdle, cmdIdle, xfTop, xfBot, suRdy, r0Rdy);
     if (!xfBot && suRdy) {
-        fn_80296a30("GP hang due to XF stall bug.\n");
+        OSReport("GP hang due to XF stall bug.\n");
     } else if (!xfTop && xfBot && suRdy) {
-        fn_80296a30("GP hang due to unterminated primitive.\n");
+        OSReport("GP hang due to unterminated primitive.\n");
     } else if (!cmdIdle && xfTop && xfBot && suRdy) {
-        fn_80296a30("GP hang due to illegal instruction.\n");
+        OSReport("GP hang due to illegal instruction.\n");
     } else if (readIdle && cmdIdle && xfTop && xfBot && suRdy && r0Rdy) {
-        fn_80296a30("GP appears to be not hung (waiting for input).\n");
+        OSReport("GP appears to be not hung (waiting for input).\n");
     } else {
-        fn_80296a30("GP is in unknown state.\n");
+        OSReport("GP is in unknown state.\n");
     }
 }

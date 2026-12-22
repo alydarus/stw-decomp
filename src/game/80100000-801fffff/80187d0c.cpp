@@ -128,11 +128,11 @@ extern A10 *sda_m6c94;
 extern A8 *sda_m6d88;
 extern void *sda_m6d84;
 extern "C" {
-char *fn_802cd314(char *, const char *);
-char *fn_802cd2a4(char *, const char *);
+char *strcpy(char *, const char *);
+char *strcat(char *, const char *);
 void fn_8000540c(void *, int, int);
 char *fn_8018c330(void);
-int fn_802c9f14(char *, const char *, ...);
+int sprintf(char *, const char *, ...);
 void fn_80007d68(Str *, char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -189,28 +189,28 @@ extern "C" void fn_80187d0c(void) {
     switch (sda_m6ff8) {
     case 0:
     default:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\ENGLISH\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\EW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\ENGLISH\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\EW\\");
         break;
     case 1:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\FRENCH\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\FW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\FRENCH\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\FW\\");
         break;
     case 2:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\GERMAN\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\GW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\GERMAN\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\GW\\");
         break;
     case 5:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\JAPANESE\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\JW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\JAPANESE\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\JW\\");
         break;
     }
     if (sda_m6cbd) {
-        fn_802cd314(D_803af43c, fn_8018c330());
-        fn_802cd314(path, D_803afe08);
-        fn_802cd2a4(path, "GBL_SND");
-        fn_802cd314(path2, path);
-        fn_802cd2a4(path2, ".BIN");
+        strcpy(D_803af43c, fn_8018c330());
+        strcpy(path, D_803afe08);
+        strcat(path, "GBL_SND");
+        strcpy(path2, path);
+        strcat(path2, ".BIN");
         sda_m6cbc = 0;
         if (loadbin(path2, bin)) fn_801841fc(bin, (void *)fn_80186b84, 0);
         else sda_m6cbc = 1;
@@ -219,7 +219,7 @@ extern "C" void fn_80187d0c(void) {
         fn_80188430();
         fn_8015bbb8(D_803a912c);
         fn_801885f4();
-        fn_802c9f14(buf, "DATA\\ENV\\%s\\ENTITIES\\CHAR_TYPES.BIN", fn_8018c330());
+        sprintf(buf, "DATA\\ENV\\%s\\ENTITIES\\CHAR_TYPES.BIN", fn_8018c330());
         fn_80007d68(&s2, buf);
         r = f2.Open(fn_80008ab0(&s2));
         fn_80007fb4(&s2, -1);

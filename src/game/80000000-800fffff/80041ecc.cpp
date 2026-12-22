@@ -52,17 +52,17 @@ extern struct {
     char pad[0x10];
 } D_80360434;
 extern int sda_m7538;
-extern u8 fn_8005f408(int, O *, V3 *, V4 *, V3 *, f32);
-extern u8 fn_8005e438(int, O *, V3 *, V4 *, V3 *, f32);
-extern void fn_80042f34(O *, V3 *);
-extern void fn_80089a44(void *, f32 *);
-extern void fn_80042258(O *);
+extern "C" u8 fn_8005f408(int, O *, V3 *, V4 *, V3 *, f32);
+extern "C" u8 fn_8005e438(int, O *, V3 *, V4 *, V3 *, f32);
+extern "C" void fn_80042f34(O *, V3 *);
+extern "C" void fn_80089a44(void *, f32 *);
+extern "C" void fn_80042258(O *);
 static inline void clampr(f32 *v, f32 lo, f32 hi) {
 if (*v < lo) *v = lo;
 else if (*v > hi) *v = hi;
 }
 static inline f32 Limit(O *o) { f32 size = 2.0f * o->xa8; return 320.0f - size; }
-void fn_80041ecc(O *o) {
+extern "C" void fn_80041ecc(O *o) {
     static f32 ka = 0.2f;
     static f32 kb = 1.0f;
     u8 ok;
