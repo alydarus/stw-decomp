@@ -1,5 +1,17 @@
 /* EntLoad_UNKNOWN_205 @ 80271990  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S80271990b {
+    char p0[0x38];
+    s32 x38;
+    char p3c[0x4];
+    char x40[0x18];
+    char x58[0x18];
+    s32 x70;
+} S80271990b;
+typedef struct S80271990 {
+    char p0[0xc];
+    s32 xc;
+} S80271990;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
 
@@ -8,16 +20,16 @@ M2C_UNK fn_8002ecd4(s32, char *, char *);
 M2C_UNK fn_80172114(s32, s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 fn_80271990(char *arg0, char **arg1) {
+s32 fn_80271990(S80271990 *arg0, S80271990b **arg1) {
     s32 var_r31;
-    char *temp_r30;
+    S80271990b *temp_r30;
 
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0x58, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-        var_r31 = fn_8002f370(var_r31, M2C_FIELD(temp_r30, s32 *, 0x70));
+     var_r31 = fn_8002f370(var_r31, temp_r30->x70);
     }
-    fn_80172114((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);
-    fn_8002ecd4(var_r31, temp_r30 + 0x40, temp_r30 + 0x58);
+    fn_80172114((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
+    fn_8002ecd4(var_r31, temp_r30->x40, temp_r30->x58);
     return var_r31;
 }

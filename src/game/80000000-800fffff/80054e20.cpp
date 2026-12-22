@@ -30,8 +30,8 @@ extern char D_8035b330[];
 extern int sda13_m7538;
 extern double __frsqrte(double);
 double fn_802d1ea0(f32, f32);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 Mgr *fn_8006a218(char *, int id);
 Ent *fn_8006ec58(Cell *, u32);
 void fn_80071c04(int, V3 *, Cell **, int, u8 *, f32);
@@ -73,13 +73,13 @@ static inline f32 Wrap(f32 a) { return a - 6.28318548f * (f32)Round(a / 6.283185
 /* unit vector along +z turned by a */
 static inline V3 Heading(f32 a) {
     V3 v(0.0f, 0.0f, 1.0f);
-    f32 c = fn_802d17a8(a);
-    f32 s = fn_802d1d10(a);
+    f32 c = cos(a);
+    f32 s = sin(a);
     return V3(v.x * c + v.z * s, v.y, v.x * -s + v.z * c);
 }
 
 /* best target near ent: mode 0 / 1 = to the left / right of self, 2 - 4 = along ang (3 skips the characters standing in the cells, 4 takes only those) */
-Ent *fn_80054e20(Ent *ent, Ent *self, int mode, f32 ang)
+extern "C" Ent *fn_80054e20(Ent *ent, Ent *self, int mode, f32 ang)
 {
     Ent *bestp;
     Ent *e;

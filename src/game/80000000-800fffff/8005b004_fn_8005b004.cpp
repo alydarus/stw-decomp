@@ -1,7 +1,7 @@
 /* fn_8005b004 @ 8005b004  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
  * Sets +0x4b0 to 0.6, +0x4b4 to the square of 2 * (0.55 + the shared constant at 0x8047a900, 0.35) and +0x4ae to 0;
- * calls FUN_80067368 on the entity manager at 0x8035b330, copies the word at +0x8 of 0x80358f58 to 0x80478578,
- * calls r5 on the object, then sets the byte at +0x4 of 0x80479030 to 1 and its word at +0x0 to 0.
+ * calls fn_80067368 on the entity manager at 0x8035b330, copies the word at +0x8 of 0x80358f58 to 0x80478578,
+ * calls fn_8005c61c on the object, then sets the byte at +0x4 of 0x80479030 to 1 and its word at +0x0 to 0.
  * Written from the binary (no twin with this shape); Xbox counterpart 0x0008f980. 0.35 is read from another
  * module's constant (the DOL adds it at run time), so it is an extern const here.
  * GC 8005b058..8005b060 copies the pointer at D_80358f58+8, the field in the shared S_80358f58 declaration.
@@ -11,8 +11,8 @@
  * GC 8005b060 stw r0, -0x7708(r13) references D_80478578; the word supplies the copied pointer.
  * GC 8005b050 lis r4, -0x7fca references D_80358f58; the code copies the pointer at +8.
  * GC 8005b070 addi r3, r13, -0x6c50 references D_80479030.
- * GC 8005b04c calls FUN_80067368 at 80067368.
- * GC 8005b064 calls r5 at 8005c61c.
+ * GC 8005b04c calls fn_80067368 at 80067368.
+ * GC 8005b064 calls fn_8005c61c at 8005c61c.
  */
 #include "match/ctx.h"
 #include "include/s_80358f58.h"
@@ -37,8 +37,8 @@ extern S_80358f58 D_80358f58;
 extern void *D_80478578;
 extern G8005b004 D_80479030;
 extern const f32 D_8047a900;
-extern void FUN_80067368(char *);
-extern void r5(O8005b004 *);
+extern void fn_80067368(char *);
+extern void fn_8005c61c(O8005b004 *);
 
 static inline f32 sq(f32 x) {
     return x * x;
@@ -48,9 +48,9 @@ void fn_8005b004(O8005b004 *o) {
     o->x4b0 = 0.6f;
     o->x4b4 = sq(2.0f * (0.55f + D_8047a900));
     o->x4ae = 0;
-    FUN_80067368(D_8035b330);
+    fn_80067368(D_8035b330);
     D_80478578 = D_80358f58.x8;
-    r5(o);
+    fn_8005c61c(o);
     D_80479030.x4 = 1;
     D_80479030.x0 = 0;
 }

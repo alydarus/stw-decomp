@@ -1,6 +1,6 @@
 /* fn_80076634 @ 80076634  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; from the DOL and the Xbox build)
-   Rewrite of a machine-tuned match. Opens the batch at D_8038b774 (FUN_800a9484 sets its byte +0x1), passes the 57
-   eight-byte entries of each of the four objects at +0xc to FUN_800a94a8, and closes the batch (FUN_800a949c).
+   Rewrite of a machine-tuned match. Opens the batch at D_8038b774 (fn_800a9484 sets its byte +0x1), passes the 57
+   eight-byte entries of each of the four objects at +0xc to FUN_800a94a8, and closes the batch (fn_800a949c).
    FUN_800a94a8 reads the u16 at entry+0x4 and calls through the table at batch+0xc with that index; the table length
    is not known, so it is a flexible array here.
    Xbox partner 0x185f10 has the same two loops with the inner one written in line. The inner loop is a helper on the
@@ -35,9 +35,9 @@ typedef struct B_8038b774 {
 
 extern B_8038b774 D_8038b774;
 
-void FUN_800a9484(B_8038b774 *b);
+void fn_800a9484(B_8038b774 *b);
 void FUN_800a94a8(B_8038b774 *b, E_80076634 *e);
-void FUN_800a949c(B_8038b774 *b);
+void fn_800a949c(B_8038b774 *b);
 
 static inline void P_80076634_x7620(P_80076634 *p) {
     u32 j;
@@ -51,12 +51,12 @@ void fn_80076634(O_80076634 *o) {
     P_80076634 *p;
     u32 i;
 
-    FUN_800a9484(&D_8038b774);
+    fn_800a9484(&D_8038b774);
     for (i = 0; i < 4; i++) {
         p = o->xc[i];
         if (p != NULL) {
             P_80076634_x7620(p);
         }
     }
-    FUN_800a949c(&D_8038b774);
+    fn_800a949c(&D_8038b774);
 }

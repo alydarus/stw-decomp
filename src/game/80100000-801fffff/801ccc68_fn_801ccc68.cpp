@@ -1,5 +1,5 @@
 /* fn_801ccc68 @ 801ccc68  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
- * GC 801cccb4..801cccd0 passes the x/z differences of the target and owner to atan2.
+ * GC 801cccb4..801cccd0 passes the x/z differences of the target and owner to fn_802d1ea0.
  * The owner loaded at 801ccd00 supplies the clip id at 801ccd04 and the restart id at 801ccd6c.
  * The clip query is read-only. 8003b870..8003b8a0 initialise the 388 skeleton slots.
  * 801ccd84/90 pass the animation player at +0xe0; 8007b400 reads player+0xcc. Reviewed by GPT-6.2 Astra. */
@@ -17,7 +17,7 @@ typedef struct Chr { char p0[6]; u16 at006; char p8[0x14 - 8]; f32 at014; char p
     char p20[0x50 - 0x20]; f32 at050; char p54[0xe0 - 0x54]; Tm tm; char p1c0[4]; u8 at1c4; } Chr;
 typedef struct Ac { char p0[4]; Chr *owner; char p8[0x10 - 8]; Chr *at010; u32 at014; u8 at018; } Ac;
 extern "C" void fn_8007b3ec(Tm *tm); extern "C" void FUN_800abb38(Tm *tm, Tm *from);
-extern "C" double atan2(double y, double x);
+extern "C" double fn_802d1ea0(double y, double x);
 static inline Anim *current_clip(const Chr *o) {
     return static_cast<Anim *>(o->tm.at188->anim_data[o->tm.state]);
 }
@@ -27,7 +27,7 @@ static inline void play_from(Chr *o, int st, f32 t) {
     o->tm.n = (int)(o->tm.time / 0.05f); o->tm.x1b0.b0 = 0;
     FUN_800abb38(&o->tm, &o->tm);
 }
-static inline f32 heading_to(const Chr *from, const Chr *to) { return (f32)atan2(to->at014 - from->at014, to->at01c - from->at01c); }
+static inline f32 heading_to(const Chr *from, const Chr *to) { return (f32)fn_802d1ea0(to->at014 - from->at014, to->at01c - from->at01c); }
 static inline void set_angle(Chr *o, f32 a) {
     if (o->at050 != a) o->at1c4 = 1;
     o->at050 = a;

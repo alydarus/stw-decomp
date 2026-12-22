@@ -102,8 +102,8 @@ struct Stream {
     }
 };
 extern "C" {
-int fn_802cc014(const char *, const char *, ...);       /* sscanf */
-int fn_802d2188(const char *, const char *);            /* strcmp */
+int sscanf(const char *, const char *, ...);       /* sscanf */
+int stricmp(const char *, const char *);            /* strcmp */
 void fn_8009ab7c(void *self, Stream *s, EffectCounts *total);
 }
 /* Reads lines of a name and a number and adds them to the counts. */
@@ -124,148 +124,148 @@ void fn_8009ab7c(void *self, Stream *s, EffectCounts *total) {
         p = line;
         *out = 0;
         blanks = 0;
-        fn_802cc014(p, " %n", &blanks);
+        sscanf(p, " %n", &blanks);
         p += blanks;
         length = 0;
-        if (fn_802cc014(p, "%s%n", name, &length) != 1) continue;
+        if (sscanf(p, "%s%n", name, &length) != 1) continue;
         p += length;
-        if (!fn_802d2188(name, "samples")) {
-            fn_802cc014(p, " %d", &count);
+        if (!stricmp(name, "samples")) {
+            sscanf(p, " %d", &count);
             total->samples = (u16)count + total->samples;
-        } else if (!fn_802d2188(name, "dust")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "dust")) {
+            sscanf(p, " %d", &count);
             total->dust = (u16)count + total->dust;
-        } else if (!fn_802d2188(name, "standardgibs")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "standardgibs")) {
+            sscanf(p, " %d", &count);
             total->standardgibs = (u16)count + total->standardgibs;
-        } else if (!fn_802d2188(name, "hydragibs")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "hydragibs")) {
+            sscanf(p, " %d", &count);
             total->hydragibs = (u16)count + total->hydragibs;
-        } else if (!fn_802d2188(name, "gigantesgibs")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "gigantesgibs")) {
+            sscanf(p, " %d", &count);
             total->gigantesgibs = (u16)count + total->gigantesgibs;
-        } else if (!fn_802d2188(name, "infernusgibs")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "infernusgibs")) {
+            sscanf(p, " %d", &count);
             total->infernusgibs = (u16)count + total->infernusgibs;
-        } else if (!fn_802d2188(name, "skeletalgibs")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "skeletalgibs")) {
+            sscanf(p, " %d", &count);
             total->skeletalgibs = (u16)count + total->skeletalgibs;
-        } else if (!fn_802d2188(name, "explosionrings")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "explosionrings")) {
+            sscanf(p, " %d", &count);
             total->explosionrings = (u16)count + total->explosionrings;
-        } else if (!fn_802d2188(name, "bloodpools")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "bloodpools")) {
+            sscanf(p, " %d", &count);
             total->bloodpools = (u16)count + total->bloodpools;
-        } else if (!fn_802d2188(name, "objhighlights")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "objhighlights")) {
+            sscanf(p, " %d", &count);
             total->objhighlights = (u16)count + total->objhighlights;
-        } else if (!fn_802d2188(name, "magicdust")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "magicdust")) {
+            sscanf(p, " %d", &count);
             total->magicdust = (u16)count + total->magicdust;
-        } else if (!fn_802d2188(name, "deathfog")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "deathfog")) {
+            sscanf(p, " %d", &count);
             total->deathfog = (u16)count + total->deathfog;
-        } else if (!fn_802d2188(name, "pickups")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "pickups")) {
+            sscanf(p, " %d", &count);
             total->pickups = (u16)count + total->pickups;
-        } else if (!fn_802d2188(name, "torches")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "torches")) {
+            sscanf(p, " %d", &count);
             total->torches = (u16)count + total->torches;
-        } else if (!fn_802d2188(name, "envimpacts")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "envimpacts")) {
+            sscanf(p, " %d", &count);
             total->envimpacts = (u16)count + total->envimpacts;
-        } else if (!fn_802d2188(name, "sparks")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "sparks")) {
+            sscanf(p, " %d", &count);
             total->sparks = (u16)count + total->sparks;
-        } else if (!fn_802d2188(name, "arrowtrails")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "arrowtrails")) {
+            sscanf(p, " %d", &count);
             total->arrowtrails = (u16)count + total->arrowtrails;
-        } else if (!fn_802d2188(name, "bloodgush")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "bloodgush")) {
+            sscanf(p, " %d", &count);
             total->bloodgush = (u16)count + total->bloodgush;
-        } else if (!fn_802d2188(name, "explosions")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "explosions")) {
+            sscanf(p, " %d", &count);
             total->explosions = (u16)count + total->explosions;
-        } else if (!fn_802d2188(name, "flashes")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "flashes")) {
+            sscanf(p, " %d", &count);
             total->flashes = (u16)count + total->flashes;
-        } else if (!fn_802d2188(name, "ballistatrails")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "ballistatrails")) {
+            sscanf(p, " %d", &count);
             total->ballistatrails = (u16)count + total->ballistatrails;
-        } else if (!fn_802d2188(name, "burningents")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "burningents")) {
+            sscanf(p, " %d", &count);
             total->burningents = (u16)count + total->burningents;
-        } else if (!fn_802d2188(name, "gassedents")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "gassedents")) {
+            sscanf(p, " %d", &count);
             total->gassedents = (u16)count + total->gassedents;
-        } else if (!fn_802d2188(name, "vaporisedents")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "vaporisedents")) {
+            sscanf(p, " %d", &count);
             total->vaporisedents = (u16)count + total->vaporisedents;
-        } else if (!fn_802d2188(name, "groundfires")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "groundfires")) {
+            sscanf(p, " %d", &count);
             total->groundfires = (u16)count + total->groundfires;
-        } else if (!fn_802d2188(name, "hydrabreath")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "hydrabreath")) {
+            sscanf(p, " %d", &count);
             total->hydrabreath = (u16)count + total->hydrabreath;
-        } else if (!fn_802d2188(name, "fireballs")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "fireballs")) {
+            sscanf(p, " %d", &count);
             total->fireballs = (u16)count + total->fireballs;
-        } else if (!fn_802d2188(name, "sejanusfireballs")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "sejanusfireballs")) {
+            sscanf(p, " %d", &count);
             total->sejanusfireballs = (u16)count + total->sejanusfireballs;
-        } else if (!fn_802d2188(name, "priestessattack")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "priestessattack")) {
+            sscanf(p, " %d", &count);
             total->priestessattack = (u16)count + total->priestessattack;
-        } else if (!fn_802d2188(name, "priestessdefend")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "priestessdefend")) {
+            sscanf(p, " %d", &count);
             total->priestessdefend = (u16)count + total->priestessdefend;
-        } else if (!fn_802d2188(name, "flamethrowers")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "flamethrowers")) {
+            sscanf(p, " %d", &count);
             total->flamethrowers = (u16)count + total->flamethrowers;
-        } else if (!fn_802d2188(name, "ladonbreath")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "ladonbreath")) {
+            sscanf(p, " %d", &count);
             total->ladonbreath = (u16)count + total->ladonbreath;
-        } else if (!fn_802d2188(name, "zombierise")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "zombierise")) {
+            sscanf(p, " %d", &count);
             total->zombierise = (u16)count + total->zombierise;
-        } else if (!fn_802d2188(name, "medusabeams")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "medusabeams")) {
+            sscanf(p, " %d", &count);
             total->medusabeams = (u16)count + total->medusabeams;
-        } else if (!fn_802d2188(name, "dirtplumes")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "dirtplumes")) {
+            sscanf(p, " %d", &count);
             total->dirtplumes = (u16)count + total->dirtplumes;
-        } else if (!fn_802d2188(name, "shrines")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "shrines")) {
+            sscanf(p, " %d", &count);
             total->shrines = (u16)count + total->shrines;
-        } else if (!fn_802d2188(name, "sejanusshields")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "sejanusshields")) {
+            sscanf(p, " %d", &count);
             total->sejanusshields = (u16)count + total->sejanusshields;
-        } else if (!fn_802d2188(name, "sejanusteleport")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "sejanusteleport")) {
+            sscanf(p, " %d", &count);
             total->sejanusteleport = (u16)count + total->sejanusteleport;
-        } else if (!fn_802d2188(name, "characterbreath")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "characterbreath")) {
+            sscanf(p, " %d", &count);
             total->characterbreath = (u16)count + total->characterbreath;
-        } else if (!fn_802d2188(name, "minataursnort")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "minataursnort")) {
+            sscanf(p, " %d", &count);
             total->minataursnort = (u16)count + total->minataursnort;
-        } else if (!fn_802d2188(name, "aresfires")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "aresfires")) {
+            sscanf(p, " %d", &count);
             total->aresfires = (u16)count + total->aresfires;
-        } else if (!fn_802d2188(name, "hydrafires")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "hydrafires")) {
+            sscanf(p, " %d", &count);
             total->hydrafires = (u16)count + total->hydrafires;
-        } else if (!fn_802d2188(name, "ladonbits")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "ladonbits")) {
+            sscanf(p, " %d", &count);
             total->ladonbits = (u16)count + total->ladonbits;
-        } else if (!fn_802d2188(name, "powerdust")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "powerdust")) {
+            sscanf(p, " %d", &count);
             total->powerdust = (u16)count + total->powerdust;
-        } else if (!fn_802d2188(name, "steam")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "steam")) {
+            sscanf(p, " %d", &count);
             total->steam = (u16)count + total->steam;
-        } else if (!fn_802d2188(name, "priestesssteam")) {
-            fn_802cc014(p, " %d", &count);
+        } else if (!stricmp(name, "priestesssteam")) {
+            sscanf(p, " %d", &count);
             total->priestesssteam = (u16)count + total->priestesssteam;
         }
     }

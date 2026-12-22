@@ -3,7 +3,7 @@
  * to the smaller absolute difference into +0x34 (1e6 when the divisor is 0) with +0x32 telling which axis is larger and
  * +0x38 = 16 * ratio; clamp of +0x34 to +-1e6; +0x3c / +0x40 = x0 / x8 minus 16 * the unsigned counts at +0x20 / +0x24,
  * mirrored (16 - v) for a sign of 1, and the larger axis's value scaled by the ratio. The Xbox inlines fabs (0xe459e);
- * here it is fabsf_ptr (80012ad0) on two stack temporaries (GC 0x80078ca0 and 0x80078cbc store them at +0xc and +0x8).
+ * here it is fn_80012ad0 (80012ad0) on two stack temporaries (GC 0x80078ca0 and 0x80078cbc store them at +0xc and +0x8).
  * The 16 * ratio store sits in both branches as in the GC (0x80078d00, 0x80078d3c). No padding local is needed. */
 #include "match/ctx.h"
 
@@ -20,7 +20,7 @@ typedef struct W_80078c0c {
     f32 x3c, x40;
 } W_80078c0c;
 
-f32 fabsf_ptr(f32 *arg0); /* 80012ad0, as data/signatures_800.csv */
+f32 fn_80012ad0(f32 *arg0); /* 80012ad0, as data/signatures_800.csv */
 
 void fn_80078c0c(W_80078c0c *w)
 {
@@ -39,9 +39,9 @@ void fn_80078c0c(W_80078c0c *w)
     else
         w->x31 = 0;
     d0 = w->x0 - w->x10;
-    a0 = fabsf_ptr(&d0);
+    a0 = fn_80012ad0(&d0);
     d8 = w->x8 - w->x18;
-    a8 = fabsf_ptr(&d8);
+    a8 = fn_80012ad0(&d8);
     if (a0 > a8) {
         if (a8 == 0.0f)
             w->x34 = 1000000.0f;

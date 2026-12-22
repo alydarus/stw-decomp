@@ -76,16 +76,16 @@ float fn_80012ad0(const float *);
 void fn_800238e8(Attack *, float);
 void fn_80023744(Attack *, const Move *);
 void fn_8003bccc(Animation *, Vec4 *, float);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_80023444(Attack *t, const Vec3 *to, const Move *m, Vec3 *step, float angle);
 }
 /* turns a step about the up axis */
 static inline void RotateY(Vec3 *v, float angle) {
     float c, s;
     float x = v->x;
-    c = fn_802d17a8(angle);
-    s = fn_802d1d10(angle);
+    c = cos(angle);
+    s = sin(angle);
     v->x = v->x * c + v->z * s;
     v->z = x * -s + v->z * c;
 }
