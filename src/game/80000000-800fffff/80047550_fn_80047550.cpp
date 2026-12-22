@@ -1,5 +1,4 @@
-/* fn_80047550 @ 80047550  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile match); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * The call at 80047624 uses the AnimPlayer at +0xe0 (gc_types.h). The definition at 8007a2e8 has C linkage.
+/* fn_80047550 @ 80047550  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile match)
  * Twin of 800471f0 with 8007a2e8 in place of 8007abfc and the 0x08 test (8003bf9c(anim, 6)) before 800477d0.
  * Flag byte +0x233 is character_generated.h flags233.
  * Grey-area call: the 0x80 test goes through a const predicate. Evidence: GC 0x80047570 reloads +0x233 for the clear
@@ -29,7 +28,7 @@ extern "C" {
 extern G D_803849c8;
 extern int sda_m74f0;
 u8 fn_800477d0(O *o);
-void AnimPlayer_BuildBones(N *n);
+void fn_8007a2e8(N *n);
 void fn_8003bf9c(N *n, int idx);
 }
 
@@ -62,7 +61,7 @@ extern "C" void fn_80047550(O *o)
     mtx.m[3] = o->x14.x;
     mtx.m[7] = o->x14.y;
     mtx.m[11] = o->x14.z;
-    AnimPlayer_BuildBones(&o->xe0);
+    fn_8007a2e8(&o->xe0);
     if (o->x233.b3) {
         fn_8003bf9c(&o->xe0, 6);
     }

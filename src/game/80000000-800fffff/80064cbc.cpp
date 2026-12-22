@@ -23,10 +23,10 @@ struct PartSwitches {
 extern "C" {
 extern PartSwitches sda_m75a0;
 extern char gx_80365d8c[];
-void fn_8008042c(char *, int list, int size);
+void FUN_8008042c(char *, int list, int size);
 void fn_800808b8(Batch *, Figure *);
 }
-inline void Draw(Scenery *s) { fn_8008042c(gx_80365d8c + 0xcc, s->list, s->size); }
+inline void Draw(Scenery *s) { FUN_8008042c(gx_80365d8c + 0xcc, s->list, s->size); }
 inline void Draw(Figure *f) { if (f->batch) fn_800808b8(f->batch, f); }
 /* things that are always drawn */
 template <class T> struct DrawList {

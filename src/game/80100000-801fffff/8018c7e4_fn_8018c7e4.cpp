@@ -93,11 +93,11 @@ struct AI {
 };
 
 extern "C" int sda_m6630;
-extern "C" f32 Rng_float(int *);
+extern "C" f32 fn_80206100(int *);
 extern "C" void fn_8018cbd4(AI *, bool);
 extern "C" void fn_8018d0d0(AI *);
-extern "C" void near_scale_compound(AI *);
-extern "C" void mode_set(AI *, u32);
+extern "C" void fn_8018d3fc(AI *);
+extern "C" void fn_8018d4f4(AI *, u32);
 extern "C" void fn_8018d5b4(AI *);
 
 static inline u8 ref_ok(AI *a)
@@ -150,7 +150,7 @@ extern "C" void fn_8018c7e4(AI *a)
     Owner *o;
 
     if (!ref_ok(a) && (a->x11c == 1 || a->x11c == 2))
-        mode_set(a, 0);
+        fn_8018d4f4(a, 0);
     o = a->x28;
     o->xd4 = 4;
     if (pending(o))
@@ -179,10 +179,10 @@ extern "C" void fn_8018c7e4(AI *a)
             a->x100 = 0;
             fn_8018cbd4(a, true);
         } else if (a->x2c->xc4 == 9 && a->x2c->st.dist < 25.0f) {
-            fn_8018cbd4(a, full(&a->x2c->st) || Rng_float(&sda_m6630) < 0.25f);
+            fn_8018cbd4(a, full(&a->x2c->st) || fn_80206100(&sda_m6630) < 0.25f);
         }
         if (a->xf8 == 0 && a->f114.b3 && a->x30->x2c != 0)
-            near_scale_compound(a);
+            fn_8018d3fc(a);
         if (a->xf8 == 0 && a->f114.b2 && a->x108 <= 0.0f && a->x30->x2c != 0)
             fn_8018d0d0(a);
     } else if (a->x2c->xc4 == 9 && full(&a->x2c->st) && a->x2c->f30c.b0 && !a->x2c->f234.b0 &&

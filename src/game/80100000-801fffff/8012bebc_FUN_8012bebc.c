@@ -1,22 +1,24 @@
 /* FUN_8012bebc @ 8012bebc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8012bebc(char *arg0, char *arg1, s32 arg2, f32 farg0) {
-    char *temp_r6;
-    char *temp_r7;
+#include "match/combat_module.h"
+/* Shooting: aim at another character (the shooter counts at +0x355 move with it), then set the shot parameters */
+void fn_8012bebc(Shooting *s, AIChar *target, s32 shots, f32 time) {
+    AIChar *old;
+    AIChar *cur;
 
-    temp_r7 = M2C_FIELD(arg0, char **, 0);
-    if (temp_r7 != arg1) {
-        if (temp_r7 != NULL) {
-            M2C_FIELD(temp_r7, u8 *, 0x355) = (u8) (M2C_FIELD(temp_r7, u8 *, 0x355) - 1);
+    old = s->target;
+    if (old != target) {
+        if (old != NULL) {
+            old->shooter_count = old->shooter_count - 1;
         }
-        M2C_FIELD(arg0, char **, 0) = arg1;
-        temp_r6 = M2C_FIELD(arg0, char **, 0);
-        if (temp_r6 != NULL) {
-            M2C_FIELD(temp_r6, u8 *, 0x355) = (u8) (M2C_FIELD(temp_r6, u8 *, 0x355) + 1);
+        s->target = target;
+        cur = s->target;
+        if (cur != NULL) {
+            cur->shooter_count = cur->shooter_count + 1;
         }
-        M2C_FIELD(M2C_FIELD(arg0, char **, 4), s8 *, 0x5C8) = 0;
+        s->owner->shots_fired = 0;
     }
-    M2C_FIELD(arg0, s8 *, 0x15) = 1;
-    M2C_FIELD(arg0, f32 *, 0xC) = farg0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
+    s->x15 = 1;
+    s->xc = time;
+    s->x10 = shots;
 }

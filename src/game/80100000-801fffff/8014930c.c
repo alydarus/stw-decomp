@@ -4,7 +4,7 @@
 struct V4 { f32 x, y, z, w; };
 struct Sy {
     char p0[0x20]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; char p1[7]; s32 i28; char p2[8]; s32 i34; s32 i38; u8 b3c;
-    char p3[0x214 - 0x3d]; s32 a214[7]; s32 a230[7]; struct V4 vec[7];
+    char p3[0x20c - 0x3d]; u8 x20c, x20d, x20e, x20f; u8 x210; u8 x211; s8 x212; u8 x213; s32 a214[7]; s32 a230[7]; struct V4 vec[7];
     char p5[0x2cc - 0x2bc]; u8 c2cc[8]; u8 c2d4[8]; u8 f2dc[8]; char p6[0x2ec - 0x2e4]; s32 a2ec[8];
     s32 a30c[8]; s32 a32c[8]; s32 i34c; s32 i350; s32 i354;
 };
@@ -21,10 +21,10 @@ static inline void clr(struct Sy *p) {
 }
 void fn_8014930c(struct Sy *p) {
     p->i28 = 0; p->i34 = 0; p->i38 = 0;
-    *(u8 *)((char *)p + 0x20c) = 0; *(u8 *)((char *)p + 0x20d) = 0; *(u8 *)((char *)p + 0x20e) = 2; *(u8 *)((char *)p + 0x20f) = 0;
-    *(u8 *)((char *)p + 0x211) = 0;
+    p->x20c = 0; p->x20d = 0; p->x20e = 2; p->x20f = 0;
+    p->x211 = 0;
     p->i34c = 0; p->i350 = 0;
-    *(s8 *)((char *)p + 0x212) = -1; *(u8 *)((char *)p + 0x213) = 12;
+    p->x212 = -1; p->x213 = 12;
     p->b0 = 0;
     p->i354 = 0;
     clr(p);

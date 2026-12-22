@@ -90,8 +90,8 @@ extern Ob *sda_m7708;
 extern char sda_m6630;
 extern f32 fn_80206100(char *);
 extern int fn_8017a888(void *, Ev *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 }
 static inline void norm(V4 &d) {
     f32 inv;
@@ -101,7 +101,7 @@ static inline void norm(V4 &d) {
     d.z *= inv;
 }
 static inline V4 rot(const V4 &d, f32 s, f32 c) { return V4(d.x * c + d.z * s, d.y, d.x * -s + d.z * c); }
-static inline V4 rotY(const V4 &d, f32 an) { return rot(d, fn_802d1d10(an), fn_802d17a8(an)); }
+static inline V4 rotY(const V4 &d, f32 an) { return rot(d, sin(an), cos(an)); }
 extern "C" int fn_8006a9e4(Mgr *m, int a, const V4 *p, int type, int x34, u8 x44, u8 x45) {
     Ev ev;
     if (m->x3ee4 == 0) return 0;

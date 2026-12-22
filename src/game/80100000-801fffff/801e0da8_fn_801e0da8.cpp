@@ -1,12 +1,12 @@
 /* fn_801e0da8 @ 801e0da8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
- * Reads the events of all kinds: 0x1000000 hands the payload to fn_801e1190 or FUN_801e1128,
+ * Reads the events of all kinds: 0x1000000 hands the payload to fn_801e1190 or fn_801e1128,
  * 0x80000 copies the byte to bit 0x80 of +0xde, 8/5 clears +0xb0, 4 counts +0xd4 while +0xc0 is null.
  * Xbox 0x000b5200 has the same switch.
  * Structural twin 8013081c in e42a817 (same First/Next/Find queue inlines over the ring at +0x8 of the
  * object at +0x28); in the Xbox build the Find step is out of line at 0x000ae180, which shows it is a helper.
  * GC 801e113c preserves r4 and 801e116c/801e1174 store it as both payload fields; Xbox 0xb5200 uses the same event switch.
  * GC 801e0f4c calls fn_801e1190 at 801e1190; the callee reads +0x44 through r4.
- * GC 801e0f5c calls FUN_801e1128 at 801e1128.
+ * GC 801e0f5c calls fn_801e1128 at 801e1128.
  */
 #include "match/ctx.h"
 
@@ -120,7 +120,7 @@ typedef struct {
 } O801e0da8;
 
 extern void fn_801e1190(O801e0da8 *, void *);
-extern void FUN_801e1128(O801e0da8 *, void *);
+extern void fn_801e1128(O801e0da8 *, void *);
 
 void fn_801e0da8(O801e0da8 *o) {
     Ev *e;
@@ -131,7 +131,7 @@ void fn_801e0da8(O801e0da8 *o) {
             if (e->x4.b) {
                 fn_801e1190(o, e->x0.p);
             } else {
-                FUN_801e1128(o, e->x0.p);
+                fn_801e1128(o, e->x0.p);
             }
             break;
         case 0x80000:

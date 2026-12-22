@@ -38,7 +38,7 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_8017489c(T_80174748 *, u32);
 void fn_8017490c(T_80174748 *, float, int);
-T_80174748 *fn_80269a2c(char *self, char **argp) {
+extern "C" T_80174748 *fn_80269a2c(char *self, char **argp) {
     char *s = *argp;
     T_80174748 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80174748;
     u32 i;

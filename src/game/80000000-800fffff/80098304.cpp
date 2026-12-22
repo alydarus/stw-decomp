@@ -17,17 +17,17 @@ extern H *sda_m72d4;
 extern Z *sda_m72d8;
 extern void fn_8008e79c(void *);
 extern void fn_80084964(char *, int **);
-extern void fn_8020e104(void *);
-extern char *fn_802cd314(char *, const char *);
-extern char *fn_802cd2a4(char *, const char *);
+extern void idx_8020e104(void *);
+extern char *strcpy(char *, const char *);
+extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
 extern void fn_8020daf8(void *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void fn_802731e8(void *, char *);
-extern void fn_8020c7f8(void *);
+extern void idx_8020c7f8(void *);
 extern void fn_8020d9e8(void *);
-extern void fn_802c3060(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_8020c844(void *, char *, int);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
@@ -90,8 +90,8 @@ inline M::M() {
     int *h;
     void *p;
     if (!sda_m72db) {
-        fn_802cd314(path, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
-        fn_802cd2a4(path, "ENV.TM2");
+        strcpy(path, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
+        strcat(path, "ENV.TM2");
         h = 0;
         fn_80084964(path, &h);
         (*h)++;
@@ -101,7 +101,7 @@ inline M::M() {
             ((H *)p)->x4 = 0;
         }
         sda_m72d4 = (H *)p;
-        fn_802cd314(path, "DATA\\CHR_MDLS\\STONE\\STONE");
+        strcpy(path, "DATA\\CHR_MDLS\\STONE\\STONE");
         p = fn_80268b30(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             ((Z *)p)->x0 = 0;
@@ -121,7 +121,7 @@ inline O::O(int k, int a) {
     x34 = D_8031b168 + 0x20;
     x38 = D_8031b168 + 0x2c;
     x3c = D_8031b168 + 0x38;
-    fn_8020e104(x54);
+    idx_8020e104(x54);
     xf38 = 0;
     xf3c = 0;
     xf4c = 0;
@@ -129,21 +129,21 @@ inline O::O(int k, int a) {
     xf54 = 0;
     xf58 = 0;
     xf44 = k;
-        fn_802cd314(buf, D_80318280[k]);
-    fn_802cd2a4(buf, D_803197c0[k]);
-    fn_802cd2a4(buf, ".CAS");
+        strcpy(buf, D_80318280[k]);
+    strcat(buf, D_803197c0[k]);
+    strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = fn_8003b85c(p, k, buf);
     x0 = p;
-    fn_802cd314(buf, D_80318280[k]);
-    fn_802cd2a4(buf, D_803197c0[k]);
+    strcpy(buf, D_80318280[k]);
+    strcat(buf, D_803197c0[k]);
     fn_8020daf8(x54, buf, 1);
-    fn_802cd314(buf, D_80318280[k]);
-    fn_802cd2a4(buf, D_803197c0[k]);
+    strcpy(buf, D_80318280[k]);
+    strcat(buf, D_803197c0[k]);
     fn_8020e388(&xf38, buf);
     xf48 = a;
-    fn_802cd314(buf, D_80318280[k]);
-    fn_802cd2a4(buf, "face");
+    strcpy(buf, D_80318280[k]);
+    strcat(buf, "face");
     fn_802731e8(&xf4c, buf);
 }
 X80098304::X80098304(int k, int a) : O(k, a) {
@@ -155,15 +155,15 @@ X80098304::X80098304(int k, int a) : O(k, a) {
     x34 = D_8031b100 + 0x20;
     x38 = D_8031b100 + 0x2c;
     x3c = D_8031b100 + 0x38;
-    fn_802c3060(xf5c, (void *)fn_8020c7f8, (void *)fn_8020d9e8, 0x218, 3);
+    __construct_array(xf5c, (void *)idx_8020c7f8, (void *)fn_8020d9e8, 0x218, 3);
     nm = D_80318280[14];
-    fn_802cd314(buf3, nm);
-    fn_802cd2a4(buf3, "spear0");
+    strcpy(buf3, nm);
+    strcat(buf3, "spear0");
     fn_8020c844(xf5c[0], buf3, 0);
-    fn_802cd314(buf3, nm);
-    fn_802cd2a4(buf3, "spear1");
+    strcpy(buf3, nm);
+    strcat(buf3, "spear1");
     fn_8020c844(xf5c[1], buf3, 0);
-    fn_802cd314(buf3, nm);
-    fn_802cd2a4(buf3, "spear2");
+    strcpy(buf3, nm);
+    strcat(buf3, "spear2");
     fn_8020c844(xf5c[2], buf3, 0);
 }

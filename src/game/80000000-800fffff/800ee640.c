@@ -1,5 +1,4 @@
-/* 800ee640 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ee640; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* 800ee7e8 calls the C definition at 8007670c with the language from 8007d00c. */
+/* 800ee640 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ee640 */
 #include "match/ctx.h"
 /* 800ee640 DRAFT GC/2.7 -O4,s -relax_pointers -str pool - PORT11 from FP/game/800ee640.c: fn_800f43bc returns fe+0x24 (the section name) and fn_8018c238 takes it (r3 flows from one call into the next on the GameCube) */
 #include "match/ctx.h"
@@ -34,12 +33,12 @@ extern const u8 *fn_800f43bc(Fe *);
 extern void fn_8018c238(const u8 *);
 extern void fn_801aecb4(void), fn_801586a0(void), fn_8015aba0(void), fn_80187b18(void);
 extern void fn_8015ac98(void), fn_800ff33c(void), fn_801fdabc(void), fn_801ad808(void);
-extern void fn_800a90cc(void *);
+extern void idx_800a90cc(void *);
 extern signed char fn_80080d4c(void *);
 extern void fn_800ff334(int);
 extern void fn_800f4354(void *, char *);
-extern char *fn_802cd2a4(char *, const void *);
-extern void TextManager_Init(void *, int);
+extern char *strcat(char *, const void *);
+extern void FUN_8007670c(void *, int);
 extern char *fn_800ff2c0(void *);
 extern u8 fn_8007fba0(Gfx *, char *, char *, char *, int);
 extern void fn_8007fc34(void *);
@@ -86,15 +85,15 @@ void fn_800ee640(Fe *fe) {
     fn_800ff33c();
     fn_801fdabc();
     fn_801ad808();
-    fn_800a90cc(D_8038b774);
+    idx_800a90cc(D_8038b774);
     fn_800ff334(fn_80080d4c(D_80365d8c.xcc));
     fn_800f4354(D_80361984, b1);
-    fn_802cd2a4(b1, D_802fa2b8 + 0x1dd);
+    strcat(b1, D_802fa2b8 + 0x1dd);
     fn_800f4354(D_80361984, b2);
-    fn_802cd2a4(b2, D_802fa2b8 + 0x1ea);
-    TextManager_Init(D_80361bf8, sda_m6ff8);
+    strcat(b2, D_802fa2b8 + 0x1ea);
+    FUN_8007670c(D_80361bf8, sda_m6ff8);
     fn_800f4354(D_80361984, b3);
-    fn_802cd2a4(fn_802cd2a4(b3, D_802fa2b8 + 0x1f0), fn_800ff2c0(D_80361bf8));
+    strcat(strcat(b3, D_802fa2b8 + 0x1f0), fn_800ff2c0(D_80361bf8));
     fe->xac = fn_8007fba0(&D_80365d8c, b1, b2, b3, 1);
     fn_8007fc34(D_80365d8c.xcc);
     fn_800dfb4c(D_8038d9e0);

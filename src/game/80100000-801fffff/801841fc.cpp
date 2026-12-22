@@ -59,12 +59,12 @@ extern const float sda2_m5708; // 0.0f; DOL compare loads it as an operand (lite
 void fn_8000540c(void *, int, int);
 void fn_80187ad0(void *, void *, int);
 void *fn_80268b30(u32, char *, const char *, int, int);
-int fn_802c3318(float);
-int fn_802c9f14(char *, const char *, ...);
-char *fn_802cd314(char *, const char *);
-u32 fn_802cd3cc(const char *);
+int __cvt_fp2unsigned(float);
+int sprintf(char *, const char *, ...);
+char *strcpy(char *, const char *);
+u32 strlen(const char *);
 int fn_802d2168(const char *, const char *, u32);
-int fn_802d2188(const char *, const char *);
+int stricmp(const char *, const char *);
 }
 
 static const char *const pre_802fed08[] = {
@@ -150,10 +150,10 @@ static inline void reset(State *s)
 
 static inline void mkname(char *d, char *s)
 {
-    if (fn_802d2168(s, "\\PACK\\", fn_802cd3cc("\\PACK\\")) == 0)
-        fn_802c9f14(d, "\\%s%s", D_803afdf4, s + fn_802cd3cc("\\PACK\\"));
+    if (fn_802d2168(s, "\\PACK\\", strlen("\\PACK\\")) == 0)
+        sprintf(d, "\\%s%s", D_803afdf4, s + strlen("\\PACK\\"));
     else
-        fn_802cd314(d, s);
+        strcpy(d, s);
 }
 
 static inline Node *newnode(Node *prev)
@@ -192,7 +192,7 @@ static inline void findn(char *name, int *pi, u8 *pf)
 {
     Node *n;
     for (n = sda13_m6cb0.head; n; n = n->next) {
-        if (fn_802d2188(n->name, name) == 0) { *pf = 1; break; }
+        if (stricmp(n->name, name) == 0) { *pf = 1; break; }
         (*pi)++;
     }
 }
@@ -296,8 +296,8 @@ extern "C" void fn_801841fc(void *in, CB cb, int ctx)
                     sda13_m6cb0.tail = n;
                 }
                 n = sda13_m6cb0.tail;
-                n->name = (char *)fn_80268b30(fn_802cd3cc(name) + 1, D_8032e2c8, "game_sound_loading.cpp", 0x427, 4);
-                fn_802cd314(n->name, name);
+                n->name = (char *)fn_80268b30(strlen(name) + 1, D_8032e2c8, "game_sound_loading.cpp", 0x427, 4);
+                strcpy(n->name, name);
                 n->x4 = i;
             }
             break;
@@ -310,7 +310,7 @@ extern "C" void fn_801841fc(void *in, CB cb, int ctx)
             mkname(name, buf);
             st.x2b5 = 1;
             for (n = sda13_m6cb0.head; n; n = n->next) {
-                if (fn_802d2188(n->name, name) == 0) { st.x2b6 = i; break; }
+                if (stricmp(n->name, name) == 0) { st.x2b6 = i; break; }
                 i++;
             }
             ctx = cb(&st, ctx);
@@ -324,7 +324,7 @@ extern "C" void fn_801841fc(void *in, CB cb, int ctx)
             mkname(name, buf);
             st.x2b7 = 1;
             for (n = sda13_m6cb0.head; n; n = n->next) {
-                if (fn_802d2188(n->name, name) == 0) { st.x2b8 = i; break; }
+                if (stricmp(n->name, name) == 0) { st.x2b8 = i; break; }
                 i++;
             }
             ctx = cb(&st, ctx);
@@ -459,7 +459,7 @@ extern "C" void fn_801841fc(void *in, CB cb, int ctx)
         case 50:
             fn_80187ad0(&st.x2b0, &in, 4);
             st.x21d = 1;
-            st.x2b0 = fn_802c3318((f32)(u32)st.x2b0 * sda13_m8000);
+            st.x2b0 = __cvt_fp2unsigned((f32)(u32)st.x2b0 * sda13_m8000);
             st.x2b4 = 1;
             break;
         case 41:

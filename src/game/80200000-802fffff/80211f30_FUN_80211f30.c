@@ -1,17 +1,21 @@
 /* FUN_80211f30 @ 80211f30 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) if(x) not x!=0.0f */
 #include "match/ctx.h"
-s32 fn_80211b40(s32, s32);
-s32 fn_80211f30(char *arg0, s32 arg1, f32 farg0) {
-    s32 temp_r4;
-    s32 temp_r5;
-
+#include "match/ptrpool.h"
+typedef struct Item_80211f30 {
+    char p0[0x10];
+    s32 id;    /* returned to the caller */
+} Item_80211f30;
+s32 fn_80211b40(void *, s32);
+/* sets up the next item of the pool with 80211b40; returns its id or -1 when the pool is full */
+s32 fn_80211f30(PtrPool *pool, s32 arg1, f32 farg0) {
+    s32 n;
     if (farg0) {
-        temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-        if (temp_r5 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-            fn_80211b40((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5 * 4)))), arg1);
-            temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r4 + 1);
-            return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r4 * 4)))), s32 *, 0x10);
+        n = pool->count;
+        if (n < pool->cap) {
+            fn_80211b40(pool->items[n], arg1);
+            n = pool->count;
+            pool->count = n + 1;
+            return ((Item_80211f30 *)pool->items[n])->id;
         }
     }
     return -1;
