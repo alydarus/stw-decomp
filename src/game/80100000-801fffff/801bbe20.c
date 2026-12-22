@@ -35,7 +35,7 @@ extern char D_8032f998[];
 extern char D_8032f9d8[];
 
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_800da704();
 extern void fn_801bb8b4();
 extern void fn_801bc09c();
@@ -48,7 +48,7 @@ T *fn_801bbe20(T *t) {
     t->x8 = 0;
     t->xc = 0;
     n = t->x0;
-    t->xc = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    t->xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < t->x0; i++) {
     }
     t->x2c = D_8032f998;
@@ -63,7 +63,7 @@ T *fn_801bbe20(T *t) {
     t->x24 = a;
     t->x28 = b;
     }
-    t->x10 = fn_802c3214(fn_80268b30(0x12d0, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
+    t->x10 = __construct_new_array(fn_80268b30(0x12d0, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
     for (i = 0; i < 0x28; i++) {
         t->x10[i].x60 = 0;
         t->x10[i].x70 = -1;
@@ -75,7 +75,7 @@ T *fn_801bbe20(T *t) {
     }
     h = fn_80268b30(4, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (h) {
-        h->x0 = fn_802c3214(fn_80268b30(0x1910, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bc09c, 0, 0x10, 0x190);
+        h->x0 = __construct_new_array(fn_80268b30(0x1910, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bc09c, 0, 0x10, 0x190);
     }
     t->x30 = h;
     t->x34 = 10;
@@ -83,7 +83,7 @@ T *fn_801bbe20(T *t) {
     t->x3c = 0;
     t->x40 = 0;
     n = t->x34;
-    t->x40 = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    t->x40 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < t->x34; i++) {
     }
     t->x44 = 0;

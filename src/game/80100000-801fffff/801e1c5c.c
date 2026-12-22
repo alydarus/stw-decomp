@@ -51,7 +51,7 @@ extern float sda2_m4b1c;
 extern void fn_801e22b8(O *);
 extern void fn_801e2230(O *, int);
 extern void fn_800a1d80(void *, int);
-extern u8 fn_801ca6f4(P *, float, float, C *, float *);
+extern u8 FUN_801ca6f4(P *, float, float, C *, float *);
 extern void fn_80127174(void *);
 extern void fn_8008c880(void *, void *, void *);
 extern float fn_80206100(int *);
@@ -130,7 +130,7 @@ void fn_801e1c5c(O *o) {
         break;
     case 2: {
         float d = sda2_m4ad4;
-        if (o->x2c->x320 < sda2_m4ad8 && fn_801ca6f4(o->x2c, sda2_m4ad0, o->x2c->x50, o->x3c, &d)) {
+        if (o->x2c->x320 < sda2_m4ad8 && FUN_801ca6f4(o->x2c, sda2_m4ad0, o->x2c->x50, o->x3c, &d)) {
             fn_801e2230(o, 3);
             o->x48 = sda2_m4b38;
         } else {

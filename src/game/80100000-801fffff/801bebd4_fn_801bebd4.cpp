@@ -1,5 +1,5 @@
 /* fn_801bebd4 @ 801bebd4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   801be9f0 tests the low byte of argument three. Slots +0x124/+0x128 are the empty handlers 80066a40/44 (Xbox plain ret). 800a1340/13bc traverse eight lists from combat+0x64. 8028f054 initialises the three words of the clip state. 801bf390..98 compares the selected clip with Game+0x3edc. 801bed2c..34 supplies the gush object to FUN_801bf380 and tests its low byte.
+   801be9f0 tests the low byte of argument three. Slots +0x124/+0x128 are the empty handlers 80066a40/44 (Xbox plain ret). 800a1340/13bc traverse eight lists from combat+0x64. 8028f054 initialises the three words of the clip state. 801bf390..98 compares the selected clip with Game+0x3edc. 801bed2c..34 supplies the gush object to fn_801bf380 and tests its low byte.
    fn_801bebd4: blood gush effect tick (slot +0x120 of vtable 0x8032fc7c, file string bloodgush_effect.cpp), exact.
    Evidence: 801bfe30..34 installs 0x8032fc7c; the first function at +8 is 800666a4, and the entity slot layout continues to +0x11c;
    the new slots +0x120..+0x12c are read from that vtable (801bebd4, 80066a40, 80066a44, 801be9d4); +0x12c takes (Character, 0) from the two calls here.
@@ -60,21 +60,21 @@ extern char D_803a871c[];
 struct ClipState { Clip *active; int mode; int x8; };
 extern ClipState D_804575a0;
 extern Ch *sda_m7708;
-void FUN_8001eb28(Activity *act, const V4 *at, f32 k);
-void FUN_800666e8(BloodGush *o, Ch *c);
-void FUN_800df55c(void *a, f32 k);
+void fn_8001eb28(Activity *act, const V4 *at, f32 k);
+void fn_800666e8(BloodGush *o, Ch *c);
+void fn_800df55c(void *a, f32 k);
 void fn_800a1324(CombatState *combat);
-void fn801bf27cc(Gush *g);
-void FUN_8028d178(Clip *c, int id);
-void EntityManager_trigger(Game *g, int id, int a);
-u8 FUN_801bf380(Gush *g);
-void FUN_800df578(void *a, f32 k);
-void FUN_801bf2bc(Gush *g);
-u8 lfail_801bf310(Gush *g);
+void fn_801bf27c(Gush *g);
+void fn_8028d178(Clip *c, int id);
+void fn_80066f40(Game *g, int id, int a);
+u8 fn_801bf380(Gush *g);
+void fn_800df578(void *a, f32 k);
+void fn_801bf2bc(Gush *g);
+u8 fn_801bf310(Gush *g);
 void arr_801bf348(Gush *g, Ch *c);
-void FUN_80147070(void *a);
-void Entity_set_enabled(BloodGush *o, int a);
-void Entity_remove_from_update_list(BloodGush *o);
+void fn_80147070(void *a);
+void fn_80066724(BloodGush *o, int a);
+void fn_800668a0(BloodGush *o);
 u8 fn_80066434(BloodGush *o);
 }
 
@@ -88,30 +88,30 @@ extern "C" void fn_801bebd4(BloodGush *o)
         case 1:
             if (g->time >= o->start + o->delay) {
                 if (!o->victim->vf0b8() || !o->gush || o->xac) {
-                    if (o->x64) FUN_8001eb28(&o->victim->activity, &o->pos, o->x68);
-                    FUN_800666e8(o, o->victim);
+                    if (o->x64) fn_8001eb28(&o->victim->activity, &o->pos, o->x68);
+                    fn_800666e8(o, o->victim);
                     o->state = 5;
                     again = 1;
                 } else {
-                    FUN_800df55c(D_8038d9e0, 0.0f);
+                    fn_800df55c(D_8038d9e0, 0.0f);
                     fn_800a1324(&o->victim->combat);
-                    FUN_8001eb28(&o->victim->activity, &o->gush->pos, o->gush->x40);
-                    fn801bf27cc(o->gush);
-                    FUN_8028d178(g->clip, o->clip_id);
-                    EntityManager_trigger(&D_8035b330, g->clip->id, 0);
+                    fn_8001eb28(&o->victim->activity, &o->gush->pos, o->gush->x40);
+                    fn_801bf27c(o->gush);
+                    fn_8028d178(g->clip, o->clip_id);
+                    fn_80066f40(&D_8035b330, g->clip->id, 0);
                     o->state = 2;
                 }
             }
             break;
         case 2:
-            if (D_804575a0.active && !FUN_801bf380(o->gush)) {
-                FUN_800666e8(o, o->victim);
+            if (D_804575a0.active && !fn_801bf380(o->gush)) {
+                fn_800666e8(o, o->victim);
                 o->state = 5;
                 break;
             }
             if (!g->clip->playing) {
                 Gush *a;
-                FUN_800df578(D_8038d9e0, 0.25f);
+                fn_800df578(D_8038d9e0, 0.25f);
                 a = o->gush;
                 if (a->use_animation) {
                     a->remaining = 0.15f;
@@ -119,36 +119,36 @@ extern "C" void fn_801bebd4(BloodGush *o)
                 } else {
                     a->remaining = a->duration;
                 }
-                FUN_801bf2bc(o->gush);
-                FUN_800666e8(o, o->victim);
+                fn_801bf2bc(o->gush);
+                fn_800666e8(o, o->victim);
                 o->state = 3;
             }
             break;
         case 3:
-            if (D_804575a0.active && !FUN_801bf380(o->gush)) {
+            if (D_804575a0.active && !fn_801bf380(o->gush)) {
                 o->state = 5;
                 break;
             }
-            if (lfail_801bf310(o->gush)) {
+            if (fn_801bf310(o->gush)) {
                 Gush *a = o->gush;
                 u8 k = 0;
                 if (a->use_animation && !a->duration_set) k = 1;
                 if (k) {
                     arr_801bf348(a, o->victim);
                 } else {
-                    EntityManager_trigger(&D_8035b330, g->clip->id, 0);
-                    FUN_800df55c(D_8038d9e0, 0.0f);
+                    fn_80066f40(&D_8035b330, g->clip->id, 0);
+                    fn_800df55c(D_8038d9e0, 0.0f);
                     o->state = 4;
                 }
             }
             break;
         case 4:
-            if (D_804575a0.active && !FUN_801bf380(o->gush)) {
+            if (D_804575a0.active && !fn_801bf380(o->gush)) {
                 o->state = 5;
                 break;
             }
-            FUN_800df578(D_8038d9e0, 0.25f);
-            FUN_80147070(D_803a871c);
+            fn_800df578(D_8038d9e0, 0.25f);
+            fn_80147070(D_803a871c);
             o->state = 5;
             break;
         case 5:
@@ -157,14 +157,14 @@ extern "C" void fn_801bebd4(BloodGush *o)
                 o->vf12c(o->victim, 0);
                 o->state = 0;
                 o->victim = NULL;
-                Entity_set_enabled(o, 0);
-                Entity_remove_from_update_list(o);
+                fn_80066724(o, 0);
+                fn_800668a0(o);
             } else {
                 o->state = 0;
                 o->victim = NULL;
-                Entity_remove_from_update_list(o);
+                fn_800668a0(o);
             }
-            if (!fn_80066434(o)) Entity_remove_from_update_list(o);
+            if (!fn_80066434(o)) fn_800668a0(o);
             break;
         }
     } while (again);

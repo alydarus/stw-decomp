@@ -1,0 +1,16 @@
+/* FUN_80153404 @ 80153404  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+#include "match/ai_character.h"
+/* restarts the owner's animation from frame 0 */
+void fn_800abb38(u8 *, u8 *, AIChar *);
+
+void fn_80153404(AIActivity *a) {
+    u8 *anim;
+    AIChar *o;
+
+    o = a->owner;
+    o->anim_time = 0.0f;
+    anim = o->anim;
+    o->anim_frame = 0;
+    fn_800abb38(anim, anim, o);
+}

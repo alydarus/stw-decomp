@@ -1,12 +1,21 @@
 /* FUN_8011200c @ 8011200c  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0)]) - worker B */
 #include "match/ctx.h"
-M2C_UNK fn_80007f3c();
+/* element of alloc__8Pool<1E> (801145f8): two WStrings (ctor 80007f3c __ct__7WStringFv) and three small fields */
+typedef struct WString { void *buf; } WString;
+typedef struct PoolE {
+    WString x0;
+    WString x4;
+    s16 x8;
+    s8 xa;
+    s32 xc;
+} PoolE;
+void fn_80007f3c(WString *);
 
-char *fn_8011200c(char *arg0) {
-    fn_80007f3c();
-    fn_80007f3c(arg0 + 4);
-    M2C_FIELD(arg0, s16 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0xA) = -1;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    return arg0;
+PoolE *fn_8011200c(PoolE *e) {
+    fn_80007f3c(&e->x0);
+    fn_80007f3c(&e->x4);
+    e->x8 = 0;
+    e->xa = -1;
+    e->xc = 0;
+    return e;
 }

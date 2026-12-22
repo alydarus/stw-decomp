@@ -38,16 +38,16 @@ extern int sda_m744c;
 extern float sda2_m6dbc;
 extern void fn_8008154c(void *);
 extern void fn_80081620(void *);
-extern void fn_802bb5a0(Mtx, int);
-extern void fn_802bb5f0(Mtx, int);
-extern void fn_8029cfc4(Mtx);
+extern void GXLoadPosMtxImm(Mtx, int);
+extern void GXLoadNrmMtxImm(Mtx, int);
+extern void PSMTXIdentity(Mtx);
 extern void fn_8007d420(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_802b6c48(void);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b67fc(int, int);
-extern void fn_802b7e4c(int, int, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetVtxDesc(int, int);
+extern void GXBegin(int, int, int);
 static inline void pos(float x, float y, float z) {
   (*((WGPipe *) 0xCC008000)).f32 = x;
   (*((WGPipe *) 0xCC008000)).f32 = y;
@@ -70,14 +70,14 @@ void fn_80089018(void)
   u32 *cnt;
   int g;
   fn_8008154c(D_803849c8);
-  fn_802b6c48();
-  fn_802b6c80(0, 9, 1, 4, 0);
-  fn_802b67fc(9, 1);
-  fn_802b6c80(0, 0xb, 1, 3, 0);
-  fn_802b67fc(0xb, 1);
-  fn_8029cfc4(m);
-  fn_802bb5a0(m, 0);
-  fn_802bb5f0(m, 0);
+  GXClearVtxDesc();
+  GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+  GXSetVtxDesc(9, 1);
+  GXSetVtxAttrFmt(0, 0xb, 1, 3, 0);
+  GXSetVtxDesc(0xb, 1);
+  PSMTXIdentity(m);
+  GXLoadPosMtxImm(m, 0);
+  GXLoadNrmMtxImm(m, 0);
   if (sda_m744c != 0x18)
   {
     if (sda_m744c != 0)
@@ -113,7 +113,7 @@ void fn_80089018(void)
         { c = g_ev1; c += j; }
       if (D_803a64dc.xd9)
       {
-        fn_802b7e4c(0x90, 0, 6);
+        GXBegin(0x90, 0, 6);
         pos(x, top, 0.0f);
         col16(((c->r & 0xf0) << 8) | ((c->g & 0xf0) << 4) | (c->b & 0xf0) | 0xf);
         pos(x + w, top, 0.0f);

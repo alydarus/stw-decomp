@@ -1,6 +1,6 @@
 /* 801fe60c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fe60c */
 #include "match/ctx.h"
-/* [UNSET2] 801fe60c: pool-handle init ([UR1a] family): 32 handles (fn_8019a390 + fn_8019a8f8 per element), released, 32 more from c->x30,
+/* [UNSET2] 801fe60c: pool-handle init ([UR1a] family): 32 handles (FUN_8019a390 + fn_8019a8f8 per element), released, 32 more from c->x30,
    then x18..x30 = 0 except x24. ORIGINAL READS UNSET VALUE: x24 is stored from a never-written saved FPR (DOL stfs f31) (fix for PC port: set it). */
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -15,7 +15,7 @@ typedef struct { char p[0x100]; u32 arr[1]; } Big;
 typedef struct {
   B *x0; char p4[0x10]; int x14; float x18, x1c, x20, x24, x28, x2c, x30; char p34[0x438 - 0x34]; E *x438[32];
 } O;
-extern u32 fn_8019a390(B *, u16);
+extern u32 FUN_8019a390(B *, u16);
 extern void fn_8019a8f8(const void *, int, char *);
 extern const float sda2_m44a8;
 inline static E *ent(B *b, u32 h) { return (E *)(b->x8[h >> 16].x18 + (h & 0xffff) * 8); }
@@ -29,7 +29,7 @@ void fn_801fe60c(O *o, int a, B *b, const C *c)
   o->x0 = b;
   o->x14 = a;
   for (i = 0; i < 32; i++) {
-    hs[i] = fn_8019a390(b, h);
+    hs[i] = FUN_8019a390(b, h);
     fn_8019a8f8(c, i & 3, dat(ent(b, hs[i])));
   }
   for (i = 0; i < 32; i++) {
@@ -41,7 +41,7 @@ void fn_801fe60c(O *o, int a, B *b, const C *c)
   }
   h = c->x30;
   for (i = 0; i < 32; i++) {
-    e = ent(b, fn_8019a390(b, h));
+    e = ent(b, FUN_8019a390(b, h));
     fn_8019a8f8(c->x1c, 0, dat(e));
     r2 = (S2 *)((char *)o + i * 4);
     r2->x438 = e;

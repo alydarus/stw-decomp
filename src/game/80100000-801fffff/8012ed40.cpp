@@ -1,5 +1,7 @@
 /* 8012ed40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ed40 */
 //CPP
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 
 /* Block module: answers a kick or bash order (event 0x4000 in 8012d744). Xbox twin 0xb3530, same logic.
@@ -22,9 +24,9 @@ struct Man {
 };
 struct Hit { char p[6]; u16 time; };
 struct Lock { char p[0x2c]; Hit *hit; };
-struct Mode { char p[0x11c]; int x11c; };
+struct Mode { char p[0x11c]; int melee_flag; };
 struct Attack {
-    char p[0x28]; Mode *x28; Man *man; Lock *x30; char p34[0x44 - 0x34]; Hit *hit; int time; char p4c[0x60 - 0x4c]; float start;
+    char p[0x28]; Mode *control; Man *man; Lock *x30; char p34[0x44 - 0x34]; Hit *hit; int time; char p4c[0x60 - 0x4c]; float start;
     char p64[0x70 - 0x64]; int x70; F8 f74; F8 f75;
 };
 extern "C" {
@@ -40,7 +42,7 @@ static inline void Start(Attack *o, Hit *hit, int force) {
     if (!man->Can()) return;
     if (!force) {
         if (!(man->x320 < 20.25f)) return;
-        if (o->x28->x11c != 1) return;
+        if (o->control->melee_flag != 1) return;
     }
     o->f75.b0 = Special(man);
     o->f74.b3 = 1;

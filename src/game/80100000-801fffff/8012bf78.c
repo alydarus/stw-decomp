@@ -1,4 +1,5 @@
 /* 8012bf78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012bf78 */
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -6,10 +7,10 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } BA;
 typedef struct { char p0[6]; u16 x6; char p8[0x352 - 8]; BA x352; char p353[2]; s8 x355; } W;
-typedef struct { char p0[0x6a]; s8 x6a; } X;
+typedef struct { char p0[0x6a]; s8 missile_rof; } X;
 typedef struct { BA b; } Sub;
 typedef struct {
-    char p0[0x24c]; Sub x24c; char p24d[0x254 - 0x24d]; int x254; char p258[0x310 - 0x258]; X *x310;
+    char p0[0x24c]; Sub x24c; char p24d[0x254 - 0x24d]; int x254; char p258[0x310 - 0x258]; X *stats;
     char p314[0x5c0 - 0x314]; W *x5c0; int x5c4; char p5c8[8]; BA x5d0;
 } O;
 typedef struct { float x0; } F;
@@ -62,7 +63,7 @@ u8 fn_8012bf78(T *t, u8 flag) {
                                 }
                             }
                             fn_80022344(&t->x4->x24c, t->x0, t->xc);
-                            q = 0.1f * (float)t->x4->x310->x6a;
+                            q = 0.1f * (float)t->x4->stats->missile_rof;
                             if (q > 0.0f) {
                                 t->x8 = fn_80206120(&sda_m6630, (int)(sda_m8000 * q)) + 1;
                             } else {

@@ -1,0 +1,23 @@
+/* near_anim_start_801555d4 @ 801555d4  EXACT GC/2.7 -O4,s (hand) - worker B */
+#include "match/ctx.h"
+#include "match/ai_character.h"
+void fn_8007b3ec(u8 *);
+void fn_800abb38(u8 *, u8 *, s32);
+void fn_801555d4(AIActivity *p) {
+    AIChar *q;
+    s32 base;
+    p->x0.b2 = 1;
+    p->x0.b1 = 1;
+    q = p->owner;
+    if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+    q->anim_id = 0xE6;
+    q->anim_time = 0.0f;
+    q->anim_rate = 1.0f;
+    q->anim_frame = (s32)(q->anim_time / 0.05f);
+    q->anim_flags.b0 = 1;
+    q->anim_time_prev = q->anim_time;
+    base = q->anim_frame;
+    q->anim_frame_end = base + 2;
+    q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
+    fn_800abb38(q->anim, q->anim, base);
+}

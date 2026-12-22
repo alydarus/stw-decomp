@@ -2,5 +2,5 @@
 //CPP
 struct B { char d[0x2c]; };
 struct S : B { virtual void v0(); };
-void fn_801b5cd0(void *);
+extern "C" void fn_801b5cd0(void *);
 void fn_801baf30(S *p) { if (*(unsigned *)((char *)p + 0x18) != 0) { p->v0(); fn_801b5cd0(p); return; } *(int *)((char *)p + 8) = 0; }

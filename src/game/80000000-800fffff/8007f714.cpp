@@ -65,12 +65,12 @@ void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
 void fn_80006ed4(int);
 void fn_8007f230(u8 **);
-void fn_8029af4c(void);
+void OSCheckActiveThreads(void);
 void fn_8007ec28(u8 **);
 void fn_8007f4f4(u8 **);
 int fn_80080d84(int *, int *);
 void fn_80084964(char *, H **);
-void fn_802b9b44(S20 *, int);
+void GXLoadTexObj(S20 *, int);
 char *fn_802cd05c(const char *, const char *);
 void fn_80084530(void);
 }
@@ -133,7 +133,7 @@ extern "C" int fn_8007f714(void *self, char *name) {
         fn_8007f230(&buf);
         return 0;
     }
-    fn_8029af4c();
+    OSCheckActiveThreads();
     fn_8007ec28(&buf);
     fn_8007f230(&buf);
     {
@@ -146,7 +146,7 @@ extern "C" int fn_8007f714(void *self, char *name) {
         buf = q;
     }
     fn_8007f4f4(&buf);
-    fn_8029af4c();
+    OSCheckActiveThreads();
     scpy(path, name);
     a = rfind(path, '\\');
     b = rfind(path, '/');
@@ -161,10 +161,10 @@ extern "C" int fn_8007f714(void *self, char *name) {
         u32 i;
         for (i = 0; i < c->x4; i++) D_803669c4[sda_m7430++] = h->x8[i];
     }
-    fn_802b9b44(&D_803669c4[0], 0);
-    fn_802b9b44(&D_803669c4[1], 1);
-    fn_802b9b44(&D_803669c4[2], 2);
-    fn_802b9b44(&D_803669c4[3], 3);
+    GXLoadTexObj(&D_803669c4[0], 0);
+    GXLoadTexObj(&D_803669c4[1], 1);
+    GXLoadTexObj(&D_803669c4[2], 2);
+    GXLoadTexObj(&D_803669c4[3], 3);
     fn_80006ed4(0x6060);
     fn_80268d78(p);
     fn_80006ed4(0x8000);

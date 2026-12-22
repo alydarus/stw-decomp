@@ -1,0 +1,38 @@
+/* 801539fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801539fc */
+//CPP
+#include "match/ctx.h"
+
+#include "match/G2/act3.h"
+struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
+static inline void playS(Owner *o, int st, float sp) {
+    if (o->f1b0.b0) stop(&o->tm);
+    o->state = st;
+    o->t1 = 0.0f;
+    o->t2 = 1.0f + sp;
+    o->n = (int)(o->t1 / 0.05f);
+    o->f1b0.b0 = 0;
+    start(&o->tm, &o->tm);
+}
+struct OwnerX { char p[0x34c]; int x34c; };
+extern "C" void fn_80048ac4(Owner *, int);
+struct D : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
+    virtual ~D() {
+        {
+            Owner *o = owner;
+            o->f233.b6 = 1;
+            o->f233.b7 = 0;
+        }
+        ((BF *)this)->f5 = 1;
+        ((BF *)this)->f6 = 1;
+        ((OwnerX *)owner)->x34c = 0;
+        owner->f233.b2 = 0;
+        float s = 0.2f * frand(&gRnd);
+        s = 0.2f * frand(&gRnd) - s;
+        int st = rnd(&gRnd, 2) + 0x7a;
+        Owner *o = owner;
+        playS(o, st, s);
+        fn_80048ac4(owner, 9);
+    }
+};
+extern "C" D *fn_801539fc(D *p) { p->D::~D(); return p; }
+
