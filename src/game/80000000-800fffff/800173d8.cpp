@@ -5,7 +5,7 @@
 // variant 11: t.z = o->v2e4.z - o->v.z;      / if (x18 != o->state) loop(o, x
 // variant 1: int st;     int st0;
 #include "match/G2/act3.h"
-extern "C" double atan2(double, double);
+extern "C" double fn_802d1ea0(double, double);
 extern float fdt(float *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -39,7 +39,7 @@ void A::f() {
     t.y = o->v2e4.y - o->v.y;
     t.x = o->v2e4.x - o->v.x;
             d = t;
-            o->x2fc = (float)atan2(d.x, d.z);
+            o->x2fc = (float)fn_802d1ea0(d.x, d.z);
             ang = o->x300 = wrap(o->x2fc - o->x50, 6.2831855f);
         }
         if (fdt(&ang) < 0.08726646f) {

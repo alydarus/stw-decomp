@@ -35,12 +35,12 @@ struct Obj {
 };
 extern "C" {
 void fn_8007b3ec(Tm *);
-void fn_800abb38(Tm *, Tm *);
+void FUN_800abb38(Tm *, Tm *);
 void fn_8003d900(Anim *, V3 *, int, int);
 void fn_8001e704(void *, V3 *);
 void fn_8015e46c(Owner *, int, int);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 double __frsqrte(double);
 extern f32 sda_m7fc0;
 }
@@ -84,8 +84,8 @@ static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
 inline void Owner::setAngle(f32 v) { v = wrap(v); if (x50 != v) x1c4 = 1; x50 = v; }
 /* whole turns in an angle, rounded */
 static inline int turns(f32 a) { return rnd(a / 6.2831855f); }
-static inline f32 cosf(f32 a) { return fn_802d17a8(a); }
-static inline f32 sinf(f32 a) { return fn_802d1d10(a); }
+static inline f32 cosf(f32 a) { return cos(a); }
+static inline f32 sinf(f32 a) { return sin(a); }
 static inline void rotY(V3 *v, f32 a) {
     f32 x = v->x;
     f32 c = cosf(a);
@@ -104,7 +104,7 @@ static inline void loop(Owner *o, int st) {
     o->x1a0 = o->x198;
     o->n2 = o->n + 2;
     { f32 e = 0.05f * (f32)o->n2; o->x1a4 = e - o->x1a0; }
-    fn_800abb38(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 struct Activity {
     unsigned short flags;

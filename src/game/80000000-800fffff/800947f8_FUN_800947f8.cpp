@@ -27,7 +27,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void fn_800473c8(Character *);
+extern "C" void FUN_800473c8(Character *);
 extern "C" void fn_80047550(Character *);
 struct Kind_8031B4A8 : CharacterKind {
     CharacterList list;
@@ -39,7 +39,7 @@ void Kind_8031B4A8::UpdateAll() {
             if (c->type != 69 && c->type != 38) {
                 fn_80047550(c);
             } else {
-                fn_800473c8(c);
+                FUN_800473c8(c);
             }
         }
     }

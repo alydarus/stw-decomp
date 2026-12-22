@@ -27,14 +27,14 @@ extern char D_8031b718[];
 extern char D_80358f58[];
 extern R D_8038b59c;
 extern int sda_m6630;
-extern void fn_8015a14c(int, void *, int);
-extern void fn_800470c0(P *);
-extern void fn_800a1324(void *);
-extern void fn_8004965c(P *, int);
-extern void fn_8005c4a4(void *, P *);
-extern float fn_80012ad0(float *);
-extern void fn_80048be4(P *, int);
-extern float fn_80206100(int *);
+extern "C" void fn_8015a14c(int, void *, int);
+extern "C" void fn_800470c0(P *);
+extern "C" void fn_800a1324(void *);
+extern "C" void fn_8004965c(P *, int);
+extern "C" void fn_8005c4a4(void *, P *);
+extern "C" float fn_80012ad0(float *);
+extern "C" void fn_80048be4(P *, int);
+extern "C" float fn_80206100(int *);
 /* the original reads the byte again for the later clear (second lbz 0x234 at 0x80099fac): const-pointer accessor */
 static inline u8 flag234(const P *p) { return p->x234.a0; }
 static inline R *cur(P *p) {

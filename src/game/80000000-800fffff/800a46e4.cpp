@@ -68,16 +68,16 @@ extern GL D_803a871c;
 extern u8 sda_m72aa;
 extern s8 sda_m72a9;
 extern "C" float fn_80206100(R *);
-extern "C" double fn_802d17a8(double);
-static inline float fsw(float a) { return fn_802d17a8(a); }
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+static inline float fsw(float a) { return cos(a); }
+extern "C" double sin(double);
 extern "C" double fn_802d1ea0(double, double);
 extern "C" void fn_8000f84c(void *, E *, V4 *);
 extern "C" void fn_801b8a50(void *, V4 *, E *, V3 *, u8, void *);
 extern "C" void fn_801b86f8(void *, V4 *, E *, void *, u32, u8, void *);
 extern "C" void fn_801b87d4(void *, V4 *, E *, void *, u8, void *);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_800495f0(E *, int);
 extern "C" u8 fn_8005670c(B *);
 extern "C" void fn_80056694(B *, E *);
@@ -205,8 +205,8 @@ static inline void fire(O *o) {
     v.x = k;
     v.y = base;
     v.z = 20.0f;
-    s = (float)fn_802d17a8(ang);
-    c = (float)fn_802d1d10(ang);
+    s = (float)cos(ang);
+    c = (float)sin(ang);
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
@@ -233,7 +233,7 @@ static inline void fire_w(O *o) {
     v.y = base;
     v.z = 20.0f;
     s = (float)fsw(ang);
-    c = (float)fn_802d1d10(ang);
+    c = (float)sin(ang);
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
@@ -294,7 +294,7 @@ void fn_800a46e4(O *o)
             float t = 0.05f * (float)e->x1a8;
             e->x1a4 = t - e->x1a0;
         }
-        fn_800abb38(e->xe0, e->xe0);
+        FUN_800abb38(e->xe0, e->xe0);
         o->x4->xbc->f0.a1 = 0;
         {
             B *b = o->x4->xbc;

@@ -5,13 +5,13 @@ extern f32 sda13_m8000;
 u8 fn_8015b128(M2C_UNK);
 u8 fn_8015b440(M2C_UNK);
 M2C_UNK fn_8015e46c(s32, M2C_UNK, M2C_UNK);
-u32 fn_802c3318(f32);
+u32 __cvt_fp2unsigned(f32);
 
 void fn_801cf304(s32 arg0) {
     if ((u32) sda13_m68a8 == 0U) {
         if ((fn_8015b128(3) == 0) && (fn_8015b440(3) == 0)) {
             fn_8015e46c(arg0, 4, -1);
         }
-        sda13_m68a8 = fn_802c3318(sda13_m8000);
+        sda13_m68a8 = __cvt_fp2unsigned(sda13_m8000);
     }
 }

@@ -124,8 +124,8 @@ u32 fn_801c39c0(P *, u32, f32);
 u32 fn_80206140(void *, int, int);
 f32 fn_80206100(void *);
 void fn_8019a8f8(int, u32, u32 *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 u8 fn_801c2de4(Obj *o, u8 flag, f32 dt);
 }
 inline static f32 My_sqrtf(f32 x)
@@ -205,8 +205,8 @@ static inline P *parts(Obj *o) { return o->p; }
 static inline void moveBy(Vtx *v, f32 x, f32 y, f32 z) { v->x += x; v->y += y; v->z += z; }
 static inline f32 Wrap(f32 a) { return a - 6.2831855f * (f32)Round(a / 6.2831855f); }
 static inline V3 rotY(const V4 &v, f32 a) {
-  f32 c = fn_802d17a8(a);
-  f32 s = fn_802d1d10(a);
+  f32 c = cos(a);
+  f32 s = sin(a);
   return V3(v.x * c + v.z * s, v.y, v.x * -s + v.z * c);
 }
 static inline f32 Range(f32 lo, f32 w) { return lo + w * fn_80206100(&sda13_m6630); }

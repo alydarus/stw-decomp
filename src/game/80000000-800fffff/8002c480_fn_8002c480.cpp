@@ -23,13 +23,13 @@ struct ModeState { ModeList *list; char p4[0x28 - 4]; };
 typedef struct Ctl { char p0[0x20]; Ent *ent; char p24[0x58 - 0x24]; ModeState *mode; char p5c[0xc0 - 0x5c]; } Ctl;
 
 extern "C" {
-u8 FUN_80040be4(Ent *e);
-u8 mode_query(int m);
-u8 FUN_8007971c(int m);
+u8 fn_80040be4(Ent *e);
+u8 fn_8007964c(int m);
+u8 fn_8007971c(int m);
 int fn_8002c558(Ctl *c);
-void FUN_8002c7e0(Ctl *c);
-void *FUN_8005650c(Ent *e);
-void FUN_80056514(Ent *e);
+void fn_8002c7e0(Ctl *c);
+void *fn_8005650c(Ent *e);
+void fn_80056514(Ent *e);
 
 }
 
@@ -39,10 +39,10 @@ extern "C" void fn_8002c480(Ctl *c)
 {
     Ent *e;
 
-    if (FUN_80040be4(c->ent)) {
+    if (fn_80040be4(c->ent)) {
         return;
     }
-    if (mode_query(c->mode->list->first->id)) {
+    if (fn_8007964c(c->mode->list->first->id)) {
         fn_8002c558(c);
     } else {
         e = c->ent;
@@ -51,9 +51,9 @@ extern "C" void fn_8002c480(Ctl *c)
             e->x5c0 = 0;
         }
     }
-    if (FUN_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->x2c) {
-        FUN_8002c7e0(c);
-    } else if (FUN_8005650c(c->ent)) {
-        FUN_80056514(c->ent);
+    if (fn_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->x2c) {
+        fn_8002c7e0(c);
+    } else if (fn_8005650c(c->ent)) {
+        fn_80056514(c->ent);
     }
 }

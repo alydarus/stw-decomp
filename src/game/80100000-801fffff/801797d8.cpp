@@ -1,5 +1,6 @@
 /* 801797d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801797d8 */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 /* Source shape from the Xbox twin 0x12be30: StopAll(bool) 0x12bdc0 with Stop(i), mark 0x12bc40, vector class calls Normalise 0x1ad8f0, operator* 0x1ad7a0,
@@ -67,7 +68,7 @@ struct E {
     virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual u8 busy();
-    char p4[0x188 - 4]; X *x188; M44 *x18c; char p190[0x23b - 0x190];
+    char p4[0x188 - 4]; X *skeleton; M44 *bone_matrices; char p190[0x23b - 0x190];
     u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1;
 };
 struct O {
@@ -92,8 +93,8 @@ extern void fn_8019415c(void *, int);
 extern void fn_801941b4(void *, int);
 }
 static inline M44 *getm(E *q) {
-    if (!q->x188) return &D_803c5e9c;
-    return &q->x18c[q->x188->Map()];
+    if (!q->skeleton) return &D_803c5e9c;
+    return &q->bone_matrices[q->skeleton->Map()];
 }
 static inline f32 Abs(f32 &a) { return fn_80012ad0(&a); }
 static inline u32 Bit(int n) { return 1 << n; }

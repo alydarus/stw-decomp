@@ -40,10 +40,15 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_80235d9c(C_8033cdc0 *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
-C_8033cdc0 *fn_8026c7cc(char *self, char **argp) {
+typedef struct S8026c7cc {
+    char p0[0x38];
+    int  x38;
+    int  x3c;
+} S8026c7cc;
+extern "C" C_8033cdc0 *fn_8026c7cc(char *self, S8026c7cc **argp) {
     void *p = operator new(0x1c, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     C_8033cdc0 *o = new (p) C_8033cdc0;
-    char *s = *argp;
-    fn_80235d9c(o, *(int *)(s + 0x38), *(int *)(s + 0x3c));
+    S8026c7cc *s = *argp;
+    fn_80235d9c(o, s->x38, s->x3c);
     return o;
 }
