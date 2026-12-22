@@ -1,5 +1,5 @@
 /* fn_800d0ec8 @ 800d0ec8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
- * Releases the two text handles at +0xc and +0x10 (FUN_800765fc on the list 0x80361bf8, then -1). When the text at
+ * Releases the two text handles at +0xc and +0x10 (fn_800765fc on the list 0x80361bf8, then -1). When the text at
  * +0x0 is set and may be shown (byte +0x4 set, or no word at 0x804575a0), the r13-0x7068 pair is clear and the mode
  * at 0x8038d3c8+0x7c is 0 or 6, it advances the timer at +0x8 by the frame step, draws the text twice with
  * FUN_80077eb8 (size and alpha ramps clamped to 0..255; handles back to +0x10 and +0xc) and clears the text once the
@@ -21,7 +21,7 @@
  * GC 800d0fc8 lhz r4, -0x7ff4(r13) references sda_m7ff4.
  * GC 800d0fc0 lis r3, -0x7fca references D_8035b330.
  * GC 800d1138 lis r3, -0x7fca references D_80360434.
- * GC 800d0efc calls FUN_800765fc at 800765fc.
+ * GC 800d0efc calls fn_800765fc at 800765fc.
  * GC 800d11e8 calls FUN_80077eb8 at 80077eb8.
  */
 #include "match/ctx.h"
@@ -47,7 +47,7 @@ extern u32 D_804575a0[];
 extern T_80360434 D_80360434;
 extern u8 sda_m7068[2];
 extern u16 sda_m7ff4;
-void FUN_800765fc(L_80361bf8 *list, int handle, int arg);
+void fn_800765fc(L_80361bf8 *list, int handle, int arg);
 int FUN_80077eb8(void *obj, char *text, V4 *pos, S2 *sz, C4 *col, int a, int b, f32 k, f32 c);
 void fn_800d0ec8(O *o);
 }
@@ -63,11 +63,11 @@ const f32 c_30 = 30.0f;
 
 void fn_800d0ec8(O *o) {
     if (o->xc != -1) {
-        FUN_800765fc(&D_80361bf8, o->xc, 0);
+        fn_800765fc(&D_80361bf8, o->xc, 0);
         o->xc = -1;
     }
     if (o->x10 != -1) {
-        FUN_800765fc(&D_80361bf8, o->x10, 0);
+        fn_800765fc(&D_80361bf8, o->x10, 0);
         o->x10 = -1;
     }
 

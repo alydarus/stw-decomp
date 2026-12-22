@@ -54,7 +54,7 @@ static const char *modelDatabaseText[] = {
 };
 
 extern "C" void fn_800632a0(void *models);
-extern "C" void fn_802cd2d0(char *dst, const char *src, u32 n);
+extern "C" void strncpy(char *dst, const char *src, u32 n);
 
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -146,7 +146,7 @@ struct Timer {
     char name[0x20];
     Timer(const char *s) : x0(0), x4(0), x8(0), xc(0), x10(0), x14(0)
     {
-        fn_802cd2d0(name, s, 0x1e);
+        strncpy(name, s, 0x1e);
         name[0x1f] = 0;
     }
 };

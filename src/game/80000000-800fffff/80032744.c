@@ -58,7 +58,7 @@ extern Clock clock_80360434;
 extern float sda_m7518;
 double fn_802d1ea0(double, double);
 float fn_8003b134(const float *);
-void fn_80043b9c(Actor *, float, float);
+void fn(Actor *, float, float);
 void fn_8001ec7c(Motion *, int);
 void fn_8001ece4(Motion *, int);
 void fn_8001edc4(Motion *);
@@ -137,7 +137,7 @@ void fn_80032744(FaceActor *t) {
         if (t->turnFirst) {
             if (Abs(TurnLeft(t->actor)) > 0.017453292f) {
                 float turn = TurnLeft(t->actor);
-                fn_80043b9c(t->actor, turn, sda_m7518);
+                fn(t->actor, turn, sda_m7518);
             }
         }
         if (t->forever || t->time < t->length) {

@@ -1,15 +1,17 @@
 /* CL_802021d4 @ 802021d4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
-struct R { char pad[0x54]; };
+/* second pattern of the plasma effect (Plasma +0x2c4, include/match/plasma.h); 8020100c passes it with the bolts and their count */
+typedef struct Pattern_2c4 { void *vtbl; int x4; int x8; u8 xc; } Pattern_2c4;
+struct Bolt { char pad[0x54]; };
 void fn_800e288c(int);
-void fn_80202508(char *, struct R *);
-void fn_802021d4(char *t, int a, int b, struct R *arr, u8 n) {
+void fn_80202508(Pattern_2c4 *, struct Bolt *);
+void fn_802021d4(Pattern_2c4 *t, int a, int b, struct Bolt *bolt, u8 n) {
     int i;
-    *(int *)(t + 4) = a;
-    *(int *)(t + 8) = b;
-    *(u8 *)(t + 0xc) = 16;
+    t->x4 = a;
+    t->x8 = b;
+    t->xc = 16;
     for (i = 0; i < n; i++) {
-        fn_80202508(t, &arr[i]);
+        fn_80202508(t, &bolt[i]);
     }
-    fn_800e288c(*(int *)(t + 8) + 3664);
+    fn_800e288c(t->x8 + 3664);
 }

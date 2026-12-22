@@ -40,7 +40,7 @@ struct Slot {
 struct Bank { Slot slot[26]; };
 static inline bool owns(const Bank *bk, int i, Unit *u) { return bk->slot[i].owner.is(u); }
 extern "C" char D_80359ce0[];
-extern "C" Anim *Table_get_word(char *tab, int id);
+extern "C" Anim *fn_80062af0(char *tab, int id);
 extern "C" void fn_800c7188(Bank *bk, int i);
 extern "C" void fn_800c6fdc(Bank *bk, Unit *who)
 {
@@ -52,14 +52,14 @@ extern "C" void fn_800c6fdc(Bank *bk, Unit *who)
         if (sl->bits.f1 || sl->bits.f2) {
             if (sl->ctl) {
                 if (sl->bits.f1) {
-                    if (sl->ctl->at0bc()) sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x19);
-                    else sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x1a);
+                    if (sl->ctl->at0bc()) sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x19);
+                    else sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x1a);
                 } else {
-                    if (sl->ctl->at0bc()) sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x15);
-                    else sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x16);
+                    if (sl->ctl->at0bc()) sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x15);
+                    else sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x16);
                 }
             } else if (!sl->owner.who->at0b4()) {
-                sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x15);
+                sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x15);
             }
         } else {
             fn_800c7188(bk, i);

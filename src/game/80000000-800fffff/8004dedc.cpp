@@ -1,6 +1,4 @@
-/* 8004dedc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004dedc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   Field names: include/include/character_generated.h and include/include/battlestats_generated.h.
-   Tested bits (battle_stats_bits.h): flags_77 0x30 explosive, flags_79 0x20 force impact remap. */
+/* 8004dedc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004dedc */
 //CPP
 #include "match/ctx.h"
 
@@ -26,17 +24,17 @@ struct Activity {
 static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 rage_mode; };
-struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags_77; char p78; Bits flags_79; };
+struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 x77; char p78; Bits x79; };
 struct CombatManager { char p0[0x138]; int battle_mode; };
 struct Skeleton { char p0[0x61c]; int damage_table; };
 struct Character {
     char p0[6]; u16 uid; char p8[0x14 - 8]; float x, y, z; char p20[0x50 - 0x20]; float yaw; char p54[0xbc - 0x54];
     PlayerProgress *progress; PowerState *power; int char_type; char pc8[0x188 - 0xc8]; Skeleton *skeleton;
-    char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x233 - 0x1b0]; Bits flags233, flags234, flags235;
-    char p236[0x239 - 0x236]; Bits flags239, flags23a; char p23b[0x24c - 0x23b]; Activity activity;
-    char p258[0x30c - 0x258]; Bits state30c; char p30d[3]; HealthStats *stats; void *x314; char p318[2]; short hp, x31c;
-    char p31e[0x34c - 0x31e]; int health_mode; char p350[0x370 - 0x350]; Character *last_hitter; char p374[0x548 - 0x374];
-    CombatManager *combat_mgr; char p54c[0x5d0 - 0x54c]; Bits flags5d0; char p5d1[0x5e4 - 0x5d1]; Character *last_attacker; int last_attacker_uid;
+    char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x233 - 0x1b0]; Bits x233, x234, x235;
+    char p236[0x239 - 0x236]; Bits x239, x23a; char p23b[0x24c - 0x23b]; Activity activity;
+    char p258[0x30c - 0x258]; Bits x30c; char p30d[3]; HealthStats *stats; void *x314; char p318[2]; short hp, x31c;
+    char p31e[0x34c - 0x31e]; int health_mode; char p350[0x370 - 0x350]; Character *x370; char p374[0x548 - 0x374];
+    CombatManager *combat_mgr; char p54c[0x5d0 - 0x54c]; Bits x5d0; char p5d1[0x5e4 - 0x5d1]; Character *x5e4; int x5e8;
     char p5ec[0x5f4 - 0x5ec]; int weapon_kind;
     u32 GetAttackDamage(u16 *impact, u8 *deny_remap, Character *victim);
 };
@@ -49,8 +47,8 @@ extern Tuning D_803c2e54;
 extern float sda_m7704;
 extern "C" {
 u16 fn_8005ad5c(int table, int anim);  /* damage */
-u16 fn_8005ad7c(int table, int anim);  /* impact */
-u8 fn_8005ad9c(int table, int anim);  /* deny remap */
+u16 battle_damage_table_impact(int table, int anim);  /* impact */
+u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
 void fn_8015e46c(void *, int, int);
 int fn_800468e0(Character *, int, Character *, int);
 u8 fn_8004adf0(Character *, int, Character *);
@@ -72,8 +70,8 @@ inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *vi
         *deny_remap = 1;
     } else {
         dmg = fn_8005ad5c(skeleton->damage_table, anim);
-        *impact = fn_8005ad7c(skeleton->damage_table, anim);
-        *deny_remap = fn_8005ad9c(skeleton->damage_table, anim);
+        *impact = battle_damage_table_impact(skeleton->damage_table, anim);
+        *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
         if (char_type == 0) {
             PlayerProgress *pr = progress;
             int weapon = weapon_kind;
@@ -101,7 +99,7 @@ static inline int Round(float f) {
 }
 static inline u8 CannotReact(const Character *c) {
     u8 is = 0;
-    if (c->flags5d0.b3 || c->health_mode == 2 || c->health_mode == 4 || c->flags233.b0) is = 1;
+    if (c->x5d0.b3 || c->health_mode == 2 || c->health_mode == 4 || c->x233.b0) is = 1;
     return is;
 }
 /* damage after the difficulty setting */
@@ -117,33 +115,33 @@ void fn_8004dedc(Character *victim, Character *attacker, u16 flags) {
     u16 impact;
     u8 deny_remap;
     Vec4 push;
-    victim->last_hitter = attacker;
-    victim->last_attacker = attacker;
-    if (attacker) victim->last_attacker_uid = attacker->uid;
-    if (victim->flags233.b1) return;
-    if (victim->state30c.b2) return;
+    victim->x370 = attacker;
+    victim->x5e4 = attacker;
+    if (attacker) victim->x5e8 = attacker->uid;
+    if (victim->x233.b1) return;
+    if (victim->x30c.b2) return;
     u16 raw = attacker->GetAttackDamage(&impact, &deny_remap, victim);
-    if (deny_remap && victim->stats->flags_79.b2) deny_remap = 0;
+    if (deny_remap && victim->stats->x79.b2) deny_remap = 0;
     u16 dmg = scaleByDifficulty(victim, attacker, raw);
     if (attacker->char_type == 9 && victim->char_type != 0) dmg = victim->hp;
-    if (victim->flags23a.b6) {
+    if (victim->x23a.b6) {
         fn_8004adf0(victim, dmg, attacker);
         return;
     }
-    if ((victim->stats->flags_77 >> 4) & 3 && victim->flags239.b6) {
+    if ((victim->stats->x77 >> 4) & 3 && victim->x239.b6) {
         Activity *act = &victim->activity;
         act->End();
         fn_800217fc(act, attacker, 1, 1);
         return;
     }
-    if (victim->flags234.b0) {
+    if (victim->x234.b0) {
         u32 kind = flags & 0xf;
         if (kind != 4 && kind != 5 && kind != 7) flags = 4;
     }
     push.x = 0.0f;
     push.y = 0.0f;
     push.z = 0.0f;
-    if (victim->flags5d0.b1 && fn_8003aee0(victim, attacker, 0.0f)) {
+    if (victim->x5d0.b1 && fn_8003aee0(victim, attacker, 0.0f)) {
         if (victim->health_mode != 6) {
             if (!CannotReact(victim)) impact = flags;
             else impact = 9;
@@ -154,16 +152,16 @@ void fn_8004dedc(Character *victim, Character *attacker, u16 flags) {
             fn_8015e46c(victim, 0x11, -1);
             impact = 7;
             if (flags & 0x30) impact = (flags & 0x30) | 7;
-        } else if (!CannotReact(victim) && !(victim->flags5d0.b5 && (fn_8003aee0(victim, attacker, 0.0f) || victim->flags5d0.b7))) {
+        } else if (!CannotReact(victim) && !(victim->x5d0.b5 && (fn_8003aee0(victim, attacker, 0.0f) || victim->x5d0.b7))) {
             impact = flags;
             fn_80040824(victim, attacker, 0);
-        } else if (!CannotReact(victim) && victim->flags5d0.b5 && (fn_8003aee0(victim, attacker, 0.0f) || victim->flags5d0.b7)) {
-            victim->flags235.b5 = 1;
+        } else if (!CannotReact(victim) && victim->x5d0.b5 && (fn_8003aee0(victim, attacker, 0.0f) || victim->x5d0.b7)) {
+            victim->x235.b5 = 1;
         }
-        if (victim->state30c.b0) fn_8009f650(&victim->stats, attacker);
+        if (victim->x30c.b0) fn_8009f650(&victim->stats, attacker);
         else fn_8015e46c(attacker, 0x2d, -1);
     }
-    if (!deny_remap && !victim->flags234.b0)
+    if (!deny_remap && !victim->x234.b0)
         impact = impact >= 9 ? impact
                : victim->stats->remap[impact & 0xf] != (impact & 0xf) ? victim->stats->remap[impact & 0xf] : impact;
     if (impact != 9) fn_800525c0(victim, impact, attacker, &push, 0x23);

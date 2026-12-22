@@ -1,6 +1,4 @@
-/* 8004d66c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeHit2__FP9CharacterP9CharacterUsiiUc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   counters (progress +0x108) as in include/include/character_hit_800468e0.h; impact_level_remap from
-   include/include/battlestats_generated.h. */
+/* 8004d66c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeHit2__FP9CharacterP9CharacterUsiiUc */
 //CPP
 #include "match/ctx.h"
 
@@ -27,19 +25,19 @@ void Stat_bump(void *s, int k);
 void Shield_feedback(Character *c);
 bool character_apply_damage_check_death(Character *c, int dmg, Character *by);
 int character_apply_damage_notify(Character *c, int dmg, Character *by, int force);
-void fn_8005130c(Character *v, Character *a, int x);
-void fn_800515fc(Character *v, Character *a);
-void fn_80159fc0(int k, Character *v);
-void fn_800210a4(void *act, Character *a, int k, int t);
-void fn_8020100c(void *t, Character *a, Character *b);
-void fn_801edaac(void *power, int v);
-void fn_800519ac(Character *v, Character *a);
-void fn_8009fb54(Health *h, int k, Character *a);
+extern "C" void fn_8005130c(Character *v, Character *a, int x);
+extern "C" void fn_800515fc(Character *v, Character *a);
+extern "C" void fn_80159fc0(int k, Character *v);
+extern "C" void fn_800210a4(void *act, Character *a, int k, int t);
+extern "C" void fn_8020100c(void *t, Character *a, Character *b);
+extern "C" void fn_801edaac(void *power, int v);
+extern "C" void fn_800519ac(Character *v, Character *a);
+extern "C" void fn_8009fb54(Health *h, int k, Character *a);
 void fn_8009fb18(Health *h, Character *a);
-void fn_800a0288(Health *h);
+extern "C" void fn_800a0288(Health *h);
 unsigned short impact_kill_remap(unsigned short imp);
 void impact_dispatch(Character *v, unsigned short impact, Character *a, float *p, int x);
-void fn_80040824(Character *v, Character *a, int x);
+extern "C" void fn_80040824(Character *v, Character *a, int x);
 /* the skill bonus that a power gives while its mode runs */
 static inline bool PowerModeRuns(Character *c) { return c->power && FB(c->flags5d0)->b40 && ((PowerState *)c->power)->byte1d; }
 static inline bool GuardsAllRound(const Character *c) { return ((const F8 *)&c->flags5d0)->b01; }
@@ -60,8 +58,7 @@ static inline void ShowHit(Character *hit, Character *by) {
         }
     }
 }
-struct PlayerProgress { char p0[0x108]; char counters[1]; };
-static inline char *StatsOf(Character *c) { return c->progress->counters; }
+static inline char *StatsOf(Character *c) { return (char *)c->progress + 0x108; }
 /* a raging fighter cannot be hurt; the hit falls back on the other one */
 static inline bool RageTurnsHit(Character *self, Character *a) {
     if (self->power && Rage_is_active(self->power)) {
@@ -87,7 +84,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
 /* the impact this kind of fighter takes instead; its table lies at 0x40 of its numbers */
 static inline unsigned short ImpactFor(Character *c, unsigned short impact) {
     if (impact >= 9) return impact;
-    unsigned short *table = c->health.stats->impact_level_remap;
+    unsigned short *table = (unsigned short *)((char *)c->health.stats + 0x40);
     int other = table[impact & 0xf];
     if (other != (impact & 0xf)) return other;
     return impact;

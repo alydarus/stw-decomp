@@ -39,9 +39,9 @@ struct VT {
     virtual void v35();
 };
 extern char D_8035B330[];
-int fn_80066434(void);
-int fn_8006a218(char *, int);
-void fn_80174bd0(int);
+extern "C" int fn_80066434(void);
+extern "C" int fn_8006a218(char *, int);
+extern "C" void fn_80174bd0(int);
 void fn_801d2168(char *p) {
     if ((unsigned char)fn_80066434() == 0) {
         int t = *(int *)(p + 0x1C);

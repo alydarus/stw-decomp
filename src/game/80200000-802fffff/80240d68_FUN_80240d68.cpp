@@ -22,8 +22,8 @@ struct V4 {
 };
 struct Oc0 { char p0[0x1d]; u8 x1d; };
 struct O3c { char p0[0x14]; V4 x14; char p24[0xc0 - 0x24]; Oc0 *xc0; };
-struct O2c { char p0[0x14]; V4 x14; char p24[0x30c - 0x24]; u8 x30c; char p30d[0x320 - 0x30d]; f32 x320; };
-struct Ofc { char p0[0x24c]; u8 x24c; };
+struct O2c { char p0[0x14]; V4 x14; char p24[0x30c - 0x24]; u8 state30c; char p30d[0x320 - 0x30d]; f32 x320; };
+struct Ofc { char p0[0x24c]; u8 activity; };
 struct O28 { char p0[0xfc]; Ofc *xfc; };
 struct O34 { char p0[0x78]; int x78; };
 struct O {
@@ -88,9 +88,9 @@ void FUN_80240d68(O *o)
     k = 0;
     f = 1;
     {
-        if (!((o->x28->xfc->x24c >> 5) & 1)) { if (!((o->x28->xfc->x24c >> 6) & 1)) f = 0; }
+        if (!((o->x28->xfc->activity >> 5) & 1)) { if (!((o->x28->xfc->activity >> 6) & 1)) f = 0; }
     }
-    if (f || ((o->x12f >> 5) & 1 && (o->x2c->x30c >> 7) & 1)) {
+    if (f || ((o->x12f >> 5) & 1 && (o->x2c->state30c >> 7) & 1)) {
         if ((o->x12f >> 5) & 1) {
             k = 1;
         } else {
