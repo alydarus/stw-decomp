@@ -1,7 +1,4 @@
-/* 802013c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_802013c4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80337680 identifies plasma.cpp. 80200cf8 places the sound link at +0x73c.
-   80200dbc passes the +0x74c object position (+0x14) to 8018072c for the looping sound.
-   80200dbc also sets kind to 9 and clears the active pattern after completion. */
+/* 802013c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_802013c4 */
 //CPP
 #include "match/ctx.h"
 
@@ -26,20 +23,11 @@ struct H {
     }
 };
 extern "C" void fn_8018109c(H *);
-struct Plasma {
-    char pad0[0x10];
-    int kind;
-    char pad14[0x738 - 0x14];
-    void *pattern;
-    H sound;
-    void *soundSource;
-};
-
-extern "C" void fn_802013c4(Plasma *p) {
-    p->kind = 9;
-    p->pattern = 0;
-    if (p->sound.obj && p->sound.valid()) {
-        fn_8018109c(&p->sound);
-    }
-    p->soundSource = 0;
+/* Plasma effect (fields named as in include/match/plasma.h; target: the object whose +0x14 position the sound follows, 80200dbc) */
+struct T { char p0[0x10]; int kind; char p14[0x738 - 0x14]; int pattern; H sound; int target; };
+extern "C" void fn_802013c4(T *t) {
+    t->kind = 9;
+    t->pattern = 0;
+    if (t->sound.obj && t->sound.valid()) fn_8018109c(&t->sound);
+    t->target = 0;
 }

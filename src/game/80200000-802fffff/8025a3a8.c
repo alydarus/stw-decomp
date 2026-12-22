@@ -6,14 +6,14 @@ typedef struct Bt { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; }
 typedef struct P {
     char p0[0xe0];
     char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
-    Bt x1b0;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
+    Bt anim_flags;
     char p1b1[0x234 - 0x1b1];
-    Bt x234;
+    Bt flags234;
     char p235;
-    Bt x236;
+    Bt flags236;
 } P;
 typedef struct S {
     Bt x0;
@@ -27,49 +27,49 @@ void fn_8007b3ec(void *);
 void fn_800abb38(void *, void *);
 void fn_801bdeac(char *, P *);
 static inline void setState(P *p, int s) {
-    if (p->x1b0.a) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = sda2_m31d8;
-    p->x19c = sda2_m31c0;
-    p->x194 = (int)(p->x198 / sda2_m31b4);
-    p->x1b0.a = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + 2;
-    { f32 e = sda2_m31b4 * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
+    if (p->anim_flags.a) fn_8007b3ec(p->xe0);
+    p->anim_id = s;
+    p->anim_time = sda2_m31d8;
+    p->anim_rate = sda2_m31c0;
+    p->anim_frame = (int)(p->anim_time / sda2_m31b4);
+    p->anim_flags.a = 1;
+    p->anim_time_prev = p->anim_time;
+    p->anim_frame_end = p->anim_frame + 2;
+    { f32 e = sda2_m31b4 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
     fn_800abb38(p->xe0, p->xe0);
 }
 void fn_8025a3a8(S *s) {
     P *p;
     if (s->x14) {
         p = s->x4;
-        p->x198 = sda2_m31d8;
-        p->x194 = 0;
+        p->anim_time = sda2_m31d8;
+        p->anim_frame = 0;
         fn_800abb38(p->xe0, p->xe0);
         return;
     }
     p = s->x4;
-    if (p->x1ac == 0xb4) {
-        p->x234.b = 0;
+    if (p->anim_id == 0xb4) {
+        p->flags234.b = 0;
         setState(s->x4, 0xa1);
         if (s->x15) {
             s->x15 = 0;
             fn_801bdeac(D_803c8678, s->x4);
         }
-    } else if (p->x1ac == 0xb5) {
-        p->x234.b = 0;
+    } else if (p->anim_id == 0xb5) {
+        p->flags234.b = 0;
         setState(s->x4, 0xa8);
         if (s->x15) {
             s->x15 = 0;
             fn_801bdeac(D_803c8678, s->x4);
         }
-    } else if (p->x1ac != 0xe6) {
+    } else if (p->anim_id != 0xe6) {
         setState(p, 0xe6);
         s->x0.b = 1;
         s->x0.c = 1;
-        s->x4->x236.f = 0;
+        s->x4->flags236.f = 0;
     } else {
-        p->x198 = sda2_m31d8;
-        p->x194 = 0;
+        p->anim_time = sda2_m31d8;
+        p->anim_frame = 0;
         fn_800abb38(p->xe0, p->xe0);
     }
 }

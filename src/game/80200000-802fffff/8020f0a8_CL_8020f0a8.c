@@ -1,31 +1,20 @@
-/* CL_8020f0a8 @ 8020f0a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8020f114 builds the indexed array and pointer list. 8020f344 stores the owner and effect handle,
-   which 80193e28 takes by address. D_8047922c is -0x6a54(r13), as in 8020f45c. */
-typedef struct {
-    int index;
-    int handle;
-    char pad8[4];
-    void *owner;
-    char pad10[4];
-} E8020f114;
-
-typedef struct {
-    char pad0[4];
-    int live;
-    E8020f114 *items;
-    E8020f114 **list;
-} Pool;
-
-extern void *D_8047922c;
-void fn_80193e28(void *, int *);
-
-void fn_8020f0a8(Pool *p) {
-    E8020f114 *entry;
-    int i;
-    for (i = 0; i < p->live; i++) {
-        entry = p->list[i];
-        fn_80193e28(D_8047922c, &entry->handle);
-        entry->owner = 0;
+/* CL_8020f0a8 @ 8020f0a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+#include "match/ctx.h"
+#include "match/ptrpool.h"
+typedef struct Item_8020f0a8 {
+    int x0;
+    int handle;    /* released through 80193e28, as in 8020fadc */
+    int x8;
+    int xc;
+} Item_8020f0a8;
+extern int sda13_m6a54;
+void fn_80193e28(int, int *);
+void fn_8020f0a8(PtrPool *p) {
+    Item_8020f0a8 *e; int z = 0; int i;
+    for (i = z; i < p->count; i++) {
+        e = p->items[i];
+        fn_80193e28(sda13_m6a54, &e->handle);
+        e->xc = z;
     }
-    p->live = 0;
+    p->count = 0;
 }

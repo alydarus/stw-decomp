@@ -27,11 +27,11 @@ static const char *const pre_[] = {
 extern "C" char D_8032e8f8[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void fn_8019a894(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E { u32 key; int val; };
-static inline E *newarr(u32 c) { return (E *)fn_802c3214(Alloc(c * 8 + 0x10), (void *)fn_8019a894, 0, 8, c); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_8019a894, 0, 8, c); }
 static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - 0x10); }
 static inline E *mk(u32 c) { E *p = 0; if (c) p = newarr(c); return p; }
 struct V { int n; E *d;

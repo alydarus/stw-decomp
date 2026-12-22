@@ -1,16 +1,12 @@
-/* FUN_802027e4 @ 802027e4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 802012c4 passes Pattern_2d4. 802027f4 uses +4 for the weapon owner and wraps +0x28
-   at eight targets (80202d34..44), also documented at 802035cc. */
+/* FUN_802027e4 @ 802027e4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad0[4];
-    void *owner;
-    void *targets[8];
-    u8 nextTarget;
-} Pattern_2d4;
-
-void fn_802027e4(Pattern_2d4 *pattern, void *owner) {
-    pattern->owner = owner;
-    pattern->nextTarget = 0;
+typedef struct S802027e4 {
+    char p0[0x4];
+    s32 x4;
+    char p8[0x20];
+    s8 x28;
+} S802027e4;
+void fn_802027e4(S802027e4 *arg0, s32 arg1) {
+    arg0->x4 = arg1;
+    arg0->x28 = 0;
 }

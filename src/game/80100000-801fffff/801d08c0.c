@@ -8,7 +8,7 @@ typedef struct A { char p[0x38]; unsigned x38; char p3c[0xc]; L *x48; } A;
 typedef struct B { char p[0x232]; char b232; } B;
 extern int D_8038ca98[];
 extern void fn_801e79a8(char *);
-extern int fn_801e7a20(char *, int);
+extern int FUN_801e7a20(char *, int);
 extern void fn_801d8b34(Q *, B *, int);
 static inline void body(A *a, B *b, int f, int z) {
     int i;
@@ -19,7 +19,7 @@ static inline void body(A *a, B *b, int f, int z) {
             fn_801e79a8((char *)a->x48 + 0x70);
         } else {
             l = a->x48;
-            if ((u8)fn_801e7a20((char *)l + 0x70, (int)(b))) {
+            if ((u8)FUN_801e7a20((char *)l + 0x70, (int)(b))) {
                 i = z;
                 off = i;
                 for (; (unsigned)i < l->x4c; ) {

@@ -1,23 +1,14 @@
-/* CL_802019e8 @ 802019e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80200ee4 selects Pattern_2b8 for the unit at +4. 80201a4c (80337754) returns +8,
-   which ends the pattern in 80200dbc. 802019e8 clears it and 802021c8 sets it. */
+/* CL_802019e8 @ 802019e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad0[4];
-    void *unit;
-    u8 finished;
-} Pattern_2b8;
-
-typedef struct { char data[0x54]; } Bolt;
-
-void fn_80201de8(Pattern_2b8 *, Bolt *);
-
-void fn_802019e8(Pattern_2b8 *pattern, void *unit, Bolt *bolts, u8 count) {
+/* first pattern of the plasma effect (Plasma +0x2b8, include/match/plasma.h); 80200ee4 passes it with the bolts and their count */
+typedef struct Pattern_2b8 { void *vtbl; int x4; u8 x8; } Pattern_2b8;
+struct Bolt { char pad[0x54]; };
+void fn_80201de8(Pattern_2b8 *, struct Bolt *);
+void fn_802019e8(Pattern_2b8 *t, int a, struct Bolt *bolt, u8 n) {
     int i;
-    pattern->unit = unit;
-    for (i = 0; i < count; i++) {
-        fn_80201de8(pattern, &bolts[i]);
+    t->x4 = a;
+    for (i = 0; i < n; i++) {
+        fn_80201de8(t, &bolt[i]);
     }
-    pattern->finished = 0;
+    t->x8 = 0;
 }

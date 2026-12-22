@@ -11,7 +11,7 @@ typedef struct {
 } E;
 typedef struct { char p[4]; E *x4; char p8[8]; int x10; char p14[4]; E *x18; } O;
 extern int sda_m6630;
-extern u8 fn_800b07f4(O *);
+extern u8 FUN_800b07f4(O *);
 extern float fn_80206100(int *);
 extern int fn_800b09cc(O *);
 extern u16 fn_8005ad5c(int, int);
@@ -28,7 +28,7 @@ int fn_800b0448(O *o) {
     int k;
     u16 v;
     if (Busy(o->x4)) return 0;
-    if (fn_800b07f4(o) && o->x4->xc4 != 0 && o->x4->xc4 != 0x38) return 0;
+    if (FUN_800b07f4(o) && o->x4->xc4 != 0 && o->x4->xc4 != 0x38) return 0;
     if (o->x4->xc4 == 7) {
         if (o->x10 != 0x9d || fn_80206100(&sda_m6630) < 0.75f) return fn_800b09cc(o);
         return 0;

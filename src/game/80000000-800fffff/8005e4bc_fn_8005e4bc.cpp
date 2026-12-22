@@ -36,7 +36,7 @@ extern "C" {
 u8 fn_8005eb14(World *, const V4 *, V4 *, V4 *, V4 *, f32, f32);
 u8 fn_8005e780(World *, const V4 *, V4 *, V4 *, u8 *, u8 *, V4 *, f32, f32);
 u8 fn_800b71c4(World *, V4 *, int, f32);
-void Activities_StartStandAirborne(Moves *, const V4 *);
+void fn_80022b5c(Moves *, const V4 *);
 }
 extern "C" u8 fn_8005e4bc(World *w, f32 h, Fighter *f, const V4 *at, V4 *pos, V4 *out) {
     u8 got;
@@ -74,7 +74,7 @@ extern "C" u8 fn_8005e4bc(World *w, f32 h, Fighter *f, const V4 *at, V4 *pos, V4
                 m->airborne = 1;
                 m->falling = 1;
                 m->landing = 1;
-                Activities_StartStandAirborne(m, at);
+                fn_80022b5c(m, at);
             }
             if (!got) {
                 got = 1;

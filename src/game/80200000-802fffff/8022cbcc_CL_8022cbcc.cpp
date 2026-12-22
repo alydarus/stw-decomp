@@ -10,22 +10,32 @@ void fn_8018109c(char *);
 void fn_8021320c(char *, int, int);
 void fn_80213304(char *, int);
 }
-extern "C" void fn_8022cbcc(char *t) {
+struct T_8022cbcc {
+    char p0[0x74];
+    int x74;    /* id in the pool at r13-0x69c0 +0x188 (80213198 hands these out), -1: none */
+    int x78;    /* the same */
+    char p7c[4];
+    int x80;    /* index into the table at D_8038D280 */
+    u8 x84;
+    char p85[0xc8 - 0x85];
+    char xc8[4];    /* handle stopped with 8018109c */
+};
+extern "C" void fn_8022cbcc(T_8022cbcc *t) {
     int h;
     E *e;
-    fn_8018109c(t + 200);
-    h = *(int *)(t + 0x78);
+    fn_8018109c(t->xc8);
+    h = t->x78;
     if (h != -1) {
         fn_80213304(sda13_m69c0 + 392, h);
-        *(int *)(t + 0x78) = -1;
+        t->x78 = -1;
     }
-    h = *(int *)(t + 0x74);
+    h = t->x74;
     if (h != -1) {
         fn_8021320c(sda13_m69c0 + 392, h, 1);
-        *(int *)(t + 0x74) = -1;
+        t->x74 = -1;
     }
-    if (*(u8 *)(t + 0x84)) {
-        e = &(*(E **)D_8038D280)[*(int *)(t + 0x80)];
+    if (t->x84) {
+        e = &(*(E **)D_8038D280)[t->x80];
         e->b54 = 0;
         e->b55 = 0;
         if (e->obj) {

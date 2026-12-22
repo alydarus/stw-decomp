@@ -5,7 +5,7 @@ struct G { char p0[0x1ac]; int b; char p1[0xa4]; int a; };
 struct O { char p0[0xe8]; int pa; int pb; char p1[0x663]; u8 pad:4; u8 f:1; u8 q:3;
  u16 h754,h756,h758,h75a,h75c,h75e,h760,h762,h764,h766,h768,h76a,h76c,h76e,h770,h772; };
 extern G *g;
-void fn_802553f4(O *o) {
+extern "C" void fn_802553f4(O *o) {
     int a = g->a;
     int b = g->b;
     if (a != o->pa) {

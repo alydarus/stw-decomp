@@ -84,9 +84,9 @@ inline u8 OutsideHullHeight(f32 y, const Vec3 *d, const HullBounds *b, f32 r) {
 }
 
 // 800b71bc: li r3, 0; blr
-int fn_800b71bc(const void *hull);
+extern "C" int fn_800b71bc(const void *hull);
 
-int fn_80085a68(const HullSet *set, const Vec3 *p, const Vec3 *d, int list, f32 r)
+extern "C" int fn_80085a68(const HullSet *set, const Vec3 *p, const Vec3 *d, int list, f32 r)
 {
   const Hull *hulls;
   const HullBounds *bounds;

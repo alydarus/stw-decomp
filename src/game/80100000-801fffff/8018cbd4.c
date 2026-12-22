@@ -18,12 +18,12 @@ extern void *sda_m7538;
 extern u8 fn_8005ffbc(void *, V4 *, V4 *, int, int, f32);
 extern void fn_8018cee0(A *, E *);
 extern double fn_802d1ea0(double, double);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 static inline void roty(V4 *v, f32 a) {
     f32 x = v->x;
-    f32 c = fn_802d17a8(a);
-    f32 s = fn_802d1d10(a);
+    f32 c = cos(a);
+    f32 s = sin(a);
     v->x = v->x * c + v->z * s;
     v->z = x * -s + v->z * c;
 }

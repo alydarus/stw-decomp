@@ -1,85 +1,14 @@
-/* 80201748 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80201748; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80337680 identifies plasma.cpp. 80200cf8 places the sound link at +0x73c.
-   80200dbc passes the +0x74c object position (+0x14) to 8018072c for the looping sound.
-   Pattern at +0x338. 802034b4 initializes eight bolts. 80201988 passes the same pattern to 8020352c. */
+/* 80201748 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80201748 */
 //CPP
-/* GC 801ee68c reserves eight slots with 8020192c. 801ef498 calls 80201988
-   to connect adjacent targets. 80201998..802019b4 use the slot without a bounds check. */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Link;
-struct Stream {
-    u32 references;
-    char p4[0x74];
-    Link *link;
-    char p7c[6];
-    u16 active;
-    u32 id;
-};
-extern "C" u8 fn_80264810(Stream *);
-struct Link {
-    u32 id;
-    u32 kind;    /* 0: none */
-    u8 started : 1;
-    Stream **stream;
-    /* same body as in 8002a824 */
-    u8 IsAlive() {
-        u8 alive;
-        if (!started) {
-            alive = 0;
-        } else if (stream) {
-            Stream *s = *stream;
-            u32 i = id;
-            alive = 0;
-            if (this == s->link && i == s->id && (s->active || (s->references && fn_80264810(s)))) alive = 1;
-        } else {
-            alive = 0;
-        }
-        return alive;
-    }
-};
-extern "C" void fn_8018109c(Link *);    /* stops it */
+#include "match/plasma.h"
 struct Character;
-struct Bolt { char p0[0x50]; Bits flags; char p51[3]; };
-struct Pattern { virtual void v08(); };
-/* the patterns of a plasma effect, in the order of its constructor 801ffee8; named after their offsets */
-struct Pattern_2b8 : Pattern { int x4[2]; };
-struct Pattern_2c4 : Pattern { int x4[3]; };
-struct Pattern_2d4 : Pattern { int x4[10]; };
-struct Pattern_300 : Pattern { int x4[9]; };
-struct Pattern_328 : Pattern {};
-struct Pattern_32c : Pattern { int x4[2]; };
-struct Pattern_338 : Pattern {};
-struct Plasma {
-    int x0[4];
-    int kind;
-    Bolt bolt[8];
-    u8 count;
-    Pattern_2b8 x2b8;
-    Pattern_2c4 x2c4;
-    Pattern_2d4 x2d4;
-    Pattern_300 x300;
-    Pattern_328 x328;
-    Pattern_32c x32c;
-    Pattern_338 linkPattern;
-    char p33c[0x3fc];
-    Pattern *pattern;    /* the one in use */
-    Link sound;
-    void *soundSource;
-    void StopSound() {
-        if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
-        soundSource = 0;
-    }
-};
 extern "C" void fn_802034b4(Pattern_338 *, Bolt *);
 extern "C" void fn_80201748(Plasma *p) {
     p->StopSound();
     p->kind = 6;
-    p->pattern = &p->linkPattern;
-    fn_802034b4(&p->linkPattern, p->bolt);
+    p->pattern = &p->pattern6;
+    fn_802034b4(&p->pattern6, p->bolt);
     p->count = 8;
 }

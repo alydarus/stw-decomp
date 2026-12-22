@@ -1,30 +1,26 @@
-/* FUN_8020e994 @ 8020e994  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8020e748 allocates +8 (0x48 per entry) and +0xc (pointers) using +4.
-   8020eb58 removes from the active prefix counted at +5. Spark as in 8020ecf8.
-   GC 8020e748 passes +0x10 to 80199fd4 and then to 8020ec04 as the particle pool.
-   GC 802c2f6c is __destroy_new_array (NMWException.cp). */
-typedef struct {
-    char pad0[8];
-    void *items;
-    void **entries;
-    char pool[0x1c];
-} S8020e748;
-
-void fn_8020efb4(void *, int);
-/* GC 802c2fb0..802c2fbc call the destructor with the element and -1.
-   DTORCALL_COMPLETE in MWCPlusLib.h uses an int argument. */
-void __destroy_new_array(void *, void (*)(void *, int));
-void fn_80268d78(void *);
-void fn_80199f24(void *);
-
-void fn_8020e994(S8020e748 *p) {
-    if (p->items) {
-        __destroy_new_array(p->items, fn_8020efb4);
-        p->items = 0;
+/* FUN_8020e994 @ 8020e994  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+#include "match/ptrpool.h"
+typedef struct S8020e994 {
+    PtrPool pool;
+    char x10[4];
+} S8020e994;
+extern char D_8020EFB4[];
+s32 fn_80268d78(void *);    /* heap free */
+s32 fn_802c2f6c(void *, void *);    /* __destroy_new_array */
+M2C_UNK fn_80199f24(char *);
+void fn_8020e994(S8020e994 *self) {
+    void *p;
+    void **q;
+    p = self->pool.blocks;
+    if (p != NULL) {
+        fn_802c2f6c(p, D_8020EFB4);
+        self->pool.blocks = NULL;
     }
-    if (p->entries) {
-        fn_80268d78(p->entries);
-        p->entries = 0;
+    q = self->pool.items;
+    if (q != NULL) {
+        fn_80268d78(q);
+        self->pool.items = NULL;
     }
-    fn_80199f24(p->pool);
+    fn_80199f24(self->x10);
 }

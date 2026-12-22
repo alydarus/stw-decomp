@@ -2,7 +2,7 @@
 typedef unsigned char u8;
 struct VF { virtual u8 s0(); virtual u8 s1(); virtual u8 s2(); virtual u8 s3(); virtual u8 s4(); virtual u8 s5(); virtual u8 s6();
  virtual u8 s7(); virtual u8 s8(float); };
-int fn_802579cc(char *arg0) {
+extern "C" int fn_802579cc(char *arg0) {
     VF *t = *(VF **)(*(char **)(*(char **)(arg0 + 0x30) + 0x20) + 0x58);
     if (t->s8(0.01f) != 0) return 1;
     char *t2 = *(char **)(*(char **)(*(char **)(*(char **)(arg0 + 0x30) + 0x20) + 0x58) + 0x20);
