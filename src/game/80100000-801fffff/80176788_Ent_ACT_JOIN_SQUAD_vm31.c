@@ -1,24 +1,26 @@
 /* Ent_MASTER_vm31 @ 80176788  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/entity_base.h"
 extern char D_8032CDFC[];
 extern char D_80316CF0[];
-M2C_UNK fn_80177bb8(char *);
-M2C_UNK fn_80268d78(char *);
-
-char *fn_80176788(char *arg0, s16 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8032CDFC);
-        if ((arg0 + 0x1C) != 0) {
-            fn_80177bb8(arg0 + 0x1C);
+/* destructor of ACT_JOIN_SQUAD: member at +0x1c (80177bb8), then the base; frees when asked */
+typedef struct JoinSquad { EntBase base; s32 x14; s8 x18; u8 x19[3]; u8 x1c[8]; } JoinSquad;
+void fn_80177bb8(u8 *);
+void fn_80268d78(JoinSquad *);
+JoinSquad *fn_80176788(JoinSquad *e, s16 del) {
+    if (e != NULL) {
+        e->base.vtbl = D_8032CDFC;
+        if (e->x1c != 0) {
+            fn_80177bb8(e->x1c);
         }
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-            M2C_FIELD(arg0, s32 *, 8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        if (e != NULL) {
+            e->base.vtbl = D_80316CF0;
+            e->base.x8 = 0;
+            e->base.xc = 0;
         }
-        if (arg1 > 0) {
-            fn_80268d78(arg0);
+        if (del > 0) {
+            fn_80268d78(e);
         }
     }
-    return arg0;
+    return e;
 }

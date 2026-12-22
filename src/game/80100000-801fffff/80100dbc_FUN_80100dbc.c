@@ -1,5 +1,8 @@
 /* FUN_80100dbc @ 80100dbc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_80100dbc(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 4) + (arg1 * 8);
+/* address of element i of a container's 8-byte elements (data at +4; used by its destructor) */
+typedef struct Elem8 { u8 x0[8]; } Elem8;
+typedef struct Cont8 { u8 x0[4]; Elem8 *data; } Cont8;
+Elem8 *fn_80100dbc(Cont8 *c, s32 i) {
+    return &c->data[i];
 }

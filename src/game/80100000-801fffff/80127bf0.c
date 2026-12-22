@@ -1,4 +1,7 @@
 /* 80127bf0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80127bf0 */
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -17,14 +20,14 @@ typedef struct F8
 typedef struct Q
 {
   char p0[0x73];
-  u8 x73;
+  u8 ideal_min_attackers;
 } Q;
 typedef struct T
 {
   char p0[0x254];
   int x254;
   char p258[0x310 - 0x258];
-  Q *x310;
+  Q *stats;
   char p314[0x320 - 0x314];
   float x320;
   char p324[0x430 - 0x324];
@@ -46,7 +49,7 @@ typedef struct S3
 typedef struct A
 {
   char p0[0x310];
-  S3 x310;
+  S3 stats;
   char p324[0x588 - 0x324];
   T **x588;
   char p58c[4];
@@ -64,15 +67,15 @@ typedef struct B
   char p0[0x108];
   C *x108;
   char p10c[0x118 - 0x10c];
-  float x118;
-  int x11c;
+  float frame_time;
+  int melee_flag;
 } B;
 typedef struct O
 {
   char p0[0x24];
   A *x24;
-  B *x28;
-  T *x2c;
+  B *control;
+  T *host;
   char p30[0x74 - 0x30];
   F8 x74;
   char p75[0xa4 - 0x75];
@@ -110,7 +113,7 @@ void fn_80127bf0(O *o, u8 flag)
     int bi;
     int bestv;
     int j;
-    if (a->x310.x0->x79.a1) {
+    if (a->stats.x0->x79.a1) {
         for (i = 0; i < a->x598; i++) {
             t = a->x588[i];
             if (t->x254 == 0x20) {
@@ -120,33 +123,33 @@ void fn_80127bf0(O *o, u8 flag)
             }
         }
     }
-    if ((flag || !o->x2c || o->xc0 < D_80360434[0] - sda2_m6240) && a->x598 != 0) {
+    if ((flag || !o->host || o->xc0 < D_80360434[0] - sda2_m6240) && a->x598 != 0) {
         m = a->x588[0];
-        if (m != o->x2c && fn_8012b0ac(o, m, sda2_m6288)) {
-            if (!o->x2c) {
+        if (m != o->host && fn_8012b0ac(o, m, sda2_m6288)) {
+            if (!o->host) {
                 fn_80125968(o, m, 1, o->x24->x590[0]);
-            } else if (o->x24->x590[0] < 1.25f * (1.25f * o->x24->x310.x10) && fn_8003aee0(o->x24, m, sda2_m6238)) {
+            } else if (o->x24->x590[0] < 1.25f * (1.25f * o->x24->stats.x10) && fn_8003aee0(o->x24, m, sda2_m6238)) {
                 fn_80125968(o, m, 1, o->x24->x590[0]);
                 return;
             }
         }
     }
-    o->xbc = o->xbc - o->x28->x118;
+    o->xbc = o->xbc - o->control->frame_time;
     if (!flag && !o->x74.a1) return;
-    if (o->x2c && !(o->xbc < sda2_m6298) && !o->x28->x108->x66.a0) return;
+    if (o->host && !(o->xbc < sda2_m6298) && !o->control->x108->x66.a0) return;
     {
         float r = fn_80206100(&sda_m6630);
         o->xbc = sda2_m628c + sda2_m628c * r;
     }
-    if (!flag && o->x28->x11c == 1) return;
+    if (!flag && o->control->melee_flag == 1) return;
     if (!flag) {
-        T *c = o->x2c;
+        T *c = o->host;
         if (!c) return;
         if (!c->x430.a0) return;
-        if (fn_800a1884(&o->x24->x310, c)) return;
+        if (fn_800a1884(&o->x24->stats, c)) return;
     }
-    best = fn_80127f40(&o->x24->x310, o->xc6);
-    if (best && best != o->x2c && fn_8012b0ac(o, best, sda2_m6288)) {
+    best = fn_80127f40(&o->x24->stats, o->xc6);
+    if (best && best != o->host && fn_8012b0ac(o, best, sda2_m6288)) {
         fn_80125968(o, best, 1, best->x320);
         return;
     }
@@ -155,8 +158,8 @@ void fn_80127bf0(O *o, u8 flag)
     n = o->x24->x598;
     for (j = 0; j < n; j++) {
         t = o->x24->x588[j];
-        if (t != o->x2c && fn_8012b0ac(o, t, sda2_m6288)) {
-            int v = t->x310->x73 - t->x434;
+        if (t != o->host && fn_8012b0ac(o, t, sda2_m6288)) {
+            int v = t->stats->ideal_min_attackers - t->x434;
             if (v > bestv) {
                 bi = j;
                 pick = t;

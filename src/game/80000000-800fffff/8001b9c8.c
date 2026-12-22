@@ -20,7 +20,7 @@ typedef struct A {
 typedef struct O { char p0[4]; A *x4; } O;
 extern FrameTime D_80360434;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 /* 0.05 is the length of one animation frame */
 static inline f32 seconds(int frames) { return 0.05f * frames; }
 static inline void play(A *a, int s, f32 t, f32 r, u8 loop)
@@ -36,7 +36,7 @@ static inline void play(A *a, int s, f32 t, f32 r, u8 loop)
         a->x1a8 = a->x194 + 2;
         a->x1a4 = seconds(a->x1a8) - a->x1a0;
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 void fn_8001b9c8(O *o, int st, int s, u8 c)
 {

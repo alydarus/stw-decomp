@@ -3,7 +3,7 @@
  * 2 pi), writes p + r and p - r (p from the screen origin D_8038d1b4 +0x14/+0x16, +60) into the next two pool slots
  * (life word x8 << 16 | xc, flag x10 and x10 + 0x80), steps x10, formats minutes:seconds of x14->x24 (minutes capped
  * at 99), picks the colour (red flash, x55 orange, else grey; alpha 128 * the global fade +0x1c60), frees the old text
- * (FUN_800765fc) and draws the new one (FUN_80077eb8).
+ * (fn_800765fc) and draws the new one (FUN_80077eb8).
  * Evidence:
  *  - Strip {x0 block table, x4 first vertex} is the 8-byte vertex range every HUD component starts with: the init
  *    800c8fe0 writes both words, the release 800c9710 (Xbox 0x1921a0) walks the pair, and 800bf6c4 holds a second one
@@ -51,7 +51,7 @@ extern D2 D_80361bf8;
 extern char D_802f6288[];
 extern Gm *D_8047877c;
 int sprintf(char *s, const char *format, ...);
-void FUN_800765fc(D2 *, int, int);
+void fn_800765fc(D2 *, int, int);
 int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 void FUN_800c911c(O *o);
 }
@@ -99,6 +99,6 @@ void FUN_800c911c(O *o) {
     } else {
         col.set(0x80, 0x80, 0x80, D_8047877c->x1c60);
     }
-    FUN_800765fc(&D_80361bf8, o->x18, 0);
+    fn_800765fc(&D_80361bf8, o->x18, 0);
     o->x18 = FUN_80077eb8(D_80361bf8.xc, buf, &tp, &sz, &col, 0, 2, 16.0f, 0.0f);
 }

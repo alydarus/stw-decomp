@@ -52,7 +52,7 @@ struct O {
 static inline void SetC(O *o, int r, int g, int b, int al) { o->x48 = r; o->x49 = g; o->x4a = b; o->x4b = al; }
 extern "C" f32 sda_m7f28;
 extern "C" double fn_802d1ea0(double, double);
-extern "C" void fn_8020bba0(void *, int);
+extern "C" void FUN_8020bba0(void *, int);
 extern "C" void fn_8020bd9c(void *, V4 *);
 extern "C" void fn_8020bebc(void *, V4 *);
 extern "C" void fn_8020bc78(void *, V4 *);
@@ -66,7 +66,7 @@ extern "C" void fn_8006521c(O *o, const A *a) {
     o->x14 = fn_802d1ea0(o->x4.x, o->x4.z);
     o->x18 = V4(a->x20, a->x21, a->x22, 0.0f);
     SetC(o, a->x26, a->x27, a->x28, a->x29);
-    fn_8020bba0(o->x0, 0);
+    FUN_8020bba0(o->x0, 0);
     fn_8020bd9c(o->x0, &d);
     fn_8020bebc(o->x0, &o->x18);
     fn_8020bc78(o->x0, &o->x4);
@@ -78,7 +78,7 @@ extern "C" void fn_8006521c(O *o, const A *a) {
     }
     {
         V4 z(0.0f, 0.0f, 0.0f, 1e10f);
-        fn_8020bba0(o->x3c, 0);
+        FUN_8020bba0(o->x3c, 0);
         fn_8020bd9c(o->x3c, &d);
         fn_8020bebc(o->x3c, &z);
         fn_8020bc78(o->x3c, &o->x4);
@@ -86,7 +86,7 @@ extern "C" void fn_8006521c(O *o, const A *a) {
     {
         V4 u(1.0f, 0.0f, 0.0f);
         V4 w(0.0f, 0.0f, 0.0f, 0.0f);
-        fn_8020bba0(o->x44, 0);
+        FUN_8020bba0(o->x44, 0);
         fn_8020bd9c(o->x44, &u);
         fn_8020bebc(o->x44, &w);
         fn_8020bc78(o->x44, &o->x4);

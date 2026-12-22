@@ -37,7 +37,7 @@ typedef struct Fall {
 } Fall;
 
 void fn_8007b3ec(Playback *t);
-void fn_800abb38(Playback *t, Playback *from);
+void FUN_800abb38(Playback *t, Playback *from);
 
 static inline void set_anim(Ch *c, int id)
 {
@@ -52,7 +52,7 @@ static inline void set_anim(Ch *c, int id)
     c->playback.next_frame = c->playback.start_frame + 2;
     next_time = 0.05f * (f32)c->playback.next_frame;
     c->playback.anim_frac = next_time - c->playback.anim_pos;
-    fn_800abb38(&c->playback, &c->playback);
+    FUN_800abb38(&c->playback, &c->playback);
 }
 
 void fn_800b2230(Fall *f)

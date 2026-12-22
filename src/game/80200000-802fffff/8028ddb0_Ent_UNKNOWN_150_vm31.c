@@ -1,21 +1,32 @@
 /* Ent_UNKNOWN_150_vm31 @ 8028ddb0  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Deleting destructor of entity type 150 (vtable 803402A0): its own vtable, then the base Entity destructor (vtable 80316cf0,
+   clears x8 and xc, as the C++ ~Entity in 8028d758) inlined with its own null test; freed (80268d78) when del > 0. */
 #include "match/ctx.h"
-extern char D_803402A0[];
-extern char D_80316CF0[];
-M2C_UNK fn_80268d78(char *);
 
-char *fn_8028ddb0(char *arg0, s16 arg1) {
+typedef struct Entity {
+    const void *vtbl;
+    u16 x4, x6;
+    void *x8, *xc;
+} Entity;
+extern const char D_803402A0[];
+extern const char D_80316CF0[];
+void fn_80268d78(void *);
 
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_803402A0);
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-            M2C_FIELD(arg0, s32 *, 8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        }
-        if (arg1 > 0) {
-            fn_80268d78(arg0);
+static inline void Entity_destroy(Entity *e) {
+    if (e != NULL) {
+        e->vtbl = D_80316CF0;
+        e->x8 = NULL;
+        e->xc = NULL;
+    }
+}
+
+Entity *fn_8028ddb0(Entity *e, s16 del) {
+    if (e != NULL) {
+        e->vtbl = D_803402A0;
+        Entity_destroy(e);
+        if (del > 0) {
+            fn_80268d78(e);
         }
     }
-    return arg0;
+    return e;
 }

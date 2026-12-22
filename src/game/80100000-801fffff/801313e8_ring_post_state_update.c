@@ -1,32 +1,38 @@
 /* ring_post_state_update @ 801313e8  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* a combat module: +0x28 control (the combat manager, message ring at +8, class id of its character at +0x100 per
+ * the AI modules spec), +0x2c host (state30c of character_generated.h) */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 extern char D_802FB158[];
-struct B4c { char pad[0x4c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct B30c { char pad[0x30c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_801313e8(char *p, u8 flag) {
-    char *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
-    ((struct B4c *)p)->a0 = 0;
-    ((struct B4c *)p)->a2 = 0;
+typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x100 - 0xe0]; s32 class_id; } Mgr;
+typedef struct Host { char p0[0x30c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } Host;
+typedef struct Module {
+    char p0[0x28]; Mgr *control; Host *host; char p30[0x38 - 0x30]; s16 x38; char p3a[0x48 - 0x3a]; f32 x48;
+    u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; u8 x4d; u8 x4e;
+} Module;
+void fn_801313e8(Module *p, u8 flag) {
+    Mgr *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
+    p->a0 = 0;
+    p->a2 = 0;
     if (flag) {
-        c = *(char **)(p + 0x28);
-        r_ = (struct Ring *)(c + 8);
-        RING_POST(c, 0x100, D_802FB158 + 0x172, s)
+        c = p->control;
+        r_ = &c->ring;
+        RING_POST_R(0x100, D_802FB158 + 0x172, s)
         *(s32 *)s = 0;
-        *(s32 *)((char *)s + 4) = *(s32 *)(*(char **)(p + 0x28) + 0x100);
+        s->sender = p->control->class_id;
         s->flag = 1;
     }
-    if (*(f32 *)(p + 0x48) > 0.0f) {
-        *(s16 *)(p + 0x38) = 0;
-        *(u8 *)(p + 0x4e) = 3;
-    } else if (!((struct B4c *)p)->a0) {
-        *(s16 *)(p + 0x38) = 0;
-        *(u8 *)(p + 0x4e) = 0;
-    } else if (((struct B30c *)*(char **)(p + 0x2c))->a2) {
-        *(s16 *)(p + 0x38) = 0x1f;
-        *(u8 *)(p + 0x4e) = 2;
+    if (p->x48 > 0.0f) {
+        p->x38 = 0;
+        p->x4e = 3;
+    } else if (!p->a0) {
+        p->x38 = 0;
+        p->x4e = 0;
+    } else if (p->host->a2) {
+        p->x38 = 0x1f;
+        p->x4e = 2;
     } else {
-        *(s16 *)(p + 0x38) = 0;
-        *(u8 *)(p + 0x4e) = 1;
+        p->x38 = 0;
+        p->x4e = 1;
     }
 }

@@ -1,15 +1,31 @@
 /* FUN_801465ec @ 801465ec  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8016bbf8(s32);
+#include "match/ai_character.h"
+/* 0x20-byte slot of the table walked by 801463f0: a character, a use count at +0xc */
+typedef struct CharSlot {
+    AIChar *c;
+    u8 x4[4];
+    s32 x8;
+    u16 xc;
+    s16 xe;
+    s8 x10;
+    s8 x11;
+    s16 x12;
+    s16 x14;
+    u8 x16[2];
+    s32 x18;
+    u8 x1c[4];
+} CharSlot;
+void fn_8016bbf8(u8 *);
 
-void fn_801465ec(char *arg0, char *arg1) {
-    if ((u16) M2C_FIELD(arg0, u16 *, 0xC) == 0) {
-        M2C_FIELD(arg1, s32 *, 0x520) = 0;
-        M2C_FIELD(arg1, s32 *, 0x51C) = 0;
+void fn_801465ec(CharSlot *s, AIChar *c) {
+    if (s->xc == 0) {
+        c->x520 = 0;
+        c->x51c = 0;
         return;
     }
-    fn_8016bbf8(M2C_FIELD(arg0, s32 *, 0) + 0x524);
-    M2C_FIELD(arg1, s32 *, 0x520) = 0;
-    M2C_FIELD(arg1, s32 *, 0x51C) = 0;
-    M2C_FIELD(arg0, u16 *, 0xC) = (u16) (M2C_FIELD(arg0, u16 *, 0xC) - 1);
+    fn_8016bbf8(s->c->x524);
+    c->x520 = 0;
+    c->x51c = 0;
+    s->xc = s->xc - 1;
 }

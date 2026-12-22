@@ -7,7 +7,7 @@ typedef unsigned int u32;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } F8;
 typedef struct { char p0[0x14]; V4 x14; char p24[0x320 - 0x24]; float x320; } A;
-typedef struct { char p0[0x24c]; F8 x24c; } G;
+typedef struct { char p0[0x24c]; F8 activity_flags; } G;
 typedef struct { char p0[0xfc]; G *xfc; } H;
 typedef struct O {
     char p0[0x28];
@@ -57,7 +57,7 @@ void fn_8023fbc0(O *o, void *p) {
     if (ok) {
         u8 t = 1;
         G *g = o->x28->xfc;
-        if (!g->x24c.b2 && !g->x24c.b1) t = 0;
+        if (!g->activity_flags.b2 && !g->activity_flags.b1) t = 0;
         if (!t) ok = 0;
     }
     if (ok) fn_802408e4(o, &a18, &a8, &a28, r3c, r2c, p);

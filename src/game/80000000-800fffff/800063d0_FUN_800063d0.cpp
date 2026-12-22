@@ -11,16 +11,16 @@ struct RenderMode { int viTVmode; u16 fbWidth, efbHeight, xfbHeight, viXOrigin, 
 extern "C" RenderMode *sda13_m7ff8;
 extern "C" f32 sda13_m654c;
 extern "C" int sda13_m7904;
-extern "C" u32 fn_802a3704();    /* VIGetNextField */
-extern "C" void fn_802b794c(u16 token);    /* GXSetDrawSync */
-extern "C" void fn_802bb7b8(f32 left, f32 top, f32 width, f32 height, f32 nearZ, f32 farZ, u32 field);    /* GXSetViewportJitter */
-extern "C" void fn_802bc270();    /* GXClearGPMetric */
+extern "C" u32 VIGetNextField();    /* VIGetNextField */
+extern "C" void GXSetDrawSync(u16 token);    /* GXSetDrawSync */
+extern "C" void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 nearZ, f32 farZ, u32 field);    /* GXSetViewportJitter */
+extern "C" void GXClearGPMetric();    /* GXClearGPMetric */
 extern "C" void fn_800063d0() {
     if (sda13_m7904) {
-        fn_802b794c(0xfeeb);
-        fn_802bc270();
+        GXSetDrawSync(0xfeeb);
+        GXClearGPMetric();
     }
     RenderMode *rm = sda13_m7ff8;
-    if (rm->field_rendering) fn_802bb7b8(0.0f, 0.0f, rm->fbWidth, rm->efbHeight, 0.0f, 1.0f, fn_802a3704());
+    if (rm->field_rendering) GXSetViewportJitter(0.0f, 0.0f, rm->fbWidth, rm->efbHeight, 0.0f, 1.0f, VIGetNextField());
     sda13_m654c = 0.0f;
 }

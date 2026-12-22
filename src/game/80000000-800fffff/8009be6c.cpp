@@ -79,9 +79,9 @@ u32 n;
 };
 extern char D_8031baa8[];
 extern char D_80359ce0[];
-extern "C" char *fn_802cd314(char *, const char *);
-extern "C" char *fn_802cd2a4(char *, const char *);
-extern "C" int fn_802d2188(const char *, const char *);
+extern "C" char *strcpy(char *, const char *);
+extern "C" char *strcat(char *, const char *);
+extern "C" int stricmp(const char *, const char *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void CopyBytes(void *, const void *, u32);
 extern "C" void fn_8000bbc8(F *);
@@ -112,9 +112,9 @@ extern "C" int fn_8009be6c(O *o, char *name) {
     char *p, *q;
     E *e;
     best = 0xffff;
-    fn_802cd314(dir, "data\\particles\\");
-    fn_802cd314(p1, dir);
-    fn_802cd2a4(p1, "base_effect_materials.txt");
+    strcpy(dir, "data\\particles\\");
+    strcpy(p1, dir);
+    strcat(p1, "base_effect_materials.txt");
     V v1;
     n1 = 0;
     F s1;
@@ -155,8 +155,8 @@ extern "C" int fn_8009be6c(O *o, char *name) {
             }
         }
     }
-    fn_802cd314(p2, name);
-    fn_802cd2a4(p2, "texture_requirements.txt");
+    strcpy(p2, name);
+    strcat(p2, "texture_requirements.txt");
     F s2;
     s2.Open(Str(p2).c());
     V v2;
@@ -189,7 +189,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
                     dup = 0;
                     *q = 0;
                     for (k = 0; k < n1; k++) {
-                        if (fn_802d2188(p, v1.d[k]) == 0) {
+                        if (stricmp(p, v1.d[k]) == 0) {
                             dup = 1;
                             break;
                         }
@@ -211,8 +211,8 @@ extern "C" int fn_8009be6c(O *o, char *name) {
             }
         }
     }
-    fn_802cd314(p3, name);
-    fn_802cd2a4(p3, "additional_sample_materials.txt");
+    strcpy(p3, name);
+    strcat(p3, "additional_sample_materials.txt");
     V v3;
     int n3 = 0;
     F s3;
@@ -245,7 +245,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
                     dup = 0;
                     *q = 0;
                     for (k = 0; k < n1; k++) {
-                        if (fn_802d2188(p, v1.d[k]) == 0) {
+                        if (stricmp(p, v1.d[k]) == 0) {
                             dup = 1;
                             break;
                         }

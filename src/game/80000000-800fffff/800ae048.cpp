@@ -63,7 +63,7 @@ struct Base_8031c1b8 : Root {
     virtual ~Base_8031c1b8();
 };
 struct D_8031c17c : Base_8031c1b8 { D_8031c17c(A *a, A *other, u8 flag); virtual ~D_8031c17c(); };
-extern void fn_8007b3ec(void *);
+extern "C" void fn_8007b3ec(void *);
 extern void fn_800abb38(void *, void *);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
@@ -82,10 +82,10 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
     }
     fn_800abb38(a->xe0, a->xe0);
 }
-extern void fn_8004b000(A *, A *);
+extern "C" void fn_8004b000(A *, A *);
 extern void fn_8001e704(O *, V3 *);
-extern void fn_800404ac(A *);
-extern float fn_80206100(void *);
+extern "C" void fn_800404ac(A *);
+extern "C" float fn_80206100(void *);
 extern int sda_m6630;
 extern float sda_m7528;
 /* the original reads the byte again for the clear (second lbz 0x234 at 0x800ae1c0): const-pointer accessor */

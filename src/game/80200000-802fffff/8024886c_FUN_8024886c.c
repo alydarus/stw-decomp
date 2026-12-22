@@ -1,7 +1,11 @@
 /* FUN_8024886c @ 8024886c  EXACT with GC/2.7 -O4,s (variant ints-noproto+revdecl) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8024886c {
+    char p0[0x8];
+    s32  x8;
+} S8024886c;
 s32 fn_800808b8();
-void fn_8024886c(s32 arg0) {
+void fn_8024886c(S8024886c *arg0) {
     s32 temp_r3;
     s32 var_r31;
     s32 var_r30;
@@ -11,7 +15,7 @@ void fn_8024886c(s32 arg0) {
     var_r30 = 0;
     var_r31 = 0;
     do {
-        temp_r3 = M2C_FIELD(arg0, s32 *, 8) + var_r31;
+        temp_r3 = arg0->x8 + var_r31;
         if (M2C_FIELD(temp_r3, f32 *, 0x5C) > temp_f31) {
             fn_800808b8(temp_r3, (s32) (temp_r3 + 0xC));
         }

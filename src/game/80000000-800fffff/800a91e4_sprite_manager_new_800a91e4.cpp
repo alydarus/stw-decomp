@@ -15,7 +15,7 @@ struct Sheet { char x0[16][16]; char x100[16][4]; char p140[0x40]; char x180[16]
 extern "C" void fn_80220b74(Sheet *, int);
 extern "C" void fn_80220b94(Sheet *);
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" void fn_802c3060(void *, void (*)(), void (*)(), u32, u32);
+extern "C" void __construct_array(void *, void (*)(), void (*)(), u32, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f5710
    (a pointer table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -29,9 +29,9 @@ struct O { int x0; u32 count; u32 most; Sheet *sheet[1]; };
 static inline Sheet *NewSheet() {
     Sheet *s = (Sheet *)fn_80268b30(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
     if (s) {
-        fn_802c3060(s->x0, fn_800a96e8, 0, 16, 16);
-        fn_802c3060(s->x100, fn_800a96cc, fn_80078a4c, 4, 16);
-        fn_802c3060(s->x180, fn_800a96c0, fn_800a9684, 1, 16);
+        __construct_array(s->x0, fn_800a96e8, 0, 16, 16);
+        __construct_array(s->x100, fn_800a96cc, fn_80078a4c, 4, 16);
+        __construct_array(s->x180, fn_800a96c0, fn_800a9684, 1, 16);
         s->x190 = 0x7fffffff;
     }
     return s;

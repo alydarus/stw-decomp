@@ -53,7 +53,7 @@ extern Hud *sda_m7504;
 void fn_800c6568(Timer *);
 u8 fn_800570d0(void *);
 int sprintf(char *, const char *, ...);
-int fn_80077eb8(void *, char *, V4 *, Size *, Color *, int, int, float, float);
+int FUN_80077eb8(void *, char *, V4 *, Size *, Color *, int, int, float, float);
 void fn_800c62b4(Timer *t);
 }
 /* sprites are kept sixteen to a list */
@@ -81,7 +81,7 @@ void fn_800c62b4(Timer *t) {
         if ((u32)left <= 10) setYellow(col, sda_m7504->alpha);
         else setWhite(col, sda_m7504->alpha);
         sprintf(buf, "%d", left);
-        t->width = fn_80077eb8(D_80361bf8.font, buf, &pos, &size, &col, 0, 2, 16.0f, 0.0f);
+        t->width = FUN_80077eb8(D_80361bf8.font, buf, &pos, &size, &col, 0, 2, 16.0f, 0.0f);
     } else {
         list->setTexture(k, -1);
     }
