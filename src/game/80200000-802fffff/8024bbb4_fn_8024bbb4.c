@@ -1,9 +1,4 @@
-/* fn_8024bbb4 @ 8024bbb4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* The object is the module 800e55f4 calls SejanusSpecial (constructor 8024a940). manager is its CombatManager (owner,
-   frame_time, battle_mode_a and battle_mode_b of w6_types.h). hp: the field of the Health at +0x310. stamp: the clock
-   when the charge may not fire. incoming: 801b7a48 passes its target at +0x44 to 80040aac.
-    80040aac adds one and 801b1e84 takes one off, when a projectile takes the
-   character as its target or drops it. */
+/* fn_8024bbb4 @ 8024bbb4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
 /* AI-generated. fn_8024bbb4: exact clean rewrite.
    Evidence: Activity bits 1/4/11 set before the 80022a8c call = the same set_0812 inline as 8004c384; Ch offsets (power +0xc0, char_type +0xc4, activity +0x24c, stats +0x310) shared with 8004c384/8004669c. */
 /* 801e5bf4..bf8 dereferences the owner at charge+0x2c; 801e5c04/10 and 801e5c90 use its flags at +0x28 and +0x30. */
@@ -29,10 +24,10 @@ typedef struct Ch {
     char p31c[0x5f4 - 0x31c];
     int state;
     char p5f8[0x5fd - 0x5f8];
-    u8 incoming;
+    u8 x5fd;
 } Ch;
-typedef struct Character { char p0[0x24c]; Bits8 activity; } Character;
-typedef struct CombatManager { char p0[0xfc]; Character *owner; char p100[0x118 - 0x100]; f32 frame_time; char p11c[0x134 - 0x11c]; int battle_mode_a; int battle_mode_b; } CombatManager;
+typedef struct Weapon { char p0[0x24c]; Bits8 flags; } Weapon;
+typedef struct Move { char p0[0xfc]; Weapon *weapon; char p100[0x118 - 0x100]; f32 rate; char p11c[0x134 - 0x11c]; int x134; int kind; } Move;
 typedef struct Charge {
     char p0[4];
     f32 charge;
@@ -50,12 +45,12 @@ typedef struct Charge {
 } Charge;
 typedef struct Ctl {
     char p0[0x28];
-    CombatManager *manager;
+    Move *move;
     Ch *owner;
     char p30[0x3c - 0x30];
     Ch *target;
     char p40[0x64 - 0x40];
-    f32 stamp;
+    f32 x64;
     char p68[2];
     u16 limit;
     char p6c[0x70 - 0x6c];
@@ -81,15 +76,15 @@ void fn_8024bbb4(Ctl *o)
 {
     u8 r;
     u8 ok = 1;
-    CombatManager *m = o->manager;
+    Move *m = o->move;
     Ch *p;
-    if (m->battle_mode_b == 8) {
-        o->stamp = 0.0f;
+    if (m->kind == 8) {
+        o->x64 = 0.0f;
         ok = 0;
     } else {
         if (!(o->charge_state.charge > 0.0f)) {
             r = 1;
-            if (o->limit <= o->owner->hp && m->battle_mode_a == 6) r = 0;
+            if (o->limit <= o->owner->hp && m->x134 == 6) r = 0;
             ok = r;
         } else {
             p = o->owner;
@@ -101,15 +96,15 @@ void fn_8024bbb4(Ctl *o)
             if (p->f30c.b40) {
                 o->charge_state.level = 0.0f;
                 ok = 0;
-                o->stamp = D_80360434[0];
+                o->x64 = D_80360434[0];
             }
         } else if (p->f30c.b40) {
             ok = 0;
-            o->stamp = D_80360434[0];
+            o->x64 = D_80360434[0];
         } else if (!ok) {
             Ch *q = o->target;
             if (q && o->charge_state.level >= o->charge_state.need) {
-                if (q->state == 4 || p->incoming) ok = 1;
+                if (q->state == 4 || p->x5fd) ok = 1;
                 else if (q->power && q->power->guard) ok = 1;
             }
         }
@@ -117,9 +112,9 @@ void fn_8024bbb4(Ctl *o)
     r = 0;
     if (ok && o->charge_state.level >= o->charge_state.need) r = 1;
     o->charge_state.fa4.b80 = r;
-    m = o->manager;
-    if (m->battle_mode_b == 3) {
-        o->charge_state.level += m->frame_time;
+    m = o->move;
+    if (m->kind == 3) {
+        o->charge_state.level += m->rate;
         if (o->charge_state.level > o->charge_state.level_max) o->charge_state.level = o->charge_state.level_max;
     }
     fn_801e5bd8(&o->charge_state, o->target);
@@ -129,7 +124,7 @@ void fn_8024bbb4(Ctl *o)
         Bits8 *f;
         r = 1;
         o->f70.b02 = 1;
-        f = &o->manager->owner->activity;
+        f = &o->move->weapon->flags;
         if (!f->b20 && !f->b40) r = 0;
         if (r) {
             Activities_StartImpactInAirFrontOnGround(&o->owner->activity, o->target, 0);

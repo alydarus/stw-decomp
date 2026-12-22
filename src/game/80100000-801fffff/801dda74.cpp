@@ -103,8 +103,8 @@ extern Matrix D_803cc428;
 extern int D_80351b98[];
 extern float sda_m7d14;
 extern "C" {
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_8005ab0c(int *, Matrix *, Matrix *);
 void fn_8005ab3c(int *, int, Matrix *, Matrix *);
 u8 fn_800266b0(void *, Fighter *, Matrix *);
@@ -143,8 +143,8 @@ int fn_801dda74(Swing *s) {
     {
         float x = facing.x;
         float angle = s->owner->heading;
-        float c = (float)fn_802d17a8(angle);
-        float n = (float)fn_802d1d10(angle);
+        float c = (float)cos(angle);
+        float n = (float)sin(angle);
         facing.x = facing.x * c + facing.z * n;
         facing.z = x * -n + facing.z * c;
     }

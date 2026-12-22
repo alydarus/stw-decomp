@@ -54,8 +54,8 @@ extern f32 sda_m7520;
 extern f32 sda_m7fc8;
 extern void *g_player;
 extern float fdt(float *);
-extern double fn_802d1ea0(double, double);
-extern void fn_8001bf00(f32 *, f32 *, f32 *);
+extern "C" double fn_802d1ea0(double, double);
+extern "C" void fn_8001bf00(f32 *, f32 *, f32 *);
 struct Ent {
 char p[8];
 f32 x8;

@@ -14,7 +14,7 @@ extern float sda2_m5050;
 extern void fn_800da704(void);
 extern void fn_801bb8b4(void);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803019b8
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -32,7 +32,7 @@ O *fn_801bbbdc(O *o) {
     o->x8 = 0;
     o->xc = 0;
     n = o->x0;
-    o->xc = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->x0; i++) {
     }
     o->x2c = D_8032f998;
@@ -43,7 +43,7 @@ O *fn_801bbbdc(O *o) {
     o->x20 = 0x28;
     o->x24 = 40.0f;
     o->x28 = 0.0f;
-    o->x10 = fn_802c3214(fn_80268b30(0x28 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
+    o->x10 = __construct_new_array(fn_80268b30(0x28 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
     for (i = 0; i < 0x28; i++) {
         o->x10[i].x60 = 0;
         o->x10[i].x70 = -1;
@@ -66,7 +66,7 @@ O *fn_801bbbdc(O *o) {
     o->x38 = 0;
     o->x3c = 0;
     n = o->x30;
-    o->x3c = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->x3c = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->x30; i++) {
     }
     o->x40 = 0;

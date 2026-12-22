@@ -6,7 +6,7 @@
  * Table 0x80316cf0 supplies slots +0x98 and +0xb0. The repeated +0xb0 call returns
  * the pointer whose +0xc4 field is loaded at 80010a0c. Calls to cos and sin are at
  * 8001096c and 80010978. The call at 80010a34 goes to 8008a36c. At 80010a84,
- * FUN_8004918c receives the float in f1 and calls 8008a36c at 800491c8.
+ * fn_8004918c receives the float in f1 and calls 8008a36c at 800491c8.
  * The callees use +0xb8 and +0xd0 of the record at object+0xe0.
  * ORIGINAL READS UNSET VALUE. At 800109c4, f31 supplies probe.w without an earlier
  * definition. On switch paths that leave next unset, 80010bcc or 80010ca8 stores r29.
@@ -81,13 +81,13 @@ struct T_4 {
 extern "C" {
 extern void *sda_m7538;
 void fn_8007b3ec(S_e0 *a);
-void fun_800abb38(S_e0 *a, S_e0 *from);
+void FUN_800abb38(S_e0 *a, S_e0 *from);
 double sin(double);
 double cos(double);
-double atan2(double, double);
+double fn_802d1ea0(double, double);
 u8 fn_8008a36c(f32 h, void *probe, int a, V *at, int b, int c);
-int FUN_8004918c(f32 h, T_4 *w, int a, V *at);
-u8 FUN_800601dc(void *world, f32 r, V *from, V *dir, int a, int b);
+int fn_8004918c(f32 h, T_4 *w, int a, V *at);
+u8 fn_800601dc(void *world, f32 r, V *from, V *dir, int a, int b);
 }
 extern f32 sda_m751c;
 
@@ -133,7 +133,7 @@ static inline void update_xe0(T_4 *w, int id, f32 rate)
         f32 end = 0.05f * (f32)w->xe0.xc8;
         w->xe0.xc4 = end - w->xe0.xc0;
     }
-    fun_800abb38(&w->xe0, &w->xe0);
+    FUN_800abb38(&w->xe0, &w->xe0);
 }
 
 struct O_800108c0 {
@@ -187,9 +187,9 @@ extern "C" void fn_800108c0(O_800108c0 *activity)
                     res = 0;
                 }
             } else if (d.x * d.x + d.z * d.z < 25.0f) {
-                res = FUN_8004918c(activity->x4->xa8, activity->x4, 0, &probe);
+                res = fn_8004918c(activity->x4->xa8, activity->x4, 0, &probe);
             } else {
-                if (FUN_800601dc(sda_m7538, 0.0f, &activity->x4->x14, &d, 2, 0))
+                if (fn_800601dc(sda_m7538, 0.0f, &activity->x4->x14, &d, 2, 0))
                     res = 1;
                 else
                     res = 0;
@@ -286,7 +286,7 @@ extern "C" void fn_800108c0(O_800108c0 *activity)
                 f32 ex = at->x - w->x14.x;
                 f32 d2 = ex * ex + ez * ez;
                 if (d2 > 9.0f) {
-                    f32 face = norm_angle((f32)atan2(ex, ez), 6.2831855f);
+                    f32 face = norm_angle((f32)fn_802d1ea0(ex, ez), 6.2831855f);
                     T_4 *me = activity->x4;
                     if (me->xc4 != 0 && d2 < 25.0f) {
                         f32 now = me->x50;

@@ -1,14 +1,18 @@
 /* 801334f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801334f0 */
+/* battle stats fields named from include/include/battlestats_generated.h (record reached through health +0x310) */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/game_enums.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
 typedef struct { char p0[0x10]; float x10; } Q;
-typedef struct { char p0[0xbc]; Q *xbc; char pc0[4]; int xc4; } T;
+typedef struct { char p0[0xbc]; Q *progress; char pc0[4]; int char_type; } T;
 typedef struct { char p0[0xc]; void *xc[1]; } TB;
-typedef struct { char p0[0x5f]; u8 x5f; } U;
-typedef struct { char p0[0x188]; TB *x188; char p18c[0x24c - 0x18c]; BF x24c; char p24d[0x254 - 0x24d]; int x254; char p258[0x310 - 0x258]; U *x310; } P;
+typedef struct { char p0[0x5f]; u8 taunt_interval; } U;
+typedef struct { char p0[0x188]; TB *skeleton; char p18c[0x24c - 0x18c]; BF x24c; char p24d[0x254 - 0x24d]; int x254; char p258[0x310 - 0x258]; U *stats; } P;
 typedef struct { char p0[0xfc]; P *xfc; } W;
 typedef struct { char p0[0x65]; BF x65; } S;
 typedef struct { char p0[0x28]; W *x28; P *x2c; char p30[4]; S *x34; u16 x38; char p3a[2]; T *x3c; char p40[4]; T *x44; char p48[4]; int x4c; float x50; u16 x54; BF x56; } O;
@@ -24,7 +28,7 @@ static inline void apply(O *o, int s) {
     o->x4c = s;
     switch (s) {
     case 1: {
-        int v = o->x2c->x310->x5f;
+        int v = o->x2c->stats->taunt_interval;
         float r = fn_80206100(&sda_m6630);
         o->x50 = r * (v >> 1) + ((u8)v >> 1);
     }
@@ -51,7 +55,7 @@ static inline void apply(O *o, int s) {
     }
 }
 static inline void setstate(O *o, int s) {
-    if (o->x4c == 6 && o->x3c && o->x3c->xc4 == 0 && o->x3c->xbc->x10 > 0.0f) return;
+    if (o->x4c == 6 && o->x3c && o->x3c->char_type == CT_THE_SPARTAN && o->x3c->progress->x10 > 0.0f) return;
     if (!o->x3c) s = 0;
     if (o->x4c == s) return;
     apply(o, s);
@@ -71,7 +75,7 @@ void fn_801334f0(O *o) {
                 int k;
                 hit = 1;
                 k = fn_80206120(&sda_m6630, 3) + 0xf5;
-                if (o->x2c->x188->xc[k]) {
+                if (o->x2c->skeleton->xc[k]) {
                     fn_8001ed4c(&o->x2c->x24c, o->x3c, k, 0);
                     setstate(o, 4);
                 } else {
@@ -86,7 +90,7 @@ void fn_801334f0(O *o) {
                 int k;
                 hit = 1;
                 k = fn_80206120(&sda_m6630, 4) + 0xfa;
-                if (o->x2c->x188->xc[k]) {
+                if (o->x2c->skeleton->xc[k]) {
                     fn_8001ed4c(&o->x2c->x24c, o->x44, k, 0);
                     setstate(o, 5);
                 } else {

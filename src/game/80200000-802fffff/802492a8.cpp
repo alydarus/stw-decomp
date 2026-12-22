@@ -1,9 +1,13 @@
-/* 802492a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802492a8__FP8ParticleRC2V3sP4SlotUcf; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 802492a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802492a8__FP8ParticleRC2V3sP4SlotUcf */
 //CPP
-/* Particle of the effect 80193aec calls "gassed" (type 10, returned by 80249a70).
-   Slot is the sprite handle: block, page and slot. 802495e8 fills the particle. */
 #include "match/ctx.h"
 
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef float f32;
 struct V3 {
     f32 x, y, z, q;
     V3() {}
@@ -14,7 +18,7 @@ struct V3 {
 };
 struct C4 { u8 r, g, b, a; };
 struct VBlk { V3 pos[16]; C4 col[16]; C4 shade[16]; u8 rnd[16]; };
-struct Slot { VBlk *block; u16 page; u16 slot; };
+struct Slot { VBlk *d; u16 n; u16 off; };
 struct VCol { u8 pad[0x140]; u8 r, g, b, a; };
 inline void Set(VCol *c, u8 r, u8 g, u8 b, u8 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
 struct Particle {
@@ -33,11 +37,11 @@ extern f32 sda_m7bc0;
 extern f32 sda_m7bbc;
 
 /* 802492a8: advance one billboard particle: drift + fade in/out, write its vertex; returns still alive */
-bool fn_802492a8(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 dt)
+extern "C" bool fn_802492a8(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 dt)
 {
     union { u32 i; f32 f; } sz;
     f32 t = (f32)p->life / (f32)total;
-    V3 *pos = &s->block->pos[s->slot];
+    V3 *pos = &s->d->pos[s->off];
     *pos += (dir * sda_m7bc0 + dir * sda_m7bbc * t + p->vel) * dt;
     if (update && --p->life > 0) {
         int a;
@@ -49,12 +53,12 @@ bool fn_802492a8(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 
             a = p->a;
         }
         {
-            Set((VCol *)((u8 *)s->block + s->slot * 4), p->r, p->g, p->b, a);
+            Set((VCol *)((u8 *)s->d + s->off * 4), p->r, p->g, p->b, a);
         }
         sz.i = p->size | (p->size << 16);
-        ((f32 *)s->block)[s->slot * 4 + 3] = sz.f;
+        ((f32 *)s->d)[s->off * 4 + 3] = sz.f;
         p->size = (s16)((f32)p->size * p->sizeDecay);
-        s->block->rnd[s->slot] = p->spin;
+        s->d->rnd[s->off] = p->spin;
         p->spin = (s8)((f32)p->spin * p->spinDecay);
         {
             V3 nv = p->vel * p->vel.q;

@@ -15,7 +15,7 @@ extern void fn_801cc26c(O *);
 extern float fn_801f70f8(char *);
 extern void fn_801f70a0(char *, A *, T *);
 extern void fn_8007b3ec(char *);
-extern void fn_800abb38(char *, char *);
+extern void FUN_800abb38(char *, char *);
 static inline void setA(A *a, int id, u32 n, float sp, u8 loop) {
     float len = 0.05f * (float)n;
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
@@ -24,7 +24,7 @@ static inline void setA(A *a, int id, u32 n, float sp, u8 loop) {
     a->x19c = sp;
     a->x194 = (int)(a->x198 / 0.05f);
     a->f1b0.a0 = loop;
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 void fn_801cc51c(O *o) {
     if (o->x10 && o->x14 != o->x10->x6) o->x10 = 0;

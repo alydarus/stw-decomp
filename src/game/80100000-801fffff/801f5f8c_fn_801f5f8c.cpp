@@ -49,11 +49,11 @@ extern EntityManager D_8035b330;
 extern Hud *sda_m7504;
 extern "C" {
 u8 fn_80066434(void *e);
-Class_v80316cf0 *EntityManager_get_entity_mapped(EntityManager *m, u32 id);
+Class_v80316cf0 *fn_8006a218(EntityManager *m, u32 id);
 void fn_800c6618(Score *score, Class_v80316cf0 *e, u8 kind);
 void fn_800c691c(Score *score, Class_v80316cf0 *e);
-void Entity_add_to_update_list(Group *g);
-void Entity_remove_from_update_list(Group *g);
+void fn_80066840(Group *g);
+void fn_800668a0(Group *g);
 }
 
 extern "C" void fn_801f5f8c(Group *g)
@@ -70,7 +70,7 @@ extern "C" void fn_801f5f8c(Group *g)
             }
         }
         for (u8 i = 0; i < g->count; i++) {
-            Class_v80316cf0 *e = EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]);
+            Class_v80316cf0 *e = fn_8006a218(&D_8035b330, g->ids[i]);
             if (fn_80066434(e)) {
                 Chr *c = (Chr *)e->vf0b0();
                 if (!c || c->health != 0) {
@@ -86,11 +86,11 @@ extern "C" void fn_801f5f8c(Group *g)
                 }
             }
         }
-        Entity_add_to_update_list(g);
+        fn_80066840(g);
     } else {
         for (u8 i = 0; i < g->count; i++)
-            fn_800c691c(&sda_m7504->x1f8, EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]));
+            fn_800c691c(&sda_m7504->x1f8, fn_8006a218(&D_8035b330, g->ids[i]));
         g->count = g->saved;
-        Entity_remove_from_update_list(g);
+        fn_800668a0(g);
     }
 }

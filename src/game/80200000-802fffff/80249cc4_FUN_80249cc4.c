@@ -1,29 +1,34 @@
-/* FUN_80249cc4 @ 80249cc4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* Starts one item of the effect 80193aec calls "gassed" (type 10, returned by 80249a70). 80249db4 uses the fields: it
-   starts one particle a frame at the next bone of the owner while stop is 0, and live counts the particles.
-   Character: pos is the field of character_generated.h. */
+/* FUN_80249cc4 @ 80249cc4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x14]; Vec4 pos; } Character;
-typedef struct {
-    Vec4 pos;
-    s8 stop;
-    s32 id;
-    s32 bone;
-    s32 live;
-    void *sprite;
-    void *store;
-    Character *owner;
-} Item;
-void fn_80249cc4(Item *item, Character *owner) {
-    Character *from;
-    item->stop = 0;
-    item->bone = 0;
-    item->owner = owner;
-    item->live = 0;
-    from = item->owner;
-    item->pos.x = from->pos.x;
-    item->pos.y = from->pos.y;
-    item->pos.z = from->pos.z;
-    item->pos.w = from->pos.w;
+typedef struct S80249cc4a {
+    f32 x0;
+    f32 x4;
+    f32 x8;
+    f32 xc;
+    s8 x10;
+    char p11[0x7];
+    s32 x18;
+    s32 x1c;
+    char p20[0x8];
+    void *x28;
+} S80249cc4a;
+typedef struct S80249cc4b {
+    char p0[0x14];
+    f32 x14;
+    f32 x18;
+    f32 x1c;
+    f32 x20;
+} S80249cc4b;
+void fn_80249cc4(S80249cc4a *arg0, char *arg1) {
+    S80249cc4b *temp_r4;
+
+    arg0->x10 = 0;
+    arg0->x18 = 0;
+    arg0->x28 = arg1;
+    arg0->x1c = 0;
+    temp_r4 = arg0->x28;
+    arg0->x0 = (f32) temp_r4->x14;
+    arg0->x4 = (f32) temp_r4->x18;
+    arg0->x8 = (f32) temp_r4->x1c;
+    arg0->xc = (f32) temp_r4->x20;
 }

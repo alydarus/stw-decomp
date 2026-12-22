@@ -1,5 +1,6 @@
 /* 80134ec8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80134ec8 */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 //CPP
@@ -11,7 +12,7 @@ struct V3 { f32 x, y, z; };
 struct Bt { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct En { D10(a) D10(b) D10(c) virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual V4 *pos(); };
 struct Sk { char p[0x12c]; void *x12c; char p130[0x190 - 0x130]; void *x190; };
-struct C { char p[0x14]; f32 x14, x18, x1c; char p20[0x188 - 0x20]; Sk *x188; char p18c[0x1e8 - 0x18c]; f32 x1e8, x1ec, x1f0; char p1f4[0x235 - 0x1f4]; Bt f235;
+struct C { char p[0x14]; f32 x14, pos_y, pos_z; char p20[0x188 - 0x20]; Sk *skeleton; char p18c[0x1e8 - 0x18c]; f32 x1e8, x1ec, x1f0; char p1f4[0x235 - 0x1f4]; Bt f235;
     char p236[0x24c - 0x236]; char x24c[0x320 - 0x24c]; f32 x320; };
 struct Fb { char p[0x24c]; Bt f24c; };
 struct L { char p[0xfc]; Fb *xfc; };
@@ -36,8 +37,8 @@ extern "C" u8 fn_80134ec8(O *o) {
         f32 vx = c->x1e8;
         f32 vz = c->x1f0;
         if (vy > 0.5f) return 0;
-        if (c->x320 < 3.0625f && c->x188->x12c && inl(o)) {
-            f32 dy = o->x50->x14.y - c->x18;
+        if (c->x320 < 3.0625f && c->skeleton->x12c && inl(o)) {
+            f32 dy = o->x50->x14.y - c->pos_y;
             if (dy > 0.5f && dy < 1.5f) {
                 fn_8012b900(o->x2c, 0);
                 fn_8001f190(o->x24->x24c, &o->x50->x14, o->x50, 0x48, 0, 0);
@@ -58,8 +59,8 @@ extern "C" u8 fn_80134ec8(O *o) {
             my = vy * t;
             mz = vz;
             mz *= t;
-            pz = c->x1c - mz;
-            py = c->x18 - my;
+            pz = c->pos_z - mz;
+            py = c->pos_y - my;
             px = c->x14 - mx;
             p.w = w;
             p.y = py;
@@ -67,7 +68,7 @@ extern "C" u8 fn_80134ec8(O *o) {
             p.z = pz;
             p.y += 0.5f;
             e = fn_80071450(sda_m7538, &p, 10, 0.5f);
-            if (e && o->x24->x188->x190) {
+            if (e && o->x24->skeleton->x190) {
                 V4 q;
                 if (!inl(o)) {
                     if (o->x2c->f3c.b0) {
