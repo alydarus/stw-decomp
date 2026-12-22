@@ -5,7 +5,7 @@
  * parsed record (fn_8019a9bc, Xbox 0x16d150) with the copied name, then make the array at +0x14 a copy of the
  * temporary one (free, allocate, copy each entry with a new index) and return the name.
  * The array methods are the catalogue's: particle_system_parser_new_8009f058 allocates count * 0x1c bytes and sets
- * data/count; FUN_8009f0b0 frees the data and clears both words. The temporary array is released again at scope exit:
+ * data/count; fn_8009f0b0 frees the data and clears both words. The temporary array is released again at scope exit:
  * the DOL calls 8009f0b0 on sp+8 twice (8009c91c, 8009c924). Entries are copied member by member (u8, word, u16
  * pairs, floats; Xbox rep movsd of 7 words). The last copy uses its own loop index: with the index of the first
  * loop reused, or the copy inside an Array::operator=, the counter and the source address swap registers.
@@ -35,7 +35,7 @@ struct Entry {
 
 struct Array;
 extern "C" void particle_system_parser_new_8009f058(Array *a, u32 count, int unused);
-extern "C" void FUN_8009f0b0(Array *a);
+extern "C" void fn_8009f0b0(Array *a);
 
 struct Array {
     Entry *data;
@@ -57,7 +57,7 @@ char *strcpy(char *d, const char *s);
 void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
 void fn_8019a9bc(Entry *o, const S *r);
 }
-u8 fn_8009bae8(void *self, char *name, S *out);
+extern "C" u8 fn_8009bae8(void *self, char *name, S *out);
 
 static inline char *alloc_8009c72c(u32 size) {
     return (char *)fn_80268b30(size, D_8031baa8, D_802f48f0 + 0x172, 0x38, 4);
@@ -78,11 +78,11 @@ extern "C" char *fn_8009c72c(Parser *p, char *name) {
     fn_8019a9bc(&tmp.data[i], &rec);
     Entry *e = &tmp.data[i];
     e->name = copy;
-    FUN_8009f0b0(&p->x14);
+    fn_8009f0b0(&p->x14);
     particle_system_parser_new_8009f058(&p->x14, tmp.count, 0);
     for (u32 j = 0; j < tmp.count; j++) p->x14.data[j] = tmp.data[j];
-    FUN_8009f0b0(&tmp);
+    fn_8009f0b0(&tmp);
     // The GC repeats the release at scope exit, after the first call clears both words.
-    FUN_8009f0b0(&tmp);
+    fn_8009f0b0(&tmp);
     return copy;
 }

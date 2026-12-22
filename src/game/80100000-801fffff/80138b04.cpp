@@ -119,7 +119,7 @@ static inline void Retarget(Mover *x)
         fn_8008c880(&x->x24->col, p, g);
     }
 }
-void fn_80138b04(O *o)
+extern "C" void fn_80138b04(O *o)
 {
     V4 tgt;
     V4 res;

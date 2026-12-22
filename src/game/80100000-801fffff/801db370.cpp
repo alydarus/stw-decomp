@@ -18,7 +18,7 @@ struct Anim;
 struct Stats;
 extern "C" {
 void fn_8007b3ec(Anim *);
-void fn_800abb38(Anim *, Anim *);
+void FUN_800abb38(Anim *, Anim *);
 void fn_800a0b60(Stats **);
 void fn_80023b1c(Activity *);
 void fn_80023b50(Activity *);
@@ -51,7 +51,7 @@ struct Anim {
         } else {
             flags.b0 = 0;
         }
-        fn_800abb38(this, this);
+        FUN_800abb38(this, this);
     }
 };
 struct Soldier {

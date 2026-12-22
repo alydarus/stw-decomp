@@ -1,6 +1,4 @@
-/* 801a7d44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func push__1VFRC1E; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 801a7e5c and 801a7f5c subtract the 16-byte allocation header before freeing the block. */
-/* GC 802c3214 (__construct_new_array) stores element size and count, then advances the block by ARRAY_HEADER_SIZE (16). */
+/* 801a7d44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func push__1VFRC1E */
 //CPP
 #include "match/ctx.h"
 
@@ -28,12 +26,10 @@ static const char *const pre_[] = {
 };
 extern "C" char D_8032ea68[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_801a8000(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-enum { ARRAY_HEADER_SIZE = 16 };
-
 struct E {
     short a, b, c; float x8, xc, x10, x14, x18, x1c, x20; int x24; float x28; int x2c, x30;
     E &operator=(const E &o) {
@@ -41,11 +37,8 @@ struct E {
         x24 = o.x24; x28 = o.x28; x2c = o.x2c; x30 = o.x30; return *this;
     }
 };
-static inline E *newarr(u32 count) {
-    void *block = Alloc(count * sizeof(E) + ARRAY_HEADER_SIZE);
-    return (E *)fn_802c3214(block, (void *)fn_801a8000, 0, sizeof(E), count);
-}
-static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - ARRAY_HEADER_SIZE); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 0x34 + 0x10), (void *)fn_801a8000, 0, 0x34, c); }
+static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - 0x10); }
 struct V { int n; E *d; void push(const E &v); };
 void V::push(const E &v) {
     E *tmp = 0;

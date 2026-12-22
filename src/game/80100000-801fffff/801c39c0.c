@@ -4,13 +4,13 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef struct { char p[0x10]; u16 x10; u16 x12; s16 x14; s16 x16; } O;
-extern double fn_802d1d10(double);
+extern double sin(double);
 u32 fn_801c39c0(O *o, u32 flags, float k) {
     s16 lim = o->x14 - (o->x14 >> 4);
     u32 v = o->x10;
     int w;
     if (o->x16 <= lim) {
-        float g = fn_802d1d10(1.5707963705062866f * (1.0f - (float)o->x16 / (float)lim));
+        float g = sin(1.5707963705062866f * (1.0f - (float)o->x16 / (float)lim));
         float d = o->x12 - o->x10;
         v = o->x10 + (int)(d * g);
     }

@@ -2,6 +2,16 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern u8 sda13_m7df6;
-void fn_800668a0(char *);
-static inline void fill(char *p, u32 z) { u32 i = z; for (; i < *(u32 *)(p + 0x50); i++) (*(u8 **)(p + 0x4c))[i] = sda13_m7df6; }
-void fn_801730ac(char *p) { int z = 0; *(int *)(p + 0x58) = z; *(int *)(p + 0x54) = z; *(int *)(p + 0x5c) = z; *(int *)(p + 0x60) = z; fill(p, z); fn_800668a0(p); }
+/* resets the counters and fills the byte table (+0x4c, length +0x50) with sda13_m7df6; layout as in 80172638 */
+typedef struct Table4c {
+    u8 x0[0x4c];
+    u8 *x4c;
+    u32 x50;
+    s32 x54;
+    s32 x58;
+    s32 x5c;
+    s32 x60;
+} Table4c;
+void fn_800668a0(Table4c *);
+static inline void fill(Table4c *p, u32 z) { u32 i = z; for (; i < p->x50; i++) p->x4c[i] = sda13_m7df6; }
+void fn_801730ac(Table4c *p) { int z = 0; p->x58 = z; p->x54 = z; p->x5c = z; p->x60 = z; fill(p, z); fn_800668a0(p); }

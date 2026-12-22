@@ -5,10 +5,10 @@ typedef struct { char *p0; u16 h4; u16 h6; } E;
 typedef struct { u8 pad[8]; char *p8; } C;
 typedef struct { u8 pad[0x14]; u16 h14; } M;
 typedef struct { u8 pad[0x10]; E *e; } S;
-u32 fn_8019a390(C *, int);
+u32 FUN_8019a390(C *, int);
 void fn_8019a8f8(const M *, int, char *);
 void fn_800b9c28(S *s, C *c, const M *m) {
-    u32 id = fn_8019a390(c, m->h14);
+    u32 id = FUN_8019a390(c, m->h14);
     E *e = (E *)(*(char **)(c->p8 + (id >> 16) * 32 + 0x18) + (id & 0xffff) * 8);
     { int b = (int)e->p0; int i = e->h6; fn_8019a8f8(m, 0, (char *)(0x100 + b + (i << 2))); }
     s->e = e;

@@ -42,13 +42,13 @@ extern char sda_m6630;
 extern char *sda_m7538;
 extern char *sda_m69c0;
 extern void fn_801c1e24(E **);
-extern int fn_80206140(char *, int, int);
-extern char *fn_80071b28(char *, V4 *, V4 *, float *);
+extern "C" int fn_80206140(char *, int, int);
+extern "C" char *fn_80071b28(char *, V4 *, V4 *, float *);
 extern u8 fn_80085eb8(char *, V4 *, V4 *, HT *, int, float);
-extern void fn_8021fbc4(char *, void *, void *, C4 *);
-extern int fn_801c1b38(Sl *);
-extern s16 fn_801c1acc(Sl *, s16);
-extern void fn_8019a8f8(Q *, bool, C4 *);
+extern "C" void fn_8021fbc4(char *, void *, void *, C4 *);
+extern "C" int fn_801c1b38(Sl *);
+extern "C" s16 fn_801c1acc(Sl *, s16);
+extern "C" void fn_8019a8f8(Q *, bool, C4 *);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;
@@ -109,7 +109,7 @@ static inline u8 eqv(float x, float y, float z, const V4 *a) {
 }
 static inline V4 *pos(H *h) { V4 *p; p = &h->b->p[h->i]; return p; }
 
-int fn_801c0bc8(O *o, u8 flag, float dt) {
+extern "C" int fn_801c0bc8(O *o, u8 flag, float dt) {
     /* ORIGINAL READS UNSET VALUE: d.w (0x74) / dd.w (saved f29) are never written but copied (DOL lfs 0x74(r1) / stfs f29 0x34(r1) before f29 is loaded; fix for PC port) */
     HT out;
     V4 tmp;

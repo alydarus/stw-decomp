@@ -1,5 +1,5 @@
-/* 80189cd4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80189cd4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8018a0b8 appends pairs to the 40-entry ring and wraps the write index. 8018a674 copies RGBA to +0x514, sent here to GX. */
+/* 80189cd4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80189cd4 */
+#include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,7 +19,7 @@ typedef struct { u8 r, g, b, a; } C4;
 typedef struct { float x, y, z, w; float s, t; C4 c; } Vt;
 typedef struct { Vt a, b; } P;
 typedef struct { V3 p; char pc[4]; V3 v; int x1c; } E;
-typedef struct { V4 h1[40]; V4 h2[40]; s16 writeIndex, count, x504; char p506[0x514 - 0x506]; C4 color; } O;
+typedef struct { V4 h1[40]; V4 h2[40]; s16 x500, x502, x504; char p506[0x514 - 0x506]; C4 x514; } O;
 typedef struct { int x0, x4; } Q;
 extern P D_80361d40[];
 extern char D_803849c8[];
@@ -29,15 +29,15 @@ extern int sda_m7440;
 extern int sda_m744c;
 extern void fn_80081c08(void *, E *, int);
 extern void fn_800845c0(int, int);
-extern void fn_802bb5a0(Mtx, int);
-extern void fn_802bb5f0(Mtx, int);
+extern void GXLoadPosMtxImm(Mtx, int);
+extern void GXLoadNrmMtxImm(Mtx, int);
 extern void fn_8007d420(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_802b6c48(void);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b67fc(int, int);
-extern void fn_802b7e4c(int, int, u16);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetVtxDesc(int, int);
+extern void GXBegin(int, int, u16);
 static inline void pos(float x, float y, float z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -66,12 +66,12 @@ void fn_80189cd4(O *o) {
     V3 mn, mx;
     E e;
     d = D_80361d40;
-    h = o->writeIndex;
-    c1 = o->color;
-    c2 = o->color;
+    h = o->x500;
+    c1 = o->x514;
+    c2 = o->x514;
     c1.a = 0x54;
     c2.a = 0;
-    for (i = 0; i < (n = o->count); i++) {
+    for (i = 0; i < (n = o->x502); i++) {
         V4 *s;
         if (--h < 0) h = 0x27;
         s = &o->h1[h];
@@ -118,7 +118,7 @@ void fn_80189cd4(O *o) {
     mn.z = mn.x;
     mx.y = mx.x;
     mx.z = mx.x;
-    for (i = 0; i < o->count; i += 4) {
+    for (i = 0; i < o->x502; i += 4) {
         float v = d[i].a.x;
         if (v > mx.x) mx.x = v;
         if (v < mn.x) mn.x = v;
@@ -143,10 +143,10 @@ void fn_80189cd4(O *o) {
     e.v.z = mx.z - mn.z;
     fn_80081c08(D_803849c8, &e, 1);
     if (e.x1c < 3) return;
-    cnt = o->count * 2;
+    cnt = o->x502 * 2;
     if (sda_m6afc) fn_800845c0(sda_m6afc->x0, sda_m6afc->x4);
-    fn_802bb5a0(D_803848a8, 0);
-    fn_802bb5f0(D_803848a8, 0);
+    GXLoadPosMtxImm(D_803848a8, 0);
+    GXLoadNrmMtxImm(D_803848a8, 0);
     fn_8007d420(sda_m7440);
     if (sda_m744c != 0x13) {
         if (sda_m744c != 0) {
@@ -156,14 +156,14 @@ void fn_80189cd4(O *o) {
         fn_8007df54(0x13);
         sda_m744c = 0x13;
     }
-    fn_802b6c48();
-    fn_802b6c80(0, 9, 1, 4, 0);
-    fn_802b67fc(9, 1);
-    fn_802b6c80(0, 0xb, 1, 5, 0);
-    fn_802b67fc(0xb, 1);
-    fn_802b6c80(0, 0xd, 1, 4, 0);
-    fn_802b67fc(0xd, 1);
-    fn_802b7e4c(0x98, 0, cnt);
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 0xb, 1, 5, 0);
+    GXSetVtxDesc(0xb, 1);
+    GXSetVtxAttrFmt(0, 0xd, 1, 4, 0);
+    GXSetVtxDesc(0xd, 1);
+    GXBegin(0x98, 0, cnt);
     for (j = 0; j < cnt; j++) {
         Vt *v = &((Vt *)d)[j];
         pos(v->x, v->y, v->z);

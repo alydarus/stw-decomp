@@ -1,9 +1,13 @@
 /* FUN_80123060 @ 80123060  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "match/ctx.h"
-void fn_80123060(char *arg0, const char *arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
+/* copy of a five-word record (801081d4 / 8010e688 copy one at entry) */
+typedef struct Words5 {
+    s32 x0, x4, x8, xc, x10;
+} Words5;
+void fn_80123060(Words5 *dst, const Words5 *src) {
+    dst->x0 = src->x0;
+    dst->x4 = src->x4;
+    dst->x8 = src->x8;
+    dst->xc = src->xc;
+    dst->x10 = src->x10;
 }

@@ -1,5 +1,4 @@
-/* 8019a52c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func reserve__2L2Fi; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8019a6b0 adds (uses, key) entries. 8019a710/8019a768 append/remove their byte indices on first/last use. GC 802c3214 skips ARRAY_HEADER_SIZE bytes. */
+/* 8019a52c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func reserve__2L2Fi */
 //CPP
 #include "match/ctx.h"
 
@@ -28,19 +27,17 @@ static const char *const pre_[] = {
 extern "C" char D_8032e8f8[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
-extern "C" void fn_802c2f6c(void *, void *);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
+extern "C" void __destroy_new_array(void *, void *);
 extern "C" void fn_8019a8ac(void);
 extern "C" void fn_8019a8bc(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-enum { ARRAY_HEADER_SIZE = 16 };
-struct Key;
-struct E { int uses; Key *key; };
+struct E { u32 key; int val; };
 struct AE {
     E *p;
     void set(u32 c) {
-        if (p) { fn_802c2f6c(p, (void *)fn_8019a8bc); p = 0; }
-        if (c) p = (E *)fn_802c3214(Alloc(c * sizeof(E) + ARRAY_HEADER_SIZE), (void *)fn_8019a8ac, (void *)fn_8019a8bc, sizeof(E), c);
+        if (p) { __destroy_new_array(p, (void *)fn_8019a8bc); p = 0; }
+        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_8019a8ac, (void *)fn_8019a8bc, 8, c);
     }
 };
 struct AB {
@@ -50,15 +47,9 @@ struct AB {
         if (c) p = (char *)Alloc(c);
     }
 };
-struct L2 {
-    AB indices;
-    AE entries;
-    int activeCount;
-    int count;
-    void reserve(int n);
-};
+struct L2 { AB x0; AE x4; int x8; int xc; void reserve(int n); };
 void L2::reserve(int n) {
-    count = 0;
-    entries.set(n);
-    indices.set(n);
+    xc = 0;
+    x4.set(n);
+    x0.set(n);
 }
