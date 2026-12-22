@@ -6,7 +6,7 @@ E ga[0xf0];
 E gb[0x28];
 extern short g1_80478670;
 extern short g2_80478674;
-extern "C" void fn_802c3060(void *, void *, void *, int, int);
+extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_8005aebc(void);
 extern "C" void fn_8005aec0(void);
 extern "C" void fn_8005ade4(void) {
@@ -16,6 +16,6 @@ extern "C" void fn_8005ade4(void) {
     gm.m[4] = 0.0f; gm.m[5] = 1.0f; gm.m[6] = 0.0f; gm.m[7] = 0.0f;
     gm.m[8] = 0.0f; gm.m[9] = 0.0f; gm.m[10] = 1.0f; gm.m[11] = 0.0f;
     gm.m[12] = 0.0f; gm.m[13] = -2000.0f; gm.m[14] = 0.0f; gm.m[15] = 1.0f;
-    fn_802c3060(ga, (void *)fn_8005aebc, 0, 0x10, 0xf0);
-    fn_802c3060(gb, (void *)fn_8005aec0, 0, 0x10, 0x28);
+    __construct_array(ga, (void *)fn_8005aebc, 0, 0x10, 0xf0);
+    __construct_array(gb, (void *)fn_8005aec0, 0, 0x10, 0x28);
 }

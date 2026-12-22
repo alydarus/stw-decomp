@@ -39,7 +39,7 @@ extern Globals D_8035b330;
 extern Text D_80361bf8;
 extern const Rc D_802f60a8[];
 extern u32 sda_m7118;
-int fn_80077eb8(int, int, V4 *, Size *, int *, int, int, f32, f32);
+int FUN_80077eb8(int, int, V4 *, Size *, int *, int, int, f32, f32);
 void fn_800d2e10(Menu *o, V3 *p);
 }
 #define GLYPHS ((Rc *)D_802f60a8)
@@ -59,10 +59,10 @@ void fn_800d2e10(Menu *o, V3 *p)
     Size sz = { 0, 100 };
     sz.w = o->width() >> 1;
     int col = D_8035b330.x3ee0;
-    o->titleText = fn_80077eb8(D_80361bf8.xc, o->title, &v, &sz, &col, 1, 2, 16.0f, 0.0f);
+    o->titleText = FUN_80077eb8(D_80361bf8.xc, o->title, &v, &sz, &col, 1, 2, 16.0f, 0.0f);
     v = o->pos;
     v.x = v.x + (f32)(o->width() >> 1);
-    o->nameText = fn_80077eb8(D_80361bf8.xc, o->names[*o->current], &v, &sz, &col, 0, 2, 16.0f, 0.0f);
+    o->nameText = FUN_80077eb8(D_80361bf8.xc, o->names[*o->current], &v, &sz, &col, 0, 2, 16.0f, 0.0f);
 
     cw = GLYPHS[29].x1 - GLYPHS[29].x0 + 1;
     ch = GLYPHS[29].y1 - GLYPHS[29].y0 + 1;

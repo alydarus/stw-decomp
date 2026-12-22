@@ -1,11 +1,18 @@
 /* Ent_TYPE_53_vm24 @ 802279b4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S802279b4 {
+    char p0[0x14];
+    u8 x14;
+    char p15[0x7];
+    s32 x1c;
+    u8 x20;
+} S802279b4;
 extern char D_8038CA98[];
 M2C_UNK fn_800ab4d8(M2C_UNK, u8, s32);
 
-void fn_802279b4(char *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) + 1);
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x20) != 0) {
-        fn_800ab4d8(((s32)D_8038CA98), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, s32 *, 0x1C));
+void fn_802279b4(S802279b4 *arg0) {
+    arg0->x1c = (s32) (arg0->x1c + 1);
+    if ((u8) arg0->x20 != 0) {
+        fn_800ab4d8(((s32)D_8038CA98), arg0->x14, arg0->x1c);
     }
 }

@@ -77,10 +77,10 @@ void fn_800c3b40(Unit *, int);
 void fn_800cb5f0(Unit *);
 void fn_800be3e4(Scene *);
 void fn_800c080c(Unit *);
-void fn_800c00d4(Unit *);
+void FUN_800c00d4(Unit *);
 void fn_800c62b4(Unit *);
 void fn_800c52c4(Unit *);
-void fn_800c911c(Unit *);
+void FUN_800c911c(Unit *);
 void fn_800bd2f8(Scene *s, int a, int b, int c, u8 skip);
 }
 
@@ -94,10 +94,10 @@ static inline void step_all(Scene *s, int a, int b, int c)
     fn_800cb5f0(&s->world);
     fn_800be3e4(s);
     fn_800c080c(&s->shadows);
-    fn_800c00d4(&s->lights);
+    FUN_800c00d4(&s->lights);
     fn_800c62b4(&s->props);
     fn_800c52c4(&s->mixer);
-    fn_800c911c(&s->fx);
+    FUN_800c911c(&s->fx);
 }
 
 void fn_800bd2f8(Scene *s, int a, int b, int c, u8 skip)

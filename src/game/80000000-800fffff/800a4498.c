@@ -14,8 +14,8 @@ extern const float sda2_m6b80;
 extern M D_8038b718;
 extern char D_803c76ec[];
 extern float fn_80206100(R *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern void fn_801b8a50(void *, V4 *, E *, V3 *, u8, char *);
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(E *e) {
@@ -49,8 +49,8 @@ void fn_800a4498(O *o) {
     v.x = k;
     v.y = base;
     v.z = 20.0f;
-    s = (float)fn_802d17a8(ang);
-    c = (float)fn_802d1d10(ang);
+    s = (float)cos(ang);
+    c = (float)sin(ang);
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {

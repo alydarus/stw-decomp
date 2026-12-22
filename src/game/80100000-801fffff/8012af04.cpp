@@ -1,5 +1,6 @@
 /* 8012af04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012af04 */
 //CPP
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 
 /* Changes the target number v of o->x24, letting go of the current opponent (o->x2c) first: release() is 80126404. Rival() and its use are those of the exact siblings 801271a0 and 80128000. */
@@ -26,13 +27,13 @@ typedef struct
 typedef struct 
 {
   char p[0x73];
-  u8 x73;
-  signed char x74;
+  u8 ideal_min_attackers;
+  signed char effective_attacker_num;
 } St;
 typedef struct Ch
 {
   char p[0x310];
-  St *x310;
+  St *stats;
   char p314[0x430 - 0x314];
   F8 f430;
   char p431[3];
@@ -45,7 +46,7 @@ typedef struct Ch
 typedef struct Pa
 {
   char p[0x310];
-  St *x310;
+  St *stats;
   char p314[0x520 - 0x314];
   Cnt *x520;
 } Pa;
@@ -78,12 +79,12 @@ static inline void release(O *o)
     }
     if (o->x2c) {
         Ch *h;
-        fn_800a1580(&o->x2c->x310, o->x24);
+        fn_800a1580(&o->x2c->stats, o->x24);
         h = o->x2c;
-        if (h->x434 > o->x24->x310->x74) h->x434 -= o->x24->x310->x74;
+        if (h->x434 > o->x24->stats->effective_attacker_num) h->x434 -= o->x24->stats->effective_attacker_num;
         else h->x434 = 0;
-        h->f430.b0 = h->x434 >= h->x310->x73;
-        h->f430.b1 = h->x434 >= h->x310->x73 * 2;
+        h->f430.b0 = h->x434 >= h->stats->ideal_min_attackers;
+        h->f430.b1 = h->x434 >= h->stats->ideal_min_attackers * 2;
         o->f74.b6 = 1;
         o->x38 = 0.0f;
         if (o->x2c->Rival() == o->x24) o->x2c->x438 = 0;

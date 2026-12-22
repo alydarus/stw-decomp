@@ -13,7 +13,7 @@ typedef struct List_800a90cc {
     void *slot[0x4b0];
 } List_800a90cc;
 
-extern void sprite_manager_new_800a91e4(List_800a90cc *l);
+extern void fn_800a91e4(List_800a90cc *l);
 
 void idx_800a90cc(List_800a90cc *l) {
     int i;
@@ -26,6 +26,6 @@ void idx_800a90cc(List_800a90cc *l) {
     for (i = 0; i < 0x4b0; i++) {
         l->slot[i] = 0;
     }
-    sprite_manager_new_800a91e4(l);
+    fn_800a91e4(l);
     l->init = 1;
 }

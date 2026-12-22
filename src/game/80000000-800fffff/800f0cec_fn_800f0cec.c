@@ -32,11 +32,11 @@ typedef struct Label {
 extern char D_80361bf8[];
 extern char D_802fa2b8[];
 extern Screen *sda_m74e0;
-void FUN_800765fc(void *texts, int id, int font);
+void fn_800765fc(void *texts, int id, int font);
 int sprintf(char *, const char *, ...);
-void FUN_800ff4b8(V4 *out, f32 x, f32 y, f32 z);
-void *idx_get(void *texts, int font);
-int fn_80077eb8(void *font, char *text, V4 *pos, Size *size, C4 *col, int align, int b, f32 scale, f32 d);
+void fn_800ff4b8(V4 *out, f32 x, f32 y, f32 z);
+void *fn_80100574(void *texts, int font);
+int FUN_80077eb8(void *font, char *text, V4 *pos, Size *size, C4 *col, int align, int b, f32 scale, f32 d);
 
 extern const C4 sda2_m2118;
 extern const Size sda2_m2114;
@@ -44,7 +44,7 @@ extern const Size sda2_m2114;
 static inline void release(Label *l)
 {
     if (l->text_id != -1) {
-        FUN_800765fc(D_80361bf8, l->text_id, l->font);
+        fn_800765fc(D_80361bf8, l->text_id, l->font);
         l->text_id = -1;
     }
 }
@@ -69,7 +69,7 @@ void fn_800f0cec(Label *l)
             font_height = 32.0f;
             break;
         }
-        FUN_800ff4b8(&pos, (f32)(l->x / 65536 + 2), sda_m74e0->aspect * (font_height / 2.0f + (f32)(l->y / 65536)), 0.0f);
+        fn_800ff4b8(&pos, (f32)(l->x / 65536 + 2), sda_m74e0->aspect * (font_height / 2.0f + (f32)(l->y / 65536)), 0.0f);
         c = sda2_m2118;
         c.r = l->r / 65536;
         c.g = l->g / 65536;
@@ -94,17 +94,17 @@ void fn_800f0cec(Label *l)
         case 1:
         case 4:
         case 7:
-            l->text_id = fn_80077eb8(idx_get(D_80361bf8, l->font), buf, &pos, &s, &c, 1, 2, font_height, 0.0f);
+            l->text_id = FUN_80077eb8(fn_80100574(D_80361bf8, l->font), buf, &pos, &s, &c, 1, 2, font_height, 0.0f);
             break;
         case 2:
         case 5:
         case 8:
-            l->text_id = fn_80077eb8(idx_get(D_80361bf8, l->font), buf, &pos, &s, &c, 0, 2, font_height, 0.0f);
+            l->text_id = FUN_80077eb8(fn_80100574(D_80361bf8, l->font), buf, &pos, &s, &c, 0, 2, font_height, 0.0f);
             break;
         case 3:
         case 6:
         case 9:
-            l->text_id = fn_80077eb8(idx_get(D_80361bf8, l->font), buf, &pos, &s, &c, 2, 2, font_height, 0.0f);
+            l->text_id = FUN_80077eb8(fn_80100574(D_80361bf8, l->font), buf, &pos, &s, &c, 2, 2, font_height, 0.0f);
             break;
         }
     } else {

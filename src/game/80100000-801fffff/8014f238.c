@@ -1,4 +1,6 @@
 /* 8014f238 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014f238 */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,11 +23,13 @@ typedef struct {
     Q *x30c[8];
 } R;
 typedef struct {
-    char p[0xe0];
+    char p[0x54];
+    f32 basis_zz;
+    char p58[0xe0 - 0x58];
     char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
     struct F8 f1b0;
     char p1b1[0x233 - 0x1b1];
     struct F8 f233;
@@ -37,8 +41,8 @@ typedef struct {
     char p241[0x30c - 0x241];
     struct F8 f30c;
     char p30d[0x348 - 0x30d];
-    int x348;
-    int x34c;
+    int attack_state;
+    int health_mode;
 } A;
 typedef struct { char p0[6]; u16 x6; } G;
 typedef struct {
@@ -90,14 +94,14 @@ static inline void init(O *o, A *a, int z, int one) {
 }
 static inline void setState(A *p, int s) {
     if (p->f1b0.a0) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = sda2_m5dc0;
-    p->x19c = sda2_m5db8;
-    p->x194 = (int)(p->x198 / sda2_m5d38);
+    p->anim_id = s;
+    p->anim_time = sda2_m5dc0;
+    p->anim_rate = sda2_m5db8;
+    p->anim_frame = (int)(p->anim_time / sda2_m5d38);
     p->f1b0.a0 = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + 5;
-    { f32 e = sda2_m5d38 * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
+    p->anim_time_prev = p->anim_time;
+    p->anim_frame_end = p->anim_frame + 5;
+    { f32 e = sda2_m5d38 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
     fn_800abb38(p->xe0, p->xe0);
 }
 O *fn_8014f238(O *o, A *a, s8 c, V4 v) {
@@ -138,13 +142,13 @@ O *fn_8014f238(O *o, A *a, s8 c, V4 v) {
     o->v.z = v.z;
     o->v.w = v.w;
     setState(a, 0x1d);
-    a->x34c = 0;
+    a->health_mode = 0;
     a->f236.a2 = 0;
     o->x28 = 0;
     o->x34 = 0;
-    o->x2c = sda2_m5d74 * *(f32 *)((char *)a + 0x54);
+    o->x2c = sda2_m5d74 * a->basis_zz;
     o->x30 = sda2_m5dc0;
-    a->x348 = 2;
+    a->attack_state = 2;
     o->v.z = o->v.z + o->x2c;
     k = o->x38;
     r = fn_80155e18();

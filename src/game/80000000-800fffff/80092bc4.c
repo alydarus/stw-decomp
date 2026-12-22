@@ -1,4 +1,4 @@
-/* 80092bc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80092bc4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 80092bc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80092bc4 */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -24,11 +24,11 @@ extern s8 sda_m7939;
 extern u8 *sda_m730c;
 extern u8 *sda_m7308;
 extern u8 sda_m7eb0;
-extern void *__ct__13Kind_8031B168Fiii(T *, int, int, int);
-extern void fn_8020c7f8(Snd *);
+extern void fn_80097b68(T *, int, int, int);
+extern void idx_8020c7f8(Snd *);
 extern void fn_8008ed04(void *, int, char *);
-extern char *fn_802cd314(char *, char *);
-extern char *fn_802cd2a4(char *, char *);
+extern char *strcpy(char *, char *);
+extern char *strcat(char *, char *);
 extern void fn_8020c844(Snd *, char *, int);
 extern I2 *fn_80062af0(char *, int);
 T *fn_80092bc4(T *p) {
@@ -36,7 +36,7 @@ T *fn_80092bc4(T *p) {
     Cfg cfg;
     char a[0x80];
     char b[0x80];
-    __ct__13Kind_8031B168Fiii(p, 0x10, 1, 0);
+    fn_80097b68(p, 0x10, 1, 0);
     p->x50 = D_8031b648;
     p->x2c = D_8031b648 + 8;
     p->x30 = D_8031b648 + 0x14;
@@ -44,17 +44,17 @@ T *fn_80092bc4(T *p) {
     p->x38 = D_8031b648 + 0x2c;
     p->x3c = D_8031b648 + 0x38;
     p->bf5c = 0;
-    fn_8020c7f8(&p->s0);
-    fn_8020c7f8(&p->s1);
-    fn_8020c7f8(&p->s2);
-    fn_8020c7f8(&p->s3);
-    fn_8020c7f8(&p->s4);
+    idx_8020c7f8(&p->s0);
+    idx_8020c7f8(&p->s1);
+    idx_8020c7f8(&p->s2);
+    idx_8020c7f8(&p->s3);
+    idx_8020c7f8(&p->s4);
     p->b19dc = 0;
-    fn_8020c7f8(&p->t0);
-    fn_8020c7f8(&p->t1);
-    fn_8020c7f8(&p->t2);
-    fn_8020c7f8(&p->t3);
-    fn_8020c7f8(&p->t4);
+    idx_8020c7f8(&p->t0);
+    idx_8020c7f8(&p->t1);
+    idx_8020c7f8(&p->t2);
+    idx_8020c7f8(&p->t3);
+    idx_8020c7f8(&p->t4);
     p->x2468 = D_80316cc4;
     p->x2460.a = 0;
     p->x2468 = D_80316cd0;
@@ -78,68 +78,68 @@ T *fn_80092bc4(T *p) {
     cfg.d = 0;
     cfg.e = 1;
     cfg.f = 0;
-    fn_802cd314(cfg.path, D_80318280);
-    fn_802cd2a4(cfg.path, D_802f4320 + 0x209);
+    strcpy(cfg.path, D_80318280);
+    strcat(cfg.path, D_802f4320 + 0x209);
     if (cfg.b) {
-        fn_802cd314(a, cfg.path);
-        fn_802cd2a4(a, D_802f4320 + 0x189);
+        strcpy(a, cfg.path);
+        strcat(a, D_802f4320 + 0x189);
         fn_8020c844(&p->s0, a, 0);
         p->bf5c = 1;
     }
     if (cfg.f) {
-        fn_802cd314(a, cfg.path);
-        fn_802cd2a4(a, D_802f4320 + 0x189);
+        strcpy(a, cfg.path);
+        strcat(a, D_802f4320 + 0x189);
         fn_8020c844(&p->s3, a, 0);
         p->bf5c = 1;
     }
     if (cfg.c) {
         p->p17c0 = cfg.c;
-        fn_802cd314(a, cfg.path);
-        fn_802cd2a4(a, D_802f4320 + 0x192);
+        strcpy(a, cfg.path);
+        strcat(a, D_802f4320 + 0x192);
         fn_8020c844(&p->s1, a, 1);
         p->bf5c = 1;
     }
     if (cfg.d) {
-        fn_802cd314(a, cfg.path);
-        fn_802cd2a4(a, D_802f4320 + 0x199);
+        strcpy(a, cfg.path);
+        strcat(a, D_802f4320 + 0x199);
         fn_8020c844(&p->s2, a, 0);
         p->bf5c = 1;
     }
     if (cfg.e && p->bf5c) {
-        fn_802cd314(a, cfg.path);
-        fn_802cd2a4(a, D_802f4320 + 0x1a2);
+        strcpy(a, cfg.path);
+        strcat(a, D_802f4320 + 0x1a2);
         fn_8020c844(&p->s4, a, 0);
     }
-    fn_802cd314(cfg.path, D_80318280);
-    fn_802cd2a4(cfg.path, D_802f4320 + 0x21d);
+    strcpy(cfg.path, D_80318280);
+    strcat(cfg.path, D_802f4320 + 0x21d);
     if (cfg.b) {
-        fn_802cd314(b, cfg.path);
-        fn_802cd2a4(b, D_802f4320 + 0x189);
+        strcpy(b, cfg.path);
+        strcat(b, D_802f4320 + 0x189);
         fn_8020c844(&p->t0, b, 0);
         p->b19dc = 1;
     }
     if (cfg.f) {
-        fn_802cd314(b, cfg.path);
-        fn_802cd2a4(b, D_802f4320 + 0x189);
+        strcpy(b, cfg.path);
+        strcat(b, D_802f4320 + 0x189);
         fn_8020c844(&p->t3, b, 0);
         p->b19dc = 1;
     }
     if (cfg.c) {
         p->b2240 = cfg.c;
-        fn_802cd314(b, cfg.path);
-        fn_802cd2a4(b, D_802f4320 + 0x192);
+        strcpy(b, cfg.path);
+        strcat(b, D_802f4320 + 0x192);
         fn_8020c844(&p->t1, b, 1);
         p->b19dc = 1;
     }
     if (cfg.d) {
-        fn_802cd314(b, cfg.path);
-        fn_802cd2a4(b, D_802f4320 + 0x199);
+        strcpy(b, cfg.path);
+        strcat(b, D_802f4320 + 0x199);
         fn_8020c844(&p->t2, b, 0);
         p->b19dc = 1;
     }
     if (cfg.e && p->b19dc) {
-        fn_802cd314(b, cfg.path);
-        fn_802cd2a4(b, D_802f4320 + 0x1a2);
+        strcpy(b, cfg.path);
+        strcat(b, D_802f4320 + 0x1a2);
         fn_8020c844(&p->t4, b, 0);
     }
     sda_m730c = &p->b19dc;

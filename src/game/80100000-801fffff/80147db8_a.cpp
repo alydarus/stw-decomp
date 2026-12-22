@@ -8,7 +8,7 @@ struct Dst { char p[0x10]; float f[4]; };
 struct T { char p[0x58]; Obj *o; Dst *d; };
 extern char gB_803a87cc[]; extern float gT_803849c8[];
 void pre(T *, int);
-void fn_80147db8(T *t) {
+extern "C" void fn_80147db8(T *t) {
   float v[3];
   gB_803a87cc[0] = 0;
   pre(t, 3);

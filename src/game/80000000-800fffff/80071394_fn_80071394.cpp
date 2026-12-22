@@ -24,7 +24,7 @@ struct Grid {
 
 struct X;
 
-X *fn_8006e838(O *cell, P *p, f32 r);
+extern "C" X *fn_8006e838(O *cell, P *p, f32 r);
 
 extern "C" X *fn_80071394(Grid *g, u32 *out, P *v) {
     u32 i;

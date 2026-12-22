@@ -9,7 +9,7 @@ extern It *fn_800f6c14(It *, It *);
 extern void *fn_800f6c0c(It *);
 extern void fn_800f6d48(O *, void *);
 extern void fn_800f6b84(It *);
-extern It *fn_800f6b2c(It *, void *);
+extern It *OSLink(It *, void *);
 extern u8 fn_800f6adc(It *, It *);
 O *fn_800f6a30(O *o, void *x) {
     It it2;
@@ -22,7 +22,7 @@ O *fn_800f6a30(O *o, void *x) {
     o->x0 = fn_800f6c78(o, o->xc);
     fn_800f6c40(&it1, x);
     fn_800f6c14(&it2, &it1);
-    while (fn_800f6b2c(&tmp, x), fn_800f6adc(&it2, &tmp)) {
+    while (OSLink(&tmp, x), fn_800f6adc(&it2, &tmp)) {
         fn_800f6d48(o, fn_800f6c0c(&it2));
         fn_800f6b84(&it2);
     }

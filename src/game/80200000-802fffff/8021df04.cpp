@@ -44,10 +44,10 @@ char p0[0x14];
 char x14[0xb4 - 0x14];
 u32 xb4;
 char pb8[0x188 - 0xb8];
-SB *x188;
-E *x18c;
+SB *skeleton;
+E *bone_matrices;
 char p190[0x310 - 0x190];
-Q *x310;
+Q *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */
 };
 struct N8 {
 u32 a, b;
@@ -145,18 +145,18 @@ static inline float sq(float v) { return v * v; }
 static inline float len2(V4 *v) { return sq(v->z) + (sq(v->x) + sq(v->y)); }
 static inline void scl(V4 *d, float k) { d->x *= k; d->y *= k; d->z *= k; }
 static inline V4 *norm(V4 *d) { scl(d, 1.0f / My_sqrtf(len2(d))); return d; }
-static inline C3 col(const P *p) { return p->x310->x3c; }
+static inline C3 col(const P *p) { return p->stats->x3c; }
 static inline void hit(const P *p, int id, V4 *v, V3 *e, float k, int n) {
     C3 c = col(p);
     set3((V3 *)v, e->x * k, e->y * k, e->z * k);
     if (fn_801ab124(sda_m69c0, p->x14)) fn_80195818(sda_m6a54, p, id, (V3 *)v, n, c);
 }
-static inline E *bone(const P *p, int i) { return &p->x18c[i]; }
+static inline E *bone(const P *p, int i) { return &p->bone_matrices[i]; }
 static inline void stepTo(V3 *d, const V3 *a, const V3 *b, float k, float &x, float &y, float &z) { sub3(d, a, b); z = d->z * k; y = d->y * k; x = d->x * k; }
 static inline int slotAt(u32 i) { return D_803e03f4[i].bone; }
 static inline const V3 *at(V3 *v, const E *e) { set3(v, e->xc, e->x1c, e->x2c); return v; }
 static inline const V3 *at4(V4 *v, const E *e, float w) { set4(v, e->xc, e->x1c, e->x2c, w); return (V3 *)v; }
-void fn_8021df04(O *o, const P *p, float t) {
+extern "C" void fn_8021df04(O *o, const P *p, float t) {
     u8 gm;
     int *lst;
     SB *lsb;
@@ -193,9 +193,9 @@ void fn_8021df04(O *o, const P *p, float t) {
     float d[4];
     o->x8 = 0.0f;
     fl = (p->xb4 & 8) >> 3;
-    mt = p->x18c;
+    mt = p->bone_matrices;
     o->x4 = 0.0666666030883789f;
-    e0 = &mt[(s8)cur3(p->x188, 4)];
+    e0 = &mt[(s8)cur3(p->skeleton, 4)];
     xlo = -1.5f * t;
     ylo = 2.0f * t;
     yhi = 3.0f * t;
@@ -251,12 +251,12 @@ void fn_8021df04(O *o, const P *p, float t) {
     }
     {
         C4 col2 = {0x80, 0x80, 0x80, 0x80};
-        lsb = p->x188;
+        lsb = p->skeleton;
         for (int i = 0; i < 12; i++) {
             float sc2;
             E *e;
             o->x10[cnt].x0 = *fn_80062af0(D_80359ce0 + 0x18, D_803e03f4[i].name);
-            e = &p->x18c[(s8)cur3(lsb, slotAt(i))];
+            e = &p->bone_matrices[(s8)cur3(lsb, slotAt(i))];
             set4(&pos2, e->xc, e->x1c, e->x2c, w3);
             sc2 = (1.2f - 1.0f) * fn_80206100(&sda_m6630) + 1.0f;
             set3((V3 *)&vel2, dx * fn_80206100(&sda_m6630) + xlo, dy * fn_80206100(&sda_m6630) + ylo, dx * fn_80206100(&sda_m6630) + xlo);

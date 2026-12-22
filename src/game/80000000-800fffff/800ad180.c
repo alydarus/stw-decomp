@@ -10,7 +10,7 @@ typedef struct {
 } A;
 typedef struct { u8 z0 : 1; u8 b40 : 1; u8 b20 : 1; u8 z1 : 5; char p1[3]; A *a; char p8[0x2c - 8]; u8 b2c; } P;
 extern void fn_8007b3ec(Sub *);
-extern void fn_800abb38(Sub *, Sub *);
+extern void FUN_800abb38(Sub *, Sub *);
 extern void fn_8009fbf0(char *);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); }
@@ -28,12 +28,12 @@ A *a, int id, int loop) {
         a->end = a->frames + 2;
         a->len = f2t(a->end) - a->t2;
     }
-    fn_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->xe0, &a->xe0);
 }
 static inline void stopanim(A *a) {
     a->t = 0.0f;
     a->frames = 0;
-    fn_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->xe0, &a->xe0);
 }
 void fn_800ad180(P *p) {
     A *a;

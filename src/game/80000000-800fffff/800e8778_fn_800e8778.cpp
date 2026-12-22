@@ -9,7 +9,7 @@
  * GC destructor 800e86a0 calls FUN_800e86e8 with this, then conditionally deletes the object.
  * GC 800e86f4 forwards this to 800e8714; 800e8728 reads this+0xc.
  * GC 800e88c8 lis r3, -0x7fca references D_80361bf8.
- * GC 800e88c4 calls FUN_800765fc at 800765fc.
+ * GC 800e88c4 calls fn_800765fc at 800765fc.
  * GC 800e88e4 lis r4, -0x7ff1 references __dt__10T_803a3028Fv.
  * GC 800e88f4 calls __register_global_object at 802c2f24; the call registers an object, its destructor and its chain link.
  */
@@ -42,7 +42,7 @@ struct M44 {
 struct L_80361bf8;
 extern "C" {
 extern L_80361bf8 D_80361bf8;
-void FUN_800765fc(L_80361bf8 *list, int handle, int arg);
+void fn_800765fc(L_80361bf8 *list, int handle, int arg);
 }
 
 extern "C" void FUN_800e86e8(struct T_803a3028 *);
@@ -54,8 +54,8 @@ struct T_803a3028 {
     u8 xc;
     void fn800e8714() {
         if (xc) {
-            FUN_800765fc(&D_80361bf8, x4, 0);
-            FUN_800765fc(&D_80361bf8, x8, 0);
+            fn_800765fc(&D_80361bf8, x4, 0);
+            fn_800765fc(&D_80361bf8, x8, 0);
             xc = 0;
         }
     }

@@ -9,17 +9,17 @@ extern R *sda_m7444, *sda_m7458; /* wanted / last sent */
 extern int sda_m744c;
 extern char sda2_m6f2c;
 extern Mtx D_803848a8, D_803180a4;
-extern void fn_802b9308(int, u8, int, int, u32, int, int);      /* GXSetChanCtrl */
-extern void fn_802b806c(int);                                   /* GXSetCullMode */
-extern void fn_802baf70(int, int, int, int);                    /* GXSetBlendMode */
-extern void fn_802ba9a4(int, u8, int, int, u8);                 /* GXSetAlphaCompare */
-extern void fn_802bb050(u8);                                    /* GXSetZCompLoc */
-extern void fn_802bb01c(u8, int, u8);                           /* GXSetZMode */
-extern void fn_802bb858(float, float);                          /* GXSetZScaleOffset */
+extern void GXSetChanCtrl(int, u8, int, int, u32, int, int);      /* GXSetChanCtrl */
+extern void GXSetCullMode(int);                                   /* GXSetCullMode */
+extern void GXSetBlendMode(int, int, int, int);                    /* GXSetBlendMode */
+extern void GXSetAlphaCompare(int, u8, int, int, u8);                 /* GXSetAlphaCompare */
+extern void GXSetZCompLoc(u8);                                    /* GXSetZCompLoc */
+extern void GXSetZMode(u8, int, u8);                           /* GXSetZMode */
+extern void GXSetZScaleOffset(float, float);                          /* GXSetZScaleOffset */
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_8029cff0(Mtx, Mtx, Mtx);
-extern void fn_802bb5a0(Mtx, u32);                              /* GXLoadPosMtxImm */
+extern void PSMTXConcat(Mtx, Mtx, Mtx);
+extern void GXLoadPosMtxImm(Mtx, u32);                              /* GXLoadPosMtxImm */
 extern void fn_80080474(void);
 extern void fn_80088c8c(char *, int);
 extern void fn_80220c58(void);
@@ -28,12 +28,12 @@ extern void fn_80220c58(void);
 static inline void sendState(void) {
     R *s = sda_m7444;
     if (sda_m7458 != s) {
-        fn_802b806c(s->x0);
-        fn_802baf70(s->x4, s->x8, s->xc, s->x10);
-        fn_802ba9a4(s->x14, s->x20, s->x18, s->x1c, s->x21);
-        fn_802bb050(s->x22);
-        fn_802bb01c(s->x23, 3, s->x24);
-        fn_802bb858(1.0f, s->x28);
+        GXSetCullMode(s->x0);
+        GXSetBlendMode(s->x4, s->x8, s->xc, s->x10);
+        GXSetAlphaCompare(s->x14, s->x20, s->x18, s->x1c, s->x21);
+        GXSetZCompLoc(s->x22);
+        GXSetZMode(s->x23, 3, s->x24);
+        GXSetZScaleOffset(1.0f, s->x28);
         sda_m7458 = s;
     }
 }
@@ -52,11 +52,11 @@ static inline void setMode(int next) {
 void fn_80080c20(void) {
     if (D_803a64dc.x112 == 0) {
         Mtx m;
-        fn_802b9308(4, 0, 0, 1, 0, 0, 2);
+        GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);
         sendState();
         setMode(9);
-        fn_8029cff0(D_803848a8, D_803180a4, m);
-        fn_802bb5a0(m, 0);
+        PSMTXConcat(D_803848a8, D_803180a4, m);
+        GXLoadPosMtxImm(m, 0);
         fn_80080474();
         fn_80088c8c(&sda2_m6f2c, 0);
     }

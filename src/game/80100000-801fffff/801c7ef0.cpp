@@ -78,7 +78,7 @@ void *fn_8015e8dc(A *, int);
 void fn_801806ac(int *, void *);
 void fn_80180b20(int *, void *);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 void fn_8008cbc8(void *, int, int);
 void fn_801c87d0(O *);
 }
@@ -92,7 +92,7 @@ static inline void setState(A *p, int s) {
     p->x1a0 = p->x198;
     p->x1a8 = p->x194 + 2;
     { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x34(0), x38(0) {
     f3c.a0 = 0;

@@ -1,9 +1,12 @@
 /* 8014f640 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014f640 */
 //CPP
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 #include "match/ctx.h"
 #include "match/ctx.h"
+#include "include/game_enums.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -28,19 +31,19 @@ struct H { char p[0x24]; f32 x24; };
 struct TB { char p[0xc]; T *a[(0xd0 - 0xc) / 4]; H *xd0; };
 struct A {
     char p[0x14];
-    f32 x14, x18, x1c;
+    f32 pos_x, pos_y, x1c;
     char p20[0x54 - 0x20];
-    f32 x54;
+    f32 basis_zz;
     char p58[0xc4 - 0x58];
-    int xc4;
+    int char_type;
     char pc8[0x188 - 0xc8];
-    TB *x188;
+    TB *skeleton;
     char p18c[0x198 - 0x18c];
-    f32 x198;
+    f32 anim_time;
     char p19c[0x1ac - 0x19c];
-    int x1ac;
+    int anim_id;
     char p1b0[0x348 - 0x1b0];
-    int x348;
+    int attack_state;
 };
 struct G { char p0[6]; u16 x6; char p8[0x1c - 8]; f32 x1c; };
 struct O {
@@ -73,7 +76,7 @@ void fn_8014fe38(O *);
 void fn_8014fd08(O *);
 void fn_8001e704(O *, V4 *);
 }
-static inline f32 ht(A *b) { return b->x188->xd0->x24 * b->x54; }
+static inline f32 ht(A *b) { return b->skeleton->xd0->x24 * b->basis_zz; }
 static inline void set3(V4 *r, f32 x, f32 y, f32 z) { r->x = x; r->y = y; r->z = z; }
 static inline u8 valid(O *o) {
     G *g = o->x20;
@@ -110,8 +113,8 @@ extern "C" void fn_8014f640(O *o) {
         f32 s;
         T *t;
         s = 1.0f;
-        h = a->x198;
-        t = a->x188->a[a->x1ac];
+        h = a->anim_time;
+        t = a->skeleton->a[a->anim_id];
         switch (o->x28) {
         case 0:
             ok = 1;
@@ -135,7 +138,7 @@ extern "C" void fn_8014f640(O *o) {
                 A *me;
                 R *r;
                 int j;
-                a->x348 = 0;
+                a->attack_state = 0;
                 i = o->x38;
                 {
                     Q *q;
@@ -156,7 +159,7 @@ extern "C" void fn_8014f640(O *o) {
                 }
                 {
                     A *m = o->x4;
-                    u8 b = (u8)(m->xc4 == 0x43 || m->xc4 == 0x27);
+                    u8 b = (u8)(m->char_type == CT_HYDRA_MOTHERHEAD || m->char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK);
                     if (b) {
                         fn_8014abe8(fn_80155e18());
                     }
@@ -167,7 +170,7 @@ extern "C" void fn_8014f640(O *o) {
             s = 0.5f;
             o->v.z = D_803a8a1c.z - s * sda_m7e24;
             ok = 1;
-            if (o->x4->x1ac == 0xe6 && h > 1.5f) {
+            if (o->x4->anim_id == 0xe6 && h > 1.5f) {
                 o->b.a2 = 1;
                 o->b.a1 = 1;
             }
@@ -189,12 +192,12 @@ extern "C" void fn_8014f640(O *o) {
         case 2:
             {
                 f32 f;
-                o->x2c = t->x28 * a->x54;
+                o->x2c = t->x28 * a->basis_zz;
                 f = 0.05f * (f32)t->x32;
                 if (h >= f) {
-                    o->x4->x348 = 3;
+                    o->x4->attack_state = 3;
                     o->x28 = 3;
-                    fn_8020468c(D_803af484, 0x6f, &o->x4->x14);
+                    fn_8020468c(D_803af484, 0x6f, &o->x4->pos_x);
                 } else {
                     s = s / ((0.0166f + f) - h);
                 }
@@ -207,7 +210,7 @@ extern "C" void fn_8014f640(O *o) {
             {
                 static int n3 = 3; /* unused static: the DOL keeps its guarded init (stores 3, never read) */
                 if (h > 0.05f * (f32)t->x32) {
-                    o->x4->x348 = 2;
+                    o->x4->attack_state = 2;
                     o->x28 = 4;
                 }
                 fn_8014fe38(o);
@@ -226,7 +229,7 @@ extern "C" void fn_8014f640(O *o) {
             {
                 static int n5 = 3;
                 if (h > 0.05f * (f32)t->x32) {
-                    o->x4->x348 = 3;
+                    o->x4->attack_state = 3;
                     o->x28 = 3;
                 }
                 fn_8014fe38(o);
@@ -253,7 +256,7 @@ extern "C" void fn_8014f640(O *o) {
             f32 dz;
             f32 dt;
             dz = o->v.z - b->x1c;
-            dx = o->v.x - b->x14;
+            dx = o->v.x - b->pos_x;
             dy = 0.0f;
             if (dx * dx + dy * dy + dz * dz < 0.09f) {
                 dx = 0.0f;
@@ -263,25 +266,25 @@ extern "C" void fn_8014f640(O *o) {
             dz *= s;
             dt = D_80360434[1];
             pd = (V4 *)dd;
-            dy = ((16.5288f - ht(b)) - b->x18) / (10.0f * dt);
+            dy = ((16.5288f - ht(b)) - b->pos_y) / (10.0f * dt);
             set3(pd, dx * dt, dy * dt, dz * dt);
-            set3(&p, b->x14 + pd->x, b->x18 + pd->y, b->x1c + pd->z);
+            set3(&p, b->pos_x + pd->x, b->pos_y + pd->y, b->x1c + pd->z);
             fn_8001e704(o, &p);
         } else {
             A *b = o->x4;
             f32 dx = 0.0f;
-            f32 dy = 3.0f * -b->x18;
+            f32 dy = 3.0f * -b->pos_y;
             f32 dz = 0.0f;
             f32 dt;
             if (o->x28 == 6) {
-                f32 x = b->x14, v;
+                f32 x = b->pos_x, v;
                 if (x < 35.1f) { v = 35.1f - x; v *= s; dx = v; }
                 else if (x > 42.1f) { v = 42.1f - x; v *= s; dx = v; }
             }
             dt = D_80360434[1];
             pd = (V4 *)dd2;
             set3(pd, dx * dt, dy * dt, dz * dt);
-            set3(&p2, b->x14 + pd->x, b->x18 + pd->y, b->x1c + pd->z);
+            set3(&p2, b->pos_x + pd->x, b->pos_y + pd->y, b->x1c + pd->z);
             fn_8001e704(o, &p2);
         }
     }

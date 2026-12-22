@@ -15,15 +15,15 @@ typedef struct Volley {
 } Volley;
 
 extern char D_80359ce0[];
-extern "C" int Table_get_word(char *table, int i);
-extern "C" void FUN_8023de0c(int fx, char *entries, u32 count);
-extern "C" void FUN_801b972c(Volley *v);
+extern "C" int fn_80062af0(char *table, int i);
+extern "C" void fn_8023de0c(int fx, char *entries, u32 count);
+extern "C" void fn_801b972c(Volley *v);
 
 static inline void burst_play(Burst *b)
 {
     if (b->count) {
-        int fx = Table_get_word(D_80359ce0 + 0x18, b->kind);
-        FUN_8023de0c(fx, b->entries, b->count);
+        int fx = fn_80062af0(D_80359ce0 + 0x18, b->kind);
+        fn_8023de0c(fx, b->entries, b->count);
     }
 }
 
@@ -33,5 +33,5 @@ extern "C" void fn_801b956c(Volley *v)
     burst_play(&v->x10);
     burst_play(&v->x44);
     burst_play(&v->x58);
-    FUN_801b972c(v);
+    fn_801b972c(v);
 }
