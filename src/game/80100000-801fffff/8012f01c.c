@@ -1,89 +1,44 @@
-/* 8012f01c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012f01c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80047c3c reads AnimData.format and grab_time at +0x30 and +0x38.
- * See w6_types.h for Skeleton.anim_data, Character.anim_id, anim_time,
- * state30c and Health.attack_state. GC 8012f01c and 8013118c compare the
- * remaining times for both animations. The clock is D_80360434 (80073034).
- * GC 8012de54 calls this with the foe and compares Block.until (+0x60) with now. */
+/* 8012f01c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012f01c */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
-
-typedef struct {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-} Bits;
-
-typedef struct {
-    char p0[0x30];
-    u8 b80 : 1, format : 7;
-    char p31[0x38 - 0x31];
-    f32 grab_time;
-} AnimData;
-
-typedef struct {
-    char p0[0xc];
-    AnimData *anim_data[0x184];
-} Skeleton;
-
-typedef struct {
-    char p0[0xc4];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    Skeleton *skeleton;
-    char p18c[0x198 - 0x18c];
-    f32 anim_time;
-    char p19c[0x1ac - 0x19c];
-    int anim_id;
-    char p1b0[0x24c - 0x1b0];
-    Bits activityFlags, activityFlags2;
-    char p24e[0x254 - 0x24e];
-    int activityId;
-    char p258[0x30c - 0x258];
-    Bits state30c;
-    char p30d[0x348 - 0x30d];
-    int attack_state;
-} Character;
-
-typedef struct {
-    f32 now, step;
-    u8 x8;
-    f32 xc, x10;
-} Clock;
-
-extern Clock D_80360434;
-
-typedef struct {
-    char p0[0x2c];
-    Character *owner;
-    char p30[0x60 - 0x30];
-    f32 until;
-} Block;
-
-void fn_8012f01c(Block *block, Character *foe)
-{
-    AnimData *ownAnim, *foeAnim;
-    Character *owner = block->owner;
-    f32 ownRemaining, foeRemaining;
-
-    if (!owner->state30c.b40 || owner->state30c.b10) {
-        if (!owner->state30c.b04) return;
-        owner->activityFlags.b40 = 1;
-        owner->activityFlags.b08 = 1;
-        owner->activityFlags2.b10 = 1;
+#include "include/game_enums.h"
+typedef unsigned char u8;
+struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
+typedef struct { char p[0x30]; u8 x30h : 1, x30 : 7; char p31[0x38 - 0x31]; float x38; } C;
+typedef struct { char p[0xc]; C *xc[1]; } B;
+typedef struct { char p[0xc4]; int char_type; char pc8[0x188 - 0xc8]; B *skeleton; char p18c[0x198 - 0x18c]; float anim_time; char p19c[0x1ac - 0x19c]; int anim_id;
+    char p1b0[0x24c - 0x1b0]; struct F8 x24c; struct F8 x24d; char p24e[0x254 - 0x24e]; int x254; char p258[0x30c - 0x258]; struct F8 state30c; char p30d[0x348 - 0x30d]; int attack_state; } A;
+typedef struct { char p[0x2c]; A *x2c; char p30[0x60 - 0x30]; float x60; } O;
+typedef struct { float x0; float x4; char p[8]; } DT;
+extern DT D_80360434;
+void fn_8012f01c(O *o, A *b) {
+    C *c, *c2;
+    A *a = o->x2c;
+    float d1, d2;
+    if (!a->state30c.a1 || a->state30c.a3) {
+        if (!a->state30c.a5) return;
+        a->x24c.a1 = 1;
+        a->x24c.a4 = 1;
+        a->x24d.a3 = 1;
         return;
     }
-    if (owner->attack_state == 0) {
-        block->until = D_80360434.now;
+    if (a->attack_state == 0) {
+        o->x60 = D_80360434.x0;
         return;
     }
-    if (owner->char_type == 0x38) {
-        block->until = D_80360434.now + D_80360434.step;
+    if (a->char_type == CT_NEMESIS) {
+        o->x60 = D_80360434.x0 + D_80360434.x4;
         return;
     }
-    if (owner->attack_state != 2) return;
-    ownAnim = owner->skeleton->anim_data[owner->anim_id];
-    if (ownAnim->format != 1) return;
-    foeAnim = foe->skeleton->anim_data[foe->anim_id];
-    ownRemaining = ownAnim->grab_time - owner->anim_time;
-    if (foeAnim->format != 1) return;
-    foeRemaining = foeAnim->grab_time - foe->anim_time;
-    if (foe->activityId == 0x24) foeRemaining -= 0.5f;
-    if (ownRemaining > foeRemaining) block->until = D_80360434.now;
+    if (a->attack_state != 2) return;
+    c = a->skeleton->xc[a->anim_id];
+    if (c->x30 != 1) return;
+    c2 = b->skeleton->xc[b->anim_id];
+    d1 = c->x38 - a->anim_time;
+    if (c2->x30 != 1) return;
+    d2 = c2->x38 - b->anim_time;
+    if (b->x254 == 0x24) d2 -= 0.5f;
+    if (d1 > d2) o->x60 = D_80360434.x0;
 }
+

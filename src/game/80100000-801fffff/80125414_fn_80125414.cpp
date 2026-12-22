@@ -1,47 +1,30 @@
-/* fn_80125414 @ 80125414  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* CombatManager.navigator at +0x104 is identified by w6_types.h. GC 80125444..80
- * installs the base and derived tables, five callback slots and module id as in
- * 8012d234. GC 8012b9b4, 8012b994 and 8012b974 forward to 801265e4, 801257d0
- * and 80125638. GC 8012b22c uses the owner and 8012aa80 saves oldTarget at +0x88.
- * GC 80125484 calls 801254f4, which reads just the navigator argument. */
-struct Character;
-struct CombatManager;
-typedef void (*Callback)();
-
-struct Navigator {
-    void *vtable;
-    char p4[4];
-    Callback callbacks[5];
-    int moduleId;
-    char p20[4];
-    Character *owner;
-    CombatManager *manager;
-    char p2c[0x88 - 0x2c];
-    Character *oldTarget;
-};
-
-extern char D_8031cd00[];
-extern char D_80323488[];
+/* fn_80125414 @ 80125414  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+#include "match/ctx.h"
 extern "C" {
-void fn_8012b9b4();
-void fn_8012b994();
-void fn_8012b974();
-void fn_801254f4(Navigator *);
+#include "match/target_module.h"
 }
-
-extern "C" Navigator *fn_80125414(Navigator *nav, CombatManager *manager, Character *owner)
-{
-    nav->vtable = D_8031cd00;
-    nav->callbacks[0] = 0;
-    nav->callbacks[1] = 0;
-    nav->callbacks[2] = fn_8012b9b4;
-    nav->callbacks[3] = fn_8012b994;
-    nav->callbacks[4] = fn_8012b974;
-    nav->moduleId = 26;
-    nav->vtable = D_80323488;
-    nav->owner = owner;
-    nav->manager = manager;
-    nav->oldTarget = 0;
-    fn_801254f4(nav);
-    return nav;
+/* TargetModule constructor: Module base (vtable 8031cd00) filled in line, then the TargetModule vtable 80323488
+ * and its reset 801254f4; see target_module.h */
+extern char D_8012b974[];
+extern char D_8012b994[];
+extern char D_8012b9b4[];
+extern char D_80130000[];
+extern char D_8031cd00[];
+extern char D_80320000[];
+extern char D_80323488[];
+extern "C" void fn_801254f4(TargetModule *, void *, AIChar *);
+extern "C" TargetModule *fn_80125414(TargetModule *m, void *a1, AIChar *owner) {
+    m->vtbl = D_8031cd00;
+    m->x8 = 0;
+    m->xc = 0;
+    m->x10 = D_8012b9b4;
+    m->x14 = D_8012b994;
+    m->x18 = D_8012b974;
+    m->x1c = 26;
+    m->vtbl = D_80323488;
+    m->owner = owner;
+    m->x28 = a1;
+    m->oldTarget = 0;
+    fn_801254f4(m, a1, owner);
+    return m;
 }

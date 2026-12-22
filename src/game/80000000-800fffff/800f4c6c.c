@@ -4,7 +4,7 @@ typedef struct { char b[20]; } It;
 typedef struct { char b[4]; } Str;
 extern void fn_800f6804(It *r, void *l);
 extern void fn_800f67a8(It *d, It *s);
-extern void fn_800f6688(It *r, void *l);
+extern void OSLink(It *r, void *l);
 extern unsigned char fn_800f6638(It *a, It *b);
 extern void fn_8000810c(Str *s, void *k);
 extern void *fn_800f67a0(It *a);
@@ -20,7 +20,7 @@ void *fn_800f4c6c(char *o, void *key) {
     unsigned char r;
     fn_800f6804(&b, o + 0x354);
     fn_800f67a8(&it, &b);
-    while (fn_800f6688(&e, o + 0x354), fn_800f6638(&it, &e)) {
+    while (OSLink(&e, o + 0x354), fn_800f6638(&it, &e)) {
         fn_8000810c(&s, key);
         r = fn_80008ac0(&s, fn_800f67a0(&it));
         fn_80007fb4(&s, -1);

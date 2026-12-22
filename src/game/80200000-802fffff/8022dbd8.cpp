@@ -8,7 +8,7 @@ typedef unsigned char u8;
 struct B { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 b4 : 1; u8 b3 : 1; u8 b2 : 1; u8 b1 : 1; u8 b0 : 1; };
 struct X {
     V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V10(1) V10(2) V10(3) V(40) V(41) V(42) V(43) virtual bool fb8();
-    char p4[0xc4 - 4]; int xc4; char pc8[0x233 - 0xc8]; B x233; B x234; char p235[0x24c - 0x235]; B x24c; B x24d; char p24e[0x31a - 0x24e]; short x31a;
+    char p4[0xc4 - 4]; int char_type; char pc8[0x233 - 0xc8]; B flags233; B flags234; char p235[0x24c - 0x235]; B activity_flags; B x24d; char p24e[0x31a - 0x24e]; short hp;
 };
 struct O { char p0[0x44]; int x44; char p48[4]; int x4c; char p50[0xc]; int x5c; X *x60[20]; float xb0[20]; };
 extern char D_803c8678[];
@@ -64,19 +64,19 @@ extern "C" void fn_8022dbd8(O *o, X *k) {
         break;
     }
     if (x->fb8()) fn_800404ac(x);
-    if (x->x31a <= 0) {
-        if (x->xc4 == 0x15) {
+    if (x->hp <= 0) {
+        if (x->char_type == 0x15) {
             fn_8004b000(x, 0);
         } else {
             B *b;
             fn_8015e46c(x, 0x11, -1);
-            b = &x->x24c;
+            b = &x->activity_flags;
             setb(b);
-            if (x->x234.b7) fn_80021b9c(b);
+            if (x->flags234.b7) fn_80021b9c(b);
             else fn_80020f54(b, x, 0);
         }
     }
-    if (o->x60[idx]->x233.b6) {
+    if (o->x60[idx]->flags233.b6) {
         o->x60[idx] = 0;
         o->x5c--;
     }

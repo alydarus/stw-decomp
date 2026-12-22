@@ -1,6 +1,10 @@
 /* FUN_8025238c @ 8025238c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern void * sda13_m7708;
+typedef struct S8025238c {
+    char p0[0xbc];
+    void *xbc;
+} S8025238c;
+extern S8025238c *sda13_m7708;
 extern char D_80448BC0[];
 extern char D_80449338[];
 s32 fn_802562fc(s32, u16);
@@ -33,7 +37,7 @@ s32 fn_8025238c(s32 arg0) {
     if ((u32) (*(u32 *)(D_80449338 + 24)) < 3U) {
         return 0;
     }
-    if ((s16) M2C_FIELD(M2C_FIELD(sda13_m7708, char **, 0xBC), s32 *, 0x2C) == 0) {
+    if ((s16) M2C_FIELD(sda13_m7708->xbc, s32 *, 0x2C) == 0) {
         return 0;
     }
     return ((u8) (*(u8 *)(D_80448BC0 + 242)) >> 3U) & 1;

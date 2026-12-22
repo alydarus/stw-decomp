@@ -1,66 +1,34 @@
-/* 80130f50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80130c50 and 80130bd8 give the Counter timer, target, flags, deadline,
- * cooldown and kind. GC 8012e348 and 8012e49c compare Character +0x343 with
- * BattleStats.max_muller_count. GC 80131018 saves this count at +0x4d for
- * 8013123c. See w6_types.h for activity, state30c and Health.attack_state.
- * GC 801309d0 supplies the attacker argument read by 8013118c. The navigator's
- * target is at +0x2c (8012b22c). */
+/* 80130f50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
 #include "match/ctx.h"
-
-typedef struct {
-    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
-} Bits;
-
-typedef struct {
-    char p0[0x30c];
-    Bits state30c;
-    char p30d[0x343 - 0x30d];
-    u8 mullerCount;
-} Character;
-
-typedef struct {
-    char p0[0x2c];
-    Character *target;
-} Navigator;
-
-typedef struct {
-    char p0[0x2c];
-    Character *owner;
-    Navigator *navigator;
-    char p34[4];
-    u16 timer;
-    char p3a[2];
-    Character *target;
-    char p40[8];
-    f32 cooldown;
-    Bits flags;
-    u8 savedMullerCount;
-    u8 kind;
-} Counter;
-
-extern void fn_8013118c(Counter *, Character *);
-
-void fn(Counter *counter, Character *attacker)
-{
-    if (counter->flags.b0) {
-        counter->savedMullerCount = counter->owner->mullerCount;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; } B8;
+typedef struct Q { char p[0x2c]; int x2c; } Q;
+typedef struct R { char p[0x30c]; B8 f30c; char p30d[0x343 - 0x30d]; u8 b343; } R;
+typedef struct O { char p0[0x2c]; R *x2c; Q *x30; char p34[4]; u16 x38; char p3a[2]; int x3c; char p40[8]; float x48; B8 f4c; u8 x4d; u8 x4e; } O;
+extern void fn_8013118c(O *, int);
+void fn(O *o, int dummy) {
+    int one = 1;
+    int zero = 0;
+    if (o->f4c.b0) {
+        o->x4d = o->x2c->b343;
     } else {
-        counter->flags.b0 = 1;
-        counter->target = counter->navigator->target;
-        counter->flags.b1 = 0;
-        if (counter->cooldown > 0.0f) {
-            counter->timer = 0;
-            counter->kind = 3;
-        } else if (!counter->flags.b0) {
-            counter->timer = 0;
-            counter->kind = 0;
-        } else if (counter->owner->state30c.b2) {
-            counter->timer = 0x1f;
-            counter->kind = 2;
+        o->f4c.b0 = one;
+        o->x3c = o->x30->x2c;
+        o->f4c.b1 = zero;
+        if (o->x48 > 0.0f) {
+            o->x38 = zero;
+            o->x4e = 3;
+        } else if (!o->f4c.b0) {
+            o->x38 = zero;
+            o->x4e = zero;
+        } else if (o->x2c->f30c.b2) {
+            o->x38 = 0x1f;
+            o->x4e = 2;
         } else {
-            counter->timer = 0;
-            counter->kind = 1;
+            o->x38 = zero;
+            o->x4e = one;
         }
-        fn_8013118c(counter, attacker);
+        fn_8013118c(o, dummy);
     }
 }

@@ -1,61 +1,15 @@
-/* state_set @ 8013d894  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8013ce10 uses Order +0xb0 for the goal, switches on +0xa8 and tests bit
- * 0x80 at +0xbe before saving the goal. GC 8013c8f0 copies +0xbc into the common
- * module hold field (+0x38, see 8012de54) and counts down +0xac and +0xb4
- * by CombatManager.frame_time. GC 8013d990 copies +0xb8 to the steering radius
- * at +0x70 (see 80135ffc). */
+/* state_set @ 8013d894  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
-
-typedef struct Order Order;
-typedef struct Brain {
-    char p0[0xa8];
-    int state;
-    char pac[4];
-    Order *order;
-    char pb4[8];
-    s16 stateHold;
-    u8 hasGoal : 1;
-} Brain;
-
-extern u8 fn_80066434(Order *);
-
-void fn_8013d894(Brain *brain, int state)
-{
-    if (state <= 1 && brain->order && fn_80066434(brain->order)) {
-        state = 6;
-    }
-    brain->state = state;
-    switch ((u32)brain->state) {
-    case 0:
-        brain->stateHold = 3;
-        break;
-    case 1:
-        brain->stateHold = 3;
-        break;
-    case 2:
-        brain->stateHold = 3;
-        break;
-    case 3:
-        brain->stateHold = 67;
-        break;
-    case 4:
-        brain->stateHold = 3;
-        break;
-    case 5:
-        brain->stateHold = 67;
-        break;
-    case 6:
-        brain->hasGoal = 0;
-        brain->stateHold = 67;
-        break;
-    case 7:
-        brain->stateHold = 67;
-        break;
-    case 8:
-        brain->stateHold = 45;
-        break;
-    case 9:
-        brain->stateHold = 45;
-        break;
-    }
-}
+#include "match/A/ctx_A.h"
+/* sets state s (forced to 6 when s <= 1 and the object at +0xb0 is active) and the animation number at +0xbc */
+typedef struct StateObj {
+    u8 x0[0xa8];
+    u32 state;
+    u8 xac[4];
+    void *xb0;
+    u8 xb4[8];
+    s16 xbc;
+    u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
+} StateObj;
+u8 fn_80066434(void *);
+void fn_8013d894(StateObj *p, int s) { if (s <= 1) { if (p->xb0) { if (fn_80066434(p->xb0)) s = 6; } } p->state = s; switch (p->state) { case 0: p->xbc = 3; break; case 1: p->xbc = 3; break; case 2: p->xbc = 3; break; case 3: p->xbc = 67; break; case 4: p->xbc = 3; break; case 5: p->xbc = 67; break; case 6: p->a0 = 0; p->xbc = 0x43; break; case 7: p->xbc = 67; break; case 8: p->xbc = 45; break; case 9: p->xbc = 45; break; } }

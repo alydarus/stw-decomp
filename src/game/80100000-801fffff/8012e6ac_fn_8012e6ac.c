@@ -1,16 +1,11 @@
-/* fn_8012e6ac @ 8012e6ac  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8012ef50 sets +0x4c from BattleStats.block_up_time, then 8012d4b4
- * subtracts frame_time. GC 8012e348 timestamps guard requests at +0x64,
- * tested against now - 0.5 in 8012d4b4. GC 8012de54 compares +0x60 (until)
- * with now. GC 8012f3d0 accumulates frame_time at +0x58 while state30c bit
- * 0x10 is set. See w6_types.h for battle_mode_b, Health.mode and block_skill.
- * GC 8012e348 saves the foe at +0x44. See w6_types.h for script_override
- * and Skeleton.battle_table, and battle_stats_bits.h for the guard tests. */
+/* fn_8012e6ac @ 8012e6ac  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
+/* battle stats field names from include/include/battlestats_generated.h */
 /* AI-generated. Clean, named rewrite of the machine-tuned catalogued source (named structs and fields).
    AI guard decision: resets the guard when the brain/foe states end it, otherwise checks guard, stun, range and
    cooldown before blocking (forced when tired and how <= 2). */
 /* BattleStats +0x5c/+0x60/+0x61 are the two block thresholds and block skill. The comparisons sign-extend their bytes. 8003aee8 forwards the second actor position, with the angular limit in f1. */
 #include "match/ctx.h"
+#include "include/game_enums.h"
 
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 typedef struct Stats {
@@ -37,10 +32,10 @@ typedef struct Ch {
     char p350[2];
     B8 f352;
 } Ch;
-typedef struct Brain { char p0[0x12c]; int script_override; char p130[0x138 - 0x130]; int battle_mode_b; } Brain;
+typedef struct Brain { char p0[0x12c]; int stance; char p130[0x138 - 0x130]; int state; } Brain;
 typedef struct Body { char p0[0x10]; f32 armour; } Body;
 typedef struct PowerState { char p0[0x1d]; u8 guard; } PowerState;
-typedef struct Move { char p0[0x61c]; int battle_table; } Move;
+typedef struct Move { char p0[0x61c]; int id; } Move;
 typedef struct Foe {
     char p0[0xbc];
     Body *body;
@@ -59,15 +54,15 @@ typedef struct Guard {
     char p34[4];
     s16 timer;
     char p3a[0x44 - 0x3a];
-    Foe *foe;
+    Ch *x44;
     char p48[4];
-    f32 blockTimeLeft;
+    f32 x4c;
     f32 next_time;
-    char p54[4];
-    f32 elapsed;
+    f32 x54;
+    f32 x58;
     char p5c[4];
-    f32 until;
-    f32 lastGuardTime;
+    f32 x60;
+    f32 x64;
     char p68[4];
     int state;
     int mode;
@@ -89,18 +84,18 @@ static inline void reset(Guard *g)
     s8 aggr;
     f32 now;
     g->f74.b3 = 0;
-    g->until = -1.0f;
+    g->x60 = -1.0f;
     g->f74.b5 = 0;
     g->f74.b0 = 0;
-    g->lastGuardTime = -1.0f;
+    g->x64 = -1.0f;
     g->f75.b1 = 0;
-    g->elapsed = 0.0f;
-    g->blockTimeLeft = 0.0f;
+    g->x58 = 0.0f;
+    g->x4c = 0.0f;
     g->f75.b2 = 0;
     g->f75.b0 = 0;
     g->f75.b3 = 0;
     g->mode = 0xb;
-    g->lastGuardTime = -1.0f;
+    g->x64 = -1.0f;
     if (g->owner->mode == 5) aggr = 5;
     else aggr = g->owner->stats->block_skill;
     if (aggr >= 0x50) {
@@ -117,13 +112,13 @@ void fn_8012e6ac(Guard *g, Foe *f, int how)
     Ch *o;
     Stats *st;
     u8 tired;
-    if (g->brain->battle_mode_b == 6 || (f && f->brain && f->brain->battle_mode_b == 8)) {
+    if (g->brain->state == 6 || (f && f->brain && f->brain->state == 8)) {
         if (g->f74.b3) reset(g);
         return;
     }
     g->mode = how;
     if (f->power && f->power->guard) {
-        g->until = -1.0f;
+        g->x60 = -1.0f;
         return;
     }
     if (how == 0) return;
@@ -144,10 +139,10 @@ void fn_8012e6ac(Guard *g, Foe *f, int how)
         return;
     }
     if (g->next_time > D_80360434[0]) return;
-    if (g->brain->script_override == 1) return;
-    if (f->char_type == 0) {
+    if (g->brain->stance == 1) return;
+    if (f->char_type == CT_THE_SPARTAN) {
         if (f->body->armour > 0.0f) return;
-        if (g->owner->stats->f7b.b2 && f->move->battle_table == 0x53) return;
+        if (g->owner->stats->f7b.b2 && f->move->id == 0x53) return;
     }
     o = g->owner;
     st = o->stats;

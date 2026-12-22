@@ -1,116 +1,29 @@
-/* ring_cancel_post_2000_b @ 8013f0a4  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* MsgSlot and CombatManager follow w6_types.h. GC 8012a564 and
- * include/game/combat_note_ring.h show the same cancel and post loop.
- * Xbox 0x6ebc0 calls cancel at 0x6eb60. Preserve the original full-ring
- * path: 8007bb7c returns, then GC 8013f258..5c stores through a null slot.
- * GC 8013ec84 initializes the PositionalModule flags. GC 8013ee14 tests bit 0x02 before calling here. As in 8013f270,
- * changing melee_flag clears time_in_flag and replaces message 0x2000.
- * The diagnostic is at 802fb8f8 + 0x172 (8013f234..3c). */
+/* ring_cancel_post_2000_b @ 8013f0a4  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* the combat manager (module +0x28): message ring at +8 (ringm.h), melee flag at +0x11c and the seconds in that
+ * state at +0x124 (AI modules spec: a melee flag change resets +0x124 and posts message 0x2000) */
 #include "match/ctx.h"
-
-typedef struct {
-    u8 payload;
-    char p1[7];
-    u8 is_free;
-    u8 flag;
-    char pa[2];
-    int type;
-    int listeners;
-} MsgSlot;
-
-typedef struct {
-    MsgSlot slot[10];
-    u32 posted;
-    char pcc[9];
-    u8 live;
-    s8 write;
-} MsgRing;
-
+#include "match/B/ringm.h"
 extern char D_802FB8F8[];
-extern void fn_8007bad8(const char *, ...);
-extern s32 debug_flush_stub(void);
-
-typedef struct {
-    char p0[8];
-    MsgRing ring;
-    char pe0[0x11c - 0xe0];
-    int melee_flag;
-    char p120[4];
-    f32 time_in_flag;
-} CombatManager;
-
-typedef struct {
-    char p0[0x28];
-    CombatManager *manager;
-    char p2c[0x48 - 0x2c];
-    u8 : 6, b02 : 1, b01 : 1;
-} PositionalModule;
-
-void fn_8013f0a4(PositionalModule *module)
-{
-    CombatManager *manager;
-    MsgRing *ring;
-    MsgSlot *slot;
-    s8 at, first;
-    int k;
-
-    if (!module->b02) return;
-    module->b02 = 0;
-    if (module->b01) return;
-
-    manager = module->manager;
-    if (manager->melee_flag != 0) {
-        manager->melee_flag = 0;
-        manager->time_in_flag = 0.0f;
-        ring = &manager->ring;
-        for (k = 0; k < 10; k++) {
-            MsgSlot *old = &ring->slot[k];
-            if (!old->is_free && old->type == 0x2000) {
-                old->is_free = 1;
-                old->type = 1;
-                old->flag = 0;
-                ring->live--;
-                break;
+typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x11c - 0xe0]; s32 melee_flag; char p120[4]; f32 melee_flag_time; } Mgr;
+typedef struct Module { char p0[0x28]; Mgr *control; char p2c[0x48 - 0x2c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } Module;
+void fn_8013f0a4(Module *p) {
+    Mgr *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
+    if (p->a6) {
+        k_ = 0;
+        p->a6 = k_;
+        if (!p->a7) {
+            c = p->control;
+            if (c->melee_flag != 0) {
+                c->melee_flag = k_;
+                c->melee_flag_time = 0.0f;
+                r_ = &c->ring;
+                for (k_ = 0; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_];
+                    if (t_->isfree == 0 && t_->type == 0x2000) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } }
+                r_ = &c->ring;
+                RING_POST_R(0x2000, D_802FB8F8 + 0x172, s)
+                *(u8 *)s = 0;
+                s->flag = 1;
             }
         }
-
-        /* The post cancels a second entry if the type is already pending. */
-        ring = &manager->ring;
-        if (ring->posted & 0x2000) {
-            for (k = 0; k < 10; k++) {
-                MsgSlot *old = &ring->slot[k];
-                if (!old->is_free && old->type == 0x2000) {
-                    old->is_free = 1;
-                    old->type = 1;
-                    old->flag = 0;
-                    ring->live--;
-                    break;
-                }
-            }
-        }
-        ring->posted |= 0x2000;
-        at = ring->write;
-        first = at;
-        do {
-            slot = &ring->slot[at];
-            if (slot->is_free) {
-                slot->is_free = 0;
-                slot->flag = 0;
-                slot->listeners = 0;
-                slot->type = 0x2000;
-                ring->live++;
-                ring->write = at + 1;
-                if (ring->write == 10) ring->write = 0;
-                goto found;
-            }
-            at++;
-            if (at == 10) at = 0;
-        } while (at != first);
-        fn_8007bad8(&D_802FB8F8[0x172]);
-        debug_flush_stub();
-        slot = NULL;
-    found:
-        slot->payload = 0;
-        slot->flag = 1;
     }
 }

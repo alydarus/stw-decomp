@@ -1,9 +1,10 @@
 /* EntLoad_TYPE_40_helper1 @ 80176b38  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_80177bac(char *, s32, s32, M2C_UNK);
-
-void fn_80176b38(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    fn_80177bac(arg0 + 0x18, arg2, arg3, 0);
-    M2C_FIELD(arg0, s8 *, 0x20) = 0;
+#include "match/entity_base.h"
+typedef struct SquadAttack { EntBase base; s32 x14; u8 x18[8]; s8 x20; } SquadAttack;
+void fn_80177bac(u8 *, s32, s32, s32);
+void fn_80176b38(SquadAttack *e, s32 a, s32 b, s32 c) {
+    e->x14 = a;
+    fn_80177bac(e->x18, b, c, 0);
+    e->x20 = 0;
 }

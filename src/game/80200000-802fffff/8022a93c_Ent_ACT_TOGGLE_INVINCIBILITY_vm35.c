@@ -1,19 +1,29 @@
 /* Ent_TYPE_25_vm35 @ 8022a93c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8022a93c {
+    char p0[0x34];
+    u32 x34;
+    char p38[0x68 - 0x38];
+    u8 x68;
+    char p69[0x8c - 0x69];
+    s32 x8c;
+    char p90[0x99 - 0x90];
+    s8 x99;
+} S8022a93c;
 M2C_UNK fn_800611e0(s32, u8);
-M2C_UNK fn_80066724(char *, M2C_UNK);
-M2C_UNK fn_8022b664(char *);
-
-char *fn_8022a93c(char *arg0, char *arg1) {
-    M2C_FIELD(arg0, u32 *, 0x34) = (u32) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u32 *, 0x34) = (u32) (M2C_FIELD(arg0, u32 *, 0x34) | (M2C_FIELD(arg1, u8 *, 1) << 8));
-    M2C_FIELD(arg0, u32 *, 0x34) = (u32) (M2C_FIELD(arg0, u32 *, 0x34) | (M2C_FIELD(arg1, u8 *, 2) << 0x10));
-    M2C_FIELD(arg0, u32 *, 0x34) = (u32) (M2C_FIELD(arg0, u32 *, 0x34) | (M2C_FIELD(arg1, u8 *, 3) << 0x18));
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x34) == 0) {
-        fn_800611e0(M2C_FIELD(arg0, s32 *, 0x8C), M2C_FIELD(arg0, u8 *, 0x68));
-        fn_80066724(arg0, 0);
-        fn_8022b664(arg0);
-        M2C_FIELD(arg0, s8 *, 0x99) = 1;
+M2C_UNK fn_80066724(S8022a93c *, M2C_UNK);    /* Entity_set_enabled */
+M2C_UNK fn_8022b664(S8022a93c *);
+/* reads a little-endian word from the stream; returns the stream after it */
+u8 *fn_8022a93c(S8022a93c *self, u8 *in) {
+    self->x34 = in[0];
+    self->x34 = self->x34 | (in[1] << 8);
+    self->x34 = self->x34 | (in[2] << 0x10);
+    self->x34 = self->x34 | (in[3] << 0x18);
+    if (self->x34 == 0) {
+        fn_800611e0(self->x8c, self->x68);
+        fn_80066724(self, 0);
+        fn_8022b664(self);
+        self->x99 = 1;
     }
-    return arg1 + 4;
+    return in + 4;
 }

@@ -38,7 +38,7 @@ extern int sda_m7424;
 extern Geometry *sda_m7428;
 extern char *sda_m7420, *sda_m741c, *sda_m7418, *sda_m7414, *sda_m7408, *sda_m7410, *sda_m740c;
 void *fn_80268b30(u32, char *, const char *, int, int);
-void fn_80295c70(void *, u32);
+void DCFlushRange(void *, u32);
 void fn_8007ec28(u8 **pp);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f37e8
@@ -158,6 +158,6 @@ void fn_8007ec28(u8 **pp)
         }
         p = (u32 *)s;
     }
-    fn_80295c70(temp, tempSize);
+    DCFlushRange(temp, tempSize);
     *pp = (u8 *)p;
 }

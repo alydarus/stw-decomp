@@ -1,4 +1,4 @@
-/* fn_8012e348 @ 8012e348  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+/* fn_8012e348 @ 8012e348  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
  * Block module of a character: starts the guard state (+0x70 = 5) against the given foe. Called by 8012d744 (GC
  * 8012d944) for events 5 and 6. If the guard bit 0x10 of +0x74 is already set it only refreshes the timers.
  * Character +0x310 is the embedded Health, whose first field is the stats pointer (published 80035d04 and
@@ -9,14 +9,7 @@
  * way round. Plain getters are accepted in this module family (Rulings 2026-12-19), and Health has inline members
  * in the published 80035d04 (a method of the Health object on Xbox, 0xa09e0).
  */
-/* GC 8012ef50 sets +0x4c from BattleStats.block_up_time, then 8012d4b4
- * subtracts frame_time. GC 8012e348 timestamps guard requests at +0x64,
- * tested against now - 0.5 in 8012d4b4. GC 8012de54 compares +0x60 (until)
- * with now. GC 8012f3d0 accumulates frame_time at +0x58 while state30c bit
- * 0x10 is set. See w6_types.h for battle_mode_b, Health.mode and block_skill.
- * GC 8012d4b4 validates foeUid against Character.uid. See battle_stats_bits.h
- * for flags79 and w6_types.h for flags235 and Health.flags42. GC 8012e49c
- * compares the same count against max_muller_count. */
+/* battle stats field names from include/include/battlestats_generated.h */
 #include "match/ctx.h"
 
 struct Bits {
@@ -27,33 +20,33 @@ struct BattleStats {
     char p0[0x5b];
     u8 max_muller_count;
     char p5c[0x79 - 0x5c];
-    Bits flags79;
+    Bits flags_79;
 };
 
 struct Health {
     BattleStats *stats;
     char p4[0x33 - 4];
-    s8 mullerCount;
+    s8 x33;
     char p34[0x42 - 0x34];
-    Bits flags42;
+    Bits x42;
     char p43;
 
-    int MullerCount() const { return mullerCount; }
+    int X33() const { return x33; }
     int MaxMullerCount() const { return stats->max_muller_count; }
 };
 
 struct Character {
     char p0[6];
-    u16 uid;
+    u16 x6;
     char p8[0x235 - 8];
-    Bits flags235;
+    Bits x235;
     char p236[0x310 - 0x236];
     Health health;
 };
 
 /* 0x14-byte clock block, as in the published 8012d744 */
 struct Clock {
-    f32 now, x4;
+    f32 x0, x4;
     u8 x8;
     f32 xc, x10;
 };
@@ -63,14 +56,14 @@ struct Block {
     Character *owner;
     char p30[0x44 - 0x30];
     Character *foe;
-    u32 foeUid;
-    f32 blockTimeLeft;
+    u32 x48;
+    f32 x4c;
     char p50[0x60 - 0x50];
-    f32 until;
-    f32 lastGuardTime;
+    f32 x60;
+    f32 x64;
     char p68[0x70 - 0x68];
-    int mode;
-    Bits flags;
+    int x70;
+    Bits x74;
 };
 
 extern "C" {
@@ -82,36 +75,36 @@ void fn_8012f01c(Block *b, Character *foe);
 
 extern "C" void fn_8012e348(Block *b, Character *foe)
 {
-    if (b->owner->health.flags42.b80) {
+    if (b->owner->health.x42.b80) {
         return;
     }
-    b->mode = 5;
-    b->lastGuardTime = D_80360434.now;
-    if (b->flags.b10) {
-        if (b->blockTimeLeft < 1.0f) {
-            b->blockTimeLeft += 1.0f;
+    b->x70 = 5;
+    b->x64 = D_80360434.x0;
+    if (b->x74.b10) {
+        if (b->x4c < 1.0f) {
+            b->x4c += 1.0f;
         }
-        b->flags.b20 = 0;
+        b->x74.b20 = 0;
         return;
     }
-    if (b->owner->health.MullerCount() >= b->owner->health.MaxMullerCount()) {
-        b->until = D_80360434.now;
+    if (b->owner->health.X33() >= b->owner->health.MaxMullerCount()) {
+        b->x60 = D_80360434.x0;
     } else {
-        b->until = -1.0f;
+        b->x60 = -1.0f;
     }
-    b->flags.b04 = 1;
-    b->flags.b10 = 1;
+    b->x74.b04 = 1;
+    b->x74.b10 = 1;
     b->foe = foe;
     if (foe) {
-        b->foeUid = foe->uid;
+        b->x48 = foe->x6;
     }
-    b->flags.b20 = 0;
+    b->x74.b20 = 0;
     fn_8012ef50(b, 0.005f);
-    if (b->blockTimeLeft < 1.0f) {
-        b->blockTimeLeft += 1.0f;
+    if (b->x4c < 1.0f) {
+        b->x4c += 1.0f;
     }
     fn_8012dc28(b);
-    if (b->owner->health.stats->flags79.b04 && !b->owner->flags235.b08) {
+    if (b->owner->health.stats->flags_79.b04 && !b->owner->x235.b08) {
         fn_8012f01c(b, foe);
     }
 }

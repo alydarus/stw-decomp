@@ -1,14 +1,22 @@
 /* FUN_80287a3c @ 80287a3c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Activity step (owner at +4): sets the owner's anim_time (0x198) to 0 and anim_frame (0x194) to 0 and calls 800abb38
+   with the embedded animation player (0xe0) as both arguments, like 8028738c; names from character_generated.h. */
 #include "match/ctx.h"
-M2C_UNK fn_800abb38(char *, char *, char *);
 
-void fn_80287a3c(char *arg0) {
-    char *temp_r3;
-    char *temp_r5;
+typedef struct AnimPlayer { u8 b[0xa8]; } AnimPlayer;
+typedef struct Character {
+    u8 pad0[0xe0];
+    AnimPlayer anim;
+    u8 pad188[0x194 - 0x188];
+    int anim_frame;
+    f32 anim_time;
+} Character;
+typedef struct Act { int x0; Character *owner; } Act;
+void fn_800abb38(AnimPlayer *a, AnimPlayer *b);
 
-    temp_r5 = M2C_FIELD(arg0, char **, 4);
-    M2C_FIELD(temp_r5, f32 *, 0x198) = (f32) (0.0f);
-    temp_r3 = temp_r5 + 0xE0;
-    M2C_FIELD(temp_r5, s32 *, 0x194) = 0;
-    fn_800abb38(temp_r3, temp_r3, temp_r5);
+void fn_80287a3c(Act *p) {
+    Character *o = p->owner;
+    o->anim_time = 0.0f;
+    o->anim_frame = 0;
+    fn_800abb38(&o->anim, &o->anim);
 }

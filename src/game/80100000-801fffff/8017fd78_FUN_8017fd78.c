@@ -1,11 +1,12 @@
 /* FUN_8017fd78 @ 8017fd78  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
 #include "match/ctx.h"
-struct BF8 { char pad[8]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 extern u8 sda13_m6cbd;
-void fn_8017fd78(char *arg0, s32 arg1) {
-    if ((u8) sda13_m6cbd != 0) {
-        M2C_FIELD(arg0, s32 *, 4) = arg1;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        ((struct BF8 *)arg0)->b0 = 0;
+/* sound slot (O of 8017fdf8): sound at +4, handle +0xc, playing flag +8 */
+typedef struct SoundSlot { s32 x0; s32 x4; u8 b0 : 1, b1 : 7; u8 x9[3]; s32 xc; } SoundSlot;
+void fn_8017fd78(SoundSlot *s, s32 v) {
+    if (sda13_m6cbd != 0) {
+        s->x4 = v;
+        s->xc = 0;
+        s->b0 = 0;
     }
 }

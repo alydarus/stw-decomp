@@ -8,8 +8,8 @@ typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Stats { char p0[0x52]; s16 x52; };
-struct Unit { char p0[0x24c]; Bits x24c; char p24d[7]; int x254; char p258[0xb8]; Stats *x310; char p314[0xc]; f32 x320; bool Moving() {
+struct Stats { char p0[0x52]; s16 max_health; };
+struct Unit { char p0[0x24c]; Bits x24c; char p24d[7]; int x254; char p258[0xb8]; Stats *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */ char p314[0xc]; f32 x320; bool Moving() {
         bool moving = true;
         if (!x24c.b5) {
             if (!x24c.b6) moving = false;
@@ -46,5 +46,5 @@ extern "C" void fn_8024b6c0(O *o) {
         o->x38 = 100;
     }
     if (o->x90 >= o->x94) o->x54 -= o->x28->x118;
-    if (o->x2c->x254 == 71 || o->x2c->x254 == 69) o->x6a = o->x2c->x310->x52;
+    if (o->x2c->x254 == 71 || o->x2c->x254 == 69) o->x6a = o->x2c->stats->max_health;
 }

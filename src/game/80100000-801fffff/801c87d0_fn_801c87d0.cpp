@@ -23,9 +23,9 @@ struct Wander {
     Class_v80316cf0 *focus;
 };
 
-extern "C" f32 Rng_float(int *rng);
-extern "C" f32 fabsf_ptr(f32 *v);
-extern "C" double atan2(double y, double x);
+extern "C" f32 fn_80206100(int *rng);
+extern "C" f32 fn_80012ad0(f32 *v);
+extern "C" double fn_802d1ea0(double y, double x);
 extern int sda_m6630;
 
 static inline int round_f(f32 x)
@@ -36,7 +36,7 @@ static inline int round_f(f32 x)
 extern "C" void fn_801c87d0(Wander *w)
 {
     Ch *target;
-    w->time = 6.0f * Rng_float(&sda_m6630);
+    w->time = 6.0f * fn_80206100(&sda_m6630);
     if (w->time < 0.6f) w->time += 0.6f;
     if (w->focus) {
         V *p;
@@ -45,24 +45,24 @@ extern "C" void fn_801c87d0(Wander *w)
         if (w->time < 1.0f) w->time += 1.0f;
         o = w->owner;
         p = w->focus->vf098();
-        w->heading = atan2(p->x - o->x, p->z - o->z);
+        w->heading = fn_802d1ea0(p->x - o->x, p->z - o->z);
         d = w->heading - w->owner->yaw;
         w->turn = d - 6.2831855f * (f32)round_f(d / 6.2831855f);
-        if (fabsf_ptr(&w->turn) < 0.05f) w->turn = 0.0f;
+        if (fn_80012ad0(&w->turn) < 0.05f) w->turn = 0.0f;
     } else if (!(target = w->target)) {
-        w->turn = 0.5f * Rng_float(&sda_m6630) + 0.5f;
-        if (Rng_float(&sda_m6630) > 0.5f) w->turn = -w->turn;
+        w->turn = 0.5f * fn_80206100(&sda_m6630) + 0.5f;
+        if (fn_80206100(&sda_m6630) > 0.5f) w->turn = -w->turn;
     } else {
         f32 d, r;
-        w->heading = atan2(target->x - w->owner->x, target->z - w->owner->z);
+        w->heading = fn_802d1ea0(target->x - w->owner->x, target->z - w->owner->z);
         d = w->heading - w->owner->yaw;
         r = d - 6.2831855f * (f32)round_f(d / 6.2831855f);
         w->turn = r;
         if (r < 0.0f) {
-            w->turn = w->turn - 0.5f * Rng_float(&sda_m6630);
+            w->turn = w->turn - 0.5f * fn_80206100(&sda_m6630);
             if (w->turn > -0.25f) w->turn -= 0.3f;
         } else {
-            w->turn = 0.5f * Rng_float(&sda_m6630) + w->turn;
+            w->turn = 0.5f * fn_80206100(&sda_m6630) + w->turn;
             if (w->turn < 0.25f) w->turn += 0.3f;
         }
     }
