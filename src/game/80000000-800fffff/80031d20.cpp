@@ -38,8 +38,8 @@ extern float sda2_m7c40;
 extern char sda13_m6630;
 extern "C" int fn_80206120(void *, int);    /* random number up to n */
 typedef struct { float x, y, z, w; } V4;
-extern "C" double fn_802d17a8(double);    /* cos */
-extern "C" double fn_802d1d10(double);    /* sin */
+extern "C" double cos(double);    /* cos */
+extern "C" double sin(double);    /* sin */
 extern float sda2_m7c70;
 struct Wander { char p[0x20]; Character *who; char q[0x5c - 0x24]; V4 goal; int state, lastState; float wait; H marker; };
 extern "C" void fn_80031d20(Wander *o) {
@@ -59,8 +59,8 @@ extern "C" void fn_80031d20(Wander *o) {
     v->z = 1.0f;
     o->wait = t;
     r = o->who->heading;
-    cs = (float)fn_802d17a8(r);
-    sn = (float)fn_802d1d10(r);
+    cs = (float)cos(r);
+    sn = (float)sin(r);
     {
         Character *t = o->who;
         float sx, sy, sz;

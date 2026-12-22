@@ -1,4 +1,4 @@
-/* 80006c68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80006c68; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80006c68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80006c68 */
 //CPP
 #include "match/ctx.h"
 
@@ -8,10 +8,10 @@ extern signed char sda13_m78d0;
 extern unsigned sda13_m78d4;
 extern unsigned sda13_m7900;
 extern unsigned sda13_m78fc;
-extern "C" void fn_802b6528(unsigned char *, char *, char *, char *, char *);
-extern "C" unsigned GXGetOverflowCount(void);
-extern "C" void fn_80296a30(const char *, ...);
-extern "C" void fn_80296ab0(const char *, int, const char *, ...);
+extern "C" void GXGetGPStatus(unsigned char *, char *, char *, char *, char *);
+extern "C" unsigned fn_802b67f4(void);
+extern "C" void OSReport(const char *, ...);
+extern "C" void OSPanic(const char *, int, const char *, ...);
 extern "C" void fn_80006470(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802de600
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -72,14 +72,14 @@ extern "C" void fn_80006c68(void) {
     if (sda13_m78d8 == 0) { sda13_m78dc = 0; sda13_m78d8 = 1; }
     if (sda13_m78d0 == 0) { sda13_m78d4 = 0; sda13_m78d0 = 1; }
     sda13_m7900 = sda13_m7900 + 1;
-    fn_802b6528(&ok, &c, &c, &c, &c);
-    t = GXGetOverflowCount();
+    GXGetGPStatus(&ok, &c, &c, &c, &c);
+    t = fn_802b67f4();
     if (ok && t == sda13_m78d4) {
         sda13_m78dc = sda13_m78dc + 1;
         if ((unsigned)sda13_m78dc >= sda13_m78fc) {
-            fn_80296a30("---------WARNING : HANG AT HIGH WATERMARK----------\n");
+            OSReport("---------WARNING : HANG AT HIGH WATERMARK----------\n");
             fn_80006470();
-            fn_80296ab0("gc_link_first.cpp", 0x503, "Halting program");
+            OSPanic("gc_link_first.cpp", 0x503, "Halting program");
         }
     } else {
         sda13_m78d4 = t;

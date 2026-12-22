@@ -1,4 +1,5 @@
 /* 80150a2c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80150a2c */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -10,9 +11,9 @@ typedef struct {
     char p[0x14];
     char x14[0xe0 - 0x14];
     char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
     struct F8 f1b0;
 } A;
 typedef struct { char p0[6]; u16 x6; char p8[0x30c - 8]; struct F8 f30c; } G;
@@ -47,19 +48,19 @@ void fn_80180b20(int *, void *);
 int fn_80206120(int *, int);
 static inline void setState(A *p, int s, int n) {
     if (p->f1b0.a0) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = sda2_m5dc0;
-    p->x19c = sda2_m5db8;
-    p->x194 = (int)(p->x198 / sda2_m5d38);
+    p->anim_id = s;
+    p->anim_time = sda2_m5dc0;
+    p->anim_rate = sda2_m5db8;
+    p->anim_frame = (int)(p->anim_time / sda2_m5d38);
     p->f1b0.a0 = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + n;
-    { f32 e = sda2_m5d38 * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
+    p->anim_time_prev = p->anim_time;
+    p->anim_frame_end = p->anim_frame + n;
+    { f32 e = sda2_m5d38 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
     fn_800abb38(p->xe0, p->xe0);
 }
 static inline void stop(A *p) {
-    p->x198 = sda2_m5dc0;
-    p->x194 = 0;
+    p->anim_time = sda2_m5dc0;
+    p->anim_frame = 0;
     fn_800abb38(p->xe0, p->xe0);
 }
 static inline void attach(O *o) {
@@ -75,7 +76,7 @@ void fn_80150a2c(O *o) {
         if (g && o->x24 != g->x6) o->x20 = 0;
     }
     a = o->x4;
-    switch (a->x1ac) {
+    switch (a->anim_id) {
     case 0x1a:
         if (!fn_8014f584(o)) stop(o->x4);
         break;

@@ -104,7 +104,7 @@ u8 fn_80264810(Stream *);
 void fn_800468e0(Actor *, int, int, int);
 void fn_80206810(void *);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 float fn_80012ad0(float *);
 double fn_802d1ea0(double, double);
 void fn_80082658(Thrown *t);
@@ -127,7 +127,7 @@ static inline void Play(Actor *a, int motion, int loop) {
         a->loopEnd = a->frame + 2;
         a->loopTime = FrameTime(a->loopEnd) - a->loopFrom;
     }
-    fn_800abb38(a->timer, a->timer);
+    FUN_800abb38(a->timer, a->timer);
 }
 /* whether the stream still plays the sound that this owner started on it */
 static inline u8 PlayingOn(Stream *s, u32 *owner, u32 id) {

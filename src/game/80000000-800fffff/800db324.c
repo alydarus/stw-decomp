@@ -13,7 +13,7 @@ void fn_800d3bd0(void *);
 void fn_800d3bb0(void *, void *);
 void fn_800d1b0c(void *, char *);
 char *fn_80076740(void *, int, int);
-void fn_802c9f14(char *, char *, ...);
+void sprintf(char *, char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9060
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -65,7 +65,7 @@ void fn_800db324(O *o) {
         }
         fn_800d1b0c(&o->xc[i], it->x24);
         if (it->x32) {
-            fn_802c9f14(it->x20, "%d/%d", it->x33, it->x32);
+            sprintf(it->x20, "%d/%d", it->x33, it->x32);
             o->xc[i].x20 = it->x20;
         } else if (it->x30 == 1) {
             o->xc[i].x20 = fn_80076740(D_80361bf8, 0x62, 0);

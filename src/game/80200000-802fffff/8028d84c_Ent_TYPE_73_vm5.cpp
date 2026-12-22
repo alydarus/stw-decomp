@@ -1,21 +1,24 @@
 /* Ent_TYPE_73_vm5 @ 8028d84c  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
+/* Entity type 73 (vtable 80340148): the fifth virtual of its effect (+0x14, as in its destructor 8028d758). */
 #include "match/ctx.h"
-struct VT {
-    virtual int v0();
-    virtual int v1();
-    virtual int v2();
-    virtual int v3();
-    virtual int v4();
-    virtual int v5();
+struct Effect {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+};
+struct Entity_80340148 {
+    char p0[0x14];
+    Effect *effect;
+    int x18;
 };
 extern "C" {
-void fn_8028d84c(char *arg0) {
-    char **temp_r3;
-
-    temp_r3 = M2C_FIELD(arg0, char ***, 0x14);
-    if (temp_r3 != NULL) {
-        ((VT *)temp_r3)->v5();
+void fn_8028d84c(Entity_80340148 *e) {
+    if (e->effect != NULL) {
+        e->effect->v5();
     }
 }
 

@@ -1,10 +1,15 @@
 /* FUN_802809b0 @ 802809b0  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Constructor of a slot record (id + four floats) of the static slot tables of __sinit 802800b4, which passes it the
+   id and a vector (all four words are copied). */
 #include "match/ctx.h"
-#include "match/C/ctx_C.h"
-void fn_802809b0(char *arg0, s32 arg1, const char *arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_CFIELD(arg2, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_CFIELD(arg2, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_CFIELD(arg2, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_CFIELD(arg2, f32 *, 0xC);
+
+typedef struct V4 { f32 x, y, z, w; } V4;
+typedef struct SL { int id; f32 v[4]; } SL;
+
+void fn_802809b0(SL *self, int id, const V4 *v) {
+    self->id = id;
+    self->v[0] = v->x;
+    self->v[1] = v->y;
+    self->v[2] = v->z;
+    self->v[3] = v->w;
 }

@@ -17,7 +17,7 @@ struct D : A {
     char p80[0x94 - 0x80];
     u8 x94;
 };
-extern "C" void fn_800350b8(D *, const V4 *, short);
+extern "C" void FUN_800350b8(D *, const V4 *, short);
 static inline void set3(V4 *v, f32 a, f32 b, f32 c) { v->x = a; v->y = b; v->z = c; }
 static inline f32 mag2(const V4 *v) {
     f32 xx = v->x * v->x;
@@ -41,7 +41,7 @@ extern "C" u8 fn_80034f30(D *o, const V4 *p, short s) {
         set3(pd, t->x - p->x, t->y - p->y, t->z - p->z);
         if (mag2(pd) > o->x58) {
             o->x94 = 1;
-            fn_800350b8(o, p, s);
+            FUN_800350b8(o, p, s);
         }
     } else {
         T *t = o->x20;
@@ -56,7 +56,7 @@ extern "C" u8 fn_80034f30(D *o, const V4 *p, short s) {
             V4 e;
             V4 *pe = &e;
             set3(pe, o->x74 - p->x, o->x78 - p->y, o->x7c - p->z);
-            if (mag2(pe) > o->x5c) fn_800350b8(o, p, s);
+            if (mag2(pe) > o->x5c) FUN_800350b8(o, p, s);
         }
     }
     return o->x94;

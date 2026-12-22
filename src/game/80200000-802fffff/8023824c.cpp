@@ -69,10 +69,10 @@ struct Fighter {
     char p1b1[0x1c4 - 0x1b1];
     u8 moved;
     char p1c5[0x233 - 0x1c5];
-    Bits x233;
-    Bits x234;
+    Bits flags233;
+    Bits flags234;
     Bits x235;
-    Bits x236;
+    Bits flags236;
     char p237[0x240 - 0x237];
     u8 x240;
     char p241[0x310 - 0x241];
@@ -187,16 +187,16 @@ extern "C" u8 fn_8023824c(Approach *a) {
         if (a->fighter->motion != StandStill) a->fighter->Play(StandStill, 1.0f);
         {
             Fighter *f = a->fighter;
-            f->x233.b6 = 1;
-            f->x233.b7 = 0;
+            f->flags233.b6 = 1;
+            f->flags233.b7 = 0;
         }
         if (fn_80012ad0(&turn) < 0.017453292f) {
             a->x3c.b0 = 1;
             a->fighter->Play(a->motionAtGoal, 1.0f);
-            a->fighter->x236.b6 = 1;
+            a->fighter->flags236.b6 = 1;
             {
                 Fighter *f = a->fighter;
-                f->x234.b0 = 1;
+                f->flags234.b0 = 1;
                 f->x240 = 0;
             }
             a->x0.b4 = 0;
@@ -223,7 +223,7 @@ extern "C" u8 fn_8023824c(Approach *a) {
         c2 = (float)fn_802d17a8(heading);
         s2 = (float)fn_802d1d10(heading);
         perSecond = m->PerSecond();
-        a->fighter->x233.b7 = 1;
+        a->fighter->flags233.b7 = 1;
         a->fighter->x44 = 0;
         {
             Fighter *f = a->fighter;

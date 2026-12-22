@@ -7,7 +7,7 @@ typedef struct { int x0; E *x4; int x8; char *xc; } O;
 extern char D_8031c1a4[];
 extern char D_8031c1b8[];
 extern void fn_8007b3ec(char *);
-extern void fn_800abb38(char *, char *);
+extern void FUN_800abb38(char *, char *);
 extern void fn_80022bbc(O *, int);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 static inline void base(O *o) {
@@ -19,7 +19,7 @@ static inline void base(O *o) {
 }
 static inline void stop(E *q, int z) {
     q->f1b0.a0 = z;
-    fn_800abb38(q->xe0, q->xe0);
+    FUN_800abb38(q->xe0, q->xe0);
 }
 static inline float wrap(float a) { return a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f); }
 static inline void seta(E *e, float a) { if (e->x50 != a) e->x1c4 = 1; e->x50 = a; }

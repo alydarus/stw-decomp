@@ -1,16 +1,16 @@
 /* 801bcda0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
 #include "match/ctx.h"
 typedef struct M44 { float m[4][4]; } M44;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 M44 *fn(M44 *m, float a, float b, float c) {
     float sb, sa, ca, cb, sc, cc, s1, c1;
-    sa = fn_802d17a8(a);
-    ca = fn_802d1d10(a);
-    sb = fn_802d17a8(b);
-    cb = fn_802d1d10(b);
-    sc = fn_802d17a8(c);
-    cc = fn_802d1d10(c);
+    sa = cos(a);
+    ca = sin(a);
+    sb = cos(b);
+    cb = sin(b);
+    sc = cos(c);
+    cc = sin(c);
     s1 = sc * cb;
     m->m[0][0] = sc * sb;
     m->m[0][1] = -cc * sa + ca * s1;

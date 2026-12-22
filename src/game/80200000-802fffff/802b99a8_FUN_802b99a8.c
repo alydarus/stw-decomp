@@ -1,20 +1,23 @@
-/* FUN_802b99a8 @ 802b99a8  EXACT GC/1.2.5n -O4,p -inline auto - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* Dolphin GXTexture.c and GXInit.c: __GXDefaultTexRegionCallback calls this at 802b4be0 to read fmt (+0x14). */
+/* FUN_802b99a8 @ 802b99a8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* GX GXTexture.c GXGetTexObjFmt (TP libs/dolphin/src/gx/GXTexture.c): after GXInitTexObjWrapMode 802b998c and before
+   GXGetTexObjMipMap 802b99b0 (flags +0x1f), as in TP; returns fmt (+0x14) of the texture object. */
 #include "refs/tp/libs/dolphin/include/dolphin/gx.h"
 
 typedef struct __GXTexObjInt_struct {
-    u32 mode0, mode1;
-    u32 image0, image3;
-    void* userData;
+    u32 mode0;
+    u32 mode1;
+    u32 image0;
+    u32 image3;
+    void *userData;
     GXTexFmt fmt;
     u32 tlutName;
     u16 loadCnt;
     u8 loadFmt;
     u8 flags;
-} __GXTexObjInt;
+} __GXTexObjInt; /* GXTexture.c private texture object (TP libs/dolphin/src/gx/GXTexture.c) */
 
-GXTexFmt fn_802b99a8(const GXTexObj* obj)
-{
-    const __GXTexObjInt* tex = (const __GXTexObjInt*)obj;
-    return tex->fmt;
+GXTexFmt GXGetTexObjFmt(const GXTexObj *to) {
+    const __GXTexObjInt *t = (const __GXTexObjInt *)to;
+
+    return t->fmt;
 }

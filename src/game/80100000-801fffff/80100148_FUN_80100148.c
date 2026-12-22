@@ -1,5 +1,9 @@
 /* FUN_80100148 @ 80100148  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80100148(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 3) = arg1;
+/* same four-byte record as 80100134; this one sets only the last byte (called by 800f0458) */
+typedef struct Bytes4 {
+    s8 x0, x1, x2, x3;
+} Bytes4;
+void fn_80100148(Bytes4 *p, s8 v) {
+    p->x3 = v;
 }

@@ -1,4 +1,5 @@
 /* 801374a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801374a0 */
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -6,8 +7,8 @@ typedef signed char s8;
 typedef struct { float x, y, z; } V3;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } F8;
 typedef struct { char p0[0x128]; F8 x128; } A28;
-typedef struct { char p0[0x70]; s8 x70; } T310;
-typedef struct { char p0[0x310]; T310 *x310; } A2c;
+typedef struct { char p0[0x70]; s8 surrounding_skill; } T310;
+typedef struct { char p0[0x310]; T310 *stats; } A2c;
 typedef struct O O;
 struct O {
     char p0[0x28];
@@ -71,7 +72,7 @@ void fn_801374a0(O *o) {
                     o->x64--;
                 } else {
                     o->x7c.b2 = 1;
-                    o->x64 = o->x2c->x310->x70;
+                    o->x64 = o->x2c->stats->surrounding_skill;
                     if (o->x64 <= 0) o->x74 = 0.5f;
                 }
                 if (o->x7c.b1) {

@@ -41,12 +41,12 @@ extern char D_80316cb0[];
 extern G D_80359ce0;
 extern const u32 sda2_m7258;
 extern char *fn_80075154(char *);
-extern char *fn_802cd2a4(char *, const char *);
-extern char *fn_802cd314(char *, const char *);
+extern char *strcat(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern void CopyBytes(void *, void *, u32);
 extern char *fn_80268b30(u32, char *, char *, int, int);
 extern void fn_80268d78(void *);
-extern u32 fn_802cd3cc(const char *);
+extern u32 strlen(const char *);
 extern void fn_80063ec4(O **, u32, char *);
 extern void fn_80063998(Q **, u32, char *);
 extern void fn_80063e28(char ***, u32, char *);
@@ -85,10 +85,10 @@ extern "C" void fn_80061e04(T *t) {
     u8 ok;
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
     else scpy(path, D_802ec9e0 + 0x1ab);
-    fn_802cd2a4(path, D_802ec9e0 + 0x1ac);
+    strcat(path, D_802ec9e0 + 0x1ac);
     ext = D_802ec998;
-    fn_802cd314(full, path);
-    fn_802cd2a4(full, (char *)&ext);
+    strcpy(full, path);
+    strcat(full, (char *)&ext);
     St st;
     {
         Str nm(full);
@@ -123,8 +123,8 @@ extern "C" void fn_80061e04(T *t) {
         char *d = t->x0;
         char *s = (char *)p + p[2];
         for (u32 i = 0; i < p[4]; i++) {
-            u32 n = fn_802cd3cc(s);
-            fn_802cd314(d, s);
+            u32 n = strlen(s);
+            strcpy(d, s);
             t->x4[i] = d;
             d += n + 1;
             s += n + 1;
