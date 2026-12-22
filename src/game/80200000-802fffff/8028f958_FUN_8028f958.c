@@ -1,16 +1,28 @@
 /* FUN_8028f958 @ 8028f958  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Takes the next free effect from a pool (capacity, count in use, item storage, pointer list - the pool shape of
+   80281778/8028180c), fills it with 8028f9c8 (ring radius 4.0) and returns its word +4; -1 when the pool is full. */
 #include "match/ctx.h"
-s32 fn_8028f9c8(s32, s32, s32, f32);
-s32 fn_8028f958(char *arg0, s32 arg1, s32 arg2) {
-    s32 temp_r4;
-    s32 temp_r6;
 
-    temp_r6 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r6 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        fn_8028f9c8((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r6 * 4)))), arg1, arg2, (4.0f));
-        temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r4 + 1);
-        return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r4 * 4)))), s32 *, 4);
+typedef struct Effect {
+    int x0;
+    int x4;
+} Effect;
+typedef struct Pool {
+    int cap;
+    int n;
+    Effect *items;
+    Effect **arr;
+} Pool;
+void fn_8028f9c8(Effect *, int, int, f32);
+
+int fn_8028f958(Pool *pool, int a, int b) {
+    int i;
+
+    if (pool->n < pool->cap) {
+        fn_8028f9c8(pool->arr[pool->n], a, b, 4.0f);
+        i = pool->n;
+        pool->n = i + 1;
+        return pool->arr[i]->x4;
     }
     return -1;
 }

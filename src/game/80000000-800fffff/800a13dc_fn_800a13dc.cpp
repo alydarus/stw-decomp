@@ -9,7 +9,7 @@
    - m->owner is read before id is stored; fn_800a24f8 takes the id sign-extended (s8 parameter, extsb at 800a1488).
    - slot 1 is kept for flag-0x80 objects; the scan starts at 2, or at the object's config preferred_pos_ref with bit
      1u << (preferred_pos_ref - 1) (Xbox pair 0xa1e70: same order, 0xa1f22..2e).
-   - fn_800a2608 is called by address: its catalogue symbol is the shared name `fn`.
+   - fn is called by address: its catalogue symbol is the shared name `fn`.
    - grey area: `(s32)i < 0x10` reproduces the DOL's signed compare of the zero-extended u16 counter
      (800a1540 clrlwi 16, 800a1544 cmpwi); a plain u16 compare gives cmplwi. The cast does not change the value.
    ORIGINAL UNDEFINED BEHAVIOUR (kept on purpose, it is what both binaries do): `preferred_pos_ref` is the byte +0x71 of the
@@ -69,7 +69,7 @@ struct Manager {
 extern "C" {
 void FUN_800a1650(Manager *m);
 int fn_800a24f8(Manager *m, s8 id, Member *o);
-void fn_800a2608(Group *g, Member *o, u8 n);
+void fn(Group *g, Member *o, u8 n);
 }
 
 extern "C" u8 fn_800a13dc(Manager *m, u8 id, Member *o)
@@ -83,14 +83,14 @@ extern "C" u8 fn_800a13dc(Manager *m, u8 id, Member *o)
     FUN_800a1650(m);
     if (!o->flags.m40) {
         o->slot = 0x10;
-        fn_800a2608(&m->groups[id], o, 0x10);
+        fn(&m->groups[id], o, 0x10);
         return 0x10;
     }
     if (o->flags.m80) {
         u16 *mask = &m->groups[id].used;
         Group *g = &m->groups[id];
         if (!(*mask & 1)) {
-            fn_800a2608(g, o, 1);
+            fn(g, o, 1);
             fn_800a24f8(m, id, o);
             *mask |= 1;
             o->slot = 1;
@@ -109,11 +109,11 @@ extern "C" u8 fn_800a13dc(Manager *m, u8 id, Member *o)
         if (!(m->used(id) & bit)) {
             m->groups[id].used |= bit;
             o->slot = i;
-            fn_800a2608(&m->groups[id], o, i);
+            fn(&m->groups[id], o, i);
             return i;
         }
     }
-    fn_800a2608(&m->groups[id], o, 0x10);
+    fn(&m->groups[id], o, 0x10);
     o->slot = 0x10;
     return 0x10;
 }

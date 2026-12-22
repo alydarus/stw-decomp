@@ -6,7 +6,9 @@ typedef struct { char p[0x64]; void *x64; char p68[4]; void *x6c; } R;
 typedef struct O { char p[0x20]; R *x20; char p24[0x34 - 0x24]; float x34; unsigned int x38; u8 x3c; char p3d[3]; float x40; u8 x44; char p45[3]; float x48; u8 x4c; char p4d[3]; float x50; u8 x54; char p55[7]; u8 x5c, x5d; } O;
 extern char D_803a871c[];
 extern u8 D_803a87cc[];
-extern char D_8035b330[];
+/* the world at 8035b330: frame number at +0x44 */
+typedef struct { char p[0x44]; unsigned int x44; } World;
+extern World D_8035b330;
 extern char D_80360434[];
 extern char D_8038d9e0[];
 extern O *sda_m6b70;
@@ -42,12 +44,12 @@ void fn_80170e74(O *o) {
         o->x54 = 1;
         o->x4c = 1;
         o->x34 = 0.0f;
-        o->x38 = *(unsigned int *)(D_8035b330 + 0x44);
+        o->x38 = D_8035b330.x44;
         o->x3c = 0;
         o->x5d = 1;
     }
-    if (o->x38 != *(unsigned int *)(D_8035b330 + 0x44)) o->x34 += *(float *)(D_80360434 + 4);
-    if (chk(o, o->x50, &o->x54)) fn_80066f40(D_8035b330, o->x20->x64, o);
+    if (o->x38 != D_8035b330.x44) o->x34 += *(float *)(D_80360434 + 4);
+    if (chk(o, o->x50, &o->x54)) fn_80066f40(&D_8035b330, o->x20->x64, o);
     if (chk(o, o->x40, &o->x44)) {
         fn_800666e8(o, o);
         o->x5c = 1;
@@ -58,7 +60,7 @@ void fn_80170e74(O *o) {
         return;
     }
     if (chk(o, o->x48, &o->x4c)) {
-        fn_80066f40(D_8035b330, o->x20->x6c, o);
+        fn_80066f40(&D_8035b330, o->x20->x6c, o);
         setb((G *)D_803a871c);
     }
     if (o->x5c) {

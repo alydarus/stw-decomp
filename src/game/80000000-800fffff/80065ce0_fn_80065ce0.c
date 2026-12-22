@@ -1,12 +1,12 @@
 /* fn_80065ce0 @ 80065ce0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
-/* Extern FUN_8007c188 as the binary shows (issue #14): GC body reads and writes the word at 0(r3) and returns f1; Xbox pair 0x11270 returns st0. */
+/* Extern fn_8007c188 as the binary shows (issue #14): GC body reads and writes the word at 0(r3) and returns f1; Xbox pair 0x11270 returns st0. */
 #include "match/ctx.h"
 
 typedef struct { f32 x, y, z, w; } E;
 typedef struct { char p[0x1c]; E e[256]; } O;
 
 extern u32 sda_m662c;
-extern f32 FUN_8007c188(u32 *seed);
+extern f32 fn_8007c188(u32 *seed);
 
 void fn_80065ce0(O *o) {
     int i, j, k;
@@ -16,7 +16,7 @@ void fn_80065ce0(O *o) {
         o->e[i].y = 130.0f;
         o->e[i].z = 50.0f;
         o->e[i].w = 0.0f;
-        r = FUN_8007c188(&sda_m662c) * 100.0f - 50.0f;
+        r = fn_8007c188(&sda_m662c) * 100.0f - 50.0f;
         o->e[i].x += r;
         o->e[i].y += r;
     }

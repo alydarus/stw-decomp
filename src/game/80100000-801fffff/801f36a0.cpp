@@ -10,8 +10,8 @@ extern "C" GC D_8038d3c8;
 extern "C" char D_80358f58[];
 struct SS { char p[0x1d]; u8 x1d; };
 extern "C" SS *fn_8005cf7c(void *);
-extern "C" double fn_802d1d10(double);
-extern "C" double fn_802d17a8(double);
+extern "C" double sin(double);
+extern "C" double cos(double);
 struct P { char p[0x10]; f32 x10; };
 struct St { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual u8 busy(); virtual void a5(); virtual u8 hit(P *, V4 *, f32); };
 struct A { char p0[0x60]; St *x60; };
@@ -44,9 +44,9 @@ struct O {
             t = 3.1415927f + p->x10;
             x25 = 0;
             a = Wrap(t, 6.2831855f);
-            d.x = fn_802d1d10(a);
+            d.x = sin(a);
             d.y = 0.0f;
-            d.z = fn_802d17a8(a);
+            d.z = cos(a);
             aim(&d, p, &out);
             if (tryhit(p, &out)) return true;
         }
