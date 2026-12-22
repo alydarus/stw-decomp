@@ -21,8 +21,8 @@ typedef struct {
 typedef struct { char p[4]; Unit *unit; char p8[0x18 - 8]; Unit *target; char p1c[0x3a - 0x1c]; F8 x3a; } Walk;
 extern double fn_802d1ea0(double, double);
 extern void fn_801dcd14(Walk *, V4 *, Anim *, V3 *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern void fn_8001e704(Walk *, V3 *);
 extern void fn_80023978(Walk *, float);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
@@ -59,8 +59,8 @@ void fn_801dca60(Walk *o) {
             V3 at;
             a = fn_802d1ea0(e->pos.x - o->target->pos.x, e->pos.z - o->target->pos.z);
             reach = t->reach;
-            s = fn_802d17a8(a);
-            c = fn_802d1d10(a);
+            s = cos(a);
+            c = sin(a);
             turned(&at, 0.0f, 0.0f, reach, s, c);
             {
                 Unit *h = o->unit;

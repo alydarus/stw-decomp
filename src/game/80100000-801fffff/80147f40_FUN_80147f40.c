@@ -1,6 +1,8 @@
 /* FUN_80147f40 @ 80147f40  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80147f40(char *arg0, f32 farg0) {
-    M2C_FIELD(arg0, s8 *, 0xA8) = 1;
-    M2C_FIELD(arg0, f32 *, 0xAC) = farg0;
+/* sets the flag at +0xa8 and the value at +0xac (called from 8000eef8 and 8000fe0c) */
+typedef struct ObjA8 { u8 x0[0xa8]; s8 xa8; u8 xa9[3]; f32 xac; } ObjA8;
+void fn_80147f40(ObjA8 *o, f32 v) {
+    o->xa8 = 1;
+    o->xac = v;
 }

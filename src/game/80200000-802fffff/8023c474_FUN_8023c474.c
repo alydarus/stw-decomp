@@ -1,22 +1,30 @@
 /* FUN_8023c474 @ 8023c474  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
-s32 fn_8023c474(char *arg0, const char *arg1) {
-    s32 temp_r5;
-    s32 temp_r6;
-    char *temp_r5_2;
-
-    temp_r6 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r6 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        temp_r5_2 = (*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r6 * 4))));
-        M2C_FIELD(temp_r5_2, f32 *, 0) = (f32) M2C_CFIELD(arg1, f32 *, 0);
-        M2C_FIELD(temp_r5_2, f32 *, 4) = (f32) M2C_CFIELD(arg1, f32 *, 4);
-        M2C_FIELD(temp_r5_2, f32 *, 8) = (f32) M2C_CFIELD(arg1, f32 *, 8);
-        M2C_FIELD(temp_r5_2, f32 *, 0xC) = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-        M2C_FIELD(temp_r5_2, f32 *, 0x14) = (f32) (0.5f);
-        temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r5 + 1);
-        return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5 * 4)))), s32 *, 0x10);
+#include "match/ptrpool.h"
+typedef struct Item_8023c474 {
+    f32 x0;
+    f32 x4;
+    f32 x8;
+    f32 xc;
+    s32 id;    /* returned to the caller */
+    f32 x14;
+} Item_8023c474;
+/* takes the next item of the pool, copies four floats into it; returns its id or -1 when the pool is full */
+s32 fn_8023c474(PtrPool *pool, const f32 *v) {
+    s32 n;
+    Item_8023c474 *item;
+    n = pool->count;
+    if (n < pool->cap) {
+        item = pool->items[n];
+        item->x0 = v[0];
+        item->x4 = v[1];
+        item->x8 = v[2];
+        item->xc = v[3];
+        item->x14 = 0.5f;
+        n = pool->count;
+        pool->count = n + 1;
+        return ((Item_8023c474 *)pool->items[n])->id;
     }
     return -1;
 }

@@ -8,7 +8,7 @@ typedef struct E { char p[0x44]; u8 x44; char p45[0xbc - 0x45]; F8 *xbc; char pc
 typedef struct { void *p0[0x548 / 4]; void *x548; } T;
 typedef struct S { u16 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, n : 4, rest : 6; char p2[2]; E *x4; char p8[0x18 - 8]; T *x18; } S;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern void fn_80023b3c(S *);
 extern void fn_80023b50(S *);
 extern void fn_80023f44(S *);
@@ -27,12 +27,12 @@ static inline void setanim(E *e, int id, u8 loop) {
         e->x1a8 = e->x194 + 2;
         e->x1a4 = f2t(e->x1a8) - e->x1a0;
     }
-    fn_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->xe0, e->xe0);
 }
 static inline void restart(E *e) {
     e->x198 = 0.0f;
     e->x194 = 0;
-    fn_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->xe0, e->xe0);
 }
 void fn_801dbfe8(S *s) {
     E *e = s->x4;

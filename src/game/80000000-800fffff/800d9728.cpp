@@ -71,10 +71,10 @@ struct Level { char p[0x24]; char name[1]; };
 void *operator new(size_t, const char *, const char *, int, int);
 extern "C" {
 Level *fn_80075154(void *);
-char *fn_802cd0c4(const char *, int);
+char *strrchr(const char *, int);
 char *strcpy(char *, const char *);
 u32 strlen(const char *);
-int fn_802d2188(const char *, const char *);
+int stricmp(const char *, const char *);
 int sprintf(char *, const char *, ...);
 void fn_800dac7c(PackedFile *, Rec *);
 }
@@ -176,11 +176,11 @@ extern "C" void fn_800d9728(Mgr *o, char *path) {
     u32 i;
     if (fn_80075154(D_80361984)) copy(world, fn_80075154(D_80361984)->name);
     else copy(world, "");
-    strcpy(name, fn_802cd0c4(path, '\\') + 1);
-    char *dot = fn_802cd0c4(name, '.');
+    strcpy(name, strrchr(path, '\\') + 1);
+    char *dot = strrchr(name, '.');
     *dot = 0;
     for (i = 0; i < o->count; i++) {
-        if (fn_802d2188(o->names[i], name) == 0) return;
+        if (stricmp(o->names[i], name) == 0) return;
     }
     o->names[o->count] = new char[strlen(name) + 1];
     strcpy(o->names[o->count], name);

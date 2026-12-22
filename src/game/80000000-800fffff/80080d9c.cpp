@@ -25,19 +25,19 @@ struct Palette {
 };
 extern "C" {
 extern char D_80318074[];
-void fn_802bb674(void *, int, int);
-void fn_802b7238(int, int, int, int, int, int);
-void fn_802bb640(int);
-void fn_802b74b8(int);
-void fn_802b92cc(int);
-void fn_802bac10(int);
-void fn_802b9308(int, int, int, int, int, int, int);
-void fn_802baa74(int, int, int, int);
-void fn_802ba5a4(int, int, int, int, int);
-void fn_802ba62c(int, int, int, int, int, int);
-void fn_802ba5e8(int, int, int, int, int);
-void fn_802ba694(int, int, int, int, int, int);
-void fn_802baf70(int, int, int, int);
+void GXLoadTexMtxImm(void *, int, int);
+void GXSetTexCoordGen2(int, int, int, int, int, int);
+void GXSetCurrentMtx(int);
+void GXSetNumTexGens(int);
+void GXSetNumChans(int);
+void GXSetNumTevStages(int);
+void GXSetChanCtrl(int, int, int, int, int, int, int);
+void GXSetTevOrder(int, int, int, int);
+void GXSetTevColorIn(int, int, int, int, int);
+void GXSetTevColorOp(int, int, int, int, int, int);
+void GXSetTevAlphaIn(int, int, int, int, int);
+void GXSetTevAlphaOp(int, int, int, int, int, int);
+void GXSetBlendMode(int, int, int, int);
 }
 struct Batch { char x0[0x2c]; Batch(); };   /* fn_80081040 */
 struct Vec3 { float x, y, z; Vec3(); };     /* fn_8008102c */
@@ -46,19 +46,19 @@ static char gflag;
 struct GxSetup {
     GxSetup() {
         gflag = 1;
-        fn_802bb674(D_80318074, 0x1e, 1);
-        fn_802b7238(0, 1, 4, 0x1e, 0, 0x7d);
-        fn_802bb640(0);
-        fn_802b74b8(1);
-        fn_802b92cc(1);
-        fn_802bac10(1);
-        fn_802b9308(4, 0, 0, 1, 0, 0, 2);
-        fn_802baa74(0, 0, 4, 4);
-        fn_802ba5a4(0, 0xf, 8, 0xa, 0xf);
-        fn_802ba62c(0, 0, 0, 0, 1, 0);
-        fn_802ba5e8(0, 7, 7, 7, 7);
-        fn_802ba694(0, 0, 0, 0, 1, 0);
-        fn_802baf70(0, 0, 0, 5);
+        GXLoadTexMtxImm(D_80318074, 0x1e, 1);
+        GXSetTexCoordGen2(0, 1, 4, 0x1e, 0, 0x7d);
+        GXSetCurrentMtx(0);
+        GXSetNumTexGens(1);
+        GXSetNumChans(1);
+        GXSetNumTevStages(1);
+        GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);
+        GXSetTevOrder(0, 0, 4, 4);
+        GXSetTevColorIn(0, 0xf, 8, 0xa, 0xf);
+        GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+        GXSetTevAlphaIn(0, 7, 7, 7, 7);
+        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+        GXSetBlendMode(0, 0, 0, 5);
     }
 };
 /* shared header statics */

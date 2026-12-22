@@ -7,7 +7,10 @@ extern void *sda_m7504;
 extern void *sda_m7500;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
-extern char D_803c76ec[], D_8038d280[], D_8035b330[], D_8038d9e0[], D_803d6c24[], D_80455eec[], D_80455130[];
+extern char D_803c76ec[], D_8038d280[], D_8035b330[], D_8038d9e0[], D_80455eec[], D_80455130[];
+/* three 0x750-byte objects in a row, each set up by 80200268 */
+typedef struct { char b[0x750]; } Obj750;
+extern Obj750 D_803d6c24[3];
 extern char D_8038d6b8[], D_8038b774[], D_80361bf8[], D_80359ce0[];
 typedef struct { char p[0xc]; char xc[0x4c]; u8 x58; } G1;
 typedef struct { char p[0x8b]; u8 x8b; } G2;
@@ -42,9 +45,9 @@ void fn(void *o) {
     fn_8006af20(D_8035b330);
     fn_800bd604(sda_m7504);
     fn_800dfb6c(D_8038d9e0);
-    fn_80200268(D_803d6c24);
-    fn_80200268(D_803d6c24 + 0x750);
-    fn_80200268(D_803d6c24 + 0xea0);
+    fn_80200268(&D_803d6c24[0]);
+    fn_80200268(&D_803d6c24[1]);
+    fn_80200268(&D_803d6c24[2]);
     fn_8028b790(D_80455eec);
     fn_801ab800(sda_m69c0);
     if (D_804550c8.x58) fn_800808b8(&D_804550c8, D_804550c8.xc);

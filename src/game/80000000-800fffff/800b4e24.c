@@ -10,7 +10,7 @@ typedef struct A {
 typedef struct X { void *x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; int x84; } X;
 typedef struct T { F8 x0; char p1[3]; A *x4; char p8[0x24 - 8]; int x24; void *x28; F8 x2c; char p2d[3]; X **x30; } T;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38();
+extern void FUN_800abb38();
 extern u8 fn_80264810(X *);
 extern void fn_8018109c(void *);
 static inline void setState(A *a, int s) {
@@ -26,7 +26,7 @@ static inline void setState(A *a, int s) {
         float e = 0.05f * (float)a->x1a8;
         a->x1a4 = e - a->x1a0;
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 static inline u8 valid(T *t) {
     u8 r;
@@ -51,7 +51,7 @@ void fn_800b4e24(T *t) {
     case 0xc4:
         a->x198 = 0.0f;
         a->x194 = 0;
-        fn_800abb38(a->xe0, a->xe0);
+        FUN_800abb38(a->xe0, a->xe0);
         break;
     case 0xc5:
     case 0xc6:
@@ -69,7 +69,7 @@ void fn_800b4e24(T *t) {
     case 0xe6:
         a->x198 = 0.0f;
         a->x194 = 0;
-        fn_800abb38(a->xe0, a->xe0);
+        FUN_800abb38(a->xe0, a->xe0);
         break;
     }
 }

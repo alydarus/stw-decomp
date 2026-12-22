@@ -62,8 +62,8 @@ struct Emitter { char *x0; V4 *pos; V4 *dir; int xc; Desc *desc; char p14[0x24];
 extern "C" {
 extern int sda_m6630;
 extern f32 sda_m7528;
-double fn_802d1d10(double);
-double fn_802d17a8(double);
+double sin(double);
+double cos(double);
 double fn_802d1ea0(double, double);
 f32 fn_80206100(int *);
 u32 fn_80206140(int *, int, int);
@@ -78,8 +78,8 @@ inline int Round(f32 x) {
 }
 #define WRAP(x) ((x) - 6.2831855f * (f32)Round((x) / 6.2831855f))
 inline f32 wrap(f32 a) { f32 r = a - 6.2831855f * (f32)Round(a / 6.2831855f); return r; }
-inline f32 cosf_(f32 a) { f32 r = fn_802d17a8(a); return r; }
-inline f32 sinf_(f32 a) { f32 r = fn_802d1d10(a); return r; }
+inline f32 cosf_(f32 a) { f32 r = cos(a); return r; }
+inline f32 sinf_(f32 a) { f32 r = sin(a); return r; }
 inline void RotY(V4 &v, f32 a) {
     f32 o = v.x;
     f32 c = cosf_(a);
