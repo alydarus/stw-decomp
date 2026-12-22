@@ -19,10 +19,10 @@ extern void fn_801a3010(void);
 extern void fn_801a3040(void);
 extern void fn_801a2f18(void);
 extern void fn_801a2fac(void);
-extern int fn_802d2188(int, char *);
-extern void fn_802c2f6c(void *, void *);
+extern int stricmp(int, char *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_80199d18(M *, L *);
 extern void fn_80199fd4(void *, M *);
@@ -49,7 +49,7 @@ void fn_801a181c(O *o, u16 key, const Cfg *cfg) {
     kp = &sda2_m51b8;
 
     for (; i < cnt; i++) {
-        if (fn_802d2188(recs[i].a4, kp->name) == 0) {
+        if (stricmp(recs[i].a4, kp->name) == 0) {
             Rec *r = &cfg->recs[i];
             o->rec.a0 = r->a0;
             o->rec.a4 = r->a4;
@@ -76,11 +76,11 @@ void fn_801a181c(O *o, u16 key, const Cfg *cfg) {
     o->x8 = 5;
     n = o->x4;
     if (o->x14) {
-        fn_802c2f6c(o->x14, fn_801a3040);
+        __destroy_new_array(o->x14, fn_801a3040);
         o->x14 = 0;
     }
     if (n) {
-        o->x14 = fn_802c3214(fn_80268b30(n * 0x5c + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), fn_801a3010, fn_801a3040, 0x5c, n);
+        o->x14 = __construct_new_array(fn_80268b30(n * 0x5c + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), fn_801a3010, fn_801a3040, 0x5c, n);
     }
     n2 = o->x4;
     if (o->x1c) {
@@ -92,11 +92,11 @@ void fn_801a181c(O *o, u16 key, const Cfg *cfg) {
     }
     n3 = o->x8;
     if (o->x18) {
-        fn_802c2f6c(o->x18, fn_801a2fac);
+        __destroy_new_array(o->x18, fn_801a2fac);
         o->x18 = 0;
     }
     if (n3) {
-        o->x18 = fn_802c3214(fn_80268b30(n3 * 0x1e0 + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), fn_801a2f18, fn_801a2fac, 0x1e0, n3);
+        o->x18 = __construct_new_array(fn_80268b30(n3 * 0x1e0 + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), fn_801a2f18, fn_801a2fac, 0x1e0, n3);
     }
     n4 = o->x8;
     if (o->x20) {

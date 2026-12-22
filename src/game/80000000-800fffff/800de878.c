@@ -53,13 +53,13 @@ void fn_800aaba4(Parser *, const char *);
 char *fn_800aafe8(Parser *);
 char *fn_800aafec(Parser *);
 char *fn_800aaff4(Parser *);
-int fn_802cd17c(const char *, const char *);
-char *fn_802cd314(char *, const char *);
+int strcmp(const char *, const char *);
+char *strcpy(char *, const char *);
 int fn_8007c2a8(const char *);
 u8 fn_800aadc8(Parser *);
 u8 fn_800aad0c(Parser *);
 Level *fn_80268b30(int, char *, const char *, int, int);
-Level *fn_80073118(Level *);
+Level *FUN_80073118(Level *);
 Level *fn_800ee5a4(Level *);
 void fn_80074f48(LevelList *, Level *);
 void *fn_80074f68(LevelList *, char *);
@@ -103,41 +103,41 @@ void fn_800de878(void) {
     if (p.open) {
         while (fn_800aad0c(&p)) {
             Game *game = &game_803a7b14;
-            if (fn_802cd17c(fn_800aafe8(&p), "init") == 0) {
+            if (strcmp(fn_800aafe8(&p), "init") == 0) {
                 while (fn_800aadc8(&p)) {
-                    if (fn_802cd17c(fn_800aafec(&p), "start_section") == 0) {
-                        fn_802cd314(start, fn_800aaff4(&p));
-                    } else if (fn_802cd17c(fn_800aafec(&p), "CHECKPOINT") == 0) {
+                    if (strcmp(fn_800aafec(&p), "start_section") == 0) {
+                        strcpy(start, fn_800aaff4(&p));
+                    } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
                         game->checkpoint = fn_8007c2a8(fn_800aaff4(&p));
                     }
                 }
             } else {
                 current = level = 0;
                 while (fn_800aadc8(&p)) {
-                    if (fn_802cd17c(fn_800aafec(&p), "TYPE") == 0) {
+                    if (strcmp(fn_800aafec(&p), "TYPE") == 0) {
                         current = 0;
-                        if (fn_802cd17c(fn_800aaff4(&p), "STD_LEVEL") == 0) {
+                        if (strcmp(fn_800aaff4(&p), "STD_LEVEL") == 0) {
                             level = fn_80268b30(0x244, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
-                            if (level) level = fn_80073118(level);
+                            if (level) level = FUN_80073118(level);
                             current = level;
                             SetName(level, fn_800aafe8(&p));
                             fn_80074f48(&levels_80361984, level);
                         } else {
                             const char *type = fn_800aaff4(&p);
                             const char *end = "FNT_END";
-                            if (fn_802cd17c(type, end) == 0) {
+                            if (strcmp(type, end) == 0) {
                                 level = fn_80268b30(0xd8, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                                 if (level) level = fn_800ee5a4(level);
                                 SetName(level, fn_800aafe8(&p));
                                 fn_80074f48(&levels_80361984, level);
                             }
                         }
-                    } else if (fn_802cd17c(fn_800aafec(&p), "PATH") == 0) {
+                    } else if (strcmp(fn_800aafec(&p), "PATH") == 0) {
                         if (level) SetPath(level, fn_800aaff4(&p));
-                    } else if (fn_802cd17c(fn_800aafec(&p), "SPARTAN") == 0) {
+                    } else if (strcmp(fn_800aafec(&p), "SPARTAN") == 0) {
                         char *value = fn_800aaff4(&p);
                         if (current) current->spartan = fn_8007c2a8(value);
-                    } else if (fn_802cd17c(fn_800aafec(&p), "CHECKPOINT") == 0) {
+                    } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
                         int value = fn_8007c2a8(fn_800aaff4(&p));
                         if (current) game_803a7b14.checkpoint = value;
                     }

@@ -63,12 +63,12 @@ extern "C" char *fn_8000e8bc(char **, char **);
 extern "C" u32 fn_8000a61c(char *, int, FR *);
 extern "C" void CopyBytes(void *, const void *, int);
 extern "C" char *fn_80075154(void *);
-extern "C" int fn_8029e360(char *);
-extern "C" int fn_8029e654(int, FR *);
-extern "C" void fn_8029e790(FR *);
+extern "C" int DVDConvertPathToEntrynum(char *);
+extern "C" int DVDFastOpen(int, FR *);
+extern "C" void DVDClose(FR *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" int strncmp(const char *, const char *, size_t);
-extern "C" char *strstr(const char *, const char *);
+extern "C" char *fn_802cd05c(const char *, const char *);
 extern "C" size_t strlen(const char *);
 extern "C" void *fopen(const char *, const char *);
 extern "C" int fputs(const char *, void *);
@@ -153,7 +153,7 @@ u8 F::fn_8000b0e8(const u16 *wname) {
     }
     static bool first = true;
     char *n5 = name + 5;
-    if (!strstr(n5, "CUTSCENE") && !strstr(n5, ".PSS") && !strstr(n5, ".PAK")) {
+    if (!fn_802cd05c(n5, "CUTSCENE") && !fn_802cd05c(n5, ".PSS") && !fn_802cd05c(n5, ".PAK")) {
         char *lst = path + 9;
         if (fn_80075154(D_80361984)) {
             scpy(path, fn_80075154(D_80361984) + 0x24);
@@ -229,13 +229,13 @@ u8 F::fn_8000b0e8(const u16 *wname) {
             *p = '/';
         }
     }
-    int h = fn_8029e360(fn);
-    if (h == -1 || !fn_8029e654(h, x0)) {
+    int h = DVDConvertPathToEntrynum(fn);
+    if (h == -1 || !DVDFastOpen(h, x0)) {
         push(this);
         return 0;
     }
     if (x0->x34 == 0) {
-        fn_8029e790(x0);
+        DVDClose(x0);
         x0->x34 = 0;
         push(this);
         return 0;
@@ -267,7 +267,7 @@ u8 F::fn_8000b0e8(const u16 *wname) {
     }
     fend = base + x0->x34;
     if (fn_8000a61c(beg, end - beg, x0) != end - beg) {
-        fn_8029e790(x0);
+        DVDClose(x0);
         x0->x34 = 0;
         push(this);
         return 0;

@@ -8,6 +8,7 @@
  * Xbox 0xf84e0 passes this and the character to the method; GC 80162014 preserves the second pointer in r28.
  * GC 80161f60 calls fn_80162004 at 80162004; the callee dereferences the character pointer at +0x578.
  */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 struct F8 {
@@ -17,7 +18,7 @@ struct F8 {
 
 struct C80161f08 {
     char p0[0x236];
-    F8 x236;
+    F8 flags236;
 };
 
 /* 8-byte list entry */
@@ -32,8 +33,8 @@ extern "C" void fn_80161f08(void *o, E80161f08 *list, u8 n) {
     int i;
 
     for (i = 0; i < n; i++) {
-        list[i].x4 = list[i].x0->x236.b5;
-        if (list[i].x0->x236.b5) {
+        list[i].x4 = list[i].x0->flags236.b5;
+        if (list[i].x0->flags236.b5) {
             fn_80162004(o, list[i].x0);
         }
     }

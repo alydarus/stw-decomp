@@ -47,14 +47,14 @@ struct O {
 };
 
 extern G D_803849c8;
-extern "C" u32 fn_8019a390(Q *q, u32 key);
+extern "C" u32 FUN_8019a390(Q *q, u32 key);
 extern "C" void fn_800dd26c(O *o, int a, Q *q, u32 key);
 
 void fn_800dd26c(O *o, int a, Q *q, u32 key)
 {
     o->q = q;
     o->x10 = a;
-    o->x14 = q->lookup(o->x18 = fn_8019a390(q, key));
+    o->x14 = q->lookup(o->x18 = FUN_8019a390(q, key));
     f32 r = D_803849c8.xc;
     V3 lim;
     V3 *l = &lim;

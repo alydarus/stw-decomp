@@ -61,9 +61,9 @@ struct Stats {
     char p0[0x52];
     short maxHealth;
     char p54[0x5c - 0x54];
-    s8 x5c;
+    s8 mullered_block_count;
     char p5d[0x61 - 0x5d];
-    s8 x61;
+    s8 totally_mullered_block_count;
 };
 /* the 0x310 block of a fighter: its limits, health, distance to its enemy and present levels */
 struct Target {
@@ -73,12 +73,12 @@ struct Target {
     char pc[4];
     float distance;    /* squared */
     char p14[0x30 - 0x14];
-    s8 x30;
-    s8 x31;
-    s8 x32;
-    u8 IsBeaten() const { return x32 > stats->x61; }
+    s8 muller_count_a;    /* Health counters (include/include/w6_types.h): Target is a Health */
+    s8 muller_count_b;
+    s8 muller_count_c;
+    u8 IsBeaten() const { return muller_count_c > stats->totally_mullered_block_count; }
     u8 IsWorn() const {
-        if (x30 >= stats->x5c || x31 >= stats->x61) return 1;
+        if (muller_count_a >= stats->mullered_block_count || muller_count_b >= stats->totally_mullered_block_count) return 1;
         return 0;
     }
 };
@@ -86,11 +86,11 @@ struct Fighter {
     char p0[0x50];
     float heading;
     char p54[0x23a - 0x54];
-    Bits x23a;
+    Bits flags23a;
     char p23b[0x24c - 0x23b];
     Activity activity;
     char p258[0x30c - 0x258];
-    Bits x30c;
+    Bits state30c;
     char p30d[0x310 - 0x30d];
     Target target;
 };
@@ -228,7 +228,7 @@ static inline int CountAlive() {
     int n = 0;
     int i;
     for (i = 0; i < 50; i++) {
-        if (sda_m62a8->fighter[i] && !sda_m62a8->fighter[i]->x23a.b1 && sda_m62a8->fighter[i]->target.health != 0) n++;
+        if (sda_m62a8->fighter[i] && !sda_m62a8->fighter[i]->flags23a.b1 && sda_m62a8->fighter[i]->target.health != 0) n++;
     }
     return n;
 }
@@ -247,7 +247,7 @@ static inline u8 MayStepIn(FighterControl *h) {
     u8 step;
     step = 0;
     free = 0;
-    if (h->enemy->x30c.b2 && h->mailbox->xfc->activity.IsOver()) free = 1;
+    if (h->enemy->state30c.b2 && h->mailbox->xfc->activity.IsOver()) free = 1;
     if (free && h->fighter->target.distance < 16.0f) step = 1;
     return step;
 }
@@ -258,7 +258,7 @@ static inline void Retreat(FighterControl *h) {
 }
 /* sets the order that the fighter gets */
 void fn_8025e158(FighterControl *h) {
-    if (h->fighter->x23a.b6) {
+    if (h->fighter->flags23a.b6) {
         if (h->x7c.b6) {
             if (h->until < D_80360434[0]) {
                 h->x7c.b6 = 0;
@@ -395,7 +395,7 @@ void fn_8025e158(FighterControl *h) {
         break;
     case 13:
         h->order = 0x4b;
-        if (h->fighter->x30c.b0 || h->mailbox->xfc->activity.IsOver()) {
+        if (h->fighter->state30c.b0 || h->mailbox->xfc->activity.IsOver()) {
             h->step = 1;
             Target *t = &h->fighter->target;
             if (t->distance > 64.0f) {
@@ -407,7 +407,7 @@ void fn_8025e158(FighterControl *h) {
     case 14: {
         h->order = 0x4b;
         Fighter *f = h->fighter;
-        u8 down = f->x30c.b0;
+        u8 down = f->state30c.b0;
         if (down || h->mailbox->xfc->activity.IsOver()) {
             if (f->target.distance > 64.0f) {
                 Retreat(h);

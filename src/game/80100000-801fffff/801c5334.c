@@ -9,8 +9,8 @@ typedef struct { char p[0x50]; float x50; char p54[0x188 - 0x54]; T *x188; M44 *
 typedef struct { char p[0x20]; V4 v20; V4 v30; char p40[0xc]; } E;
 typedef struct { char p[4]; Q *x4; } O;
 extern M44 D_803ca968;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 static inline M44 *getm(Q *q, int c) {
     u8 idx;
     if (q->x188 == 0) return &D_803ca968;
@@ -29,8 +29,8 @@ void fn_801c5334(O *o, s8 k, E *arr) {
         float w2;
         set4(&e->v20, m->m[0][3], m->m[1][3], m->m[2][3], w);
         a = o->x4->x50;
-        s = fn_802d17a8(a);
-        c = fn_802d1d10(a);
+        s = cos(a);
+        c = sin(a);
         rot(&e->v30, 1.0f, 0.0f, 0.0f, s, c, w2);
     }
 }

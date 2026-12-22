@@ -1,21 +1,12 @@
-/* FUN_801d8a18 @ 801d8a18  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 801d8a4c sets state 3 and 801d8aa0 sets state 4 at +0x78.
- * Both calls here forward the order in r3 (801d8a30, 801d8a38). */
+/* FUN_801d8a18 @ 801d8a18  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+M2C_UNK fn_801d8a4c();
+M2C_UNK near2_801d8aa0();
 
-typedef struct Order {
-    char p0[0x78];
-    int state;
-} Order;
-
-void fn_801d8a4c(Order *);
-void near2_801d8aa0(Order *);
-
-void fn_801d8a18(Order *order)
-{
-    if (order->state == 4) {
-        near2_801d8aa0(order);
+void fn_801d8a18(char *arg0) {
+    if ((s32) M2C_FIELD(arg0, s32 *, 0x78) == 4) {
+        near2_801d8aa0();
         return;
     }
-    fn_801d8a4c(order);
+    fn_801d8a4c();
 }
