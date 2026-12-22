@@ -1,6 +1,7 @@
-/* fn_80085a68__FPC7HullSetPC4Vec3PC4Vec3if @ 80085a68  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80085a68__FPC7HullSetPC4Vec3PC4Vec3if; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
-/* 8005e4bc tests the same unsigned count at +0x3c before 8005eb14 calls 80085eb8. 80070500 walks +0x30 and +0x38. */
+/* 80085a68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80085a68__FPC7HullSetPC4Vec3PC4Vec3if */
 //CPP
+#include "match/ctx.h"
+
 #include "match/ctx.h"
 
 // Names describe what the code does; the original ones are not known.
@@ -45,7 +46,7 @@ struct HullSet {
   Hull *hulls;
   char x34[4];
   Plane *planes;
-  u32 count;
+  void *x3c;
 };
 
 // Accessors: the DOL loads the end of a hull's planes again on every pass of the loop (lhzx at its bottom) and does not
@@ -83,16 +84,16 @@ inline u8 OutsideHullHeight(f32 y, const Vec3 *d, const HullBounds *b, f32 r) {
 }
 
 // 800b71bc: li r3, 0; blr
-int fn_800b71bc(const void *hull);
+extern "C" int fn_800b71bc(const void *hull);
 
-int fn_80085a68(const HullSet *set, const Vec3 *p, const Vec3 *d, int list, f32 r)
+extern "C" int fn_80085a68(const HullSet *set, const Vec3 *p, const Vec3 *d, int list, f32 r)
 {
   const Hull *hulls;
   const HullBounds *bounds;
   const Plane *planes;
   u32 k, i, end;
   f32 y;
-  if (!set->count) return 0;
+  if (!set->x3c) return 0;
   if (!SegmentMayHit(set, p, d, r)) return 0;
   planes = set->planes;
   if (list == 4) {

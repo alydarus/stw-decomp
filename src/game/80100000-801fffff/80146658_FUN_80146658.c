@@ -1,21 +1,37 @@
 /* FUN_80146658 @ 80146658  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8016bc70(s32);
+#include "match/ai_character.h"
+/* clears a 0x20-byte character slot (see 801465ec), releasing its character first */
+typedef struct CharSlot {
+    AIChar *c;
+    u8 x4[4];
+    s32 x8;
+    s16 xc;
+    s16 xe;
+    s8 x10;
+    s8 x11;
+    s16 x12;
+    s16 x14;
+    u8 x16[2];
+    s32 x18;
+    u8 x1c[4];
+} CharSlot;
+void fn_8016bc70(u8 *);
 
-void fn_80146658(char *arg0) {
-    u32 temp_r3;
+void fn_80146658(CharSlot *s) {
+    AIChar *c;
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0);
-    if (temp_r3 != 0U) {
-        fn_8016bc70(temp_r3 + 0x524);
-        M2C_FIELD(arg0, u32 *, 0) = 0U;
+    c = s->c;
+    if (c != 0U) {
+        fn_8016bc70(c->x524);
+        s->c = 0U;
     }
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = -1;
-    M2C_FIELD(arg0, s8 *, 0x11) = 0;
-    M2C_FIELD(arg0, s16 *, 0x12) = 0;
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
+    s->xc = 0;
+    s->xe = 0;
+    s->x8 = -1;
+    s->x11 = 0;
+    s->x12 = 0;
+    s->x14 = 0;
+    s->x18 = 0;
+    s->x10 = 0;
 }

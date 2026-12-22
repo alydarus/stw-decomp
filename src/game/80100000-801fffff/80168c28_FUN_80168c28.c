@@ -1,9 +1,10 @@
 /* FUN_80168c28 @ 80168c28  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
 #include "match/ctx.h"
-M2C_UNK fn_80163a2c();
-
-void fn_80168c28(char *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x34) != 3) {
-        fn_80163a2c(arg0, arg0 + 4);
+/* unless in state 3 (+0x34), hands the vector at +4 to 80163a2c */
+typedef struct Obj34 { u8 x0[4]; f32 x4[4]; u8 x14[0x34 - 0x14]; s32 x34; } Obj34;
+void fn_80163a2c(Obj34 *, f32 *);
+void fn_80168c28(Obj34 *o) {
+    if (o->x34 != 3) {
+        fn_80163a2c(o, o->x4);
     }
 }

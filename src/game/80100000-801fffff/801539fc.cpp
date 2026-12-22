@@ -15,8 +15,7 @@ static inline void playS(Owner *o, int st, float sp) {
 }
 struct OwnerX { char p[0x34c]; int x34c; };
 extern "C" void fn_80048ac4(Owner *, int);
-struct Base { unsigned short flags; Owner *owner; int id; virtual ~Base(); };
-struct D : Base {
+struct D : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
     virtual ~D() {
         {
             Owner *o = owner;

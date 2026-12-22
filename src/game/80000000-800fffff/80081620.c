@@ -1,26 +1,23 @@
-/* fn_80081620 @ 80081620  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
- * Evidence: D_803849c8 Camera (800812ec, 80089018, 80220c58, 8024ff10); fov_rad/near_z/far_z/aspect passed to
- * tan(fov_rad * 0.5f) and C_MTXFrustum/GXSetProjection; sda_m7ff8 is GXRenderModeObj (efbHeight at +0x06 in GXStruct.h).
- */
+/* 80081620 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80081620 */
 #include "match/ctx.h"
-typedef struct { char p[0x84]; float fov_rad; float near_z; float far_z; float aspect; char p94[0xc]; u8 ortho_active; u8 force_proj; } Camera;
-typedef struct { char p[6]; u16 efbHeight; } GXRenderModeObj;
-extern GXRenderModeObj *sda_m7ff8;
+typedef struct { char p[0x84]; float x84; float x88; float x8c; float x90; char p94[0xc]; u8 ba0; u8 ba1; } O;
+typedef struct { char p[6]; u16 h6; } RM;
+extern RM *sda_m7ff8;
 extern unsigned sda_m73e8;
 extern float sda2_m6ea0;
-extern double fn_802d1de8(double);
-extern void fn_8029d2f8(float (*)[4], float, float, float, float, float, float);
-extern void fn_802bb470(float (*)[4], int);
-extern void fn_802bb8c4(unsigned, unsigned, unsigned, unsigned);
-void fn_80081620(Camera *cam) {
-    if (cam->ortho_active || cam->force_proj) {
+extern double tan(double);
+extern void C_MTXFrustum(float (*)[4], float, float, float, float, float, float);
+extern void GXSetProjection(float (*)[4], int);
+extern void GXSetScissor(unsigned, unsigned, unsigned, unsigned);
+void fn_80081620(O *o) {
+    if (o->ba0 || o->ba1) {
         float m[4][4];
-        float s = (float)fn_802d1de8(cam->fov_rad * sda2_m6ea0);
-        float a = cam->near_z * s;
-        float b = a * cam->aspect;
-        fn_8029d2f8(m, a, -a, b, -b, cam->near_z, cam->far_z);
-        fn_802bb470(m, 0);
-        fn_802bb8c4(0, sda_m73e8, 0x200, sda_m7ff8->efbHeight - (sda_m73e8 << 1));
-        cam->ortho_active = 0;
+        float s = (float)tan(o->x84 * sda2_m6ea0);
+        float a = o->x88 * s;
+        float b = a * o->x90;
+        C_MTXFrustum(m, a, -a, b, -b, o->x88, o->x8c);
+        GXSetProjection(m, 0);
+        GXSetScissor(0, sda_m73e8, 0x200, sda_m7ff8->h6 - (sda_m73e8 << 1));
+        o->ba0 = 0;
     }
 }

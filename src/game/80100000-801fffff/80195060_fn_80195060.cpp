@@ -2,7 +2,7 @@
    80195104/0c/18 store y/x/z at sp+0x1c/18/20. The named local supplies xyz to the distance calculation; 80195228 and 80195248 take addresses at sp+0xc and sp+0x28.
    801950b8/c8 forms the viewer address before the first range test. 801950d0 and 80195200 read effects[id]+0x2c.
    80195238 takes the handle address before testing data. 80195264..ac scans 500 indices at +0xc and writes a 12-byte slot at +0x7dc.
-   FUN_801a584c reads a halfword through its argument in r8 at 801a58bc. 801a6c38 reads input position.w.
+   fn_801a584c reads a halfword through its argument in r8 at 801a58bc. 801a6c38 reads input position.w.
    801941b4 and 80194d78 also index the two fixed arrays. 801a5b34..40 writes the three handle words. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
@@ -58,7 +58,7 @@ struct Emitters {
 
 extern "C" {
 extern Viewer D_803849c8;
-void FUN_801a584c(Handle *, void *, const V4 *, u16, int, EmitterParams *, u8);
+void fn_801a584c(Handle *, void *, const V4 *, u16, int, EmitterParams *, u8);
 void fn_80193aec(Emitters *, Handle *, char *);
 }
 
@@ -99,7 +99,7 @@ extern "C" int fn_80195060(Emitters *em, const V4 *at, u16 id, int a, EmitterPar
             }
         }
         Handle h;
-        FUN_801a584c(&h, em->pool, at, id, a, params, culled);
+        fn_801a584c(&h, em->pool, at, id, a, params, culled);
         Handle *ph = &h;
         if (ph->data) return add(em, ph, scratch);
     }

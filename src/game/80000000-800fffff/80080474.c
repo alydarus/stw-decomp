@@ -1,10 +1,4 @@
-/* fn_80080474 @ 80080474  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
- * Evidence:
- * - RenderState fields (cullMode..zOffset) passed directly to GXSetCullMode, GXSetBlendMode, GXSetAlphaCompare,
- *   GXSetZCompLoc, GXSetZMode, GXSetZScaleOffset (same layout as 8007d420).
- * - Geometry fields (pos, uv, usePosArray, useUVArray) from 8007ec28 in the same gc_material_database.cpp unit;
- *   8007f4f4 builds the material table. GXSetArray uses attributes 9 and 13.
- */
+/* 80080474 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80080474 */
 #include "match/ctx.h"
 typedef struct 
 {
@@ -13,105 +7,112 @@ typedef struct
   u8 b;
   u8 a;
 } GXColor;
-typedef struct RenderState
+typedef struct Mat
 {
-  int cullMode;
-  int blendType;
-  int blendSrc;
-  int blendDst;
-  int blendOp;
-  int alphaComp0;
-  int alphaOp;
-  int alphaComp1;
-  u8 alphaRef0;
-  u8 alphaRef1;
-  u8 zCompLoc;
-  u8 zTest;
-  u8 zWrite;
+  int x0;
+  int x4;
+  int x8;
+  int xc;
+  int x10;
+  int x14;
+  int x18;
+  int x1c;
+  u8 x20;
+  u8 x21;
+  u8 x22;
+  u8 x23;
+  u8 x24;
   char p25[3];
-  float zOffset;
-} RenderState;
-typedef struct Texture
+  float x28;
+} Mat;
+typedef struct S32
 {
   char p[0x20];
-} Texture;
-typedef struct Material
+} S32;
+typedef struct ME
 {
-  RenderState *state;
-  Texture *texture;
+  Mat *x0;
+  S32 *x4;
   char p8[0xc];
-} Material;
+} ME;
+typedef struct B
+{
+  char p0[0x3bc];
+  ME mats[80];
+  u16 idx[80];
+  S32 arr[1];
+} B;
 typedef struct M44
 {
   float m[4][4];
 } M44;
-typedef struct Instance
+typedef struct X
 {
-  GXColor color;
-  u8 hasColor;
+  GXColor x0;
+  u8 x4;
   char p5[3];
-  M44 mtx;
-} Instance;
-typedef struct DisplayList
+  M44 m;
+} X;
+typedef struct DL
 {
-  void *data;
-  u32 size;
-} DisplayList;
-typedef struct Node
+  void *x0;
+  u32 x4;
+} DL;
+typedef struct L
 {
-  struct Node *next;
-  Instance *inst;
-  DisplayList *dl;
-} Node;
-typedef struct Bucket
+  struct L *x0;
+  X *x4;
+  DL *x8;
+} L;
+typedef struct H
 {
-  Node *head;
+  L *x0;
   char p4[8];
-} Bucket;
-typedef struct Geometry
+} H;
+typedef struct TT
 {
-  int pos;
+  int x0;
   char p4[0xc];
-  int uv;
+  int x10;
   char p14[4];
-  u8 usePosArray;
+  u8 x18;
   char p19;
-  u8 useUVArray;
+  u8 x1a;
   char p1b;
-} Geometry;
+} TT;
 static char D_80365f28[0x3bc] = {0};
-static Material D_mats[80] = {0};
+static ME D_mats[80] = {0};
 static u16 D_idx[80] = {0};
-static Texture D_arr[4] = {0};
-extern Bucket D_80367224[];
+static S32 D_arr[4] = {0};
+extern H D_80367224[];
 extern char D_803848a8[];
 extern char D_803180a4[];
 extern u32 sda_m7ed8;
 extern u32 sda_m7404;
-extern RenderState *sda_m7458;
+extern Mat *sda_m7458;
 extern int sda_m7424;
-extern Geometry *sda_m7428;
+extern TT *sda_m7428;
 extern int sda_m744c;
 extern u32 sda_m7434;
-extern void fn_802b806c(int);
-extern void fn_802baf70(int, int, int, int);
-extern void fn_802ba9a4(int, u8, int, int, u8);
-extern void fn_802bb050(u8);
-extern void fn_802bb01c(u8, int, u8);
-extern void fn_802bb858(float, float);
-extern void fn_802b9b44(Texture *, int);
-extern void fn_802b6c48(void);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b67fc(int, int);
-extern void fn_802b71e4(int, int, int);
-extern void fn_8029cff0(void *, void *, void *);
-extern void fn_802bb5a0(void *, int);
+extern void GXSetCullMode(int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetAlphaCompare(int, u8, int, int, u8);
+extern void GXSetZCompLoc(u8);
+extern void GXSetZMode(u8, int, u8);
+extern void GXSetZScaleOffset(float, float);
+extern void GXLoadTexObj(S32 *, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetArray(int, int, int);
+extern void PSMTXConcat(void *, void *, void *);
+extern void GXLoadPosMtxImm(void *, int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_802ba824(int, int);
-extern void fn_802ba880(int, int);
-extern void fn_802ba7c0(int, GXColor);
-extern void fn_802bb400(void *, u32);
+extern void GXSetTevKColorSel(int, int);
+extern void GXSetTevKAlphaSel(int, int);
+extern void GXSetTevKColor(int, GXColor);
+extern void GXCallDisplayList(void *, u32);
 inline static void setMode(int m)
 {
   if (sda_m744c != m)
@@ -136,16 +137,16 @@ void fn_80080474(void)
   u32 i;
   for (i = 0; i < sda_m7434; i++)
   {
-    RenderState *mt;
-    Material *me;
-    Node *l;
-    Texture **pt;
+    Mat *mt;
+    ME *me;
+    L *l;
+    S32 **pt;
     u32 tex0;
     u16 id;
-    Geometry *t;
+    TT *t;
     unsigned long tex1;
     id = D_idx[i];
-    l = D_80367224[id].head;
+    l = D_80367224[id].x0;
     if (0 == l)
     {
       continue;
@@ -159,7 +160,7 @@ void fn_80080474(void)
       continue;
     }
     me = &D_mats[id];
-    pt = &me->texture;
+    pt = &me->x4;
     if (*pt == 0)
     {
       ma = 0xb;
@@ -170,20 +171,20 @@ void fn_80080474(void)
       ma = 9;
       mb = 0xa;
     }
-    mt = me->state;
+    mt = me->x0;
     if (sda_m7458 != mt)
     {
-      fn_802b806c(mt->cullMode);
-      fn_802baf70(mt->blendType, mt->blendSrc, mt->blendDst, mt->blendOp);
-      fn_802ba9a4(mt->alphaComp0, mt->alphaRef0, mt->alphaOp, mt->alphaComp1, mt->alphaRef1);
-      fn_802bb050(mt->zCompLoc);
-      fn_802bb01c(mt->zTest, 3, mt->zWrite);
-      fn_802bb858(1.0f, mt->zOffset);
+      GXSetCullMode(mt->x0);
+      GXSetBlendMode(mt->x4, mt->x8, mt->xc, mt->x10);
+      GXSetAlphaCompare(mt->x14, mt->x20, mt->x18, mt->x1c, mt->x21);
+      GXSetZCompLoc(mt->x22);
+      GXSetZMode(mt->x23, 3, mt->x24);
+      GXSetZScaleOffset(1.0f, mt->x28);
       sda_m7458 = mt;
     }
     if ((*pt) != 0)
     {
-      fn_802b9b44(*pt, 4);
+      GXLoadTexObj(*pt, 4);
     }
     if ((*pt) == 0)
     {
@@ -193,33 +194,33 @@ void fn_80080474(void)
     {
       t = &sda_m7428[((*pt) - D_arr) - 4];
     }
-    tex1 = (t->useUVArray) ? (t->uv) : (0);
-    tex0 = (t->usePosArray) ? (t->pos) : (0);
-    fn_802b6c48();
-    fn_802b6c80(0, 9, 1, 3, 0);
-    fn_802b67fc(9, (tex0) ? (3) : (1));
+    tex1 = (t->x1a) ? (t->x10) : (0);
+    tex0 = (t->x18) ? (t->x0) : (0);
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0, 9, 1, 3, 0);
+    GXSetVtxDesc(9, (tex0) ? (3) : (1));
     if (tex0)
     {
-      fn_802b71e4(9, (int)tex0, 6);
+      GXSetArray(9, (int)tex0, 6);
     }
-    fn_802b6c80(0, 0xb, 0, 0, 0);
-    fn_802b67fc(0xb, 1);
-    fn_802b6c80(0, 0xd, 1, 3, 0);
-    fn_802b67fc(0xd, (tex1) ? (3) : (1));
+    GXSetVtxAttrFmt(0, 0xb, 0, 0, 0);
+    GXSetVtxDesc(0xb, 1);
+    GXSetVtxAttrFmt(0, 0xd, 1, 3, 0);
+    GXSetVtxDesc(0xd, (tex1) ? (3) : (1));
     if (tex1)
     {
-      fn_802b71e4(0xd, tex1, 4);
+      GXSetArray(0xd, tex1, 4);
     }
     do
     {
-      Instance *x;
-      DisplayList *d = l->dl;
-      x = l->inst;
+      X *x;
+      DL *d = l->x8;
+      x = l->x4;
       if (x)
       {
         M44 m;
         float o[3][4];
-        m = x->mtx;
+        m = x->m;
         m.m[0][0] *= 0.0009765625f;
         m.m[0][1] *= 0.0009765625f;
         m.m[0][2] *= 0.0009765625f;
@@ -229,14 +230,14 @@ void fn_80080474(void)
         m.m[2][0] *= 0.0009765625f;
         m.m[2][1] *= 0.0009765625f;
         m.m[2][2] *= 0.0009765625f;
-        fn_8029cff0(D_803848a8, &m, o);
-        fn_802bb5a0(o, 0);
-        if (l->inst->hasColor)
+        PSMTXConcat(D_803848a8, &m, o);
+        GXLoadPosMtxImm(o, 0);
+        if (l->x4->x4)
         {
           setMode(mb);
-          fn_802ba824(0, 0xc);
-          fn_802ba880(0, 0x1c);
-          fn_802ba7c0(0, l->inst->color);
+          GXSetTevKColorSel(0, 0xc);
+          GXSetTevKAlphaSel(0, 0x1c);
+          GXSetTevKColor(0, l->x4->x0);
         }
         else
         {
@@ -246,14 +247,15 @@ void fn_80080474(void)
       else
       {
         float o2[3][4];
-        fn_8029cff0(D_803848a8, D_803180a4, o2);
-        fn_802bb5a0(o2, 0);
+        PSMTXConcat(D_803848a8, D_803180a4, o2);
+        GXLoadPosMtxImm(o2, 0);
         setMode(ma);
       }
-      fn_802bb400(d->data, d->size);
-      l = l->next;
+      GXCallDisplayList(d->x0, d->x4);
+      l = l->x0;
     }
     while (l);
   }
 
 }
+

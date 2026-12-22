@@ -27,7 +27,7 @@ struct G { char p0[0x1c]; V4 x1c; };
 extern "C" {
 extern G D_803849c8;
 u8 fn_800477d0(O *o);
-void FUN_8007abfc(N *n);
+void fn_8007abfc(N *n);
 }
 
 static inline bool Flag233_80(const O *o)
@@ -47,6 +47,6 @@ extern "C" void fn_800472fc(O *o, const M44 *m)
         return;
     }
     o->xe0.x40 = *m;
-    FUN_8007abfc(&o->xe0);
+    fn_8007abfc(&o->xe0);
     fn_800477d0(o);
 }

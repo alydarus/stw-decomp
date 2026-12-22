@@ -37,7 +37,7 @@ typedef struct
   Q *q;
   M64 *mats;
   char p3[0x1ac - 0x190];
-  int x1ac;
+  int anim_id;
   char p4[0x5f4 - 0x1b0];
   int s5f4;
 } O;
@@ -86,7 +86,7 @@ inline static Mtx *getm(O *o, int j)
 
 inline static void bone(O *o, f32 *mm)
 {
-  E *e = o->q->a[o->x1ac];
+  E *e = o->q->a[o->anim_id];
   int k = (e->lo == 1) ? (e->b3c) : (0x3c);
   if (k == 0x3c)
     fn_8005ab0c(&o->s5f4, mm, getm(o, D_80351b98[o->s5f4]));
