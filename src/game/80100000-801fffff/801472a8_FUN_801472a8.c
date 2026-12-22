@@ -1,7 +1,9 @@
 /* FUN_801472a8 @ 801472a8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_80147764(s32);
+#include "match/params38.h"
+typedef struct Params38Owner { u8 x0[4]; Params38 params; } Params38Owner;
+void fn_80147764(Params38 *);
 
-void fn_801472a8(s32 arg0) {
-    fn_80147764(arg0 + 4);
+void fn_801472a8(Params38Owner *o) {
+    fn_80147764(&o->params);
 }

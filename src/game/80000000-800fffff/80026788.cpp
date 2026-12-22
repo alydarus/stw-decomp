@@ -52,7 +52,7 @@ void fn_8002a328(Actor *, Actor *);
 void fn_800574e4(char *, int);
 void fn_8007b3ec(Pose *);
 void fn_800a0bc4(Walk **);
-void fn_800abb38(Pose *, Pose *);
+void FUN_800abb38(Pose *, Pose *);
 void fn_8015a14c(int, char *, int);
 }
 struct Activity {
@@ -82,7 +82,7 @@ static inline void loop(Actor *o, int animation, float rate) {
     o->start = o->time;
     o->endFrame = o->frame + 2;
     o->end = seconds(o->endFrame) - o->start;
-    fn_800abb38(&o->pose, &o->pose);
+    FUN_800abb38(&o->pose, &o->pose);
 }
 static inline bool hard(int animation) { return (animation == 0x62 || animation == 0x64) ? true : false; }
 struct HitReaction : HitBase {

@@ -68,21 +68,21 @@ void fn_8020b89c(void);
 void fn_80088c8c(const char *, int);
 void fn_8007d4b0(int);
 void fn_8007df54(int);
-void fn_8029cff0(char *, char *, char *);
-void fn_802bb5a0(char *, int);
+void PSMTXConcat(char *, char *, char *);
+void GXLoadPosMtxImm(char *, int);
 void fn_8007fc88(void);
-void fn_802b6c48(void);
-void fn_802b6c80(int, int, int, int, int);
-void fn_802b67fc(int, int);
-void fn_802b71e4(int, char *, int);
-void fn_802b806c(int);
-void fn_802baf70(int, int, int, int);
-void fn_802ba9a4(int, u8, int, int, u8);
-void fn_802bb050(u8);
-void fn_802bb01c(u8, int, u8);
-void fn_802bb858(float, float);
-void fn_802b7588(void);
-void fn_802baa74(int, int, int, int);
+void GXClearVtxDesc(void);
+void GXSetVtxAttrFmt(int, int, int, int, int);
+void GXSetVtxDesc(int, int);
+void GXSetArray(int, char *, int);
+void GXSetCullMode(int);
+void GXSetBlendMode(int, int, int, int);
+void GXSetAlphaCompare(int, u8, int, int, u8);
+void GXSetZCompLoc(u8);
+void GXSetZMode(u8, int, u8);
+void GXSetZScaleOffset(float, float);
+void GXFlush(void);
+void GXSetTevOrder(int, int, int, int);
 void fn_8026902c(void);
 static inline void calldl(u32 dl, u32 n) { *(volatile u8 *)0xcc008000 = 0x40; *(volatile u32 *)0xcc008000 = dl; *(volatile u32 *)0xcc008000 = n; }
 inline static void setMode(int m)
@@ -134,50 +134,50 @@ void fn_80080908(void)
   {
     char buf[0x30];
     setMode(5);
-    fn_8029cff0(D_803848a8, D_803180a4, buf);
-    fn_802bb5a0(buf, 0);
+    PSMTXConcat(D_803848a8, D_803180a4, buf);
+    GXLoadPosMtxImm(buf, 0);
     fn_8007fc88();
     fn_80088c8c(sda2_m6f2c, 0);
   }
   if (D_803a64dc.x113 == 0)
   {
     char buf[0x30];
-    fn_802b6c48();
-    fn_802b6c80(0, 9, 1, 3, 0);
-    fn_802b67fc(9, 3);
-    fn_802b71e4(9, D_803e3e80, 6);
-    fn_802b6c80(0, 0xb, 1, 5, 0);
-    fn_802b67fc(0xb, 1);
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0, 9, 1, 3, 0);
+    GXSetVtxDesc(9, 3);
+    GXSetArray(9, D_803e3e80, 6);
+    GXSetVtxAttrFmt(0, 0xb, 1, 5, 0);
+    GXSetVtxDesc(0xb, 1);
     setMode(0xe);
     m = sda_m7444;
     {
       if (sda_m7458 != m)
       {
-        fn_802b806c(m->x0);
-        fn_802baf70(m->x4, m->x8, m->xc, m->x10);
-        fn_802ba9a4(m->x14, m->x20, m->x18, m->x1c, m->x21);
-        fn_802bb050(m->x22);
-        fn_802bb01c(m->x23, 3, m->x24);
-        fn_802bb858(sda2_m6f24, m->x28);
+        GXSetCullMode(m->x0);
+        GXSetBlendMode(m->x4, m->x8, m->xc, m->x10);
+        GXSetAlphaCompare(m->x14, m->x20, m->x18, m->x1c, m->x21);
+        GXSetZCompLoc(m->x22);
+        GXSetZMode(m->x23, 3, m->x24);
+        GXSetZScaleOffset(sda2_m6f24, m->x28);
         sda_m7458 = m;
       }
     }
-    fn_8029cff0(D_803848a8, D_803180a4, buf);
-    fn_802bb5a0(buf, 0);
+    PSMTXConcat(D_803848a8, D_803180a4, buf);
+    GXLoadPosMtxImm(buf, 0);
     sda_m7458 = 0;
-    fn_802b806c(1);
-    fn_802b7588();
+    GXSetCullMode(1);
+    GXFlush();
     for (i = 0; i < 4; i++)
     {
       k = i;
-      fn_802baa74(0, 0, k, 6);
+      GXSetTevOrder(0, 0, k, 6);
       k4 = k * 4;
       for (j = 0; j < 4; j++)
       {
         n = D_80367224[j + k4].x0;
         if (n)
         {
-          fn_802baa74(1, 0, j, 4);
+          GXSetTevOrder(1, 0, j, 4);
           do
           {
             calldl(n->x8, 0x120);

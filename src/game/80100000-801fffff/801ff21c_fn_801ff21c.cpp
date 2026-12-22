@@ -8,7 +8,7 @@
    - Inferred held(Ent *const *). The slot is read-only through this parameter. GC 801ff2c4/2ec branch on
      separate comparisons, reloading the chain at 801ff2c8..e0. With Ent ** both branches reuse one comparison
      (REGISTERS.md, "A member is loaded a second time").
-   - dec_first takes a second argument as in 8019d890 and 802093b4. GC 801ff280/2fc supplies the entity in r4,
+   - fn_8019a768 takes a second argument as in 8019d890 and 802093b4. GC 801ff280/2fc supplies the entity in r4,
      8019a77c forwards it and 8019a7d0 reads its key at +4. */
 #include "match/ctx.h"
 
@@ -25,7 +25,7 @@ struct Ent {
     Point &point() { return model[idx]; }
 };
 
-extern "C" void dec_first(char *list, Ent *e);
+extern "C" void fn_8019a768(char *list, Ent *e);
 
 struct Row {
     char p0[0xc];
@@ -37,7 +37,7 @@ struct Row {
         if (live()) {
             ent()->point().handle = 0xffffffff;
             link &= ~0x40000000;
-            dec_first(pool + 0xc, ent());
+            fn_8019a768(pool + 0xc, ent());
         }
     }
 };
@@ -57,7 +57,7 @@ static inline void drop(Ent **d, char *pool)
 {
     if ((*d)->point().handle != 0xffffffff) {
         (*d)->point().handle = 0xffffffff;
-        dec_first(pool + 0xc, *d);
+        fn_8019a768(pool + 0xc, *d);
     }
 }
 

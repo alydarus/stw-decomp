@@ -1,19 +1,26 @@
 /* FUN_8023dbc4 @ 8023dbc4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8023dbc4 {
+    char p0[0x48];
+    u32 x48;
+    s32 x4c;
+    s32 x50;
+    char p54[4];
+    s32 x58;
+    u32 x5c;    /* counts down to 0 */
+} S8023dbc4;
 extern char D_8035B330[];
-M2C_UNK fn_80066f40(M2C_UNK, s32, char *);
-
-void fn_8023dbc4(char *arg0) {
-    u32 temp_r3;
-
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0x5C);
-    if (temp_r3 != 0U) {
-        M2C_FIELD(arg0, u32 *, 0x5C) = (u32) (temp_r3 - 1);
+M2C_UNK fn_80066f40(M2C_UNK, s32, S8023dbc4 *);
+void fn_8023dbc4(S8023dbc4 *self) {
+    u32 n;
+    n = self->x5c;
+    if (n != 0U) {
+        self->x5c = n - 1;
     }
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x5C) == (u32) (M2C_FIELD(arg0, s32 *, 0x50) - 1)) {
-        fn_80066f40(((s32)D_8035B330), M2C_FIELD(arg0, s32 *, 0x58), arg0);
+    if (self->x5c == (u32) (self->x50 - 1)) {
+        fn_80066f40(((s32)D_8035B330), self->x58, self);
     }
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x5C) == (u32) M2C_FIELD(arg0, u32 *, 0x48)) {
-        fn_80066f40(((s32)D_8035B330), M2C_FIELD(arg0, s32 *, 0x4C), arg0);
+    if (self->x5c == self->x48) {
+        fn_80066f40(((s32)D_8035B330), self->x4c, self);
     }
 }

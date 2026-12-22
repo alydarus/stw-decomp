@@ -1,5 +1,11 @@
 /* FUN_80227730 @ 80227730  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80227730(char *arg0) {
-    M2C_FIELD(arg0, s16 *, 4) = (s16) M2C_FIELD(arg0, s32 *, 0x28);
+typedef struct S80227730 {
+    char p0[0x4];
+    s16 x4;
+    char p6[0x22];
+    s32 x28;
+} S80227730;
+void fn_80227730(S80227730 *arg0) {
+    arg0->x4 = (s16) arg0->x28;
 }

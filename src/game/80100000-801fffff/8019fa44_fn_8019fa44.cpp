@@ -37,7 +37,7 @@ struct O0 {
     V4 sum; V3 rate; f32 x340; V3 lim; char p350[0x370 - 0x350]; N *x370;
 };
 extern "C" {
-u32 fn_8019a390(M *, u16);
+u32 FUN_8019a390(M *, u16);
 void fn_8019a8f8(const N *, u32, u32 *);
 void fn_8019fa44(O0 *o, u32 index, M *m, N *n);
 }
@@ -65,14 +65,14 @@ void fn_8019fa44(O0 *o, u32 index, M *m, N *n)
     k = o->x370->x14;
     for (i = 0; i < 0x20; i++) {
         TE *e;
-        ia[i] = fn_8019a390(m, k);
+        ia[i] = FUN_8019a390(m, k);
         e = ent(m, ia[i]);
         fn_8019a8f8(n, i & 3, &e->p->data[e->x6]);
     }
     k = o->x370[1].x14;
     for (j = 0; j < 0x40; j++) {
         TE *e;
-        ib[j] = fn_8019a390(m, k);
+        ib[j] = FUN_8019a390(m, k);
         e = ent(m, ib[j]);
         fn_8019a8f8(n + 1, 0, &e->p->data[e->x6]);
     }

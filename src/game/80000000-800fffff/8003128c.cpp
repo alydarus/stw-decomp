@@ -29,7 +29,7 @@ void fn_8001ec7c(Sub *, int);
 void fn_80031944(Act *);
 void fn_80031a14(Act *);
 void fn_80031b34(Act *);
-void fn_80031c20(Act *);
+void FUN_80031c20(Act *);
 void fn_80031d20(Act *);
 void fn_80031f08(Act *);
 void fn_800324d8(Act *);
@@ -39,19 +39,19 @@ bool fn_800edea0(int *, V3 *, int, f32);
 f32 fn_80206100(int *);
 int fn_80206120(int *, int);
 void fn_8018072c(char *, V3 *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void set3(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline void RotY(V4 *v, f32 a) {
     f32 ox = v->x;
-    f32 c = fn_802d17a8(a);
-    f32 s = fn_802d1d10(a);
+    f32 c = cos(a);
+    f32 s = sin(a);
     v->x = v->x * c + v->z * s;
     v->z = ox * -s + v->z * c;
 }
-static inline void Rot(V4 *pv, f32 a, f32 z0) { f32 c = fn_802d17a8(a); f32 sn = fn_802d1d10(a); pv->x = pv->x * c + pv->z * sn; pv->z = z0 * -sn + pv->z * c; }
+static inline void Rot(V4 *pv, f32 a, f32 z0) { f32 c = cos(a); f32 sn = sin(a); pv->x = pv->x * c + pv->z * sn; pv->z = z0 * -sn + pv->z * c; }
 static inline int Round(f32 x) { if (x >= 0.0f) return (int)(0.5f + x); return (int)(x - 0.5f); }
 static inline f32 Wrap(f32 a) {
     return a - 6.28318548f * (f32)Round(a / 6.28318548f);
@@ -95,7 +95,7 @@ void fn_8003128c(Act *o)
             if ((b >> 5) & 1) {
                 switch (fn_80206120(&sda13_m6630, 1)) {
                 case 0:
-                    fn_80031c20(o);
+                    FUN_80031c20(o);
                     break;
                 case 1:
                     fn_80031f08(o);
@@ -103,7 +103,7 @@ void fn_8003128c(Act *o)
                     break;
                 }
             } else if ((b >> 4) & 1) {
-                fn_80031c20(o);
+                FUN_80031c20(o);
             }
         }
         break;
@@ -129,8 +129,8 @@ void fn_8003128c(Act *o)
                     pv->y = z0;
                     pv->z = -1.0f;
                     {
-                        f32 c = fn_802d17a8(a);
-                        f32 sn = fn_802d1d10(a);
+                        f32 c = cos(a);
+                        f32 sn = sin(a);
                         pv->x = pv->x * c + pv->z * sn;
                         pv->z = z0 * -sn + pv->z * c;
                     }
@@ -202,7 +202,7 @@ void fn_8003128c(Act *o)
                 }
             }
             if (fn_8003af04(o->ent, o->x58->v98(), 0.5f) || o->x70 == 3) fn_80031a14(o);
-            else fn_80031c20(o);
+            else FUN_80031c20(o);
         }
         break;
     }

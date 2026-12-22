@@ -51,11 +51,11 @@ extern R D_802f3fd8;
 extern char D_80359ce0[];
 extern void fn_8008e79c(O *);
 extern void fn_8009799c(int *);
-extern void fn_8020c7f8(void *);
+extern void idx_8020c7f8(void *);
 extern void fn_8020c844(void *, char *, int);
 extern void fn_8020e388(int *, char *);
-extern char *fn_802cd314(char *, const char *);
-extern char *fn_802cd2a4(char *, const char *);
+extern char *strcpy(char *, const char *);
+extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
 extern void fn_8008ed04(void *, int, char *);
@@ -121,15 +121,15 @@ O *fn_800920dc(O *o) {
     o->x3c = D_8031b6b0 + 0x38;
     o->x54 = 0;
     o->x58 = 0;
-    fn_8020c7f8(&o->x60);
-    fn_8020c7f8(&o->x278);
-    fn_8020c7f8(o->p490);
+    idx_8020c7f8(&o->x60);
+    idx_8020c7f8(&o->x278);
+    idx_8020c7f8(o->p490);
     o->x6b0 = 0;
-    fn_8020c7f8(o->x6b4);
-    fn_8020c7f8(o->x8cc);
-    fn_8020c7f8(o->xae4);
-    fn_8020c7f8(o->xcfc);
-    fn_8020c7f8(o->xf18);
+    idx_8020c7f8(o->x6b4);
+    idx_8020c7f8(o->x8cc);
+    idx_8020c7f8(o->xae4);
+    idx_8020c7f8(o->xcfc);
+    idx_8020c7f8(o->xf18);
     o->x113c = D_80316cc4;
     o->x1134 = 0;
     o->x113c = D_80316cd0;
@@ -160,54 +160,54 @@ O *fn_800920dc(O *o) {
     o->x1143 = 0xff;
     o->x6a8 = 0;
     o->x6ac = 0x38;
-    fn_802cd314(buf, D_80318280 + (o->x6ac << 6));
+    strcpy(buf, D_80318280 + (o->x6ac << 6));
     suffix = D_803197c0 + 0xe00;
-    fn_802cd2a4(buf, suffix);
-    fn_802cd2a4(buf, ".cas");
+    strcat(buf, suffix);
+    strcat(buf, ".cas");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = fn_8003b85c(p, o->x6ac, buf);
     o->x0 = p;
-    fn_802cd314(buf, D_80318280 + (o->x6ac << 6));
-    fn_802cd2a4(buf, suffix);
+    strcpy(buf, D_80318280 + (o->x6ac << 6));
+    strcat(buf, suffix);
     fn_8020c844(&o->x60, buf, 0);
-    fn_802cd314(buf, D_80318280 + (o->x6ac << 6));
-    fn_802cd2a4(buf, "shiney");
+    strcpy(buf, D_80318280 + (o->x6ac << 6));
+    strcat(buf, "shiney");
     fn_8020c844(&o->x278, buf, 1);
-    fn_802cd314(buf, D_80318280 + (o->x6ac << 6));
-    fn_802cd2a4(buf, suffix);
+    strcpy(buf, D_80318280 + (o->x6ac << 6));
+    strcat(buf, suffix);
     fn_8020e388(&o->x54, buf);
     fn_8008ed04(tmp.w, 0, D_80318280);
     L = D_802f3fd8;
-    fn_802cd314(L.name, D_80318280);
-    fn_802cd2a4(L.name, "spear\\variation_2\\");
+    strcpy(L.name, D_80318280);
+    strcat(L.name, "spear\\variation_2\\");
     if (L.b1) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "standard");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "standard");
         fn_8020c844(o->x6b4, sbuf, 0);
         o->x6b0 = 1;
     }
     if (L.b105) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "standard");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "standard");
         fn_8020c844(o->xcfc, sbuf, 0);
         o->x6b0 = 1;
     }
     if (L.b2) {
         o->xf14 = L.b2;
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "shiney");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "shiney");
         fn_8020c844(o->x8cc, sbuf, 1);
         o->x6b0 = 1;
     }
     if (L.b3) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "metallic");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "metallic");
         fn_8020c844(o->xae4, sbuf, 0);
         o->x6b0 = 1;
     }
     if (L.b104 && o->x6b0) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "shadow");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "shadow");
         fn_8020c844(o->xf18, sbuf, 0);
     }
     o->x1130 = 0;

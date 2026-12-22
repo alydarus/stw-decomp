@@ -30,7 +30,7 @@ void fn_80075fe4(u16, u16, int *);
 void fn_801d7d60(T *, int);
 int fn_801d7df0(T *, u16);
 }
-extern T *fn_8006a218(char *, int);
+extern "C" T *fn_8006a218(char *, int);
 
 extern "C" void fn_80075dd0(void) {
     if (!sda_m7348.n) return;

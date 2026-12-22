@@ -1,31 +1,13 @@
-/* Ent_TYPE_206_init @ 80174294  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra)
- * Entity type 206 / 0xce (ET_SPAWN_AT_POSITION in Xbox switch 0x136277; GC 80067ad0 case 206 -> 80271a20 -> 801741d0 / 80174294).
- * GC 80271a9c passes an undefined f31 as pos.w. GC 801742b0 and 801742bc copies that fourth component unchanged.
- * Field names (pointId +0x14, Vec4 pos +0x18..+0x24, angle +0x28) match sibling 801742c8 and caller 80271a20. */
+/* Ent_TYPE_206_init @ 80174294  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "match/ctx.h"
-
-struct Vec4 {
-    f32 x, y, z, w;
-};
-
-struct SpawnAtPositionParams {
-    s32 pointId;
-    struct Vec4 pos;
-    f32 angle;
-};
-
-struct ET_SPAWN_AT_POSITION {
-    u8 pad0[0x14];
-    s32 pointId;
-    struct Vec4 pos;
-    f32 angle;
-};
-
-void fn_80174294(struct ET_SPAWN_AT_POSITION *self, const struct SpawnAtPositionParams *params) {
-    self->pointId = params->pointId;
-    self->pos.x = params->pos.x;
-    self->pos.y = params->pos.y;
-    self->pos.z = params->pos.z;
-    self->pos.w = params->pos.w;
-    self->angle = params->angle;
+/* entity type 206: a word and five values from its setup */
+typedef struct Ent206Setup { s32 x0; f32 x4, x8, xc, x10, x14; } Ent206Setup;
+typedef struct Ent206 { u8 x0[0x14]; s32 x14; f32 x18, x1c, x20, x24, x28; } Ent206;
+void fn_80174294(Ent206 *e, const Ent206Setup *s) {
+    e->x14 = s->x0;
+    e->x18 = s->x4;
+    e->x1c = s->x8;
+    e->x20 = s->xc;
+    e->x24 = s->x10;
+    e->x28 = s->x14;
 }

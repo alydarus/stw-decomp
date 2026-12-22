@@ -1,10 +1,11 @@
 /* Ent_UNKNOWN_89_init @ 80176e74  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8009efbc(char *, s32, M2C_UNK);
-
-void fn_80176e74(char *arg0, s32 arg1, s32 arg2, s8 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
-    fn_8009efbc(arg0 + 0x14, M2C_FIELD(arg0, s32 *, 0x1C), 0);
-    M2C_FIELD(arg0, s8 *, 0x24) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
+#include "match/entity_base.h"
+typedef struct Ent89 { EntBase base; u8 x14[8]; s32 x1c; s32 x20; s8 x24; } Ent89;
+void fn_8009efbc(u8 *, s32, s32);
+void fn_80176e74(Ent89 *e, s32 a, s32 b, s8 c) {
+    e->x1c = a;
+    fn_8009efbc(e->x14, e->x1c, 0);
+    e->x24 = c;
+    e->x20 = b;
 }

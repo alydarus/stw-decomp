@@ -43,9 +43,9 @@ typedef struct O_801f66e0 {
 extern T0 D_80360434;
 extern EntityManager D_8035b330;
 extern Holder *sda_m7504;
-extern void *EntityManager_get_entity_mapped(EntityManager *m, s32 id);
-extern void negate_if_neg(Rec *tab, void *key);
-extern void Entity_remove_from_update_list(O_801f66e0 *o);
+extern void *fn_8006a218(EntityManager *m, s32 id);
+extern void fn_800c8f38(Rec *tab, void *key);
+extern void fn_800668a0(O_801f66e0 *o);
 
 void fn_801f66e0(O_801f66e0 *o) {
     u8 done = 1;
@@ -54,13 +54,13 @@ void fn_801f66e0(O_801f66e0 *o) {
     for (i = 0; i < o->x24; i++) {
         if (o->x20[i]) {
             if (o->x28[i] < D_80360434.x0) {
-                negate_if_neg(sda_m7504->tab, EntityManager_get_entity_mapped(&D_8035b330, o->x30[i]));
+                fn_800c8f38(sda_m7504->tab, fn_8006a218(&D_8035b330, o->x30[i]));
             } else {
                 done = 0;
             }
         }
     }
     if (done) {
-        Entity_remove_from_update_list(o);
+        fn_800668a0(o);
     }
 }

@@ -7,7 +7,7 @@ typedef struct { f32 x, y, z, w; } V4;
 typedef struct { f32 x, y, z; } V3;
 typedef struct { f32 m[3][4]; f32 pad[4]; } M64;
 typedef struct { u8 pad0[4]; int x4; char p8[0x624 - 8]; u8 x624[0x23]; } Q;
-typedef struct { char p0[0x188]; Q *x188; M64 *x18c; } Ac;
+typedef struct { char p0[0x188]; Q *skeleton; M64 *bone_matrices; } Ac;
 typedef struct { int bone; V3 p; int x10; } Seg;
 typedef struct { char p0[8]; Seg **segs; } Tab;
 typedef struct { V4 pts[0x110]; int x1100; f32 x1104; char p1108[8]; int x1110; char h[0x80]; char p1194[8]; Ac *ac; } O;
@@ -51,10 +51,10 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
             for (m = 0; sg[m + 1].bone != -1; m++) {
                 Seg *s = &sg[m];
                 Ac *ac = o->ac;
-                int ia = (s8)bidx(o->ac->x188, sg[m].bone);
-                Q *q = ac->x188;
+                int ia = (s8)bidx(o->ac->skeleton, sg[m].bone);
+                Q *q = ac->skeleton;
                 s8 ib = bidx(q, sg[m + 1].bone);
-                M64 *a = &ac->x18c[ia];
+                M64 *a = &ac->bone_matrices[ia];
                 M64 *b;
                 f32 step = sda2_m2c60 / sda_m7b14;
                 V4 P;
@@ -74,7 +74,7 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
                     P.z = z;
                     P.y = y;
                 }
-                b = &o->ac->x18c[ib];
+                b = &o->ac->bone_matrices[ib];
                 {
                     f32 z = b->m[2][3] + (s[1].p.x * b->m[2][0] + s[1].p.y * b->m[2][1] + s[1].p.z * b->m[2][2]);
                     f32 y = b->m[1][3] + (s[1].p.x * b->m[1][0] + s[1].p.y * b->m[1][1] + s[1].p.z * b->m[1][2]);

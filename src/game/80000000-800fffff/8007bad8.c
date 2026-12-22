@@ -10,7 +10,7 @@ typedef __va_list va_list;
 
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 
-int fn_802c9ff4(char *buf, const char *fmt, va_list ap);
+int vsprintf(char *buf, const char *fmt, va_list ap);
 
 void fn_8007bb84(char *s, ...);
 
@@ -22,7 +22,7 @@ void fn_8007bad8(const char *fmt, ...) {
 
     va_start(ap, fmt);
 
-    fn_802c9ff4(buf, fmt, ap);
+    vsprintf(buf, fmt, ap);
 
     fn_8007bb84(buf);
 

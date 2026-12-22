@@ -1,8 +1,14 @@
 /* FUN_8020ef44 @ 8020ef44 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) fraction accumulate s16 */
 #include "match/ctx.h"
-int fn_8020ef44(char *p) {
-    float s = *(float *)(p + 0xc) + *(float *)(p + 0x10);
+/* adds the step to the carried fraction; returns the whole part and keeps the rest */
+typedef struct Step_8020ef44 {
+    char p0[0xc];
+    float step;
+    float frac;
+} Step_8020ef44;
+int fn_8020ef44(Step_8020ef44 *p) {
+    float s = p->step + p->frac;
     s16 i = (int)s;
-    *(float *)(p + 0x10) = s - i;
+    p->frac = s - i;
     return i;
 }

@@ -1,19 +1,21 @@
 /* FUN_801765f0 @ 801765f0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_800666ac(char *);
-M2C_UNK fn_800668a0(char *);
-u8 fn_800669d8();
-M2C_UNK fn_801766c4(char *);
-
-void fn_801765f0(char *arg0) {
-    s32 temp_r0;
-
-    if ((fn_800669d8() != 0) && (temp_r0 = M2C_FIELD(arg0, s32 *, 0x2C) - 1, M2C_FIELD(arg0, s32 *, 0x2C) = temp_r0, ((temp_r0 == 0) != 0))) {
-        fn_800666ac(arg0);
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x28) == 1) {
-            fn_800668a0(arg0);
+#include "match/entity_base.h"
+/* counts +0x2c down each time the entity fires; at zero it fires on (800666ac) and either stops (mode +0x28 = 1,
+ * 800668a0) or restarts (801766c4) */
+typedef struct EntCount { EntBase base; u8 x14[0x28 - 0x14]; s32 x28; s32 x2c; } EntCount;
+void fn_800666ac(EntCount *);
+void fn_800668a0(EntCount *);
+u8 fn_800669d8(EntCount *);
+void fn_801766c4(EntCount *);
+void fn_801765f0(EntCount *e) {
+    s32 n;
+    if ((fn_800669d8(e) != 0) && (n = e->x2c - 1, e->x2c = n, ((n == 0) != 0))) {
+        fn_800666ac(e);
+        if (e->x28 == 1) {
+            fn_800668a0(e);
             return;
         }
-        fn_801766c4(arg0);
+        fn_801766c4(e);
     }
 }
