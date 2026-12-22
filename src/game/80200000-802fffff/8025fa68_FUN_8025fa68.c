@@ -1,23 +1,22 @@
-/* FUN_8025fa68 @ 8025fa68  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8025e158 records actions 3, 4 and 5 at +0x5c. 8025fad0 and 8025fb80 reroll when the
-   step at +0x58 repeats that value. 8025f860 calls all three selectors. */
+/* FUN_8025fa68 @ 8025fa68  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct {
+typedef struct S8025fa68 {
     char p0[0x58];
-    int step;
-    int lastAction;
-} FighterControl;
-
+    s32 x58;
+    s32 x5c;
+} S8025fa68;
 extern char sda13_m6630;
 extern u8 sda13_m627a;
-int fn_80206120(char *, int);
 
-void fn_8025fa68(FighterControl *control)
-{
-    int roll = fn_80206120(&sda13_m6630, 100);
-    if (control->lastAction == 3 || sda13_m627a > 1 || roll < 30)
-        control->step = 5;
-    else
-        control->step = 3;
+s32 fn_80206120(s32, M2C_UNK);
+
+void fn_8025fa68(S8025fa68 *arg0) {
+    s32 temp_r3;
+
+    temp_r3 = fn_80206120(((s32)&sda13_m6630), 0x64);
+    if (((s32) arg0->x5c == 3) || ((u8) sda13_m627a > 1U) || (temp_r3 < 0x1E)) {
+        arg0->x58 = 5;
+        return;
+    }
+    arg0->x58 = 3;
 }

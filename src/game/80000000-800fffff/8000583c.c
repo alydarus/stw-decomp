@@ -16,8 +16,8 @@ extern RM D_8034ADF8;
 extern RM D_8034AE34;
 extern RM D_8034AE70;
 extern char D_8034C080[];
-void *fn_802c2f3c(void *, const void *, u32);
-void fn_802b80ec(RM *, void *, int, int);
+void *__copy(void *, const void *, u32);
+void GXAdjustForOverscan(RM *, void *, int, int);
 
 typedef struct SP { u8 b[24]; } SP;
 static inline void CopyRM(RM *d, RM *s) {
@@ -25,7 +25,7 @@ static inline void CopyRM(RM *d, RM *s) {
     d->viXOrigin = s->viXOrigin; d->viYOrigin = s->viYOrigin; d->viWidth = s->viWidth; d->viHeight = s->viHeight;
     d->xFBmode = s->xFBmode; d->field_rendering = s->field_rendering; d->aa = s->aa;
     *(SP *)d->sample_pattern = *(SP *)s->sample_pattern;
-    fn_802c2f3c(d->vfilter, s->vfilter, 7);
+    __copy(d->vfilter, s->vfilter, 7);
 }
 
 void fn_8000583c(void) {
@@ -62,9 +62,9 @@ void fn_8000583c(void) {
         }
     }
     if (sda_m7ff8->efbHeight == 0x210) {
-    fn_802b80ec(sda_m7ff8, D_8034C080, 0, 8);
+    GXAdjustForOverscan(sda_m7ff8, D_8034C080, 0, 8);
     } else {
-    fn_802b80ec(sda_m7ff8, D_8034C080, 0, 16);
+    GXAdjustForOverscan(sda_m7ff8, D_8034C080, 0, 16);
     }
     sda_m7ff8->fbWidth = 0x200;
     sda_m7ff4 = sda_m7ff8->fbWidth;

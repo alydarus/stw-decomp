@@ -26,11 +26,11 @@ extern const char D_8031cc00[];
 extern const char D_802f97c0[];
 extern char D_8038b774[];
 extern "C" void fn_8019a8f8(const Ob *o, int a, u8 *uv);
-extern "C" void fn_800a92fc(char *src, Handle *out);
+extern "C" void fn(char *src, Handle *out);
 extern "C" void FUN_800a94d8(char *src, int id, int tex);
 extern "C" void fn_80268d78(void *p);
 
-void fn_800e3310(T *t, int n, const Ob *o)
+extern "C" void fn_800e3310(T *t, int n, const Ob *o)
 {
     u8 uv[4];
     u32 c;
@@ -62,7 +62,7 @@ void fn_800e3310(T *t, int n, const Ob *o)
         for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
         k = 0;
         for (int i = 0; i < t->count; i++) {
-            fn_800a92fc(D_8038b774, &t->entries[i]);
+            fn(D_8038b774, &t->entries[i]);
             for (int j = 0; (u32)j < 16 && (u32)k < (u32)(t->count << 4); j++) {
                 Handle *s = &t->entries[i];
                 Handle e;

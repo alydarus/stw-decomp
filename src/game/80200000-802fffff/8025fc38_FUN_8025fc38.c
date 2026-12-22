@@ -1,41 +1,31 @@
-/* FUN_8025fc38 @ 8025fc38  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8025dc34 uses Action::owner at +0x2c. See character_generated.h, health_generated.h and
-   battlestats_generated.h for health, hp and max_health. Both halfword loads here are signed (lha). */
+/* FUN_8025fc38 @ 8025fc38  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct {
-    char p0[0x52];
-    s16 max_health;
-} BattleStats;
-
-typedef struct {
-    BattleStats *stats;
-    char p4[6];
-    s16 hp;
-} Health;
-
-typedef struct {
-    char p0[0x310];
-    Health health;
-} Character;
-
-typedef struct {
+typedef struct S8025fc38a {
     char p0[0x2c];
-    Character *owner;
-} Action;
+    void *x2c;
+} S8025fc38a;
+typedef struct S8025fc38b {
+    char p0[0x310];
+    void *x310;
+    char p314[0x6];
+    s16 x31a;
+} S8025fc38b;
+s32 fn_8025fc38(S8025fc38a *arg0) {
+    s16 temp_r0;
+    s16 temp_r5_2;
+    S8025fc38b *temp_r5;
 
-s32 fn_8025fc38(Action *action)
-{
-    Character *owner = action->owner;
-    s16 maxHealth;
-    s16 hp = owner->health.hp;
-    maxHealth = owner->health.stats->max_health;
-
-    if (hp > 0.7f * maxHealth)
+    temp_r5 = arg0->x2c;
+    temp_r5_2 = temp_r5->x31a;
+    temp_r0 = M2C_FIELD(temp_r5->x310, s16 *, 0x52);
+    if ((f32) temp_r5_2 > ((0.699999988f) * (f32) temp_r0)) {
         return 3;
-    if (hp > 0.4f * maxHealth)
+    }
+    if ((f32) temp_r5_2 > ((0.400000006f) * (f32) temp_r0)) {
         return 6;
-    if (hp > 0.1f * maxHealth)
+    }
+    if ((f32) temp_r5_2 > ((0.100000001f) * (f32) temp_r0)) {
         return 9;
-    return 12;
+    }
+    return 0xC;
 }

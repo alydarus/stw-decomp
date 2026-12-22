@@ -1,25 +1,23 @@
-/* FUN_80258c44 @ 80258c44  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8001ef08 uses the same ActivitySlot layout. 8001e6fc returns the slot and 8025a6e0 takes its +0x80 owner. */
+/* FUN_80258c44 @ 80258c44  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-struct Character;
+/* the activity slot of a character (Character+0x24c, 0x80 bytes); the word after it is Character+0x2cc,
+   activity_owner in include/include/w6_types.h (written by 8001e67c) */
 typedef struct ActivitySlot {
-    char storage[0x80];
-    struct Character *owner;
+    char p0[0x80];
+    s32 owner;
 } ActivitySlot;
+s32 fn_8001e6c4(ActivitySlot *);
+s32 fn_8025a6e0(s32, s32, s32);
+u32 fn_8001e6fc(M2C_UNK, ActivitySlot *);
+M2C_UNK fn_80022bb8(ActivitySlot *, M2C_UNK);
 
-void fn_8001e6c4(void *activity);
-void *fn_8001e6fc(u32 size, void *storage);
-void fn_8025a6e0(void *activity, struct Character *owner, u8 flag);
-void fn_80022bb8(void *activity, int);
+void fn_80258c44(ActivitySlot *arg0, s32 arg1) {
+    u32 temp_r3;
 
-void fn_80258c44(ActivitySlot *slot, u8 flag)
-{
-    void *activity;
-
-    fn_8001e6c4(slot->storage);
-    activity = fn_8001e6fc(0x18, slot->storage);
-    if (activity != NULL)
-        fn_8025a6e0(activity, slot->owner, flag);
-    fn_80022bb8(slot->storage, 0);
+    fn_8001e6c4(arg0);
+    temp_r3 = fn_8001e6fc(0x18, arg0);
+    if (temp_r3 != 0U) {
+        fn_8025a6e0((s32) temp_r3, arg0->owner, arg1);
+    }
+    fn_80022bb8(arg0, 0);
 }

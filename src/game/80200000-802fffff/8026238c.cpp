@@ -79,7 +79,7 @@ struct M44 {
 };
 typedef struct { char p[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 x3c; } T;
 typedef struct { char p[4]; int x4; char p8[4]; T *arr[0x40]; char p10c[0x624 - 0x10c]; u8 x624[0x24]; } X;
-typedef struct { char p[0x188]; X *x188; M44 *x18c; char p190[0x1ac - 0x190]; int x1ac; char p1b0[0x5f4 - 0x1b0]; int x5f4; } E;
+typedef struct { char p[0x188]; X *skeleton; M44 *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x5f4 - 0x1b0]; int weapon_kind; } E;
 typedef struct { char p[0x54]; int x54; char p58[4]; } P5c;
 typedef struct {
     V4 pt[0x20];
@@ -122,19 +122,19 @@ int fn_80206140(R *, int, int);
 static inline M44 *getm(E *q, int v) {
     u8 idx;
     s8 c;
-    if (q->x188 == 0) return &D_8044985c;
+    if (q->skeleton == 0) return &D_8044985c;
     c = v;
     idx = c;
-    if (c < 0x23) idx = q->x188->x624[c];
-    if (idx >= q->x188->x4) idx = q->x188->x624[0];
-    return &q->x18c[idx];
+    if (c < 0x23) idx = q->skeleton->x624[c];
+    if (idx >= q->skeleton->x4) idx = q->skeleton->x624[0];
+    return &q->bone_matrices[idx];
 }
 static inline void anim(E *e, M44 *m) {
     int v;
-    T *t = e->x188->arr[e->x1ac];
+    T *t = e->skeleton->arr[e->anim_id];
     if (t->lo == 1) v = t->x3c; else v = 0x3c;
-    if (v == 0x3c) fn_8005ab0c(&e->x5f4, m, getm(e, D_80351b98[e->x5f4]));
-    else fn_8005ab3c(&e->x5f4, v, m, getm(e, D_80351b98[v]));
+    if (v == 0x3c) fn_8005ab0c(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
+    else fn_8005ab3c(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }
 extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
     u32 u;
@@ -185,7 +185,7 @@ extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
             f32 ang = -3.1415927f + 0.39269909f * (f32)(int)u;
             v.y = D_8044989c[1] * (f32)fn_802d17a8(ang);
             v.RotY(ang);
-            s->pt[u] = s->x200->x18c[12] * v;
+            s->pt[u] = s->x200->bone_matrices[12] * v;
             s->x218[u] = fn_80196474(sda_m6a54, 1, &s->pt[u]);
         }
         s->xba98 = -3.1415927f;
@@ -196,8 +196,8 @@ extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
             for (j = 0, p = 0; D_8033e234[j] != 0; j++) {
                 BP *l = D_8033e234[j];
                 for (int n = 0; l[n + 1].bone != -1; n++) {
-                    V4 pa = s->x200->x18c[l[n].bone] * l[n].p;
-                    V4 pb = s->x200->x18c[l[n + 1].bone] * l[n + 1].p;
+                    V4 pa = s->x200->bone_matrices[l[n].bone] * l[n].p;
+                    V4 pb = s->x200->bone_matrices[l[n + 1].bone] * l[n + 1].p;
                     V4 st = (pb - pa) / sda_m7b60;
                     int cnt = 2;
                     if (n != 0) {

@@ -1,5 +1,5 @@
 /* fn_8002d6e4 @ 8002d6e4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
-   AI-generated. If the fighter is in state 0x37 and FUN_80040be4 says no, checks the first id of the brain's list
+   AI-generated. If the fighter is in state 0x37 and fn_80040be4 says no, checks the first id of the brain's list
    against two flag tables; on success aims a unit z vector by the fighter's yaw, asks fn_800543cc for a target
    within 10 and drops it unless it stands no higher (kinds 0x3f/0x48 may stand up to 2 higher), sets three move
    bits and moves toward the target or toward the fighter's own ground point.
@@ -61,10 +61,10 @@ struct Ctl {
 extern "C" {
 extern Rec D_80385940[];
 extern Rec D_80385970[];
-u8 FUN_80040be4(void);
+u8 fn_80040be4(void);
 Fighter *fn_800543cc(Fighter *f, Vec4 *dir, u8 skip, Fighter **exclude, u8 count, f32 range);
-void FUN_8001f504(Movement *m, Fighter *t, int k);
-void FUN_8001f578(Movement *m, Vec4 *at, int k);
+void fn_8001f504(Movement *m, Fighter *t, int k);
+void fn_8001f578(Movement *m, Vec4 *at, int k);
 u8 fn_8002d6e4(Ctl *o);
 }
 
@@ -76,7 +76,7 @@ u8 fn_8002d6e4(Ctl *o)
     u8 ok;
     Fighter *t;
     IdList *l;
-    if (o->f->moves.state == 0x37 && !FUN_80040be4()) {
+    if (o->f->moves.state == 0x37 && !fn_80040be4()) {
         l = o->brain->list;
         if (l->last >= 0) {
             int k = *l->ids;
@@ -103,13 +103,13 @@ u8 fn_8002d6e4(Ctl *o)
             f->moves.move0.a4 = 1;
             f->moves.move1.a3 = 1;
             if (t) {
-                FUN_8001f504(&o->f->moves, t, 0x41);
+                fn_8001f504(&o->f->moves, t, 0x41);
             } else {
                 Fighter *g = o->f;
                 Vec4 at;
                 at = g->pos;
                 at.y = g->ground;
-                FUN_8001f578(&g->moves, &at, 0x41);
+                fn_8001f578(&g->moves, &at, 0x41);
             }
             return 1;
         }

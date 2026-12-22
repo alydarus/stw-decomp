@@ -6,12 +6,12 @@ typedef unsigned char u8;
 extern u8 sda_m698a;
 extern int sda_m6970, sda_m696c;    /* result and step of the card work */
 extern void *sda_m6974;             /* the work area of the card */
-void fn_801ad848();
-extern "C" int fn_802b2990(int channel, void *workArea, void (*detached)(int, int), void (*attached)(int, int));    /* CARDMountAsync */
+extern "C" void fn_801ad848();
+extern "C" int CARDMountAsync(int channel, void *workArea, void (*detached)(int, int), void (*attached)(int, int));    /* CARDMountAsync */
 extern "C" void fn_801ae89c() {
     sda_m698a = 1;
     sda_m6970 = 15;
     fn_801ad848();
     sda_m696c = 7;
-    fn_802b2990(0, sda_m6974, 0, 0);
+    CARDMountAsync(0, sda_m6974, 0, 0);
 }

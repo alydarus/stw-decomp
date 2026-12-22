@@ -1,6 +1,6 @@
 /* fn_801887f0 @ 801887f0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
 /* When r13-0x6cbd is set, walk the list at r13-0x6cb0 (next at +0xc). The DOL extracts the low byte
- * once at 80188814 and compares it with the position at 80188820. FUN_802653dc is just blr and its
+ * once at 80188814 and compares it with the position at 80188820. fn_802653dc is just blr and its
  * recorded prototype takes no arguments. This caller loads e->x0 into r3 and the full id into r4
  * at 80188828..80188830, so both arguments are declared here. */
 #include "match/ctx.h"
@@ -14,7 +14,7 @@ typedef struct ListEntry {
 extern u8 sda13_m6cbd;
 extern ListEntry *sda13_m6cb0;
 
-void FUN_802653dc(void *, int);
+void fn_802653dc(void *, int);
 
 void fn_801887f0(int id) {
     if (sda13_m6cbd) {
@@ -23,7 +23,7 @@ void fn_801887f0(int id) {
         u32 n = 0;
         for (; e != 0; e = e->next, n++) {
             if (n == pos)
-                FUN_802653dc(e->x0, id);
+                fn_802653dc(e->x0, id);
         }
     }
 }

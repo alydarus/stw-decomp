@@ -1,42 +1,59 @@
-/* FUN_80258434 @ 80258434  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80258354 resets the three EffectSlot records at +0xdc, +0xe8 and +0xf4. 80258434 decrements
-   each countdown before testing on and releasing its id. See 8025aaac for leader and Level::effects. */
+/* FUN_80258434 @ 80258434  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S80258434 {
+    char p0[0xdc];
+    s32 xdc;
+    s32 xe0;
+    u8 xe4;
+    char pe5[0x3];
+    s32 xe8;
+    s32 xec;
+    u8 xf0;
+    char pf1[0x3];
+    s32 xf4;
+    s32 xf8;
+    u8 xfc;
+} S80258434;
+extern s32 sda13_m69c0;
+s32 fn_80263a28(s32, s32);
+void fn_80258434(S80258434 *arg0) {
+    s32 temp_r3;
+    s32 temp_r3_2;
+    s32 temp_r3_3;
+    s32 temp_r4;
+    s32 temp_r4_2;
+    s32 temp_r4_3;
 
-typedef struct {
-    int id;
-    int countdown;
-    u8 on;
-} EffectSlot;
-
-typedef struct {
-    char p0[0xc8];
-    struct Character *leader;
-    char pcc[0xdc - 0xcc];
-    EffectSlot effect0, effect1, effect2;
-} Band;
-
-typedef struct {
-    char p0[0x124];
-    char effects[0x10];
-} Level;
-
-extern Level *sda13_m69c0;
-void fn_80263a28(void *, int);
-
-static inline void updateEffect(EffectSlot *effect)
-{
-    if (effect->countdown > 0) {
-        --effect->countdown;
-    } else if (!effect->on && effect->id != -1) {
-        fn_80263a28(sda13_m69c0->effects, effect->id);
-        effect->id = -1;
+    temp_r3 = arg0->xe0;
+    if (temp_r3 > 0) {
+        arg0->xe0 = (s32) (temp_r3 - 1);
+    } else if ((u8) arg0->xe4 == 0) {
+        temp_r4 = arg0->xdc;
+        if (temp_r4 != -1) {
+            fn_80263a28(sda13_m69c0 + 0x124, temp_r4);
+            arg0->xdc = -1;
+        }
     }
-}
-
-void fn_80258434(Band *band)
-{
-    updateEffect(&band->effect0);
-    updateEffect(&band->effect1);
-    updateEffect(&band->effect2);
+    temp_r3_2 = arg0->xec;
+    if (temp_r3_2 > 0) {
+        arg0->xec = (s32) (temp_r3_2 - 1);
+    } else if ((u8) arg0->xf0 == 0) {
+        temp_r4_2 = arg0->xe8;
+        if (temp_r4_2 != -1) {
+            fn_80263a28(sda13_m69c0 + 0x124, temp_r4_2);
+            arg0->xe8 = -1;
+        }
+    }
+    temp_r3_3 = arg0->xf8;
+    if (temp_r3_3 > 0) {
+        arg0->xf8 = (s32) (temp_r3_3 - 1);
+        return;
+    }
+    if ((u8) arg0->xfc == 0) {
+        temp_r4_3 = arg0->xf4;
+        if (temp_r4_3 != -1) {
+            fn_80263a28(sda13_m69c0 + 0x124, temp_r4_3);
+            arg0->xf4 = -1;
+        }
+    }
 }

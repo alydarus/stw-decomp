@@ -12,7 +12,7 @@ extern int D_8035b330[];
 extern G D_803a64dc;
 extern void fn_800765fc(void *, int, int);
 extern void fn_8007772c(f32, f32);
-extern int fn_80077eb8(int, char *, V4 *, R *, int *, int, int, f32, f32);
+extern int FUN_80077eb8(int, char *, V4 *, R *, int *, int, int, f32, f32);
 extern void fn_80077738(void);
 static inline void show(Item *e, u8 v) {
     e->x34 = v;
@@ -35,7 +35,7 @@ static inline void show(Item *e, u8 v) {
         r = e->r;
         c.y = c.y - e->x30;
         r.h = 0x1e0;
-        e->x4 = fn_80077eb8(*(int *)(D_80361bf8 + 0xc), e->x0, &c, &r, &col, 0, 2, e->x28, 0.0f);
+        e->x4 = FUN_80077eb8(*(int *)(D_80361bf8 + 0xc), e->x0, &c, &r, &col, 0, 2, e->x28, 0.0f);
         fn_80077738();
     }
 }
