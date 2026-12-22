@@ -45,8 +45,8 @@ typedef struct O {
     u8 x98, x99; char p9a[2]; f32 x9c, xa0, xa4, xa8; char pac[0xec - 0xac]; char xec[4];
 } O;
 extern void fn_801f15a0(O *, void *, const P *);
-extern double fn_802d1d10(double);
-extern double fn_802d17a8(double);
+extern double sin(double);
+extern double cos(double);
 extern void fn_80167e4c(u8 *, int);
 extern void fn_802571a8(void *);
 
@@ -61,8 +61,8 @@ void fn_801f12e0(O *o, void *a, const P *p) {
     o->d.y = 0.0f;
     o->x38 = My_sqrtf(o->d.x * o->d.x + o->d.z * o->d.z);
     if (0.0f == o->x38) {
-        o->d.x = fn_802d1d10(p->x10);
-        o->d.z = fn_802d17a8(p->x10);
+        o->d.x = sin(p->x10);
+        o->d.z = cos(p->x10);
         o->x38 = 1.0f;
         o->x3c = o->x14 - p->x4;
     } else {

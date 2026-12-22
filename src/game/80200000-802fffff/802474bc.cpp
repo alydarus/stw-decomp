@@ -24,7 +24,7 @@ struct C3 { u8 r, g, b; };
 struct N8 { u32 a, b; };
 struct E { N8 x0; char p8[4]; C4 xc; char p10[4]; M44 x14; u8 x54; C4 x55; char p59[3]; float x5c, x60, x64, x68, x6c; V4 x70; V4 x80; };
 struct O { char p0[8]; E *x8; };
-struct A { char p0[0x14]; V4 x14; char p24[0x18c - 0x24]; M44 *x18c; };
+struct A { char p0[0x14]; V4 x14; char p24[0x18c - 0x24]; M44 *bone_matrices; };
 extern "C" double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern "C" int sda_m6630;
@@ -127,7 +127,7 @@ extern "C" void fn_802474bc(O *o, A *a, int b, float sc) {
     V4 dir;
     V4 pos2;
     V4 dir2;
-    M44 m = a->x18c[b];
+    M44 m = a->bone_matrices[b];
     int i = 0;
     int k;
     int j;

@@ -4,7 +4,7 @@ typedef unsigned int u32;
 typedef struct { char p0[0x3c]; int x3c; } F;
 extern const float sda2_m7fd0;
 extern void fn_80006ed8(void);
-extern void fn_8029af4c(void);
+extern void OSCheckActiveThreads(void);
 extern int fn_80006b84(F *, void *, int, int);
 extern int fn_8000e8d4(const int *, int *);
 extern void CopyBytes(void *, void *, int);
@@ -21,7 +21,7 @@ int fn_8000a61c(char *dst, int len, F *f) {
     fn_80006ed8();
     p = dst;
     if (((u32)dst & 31) == 0 && (len & 31) == 0 && (f->x3c & 31) == 0) {
-        fn_8029af4c();
+        OSCheckActiveThreads();
         r = fn_80006b84(f, dst, len, f->x3c);
         if (r >= 0) f->x3c += r;
         else return 0;

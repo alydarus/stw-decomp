@@ -1,12 +1,10 @@
-/* FUN_800e1848 @ 800e1848  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* Zoom.pos and end are compared in 800e17bc. 8024efac applies the three RGB gains. */
+/* FUN_800e1848 @ 800e1848  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+M2C_UNK FUN_8024efac(f32, f32, f32);
 
-typedef struct Zoom { f32 speed, end, pos; u8 active; int done; } Zoom;
+void fn_800e1848(void *arg0) {
+    f32 temp_f1;
 
-void fn_8024efac(f32 r, f32 g, f32 b);
-
-void fn_800e1848(Zoom *zoom) {
-    f32 gain = 255.0f * zoom->pos / zoom->end;
-    fn_8024efac(gain, gain, gain);
+    temp_f1 = ((255.0f) * M2C_FIELD(arg0, f32 *, 8)) / M2C_FIELD(arg0, f32 *, 4);
+    FUN_8024efac(temp_f1, temp_f1, temp_f1);
 }

@@ -14,7 +14,7 @@ extern "C" void *fn_800a9760(void *, void *, char *, int);
 extern "C" int sda_m7f08;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" int fn_802d2188(const char *, const char *);
+extern "C" int stricmp(const char *, const char *);
 extern "C" int fn_800766cc(void **, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -55,7 +55,7 @@ struct Vec {
 struct O { char p0[0x3c]; char *x3c; char p40[0x3eec - 0x40]; u32 x3eec; Vec a; Vec b; };
 extern "C" int fn_8006af5c(O *o, u32 id) {
     u32 i;
-    if (o->x3eec == 0 && fn_802d2188(o->x3c + id, D_802edc2c + 0x929) == 0) {
+    if (o->x3eec == 0 && stricmp(o->x3c + id, D_802edc2c + 0x929) == 0) {
         o->a.push(id);
         o->b.push(sda_m7f08);
         o->x3eec = id;

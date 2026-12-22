@@ -12,7 +12,7 @@ typedef struct O {
     int xd0;
 } O;
 extern char D_802ef4d8[];
-extern void fn_802ca104(const char *, ...);
+extern void printf(const char *, ...);
 static inline int lo(const char *p) { u8 up = 0; if (*p >= 'A' && *p <= 'Z') up = 1; if (up) return *p + 0x20; return *p; }
 static inline int eq(const char *a, const char *b) {
     int y = lo(b);
@@ -37,7 +37,7 @@ static inline E *find(O *o, const char *name) {
 E *fn_80075044(O *o, const char *name) {
     E *e = find(o, name);
     if (e == 0) {
-        fn_802ca104(D_802ef4d8 + 0x1c2);
+        printf(D_802ef4d8 + 0x1c2);
         for (;;) {
         }
     }

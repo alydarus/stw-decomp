@@ -14,7 +14,9 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct O { char p0[0x28]; char *x28; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 xc8; } O;
+/* the combat manager: message ring at +8 (ringm.h), script override at +0x12c (AI modules spec) */
+typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x12c - 0xe0]; int script_override; } Mgr;
+typedef struct O { char p0[0x28]; Mgr *control; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 xc8; } O;
 extern void fn_80126404(O *);
 #define RING_POSTN(MGR, TYPE, MSG, SLOT) \
     r_->pending |= (TYPE); i_ = r_->write; st_ = i_; \
@@ -24,7 +26,7 @@ extern void fn_80126404(O *);
     fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL; \
     done_##SLOT:
 #define CANCEL(MGR, TYPE) \
-        if (*(u32 *)((MGR) + 0xd0) & (TYPE)) { \
+        if ((MGR)->ring.pending & (TYPE)) { \
             for (; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_]; \
                 if (t_->isfree == 0 && t_->type == (TYPE)) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } } }
 void fn_801257d0(O *o) {
@@ -34,7 +36,7 @@ void fn_801257d0(O *o) {
     s8 st_;
     s32 k_;
 
-    char *m;
+    Mgr *m;
     o->xc8 = 1;
     fn_80126404(o);
     k_ = 0;
@@ -44,13 +46,13 @@ void fn_801257d0(O *o) {
     o->b3c.b1 = k_;
     o->xc8 = k_;
 
-    m = o->x28;
-    if (*(int *)(m + 0x12c)) {
-        r_ = (struct Ring *)(m + 8);
+    m = o->control;
+    if (m->script_override) {
+        r_ = &m->ring;
 
         CANCEL(m, 0x20000)
         RING_POSTN(m, 0x20000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
         s->flag = 1;
-        *(int *)(m + 0x12c) = 0;
+        m->script_override = 0;
     }
 }

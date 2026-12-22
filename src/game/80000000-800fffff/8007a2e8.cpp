@@ -13,12 +13,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern "C" double fn_802d17a8(double); // cos
-extern "C" double fn_802d1d10(double); // sin
+extern "C" double cos(double); // cos
+extern "C" double sin(double); // sin
 
 // float wrappers as in the exact 80214554, 801be794, 8001c8e4
-static inline f32 cosf_(f32 a) { return fn_802d17a8(a); }
-static inline f32 sinf_(f32 a) { return fn_802d1d10(a); }
+static inline f32 cosf_(f32 a) { return cos(a); }
+static inline f32 sinf_(f32 a) { return sin(a); }
 struct Quat {
     f32 x, y, z, w;
     Quat() { x = 0.0f; y = 0.0f; z = 0.0f; w = 1.0f; } // real copy 8003f81c, used for the array below

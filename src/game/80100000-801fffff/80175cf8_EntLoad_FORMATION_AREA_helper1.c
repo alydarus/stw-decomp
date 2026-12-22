@@ -1,8 +1,10 @@
 /* EntLoad_TYPE_24_helper1 @ 80175cf8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80175cf8(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x24) = arg3;
+#include "match/entity_base.h"
+typedef struct FormationArea { EntBase base; s32 x14; s32 x18; u32 x1c; s32 x20; s32 x24; } FormationArea;
+void fn_80175cf8(FormationArea *e, s32 a, s32 b, s32 c) {
+    e->x18 = a;
+    e->x14 = a;
+    e->x20 = b;
+    e->x24 = c;
 }

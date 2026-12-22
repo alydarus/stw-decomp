@@ -25,8 +25,8 @@ extern f32 D_804782E0[];
 void fn_8018072c(char *, P *);
 void fn_801b1948(O *, int);
 double fn_802d1e80(double);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 }
 static inline void SqrtIn(f32 &x)
 {
@@ -97,10 +97,10 @@ extern "C" void fn_801b0b8c(O *o) {
         {
             float pa = p->x3c;
             float ya = p->x38;
-            float sp = (f32)fn_802d17a8(pa);
-            float cp = (f32)fn_802d1d10(pa);
-            float sy = (f32)fn_802d17a8(ya);
-            float cy = (f32)fn_802d1d10(ya);
+            float sp = (f32)cos(pa);
+            float cp = (f32)sin(pa);
+            float sy = (f32)cos(ya);
+            float cy = (f32)sin(ya);
             m.m[0][0] = sy;
             m.m[0][1] = cy * cp;
             m.m[0][2] = cy * sp;
