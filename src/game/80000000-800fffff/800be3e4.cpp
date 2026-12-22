@@ -34,20 +34,20 @@ extern "C" D2 D_80361bf8;
 extern "C" G *sda_m7504;
 extern "C" const C4 sda2_m2130;
 extern "C" f32 sda_m8000;
-extern "C" void fn_800bf6c4(O *, f32, f32);
+extern "C" void FUN_800bf6c4(O *, f32, f32);
 extern "C" char *fn_80076740(D2 *, int, int);
-extern "C" void fn_802c9f14(char *, char *, ...);
+extern "C" void sprintf(char *, char *, ...);
 extern "C" f32 fn_80076944(D2 *, char *, int, f32);
-extern "C" u32 fn_802cd3cc(char *);
+extern "C" u32 strlen(char *);
 extern "C" void fn_800765fc(D2 *, int, int);
-extern "C" int fn_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
+extern "C" int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 extern "C" void fn_800bf40c(O *, int, int, int, int, int, int, int);
 extern "C" void fn_800bf8cc(O *);
 extern "C" void fn_800c0044(char *);
 extern "C" void fn_800bfcec(char *, u32, C4 *, V4 *, int, int, f32);
 extern "C" u32 fn_800bffb4(f32, int);
 extern "C" void fn_80159cc4(int);
-extern "C" u32 fn_802c3318(f32);
+extern "C" u32 __cvt_fp2unsigned(f32);
 static inline void Set3(V4 *p, f32 x, f32 y, f32 z) { p->x = x; p->y = y; p->z = z; }
 static inline void Off(V4 *p, f32 x, f32 y) { f32 ny = p->y + y; f32 nx = p->x + x; p->y = ny; p->x = nx; }
 static inline H *slot(H *h, u32 &n) { u32 k = n >> 4; n -= k * 16; return &h[k]; }
@@ -119,7 +119,7 @@ extern "C" void fn_800be3e4(O *o) {
     V4 *pdt = &dt, *pd = &d;
     switch (o->x2c) {
     case 1:
-        fn_800bf6c4(o, o->x1c, 0.0f);
+        FUN_800bf6c4(o, o->x1c, 0.0f);
         o->x1c = o->x1c + 800.0f / sda_m8000;
         if (o->x1c >= 20.0f) o->x2c = 2;
         break;
@@ -128,35 +128,35 @@ extern "C" void fn_800be3e4(O *o) {
         if (o->x1c <= 0.0f) {
             o->x2c = 3;
             o->x1c = 0.0f;
-            fn_800bf6c4(o, 0.0f, 0.0f);
+            FUN_800bf6c4(o, 0.0f, 0.0f);
         } else {
-            fn_800bf6c4(o, o->x1c, 0.0f);
+            FUN_800bf6c4(o, o->x1c, 0.0f);
         }
         break;
     case 3: {
         char *s;
         int w;
         s = fn_80076740(&D_80361bf8, o->x30, 0);
-        fn_802c9f14(buf3, "|%s", s);
+        sprintf(buf3, "|%s", s);
         w = (int)fn_80076944(&D_80361bf8, s, 0, 16.0f);
         if (o->x1c <= 0.5f) {
-            buf3[(u8)Round(2.0f * (o->x1c * (f32)fn_802cd3cc(s)))] = 0;
+            buf3[(u8)Round(2.0f * (o->x1c * (f32)strlen(s)))] = 0;
         }
-        if (fn_802cd3cc(buf3) > 1) {
+        if (strlen(buf3) > 1) {
             S2 sz3 = { 0, 20 };
             sz3.w = w;
             C4 col3 = { 0x80, 0x80, 0x80, 0 };
             col3.a = 128.0f * sda_m7504->x1c60;
             Set3(&pos, (f32)o->x10 + (f32)((int)(o->x50 - w) >> 1), (f32)o->x12 - 8.0f, 0.0f);
             if (o->x14 != -1) fn_800765fc(&D_80361bf8, o->x14, 0);
-            o->x14 = fn_80077eb8(D_80361bf8.xc, buf3, &pos, &sz3, &col3, 1, 2, 16.0f, 0.0f);
+            o->x14 = FUN_80077eb8(D_80361bf8.xc, buf3, &pos, &sz3, &col3, 1, 2, 16.0f, 0.0f);
         }
         o->x1c = o->x1c + 1.0f / sda_m8000;
         if (o->x1c >= 1.0f) {
-            fn_800bf6c4(o, 0.0f, 1.0f);
+            FUN_800bf6c4(o, 0.0f, 1.0f);
             o->x2c = 4;
         } else {
-            fn_800bf6c4(o, 0.0f, o->x1c);
+            FUN_800bf6c4(o, 0.0f, o->x1c);
         }
         break;
     }
@@ -166,14 +166,14 @@ extern "C" void fn_800be3e4(O *o) {
         C4 col4 = { 0x80, 0x80, 0x80, 0 };
         col4.a = 128.0f * sda_m7504->x1c60;
         if (o->x14 == -1) {
-            fn_802c9f14(buf4a, "|%s", fn_80076740(&D_80361bf8, o->x30, 0));
+            sprintf(buf4a, "|%s", fn_80076740(&D_80361bf8, o->x30, 0));
             Set3(&pos, (f32)o->x10, (f32)o->x12 - 8.0f, 0.0f);
-            o->x14 = fn_80077eb8(D_80361bf8.xc, buf4a, &pos, &sz4, &col4, 0, 2, 16.0f, 0.0f);
+            o->x14 = FUN_80077eb8(D_80361bf8.xc, buf4a, &pos, &sz4, &col4, 0, 2, 16.0f, 0.0f);
         }
         if (o->xcc && o->x9c == -1) {
-            fn_802c9f14(buf4b, "%+d", o->x38);
+            sprintf(buf4b, "%+d", o->x38);
             Set3(&pos, (f32)o->x10, 8.0f + (f32)o->x12, 0.0f);
-            o->x9c = fn_80077eb8(D_80361bf8.xc, buf4b, &pos, &sz4, &col4, 2, 2, 16.0f, 0.0f);
+            o->x9c = FUN_80077eb8(D_80361bf8.xc, buf4b, &pos, &sz4, &col4, 2, 2, 16.0f, 0.0f);
         }
         break;
     }
@@ -240,7 +240,7 @@ extern "C" void fn_800be3e4(O *o) {
             colb.a = 128.0f * sda_m7504->x1c60;
             S2 szb = { 0, 16 };
             szb.w = o->x50;
-            o->x18 = fn_80077eb8(D_80361bf8.xc, o->x34, &pos, &szb, &colb, 1, 2, 16.0f, 0.0f);
+            o->x18 = FUN_80077eb8(D_80361bf8.xc, o->x34, &pos, &szb, &colb, 1, 2, 16.0f, 0.0f);
         }
     }
     if (o->x78) {
@@ -261,7 +261,7 @@ extern "C" void fn_800be3e4(O *o) {
     }
     if (o->xcc) {
         f32 tw;
-        fn_802c9f14(buf5, "%d", o->x3c);
+        sprintf(buf5, "%d", o->x3c);
         tw = fn_80076944(&D_80361bf8, buf5, 0, 16.0f);
         Set3(&pos, tw + ((f32)o->x10 - (f32)o->x50), (f32)D_8038d1b4.ha - 45.0f, 0.0f);
         S2 sz5 = { 0, 20 };
@@ -275,11 +275,11 @@ extern "C" void fn_800be3e4(O *o) {
                 o->x44 = 0;
                 o->xa4 = -1;
             } else {
-                fn_802c9f14(buf5, "%+d", o->x44);
+                sprintf(buf5, "%+d", o->x44);
                 Set3(pd, (f32)o->x50 - tw, 45.0f + ((8.0f + (f32)o->x12) - (f32)D_8038d1b4.ha), 0.0f);
                 Scale(pdt, pd, o->x28);
                 Add(&q, &pos, pdt);
-                o->xa4 = fn_80077eb8(D_80361bf8.xc, buf5, &q, &sz5, &col5, 2, 2, 16.0f, 0.0f);
+                o->xa4 = FUN_80077eb8(D_80361bf8.xc, buf5, &q, &sz5, &col5, 2, 2, 16.0f, 0.0f);
                 o->x28 = o->x28 - 0.05f;
             }
         }
@@ -293,10 +293,10 @@ extern "C" void fn_800be3e4(O *o) {
             }
             o->x3c = o->x3c + s;
             o->x40 = o->x40 - s;
-            fn_802c9f14(buf5, "%d", o->x3c);
+            sprintf(buf5, "%d", o->x3c);
             if (o->xa0 != -1) fn_800765fc(&D_80361bf8, o->xa0, 0);
-            o->xa0 = fn_80077eb8(D_80361bf8.xc, buf5, &pos, &sz5, &col5, 2, 2, 16.0f, 0.0f);
-            o->x4c = fn_802c3318(5.0f * sda_m8000);
+            o->xa0 = FUN_80077eb8(D_80361bf8.xc, buf5, &pos, &sz5, &col5, 2, 2, 16.0f, 0.0f);
+            o->x4c = __cvt_fp2unsigned(5.0f * sda_m8000);
             Off(&pos, (f32)(o->x50 >> 1), 8.0f);
             {
                 u32 n = o->x4 + 1;
@@ -310,8 +310,8 @@ extern "C" void fn_800be3e4(O *o) {
         } else if (o->x4c) {
             o->x4c = o->x4c - 1;
             if (o->xa0 == -1) {
-                fn_802c9f14(buf5, "%d", o->x3c);
-                o->xa0 = fn_80077eb8(D_80361bf8.xc, buf5, &pos, &sz5, &col5, 2, 2, 16.0f, 0.0f);
+                sprintf(buf5, "%d", o->x3c);
+                o->xa0 = FUN_80077eb8(D_80361bf8.xc, buf5, &pos, &sz5, &col5, 2, 2, 16.0f, 0.0f);
             }
         } else {
             setColour(o->x0, o->x4 + 1, 0xffffffff);

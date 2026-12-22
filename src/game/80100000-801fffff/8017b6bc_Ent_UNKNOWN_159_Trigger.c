@@ -1,19 +1,13 @@
-/* Ent_UNKNOWN_159_Trigger @ 8017b6bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80171d28 initialises the u16 Entity id at +4. GC 80066f40 uses it to index the entity manager table. */
+/* Ent_UNKNOWN_159_Trigger @ 8017b6bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad[4];
-    u16 id;
-} Entity;
-
+#include "match/entity_base.h"
 extern char D_8035B330[];
-void fn_80066f40(void *manager, int id, int arg);
-
-void fn_8017b6bc(Entity *entity, s32 arg) {
-    u16 id = entity->id;
-
+/* trigger of entity type 159: reports to the world by its id (+4) when it has one */
+void fn_80066f40(char *, u16, s32);
+void fn_8017b6bc(EntBase *e, s32 v) {
+    u16 id;
+    id = e->x4;
     if (id != 0) {
-        fn_80066f40(D_8035B330, id, arg);
+        fn_80066f40(D_8035B330, id, v);
     }
 }

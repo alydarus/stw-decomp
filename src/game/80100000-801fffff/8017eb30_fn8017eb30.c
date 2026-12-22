@@ -1,36 +1,19 @@
-/* fn8017eb30 @ 8017eb30  EXACT GC/2.7 -O4,s -str pool (worker H2); polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 8017e9e0 and 8017eb98 append SampleNode entries and increment samples.
- * GC 80206120 supplies the index into that list. */
+/* fn8017eb30 @ 8017eb30  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
-
-typedef struct SampleNode {
-    s32 sample;
-    struct SampleNode *prev, *next;
-} SampleNode;
-
-typedef struct {
-    SampleNode *first, *last;
-} SampleList;
-
-typedef struct {
-    int x0;
-    SampleList list;
-    int xc;
-    u8 samples;
-} Sound_8017e9e0;
-
+#include "match/A/ctx_A.h"
 extern s32 sda13_m6630;
-s32 fn_80206120(void *rng, s32 max);
-
-s32 fn_8017eb30(Sound_8017e9e0 *sound) {
-    s32 index = fn_80206120(&sda13_m6630, sound->samples - 1);
-    SampleNode *node = sound->list.first;
-    s32 i;
-
-    for (i = 0; node != 0; node = node->next, i++) {
-        if (i == index) {
-            return node->sample;
-        }
+/* the first word of a random node (80206120 below the count at +0x10) of the list at +4 (next at +8) */
+typedef struct Node8 { s32 value; u8 x4[4]; struct Node8 *next; } Node8;
+typedef struct NodeList { u8 x0[4]; Node8 *first; u8 x8[8]; u8 count; } NodeList;
+s32 fn_80206120(char *a, s32 b);
+s32 fn_8017eb30(NodeList *p) {
+    s32 r = fn_80206120((char *)&sda13_m6630, p->count - 1);
+    Node8 *n = p->first;
+    s32 i = 0;
+    while (n != 0) {
+        if (i == r) return n->value;
+        n = n->next;
+        i++;
     }
     return 0;
 }

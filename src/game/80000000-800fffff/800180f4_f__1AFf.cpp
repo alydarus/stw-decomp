@@ -34,7 +34,7 @@ struct Owner {
 
 extern "C" void fn_8007b3ec(Tm *);
 extern "C" void FUN_800abb38(Tm *from, Tm *to);
-extern "C" float fabsf_ptr(float *);
+extern "C" float fn_80012ad0(float *);
 extern "C" float sda_m7520;
 
 static inline void play_loop(Owner *o, int anim, f32 rate)
@@ -78,7 +78,7 @@ static inline int wanted(const A *a) { return a->want; }
 
 void A::f(float dt)
 {
-    if (fabsf_ptr(&dt) < 3.1415927f * sda_m7520) {
+    if (fn_80012ad0(&dt) < 3.1415927f * sda_m7520) {
         Owner *o = owner;
         if (want != o->tm.anim || o->tm.rate != o->gait->speed)
             play_loop(o, wanted(this), o->gait->speed);

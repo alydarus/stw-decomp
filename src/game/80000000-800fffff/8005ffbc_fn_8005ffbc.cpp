@@ -26,7 +26,7 @@ struct Walk_8005ffbc {
 };
 
 extern "C" {
-u8 FUN_80078e34(Walk_8005ffbc *w, u32 *row, u32 *col);
+u8 fn_80078e34(Walk_8005ffbc *w, u32 *row, u32 *col);
 u8 fn_80078ef0(Walk_8005ffbc *w, u32 *row, u32 *col);
 u8 fn_80085a68(Cell_8005ffbc *c, const V3 *p, const V3 *d, int face, f32 r);
 }
@@ -54,7 +54,7 @@ extern "C" u8 fn_8005ffbc(Cell_8005ffbc (*grid)[40], const V3 *p, const V3 *d, i
     into_grid(w.ex);
     into_grid(w.ez);
     tested = 1;
-    last = FUN_80078e34(&w, &row, &col);
+    last = fn_80078e34(&w, &row, &col);
     if (fn_80085a68(&grid[row][col], p, d, face, r)) {
         if (out) *out = tested;
         return 1;

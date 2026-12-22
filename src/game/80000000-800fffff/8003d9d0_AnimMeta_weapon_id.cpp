@@ -1521,102 +1521,102 @@ static const char *const pre_[] = {
 "SCALED"
 };
 extern "C" {
-char *strstr(const char *, const char *);
+char *fn_802cd05c(const char *, const char *);
 int fn_8003d9d0(void *a, char *text) {
-    if (strstr(text, "WEAPON_SPARTAN_SWORD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_SPARTAN_SWORD") != 0) {
         return 0;
     }
-    if (strstr(text, "WEAPON_SPARTAN_TWIN_SWORD_L") != 0) {
+    if (fn_802cd05c(text, "WEAPON_SPARTAN_TWIN_SWORD_L") != 0) {
         return 5;
     }
-    if (strstr(text, "WEAPON_SPARTAN_TWIN_SWORD_R") != 0) {
+    if (fn_802cd05c(text, "WEAPON_SPARTAN_TWIN_SWORD_R") != 0) {
         return 3;
     }
-    if (strstr(text, "WEAPON_GRUNT_SWORD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_GRUNT_SWORD") != 0) {
         return 6;
     }
-    if (strstr(text, "WEAPON_LEGIONARY_SWORD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_LEGIONARY_SWORD") != 0) {
         return 7;
     }
-    if (strstr(text, "WEAPON_ASSASSIN_BLADE_L") != 0) {
+    if (fn_802cd05c(text, "WEAPON_ASSASSIN_BLADE_L") != 0) {
         return 9;
     }
-    if (strstr(text, "WEAPON_ASSASSIN_BLADE_R") != 0) {
+    if (fn_802cd05c(text, "WEAPON_ASSASSIN_BLADE_R") != 0) {
         return 0xA;
     }
-    if (strstr(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
         return 0xB;
     }
-    if (strstr(text, "WEAPON_UNDEAD_SWORD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_UNDEAD_SWORD") != 0) {
         return 0xC;
     }
-    if (strstr(text, "WEAPON_HOPLITE_SPEAR_BUTT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_HOPLITE_SPEAR_BUTT") != 0) {
         return 0xF;
     }
-    if (strstr(text, "WEAPON_HOPLITE_SPEAR") != 0) {
+    if (fn_802cd05c(text, "WEAPON_HOPLITE_SPEAR") != 0) {
         return 0xD;
     }
-    if (strstr(text, "WEAPON_CASTOR_RIGHT_FOOT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_CASTOR_RIGHT_FOOT") != 0) {
         return 0x10;
     }
-    if (strstr(text, "WEAPON_SPARKY_RIGHT_FOOT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_SPARKY_RIGHT_FOOT") != 0) {
         return 0x10;
     }
-    if (strstr(text, "WEAPON_RIGHT_FOOT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_RIGHT_FOOT") != 0) {
         return 0x10;
     }
-    if (strstr(text, "WEAPON_MARS_RIGHT_FOOT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_MARS_RIGHT_FOOT") != 0) {
         return 0x22;
     }
-    if (strstr(text, "WEAPON_GIGANTES_RIGHT_HAND") != 0) {
+    if (fn_802cd05c(text, "WEAPON_GIGANTES_RIGHT_HAND") != 0) {
         return 0x12;
     }
-    if (strstr(text, "WEAPON_GIGANTES_LEFT_HAND") != 0) {
+    if (fn_802cd05c(text, "WEAPON_GIGANTES_LEFT_HAND") != 0) {
         return 0x13;
     }
-    if (strstr(text, "WEAPON_GIGANTES_RIGHT_FOOT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_GIGANTES_RIGHT_FOOT") != 0) {
         return 0x15;
     }
-    if (strstr(text, "WEAPON_BERSERKER_RIGHT_FIST") != 0) {
+    if (fn_802cd05c(text, "WEAPON_BERSERKER_RIGHT_FIST") != 0) {
         return 0x16;
     }
-    if (strstr(text, "WEAPON_BERSERKER_LEFT_FIST") != 0) {
+    if (fn_802cd05c(text, "WEAPON_BERSERKER_LEFT_FIST") != 0) {
         return 0x17;
     }
-    if (strstr(text, "WEAPON_BERSERKER_HEAD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_BERSERKER_HEAD") != 0) {
         return 0x18;
     }
-    if (strstr(text, "WEAPON_BERSERKER_RIGHT_FOOT") != 0) {
+    if (fn_802cd05c(text, "WEAPON_BERSERKER_RIGHT_FOOT") != 0) {
         return 0x10;
     }
-    if (strstr(text, "WEAPON_BEOWULF_HEAD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_BEOWULF_HEAD") != 0) {
         return 0x18;
     }
-    if (strstr(text, "WEAPON_BEOWULF_RIGHT_FIST") != 0) {
+    if (fn_802cd05c(text, "WEAPON_BEOWULF_RIGHT_FIST") != 0) {
         return 0x16;
     }
-    if (strstr(text, "WEAPON_MARS_RIGHT_SWORD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_MARS_RIGHT_SWORD") != 0) {
         return 0x21;
     }
-    if (strstr(text, "WEAPON_MINOTAUR_RIGHT_HAND") != 0) {
+    if (fn_802cd05c(text, "WEAPON_MINOTAUR_RIGHT_HAND") != 0) {
         return 0x25;
     }
-    if (strstr(text, "WEAPON_MINOTAUR_REAR_HORNS") != 0) {
+    if (fn_802cd05c(text, "WEAPON_MINOTAUR_REAR_HORNS") != 0) {
         return 0x26;
     }
-    if (strstr(text, "WEAPON_CRASSUS_SWORD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_CRASSUS_SWORD") != 0) {
         return 0x19;
     }
-    if (strstr(text, "WEAPON_CRASSUS_RIGHT_FIST") != 0) {
+    if (fn_802cd05c(text, "WEAPON_CRASSUS_RIGHT_FIST") != 0) {
         return 0x1A;
     }
-    if (strstr(text, "WEAPON_CRASSUS_RIGHT_ELBOW") != 0) {
+    if (fn_802cd05c(text, "WEAPON_CRASSUS_RIGHT_ELBOW") != 0) {
         return 0x1B;
     }
-    if (strstr(text, "WEAPON_CRASSUS_HEAD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_CRASSUS_HEAD") != 0) {
         return 0x1C;
     }
-    if (strstr(text, "WEAPON_THRACIAN_SWORD") != 0) {
+    if (fn_802cd05c(text, "WEAPON_THRACIAN_SWORD") != 0) {
         return 0x23;
     }
     return 0x3C;

@@ -4,11 +4,11 @@
 
 /* Turns a unit by one step: with mode 0 the heading to x2e4 is taken first (kept in 0x2fc, the wrapped difference in 0x300).
    Yaw() works on a copy of the vector: the DOL writes the difference to 0x18(r1) and copies all four floats to 8(r1)
-   (0x80043718 to 0x80043738) before the atan2 call. The copied w is never set (lfs f0, 0x24(r1) at 0x80043704).
+   (0x80043718 to 0x80043738) before the fn_802d1ea0 call. The copied w is never set (lfs f0, 0x24(r1) at 0x80043704).
    ORIGINAL READS UNSET VALUE: w of the difference, only copied, never used. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-extern "C" double atan2(double, double);
+extern "C" double fn_802d1ea0(double, double);
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct V4 {
     float x, y, z, w;
@@ -16,7 +16,7 @@ struct V4 {
     V4(const V4 &b) : x(b.x), y(b.y), z(b.z), w(b.w) {}
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
     float LenSq() const { return x * x + y * y + z * z; }
-    float Yaw() const { V4 d(*this); return atan2(d.x, d.z); }
+    float Yaw() const { V4 d(*this); return fn_802d1ea0(d.x, d.z); }
     float YawTo(const V4 &b) const { return (b - *this).Yaw(); }
 };
 struct Owner {
@@ -28,7 +28,7 @@ extern "C" {
 extern float D_80360434[];
 extern u8 D_8038d9e0[];
 extern G D_803849c8;
-void fn_800438e4(Owner *, float);
+void fn(Owner *, float);
 void fn_800436a0(Owner *o, u8 mode, float turn);
 }
 inline int rndi(float q) {
@@ -52,6 +52,6 @@ void fn_800436a0(Owner *o, u8 mode, float turn) {
     if (D_8038d9e0[0x1168]) dt = D_80360434[4];
     float step = dt * turn / (0.016666666f * k);
     float yaw = wrap(o->yaw + step, 6.2831855f);
-    if ((o->pos - D_803849c8.pos).LenSq() < 900.0f) fn_800438e4(o, step);
+    if ((o->pos - D_803849c8.pos).LenSq() < 900.0f) fn(o, step);
     o->yaw = yaw;
 }

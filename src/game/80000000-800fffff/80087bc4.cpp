@@ -98,7 +98,7 @@ inline u8 OutsideHullHeight(f32 y, const Vec3 *d, const HullBounds *b, f32 r) {
 }
 
 // 800b71bc: li r3, 0; blr
-int fn_800b71bc(const void *hull);
+extern "C" int fn_800b71bc(const void *hull);
 
 // Does the point lie outside the (grown) bounds of this hull?
 inline u8 OutsideHull(const HullBounds *b, f32 r, const Vec3 &point) {
@@ -111,7 +111,7 @@ inline u8 OutsideHull(const HullBounds *b, f32 r, const Vec3 &point) {
   return 0;
 }
 
-int fn_80087bc4(const HullSet *set, const Vec3 *p, const Vec3 *d, HullHit *hit, f32 r)
+extern "C" int fn_80087bc4(const HullSet *set, const Vec3 *p, const Vec3 *d, HullHit *hit, f32 r)
 {
   Vec4 pos;  // UNSET READ: w is never written, the DOL copies it to hit->pos.w all the same
   const Plane *planes;

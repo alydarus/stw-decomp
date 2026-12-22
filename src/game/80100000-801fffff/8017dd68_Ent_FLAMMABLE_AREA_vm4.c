@@ -1,14 +1,7 @@
-/* Ent_TYPE_57_vm4 @ 8017dd68  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 8032e180 links both 8017dd10 and 8017dd68. They pass bit 7 of +0x24 from 8017dc94 to Entity_set_enabled (80066724). */
+/* Ent_TYPE_57_vm4 @ 8017dd68  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad[0x24];
-    u8 initiallyEnabled : 1;
-} Entity_8032E180;
-
-void fn_80066724(Entity_8032E180 *, int enabled);
-
-void fn_8017dd68(Entity_8032E180 *entity) {
-    fn_80066724(entity, entity->initiallyEnabled);
+typedef struct Flammable { u8 x0[0x24]; u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Flammable;
+void fn_80066724(Flammable *, int);
+void fn_8017dd68(Flammable *e) {
+    fn_80066724(e, e->b0);
 }

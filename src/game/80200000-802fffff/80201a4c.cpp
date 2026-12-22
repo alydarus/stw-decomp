@@ -14,9 +14,9 @@ struct Unit {
     Skeleton *skel;
     M44 *bones;
     char p190[0x1ac - 0x190];
-    int x1ac;
+    int anim_id;
     char p1b0[0x5f4 - 0x1b0];
-    int x5f4;
+    int weapon_kind;
 };
 struct Voice { char p0[0x4c]; int x4c; char p50[4]; };
 struct O { char p0[4]; Unit *unit; u8 x8; };
@@ -57,12 +57,12 @@ u8 fn_80201a4c(O *o, Voice *v, u8 n) {
         float r = fn_8007c188(&sda_m662c);
         Unit *u = o->unit;
         Skeleton *t = u->skel;
-        int id = EntryBone(t->entry[u->x1ac]);
+        int id = EntryBone(t->entry[u->anim_id]);
         M44 m;
         if (id == 0x3c) {
-            fn_8005ab0c(&u->x5f4, &m, BoneMatrix(u, t, D_80351b98[u->x5f4]));
+            fn_8005ab0c(&u->weapon_kind, &m, BoneMatrix(u, t, D_80351b98[u->weapon_kind]));
         } else {
-            fn_8005ab3c(&u->x5f4, id, &m, BoneMatrix(u, t, D_80351b98[id]));
+            fn_8005ab3c(&u->weapon_kind, id, &m, BoneMatrix(u, t, D_80351b98[id]));
         }
         fn_800dfe78(r, D_8038d9e0, &m);
         timer = 0.3f * r;
