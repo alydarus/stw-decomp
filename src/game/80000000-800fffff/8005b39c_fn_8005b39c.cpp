@@ -32,7 +32,7 @@ struct Opts_803a64dc {
 
 extern "C" Ch *sda_m7708;
 extern "C" Opts_803a64dc D_803a64dc;
-extern "C" void FUN_80047100(Ch *c, int r4);
+extern "C" void fn_80047100(Ch *c, int r4);
 
 static inline int IsDead(const Ch *c)
 {
@@ -43,7 +43,7 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
 {
     switch (mode) {
     case 0:
-        FUN_80047100(sda_m7708, 0);
+        fn_80047100(sda_m7708, 0);
         break;
     case 1: {
         Ch *c;
@@ -51,7 +51,7 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
         for (i = 0; i < w->x4a8; i++) {
             c = &w->x8[i];
             if (!c->x233.m80 && !IsDead(c) && (u8)(u32)c->s45()) {
-                FUN_80047100(c, 0);
+                fn_80047100(c, 0);
             }
         }
         break;
@@ -62,7 +62,7 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
         for (i = 0; i < w->x4a8; i++) {
             c = &w->x8[i];
             if (!c->x233.m80 && !IsDead(c)) {
-                FUN_80047100(c, 0);
+                fn_80047100(c, 0);
             }
         }
         break;

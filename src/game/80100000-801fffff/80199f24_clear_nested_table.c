@@ -5,7 +5,7 @@ extern char D_8038B774[];
 void fn_80197f18();
 void fn_8019a618(char *);
 void fn_800a9508(char *, int);
-void fn_802c2f6c(char *, char *);
+void __destroy_new_array(char *, char *);
 void fn_80199f24(char *p) {
     s32 i;
     s32 j;
@@ -16,7 +16,7 @@ void fn_80199f24(char *p) {
         }
     }
     if (*(u32 *)(p + 8) != 0) {
-        fn_802c2f6c(*(char **)(p + 8), (char *)fn_80197f18);
+        __destroy_new_array(*(char **)(p + 8), (char *)fn_80197f18);
         *(s32 *)(p + 8) = 0;
     }
 }

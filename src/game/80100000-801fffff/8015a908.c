@@ -1,23 +1,36 @@
-/* fn_8015a908 @ 8015a908  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * The mixer channel fields and the volume write are those of 0x80159668. */
+/* 8015a908 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8015a908 */
 #include "match/ctx.h"
-typedef struct { int x0; f32 volume; } Mix;    /* one mixer channel, as in 0x80159668 */
-extern Mix D_8044ab24[];
-extern f32 D_803a92a4[5];
-extern void fn_80263f98(Mix *);
-/* the body of 0x80159668 */
-static inline void SetVolume(int channel, f32 volume) {
-    Mix *mix = &D_8044ab24[channel];
-    mix->volume = volume;
-    fn_80263f98(mix);
-    D_803a92a4[channel] = volume;
-}
-/* volumes of channels 1, 2 and 3 saved at 0x8015a890 */
-extern f32 sda13_m6cf0, sda13_m6cec, sda13_m6ce8;
+typedef unsigned char u8;
+extern float sda13_m6cf0, sda13_m6cec, sda13_m6ce8;
 extern u8 sda13_m6dbb;
+/* mixer at 8044ab24: {word, volume} channels from +8; restores the three saved volumes (80263f98 applies each) */
+typedef struct { int p; float f; } Ob;
+typedef struct Mixer { u8 x0[8]; Ob ch[4]; } Mixer;
+extern Mixer D_8044ab24;
+extern char E_803a92a4[];
+typedef struct { char p[4]; float f4, f8, fc; } Eg;
+extern void fn_80263f98(void *);
 void fn_8015a908(void) {
+    float k1 = sda13_m6cf0;
+    float k2;
+    Ob *p;
+    Eg *e;
     sda13_m6dbb = 0;
-    SetVolume(1, sda13_m6cf0);
-    SetVolume(2, sda13_m6cec);
-    SetVolume(3, sda13_m6ce8);
+    p = &D_8044ab24.ch[0];
+    p->f = k1;
+    fn_80263f98(p);
+    k2 = sda13_m6cec;
+    p = &D_8044ab24.ch[1];
+    e = (Eg *)E_803a92a4;
+    e->f4 = k1;
+    p->f = k2;
+    fn_80263f98(p);
+    k1 = sda13_m6ce8;
+    p = &D_8044ab24.ch[2];
+    e = (Eg *)E_803a92a4;
+    e->f8 = k2;
+    p->f = k1;
+    fn_80263f98(p);
+    e = (Eg *)E_803a92a4;
+    e->fc = k1;
 }

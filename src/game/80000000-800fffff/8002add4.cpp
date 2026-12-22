@@ -66,10 +66,10 @@ extern int sda_m7fb0;
 extern float sda_m7fac;
 extern "C" {
 void fn_80077174(int, int);
-int fn_80077eb8(int, char *, Vec4 *, Size *, Color *, int, int, float, float);
+int FUN_80077eb8(int, char *, Vec4 *, Size *, Color *, int, int, float, float);
 double fn_802d1ea0(double, double);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_800555f0(Fighter *, Vec4 *);
 void fn_8018109c(void *);
 void fn_80180b20(void *, Vec4 *);
@@ -123,7 +123,7 @@ void fn_8002add4(Control *c) {
         Size size = { 100, 20 };
         Color color = { 0x80, 0x80, 0x40, 0x80 };
         at.Set(520.0f, 350.0f, 0.0f);
-        sda_m7fb0 = fn_80077eb8(D_80361bf8.texts, D_802df928 + 0x1c2, &at, &size, &color, 2, 2, 20.0f, 0.0f);
+        sda_m7fb0 = FUN_80077eb8(D_80361bf8.texts, D_802df928 + 0x1c2, &at, &size, &color, 2, 2, 20.0f, 0.0f);
     }
     stick = c->stick;
     if (stick->pushed) {
@@ -139,8 +139,8 @@ void fn_8002add4(Control *c) {
         {
             float x = c->direction.x;
             float angle = c->fighter->heading;
-            float cosine = (float)fn_802d17a8(angle);
-            float sine = (float)fn_802d1d10(angle);
+            float cosine = (float)cos(angle);
+            float sine = (float)sin(angle);
             c->direction.x = c->direction.x * cosine + c->direction.z * sine;
             c->direction.z = x * -sine + c->direction.z * cosine;
         }

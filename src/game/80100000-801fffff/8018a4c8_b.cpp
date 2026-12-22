@@ -5,7 +5,7 @@
 
 struct C4 { unsigned char r, g, b, a; };
 struct O { char p[0x5d1]; unsigned char f0:1,f1:1,f2:1,f3:1,f4:1,f5:1,f6:1,f7:1; char q[0x1a]; C4 col; };
-void fn_8018a4c8(void *t, O *o, unsigned k) {
+extern "C" void fn_8018a4c8(void *t, O *o, unsigned k) {
   unsigned char c[4]; c[0] = 0; c[1] = 0; c[2] = 0; c[3] = 0;
   switch (k) {
   case 11: c[0] = 0x9e; c[1] = 0x9e; c[2] = 0xff; c[3] = 0; break;

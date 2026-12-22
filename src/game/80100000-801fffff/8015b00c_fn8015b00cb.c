@@ -1,10 +1,9 @@
-/* fn_8015b00c @ 8015b00c  EXACT GC/2.7 -O4,s -str pool (worker H2); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * +0x5f4 is weapon_kind in include/include/character_generated.h. */
+/* fn8015b00cb @ 8015b00c  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-typedef struct { char p0[0x5f4]; u32 weapon_kind; } Character;
-s32 fn_8015b00c(Character *c) {
-    switch (c->weapon_kind) {
+typedef struct Kind5f4 { u8 x0[0x5f4]; u32 x5f4; } Kind5f4;
+s32 fn_8015b00c(Kind5f4 *p) {
+    switch (p->x5f4) {
     case 0:
     case 6:
     case 7:

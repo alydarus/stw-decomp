@@ -1,10 +1,10 @@
 /* FUN_8019ee54 @ 8019ee54  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * dec_first: GC 0x8019ef1c passes the sprite in r4; 0x8019a77c forwards it and 0x8019a7d0 reads the key at +4.
+ * fn_8019a768: GC 0x8019ef1c passes the sprite in r4; 0x8019a77c forwards it and 0x8019a7d0 reads the key at +4.
  * FUN_8019f01c: GC 0x8019f01c indexes by the particle byte at +0, adjusts y at 0x8019f040 and scales xyz by the float read at 0x8019f03c.
  * GC 0x8019ef58 and 0x8019ef78 preserve the indexed byte addresses across the accumulator calls; both receive the same particle base.
  * GC 0x8019f130..0x8019f14c constructs sixteen 0x30-byte particles. Xbox 0x3e15c constructs (x, floor, z) and 0x3e17f scales the velocity by value.
- * frac_accumulate_u32: GC 0x8019ef4c passes the particle base, and 0x8019f06c/0x8019f0b4 access +0x2c/+0x20.
- * frac_accum_a: GC 0x8019ef68 passes that base again, and 0x8019f0d4/0x8019f10c access +0x24/+0x28.
+ * fn_8019f064: GC 0x8019ef4c passes the particle base, and 0x8019f06c/0x8019f0b4 access +0x2c/+0x20.
+ * fn_8019f0cc: GC 0x8019ef68 passes that base again, and 0x8019f0d4/0x8019f10c access +0x24/+0x28.
  * GC 0x8019eeb4 forms the indexed base before adding +0x68 at 0x8019eed8.
  */
 #include "refs/tp/libs/dolphin/include/dolphin/gx/GXStruct.h"
@@ -33,10 +33,10 @@ struct E {
 };
 extern "C" {
 extern f32 sda13_m7d90;
-void dec_first(char *p, Spr *s);
+void fn_8019a768(char *p, Spr *s);
 void FUN_8019f01c(Part *p);
-int frac_accumulate_u32(char *p);
-s8 frac_accum_a(char *p);
+int fn_8019f064(char *p);
+s8 fn_8019f0cc(char *p);
 }
 
 extern "C" u8 FUN_8019ee54(E *e, u8 spawn, f32 dt) {
@@ -57,15 +57,15 @@ extern "C" u8 FUN_8019ee54(E *e, u8 spawn, f32 dt) {
                 if (--pp->life <= 0) {
                     pv->w = 0xffffffff;
                     e->count--;
-                    dec_first(e->x3a8 + 0xc, s);
+                    fn_8019a768(e->x3a8 + 0xc, s);
                 } else {
                     FUN_8019f01c(pp);
                     GXColor *col = s->b->col;
                     GXColor &c = col[s->idx];
-                    c.a += frac_accumulate_u32((char *)pp);
+                    c.a += fn_8019f064((char *)pp);
                     u8 *flags = s->b->x180;
                     u8 &flag = flags[s->idx];
-                    flag += frac_accum_a((char *)pp);
+                    flag += fn_8019f0cc((char *)pp);
                     if (e->x17) {
                         if (pv->pos.y < e->floor) {
                             pv->pos = V3(pv->pos.x, e->floor, pv->pos.z);

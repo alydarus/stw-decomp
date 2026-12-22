@@ -10,7 +10,7 @@ typedef struct { char p[0x1c]; V3 v; } G;
 typedef struct { char p[0xa8]; V4 va8; V3 vb8; char pc4[4]; F8 fc8; char pc9[0xfc - 0xc9]; int xfc; } O;
 extern "C" G D_803849c8;
 extern "C" float sda_m7e74;
-extern "C" int fn_80081bb4(G *, V4 *);
+extern "C" int near2_80081bb4(G *, V4 *);
 struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} };
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 extern "C" void fn_800e1370(O *o) {
@@ -22,7 +22,7 @@ extern "C" void fn_800e1370(O *o) {
         D3 t(D_803849c8.v.x + s.x, D_803849c8.v.y + s.y, D_803849c8.v.z + s.z);
         *(D3 *)&o->va8 = t;
     }
-    r = fn_80081bb4(&D_803849c8, &o->va8);
+    r = near2_80081bb4(&D_803849c8, &o->va8);
     if (r == 4) {
         o->fc8.a3 = 1;
         o->fc8.a5 = 1;

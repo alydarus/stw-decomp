@@ -1,12 +1,12 @@
-/* fn_8015c400 @ 8015c400  EXACT GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * 0x8015b570 passes D_803afe30. 0x8015c424 tests on, indexes the mixer by ch, decrements steps and compares with target. */
+/* FUN_8015c400 @ 8015c400  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct { u8 on; int ch; u32 steps; f32 target; } Fade;
-void fn_8015c400(Fade *f, int channel, u32 steps, f32 volume) {
-    if (volume != f->target) {
-        f->on = 1;
-        f->ch = channel;
-        f->steps = steps;
-        f->target = volume;
+/* sets the request (flag, two words, value) unless the value is the same */
+typedef struct Request10 { s8 on; u8 x1[3]; s32 x4; s32 x8; f32 xc; } Request10;
+void fn_8015c400(Request10 *r, s32 a, s32 b, f32 v) {
+    if (v != r->xc) {
+        r->on = 1;
+        r->x4 = a;
+        r->x8 = b;
+        r->xc = v;
     }
 }

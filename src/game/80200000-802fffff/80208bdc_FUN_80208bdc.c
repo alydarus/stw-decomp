@@ -1,21 +1,27 @@
 /* FUN_80208bdc @ 80208bdc EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) update loop f31 */
 #include "match/ctx.h"
+typedef struct S80208bdc {
+    char p0[0x5];
+    u8 x5;
+    char p6[0x6];
+    void *xc;
+} S80208bdc;
 u8 fn_80209b74(int, f32);
 void fn_802093b4(int);
-void fn_80208bdc(char *p, f32 f1) {
+void fn_80208bdc(S80208bdc *p, f32 f1) {
     int i;
-    for (i = 0; i < *(u8 *)(p + 5); i++) {
-        if (fn_80209b74(((int *)*(char **)(p + 0xc))[i], f1) == 0) {
-            u8 t3 = *(u8 *)(p + 5);
+    for (i = 0; i < p->x5; i++) {
+        if (fn_80209b74(((int *)p->xc)[i], f1) == 0) {
+            u8 t3 = p->x5;
             u8 t6;
             int t8;
-            *(u8 *)(p + 5) = t3 - 1;
-            fn_802093b4(((int *)*(char **)(p + 0xc))[i]);
-            t6 = *(u8 *)(p + 5);
+            p->x5 = t3 - 1;
+            fn_802093b4(((int *)p->xc)[i]);
+            t6 = p->x5;
             if (t6 != i) {
-                t8 = ((int *)*(char **)(p + 0xc))[t6];
-                ((int *)*(char **)(p + 0xc))[t6] = ((int *)*(char **)(p + 0xc))[i];
-                ((int *)*(char **)(p + 0xc))[i] = t8;
+                t8 = ((int *)p->xc)[t6];
+                ((int *)p->xc)[t6] = ((int *)p->xc)[i];
+                ((int *)p->xc)[i] = t8;
             }
         }
     }

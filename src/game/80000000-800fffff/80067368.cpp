@@ -44,7 +44,7 @@ extern u8 sda_m6ffc;
 extern int sda_m7f1c;
 void fn_8006b3d8(void);
 char *fn_80075154(char *);
-void fn_802cd2a4(char *, const char *);
+void strcat(char *, const char *);
 void *fn_80268b30(int, char *, const char *, int, int);
 void fn_80268d78(void *);
 void fn_8006b914(void *, int, const char *);
@@ -118,7 +118,7 @@ extern "C" void fn_80067368(O *o) {
     F f;
     if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
     else scpy(name, "");
-    fn_802cd2a4(name, "ENTITIES\\TEST.ENT");
+    strcat(name, "ENTITIES\\TEST.ENT");
     {
         Str s(name);
         vopen(&f, s.c_str());

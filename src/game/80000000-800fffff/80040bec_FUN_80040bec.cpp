@@ -92,7 +92,7 @@ extern void fn_8003bccc(Animation *, V4 *, float);
 extern void fn_800abe0c(Animation *, Animation *);
 extern double cos(double);
 extern double sin(double);
-extern void FUN_80041050(O *);
+extern void fn_80041050(O *);
 }
 static inline void xa4940(O *o) {
     o->anim.x194 = (int)(o->anim.x198 / 0.05f);
@@ -165,7 +165,7 @@ extern "C" void FUN_80040bec(O *o) {
         if (o->f233.m01) {
             o->ph.integrate(dt);
         }
-        FUN_80041050(o);
+        fn_80041050(o);
         fn_80041c88(o, D_80360434.x4);
     }
 }

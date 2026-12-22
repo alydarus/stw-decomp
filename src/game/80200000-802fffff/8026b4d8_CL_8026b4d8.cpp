@@ -37,7 +37,7 @@ struct T { char pad0[0x28]; T(u8); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_80236330(T *, u8, u8);
-T *fn_8026b4d8(char *self, char **argp) {
+extern "C" T *fn_8026b4d8(char *self, char **argp) {
     char *s = *argp;
     u32 j;
     T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T(*(int *)(s + 0x38));

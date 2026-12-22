@@ -1,24 +1,27 @@
-/* fn_801565b0 @ 801565b0  EXACT GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Vtable 0x803250d4 holds this function at +0x10. */
+/* FUN_801565b0 @ 801565b0  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 #include "match/ctx.h"
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct Vec4;
-/* one effect of a named sound; the effects of a sound are chained (see 0x8018383c) */
-struct Effect {    /* vtable 0x803250D4 */
-    virtual ~Effect();
-    virtual void *vc();
-    virtual void v10();
-    virtual void v14(const Vec4 &pos, void *owner);
-    virtual void v18(const Vec4 &pos);
-    virtual void Stop();
-    virtual u8 v20();
-    virtual u8 IsPlaying();
-    Effect *next;
+struct VT {
+    virtual int v0();
+    virtual int v1();
+    virtual int v2();
+    virtual int v3();
+    virtual int v4();
+    virtual int v5();
 };
-extern "C" void fn_801565b0(Effect *o) {
-    if (o->next) o->next->v10();
+/* forwards to virtual 2 of the object held at +4 */
+struct Holder {
+    u8 x0[4];
+    VT *obj;
+};
+extern "C" {
+void fn_801565b0(Holder *arg0) {
+    VT *temp_r3;
+
+    temp_r3 = arg0->obj;
+    if (temp_r3 != NULL) {
+        temp_r3->v2();
+    }
+}
+
 }
