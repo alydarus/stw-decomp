@@ -6,7 +6,7 @@ typedef struct { char p0[0x44]; int x44; char p48[0xb8 - 0x48]; u32 xb8; char pb
 extern float sda_m8000;
 extern char D_8035b330[];
 extern void fn_8018fed4(O *);
-extern u32 fn_802c3318(float);
+extern u32 __cvt_fp2unsigned(float);
 extern void fn_80066f40(void *, int, O *);
 static inline u8 can(O *o) {
     u8 r = 0;
@@ -21,11 +21,11 @@ void fn_80191a80(O *o) {
     if (o->x1a0 == 0 && o->xc4 != 0) {
         if (can(o) && o->x1a8 == 0 && can(o)) {
             o->x1a0 = 0;
-            o->x1a8 = fn_802c3318(o->xc8 * sda_m8000);
+            o->x1a8 = __cvt_fp2unsigned(o->xc8 * sda_m8000);
             fn_80066f40(D_8035b330, o->xd8, o);
             if (o->xd4 != 0) o->x1a4--;
         }
     } else {
-        o->x1ac = fn_802c3318(o->xc0 * sda_m8000);
+        o->x1ac = __cvt_fp2unsigned(o->xc0 * sda_m8000);
     }
 }

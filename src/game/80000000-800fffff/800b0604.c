@@ -24,7 +24,7 @@ typedef struct A {
 } A;
 typedef struct O { char p[4]; A *x4; char p8[8]; int x10; int x14; } O;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
     a->x1ac = s;
@@ -40,7 +40,7 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
             a->x1a4 = d - a->x1a0;
         }
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 void fn_800b0604(O *o, u8 c) {
     o->x4->f236.a2 = 1;

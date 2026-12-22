@@ -65,8 +65,8 @@ struct O { char p0[0x20]; T *x20; char p24[0x58 - 0x24]; E *x58; u8 x5c; char p5
 
 extern E *sda13_m6450;
 extern "C" u8 fn_8022f000(E *, V4 *, float *, T *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 
 static inline int rnd(float q) { int n; if (q >= 0.0f) n = (int)(q + 0.5f); else n = (int)(q - 0.5f); return n; }
 static inline float wrap(float a)
@@ -78,8 +78,8 @@ static inline float wrap(float a)
 static inline void roty(V4 &v, float ang)
 {
     float x = v.x;
-    float c = fn_802d17a8(ang);
-    float s = fn_802d1d10(ang);
+    float c = cos(ang);
+    float s = sin(ang);
     float z = v.z;
     v.x = x * c + z * s;
     v.z = x * -s + z * c;
@@ -115,8 +115,8 @@ extern "C" int fn_800362b0(O *o)
                        z declared before s keeps the volatile colours x f0 / s f2 */
                     float x, z, c, s;
                     x = v.x;
-                    c = fn_802d17a8(a);
-                    s = fn_802d1d10(a);
+                    c = cos(a);
+                    s = sin(a);
                     z = v.z;
                     v.x = x * c + z * s;
                     v.z = x * -s + z * c;

@@ -44,11 +44,11 @@ struct O {
 };
 
 extern "C" {
-f64 atan2(f64, f64);
+f64 fn_802d1ea0(f64, f64);
 int FUN_8001bbc0(O *o);
 void fn_8001b9c8(O *o, f32 t, int st, int s, u8 c);
 }
-static inline f32 atan2f(f32 y, f32 x) { return atan2(y, x); }
+static inline f32 atan2f(f32 y, f32 x) { return fn_802d1ea0(y, x); }
 
 extern "C" int fn_8001b2c8(O *o, u8 f) {
     int anim;

@@ -14,7 +14,7 @@ struct B {
 };
 extern "C" {
 u8 fn_80066998(void *);
-u8 fn_800669d8(void *);
+u8 FUN_800669d8(void *);
 u8 fn_80040be4(B *);
 u8 fn_80040bb0(B *);
 u8 fn_800570d0(void *);
@@ -118,7 +118,7 @@ void A::check(B *b, u8 f) {
             return;
         }
     }
-    if (!fn_800669d8(this)) {
+    if (!FUN_800669d8(this)) {
         return;
     }
     if ((int)x30 == 10) {

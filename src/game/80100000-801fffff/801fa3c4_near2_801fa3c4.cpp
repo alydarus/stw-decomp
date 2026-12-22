@@ -9,13 +9,13 @@
 #include "match/ctx.h"
 
 extern int sda13_m6a94;
-extern "C" void FUN_801fd2f4(void *list);
-extern "C" void FUN_801fd2b0(void *list);
+extern "C" void fn_801fd2f4(void *list);
+extern "C" void fn_801fd2b0(void *list);
 extern "C" void fn_80268d78(void *p);
-extern "C" void clear_nested_table(void *set);
+extern "C" void fn_80199f24(void *set);
 
 struct Slot;
-extern "C" void *FUN_801fd1ac(void *, s16);
+extern "C" void *fn_801fd1ac(void *, s16);
 extern "C" void __destroy_new_array(void *, void *(*)(void *, s16));
 struct Track {
     s16 id;
@@ -23,8 +23,8 @@ struct Track {
     void *events;
     void clear()
     {
-        FUN_801fd2f4(&keys);
-        FUN_801fd2b0(&events);
+        fn_801fd2f4(&keys);
+        fn_801fd2b0(&events);
         keys = 0;
         events = 0;
         id = 0;
@@ -49,14 +49,14 @@ struct Anim {
 extern "C" void near2_801fa3c4(Anim *a)
 {
     if (a->slots) {
-        __destroy_new_array(a->slots, FUN_801fd1ac);
+        __destroy_new_array(a->slots, fn_801fd1ac);
         a->slots = 0;
     }
     if (a->buffer) {
         fn_80268d78(a->buffer);
         a->buffer = 0;
     }
-    clear_nested_table(&a->set);
+    fn_80199f24(&a->set);
     if (a->tracks[0]) destroy(a->tracks[0]);
     if (a->tracks[1]) destroy(a->tracks[1]);
     if (a->tracks[2]) destroy(a->tracks[2]);

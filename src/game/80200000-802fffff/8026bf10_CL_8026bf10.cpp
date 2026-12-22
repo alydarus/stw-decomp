@@ -51,11 +51,15 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_80176c6c(void *, int);
-L2_8032cbb0 *fn_8026bf10(char *self, char **argp) {
+typedef struct S8026bf10 {
+    char p0[0x38];
+    int  x38;
+} S8026bf10;
+extern "C" L2_8032cbb0 *fn_8026bf10(char *self, S8026bf10 **argp) {
 
-    char *s = *argp;
+    S8026bf10 *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_8032cbb0 *o = new (p) L2_8032cbb0;
-    fn_80176c6c(o, *(int *)(s + 0x38));
+    fn_80176c6c(o, s->x38);
     return o;
 }

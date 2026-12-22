@@ -1,10 +1,12 @@
 /* array_contains_u32 @ 80129a84  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
-s32 fn_80129a84(char *p, u32 v) {
+#include "match/target_module.h"
+/* is v in the TargetModule's word list (+0x90 words, +0x94 count); see target_module.h */
+s32 fn_80129a84(TargetModule *m, u32 v) {
     u32 i;
-    u32 n = *(u32 *)(p + 0x94);
+    u32 n = m->x94;
     for (i = 0; i < n; i++) {
-        if (v == ((u32 *)*(char **)(p + 0x90))[i]) return 1;
+        if (v == m->x90[i]) return 1;
     }
     return 0;
 }
