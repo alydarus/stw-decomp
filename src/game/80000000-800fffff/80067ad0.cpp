@@ -48,7 +48,7 @@ Ent *fn_80269904(O *, Ctx *);
 Ent *fn_80269a2c(O *, Ctx *);
 Ent *fn_80269acc(O *, Ctx *);
 Ent *fn_80269b8c(O *, Ctx *);
-Ent *fn_80269c4c(O *, Ctx *);
+Ent *fn(O *, Ctx *);
 Ent *fn_80269db4(O *, Ctx *);
 Ent *fn_80269e90(O *, Ctx *);
 Ent *fn_80269f30(O *, Ctx *);
@@ -79,7 +79,7 @@ Ent *fn_8026b3d8(O *, Ctx *);
 Ent *fn_8026b46c(O *, Ctx *);
 Ent *fn_8026b4d8(O *, Ctx *);
 Ent *fn_8026b570(O *, Ctx *);
-Ent *fn_8026b5ec(O *, Ctx *);
+Ent *FUN_8026b5ec(O *, Ctx *);
 Ent *fn_8026b77c(O *, Ctx *);
 Ent *fn_8026b844(O *, Ctx *);
 Ent *fn_8026b99c(O *, Ctx *);
@@ -174,7 +174,7 @@ Ent *fn_8026fea0(O *, Ctx *);
 Ent *fn_8026ff48(O *, Ctx *);
 Ent *fn_8026ffe8(O *, Ctx *);
 Ent *fn_8027007c(O *, Ctx *);
-Ent *fn_802701b8(O *, Ctx *);
+Ent *fn(O *, Ctx *);
 Ent *fn_80270280(O *, Ctx *);
 Ent *fn_80270310(O *, Ctx *);
 Ent *fn_8027039c(O *, Ctx *);
@@ -233,7 +233,7 @@ void fn_802050f0(char *, float *);
 void fn_80065c34(char *, int, int);
 void fn_80205df0(char *, const char *);
 void fn_8005b5ac(char *, u32, int);
-int fn_802c9f14(char *, const char *, ...);
+int sprintf(char *, const char *, ...);
 void fn_8005af3c(char *, int, int);
 void fn_8017a848(int, int);
 void fn_800ab43c(char *);
@@ -319,7 +319,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         case 8: o = fn_80269a2c(p, &ctx); break;
         case 9: o = fn_80269acc(p, &ctx); break;
         case 10: o = fn_80269b8c(p, &ctx); break;
-        case 12: o = fn_80269c4c(p, &ctx); break;
+        case 12: o = fn(p, &ctx); break;
         case 13: o = fn_80269db4(p, &ctx); break;
         case 14: o = fn_80269e90(p, &ctx); break;
         case 15: o = fn_80269f30(p, &ctx); break;
@@ -350,7 +350,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         case 43: o = fn_8026b46c(p, &ctx); break;
         case 45: o = fn_8026b4d8(p, &ctx); break;
         case 46: o = fn_8026b570(p, &ctx); break;
-        case 51: o = fn_8026b5ec(p, &ctx); break;
+        case 51: o = FUN_8026b5ec(p, &ctx); break;
         case 53: o = fn_8026b77c(p, &ctx); break;
         case 54: o = fn_8026b844(p, &ctx); break;
         case 55: o = fn_8026b99c(p, &ctx); break;
@@ -445,7 +445,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         case 165: o = fn_8026ff48(p, &ctx); break;
         case 166: o = fn_8026ffe8(p, &ctx); break;
         case 167: o = fn_8027007c(p, &ctx); break;
-        case 168: o = fn_802701b8(p, &ctx); break;
+        case 168: o = fn(p, &ctx); break;
         case 170: o = fn_80270280(p, &ctx); break;
         case 171: o = fn_80270310(p, &ctx); break;
         case 172: o = fn_8027039c(p, &ctx); break;
@@ -538,12 +538,12 @@ extern "C" void fn_80067ad0(O *p, Src *s)
             if (n != 0) {
                 fn_8005b5ac(D_80358f58, i, n);
                 k++;
-                fn_802c9f14(buf1, "after loading models & anims for %d of %d - type %s", k, cnt, D_8031ca1c[i]);
+                sprintf(buf1, "after loading models & anims for %d of %d - type %s", k, cnt, D_8031ca1c[i]);
                 fn_80205df0(D_803d843c, buf1);
             }
         }
         fn_8005b5ac(D_80358f58, 0x16, 0xaa);
-        fn_802c9f14(buf2, "after loading models & anims for STONE_CHARACTER");
+        sprintf(buf2, "after loading models & anims for STONE_CHARACTER");
         fn_80205df0(D_803d843c, buf2);
         fn_8005af3c(D_80358f58, total, x);
     }

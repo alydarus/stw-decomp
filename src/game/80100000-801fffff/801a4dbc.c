@@ -19,7 +19,7 @@ typedef struct {
   G *x44;
 } O;
 extern char D_8038b774[];
-void fn_802c2f6c(void *, void *);
+void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
 void fn_801a5be0(void);
@@ -34,7 +34,7 @@ inline static void body(O *o, int z)
   int i;
   if (o->x10)
   {
-    fn_802c2f6c(o->x10, fn_801a5be0);
+    __destroy_new_array(o->x10, fn_801a5be0);
     o->x10 = 0;
   }
   if (o->x14)
@@ -51,7 +51,7 @@ inline static void body(O *o, int z)
     fn_800a9508(D_8038b774, *((u16 *) ((o->x2c + (i * 8)) + 4)));
   if (o->x2c)
   {
-    fn_802c2f6c(o->x2c, fn_80074914);
+    __destroy_new_array(o->x2c, fn_80074914);
     o->x2c = 0;
   }
   if (o->x30)
@@ -61,7 +61,7 @@ inline static void body(O *o, int z)
   }
   if (o->x34)
   {
-    fn_802c2f6c(o->x34, fn_80074914);
+    __destroy_new_array(o->x34, fn_80074914);
     o->x34 = 0;
   }
   for (i = 0; i < o->x40; i++)
@@ -70,13 +70,13 @@ inline static void body(O *o, int z)
     {
       e = &o->x44[i].e[j];
       del(e->x2c);
-      fn_802c2f6c(e->x30, fn_801a7cf4);
+      __destroy_new_array(e->x30, fn_801a7cf4);
     }
     o->x44[i].n = 0;
     del(o->x44[i].e);
     o->x44[i].e = 0;
   }
-  fn_802c2f6c(o->x44, fn_801a7cb8);
+  __destroy_new_array(o->x44, fn_801a7cb8);
   o->x44 = 0;
   o->x40 = 0;
 }

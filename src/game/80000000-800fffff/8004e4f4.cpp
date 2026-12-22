@@ -47,12 +47,12 @@ extern Tuning D_803c2e54;
 extern float sda_m7704;
 extern "C" {
 u16 fn_8005ad5c(int table, int anim);  /* damage */
-u16 fn_8005ad7c(int table, int anim);  /* impact */
-u8 fn_8005ad9c(int table, int anim);  /* deny remap */
+u16 battle_damage_table_impact(int table, int anim);  /* impact */
+u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
 void fn_8001ea34(Activity *);
 void fn_80020ddc(Activity *, Vec4 *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_8015e46c(void *, int, int);
 int fn_800468e0(Character *, int, Character *, int);
 void fn_8004e4f4(Character *);
@@ -68,8 +68,8 @@ inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *vi
         *deny_remap = 1;
     } else {
         dmg = fn_8005ad5c(skeleton->damage_table, anim);
-        *impact = fn_8005ad7c(skeleton->damage_table, anim);
-        *deny_remap = fn_8005ad9c(skeleton->damage_table, anim);
+        *impact = battle_damage_table_impact(skeleton->damage_table, anim);
+        *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
         if (char_type == 0) {
             PlayerProgress *pr = progress;
             int weapon = weapon_kind;
@@ -117,8 +117,8 @@ void fn_8004e4f4(Character *c) {
             fn_8015e46c(c, 0x11, -1);
             c->activity.End();
             float angle = c->yaw;
-            float co = (float)fn_802d17a8(angle);
-            float si = (float)fn_802d1d10(angle);
+            float co = (float)cos(angle);
+            float si = (float)sin(angle);
             float x = 0.0f, y = 0.0f, z = 4.0f;
             Vec4 at;
             at.Set(c->x + (x * co + z * si), c->y + y, c->z + (x * -si + z * co), w);

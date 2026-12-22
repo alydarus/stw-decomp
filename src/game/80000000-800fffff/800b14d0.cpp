@@ -11,7 +11,7 @@ struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} }
 struct M18c { char p[8]; f32 x8; char pc[0xc]; f32 x18; char p1c[0xc]; f32 x28; };
 struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 struct Own; extern "C" void fn_80040524(Own *);
 extern "C" void fn_800404ac(void);
 struct Own {
@@ -38,7 +38,7 @@ struct Own {
         x1a8 = x194 + 2;
         f32 tt = 0.05f * (f32)x1a8;
         x1a4 = tt - x1a0;
-        fn_800abb38(xe0, xe0);
+        FUN_800abb38(xe0, xe0);
     }
 };
 struct Base_80311958 {

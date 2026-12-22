@@ -1,10 +1,12 @@
 /* FUN_8015c400 @ 8015c400  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8015c400(char *arg0, s32 arg1, s32 arg2, f32 farg0) {
-    if (farg0 != M2C_FIELD(arg0, f32 *, 0xC)) {
-        M2C_FIELD(arg0, s8 *, 0) = 1;
-        M2C_FIELD(arg0, s32 *, 4) = arg1;
-        M2C_FIELD(arg0, s32 *, 8) = arg2;
-        M2C_FIELD(arg0, f32 *, 0xC) = farg0;
+/* sets the request (flag, two words, value) unless the value is the same */
+typedef struct Request10 { s8 on; u8 x1[3]; s32 x4; s32 x8; f32 xc; } Request10;
+void fn_8015c400(Request10 *r, s32 a, s32 b, f32 v) {
+    if (v != r->xc) {
+        r->on = 1;
+        r->x4 = a;
+        r->x8 = b;
+        r->xc = v;
     }
 }

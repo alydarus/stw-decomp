@@ -1,10 +1,15 @@
 /* FUN_80264864 @ 80264864  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_80264864(char *arg0) {
+typedef struct S80264864 {
+    u32 ax;    /* the AX voice, 0: silent (Voice in 802643a0) */
+    char p4[0x7e];
+    u16 delay;    /* frames until the start */
+} S80264864;
+s32 fn_80264864(S80264864 *arg0) {
     s32 var_r4;
 
     var_r4 = 0;
-    if (((u32) M2C_FIELD(arg0, u32 *, 0) != 0U) || ((u16) M2C_FIELD(arg0, u16 *, 0x82) != 0)) {
+    if (((u32) arg0->ax != 0U) || ((u16) arg0->delay != 0)) {
         var_r4 = 1;
     }
     return var_r4;

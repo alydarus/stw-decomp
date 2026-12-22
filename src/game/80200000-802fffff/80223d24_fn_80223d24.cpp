@@ -1,4 +1,4 @@
-/* fn_80223d24 @ 80223d24  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.3 Astra, Claude Opus 5.5; starting draft: upstream context best clean draft); polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* fn_80223d24 @ 80223d24  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.3 Astra, Claude Opus 5.5; starting draft: upstream context best clean draft) */
 /* GC 80223d3c-80223d7c reads the position through r4 and adds (0,1,0).
  * The V3 base is inferred from three stores per 16-byte slot. Xbox 00150c50
  * likewise uses 001ad190 and 001ad720 for the offsets.
@@ -15,10 +15,6 @@
  * reads unset w at 8021d5ac and 8021d5cc via 8021d528 when its pool has room (8021d514).
  * GC 80223fe0-80223ff8 uses the fallback index without rechecking it,
  * then sign-extends the byte. The global manager is assumed valid.
- * GC 80239c50..54 passes a pointer to the +0x188 block as the unused first argument.
- * Polish evidence: Character::pos_x..pos_w (grouped as pos at +0x14) and Character::skeleton (+0x188) from
- * include/include/character_generated.h; Skeleton::bone_count (+0x4) and
- * Skeleton::bone_map[0x23] (+0x624; index 5 = +0x629) from include/include/skeleton_generated.h.
  */
 #include "match/CH/sdk/tpshim/global.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
@@ -34,14 +30,14 @@ extern "C" char *sda_m69c0;
 extern "C" void fn_800e0124(char *, V4 *, float);
 typedef unsigned char u8;
 typedef struct { char p[4]; f32 x4; } Th;
-typedef struct { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
-typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Skeleton *skeleton; } Character;
+typedef struct { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map0;    /* Skeleton.bone_map[0] in include/include/w6_types.h */ char p625[4]; u8 x629; } Sk;
+typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Sk *skeleton; } P;
 extern "C" Th *D_80339b10[3];
 
 extern "C" int fn_80211f30(char *, V4 *, float);
 extern "C" void fn_80197dd0(void *, V4 *, int);
 extern "C" int fn_8021d4f4(char *, V4 *, int, int, int, V4 *);
-extern "C" int fn_80291c64(char *, const Character *, int);
+extern "C" int fn_80291c64(char *, const P *, int);
 
 static inline void Set3(V3 *d, f32 x, f32 y, f32 z)
 {
@@ -55,7 +51,7 @@ static inline void AddS(V3 *d, const V3 *a, f32 bx, f32 by, f32 bz)
     Set3(d, a->x + bx, a->y + by, a->z + bz);
 }
 
-extern "C" void fn_80223d24(void *unused, const Character *p, f32 sp) {
+extern "C" void fn_80223d24(int unused, const P *p, f32 sp) {
     int lvl;
     V4 a;
     V4 *pa = &a;
@@ -98,12 +94,12 @@ extern "C" void fn_80223d24(void *unused, const Character *p, f32 sp) {
     }
     {
         int bone;
-        Skeleton *k = p->skeleton;
+        Sk *k = p->skeleton;
         if (k == 0) {
             bone = 0;
         } else {
-            bone = k->bone_map[5];
-            if (bone >= k->bone_count) bone = k->bone_map[0];
+            bone = k->x629;
+            if (bone >= k->x4) bone = k->bone_map0;
         }
         fn_80291c64(sda_m69c0 + 0x64, p, (signed char)bone);
     }

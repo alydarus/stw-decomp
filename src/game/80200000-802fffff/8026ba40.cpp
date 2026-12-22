@@ -1,8 +1,10 @@
-/* 8026ba40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026ba40__FPcPP1S; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* GC 8026bb28 stores incoming f31 as w without assigning it. GC 8026bb64
- * calls 80227ac8 even after the null branch at 8026ba88. */
+/* 8026ba40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026ba40__FPcPP1S */
 //CPP
 #include "match/ctx.h"
+typedef struct S8026ba40 {
+    char p0[0x3c];
+    int x3c;
+} S8026ba40;
 
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
@@ -53,31 +55,23 @@ struct X_8033a2f8 : B, Sx { char pad[0x40 - 0x18]; X_8033a2f8() {} virtual ~X_80
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float x18; char q[0x2c - 0x1c]; int x2c; char r[0x38 - 0x30]; int x38; int x3c; int x40; int x44; int x48; };
-struct Ent_ANIMATION;
-struct Ent_ANIMATION_InitData {
-    V4 v0;
-    float x10;
-    int x14, x18;
-    u8 x1c, x1d;
-    char p1e[2];
-    int x20;
-};
-extern "C" void EntLoad_ANIMATION_helper1(Ent_ANIMATION *, const Ent_ANIMATION_InitData *);
-X_8033a2f8 *fn_8026ba40(char *self, S **argp) {
+struct Desc { V4 p; float a; int b; int c; unsigned char d; unsigned char e; int f; };
+void fn_80227ac8(void *, Desc *);
+extern "C" X_8033a2f8 *fn_8026ba40(S8026ba40 *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0x40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     X_8033a2f8 *o = new (p) X_8033a2f8;
     bool b48 = s->x48 != 0;
-    Ent_ANIMATION_InitData d;
+    Desc d;
     struct { V4 p; float a; } t;
     t.p.x = s->pos.x; t.p.y = s->pos.y; t.p.z = s->pos.z; t.a = s->x18;
-    d.v0.x = t.p.x; d.v0.y = t.p.y; d.v0.z = t.p.z; d.v0.w = t.p.w;
-    d.x10 = t.a;
-    d.x14 = s->x38;
-    d.x18 = *(int *)(self + 0x3c) + s->x44;
-    d.x1c = s->x3c != 0;
-    d.x1d = b48;
-    d.x20 = s->x2c;
-    EntLoad_ANIMATION_helper1((Ent_ANIMATION *)o, &d);
+    d.p.x = t.p.x; d.p.y = t.p.y; d.p.z = t.p.z; d.p.w = t.p.w;
+    d.a = t.a;
+    d.b = s->x38;
+    d.c = self->x3c + s->x44;
+    d.d = s->x3c != 0;
+    d.e = b48;
+    d.f = s->x2c;
+    fn_80227ac8(o, &d);
     return o;
 }

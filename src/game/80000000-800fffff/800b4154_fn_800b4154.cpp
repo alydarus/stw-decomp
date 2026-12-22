@@ -1,5 +1,5 @@
 /* fn_800b4154 @ 800b4154  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Rng_float: GC 0x8020610c forwards r3 to 0x8007c188, which updates its first word and returns f1; Xbox 0x107b50 calls 0x11270 and returns ST(0).
+ * fn_80206100: GC 0x8020610c forwards r3 to 0x8007c188, which updates its first word and returns f1; Xbox 0x107b50 calls 0x11270 and returns ST(0).
  * fn_80180b20: GC 0x800b422c passes the handle at +0x24 and position at +0x14; 0x80180b4c reads the handle and 0x80180b5c..0x80180b7c reads xyz.
  * fn_8018072c: GC 0x800b43cc passes the same two addresses; 0x80180750 reads the handle and 0x8018076c..0x8018078c reads xyz.
  * fn_80264810 (SoundStream_is_active): GC 0x800b41fc and 0x800b43a4 test the low byte, as do all 221 direct calls.
@@ -9,7 +9,7 @@
  * GC 0x800b4238 exits for case 1; an unreachable branch to the same epilogue remains at 0x800b424c. GC 0x800b45c4 and 0x800b4688 reload the angle for comparison; Xbox 0x875fc and 0x87635 do likewise.
  * Xbox 0x876db jumps to the turn update at 0x84530, which also exists separately at GC 0x800b3fa8.
  * fn_8018109c: GC 0x800b4218 passes the handle at +0x24 and 0x801810b0 reads its +0xc pointer.
- * atan2: GC 0x800b4748..0x800b4750 passes dx/dz, 0x802cf29c/0x802cf2b4 save the double arguments, and 0x800b4758 rounds the result.
+ * fn_802d1ea0: GC 0x800b4748..0x800b4750 passes dx/dz, 0x802cf29c/0x802cf2b4 save the double arguments, and 0x800b4758 rounds the result.
  */
 #include "match/ctx.h"
 #include "include/gc_types.h"
@@ -46,10 +46,10 @@ struct O {
 };
 extern "C" u32 D_80479650;
 extern float D_80360434[];
-extern "C" float Rng_float(u32 *);
+extern "C" float fn_80206100(u32 *);
 extern "C" void fn_80180b20(H *, Vec4 *);
 extern "C" void fn_8018072c(H *, Vec4 *);
-extern "C" double atan2(double, double);
+extern "C" double fn_802d1ea0(double, double);
 extern "C" void fn_8007b3ec(Anim *);
 extern "C" void FUN_800abb38(Anim *, Anim *);
 static inline void repeat(Owner *w, int st) {
@@ -72,8 +72,8 @@ static inline void face(Owner *w, float a) {
 }
 static inline void back(Owner *w, float a, float s) { a -= s * D_80360434[1]; face(w, norm(a)); }
 static inline void ahead(Owner *w, float a, float s) { a += s * D_80360434[1]; face(w, norm(a)); }
-static inline float bearing(Owner *w, const Vec4 &g) { return atan2(g.x - w->v.x, g.z - w->v.z); }
-static inline float draw() { return Rng_float(&D_80479650); }
+static inline float bearing(Owner *w, const Vec4 &g) { return fn_802d1ea0(g.x - w->v.x, g.z - w->v.z); }
+static inline float draw() { return fn_80206100(&D_80479650); }
 /* new signed turn: the body of the standalone function 800b3fa8, inlined here */
 static inline void retarget(O *o) {
     if (!o->x10) {

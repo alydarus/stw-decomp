@@ -41,8 +41,8 @@ extern f32 D_804782E0[16];
 extern char sda_m6630;
 extern void fn_8004adf0(A *, int, E *);
 extern float fn_80206100(void *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern void fn_80020ed4(F8 *, V4 *, V3 *, int);
 extern void fn_800468e0(A *, int, E *, int);
 extern void fn_80020bdc(F8 *, V4 *, int);
@@ -128,13 +128,13 @@ int fn_80041418(A *o, V3 *v, u8 flag, A *t) {
         dy = dy * inv;
         dz = dz * inv;
         if (fn_80206100(&sda_m6630) < 0.5f) {
-            float c = fn_802d17a8(0.7853982f);
-            float s = fn_802d1d10(0.7853982f);
+            float c = cos(0.7853982f);
+            float s = sin(0.7853982f);
             rx = dx * c + dz * s;
             rz = dx * -s + dz * c;
         } else {
-            float c = fn_802d17a8(-0.7853982f);
-            float s = fn_802d1d10(-0.7853982f);
+            float c = cos(-0.7853982f);
+            float s = sin(-0.7853982f);
             rx = dx * c + dz * s;
             rz = dx * -s + dz * c;
         }

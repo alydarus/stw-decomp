@@ -78,41 +78,41 @@ extern int D_803a92b8[4];
 extern float sda_m6ccc, sda_m6cc8, sda_m8000, sda_m6cd4, sda_m6cd0;
 extern int sda_m6ff8;
 extern u8 sda_m6cbc;
-extern char *fn_802cd314(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern void fn_8000540c(void *, int, int);
 extern char *fn_8018c330(void);
-extern int fn_802d2188(const char *, const char *);
+extern int stricmp(const char *, const char *);
 extern void fn_80188250(void);
 void fn_80187b18(void) {
     char buf[16];
-    fn_802cd314(buf, D_803af43c);
-    fn_802cd314(D_803af43c, "frontend");
+    strcpy(buf, D_803af43c);
+    strcpy(D_803af43c, "frontend");
     sda_m6cd4 = sda_m6ccc * sda_m8000;
     sda_m6cd0 = sda_m6cc8 * sda_m8000;
     fn_8000540c(D_803afdf4, 0, 0x14);
     fn_8000540c(D_803afe08, 0, 0x28);
-    fn_802cd314(D_803afdf4, "DATA\\SOUND\\EW\\");
+    strcpy(D_803afdf4, "DATA\\SOUND\\EW\\");
     switch (sda_m6ff8) {
     case 0:
     default:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\ENGLISH\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\EW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\ENGLISH\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\EW\\");
         break;
     case 1:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\FRENCH\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\FW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\FRENCH\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\FW\\");
         break;
     case 2:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\GERMAN\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\GW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\GERMAN\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\GW\\");
         break;
     case 5:
-        fn_802cd314(D_803afe08, "DATA\\SOUND\\SCRIPTS\\JAPANESE\\");
-        fn_802cd314(D_803afdf4, "DATA\\SOUND\\JW\\");
+        strcpy(D_803afe08, "DATA\\SOUND\\SCRIPTS\\JAPANESE\\");
+        strcpy(D_803afdf4, "DATA\\SOUND\\JW\\");
         break;
     }
-    if (fn_802d2188(fn_8018c330(), "fe_splash") && fn_802d2188(fn_8018c330(), "fe_load")) fn_80188250();
-    fn_802cd314(D_803af43c, buf);
+    if (stricmp(fn_8018c330(), "fe_splash") && stricmp(fn_8018c330(), "fe_load")) fn_80188250();
+    strcpy(D_803af43c, buf);
     sda_m6cbc = 1;
     D_803a92b8[0] = 0;
 }
