@@ -19,7 +19,7 @@ struct Mid : Base_80311958 {
     virtual ~Mid(); virtual void v0();
 };
 struct E { char p[6]; u16 h6; char q[0xc]; char x14[4]; char p18[0xc4 - 0x18]; int xc4; };
-extern void fn_800404ac();
+extern "C" void fn_800404ac();
 struct D_8031c140 : Mid {
     E *x10; int x14;
     D_8031c140(Ow *a, E *b, int c);

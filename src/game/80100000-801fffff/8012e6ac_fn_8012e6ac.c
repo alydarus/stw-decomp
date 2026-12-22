@@ -1,20 +1,22 @@
 /* fn_8012e6ac @ 8012e6ac  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
+/* battle stats field names from include/include/battlestats_generated.h */
 /* AI-generated. Clean, named rewrite of the machine-tuned catalogued source (named structs and fields).
    AI guard decision: resets the guard when the brain/foe states end it, otherwise checks guard, stun, range and
    cooldown before blocking (forced when tired and how <= 2). */
 /* BattleStats +0x5c/+0x60/+0x61 are the two block thresholds and block skill. The comparisons sign-extend their bytes. 8003aee8 forwards the second actor position, with the angular limit in f1. */
 #include "match/ctx.h"
+#include "include/game_enums.h"
 
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 typedef struct Stats {
     char p0[0x5c];
     s8 mullered_block_count;
     char p5d;
-    u8 x5e;
+    u8 counterstrike_action;
     char p5f;
     s8 block_skill;
     s8 totally_mullered_block_count;
-    s8 x62;
+    s8 block_up_time;
     char p63[0x7a - 0x63];
     B8 f7a;
     B8 f7b;
@@ -138,7 +140,7 @@ void fn_8012e6ac(Guard *g, Foe *f, int how)
     }
     if (g->next_time > D_80360434[0]) return;
     if (g->brain->stance == 1) return;
-    if (f->char_type == 0) {
+    if (f->char_type == CT_THE_SPARTAN) {
         if (f->body->armour > 0.0f) return;
         if (g->owner->stats->f7b.b2 && f->move->id == 0x53) return;
     }

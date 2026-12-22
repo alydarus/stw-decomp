@@ -23,7 +23,7 @@ typedef struct O {
 extern const f32 sda2_m4978, sda2_m4928, sda2_m4908;
 extern int sda_m6630;
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 int fn_80206120(int *, int);
 static inline void setState(P *p, int s) {
     if (p->a) fn_8007b3ec(p->xe0);
@@ -35,7 +35,7 @@ static inline void setState(P *p, int s) {
     p->x1a0 = p->x198;
     p->x1a8 = p->x194 + 2;
     { f32 e = sda2_m4908 * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 static inline void _blk0(O * o) {
 
@@ -59,7 +59,7 @@ void fn_801eb17c(O *o, f32 v) {
     } else if (p->x1ac == 0xb) {
         p->x198 = sda2_m4978;
         p->x194 = 0;
-        fn_800abb38(p->xe0, p->xe0);
+        FUN_800abb38(p->xe0, p->xe0);
     } else {
         int r = fn_80206120(&sda_m6630, 4); int s = 0x15;
         if (r == 1) s = 0x14;

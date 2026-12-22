@@ -1,20 +1,25 @@
 /* FUN_8020f004 @ 8020f004 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) init-loop container dtor */
 #include "match/ctx.h"
+#include "match/ptrpool.h"
+typedef struct Item_8020f004 {
+    int x0;
+    int handle;    /* released through 80193e28, as in 8020fadc */
+    int x8;
+    int xc;
+} Item_8020f004;
 extern int sda13_m6a54;
-void fn_80193e28(int, int);
-void fn_80268d78(int);
-void fn_802c2f6c(int, int);
+void fn_80193e28(int, int *);
+void fn_80268d78(void *);           /* heap free */
+void fn_802c2f6c(void *, void *);   /* __destroy_new_array */
 void fn_8020f628(void);
-#define TAIL \
-    *(int *)(p + 4) = 0; \
-    if (*(u32 *)(p + 8) != 0) { fn_802c2f6c(*(u32 *)(p + 8), (int)fn_8020f628); *(int *)(p + 8) = 0; } \
-    if (*(u32 *)(p + 0xc) != 0) { fn_80268d78(*(u32 *)(p + 0xc)); *(int *)(p + 0xc) = 0; }
-void fn_8020f004(char *p) {
-    char *e; int z = 0; int i;
-    for (i = z; i < *(int *)(p + 4); i++) {
-        e = ((char **)*(char **)(p + 0xc))[i];
-        fn_80193e28(sda13_m6a54, (int)(e + 4));
-        *(int *)(e + 0xc) = z;
+void fn_8020f004(PtrPool *p) {
+    Item_8020f004 *e; int z = 0; int i;
+    for (i = z; i < p->count; i++) {
+        e = p->items[i];
+        fn_80193e28(sda13_m6a54, &e->handle);
+        e->xc = z;
     }
-    TAIL
+    p->count = 0;
+    if (p->blocks != NULL) { fn_802c2f6c(p->blocks, fn_8020f628); p->blocks = NULL; }
+    if (p->items != NULL) { fn_80268d78(p->items); p->items = NULL; }
 }

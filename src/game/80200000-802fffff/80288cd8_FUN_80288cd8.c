@@ -1,7 +1,10 @@
 /* FUN_80288cd8 @ 80288cd8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* System entry 2 of the table walked by 8019465c (w->sys[2]): passes the block at +0x10 to 80199f00. */
 #include "match/ctx.h"
-M2C_UNK fn_80199f00(s32);
 
-void fn_80288cd8(s32 arg0) {
-    fn_80199f00(arg0 + 0x10);
+typedef struct Sys { u8 pad0[0x10]; u8 x10[1]; } Sys;
+void fn_80199f00(void *);
+
+void fn_80288cd8(Sys *s) {
+    fn_80199f00(s->x10);
 }

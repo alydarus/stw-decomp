@@ -56,10 +56,10 @@ int x10;
 extern "C" {
 extern const f32 sda2_m6ab4, sda2_m6ac0, sda2_m6aa4;
 void fn_8007b3ec(int *);
-void fn_800abb38(int *, int *);
-u8 fn_800b60c8(S *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+void FUN_800abb38(int *, int *);
+u8 FUN_800b60c8(S *);
+double cos(double);
+double sin(double);
 }
 static inline f32 FrameT(int n) {
     return sda2_m6aa4 * (f32)n;
@@ -76,7 +76,7 @@ static inline void SetAnim(B *b, int id, f32 speed, int loop, f32 start) {
         b->x1a8 = b->x194 + 2;
         b->x1a4 = FrameT(b->x1a8) - b->x1a0;
     }
-    fn_800abb38(&b->xe0, &b->xe0);
+    FUN_800abb38(&b->xe0, &b->xe0);
 }
 extern "C" void fn_800b55f0(S *s, u8 a, u8 c) {
     f32 yaw, cs, speed;
@@ -108,15 +108,15 @@ extern "C" void fn_800b55f0(S *s, u8 a, u8 c) {
             SetAnim(b, b->x1ac, b->x198, 0, sda2_m6ab4);
             if (!c) {
                 yaw = s->x4->x50;
-                cs = fn_802d17a8(yaw);
+                cs = cos(yaw);
                 f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to x24.w (DOL stfs f29 0x30(r3)) */
-                f32 sn = fn_802d1d10(yaw);
+                f32 sn = sin(yaw);
                 V4 off(0.0f, 0.0f, -5.0f);
                 s->x4->x24 = V4(off.x * cs + off.z * sn, off.y, off.x * -sn + off.z * cs, w);
             }
             s->x4->x233.h = 1;
             s->x4->x44 = 1;
-        } else if (fn_800b60c8(s)) {
+        } else if (FUN_800b60c8(s)) {
             s->x10 = 1;
             b = s->x4;
             b->x233.g = 1;

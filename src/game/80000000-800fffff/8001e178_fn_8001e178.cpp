@@ -33,8 +33,8 @@ struct Playback {
 };
 extern "C" {
 void fn_8007b3ec(Playback *a);
-void fn_800abb38(Playback *a, const Playback *b);
-double atan2(double y, double x);
+void FUN_800abb38(Playback *a, const Playback *b);
+double fn_802d1ea0(double y, double x);
 extern FrameTime D_80360434;
 }
 
@@ -62,7 +62,7 @@ struct Ch {
         playback.end_frame = playback.frame + 2;
         f32 end = 0.05f * (f32)playback.end_frame;
         playback.length = end - playback.start;
-        fn_800abb38(&playback, &playback);
+        FUN_800abb38(&playback, &playback);
     }
 };
 
@@ -90,7 +90,7 @@ extern "C" void fn_8001e178(Charge *t)
         f32 cur;
         o = t->ch;
         p = t->target->vf098();
-        ang = atan2(p->x - o->x, p->z - o->z);
+        ang = fn_802d1ea0(p->x - o->x, p->z - o->z);
         c = t->ch;
         cur = c->yaw;
         d = ang - cur;

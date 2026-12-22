@@ -1,8 +1,8 @@
 /* fn_801c7a3c @ 801c7a3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
 /* AI-generated. fn_801c7a3c: rage-drain attack tick + turn towards the target, exact without volatile or extern sda2.
    Evidence: yaw re-read for the compare after cur was used = const get_yaw() in set_yaw (const lever on a loaded pointer; plain read = 241 words).
-   Evidence: play_at() = the anim start inline of exact 80259e2c (fn_800abb38) with the start time as argument (k * start_frame computed before the playing test).
-   Evidence: atan2 operands load actor before target = locals assigned in that order; d = ang - cur then wrap(d) fixes the clamp colours (wrap(ang - cur) = 8 REG). */
+   Evidence: play_at() = the anim start inline of exact 80259e2c (FUN_800abb38) with the start time as argument (k * start_frame computed before the playing test).
+   Evidence: fn_802d1ea0 operands load actor before target = locals assigned in that order; d = ang - cur then wrap(d) fixes the clamp colours (wrap(ang - cur) = 8 REG). */
 /* GC 801c7aac..ac4 indexes Skeleton.anim_data by the full animation id. Xbox 00069cb2..bc confirms the array at +0xc and the end-frame byte at +0x33. */
 /* 8006a914..928 reads all four components from r5. 801c7bfc passes a null optional position on the stack. */
 #include "match/ctx.h"
@@ -53,12 +53,12 @@ typedef struct Game { char p0[0x2ce4]; u8 drain; } Game;
 extern Game D_803c2e54;
 extern char D_8035b330[];
 extern f32 D_80360434[];
-extern double atan2(double, double);
+extern double fn_802d1ea0(double, double);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 void fn_80040524(Actor *);
 int fn_8006a8f0(char *, Actor *, const Position *, int, int, Target *, u8, int, const Position *);
-void FUN_801eda98(PowerState *, s16);
+void fn_801eda98(PowerState *, s16);
 
 static inline int rnd(f32 x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
@@ -85,7 +85,7 @@ static inline void play_at(Actor *act, int id, f32 time)
     act->start = act->time;
     act->end = act->frame + 2;
     act->length = frames_to_time(act->end) - act->start;
-    fn_800abb38(act->anim, act->anim);
+    FUN_800abb38(act->anim, act->anim);
 }
 
 static inline f32 get_yaw(const Actor *a) { return a->yaw; }
@@ -119,7 +119,7 @@ void fn_801c7a3c(Task *o)
                     n = 0;
                 }
                 fn_8006a8f0(D_8035b330, o->actor, &o->actor->pos, 7, 0xa, o->target, 1, 0, 0);
-                FUN_801eda98(o->actor->power, (s16)n);
+                fn_801eda98(o->actor->power, (s16)n);
             }
         }
     }
@@ -128,7 +128,7 @@ void fn_801c7a3c(Task *o)
         Actor *me;
         me = o->actor;
         t = o->target;
-        ang = atan2(t->x - me->pos.x, t->z - me->pos.z);
+        ang = fn_802d1ea0(t->x - me->pos.x, t->z - me->pos.z);
     }
     ang = wrap(ang);
     a = o->actor;
