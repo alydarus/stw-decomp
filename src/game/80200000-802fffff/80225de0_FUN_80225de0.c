@@ -1,27 +1,35 @@
-/* FUN_80225de0 @ 80225de0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) base + i*S + off left-assoc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80225b28 sets up the Emitter and both handles. GC 80225e3c interpolates the packed size from +0x14 using remaining / duration in phase 2. GC 80225e04 adds the word offset before the indexed load. Slot layout: game/particle.h. */
-#include "include/game/particle.h"
+/* FUN_80225de0 @ 80225de0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) base + i*S + off left-assoc */
+#include "match/ctx.h"
+typedef struct S80225de0a {
+    s8 x0;
+    char p1[0x7];
+    s32 x8;
+    s32 xc;
+    s32 x10;
+    s16 x14;
+    char p16[0x2];
+    f32 x18;
+    f32 x1c;
+    char p20[0x1c];
+    void *x3c;
+} S80225de0a;
+typedef struct S80225de0b {
+    s32 x0;
+    char p4[0x2];
+    u16 x6;
+} S80225de0b;
+extern char D_80339B84[];
+void fn_80225de0(S80225de0a *arg0) {
+    f32 temp_f0;
+    S80225de0b *temp_r8;
 
-typedef struct {
-    u8 x0;
-    u8 pad[7];
-    int x8, xc;
-    int phase;
-    u16 startSize;
-    f32 duration, remaining;
-    u8 pad20[0x3c - 0x20];
-    Handle *h[2];
-} Emitter;
-
-extern f32 D_80339B84[];
-
-void fn_80225de0(Emitter *emitter) {
-    Handle *handle = emitter->h[0];
-    const Word *packed = &handle->buf->pos[handle->idx].w;
-    emitter->startSize = packed->u >> 16;
-    emitter->xc = 0;
-    emitter->x8 = 0;
-    emitter->phase = 2;
-    emitter->duration = emitter->remaining = D_80339B84[emitter->phase];
-    emitter->x0 = 1;
+    temp_r8 = arg0->x3c;
+    arg0->x14 = (s16) ((u32) (*(u32 *)(((char *)temp_r8->x0 + temp_r8->x6 * 0x10 + 0xC))) >> 0x10U);
+    arg0->xc = 0;
+    arg0->x8 = 0;
+    arg0->x10 = 2;
+    temp_f0 = (*(f32 *)(((arg0->x10 * 4) + ((s32)D_80339B84))));
+    arg0->x1c = temp_f0;
+    arg0->x18 = temp_f0;
+    arg0->x0 = 1;
 }

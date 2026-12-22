@@ -3,12 +3,12 @@
 extern char D_80070EA8[];
 M2C_UNK fn_800710b0();
 M2C_UNK fn_80268d78(s32);
-M2C_UNK fn_802c2fe8(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK __destroy_arr(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_80070fac(s32 arg0, s16 arg1) {
     if (arg0 != 0) {
         fn_800710b0();
-        fn_802c2fe8(arg0, ((s32)D_80070EA8), 0x110, 0x640);
+        __destroy_arr(arg0, ((s32)D_80070EA8), 0x110, 0x640);
         if (arg1 > 0) {
             fn_80268d78(arg0);
         }

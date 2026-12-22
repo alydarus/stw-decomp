@@ -3,5 +3,5 @@
 void fn_80268d78(void *);
 struct N { char pad[8]; N *next; };
 struct Lb { N *head; N *cur; void clear() { while (head != 0) { cur = head->next; fn_80268d78(head); head = cur; } head = 0; cur = 0; } ~Lb() { clear(); } };
-struct L : Lb { char flag; ~L(); };
-L::~L() { clear(); flag = 0; }
+struct Cell_80161b78 : Lb { char flag; ~Cell_80161b78(); };    /* the grid cell of 80161630 (Grid::~Grid passes this destructor to __destroy_new_array) */
+Cell_80161b78::~Cell_80161b78() { clear(); flag = 0; }

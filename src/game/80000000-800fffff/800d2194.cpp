@@ -39,7 +39,7 @@ extern "C" H D_80361bf8;
 extern "C" const C4 D_802f60a8[];
 
 extern "C" u32 sda_m7118;
-extern "C" int fn_80077eb8(int, int, V4 *, T *, int *, int, int, float, float);
+extern "C" int FUN_80077eb8(int, int, V4 *, T *, int *, int, int, float, float);
 extern "C" void fn_800d2194(O *o, V3 *p);
 
 void fn_800d2194(O *o, V3 *p)
@@ -57,7 +57,7 @@ void fn_800d2194(O *o, V3 *p)
     T t = { 0, 100 };
     t.a = o->v8() >> 1;
     u = D_8035b330.x3ee0;
-    o->x20 = fn_80077eb8(D_80361bf8.xc, o->x1c, &v, &t, &u, 1, 2, 16.0f, 0.0f);
+    o->x20 = FUN_80077eb8(D_80361bf8.xc, o->x1c, &v, &t, &u, 1, 2, 16.0f, 0.0f);
 
     u32 n0 = o->x18;
     u32 q = n0 >> 4;

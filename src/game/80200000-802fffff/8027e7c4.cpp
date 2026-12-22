@@ -17,7 +17,7 @@ static inline V3 operator*(const M &m, const V3 &v) {
               v.x * m.m[2][0] + v.y * m.m[2][1] + v.z * m.m[2][2] + m.m[2][3]);
 }
 typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x23]; } Sk;
-typedef struct { char p[0x188]; Sk *x188; M *x18c; } A;
+typedef struct { char p[0x188]; Sk *skeleton; M *bone_matrices; } A;
 typedef struct { int b; V3 p; char p10[4]; } R;
 typedef struct { char p[8]; R **x8; } Tb;
 template <class T, int N> struct Array { T v[N]; T &operator[](int i) { return v[i]; } };   /* as in sibling 8027f710 */
@@ -48,9 +48,9 @@ void fn_8027e7c4(O *o, int k, A *a, float f, float unused2, float unused3, float
     M *base;
     int i, j, nb;
     o->x1100 = k;
-    base = a->x18c;
+    base = a->bone_matrices;
     o->x1104 = f;
-    sk = a->x188;
+    sk = a->skeleton;
     o->x119c = a;
     o->x1110 = 0;
     for (i = 0; (e = sda_m7b20[o->x1100]->x8[i]) != 0; i++) {

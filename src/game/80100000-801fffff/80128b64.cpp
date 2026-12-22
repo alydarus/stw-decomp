@@ -62,7 +62,7 @@ inline static u8 full(A *a, Ch *c)
 
 static inline Ch *who(A *a, int i) { return a->x24->x588[i]; }
 static inline float dst(A *a, int i) { return a->x24->x590[i]; }
-int fn_80128b64(A *a)
+extern "C" int fn_80128b64(A *a)
 {
   Ch *p;
   u8 st;

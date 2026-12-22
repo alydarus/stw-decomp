@@ -1,12 +1,16 @@
 /* FUN_80230390 @ 80230390  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S80230390 {
+    char p0[0xb8];
+    s32 xb8;
+} S80230390;
 u8 fn_80066434();
 
-s32 fn_80230390(char *arg0) {
+s32 fn_80230390(S80230390 *arg0) {
     s32 var_r31;
 
     var_r31 = 0;
-    if ((fn_80066434() != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0xB8) != 1)) {
+    if ((fn_80066434() != 0) && ((s32) arg0->xb8 != 1)) {
         var_r31 = 1;
     }
     return var_r31;

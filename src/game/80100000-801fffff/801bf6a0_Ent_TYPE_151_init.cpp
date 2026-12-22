@@ -4,7 +4,7 @@
 /* 800624f4..8006250c clears 0x52 pointers at table+0xc; 801bf72c/73c dereference the two returned words. */
 /* Xbox pair 0x131ed0 (same store sequence: +0x28/+0x2c = 2, +0x30 = 0, copy of the position, y += 0.5, ground probe
  * with the result discarded (fstp st0), y += 0.1, table entry 0x14 of the global table object, two byte flags).
- * Table_get_word returns the entry pointer (lwz 0xc(r3+i*4)); the DOL copies two words from it, so it is declared
+ * fn_80062af0 returns the entry pointer (lwz 0xc(r3+i*4)); the DOL copies two words from it, so it is declared
  * returning Pair * (ruling #14). The table lives at +0x18 of the object at 80359ce0 (lis/addi then addi 0x18). */
 typedef unsigned char u8;
 
@@ -17,7 +17,7 @@ struct Owner { char pad[0x18]; Tab tab; };
 extern Owner D_80359ce0;
 extern char *sda_m7538;
 extern "C" float fn_8005fe0c(char *o, V3 *p);
-extern "C" Pair *Table_get_word(Tab *t, int i);
+extern "C" Pair *fn_80062af0(Tab *t, int i);
 
 struct T {
     char x0[0x28];
@@ -49,7 +49,7 @@ extern "C" void Ent_TYPE_151_init(T *t, const V4 *v, float w)
     t->x98.y += 0.5f;
     fn_8005fe0c(sda_m7538, &t->x98);
     t->x98.y += 0.1f;
-    t->x44 = *Table_get_word(&D_80359ce0.tab, 0x14);
+    t->x44 = *fn_80062af0(&D_80359ce0.tab, 0x14);
     t->x54 = 1;
     t->xa8 = 0;
 }

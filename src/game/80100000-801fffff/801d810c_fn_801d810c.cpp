@@ -1,9 +1,9 @@
 /* fn_801d810c @ 801d810c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a machine-tuned match)
  * Xbox pair 0x126cd0 (remove from a fixed-capacity table of 12-byte entries: data +0, capacity +4, count +8; the
- * constructor 0x126c70 allocates capacity * 12). The Xbox inlines the search that the GC calls (find_idx_12); then
+ * constructor 0x126c70 allocates capacity * 12). The Xbox inlines the search that the GC calls (fn_801d81c8); then
  * the last entry is cleared, or the last entry is copied over the removed one word by word (0x126d3b..0x126d48) and
  * its key cleared. Returns a bool: Xbox `mov al, 1`, and GC callers test the low byte (clrlwi at 0x801d6400).
- * find_idx_12 is declared as the binary shows (#14): it reads count +8 and data +0 of r3 (0x801d81c8/0x801d81d0)
+ * fn_801d81c8 is declared as the binary shows (#14): it reads count +8 and data +0 of r3 (0x801d81c8/0x801d81d0)
  * and compares the u32 key with cmplw. operator= copies field by field (the DOL interleaves lwz/stw per word). */
 #include "match/ctx.h"
 
@@ -21,11 +21,11 @@ struct Entry {
 };
 struct Table { Entry *data; u32 cap; u32 count; };
 
-extern "C" s32 find_idx_12(Table *t, u32 key);
+extern "C" s32 fn_801d81c8(Table *t, u32 key);
 
 extern "C" u8 fn_801d810c(Table *t, u32 key)
 {
-    s32 i = find_idx_12(t, key);
+    s32 i = fn_801d81c8(t, key);
     if (i == -1) {
         return 0;
     }

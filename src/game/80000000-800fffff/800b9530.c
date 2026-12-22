@@ -23,7 +23,7 @@ extern H sda_m71b0;
 extern H sda_m71a8;
 extern H sda_m71a0;
 extern H sda_m7198;
-extern void fn_802c2f6c(void *, void *);
+extern void __destroy_new_array(void *, void *);
 extern void fn_800bc5cc(void);
 extern void fn_80268d78(void *);
 extern void fn_80199f24(void *);
@@ -37,7 +37,7 @@ static inline void rel(H *h) {
 }
 void fn_800b9530(O *o) {
     if (o->x8) {
-        fn_802c2f6c(o->x8, fn_800bc5cc);
+        __destroy_new_array(o->x8, fn_800bc5cc);
         o->x8 = 0;
     }
     if (o->xc) {

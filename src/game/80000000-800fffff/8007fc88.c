@@ -38,49 +38,49 @@ extern int sda_m7424;
 extern TE *sda_m7428;
 extern s8 sda_m7400;
 extern u16 sda_m7ff4;
-extern void fn_802b806c(int);
-extern void fn_802baf70(int, int, int, int);
-extern void fn_802ba9a4(int, u8, int, int, u8);
-extern void fn_802bb050(u8);
-extern void fn_802bb01c(u8, int, u8);
-extern void fn_802bb858(float, float);
-extern void fn_802b9b44(void *, int);
+extern void GXSetCullMode(int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetAlphaCompare(int, u8, int, int, u8);
+extern void GXSetZCompLoc(u8);
+extern void GXSetZMode(u8, int, u8);
+extern void GXSetZScaleOffset(float, float);
+extern void GXLoadTexObj(void *, int);
 extern void fn_800816d8(char *, int);
 extern int fn_802b99a8(void *);
-extern void fn_802b6c48(void);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b67fc(int, int);
-extern void fn_802b71e4(int, int, int);
-extern void fn_802b7588(void);
-extern void fn_8029cff0(void *, void *, void *);
-extern void fn_802bb5a0(void *, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetArray(int, int, int);
+extern void GXFlush(void);
+extern void PSMTXConcat(void *, void *, void *);
+extern void GXLoadPosMtxImm(void *, int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_802ba824(int, int);
-extern void fn_802ba880(int, int);
-extern void fn_802ba7c0(int, Col *);
-extern void fn_802bb400(int, int);
+extern void GXSetTevKColorSel(int, int);
+extern void GXSetTevKAlphaSel(int, int);
+extern void GXSetTevKColor(int, Col *);
+extern void GXCallDisplayList(int, int);
 extern void fn_80268f30(void);
-extern void fn_802c2f24(Pan *, void *, char *);
+extern void __register_global_object(Pan *, void *, char *);
 extern void fn_80074884(void);
 extern int fn_80268954(void);
 extern int fn_80268944(void);
 extern int fn_80268934(void);
 extern void fn_800ec86c(Pan *, const char *, ...);
 extern void fn_801fd340(void);
-extern void fn_802bb674(char *, int, int);
-extern void fn_802b7238(int, int, int, int, int, int);
-extern void fn_802bb640(int);
-extern void fn_802b74b8(int);
-extern void fn_802b92cc(int);
-extern void fn_802bac10(int);
-extern void fn_802b9308(int, int, int, int, int, int, int);
-extern void fn_802baa74(int, int, int, int);
-extern void fn_802ba5a4(int, int, int, int, int);
-extern void fn_802ba62c(int, int, int, int, int, int);
-extern void fn_802ba5e8(int, int, int, int, int);
-extern void fn_802ba694(int, int, int, int, int, int);
-extern void fn_802bb084(int, int);
+extern void GXLoadTexMtxImm(char *, int, int);
+extern void GXSetTexCoordGen2(int, int, int, int, int, int);
+extern void GXSetCurrentMtx(int);
+extern void GXSetNumTexGens(int);
+extern void GXSetNumChans(int);
+extern void GXSetNumTevStages(int);
+extern void GXSetChanCtrl(int, int, int, int, int, int, int);
+extern void GXSetTevOrder(int, int, int, int);
+extern void GXSetTevColorIn(int, int, int, int, int);
+extern void GXSetTevColorOp(int, int, int, int, int, int);
+extern void GXSetTevAlphaIn(int, int, int, int, int);
+extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXSetPixelFmt(int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f37e8
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -142,22 +142,22 @@ void fn_8007fc88(void) {
         st = l->x0;
         if (st->x4 == 1) continue;
         if (sda_m7458 != st) {
-            fn_802b806c(st->x0);
-            fn_802baf70(st->x4, st->x8, st->xc, st->x10);
-            fn_802ba9a4(st->x14, st->x20, st->x18, st->x1c, st->x21);
-            fn_802bb050(st->x22);
-            fn_802bb01c(st->x23, 3, st->x24);
-            fn_802bb858(1.0f, st->x28);
+            GXSetCullMode(st->x0);
+            GXSetBlendMode(st->x4, st->x8, st->xc, st->x10);
+            GXSetAlphaCompare(st->x14, st->x20, st->x18, st->x1c, st->x21);
+            GXSetZCompLoc(st->x22);
+            GXSetZMode(st->x23, 3, st->x24);
+            GXSetZScaleOffset(1.0f, st->x28);
             sda_m7458 = st;
         }
-        if (*pv) fn_802b9b44(*pv, 4);
+        if (*pv) GXLoadTexObj(*pv, 4);
         if (i == sda_m7edc) {
-            fn_802b806c(1);
+            GXSetCullMode(1);
             sda_m7458 = 0;
             fn_800816d8(D_803849c8, 1);
         }
         if (*pv && fn_802b99a8(*pv) == 1) {
-            fn_802ba9a4(7, 0, 0, 7, 0);
+            GXSetAlphaCompare(7, 0, 0, 7, 0);
             sda_m7458 = 0;
         }
         if (*pv == 0) e = &sda_m7428[sda_m7424 - 1];
@@ -166,16 +166,16 @@ void fn_8007fc88(void) {
         else t1 = 0;
         if (e->x18) t0 = e->x0;
         else t0 = 0;
-        fn_802b6c48();
-        fn_802b6c80(0, 9, 1, 3, 0);
-        fn_802b67fc(9, t0 ? 3 : 1);
-        if (t0) fn_802b71e4(9, t0, 6);
-        fn_802b6c80(0, 0xb, 0, 0, 0);
-        fn_802b67fc(0xb, 1);
-        fn_802b6c80(0, 0xd, 1, 3, 0);
-        fn_802b67fc(0xd, t1 ? 3 : 1);
-        if (t1) fn_802b71e4(0xd, t1, 4);
-        fn_802b7588();
+        GXClearVtxDesc();
+        GXSetVtxAttrFmt(0, 9, 1, 3, 0);
+        GXSetVtxDesc(9, t0 ? 3 : 1);
+        if (t0) GXSetArray(9, t0, 6);
+        GXSetVtxAttrFmt(0, 0xb, 0, 0, 0);
+        GXSetVtxDesc(0xb, 1);
+        GXSetVtxAttrFmt(0, 0xd, 1, 3, 0);
+        GXSetVtxDesc(0xd, t1 ? 3 : 1);
+        if (t1) GXSetArray(0xd, t1, 4);
+        GXFlush();
         do {
             pr = n->x8;
             if (n->x4) {
@@ -189,16 +189,16 @@ void fn_8007fc88(void) {
                 m.m[8] *= 0.0009765625f;
                 m.m[9] *= 0.0009765625f;
                 m.m[10] *= 0.0009765625f;
-                fn_8029cff0(D_803848a8, &m, &out);
-                fn_802bb5a0(&out, 0);
+                PSMTXConcat(D_803848a8, &m, &out);
+                GXLoadPosMtxImm(&out, 0);
                 ident = 0;
                 if (n->x4->x4) {
                     settex(b);
-                    fn_802ba824(0, 0xc);
-                    fn_802ba880(0, 0x1c);
+                    GXSetTevKColorSel(0, 0xc);
+                    GXSetTevKAlphaSel(0, 0x1c);
                     {
                         Col c = n->x4->c;
-                        fn_802ba7c0(0, &c);
+                        GXSetTevKColor(0, &c);
                     }
                 } else {
                     settex(a);
@@ -206,12 +206,12 @@ void fn_8007fc88(void) {
             } else {
                 settex(a);
                 if (ident != 1) {
-                    fn_8029cff0(D_803848a8, D_803180a4, &id);
-                    fn_802bb5a0(&id, 0);
+                    PSMTXConcat(D_803848a8, D_803180a4, &id);
+                    GXLoadPosMtxImm(&id, 0);
                     ident = 1;
                 }
             }
-            fn_802bb400(pr->x0, pr->x4);
+            GXCallDisplayList(pr->x0, pr->x4);
             n = n->x0;
         } while (n);
         if (i == sda_m7edc) fn_800816d8(D_803849c8, 0);
@@ -240,7 +240,7 @@ void fn_8007fc88(void) {
             p->x90 = 10.0f;
             p->x94 = 410.0f;
             p->xa4 = 0x3c;
-            fn_802c2f24(p, fn_80074884, D_803846e4);
+            __register_global_object(p, fn_80074884, D_803846e4);
             sda_m7400 = 1;
         }
         fn_800ec86c(&D_803846f0, "ARAM - Used: %dK (Audio: %dK, Anims: %dK) Free: %dK", fn_80268934() / 1024 + fn_80268944() / 1024, fn_80268934() / 1024, fn_80268944() / 1024, fn_80268954() / 1024);
@@ -252,19 +252,19 @@ void fn_8007fc88(void) {
         sda_m7454 = 0;
         settex(0);
         fn_801fd340();
-        fn_802bb674(D_80318074, 0x1e, 1);
-        fn_802b7238(0, 1, 4, 0x1e, 0, 0x7d);
-        fn_802bb640(0);
-        fn_802b74b8(1);
-        fn_802b92cc(1);
-        fn_802bac10(1);
-        fn_802b9308(4, 0, 0, 1, 0, 0, 2);
-        fn_802baa74(0, 0, 4, 4);
-        fn_802ba5a4(0, 0xf, 8, 0xa, 0xf);
-        fn_802ba62c(0, 0, 0, 0, 1, 0);
-        fn_802ba5e8(0, 7, 7, 7, 7);
-        fn_802ba694(0, 0, 0, 0, 1, 0);
-        fn_802baf70(0, 0, 0, 5);
-        fn_802bb084(1, 0);
+        GXLoadTexMtxImm(D_80318074, 0x1e, 1);
+        GXSetTexCoordGen2(0, 1, 4, 0x1e, 0, 0x7d);
+        GXSetCurrentMtx(0);
+        GXSetNumTexGens(1);
+        GXSetNumChans(1);
+        GXSetNumTevStages(1);
+        GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);
+        GXSetTevOrder(0, 0, 4, 4);
+        GXSetTevColorIn(0, 0xf, 8, 0xa, 0xf);
+        GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+        GXSetTevAlphaIn(0, 7, 7, 7, 7);
+        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+        GXSetBlendMode(0, 0, 0, 5);
+        GXSetPixelFmt(1, 0);
     }
 }
