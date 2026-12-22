@@ -1,9 +1,11 @@
 /* FUN_8023f2f8 @ 8023f2f8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_8023f36c(M2C_UNK, s32);
-void fn_8023f2f8(char *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 1) = 1;
-    M2C_FIELD(arg0, s8 *, 0x203) = 0;
-    M2C_FIELD(arg0, s8 *, 0x202) = 0;
-    fn_8023f36c((s32) arg0, arg1);
+#include "match/replay.h"
+void fn_8023f36c(ReplayController *, s32);    /* copies the replay file name and the validation name (".val") */
+/* asks for a replay of the named file without replay checks */
+void fn_8023f2f8(ReplayController *arg0, s32 arg1) {
+    arg0->replayRequested = 1;
+    arg0->x203 = 0;
+    arg0->checks = 0;
+    fn_8023f36c(arg0, arg1);
 }

@@ -7,7 +7,7 @@ struct Ob { virtual void v0(); virtual void v1(); virtual void v2(); virtual voi
 struct B { char p[0x14]; float f14, f18; };
 struct M { char p[0x60]; B *b; };
 struct T { char p[0x1c]; Ob *o; int p20; char q[0x10]; int st; M *m; };
-void fn_8016399c(T *t, Ob *a, int s) {
+extern "C" void fn_8016399c(T *t, Ob *a, int s) {
   t->o = a; t->st = s;
   switch (t->st) {
   case 1: case 2: t->p20 = t->o->v42(); break;

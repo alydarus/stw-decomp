@@ -13,11 +13,11 @@ typedef struct {
 extern char *sda13_m7d80;
 extern char D_8032ea10[0x40];
 extern char D_80300d30[0x200];
-extern int fn_802d2188(int, char *);
+extern int stricmp(int, char *);
 extern void fn_801a31d0(char *, int, u8 *);
-extern void fn_802c2f6c(void *, void *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
-extern void *fn_802c3214(void *, char *, void *, int, u32);
+extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_801a3a64(void *, int, char *, u8 *);
 extern void fn_801a46e4(void);
@@ -35,7 +35,7 @@ void fn_801a3474(O *o, int key, const Cfg *cfg) {
     i = 0;
     pn = &sda13_m7d80;
     for (; i < cnt; i++) {
-        if (fn_802d2188(recs[i].a4, *pn) == 0) {
+        if (stricmp(recs[i].a4, *pn) == 0) {
             Rec *r = &cfg->recs[i];
             o->x30 = r->a0;
             o->x34 = r->a4;
@@ -54,12 +54,12 @@ void fn_801a3474(O *o, int key, const Cfg *cfg) {
     o->x4 = (u16)key;
     n = o->x4;
     if (o->xc) {
-        fn_802c2f6c(o->xc, fn_801a479c);
+        __destroy_new_array(o->xc, fn_801a479c);
         o->xc = 0;
     }
     if (n) {
         void *m = fn_80268b30(n * 0x1a98 + 0x10, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
-        o->xc = fn_802c3214(m, (char *)fn_801a46e4, fn_801a479c, 0x1a98, n);
+        o->xc = __construct_new_array(m, (char *)fn_801a46e4, fn_801a479c, 0x1a98, n);
     }
     n2 = o->x4;
     if (o->x10) {

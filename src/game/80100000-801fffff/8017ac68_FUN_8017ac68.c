@@ -1,15 +1,14 @@
 /* FUN_8017ac68 @ 8017ac68  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-u8 fn_80066434(s32);
-M2C_UNK fn_80178448(s32, s32, s32, s32);
-
-s32 fn_8017ac68(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_r31;
-
-    temp_r31 = arg1 * 0x13C;
-    fn_80178448(M2C_FIELD(arg0, s32 *, 0x28) + temp_r31, arg2, arg3, arg4);
-    if (fn_80066434(M2C_FIELD(arg0, s32 *, 0x28) + temp_r31) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (M2C_FIELD(arg0, s32 *, 0x44) + 1);
+/* pool of 0x13c-byte entities at +0x28; +0x44 counts the live ones */
+typedef struct Ent13c { u8 x0[0x18]; s32 x18; u8 x1c[0x13c - 0x1c]; } Ent13c;
+typedef struct EntPool { u8 x0[0x28]; Ent13c *ents; u8 x2c[0x44 - 0x2c]; s32 live; } EntPool;
+u8 fn_80066434(Ent13c *);
+void fn_80178448(Ent13c *, s32, s32, s32);
+s32 fn_8017ac68(EntPool *p, s32 i, s32 a, s32 b, s32 c) {
+    fn_80178448(&p->ents[i], a, b, c);
+    if (fn_80066434(&p->ents[i]) != 0) {
+        p->live = p->live + 1;
         return 1;
     }
     return 0;

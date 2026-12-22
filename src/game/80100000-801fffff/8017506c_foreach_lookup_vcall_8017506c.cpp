@@ -10,11 +10,13 @@ struct O {
     virtual void v5();
     virtual void v6();
 };
+/* entity ids at +0x20 (count +0x24), looked up in the world D_8035B330 */
+struct IdList { char x0[0x20]; int *ids; unsigned count; };
 O *fn_8006a218(char *, int);
-void fn_8017506c(char *p) {
+void fn_8017506c(IdList *p) {
     unsigned i;
-    for (i = 0; i < *(unsigned *)(p + 0x24); i++) {
-        O *o = fn_8006a218(D_8035B330, ((int *)*(char **)(p + 0x20))[i]);
+    for (i = 0; i < p->count; i++) {
+        O *o = fn_8006a218(D_8035B330, p->ids[i]);
         if (o != 0) o->v6();
     }
 }

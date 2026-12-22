@@ -1,5 +1,6 @@
 /* 8013f270 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013f270 */
 //CPP
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 
 #include "match/ctx.h"
@@ -100,8 +101,8 @@ struct P {
         }
     }
 };
-struct Q { char p0[0x71]; u8 x71; };
-struct C2 { char p0[0x310]; Q *x310; char p314[0x44c - 0x314]; BF x44c; };
+struct Q { char p0[0x71]; u8 preferred_pos_ref; };
+struct C2 { char p0[0x310]; Q *stats; char p314[0x44c - 0x314]; BF x44c; };
 struct C3 { char p0[0xc7]; u8 xc7; };
 struct C4 {
     char p0[0x30c];
@@ -167,8 +168,8 @@ extern "C" void fn_8013f270(T *t) {
         if (c->x428 > (n = c->x353)) {
             fn_80140e48(t, 1, 0);
         } else if (t->x28->x124 > t->x54) {
-            if (c->x42c >= n || t->x2c->x310->x71 > 10)
-                fn_80140e48(t, t->x2c->x310->x71 > 10, 0);
+            if (c->x42c >= n || t->x2c->stats->preferred_pos_ref > 10)
+                fn_80140e48(t, t->x2c->stats->preferred_pos_ref > 10, 0);
         }
         break;
     }

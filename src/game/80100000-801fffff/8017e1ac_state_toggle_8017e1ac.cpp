@@ -2,25 +2,32 @@
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-struct B24 { char pad[0x24]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
 struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); };
+/* toggles an entity on (80066840) or off (800668a0, after the part at +0x20 is told by its sixth virtual) */
+struct Toggled {
+    u8 x0[0x20];
+    O *x20;
+    u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
+    u8 x25[0x4c - 0x25];
+    s32 x4c;
+};
 extern "C" {
 u8 fn_80066434(void);
-void fn_80066840(char *);
-void fn_800668a0(char *);
+void fn_80066840(Toggled *);
+void fn_800668a0(Toggled *);
 }
-extern "C" void fn_8017e1ac(char *p) {
+extern "C" void fn_8017e1ac(Toggled *p) {
     if (fn_80066434() != 0) {
-        if (!((B24 *)p)->a1) {
-            ((B24 *)p)->a1 = 1;
-            ((B24 *)p)->a2 = 1;
-            *(s32 *)(p + 0x4c) = 0;
+        if (!p->a1) {
+            p->a1 = 1;
+            p->a2 = 1;
+            p->x4c = 0;
         }
         fn_80066840(p);
     } else {
-        ((B24 *)p)->a1 = 0;
-        ((B24 *)p)->a2 = 1;
-        if (*(O **)(p + 0x20) != 0) (*(O **)(p + 0x20))->v5();
+        p->a1 = 0;
+        p->a2 = 1;
+        if (p->x20 != 0) p->x20->v5();
         fn_800668a0(p);
     }
 }

@@ -1,5 +1,4 @@
-/* 8002defc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002defc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* field names from include/include/character_generated.h and health_generated.h: Character.can_jump (+0xe84), Character.flags234 */
+/* 8002defc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002defc */
 //CPP
 #include "match/ctx.h"
 
@@ -11,10 +10,10 @@
 // stick vector or straight ahead. Returns 1 when a push was given.
 // Is39 keeps the id in a local: the DOL reads it a second time for this test only (0x8002dfc0), into its own register.
 // ORIGINAL READS UNSET VALUE: the w of the scaled stick vector is never set (0x8002e05c stores f4, not written before); fix for PC port: w = 0.
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
-inline f32 cosf(f32 x) { return fn_802d17a8(x); }
-inline f32 sinf(f32 x) { return fn_802d1d10(x); }
+extern "C" double cos(double);
+extern "C" double sin(double);
+inline f32 cosf(f32 x) { return cos(x); }
+inline f32 sinf(f32 x) { return sin(x); }
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -52,13 +51,13 @@ struct Character {
     char p[0x50];
     f32 angle;
     char p54[0x234 - 0x54];
-    u8 flags234;
+    u8 x234;
     char p235[0x24c - 0x235];
     Flags flags;
     char p24e[0x254 - 0x24e];
     ActivityId activity;
     char p258[0xe84 - 0x258];
-    u8 can_jump;
+    u8 xe84;
     bool Is3AOr3B()
     {
         bool r = true;
@@ -69,7 +68,7 @@ struct Character {
     {
         bool r = false;
         ActivityId now = activity;
-        if (now == ACTIVITY_39 && (flags234 & 1)) r = true;
+        if (now == ACTIVITY_39 && (x234 & 1)) r = true;
         return r;
     }
     bool CanPush()
@@ -97,7 +96,7 @@ extern "C" u8 fn_8002defc(PlayerInput *o)
 {
     if (o->stick->moves->Allowed()) {
         Character *c = o->character;
-        if (c->can_jump) {
+        if (c->xe84) {
             if (c->CanPush()) c->StartPush();
             if (o->character->flags.b40) {
                 Stick *s = o->stick;

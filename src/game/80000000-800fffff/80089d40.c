@@ -22,7 +22,7 @@ void fn_8008ad54(O *, int);
 unsigned char fn_8008b4f4(O *, int *);
 short fn_8008c704(O *, V3 *);
 void fn_8008d400(short, short, O *);
-unsigned char fn_8008d79c(short, short, O *);
+unsigned char FUN_8008d79c(short, short, O *);
 
 static inline unsigned char inbox(O *o, V3 *p)
 {
@@ -50,7 +50,7 @@ void fn_80089d40(O *o, int n, int a, V3 *p, int s, int id, float f)
         sda13_m732e = 1;
     }
     r = 3;
-    if (sda13_m732f == 0 || !fn_8008d79c(o->x64, o->x66, o))
+    if (sda13_m732f == 0 || !FUN_8008d79c(o->x64, o->x66, o))
         r = fn_80084eb0(o, &n);
     else
         n = 1;

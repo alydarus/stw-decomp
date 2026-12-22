@@ -1,22 +1,33 @@
 /* FUN_8022711c @ 8022711c  EXACT with GC/2.7 -O4,s (variant bf) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
+typedef struct S8022711ca {
+    char p0[0x23a];
+    BF8 flags23a;
+    char p23b[0x215];
+    char x450[0xf8];
+    void *combat_mgr;
+} S8022711ca;
+typedef struct S8022711cb {
+    char p0[0x108];
+    s32 x108;
+} S8022711cb;
 M2C_UNK fn_8008cd40(char *);
 M2C_UNK fn_80134860(s32, s32);
 
-void fn_8022711c(s32 arg0, char *arg1, u8 arg2) {
-    char *temp_r3;
+void fn_8022711c(s32 arg0, S8022711ca *arg1, u8 arg2) {
+    S8022711cb *temp_r3;
 
     if (arg1 != NULL) {
         if (arg2 == 0) {
-            ((BF8 *)((char *)(arg1) + 0x23A))->b2 = 0;
+            arg1->flags23a.b2 = 0;
             return;
         }
-        ((BF8 *)((char *)(arg1) + 0x23A))->b2 = 1;
-        fn_8008cd40(arg1 + 0x450);
-        temp_r3 = M2C_FIELD(arg1, char **, 0x548);
+        arg1->flags23a.b2 = 1;
+        fn_8008cd40(arg1->x450);
+        temp_r3 = arg1->combat_mgr;
         if (temp_r3 != NULL) {
-            fn_80134860(M2C_FIELD(temp_r3, s32 *, 0x108), arg0 + 0x44);
+            fn_80134860(temp_r3->x108, arg0 + 0x44);
         }
     }
 }

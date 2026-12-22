@@ -34,7 +34,7 @@ extern FrameTime D_80360434;
 extern Pause sda_m7068;
 extern u16 sda_m7ff4;
 void fn_800765fc(Font *, int, int);
-int fn_80077eb8(void *, void *, V4 *, Spot *, Rgba *, int, int, f32, f32);
+int FUN_80077eb8(void *, void *, V4 *, Spot *, Rgba *, int, int, f32, f32);
 }
 static inline u8 paused() {
     u8 on = 0;
@@ -76,7 +76,7 @@ extern "C" void fn_800d1374(Banner *o) {
     if (f < 0.0f) f = 0.0f;
     if (f > 255.0f) f = 255.0f;
     ((unsigned char *)&c.word)[3] = (int)f;
-    o->handle = fn_80077eb8(D_80361bf8.face, o->text, &at, &p, &c, 0, 2, 20.0f, 0.0f);
+    o->handle = FUN_80077eb8(D_80361bf8.face, o->text, &at, &p, &c, 0, 2, 20.0f, 0.0f);
     if (o->age > span) {
         o->text = 0;
         o->shown = 0;

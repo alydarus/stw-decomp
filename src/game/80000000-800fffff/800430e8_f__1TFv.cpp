@@ -8,16 +8,16 @@
    - The definition keeps the catalogue symbol of this row (f__1TFv: class T, method f).
    - 800433fc is catalogued under the symbol fn, which 86 rows share, so it is called by its address name, as the
      published 801488dc calls fn_80163be0 (catalogue symbol b). Its reference body takes the same object (+0x233, +0x5cc).
-   - 80055648 is called by its unique catalogue symbol shutdown; the other callees are named fn_<addr> in the catalogue. */
+   - 80055648 is called by its unique catalogue symbol fn_80055648; the other callees are named fn_<addr> in the catalogue. */
 typedef unsigned char u8;
 
 struct O;
 struct T;
 extern "C" {
 void fn_800431b0(T *t);
-void fn_800433fc(T *t);
+void fn(T *t);
 void fn_8009fc08(void *p);
-void shutdown(T *t);
+void fn_80055648(T *t);
 void fn_8006d150(O *o, T *t);
 void fn_8006d39c(O *o, T *t);
 void fn_8006dbcc(O *o, T *t);
@@ -68,10 +68,10 @@ void T::f()
         x14 = p;
     }
     x236_40 = 0;
-    fn_800433fc(this);
+    fn(this);
     fn_8009fc08(x310);
     if (xc4 == 0) {
-        shutdown(this);
+        fn_80055648(this);
         fn_8006d150(x60c, this);
         fn_8006dbcc(x60c, this);
         fn_8006d39c(x614, this);

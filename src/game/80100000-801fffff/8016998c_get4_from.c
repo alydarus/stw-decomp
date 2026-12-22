@@ -1,10 +1,10 @@
 /* get4_from @ 8016998c  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
-extern char D_8035B330[];
 extern f32 sda13_m7528;
-extern char D_803007C8[];
 extern u32 sda13_m6888;
 extern s32 sda13_m7504;
+/* copies the four values read from the handle at +0x3c (8017140c) to +4 */
+typedef struct Obj3c { u8 x0[4]; f32 x4; f32 x8; f32 xc; f32 x10; u8 x14[0x3c - 0x14]; s32 x3c; } Obj3c;
 //@ 8016998c get4_from
 void fn_8017140c(s32, f32 *);
-void fn_8016998c(char *p) { f32 v[4]; fn_8017140c(*(s32 *)(p + 0x3C), v); *(f32 *)(p + 4) = v[0]; *(f32 *)(p + 8) = v[1]; *(f32 *)(p + 0xC) = v[2]; *(f32 *)(p + 0x10) = v[3]; }
+void fn_8016998c(Obj3c *p) { f32 v[4]; fn_8017140c(p->x3c, v); p->x4 = v[0]; p->x8 = v[1]; p->xc = v[2]; p->x10 = v[3]; }

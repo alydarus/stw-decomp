@@ -1,7 +1,7 @@
 /* 80273778 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80273778 */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x204]; int x204; char p2[0x218 - 0x208]; char x1114[0x80]; } E;
+typedef struct { char p[0x204]; int x204; char p2[0x218 - 0x208]; char handles[0x80];    /* released while valid: 80194268 tests, 80193e28 releases */ } E;
 typedef struct { char p[4]; int x4; char p8[4]; E *x8; E **xc; } O;
 extern void *sda_m6a54;
 extern u8 fn_80194268(void *, int);
@@ -15,7 +15,7 @@ static inline void rel(O *o, int idx, int z) {
     E *e;
     e = o->xc[idx];
     for (; i < 32; i++) {
-        p = &((int *)e->x1114)[i];
+        p = &((int *)e->handles)[i];
         if (!fn_80194268(sda_m6a54, *p)) break;
         fn_80193e28(sda_m6a54, p);
     }

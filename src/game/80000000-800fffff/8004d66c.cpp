@@ -25,19 +25,19 @@ void Stat_bump(void *s, int k);
 void Shield_feedback(Character *c);
 bool character_apply_damage_check_death(Character *c, int dmg, Character *by);
 int character_apply_damage_notify(Character *c, int dmg, Character *by, int force);
-void fn_8005130c(Character *v, Character *a, int x);
-void fn_800515fc(Character *v, Character *a);
-void fn_80159fc0(int k, Character *v);
-void fn_800210a4(void *act, Character *a, int k, int t);
-void fn_8020100c(void *t, Character *a, Character *b);
-void fn_801edaac(void *power, int v);
-void fn_800519ac(Character *v, Character *a);
-void fn_8009fb54(Health *h, int k, Character *a);
+extern "C" void fn_8005130c(Character *v, Character *a, int x);
+extern "C" void fn_800515fc(Character *v, Character *a);
+extern "C" void fn_80159fc0(int k, Character *v);
+extern "C" void fn_800210a4(void *act, Character *a, int k, int t);
+extern "C" void fn_8020100c(void *t, Character *a, Character *b);
+extern "C" void fn_801edaac(void *power, int v);
+extern "C" void fn_800519ac(Character *v, Character *a);
+extern "C" void fn_8009fb54(Health *h, int k, Character *a);
 void fn_8009fb18(Health *h, Character *a);
-void fn_800a0288(Health *h);
+extern "C" void fn_800a0288(Health *h);
 unsigned short impact_kill_remap(unsigned short imp);
 void impact_dispatch(Character *v, unsigned short impact, Character *a, float *p, int x);
-void fn_80040824(Character *v, Character *a, int x);
+extern "C" void fn_80040824(Character *v, Character *a, int x);
 /* the skill bonus that a power gives while its mode runs */
 static inline bool PowerModeRuns(Character *c) { return c->power && FB(c->flags5d0)->b40 && ((PowerState *)c->power)->byte1d; }
 static inline bool GuardsAllRound(const Character *c) { return ((const F8 *)&c->flags5d0)->b01; }

@@ -133,7 +133,7 @@ struct Table {
 extern "C" {
 extern RecA4 *D_8038d280[4];
 extern Table D_80359ce0;
-void load_or_clear(RecA4 *, M44 *);
+void fn_800d9600(RecA4 *, M44 *);
 void fn_80061234(Rec68 *, M44 *);
 }
 
@@ -161,6 +161,6 @@ extern "C" void fn_801912f0(Part *o) {
     d.translate(o->pivot);
     d.rotY(o->yaw);
     d.translate(o->pos);
-    if (o->xe8) load_or_clear(&D_8038d280[0][o->x1b4], &d);
+    if (o->xe8) fn_800d9600(&D_8038d280[0][o->x1b4], &d);
     if (o->xf4) fn_80061234(&D_80359ce0.x170[o->xf8], &d);
 }
