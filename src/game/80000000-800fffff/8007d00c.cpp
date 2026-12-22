@@ -8,21 +8,21 @@ struct O { char p[8]; char x8; };
 extern "C" int sda_m6ff8;
 extern "C" int sda_m7464;
 extern "C" char D_802f3608[];
-extern "C" u16 fn_80297bb0();
-extern "C" u8 fn_80299bfc();
+extern "C" u16 OSGetFontEncode();
+extern "C" u8 OSGetLanguage();
 extern "C" void fn_8007cab4();
 struct Str { Str(const char *); ~Str(); char *get(); };
 extern "C" int fn_8000a760(char *, int);
 extern "C" void fn_800797a8(void *);
 extern "C" void fn_80088fec();
-extern "C" void fn_802b8a8c(int);
+extern "C" void GXSetDispCopyGamma(int);
 extern "C" void fn_80088c2c();
 extern "C" void fn_8007d00c(O *o) {
     sda_m6ff8 = 8;
-    if (fn_80297bb0() == 1) {
+    if (OSGetFontEncode() == 1) {
         sda_m6ff8 = 5;
     } else {
-        switch (fn_80299bfc()) {
+        switch (OSGetLanguage()) {
         case 0: sda_m6ff8 = 0; break;
         case 1: sda_m6ff8 = 2; break;
         case 2: sda_m6ff8 = 1; break;
@@ -37,6 +37,6 @@ extern "C" void fn_8007d00c(O *o) {
     }
     fn_800797a8(&o->x8);
     fn_80088fec();
-    fn_802b8a8c(0);
+    GXSetDispCopyGamma(0);
     fn_80088c2c();
 }

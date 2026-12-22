@@ -1,5 +1,6 @@
 /* 80152dd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP1AUcUi */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
@@ -13,20 +14,20 @@ typedef struct {
     V4 x24;
     char p34[0xe0 - 0x34];
     char xe0[0x194 - 0xe0];
-    int x194;
-    float x198, x19c, x1a0, x1a4;
-    int x1a8;
-    int x1ac;
-    F8 x1b0;
+    int anim_frame;
+    float anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end;
+    int anim_id;
+    F8 anim_flags;
     char p1b1[0x233 - 0x1b1];
-    F8 x233;
-    F8 x234;
+    F8 flags233;
+    F8 flags234;
     char p235;
-    F8 x236;
+    F8 flags236;
     char p237[0x240 - 0x237];
     u8 x240;
     char p241[0x308 - 0x241];
-    F8 x308;
+    F8 flags308;
     char p309[3];
     F8 x30c;
 } A;
@@ -40,18 +41,18 @@ extern "C" int fn_80206120(int *, int);
 static inline C *getC(signed char i) { G *g = fn_80155e18(); int k = i; return g->x30c[k]; }
 static inline void clr(signed char i) { G *g = fn_80155e18(); g->x2cc[i] = 0; g->x2d4[i] = 0; }
 static inline void setState(A *a, int s, int k) {
-    if (a->x1b0.a0) fn_8007b3ec(a->xe0);
-    a->x1ac = s;
-    a->x198 = 0.0f;
-    a->x19c = 1.0f;
-    a->x194 = (int)(a->x198 / 0.05f);
-    a->x1b0.a0 = 1;
-    a->x1a0 = a->x198;
-    a->x1a8 = a->x194 + k;
+    if (a->anim_flags.a0) fn_8007b3ec(a->xe0);
+    a->anim_id = s;
+    a->anim_time = 0.0f;
+    a->anim_rate = 1.0f;
+    a->anim_frame = (int)(a->anim_time / 0.05f);
+    a->anim_flags.a0 = 1;
+    a->anim_time_prev = a->anim_time;
+    a->anim_frame_end = a->anim_frame + k;
     {
         float e;
-        e = 0.05f * (float)a->x1a8;
-        a->x1a4 = e - a->x1a0;
+        e = 0.05f * (float)a->anim_frame_end;
+        a->anim_frame_err = e - a->anim_time_prev;
     }
     fn_800abb38(a->xe0, a->xe0);
 }
@@ -70,23 +71,23 @@ struct D_80323a24 : Activity {
 D_80323a24::D_80323a24(A *a, u8 b, unsigned m) : Activity(a, 0x99) {
     float w;
     a->x30c.a0 = 1;
-    a->x308.a2 = 0;
+    a->flags308.a2 = 0;
     f2 = 0;
     f1 = 1;
-    a->x234.a0 = 1;
+    a->flags234.a0 = 1;
     a->x240 = 0;
-    a->x236.a6 = 1;
-    a->x236.a2 = 0;
-    a->x233.a6 = 0;
-    a->x233.a2 = 1;
-    x10 = a->x198;
+    a->flags236.a6 = 1;
+    a->flags236.a2 = 0;
+    a->flags233.a6 = 0;
+    a->flags233.a2 = 1;
+    x10 = a->anim_time;
     x18 = b;
     x14 = m;
     a->x24.x = 0.0f;
     a->x24.y = 0.0f;
     a->x24.z = 0.0f;
     a->x24.w = w;
-    a->x233.a7 = 0;
+    a->flags233.a7 = 0;
     if (m == 6 && a == fn_80155e18()->x24) {
         C *c;
         setState(a, 0xc4, 2);

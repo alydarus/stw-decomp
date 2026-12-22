@@ -10,8 +10,8 @@ extern void fn_800da704(void);
 extern void fn_801bcf08(void);
 extern void fn_801bcaf0(void *, int, int);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
-extern void fn_802c3060(void *, void *, void *, int, int);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
+extern void __construct_array(void *, void *, void *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803019b8
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -29,7 +29,7 @@ O *fn_801bc860(O *o) {
     o->x0.x8 = 0;
     o->x0.xc = 0;
     n = o->x0.x0;
-    o->x0.xc = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->x0.xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->x0.x0; i++) {
     }
     o->x10.x0 = 2;
@@ -37,7 +37,7 @@ O *fn_801bc860(O *o) {
     o->x10.x8 = 0;
     o->x10.xc = 0;
     n = o->x10.x0;
-    o->x10.xc = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->x10.xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->x10.x0; i++) {
     }
     fn_801bcaf0(o->x20, 0, 0x28);
@@ -46,7 +46,7 @@ O *fn_801bc860(O *o) {
     o->x58.x8 = 0;
     o->x58.xc = 0;
     n = o->x58.x0;
-    o->x58.xc = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->x58.xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->x58.x0; i++) {
     }
     o->x68 = 0;
@@ -55,11 +55,11 @@ O *fn_801bc860(O *o) {
     o->x74 = 0;
     o->x78 = 0;
     n = o->x6c;
-    o->x78 = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->x78 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->x6c; i++) {
     }
     o->x7c = 0;
-    fn_802c3060(o->x80, fn_801bcf08, 0, 0x40, 10);
+    __construct_array(o->x80, fn_801bcf08, 0, 0x40, 10);
     D_803c8514[15] = 1.0f;
     D_803c8514[10] = 1.0f;
     D_803c8514[5] = 1.0f;

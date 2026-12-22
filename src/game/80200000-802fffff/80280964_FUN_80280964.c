@@ -1,9 +1,15 @@
 /* FUN_80280964 @ 80280964  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Constructor of the 0x2a0-byte element of the pool of 8027fd60 (E_80280964 there): builds the 32 16-byte entries at +0
+   with __construct_array (element constructor 8005aec0, no destructor) and clears the word +0x204. */
 #include "match/ctx.h"
+
+typedef struct Q { u8 b[0x10]; } Q;
+typedef struct E { Q x0[32]; int x200; int x204; } E;
 extern char D_8005AEC0[];
-s32 fn_802c3060(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-s32 fn_80280964(s32 arg0) {
-    fn_802c3060(arg0, ((s32)D_8005AEC0), 0, 0x10, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x204) = 0;
-    return arg0;
+void *__construct_array(void *, void *, void *, int, int);
+
+E *fn_80280964(E *e) {
+    __construct_array(e->x0, D_8005AEC0, 0, sizeof(Q), 32);
+    e->x204 = 0;
+    return e;
 }

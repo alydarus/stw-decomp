@@ -12,7 +12,7 @@ template <class T, int N> struct Arr {
     T a[N];
     T &operator[](u32 i) { return a[i]; }
 };
-struct E { char p0[0xb0]; Arr<int, 10> xb0; char pd8[0x3a58 - 0xd8]; };
+struct E { char p0[0xb0]; Arr<int, 10> handles; char pd8[0x3a58 - 0xd8]; };
 struct O { int x0; int n; E *x8; E **xc; };
 }
 extern "C" {
@@ -21,10 +21,10 @@ int fn_80194268(void *s, int id);
 void fn_80193e28(void *s, int *id);
 void fn_8021320c(O *o, int k, u8 flag);
 }
-static inline void each_xb0(E *e)
+static inline void release_handles(E *e)
 {
     for (int i = 0; i < 10; i++) {
-        int *h = &e->xb0[i];
+        int *h = &e->handles[i];
         if (!(u8)fn_80194268(sda_m6a54, *h)) {
             break;
         }
@@ -35,7 +35,7 @@ void fn_8021320c(O *o, int k, u8 flag)
 {
     int i;
     if (flag) {
-        each_xb0(&o->x8[k]);
+        release_handles(&o->x8[k]);
     }
     for (i = 0; i < o->n; i++) {
         if (o->xc[i] == &o->x8[k]) {

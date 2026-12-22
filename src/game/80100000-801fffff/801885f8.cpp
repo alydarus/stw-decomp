@@ -134,8 +134,8 @@ extern A10 *sda_m6c94;
 extern A8 *sda_m6d88;
 extern void *sda_m6d84;
 extern "C" {
-char *fn_802cd314(char *, const char *);
-char *fn_802cd2a4(char *, const char *);
+char *strcpy(char *, const char *);
+char *strcat(char *, const char *);
 void fn_8000540c(void *, int, int);
 char *fn_8018c330(void);
 int fn_802c9f14(char *, const char *, ...);
@@ -191,9 +191,9 @@ extern "C" void fn_801885f8(int id) {
         SE *e = D_80337920;
         while (e->id != -1) {
             if (e->id == id) {
-                fn_802cd314(b, D_803afe08);
-                fn_802cd2a4(b, e->name);
-                fn_802cd2a4(b, ".BIN");
+                strcpy(b, D_803afe08);
+                strcat(b, e->name);
+                strcat(b, ".BIN");
                 if (loadbin(b, bin)) {
                     D_803af484.x918[id] = id;
                     fn_801841fc(bin, (void *)fn_80188884, id);

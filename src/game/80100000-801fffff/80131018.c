@@ -1,12 +1,13 @@
 /* 80131018 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80131018 */
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x1d]; u8 x1d; } C;
-typedef struct { char p[0x64]; s8 x64; } T;
-typedef struct { char p[0x14]; V4 v; char p24[0xc0 - 0x24]; C *xc0; int xc4; char pc8[0x30c - 0xc8]; struct F8 f30c; char p30d[3]; T *x310; char p314[0x343 - 0x314]; s8 x343; char p344[0x5d0 - 0x344]; struct F8 f5d0; } E;
+typedef struct { char p[0x64]; s8 arrow_dodge_skill; } T;
+typedef struct { char p[0x14]; V4 v; char p24[0xc0 - 0x24]; C *xc0; int xc4; char pc8[0x30c - 0xc8]; struct F8 f30c; char p30d[3]; T *stats; char p314[0x343 - 0x314]; s8 x343; char p344[0x5d0 - 0x344]; struct F8 f5d0; } E;
 typedef struct { char p[0x2c]; E *x2c; char p30[0x4c - 0x30]; struct F8 f4c; s8 x4d; } O;
 typedef struct { char p[0x14]; V4 v; } P;
 typedef struct { int a, b; } R;
@@ -45,7 +46,7 @@ u8 fn_80131018(O *o, P *t) {
     o->x4d = o->x2c->x343;
     {
         int m = o->x4d * 30;
-        k = m + o->x2c->x310->x64;
+        k = m + o->x2c->stats->arrow_dodge_skill;
     }
     return fn_80206120(&sda_m6630, 100) < k;
 }

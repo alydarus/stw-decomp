@@ -1,13 +1,12 @@
-/* fn_8005008c @ 8005008c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* fn_8005008c @ 8005008c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL)
    AI-generated. Fighter reaction step (same fighter layout as 800501d0): nothing when dead; for kind 0x10 hands
    the AI to fn_801e2a90; while stunned (falling, or mode 2/3) only a kind-0 falling fighter goes on, with the
    falling bit cleared; kinds 0x19/0x1a/0x12 stop; a knocked fighter (falling or mode 8) gets mode 0; when
-   fn_800468e0 reports no health left, sets the three flinch bits at +0x24c and starts it (FUN_80099e2c).
+   fn_800468e0 reports no health left, sets the three flinch bits at +0x24c and starts it (fn_80099e2c).
    The falling bit is read once (800500cc) and reused for the kind-0 test (80050100), so it is passed to the
    stunned test. The kind at +0xc4 is loaded again inside the stunned branch (800500f4): that read goes through a
    const inline; read directly it merges with the earlier load (80 words).
-   The activity receiver includes an owner pointer at +0x80, passed to the constructor at 80099e58..5c.
-   char_type: character_generated.h. */
+   The activity receiver includes an owner pointer at +0x80, passed to the constructor at 80099e58..5c. */
 typedef unsigned char u8;
 
 struct Fighter;
@@ -20,7 +19,7 @@ struct Flinch {
 
 struct Fighter {
     char p0[0xc4];
-    int char_type;
+    int xc4;
     char pc8[0x233 - 0xc8];
     u8 dead : 1, b233 : 7;
     char p234[0x24c - 0x234];
@@ -46,11 +45,11 @@ struct Fighter {
 extern "C" {
 void fn_801e2a90(void *ai);
 int fn_800468e0(Fighter *a, int health, Fighter *b, int k);
-void FUN_80099e2c(Flinch *f);
+void fn_80099e2c(Flinch *f);
 void fn_8005008c(Fighter *a);
 }
 
-static inline int kind_of(const Fighter *a) { return a->char_type; }
+static inline int kind_of(const Fighter *a) { return a->xc4; }
 
 static inline u8 stunned_by(const Fighter *a, u8 fall)
 {
@@ -64,7 +63,7 @@ void fn_8005008c(Fighter *a)
 {
     if (a->dead)
         return;
-    if (a->char_type == 0x10) {
+    if (a->xc4 == 0x10) {
         fn_801e2a90(a->ai);
         return;
     }
@@ -75,7 +74,7 @@ void fn_8005008c(Fighter *a)
         else
             return;
     }
-    if (a->char_type == 0x19 || a->char_type == 0x1a || a->char_type == 0x12)
+    if (a->xc4 == 0x19 || a->xc4 == 0x1a || a->xc4 == 0x12)
         return;
     if (a->knocked())
         a->mode = 0;
@@ -84,6 +83,6 @@ void fn_8005008c(Fighter *a)
         f->on = 1;
         f->shake = 1;
         f->flash = 1;
-        FUN_80099e2c(f);
+        fn_80099e2c(f);
     }
 }

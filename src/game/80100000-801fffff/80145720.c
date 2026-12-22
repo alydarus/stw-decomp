@@ -1,4 +1,6 @@
 /* 80145720 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80145720 */
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -7,13 +9,13 @@ typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 :
 typedef struct { char p0[0x24c]; BF x24c; } P2;
 typedef struct { int x0; int x4; u8 a; u8 b; char pa[2]; int c; int d; } E;
 typedef struct { E e[10]; int xc8; char pcc[0xd5 - 0xcc]; u8 xd5; s8 xd6; } Q;
-typedef struct { char p0[8]; Q q; char pe0[0xfc - 0xe0]; P2 *xfc; char p100[0x11c - 0x100]; int x11c; char p120[0x12c - 0x120]; int x12c; } A;
+typedef struct { char p0[8]; Q q; char pe0[0xfc - 0xe0]; P2 *xfc; char p100[0x11c - 0x100]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } A;
 typedef struct { char p0[0x30c]; BF x30c; } B;
 typedef struct { char p0[0x3c]; BF x3c; } C;
 typedef struct {
     char p0[0x28];
-    A *x28;
-    B *x2c;
+    A *control;
+    B *host;
     C *x30;
     char p34[8];
     unsigned int x3c;
@@ -50,7 +52,7 @@ static inline void pick(S *s)
         return;
     }
     if (s->x65.b0) {
-        switch (s->x28->x12c) {
+        switch (s->control->script_override) {
         case 2:
             fn_80142738(s, 2);
             return;
@@ -60,7 +62,7 @@ static inline void pick(S *s)
         }
         s->x65.b0 = 0;
     }
-    if (s->x28->x11c != 1) {
+    if (s->control->melee_flag != 1) {
         if (s->x44 != 1) fn_80142738(s, 0);
         return;
     }
@@ -68,10 +70,10 @@ static inline void pick(S *s)
         fn_80142738(s, 9);
         return;
     }
-    if (s->x2c->x30c.b0) {
+    if (s->host->x30c.b0) {
         P2 *p;
         u8 t;
-        p = s->x28->xfc;
+        p = s->control->xfc;
         t = 1;
         if (!p->x24c.b2) {
             if (!p->x24c.b1) t = 0;
@@ -130,7 +132,7 @@ static inline E *take(Q *q)
 
 void fn_80145720(S *s)
 {
-    if (!(s->x2c->x30c.b3)) pick(s);
+    if (!(s->host->x30c.b3)) pick(s);
     if (s->x4c <= 0.25f) {
         char *m;
         struct Ring *r_;
@@ -139,7 +141,7 @@ void fn_80145720(S *s)
         s8 st_;
         s32 k_;
         if (s->x50 <= 0.0f) pick(s);
-        m = (char *)s->x28;
+        m = (char *)s->control;
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 0x4000, D_802fbac8 + 0x172, t)
         *(int *)t = s->x3c;

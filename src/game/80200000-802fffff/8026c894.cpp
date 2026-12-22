@@ -55,7 +55,7 @@ struct Desc { V4 p; float a; int x1c, x20, x24, x28, x2c, x30, x34, x38, x3c, x4
 struct T { char p[0x3c]; int x3c; };
 void *fn_802cd3cc(int);
 void fn_802319e8(void *, Desc *, int);
-X_8033be60 *fn_8026c894(T *self, S **argp) {
+extern "C" X_8033be60 *fn_8026c894(T *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     X_8033be60 *o = new (p) X_8033be60;

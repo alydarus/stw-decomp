@@ -1,9 +1,16 @@
 /* FUN_80112058 @ 80112058  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+/* small base constructor shared by many pool elements (8011495c, 80115290, 8011560c, ...): vtable 80322e58 at +0xc */
+typedef struct PoolSmall {
+    s32 x0;
+    s32 x4;
+    s32 x8;
+    const void *vtbl;
+} PoolSmall;
 extern char D_80322E58[];
-void fn_80112058(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = ((s32)D_80322E58);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+void fn_80112058(PoolSmall *e) {
+    e->vtbl = D_80322E58;
+    e->x0 = 0;
+    e->x4 = 0;
+    e->x8 = 0;
 }

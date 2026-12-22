@@ -2,9 +2,9 @@
 //CPP
 struct B { char d[0x2c]; };
 struct S : B { virtual void v0(); };
-void fn_801b2d58(void *);
-void fn_801badd0(void *);
-void fn_801bb160(char *p) {
+extern "C" void fn_801b2d58(void *);
+extern "C" void fn_801badd0(void *);
+extern "C" void fn_801bb160(char *p) {
     if (*(unsigned *)(p + 0x38) != 0) {
         ((S *)(p + 0x20))->v0();
         fn_801b2d58(p);

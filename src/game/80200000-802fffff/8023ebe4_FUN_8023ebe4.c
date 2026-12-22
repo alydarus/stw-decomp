@@ -1,8 +1,9 @@
 /* FUN_8023ebe4 @ 8023ebe4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_8023ebe4(char *arg0) {
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x20D) != 0) {
-        return M2C_FIELD(M2C_FIELD(arg0, char **, 0x22C), s32 *, 4);
+#include "match/replay.h"
+u8 *fn_8023ebe4(ReplayController *r) {
+    if (r->playing != 0) {
+        return r->frame->data;
     }
     return 0;
 }

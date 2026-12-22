@@ -1,8 +1,4 @@
-/* 80054bc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054bc0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   navigator: +0x104 of the AI manager in w6_types.h. target, target_uid: 80125968 sets +0x2c, and when bit 0x08 of +0x3c is set it
-   compares the uid at Character +6 with +0x98; 8006a218 finds a character by uid in the entity manager.
-   combat_mgr, pos, yaw, flags234, flags235, activity: character_generated.h.
-   enemies, enemy_dist2, enemy_count: 8005d87c fills them, nearest first. */
+/* 80054bc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054bc0 */
 //CPP
 #include "match/ctx.h"
 
@@ -51,37 +47,37 @@ struct G {
     virtual void e0(); virtual void e1();
     virtual E *get();
 };
-struct Navigator { char p[0x2c]; E *target; char p30[0x3c - 0x30]; F8 flags3c; char p3d[0x98 - 0x3d]; u32 target_uid; };
-struct A { char p[0x104]; Navigator *navigator; };
-struct E { char p[0x14]; V3 pos; char p20[0x234 - 0x20]; F8 flags234; char p235[0x30c - 0x235]; F8 f30c; char p30d[0x548 - 0x30d]; A *combat_mgr; char p54c[0x588 - 0x54c]; E **enemies; char p58c[4]; float *enemy_dist2; char p594[4]; int enemy_count; };
+struct BB { char p[0x2c]; E *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 x98; };
+struct A { char p[0x104]; BB *x104; };
+struct E { char p[0x14]; V3 pos; char p20[0x234 - 0x20]; F8 f234; char p235[0x30c - 0x235]; F8 f30c; char p30d[0x548 - 0x30d]; A *x548; char p54c[0x588 - 0x54c]; E **x588; char p58c[4]; float *x590; char p594[4]; int x598; };
 extern char D_8035b330[];
-extern G *fn_8006a218(char *, u32);
+extern "C" G *fn_8006a218(char *, u32);
 extern "C" E *fn_80054bc0(E *o, V3 *dir, f32 r) {
     f32 r2 = r * r;
-    int n = o->enemy_count;
+    int n = o->x598;
     E *e;
     E *best = 0;
     f32 bv = 2.0f + r2;
     s8 i;
     for (i = 0; i < n; i++) {
-        e = *(E **)((char *)o->enemies + i * 4);
+        e = *(E **)((char *)o->x588 + i * 4);
         if (!e) break;
-        if (e->flags234.a1) continue;
+        if (e->f234.a1) continue;
         {
             V3 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
-            f32 w = *(f32 *)((char *)o->enemy_dist2 + i * 4);
+            f32 w = *(f32 *)((char *)o->x590 + i * 4);
             d.Scale(1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z));
             w = w - r2 * (d.x * dir->x + d.z * dir->z);
             A *a;
-            a = e->combat_mgr;
+            a = e->x548;
             if (a) {
                 E *t;
-                Navigator *b = a->navigator;
-                if (b->flags3c.a4) {
-                    if (b->target_uid) t = fn_8006a218(D_8035b330, b->target_uid)->get();
+                BB *b = a->x104;
+                if (b->f3c.a4) {
+                    if (b->x98) t = fn_8006a218(D_8035b330, b->x98)->get();
                     else t = 0;
                 } else {
-                    t = b->target;
+                    t = b->x2c;
                 }
                 if (t == o && e->f30c.a1) w -= 2.0f;
             }
@@ -93,3 +89,4 @@ extern "C" E *fn_80054bc0(E *o, V3 *dir, f32 r) {
     }
     return best;
 }
+

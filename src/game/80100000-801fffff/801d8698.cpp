@@ -10,7 +10,7 @@ typedef struct { char p[0x548]; R *x548; } Q;
 typedef struct { char p[0x20]; Q *x20; char p24[0x6c - 0x24]; void *x6c; char p70[8]; int x78; } O;
 extern "C" char D_8035b330[];
 extern "C" Obj *fn_8006a218(void *, void *);
-extern "C" void fn_801d878c(O *, void *);
+extern "C" void near2_801d878c(O *, void *);
 extern "C" void fn_801d87f4(O *, R *);
 extern "C" void fn_801d8854(O *, void *);
 static inline void *get(X *x) {
@@ -27,7 +27,7 @@ extern "C" void fn_801d8698(O *o) {
     R *r;
     o->x78 = 1;
     r = o->x20->x548;
-    fn_801d878c(o, get(r->x104));
+    near2_801d878c(o, get(r->x104));
     fn_801d87f4(o, r);
     {
         void *v = get(r->x104);

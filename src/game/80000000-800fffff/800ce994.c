@@ -14,7 +14,7 @@ extern GS D_803a64dc;
 extern GT D_8035b330;
 void fn_800765fc(SM *, int, int);
 void fn_8007772c(float, float);
-int fn_80077eb8(void *, void *, V4 *, Pr *, int *, int, int, float, float);
+int FUN_80077eb8(void *, void *, V4 *, Pr *, int *, int, int, float, float);
 void fn_80077738(void);
 static inline void play(Snd *e) {
     V4 v;
@@ -38,7 +38,7 @@ static inline void play(Snd *e) {
         p = e->x20;
         v.y -= e->x30;
         p.b = 0x1e0;
-        e->x4 = fn_80077eb8(D_80361bf8.xc, e->x0, &v, &p, &w, 0, 2, e->x28, 0.0f);
+        e->x4 = FUN_80077eb8(D_80361bf8.xc, e->x0, &v, &p, &w, 0, 2, e->x28, 0.0f);
         fn_80077738();
     }
 }
