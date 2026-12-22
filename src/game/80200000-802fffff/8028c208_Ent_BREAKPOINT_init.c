@@ -1,40 +1,62 @@
 /* Ent_BREAKPOINT_init @ 8028c208  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+/* Entity type 66 (vtable 8033fc90): field names as in its Trigger 8028c3ac and Save 8028cdf8 (state, triggersNeeded,
+   triggers); script +0x38 as in 8002f6f4 (fn_8018383c fills it from a name); ten entity ids +0x3c..+0x60. */
+typedef struct Script Script;
+typedef struct Entity_8033FC90 {
+    u8 p0[0x20];
+    void *x20;
+    int x24;
+    u32 x28;
+    int x2c;
+    u8 state;
+    u8 x31;
+    u8 triggersNeeded;
+    u8 triggers;
+    u8 x34;
+    u8 x35;
+    u8 p36[2];
+    Script *script;
+    u32 targets[10];
+} Entity_8033FC90;
 extern u8 sda13_m6ffc;
 extern char D_8033FC48[];
 
-M2C_UNK fn_8015f5c4(char *, s32);
-M2C_UNK fn_8018383c(s32, char *, M2C_UNK);
-s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void fn_8015f5c4(Script **, const char *);
+void fn_8018383c(const char *, Script **, int);
+void *fn_80268b30(int size, const char *pool, const char *file, int line, int align);
 
-void fn_8028c208(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, s32 arg7, s32 arg_sp8, s32 arg_spC, s32 arg_sp10, s32 arg_sp14, s32 arg_sp18, s32 arg_sp1C, s32 arg_sp20, s32 arg_sp24, s32 arg_sp28) {
-    M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x24) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x28) = arg4;
-    M2C_FIELD(arg0, u8 *, 0x34) = arg5;
-    M2C_FIELD(arg0, u8 *, 0x32) = arg6;
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x32) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x20) = fn_80268b30(6, ((s32)D_8033FC48), ((s32)"GC_HW2_Release_Prefix.h"), 0x38, 4);
-        if ((u8) M2C_FIELD(arg0, u8 *, 0x34) == 1) {
-            sda13_m6ffc = (u8) (sda13_m6ffc + M2C_FIELD(arg0, u8 *, 0x32));
+/* Set-up of entity type 66 from its level record; with x34 == 1 it adds its trigger count (at least 1) to the byte
+   sda13_m6ffc. 6 bytes are allocated for x20 when triggers are counted. */
+void fn_8028c208(Entity_8033FC90 *e, int a1, int a2, const char *name, u32 a4, u8 a5, u8 needed, u32 t0, u32 t1, u32 t2,
+                 u32 t3, u32 t4, u32 t5, u32 t6, u32 t7, u32 t8, u32 t9) {
+    e->x2c = a1;
+    e->x24 = a2;
+    e->x28 = a4;
+    e->x34 = a5;
+    e->triggersNeeded = needed;
+    if (e->triggersNeeded != 0) {
+        e->x20 = fn_80268b30(6, D_8033FC48, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        if (e->x34 == 1) {
+            sda13_m6ffc = sda13_m6ffc + e->triggersNeeded;
         }
     } else {
-        if ((u8) M2C_FIELD(arg0, u8 *, 0x34) == 1) {
-            sda13_m6ffc = (u8) (sda13_m6ffc + 1);
+        if (e->x34 == 1) {
+            sda13_m6ffc = sda13_m6ffc + 1;
         }
-        M2C_FIELD(arg0, u8 *, 0x32) = 0U;
+        e->triggersNeeded = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg7;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg_sp8;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg_spC;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg_sp10;
-    M2C_FIELD(arg0, s32 *, 0x4C) = arg_sp14;
-    M2C_FIELD(arg0, s32 *, 0x50) = arg_sp18;
-    M2C_FIELD(arg0, s32 *, 0x54) = arg_sp1C;
-    M2C_FIELD(arg0, s32 *, 0x58) = arg_sp20;
-    M2C_FIELD(arg0, s32 *, 0x5C) = arg_sp24;
-    M2C_FIELD(arg0, s32 *, 0x60) = arg_sp28;
-    fn_8018383c(arg3, arg0 + 0x38, 0);
-    fn_8015f5c4(arg0 + 0x38, arg3);
+    e->targets[0] = t0;
+    e->targets[1] = t1;
+    e->targets[2] = t2;
+    e->targets[3] = t3;
+    e->targets[4] = t4;
+    e->targets[5] = t5;
+    e->targets[6] = t6;
+    e->targets[7] = t7;
+    e->targets[8] = t8;
+    e->targets[9] = t9;
+    fn_8018383c(name, &e->script, 0);
+    fn_8015f5c4(&e->script, name);
 }

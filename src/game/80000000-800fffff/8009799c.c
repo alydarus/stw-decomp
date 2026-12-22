@@ -9,8 +9,8 @@ extern P *sda_m72d4;
 extern Q *sda_m72d8;
 extern char D_802f4320[];
 extern char D_8031af98[];
-extern void fn_802cd314(char *, char *);
-extern void fn_802cd2a4(char *, char *);
+extern void strcpy(char *, char *);
+extern void strcat(char *, char *);
 extern void fn_80084964(char *, R **);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void fn_8020e388(Q *, char *);
@@ -65,8 +65,8 @@ void *fn_8009799c(void *o) {
         R *h;
         P *p;
         Q *q;
-        fn_802cd314(buf, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
-        fn_802cd2a4(buf, "ENV.TM2");
+        strcpy(buf, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
+        strcat(buf, "ENV.TM2");
         h = 0;
         fn_80084964(buf, &h);
         h->x0++;
@@ -76,7 +76,7 @@ void *fn_8009799c(void *o) {
             p->x4 = 0;
         }
         sda_m72d4 = p;
-        fn_802cd314(buf, "DATA\\CHR_MDLS\\STONE\\STONE");
+        strcpy(buf, "DATA\\CHR_MDLS\\STONE\\STONE");
         q = nw(0xc);
         if (q != 0) {
             q->x0 = 0;

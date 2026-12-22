@@ -160,7 +160,7 @@ static inline void Rel(M *m, O *o) {
     m->x1c--;
 }
 extern "C" {
-void fn_801b744c(void *, O *);
+void fn(void *, O *);
 void fn_801b75b4(void *, O *, int);
 }
 extern "C" void fn_801b2d58(M *m) {
@@ -176,7 +176,7 @@ extern "C" void fn_801b2d58(M *m) {
         st = o->x68;
         if (Is34(st)) {
             Rel(m, o);
-            fn_801b744c(m->x58, o);
+            fn(m->x58, o);
         } else if (st == 5) {
             Rel(m, o);
             fn_801b75b4(m->x6c, o, 0);

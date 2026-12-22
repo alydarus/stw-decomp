@@ -7,7 +7,7 @@ typedef struct { char p[0x28c]; P28 *x28c; } P;
 typedef struct { char p[0xe0]; char xe0[0x188 - 0xe0]; P *x188; char p18c[0x194 - 0x18c]; int x194; float x198, x19c, x1a0, x1a4; int x1a8; int x1ac; F8 f1b0; char p1b1[0x234 - 0x1b1]; F8 f234; char p235[0x30c - 0x235]; F8 f30c; } A;
 typedef struct { F8 f0; char p1[3]; A *x4; } O;
 extern void fn_8007b3ec(char *);
-extern void fn_800abb38(char *, char *);
+extern void FUN_800abb38(char *, char *);
 static inline void setA(A *a, int id, float len, float sp, u8 loop) {
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
     a->x1ac = id;
@@ -22,7 +22,7 @@ static inline void setA(A *a, int id, float len, float sp, u8 loop) {
         t = 0.05f * (float)a->x1a8;
         a->x1a4 = t - a->x1a0;
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 void fn_800b3298(O *o, u8 flag) {
     A *a;

@@ -10,10 +10,11 @@ typedef struct { u8 r, g, b; } RGB;
 typedef struct { u8 r, g, b, a; } RGBA;
 typedef struct { Mtx m; f32 pad[4]; } M64;
 typedef struct { u8 pad0[4]; int w4; u8 pad8[0x624 - 8]; u8 map[0x23]; } Q;
-typedef struct { char pad[0x14]; char x14[0x188 - 0x14]; Q *q; M64 *mats; } E;
+/* a Character (include/include/w6_types.h): position at +0x14, skeleton and bone matrices at +0x188/+0x18c */
+typedef struct { char pad[0x14]; V4 pos; char p24[0x188 - 0x24]; Q *skeleton; M64 *bone_matrices; } E;
 extern Mtx D_803e2f14;
 extern unsigned D_804575a0[];
-extern char D_803849c8[];
+#include "match/camera.h"
 extern void *sda_m6a54;
 extern const RGB sda2_m3c30;
 extern const RGBA sda2_m3c2c;
@@ -30,7 +31,7 @@ static inline Mtx *getm(E *o, Q *q, int j) {
         u8 idx = sj;
         if (sj < 0x23) idx = q->map[sj];
         if (idx >= q->w4) idx = q->map[0];
-        m = &o->mats[idx].m;
+        m = &o->bone_matrices[idx].m;
     }
     return m;
 }
@@ -45,7 +46,7 @@ static inline f32 mag2(const V4 *v) {
 static inline void trig(const V3 *p, RGB *c) {
     if (D_804575a0[0] == 0) {
         V4 d;
-        V3 *k = (V3 *)(D_803849c8 + 0x1c);
+        const CameraEye *k = &D_803849c8.eye;
         V4 *pd = &d;
         set3(pd, p->x - k->x, p->y - k->y, p->z - k->z);
         if (!(mag2(pd) < 1600.0f)) return;
@@ -53,8 +54,8 @@ static inline void trig(const V3 *p, RGB *c) {
     fn_80197884(sda_m6a54, p, c);
 }
 int fn_802229f4(char *o, E *e) {
-    if (fn_801ab124(o, e->x14)) {
-        Q *q = e->q;
+    if (fn_801ab124(o, &e->pos)) {
+        Q *q = e->skeleton;
         RGB c;
         RGBA w;
         V3 pos;

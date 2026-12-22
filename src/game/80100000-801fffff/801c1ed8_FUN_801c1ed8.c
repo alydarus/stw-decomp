@@ -1,24 +1,11 @@
-/* FUN_801c1ed8 @ 801c1ed8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * 801c0a20 validates the entity at +0x58. 801c0bc8 updates 64 particles and 801c1f6c destroys the 0x20-byte array at +0x1a8. */
+/* FUN_801c1ed8 @ 801c1ed8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct {
-    char storage[0x20];
-} Particle;
-
-typedef struct {
-    char pad[0x58];
-    void *entity;
-    char gap[0x1a8 - 0x5c];
-    Particle particles[64];
-} Item;
-
 extern char D_801C1F68[];
-extern char D_801C1F2C[];
-void fn_802c3060(void *, void *, void *, u32, u32);
+extern char fn_801c1f2c[];
+M2C_UNK __construct_array(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-Item *fn_801c1ed8(Item *item) {
-    item->entity = NULL;
-    fn_802c3060(item->particles, D_801C1F68, D_801C1F2C, sizeof(Particle), 64);
-    return item;
+char *fn_801c1ed8(char *arg0) {
+    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    __construct_array(arg0 + 0x1A8, ((s32)D_801C1F68), ((s32)fn_801c1f2c), 0x20, 0x40);
+    return arg0;
 }

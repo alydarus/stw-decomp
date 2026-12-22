@@ -7,13 +7,13 @@ typedef struct { char p[0x10]; V3 v; char q[4]; } E;
 typedef struct { char p[0x20]; E *e; u32 n; u32 p28; u32 i; float t; } O;
 void fn_8017140c(O *o, V4 *out) {
     if (o->i == o->n - 1) {
-        V3 *c = (V3 *)((char *)o->e + o->i * 32 + 0x10);
+        V3 *c = &o->e[o->i].v;
         float y = c->y, z = c->z, x = c->x;
         float w;
         out->x = x; out->y = y; out->z = z; out->w = w;
     } else {
         E *c = &o->e[o->i];
-        V3 *d = (V3 *)((char *)o->e + (o->i + 1) * 32 + 0x10);
+        V3 *d = &o->e[o->i + 1].v;
         float a, cx, b, cy, e, cz, w, t;
         cx = c->v.x;
         a = d->x;

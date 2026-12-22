@@ -20,7 +20,7 @@ struct Actor {
 };
 struct ActorList { char p0[8]; Actor *actor; char pc[4]; u32 count; Actor &operator[](u32 i) { return actor[i]; } };
 struct Clock { f32 x0, step, x8, scale, real; };
-extern "C" { extern Clock D_80360434; void fn_80040bec(Actor *); }
+extern "C" { extern Clock D_80360434; void FUN_80040bec(Actor *); }
 static inline u8 Slow(const Unit *u) { if (u->x1.b1 || u->slow > 0.0f) return 1; return 0; }
 extern "C" void fn_8005cc1c(ActorList *o) {
     u32 i;
@@ -28,12 +28,12 @@ extern "C" void fn_8005cc1c(ActorList *o) {
     if (Slow(o->actor->unit)) { slow = 1; D_80360434.step = D_80360434.real; }
     i = 0;
     (*o)[i].Save();
-    fn_80040bec(&(*o)[i]);
+    FUN_80040bec(&(*o)[i]);
     i++;
     if (slow) D_80360434.step = D_80360434.real * D_80360434.scale;
     for (; i < o->count; i++) {
         if ((*o)[i].x233.b0 || (*o)[i].x233.b3) continue;
         (*o)[i].Save();
-        fn_80040bec(&(*o)[i]);
+        FUN_80040bec(&(*o)[i]);
     }
 }

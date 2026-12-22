@@ -59,7 +59,7 @@ extern "C" char D_8031bb94[];
 extern "C" float fn_80206100(R *);
 extern "C" void fn_800495f0(E *, int);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 typedef struct { BA b; } OB;
 static inline void init(O *o, E *a, int z, int one) {
     o->xc = D_80311958;
@@ -124,6 +124,6 @@ extern "C" O *fn_800a6bd4(O *o, E *e, Y *y, f32 f) {
         f32 m = 0.05000000074505806f * (f32)e->x1a8;
         e->x1a4 = m - e->x1a0;
     }
-    fn_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->xe0, e->xe0);
     return o;
 }

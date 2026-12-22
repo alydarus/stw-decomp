@@ -11,7 +11,7 @@ extern "C" char D_80358f58[];
 extern "C" char D_803c6124[];
 extern "C" void fn_8004423c(Unit *, O *, int, char *, f32);
 extern "C" void fn_8005be24(void *, Unit *);
-extern "C" void fn_8008e874(O *, int, f32 *);
+extern "C" void FUN_8008e874(O *, int, f32 *);
 extern "C" void fn_8018a4c8(void *, Unit *, int);
 extern "C" char D_803a912c[];
 extern "C" void fn_8015bcbc(void *, Unit *);
@@ -22,7 +22,7 @@ extern "C" void fn_80097f64(O *o, Unit *u) {
         o->xf58 = 0;
     }
     o->xf58 = u;
-    fn_8008e874(o, o->xf44, at);
+    FUN_8008e874(o, o->xf44, at);
     fn_8004423c(u, o, o->xf44, o->x40, at[0]);
     if (o->xf48) {
         fn_8018a4c8(D_803c6124, u, o->xf48);

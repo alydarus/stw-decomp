@@ -1,8 +1,8 @@
 /* FUN_80027f74 @ 80027f74  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Rage_is_active: all 24 direct GC calls to 0x801ee234 test bits 0..7 of the result; Xbox 0x724c7 tests AL.
- * Rng_int: GC 0x8020612c forwards the seed and bound to 0x8007c1dc, which updates *r3 and returns the signed quotient in r3.
- * WeaponVolume_world_points: GC 0x80028060 passes owner+0x5f4; 0x8005ab20 loads the word from the same receiver before forwarding it at 0x8005ab28.
- * Activities_StartAresAct184: GC 0x8001fc50 saves incoming r4, 0x8001fc84 restores it into r5, and 0x80029944 reads +6 from that object.
+ * fn_801ee234: all 24 direct GC calls to 0x801ee234 test bits 0..7 of the result; Xbox 0x724c7 tests AL.
+ * fn_80206120: GC 0x8020612c forwards the seed and bound to 0x8007c1dc, which updates *r3 and returns the signed quotient in r3.
+ * fn_8005ab3c: GC 0x80028060 passes owner+0x5f4; 0x8005ab20 loads the word from the same receiver before forwarding it at 0x8005ab28.
+ * fn_8001fc3c: GC 0x8001fc50 saves incoming r4, 0x8001fc84 restores it into r5, and 0x80029944 reads +6 from that object.
  * fn_8007b3ec: GC 0x800281f4 passes owner+0xe0; 0x8007b3ec reads +0xb8 from that animation object.
  * FUN_800abb38: GC 0x800abb48 saves r3, 0x800abb4c reads +0xcc from r4, and 0x800abb64 defines r5 before use.
  * Xbox 0x7249a and 0x725b7 call the bone lookup and animation start. GC 0x80028028..0x8002803c uses signed and unsigned forms of the bone index.
@@ -10,10 +10,10 @@
  * GC 0x8002827c..0x80028284 rounds the product to single precision before the subtraction.
  * GC 0x800283c0..0x800283f0 materializes the flag before testing it. The owner is held across 0x80028358..0x80028360 and 0x8002837c..0x800283a4.
  * Xbox 0x72655, 0x7266c and 0x72681 subtract the three distance vectors; 0x1ad550 returns x*x + z*z.
- * fabsf_ptr: GC 0x80027fa8 passes the address of +0x20, and 0x80012ad0 reads the float through r3.
+ * fn_80012ad0: GC 0x80027fa8 passes the address of +0x20, and 0x80012ad0 reads the float through r3.
  * fn_80029604: GC 0x80027fc0..0x80027fd4 passes the activity and comparison result; 0x80029658 tests its low byte.
  * fn_8002312c: GC 0x80027fdc passes the activity and 0x8002315c reads its owner at +4.
- * atan2: GC 0x800280c8..0x800280d0 passes dx and dz; 0x802d1eac forwards them to 0x802cf290, which saves f2/f1 as doubles.
+ * fn_802d1ea0: GC 0x800280c8..0x800280d0 passes dx and dz; 0x802d1eac forwards them to 0x802cf290, which saves f2/f1 as doubles.
  * fn_8015e46c: GC 0x80028464..0x8002846c supplies sound 0x2e and type -1; 0x8015e4a8 reads the default type from the owner.
  * clr_set: GC 0x800287a4 passes the activity; 0x800288f0 reads its target at +0x18.
  * GC 0x80028484..0x800284a8 holds one target pointer for three flag stores; Xbox 0x725d3/0x725da holds the owner across the flag and angle stores.
@@ -56,17 +56,17 @@ extern "C" {
 extern M44 D_8034de30;
 extern int D_80351b98[];
 extern u32 D_80479650;
-f32 fabsf_ptr(f32 *p);
+f32 fn_80012ad0(f32 *p);
 void fn_80029604(A *s, u8 rev);
 void fn_8002312c(A *s);
-void WeaponVolume_world_points(void *a0, int kind, V3 *out, const f32 *m);
-u8 Rage_is_active(char *p);
-double atan2(double, double);
-s32 Rng_int(u32 *seed, s32 n);
+void fn_8005ab3c(void *a0, int kind, V3 *out, const f32 *m);
+u8 fn_801ee234(char *p);
+double fn_802d1ea0(double, double);
+s32 fn_80206120(u32 *seed, s32 n);
 void fn_8007b3ec(N *p);
 void FUN_800abb38(N *p, N *q);
 void fn_8015e46c(O *o, u32 snd0, int type);
-void Activities_StartAresAct184(S24c *t, O *p1, int p2, int p3);
+void fn_8001fc3c(S24c *t, O *p1, int p2, int p3);
 void clr_set(A *p);
 }
 
@@ -99,7 +99,7 @@ extern "C" void FUN_80027f74(A *s)
 {
     E *e = s->x4->xe0.xa8->xc[s->x4->xe0.xcc];
     V3 v[4];
-    if (fabsf_ptr(&e->x20) > 0.1f) {
+    if (fn_80012ad0(&e->x20) > 0.1f) {
         fn_80029604(s, e->x20 < 0.0f);
     } else {
         fn_8002312c(s);
@@ -109,23 +109,23 @@ extern "C" void FUN_80027f74(A *s)
     }
     {
         int k = e->x3c;
-        WeaponVolume_world_points(&s->x4->x5f4, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
+        fn_8005ab3c(&s->x4->x5f4, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
     }
-    if (s->x18->xc0 && Rage_is_active(s->x18->xc0)) {
+    if (s->x18->xc0 && fn_801ee234(s->x18->xc0)) {
         f32 a;
         s->x4->x30c.b0 = 1;
         s->x4->x30c.b1 = 0;
         {
             V3 d = s->x18->x14 - s->x4->x14;
-            a = atan2(d.x, d.z);
+            a = fn_802d1ea0(d.x, d.z);
         }
         {
             f32 d = wrap(s->x4->x50 - a, 6.2831855f);
-            if (fabsf_ptr(&d) > 1.5707964f) {
+            if (fn_80012ad0(&d) > 1.5707964f) {
                 a = wrap(3.1415927f + a, 6.2831855f);
-                fn_x64980(s->x4, Rng_int(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
+                fn_x64980(s->x4, fn_80206120(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
             } else {
-                fn_x64980(s->x4, Rng_int(&D_80479650, 2) + 0x88, 0.0f, 1.0f, 2);
+                fn_x64980(s->x4, fn_80206120(&D_80479650, 2) + 0x88, 0.0f, 1.0f, 2);
             }
         }
         {
@@ -186,7 +186,7 @@ extern "C" void FUN_80027f74(A *s)
                         u = 0;
                         break;
                     }
-                    Activities_StartAresAct184(&s->x18->x24c, s->x4, 1, u);
+                    fn_8001fc3c(&s->x18->x24c, s->x4, 1, u);
                     s->x5c = s->x18->x34c;
                     {
                         if (s->x4->xe0.xcc == 0x44) {

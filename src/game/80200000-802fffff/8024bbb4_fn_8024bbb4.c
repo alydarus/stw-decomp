@@ -20,7 +20,7 @@ typedef struct Ch {
     char p30d[0x310 - 0x30d];
     BattleStats *stats;
     char p314[0x31a - 0x314];
-    s16 x31a;
+    s16 hp;
     char p31c[0x5f4 - 0x31c];
     int state;
     char p5f8[0x5fd - 0x5f8];
@@ -84,12 +84,12 @@ void fn_8024bbb4(Ctl *o)
     } else {
         if (!(o->charge_state.charge > 0.0f)) {
             r = 1;
-            if (o->limit <= o->owner->x31a && m->x134 == 6) r = 0;
+            if (o->limit <= o->owner->hp && m->x134 == 6) r = 0;
             ok = r;
         } else {
             p = o->owner;
-            if (p->char_type == 0x33) o->limit = p->x31a - 300;
-            else o->limit = (f32)p->x31a - (f32)p->stats->max_health * 0.1f;
+            if (p->char_type == 0x33) o->limit = p->hp - 300;
+            else o->limit = (f32)p->hp - (f32)p->stats->max_health * 0.1f;
         }
         p = o->owner;
         if (p->activity.id == 0xc2) {

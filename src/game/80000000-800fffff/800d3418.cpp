@@ -15,7 +15,7 @@ extern "C" G D_8035b330;
 extern "C" H D_80361bf8;
 extern "C" void fn_80159cc4(int);
 extern "C" void fn_800765fc(H *, int, int);
-extern "C" int fn_80077eb8(int, int, V4 *, T *, int *, int, int, float, float);
+extern "C" int FUN_80077eb8(int, int, V4 *, T *, int *, int, int, float, float);
 extern "C" void fn_800d3418(O *o);
 void fn_800d3418(O *o) {
     int u;
@@ -35,5 +35,5 @@ void fn_800d3418(O *o) {
     p.y = o->x8;
     p.z = o->xc;
     p.x = p.x + (float)(o->v8() >> 1);
-    o->x28 = fn_80077eb8(D_80361bf8.xc, o->x24[*o->x30], &p, &t, &u, 0, 2, 16.0f, 0.0f);
+    o->x28 = FUN_80077eb8(D_80361bf8.xc, o->x24[*o->x30], &p, &t, &u, 0, 2, 16.0f, 0.0f);
 }

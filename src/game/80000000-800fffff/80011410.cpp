@@ -44,14 +44,14 @@ inline static f32 My_sqrtf(f32 x)
         return x;
     }
 }
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
     V4 operator*(f32 k) const { return V4(x * k, y * k, z * k, w); }
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
     V4 operator+(const V4 &b) const { return V4(x + b.x, y + b.y, z + b.z, b.w); }
-    void rotY(f32 a) { f32 c, s, t; t = x; c = fn_802d17a8(a); s = fn_802d1d10(a); x = x * c + z * s; z = t * -s + z * c; }
+    void rotY(f32 a) { f32 c, s, t; t = x; c = cos(a); s = sin(a); x = x * c + z * s; z = t * -s + z * c; }
     void set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 typedef struct F8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } F8;
 typedef struct Anim {
@@ -116,15 +116,15 @@ extern "C" void fn_800a0798(void *, int, int);
 extern "C" void fn_801be0c4(void *, Ch *, f32);
 extern "C" void fn_8015e46c(Ch *, int, int);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_800a040c(void *, V4 *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
     *ox = x * s + z * c;
     *oz = x * -c + z * s;
 }
-static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = fn_802d17a8(a); f32 c = fn_802d1d10(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
+static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
 static inline Anim *anim(Ch *c) { return c->x188->a[c->x1ac]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
 static inline void setanim(Ch *c, int id, int loop) {
@@ -139,7 +139,7 @@ static inline void setanim(Ch *c, int id, int loop) {
         c->x1a8 = c->x194 + 2;
         c->x1a4 = f2t(c->x1a8) - c->x1a0;
     }
-    fn_800abb38(c->xe0, c->xe0);
+    FUN_800abb38(c->xe0, c->xe0);
 }
 Leap::Leap(Ch *c, Ch *t, u8 dir_, f32 ang) : Activity(c, 30) {
     has = 0;
@@ -173,13 +173,13 @@ Leap::Leap(Ch *c, Ch *t, u8 dir_, f32 ang) : Activity(c, 30) {
         x34 = ((f32)(ang * d2) - 2.5f) / dur;
         c->vel = V4(0.0f, 0.0f, 0.0f, ww);
         if (dir) {
-            sn = fn_802d17a8(ang);
-            cs = fn_802d1d10(ang);
+            sn = cos(ang);
+            cs = sin(ang);
             rot(&rx, &rz, dx, dz, sn, cs);
         } else {
             ang = -ang;
-            sn = fn_802d17a8(ang);
-            cs = fn_802d1d10(ang);
+            sn = cos(ang);
+            cs = sin(ang);
             rot(&rx, &rz, dx, dz, sn, cs);
         }
         dst = tgt + V4(rx, dy, rz, ww);

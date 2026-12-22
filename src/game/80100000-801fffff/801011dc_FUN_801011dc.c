@@ -1,7 +1,9 @@
 /* FUN_801011dc @ 801011dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_801011dc(void *arg0, s8 arg1, s8 arg2, s8 arg3) {
-    M2C_FIELD(arg0, s8 *, 2) = arg1;
-    M2C_FIELD(arg0, s8 *, 1) = arg2;
-    M2C_FIELD(arg0, s8 *, 0) = arg3;
+#include "match/color_bgra.h"
+/* colour from (r, g, b), alpha left as it is; see color_bgra.h */
+void fn_801011dc(ColorBGRA *c, s8 r, s8 g, s8 b) {
+    c->r = r;
+    c->g = g;
+    c->b = b;
 }

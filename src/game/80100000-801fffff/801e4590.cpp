@@ -11,7 +11,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef void (*Handler)();
-extern void f20(), f40(), f60(), f80();
+extern "C" void fn_801e5490(), fn_801e54b0(), fn_801e54d0(), fn_801e54f0();    /* the four handlers stored below */
 extern "C" float fn_80206100(void *);
 extern int sda_m6630;
 struct Range {
@@ -30,7 +30,7 @@ struct X188 { char p[0x1a4]; X1a4 *x1a4; };
 struct X310 { char p[0x52]; short h52; };
 struct Unit { char p0[0xc0]; Xc0 *xc0; char pc4[0xc4]; X188 *x188; char p18c[0x184]; X310 *x310; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
-struct M { Handler x8; int xc; Handler x10, x14, x18; int x1c; M() { x8 = f80; xc = 0; x10 = f60; x14 = f40; x18 = f20; x1c = 0x13; } };
+struct M { Handler x8; int xc; Handler x10, x14, x18; int x1c; M() { x8 = fn_801e54f0; xc = 0; x10 = fn_801e54d0; x14 = fn_801e54b0; x18 = fn_801e5490; x1c = 0x13; } };
 struct B_8031ccf0 : A_8031cd00, M {
     int x20;
     int x24;
