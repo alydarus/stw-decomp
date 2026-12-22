@@ -4,15 +4,15 @@
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; V3 x28; char p34[4]; float x38; float x3c; V3 x40; } O;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern float fn_80147d30(float x, float k);
 extern float fn_801f4078(O *o, const V3 *p);
 static inline void rotY(V3 *v, float a) {
     float c, s, x;
     x = v->x;
-    c = (float)fn_802d17a8(a);
-    s = (float)fn_802d1d10(a);
+    c = (float)cos(a);
+    s = (float)sin(a);
     v->x = v->x * c + v->z * s;
     v->z = x * -s + v->z * c;
 }
@@ -29,13 +29,13 @@ void fn_801f3f10(float t, O *o, const V3 *p, V4 *out) {
     fn_80147d30(t, 5.0f);
     a = fn_801f4078(o, p);
     x = o->x40.x;
-    c = (float)fn_802d17a8(a);
-    s = (float)fn_802d1d10(a);
+    c = (float)cos(a);
+    s = (float)sin(a);
     o->x40.x = o->x40.x * c + o->x40.z * s;
     o->x40.z = x * -s + o->x40.z * c;
     x = o->x28.x;
-    c = (float)fn_802d17a8(a);
-    s = (float)fn_802d1d10(a);
+    c = (float)cos(a);
+    s = (float)sin(a);
     o->x28.x = o->x28.x * c + o->x28.z * s;
     o->x28.z = x * -s + o->x28.z * c;
     set3(d, o->x28.x * o->x38, o->x28.y * o->x38, o->x28.z * o->x38);

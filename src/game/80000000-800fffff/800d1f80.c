@@ -6,13 +6,13 @@ extern char D_80361bf8[];
 extern unsigned sda_m7118;
 extern float sda2_m68d0;
 extern float fn_80076944(void *, int, float, int);
-extern void fn_802c3318(float);
+extern void __cvt_fp2unsigned(float);
 void fn_800d1f80(O *o) {
     if (o->b14 != 0) {
         float r = fn_80076944(D_80361bf8, o->x18, sda2_m68d0, 0);
         float c = (float)(sda_m7118 * 2);
-        fn_802c3318(c + r);
+        __cvt_fp2unsigned(c + r);
     } else {
-        fn_802c3318(fn_80076944(D_80361bf8, o->x18, sda2_m68d0, 0));
+        __cvt_fp2unsigned(fn_80076944(D_80361bf8, o->x18, sda2_m68d0, 0));
     }
 }

@@ -2,4 +2,4 @@
 //CPP
 struct Sub { Sub(); ~Sub(); };
 int g(int, Sub *, int);
-int fn_801005f4(int a, char *unused, int c) { Sub s; return g(a, &s, c); }
+extern "C" int fn_801005f4(int a, char *unused, int c) { Sub s; return g(a, &s, c); }

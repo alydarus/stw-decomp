@@ -40,7 +40,7 @@ struct O {
     F8 f28;
 };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" double fn_802d1ea0(double, double);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0)
@@ -59,7 +59,7 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
             a->x1a4 = d - a->x1a0;
         }
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 extern "C" void fn_801eafac(O *o) {
     o->f0.a1 = 1;

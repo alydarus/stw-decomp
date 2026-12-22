@@ -24,7 +24,7 @@ static inline void rot(float *row1, float *row2, float s, float c) {
         row2[j] = a * c + s * row2[j];
     }
 }
-void fn_80211b40(O *o, const V4 &q, float f) {
+extern "C" void fn_80211b40(O *o, const V4 &q, float f) {
     o->x18 = f;
     o->v = q;
     o->x1c = 1.0f;

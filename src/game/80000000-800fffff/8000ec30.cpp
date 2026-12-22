@@ -24,7 +24,7 @@ char p[0x2a];
 u8 x2a;
 };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void *fn_8005650c(struct Own *);
 extern "C" void fn_80056324(struct Own *);
 extern "C" G8 *fn_8005cf7c(void *);
@@ -86,7 +86,7 @@ u8 s1 : 1;
         x1a8 = x194 + 2;
         f32 tt = 0.05f * (f32)x1a8;
         x1a4 = tt - x1a0;
-        fn_800abb38(xe0, xe0);
+        FUN_800abb38(xe0, xe0);
     }
 };
 enum Id { ID_A = 0x1b, ID_B = 0x1c };

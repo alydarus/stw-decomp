@@ -9,10 +9,10 @@
    sinf / cosf are wrappers as in other exact files; RotY is a method of its own in the Xbox build (0x1ada20). */
 typedef unsigned char u8;
 typedef float f32;
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
-static inline f32 sinf(f32 a) { return fn_802d1d10(a); }
-static inline f32 cosf(f32 a) { return fn_802d17a8(a); }
+extern "C" double cos(double);
+extern "C" double sin(double);
+static inline f32 sinf(f32 a) { return sin(a); }
+static inline f32 cosf(f32 a) { return cos(a); }
 struct V4 {
     f32 x, y, z, w;
     V4() {}
