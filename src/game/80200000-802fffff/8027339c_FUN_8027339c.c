@@ -1,22 +1,21 @@
-/* FUN_8027339c @ 8027339c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * The first word is the block 802731e8 allocates in gc_morph_targets.cpp and loads from the .gmm file; it is freed
- * here. 802731e8 also writes +8. */
+/* FUN_8027339c @ 8027339c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8027339c {
+    u32 x0;
+    char x4[0x4];
+    s32 x8;
+} S8027339c;
+s32 fn_80268d78(s32);
+M2C_UNK fn_802736cc(char *);
 
-typedef struct MorphTargets {
-    void *x0;
-    int x4;
-    u32 x8;
-} MorphTargets;
+void fn_8027339c(S8027339c *arg0) {
+    u32 temp_r3;
 
-void fn_80268d78(void *ptr);
-M2C_UNK fn_802736cc(int *);
-
-void fn_8027339c(MorphTargets *morph) {
-    morph->x8 = 0;
-    if (morph->x0 != NULL) {
-        fn_80268d78(morph->x0);
-        morph->x0 = NULL;
+    arg0->x8 = 0;
+    temp_r3 = arg0->x0;
+    if (temp_r3 != 0U) {
+        fn_80268d78((s32) temp_r3);
+        arg0->x0 = 0U;
     }
-    fn_802736cc(&morph->x4);
+    fn_802736cc(arg0->x4);
 }

@@ -6,7 +6,7 @@
    __construct_array / __destroy_arr with them (800789c4 / 80078928 in this unit).
    Read-only pointers for pos, box and col: GC 800c9694..800c96a4 passes addresses and 800ec3b4 passes
    the existing field at +0x20 directly as box. Xbox 0x186dba..ce, 0x186e0c..12 dereferences all three.
-   FUN_8007774c writes the three result words at 800777f8..80077804. Its low byte is tested at 800782d8.
+   fn_8007774c writes the three result words at 800777f8..80077804. Its low byte is tested at 800782d8.
    Q uses the layout of fn_80076f84 (GC 800777cc..ec uses the stride, first word and halfword at +6).
    The pool index is used directly (80077f34..54, Xbox 0x186dae..c0). The width divisor has no zero check
    (80078184/80078270, Xbox 0x18763f).
@@ -112,7 +112,7 @@ extern "C" {
 extern W *sda_m7504;
 void *memcpy(void *dst, const void *src, unsigned long n);
 char *fn_800784e8(O *o, char *s, u32 maxw, u32 *len, f32 scale);
-u8 FUN_8007774c(O *o, char *buf, V4 *at, E_800789c4 *res, f32 scale, f32 f2);
+u8 fn_8007774c(O *o, char *buf, V4 *at, E_800789c4 *res, f32 scale, f32 f2);
 void FUN_800d1948(void *p, int id);
 }
 
@@ -140,7 +140,7 @@ extern "C" int FUN_80077eb8(O *o, char *s, const V4 *pos, const S2 *box, const C
             at.y = y;
             o->x187700(buf, &at, box, scale, mode);
             E_800789c4 res;
-            if (FUN_8007774c(o, buf, &at, &res, scale, f2)) {
+            if (fn_8007774c(o, buf, &at, &res, scale, f2)) {
                 r.xc += res.x8;
                 E_800789c4 &e = r.x14[r.x8++];
                 e.x0 = res.x0;

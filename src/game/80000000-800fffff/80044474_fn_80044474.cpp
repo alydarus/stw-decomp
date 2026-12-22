@@ -310,12 +310,12 @@ void fn_8004639c(Character *c, u32 type);
 void fn_8004632c(Character *c, u32 type);
 void fn_8005686c(PlayerProgress *p, Character *c);
 void fn_80056118(Character *c);
-void fn_80045c2c(Character *c, const void *saved);
+void FUN_80045c2c(Character *c, const void *saved);
 int fn_8028d568(u32 id);
 void fn_80056358(Character *c);
 void fn_80056090(Character *c, int weapon);
 void fn_80048ac4(Character *c, int group);
-void fn_801d8fa4(CharacterOrderState *o, int i, int kind, int value);
+void arr_801d8fa4(CharacterOrderState *o, int i, int kind, int value);
 void fn_80045e44(Character *c, const V4 *p, bool f);
 void fn_800470c0(Character *c);
 }
@@ -599,7 +599,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         fn_801ed9a8(power);
         if (!full_rage) fn_801edaa0(power);
     }
-    if (saved) fn_80045c2c(this, saved);
+    if (saved) FUN_80045c2c(this, saved);
     if (char_type == CT_THE_SPARTAN) {
         if (D_804575a0.cur) {
             f234.f02 = 1;
@@ -630,7 +630,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         break;
     }
     if (reaction_table) {
-        for (s8 i = 0; i < 6; i++) fn_801d8fa4(reaction_table, i, data->reaction_kind[i], data->reaction_value[i]);
+        for (s8 i = 0; i < 6; i++) arr_801d8fa4(reaction_table, i, data->reaction_kind[i], data->reaction_value[i]);
     }
     set_order(x558, 1);
     if (!f234.f10) fn_80045e44(this, &at, !f234.f80);

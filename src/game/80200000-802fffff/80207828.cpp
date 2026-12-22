@@ -51,13 +51,13 @@ struct Fighter {
     char pc8[0x22c - 0xc8];
     float x22c;
     char p230[0x233 - 0x230];
-    Bits x233;
-    Bits x234;
+    Bits flags233;
+    Bits flags234;
     char p235;
-    Bits x236;
+    Bits flags236;
     char p237[0x239 - 0x237];
-    Bits x239;
-    Bits x23a;
+    Bits flags239;
+    Bits flags23a;
     char p23b[0x24c - 0x23b];
     Activity activity;
     char p258[0x310 - 0x258];
@@ -155,11 +155,11 @@ void fn_80207828(Knockdown *k) {
     s8 state = k->state;
     if (state != Dead) {
         f = k->fighter;
-        if (f->x236.b0 || f->x239.b6 || k->x54.b5) {
-            if (state == Rising && f->activity.kind != 0x4a && !k->x54.b5) f->x233.b3 = 0;
+        if (f->flags236.b0 || f->flags239.b6 || k->x54.b5) {
+            if (state == Rising && f->activity.kind != 0x4a && !k->x54.b5) f->flags233.b3 = 0;
             k->state = Dead;
             k->fighter->health = 0;
-            k->fighter->x23a.b0 = 0;
+            k->fighter->flags23a.b0 = 0;
             fn_8004669c(k->fighter, k->fighter->LastAttacker());
             if (k->x54.b5) fn_80046ad0(k->fighter);
             fn_800a0f10(k->fighter->target);
@@ -184,10 +184,10 @@ void fn_80207828(Knockdown *k) {
     } else {
         fn_80206254(k);
         f = k->fighter;
-        if (f->x233.b3 && f->grabbed && !k->x54.b6) fn_8004b000(f, 0);
+        if (f->flags233.b3 && f->grabbed && !k->x54.b6) fn_8004b000(f, 0);
         return;
     }
-    if (f->x23a.b6) {
+    if (f->flags23a.b6) {
         k->time = 5.0f;
         return;
     }
@@ -195,7 +195,7 @@ void fn_80207828(Knockdown *k) {
         k->state = Fall;
         f = k->fighter;
         if (!IsBusy(f->activity.kind)) {
-            if (f->x234.b0) {
+            if (f->flags234.b0) {
                 f->activity.Release();
                 fn_80020ddc(&k->fighter->activity, &k->fighter->Home());
             } else {
@@ -205,10 +205,10 @@ void fn_80207828(Knockdown *k) {
         }
     }
     f = k->fighter;
-    if (f->x233.b3) {
+    if (f->flags233.b3) {
         k->state = Lying;
-        k->fighter->x236.b2 = 0;
-    } else if (f->x234.b0) {
+        k->fighter->flags236.b2 = 0;
+    } else if (f->flags234.b0) {
         k->state = Fall;
     }
     switch (k->state) {
@@ -217,12 +217,12 @@ void fn_80207828(Knockdown *k) {
         k->state = Falling;
     case Falling:
         k->time += D_80360434[1];
-        if (k->fighter->x234.b0) break;
+        if (k->fighter->flags234.b0) break;
         k->state = Landed;
         fn_80046410(k->fighter);
-        k->fighter->x234.b1 = 1;
+        k->fighter->flags234.b1 = 1;
     case Landed:
-        k->fighter->x236.b2 = 0;
+        k->fighter->flags236.b2 = 0;
         if (k->fighter->activity.kind != 0xcd && !IsBusy(k->fighter->activity.kind)) {
             k->state = Finish;
             break;
@@ -230,11 +230,11 @@ void fn_80207828(Knockdown *k) {
     case Lying:
         k->time += D_80360434[1];
         f = k->fighter;
-        if (f->x233.b3 || f->activity.kind == 0xcd || k->time > 8.0f) {
+        if (f->flags233.b3 || f->activity.kind == 0xcd || k->time > 8.0f) {
             f->activity.Release();
             fn_800215c0(&k->fighter->activity);
             k->state = Rising;
-            k->fighter->x233.b3 = 0;
+            k->fighter->flags233.b3 = 0;
             if (k->time > 3.0f) k->time = 3.0f;
             else k->time = 0.0f;
         } else if (!IsBusy(f->activity.kind)) {
@@ -261,13 +261,13 @@ void fn_80207828(Knockdown *k) {
         f = k->fighter;
         Activity *a = &f->activity;
         if (a->kind != 0x49) {
-            f->x23a.b1 = 0;
+            f->flags23a.b1 = 0;
             StartNext(k);
             k->state = Finished;
         } else if (a->x0.b2 || a->x0.b1) {
             fn_8001e79c(a, -1);
-            k->fighter->x234.b1 = 0;
-            k->fighter->x23a.b1 = 0;
+            k->fighter->flags234.b1 = 0;
+            k->fighter->flags23a.b1 = 0;
             StartNext(k);
             k->state = Finished;
         }

@@ -1,6 +1,9 @@
 /* 801546dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801546dc */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 #include "match/ctx.h"
+#include "include/game_enums.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
@@ -24,14 +27,14 @@ typedef struct {
 } R;
 typedef struct {
     char p[0x14];
-    f32 x14, x18, x1c, x20;
+    f32 pos_x, pos_y, pos_z, x20;
     char p24[0xc4 - 0x24];
-    int xc4;
+    int char_type;
     char pc8[0xe0 - 0xc8];
     char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
     struct F8 f1b0;
     char p1b1[0x233 - 0x1b1];
     struct F8 f233;
@@ -45,8 +48,8 @@ typedef struct {
     char p309[3];
     struct F8 f30c;
     char p30d[0x348 - 0x30d];
-    int x348;
-    int x34c;
+    int attack_state;
+    int health_mode;
 } A;
 typedef struct { char p0[6]; u16 x6; } G;
 typedef struct {
@@ -101,35 +104,35 @@ static inline void init(O *o, A *a, int z, int one) {
     a->f236.a6 = one;
     a->f233.a6 = one;
     a->f233.a7 = z;
-    a->x34c = 2;
+    a->health_mode = 2;
 }
 static inline void setState(A *p, int s) {
     if (p->f1b0.a0) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = sda2_m5dc0;
-    p->x19c = sda2_m5db8;
-    p->x194 = (int)(p->x198 / sda2_m5d38);
+    p->anim_id = s;
+    p->anim_time = sda2_m5dc0;
+    p->anim_rate = sda2_m5db8;
+    p->anim_frame = (int)(p->anim_time / sda2_m5d38);
     p->f1b0.a0 = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + 10;
-    { f32 e = sda2_m5d38 * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
+    p->anim_time_prev = p->anim_time;
+    p->anim_frame_end = p->anim_frame + 10;
+    { f32 e = sda2_m5d38 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
     fn_800abb38(p->xe0, p->xe0);
 }
 typedef struct { char p[0x2e4]; s8 x2e4; } RB;
-static inline u8 isA(A *a) { int x = a->xc4; u8 t = 0; if (x == 0x44 || x == 0x27) t = 1; return t; }
-static inline u8 isB(A *a) { int x = a->xc4; u8 t = 0; if (x == 0x43 || x == 0x27) t = 1; return t; }
+static inline u8 isA(A *a) { int x = a->char_type; u8 t = 0; if (x == 0x44 || x == 0x27) t = 1; return t; }
+static inline u8 isB(A *a) { int x = a->char_type; u8 t = 0; if (x == 0x43 || x == 0x27) t = 1; return t; }
 O *fn_801546dc(O *o, A *a, s8 c) {
     init(o, a, 0, 1);
     setState(a, 0x8c);
     o->x10 = c;
     if (!isA(a)) {
         fn_802556a0(D_80448bc0, 1);
-        if (a->xc4 == 1) {
-            fn_8020468c(D_803af484, 0x6b, &a->x14);
+        if (a->char_type == CT_HYDRA) {
+            fn_8020468c(D_803af484, 0x6b, &a->pos_x);
             fn_800494d0(a, 0x44, 0);
-        } else if (a->xc4 == 0x43) {
+        } else if (a->char_type == CT_HYDRA_MOTHERHEAD) {
             fn_800494d0(a, 0x27, 0);
-            fn_8020468c(D_803af484, 0x6c, &a->x14);
+            fn_8020468c(D_803af484, 0x6c, &a->pos_x);
         }
     }
     fn_80048ac4(a, 0x12);
@@ -143,8 +146,8 @@ O *fn_801546dc(O *o, A *a, s8 c) {
         s8 i;
         R *r;
         z = D_803a8a1c.z - sda2_m5d24 * sda_m7e24;
-        x = a->x14;
-        y = a->x18;
+        x = a->pos_x;
+        y = a->pos_y;
         w = a->x20;
         i = o->x10;
         r = fn_80155e18();

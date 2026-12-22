@@ -20,7 +20,7 @@ extern void fn_80150518(struct O *);
 void fn_801503fc(struct O *o) {
     s8 idx = o->b38;
     struct G *g = fn_80155e18();
-    struct E *e = ((struct E **)((char *)g + 0x30c))[idx];
+    struct E *e = g->x30c[idx];
     struct X *x;
     struct P *p;
     e->f54.a2 = 0;

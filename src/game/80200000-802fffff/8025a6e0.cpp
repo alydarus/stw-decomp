@@ -11,9 +11,9 @@ typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a
 typedef struct Owner {
     char p0[0xe0];
     char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end;
     int state;
     F8 f1b0;
     char p1b1[0x236 - 0x1b1];
@@ -40,16 +40,16 @@ static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop)
 {
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
     a->state = s;
-    a->x198 = t;
-    a->x19c = r;
-    a->x194 = (int)(a->x198 / 0.05f);
+    a->anim_time = t;
+    a->anim_rate = r;
+    a->anim_frame = (int)(a->anim_time / 0.05f);
     a->f1b0.a0 = loop;
     if (loop) {
-        a->x1a0 = a->x198;
-        a->x1a8 = a->x194 + 2;
+        a->anim_time_prev = a->anim_time;
+        a->anim_frame_end = a->anim_frame + 2;
         {
-            f32 d = 0.05f * (f32)a->x1a8;
-            a->x1a4 = d - a->x1a0;
+            f32 d = 0.05f * (f32)a->anim_frame_end;
+            a->anim_frame_err = d - a->anim_time_prev;
         }
     }
     fn_800abb38(a->xe0, a->xe0);
@@ -114,7 +114,7 @@ D_8033df90::D_8033df90(Owner *o, u8 c) : Activity(o, 0xc6) {
         setn(sda_m62a8, 0x28);
         x10 = -1;
     } else {
-        play(o, 0xca, p->x198, 1.0f, 1);
+        play(o, 0xca, p->anim_time, 1.0f, 1);
         o->f236.a2 = 1;
         o->f236.a5 = 0;
         x15 = 1;

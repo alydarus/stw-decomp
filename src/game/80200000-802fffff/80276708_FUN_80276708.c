@@ -1,20 +1,15 @@
-/* FUN_80276708 @ 80276708  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * 8027599c constructs a Slot and 802759a0 passes the returned pointer to the copy at 802759a8.
- * 80276744 stores the integer id at +0xc. The copy transfers the same word via f0 at 8027671c and 80276724.
- * See the Slot and Vec4 declarations in 80275820. */
+/* FUN_80276708 @ 80276708  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct Slot {
-    f32 x, y, z;
-    union {
-        s32 id;
-        f32 word;
-    } last;
-} Slot;
-
-void fn_80276708(Slot *dst, const Slot *src) {
-    dst->x = src->x;
-    dst->y = src->y;
-    dst->z = src->z;
-    dst->last.word = src->last.word;
+#include "match/C/ctx_C.h"
+typedef struct S80276708 {
+    f32 x0;
+    f32 x4;
+    f32 x8;
+    f32 xc;
+} S80276708;
+void fn_80276708(S80276708 *arg0, const char *arg1) {
+    arg0->x0 = (f32) M2C_CFIELD(arg1, f32 *, 0);
+    arg0->x4 = (f32) M2C_CFIELD(arg1, f32 *, 4);
+    arg0->x8 = (f32) M2C_CFIELD(arg1, f32 *, 8);
+    arg0->xc = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
 }

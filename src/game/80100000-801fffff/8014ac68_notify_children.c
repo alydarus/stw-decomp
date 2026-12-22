@@ -1,13 +1,14 @@
 /* notify_children @ 8014ac68  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-void fn_8014e3f0(int);
-void fn_8014e954(int);
-void fn_8014ac68(char *p) {
+#include "match/ent_7slots.h"
+void fn_8014e3f0(Ent7Child *);
+void fn_8014e954(Ent7Child *);
+void fn_8014ac68(Ent7Slots *p) {
     s32 i;
-    for (i = 0; (u8)i < *(u8 *)(p + 0x20e); i++) {
-        fn_8014e3f0(*(int *)((int)p + ((u8)i << 2) + 0x30c));
+    for (i = 0; (u8)i < p->x20e; i++) {
+        fn_8014e3f0(p->x30c[(u8)i]);
     }
-    fn_8014e954(*(int *)(p + 0x34c));
-    *(s32 *)(p + 0x38) = 1;
+    fn_8014e954(p->x34c);
+    p->x38 = 1;
 }

@@ -55,7 +55,7 @@ extern void fn_8018109c(C *);
 extern void fn_80181208(Cell *, u32, Cell *, W *);
 extern void fn_802647ec(Obj *);
 extern u8 fn_80264810(Obj *);
-extern int fn_802c3318(f32);
+extern int __cvt_fp2unsigned(f32);
 }
 static inline u8 Valid(const C *c) {
     u8 r;
@@ -109,8 +109,8 @@ static inline void NewArea(W *w, Cell *cl, u32 j, Cell *nb) {
         if (!a->f.b7) {
             u32 ix, iz;
             a->f.b7 = 1;
-            a->x20 = (f32)(u32)(fn_802c3318(cl->g[j].x) - w->x54);
-            a->x24 = (f32)(u32)(fn_802c3318(cl->g[j].y) - w->x58);
+            a->x20 = (f32)(u32)(__cvt_fp2unsigned(cl->g[j].x) - w->x54);
+            a->x24 = (f32)(u32)(__cvt_fp2unsigned(cl->g[j].y) - w->x58);
             a->x1c = 1;
             a->x4 = cl->cnt[j];
             a->x4e = cl->t1[j];
@@ -133,7 +133,7 @@ static inline void NewArea(W *w, Cell *cl, u32 j, Cell *nb) {
         }
     }
 }
-void fn_80181718(W *w, f32 *pos) {
+extern "C" void fn_80181718(W *w, f32 *pos) {
     int found;
     B *bb;
     u32 j;

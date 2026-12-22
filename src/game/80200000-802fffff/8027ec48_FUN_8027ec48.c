@@ -1,12 +1,9 @@
-/* FUN_8027ec48 @ 8027ec48  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * 8027ea7c calls 8027ec48 with each item and its position in the array, so +0x1108 is the item index. */
+/* FUN_8027ec48 @ 8027ec48  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct Item {
+typedef struct S8027ec48 {
     char p0[0x1108];
-    int index;
-} Item;
-
-void fn_8027ec48(Item *item, s32 index) {
-    item->index = index;
+    s32 x1108;
+} S8027ec48;
+void fn_8027ec48(S8027ec48 *arg0, s32 arg1) {
+    arg0->x1108 = arg1;
 }

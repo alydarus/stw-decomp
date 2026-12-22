@@ -1,39 +1,22 @@
-/* FUN_80279e2c @ 80279e2c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Pool layout from its set-up function 80279f1c: capacity +0, count +4, an array of 0xc-byte items at +0x8 and an
- * array of item pointers at +0xc; it writes each item's position in the array to the item's first word. The table
- * sda_m6a54 holds effect handles (80195584 starts an effect and returns its slot, -1 = none; 80193e28 releases a
- * handle). The item's handle is at +0x4. Releases every active item (8027a0fc), then frees both arrays. */
+/* FUN_80279e2c @ 80279e2c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor */
 #include "match/ctx.h"
-
-typedef struct Item {
-    s32 index;
-    s32 handle;
-    int x8;
-} Item;
-typedef struct Pool {
-    s32 capacity;
-    s32 count;
-    Item *items;
-    Item **active;
-} Pool;
-
-void fn_8027a0fc(Item *item);
-void fn_80268d78(void *ptr);
-void fn_802c2f6c(void *array, void (*dtor)(void));
-void fn_8027a35c(void);
-
-void fn_80279e2c(Pool *pool) {
+#include "match/ptrpool.h"
+void fn_8027a0fc(void *);
+void fn_802c2f6c(void *, void *);    /* __destroy_new_array */
+void fn_80268d78(void *);            /* heap free */
+void fn_8027a35c(void);              /* item destructor */
+void fn_80279e2c(PtrPool *p) {
     int i;
-    for (i = 0; i < pool->count; i++) {
-        fn_8027a0fc(pool->active[i]);
+    for (i = 0; i < p->count; i++) {
+        fn_8027a0fc(p->items[i]);
     }
-    pool->count = 0;
-    if (pool->items != NULL) {
-        fn_802c2f6c(pool->items, fn_8027a35c);
-        pool->items = NULL;
+    p->count = 0;
+    if (p->blocks != 0) {
+        fn_802c2f6c(p->blocks, (void *)fn_8027a35c);
+        p->blocks = 0;
     }
-    if (pool->active != NULL) {
-        fn_80268d78(pool->active);
-        pool->active = NULL;
+    if (p->items != 0) {
+        fn_80268d78(p->items);
+        p->items = 0;
     }
 }

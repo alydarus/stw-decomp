@@ -4,5 +4,6 @@
 extern char D_8035B330[];
 extern u8 sda13_m7df6;
 extern u8 sda13_m7df8;
-void fn_8006a8f0(char *, char *, char *, int, int, int, int, int, int);
-void fn_8017cf14(char *p) { fn_8006a8f0(D_8035B330, p, p + 0x18, *(int *)(p + 0x14), 10, 0, 1, 0, 0); }
+typedef struct Spawn14 { u8 x0[0x14]; int x14; u8 x18[4]; } Spawn14;
+void fn_8006a8f0(char *, Spawn14 *, u8 *, int, int, int, int, int, int);
+void fn_8017cf14(Spawn14 *p) { fn_8006a8f0(D_8035B330, p, p->x18, p->x14, 10, 0, 1, 0, 0); }

@@ -1,5 +1,7 @@
 /* FUN_8023f360 @ 8023f360  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8023f360(char *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x204) = 1;
+#include "match/replay.h"
+/* ends the replay at the next frame */
+void fn_8023f360(ReplayController *arg0) {
+    arg0->stopRequested = 1;
 }

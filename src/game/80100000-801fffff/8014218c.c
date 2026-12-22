@@ -1,11 +1,12 @@
 /* 8014218c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014218c */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 typedef struct C { char p[8]; f32 x8; char pc[0x28 - 0xc]; f32 x28; char p2c[8]; f32 x34; } C;
 typedef struct Tb { char p[0xc]; C *arr[0x60]; } Tb;
-typedef struct Ch { char p[0x138]; int x138; char p13c[0x188 - 0x13c]; Tb *x188; } Ch;
+typedef struct Ch { char p[0x138]; int x138; char p13c[0x188 - 0x13c]; Tb *skeleton; } Ch;
 typedef struct Hb { u16 pad : 10; u16 b5 : 1; u16 r : 5; } Hb;
 typedef struct D { char p[0x2a]; u16 h[15]; f32 x48[10]; f32 x70[10]; } D;
 typedef struct A {
@@ -33,7 +34,7 @@ static inline void play(T *t, int id, f32 rad) {
     A *a = t->x30;
     a->xac = id;
     a->xb4 = rad * rad;
-    a->xb0 = a->x24->x188->arr[id]->x8;
+    a->xb0 = a->x24->skeleton->arr[id]->x8;
     a->c3 = 1;
     a->xc8 = 1;
     a->d7 = 0;
@@ -48,7 +49,7 @@ void fn_8014218c(T *t) {
         fn_8012b900(t->x30, 1);
         if (!t->b0 || fn_8003aee0(t->x2c, t->x3c, 0.0f)) id = 0x3a;
         else id = 0x49;
-        play(t, id, t->x2c->x188->arr[id]->x34 + t->x2c->x188->arr[id]->x28);
+        play(t, id, t->x2c->skeleton->arr[id]->x34 + t->x2c->skeleton->arr[id]->x28);
         t->x6d = 0;
         break;
     case 0x11:

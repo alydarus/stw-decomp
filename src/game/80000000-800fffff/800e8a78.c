@@ -5,7 +5,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { char name[0x32]; u16 id; signed char a : 1; signed char b : 1; signed char r : 6; char p35[3]; u32 hash; } E;
 typedef struct { E *e; } T;
-extern int fn_802d2188(const char *, const char *);
+extern int stricmp(const char *, const char *);
 static inline char cls(char c) {
     if (c >= 'a' && c <= 'z') return 1;
     if (c >= 'A' && c <= 'Z') return 1;
@@ -31,7 +31,7 @@ u16 fn_800e8a78(T *t, char *name) {
     for (i = 0; t->e[i].hash; i++) {
         if (h == t->e[i].hash) {
             if (t->e[i].a) return t->e[i].id;
-            if (!fn_802d2188(name, t->e[i].name)) return t->e[i].id;
+            if (!stricmp(name, t->e[i].name)) return t->e[i].id;
         }
     }
     return 0xffff;

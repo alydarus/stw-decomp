@@ -12,9 +12,9 @@ struct Request { char p0[40]; };
 extern "C" {
 void fn_800ab8bc(u32);
 void *fn_802689cc(u32 size);
-void fn_80295c70(void *from, u32 size);
+void DCFlushRange(void *from, u32 size);
 void fn_80088d7c();
-void fn_802a7e44(Request *, u32 owner, u32 type, u32 priority, void *source, void *dest, u32 length, void (*done)(u32));
+void ARQPostRequest(Request *, u32 owner, u32 type, u32 priority, void *source, void *dest, u32 length, void (*done)(u32));
 void *fn_800ab8c8(void *data, int size);
 }
 /* copies a block through the ARAM queue and waits for it; returns the copy */
@@ -22,10 +22,10 @@ void *fn_800ab8c8(void *data, int size) {
     Request request;
     size = (size + 31) & ~31;
     void *copy = fn_802689cc(size);
-    fn_80295c70(data, size);
+    DCFlushRange(data, size);
     sda_m726a = 0;
     fn_80088d7c();
-    fn_802a7e44(&request, 0, 0, 1, data, copy, size, fn_800ab8bc);
+    ARQPostRequest(&request, 0, 0, 1, data, copy, size, fn_800ab8bc);
     while (sda_m726a == 0) {
     }
     return copy;
