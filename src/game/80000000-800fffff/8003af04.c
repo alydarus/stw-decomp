@@ -13,8 +13,8 @@ typedef struct O {
 } O;
 double __frsqrte(double);
 extern f32 D_804782E0[16];
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 inline static f32 My_sqrtf(f32 x)
 {
   const double _half = .5;
@@ -71,8 +71,8 @@ u8 fn_8003af04(O *o, V3 *p, float lim) {
     ty = p->y - o->x18;
     s3p_(&dx, &dy, &dz, p->x - o->x14, ty, p->z - o->x1c);
     a = o->x50;
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    c = cos(a);
+    s = sin(a);
     {
     float vx = 0.0f, vz = 1.0f;
     float fx = vx * c + vz * s;

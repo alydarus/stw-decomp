@@ -1,21 +1,19 @@
-/* FUN_8028ec88 @ 8028ec88  EXACT GC/2.7 -O4,s - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* GC 80045b0c passes snapshot +0x66 to 800569e8, which writes six bytes through +0x6b. */
-/* Evidence: saves player snapshot to global D_80457414 (same snapshot layout as 80045b0c.c and
-   D_803a7b14.x34c in 8028eaf8/8028ed08, with byte flag at +0x65) and calls EntityManager_save_state (8006a64c). */
-#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+/* FUN_8028ec88 @ 8028ec88  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Hands the player character (sda13_m7708) the saved block D_80457414 (80045b0c, as 8028eaf8 does with the block
+   +0x34c of D_803a7b14), clears its byte +0x65 (8028eaf8 clears the same byte there) and calls 8006a64c with 1
+   (8028eaf8 uses 0). */
+#include "match/ctx.h"
 
-typedef struct Snapshot_80457414 {
-    s32 x0;
-    char pad4[0x61];
+typedef struct Block {
+    u32 x0;
+    u8 p4[0x65 - 4];
     u8 x65;
-    u8 x66[6];
-} Snapshot_80457414;
-
+} Block;
 extern void *sda13_m7708;
-extern Snapshot_80457414 D_80457414;
+extern Block D_80457414;
 extern char D_8035B330[];
-void fn_80045b0c(void *player, Snapshot_80457414 *dst);
-void fn_8006a64c(void *entity_mgr, s32 slot);
+void fn_80045b0c(void *, Block *);
+void fn_8006a64c(void *, int);
 
 void fn_8028ec88(void) {
     fn_80045b0c(sda13_m7708, &D_80457414);

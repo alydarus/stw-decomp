@@ -1,5 +1,8 @@
 /* 801271a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801271a0 */
 //CPP
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 
 
@@ -18,7 +21,7 @@ static const char *pixelFormatName[18] = {
 };
 typedef unsigned short u16;
 typedef struct Bits { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } Bits;
-typedef struct Stats { char p0[0x73]; u8 x73; s8 x74; char p75[2]; u8 x77a : 4, x77 : 2, x77b : 2; } Stats;
+typedef struct Stats { char p0[0x73]; u8 ideal_min_attackers; s8 effective_attacker_num; char p75[2]; u8 x77a : 4, x77 : 2, x77b : 2; } Stats;
 struct Fighter;
 typedef struct Engaged { char p0[0x10]; u8 b10; char p11; u16 h12; char p14[4]; struct Crowd *x18; } Engaged;
 typedef struct Crowd { struct Fighter *x0; char p4[8]; u16 xc; } Crowd;
@@ -36,7 +39,7 @@ public:
     virtual struct Fighter *owner();
 };
 typedef struct Weapon { char p0[0x2c]; struct Fighter *x2c; char p30[0x3c - 0x30]; Bits f3c; char p3d[0x98 - 0x3d]; void *x98; } Weapon;
-typedef struct Hand { char p0[0x104]; Weapon *x104; } Hand;
+typedef struct Hand { char p0[0x104]; Weapon *navigator; } Hand; /* combat manager: navigator at +0x104 (AI modules spec) */
 typedef struct Fighter {
     char p0[0x14]; float x14; char p18[4]; float x1c; char p20[0x310 - 0x20];
     Stats *x310; char p314[0x328 - 0x314]; float x328; char p32c[0x430 - 0x32c]; Bits x430; char p431[3]; u32 x434; struct Fighter *x438;
@@ -45,10 +48,10 @@ typedef struct Fighter {
     Fighter *Rival() const { return x438; }
 } Fighter;
 typedef struct Message { union { Fighter *p; int i; } a; union { int i; f32 f; } t; u8 used; u8 x9; u8 pa[2]; int type; u32 mask; } Message;
-typedef struct Queue { Message e[10]; int pad; int cmask; int accum; s8 cur; u8 count; s8 start; } Queue;
-typedef struct Mailbox { char p0[8]; Queue q; char pe0[0x11c - 0xe0]; int x11c; char p120[0x12c - 0x120]; int x12c; } Mailbox;
+typedef struct Queue { Message e[10]; u32 pending; int cmask; int accum; s8 cur; u8 count; s8 start; } Queue;
+typedef struct Mailbox { char p0[8]; Queue q; char pe0[0x11c - 0xe0]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } Mailbox;
 typedef struct Brain {
-    char p0[0x1c]; int x1c; char p20[4]; Fighter *x24; Mailbox *x28; Fighter *x2c; Fighter *x30; int x34; float x38; Bits b3c; char p3d[3]; int x40;
+    char p0[0x1c]; int x1c; char p20[4]; Fighter *x24; Mailbox *control; Fighter *x2c; Fighter *x30; int x34; float x38; Bits b3c; char p3d[3]; int x40;
     char p44[0x74 - 0x44]; Bits x74; char p75[0x7c - 0x75]; float x7c; char p80[0x88 - 0x80]; u32 x88; char p8c[0xa0 - 0x8c];
     Crowd *xa0; int xa4; char pa8[0xc8 - 0xa8]; u8 xc8; u8 xc9;
 } Brain;
@@ -67,7 +70,7 @@ extern "C" Thing *fn_8006a218(char *, void *);
     fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL; \
     done_##SLOT:
 #define CANCEL(MGR, TYPE) \
-        if (*(u32 *)((MGR) + 0xd0) & (TYPE)) { \
+        if ((MGR)->q.pending & (TYPE)) { \
             for (; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_]; \
                 if (t_->isfree == 0 && t_->type == (TYPE)) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } } }
 
@@ -125,10 +128,10 @@ static inline void DropTarget(Brain *o) {
     if (o->x2c) {
         fn_800a1580(&o->x2c->x310, o->x24);
         t = o->x2c;
-        if (t->x434 > (u32)o->x24->x310->x74) t->x434 = t->x434 - o->x24->x310->x74;
+        if (t->x434 > (u32)o->x24->x310->effective_attacker_num) t->x434 = t->x434 - o->x24->x310->effective_attacker_num;
         else t->x434 = 0;
-        t->x430.a0 = t->x434 >= t->x310->x73;
-        t->x430.a1 = t->x434 >= t->x310->x73 * 2;
+        t->x430.a0 = t->x434 >= t->x310->ideal_min_attackers;
+        t->x430.a1 = t->x434 >= t->x310->ideal_min_attackers * 2;
         o->x74.a6 = 1;
         o->x38 = 0.0f;
         if (o->x2c->Rival() == o->x24) o->x2c->x438 = 0;
@@ -166,7 +169,7 @@ static inline Fighter *owner(Weapon *x) {
 /* reads the messages for this soldier: targets that die, get near or leave, and its orders to wait or go on */
 extern "C" void fn_801271a0(Brain *o) {
     Message *e;
-    for (e = First(&o->x28->q, 1 << o->x1c); e != 0; e = Next(&o->x28->q)) {
+    for (e = First(&o->control->q, 1 << o->x1c); e != 0; e = Next(&o->control->q)) {
         switch (e->type) {
         case 0x800000:
             if (e->t.i == 1) {
@@ -178,8 +181,8 @@ extern "C" void fn_801271a0(Brain *o) {
         case 0x8000000: {
             f32 r = e->t.f;
             Fighter *t = e->a.p;
-            if (o->xa4 == 1 && o->x28->x11c != 1) {
-                if (o->x2c && o->x2c->x548 && owner(o->x2c->x548->x104) == o->x24) break;
+            if (o->xa4 == 1 && o->control->melee_flag != 1) {
+                if (o->x2c && o->x2c->x548 && owner(o->x2c->x548->navigator) == o->x24) break;
                 if (!o->b3c.a4) {
                     Fighter *s = o->x24;
                     f32 dz = t->x1c - s->x1c;
@@ -209,19 +212,19 @@ extern "C" void fn_801271a0(Brain *o) {
                     s8 i_;
                     s8 st_;
                     s32 k_;
-                    char *m;
+                    Mailbox *m;
                     k_ = 0;
                     o->b3c.a3 = k_;
                     o->b3c.a0 = k_;
                     o->b3c.a1 = k_;
                     o->xc8 = k_;
-                    m = (char *)o->x28;
-                    if (*(int *)(m + 0x12c)) {
-                        r_ = (struct Ring *)(m + 8);
+                    m = o->control;
+                    if (m->script_override) {
+                        r_ = (struct Ring *)&m->q;
                         CANCEL(m, 0x20000)
                         RING_POSTN(m, 0x20000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
                         s->flag = 1;
-                        *(int *)(m + 0x12c) = 0;
+                        m->script_override = 0;
                     }
                 }
                 if (fn_800a1a44(&o->x24->x310)) fn_8012b848(o);
@@ -231,7 +234,7 @@ extern "C" void fn_801271a0(Brain *o) {
         case 0x10000:
             break;
         case 0x20000:
-            if (o->x28->x12c) o->xc8 = 3;
+            if (o->control->script_override) o->xc8 = 3;
             else o->xc8 = o->xc9;
             break;
         case 0x400000:

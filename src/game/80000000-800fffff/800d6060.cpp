@@ -38,7 +38,7 @@ struct M { void **a; int n; M() { a = 0; n = 0; } ~M(); };
 extern "C" void fn_800d88e0(M *, int, const char *);
 struct S16 { char p[0xc]; int xc; };
 struct SP { S16 *a; u16 x4; u16 n6; };
-extern "C" void fn_800a93c0(char *, SP *, int);
+extern "C" void fn(char *, SP *, int);
 struct W { void *vp; char p4[0x10]; void *x14; u32 x18; };
 struct Mn { void *vp; void *x4; int x8; };
 struct Menu { char p[0x2c]; Menu(void *parent, void **a, u8 n); };
@@ -84,7 +84,7 @@ static inline void next(u32 &s, u32 &v) { if (++v == 0x10) { s = s + 1; v = 0; }
 static inline void createLists(O *o, int arg) {
     fn_80078854(&o->xf8, 3, "in game menu spritelists");
     for (u8 i = 0; i < o->xfc; i++) {
-        fn_800a93c0(D_8038b774, &o->xf8[i], arg);
+        fn(D_8038b774, &o->xf8[i], arg);
         for (u8 k = 0; k < 16; k++) {
             SP &p = o->xf8[i];
             (p.a + p.n6)[k].xc = -1;

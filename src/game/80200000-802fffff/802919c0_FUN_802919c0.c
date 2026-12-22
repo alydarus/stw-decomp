@@ -1,17 +1,33 @@
 /* FUN_802919c0 @ 802919c0  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Fills a moving item (taken by 80291920): start position from a, the vector +0x10 from b, the float time f and its
+   counter +0x28 = 0, and the words +0x30/+0x34. */
 #include "match/ctx.h"
-#include "match/C/ctx_C.h"
-void fn_802919c0(char *arg0, const char *arg1, s32 arg2, s32 arg3, const char *arg4, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_CFIELD(arg4, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_CFIELD(arg4, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_CFIELD(arg4, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_CFIELD(arg4, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_CFIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_CFIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_CFIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x2C) = farg0;
-    M2C_FIELD(arg0, f32 *, 0x28) = (f32) (0.0f);
-    M2C_FIELD(arg0, s32 *, 0x30) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x34) = arg2;
+
+typedef struct V4 {
+    f32 x, y, z, w;
+} V4;
+typedef struct Item {
+    V4 pos;
+    V4 x10;
+    int x20;
+    int x24;
+    f32 x28;
+    f32 x2c;
+    int x30;
+    int x34;
+} Item;
+
+void fn_802919c0(Item *it, const V4 *a, int c, int d, const V4 *b, f32 f) {
+    it->x10.x = b->x;
+    it->x10.y = b->y;
+    it->x10.z = b->z;
+    it->x10.w = b->w;
+    it->pos.x = a->x;
+    it->pos.y = a->y;
+    it->pos.z = a->z;
+    it->pos.w = a->w;
+    it->x2c = f;
+    it->x28 = 0.0f;
+    it->x30 = d;
+    it->x34 = c;
 }

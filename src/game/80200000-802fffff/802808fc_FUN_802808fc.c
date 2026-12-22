@@ -1,22 +1,14 @@
-/* FUN_802808fc @ 802808fc  EXACT GC/2.7 -O4,s - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* GC 80280918 copies w from the temporary returned at 80280204. Its source vector has only xyz set at 802801f8..80280200. */
-/* Evidence: called from __sinit 802800b4.cpp as fn_802808fc(&a[i], src) to copy a 20-byte slot
-   { s32 id; Vec4 vec; } (id + x,y,z,w floats). */
-#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+/* FUN_802808fc @ 802808fc  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Copy of a slot record (id + four floats) of the static slot tables that __sinit 802800b4 fills: there it is called
+   on each table entry with the record built by 802809b0. */
+#include "match/ctx.h"
 
-typedef struct Vec4 {
-    f32 x, y, z, w;
-} Vec4;
+typedef struct SL { int id; f32 v[4]; } SL;
 
-typedef struct Slot_802808fc {
-    s32 id;
-    Vec4 vec;
-} Slot_802808fc;
-
-void fn_802808fc(Slot_802808fc *dst, const Slot_802808fc *src) {
-    dst->id = src->id;
-    dst->vec.x = src->vec.x;
-    dst->vec.y = src->vec.y;
-    dst->vec.z = src->vec.z;
-    dst->vec.w = src->vec.w;
+void fn_802808fc(SL *self, const SL *src) {
+    self->id = src->id;
+    self->v[0] = src->v[0];
+    self->v[1] = src->v[1];
+    self->v[2] = src->v[2];
+    self->v[3] = src->v[3];
 }

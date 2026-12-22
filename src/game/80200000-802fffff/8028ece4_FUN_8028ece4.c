@@ -1,28 +1,24 @@
-/* FUN_8028ece4 @ 8028ece4  EXACT GC/2.7 -O4,s - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* GC 80045b0c passes snapshot +0x66 to 800569e8, which writes six bytes through +0x6b. */
-/* Evidence: clears global snapshot D_80457414 (+0) and D_803A7B14 (+0x34c = 844, snapshot, and +0x1c = 28,
-   reset to 0x3e7 = 999), matching the global struct layouts in 8028eaf8, 8028ed08 and 800dc268. */
-#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+/* FUN_8028ece4 @ 8028ece4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Clears the first word of the saved block D_80457414 and of the block +0x34c of D_803a7b14 (see 8028eaf8 and
+   8028ed08), and sets the word +0x1c of D_803a7b14 to 999. */
+#include "match/ctx.h"
 
-typedef struct Snapshot_80457414 {
-    s32 x0;
-    char pad4[0x61];
+typedef struct Block {
+    u32 x0;
+    u8 p4[0x65 - 4];
     u8 x65;
-    u8 x66[6];
-} Snapshot_80457414;
-
-typedef struct CheckpointState_803A7B14 {
-    char pad0[0x1c];
+} Block;
+typedef struct G_803a7b14 {
+    u8 p0[0x1c];
     s32 x1c;
-    char pad20[0x34c - 0x20];
-    Snapshot_80457414 x34c;
-} CheckpointState_803A7B14;
-
-extern CheckpointState_803A7B14 D_803A7B14;
-extern Snapshot_80457414 D_80457414;
+    u8 p20[0x34c - 0x20];
+    Block x34c;
+} G_803a7b14;
+extern G_803a7b14 D_803A7B14;
+extern Block D_80457414;
 
 void fn_8028ece4(void) {
     D_80457414.x0 = 0;
     D_803A7B14.x34c.x0 = 0;
-    D_803A7B14.x1c = 0x3E7;
+    D_803A7B14.x1c = 999;
 }

@@ -1,47 +1,26 @@
-/* fn_8028527c @ 8028527c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH (g); polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* Both active tests are original. GC 802852b8 and 802852bc branch on the same comparison. */
-/* Evidence: member of Fallers (object at 0x80455130); Fallers/Faller layout (active at +0x0, item[10] at +0x8,
-   stride 0x70, trail at +0x14, active at +0x6c) matches siblings 80285058, 802850e4 and 80285204;
-   callee 800808b8 takes (const Key *k, void *x4) where Key sits at trail+0x0 and payload at trail+0xc. */
-#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+/* 8028527c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH (g) func fn_8028527c from t8028527c.c */
+/* Runs the active effect slots of D_80455130 (80124b18) when it is on: 800808b8 with the slot and its block +0xc. */
+#include "match/ctx.h"
 
-typedef struct Actor Actor;
-typedef struct Key {
-    s32 value;
-    s32 list;
-} Key;
+/* 0x70-byte effect slot: the pair of words +0/+4 from an asset record, the block +0xc that 800808b8 runs, the float +0x54
+   and the byte +0x58 that says the slot runs (80124b18 tests it on D_804550c8 before calling 800808b8). */
+typedef struct Slot { u32 x0; u32 x4; u8 pad8[4]; u8 xc[0x48]; f32 x54; u8 active; u8 pad59[0x70 - 0x59]; } Slot;
+/* D_80455130 (Fallers in 80124ff0): an on byte, the owner word +4 (8028509c), ten slots from +0x1c. */
+typedef struct Fallers { u8 on; u8 pad1[3]; void *owner; u8 pad8[0x14]; Slot slots[10]; } Fallers;
+void fn_800808b8(Slot *, u8 *);
 
-typedef struct Trail {
-    Key key;
-    void *vtable;
-    u8 payload[0x48];
-} Trail;
+/* runs a slot when it is active: the same test and call as 80124b18 makes on the slot D_804550c8; the DOL tests the
+   byte twice (once in the loop, once here) */
+static inline void Slot_Run(Slot *s) {
+    if (s->active) { fn_800808b8(s, s->xc); }
+}
 
-typedef struct Faller {
-    char pad0[0x14];
-    Trail trail;
-    f32 x68;
-    u8 active;
-    char pad6d[3];
-} Faller;
-
-typedef struct Fallers {
-    u8 active;
-    Actor *owner;
-    Faller item[10];
-} Fallers;
-
-void fn_800808b8(const Key *k, void *payload);
-
-void fn_8028527c(Fallers *self) {
+void fn_8028527c(Fallers *p) {
     s8 i;
-    if (self->active) {
+    if (p->on) {
         for (i = 0; i < 10; i++) {
-            if (self->item[i].active) {
-                if (self->item[i].active) {
-                    Trail *trail = &self->item[i].trail;
-                    fn_800808b8(&trail->key, trail->payload);
-                }
+            if (p->slots[i].active) {
+                Slot_Run(&p->slots[i]);
             }
         }
     }

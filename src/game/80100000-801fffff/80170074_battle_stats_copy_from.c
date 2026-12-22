@@ -1,11 +1,12 @@
 /* battle_stats_copy_from @ 80170074  EXACT GC/2.7 -O4,s (passthru [(0, 0), 'const2']) - worker B */
 #include "match/ctx.h"
-M2C_UNK fn_801700c0();
-
-char *fn_80170074(char *arg0, const char *arg1) {
-    fn_801700c0();
-    M2C_FIELD(arg0, f32 *, 0x7C) = (f32) M2C_FIELD(arg1, f32 *, 0x7C);
-    M2C_FIELD(arg0, u16 *, 0x80) = (u16) M2C_FIELD(arg1, u16 *, 0x80);
-    M2C_FIELD(arg0, u8 *, 0x82) = (u8) M2C_FIELD(arg1, u8 *, 0x82);
-    return arg0;
+#include "match/ai_character.h"
+/* BattleStats copy: the base part (801700c0), then the scale, keyword count and flags */
+void fn_801700c0(AIBattleStats *, const AIBattleStats *);
+AIBattleStats *fn_80170074(AIBattleStats *d, const AIBattleStats *s) {
+    fn_801700c0(d, s);
+    d->character_scale = s->character_scale;
+    d->keyword_count = s->keyword_count;
+    d->flags_82 = s->flags_82;
+    return d;
 }

@@ -51,7 +51,7 @@ struct S310 { char p[0x2c]; f32 x2c; };
 struct K { char p[4]; f32 x4; char p8[8]; };
 extern "C" {
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 extern K D_80360434;
 }
 struct Own {
@@ -78,7 +78,7 @@ struct Own {
         x1a8 = x194 + n;
         f32 t = 0.05f * (f32)x1a8;
         x1a4 = t - x1a0;
-        fn_800abb38(xe0, xe0);
+        FUN_800abb38(xe0, xe0);
     }
     void StartOnce(int s, f32 d, f32 e) {
         if (k.a0) fn_8007b3ec(xe0);
@@ -87,7 +87,7 @@ struct Own {
         x19c = e;
         x194 = (int)(x198 / 0.05f);
         k.a0 = 0;
-        fn_800abb38(xe0, xe0);
+        FUN_800abb38(xe0, xe0);
     }
 };
 static inline An *canim(const Own *o) { return o->x188->arr[o->x1ac]; }

@@ -42,7 +42,7 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_80172114(int, O *);
 void fn_8002ecd4(O *, void *, void *);
-O *fn_80269b8c(M *m, S **pp) {
+extern "C" O *fn_80269b8c(M *m, S **pp) {
     S *s = *pp;
     O *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) O((float)s->x70, s->x18, s->x74, s->x70 == 0);
     o->x50 = s->x3c;

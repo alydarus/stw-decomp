@@ -1,19 +1,25 @@
 /* FUN_80280efc @ 80280efc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Takes the next free item of the 0x38-byte item pool of 802809d8 (cap +0, n +4, arr +0xc) and fills it (80280f9c);
+   returns the item's word x20 when the float argument is negative, else -1 (also when the pool is full). */
 #include "match/ctx.h"
-s32 fn_80280f9c(s32, s32, s32, s32, s32);
-s32 fn_80280efc(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
-    s32 temp_r4;
-    s32 temp_r8;
 
-    temp_r8 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r8 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        fn_80280f9c((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r8 * 4)))), arg1, arg2, arg3, arg4);
-        if (farg0 < (0.0f)) {
-            temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r4 + 1);
-            return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r4 * 4)))), s32 *, 0x20);
+typedef struct V4 { f32 x, y, z, w; } V4;
+/* 0x38-byte item: 80280f9c fills it, 80280d0c runs it (x28 counted down, x2c the lifetime, x30 the owner, x34 the kind),
+   80280ff4 releases its handle x24 */
+typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
+typedef struct S { int cap; int n; E *items; E **arr; } S;
+void fn_80280f9c(E *, int, int, int, int, f32);
+
+int fn_80280efc(S *p, int a1, int a2, int a3, int a4, f32 f) {
+    int n = p->n;
+    if (n < p->cap) {
+        fn_80280f9c(p->arr[n], a1, a2, a3, a4, f);
+        if (f < 0.0f) {
+            n = p->n;
+            p->n = n + 1;
+            return p->arr[n]->x20;
         }
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
+        p->n = p->n + 1;
         return -1;
     }
     return -1;

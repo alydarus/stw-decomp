@@ -1,35 +1,32 @@
-/* FUN_8028bbe0 @ 8028bbe0  EXACT GC/2.7 -O4,s - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* Evidence: member of Particles (object at 0x80455eec); +0x24 bitfields active/spawning match sibling
-   8028bbcc_FUN_8028bbcc.cpp (Stop__9ParticlesFv), +0x20 timer matches sibling 8028b648_FUN_8028b648.c,
-   and +0x10..+0x1c holds a Vec4 position; loops 100 slots calling 8028bc64. */
-#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+/* FUN_8028bbe0 @ 8028bbe0  EXACT with GC/2.7 -O4,s (variant bf+cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+#include "match/C/ctx_C.h"
 
-typedef struct Vec4 {
+/* Particles set-up (the object of Stop 8028bbcc: active and spawning bits at +0x24; a hundred particles, each set up
+   by 8028bc64): position from v, the float +0x20 from f, both bits on, then the hundred particles. */
+typedef struct V4 {
     f32 x, y, z, w;
-} Vec4;
-
+} V4;
 typedef struct Particles {
-    char pad0[0x10];
-    Vec4 pos;
-    f32 timer;
-    u8 active : 1, spawning : 1;
+    u8 p0[0x10];
+    V4 pos;
+    f32 x20;
+    u8 active : 1;
+    u8 spawning : 1;
 } Particles;
+void fn_8028bc64(Particles *, u32);
 
-void fn_8028bc64(Particles *self, u32 index);
-
-void fn_8028bbe0(Particles *self, const Vec4 *pos, f32 duration) {
+void fn_8028bbe0(Particles *p, const V4 *v, f32 f) {
     u32 i;
 
-    i = 0;
-    self->pos.x = pos->x;
-    self->pos.y = pos->y;
-    self->pos.z = pos->z;
-    self->pos.w = pos->w;
-    self->timer = duration;
-    self->active = 1;
-    self->spawning = 1;
-    do {
-        fn_8028bc64(self, i);
-        i += 1;
-    } while (i < 100U);
+    p->pos.x = v->x;
+    p->pos.y = v->y;
+    p->pos.z = v->z;
+    p->pos.w = v->w;
+    p->x20 = f;
+    p->active = 1;
+    p->spawning = 1;
+    for (i = 0; i < 100; i++) {
+        fn_8028bc64(p, i);
+    }
 }

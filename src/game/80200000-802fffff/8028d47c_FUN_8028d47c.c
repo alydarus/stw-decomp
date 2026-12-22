@@ -1,42 +1,48 @@
-/* FUN_8028d47c @ 8028d47c  EXACT GC/2.7 -O4,s - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* Evidence: member of ET_CUTSCENE (GC 80067ad0 case 101, vtable 0x8033fddc, called from 8028d224);
-   field layout playing (+0x39), effect_waiting (+0x3a), start_effect (+0x3c), skip_time (+0x44) matches
-   sibling 8028d224_fn_8028d224.cpp; +0x28 is the entity id passed to EntityManager_trigger (80066f40). */
-#include "refs/tp/libs/dolphin/include/dolphin/types.h"
+/* FUN_8028d47c @ 8028d47c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Cutscene start, as described in 8028d224: it becomes the current one (8028f0ac), playing and effect_waiting are set,
+   the start effect is started (8015f5a8) and skip_time = time now (D_80360434[0]) + 1.5; the entity with id +0x28 is
+   then told through 80066f40. */
+#include "match/ctx.h"
 
+/* Cutscene entity (vtable 8033fddc): field names as in its update 8028d224 (can_skip, kind, start_waiting, playing,
+   effect_waiting, start_effect, end_effect, skip_time). */
+typedef struct Effect Effect;
 typedef struct Cutscene {
-    char pad0[0x28];
-    u32 trigger_target;
-    char pad2c[0x39 - 0x2c];
+    u8 p0[0x20];
+    u32 x20;
+    u8 can_skip;
+    u8 p25[3];
+    u32 x28;
+    u32 x2c;
+    u8 x30;
+    u8 p31[3];
+    s32 kind;
+    u8 start_waiting;
     u8 playing;
     u8 effect_waiting;
-    char pad3b[1];
-    void *start_effect;
-    char pad40[4];
+    u8 p3b;
+    Effect *start_effect;
+    Effect *end_effect;
     f32 skip_time;
 } Cutscene;
-
 extern u8 sda13_m7e10;
 extern char D_804575A0[];
-extern f32 D_80360434[];
+extern f32 D_80360434[4];
 extern char D_8035B330[];
-void fn_80066f40(void *mgr, u32 target, Cutscene *from);
-void fn_80066840(Cutscene *self);
-void fn_8015f5a8(void **effect);
-void fn_8028f0ac(void *mgr, Cutscene *self);
+void fn_80066f40(void *, u32, Cutscene *);
+void fn_80066840(Cutscene *);
+void fn_8015f5a8(Effect **);
+void fn_8028f0ac(void *, Cutscene *);
 
-void fn_8028d47c(Cutscene *self) {
-    u32 target;
-
-    fn_8028f0ac(D_804575A0, self);
-    self->playing = 1;
-    fn_80066840(self);
+void fn_8028d47c(Cutscene *o) {
+    fn_8028f0ac(D_804575A0, o);
+    o->playing = 1;
+    fn_80066840(o);
     sda13_m7e10 = 0;
-    fn_8015f5a8(&self->start_effect);
-    self->effect_waiting = 1;
-    self->skip_time = 1.5f + D_80360434[0];
-    target = self->trigger_target;
-    if (target != 0) {
-        fn_80066f40(D_8035B330, target, self);
+    fn_8015f5a8(&o->start_effect);
+    o->effect_waiting = 1;
+    o->skip_time = 1.5f + D_80360434[0];
+    if (o->x28 != 0) {
+        fn_80066f40(D_8035B330, o->x28, o);
     }
 }

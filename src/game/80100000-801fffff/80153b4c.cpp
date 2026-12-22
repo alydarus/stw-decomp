@@ -1,5 +1,6 @@
 /* 80153b4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP1P */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
@@ -9,7 +10,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct V4 { float x, y, z, w; } V4;
-typedef struct P { char p0[0x24]; float x24; float x28; float x2c; float x30; char p34[0xac]; char xe0[4]; char pe4[0xb0]; int x194; float x198; float x19c; char p1a0[0xc]; int x1ac; struct F8 x1b0; char p1b1[0x82]; struct F8 x233; struct F8 x234; char p235[0x1]; struct F8 x236; char p237[0x9]; u8 x240; char p241[0xc7]; struct F8 x308; char p309[0x3]; struct F8 x30c; } P;
+typedef struct P { char p0[0x24]; float vel_x; float vel_y; float vel_z; float x30; char p34[0xac]; char xe0[4]; char pe4[0xb0]; int anim_frame; float anim_time; float anim_rate; char p1a0[0xc]; int anim_id; struct F8 anim_flags; char p1b1[0x82]; struct F8 flags233; struct F8 flags234; char p235[0x1]; struct F8 flags236; char p237[0x9]; u8 x240; char p241[0xc7]; struct F8 flags308; char p309[0x3]; struct F8 state30c; } P;
 typedef struct M { char p0[0x14c]; V4 x14c[8]; char p1cc[0x120]; P *x2ec[8]; } M;
 extern "C" char D_803af484[];
 extern "C" int sda_m6630;
@@ -44,26 +45,26 @@ D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
     float u;
     s8 i;
     M *m;
-    p->x30c.a0 = 1;
-    p->x308.a2 = 0;
+    p->state30c.a0 = 1;
+    p->flags308.a2 = 0;
     f2 = 0;
     f1 = 0;
-    p->x236.a2 = 0;
-    p->x234.a0 = 1;
+    p->flags236.a2 = 0;
+    p->flags234.a0 = 1;
     p->x240 = 0;
-    p->x236.a6 = 1;
-    p->x233.a6 = 1;
-    p->x233.a7 = 0;
-    p->x233.a2 = 1;
+    p->flags236.a6 = 1;
+    p->flags233.a6 = 1;
+    p->flags233.a7 = 0;
+    p->flags233.a2 = 1;
     st = fn_80206120(&sda_m6630, 2) + 0x7a;
     a = 0.2f * fn_80206100(&sda_m6630);
     s = 0.2f * fn_80206100(&sda_m6630) - a;
-    if (p->x1b0.a0) fn_8007b3ec(p->xe0);
-    p->x1ac = st;
-    p->x198 = 0.0f;
-    p->x19c = 1.0f + s;
-    p->x194 = p->x198 / 0.05f;
-    p->x1b0.a0 = 0;
+    if (p->anim_flags.a0) fn_8007b3ec(p->xe0);
+    p->anim_id = st;
+    p->anim_time = 0.0f;
+    p->anim_rate = 1.0f + s;
+    p->anim_frame = p->anim_time / 0.05f;
+    p->anim_flags.a0 = 0;
     fn_800abb38(p->xe0, p->xe0);
     {
         V4 v;
@@ -76,9 +77,9 @@ D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
         fn_8001e704(this, &v);
     }
     fn_80204340(D_803af484, 0x76, p);
-    p->x24 = 0.0f;
-    p->x28 = 0.0f;
-    p->x2c = 0.0f;
+    p->vel_x = 0.0f;
+    p->vel_y = 0.0f;
+    p->vel_z = 0.0f;
     p->x30 = u;
 }
 void use_d(P *p) { new D_803239fc(p); }

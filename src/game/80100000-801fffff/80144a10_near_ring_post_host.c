@@ -1,21 +1,22 @@
 /* near_ring_post_host @ 80144a10  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
+#include "match/melee_module.h"
 extern char D_802FBAC8[];
-struct B64 { char pad[0x64]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-s32 fn_80144a10(char *host) {
-    struct Ring *r_ = (struct Ring *)(*(char **)(host + 0x28) + 8);
+/* posts message 0x40 (argument +0x84) on the control ring, then mode 4 with animation 0x31 + attack index (+0x7b) */
+s32 fn_80144a10(MeleeModule *host) {
+    struct Ring *r_ = (struct Ring *)((char *)host->base.control + 8);
     struct Slot *s;
     s8 i_;
     s8 st_;
     s32 k_;
-    RING_POST(*(char **)(host + 0x28), 0x40, D_802FBAC8 + 0x172, s)
-    s->arg = *(f32 *)(host + 0x84);
+    RING_POST((char *)host->base.control, 0x40, D_802FBAC8 + 0x172, s)
+    s->arg = host->attack_range;
     s->flag = 1;
-    *(u8 *)(host + 0x78) = 4;
-    *(s32 *)(host + 0x90) = *(u8 *)(host + 0x7B) + 0x31;
-    ((struct B64 *)host)->a3 = 0;
-    *(u8 *)(host + 0x6F) = *(u8 *)(host + 0x7B);
-    *(f32 *)(host + 0x54) = 0.0f;
+    host->select_state = 4;
+    host->x90 = (u8)host->chosen_attack + 0x31;
+    host->x64.b3 = 0;
+    host->x6f = host->chosen_attack;
+    host->aggression_timer = 0.0f;
     return 1;
 }

@@ -1,13 +1,13 @@
 /* fn_800b1230 @ 800b1230  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
  * Xbox pair 0x860f0, same steps: for animation states 0xb9, 0xba and 0xbb alike, clear the top bit of
  * +0x234 of the entity at +0x4, restart its current state from just before the end of its clip (clip length - 0.001,
- * speed 0, frame index, looping bit cleared; the timer is stopped first when it was looping) and call reset_state.
+ * speed 0, frame index, looping bit cleared; the timer is stopped first when it was looping) and call fn_80046ad0.
  * Replaces the published version, which needed a volatile read.
  * Grey decisions: the state passed to the restart goes through a const reader, as in the reviewed sibling 800b2074
  * (the DOL loads +0x1ac for the clip index and again for the store, with no write between; the Xbox reads it twice
  * too). The entity is read through +0x4 at each use (a named local swaps the entity and state registers). The anim
  * object at +0xe0 and the two timer calls follow 800b2074 and 80027f74 (fn_8007b3ec and FUN_800abb38 take it). */
-/* Review (GPT-6.2 Astra): 800b1290/12a4 read the state twice from the loaded entity. 8003b870..8003b8a0 initialise Skeleton::anim_data (388 entries). reset_state writes Character+0x5cc at 80046b1c. */
+/* Review (GPT-6.2 Astra): 800b1290/12a4 read the state twice from the loaded entity. 8003b870..8003b8a0 initialise Skeleton::anim_data (388 entries). fn_80046ad0 writes Character+0x5cc at 80046b1c. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
@@ -34,7 +34,7 @@ struct O {
 extern "C" {
 void fn_8007b3ec(N *p);
 void FUN_800abb38(N *p, N *q);
-void reset_state(Ent *p);
+void fn_80046ad0(Ent *p);
 }
 
 static inline void restart(Ent *e, int st, f32 t) {
@@ -52,7 +52,7 @@ static inline int state_of(const Ent *e) { return e->xe0.xcc; }
 static inline void replay(O *o) {
     o->x4->x234.b0 = 0;
     restart(o->x4, state_of(o->x4), static_cast<const Clip *>(o->x4->xe0.xa8->anim_data[o->x4->xe0.xcc])->x8 - 0.001f);
-    reset_state(o->x4);
+    fn_80046ad0(o->x4);
 }
 
 extern "C" void fn_800b1230(O *o) {

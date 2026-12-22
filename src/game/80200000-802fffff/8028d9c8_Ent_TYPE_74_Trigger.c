@@ -1,0 +1,15 @@
+/* Ent_TYPE_74_Trigger @ 8028d9c8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Game state D_8038d3c8: 800dc3bc, 800dc3d8 and 800dc40c set a pending end mode at +0x7c (1, 2, 5) only when none is set. */
+/* Entity type 74 (vtable 80340028) Trigger: end mode 1 with its value +0x14 (set in 8028d9bc). */
+#include "match/ctx.h"
+
+typedef struct Entity_80340028 {
+    u8 p0[0x14];
+    int x14;
+} Entity_80340028;
+extern char D_8038D3C8[];
+void fn_800dc3bc(void *, int);
+
+void fn_8028d9c8(Entity_80340028 *e) {
+    fn_800dc3bc(D_8038D3C8, e->x14);
+}
