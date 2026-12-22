@@ -3,7 +3,7 @@
    grip is lost below -10000, or counts the hang time down; otherwise looks for a ledge (FUN_8004279c with the
    static reach and 0.25) and starts the power attack on a hit, or the shield action when the fall exceeds 0.5
    (1.0 when cautious). Every start first sets the busy/lock/held move bits.
-   Evidence: the reach is a static with a dynamic initialiser, fabsf_ptr(&sda_m7f78), behind an r13 guard. The three bit sets load the constant 1 before the byte each time, which a local-pointer block
+   Evidence: the reach is a static with a dynamic initialiser, fn_80012ad0(&sda_m7f78), behind an r13 guard. The three bit sets load the constant 1 before the byte each time, which a local-pointer block
    gives (an inline with a bool or constant argument, or a member, loads the byte first: 8 words): written as a
    macro. Constants checked in the DOL: -10000, 0.25, 0.5, 1.0 (literals, not the old sda2 externs).
    80012ad0 loads a float from its argument. Its input at 80477d08 is -7.0f. */
@@ -44,11 +44,11 @@ struct Fighter {
 
 extern "C" {
 extern f32 sda_m7f78;
-f32 fabsf_ptr(f32 *v);
-void Activities_StartStandAirborne(MoveBits *m, V4 *at);
+f32 fn_80012ad0(f32 *v);
+void fn_80022b5c(MoveBits *m, V4 *at);
 u8 FUN_8004279c(Fighter *f, f32 *h, V4 *at, f32 reach, f32 drop);
-void Activities_StartPowerAttack(MoveBits *m);
-void Activities_StartShieldAction(MoveBits *m);
+void fn_80021c64(MoveBits *m);
+void fn_80021b9c(MoveBits *m);
 void fn_800431b0(Fighter *o);
 }
 
@@ -71,12 +71,12 @@ void fn_800431b0(Fighter *o)
 {
     if (o->kind == 0x3f || o->kind == 0x48)
         return;
-    static f32 reach = fabsf_ptr(&sda_m7f78);
+    static f32 reach = fn_80012ad0(&sda_m7f78);
     if (o->hanging) {
         bool g = gripping(o);
         if (g && o->pos.y < -10000.0f) {
             ENGAGE(o);
-            Activities_StartStandAirborne(&o->move, &o->pos);
+            fn_80022b5c(&o->move, &o->pos);
             return;
         }
         if (o->hang_time > 0) {
@@ -103,7 +103,7 @@ void fn_800431b0(Fighter *o)
     }
     if (found) {
         ENGAGE(o);
-        Activities_StartPowerAttack(&o->move);
+        fn_80021c64(&o->move);
         return;
     }
     f32 drop = o->pos.y - o->ground;
@@ -111,11 +111,11 @@ void fn_800431b0(Fighter *o)
         if (o->cautious) {
             if (drop > 1.0f) {
                 ENGAGE(o);
-                Activities_StartShieldAction(&o->move);
+                fn_80021b9c(&o->move);
             }
         } else {
             ENGAGE(o);
-            Activities_StartShieldAction(&o->move);
+            fn_80021b9c(&o->move);
         }
     }
 }

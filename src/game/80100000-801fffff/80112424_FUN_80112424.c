@@ -1,23 +1,25 @@
 /* FUN_80112424 @ 80112424  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80112424(char *arg0) {
-    u32 temp_r4;
-    char *temp_r4_2;
-    char *temp_r4_3;
+#include "match/blocklist.h"
+/* ++ of the block-list iterator: at the end of a block go on in the next one; see blocklist.h */
+void fn_80112424(BlockIter18 *it) {
+    BlockItem18 *cur;
+    BlockList18 *next;
+    BlockList18 *blk;
 
-    temp_r4 = M2C_FIELD(arg0, u32 *, 0) + 0x18;
-    M2C_FIELD(arg0, u32 *, 0) = temp_r4;
-    if (temp_r4 == (u32) M2C_FIELD(arg0, u32 *, 8)) {
-        temp_r4_2 = M2C_FIELD(arg0, char **, 0x10);
-        if ((temp_r4_2 != NULL) && ((u32) M2C_FIELD(temp_r4_2, u32 *, 0x10) != 0)) {
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(temp_r4_2, s32 *, 0) - 0x18);
-            temp_r4_3 = M2C_FIELD(arg0, char **, 0x10);
-            M2C_FIELD(arg0, u32 *, 8) = (u32) (M2C_FIELD(temp_r4_3, s32 *, 0) + (M2C_FIELD(temp_r4_3, u32 *, 0x10) * 0x18));
-            M2C_FIELD(arg0, u32 *, 0) = (u32) (M2C_FIELD(arg0, s32 *, 4) + 0x18);
-            M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(M2C_FIELD(arg0, char **, 0x10), s32 *, 8);
-            M2C_FIELD(arg0, char **, 0x10) = (char *) M2C_FIELD(M2C_FIELD(arg0, char **, 0x10), char **, 4);
+    cur = it->cur + 1;
+    it->cur = cur;
+    if (cur == it->end) {
+        next = it->next;
+        if ((next != NULL) && (next->count != 0)) {
+            it->before_first = next->data - 1;
+            blk = it->next;
+            it->end = blk->data + blk->count;
+            it->cur = it->before_first + 1;
+            it->prev = it->next->prev;
+            it->next = it->next->next;
             return;
         }
-        M2C_FIELD(arg0, u32 *, 0) = 0U;
+        it->cur = 0;
     }
 }

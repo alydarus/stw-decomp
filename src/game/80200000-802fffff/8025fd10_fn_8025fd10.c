@@ -102,9 +102,9 @@ typedef struct {
 /* as far as fn_8004bd64 reads it (+0x5d0) */
 typedef struct {
     char p0[0x233];
-    F8 x233;
+    F8 flags233;
     char p234[0x31a - 0x234];
-    s16 x31a;
+    s16 hp;
     char p31c[0x5d4 - 0x31c];
 } C8025fd10;
 
@@ -133,8 +133,8 @@ static inline void g_clear(G8025fd10 *g) {
     int i;
 
     for (i = 0; i < 50; i++) {
-        if (g->x0[i] != 0 && !g->x0[i]->x233.b4) {
-            fn_8004bd64(g->x0[i], 8, g->xc8, g->x0[i]->x31a, 0);
+        if (g->x0[i] != 0 && !g->x0[i]->flags233.b4) {
+            fn_8004bd64(g->x0[i], 8, g->xc8, g->x0[i]->hp, 0);
         }
         g->x0[i] = 0;
     }

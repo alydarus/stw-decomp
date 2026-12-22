@@ -9,7 +9,7 @@ struct Q { char q0[0xfc]; P *pp; };
 struct R { char p[0x70]; float f70; };
 struct T { char p[0x28]; Q *q; char p2[8]; R *r; int p38; void *w3c; char s[0x70]; Ob *ob; char u[4]; float fb8; };
 void *fx(R *, void *, void *, int); void c(T *);
-void fn_8013d990(T *t) {
+extern "C" void fn_8013d990(T *t) {
   
   fx(t->r, t->ob->v36(), t->ob->v36(), 0);
   t->r->f70 = t->fb8;

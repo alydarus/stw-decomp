@@ -1,13 +1,15 @@
 /* fn8014a830 @ 8014a830  EXACT GC/2.7 -O4,s -str pool (worker H3) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-void fn_8014ccc4(char *e, s32 v);
-void fn_8014a830(char *p) {
+#include "match/ent_7slots.h"
+/* every part in use whose state is not 8 gets state 7 (8014ccc4) */
+void fn_8014ccc4(Ent7Child *e, s32 v);
+void fn_8014a830(Ent7Slots *p) {
     u32 i;
-    for (i = 0; i < *(u8 *)(p + 0x20e); i++) {
-        if (*(u8 *)(p + 0x2dc + i) != 0) {
-            char *e = *(char **)(p + 0x30c + i * 4);
-            if (*(s32 *)(e + 0x58) != 8) {
+    for (i = 0; i < p->x20e; i++) {
+        if (p->x2dc[i] != 0) {
+            Ent7Child *e = p->x30c[i];
+            if (e->state != 8) {
                 fn_8014ccc4(e, 7);
             }
         }

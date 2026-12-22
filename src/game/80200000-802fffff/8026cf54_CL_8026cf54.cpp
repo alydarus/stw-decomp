@@ -39,7 +39,7 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_80149234(D_8014904c *);
 void fn_80149a54(D_8014904c *, int, int);
-D_8014904c *fn_8026cf54(char *self, char **argp) {
+extern "C" D_8014904c *fn_8026cf54(char *self, char **argp) {
     D_8014904c *g; char *s; int i;
     s = *argp;
     if (sda13_g == 0) {

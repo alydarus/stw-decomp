@@ -1,40 +1,26 @@
-/* FUN_8026498c @ 8026498c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Voice as in 802643a0 and 80264d20 (voice tables beginning at 0x80449aa0 through 0x80449e64). ax: the AXVPB that
- * AXAcquireVoice (802a83b8) returns to 8026488c and AXFreeVoice (802a8338) takes; sound: the AXARTSound passed to
- * AXARTRemoveSound (8029c75c). steps, delay: 802643a0 counts both down, the fade steps and the wait before the
- * start. */
+/* FUN_8026498c @ 8026498c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct {
-    char p0[0x146];
-    u16 state;
-} AXVPB;
-typedef struct {
-    AXVPB *ax; /* 0: silent */
-    char sound[0x54];
-    u32 mode;
-    f32 volume;
-    f32 range;
-    char p64[0x18];
-    f32 volumeStep;
-    u16 steps;
-    u16 delay;
-} Voice;
+typedef struct S8026498c {
+    u32 x0;
+    char x4[0x7c];
+    s16 x80;
+    s16 x82;
+} S8026498c;
+s32 fn_80297d50();
+M2C_UNK fn_80297d78(s32);
+M2C_UNK fn_8029c75c(char *);
+M2C_UNK fn_802a8338(u32);
 
-int OSDisableInterrupts(void);
-int OSRestoreInterrupts(int level);
-void AXARTRemoveSound(void *sound);
-void AXFreeVoice(AXVPB *voice);
+void fn_8026498c(S8026498c *arg0) {
+    s32 temp_r31;
 
-void fn_8026498c(Voice *voice) {
-    int level;
-
-    voice->delay = 0;
-    voice->steps = 0;
-    level = OSDisableInterrupts();
-    if (voice->ax != NULL) {
-        AXARTRemoveSound(voice->sound);
-        AXFreeVoice(voice->ax);
-        voice->ax = NULL;
+    arg0->x82 = 0;
+    arg0->x80 = 0;
+    temp_r31 = fn_80297d50();
+    if ((u32) arg0->x0 != 0U) {
+        fn_8029c75c(arg0->x4);
+        fn_802a8338(arg0->x0);
+        arg0->x0 = 0U;
     }
-    OSRestoreInterrupts(level);
+    fn_80297d78(temp_r31);
 }

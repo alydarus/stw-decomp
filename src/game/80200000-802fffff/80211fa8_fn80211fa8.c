@@ -1,13 +1,22 @@
 /* fn80211fa8 @ 80211fa8  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+typedef struct Pair_80211fa8 { u32 a; u32 b; } Pair_80211fa8;
+typedef struct S80211fa8 {
+    char p0[0x10];
+    s32 x10;
+    char p14[0x20 - 0x14];
+    Pair_80211fa8 x20;
+    char p28[0x30 - 0x28];
+    u8 x30;
+} S80211fa8;
 extern char D_80359ce0[];
-char *fn_80062af0(char *p, s32 n);
-void fn_80211fa8(char *p, s32 v) {
-    char *r;
-    *(s32 *)(p + 0x10) = v;
+Pair_80211fa8 *fn_80062af0(char *p, s32 n);
+void fn_80211fa8(S80211fa8 *p, s32 v) {
+    Pair_80211fa8 *r;
+    p->x10 = v;
     r = fn_80062af0(D_80359ce0 + 0x18, 0x40);
-    *(u32 *)(p + 0x20) = *(u32 *)r;
-    *(u32 *)(p + 0x24) = *(u32 *)(r + 4);
-    *(u8 *)(p + 0x30) = 1;
+    p->x20.a = r->a;
+    p->x20.b = r->b;
+    p->x30 = 1;
 }

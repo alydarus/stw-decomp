@@ -56,7 +56,7 @@ struct P {
 
 extern "C" char D_8032ea68[];
 extern "C" void *fn_80268b30(int, char *, const char *, int, int);
-extern "C" void *fn_802c3214(void *, void *, void *, int, int);
+extern "C" void *__construct_new_array(void *, void *, void *, int, int);
 extern "C" void fn_801a7d30(void);
 extern "C" void fn_801a7cf4(void);
 extern "C" void fn_8005aec0(void);
@@ -80,9 +80,9 @@ S34 fn_801a802c(P *p)
     b = p->cur;
     h = p->x3c;
     c = p->x44;
-    time = (Slot *)fn_802c3214(Alloc(n * 4 + 0x10), (void *)fn_801a7d30, (void *)fn_801a7cf4, 4, n);
+    time = (Slot *)__construct_new_array(Alloc(n * 4 + 0x10), (void *)fn_801a7d30, (void *)fn_801a7cf4, 4, n);
     m = p->live;
-    pos = (V4 *)fn_802c3214(Alloc(m * 16 + 0x10), (void *)fn_8005aec0, 0, 0x10, m);
+    pos = (V4 *)__construct_new_array(Alloc(m * 16 + 0x10), (void *)fn_8005aec0, 0, 0x10, m);
 
     cnt = p->live;
     k = 0;

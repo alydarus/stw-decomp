@@ -88,7 +88,7 @@ void fn_8002312c(HitReaction *a);
 void fn_800273e0(HitReaction *a);
 void fn_80027154(HitReaction *a);
 void fn_8007b3ec(AnimPlayer *p);
-void fn_800abb38(AnimPlayer *s, AnimPlayer *a);
+void FUN_800abb38(AnimPlayer *s, AnimPlayer *a);
 }
 
 inline void AnimPlayer::start(int id, f32 time, f32 rate, int frames)
@@ -107,7 +107,7 @@ inline void AnimPlayer::start(int id, f32 time, f32 rate, int frames)
     } else {
         anim_flags.f80 = 0;
     }
-    fn_800abb38(this, this);
+    FUN_800abb38(this, this);
 }
 
 inline void HitReaction::set_state_5()

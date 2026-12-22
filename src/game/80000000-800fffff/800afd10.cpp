@@ -24,7 +24,7 @@ struct Stream {
 };
 extern "C" {
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 u8 fn_80264810(Stream *);
 void fn_8018109c(u32 *);
 }
@@ -94,12 +94,12 @@ struct Actor {
             loopEnd = frame + 2;
             loopTime = FrameTime(loopEnd) - loopFrom;
         }
-        fn_800abb38(timer, timer);
+        FUN_800abb38(timer, timer);
     }
     void Rewind() {
         time = 0.0f;
         frame = 0;
-        fn_800abb38(timer, timer);
+        FUN_800abb38(timer, timer);
     }
     u8 LiesStill() const {
         u8 still = 0;
@@ -168,7 +168,7 @@ struct Entity {
 extern "C" {
 extern char entities_8035b330[];
 void fn_80046ad0(Actor *);
-u8 fn_800b07f4(Knockdown *);
+u8 FUN_800b07f4(Knockdown *);
 void fn_800b0604(Knockdown *, u8);
 void fn_8009fbf0(char *);
 Entity *fn_8006a218(char *, u32 id);
@@ -203,7 +203,7 @@ void fn_800afd10(Knockdown *k) {
     case 0xa0:
     case 0xa7:
         k->sound.Stop();
-        if (fn_800b07f4(k)) k->owner->Rewind();
+        if (FUN_800b07f4(k)) k->owner->Rewind();
         else fn_800b0604(k, 0);
         break;
     case 0xa1:

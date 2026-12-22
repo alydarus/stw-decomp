@@ -1,39 +1,23 @@
-/* SoundStream_is_active @ 80264810  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Voice as in 802643a0 and 80264d20 (voice tables beginning at 0x80449aa0 through 0x80449e64). ax: the AXVPB that
- * AXAcquireVoice (802a83b8) returns to 8026488c and AXFreeVoice (802a8338) takes; sound: the AXARTSound passed to
- * AXARTRemoveSound (8029c75c). state: +0x146 is pb.state of the AXVPB (pb at +0x138), set by AXSetVoiceState
- * (802aaaa8). */
+/* SoundStream_is_active @ 80264810  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct {
+typedef struct S80264810 {
     char p0[0x146];
-    u16 state;
-} AXVPB;
-typedef struct {
-    AXVPB *ax; /* 0: silent */
-    char sound[0x54];
-    u32 mode;
-    f32 volume;
-    f32 range;
-    char p64[0x18];
-    f32 volumeStep;
-    u16 steps;
-    u16 delay;
-} Voice;
+    u16 state;    /* AX voice state, named in 802643a0 */
+} S80264810;
+s32 fn_80297d78(s32);
+s32 fn_80297d50();
 
-int OSDisableInterrupts(void);
-int OSRestoreInterrupts(int level);
+s32 fn_80264810(S80264810 **arg0) {
+    s32 temp_r3;
+    s32 var_r31;
+    S80264810 *temp_r4;
 
-s32 fn_80264810(Voice *voice) {
-    int level;
-    AXVPB *ax;
-    s32 active;
-
-    level = OSDisableInterrupts();
-    ax = voice->ax;
-    active = 0;
-    if (ax != NULL && ax->state != 0) {
-        active = 1;
+    temp_r3 = fn_80297d50();
+    temp_r4 = *arg0;
+    var_r31 = 0;
+    if ((temp_r4 != NULL) && ((u16) temp_r4->state != 0)) {
+     var_r31 = 1;
     }
-    OSRestoreInterrupts(level);
-    return active;
+    fn_80297d78(temp_r3);
+    return var_r31;
 }

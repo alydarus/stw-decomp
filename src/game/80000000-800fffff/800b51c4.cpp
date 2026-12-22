@@ -10,7 +10,7 @@ struct O { u16 h; char p2[2]; A *x4; int x8; void *xc; };
 struct OB { F8 b; };
 extern "C" char D_80311958[], D_8031c0a0[];
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *, int);
+extern "C" void FUN_800abb38(void *, void *, int);
 extern "C" void fn_8015e46c(A *, int, int);
 extern "C" void fn_800404ac(A *);
 static inline void init(O *o, A *a, int z, int one, int n, char *vt) {
@@ -45,7 +45,7 @@ extern "C" O *fn_800b51c4(O *o, A *a) {
         float d = 0.05f * (float)a->x1a8;
         a->x1a4 = d - a->x1a0;
     }
-    fn_800abb38(a->xe0, a->xe0, k);
+    FUN_800abb38(a->xe0, a->xe0, k);
     fn_8015e46c(a, 0xf, -1);
     if (a->test()) fn_800404ac(a);
     return o;

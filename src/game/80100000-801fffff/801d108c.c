@@ -7,8 +7,8 @@ extern float sda_m8000;
 extern float sda2_m4cd8;
 extern void fn_8018383c(void *, void *, int);
 extern void fn_8015f5c4(void *, void *);
-extern unsigned fn_802cd3cc(void *);
-extern unsigned fn_802c3318(float);
+extern unsigned strlen(void *);
+extern unsigned __cvt_fp2unsigned(float);
 extern unsigned fn_8003c95c(void *, unsigned *);
 void fn_801d108c(O *o, void *a, unsigned b, void *c, u8 d) {
     o->x20 = a;
@@ -18,8 +18,8 @@ void fn_801d108c(O *o, void *a, unsigned b, void *c, u8 d) {
     o->x28 = b;
     o->b2c = d;
     if (o->x28 == 0) {
-        unsigned t = fn_802c3318(sda2_m4cd8 * (float)fn_802cd3cc(o->x20));
+        unsigned t = __cvt_fp2unsigned(sda2_m4cd8 * (float)strlen(o->x20));
         o->x28 = fn_8003c95c(&sda_m7d28, &t);
     }
-    o->x28 = fn_802c3318((float)o->x28 * sda_m8000);
+    o->x28 = __cvt_fp2unsigned((float)o->x28 * sda_m8000);
 }
