@@ -1,30 +1,6 @@
-/* near_toggle_state @ 801470b0  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* 80147108 passes CameraState.next (+0x40), special (+0x48) and current (+0x50) to 801471c8.
-   801471d8 tests ModeRequest.wanted and compares its mode with CameraState.mode. */
+/* near_toggle_state @ 801470b0  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
-
-typedef struct ModeRequest {
-    u8 wanted;
-    int mode;
-} ModeRequest;
-
-typedef struct CameraState {
-    int mode;
-    char p4[0x40 - 4];
-    ModeRequest next;
-    ModeRequest special;
-    ModeRequest current;
-} CameraState;
-
-void fn_801471d8(CameraState *, ModeRequest *);
-
-void fn_801470b0(CameraState *camera)
-{
-    if (camera->special.wanted) {
-        fn_801471d8(camera, &camera->special);
-        return;
-    }
-    fn_801471d8(camera, &camera->next);
-    camera->special.wanted = 0;
-    camera->special.mode = 7;
-}
+typedef struct FlagWord { s8 on; u8 x1[3]; s32 value; } FlagWord;
+typedef struct Obj48 { u8 x0[0x40]; FlagWord x40; FlagWord x48; } Obj48;
+void fn_801471d8(Obj48 *, FlagWord *);
+void fn_801470b0(Obj48 *o) { if ((u8)o->x48.on != 0) { fn_801471d8(o, &o->x48); return; } fn_801471d8(o, &o->x40); o->x48.on = 0; o->x48.value = 7; }

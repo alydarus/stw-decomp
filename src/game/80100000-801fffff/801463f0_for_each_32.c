@@ -1,28 +1,16 @@
-/* for_each_32 @ 801463f0  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* 801462ec bounds count (+8) by capacity (+4), stores the key and index at +4 and +8
-   of a 32-byte entry, then increments count. 80146550 uses its first pointer and counts. */
+/* for_each_32 @ 801463f0  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
-
-typedef struct Group {
-    struct Member *first;
-    u32 key;
-    int index;
-    u16 count;
-    u16 maxCount;
-    char p10[0x10];
-} Group;
-
-typedef struct List {
-    Group *items;
-    u32 capacity;
+extern char D_8035B330[];
+extern f32 sda13_m7528;
+extern char D_803007C8[];
+extern u32 sda13_m6888;
+extern s32 sda13_m7504;
+/* clears every 0x20-byte slot of the table (80146658) */
+typedef struct CharSlot { u8 bytes[0x20]; } CharSlot;
+typedef struct CharSlotTable {
+    CharSlot *slots;
     u32 count;
-} List;
-
-void fn_80146658(Group *);
-
-void fn_801463f0(List *list)
-{
-    u32 i;
-    for (i = 0; i < list->capacity; i++)
-        fn_80146658(&list->items[i]);
-}
+} CharSlotTable;
+//@ 801463f0 for_each_32
+void fn_80146658(CharSlot *);
+void fn_801463f0(CharSlotTable *t) { u32 i; for (i = 0; i < t->count; i++) fn_80146658(&t->slots[i]); }

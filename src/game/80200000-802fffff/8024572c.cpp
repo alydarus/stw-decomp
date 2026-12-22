@@ -1,6 +1,7 @@
 /* 8024572c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func clear__4PoolFv */
 //CPP
 #include "match/ctx.h"
+#include "match/bitpool.h"
 
 
 #include "match/ctx.h"
@@ -15,7 +16,7 @@ struct Item { char p[0x370]; };
 
 struct Pool {
 
-    char p0[4]; u8 cap; u8 count; char p6[2]; Item *base; Item **items; int x10; int x14; u16 x18; char p1a[2]; int x1c; char p20[4]; u8 *x24;
+    char p0[4]; u8 cap; u8 count; char p6[2]; Item *base; Item **items; BitPool blocks;    /* match/bitpool.h */
 
     void clear();
 
@@ -47,11 +48,11 @@ static inline void body(Pool *p, int z) {
 
     }
 
-    p->x14 = z;
+    p->blocks.used = z;
 
-    p->x18 = z;
+    p->blocks.next = z;
 
-    for (k = z; k < (p->x1c + 7) >> 3; k++) p->x24[k] = z;
+    for (k = z; k < (p->blocks.size + 7) >> 3; k++) p->blocks.bits[k] = z;
 
     p->count = 0;
 

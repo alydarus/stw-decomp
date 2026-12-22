@@ -10,16 +10,16 @@ extern u8 sda13_m5b7c;
 extern Q *const sda2_m27a0;
 int OSDisableInterrupts(void);
 void fn_b_802b662c(void);
-void fn_c(int, int);
-void fn_d(void);
-void fn_e(int, int);
-void fn_f(int);
-void fn_g(void);
-void fn_h(int);
+void __GXWriteFifoIntEnable(int, int);
+void PPCSync(void);
+void __GXWriteFifoIntReset(int, int);
+void __GXFifoLink(int);
+void __GXFifoReadEnable(void);
+void OSRestoreInterrupts(int);
 void fn_802b628c(C *c) {
     int ie = OSDisableInterrupts();
     fn_b_802b662c();
-    fn_c(0, 0);
+    __GXWriteFifoIntEnable(0, 0);
     sda13_m5b84 = c;
     sda13_m5bac->h20 = c->w0;
     sda13_m5bac->h24 = c->w4;
@@ -35,15 +35,15 @@ void fn_802b628c(C *c) {
     sda13_m5bac->h3a = (c->w14 >> 16) & 0x3fff;
     sda13_m5bac->h2a = (unsigned)c->wc >> 16;
     sda13_m5bac->h2e = (unsigned)c->w10 >> 16;
-    fn_d();
+    PPCSync();
     if (sda13_m5b88 == sda13_m5b84) {
         sda13_m5b7c = 1;
-        fn_e(1, 0);
-        fn_f(1);
+        __GXWriteFifoIntEnable(1, 0);
+        __GXFifoLink(1);
     } else {
         sda13_m5b7c = 0;
-        fn_e(0, 0);
-        fn_f(0);
+        __GXWriteFifoIntEnable(0, 0);
+        __GXFifoLink(0);
     }
     {
         unsigned v = sda2_m27a0->w8;
@@ -52,7 +52,7 @@ void fn_802b628c(C *c) {
         sda13_m5bac->h2 = v;
     }
     sda13_m5bac->h2 = sda2_m27a0->w8;
-    fn_e(1, 1);
-    fn_g();
-    fn_h(ie);
+    __GXWriteFifoIntReset(1, 1);
+    __GXFifoReadEnable();
+    OSRestoreInterrupts(ie);
 }

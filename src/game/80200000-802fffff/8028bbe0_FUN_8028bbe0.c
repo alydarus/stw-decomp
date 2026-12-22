@@ -1,22 +1,32 @@
 /* FUN_8028bbe0 @ 8028bbe0  EXACT with GC/2.7 -O4,s (variant bf+cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
-#include "match/C/ctx_C.h"
-M2C_UNK fn_8028bc64(char *, u32);
 
-void fn_8028bbe0(char *arg0, const char *arg1, f32 farg0) {
-    u32 var_r31;
+/* Particles set-up (the object of Stop 8028bbcc: active and spawning bits at +0x24; a hundred particles, each set up
+   by 8028bc64): position from v, the float +0x20 from f, both bits on, then the hundred particles. */
+typedef struct V4 {
+    f32 x, y, z, w;
+} V4;
+typedef struct Particles {
+    u8 p0[0x10];
+    V4 pos;
+    f32 x20;
+    u8 active : 1;
+    u8 spawning : 1;
+} Particles;
+void fn_8028bc64(Particles *, u32);
 
-    var_r31 = 0U;
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) M2C_CFIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_CFIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_CFIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x20) = farg0;
-    ((BF8 *)((char *)(arg0) + 0x24))->b0 = 1;
-    ((BF8 *)((char *)(arg0) + 0x24))->b1 = 1;
-    do {
-        fn_8028bc64(arg0, var_r31);
-        var_r31 += 1;
-    } while (var_r31 < 0x64U);
+void fn_8028bbe0(Particles *p, const V4 *v, f32 f) {
+    u32 i;
+
+    p->pos.x = v->x;
+    p->pos.y = v->y;
+    p->pos.z = v->z;
+    p->pos.w = v->w;
+    p->x20 = f;
+    p->active = 1;
+    p->spawning = 1;
+    for (i = 0; i < 100; i++) {
+        fn_8028bc64(p, i);
+    }
 }

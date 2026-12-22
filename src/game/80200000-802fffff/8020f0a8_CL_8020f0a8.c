@@ -1,13 +1,20 @@
 /* CL_8020f0a8 @ 8020f0a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
+#include "match/ptrpool.h"
+typedef struct Item_8020f0a8 {
+    int x0;
+    int handle;    /* released through 80193e28, as in 8020fadc */
+    int x8;
+    int xc;
+} Item_8020f0a8;
 extern int sda13_m6a54;
-void fn_80193e28(int, int);
-void fn_8020f0a8(char *p) {
-    char *e; int z = 0; int i;
-    for (i = z; i < *(int *)(p + 4); i++) {
-        e = ((char **)*(char **)(p + 0xc))[i];
-        fn_80193e28(sda13_m6a54, (int)(e + 4));
-        *(int *)(e + 0xc) = z;
+void fn_80193e28(int, int *);
+void fn_8020f0a8(PtrPool *p) {
+    Item_8020f0a8 *e; int z = 0; int i;
+    for (i = z; i < p->count; i++) {
+        e = p->items[i];
+        fn_80193e28(sda13_m6a54, &e->handle);
+        e->xc = z;
     }
-    *(int *)(p + 4) = 0;
+    p->count = 0;
 }

@@ -12,7 +12,7 @@ typedef struct S { char p0[4]; A *x4; char p8[0x58 - 8]; BF x58; } S;
 extern const f32 sda2_m4e30, sda2_m4e2c, sda2_m4e28, sda2_m4dc4;
 extern int sda_m6630;
 void fn_8007b3ec(int *);
-void fn_800abb38(int *, int *);
+void FUN_800abb38(int *, int *);
 f32 fn_80206100(int *);
 void fn_8015e46c(A *, int, int);
 static inline f32 FrameT(int n) { f32 t = sda2_m4e28 * (f32)n; return t; }
@@ -26,12 +26,12 @@ static inline void Play(A *a, int id) {
     a->x1a0 = a->x198;
     a->x1a8 = a->x194 + 2;
     a->x1a4 = FrameT(a->x1a8) - a->x1a0;
-    fn_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->xe0, &a->xe0);
 }
 static inline void Hold(A *a) {
     a->x198 = sda2_m4e30;
     a->x194 = 0;
-    fn_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->xe0, &a->xe0);
 }
 static inline u8 TryF5(S *s) {
     if (fn_80206100(&sda_m6630) < sda2_m4dc4) {

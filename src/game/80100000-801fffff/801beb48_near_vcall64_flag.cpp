@@ -68,8 +68,8 @@ struct VT {
     virtual int v64(int);
 };
 extern char D_8035B330[];
-int fn_80066434(void);
-VT *fn_8006a218(char *, unsigned short);
+extern "C" int fn_80066434(void);
+extern "C" VT *fn_8006a218(char *, unsigned short);
 unsigned char fn_801beb48(char *p, int a) {
     unsigned char r = 0;
     if ((unsigned char)fn_80066434() != 0) {

@@ -8,8 +8,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -21,7 +21,7 @@ struct V4 {
     void operator/=(f32 k) { f32 m = 1.0f / k; x *= m; y *= m; z *= m; }
     void operator-=(const V4 &b) { x -= b.x; y -= b.y; z -= b.z; }
 };
-static inline void rot(f32 *x, f32 *z, f32 a) { f32 c, s, t; t = *x; s = fn_802d17a8(a); c = fn_802d1d10(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
+static inline void rot(f32 *x, f32 *z, f32 a) { f32 c, s, t; t = *x; s = cos(a); c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
 /* the second turn goes through this one-level wrapper in the original: x50 is coloured (f25, lfs at 0x8000fc48) between cos #1 (f26) and sin #2 (f24) */
 static inline void rotV(V4 *v, f32 a) { rot(&v->x, &v->z, a); }
 struct P { char p[8]; f32 x8; char pc[4]; f32 x10, x14, x18, x1c; };
@@ -81,7 +81,7 @@ u8 fn_8001001c(O_80311690 *, f32);
 int fn_800102f4(O_80311690 *, f32);
 void fn_80056324(A *);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 }
 static inline int rndi(f32 q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -98,7 +98,7 @@ static inline void setState(A *p, int s, f32 k) {
     p->x1a0 = p->x198;
     p->x1a8 = p->x194 + 2;
     { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 O_80311690::O_80311690(A *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
     int st;

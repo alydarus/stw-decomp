@@ -1,26 +1,11 @@
-/* FUN_80147070 @ 80147070  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* 80147108 passes CameraState.next (+0x40), special (+0x48) and current (+0x50) to 801471c8.
-   801471d8 tests ModeRequest.wanted and compares its mode with CameraState.mode. */
+/* FUN_80147070 @ 80147070  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
 #include "match/ctx.h"
+typedef struct FlagWord { s8 on; u8 x1[3]; s32 value; } FlagWord;
+typedef struct Obj48 { u8 x0[0x40]; FlagWord x40; FlagWord x48; } Obj48;
+void fn_801471d8(Obj48 *, FlagWord *);
 
-typedef struct ModeRequest {
-    u8 wanted;
-    int mode;
-} ModeRequest;
-
-typedef struct CameraState {
-    int mode;
-    char p4[0x40 - 4];
-    ModeRequest next;
-    ModeRequest special;
-    ModeRequest current;
-} CameraState;
-
-void fn_801471d8(CameraState *, ModeRequest *);
-
-void fn_80147070(CameraState *camera)
-{
-    fn_801471d8(camera, &camera->next);
-    camera->special.wanted = 0;
-    camera->special.mode = 7;
+void fn_80147070(Obj48 *o) {
+    fn_801471d8(o, &o->x40);
+    o->x48.on = 0;
+    o->x48.value = 7;
 }

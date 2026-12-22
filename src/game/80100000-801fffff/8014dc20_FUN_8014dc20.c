@@ -1,39 +1,17 @@
-/* FUN_8014dc20 @ 8014dc20  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* 8014cdb8 uses Guide.actor (+0x20), state (+0x58) and place (+0x5c).
-   character_generated.h gives char_type at +0xc4 and activity at +0x24c,
-   followed by activity_owner at +0x2cc (8001e67c). */
+/* FUN_8014dc20 @ 8014dc20  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_7slots.h"
+#include "include/game_enums.h"
+void fn_8014e9a8(AIActivity *, u8);
+void fn_8014ece8(AIActivity *);
 
-typedef struct ActivitySlot {
-    char activity[0x80];
-    struct Character *activity_owner;
-} ActivitySlot;
+void fn_8014dc20(Ent7Child *e) {
+    AIChar *h;
 
-typedef struct Character {
-    char p0[0xc4];
-    int char_type;
-    char pc8[0x24c - 0xc8];
-    ActivitySlot activity;
-} Character;
-
-typedef struct Guide {
-    char p0[0x20];
-    Character *actor;
-    char p24[0x58 - 0x24];
-    int state;
-    u8 place;
-} Guide;
-
-void fn_8014e9a8(ActivitySlot *, u8 place);
-void fn_8014ece8(ActivitySlot *);
-
-void fn_8014dc20(Guide *guide)
-{
-    Character *actor = guide->actor;
-
-    if (actor->char_type == 0x43) {
-        fn_8014ece8(&actor->activity);
+    h = e->host;
+    if (h->char_type == CT_HYDRA_MOTHERHEAD) {
+        fn_8014ece8(&h->activity);
         return;
     }
-    fn_8014e9a8(&actor->activity, guide->place);
+    fn_8014e9a8(&h->activity, e->slot);
 }
