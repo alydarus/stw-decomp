@@ -58,7 +58,7 @@ int fn_8006af5c(char *, int);
 int fn_8007675c(char *, int, int);
 void fn_801cfc58(void *, int, int);
 struct T { char p[0x38]; int x38; int x3c; };
-L3_8032fc7c *fn_8026a3e8(T *self, S **argp) {
+extern "C" L3_8032fc7c *fn_8026a3e8(T *self, S **argp) {
     S *s = *argp;
     P d;
     V4 t, u;

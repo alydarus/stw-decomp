@@ -1,8 +1,9 @@
 /* fn8015b00cb @ 8015b00c  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-s32 fn_8015b00c(char *p) {
-    switch (*(u32 *)(p + 0x5f4)) {
+typedef struct Kind5f4 { u8 x0[0x5f4]; u32 x5f4; } Kind5f4;
+s32 fn_8015b00c(Kind5f4 *p) {
+    switch (p->x5f4) {
     case 0:
     case 6:
     case 7:

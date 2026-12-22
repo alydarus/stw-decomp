@@ -125,24 +125,24 @@ typedef struct C { int n; P *p; Q *q; } C;
 extern char D_8031baa8[];
 extern void fn_8000ba54(F *);
 extern void fn_8000ba74(F *, int);
-extern void fn_80007d68(Str *, char *);
-extern char *fn_80008ab0(Str *);
-extern void fn_80007fb4(Str *, int);
+extern "C" void fn_80007d68(Str *, char *);
+extern "C" char *fn_80008ab0(Str *);
+extern "C" void fn_80007fb4(Str *, int);
 extern int fn_802cc014(char *, const char *, ...);
 extern int fn_802d2188(const char *, const char *);
-extern void *fn_80268b30(int, char *, const char *, int, int);
-extern int fn_80268d78(void *);
-extern void fn_8007bad8(const char *, ...);
-extern int fn_8009a848(C *);
-extern void fn_8009d200(O *, char *, P *);
-extern void fn_8009d79c(O *, char *, Q *, void *);
+extern "C" void *fn_80268b30(int, char *, const char *, int, int);
+extern "C" int fn_80268d78(void *);
+extern "C" void fn_8007bad8(const char *, ...);
+extern "C" int fn_8009a848(C *);
+extern "C" void fn_8009d200(O *, char *, P *);
+extern "C" void fn_8009d79c(O *, char *, Q *, void *);
 
 static inline char getc_(F *f) {
     if (f->cur == f->end && !f->fill()) return -1;
     return *f->cur++;
 }
 
-int fn_8009cc7c(O *o, char *name, void *arg) {
+extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
     char line[0x1000];
     char key[0x1000];
     int fb[8];

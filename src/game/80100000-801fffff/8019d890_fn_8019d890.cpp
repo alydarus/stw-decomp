@@ -1,7 +1,7 @@
 /* fn_8019d890 @ 8019d890  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and corrected by GPT-6.2 Astra)
    The clean caller 0x8019d6cc declares the C entry point with void *. GC 0x8019d8b8..0x8019d8cc,
    its twin 0x8019d938..0x8019d948 and Xbox 0x3c7a6..0x3c7b3 compute the same indexed record.
-   dec_first takes the handle as its second argument: GC 0x8019d8e0..0x8019d8e8 and Xbox 0x3c7bc..0x3c7c8 pass it, and 0x8019a7d0 reads its key at +4. */
+   fn_8019a768 takes the handle as its second argument: GC 0x8019d8e0..0x8019d8e8 and Xbox 0x3c7bc..0x3c7c8 pass it, and 0x8019a7d0 reads its key at +4. */
 #include "match/ctx.h"
 
 struct Q {
@@ -22,7 +22,7 @@ struct O {
     char *x3a8;
 };
 
-extern "C" void dec_first(char *, H *);
+extern "C" void fn_8019a768(char *, H *);
 
 extern "C" void fn_8019d890(void *object) {
     O *o = static_cast<O *>(object);
@@ -31,7 +31,7 @@ extern "C" void fn_8019d890(void *object) {
         Q *q = o->x368[i]->cur();
         if (q->xc != 0xffffffff) {
             q->xc = 0xffffffff;
-            dec_first(o->x3a8 + 0xc, o->x368[i]);
+            fn_8019a768(o->x3a8 + 0xc, o->x368[i]);
         }
     }
 }

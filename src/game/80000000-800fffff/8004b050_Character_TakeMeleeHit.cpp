@@ -38,20 +38,20 @@ int character_peek_damage_result(Character *c, int dmg, Character *by);
 void HudKill(Character *a);         // fn_801cf01c
 void hud_target_health_display(Character *c, bool killed);
 void *fn_801f5454(Character *c);
-void fn_8016226c(void *tbl, void *buf, int type, int uid);
-int fn_80049518(Character *c);
-void fn_800ccd04(void *hud, int a, void *b, int c, int maxhp, int before, int after);
+extern "C" void fn_8016226c(void *tbl, void *buf, int type, int uid);
+extern "C" int fn_80049518(Character *c);
+extern "C" void fn_800ccd04(void *hud, int a, void *b, int c, int maxhp, int before, int after);
 void fn_8009f650(Health *h, Character *a);
 void Character_notify_ai_of_hit(Character *v, Character *a, int x);
 void Health_break_shield(Health *h, int x);
-void fn_80051cc4(Character *v, Character *a);
+extern "C" void fn_80051cc4(Character *v, Character *a);
 void Score_finisher_streak(void *score, int exp, int maxhp);
-void fn_801cebe0(Character *c);
+extern "C" void fn_801cebe0(Character *c);
 bool character_apply_damage_check_death(Character *c, int dmg, Character *by);
 int character_apply_damage_notify(Character *c, int dmg, Character *by, int force);
 void Activities_StartZombieRise(void *act, Character *by);
 void Activities_StartExplosiveDeath(void *act, Character *by, int a, int b);
-void fn_80050680(float dmg, Character *v, Character *a, bool killed);
+extern "C" void fn_80050680(float dmg, Character *v, Character *a, bool killed);
 void impact_dispatch(Character *v, int impact, Character *a, float *p, int x);
 extern unsigned char D_803c1e58[];
 

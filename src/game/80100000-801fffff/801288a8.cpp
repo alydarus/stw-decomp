@@ -1,15 +1,18 @@
 /* 801288a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801288a8 */
 //CPP
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } BA;
 typedef struct E E;
-typedef struct { char p0[0x2c]; void *x2c; char p30[0xc]; BA x3c; char p3d[0x98 - 0x3d]; void *x98; } S;
-typedef struct { char p0[0x104]; S *x104; char p108[0x11c - 0x108]; int x11c; } C;
+/* the navigator (combat manager +0x104, AI modules spec): +0x2c target, +0x3c flags */
+typedef struct { char p0[0x2c]; void *target; char p30[0xc]; BA x3c; char p3d[0x98 - 0x3d]; void *x98; } S;
+typedef struct { char p0[0x104]; S *navigator; char p108[0x11c - 0x108]; int melee_flag; } C;
 struct E {
-    char p0[0x14]; float x14; char p18[4]; float x1c; char p20[0x31a - 0x20]; short x31a;
-    char p31c[0x548 - 0x31c]; C *x548; char p54c[0x588 - 0x54c]; E **x588; char p58c[4]; float *x590; char p594[4]; int x598;
+    char p0[0x14]; float pos_x; char p18[4]; float pos_z; char p20[0x31a - 0x20]; short hp;
+    char p31c[0x548 - 0x31c]; C *combat_mgr; char p54c[0x588 - 0x54c]; E **x588; char p58c[4]; float *x590; char p594[4]; int x598;
 };
 typedef struct { char p0[0x2c]; E *x2c; char p30[0x50]; E *x80; } T;
 struct V { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual void *get(); };
@@ -24,19 +27,19 @@ extern "C" void fn_801288a8(T *t) {
     int n = me->x598;
     E *e;
     int i, j, k;
-    if (me->x31a < 0x32) {
+    if (me->hp < 0x32) {
         for (i = 0; i < n; i++) {
             E *m = t->x80;
             float dx, dz;
             e = m->x588[i];
-            dz = e->x1c - m->x1c;
-            dx = e->x14 - m->x14;
-            if (e == sda_m7708 || e->x548 == 0) {
+            dz = e->pos_z - m->pos_z;
+            dx = e->pos_x - m->pos_x;
+            if (e == sda_m7708 || e->combat_mgr == 0) {
                 fn_80125968(t, e, 1, m->x590[i]);
                 return;
             }
             if (e != t->x2c && dx * dx + dz * dz <= 25.0f) {
-                S *s = e->x548->x104;
+                S *s = e->combat_mgr->navigator;
                 void *own;
                 if (s->x3c.b4) {
                     if (s->x98) {
@@ -46,9 +49,9 @@ extern "C" void fn_801288a8(T *t) {
                         own = 0;
                     }
                 } else {
-                    own = s->x2c;
+                    own = s->target;
                 }
-                if (own == t->x80 && e->x548->x11c == 1 && fn_8012b0ac(t, e, 144.0f)) {
+                if (own == t->x80 && e->combat_mgr->melee_flag == 1 && fn_8012b0ac(t, e, 144.0f)) {
                     fn_80125968(t, e, 1, t->x80->x590[i]);
                     return;
                 }
@@ -59,8 +62,8 @@ extern "C" void fn_801288a8(T *t) {
         E *m = t->x80;
         float dx, dz;
         e = m->x588[j];
-        dz = e->x1c - m->x1c;
-        dx = e->x14 - m->x14;
+        dz = e->pos_z - m->pos_z;
+        dx = e->pos_x - m->pos_x;
         if (e != t->x2c && dx * dx + dz * dz <= 64.0f && !fn_8003aee0(m, e, 0.0f) && fn_8012b0ac(t, e, 144.0f)) {
             fn_80125968(t, e, 1, t->x80->x590[j]);
             return;
@@ -69,8 +72,8 @@ extern "C" void fn_801288a8(T *t) {
             E *m2 = t->x80;
             float dx2, dz2;
             e = m2->x588[k];
-            dz2 = e->x1c - m2->x1c;
-            dx2 = e->x14 - m2->x14;
+            dz2 = e->pos_z - m2->pos_z;
+            dx2 = e->pos_x - m2->pos_x;
             if (e != t->x2c && dx2 * dx2 + dz2 * dz2 <= 64.0f && fn_8012b0ac(t, e, 144.0f)) {
                 fn_80125968(t, e, 1, t->x80->x590[k]);
                 return;

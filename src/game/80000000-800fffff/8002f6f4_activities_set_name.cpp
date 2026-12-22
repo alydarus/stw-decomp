@@ -23,13 +23,13 @@ extern "C" {
 void fn_8000540c(void *, int, int);
 void fn_8018383c(const char *, void *, int);
 void *fn_80268b30(int size, const char *pool, const char *file, int line, int align);
-char *fn_802cd314(char *, const char *);
-int fn_802cd3cc(const char *);
+char *strcpy(char *, const char *);
+int strlen(const char *);
 }
 extern "C" void fn_8002f6f4(NamedOrder *o, const char *name) {
-    int length = fn_802cd3cc(name);
+    int length = strlen(name);
     o->name = (char *)fn_80268b30(length + 1, D_80311e48, "activities.cpp", 2555, 4);
     fn_8000540c(o->name, 0, length + 1);
-    fn_802cd314(o->name, name);
+    strcpy(o->name, name);
     fn_8018383c(name, &o->script, 0);
 }

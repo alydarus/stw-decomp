@@ -6,7 +6,7 @@ typedef struct { char p[0x40]; char x40[0xae4 - 0x40]; void *slots[5]; void *xaf
 extern G *sda_m62a8;
 extern float sda2_m6c88;
 extern char D_803c6124[];
-extern void fn_8008e874(O *, void *, float *);
+extern void FUN_8008e874(O *, void *, float *);
 extern void fn_80258354(G *);
 extern void fn_8004423c(void *, O *, void *, void *, float);
 extern void fn_8018a4c8(void *, void *, int);
@@ -21,7 +21,7 @@ void fn_80097238(O *o, void *x) {
             break;
         }
     }
-    fn_8008e874(o, o->xaf8, &t);
+    FUN_8008e874(o, o->xaf8, &t);
     g = sda_m62a8;
     if (g->xc8 == 0) {
         fn_80258354(g);

@@ -1,6 +1,6 @@
 /* fn @ 800db25c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Rewrite of a tricked match. Removes an id from a list: clears the current id (and tells the manager at r13-0x7500,
- * through FUN_800d205c with its +0x20 and 0) when it is the one removed, then for every slot holding the id shifts the
+ * through fn_800d205c with its +0x20 and 0) when it is the one removed, then for every slot holding the id shifts the
  * later slots down by one and zeroes the last one.
  * - Slots are reached through an accessor taking the index: the DOL computes j - 1 and count - 1 as values and scales
  *   them before the indexed store (800db2c4/c8, 800db2e8/f0); writing ids[j - 1] directly folds the -4 into the
@@ -24,14 +24,14 @@ struct Mgr_800db25c {
 
 extern "C" {
 extern Mgr_800db25c *sda_m7500;
-void FUN_800d205c(int a, int b);
+void fn_800d205c(int a, int b);
 }
 
 extern "C" void fn(IdList *l, u32 id)
 {
     if (l->cur == id) {
         l->cur = 0;
-        FUN_800d205c(sda_m7500->x20, 0);
+        fn_800d205c(sda_m7500->x20, 0);
     }
     for (u32 i = 0; i < l->count; i++) {
         u32 v = l->at(i);

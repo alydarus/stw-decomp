@@ -1,19 +1,25 @@
 /* fn_802b8dcc @ 802b8dcc  EXACT GC/1.2.5n -O4,p -inline auto -str reuse,readonly - gama20000 (AI-generated, GLM-5.3-Flash, Claude Opus 5.5) */
-/* Lighting unit (GXLoadLightObjImm 802b9080 and the light procedures around it): six float stores to +0x10..+0x24
-   of the light object at 802b8dcc..e0, the shape of GXInitLightAttn (GXLighting.h 11); GXInitLightSpot and
-   GXInitLightDistAttn write the same two triples at 802b8f54..5c and 802b9038..40. */
-#include "match/ctx.h"
+/* GX GXLight.c GXInitLightAttn (TP libs/dolphin/src/gx/GXLight.c): it precedes GXInitLightSpot 802b8de8 and stores the
+   six attenuation factors to a[0..2] (+0x10) and k[0..2] (+0x1c) of the light object, the fields that GXInitLightSpot
+   (802b8f54..5c) and GXInitLightDistAttn (802b9038..40) also write. */
+#include "refs/tp/libs/dolphin/include/dolphin/gx.h"
 
-struct St {
-    char pad[0x10];
-    f32 x10, x14, x18, x1c, x20, x24;
-};
+typedef struct {
+    u32 reserved[3];
+    u32 Color;
+    f32 a[3];
+    f32 k[3];
+    f32 lpos[3];
+    f32 ldir[3];
+} __GXLightObjInt_struct; /* GXLight.c private light object (TP libs/dolphin/src/gx/GXLight.c) */
 
-void fn_802b8dcc(struct St *o, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f) {
-    o->x10 = a;
-    o->x14 = b;
-    o->x18 = c;
-    o->x1c = d;
-    o->x20 = e;
-    o->x24 = f;
+void GXInitLightAttn(GXLightObj *lt_obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2) {
+    __GXLightObjInt_struct *obj = (__GXLightObjInt_struct *)lt_obj;
+
+    obj->a[0] = a0;
+    obj->a[1] = a1;
+    obj->a[2] = a2;
+    obj->k[0] = k0;
+    obj->k[1] = k1;
+    obj->k[2] = k2;
 }

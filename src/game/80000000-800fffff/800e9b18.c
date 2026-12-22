@@ -18,7 +18,7 @@ extern void fn_80043c9c(E *, int);
 extern void fn_801471d8(void *, void *);
 extern void fn_800ebe44(O *);
 extern void fn_800e9c94(O *);
-extern void fn_802cd314(char *, const char *);
+extern void strcpy(char *, const char *);
 void fn_800e9b18(O *o) {
     o->x797 = 0;
     fn_800ec1a8(o);
@@ -46,7 +46,7 @@ void fn_800e9b18(O *o) {
     o->x795 = 0;
     o->x796 = 0;
     o->x7c0 = 0;
-    fn_802cd314(D_8031d160 + 0x600, D_802f9f40 + 0x1d4);
+    strcpy(D_8031d160 + 0x600, D_802f9f40 + 0x1d4);
     if (o->x78c == 0x14) {
         o->x78c = 0;
         o->x788 = 0;

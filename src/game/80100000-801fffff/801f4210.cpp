@@ -12,8 +12,8 @@
    Clamp() and Mag() are written as small inlines; both are used three times or more here. */
 typedef unsigned char u8;
 typedef float f32;
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 static inline void sqrt_ip(f32 *px) {
@@ -51,8 +51,8 @@ struct V4 {
     f32 Mag() const { return Sqrt(x * x + y * y + z * z); }
     void RotY(f32 a) {
         f32 t = x;
-        f32 c = (f32)fn_802d17a8(a);
-        f32 s = (f32)fn_802d1d10(a);
+        f32 c = (f32)cos(a);
+        f32 s = (f32)sin(a);
         x = x * c + z * s;
         z = t * -s + z * c;
     }

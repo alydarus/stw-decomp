@@ -11,7 +11,7 @@ struct Order { char p0[0x18]; int x18; char p1c[0x70 - 0x1c]; };
 struct Chr { char p0[0x53c]; Order *x53c; char p540[0x548 - 0x540]; void *x548; };
 struct List { void **x0; char p4[0x10 - 4]; u32 x10; };
 extern "C" u8 FUN_801e7b08(List *l, Ent *e);
-extern "C" void FUN_801d8b34(Order *o, Ent *e, u8 f);
+extern "C" void fn_801d8b34(Order *o, Ent *e, u8 f);
 struct Ctl {
     char p0[0x44];
     Chr **x44;
@@ -22,7 +22,7 @@ struct Ctl {
     void x11f4e0(Ent *e, u8 f) {
         for (u32 i = 0; i < x4c; i++) {
             Order *o = x44[i]->x53c;
-            if (o->x18 == 0x1b) FUN_801d8b34(o, e, f);
+            if (o->x18 == 0x1b) fn_801d8b34(o, e, f);
         }
     }
     /* inline in both Xbox 0x11f6d0 and 0x11f710 */

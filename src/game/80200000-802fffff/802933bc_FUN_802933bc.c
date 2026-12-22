@@ -1,23 +1,23 @@
 /* FUN_802933bc @ 802933bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* System shutdown (the shape of 80288b84): the item array +8 is destroyed with its item destructor 80293d38
+   (__destroy_new_array), the pointer list +0xc freed (80268d78), then the block +0x10 cleared (80199f24). */
 #include "match/ctx.h"
-extern char D_80293D38[];
-s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
-M2C_UNK fn_80199f24(char *);
 
-void fn_802933bc(char *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
+typedef struct Item { u8 b[0x24]; } Item;
+typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 x10[1]; } Sys;
+void fn_80293d38(void);
+void fn_80268d78(void *);
+void __destroy_new_array(void *, void *);
+void fn_80199f24(u8 *);
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 8);
-    if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_80293D38));
-        M2C_FIELD(arg0, u32 *, 8) = 0U;
+void fn_802933bc(Sys *s) {
+    if (s->items != NULL) {
+        __destroy_new_array(s->items, fn_80293d38);
+        s->items = NULL;
     }
-    temp_r3_2 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
-        M2C_FIELD(arg0, u32 *, 0xC) = 0U;
+    if (s->arr != NULL) {
+        fn_80268d78(s->arr);
+        s->arr = NULL;
     }
-    fn_80199f24(arg0 + 0x10);
+    fn_80199f24(s->x10);
 }

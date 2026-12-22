@@ -89,15 +89,15 @@ extern char D_8035b330[];
 extern f32 D_80360434[];
 extern int sda_m7030;
 extern const f32 sda2_m7c70, sda2_m7c78;
-extern O *fn_8006a218(char *, int);
-extern void fn_80030330(S *);
+extern "C" O *fn_8006a218(char *, int);
+extern "C" void fn_80030330(S *);
 extern u8 fn_800ed910(int *, V4 *, f32, int, int, int);
-extern void fn_800ed2ec(int *, G *, O *, O *);
+extern "C" void fn_800ed2ec(int *, G *, O *, O *);
 extern void fn_80048e18(G *, int);
-extern void fn_800666ac(S *);
-extern void fn_800440ec(G *, int, int);
-extern u8 fn_8003aee0(G *, int, f32);
-extern void fn_80040824(G *, int, int);
+extern "C" void fn_800666ac(S *);
+extern "C" void fn_800440ec(G *, int, int);
+extern "C" u8 fn_8003aee0(G *, int, f32);
+extern "C" void fn_80040824(G *, int, int);
 static inline u8 chk(G *g)
 {
     if (g->x598 == 0) return 0;

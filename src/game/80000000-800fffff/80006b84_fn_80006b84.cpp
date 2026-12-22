@@ -1,6 +1,6 @@
 /* fn_80006b84 @ 80006b84  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL)
    AI-generated. Blocking DVD read with retry: clears the result word, starts DVDReadAsyncPrio (prio 2) with the
-   callback fn_80006b7c, and while the result is still 0 keeps polling (fn_80006ed8, Pad_poll(0)) and calls
+   callback fn_80006b7c, and while the result is still 0 keeps polling (fn_80006ed8, fn_800894fc(0)) and calls
    fn_80006890 once per second of OSGetTime (bus clock at 0x800000f8 / 4); a positive result is returned, an
    error retries the read after fn_80006890.
    The result word is written by the DVD callback (80006b7c: stw r3,-0x78e8(r13)) and read three times in a row
@@ -18,7 +18,7 @@ extern volatile int sda_m78e8; // VOLATILE-OK: read result set by the DVD callba
 void fn_80006ed8(void);
 void fn_80006b7c(int result, DVDFileInfo *info);
 int DVDReadAsyncPrio(DVDFileInfo *info, void *buf, int len, int off, DVDCallback cb, int prio);
-void Pad_poll(int port);
+void fn_800894fc(int port);
 s64 OSGetTime(void);
 void fn_80006890(void);
 int fn_80006b84(DVDFileInfo *info, void *buf, int len, int off);
@@ -32,7 +32,7 @@ int fn_80006b84(DVDFileInfo *info, void *buf, int len, int off)
         DVDReadAsyncPrio(info, buf, len, off, fn_80006b7c, 2);
         while (sda_m78e8 == 0) {
             fn_80006ed8();
-            Pad_poll(0);
+            fn_800894fc(0);
             static u32 last_sec = 0;
             u32 sec = OSGetTime() / (*(u32 *)0x800000f8 / 4);
             if (sec != last_sec) {

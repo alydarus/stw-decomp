@@ -37,7 +37,7 @@ struct Actor {
 };
 extern PlatformList sda_m70d8;
 extern "C" {
-u8 fn_8004279c(const Actor *, float *, Vec4 *, float, float);
+u8 FUN_8004279c(const Actor *, float *, Vec4 *, float, float);
 u8 fn_80042570(const Actor *a, const Vec4 *to, float height);
 }
 static inline u8 IsHeld(const Actor *a) {
@@ -91,7 +91,7 @@ u8 fn_80042570(const Actor *a, const Vec4 *to, float height) {
     if (CanHold(hang)) {
         float from = height;
         Vec4 at = *to;
-        return fn_8004279c(a, &from, &at, 6.0f, 0.25f);
+        return FUN_8004279c(a, &from, &at, 6.0f, 0.25f);
     }
     return 0;
 }

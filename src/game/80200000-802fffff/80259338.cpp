@@ -34,7 +34,7 @@ struct Grip { char p0[4]; int count; char p8[0x624 - 8]; u8 spare; char p625[0x6
 struct Unit {
     char p0[0x14]; V4 pos; char p24[0xc4 - 0x24]; int kind; char pc8[0x188 - 0xc8]; Grip *grip; Bone *bones;
     char p190[0x22c - 0x190]; float health; char p230[3]; F8 f233; char p234[0x24c - 0x234]; F8 flags24c[2];
-    char p24e[0x2cc - 0x24e]; void *x2cc; char p2d0[0x53c - 0x2d0]; u32 x53c; char p540[4]; u32 x544;
+    char p24e[0x2cc - 0x24e]; void *activity_owner; char p2d0[0x53c - 0x2d0]; u32 order_cur; char p540[4]; u32 order_next;    /* names: Character in include/include/w6_types.h */
     char p548[0x61c - 0x548]; Unit *nextInCell;
 };
 struct Ring { char p0[4]; Unit *owner; char p8[0x36 - 8]; s16 maxHits; s16 hits; u8 done; };
@@ -85,7 +85,7 @@ int fn_80259338(Ring *ring, u8 countOnly, float r) {
         for (j = j0; j <= j1; j++) {
             Unit *u;
             for (u = sda_m7538->First(i, j); u; u = u->nextInCell) {
-                if (u->f233.a3 && !u->f233.a4 && u->x53c == u->x544 && u->health > 2.0f) {
+                if (u->f233.a3 && !u->f233.a4 && u->order_cur == u->order_next && u->health > 2.0f) {
                     V4 from;
                     V4 dir;
                     V4 v1;
@@ -106,7 +106,7 @@ int fn_80259338(Ring *ring, u8 countOnly, float r) {
                                 body[1].a3 = 1;
                                 fn_8001e6c4(body);
                                 u32 q = fn_8001e6fc(0x18, u->flags24c);
-                                if (q) fn_80259c7c(q, u->x2cc, 1);
+                                if (q) fn_80259c7c(q, u->activity_owner, 1);
                                 fn_80022bb8(u->flags24c, 0);
                                 Bone *bone = WeaponBone(ring->owner);
                                 from = bone->Column(3);
