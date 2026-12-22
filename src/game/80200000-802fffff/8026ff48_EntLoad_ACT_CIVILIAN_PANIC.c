@@ -1,26 +1,37 @@
-/* EntLoad_ACT_CIVILIAN_PANIC @ 8026ff48  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* GC 8026ff48 calls 800310ec (Ent_ACT_CIVILIAN_PANIC_init). See the type switch at 80067ad0. */
+/* EntLoad_ACT_CIVILIAN_PANIC @ 8026ff48  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8026ff48b {
+    char p0[0x38];
+    s32 x38;
+    s32 x3c;
+    char x40[0x18];
+    char x58[0x18];
+    s32 x70;
+} S8026ff48b;
+typedef struct S8026ff48 {
+    char p0[0xc];
+    s32 xc;
+} S8026ff48;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
 
 s32 fn_8002ecd4(s32, s32, s32);
 s32 fn_80030fd4(s32);
-s32 Ent_ACT_CIVILIAN_PANIC_init(s32, s32);
+s32 fn_800310ec(s32, s32);
 s32 fn_80172114(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
-s32 fn_8026ff48(char *arg0, char **arg1) {
+s32 fn_8026ff48(S8026ff48 *arg0, S8026ff48b **arg1) {
     s32 var_r31;
-    char *temp_r30;
+    S8026ff48b *temp_r30;
 
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0x88, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-        var_r31 = fn_80030fd4(var_r31);
+     var_r31 = fn_80030fd4(var_r31);
     }
-    Ent_ACT_CIVILIAN_PANIC_init(var_r31, M2C_FIELD(temp_r30, s32 *, 0x70));
-    M2C_FIELD(var_r31, s32 *, 0x50) = (s32) M2C_FIELD(temp_r30, s32 *, 0x3C);
-    fn_80172114((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);
-    fn_8002ecd4(var_r31, (s32) (temp_r30 + 0x40), (s32) (temp_r30 + 0x58));
+    fn_800310ec(var_r31, temp_r30->x70);
+    M2C_FIELD(var_r31, s32 *, 0x50) = (s32) temp_r30->x3c;
+    fn_80172114((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
+    fn_8002ecd4(var_r31, (s32) (temp_r30->x40), (s32) (temp_r30->x58));
     return var_r31;
 }

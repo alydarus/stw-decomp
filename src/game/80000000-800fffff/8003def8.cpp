@@ -1580,7 +1580,7 @@ struct BF30 { u8 f7 : 1; u8 v : 7; };
 struct BF3e { u8 f7 : 1; u8 pad : 7; };
 struct Anim { char pad0[4]; char *keys; char pad8[6]; u16 stride; char pad10[0x20 - 0x10]; f32 o20, o24, o28, o2c; BF30 x30; u8 a31, a32, a33; f32 len34; f32 x38; s8 a3c; s8 a3d; BF3e x3e; };
 extern "C" {
-char *strstr(const char *, const char *);
+char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
 int fn_8003d9d0(Anim *, char *);
@@ -1624,7 +1624,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 static inline bool Find(const char *text, const char *key, const char *fmt, void *v) {
-    char *q = strstr(text, key);
+    char *q = fn_802cd05c(text, key);
     if (q != 0) {
         sscanf(q + strlen(key), fmt, v);
         return true;
@@ -1637,7 +1637,7 @@ extern "C" void fn_8003def8(Anim *a, char *text) {
     a->x30.f7 = 1;
     a->x30.v = 1;
     a->x3e.f7 = 0;
-    bool uo = strstr(text, "USE_OFFSET_ONLY") != 0;
+    bool uo = fn_802cd05c(text, "USE_OFFSET_ONLY") != 0;
     if (uo) {
         f32 v[4];
         int fr, st, en;
@@ -1723,15 +1723,15 @@ extern "C" void fn_8003def8(Anim *a, char *text) {
         }
         a->x38 = 0.05f * (f32)(u32)a->a31;
         w = fn_8003d9d0(a, text);
-        if (strstr(text, "SHIELD_SPARTAN") != 0) {
+        if (fn_802cd05c(text, "SHIELD_SPARTAN") != 0) {
             sh = 0;
-        } else if (strstr(text, "SHIELD_GRUNT") != 0) {
+        } else if (fn_802cd05c(text, "SHIELD_GRUNT") != 0) {
             sh = 4;
-        } else if (strstr(text, "WEAPON_CRASSUS_RIGHT_FOOT") != 0) {
+        } else if (fn_802cd05c(text, "WEAPON_CRASSUS_RIGHT_FOOT") != 0) {
             sh = 5;
-        } else if (strstr(text, "WEAPON_LEGIONARY_RIGHT_FOOT") != 0) {
+        } else if (fn_802cd05c(text, "WEAPON_LEGIONARY_RIGHT_FOOT") != 0) {
             sh = 5;
-        } else if (strstr(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
+        } else if (fn_802cd05c(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
             sh = 5;
         } else {
             sh = 8;

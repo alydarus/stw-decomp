@@ -26,7 +26,8 @@ typedef struct R { char p0[0x73]; u8 x73; s8 x74; } R;
 typedef struct Qc { char p0[0x10]; u8 b10; char p11; u16 h12; } Qc;
 struct A;
 typedef struct X { char p0[0x2c]; struct A *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 x98; } X;
-typedef struct Mg { char p0[0x104]; X *x104; char p108[0x12c - 0x108]; int x12c; } Mg;
+/* the combat manager: message ring at +8, navigator at +0x104, script override at +0x12c (AI modules spec) */
+typedef struct Mg { char p0[8]; struct Ring ring; char pe0[0x104 - 0xe0]; X *navigator; char p108[0x12c - 0x108]; int script_override; } Mg;
 struct S {
     R *r; char p4[0x42 - 4]; F8 x42; char p43[0x120 - 0x43]; F8 x120; char p121[3]; u32 x124;
     void Gain(s8 d) {
@@ -89,13 +90,13 @@ static inline struct Slot *Post(struct Ring *r, int type) {
     return 0;
 }
 static inline void SetMode(Mg *m, int v) {
-    if (m->x12c != v) {
-        struct Ring *r = (struct Ring *)((char *)m + 8);
+    if (m->script_override != v) {
+        struct Ring *r = &m->ring;
         struct Slot *s;
-        if (*(u32 *)((char *)m + 0xd0) & 0x20000) Cancel(r, 0x20000);
+        if (m->ring.pending & 0x20000) Cancel(r, 0x20000);
         s = Post(r, 0x20000);
         s->flag = 1;
-        m->x12c = v;
+        m->script_override = v;
     }
 }
 static inline int dir(float x, float z) {
@@ -164,8 +165,8 @@ extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
         dz = a->x1c - o->v54.z;
         Mg *g = o->x2c->x548;
         dx = a->x14 - o->v54.x;
-        if (g && g->x12c == 0) {
-            X *x = g->x104;
+        if (g && g->script_override == 0) {
+            X *x = g->navigator;
             if (owns(x, a) && distSq(dx, dz) > 144.0f) {
                 int v = pickMode();
                 if (fn_80206120(&sda_m6630, 100) > 50) {

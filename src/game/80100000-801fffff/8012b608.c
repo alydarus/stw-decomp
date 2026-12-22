@@ -1,10 +1,11 @@
 /* 8012b608 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012b608 */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 typedef struct P {
-    char p0[0x234]; B8 x234; char p235[0x23a - 0x235]; B8 x23a; char p23b[0x564 - 0x23b]; void *x564; char p568[4]; B8 x56c;
+    char p0[0x234]; B8 flags234; char p235[0x23a - 0x235]; B8 flags23a; char p23b[0x564 - 0x23b]; void *x564; char p568[4]; B8 x56c;
     char p56d[0x5d1 - 0x56d]; B8 x5d1;
 } P;
 typedef struct Q { char p0[0x3c]; B8 x3c; char p3d[0x98 - 0x3d]; int x98; u8 x9c; u8 x9d; } Q;
@@ -12,7 +13,7 @@ typedef struct C { char p0[0x450]; char x450[0xab]; u8 x4fb; char p4fc[0x520 - 0
 typedef struct H { char p0[0xc]; unsigned short xc; char pe[0x18 - 0xe]; struct H *x18; } H;
 typedef struct R { char p0[0x24]; C *x24; char p28[4]; Q *x2c; char p30[0x10]; char x40[0x10]; P *x50; char p54[0x11]; B8 x65; B8 x66; } R;
 typedef struct S { char p0[0x108]; R *x108; } S;
-typedef struct E { char p0[0x31a]; short x31a; } E;
+typedef struct E { char p0[0x31a]; short hp; } E;
 typedef struct T {
     char p0[0x24]; C *x24; S *x28; void *x2c; char p30[0x80 - 0x30]; E *x80; char p84[0xa0 - 0x84]; H *xa0; unsigned int xa4; unsigned int xa8;
     char pac[0xbc - 0xac]; float xbc;
@@ -49,7 +50,7 @@ static inline void g(R *r) {
             a = r->x40;
             r->x66.b2 = 0;
             p = r->x50;
-            if (p && p->x23a.b3) {
+            if (p && p->flags23a.b3) {
                 Q *q;
                 r->x66.b2 = 1;
                 q = r->x2c;
@@ -57,7 +58,7 @@ static inline void g(R *r) {
                 q->x3c.b4 = 1;
                 q->x9c = 1;
                 q->x9d = 0;
-            } else if (p && p->x234.b0 && !busy(p) && !p->x5d1.b2) {
+            } else if (p && p->flags234.b0 && !busy(p) && !p->x5d1.b2) {
                 r->x66.b3 = 1;
             } else if (p) {
                 fn_8008c880(r->x24->x450, a, (int)(r->x50));
@@ -74,7 +75,7 @@ void fn_8012b608(T *t) {
     t->xbc = 0.0f;
     switch (t->xa4) {
     case 2:
-        if (t->x80->x31a > 0x32) fn_80127bf0(t, 1);
+        if (t->x80->hp > 0x32) fn_80127bf0(t, 1);
         break;
     case 1:
     case 6:

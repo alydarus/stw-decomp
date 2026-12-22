@@ -1,7 +1,7 @@
 // fn_801d388c @ 801d388c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
 // AI-generated. Clean, named rewrite of the machine-tuned catalogued source (same family as 801d4394/801d45fc).
 // Stops voice q: voices queued behind it on the same sound move up one priority step and restart, the
-// sound's user count drops, and q's player (virtual play or channel FUN_801d4bcc) is silenced.
+// sound's user count drops, and q's player (virtual play or channel fn_801d4bcc) is silenced.
 // Evidence: the DOL itself has both play/channel call pairs (id and literal 0) twice over, one per pos argument.
 // Evidence (grey): find loop compares cmplw r0(key), r4(id); only a named key local gives that order and
 // colour (element pointer: 7 REG; plain compare in either order: 1 REG).
@@ -35,8 +35,8 @@ struct Mixer {
     u32 sound_count;
 };
 
-extern "C" void FUN_801d4bcc(Channel *channel, u32 id, void *pos, f32 pitch);
-extern "C" void FUN_801d4bf8(Channel *channel);
+extern "C" void fn_801d4bcc(Channel *channel, u32 id, void *pos, f32 pitch);
+extern "C" void fn_801d4bf8(Channel *channel);
 
 static inline void promote(Voice *v, u32 id, void *pos, f32 pitch, u8 base)
 {
@@ -52,8 +52,8 @@ static inline void promote(Voice *v, u32 id, void *pos, f32 pitch, u8 base)
             v->player->play(0, pos, pitch);
         }
     } else {
-        if (id) FUN_801d4bcc(v->channel, id, pos, pitch);
-        else FUN_801d4bcc(v->channel, 0, pos, pitch);
+        if (id) fn_801d4bcc(v->channel, id, pos, pitch);
+        else fn_801d4bcc(v->channel, 0, pos, pitch);
     }
 }
 
@@ -83,7 +83,7 @@ extern "C" void fn_801d388c(Mixer *m, Voice *q, u8 keep)
         find_sound(m, q->sound)->users--;
         if (keep && q->sound) q->last_sound = q->sound;
         if (q->player) q->player->play(0, 0, 0.0f);
-        else FUN_801d4bf8(q->channel);
+        else fn_801d4bf8(q->channel);
         q->sound = 0;
     }
 }

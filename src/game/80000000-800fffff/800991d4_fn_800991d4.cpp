@@ -1,10 +1,10 @@
 /* fn_800991d4 @ 800991d4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra; review and fixes: GPT-6.3 Astra) */
-/* Reaction of a body to a hit, by mode: 2 shakes it (fn_80020ed4, or Activities_StartImpactAnim_v2 for the other branch),
+/* Reaction of a body to a hit, by mode: 2 shakes it (fn_80020ed4, or fn_80020bdc for the other branch),
    1 hands it to fn_8005008c, 0 makes it flinch at random or posts a message to its brain (+0x548).
    Evidence:
-   - Rng_float forwards r3 (8020610c, 8007c198/b4) and returns f1 (8007c1d0, 800996b8..c4).
+   - fn_80206100 forwards r3 (8020610c, 8007c198/b4) and returns f1 (8007c1d0, 800996b8..c4).
    - 80099578..88 passes body, hit, dist2 and hit+0x44 in r3,r4,f1,f2. The published callee uses only r3.
-   - 80099540..5c and 8009965c..70 use hit+0x20 as an address (k2 reads floats at 80020660/68).
+   - 80099540..5c and 8009965c..70 use hit+0x20 as an address (fn_80020610 reads floats at 80020660/68).
      80020ed4 has a non-unique catalogue name (also 80020ddc). 800993b4..c4 passes +0x108, hit and +0x104
      as pointers (80134e9c, 80134ebc, 8012713c). +0x548 is the combat manager (character_generated.h).
    - 8009959c..f0 tests bit 0x10 and modes 8, 2 and 3. 80099454..58 and 800994c4..c8 load 804782e0 (7fffffff).
@@ -116,15 +116,15 @@ extern f32 D_80360434[];
 extern int sda_m6630;
 extern u8 sda_m7068[2];
 extern char D_802f4638[];
-f32 Rng_float(int *seed);
-void FUN_80134e9c(void *, Hit *, f32);
-void FUN_80127128(void *);
+f32 fn_80206100(int *seed);
+void fn_80134e9c(void *, Hit *, f32);
+void fn_80127128(void *);
 void fn_80020ed4(React *, const V4 &, f32 *, int);
-void Activities_StartImpactAnim_v2(React *, const V4 &, int);
+void fn_80020bdc(React *, const V4 &, int);
 void fn_8005008c(Body *, Hit *, f32, f32);
-void k2(React *, const V4 &, f32, f32);
+void fn_80020610(React *, const V4 &, f32, f32);
 void fn_8007bad8(const char *, ...);
-s32 debug_flush_stub(void);
+s32 fn_8007bb7c(void);
 }
 
 static inline void release(MsgRing *ring, int kind) {
@@ -143,7 +143,7 @@ static inline void release(MsgRing *ring, int kind) {
 
 static inline void tell(Hit *h, Body *b) {
     f32 now = D_80360434[0];
-    f32 rnd = Rng_float(&sda_m6630);
+    f32 rnd = fn_80206100(&sda_m6630);
     Brain *br = b->brain;
     f32 delay = 0.2f * rnd + (h->x38 - now);
     if (!br->on)
@@ -172,7 +172,7 @@ static inline void tell(Hit *h, Body *b) {
             if (++at == 10) at = 0;
         } while (at != first);
         fn_8007bad8(D_802f4638 + 0x184);
-        debug_flush_stub();
+        fn_8007bb7c();
         m = 0; /* ring full: the original stores through the null slot below (see header) */
     post:
         m->from = h;
@@ -182,8 +182,8 @@ static inline void tell(Hit *h, Body *b) {
         u8 busy = 0;
         if (sda_m7068[1] || sda_m7068[0]) busy = 1;
         if (!busy) {
-            FUN_80134e9c(br->x108, h, delay);
-            FUN_80127128(br->x104);
+            fn_80134e9c(br->x108, h, delay);
+            fn_80127128(br->x104);
         }
     }
 }
@@ -194,7 +194,7 @@ static inline void flinch(Hit *h, Body *b) {
     b->react.b0.m08 = 1;
     b->react.b1.m10 = 1;
     now = D_80360434[0];
-    k2(&b->react, h->v20, h->x44 * h->x44, 0.2f * Rng_float(&sda_m6630) + (h->x38 - now));
+    fn_80020610(&b->react, h->v20, h->x44 * h->x44, 0.2f * fn_80206100(&sda_m6630) + (h->x38 - now));
 }
 
 static inline u8 mode8_or_bit10(Body *b) {
@@ -231,7 +231,7 @@ extern "C" void fn_800991d4(Hit *h, Body *b, int mode, f32 range, f32 dist2) {
             if (t > 0.75f || b->f234.m80)
                 fn_80020ed4(&b->react, h->v20, shake, 1);
             else
-                Activities_StartImpactAnim_v2(rx, h->v20, 2);
+                fn_80020bdc(rx, h->v20, 2);
         }
         return;
     }
@@ -248,7 +248,7 @@ extern "C" void fn_800991d4(Hit *h, Body *b, int mode, f32 range, f32 dist2) {
     }
     if (mode == 0 && h->opts.m40 && dist2 < range * range && b->react.state != 0x16 && !b->f30c.m80 &&
         !b->f30c.m40) {
-        f32 r = Rng_float(&sda_m6630);
+        f32 r = fn_80206100(&sda_m6630);
         if (r < 0.3f)
             flinch(h, b);
         else if (r < 0.6f)

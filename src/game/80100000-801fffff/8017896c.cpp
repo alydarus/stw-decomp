@@ -1,6 +1,10 @@
 /* 8017896c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017896c */
 //CPP
+/* battle stats fields named from include/include/battlestats_generated.h (record reached through health +0x310) */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/game_enums.h"
 
 /* 8017896c item pickup (CL178). D_803a7ed0 rows are x69[25] (kinds 35..59) and x82[] (kinds 60..62, three per level):
  * exact siblings read the same bases (8006b3f4 D_803a7ed0[i + 0x69], 800f21b8 / 800f1e80 members x69 / x82). */
@@ -12,13 +16,13 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { char p[0x2c]; unsigned int x2c; char q[0xd0 - 0x30]; char xd0[1]; } XB;
 typedef struct { char p[0x18]; short x18, x1a; } XC;
-typedef struct { char p[0x52]; short x52; } X310;
+typedef struct { char p[0x52]; short max_health; } X310;
 typedef struct { char p[0xd0]; char xd0[1]; } XD;
 typedef struct { char p[0xbc]; XD *xbc; } PL;
 typedef struct O {
-    char p[0x14]; V4 x14; char q[0xbc - 0x24]; XB *xbc; XC *xc0; int xc4;
-    char r[0x233 - 0xc8]; BF x233; char s[0x23a - 0x234]; BF x23a; char t[0x24c - 0x23b]; char x24c[4];
-    char u[0x310 - 0x250]; X310 *x310; char v[0x31a - 0x314]; short x31a; char w[0x614 - 0x31c]; void *x614;
+    char p[0x14]; V4 x14; char q[0xbc - 0x24]; XB *xbc; XC *power; int char_type;
+    char r[0x233 - 0xc8]; BF flags233; char s[0x23a - 0x234]; BF flags23a; char t[0x24c - 0x23b]; char x24c[4];
+    char u[0x310 - 0x250]; X310 *stats; char v[0x31a - 0x314]; short hp; char w[0x614 - 0x31c]; void *x614;
     char x_[0xe50 - 0x618]; char xe50[4];
 } O;
 struct Ent {
@@ -106,7 +110,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
     O *o;
     V4 pos;
     V4 v;
-    if (e && (o = e->get()) && !o->x233.b6) {
+    if (e && (o = e->get()) && !o->flags233.b6) {
         V4 *op = &o->x14;
         pos.x = op->x;
         pos.y = op->y;
@@ -114,13 +118,13 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
         pos.w = op->w;
         switch (s->x18) {
         case 1: case 2: case 3:
-            if (!o->x23a.b6) {
-                if (o->x31a < o->x310->x52) {
+            if (!o->flags23a.b6) {
+                if (o->hp < o->stats->max_health) {
                     fn_8015a14c(0x31, &o->x14, 0);
-                    if (o == sda_m7708 && o->x31a + T(s->x18) >= o->x310->x52) fn_80159cc4(0x4e);
+                    if (o == sda_m7708 && o->hp + T(s->x18) >= o->stats->max_health) fn_80159cc4(0x4e);
                 }
                 {
-                    fn_800a22a0(&o->x310, (short)T(s->x18));
+                    fn_800a22a0(&o->stats, (short)T(s->x18));
                     fn_80021b08(o->x24c);
                     fn_800e2b00(o->xe50);
                 }
@@ -130,13 +134,13 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             fn_80159b1c(0x6a, &o->x14);
             break;
         case 7: case 8: case 9:
-            if (o->xc4 == 0x1f) fn_80204340(D_803af484, 0x10, o);
-            if (o->xc0->x1a < o->xc0->x18) {
+            if (o->char_type == CT_ROMAN_PRIEST) fn_80204340(D_803af484, 0x10, o);
+            if (o->power->x1a < o->power->x18) {
                 fn_8015a14c(0x32, &o->x14, 0);
-                if (o == sda_m7708 && o->xc0->x1a + T(s->x18) >= o->xc0->x18) fn_80159cc4(0x4c);
+                if (o == sda_m7708 && o->power->x1a + T(s->x18) >= o->power->x18) fn_80159cc4(0x4c);
             }
             {
-                fn_801eda30(o->xc0, T(s->x18));
+                fn_801eda30(o->power, T(s->x18));
                 fn_80021b08(o->x24c);
                 fn_800e2b68(o->xe50);
             }

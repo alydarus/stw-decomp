@@ -1,5 +1,5 @@
-/* fn_8003af04 @ 8003af04  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* pos_x, pos_y, pos_z, yaw: character_generated.h; 8003aee0 and the think 8003128c pass a character. */
+/* 8003af04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003af04 */
+#include "match/ctx.h"
 #include "match/ctx.h"
 static inline void s3p_(float *x, float *y, float *z, float a, float b, float c) { *x = a; *y = b; *z = c; }
 typedef float f32;
@@ -7,14 +7,14 @@ typedef unsigned char u8;
 typedef struct { float x, y, z; } V3;
 typedef struct O {
     char p0[0x14];
-    float pos_x, pos_y, pos_z;
+    float x14, x18, x1c;
     char p20[0x50 - 0x20];
-    float yaw;
+    float x50;
 } O;
 double __frsqrte(double);
 extern f32 D_804782E0[16];
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 inline static f32 My_sqrtf(f32 x)
 {
   const double _half = .5;
@@ -68,11 +68,11 @@ u8 fn_8003af04(O *o, V3 *p, float lim) {
     float dx, dz, a, dy, ty, c, s;
     /* [FD1c] the y difference goes through a named local declared between a and c: its callee-saved colour follows the
        declaration rank (DOL a f28, dy f27, c f26); as a bare inline argument it is coloured before a */
-    ty = p->y - o->pos_y;
-    s3p_(&dx, &dy, &dz, p->x - o->pos_x, ty, p->z - o->pos_z);
-    a = o->yaw;
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    ty = p->y - o->x18;
+    s3p_(&dx, &dy, &dz, p->x - o->x14, ty, p->z - o->x1c);
+    a = o->x50;
+    c = cos(a);
+    s = sin(a);
     {
     float vx = 0.0f, vz = 1.0f;
     float fx = vx * c + vz * s;

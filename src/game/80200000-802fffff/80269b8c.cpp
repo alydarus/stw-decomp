@@ -1,5 +1,4 @@
-/* fn_80269b8c__FP1MPP1S @ 80269b8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80269b8c__FP1MPP1S - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* GC 80269b8c calls 800324ec (__ct__12Ent_ACT_IDLEFiUcff). See the type switch at 80067ad0. */
+/* 80269b8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80269b8c__FP1MPP1S */
 //CPP
 #include "match/ctx.h"
 
@@ -38,14 +37,14 @@ static const char *const pre_8030daf8[] = {
 typedef unsigned int u32;
 struct S { char p0[0x18]; float x18; char p1c[0x1c]; int x38; int x3c; char p40[0x30]; u32 x70; int x74; };
 struct M { char p[0xc]; int *x0c; };
-struct Ent_ACT_IDLE { Ent_ACT_IDLE(float, float, int, bool); char p[0x50]; int x50; char q[0x78 - 0x54]; };
+struct O { O(float, float, int, bool); char p[0x50]; int x50; char q[0x78 - 0x54]; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80172114(int, Ent_ACT_IDLE *);
-void fn_8002ecd4(Ent_ACT_IDLE *, void *, void *);
-Ent_ACT_IDLE *fn_80269b8c(M *m, S **pp) {
+void fn_80172114(int, O *);
+void fn_8002ecd4(O *, void *, void *);
+extern "C" O *fn_80269b8c(M *m, S **pp) {
     S *s = *pp;
-    Ent_ACT_IDLE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) Ent_ACT_IDLE((float)s->x70, s->x18, s->x74, s->x70 == 0);
+    O *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) O((float)s->x70, s->x18, s->x74, s->x70 == 0);
     o->x50 = s->x3c;
     fn_80172114(m->x0c[s->x38], o);
     fn_8002ecd4(o, (char *)s + 0x40, (char *)s + 0x58);
