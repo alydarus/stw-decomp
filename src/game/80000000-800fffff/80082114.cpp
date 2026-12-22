@@ -63,11 +63,11 @@ struct C80082114 : Bs { int x10; f32 x14; int x18; int x1c; F8 f20; char p21[3];
 };
 extern "C" {
 extern f32 sda_m8000;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern void fn_8008246c(O *);
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern void fn_800825c4(O *);
 }
 C80082114::C80082114(A *a) : Bs(a, 0x39) {
@@ -94,8 +94,8 @@ C80082114::C80082114(A *a) : Bs(a, 0x39) {
             ang = b->x4;
             d = sda_m8000 * My_sqrtf(dx * dx + dy * dy + dz * dz);
             if (d > 6.0f) d = 6.0f;
-            s = fn_802d17a8(ang);
-            c = fn_802d1d10(ang);
+            s = cos(ang);
+            c = sin(ang);
             zero = 0.0f;
             a->x24.x = zero * s + d * c;
             a->x24.y = zero;
@@ -123,6 +123,6 @@ C80082114::C80082114(A *a) : Bs(a, 0x39) {
     } else {
         a->f1b0.a0 = 0;
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
     fn_800825c4(this);
 }

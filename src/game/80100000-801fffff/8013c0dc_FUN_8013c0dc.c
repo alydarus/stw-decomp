@@ -1,19 +1,21 @@
 /* FUN_8013c0dc @ 8013c0dc  EXACT GC/2.7 -O4,s (passthru [(0, 1)]) - worker B */
 #include "match/ctx.h"
-M2C_UNK fn_80136abc();
+#include "match/tactical_module.h"
+/* request mask 0x040ba23a as in 80136a54 (TacticalModule) */
+void fn_80136abc(TacticalModule *);
 
-void fn_8013c0dc(char *arg0) {
-    u8 var_r0;
-    char *temp_r5;
+void fn_8013c0dc(TacticalModule *m) {
+    u8 answer;
+    CMControl *c;
 
-    temp_r5 = M2C_FIELD(arg0, char **, 0x28);
-    M2C_FIELD(temp_r5, s32 *, 0xD4) = 0x040BA23A;
-    if (M2C_FIELD(temp_r5, s32 *, 0xD0) & 0x040BA23A) {
-        var_r0 = M2C_FIELD(temp_r5, u8 *, 0xDD);
+    c = m->base.control;
+    c->sub_mask = 0x040BA23A;
+    if (c->pending & 0x040BA23A) {
+        answer = c->live;
     } else {
-        var_r0 = 0;
+        answer = 0;
     }
-    if ((s8) var_r0 != 0) {
-        fn_80136abc(arg0);
+    if ((s8)answer != 0) {
+        fn_80136abc(m);
     }
 }

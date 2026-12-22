@@ -10,9 +10,10 @@ typedef unsigned int u32;
 #include "include/skeleton_generated.h"
 #include "include/health_generated.h"
 #include "include/character_generated.h"
+#include "include/game_enums.h"
 
 struct Ent : Character {
-    bool excludedType() const { return char_type == 0x44 || char_type == 0x27; }
+    bool excludedType() const { return char_type == CT_HYDRA_HEADLESS_NECK || char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK; }
 };
 
 struct Part;

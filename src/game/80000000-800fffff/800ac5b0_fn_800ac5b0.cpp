@@ -89,10 +89,10 @@ struct Pair {
 extern "C" {
 void fn_8007b3ec(AnimCtl *);
 void FUN_800abb38(AnimCtl *, AnimCtl *);
-f64 atan2(f64, f64);
+f64 fn_802d1ea0(f64, f64);
 f64 cos(f64);
 f64 sin(f64);
-f32 fabsf_ptr(f32 *);
+f32 fn_80012ad0(f32 *);
 int fn_800ace90(Pair *, u8);
 int fn_800acd9c(Pair *, u8);
 int fn_800acd0c(Pair *, u8);
@@ -148,10 +148,10 @@ extern "C" void fn_800ac5b0(Pair *p, const V3 *pos, Actor *tgt, u8 flags, const 
         ang = p->actor->heading;
     } else {
         f32 d;
-        f32 a = atan2(pos->x - p->actor->pos.x, pos->z - p->actor->pos.z);
+        f32 a = fn_802d1ea0(pos->x - p->actor->pos.x, pos->z - p->actor->pos.z);
         ang = a;
         d = wrap(a - p->actor->heading, 6.2831855f);
-        if (fabsf_ptr(&d) < 1.5707964f)
+        if (fn_80012ad0(&d) < 1.5707964f)
             front = 1;
         else
             front = 0;

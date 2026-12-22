@@ -32,8 +32,8 @@ f32 x, y, z, w;
 extern "C" {
 extern P *sda_m7708;
 extern int sda_m6630;
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 f32 fn_80206100(void *);
 }
 static inline void SetTarget(O *o, int m, f32 x, f32 y, f32 z, f32 w) { o->xb84 = m; o->xb88 = x; o->xb8c = y; o->xb90 = z; o->xb94 = w; }
@@ -66,8 +66,8 @@ extern "C" int fn_801e8a48(O *o, W4 *out) {
         a = s6;
         z = dz * k;
         x = dx * k;
-        sn = fn_802d17a8(a);
-        cs = fn_802d1d10(a);
+        sn = cos(a);
+        cs = sin(a);
         h = s7 * fn_80206100(&sda_m6630);
         SetTarget(o, 3, px + (x * sn + z * cs), py + h, pz + (x * -cs + z * sn), w);
     } else if (o->xb98 == 1) {
@@ -77,8 +77,8 @@ extern "C" int fn_801e8a48(O *o, W4 *out) {
         a = -s6;
         z = dz * k;
         x = dx * k;
-        sn = fn_802d17a8(a);
-        cs = fn_802d1d10(a);
+        sn = cos(a);
+        cs = sin(a);
         y = s2;
         SetTarget(o, 6, px + (x * sn + z * cs), py + y, pz + (x * -cs + z * sn), w);
     } else if (o->xb98 == 2) {

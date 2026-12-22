@@ -27,9 +27,9 @@ void fn_8000540c(void *, int, int);
 void fn_8001e704(Self *, V3 *);
 int fn_8003b3a8(u32, int);
 void fn_800461a8(Obj *, V3 *, int);
-void fn_802c3060(void *, void *, int, int, int);
-int fn_802cd13c(char *, char *, int);
-int fn_802cd3cc(char *);
+void __construct_array(void *, void *, int, int, int);
+int strncmp(char *, char *, int);
+int strlen(char *);
 double fn_802cd3e8(char *);
 static inline u32 Sw(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
 /* data file is little-endian: swap floats in place (Xbox twin 00064130 has the same copies without the swaps) */
@@ -127,10 +127,10 @@ void fn_801da984(Self *self)
             if (c == 0) o->x188->x620 = (u32 *)a;
         }
         if (len != 0) {
-            if (fn_802cd13c("ANIM_METADATA_CUTSCENE", p, fn_802cd3cc("ANIM_METADATA_CUTSCENE")) == 0) {
+            if (strncmp("ANIM_METADATA_CUTSCENE", p, strlen("ANIM_METADATA_CUTSCENE")) == 0) {
                 char *d;
-                p += fn_802cd3cc("ANIM_METADATA_CUTSCENE");
-                k = fn_802cd3cc("ANIM_METADATA_CUTSCENE");
+                p += strlen("ANIM_METADATA_CUTSCENE");
+                k = strlen("ANIM_METADATA_CUTSCENE");
                 do { k++; } while (*++p != 'X');
                 p++; k++;
                 fn_8000540c(buf, 0, 0x14);
@@ -174,7 +174,7 @@ void fn_801da984(Self *self)
         }
         a->n = n;
         p = (char *)((u32)(p + 3) & ~3);
-        fn_802c3060(arr, D_8003f81c, 0, 0x10, 0x41);
+        __construct_array(arr, D_8003f81c, 0, 0x10, 0x41);
         {
             u32 i;
             for (i = 0; i < m; i++) {

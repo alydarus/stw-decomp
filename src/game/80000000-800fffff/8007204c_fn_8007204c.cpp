@@ -1,8 +1,8 @@
 /* fn_8007204c @ 8007204c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    Cone query: units of the cells around `from` that are hostile to the viewer and inside the cone towards its focus.
    Evidence and grey-area calls (CONTRIBUTING "Rulings"):
-   - 80072090 squares range for the distance test; FUN_80071c04 uses the original radius in f1 at 80071c10..24.
-   - FUN_8005650c returns viewer+0x5f0 (the stored pointer). 800720d8..e4 calls vtable slot +0xa0 of the focus and reads
+   - 80072090 squares range for the distance test; fn_80071c04 uses the original radius in f1 at 80071c10..24.
+   - fn_8005650c returns viewer+0x5f0 (the stored pointer). 800720d8..e4 calls vtable slot +0xa0 of the focus and reads
      xyz of the returned pointer. The units are entities: the Character vtable 0x803164dc installs the entity base body
      8002e474 at +0xa0 (it returns slot +0x98, which the Character override 8003b11c answers with this + 0x14), so they
      use the base interface prefix through +0xa0. Each preceding slot is backed by the GC base and Xbox table at
@@ -119,10 +119,10 @@ struct Viewer {
 
 extern "C" {
 extern u32 D_8038ca98[];
-void FUN_80071c04(void *, V3 *, Cell **, int, u8 *, f32);
+void fn_80071c04(void *, V3 *, Cell **, int, u8 *, f32);
 void fn_800724c8(HitList *, u8);
 u8 fn_8007252c(HitList *, Unit *, f32);
-Unit *FUN_8005650c(Viewer *);
+Unit *fn_8005650c(Viewer *);
 }
 
 extern "C" void fn_8007204c(void *grid, V3 *from, Unit **out, u8 *count, int max, Viewer *vw, f32 range) {
@@ -135,9 +135,9 @@ extern "C" void fn_8007204c(void *grid, V3 *from, Unit **out, u8 *count, int max
     f32 radius = range;
     range *= range;
     ncells = 0;
-    FUN_80071c04(grid, from, cells, 0x19, &ncells, radius);
+    fn_80071c04(grid, from, cells, 0x19, &ncells, radius);
     fn_800724c8(&hits, (u8)max);
-    Unit *focus = FUN_8005650c(vw);
+    Unit *focus = fn_8005650c(vw);
     if (focus) {
         const V3 *p = focus->slot_0a0();
         V3 d(p->x - from->x, p->y - from->y, p->z - from->z);

@@ -1,7 +1,7 @@
 extern "C" { void fn_801e7668(); void fn_801e7688(); void fn_801e76a8(); void fn_801e76c8(); void fn_801e76e8();
 void *fn_802049ac(void *, int);
 void fn_801806ac(void *, void *);
-void fn_801e62c8(void *);
+void CameraModule_init_801e62c8(void *);
 extern char D_803AF484[]; extern char D_803317D8[]; }
 typedef void (*FP)();
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
@@ -24,6 +24,6 @@ C_803317c8::C_803317c8(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) {
     if (p) fn_801806ac((char *)this + 0xa8, p);
     p = fn_802049ac(D_803AF484, 0);
     if (p) fn_801806ac((char *)this + 0xb8, p);
-    fn_801e62c8(this);
+    CameraModule_init_801e62c8(this);
     s38 = 100;
 }

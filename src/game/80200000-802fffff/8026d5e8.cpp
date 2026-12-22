@@ -53,7 +53,7 @@ static inline D_8014904c *getM() {
     }
     return sda_m6ee8;
 }
-D_8033f2b8 *fn_8026d5e8(int u, Q **pa) {
+extern "C" D_8033f2b8 *fn_8026d5e8(int u, Q **pa) {
     void *p = operator new(0x34, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     D_8033f2b8 *o = new (p) D_8033f2b8;
     Q *a = *pa;

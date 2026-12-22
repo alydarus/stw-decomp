@@ -10,9 +10,9 @@ typedef unsigned long size_t;
 extern "C" {
 void *fn_80268b30(u32, char *, char *, int, int);
 u16 fn_80185118(void *, char *);
-int fn_802d2188(char *, char *);
+int stricmp(char *, char *);
 void fn_80186b84(struct P *, int);
-void fn_802cd3cc(char *);
+void strlen(char *);
 void fn_8017e594(void *, char *);
 void fn_8017e3d4(float, float, float, float, float, void *, char *, u8, int, int);
 int fn_8017e52c(void *);
@@ -25,7 +25,7 @@ int fn_8017f13c(void *);
 void fn_80180490(void *, char *, int, u8);
 void fn_8018027c(float, float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int, float, float);
 void fn_8017fc88(void *, char *, int, u8);
-void fn_8017fb20(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
+void fn(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
 struct E *fn_80189890(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];
@@ -182,7 +182,7 @@ inline u16 findsn(P *p)
 {
     SN *n;
     for (n = sda13_m6d6c; n; n = n->next)
-        if (fn_802d2188(p->x23a, n->name) == 0) return n->x4;
+        if (stricmp(p->x23a, n->name) == 0) return n->x4;
     return 0xffff;
 }
 
@@ -191,7 +191,7 @@ inline void findk(P *p)
     u8 k = 0;
     SN *n;
     for (n = sda13_m6cb0; n; n = n->next) {
-        if (fn_802d2188(n->name, p->xf8) == 0) {
+        if (stricmp(n->name, p->xf8) == 0) {
             p->x228 = k;
             break;
         }
@@ -202,7 +202,7 @@ inline void findk2(P *p, u8 &k)
 {
     SN *n;
     for (n = sda13_m6cb0; n; n = n->next) {
-        if (fn_802d2188(n->name, p->xf8) == 0) {
+        if (stricmp(n->name, p->xf8) == 0) {
             p->x228 = k;
             break;
         }
@@ -305,8 +305,8 @@ extern "C" int fn_80185384(P *p, int arg)
     }
     {
         char **tp;
-        for (tp = D_80324238; fn_802d2188(*tp, "BLANK") != 0; tp += 3) {
-            if (fn_802d2188(*tp, p->x30) == 0) {
+        for (tp = D_80324238; stricmp(*tp, "BLANK") != 0; tp += 3) {
+            if (stricmp(*tp, p->x30) == 0) {
                 fn_80186b84(p, arg);
                 return arg;
             }
@@ -330,7 +330,7 @@ extern "C" int fn_80185384(P *p, int arg)
                 e->x20 = p->x20;
                 e->b4 = p->x2bc != 0;
                 e->x24 = 0.0f;
-                fn_802cd3cc(p->x94);
+                strlen(p->x94);
                 fn_8017e3d4(e->x1c, e->x14, p->x1d8, p->x1d4, p->x1dc, &D_803c0d10[sda13_m6d00], p->x94, p->x28, p->x2a0, e->x8);
                 e->xc = fn_8017e52c(&D_803c0d10[sda13_m6d00]);
                 if (!p->x208[p->x22c]) {
@@ -343,7 +343,7 @@ extern "C" int fn_80185384(P *p, int arg)
                 sda13_m6e08.l[e->x0 * sda13_m6e08.n].push(&D_803c0d10[sda13_m6d00]);
                 sda13_m6d00++;
             } else {
-                fn_802cd3cc(p->x94);
+                strlen(p->x94);
                 fn_8017e594(&D_803c0d10[sda13_m6d00 - 1], p->x94);
             }
         } else if (p->x22c == 2) {
@@ -363,7 +363,7 @@ extern "C" int fn_80185384(P *p, int arg)
                 e->x20 = p->x20;
                 e->b4 = p->x2bc != 0;
                 e->x24 = 0.0f;
-                fn_802cd3cc(p->x94);
+                strlen(p->x94);
                 fn_8017e9e0(e->x14, e->x14, p->x1d8, p->x1d4, p->x1dc, &D_803bf8b4[sda13_m6d08], p->x94, p->x28, p->x2a0, e->x8, p->x7);
                 e->xc = fn_8017eb30(&D_803bf8b4[sda13_m6d08]);
                 if (!p->x208[p->x22c]) {
@@ -376,7 +376,7 @@ extern "C" int fn_80185384(P *p, int arg)
                 sda13_m6e18.l[e->x0 * sda13_m6e18.n].push(&D_803bf8b4[sda13_m6d08]);
                 sda13_m6d08++;
             } else {
-                fn_802cd3cc(p->x94);
+                strlen(p->x94);
                 fn_8017eb98(&D_803bf8b4[sda13_m6d08 - 1], p->x94, p->x7);
             }
         } else if (p->x22c == 4 || p->x22c == 3) {
@@ -396,7 +396,7 @@ extern "C" int fn_80185384(P *p, int arg)
                 e->x20 = p->x20;
                 e->b4 = p->x2bc != 0;
                 e->x24 = p->x18 * p->x18;
-                fn_802cd3cc(p->x94);
+                strlen(p->x94);
                 fn_8017ef58(&D_803b5e98[sda13_m6d04], p->x94, p->x28, p->x14, p->x18, p->x1c, p->x20, p->x1dc, p->x2a0, p->x1cc, p->x1d8, p->x1d4, p->x2c, p->x7);
                 e->xc = fn_8017f13c(&D_803b5e98[sda13_m6d04]);
                 if (!p->x208[p->x22c]) {
@@ -409,7 +409,7 @@ extern "C" int fn_80185384(P *p, int arg)
                 sda13_m6e10.l[e->x0 * sda13_m6e10.n].push(&D_803b5e98[sda13_m6d04]);
                 sda13_m6d04++;
             } else {
-                fn_802cd3cc(p->x94);
+                strlen(p->x94);
                 fn_8017f1a4(&D_803b5e98[sda13_m6d04 - 1], p->x94, p->x7);
             }
         }
@@ -417,7 +417,7 @@ extern "C" int fn_80185384(P *p, int arg)
         if (p->x21d) {
             int v;
             p->x21d = 0;
-            fn_802cd3cc(p->x94);
+            strlen(p->x94);
             fn_8018027c(p->x14, p->x18, p->x24, p->x1c, p->x20, p->x1c0, p->x1c4, p->x1c8, &D_803afe68[sda13_m6d0c], p->x94, p->x28, p->x2a0, p->x228, 0, p->x2c, p->x1cc, p->x1dc);
             if (!p->x208[p->x22c] || p->x21b) {
                 DE *d;
@@ -435,15 +435,15 @@ extern "C" int fn_80185384(P *p, int arg)
             sda13_m6df8.l[v * sda13_m6df8.n].push(&D_803afe68[sda13_m6d0c]);
             sda13_m6d0c++;
         } else {
-            fn_802cd3cc(p->x94);
+            strlen(p->x94);
             fn_80180490(&D_803afe68[sda13_m6d0c - 1], p->x94, 0, p->x228);
         }
     } else if (p->x22c == 6) {
         if (p->x21d) {
             int v;
             p->x21d = 0;
-            fn_802cd3cc(p->x94);
-            fn_8017fb20(p->x24, p->x1c, p->x1c0, p->x1c4, p->x1c8, p->x1cc, p->x1dc, &D_803b55f4[sda13_m6d10], p->x94, p->x28, p->x2a0, p->x228, 0, p->x2c);
+            strlen(p->x94);
+            fn(p->x24, p->x1c, p->x1c0, p->x1c4, p->x1c8, p->x1cc, p->x1dc, &D_803b55f4[sda13_m6d10], p->x94, p->x28, p->x2a0, p->x228, 0, p->x2c);
             if (!p->x208[p->x22c] || p->x21b) {
                 DE *d;
                 d = sda13_m6d64.push();
@@ -460,7 +460,7 @@ extern "C" int fn_80185384(P *p, int arg)
             sda13_m6e00.l[v * sda13_m6e00.n].push(&D_803b55f4[sda13_m6d10]);
             sda13_m6d10++;
         } else {
-            fn_802cd3cc(p->x94);
+            strlen(p->x94);
             fn_8017fc88(&D_803b55f4[sda13_m6d10 - 1], p->x94, 0, p->x228);
         }
     }
