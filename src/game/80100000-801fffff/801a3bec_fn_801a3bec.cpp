@@ -16,8 +16,8 @@ struct Record { char p0[0x24]; f32 x24, x28; };
 struct O { char p0[0x40]; Record rec[0x80]; Ref *refs[0x80]; s32 order[0x80]; char tail[0x1a98 - 0x1a40]; };
 
 extern "C" bool fn_801a3ce0(O *o);
-extern "C" V3 *FUN_801a46dc(O *o);
-extern "C" s8 nq_frac_s16b(char *p);
+extern "C" V3 *fn_801a46dc(O *o);
+extern "C" s8 fn_801a45d0(char *p);
 
 extern "C" int fn_801a3bec(O *o, u8 add) {
     Ref *r;
@@ -27,10 +27,10 @@ extern "C" int fn_801a3bec(O *o, u8 add) {
         r = *(Ref **)((char *)&o->refs + sizeof(Ref *) * o->order[i]);
         if (r->block->slot[r->index].id != 0xffffffff) {
             char *rec = (char *)&o->rec + i * 0x2c;
-            r->block->slot[r->index].pos = *FUN_801a46dc(o);
+            r->block->slot[r->index].pos = *fn_801a46dc(o);
             if (add) {
                 u8 c = ((u8 *)&r->block->count)[r->index];
-                ((u8 *)&r->block->count)[r->index] = c + nq_frac_s16b(rec);
+                ((u8 *)&r->block->count)[r->index] = c + fn_801a45d0(rec);
             }
         }
     }

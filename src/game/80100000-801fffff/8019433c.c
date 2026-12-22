@@ -51,7 +51,7 @@ extern void fn_8020ea90(void *, u8);
 extern void fn_80249d00(void *, f32, u8);
 extern void fn_8027cad8(void *, f32, u8);
 extern void fn_801fae70(void *, f32, u8);
-extern void fn_8019f81c(void *, u8);
+extern void FUN_8019f81c(void *, u8);
 extern void fn_801a38e0(void *, u8);
 extern void fn_802934bc(void *, f32, u8);
 extern void fn_801c281c(void *, f32, u8);
@@ -90,7 +90,7 @@ void fn_8019433c(O *o, u8 paused) {
         if (o->x1f70) fn_80249d00(o->x1f70, dt, tick);
         if (o->x1f74) fn_8027cad8(o->x1f74, dt, tick);
         if (o->x1f78) fn_801fae70(o->x1f78, dt, tick);
-        if (o->x1f7c) fn_8019f81c(o->x1f7c, tick);
+        if (o->x1f7c) FUN_8019f81c(o->x1f7c, tick);
         if (o->x1f80) fn_801a38e0(o->x1f80, tick);
         if (o->x1f84) fn_802934bc(o->x1f84, dt, tick);
         if (o->x1f88) fn_801c281c(o->x1f88, dt, tick);

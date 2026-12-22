@@ -1,4 +1,5 @@
 /* FUN_8013ee14 @ 8013ee14  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 /* AI module state selection (module: combat manager +0x28, own character +0x2c, target +0x3c, state +0x44):
    no target = 0; with +0x4c set, state 6 (calling ring_cancel_post_2000_b first when entering 6 with bit 0x02 of +0x48 set) and
    FUN_80140e48(p, 1, 2) unless the manager's melee flag is 2; when bit 0x40 of the character's +0x310 -> +0x78 is
@@ -21,8 +22,8 @@
 namespace {
 
 struct Bits { u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1; };
-struct Y { u8 pad0[0x78]; Bits x78; };
-struct X { u8 pad0[0x310]; Y *x310; };
+struct Y { u8 pad0[0x78]; Bits flags_78; };
+struct X { u8 pad0[0x310]; Y *stats; };
 
 struct P {
     u8 pad0[0x28];
@@ -54,7 +55,7 @@ extern "C" void FUN_8013ee14(P *p)
         }
         if (p->mgr->flag() != 2)
             FUN_80140e48(p, 1, 2);
-    } else if (p->x2c->x310->x78.m40) {
+    } else if (p->x2c->stats->flags_78.m40) {
         if (p->mgr->flag() != 1)
             p->mgr->set_melee_flag(1, 0);
         p->x44 = 2;

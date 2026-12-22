@@ -20,7 +20,7 @@ extern char *sda_m69c0;
 extern E *sda_m7708;
 extern int sda_m6630;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern void fn_80040524(T2 *);
 extern void fn_80206810(int);
 extern int fn_8021f290(char *, float *);
@@ -43,7 +43,7 @@ static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
         e->x1a8 = e->x194 + 2;
         e->x1a4 = f2t(e->x1a8) - e->x1a0;
     }
-    fn_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->xe0, e->xe0);
 }
 static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);

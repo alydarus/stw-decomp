@@ -1,5 +1,9 @@
 /* 80143060 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80143060 */
 //CPP
+/* battle stats fields named from include/include/battlestats_generated.h (record reached through health +0x310) */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* battle stats field names from include/include/battlestats_generated.h */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -70,17 +74,17 @@ struct MessageRing {
 };
 struct Stats {
     char p0[0x5c];
-    s8 x5c;
+    s8 mullered_block_count;
     char p5d[3];
-    s8 x60;
-    s8 x61;
+    s8 block_skill;
+    s8 totally_mullered_block_count;
     char p62[4];
-    s8 x66;
+    s8 dodge_skill;
     char p67[0x77 - 0x67];
     u8 x77a : 4, x77 : 2, x77b : 2;
     char p78;
-    Bits x79;
-    Bits x7a;
+    Bits flags_79;
+    Bits flags_7a;
 };
 struct Skeleton { char p0[0x61c]; int battleTable; };
 struct Fighter {
@@ -98,12 +102,12 @@ struct Fighter {
     char p314[0x334 - 0x314];
     float x334;
     char p338[0x340 - 0x338];
-    s8 x340;
-    s8 x341;
-    s8 x342;
+    s8 muller_count_a;
+    s8 muller_count_b;
+    s8 muller_count_c;
     char p343[0x34c - 0x343];
     int mode;
-    u8 x350;
+    u8 retaliate_level;
 };
 struct Squad { char p0[0xc0]; void *xc0; };
 struct Soldier {
@@ -116,9 +120,9 @@ struct Soldier {
     int x104;
     int x108;
     char p10c[0x11c - 0x10c];
-    int x11c;
+    int melee_flag;
     char p120[0x134 - 0x120];
-    int x134;
+    int battle_mode_a;
 };
 struct Legs { char p0[0xac]; int xac; };
 struct ComboTable { char p0[0x48]; float from[10]; float to[10]; };
@@ -190,7 +194,7 @@ static inline void StopCombo(Attacker *a) {
 }
 static inline u8 IsWornDown(Fighter *f) {
     u8 worn;
-    if (f->x340 >= f->stats->x5c || f->x341 >= f->stats->x61) worn = 1;
+    if (f->muller_count_a >= f->stats->mullered_block_count || f->muller_count_b >= f->stats->totally_mullered_block_count) worn = 1;
     else worn = 0;
     return worn;
 }
@@ -198,16 +202,16 @@ static inline u8 IsWornDown(Fighter *f) {
 static inline void SetWait(Attacker *a) {
     float least = 0.0f;
     float span;
-    span = 0.1f * (float)a->fighter->x350;
-    if (a->target && a->target->x334 > 0.1f * (float)a->target->x350) span = 1.0f;
+    span = 0.1f * (float)a->fighter->retaliate_level;
+    if (a->target && a->target->x334 > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
     a->wait = 0.5f * (span * fn_80206100(&sda_m6630)) + least;
 }
 /* the same, and a fixed part on top */
 static inline void SetLongWait(Attacker *a) {
     float least = 0.0f;
     float span;
-    span = 0.1f * (float)a->fighter->x350;
-    if (a->target && a->target->x334 > 0.1f * (float)a->target->x350) span = 1.0f;
+    span = 0.1f * (float)a->fighter->retaliate_level;
+    if (a->target && a->target->x334 > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
     a->wait = 0.5f * (span * fn_80206100(&sda_m6630)) + least;
     a->wait = 0.5f * span + a->wait;
 }
@@ -216,13 +220,13 @@ static inline int Mode(const Fighter *f) { return f->mode; }
 static inline s8 HitsToBlock(Fighter *f) {
     s8 n;
     if (f->mode == 5) n = 5;
-    else n = f->stats->x60;
+    else n = f->stats->block_skill;
     return n;
 }
 static inline s8 HitsToDodge(Fighter *f) {
     s8 n;
     if (Mode(f) == 5) n = 5;
-    else n = f->stats->x66;
+    else n = f->stats->dodge_skill;
     return n;
 }
 /* reads the messages for this fighter and acts on them */
@@ -253,7 +257,7 @@ void fn_80143060(Attacker *a) {
                             a->blocked++;
                             fn_80142738(a, 10);
                         }
-                    } else if (a->x64.b1 && (a->fighter->x341 >= a->fighter->stats->x61 || fn_80206100(&sda_m6630) < 0.333f)) {
+                    } else if (a->x64.b1 && (a->fighter->muller_count_b >= a->fighter->stats->totally_mullered_block_count || fn_80206100(&sda_m6630) < 0.333f)) {
                         fn_80142738(a, 0x12);
                     } else {
                         fn_80142738(a, 10);
@@ -264,7 +268,7 @@ void fn_80143060(Attacker *a) {
             }
             break;
         case 0x100:
-            if (a->target && m->value == IdOf(a->soldier) && a->soldier->x11c == 1) {
+            if (a->target && m->value == IdOf(a->soldier) && a->soldier->melee_flag == 1) {
                 int n = m->about;
                 if (n != 0) {
                     ComboTable *t;
@@ -294,11 +298,11 @@ void fn_80143060(Attacker *a) {
             break;
         case 0x2000:
             a->x60 = 0;
-            if (a->soldier->x11c == 1) {
-                int k = a->soldier->x134;
+            if (a->soldier->melee_flag == 1) {
+                int k = a->soldier->battle_mode_a;
                 if (k == 1 || k == 2) {
                     a->wait = 0.0f;
-                } else if (*(u8 *)&m->about || !a->fighter->stats->x7a.b3) {
+                } else if (*(u8 *)&m->about || !a->fighter->stats->flags_7a.b3) {
                     SetWait(a);
                 } else {
                     a->wait = 0.0f;
@@ -317,7 +321,7 @@ void fn_80143060(Attacker *a) {
         case 0x80000: {
             u8 b = 0;
             Stats *s = a->fighter->stats;
-            if (s->x79.b7 || s->x7a.b0) b = 1;
+            if (s->flags_79.b7 || s->flags_7a.b0) b = 1;
             if (b) {
                 a->x64.b6 = *(u8 *)&m->value;
                 a->x6c = m->about;
@@ -325,8 +329,8 @@ void fn_80143060(Attacker *a) {
             break;
         }
         case 0x40000:
-            if (a->soldier->x11c == 1) a->x54 = 1.0f;
-            if (*(u8 *)&m->value || (a->target && a->target->x334 > 2.0f * (0.1f * (float)a->target->x350))) a->wait = 0.0f;
+            if (a->soldier->melee_flag == 1) a->x54 = 1.0f;
+            if (*(u8 *)&m->value || (a->target && a->target->x334 > 2.0f * (0.1f * (float)a->target->retaliate_level))) a->wait = 0.0f;
             break;
         case 8:
             switch (m->value) {
@@ -337,7 +341,7 @@ void fn_80143060(Attacker *a) {
                 }
                 if (sda_m6f1a) {
                     Fighter *t = a->target;
-                    if (t == (Fighter *)m->about && t->activityId == 0x21 && a->soldier->x11c == 1) {
+                    if (t == (Fighter *)m->about && t->activityId == 0x21 && a->soldier->melee_flag == 1) {
                         SetLongWait(a);
                         if (a->state == 7 || a->state == 8) fn_80142738(a, 3);
                     }
@@ -348,7 +352,7 @@ void fn_80143060(Attacker *a) {
                 Fighter *f = a->fighter;
                 if ((HitsToBlock(f) == 0 && HitsToDodge(f) == 0) || f->stats->x77) {
                     Stats *s = f->stats;
-                    if ((IsWornDown(f) || f->x342 > s->x61) && a->soldier->x11c == 1) {
+                    if ((IsWornDown(f) || f->muller_count_c > s->totally_mullered_block_count) && a->soldier->melee_flag == 1) {
                         if (f->activityId == 0x3d) {
                             f->activity.b1 = 1;
                             f->activity.b4 = 1;
@@ -362,7 +366,7 @@ void fn_80143060(Attacker *a) {
                 }
                 if (a->x64.b2 && ((Fighter *)m->about)->type == 0 && (m->value == 2 || m->value == 0) && ((Fighter *)m->about)->skeleton->battleTable == 0x53) {
                     if (!a->x65.b2) {
-                        a->wait -= 0.25f * (0.1f * (float)a->fighter->x350);
+                        a->wait -= 0.25f * (0.1f * (float)a->fighter->retaliate_level);
                         if (a->wait <= 0.0f) {
                             fn_80142738(a, 0x10);
                             a->x65.b2 = IsWornDown(a->fighter);

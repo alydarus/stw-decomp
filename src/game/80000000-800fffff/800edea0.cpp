@@ -15,8 +15,8 @@ typedef enum { ANIM_NONE = -1, ANIM_0 } AnimId;
 typedef struct { char p[0x234]; struct F8 f234; char p235[0x254 - 0x235]; AnimId x254; char p258[0x4e8 - 0x258]; V3 v4e8; char p4f4[0x4fb - 0x4f4]; u8 x4fb; } A;
 typedef struct { int x0; int x4; A *x8; } S;
 extern char sda_m7030;
-extern void fn_80048c18(A *, int, V3 *, float);
-extern int fn_800ecf7c(void *, A *, V3 *, int, float);
+extern "C" void fn_80048c18(A *, int, V3 *, float);
+extern "C" int fn_800ecf7c(void *, A *, V3 *, int, float);
 static inline u8 inbox(V3 *c, V3 *p, float k) {
     if (p->x < c->x - k || p->x > c->x + k) return 0;
     if (p->y < c->y - k || p->y > c->y + k) return 0;
@@ -28,7 +28,7 @@ static inline u8 chg(S *s, AnimId k) {
     if (s->x0 != k && s->x0 != 0xd3) r = 1;
     return r;
 }
-u8 fn_800edea0(S *s, V3 *p, int q, float f) {
+extern "C" u8 fn_800edea0(S *s, V3 *p, int q, float f) {
     A *t = s->x8;
     if (t->f234.a0) return 0;
     if (chg(s, t->x254) && s->x4 == 1) s->x4 = 0;

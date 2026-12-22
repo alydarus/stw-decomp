@@ -16,7 +16,7 @@ extern Handler sda13_m699c;
 
 enum { LINK_NONE = 15 };
 
-void fn_801ad848(void)
+extern "C" void fn_801ad848(void)
 {
     static int last_link = 0;
     int link = fn_801aded8();

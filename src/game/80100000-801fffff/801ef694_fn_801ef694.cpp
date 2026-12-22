@@ -52,9 +52,9 @@ extern "C" {
 extern u32 sda_m662c;
 extern char D_8038d9e0[];
 extern M44 D_803cc888;
-f32 FUN_8007c188(u32 *seed);
+f32 fn_8007c188(u32 *seed);
 void fn_800e0028(void *, Vec4 *, float);
-void FUN_80021464(S24c *, A *, float);
+void fn_80021464(S24c *, A *, float);
 }
 
 inline static M44 *bone(A *a)
@@ -85,9 +85,9 @@ extern "C" void fn_801ef694(O *o, A *a, A *p)
         o->x14 = a->x6;
     o->x10->x23b.b4 = 1;
     o->x10->x24c.set_bits();
-    FUN_80021464(&o->x10->x24c, p, 1.0f);
+    fn_80021464(&o->x10->x24c, p, 1.0f);
     if (o->x10->x233.b5) {
-        f32 t = FUN_8007c188(&sda_m662c);
+        f32 t = fn_8007c188(&sda_m662c);
         Vec4 v;
         Pos(&v, bone(o->x10));
         fn_800e0028(D_8038d9e0, &v, t);

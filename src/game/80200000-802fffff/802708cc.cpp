@@ -90,7 +90,7 @@ struct C_8032fb58 : B {
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-C_8032fb58 *fn_802708cc(int a, S **pp) {
+extern "C" C_8032fb58 *fn_802708cc(int a, S **pp) {
     S *s;
     void *m;
     s = *pp;

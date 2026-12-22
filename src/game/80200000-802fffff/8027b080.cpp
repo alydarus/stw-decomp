@@ -160,7 +160,7 @@ static inline void kill(E *e, Vt *v) {
     v->w = 0xffffffff;
     e->live--;
 }
-u8 fn_8027b080(E *e, f32 dt, u8 tick) {
+extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
     X *x; Vt *v; P *p;
     int n = e->live;
     u32 i;

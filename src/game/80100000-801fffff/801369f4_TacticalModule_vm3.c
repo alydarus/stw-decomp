@@ -1,16 +1,17 @@
 /* TacticalModule_vm3 @ 801369f4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_80137688();
+#include "match/tactical_module.h"
+void fn_80137688(TacticalModule *);
 
-void fn_801369f4(char *arg0) {
-    char *temp_r3;
+void fn_801369f4(TacticalModule *m) {
+    AIChar *host;
 
-    fn_80137688();
-    if ((s32) M2C_FIELD(M2C_FIELD(arg0, char **, 0x28), s32 *, 0x134) == 1) {
-        temp_r3 = M2C_FIELD(arg0, char **, 0x2C);
-        M2C_FIELD(arg0, f32 *, 0x54) = (f32) M2C_FIELD(temp_r3, f32 *, 0x14);
-        M2C_FIELD(arg0, f32 *, 0x58) = (f32) M2C_FIELD(temp_r3, f32 *, 0x18);
-        M2C_FIELD(arg0, f32 *, 0x5C) = (f32) M2C_FIELD(temp_r3, f32 *, 0x1C);
-        M2C_FIELD(arg0, f32 *, 0x60) = (f32) M2C_FIELD(temp_r3, f32 *, 0x20);
+    fn_80137688(m);
+    if (m->base.control->battle_mode_a == 1) {
+        host = m->base.host;
+        m->x54[0] = host->pos_x;
+        m->x54[1] = host->pos_y;
+        m->x54[2] = host->pos_z;
+        m->x54[3] = host->pos_w;
     }
 }

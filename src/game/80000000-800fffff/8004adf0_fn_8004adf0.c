@@ -48,7 +48,7 @@ void fn_800404ac(Ch *c);
 void fn_802220e0(void *hud, Ch *victim, Ch *by);
 void fn_80049794(Ch *c);
 void fn_802229f4(void *hud, Ch *c);
-void FUN_80206810(Order *o);
+void fn_80206810(Order *o);
 int fn_800468e0(Ch *c, int dmg, Ch *by, u8 force);
 
 static inline u8 cannot_be_hit(Ch *c)
@@ -93,7 +93,7 @@ u8 fn_8004adf0(Ch *c, int dmg, Ch *by)
             }
             if (c->state.b04 && !c->state.b10 && !c->order_next->flags.b04 && !c->state.b80 && c->order_cur)
                 fn_802229f4(sda_m69c0, c);
-            FUN_80206810(c->order_next);
+            fn_80206810(c->order_next);
         }
         return 1;
     }

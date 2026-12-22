@@ -6,7 +6,7 @@ typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 :
 typedef struct { float m[4][4]; } M44;
 typedef struct { float x, y, z; } V3;
 typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x10]; } T;
-typedef struct { char p[0x188]; T *x188; M44 *x18c; char p190[0x233 - 0x190]; F8 f233; char p234[4]; u8 b238; } Q;
+typedef struct { char p[0x188]; T *skeleton; M44 *bone_matrices; char p190[0x233 - 0x190]; F8 f233; char p234[4]; u8 b238; } Q;
 typedef struct { char p[0x20]; Q *x20; char p24[0x54 - 0x24]; F8 f54; char p55[3]; u8 b58; } O;
 extern M44 D_803d8450;
 extern char D_8038d6b8[];
@@ -16,7 +16,7 @@ extern void fn_8028f958(char *, Q *, s8);
 extern void fn_800de220(char *, V3 *, int, Q *, float);
 extern void fn_80206254(O *);
 static inline u8 gidx(Q *q, int c) {
-    T *t = q->x188;
+    T *t = q->skeleton;
     u8 idx;
     if (t == 0) return 0;
     idx = t->x624[c];
@@ -25,10 +25,10 @@ static inline u8 gidx(Q *q, int c) {
 }
 static inline M44 *getm(Q *q, int c) {
     u8 idx;
-    if (q->x188 == 0) return &D_803d8450;
-    idx = q->x188->x624[c];
-    if (idx >= q->x188->x4) idx = q->x188->x624[0];
-    return &q->x18c[idx];
+    if (q->skeleton == 0) return &D_803d8450;
+    idx = q->skeleton->x624[c];
+    if (idx >= q->skeleton->x4) idx = q->skeleton->x624[0];
+    return &q->bone_matrices[idx];
 }
 static inline void set3(V3 *t, float x, float y, float z) { t->x = x; t->y = y; t->z = z; }
 void fn_80206928(O *o) {
