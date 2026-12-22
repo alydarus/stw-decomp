@@ -8,7 +8,7 @@
  * fn_801ef2d4); a hit is attached to the current slot (fn_801ef694, flag cleared, hit count++), a miss calls
  * fn_801eebd0. Then the current position is reported (8015a14c with 0x41), the step count goes up and, past 100
  * steps or 50 hits, the one-shot flag +0xf4 triggers fn_8020182c once. The slot index advances (wraps 7 -> 0).
- * Xbox pair 0x102650: same sequence; there the slot helpers (GC fn_801ef7fc, FUN_801ef5a8, lfail_801ef5c0) are inline.
+ * Xbox pair 0x102650: same sequence; there the slot helpers (GC fn_801ef7fc, fn_801ef5a8, fn_801ef5c0) are inline.
  * Callee names are the catalogue's, except 801ef7fc and 8020182c (catalogue names "a"/"act" are shared). */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -61,8 +61,8 @@ extern char D_803d6c24[];
 extern "C" {
 void FUN_801ef86c(Tgt *t);
 void fn_801ef7fc(Tgt *t, Me *me);
-u8 FUN_801ef5a8(Swarm *o, u8 i);
-int lfail_801ef5c0(Swarm *o, u8 i);
+u8 fn_801ef5a8(Swarm *o, u8 i);
+int fn_801ef5c0(Swarm *o, u8 i);
 Ent *fn_801eeb10(Swarm *o, Ent *p, Me *me);
 void fn_801ef5e0(Tgt *t, V4 *out);
 Ent *fn_801ef2d4(Swarm *o, V3 *pos, Me *me);
@@ -81,7 +81,7 @@ extern "C" void fn_801ee918(Swarm *o)
     if (o->xf0 <= 0.0f) {
         o->xf0 = 0.04f;
         fn_801ef7fc(&o->t[o->xe4], o->xe0);
-        u8 prev = FUN_801ef5a8(o, o->xe4);
+        u8 prev = fn_801ef5a8(o, o->xe4);
         if (!o->t[prev].get())
             o->t[prev].b0 = 0;
         Ent *r;
@@ -107,7 +107,7 @@ extern "C" void fn_801ee918(Swarm *o)
             fn_8020182c(D_803d6c24 + 0x750);
             o->xf4 = 0;
         }
-        o->xe4 = lfail_801ef5c0(o, o->xe4);
+        o->xe4 = fn_801ef5c0(o, o->xe4);
     }
     FUN_801ef498(o);
 }

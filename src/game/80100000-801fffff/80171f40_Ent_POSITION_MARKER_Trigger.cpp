@@ -1,24 +1,27 @@
-/* Ent_TYPE_2_Trigger @ 80171f40  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC vtable 0x8032C0F4. Constructor 0x80171d28 clears actor at +0x84,
- * 0x80172440 removes it and 0x80172008 delegates GetPosition to it. */
+/* Ent_TYPE_2_Trigger @ 80171f40  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 #include "match/ctx.h"
-
-struct Actor {
+struct VT {
     virtual int v0();
     virtual int v1();
     virtual int v2();
     virtual int v3();
     virtual int v4();
+    virtual int v5();
 };
-
-struct Entity_8032C0F4 {
-    char pad[0x84];
-    Actor *actor;
+/* forwards to virtual 4 of the object held at +0x84 */
+struct Holder {
+    u8 x0[0x84];
+    VT *obj;
 };
+extern "C" {
+void fn_80171f40(Holder *arg0) {
+    VT *temp_r3;
 
-extern "C" void fn_80171f40(Entity_8032C0F4 *self) {
-    if (self->actor) {
-        self->actor->v4();
+    temp_r3 = arg0->obj;
+    if (temp_r3 != NULL) {
+        temp_r3->v4();
     }
+}
+
 }

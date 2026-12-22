@@ -3,18 +3,18 @@
 #include "match/ctx.h"
 
 struct GXTexObj { int x[8]; };
-extern "C" void fn_802b9b44(GXTexObj *, int map);    /* GXLoadTexObj */
+extern "C" void GXLoadTexObj(GXTexObj *, int map);    /* GXLoadTexObj */
 struct TextureSet { int x0, x4; GXTexObj *object; int kind; };
 extern "C" void fn_800845c0(TextureSet *set, int index) {
     if (set) {
         switch (set->kind) {
         case 5:
-            fn_802b9b44(&set->object[index], 5);
+            GXLoadTexObj(&set->object[index], 5);
             break;
         case 6:
             break;
         case 7:
-            fn_802b9b44(&set->object[index], 7);
+            GXLoadTexObj(&set->object[index], 7);
             break;
         }
     }

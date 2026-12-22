@@ -1,20 +1,6 @@
-/* foreach_lookup_vcall_80174ff4 @ 80174ff4  EXACT GC/2.7 -O4,s (each-v-fam) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC vtable 0x8032D3A8, destructor 0x80177e24: IdArray target at +0x20.
- * 0x8006a218 indexes the manager by ID, bounded here by the count at +0x24. */
+/* foreach_lookup_vcall_80174ff4 @ 80174ff4  EXACT GC/2.7 -O4,s (each-v-fam) - worker B */
 //CPP
-struct IdArray {
-    int *item;
-    unsigned count;
-};
-
-struct Entity_8032D3A8 {
-    char pad[0x20];
-    IdArray target;
-};
-
-struct EntityManager;
-extern EntityManager D_8035B330;
-
+extern char D_8035B330[];
 struct O {
     virtual void v0();
     virtual void v1();
@@ -23,15 +9,13 @@ struct O {
     virtual void v4();
     virtual void v5();
 };
-
-extern "C" O *fn_8006a218(EntityManager *manager, int id);
-
-void fn_80174ff4(Entity_8032D3A8 *self) {
+/* entity ids at +0x20 (count +0x24), looked up in the world D_8035B330 */
+struct IdList { char x0[0x20]; int *ids; unsigned count; };
+O *fn_8006a218(char *, int);
+void fn_80174ff4(IdList *p) {
     unsigned i;
-    for (i = 0; i < self->target.count; i++) {
-        O *entity = fn_8006a218(&D_8035B330, self->target.item[i]);
-        if (entity) {
-            entity->v5();
-        }
+    for (i = 0; i < p->count; i++) {
+        O *o = fn_8006a218(D_8035B330, p->ids[i]);
+        if (o != 0) o->v5();
     }
 }

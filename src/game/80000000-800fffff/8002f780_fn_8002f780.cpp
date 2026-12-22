@@ -5,7 +5,7 @@
  * (8001e79c, called by address: its catalogue name is shared with 8001e808) and finish.
  * Xbox pair 0x90b00 has the same order; its listener slots are +0xc and +0x14 (two fewer header words), and
  * it ends with a jump to 0x90660, the finish step inlined here: clear flag 0x40 of +0x1c, mark the owner (+0x239
- * bit 0x10) when +0x50 is set, Entity_trigger_self, and hand the owner its order (+0x554) when this activity is still
+ * bit 0x10) when +0x50 is set, fn_800666ac, and hand the owner its order (+0x554) when this activity is still
  * the current order (+0x53c) and 0x40 stayed clear.
  * The DOL reads the activity byte again for the second 0x20 test (0x8002f7f0): the guard reads it through a->owner
  * and the owner local is taken inside the guard (a local taken first gives one more mr and keeps the byte). */
@@ -43,9 +43,9 @@ struct Character_8002f780 {
     void *x554;
 };
 struct Act_8002f780;
-extern "C" void Activities_StartEffectLoadWait(CurActivity_8002f780 *a, void *p, s32 k);
+extern "C" void fn_80021730(CurActivity_8002f780 *a, void *p, s32 k);
 extern "C" void fn_8001e79c(CurActivity_8002f780 *a, s32 k);
-extern "C" void Entity_trigger_self(Act_8002f780 *a);
+extern "C" void fn_800666ac(Act_8002f780 *a);
 extern "C" void fn_800440ec(Character_8002f780 *c, void *p, u8 k);
 struct Act_8002f780 {
     u8 pad0[0x1c];
@@ -63,7 +63,7 @@ struct Act_8002f780 {
         Character_8002f780 *c = owner;
         if (x50 != 0)
             c->flags239.b10 = 1;
-        Entity_trigger_self(this);
+        fn_800666ac(this);
         if (!flags.b40 && c->order_cur == this)
             fn_800440ec(c, c->x554, 1);
     }
@@ -76,7 +76,7 @@ extern "C" void fn_8002f780(Act_8002f780 *a)
         if (c->activity.id != 0xbc) {
             if (a->listener != NULL)
                 a->listener->vf14(&c->pos, c);
-            Activities_StartEffectLoadWait(&a->owner->activity, a->x54, 0);
+            fn_80021730(&a->owner->activity, a->x54, 0);
         } else if (c->activity.flags.b20) {
             if (a->listener != NULL)
                 a->listener->vf1c();

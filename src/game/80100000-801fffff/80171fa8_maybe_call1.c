@@ -1,19 +1,9 @@
-/* maybe_call1 @ 80171fa8  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC vtable 0x8032C0F4. Constructor 0x80171d28 clears actor at +0x84,
- * 0x80172440 removes it and 0x80172008 delegates GetPosition to it.
- * 0x80171fd8 calls the same function with 0. */
+/* maybe_call1 @ 80171fa8  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
-
-typedef struct Actor Actor;
-typedef struct {
-    char pad[0x84];
-    Actor *actor;
-} Entity_8032C0F4;
-
-void fn_80048be4(Actor *, int);
-
-void fn_80171fa8(Entity_8032C0F4 *self) {
-    if (self->actor) {
-        fn_80048be4(self->actor, 1);
-    }
-}
+extern char D_80323258[];
+extern char D_802FA6D1[];
+void *fn_80268b30(s32, char *, char *, s32, s32);
+typedef struct Obj84 { u8 x0[0x84]; u32 x84; } Obj84;
+//@ 80171fa8 maybe_call1
+void fn_80048be4(u32, s32);
+void fn_80171fa8(Obj84 *p) { if (p->x84 != 0) fn_80048be4(p->x84, 1); }

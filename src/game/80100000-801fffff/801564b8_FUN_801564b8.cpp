@@ -6,14 +6,21 @@ struct VT {
     virtual int v1();
     virtual int v2();
     virtual int v3();
+    virtual int v4();
+    virtual int v5();
+};
+/* forwards to virtual 3 of the object held at +4 */
+struct Holder {
+    u8 x0[4];
+    VT *obj;
 };
 extern "C" {
-void fn_801564b8(char *arg0) {
-    char **temp_r3;
+void fn_801564b8(Holder *arg0) {
+    VT *temp_r3;
 
-    temp_r3 = M2C_FIELD(arg0, char ***, 4);
+    temp_r3 = arg0->obj;
     if (temp_r3 != NULL) {
-        ((VT *)temp_r3)->v3();
+        temp_r3->v3();
     }
 }
 

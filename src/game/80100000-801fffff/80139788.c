@@ -1,4 +1,5 @@
 /* 80139788 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80139788 */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -13,8 +14,8 @@ typedef struct { u8 x0; char p1[7]; S s; char pe[0xfc - 0xe0]; Q *xfc; char p100
 typedef struct { char p0[0xc]; u16 xc; } G;
 typedef struct { char p0[0xac]; G *xac; G *xb0; char pb4[8]; G *xbc; G *xc0; } H;
 typedef struct {
-    char p0[0x188]; H *x188; char p18c[0x1ac - 0x18c]; int x1ac; char p1b0[0x24c - 0x1b0]; F8 x24c; F8 x24d;
-    char p24e[0x254 - 0x24e]; int x254; char p258[0x30c - 0x258]; F8 x30c; char p30d[0x320 - 0x30d]; f32 x320;
+    char p0[0x188]; H *skeleton; char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x24c - 0x1b0]; F8 x24c; F8 x24d;
+    char p24e[0x254 - 0x24e]; int x254; char p258[0x30c - 0x258]; F8 state30c; char p30d[0x320 - 0x30d]; f32 x320;
 } A;
 typedef struct { char p0[0x4fb]; u8 x4fb; } D2;
 typedef struct { char p0[0x24]; D2 *x24; char p28[0x60 - 0x28]; int x60; char p64[1]; F8 x65; F8 x66; } D;
@@ -101,11 +102,11 @@ void fn_80139788(T *t) {
         return;
     }
     a = t->x2c;
-    if (a->x30c.a2) {
+    if (a->state30c.a2) {
         t->x94.a0 = 1;
         return;
     }
-    if (a->x30c.a1) {
+    if (a->state30c.a1) {
         t->x74 = 0.0f;
         t->x8c = 0.0f;
         return;
@@ -123,12 +124,12 @@ void fn_80139788(T *t) {
         tick(t);
         return;
     }
-    if (a->x30c.a0) {
+    if (a->state30c.a0) {
         C *c;
         X *x;
         E *e;
         if (a->x254 != 0x3e) return;
-        if (a->x1ac != 0xa0 && a->x1ac != 0x9f) return;
+        if (a->anim_id != 0xa0 && a->anim_id != 0x9f) return;
         if (!(a->x320 < 12.25f)) return;
         a->x24c.a1 = 1;
         a->x24c.a4 = 1;
@@ -158,14 +159,14 @@ void fn_80139788(T *t) {
     if (!t->x95.a0) {
         G *g;
         if (t->x94.a2) {
-            if (t->x94.a7) g = t->x2c->x188->xb0;
-            else g = t->x2c->x188->xc0;
+            if (t->x94.a7) g = t->x2c->skeleton->xb0;
+            else g = t->x2c->skeleton->xc0;
             fn_8003d900(g, v, 0, g->xc - 1);
             t->x84 = v[2];
         }
         if (t->x94.a3) {
-            if (t->x94.a7) g = t->x2c->x188->xac;
-            else g = t->x2c->x188->xbc;
+            if (t->x94.a7) g = t->x2c->skeleton->xac;
+            else g = t->x2c->skeleton->xbc;
             fn_8003d900(g, v, 0, g->xc - 1);
             t->x88 = v[2];
         }

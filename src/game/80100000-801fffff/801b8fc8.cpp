@@ -61,13 +61,13 @@ extern "C" {
 Out *fn_801b7a48(void *, V4 *, Q *, R *, int, int, f32);
 extern char sda_m6630;
 f32 fn_80206100(void *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 extern char *sda_m69c0;
 int fn_8020f3f0(void *, int, Out *);
 }
-static inline f32 sinf(f32 a) { return fn_802d17a8(a); }
-static inline f32 cosf(f32 a) { return fn_802d1d10(a); }
+static inline f32 sinf(f32 a) { return cos(a); }
+static inline f32 cosf(f32 a) { return sin(a); }
 extern "C" void fn_801b8fc8(char *self, V4 *p, Q *q, R *r)
 {
     f32 w;

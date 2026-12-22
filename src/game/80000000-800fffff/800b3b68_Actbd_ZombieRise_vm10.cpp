@@ -16,7 +16,7 @@ struct AnimPlayer {
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
 extern "C" void fn_8007b3ec(AnimPlayer *);
-extern "C" void fn_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 /* a stream of the sound system and the link of the object that started a sound on it */
 struct Link;
@@ -73,7 +73,7 @@ struct Character {
             anim.loopEndFrame = anim.frame + 2;
             anim.loopEnd = FrameTime(anim.loopEndFrame) - anim.loopStart;
         }
-        fn_800abb38(&anim, &anim);
+        FUN_800abb38(&anim, &anim);
     }
 };
 struct Activity {    /* destructor 0x80022bbc */

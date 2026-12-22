@@ -46,7 +46,7 @@ extern Matrix D_8038b59c;
 extern Other *sda_m7708;
 void fn_800a0798(void *, int, int);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 void fn_80046ad0(Actor *);
 u8 fn_8004adf0(Actor *, int, void *);
 f32 fn_80012ad0(const f32 *);
@@ -97,7 +97,7 @@ struct Actor {
             x1a8 = x194 + 2;
             x1a4 = FrameTime(x1a8) - x1a0;
         }
-        fn_800abb38(stream, stream);
+        FUN_800abb38(stream, stream);
     }
 };
 struct O {

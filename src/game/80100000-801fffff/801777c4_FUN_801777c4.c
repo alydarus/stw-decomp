@@ -1,22 +1,25 @@
 /* FUN_801777c4 @ 801777c4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_801777c4(char *arg0, s32 arg1) {
-    switch (arg1) {
+/* sets the on flags (+8) of the two members at +0x18 and +0x1c: 0 both, 1 none, 2 first, 3 second */
+typedef struct Flag8 { u8 x0[8]; s8 on; } Flag8;
+typedef struct TwoFlags { u8 x0[0x18]; Flag8 *a; Flag8 *b; } TwoFlags;
+void fn_801777c4(TwoFlags *t, s32 mode) {
+    switch (mode) {
     case 0:
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x18), s8 *, 8) = 1;
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x1C), s8 *, 8) = 1;
+        t->a->on = 1;
+        t->b->on = 1;
         return;
     case 1:
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x18), s8 *, 8) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x1C), s8 *, 8) = 0;
+        t->a->on = 0;
+        t->b->on = 0;
         return;
     case 2:
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x18), s8 *, 8) = 1;
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x1C), s8 *, 8) = 0;
+        t->a->on = 1;
+        t->b->on = 0;
         return;
     case 3:
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x18), s8 *, 8) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, char **, 0x1C), s8 *, 8) = 1;
+        t->a->on = 0;
+        t->b->on = 1;
         return;
     }
 }

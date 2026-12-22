@@ -79,7 +79,7 @@ extern "C" void fn_80174dc4(Ent *);
 extern "C" void fn_8017791c(Ent *);
 extern "C" void fn_8017b2a0(Ent *);
 extern "C" void fn_801be988(Ent *);
-extern "C" void fn_801bf1b8(Ent *);
+extern "C" void fn(Ent *);
 extern "C" void fn_801d02e0(Ent *);
 extern "C" void fn_801d0348(Ent *);
 extern "C" void fn_801d0884(Ent *);
@@ -218,7 +218,7 @@ extern "C" void fn_8006901c(O *o) {
             break;
         case 0xb5:
             name = "ET_USE_PACKAGE";
-            fn_801bf1b8(fn_8006a218(o, i));
+            fn(fn_8006a218(o, i));
             break;
         case 0x15:
             name = "ET_SET_USE_TARGET";

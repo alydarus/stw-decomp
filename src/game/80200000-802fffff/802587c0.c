@@ -7,10 +7,10 @@ typedef struct { u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 
 typedef struct {
     char p0[0x50]; float x50;
     char p54[0x1c4 - 0x54]; u8 x1c4;
-    char p1c5[0x236 - 0x1c5]; BF8 x236;
-    char p237[0x24c - 0x237]; BF x24c;
-    char p24d[0x31a - 0x24d]; short x31a;
-    char p31c[0x544 - 0x31c]; void *x544;
+    char p1c5[0x236 - 0x1c5]; BF8 flags236;
+    char p237[0x24c - 0x237]; BF activity_flags;
+    char p24d[0x31a - 0x24d]; short hp;
+    char p31c[0x544 - 0x31c]; void *order_next;
 } Unit;
 typedef struct { char p0[0x14]; V4 pos; char p24[0x50 - 0x24]; float x50; } Ref;
 typedef struct { Unit *slot[50]; Ref *ref; } Mgr;
@@ -52,21 +52,21 @@ void fn_802587c0(Spawn *s) {
         p.y += d.y;
         p.z += d.z;
         fn_80045e44(s->u, &p, 1);
-        fn_8001e79c(&s->u->x24c, -1);
-        s->u->x236.f2 = 1;
-        s->u->x236.f5 = 0;
-        s->u->x31a = 1;
-        fn_80206860(s->u->x544);
+        fn_8001e79c(&s->u->activity_flags, -1);
+        s->u->flags236.f2 = 1;
+        s->u->flags236.f5 = 0;
+        s->u->hp = 1;
+        fn_80206860(s->u->order_next);
         {
             Unit *u = s->u;
             float v = sda13_m62a8->ref->x50;
             if (u->x50 != v) u->x1c4 = 1;
             u->x50 = v;
         }
-        fn_80258c44(&s->u->x24c, 0);
+        fn_80258c44(&s->u->activity_flags, 0);
         addslot(sda13_m62a8, s->u);
         fn_80046d04(s->u, 0x22, 10);
-    } else if (s->u->x24c.on) {
-        fn_8001edc4(&s->u->x24c);
+    } else if (s->u->activity_flags.on) {
+        fn_8001edc4(&s->u->activity_flags);
     }
 }

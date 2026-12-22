@@ -9,8 +9,8 @@ extern "C" char D_80337530[];
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_801fd120();
 extern "C" void fn_801fd1ac();
-extern "C" void fn_802c2f6c(void *, void (*)());
-extern "C" void *fn_802c3214(void *, void (*)(), void (*)(), u32, u32);
+extern "C" void __destroy_new_array(void *, void (*)());
+extern "C" void *__construct_new_array(void *, void (*)(), void (*)(), u32, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803039a0
    (a pointer table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -27,8 +27,8 @@ struct Effect { char p0[1076]; };
 struct Array { void *data; };
 extern "C" void fn_801fd084(Array *a, u32 n) {
     if (a->data) {
-        fn_802c2f6c(a->data, fn_801fd1ac);
+        __destroy_new_array(a->data, fn_801fd1ac);
         a->data = 0;
     }
-    if (n) a->data = fn_802c3214(Alloc(n * sizeof(Effect) + 16), fn_801fd120, fn_801fd1ac, sizeof(Effect), n);
+    if (n) a->data = __construct_new_array(Alloc(n * sizeof(Effect) + 16), fn_801fd120, fn_801fd1ac, sizeof(Effect), n);
 }
