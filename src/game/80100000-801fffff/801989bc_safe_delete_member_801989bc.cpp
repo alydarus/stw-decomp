@@ -1,9 +1,9 @@
 /* safe_delete_member_801989bc @ 801989bc  EXACT GC/2.7 -O4,s (sdel2-fam) - worker B */
 //CPP
-extern char D_80197F18[];
+extern char fn_80197f18[];
 void fn_802c2f6c(int, void *);
-struct Inner { int a, b; unsigned h; ~Inner() { if (h != 0) { fn_802c2f6c(h, D_80197F18); h = 0; } } };
+struct Inner { int a, b; unsigned h; ~Inner() { if (h != 0) { fn_802c2f6c(h, fn_80197f18); h = 0; } } };
 struct Sub { Inner i; ~Sub() {} };
 struct V { virtual void f(); };
 struct T : V { int pad[8]; Sub m; ~T() {} };
-T** fn_801989bc(T **pp) { if (*pp) delete *pp; *pp = 0; return pp; }
+extern "C" T** fn_801989bc(T **pp) { if (*pp) delete *pp; *pp = 0; return pp; }

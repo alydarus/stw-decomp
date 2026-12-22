@@ -21,7 +21,7 @@ typedef struct {
     u8 x14d;
 } S;
 extern const Col D_802f60a8[];
-extern void fn_802c9f14(char *, const char *, ...);
+extern void sprintf(char *, const char *, ...);
 
 static inline void setc(Col *c, u8 r, u8 g, u8 b, u8 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
 static inline void putc(Blk *b, u32 n, u8 r, u8 g, u8 bb, u8 a) { Col *q = &((Col *)(b->p + 0x140) + b->n)[n]; q->r = r; q->g = g; q->b = bb; q->a = a; }
@@ -37,7 +37,7 @@ void fn_800ca01c(S *s, const char *fmt, u8 k, u8 ch, u32 a, u32 b, u32 c)
     s->x44 = 1;
     s->x14d = k;
     s->x14c = 0x78;
-    fn_802c9f14(s->x45, fmt);
+    sprintf(s->x45, fmt);
     if (a > 120) {
         s->x40 = 120.0f / (float)a;
     } else if (a < 50) {

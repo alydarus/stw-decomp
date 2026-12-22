@@ -28,7 +28,7 @@ void fn_8006b96c(void *);
 void fn_80268d78(void *);
 void fn_8006572c(void *);
 void fn_8018f2c4(void *);
-void fn_8009a95c(void *);
+void FUN_8009a95c(void *);
 void fn_8006b3dc(O *);
 }
 static inline void freeall(N *n) {
@@ -79,7 +79,7 @@ extern "C" void fn_80069f20(O *o) {
     o->xa = 0;
     while (o->x3f04 != 0) o->x3f04--;
     while (o->x3ef8 != 0) o->x3ef8--;
-    fn_8009a95c(o->x3f08);
+    FUN_8009a95c(o->x3f08);
     o->x40 = 0.0f;
     o->x44 = 0;
     fn_8006b3dc(o);

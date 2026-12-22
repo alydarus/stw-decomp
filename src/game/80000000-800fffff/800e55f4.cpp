@@ -36,8 +36,8 @@ extern "C" {
 void *fn_800e7eac(u32 size, Pool *);    /* takes a block from the pool */
 u32 fn_800e7e98(u32 size);             /* what a block of this size takes from a pool */
 void fn_8007bad8(const char *, ...);
-void fn_80296ab0(const char *file, int line, const char *, ...);
-int fn_802c90dc(void *);
+void OSPanic(const char *file, int line, const char *, ...);
+int fflush(void *);
 }
 inline void *operator new(size_t size, Pool &pool) { return fn_800e7eac(size, &pool); }
 static inline u32 PoolSize(u32 size) { return fn_800e7e98(size); }
@@ -485,11 +485,11 @@ void CombatManager::Build() {
             fn_8007bad8("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
             fn_8007bad8("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
             fn_8007bad8("Aborting now - even in no-debug!\n");
-            fn_80296ab0("combat_manager.cpp", 0x754, "Combat mem pool isn't big enough.");
+            OSPanic("combat_manager.cpp", 0x754, "Combat mem pool isn't big enough.");
         }
         fn_8007bad8("This means that if this is the last message printed on your screen before a\ncrash, then this is NOT why the game broke, as this isn't an assert\n");
         fn_8007bad8("So, just to clarify: this message means that your game has SUCCESSFULLY\ndecided that the amount of memory available for the 'character memory pool'\n");
         fn_8007bad8("is enough, and so has NOT ASSERTED.  I'm glad that's cleared up\n\n");
-        fn_802c90dc(D_8034b3c0.x50);
+        fflush(D_8034b3c0.x50);
     }
 }

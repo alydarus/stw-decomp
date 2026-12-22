@@ -68,7 +68,7 @@ extern "C" const float sda2_m3bf0;
 extern "C" const float sda2_m3bec;
 static inline void setzxy(V4 *v, f32 x, f32 y, f32 z) { v->z = z; v->x = x; v->y = y; }
 static inline void setxyz(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
-void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f) {
+extern "C" void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f) {
     int type;
     int lvl;
     int sub;

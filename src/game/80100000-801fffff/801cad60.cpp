@@ -37,8 +37,8 @@ extern f32 D_804782E0[];
 
 extern int sda_m7538;
 extern u8 sda_m7068[2];
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_80071c04(int, V4 *, E **, int, u8 *, f32);
 void fn_80134e9c(S108 *, void *, f32);
 void fn_80127128(void *);
@@ -85,8 +85,8 @@ static inline N *curn(E *e) {
     }
     return &b[(signed char)i];
 }
-static inline f32 Sinf(f32 a) { return (f32)fn_802d17a8(a); }
-static inline f32 Cosf(f32 a) { return (f32)fn_802d1d10(a); }
+static inline f32 Sinf(f32 a) { return (f32)cos(a); }
+static inline f32 Cosf(f32 a) { return (f32)sin(a); }
 static inline V4 RotV(const V4 &v, f32 a) { f32 s = Sinf(a); f32 c = Cosf(a); return V4(v.x * s + v.z * c, v.y, v.x * -c + v.z * s); }
 static inline void Muzzle(E *me, V4 &p) {
     N *n = curn(me);

@@ -1,8 +1,4 @@
-/* 801b8fc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b8fc8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 801b8d20 passes MissileSystem.pool (+10) to 801b7a48 and effectsF4 to 8020f3f0,
-   storing its result at +70. 801b7a48 writes speed at +10. Character position is at +14 (character_generated.h).
-   GC 801b9304 compares the pointer with zero. GC 801b9330..801b9344 store speed,
-   including unset f27 at 801b9344, before the null branch at 801b9348. */
+/* 801b8fc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b8fc8 */
 //CPP
 #include "match/ctx.h"
 
@@ -52,7 +48,7 @@ struct V4 {
     f32 len() const { return My_sqrtf(x * x + y * y + z * z); }
     V4 withLen(f32 l) const { V4 r; f32 s = l / len(); r.x = x * s; r.y = y * s; r.z = z * s; return r; }
 };
-struct R { char p[0x14]; V4 pos; };
+struct R { char p[0x14]; V4 x14; };
 struct Q {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
@@ -60,26 +56,23 @@ struct Q {
     virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
     virtual void s40(); virtual void s41(); virtual int vb0();
 };
-struct Missile { char p[0x10]; V4 speed; char p20[0x70 - 0x20]; int effect; };
-struct MissilePool { char p0[4]; };
-struct MissileSystem { char p0[0x10]; MissilePool pool; };
-struct World { char p0[0xf4]; char effectsF4[4]; };
+struct Out { char p[0x10]; V4 x10; char p20[0x70 - 0x20]; int x70; };
 extern "C" {
-Missile *fn_801b7a48(void *, V4 *, Q *, R *, int, int, f32);
+Out *fn_801b7a48(void *, V4 *, Q *, R *, int, int, f32);
 extern char sda_m6630;
 f32 fn_80206100(void *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
-extern World *sda_m69c0;
-int fn_8020f3f0(void *, int, Missile *);
+double cos(double);
+double sin(double);
+extern char *sda_m69c0;
+int fn_8020f3f0(void *, int, Out *);
 }
-static inline f32 sinf(f32 a) { return fn_802d17a8(a); }
-static inline f32 cosf(f32 a) { return fn_802d1d10(a); }
-extern "C" void fn_801b8fc8(MissileSystem *self, V4 *p, Q *q, R *r)
+static inline f32 sinf(f32 a) { return cos(a); }
+static inline f32 cosf(f32 a) { return sin(a); }
+extern "C" void fn_801b8fc8(char *self, V4 *p, Q *q, R *r)
 {
     f32 w;
-    Missile *o = fn_801b7a48(&self->pool, p, q, r, 0, 0, 0.0f);
-    V4 d = *p - r->pos;
+    Out *o = fn_801b7a48(self + 0x10, p, q, r, 0, 0, 0.0f);
+    V4 d = *p - r->x14;
     V4 c = V4(0.0f, 1.0f, 0.0f) ^ d;
     V4 e = d ^ c;
     static f32 k1 = 20.0f;
@@ -90,12 +83,12 @@ extern "C" void fn_801b8fc8(MissileSystem *self, V4 *p, Q *q, R *r)
     f32 sn = sinf(ang);
     f32 cs = cosf(ang);
     V4 t = a * cs + b * sn;
-    o->speed.x = t.x;
-    o->speed.y = t.y;
-    o->speed.z = t.z;
-    /* ORIGINAL READS UNSET VALUE: w is never set, o->speed.w stored from saved f27 (fix for PC port) */
-    o->speed.w = w;
+    o->x10.x = t.x;
+    o->x10.y = t.y;
+    o->x10.z = t.z;
+    /* ORIGINAL READS UNSET VALUE: w is never set, o->x10.w stored from saved f27 (fix for PC port) */
+    o->x10.w = w;
     if (o) {
-        o->effect = fn_8020f3f0(sda_m69c0->effectsF4, q->vb0(), o);
+        o->x70 = fn_8020f3f0(sda_m69c0 + 0xf4, q->vb0(), o);
     }
 }

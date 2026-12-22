@@ -63,7 +63,7 @@ extern void fn_8005ab0c(Ani *, M44 *, M44 *);
 extern void fn_8005ab3c(Ani *, int, M44 *, M44 *);
 extern void fn_8001e704(A *, V4 *);
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 inline static void init0(A *s, Owner *o, int z, int one)
 {
     u16 *h = (u16 *)s;
@@ -116,7 +116,7 @@ inline static void play(Owner *a, int s, f32 t, f32 r, u8 loop)
             a->x1a4 = d - a->x1a0;
         }
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 A *fn_800b2828(A *s, Owner *o, Owner *t)
 {

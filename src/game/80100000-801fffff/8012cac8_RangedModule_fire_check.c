@@ -1,25 +1,33 @@
 /* RangedModule_fire_check @ 8012cac8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8012cac8(char *arg0) {
-    f32 temp_f1;
-    f32 temp_f1_2;
+#include "match/combat_module.h"
+/* RangedModule: too close (host health +0x10 under 2.5^2) stops firing; else count the timer +0x44 down by the
+ * frame time at +0x118 of the +0x28 object and ask for request 0x3c when it ran out */
+typedef struct RangedModule {
+    CombatModule base;
+    f32 x44;
+    u8 x48;
+} RangedModule;
+void fn_8012cac8(RangedModule *m) {
+    f32 d;
+    f32 t;
 
-    temp_f1 = M2C_FIELD(M2C_FIELD(arg0, char **, 0x2C), f32 *, 0x320);
-    if (temp_f1 < (6.25f)) {
-        M2C_FIELD(arg0, u8 *, 0x48) = 1U;
-        M2C_FIELD(arg0, s16 *, 0x38) = 0;
+    d = m->base.host->health.x10;
+    if (d < 6.25f) {
+        m->x48 = 1U;
+        m->base.x38 = 0;
         return;
     }
-    if (((u8) M2C_FIELD(arg0, u8 *, 0x48) != 0) && (temp_f1 < (25.0f))) {
-        M2C_FIELD(arg0, s16 *, 0x38) = 0;
+    if ((m->x48 != 0) && (d < 25.0f)) {
+        m->base.x38 = 0;
         return;
     }
-    temp_f1_2 = M2C_FIELD(arg0, f32 *, 0x44);
-    if (temp_f1_2 > (0.0f)) {
-        M2C_FIELD(arg0, f32 *, 0x44) = (f32) (temp_f1_2 - M2C_FIELD(M2C_FIELD(arg0, char **, 0x28), f32 *, 0x118));
-        M2C_FIELD(arg0, s16 *, 0x38) = 0;
+    t = m->x44;
+    if (t > 0.0f) {
+        m->x44 = t - m->base.control->frame_time;
+        m->base.x38 = 0;
         return;
     }
-    M2C_FIELD(arg0, u8 *, 0x48) = 0U;
-    M2C_FIELD(arg0, s16 *, 0x38) = 0x3C;
+    m->x48 = 0U;
+    m->base.x38 = 0x3C;
 }

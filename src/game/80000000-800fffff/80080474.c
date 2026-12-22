@@ -94,25 +94,25 @@ extern int sda_m7424;
 extern TT *sda_m7428;
 extern int sda_m744c;
 extern u32 sda_m7434;
-extern void fn_802b806c(int);
-extern void fn_802baf70(int, int, int, int);
-extern void fn_802ba9a4(int, u8, int, int, u8);
-extern void fn_802bb050(u8);
-extern void fn_802bb01c(u8, int, u8);
-extern void fn_802bb858(float, float);
-extern void fn_802b9b44(S32 *, int);
-extern void fn_802b6c48(void);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b67fc(int, int);
-extern void fn_802b71e4(int, int, int);
-extern void fn_8029cff0(void *, void *, void *);
-extern void fn_802bb5a0(void *, int);
+extern void GXSetCullMode(int);
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetAlphaCompare(int, u8, int, int, u8);
+extern void GXSetZCompLoc(u8);
+extern void GXSetZMode(u8, int, u8);
+extern void GXSetZScaleOffset(float, float);
+extern void GXLoadTexObj(S32 *, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetArray(int, int, int);
+extern void PSMTXConcat(void *, void *, void *);
+extern void GXLoadPosMtxImm(void *, int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_802ba824(int, int);
-extern void fn_802ba880(int, int);
-extern void fn_802ba7c0(int, GXColor);
-extern void fn_802bb400(void *, u32);
+extern void GXSetTevKColorSel(int, int);
+extern void GXSetTevKAlphaSel(int, int);
+extern void GXSetTevKColor(int, GXColor);
+extern void GXCallDisplayList(void *, u32);
 inline static void setMode(int m)
 {
   if (sda_m744c != m)
@@ -174,17 +174,17 @@ void fn_80080474(void)
     mt = me->x0;
     if (sda_m7458 != mt)
     {
-      fn_802b806c(mt->x0);
-      fn_802baf70(mt->x4, mt->x8, mt->xc, mt->x10);
-      fn_802ba9a4(mt->x14, mt->x20, mt->x18, mt->x1c, mt->x21);
-      fn_802bb050(mt->x22);
-      fn_802bb01c(mt->x23, 3, mt->x24);
-      fn_802bb858(1.0f, mt->x28);
+      GXSetCullMode(mt->x0);
+      GXSetBlendMode(mt->x4, mt->x8, mt->xc, mt->x10);
+      GXSetAlphaCompare(mt->x14, mt->x20, mt->x18, mt->x1c, mt->x21);
+      GXSetZCompLoc(mt->x22);
+      GXSetZMode(mt->x23, 3, mt->x24);
+      GXSetZScaleOffset(1.0f, mt->x28);
       sda_m7458 = mt;
     }
     if ((*pt) != 0)
     {
-      fn_802b9b44(*pt, 4);
+      GXLoadTexObj(*pt, 4);
     }
     if ((*pt) == 0)
     {
@@ -196,20 +196,20 @@ void fn_80080474(void)
     }
     tex1 = (t->x1a) ? (t->x10) : (0);
     tex0 = (t->x18) ? (t->x0) : (0);
-    fn_802b6c48();
-    fn_802b6c80(0, 9, 1, 3, 0);
-    fn_802b67fc(9, (tex0) ? (3) : (1));
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0, 9, 1, 3, 0);
+    GXSetVtxDesc(9, (tex0) ? (3) : (1));
     if (tex0)
     {
-      fn_802b71e4(9, (int)tex0, 6);
+      GXSetArray(9, (int)tex0, 6);
     }
-    fn_802b6c80(0, 0xb, 0, 0, 0);
-    fn_802b67fc(0xb, 1);
-    fn_802b6c80(0, 0xd, 1, 3, 0);
-    fn_802b67fc(0xd, (tex1) ? (3) : (1));
+    GXSetVtxAttrFmt(0, 0xb, 0, 0, 0);
+    GXSetVtxDesc(0xb, 1);
+    GXSetVtxAttrFmt(0, 0xd, 1, 3, 0);
+    GXSetVtxDesc(0xd, (tex1) ? (3) : (1));
     if (tex1)
     {
-      fn_802b71e4(0xd, tex1, 4);
+      GXSetArray(0xd, tex1, 4);
     }
     do
     {
@@ -230,14 +230,14 @@ void fn_80080474(void)
         m.m[2][0] *= 0.0009765625f;
         m.m[2][1] *= 0.0009765625f;
         m.m[2][2] *= 0.0009765625f;
-        fn_8029cff0(D_803848a8, &m, o);
-        fn_802bb5a0(o, 0);
+        PSMTXConcat(D_803848a8, &m, o);
+        GXLoadPosMtxImm(o, 0);
         if (l->x4->x4)
         {
           setMode(mb);
-          fn_802ba824(0, 0xc);
-          fn_802ba880(0, 0x1c);
-          fn_802ba7c0(0, l->x4->x0);
+          GXSetTevKColorSel(0, 0xc);
+          GXSetTevKAlphaSel(0, 0x1c);
+          GXSetTevKColor(0, l->x4->x0);
         }
         else
         {
@@ -247,11 +247,11 @@ void fn_80080474(void)
       else
       {
         float o2[3][4];
-        fn_8029cff0(D_803848a8, D_803180a4, o2);
-        fn_802bb5a0(o2, 0);
+        PSMTXConcat(D_803848a8, D_803180a4, o2);
+        GXLoadPosMtxImm(o2, 0);
         setMode(ma);
       }
-      fn_802bb400(d->x0, d->x4);
+      GXCallDisplayList(d->x0, d->x4);
       l = l->x0;
     }
     while (l);

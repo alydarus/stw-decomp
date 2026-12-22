@@ -15,22 +15,22 @@ extern "C" u8 sda13_m78f3;
 extern "C" Screen *sda13_m74e0;
 extern "C" int sda13_m78f8;    /* current video mode: 2 progressive, 20 EURGB60 */
 extern "C" void fn_8000583c();
-extern "C" void fn_802a2770();    /* VIWaitForRetrace */
-extern "C" void fn_802a2c38(const RenderMode *);    /* VIConfigure */
-extern "C" void fn_802a3440();    /* VIFlush */
-extern "C" void fn_80299b58(u8);    /* OSSetProgressiveMode */
-extern "C" void fn_802bb158(u8);    /* GXSetDither */
+extern "C" void VIWaitForRetrace();    /* VIWaitForRetrace */
+extern "C" void VIConfigure(const RenderMode *);    /* VIConfigure */
+extern "C" void VIFlush();    /* VIFlush */
+extern "C" void OSSetProgressiveMode(u8);    /* OSSetProgressiveMode */
+extern "C" void GXSetDither(u8);    /* GXSetDither */
 extern "C" void fn_80005ca0(int select) {
     if (!sda13_m6ff4 && sda13_m78f3 >= 2 && select <= 1) {
         if (sda13_m78f8 != 2 && select == 1) {
             sda13_m78f8 = 2;
             fn_8000583c();
             sda13_m74e0->fade = 1.0f;
-            fn_802bb158(0);
-            fn_802a2c38(sda13_m7ff8);
-            fn_802a3440();
-            fn_802a2770();
+            GXSetDither(0);
+            VIConfigure(sda13_m7ff8);
+            VIFlush();
+            VIWaitForRetrace();
         }
-        fn_80299b58(sda13_m78f8 == 2);
+        OSSetProgressiveMode(sda13_m78f8 == 2);
     }
 }

@@ -4,8 +4,8 @@
 struct M { unsigned r[22]; };
 typedef unsigned char u8;
 extern int fn_800ab230(struct M *, int, int);
-extern void fill_s16(struct M *);
-extern void fc_800ab460(struct M *);
+extern void fn_800ab43c(struct M *);
+extern void fn_800ab460(struct M *);
 void fn_800ab148(struct M *m) {
     int k, j, i;
     unsigned nmask, mask;
@@ -23,6 +23,6 @@ void fn_800ab148(struct M *m) {
             }
         }
     }
-    fill_s16(m);
-    fc_800ab460(m);
+    fn_800ab43c(m);
+    fn_800ab460(m);
 }

@@ -1,21 +1,26 @@
 /* FUN_80292acc @ 80292acc  EXACT with GC/2.7 -O4,s (variant ints-noproto+revdecl) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Twin of 80290850. Steps the 13 parts (0x90 bytes each, at +8) of an effect: each part whose float +0x5c is above 0 runs 800808b8 on
+   itself with its block +0xc (the same call as the slot step in 8028527c). */
 #include "match/ctx.h"
-s32 fn_800808b8();
-void fn_80292acc(s32 arg0) {
-    s32 temp_r3;
-    s32 var_r31;
-    s32 var_r30;
-    f32 temp_f31;
 
-    temp_f31 = (0.0f);
-    var_r30 = 0;
-    var_r31 = 0;
-    do {
-        temp_r3 = M2C_FIELD(arg0, s32 *, 8) + var_r31;
-        if (M2C_FIELD(temp_r3, f32 *, 0x5C) > temp_f31) {
-            fn_800808b8(temp_r3, (s32) (temp_r3 + 0xC));
+typedef struct Part {
+    u8 p0[0xc];
+    u8 xc[0x50];
+    f32 x5c;
+    u8 p60[0x90 - 0x60];
+} Part;
+typedef struct Effect {
+    u8 p0[8];
+    Part *parts;
+} Effect;
+void fn_800808b8(Part *, u8 *);
+
+void fn_80292acc(Effect *e) {
+    int i;
+    for (i = 0; i < 13; i++) {
+        Part *p = &e->parts[i];
+        if (p->x5c > 0.0f) {
+            fn_800808b8(p, p->xc);
         }
-        var_r30 += 1;
-        var_r31 += 0x90;
-    } while (var_r30 < 0xD);
+    }
 }
