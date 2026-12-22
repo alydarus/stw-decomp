@@ -15,11 +15,11 @@ struct M44 {
     void SetTrans(const V3 &v) { (*this)(0, 3) = v.x; (*this)(1, 3) = v.y; (*this)(2, 3) = v.z; }
 };
 struct O { char p[0x40]; M44 m; };
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" void fn_80049d68(O *o, float a, float s, const V3 *v) {
-    float c = fn_802d17a8(a);
-    float sn = fn_802d1d10(a);
+    float c = cos(a);
+    float sn = sin(a);
     o->m.RotY(c, sn);
     o->m.ScaleRows(s);
     o->m.SetTrans(*v);

@@ -1,6 +1,4 @@
-/* fn_8000f1ec @ 8000f1ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* Actor+0xc0 is PowerState with guard at +0x1d (character_hit_800468e0.h). GC 8000f6a4 clamps the pitch toward -atan2(y, horizontal length) plus drop and stores it at +0x1b4. */
-/*
+/* fn_8000f1ec @ 8000f1ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * The Xbox partner 0x772f0 subtracts the actor position from a virtual result. GC 8000f25c retains the
  * actor before the call through slot +0x98, then reads xyz from that actor and the returned pointer.
  * 8000f2a8 writes f29 to out.w with no local definition. The 3-component difference preserves this original unset read.
@@ -71,9 +69,9 @@ struct Holder {
     virtual const V4 *grip() = 0;
 };
 
-struct PowerState {
+struct Cfg {
     char p0[0x1d];
-    u8 guard;
+    u8 x1d;
 };
 
 struct Player {
@@ -92,10 +90,10 @@ struct Actor {
     char p24[0x50 - 0x24];
     f32 heading;
     char p54[0xc0 - 0x54];
-    PowerState *power;
+    Cfg *cfg;
     char pc4[0xe0 - 0xc4];
     Player anim;
-    f32 pitch;
+    f32 x1b4;
     char p1b8[0x5f0 - 0x1b8];
     Holder *held;
 };
@@ -129,7 +127,7 @@ struct Ctrl {
     char p0[4];
     Actor *actor;
     char p8[0x14 - 8];
-    f32 pitch;
+    f32 x14;
 };
 
 struct Stick {
@@ -144,9 +142,9 @@ struct Pad {
 
 extern "C" char D_80358f58[];
 extern "C" Pad D_803a7ed0;
-extern "C" void FUN_800495f0(Actor *, int);
-extern "C" Holder *FUN_8005650c(Actor *);
-extern "C" Stick *FUN_8005cf7c(char *);
+extern "C" void fn_800495f0(Actor *, int);
+extern "C" Holder *fn_8005650c(Actor *);
+extern "C" Stick *fn_8005cf7c(char *);
 extern "C" void fn_8000f6a4(f32 *, Actor *, const V4 *);
 
 extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
@@ -154,18 +152,18 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
     Holder *h;
     Actor *a;
     int id;
-    if (c->actor->power->guard)
-        FUN_800495f0(c->actor, 0x100);
+    if (c->actor->cfg->x1d)
+        fn_800495f0(c->actor, 0x100);
     else
-        FUN_800495f0(c->actor, 8);
-    h = FUN_8005650c(c->actor);
+        fn_800495f0(c->actor, 8);
+    h = fn_8005650c(c->actor);
     if (h) {
         *out = *h->grip() - c->actor->pos;
         *ok = 1;
-        fn_8000f6a4(&c->pitch, c->actor, out);
+        fn_8000f6a4(&c->x14, c->actor, out);
         id = 0x6c;
     } else {
-        f32 turn = FUN_8005cf7c(D_80358f58)->x;
+        f32 turn = fn_8005cf7c(D_80358f58)->x;
         if (D_803a7ed0.x2a & 1)
             turn = -turn;
         if (turn) {

@@ -80,7 +80,7 @@ inline u8 OutsideHullBounds(const HullBounds *b, const Vec3 *p, f32 r) {
   return 0;
 }
 
-u8 fn_800b71c4(const HullSet *set, const Vec3 *p, f32 r, int list)
+extern "C" u8 fn_800b71c4(const HullSet *set, const Vec3 *p, f32 r, int list)
 {
   const Plane *planes;
   const Hull *hulls;

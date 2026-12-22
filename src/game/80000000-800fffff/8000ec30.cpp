@@ -1,70 +1,92 @@
-/* 8000ec30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3Owni; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 8000ec30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3Owni */
 //CPP
-/* Character layout from character_generated.h. Skeleton+0x78 is anim_data[0x1b] (skeleton_generated.h), the clip selected here. GC 8000f1ec also reads Stick::x via 8005cf7c. */
 #include "match/ctx.h"
+
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct Own;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Skeleton {
-    char p0[0xc];
-    void *anim_data[0x184];
+struct M188 {
+char p[0x78];
+void *x78;
 };
 struct Bc {
-    u8 b0 : 1;
-    u8 b1 : 1;
+u8 b0 : 1;
+u8 b1 : 1;
 };
-struct Stick {
-    char p[8];
-    f32 x;
+struct G8 {
+char p[8];
+f32 x8;
 };
 struct Gd {
-    char p[0x2a];
-    u8 x2a;
+char p[0x2a];
+u8 x2a;
 };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void *fn_8005650c(struct Own *);
 extern "C" void fn_80056324(struct Own *);
-extern "C" Stick *fn_8005cf7c(void *);
+extern "C" G8 *fn_8005cf7c(void *);
 extern "C" int fn_80206120(int *, int);
 extern char D_80358f58[];
 extern Gd D_803a7ed0;
 extern int sda_m6630;
 struct Own {
     char p0[0xbc];
-    Bc *progress;
-    char pc0[0xe0 - 0xc0];
-    char anim[0x188 - 0xe0];
-    Skeleton *skeleton;
-    char p18c[0x194 - 0x18c];
-    int anim_frame;
-    f32 anim_time;
-    f32 anim_rate;
-    f32 anim_time_prev;
-    f32 anim_frame_err;
-    int anim_frame_end;
-    int anim_id;
-    Bits anim_flags;
+Bc *xbc;
+char pc0[0xe0 - 0xc0];
+char xe0[0x188 - 0xe0];
+    M188 *x188;
+char p18c[0x194 - 0x18c];
+    int x194;
+f32 x198;
+f32 x19c;
+f32 x1a0;
+f32 x1a4;
+int x1a8;
+int x1ac;
+    u8 k0 : 1;
+u8 k1 : 1;
+u8 k2 : 1;
+u8 k3 : 1;
+u8 k4 : 1;
+u8 k5 : 1;
+u8 k6 : 1;
+u8 k7 : 1;
     char p1b1[0x236 - 0x1b1];
-    Bits flags236;
+    u8 n0 : 1;
+u8 n1 : 1;
+u8 n2 : 1;
+u8 n3 : 1;
+u8 n4 : 1;
+u8 n5 : 1;
+u8 n6 : 1;
+u8 n7 : 1;
     char p237[0x30c - 0x237];
-    Bits state30c;
+    u8 q0 : 1;
+u8 q1 : 1;
+u8 q2 : 1;
+u8 q3 : 1;
+u8 q4 : 1;
+u8 q5 : 1;
+u8 q6 : 1;
+u8 q7 : 1;
     char p30d[0x5d0 - 0x30d];
-    Bits flags5d0;
+    u8 s0 : 1;
+u8 s1 : 1;
     void start(int id, f32 d) {
-        if (anim_flags.b7) fn_8007b3ec(anim);
-        anim_id = id;
-        anim_time = d;
-        anim_rate = 1.0f;
-        anim_frame = (int)(anim_time / 0.05f);
-        anim_flags.b7 = 1;
-        anim_time_prev = anim_time;
-        anim_frame_end = anim_frame + 2;
-        f32 tt = 0.05f * (f32)anim_frame_end;
-        anim_frame_err = tt - anim_time_prev;
-        fn_800abb38(anim, anim);
+        if (k0) fn_8007b3ec(xe0);
+        x1ac = id;
+        x198 = d;
+        x19c = 1.0f;
+        x194 = (int)(x198 / 0.05f);
+        k0 = 1;
+        x1a0 = x198;
+        x1a8 = x194 + 2;
+        f32 tt = 0.05f * (f32)x1a8;
+        x1a4 = tt - x1a0;
+        FUN_800abb38(xe0, xe0);
     }
 };
 enum Id { ID_A = 0x1b, ID_B = 0x1c };
@@ -86,53 +108,53 @@ struct Der_803116a4 : Mid_8031bc48 {
     Der_803116a4(Own *o, int m);
 };
 Der_803116a4::Der_803116a4(Own *o, int m) : Mid_8031bc48(o, m) {
-    int id, alternate;
+    int a, b2;
     x14 = 0.0f;
     if (m == 1) {
-        o->state30c.b4 = 1;
+        o->q3 = 1;
     }
-    o->state30c.b0 = 1;
-    alternate = 0x184;
+    o->q7 = 1;
+    b2 = 0x184;
     f1 = 1;
     f2 = 0;
     x10 = m;
-    o->flags236.b2 = 1;
+    o->n5 = 1;
     if (x10 == 1) {
-        o->flags5d0.b6 = 1;
-        id = 0x20;
+        o->s1 = 1;
+        a = 0x20;
     } else if (x10 == 2) {
         if (fn_8005650c(o) == 0) {
-            f32 v = fn_8005cf7c(D_80358f58)->x;
+            f32 v = fn_8005cf7c(D_80358f58)->x8;
             f32 w = v;
             if (D_803a7ed0.x2a & 1) {
                 w = -v;
             }
             if (w) {
                 if (w > 0.0f) {
-                    id = 0x6f;
+                    a = 0x6f;
                 } else {
-                    id = 0x70;
+                    a = 0x70;
                 }
             } else {
-                id = 0x6c;
+                a = 0x6c;
             }
         } else {
-            id = 0x6c;
+            a = 0x6c;
         }
         fn_80056324(o);
-        o->progress->b1 = 1;
+        o->xbc->b1 = 1;
     } else if (x10 == 0) {
-        if (o->skeleton->anim_data[0x1b] && fn_80206120(&sda_m6630, 1) == 0) {
-            id = 0x1b;
-            alternate = 0x1a;
+        if (o->x188->x78 && fn_80206120(&sda_m6630, 1) == 0) {
+            a = 0x1b;
+            b2 = 0x1a;
         } else {
-            alternate = 0x1b;
-            id = 0x1a;
+            b2 = 0x1b;
+            a = 0x1a;
         }
     } else {
-        id = 0x184;
+        a = 0x184;
     }
-    if (id != o->anim_id && alternate != o->anim_id) {
-        o->start(id, 0.0f);
+    if (a != o->x1ac && b2 != o->x1ac) {
+        o->start(a, 0.0f);
     }
 }

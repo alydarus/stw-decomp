@@ -1,21 +1,32 @@
 /* Ent_TYPE_66_vm5 @ 8028c374  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
+/* Entity type 66: the fifth virtual of its script, when it has one. */
 #include "match/ctx.h"
-struct VT {
-    virtual int v0();
-    virtual int v1();
-    virtual int v2();
-    virtual int v3();
-    virtual int v4();
-    virtual int v5();
+
+/* Entity type 66 (vtable 8033fc90): fields as in its Trigger 8028c3ac and Save 8028cdf8; script +0x38 as in 8002f6f4. */
+struct Script {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+};
+struct Entity_8033FC90 {
+    char p0[0x30];
+    u8 state;
+    u8 x31;
+    u8 triggersNeeded;
+    u8 triggers;
+    u8 x34;
+    u8 x35;
+    char p36[2];
+    Script *script;
 };
 extern "C" {
-void fn_8028c374(char *arg0) {
-    char **temp_r3;
-
-    temp_r3 = M2C_FIELD(arg0, char ***, 0x38);
-    if (temp_r3 != NULL) {
-        ((VT *)temp_r3)->v5();
+void fn_8028c374(Entity_8033FC90 *e) {
+    if (e->script != NULL) {
+        e->script->v5();
     }
 }
 

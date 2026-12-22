@@ -16,7 +16,7 @@ extern "C" M D_80384868;
 extern "C" void fn_800e1370(E *);
 extern "C" void fn_800e0644(O *);
 extern "C" void fn_800e147c(E *);
-extern "C" void fn_800e1d28(M *);
+extern "C" void FUN_800e1d28(M *);
 extern "C" void fn_800e08f4(E *, M *, float);
 static inline float dist(V4 *p, float x, float y, float z) {
     float dz;
@@ -53,6 +53,6 @@ void fn_800e04d0(O *o) {
     pos.z = gz;
     pos.w = gw;
     m = D_80384868;
-    fn_800e1d28(&m);
+    FUN_800e1d28(&m);
     for (i = 0; i < 0x11; i++) fn_800e08f4(&o->e[i], &m, d);
 }

@@ -19,11 +19,11 @@ struct V4 {
 struct P { char p[0x28]; f32 x28; char p2c[0x38 - 0x2c]; f32 x38; };
 struct PT { char p[0xc]; P *xc[1]; };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_80204340(void *, int, struct Own *);
 extern "C" void fn_8003bccc(void *, V4 *, f32);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" void fn_8005fe0c(void *, V4 *);
 extern "C" char D_803af484[];
 extern "C" void *sda_m7538;
@@ -110,7 +110,7 @@ struct Own {
         x1a8 = x194 + 2;
         f32 tt = 0.05f * (f32)x1a8;
         x1a4 = tt - x1a0;
-        fn_800abb38(xe0, xe0);
+        FUN_800abb38(xe0, xe0);
     }
 };
 struct S {
@@ -159,8 +159,8 @@ Der_80311930::Der_80311930(Own *o, int st, S *s, V4 v, f32 ang) : Base_80311958(
     x24.z -= x3c->vc();
     {
         f32 x = x24.x;
-        f32 c = fn_802d17a8(ang);
-        f32 s = fn_802d1d10(ang);
+        f32 c = cos(ang);
+        f32 s = sin(ang);
         x24.x = x24.x * c + x24.z * s;
         x24.z = x * -s + x24.z * c;
     }

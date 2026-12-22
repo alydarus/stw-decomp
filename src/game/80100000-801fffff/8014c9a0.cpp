@@ -1,13 +1,15 @@
 /* 8014c9a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014c9a0 */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/game_enums.h"
 
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43(); virtual void d44(); virtual void d45(); virtual void d46(); virtual void d47(); virtual void d48(); virtual void d49(); virtual void d50(); virtual void d51(); virtual u8 v52(); char p4[2]; u16 x6; };
 struct Q { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[0x62a - 0x625]; u8 x62a; };
-struct A { char p[0x14]; char x14[0xc4 - 0x14]; int xc4; char pc8[0x188 - 0xc8]; Q *x188; };
+struct A { char p[0x14]; char x14[0xc4 - 0x14]; int char_type; char pc8[0x188 - 0xc8]; Q *skeleton; };
 struct O { char p[0x20]; A *x20; char p24[0x58 - 0x24]; int x58; char p5c[0x7c - 0x5c]; float x7c; char p80[0x88 - 0x80]; u8 x88; };
 struct D { char p[0x40]; };
 extern "C" D D_8035b330;
@@ -63,7 +65,7 @@ static inline u8 get(Q *q) {
 }
 static inline u8 isk(A *a) {
     u8 r = 0;
-    if (a->xc4 == 0x43 || a->xc4 == 0x27) r = 1;
+    if (a->char_type == CT_HYDRA_MOTHERHEAD || a->char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) r = 1;
     return r;
 }
 void fn_8014c9a0(O *o) {
@@ -73,7 +75,7 @@ void fn_8014c9a0(O *o) {
     if (o->x58 == 0x13) return;
     fn_8014ccc4(o, 0x13);
     o->x7c = 0.0f;
-    o->x88 = get(o->x20->x188);
+    o->x88 = get(o->x20->skeleton);
     if (!isk(o->x20)) return;
     fn_8020468c(D_803af484, 0x79, o->x20->x14);
     r1 = fn_8006a260(&D_8035b330, "_CHECKPOINT_L07C", 1);

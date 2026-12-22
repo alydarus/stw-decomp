@@ -1,9 +1,5 @@
-/* 80011cf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5Leap2FP2ChP2Ch; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80011cf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5Leap2FP2ChP2Ch */
 //CPP
-/* Ch layout from include/character_generated.h. The leap clears phys_enabled (+0x44) and starts the animation at frame zero (+0x194, +0x198). */
-/* GC unset w stores at 80012074/80012220 (f29), 80012398/8001242c (f28) and 800124bc/800124f4 (f29).
-   GC 8001211c/80012124 and 800122e0/800122e8 read the stored float as integer bits.
-   skeleton_generated.h gives 0x184 anim_data entries at +0xc for IDs including 0x26 and 0x27. */
 #include "match/ctx.h"
 
 /* Same class family as the exact sibling 80011410 (Leap). Source shape from the Xbox twin (code at 0x76db8..0x77066): d = target - owner; atan2(d.x, d.z);
@@ -54,8 +50,8 @@ inline static f32 My_sqrtf(f32 x)
         return x;
     }
 }
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
     f32 Len() const { return My_sqrtf(x * x + y * y + z * z); }
@@ -73,7 +69,7 @@ typedef struct Anim {
 } Anim;
 typedef struct AnimTab {
     char p0[0xc];
-    Anim *anim_data[0x184];
+    Anim *a[1];
 } AnimTab;
 struct Hd { F8 f; char p1[3]; f32 ang; };
 typedef struct Ch {
@@ -81,33 +77,33 @@ typedef struct Ch {
     V4 pos;
     V4 vel;
     char p34[0x44 - 0x34];
-    u8 phys_enabled;
+    u8 x44;
     char p45[0x50 - 0x45];
     f32 ang;
     char p54[0xbc - 0x54];
-    struct Hd *progress;
+    struct Hd *xbc;
     char pc0[4];
-    int char_type;
+    int xc4;
     char pc8[0xe0 - 0xc8];
-    char anim[0x188 - 0xe0];
-    AnimTab *skeleton;
+    char xe0[0x188 - 0xe0];
+    AnimTab *x188;
     char p18c[0x194 - 0x18c];
-    int anim_frame;
-    f32 anim_time;
-    f32 anim_rate;
-    f32 anim_time_prev;
-    f32 anim_frame_err;
-    int anim_frame_end;
-    int anim_id;
-    F8 anim_flags;
+    int x194;
+    f32 x198;
+    f32 x19c;
+    f32 x1a0;
+    f32 x1a4;
+    int x1a8;
+    int x1ac;
+    F8 x1b0;
     char p1b1[0x233 - 0x1b1];
-    F8 flags233;
+    F8 x233;
     char p234[0x239 - 0x234];
-    F8 flags239;
+    F8 x239;
     char p23a[0x30c - 0x23a];
-    F8 state30c;
+    F8 x30c;
     char p30d[3];
-    char health[0x44];
+    char x310[4];
 } Ch;
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
@@ -123,34 +119,34 @@ extern "C" void fn_800a0798(void *, int, int);
 extern "C" void fn_801be0c4(void *, Ch *, f32);
 extern "C" void fn_8015e46c(Ch *, int, int);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_800a040c(void *, V4 *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
     *ox = x * s + z * c;
     *oz = x * -c + z * s;
 }
-static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = fn_802d17a8(a); f32 c = fn_802d1d10(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
-static inline Anim *anim(Ch *c) { return c->skeleton->anim_data[c->anim_id]; }
+static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
+static inline Anim *anim(Ch *c) { return c->x188->a[c->x1ac]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
 static inline void setanim(Ch *c, int id, int loop) {
-    if (c->anim_flags.b7) fn_8007b3ec(c->anim);
-    c->anim_id = id;
-    c->anim_time = 0.0f;
-    c->anim_rate = 1.0f;
-    c->anim_frame = c->anim_time / 0.05f;
-    c->anim_flags.b7 = loop;
+    if (c->x1b0.b7) fn_8007b3ec(c->xe0);
+    c->x1ac = id;
+    c->x198 = 0.0f;
+    c->x19c = 1.0f;
+    c->x194 = c->x198 / 0.05f;
+    c->x1b0.b7 = loop;
     if (loop) {
-        c->anim_time_prev = c->anim_time;
-        c->anim_frame_end = c->anim_frame + 2;
-        c->anim_frame_err = f2t(c->anim_frame_end) - c->anim_time_prev;
+        c->x1a0 = c->x198;
+        c->x1a8 = c->x194 + 2;
+        c->x1a4 = f2t(c->x1a8) - c->x1a0;
     }
-    fn_800abb38(c->anim, c->anim);
+    FUN_800abb38(c->xe0, c->xe0);
 }
 extern "C" double fn_802d1ea0(double, double);
 static inline void cp3(V4 *p, const V4 &v) { p->x = v.x; p->y = v.y; p->z = v.z; }
-static inline f32 Lead(Ch *t) { f32 k = 1.5f; if (t->char_type == 0x1f) k = 2.0f; return k; }
+static inline f32 Lead(Ch *t) { f32 k = 1.5f; if (t->xc4 == 0x1f) k = 2.0f; return k; }
 static inline void Mul(V4 *o, const V4 *a, f32 k) { o->set(a->x * k, a->y * k, a->z * k); }
 
 extern "C" f32 sda_m7fd4;
@@ -159,7 +155,7 @@ extern "C" double fn_802d1ea0(double, double);
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline bool Has(Hd *h) { bool b = h->f.b7; return b; }
-static inline f32 Heading(Ch *e) { bool b = Has(e->progress); if (b) return e->progress->ang; return e->ang; }
+static inline f32 Heading(Ch *e) { bool b = Has(e->xbc); if (b) return e->xbc->ang; return e->ang; }
 struct Leap2 : Activity {
     V4 tgt;
     V4 dst;
@@ -174,14 +170,14 @@ struct Leap2 : Activity {
 Leap2::Leap2(Ch *c, Ch *t) : Activity(c, 30) {
     f32 ang = 3.1415927f;
     has = 0;
-    c->state30c.b5 = 1;
+    c->x30c.b5 = 1;
     f2 = 0;
     f1 = 0;
     if (t) has = 1;
     dir = 1;
-    c->flags233.b0 = 1;
-    c->phys_enabled = 0;
-    if (c->flags239.b1) fn_801be0c4(D_803c8678, c, 0.5f);
+    c->x233.b0 = 1;
+    c->x44 = 0;
+    if (c->x239.b1) fn_801be0c4(D_803c8678, c, 0.5f);
     fn_8015e46c(c, 0x2c, -1);
     if (wrap(Heading(c) - c->ang, 6.2831855f) > 0.0f) dir = 0;
     if (dir) setanim(c, 0x26, 1);
@@ -214,13 +210,13 @@ Leap2::Leap2(Ch *c, Ch *t) : Activity(c, 30) {
         c->vel = V4(0.0f, 0.0f, 0.0f);
         ang *= 0.95f;
         if (dir) {
-            f32 sn = fn_802d17a8(ang);
-            f32 cs = fn_802d1d10(ang);
+            f32 sn = cos(ang);
+            f32 cs = sin(ang);
             rot(&rx, &rz, d.x, d.z, sn, cs);
         } else {
             ang = -ang;
-            f32 sn = fn_802d17a8(ang);
-            f32 cs = fn_802d1d10(ang);
+            f32 sn = cos(ang);
+            f32 cs = sin(ang);
             rot(&rx, &rz, d.x, d.z, sn, cs);
         }
         dst = tgt + V4(rx, d.y, rz);

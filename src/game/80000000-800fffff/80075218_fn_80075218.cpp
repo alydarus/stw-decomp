@@ -10,19 +10,19 @@
 
 struct Sys { char p0[0xd8]; u32 xd8; };
 extern char D_802ef4d8[];
-extern "C" void FUN_800071d0(void);
-extern "C" char *select_if_ok(int a);
-extern "C" u32 FUN_80008d10(int a);
+extern "C" void fn_800071d0(void);
+extern "C" char *fn_80007678(int a);
+extern "C" u32 fn_80008d10(int a);
 extern "C" void fn_8007bad8(const char *, ...);
 extern "C" void fn_80268f30(void);
 extern "C" void fn_8026918c(void);
 extern "C" char *fn_80269380(unsigned v);
-extern "C" void FUN_80269188(void);
+extern "C" void fn_80269188(void);
 
 extern "C" void fn_80075218(Sys *sys, u8 quiet) {
-    FUN_800071d0();
-    u8 ok = select_if_ok(0x4000) != 0;
-    u32 st = FUN_80008d10(1);
+    fn_800071d0();
+    u8 ok = fn_80007678(0x4000) != 0;
+    u32 st = fn_80008d10(1);
     if (!ok) {
         fn_8007bad8(D_802ef4d8 + 0x21f);
         for (;;) {}
@@ -38,7 +38,7 @@ extern "C" void fn_80075218(Sys *sys, u8 quiet) {
         if (sys->xd8 != 0) {
             fn_8007bad8(D_802ef4d8 + 0x2d4, fn_80269380(sys->xd8), fn_80269380(0));
             fn_8007bad8(D_802ef4d8 + 0x344);
-            FUN_80269188();
+            fn_80269188();
             fn_8007bad8(D_802ef4d8 + 0x368);
             for (;;) {}
         }

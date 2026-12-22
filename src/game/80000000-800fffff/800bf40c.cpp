@@ -62,7 +62,7 @@ extern u8 sda_m7ffc;
 void fn_800765fc(char *, int, int);
 int fn_80076740(char *, int, int);
 void fn_800c0044(char *);
-void fn_800bf6c4(Display *, float, float);
+void FUN_800bf6c4(Display *, float, float);
 u32 fn_800bffb4(u32, float);
 void fn_800bf40c(Display *o, int, int a, int, u32 b, u32 c, int d, u8 f);
 }
@@ -112,7 +112,7 @@ void fn_800bf40c(Display *o, int, int a, int, u32 b, u32 c, int d, u8 f) {
     o->x2e = f;
     o->active = 1;
     o->x1c = -195.0f;
-    fn_800bf6c4(o, o->x1c, 0.0f);
+    FUN_800bf6c4(o, o->x1c, 0.0f);
     fn_800c0044(o->x7c);
     Release(&o->x14);
     Release(&o->x18);
