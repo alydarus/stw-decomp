@@ -37,7 +37,7 @@ extern f32 sda_m7bc0;
 extern f32 sda_m7bbc;
 
 /* 802492a8: advance one billboard particle: drift + fade in/out, write its vertex; returns still alive */
-bool fn_802492a8(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 dt)
+extern "C" bool fn_802492a8(Particle *p, const V3 &dir, s16 total, Slot *s, u8 update, f32 dt)
 {
     union { u32 i; f32 f; } sz;
     f32 t = (f32)p->life / (f32)total;

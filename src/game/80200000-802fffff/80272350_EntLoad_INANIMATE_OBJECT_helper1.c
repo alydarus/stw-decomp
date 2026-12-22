@@ -1,6 +1,10 @@
 /* EntLoad_TYPE_30_helper1 @ 80272350  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80272350(char *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+typedef struct S80272350 {
+    s32 x0;
+    s32 x4;
+} S80272350;
+void fn_80272350(S80272350 *arg0, s32 arg1, s32 arg2) {
+    arg0->x0 = arg1;
+    arg0->x4 = arg2;
 }

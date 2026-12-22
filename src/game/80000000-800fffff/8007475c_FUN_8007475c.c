@@ -1,6 +1,6 @@
 /* FUN_8007475c @ 8007475c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern char D_800746F4[];
+extern char fn_800746f4[];
 M2C_UNK fn_800746a8(s32);
 M2C_UNK fn_800bdf44(s32, M2C_UNK);
 M2C_UNK fn_800c24d4(s32, M2C_UNK);
@@ -11,7 +11,7 @@ M2C_UNK fn_800c8f80(s32, M2C_UNK);
 M2C_UNK fn_800cadb0(s32, M2C_UNK);
 M2C_UNK fn_800d163c(s32, M2C_UNK);
 M2C_UNK fn_80268d78(s32);
-M2C_UNK fn_802c2fe8(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK __destroy_arr(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_8007475c(s32 arg0, s16 arg1) {
     s32 temp_r3;
@@ -27,7 +27,7 @@ s32 fn_8007475c(s32 arg0, s16 arg1) {
         if ((arg0 + 0x1F8) != 0) {
             temp_r3 = arg0 + 0x200;
             if (temp_r3 != 0) {
-                fn_802c2fe8(temp_r3, ((s32)D_800746F4), 0x68, 0x1A);
+                __destroy_arr(temp_r3, ((s32)fn_800746f4), 0x68, 0x1A);
             }
         }
         fn_800c3194(arg0 + 0x1C4, -1);

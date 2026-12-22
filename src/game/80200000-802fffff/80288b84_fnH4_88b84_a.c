@@ -1,27 +1,20 @@
-/* fnH4_88b84_a @ 80288b84  EXACT GC/2.7 -O4,s -str pool (worker H4); polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80288e9c gives capacity, used and items. 80288e24 forwards the sprite and FreeList at +0x10 to Sprite::Release (80288e44). */
+/* fnH4_88b84_a @ 80288b84  EXACT GC/2.7 -O4,s -str pool (worker H4) */
+/* System entry 2 of the table walked by 80194844 (w->sys[2]): 80288e24 on each live item (count +6) with the block
+   +0x10, then the pointer list +0xc is rebuilt over all items (capacity +4) of the 0x24-byte item array +8; none live. */
 #include "match/ctx.h"
 
-typedef struct { u8 pad0[0x24]; } Sprite;
-typedef struct { u8 pad0[0xc]; int blocks; u8 pad10[0xc]; } FreeList;
-typedef struct {
-    u32 x0;
-    u16 capacity;
-    u16 used;
-    Sprite *sprites;
-    Sprite **items;
-    FreeList freeList;
-} List;
+typedef struct Item { u8 b[0x24]; } Item;
+typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 x10[1]; } Sys;
+void fn_80288e24(void *a, void *b);
 
-void fn_80288e24(Sprite *, FreeList *);
-
-void fn_80288b84(List *list)
-{
+void fn_80288b84(Sys *s) {
     u16 i;
     u16 k;
-    for (i = 0; i < list->used; i++)
-        fn_80288e24(list->items[i], &list->freeList);
-    for (k = 0; k < list->capacity; k++)
-        list->items[k] = &list->sprites[k];
-    list->used = 0;
+    for (i = 0; i < s->n; i++) {
+        fn_80288e24(s->arr[i], s->x10);
+    }
+    for (k = 0; k < s->cap; k++) {
+        s->arr[k] = &s->items[k];
+    }
+    s->n = 0;
 }

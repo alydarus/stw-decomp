@@ -1,32 +1,25 @@
-/* FUN_80280efc @ 80280efc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80280b08 constructs the pool and sets the index at +0x20. GC 80280f38 passes f1 to 80280f9c, and 80280d0c counts down that lifetime. */
+/* FUN_80280efc @ 80280efc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Takes the next free item of the 0x38-byte item pool of 802809d8 (cap +0, n +4, arr +0xc) and fills it (80280f9c);
+   returns the item's word x20 when the float argument is negative, else -1 (also when the pool is full). */
 #include "match/ctx.h"
-#include "include/gc_types.h"
 
-typedef struct {
-    u8 pad0[0x20];
-    int index;
-    u8 pad24[0x38 - 0x24];
-} Item;
+typedef struct V4 { f32 x, y, z, w; } V4;
+/* 0x38-byte item: 80280f9c fills it, 80280d0c runs it (x28 counted down, x2c the lifetime, x30 the owner, x34 the kind),
+   80280ff4 releases its handle x24 */
+typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
+typedef struct S { int cap; int n; E *items; E **arr; } S;
+void fn_80280f9c(E *, int, int, int, int, f32);
 
-typedef struct {
-    int capacity;
-    int used;
-    Item *items;
-    Item **arr;
-} Pool;
-
-void fn_80280f9c(Item *, const Vec4 *, int, Character *, const Vec4 *, f32);
-
-int fn_80280efc(Pool *pool, const Vec4 *a, int type, Character *actor, const Vec4 *b, f32 lifetime)
-{
-    if (pool->used < pool->capacity) {
-        fn_80280f9c(pool->arr[pool->used], a, type, actor, b, lifetime);
-        if (lifetime < 0.0f) {
-            int slot = pool->used++;
-            return pool->arr[slot]->index;
+int fn_80280efc(S *p, int a1, int a2, int a3, int a4, f32 f) {
+    int n = p->n;
+    if (n < p->cap) {
+        fn_80280f9c(p->arr[n], a1, a2, a3, a4, f);
+        if (f < 0.0f) {
+            n = p->n;
+            p->n = n + 1;
+            return p->arr[n]->x20;
         }
-        pool->used++;
+        p->n = p->n + 1;
         return -1;
     }
     return -1;

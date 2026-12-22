@@ -122,8 +122,8 @@ struct Activity {
 extern "C" {
 extern M44 D_803cc428;
 extern int D_80351b98[];
-void WeaponVolume_world_points_single(const int *kind, V4 *out, const M44 *m);
-void WeaponVolume_world_points(const int *kind, int bone, V4 *out, const M44 *m);
+void fn_8005ab0c(const int *kind, V4 *out, const M44 *m);
+void fn_8005ab3c(const int *kind, int bone, V4 *out, const M44 *m);
 }
 
 struct Character {
@@ -149,9 +149,9 @@ struct Character {
     void weapon_points(V4 *out, int bone) const
     {
         if (bone == 0x3c)
-            WeaponVolume_world_points_single(&weapon_kind, out, bone_mtx(D_80351b98[weapon_kind]));
+            fn_8005ab0c(&weapon_kind, out, bone_mtx(D_80351b98[weapon_kind]));
         else
-            WeaponVolume_world_points(&weapon_kind, bone, out, bone_mtx(D_80351b98[bone]));
+            fn_8005ab3c(&weapon_kind, bone, out, bone_mtx(D_80351b98[bone]));
     }
     void clip_weapon_points(V4 *out) const
     {
@@ -200,9 +200,9 @@ void fn_801dee5c(Grab *t);
 void fn_801dfc78(Progress *p);
 void fn_801dfbfc(Progress *p);
 void fn_801dfbbc(Progress *p, f32 part);
-void fn_8005363c(Character *c, Character *by);
+void FUN_8005363c(Character *c, Character *by);
 void fn_8007b3ec(AnimPlayer *p);
-void fn_800abb38(AnimPlayer *p, AnimPlayer *from);
+void FUN_800abb38(AnimPlayer *p, AnimPlayer *from);
 }
 
 static inline void loop_anim(Character *c, int id, f32 rate)
@@ -218,7 +218,7 @@ static inline void loop_anim(Character *c, int id, f32 rate)
     c->anim.last_frame = c->anim.frame + 2;
     f32 last = 0.05f * (f32)c->anim.last_frame;
     c->anim.span = last - c->anim.start;
-    fn_800abb38(&c->anim, &c->anim);
+    FUN_800abb38(&c->anim, &c->anim);
 }
 
 extern "C" void fn_801de6e0(Grab *t)
@@ -291,7 +291,7 @@ extern "C" void fn_801de6e0(Grab *t)
             t->flags.b1 = 1;
             loop_anim(t->owner, 0x1a, 1.0f);
         } else if (t->owner->anim.time >= clip->last) {
-            fn_8005363c(t->target, t->owner);
+            FUN_8005363c(t->target, t->owner);
             t->flags.state = 8;
             t->owner->flags5d0.b3 = 0;
         }

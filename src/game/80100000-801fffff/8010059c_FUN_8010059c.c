@@ -1,12 +1,14 @@
 /* FUN_8010059c @ 8010059c  EXACT GC/2.7 -O4,s (passthru [(1, 0), (0, 0)]) - worker B */
 #include "match/ctx.h"
+/* constructor F(name, mode) of the text-file reader of 800f1ac4 load__1XFPCc; vtable 803115f0 at +0x1c */
+#include "match/textfile.h"
 extern char D_803115F0[];
-M2C_UNK fn_801005f4();
-M2C_UNK fn_8010069c();
+void fn_801005f4(TextFile *, s32, s32);
+void fn_8010069c(TextFile *, s32);
 
-char *fn_8010059c(char *arg0, s32 arg1, s32 arg2) {
-    fn_8010069c(arg0, 0);
-    M2C_FIELD(arg0, s32 *, 0x1C) = ((s32)D_803115F0);
-    fn_801005f4(arg0, arg1, arg2);
-    return arg0;
+TextFile *fn_8010059c(TextFile *f, s32 name, s32 mode) {
+    fn_8010069c(f, 0);
+    f->vtbl = D_803115F0;
+    fn_801005f4(f, name, mode);
+    return f;
 }

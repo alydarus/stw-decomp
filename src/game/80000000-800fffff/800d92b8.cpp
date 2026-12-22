@@ -52,7 +52,7 @@ extern M44 D_8034c0fc;
 extern s8 sda_m7939;
 extern int sda_m7100;
 File *fn_80075154(char *);
-int fn_802c9f14(char *, const char *, ...);
+int sprintf(char *, const char *, ...);
 void fn_8018383c(char *, void *, int);
 void fn_8015f5c4(void *, char *);
 void *fn_80268b30(u32, void *, const char *, int, int);
@@ -102,7 +102,7 @@ void fn_800d92b8(RigidBody *o, int idx, char *name, Desc *d, int x4, int x30, in
     o->x98 = 0;
     if (fn_80075154(D_80361984)) Copy(dir, fn_80075154(D_80361984)->name);
     else Copy(dir, "");
-    fn_802c9f14(path, "%sWORLD\\%s", dir, name);
+    sprintf(path, "%sWORLD\\%s", dir, name);
     fn_8018383c(path, o->x8, 0);
     fn_8015f5c4(o->x8, name);
     if (mat) {

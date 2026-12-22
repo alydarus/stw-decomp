@@ -12,7 +12,7 @@ struct M188 { char p[0x33c]; M33c *x33c; };
 struct Q { char p[6]; u16 x6; };
 struct Own;
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 struct Own {
     char p0[0xc4]; int xc4; char pc8[0xe0 - 0xc8]; char xe0[0x188 - 0xe0];
     M188 *x188; char p18c[0x194 - 0x18c];
@@ -35,7 +35,7 @@ struct Own {
         x1a8 = x194 + 2;
         f32 tt = 0.05f * (f32)x1a8;
         x1a4 = tt - x1a0;
-        fn_800abb38(xe0, xe0);
+        FUN_800abb38(xe0, xe0);
     }
 };
 struct Base_80311958 {

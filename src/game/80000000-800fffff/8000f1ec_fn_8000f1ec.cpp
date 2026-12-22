@@ -142,9 +142,9 @@ struct Pad {
 
 extern "C" char D_80358f58[];
 extern "C" Pad D_803a7ed0;
-extern "C" void FUN_800495f0(Actor *, int);
-extern "C" Holder *FUN_8005650c(Actor *);
-extern "C" Stick *FUN_8005cf7c(char *);
+extern "C" void fn_800495f0(Actor *, int);
+extern "C" Holder *fn_8005650c(Actor *);
+extern "C" Stick *fn_8005cf7c(char *);
 extern "C" void fn_8000f6a4(f32 *, Actor *, const V4 *);
 
 extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
@@ -153,17 +153,17 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
     Actor *a;
     int id;
     if (c->actor->cfg->x1d)
-        FUN_800495f0(c->actor, 0x100);
+        fn_800495f0(c->actor, 0x100);
     else
-        FUN_800495f0(c->actor, 8);
-    h = FUN_8005650c(c->actor);
+        fn_800495f0(c->actor, 8);
+    h = fn_8005650c(c->actor);
     if (h) {
         *out = *h->grip() - c->actor->pos;
         *ok = 1;
         fn_8000f6a4(&c->x14, c->actor, out);
         id = 0x6c;
     } else {
-        f32 turn = FUN_8005cf7c(D_80358f58)->x;
+        f32 turn = fn_8005cf7c(D_80358f58)->x;
         if (D_803a7ed0.x2a & 1)
             turn = -turn;
         if (turn) {

@@ -1,33 +1,27 @@
-/* FUN_80281778 @ 80281778 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80281874 builds the item and pointer arrays. GC 802819b0 iterates the used slots. Array destruction is 802c2f6c (NMWException.cp). */
+/* FUN_80281778 @ 80281778 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor */
+/* Destructor body of the pool of 80281874 (cap +0, n +4, items +8, arr +0xc): resets each live item (80281868), then
+   frees the item array (__destroy_new_array with the item destructor 80281d5c) and the pointer list. */
 #include "match/ctx.h"
 
-typedef struct Ring Ring;
-typedef struct {
-    int capacity;
-    int used;
-    Ring *items;
-    Ring **arr;
-} Pool;
-
-void fn_80281868(Ring *);
-void __destroy_new_array(void *, s32 (*)(s32, s16));
+typedef struct E { int w[10]; } E;
+typedef struct S { int cap; int n; E *items; E **arr; } S;
+void fn_80281868(E *);
+void __destroy_new_array(void *, void (*)(void));
 void fn_80268d78(void *);
-s32 fn_80281d5c(s32, s16);
+void fn_80281d5c(void);
 
-void fn_80281778(Pool *pool)
-{
+void fn_80281778(S *p) {
     int i;
-    for (i = 0; i < pool->used; i++)
-        fn_80281868(pool->arr[i]);
-    pool->used = 0;
-
-    if (pool->items) {
-        __destroy_new_array(pool->items, fn_80281d5c);
-        pool->items = NULL;
+    for (i = 0; i < p->n; i++) {
+        fn_80281868(p->arr[i]);
     }
-    if (pool->arr) {
-        fn_80268d78(pool->arr);
-        pool->arr = NULL;
+    p->n = 0;
+    if (p->items != 0) {
+        __destroy_new_array(p->items, fn_80281d5c);
+        p->items = 0;
+    }
+    if (p->arr != 0) {
+        fn_80268d78(p->arr);
+        p->arr = 0;
     }
 }

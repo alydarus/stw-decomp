@@ -122,8 +122,8 @@ extern Pl *sda_m7708;
 extern float sda_m7e7c;
 extern M D_8038d1b4;
 extern Cm D_803849c8;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern double fn_802d1ea0(double, double);
 static inline void scale(V4 *v, float k) { v->x *= k; v->y *= k; v->z *= k; }
 void fn_800c080c(O *o)
@@ -152,8 +152,8 @@ void fn_800c080c(O *o)
       v = d->z * sda_m7e7c;
       u = d->x * sda_m7e7c;
       a = -D_803849c8.x0;
-      c = fn_802d17a8(a);
-      s = fn_802d1d10(a);
+      c = cos(a);
+      s = sin(a);
       rx = (u * c) + (v * s);
       ry = (u * (-s)) + (v * c);
       X = m->x10 + rx;

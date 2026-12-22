@@ -1,33 +1,41 @@
-/* FUN_8028a7f4 @ 8028a7f4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 8028a830..8028a83c uses the decode index directly. Caller 8028a504 wraps it at ten.
- * GC 8028a250 gives nextDecodeIndex and readBuffer. GC 802d6458 takes Y/U/V and work. GC 8028a85c returns the displayed frame number. */
+/* FUN_8028a7f4 @ 8028a7f4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Decodes a frame with 802d6458 (the three buffers 0x14c..0x154 and the work area 0x9c of the movie player); on success
+   stores the second word of entry 0xb4 of the 12-byte entries at 0x158 and returns 1. */
 #include "match/ctx.h"
 
-typedef struct {
-    u32 *ptr;
-    s32 frameNumber;
-    s32 isValid;
-} THPReadBuffer;
-
-typedef struct {
-    u8 pad0[0x9c];
-    void *work;
-    u8 pada0[0xb4 - 0xa0];
-    s32 nextDecodeIndex;
+/* The movie player record D_80455800 (THP player): fileInfo at 0 (DVDClose 8029e790 takes it), open 0xa0 and audioExist
+   0xa7 as MixAudio 8028a8f4 reads them, ten 12-byte entries from 0xd4 (8028a3f8 clears their third word). */
+typedef struct E12 { int x0, x4, x8; } E12;
+typedef struct THPPlayer {
+    u8 fileInfo[0x3c];
+    u8 pad3c[0x50 - 0x3c];
+    int x50;
+    u8 pad54[0x80 - 0x54];
+    u8 x80[0xc];
+    u8 x8c[0x10];
+    int x9c;
+    int open;
+    u8 xa4;
+    u8 xa5;
+    u8 xa6;
+    u8 audioExist;
+    int xa8;
+    int xac;
+    u32 xb0;
+    int xb4;
     u8 padb8[0xd4 - 0xb8];
-    THPReadBuffer readBuffer[10];
-    void *tileY, *tileU, *tileV;
-    s32 frameNumber;
-} THPSimple;
+    E12 e[10];
+    int x14c;
+    int x150;
+    int x154;
+    int x158;
+} THPPlayer;
+extern THPPlayer D_80455800;
+s32 fn_802d6458(s32, s32, s32, s32, s32);
 
-extern THPSimple D_80455800;
-s32 fn_802d6458(void *file, void *tileY, void *tileU, void *tileV, void *work);
-
-s32 fn_8028a7f4(void *data)
-{
-    if (fn_802d6458(data, D_80455800.tileY, D_80455800.tileU,
-                    D_80455800.tileV, D_80455800.work) == 0) {
-        D_80455800.frameNumber = D_80455800.readBuffer[D_80455800.nextDecodeIndex].frameNumber;
+s32 fn_8028a7f4(s32 frame) {
+    if (fn_802d6458(frame, D_80455800.x14c, D_80455800.x150, D_80455800.x154, D_80455800.x9c) == 0) {
+        D_80455800.x158 = D_80455800.e[D_80455800.xb4].x4;
         return 1;
     }
     return 0;

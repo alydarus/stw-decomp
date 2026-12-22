@@ -47,7 +47,7 @@ static inline void SeekTo(F *f, int p) {
     if (f->cur < f->beg || f->end <= f->cur) f->seek();
 }
 static inline u8 op(F *f, char *n) { return f->open(n, 0); }
-void fn_80162370(void *self) {
+extern "C" void fn_80162370(void *self) {
     char *sp;
     char path1[0x100];
     char path2[0x100];

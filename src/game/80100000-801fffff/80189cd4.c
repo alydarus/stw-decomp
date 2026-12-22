@@ -29,15 +29,15 @@ extern int sda_m7440;
 extern int sda_m744c;
 extern void fn_80081c08(void *, E *, int);
 extern void fn_800845c0(int, int);
-extern void fn_802bb5a0(Mtx, int);
-extern void fn_802bb5f0(Mtx, int);
+extern void GXLoadPosMtxImm(Mtx, int);
+extern void GXLoadNrmMtxImm(Mtx, int);
 extern void fn_8007d420(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_802b6c48(void);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b67fc(int, int);
-extern void fn_802b7e4c(int, int, u16);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetVtxDesc(int, int);
+extern void GXBegin(int, int, u16);
 static inline void pos(float x, float y, float z) {
     GXWGFifo.f32 = x;
     GXWGFifo.f32 = y;
@@ -145,8 +145,8 @@ void fn_80189cd4(O *o) {
     if (e.x1c < 3) return;
     cnt = o->x502 * 2;
     if (sda_m6afc) fn_800845c0(sda_m6afc->x0, sda_m6afc->x4);
-    fn_802bb5a0(D_803848a8, 0);
-    fn_802bb5f0(D_803848a8, 0);
+    GXLoadPosMtxImm(D_803848a8, 0);
+    GXLoadNrmMtxImm(D_803848a8, 0);
     fn_8007d420(sda_m7440);
     if (sda_m744c != 0x13) {
         if (sda_m744c != 0) {
@@ -156,14 +156,14 @@ void fn_80189cd4(O *o) {
         fn_8007df54(0x13);
         sda_m744c = 0x13;
     }
-    fn_802b6c48();
-    fn_802b6c80(0, 9, 1, 4, 0);
-    fn_802b67fc(9, 1);
-    fn_802b6c80(0, 0xb, 1, 5, 0);
-    fn_802b67fc(0xb, 1);
-    fn_802b6c80(0, 0xd, 1, 4, 0);
-    fn_802b67fc(0xd, 1);
-    fn_802b7e4c(0x98, 0, cnt);
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 0xb, 1, 5, 0);
+    GXSetVtxDesc(0xb, 1);
+    GXSetVtxAttrFmt(0, 0xd, 1, 4, 0);
+    GXSetVtxDesc(0xd, 1);
+    GXBegin(0x98, 0, cnt);
     for (j = 0; j < cnt; j++) {
         Vt *v = &((Vt *)d)[j];
         pos(v->x, v->y, v->z);

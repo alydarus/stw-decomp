@@ -1,9 +1,15 @@
 /* fn802443a0 @ 802443a0  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-extern char D_803849c8[];
-void fn_802444c0(char *a, char *b);
-void fn_802443a0(char *p) {
+typedef struct S802443a0 {
+    char p0[0xc];
+    s32 xc;
+    char p10[0x4];
+    void *x14;
+} S802443a0;
+#include "match/camera.h"
+void fn_802444c0(char *a, const CameraEye *eye);
+void fn_802443a0(S802443a0 *p) {
     s32 i;
-    for (i = 0; i < *(s32 *)(p + 0xc); i++) fn_802444c0(((char **)*(char **)(p + 0x14))[i], D_803849c8 + 0x1c);
+    for (i = 0; i < p->xc; i++) fn_802444c0(((char **)p->x14)[i], &D_803849c8.eye);
 }

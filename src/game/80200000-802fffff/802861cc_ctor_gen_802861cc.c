@@ -1,32 +1,34 @@
-/* ctor_gen_802861cc @ 802861cc  EXACT GC/2.7 -O4,s -str pool (ctor_gen) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * gc_types.h gives Activity.owner and vtbl. Character.power (+0xc0) and flag bytes follow w6_types.h. GC 802871e0 sets bit 0x10 at +0x5d0. */
+/* ctor_gen_802861cc @ 802861cc  EXACT GC/2.7 -O4,s -str pool (ctor_gen) - worker B */
+/* Destructor body of an activity (vtable 8033fa84): clears the owner's invulnerable bit, calls 801edb64 on the owner's
+   power state and 800df73c on the object at 8038d9e0, clears bit 0x04 of the owner's flags236, then the Activity
+   destructor 80022bbc. */
 #include "match/ctx.h"
-#include "include/gc_types.h"
 
-struct Character {
-    u8 pad0[0xc0];
-    struct PowerState *power;
-    u8 padc4[0x236 - 0xc4];
-    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1;
-    u8 pad237[0x5d0 - 0x237];
-    u8 c0 : 1, c1 : 1, c2 : 1, invulnerable : 1;
-};
-
+/* Owner fields as named in include/include/character_generated.h: power 0xc0, flags236, flags5d0 (bit 0x10 = invulnerable). */
+typedef struct PowerState PowerState;
+typedef struct Character {
+    char pad0[0xc0];
+    PowerState *power;
+    char pad1[0x236 - 0xc4];
+    u8 f236_hi : 5, f236_04 : 1, f236_lo : 2;
+    char pad2[0x5d0 - 0x237];
+    u8 f5d0_hi : 3, invulnerable : 1, f5d0_lo : 4;
+} Character;
+typedef struct Act { int x0; Character *owner; int x8; void *vtbl; } Act;
 extern char D_8033FA84[];
 extern char D_8038D9E0[];
-void fn_800df73c(void *);
-void fn_801edb64(struct PowerState *);
-void fn_80022bbc(Activity *, int);
+void fn_801edb64(PowerState *);
+void fn_800df73c(char *);
+void __dt__8ActivityFv(Act *, int);
 
-Activity *fn_802861cc(Activity *activity)
-{
-    if (activity) {
-        activity->vtbl = D_8033FA84;
-        activity->owner->invulnerable = 0;
-        fn_801edb64(activity->owner->power);
+Act *fn_802861cc(Act *p) {
+    if (p != 0) {
+        p->vtbl = D_8033FA84;
+        p->owner->invulnerable = 0;
+        fn_801edb64(p->owner->power);
         fn_800df73c(D_8038D9E0);
-        activity->owner->b5 = 0;
-        fn_80022bbc(activity, 0);
+        p->owner->f236_04 = 0;
+        __dt__8ActivityFv(p, 0);
     }
-    return activity;
+    return p;
 }

@@ -1,35 +1,24 @@
-/* FUN_80280a8c @ 80280a8c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) decl order e first; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80280ac0 tests only the low byte of 80194268.
- * GC 80280b08 initializes 0x38-byte items (+0x20 index, +0x24 set to -1). GC 80194268 checks the effect handle and 80194014 releases it. */
+/* FUN_80280a8c @ 80280a8c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) decl order e first */
+/* Empties the 0x38-byte item pool of 802809d8 (cap +0, n +4, items +8, arr +0xc), releasing the handle +0x24 of each
+   live item first (80194268 / 80194014 on the object at sda13_m6a54). */
 #include "match/ctx.h"
 
-typedef struct {
-    u8 pad0[0x20];
-    int index;
-    int handle;
-    u8 pad28[0x10];
-} Item;
+typedef struct V4 { f32 x, y, z, w; } V4;
+/* 0x38-byte item: 80280f9c fills it, 80280d0c runs it (x28 counted down, x2c the lifetime, x30 the owner, x34 the kind),
+   80280ff4 releases its handle x24 */
+typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
+typedef struct S { int cap; int n; E *items; E **arr; } S;
+extern int sda13_m6a54;
+u8 fn_80194268(int, int);
+void fn_80194014(int, int *, int);
 
-typedef struct {
-    int capacity;
-    int used;
-    Item *items;
-    Item **arr;
-} Pool;
-
-extern void *sda13_m6a54;
-u8 fn_80194268(void *, int);
-void fn_80194014(void *, int *, u8);
-
-void fn_80280a8c(Pool *pool)
-{
-    Item *item;
-    int i;
-
-    for (i = 0; i < pool->used; i++) {
-        item = pool->arr[i];
-        if (fn_80194268(sda13_m6a54, item->handle))
-            fn_80194014(sda13_m6a54, &item->handle, 1);
+void fn_80280a8c(S *p) {
+    E *e; int i;
+    for (i = 0; i < p->n; i++) {
+        e = p->arr[i];
+        if (fn_80194268(sda13_m6a54, e->x24) != 0) {
+            fn_80194014(sda13_m6a54, &e->x24, 1);
+        }
     }
-    pool->used = 0;
+    p->n = 0;
 }
