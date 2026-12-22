@@ -1,6 +1,6 @@
 /* fn_80006890 @ 80006890  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued machine-tuned source: SDK names for the callees, no casts on the
-   dbg_printf coordinates (the s16 prototype converts them).
+   fn_80290ff8 coordinates (the s16 prototype converts them).
    Disc error screen: for DVD drive states -1/4/5/6/11 it draws the message for the current language (one line
    per newline, centred on 32 columns, rows 5, 7, ...) into the frame buffer, shows it and polls until the state
    changes; state 0 restores the other frame buffer and returns.
@@ -17,20 +17,20 @@ extern int sda_m6ff8;
 extern u8 sda_m738a;
 extern char *D_80311488[5][9];
 int DVDGetDriveStatus(void);
-void FUN_802667e0(void);
+void fn_802667e0(void);
 void fn_80264b54(void);
 void VISetNextFrameBuffer(void *fb);
 void VIFlush(void);
 void VIWaitForRetrace(void);
-void FUN_8026683c(void);
-void FUN_80264d08(void);
-void FUN_80290ff0(void *fb);
-void fill(int colour);
+void fn_8026683c(void);
+void fn_80264d08(void);
+void fn_80290ff0(void *fb);
+void fn_802910a4(int colour);
 u32 strlen(const char *s);
-void dbg_printf(s16 x, s16 y, const char *fmt, ...);
+void fn_80290ff8(s16 x, s16 y, const char *fmt, ...);
 void DCFlushRange(void *addr, u32 n);
 void VISetBlack(int black);
-void Pad_poll(u8 a);
+void fn_800894fc(u8 a);
 void OSResetSystem(int reset, u32 code, int force);
 
 void fn_80006890(void)
@@ -44,7 +44,7 @@ void fn_80006890(void)
     case -1: case 4: case 5: case 6: case 11: break;
     default: return;
     }
-    FUN_802667e0();
+    fn_802667e0();
     fn_80264b54();
     msg = 0;
     for (;;) {
@@ -59,19 +59,19 @@ void fn_80006890(void)
             else VISetNextFrameBuffer(sda_m7934);
             VIFlush();
             VIWaitForRetrace();
-            FUN_8026683c();
-            FUN_80264d08();
+            fn_8026683c();
+            fn_80264d08();
             return;
         }
-        FUN_80290ff0(sda_m792c);
-        fill(7);
+        fn_80290ff0(sda_m792c);
+        fn_802910a4(7);
         for (y = 5; *msg; y += 2) {
             char line[256] = "";
             char c;
             char *p = line;
             for (; (c = *msg) != 0 && c != '\n'; msg++) *p++ = c;
             if (c == '\n') msg++;
-            dbg_printf((0x20 - strlen(line)) >> 1, y, line);
+            fn_80290ff8((0x20 - strlen(line)) >> 1, y, line);
         }
         DCFlushRange(sda_m792c, ((sda_m7ff8->fb_width + 0xf) & 0xfff0) * sda_m7ff8->xfb_height * 2);
         VISetNextFrameBuffer(sda_m792c);
@@ -81,7 +81,7 @@ void fn_80006890(void)
             VISetBlack(0);
             VIFlush();
             VIWaitForRetrace();
-            if (status != -1) Pad_poll(0);
+            if (status != -1) fn_800894fc(0);
             if (sda_m738a && status != -1) OSResetSystem(1, 0, 0);
             status = DVDGetDriveStatus();
         }

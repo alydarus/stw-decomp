@@ -1,19 +1,35 @@
 /* FUN_80291920 @ 80291920  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Takes the next free item from a pool (cap, n, items, arr - as in 8028f958) and fills it with 802919c0; with a
+   negative time it returns the item's word +0x20, else -1 (also when the pool is full). */
 #include "match/ctx.h"
-s32 fn_802919c0(s32, s32, s32, s32, s32);
-s32 fn_80291920(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0) {
-    s32 temp_r4;
-    s32 temp_r8;
 
-    temp_r8 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r8 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        fn_802919c0((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r8 * 4)))), arg1, arg2, arg3, arg4);
-        if (farg0 < (0.0f)) {
-            temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-            M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r4 + 1);
-            return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r4 * 4)))), s32 *, 0x20);
+typedef struct V4 {
+    f32 x, y, z, w;
+} V4;
+typedef struct Item {
+    V4 pos;
+    V4 x10;
+    int x20;
+} Item;
+typedef struct Pool {
+    int cap;
+    int n;
+    Item *items;
+    Item **arr;
+} Pool;
+void fn_802919c0(Item *, const V4 *, int, int, const V4 *, f32);
+
+int fn_80291920(Pool *pool, const V4 *a, int c, int d, const V4 *b, f32 f) {
+    int i;
+
+    if (pool->n < pool->cap) {
+        fn_802919c0(pool->arr[pool->n], a, c, d, b, f);
+        if (f < 0.0f) {
+            i = pool->n;
+            pool->n = i + 1;
+            return pool->arr[i]->x20;
         }
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) + 1);
+        pool->n = pool->n + 1;
         return -1;
     }
     return -1;

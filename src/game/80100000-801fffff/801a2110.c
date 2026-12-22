@@ -1,48 +1,44 @@
-/* 801a2110 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a2110; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   Effect of the material "app_glowballs" (0x801a181c): glows of 0x5c bytes with three sprites, and partners of 0x1e0 bytes with 64 sprites.
-   The orders list the ones in use first.
-   A sprite is a page and its index in the page (0x80220e98 draws the page: size word at +0xc of an entry, picture at +0x100, colour at +0x140, angle at +0x180).
-   0x8019a8f8 writes the four texel bytes of a cell; the handle of 0x8019a390 is page set and sprite. texture_slot goes to the sprite page. */
+/* 801a2110 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a2110 */
+#include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 u0, v0, u1, v1; } Uv;
-typedef struct { char p[0x100]; Uv uv[16]; } Page;
-typedef struct { Page *page; u16 h4; u16 index; } Sprite;
-typedef struct { char p[0x18]; int sprite; char q[0x20 - 0x1c]; } PageSet;
-typedef struct { char p[8]; PageSet *sets; } Pool;
-typedef struct { char p[0x14]; u16 texture_slot; } Material;
-typedef struct { Pool *pool; int x4; int x8; u16 h[64]; char p[0xcc - 0x8c]; Sprite *sprite[64]; char q[0x1dc - 0x1cc]; int glow; } Partner;
-extern void fn_8019a8f8(void *, int, Uv *);
-extern u32 fn_8019a390(Pool *, u16);
-void fn_801a2110(Partner *o, int a, Pool *b, Material *c) {
-    Uv uv;
+typedef struct { u8 r, g, b, a; } C;
+typedef struct { char p[0x100]; C col[1]; } Buf;
+typedef struct { Buf *x0; u16 h4; u16 h6; } T;
+typedef struct { char p[0x18]; int x18; char q[0x20 - 0x1c]; } E;
+typedef struct { char p[8]; E *x8; } B;
+typedef struct { char p[0x14]; u16 h14; } Cc;
+typedef struct { B *x0; int x4; int x8; u16 h[64]; char p[0xcc - 0x8c]; T *t[64]; char q[0x1dc - 0x1cc]; int x1dc; } O;
+extern void fn_8019a8f8(void *, int, C *);
+extern u32 FUN_8019a390(B *, u16);
+void fn_801a2110(O *o, int a, B *b, Cc *c) {
+    C col;
     u16 h;
     u32 i;
-    o->pool = b;
+    o->x0 = b;
     o->x4 = a;
-    o->glow = 0;
+    o->x1dc = 0;
     o->x8 = 0;
-    uv.u0 = 0;
-    uv.v0 = 0;
-    uv.u1 = 0xff;
-    uv.v1 = 0xff;
-    fn_8019a8f8(c, 1, &uv);
-    h = c->texture_slot;
+    col.r = 0;
+    col.g = 0;
+    col.b = 0xff;
+    col.a = 0xff;
+    fn_8019a8f8(c, 1, &col);
+    h = c->h14;
     for (i = 0; i < 64; i++) {
-        u32 r = fn_8019a390(b, h);
+        u32 r = FUN_8019a390(b, h);
         o->h[i] = r;
-        o->sprite[i] = (Sprite *)(b->sets[(r & 0xffff) >> 16].sprite + (r & 0xffff) * 8);
+        o->t[i] = (T *)(b->x8[(r & 0xffff) >> 16].x18 + (r & 0xffff) * 8);
         {
-            Sprite *t = o->sprite[i];
-            u16 k = t->index;
-            Page *page = t->page;
-            Uv *to = &page->uv[k];
-            to->u0 = uv.u0;
-            to->v0 = uv.v0;
-            page->uv[k].u1 = uv.u1;
-            page->uv[k].v1 = uv.v1;
-        }
+            T *t = o->t[i];
+            u16 k = t->h6;
+            Buf *bf = t->x0;{ __typeof__(&bf->col[k]) vc39 = &bf->col[k]; 
+            (*vc39).r = col.r;
+            (*vc39).g = col.g;
+            bf->col[k].b = col.b;
+            bf->col[k].a = col.a;
+        }}
     }
 }

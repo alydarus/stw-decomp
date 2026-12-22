@@ -1,22 +1,24 @@
 /* FUN_8012bf18 @ 8012bf18  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8012bf18(char *arg0, char *arg1) {
-    char *temp_r5;
-    char *temp_r6;
+#include "match/combat_module.h"
+/* Shooting: aim at another character and clear the shot parameters */
+void fn_8012bf18(Shooting *s, AIChar *target) {
+    AIChar *old;
+    AIChar *cur;
 
-    temp_r6 = M2C_FIELD(arg0, char **, 0);
-    if (temp_r6 != arg1) {
-        if (temp_r6 != NULL) {
-            M2C_FIELD(temp_r6, u8 *, 0x355) = (u8) (M2C_FIELD(temp_r6, u8 *, 0x355) - 1);
+    old = s->target;
+    if (old != target) {
+        if (old != NULL) {
+            old->shooter_count = old->shooter_count - 1;
         }
-        M2C_FIELD(arg0, char **, 0) = arg1;
-        temp_r5 = M2C_FIELD(arg0, char **, 0);
-        if (temp_r5 != NULL) {
-            M2C_FIELD(temp_r5, u8 *, 0x355) = (u8) (M2C_FIELD(temp_r5, u8 *, 0x355) + 1);
+        s->target = target;
+        cur = s->target;
+        if (cur != NULL) {
+            cur->shooter_count = cur->shooter_count + 1;
         }
-        M2C_FIELD(M2C_FIELD(arg0, char **, 4), s8 *, 0x5C8) = 0;
+        s->owner->shots_fired = 0;
     }
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (0.0f);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s8 *, 0x15) = 0;
+    s->xc = 0.0f;
+    s->x10 = 0;
+    s->x15 = 0;
 }

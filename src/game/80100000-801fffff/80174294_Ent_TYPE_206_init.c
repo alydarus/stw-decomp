@@ -1,10 +1,13 @@
 /* Ent_TYPE_206_init @ 80174294  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "match/ctx.h"
-void fn_80174294(char *arg0, const char *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(arg1, f32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 0x28) = (f32) M2C_FIELD(arg1, f32 *, 0x14);
+/* entity type 206: a word and five values from its setup */
+typedef struct Ent206Setup { s32 x0; f32 x4, x8, xc, x10, x14; } Ent206Setup;
+typedef struct Ent206 { u8 x0[0x14]; s32 x14; f32 x18, x1c, x20, x24, x28; } Ent206;
+void fn_80174294(Ent206 *e, const Ent206Setup *s) {
+    e->x14 = s->x0;
+    e->x18 = s->x4;
+    e->x1c = s->x8;
+    e->x20 = s->xc;
+    e->x24 = s->x10;
+    e->x28 = s->x14;
 }

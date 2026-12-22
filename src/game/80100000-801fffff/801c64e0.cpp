@@ -72,13 +72,13 @@ extern f32 sda_m7d50;
 extern f32 sda_m7d4c;
 extern f32 sda_m7d48;
 extern f32 sda_m7d44;
-extern float fn_80206100(void *);
-extern float fn_80012ad0(float *);
+extern "C" float fn_80206100(void *);
+extern "C" float fn_80012ad0(float *);
 extern double fn_802d17a8(double);
 extern double fn_802d1d10(double);
 extern void fn_801c6d34(O *);
-extern void fn_801c62b8(O *, V4 *);
-extern void fn_801c4c60(O *, int, V4 *, int, int);
+extern "C" void fn_801c62b8(O *, V4 *);
+extern "C" void fn_801c4c60(O *, int, V4 *, int, int);
 inline static f32 My_sqrtf(f32 x)
 {
   const double _half = .5;

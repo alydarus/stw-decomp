@@ -1,6 +1,4 @@
-/* fn_801a2208 @ 801a2208  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   Effect of the material "app_glowballs" (0x801a181c): glows of 0x5c bytes with three sprites, and partners of 0x1e0 bytes with 64 sprites.
-   The orders list the ones in use first. falloff: 0x80199c64 takes strength, square of the far distance, square of the near distance. corner and size: 0x801a2478 sets the box.
+/* fn_801a2208 @ 801a2208  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (no byte-offset pointer arithmetic, no float-array
    pun). Three-handle twin of fn_800dd26c: stores the pool and the id, then for each of three channels
    computes the UV rectangle (tile 1 first, then tile 3) through fn_8019a8f8, allocates a handle (8019a390),
@@ -48,19 +46,19 @@ struct O {
     Q *q;
     int first, last;
     int xc;
-    int index;
+    int x10;
     char p14[0x1c - 0x14];
     u16 key[3];
     char p22[2];
     Arr<Cell *, 3> item;
-    V4 corner;
-    V3 size;
+    V4 x30;
+    f32 x40, x44, x48;
     char p4c[4];
-    V3 falloff;
+    V3 x50;
 };
 
 extern G D_803849c8;
-extern "C" u32 fn_8019a390(Q *q, u32 key);
+extern "C" u32 FUN_8019a390(Q *q, u32 key);
 extern "C" void fn_8019a8f8(const Desc *d, u32 tile, TileRect *c);
 extern "C" void fn_801a2208(O *o, int a, Q *q, const Desc *d);
 
@@ -70,7 +68,7 @@ void fn_801a2208(O *o, int a, Q *q, const Desc *d)
     TileRect c;
     o->q = q;
     o->xc = -1;
-    o->index = a;
+    o->x10 = a;
     u16 key = d->key;
     c.x0 = 0;
     c.y0 = 0;
@@ -78,7 +76,7 @@ void fn_801a2208(O *o, int a, Q *q, const Desc *d)
     c.y1 = 0xff;
     for (k = 0; k < 3u; k++) {
         fn_8019a8f8(d, k == 0 ? 1 : 3, &c);
-        o->item[k] = q->decode(o->key[k] = fn_8019a390(q, key));
+        o->item[k] = q->decode(o->key[k] = FUN_8019a390(q, key));
         TileRect &dst = o->item[k]->buf->rects[o->item[k]->slot];
         dst.x0 = c.x0;
         dst.y0 = c.y0;
@@ -95,9 +93,9 @@ void fn_801a2208(O *o, int a, Q *q, const Desc *d)
     v->x = 1.0f;
     v->z = g * g;
     v->y = outer * outer;
-    o->falloff = *v;
-    o->corner = V4(0.0f, 0.0f, 0.0f);
-    o->size.x = 0.0f;
-    o->size.y = 0.0f;
-    o->size.z = 0.0f;
+    o->x50 = *v;
+    o->x30 = V4(0.0f, 0.0f, 0.0f);
+    o->x40 = 0.0f;
+    o->x44 = 0.0f;
+    o->x48 = 0.0f;
 }

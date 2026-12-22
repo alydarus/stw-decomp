@@ -41,8 +41,8 @@ extern Key D_80385940[];
 extern Setup D_803a7ed0;
 extern char D_80358f58[];
 extern "C" {
-double fn_802d1d10(double);
-double fn_802d17a8(double);
+double sin(double);
+double cos(double);
 Target *fn_8005650c(Owner *);
 Target *fn_80054e20(Owner *, Target *, int, f32);
 void fn_800563d8(Owner *, Target *);
@@ -90,8 +90,8 @@ extern "C" void fn_8002c7e0(S *s) {
     Target *t;
     if (s->input->x4 == 0) {
         f32 angle = s->o->x50;
-        fn_802d17a8(angle);
-        fn_802d1d10(angle);
+        cos(angle);
+        sin(angle);
     }
     u8 none = 0;
     u8 turned = 0;

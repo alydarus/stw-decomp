@@ -8,8 +8,8 @@ extern char D_8032e2c8[];
 extern char D_802fed08[];
 extern int fn_80185294(L *, const char *);
 extern void *fn_80268b30(int, void *, char *, int, int);
-extern int fn_802cd3cc(const char *);
-extern void fn_802cd314(char *, const char *);
+extern int strlen(const char *);
+extern void strcpy(char *, const char *);
 static inline void ct(N *n, N *p) { n->x0 = 0; n->x4 = 0xffff; n->x8 = p; n->xc = 0; }
 int fn_80185118(L *l, const char *s) {
     int r = fn_80185294(l, s);
@@ -40,8 +40,8 @@ int fn_80185118(L *l, const char *s) {
     }
     {
         t = l->x4;
-        t->x0 = fn_80268b30(fn_802cd3cc(s) + 1, D_8032e2c8, D_802fed08 + 0x476, 0x660, 4);
-        fn_802cd314(t->x0, s);
+        t->x0 = fn_80268b30(strlen(s) + 1, D_8032e2c8, D_802fed08 + 0x476, 0x660, 4);
+        strcpy(t->x0, s);
         t->x4 = k;
         return t->x4;
     }
