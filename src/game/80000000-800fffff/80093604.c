@@ -13,10 +13,10 @@ extern M44 D_8034c0fc;
 extern s8 sda_m7939;
 extern char D_80318280[];
 extern char D_80359ce0[];
-extern void fn_8020c7f8(void *);
+extern void idx_8020c7f8(void *);
 extern void fn_8020c844(void *, char *, int);
-extern char *fn_802cd314(char *, const char *);
-extern char *fn_802cd2a4(char *, const char *);
+extern char *strcpy(char *, const char *);
+extern char *strcat(char *, const char *);
 extern void fn_8008ed04(void *, int, char *);
 extern P2 *fn_80062af0(void *, int);
 /* the unit's string pool, in DOL order from 0x802f4320 (the header tables, the operator names, then the texture names used by the constructors in this file) */
@@ -104,11 +104,11 @@ Q *fn_80093604(Q *o) {
     o->x38 = D_8031b5e0 + 0x2c;
     o->x3c = D_8031b5e0 + 0x38;
     o->xf5c = 0;
-    fn_8020c7f8(o->xf60);
-    fn_8020c7f8(o->x1178);
-    fn_8020c7f8(o->x1390);
-    fn_8020c7f8(o->x15a8);
-    fn_8020c7f8(o->x17c4);
+    idx_8020c7f8(o->xf60);
+    idx_8020c7f8(o->x1178);
+    idx_8020c7f8(o->x1390);
+    idx_8020c7f8(o->x15a8);
+    idx_8020c7f8(o->x17c4);
     o->x19e4 = D_80316cc4;
     o->x19dc = 0;
     o->x19e4 = D_80316cd0;
@@ -139,36 +139,36 @@ Q *fn_80093604(Q *o) {
     o->x19eb = 0xff;
     fn_8008ed04(tmp.w, 0, D_80318280);
     L = D_802f40e0;
-    fn_802cd314(L.name, D_80318280);
-    fn_802cd2a4(L.name, "axe\\variation_1\\");
+    strcpy(L.name, D_80318280);
+    strcat(L.name, "axe\\variation_1\\");
     if (L.b1) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "standard");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "standard");
         fn_8020c844(o->xf60, sbuf, 0);
         o->xf5c = 1;
     }
     if (L.b105) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "standard");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "standard");
         fn_8020c844(o->x15a8, sbuf, 0);
         o->xf5c = 1;
     }
     if (L.b2) {
         o->x17c0 = L.b2;
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "shiney");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "shiney");
         fn_8020c844(o->x1178, sbuf, 1);
         o->xf5c = 1;
     }
     if (L.b3) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "metallic");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "metallic");
         fn_8020c844(o->x1390, sbuf, 0);
         o->xf5c = 1;
     }
     if (L.b104 && o->xf5c) {
-        fn_802cd314(sbuf, L.name);
-        fn_802cd2a4(sbuf, "shadow");
+        strcpy(sbuf, L.name);
+        strcat(sbuf, "shadow");
         fn_8020c844(o->x17c4, sbuf, 0);
     }
     {

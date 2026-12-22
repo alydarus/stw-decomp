@@ -1,10 +1,13 @@
 /* FUN_8015bc78 @ 8015bc78  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), (0, 0), (0, 0)]) - worker B */
 #include "match/ctx.h"
-M2C_UNK fn_80204da8();
+/* four 0x1c-byte parts in a row, each handed to 80204da8 */
+typedef struct Part1c { u8 x0[0x1c]; } Part1c;
+typedef struct Parts4 { Part1c p[4]; } Parts4;
+void fn_80204da8(Part1c *);
 
-void fn_8015bc78(s32 arg0) {
-    fn_80204da8();
-    fn_80204da8(arg0 + 0x1C);
-    fn_80204da8(arg0 + 0x38);
-    fn_80204da8(arg0 + 0x54);
+void fn_8015bc78(Parts4 *arg0) {
+    fn_80204da8(&arg0->p[0]);
+    fn_80204da8(&arg0->p[1]);
+    fn_80204da8(&arg0->p[2]);
+    fn_80204da8(&arg0->p[3]);
 }

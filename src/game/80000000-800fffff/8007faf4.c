@@ -6,11 +6,11 @@ extern char D_803662e4[];
 
 extern unsigned sda13_m7438;
 
-extern unsigned fn_802cd3cc(char *);
+extern unsigned strlen(char *);
 
-extern void fn_802cd314(char *, char *);
+extern void strcpy(char *, char *);
 
-extern int fn_802d2188(char *, char *);
+extern int stricmp(char *, char *);
 
 int fn_8007faf4(void *t, char *s) {
 
@@ -20,13 +20,13 @@ int fn_8007faf4(void *t, char *s) {
 
     int k;
 
-    if (fn_802cd3cc(s) < 8) fn_802cd314(buf, s);
+    if (strlen(s) < 8) strcpy(buf, s);
 
-    else { k = fn_802cd3cc(s) - 7; fn_802cd314(buf, s + k); }
+    else { k = strlen(s) - 7; strcpy(buf, s + k); }
 
     for (i = 0; i < sda13_m7438; i++) {
 
-        if (fn_802d2188(buf, D_803662e4 + 8 + i * 0x14) == 0) return i;
+        if (stricmp(buf, D_803662e4 + 8 + i * 0x14) == 0) return i;
 
     }
 

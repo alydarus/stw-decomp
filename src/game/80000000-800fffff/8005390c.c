@@ -30,7 +30,7 @@ typedef struct A {
 extern B *sda_m7708;
 extern void fn_8015a234(B *, A *);
 extern void fn_8015e46c(A *, int, int);
-extern void fn_801cee08(A *);
+extern void fn(A *);
 extern void fn_801cef68(B *);
 extern void fn_8009f650(void *, B *);
 extern void fn_80040824(A *, B *, int);
@@ -38,8 +38,8 @@ extern void fn_800e288c(void *);
 extern void fn_800404ac(B *);
 extern void fn_80021b9c(struct F8 *);
 extern void fn_80020e54(struct F8 *, B *, V3 *, int);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
     a->x370 = b;
     a->x5e4 = b;
@@ -49,7 +49,7 @@ void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
     if (!a->x23a.a6) {
         fn_8015e46c(a, 0xf, -1);
         if (b) {
-            if (b == sda_m7708) fn_801cee08(a);
+            if (b == sda_m7708) fn(a);
             else fn_801cef68(b);
         }
     }
@@ -75,8 +75,8 @@ void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
             if (f6) v.y = 1.5f;
             ang = 3.1415927f + c->x84;
             vx = v.x;
-            s = fn_802d17a8(ang);
-            co = fn_802d1d10(ang);
+            s = cos(ang);
+            co = sin(ang);
             v.x = v.x * s + v.z * co;
             v.z = vx * -co + v.z * s;
             fn_80020e54(&a->x24c, b, &v, 1);

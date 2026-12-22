@@ -52,8 +52,8 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern C4 sda2_m519c;
 extern const float sda2_m5198;
-extern void fn_8019a710(void *, E *);
-extern void fn_8019a768(void *, E *);
+extern "C" void fn_8019a710(void *, E *);
+extern "C" void fn_8019a768(void *, E *);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;

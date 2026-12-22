@@ -6,8 +6,8 @@ typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
 struct Q { virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5();  virtual u8 chk(void *, V4 *, float); };
 struct R { char p[0x60]; Q *x60; };
-extern "C" double fn_802d1d10(double);
-extern "C" double fn_802d17a8(double);
+extern "C" double sin(double);
+extern "C" double cos(double);
 struct O {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
@@ -30,9 +30,9 @@ u8 O::fn(float a, void *t, u8 f) {
     float r;
     u8 ok;
     r = wrap(a, 6.2831855f);
-    v.x = fn_802d1d10(r);
+    v.x = sin(r);
     v.y = 0.0f;
-    v.z = fn_802d17a8(r);
+    v.z = cos(r);
     dir(&v, t, &out);
     ok = 1;
     if (f) {

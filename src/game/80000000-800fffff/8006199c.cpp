@@ -36,8 +36,8 @@ extern const u32 sda2_m7258;
 extern u32 sda_m7f40;
 extern u32 sda_m7f3c;
 extern char *fn_80075154(char *);
-extern char *fn_802cd2a4(char *, const char *);
-extern char *fn_802cd314(char *, const char *);
+extern char *strcat(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern void CopyBytes(void *, void *, u32);
 extern char *fn_80268b30(u32, char *, char *, int, int);
 extern void fn_80268d78(void *);
@@ -88,10 +88,10 @@ extern "C" void fn_8006199c(T *t) {
     u8 ok;
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
     else scpy(path, D_802ec9e0 + 0x1ab);
-    fn_802cd2a4(path, D_802ec9e0 + 0x1ac);
+    strcat(path, D_802ec9e0 + 0x1ac);
     ext = D_802ec98c;
-    fn_802cd314(full, path);
-    fn_802cd2a4(full, (char *)&ext);
+    strcpy(full, path);
+    strcat(full, (char *)&ext);
     St st;
     {
         Str nm(full);

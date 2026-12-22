@@ -7,7 +7,7 @@
 #include "refs/tp/libs/dolphin/include/dolphin/os.h"
 
 extern "C" void fn_80006890(void);
-extern "C" void near_callback_cmp(s32 result, DVDFileInfo *info);
+extern "C" void fn_801aecb8(s32 result, DVDFileInfo *info);
 
 struct Stream {
     DVDFileInfo file;
@@ -39,7 +39,7 @@ extern "C" void fn_801aeeac(void)
         s32 *st = &s->at150;
         if (*st < 0) {
             *st = 0;
-            DVDReadAsyncPrio(&s->file, s->at144, s->at14c, s->at13c - s->at14c, near_callback_cmp, 2);
+            DVDReadAsyncPrio(&s->file, s->at144, s->at14c, s->at13c - s->at14c, fn_801aecb8, 2);
         }
     }
 }

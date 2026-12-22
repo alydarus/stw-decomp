@@ -1,4 +1,5 @@
 /* fn_80238a68 @ 80238a68  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: GPT-6.1 Sol) */
+/* character fields named as in include/include/w6_types.h (Character: +0xc4 char_type, +0x188 skeleton, +0x194.. animation state, +0x1ac anim_id) */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 
@@ -25,7 +26,7 @@ typedef struct {
 typedef struct {
     char p000[0x184];
     f32 x184;
-    S *x188;
+    S *skeleton;
 } E;
 
 typedef struct {
@@ -59,26 +60,26 @@ void fn_80238a68(O *o, u8 flag, f32 target) {
 
     if (flag) {
         e = o->x04;
-        r = e->x188->x4b0;
-        l = e->x188->x4b4;
+        r = e->skeleton->x4b0;
+        l = e->skeleton->x4b4;
         a = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
 
         e = o->x04;
-        r = e->x188->x49c;
-        l = e->x188->x4a0;
+        r = e->skeleton->x49c;
+        l = e->skeleton->x4a0;
         b = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
 
         diff = (o->x10->x68 - b) - target;
     } else {
         e = o->x04;
-        r = e->x188->x4c4;
-        l = e->x188->x4c8;
+        r = e->skeleton->x4c4;
+        l = e->skeleton->x4c8;
         a = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
         a = fn_80012ad0(&a);
 
         e = o->x04;
-        r = e->x188->x48c;
-        l = e->x188->x490;
+        r = e->skeleton->x48c;
+        l = e->skeleton->x490;
         b = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
         b = fn_80012ad0(&b);
 

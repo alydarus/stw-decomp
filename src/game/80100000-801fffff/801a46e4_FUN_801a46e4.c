@@ -1,13 +1,13 @@
 /* FUN_801a46e4 @ 801a46e4  EXACT with GC/2.7 -O4,s (variant base-np) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 extern char D_801A4798[];
-extern char D_801A475C[];
-M2C_UNK fn_802c3060();
+extern char fn_801a475c[];
+M2C_UNK __construct_array();
 
 char *fn_801a46e4(char *arg0) {
     f32 temp_f1;
 
-    fn_802c3060(arg0 + 0x40, ((s32)D_801A4798), ((s32)D_801A475C), 0x2C, 0x80);
+    __construct_array(arg0 + 0x40, ((s32)D_801A4798), ((s32)fn_801a475c), 0x2C, 0x80);
     temp_f1 = (0.0f);
     M2C_FIELD(arg0, f32 *, 0x1A44) = temp_f1;
     M2C_FIELD(arg0, f32 *, 0x1A48) = temp_f1;

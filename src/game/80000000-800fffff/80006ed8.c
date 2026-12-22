@@ -9,12 +9,12 @@ extern u32 sda_m78cc;
 extern u16 *sda_m7930;
 extern u16 *sda_m7934;
 extern RM *sda_m7ff8;
-extern OSTime fn_8029b748(void);   /* OSGetTime */
-extern int fn_802985d4(void);
+extern OSTime OSGetTime(void);   /* OSGetTime */
+extern int OSGetConsoleSimulatedMemSize(void);
 extern int fn_80269130(void);
 extern int fn_80268934(void);
 extern int fn_80268944(void);
-extern void fn_80295c70(void *, int);
+extern void DCFlushRange(void *, int);
 static inline void bar(int y) {
     int j;
     for (j = y; j < y + 8; j++) {
@@ -29,10 +29,10 @@ void fn_80006ed8(void) {
     u32 t;
     u32 n;
     u32 lim;
-    t = fn_8029b748() / (*(u32 *)0x800000f8 >> 2);
+    t = OSGetTime() / (*(u32 *)0x800000f8 >> 2);
     if (t == sda_m78c8) return;
     sda_m78c8 = t;
-    n = fn_802985d4();
+    n = OSGetConsoleSimulatedMemSize();
     n = n - fn_80269130();
     n = n + fn_80268934();
     n = n + fn_80268944();
@@ -44,6 +44,6 @@ void fn_80006ed8(void) {
         }
         sda_m78cc++;
     }
-    fn_80295c70(sda_m7934 + y * 512, 0x2000);
-    fn_80295c70(sda_m7930 + y * 512, 0x2000);
+    DCFlushRange(sda_m7934 + y * 512, 0x2000);
+    DCFlushRange(sda_m7930 + y * 512, 0x2000);
 }
