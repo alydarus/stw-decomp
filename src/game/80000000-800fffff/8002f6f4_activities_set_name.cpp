@@ -1,4 +1,4 @@
-/* 8002f6f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002f6f4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 8002f6f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002f6f4 */
 //CPP
 #include "match/ctx.h"
 
@@ -20,16 +20,16 @@ struct NamedOrder {     /* vtable 80313f40, destructor 8002f608 */
 };
 extern char D_80311e48[];      /* "activities.cpp" */
 extern "C" {
-void memset(void *, int, int);
+void fn_8000540c(void *, int, int);
 void fn_8018383c(const char *, void *, int);
 void *fn_80268b30(int size, const char *pool, const char *file, int line, int align);
-char *fn_802cd314(char *, const char *);
-int fn_802cd3cc(const char *);
+char *strcpy(char *, const char *);
+int strlen(const char *);
 }
 extern "C" void fn_8002f6f4(NamedOrder *o, const char *name) {
-    int length = fn_802cd3cc(name);
+    int length = strlen(name);
     o->name = (char *)fn_80268b30(length + 1, D_80311e48, "activities.cpp", 2555, 4);
-    memset(o->name, 0, length + 1);
-    fn_802cd314(o->name, name);
+    fn_8000540c(o->name, 0, length + 1);
+    strcpy(o->name, name);
     fn_8018383c(name, &o->script, 0);
 }

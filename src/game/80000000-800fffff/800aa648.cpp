@@ -1,4 +1,4 @@
-/* 800aa648 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800aa648; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 800aa648 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800aa648 */
 //CPP
 #include "match/ctx.h"
 
@@ -16,9 +16,9 @@ typedef struct TextDatabase {
 } TextDatabase;
 extern char D_8031bc78[];
 extern void *fn_80268b30(int, char *, char *, int, int);
-extern void memset(void *, int, int);              /* memset */
+extern void fn_8000540c(void *, int, int);              /* memset */
 extern void memcpy(void *, const void *, int);     /* memcpy */
-extern int fn_802cd13c(const char *, const char *, int);      /* strncmp */
+extern int strncmp(const char *, const char *, int);      /* strncmp */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -71,7 +71,7 @@ void fn_800aa648(TextDatabase *d, char *file) {
         if (!counting) {
             d->text = (char *)Alloc(size);
             d->entry = (char **)Alloc(d->keys->count * 4);
-            memset(d->entry, 0, d->keys->count * 4);
+            fn_8000540c(d->entry, 0, d->keys->count * 4);
             d->count = d->keys->count;
         }
         while (*p) {
@@ -82,7 +82,7 @@ void fn_800aa648(TextDatabase *d, char *file) {
             int length = close - (open + 1);
             u32 i;
             for (i = 0; i < (u32)d->keys->count; i++) {
-                if (fn_802cd13c(d->keys->key[i].name, open + 1, length) == 0) break;
+                if (strncmp(d->keys->key[i].name, open + 1, length) == 0) break;
             }
             open = Find(p, '{');
             if (open && (close = Find(open, '}'))) {

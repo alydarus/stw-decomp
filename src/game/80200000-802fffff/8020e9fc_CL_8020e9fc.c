@@ -1,9 +1,17 @@
 /* CL_8020e9fc @ 8020e9fc  EXACT GC/2.7 -O4,s -relax_pointers -str pool (fam-u) - worker B */
 #include "match/ctx.h"
+typedef struct S8020e9fc {
+    char p0[0x4];
+    u8  x4;
+    u8  x5;
+    char p6[0x2];
+    char *x8;
+    char *xc;
+} S8020e9fc;
 void fn_8020ecbc(int);
-void fn_8020e9fc(char *p) {
+void fn_8020e9fc(S8020e9fc *p) {
     u8 i; u8 j;
-    for (i = 0; i < *(u8 *)(p + 5); i++) fn_8020ecbc(((int *)*(char **)(p + 0xc))[i]);
-    for (j = 0; j < *(u8 *)(p + 4); j++) ((char **)*(char **)(p + 0xc))[j] = *(char **)(p + 8) + j * 0x48;
-    *(u8 *)(p + 5) = 0;
+    for (i = 0; i < p->x5; i++) fn_8020ecbc(((int *)p->xc)[i]);
+    for (j = 0; j < p->x4; j++) ((char **)p->xc)[j] = p->x8 + j * 0x48;
+    p->x5 = 0;
 }

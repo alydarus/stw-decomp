@@ -1,5 +1,6 @@
 /* 80136abc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80136abc */
 //CPP
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -107,7 +108,7 @@ struct Queue {
         return Find();
     }
 };
-struct Mailbox { char p0[8]; Queue queue; char pe0[0x11c - 0xe0]; int x11c; };
+struct Mailbox { char p0[8]; Queue queue; char pe0[0x11c - 0xe0]; int melee_flag; };
 struct Fighter {
     char p0[0x14];
     Vec4 position;
@@ -268,7 +269,7 @@ void fn_80136abc(Brain *b) {
             b->x81 = m->what.i;
             break;
         case 0x2000:
-            if (b->mailbox->x11c == 1) {
+            if (b->mailbox->melee_flag == 1) {
                 b->x74 = -1.0f;
                 b->x7c.b2 = 1;
                 fn_80137688(b);

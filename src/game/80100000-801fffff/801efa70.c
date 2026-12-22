@@ -1,4 +1,4 @@
-/* 801efa70 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801efa70; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 801efa70 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801efa70 */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned int u32;
@@ -10,8 +10,8 @@ extern P *D_803cc934[4];
 extern char D_80331d90[];
 extern int sda_m6710;
 extern void *fn_80268b30(u32, void *, char *, int, int);
-extern void memset(void *, int, u32);
-extern E *fn_802c3214(void *, void *, void *, int, int);
+extern void fn_8000540c(void *, int, u32);
+extern E *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_8003f83c(void);
 extern void fn_8003f7c0(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803030f8
@@ -33,8 +33,8 @@ void fn_801efa70(void) {
     for (k = 0; k < 4; k++) {
         D_803cc944[k] = 0;
         D_803cc924[k] = fn_80268b30(0x8000, D_80331d90, "anim_stream_resource.cpp", 0x22, 0x40);
-        memset(D_803cc924[k], 0, 0x8000);
-        arr = fn_802c3214(fn_80268b30(0x70, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f83c, fn_8003f7c0, 8, 0xc);
+        fn_8000540c(D_803cc924[k], 0, 0x8000);
+        arr = __construct_new_array(fn_80268b30(0x70, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f83c, fn_8003f7c0, 8, 0xc);
         b = fn_80268b30(0x30, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (j = 0; j < 0xc; j++) {
             e = &arr[j];

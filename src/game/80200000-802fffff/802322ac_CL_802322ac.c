@@ -1,13 +1,22 @@
 /* CL_802322ac @ 802322ac  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
+typedef struct S802322ac {
+    char p0[0x74];
+    int x74;
+    u32 x78;
+    char p7c[0x20];
+    int x9c;
+    char pa0[0x4];
+    int xa4;
+} S802322ac;
 extern char sda13_m70d8;
 void fn_800dc984(char *, int);
 void fn_800dc8c0(char *, int);
-void fn_802322ac(char *t) {
+void fn_802322ac(S802322ac *t) {
     u32 i;
-    for (i = 0; i < *(u32 *)(t + 0x78); i++) {
-        *(u8 *)(*(int *)(t + 0xa4) + i) = *(u8 *)(*(int *)(t + 0x9c) + i);
-        if (*(u8 *)(*(int *)(t + 0x9c) + i)) fn_800dc984(&sda13_m70d8, *(int *)(t + 0x74) + i);
-        else fn_800dc8c0(&sda13_m70d8, *(int *)(t + 0x74) + i);
+    for (i = 0; i < t->x78; i++) {
+        *(u8 *)(t->xa4 + i) = *(u8 *)(t->x9c + i);
+        if (*(u8 *)(t->x9c + i)) fn_800dc984(&sda13_m70d8, t->x74 + i);
+        else fn_800dc8c0(&sda13_m70d8, t->x74 + i);
     }
 }

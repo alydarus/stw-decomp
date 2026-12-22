@@ -1,5 +1,6 @@
 /* 8013ad08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013ad08 */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 
@@ -19,8 +20,8 @@ struct M44 { float m[4][4]; };
 struct P310 { char p0[0x52]; short x52; };
 struct C0 { char p0[0x1a]; short x1a; };
 struct E {
-    char p0[0x14]; float x, y, z; char p20[0xc0 - 0x20]; C0 *xc0; char pc4[0x188 - 0xc4]; MI *x188; M44 *x18c;
-    char p190[0x24c - 0x190]; char x24c[0x30c - 0x24c]; F8 x30c; char p30d[3]; P310 *x310; char p314[0x31a - 0x314]; short x31a;
+    char p0[0x14]; float x, y, z; char p20[0xc0 - 0x20]; C0 *power; char pc4[0x188 - 0xc4]; MI *skeleton; M44 *bone_matrices;
+    char p190[0x24c - 0x190]; char x24c[0x30c - 0x24c]; F8 state30c; char p30d[3]; P310 *x310; char p314[0x31a - 0x314]; short hp;
     char p31c[0x320 - 0x31c]; float x320; char p324[0x5cc - 0x324]; int x5cc;
 };
 struct G { char p[0x24c]; F8 x24c; };
@@ -87,10 +88,10 @@ static inline void Hold(O *o) {
 }
 static inline M44 *Bone(E *e, int k) {
     u8 i;
-    if (e->x188 == 0) return &D_803a8578;
-    i = e->x188->b[k];
-    if (i >= e->x188->x4) i = e->x188->b[0];
-    return &e->x18c[i];
+    if (e->skeleton == 0) return &D_803a8578;
+    i = e->skeleton->b[k];
+    if (i >= e->skeleton->x4) i = e->skeleton->b[0];
+    return &e->bone_matrices[i];
 }
 static inline void Pos(V4 *v, M44 *m) {
     float z = m->m[2][3];
@@ -161,7 +162,7 @@ extern "C" void fn_8013ad08(O *o) {
     }
     switch (o->x8c) {
     case 0:
-        if (o->xbc && o->x2c->x31a < (maxhp(o->x2c) >> 1)) {
+        if (o->xbc && o->x2c->hp < (maxhp(o->x2c) >> 1)) {
             if (o->x84 > o->x90) {
                 if (o->xbf.a1) {
                     o->x8c = 3;
@@ -186,7 +187,7 @@ extern "C" void fn_8013ad08(O *o) {
         break;
     case 2:
         o->x84 = 0.0f;
-        if (Gone(o->x28->xfc) || o->x2c->x30c.a0) {
+        if (Gone(o->x28->xfc) || o->x2c->state30c.a0) {
             o->x8c = 0;
         }
         break;
@@ -294,12 +295,12 @@ extern "C" void fn_8013ad08(O *o) {
             E *e;
             Hold(o);
             o->x88 += o->x28->x118;
-            c = o->x2c->xc0;
+            c = o->x2c->power;
             if (c) {
                 fn_801edaac(c, c->x1a);
             }
             e = o->x2c;
-            if (e->x30c.a0) {
+            if (e->state30c.a0) {
                 V4 q;
                 Pos(&q, Bone(o->x2c, 9));
                 q.w = w;
@@ -322,7 +323,7 @@ extern "C" void fn_8013ad08(O *o) {
                 o->xbf.a0 = 1;
                 o->x8c = 0xc;
                 fn_802556a0(D_80448bc0, 0);
-            } else if (e->x30c.a0) {
+            } else if (e->state30c.a0) {
                 V4 q;
                 Pos(&q, Bone(o->x2c, 9));
                 q.w = w;

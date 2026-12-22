@@ -1,20 +1,18 @@
-/* DEMODoneRender @ 8000664c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000664c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   DEMOInit.h declares DEMODoneRender. At 8000664c GXCopyDisp and GXDrawDone precede the VI buffer swap.
-   GXStruct.h gives the GXRenderModeObj layout. The mode 2 branch uses 8/64 instead of 16/64 for the
-   filter weight (VI_TVMODE_NTSC_PROG in Dolphin/vi.h). */
+/* 8000664c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000664c */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct {
 u8 r, g, b;
 } C3;
-typedef struct {    /* GXRenderModeObj */
-    int viTVmode; u16 fbWidth; u16 efbHeight; u16 xfbHeight; u16 viXOrigin; u16 viYOrigin;
-    u16 viWidth; u16 viHeight; u32 xFBmode; u8 field_rendering; u8 aa;
-    u8 sample_pattern[12][2]; u8 vfilter[7];
+typedef struct {
+int x0;
+char pad[0x15];
+u8 x19;
+char x1a[0x18];
+char x32[4];
 } G;
 typedef struct { u8 b[7]; } K7;
-/* The two paths load separate seven-byte templates at 800066b4 and 80006734. */
-extern const K7 sda2_m215c, sda2_m2154;
+extern const K7 sda2_m215c;
 extern int sda2_m7ffc;
 extern int sda2_m8000;
 extern C3 sda_m7ff0;
@@ -35,12 +33,12 @@ void VISetNextFrameBuffer(void *);
 void VISetBlack(int);
 void VIFlush(void);
 void VIWaitForRetrace(void);
-static inline void put(G *g, u8 l, u8 a, const K7 *initial) {
+static inline void put(G *g, u8 l, u8 a) {
     u16 h = a / 2;
     u8 rem = l - a * 2;
     unsigned int m;
     u8 d = rem / 3;
-    K7 k = *initial;
+    K7 k = sda2_m215c; /* .sbss2 (zero) aggregate-init template: source is a u8 k[7] = {0} local, all 7 bytes overwritten */
     m = a; m = m - h;
     k.b[0] = h;
     k.b[1] = (int)m;
@@ -49,29 +47,29 @@ static inline void put(G *g, u8 l, u8 a, const K7 *initial) {
     k.b[4] = d;
     k.b[5] = m;
     k.b[6] = h;
-    GXSetCopyFilter(g->aa, g->sample_pattern, 1, k.b);
+    GXSetCopyFilter(g->x19, g->x1a, 1, k.b);
 }
-static inline void setNtscProgressiveFilter(G *g, u8 l) {
-    put(g, l, 8 * l / 64, &sda2_m215c);
+static inline void put__w(G *g, u8 l, u8 a) {
+put(g, l, a);
 }
 
-void DEMODoneRender(void) {
+void fn_8000664c(void) {
     G *g;
     u8 l;
     fn_80088c8c(&sda2_m7ffc, 0);
     g = sda_m7ff8;
-    l = ((sda_m7ff0.r * 0x4c + 0x96 * sda_m7ff0.g + sda_m7ff0.b * 0x1c) << 7) / 254 / 255;
-    if (2 == g->viTVmode) {
-        setNtscProgressiveFilter(g, l);
+    { __typeof__(sda_m7ff0.r) _rp20 = sda_m7ff0.r; l = ((_rp20 * 0x4c + 0x96 * sda_m7ff0.g + sda_m7ff0.b * 0x1c) << 7) / 254 / 255; }
+    if (2 == g->x0) {
+        put__w(g, l, 8 * l / 64);
     } else {
-        put(g, l, (s32)l * 16 / 64, &sda2_m2154);
+        put(g, l, (s32)l * 16 / 64);
     }
     GXSetZMode(1, 3, 1);
     GXSetColorUpdate(1);
     GXSetAlphaUpdate(1);
     GXCopyDisp(sda_m792c, 1);
     g = sda_m7ff8;
-    GXSetCopyFilter(g->aa, g->sample_pattern, 0, g->vfilter);
+    GXSetCopyFilter(g->x19, g->x1a, 0, g->x32);
     GXDrawDone();
     VISetNextFrameBuffer(sda_m792c);
     if (sda_m7ffb) {

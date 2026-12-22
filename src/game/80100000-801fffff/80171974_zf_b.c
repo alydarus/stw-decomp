@@ -1,8 +1,12 @@
 /* zf_b @ 80171974  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-u8 fn_80066434(char *);
-void fn_80171c70(char *);
-void fn_80066840(char *);
-static inline void each(char *p, int z) { int i = z; int o = z; for (; i < *(u32 *)(p + 36); i++, o += 4) fn_80171c70(*(char **)(*(char **)(p + 32) + o)); }
-void fn_80171974(char *p) { if (fn_80066434(p)) { if (*(u8 *)(p + 28) == 0) { each(p, 0); fn_80066840(p); } } }
+/* entity holding a table of entities (+0x20, count +0x24): when 80066434 agrees and +0x1c is clear, each member gets
+ * 80171c70, then the entity itself 80066840 */
+typedef struct Member Member;
+typedef struct EntGroup { u8 x0[0x1c]; u8 x1c; u8 x1d[3]; Member **members; u32 count; } EntGroup;
+u8 fn_80066434(EntGroup *);
+void fn_80171c70(Member *);
+void fn_80066840(EntGroup *);
+static inline void each(EntGroup *p, int z) { int i; for (i = z; i < p->count; i++) fn_80171c70(p->members[i]); }
+void fn_80171974(EntGroup *p) { if (fn_80066434(p)) { if (p->x1c == 0) { each(p, 0); fn_80066840(p); } } }

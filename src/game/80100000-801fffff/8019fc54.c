@@ -8,7 +8,7 @@ typedef struct { It *p; int x; } A;
 typedef struct { char p[0xc]; char xc[4]; } X;
 typedef struct { char p[4]; X *x4; char p8[0x20]; A a[32]; A b[64]; } O;
 extern void fn_8019a768(void *, It *);
-extern void fn_801a02d0(O *);
+extern void FUN_801a02d0(O *);
 void fn_8019fc54(O *o) {
     u32 i;
     for (i = 0; i < 32; i++) {
@@ -23,5 +23,5 @@ void fn_8019fc54(O *o) {
             ((A *)o->b)[i].p->x0[((A *)o->b)[i].p->h6].xc = -1;
         }
     }
-    fn_801a02d0(o);
+    FUN_801a02d0(o);
 }

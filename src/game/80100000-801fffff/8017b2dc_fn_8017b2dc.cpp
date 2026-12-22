@@ -10,6 +10,7 @@
  * - The position copies go float by float through f0 (sequential, a non-const source): V has its own operator=
  *; the three trail entries are written field by field, so the 0xb4 offset stays in the
  *   stores (8017b3bc); assigning whole entries puts it in the address (133 words). */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 
@@ -24,9 +25,9 @@ struct Char_8017b2dc {
     char pad0[0x14];
     V pos;
     char pad24[0x233 - 0x24];
-    Bits_8017b2dc x233;
+    Bits_8017b2dc flags233;
     char pad234[3];
-    u8 x237;
+    u8 kill_flag;
 };
 
 struct Ent_8017b2dc : Class_v80316cf0 {
@@ -78,7 +79,7 @@ extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
             V at;
             if (c != 0) {
                 at = c->pos;
-                if (c->x233.b6 && (t->x20 == 0 || c->x237 != 0)) {
+                if (c->flags233.b6 && (t->x20 == 0 || c->kill_flag != 0)) {
                     fn_80046d04(c, t->x1c, t->x18);
                     go = 0;
                 }

@@ -61,7 +61,7 @@ static inline void play(Character *owner, int state, float time, float speed, in
     FUN_800abb38(&owner->animation, &owner->animation);
 }
 
-extern "C" void reset_state(Character *);
+extern "C" void fn_80046ad0(Character *);
 
 extern "C" void fn_800adec8(Activity *a)
 {
@@ -74,6 +74,6 @@ extern "C" void fn_800adec8(Activity *a)
     case 0xbc: case 0xbd: case 0xbe: case 0xbf: case 0xc0: case 0xc1: case 0xc2: case 0xc3:
         play(owner, state, clip_end(owner, current_state(owner)), 0.0f, 0);
         a->owner->bit6 = 1;
-        reset_state(a->owner);
+        fn_80046ad0(a->owner);
     }
 }

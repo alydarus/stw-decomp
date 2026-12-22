@@ -1,6 +1,5 @@
-/* demo_Init @ 80005e04  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80005e04; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   Name from its own error text at 0x802de79b, "demo_Init: invalid TV format" (file "gc_link_first.cpp", line 0x143).
-   It is the game's version of DEMOInit of the SDK demo library. Callees carry their SDK names (data/functions.csv). */
+/* 80005e04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80005e04 */
+#include "match/ctx.h"
 #include "match/ctx.h"
 typedef struct RM {
     u32 viTVmode; u16 fbWidth; u16 efbHeight; u16 xfbHeight; u16 viXOrigin; u16 viYOrigin;
@@ -29,6 +28,7 @@ extern u32 sda_m7910;
 extern u32 sda_m790c;
 extern int sda_m7908;
 extern char D_80360434[];
+extern char D_802de600[];
 extern char D_80311420[];
 void VIInit(void);
 void PADInit(void);
@@ -73,17 +73,6 @@ void VISetBlack(int);
 void GXSetDither(int);
 void fn_80006e64(void);
 
-/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802de600
-   (pointer tables that survived: 0x80325728 and 0x80323264) */
-static const char *pixelFormatName[18] = {
-    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
-    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
-    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
-    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
-    "COMPRESSED_PIXEL_FORMAT_COUNT",
-};
-static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
-static const char *operatorName[4] = { "+", "-", "*", "/" };
 static inline void initmem(void)
 {
     u32 arenaLo;
@@ -116,7 +105,7 @@ static inline u8 pr1(P4 *pads)
     return p;
 }
 
-void demo_Init(void) {
+void fn_80005e04(void) {
     P4 pads;
     u8 v;
     u8 prog;
@@ -160,7 +149,7 @@ void demo_Init(void) {
         sda_m78f3 = 0;
         break;
     default:
-        OSPanic("gc_link_first.cpp", 0x143, "demo_Init: invalid TV format\n");
+        OSPanic(D_802de600 + 0x189, 0x143, D_802de600 + 0x19b);
         break;
     }
     fn_8000583c();
@@ -177,7 +166,7 @@ void demo_Init(void) {
     initmem();
     VIConfigure(sda_m7ff8);
     fn_80268ac0();
-    sda_m7928 = fn_80268b30(0x80000, D_80311420, "gc_link_first.cpp", 0x1da, 0x20);
+    sda_m7928 = fn_80268b30(0x80000, D_80311420, D_802de600 + 0x189, 0x1da, 0x20);
     sda_m7924 = GXInit(sda_m7928, 0x80000);
     GXSetViewport(0.0f, 0.0f, sda_m7ff8->fbWidth, sda_m7ff8->efbHeight, 0.0f, 1.0f);
     GXSetScissor(0, 0, sda_m7ff8->fbWidth, sda_m7ff8->efbHeight);

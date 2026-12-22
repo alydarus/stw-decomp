@@ -1,4 +1,4 @@
-/* 80181718 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80181718__FP1WPf; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 80181718 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80181718__FP1WPf */
 //CPP
 #include "match/ctx.h"
 
@@ -44,7 +44,7 @@ extern u8 sda_m6cbd;
 extern World *sda_m7538;
 extern void *sda_m7708;
 extern char D_8035b330[];
-extern void memset(void *, int, int);
+extern void fn_8000540c(void *, int, int);
 extern f32 fn_80012ad0(f32 *);
 extern VObj *fn_8006a218(char *, void *);
 extern int fn_801596c4(int, int);
@@ -55,7 +55,7 @@ extern void fn_8018109c(C *);
 extern void fn_80181208(Cell *, u32, Cell *, W *);
 extern void fn_802647ec(Obj *);
 extern u8 fn_80264810(Obj *);
-extern int fn_802c3318(f32);
+extern int __cvt_fp2unsigned(f32);
 }
 static inline u8 Valid(const C *c) {
     u8 r;
@@ -109,8 +109,8 @@ static inline void NewArea(W *w, Cell *cl, u32 j, Cell *nb) {
         if (!a->f.b7) {
             u32 ix, iz;
             a->f.b7 = 1;
-            a->x20 = (f32)(u32)(fn_802c3318(cl->g[j].x) - w->x54);
-            a->x24 = (f32)(u32)(fn_802c3318(cl->g[j].y) - w->x58);
+            a->x20 = (f32)(u32)(__cvt_fp2unsigned(cl->g[j].x) - w->x54);
+            a->x24 = (f32)(u32)(__cvt_fp2unsigned(cl->g[j].y) - w->x58);
             a->x1c = 1;
             a->x4 = cl->cnt[j];
             a->x4e = cl->t1[j];
@@ -133,7 +133,7 @@ static inline void NewArea(W *w, Cell *cl, u32 j, Cell *nb) {
         }
     }
 }
-void fn_80181718(W *w, f32 *pos) {
+extern "C" void fn_80181718(W *w, f32 *pos) {
     int found;
     B *bb;
     u32 j;
@@ -157,7 +157,7 @@ void fn_80181718(W *w, f32 *pos) {
         z = w->x68 = w->x58 = pz - (w->x8 - w->x14);
         w->x5c = px + (w->x4 - w->x10);
         w->x60 = pz + (w->x8 - w->x14);
-        memset(w->a, 0, 0x20d0);
+        fn_8000540c(w->a, 0, 0x20d0);
         w->x6c = 0;
     } else {
         x = w->x64;
@@ -165,7 +165,7 @@ void fn_80181718(W *w, f32 *pos) {
     }
     if (w->x6d) {
         w->x6c = 1;
-        memset(sel, -1, 0x78);
+        fn_8000540c(sel, -1, 0x78);
         {
         B *b;
         int r;

@@ -88,8 +88,8 @@ extern f32 fn_80206100(int *);
 extern void fn_80053c74(O *);
 extern void fn_80053cf0(O *);
 extern void fn_80206810(int);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern void fn_802223d8(void *, float *, C3 *);
 extern void fn_80054124(void *, O *);
 extern u8 fn_801ab124(void *, float *);
@@ -137,8 +137,8 @@ static inline V4 *mulk(V4 *t, V4 *e, float *kp) {
     t->z = z;
     return t;
 }
-static inline f32 Cos(f32 a) { return fn_802d17a8(a); }
-static inline f32 Sin(f32 a) { return fn_802d1d10(a); }
+static inline f32 Cos(f32 a) { return cos(a); }
+static inline f32 Sin(f32 a) { return sin(a); }
 static inline void roty(V4 *v, f32 a) {
     float ox = v->x;
     float c = Cos(a);

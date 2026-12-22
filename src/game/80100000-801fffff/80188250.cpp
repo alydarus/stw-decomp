@@ -1,4 +1,4 @@
-/* 80188250 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80188250; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 80188250 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80188250 */
 //CPP
 #include "match/ctx.h"
 
@@ -134,9 +134,9 @@ extern A10 *sda_m6c94;
 extern A8 *sda_m6d88;
 extern void *sda_m6d84;
 extern "C" {
-char *fn_802cd314(char *, const char *);
-char *fn_802cd2a4(char *, const char *);
-void memset(void *, int, int);
+char *strcpy(char *, const char *);
+char *strcat(char *, const char *);
+void fn_8000540c(void *, int, int);
 char *fn_8018c330(void);
 int fn_802c9f14(char *, const char *, ...);
 void fn_80007d68(Str *, char *);
@@ -170,7 +170,7 @@ static inline u8 loadbin(char *path, u8 *&out) {
     if (r) {
         int n = f.eof - f.base;
         out = (u8 *)fn_80268b30(n, D_8032e2c8, "game_sound_loading.cpp", 0x9c8, 4);
-        memset(out, 0, n);
+        fn_8000540c(out, 0, n);
         f.read(out, n);
         return 1;
     }
@@ -185,10 +185,10 @@ extern "C" void fn_80188250(void) {
     char b[100];
     u8 *bin;
     if (sda_m6cbd) {
-        fn_802cd314(a, D_803afe08);
-        fn_802cd2a4(a, D_803af43c);
-        fn_802cd314(b, a);
-        fn_802cd2a4(b, ".bin");
+        strcpy(a, D_803afe08);
+        strcat(a, D_803af43c);
+        strcpy(b, a);
+        strcat(b, ".bin");
         sda_m6db8 = 0;
         sda_m6ca8 = 0xff;
         if (loadbin(b, bin)) fn_801841fc(bin, (void *)fn_80185384, 0);

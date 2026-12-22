@@ -3,7 +3,7 @@
    the armed flag, span = min(reach_b, reach_a) - radius, then by mode: 0 puts the offset at (0, 0, span)
    rotated by the heading (cos/sin), sets the step count to 2*pi*span / (2*radius + 0.1) and clears the
    counters and the drift; 1 and 2 disarm and rebuild through fn_801f002c with radius or 1.5 * radius.
-   With aim mode 2 the heading becomes atan2 of the focus position (slot +0x98) minus the orbit's x/z.
+   With aim mode 2 the heading becomes fn_802d1ea0 of the focus position (slot +0x98) minus the orbit's x/z.
    - The focus is an entity: slot +0x98 of the interface 80316cf0 (include/entity_iface_803145bc.h, as in PR #103), as in 801e441c.
    - offset.x is read back after the stores (801efef0) and kept across the calls; the two counters are
      one chained assignment (x74 stored first, 801eff6c).
@@ -35,7 +35,7 @@ struct Orbit {
 extern "C" {
 double cos(double);
 double sin(double);
-double atan2(double, double);
+double fn_802d1ea0(double, double);
 void fn_801f002c(Orbit *o, f32 r);
 void fn_801efe60(Orbit *o, u8 armed);
 }
@@ -78,7 +78,7 @@ void fn_801efe60(Orbit *o, u8 armed)
     switch (o->aim_mode) {
     case 2: {
         V *p = o->focus->vf098();
-        o->heading = atan2(p->x - o->x, p->z - o->z);
+        o->heading = fn_802d1ea0(p->x - o->x, p->z - o->z);
         break;
     }
     }

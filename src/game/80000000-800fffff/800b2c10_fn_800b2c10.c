@@ -44,8 +44,8 @@ typedef struct Hold {
 
 extern Mtx44 D_8038cc50;
 extern int D_80351b98[];
-void WeaponVolume_world_points_single(const int *kind, WeaponPoint *out, const Mtx44 *bone);
-void WeaponVolume_world_points(const int *kind, int anim, WeaponPoint *out, const Mtx44 *bone);
+void fn_8005ab0c(const int *kind, WeaponPoint *out, const Mtx44 *bone);
+void fn_8005ab3c(const int *kind, int anim, WeaponPoint *out, const Mtx44 *bone);
 void Character_set_move_goal(Hold *h, const WeaponPoint *point);
 
 static inline int round_f(f32 v)
@@ -96,9 +96,9 @@ void fn_800b2c10(Hold *h)
         AnimData *ad = h->target->skeleton->anim_data[h->target->anim_id];
         int anim = ad->format == 1 ? ad->weapon_bone : 0x3c;
         if (anim == 0x3c)
-            WeaponVolume_world_points_single(&h->target->weapon_kind, points, bone_mtx(h->target, D_80351b98[t->weapon_kind]));
+            fn_8005ab0c(&h->target->weapon_kind, points, bone_mtx(h->target, D_80351b98[t->weapon_kind]));
         else
-            WeaponVolume_world_points(&h->target->weapon_kind, anim, points, bone_mtx(h->target, D_80351b98[anim]));
+            fn_8005ab3c(&h->target->weapon_kind, anim, points, bone_mtx(h->target, D_80351b98[anim]));
         Character_set_move_goal(h, &points[1]);
         break;
     }

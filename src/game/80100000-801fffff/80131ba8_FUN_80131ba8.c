@@ -1,21 +1,22 @@
 /* FUN_80131ba8 @ 80131ba8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_80131c10(char *);
-M2C_UNK fn_801327b0(char *);
+#include "match/combat_module.h"
+void fn_80131c10(CombatModule *);
+void fn_801327b0(CombatModule *);
 
-void fn_80131ba8(char *arg0) {
-    u8 var_r0;
-    char *temp_r4;
+void fn_80131ba8(CombatModule *m) {
+    u8 answer;
+    CMControl *c;
 
-    temp_r4 = M2C_FIELD(arg0, char **, 0x28);
-    M2C_FIELD(temp_r4, s32 *, 0xD4) = 0x9260CE;
-    if (M2C_FIELD(temp_r4, s32 *, 0xD0) & 0x9260CE) {
-        var_r0 = M2C_FIELD(temp_r4, u8 *, 0xDD);
+    c = m->control;
+    c->sub_mask = 0x9260CE;
+    if (c->pending & 0x9260CE) {
+        answer = c->live;
     } else {
-        var_r0 = 0;
+        answer = 0;
     }
-    if ((s8) var_r0 != 0) {
-        fn_801327b0(arg0);
+    if ((s8)answer != 0) {
+        fn_801327b0(m);
     }
-    fn_80131c10(arg0);
+    fn_80131c10(m);
 }

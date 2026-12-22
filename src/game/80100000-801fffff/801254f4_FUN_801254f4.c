@@ -1,52 +1,53 @@
 /* FUN_801254f4 @ 801254f4  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
 #include "match/ctx.h"
-struct BF74 { char pad[116]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct BF75 { char pad[117]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct BF3c { char pad[60]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-void fn_801254f4(char *arg0) {
-    f32 temp_f1;
+#include "match/target_module.h"
+#include "include/game_enums.h"
+/* TargetModule reset (called by the constructor 80125414); 0x2f = CT_GIGANTES_BOSS (game_enums.h),
+ * 0x184 = the number of animation ids (CONTRIBUTING "Type of the character type and the animation id") */
+void fn_801254f4(TargetModule *m) {
+    f32 zero;
 
-    M2C_FIELD(arg0, s32 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x84) = 0;
-    M2C_FIELD(arg0, s8 *, 0xC8) = 0;
-    if ((s32) M2C_FIELD(M2C_FIELD(arg0, char **, 0x24), s32 *, 0xC4) == 0x2F) {
-        M2C_FIELD(arg0, s8 *, 0xC9) = 1;
+    m->x80 = 0;
+    m->x84 = 0;
+    m->xc8 = 0;
+    if (m->owner->char_type == CT_GIGANTES_BOSS) {
+        m->xc9 = 1;
     } else {
-        M2C_FIELD(arg0, s8 *, 0xC9) = 2;
+        m->xc9 = 2;
     }
-    ((struct BF74 *)arg0)->b0 = 0;
-    temp_f1 = (0.0f);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 1;
-    ((struct BF75 *)arg0)->b1 = 0;
-    M2C_FIELD(arg0, s32 *, 0x88) = 0;
-    ((struct BF3c *)arg0)->b4 = 0;
-    M2C_FIELD(arg0, s32 *, 0x98) = 0;
-    M2C_FIELD(arg0, f32 *, 0x7C) = temp_f1;
-    M2C_FIELD(arg0, s32 *, 0xAC) = 0x184;
-    M2C_FIELD(arg0, f32 *, 0xB0) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0xB4) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0xBC) = temp_f1;
-    M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-    ((struct BF74 *)arg0)->b1 = 1;
-    ((struct BF74 *)arg0)->b2 = 0;
-    ((struct BF3c *)arg0)->b0 = 0;
-    ((struct BF3c *)arg0)->b1 = 0;
-    ((struct BF3c *)arg0)->b3 = 0;
-    ((struct BF74 *)arg0)->b3 = 0;
-    ((struct BF3c *)arg0)->b2 = 0;
-    ((struct BF75 *)arg0)->b0 = 0;
-    ((struct BF75 *)arg0)->b3 = 0;
-    M2C_FIELD(arg0, f32 *, 0x78) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x44) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x48) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x4C) = temp_f1;
-    M2C_FIELD(arg0, s32 *, 0xA4) = 1;
-    ((struct BF74 *)arg0)->b6 = 1;
-    M2C_FIELD(arg0, f32 *, 0x38) = temp_f1;
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    ((struct BF74 *)arg0)->b7 = 0;
-    M2C_FIELD(arg0, f32 *, 0xC0) = (f32) (-30.0f);
+    m->x74.b0 = 0;
+    zero = 0.0f;
+    m->x40 = 0;
+    m->target = 0;
+    m->x34 = 0;
+    m->x30 = 1;
+    m->x75.b1 = 0;
+    m->oldTarget = 0;
+    m->x3c.b4 = 0;
+    m->wantedId = 0;
+    m->oldTargetTime = zero;
+    m->xac = 0x184;
+    m->xb0 = zero;
+    m->xb4 = zero;
+    m->xbc = zero;
+    m->xb8 = 0;
+    m->x74.b1 = 1;
+    m->x74.b2 = 0;
+    m->x3c.b0 = 0;
+    m->x3c.b1 = 0;
+    m->x3c.b3 = 0;
+    m->x74.b3 = 0;
+    m->x3c.b2 = 0;
+    m->x75.b0 = 0;
+    m->x75.b3 = 0;
+    m->x78 = zero;
+    m->x44 = zero;
+    m->x48 = zero;
+    m->x4c = zero;
+    m->xa4 = 1;
+    m->x74.b6 = 1;
+    m->x38 = zero;
+    m->xa0 = 0;
+    m->x74.b7 = 0;
+    m->xc0 = -30.0f;
 }
