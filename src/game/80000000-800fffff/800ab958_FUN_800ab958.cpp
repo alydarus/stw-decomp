@@ -8,12 +8,12 @@ typedef float f32;
 struct Row { f32 x, y, z, w; };
 struct MatrixBlock { Row *rows, *rows2; int x8; u16 count; u16 xe; int x10; u16 slot; };    /* filled by 0x800aba84 */
 struct Request { int x0; MatrixBlock *owner; };    /* ARAM queue request */
-extern "C" void fn_80295c44(void *data, u32 size);
+extern "C" void DCInvalidateRange(void *data, u32 size);
 extern "C" void fn_80088e3c();    /* counts the finished transfer */
 /* completion callback of the ARAM queue */
 extern "C" void fn_800ab958(Request *r) {
     MatrixBlock *b = r->owner;
-    fn_80295c44(b->rows, b->count * 2 * sizeof(Row));
+    DCInvalidateRange(b->rows, b->count * 2 * sizeof(Row));
     b->slot = 0xffff;
     fn_80088e3c();
 }

@@ -23,10 +23,11 @@ struct H {
     }
 };
 extern "C" void fn_8018109c(H *);
-struct T { char p0[0x10]; int x10; char p14[0x738 - 0x14]; int x738; H h; int x74c; };
+/* Plasma effect (fields named as in include/match/plasma.h; target: the object whose +0x14 position the sound follows, 80200dbc) */
+struct T { char p0[0x10]; int kind; char p14[0x738 - 0x14]; int pattern; H sound; int target; };
 extern "C" void fn_802013c4(T *t) {
-    t->x10 = 9;
-    t->x738 = 0;
-    if (t->h.obj && t->h.valid()) fn_8018109c(&t->h);
-    t->x74c = 0;
+    t->kind = 9;
+    t->pattern = 0;
+    if (t->sound.obj && t->sound.valid()) fn_8018109c(&t->sound);
+    t->target = 0;
 }

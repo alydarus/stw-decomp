@@ -12,6 +12,9 @@
  * register (GC 80138438 `mr r6,r5`), and the flag tested at 801383a0 kept in r7 although r0 would be free for it if
  * it were a local of the function itself. Single-use predicates of this kind: should_fire, locked in 80135ffc.
  */
+/* battle stats fields named from include/include/battlestats_generated.h (record reached through health +0x310) */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
+/* battle stats field names from include/include/battlestats_generated.h */
 #include "match/ctx.h"
 
 struct Bits {
@@ -20,9 +23,9 @@ struct Bits {
 
 struct Stats {
     char p0[0x71];
-    u8 x71;
+    u8 preferred_pos_ref;
     char p72[0x78 - 0x72];
-    Bits x78;
+    Bits flags_78;
 };
 
 struct Chr {
@@ -49,7 +52,7 @@ struct Target {
 
 struct Brain {
     char p0[0x11c];
-    int x11c;
+    int melee_flag;
 };
 
 struct Obj3c {
@@ -93,11 +96,11 @@ inline bool O::decide(bool &flag80)
         if (!x7c.b04) {
             c = chr;
             stats = c->stats;
-            if (stats->x78.b40) {
+            if (stats->flags_78.b40) {
                 flag80 = true;
             } else {
                 flag80 = x3c->x42c == 1 || c->dist_sq < x6c || target->x78 < x6c;
-                if (brain->x11c != 1 && stats->x71 > 1 && stats->x71 > 5) {
+                if (brain->melee_flag != 1 && stats->preferred_pos_ref > 1 && stats->preferred_pos_ref > 5) {
                     flag80 = false;
                 }
             }

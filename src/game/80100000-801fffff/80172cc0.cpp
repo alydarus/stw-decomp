@@ -82,7 +82,7 @@ static inline u8 spawn(A *a) {
     }
     return 0;
 }
-void fn_80172cc0(A *a, u32 n) {
+extern "C" void fn_80172cc0(A *a, u32 n) {
     u32 start = a->x54;
     while (n--) {
         if (!spawn(a)) a->x61 = 0;

@@ -75,7 +75,7 @@ extern float sda2_m62f8;
 extern float sda2_m6330;
 extern float sda2_m632c;
 extern float sda2_m6328;
-extern int fn_8007c218(void *, int, int);
+extern int FUN_8007c218(void *, int, int);
 extern void *fn_800ff4b8(float *, float, float, float);
 extern void fn_80100528(float);
 extern void fn_800ff4c8(float *);
@@ -120,18 +120,18 @@ void fn_800f0458(O *o)
     else
     {
       short r;
-      r = fn_8007c218(&sda_m662c, -o->x114, o->x114);
+      r = FUN_8007c218(&sda_m662c, -o->x114, o->x114);
       o->x120[i] = o->x10c + r;
       o->x124[i] = o->x110 - r;
       o->x128[i] = o->x8;
       o->x12c[i] = o->xc;
       o->x130[i] = 0;
-      fn_800ff4b8(v, sda2_m635c, -((float) ((o->xf4 + fn_8007c218(&sda_m662c, -o->xf8, o->xf8)) << 16)), sda2_m635c);
-      fn_80100528((sda2_m6314 * ((float) ((o->x34 >> 16) + fn_8007c218(&sda_m662c, -o->xf0, o->xf0)))) / sda2_m62f8);
+      fn_800ff4b8(v, sda2_m635c, -((float) ((o->xf4 + FUN_8007c218(&sda_m662c, -o->xf8, o->xf8)) << 16)), sda2_m635c);
+      fn_80100528((sda2_m6314 * ((float) ((o->x34 >> 16) + FUN_8007c218(&sda_m662c, -o->xf0, o->xf0)))) / sda2_m62f8);
       fn_800ff4c8(v);
       o->x138[i] = v[0] / ((float) ((u32) (o->x10c + o->x110)));
       o->x13c[i] = v[1] / ((float) ((u32) (o->x10c + o->x110)));
-      o->x140[i] = ((sda2_m632c * (sda2_m6330 * ((float) (o->x104 + fn_8007c218(&sda_m662c, -o->x108, o->x108))))) / ((float) ((u32) (o->x10c + o->x110)))) / sda2_m6328;
+      o->x140[i] = ((sda2_m632c * (sda2_m6330 * ((float) (o->x104 + FUN_8007c218(&sda_m662c, -o->x108, o->x108))))) / ((float) ((u32) (o->x10c + o->x110)))) / sda2_m6328;
       if (o->x120[i])
       {
         o->x120[i]--;

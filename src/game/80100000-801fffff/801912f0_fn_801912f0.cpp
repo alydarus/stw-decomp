@@ -1,5 +1,4 @@
-/* fn_801912f0 @ 801912f0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 8018f864 records the rigid body index returned by 800d9fe0 (800d92b8, "rigid_body.cpp"). 8018fed4 checks both flags and indexes the same tables with strides 0xa4 and 0x68.
+/* fn_801912f0 @ 801912f0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    Builds the three node matrices of a part (base: translation; spin: rotY + translation; tilt:
    rotX about the pivot, then rotY + translation), then passes the full transform to two optional users.
    Evidence and grey-area calls (CONTRIBUTING "Rulings"):
@@ -103,11 +102,11 @@ struct Part {
     char p54[0x88 - 0x54];
     V3 pivot;
     char p94[0xe8 - 0x94];
-    u8 hasRigidBody;
+    u8 xe8;
     char pe9[0xf4 - 0xe9];
-    u8 hasRec68;
+    u8 xf4;
     char pf5[3];
-    int rec68Index;
+    int xf8;
     char pfc[0x100 - 0xfc];
     Node *base;
     Node *spin;
@@ -117,24 +116,24 @@ struct Part {
     char p114[0x1b1 - 0x114];
     u8 hidden;
     char p1b2[2];
-    int bodyIndex;
+    int x1b4;
 };
 
 struct Rec68 {
     char p[0x68];
 };
-struct RigidBody {
+struct RecA4 {
     char p[0xa4];
 };
 struct Table {
     char p0[0x170];
-    Rec68 *records;
+    Rec68 *x170;
 };
 
 extern "C" {
-extern RigidBody *D_8038d280[4];
+extern RecA4 *D_8038d280[4];
 extern Table D_80359ce0;
-void load_or_clear(RigidBody *, M44 *);
+void fn_800d9600(RecA4 *, M44 *);
 void fn_80061234(Rec68 *, M44 *);
 }
 
@@ -162,6 +161,6 @@ extern "C" void fn_801912f0(Part *o) {
     d.translate(o->pivot);
     d.rotY(o->yaw);
     d.translate(o->pos);
-    if (o->hasRigidBody) load_or_clear(&D_8038d280[0][o->bodyIndex], &d);
-    if (o->hasRec68) fn_80061234(&D_80359ce0.records[o->rec68Index], &d);
+    if (o->xe8) fn_800d9600(&D_8038d280[0][o->x1b4], &d);
+    if (o->xf4) fn_80061234(&D_80359ce0.x170[o->xf8], &d);
 }

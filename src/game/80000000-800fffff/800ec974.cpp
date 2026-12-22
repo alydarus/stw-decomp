@@ -27,7 +27,7 @@ extern "C" {
 extern char D_8031d160[];            /* difficulty menu text buffer */
 extern u8 D_803a7b14[];
 extern char D_802f9f40[];            /* this file's string pool; +0x36c = "vu1 render" */
-char *fn_802cd2d0(char *, const char *, unsigned long);
+char *strncpy(char *, const char *, unsigned long);
 }
 enum { KEYS = 358, PADS = 24 };
 struct Rgba { u8 r, g, b, a; void Set(u8 x, u8 y, u8 z, u8 w) { r = x; g = y; b = z; a = w; } };
@@ -113,7 +113,7 @@ struct Profile {
     int x0, x4, x8, xc, x10, x14;
     char name[0x20];
     Profile(const char *s) : x0(0), x4(0), x8(0), xc(0), x10(0), x14(0) {
-        fn_802cd2d0(name, s, 0x1e);
+        strncpy(name, s, 0x1e);
         name[0x1f] = 0;
     }
 };

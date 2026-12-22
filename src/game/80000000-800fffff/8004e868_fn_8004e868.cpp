@@ -21,7 +21,7 @@ struct O {
 extern "C" {
 void fn_800404ac(O *o); /* GC 0x8004e8d8 moves o into r3 just before the call (catalogue: void) */
 int fn_800468e0(O *o, s16 dmg, O *src, int f);
-void FUN_80050680(O *o, O *src, bool flag, f32 t);
+void fn_80050680(O *o, O *src, bool flag, f32 t);
 }
 
 static inline bool IsDead(const O *o)
@@ -70,5 +70,5 @@ extern "C" void fn_8004e868(O *o, O *src)
     if (!no_hit(o)) {
         fn_800468e0(o, dmg, src, 0);
     }
-    FUN_80050680(o, src, dead_without_10(o), 30.0f);
+    fn_80050680(o, src, dead_without_10(o), 30.0f);
 }

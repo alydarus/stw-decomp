@@ -13,7 +13,7 @@ extern D2 D_80361bf8;
 extern char D_802f6288[];
 extern const S2 sda2_m6804;
 extern void fn_800765fc(D2 *, int, int);
-extern int fn_80077eb8(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
+extern int FUN_80077eb8(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
 void fn_800c97a4(O *o) {
     if (o->x18 != -1) {
         C4 col;
@@ -29,6 +29,6 @@ void fn_800c97a4(O *o) {
         col.b = 0;
         col.a = 0;
         fn_800765fc(&D_80361bf8, o->x18, 0);
-        o->x18 = fn_80077eb8(D_80361bf8.xc, D_802f6288 + 0x1e6, pp, &sz, &col, 0, 2, 16.0f, 0.0f);
+        o->x18 = FUN_80077eb8(D_80361bf8.xc, D_802f6288 + 0x1e6, pp, &sz, &col, 0, 2, 16.0f, 0.0f);
     }
 }

@@ -33,9 +33,9 @@ extern "C" {
 extern int sda_m7434;
 extern int sda_m7438;
 extern int sda_m7edc;
-u32 fn_802cd3cc(const char *);
-char *fn_802cd314(char *, const char *);
-int fn_802d2188(const char *, const char *);
+u32 strlen(const char *);
+char *strcpy(char *, const char *);
+int stricmp(const char *, const char *);
 void fn_8007f4f4(u8 **pp);
 }
 
@@ -76,18 +76,18 @@ void fn_8007f4f4(u8 **pp)
     sda_m7434 = 0;
     for (i = 0; i < n; i++) {
         char *name = (char *)p;
-        if (fn_802cd3cc(name) < 7) {
-            fn_802cd314(D_803662e4[i].name, name);
+        if (strlen(name) < 7) {
+            strcpy(D_803662e4[i].name, name);
         } else {
-            int skip = fn_802cd3cc(name) - 7;
-            fn_802cd314(D_803662e4[i].name, name + skip);
+            int skip = strlen(name) - 7;
+            strcpy(D_803662e4[i].name, name + skip);
         }
-        int len = fn_802cd3cc(name) + 1;
+        int len = strlen(name) + 1;
         p += len;
         m = &D_803662e4[i];
         swap16(p);
         m->layer = &D_80365f74[*(u16 *)p];
-        if (fn_802d2188(name, "cloud") == 0) sda_m7edc = i;
+        if (stricmp(name, "cloud") == 0) sda_m7edc = i;
         swap16(p + 2);
         if (*(u16 *)(p + 2) == 0xffff) m->texture = 0;
         else m->texture = &D_803669c4[*(u16 *)(p + 2)];

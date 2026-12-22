@@ -65,14 +65,14 @@ extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 extern "C" f32 fn_80206100(int *);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_8000f84c(f32 *, Owner *, V4 *);
 extern "C" u8 fn_80066434(T *);
 extern "C" void fn_801b86f8(char *, V4 *, Owner *, Owner *, int, int, int, f32);
 extern "C" void fn_801b87d4(char *, V4 *, Owner *, T *, int, int, f32);
 extern "C" void fn_801b8a50(char *, V4 *, Owner *, V4 *, int, int);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;
@@ -132,7 +132,7 @@ static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop) {
             a->x1a4 = d - a->x1a0;
         }
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 static inline int moving(Owner *o) {
     int r = 0;
@@ -142,8 +142,8 @@ static inline int moving(Owner *o) {
 }
 static inline void rot(f32 *x, f32 *z, f32 a) {
     f32 t = *x;
-    f32 sn = fn_802d17a8(a);
-    f32 cs = fn_802d1d10(a);
+    f32 sn = cos(a);
+    f32 cs = sin(a);
     *x = *x * sn + *z * cs;
     *z = t * -cs + *z * sn;
 }

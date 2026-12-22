@@ -4,7 +4,7 @@ typedef struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8
 typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { char p0[0xa8]; V4 xa8; V4 xb8; F8 xc8; char pc9[3]; float xcc; char pd0[4]; float xd4; char pd8[4]; float xdc; C3 xe0; char pe3; float xe4; float xe8; float xec; int xf0; char pf4[8]; int xfc; } O;
-extern void fn_800e122c(O *);
+extern void FUN_800e122c(O *);
 void fn_800e0dec(O *o, V4 a, C3 c, float xdcValue, float xccValue, float xe4Value, int k, V4 *b) {
     o->xa8.x = a.x;
     o->xa8.y = a.y;
@@ -32,7 +32,7 @@ void fn_800e0dec(O *o, V4 a, C3 c, float xdcValue, float xccValue, float xe4Valu
     o->xc8.e = 0;
     o->xc8.f = 0;
     o->xfc = k;
-    fn_800e122c(o);
+    FUN_800e122c(o);
     if (o->xc8.e) o->xd4 = 0.0f;
     else o->xd4 = 0.2f;
 }
