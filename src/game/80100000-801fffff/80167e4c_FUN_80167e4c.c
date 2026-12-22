@@ -1,30 +1,32 @@
 /* FUN_80167e4c @ 80167e4c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80167e4c(char *arg0, s32 arg1) {
-    f32 temp_f0;
+#include "match/s90_block.h"
+/* level 0-4 of the block and the two values that go with it */
+void fn_80167e4c(S90 *b, s32 level) {
+    f32 one;
 
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-    switch (arg1) {
+    b->level = level;
+    switch (level) {
     case 0:
-        temp_f0 = (1.0f);
-        M2C_FIELD(arg0, f32 *, 0x14) = temp_f0;
-        M2C_FIELD(arg0, f32 *, 0x18) = temp_f0;
+        one = 1.0f;
+        b->x14 = one;
+        b->x18 = one;
         return;
     case 1:
-        M2C_FIELD(arg0, f32 *, 0x14) = (f32) (3.0f);
-        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (1.0f);
+        b->x14 = 3.0f;
+        b->x18 = 1.0f;
         return;
     case 2:
-        M2C_FIELD(arg0, f32 *, 0x14) = (f32) (4.5f);
-        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (1.0f);
+        b->x14 = 4.5f;
+        b->x18 = 1.0f;
         return;
     case 3:
-        M2C_FIELD(arg0, f32 *, 0x14) = (f32) (7.5f);
-        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (3.0f);
+        b->x14 = 7.5f;
+        b->x18 = 3.0f;
         return;
     case 4:
-        M2C_FIELD(arg0, f32 *, 0x14) = (f32) (11.0f);
-        M2C_FIELD(arg0, f32 *, 0x18) = (f32) (3.0f);
+        b->x14 = 11.0f;
+        b->x18 = 3.0f;
         return;
     }
 }

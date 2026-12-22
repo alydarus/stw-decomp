@@ -28,7 +28,7 @@ struct ItemList {
     char pool[4];
 };
 extern "C" void fn_8019a768(void *pool, Block *);
-extern "C" u8 fn_800bc18c(Item *, void *, f32);
+extern "C" u8 FUN_800bc18c(Item *, void *, f32);
 inline void Item::Release(void *pool) {
     if (block->Live()) {
         block->Free();
@@ -37,7 +37,7 @@ inline void Item::Release(void *pool) {
 }
 extern "C" void fn_800b9a3c(ItemList *o, void *arg, f32 dt) {
     for (int i = 0; i < o->count; i++) {
-        if (!fn_800bc18c(o->item[i], arg, dt)) {
+        if (!FUN_800bc18c(o->item[i], arg, dt)) {
             o->count--;
             o->item[i]->Release(o->pool);
             if (o->count != i) {

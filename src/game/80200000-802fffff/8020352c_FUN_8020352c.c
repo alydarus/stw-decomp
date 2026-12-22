@@ -2,14 +2,27 @@
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
 #include "match/C/ctx_C.h"
-void fn_8020352c(char *arg0, const char *arg1, const char *arg2, char *arg3) {
-    M2C_FIELD(arg3, f32 *, 0x28) = (f32) M2C_CFIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg3, f32 *, 0x2C) = (f32) M2C_CFIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg3, f32 *, 0x30) = (f32) M2C_CFIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg3, f32 *, 0x34) = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg3, f32 *, 0x38) = (f32) M2C_CFIELD(arg2, f32 *, 0);
-    M2C_FIELD(arg3, f32 *, 0x3C) = (f32) M2C_CFIELD(arg2, f32 *, 4);
-    M2C_FIELD(arg3, f32 *, 0x40) = (f32) M2C_CFIELD(arg2, f32 *, 8);
-    M2C_FIELD(arg3, f32 *, 0x44) = (f32) M2C_CFIELD(arg2, f32 *, 0xC);
-    ((BF8 *)((char *)(arg3) + 0x50))->b1 = 0;
+typedef struct S8020352c {
+    char p0[0x28];
+    f32 x28;
+    f32 x2c;
+    f32 x30;
+    f32 x34;
+    f32 x38;
+    f32 x3c;
+    f32 x40;
+    f32 x44;
+    char p48[0x8];
+    BF8 x50;
+} S8020352c;
+void fn_8020352c(char *arg0, const char *arg1, const char *arg2, S8020352c *arg3) {
+    arg3->x28 = (f32) M2C_CFIELD(arg1, f32 *, 0);
+    arg3->x2c = (f32) M2C_CFIELD(arg1, f32 *, 4);
+    arg3->x30 = (f32) M2C_CFIELD(arg1, f32 *, 8);
+    arg3->x34 = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
+    arg3->x38 = (f32) M2C_CFIELD(arg2, f32 *, 0);
+    arg3->x3c = (f32) M2C_CFIELD(arg2, f32 *, 4);
+    arg3->x40 = (f32) M2C_CFIELD(arg2, f32 *, 8);
+    arg3->x44 = (f32) M2C_CFIELD(arg2, f32 *, 0xC);
+    arg3->x50.b1 = 0;
 }

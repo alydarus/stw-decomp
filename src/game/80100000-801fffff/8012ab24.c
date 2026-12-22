@@ -1,4 +1,6 @@
 /* 8012ab24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ab24 */
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 /* Target change: drops the old target when t is 0, else copies the position of t and locks on when the distance test passes.
    The old target's own target is read through getTarget: the DOL keeps it as a variable (r4, 0x8012ac78). The offset is a 4-float vector filled by 3-float helpers:
@@ -30,12 +32,12 @@ typedef struct P {
     u32 x434;
     struct P *x438; char p43c[0x520 - 0x43c]; Z *x520;
 } P;
-typedef struct B { char p0[0x11c]; int x11c; } B;
+typedef struct B { char p0[0x11c]; int melee_flag; } B;
 typedef struct O {
     char p0[0x24];
     P *x24;
-    B *x28;
-    P *x2c;
+    B *control;
+    P *host;
     P *x30;
     char p34[4];
     f32 x38;
@@ -75,29 +77,29 @@ static inline void Unlink(O *o, P *p) {
 u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
     if (t == 0) {
         P *p;
-        p = o->x2c;
+        p = o->host;
         if (p == 0) goto fail;
         Unlink(o, p);
         if (o->f20) {
             o->f40 = 1;
             o->f20 = 0;
         }
-        if (o->x2c) {
+        if (o->host) {
             P *q;
-            fn_800a1580(&o->x2c->x310, o->x24);
-            q = o->x2c;
+            fn_800a1580(&o->host->x310, o->x24);
+            q = o->host;
             if (q->x434 > (u32)o->x24->x310->b74) q->x434 = q->x434 - o->x24->x310->b74;
             else q->x434 = 0;
             q->g80 = q->x434 >= q->x310->b73;
             q->g40 = q->x434 >= q->x310->b73 * 2;
             o->f02 = 1;
             o->x38 = sda2_m6298;
-            if (getTarget(o->x2c) == o->x24) o->x2c->x438 = 0;
+            if (getTarget(o->host) == o->x24) o->host->x438 = 0;
         }
         o->f80 = 1;
-        o->x30 = o->x2c;
+        o->x30 = o->host;
         o->x40 = 1;
-        o->x2c = 0;
+        o->host = 0;
         goto fail;
     } else {
         f32 x;
@@ -111,31 +113,31 @@ u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
         o->x58 = y;
         o->x5c = z;
         o->x60 = w; /* ORIGINAL READS UNSET VALUE: w is never set, stfs f3 at 0x8012accc (fix for PC port) */
-        if (o->x2c == t) goto fail;
-        if (o->x2c && t == sda_m7708 && fn_8004a5fc(o->x2c, o->x24)) {
+        if (o->host == t) goto fail;
+        if (o->host && t == sda_m7708 && fn_8004a5fc(o->host, o->x24)) {
             P *p;
-            p = o->x2c;
+            p = o->host;
             o->x88 = p;
             if (p) o->x8c = p->h6;
             o->x7c = sda2_m6298;
         }
-        if (a6 || !o->x2c || t == sda_m7708) {
+        if (a6 || !o->host || t == sda_m7708) {
             V4 d;
             f32 dist;
             sub((V3 *)&d, &o->x24->pos, &t->pos);
             dist = flatSq((V3 *)&d);
-            if (t == o->x2c) goto fail;
+            if (t == o->host) goto fail;
             if (fn_8012b22c(o, t, a5, a7, dist)) {
                 fn_80125968(o, t, a5, dist);
                 o->xb8 = 0;
                 return 1;
             }
-        } else if ((f32)o->xb8 > sda2_m6290 * sda_m8000 && o->x28->x11c != 1 && !(o->x24->x30c >> 6 & 1)) {
+        } else if ((f32)o->xb8 > sda2_m6290 * sda_m8000 && o->control->melee_flag != 1 && !(o->x24->x30c >> 6 & 1)) {
             V4 d;
             f32 dist;
             sub((V3 *)&d, &o->x24->pos, &t->pos);
             dist = flatSq((V3 *)&d);
-            if (t == o->x2c) goto fail;
+            if (t == o->host) goto fail;
             if (fn_8012b22c(o, t, a5, a7, dist)) {
                 fn_80125968(o, t, a5, dist);
                 o->xb8 = 0;

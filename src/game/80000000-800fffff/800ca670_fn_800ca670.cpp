@@ -2,7 +2,7 @@
 /* Bar update: while the fade byte x14c is non-zero it steps it down by 2 and writes the colour of pool slot x4 + 3 from the
    style x14d (cases 1..6, default; channels x14c << 1 or x14c + 0x80, alpha 0x80); then moves the current value x14 towards
    the target x18 by the step x3c, writes the two vertices of the bar into slots x4 + 2 and the next one, and, when the text
-   handle x148 is -1, draws the label x45 with size x30 and alpha 128 * the fade +0x1c60 (fn_80077eb8).
+   handle x148 is -1, draws the label x45 with size x30 and alpha 128 * the fade +0x1c60 (FUN_80077eb8).
    Evidence for the grey-area calls:
    - slot split: q = n >> 4 is the block number, used for the block pointer and for n -= q * 16, as the Xbox computes it
      once and uses it for both (0x18a148..0x18a158 and 0x18a316..0x18a326).
@@ -37,7 +37,7 @@ extern "C" {
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
 extern Gm *D_8047877c;
-int fn_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
+int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 void fn_800ca670(O *o);
 }
 void fn_800ca670(O *o) {
@@ -95,6 +95,6 @@ void fn_800ca670(O *o) {
         sz = o->x30;
         C4 col = { 0x80, 0x80, 0x80, 0 };
         col.a = 128.0f * D_8047877c->x1c60;
-        o->x148 = fn_80077eb8(D_80361bf8.xc, o->x45, &t, &sz, &col, 2, 2, 14.0f, 0.0f);
+        o->x148 = FUN_80077eb8(D_80361bf8.xc, o->x45, &t, &sz, &col, 2, 2, 14.0f, 0.0f);
     }
 }

@@ -1,21 +1,22 @@
 /* FUN_8021c3d0 @ 8021c3d0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor */
 #include "match/ctx.h"
-void fn_8021c774(int);
-void fn_802c2f6c(int, int);
-void fn_80268d78(int);
+#include "match/ptrpool.h"
+void fn_8021c774(void *);
+void fn_802c2f6c(void *, void *);   /* __destroy_new_array */
+void fn_80268d78(void *);           /* heap free */
 void fn_8021ce48(void);
-void fn_8021c3d0(char *p) {
+void fn_8021c3d0(PtrPool *p) {
     int i;
-    for (i = 0; i < *(int *)(p + 4); i++) {
-        fn_8021c774(((int *)*(char **)(p + 0xc))[i]);
+    for (i = 0; i < p->count; i++) {
+        fn_8021c774(p->items[i]);
     }
-    *(int *)(p + 4) = 0;
-    if (*(u32 *)(p + 8) != 0) {
-        fn_802c2f6c(*(u32 *)(p + 8), (int)fn_8021ce48);
-        *(int *)(p + 8) = 0;
+    p->count = 0;
+    if (p->blocks != NULL) {
+        fn_802c2f6c(p->blocks, fn_8021ce48);
+        p->blocks = NULL;
     }
-    if (*(u32 *)(p + 0xc) != 0) {
-        fn_80268d78(*(u32 *)(p + 0xc));
-        *(int *)(p + 0xc) = 0;
+    if (p->items != NULL) {
+        fn_80268d78(p->items);
+        p->items = NULL;
     }
 }

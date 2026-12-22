@@ -45,8 +45,8 @@ extern char D_803d6c24[];
 extern Tm D_80360434;
 extern Grid *sda_m7538;
 double fn_802d1ea0(double, double);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 unsigned char fn_8005f108(Grid *, float, V4 *, V4 *, Hit *, int, int);
 void fn_801f8534(V4 *out, S *, V4 *p, V4 *q, Unit **hit);
 void fn_802014dc(void *, V4 *, V4 *, V4 *);
@@ -66,8 +66,8 @@ inline float Wrap(float a) { return a - 6.2831855f * (float)Round(a / 6.2831855f
 
 inline void RotY(V4 &v, float a) {
     float ox = v.x;
-    float s = (float)fn_802d17a8(a);
-    float c = (float)fn_802d1d10(a);
+    float s = (float)cos(a);
+    float c = (float)sin(a);
     v.x = v.x * s + v.z * c;
     v.z = ox * -c + v.z * s;
 }

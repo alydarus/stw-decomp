@@ -1,5 +1,6 @@
 /* 80135100 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80135100 */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 #include "match/ctx.h"
@@ -19,9 +20,9 @@ typedef unsigned char u8;
 typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct E {
-    char p0[0x14]; V4 pos; char p24[0x233 - 0x24]; F8 x233; F8 x234; F8 x235; char p236[0x23a - 0x236]; F8 x23a;
+    char p0[0x14]; V4 pos; char p24[0x233 - 0x24]; F8 flags233; F8 flags234; F8 flags235; char p236[0x23a - 0x236]; F8 flags23a;
     char p23b[0x24c - 0x23b]; F8 x24c; F8 x24d; char p24e[0x254 - 0x24e]; int x254;
-    char p258[0x2e4 - 0x258]; V4 x2e4; char p2f4[0x308 - 0x2f4]; F8 x308; char p309[3]; F8 x30c;
+    char p258[0x2e4 - 0x258]; V4 steer; char p2f4[0x308 - 0x2f4]; F8 flags308; char p309[3]; F8 state30c;
     char p30d[0x450 - 0x30d]; char x450[0x4fb - 0x450]; u8 x4fb; char p4fc[0x564 - 0x4fc]; void *x564; char p568[4]; F8 x56c;
     char p56d[0x5d1 - 0x56d]; F8 x5d1;
 } E;
@@ -44,11 +45,11 @@ void fn_80135100(O *o);
 }
 
 static inline void Goal(E *e, V4 *p) {
-    e->x2e4.x = p->x;
-    e->x2e4.y = p->y;
-    e->x2e4.z = p->z;
-    e->x2e4.w = p->w;
-    e->x308.a2 = 1;
+    e->steer.x = p->x;
+    e->steer.y = p->y;
+    e->steer.z = p->z;
+    e->steer.w = p->w;
+    e->flags308.a2 = 1;
 }
 static inline u8 Dead(E *e) {
     u8 b = 0;
@@ -57,10 +58,10 @@ static inline u8 Dead(E *e) {
 }
 static inline u8 Act(E *e) {
     u8 b = 0;
-    if (e->x235.a2 || e->x235.a3) b = 1;
+    if (e->flags235.a2 || e->flags235.a3) b = 1;
     return b;
 }
-static inline bool Is234(E *t) { bool b = t->x234.a0; return b; }
+static inline bool Is234(E *t) { bool b = t->flags234.a0; return b; }
 static inline bool HasT(E *t) {
     bool b = 0;
     if (t->x564 && !t->x56c.a2) b = 1;
@@ -104,11 +105,11 @@ static inline void Retarget(O *o) {
     o->x66.a3 = 0;
     o->x66.a2 = 0;
     t = o->x50;
-    if (t && t->x23a.a3) {
+    if (t && t->flags23a.a3) {
         o->x66.a2 = 1;
         fn_80127174(o->x2c);
     } else {
-        if (t && t->x234.a0) {
+        if (t && t->flags234.a0) {
             if (!HasT(t) && !t->x5d1.a2) {
                 o->x66.a3 = 1;
                 return;
@@ -156,10 +157,10 @@ void fn_80135100(O *o) {
     bool r;
     bool b5;
     bool b7;
-    o->x24->x308.a4 = 0;
+    o->x24->flags308.a4 = 0;
     e = o->x24;
     if (!Dead(e) && e->x254 != 0x11) {
-        if (e->x235.a2) fn_80134ec8(o);
+        if (e->flags235.a2) fn_80134ec8(o);
         return;
     }
     t = o->x50;
@@ -190,7 +191,7 @@ void fn_80135100(O *o) {
     b7 = Cant(o);
     t = o->x50;
     if (!Busy(o) || o->x66.a3) {
-        if (b7 || t->x233.a1) r = 0;
+        if (b7 || t->flags233.a1) r = 0;
         if ((o->x58 || o->x66.a3) && r) {
             Retarget(o);
             o->x58 = 0;
@@ -198,8 +199,8 @@ void fn_80135100(O *o) {
     }
     b5 = Can2(o, r, b7);
     {
-        if (fn_800ecdbc(0.5f * o->x70, &sda_m7030, o->x24, &o->x40, o->x78 == 1, o->x50, 0.01f, b5 && !o->x50->x23a.a3) == 2) {
-            if (o->x50->x23a.a3) o->x66.a2 = 1;
+        if (fn_800ecdbc(0.5f * o->x70, &sda_m7030, o->x24, &o->x40, o->x78 == 1, o->x50, 0.01f, b5 && !o->x50->flags23a.a3) == 2) {
+            if (o->x50->flags23a.a3) o->x66.a2 = 1;
             else if (b7) o->x66.a3 = 1;
         }
     }
@@ -208,7 +209,7 @@ void fn_80135100(O *o) {
     } else {
         e = o->x24;
         if (Act(e)) {
-            if (!o->x24->x235.a2 || !fn_80134ec8(o)) {
+            if (!o->x24->flags235.a2 || !fn_80134ec8(o)) {
                 fn_80136654(o);
                 if (d > 4.0f) Retarget(o);
                 o->x65.a0 = 1;
@@ -232,7 +233,7 @@ void fn_80135100(O *o) {
         o->x66.a0 = 1;
     }
     e = o->x24;
-    if (!Dead(e) && e->x30c.a4) {
+    if (!Dead(e) && e->state30c.a4) {
         if (e->x254 == 0x11) Goal(e, &o->x30);
     } else {
         float dx, dz;
@@ -249,11 +250,11 @@ void fn_80135100(O *o) {
         o->x65.a3 = o->x7c <= o->x70 * o->x70;
         if (o->x65.a3 && o->x28->xfc->x24c.a2) {
             q = 1;
-        } else if (!Busy(o) && (o->x28->xfc->x24c.a2 || o->x24->x30c.a7)) {
+        } else if (!Busy(o) && (o->x28->xfc->x24c.a2 || o->x24->state30c.a7)) {
             q = !fn_80135ffc(o, o->x65.a3);
         } else {
             e = o->x24;
-            if (e->x30c.a4 && !Busy(o)) {
+            if (e->state30c.a4 && !Busy(o)) {
                 Goal(e, &o->x30);
             }
         }

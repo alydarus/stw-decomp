@@ -1,7 +1,11 @@
 /* FUN_8022af08 @ 8022af08  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8022af08 {
+    char p0[0x8c];
+    s32 x8c;
+} S8022af08;
 M2C_UNK fn_80061350(s32);
 
-void fn_8022af08(char *arg0) {
-    fn_80061350(M2C_FIELD(arg0, s32 *, 0x8C));
+void fn_8022af08(S8022af08 *arg0) {
+    fn_80061350(arg0->x8c);
 }

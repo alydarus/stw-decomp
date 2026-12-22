@@ -28,12 +28,12 @@ extern Tab D_80358f58;
 extern G_80448bc0 D_80448bc0;
 extern Game *sda_m7708;
 extern Mgr *D_804792c0;
-extern "C" u8 FUN_80066998(Obj *o);
+extern "C" u8 fn_80066998(Obj *o);
 extern "C" void FUN_801e84cc(Obj *o);
-extern "C" int FUN_8027f0b0(Snd *s, f32 vol, int n, Chr *c);
+extern "C" int fn_8027f0b0(Snd *s, f32 vol, int n, Chr *c);
 
 extern "C" void fn_801e8e50(Obj *o) {
-    if (FUN_80066998(o) && !o->x34.f80) {
+    if (fn_80066998(o) && !o->x34.f80) {
         o->x34.f04 = sda_m7708->x254 == 0xbb;
         D_80448bc0.x753.f40 = o->x34.f04;
         FUN_801e84cc(o);
@@ -46,6 +46,6 @@ extern "C" void fn_801e8e50(Obj *o) {
                 break;
             }
         }
-        if (c && o->x24 == -1) o->x24 = FUN_8027f0b0(&D_804792c0->x168, -1.0f, 1, c);
+        if (c && o->x24 == -1) o->x24 = fn_8027f0b0(&D_804792c0->x168, -1.0f, 1, c);
     }
 }

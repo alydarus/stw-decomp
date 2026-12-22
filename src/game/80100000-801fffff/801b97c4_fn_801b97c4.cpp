@@ -1,45 +1,26 @@
-/* fn_801b97c4 @ 801b97c4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile-steered match); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+/* fn_801b97c4 @ 801b97c4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile-steered match)
  * GC 801b97d8 tests the first count; 801b97fc reloads it after the table lookup.
  * 80062af8 returns the indexed word. 8023de38/44 walks the second argument in 0x48-byte steps.
- * The caller at 801b93d4 dispatches to five address-named members in order. Reviewed by GPT-6.2 Astra.
- * GC 801bbbdc constructs the SpritePools (layout in 801bb320) at the offsets used here.
- * 8023de0c consumes used sprites of 0x48 bytes each.
- * 801bf6a0 uses the same table at 80359ce0 + 0x18. 800808b8 reads the key passed via 8023de0c.
- * GC 800624f4 initializes 0x52 entries. 80062af8 loads a word used as a Key pointer by 800808b8. */
+ * The caller at 801b93d4 dispatches to five address-named members in order. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 
-struct Sprite;
-struct SpritePool {
-    u32 count;
-    int kind;
-    u32 used;
-    Sprite *sprites;
-};
+typedef struct Burst { int x0; int kind; u32 count; char *entries; } Burst;
+typedef struct Shot { Burst x0; char p10[0x30 - 0x10]; Burst x30; } Shot;
 
-struct Shot {
-    SpritePool pool;
-    char p10[0x30 - 0x10];
-    SpritePool extra;
-};
+extern char D_80359ce0[];
+extern "C" int fn_80062af0(char *table, int i);
+extern "C" void fn_8023de0c(int fx, char *entries, u32 count);
 
-struct Key { int value, list; };
-struct Tab { char p0[0xc]; Key *e[0x52]; };
-struct Owner { char p0[0x18]; Tab tab; };
-
-extern Owner D_80359ce0;
-extern "C" Key *Table_get_word(Tab *table, int i);
-extern "C" void FUN_8023de0c(const Key *key, Sprite *sprites, u32 count);
-
-static inline void burst_play(SpritePool *pool)
+static inline void burst_play(Burst *b)
 {
-    if (pool->used) {
-        Key *key = Table_get_word(&D_80359ce0.tab, pool->kind);
-        FUN_8023de0c(key, pool->sprites, pool->used);
+    if (b->count) {
+        int fx = fn_80062af0(D_80359ce0 + 0x18, b->kind);
+        fn_8023de0c(fx, b->entries, b->count);
     }
 }
 
 extern "C" void fn_801b97c4(Shot *s)
 {
-    burst_play(&s->pool);
-    burst_play(&s->extra);
+    burst_play(&s->x0);
+    burst_play(&s->x30);
 }
