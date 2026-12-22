@@ -39,9 +39,15 @@ extern char D_8033E328[];
 extern char D_80361bf8[];
 int fn_8006af5c(char *, int);
 int fn_8007675c(char *, int, int);
-C_801f5344 *fn_802720f8(char *self, char **argp) {
-    char *s = *argp;
-    int v = fn_8006af5c(self, *(int *)(s + 0x3c));
-    C_801f5344 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_801f5344(fn_8007675c(D_80361bf8, *(int *)(self + 0x3c) + *(int *)(s + 0x44), v));
+typedef struct S802720f8 {
+    char p0[0x3c];
+    int  x3c;
+    char p40[0x4];
+    int  x44;
+} S802720f8;
+extern "C" C_801f5344 *fn_802720f8(char *self, S802720f8 **argp) {
+    S802720f8 *s = *argp;
+    int v = fn_8006af5c(self, s->x3c);
+    C_801f5344 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_801f5344(fn_8007675c(D_80361bf8, *(int *)(self + 0x3c) + s->x44, v));
     return o;
 }

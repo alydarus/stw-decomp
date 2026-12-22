@@ -38,8 +38,8 @@ struct Hd {
     void hide(u32 i) { at(i)->xc = -1; }
 };
 extern "C" const C4 D_802f60a8[];
-extern "C" double fn_802d1d10(double);
-extern "C" double fn_802d17a8(double);
+extern "C" double sin(double);
+extern "C" double cos(double);
 struct O {
     Hd *x0; u32 x4; s16 x8, xa; u32 xc; u32 x10; f32 x14, x18, x1c; int x20;
     /* block and slot of vertex i of this widget */
@@ -78,8 +78,8 @@ void O::fn_800c52c4() {
     { Hd *h; u32 k, q, w; AT(2) w = x10 >> 1; h->size(k, w, w); }
     { Hd *h; u32 k, q; AT(6) h->uv(k, *t); h->size(k, x10, x10); }
     ang = wrap(3.1415927f * (2.0f * (0.125f + x18 / x1c)));
-    s = x14 * (f32)fn_802d1d10(ang);
-    c = x14 * (f32)fn_802d17a8(ang);
+    s = x14 * (f32)sin(ang);
+    c = x14 * (f32)cos(ang);
     half = ((f32)xc - 1.0f) / 2.0f;
     if (x18 < x1c / 4.0f) {
         x = (f32)x8 - c; y = (f32)xa - s;

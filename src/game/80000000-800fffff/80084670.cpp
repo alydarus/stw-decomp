@@ -60,8 +60,8 @@ void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
 char *fn_80268b30(u32, char *, const char *, int, int);
-void fn_80295c70(void *, u32);
-void fn_80296ab0(const char *, int, const char *, ...);
+void DCFlushRange(void *, u32);
+void OSPanic(const char *, int, const char *, ...);
 }
 extern char D_803115f0[];
 extern char D_80318248[];
@@ -101,9 +101,9 @@ extern "C" void fn_80084670(O *o, const char *name) {
     fn_80007fb4(&tmp, -1);
     o->x0 = (H *)fn_80268b30((((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f, D_80318248, "gc_texture_file.cpp", 0x98, 0x20);
     ((F *)fb)->Read(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
-    fn_80295c70(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
+    DCFlushRange(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
     h = o->x0;
-    if (h->x0 != 0x20af30) fn_80296ab0("gc_texture_file.cpp", 0x52, "invalid version number for texture palette");
+    if (h->x0 != 0x20af30) OSPanic("gc_texture_file.cpp", 0x52, "invalid version number for texture palette");
     h->x8 = (P *)((u32)h->x8 + (u32)h);
     fix(h);
     fn_8000ba74((F *)fb, -1);

@@ -1,11 +1,11 @@
 /* fn_800c9608 @ 800c9608  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): Claude Opus 5.5; shape of the Xbox function 0x189b60)
  * HUD label: when the text handle x18 is -1, draws "00:00" (string pool D_802f6288 + 0x1e6, the same pool form as the
  * clock 800c911c) at the screen origin D_8038d1b4 +0x14/+0x16 offset by (-50, +35), size 100 x 20, red (0x80, 0, 0)
- * with alpha 128 * the global fade +0x1c60, through fn_80077eb8, and keeps the handle.
+ * with alpha 128 * the global fade +0x1c60, through FUN_80077eb8, and keeps the handle.
  * Evidence:
  *  - The Xbox builds the position with the V4 constructor of three floats (0x1ad190, w not written) and the colour
  *    bytes 0x80, 0, 0 before the alpha product; the colour setter is the C4::set of the clock 800c911c.
- *  - fn_80077eb8 has no published source; prototype as in 800c911c (third argument a V4 address).
+ *  - FUN_80077eb8 has no published source; prototype as in 800c911c (third argument a V4 address).
  * ORIGINAL READS UNSET VALUE: 800c96f4 passes pos at sp+0x14 with w at sp+0x20 unset; 800780bc reads it. */
 #include "match/ctx.h"
 struct V4 {
@@ -24,7 +24,7 @@ extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
 extern char D_802f6288[];
 extern Gm *D_8047877c;
-int fn_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
+int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 void fn_800c9608(O *o);
 }
 void fn_800c9608(O *o) {
@@ -33,6 +33,6 @@ void fn_800c9608(O *o) {
         S2 sz = { 100, 20 };
         C4 col;
         col.set(0x80, 0, 0, D_8047877c->x1c60);
-        o->x18 = fn_80077eb8(D_80361bf8.xc, D_802f6288 + 0x1e6, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+        o->x18 = FUN_80077eb8(D_80361bf8.xc, D_802f6288 + 0x1e6, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
     }
 }

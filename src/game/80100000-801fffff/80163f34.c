@@ -1,4 +1,5 @@
 /* 80163f34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80163f34 */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -14,7 +15,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct U { char p0[0x233]; B8 x233; char p234[0x23a - 0x234]; B8 x23a; } U;
+typedef struct U { char p0[0x233]; B8 flags233; char p234[0x23a - 0x234]; B8 flags23a; } U;
 typedef struct T { u8 x0; char p1[7]; struct Ring r; char pe0[0xfc - 0xe0]; U *xfc; char p100[0x118 - 0x100]; f32 x118; int x11c; int x120; f32 x124; } T;
 extern float D_80360434[];
 extern void fn_8016419c(T *);
@@ -27,7 +28,7 @@ static inline void upd(T *t) {
     struct Ring *r_;
     s8 c;
     r_ = &t->r;
-    *(u32 *)((char *)t + 0xd0) = 0;
+    t->r.pending = 0;
     for (c = 0; c < 10; c++) {
         e = &r_->slot[c];
 
@@ -44,14 +45,14 @@ static inline void upd(T *t) {
 int fn_80163f34(T *t) {
     struct Ring *r_;
     s8 n;
-    if (t->x0 != 1 || t->xfc->x23a.b1 || t->xfc->x233.b0) {
+    if (t->x0 != 1 || t->xfc->flags23a.b1 || t->xfc->flags233.b0) {
         fn_8016419c(t);
         t->x0 = 0;
         return 0;
     }
     upd(t);
     *(u32 *)((char *)t + 0xd4) = 0x2000;
-    n = (*(u32 *)((char *)t + 0xd0) & 0x2000) ? t->r.live : 0;
+    n = (t->r.pending & 0x2000) ? t->r.live : 0;
     if (n) fn_80164288(t);
     if (t->x120 != t->x11c) {
         struct Slot *s;

@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; } B8;
 typedef struct E { char p0[0x14]; float x14[1]; float x18; char p1c[0x236 - 0x1c - 4 + 4]; B8 f236; char p237[4]; B8 f23b; } E;
-typedef struct O { char p0[0x14]; float v14[1]; float x18; char p1c[0x570 - 0x1c]; E **x570; int p574; float *x578; int x57c; int x580; } O;
+typedef struct O { char p0[0x14]; float v14[1]; float x18; char p1c[0x570 - 0x1c]; E **x570; int p574; float *x578; int x57c; int x580; char p584[0x5a0 - 0x584]; float x5a0; } O;
 extern char D_80358f58[];
 extern float fn_80012ad0(float *);
 extern void fn_8005db14(char *, O *, E *, float *, float *, float *);
@@ -24,7 +24,7 @@ void fn(int a, O *o) {
         }
         if (e->f236.b2) {
             d = o->x18 - e->x18;
-            if (!(fn_80012ad0(&d) > sda2_m5c68 + *(float *)((char *)o + 0x5a0)))
+            if (!(fn_80012ad0(&d) > sda2_m5c68 + o->x5a0))
                 fn_8005db14(D_80358f58, o, e, &f, o->v14, e->x14);
         }
     }

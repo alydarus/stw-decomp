@@ -1,24 +1,39 @@
 /* FUN_8028f1e0 @ 8028f1e0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Lets go of the current cutscene D_804575a0 (the reverse of 8028f0ac, which stores it): 801efc14, clears it, undoes the
+   world step of its +0x20 (8005b39c) and the player's (80043d1c on World +8, as in 8028f3f0); when 8028f268 says the
+   cutscene had its byte +0x30 and word +0x2c set, 8028f3f0 runs. Then 800dfb2c and 800bdd98. */
 #include "match/ctx.h"
-extern s32 sda13_m7504;
-extern char D_80358F58[];
-extern char D_8038D9E0[];
-M2C_UNK fn_80043d1c(s32);
-M2C_UNK fn_8005b39c(M2C_UNK, s32);
-M2C_UNK fn_800bdd98(s32);
-M2C_UNK fn_800dfb2c(M2C_UNK);
-M2C_UNK fn_801efc14();
-u8 fn_8028f268(s32 *, char *);
-M2C_UNK fn_8028f3f0(s32 *);
 
-void fn_8028f1e0(s32 *arg0, char *arg1) {
+typedef struct Cutscene {
+    u8 p0[0x20];
+    u32 x20;
+} Cutscene;
+typedef struct CurrentCutscene {
+    Cutscene *cutscene;
+} CurrentCutscene;
+typedef struct World {
+    u8 p0[8];
+    void *player;
+} World;
+extern void *sda13_m7504;
+extern World D_80358F58;
+extern char D_8038D9E0[];
+void fn_80043d1c(void *);
+void fn_8005b39c(World *, u32);
+void fn_800bdd98(void *);
+void fn_800dfb2c(void *);
+void fn_801efc14(void);
+u8 fn_8028f268(CurrentCutscene *, Cutscene *);
+void fn_8028f3f0(CurrentCutscene *);
+
+void fn_8028f1e0(CurrentCutscene *c, Cutscene *t) {
     fn_801efc14();
-    *arg0 = 0;
-    fn_8005b39c(((s32)D_80358F58), M2C_FIELD(arg1, s32 *, 0x20));
-    fn_80043d1c((*(s32 *)(D_80358F58 + 8)));
-    if (fn_8028f268(arg0, arg1) != 0) {
-        fn_8028f3f0(arg0);
+    c->cutscene = NULL;
+    fn_8005b39c(&D_80358F58, t->x20);
+    fn_80043d1c(D_80358F58.player);
+    if (fn_8028f268(c, t) != 0) {
+        fn_8028f3f0(c);
     }
-    fn_800dfb2c(((s32)D_8038D9E0));
+    fn_800dfb2c(D_8038D9E0);
     fn_800bdd98(sda13_m7504);
 }

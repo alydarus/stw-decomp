@@ -1,8 +1,12 @@
 /* Ent_TYPE_64_OnEnable @ 8022a20c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8022a20c {
+    char p0[0x15];
+    s8 enabled;    /* passed to Entity_set_enabled (80066724) by 8022a138 */
+} S8022a20c;
 M2C_UNK fn_8022a284();
 
-void fn_8022a20c(char *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x15) = 1;
+void fn_8022a20c(S8022a20c *arg0) {
+    arg0->enabled = 1;
     fn_8022a284();
 }
