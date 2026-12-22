@@ -25,7 +25,7 @@ extern u32 sda_m68a8;
 extern float sda_m8000;
 extern char sda_m6630;
 extern int fn_802060e0(void *);
-extern int fn_802c3318(float);
+extern int __cvt_fp2unsigned(float);
 extern u8 fn_8015b128(int);
 extern u8 fn_8015b440(int);
 extern void fn_8015e46c(A *, int, int);
@@ -47,7 +47,7 @@ static inline void act(const A *o, const A *e) {
     u8 b;
     if (e) {
         b = e->x232;
-        sda_m68a8 = fn_802c3318(sda_m8000);
+        sda_m68a8 = __cvt_fp2unsigned(sda_m8000);
         if (!fn_8015b128(3) && !fn_8015b440(3)) {
             if (D_8038ca98[b] & (1 << sda_m7708->x232)) {
                 if (!(D_8038ca98[b] & (1 << o->x232))) fn_8015e46c((A *)e, 7, -1);

@@ -1,67 +1,46 @@
 /* FUN_8028cc0c @ 8028cc0c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Stop of entity type 66 (8028c3ac calls it as Stop): the base step 800668a0, 800cdef4 on the object at
+   sda13_m7504+0x1ac8 with the word +0x28 (mode 3), then each of the ten target entities (looked up by id in the list at
+   8035b330, 8006a218) is disabled with SetEnabled 80066724. */
 #include "match/ctx.h"
-extern s32 sda13_m7504;
-extern char D_8035B330[];
-s32 fn_80066724(M2C_UNK, s32);
-s32 fn_800668a0(s32);
-s32 fn_8006a218(M2C_UNK, s32);
-s32 fn_800cdef4(s32, M2C_UNK, s32);
-void fn_8028cc0c(s32 arg0) {
-    u32 temp_r4;
-    u32 temp_r4_10;
-    u32 temp_r4_11;
-    u32 temp_r4_2;
-    u32 temp_r4_3;
-    u32 temp_r4_4;
-    u32 temp_r4_5;
-    u32 temp_r4_6;
-    u32 temp_r4_7;
-    u32 temp_r4_8;
-    u32 temp_r4_9;
 
-    fn_800668a0(arg0);
-    temp_r4 = M2C_FIELD(arg0, u32 *, 0x28);
-    if (temp_r4 != 0U) {
-        fn_800cdef4(sda13_m7504 + 0x1AC8, (s32) temp_r4, 3);
-    }
-    temp_r4_2 = M2C_FIELD(arg0, u32 *, 0x3C);
-    if (temp_r4_2 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_2), 0);
-    }
-    temp_r4_3 = M2C_FIELD(arg0, u32 *, 0x40);
-    if (temp_r4_3 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_3), 0);
-    }
-    temp_r4_4 = M2C_FIELD(arg0, u32 *, 0x44);
-    if (temp_r4_4 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_4), 0);
-    }
-    temp_r4_5 = M2C_FIELD(arg0, u32 *, 0x48);
-    if (temp_r4_5 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_5), 0);
-    }
-    temp_r4_6 = M2C_FIELD(arg0, u32 *, 0x4C);
-    if (temp_r4_6 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_6), 0);
-    }
-    temp_r4_7 = M2C_FIELD(arg0, u32 *, 0x50);
-    if (temp_r4_7 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_7), 0);
-    }
-    temp_r4_8 = M2C_FIELD(arg0, u32 *, 0x54);
-    if (temp_r4_8 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_8), 0);
-    }
-    temp_r4_9 = M2C_FIELD(arg0, u32 *, 0x58);
-    if (temp_r4_9 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_9), 0);
-    }
-    temp_r4_10 = M2C_FIELD(arg0, u32 *, 0x5C);
-    if (temp_r4_10 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_10), 0);
-    }
-    temp_r4_11 = M2C_FIELD(arg0, u32 *, 0x60);
-    if (temp_r4_11 != 0U) {
-        fn_80066724(fn_8006a218(((s32)D_8035B330), (s32) temp_r4_11), 0);
-    }
+/* Entity type 66 (vtable 8033fc90): field names as in its Trigger 8028c3ac and Save 8028cdf8 (state, triggersNeeded,
+   triggers); script +0x38 as in 8002f6f4 (fn_8018383c fills it from a name); ten entity ids +0x3c..+0x60. */
+typedef struct Script Script;
+typedef struct Entity_8033FC90 {
+    u8 p0[0x20];
+    void *x20;
+    int x24;
+    u32 x28;
+    int x2c;
+    u8 state;
+    u8 x31;
+    u8 triggersNeeded;
+    u8 triggers;
+    u8 x34;
+    u8 x35;
+    u8 p36[2];
+    Script *script;
+    u32 targets[10];
+} Entity_8033FC90;
+extern char *sda13_m7504;
+extern char D_8035B330[];
+void fn_80066724(void *, int);
+void fn_800668a0(Entity_8033FC90 *);
+void *fn_8006a218(void *, u32);
+void fn_800cdef4(void *, u32, int);
+
+void fn_8028cc0c(Entity_8033FC90 *e) {
+    fn_800668a0(e);
+    if (e->x28 != 0) fn_800cdef4(sda13_m7504 + 0x1AC8, e->x28, 3);
+    if (e->targets[0] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[0]), 0);
+    if (e->targets[1] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[1]), 0);
+    if (e->targets[2] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[2]), 0);
+    if (e->targets[3] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[3]), 0);
+    if (e->targets[4] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[4]), 0);
+    if (e->targets[5] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[5]), 0);
+    if (e->targets[6] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[6]), 0);
+    if (e->targets[7] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[7]), 0);
+    if (e->targets[8] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[8]), 0);
+    if (e->targets[9] != 0) fn_80066724(fn_8006a218(D_8035B330, e->targets[9]), 0);
 }

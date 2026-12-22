@@ -7,7 +7,7 @@
  * The hydra test is the six equality tests of the Xbox build in its order (0xa55a0..0xa55c4: 1, 0x43, 0x45, 0x44,
  * 0x26, 0x27), with the CharacterType names of include/game_enums.h; MWCC folds the middle three into the single
  * unsigned compare of the DOL (80044358..60).
- * Callees as in data/signatures_800.csv (fn_8005a91c takes an unsigned second argument; FUN_8008c868 two pointers);
+ * Callees as in data/signatures_800.csv (fn_8005a91c takes an unsigned second argument; fn_8008c868 two pointers);
  * reg_char_add (80161df4) receives the list at 803c1b50 and the character.
  * GC 800e8c04 and 8003c254 read Tm+0xa8, the pointer at Character+0x188; 8005a940/44 write both words at +0x5f4. Tm::set stores its handle at +0xdc in 8003c278 and loads Anim+0x61c in 8003c298.
  * GC 8008e904..18 clears ten animation slots then sets the byte at +0x28; 80091310/1c stores 4 in that byte. */
@@ -64,7 +64,7 @@ extern T98 D_803a314c[];
 void reg_char_add(void *list, O *o);
 void fn_800e8bf0(T98 *t, Tm *tm);
 void fn_8005a91c(int *k, unsigned int st);
-void FUN_8008c868(void *arg0, void *arg1);
+void fn_8008c868(void *arg0, void *arg1);
 void fn_8004423c(O *o, Tb *t, int st, const V3 *p, f32 s);
 }
 
@@ -106,6 +106,6 @@ void fn_8004423c(O *o, Tb *t, int st, const V3 *p, f32 s) {
     o->xb0 = o->xa8 * o->xa8 + 0.35f * (p->y * p->y);
     fn_8005a91c(o->x5f4, o->xc4);
     o->x5a0 = 0.35f + p->z;
-    FUN_8008c868(o->x450, o);
+    fn_8008c868(o->x450, o);
     fn_800e8bf0(&D_803a314c[o->xe0.xa8->x61c], &o->xe0);
 }

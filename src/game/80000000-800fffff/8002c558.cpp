@@ -24,12 +24,12 @@ struct Pad { char p0[4]; u8 x4; char p5[0x18 - 5]; V4 x18; };
 struct Ctl { char p0[0x20]; Unit *unit; char p24[0x58 - 0x24]; Pad *pad; char p5c[0xb9 - 0x5c]; u8 xb9; char pba[2]; f32 xbc; };
 extern "C" {
 extern f32 D_80360434[];
-f64 fn_802d17a8(f64);
-f64 fn_802d1d10(f64);
+f64 cos(f64);
+f64 sin(f64);
 Unit *fn_80054bc0(Unit *, V4 *, f32);
 }
-static inline f32 cosf(f32 a) { return fn_802d17a8(a); }
-static inline f32 sinf(f32 a) { return fn_802d1d10(a); }
+static inline f32 cosf(f32 a) { return cos(a); }
+static inline f32 sinf(f32 a) { return sin(a); }
 static inline void rotY(V4 *v, f32 a) {
     f32 x = v->x;
     f32 c = cosf(a);

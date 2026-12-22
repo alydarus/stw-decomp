@@ -60,17 +60,17 @@ struct Ch {
 
 extern "C" {
 extern u8 sda_m7068[2];
-void near_ring_post_cond3(Health *h, int a);
+void fn_800a0954(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
 void fn_80051cc4(Ch *c, Ch *by);
 void fn_800519ac(Ch *c, Ch *by);
 void fn_80053ea4(Ai *ai, int on);
-void FUN_80134e9c(void *steering, Ch *by, f32 k);
-void FUN_80127128(void *navigator);
+void fn_80134e9c(void *steering, Ch *by, f32 k);
+void fn_80127128(void *navigator);
 void fn_80040524(Ch *c);
-void Character_notify_ai_of_hit(Ch *c, Ch *by, int how);
+void fn_80040824(Ch *c, Ch *by, int how);
 void fn_800210a4(Activity *a, Ch *by, int impact, int x);
-void Activities_StartImpactAnim_v1(Activity *a, Ch *by, int level, int impact, int x);
+void fn_80020b5c(Activity *a, Ch *by, int level, int impact, int x);
 void FUN_8009fb18(Health *h, Ch *by);
 }
 
@@ -94,7 +94,7 @@ static inline void hit_shield(Ch *c, u8 breakable, s16 dmg)
     if (breakable) {
         c->health.shield -= dmg;
         if (c->health.shield <= 0) {
-            near_ring_post_cond3(&c->health, 0);
+            fn_800a0954(&c->health, 0);
             fn_8015e46c(c->health.owner, 0x20, -1);
         }
     }
@@ -120,8 +120,8 @@ extern "C" int hit_resolve_block(Ch *victim, Ch *by, void *at, int *dmg, bool fo
                 u8 *dbg = sda_m7068;
                 bool skip = dbg[1] || sda_m7068[0];
                 if (!skip) {
-                    FUN_80134e9c(ai->steering, by, 8.0f);
-                    FUN_80127128(ai->navigator);
+                    fn_80134e9c(ai->steering, by, 8.0f);
+                    fn_80127128(ai->navigator);
                 }
             }
         }
@@ -147,13 +147,13 @@ extern "C" int hit_resolve_block(Ch *victim, Ch *by, void *at, int *dmg, bool fo
                     FUN_8009fb18(&victim->health, by);
                 } else {
                     set_0812(&victim->activity);
-                    Activities_StartImpactAnim_v1(&victim->activity, by, 2, 0xf, 0);
+                    fn_80020b5c(&victim->activity, by, 2, 0xf, 0);
                 }
             } else {
                 victim->f235.b04 = 1;
             }
             by->f239.b08 = 1;
-            Character_notify_ai_of_hit(victim, by, 0);
+            fn_80040824(victim, by, 0);
             return 0;
         }
         if (victim->char_type == 0) fn_80040524(victim);

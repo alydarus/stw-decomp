@@ -1,7 +1,7 @@
 /* 8020f254 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020f254 */
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0x18c]; char *x18c; } Y;
+typedef struct { char p[0x18c]; char *bone_matrices; } Y;
 typedef struct { char p[8]; int x8; Y *xc; V4 *x10; } X;
 typedef struct { char p[4]; int n; char p8[4]; X **tab; } O;
 extern int sda_m6630;
@@ -26,7 +26,7 @@ void fn_8020f254(O *o) {
                 t.z = s->z;
                 t.w = s->w;
             } else {
-                const float *m = (const float *)(x->xc->x18c + (x->x8 << 6));
+                const float *m = (const float *)(x->xc->bone_matrices + (x->x8 << 6));
                 float x0, y, z;
                 z = m[11]; y = m[7]; x0 = m[3];
                 pt = &t;

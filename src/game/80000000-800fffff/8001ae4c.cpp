@@ -67,10 +67,10 @@ struct S {
 };
 extern f32 D_80360434[];
 extern const f32 sda2_m7e78, sda2_m7ea0, sda2_m7e3c;
-extern double fn_802d1ea0(double, double);
+extern "C" double fn_802d1ea0(double, double);
 extern void fn_8001bbc0(S *);
-extern u8 fn_8001b470(S *, f32);
-extern void fn_8001b2c8(S *, int);
+extern "C" u8 fn_8001b470(S *, f32);
+extern "C" void fn_8001b2c8(S *, int);
 extern "C" void fn_8001ae4c(S *s)
 {
     s->x48++;

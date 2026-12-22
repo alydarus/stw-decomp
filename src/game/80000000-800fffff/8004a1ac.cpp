@@ -20,10 +20,10 @@ struct A {
 extern A *sda_m7708;
 extern u32 D_8038ca98[];
 extern char D_8035b330[];
-extern Ob *fn_8006a218(void *, int);
-extern u8 fn_8004a5fc(A *, A *);
-extern u8 fn_8003aee0(A *, A *, float);
-extern void fn_80058058(void *, int, int, int, int, int, int);
+extern "C" Ob *fn_8006a218(void *, int);
+extern "C" u8 fn_8004a5fc(A *, A *);
+extern "C" u8 fn_8003aee0(A *, A *, float);
+extern "C" void fn_80058058(void *, int, int, int, int, int, int);
 static inline A *getT(T *t) {
     if (t->x3c.b4) {
         if (t->x98) {
@@ -64,7 +64,7 @@ static inline void play(int x) {
     if (x) fn_80058058(sda_m7708->xbc + 0xd0, 0, 0x96, 0x17, 0, 0, -1);
     else fn_80058058(sda_m7708->xbc + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
 }
-void fn_8004a1ac(A *self, u8 flag) {
+extern "C" void fn_8004a1ac(A *self, u8 flag) {
     A *t;
     if (!self->x548) return;
     t = getT(self->x548->x104);

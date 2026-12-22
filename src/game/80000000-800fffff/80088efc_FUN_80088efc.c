@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern s32 sda13_m73a4;
 extern s32 sda13_m73a8;
-s32 fn_8029b760();
+s32 OSGetTick();
 
 void fn_80088efc(void) {
-    sda13_m73a4 = (s32) (fn_8029b760() - sda13_m73a8);
+    sda13_m73a4 = (s32) (OSGetTick() - sda13_m73a8);
 }

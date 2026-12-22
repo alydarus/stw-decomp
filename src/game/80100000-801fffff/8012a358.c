@@ -1,4 +1,6 @@
 /* 8012a358 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012a358 */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 /* from Ghidra + RING_POST macro ([FP-CODDOG2] rule 1) */
@@ -6,7 +8,7 @@
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #define RING_POSTN(MGR, TYPE, MSG, SLOT)     r_->pending |= (TYPE); i_ = r_->write; st_ = i_;     do { (SLOT) = &r_->slot[i_];         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; }         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_);     fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL;     done_##SLOT:
-#define CANCEL(MGR, TYPE)         if (*(u32 *)((MGR) + 0xd0) & (TYPE)) {             for (; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_];                 if (t_->isfree == 0 && t_->type == (TYPE)) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } } }
+#define CANCEL(MGR, TYPE)         if ((MGR)->ring.pending & (TYPE)) {             for (; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_];                 if (t_->isfree == 0 && t_->type == (TYPE)) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } } }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fab8c
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -18,15 +20,17 @@ static const char *pixelFormatName[18] = {
 };
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 typedef struct Tab { char p[0x2a]; u16 v[8]; } Tab;
-typedef struct P { char p0[0x1ac]; int x1ac; char p1b0[0x24c - 0x1b0]; B8 b24c; B8 b24d; char p24e[0x30c - 0x24e]; B8 b30c; char p30d[0x348 - 0x30d]; int x348; } P;
-typedef struct O { char p0[0x24]; P *x24; char *x28; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 xc8; } O;
+typedef struct P { char p0[0x1ac]; int anim_id; char p1b0[0x24c - 0x1b0]; B8 b24c; B8 b24d; char p24e[0x30c - 0x24e]; B8 b30c; char p30d[0x348 - 0x30d]; int attack_state; } P;
+/* the combat manager: message ring at +8 (ringm.h), script override at +0x12c (AI modules spec) */
+typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x12c - 0xe0]; int script_override; } Mgr;
+typedef struct O { char p0[0x24]; P *x24; Mgr *control; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 xc8; } O;
 extern Tab *fn_800e9124(P *);
 int fn_8012a358(O *o) {
     P *p = o->x24;
     int k;
     if (!p->b30c.b1) return 0;
-    if (p->x348 == 2 && (k = p->x1ac, k <= 0x3a) && k >= 0x31 && !(*(u16 *)((char *)fn_800e9124(p)->v + (k - 0x31) * 2) & 0x80)) {
-        char *m;
+    if (p->attack_state == 2 && (k = p->anim_id, k <= 0x3a) && k >= 0x31 && !(*(u16 *)((char *)fn_800e9124(p)->v + (k - 0x31) * 2) & 0x80)) {
+        Mgr *m;
         struct Slot *s;
         struct Ring *r_;
         s8 i_;
@@ -42,13 +46,13 @@ int fn_8012a358(O *o) {
         o->b3c.b0 = k_;
         o->b3c.b1 = k_;
         o->xc8 = k_;
-        m = o->x28;
-        if (*(int *)(m + 0x12c)) {
-            r_ = (struct Ring *)(m + 8);
+        m = o->control;
+        if (m->script_override) {
+            r_ = &m->ring;
             CANCEL(m, 0x20000)
             RING_POSTN(m, 0x20000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
             s->flag = 1;
-            *(int *)(m + 0x12c) = 0;
+            m->script_override = 0;
         }
         return 1;
     }

@@ -8,7 +8,7 @@ typedef struct { H *h; int x4; } A;
 typedef struct { char p[4]; char *x4; char p8[0x28 - 8]; A a[32]; A b[64]; char p328[0x374 - 0x328]; } S;
 typedef struct { char p[8]; u32 x8; S *xc; S **x10; } O;
 extern void fn_8019a768(void *, H *);
-extern void fn_801a02d0(S *);
+extern void FUN_801a02d0(S *);
 static inline void rel(S *s, A *e, int m) {
     if (e->h->x0[e->h->x6].xc != 0xffffffff) {
         fn_8019a768(s->x4 + 0xc, e->h);
@@ -32,7 +32,7 @@ void fn_801a0158(O *o, int idx) {
     s = (S *)((char *)o->xc + idx * 0x374);
     rng0(s, 0x20, 0);
     rng(s, 0, 0x40);
-    fn_801a02d0(s);
+    FUN_801a02d0(s);
     for (k = 0; k < o->x8; k++) {
         if (o->x10[k] == s) {
             o->x8--;

@@ -12,11 +12,11 @@ extern char D_8031af98[];
 extern u8 sda_m72f3;
 extern void fn_8008e79c(O *);
 extern void fn_8009799c(void *);
-extern char *fn_802cd314(char *, const char *);
-extern char *fn_802cd2a4(char *, const char *);
+extern char *strcpy(char *, const char *);
+extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
-extern void *fn_8020e104(void *);
+extern void *idx_8020e104(void *);
 extern void fn_8020daf8(void *, char *, int);
 extern void fn_8020e388(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
@@ -83,21 +83,21 @@ O *fn_80093b04(O *o, int k, int a) {
         o->x48 = 1.5f;
     }
     o->x4c = 1;
-    fn_802cd314(buf, D_80318280[k]);
-    fn_802cd2a4(buf, D_803197c0[k]);
-    fn_802cd2a4(buf, "2.CAS");
+    strcpy(buf, D_80318280[k]);
+    strcat(buf, D_803197c0[k]);
+    strcat(buf, "2.CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = fn_8003b85c(p, k, buf);
     o->x0 = p;
     if (!CNT[o->x64]) {
-        fn_802cd314(buf, D_80318280[k]);
-        fn_802cd2a4(buf, D_803197c0[k]);
+        strcpy(buf, D_80318280[k]);
+        strcat(buf, D_803197c0[k]);
         p = fn_80268b30(0xee4, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        if (p) p = fn_8020e104(p);
+        if (p) p = idx_8020e104(p);
         ARB[o->x64] = p;
         fn_8020daf8(ARB[o->x64], buf, 0);
-        fn_802cd314(buf, D_80318280[k]);
-        fn_802cd2a4(buf, D_803197c0[k]);
+        strcpy(buf, D_80318280[k]);
+        strcat(buf, D_803197c0[k]);
         p = fn_80268b30(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             ((Z *)p)->x0 = 0;

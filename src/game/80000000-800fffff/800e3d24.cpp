@@ -95,8 +95,8 @@ extern "C" u8 fn_800e4b74(EL *);
 extern "C" void fn_8019a8f8(void *, int, u32 *);
 extern "C" int fn_80206140(int *, int, int);
 extern "C" float fn_80206100(int *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline u8 bone(const SB *x, int v) {
     u8 idx;
     s8 c;
@@ -107,8 +107,8 @@ static inline u8 bone(const SB *x, int v) {
     if (idx >= x->x4) idx = x->x624[0];
     return idx;
 }
-static inline float Cos(float a) { return fn_802d17a8(a); }
-static inline float Sin(float a) { return fn_802d1d10(a); }
+static inline float Cos(float a) { return cos(a); }
+static inline float Sin(float a) { return sin(a); }
 inline void V3c::RotateZ(float a) {
     float c = Cos(a);
     float s = Sin(a);

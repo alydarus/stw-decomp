@@ -1,20 +1,19 @@
 /* FUN_80172c74 @ 80172c74  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
 #include "match/ctx.h"
-M2C_UNK fn_80172cc0();
+/* picks +0x20 (mode 0) or +0x28 (mode 1) by the mode at +0x30 and hands it to 80172cc0 */
+typedef struct Obj30 { u8 x0[0x20]; s32 x20; u8 x24[4]; s32 x28; u8 x2c[4]; s32 x30; } Obj30;
+void fn_80172cc0(Obj30 *, s32);
+void fn_80172c74(Obj30 *o) {
+    s32 v;
 
-void fn_80172c74(char *arg0) {
-    s32 temp_r0;
-    s32 var_r4;
-
-    var_r4 = 0;
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x30);
-    switch (temp_r0) {
+    v = 0;
+    switch (o->x30) {
     case 0:
-        var_r4 = M2C_FIELD(arg0, s32 *, 0x20);
+        v = o->x20;
         break;
     case 1:
-        var_r4 = M2C_FIELD(arg0, s32 *, 0x28);
+        v = o->x28;
         break;
     }
-    fn_80172cc0(arg0, var_r4);
+    fn_80172cc0(o, v);
 }

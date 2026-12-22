@@ -87,8 +87,8 @@ typedef struct P {
 } P;
 typedef struct E { char p0[4]; char *name; char p8[0x14]; } E;
 typedef struct O { char p0[0x14]; E *x14; unsigned x18; } O;
-extern int fn_802cc014(const char *, const char *, ...);
-extern int fn_802d2188(const char *, const char *);
+extern int sscanf(const char *, const char *, ...);
+extern int stricmp(const char *, const char *);
 extern int fn_8009c72c(O *, char *);
 extern void sink(const char *);
 void strpad_fn(void) {
@@ -206,280 +206,280 @@ void fn_8009d79c(O *o, char *s, P *p, int *out) {
     int n;
     u16 i;
     n = 0;
-    if (fn_802cc014(s, "%s%n", key, &n) == 1) {
+    if (sscanf(s, "%s%n", key, &n) == 1) {
         s += n;
-        if (fn_802d2188(key, "min_lifetime") == 0) {
-            fn_802cc014(s, " %f", &p->x28);
-        } else if (fn_802d2188(key, "max_lifetime") == 0) {
-            fn_802cc014(s, " %f", &p->x2c);
-        } else if (fn_802d2188(key, "min_velocity") == 0) {
-            fn_802cc014(s, " %f %f %f", &p->x50, &p->x54, &p->x58);
-        } else if (fn_802d2188(key, "max_velocity") == 0) {
-            fn_802cc014(s, " %f %f %f", &p->x60, &p->x64, &p->x68);
-        } else if (fn_802d2188(key, "min_start_density") == 0) {
-            fn_802cc014(s, " %f", &p->x70);
-        } else if (fn_802d2188(key, "max_start_density") == 0) {
-            fn_802cc014(s, " %f", &p->x74);
-        } else if (fn_802d2188(key, "start_density") == 0) {
-            fn_802cc014(s, " %f", &p->x70);
+        if (stricmp(key, "min_lifetime") == 0) {
+            sscanf(s, " %f", &p->x28);
+        } else if (stricmp(key, "max_lifetime") == 0) {
+            sscanf(s, " %f", &p->x2c);
+        } else if (stricmp(key, "min_velocity") == 0) {
+            sscanf(s, " %f %f %f", &p->x50, &p->x54, &p->x58);
+        } else if (stricmp(key, "max_velocity") == 0) {
+            sscanf(s, " %f %f %f", &p->x60, &p->x64, &p->x68);
+        } else if (stricmp(key, "min_start_density") == 0) {
+            sscanf(s, " %f", &p->x70);
+        } else if (stricmp(key, "max_start_density") == 0) {
+            sscanf(s, " %f", &p->x74);
+        } else if (stricmp(key, "start_density") == 0) {
+            sscanf(s, " %f", &p->x70);
             p->x74 = p->x70;
-        } else if (fn_802d2188(key, "min_end_density") == 0) {
-            fn_802cc014(s, " %f", &p->x78);
-        } else if (fn_802d2188(key, "max_end_density") == 0) {
-            fn_802cc014(s, " %f", &p->x7c);
-        } else if (fn_802d2188(key, "end_density") == 0) {
-            fn_802cc014(s, " %f", &p->x78);
+        } else if (stricmp(key, "min_end_density") == 0) {
+            sscanf(s, " %f", &p->x78);
+        } else if (stricmp(key, "max_end_density") == 0) {
+            sscanf(s, " %f", &p->x7c);
+        } else if (stricmp(key, "end_density") == 0) {
+            sscanf(s, " %f", &p->x78);
             p->x7c = p->x78;
-        } else if (fn_802d2188(key, "min_start_x_size") == 0) {
+        } else if (stricmp(key, "min_start_x_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xac = v0;
-        } else if (fn_802d2188(key, "max_start_x_size") == 0) {
+        } else if (stricmp(key, "max_start_x_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xae = v0;
-        } else if (fn_802d2188(key, "start_x_size") == 0) {
+        } else if (stricmp(key, "start_x_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xac = p->xae = v0;
-        } else if (fn_802d2188(key, "min_end_x_size") == 0) {
+        } else if (stricmp(key, "min_end_x_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xb0 = v0;
-        } else if (fn_802d2188(key, "max_end_x_size") == 0) {
+        } else if (stricmp(key, "max_end_x_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xb2 = v0;
-        } else if (fn_802d2188(key, "end_x_size") == 0) {
+        } else if (stricmp(key, "end_x_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xb0 = p->xb2 = v0;
-        } else if (fn_802d2188(key, "min_start_y_size") == 0) {
+        } else if (stricmp(key, "min_start_y_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xc0 = v0;
-        } else if (fn_802d2188(key, "max_start_y_size") == 0) {
+        } else if (stricmp(key, "max_start_y_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xc2 = v0;
-        } else if (fn_802d2188(key, "start_y_size") == 0) {
+        } else if (stricmp(key, "start_y_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xc0 = p->xc2 = v0;
-        } else if (fn_802d2188(key, "min_end_y_size") == 0) {
+        } else if (stricmp(key, "min_end_y_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xc4 = v0;
-        } else if (fn_802d2188(key, "max_end_y_size") == 0) {
+        } else if (stricmp(key, "max_end_y_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xc6 = v0;
-        } else if (fn_802d2188(key, "end_y_size") == 0) {
+        } else if (stricmp(key, "end_y_size") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xc4 = p->xc6 = v0;
-        } else if (fn_802d2188(key, "min_start_rgb") == 0) {
+        } else if (stricmp(key, "min_start_rgb") == 0) {
             int v0;
             int v1;
             int v2;
-            fn_802cc014(s, " %d %d %d", &v0, &v1, &v2);
+            sscanf(s, " %d %d %d", &v0, &v1, &v2);
             p->x88 = v0;
             p->x89 = v1;
             p->x8a = v2;
-        } else if (fn_802d2188(key, "max_start_rgb") == 0) {
+        } else if (stricmp(key, "max_start_rgb") == 0) {
             int v0;
             int v1;
             int v2;
-            fn_802cc014(s, " %d %d %d", &v0, &v1, &v2);
+            sscanf(s, " %d %d %d", &v0, &v1, &v2);
             p->x8b = v0;
             p->x8c = v1;
             p->x8d = v2;
-        } else if (fn_802d2188(key, "start_rgb") == 0) {
+        } else if (stricmp(key, "start_rgb") == 0) {
             int v0;
             int v1;
             int v2;
-            fn_802cc014(s, " %d %d %d", &v0, &v1, &v2);
+            sscanf(s, " %d %d %d", &v0, &v1, &v2);
             p->x88 = v0;
             p->x89 = v1;
             p->x8a = v2;
             p->x8b = p->x88;
             p->x8c = p->x89;
             p->x8d = p->x8a;
-        } else if (fn_802d2188(key, "min_end_rgb") == 0) {
+        } else if (stricmp(key, "min_end_rgb") == 0) {
             int v0;
             int v1;
             int v2;
-            fn_802cc014(s, " %d %d %d", &v0, &v1, &v2);
+            sscanf(s, " %d %d %d", &v0, &v1, &v2);
             p->x8e = v0;
             p->x8f = v1;
             p->x90 = v2;
-        } else if (fn_802d2188(key, "max_end_rgb") == 0) {
+        } else if (stricmp(key, "max_end_rgb") == 0) {
             int v0;
             int v1;
             int v2;
-            fn_802cc014(s, " %d %d %d", &v0, &v1, &v2);
+            sscanf(s, " %d %d %d", &v0, &v1, &v2);
             p->x91 = v0;
             p->x92 = v1;
             p->x93 = v2;
-        } else if (fn_802d2188(key, "end_rgb") == 0) {
+        } else if (stricmp(key, "end_rgb") == 0) {
             int v0;
             int v1;
             int v2;
-            fn_802cc014(s, " %d %d %d", &v0, &v1, &v2);
+            sscanf(s, " %d %d %d", &v0, &v1, &v2);
             p->x8e = v0;
             p->x8f = v1;
             p->x90 = v2;
             p->x91 = p->x8e;
             p->x92 = p->x8f;
             p->x93 = p->x90;
-        } else if (fn_802d2188(key, "min_start_alpha") == 0) {
+        } else if (stricmp(key, "min_start_alpha") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x9c = v0;
-        } else if (fn_802d2188(key, "max_start_alpha") == 0) {
+        } else if (stricmp(key, "max_start_alpha") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x9d = v0;
-        } else if (fn_802d2188(key, "start_alpha") == 0) {
+        } else if (stricmp(key, "start_alpha") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x9c = p->x9d = v0;
-        } else if (fn_802d2188(key, "min_end_alpha") == 0) {
+        } else if (stricmp(key, "min_end_alpha") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x9e = v0;
-        } else if (fn_802d2188(key, "max_end_alpha") == 0) {
+        } else if (stricmp(key, "max_end_alpha") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x9f = v0;
-        } else if (fn_802d2188(key, "end_alpha") == 0) {
+        } else if (stricmp(key, "end_alpha") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x9e = p->x9f = v0;
-        } else if (fn_802d2188(key, "min_start_air_resist") == 0) {
+        } else if (stricmp(key, "min_start_air_resist") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xd4 = v0;
-        } else if (fn_802d2188(key, "max_start_air_resist") == 0) {
+        } else if (stricmp(key, "max_start_air_resist") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xd5 = v0;
-        } else if (fn_802d2188(key, "start_air_resist") == 0) {
+        } else if (stricmp(key, "start_air_resist") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xd4 = p->xd5 = v0;
-        } else if (fn_802d2188(key, "min_end_air_resist") == 0) {
+        } else if (stricmp(key, "min_end_air_resist") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xd6 = v0;
-        } else if (fn_802d2188(key, "max_end_air_resist") == 0) {
+        } else if (stricmp(key, "max_end_air_resist") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xd7 = v0;
-        } else if (fn_802d2188(key, "end_air_resist") == 0) {
+        } else if (stricmp(key, "end_air_resist") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->xd6 = p->xd7 = v0;
-        } else if (fn_802d2188(key, "min_start_rotation") == 0) {
+        } else if (stricmp(key, "min_start_rotation") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x30 = v0;
-        } else if (fn_802d2188(key, "max_start_rotation") == 0) {
+        } else if (stricmp(key, "max_start_rotation") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x31 = v0;
-        } else if (fn_802d2188(key, "start_rotation") == 0) {
+        } else if (stricmp(key, "start_rotation") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x30 = p->x31 = v0;
-        } else if (fn_802d2188(key, "min_start_rotation_speed") == 0) {
-            fn_802cc014(s, " %f", &p->x34);
-        } else if (fn_802d2188(key, "max_start_rotation_speed") == 0) {
-            fn_802cc014(s, " %f", &p->x38);
-        } else if (fn_802d2188(key, "start_rotation_speed") == 0) {
-            fn_802cc014(s, " %f", &p->x34);
+        } else if (stricmp(key, "min_start_rotation_speed") == 0) {
+            sscanf(s, " %f", &p->x34);
+        } else if (stricmp(key, "max_start_rotation_speed") == 0) {
+            sscanf(s, " %f", &p->x38);
+        } else if (stricmp(key, "start_rotation_speed") == 0) {
+            sscanf(s, " %f", &p->x34);
             p->x38 = p->x34;
-        } else if (fn_802d2188(key, "min_end_rotation_speed") == 0) {
-            fn_802cc014(s, " %f", &p->x3c);
-        } else if (fn_802d2188(key, "max_end_rotation_speed") == 0) {
-            fn_802cc014(s, " %f", &p->x40);
-        } else if (fn_802d2188(key, "end_rotation_speed") == 0) {
-            fn_802cc014(s, " %f", &p->x3c);
+        } else if (stricmp(key, "min_end_rotation_speed") == 0) {
+            sscanf(s, " %f", &p->x3c);
+        } else if (stricmp(key, "max_end_rotation_speed") == 0) {
+            sscanf(s, " %f", &p->x40);
+        } else if (stricmp(key, "end_rotation_speed") == 0) {
+            sscanf(s, " %f", &p->x3c);
             p->x40 = p->x3c;
-        } else if (fn_802d2188(key, "turbulence") == 0) {
-            fn_802cc014(s, " %f", &p->xe0);
-        } else if (fn_802d2188(key, "density_begin") == 0) {
-            fn_802cc014(s, " %f", &p->x80);
-        } else if (fn_802d2188(key, "density_finish") == 0) {
-            fn_802cc014(s, " %f", &p->x84);
-        } else if (fn_802d2188(key, "x_size_begin") == 0) {
-            fn_802cc014(s, " %f", &p->xb4);
-        } else if (fn_802d2188(key, "x_size_finish") == 0) {
-            fn_802cc014(s, " %f", &p->xb8);
-        } else if (fn_802d2188(key, "y_size_begin") == 0) {
-            fn_802cc014(s, " %f", &p->xc8);
-        } else if (fn_802d2188(key, "y_size_finish") == 0) {
-            fn_802cc014(s, " %f", &p->xcc);
-        } else if (fn_802d2188(key, "alpha_begin") == 0) {
-            fn_802cc014(s, " %f", &p->xa0);
-        } else if (fn_802d2188(key, "alpha_finish") == 0) {
-            fn_802cc014(s, " %f", &p->xa4);
-        } else if (fn_802d2188(key, "rgb_begin") == 0) {
-            fn_802cc014(s, " %f", &p->x94);
-        } else if (fn_802d2188(key, "rgb_finish") == 0) {
-            fn_802cc014(s, " %f", &p->x98);
-        } else if (fn_802d2188(key, "airresist_begin") == 0) {
-            fn_802cc014(s, " %f", &p->xd8);
-        } else if (fn_802d2188(key, "airresist_finish") == 0) {
-            fn_802cc014(s, " %f", &p->xdc);
-        } else if (fn_802d2188(key, "rotation_begin") == 0) {
-            fn_802cc014(s, " %f", &p->x44);
-        } else if (fn_802d2188(key, "rotation_finish") == 0) {
-            fn_802cc014(s, " %f", &p->x48);
-        } else if (fn_802d2188(key, "rotation_both_signs") == 0) {
+        } else if (stricmp(key, "turbulence") == 0) {
+            sscanf(s, " %f", &p->xe0);
+        } else if (stricmp(key, "density_begin") == 0) {
+            sscanf(s, " %f", &p->x80);
+        } else if (stricmp(key, "density_finish") == 0) {
+            sscanf(s, " %f", &p->x84);
+        } else if (stricmp(key, "x_size_begin") == 0) {
+            sscanf(s, " %f", &p->xb4);
+        } else if (stricmp(key, "x_size_finish") == 0) {
+            sscanf(s, " %f", &p->xb8);
+        } else if (stricmp(key, "y_size_begin") == 0) {
+            sscanf(s, " %f", &p->xc8);
+        } else if (stricmp(key, "y_size_finish") == 0) {
+            sscanf(s, " %f", &p->xcc);
+        } else if (stricmp(key, "alpha_begin") == 0) {
+            sscanf(s, " %f", &p->xa0);
+        } else if (stricmp(key, "alpha_finish") == 0) {
+            sscanf(s, " %f", &p->xa4);
+        } else if (stricmp(key, "rgb_begin") == 0) {
+            sscanf(s, " %f", &p->x94);
+        } else if (stricmp(key, "rgb_finish") == 0) {
+            sscanf(s, " %f", &p->x98);
+        } else if (stricmp(key, "airresist_begin") == 0) {
+            sscanf(s, " %f", &p->xd8);
+        } else if (stricmp(key, "airresist_finish") == 0) {
+            sscanf(s, " %f", &p->xdc);
+        } else if (stricmp(key, "rotation_begin") == 0) {
+            sscanf(s, " %f", &p->x44);
+        } else if (stricmp(key, "rotation_finish") == 0) {
+            sscanf(s, " %f", &p->x48);
+        } else if (stricmp(key, "rotation_both_signs") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x4c = v0 != 0;
-        } else if (fn_802d2188(key, "flip_horizontal") == 0) {
+        } else if (stricmp(key, "flip_horizontal") == 0) {
             p->x20 = 1;
-        } else if (fn_802d2188(key, "random_flip_horizontal") == 0) {
+        } else if (stricmp(key, "random_flip_horizontal") == 0) {
             p->x20 = 2;
-        } else if (fn_802d2188(key, "flip_vertical") == 0) {
+        } else if (stricmp(key, "flip_vertical") == 0) {
             p->x24 = 1;
-        } else if (fn_802d2188(key, "random_flip_vertical") == 0) {
+        } else if (stricmp(key, "random_flip_vertical") == 0) {
             p->x24 = 2;
-        } else if (fn_802d2188(key, "xscale_justification") == 0) {
-            fn_802cc014(s, " %d", &p->xbc);
-        } else if (fn_802d2188(key, "yscale_justification") == 0) {
-            fn_802cc014(s, " %d", &p->xd0);
-        } else if (fn_802d2188(key, "alpha_fadein_time") == 0) {
-            fn_802cc014(s, " %f", &p->xa8);
-        } else if (fn_802d2188(key, "samples") == 0) {
+        } else if (stricmp(key, "xscale_justification") == 0) {
+            sscanf(s, " %d", &p->xbc);
+        } else if (stricmp(key, "yscale_justification") == 0) {
+            sscanf(s, " %d", &p->xd0);
+        } else if (stricmp(key, "alpha_fadein_time") == 0) {
+            sscanf(s, " %f", &p->xa8);
+        } else if (stricmp(key, "samples") == 0) {
             int v0;
-            fn_802cc014(s, " %d", &v0);
+            sscanf(s, " %d", &v0);
             p->x4 = v0;
-        } else if (fn_802d2188(key, "texture") == 0) {
-            fn_802cc014(s, " %s", name);
+        } else if (stricmp(key, "texture") == 0) {
+            sscanf(s, " %s", name);
             *out = fn_8009c72c(o, name);
             for (i = 0; i < (u16)o->x18; i++) {
-                if (fn_802d2188(o->x14[i].name, name) == 0) {
+                if (stricmp(o->x14[i].name, name) == 0) {
                     p->x6 = i;
                     return;
                 }
             }
-        } else if (fn_802d2188(key, "frame") == 0) {
-            fn_802cc014(s, " %d", &p->x18);
+        } else if (stricmp(key, "frame") == 0) {
+            sscanf(s, " %d", &p->x18);
             p->x1c = p->x18;
-        } else if (fn_802d2188(key, "randomframe") == 0) {
-            fn_802cc014(s, " %d %d", &p->x18, &p->x1c);
-        } else if (fn_802d2188(key, "animnormal") == 0) {
-            fn_802cc014(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
+        } else if (stricmp(key, "randomframe") == 0) {
+            sscanf(s, " %d %d", &p->x18, &p->x1c);
+        } else if (stricmp(key, "animnormal") == 0) {
+            sscanf(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
             p->x14 = 1;
-        } else if (fn_802d2188(key, "animrandom") == 0) {
-            fn_802cc014(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
+        } else if (stricmp(key, "animrandom") == 0) {
+            sscanf(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
             p->x14 = 2;
-        } else if (fn_802d2188(key, "animpingpong") == 0) {
-            fn_802cc014(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
+        } else if (stricmp(key, "animpingpong") == 0) {
+            sscanf(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
             p->x14 = 3;
         }
     }
