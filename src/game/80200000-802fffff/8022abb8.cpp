@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-struct Ent { char p0[0xc4]; int xc4; };
+struct Ent { char p0[0xc4]; int char_type; };    /* a Character (passed to Character_GetAttackDamage 8004c1e0); names from include/include/w6_types.h */
 struct Src { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
     virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
@@ -12,7 +12,7 @@ struct Src { virtual void s0(); virtual void s1(); virtual void s2(); virtual vo
     virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual Ent *get(); };
 struct Lis { virtual void l0(); virtual void l1(); virtual void l2(); virtual void notify(void *, int); };
 struct Tab { char p[0xa]; u8 xa; char pb[0x1c - 0xb]; };
-struct Pl { char p[0x31a]; short x31a; };
+struct Pl { char p[0x31a]; short hp; };    /* the player Character: health.hp at +0x31a */
 struct G1 { char p[0x3ee8]; u16 x3ee8; };
 struct G2 { char p[0x2d1c]; u16 x2d1c; };
 extern "C" {
@@ -66,7 +66,7 @@ u8 Obj::Do(Src *s, u8 b, u8 a) {
     }
     setHit(n, e);
     if (n && e) {
-        if (e->xc4 == 0) fn_800404ac(e);
+        if (e->char_type == 0) fn_800404ac(e);
         if (x38) x38->notify(x24, 0);
     }
     if (x34 == 0) {
@@ -74,7 +74,7 @@ u8 Obj::Do(Src *s, u8 b, u8 a) {
         if (a && ((u8 *)sda_m64a0)[x44 * 0x1c + 0xa]) x98 = 1;
         if (x44 == 1 && fn_802060e0(&sda_m6630) < 50) {
             int k = 0;
-            if ((f32)(sda_m7708->x31a + D_8035b330.x3ee8) < (f32)D_803c2e54.x2d1c && (int)fn_802060e0(&sda_m6630) < 50) {
+            if ((f32)(sda_m7708->hp + D_8035b330.x3ee8) < (f32)D_803c2e54.x2d1c && (int)fn_802060e0(&sda_m6630) < 50) {
                 k = 1;
             } else if ((int)fn_802060e0(&sda_m6630) < 50) {
                 k = 7;

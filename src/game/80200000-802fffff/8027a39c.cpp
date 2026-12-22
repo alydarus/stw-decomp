@@ -34,7 +34,7 @@ void fn_8019a8f8(Owner *, int, u8 *);
 void fn_800a92fc(char *, QuadHandle *);
 void fn_800a94d8(char *, int, int);
 void fn_80268d78(void *);
-void fn_8027a39c(Sprites *t, int amount, const Owner *owner) {
+extern "C" void fn_8027a39c(Sprites *t, int amount, const Owner *owner) {
     u8 colour[4];
     u32 size;
     u32 texture;

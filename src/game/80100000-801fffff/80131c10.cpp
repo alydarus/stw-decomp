@@ -40,7 +40,7 @@ extern void fn_80131e6c(Task *t, int force);
 static inline AnimId wanted(Task *t) { return (AnimId)t->wantedAnim; }
 static inline AnimId current(Animator *a) { return a->current; }
 
-void fn_80131c10(Task *t)
+extern "C" void fn_80131c10(Task *t)
 {
     if (t->slot && t->slotSerial != t->slot->serial)
         t->slot = 0;

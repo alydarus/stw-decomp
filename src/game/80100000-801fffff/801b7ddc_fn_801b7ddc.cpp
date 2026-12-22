@@ -36,9 +36,9 @@ struct Obj {
 extern "C" {
 void fn_8015a14c(int msg, Obj *o, int arg);
 void fn_80159fc0(int msg, void *who);
-u8 SoundStream_is_active(SoundStream *s);
+u8 fn_80264810(SoundStream *s);
 void fn_8018109c(Sound *s);
-void FUN_801aeff8(Obj *o);
+void fn_801aeff8(Obj *o);
 void fn_80180b20(Sound *s, Obj *o);
 }
 extern "C" int sda_m6948;
@@ -48,7 +48,7 @@ static inline u8 stream_playing(SoundStream *s, u32 *id)
     u32 v = *id;
     u8 r = 0;
     if (id == s->owner_id && v == s->serial) {
-        if (s->pending != 0 || (s->active != 0 && SoundStream_is_active(s))) r = 1;
+        if (s->pending != 0 || (s->active != 0 && fn_80264810(s))) r = 1;
     }
     return r;
 }
@@ -82,7 +82,7 @@ extern "C" void fn_801b7ddc(Obj *o)
         if (playing(o->extra)) fn_8018109c(o->extra);
     }
     o->f64.b04 = 0;
-    FUN_801aeff8(o);
+    fn_801aeff8(o);
     if (o->sound.handle) fn_80180b20(&o->sound, o);
     sda_m6948++;
 }

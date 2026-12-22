@@ -1,8 +1,7 @@
-/* EntityManager_load_pass_two @ 8006901c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006901c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Name: 80067368 logs "after entity loading pass two complete" after this call. Field names from the texts 80067368 / 80067ad0 pass with the tables:
- * "entities", "entity types", "checkpoints", "ladder handles", "pf linkers", "scripted masters", "masters". pickup_manager: 8017a878 belongs to PickupManager
- * (8017a17c); particle_parser: see 80066cd0. Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager. */
+/* 8006901c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006901c */
+//CPP
 #include "match/ctx.h"
+
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -27,42 +26,42 @@ struct Ent {
     char p30[0x24];
     int x54;
 };
-struct Parser { char p[0x2c]; };
-struct EntityManager {
-    Ent **checkpoints;
+struct Sub { char p[0x2c]; };
+struct O {
+    Ent **x0;
     int x4;
     int x8;
-    int *entities;
+    int *xc;
     int x10;
     int x14;
-    u32 *entity_types;
-    u32 entity_type_count;
-    u32 *ladders;
+    u32 *x18;
+    u32 x1c;
+    u32 *x20;
     int x24;
-    Ent **pf_linkers;
+    Ent **x28;
     char p2c[0x3ee4 - 0x2c];
-    int pickup_manager;
+    int x3ee4;
     char p3ee8[0x3f08 - 0x3ee8];
-    Parser particle_parser;
+    Sub x3f08;
     char p3f34[8];
-    Ent **scripted_masters;
+    Ent **x3f3c;
     int x3f40;
-    Ent **masters;
+    Ent **x3f44;
 };
 struct G2 { int x0, x4, x8; };
 extern "C" char D_80316e10[];
 extern "C" char D_802edc2c[];
 extern "C" char D_80359ce0[];
-extern EntityManager D_8035b330;
+extern O D_8035b330;
 extern G2 D_80358f58;
 extern int sda13_m6ac8;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" Ent *fn_8006a218(EntityManager *, u32);
+extern "C" Ent *fn_8006a218(O *, u32);
 extern "C" void fn_8017a878(int, int, Ent *);
 extern "C" void fn_800310f4(int);
 extern "C" void fn_80176854(Ent *);
-extern "C" int fn_8009cb94(Parser *, int);
+extern "C" int fn_8009cb94(Sub *, int);
 extern "C" void fn_80234ac0(Ent *, u16);
 extern "C" void fn_8022e830(Ent *);
 extern "C" void fn_80233e38(Ent *, u32);
@@ -80,7 +79,7 @@ extern "C" void fn_80174dc4(Ent *);
 extern "C" void fn_8017791c(Ent *);
 extern "C" void fn_8017b2a0(Ent *);
 extern "C" void fn_801be988(Ent *);
-extern "C" void fn_801bf1b8(Ent *);
+extern "C" void fn(Ent *);
 extern "C" void fn_801d02e0(Ent *);
 extern "C" void fn_801d0348(Ent *);
 extern "C" void fn_801d0884(Ent *);
@@ -175,15 +174,15 @@ static inline void push(Vec *v, Ent *const &x) {
     new (&v->data[v->n++]) Ent *(x);
 }
 
-extern "C" void EntityManager_load_pass_two(EntityManager *o) {
+extern "C" void fn_8006901c(O *o) {
     Vec v;
     int nlad = 0, npf = 0, nchk = 0, nbal = 0, nm1 = 0, nm2 = 0, npick = 0;
     u32 i;
-    for (i = 0; i < o->entity_type_count; i++) {
+    for (i = 0; i < o->x1c; i++) {
         const char *name = 0;
         Ent *e;
         Ent *f;
-        switch (o->entity_types[i]) {
+        switch (o->x18[i]) {
         case 0x3:
             name = "ET_CAMERA";
             fn_80170d20(fn_8006a218(&D_8035b330, i));
@@ -192,7 +191,7 @@ extern "C" void EntityManager_load_pass_two(EntityManager *o) {
             name = "ET_PICKUP";
             e = fn_8006a218(o, i);
             e->x54 = D_80358f58.x8;
-            fn_8017a878(o->pickup_manager, npick++, e);
+            fn_8017a878(o->x3ee4, npick++, e);
             break;
         case 0x5:
             name = "ET_POSITION_MARKER";
@@ -211,7 +210,7 @@ extern "C" void EntityManager_load_pass_two(EntityManager *o) {
             break;
         case 0xa5:
             name = "ET_ACT_CIVILIAN_PANIC";
-            fn_800310f4(o->entities[i]);
+            fn_800310f4(o->xc[i]);
             break;
         case 0xf:
             name = "ET_RELAY";
@@ -219,7 +218,7 @@ extern "C" void EntityManager_load_pass_two(EntityManager *o) {
             break;
         case 0xb5:
             name = "ET_USE_PACKAGE";
-            fn_801bf1b8(fn_8006a218(o, i));
+            fn(fn_8006a218(o, i));
             break;
         case 0x15:
             name = "ET_SET_USE_TARGET";
@@ -233,16 +232,16 @@ extern "C" void EntityManager_load_pass_two(EntityManager *o) {
             name = "ET_MASTER";
             e = fn_8006a218(o, i);
             fn_80176854(e);
-            if (e->x18) o->scripted_masters[nm1++] = e;
-            o->masters[nm2++] = e;
+            if (e->x18) o->x3f3c[nm1++] = e;
+            o->x3f44[nm2++] = e;
             break;
         case 0x29:
             name = "ET_LADDER";
-            o->ladders[nlad++] = i;
+            o->x20[nlad++] = i;
             break;
         case 0x9e:
             name = "ET_PF_LINKER";
-            { Ent **a = &o->pf_linkers[npf++]; *a = fn_8006a218(o, i); }
+            { Ent **a = &o->x28[npf++]; *a = fn_8006a218(o, i); }
             break;
         case 0x2e:
             name = "ET_ACT_CHANGE_ALLIANCE";
@@ -267,7 +266,7 @@ extern "C" void EntityManager_load_pass_two(EntityManager *o) {
             name = "ET_SAMPLED_EFFECT";
             e = fn_8006a218(o, i);
             push(&v, e);
-            fn_80234ac0(e, fn_8009cb94(&o->particle_parser, e->x14));
+            fn_80234ac0(e, fn_8009cb94(&o->x3f08, e->x14));
             break;
         case 0x3f:
             name = "ET_TORCH";
@@ -405,7 +404,7 @@ extern "C" void EntityManager_load_pass_two(EntityManager *o) {
             break;
         case 0x88:
             name = "ET_CHECKPOINT";
-            { Ent **a = o->checkpoints; Ent *x = fn_8006a218(o, i); a[nchk] = x; nchk++; }
+            { Ent **a = o->x0; Ent *x = fn_8006a218(o, i); a[nchk] = x; nchk++; }
             break;
         case 0x95:
             name = "ET_LIGHTSOURCE";
@@ -478,7 +477,7 @@ extern "C" void EntityManager_load_pass_two(EntityManager *o) {
     for (i = 0; i < v.n; i++) fn_80234abc(v.data[i]);
     fn_800637a8(D_80359ce0);
     fn_801bf15c();
-    fn_8006b8d0(&o->entity_types);
+    fn_8006b8d0(&o->x18);
     for (i = 0; i < D_8035b330.x4; i++) {
     }
 }

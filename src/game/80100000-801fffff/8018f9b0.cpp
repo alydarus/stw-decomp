@@ -19,8 +19,8 @@ extern char D_8035b330[];
 extern char *sda_m7504;
 void fn_800d9660(Q *);
 void fn_8015f5b0(Lis **);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_800cc378(void *, void *);
 void fn_80061198(Q2 *);
 void fn_800611d4(Q2 *);
@@ -46,8 +46,8 @@ static inline void B(unsigned int i) {
     }
 }
 static inline V4 rotY(V4 v, f32 a) {
-    f32 s = fn_802d17a8(a);
-    f32 c = fn_802d1d10(a);
+    f32 s = cos(a);
+    f32 c = sin(a);
     return V4(v.x * s + v.z * c, v.y, v.x * -c + v.z * s, v.w);
 }
 struct O {
@@ -69,8 +69,8 @@ void O::Reset() {
         vy = x68.y;
         vz = x68.z;
         vw = x68.w;
-        s = fn_802d17a8(a);
-        c = fn_802d1d10(a);
+        s = cos(a);
+        c = sin(a);
         {
             f32 rx = vx * s + vz * c;
             f32 rz = vx * -c + vz * s;

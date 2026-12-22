@@ -1,6 +1,6 @@
 /* FUN_80030f3c @ 80030f3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
 /* Xbox pair 0x91110 (thiscall): the same fields sit 0x10 higher there (+0xc4, +0xcc, +0xd0, +0xac, +0xa8).
- * Rng_int(Rnd *, int): GC 80206120 forwards r3/r4 to 8007c1dc, which advances the seed word at +0 and
+ * fn_80206120(Rnd *, int): GC 80206120 forwards r3/r4 to 8007c1dc, which advances the seed word at +0 and
  * returns an int in [0, max]; Xbox 0x107b60 takes the generator in ecx and 0x3c on the stack, result in eax.
  * fn_801d2df0 takes the object read at +0xc0 (Xbox 0x1225c0 gets +0xd0 in ecx). */
 #include "match/ctx.h"
@@ -30,7 +30,7 @@ extern T0 D_80360434;
 extern f32 sda_m77c0;
 extern Rnd sda_m6630;
 extern void fn_801d2df0(void *p);
-extern int Rng_int(Rnd *r, int max);
+extern int fn_80206120(Rnd *r, int max);
 
 void FUN_80030f3c(Obj *self) {
     self->xb4 = 4;
@@ -41,5 +41,5 @@ void FUN_80030f3c(Obj *self) {
     } else {
         self->x9c = 2;
     }
-    self->x98 = 60.0f + Rng_int(&sda_m6630, 60);
+    self->x98 = 60.0f + fn_80206120(&sda_m6630, 60);
 }

@@ -1,10 +1,16 @@
 /* FUN_80206810 @ 80206810  EXACT with GC/2.7 -O4,s (variant bf) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
+typedef struct S80206810 {
+    char p0[0x20];
+    s32 x20;
+    char p24[0x30];
+    BF8 x54;
+} S80206810;
 M2C_UNK fn_80046ad0(s32);
 
-void fn_80206810(char *arg0) {
-    fn_80046ad0(M2C_FIELD(arg0, s32 *, 0x20));
-    ((BF8 *)((char *)(arg0) + 0x54))->b5 = 1;
-    ((BF8 *)((char *)(arg0) + 0x54))->b4 = 0;
+void fn_80206810(S80206810 *arg0) {
+    fn_80046ad0(arg0->x20);
+    arg0->x54.b5 = 1;
+    arg0->x54.b4 = 0;
 }

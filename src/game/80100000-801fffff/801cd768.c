@@ -6,8 +6,8 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { char p0[0x14]; float x14, x18, x1c; char p20[0x30c - 0x20]; F8 x30c; } T;
 typedef struct { char p0[0x50]; float x50; } A;
 typedef struct { char p0[4]; A *x4; char p8[8]; V4 x10; T *x20; char p24[0x18]; float x3c; char p40[8]; F8 x48; } O;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 static inline void set4(V4 *d, float x, float y, float z, float w) {
     d->x = x;
     d->y = y;
@@ -29,8 +29,8 @@ void fn_801cd768(O *o, V4 *out) {
         if (t != 0 && !t->x30c.c) {
             float r = o->x3c;
             float a = o->x4->x50;
-            float s = fn_802d17a8(a);
-            float c = fn_802d1d10(a);
+            float s = cos(a);
+            float c = sin(a);
             float w;
             calc(o, o->x20, r, 0.0f, s, c, w);
         }
