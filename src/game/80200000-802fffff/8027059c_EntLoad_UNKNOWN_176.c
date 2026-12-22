@@ -1,5 +1,17 @@
 /* EntLoad_UNKNOWN_176 @ 8027059c  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8027059ca {
+    void *x0;
+    char p4[0x4];
+    s32 x8;
+} S8027059ca;
+typedef struct S8027059cb {
+    char p0[0x28];
+    s32 x28;
+    char p2c[0xc];
+    s32 x38;
+    s32 x3c;
+} S8027059cb;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern u32 sda13_m6800;
 extern char D_8033E328[];
@@ -7,21 +19,21 @@ extern char D_8033E328[];
 s32 fn_801e81f4(s32);
 s32 fn_801e9290(s32, s32, s32, s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
-s32 fn_8027059c(char *arg0, char *arg1) {
+s32 fn_8027059c(char *arg0, S8027059ca *arg1) {
     s32 var_r31;
     u32 temp_r3;
-    char *temp_r30;
+    S8027059cb *temp_r30;
 
     temp_r3 = sda13_m6800;
-    temp_r30 = M2C_FIELD(arg1, char **, 0);
+    temp_r30 = arg1->x0;
     if (temp_r3 != 0U) {
-        fn_801e9290((s32) temp_r3, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(temp_r30, s32 *, 0x28), M2C_FIELD(temp_r30, s32 *, 0x38), M2C_FIELD(temp_r30, s32 *, 0x3C));
+        fn_801e9290((s32) temp_r3, arg1->x8, temp_r30->x28, temp_r30->x38, temp_r30->x3c);
         return 0;
     }
     var_r31 = fn_80268b30(0xBAC, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
         var_r31 = fn_801e81f4(var_r31);
     }
-    fn_801e9290(var_r31, M2C_FIELD(arg1, s32 *, 8), M2C_FIELD(temp_r30, s32 *, 0x28), M2C_FIELD(temp_r30, s32 *, 0x38), M2C_FIELD(temp_r30, s32 *, 0x3C));
+    fn_801e9290(var_r31, arg1->x8, temp_r30->x28, temp_r30->x38, temp_r30->x3c);
     return var_r31;
 }

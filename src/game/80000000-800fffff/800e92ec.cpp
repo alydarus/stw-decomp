@@ -1,4 +1,4 @@
-/* 800e92ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e92ec; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 800e92ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e92ec */
 //CPP
 #include "match/ctx.h"
 
@@ -35,15 +35,15 @@ extern CP *sda_m6030;
 extern f32 sda_m7020;
 extern f32 sda_m7e50;
 void fn_800dfbe8(void *);
-u8 EntityManager_get_entity_log(Lst *);
-u32 EntityManager_get_scripted_master_count(Lst *);
-Nm *EntityManager_get_scripted_master(Lst *, u32);
+u8 fn_8006b3ec(Lst *);
+u32 fn_8006b4e4(Lst *);
+Nm *fn_8006b4ec(Lst *, u32);
 u8 fn_80066434(Nm *);
 void fn_80205afc(Env *, void *);
 u16 fn_8005ad5c(int, int);
-int fn_802c9f14(char *, const char *, ...);
-char *fn_802cd314(char *, const char *);
-char *fn_802cd2d0(char *, const char *, u32);
+int sprintf(char *, const char *, ...);
+char *strcpy(char *, const char *);
+char *strncpy(char *, const char *, u32);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9f40
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -97,14 +97,14 @@ extern "C" void fn_800e92ec(O *o) {
         Env c;
         f32 px, py, pz, tx, ty, tz;
         fn_800dfbe8(D_8038d9e0);
-        q->xf2 = EntityManager_get_entity_log(&D_8035b330);
+        q->xf2 = fn_8006b3ec(&D_8035b330);
         o->x7b8 = D_8035b330.n;
         o->x7bc = D_80361984.xd0;
-        for (i = 0x122; i < 0x166; i++) fn_802cd314(D_8031d160[i], "");
+        for (i = 0x122; i < 0x166; i++) strcpy(D_8031d160[i], "");
         cpy(D_8031d160[0x122], "Back");
         cpy(D_8031d160[0x144], "Back");
         if (sda_m6030 != 0) {
-            fn_802c9f14(D_8031d160[0xe6], "checkpoint: %d", sda_m6030->x18);
+            sprintf(D_8031d160[0xe6], "checkpoint: %d", sda_m6030->x18);
         } else {
             cpy(D_8031d160[0xe6], "No checkpoint");
         }
@@ -118,38 +118,38 @@ extern "C" void fn_800e92ec(O *o) {
         ty = e.tgt.y;
         tz = e.tgt.z;
         c.l = e.l;
-        fn_802c9f14(D_8031d160[0x77] + 0xd, "%d", c.l.n);
-        fn_802c9f14(D_8031d160[0x78] + 0xd, "%d", c.l.col.r);
-        fn_802c9f14(D_8031d160[0x79] + 0xd, "%d", c.l.col.g);
-        fn_802c9f14(D_8031d160[0x7a] + 0xd, "%d", c.l.col.b);
-        fn_802c9f14(D_8031d160[0x7b] + 0xd, "%d", c.l.col.a);
-        fn_802c9f14(D_8031d160[0x7c] + 0xd, "%f", px);
-        fn_802c9f14(D_8031d160[0x7d] + 0xd, "%f", pz);
-        fn_802c9f14(D_8031d160[0x7e] + 0xd, "%f", py);
-        fn_802c9f14(D_8031d160[0x7f] + 0xd, "%f", tx);
-        fn_802c9f14(D_8031d160[0x80] + 0xd, "%f", tz);
-        fn_802c9f14(D_8031d160[0x81] + 0xd, "%f", ty);
-        fn_802c9f14(D_8031d160[0x82] + 0xd, "%d", c.l.fog.r);
-        fn_802c9f14(D_8031d160[0x83] + 0xd, "%d", c.l.fog.g);
-        fn_802c9f14(D_8031d160[0x84] + 0xd, "%d", c.l.fog.b);
-        fn_802c9f14(D_8031d160[0x85] + 0xd, "%d", c.l.amb.r);
-        fn_802c9f14(D_8031d160[0x86] + 0xd, "%d", c.l.amb.g);
-        fn_802c9f14(D_8031d160[0x87] + 0xd, "%d", c.l.amb.b);
-        fn_802c9f14(D_8031d160[0x88] + 0xd, "%d", c.l.sh.r);
-        fn_802c9f14(D_8031d160[0x89] + 0xd, "%d", c.l.sh.g);
-        fn_802c9f14(D_8031d160[0x8a] + 0xd, "%d", c.l.sh.b);
-        fn_802c9f14(D_8031d160[0x8b] + 0xd, "%d", c.l.sh.a);
-        fn_802c9f14(D_8031d160[0x8c] + 0xd, "%.02f", sda_m7020);
-        fn_802c9f14(D_8031d160[0x8d] + 0xd, "%.03f", sda_m7e50);
+        sprintf(D_8031d160[0x77] + 0xd, "%d", c.l.n);
+        sprintf(D_8031d160[0x78] + 0xd, "%d", c.l.col.r);
+        sprintf(D_8031d160[0x79] + 0xd, "%d", c.l.col.g);
+        sprintf(D_8031d160[0x7a] + 0xd, "%d", c.l.col.b);
+        sprintf(D_8031d160[0x7b] + 0xd, "%d", c.l.col.a);
+        sprintf(D_8031d160[0x7c] + 0xd, "%f", px);
+        sprintf(D_8031d160[0x7d] + 0xd, "%f", pz);
+        sprintf(D_8031d160[0x7e] + 0xd, "%f", py);
+        sprintf(D_8031d160[0x7f] + 0xd, "%f", tx);
+        sprintf(D_8031d160[0x80] + 0xd, "%f", tz);
+        sprintf(D_8031d160[0x81] + 0xd, "%f", ty);
+        sprintf(D_8031d160[0x82] + 0xd, "%d", c.l.fog.r);
+        sprintf(D_8031d160[0x83] + 0xd, "%d", c.l.fog.g);
+        sprintf(D_8031d160[0x84] + 0xd, "%d", c.l.fog.b);
+        sprintf(D_8031d160[0x85] + 0xd, "%d", c.l.amb.r);
+        sprintf(D_8031d160[0x86] + 0xd, "%d", c.l.amb.g);
+        sprintf(D_8031d160[0x87] + 0xd, "%d", c.l.amb.b);
+        sprintf(D_8031d160[0x88] + 0xd, "%d", c.l.sh.r);
+        sprintf(D_8031d160[0x89] + 0xd, "%d", c.l.sh.g);
+        sprintf(D_8031d160[0x8a] + 0xd, "%d", c.l.sh.b);
+        sprintf(D_8031d160[0x8b] + 0xd, "%d", c.l.sh.a);
+        sprintf(D_8031d160[0x8c] + 0xd, "%.02f", sda_m7020);
+        sprintf(D_8031d160[0x8d] + 0xd, "%.03f", sda_m7e50);
         j = o->x7b0;
-        for (k = 0x10c; k < 0x120 && j < EntityManager_get_scripted_master_count(&D_8035b330); k++) {
-            p = EntityManager_get_scripted_master(&D_8035b330, j++);
-            fn_802cd2d0(d = D_8031d160[k], p->name(), 0x28);
+        for (k = 0x10c; k < 0x120 && j < fn_8006b4e4(&D_8035b330); k++) {
+            p = fn_8006b4ec(&D_8035b330, j++);
+            strncpy(d = D_8031d160[k], p->name(), 0x28);
             d[0x28] = 0;
             o->x28[k] = fn_80066434(p);
         }
         for (; k < 0x120; k++) {
-            fn_802cd314(D_8031d160[k], "");
+            strcpy(D_8031d160[k], "");
             o->x28[k] = 0;
         }
         for (i = 0; i < 0x14; i++) {
@@ -176,7 +176,7 @@ extern "C" void fn_800e92ec(O *o) {
         }
         o->x28[0x4c] = o->x28[0x3a];
         o->x7c8 = 0;
-        fn_802c9f14(D_8031d160[0x71], "Cross on Bone '%s' (%d)", D_8031cd20[o->x7c8], o->x7c8);
+        sprintf(D_8031d160[0x71], "Cross on Bone '%s' (%d)", D_8031cd20[o->x7c8], o->x7c8);
         q->x798 = 1;
     }
 }

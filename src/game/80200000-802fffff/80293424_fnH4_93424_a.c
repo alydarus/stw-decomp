@@ -1,15 +1,20 @@
 /* fnH4_93424_a @ 80293424  EXACT GC/2.7 -O4,s -str pool (worker H4) */
+/* System clear, the twin of 80288b84: 80293720 releases each live item (count +6) with the block +0x10, then the pointer
+   list +0xc is rebuilt over all items (capacity +4) of the 0x24-byte item array +8; none live. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-void fn_80293720(void *a, void *b);
-void fn_80293424(char *s) {
+
+typedef struct Item { u8 b[0x24]; } Item;
+typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 x10[1]; } Sys;
+void fn_80293720(Item *a, u8 *b);
+
+void fn_80293424(Sys *s) {
     u16 i;
     u16 k;
-    for (i = 0; i < *(u16 *)(s + 6); i++) {
-        fn_80293720((void *)((u32 *)*(char **)(s + 0xc))[i], s + 0x10);
+    for (i = 0; i < s->n; i++) {
+        fn_80293720(s->arr[i], s->x10);
     }
-    for (k = 0; k < *(u16 *)(s + 4); k++) {
-        ((char **)*(char **)(s + 0xc))[k] = *(char **)(s + 8) + k * 0x24;
+    for (k = 0; k < s->cap; k++) {
+        s->arr[k] = &s->items[k];
     }
-    *(u16 *)(s + 6) = 0;
+    s->n = 0;
 }

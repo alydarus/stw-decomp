@@ -1,4 +1,4 @@
-/* 800eace0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800eace0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 800eace0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800eace0 */
 //CPP
 #include "match/ctx.h"
 
@@ -125,7 +125,7 @@ void fn_801471d8(char *, char *);
 void fn_801470b0(char *);
 void fn_80043d1c(void);
 void fn_80163904(int, Fighter *);
-double fn_802d17a8(double);
+double cos(double);
 void fn_80040824(Fighter *, Fighter *, int);
 void fn_8004bd64(Fighter *, int, Fighter *, int, int);
 void fn_80020ddc(Activity *, char *);
@@ -149,9 +149,9 @@ u8 fn_800570d0(Keys *);
 void fn_8006cfc0(int);
 void fn_800570b0(Keys *);
 void fn_8007d26c(int, int);
-int fn_802c9f14(char *, char *, ...);
+int sprintf(char *, char *, ...);
 void fn_80055d08(Fighter *);
-void fn_80055c1c(Fighter *);
+void FUN_80055c1c(Fighter *);
 void fn_80055cd4(Fighter *);
 void fn_800ec41c(DebugMenu *);
 void fn_800ec420(DebugMenu *);
@@ -165,10 +165,10 @@ void fn_8023f298(char *, char *, int);
 void fn_8023f2c4(char *);
 void fn_8023f2f8(char *);
 void fn_8023f32c(char *, char *);
-u32 EntityManager_get_scripted_master_count(char *);
-Spawner *EntityManager_get_scripted_master(char *, u32);
-void fn_802cd2d0(char *, char *, int);
-void fn_802cd314(char *, char *);
+u32 fn_8006b4e4(char *);
+Spawner *fn_8006b4ec(char *, u32);
+void strncpy(char *, char *, int);
+void strcpy(char *, char *);
 u8 fn_80066434(Spawner *);
 void fn_80066724(Spawner *, int);
 }
@@ -179,15 +179,15 @@ static inline u8 IsBlocked(const Fighter *f) { return f->x233.b0; }
 inline void ListSpawners(DebugMenu *menu) {
     u32 slot, i;
     slot = FirstSpawn;
-    for (i = menu->firstSpawn; slot < NextPage && i < EntityManager_get_scripted_master_count(D_8035b330);) {
-        Spawner *o = EntityManager_get_scripted_master(D_8035b330, i++);
-        fn_802cd2d0(D_8031d160[slot].text, o->Name(), 0x28);
+    for (i = menu->firstSpawn; slot < NextPage && i < fn_8006b4e4(D_8035b330);) {
+        Spawner *o = fn_8006b4ec(D_8035b330, i++);
+        strncpy(D_8031d160[slot].text, o->Name(), 0x28);
         D_8031d160[slot].text[0x28] = 0;
         menu->on[slot] = fn_80066434(o);
         slot++;
     }
     for (; slot < NextPage; slot++) {
-        fn_802cd314(D_8031d160[slot].text, "");
+        strcpy(D_8031d160[slot].text, "");
         menu->on[slot] = 0;
     }
 }
@@ -229,7 +229,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         menu->on[KeepReset] = 0;
         menu->on[KeepOff] = 0;
         menu->on[KeepByLos] = 0;
-        sda13_m7e08 = fn_802d17a8(0.7853982f);
+        sda13_m7e08 = cos(0.7853982f);
     }
     if (item == EnemiesOnly) menu->on[FriendsOnly] = 0;
     if (item == FriendsOnly) menu->on[EnemiesOnly] = 0;
@@ -427,22 +427,22 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     }
     if (item == CrossOnBone && !menu->on[CrossOnBone]) {
         menu->bone = 0;
-        fn_802c9f14(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
+        sprintf(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
     }
     if (item == PrevBone) {
         menu->bone--;
-        fn_802c9f14(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
+        sprintf(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
         menu->wait = 10;
     }
     if (item == NextBone) {
         menu->bone++;
         if (menu->bone >= 0x23) menu->bone = 0;
-        fn_802c9f14(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
+        sprintf(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
         menu->wait = 10;
     }
     if (item == ResetBone) {
         menu->bone = 0;
-        fn_802c9f14(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
+        sprintf(D_8031d160[CrossOnBone].text, "Cross on Bone '%s' (%d)", D_8031cd20[menu->bone], menu->bone);
         menu->wait = 10;
     }
     if (menu->on[FlamingArrows]) {
@@ -450,7 +450,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         menu->wait = 10;
     }
     if (menu->on[Invisible]) {
-        fn_80055c1c(sda13_m7708);
+        FUN_80055c1c(sda13_m7708);
         menu->wait = 10;
     }
     if (menu->on[RagePickup]) {
@@ -540,8 +540,8 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == PrevPage) {
         menu->on[item] = 0;
         if (menu->firstSpawn == 0) {
-            u32 n = EntityManager_get_scripted_master_count(D_8035b330);
-            menu->firstSpawn = n - EntityManager_get_scripted_master_count(D_8035b330) % 20;
+            u32 n = fn_8006b4e4(D_8035b330);
+            menu->firstSpawn = n - fn_8006b4e4(D_8035b330) % 20;
         } else {
             menu->firstSpawn -= 20;
         }
@@ -550,11 +550,11 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == NextPage) {
         menu->on[item] = 0;
         menu->firstSpawn += 20;
-        if (menu->firstSpawn >= EntityManager_get_scripted_master_count(D_8035b330)) menu->firstSpawn = 0;
+        if (menu->firstSpawn >= fn_8006b4e4(D_8035b330)) menu->firstSpawn = 0;
         ListSpawners(menu);
     }
     if (item >= FirstSpawn && item < NextPage) {
-        Spawner *o = EntityManager_get_scripted_master(D_8035b330, menu->firstSpawn + item - FirstSpawn);
+        Spawner *o = fn_8006b4ec(D_8035b330, menu->firstSpawn + item - FirstSpawn);
         fn_80066724(o, fn_80066434(o) ? 0 : 1);
     }
     if (item == Star) menu->on[Star] = 0;

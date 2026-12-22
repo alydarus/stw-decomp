@@ -1,4 +1,4 @@
-/* 80067368 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80067368; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 80067368 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80067368 */
 //CPP
 #include "match/ctx.h"
 
@@ -44,11 +44,11 @@ extern u8 sda_m6ffc;
 extern int sda_m7f1c;
 void fn_8006b3d8(void);
 char *fn_80075154(char *);
-void fn_802cd2a4(char *, const char *);
+void strcat(char *, const char *);
 void *fn_80268b30(int, char *, const char *, int, int);
 void fn_80268d78(void *);
-void EntityArray_alloc(void *, int, const char *);
-void EntityTypes_alloc(void *, int, const char *);
+void fn_8006b914(void *, int, const char *);
+void fn_8006b878(void *, int, const char *);
 void fn_80067ad0(O *, L *);
 void fn_80205df0(char *, const char *);
 void fn_80162370(char *);
@@ -118,7 +118,7 @@ extern "C" void fn_80067368(O *o) {
     F f;
     if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
     else scpy(name, "");
-    fn_802cd2a4(name, "ENTITIES\\TEST.ENT");
+    strcat(name, "ENTITIES\\TEST.ENT");
     {
         Str s(name);
         vopen(&f, s.c_str());
@@ -147,13 +147,13 @@ extern "C" void fn_80067368(O *o) {
     n4 = n3 - 4;
     f.read(o->x3c, n4);
     f.close();
-    EntityArray_alloc(&o->xc, h->x14 + 200, "entities");
+    fn_8006b914(&o->xc, h->x14 + 200, "entities");
     for (i = 0; i < o->x10; i++) o->xc[i] = 0;
     o->x30 = o->x34 = h->x14;
     sda_m602c = 0;
     sda_m6030 = 0;
     sda_m6ffc = 0;
-    EntityTypes_alloc(&o->x18, h->x14, "entity types");
+    fn_8006b878(&o->x18, h->x14, "entity types");
     for (i = 0; i < o->x1c; i++) o->x18[i] = sda_m7f1c;
     l.a = p1;
     l.h = h;

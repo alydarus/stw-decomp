@@ -17,8 +17,8 @@ typedef struct E {
 } E;
 extern float sda_m66bc;
 extern E *sda_m66c0;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern void fn_800808b8(E *, void *);
 void fn_801f73cc(void) {
     C4 c;
@@ -62,8 +62,8 @@ void fn_801f73cc(void) {
             row2[3] = 0.0f;
             row1[3] = 0.0f;
             m.m[0][3] = 0.0f;
-            s = fn_802d17a8(a);
-            co = fn_802d1d10(a);
+            s = cos(a);
+            co = sin(a);
             for (k = 0; k < 4; k++) {
                 x = m.m[0][k];
                 m.m[0][k] = x * s + co * row2[k];

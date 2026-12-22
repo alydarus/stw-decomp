@@ -1,20 +1,30 @@
 /* FUN_80168fc4 @ 80168fc4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_80169038();
-M2C_UNK fn_801697fc(char *);
-
-void fn_80168fc4(char *arg0) {
-    f32 temp_f0;
-
-    fn_80169038();
-    fn_801697fc(arg0);
-    if (((u8) M2C_FIELD(arg0, u8 *, 0x2C) != 0) && ((u8) M2C_FIELD(arg0, u8 *, 0x14) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0) = 0;
-        temp_f0 = (0.0f);
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (1000.0f);
-        M2C_FIELD(arg0, f32 *, 8) = temp_f0;
-        M2C_FIELD(arg0, f32 *, 0xC) = temp_f0;
-        M2C_FIELD(arg0, s8 *, 0x15) = 1;
-        M2C_FIELD(arg0, s8 *, 0x39) = 0;
+/* state of the eye leash used by LeashEye_limit_distance_b (801f1b64); layout as in 8016906c */
+typedef struct Leash {
+    s32 x0;
+    f32 x4, x8, xc, x10;
+    u8 x14, x15;
+    u8 x16[0x2c - 0x16];
+    u8 x2c;
+    u8 x2d[0x38 - 0x2d];
+    u8 x38, x39;
+    u8 x3a[2];
+    f32 x3c;
+} Leash;
+void fn_80169038(Leash *);
+void fn_801697fc(Leash *);
+void fn_80168fc4(Leash *l) {
+    f32 zero;
+    fn_80169038(l);
+    fn_801697fc(l);
+    if ((l->x2c != 0) && (l->x14 != 0)) {
+        l->x0 = 0;
+        zero = 0.0f;
+        l->x4 = 1000.0f;
+        l->x8 = zero;
+        l->xc = zero;
+        l->x15 = 1;
+        l->x39 = 0;
     }
 }
