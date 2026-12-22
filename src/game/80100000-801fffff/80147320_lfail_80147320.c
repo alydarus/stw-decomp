@@ -4,4 +4,5 @@
 extern char D_8035B330[];
 extern s32 sda13_m68a8;
 int fn_800f6cf4(int);
-int fn_80147320(char *p) { return *(f32 *)(p + 0x14) > 0.0f; }
+typedef struct Timer14 { u8 x0[0x14]; f32 x14; } Timer14;
+int fn_80147320(Timer14 *t) { return t->x14 > 0.0f; }

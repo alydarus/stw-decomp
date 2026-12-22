@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { char p[0x31]; u8 x31; u8 x32; } T;
 typedef struct { char p[0xc]; T *arr[1]; } X;
-typedef struct { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float x50; char p54[0x188 - 0x54]; X *x188; char p18c[0x194 - 0x18c]; int x194; char p198[0x1ac - 0x198]; int x1ac; char p1b0[0x1c4 - 0x1b0]; u8 x1c4; } E;
+typedef struct { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float yaw; char p54[0x188 - 0x54]; X *skeleton; char p18c[0x194 - 0x18c]; int anim_frame; char p198[0x1ac - 0x198]; int anim_id; char p1b0[0x1c4 - 0x1b0]; u8 x1c4; } E;
 typedef struct { char p[0xc8]; int xc8; char pcc[4]; void *xd0; char pd4[0xf0 - 0xd4]; u8 xf0; char pf1[3]; int xf4; int xf8; u8 xfc; } G;
 typedef struct { char p[0x124]; char x124[8]; char *x12c; } H;
 typedef struct { char p[0x218]; int v; } EL;
@@ -40,13 +40,13 @@ void fn_8025bcc8(O *o) {
     }
     {
         E *e = o->x4;
-        if (e->x50 != a) e->x1c4 = 1;
-        e->x50 = a;
+        if (e->yaw != a) e->x1c4 = 1;
+        e->yaw = a;
     }
     if (!o->x18) {
         E *e = o->x4;
-        T *t = e->x188->arr[e->x1ac];
-        if (!o->x19 && e->x194 >= t->x32) {
+        T *t = e->skeleton->arr[e->anim_id];
+        if (!o->x19 && e->anim_frame >= t->x32) {
             G *g = sda_m62a8;
             if (g->xf4 == -1) {
                 g->xf4 = fn_802638ac(sda_m69c0->x124, 2, -1.0f, g->xc8);
@@ -60,7 +60,7 @@ void fn_8025bcc8(O *o) {
             sda_m62a8->xf0 = 0;
             o->x19 = 1;
         }
-        if (o->x4->x194 >= t->x31) {
+        if (o->x4->anim_frame >= t->x31) {
             fn_8025cd3c(sda_m62a8->xd0, o->x10);
             o->x18 = 1;
         }

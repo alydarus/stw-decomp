@@ -1,13 +1,24 @@
 /* fn_802276fc @ 802276fc  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
-void fn_802276fc(char *arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, f32 farg0) {
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_CFIELD(arg3, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_CFIELD(arg3, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_CFIELD(arg3, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_CFIELD(arg3, f32 *, 0xC);
-    M2C_FIELD(arg0, f32 *, 0x30) = farg0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x24) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+typedef struct S802276fc {
+    char p0[0x14];
+    f32 x14;
+    f32 x18;
+    f32 x1c;
+    f32 x20;
+    s32 x24;
+    s32 x28;
+    s32 x2c;
+    f32 x30;
+} S802276fc;
+void fn_802276fc(S802276fc *arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, f32 farg0) {
+    arg0->x14 = (f32) M2C_CFIELD(arg3, f32 *, 0);
+    arg0->x18 = (f32) M2C_CFIELD(arg3, f32 *, 4);
+    arg0->x1c = (f32) M2C_CFIELD(arg3, f32 *, 8);
+    arg0->x20 = (f32) M2C_CFIELD(arg3, f32 *, 0xC);
+    arg0->x30 = farg0;
+    arg0->x2c = arg4;
+    arg0->x24 = arg2;
+    arg0->x28 = arg1;
 }

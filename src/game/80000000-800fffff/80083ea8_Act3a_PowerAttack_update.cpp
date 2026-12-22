@@ -34,7 +34,7 @@ struct Act3a_PowerAttack : Activity {    /* vtable 0x8031820c */
 };
 extern "C" {
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 }
 /* same inline as in 80082658 */
 static inline f32 FrameTime(int frame) { return 0.05f * (f32)frame; }
@@ -50,7 +50,7 @@ static inline void Play(Actor *a, int motion, int loop) {
         a->loopEnd = a->frame + 2;
         a->loopTime = FrameTime(a->loopEnd) - a->loopFrom;
     }
-    fn_800abb38(a->timer, a->timer);
+    FUN_800abb38(a->timer, a->timer);
 }
 extern "C" void fn_80083ea8(Act3a_PowerAttack *p) {
     if (p->x10 == 0) {

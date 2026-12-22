@@ -7,7 +7,7 @@ typedef unsigned char u8;
 /* classes as in 800661c4, which registers this destructor for the object at 0x8035a138 */
 extern "C" {
 extern int sda_m7580;    /* how many lights are active */
-void fn_8020c060(int id);
+void FUN_8020c060(int id);
 void fn_80268d78(void *);
 }
 inline void operator delete(void *p) { fn_80268d78(p); }
@@ -29,7 +29,7 @@ struct SlotLight {
     ~SlotLight() {
         if (active) {
             sda_m7580--;
-            fn_8020c060(id);
+            FUN_8020c060(id);
         }
     }
 };

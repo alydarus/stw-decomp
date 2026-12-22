@@ -49,7 +49,7 @@ extern char D_8035b330[];
 extern int fn_8006a3a8(void *, L1 *);
 extern void fn_80146978(void *, P *);
 extern void fn_8006a43c(void *, int);
-void fn_801480b8(void *o, const float *pos, const float *v) {
+extern "C" void fn_801480b8(void *o, const float *pos, const float *v) {
     L1 a;
     P p;
     int h;

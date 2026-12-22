@@ -1,6 +1,10 @@
 /* CL_802707a8 @ 802707a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
 #include "match/ctx.h"
+typedef struct S802707a8 {
+    char p0[0xc];
+    void *xc;
+} S802707a8;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -39,11 +43,11 @@ extern char D_8033E328[];
 void fn_8002f6f4(T_8002f524 *, char *);
 void fn_8002ecd4(T_8002f524 *, char *, char *);
 void fn_80172114(int, T_8002f524 *);
-T_8002f524 *fn_802707a8(char *self, char **argp) {
+extern "C" T_8002f524 *fn_802707a8(S802707a8 *self, char **argp) {
     char *s = *argp;
     T_8002f524 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8002f524;
     fn_8002f6f4(o, s + 0x70);
-    fn_80172114(((int *)*(char **)(self + 0xc))[*(int *)(s + 0x38)], o);
+    fn_80172114(((int *)self->xc)[*(int *)(s + 0x38)], o);
     fn_8002ecd4(o, s + 0x40, s + 0x58);
     return o;
 }

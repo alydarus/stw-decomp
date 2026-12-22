@@ -8,8 +8,8 @@ typedef struct E {
 } E;
 typedef struct G { E *arr[50]; char pc8[0xc]; int xd4; } G;
 typedef struct M { char p[0x1c]; u8 x1c; u8 x1d; } M;
-typedef struct D { char p[0x52]; short x52; } D;
-typedef struct P { char p[0x310]; D *x310; char p314[6]; short x31a; } P;
+typedef struct D { char p[0x52]; short max_health; } D;
+typedef struct P { char p[0x310]; D *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */ char p314[6]; short hp; } P;
 typedef struct Q { char p[0xc0]; M *xc0; } Q;
 typedef struct T { char p[0x2c]; Q *x2c; char p30[0xc]; P *x3c; } T;
 extern G *sda_m62a8;
@@ -20,7 +20,7 @@ extern void fn_802586cc(G *);
 extern void fn_80258434(G *);
 extern void fn_8006a9e4(char *, E *, V4 *, int, int, int, int);
 extern int fn_80206120(int *, int);
-static inline short maxhp(P *p) { return p->x310->x52; }
+static inline short maxhp(P *p) { return p->stats->max_health; }
 static inline E *pop(void) {
     G *g = sda_m62a8;
     int i;
@@ -69,7 +69,7 @@ void fn_802600b4(T *t) {
         case 0x34: p = 0; break;
         }
         if (p != 0) {
-            if (t->x3c->x31a < maxhp(t->x3c) >> 1) p += 0x14;
+            if (t->x3c->hp < maxhp(t->x3c) >> 1) p += 0x14;
             if (fn_80206120(&sda_m6630, 100) < p) {
                 V4 v;
                 v.x = e->pos.x; v.y = e->pos.y; v.z = e->pos.z; v.w = e->pos.w;

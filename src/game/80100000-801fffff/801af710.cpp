@@ -35,8 +35,8 @@ extern "C" void fn_801b84e0(O *, V4 *, P *, V4 *, float);
 extern "C" void fn_80040aac(Ob *, int, float);
 extern "C" int fn_80194e68(void *, P *, int);
 extern "C" double fn_802d1ea0(double, double);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -104,10 +104,10 @@ extern "C" void fn_801af710(O *o) {
         {
             float a = p->x3c;
             float b = p->x38;
-            float s1 = (float)fn_802d17a8(a);
-            float c1 = (float)fn_802d1d10(a);
-            float s2 = (float)fn_802d17a8(b);
-            float c2 = (float)fn_802d1d10(b);
+            float s1 = (float)cos(a);
+            float c1 = (float)sin(a);
+            float s2 = (float)cos(b);
+            float c2 = (float)sin(b);
             m.m[0][0] = s2;
             m.m[0][1] = c2 * c1;
             m.m[0][2] = c2 * s1;

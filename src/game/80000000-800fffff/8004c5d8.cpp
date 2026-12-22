@@ -55,7 +55,7 @@ extern const float sda2_m7964;
 u8 fn_8004d394(f32, Obj *, int *, Obj *, u8, u8);
 void fn_80051ffc(f32, Obj *, Obj *, int);
 u8 fn_8004ad9c(Obj *, void *);
-u32 fn_8004c384(Obj *, void *, Obj *, u8, Bits *);
+u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
 void fn_800574e4(char *, int);
 void fn_801edaac(Cnt *, int);
 void fn_800e0204(f32, char *, V4 *);
@@ -67,7 +67,7 @@ void fn_8004adf0(Obj *, int, Obj *);
 void fn_8009f708(Cfg **, Obj *);
 void fn_80022860(Bits *, Obj *);
 void fn_8015e46c(Obj *, int, int);
-void fn_801cee08(Obj *);
+void fn(Obj *);
 void fn_801cef68(Obj *);
 void fn_801cf01c(Obj *);
 void fn_8004a1ac(Obj *, bool);
@@ -136,7 +136,7 @@ static inline int Round(f32 x) {
 }
 
 static inline void Credit(Obj *o, Obj *by) {
-    if (by == sda13_m7708) fn_801cee08(o);
+    if (by == sda13_m7708) fn(o);
     else fn_801cef68(by);
 }
 static inline Bits *Mark(Obj *o) {
@@ -252,7 +252,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     }
     front = fn_8004ad9c(o, dir);
     if (o->b5d0.b6 && front && !hard) {
-        u32 b = fn_8004c384(o, dir, att, p7, fl);
+        u32 b = character_missile_block_check(o, dir, att, p7, fl);
         if (b) {
             if (IsPlayer(o)) {
                 D_80448bc0.b752.b2 = 1;

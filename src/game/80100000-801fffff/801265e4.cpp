@@ -1,5 +1,6 @@
 /* 801265e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801265e4 */
 //CPP
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 
 
@@ -18,7 +19,7 @@ static const char *pixelFormatName[18] = {
 };
 typedef unsigned short u16;
 struct Bits { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct Stats { char p0[0x5b]; u8 x5b; s8 x5c; char p5d[0x61 - 0x5d]; s8 x61; char p62[0x73 - 0x62]; u8 x73; s8 x74; };
+struct Stats { char p0[0x5b]; u8 max_muller_count; s8 mullered_block_count; char p5d[0x61 - 0x5d]; s8 totally_mullered_block_count; char p62[0x73 - 0x62]; u8 ideal_min_attackers; s8 effective_attacker_num; };
 struct Fighter;
 struct Crowd { Fighter *x0; char p4[8]; u16 xc; };
 struct Engaged { char p0[0x10]; u8 b10; char p11; u16 h12; char p14[4]; Crowd *x18; };
@@ -168,10 +169,10 @@ static inline void DropTarget(Brain *o) {
     if (o->x2c) {
         fn_800a1580(&o->x2c->x310, o->x24);
         t = o->x2c;
-        if (t->x434 > (u32)o->x24->x310->x74) t->x434 = t->x434 - o->x24->x310->x74;
+        if (t->x434 > (u32)o->x24->x310->effective_attacker_num) t->x434 = t->x434 - o->x24->x310->effective_attacker_num;
         else t->x434 = 0;
-        t->x430.a0 = t->x434 >= t->x310->x73;
-        t->x430.a1 = t->x434 >= t->x310->x73 * 2;
+        t->x430.a0 = t->x434 >= t->x310->ideal_min_attackers;
+        t->x430.a1 = t->x434 >= t->x310->ideal_min_attackers * 2;
         o->x74.a6 = 1;
         o->x38 = 0.0f;
         if (o->x2c->Rival() == o->x24) o->x2c->x438 = 0;
@@ -187,7 +188,7 @@ static inline void UpdateCrowd(Brain *o) {
 }
 /* 80128b64 has the same test */
 static inline u8 Full(Brain *o, Fighter *c) {
-    u8 cap = o->x24->x310->x5b;
+    u8 cap = o->x24->x310->max_muller_count;
     u8 lim = (cap * 5) >> 1;
     u8 r;
     if (c->x340 >= cap || c->x341 >= lim) r = 1;
@@ -196,7 +197,7 @@ static inline u8 Full(Brain *o, Fighter *c) {
 }
 static inline u8 OverLimit(Fighter *f) {
     u8 r;
-    if (f->x340 >= f->x310->x5c || f->x341 >= f->x310->x61) r = 1;
+    if (f->x340 >= f->x310->mullered_block_count || f->x341 >= f->x310->totally_mullered_block_count) r = 1;
     else r = 0;
     return r;
 }

@@ -51,9 +51,9 @@ extern "C" {
 
 extern f32 sda13_m8000;
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+void FUN_800abb38(void *, void *);
+double cos(double);
+double sin(double);
 double fn_802d1ea0(double, double);
 int fn_8004f874(A *, V4 *);
 void fn_8004f4b8(A *, f32);
@@ -96,7 +96,7 @@ static inline void setState(A *p, int s) {
     p->x1a0 = p->x198;
     p->x1a8 = p->x194 + 2;
     { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 static inline void s234(A *a) { a->f234.a0 = 1; a->x240 = 0; }
 static inline void s233(A *a) { a->f233.a6 = 0; a->f233.a7 = 1; }
@@ -115,8 +115,8 @@ D_80318220::D_80318220(A *a, V4 *p) : Mid_80318234(a) {
     x4->f234.a7 = 1;
     {
         f32 ang = a->x50;
-        f32 c = fn_802d17a8(ang);
-        f32 s = fn_802d1d10(ang);
+        f32 c = cos(ang);
+        f32 s = sin(ang);
         x2c = fn_802d1ea0(p->x, p->z);
         if (dot(rotY(0.0f, 0.0f, 1.0f, c, s), *p) > 0.0f) {
             setState(a, 0xab);

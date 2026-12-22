@@ -1,5 +1,7 @@
 /* 8017c1a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017c1a8 */
 //CPP
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -14,8 +16,8 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { float now, dt; int flag; float xc, x10; } GameClock;
 typedef struct { u8 p[0x28]; u8 x28; } T_803a7b14;
 typedef struct {
-    char p[0x50]; float x50; char p54[0x1ac - 0x54]; int x1ac; char p1b0[0x30c - 0x1b0]; u8 x30c;
-    char p30d[0x348 - 0x30d]; int x348;
+    char p[0x50]; float yaw; char p54[0x1ac - 0x54]; int anim_id; char p1b0[0x30c - 0x1b0]; u8 state30c;
+    char p30d[0x348 - 0x30d]; int attack_state;
 } E;
 typedef struct { float x0, x4, x8, xc; float x10, x14, x18; float x1c; int x20; E *x24; float x28; float x2c; } O;
 extern GameClock D_80360434;
@@ -48,14 +50,14 @@ extern "C" void fn_8017c1a8(O *p, V3 *v) {
     x = v->x;
     z = v->z;
     if (x * p->x10 + y * p->x14 + z * p->x18 < 0.0f) return;
-    if ((p->x24->x30c >> 6) & 1) {
+    if ((p->x24->state30c >> 6) & 1) {
         if (x * x + y * y + z * z > 1.5f) return;
-        a = (float)fn_802d1ea0(p->x10, p->x18) - p->x24->x50;
+        a = (float)fn_802d1ea0(p->x10, p->x18) - p->x24->yaw;
         r = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
         front = fn_8004ad9c(p->x24, p);
-        if (fn_80012ad0(&r) > 1.5707964f && front && ((p->x24->x30c >> 6) & 1) &&
-            (p->x24->x348 > 1 || D_803a7b14.x28 == 0)) {
-            if (p->x24->x1ac == 0x62) {
+        if (fn_80012ad0(&r) > 1.5707964f && front && ((p->x24->state30c >> 6) & 1) &&
+            (p->x24->attack_state > 1 || D_803a7b14.x28 == 0)) {
+            if (p->x24->anim_id == 0x62) {
                 fn_8017c4ac(p, 1);
             } else if (fn_8003af04(0.5f, p->x24, p)) {
                 fn_8017c4ac(p, 0);
@@ -65,7 +67,7 @@ extern "C" void fn_8017c1a8(O *p, V3 *v) {
     }
     if (v->x * v->x + v->y * v->y + v->z * v->z > 1.0f) return;
     if (p->x2c < 0.0f) return;
-    if ((p->x24->x30c >> 5) & 1) return;
+    if ((p->x24->state30c >> 5) & 1) return;
     pts[0].x = p->x0;
     pts[0].y = p->x4;
     pts[0].z = p->x8;

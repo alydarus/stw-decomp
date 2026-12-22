@@ -14,8 +14,8 @@ typedef struct A {
     char p[0x14];
     float x14, x18, x1c, x20;
     char p24[0x188 - 0x24];
-    Cnt *x188;
-    Mx *x18c;
+    Cnt *skeleton;
+    Mx *bone_matrices;
 } A;
 typedef struct O {
     float x0, x4, x8, xc;
@@ -47,13 +47,13 @@ u8 fn_80249db4(O *o, void *arg, float f) {
     if (!o->x10) {
         int n = o->x18 + 1;
         o->x18 = n;
-        if (n >= o->x28->x188->x4) o->x18 = 0;
+        if (n >= o->x28->skeleton->x4) o->x18 = 0;
         if (o->x1c < 0x20) {
             int k;
             for (k = 0; k < 0x20; k++) {
                 E *e = slot(o, k);
                 if (e->x14->x0[e->x14->x6].xc == 0xffffffff) {
-                    Mx *m = &o->x28->x18c[o->x18];
+                    Mx *m = &o->x28->bone_matrices[o->x18];
                     setv(&v, m->x, m->y, m->z);
                     fn_802495e8(e, &v);
                     o->x1c++;
