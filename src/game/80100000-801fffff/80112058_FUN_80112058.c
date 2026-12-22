@@ -1,19 +1,16 @@
-/* FUN_80112058 @ 80112058  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* Action::Run (800f4614, table 80322e58) follows next at +8. 80105cb8 tests the widget and menu overrides at +0/+4. */
+/* FUN_80112058 @ 80112058  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
+/* small base constructor shared by many pool elements (8011495c, 80115290, 8011560c, ...): vtable 80322e58 at +0xc */
+typedef struct PoolSmall {
+    s32 x0;
+    s32 x4;
+    s32 x8;
+    const void *vtbl;
+} PoolSmall;
 extern char D_80322E58[];
-
-struct Action {
-    struct Widget *widget;
-    struct Menu *menu;
-    struct Action *next;
-    char *vtable;
-};
-
-void fn_80112058(struct Action *action) {
-    action->vtable = D_80322E58;
-    action->widget = NULL;
-    action->menu = NULL;
-    action->next = NULL;
+void fn_80112058(PoolSmall *e) {
+    e->vtbl = D_80322E58;
+    e->x0 = 0;
+    e->x4 = 0;
+    e->x8 = 0;
 }

@@ -16,7 +16,7 @@ struct AnimPlayer {
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
 extern "C" void fn_8007b3ec(AnimPlayer *);
-extern "C" void fn_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 struct Character {
     char p0[0x14];
@@ -40,12 +40,12 @@ struct Character {
             anim.loopEndFrame = anim.frame + 2;
             anim.loopEnd = FrameTime(anim.loopEndFrame) - anim.loopStart;
         }
-        fn_800abb38(&anim, &anim);
+        FUN_800abb38(&anim, &anim);
     }
     void RestartAnim() {
         anim.time = 0.0f;
         anim.frame = 0;
-        fn_800abb38(&anim, &anim);
+        FUN_800abb38(&anim, &anim);
     }
 };
 struct Activity {

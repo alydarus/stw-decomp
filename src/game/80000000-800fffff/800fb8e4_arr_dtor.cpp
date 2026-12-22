@@ -5,6 +5,7 @@
 
 struct B { char d[12]; };
 struct T : B {  virtual ~T(); char pad[24]; };
-void fn_ffff0000(void *);
+/* the DOL's bl at +0x60 (0x4bffffa1) goes back to this function's own start, in all 24 copies of this helper
+   (800f8474 ... 800fea40); written as that self call */
 struct C { T *e; void *buf; int a, b; u32 n; };
-void fn_800fb8e4(C *c) { while (c->n) { c->n--; c->e[c->n].~T(); } if (c->buf) fn_ffff0000(c->buf); }
+extern "C" void fn_800fb8e4(C *c) { while (c->n) { c->n--; c->e[c->n].~T(); } if (c->buf) fn_800fb8e4((C *)c->buf); }

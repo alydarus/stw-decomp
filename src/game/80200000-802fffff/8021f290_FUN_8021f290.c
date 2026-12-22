@@ -1,16 +1,20 @@
 /* FUN_8021f290 @ 8021f290  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_8021f2fc(s32, s32);
-s32 fn_8021f290(char *arg0, s32 arg1) {
-    s32 temp_r4;
-    s32 temp_r5;
-
-    temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r5 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        fn_8021f2fc((*(s32 *)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5 * 4)))), arg1);
-        temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r4 + 1);
-        return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r4 * 4)))), s32 *, 4);
+#include "match/ptrpool.h"
+typedef struct Item_8021f290 {
+    char p0[0x4];
+    s32 id;    /* returned to the caller */
+} Item_8021f290;
+s32 fn_8021f2fc(void *, s32);
+/* sets up the next item of the pool with 8021f2fc; returns its id or -1 when the pool is full */
+s32 fn_8021f290(PtrPool *pool, s32 arg1) {
+    s32 n;
+    n = pool->count;
+    if (n < pool->cap) {
+        fn_8021f2fc(pool->items[n], arg1);
+        n = pool->count;
+        pool->count = n + 1;
+        return ((Item_8021f290 *)pool->items[n])->id;
     }
     return -1;
 }

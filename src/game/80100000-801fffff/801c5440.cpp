@@ -34,7 +34,7 @@ struct Skeleton {
 extern "C" {
 extern Matrix D_803ca968;    /* the identity */
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 }
 struct Model {
     char p0[0x14];
@@ -71,7 +71,7 @@ struct Model {
             float end = 0.05f * (float)loopFrame;
             loopLength = end - loopStart;
         }
-        fn_800abb38(player, player);
+        FUN_800abb38(player, player);
     }
 };
 struct Target { char p0[6]; u16 id; };

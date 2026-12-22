@@ -7,7 +7,7 @@
    Hit is the 0x20-byte output of fn_80086d28 (float read at +4, V4 * at +0x10, s16 at +0x18/+0x1a, int at +0x1c; same size as the
    H output struct in the 8004279c context). The function-local static float at 0x80478540 (guard byte 0x80478544) is initialised
    to 0.8f and not read here; it is written as a plain local static (TECHNIQUES CL24b) and named after its address.
-   FUN_80049390 reads 16 bytes of e+0x610 and fn_80089a94 reads up to +0x77 of e+0x450. pos (+0x14) as in include/include;
+   fn_80049390 reads 16 bytes of e+0x610 and fn_80089a94 reads up to +0x77 of e+0x450. pos (+0x14) as in include/include;
    other names are offsets. D_80478748 = r13 - 0x7538 (40 by 40 grid of 0x110-byte cells; fn_80071b28 in the merged sources), sda_m7708 = r13 - 0x7708. */
 #include "match/ctx.h"
 
@@ -72,7 +72,7 @@ extern void *D_80478748;
 extern void *sda_m7708;
 Cell *fn_80071b28(Grid *, const V3 *, void *, f32 *);
 u8 fn_80086d28(void *, V4_80042258 *, V4_80042258 *, Hit_80042258 *, int, f32);
-void FUN_80049390(char *, char *);
+void fn_80049390(char *, char *);
 u8 fn_80042570(E_80042258 *, V4_80042258 *, int *, f32);
 void fn_80089a94(void *);
 }
@@ -150,6 +150,6 @@ extern "C" u8 fn_80042258(E_80042258 *e) {
         e->f234.a2 = 1;
         e->x244 = 3;
     }
-    FUN_80049390(e->x610, static_cast<char *>(g));
+    fn_80049390(e->x610, static_cast<char *>(g));
     return 0;
 }

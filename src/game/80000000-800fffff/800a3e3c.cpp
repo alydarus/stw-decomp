@@ -43,7 +43,7 @@ extern char D_8038d9e0[];
 extern u8 D_803a64dc[];
 extern "C" {
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 void fn_80055d18(B *);
 void fn_80056324(A *);
 struct Ob2 *fn_8005650c(A *);
@@ -95,7 +95,7 @@ static inline void setState(A *p, int s, int n) {
     p->x1a0 = p->x198;
     p->x1a8 = p->x194 + n;
     { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(A *e) {

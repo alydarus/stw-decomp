@@ -4,7 +4,7 @@
 
 // variant 0: float rate;     float dx;      / rate = o->x310->x10 * gG.b;   
 #include "match/G2/act3.h"
-extern "C" double atan2(double, double);
+extern "C" double fn_802d1ea0(double, double);
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
 extern void fturn(Owner *, float, float);
@@ -34,7 +34,7 @@ void A::f() {
         dy = o->v2e4.y - o->v.y;
         t.x = dx; t.y = dy; t.z = dz;
         d = t;
-        o->x2fc = (float)atan2(d.x, d.z);
+        o->x2fc = (float)fn_802d1ea0(d.x, d.z);
         {
             float v = wrap(o->x2fc - o->x50, 6.2831855f);
             o->x300 = v;

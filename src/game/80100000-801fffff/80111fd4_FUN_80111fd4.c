@@ -1,21 +1,15 @@
-/* FUN_80111fd4 @ 80111fd4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* 801142d8 constructs the same element with a WString (80007f3c) followed by a zero word. */
+/* FUN_80111fd4 @ 80111fd4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-struct WString {
-    struct StringNode *node;
-};
-
-struct Elem_80111fd4 {
-    struct WString string;
+/* element of alloc__11Pool<4Elem> (8011310c / 801142d8): a WString (ctor 80007f3c __ct__7WStringFv) and a word */
+typedef struct WString { void *buf; } WString;
+typedef struct NamedWord {
+    WString name;
     s32 x4;
-    char pad8[8];
-};
+} NamedWord;
+void fn_80007f3c(WString *);
 
-extern void fn_80007f3c(struct WString *);
-
-struct Elem_80111fd4 *fn_80111fd4(struct Elem_80111fd4 *element) {
-    fn_80007f3c(&element->string);
-    element->x4 = 0;
-    return element;
+NamedWord *fn_80111fd4(NamedWord *e) {
+    fn_80007f3c(&e->name);
+    e->x4 = 0;
+    return e;
 }

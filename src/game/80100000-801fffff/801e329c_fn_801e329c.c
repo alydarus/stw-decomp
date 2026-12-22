@@ -3,7 +3,7 @@
    stored a possibly uninitialised local into bit 0x80 of +0x3c, here the literal 0).
    Rage meter: records whether the power can fire (bit 0x08), clears the ready bit (0x10) on blocking states;
    when ready and able it fires and flags the character's kind-5 order, otherwise it can cancel the power and
-   reset that order; while the power is active it counts time up to the limit and then calls fn801e3810.
+   reset that order; while the power is active it counts time up to the limit and then calls fn_801e3810.
    Evidence: both order blocks read `ai` into a local and test kind5_order(r->ch->ai) (two different address
    expressions, so the DOL loads ai->order twice); passing the same local twice merges the loads (5 OP). */
 /* 801edb2c reads the meter at +0x1a; 801edb50 sets +0x1d, and 801ee238 reads the float at +0x38. */
@@ -41,11 +41,11 @@ typedef struct Rage {
 typedef struct FrameTime { f32 a, dt; char p8[8]; } FrameTime;
 
 extern FrameTime D_80360434;
-u8 FUN_801edb18(PowerState *p);
-u8 Rage_is_active(PowerState *p);
-void FUN_801edb4c(PowerState *p);
-void MeleeModule_choose_state(Order *o);
-void fn801e3810(Rage *r);
+u8 fn_801edb18(PowerState *p);
+u8 fn_801ee234(PowerState *p);
+void fn_801edb4c(PowerState *p);
+void fn_80143d3c(Order *o);
+void fn_801e3810(Rage *r);
 
 static inline Order *kind5_order(Ai *ai)
 {
@@ -60,20 +60,20 @@ static inline Order *kind5_order(Ai *ai)
 
 void fn_801e329c(Rage *r)
 {
-    r->f3c.b08 = FUN_801edb18(r->ch->power);
-    if (r->ch->f30c.b80 || r->ch->f30c.b20 || Rage_is_active(r->ch->power))
+    r->f3c.b08 = fn_801edb18(r->ch->power);
+    if (r->ch->f30c.b80 || r->ch->f30c.b20 || fn_801ee234(r->ch->power))
         r->f3c.b10 = 0;
     else if (r->ch->f30c.b40 && !r->ch->f30c.b10)
         r->f3c.b10 = 0;
     if (r->f3c.b10) {
         if (r->f3c.b08) {
             Ai *ai;
-            FUN_801edb4c(r->ch->power);
+            fn_801edb4c(r->ch->power);
             ai = r->ch->ai;
             if (kind5_order(r->ch->ai)) {
                 Order *o = kind5_order(ai);
                 o->f64.b01 = 1;
-                if (o->state != 1) MeleeModule_choose_state(o);
+                if (o->state != 1) fn_80143d3c(o);
             }
         }
     } else {
@@ -83,7 +83,7 @@ void fn_801e329c(Rage *r)
             if (kind5_order(r->ch->ai)) {
                 Order *o = kind5_order(ai);
                 if (o->f64.b01) o->f64.b01 = 0;
-                if (o->state <= 1) MeleeModule_choose_state(o);
+                if (o->state <= 1) fn_80143d3c(o);
             }
         }
     }
@@ -92,7 +92,7 @@ void fn_801e329c(Rage *r)
             r->time = r->time + D_80360434.dt;
             if (r->time > r->limit) {
                 r->f3c.b80 = 1;
-                fn801e3810(r);
+                fn_801e3810(r);
             }
         }
     } else {

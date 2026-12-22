@@ -13,10 +13,10 @@ extern const K D_80300978[2];
 extern char D_8032e970[];
 extern void fn_801a1548(void);
 extern void fn_801a1660(void);
-extern int fn_802d2188(int, char *);
-extern void fn_802c2f6c(void *, void *);
+extern int stricmp(int, char *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_80199d18(M *, L *);
 extern void fn_80199fd4(void *, M *);
@@ -44,7 +44,7 @@ void fn_8019f480(O *o, u32 key, const Cfg *cfg) {
     L l;
     for (j = 0; j < 2; j++) {
         for (i = 0; i < cfg->n; i++) {
-            if (fn_802d2188(*(int *)((char *)cfg->recs + i * 0x1c + 4), D_80300978[j].name) == 0) {
+            if (stricmp(*(int *)((char *)cfg->recs + i * 0x1c + 4), D_80300978[j].name) == 0) {
                 Rec *r = (Rec *)((char *)cfg->recs + i * 0x1c);
                 Rec *t = (Rec *)((char *)o->slot + j * sizeof(Rec));
                 t->a0 = r->a0;
@@ -73,11 +73,11 @@ void fn_8019f480(O *o, u32 key, const Cfg *cfg) {
     o->x4 = kv;
     n = o->x4;
     if (o->xc) {
-        fn_802c2f6c(o->xc, fn_801a1660);
+        __destroy_new_array(o->xc, fn_801a1660);
         o->xc = 0;
     }
     if (n) {
-        o->xc = fn_802c3214(fn_80268b30(n * 0x374 + 0x10, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801a1548, fn_801a1660, 0x374, n);
+        o->xc = __construct_new_array(fn_80268b30(n * 0x374 + 0x10, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801a1548, fn_801a1660, 0x374, n);
     }
     n2 = o->x4;
     if (o->x10) {
