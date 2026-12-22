@@ -1,18 +1,12 @@
-/* FUN_8022aed8 @ 8022aed8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8022ab4c passes the same character to this setter and 8022ae44.
-   8022b0bc stores the result of AsCharacter at +9c. 8022b198 compares
-   elapsed time at +90 with the delay at +94 before applying the effect. */
+/* FUN_8022aed8 @ 8022aed8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-struct Character;
-struct Entity_8033ACB8 {
-    char base[0x94];
-    f32 delay;
-    char pad[4];
-    struct Character *taker;
-};
-
-void fn_8022aed8(struct Entity_8033ACB8 *entity, struct Character *taker, f32 delay) {
-    entity->delay = delay;
-    entity->taker = taker;
+typedef struct S8022aed8 {
+    char p0[0x94];
+    f32 x94;
+    char p98[0x4];
+    s32 x9c;
+} S8022aed8;
+void fn_8022aed8(S8022aed8 *arg0, s32 arg1, f32 farg0) {
+    arg0->x94 = farg0;
+    arg0->x9c = arg1;
 }

@@ -10,10 +10,10 @@
 // stick vector or straight ahead. Returns 1 when a push was given.
 // Is39 keeps the id in a local: the DOL reads it a second time for this test only (0x8002dfc0), into its own register.
 // ORIGINAL READS UNSET VALUE: the w of the scaled stick vector is never set (0x8002e05c stores f4, not written before); fix for PC port: w = 0.
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
-inline f32 cosf(f32 x) { return fn_802d17a8(x); }
-inline f32 sinf(f32 x) { return fn_802d1d10(x); }
+extern "C" double cos(double);
+extern "C" double sin(double);
+inline f32 cosf(f32 x) { return cos(x); }
+inline f32 sinf(f32 x) { return sin(x); }
 struct V4 {
     f32 x, y, z, w;
     V4() {}

@@ -1,26 +1,18 @@
-/* Ent_GENERIC_CHAT_MANAGER_init @ 8022748c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8026c364 passes the threshold, two booleans and an entity ID to 8022748c.
-   In 802274c4, +20 and +24 bracket a crossing of Character::health.hp
-   (character_generated.h +310, health_generated.h +a). +28 selects the direction,
-   +2c feeds 8006a218 and +30 controls removal from the active list via 800668a0. */
+/* Ent_GENERIC_CHAT_MANAGER_init @ 8022748c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-struct Entity_80339F80 {
-    char vtable[4];
-    u16 triggerId;
-    char base[0x20 - 6];
-    int threshold;
-    int previousHp;
-    u8 below;
-    int entityId;
-    u8 removeOnTrigger;
-};
-
-void fn_8022748c(struct Entity_80339F80 *entity, int threshold, u8 below,
-                 int entityId, u8 removeOnTrigger) {
-    entity->threshold = threshold;
-    entity->previousHp = threshold;
-    entity->below = below;
-    entity->entityId = entityId;
-    entity->removeOnTrigger = removeOnTrigger;
+typedef struct S8022748c {
+    char p0[0x20];
+    s32 x20;
+    s32 x24;
+    s8 x28;
+    char p29[0x3];
+    s32 x2c;
+    s8 x30;
+} S8022748c;
+void fn_8022748c(S8022748c *arg0, s32 arg1, s8 arg2, s32 arg3, s8 arg4) {
+    arg0->x20 = arg1;
+    arg0->x24 = arg1;
+    arg0->x28 = arg2;
+    arg0->x2c = arg3;
+    arg0->x30 = arg4;
 }

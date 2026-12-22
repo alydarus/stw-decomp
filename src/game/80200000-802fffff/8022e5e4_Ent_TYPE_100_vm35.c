@@ -1,23 +1,17 @@
-/* Ent_INANIMATE_OBJECT_vm35 @ 8022e5e4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8033b8d8 +8c points here. Slot +148 (8022f29c) subtracts an amount
-   from +34 at 8022f2e8..fc, or clears it via 8022f3c0. 8022f354..60 computes
-   the difference from the initial amount at +48, restored by 8022f794. */
+/* Ent_INANIMATE_OBJECT_vm35 @ 8022e5e4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-struct Entity_8033B8D8 {
-    char base[0x34];
-    u32 remaining;
-};
-
-void fn_80066724(struct Entity_8033B8D8 *, int);
-
-u8 *fn_8022e5e4(struct Entity_8033B8D8 *entity, u8 *data) {
-    entity->remaining = data[0];
-    entity->remaining |= (u32)data[1] << 8;
-    entity->remaining |= (u32)data[2] << 16;
-    entity->remaining |= (u32)data[3] << 24;
-    if (entity->remaining == 0) {
-        fn_80066724(entity, 0);
+typedef struct S8022e5e4 {
+    char p0[0x34];
+    u32 x34;
+} S8022e5e4;
+s32 fn_80066724(M2C_UNK, s32);
+char *fn_8022e5e4(S8022e5e4 *arg0, char *arg1) {
+    arg0->x34 = (u32) M2C_FIELD(arg1, u8 *, 0);
+    arg0->x34 = (u32) (arg0->x34 | (M2C_FIELD(arg1, u8 *, 1) << 8));
+    arg0->x34 = (u32) (arg0->x34 | (M2C_FIELD(arg1, u8 *, 2) << 0x10));
+    arg0->x34 = (u32) (arg0->x34 | (M2C_FIELD(arg1, u8 *, 3) << 0x18));
+    if ((u32) arg0->x34 == 0) {
+        fn_80066724((s32) arg0, 0);
     }
-    return data + 4;
+    return arg1 + 4;
 }

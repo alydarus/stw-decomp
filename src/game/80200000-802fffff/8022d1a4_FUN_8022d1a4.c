@@ -1,20 +1,17 @@
-/* FUN_8022d1a4 @ 8022d1a4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8033b2c4 +108 points here. The destructor at 8022c578 shows
-   the 8031b858 base. 80066840 and 800668a0 set and clear its active
-   byte at +1c when adding and removing an entity from the list. */
+/* FUN_8022d1a4 @ 8022d1a4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8022d1a4 {
+    char p0[0x1c];
+    u8 x1c;
+} S8022d1a4;
+u8 fn_80066434();
 
-struct Entity_8033B2C4 {
-    char base[0x1c];
-    u8 active;
-};
+s32 fn_8022d1a4(S8022d1a4 *arg0) {
+    s32 var_r31;
 
-u8 fn_80066434(struct Entity_8033B2C4 *);
-
-s32 fn_8022d1a4(struct Entity_8033B2C4 *entity) {
-    int result = 0;
-    if (fn_80066434(entity) && !entity->active) {
-        result = 1;
+    var_r31 = 0;
+    if ((fn_80066434() != 0) && ((u8) arg0->x1c == 0)) {
+        var_r31 = 1;
     }
-    return result;
+    return var_r31;
 }

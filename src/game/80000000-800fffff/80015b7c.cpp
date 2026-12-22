@@ -36,7 +36,7 @@ extern void h2(H *, V4 *);
 extern void h3(H *, V4 *);
 extern void fC(Owner *, int, int, int);
 extern void fD(void *);
-extern "C" double atan2(double, double);
+extern "C" double fn_802d1ea0(double, double);
 static inline float sqf(float a) { return a * a; }
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
 #define X224(o) (*(float *)((char *)(o) + 0x224))
@@ -116,7 +116,7 @@ void A::f() {
     }
     if (owner->f234.b0) {
         Owner *q = owner;
-        float a = (float)atan2(q->v24.x, q->v24.z);
+        float a = (float)fn_802d1ea0(q->v24.x, q->v24.z);
         Owner *r = owner;
         if (r->x50 != a) r->x1c4 = 1;
         r->x50 = a;

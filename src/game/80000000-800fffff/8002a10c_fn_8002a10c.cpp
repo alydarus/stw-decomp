@@ -8,7 +8,7 @@
  * The navigator (CombatManager +0x104, w6_types.h; T_80125414 as in 801283a0) target test x2c_x98 is inline at multiple
  * sites (80127750, 80128470, 8012895c, 801d86c0, 801283a0, ...). Its handle path
  * calls vtable offset 0xb0 (slot 42, VO::s42 from the shared include/match/N1/vt.h) on the entity returned by
- * EntityManager_get_entity_mapped: the default body 80012ac8 returns 0, Character's override 80049d40 returns this.
+ * fn_8006a218: the default body 80012ac8 returns 0, Character's override 80049d40 returns this.
  * The Xbox build makes the same call at +0xa8 (after FUN_00133390, the counterpart of 8006a218) and reads the result's u16 at +6
  * (Character::uid). Here the result is only tested against 0. */
 //CPP
@@ -53,8 +53,8 @@ struct CombatManager {
 
 extern EntityManager D_8035b330;
 extern char D_802df758[];
-extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
-extern "C" void FUN_800e786c(CombatManager *, int, int, int);
+extern "C" VO *fn_8006a218(EntityManager *, u32);
+extern "C" void fn_800e786c(CombatManager *, int, int, int);
 extern "C" int fn_8007bad8(const char *, ...);
 extern "C" void fn_8007bb7c(void);
 
@@ -79,7 +79,7 @@ static inline void ring_rel(CombatManager *m, int type) {
 inline void *T_80125414::x2c_x98() {
     if (x3c.b4) {
         if (x98 != 0) {
-            return EntityManager_get_entity_mapped(&D_8035b330, x98)->s42();
+            return fn_8006a218(&D_8035b330, x98)->s42();
         }
         return 0;
     }
@@ -96,7 +96,7 @@ extern "C" void fn_8002a10c(CombatManager *m, Character *c) {
         ring_rel(m, 8);
     }
     if (m->navigator->x2c_x98() == 0 && c != 0) {
-        FUN_800e786c(m, c->uid, 1, 0);
+        fn_800e786c(m, c->uid, 1, 0);
     }
     r_ = &m->ring;
     RING_POSTR(8, D_802df758 + 0x172, s)

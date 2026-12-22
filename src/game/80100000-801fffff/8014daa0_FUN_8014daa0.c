@@ -1,7 +1,9 @@
 /* FUN_8014daa0 @ 8014daa0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 extern char D_80360434[];
-void fn_8014daa0(char *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
+/* moves *arg1 toward farg0, step limits (2.0 and 0.5 instead of 1.0 and 0.15, times +4 of 80360434) larger while bit 0x08 of +0x54 is set */
+typedef struct Flags54 { u8 x0[0x54]; u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Flags54;
+void fn_8014daa0(Flags54 *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -14,7 +16,7 @@ void fn_8014daa0(char *arg0, f32 *arg1, f32 *arg2, f32 farg0) {
     f32 var_f3;
     u32 temp_r0;
 
-    temp_r0 = ((u8) M2C_FIELD(arg0, u8 *, 0x54) >> 3U) & 1;
+    temp_r0 = arg0->b4;
     if (temp_r0 != 0) {
         var_f0 = (2.0f);
     } else {

@@ -1,6 +1,11 @@
 /* FUN_802525dc @ 802525dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern void * sda13_m7708;
+typedef struct S802525dc {
+    char p0[0xbc];
+    s32  xbc;
+    s32  xc0;
+} S802525dc;
+extern S802525dc *sda13_m7708;
 extern f32 sda13_m8000;
 extern char D_80448BC0[];
 extern char D_80449338[];
@@ -27,10 +32,10 @@ s32 fn_802525dc(s32 arg0) {
     if ((u32) (*(u32 *)(D_80449338 + 68)) < 3U) {
         return 0;
     }
-    if (fn_80056a70(M2C_FIELD(sda13_m7708, s32 *, 0xBC), 4) == 0) {
+    if (fn_80056a70(sda13_m7708->xbc, 4) == 0) {
         return 0;
     }
-    if (fn_801edb18(M2C_FIELD(sda13_m7708, s32 *, 0xC0)) == 0) {
+    if (fn_801edb18(sda13_m7708->xc0) == 0) {
         M2C_FIELD(arg0, u32 *, 0x14) = 0U;
         return 0;
     }

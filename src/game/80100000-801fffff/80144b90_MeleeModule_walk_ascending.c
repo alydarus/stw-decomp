@@ -1,15 +1,18 @@
 /* MeleeModule_walk_ascending @ 80144b90  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_80144b90(char *arg0, char *arg1) {
-    f32 temp_f0;
-    s32 temp_r0;
+#include "match/melee_module.h"
+/* +0x74 if set, else 2 when the point's +0x10 squared is beyond the host health +0x10, else 1 */
+typedef struct MeleePoint { u8 x0[0x10]; f32 x10; } MeleePoint;
+s32 fn_80144b90(MeleeModule *m, MeleePoint *p) {
+    f32 d;
+    s32 v;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x74);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    v = m->x74;
+    if (v != 0) {
+        return v;
     }
-    temp_f0 = M2C_FIELD(arg1, f32 *, 0x10);
-    if ((temp_f0 * temp_f0) > M2C_FIELD(M2C_FIELD(arg0, char **, 0x2C), f32 *, 0x320)) {
+    d = p->x10;
+    if ((d * d) > m->base.host->health.x10) {
         return 2;
     }
     return 1;

@@ -25,7 +25,7 @@ struct Skeleton {
 };
 extern "C" {
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
 struct Actor {
@@ -67,7 +67,7 @@ struct Actor {
             x1a8 = x194 + 2;
             x1a4 = FrameTime(x1a8) - x1a0;
         }
-        fn_800abb38(stream, stream);
+        FUN_800abb38(stream, stream);
     }
 };
 struct Activity {

@@ -2,23 +2,24 @@
 #include "match/ctx.h"
 extern char D_8032C0F4[];
 extern char D_80316CF0[];
-M2C_UNK fn_8017446c(char *);
-M2C_UNK fn_80268d78(char *);
-
-char *fn_80171dcc(char *arg0, s16 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8032C0F4);
-        if ((arg0 + 0x88) != 0) {
-            fn_8017446c(arg0 + 0x88);
+/* destructor of the position marker entity: member at +0x88 (8017446c), then the base class; frees when asked */
+typedef struct PosMarker { const void *vtbl; u8 x4[4]; s32 x8; s32 xc; u8 x10[0x88 - 0x10]; u8 x88[4]; } PosMarker;
+void fn_8017446c(u8 *);
+void fn_80268d78(PosMarker *);
+PosMarker *fn_80171dcc(PosMarker *m, s16 del) {
+    if (m != NULL) {
+        m->vtbl = D_8032C0F4;
+        if (m->x88 != 0) {
+            fn_8017446c(m->x88);
         }
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-            M2C_FIELD(arg0, s32 *, 8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        if (m != NULL) {
+            m->vtbl = D_80316CF0;
+            m->x8 = 0;
+            m->xc = 0;
         }
-        if (arg1 > 0) {
-            fn_80268d78(arg0);
+        if (del > 0) {
+            fn_80268d78(m);
         }
     }
-    return arg0;
+    return m;
 }

@@ -9,7 +9,7 @@ typedef struct { f32 x, y, z; } V3;
 typedef struct { f32 m[4][4]; } M;
 typedef struct { char p[0x30]; u8 hi30 : 1; u8 x30 : 7; char p31[0xb]; s8 x3c; } Q;
 typedef struct { char p0[4]; int x4; char p8[4]; Q *xc[(0x624 - 0xc) / 4]; u8 x624[0x23]; } T;
-typedef struct { char p0[0x14]; V3 x14; char p20[0x188 - 0x20]; T *x188; M *x18c; char p190[0x1ac - 0x190]; int x1ac; char p1b0[0x5f4 - 0x1b0]; int x5f4; } A;
+typedef struct { char p0[0x14]; V3 x14; char p20[0x188 - 0x20]; T *skeleton; M *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x5f4 - 0x1b0]; int weapon_kind; } A;
 typedef struct { char p[0x1c]; f32 x1c, x20, x24; } C;
 extern unsigned D_804575a0[];
 extern char D_803849c8[];
@@ -31,7 +31,7 @@ static inline M *bone(T *t, const A *a, int v) {
     k = (s8)v;
     if ((s8)v < 0x23) k = t->x624[(s8)v];
     if (k >= t->x4) k = t->x624[0];
-    return &a->x18c[k];
+    return &a->bone_matrices[k];
 }
 void fn_802220e0(int unused, A *p, A *a) {
     V4 out[4];
@@ -47,14 +47,14 @@ void fn_802220e0(int unused, A *p, A *a) {
         Q *q;
         int k;
         T *t;
-        t = a->x188;
-        q = t->xc[a->x1ac];
+        t = a->skeleton;
+        q = t->xc[a->anim_id];
         if (q->x30 == 1) k = q->x3c;
         else k = 0x3c;
         if (k == 0x3c) {
-            fn_8005ab0c(&a->x5f4, out, bone(t, a, D_80351b98[a->x5f4]));
+            fn_8005ab0c(&a->weapon_kind, out, bone(t, a, D_80351b98[a->weapon_kind]));
         } else {
-            fn_8005ab3c(&a->x5f4, k, out, bone(t, a, D_80351b98[k]));
+            fn_8005ab3c(&a->weapon_kind, k, out, bone(t, a, D_80351b98[k]));
         }
         m.x = out[0].x;
         m.y = out[0].y;
@@ -64,8 +64,8 @@ void fn_802220e0(int unused, A *p, A *a) {
         M *mats;
         u8 i;
         T *t;
-        t = p->x188;
-        mats = p->x18c;
+        t = p->skeleton;
+        mats = p->bone_matrices;
         if (t == 0) {
             i = 0;
         } else {

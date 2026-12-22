@@ -50,17 +50,17 @@ extern char sda_m75a0[8];
 extern SA sda_m7598;
 extern char sda_m7590[8];
 extern char *fn_80075154(char *);
-extern char *fn_802cd2a4(char *, const char *);
-extern char *fn_802cd314(char *, const char *);
-extern u32 fn_802cd3cc(const char *);
-extern int fn_802c9f14(char *, const char *, ...);
+extern char *strcat(char *, const char *);
+extern char *strcpy(char *, const char *);
+extern u32 strlen(const char *);
+extern int sprintf(char *, const char *, ...);
 extern void CopyBytes(void *, void *, u32);
 extern char *fn_80268b30(u32, char *, char *, int, int);
 extern void fn_80205df0(char *, char *);
 extern s8 fn_8007fba0(char *, char *, char *, char *, int);
 extern void fn_80062420(void *, int);
 extern void fn_8005dd10(u32 **, u32, char *);
-extern void fn_800a90cc(char *);
+extern void idx_800a90cc(char *);
 extern void fn_800614dc(void *);
 extern void fn_8006199c(void *);
 extern void fn_80061e04(void *);
@@ -126,11 +126,11 @@ extern "C" void fn_80062b00(M *m) {
     u8 ok;
     if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
     else scpy(name, D_802ec9e0 + 0x1ab);
-    fn_802cd2a4(name, D_802ec9e0 + 0x1ac);
+    strcat(name, D_802ec9e0 + 0x1ac);
     {
         char e1[12] = "\\MODELS.AAB";
-        fn_802cd314(path, name);
-        fn_802cd2a4(path, e1);
+        strcpy(path, name);
+        strcat(path, e1);
     }
     St f1;
     {
@@ -153,18 +153,18 @@ extern "C" void fn_80062b00(M *m) {
     fn_80205df0(D_803d843c, D_802ec9e0 + 0x2ad);
     {
         char e2[12] = "\\MODELS.MTL";
-        fn_802cd314(path, name);
-        fn_802cd2a4(path, e2);
+        strcpy(path, name);
+        strcat(path, e2);
     }
-    fn_802c9f14(txt, D_802ec9e0 + 0x2c6, D_8031bc8c[D_80361bf8[0]]);
+    sprintf(txt, D_802ec9e0 + 0x2c6, D_8031bc8c[D_80361bf8[0]]);
     lang = fn_8007fba0(D_80365d8c, path, name, txt, 0);
     fn_80205df0(D_803d843c, D_802ec9e0 + 0x2d3);
     fn_80062420(m->x18, lang);
     fn_80205df0(D_803d843c, D_802ec9e0 + 0x2ec);
     {
         char e3[12] = "\\MODELS.STL";
-        fn_802cd314(path, name);
-        fn_802cd2a4(path, e3);
+        strcpy(path, name);
+        strcat(path, e3);
     }
     St f2;
     {
@@ -183,7 +183,7 @@ extern "C" void fn_80062b00(M *m) {
     }
     f2.close();
     fn_80205df0(D_803d843c, D_802ec9e0 + 0x31d);
-    fn_800a90cc(D_8038b774);
+    idx_800a90cc(D_8038b774);
     fn_800614dc(m->x170);
     fn_8006199c(m->x180);
     fn_80061e04(m->x198);
@@ -202,7 +202,7 @@ extern "C" void fn_80062b00(M *m) {
             do {
                 if (!((u32)t & 3)) *(u32 *)t = Sw(*(u32 *)t);
             } while (*t++);
-            q += fn_802cd3cc(q) + 1;
+            q += strlen(q) + 1;
         }
     }
     fn_80063398(m, m->x0, p);

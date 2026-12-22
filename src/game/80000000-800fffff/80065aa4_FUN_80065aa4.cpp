@@ -16,12 +16,12 @@ struct PointLight {
 };
 struct Lighting { PointLight *lights; };
 extern int sda_m7580;    /* how many lights are active */
-extern "C" void fn_8020c060(int id);    /* gives the light back */
+extern "C" void FUN_8020c060(int id);    /* gives the light back */
 extern "C" void fn_80065aa4(Lighting *l, u16 index) {
     PointLight *light = &l->lights[index];
     if (light->active) {
         light->active = 0;
         sda_m7580--;
-        fn_8020c060(light->id);
+        FUN_8020c060(light->id);
     }
 }
