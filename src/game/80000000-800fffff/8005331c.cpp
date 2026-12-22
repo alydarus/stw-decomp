@@ -40,8 +40,8 @@ struct Character {
 };
 extern "C" {
 u16 fn_8005ad5c(int table, int anim);  /* damage */
-u16 fn_8005ad7c(int table, int anim);  /* impact */
-u8 fn_8005ad9c(int table, int anim);  /* deny remap */
+u16 battle_damage_table_impact(int table, int anim);  /* impact */
+u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
 void fn_800a0954(HealthStats **, int);
 void fn_8015e46c(void *, int, int);
 void fn_80051cc4(Character *, Character *);
@@ -64,8 +64,8 @@ inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *vi
         *deny_remap = 1;
     } else {
         dmg = fn_8005ad5c(skeleton->damage_table, anim);
-        *impact = fn_8005ad7c(skeleton->damage_table, anim);
-        *deny_remap = fn_8005ad9c(skeleton->damage_table, anim);
+        *impact = battle_damage_table_impact(skeleton->damage_table, anim);
+        *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
         if (char_type == 0) {
             PlayerProgress *pr = progress;
             int weapon = weapon_kind;

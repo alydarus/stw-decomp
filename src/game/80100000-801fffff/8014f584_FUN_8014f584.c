@@ -4,11 +4,13 @@ extern u8 sda13_m6ec4;
 extern f32 sda13_m6ec8;
 extern u8 sda13_m6ebc;
 extern f32 sda13_m6ec0;
-M2C_UNK fn_8015076c(char *);
-M2C_UNK fn_801508d0(char *);
-u8 fn_80150f00(char *);
+/* after 1.0 (+0x30 timer) tries 80150f00 (then mode 3 and 801508d0), after 1.5 falls back to 8015076c */
+typedef struct Timed30 { u8 x0[0x28]; s32 x28; u8 x2c[4]; f32 x30; } Timed30;
+M2C_UNK fn_8015076c(Timed30 *);
+M2C_UNK fn_801508d0(Timed30 *);
+u8 fn_80150f00(Timed30 *);
 
-s32 fn_8014f584(char *arg0) {
+s32 fn_8014f584(Timed30 *arg0) {
     if ((s8) sda13_m6ec4 == 0) {
         sda13_m6ec4 = 1U;
         sda13_m6ec8 = (f32) (1.0f);
@@ -17,18 +19,16 @@ s32 fn_8014f584(char *arg0) {
         sda13_m6ebc = 1U;
         sda13_m6ec0 = (f32) (1.5f);
     }
-    if (M2C_FIELD(arg0, f32 *, 0x30) > sda13_m6ec8) {
+    if (arg0->x30 > sda13_m6ec8) {
         if (fn_80150f00(arg0) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x28) = 3;
+            arg0->x28 = 3;
             fn_801508d0(arg0);
             return 1;
         }
-        if (M2C_FIELD(arg0, f32 *, 0x30) > sda13_m6ec0) {
+        if (arg0->x30 > sda13_m6ec0) {
             fn_8015076c(arg0);
             return 1;
         }
-        goto block_9;
     }
-block_9:
     return 0;
 }

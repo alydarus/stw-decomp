@@ -28,8 +28,8 @@ typedef struct O {
     float x34;
 } O;
 extern double fn_802d1ea0(double, double);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
     return (int)(x - 0.5f);
@@ -50,8 +50,8 @@ void fn_800119d8(O *o) {
     } else {
         t = WRAP(1.5707964f + ang);
     }
-    s = fn_802d17a8(t);
-    c = fn_802d1d10(t);
+    s = cos(t);
+    c = sin(t);
     z0 = 0.0f;
     a = o->x4;
     a->x24.x = z0 * s + r * c;

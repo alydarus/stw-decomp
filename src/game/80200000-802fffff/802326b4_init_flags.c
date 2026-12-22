@@ -3,5 +3,12 @@
 #include "match/A/ctx_A.h"
 extern char sda13_m70d8;
 void fn_800dc8c0(char *, char *);
-static inline void init(char *p, int z) { u32 i = z; for (; i < *(u32 *)(p + 0x78); i++) { *(u8 *)(*(char **)(p + 0xa4) + i) = z; fn_800dc8c0(&sda13_m70d8, *(char **)(p + 0x74) + i); } }
-void fn_802326b4(char *p) { init(p, 0); }
+typedef struct S802326b4 {
+    char p0[0x74];
+    char *x74;
+    u32 count;    /* bytes in x74 and xa4 */
+    char p7c[0xa4 - 0x7c];
+    u8 *xa4;
+} S802326b4;
+static inline void init(S802326b4 *p, int z) { u32 i = z; for (; i < p->count; i++) { p->xa4[i] = z; fn_800dc8c0(&sda13_m70d8, p->x74 + i); } }
+void fn_802326b4(S802326b4 *p) { init(p, 0); }

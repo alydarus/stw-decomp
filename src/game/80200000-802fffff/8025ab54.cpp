@@ -9,7 +9,7 @@ typedef unsigned int u32;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct N { char p[0xc]; u16 xc; char pe[0x30 - 0xe]; u8 x30; u8 x31; };
 struct T { char p[0xc]; N *n[0x100]; };
-struct E { char p[0x50]; float x50; char p54[0x188 - 0x54]; T *x188; char p18c[0x194 - 0x18c]; u32 x194; char p198[0x1ac - 0x198]; int x1ac; char p1b0[0x1c4 - 0x1b0]; u8 x1c4; char p1c5[0x236 - 0x1c5]; F8 f236; };
+struct E { char p[0x50]; float x50; char p54[0x188 - 0x54]; T *skeleton; char p18c[0x194 - 0x18c]; u32 anim_frame; char p198[0x1ac - 0x198]; int anim_id; char p1b0[0x1c4 - 0x1b0]; u8 x1c4; char p1c5[0x236 - 0x1c5]; F8 f236; };
 struct W { virtual int v8(); int x4; char p8[0x50 - 8]; float x50; };
 struct C { char p[6]; u16 x6; };
 struct G { char p[0xc8]; W *xc8; C *xcc; };
@@ -41,7 +41,7 @@ void fn_8025ab54(O *o) {
         if (!o->x16) return;
         {
             E *e = o->x4;
-            N *n = e->x188->n[e->x1ac];
+            N *n = e->skeleton->n[e->anim_id];
             u32 lim;
             int i;
             if ((u32)(n->x30 & 0x7f) == 1) {
@@ -50,7 +50,7 @@ void fn_8025ab54(O *o) {
             } else {
                 lim = n->xc >> 1;
             }
-            if (e->x194 < lim) return;
+            if (e->anim_frame < lim) return;
             o->x14 = 1;
             for (i = 0; i < 2; i++) {
                 G *g = sda_m62a8;

@@ -3,7 +3,7 @@
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 extern unsigned D_804575a0[];
-extern char D_803849c8[];
+#include "match/camera.h"
 extern void *sda_m6a54;
 extern void fn_8021d4f4(void *, const V3 *, int, int, int, void *);
 extern void fn_8019735c(void *, const V3 *);
@@ -20,7 +20,7 @@ static inline float mag2(const V4 *v) {
 }
 void fn_80221ed0(char *o, const V3 *p) {
     V4 d;
-    V3 *c = (V3 *)(D_803849c8 + 0x1c);
+    const CameraEye *c = &D_803849c8.eye;
     V4 *pd = &d;
     float l;
     set3(pd, p->x - c->x, p->y - c->y, p->z - c->z);

@@ -1,23 +1,26 @@
 /* FUN_8020e994 @ 8020e994  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ptrpool.h"
+typedef struct S8020e994 {
+    PtrPool pool;
+    char x10[4];
+} S8020e994;
 extern char D_8020EFB4[];
-s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
+s32 fn_80268d78(void *);    /* heap free */
+s32 fn_802c2f6c(void *, void *);    /* __destroy_new_array */
 M2C_UNK fn_80199f24(char *);
-
-void fn_8020e994(char *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
-
-    temp_r3 = M2C_FIELD(arg0, u32 *, 8);
-    if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_8020EFB4));
-        M2C_FIELD(arg0, u32 *, 8) = 0U;
+void fn_8020e994(S8020e994 *self) {
+    void *p;
+    void **q;
+    p = self->pool.blocks;
+    if (p != NULL) {
+        fn_802c2f6c(p, D_8020EFB4);
+        self->pool.blocks = NULL;
     }
-    temp_r3_2 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
-        M2C_FIELD(arg0, u32 *, 0xC) = 0U;
+    q = self->pool.items;
+    if (q != NULL) {
+        fn_80268d78(q);
+        self->pool.items = NULL;
     }
-    fn_80199f24(arg0 + 0x10);
+    fn_80199f24(self->x10);
 }

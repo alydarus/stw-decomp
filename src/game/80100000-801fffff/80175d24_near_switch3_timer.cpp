@@ -66,20 +66,23 @@ int fn_800669d8(void);
 VT *fn_8006a218(char *, unsigned);
 void fn_800666e8(void *, int);
 void fn_80066724(void *, int);
-void fn_80175d24(char *p, int a) {
+/* counter: counts activations (+0x1c) up to the count of the object +0x24 (its virtual 58) or +0x18; at the end
+ * fires and then by mode +0x20 switches off (0), restarts (1) or stays (2) */
+struct Counter { char x0[0x18]; unsigned x18; unsigned x1c; int x20; unsigned x24; };
+void fn_80175d24(Counter *p, int a) {
     if ((unsigned char)fn_800669d8() != 0) {
         unsigned n;
         unsigned cur;
-        if (*(unsigned *)(p + 0x24) != 0) n = fn_8006a218(D_8035B330, *(unsigned *)(p + 0x24))->v58();
-        else n = *(unsigned *)(p + 0x18);
-        cur = *(unsigned *)(p + 0x1C);
+        if (p->x24 != 0) n = fn_8006a218(D_8035B330, p->x24)->v58();
+        else n = p->x18;
+        cur = p->x1c;
         if (cur != n) {
-            *(unsigned *)(p + 0x1C) = cur + 1;
+            p->x1c = cur + 1;
             if (cur + 1 == n) {
                 fn_800666e8(p, a);
-                switch (*(int *)(p + 0x20)) {
+                switch (p->x20) {
                 case 0: fn_80066724(p, 0); break;
-                case 1: *(unsigned *)(p + 0x1C) = 0; break;
+                case 1: p->x1c = 0; break;
                 case 2: break;
                 }
             }

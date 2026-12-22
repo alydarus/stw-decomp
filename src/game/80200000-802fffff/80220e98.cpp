@@ -166,7 +166,7 @@ static inline void GXTexCoord2u16(u16 s, u16 t) {
     GXFIFO.u16 = t;
 }
 
-void fn_80220e98(Pg *pg) {
+extern "C" void fn_80220e98(Pg *pg) {
     static Once tabok;
     u32 n, i, k;
     M44 c;

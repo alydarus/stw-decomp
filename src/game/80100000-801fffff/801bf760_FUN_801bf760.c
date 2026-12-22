@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 M2C_UNK fn_80066840(char *);
 M2C_UNK fn_800668a0(char *);
-u8 fn_800669d8();
+u8 FUN_800669d8();
 
 void fn_801bf760(char *arg0, char *arg1, u8 arg2) {
-    if (fn_800669d8() != 0) {
+    if (FUN_800669d8() != 0) {
         if (arg2 != 0) {
             M2C_FIELD(arg0, s8 *, 0xA8) = 0;
             fn_80066840(arg0);

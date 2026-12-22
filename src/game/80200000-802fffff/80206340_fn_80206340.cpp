@@ -1,5 +1,4 @@
-/* fn_80206340 @ 80206340  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra); polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* Character::flags234 (+0x234, bit7 = airborne) from include/include/character_generated.h. */
+/* fn_80206340 @ 80206340  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra) */
 /* Xbox 0x96cb2 calls the owner's predicate at 0x96bd0; GC 8020634c..80206404 tests the same 22 activity IDs. */
 /* Named IDs come from Activities_Start* constructors writing activity+8, including GC 800aed50, 800ad89c, 800832ac and 801c7f74. */
 /* Position: GC 80049d30 returns actor+0x58; 80206444 passes that address through 80020ddc to X/Z reads in 800aeed8/800aeee0. */

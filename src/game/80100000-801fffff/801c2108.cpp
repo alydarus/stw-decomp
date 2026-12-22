@@ -30,11 +30,11 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_8032FE08[];
 extern char G_8038B774[];
-void fn_8019a8f8(Owner *, int, u8 *);
+extern "C" void fn_8019a8f8(Owner *, int, u8 *);
 void fn_800a92fc(char *, QuadHandle *);
 void fn_800a94d8(char *, int, int);
-void fn_80268d78(void *);
-void fn_801c2108(Sprites *t, int amount, const Owner *owner) {
+extern "C" void fn_80268d78(void *);
+extern "C" void fn_801c2108(Sprites *t, int amount, const Owner *owner) {
     u8 colour[4];
     u32 size;
     u32 texture;

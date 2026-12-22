@@ -39,7 +39,7 @@ struct Entity_803301E8 {
     int condition;
 };
 extern "C" u8 fn_80066998(Entity_803301E8 *);    /* is its parent switched on */
-extern "C" u8 fn_800669d8(Entity_803301E8 *);    /* is it switched on */
+extern "C" u8 FUN_800669d8(Entity_803301E8 *);    /* is it switched on */
 extern "C" void fn_801cfa70(Entity_803301E8 *e, Hit *hit, Character *c) {
     if (!fn_80066998(e)) return;
     switch (e->condition) {
@@ -51,7 +51,7 @@ extern "C" void fn_801cfa70(Entity_803301E8 *e, Hit *hit, Character *c) {
         if (!hit->flags.b7) return;
         break;
     }
-    if (!fn_800669d8(e)) return;
+    if (!FUN_800669d8(e)) return;
     if (e->once == 1 && e->count != 0) return;
     e->count++;
     e->v130(hit, c);
