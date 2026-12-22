@@ -9,14 +9,14 @@ struct AnimPlayer {
     char p0[0xb4];
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
-extern "C" void fn_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 struct Character {
     char p0[0xe0];
     AnimPlayer anim;
     void RestartAnim() {
         anim.time = 0.0f;
         anim.frame = 0;
-        fn_800abb38(&anim, &anim);
+        FUN_800abb38(&anim, &anim);
     }
 };
 struct Activity {

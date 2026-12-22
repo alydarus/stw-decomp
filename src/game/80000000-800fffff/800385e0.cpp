@@ -17,8 +17,8 @@ extern "C" {
 extern Rnd sda_m6630;
 extern char D_803c76ec[];
 extern float fn_80206100(Rnd *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 }
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
@@ -29,11 +29,11 @@ static inline float wrap(float a) {
     return r;
 }
 static inline float cosf_(float a) {
-    float r = fn_802d17a8(a);
+    float r = cos(a);
     return r;
 }
 static inline float sinf_(float a) {
-    float r = fn_802d1d10(a);
+    float r = sin(a);
     return r;
 }
 struct V4 {

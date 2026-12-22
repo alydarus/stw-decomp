@@ -1,11 +1,34 @@
 /* Ent_TYPE_66_vm35 @ 8028cd94  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Entity type 66: reads back the three bytes its Save 8028cdf8 writes (state, triggers, enabled through SetEnabled
+   80066724), with x35 cleared around the call; returns the next read position. */
 #include "match/ctx.h"
-s32 fn_80066724(s32, u8);
-char *fn_8028cd94(char *arg0, char *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x30) = (u8) M2C_FIELD(arg1, u8 *, 0);
-    M2C_FIELD(arg0, u8 *, 0x33) = (u8) M2C_FIELD(arg1, u8 *, 1);
-    M2C_FIELD(arg0, s8 *, 0x35) = 0;
-    fn_80066724((s32) arg0, (u8) (M2C_FIELD(arg1, u8 *, 2) != 0));
-    M2C_FIELD(arg0, s8 *, 0x35) = 1;
-    return arg1 + 3;
+
+/* Entity type 66 (vtable 8033fc90): field names as in its Trigger 8028c3ac and Save 8028cdf8 (state, triggersNeeded,
+   triggers); script +0x38 as in 8002f6f4 (fn_8018383c fills it from a name); ten entity ids +0x3c..+0x60. */
+typedef struct Script Script;
+typedef struct Entity_8033FC90 {
+    u8 p0[0x20];
+    void *x20;
+    int x24;
+    u32 x28;
+    int x2c;
+    u8 state;
+    u8 x31;
+    u8 triggersNeeded;
+    u8 triggers;
+    u8 x34;
+    u8 x35;
+    u8 p36[2];
+    Script *script;
+    u32 targets[10];
+} Entity_8033FC90;
+void fn_80066724(Entity_8033FC90 *, u8);
+
+u8 *fn_8028cd94(Entity_8033FC90 *e, u8 *from) {
+    e->state = from[0];
+    e->triggers = from[1];
+    e->x35 = 0;
+    fn_80066724(e, from[2] != 0);
+    e->x35 = 1;
+    return from + 3;
 }

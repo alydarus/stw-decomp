@@ -12,7 +12,7 @@ typedef struct E { char p[6]; u16 h6; char p8[0x14 - 8]; float x14; float x18; f
     char p1c5[0x30c - 0x1c5]; F8 f30c; char p30d[0x5d0 - 0x30d]; F8 f5d0; } E;
 typedef struct S { F8 f0; char p1[3]; E *x4; char p8[0x10 - 8]; E *x10; unsigned int x14; u16 x18; char p1a[2]; int x1c; } S;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern void fn_800404ac(E *);
 extern void fn_8015a14c(int, float *, int);
 extern double fn_802d1ea0(double, double);
@@ -29,7 +29,7 @@ static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
         e->x1a8 = e->x194 + 2;
         e->x1a4 = f2t(e->x1a8) - e->x1a0;
     }
-    fn_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->xe0, e->xe0);
 }
 static inline void setang(E *e, float v) {
     if (e->x50 != v) e->x1c4 = 1;

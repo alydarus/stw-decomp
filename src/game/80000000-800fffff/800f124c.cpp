@@ -28,7 +28,7 @@ extern const char D_802fa2b8[];    /* the strings of this file; at 0x23f "No suc
 int sprintf(char *, const char *, ...);
 void fn_800765fc(TextPrinter *, int text, int font);    /* takes a text away */
 Font *fn_80100574(TextPrinter *, int font);
-int fn_80077eb8(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
+int FUN_80077eb8(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
 char *fn_800784e8(Font *, char *, u32 width, u32 *, float size);    /* where the next line starts */
 void fn_800ff4b8(Vector *, float x, float y, float z);
 String *fn_800f4c6c(void *, int number);
@@ -79,13 +79,13 @@ struct Label {
     void Print(char *const &s, Vector &at, Extent &box, Colour &colour, float size) {
         switch (anchor) {
         case 1: case 4: case 7:
-            printed = fn_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_LEFT, 2, size, 0.0f);
+            printed = FUN_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_LEFT, 2, size, 0.0f);
             break;
         case 2: case 5: case 8:
-            printed = fn_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_MIDDLE, 2, size, 0.0f);
+            printed = FUN_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_MIDDLE, 2, size, 0.0f);
             break;
         case 3: case 6: case 9:
-            printed = fn_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_RIGHT, 2, size, 0.0f);
+            printed = FUN_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_RIGHT, 2, size, 0.0f);
             break;
         }
     }

@@ -92,8 +92,8 @@ void fn_8019a8f8(Texture *, int, Rect *);
 V4 fn_8019f238(const V4 &v);    /* unit vector of v */
 f32 fn_80206100(int *);
 int fn_80206140(int *, int, int);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_8019d990(Emitter *o, const V4 &pos, const Config *c);
 }
 
@@ -148,8 +148,8 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
             s->SetRect(uv);
             V4 v(0.0f, RANDOM(lo, hi), RANDOM(lo, hi));
             f32 a = Wrap(RANDOM(-3.1415927f, 3.1415927f));
-            f32 cs = (f32)fn_802d17a8(a);
-            f32 sn = (f32)fn_802d1d10(a);
+            f32 cs = (f32)cos(a);
+            f32 sn = (f32)sin(a);
             o->p[k].type = 0;
             o->p[k].vx = v.x * cs + v.z * sn;
             o->p[k].vy = v.y;

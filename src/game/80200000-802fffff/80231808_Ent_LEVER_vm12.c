@@ -1,25 +1,18 @@
-/* Ent_LIGHTSOURCE_vm4 @ 80231808  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80231760 stores the returned light index at +0x48 (800659b0 and 800658f4).
- * The wrappers at 800658ac and 800658d0 forward it to 80065aa4 and 80065af8,
- * which index the light array. GC 8033bd40 is the LIGHTSOURCE table.
- * GC 80066434 tests the incoming entity and its parents. */
+/* Ent_LIGHTSOURCE_vm4 @ 80231808  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct LightSource {
-    u8 pad0[0x48];
-    u16 index;
-} LightSource;
-
+typedef struct S80231808 {
+    char p0[0x48];
+    u16 light;    /* index into the light table: 800658ac turns it off, 800658d0 on (80065aa4/80065af8) */
+} S80231808;
 extern char D_8035A138[];
-void fn_800658ac(void *lighting, u16 index);
-void fn_800658d0(void *lighting, u16 index);
-u8 fn_80066434(LightSource *light);
+M2C_UNK fn_800658ac(M2C_UNK, u16);
+M2C_UNK fn_800658d0(M2C_UNK, u16);
+u8 fn_80066434();
 
-void fn_80231808(LightSource *light)
-{
-    if (fn_80066434(light)) {
-        fn_800658d0(D_8035A138, light->index);
+void fn_80231808(S80231808 *arg0) {
+    if (fn_80066434() != 0) {
+        fn_800658d0(((s32)D_8035A138), arg0->light);
         return;
     }
-    fn_800658ac(D_8035A138, light->index);
+    fn_800658ac(((s32)D_8035A138), arg0->light);
 }

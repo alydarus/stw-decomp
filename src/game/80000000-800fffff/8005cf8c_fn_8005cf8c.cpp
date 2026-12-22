@@ -27,8 +27,8 @@ struct Pool {
     Vec<int> order;
 };
 
-extern "C" void fn_80040bec(O *o);
-void fn_80041ecc(O *o);
+extern "C" void FUN_80040bec(O *o);
+extern "C" void fn_80041ecc(O *o);
 extern "C" void fn_800430e8(O *o);
 
 extern "C" void fn_8005cf8c(Pool *p) {
@@ -36,7 +36,7 @@ extern "C" void fn_8005cf8c(Pool *p) {
     for (i = 0; i < p->order.count; i++) {
         int k = p->order[i];
         p->ents[k].clear_b0();
-        fn_80040bec(&p->ents[k]);
+        FUN_80040bec(&p->ents[k]);
     }
     for (j = 0; j < p->order.count; j++) fn_80041ecc(&p->ents[p->order[j]]);
     for (n = 0; n < p->order.count; n++) fn_800430e8(&p->ents[p->order[n]]);

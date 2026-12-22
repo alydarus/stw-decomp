@@ -6,7 +6,7 @@ typedef struct { char p[0x1a98]; } E;
 
 typedef struct L { int p0; int p4; int cnt; E *arr; E **items; } L;
 
-extern void fn_801a3b58(E *);
+extern void idx_801a3b58(E *);
 
 void fn_801a3838(L *l, int idx) {
 
@@ -18,7 +18,7 @@ void fn_801a3838(L *l, int idx) {
 
     E *t;
 
-    fn_801a3b58(e);
+    idx_801a3b58(e);
 
     for (i = 0; i < l->cnt; i++) {
 

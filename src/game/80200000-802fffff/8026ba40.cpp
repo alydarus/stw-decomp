@@ -1,6 +1,10 @@
 /* 8026ba40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026ba40__FPcPP1S */
 //CPP
 #include "match/ctx.h"
+typedef struct S8026ba40 {
+    char p0[0x3c];
+    int x3c;
+} S8026ba40;
 
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
@@ -53,7 +57,7 @@ struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float x18; char q[0x2c - 0x1c]; int x2c; char r[0x38 - 0x30]; int x38; int x3c; int x40; int x44; int x48; };
 struct Desc { V4 p; float a; int b; int c; unsigned char d; unsigned char e; int f; };
 void fn_80227ac8(void *, Desc *);
-X_8033a2f8 *fn_8026ba40(char *self, S **argp) {
+extern "C" X_8033a2f8 *fn_8026ba40(S8026ba40 *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0x40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     X_8033a2f8 *o = new (p) X_8033a2f8;
@@ -64,7 +68,7 @@ X_8033a2f8 *fn_8026ba40(char *self, S **argp) {
     d.p.x = t.p.x; d.p.y = t.p.y; d.p.z = t.p.z; d.p.w = t.p.w;
     d.a = t.a;
     d.b = s->x38;
-    d.c = *(int *)(self + 0x3c) + s->x44;
+    d.c = self->x3c + s->x44;
     d.d = s->x3c != 0;
     d.e = b48;
     d.f = s->x2c;

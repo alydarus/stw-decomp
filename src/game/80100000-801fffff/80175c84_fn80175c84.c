@@ -2,12 +2,14 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char D_8035B330[];
+/* reports every id (+0x20 list, count +0x24) whose done byte (+0x38) is clear, with the value at +0x48 */
+typedef struct IdReport { u8 x0[0x20]; void **ids; u32 count; u8 x28[0x10]; u8 *done; u8 x3c[0xc]; void *x48; } IdReport;
 void fn_80066f40(char *a, void *b, void *c);
-void fn_80175c84(char *p) {
+void fn_80175c84(IdReport *p) {
     u32 i;
-    for (i = 0; i < *(u32 *)(p + 0x24); i++) {
-        if (*(u8 *)(*(char **)(p + 0x38) + i) == 0) {
-            fn_80066f40(D_8035B330, ((void **)*(char **)(p + 0x20))[i], *(void **)(p + 0x48));
+    for (i = 0; i < p->count; i++) {
+        if (p->done[i] == 0) {
+            fn_80066f40(D_8035B330, p->ids[i], p->x48);
         }
     }
 }

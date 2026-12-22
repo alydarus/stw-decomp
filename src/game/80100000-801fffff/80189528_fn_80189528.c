@@ -78,7 +78,7 @@ extern GroupTable sda_m6e30;
 extern int strcmp(const char *, const char *);
 extern unsigned long strlen(const char *);
 extern void fn_8017e9e0(Sound *, char *, u8, f32, f32, f32, f32, f32, int, int, u8);
-extern void game_sound_generic_new_8017eb98(Sound *, char *, u8);
+extern void fn_8017eb98(Sound *, char *, u8);
 extern void *fn_80268b30(unsigned long, void *, const char *, int, int);
 
 static inline u8 isLow(char c)
@@ -182,7 +182,7 @@ int fn_80189528(Entry *e, int r)
         sda_m6d08++;
     } else {
         strlen(e->file);
-        game_sound_generic_new_8017eb98(&D_803bf8b4[sda_m6d08 - 1], e->file, e->kind);
+        fn_8017eb98(&D_803bf8b4[sda_m6d08 - 1], e->file, e->kind);
     }
     return r;
 }

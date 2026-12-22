@@ -1,32 +1,19 @@
-/* Ent_SQUAD_JOIN_SQUAD_vm31 @ 802343c0  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8033C224+0x7c points here. The nested null checks follow the inlined base destructors.
- * Entity layout as in entity_iface_803145bc.h. GC 8003ae8c clears x8 and xc. GC 80268d78 frees the block. */
+/* Ent_SQUAD_JOIN_SQUAD_vm31 @ 802343c0  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Deleting destructor (vtable slot +0x7c) of the entity class with vtable 0x8033C224: stores its own vtable, runs the
+ * inlined base destructors (0x80316cf0, see match/entity_dtor.h) and frees the
+ * block when the flag is positive. */
 #include "match/ctx.h"
+#include "match/entity_dtor.h"
 
-typedef struct Entity {
-    void *vtable;
-    s16 x4;
-    u16 uid;
-    s32 x8;
-    s32 xc;
-} Entity;
+extern const char D_8033C224[];
 
-extern char D_8033C224[];
-extern char D_80316CF0[];
-void fn_80268d78(void *ptr);
-
-Entity *fn_802343c0(Entity *entity, s16 flags)
-{
-    if (entity != NULL) {
-        entity->vtable = D_8033C224;
-        if (entity != NULL) {
-            entity->vtable = D_80316CF0;
-            entity->x8 = 0;
-            entity->xc = 0;
-        }
+Entity *fn_802343c0(Entity *self, s16 flags) {
+    if (self != NULL) {
+        self->vtbl = D_8033C224;
+        Entity_dtor(self);
         if (flags > 0) {
-            fn_80268d78(entity);
+            fn_80268d78(self);
         }
     }
-    return entity;
+    return self;
 }
