@@ -1,29 +1,9 @@
-/* CL_80238f30 @ 80238f30  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80237fa4 sets +0x40 from the side at owner+0x568. Animation names come from
-   the DOL table at 8031c408 (indices 288, 290). */
+/* CL_80238f30 @ 80238f30  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad[0x40];
-    int side;
-} LadderState;
-
-enum {
-    ANIM_LADDER_GET_OFF_BOTTOM_LEFT_LEG_UP = 288,
-    ANIM_SIDE_LADDER_GET_OFF_BOTTOM_LEFT_LEG_UP = 290
-};
-
-int fn_80238f30(LadderState *state)
-{
-    int animation = ANIM_LADDER_GET_OFF_BOTTOM_LEFT_LEG_UP;
-
-    switch (state->side) {
-    case 0:
-        break;
-    case 1:
-    case -1:
-        animation = ANIM_SIDE_LADDER_GET_OFF_BOTTOM_LEFT_LEG_UP;
-        break;
-    }
-    return animation;
+typedef struct S80238f30 {
+    char p0[0x40];
+    int x40;
+} S80238f30;
+int fn_80238f30(S80238f30 *p) {
+int r = 288; switch (p->x40) { case 0: break; case 1: case -1: r = 290; break; } return r;
 }

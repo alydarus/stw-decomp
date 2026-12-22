@@ -66,8 +66,8 @@ extern "C" const C4 D_802f60a8[];
 extern "C" PL *sda13_m7708;
 extern "C" f32 D_804782E0[16];
 extern "C" u8 fn_80066434(Key *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;
@@ -127,8 +127,8 @@ void O::fn_800c7c9c()
     f32 s, c, px, pz;
     f32 ms;
     f32 a;
-    s = fn_802d1d10(a = D_803849c8.ang);
-    c = fn_802d17a8(a);
+    s = sin(a = D_803849c8.ang);
+    c = cos(a);
     int p = rnd((f32)xa98 * s);
     int r = rnd((f32)xa98 * c);
     u8 m = (int)(256.0f * -a / 6.2831855f);
@@ -170,7 +170,7 @@ void O::fn_800c7c9c()
             mm.m[0][3] = v->x; mm.m[1][3] = v->y; mm.m[2][3] = v->z;
             xaa4 += 3.0f * D_80360434[4];
             while (xaa4 >= 6.2831855f) xaa4 -= 6.2831855f;
-            mm.move(0.0f, (f32)fn_802d1d10(wrap(xaa4)), 0.0f);
+            mm.move(0.0f, (f32)sin(wrap(xaa4)), 0.0f);
             e[i].m = mm;
         }
         {

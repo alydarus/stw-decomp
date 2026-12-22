@@ -58,7 +58,7 @@ struct O {
 };
 
 extern G D_803849c8;
-extern "C" u32 fn_8019a390(Q *q, u32 key);
+extern "C" u32 FUN_8019a390(Q *q, u32 key);
 extern "C" void fn_8019a8f8(const Desc *d, u32 tile, TileRect *c);
 extern "C" void fn_801a2208(O *o, int a, Q *q, const Desc *d);
 
@@ -76,7 +76,7 @@ void fn_801a2208(O *o, int a, Q *q, const Desc *d)
     c.y1 = 0xff;
     for (k = 0; k < 3u; k++) {
         fn_8019a8f8(d, k == 0 ? 1 : 3, &c);
-        o->item[k] = q->decode(o->key[k] = fn_8019a390(q, key));
+        o->item[k] = q->decode(o->key[k] = FUN_8019a390(q, key));
         TileRect &dst = o->item[k]->buf->rects[o->item[k]->slot];
         dst.x0 = c.x0;
         dst.y0 = c.y0;

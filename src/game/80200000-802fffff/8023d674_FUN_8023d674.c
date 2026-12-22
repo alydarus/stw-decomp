@@ -1,21 +1,16 @@
-/* FUN_8023d674 @ 8023d674  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC door table 8033d2b8. 8023d350 tests +0xa2 to run the closing
-   timer even with occupants. 8023d09c clears it at motion end. Enter
-   and Leave reset +0xa4. 8023d690 passes the door in r3 to 80066840. */
+/* FUN_8023d674 @ 8023d674  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8023d674 {
+    char p0[0xa2];
+    s8 xa2;
+    char pa3[0x1];
+    f32 xa4;
+} S8023d674;
+extern f32 sda13_m7c30;
+M2C_UNK fn_80066840();
 
-typedef struct {
-    char pad[0xa2];
-    u8 forceClose;
-    float timer;
-} Door;
-
-extern float sda13_m7c30;
-extern void fn_80066840(Door *);
-
-void fn_8023d674(Door *door)
-{
-    door->forceClose = 1;
-    door->timer = sda13_m7c30;
-    fn_80066840(door);
+void fn_8023d674(S8023d674 *arg0) {
+    arg0->xa2 = 1;
+    arg0->xa4 = (f32) sda13_m7c30;
+    fn_80066840();
 }

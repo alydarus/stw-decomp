@@ -1,10 +1,10 @@
 /* fn_801f6194 @ 801f6194  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
  * Xbox pair 0x131440: when the byte +0x40 is set, walk the x21 handles at +0x28 (u8 index: the DOL masks it at
- * 801f61c8/801f629c, Xbox keeps it in a byte at [esp+0x13]); for each entity that EntityManager_get_entity_mapped
+ * 801f61c8/801f629c, Xbox keeps it in a byte at [esp+0x13]); for each entity that fn_8006a218
  * finds and fn_80066434 (all_flag) accepts, compare its slot 61 value (+0xfc, VO::s61 from include/match/N1/vt.h;
- * Xbox +0xf4) with the word kept at +0x30: when it is lower, call neg_or_set on the r13-0x7504 object's +0x1f8 member
+ * Xbox +0xf4) with the word kept at +0x30: when it is lower, call fn_800c8edc on the r13-0x7504 object's +0x1f8 member
  * (Xbox 0x192020 on [0x335c74]+0x210), store the new value and set the timer at +0x38 to the clock (D_80360434.x0,
- * as published sources declare it) plus 3; otherwise, when that timer is set and has passed, call negate_if_neg
+ * as published sources declare it) plus 3; otherwise, when that timer is set and has passed, call fn_800c8f38
  * (Xbox 0x192090) and clear it.
  * Slot 61 returns a word, not a pointer: the default body 8002e520 returns 0 and the DOL compares the result unsigned
  * with the stored word (cmplw at 801f6204, Xbox jae at 0x13149c), hence the conversion of VO's char * return.
@@ -40,23 +40,23 @@ struct T801f6194 {
 extern EntityManager D_8035b330;
 extern T0 D_80360434;
 extern Hud *sda_m7504;
-extern "C" Entity *EntityManager_get_entity_mapped(EntityManager *, u32);
+extern "C" Entity *fn_8006a218(EntityManager *, u32);
 extern "C" u8 fn_80066434(Entity *e);
-extern "C" void neg_or_set(Score *p, VO *e);
-extern "C" void negate_if_neg(Score *p, VO *e);
+extern "C" void fn_800c8edc(Score *p, VO *e);
+extern "C" void fn_800c8f38(Score *p, VO *e);
 
 extern "C" void fn_801f6194(T801f6194 *t) {
     if (t->x40) {
         for (u8 i = 0; i < t->x21; i++) {
-            Entity *e = EntityManager_get_entity_mapped(&D_8035b330, t->x28[i]);
+            Entity *e = fn_8006a218(&D_8035b330, t->x28[i]);
             if (fn_80066434(e)) {
                 if ((u32)e->s61() < t->x30[i]) {
-                    neg_or_set(&sda_m7504->x1f8, e);
+                    fn_800c8edc(&sda_m7504->x1f8, e);
                     u32 &value = t->x30[i];
                     value = (u32)e->s61();
                     t->x38[i] = 3.0f + D_80360434.x0;
                 } else if (t->x38[i] != 0.0f && t->x38[i] < D_80360434.x0) {
-                    negate_if_neg(&sda_m7504->x1f8, e);
+                    fn_800c8f38(&sda_m7504->x1f8, e);
                     t->x38[i] = 0.0f;
                 }
             }

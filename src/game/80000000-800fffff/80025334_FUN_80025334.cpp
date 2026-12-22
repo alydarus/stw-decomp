@@ -10,7 +10,7 @@ struct Stats { char p0[0x2c]; f32 x2c; };
 struct Unit { char p0[0xc4]; int xc4; char pc8[0x18]; char xe0[0xb4]; int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac; Bits x1b0; char p1b1[0x82]; Bits x233; char p234[0xdc]; Stats *x310; };
 struct O { u16 x0_10 : 6, x0_6 : 4, x0_0 : 6; char p2[2]; Unit *x4; char p8[0x10]; Unit *x18; char p1c[0x18]; u8 x34; char p35[3]; u8 x38; u8 x39; char p3a[0x32]; u8 x6c; char p6d[3]; Bits x70; };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
     if (u->x1b0.b7) fn_8007b3ec(u->xe0);
@@ -24,7 +24,7 @@ static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
         u->x1a8 = u->x194 + 2;
         u->x1a4 = FrameTime(u->x1a8) - u->x1a0;
     }
-    fn_800abb38(u->xe0, u->xe0);
+    FUN_800abb38(u->xe0, u->xe0);
 }
 extern "C" void fn_80025334(O *o) {
     if (o->x18 && o->x18->x233.b6) return;

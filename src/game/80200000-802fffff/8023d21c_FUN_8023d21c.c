@@ -1,27 +1,20 @@
-/* FUN_8023d21c @ 8023d21c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC door table 8033d2b8 includes Enter/Leave (8023d6a4/8023d6f4).
-   8023d09c toggles open at +0xa0. 800dc8c0 and 800dc984 use +0x54 as
-   the group index to clear or set the group's flags. */
+/* FUN_8023d21c @ 8023d21c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S8023d21c {
+    char p0[0x54];
+    s32 x54;
+    char p58[0x48];
+    u8 xa0;
+} S8023d21c;
+extern char sda13_m70d8;
 
-typedef struct {
-    char pad0[0x54];
-    int groupIndex;
-    char pad58[0xa0 - 0x58];
-    u8 open;
-} Door;
+M2C_UNK fn_800dc8c0(s32, s32);
+M2C_UNK fn_800dc984(s32, s32);
 
-typedef struct Group Group;
-typedef struct { Group *groups; } Groups;
-extern Groups sda13_m70d8;
-extern void fn_800dc8c0(Groups *, int);
-extern void fn_800dc984(Groups *, int);
-
-void fn_8023d21c(Door *door)
-{
-    if (door->open) {
-        fn_800dc8c0(&sda13_m70d8, door->groupIndex);
+void fn_8023d21c(S8023d21c *arg0) {
+    if ((u8) arg0->xa0 != 0) {
+        fn_800dc8c0(((s32)&sda13_m70d8), arg0->x54);
         return;
     }
-    fn_800dc984(&sda13_m70d8, door->groupIndex);
+    fn_800dc984(((s32)&sda13_m70d8), arg0->x54);
 }

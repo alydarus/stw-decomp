@@ -1,90 +1,45 @@
-/* 802370e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802370e0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8003b894 clears 388 clip pointers at skeleton+0xc. Names are from the
-   animation table at 8031c408. 80238c34 scales clip Y (+0x18) by owner+0x184
-   and writes the ratio at +0x20. 8023803c selects +0x64 for GET_ON_TOP and
-   +0x54 for the bottom. Character layout follows character_generated.h. */
+/* 802370e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802370e0 */
+/* character fields named as in include/include/w6_types.h (Character: +0xc4 char_type, +0x188 skeleton, +0x194.. animation state, +0x1ac anim_id) */
 #include "match/ctx.h"
-
-enum {
-    ANIM_LADDER_GET_OFF_BOTTOM_LEFT_LEG_UP = 288,
-    ANIM_LADDER_GET_OFF_BOTTOM_RIGHT_LEG_UP = 289,
-    ANIM_LADDER_DESCEND_LEFT_LEG_UP = 302,
-    ANIM_LADDER_DESCEND_RIGHT_LEG_UP = 303
-};
-
-typedef struct {
-    char pad[0x18];
-    float y;
-} Clip;
-
-typedef struct {
-    char pad[0xc];
-    Clip *clips[388];
-} Skeleton;
-
-typedef struct {
-    char pad0[0xc4];
-    int char_type;
-    char padC8[0x184 - 0xc8];
-    float scale;
-    Skeleton *skeleton;
-} Character;
-
-typedef struct {
-    char pad[0x58];
-    float bottomY;
-    char pad5c[0x68 - 0x5c];
-    float topY;
-} Ladder;
-
-typedef struct {
-    char pad0[4];
-    Character *owner;
-    char pad8[0x10 - 8];
-    Ladder *ladder;
-    char pad14[0x20 - 0x14];
-    float ratio;
-} LadderState;
-
+typedef unsigned char u8;
+typedef struct { char p[0x18]; float x18; } A;
+typedef struct { char p[0x48c]; A *x48c; A *x490; char p494[0x4c4 - 0x494]; A *x4c4; A *x4c8; } R;
+typedef struct { char p[0xc4]; int char_type; char pc8[0x184 - 0xc8]; float x184; R *skeleton; } P;
+typedef struct { char p[0x58]; float x58; } Q;
+typedef struct { int x0; P *x4; char p8[8]; Q *x10; char p14[0xc]; float x20; } O;
 extern char D_803af484[];
 extern float sda_m7c38;
-extern u8 fn_80237218(LadderState *);
-extern int fn_80239050(LadderState *);
-extern int fn_80239020(LadderState *);
-extern int fn_80238f00(LadderState *);
-extern int fn_80238f30(LadderState *);
-extern void fn_80204340(char *, int, Character *);
-
-int fn_802370e0(LadderState *state, float height)
-{
-    u8 rightLegUp;
-    int animation;
-    Clip *step;
-    Clip *getOff;
-
-    rightLegUp = fn_80237218(state);
-    if (rightLegUp) {
-        step = state->owner->skeleton->clips[ANIM_LADDER_DESCEND_RIGHT_LEG_UP];
-        getOff = state->owner->skeleton->clips[ANIM_LADDER_GET_OFF_BOTTOM_RIGHT_LEG_UP];
-        animation = fn_80239050(state);
-        fn_80204340(D_803af484, 0x61, state->owner);
+extern u8 fn_80237218(O *);
+extern int fn_80239050(O *);
+extern int fn_80239020(O *);
+extern int fn_80238f00(O *);
+extern int fn_80238f30(O *);
+extern void fn_80204340(char *, int, P *);
+int fn_802370e0(O *o, float t) {
+    u8 s;
+    int r;
+    A *b;
+    A *a;
+    s = fn_80237218(o);
+    if (s) {
+        b = o->x4->skeleton->x4c8;
+        a = o->x4->skeleton->x490;
+        r = fn_80239050(o);
+        fn_80204340(D_803af484, 0x61, o->x4);
     } else {
-        step = state->owner->skeleton->clips[ANIM_LADDER_DESCEND_LEFT_LEG_UP];
-        getOff = state->owner->skeleton->clips[ANIM_LADDER_GET_OFF_BOTTOM_LEFT_LEG_UP];
-        animation = fn_80239020(state);
-        fn_80204340(D_803af484, 0x61, state->owner);
+        b = o->x4->skeleton->x4c4;
+        a = o->x4->skeleton->x48c;
+        r = fn_80239020(o);
+        fn_80204340(D_803af484, 0x61, o->x4);
     }
     {
-        Character *owner = state->owner;
-        float endY = getOff->y * owner->scale + (state->ratio * (step->y * owner->scale) + height);
-        if (endY + sda_m7c38 <= state->ladder->bottomY) {
-            if (owner->char_type == 0)
-                fn_80204340(D_803af484, 0x62, owner);
-            if (rightLegUp)
-                animation = fn_80238f00(state);
-            else
-                animation = fn_80238f30(state);
+        P *p = o->x4;
+        float d = a->x18 * p->x184 + (o->x20 * (b->x18 * p->x184) + t);
+        if (d + sda_m7c38 <= o->x10->x58) {
+            if (p->char_type == 0) fn_80204340(D_803af484, 0x62, p);
+            if (s) r = fn_80238f00(o);
+            else r = fn_80238f30(o);
         }
     }
-    return animation;
+    return r;
 }

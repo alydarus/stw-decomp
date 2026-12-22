@@ -1,25 +1,16 @@
-/* FUN_80234c44 @ 80234c44  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8033ca10 names entity_classes_sampled_effect.cpp. 802348b0 sets
-   the position at +0x18 and the sound at +0x34. 8018072c updates that
-   sound at a Vec4 position and calls 80180b20 or 8018109c. */
+/* FUN_80234c44 @ 80234c44  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S80234c44 {
+    char p0[0x18];
+    char x18[0x1c];
+    void *x34;
+} S80234c44;
+s32 fn_8018072c(char *, s32);
+void fn_80234c44(S80234c44 *arg0) {
+    char *temp_r3;
 
-typedef struct { float x, y, z, w; } Vec4;
-typedef struct Sound Sound;
-
-typedef struct {
-    char pad0[0x18];
-    Vec4 position;
-    char pad28[0x34 - 0x28];
-    Sound *sound;
-} SampledEffect;
-
-extern void fn_8018072c(Sound *, const Vec4 *);
-
-void fn_80234c44(SampledEffect *effect)
-{
-    Sound *sound = effect->sound;
-
-    if (sound)
-        fn_8018072c(sound, &effect->position);
+    temp_r3 = arg0->x34;
+    if (temp_r3 != NULL) {
+        fn_8018072c(temp_r3, (s32) (arg0->x18));
+    }
 }

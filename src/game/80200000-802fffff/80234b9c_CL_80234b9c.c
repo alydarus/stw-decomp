@@ -1,26 +1,13 @@
-/* CL_80234b9c @ 80234b9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8033ca34 follows entity_classes_sampled_effect.cpp. 80234b04 stores
-   the 80195060 handle at +0x30 and passes the sound at +0x34 to 80180b20.
-   80193e28 takes the handle by address and 8018109c stops the sound. */
+/* CL_80234b9c @ 80234b9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
-
-typedef struct Sound Sound;
-typedef struct {
-    char pad[0x30];
-    int handle;
-    Sound *sound;
-} SampledEffect;
-
-extern void *sda13_m6a54;
-extern void fn_80193e28(void *, int *);
-extern void fn_8018109c(Sound *);
-
-void fn_80234b9c(SampledEffect *effect)
-{
-    if (effect->handle != -1) {
-        fn_80193e28(sda13_m6a54, &effect->handle);
-        effect->handle = -1;
+#include "match/effect_80234d68.h"
+extern int sda13_m6a54;
+void fn_80193e28(int, s32 *);
+void fn_8018109c(void *);
+void fn_80234b9c(Effect_80234d68 *t) {
+    if (t->handle != -1) {
+        fn_80193e28(sda13_m6a54, &t->handle);
+        t->handle = -1;
     }
-    if (effect->sound)
-        fn_8018109c(effect->sound);
+    if (t->sound) fn_8018109c(t->sound);
 }

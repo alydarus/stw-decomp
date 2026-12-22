@@ -1,15 +1,17 @@
 /* FUN_8014dc20 @ 8014dc20  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8014e9a8(char *, u8);
-M2C_UNK fn_8014ece8(char *);
+#include "match/ent_7slots.h"
+#include "include/game_enums.h"
+void fn_8014e9a8(AIActivity *, u8);
+void fn_8014ece8(AIActivity *);
 
-void fn_8014dc20(char *arg0) {
-    char *temp_r5;
+void fn_8014dc20(Ent7Child *e) {
+    AIChar *h;
 
-    temp_r5 = M2C_FIELD(arg0, char **, 0x20);
-    if ((s32) M2C_FIELD(temp_r5, s32 *, 0xC4) == 0x43) {
-        fn_8014ece8(temp_r5 + 0x24C);
+    h = e->host;
+    if (h->char_type == CT_HYDRA_MOTHERHEAD) {
+        fn_8014ece8(&h->activity);
         return;
     }
-    fn_8014e9a8(temp_r5 + 0x24C, M2C_FIELD(arg0, u8 *, 0x5C));
+    fn_8014e9a8(&h->activity, e->slot);
 }

@@ -12,7 +12,7 @@ typedef struct A {
 } A;
 typedef struct O { BF x0; char p1[3]; A *x4; char p8[0x18 - 8]; BF x18; } O;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern void fn_80046ad0(A *);
 static inline void setState(A *a, int s, float d, float e, int loop) {
     if (a->x1b0.b0) fn_8007b3ec(a->xe0);
@@ -28,7 +28,7 @@ static inline void setState(A *a, int s, float d, float e, int loop) {
         t = 0.05f * (float)a->x1a8;
         a->x1a4 = t - a->x1a0;
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 void fn_800b195c(O *o) {
     A *a = o->x4;
@@ -63,7 +63,7 @@ void fn_800b195c(O *o) {
         case 0x1a:
             a->x198 = 0.0f;
             a->x194 = 0;
-            fn_800abb38(a->xe0, a->xe0);
+            FUN_800abb38(a->xe0, a->xe0);
             break;
         }
     }

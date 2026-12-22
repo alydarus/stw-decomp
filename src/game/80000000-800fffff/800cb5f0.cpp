@@ -195,7 +195,7 @@ static inline void bf4o_12(T * t) {
             }
         }
     }
-void fn_800cb5f0(T *t) {
+extern "C" void fn_800cb5f0(T *t) {
     int i;
     if (t->sl[5].x44 && t->sl[5].x18 == t->sl[5].x14) {
         t->x879--;

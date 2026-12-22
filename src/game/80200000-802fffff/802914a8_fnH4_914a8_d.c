@@ -1,17 +1,30 @@
 /* fnH4_914a8_d @ 802914a8  EXACT GC/2.7 -O4,s -str pool (worker H4) */
+/* Empties a pool (cap, n, items, arr - as in 802907dc): for each item in use whose handle +0x24 is still known to the
+   manager sda13_m6a54 (80194268), the handle is released (80194014 with 1); then the count goes to 0. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
+
+typedef struct Item {
+    u8 p0[0x24];
+    void *x24;
+} Item;
+typedef struct Pool {
+    int cap;
+    int n;
+    Item *items;
+    Item **arr;
+} Pool;
 extern void *sda13_m6a54;
 u8 fn_80194268(void *a, void *b);
-void fn_80194014(void *a, void *b, s32 c);
-void fn_802914a8(char *s) {
-    char *o;
+void fn_80194014(void *a, void **b, s32 c);
+
+void fn_802914a8(Pool *s) {
+    Item *o;
     s32 i;
-    for (i = 0; i < *(s32 *)(s + 4); i++) {
-        o = (char *)((u32 *)*(char **)(s + 0xc))[i];
-        if (fn_80194268(sda13_m6a54, *(void **)(o + 0x24))) {
-            fn_80194014(sda13_m6a54, o + 0x24, 1);
+    for (i = 0; i < s->n; i++) {
+        o = s->arr[i];
+        if (fn_80194268(sda13_m6a54, o->x24)) {
+            fn_80194014(sda13_m6a54, &o->x24, 1);
         }
     }
-    *(s32 *)(s + 4) = 0;
+    s->n = 0;
 }

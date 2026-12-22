@@ -1,21 +1,29 @@
 /* FUN_80140970 @ 80140970  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8013ee14(char *);
-M2C_UNK fn_801409d8(char *);
-M2C_UNK fn_8014172c();
+#include "match/combat_module.h"
+/* change the module's character (+0x3c): drop the old one (8014172c), take the new one (801409d8) */
+typedef struct CombatModule5c {
+    CombatModule base;
+    u8 x44[0x58 - 0x44];
+    f32 x58;
+    f32 x5c;
+} CombatModule5c;
+void fn_8013ee14(CombatModule5c *);
+void fn_801409d8(CombatModule5c *);
+void fn_8014172c(CombatModule5c *);
 
-void fn_80140970(char *arg0, u32 arg1) {
-    f32 temp_f0;
+void fn_80140970(CombatModule5c *m, AIChar *c) {
+    f32 zero;
 
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x3C) != arg1) {
-        fn_8014172c();
-        M2C_FIELD(arg0, u32 *, 0x3C) = arg1;
-        if ((u32) M2C_FIELD(arg0, u32 *, 0x3C) != 0U) {
-            fn_801409d8(arg0);
-            temp_f0 = (0.0f);
-            M2C_FIELD(arg0, f32 *, 0x58) = temp_f0;
-            M2C_FIELD(arg0, f32 *, 0x5C) = temp_f0;
+    if (m->base.target != c) {
+        fn_8014172c(m);
+        m->base.target = c;
+        if (m->base.target != 0) {
+            fn_801409d8(m);
+            zero = 0.0f;
+            m->x58 = zero;
+            m->x5c = zero;
         }
-        fn_8013ee14(arg0);
+        fn_8013ee14(m);
     }
 }

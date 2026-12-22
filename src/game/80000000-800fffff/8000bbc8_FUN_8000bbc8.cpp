@@ -32,7 +32,7 @@ struct PackedFile {
     virtual u8 Open(const u16 *);
     virtual u8 Close();
 };
-extern "C" int fn_8029e790(FileRecord *);       /* closes the file */
+extern "C" int DVDClose(FileRecord *);       /* closes the file */
 extern "C" void fn_80268d78(void *);
 u8 PackedFile::Close() {
     u8 ok = 1;
@@ -41,7 +41,7 @@ u8 PackedFile::Close() {
         record->pack = 0;
         record->handle = 0;
     } else if (record->handle) {
-        u8 closed = fn_8029e790(record) != 0;
+        u8 closed = DVDClose(record) != 0;
         record->handle = 0;
         ok = closed;
     }
