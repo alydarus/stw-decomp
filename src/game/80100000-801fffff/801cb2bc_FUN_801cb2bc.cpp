@@ -45,9 +45,9 @@ extern f32 sda_m68d8;
 extern u8 sda_m7068[2];
 extern void *sda_m7538;
 extern "C" void fn_8004f044(E *, E *);
-extern "C" void FUN_80071c04(void *, const Vec4 *, f32, Cell **, int, u8 *);
-extern "C" void FUN_80127128(State *);
-extern "C" void FUN_80134e9c(Control *, E *, f32);
+extern "C" void fn_80071c04(void *, const Vec4 *, f32, Cell **, int, u8 *);
+extern "C" void fn_80127128(State *);
+extern "C" void fn_80134e9c(Control *, E *, f32);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 rx(f32 x, f32 z, f32 s, f32 c) { return x * s + z * c; }
@@ -122,7 +122,7 @@ extern "C" u8 FUN_801cb2bc(O *o) {
         q.y = py + z;
         q.z = pz + oz;
     }
-    FUN_80071c04(sda_m7538, &q, 5.5f, list, 9, &cnt);
+    fn_80071c04(sda_m7538, &q, 5.5f, list, 9, &cnt);
     for (i = 0; i < cnt; i++) {
         E *e;
         for (e = list[i]->x100; e != 0; e = e->x61c) {
@@ -158,8 +158,8 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                                 u8 t = 0;
                                 if (sda_m7068[1] || sda_m7068[0]) t = 1;
                                 if (!t) {
-                                    FUN_80134e9c(r->x108, w, 0.2f);
-                                    FUN_80127128(r->x104);
+                                    fn_80134e9c(r->x108, w, 0.2f);
+                                    fn_80127128(r->x104);
                                 }
                             }
                         } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {

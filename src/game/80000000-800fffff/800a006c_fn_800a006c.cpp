@@ -15,7 +15,7 @@ typedef struct HealthSlots { Health prefix; char p44[0x64 - sizeof(Health)]; Slo
 
 extern "C" {
 SlotOwner *fn_800a27dc(Slot *s, u8 i, u8 sel);
-int clear_flag(HealthSlots *h, s8 i);
+int fn_800a2548(HealthSlots *h, s8 i);
 int fn_800a24f8(HealthSlots *h, s8 i, SlotOwner *who);
 
 }
@@ -28,14 +28,14 @@ extern "C" SlotOwner *fn_800a006c(HealthSlots *h, s8 i, u8 sel)
     SlotOwner *who;
 
     if (was != 0 && s->who != was) {
-        clear_flag(h, i);
+        fn_800a2548(h, i);
     }
     who = s->who;
     if (who != 0) {
         if (!s->x13.m80 && who->x445 == 1) {
             fn_800a24f8(h, i, who);
         } else if (s->x13.m80 && who->x445 != 1) {
-            clear_flag(h, i);
+            fn_800a2548(h, i);
         }
     }
     return r;

@@ -13,9 +13,9 @@ extern H *sda_m72d4;
 extern Z *sda_m72d8;
 extern void fn_8008e79c(O *);
 extern void fn_80084964(char *, int **);
-extern void fn_8020e104(void *);
-extern char *fn_802cd314(char *, const char *);
-extern char *fn_802cd2a4(char *, const char *);
+extern void idx_8020e104(void *);
+extern char *strcpy(char *, const char *);
+extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
 extern void fn_8020daf8(void *, char *, int);
@@ -76,8 +76,8 @@ O *fn_80097b68(O *o, int k, int a) {
     void *p;
     fn_8008e79c(o);
     if (!sda_m72db) {
-        fn_802cd314(path, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
-        fn_802cd2a4(path, "ENV.TM2");
+        strcpy(path, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
+        strcat(path, "ENV.TM2");
         h = 0;
         fn_80084964(path, &h);
         (*h)++;
@@ -87,7 +87,7 @@ O *fn_80097b68(O *o, int k, int a) {
             ((H *)p)->x4 = 0;
         }
         sda_m72d4 = p;
-        fn_802cd314(path, "DATA\\CHR_MDLS\\STONE\\STONE");
+        strcpy(path, "DATA\\CHR_MDLS\\STONE\\STONE");
         p = fn_80268b30(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             ((Z *)p)->x0 = 0;
@@ -103,7 +103,7 @@ O *fn_80097b68(O *o, int k, int a) {
     o->x34 = D_8031b168 + 0x20;
     o->x38 = D_8031b168 + 0x2c;
     o->x3c = D_8031b168 + 0x38;
-    fn_8020e104(o->x54);
+    idx_8020e104(o->x54);
     o->xf38 = 0;
     o->xf3c = 0;
     o->xf4c = 0;
@@ -112,21 +112,21 @@ O *fn_80097b68(O *o, int k, int a) {
     o->xf58 = 0;
     o->xf44 = k;
     nm = D_80318280[k];
-    fn_802cd314(buf, nm);
-    fn_802cd2a4(buf, D_803197c0[k]);
-    fn_802cd2a4(buf, ".CAS");
+    strcpy(buf, nm);
+    strcat(buf, D_803197c0[k]);
+    strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = fn_8003b85c(p, k, buf);
     o->x0 = p;
-    fn_802cd314(buf, nm);
-    fn_802cd2a4(buf, D_803197c0[k]);
+    strcpy(buf, nm);
+    strcat(buf, D_803197c0[k]);
     fn_8020daf8(o->x54, buf, 1);
-    fn_802cd314(buf, nm);
-    fn_802cd2a4(buf, D_803197c0[k]);
+    strcpy(buf, nm);
+    strcat(buf, D_803197c0[k]);
     fn_8020e388(&o->xf38, buf);
     o->xf48 = a;
-    fn_802cd314(buf, nm);
-    fn_802cd2a4(buf, "face");
+    strcpy(buf, nm);
+    strcat(buf, "face");
     fn_802731e8(&o->xf4c, buf);
     return o;
 }

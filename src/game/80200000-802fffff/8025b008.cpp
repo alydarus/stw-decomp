@@ -58,22 +58,22 @@ struct P4 {
 };
 struct Q { char p0[8]; f32 x8; char pc[0x31 - 0xc]; u8 x31; u8 x32; u8 x33; };
 struct QA { char p0[0xc]; Q *arr[1]; };
-struct R10 { char p0[0x10]; f32 x10; };
+struct R10 { char p0[0x10]; f32 target_angular_velocity; };
 struct O {
     char p0[0x14];
     f32 x14, x18, x1c;
     char p20[0x50 - 0x20];
-    f32 x50;
+    f32 yaw;
     char p54[0x188 - 0x54];
-    QA *x188;
+    QA *skeleton;
     char p18c[0x198 - 0x18c];
-    f32 x198;
+    f32 anim_time;
     char p19c[0x1ac - 0x19c];
-    int x1ac;
+    int anim_id;
     char p1b0[0x1c4 - 0x1b0];
     u8 x1c4;
     char p1c5[0x310 - 0x1c5];
-    R10 *x310;
+    R10 *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */
 };
 struct S {
     char p0[4];
@@ -98,21 +98,21 @@ extern "C" void fn_8025b008(S *s) {
     Q *q;
     o = s->x4;
     Vec d(s->x10 - o->x14, 0.0f, s->x18 - o->x1c);
-    q = o->x188->arr[o->x1ac];
+    q = o->skeleton->arr[o->anim_id];
     static f32 lim = 30.0f;
     switch (s->x24) {
     case 0:
-        if (s->x4->x198 >= 0.05f * q->x32) {
+        if (s->x4->anim_time >= 0.05f * q->x32) {
             s->x24 = 1;
             s->x28 = 1;
-            f32 k = 0.05f * q->x33 - s->x4->x198;
+            f32 k = 0.05f * q->x33 - s->x4->anim_time;
             s->x20 = lim;
             f32 m = k * lim;
             if (m < d.Len()) s->x20 = d.Len() / k;
         }
         break;
     case 1: {
-        f32 h = s->x4->x198;
+        f32 h = s->x4->anim_time;
         if (h >= 0.05f * q->x31) {
             f32 k = 0.05f * q->x33 - h;
             f32 m = k * s->x20;
@@ -122,13 +122,13 @@ extern "C" void fn_8025b008(S *s) {
         break;
     }
     case 3: {
-        f32 k = 0.05f * q->x33 - s->x4->x198;
+        f32 k = 0.05f * q->x33 - s->x4->anim_time;
         f32 m = k * s->x20;
         if (m >= d.Len()) s->x24 = 4;
         break;
     }
     case 4:
-        if (s->x4->x198 > 0.05f * q->x33) {
+        if (s->x4->anim_time > 0.05f * q->x33) {
             s->x24 = 5;
             s->x28 = 0;
         }
@@ -137,7 +137,7 @@ extern "C" void fn_8025b008(S *s) {
         break;
     }
     if (s->x28) {
-        f32 t = q->x8 - s->x4->x198 - 0.5f;
+        f32 t = q->x8 - s->x4->anim_time - 0.5f;
         if (t * sda13_m8000 >= 1.0f) {
             f32 step = s->x20 * D_80360434[1];
             if (d.LenSq() < 1.21f * (step * step)) {
@@ -156,14 +156,14 @@ extern "C" void fn_8025b008(S *s) {
         f32 a = (f32)fn_802d1ea0(d.x, d.z);
         O *p = s->x4;
         f32 turn, step, cur;
-        cur = p->x50;
+        cur = p->yaw;
         turn = a - cur;
         turn -= 6.2831855f * (f32)rndi(turn / 6.2831855f);
-        step = p->x310->x10 * D_80360434[1];
+        step = p->stats->target_angular_velocity * D_80360434[1];
         if (turn < -step) turn = -step;
         else if (turn > step) turn = step;
         cur = wrap(turn + cur, 6.2831855f);
-        if (s->x4->x50 != cur) p->x1c4 = 1;
-        p->x50 = cur;
+        if (s->x4->yaw != cur) p->x1c4 = 1;
+        p->yaw = cur;
     }
 }

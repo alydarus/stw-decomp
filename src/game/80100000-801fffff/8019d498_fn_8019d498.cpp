@@ -5,7 +5,7 @@
  * operator delete when its short flag is > 0). 80268d78 is that operator delete: every deleting destructor calls it
  * after the same flag test (e.g. 801580c4).
  * Sizes from the allocating function 8019d244: x8 = new[] of 0x3dc-byte elements (802c3214 with 0x3dc), xc = n * 4
- * bytes from fn_80268b30. clear_nested_table reads +4 and +8 of x10 and hands +0xc to fn_8019a618, which reads 0x10 bytes. */
+ * bytes from fn_80268b30. fn_80199f24 reads +4 and +8 of x10 and hands +0xc to fn_8019a618, which reads 0x10 bytes. */
 //CPP
 #include "match/ctx.h"
 
@@ -32,7 +32,7 @@ struct S8019d498 {
     T80199f24 x10;
 };
 
-extern "C" void clear_nested_table(void *);
+extern "C" void fn_80199f24(void *);
 
 extern "C" void fn_8019d498(S8019d498 *o) {
     if (o->x8) {
@@ -43,5 +43,5 @@ extern "C" void fn_8019d498(S8019d498 *o) {
         ::operator delete(o->xc);
         o->xc = 0;
     }
-    clear_nested_table(&o->x10);
+    fn_80199f24(&o->x10);
 }

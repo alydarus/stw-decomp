@@ -102,7 +102,7 @@ struct Recipe {
 extern "C" {
 extern int sda_m6630;
 float fn_80012ad0(const float &);
-double fn_802d187c(double);
+double floor(double);
 int fn_80206140(int *, int, int);
 void fn_8019a8f8(Texture *, int, u32 *);
 PickTable fn_801a855c(SampledEffect *, const Recipe &, u16);
@@ -132,7 +132,7 @@ static inline u16 PickShort(const u16 &low, const u16 &high, int pick, u16 count
 static inline u16 SizeAt(u16 from, u16 to, float t, float start, float end) {
     return To<u16>(fn_801aafbc(from, to, t, start, end));
 }
-static inline int Floor(float v) { return To<int>(fn_802d187c(v)); }
+static inline int Floor(float v) { return To<int>(floor(v)); }
 void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
     PickTable table = fn_801a855c(e, p, count);
     float lifeLow = p.lifeLow;

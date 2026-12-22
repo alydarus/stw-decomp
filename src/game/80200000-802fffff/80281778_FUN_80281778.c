@@ -1,21 +1,27 @@
 /* FUN_80281778 @ 80281778 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor */
+/* Destructor body of the pool of 80281874 (cap +0, n +4, items +8, arr +0xc): resets each live item (80281868), then
+   frees the item array (__destroy_new_array with the item destructor 80281d5c) and the pointer list. */
 #include "match/ctx.h"
-void fn_80281868(int);
-void fn_802c2f6c(int, int);
-void fn_80268d78(int);
+
+typedef struct E { int w[10]; } E;
+typedef struct S { int cap; int n; E *items; E **arr; } S;
+void fn_80281868(E *);
+void __destroy_new_array(void *, void (*)(void));
+void fn_80268d78(void *);
 void fn_80281d5c(void);
-void fn_80281778(char *p) {
+
+void fn_80281778(S *p) {
     int i;
-    for (i = 0; i < *(int *)(p + 0x4); i++) {
-        fn_80281868(((int *)*(char **)(p + 0xc))[i]);
+    for (i = 0; i < p->n; i++) {
+        fn_80281868(p->arr[i]);
     }
-    *(int *)(p + 0x4) = 0;
-    if (*(u32 *)(p + 0x8) != 0) {
-        fn_802c2f6c(*(u32 *)(p + 0x8), (int)fn_80281d5c);
-        *(int *)(p + 0x8) = 0;
+    p->n = 0;
+    if (p->items != 0) {
+        __destroy_new_array(p->items, fn_80281d5c);
+        p->items = 0;
     }
-    if (*(u32 *)(p + 0xc) != 0) {
-        fn_80268d78(*(u32 *)(p + 0xc));
-        *(int *)(p + 0xc) = 0;
+    if (p->arr != 0) {
+        fn_80268d78(p->arr);
+        p->arr = 0;
     }
 }

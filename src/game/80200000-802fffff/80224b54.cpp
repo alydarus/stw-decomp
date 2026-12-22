@@ -9,7 +9,7 @@ typedef struct { int a, b; } S8;
 typedef struct { S8 s; char p8[0x7c - 8]; } E;
 typedef struct { char p0[0xc]; float xc; char p10[0xc]; float x1c; char p20[0xc]; float x2c; char p30[0x10]; } M44;
 typedef struct { int x0; int x4; } TE;
-typedef struct { char p0[0x18c]; M44 *x18c; } P;
+typedef struct { char p0[0x18c]; M44 *bone_matrices; } P;
 typedef struct O { char p0[4]; float x4; float x8; float xc; E *x10; } O;
 typedef struct { char p0[0x18]; char x18[8]; } G;
 extern G D_80359ce0;
@@ -21,7 +21,7 @@ extern "C" float fn_80206100(void *);
 extern "C" void fn_80224844(float, float, float, E *, V4 *, V4 *, void *);
 extern "C" void fn_80197330(void *, const P *);
 /* The matrix pointer of a character is set in 8003c23c (8003c2b8 stw 0xac of the part at +0xe0), so the member is not const; it is read through a const character. */
-static inline M44 *Bones(const P *p) { return p->x18c; }
+static inline M44 *Bones(const P *p) { return p->bone_matrices; }
 static inline void set4(V4 *v, float x, float y, float z, float w) {
     v->x = x;
     v->y = y;

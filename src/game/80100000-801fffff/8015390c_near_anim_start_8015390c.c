@@ -1,23 +1,22 @@
 /* near_anim_start_8015390c @ 8015390c  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
-struct Qb { char pad[0x1b0]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct Pb { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_8007b3ec(char *);
-void fn_800abb38(char *, char *, s32);
-void fn_8015390c(char *p) {
-    char *q = *(char **)(p + 4);
+#include "match/ai_character.h"
+void fn_8007b3ec(u8 *);
+void fn_800abb38(u8 *, u8 *, s32);
+void fn_8015390c(AIActivity *p) {
+    AIChar *q = p->owner;
     s32 base;
-    if (((struct Qb *)q)->a0 != 0) fn_8007b3ec(q + 0xE0);
-    *(s32 *)(q + 0x1AC) = 0xEB;
-    *(f32 *)(q + 0x198) = 0.0f;
-    *(f32 *)(q + 0x19C) = 1.0f;
-    *(s32 *)(q + 0x194) = (s32)(*(f32 *)(q + 0x198) / 0.05f);
-    ((struct Qb *)q)->a0 = 1;
-    *(f32 *)(q + 0x1A0) = *(f32 *)(q + 0x198);
-    base = *(s32 *)(q + 0x194);
-    *(s32 *)(q + 0x1A8) = base + 2;
-    *(f32 *)(q + 0x1A4) = (f32)(0.05f * (f32)*(s32 *)(q + 0x1A8)) - *(f32 *)(q + 0x1A0);
-    fn_800abb38(q + 0xE0, q + 0xE0, base);
-    ((struct Pb *)p)->a2 = 1;
-    ((struct Pb *)p)->a1 = 1;
+    if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+    q->anim_id = 0xEB;
+    q->anim_time = 0.0f;
+    q->anim_rate = 1.0f;
+    q->anim_frame = (s32)(q->anim_time / 0.05f);
+    q->anim_flags.b0 = 1;
+    q->anim_time_prev = q->anim_time;
+    base = q->anim_frame;
+    q->anim_frame_end = base + 2;
+    q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
+    fn_800abb38(q->anim, q->anim, base);
+    p->x0.b2 = 1;
+    p->x0.b1 = 1;
 }

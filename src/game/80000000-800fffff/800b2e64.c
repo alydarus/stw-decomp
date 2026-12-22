@@ -9,7 +9,7 @@ typedef struct Owner {
 } Owner;
 typedef struct A { unsigned short a : 6, f : 4, r : 6; Owner *owner; int id; void *vt; u8 x10, x11; char p12[2]; Owner *x14; } A;
 extern void fn_8007b3ec(Tm *);
-extern void fn_800abb38(Tm *, Tm *);
+extern void FUN_800abb38(Tm *, Tm *);
 extern float D_80360434[];
 
 static inline void loop(Owner *o, int st) {
@@ -22,7 +22,7 @@ static inline void loop(Owner *o, int st) {
     o->x1a0 = o->x198;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->x1a4 = e - o->x1a0; }
-    fn_800abb38(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 static inline void play3(Owner *o, int st, float time, float speed) {
     if (o->f1b0.b0) fn_8007b3ec(&o->tm);
@@ -31,12 +31,12 @@ static inline void play3(Owner *o, int st, float time, float speed) {
     o->x19c = speed;
     o->n = (int)(o->x198 / 0.05f);
     o->f1b0.b0 = 0;
-    fn_800abb38(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 static inline void rewind(Owner *o) {
     o->x198 = 0.0f;
     o->n = 0;
-    fn_800abb38(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 
 void fn_800b2e64(A *s) {

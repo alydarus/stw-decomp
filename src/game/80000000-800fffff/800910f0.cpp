@@ -30,8 +30,8 @@ extern int sda_m7308;
 extern TextureFile *sda_m7310;
 void fn_8008e79c(void *);
 void fn_8009799c(void *);
-char *fn_802cd314(char *, const char *);
-char *fn_802cd2a4(char *, const char *);
+char *strcpy(char *, const char *);
+char *strcat(char *, const char *);
 void *fn_80268b30(int, char *, const char *, int, int);
 void fn_8020c844(Texture *, char *, int);
 void fn_8020e388(void *, char *);
@@ -39,7 +39,7 @@ void fn_8008ed04(Outfit *, int, char *);
 u8 fn_8008e920(Outfit *, int, int, Choice *);
 void fn_80091658(void *, Outfit *);
 void fn_802731e8(void *, char *);
-void fn_8009196c(void *, char *);
+void OSLink(void *, char *);
 }
 struct Texture {
     char p[0x218];
@@ -75,34 +75,34 @@ struct ModelSet {
     void Load(const Choice &c) {
         char name[0x80];
         if (c.standard) {
-            fn_802cd314(name, c.path);
-            fn_802cd2a4(name, "standard");
+            strcpy(name, c.path);
+            strcat(name, "standard");
             fn_8020c844(&standard, name, 0);
             on = 1;
         }
         if (c.second) {
-            fn_802cd314(name, c.path);
-            fn_802cd2a4(name, "standard");
+            strcpy(name, c.path);
+            strcat(name, "standard");
             fn_8020c844(&second, name, 0);
             on = 1;
         }
         if (c.shiney) {
             gloss = c.shiney;
-            fn_802cd314(name, c.path);
-            fn_802cd2a4(name, "shiney");
+            strcpy(name, c.path);
+            strcat(name, "shiney");
             fn_8020c844(&shiney, name, 1);
             on = 1;
         }
         if (c.metallic) {
-            fn_802cd314(name, c.path);
-            fn_802cd2a4(name, "metallic");
+            strcpy(name, c.path);
+            strcat(name, "metallic");
             fn_8020c844(&metallic, name, 0);
             on = 1;
         }
         if (c.shadow && on) {
-            fn_802cd314(name, c.path);
-            fn_802cd2a4(name, "shadow");
-            fn_8009196c(&shadow, name);
+            strcpy(name, c.path);
+            strcat(name, "shadow");
+            OSLink(&shadow, name);
         }
     }
 };
@@ -114,14 +114,14 @@ struct Skin {
     void Load(const Choice &c) {
         char name[0x80];
         if (c.standard) {
-            fn_802cd314(name, c.path);
-            fn_802cd2a4(name, "standard");
+            strcpy(name, c.path);
+            strcat(name, "standard");
             fn_8020c844(&standard, name, 0);
         }
         if (c.shiney) {
             gloss = c.shiney;
-            fn_802cd314(name, c.path);
-            fn_802cd2a4(name, "shiney");
+            strcpy(name, c.path);
+            strcat(name, "shiney");
             fn_8020c844(&shiney, name, 1);
         }
     }
@@ -175,9 +175,9 @@ Body::Body() {
     x5464 = 0;
     BodyKind kind = BODY_FIRST;
     row = D_80318280[kind];
-    fn_802cd314(name, row);
-    fn_802cd2a4(name, "body\\");
-    fn_802cd2a4(name, "BONES.CAS");
+    strcpy(name, row);
+    strcat(name, "body\\");
+    strcat(name, "BONES.CAS");
     anim[0] = new Anim(0x50, name);
     anim[1] = new Anim(0x52, name);
     anim[2] = new Anim(0x53, name);
@@ -186,15 +186,15 @@ Body::Body() {
     fn_8008ed04(&outfit, 0, row);
     fn_8008e920(&outfit, 0, 8, &choice);
     skin.Load(choice);
-    fn_802cd314(name, choice.path);
-    fn_802cd2a4(name, "TEXTURE");
+    strcpy(name, choice.path);
+    strcat(name, "TEXTURE");
     fn_8020e388(&files, name);
     sda_m7310 = new TextureFile;
-    fn_802cd314(name, choice.path);
-    fn_802cd2a4(name, "TEXTURE_EXTRAS");
+    strcpy(name, choice.path);
+    strcat(name, "TEXTURE_EXTRAS");
     fn_8020e388(sda_m7310, name);
-    fn_802cd314(name, choice.path);
-    fn_802cd2a4(name, "face");
+    strcpy(name, choice.path);
+    strcat(name, "face");
     fn_802731e8(&faces, name);
     for (u32 i = 0; i < 8; i++) {
         if (fn_8008e920(&outfit, 0, i, &choice)) part[i].Load(choice);
