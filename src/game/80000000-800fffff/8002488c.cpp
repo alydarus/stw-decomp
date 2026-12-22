@@ -7,7 +7,7 @@ typedef unsigned short u16;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 }
 struct Stats { char p0[0x2c]; float speed; };
 struct Mesh { char p0[0x108]; char effects[4]; };
@@ -47,7 +47,7 @@ struct Soldier {
         loopEnd = frame + 2;
         float end = 0.05f * (float)loopEnd;
         loopTime = end - loopFrom;
-        fn_800abb38(timer, timer);
+        FUN_800abb38(timer, timer);
     }
 };
 struct Activity {

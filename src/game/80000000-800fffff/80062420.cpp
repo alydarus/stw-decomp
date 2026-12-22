@@ -1,5 +1,4 @@
-/* StaticModels_Load @ 80062420  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80062420; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Name: allocates "static models" and prints "after initialising all models". */
+/* 80062420 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80062420 */
 //CPP
 #include "match/ctx.h"
 
@@ -44,17 +43,17 @@ extern const u32 sda2_m7258;
 extern u32 sda_m7f38;
 extern u32 sda_m7508;
 extern Level *fn_80075154(char *);
-extern char *fn_802cd2a4(char *, const char *);
-extern char *fn_802cd314(char *, const char *);
-extern int fn_802c9f14(char *, const char *, ...);
+extern char *strcat(char *, const char *);
+extern char *strcpy(char *, const char *);
+extern int sprintf(char *, const char *, ...);
 extern void CopyBytes(void *, void *, u32);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void fn_80268d78(void *);
 extern void fn_8023dedc(char *);
-extern void StaticModelArray_Alloc(Models *, u32, const char *);
+extern void fn_800638d4(Models *, u32, const char *);
 extern void fn_8023e3e8(Mesh *, char *, int, Record *);
 extern void fn_80205df0(char *, const char *);
-void StaticModels_Load(Models *m, int lang);
+void fn_80062420(Models *m, int lang);
 }
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec9e0
@@ -109,20 +108,20 @@ static inline char *align(char *x, u32 a) {
 }
 static inline u8 OpenFile(St *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
 
-void StaticModels_Load(Models *m, int lang)
+void fn_80062420(Models *m, int lang)
 {
     char path[0x100];
     char name[0x100];
     char full[0x100];
     if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984)->name);
     else scpy(name, "");
-    fn_802cd2a4(name, "WORLD");
+    strcat(name, "WORLD");
     char binFile[] = "\\MODELS.BIN";
-    fn_802cd314(path, name);
-    fn_802cd2a4(path, binFile);
+    strcpy(path, name);
+    strcat(path, binFile);
     for (int i = 0; i < 0x52; i++) m->slot[i] = 0;
     char lanFile[] = "\\MODELS.LAN";
-    fn_802c9f14(full, "%s%s", name, lanFile);
+    sprintf(full, "%s%s", name, lanFile);
     St names;
     if (!OpenFile(&names, full)) return;
     char *text = (char *)fn_80268b30(names.Size(), D_80316cb0, "model_database.cpp", 0x248, 0x20);
@@ -151,7 +150,7 @@ void StaticModels_Load(Models *m, int lang)
     rd(&st, data, size);
     st.close();
     sda_m7508 = h->x10;
-    StaticModelArray_Alloc(m, h->count, "static models");
+    fn_800638d4(m, h->count, "static models");
     u32 n = m->count;
     data -= start;
     Record *r = records;

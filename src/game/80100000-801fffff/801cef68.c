@@ -5,7 +5,7 @@ typedef struct { char p[0x14]; float x, y, z; } O;
 extern unsigned sda_m68a8;
 extern O *sda_m7708;
 extern float sda_m8000, sda2_m4d10;
-extern unsigned fn_802c3318(float);
+extern unsigned __cvt_fp2unsigned(float);
 extern u8 fn_8015b128(int);
 extern u8 fn_8015b440(int);
 extern void fn_8015e46c(O *, int, int);
@@ -21,7 +21,7 @@ void fn_801cef68(O *o) {
         dx = o->x - p->x;
         d = dx * dx + dy * dy + dz * dz;
         if (d <= sda2_m4d10) {
-            sda_m68a8 = fn_802c3318(sda_m8000);
+            sda_m68a8 = __cvt_fp2unsigned(sda_m8000);
             if (!fn_8015b128(3) && !fn_8015b440(3)) fn_8015e46c(o, 5, -1);
         }
     }

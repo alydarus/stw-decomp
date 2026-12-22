@@ -20,11 +20,11 @@ struct LV { f32 x, y, z; };
 struct R { char p0[0x28]; f32 x28; char p2c[0xc]; f32 x38; };
 struct RT { char p0[0xc]; R *e[1]; };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_8003bccc(void *, LV *, f32);
 extern "C" double fn_802d1ea0(double, double);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" void fn_8005fe0c(int, V4 *);
 extern int sda_m7538;
 struct Own {
@@ -64,7 +64,7 @@ struct Own {
         x1a8 = x194 + 2;
         f32 tt = 0.05f * (f32)x1a8;
         x1a4 = tt - x1a0;
-        fn_800abb38(xe0, xe0);
+        FUN_800abb38(xe0, xe0);
     }
 };
 struct Base_80311958 {
@@ -115,8 +115,8 @@ Der_8031191c::Der_8031191c(Own *o, int k, int m, const V4 *v) : Base_80311958(o,
     }
     {
         f32 x = x24.x;
-        f32 c = fn_802d17a8(ang);
-        f32 s = fn_802d1d10(ang);
+        f32 c = cos(ang);
+        f32 s = sin(ang);
         x24.x = x24.x * c + x24.z * s;
         x24.z = x * -s + x24.z * c;
     }

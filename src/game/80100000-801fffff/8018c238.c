@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct Dir { char name[0x14]; } Dir;
 extern char D_803c6268[];
-extern u32 fn_802cd3cc(const char *);             /* strlen */
+extern u32 strlen(const char *);             /* strlen */
 extern void fn_8000540c(void *, int, u32);        /* memset */
 extern void fn_8018c370(void);
 static inline char Upper(char c) {
@@ -21,7 +21,7 @@ void fn_8018c238(const u8 *path) {
     char *out;
     const u8 *s;
     const u8 *end;
-    c = fn_802cd3cc((const char *)path);
+    c = strlen((const char *)path);
     s = (const u8 *)(c + (int)path);
     s -= 3;
     end = s;
