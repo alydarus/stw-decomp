@@ -1,16 +1,16 @@
 /* FUN_8000fe0c @ 8000fe0c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra; starting draft: upstream context best clean draft, 84.8)
    Shape from the Xbox partner 0x75db0: two flags cleared at the start (the returned u8 r and has), then either
-   the type-2 branch (FUN_800495f0 with 0x100 or 8, then FUN_8005650c and the virtual at +0x98, d = position - pos)
+   the type-2 branch (fn_800495f0 with 0x100 or 8, then fn_8005650c and the virtual at +0x98, d = position - pos)
    or, when x5c0 is set, d = x5c0->pos - pos (operator- 0x1ad760 on the Xbox); the switch on xc4 (0, 0xe, 0xf, 0x37)
-   with the two x198 thresholds and ui_dispatch; atan2(d.x, d.z) into fn_8001001c when has; the closing type-2 block.
+   with the two x198 thresholds and fn_8015a31c; fn_802d1ea0(d.x, d.z) into fn_8001001c when has; the closing type-2 block.
    The earlier drafts sat at 84.8 with only register colours wrong. Two things fixed them: r declared before has
    (the DOL clears r in r31 first), and the else branch reading x4 through the local A *a, declared at the top with
    the other locals (with o->x4 written twice, x4 and x5c0 swap r3/r4; a block-scope a moves the callee-saved
    colours instead). Fields are named by offset.
-   FUN_8005650c returns an entity (tested with cmplwi and its vtable read at 8000fe80..8000fe88: a pointer, published as
+   fn_8005650c returns an entity (tested with cmplwi and its vtable read at 8000fe80..8000fe88: a pointer, published as
    s32). The slot called is offset 0x98, VO::s36 from the shared include/match/N1/vt.h (generic char * slots, as the
    published 8002a10c uses VO::s42): the base body 80012ac0 returns 0 and the Character override 8003b11c returns
-   this + 0x14, the position, read here as a V3. FUN_800495f0 receives the Character pointer (published as int, int).
+   this + 0x14, the position, read here as a V3. fn_800495f0 receives the Character pointer (published as int, int).
    80049600 writes Character+0x5cc and 8005650c reads the entity at +0x5f0.
    80147f44/80147f48 write +0xa8/+0xac in the 0xb0-byte global defined by 80148350. */
 #include "match/ctx.h"
@@ -45,13 +45,13 @@ struct O {
 struct G { char p0[0xa8]; u8 xa8, xa9; char paa[2]; f32 xac; };
 extern "C" {
 extern G D_803a871c;
-int FUN_800495f0(A *, int);
-VO *FUN_8005650c(A *);
-void ui_dispatch(A *, u8);
-f64 atan2(f64, f64);
+int fn_800495f0(A *, int);
+VO *fn_8005650c(A *);
+void fn_8015a31c(A *, u8);
+f64 fn_802d1ea0(f64, f64);
 u8 fn_8001001c(O *, f32);
-void FUN_80147f40(G *, f32);
-void fn_800a3464(O *);
+void fn_80147f40(G *, f32);
+void fn(O *);
 }
 
 extern "C" void FUN_8000fe0c(O *o) {
@@ -61,11 +61,11 @@ extern "C" void FUN_8000fe0c(O *o) {
     u8 has = 0;
     if (o->x14 == 2 && o->x4->xc4 == 0) {
         if (o->x4->xc0->x1d) {
-            FUN_800495f0(o->x4, 0x100);
+            fn_800495f0(o->x4, 0x100);
         } else {
-            FUN_800495f0(o->x4, 8);
+            fn_800495f0(o->x4, 8);
         }
-        VO *t = FUN_8005650c(o->x4);
+        VO *t = fn_8005650c(o->x4);
         if (t) {
             d = *(V3 *)t->s36() - o->x4->x14;
             has = 1;
@@ -93,19 +93,19 @@ extern "C" void FUN_8000fe0c(O *o) {
                 o->x1a = 1;
             }
             if (hit) {
-                ui_dispatch(o->x4, 1);
+                fn_8015a31c(o->x4, 1);
             }
             break;
         }
     }
     if (has) {
-        r = fn_8001001c(o, (f32)atan2(d.x, d.z));
+        r = fn_8001001c(o, (f32)fn_802d1ea0(d.x, d.z));
     }
     if (o->x14 == 2 && o->x4->xc4 == 0) {
         if (r) {
-            FUN_80147f40(&D_803a871c, o->x4->x50);
+            fn_80147f40(&D_803a871c, o->x4->x50);
         }
         D_803a871c.xa9 = 1;
     }
-    fn_800a3464(o);
+    fn(o);
 }

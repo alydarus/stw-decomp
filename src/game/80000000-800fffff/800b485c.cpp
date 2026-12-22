@@ -8,7 +8,7 @@ typedef short s16;
 typedef unsigned int u32;
 extern "C" {
 void fn_8007b3ec(struct Blender *);
-void fn_800abb38(struct Blender *, struct Blender *);
+void FUN_800abb38(struct Blender *, struct Blender *);
 }
 struct Blender { char p0[16]; };
 struct Frames { char p0[8]; float length; };
@@ -30,7 +30,7 @@ struct Animation {
         speed = 0.0f;
         frame = (int)(time / 0.05f);
         looping = 0;
-        fn_800abb38(&blender, &blender);
+        FUN_800abb38(&blender, &blender);
     }
 };
 struct Weapon { char p0[6]; u16 number; };
@@ -74,6 +74,6 @@ void fn_800b485c(Activity *a) {
     } else {
         actor->animation.time = 0.0f;
         actor->animation.frame = 0;
-        fn_800abb38(&actor->animation.blender, &actor->animation.blender);
+        FUN_800abb38(&actor->animation.blender, &actor->animation.blender);
     }
 }

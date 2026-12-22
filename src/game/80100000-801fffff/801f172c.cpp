@@ -70,8 +70,8 @@ static inline u8 near3(const In *a, const In *b, f32 k) {
 }
 struct D { char p[0x69]; u8 b69; };
 extern "C" D D_803a64dc;
-extern "C" double fn_802d1d10(double);
-extern "C" double fn_802d17a8(double);
+extern "C" double sin(double);
+extern "C" double cos(double);
 extern "C" void fn_801f1b04(S *, In *, V4 *);
 extern "C" void fn_801f3450(S *, In *, V4 *);
 extern "C" void fn_801f1b64(S *, In *, V4 *);
@@ -108,8 +108,8 @@ extern "C" void fn_801f172c(S *s, const In *in, V4 *out) {
     s->dir.y = sda2_m47d8;
     s->x38 = My_sqrtf(s->dir.x * s->dir.x + s->dir.z * s->dir.z);
     if (sda2_m47d8 == s->x38) {
-        s->dir.x = (f32)fn_802d1d10(in->a);
-        s->dir.z = (f32)fn_802d17a8(in->a);
+        s->dir.x = (f32)sin(in->a);
+        s->dir.z = (f32)cos(in->a);
         s->x38 = sda2_m47a0;
         s->x3c = s->pos.y - in->y;
     } else {

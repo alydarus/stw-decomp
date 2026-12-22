@@ -75,9 +75,9 @@ struct Character {
 
 extern void *D_804792c0;
 extern "C" void fn_80054124(void *, Character *);
-extern "C" void Activities_StartDeathStanding_v1(Activities *, Character *, int);
-extern "C" void Activities_StartDeathOnGround(Activities *, Character *, int);
-extern "C" void Activities_StartImpactInAir_v2(Activities *, V4 *, V4 *, int);
+extern "C" void fn_80020f54(Activities *, Character *, int);
+extern "C" void fn_80021034(Activities *, Character *, int);
+extern "C" void fn_80020ed4(Activities *, V4 *, V4 *, int);
 extern "C" void fn_80222b20(void *, V4 *, V4 *);
 
 extern "C" void FUN_8005363c(Character *o, Character *q) {
@@ -100,11 +100,11 @@ extern "C" void FUN_8005363c(Character *o, Character *q) {
             fn_80054124(D_804792c0, o);
         }
         o->x180 = d;
-        Activities_StartDeathStanding_v1(&o->act, q, 0);
+        fn_80020f54(&o->act, q, 0);
         return;
     }
     if (m == 2) {
-        Activities_StartDeathOnGround(act, q, 0);
+        fn_80021034(act, q, 0);
         return;
     }
     if (m == 0) {
@@ -118,5 +118,5 @@ extern "C" void FUN_8005363c(Character *o, Character *q) {
     V4 v(0.0f, 0.0f, 1.0f);
     v.rotY(q->yaw);
     v = o->pos - v;
-    Activities_StartImpactInAir_v2(&o->act, &v, &s, 1);
+    fn_80020ed4(&o->act, &v, &s, 1);
 }

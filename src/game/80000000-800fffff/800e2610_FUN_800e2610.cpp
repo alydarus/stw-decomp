@@ -11,7 +11,7 @@ extern "C" World D_8035a138;
 extern int sda_m7e64;
 extern "C" void fn_800e271c(Highlight *);
 extern "C" void fn_800e29b8(Highlight *);
-extern "C" void fn_800e2bec(Highlight *);
+extern "C" void FUN_800e2bec(Highlight *);
 extern "C" f32 fn_800e2da4(Highlight *);
 /* returns the light set to draw with */
 extern "C" int fn_800e2610(Highlight *h, f32 *alpha) {
@@ -26,7 +26,7 @@ extern "C" int fn_800e2610(Highlight *h, f32 *alpha) {
             break;
         case 2:
         case 3:
-            fn_800e2bec(h);
+            FUN_800e2bec(h);
             break;
         case 5:
             *alpha *= fn_800e2da4(h);

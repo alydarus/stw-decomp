@@ -2,7 +2,7 @@
    AI-generated. Clean rewrite of the catalogued source (no char * offsets into the two neighbour arrays).
    For each neighbour of the entity (+0x570 list, +0x578 squared distances, +0x580 count) that is inside
    (1 + both radii)^2, is not a type-0x3e entity owned by this one, lies in front after rotating the offset
-   by -yaw (z >= -0.5) and has a absolute lateral offset (fabsf_ptr) of at most 3, calls fn_8004dedc(neighbour,
+   by -yaw (z >= -0.5) and has a absolute lateral offset (fn_80012ad0) of at most 3, calls fn_8004dedc(neighbour,
    entity, o->x14).
    - The entity is read again from o for the loop test (8018e4c0) and for the call (8018e4a4).
    - 802d17a8 / 802d1d10 are cos / sin in the catalogue; the y of the offset is 0 through a 3-float setter.
@@ -33,7 +33,7 @@ typedef struct E {
 typedef struct { char p0[4]; E *e; char p8[0x14 - 8]; u16 x14; } O;
 extern double cos(double);
 extern double sin(double);
-extern f32 fabsf_ptr(f32 *);
+extern f32 fn_80012ad0(f32 *);
 extern void fn_8004dedc(E *, E *, u16);
 static inline void set3(V3 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 
@@ -63,7 +63,7 @@ void fn_8018e368(O *o)
                     set3(&d, dx * c + dz * s, 0.0f, dx * ns + dz * c);
                     if (d.z < -0.5f)
                         ok = 0;
-                    else if (fabsf_ptr(&d.x) > 3.0f)
+                    else if (fn_80012ad0(&d.x) > 3.0f)
                         ok = 0;
                 }
                 if (ok)

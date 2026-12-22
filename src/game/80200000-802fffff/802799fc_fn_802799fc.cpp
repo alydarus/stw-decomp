@@ -15,7 +15,7 @@ struct V4 {
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
 struct M44 { f32 m[4][4]; V4 pos() const { return V4(m[0][3], m[1][3], m[2][3]); } };
-struct Y { char p[0x18c]; M44 *x18c; };
+struct Y { char p[0x18c]; M44 *bone_matrices; };
 struct X { s8 b0; char p1[0xb]; Y *xc; };
 struct O { char p[4]; int n; char p8[4]; X **tab; };
 extern int sda_m6630;
@@ -31,7 +31,7 @@ void fn_802799fc(O *o, u8 on)
         x = o->tab[i];
         if (on && fn_80206140(&sda_m6630, 0, 0x3c) == 0) {
             V4 p;
-            p = x->xc->x18c[x->b0].pos();
+            p = x->xc->bone_matrices[x->b0].pos();
             V4 s(0.0f, 0.0f, 0.0f);
             fn_8021d4f4(sda_m69c0 + 0x1f8, &p, 0x11, 1, 0, &s);
         }

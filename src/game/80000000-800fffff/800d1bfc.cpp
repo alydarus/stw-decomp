@@ -19,8 +19,8 @@ struct G { char p[0xc]; void *xc; };
 extern "C" {
 extern char D_8035b330[];
 extern G D_80361bf8;
-extern int fn_802c3318(float);
-extern void *fn_80077eb8(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
+extern int __cvt_fp2unsigned(float);
+extern void *FUN_80077eb8(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
 }
 struct X {
     virtual void v0();
@@ -47,17 +47,17 @@ void X::f(V3 *p) {
     pos.set(p->x, p->y, p->z);
     pos.y += 8.0f;
     S2 s = {0, 100};
-    s.a = fn_802c3318(0.8f * (float)v8());
+    s.a = __cvt_fp2unsigned(0.8f * (float)v8());
     w = *(u32 *)(D_8035b330 + 0x3ee0);
     {
         V4 q(pos);
-        x1c = fn_80077eb8(D_80361bf8.xc, x18, &q, &s, &w, 1, 0, 16.0f, 0.0f);
+        x1c = FUN_80077eb8(D_80361bf8.xc, x18, &q, &s, &w, 1, 0, 16.0f, 0.0f);
     }
     pos.x += 0.8f * (float)v8();
     pos.y += (float)((v9() - 0x10) >> 1);
-    s.a = fn_802c3318(0.2f * (float)v8());
+    s.a = __cvt_fp2unsigned(0.2f * (float)v8());
     {
         V4 q(pos);
-        x24 = fn_80077eb8(D_80361bf8.xc, x20, &q, &s, &w, 0, 0, 16.0f, 0.0f);
+        x24 = FUN_80077eb8(D_80361bf8.xc, x20, &q, &s, &w, 0, 0, 16.0f, 0.0f);
     }
 }

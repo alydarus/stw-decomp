@@ -1,4 +1,4 @@
 /* arr20_set_b @ 8017a878  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
-//@ 8017a878 arr20_set_b
-void fn_8017a878(char *p, s32 i, s32 v) { (*(s32 **)(p + 0x20))[i] = v; }
+typedef struct WordArr20 { u8 x0[0x20]; s32 *words; } WordArr20;
+void fn_8017a878(WordArr20 *p, s32 i, s32 v) { p->words[i] = v; }

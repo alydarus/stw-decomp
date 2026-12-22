@@ -23,9 +23,9 @@ extern void fn_802cd2a4(char *, const char *);
 extern void fn_8000ba54(F *);
 extern void fn_8000bbc8(F *);
 extern void fn_8000ba74(F *, int);
-extern void fn_80007d68(Str *, char *);
-extern char *fn_80008ab0(Str *);
-extern void fn_80007fb4(Str *, int);
+extern "C" void fn_80007d68(Str *, char *);
+extern "C" char *fn_80008ab0(Str *);
+extern "C" void fn_80007fb4(Str *, int);
 extern int fn_802cc014(char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f48f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -99,7 +99,7 @@ static inline char getc_(F *f) {
     return *f->cur++;
 }
 
-u8 fn_8009bae8(void *self, char *name, S *out) {
+extern "C" u8 fn_8009bae8(void *self, char *name, S *out) {
     int v;
     Str s;
     int fb[8];

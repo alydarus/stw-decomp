@@ -2,7 +2,7 @@
    0x801a1d4c calls this update for the three handles. 0x801a2e98/a0 write 8(r1); 0x801a2ea4 reads it with lfs.
    n points to the u32 member of a real C union; packed.f reads the representation on this target.
    0x801a2df4..e20 indexes the byte table at +0x180. 0x801a2e78 indexes the word at slot+0xc.
-   fn_80066434 follows driver+0xc; Rng_range uses the shared seed at 0x80479650. */
+   fn_80066434 follows driver+0xc; fn_80206140 uses the shared seed at 0x80479650. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
 typedef struct { f32 x, y, z; } V3;
@@ -15,7 +15,7 @@ typedef struct { char p0[0xc]; int id; char p10[4]; void *drv; V3 *at; char p1c[
 
 extern int sda_m6630;
 u8 fn_80066434(void *);
-int Rng_range(int *seed, int lo, int hi);
+int fn_80206140(int *seed, int lo, int hi);
 u8 fn_801a2d54(Owner *o, u8 f);
 
 static inline void v3_copy(V3 *d, const V3 *s)
@@ -64,7 +64,7 @@ u8 fn_801a2d54(Owner *o, u8 f)
             *n |= *n << 16;
             word_of(c)->f = packed.f;
         } else if (i) {
-            *n = Rng_range(&sda_m6630, 0x80, 0x100);
+            *n = fn_80206140(&sda_m6630, 0x80, 0x100);
             *n |= *n << 16;
             word_of(c)->f = packed.f;
         }

@@ -1,13 +1,20 @@
 /* FUN_8028f4f8 @ 8028f4f8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Called by 8028f3f0 with the previous value of its word +4: 0x3c picks 80056358 for the player (World +8), anything
+   else 80056090. */
 #include "match/ctx.h"
-extern char D_80358F58[];
-M2C_UNK fn_80056090(s32);
-M2C_UNK fn_80056358(s32);
 
-void fn_8028f4f8(char *arg0, s32 arg1) {
-    if (arg1 == 0x3C) {
-        fn_80056358((*(s32 *)(D_80358F58 + 8)));
+typedef struct World {
+    u8 p0[8];
+    void *player;
+} World;
+extern World D_80358F58;
+void fn_80056090(void *);
+void fn_80056358(void *);
+
+void fn_8028f4f8(void *c, int mode) {
+    if (mode == 0x3C) {
+        fn_80056358(D_80358F58.player);
         return;
     }
-    fn_80056090((*(s32 *)(D_80358F58 + 8)));
+    fn_80056090(D_80358F58.player);
 }

@@ -26,7 +26,7 @@
    leaves [ebp+0xc] unused. GC f1 is the limit (80042808), r4 and r5 are h and v.
    Eight direct calls test only the low byte of fn_80086d28 (e.g. 80042c6c and 8007121c), hence u8 instead of int.
    Callees: fn_80071b28 (grid pointer at 0x80478748, declared as in 8017bed0), fn_80086d28 (the caller tests its result
-   as a byte; the hit record is the 0x20 bytes the callee writes: point at 0, plane pointer at 0x10) and fabsf_ptr.
+   as a byte; the hit record is the 0x20 bytes the callee writes: point at 0, plane pointer at 0x10) and fn_80012ad0.
    Constants 0.0001, sqrt(1/2) (both speed tests), 80, 3, 0.5 and 320 are the Xbox ones. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
@@ -74,7 +74,7 @@ extern T0 D_80360434;
 extern void *D_80478748;
 void *fn_80071b28(void *g, const V4 *p, void *a, f32 *h);
 u8 fn_80086d28(void *c, const V4 *p, const V4 *d, H *hit, int face, f32 t);
-f32 fabsf_ptr(f32 *p);
+f32 fn_80012ad0(f32 *p);
 }
 
 static inline bool in6_11(int s) { return s >= 6 && s <= 11; }
@@ -112,9 +112,9 @@ extern "C" u8 FUN_8004279c(const A *o, f32 *h, V4 *v, f32 lim, f32) {
         nv += b * D_80360434.x4;
         c = nv * D_80360434.x4;
         pos += c;
-        if (fabsf_ptr(&pos.x) >= 320.0f) return true;
-        if (fabsf_ptr(&pos.y) >= 320.0f) return true;
-        if (fabsf_ptr(&pos.z) >= 320.0f) return true;
+        if (fn_80012ad0(&pos.x) >= 320.0f) return true;
+        if (fn_80012ad0(&pos.y) >= 320.0f) return true;
+        if (fn_80012ad0(&pos.z) >= 320.0f) return true;
     }
     return true;
 }

@@ -10,7 +10,7 @@ typedef struct S { char p[0x20]; unsigned int x20; char x24[0x40 - 0x24]; E *x40
 extern "C" {
 extern u8 fn_80066998(S *);
 extern void fn_80066724(S *, int);
-extern int fn_802c3318(float);
+extern int __cvt_fp2unsigned(float);
 extern void fn_801b86f8(void *, void *, S *, E *, int, int, int, float);
 extern void fn_801b782c(void *, void *, S *, E *, int, int, int, float);
 extern void fn_801b87d4(void *, void *, S *, E *, int, int, float);
@@ -82,7 +82,7 @@ extern "C" void fn_801d4c20(S *s) {
         s->x50 = 0;
     }
     if (s->x54 != sda2_m4cb8) {
-        s->x20 = fn_802c3318(s->x54 * sda_m8000);
+        s->x20 = __cvt_fp2unsigned(s->x54 * sda_m8000);
     } else {
         fn_80066724(s, 0);
     }

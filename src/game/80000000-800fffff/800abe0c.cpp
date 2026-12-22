@@ -29,13 +29,13 @@ struct Timer {
 };
 extern "C" int fn_8000e8a0(const int &, const int &);
 extern "C" void fn_80088d7c();
-extern "C" void fn_802a7e44(Task *, Stream *, int, int, char *, char *, int, void (*)());
+extern "C" void ARQPostRequest(Task *, Stream *, int, int, char *, char *, int, void (*)());
 extern "C" void fn_800ab958();
 static inline void Read(Stream *s, char *to, char *from, int size) {
     if (size > 0) {
         size = (size + 0x3ff) & ~0x3ff;
         fn_80088d7c();
-        fn_802a7e44(&s->task, s, 1, 0, from, to, size, fn_800ab958);
+        ARQPostRequest(&s->task, s, 1, 0, from, to, size, fn_800ab958);
     } else s->ready = 0xffff;
 }
 extern "C" void fn_800abe0c(Stream *s, Timer *t) {
