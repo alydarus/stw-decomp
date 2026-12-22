@@ -1,5 +1,7 @@
 /* 8012de54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__5BlockFv */
 //CPP
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 /* The block module of a character, one update: keeps blocking, gives up, or picks how long to hold. */
@@ -19,7 +21,7 @@ struct Skills {
 };
 struct Character {
     char p0[0x234];
-    u8 x234;
+    u8 flags234;
     u8 x235a : 4, stunned : 1, x235b : 3;
     char p236[0x24c - 0x236];
     u8 x24ca : 1, attacking : 1, striking : 1, x24cb : 5;
@@ -30,8 +32,8 @@ struct Character {
     Skills *skills;
     char p314[0x33c - 0x314];
     float x33c;
-    s8 x340;
-    s8 x341;
+    s8 muller_count_a;
+    s8 muller_count_b;
     char p342[2];
     u8 x344;
     char p345[3];

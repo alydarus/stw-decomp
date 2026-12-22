@@ -32,7 +32,7 @@ extern Mode D_8038d3c8;
 extern void *D_804575a0[];
 void fn_800765fc(TextPrinter *, int text, int font);    /* takes a text away */
 void fn_8007772c(float top, float bottom);              /* texts are cut off outside these lines */
-int fn_80077eb8(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
+int FUN_80077eb8(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
 void fn_80077738();
 }
 /* a text that rolls up through its box: waits for `wait` lines, rolls `lines` lines, waits `wait` lines again */
@@ -81,7 +81,7 @@ struct Roller {
                     Extent all = box;
                     place.y -= rolled;
                     all.height = 480;
-                    printed = fn_80077eb8(D_80361bf8.font[0], text, &place, &all, &colour, 0, 2, size, 0.0f);
+                    printed = FUN_80077eb8(D_80361bf8.font[0], text, &place, &all, &colour, 0, 2, size, 0.0f);
                     fn_80077738();
                 }
                 rolled = roll;

@@ -97,7 +97,7 @@ extern int sda13_m6a54;
 extern int sda13_m6948;
 extern int sda13_m7538;
 extern char *sda13_m69c0;
-void fn_802239f4(void *, O *, float, int);
+extern "C" void fn_802239f4(void *, O *, float, int);
 extern "C" {
 u8 fn_80194268(int, int);
 void fn_80194014(int, int *, int);

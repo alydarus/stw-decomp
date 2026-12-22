@@ -14,12 +14,12 @@ typedef struct { char p[0x20]; V3 n[6]; f32 d[6]; } O;
 static inline f32 Dot(const V3 *a, const V3 *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
 extern u8 sda_m731a;
 extern Mtx D_803848a8;
-extern void fn_802b6c48(void);
-extern void fn_802b67fc(int, int);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_8029cff0(void *, void *, Mtx);
-extern void fn_802bb5a0(Mtx, int);
-extern void fn_802b7e4c(int, int, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void PSMTXConcat(void *, void *, Mtx);
+extern void GXLoadPosMtxImm(Mtx, int);
+extern void GXBegin(int, int, int);
 extern double __fabs(double);
 static inline void vtx(f32 x, f32 y, f32 z) {
     GXWGFifo.f32 = x;
@@ -34,18 +34,18 @@ int fn_80090140(O *o, V3 *c, const V3 *e) {
     f32 r, d;
     if (sda_m731a) {
         f32 y0, y1, x0, z1, z0, x1;
-        fn_802b6c48();
-        fn_802b67fc(9, 1);
-        fn_802b6c80(0, 9, 1, 4, 0);
-        fn_802b67fc(0xb, 1);
-        fn_802b6c80(0, 0xb, 0, 1, 0);
+        GXClearVtxDesc();
+        GXSetVtxDesc(9, 1);
+        GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+        GXSetVtxDesc(0xb, 1);
+        GXSetVtxAttrFmt(0, 0xb, 0, 1, 0);
         {
             f32 id[3][4] = { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } };
             Mtx mx;
-            fn_8029cff0(D_803848a8, id, mx);
-            fn_802bb5a0(mx, 0);
+            PSMTXConcat(D_803848a8, id, mx);
+            GXLoadPosMtxImm(mx, 0);
         }
-        fn_802b7e4c(0xa8, 0, 0x18);
+        GXBegin(0xa8, 0, 0x18);
         y1 = c->y + e->y;
         x0 = c->x - e->x;
         x1 = c->x + e->x;

@@ -29,7 +29,7 @@ void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_8033f680[];
 void fn_802746ec(E_80276650 *, int);
 void fn_80268d78(void *);
-void fn_80274510(Pool *t, int n) {
+extern "C" void fn_80274510(Pool *t, int n) {
     unsigned c; int i;
     t->cap = n;
     t->cnt = 0;

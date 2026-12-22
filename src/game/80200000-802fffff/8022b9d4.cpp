@@ -83,16 +83,16 @@ struct Actor {
     char pc8[0x232 - 0xc8];
     u8 state;
     Bits x233;
-    Bits x234;
+    Bits flags234;
     char p235[0x24c - 0x235];
-    Bits x24c;
+    Bits activity_flags;
     Bits x24d;
     char p24e[0x564 - 0x24e];
     u32 x564;
     char p568[4];
     Bits x56c;
     char p56d[0x5d0 - 0x56d];
-    Bits x5d0;
+    Bits flags5d0;
     char p5d1[0xea0 - 0x5d1];
     int State() const { return state; }
     bool Dead() const { return x233.b1; }
@@ -133,7 +133,7 @@ extern "C" void fn_8022b9d4(Smash *t) {
         if (a->kind == 0x11) continue;
         hit = 0;
         if (t->mode == 3) {
-            if (!a->x5d0.b1) {
+            if (!a->flags5d0.b1) {
                 f32 angle = cam->ang();
                 Vec4 ahead;
                 ahead.Set(sinf(angle), 0.0f, cosf(angle));
@@ -152,7 +152,7 @@ extern "C" void fn_8022b9d4(Smash *t) {
                 at = a->pos;
                 at.z = eye.z;
             }
-            if (!a->x234.b0) hit = 1;
+            if (!a->flags234.b0) hit = 1;
             if (a->kind != 0) {
                 int r = fn_80206120(&sda_m6630, 1);
                 if (Shielded(a) || (r != 0 && hit != 0)) hit = 2;
@@ -160,8 +160,8 @@ extern "C" void fn_8022b9d4(Smash *t) {
         }
         if (hit) {
             if (a == sda_m7708) fn_80146df4(D_803a871c);
-            a->x24c.b1 = 1;
-            a->x24c.b4 = 1;
+            a->activity_flags.b1 = 1;
+            a->activity_flags.b4 = 1;
             a->x24d.b3 = 1;
             Vec4 force;
             int blow = 2;

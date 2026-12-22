@@ -26,7 +26,7 @@ static const char *const pre_[] = {
 };
 extern "C" char D_8032ea68[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_801a8000(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
@@ -37,7 +37,7 @@ struct E {
         x24 = o.x24; x28 = o.x28; x2c = o.x2c; x30 = o.x30; return *this;
     }
 };
-static inline E *newarr(u32 c) { return (E *)fn_802c3214(Alloc(c * 0x34 + 0x10), (void *)fn_801a8000, 0, 0x34, c); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 0x34 + 0x10), (void *)fn_801a8000, 0, 0x34, c); }
 static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - 0x10); }
 struct V { int n; E *d; void push(const E &v); };
 void V::push(const E &v) {

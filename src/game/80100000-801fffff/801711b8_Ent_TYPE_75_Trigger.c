@@ -1,11 +1,11 @@
 /* Ent_TYPE_75_Trigger @ 801711b8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 extern char D_803A871C[];
-u8 fn_800669d8();
-M2C_UNK fn_801472f0(M2C_UNK, f32, f32, f32);
-
-void fn_801711b8(char *arg0) {
-    if (fn_800669d8() != 0) {
-        fn_801472f0(((s32)D_803A871C), M2C_FIELD(arg0, f32 *, 0x14), M2C_FIELD(arg0, f32 *, 0x18), (-1.0f));
+typedef struct Ent75 { u8 x0[0x14]; f32 x14; f32 x18; } Ent75;
+u8 fn_800669d8(Ent75 *);
+void fn_801472f0(void *, f32, f32, f32);
+void fn_801711b8(Ent75 *e) {
+    if (fn_800669d8(e) != 0) {
+        fn_801472f0(D_803A871C, e->x14, e->x18, -1.0f);
     }
 }

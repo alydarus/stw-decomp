@@ -32,10 +32,10 @@ extern void fn_80081620(S *);
 extern void fn_8007d420(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_802b6c48(void);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b67fc(int, int);
-extern void fn_802b7e4c(int, int, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetVtxDesc(int, int);
+extern void GXBegin(int, int, int);
 static inline void pos(float x, float y, float z) { GXWGFifo.f32 = x; GXWGFifo.f32 = y; GXWGFifo.f32 = z; }
 static inline void col16(u16 c) { GXWGFifo.u16 = c; }
 /* RGBA4 colour word with the alpha nibble set: the same expression as the vertex writer of exact 80089018 */
@@ -63,15 +63,15 @@ void fn_800812ec(void) {
     }
     if (sda_m73e8 == 0) return;
     fn_8008154c(&D_803849c8);
-    fn_802b6c48();
-    fn_802b6c80(0, 9, 1, 4, 0);
-    fn_802b67fc(9, 1);
-    fn_802b6c80(0, 0xb, 1, 3, 0);
-    fn_802b67fc(0xb, 1);
+    GXClearVtxDesc();
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 0xb, 1, 3, 0);
+    GXSetVtxDesc(0xb, 1);
     mode(sda_m744c, 1);
     fn_8007d420(sda_m7444);
     c = sda2_m2148;
-    fn_802b7e4c(0x80, 0, 8);
+    GXBegin(0x80, 0, 8);
     c0 = opaque(&c);
     c1 = ((c.r & 0xf0) << 8) | ((c.g & 0xf0) << 4) | (c.b & 0xf0) | 8;
     pos(0.0f, 0.0f, 0.0f);

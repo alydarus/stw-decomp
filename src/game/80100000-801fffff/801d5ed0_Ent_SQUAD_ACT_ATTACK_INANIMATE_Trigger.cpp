@@ -47,10 +47,10 @@ struct Entity_803301E8 {
     int once;
     int condition;
 };
-extern "C" u8 fn_800669d8(Entity_803301E8 *);    /* is it switched on */
+extern "C" u8 FUN_800669d8(Entity_803301E8 *);    /* is it switched on */
 /* vtable 0x80330F20 (ladder), slot +0x18 */
 extern "C" void fn_801d5ed0(Entity_803301E8 *e, Entity *by) {
-    if (!fn_800669d8(e)) return;
+    if (!FUN_800669d8(e)) return;
     Character *c = by->GetCharacter();
     if (c) e->v12c(c, 1);
 }

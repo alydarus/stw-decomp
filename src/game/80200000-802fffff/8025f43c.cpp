@@ -11,7 +11,7 @@
 struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Msg { int arg; int sender; u8 isFree; u8 flag; int type; int listeners; };
 struct MsgQueue { Msg slot[10]; u32 pending; int wanted; char pd0[0xd5 - 0xd0]; s8 live; s8 write; };
-struct Actor2 { char p0[0x24c]; Flags x24c; };
+struct Actor2 { char p0[0x24c]; Flags activity_flags; };
 struct Brain { char p0[8]; MsgQueue q; char pe0[0xfc - 0xe0]; Actor2 *xfc; };
 struct Anim { char p0[0x18]; s16 x18; s16 x1a; };
 struct Stats { char p0[0x5c]; s8 x5c; char p5d[4]; s8 x61; };
@@ -24,7 +24,7 @@ struct Unit {
     char p0[0xc0]; Anim *xc0;
     char pc4[0x310 - 0xc4]; Vitals v;
 };
-struct Target { char p0[0x30c]; Flags x30c; char p30d[3]; Vitals x310; };
+struct Target { char p0[0x30c]; Flags state30c; char p30d[3]; Vitals health; };
 struct Boss {
     char p0[0x28]; Brain *x28; Unit *x2c; char *x30; char p34[4]; s16 x38; char p3a[2]; Target *x3c; char p40[4];
     f32 x44; char p48[8]; int x50; char p54[4]; int x58; char p5c[4]; int x60; char p64[0x7c - 0x64]; Flags x7c; char p7d[3];
@@ -58,7 +58,7 @@ static inline void goState(Boss *s, int n) {
 }
 static inline void setState(Boss *s, int n) {
     s->x60 = lastState(s);
-    fn_800a0798(&s->x3c->x310, 0, 1);
+    fn_800a0798(&s->x3c->health, 0, 1);
     s->x58 = n;
 }
 static inline s8 poll(MsgQueue *q, u32 types) {
@@ -79,14 +79,14 @@ static inline u8 weak(Boss *s) {
 }
 static inline u8 busy(Actor2 *a) {
     u8 r = 1;
-    if (!a->x24c.b2) {
-        if (!a->x24c.b1) r = 0;
+    if (!a->activity_flags.b2) {
+        if (!a->activity_flags.b1) r = 0;
     }
     return r;
 }
 static inline u8 guarded(Boss *s) {
     u8 b = 0;
-    if (s->x3c->x30c.b2 && busy(s->x28->xfc)) b = 1;
+    if (s->x3c->state30c.b2 && busy(s->x28->xfc)) b = 1;
     return b;
 }
 static inline u8 blocked(Boss *s) {

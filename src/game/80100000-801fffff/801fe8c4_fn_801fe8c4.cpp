@@ -11,7 +11,7 @@
    - fn_8019a768 takes the entity too: the DOL loads it into r4 at 801fe9f8 and 8019a768 passes r4 on to 8019a7c0. */
 /* Xbox 164633..3c reuses the decoded entity. GC 801fe978..9bc extracts three bits
    from the source and writes a full destination byte; unsigned char addresses that byte.
-   The spawn target at 801fea28 is the unsourced catalogue entry FUN_801fea90. */
+   The spawn target at 801fea28 is the unsourced catalogue entry fn_801fea90. */
 #include "match/ctx.h"
 
 template <class T, int N> struct Arr {
@@ -85,7 +85,7 @@ struct Pack {
 
 extern "C" u8 fn_801ff408(Row *r, f32 a, f32 b, f32 c, char *pool, f32 dt, f32 now);
 extern "C" void fn_8019a768(char *list, Ent *e);
-extern "C" void FUN_801fea90(Pack *p, int i);
+extern "C" void fn_801fea90(Pack *p, int i);
 
 static inline void drop(Ent **d, char *pool)
 {
@@ -112,7 +112,7 @@ extern "C" u8 fn_801fe8c4(Pack *p, int *cnt, f32 dt) {
                 drop(&p->slot_at(i), p->pool);
             }
         } else if (p->frozen == 0 && n < p->cfg->max) {
-            FUN_801fea90(p, i);
+            fn_801fea90(p, i);
             (*cnt)++;
             n++;
         }

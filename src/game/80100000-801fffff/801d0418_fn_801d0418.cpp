@@ -1,7 +1,7 @@
 /* fn_801d0418 @ 801d0418  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5)
  * Xbox pair 0x11f750: when the alliance row of k (+0x232, Xbox +0x20a) in the table at 0x8038ca98 (Xbox 0x30f970)
  * has the bit of the group at +0x38: with the flag, 801d0594 (forwards k in r4 to 801e79a8 on o+0x5c; Xbox 0xcbff0 on
- * this+0x5c with k) and, once (+0x90), EntityManager_trigger with the id at +0x94 and o (Xbox 0x133e50, push esi);
+ * this+0x5c with k) and, once (+0x90), fn_80066f40 with the id at +0x94 and o (Xbox 0x133e50, push esi);
  * without it, 801d05b8 (Xbox 0xcc040 + 0x11f4e0). Grey call: the table test converts both values to u8 (clrlwi of
  * the int +0x38 at 801d0444, and the lbz row masked again by rlwinm at 801d0440, as the table method 800ab3c0 masks its
  * u8 row at 800ab3cc and as the published 801ca6f4 writes it). */
@@ -33,22 +33,22 @@ struct O_801d0418 {
 extern EntityManager D_8035b330;
 
 extern "C" {
-void FUN_801d0594(O_801d0418 *o, K_801d0418 *k);
-void FUN_801d05b8(O_801d0418 *o, K_801d0418 *k);
-void EntityManager_trigger(EntityManager *m, int idx, void *arg);
+void fn_801d0594(O_801d0418 *o, K_801d0418 *k);
+void fn_801d05b8(O_801d0418 *o, K_801d0418 *k);
+void fn_80066f40(EntityManager *m, int idx, void *arg);
 }
 
 extern "C" void fn_801d0418(O_801d0418 *o, K_801d0418 *k, u8 flag)
 {
     if (includes_group(k->alliance_group, o->group)) {
         if (flag) {
-            FUN_801d0594(o, k);
+            fn_801d0594(o, k);
             if (!o->x90) {
-                EntityManager_trigger(&D_8035b330, o->x94, o);
+                fn_80066f40(&D_8035b330, o->x94, o);
                 o->x90 = 1;
             }
         } else {
-            FUN_801d05b8(o, k);
+            fn_801d05b8(o, k);
         }
     }
 }
