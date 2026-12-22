@@ -11,7 +11,7 @@ unsigned char g_ev[64][4];
 extern unsigned char g_tab[][4];
 extern volatile unsigned sda13_m739c; // VOLATILE-OK: the ARQ completion (interrupt) callback fn_800ab958 lowers it through fn_80088e3c, writer 0x80088e60
 extern int sda13_m73a8;
-extern "C" int fn_8029b760(void);
+extern "C" int OSGetTick(void);
 extern "C" void fn_80088d7c(void) {
     unsigned k = 5;
     if (sda13_m739c <= 5) k = sda13_m739c;
@@ -24,7 +24,7 @@ extern "C" void fn_80088d7c(void) {
         d[1] = s[1];
         d[2] = s[2];
         d[3] = s[3];
-        int t = fn_8029b760();
+        int t = OSGetTick();
         g_tm[L->n + 0x80] = t - sda13_m73a8;
         L->n++;
     }

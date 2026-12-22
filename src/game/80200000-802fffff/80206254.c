@@ -5,7 +5,7 @@ typedef struct { char p[0x77]; u8 a : 2, b : 2, c : 4; } Q;
 typedef struct {
     char p[0xc4]; int xc4; char q[0x22c - 0xc8]; float f22c; char r[0x233 - 0x230];
     u8 g0 : 1, g1 : 1, g2 : 1, g3 : 1, g4 : 1, g5 : 1, g6 : 1, g7 : 1;
-    char s[0x238 - 0x234]; u8 b238; char t[0x310 - 0x239]; Q *x310;
+    char s[0x238 - 0x234]; u8 b238; char t[0x310 - 0x239]; Q *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */
 } P;
 typedef struct { char p[0x20]; P *x20; char q[0x54 - 0x24]; u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 2; } O;
 typedef struct { float x0, x4; } K;
@@ -28,7 +28,7 @@ void fn_80206254(O *o) {
         fn_802064a0(o);
         return;
     }
-    if (o->x20->x310->b) return;
+    if (o->x20->stats->b) return;
     if (o->x20->xc4 == 0x39) return;
     fn_80206340(o);
 }

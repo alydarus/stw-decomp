@@ -27,7 +27,7 @@ static inline void ini(Arr *a) {
 static inline void tail(O *o, int z) {
     int i;
     o->x68 = z;
-    for (i = z; i < 10; i++) *(int *)((char *)o + i * 4 + 0x40) = z;
+    for (i = z; i < 10; i++) o->x40[i] = z;
 }
 O *fn_80101654(O *o) {
     o->x6c = D_80322dbc;

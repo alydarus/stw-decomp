@@ -203,7 +203,7 @@ extern int sda13_m7538;
 
 extern char *sda13_m69c0;
 
-void fn_80223a84(void *, O *, float, int);
+extern "C" void fn_80223a84(void *, O *, float, int);
 
 extern "C" {
 

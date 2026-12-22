@@ -1,8 +1,4 @@
-/* fn_801e0da8 @ 801e0da8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* MsgSlot and CombatManager offsets from w6_types.h. GC 801e3df4 and 801e6eec
-   set the message mask at +0xd4 and check the live count at +0xdd.
-   801e1128 stores the projectile as the current order (8013ce10). 801e0480 also
-   advances +0xd4 by frame time. 801e2fa8 supplies the on byte for 0x80000.
+/* fn_801e0da8 @ 801e0da8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
  * Reads the events of all kinds: 0x1000000 hands the payload to fn_801e1190 or fn_801e1128,
  * 0x80000 copies the byte to bit 0x80 of +0xde, 8/5 clears +0xb0, 4 counts +0xd4 while +0xc0 is null.
  * Xbox 0x000b5200 has the same switch.
@@ -10,76 +6,77 @@
  * object at +0x28); in the Xbox build the Find step is out of line at 0x000ae180, which shows it is a helper.
  * GC 801e113c preserves r4 and 801e116c/801e1174 store it as both payload fields; Xbox 0xb5200 uses the same event switch.
  * GC 801e0f4c calls fn_801e1190 at 801e1190; the callee reads +0x44 through r4.
- * GC 801e0f5c calls fn_801e1128 at 801e1128. */
+ * GC 801e0f5c calls fn_801e1128 at 801e1128.
+ */
 #include "match/ctx.h"
 
 extern "C" {
 
 /* 0x14-byte queued event */
 typedef struct {
-    union { void *p; int i; } sender; /* payload */
-    union { int i; u8 b; } arg;      /* value */
-    u8 is_free;                      /* 1 once used */
-    u8 flag;
+    union { void *p; int i; } x0;   /* payload */
+    union { int i; u8 b; } x4;      /* value */
+    u8 x8;                          /* 1 once used */
+    u8 x9;
     char pa[2];
-    int type;                        /* kind (one bit) */
-    u32 listeners;                   /* bits of the readers that have had it */
-} MsgSlot;
+    int xc;                         /* kind (one bit) */
+    u32 x10;                        /* bits of the readers that have had it */
+} Ev;
 
 /* ring of ten events */
 typedef struct {
-    MsgSlot ring[10];
-    int posted_types;
-    u32 pump_mask;                   /* kinds accepted */
-    u32 pump_bit;                    /* bit of the current reader */
-    s8 ring_cursor;                  /* read position */
-    u8 ring_live;                    /* count */
-    s8 ring_write;                   /* write position */
-} MessageQueue;
+    Ev x0[10];
+    int xc8;
+    u32 xcc;                        /* kinds accepted */
+    u32 xd0;                        /* bit of the current reader */
+    s8 xd4;                         /* read position */
+    u8 xd5;                         /* count */
+    s8 xd6;                         /* write position */
+} EvQ;
 
-typedef struct { char p0[8]; MessageQueue queue; } CombatManager;
+typedef struct { char p0[8]; EvQ x8; } EvH;
 
-static inline u32 evq_accepts(MessageQueue *q, u32 kind) {
-    kind = q->pump_mask & kind;
+static inline u32 evq_accepts(EvQ *q, u32 kind) {
+    kind = q->xcc & kind;
     return kind;
 }
 
 /* advance the read position; 0 once it meets the write position */
-static inline u8 evq_step(MessageQueue *q) {
-    if (++q->ring_cursor == 10) {
-        q->ring_cursor = 0;
+static inline u8 evq_step(EvQ *q) {
+    if (++q->xd4 == 10) {
+        q->xd4 = 0;
     }
-    return q->ring_cursor != q->ring_write;
+    return q->xd4 != q->xd6;
 }
 
 /* this reader has had the event already: mark it used (kind 1) and drop it from the count */
-static inline void evq_retire(MessageQueue *q, MsgSlot *ev) {
-    ev->is_free = 1;
-    ev->type = 1;
-    ev->flag = 0;
-    q->ring_live--;
+static inline void evq_retire(EvQ *q, Ev *ev) {
+    ev->x8 = 1;
+    ev->xc = 1;
+    ev->x9 = 0;
+    q->xd5--;
 }
 
 /* from the read position, the next unused event this reader has not had and whose kind is accepted */
-static inline MsgSlot *evq_find(MessageQueue *q) {
+static inline Ev *evq_find(EvQ *q) {
     u8 again;
 
     do {
-        MsgSlot *ev;
+        Ev *ev;
 
         again = 0;
-        while (q->ring[q->ring_cursor].is_free) {
+        while (q->x0[q->xd4].x8) {
             if (!evq_step(q)) {
                 return 0;
             }
         }
-        ev = &q->ring[q->ring_cursor];
-        if (ev->listeners & q->pump_bit) {
+        ev = &q->x0[q->xd4];
+        if (ev->x10 & q->xd0) {
             again = 1;
             evq_retire(q, ev);
         } else {
-            ev->listeners |= q->pump_bit;
-            if (!evq_accepts(q, q->ring[q->ring_cursor].type)) {
+            ev->x10 |= q->xd0;
+            if (!evq_accepts(q, q->x0[q->xd4].xc)) {
                 again = 1;
                 if (!evq_step(q)) {
                     return 0;
@@ -87,16 +84,16 @@ static inline MsgSlot *evq_find(MessageQueue *q) {
             }
         }
     } while (again);
-    return &q->ring[q->ring_cursor];
+    return &q->x0[q->xd4];
 }
 
-static inline MsgSlot *evq_first(MessageQueue *q, u32 bit) {
-    q->ring_cursor = q->ring_write;
-    q->pump_bit = bit;
+static inline Ev *evq_first(EvQ *q, u32 bit) {
+    q->xd4 = q->xd6;
+    q->xd0 = bit;
     return evq_find(q);
 }
 
-static inline MsgSlot *evq_next(MessageQueue *q) {
+static inline Ev *evq_next(EvQ *q) {
     if (!evq_step(q)) {
         return 0;
     }
@@ -111,43 +108,43 @@ typedef struct {
 
 typedef struct {
     char p0[0x28];
-    CombatManager *manager;
+    EvH *x28;
     char p2c[0xb0 - 0x2c];
-    void *order;
+    void *xb0;
     char pb4[0xc0 - 0xb4];
-    void *projectile;
+    void *xc0;
     char pc4[0xd4 - 0xc4];
-    f32 elapsed;
+    f32 xd4;
     char pd8[0xde - 0xd8];
-    F8 flags;
+    F8 xde;
 } O801e0da8;
 
 extern void fn_801e1190(O801e0da8 *, void *);
 extern void fn_801e1128(O801e0da8 *, void *);
 
 void fn_801e0da8(O801e0da8 *o) {
-    MsgSlot *e;
+    Ev *e;
 
-    for (e = evq_first(&o->manager->queue, 0); e != 0; e = evq_next(&o->manager->queue)) {
-        switch (e->type) {
+    for (e = evq_first(&o->x28->x8, 0); e != 0; e = evq_next(&o->x28->x8)) {
+        switch (e->xc) {
         case 0x1000000:
-            if (e->arg.b) {
-                fn_801e1190(o, e->sender.p);
+            if (e->x4.b) {
+                fn_801e1190(o, e->x0.p);
             } else {
-                fn_801e1128(o, e->sender.p);
+                fn_801e1128(o, e->x0.p);
             }
             break;
         case 0x80000:
-            o->flags.b7 = e->arg.b;
+            o->xde.b7 = e->x4.b;
             break;
         case 8:
-            if (e->arg.i == 5) {
-                o->order = 0;
+            if (e->x4.i == 5) {
+                o->xb0 = 0;
             }
             break;
         case 4:
-            if (o->projectile == 0) {
-                o->elapsed += 1.0f;
+            if (o->xc0 == 0) {
+                o->xd4 += 1.0f;
             }
             break;
         case 0x800:

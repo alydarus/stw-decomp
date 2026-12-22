@@ -10,7 +10,7 @@ struct V {
 inline V operator-(const V &a, const V &b) { return V(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline V operator+(const V &a, const V &b) { return V(a.x + b.x, a.y + b.y, a.z + b.z); }
 inline V operator*(const V &a, float s) { return V(a.x * s, a.y * s, a.z * s); }
-extern "C" void fn_8018c18c(V *out, V *a, V *b, float t);
+extern "C" void fn_8018c18c(V *out, const V *a, const V *b, float t);
 void fn_8018c18c(V *out, const V *a, const V *b, float t) {
     V d = *b - *a;
     V *pd = &d;

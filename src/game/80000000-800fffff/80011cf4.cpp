@@ -50,8 +50,8 @@ inline static f32 My_sqrtf(f32 x)
         return x;
     }
 }
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
     f32 Len() const { return My_sqrtf(x * x + y * y + z * z); }
@@ -119,15 +119,15 @@ extern "C" void fn_800a0798(void *, int, int);
 extern "C" void fn_801be0c4(void *, Ch *, f32);
 extern "C" void fn_8015e46c(Ch *, int, int);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_800a040c(void *, V4 *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
     *ox = x * s + z * c;
     *oz = x * -c + z * s;
 }
-static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = fn_802d17a8(a); f32 c = fn_802d1d10(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
+static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
 static inline Anim *anim(Ch *c) { return c->x188->a[c->x1ac]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
 static inline void setanim(Ch *c, int id, int loop) {
@@ -142,7 +142,7 @@ static inline void setanim(Ch *c, int id, int loop) {
         c->x1a8 = c->x194 + 2;
         c->x1a4 = f2t(c->x1a8) - c->x1a0;
     }
-    fn_800abb38(c->xe0, c->xe0);
+    FUN_800abb38(c->xe0, c->xe0);
 }
 extern "C" double fn_802d1ea0(double, double);
 static inline void cp3(V4 *p, const V4 &v) { p->x = v.x; p->y = v.y; p->z = v.z; }
@@ -210,13 +210,13 @@ Leap2::Leap2(Ch *c, Ch *t) : Activity(c, 30) {
         c->vel = V4(0.0f, 0.0f, 0.0f);
         ang *= 0.95f;
         if (dir) {
-            f32 sn = fn_802d17a8(ang);
-            f32 cs = fn_802d1d10(ang);
+            f32 sn = cos(ang);
+            f32 cs = sin(ang);
             rot(&rx, &rz, d.x, d.z, sn, cs);
         } else {
             ang = -ang;
-            f32 sn = fn_802d17a8(ang);
-            f32 cs = fn_802d1d10(ang);
+            f32 sn = cos(ang);
+            f32 cs = sin(ang);
             rot(&rx, &rz, d.x, d.z, sn, cs);
         }
         dst = tgt + V4(rx, d.y, rz);

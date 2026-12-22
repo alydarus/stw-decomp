@@ -1,4 +1,6 @@
 /* 801452b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801452b8 */
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 #include "match/ctx.h"
 /* from Ghidra + RING_POST macro ([FP-CODDOG2] rule 1) */
@@ -18,7 +20,9 @@ typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b
 typedef struct C { char p0[0x30c]; B8 b30c; } C;
 typedef struct F { char p0[0x24c]; B8 b24c; } F;
 typedef struct T { char p0[0x3c]; B8 b3c; } T;
-typedef struct O { char p0[0x28]; char *x28; C *x2c; T *x30; char p34[0x3c - 0x34]; void *x3c; char p40[4]; int x44; char p48[0x50 - 0x48]; float x50; char p54[0x64 - 0x54]; B8 b64; B8 b65; char p66[2]; int x68; } O;
+/* the control object at +0x28 (CMControl of combat_module.h): +0xfc character, +0x11c and +0x12c modes */
+typedef struct K { char p0[0xfc]; F *xfc; char p100[0x11c - 0x100]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } K;
+typedef struct O { char p0[0x28]; K *x28; C *host; T *x30; char p34[0x3c - 0x34]; void *x3c; char p40[4]; int x44; char p48[0x50 - 0x48]; float x50; char p54[0x64 - 0x54]; B8 b64; B8 b65; char p66[2]; int x68; } O;
 extern void fn_80142738(O *, int);
 void fn_801452b8(O *o) {
     if (o->x50 <= 0.0f) {
@@ -28,7 +32,7 @@ void fn_801452b8(O *o) {
             fn_80142738(o, 1);
         } else {
             if (o->b65.b0) {
-                switch (*(int *)(o->x28 + 0x12c)) {
+                switch (o->x28->script_override) {
                 case 2:
                     fn_80142738(o, 2);
                     goto end;
@@ -38,15 +42,15 @@ void fn_801452b8(O *o) {
                 }
                 o->b65.b0 = 0;
             }
-            if (*(int *)(o->x28 + 0x11c) != 1) {
+            if (o->x28->melee_flag != 1) {
                 if (o->x44 != 1) fn_80142738(o, 0);
             } else {
                 if (o->x30->b3c.b0) {
                     fn_80142738(o, 9);
                 } else {
-                    if (o->x2c->b30c.b0) {
+                    if (o->host->b30c.b0) {
                         u8 ok = 1;
-                        B8 *b = &((F *)*(char **)(o->x28 + 0xfc))->b24c;
+                        B8 *b = &o->x28->xfc->b24c;
                         if (!b->b2 && !b->b1) ok = 0;
                         if (!ok) {
                             fn_80142738(o, 10);

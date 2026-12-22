@@ -73,18 +73,22 @@ struct VT {
     virtual void v69();
     virtual void v70();
 };
-extern char D_8035B330[];
+/* the world at 8035b330: its clock at +0x40 */
+struct World { char x0[0x40]; float x40; };
+extern World D_8035B330;
+/* activates (800669d8), stores the request, start time and on-flag, then calls its virtual 70 */
+struct Nq : VT { char x4[0x34 - 4]; int x34; int x38; float x3c; char x40[8]; unsigned char x48; };
 int fn_800669d8(void);
 void fn_80066840(void *);
 void fn_80174c70(void *);
-void fn_8017498c(char *p, int a) {
+void fn_8017498c(Nq *p, int a) {
     if ((unsigned char)fn_800669d8() != 0) {
-        *(int *)(p + 0x38) = a;
-        *(unsigned char *)(p + 0x48) = 1;
-        *(int *)(p + 0x34) = 0;
-        *(float *)(p + 0x3C) = *(float *)(D_8035B330 + 0x40);
+        p->x38 = a;
+        p->x48 = 1;
+        p->x34 = 0;
+        p->x3c = D_8035B330.x40;
         fn_80174c70(p);
         fn_80066840(p);
-        ((VT *)p)->v70();
+        p->v70();
     }
 }
