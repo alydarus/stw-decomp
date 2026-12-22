@@ -27,7 +27,7 @@ static const char *const pre_[] = {
 };
 extern "C" char D_80337680[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void fn_800da704(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E48 { char p[0x48]; E48(); };
@@ -43,7 +43,7 @@ struct D6 : VB { char p[8]; virtual void f(); D6() {} };
 struct D7 : VB { virtual void f(); D7() {} };
 struct D8 : VB { char p[40]; virtual void f(); D8() {} };
 struct D9 : VB { char p[4]; virtual void f(); D9() {} };
-static inline E48 *newarr(u32 c) { return (E48 *)fn_802c3214(Alloc(c * 0x48 + 0x10), (void *)fn_800da704, 0, 0x48, c); }
+static inline E48 *newarr(u32 c) { return (E48 *)__construct_new_array(Alloc(c * 0x48 + 0x10), (void *)fn_800da704, 0, 0x48, c); }
 struct P {
     u32 n; u32 m; int x8; E48 *p;
     P() : n(0xa0), m(0x3e), x8(0), p(0) {

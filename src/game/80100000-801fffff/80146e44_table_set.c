@@ -22,4 +22,23 @@ extern char D_803c2aa0[];
 extern char D_803c2ac0[];
 extern char D_803c2b00[];
 extern char D_803c2b28[];
-void fn_80146e44(char *p, u32 x) { switch (x) { case 5: *(char **)(p + 0x58) = D_803c2410; *(char **)(p + 0x5c) = D_803c24d8; *(char **)(p + 0x60) = D_803c2660; break; case 1: *(char **)(p + 0x58) = D_803c2718; *(char **)(p + 0x5c) = D_803c2754; *(char **)(p + 0x60) = D_803c2778; break; case 4: *(char **)(p + 0x58) = D_803c2798; *(char **)(p + 0x5c) = D_803c27fc; *(char **)(p + 0x60) = D_803c2830; break; case 8: *(char **)(p + 0x58) = D_803c2850; *(char **)(p + 0x5c) = D_803c2890; *(char **)(p + 0x60) = D_803c28c8; break; case 0: *(char **)(p + 0x58) = D_803c28e8; *(char **)(p + 0x5c) = D_803c297c; *(char **)(p + 0x60) = D_803c2a10; break; case 3: *(char **)(p + 0x58) = D_803c2a30; *(char **)(p + 0x5c) = D_803c2a7c; *(char **)(p + 0x60) = D_803c2aa0; break; case 6: *(char **)(p + 0x58) = D_803c2ac0; *(char **)(p + 0x5c) = D_803c2b00; *(char **)(p + 0x60) = D_803c2b28; break; } *(u32 *)p = x; }
+/* picks three tables (+0x58, +0x5c, +0x60) by kind and stores the kind at +0 */
+typedef struct Tables58 {
+    u32 kind;
+    u8 x4[0x58 - 4];
+    const char *x58;
+    const char *x5c;
+    const char *x60;
+} Tables58;
+void fn_80146e44(Tables58 *p, u32 x) {
+    switch (x) {
+    case 5: p->x58 = D_803c2410; p->x5c = D_803c24d8; p->x60 = D_803c2660; break;
+    case 1: p->x58 = D_803c2718; p->x5c = D_803c2754; p->x60 = D_803c2778; break;
+    case 4: p->x58 = D_803c2798; p->x5c = D_803c27fc; p->x60 = D_803c2830; break;
+    case 8: p->x58 = D_803c2850; p->x5c = D_803c2890; p->x60 = D_803c28c8; break;
+    case 0: p->x58 = D_803c28e8; p->x5c = D_803c297c; p->x60 = D_803c2a10; break;
+    case 3: p->x58 = D_803c2a30; p->x5c = D_803c2a7c; p->x60 = D_803c2aa0; break;
+    case 6: p->x58 = D_803c2ac0; p->x5c = D_803c2b00; p->x60 = D_803c2b28; break;
+    }
+    p->kind = x;
+}

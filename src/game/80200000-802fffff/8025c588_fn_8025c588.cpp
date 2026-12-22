@@ -24,7 +24,7 @@ struct V3 {
 };
 
 struct Bits { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
-struct P { char p0[0x14]; V3 x14; char p24[0x30c - 0x24]; Bits x30c; char p30d[0x31a - 0x30d]; u16 x31a; };
+struct P { char p0[0x14]; V3 x14; char p24[0x30c - 0x24]; Bits state30c; char p30d[0x31a - 0x30d]; u16 hp; };
 struct M;
 struct G { char p0[0xc8]; int xc8; char pcc[0xfc - 0xcc]; u8 xfc; };
 
@@ -74,7 +74,7 @@ extern "C" void fn_8025c588(O *o) {
     }
     f32 t;
     f32 cutoff = D_80360434.x0 - 1.0f;
-    if (o->x38->x30c.f20) return;
+    if (o->x38->state30c.f20) return;
     for (V3 *p = o->first(&t); p; p = o->next(&t)) {
         if (t > cutoff) {
             P *e = o->x38;

@@ -51,8 +51,8 @@ int x60, x64;
 float x68;
 };
 extern char D_80361bf8[];
-int fn_8006af5c(Own *, int);
-int fn_8007675c(char *, int, int);
+extern "C" int fn_8006af5c(Own *, int);
+extern "C" int fn_8007675c(char *, int, int);
 extern int sda_m6888;
 struct D_803307f8 : L1 {
     int o20, o24, o28, o2c;

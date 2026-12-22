@@ -13,7 +13,7 @@ typedef unsigned long size_t;
 extern "C" {
 extern char D_8032e2c8[];    /* name of this file */
 void *fn_80268b30(int, void *, const char *, int, int);
-u32 fn_802cd3cc(const char *);         /* string length */
+u32 strlen(const char *);         /* string length */
 int fn_80185294(char *, char *);       /* number of a sound by name */
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fed08
@@ -125,7 +125,7 @@ template <class T> static inline T *Append(Effect **head, Effect *&last) {
     return made;
 }
 extern "C" void fn_8018383c(char *name, Effect **head, u32 *on) {
-    if (sda_m6cbd && name && fn_802cd3cc(name)) {
+    if (sda_m6cbd && name && strlen(name)) {
         ListA *a = sda_m6d54;
         ListB *b = sda_m6d2c;
         ListE *e = sda_m6d64;

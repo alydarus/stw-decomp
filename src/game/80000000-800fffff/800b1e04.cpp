@@ -36,7 +36,7 @@ typedef struct A {
 typedef struct V3 { float x, y, z; } V3;
 struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
     a->x1ac = s;
@@ -52,7 +52,7 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
             a->x1a4 = d - a->x1a0;
         }
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;

@@ -1,9 +1,10 @@
 /* wrap_if_field_801745a4 @ 801745a4  EXACT GC/2.7 -O4,s (wrap-fam) - worker B */
 #include "match/ctx.h"
+#include "match/ptr_array.h"
 void fn_80268d78(void *);
-void fn_801745a4(char *p) {
-    void *q = *(void **)(p + 0);
+void fn_801745a4(PtrArray *a) {
+    void *q = a->data;
     if (q != 0) fn_80268d78(q);
-    *(void **)(p + 0) = 0;
-    *(s32 *)(p + 4) = 0;
+    a->data = 0;
+    a->count = 0;
 }

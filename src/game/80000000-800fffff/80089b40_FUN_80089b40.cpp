@@ -44,7 +44,7 @@ extern int sda_m7ec8;
 extern char D_8038f4f4[];
 s8 fn_800e3000(char *pool, Walker *w);
 void fn_800e309c(char *pool, Walker *w);
-int FUN_8008c704(Walker *w, V4 *at);
+int fn_8008c704(Walker *w, V4 *at);
 void fn_80089d40(Walker *w, int n, V4 *from, V4 *to, s16 node, s16 step, f32 radius);
 void fn_8008d010(Walker *w);
 u8 FUN_80089b40(Walker *o, int n, const V4 *goal, int step, int speed, const V4 *start);
@@ -83,7 +83,7 @@ u8 FUN_80089b40(Walker *o, int n, const V4 *goal, int step, int speed, const V4 
     radius = o->track->radius - margin;
     if (start) {
         put3(&from, start->x, start->y + o->height, start->z);
-        node = FUN_8008c704(o, &from);
+        node = fn_8008c704(o, &from);
         n--;
     } else {
         put3(&from, o->track->x, o->track->y + o->height, o->track->z);

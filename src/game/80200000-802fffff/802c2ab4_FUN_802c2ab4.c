@@ -1,8 +1,10 @@
 /* FUN_802c2ab4 @ 802c2ab4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* gdev_cc_post_stop (MetroTRK gdev main.c: calls DBOpen 802d2218, returns 0). */
 #include "match/ctx.h"
-M2C_UNK fn_802d2218();
 
-s32 fn_802c2ab4(void) {
-    fn_802d2218();
+void DBOpen(void);
+
+int gdev_cc_post_stop(void) {
+    DBOpen();
     return 0;
 }

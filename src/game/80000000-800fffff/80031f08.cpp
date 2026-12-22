@@ -37,8 +37,8 @@ extern char sda13_m6630;
 extern "C" int fn_80206120(void *, int);
 typedef struct { float x, y, z, w; } V4;
 struct TT2 { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float x50; };
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern float sda2_m7c70;
 struct O2 { char p[0x20]; TT *x20; char q[0x5c - 0x24]; float x5c, x60, x64, x68; int x6c, x70; float x74; H h; };
 extern "C" void fn_80020bdc(void *, V4 *, int);
@@ -47,19 +47,19 @@ extern "C" float fn_80206100(void *);
 static inline int rndi(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
 static inline float wrap(float v) { return v - 6.2831855f * (float)rndi(v / 6.2831855f); }
 static inline void mk(V4 *v, double x, double y, double z) { v->x = x; v->y = y; v->z = z; }
-static inline float fs(float a) { return fn_802d17a8(a); }
-static inline float fc(float a) { return fn_802d1d10(a); }
+static inline float fs(float a) { return cos(a); }
+static inline float fc(float a) { return sin(a); }
 static inline void rotp(V4 *v, float a) {
     float x = v->x;
-    float sn = fn_802d17a8(a);
-    float cs = fn_802d1d10(a);
+    float sn = cos(a);
+    float cs = sin(a);
     v->x = v->x * sn + v->z * cs;
     v->z = x * -cs + v->z * sn;
 }
 static inline void rot(V4 *v, float a) {
     float x = v->x;
     float sn = fs(a);
-    float cs = fn_802d1d10(a);
+    float cs = sin(a);
     v->x = v->x * sn + v->z * cs;
     v->z = x * -cs + v->z * sn;
 }

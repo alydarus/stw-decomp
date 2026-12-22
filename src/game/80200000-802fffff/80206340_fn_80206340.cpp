@@ -46,7 +46,7 @@ struct Actor {
     char p0[0x58];
     Vec3 pos;
     char p64[0x234 - 0x64];
-    Flags x234;
+    Flags flags234;
     char p235[0x24c - 0x235];
     ActivitySlot activity;
     const Vec3 *GetPosition() const { return &pos; }
@@ -92,7 +92,7 @@ extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *, int, int);
 
 extern "C" void fn_80206340(O *o) {
     if (o->excluded()) return;
-    if (o->actor->x234.b7) {
+    if (o->actor->flags234.b7) {
         o->actor->activity.start();
         fn_80020ddc(&o->actor->activity, o->actor->GetPosition());
     } else {

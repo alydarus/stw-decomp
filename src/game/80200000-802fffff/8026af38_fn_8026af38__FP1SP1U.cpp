@@ -38,7 +38,7 @@ static inline Ent3 *new_Ent3() {
     return p;
 }
 
-Ent3 *fn_8026af38(S *s, U *u) {
+extern "C" Ent3 *fn_8026af38(S *s, U *u) {
     Rec *rec = u->x0;
     Ent3 *e = new_Ent3();
     int name = s->x38 + rec->x3c;
