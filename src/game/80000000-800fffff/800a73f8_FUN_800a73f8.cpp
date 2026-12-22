@@ -9,7 +9,7 @@ struct Unit { char p0[0xe0]; char xe0[0xb4]; int x194; f32 x198; f32 x19c; f32 x
 struct O { Bits x0; char p1[3]; Unit *x4; };
 extern "C" void fn_800495f0(Unit *, int);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
     if (u->x1b0.b7) fn_8007b3ec(u->xe0);
@@ -23,7 +23,7 @@ static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
         u->x1a8 = u->x194 + 2;
         u->x1a4 = FrameTime(u->x1a8) - u->x1a0;
     }
-    fn_800abb38(u->xe0, u->xe0);
+    FUN_800abb38(u->xe0, u->xe0);
 }
 extern "C" void fn_800a73f8(O *o) {
     if (o->x4->x1ac == 221) {

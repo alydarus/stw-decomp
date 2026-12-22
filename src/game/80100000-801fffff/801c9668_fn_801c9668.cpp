@@ -79,16 +79,16 @@ extern char *sda_m69c0;
 extern void *sda_m7538;
 extern "C" {
 void fn_8004965c(Character *c, int id);
-void FUN_801c8d60(O *o);
+void fn_801c8d60(O *o);
 void fn_801c91f0(O *o);
 f32 fn_80206100(Rnd *rng);
 int fn_80206120(Rnd *rng, int n);
 int fn_800468e0(Character *c, int amount, Character *from, bool force);
-void FUN_80223d24(char *o, Character *c, f32 t);
+void fn_80223d24(char *o, Character *c, f32 t);
 void fn_8015a14c(int id, V3 *at, int c);
 void fn_80046ad0(Character *c);
 void fn_80206810(Order *o);
-void FUN_800714f0(void *o, V3 *at, int id, V4 *v, int n, Character *from, int m, f32 t);
+void fn_800714f0(void *o, V3 *at, int id, V4 *v, int n, Character *from, int m, f32 t);
 }
 struct O {
     char p0[4];
@@ -125,7 +125,7 @@ extern "C" void fn_801c9668(O *s) {
         break;
     case 2:
         s->check_hit();
-        FUN_801c8d60(s);
+        fn_801c8d60(s);
         break;
     case 0:
         s->check_hit();
@@ -156,7 +156,7 @@ extern "C" void fn_801c9668(O *s) {
     case 8:
         fn_80206100(&D_80479650);
         fn_80206120(&D_80479650, 2);
-        FUN_80223d24(sda_m69c0 + 0x188, s->actor, 10.0f);
+        fn_80223d24(sda_m69c0 + 0x188, s->actor, 10.0f);
         fn_8015a14c(0xb, &s->actor->pos, 0);
         play(s->actor, 0xc9, 0.0f, 0.0f, 0);
         s->state = 9;
@@ -172,7 +172,7 @@ extern "C" void fn_801c9668(O *s) {
         v.x = 0.0f;
         v.y = 4.0f;
         v.z = 2.0f;
-        FUN_800714f0(sda_m7538, at, 0x12c, &v, 1, s->actor->attacker(), 0, 10.0f);
+        fn_800714f0(sda_m7538, at, 0x12c, &v, 1, s->actor->attacker(), 0, 10.0f);
         break;
     }
     }

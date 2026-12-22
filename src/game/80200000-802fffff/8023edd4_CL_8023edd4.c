@@ -1,5 +1,6 @@
 /* CL_8023edd4 @ 8023edd4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
+#include "match/replay.h"
 static const char *const pre_pool[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -38,9 +39,9 @@ static const char *const pre_pool[] = {
 "\nReplay system: starting replay\n\n"
 };
 void fn_8007bad8(const char *, ...);
-void fn_8023edd4(char *t) {
-    *(u8 *)(t + 0x20c) = 0;
-    *(u8 *)(t + 0x20d) = 0;
-    *(u8 *)(t + 0x203) = 0;
+void fn_8023edd4(ReplayController *r) {
+    r->saving = 0;
+    r->playing = 0;
+    r->x203 = 0;
     fn_8007bad8("\nReplay system: finished replay\n\n");
 }

@@ -23,7 +23,7 @@ struct It_800f626c {
 struct Map { It_800f626c begin(); It_800f626c end(); };
 struct H { char p[0x318]; Map m; };
 extern "C" char D_8038b774[];
-extern "C" void fn_800a93c0(void *, E8 *, int);
+extern "C" void fn(void *, E8 *, int);
 extern "C" T16 *fn_800ffa88(E8 *);
 extern "C" void fn_800ffa7c(T16 *);
 struct X {
@@ -36,7 +36,7 @@ int X::Init() {
         u32 n;
         it->xc = newarr(n = (u32)(it->x8 + 15) >> 4);
         for (u32 i = 0; i < n; i++) {
-            fn_800a93c0(D_8038b774, &it->xc[i], it->xa);
+            fn(D_8038b774, &it->xc[i], it->xa);
             for (u32 j = 0; j < 16; j++) fn_800ffa7c(fn_800ffa88(&it->xc[i]) + j);
         }
     }

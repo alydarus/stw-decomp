@@ -24,7 +24,7 @@ struct View_80358f58 {
 };
 
 extern "C" Ch *sda_m7708;
-extern "C" void FUN_800470c0(Ch *c);
+extern "C" void fn_800470c0(Ch *c);
 
 static inline int IsDead(const Ch *c)
 {
@@ -35,7 +35,7 @@ extern "C" void fn_8005b298(View_80358f58 *w, int mode)
 {
     switch (mode) {
     case 0:
-        FUN_800470c0(sda_m7708);
+        fn_800470c0(sda_m7708);
         break;
     case 1: {
         Ch *c;
@@ -43,7 +43,7 @@ extern "C" void fn_8005b298(View_80358f58 *w, int mode)
         for (i = 0; i < w->x4a8; i++) {
             c = &w->x8[i];
             if (!c->x233.m80 && !IsDead(c) && (u8)(u32)c->s45()) {
-                FUN_800470c0(c);
+                fn_800470c0(c);
             }
         }
         break;
@@ -54,7 +54,7 @@ extern "C" void fn_8005b298(View_80358f58 *w, int mode)
         for (i = 0; i < w->x4a8; i++) {
             c = &w->x8[i];
             if (!c->x233.m80 && !IsDead(c)) {
-                FUN_800470c0(c);
+                fn_800470c0(c);
             }
         }
         break;

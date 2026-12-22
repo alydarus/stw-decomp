@@ -54,7 +54,7 @@ struct V4 {
 struct M44 { f32 m[4][4]; };
 struct T { char p[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 x3c; };
 struct X { char p[4]; int x4; char p8[4]; T *arr[0x40]; char p10c[0x624 - 0x10c]; u8 x624[0x24]; };
-struct E { char p[0x188]; X *x188; M44 *x18c; char p190[0x1ac - 0x190]; int x1ac; char p1b0[0x5f4 - 0x1b0]; int x5f4; };
+struct E { char p[0x188]; X *skeleton; M44 *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x5f4 - 0x1b0]; int weapon_kind; };
 static inline f32 mag2(const V4 *v) { return sq(v->x) + sq(v->y) + sq(v->z); }
 static inline f32 mag(const V4 *v) { return My_sqrtf(mag2(v)); }
 static inline V3 operator*(const M44 &m, const V3 &v) {
@@ -118,7 +118,7 @@ static inline M44 *bonem(X *x, E *e, int v) {
     idx = c;
     if (c < 0x23) idx = x->x624[c];
     if (idx >= x->x4) idx = x->x624[0];
-    return &e->x18c[idx];
+    return &e->bone_matrices[idx];
 }
 static inline V3 rotY(const V4 &v, f32 a) {
     f32 c = fn_802d17a8(a);
@@ -127,7 +127,7 @@ static inline V3 rotY(const V4 &v, f32 a) {
 }
 static inline V4 trans(const M44 *m) { return V4(m->m[0][3], m->m[1][3], m->m[2][3]); }
 static inline V3 pos(const M44 *m) { return V3(m->m[0][3], m->m[1][3], m->m[2][3]); }
-static inline M44 *boneMtx(E *e, const BP4 *b) { M44 *mb = e->x18c; return &mb[(s8)bone(e->x188, b->bone)]; }
+static inline M44 *boneMtx(E *e, const BP4 *b) { M44 *mb = e->bone_matrices; return &mb[(s8)bone(e->skeleton, b->bone)]; }
 extern "C" int fn_802746f4(S *s, f32 dt) {
     int *p;
     int i;
@@ -139,8 +139,8 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
     case 7:
     case 9: {
         E *e = s->x204.e;
-        X *x = e->x188;
-        T *t = x->arr[e->x1ac];
+        X *x = e->skeleton;
+        T *t = x->arr[e->anim_id];
         M44 m;
         V4 dir, d;
         int v;
@@ -150,8 +150,8 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
         f32 step, old, k, dx, dy, dz;
         V4 *pd = &dir, *pe = &d;
         if (t->lo == 1) v = t->x3c; else v = 0x3c;
-        if (v == 0x3c) fn_8005ab0c(&e->x5f4, &m, bonem(x, e, D_80351b98[e->x5f4]));
-        else fn_8005ab3c(&e->x5f4, v, &m, bonem(x, e, D_80351b98[v]));
+        if (v == 0x3c) fn_8005ab0c(&e->weapon_kind, &m, bonem(x, e, D_80351b98[e->weapon_kind]));
+        else fn_8005ab3c(&e->weapon_kind, v, &m, bonem(x, e, D_80351b98[v]));
         o.x = m.m[2][0];
         o.y = m.m[2][1];
         o.z = m.m[2][2];
@@ -216,7 +216,7 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
             if (ang > 6.2831855f) ang -= 6.2831855f;
             p.y = s_dd[1] * (f32)fn_802d17a8(ang);
             p.z = 0.0f;
-            s->pt[u] = s->x204.e->x18c[12] * rotY(p, ang);
+            s->pt[u] = s->x204.e->bone_matrices[12] * rotY(p, ang);
             s->pt[u].w = p.w;   /* ORIGINAL READS UNSET VALUE: w never set (fix for PC port) */
         }
         break;
@@ -234,8 +234,8 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
             l = sda_m7b38[j];
             for (n = 0; (bn = (nb = &l[n + 1])->bone) != -1; n++) {
                 a = &l[n];
-                x = s->x204.e->x188;
-                mb = s->x204.e->x18c;
+                x = s->x204.e->skeleton;
+                mb = s->x204.e->bone_matrices;
                 V3 pa = mb[(s8)bone(x, a->bone)] * a->p;
                 V3 pb = mb[(s8)bone(x, bn)] * nb->p;
                 V4 d;
@@ -300,8 +300,8 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
                     s->pt[i].w = c4.w;   /* ORIGINAL READS UNSET VALUE: w never set (fix for PC port) */
                     continue;
                 } else {
-                    x = s->x204.e->x188;
-                    mb = s->x204.e->x18c;
+                    x = s->x204.e->skeleton;
+                    mb = s->x204.e->bone_matrices;
                     M44 *m0 = &mb[(s8)bone(x, l[seg].bone)];
                     M44 *m1;
                     f32 fn;

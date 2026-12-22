@@ -1,13 +1,25 @@
 /* FUN_8013c854 @ 8013c854  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8013c854(char *arg0) {
-    f32 temp_f1;
+#include "match/combat_module.h"
+/* reset of the module whose state (+0xa8) 8013d894 sets; +0xbc is its request halfword */
+typedef struct CombatModuleBC {
+    CombatModule base;
+    u8 x44[0xa8 - 0x44];
+    s32 xa8;
+    f32 xac;
+    s32 xb0;
+    f32 xb4;
+    f32 xb8;
+    s16 xbc;
+} CombatModuleBC;
+void fn_8013c854(CombatModuleBC *m) {
+    f32 zero;
 
-    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
-    temp_f1 = (0.0f);
-    M2C_FIELD(arg0, s32 *, 0xA8) = 1;
-    M2C_FIELD(arg0, f32 *, 0xAC) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0xB8) = (f32) (1.0f);
-    M2C_FIELD(arg0, s16 *, 0xBC) = 3;
-    M2C_FIELD(arg0, f32 *, 0xB4) = temp_f1;
+    m->xb0 = 0;
+    zero = 0.0f;
+    m->xa8 = 1;
+    m->xac = zero;
+    m->xb8 = 1.0f;
+    m->xbc = 3;
+    m->xb4 = zero;
 }

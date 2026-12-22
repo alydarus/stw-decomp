@@ -1,16 +1,19 @@
 /* Ent_UNKNOWN_213_init @ 8017d448  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "match/ctx.h"
-void fn_8017d448(char *arg0, const char *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 0x2C) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) M2C_FIELD(arg1, s32 *, 0x28);
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) M2C_FIELD(arg1, s32 *, 0x2C);
+#include "match/entity_base.h"
+/* entity type 213: copies its twelve setup words */
+typedef struct Ent213 { EntBase base; s32 w[12]; } Ent213;
+void fn_8017d448(Ent213 *e, const s32 *s) {
+    e->w[0] = s[0];
+    e->w[1] = s[1];
+    e->w[2] = s[2];
+    e->w[3] = s[3];
+    e->w[4] = s[4];
+    e->w[5] = s[5];
+    e->w[6] = s[6];
+    e->w[7] = s[7];
+    e->w[8] = s[8];
+    e->w[9] = s[9];
+    e->w[10] = s[10];
+    e->w[11] = s[11];
 }

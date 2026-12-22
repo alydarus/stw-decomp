@@ -32,7 +32,7 @@ extern "C" void fn_800df940(SceneLighting *);
 extern "C" void fn_800dfa54(SceneLighting *);
 extern "C" void fn_800dfdbc(SceneLighting *);
 extern "C" void fn_800e17bc(Zoom *);
-extern "C" void fn_800e18cc(SlowDown *);
+extern "C" void FUN_800e18cc(SlowDown *);
 extern "C" void fn_800e1a10(Glow *);
 extern "C" void fn_800df410(SceneLighting *l) {
     if (l->pulsing) fn_800df800(l);
@@ -40,7 +40,7 @@ extern "C" void fn_800df410(SceneLighting *l) {
     if (l->flashing) fn_800dfa54(l);
     if (l->x1186 || l->x1187) fn_800df594(l);
     fn_800dfdbc(l);
-    if (l->slowDown.active) fn_800e18cc(&l->slowDown);
+    if (l->slowDown.active) FUN_800e18cc(&l->slowDown);
     if (l->zoom.active) fn_800e17bc(&l->zoom);
     if (l->glow.active) fn_800e1a10(&l->glow);
 }

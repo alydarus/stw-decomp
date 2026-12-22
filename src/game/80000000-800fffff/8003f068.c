@@ -19,8 +19,8 @@ typedef struct Metadata {
 } Metadata;
 extern const KeyTable D_802e04c0;    /* "FRAME ", "MARKER_1 " .. "MARKER_5 " */
 extern char *fn_802cd05c(const char *, const char *);    /* strstr */
-extern int fn_802cd3cc(const char *);                    /* strlen */
-extern int fn_802cc014(const char *, const char *, ...); /* sscanf */
+extern int strlen(const char *);                    /* strlen */
+extern int sscanf(const char *, const char *, ...); /* sscanf */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802e04f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -1589,8 +1589,8 @@ static const char *earlierText[54] = {
 static inline u8 NextNumber(char **text, const char *key, u32 *value) {
     *text = fn_802cd05c(*text, key);
     if (*text) {
-        *text += fn_802cd3cc(key);
-        fn_802cc014(*text, "%d", value);
+        *text += strlen(key);
+        sscanf(*text, "%d", value);
         return 1;
     }
     return 0;

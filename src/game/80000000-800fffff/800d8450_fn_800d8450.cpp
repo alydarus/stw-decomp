@@ -20,14 +20,14 @@ extern u8 sda_m6dbb;
 extern f32 sda_m6cf0, sda_m6cec, sda_m6ce8;
 struct SoundBanks { char p0[8]; unsigned count; void *banks[4]; };
 extern SoundBanks D_80361bf8;
-void FUN_80159668(int, f32);
-f32 FUN_80159650(int);
+void fn_80159668(int, f32);
+f32 fn_80159650(int);
 void fn_800cf83c(void *);
-void FUN_800765fc(SoundBanks *, int, int);
+void fn_800765fc(SoundBanks *, int, int);
 }
 static inline void release(int *h) {
     if (*h != -1) {
-        FUN_800765fc(&D_80361bf8, *h, 0);
+        fn_800765fc(&D_80361bf8, *h, 0);
         *h = -1;
     }
 }
@@ -41,18 +41,18 @@ inline void Snd1c40::release_all() {
 extern "C" void fn_800d8450(Slot *s) {
     if (s->fx == 0) return;
     if (sda_m6dbb) {
-        FUN_80159668(4, D_803a7ed0.a / 255.0f);
-        FUN_80159668(1, FUN_80159650(4));
-        FUN_80159668(2, FUN_80159650(4));
-        FUN_80159668(3, FUN_80159650(4));
+        fn_80159668(4, D_803a7ed0.a / 255.0f);
+        fn_80159668(1, fn_80159650(4));
+        fn_80159668(2, fn_80159650(4));
+        fn_80159668(3, fn_80159650(4));
         sda_m6cf0 = D_803a7ed0.g / 255.0f;
         sda_m6cec = D_803a7ed0.b / 255.0f;
         sda_m6ce8 = D_803a7ed0.r / 255.0f;
     } else {
-        FUN_80159668(4, D_803a7ed0.a / 255.0f);
-        FUN_80159668(1, D_803a7ed0.g / 255.0f);
-        FUN_80159668(2, D_803a7ed0.b / 255.0f);
-        FUN_80159668(3, D_803a7ed0.r / 255.0f);
+        fn_80159668(4, D_803a7ed0.a / 255.0f);
+        fn_80159668(1, D_803a7ed0.g / 255.0f);
+        fn_80159668(2, D_803a7ed0.b / 255.0f);
+        fn_80159668(3, D_803a7ed0.r / 255.0f);
         sda_m6cf0 = D_803a7ed0.g / 255.0f;
         sda_m6cec = D_803a7ed0.b / 255.0f;
         sda_m6ce8 = D_803a7ed0.r / 255.0f;
