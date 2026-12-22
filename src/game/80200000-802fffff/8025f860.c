@@ -3,14 +3,14 @@
 typedef unsigned char u8;
 typedef short s16;
 typedef struct F8 { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } F8;
-typedef struct Q { char p0[0x52]; s16 x52; } Q;
+typedef struct Q { char p0[0x52]; s16 max_health; } Q;
 typedef struct E {
     char p0[0x23a];
-    F8 x23a;
+    F8 flags23a;
     char p23b[0x310 - 0x23b];
-    Q *x310;
+    Q *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */
     char p314[0x31a - 0x314];
-    s16 x31a;
+    s16 hp;
 } E;
 typedef struct O {
     char p0[0x2c];
@@ -37,7 +37,7 @@ static inline int count_alive(void)
     int i;
     for (i = 0; i < 50; i++) {
         e = l[i];
-        if (e && !e->x23a.b1 && e->x31a != 0)
+        if (e && !e->flags23a.b1 && e->hp != 0)
             n++;
     }
     return n;
@@ -50,8 +50,8 @@ void fn_8025f860(O *o)
     switch (o->x64) {
     case 0:
         if (count_alive() > 1) {
-            max = o->x2c->x310->x52;
-            if (o->x2c->x31a > max - 600)
+            max = o->x2c->stats->max_health;
+            if (o->x2c->hp > max - 600)
                 return;
         }
         if (!o->x7c.b4) {
@@ -63,8 +63,8 @@ void fn_8025f860(O *o)
         }
         break;
     case 1:
-        max = o->x2c->x310->x52;
-        if (o->x2c->x31a > 0.666f * max) {
+        max = o->x2c->stats->max_health;
+        if (o->x2c->hp > 0.666f * max) {
             fn_8025fa68(o);
         } else {
             o->x58 = 4;
@@ -79,8 +79,8 @@ void fn_8025f860(O *o)
         }
         o->x64 = 3;
     case 3:
-        max = o->x2c->x310->x52;
-        if (o->x2c->x31a < 0.2f * max)
+        max = o->x2c->stats->max_health;
+        if (o->x2c->hp < 0.2f * max)
             o->x64 = 4;
         fn_8025fad0(o);
         break;

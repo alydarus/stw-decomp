@@ -1,34 +1,20 @@
-/* FUN_8021c5fc @ 8021c5fc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 8021c4c0 (se_shrine.cpp at 0x803399a0) sets capacity and clears count at +0x0/+0x4,
- * allocates entries at +0x8 and fills the pointer array at +0xc with their addresses.
- * 8021c668 stores the array index at entry +0x10.
- */
+/* FUN_8021c5fc @ 8021c5fc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad[0x10];
-    int index;
-} Entry;
-
-typedef struct {
-    int capacity;
-    int count;
-    Entry *entries;
-    Entry **ptrs;
-} Pool;
-
-typedef struct { float x, y, z, w; } Vec4;
-
-void fn_8021c694(Entry *entry, const Vec4 *pos, int arg2, int arg3);
-
-int fn_8021c5fc(Pool *pool, const Vec4 *pos, int arg2, int arg3)
-{
-    int slot;
-
-    if (pool->count < pool->capacity) {
-        fn_8021c694(pool->ptrs[pool->count], pos, arg2, arg3);
-        slot = pool->count++;
-        return pool->ptrs[slot]->index;
+#include "match/ptrpool.h"
+typedef struct Item_8021c5fc {
+    char p0[0x10];
+    s32 id;    /* returned to the caller */
+} Item_8021c5fc;
+s32 fn_8021c694(void *, s32, s32, s32);
+/* sets up the next item of the pool with 8021c694; returns its id or -1 when the pool is full */
+s32 fn_8021c5fc(PtrPool *pool, s32 arg1, s32 arg2, s32 arg3) {
+    s32 n;
+    n = pool->count;
+    if (n < pool->cap) {
+        fn_8021c694(pool->items[n], arg1, arg2, arg3);
+        n = pool->count;
+        pool->count = n + 1;
+        return ((Item_8021c5fc *)pool->items[n])->id;
     }
     return -1;
 }

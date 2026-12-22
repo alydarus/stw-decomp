@@ -6,7 +6,7 @@
 typedef struct Thread Thread;
 typedef struct Mutex { Thread *head; Thread *tail; Thread *thread; s32 count; struct Mutex *next; struct Mutex *prev; } Mutex;
 struct Thread { u8 context[0x2d0]; s32 priority; s32 base; u8 pad[0x2f4 - 0x2d8]; Mutex *mutexHead; };
-s32 fn_8029a2b8(Thread *thread) {
+s32 __OSGetEffectivePriority(Thread *thread) {
     s32 priority = thread->base;
     Mutex *mutex;
     for (mutex = thread->mutexHead; mutex; mutex = mutex->next) {

@@ -1,34 +1,19 @@
-/* FUN_80217fd8 @ 80217fd8  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC vtable 0x80339924 points to 0x80217fd8 at +8. The destructor replaces the vptr at +8
- * with the base tables 0x80316CD0 and 0x80316CC4 before the optional free (0x80268D78).
- * GC 80217fec, 80217ffc and 8021800c preserve the nested null tests.
- * GC 80218030 returns the saved pointer even after the optional free at 80218028.
- */
+/* FUN_80217fd8 @ 80217fd8  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Deleting destructor of a class derived from Entry_800640a4 (vtable pointer at +8, see match/entry_dtor.h):
+ * stores its own vtable 0x80339924, runs the inlined Entry and Item destructors and frees the block when the
+ * flag is positive. */
 #include "match/ctx.h"
+#include "match/entry_dtor.h"
 
-typedef struct {
-    char pad[8];
-    void **vptr;
-} Object;
+extern const char D_80339924[];
 
-extern void *D_80339924[];
-extern void *D_80316CD0[];
-extern void *D_80316CC4[];
-void fn_80268d78(void *ptr);
-
-Object *fn_80217fd8(Object *obj, s16 deleteFlag)
-{
-    if (obj != NULL) {
-        obj->vptr = D_80339924;
-        if (obj != NULL) {
-            obj->vptr = D_80316CD0;
-            if (obj != NULL) {
-                obj->vptr = D_80316CC4;
-            }
-        }
-        if (deleteFlag > 0) {
-            fn_80268d78(obj);
+Item_800641cc *fn_80217fd8(Item_800641cc *self, s16 flags) {
+    if (self != NULL) {
+        self->vtbl = D_80339924;
+        Entry_800640a4_dtor(self);
+        if (flags > 0) {
+            fn_80268d78(self);
         }
     }
-    return obj;
+    return self;
 }

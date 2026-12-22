@@ -1,33 +1,22 @@
-/* FUN_80214090 @ 80214090  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80213d60 (se_highlight.cpp at 0x803398c8) sets capacity and clears count at +0x0/+0x4,
- * allocates entries at +0x8 and fills the pointer array at +0xc with their addresses.
- * 802140fc stores the array index at entry +0x0.
- */
+/* FUN_80214090 @ 80214090  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+typedef struct S80214090 {
+    s32 x0;
+    s32 x4;
+    char p8[0x4];
+    s32 xc;
+} S80214090;
+s32 fn_80213838(s32, s32, s32);
+s32 fn_80214090(S80214090 *arg0, s32 arg1, s32 arg2) {
+    s32 temp_r4;
+    s32 temp_r6;
 
-typedef struct {
-    int index;
-} Entry;
-
-typedef struct {
-    int capacity;
-    int count;
-    Entry *entries;
-    Entry **ptrs;
-} Pool;
-
-typedef struct { float x, y, z; } Vec3;
-
-void fn_80213838(Entry *entry, const Vec3 *pos, int kind);
-
-int fn_80214090(Pool *pool, const Vec3 *pos, int kind)
-{
-    int slot;
-
-    if (pool->count < pool->capacity) {
-        fn_80213838(pool->ptrs[pool->count], pos, kind);
-        slot = pool->count++;
-        return pool->ptrs[slot]->index;
+    temp_r6 = arg0->x4;
+    if (temp_r6 < (s32) arg0->x0) {
+        fn_80213838((*(s32 *)((arg0->xc + (temp_r6 * 4)))), arg1, arg2);
+        temp_r4 = arg0->x4;
+        arg0->x4 = (s32) (temp_r4 + 1);
+        return *(*(s32 **)((arg0->xc + (temp_r4 * 4))));
     }
     return -1;
 }

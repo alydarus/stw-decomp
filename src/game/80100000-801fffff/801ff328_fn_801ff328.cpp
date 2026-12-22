@@ -1,7 +1,7 @@
 /* fn_801ff328 @ 801ff328  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (no pointer arithmetic on the cell table). Tags the
    emitter handle at +0xc (or with the .sdata2 word 0x40000000), registers it on the list x + 0xc
-   (inc_first), copies b to the position and writes a, w and the colour c into the emitter's current cell
+   (fn_8019a710), copies b to the position and writes a, w and the colour c into the emitter's current cell
    and colour slot.
    - The emitter and its buffer are the types of 800dd574 (cell table, UV cells at +0x100, colours at
      +0x140); tag() is that file's reference accessor (w() there) (slwi 4 + addi 0xc + stwx, 801ff3c8..d0).
@@ -26,14 +26,14 @@ struct Emitter {
 struct O { V3 pos; u32 handle; };
 
 extern "C" const u32 sda2_m4468;
-extern "C" void inc_first(char *list, Emitter *e);
+extern "C" void fn_8019a710(char *list, Emitter *e);
 
 extern "C" void fn_801ff328(O *o, const V3 *a, const V3 *b, const C4 *c, int w, char *x)
 {
     Emitter *e;
     o->handle |= sda2_m4468;
     e = (Emitter *)(o->handle & ~0x40000000);
-    inc_first(x + 0xc, e);
+    fn_8019a710(x + 0xc, e);
     o->pos = *b;
     e->data->cells[e->cur].at = *a;
     e->tag() = w;
