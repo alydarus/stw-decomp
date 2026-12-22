@@ -1,53 +1,37 @@
-/* BlockModule_decide @ 8012ec84 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8012de54 identifies the Block owner and mode. See battlestats_generated.h for block_skill,
-   battle_stats_bits.h for BS_UNBLOCKABLE_ATTACKS (0x77c0), w6_types.h for battle_mode_b and GC 80130c50 for the RNG call. */
+/* BlockModule_decide @ 8012ec84 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
 #include "match/ctx.h"
-
-typedef struct BattleStats {
-    char p0[0x60];
-    u8 block_skill;
-    char p61[0x77 - 0x61];
-    u8 unblockable_attacks : 2, rest : 6;
-} BattleStats;
-
-typedef struct Character {
-    char p0[0x310];
-    BattleStats *stats;
-    char p314[0x34c - 0x314];
-    s32 mode;
-} Character;
-
-typedef struct CombatManager {
-    char p0[0x138];
-    s32 battle_mode_b;
-} CombatManager;
-
-typedef struct Block {
-    char p0[0x28];
-    CombatManager *manager;
-    Character *owner;
-    char p30[0x74 - 0x30];
-    u8 : 6, b74_02 : 1, : 1;
-} Block;
-
-extern int sda13_m6630;
-s32 fn_80206120(int *, s32);
-
-s32 fn_8012ec84(Block *block, Character *attacker, s32 arg2) {
-    Character *owner = block->owner;
-    s8 base = owner->mode == 5 ? 5 : owner->stats->block_skill;
-    s32 skill = base;
-    s32 roll = fn_80206120(&sda13_m6630, 100);
-
-    if (attacker->stats->unblockable_attacks || block->manager->battle_mode_b == 4) {
-        roll *= 2;
+#include "match/combat_module.h"
+/* BlockModule: does the host block this time? random 0..99 against its BLOCK_SKILL (5 in BM_DAMAGE_MAGNET mode) */
+typedef struct BlockModule {
+    CombatModule base;
+    u8 x44[0x74 - 0x44];
+    AIBits x74;
+} BlockModule;
+extern char sda13_m6630;
+s32 fn_80206120(s32, s32);
+s32 fn_8012ec84(BlockModule *m, AIChar *attacker, s32 arg2) {
+    s32 skill;
+    s8 sk;
+    s32 r;
+    AIChar *host = m->base.host;
+    u8 b;
+    if (host->health.mode == 5) {
+        b = 5;
     } else {
-        if (block->b74_02) {
-            skill = (base * 3) >> 1;
+        b = host->health.stats->block_skill;
+    }
+    sk = (s8)b;
+    skill = sk;
+    r = fn_80206120((s32)&sda13_m6630, 0x64);
+    if (((attacker->health.stats->flags_77 >> 6) & 3) || (m->base.control->battle_mode_b == 4)) {
+        r *= 2;
+    } else {
+        if (m->x74.b6) {
+            skill = (sk * 3) >> 1;
         }
         if (arg2 == 1) {
-            roll >>= 1;
+            r = r >> 1;
         }
     }
-    return roll < skill;
+    return r < skill;
 }

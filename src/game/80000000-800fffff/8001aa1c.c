@@ -6,7 +6,7 @@ typedef struct { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float
 typedef struct { int x0; E *x4; } O;
 extern float D_80360434[];
 extern double fn_802d1ea0(double, double);
-extern void fn_80043b9c(E *, float, float);
+extern void fn(E *, float, float);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -31,5 +31,5 @@ void fn_8001aa1c(O *o) {
     e->x2fc = fn_802d1ea0(pv->x, pv->z);
     d = wrap(e->x2fc - e->x50, 6.2831855f);
     e->x300 = d;
-    fn_80043b9c(o->x4, d, r);
+    fn(o->x4, d, r);
 }

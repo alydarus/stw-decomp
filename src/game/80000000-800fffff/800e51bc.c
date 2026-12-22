@@ -13,12 +13,12 @@ typedef struct {
     int xfc; char p100[4]; int x104; int x108; int x10c; int x110; BF x114; char p115[7]; int x11c; char p120[4]; f32 x124; BF x128; char p129[3]; int x12c; u8 x130; char p131[3]; int x134; int x138;
 } O;
 extern char D_800E7E10[];
-void fn_802c3060(void *, void *, int, int, int);
+void __construct_array(void *, void *, int, int, int);
 static inline O *init(O *o, int z) {
     s8 i;
     int k;
     o->x0 = 0;
-    fn_802c3060(o->x8, D_800E7E10, 0, 20, 10);
+    __construct_array(o->x8, D_800E7E10, 0, 20, 10);
     o->xdc = 0;
     o->xdd = 0;
     o->xde = 0;

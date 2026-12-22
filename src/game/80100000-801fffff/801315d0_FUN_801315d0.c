@@ -1,42 +1,34 @@
-/* FUN_801315d0 @ 801315d0  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80130c50 inlines the same Counter timer and kind selection. Character.state30c bit 0x20 is impact (character_generated.h). */
+/* FUN_801315d0 @ 801315d0  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
 #include "match/ctx.h"
-
-typedef struct Character {
-    char p0[0x30c];
-    u8 b0 : 1, b1 : 1, impact : 1, rest : 5;
-} Character;
-
-typedef struct Counter {
-    char p0[0x2c];
-    Character *owner;
-    char p30[8];
-    s16 timer;
-    char p3a[2];
-    struct Attacker *target;
-    char p40[8];
-    f32 cooldown;
-    u8 b0 : 1, b1 : 1, b2 : 1, rest : 5;
-    char p4d;
-    s8 kind;
-} Counter;
-
-void fn_801315d0(Counter *counter) {
-    counter->target = NULL;
-    counter->b0 = 0;
-    counter->b2 = 0;
-
-    if (counter->cooldown > 0.0f) {
-        counter->timer = 0;
-        counter->kind = 3;
-    } else if (!counter->b0) {
-        counter->timer = 0;
-        counter->kind = 0;
-    } else if (counter->owner->impact) {
-        counter->timer = 0x1f;
-        counter->kind = 2;
-    } else {
-        counter->timer = 0;
-        counter->kind = 1;
+#include "match/combat_module.h"
+/* same choice as 80130bd8, after clearing +0x3c and the flags 4c.b0 / 4c.b2 */
+typedef struct CombatModule4e {
+    CombatModule base;
+    u8 x44[4];
+    f32 x48;
+    AIBits x4c;
+    u8 x4d;
+    s8 x4e;
+} CombatModule4e;
+void fn_801315d0(CombatModule4e *m) {
+    m->base.target = 0;
+    m->x4c.b0 = 0;
+    m->x4c.b2 = 0;
+    if (m->x48 > 0.0f) {
+        m->base.x38 = 0;
+        m->x4e = 3;
+        return;
     }
+    if (!m->x4c.b0) {
+        m->base.x38 = 0;
+        m->x4e = 0;
+        return;
+    }
+    if (m->base.host->state30c.b2) {
+        m->base.x38 = 0x1F;
+        m->x4e = 2;
+        return;
+    }
+    m->base.x38 = 0;
+    m->x4e = 1;
 }

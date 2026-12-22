@@ -72,9 +72,9 @@ extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern void *D_80478748;
 u8 fn_800b74b4(Cell *, V4_800b74b4 *, Hit_800b74b4 *, int, f32);
-int try_dispatch(Ob_8008cd7c *);
+int fn_80049a7c(Ob_8008cd7c *);
 void FUN_80089b40(O_8008cd7c *, int, V4_800b74b4 *, int, int, int);
-void FUN_80042248(Ob_8008cd7c *);
+void fn_80042248(Ob_8008cd7c *);
 u8 fn_8008b4f4(O_8008cd7c *, int *);
 int fn_8008a274(O_8008cd7c *, V4_800b74b4 *, f32);
 }
@@ -115,7 +115,7 @@ static inline void xff5e0(O_8008cd7c *o, V4_800b74b4 *p, u8 f) {
     o->f77.b0 = 0;
     o->f76.b5 = o->x8c->f236.b7 != 0;
     o->f76.b7 = 0;
-    try_dispatch(o->x8c);
+    fn_80049a7c(o->x8c);
 }
 
 extern "C" u8 fn_8008cd7c(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {
@@ -134,7 +134,7 @@ extern "C" u8 fn_8008cd7c(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {
     } else {
         Ob_8008cd7c *e = o->x8c;
         if (e->f235.b3 || e->x218 > 0.5f || e->x21c > 0.5f) {
-            FUN_80042248(e);
+            fn_80042248(e);
             xff5e0(o, &o->x98, 1);
             return 0;
         }

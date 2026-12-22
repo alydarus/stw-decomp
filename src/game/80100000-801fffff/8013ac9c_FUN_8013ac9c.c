@@ -1,15 +1,16 @@
 /* FUN_8013ac9c @ 8013ac9c  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
 #include "match/ctx.h"
-struct BF7c { char pad[124]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-void fn_8013ac9c(char *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, char **, 0x2C), f32 *, 0x23C) = (f32) (-6.0f);
-    ((struct BF7c *)arg0)->b3 = 0;
-    ((struct BF7c *)arg0)->b6 = 0;
-    ((struct BF7c *)arg0)->b0 = 0;
-    ((struct BF7c *)arg0)->b1 = 1;
-    ((struct BF7c *)arg0)->b2 = 1;
-    M2C_FIELD(arg0, s16 *, 0x38) = 0;
-    M2C_FIELD(arg0, f32 *, 0x74) = (f32) (-1.0f);
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x70) = (f32) (1.00000002e+30f);
+#include "match/tactical_module.h"
+/* same body as 801373f4 (TacticalModule) */
+void fn_8013ac9c(TacticalModule *m) {
+    m->base.host->x23c = -6.0f;
+    m->x7c.b3 = 0;
+    m->x7c.b6 = 0;
+    m->x7c.b0 = 0;
+    m->x7c.b1 = 1;
+    m->x7c.b2 = 1;
+    m->base.x38 = 0;
+    m->x74 = -1.0f;
+    m->base.target = 0;
+    m->x70 = 1e+30f;
 }

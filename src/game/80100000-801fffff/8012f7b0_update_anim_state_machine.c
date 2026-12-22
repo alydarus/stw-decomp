@@ -1,49 +1,24 @@
-/* update_anim_state_machine @ 8012f7b0  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8012f6c8 passes the controller with its character at +0x2c. GC 80131c10 reads the activity id at +8.
-   Character.activity and state30c follow character_generated.h, Health.flags42 bit 7 follows health_generated.h. */
+/* update_anim_state_machine @ 8012f7b0  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
 #include "match/ctx.h"
-
-typedef struct Activity {
-    char p0[8];
-    s32 id;
-    char pc[0x80 - 0xc];
-} Activity;
-
-typedef struct Character {
-    char p0[0x24c];
-    Activity activity;
-    char p2cc[0x30c - 0x2cc];
-    u8 state30c;
-    char p30d[0x352 - 0x30d];
-    u8 shield_broken : 1, rest : 7;
-} Character;
-
-typedef struct Ctl {
-    char p0[0x2c];
-    Character *ent;
-} Ctl;
-
-void fn_8001edc4(Activity *);
-void fn_8001ee28(Activity *);
-
-void fn_8012f7b0(Ctl *controller) {
-    Character *owner = controller->ent;
-    Activity *activity;
-    u8 skip;
-
-    if (owner->shield_broken) {
-        activity = &owner->activity;
-        if (activity->id != 0x1b) {
-            fn_8001edc4(activity);
+#include "match/A/ctx_A.h"
+#include "match/combat_module.h"
+/* host activity: stop it (8001edc4) when the shield is broken (health flags42.b0) and it is not activity 0x1b,
+ * else hand it on to 8001ee28 unless it is 0x1b with state30c.b3 set */
+void fn_8001edc4(AIActivity *);
+void fn_8001ee28(AIActivity *, u8);
+void fn_8012f7b0(CombatModule *m) {
+    AIChar *o = m->host;
+    AIActivity *s;
+    u8 f;
+    if (o->health.flags42.b0) {
+        s = &o->activity;
+        if (s->id != 0x1b) {
+            fn_8001edc4(s);
             return;
         }
     }
-    activity = &owner->activity;
-    skip = 0;
-    if (activity->id == 0x1b && ((owner->state30c >> 4) & 1)) {
-        skip = 1;
-    }
-    if (!skip) {
-        fn_8001ee28(activity);
-    }
+    s = &o->activity;
+    f = 0;
+    if (s->id == 0x1b && o->state30c.b3) f = 1;
+    if (f == 0) fn_8001ee28(s, f);
 }

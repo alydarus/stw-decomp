@@ -1,5 +1,6 @@
 /* 80149ab4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80149ab4__FP1O */
 //CPP
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -8,7 +9,7 @@ typedef unsigned short u16;
 typedef float f32;
 struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct P { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual bool busy(); char p4[2]; u16 x6; };
-struct X { char p[0x1ac]; int x1ac; char p1b0[0x254 - 0x1b0]; int x254; };
+struct X { char p[0x1ac]; int anim_id; char p1b0[0x254 - 0x1b0]; int x254; };
 struct Y { char p[0x20]; X *x20; };
 struct Z { char p[0x24c]; BF x24c; };
 struct G { char p[0x5c0]; P *x5c0; int x5c4; char p5c8[0x5d0 - 0x5c8]; BF x5d0; };
@@ -106,7 +107,7 @@ void fn_80149ab4(O *o) {
             u8 i;
             for (i = 0; i < n; i++) {
                 X *q = o->x30c[i]->x20;
-                if (q->x254 == 0x94 && q->x1ac != 0xe6) ok = 0;
+                if (q->x254 == 0x94 && q->anim_id != 0xe6) ok = 0;
             }
             if (ok) {
                 fn_8014e918(o->x34c);

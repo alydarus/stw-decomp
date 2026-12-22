@@ -41,7 +41,7 @@ extern u8 D_8031c154[];
 extern u8 D_8031c1b8[];
 void fn_8018109c(void *o);
 int fn_8004f4b8(Character_800b08c0 *c, f32 h);
-void fn_8004f7a8(Character_800b08c0 *c, void *a); /* 8004f7a8 (catalogue name "fn", not unique): owner in r3, +0x18 in r4 (reads its +0xbc) */
+void fn(Character_800b08c0 *c, void *a); /* 8004f7a8 (catalogue name "fn", not unique): owner in r3, +0x18 in r4 (reads its +0xbc) */
 /* issue #14: destructor of the base Activity; called with the no-delete flag 0 in r4 (GC 0x800b09a4), unread by it */
 int Activity_base_dtor(Activity_800b08c0 *a, int flag);
 
@@ -80,7 +80,7 @@ Activity_800b08c0 *fn_800b08c0(Activity_800b08c0 *a)
             if (a->x18 == NULL)
                 c->flags23b.b20 = 0;
             else
-                fn_8004f7a8(c, a->x18);
+                fn(c, a->x18);
         }
         dtor_8031c1b8(a);
     }

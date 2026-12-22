@@ -1,12 +1,11 @@
-/* FUN_8012d4a8 @ 8012d4a8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8012de54 (Block::Update) uses Block.target at +0x44. GC 8012d4b4 also clears it on a serial mismatch. */
+/* FUN_8012d4a8 @ 8012d4a8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-
-typedef struct Block {
-    char p0[0x44];
-    struct Character *target;
-} Block;
-
-void fn_8012d4a8(Block *block) {
-    block->target = NULL;
+#include "match/combat_module.h"
+/* clears the first own word of a combat module (+0x44, set to 0 also by the constructor 8012d234) */
+typedef struct CombatModule44 {
+    CombatModule base;
+    s32 x44;
+} CombatModule44;
+void fn_8012d4a8(CombatModule44 *m) {
+    m->x44 = 0;
 }

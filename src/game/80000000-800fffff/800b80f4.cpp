@@ -92,7 +92,7 @@ inline u8 OutsideHullBounds(const HullBounds *b, const Vec3 *p, f32 r) {
 
 extern "C" f32 fn_80012ad0(const f32 *v);  // absolute value of *v
 
-u8 fn_800b80f4(const HullSet *set, const Vec3 *p, HullHit *hit, int list, f32 r)
+extern "C" u8 fn_800b80f4(const HullSet *set, const Vec3 *p, HullHit *hit, int list, f32 r)
 {
   const Plane *planes;
   const HullBounds *bounds;

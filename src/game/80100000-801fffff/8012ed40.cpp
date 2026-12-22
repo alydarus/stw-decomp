@@ -1,7 +1,7 @@
-/* 8012ed40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ed40; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8012fac0 identifies the mover and next state, 8012b22c the Navigator target, and 80135ffc the squared distance.
-   See w6_types.h for melee_flag, character_generated.h for uid and 8012f3d0 for the signed +0x61 stat. */
+/* 8012ed40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ed40 */
 //CPP
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 
 /* Block module: answers a kick or bash order (event 0x4000 in 8012d744). Xbox twin 0xb3530, same logic.
@@ -16,18 +16,18 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Move { char p[0x61]; s8 totally_mullered_block_count; char p62[0x79 - 0x62]; F8 f79; F8 f7a; bool Guarded() const { return f7a.b0; } };
+struct Move { char p[0x61]; s8 cost; char p62[0x79 - 0x62]; F8 f79; F8 f7a; bool Guarded() const { return f7a.b0; } };
 struct Man {
-    char p[0x310]; Move *move; char p314[0x320 - 0x314]; float dist_sq; char p324[0x352 - 0x324]; F8 f352;
+    char p[0x310]; Move *move; char p314[0x320 - 0x314]; float x320; char p324[0x352 - 0x324]; F8 f352;
     bool Free() const { return f352.b0 || !move->f79.b7; }
     bool Can() const { return move->f79.b7 || move->f7a.b0; }
 };
-struct Hit { char p[6]; u16 uid; };
-struct Navigator { char p[0x2c]; Hit *target; };
-struct CombatManager { char p[0x11c]; int melee_flag; };
+struct Hit { char p[6]; u16 time; };
+struct Lock { char p[0x2c]; Hit *hit; };
+struct Mode { char p[0x11c]; int melee_flag; };
 struct Attack {
-    char p[0x28]; CombatManager *manager; Man *man; Navigator *navigator; char p34[0x44 - 0x34]; Hit *hit; int uid; char p4c[0x60 - 0x4c]; float start;
-    char p64[0x70 - 0x64]; int next; F8 f74; F8 f75;
+    char p[0x28]; Mode *control; Man *man; Lock *x30; char p34[0x44 - 0x34]; Hit *hit; int time; char p4c[0x60 - 0x4c]; float start;
+    char p64[0x70 - 0x64]; int x70; F8 f74; F8 f75;
 };
 extern "C" {
 void fn_8012e9ec(Attack *, Hit *, int);
@@ -41,8 +41,8 @@ static inline void Start(Attack *o, Hit *hit, int force) {
     Man *man = o->man;
     if (!man->Can()) return;
     if (!force) {
-        if (!(man->dist_sq < 20.25f)) return;
-        if (o->manager->melee_flag != 1) return;
+        if (!(man->x320 < 20.25f)) return;
+        if (o->control->melee_flag != 1) return;
     }
     o->f75.b0 = Special(man);
     o->f74.b3 = 1;
@@ -50,7 +50,7 @@ static inline void Start(Attack *o, Hit *hit, int force) {
     o->f74.b2 = 0;
     o->f74.b5 = 1;
     o->hit = hit;
-    if (hit) o->uid = hit->uid;
+    if (hit) o->time = hit->time;
     o->f75.b2 = o->f75.b0 && o->man->f352.b0;
     o->f74.b7 = 1;
     fn_8012ef50(o, 2.0f);
@@ -58,13 +58,13 @@ static inline void Start(Attack *o, Hit *hit, int force) {
 }
 void fn_8012ed40(Attack *o, Hit *hit, int force) {
     if (o->man->f352.b0 && !o->man->move->f7a.b0) return;
-    if (!hit) hit = o->navigator->target;
+    if (!hit) hit = o->x30->hit;
     if (!hit) return;
     if (o->f74.b3) {
-        fn_8012e9ec(o, hit, o->next);
+        fn_8012e9ec(o, hit, o->x70);
         o->f74.b7 = 1;
         return;
     }
-    if (!force && hit != o->navigator->target && !fn_8003aee0(o->man, hit, 0.0f)) return;
+    if (!force && hit != o->x30->hit && !fn_8003aee0(o->man, hit, 0.0f)) return;
     Start(o, hit, force);
 }

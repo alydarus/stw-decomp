@@ -27,6 +27,7 @@
 #include "include/character_generated.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
+#include "include/game_enums.h"
 #undef MSL_INLINE
 
 extern "C" {
@@ -71,7 +72,7 @@ extern "C" M44 D_803a89d0;
 struct S_chr_8014b0d8 : Character {
     u8 type_44_or_27() const {
         u8 r = 0;
-        if (char_type == 0x44 || char_type == 0x27) {
+        if (char_type == CT_HYDRA_HEADLESS_NECK || char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) {
             r = 1;
         }
         return r;

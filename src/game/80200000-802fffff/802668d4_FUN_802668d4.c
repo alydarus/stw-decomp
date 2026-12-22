@@ -1,5 +1,9 @@
 /* FUN_802668d4 @ 802668d4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_802668d4(char *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 8) == arg1;
+typedef struct S802668d4 {
+    char p0[0x8];
+    s32 x8;
+} S802668d4;
+s32 fn_802668d4(S802668d4 *arg0, s32 arg1) {
+    return arg0->x8 == arg1;
 }

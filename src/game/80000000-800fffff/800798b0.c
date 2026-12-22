@@ -15,8 +15,8 @@ extern f32 D_804782E0[16];
 extern PadE D_80385970[];
 extern f32 D_803849c8[];
 extern u8 sda13_m7ee8;
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
@@ -58,8 +58,8 @@ static inline f32 StickY(Pad *p) {
 }
 static inline void RotY(V3 *v, f32 a) {
     f32 ox = v->x;
-    f32 c = fn_802d17a8(a);
-    f32 s = fn_802d1d10(a);
+    f32 c = cos(a);
+    f32 s = sin(a);
     v->x = v->x * c + v->z * s;
     v->z = ox * -s + v->z * c;
 }
@@ -67,8 +67,8 @@ static inline void RotY1(V3 *v, f32 *pa) {
     f32 c, a, ox, s;
     a = *pa;
     ox = v->x;
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    c = cos(a);
+    s = sin(a);
     v->x = v->x * c + v->z * s;
     v->z = ox * -s + v->z * c;
 }

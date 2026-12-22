@@ -1,72 +1,34 @@
-/* hash_find_by_key_801236b8 @ 801236b8  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8012308c uses the same table, key comparison (80008ac0) and empty key at +0xc.
-   GC 801236d4/80123728 access the two hash halves as one word. GC 80123730 assumes a nonzero size.
-   GC 80123808 sets the result to NULL on a miss, then GC 80123814 dereferences it. */
+/* hash_find_by_key_801236b8 @ 801236b8  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-
-typedef struct Str {
-    int p;
-} Str;
-
-typedef struct Ent {
-    Str key;
-    int value;
-} Ent;
-
-typedef struct HT {
-    u32 size;
-    Ent *ents;
-    int x8;
-    Str empty;
-} HT;
-
-typedef struct {
-    HT *table;
-    Str key;
-} Lookup;
-
-u16 *fn_80008ab0(Str *);
-u16 fn_80008d00(Str *);
-u8 fn_80008ac0(Str *, Str *);
-
-int fn_801236b8(Lookup *lookup) {
-    HT *table = lookup->table;
-    union { u32 word; u16 halves[2]; } hash;
-    u16 *data;
-    s32 i;
-    u32 j, start;
-    int *result;
-
-    hash.word = 0;
-    data = fn_80008ab0(&lookup->key);
-    for (i = fn_80008d00(&lookup->key) - 1; i >= 0; --i) {
-        u16 *half = &hash.halves[i & 1];
-        *half = *half + data[i];
+#include "match/hashtable8.h"
+/* value of a key in a string hash table (layout in hashtable8.h): hash = the two 16-bit lanes of the key's
+ * characters summed, then linear probing from hash % size, stopping at an empty slot */
+typedef struct HashLookup {
+    HashTable8 *table;
+    HashStr key;
+} HashLookup;
+u16 *fn_80008ab0(HashStr *);
+int fn_80008d00(HashStr *);
+u8 fn_80008ac0(HashStr *, HashEntry8 *);
+int fn_801236b8(HashLookup *p) {
+    HashTable8 *t = p->table;
+    u16 h[2]; u16 *data; s32 i; u32 j; u32 start; int *r;
+    *(u32 *)h = 0;
+    data = fn_80008ab0(&p->key);
+    for (i = (fn_80008d00(&p->key) & 0xffff) - 1; i >= 0; i--) {
+        { u16 *q = &h[i & 1]; *q = *q + data[i]; }
     }
-
-    start = hash.word % table->size;
-    for (j = start; j < table->size; ++j) {
-        if (fn_80008ac0(&lookup->key, &table->ents[j].key)) {
-            result = &table->ents[j].value;
-            goto out;
-        }
-        if (fn_80008ac0(&table->empty, &table->ents[j].key)) {
-            result = NULL;
-            goto out;
-        }
+    start = *(u32 *)h % t->size;
+    for (j = start; j < t->size; j++) {
+        if (fn_80008ac0(&p->key, &t->ents[j])) { r = &t->ents[j].value; goto out; }
+        if (fn_80008ac0(&t->empty, &t->ents[j])) { r = 0; goto out; }
     }
-    for (j = 0; j < start; ++j) {
-        if (fn_80008ac0(&lookup->key, &table->ents[j].key)) {
-            result = &table->ents[j].value;
-            goto out;
-        }
-        if (fn_80008ac0(&table->empty, &table->ents[j].key)) {
-            result = NULL;
-            goto out;
-        }
+    for (j = 0; j < start; j++) {
+        if (fn_80008ac0(&p->key, &t->ents[j])) { r = &t->ents[j].value; goto out; }
+        if (fn_80008ac0(&t->empty, &t->ents[j])) { r = 0; goto out; }
     }
-    result = NULL;
+    r = 0;
 out:
-    return *result;
+    return *r;
 }

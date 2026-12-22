@@ -109,12 +109,12 @@ void fn_8004bd64(Striker *, u16, Actor *, int, int);
 void fn_8004965c(Actor *, int);
 u8 fn_80264810(Stream *);
 void fn_8018109c(Sound *);
-void fn_8004f7a8(Actor *, Striker *);
+void fn(Actor *, Striker *);
 void fn_8004f4b8(Actor *, float);
 u8 fn_800b0448(Knockdown *);
 void fn_800b0604(Knockdown *, int);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 void fn_8004ab74(Actor *, Actor *);
 void *fn_8015e8dc(Actor *, int);
 void fn_801806ac(Sound *, void *);
@@ -188,7 +188,7 @@ static inline void Play(Actor *a, int motion, float from, float rate, u8 loop) {
         a->loopEnd = a->frame + 2;
         a->loopTime = FrameTime(a->loopEnd) - a->loopFrom;
     }
-    fn_800abb38(a->timer, a->timer);
+    FUN_800abb38(a->timer, a->timer);
 }
 static inline bool DiesOnLanding(const Actor *a) { return a->x23b.b2; }
 /* the actor touches the ground */
@@ -201,7 +201,7 @@ static inline void Land(Knockdown *k, u8 hurt) {
     if (!hurt || k->x29.b1) {
         if (DiesOnLanding(a)) {
             if (!k->striker) a->x23b.b2 = 0;
-            else fn_8004f7a8(a, k->striker);
+            else fn(a, k->striker);
         } else {
             fn_8004f4b8(a, 0.0f);
         }

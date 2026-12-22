@@ -1,16 +1,18 @@
 /* MeleeModule_state_ring @ 80142bbc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-char *fn_800e9124(s32);
+#include "match/melee_module.h"
+typedef struct Melee800e9124 { u8 x0[4]; f32 x4; } Melee800e9124;
+Melee800e9124 *fn_800e9124(AIChar *);
 
-void fn_80142bbc(char *arg0) {
-    char *temp_r3;
-    char *temp_r3_2;
+void fn_80142bbc(MeleeModule *m) {
+    Melee800e9124 *r;
+    MeleeRing *ring;
 
-    temp_r3 = fn_800e9124(M2C_FIELD(arg0, s32 *, 0x2C));
-    M2C_FIELD(arg0, s32 *, 0x44) = 4;
-    M2C_FIELD(M2C_FIELD(arg0, char **, 0x30), f32 *, 0xB0) = (f32) M2C_FIELD(temp_r3, f32 *, 4);
-    temp_r3_2 = M2C_FIELD(arg0, char **, 0x30);
-    if ((u8) M2C_FIELD(temp_r3_2, u8 *, 0xC8) != 3) {
-        M2C_FIELD(temp_r3_2, u8 *, 0xC8) = 2U;
+    r = fn_800e9124(m->base.host);
+    m->state = 4;
+    ((MeleeRing *)m->base.x30)->xb0 = r->x4;
+    ring = m->base.x30;
+    if (ring->xc8 != 3) {
+        ring->xc8 = 2U;
     }
 }

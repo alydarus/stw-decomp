@@ -6,7 +6,7 @@ extern void fn_80088c8c(char *, int);
 extern void fn_8000664c(void);
 extern void fn_800063d0(void);
 extern void fn_800812ec(void);
-extern void fn_802baff0(int);
+extern void GXSetAlphaUpdate(int);
 extern void fn_80088efc(void);
 extern void fn_80089018(void);
 extern void fn_80088c2c(void);
@@ -15,7 +15,7 @@ void fn_80081f48(void) {
     fn_8000664c();
     fn_800063d0();
     fn_800812ec();
-    fn_802baff0(0);
+    GXSetAlphaUpdate(0);
     fn_80088c8c(D_39c0 + 0x20, 0);
     fn_80088c8c(sda2_m6ef8, 2);
     fn_80088efc();

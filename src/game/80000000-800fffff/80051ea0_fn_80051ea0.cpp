@@ -4,7 +4,7 @@
  * skeleton->anim_data[anim id] (+0xc of the skeleton at +0x188) gives the weapon bone id at +0x3c when its format
  * (+0x30 & 0x7f) is 1, else 0x3c; the bone matrix comes from the table at 0x80351b98 through the bone map (+0x624, 35
  * entries, s8 index checked against 0x23, then against the bone count at +4; default matrix 0x80350938 without a
- * skeleton). Then WeaponVolume_world_points_single / WeaponVolume_world_points fill four
+ * skeleton). Then fn_8005ab0c / fn_8005ab3c fill four
  * points and fn_800e0268 takes the second one. Runs when either character's +0xc4 is 0.
  * data/functions.csv names this function plain "fn" (as 800585ec), so the definition carries its address.
  * GC 80051f28..80051f44 and 80051f94..80051fb0 sign-extend the bone for the comparison, then zero-extend it for the fallback index.
@@ -13,8 +13,8 @@
  * GC 80051f04 lis r5, -0x7fcb references D_80351b98; the lookup translates bone indices.
  * GC 80051f1c lis r3, -0x7fcb references D_80350938; the address selects the fallback matrix.
  * GC 80051fdc lis r3, -0x7fc7 references D_8038d9e0; the address supplies the manager object.
- * GC 80051f68 calls WeaponVolume_world_points_single at 8005ab0c.
- * GC 80051fd8 calls WeaponVolume_world_points at 8005ab3c.
+ * GC 80051f68 calls fn_8005ab0c at 8005ab0c.
+ * GC 80051fd8 calls fn_8005ab3c at 8005ab3c.
  * GC 80051fe8 calls fn_800e0268 at 800e0268; the second point is passed in r4.
  */
 #include "match/ctx.h"
@@ -48,8 +48,8 @@ struct T_8038d9e0;
 extern M_40 D_80350938;
 extern int D_80351b98[];
 extern T_8038d9e0 D_8038d9e0;
-extern void WeaponVolume_world_points_single(const int *, P4 *, const M_40 *);
-extern void WeaponVolume_world_points(const int *, int, P4 *, const M_40 *);
+extern void fn_8005ab0c(const int *, P4 *, const M_40 *);
+extern void fn_8005ab3c(const int *, int, P4 *, const M_40 *);
 extern void fn_800e0268(T_8038d9e0 *, P4 *);
 
 static inline M_40 *mtx_80051ea0(E *q, int n)
@@ -73,8 +73,8 @@ static inline void w_80051ea0(E *e)
     t = e->x188->xc[e->x1ac];
     if (t->lo == 1) v = t->x3c;
     else v = 0x3c;
-    if (v == 0x3c) WeaponVolume_world_points_single(&e->x5f4, pts, mtx_80051ea0(e, D_80351b98[e->x5f4]));
-    else WeaponVolume_world_points(&e->x5f4, v, pts, mtx_80051ea0(e, D_80351b98[v]));
+    if (v == 0x3c) fn_8005ab0c(&e->x5f4, pts, mtx_80051ea0(e, D_80351b98[e->x5f4]));
+    else fn_8005ab3c(&e->x5f4, v, pts, mtx_80051ea0(e, D_80351b98[v]));
     fn_800e0268(&D_8038d9e0, &pts[1]);
 }
 
