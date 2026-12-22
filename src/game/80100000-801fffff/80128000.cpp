@@ -1,5 +1,8 @@
 /* 80128000 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80128000 */
 //CPP
+/* character targeting fields (+0x328 impact_eta, +0x353 targeters, +0x358 tokens, +0x428 token_count, +0x434 attacker_num_sum) named from the AI modules spec */
+/* health fields (character +0x310) named from include/include/health_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 #include "match/ctx.h"
@@ -15,11 +18,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct Q { char p0[0x10]; u8 b10; char p11; u16 h12; };
-struct R { char p0[0x73]; u8 x73; s8 x74; };
+struct R { char p0[0x73]; u8 ideal_min_attackers; s8 effective_attacker_num; }; /* battlestats_generated.h */
 struct A {
-    char p0[0x14]; float x14; char p18[4]; float x1c; char p20[0x233 - 0x20]; F8 x233;
-    char p234[0x310 - 0x234]; R *x310; char p314[0x31a - 0x314]; short x31a; char p31c[4]; float x320;
-    char p324[0x352 - 0x324]; F8 x352; char p353[0x430 - 0x353]; F8 x430; char p431[3]; u32 x434; struct A *x438;
+    char p0[0x14]; float pos_x; char p18[4]; float pos_z; char p20[0x233 - 0x20]; F8 flags233;
+    char p234[0x310 - 0x234]; R *stats; char p314[0x31a - 0x314]; short hp; char p31c[4]; float x320;
+    char p324[0x352 - 0x324]; F8 x352; char p353[0x430 - 0x353]; F8 x430; char p431[3]; u32 attacker_num_sum; struct A *x438;
     char p43c[0x520 - 0x43c]; Q *x520;
     A *Rival() const { return x438; }
 };
@@ -53,12 +56,12 @@ static inline void Unlink(O *o, A *p) {
 }
 static inline u8 both(O *o) {
     u8 r = 0;
-    if (!o->x24->x233.a5 && !o->x2c->x233.a5) r = 1;
+    if (!o->x24->flags233.a5 && !o->x2c->flags233.a5) r = 1;
     return r;
 }
 void fn_80128000(O *o) {
     A *p = o->x80;
-    if ((p == 0 || p->x233.a1) && p != sda_m7708) {
+    if ((p == 0 || p->flags233.a1) && p != sda_m7708) {
         A *t;
         o->x80 = 0;
         o->x84 = 0;
@@ -69,13 +72,13 @@ void fn_80128000(O *o) {
             o->x74.a2 = 0;
         }
         if (o->x2c) {
-            fn_800a1580(&o->x2c->x310, o->x24);
+            fn_800a1580(&o->x2c->stats, o->x24);
             t = o->x2c;
-            u32 had = t->x434;
-            if (had > (u32)o->x24->x310->x74) t->x434 = had - o->x24->x310->x74;
-            else t->x434 = 0;
-            t->x430.a0 = t->x434 >= t->x310->x73;
-            t->x430.a1 = t->x434 >= t->x310->x73 * 2;
+            u32 had = t->attacker_num_sum;
+            if (had > (u32)o->x24->stats->effective_attacker_num) t->attacker_num_sum = had - o->x24->stats->effective_attacker_num;
+            else t->attacker_num_sum = 0;
+            t->x430.a0 = t->attacker_num_sum >= t->stats->ideal_min_attackers;
+            t->x430.a1 = t->attacker_num_sum >= t->stats->ideal_min_attackers * 2;
             o->x74.a6 = 1;
             o->x38 = 0.0f;
             if (o->x2c->Rival() == o->x24) o->x2c->x438 = 0;
@@ -100,11 +103,11 @@ void fn_80128000(O *o) {
         } else if (b) {
             o->x24->x352.a2 = 0;
         } else {
-            float dz = o->x5c - p->x1c;
-            float dx = o->x54 - p->x14;
+            float dz = o->x5c - p->pos_z;
+            float dx = o->x54 - p->pos_x;
             float r = sda2_m6218;
             float d = dx * dx + dz * dz;
-            if (p->x31a < 0x32) r = sda2_m6214;
+            if (p->hp < 0x32) r = sda2_m6214;
             if (d > r) {
                 o->x24->x352.a2 = 0;
                 a = 1;
@@ -123,5 +126,5 @@ void fn_80128000(O *o) {
         o->x28->x128.a4 = 0;
         return;
     }
-    if (o->x2c && p->x31a > 0x32) fn_80127bf0(o, 0);
+    if (o->x2c && p->hp > 0x32) fn_80127bf0(o, 0);
 }

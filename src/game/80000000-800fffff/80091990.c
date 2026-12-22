@@ -17,7 +17,7 @@ extern void fn_80097ac0(void *, int);
 extern void fn_80268d78(void *);
 extern void fn_8027339c(void *);
 extern void fn_80273660(void *, int);
-extern void fn_802c2fe8(void *, void *, int, int);
+extern void __destroy_arr(void *, void *, int, int);
 extern void fn_800640a4(void);
 extern void fn_80098908(void);
 O *fn_80091990(O *o, short f) {
@@ -60,14 +60,14 @@ O *fn_80091990(O *o, short f) {
             if (o->x0[j] != 0) fn_8003ba70(o->x0[j], 1);
         }
         fn_8027339c(o->x589c);
-        if (o->x58a8 != 0) fn_802c2fe8(o->x58b0, fn_800640a4, 0x54, 8);
+        if (o->x58a8 != 0) __destroy_arr(o->x58b0, fn_800640a4, 0x54, 8);
         fn_80273660(o->x589c, -1);
         if (o->x5468 != 0) {
             fn_8020d9e8(o->x5680, -1);
             fn_8020d9e8(o->x5468, -1);
         }
         if (o->x5458 != 0) fn_8020e424(o->x5458);
-        fn_802c2fe8(o->x54, fn_80098908, 0xa80, 8);
+        __destroy_arr(o->x54, fn_80098908, 0xa80, 8);
         fn_80097ac0(o->x54, 0);
         if (o != 0) {
             o->x50 = D_80316c4c;

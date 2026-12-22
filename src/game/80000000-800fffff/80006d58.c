@@ -8,14 +8,14 @@ typedef union { u8 c; u16 s; u32 i; } WG;
 extern int sda_m7904;
 extern void *sda_m78fc;
 extern void fn_80006c68(void);
-extern void fn_802a1fd0(void (*)(void));
-extern void fn_802bba28(int, int);
+extern void AIRegisterDMACallback(void (*)(void));
+extern void GXSetGPMetric(int, int);
 void fn_80006d58(void *p) {
     if (p) {
         sda_m7904 = 1;
         sda_m78fc = p;
-        fn_802a1fd0(fn_80006c68);
-        fn_802bba28(0x23, 0x16);
+        AIRegisterDMACallback(fn_80006c68);
+        GXSetGPMetric(0x23, 0x16);
         W.c = 0x61;
         W.i = 0x2402c004;
         W.c = 0x61;
@@ -35,6 +35,6 @@ void fn_80006d58(void *p) {
         W.s = 0;
         W.s = 0x1006;
         W.i = 0;
-        fn_802a1fd0(0);
+        AIRegisterDMACallback(0);
     }
 }

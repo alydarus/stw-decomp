@@ -49,8 +49,8 @@ extern "C" f32 sda_m7528;
 extern "C" f32 D_80360434[];
 extern "C" const C4 D_802f60a8[];
 extern "C" u8 fn_80056a70(void *, int);
-extern "C" double fn_802d1d10(double);
-extern "C" double fn_802d17a8(double);
+extern "C" double sin(double);
+extern "C" double cos(double);
 struct O {
     Hd *x0; u32 x4; Hd *x8; u32 xc; s16 x10, x12; u32 x14; f32 x18; u32 x1c, x20, x24; f32 x28; u32 x2c; s8 x30, x31; u8 x32;
     /* block and slot of vertex i of this widget */
@@ -180,8 +180,8 @@ void O::fn_800c3b40(u32 n) {
     x8->raw(xc, rw << 16 | rh);
     f32 ang, s, c, half, x, y;
     ang = wrap(3.1415927f * (2.0f * (0.125f + (f32)x24 / (f32)x1c)));
-    s = x18 * (f32)fn_802d1d10(ang);
-    c = x18 * (f32)fn_802d17a8(ang);
+    s = x18 * (f32)sin(ang);
+    c = x18 * (f32)cos(ang);
     half = (f32)(x14 >> 1);
     if (x24 < x1c >> 2) {
         x = (f32)x10 - c; y = (f32)x12 - s;

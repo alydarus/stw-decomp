@@ -74,8 +74,8 @@ extern signed char sda_m7939;
 extern f32 sda_m6794;
 double fn_802d1ea0(double, double);
 double fn_802d1e80(double);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_8018af80(D *, V4 *, f32 *);
 void fn_801ed3c0(D *, V4 *, f32 *);
 void fn_801ed2c8(D *, V4 *, f32 *);
@@ -105,8 +105,8 @@ static inline void unrotY(V4 *v, f32 yaw) {
     f32 c, s, ang, x;
     x = v->x;
     ang = -yaw;
-    c = fn_802d17a8(ang);
-    s = fn_802d1d10(ang);
+    c = cos(ang);
+    s = sin(ang);
     v->x = v->x * c + v->z * s;
     v->z = x * -s + v->z * c;
 }
@@ -210,28 +210,28 @@ extern "C" void fn_801eb470(S *s) {
         f32 sn, cs;
         f32 ang;
         ang = s->x20;
-        cs = fn_802d17a8(ang);
-        sn = fn_802d1d10(ang);
+        cs = cos(ang);
+        sn = sin(ang);
         p1 = m.m[1];
         rotA(m.m[0], p1, cs, sn);
     }
     {
         f32 cs, sn, ang;
         ang = s->x1c;
-        cs = fn_802d17a8(ang);
-        sn = fn_802d1d10(ang);
+        cs = cos(ang);
+        sn = sin(ang);
         p2 = m.m[2];
         rotA(p1, p2, cs, sn);
     }
     {
         f32 cs, ang, sn;
         ang = s->x24;
-        cs = fn_802d17a8(ang);
-        sn = fn_802d1d10(ang);
+        cs = cos(ang);
+        sn = sin(ang);
         rotB(m.m[0], p2, cs, sn);
     }
     sda_m6794 = sda_m6794 + D_80360434[1];
-    a.y += (f32)fn_802d1d10(wrap(2.0943952f * sda_m6794, 6.2831855f)) * 3.0f;
+    a.y += (f32)sin(wrap(2.0943952f * sda_m6794, 6.2831855f)) * 3.0f;
     fn_8001e704(s, &a);
     s->x4->x68 = m;
     s->x4->x24 = b;

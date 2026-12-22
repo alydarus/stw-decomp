@@ -3,8 +3,8 @@
 struct Qb { char pad[0x1b0]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
 struct Pb { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
 void fn_8007b3ec(char *);
-void fn_800abb38(char *, char *, s32);
-extern char D_801DA584[];
+void FUN_800abb38(char *, char *, s32);
+extern char fn_801da584[];
 void fn_801aeeac(void);
 void fn_8015ea40(void);
 void fn_801da984(char *);
@@ -36,9 +36,9 @@ void fn_801da5ec(char *p) {
     base = *(s32 *)(q + 0x194);
     *(s32 *)(q + 0x1A8) = base + 2;
     *(f32 *)(q + 0x1A4) = (f32)(0.05f * (f32)*(s32 *)(q + 0x1A8)) - *(f32 *)(q + 0x1A0);
-    fn_800abb38(q + 0xE0, q + 0xE0, base);
+    FUN_800abb38(q + 0xE0, q + 0xE0, base);
             if (*(u8 *)(p + 0x20) == 0) {
-                fn_801aed28(*(s32 *)(p + 0x1C), *(s32 *)(p + 0x18), 0x8000, D_801DA584, p, 0, *(s32 *)(p + 0x14));
+                fn_801aed28(*(s32 *)(p + 0x1C), *(s32 *)(p + 0x18), 0x8000, fn_801da584, p, 0, *(s32 *)(p + 0x14));
             } else {
                 *(u8 *)(p + 0x21) = 1;
             }

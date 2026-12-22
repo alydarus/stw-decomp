@@ -4,7 +4,7 @@
 
 #include "match/ctx.h"
 #include "match/G2/act3.h"
-extern "C" double atan2(double, double);
+extern "C" double fn_802d1ea0(double, double);
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
 static inline int rndi(float q) {
@@ -37,7 +37,7 @@ void A::f() {
                 loop(owner, 1);
             } else {
                 {
-                    float a = (float)atan2(o->v.x - x14, o->v.z - x1c);
+                    float a = (float)fn_802d1ea0(o->v.x - x14, o->v.z - x1c);
                     Owner *p = owner;
                     float d = wrap(a - p->x50);
                     float rate = 4.0f * (p->x310->x10 * gG.b);
@@ -71,7 +71,7 @@ void A::f() {
     case 2:
         {
             Owner *o = owner;
-            float a = (float)atan2(x14 - o->v.x, x1c - o->v.z);
+            float a = (float)fn_802d1ea0(x14 - o->v.x, x1c - o->v.z);
             Owner *p = owner;
             float d = wrap(a - p->x50);
             float rate = 4.0f * (p->x310->x10 * gG.b);

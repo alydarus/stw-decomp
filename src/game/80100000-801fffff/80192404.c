@@ -35,7 +35,7 @@ extern char sda_m6630;
 extern float sda_m7528;
 extern float fn_80206100(void *);
 extern int fn_80206140(void *, int, int);
-extern void fn_8019aa64(const C *, u8 *);
+extern void FUN_8019aa64(const C *, u8 *);
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
     return (int)(x - 0.5f);
@@ -59,7 +59,7 @@ void fn_80192404(O *o, const P *p, const V3 *q, const C *c) {
     o->pos.y *= q->y;
     o->pos.z *= q->z;
     if (c->x3 & 0x80) {
-        fn_8019aa64(c, o->col);
+        FUN_8019aa64(c, o->col);
     } else {
         {
             o->col[0] = p->clo[0] + (u8)rnd(((float)p->chi[0] - (float)p->clo[0]) * fn_80206100(&sda_m6630));
