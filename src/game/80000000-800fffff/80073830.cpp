@@ -38,7 +38,7 @@ extern OP D_803a64dc;
 extern CS D_803d837c;
 extern AU D_80447ecc;
 extern DT D_80360434;
-long long fn_8029b748(void);   /* OSGetTime: OSTime is signed (the DOL divides with __div2i) */
+long long OSGetTime(void);   /* OSGetTime: OSTime is signed (the DOL divides with __div2i) */
 void fn_80006890(void);
 void fn_80080908(void *, int);
 void fn_80124c84(void *, int);
@@ -60,13 +60,13 @@ void fn_80161fb8(void *);
 void fn_801ab764(void *, u8);
 void fn_8019433c(void *, u8);
 void fn_80200dbc(void *);
-void fn_8028b648(void *);
+void FUN_8028b648(void *);
 void fn_80060e38(void);
 void fn_8018a250(void *, u8);
 void fn_801bad00(void *);
 void fn_80080c20(void *);
 void fn_802556d0(void *);
-void fn_800e30bc(void *);
+void FUN_800e30bc(void *);
 void fn_800670c0(void *);
 void fn_801bd890(void *);
 void fn_801f7068(void *);
@@ -84,7 +84,7 @@ void fn_8023eae0(void *);
 void fn_8016598c(void *);
 void fn_8007d114(void *);
 void fn_8007d3f4(void);
-void fn_80124b18(void *);
+void fn(void *);
 void fn_80081f48(void);
 float fn_8007d20c(void *, int);
 }
@@ -108,7 +108,7 @@ static inline void mark(u8 r, u8 g, u8 b) {
 extern "C" int fn_80073830(G *g) {
     static TI last;
     PS *s;
-    u32 t = fn_8029b748() / (*(u32 *)0x800000f8 / 4);
+    u32 t = OSGetTime() / (*(u32 *)0x800000f8 / 4);
     if (t != last.n) {
         last.n = t;
         fn_80006890();
@@ -152,7 +152,7 @@ extern "C" int fn_80073830(G *g) {
         fn_80200dbc(&D_803d6c24[0]);
         fn_80200dbc(&D_803d6c24[1]);
         fn_80200dbc(&D_803d6c24[2]);
-        fn_8028b648(D_80455eec);
+        FUN_8028b648(D_80455eec);
     }
     mark(0, 255, 0);
     mark(0, 0, 0);
@@ -166,7 +166,7 @@ extern "C" int fn_80073830(G *g) {
     fn_802556d0(D_80448bc0);
     mark(0, 255, 0);
     if (!paused(s)) {
-        fn_800e30bc(D_8038f4f4);
+        FUN_800e30bc(D_8038f4f4);
         fn_800670c0(&D_8035b330);
         fn_801bd890(D_803c8678);
         fn_801f7068(D_803d5988);
@@ -193,7 +193,7 @@ extern "C" int fn_80073830(G *g) {
     fn_8016598c(D_803a871c);
     fn_8007d114(&D_80365d8c);
     fn_8007d3f4();
-    fn_80124b18(D_803a8210);
+    fn(D_803a8210);
     mark(0, 0, 255);
     fn_80081f48();
     if ((D_803a64dc.xf4 && !paused(s)) || D_80447ecc.x203) sda_m7920 = 1;

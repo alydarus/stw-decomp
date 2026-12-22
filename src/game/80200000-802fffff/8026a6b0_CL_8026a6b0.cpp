@@ -48,11 +48,17 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 void fn_80175cf8(void *, int, int, int);
-L1_8032d288 *fn_8026a6b0(char *self, char **argp) {
+typedef struct S8026a6b0 {
+    char p0[0x38];
+    int  x38;
+    int  x3c;
+    int  x40;
+} S8026a6b0;
+extern "C" L1_8032d288 *fn_8026a6b0(char *self, S8026a6b0 **argp) {
 
-    char *s = *argp;
+    S8026a6b0 *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L1_8032d288 *o = new (p) L1_8032d288;
-    fn_80175cf8(o, *(int *)(s + 0x38), *(int *)(s + 0x40), *(int *)(s + 0x3c));
+    fn_80175cf8(o, s->x38, s->x40, s->x3c);
     return o;
 }

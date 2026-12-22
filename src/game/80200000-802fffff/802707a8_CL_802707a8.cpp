@@ -1,9 +1,10 @@
-/* EntLoad_PRELOAD_ANIM_STREAM @ 80270840  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * GC 80067ad0, case 180, calls this loader at 0x800688c4. Xbox 0x136277, case 180 (0x137b2f),
- * calls 0x13bf30 and records ET_PRELOAD_ANIM_STREAM (0x2a54f8).
- * Keep the fn_80270840 linkage used by 80067ad0. */
+/* CL_802707a8 @ 802707a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
 #include "match/ctx.h"
+typedef struct S802707a8 {
+    char p0[0xc];
+    void *xc;
+} S802707a8;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -36,14 +37,17 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct NameChecklist { char pad0[0x40]; NameChecklist(); };
+struct T_8002f524 { char pad0[0x5c]; T_8002f524(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8022634c(NameChecklist *, char *, u32);
-extern "C" NameChecklist *fn_80270840(char *self, char **argp) {
+void fn_8002f6f4(T_8002f524 *, char *);
+void fn_8002ecd4(T_8002f524 *, char *, char *);
+void fn_80172114(int, T_8002f524 *);
+extern "C" T_8002f524 *fn_802707a8(S802707a8 *self, char **argp) {
     char *s = *argp;
-    NameChecklist *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) NameChecklist;
-    u32 i;
-    for (i = 0; i < 4; i++) fn_8022634c(o, &((char *)s + 0x38)[i * 0x32], i);
+    T_8002f524 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8002f524;
+    fn_8002f6f4(o, s + 0x70);
+    fn_80172114(((int *)self->xc)[*(int *)(s + 0x38)], o);
+    fn_8002ecd4(o, s + 0x40, s + 0x58);
     return o;
 }

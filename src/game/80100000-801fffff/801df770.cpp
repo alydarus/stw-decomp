@@ -34,7 +34,7 @@ struct Attacker {
     TargetList target;
 };
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" u8 fn_80023f6c(void *, Target *);
 extern "C" void fn_80023b50(void *);
 extern "C" void fn_80023c68(void *);
@@ -61,7 +61,7 @@ static inline void setAnim(Attacker *o, int id, f32 from, u8 loop) {
         o->loopFrames = o->frame + 2;
         o->loopLength = seconds(o->loopFrames) - o->loopStart;
     }
-    fn_800abb38(o->anim, o->anim);
+    FUN_800abb38(o->anim, o->anim);
 }
 extern "C" void fn_801df770(Attack *a) {
     Target *e = 0;

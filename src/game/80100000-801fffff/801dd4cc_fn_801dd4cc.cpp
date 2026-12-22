@@ -57,8 +57,8 @@ struct Act {
 };
 extern "C" char D_803316fc[];
 extern "C" Act *FUN_80025c0c(Act *, Fighter *, int, int, int);
-extern "C" void reset_stat_timer(f32 *);
-extern "C" void FUN_801edfd4(FighterState *);
+extern "C" void fn_801dfb10(f32 *);
+extern "C" void fn_801edfd4(FighterState *);
 extern "C" void fn_8007b3ec(AnimPlayer *a);
 extern "C" void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
 extern "C" void fn_80023b50(Act *);
@@ -68,11 +68,11 @@ extern "C" void fn_8002a10c(void *, Fighter *);
 extern "C" Act *fn_801dd4cc(Act *o, Fighter *e)
 {
     FUN_80025c0c(o, e, 0x2c, 0, 0);
-    reset_stat_timer(&o->timer);
+    fn_801dfb10(&o->timer);
     o->vtbl = D_803316fc;
     e->x30c.b1 = 1;
     e->x235.b5 = 0;
-    FUN_801edfd4(e->control);
+    fn_801edfd4(e->control);
     e->x5d0.b3 = 1;
     e->x23b.b3 = 1;
     V4 v(0.0f, 0.0f, 7.0f);

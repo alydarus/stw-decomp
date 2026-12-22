@@ -1,7 +1,4 @@
-/* EntLoad_PICKUP_RANDOMISER @ 80271f6c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * GC 80067ad0, case 213, calls this loader at 0x80068b30. Xbox 0x136277, case 213 (0x138064),
- * calls 0x13c690 and records ET_PICKUP_RANDOMISER (0x2a5370).
- * Keep the fn_80271f6c linkage used by 80067ad0. */
+/* CL_80271f6c @ 80271f6c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
 #include "match/ctx.h"
 static const char *const pre_8030daf8[] = {
@@ -43,23 +40,38 @@ u8 fn_80177ee4(int);
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 void fn_8017d448(T_8017d384 *, V *);
-extern "C" T_8017d384 *fn_80271f6c(char *self, char **argp) {
-    char *s = *argp;
+typedef struct S80271f6c {
+    char p0[0x38];
+    int  x38;
+    int  x3c;
+    int  x40;
+    int  x44;
+    int  x48;
+    int  x4c;
+    int  x50;
+    int  x54;
+    int  x58;
+    int  x5c;
+    int  x60;
+    int  x64;
+} S80271f6c;
+extern "C" T_8017d384 *fn_80271f6c(char *self, S80271f6c **argp) {
+    S80271f6c *s = *argp;
     T_8017d384 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8017d384;
     V v;
-    v.v[0] = *(int *)(s + 0x38);
+    v.v[0] = s->x38;
     if (fn_80177ee4(v.v[0])) sda13_m6ffc++;
-    v.v[1] = *(int *)(s + 0x3c);
-    v.v[2] = *(int *)(s + 0x40);
-    v.v[3] = *(int *)(s + 0x44);
-    v.v[4] = *(int *)(s + 0x48);
-    v.v[5] = *(int *)(s + 0x4c);
-    v.v[6] = *(int *)(s + 0x50);
-    v.v[7] = *(int *)(s + 0x54);
-    v.v[8] = *(int *)(s + 0x58);
-    v.v[9] = *(int *)(s + 0x5c);
-    v.v[10] = *(int *)(s + 0x60);
-    v.v[11] = *(int *)(s + 0x64);
+    v.v[1] = s->x3c;
+    v.v[2] = s->x40;
+    v.v[3] = s->x44;
+    v.v[4] = s->x48;
+    v.v[5] = s->x4c;
+    v.v[6] = s->x50;
+    v.v[7] = s->x54;
+    v.v[8] = s->x58;
+    v.v[9] = s->x5c;
+    v.v[10] = s->x60;
+    v.v[11] = s->x64;
     fn_8017d448(o, &v);
     return o;
 }

@@ -30,8 +30,8 @@ extern "C" char *sda_m69c0;
 extern "C" void fn_800e0124(char *, V4 *, float);
 typedef unsigned char u8;
 typedef struct { char p[4]; f32 x4; } Th;
-typedef struct { char p0[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[4]; u8 x629; } Sk;
-typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Sk *x188; } P;
+typedef struct { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map0;    /* Skeleton.bone_map[0] in include/include/w6_types.h */ char p625[4]; u8 x629; } Sk;
+typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Sk *skeleton; } P;
 extern "C" Th *D_80339b10[3];
 
 extern "C" int fn_80211f30(char *, V4 *, float);
@@ -94,12 +94,12 @@ extern "C" void fn_80223d24(int unused, const P *p, f32 sp) {
     }
     {
         int bone;
-        Sk *k = p->x188;
+        Sk *k = p->skeleton;
         if (k == 0) {
             bone = 0;
         } else {
             bone = k->x629;
-            if (bone >= k->x4) bone = k->x624;
+            if (bone >= k->x4) bone = k->bone_map0;
         }
         fn_80291c64(sda_m69c0 + 0x64, p, (signed char)bone);
     }

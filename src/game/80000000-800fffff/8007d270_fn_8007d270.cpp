@@ -23,7 +23,7 @@ Obj gobj;
 extern short g1_80478810;
 extern short g2_80478814;
 extern "C" void fn_80079738(void *);
-extern "C" void fn_802c2f24(void *, void *, void *);
+extern "C" void __register_global_object(void *, void *, void *);
 extern "C" void fn_8007d3a4(void);
 extern "C" void fn_8007d270(void) {
     g1_80478810 = 0x7fff;
@@ -45,5 +45,5 @@ extern "C" void fn_8007d270(void) {
     gobj.wac = 0x78;
     gobj.bb0 = 0; gobj.bb1 = 0;
     fn_80079738(gobj.sub - 0 );
-    fn_802c2f24(&gobj, (void *)fn_8007d3a4, greg);
+    __register_global_object(&gobj, (void *)fn_8007d3a4, greg);
 }

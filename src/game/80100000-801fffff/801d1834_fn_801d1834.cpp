@@ -54,8 +54,8 @@ extern "C" void fn_800cd48c(char *mixer, const char *track, int a, f32 t, int vo
 extern "C" void FUN_800cdef4(char *mixer, const char *track, int a);
 extern "C" void fn_800c6d2c(char *list, Class_v80316cf0 *e);
 extern "C" void fn_800c6fdc(char *list, Class_v80316cf0 *e);
-extern "C" void Entity_set_enabled(Cue *c, int a);
-extern "C" void Entity_trigger_self(Cue *c);
+extern "C" void fn_80066724(Cue *c, int a);
+extern "C" void fn_800666ac(Cue *c);
 extern "C" u8 fn_80066434(Class_v80316cf0 *e);
 
 static inline f32 dist2(const V *a, const V *b)
@@ -77,8 +77,8 @@ extern "C" void fn_801d1834(Cue *c)
     if (sda_m6888 != c) return;
     c->frame++;
     if (c->frame >= c->frames) {
-        Entity_set_enabled(c, 0);
-        Entity_trigger_self(c);
+        fn_80066724(c, 0);
+        fn_800666ac(c);
         return;
     }
     if (c->rebind) {
@@ -88,11 +88,11 @@ extern "C" void fn_801d1834(Cue *c)
     }
     if (c->source) {
         who = (Ch *)c->source->vf0b0();
-        if (!fn_80066434(c->source)) Entity_set_enabled(c, 0);
+        if (!fn_80066434(c->source)) fn_80066724(c, 0);
         if (who) {
             if (who->dead || who->gone) {
                 if (c->follower && c->follower->busy()) c->follower->stop();
-                Entity_set_enabled(c, 0);
+                fn_80066724(c, 0);
             }
         }
     }

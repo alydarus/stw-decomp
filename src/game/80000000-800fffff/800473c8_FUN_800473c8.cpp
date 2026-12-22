@@ -18,7 +18,7 @@ struct V4 {
 struct M44 { f32 m[16]; };
 struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 
-/* sub-object at +0xe0: FUN_80049d68 writes the matrix at +0x40, FUN_8007abfc reads up to +0xd4 */
+/* sub-object at +0xe0: fn_80049d68 writes the matrix at +0x40, fn_8007abfc reads up to +0xd4 */
 struct Xe0 { char p[0x40]; M44 m; char p80[0xd8 - 0x80]; };
 
 struct O {
@@ -46,8 +46,8 @@ extern "C" G D_803849c8;
 extern "C" int sda_m74f0;
 extern "C" u8 fn_800477d0(O *o);
 extern "C" u8 fn_800478b8(O *o);
-extern "C" void FUN_80049d68(Xe0 *o, f32 a, f32 s, const V3 *v);
-extern "C" void FUN_8007abfc(Xe0 *o);
+extern "C" void fn_80049d68(Xe0 *o, f32 a, f32 s, const V3 *v);
+extern "C" void fn_8007abfc(Xe0 *o);
 
 static inline u8 f233_b0(const O *o) { return o->f233.b0; }
 
@@ -87,8 +87,8 @@ extern "C" void FUN_800473c8(O *o) {
     if (o->f239.b5)
         scale_trans(&o->xe0.m, &o->m68, o->x54, p);
     else
-        FUN_80049d68(&o->xe0, o->x50, o->x54, p);
-    FUN_8007abfc(&o->xe0);
+        fn_80049d68(&o->xe0, o->x50, o->x54, p);
+    fn_8007abfc(&o->xe0);
     if (o->xc4 == 0x39)
         fn_800478b8(o);
     else

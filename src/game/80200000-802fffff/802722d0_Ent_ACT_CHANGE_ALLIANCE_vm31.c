@@ -1,30 +1,19 @@
-/* Ent_TYPE_14_vm31 @ 802722d0  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Deleting destructor: slot +0x7c of the vtable 8033f500. Entity layout and the deleting flag:
- * include/include/entity_iface_803145bc.h and the base destructor 8003ae8c, which clears +8 and +0xc. */
+/* Ent_TYPE_14_vm31 @ 802722d0  EXACT with GC/2.7 -O4,s (variant inlinecr) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Deleting destructor (vtable slot +0x7c) of the entity class with vtable 0x8033F500: stores its own vtable, runs the
+ * inlined base destructors (0x80316cf0, see match/entity_dtor.h) and frees the
+ * block when the flag is positive. */
 #include "match/ctx.h"
+#include "match/entity_dtor.h"
 
-typedef struct Entity {
-    void *vtbl;
-    s16 x4;
-    u16 uid;
-    int x8, xc;
-} Entity;
+extern const char D_8033F500[];
 
-extern char D_8033F500[];
-extern char D_80316CF0[];
-void fn_80268d78(void *ptr);
-
-Entity *fn_802722d0(Entity *entity, s16 deleting) {
-    if (entity != NULL) {
-        entity->vtbl = D_8033F500;
-        if (entity != NULL) {
-            entity->vtbl = D_80316CF0;
-            entity->x8 = 0;
-            entity->xc = 0;
-        }
-        if (deleting > 0) {
-            fn_80268d78(entity);
+Entity *fn_802722d0(Entity *self, s16 flags) {
+    if (self != NULL) {
+        self->vtbl = D_8033F500;
+        Entity_dtor(self);
+        if (flags > 0) {
+            fn_80268d78(self);
         }
     }
-    return entity;
+    return self;
 }
