@@ -12,7 +12,7 @@ typedef struct { char p[8]; E *x8; } B;
 typedef struct { char p[0x14]; u16 h14; } Cc;
 typedef struct { B *x0; int x4; int x8; u16 h[64]; char p[0xcc - 0x8c]; T *t[64]; char q[0x1dc - 0x1cc]; int x1dc; } O;
 extern void fn_8019a8f8(void *, int, C *);
-extern u32 fn_8019a390(B *, u16);
+extern u32 FUN_8019a390(B *, u16);
 void fn_801a2110(O *o, int a, B *b, Cc *c) {
     C col;
     u16 h;
@@ -28,7 +28,7 @@ void fn_801a2110(O *o, int a, B *b, Cc *c) {
     fn_8019a8f8(c, 1, &col);
     h = c->h14;
     for (i = 0; i < 64; i++) {
-        u32 r = fn_8019a390(b, h);
+        u32 r = FUN_8019a390(b, h);
         o->h[i] = r;
         o->t[i] = (T *)(b->x8[(r & 0xffff) >> 16].x18 + (r & 0xffff) * 8);
         {

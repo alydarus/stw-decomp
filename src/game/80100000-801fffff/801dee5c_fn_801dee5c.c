@@ -56,17 +56,17 @@ typedef struct Grab {
 
 extern void *sda_m62a8;
 extern char D_803af484[], D_803d6c24[];
-void Activities_StartImpactAnim_v1(Activity *act, Ch *by, int a, int b, int c);
+void fn_80020b5c(Activity *act, Ch *by, int a, int b, int c);
 void fn_80020d5c(Activity *act, Ch *by, int b, int c);
 void fn_80204340(char *fx, int id, Ch *c);
 void fn_802585cc(void *fx, int id);
 void fn_8015a14c(int sound, const Vec3 *pos, int a);
-void FUN_8020100c(char *fx, Ch *c, Ch *by);
+void fn_8020100c(char *fx, Ch *c, Ch *by);
 u8 fn_8005331c(Ch *c, Ch *by);
-void fn_8015a470(Ch *c);
+void fn(Ch *c);
 void fn_8007b3ec(AnimState *t);
-void fn_800abb38(AnimState *t, AnimState *from);
-void FUN_80023c68(Grab *g);
+void FUN_800abb38(AnimState *t, AnimState *from);
+void fn_80023c68(Grab *g);
 
 static inline void set_anim(Ch *c, int id, int loop)
 {
@@ -80,7 +80,7 @@ static inline void set_anim(Ch *c, int id, int loop)
     c->anim.next_frame = c->anim.start_frame + 2;
     next_time = 0.05f * (f32)c->anim.next_frame;
     c->anim.anim_frac = next_time - c->anim.anim_pos;
-    fn_800abb38(&c->anim, &c->anim);
+    FUN_800abb38(&c->anim, &c->anim);
 }
 
 void fn_801dee5c(Grab *g)
@@ -105,7 +105,7 @@ void fn_801dee5c(Grab *g)
             t->activity.first.b4 = 1;
             t->activity.second.b3 = 1;
             t = g->target;
-            if (!t->f234.b0) Activities_StartImpactAnim_v1(&t->activity, g->owner, 1, 4, 0);
+            if (!t->f234.b0) fn_80020b5c(&t->activity, g->owner, 1, 4, 0);
             else fn_80020d5c(&t->activity, g->owner, 4, 0);
             t = g->target;
             if (t->char_type == 0x34) {
@@ -115,7 +115,7 @@ void fn_801dee5c(Grab *g)
                 }
             } else {
                 fn_8015a14c(0x41, &t->pos, 0);
-                FUN_8020100c(D_803d6c24, g->target, g->owner);
+                fn_8020100c(D_803d6c24, g->target, g->owner);
             }
         }
     } else {
@@ -123,14 +123,14 @@ void fn_801dee5c(Grab *g)
         if (fn_8005331c(g->target, g->owner)) {
             Ch *o;
             t = g->target;
-            if (!t->f23a.b6) fn_8015a470(g->owner);
+            if (!t->f23a.b6) fn(g->owner);
             else if (!t->f233.b1) fn_8015a14c(0x42, &t->pos, 0);
             o = g->owner;
             if (o->anim.f1b0.b0) fn_8007b3ec(&o->anim);
             set_anim(o, 0x47, 1);
             g->phase = 7;
         } else {
-            FUN_80023c68(g);
+            fn_80023c68(g);
         }
     }
 }

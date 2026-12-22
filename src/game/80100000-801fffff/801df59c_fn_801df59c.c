@@ -1,10 +1,10 @@
 /* fn_801df59c @ 801df59c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (the entry table is a typed array, no char * view).
    Below five hits, takes the owner's current entry (+0x188 table, index +0x1ac); an entry of kind 1 names
-   its bone, any other uses 0x3c. Computes the weapon points from that bone (WeaponVolume_world_points) or from the default one
-   (WeaponVolume_world_points_single), each through the bone-map lookup that falls back to map[0] when the bone is out of range
+   its bone, any other uses 0x3c. Computes the weapon points from that bone (fn_8005ab3c) or from the default one
+   (fn_8005ab0c), each through the bone-map lookup that falls back to map[0] when the bone is out of range
    and to the fallback matrix 0x803cc428 without a table. When the target (+0x18) is hit (fn_80047eac), records
-   the target (FUN_80023fa4), counts the result of Character_TakeMeleeHit (0 -> +0x38, 2 -> +0x39), calls fn_801df770 and
+   the target (fn_80023fa4), counts the result of Character_TakeMeleeHit (0 -> +0x38, 2 -> +0x39), calls fn_801df770 and
    returns 1.
    - The bone-map lookup is an inline taking the bone as int; the DOL sign-extends the table word once
      (extsb, 801df630) for the < 0x23 test and the map index, hence the (s8) casts. No .sdata2 constants.
@@ -21,10 +21,10 @@ typedef struct { char p0[0x188]; struct Skeleton *x188; M44 *mats; char p190[0x1
 typedef struct { char p0[4]; A *owner; char p8[0x18 - 8]; A *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
 extern int D_80351b98[];
 extern M44 D_803cc428;
-extern void WeaponVolume_world_points_single(const int *, Point *, const M44 *);
-extern void WeaponVolume_world_points(const int *, int, Point *, const M44 *);
+extern void fn_8005ab0c(const int *, Point *, const M44 *);
+extern void fn_8005ab3c(const int *, int, Point *, const M44 *);
 extern u8 fn_80047eac(void *, const Point *, int *, A *);
-extern void FUN_80023fa4(void *, void *);
+extern void fn_80023fa4(void *, void *);
 extern int Character_TakeMeleeHit(A *, A *, void *);
 extern void fn_801df770(O *);
 
@@ -60,12 +60,12 @@ u8 fn_801df59c(O *o)
     else
         bone = 0x3c;
     if (bone == 0x3c)
-        WeaponVolume_world_points_single(&own->x5f4, points, bone_mtx(own, tab, D_80351b98[own->x5f4]));
+        fn_8005ab0c(&own->x5f4, points, bone_mtx(own, tab, D_80351b98[own->x5f4]));
     else
-        WeaponVolume_world_points(&own->x5f4, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
+        fn_8005ab3c(&own->x5f4, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
     if (o->target && fn_80047eac(o->target, points, &hit_bone, o->owner)) {
         int res;
-        FUN_80023fa4(&o->fx, o->target);
+        fn_80023fa4(&o->fx, o->target);
         hit = 1;
         res = Character_TakeMeleeHit(o->target, o->owner, 0);
         if (res == 0)

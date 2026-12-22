@@ -40,13 +40,13 @@ struct Squad {
 };
 
 extern "C" void fn_801cf754(Squad *s);
-extern "C" void FUN_801d7d60(Squad *s, s32 arg1);
+extern "C" void fn_801d7d60(Squad *s, s32 arg1);
 
 extern "C" void fn_801d5e4c(Squad *s)
 {
     Entry e;
     fn_801cf754(s);
-    FUN_801d7d60(s, s->x98);
+    fn_801d7d60(s, s->x98);
     s->xb4.m80 = 0;
     s->xcc = 0;
     s->xa4.count = 0;

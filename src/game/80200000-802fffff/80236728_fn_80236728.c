@@ -17,7 +17,7 @@ typedef struct Actor {
     char p0[0x28];
     f32 x28;
     char p2c[0xc4 - 0x2c];
-    int xc4;
+    int char_type;    /* Character +0xc4 (include/include/w6_types.h) */
     char pc8[0x188 - 0xc8];
     Clips *clips;
     char p18c[0x198 - 0x18c];
@@ -91,7 +91,7 @@ void fn_80236728(Ctl *c)
         Actor *a = c->actor;
         if (a->anim == 0x1a) {
             fn_80237278(c);
-        } else if (a->xc4 == 0 && fn_802391d8(c)) {
+        } else if (a->char_type == 0 && fn_802391d8(c)) {
             fn_80237474(c);
         }
     }

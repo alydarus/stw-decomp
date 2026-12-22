@@ -9,6 +9,7 @@
  * way round. Plain getters are accepted in this module family (Rulings 2026-12-19), and Health has inline members
  * in the published 80035d04 (a method of the Health object on Xbox, 0xa09e0).
  */
+/* battle stats field names from include/include/battlestats_generated.h */
 #include "match/ctx.h"
 
 struct Bits {
@@ -19,7 +20,7 @@ struct BattleStats {
     char p0[0x5b];
     u8 max_muller_count;
     char p5c[0x79 - 0x5c];
-    Bits x79;
+    Bits flags_79;
 };
 
 struct Health {
@@ -103,7 +104,7 @@ extern "C" void fn_8012e348(Block *b, Character *foe)
         b->x4c += 1.0f;
     }
     fn_8012dc28(b);
-    if (b->owner->health.stats->x79.b04 && !b->owner->x235.b08) {
+    if (b->owner->health.stats->flags_79.b04 && !b->owner->x235.b08) {
         fn_8012f01c(b, foe);
     }
 }
