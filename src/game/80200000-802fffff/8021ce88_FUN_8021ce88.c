@@ -1,20 +1,25 @@
 /* FUN_8021ce88 @ 8021ce88 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) dtor loop */
 #include "match/ctx.h"
+#include "match/ptrpool.h"
+typedef struct Item_8021ce88 {
+    char p0[0x24];
+    int handle[3];    /* each checked with 80194268 (valid handle) before it is released */
+} Item_8021ce88;
 extern int sda13_m6a54;
 u8 fn_80194268(int, int);
-void fn_80193e28(int, int);
-void fn_80268d78(int);
-void fn_802c2f6c(int, int);
+void fn_80193e28(int, int *);
+void fn_80268d78(void *);           /* heap free */
+void fn_802c2f6c(void *, void *);   /* __destroy_new_array */
 void fn_8021d9b8(void);
-void fn_8021ce88(char *p) {
-    char *e; int i;
-    for (i = 0; i < *(int *)(p + 4); i++) {
-        e = ((char **)*(char **)(p + 0xc))[i];
-        if (fn_80194268(sda13_m6a54, *(int *)(e + 0x24)) != 0) fn_80193e28(sda13_m6a54, (int)(e + 36));
-        if (fn_80194268(sda13_m6a54, *(int *)(e + 0x28)) != 0) fn_80193e28(sda13_m6a54, (int)(e + 40));
-        if (fn_80194268(sda13_m6a54, *(int *)(e + 0x2c)) != 0) fn_80193e28(sda13_m6a54, (int)(e + 44));
+void fn_8021ce88(PtrPool *p) {
+    Item_8021ce88 *e; int i;
+    for (i = 0; i < p->count; i++) {
+        e = p->items[i];
+        if (fn_80194268(sda13_m6a54, e->handle[0]) != 0) fn_80193e28(sda13_m6a54, &e->handle[0]);
+        if (fn_80194268(sda13_m6a54, e->handle[1]) != 0) fn_80193e28(sda13_m6a54, &e->handle[1]);
+        if (fn_80194268(sda13_m6a54, e->handle[2]) != 0) fn_80193e28(sda13_m6a54, &e->handle[2]);
     }
-    *(int *)(p + 4) = 0;
-    if (*(u32 *)(p + 8) != 0) { fn_802c2f6c(*(u32 *)(p + 8), (int)fn_8021d9b8); *(int *)(p + 8) = 0; }
-    if (*(u32 *)(p + 0xc) != 0) { fn_80268d78(*(u32 *)(p + 0xc)); *(int *)(p + 0xc) = 0; }
+    p->count = 0;
+    if (p->blocks != NULL) { fn_802c2f6c(p->blocks, fn_8021d9b8); p->blocks = NULL; }
+    if (p->items != NULL) { fn_80268d78(p->items); p->items = NULL; }
 }

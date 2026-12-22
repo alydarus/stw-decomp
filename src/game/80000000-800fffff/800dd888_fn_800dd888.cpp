@@ -3,10 +3,10 @@
  * the defaults of +0x24/+0x28/+0x20; then by type: 1 copies the second vector to +0x10, sets new values and, with a
  * count, calls fn_80204340 (table D_803af484, entry 0x1c, player sda_m7708) and adds count/20 to +0x24; 0 and 2 set
  * +0x24 to count/25 with a floor of 3 (0 also calls fn_80204340); 3 copies the vector; 5 clears the top bit. Last, it
- * clears +0x1b0/+0x1b1 and, with a target, stores it with its id (+0x6) and +0x232 and hands it to push (inline on
+ * clears +0x1b0/+0x1b1 and, with a target, stores it with its id (+0x6) and +0x232 and hands it to fn_800ddf58 (inline on
  * Xbox, where the list sits at other offsets). Replaces the published version, which needed optimisation pragmas.
  * Grey decisions: the clamp uses the field directly (800ddae0/e4 store and reload it); the target is stored by an inline with its own null test (the DOL
- * branches twice on the same compare of the target, 800ddb24 and 800ddb2c). push is declared as in the catalogue
+ * branches twice on the same compare of the target, 800ddb24 and 800ddb2c). fn_800ddf58 is declared as in the catalogue
  * (object pointer, int) and gets the object and the stored target. The bitfield order is the Xbox one read MSB-first. */
 /* Review (GPT-6.2 Astra): 800ddae0/e4 store and reload the clamped field. 80204360 indexes the table, 80204474..a0 read the player position, and 800ddf6c/78 write the destination list and count.
  * Unset read: 80027434..3c initialize xyz at sp+0x18, and 80027484 passes it as b in case 1. 800dd994/998 copy b->w from sp+0x24 to object+0x1c. */
@@ -47,7 +47,7 @@ extern "C" {
 extern Tab D_803af484;
 extern Player *sda_m7708;
 void fn_80204340(Tab *t, int idx, Player *p);
-void push(O *p, int a);
+void fn_800ddf58(O *p, int a);
 }
 
 static inline void set_target(O *o, P *p) {
@@ -111,7 +111,7 @@ extern "C" void fn_800dd888(O *o, const V4 *a, P *p, int type, V4 *b, u16 n) {
     if (p) {
         set_target(o, p);
         o->x34 = o->x2c->x232;
-        push(o, (int)o->x2c);
+        fn_800ddf58(o, (int)o->x2c);
     } else {
         o->x2c = 0;
     }

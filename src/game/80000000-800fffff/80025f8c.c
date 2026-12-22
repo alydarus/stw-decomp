@@ -10,7 +10,7 @@ typedef struct E { char p[0xc4]; int xc4; char pc8[0xe0 - 0xc8];
 typedef struct S { u16 h0 : 6, h6 : 4, h10 : 6; char p2[2]; E *x4; char p8[0x3a - 8]; F8 f3a; } S;
 extern char D_803c6124[];
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern void fn_800a03f4(void *);
 extern void fn_8018a870(char *, E *);
 extern void fn_8018a99c(char *, E *);
@@ -28,7 +28,7 @@ static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
         e->x1a8 = e->x194 + 2;
         e->x1a4 = f2t(e->x1a8) - e->x1a0;
     }
-    fn_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->xe0, e->xe0);
 }
 /* the original reads byte 0x239 again for the clear (second lbz at 0x80025fb0), as 800ae048 does with 0x234:
    accessor with a const pointer */

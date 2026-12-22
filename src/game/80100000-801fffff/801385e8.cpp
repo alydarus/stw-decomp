@@ -1,5 +1,7 @@
 /* 801385e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801385e8 */
 //CPP
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 
 #include "match/ctx.h"
@@ -12,12 +14,12 @@ typedef struct { char p[0x64]; union { E e[8]; float t[8][5]; }; char p104[0x118
 typedef struct { char p[0x310]; S s; } T;
 typedef struct { char p[0x71]; u8 b71; } Y;
 typedef struct { char p[0x310]; Y *x310; char p314[0x445 - 0x314]; u8 b445; } C;
-typedef struct { char p[0x11c]; int x11c; } W;
+typedef struct { char p[0x11c]; int melee_flag; } W;
 typedef struct { char p[0x54]; V3 x54; char p60[0xc5 - 0x60]; u8 bc5; } X;
 typedef struct { char p[0x60]; int x60; char p64[4]; float x68; char p6c[4]; float x70; } D;
 typedef struct { u8 a : 1, st : 7; } F8;
 typedef struct {
-    char p[0x28]; W *x28; C *x2c; X *x30; D *x34; char p38[4]; T *x3c; char p40[0x54 - 0x40]; V3 x54; char p60[4]; int x64;
+    char p[0x28]; W *control; C *host; X *x30; D *x34; char p38[4]; T *x3c; char p40[0x54 - 0x40]; V3 x54; char p60[4]; int x64;
     char p68[8]; float x70; char p74[0x7d - 0x74]; u8 x7d; u8 x7e; u8 x7f; F8 f80;
 } O;
 extern "C" {
@@ -49,7 +51,7 @@ static inline float spd(u8 k) {
 extern "C" void fn_801385e8(O *o) {
     S *s = &o->x3c->s;
     if ((s->b118 == 1 && (o->x7d == o->x30->bc5 || (int)o->f80.st == 1)) || (int)o->f80.st == 8) {
-        fn_800a174c(s, o->x7d, o->x2c->b445, o->x2c);
+        fn_800a174c(s, o->x7d, o->host->b445, o->host);
         fn_801377d8(o);
     } else {
         unsigned int nv;
@@ -72,9 +74,9 @@ extern "C" void fn_801385e8(O *o) {
         else o->x34->x60 = 1;
         if (!chg && o->x7e != (u8)nv && o->x7e != o->x30->bc5) { chg = 1; nv = o->x30->bc5; }
         if (chg) o->x7e = nv;
-        b = o->x2c->b445;
+        b = o->host->b445;
         if (o->x7e != o->x7d) {
-            if (o->x28->x11c == 1) o->x7f = b;
+            if (o->control->melee_flag == 1) o->x7f = b;
             else if (b > 1) {
                 o->x7f = b + 3;
                 if ((int)o->x7f > 16) o->x7f = 16;
@@ -96,8 +98,8 @@ extern "C" void fn_801385e8(O *o) {
             m = a;
             if (a > c) m = c;
         }
-        if (o->x7f == 1) r = fn_800a174c(s, o->x7d, o->x7f, o->x2c);
-        else r = fn_800a174c(s, o->x7e, o->x7f, o->x2c);
+        if (o->x7f == 1) r = fn_800a174c(s, o->x7d, o->x7f, o->host);
+        else r = fn_800a174c(s, o->x7e, o->x7f, o->host);
         k = o->x7f;
         f = spd(k);
         lim = 0;
@@ -108,7 +110,7 @@ extern "C" void fn_801385e8(O *o) {
         if (m < r) r = m;
         if (t < r) { f = 0.0f; lim = 1; }
         if (b == 1) {
-            if (o->x28->x11c != 1) {
+            if (o->control->melee_flag != 1) {
                 float k7 = 0.7f;
                 o->x34->x70 = 2.0f;
                 r = r + k7;
@@ -124,7 +126,7 @@ extern "C" void fn_801385e8(O *o) {
                 o->x34->x70 = v;
             }
         } else if (lim && (int)k < 16) o->x34->x70 = 5.0f;
-        else if (o->x2c->x310->b71 > 10) o->x34->x70 = 3.0f;
+        else if (o->host->x310->b71 > 10) o->x34->x70 = 3.0f;
         else if (k < 3) o->x34->x70 = 2.0f;
         else if (k < 6) o->x34->x70 = 3.0f;
         else if ((int)k < 16) o->x34->x70 = 4.0f;

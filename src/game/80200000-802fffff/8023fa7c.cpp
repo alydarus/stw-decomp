@@ -15,7 +15,7 @@ struct V4 {
 };
 struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Ctl { F8 x0, x1; };
-struct E { char p0[0x24c]; Ctl x24c; };
+struct E { char p0[0x24c]; Ctl activity; };
 struct O { char p0[0x2c]; E *x2c; char p30[0x118 - 0x30]; u8 x118; char p119[0x12d - 0x119]; u8 x12d; u8 x12e; F8 x12f; };
 static char D_804481e8[0xcc];
 static float D_cc[4];
@@ -34,7 +34,7 @@ void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c);
 static inline void flags(Ctl &k) { k.x0.b1 = 1; k.x0.b4 = 1; k.x1.b3 = 1; }
 static inline void Copy(V4 *d, V4 *p) { d->x = p->x; d->y = p->y; d->z = p->z; d->w = p->w; }
 void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c) {
-    flags(o->x2c->x24c);
+    flags(o->x2c->activity);
     centre = *a;
     outPos = *b;
     outTarget = outPos;
@@ -47,5 +47,5 @@ void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c) {
     V4 v;
     Copy(&v, (V4 *)b);
     fn_80240370(o, &v, c, -8.0f);
-    fn_80020294(&o->x2c->x24c, &v);
+    fn_80020294(&o->x2c->activity, &v);
 }

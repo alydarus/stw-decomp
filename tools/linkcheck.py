@@ -22,7 +22,14 @@ How a symbol is resolved:
   address for all references = resolved; references that disagree with the majority are reported as "conflict".
 Results: ok / wrong (the name resolves to another address than the DOL uses; the DOL's function is suggested) /
 unresolved (no address can be given to the name, or the DOL field cannot be decoded alone) / conflict.
-Exit code 1 when anything is wrong."""
+Exit code 1 when anything is wrong.
+
+  --undef: also list every reference to a code address whose symbol NO compiled source defines as a global (it was
+  resolved only through functions.csv or the address in its name). verify.py and the checks above accept these, but a
+  real link (the PC port) fails on them. Typical case: a C file calls fn_8014904c while the callee's source is C++ and
+  defines it as __ct__4NameFv. Each line says what the target's own source defines instead (C++ name, other C name,
+  a file-local static, or nothing because the address is inside another function). With --undef the exit code is 1
+  also when such references exist."""
 import argparse, collections, csv, os, re, shlex, struct, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from elftools.elf.elffile import ELFFile
@@ -166,6 +173,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('addrs', nargs='*'); ap.add_argument('--file'); ap.add_argument('-j', type=int, default=3)
     ap.add_argument('--out'); ap.add_argument('--md')
+    ap.add_argument('--undef', action='store_true', help='report references to code symbols that no compiled source defines')
     a = ap.parse_args()
     allrows = [r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'functions.csv')))]
     idx = Index(allrows)
@@ -189,11 +197,13 @@ def main():
             if (i + 1) % 500 == 0: print('  %d/%d sources' % (i + 1, len(groups)), flush=True)
 
     # what the compiled objects define: a global function name -> DOL addresses; (source, name) -> address
-    gdef = collections.defaultdict(set); ldef = {}
+    gdef = collections.defaultdict(set); ldef = {}; sdef = collections.defaultdict(set); strong = collections.defaultdict(set)
     for src, ra, off, kind, name, ad, how, bind, fld, fn in refs:
         if how == 'def':
             ldef[(src, name)] = ad
             if bind != 'STB_LOCAL': gdef[name].add(ad)
+            else: sdef[ad].add(name)
+    compiled = {r[0] for r in refs}
     defat = {}                                       # DOL address -> the name the compiled source gives it
     for (src, name), ad in ldef.items(): defat.setdefault(ad, set()).add(name)
 
@@ -239,6 +249,19 @@ def main():
                 continue
             S = agreed[name]
         cands = S if isinstance(S, set) else {S}
+        trusted = True
+        if a.undef and how in ('functions.csv', 'name') and (kind == 'call' or (d is not None and any(x <= d < y for x, y in TEXT))):
+            tgt = (d - ad) & 0xFFFFFFFF if d is not None else (min(cands) if len(cands) == 1 else None)
+            trow = idx.start.get(tgt)
+            # a target whose source was not compiled in this run (address list / --file): trust its functions.csv symbol
+            trusted = trow is not None and trow['source'] not in compiled and name in (trow['symbol'], trow['name'])
+        if a.undef and how in ('functions.csv', 'name') and (kind == 'call' or (d is not None and any(x <= d < y for x, y in TEXT))) and not trusted:
+            g = sorted(n for n, v in gdef.items() if tgt in v) if tgt is not None else []
+            if g: why = ('C++ ' if any('__' in n.lstrip('_') for n in g) else 'C ') + '/'.join(g)
+            elif tgt in sdef: why = 'static ' + '/'.join(sorted(sdef[tgt]))
+            else: why = 'none (inside %s)' % idx.at(tgt) if tgt is not None else 'none'
+            res['undefined'] += 1; bykind['undefined']['cpp' if why.startswith('C++') else why.split()[0].lower()] += 1
+            lines.append(('undefined', ra, src, off, kind, name, ad, '%08x' % tgt if tgt is not None else '', '%08x' % d if d is not None else 'field %x' % fld, 'target defines: ' + why, how))
         if d is not None: good = (d - ad) & 0xFFFFFFFF in cands; exp = (d - ad) & 0xFFFFFFFF if good else min(cands)
         else:
             exp = min(cands) if len(cands) == 1 else None
@@ -253,17 +276,27 @@ def main():
         res[st] += 1; bykind[st][kind] += 1
         dol_at = ('/'.join(sorted(defat[d])) if d in defat else idx.at(d)) if d is not None else 'field %x' % fld
         lines.append((st, ra, src, off, kind, name, ad, ' '.join('%08x' % x for x in sorted(cands)), '%08x' % d if d is not None else 'field %x' % fld, 'DOL: ' + dol_at, how))
-    total = sum(v for k, v in res.items() if k not in ('relocs', 'ok', 'failed', 'local-data')) + res['ok'] + res['local-data']
+    total = sum(v for k, v in res.items() if k not in ('relocs', 'ok', 'failed', 'local-data', 'undefined')) + res['ok'] + res['local-data']
     summary = ['| item | count |', '|---|---|', '| functions checked | %d |' % len(funcs_checked),
                '| relocations checked (all, incl. same-object data) | %d |' % total,
                '| ok | %d |' % res['ok'], '| same-object data (left to constcheck) | %d |' % res['local-data'],
                '| wrong | %d |' % res['wrong'], '| conflict (data name, references disagree) | %d |' % res['conflict'],
                '| unresolved | %d |' % res['unresolved'], '| compile/placement failures | %d |' % res['failed']]
-    for st in ('wrong', 'conflict', 'unresolved'):
+    if a.undef:
+        # one global (not weak) name defined for different DOL addresses: a real link fails with a duplicate symbol
+        for name, defs in sorted(strong.items()):
+            if len({x[0] for x in defs}) > 1:
+                res['duplicate'] += 1
+                for ad, src in sorted(defs):
+                    lines.append(('duplicate', '%08x' % ad, src, 0, 'def', name, 0, '', '', 'defined for %d addresses' % len({x[0] for x in defs}), 'def'))
+        summary.append('| undefined code symbol (--undef; a real link fails) | %d |' % res['undefined'])
+        summary.append('| global name defined for several addresses (--undef) | %d |' % res['duplicate'])
+    for st in ('wrong', 'conflict', 'unresolved', 'undefined'):
         if bykind[st]: summary.append('| %s by kind | %s |' % (st, ', '.join('%s %d' % kv for kv in sorted(bykind[st].items()))))
     print('\n'.join(summary))
     lines.sort(key=lambda x: (x[0], x[1], x[3]))
     for x in lines:
+        if x[0] == 'undefined': print('UNDEF %s +%x %s %s -> %s, %s [%s]' % (x[1], x[3], x[4], x[5], x[7], x[9], x[2]))
         if x[0] == 'wrong': print('WRONG %s +%x %s %s%s: name -> %s (%s), DOL -> %s (%s) [%s]' % (x[1], x[3], x[4], x[5], '+%d' % x[6] if x[6] else '', x[7], x[10], x[8], x[9], x[2]))
     if a.out:
         with open(a.out, 'w', newline='') as fh:
@@ -272,7 +305,7 @@ def main():
             for x in lines: w.writerow(x[:3] + ('%x' % x[3],) + x[4:])
     if a.md:
         with open(a.md, 'w') as fh: fh.write('\n'.join(summary) + '\n')
-    sys.exit(1 if res['wrong'] else 0)
+    sys.exit(1 if res['wrong'] or (a.undef and (res['undefined'] or res['duplicate'])) else 0)
 
 
 if __name__ == '__main__': main()
