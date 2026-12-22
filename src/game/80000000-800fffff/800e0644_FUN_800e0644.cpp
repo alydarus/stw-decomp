@@ -7,14 +7,14 @@ typedef signed char s8;
 struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Light { char p0[0xc8]; Flags flags; char pc9[0x100 - 0xc9]; };
 struct Lights { Light light[17]; s8 next; };
-extern "C" void fn_800e122c(Light *);
+extern "C" void FUN_800e122c(Light *);
 /* tests the next light that needs it, one per call */
 extern "C" void fn_800e0644(Lights *l) {
     u8 done = 0;
     for (s8 i = 0; i < 17; i++) {
         Light *light = &l->light[l->next];
         if (light->flags.b0 && light->flags.b3) {
-            fn_800e122c(light);
+            FUN_800e122c(light);
             done = 1;
         }
         l->next++;

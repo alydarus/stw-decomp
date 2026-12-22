@@ -1,28 +1,25 @@
-/* 801a4dbc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a4dbc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   The object is set up by 0x801a4b94 (emitters, boxes, order) and 0x801a4938 (the pool at +0x1c: sprite pages, used bits, sprites).
-   +0x40: the started states that 0x801a54cc keeps (0x801a802c: positions and slots of the live particles). */
+/* 801a4dbc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a4dbc */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[0x2c]; char *position; void *slot; } E;
-typedef struct { int x0; u16 slot; u16 index; } PageRef;
+typedef struct { char p[0x2c]; char *x2c; void *x30; } E;
 typedef struct { int n; E *e; } G;
 typedef struct {
   char p0[0x10];
-  void *emitter;
-  char *box;
-  void *order;
+  void *x10;
+  char *x14;
+  void *x18;
   char p1c[0x28 - 0x1c];
-  int pages;
-  PageRef *page;
-  void *used_bits;
-  void *sprite;
+  int x28;
+  char *x2c;
+  void *x30;
+  void *x34;
   char p38[0x40 - 0x38];
-  int mid_flow_count;
-  G *mid_flow;
+  int x40;
+  G *x44;
 } O;
 extern char D_8038b774[];
-void fn_802c2f6c(void *, void *);
+void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
 void fn_801a5be0(void);
@@ -35,53 +32,53 @@ inline static void body(O *o, int z)
   E *e;
   int j;
   int i;
-  if (o->emitter)
+  if (o->x10)
   {
-    fn_802c2f6c(o->emitter, fn_801a5be0);
-    o->emitter = 0;
+    __destroy_new_array(o->x10, fn_801a5be0);
+    o->x10 = 0;
   }
-  if (o->box)
+  if (o->x14)
   {
-    del(o->box);
-    o->box = 0;
+    del(o->x14);
+    o->x14 = 0;
   }
-  if (o->order)
+  if (o->x18)
   {
-    fn_80268d78(o->order);
-    o->order = 0;
+    fn_80268d78(o->x18);
+    o->x18 = 0;
   }
-  for (i = z; i < o->pages; i++)
-    fn_800a9508(D_8038b774, o->page[i].slot);
-  if (o->page)
+  for (i = z; i < o->x28; i++)
+    fn_800a9508(D_8038b774, *((u16 *) ((o->x2c + (i * 8)) + 4)));
+  if (o->x2c)
   {
-    fn_802c2f6c(o->page, fn_80074914);
-    o->page = 0;
+    __destroy_new_array(o->x2c, fn_80074914);
+    o->x2c = 0;
   }
-  if (o->used_bits)
+  if (o->x30)
   {
-    fn_80268d78(o->used_bits);
-    o->used_bits = 0;
+    fn_80268d78(o->x30);
+    o->x30 = 0;
   }
-  if (o->sprite)
+  if (o->x34)
   {
-    fn_802c2f6c(o->sprite, fn_80074914);
-    o->sprite = 0;
+    __destroy_new_array(o->x34, fn_80074914);
+    o->x34 = 0;
   }
-  for (i = 0; i < o->mid_flow_count; i++)
+  for (i = 0; i < o->x40; i++)
   {
-    for (j = 0; j < o->mid_flow[i].n; j++)
+    for (j = 0; j < o->x44[i].n; j++)
     {
-      e = &o->mid_flow[i].e[j];
-      del(e->position);
-      fn_802c2f6c(e->slot, fn_801a7cf4);
+      e = &o->x44[i].e[j];
+      del(e->x2c);
+      __destroy_new_array(e->x30, fn_801a7cf4);
     }
-    o->mid_flow[i].n = 0;
-    del(o->mid_flow[i].e);
-    o->mid_flow[i].e = 0;
+    o->x44[i].n = 0;
+    del(o->x44[i].e);
+    o->x44[i].e = 0;
   }
-  fn_802c2f6c(o->mid_flow, fn_801a7cb8);
-  o->mid_flow = 0;
-  o->mid_flow_count = 0;
+  __destroy_new_array(o->x44, fn_801a7cb8);
+  o->x44 = 0;
+  o->x40 = 0;
 }
 
 void fn_801a4dbc(O *o)

@@ -9,6 +9,7 @@
    - best_i is declared before i (DOL keeps best_i in r31, the counter in r30).
    Constants checked in the DOL: 0.0f r2-0x5dc0, 1.0f r2-0x5db8; 0.5/3.0/0.0 r2-0x5db0/-0x5da8/-0x5da0 are the
    MSL sqrtf inline. fabsf_ptr is 80012ad0. */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
@@ -46,8 +47,8 @@ struct Rig {
 
 struct Model {
     u8 x0[0x188];
-    Rig *x188;
-    Mtx44 *x18c;
+    Rig *skeleton;
+    Mtx44 *bone_matrices;
     u8 x190[0x254 - 0x190];
     int x254;
 };
@@ -72,12 +73,12 @@ f32 fabsf_ptr(f32 *v);
 static inline Mtx44 *pose_of(Model *o)
 {
     u8 k;
-    if (o->x188 == 0)
+    if (o->skeleton == 0)
         return &D_803a89d0;
-    k = o->x188->x62a;
-    if (k >= o->x188->x4)
-        k = o->x188->x624;
-    return &o->x18c[k];
+    k = o->skeleton->x62a;
+    if (k >= o->skeleton->x4)
+        k = o->skeleton->x624;
+    return &o->bone_matrices[k];
 }
 
 static inline f32 facing(Model *o)

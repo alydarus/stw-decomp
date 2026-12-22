@@ -1,13 +1,10 @@
-/* 801a89a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a89a8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   The member names of the particle system are the keywords of the particle files, read into the same offsets by 0x8009d200 (EMITTER) and
-   0x8009d79c (PARTICLE, which starts at +0x78). 0x80066cd0 loads the systems with 0x8009cc08 and passes the list on through 0x80192a3c.
-   uv: 0x8019a8f8 writes the cell of the picture, the four texel bytes that 0x80220e98 draws. texture_slot: 0x80220e98 loads a GX texture with this number, after 0x800a94d8 has put it into the sprite page (+0x190). */
+/* 801a89a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a89a8 */
 //CPP
 #include "match/ctx.h"
 
 /* Fills the samples of one clip of a sampled particle effect: one run of samples per particle, with its motion, size,
-   colour, picture and the box that holds it all. Names not listed above are guesses.
-   Xbox twin 0x55350: p.y_size.justification read once per particle (0x55513); Take adds n to +4, reads it back and subtracts n
+   colour, picture and the box that holds it all. Names are guesses.
+   Xbox twin 0x55350: p.x148 read once per particle (0x55513); Take adds n to +4, reads it back and subtracts n
    (0x554d0..0x554de); move = speed * (1/60), loss = move * drag, speed -= loss, pos += move - loss (0x55ee5..0x55f46);
    position stored as pos - old, then old = pos (0x56239); the box is widened axis by axis (0x56c22 on).
    The table's set(n) is that of the matched caller 801aa1e0. operator* with a const reference as in matched 801f4210.
@@ -16,8 +13,7 @@
 typedef unsigned short u16;
 /* one row of random numbers for a particle, made by fn_801a855c */
 struct Picks {
-    int start_air_resist, end_air_resist, start_density, end_density, start_rgb, end_rgb, start_alpha, end_alpha,
-        start_x_size, end_x_size, start_y_size, end_y_size, start_rotation_speed, end_rotation_speed, rotation, velocity;
+    int x0, x4, x8, xc, x10, x14, x18, x1c, x20, x24, x28, x2c, x30, x34, x38, x3c;
 };
 extern "C" void fn_80268d78(void *);
 inline void operator delete[](void *p) { fn_80268d78(p); }
@@ -51,16 +47,16 @@ struct Colour { u8 r, g, b, a; };
 struct Sample {
     float x, y, z;
     u32 size;
-    u32 uv;
+    u32 x10;
     Colour colour;
     u8 angle;
-    u8 air_resist;
+    u8 x19;
     char p1a[6];
 };
-struct Texture { char p0[0x14]; u16 texture_slot; char p16[6]; };
+struct Texture { char p0[0x14]; u16 x14; char p16[6]; };
 struct Clip {
     char p0[0x32];
-    u16 texture_slot;
+    u16 x32;
     char p34[0x10];
 };
 struct SampledEffect {
@@ -74,54 +70,39 @@ struct SampledEffect {
     Texture *texture;
     u16 Take(u16 n) { samples += n; return samples - n; }
 };
-struct Lifetime { float min, max; };
-struct Rotation {
-    u8 min_start, max_start;
-    float min_start_speed, max_start_speed, min_end_speed, max_end_speed;
-    float begin, finish;
-    u8 both_signs;
-};
-struct Density { float min_start, max_start, min_end, max_end, begin, finish; };
-struct Rgb {
-    u8 min_start[3], max_start[3], min_end[3], max_end[3];
-    float begin, finish;
-};
-struct Alpha {
-    u8 min_start, max_start, min_end, max_end;
-    float begin, finish;
-    float fadein_time;
-};
-struct Size {
-    u16 min_start, max_start, min_end, max_end;
-    float begin, finish;
-    int justification;
-};
-struct AirResist {
-    u8 min_start, max_start, min_end, max_end;
-    float begin, finish;
-};
-/* a particle system; the PARTICLE block starts at +0x78 */
 struct Recipe {
     char p0[0x7e];
     u16 texture;
     float rate;
     int firstFrame, lastFrame;
-    int play;    /* 1 animnormal, 2 animrandom, 3 animpingpong */
-    int min_frame, max_frame;
+    int play;
+    int frameLow, frameHigh;
     char p98[0xa0 - 0x98];
-    Lifetime lifetime;
-    Rotation rotation;
-    Vec4 min_velocity, max_velocity;
-    Density density;
-    Rgb rgb;
-    Alpha alpha;
-    Size x_size, y_size;
-    AirResist air_resist;
+    float lifeLow, lifeHigh;
+    u8 angleLow, angleHigh;
+    char paa[2];
+    float xac, xb0, xb4, xb8, xbc, xc0;
+    u8 xc4;
+    char pc5[3];
+    Vec4 speedLow, speedHigh;
+    float xe8, xec, xf0, xf4, xf8, xfc;
+    u8 x100, x101, x102, x103, x104, x105, x106, x107, x108, x109, x10a, x10b;
+    float x10c, x110;
+    u8 x114, x115, x116, x117;
+    float x118, x11c, x120;
+    u16 x124, x126, x128, x12a;
+    float x12c, x130;
+    char p134[4];
+    u16 x138, x13a, x13c, x13e;
+    float x140, x144;
+    int x148;
+    u8 x14c, x14d, x14e, x14f;
+    float x150, x154;
 };
 extern "C" {
 extern int sda_m6630;
 float fn_80012ad0(const float &);
-double fn_802d187c(double);
+double floor(double);
 int fn_80206140(int *, int, int);
 void fn_8019a8f8(Texture *, int, u32 *);
 PickTable fn_801a855c(SampledEffect *, const Recipe &, u16);
@@ -151,13 +132,13 @@ static inline u16 PickShort(const u16 &low, const u16 &high, int pick, u16 count
 static inline u16 SizeAt(u16 from, u16 to, float t, float start, float end) {
     return To<u16>(fn_801aafbc(from, to, t, start, end));
 }
-static inline int Floor(float v) { return To<int>(fn_802d187c(v)); }
+static inline int Floor(float v) { return To<int>(floor(v)); }
 void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
     PickTable table = fn_801a855c(e, p, count);
-    float lifeLow = p.lifetime.min;
-    float lifeHigh = p.lifetime.max;
+    float lifeLow = p.lifeLow;
+    float lifeHigh = p.lifeHigh;
     Texture *texture = &e->texture[p.texture];
-    float fadeIn = p.alpha.fadein_time;
+    float fadeIn = p.x120;
     float minX = 3.4028235e38f, minY = 3.4028235e38f, minZ = 3.4028235e38f;
     float maxX = -3.4028235e38f, maxY = -3.4028235e38f, maxZ = -3.4028235e38f;
     float maxWidth = -3.4028235e38f, maxHeight = -3.4028235e38f;
@@ -171,57 +152,57 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
         float t = 0.0f;
         Vec4 pos(0.0f, 0.0f, 0.0f);
         Vec4 old(0.0f, 0.0f, 0.0f);
-        int kind = p.y_size.justification;
-        Vec4 gain = (p.max_velocity - p.min_velocity) * (1.0f / (float)count) * (float)table.item[i].velocity;
-        Vec4 speed = p.min_velocity + gain;
-        float angle = ((float)p.rotation.max_start - (float)p.rotation.min_start) / (float)count * (float)table.item[i].rotation + (float)p.rotation.min_start;
+        int kind = p.x148;
+        Vec4 gain = (p.speedHigh - p.speedLow) * (1.0f / (float)count) * (float)table.item[i].x3c;
+        Vec4 speed = p.speedLow + gain;
+        float angle = ((float)p.angleHigh - (float)p.angleLow) / (float)count * (float)table.item[i].x38 + (float)p.angleLow;
         u16 oldHeight = 0;
         Colour from = { 0 };
-        from.r = Pick(p.rgb.min_start[0], p.rgb.max_start[0], table.item[i].start_rgb, count);
-        from.g = Pick(p.rgb.min_start[1], p.rgb.max_start[1], table.item[i].start_rgb, count);
-        from.b = Pick(p.rgb.min_start[2], p.rgb.max_start[2], table.item[i].start_rgb, count);
-        from.a = Pick(p.alpha.min_start, p.alpha.max_start, table.item[i].start_alpha, count);
+        from.r = Pick(p.x100, p.x103, table.item[i].x10, count);
+        from.g = Pick(p.x101, p.x104, table.item[i].x10, count);
+        from.b = Pick(p.x102, p.x105, table.item[i].x10, count);
+        from.a = Pick(p.x114, p.x115, table.item[i].x18, count);
         Colour to = { 0 };
-        to.r = Pick(p.rgb.min_end[0], p.rgb.max_end[0], table.item[i].end_rgb, count);
-        to.g = Pick(p.rgb.min_end[1], p.rgb.max_end[1], table.item[i].end_rgb, count);
-        to.b = Pick(p.rgb.min_end[2], p.rgb.max_end[2], table.item[i].end_rgb, count);
-        to.a = Pick(p.alpha.min_end, p.alpha.max_end, table.item[i].end_alpha, count);
+        to.r = Pick(p.x106, p.x109, table.item[i].x14, count);
+        to.g = Pick(p.x107, p.x10a, table.item[i].x14, count);
+        to.b = Pick(p.x108, p.x10b, table.item[i].x14, count);
+        to.a = Pick(p.x116, p.x117, table.item[i].x1c, count);
         float time = 0.0f;
         int frame = 0;
         bool playing = p.play != 0;
         bool back = false;
         if (p.play == 2) frame = fn_80206140(&sda_m6630, p.firstFrame, p.lastFrame);
-        int still = p.min_frame;
-        if (p.min_frame != p.max_frame) still = fn_80206140(&sda_m6630, p.min_frame, p.max_frame);
-        float dragFrom = (float)(p.air_resist.max_start - p.air_resist.min_start) / (float)count * (float)table.item[i].start_air_resist + (float)p.air_resist.min_start;
-        float dragTo = (float)(p.air_resist.max_end - p.air_resist.min_end) / (float)count * (float)table.item[i].end_air_resist + (float)p.air_resist.min_end;
-        float weightFrom = (p.density.max_start - p.density.min_start) / (float)count * (float)table.item[i].start_density + p.density.min_start;
-        float weightTo = (p.density.max_end - p.density.min_end) / (float)count * (float)table.item[i].end_density + p.density.min_end;
-        float turnFrom = (p.rotation.max_start_speed - p.rotation.min_start_speed) / (float)count * (float)table.item[i].start_rotation_speed + p.rotation.min_start_speed;
-        float turnTo = (p.rotation.max_end_speed - p.rotation.min_end_speed) / (float)count * (float)table.item[i].end_rotation_speed + p.rotation.min_end_speed;
-        if (p.rotation.both_signs && (i & 1)) {
+        int still = p.frameLow;
+        if (p.frameLow != p.frameHigh) still = fn_80206140(&sda_m6630, p.frameLow, p.frameHigh);
+        float dragFrom = (float)(p.x14d - p.x14c) / (float)count * (float)table.item[i].x0 + (float)p.x14c;
+        float dragTo = (float)(p.x14f - p.x14e) / (float)count * (float)table.item[i].x4 + (float)p.x14e;
+        float weightFrom = (p.xec - p.xe8) / (float)count * (float)table.item[i].x8 + p.xe8;
+        float weightTo = (p.xf4 - p.xf0) / (float)count * (float)table.item[i].xc + p.xf0;
+        float turnFrom = (p.xb0 - p.xac) / (float)count * (float)table.item[i].x30 + p.xac;
+        float turnTo = (p.xb8 - p.xb4) / (float)count * (float)table.item[i].x34 + p.xb4;
+        if (p.xc4 && (i & 1)) {
             turnFrom = -turnFrom;
             turnTo = -turnTo;
         }
-        u16 widthFrom = PickShort(p.x_size.min_start, p.x_size.max_start, table.item[i].start_x_size, count);
-        u16 widthTo = PickShort(p.x_size.min_end, p.x_size.max_end, table.item[i].end_x_size, count);
-        u16 heightFrom = PickShort(p.y_size.min_start, p.y_size.max_start, table.item[i].start_y_size, count);
-        u16 heightTo = PickShort(p.y_size.min_end, p.y_size.max_end, table.item[i].end_y_size, count);
+        u16 widthFrom = PickShort(p.x124, p.x126, table.item[i].x20, count);
+        u16 widthTo = PickShort(p.x128, p.x12a, table.item[i].x24, count);
+        u16 heightFrom = PickShort(p.x138, p.x13a, table.item[i].x28, count);
+        u16 heightTo = PickShort(p.x13c, p.x13e, table.item[i].x2c, count);
         for (int j = 0; j < frames; j++) {
             Sample *s = sample++;
             float dt = 0.016666668f;
-            float ramp = fn_801ab06c(dragFrom, dragTo, t, p.air_resist.begin, p.air_resist.finish);
-            float weight = fn_801ab06c(weightFrom, weightTo, t, p.density.begin, p.density.finish);
+            float ramp = fn_801ab06c(dragFrom, dragTo, t, p.x150, p.x154);
+            float weight = fn_801ab06c(weightFrom, weightTo, t, p.xf8, p.xfc);
             fall += dt * (0.16366667f * (0.0001f * (10000.0f - weight)));
             speed.y += fall;
             Vec4 move = speed * dt;
             Vec4 loss = move * (0.003921569f * (255.0f - ramp));
             speed -= loss;
             pos += move - loss;
-            angle += fn_801ab06c(turnFrom, turnTo, t, p.rotation.begin, p.rotation.finish);
+            angle += fn_801ab06c(turnFrom, turnTo, t, p.xbc, p.xc0);
             s->angle = To<u8>(angle);
-            u16 width = SizeAt(widthFrom, widthTo, t, p.x_size.begin, p.x_size.finish);
-            u16 height = SizeAt(heightFrom, heightTo, t, p.y_size.begin, p.y_size.finish);
+            u16 width = SizeAt(widthFrom, widthTo, t, p.x12c, p.x130);
+            u16 height = SizeAt(heightFrom, heightTo, t, p.x140, p.x144);
             float shift = 0.0f;
             if (kind == 1) shift = 0.005f * ((float)height - (float)oldHeight);
             else if (kind == 2) shift = -(0.005f * ((float)height - (float)oldHeight));
@@ -237,7 +218,7 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
             s->size &= 0xffff0000;
             s->size |= height;
             if (!playing) {
-                fn_8019a8f8(texture, still, &s->uv);
+                fn_8019a8f8(texture, still, &s->x10);
             } else {
                 switch (p.play) {
                 case 1: {  /* round and round */
@@ -248,14 +229,14 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
                         time += (float)p.firstFrame - (float)now;
                         now = To<int>(time);
                     }
-                    fn_8019a8f8(texture, now, &s->uv);
+                    fn_8019a8f8(texture, now, &s->x10);
                     break;
                 }
                 case 2: {  /* any frame */
                     int now = To<int>(time);
                     time += dt * p.rate;
                     if (now != To<int>(time)) frame = fn_80206140(&sda_m6630, p.firstFrame, p.lastFrame);
-                    fn_8019a8f8(texture, frame, &s->uv);
+                    fn_8019a8f8(texture, frame, &s->x10);
                     break;
                 }
                 case 3: {  /* there and back */
@@ -278,16 +259,16 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
                             back = !back;
                         }
                     }
-                    fn_8019a8f8(texture, now, &s->uv);
+                    fn_8019a8f8(texture, now, &s->x10);
                     break;
                 }
                 }
             }
-            s->colour.r = To<u8>(fn_801aaf0c(from.r, to.r, t, p.rgb.begin, p.rgb.finish));
-            s->colour.g = To<u8>(fn_801aaf0c(from.g, to.g, t, p.rgb.begin, p.rgb.finish));
-            s->colour.b = To<u8>(fn_801aaf0c(from.b, to.b, t, p.rgb.begin, p.rgb.finish));
-            s->air_resist = To<u8>(fn_801ab06c(dragFrom, dragTo, t, p.air_resist.begin, p.air_resist.finish));
-            if (t > fadeIn) s->colour.a = To<u8>(fn_801aaf0c(from.a, to.a, t, p.alpha.begin, p.alpha.finish));
+            s->colour.r = To<u8>(fn_801aaf0c(from.r, to.r, t, p.x10c, p.x110));
+            s->colour.g = To<u8>(fn_801aaf0c(from.g, to.g, t, p.x10c, p.x110));
+            s->colour.b = To<u8>(fn_801aaf0c(from.b, to.b, t, p.x10c, p.x110));
+            s->x19 = To<u8>(fn_801ab06c(dragFrom, dragTo, t, p.x150, p.x154));
+            if (t > fadeIn) s->colour.a = To<u8>(fn_801aaf0c(from.a, to.a, t, p.x118, p.x11c));
             else s->colour.a = s->colour.a = To<u8>(fn_801aaf0c(0, from.a, t, 0.0f, fadeIn)); /* the DOL stores it twice: stb at words 1224, 1225 */
             if ((float)width > maxWidth) maxWidth = (float)width;
             if ((float)height > maxHeight) maxHeight = (float)height;
@@ -311,6 +292,6 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
         e->clips++;
     }
     Clip &clip = e->clip[n];
-    clip.texture_slot = texture->texture_slot;
+    clip.x32 = texture->x14;
     table.set(0);
 }

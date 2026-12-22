@@ -1,6 +1,7 @@
 /* FUN_8017163c @ 8017163c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8017163c(char *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+typedef struct Pair { s32 a; s32 b; } Pair;
+void fn_8017163c(Pair *p) {
+    p->a = 0;
+    p->b = 0;
 }

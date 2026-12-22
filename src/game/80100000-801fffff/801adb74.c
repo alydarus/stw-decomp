@@ -1,34 +1,32 @@
-/* 801adb74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801adb74; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   The constants of the shared header, as in 0x801a4800 (a 4x4 matrix, identity with m[3][1] = -2000), and the six progress records. */
+/* 801adb74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801adb74 */
 #include "match/ctx.h"
-extern char D_801ADAFC[];
-typedef struct Mtx44 { f32 m[4][4]; } Mtx44;
-extern Mtx44 D_803C7548;
+extern char fn_801adafc[];
+extern char D_803C7548[];
 extern char D_803C7588[];
 extern s16 sda13_m69b4;
 extern s16 sda13_m69b8;
-int fn_802c3060(int, int, int, int, int);
+int __construct_array(int, int, int, int, int);
 int fn_801adb74(void) {
     int c0;
     sda13_m69b8 = 32767;
     sda13_m69b4 = 16384;
-    D_803C7548.m[0][0] = 1.0f;
-    D_803C7548.m[0][1] = 0.0f;
-    D_803C7548.m[0][2] = 0.0f;
-    D_803C7548.m[0][3] = 0.0f;
-    D_803C7548.m[1][0] = 0.0f;
-    D_803C7548.m[1][1] = 1.0f;
-    D_803C7548.m[1][2] = 0.0f;
-    D_803C7548.m[1][3] = 0.0f;
-    D_803C7548.m[2][0] = 0.0f;
-    D_803C7548.m[2][1] = 0.0f;
-    D_803C7548.m[2][2] = 1.0f;
-    D_803C7548.m[2][3] = 0.0f;
-    D_803C7548.m[3][0] = 0.0f;
-    D_803C7548.m[3][1] = -2000.0f;
-    D_803C7548.m[3][2] = 0.0f;
-    D_803C7548.m[3][3] = 1.0f;
-    c0 = fn_802c3060(((int)D_803C7588), ((int)D_801ADAFC), 0, 32, 6);
+    (*(f32 *)D_803C7548) = (1.0f);
+    (*(f32 *)(D_803C7548 + 4)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 8)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 12)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 16)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 20)) = (1.0f);
+    (*(f32 *)(D_803C7548 + 24)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 28)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 32)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 36)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 40)) = (1.0f);
+    (*(f32 *)(D_803C7548 + 44)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 48)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 52)) = (-2000.0f);
+    (*(f32 *)(D_803C7548 + 56)) = (0.0f);
+    (*(f32 *)(D_803C7548 + 60)) = (1.0f);
+    c0 = __construct_array(((int)D_803C7588), ((int)fn_801adafc), 0, 32, 6);
     return c0;
 }
 

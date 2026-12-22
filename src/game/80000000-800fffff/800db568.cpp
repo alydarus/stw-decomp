@@ -64,8 +64,8 @@ void fn_800bdde0(void *);
 void fn_80043c9c(PL *, int);
 void fn_8015ab28(void);
 char *fn_80076740(TX *, int, int);
-void fn_802c9f14(char *, const char *, ...);
-int fn_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
+void sprintf(char *, const char *, ...);
+int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 u8 fn_800f1cf8(int);
 u8 fn_800dc514(u8 *, u8 *);
 void fn_80159668(int, f32);
@@ -170,58 +170,58 @@ extern "C" void fn_800db568(O *o) {
             case 1:
                 fn_8015ab28();
                 if (sda_m74e0) {
-                    fn_802c9f14(b1, fn_80076740(&D_80361bf8, 0xc, 0));
-                    o->x88 = fn_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                    sprintf(b1, fn_80076740(&D_80361bf8, 0xc, 0));
+                    o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
                     if (sda_m7010 == 3) {
                         PS *ps = sda_m7708->xbc;
                         u8 c = fn_800f1cf8(ps->x100 + ps->x104);
                         sda_m70e3 = c;
-                        if (c) fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x12, 0));
-                        else fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                        if (c) sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
+                        else sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
                     } else {
                         u8 tmp;
                         u8 *sv = &D_803a7ed0.x18;
                         tmp = sda_m7508;
                         *sv = fn_800dc514(&tmp, sv);
-                        fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x12, 0));
+                        sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
                     }
                     D_803a7b14.x1c = 999;
                 } else {
-                    fn_802c9f14(b1, "To be continued...");
-                    o->x88 = fn_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
-                    fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    sprintf(b1, "To be continued...");
+                    o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                    sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
                 }
                 pos.y = 179.0f;
-                o->x8c = fn_80077eb8(D_80361bf8.xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                o->x8c = FUN_80077eb8(D_80361bf8.xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
                 pos.y = 268.0f;
                 break;
             case 2: {
                 TX *tx;
                 fn_8015ab28();
-                fn_802c9f14(b1, fn_80076740(&D_80361bf8, 0xd, 0));
+                sprintf(b1, fn_80076740(&D_80361bf8, 0xd, 0));
                 tx = &D_80361bf8;
-                o->x88 = fn_80077eb8(tx->xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
-                fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                o->x88 = FUN_80077eb8(tx->xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
                 pos.y = 179.0f;
-                o->x8c = fn_80077eb8(tx->xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                o->x8c = FUN_80077eb8(tx->xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
                 pos.y = 268.0f;
                 fn_80043c9c(sda_m7708, 1);
                 break;
             }
             case 3:
                 if (sda_m7508 != 0xe || sda_m6030 == 0 || sda_m6030->x18 < 0x50)
-                    fn_802c9f14(b1, fn_80076740(&D_80361bf8, 9, 0));
+                    sprintf(b1, fn_80076740(&D_80361bf8, 9, 0));
                 else
-                    fn_802c9f14(b1, fn_80076740(&D_80361bf8, 0xa, 0));
-                o->x88 = fn_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                    sprintf(b1, fn_80076740(&D_80361bf8, 0xa, 0));
+                o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
                 if (sda_m7010 == 3) {
                     PS *ps = sda_m7708->xbc;
                     u8 c = fn_800f1cf8(ps->x100 + ps->x104);
                     sda_m70e3 = c;
-                    if (c) fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x12, 0));
-                    else fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    if (c) sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
+                    else sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
                 } else {
-                    fn_802c9f14(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
                 }
                 pos.y = 224.0f;
                 break;
@@ -241,16 +241,16 @@ extern "C" void fn_800db568(O *o) {
                 if (sda_m6ffc) pos.y -= 40.0f;
                 else pos.y -= 30.0f;
                 ps = sda_m7708->xbc;
-                fn_802c9f14(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5f, 0), ps->x100 + ps->x104);
+                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5f, 0), ps->x100 + ps->x104);
                 if (sda_m70e3) {
                     C4 c2;
                     C4 t;
                     c2 = sda2_m66e0;
                     t = fe->x3ee0;
                     c2.c.a = t.c.a;
-                    o->x9c = fn_80077eb8(D_80361bf8.xc, b3, &pos, &sz, &c2, 0, 2, 16.0f, 0.0f);
+                    o->x9c = FUN_80077eb8(D_80361bf8.xc, b3, &pos, &sz, &c2, 0, 2, 16.0f, 0.0f);
                 } else {
-                    o->x9c = fn_80077eb8(D_80361bf8.xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                    o->x9c = FUN_80077eb8(D_80361bf8.xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
                 }
                 pos.y += 20.0f;
             } else if (sda_m6ffc) {
@@ -263,27 +263,27 @@ extern "C" void fn_800db568(O *o) {
                 int n = sda_m7708->xbc->xd0;
                 f32 t;
                 u32 m, s;
-                fn_802c9f14(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5e, 0), n);
+                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5e, 0), n);
                 tx = &D_80361bf8;
-                o->x94 = fn_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                o->x94 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
                 t = fn_800589e4(&sda_m7708->xbc->xd0);
                 m = (u32)(t / 60.0f);
                 s = (u32)(t - (f32)(m * 60));
                 if (m > 99) m = 99;
                 pos.y += 20.0f;
-                fn_802c9f14(b3, "%s: %.2d:%.2d", fn_80076740(&D_80361bf8, 0x60, 0), m, s);
-                o->x98 = fn_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                sprintf(b3, "%s: %.2d:%.2d", fn_80076740(&D_80361bf8, 0x60, 0), m, s);
+                o->x98 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
                 if (sda_m6ffc) {
                     u8 k;
                     pos.y += 20.0f;
                     k = fn_800570e8(sda_m7708->xbc);
-                    fn_802c9f14(b3, "%s: %d/%d", fn_80076740(&D_80361bf8, 0x61, 0), k, sda_m6ffc);
-                    o->xa0 = fn_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                    sprintf(b3, "%s: %d/%d", fn_80076740(&D_80361bf8, 0x61, 0), k, sda_m6ffc);
+                    o->xa0 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
                 }
                 pos.x = 16.0f;
                 pos.y = 358.0f;
                 pos.z = 0.0f;
-                o->x90 = fn_80077eb8(tx->xc, b2, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                o->x90 = FUN_80077eb8(tx->xc, b2, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
             }
             g->x98->x4++;
             sda_m7068[1] = 1;

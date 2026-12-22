@@ -1,8 +1,8 @@
 /* fn_8018da04 @ 8018da04  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    8018da24 and 8018dae8 test two flags of the same activity byte. Xbox 000b738d/73f2 repeats the two tests.
    arm updates three activity flags at 8018dac0/cc/d8. Xbox 000b73e0 sets the three corresponding bits together.
-   FUN_8001fbcc reads the owner at +0x80 and forwards the last argument to 80027518, which calls its slot +0xb0 at 800275b4..c0.
-   FUN_8018ecec changes cue+0xb0. 8018db40 loads 0.15f from 8047cd30. */
+   fn_8001fbcc reads the owner at +0x80 and forwards the last argument to 80027518, which calls its slot +0xb0 at 800275b4..c0.
+   fn_8018ecec changes cue+0xb0. 8018db40 loads 0.15f from 8047cd30. */
 #include "match/ctx.h"
 
 struct Bits8 {
@@ -90,9 +90,9 @@ extern "C" {
 extern u32 D_8038ca98[];
 extern int sda_m6630;
 extern Character *sda_m7708;
-f32 Rng_float(int *rng);
-void FUN_8001fbcc(Activity *a, Character *target, Target *other);
-void FUN_8018ecec(Cue *q);
+f32 fn_80206100(int *rng);
+void fn_8001fbcc(Activity *a, Character *target, Target *other);
+void fn_8018ecec(Cue *q);
 }
 
 static inline bool allied(int a, int b)
@@ -136,16 +136,16 @@ extern "C" void fn_8018da04(Ctl *c)
     arm(c);
     if (busy(c->x28->xfc)) {
         Character *pl = sda_m7708;
-        if (allied(c->x2c->x232, pl->x232) || Rng_float(&sda_m6630) < 0.15f)
-            FUN_8001fbcc(&c->x2c->activity, c->xf8, sda_m7708->xc8);
+        if (allied(c->x2c->x232, pl->x232) || fn_80206100(&sda_m6630) < 0.15f)
+            fn_8001fbcc(&c->x2c->activity, c->xf8, sda_m7708->xc8);
         else if (sda_m7708->x598)
-            FUN_8001fbcc(&c->x2c->activity, c->xf8, sda_m7708->member(sda_m7708->x598 - 1)->xc8);
+            fn_8001fbcc(&c->x2c->activity, c->xf8, sda_m7708->member(sda_m7708->x598 - 1)->xc8);
         else
-            FUN_8001fbcc(&c->x2c->activity, c->xf8, 0);
+            fn_8001fbcc(&c->x2c->activity, c->xf8, 0);
         c->x119 = 0;
         c->x11a = 0;
         if (c->x2c->xc4 == 9 && c->xf8 == sda_m7708)
-            FUN_8018ecec(&c->x44);
+            fn_8018ecec(&c->x44);
         c->x100 = c->xf8;
         c->x44.x18 = c->xf8;
         c->x117++;

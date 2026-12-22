@@ -17,12 +17,12 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void fn_800473c8(Character *);
+extern "C" void FUN_800473c8(Character *);
 struct Kind_8031B6B0 : CharacterKind {
     char p54[0x654];
     Character *character;    /* only one at a time */
     void UpdateAll();    /* vtable slot +0x60 */
 };
 void Kind_8031B6B0::UpdateAll() {
-    if (character) fn_800473c8(character);
+    if (character) FUN_800473c8(character);
 }

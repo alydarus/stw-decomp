@@ -1,6 +1,6 @@
 /* fn_8008a068 @ 8008a068  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * GC 8008a0ac..c0 forwards r6 intact, the sign-extended field in r7 and a budget pointer in r8. GC 8008a4f0/f4 sign-extends the indices and 8008a634 takes the low byte of r9.
- * GC 80089e60 extends the incoming node index; 8008a1d8 narrows it for find_or_call2. GC 8008a60c also reads position.w. The two resolvers read receiver+0x90/+0x8c at 8008b254/8008b300.
+ * GC 80089e60 extends the incoming node index; 8008a1d8 narrows it for fn_8008afe8. GC 8008a60c also reads position.w. The two resolvers read receiver+0x90/+0x8c at 8008b254/8008b300.
  * GC 800854fc..8008557c writes up to 23 nodes and two ends following the reset at 80084cac. GC 80084d38..74 writes the next vector at +0x40.
  * GC 8008a190..1b0 copies four floats individually. GC 8008a230..24c keeps the old list index and reloads the node after the count store; Xbox 0xfff65..73 also retains the old index.
  */
@@ -13,8 +13,8 @@ extern "C" {
 extern V4 D_80385ad4;
 extern u8 D_80478926;
 u8 fn_8008a494(O *o, const V4 *b, const V4 *c, int s1, s16 s2, int *x, u8 y, f32 f);
-int find_or_call(O *o, const V4 *b, const V4 *c, int *d, f32 x);
-int find_or_call2(O *o, const V4 *b, const V4 *c, int *d, s16 e, f32 x);
+int fn_8008ad94(O *o, const V4 *b, const V4 *c, int *d, f32 x);
+int fn_8008afe8(O *o, const V4 *b, const V4 *c, int *d, s16 e, f32 x);
 void FUN_8008ad54(O *o, int f);
 }
 extern "C" u8 fn_8008a068(O *o, int *a, const V4 *b, int c, f32 f) {
@@ -26,7 +26,7 @@ extern "C" u8 fn_8008a068(O *o, int *a, const V4 *b, int c, f32 f) {
     }
     if (o->at064 != -1 && o->at066 != -1) return 1;
     if (o->at066 == -1) {
-        o->at066 = find_or_call(o, b, &o->at050, a, f);
+        o->at066 = fn_8008ad94(o, b, &o->at050, a, f);
         o->f76.b7 = 1;
         if (o->at066 == -1) FUN_8008ad54(o, 1);
     }
@@ -37,7 +37,7 @@ extern "C" u8 fn_8008a068(O *o, int *a, const V4 *b, int c, f32 f) {
         D_80385ad4.z = o->at07c.z; D_80385ad4.w = o->at07c.w;
     }
     o->f77.b1 = 0;
-    o->at064 = find_or_call2(o, b, &o->at050, a, c, f);
+    o->at064 = fn_8008afe8(o, b, &o->at050, a, c, f);
     o->f76.b5 = 1;
     if (o->at064 == -1) FUN_8008ad54(o, 1);
     if (o->f76.b4) return 0;

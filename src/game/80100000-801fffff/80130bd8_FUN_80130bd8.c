@@ -1,21 +1,31 @@
 /* FUN_80130bd8 @ 80130bd8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_80130bd8(char *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x48) > (0.0f)) {
-        M2C_FIELD(arg0, s16 *, 0x38) = 0;
-        M2C_FIELD(arg0, s8 *, 0x4E) = 3;
+#include "match/combat_module.h"
+/* picks the module's request (+0x38) and step (+0x4e) from its timer, its flag and the host's state30c.b2 (0x20) */
+typedef struct CombatModule4e {
+    CombatModule base;
+    u8 x44[4];
+    f32 x48;
+    AIBits x4c;
+    u8 x4d;
+    s8 x4e;
+} CombatModule4e;
+void fn_80130bd8(CombatModule4e *m) {
+    if (m->x48 > 0.0f) {
+        m->base.x38 = 0;
+        m->x4e = 3;
         return;
     }
-    if (!(((u8) M2C_FIELD(arg0, u8 *, 0x4C) >> 7U) & 1)) {
-        M2C_FIELD(arg0, s16 *, 0x38) = 0;
-        M2C_FIELD(arg0, s8 *, 0x4E) = 0;
+    if (!m->x4c.b0) {
+        m->base.x38 = 0;
+        m->x4e = 0;
         return;
     }
-    if (((u8) M2C_FIELD(M2C_FIELD(arg0, char **, 0x2C), u8 *, 0x30C) >> 5U) & 1) {
-        M2C_FIELD(arg0, s16 *, 0x38) = 0x1F;
-        M2C_FIELD(arg0, s8 *, 0x4E) = 2;
+    if (m->base.host->state30c.b2) {
+        m->base.x38 = 0x1F;
+        m->x4e = 2;
         return;
     }
-    M2C_FIELD(arg0, s16 *, 0x38) = 0;
-    M2C_FIELD(arg0, s8 *, 0x4E) = 1;
+    m->base.x38 = 0;
+    m->x4e = 1;
 }
