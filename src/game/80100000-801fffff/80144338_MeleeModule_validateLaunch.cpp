@@ -1,11 +1,13 @@
 /* MeleeModule_validateLaunch @ 80144338 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+/* battle stats field names from include/include/battlestats_generated.h */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct TAB { char pad0[0x2a]; u16 info[11]; char pad40[8]; f32 range[10]; f32 impact[10]; };
-struct Npc { char pad[0x234]; Bits x234; char pad235[5]; Bits x23a; char pad23b[0x564 - 0x23b]; u32 x564; char pad568[4]; Bits x56c; char pad56d[0x5d1 - 0x56d]; Bits x5d1; };
+struct Npc { char pad[0x234]; Bits flags234; char pad235[5]; Bits flags23a; char pad23b[0x564 - 0x23b]; u32 x564; char pad568[4]; Bits x56c; char pad56d[0x5d1 - 0x56d]; Bits x5d1; };
 struct Unit { char pad[0x4fb]; u8 x4fb; };
-struct Nav { char pad0[0x24]; char *p24; char pad28[4]; void *host; char pad30[0x50 - 0x30]; Npc *npc; char pad54[0x65 - 0x54]; Bits x65; Bits x66; };
-struct Stats { char pad[0x18]; f32 x18; char pad1c[0x79 - 0x1c]; Bits x79; };
+struct Nav { char pad0[0x24]; char *p24; char pad28[4]; void *host; char pad30[0x40 - 0x30]; char x40[0x10]; Npc *npc; char pad54[0x65 - 0x54]; Bits x65; Bits x66; };
+struct Stats { char pad[0x18]; f32 min_impact_time_diff; char pad1c[0x79 - 0x1c]; Bits x79; };
 struct Host { char pad[0x310]; Stats *st; char pad314[0x320 - 0x314]; f32 x320; char pad324[0x350 - 0x324]; u8 x350; char pad351[0x580 - 0x351]; s32 x580; };
 struct Tgt { char pad[0x334]; f32 x334; char pad338[0x350 - 0x338]; u8 x350; };
 struct Rec { char pad0[0x3c]; Bits x3c; char pad3d[0x74 - 0x3d]; Bits x74; char pad75[0xac - 0x75]; s32 fac; f32 xb0; f32 xb4; char pad_b8[0xc8 - 0xb8]; s8 xc8; };
@@ -102,14 +104,14 @@ extern "C" int fn_80144338(Mod *m, f32 now) {
         }
         if (v4 == 0) {
             Npc *p;
-            char *a2 = (char *)n + 0x40;
+            char *a2 = n->x40;
             n->x66.b3 = 0;
             n->x66.b2 = 0;
             p = n->npc;
-            if (p != 0 && p->x23a.b3) {
+            if (p != 0 && p->flags23a.b3) {
                 n->x66.b2 = 1;
                 fn_80127174(n->host);
-            } else if (p != 0 && p->x234.b0) {
+            } else if (p != 0 && p->flags234.b0) {
                 u8 c = 0;
                 if (p->x564 != 0 && !p->x56c.b2) {
                     c = 1;

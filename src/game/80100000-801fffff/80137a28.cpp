@@ -1,5 +1,9 @@
 /* 80137a28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80137a28 */
 //CPP
+/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
+/* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -19,20 +23,20 @@ template <class T, int N> struct Arr {
 };
 struct Crowd { char p0[0x35]; u8 x35; char p36[0x64 - 0x36]; Arr<Group, 9> group; };
 struct Body { char p0[0x310]; Crowd crowd; };
-struct Info { char p0[0x71]; u8 x71; };
+struct Info { char p0[0x71]; u8 preferred_pos_ref; };
 struct Control {
-    char p0[0x310]; Info *x310; char p314[0x42c - 0x314]; u32 x42c; char p430[0x444 - 0x430]; u8 x444; char p445[0x44c - 0x445]; F8 x44c;
+    char p0[0x310]; Info *stats; char p314[0x42c - 0x314]; u32 x42c; char p430[0x444 - 0x430]; u8 x444; char p445[0x44c - 0x445]; F8 x44c;
 };
-struct Mode { char p0[0x11c]; int x11c; char p120[0x134 - 0x120]; int x134; };
+struct Mode { char p0[0x11c]; int melee_flag; char p120[0x134 - 0x120]; int battle_mode_a; };
 struct Dir { char p0[0xc4]; u8 xc4; u8 xc5; };
 /* E, O and the helpers Busy, HasT, Retarget: as in exact sibling 80135100 */
 struct E {
-    char p0[0x234]; F8 x234; char p235[0x23a - 0x235]; F8 x23a; char p23b[0x450 - 0x23b]; char x450[0x4fb - 0x450]; u8 x4fb;
+    char p0[0x234]; F8 flags234; char p235[0x23a - 0x235]; F8 flags23a; char p23b[0x450 - 0x23b]; char x450[0x4fb - 0x450]; u8 x4fb;
     char p4fc[0x564 - 0x4fc]; void *x564; char p568[4]; F8 x56c; char p56d[0x5d1 - 0x56d]; F8 x5d1;
 };
 struct O { char p0[0x24]; E *x24; char p28[4]; void *x2c; V4 x30; V4 x40; E *x50; char p54[0x65 - 0x54]; F8 x65; F8 x66; };
 struct T {
-    char p0[0x28]; Mode *x28; Control *x2c; Dir *x30; O *x34; char p38[4]; Body *x3c; char p40[0x7c - 0x40];
+    char p0[0x28]; Mode *control; Control *x2c; Dir *x30; O *x34; char p38[4]; Body *x3c; char p40[0x7c - 0x40];
     F8 x7c; u8 x7d; char p7e[2]; u8 x80; u8 x81;
 };
 extern int sda_m6630;
@@ -61,11 +65,11 @@ static inline void Retarget(O *o) {
     o->x66.a3 = 0;
     o->x66.a2 = 0;
     t = o->x50;
-    if (t && t->x23a.a3) {
+    if (t && t->flags23a.a3) {
         o->x66.a2 = 1;
         fn_80127174(o->x2c);
     } else {
-        if (t && t->x234.a0) {
+        if (t && t->flags234.a0) {
             if (!HasT(t) && !t->x5d1.a2) {
                 o->x66.a3 = 1;
                 return;
@@ -75,8 +79,8 @@ static inline void Retarget(O *o) {
     }
 }
 static inline u8 MinCost(T *t) {
-    if (t->x28->x11c == 1) return 0;
-    u8 n = t->x2c->x310->x71;
+    if (t->control->melee_flag == 1) return 0;
+    u8 n = t->x2c->stats->preferred_pos_ref;
     if (n > 10) return 0;
     return n;
 }
@@ -95,7 +99,7 @@ void fn_80137a28(T *t, s8 side) {
     u8 start;
     u8 any = 1;
     int slot = t->x2c->x444;
-    if ((slot >= 8 && t->x2c->x42c <= 1) || t->x28->x134 == 2) {
+    if ((slot >= 8 && t->x2c->x42c <= 1) || t->control->battle_mode_a == 2) {
         any = 0;
         n = 1;
         start = t->x30->xc5;

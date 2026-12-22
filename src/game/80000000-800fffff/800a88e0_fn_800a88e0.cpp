@@ -4,14 +4,14 @@
  * - aims at the mover (+0x10, position from its virtual at +0x98) or else at the target, turning the owner's angle
  *   (+0x50) towards it by at most cfg(+0x310)->x10 * D_80360434.x4 per call; both angles are wrapped as in
  *   fn_800837fc, and +0x1c4 is set on change;
- * - phase 0: once the clip has run 0.05 * its +0x31 frames, calls FUN_800495f0(owner, 0x40) and goes to phase 1;
+ * - phase 0: once the clip has run 0.05 * its +0x31 frames, calls fn_800495f0(owner, 0x40) and goes to phase 1;
  * - phase 2: the same check calls fn_800a8520.
  * Evidence:
  * - The delta inline taking (from, to) gives target r4 / owner r3 as in fn_801ccc68.
  * - The DOL reloads the owner from +4 after the calls and stack stores, so it is read at each use, not kept in a
  *   local. The only local owner is the mover branch's (kept in r30 across the virtual call).
  * - The angle store goes through a setter inline (no reload between flag and store).
- * - fabsf_ptr takes the address of d (stored to the stack).
+ * - fn_80012ad0 takes the address of d (stored to the stack).
  * - Constants 2*pi, 0.5, 0.0, 0.05 and both int->float magics were checked in the DOL. */
 /* GC 800a894c..60 consumes slot +0x98 as a position; 800a8578 writes owner+0x5cc and 800a8620 reads cfg+0x67. Skeleton has 0x184 clip pointers; GC 8005de00 gives the Character stride. */
 /* Corrections reviewed by GPT-6.2 Astra. */
@@ -30,9 +30,9 @@ struct Ac { char p0[4]; Chr *owner; char p8[0x10 - 8]; VO *at010; Chr *at014; u3
 struct T0 { f32 x0; f32 x4; u8 x8; f32 xc, dt; };
 extern T0 D_80360434;
 extern "C" {
-double atan2(double y, double x);
-f32 fabsf_ptr(f32 *p);
-int FUN_800495f0(Chr *o, int f);
+double fn_802d1ea0(double y, double x);
+f32 fn_80012ad0(f32 *p);
+int fn_800495f0(Chr *o, int f);
 void fn_800a8520(Ac *a);
 }
 static inline int round_i(f32 x) {
@@ -69,12 +69,12 @@ extern "C" void fn_800a88e0(Ac *a) {
         ok = false;
     }
     if (ok) {
-        f32 want = (f32)atan2(dx, dz);
+        f32 want = (f32)fn_802d1ea0(dx, dz);
         f32 cur = a->owner->at050;
         f32 d = wrap(want - cur);
         f32 step = a->owner->at310->at010 * D_80360434.x4;
         f32 n;
-        if (fabsf_ptr(&d) > step) {
+        if (fn_80012ad0(&d) > step) {
             if (d > step) n = cur + step;
             else n = cur - step;
         } else {
@@ -83,7 +83,7 @@ extern "C" void fn_800a88e0(Ac *a) {
         set_angle(a->owner, wrap(n));
     }
     if (a->at01c == 0) {
-        if (clip_done(a->owner)) { FUN_800495f0(a->owner, 0x40); a->at01c = 1; }
+        if (clip_done(a->owner)) { fn_800495f0(a->owner, 0x40); a->at01c = 1; }
     } else if (a->at01c == 2) {
         if (clip_done(a->owner)) fn_800a8520(a);
     }

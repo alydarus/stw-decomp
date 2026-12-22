@@ -1,14 +1,18 @@
 /* FUN_8014f02c @ 8014f02c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_8014f02c(char *arg0, f32 farg0) {
-    f32 temp_f0;
-    char *temp_r4;
+#include "match/ai_character.h"
+/* clears the owner's velocity (+0x24..+0x2c, names from character_generated.h) and sets +0x30 */
+typedef struct ActOwner30 { u8 x0[0x24]; f32 vel_x; f32 vel_y; f32 vel_z; f32 x30; } ActOwner30;
+typedef struct Act4 { u8 x0[4]; ActOwner30 *owner; } Act4;
+s32 fn_8014f02c(Act4 *a, f32 v) {
+    f32 zero;
+    ActOwner30 *o;
 
-    temp_r4 = M2C_FIELD(arg0, char **, 4);
-    temp_f0 = (0.0f);
-    M2C_FIELD(temp_r4, f32 *, 0x24) = temp_f0;
-    M2C_FIELD(temp_r4, f32 *, 0x28) = temp_f0;
-    M2C_FIELD(temp_r4, f32 *, 0x2C) = temp_f0;
-    M2C_FIELD(temp_r4, f32 *, 0x30) = farg0;
+    o = a->owner;
+    zero = 0.0f;
+    o->vel_x = zero;
+    o->vel_y = zero;
+    o->vel_z = zero;
+    o->x30 = v;
     return 1;
 }

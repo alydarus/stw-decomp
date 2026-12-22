@@ -1564,12 +1564,12 @@ typedef unsigned char u8;
 struct BF30 { u8 f7 : 1; u8 v : 7; };
 struct Anim { char pad[0x30]; BF30 f30; u8 a31; u8 a32; };
 extern "C" {
-char *strstr(const char *, const char *);
+char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
 }
 static inline bool Find(const char *text, const char *key, int *v) {
-    char *q = strstr(text, key);
+    char *q = fn_802cd05c(text, key);
     if (q != 0) {
         sscanf(q + strlen(key), "%d", v);
         return true;

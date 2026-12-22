@@ -30,7 +30,7 @@ extern EntityManager D_8035b330;
 extern G800ce244 D_803a64dc;
 extern void fn_800765fc(D800ce244 *, int, int);
 extern void fn_8007772c(f32, f32);
-extern int fn_80077eb8(T800ce244 *, char *, V4 *, P800ce244 *, int *, int, int, f32, f32);
+extern int FUN_80077eb8(T800ce244 *, char *, V4 *, P800ce244 *, int *, int, int, f32, f32);
 extern void fn_80077738(void);
 
 static inline void sub_800ce244(E800ce244 *e, u8 v) {
@@ -54,7 +54,7 @@ static inline void sub_800ce244(E800ce244 *e, u8 v) {
         r = e->x20;
         c.y = c.y - e->x30;
         r.x4 = 0x1e0;
-        e->x4 = fn_80077eb8(D_80361bf8.xc[0], e->x0, &c, &r, &col, 0, 2, e->x28, 0.0f);
+        e->x4 = FUN_80077eb8(D_80361bf8.xc[0], e->x0, &c, &r, &col, 0, 2, e->x28, 0.0f);
         fn_80077738();
     }
 }

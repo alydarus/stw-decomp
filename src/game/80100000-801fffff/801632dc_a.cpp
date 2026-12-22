@@ -7,4 +7,4 @@ struct V4 { float a, b, c, d; V4() {} V4(const V4 &o) { a = o.a; b = o.b; c = o.
 struct T;
 V4 get(T *, int, int, int);
 void g(T *, int, V4 *);
-void fn_801632dc(T *t, int k, int u) { V4 b = get(t, u, k, 1); g(t, k, &b); }
+extern "C" void fn_801632dc(T *t, int k, int u) { V4 b = get(t, u, k, 1); g(t, k, &b); }

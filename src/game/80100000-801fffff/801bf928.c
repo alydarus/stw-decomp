@@ -10,9 +10,9 @@ typedef struct E {
 extern f32 sda_m6904;
 extern f32 sda2_m4f38;
 extern E *sda_m6908;
-extern u8 fn_800669d8(E *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern u8 FUN_800669d8(E *);
+extern double cos(double);
+extern double sin(double);
 extern void fn_800808b8(void *, void *);
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
@@ -38,7 +38,7 @@ void fn_801bf928(void) {
     r2 = m.m[2];
     r1 = m.m[1];
     for (e = sda_m6908; e; e = e->xb0) {
-        if (e->x1c && fn_800669d8(e) && e->xa8) {
+        if (e->x1c && FUN_800669d8(e) && e->xa8) {
             f32 x, c, s;
             f32 a = sda_m6904;
             int j;
@@ -50,8 +50,8 @@ void fn_801bf928(void) {
             m.m[0][1] = m.m[2][1] = m.m[3][1] = 0.0f;
             m.m[0][2] = m.m[1][2] = m.m[3][2] = 0.0f;
             m.m[0][3] = m.m[1][3] = m.m[2][3] = 0.0f;
-            c = (float)fn_802d17a8(a);
-            s = (float)fn_802d1d10(a);
+            c = (float)cos(a);
+            s = (float)sin(a);
             for (j = 0; j < 4; j++) {
                 x = m.m[0][j];
                 m.m[0][j] = x * c + s * r2[j];

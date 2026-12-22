@@ -121,11 +121,11 @@ struct Sk {
 struct E {
     char p[0x188];
     Sk *x188;
-    M44 *x18c;
+    M44 *bone_matrices;
     char p190[0x1ac - 0x190];
-    int x1ac;
+    int anim_id;
     char p1b0[0x5f4 - 0x1b0];
-    int x5f4;
+    int weapon_kind;
 };
 struct S {
     u8 x0;
@@ -167,7 +167,7 @@ static inline M44 *bonem(Sk *k, E *e, int v) {
     idx = c;
     if (c < 0x23) idx = k->x624[c];
     if (idx >= k->x4) idx = k->x624[0];
-    return &e->x18c[idx];
+    return &e->bone_matrices[idx];
 }
 
 static inline u8 bonei(Sk *k, int v) {
@@ -190,21 +190,21 @@ template<class T> static inline V4 xform(const M44 *m, const T &v) {
 static inline V4 pos(const M44 *m) { return V4(m->m[0][3], m->m[1][3], m->m[2][3]); }
 
 static inline M44 *boneMtx(E *e, const SL *p) {
-    M44 *b = e->x18c;
+    M44 *b = e->bone_matrices;
     return &b[(s8)bonei(e->x188, p->id())];
 }
 
 static inline void weaponPoints(E *e, V4 *pts) {
-    Seg *t = e->x188->xc[e->x1ac];
+    Seg *t = e->x188->xc[e->anim_id];
     int v;
     if (t->lo == 1)
         v = t->x3c;
     else
         v = 0x3c;
     if (v == 0x3c)
-        WeaponVolume_world_points_single(&e->x5f4, pts, bonem(e->x188, e, D_80351b98[e->x5f4]));
+        WeaponVolume_world_points_single(&e->weapon_kind, pts, bonem(e->x188, e, D_80351b98[e->weapon_kind]));
     else
-        WeaponVolume_world_points(&e->x5f4, v, pts, bonem(e->x188, e, D_80351b98[v]));
+        WeaponVolume_world_points(&e->weapon_kind, v, pts, bonem(e->x188, e, D_80351b98[v]));
 }
 
 extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32 t) {
@@ -253,7 +253,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
             r.y = gv.y * cosf(a);
             r.z = 0.0f;
             r.RotY(a);
-            s->pt[u] = xform(&s->owner->x18c[12], r);
+            s->pt[u] = xform(&s->owner->bone_matrices[12], r);
             s->h[u] = fn_80196374(sda_m6a54, s->mode, &s->pt[u], at);
         }
         s->x298 = -3.1415927f;
@@ -271,9 +271,9 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
                 int to = l.id(n + 1);
                 const SL &p = l.entry(n);
                 const SL &q = l.entry(n + 1);
-                const M44 *ma = &s->owner->x18c[from];
+                const M44 *ma = &s->owner->bone_matrices[from];
                 V4 a = xform(ma, p);
-                const M44 *mb = &s->owner->x18c[to];
+                const M44 *mb = &s->owner->bone_matrices[to];
                 V4 b = xform(mb, q);
                 V4 d = (b - a) / (f32)nn;
                 cnt = nn;

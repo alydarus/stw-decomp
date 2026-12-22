@@ -4,10 +4,10 @@ extern char D_802FF430[];
 extern char D_803C6268[];
 extern void *sda13_m6ae8;
 struct Str { Str(char *); ~Str(); char *c_str(); };
-void fn_8000ade4(void *);
+extern "C" void fn_8000ade4(void *);
 int sprintf(char *, const char *, ...);
-void *fn_8000a760(char *, int);
-void fn_8018c370() {
+extern "C" void *fn_8000a760(char *, int);
+extern "C" void fn_8018c370() {
     char buf[48];
     if (sda13_m6ae8 != 0) { fn_8000ade4(sda13_m6ae8); sda13_m6ae8 = 0; }
     sprintf(buf, D_802FF430 + 0x172, D_803C6268);
