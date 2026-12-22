@@ -44,14 +44,14 @@ struct Ch {
 
 extern "C" {
 extern void *sda_m62a8;
-void Activities_StartBlockImpact_v2(Activity *a, f32 *at, int mode);
-void FUN_801edaac(PowerState *p, int rage);
+void fn_80021120(Activity *a, f32 *at, int mode);
+void fn_801edaac(PowerState *p, int rage);
 void fn_802585cc(void *fx, int id);
-void near_ring_post_cond3(Health *h, int a);
+void fn_800a0954(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
 void fn_80051cc4(Ch *c, Ch *by);
 void Health_count_hit(Health *h, Ch *by);
-void Character_notify_ai_of_hit(Ch *c, Ch *by, int how);
+void fn_80040824(Ch *c, Ch *by, int how);
 void fn_8004090c(Ch *c, Ch *by, int how);
 }
 
@@ -75,7 +75,7 @@ static inline void hit_shield(Ch *c, u8 breakable, int dmg)
     if (breakable) {
         c->health.shield -= dmg;
         if (c->health.shield <= 0) {
-            near_ring_post_cond3(&c->health, 0);
+            fn_800a0954(&c->health, 0);
             fn_8015e46c(c->health.owner, 0x20, -1);
         }
     }
@@ -86,8 +86,8 @@ extern "C" bool character_missile_block_check(Ch *c, f32 *at, Ch *shooter, bool 
     bool heavy = proj->b80 || proj->b40;
     if (c->power && c->power->guard && c->char_type == 0x34) {
         set_0812(&c->activity);
-        Activities_StartBlockImpact_v2(&c->activity, at, 1);
-        if (shooter && heavy) FUN_801edaac(shooter->power, 100);
+        fn_80021120(&c->activity, at, 1);
+        if (shooter && heavy) fn_801edaac(shooter->power, 100);
         if (sda_m62a8) fn_802585cc(sda_m62a8, 0x28);
         return true;
     }
@@ -95,9 +95,9 @@ extern "C" bool character_missile_block_check(Ch *c, f32 *at, Ch *shooter, bool 
         u8 breakable;
         set_0812(&c->activity);
         if (shooter && (shooter->char_type == 0x11 || shooter->char_type == 0x33))
-            Activities_StartBlockImpact_v2(&c->activity, at, 0);
+            fn_80021120(&c->activity, at, 0);
         else
-            Activities_StartBlockImpact_v2(&c->activity, at, 1);
+            fn_80021120(&c->activity, at, 1);
         breakable = c->health.stats->f79.b08;
         if (breakable && proj->b20) {
             hit_shield(c, breakable, 30);
@@ -105,7 +105,7 @@ extern "C" bool character_missile_block_check(Ch *c, f32 *at, Ch *shooter, bool 
         }
         if (hostile && shooter) {
             Health_count_hit(&c->health, shooter);
-            Character_notify_ai_of_hit(c, shooter, 3);
+            fn_80040824(c, shooter, 3);
             fn_8004090c(c, shooter, 3);
         }
         return true;

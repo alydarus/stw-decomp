@@ -6,12 +6,12 @@ typedef struct { char p0[0x77]; u8 a : 2; u8 b : 2; u8 c : 2; u8 d : 2; char p78
 typedef struct { char p0[0xc4]; int xc4; } C;
 typedef struct { char p0[4]; C *x4; } O;
 extern T D_803c2e54[];
-extern int fn_8005ad9c(int, int);
-extern int fn_8005ad7c(int, int);
+extern int battle_damage_table_deny(int, int);
+extern int battle_damage_table_impact(int, int);
 extern void fn_8005adbc(int, int, int, int, int);
 static inline void cp(O *o, int id, int i) {
     int c = o->x4->xc4;
-    fn_8005adbc(id, i + 0x31, 3000, fn_8005ad7c(c, i + 0x31), fn_8005ad9c(c, i + 0x31));
+    fn_8005adbc(id, i + 0x31, 3000, battle_damage_table_impact(c, i + 0x31), battle_damage_table_deny(c, i + 0x31));
 }
 void fn_800a2310(O *o) {
     int i;

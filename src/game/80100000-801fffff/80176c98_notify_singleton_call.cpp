@@ -1,6 +1,4 @@
-/* notify_singleton_call @ 80176c98  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80229214 reads EntityManager time at +0x40. GC 80176c98 saves it at +0x24 and 80176ce8
- * compares time against that start plus the unsigned delay initialised by 80176c6c. */
+/* notify_singleton_call @ 80176c98  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
@@ -76,19 +74,15 @@ struct O {
     virtual void v68();
     virtual void v69();
     virtual void v70();
-    char pad[0x24 - 4];
-    f32 startTime;
 };
-typedef struct {
-    char pad[0x40];
-    f32 time;
-} EntityManager;
-
-extern EntityManager D_8035B330;
-
-extern "C" void fn_80066840(O *);
-extern "C" void fn_80176c98(O *p) {
-    p->startTime = D_8035B330.time;
+/* the world at 8035b330: its clock at +0x40 */
+struct World { char x0[0x40]; f32 x40; };
+extern World D_8035B330;
+/* stamps the start time (+0x24), activates, then its virtual 70 */
+struct Timed : O { char x4[0x24 - 4]; f32 x24; };
+extern "C" void fn_80066840(Timed *);
+extern "C" void fn_80176c98(Timed *p) {
+    p->x24 = D_8035B330.x40;
     fn_80066840(p);
     p->v70();
 }

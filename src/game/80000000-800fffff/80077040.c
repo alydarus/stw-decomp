@@ -4,10 +4,10 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { s8 w; s8 x; } G;
 typedef struct { char p[0x32]; union { s8 h; G g[256]; } u; } O;
-extern unsigned int fn_802cd3cc(char *);
+extern unsigned int strlen(char *);
 float fn_80077040(O *o, char *s, float scale) {
     float w = 0.0f;
-    char *end = s + fn_802cd3cc(s);
+    char *end = s + strlen(s);
     for (; s < end; s++) {
         char c = *s;
         if (c == -0x5a) {

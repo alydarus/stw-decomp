@@ -25,8 +25,8 @@ struct O8008b2f8 {
     E8008b2f8 *x8c;
 };
 
-extern "C" s32 FUN_801d7e2c(Object801d7e2c *v);
-extern "C" s32 FUN_801d7e64(Object801d7e2c *v);
+extern "C" s32 fn_801d7e2c(Object801d7e2c *v);
+extern "C" s32 fn_801d7e64(Object801d7e2c *v);
 
 static inline u8 x564_live(E8008b2f8 *e) {
     return e->x564 && !e->m20;
@@ -37,9 +37,9 @@ extern "C" int fn_8008b2f8(const O8008b2f8 *o, const Vec3 *other, const Vec3 *pt
     if (e && x564_live(e)) {
         Object801d7e2c *v = e->x564;
         if (pt->y < reinterpret_cast<const Vec3 *>(v->s36())->y)
-            *out = FUN_801d7e64(v);
+            *out = fn_801d7e64(v);
         else
-            *out = FUN_801d7e2c(v);
+            *out = fn_801d7e2c(v);
         return 1;
     }
     return 0;

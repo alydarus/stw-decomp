@@ -49,25 +49,25 @@ extern "C" {
 extern E8 D_80385940[];
 extern E8 D_80385970[];
 extern void *sda_m7538;
-u8 Rage_is_active(PowerState *power);
-u8 FUN_8007971c(int button);
+u8 fn_801ee234(PowerState *power);
+u8 fn_8007971c(int button);
 u8 fn_80079538(int button);
-u8 lt_fields(PowerState *power);
-void Activities_StartBowStance(Activity *a);
-void Activities_StartBowAim(Activity *a);
-Target *FUN_8005650c(Ch *c);
-void FUN_80021e7c(Activity *a, Target **targets, u8 n, int b);
-void FUN_80021f74(Activity *a, Target **targets, u8 n, int b);
-void FUN_80021d84(Activity *a, Target **targets, u8 n, int b);
-void FUN_80021ef8(Activity *a, Target **targets, u8 n, int b);
-void FUN_80021ff0(Activity *a, Target **targets, u8 n, int b);
-void FUN_80021e00(Activity *a, Target **targets, u8 n, int b);
-void FUN_801edfd4(PowerState *power);
-void FUN_801edfc8(PowerState *power);
+u8 fn_801ede04(PowerState *power);
+void fn_80021cc4(Activity *a);
+void fn_80021d24(Activity *a);
+Target *fn_8005650c(Ch *c);
+void fn_80021e7c(Activity *a, Target **targets, u8 n, int b);
+void fn_80021f74(Activity *a, Target **targets, u8 n, int b);
+void fn_80021d84(Activity *a, Target **targets, u8 n, int b);
+void fn_80021ef8(Activity *a, Target **targets, u8 n, int b);
+void fn_80021ff0(Activity *a, Target **targets, u8 n, int b);
+void fn_80021e00(Activity *a, Target **targets, u8 n, int b);
+void fn_801edfd4(PowerState *power);
+void fn_801edfc8(PowerState *power);
 void fn_8007204c(void *sys, V4 *at, Target **targets, u8 *out, u8 n, Ch *c, f32 r);
-void FUN_80056758(Progress *p);
-void FUN_800220d0(Activity *a, int b, f32 t);
-void FUN_8002206c(Activity *a);
+void fn_80056758(Progress *p);
+void fn_800220d0(Activity *a, int b, f32 t);
+void fn_8002206c(Activity *a);
 }
 
 static inline u8 pressed_a(Pad **p)
@@ -97,8 +97,8 @@ static inline u8 pressed_c(Pad **p)
 
 extern "C" u8 fn_8002bec8(Ctl *s)
 {
-    if (Rage_is_active(s->owner->power)) return 0;
-    if (FUN_8007971c(*s->input->pad->x0) && (s16)s->owner->progress->arrows) {
+    if (fn_801ee234(s->owner->power)) return 0;
+    if (fn_8007971c(*s->input->pad->x0) && (s16)s->owner->progress->arrows) {
         Ch *e = s->owner;
         u8 rage;
         u8 found;
@@ -106,26 +106,26 @@ extern "C" u8 fn_8002bec8(Ctl *s)
         Activity *act = &e->activity;
         if (act->f0.a1) {
             if (!s->f5c.a0) {
-                Activities_StartBowStance(act);
+                fn_80021cc4(act);
                 s->f5c.a0 = 1;
             } else {
                 rage = 0;
-                if (fn_80079538(*s->input->pad->x0) && lt_fields(s->owner->power)) rage = 1;
+                if (fn_80079538(*s->input->pad->x0) && fn_801ede04(s->owner->power)) rage = 1;
                 if (pressed_a(&s->input->pad)) {
-                    Target *t = FUN_8005650c(s->owner);
+                    Target *t = fn_8005650c(s->owner);
                     found = 0;
                     if (t) {
                         found = 1;
                         s->targets[0] = t;
                     }
                     if (s->locked) {
-                        FUN_80021e7c(&s->owner->activity, s->targets, found, 1);
+                        fn_80021e7c(&s->owner->activity, s->targets, found, 1);
                     } else if (rage) {
-                        FUN_801edfd4(s->owner->power);
-                        FUN_80021f74(&s->owner->activity, s->targets, found, 5);
-                        FUN_801edfc8(s->owner->power);
+                        fn_801edfd4(s->owner->power);
+                        fn_80021f74(&s->owner->activity, s->targets, found, 5);
+                        fn_801edfc8(s->owner->power);
                     } else {
-                        FUN_80021d84(&s->owner->activity, s->targets, found, 1);
+                        fn_80021d84(&s->owner->activity, s->targets, found, 1);
                     }
                     return 1;
                 } else if (pressed_c(&s->input->pad)) {
@@ -137,34 +137,34 @@ extern "C" u8 fn_8002bec8(Ctl *s)
                     v = (s16)e->progress->arrows;
                     if ((u32)v < 5) n = v;
                     if (s->locked) {
-                        Target *t = FUN_8005650c(e);
+                        Target *t = fn_8005650c(e);
                         found = 0;
                         if (t) {
                             found = 1;
                             s->targets[0] = t;
                         }
-                        FUN_80021ef8(&s->owner->activity, s->targets, found, 1);
+                        fn_80021ef8(&s->owner->activity, s->targets, found, 1);
                     } else {
                         V4 at;
                         u8 out;
                         at = e->pos;
                         fn_8007204c(sda_m7538, &at, s->targets, &out, n, s->owner, 25.0f);
                         if (rage) {
-                            FUN_801edfd4(s->owner->power);
-                            FUN_80021ff0(&s->owner->activity, s->targets, out, n);
-                            FUN_801edfc8(s->owner->power);
+                            fn_801edfd4(s->owner->power);
+                            fn_80021ff0(&s->owner->activity, s->targets, out, n);
+                            fn_801edfc8(s->owner->power);
                         } else {
-                            FUN_80021e00(&s->owner->activity, s->targets, out, n);
+                            fn_80021e00(&s->owner->activity, s->targets, out, n);
                         }
                     }
                     return 1;
                 } else if (s->input->held) {
-                    FUN_80056758(s->owner->progress);
-                    FUN_800220d0(&s->owner->activity, 0, s->aim_time);
+                    fn_80056758(s->owner->progress);
+                    fn_800220d0(&s->owner->activity, 0, s->aim_time);
                     return 1;
                 } else {
                     Activity *a = &s->owner->activity;
-                    if (a->id != 0x1c) FUN_8002206c(a);
+                    if (a->id != 0x1c) fn_8002206c(a);
                 }
             }
         }
@@ -172,7 +172,7 @@ extern "C" u8 fn_8002bec8(Ctl *s)
     }
     if (s->f5c.a0) {
         if (s->owner->activity.f0.a1) {
-            Activities_StartBowAim(&s->owner->activity);
+            fn_80021d24(&s->owner->activity);
             s->f5c.a0 = 0;
         }
         return 1;

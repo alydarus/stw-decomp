@@ -1,10 +1,12 @@
 /* FUN_8012bea0 @ 8012bea0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_8012bea0(char **arg0) {
-    char *temp_r4;
+#include "match/combat_module.h"
+/* TargetRef::Release, called by __dt__8ShootingFv 8012bdcc: one shooter less on the target */
+void fn_8012bea0(Shooting *s) {
+    AIChar *target;
 
-    temp_r4 = *arg0;
-    if (temp_r4 != NULL) {
-        M2C_FIELD(temp_r4, u8 *, 0x355) = (u8) (M2C_FIELD(temp_r4, u8 *, 0x355) - 1);
+    target = s->target;
+    if (target != NULL) {
+        target->shooter_count = target->shooter_count - 1;
     }
 }

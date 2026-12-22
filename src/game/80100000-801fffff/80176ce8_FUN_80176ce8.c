@@ -1,29 +1,16 @@
-/* FUN_80176ce8 @ 80176ce8  EXACT GC/2.7 -O4,s (passthru [(0, 1), (0, 0)]) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80229214 reads EntityManager time at +0x40. GC 80176c98 saves it at +0x24 and 80176ce8
- * compares time against that start plus the unsigned delay initialised by 80176c6c.
- * GC 8006707c uses the id to index the entity table. */
+/* FUN_80176ce8 @ 80176ce8  EXACT GC/2.7 -O4,s (passthru [(0, 1), (0, 0)]) - worker B */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad[4];
-    u16 id;
-    char pad6[0x20 - 6];
-    u32 delay;
-    f32 startTime;
-} S80176CE8;
-
-typedef struct {
-    char pad[0x40];
-    f32 time;
-} EntityManager;
-
-extern EntityManager D_8035B330;
-void fn_800668a0(S80176CE8 *);
-void fn_8006707c(EntityManager *, u32 id, S80176CE8 *);
-
-void fn_80176ce8(S80176CE8 *entity) {
-    if (D_8035B330.time >= entity->startTime + (f32)entity->delay) {
-        fn_800668a0(entity);
-        fn_8006707c(&D_8035B330, entity->id, entity);
+#include "match/entity_base.h"
+extern char D_8035B330[];
+/* once the world clock (D_8035B330 +0x40) reaches start (+0x24) + delay (+0x20) the entity stops and is reported to
+ * the world by its id (8006707c) */
+typedef struct World40 { u8 x0[0x40]; f32 x40; } World40;
+typedef struct EntTimer { EntBase base; u8 x14[0x20 - 0x14]; u32 x20; f32 x24; } EntTimer;
+void fn_800668a0(EntTimer *);
+void fn_8006707c(char *, u16, EntTimer *);
+void fn_80176ce8(EntTimer *e) {
+    if (((World40 *)D_8035B330)->x40 >= (e->x24 + (f32)e->x20)) {
+        fn_800668a0(e);
+        fn_8006707c(D_8035B330, e->base.x4, e);
     }
 }

@@ -10,7 +10,7 @@ extern char D_803af484[];
 extern P *sda_m7708;
 extern void fn_80025c0c(O *, P *, int, int, int);
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern void fn_80023b50(O *);
 extern void fn_801dfcc8(void *, P *);
 extern void fn_80204340(void *, int, P *);
@@ -30,7 +30,7 @@ O *fn_801dc50c(O *o, P *p, int a, int b, int c) {
     p->x1a0 = p->x198;
     p->x1a8 = p->x194 + 2;
     { float e = 0.05f * (float)p->x1a8; p->x1a4 = e - p->x1a0; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
     fn_80023b50(o);
     o->x70 = p->x28;
     o->x74 = p->x18;

@@ -13,14 +13,14 @@ extern u32 sda_m7910;
 extern u32 sda_m790c;
 extern int sda_m7908;
 extern RM *sda_m7ff8;
-extern void fn_802bb810(float, float, float, float, float, float);
+extern void GXSetViewport(float, float, float, float, float, float);
 void fn_800056c0(void) {
     u32 h;
     u32 w;
     if (sda_m791c != 0 && (w = sda_m7910) != 0 && (h = sda_m790c) != 0) {
         T t = D_802de480;
-        fn_802bb810(-(((float)sda_m7918 + t.v[sda_m7908].x) / (float)w - 0.5f), -(((float)sda_m7914 + t.v[sda_m7908].y) / (float)h - 0.5f), (float)sda_m7ff8->x4, (float)sda_m7ff8->x6, 0.0f, 1.0f);
+        GXSetViewport(-(((float)sda_m7918 + t.v[sda_m7908].x) / (float)w - 0.5f), -(((float)sda_m7914 + t.v[sda_m7908].y) / (float)h - 0.5f), (float)sda_m7ff8->x4, (float)sda_m7ff8->x6, 0.0f, 1.0f);
     } else {
-        fn_802bb810(0.0f, 0.0f, (float)sda_m7ff8->x4, (float)sda_m7ff8->x6, 0.0f, 1.0f);
+        GXSetViewport(0.0f, 0.0f, (float)sda_m7ff8->x4, (float)sda_m7ff8->x6, 0.0f, 1.0f);
     }
 }

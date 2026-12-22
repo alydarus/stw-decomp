@@ -1,22 +1,10 @@
-/* Ent_UNKNOWN_34_init @ 80176544  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 801766c4 scales a random interval by 50 frames per second. GC 801765f0 decrements +0x2c,
- * triggers at zero and removes the entity instead of reloading when +0x28 is 1. GC 80176594 identifies the entity. */
+/* Ent_UNKNOWN_34_init @ 80176544  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "match/ctx.h"
-
-typedef struct {
-    char pad[0x20];
-    f32 minSeconds, maxSeconds;
-    int oneShot;
-    u32 framesLeft;
-} Entity_8032CF1C;
-
-typedef struct {
-    f32 minSeconds, maxSeconds;
-    int oneShot;
-} S80176544;
-
-void fn_80176544(Entity_8032CF1C *entity, const S80176544 *params) {
-    entity->minSeconds = params->minSeconds;
-    entity->maxSeconds = params->maxSeconds;
-    entity->oneShot = params->oneShot;
+#include "match/entity_base.h"
+typedef struct Ent34Setup { f32 x0; f32 x4; s32 x8; } Ent34Setup;
+typedef struct Ent34 { EntBase base; u8 x14[0x20 - 0x14]; f32 x20; f32 x24; s32 x28; } Ent34;
+void fn_80176544(Ent34 *e, const Ent34Setup *s) {
+    e->x20 = s->x0;
+    e->x24 = s->x4;
+    e->x28 = s->x8;
 }

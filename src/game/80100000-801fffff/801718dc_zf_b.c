@@ -1,34 +1,12 @@
-/* zf_b @ 801718dc  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 80171800 identifies Entity_8032C334. GC 80171890/8017454c initialise data and count at +0x20/+0x24.
- * 80066840 sets active at +0x1c. 80171c70 and 80171cd0 walk the spawn points of Entity_8032C214.
- * The loop advances the index by 1 and the byte offset by 4.
- * GC 8017190c copies the zero index into the byte offset before the indexed pointer load. */
+/* zf_b @ 801718dc  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
-
-typedef struct Entity_8032C214 Entity_8032C214;
-typedef struct {
-    char pad[0x1c];
-    u8 active;
-    Entity_8032C214 **data;
-    u32 count;
-} Entity_8032C334;
-
-u8 fn_80066434(Entity_8032C334 *);
-void fn_80171c70(Entity_8032C214 *);
-void fn_80066840(Entity_8032C334 *);
-
-static inline void each(Entity_8032C334 *entity, u32 start) {
-    u32 i = start;
-    u32 offset = start;
-
-    for (; i < entity->count; i++, offset += sizeof(*entity->data)) {
-        fn_80171c70(*(Entity_8032C214 **)((char *)entity->data + offset));
-    }
-}
-
-void fn_801718dc(Entity_8032C334 *entity) {
-    if (fn_80066434(entity) && !entity->active) {
-        each(entity, 0);
-        fn_80066840(entity);
-    }
-}
+#include "match/A/ctx_A.h"
+/* entity holding a table of entities (+0x20, count +0x24): when 80066434 agrees and +0x1c is clear, each member gets
+ * 80171c70, then the entity itself 80066840 */
+typedef struct Member Member;
+typedef struct EntGroup { u8 x0[0x1c]; u8 x1c; u8 x1d[3]; Member **members; u32 count; } EntGroup;
+u8 fn_80066434(EntGroup *);
+void fn_80171c70(Member *);
+void fn_80066840(EntGroup *);
+static inline void each(EntGroup *p, int z) { int i; for (i = z; i < p->count; i++) fn_80171c70(p->members[i]); }
+void fn_801718dc(EntGroup *p) { if (fn_80066434(p)) { if (p->x1c == 0) { each(p, 0); fn_80066840(p); } } }

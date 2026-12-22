@@ -3,7 +3,7 @@
    current stage's hold and full marks (0.05 s units); past the full mark it restarts the stage animation while
    the shared counter allows (fn_801f71c4 / fn_801f71b8 < 19), otherwise marks the charge finished; between the
    marks it fires fn_801f7104(..., 5) once at the target; before the hold mark it primes the unit 0.75 s early.
-   Then it turns the unit towards the target (atan2 of the xz offset; `turned` set when the yaw changes).
+   Then it turns the unit towards the target (fn_802d1ea0 of the xz offset; `turned` set when the yaw changes).
    Rewrite of the old source without its optimisation pragma, volatile and identity helpers (same behaviour).
    Constants checked in the DOL .sdata2: 0.1, 0.05, 0.75, 1.0.
    Function-local statics: two guarded one-time initialisations (0.1f into r13-0x68c0, 20 into r13-0x68b8,
@@ -31,11 +31,11 @@ u8 fn_801f71c4(void *);
 int fn_801f71b8(void *);
 void fn_801f7104(void *, Unit *, Unit *, int);
 void fn_8007b3ec(Anim *);
-void fn_800abb38(Anim *, Anim *);
+void FUN_800abb38(Anim *, Anim *);
 void fn_801cc26c(Charge *c);
-double atan2(double, double);
+double fn_802d1ea0(double, double);
 }
-static inline f32 yaw_to(const Unit *a, const Unit *b) { return (f32)atan2(b->x - a->x, b->z - a->z); }
+static inline f32 yaw_to(const Unit *a, const Unit *b) { return (f32)fn_802d1ea0(b->x - a->x, b->z - a->z); }
 static inline bool primed(const Unit *u) { return u->f30c.b1; }
 static inline void set_yaw(Unit *u, f32 a)
 {
@@ -70,7 +70,7 @@ void fn_801cc26c(Charge *c)
                     u->rate = 1.0f;
                     u->frame = (int)(u->time / 0.05f);
                     u->f1b0.b0 = 0;
-                    fn_800abb38(&u->anim, &u->anim);
+                    FUN_800abb38(&u->anim, &u->anim);
                 } else {
                     c->who->f233.b6 = 1;
                     c->f25.b0 = 0;

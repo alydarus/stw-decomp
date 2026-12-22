@@ -1,4 +1,5 @@
 /* MeleeModule_choose_state @ 80143d3c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+/* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 /* picks the next melee state through fn_80142738 (the state setter) */
@@ -13,9 +14,9 @@ typedef struct Actor80143d3c {
     u8 x0[0xfc];
     Body80143d3c *body;
     u8 x100[0x11c - 0x100];
-    int x11c;
+    int melee_flag;
     u8 x120[0x12c - 0x120];
-    int x12c;
+    int script_override;
 } Actor80143d3c;
 typedef struct Host80143d3c {
     u8 x0[0x30c];
@@ -57,7 +58,7 @@ void fn_80143d3c(Melee80143d3c *m) {
         return;
     }
     if (m->x65.bit7) {
-        switch (m->actor->x12c) {
+        switch (m->actor->script_override) {
         case 2:
             fn_80142738(m, 2);
             return;
@@ -68,7 +69,7 @@ void fn_80143d3c(Melee80143d3c *m) {
         m->x65.bit7 = 0;
     }
     actor = m->actor;
-    if (actor->x11c != 1) {
+    if (actor->melee_flag != 1) {
         if (m->x44 != 1) {
             fn_80142738(m, 0);
         }
