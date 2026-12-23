@@ -1,4 +1,4 @@
-/* AXART3DSound @ 8029cdb8  EXACT GC/1.2.5n -O4,p -inline auto -str reuse,readonly - gama20000 (AI-generated: Claude Opus 5.5, reviewed with Codex) */
+/* AXART3DSound @ 8029cdb8  EXACT GC/1.2.5n -O4,p -inline auto -str reuse,readonly - gama20000 (AI-generated: Claude Opus 5.5, reviewed with Codex); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* The negative angles are converted to degrees in f0 before wrapping (8029ce28..2c, 8029ce7c..80). Written as one
    expression the product and the add fuse with contraction on (95 words), so the degrees are kept in `angle`.
    As in the DOL, indices are unchecked (8029ceac..8029cee0). 8029cda8 and 8029cdb0 write the two scales.
@@ -8,7 +8,7 @@
    reached from one base register (8029cde0, 8029ceac, 8029cec4, 8029ced0, 8029ced8, 8029cee0): defined in this file. 802aae30 returns the sound mode; 3 is MIX_SOUND_MODE_DPL2 in the SDK header mix.h */
 #include "refs/tp/libs/dolphin/include/dolphin/axart.h"
 
-u32 fn_802aae30(void);
+u32 MIXGetSoundMode(void);
 
 static u8 lbl_80344bd0[360] = {
     64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81,
@@ -176,7 +176,7 @@ void AXART3DSound(AXART_3D *articulator) {
 
         articulator->update = 0;
 
-        if (fn_802aae30() == 3) {
+        if (MIXGetSoundMode() == 3) {
             articulator->pan = lbl_80344ea0[h];
         } else {
             articulator->pan = lbl_80344bd0[h];
