@@ -1,4 +1,4 @@
-/* fn_801e441c @ 801e441c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801e441c @ 801e441c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    AI-generated. Clean rewrite of the catalogued target pick (no 36 padding virtuals). Walks the entity
    manager at 8035b330 (first / get / next: 8006aeb4, 8006aefc, 8006aed8) and keeps the pickup of kind 1..3
    or 7..9 whose age (+0x50, unsigned) reaches the minimum and whose position is nearest to the leader;
@@ -47,9 +47,9 @@ struct EntityManager;
 extern "C" {
 extern EntityManager D_8035b330;
 extern f32 sda_m8000;
-u32 fn_8006aeb4(EntityManager *m);
-u32 fn_8006aed8(EntityManager *m, u32 it);
-Pickup *fn_8006aefc(EntityManager *m, u32 it);
+u32 EntityManager_first_pickup(EntityManager *m);
+u32 EntityManager_next_pickup(EntityManager *m, u32 it);
+Pickup *EntityManager_get_pickup(EntityManager *m, u32 it);
 Pickup *fn_801e441c(Aim *a);
 }
 
@@ -65,8 +65,8 @@ Pickup *fn_801e441c(Aim *a)
     } else {
         min_age = (u32)(0.1f * sda_m8000);
     }
-    for (it = fn_8006aeb4(&D_8035b330); it != 0; it = fn_8006aed8(&D_8035b330, it)) {
-        Pickup *u = fn_8006aefc(&D_8035b330, it);
+    for (it = EntityManager_first_pickup(&D_8035b330); it != 0; it = EntityManager_next_pickup(&D_8035b330, it)) {
+        Pickup *u = EntityManager_get_pickup(&D_8035b330, it);
         int k = u->kind;
         if ((k >= 7 && k <= 9) || (k >= 1 && k <= 3)) {
             if (u->age >= min_age) {

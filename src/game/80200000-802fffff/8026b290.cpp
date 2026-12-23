@@ -1,4 +1,4 @@
-/* 8026b290 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026b290 */
+/* 8026b290 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026b290; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -35,7 +35,7 @@ struct Made {
 extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
-int fn_8006af5c(Loader *, int);
+int EntityManager_find_text_database(Loader *, int);
 int fn_8007675c(void *, int, int);
 void fn_801d5c54(Made *, const Vec4 &, const Vec4 &, float, const Vec4 &, const Vec4 &, int, int, int, int, float, float);
 void fn_801cfc58(Made *, int, int);
@@ -48,7 +48,7 @@ Made *fn_8026b290(Loader *o, Ref *ref) {
     Vec4 a(d->xc);
     Vec4 b(d->x48);
     Vec4 c(d->x54);
-    int id = fn_8006af5c(o, d->x74);
+    int id = EntityManager_find_text_database(o, d->x74);
     int u = fn_8007675c(D_80361bf8, o->x3c + d->x7c, id);
     float f = d->x80;
     float g = d->x84;

@@ -1,4 +1,4 @@
-/* 80075cc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80075cc0 */
+/* 80075cc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80075cc0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -12,10 +12,10 @@ struct List { Tr *p; u32 n; u32 Count() { return n; } Tr *At(u32 i) { return &p[
 extern "C" List sda13_m733c;
 struct Cur { char p0[0x14]; int x14; Key *x18, *x1c; };
 extern "C" char D_8035b330[];
-extern "C" Cur *fn_8006b4d4(char *, int);
+extern "C" Cur *EntityManager_get_pf_linker(char *, int);
 extern "C" void fn_801777c4(Cur *, int);
 extern "C" void fn_80075cc0(int id, u32 a, u32 b) {
-    Cur *c = fn_8006b4d4(D_8035b330, id);
+    Cur *c = EntityManager_get_pf_linker(D_8035b330, id);
     u32 pos = 0;
     u8 gotA = 0;
     u8 gotB = 0;

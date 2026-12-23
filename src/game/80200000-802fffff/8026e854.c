@@ -1,4 +1,4 @@
-/* 8026e854 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026e854 */
+/* 8026e854 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026e854; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p[0x1c]; int x1c; char p20[0x3c - 0x20]; int x3c; char p40[4]; int x44; char p48[4]; int x4c; } Q;
@@ -7,7 +7,7 @@ typedef struct C C;
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 extern C *fn_80268b30(int, void *, char *, int, int);
 extern C *fn_801d0f68(C *);
-extern int fn_8006af5c(X *, int);
+extern int EntityManager_find_text_database(X *, int);
 extern int fn_8007675c(void *, char *, int);
 extern void fn_801d108c(C *, int, int, char *, int);
 static inline int eq(char *p, char *t) {
@@ -25,7 +25,7 @@ C *fn_8026e854(X *o, Q **pa) {
     c = fn_80268b30(0x38, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (c) c = fn_801d0f68(c);
     a->x1c = 0;
-    r = fn_8006af5c(o, a->x3c);
+    r = EntityManager_find_text_database(o, a->x3c);
     name = o->x3c + a->x44;
     r = fn_8007675c(D_80361bf8, name, r);
     fn_801d108c(c, r, a->x4c, name, eq(name, D_8030daf8 + 0x222));
