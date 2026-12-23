@@ -1,4 +1,6 @@
-/* 8000d7bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000d7bc */
+/* 8000d7bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000d7bc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The links at +0x3c and +0x40 are prev and next: this function sets them when it adds a node at the end, and 8000da38
+   deletes the list from first through +0x40. */
 //CPP
 #include "match/ctx.h"
 
@@ -31,7 +33,7 @@ struct NB : B { int x20; u32 x24; E *x28; U8 x2c, x2d; char p2e[2]; int x30; int
     NB();
     void set(U8 a, U8 b) { x24 = 0x1f; x2c = a; x2d = b; }
 };
-struct N : NB { N *x3c; N *x40; N(N *prev) { x3c = prev; x40 = 0; } };
+struct N : NB { N *prev; N *next; N(N *before) { prev = before; next = 0; } };
 inline NB::NB() {
     x20 = 0;
     set(sda_m784c, sda_m7848);
@@ -41,17 +43,17 @@ inline NB::NB() {
     x38 = 0;
 }
 extern "C" N *fn_8000d7bc(struct L *l);
-struct L { N *x0; N *x4; };
+struct L { N *first; N *last; };
 N *fn_8000d7bc(L *l) {
-    if (l->x4) {
+    if (l->last) {
         int save = sda_m61a0;
         N *n;
         sda_m61a0 = 0x20;
         n = (N *)fn_80268b30(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        new (n) N(l->x4);
+        new (n) N(l->last);
         sda_m61a0 = save;
-        l->x4->x40 = n;
-        l->x4 = n;
+        l->last->next = n;
+        l->last = n;
     } else {
         int save = sda_m61a0;
         N *n;
@@ -59,8 +61,8 @@ N *fn_8000d7bc(L *l) {
         n = (N *)fn_80268b30(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         new (n) N(0);
         sda_m61a0 = save;
-        l->x0 = n;
-        l->x4 = n;
+        l->first = n;
+        l->last = n;
     }
-    return l->x4;
+    return l->last;
 }

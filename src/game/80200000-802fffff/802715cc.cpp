@@ -1,4 +1,4 @@
-/* 802715cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802715cc */
+/* 802715cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802715cc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -9,13 +9,13 @@
 typedef unsigned int u32;
 extern "C" {
 extern char D_8033e328[], D_8030daf8[];
-void fn_8000540c(void *, int, u32);
+void memset(void *, int, u32);
 void *fn_80268b30(u32, char *, const char *, int, int);
 char *fn_802cd314(char *, const char *);
 }
 struct Name {
     char text[0x32];
-    void Clear() { fn_8000540c(text, 0, 0x32); }
+    void Clear() { memset(text, 0, 0x32); }
     void Set(const char *s) { fn_802cd314(text, s); }
 };
 struct Request {

@@ -1,8 +1,8 @@
-/* fn_80072fc8 @ 80072fc8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_80072fc8 @ 80072fc8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Sets the frame rate: 50 (second parameter 0) or 60, as a byte at 0x80477c84 and a float at 0x80477c80, then the
  * frame time 1/rate (0x80478758), its square (0x8047875c) and 15, 20 and 7 frames' worth of time (0x80478760,
  * 0x80478764, 0x80478768).
- * Written from the binary (no twin with this shape). The callers (fn_80005e04) pass the object at 0x80360434 first,
+ * Written from the binary (no twin with this shape). The callers (demo_Init) pass the object at 0x80360434 first,
  * a this pointer the body never reads; it is kept so the prototype matches the calls.
  * GC 80072fd8 stb r0, -0x7ffc(r13) references D_80477c84; the unit uses the frame-rate byte.
  * GC 80072fdc stfs f0, -0x8000(r13) references D_80477c80; the unit uses the floating-point frame rate.

@@ -1,4 +1,4 @@
-/* 801081d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_801081d4 */
+/* 801081d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_801081d4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -149,7 +149,7 @@ struct V0 { char p0[0xc]; virtual void f0(unsigned char); };
 struct V1 { char p0[8]; virtual void g0(); virtual int f1(void *); };
 extern int FUN_80007d68(const void *, const char *);
 extern int FUN_80007e84(int, int);
-extern int FUN_80007ee0(const void *, int);
+extern int __ct__10UNI_STRINGFRC10UNI_STRING(const void *, int);
 extern int FUN_80007fb4(const void *, int);
 extern int FUN_800081f0(const void *, const void *);
 extern int FUN_800086bc(const void *, int, const void *);
@@ -338,7 +338,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
         param_1[4] = *local_3c[0];
         piVar14 = local_3c[0] + 1;
         for (uVar4 = 0; uVar1 = FUN_800f6cf4(piVar14), uVar4 < uVar1; uVar4 = uVar4 + 1) {
-            FUN_80007ee0(auStack_178, FUN_80112284(piVar14, uVar4));
+            __ct__10UNI_STRINGFRC10UNI_STRING(auStack_178, FUN_80112284(piVar14, uVar4));
             uVar1 = FUN_80106488(auStack_178);
             FUN_80007fb4(auStack_178, 0xffffffff);
             if ((int)uVar1 != -1) {
@@ -361,7 +361,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007fb4(auStack_17c, 0xffffffff);
             }
             if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"ITEMS")) {
-                FUN_80007ee0(auStack_184, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_184, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_184);
                 FUN_80007fb4(auStack_184, 0xffffffff);
                 if (cVar9 == 0) {
@@ -372,7 +372,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_f0, FUN_80112284(piVar14, 1));
                 FUN_801224a8(param_1 + 10, FUN_80112284(piVar14, 1), &local_f0);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"ACTIONS")) {
-                FUN_80007ee0(auStack_188, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_188, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_188);
                 FUN_80007fb4(auStack_188, 0xffffffff);
                 if (cVar9 == 0) {
@@ -383,7 +383,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_f4 + 0x10, FUN_80112284(piVar14, 1));
                 FUN_80121f80(param_1 + 0xf, FUN_80112284(piVar14, 1), &local_f4);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"BOOL")) {
-                FUN_80007ee0(auStack_18c, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_18c, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_18c);
                 FUN_80007fb4(auStack_18c, 0xffffffff);
                 if (cVar9 == 0) {
@@ -394,7 +394,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_f8, FUN_80112284(piVar14, 1));
                 FUN_80121a58(param_1 + 0x14, FUN_80112284(piVar14, 1), &local_f8);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"TPAGE")) {
-                FUN_80007ee0(auStack_190, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_190, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_190);
                 FUN_80007fb4(auStack_190, 0xffffffff);
                 if (cVar9 == 0) {
@@ -405,7 +405,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_fc, FUN_80112284(piVar14, 1));
                 FUN_80121530(param_1 + 0x23, FUN_80112284(piVar14, 1), &local_fc);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"TEXTURE")) {
-                FUN_80007ee0(auStack_194, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_194, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_194);
                 FUN_80007fb4(auStack_194, 0xffffffff);
                 if (cVar9 == 0) {
@@ -416,7 +416,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_100, FUN_80112284(piVar14, 1));
                 FUN_80121008(param_1 + 0x28, FUN_80112284(piVar14, 1), &local_100);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"SPRITE")) {
-                FUN_80007ee0(auStack_198, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_198, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_198);
                 FUN_80007fb4(auStack_198, 0xffffffff);
                 if (cVar9 == 0) {
@@ -427,7 +427,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_104 + 0x80, FUN_80112284(piVar14, 1));
                 FUN_80120ae0(param_1 + 5, FUN_80112284(piVar14, 1), &local_104);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"FLIPBOOK")) {
-                FUN_80007ee0(auStack_19c, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_19c, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_19c);
                 FUN_80007fb4(auStack_19c, 0xffffffff);
                 if (cVar9 == 0) {
@@ -438,7 +438,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_108 + 0x80, FUN_80112284(piVar14, 1));
                 FUN_80120ae0(param_1 + 5, FUN_80112284(piVar14, 1), &local_108);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"BUTTON")) {
-                FUN_80007ee0(auStack_1a0, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1a0, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_1a0);
                 FUN_80007fb4(auStack_1a0, 0xffffffff);
                 if (cVar9 == 0) {
@@ -449,7 +449,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_10c + 0x80, FUN_80112284(piVar14, 1));
                 FUN_80120ae0(param_1 + 5, FUN_80112284(piVar14, 1), &local_10c);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"SLIDER")) {
-                FUN_80007ee0(auStack_1a4, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1a4, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_1a4);
                 FUN_80007fb4(auStack_1a4, 0xffffffff);
                 if (cVar9 == 0) {
@@ -460,7 +460,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_110 + 0x80, FUN_80112284(piVar14, 1));
                 FUN_80120ae0(param_1 + 5, FUN_80112284(piVar14, 1), &local_110);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"MENU")) {
-                FUN_80007ee0(auStack_1a8, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1a8, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_1a8);
                 FUN_80007fb4(auStack_1a8, 0xffffffff);
                 if (cVar9 == 0) {
@@ -476,11 +476,11 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                     param_1[1] = local_114;
                 }
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"LABEL")) {
-                FUN_80007ee0(auStack_1ac, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1ac, FUN_80112284(piVar14, 1));
                 iVar3 = FUN_80106488(auStack_1ac);
                 FUN_80007fb4(auStack_1ac, 0xffffffff);
                 if (iVar3 == -1) {
-                    FUN_80007ee0(auStack_1b0, FUN_80112284(piVar14, 1));
+                    __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1b0, FUN_80112284(piVar14, 1));
                     cVar9 = FUN_80106a5c(param_1, auStack_1b0);
                     FUN_80007fb4(auStack_1b0, 0xffffffff);
                     if (cVar9 == 0) {
@@ -495,7 +495,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_118, FUN_80112284(piVar14, 1));
                 FUN_8011ff28(param_1 + 0x2d, FUN_80112284(piVar14, 1), &local_118);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"NUM")) {
-                FUN_80007ee0(auStack_1b4, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1b4, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_1b4);
                 FUN_80007fb4(auStack_1b4, 0xffffffff);
                 if ((cVar9 == 0) || (uVar4 = FUN_800f6cf4(piVar14), uVar4 < 6)) {
@@ -506,7 +506,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_11c + 0x80, FUN_80112284(piVar14, 1));
                 FUN_80120ae0(param_1 + 5, FUN_80112284(piVar14, 1), &local_11c);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"TEXT")) {
-                FUN_80007ee0(auStack_1b8, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1b8, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_1b8);
                 FUN_80007fb4(auStack_1b8, 0xffffffff);
                 if ((cVar9 == 0) || (uVar4 = FUN_800f6cf4(piVar14), uVar4 < 8)) {
@@ -517,7 +517,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_80007e84(local_120 + 0x80, FUN_80112284(piVar14, 1));
                 FUN_80120ae0(param_1 + 5, FUN_80112284(piVar14, 1), &local_120);
             } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"INT")) {
-                FUN_80007ee0(auStack_1bc, FUN_80112284(piVar14, 1));
+                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1bc, FUN_80112284(piVar14, 1));
                 cVar9 = FUN_80106a5c(param_1, auStack_1bc);
                 FUN_80007fb4(auStack_1bc, 0xffffffff);
                 if (cVar9 == 0) {
@@ -550,7 +550,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                 FUN_801229d0(param_1 + 0x19, FUN_80112284(piVar14, 1), &local_124);
             } else {
                 if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"IF") && (uVar4 = FUN_800f6cf4(piVar14), uVar4 >= 4)) {
-                    FUN_80007ee0(auStack_1c0, FUN_80112284(piVar14, 2));
+                    __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1c0, FUN_80112284(piVar14, 2));
                     cVar9 = FUN_8010622c(auStack_1c0);
                     FUN_80007fb4(auStack_1c0, 0xffffffff);
                     if (cVar9 != 0) {
@@ -568,7 +568,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                         }
                     }
                 } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"EMITTER")) {
-                    FUN_80007ee0(auStack_1c4, FUN_80112284(piVar14, 1));
+                    __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1c4, FUN_80112284(piVar14, 1));
                     cVar9 = FUN_80106a5c(param_1, auStack_1c4);
                     FUN_80007fb4(auStack_1c4, 0xffffffff);
                     if (cVar9 == 0) {
@@ -579,7 +579,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                     FUN_80007e84(local_128 + 0x80, FUN_80112284(piVar14, 1));
                     FUN_80120ae0(param_1 + 5, FUN_80112284(piVar14, 1), &local_128);
                 } else if (eq((void *)FUN_80112284(piVar14, 0), (const signed char *)"LINE")) {
-                    FUN_80007ee0(auStack_1c8, FUN_80112284(piVar14, 1));
+                    __ct__10UNI_STRINGFRC10UNI_STRING(auStack_1c8, FUN_80112284(piVar14, 1));
                     cVar9 = FUN_80106a5c(param_1, auStack_1c8);
                     FUN_80007fb4(auStack_1c8, 0xffffffff);
                     if (cVar9 == 0) {

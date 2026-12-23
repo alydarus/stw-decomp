@@ -1,4 +1,4 @@
-/* 80181454 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80181454 */
+/* 80181454 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80181454; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
@@ -6,7 +6,7 @@ typedef struct { struct F8 f; char p1[0x14 - 1]; float x14; float x18; char p1c[
 typedef struct { C c[5]; } R;
 typedef struct { int x0; unsigned x4; unsigned x8; char pc[4]; unsigned x10; unsigned x14; char p18[0x30 - 0x18]; float x30, x34, x38, x3c, x40, x44, x48, x4c, x50; char p54[0x6c - 0x54]; u8 x6c; char p6d[0xe4 - 0x6d]; float xe4; char pe8[0x21b8 - 0xe8]; R g[6]; char pr[0x5d4c - 0x21b8 - 6 * 0xdc]; char x5d4c[0x1e0]; char x5f2c[0x1e0]; } O;
 extern u8 sda_m6cbd;
-extern void fn_8000540c(void *, int, int);
+extern void memset(void *, int, int);
 void fn_80181454(O *o, unsigned w, unsigned h) {
     unsigned i;
     int j;
@@ -35,6 +35,6 @@ void fn_80181454(O *o, unsigned w, unsigned h) {
     o->x4c = -1.0f;
     o->x50 = 0.0f;
     o->x30 = 49.0f;
-    fn_8000540c(o->x5d4c, 0, 0x1e0);
-    fn_8000540c(o->x5f2c, 0, 0x1e0);
+    memset(o->x5d4c, 0, 0x1e0);
+    memset(o->x5f2c, 0, 0x1e0);
 }

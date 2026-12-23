@@ -1,4 +1,4 @@
-/* 80268b30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80268b30 */
+/* 80268b30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80268b30; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 static const char * const pre_[] = {"PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"};
 static const char * const ord_[] = {"\012\012", " Audio in ARAM  is using: %dK\012", " Anims in ARAM are using: %dK\012", "\012", "  >> FREE MAIN MEMORY: %dK <<\012", "  >> FREE MAIN MEMORY: %dK (in 24 meg mode) <<\012", "  >> FREE ARAM MEMORY: %dK <<\012\012"};
@@ -11,7 +11,7 @@ extern char sda_m6198;
 extern void fn_80296a30(const char *, ...);
 extern void fn_80296ab0(const char *, ...);
 extern void fn_80268f30(void);
-extern void fn_8000540c(void *, int, u32);
+extern void memset(void *, int, u32);
 inline static u32 rnd(u32 v, u32 a)
 {
   return a * (((v + a) - 1) / a);
@@ -72,7 +72,7 @@ void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align)
     size = size + (q - p);
     D_8044e550[i] = p + size;
     if (q - (int) p)
-      fn_8000540c((void *) s, -1, q - p);
+      memset((void *) s, -1, q - p);
     *((u32 *) p) = size;
     if (D_8044e550[i] == D_80450c60[i])
     {

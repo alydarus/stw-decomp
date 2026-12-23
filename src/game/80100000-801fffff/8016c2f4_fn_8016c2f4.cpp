@@ -1,4 +1,4 @@
-/* fn_8016c2f4 @ 8016c2f4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_8016c2f4 @ 8016c2f4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Rewritten from its structural twin 8016c5b4 (e42a817), which inlines this word reader and then looks the word up;
  * here it stands alone and returns the 0x803c5b88 buffer. The Xbox build has the same reader as methods (number
  * reader 0x0009e550: stream get and end test out of line, buffer 0x100 bytes followed by the newline flag). The
@@ -19,7 +19,7 @@ struct T8016c2f4 {
     char p18[4];
     /* vtable 0x803115f0 (vptr at +0x1c); the slot types are those the GC bodies show, as in 80188430 */
     virtual ~T8016c2f4();                  /* +08 fn_8000ba74 */
-    virtual u8 xc_(u16 *, u8);           /* +0c FUN_8000b0e8 */
+    virtual u8 xc_(u16 *, u8);           /* +0c Open__10PackedFileFPCUs */
     virtual u8 x10_();                   /* +10 FUN_8000bbc8 */
     virtual u8 x14_();                   /* +14 fn_8000bc7c */
     virtual u8 x18_(u8);                 /* +18 fn_8000c120 */

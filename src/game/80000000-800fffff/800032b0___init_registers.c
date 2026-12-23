@@ -1,7 +1,8 @@
-/* 800032b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800032b0 */
+/* __init_registers @ 800032b0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800032b0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   SDK symbol of __start.c: the first call of __start (80003154); clears the registers and loads r1, r2 and r13. */
 #include "match/ctx.h"
 extern char _stack_addr[], _SDA2_BASE_[], _SDA_BASE_[];
-asm void fn_800032b0(void) {
+asm void __init_registers(void) {
     nofralloc
     li r0, 0
     li r3, 0

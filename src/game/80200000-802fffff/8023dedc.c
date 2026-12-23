@@ -1,4 +1,4 @@
-/* 8023dedc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023dedc */
+/* 8023dedc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023dedc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { float h; int pad; } P;
@@ -11,7 +11,7 @@ extern M34 D_803180a4;
 extern Cell (*sda_m63a0)[64];
 extern S3 D_803e3e80[64][4][64][4];
 extern char D_80443e80[];
-extern void fn_8000540c(void *, int, int);
+extern void memset(void *, int, int);
 extern void fn_80295c70(void *, int);
 static inline int rnd(float f) {
     int r;
@@ -26,7 +26,7 @@ static inline void sw(void *b, u32 o, u32 i, u32 j, u32 k) {
 static inline void sw2(float *f) { *(u32 *)f = Sw(*(u32 *)f); }
 int fn_8023dedc(Cell (*in)[64]) {
     u32 o, i, j, k;
-    fn_8000540c(D_80443e80, 0, 0x4000);
+    memset(D_80443e80, 0, 0x4000);
     D_80318044.m[0][0] = 0.001953125f;
     D_80318044.m[1][2] = -0.001953125f;
     D_80318074.m[0][0] = 0.00048828125f;

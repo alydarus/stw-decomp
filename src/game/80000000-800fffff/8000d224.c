@@ -1,8 +1,10 @@
-/* 8000d224 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000d224 */
+/* 8000d224 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000d224; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The two keys at +0xc and +0x10 mark empty and deleted entries of the hash table: the names of 8000da38 and 8000c3e0,
+   which skip entries whose key equals either. */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { u32 x0; u32 x4; u32 x8; } E;
-typedef struct { u32 n; E *tab; int x8; u32 xc; u32 x10; } O;
+typedef struct { u32 n; E *tab; int x8; u32 empty; u32 deleted; } O;
 typedef struct { E *p; } H;
 extern char D_803115d0[];
 extern char D_802df550[];
@@ -24,10 +26,10 @@ void fn_8000d224(O *o, u32 n) {
     o->tab = fn_80268b30((o->n * sizeof(E) + 3) & ~3, D_803115d0, D_802df550 + 0x19c, 0x38, 4);
     for (i = 0; i < o->n; i++) {
         e = &o->tab[i];
-        if (e) e->x0 = o->xc;
+        if (e) e->x0 = o->empty;
     }
     for (; p != end; p++) {
-        if (p->x0 != o->xc && p->x0 != o->x10) fn_8000c3e0(o, p, &p->x4);
+        if (p->x0 != o->empty && p->x0 != o->deleted) fn_8000c3e0(o, p, &p->x4);
     }
     fn_8000e818(&h);
 }

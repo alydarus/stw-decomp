@@ -1,4 +1,4 @@
-/* __sinit @ 801702b8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* __sinit @ 801702b8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * The .ctors entry at 802de114 targets 801702b8. GC 80170368/374 passes 80170508 as the constructor for
  * 87 records of size 0x84. This unit emits the three instructions at 80170508; its type name is an address label.
  * The writable matrix, five colours and table begin at 803c2e08, +0x40 and +0x4c. The table is used at 8016e8c4.
@@ -8,7 +8,7 @@
  * The names at +0x40 and +0x52 follow battlestats_generated.h; the record stride here is 0x84. */
 #include "match/ctx.h"
 
-extern "C" void *fn_8000540c(void *, int, u32);
+extern "C" void *memset(void *, int, u32);
 
 struct H16 {
     explicit H16(u16 value) : v(value) {}
@@ -71,8 +71,8 @@ struct Table_803c2e54 {
         x2d1b = 1;
         x2d1c = 50;
         x2d20 = 10;
-        fn_8000540c(x2cdc, 0, sizeof(x2cdc));
-        fn_8000540c(rec, 0, sizeof(rec));
+        memset(x2cdc, 0, sizeof(x2cdc));
+        memset(rec, 0, sizeof(rec));
         for (i = 0; i < 87; i++) {
             rec[i].init_x40();
         }

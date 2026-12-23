@@ -1,4 +1,4 @@
-/* fn_8016bdd8 @ 8016bdd8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_8016bdd8 @ 8016bdd8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Same reader as 8016c2f4 (structural twin 8016c5b4 in e42a817) accepting digits, '-' and '.', converted with
  * fn_802cd3e8 (atof-like, double result); -1.0f when a comment is met and comments are not allowed. Shape matches the
  * Xbox counterpart 0x0009e550: same tests, same flag handling, the string-to-number call at the end.
@@ -19,7 +19,7 @@ struct T8016bdd8 {
     char p18[4];
     /* vtable 0x803115f0 (vptr at +0x1c); the slot types are those the GC bodies show, as in 80188430 */
     virtual ~T8016bdd8();                  /* +08 fn_8000ba74 */
-    virtual u8 xc_(u16 *, u8);           /* +0c FUN_8000b0e8 */
+    virtual u8 xc_(u16 *, u8);           /* +0c Open__10PackedFileFPCUs */
     virtual u8 x10_();                   /* +10 FUN_8000bbc8 */
     virtual u8 x14_();                   /* +14 fn_8000bc7c */
     virtual u8 x18_(u8);                 /* +18 fn_8000c120 */

@@ -1,4 +1,6 @@
-/* 8000da38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000da38 */
+/* 8000da38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000da38; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The file record starts with a DVDFileInfo (8000b0e8 fills it with DVDFastOpen and closes it with DVDClose): +0x34 is
+   its length. +0x4c is the pack file, the name used by 8000ba74 and 8000bbc8. */
 //CPP
 #include "match/ctx.h"
 
@@ -44,7 +46,7 @@ template <class E> struct Vec {
         arr[n++] = t;
     }
 };
-struct Handle { char x0[0x34]; u32 x34; char x38[0x14]; u32 x4c; };
+struct Handle { char x0[0x34]; u32 length; char x38[0x14]; void *pack; };
 extern "C" Vec<Handle *> D_8034da9c;    /* handles that are free again */
 template <class T> struct Buffer {
     T *data;
@@ -78,7 +80,7 @@ struct Stream {    /* destructor out of line: 0x8000ba74 */
     u32 users;
     ~Stream() {
         if (handle) {
-            if (handle->x34 || handle->x4c) Close();
+            if (handle->length || handle->pack) Close();
             D_8034da9c.push(handle);
             handle = 0;
         }
