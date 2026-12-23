@@ -1,0 +1,5 @@
+/* fn_8022777c @ 8022777c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
+/* Virtual function: +0xec of the class table 80330dfc (Ent_LADDER_POSITION_MARKER); +0xec of the class table 8033a0b0 (Ent_POSITION_MARKER); +0xec of the class table 8033f2b8. */
+#include "match/ctx.h"
+typedef struct { char p0[0x24]; int x24; } Ent_LADDER_POSITION_MARKER;
+int fn_8022777c(Ent_LADDER_POSITION_MARKER *self) { return self->x24; }

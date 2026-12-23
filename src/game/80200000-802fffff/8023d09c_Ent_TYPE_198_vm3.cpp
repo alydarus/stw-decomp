@@ -45,9 +45,12 @@ struct RigidBodies {
 extern "C" RigidBodies D_8038d280;
 struct Door;
 struct EntityManager { char p0[0x14]; };
-/* vtable 0x8033d2b8 */
-struct Door {
-    char p0[0x44];
+/* the entity part, vtable 0x8033d2b8 */
+struct EntityPart { virtual void v08(); char p4[0x20 - 4]; };
+/* told when the motion has ended; vtable 0x8033d3e4 */
+struct MotionListener { virtual void fn_8023d09c() = 0; };
+struct Door : EntityPart, MotionListener {
+    char p24[0x44 - 0x24];
     int openingTrigger, openedTrigger;
     int closingTrigger, closedTrigger;
     int groupIndex;
@@ -56,6 +59,7 @@ struct Door {
     u8 open, moving, forceClose;
     f32 timer;
     u32 inside;
+    virtual void fn_8023d09c();
 };
 extern "C" {
 extern EntityManager D_8035b330;
@@ -64,21 +68,21 @@ void EntityManager_trigger(EntityManager *, int id, Door *by);       /* triggers
 void fn_8023d21c(Door *);
 }
 /* the motion has ended: turns the door over */
-/* called through the thunk 0x8023d87c (r3 - 0x20): a virtual function of the base class at +0x20, left out above */
-extern "C" void fn_8023d09c(Door *d) {
-    d->moving = 0;
-    if (!d->open) {
-        d->open = 1;
-        D_8038d280.body[d->openBody].Halt();
-        fn_800d9660(&D_8038d280.body[d->closeBody]);
-        EntityManager_trigger(&D_8035b330, d->openedTrigger, d);
+/* called through the thunk 0x8023d87c (r3 - 0x20), which the compiler adds for the base class at +0x20 */
+void Door::fn_8023d09c() {
+    moving = 0;
+    if (!open) {
+        open = 1;
+        D_8038d280.body[openBody].Halt();
+        fn_800d9660(&D_8038d280.body[closeBody]);
+        EntityManager_trigger(&D_8035b330, openedTrigger, this);
     } else {
-        d->open = 0;
-        D_8038d280.body[d->closeBody].Halt();
-        fn_800d9660(&D_8038d280.body[d->openBody]);
-        EntityManager_trigger(&D_8035b330, d->closedTrigger, d);
-        if (!d->inside) Entity_remove_from_update_list(d);
+        open = 0;
+        D_8038d280.body[closeBody].Halt();
+        fn_800d9660(&D_8038d280.body[openBody]);
+        EntityManager_trigger(&D_8035b330, closedTrigger, this);
+        if (!inside) Entity_remove_from_update_list(this);
     }
-    d->forceClose = 0;
-    fn_8023d21c(d);
+    forceClose = 0;
+    fn_8023d21c(this);
 }

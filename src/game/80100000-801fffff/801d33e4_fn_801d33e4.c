@@ -1,0 +1,12 @@
+/* fn_801d33e4 @ 801d33e4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
+/* Virtual function: +0x14 of the class table 80330ca8 (Ent_KILLZONE). */
+#include "match/ctx.h"
+/* +0x304 / +0x308 the links and their number, +0xb08 the number of targets (801d3450) */
+typedef struct { char p0[0x1f]; u8 x1f; } Link;
+typedef struct { char p0[0x304]; Link **links; u32 link_count; char p30c[0xb08 - 0x30c]; u32 target_count; } Ent_KILLZONE;
+void fn_801d33e4(Ent_KILLZONE *killzone) {
+    u32 i;
+    for (i = 0; i < killzone->link_count; i++) killzone->links[i]->x1f = 0;
+    while (killzone->link_count != 0) killzone->link_count--;
+    while (killzone->target_count != 0) killzone->target_count--;
+}

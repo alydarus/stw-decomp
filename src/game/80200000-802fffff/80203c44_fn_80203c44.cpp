@@ -1,0 +1,45 @@
+/* fn_80203c44 @ 80203c44  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
+/* Virtual function: +0xc of the class table 803376cc. */
+#include "match/ctx.h"
+#include "include/gc_types.h"
+#include "include/skeleton_generated.h"
+struct V4 {
+    f32 x, y, z, w;
+    V4() {}
+    /* w is left out: the DOL stores f8, which nothing sets, at 80203d1c (ORIGINAL READS UNSET VALUE; fix for PC port: set w) */
+    V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    V4 operator+(const V4 &o) const { return V4(x + o.x, y + o.y, z + o.z); }
+    V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
+    V4 operator*(f32 s) const { return V4(x * s, y * s, z * s); }
+};
+struct Mtx44 {
+    f32 m[4][4];
+    V4 operator*(const V4 &v) const {
+        return V4(m[0][3] + (v.x * m[0][0] + v.y * m[0][1] + v.z * m[0][2]),
+                  m[1][3] + (v.x * m[1][0] + v.y * m[1][1] + v.z * m[1][2]),
+                  m[2][3] + (v.x * m[2][0] + v.y * m[2][1] + v.z * m[2][2]));
+    }
+};
+struct Character { char p0[0x188]; struct Skeleton *skeleton; Mtx44 *bone_matrices; };
+extern "C" Mtx44 D_803d67d8;
+/* the matrix of a bone, as in 802035cc */
+static inline Mtx44 *bone_mtx(struct Skeleton *sk, Character *c, int v) {
+    s8 id;
+    u8 k;
+    if (sk == NULL) return &D_803d67d8;
+    id = v;
+    k = id;
+    if (id < 0x23) k = sk->bone_map[id];
+    if (k >= sk->bone_count) k = sk->bone_map[0];
+    return &c->bone_matrices[k];
+}
+struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; char p50[4]; };
+struct Swarm { int x0; Character *owner; };
+extern "C" void fn_80203c44(Swarm *self, f32 *width, Bolt *bolts, u8 count) {
+    *width = 0.05f;
+    Character *owner = self->owner;
+    struct Skeleton *skeleton = owner->skeleton;
+    Mtx44 *bone = bone_mtx(skeleton, owner, 6);
+    V4 start = *bone * V4(0.0f, 0.32f, -0.16f);
+    for (u8 i = 0; i < count; i++) bolts[i].pos = start;
+}

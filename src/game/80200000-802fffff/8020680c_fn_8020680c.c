@@ -1,0 +1,3 @@
+/* fn_8020680c @ 8020680c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
+/* Virtual function: +0x128 of the class table 803388e4. */
+void fn_8020680c(void) {}

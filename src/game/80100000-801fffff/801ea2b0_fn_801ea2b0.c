@@ -1,0 +1,10 @@
+/* fn_801ea2b0 @ 801ea2b0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
+/* Virtual function: +0x128 of the class table 803318a4 (ActRideLadon). */
+#include "match/ctx.h"
+typedef struct ActRideLadon { char p0[0x5c]; u8 x5c_0 : 1, x5c_1 : 7; } ActRideLadon;
+typedef struct { char p0[0x2c]; ActRideLadon *x2c; } LadonManager;
+extern LadonManager *sda_m6800;
+void fn_801ea2b0(ActRideLadon *self) {
+    self->x5c_0 = 0;
+    sda_m6800->x2c = 0;
+}
