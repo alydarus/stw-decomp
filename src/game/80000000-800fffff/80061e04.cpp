@@ -84,8 +84,8 @@ extern "C" void fn_80061e04(T *t) {
     u32 size;
     u8 ok;
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
-    else scpy(path, D_802ec9e0 + 0x1ab);
-    strcat(path, D_802ec9e0 + 0x1ac);
+    else scpy(path, &D_802ec9e0[0x1ab]);    /* "" */
+    strcat(path, &D_802ec9e0[0x1ac]);    /* "WORLD" */
     ext = D_802ec998;
     strcpy(full, path);
     strcat(full, (char *)&ext);
@@ -98,7 +98,7 @@ extern "C" void fn_80061e04(T *t) {
     { u32 hdr; rd(&st, &hdr, 4); size = (hdr >> 24) | (((hdr >> 8) & 0xff00) | ((hdr << 24) | ((hdr << 8) & 0xff0000))); }
     st.pos = st.base;
     if (st.pos < st.lo || st.end <= st.pos) vrefill(&st);
-    mem = fn_80268b30(size + 0x10, D_80316cb0, D_802ec9e0 + 0x1b2, 0x17b, 0x20);
+    mem = fn_80268b30(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0x17b, 0x20);    /* "model_database.cpp" */
     {
         u32 r = (u32)mem % sda2_m7258;
         if (r == 0) p = (u32 *)mem;
@@ -115,10 +115,10 @@ extern "C" void fn_80061e04(T *t) {
     t->x24 = p[1];
     InstancedGeometryArray_Alloc(&t->x1c, t->x24, 0);
     BoxArray_Alloc(&t->x28, t->x24, 0);
-    fn_80063e28(&t->x4, p[4], D_802ec9e0 + 0x1fe);
-    fn_80063d8c(t->pc, p[4], D_802ec9e0 + 0x21e);
-    fn_8003c820(t->p14, p[4], D_802ec9e0 + 0x241);
-    t->x0 = fn_80268b30(p[3], D_80316cb0, D_802ec9e0 + 0x264, 0x38, 4);
+    fn_80063e28(&t->x4, p[4], &D_802ec9e0[0x1fe]);    /* "instanced geometry master names" */
+    fn_80063d8c(t->pc, p[4], &D_802ec9e0[0x21e]);    /* "instanced geometry master entities" */
+    fn_8003c820(t->p14, p[4], &D_802ec9e0[0x241]);    /* "instanced geometry master settings" */
+    t->x0 = fn_80268b30(p[3], D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     {
         char *d = t->x0;
         char *s = (char *)p + p[2];

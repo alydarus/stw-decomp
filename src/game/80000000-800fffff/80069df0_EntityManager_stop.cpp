@@ -23,7 +23,7 @@ extern "C" void EntityManager_stop(EntityManager *o, u8 keep) {
     u32 i;
     o->started = 0;
     o->flushing = 0;
-    EntityManager_log(o, D_802edc2c + 0x8f8);
+    EntityManager_log(o, &D_802edc2c[0x8f8]);    /* "Stopping entity system\n" */
     freeall(o->update_list);
     fn_8028f0a0(D_804575a0);
     for (i = 0; i < o->count; i++) {

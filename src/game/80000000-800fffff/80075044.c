@@ -37,7 +37,7 @@ static inline E *find(O *o, const char *name) {
 E *fn_80075044(O *o, const char *name) {
     E *e = find(o, name);
     if (e == 0) {
-        printf(D_802ef4d8 + 0x1c2);
+        printf(&D_802ef4d8[0x1c2]);    /* "Couldn't find section '%s' - update your sections.txt - infinite l..." */
         for (;;) {
         }
     }

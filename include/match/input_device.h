@@ -22,7 +22,8 @@ typedef struct Sticks {
     void *pad;
     f32 sub_y, sub_x;           /* C-stick, 1 / 44 */
     f32 main_y, main_x;         /* main stick, 1 / 56 */
-    char p14[0x34 - 0x14];
+    char p14[0x28 - 0x14];
+    char x28[0x34 - 0x28];
 } Sticks;
 
 typedef struct InputDevice {

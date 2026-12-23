@@ -94,7 +94,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     o->type = type;
     switch (type) {
     case 5: o->ext[0] = 0; break;
-    default: strcpy(o->ext, D_802efb18 + 0x1b0); break;
+    default: strcpy(o->ext, &D_802efb18[0x1b0]); break;    /* " " */
     }
     __construct_array(o->slots, D_80078a04, fn_800789c8, 8, 0x48);
     __construct_array(o->records.s, D_80078964, fn_800788cc, 0x194, 0x48);

@@ -6,6 +6,10 @@
 /* the flag bytes of a character, bit by bit */
 struct F8 { unsigned char b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
 #define FB(x) ((F8 *)&(x))
+/* the counters that 800574e4 updates */
+struct PlayerProgress { char p0[0x108]; char tracker[4]; };
+/* IMPACT_LEVEL table of the battle numbers (battlestats_generated.h) */
+struct ImpactRemap { char p0[0x40]; unsigned short levels[9]; };
 struct PowerState {
     unsigned char pad[0x1c];
     unsigned char rage_mode;
@@ -58,7 +62,7 @@ static inline void ShowHit(Character *hit, Character *by) {
         }
     }
 }
-static inline char *StatsOf(Character *c) { return (char *)c->progress + 0x108; }
+static inline char *StatsOf(Character *c) { return ((PlayerProgress *)c->progress)->tracker; }
 /* a raging fighter cannot be hurt; the hit falls back on the other one */
 static inline bool RageTurnsHit(Character *self, Character *a) {
     if (self->power && Rage_is_active(self->power)) {
@@ -84,7 +88,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
 /* the impact this kind of fighter takes instead; its table lies at 0x40 of its numbers */
 static inline unsigned short ImpactFor(Character *c, unsigned short impact) {
     if (impact >= 9) return impact;
-    unsigned short *table = (unsigned short *)((char *)c->health.stats + 0x40);
+    unsigned short *table = ((ImpactRemap *)c->health.stats)->levels;
     int other = table[impact & 0xf];
     if (other != (impact & 0xf)) return other;
     return impact;

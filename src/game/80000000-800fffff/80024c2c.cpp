@@ -19,13 +19,15 @@ struct OV {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual bool isBusy();
 };
+struct Anim;
+struct Rig { char p0[0xc]; Anim *anims[0x184]; };     /* skeleton_generated.h */
 struct Stats { char p0[0x5b]; u8 reach; char p5c[0x79 - 0x5c]; B8 f79; };
 struct Grab { char p0[0x12c]; int held; };
 struct Owner : OV {
     char p4[0xc4 - 4];
     int char_type;
     char pc8[0x188 - 0xc8];
-    char *anims;
+    Rig *skeleton;
     char p18c[0x198 - 0x18c];
     f32 t1;
     char p19c[0x1ac - 0x19c];
@@ -81,7 +83,7 @@ extern "C" void fn_80024c2c(Attack *a)
     if (a->tgt && a->tgtId != a->tgt->id) a->tgt = 0;
     if (a->knock) fn_80024138(a);
     int type = a->owner->Type();
-    Anim *w = ((Anim **)(a->owner->anims + 0xc))[a->owner->state];
+    Anim *w = a->owner->skeleton->anims[a->owner->state];
     if (type == 0) {
         fn_80025330(a, w);
         fn_80025588(a, w);

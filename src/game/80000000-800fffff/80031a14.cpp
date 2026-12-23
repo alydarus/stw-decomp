@@ -23,7 +23,7 @@ struct H {
         return false;
     }
 };
-struct TT { char p[0x2d8]; int a, b; };
+struct TT { char p0[0x14]; char pos[0x10]; char p24[0x2d8 - 0x24]; int a, b; };
 extern "C" void *fn_8015e8dc(TT *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
@@ -40,7 +40,7 @@ extern "C" void fn_80031a14(O *o) {
         void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
-            fn_80180b20(&o->h, (char *)o->owner + 0x14);
+            fn_80180b20(&o->h, o->owner->pos);
         }
     }
 }

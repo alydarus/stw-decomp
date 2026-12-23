@@ -62,7 +62,7 @@ struct EntityManager {
 };
 extern "C" int EntityManager_find_text_database(EntityManager *m, u32 id) {
     u32 i;
-    if (m->globals_name == 0 && stricmp(m->names + id, D_802edc2c + 0x929) == 0) {
+    if (m->globals_name == 0 && stricmp(m->names + id, &D_802edc2c[0x929]) == 0) {    /* "globals" */
         m->text_names.push(id);
         m->text_database_indices.push(sda_m7f08);
         m->globals_name = id;

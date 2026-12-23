@@ -11,9 +11,10 @@ typedef struct A A;
 struct Ob { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual A *get(); };
 typedef struct T { char p[0x2c]; A *target; char p30[0x3c - 0x30]; BF flags3c; char p3d[0x88 - 0x3d]; A *old_target; char p8c[0x98 - 0x8c]; unsigned int target_uid; } T;
 typedef struct M { char p[0x104]; T *navigator; } M;
+typedef struct Progress { char p0[0xd0]; char score[4]; } Progress;     /* 800585ec */
 typedef struct Sl { A *x0; char p4[0x13 - 4]; BF x13; } Sl;
 struct A {
-    char p0[0xbc]; char *progress; char pc0[4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group;
+    char p0[0xbc]; Progress *progress; char pc0[4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group;
     char p233[0x30c - 0x233]; BF state30c; char p30d[0x31a - 0x30d]; short health_hp; char p31c[0x374 - 0x31c];
     Sl x374[8]; char p414[0x548 - 0x414]; M *combat_mgr; char p54c[0x5d0 - 0x54c]; BF flags5d0;
 };
@@ -61,8 +62,8 @@ static inline A *slot(A *e, A *self) {
     return 0;
 }
 static inline void play(int x) {
-    if (x) fn_80058058(sda_m7708->progress + 0xd0, 0, 0x96, 0x17, 0, 0, -1);
-    else fn_80058058(sda_m7708->progress + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
+    if (x) fn_80058058(sda_m7708->progress->score, 0, 0x96, 0x17, 0, 0, -1);
+    else fn_80058058(sda_m7708->progress->score, 0, 0xfa, 0x18, 0, 0, -1);
 }
 extern "C" void fn_8004a1ac(A *self, u8 flag) {
     A *t;

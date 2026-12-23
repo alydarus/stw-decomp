@@ -10,6 +10,8 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
+struct Entity { char p0[6]; unsigned short uid; };
+struct Rig { char p0[0xc]; RA *anims[0x184]; };     /* skeleton_generated.h */
 struct D_80311b48 : Activity {
     char p10[0x10]; Owner *x20; int x24; float x28; int x2c; unsigned char x30, x31;
     D_80311b48(Owner *o, Owner *t, unsigned char f, int st);
@@ -24,12 +26,13 @@ D_80311b48::D_80311b48(Owner *o, Owner *t, unsigned char f, int st) : Activity(o
     owner->f236.b2 = 0;
     owner->f236.b5 = 0;
     x20 = t;
-    if (t) x24 = *(unsigned short *)((char *)t + 6);
+    if (t) x24 = ((Entity *)t)->uid;
     x31 = f;
     if (t->char_type == 0x34) x28 = 3.1415927f;
     else x28 = 0.0f;
     if (f) {
-        x30 = ((RA **)(x20->skeleton + 0xc))[x20->state]->weapon;
+        RA **anims = ((Rig *)x20->skeleton)->anims;
+        x30 = anims[x20->state]->weapon;
         owner->f233.b6 = 0;
         owner->f233.b7 = 0;
         f4 = 0;

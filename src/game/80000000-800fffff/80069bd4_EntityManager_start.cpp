@@ -104,7 +104,7 @@ struct EntityManager {
 };
 
 extern "C" void EntityManager_start(EntityManager *m) {
-    EntityManager_log(m, D_802edc2c + 0x8e0);
+    EntityManager_log(m, &D_802edc2c[0x8e0]);    /* "Starting entity system\n" */
     m->started = 1;
     fn_801d32e0();
     m->reset_queue();

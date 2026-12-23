@@ -89,8 +89,8 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
     u32 i, j;
     fn_800718a0(o);
     if (fn_80075154(D_80361984)) StrCopy(path, fn_80075154(D_80361984)->name);
-    else StrCopy(path, D_802ee728 + 0x172);
-    strcat(path, D_802ee728 + 0x173);
+    else StrCopy(path, &D_802ee728[0x172]);    /* "" */
+    strcat(path, &D_802ee728[0x173]);    /* "OLFS\WAYPT_INDICES.IND" */
     PackedFile file;
     fn_80007d68(&tmp, path);
     file.OpenRead(fn_80008ab0(&tmp));
@@ -102,7 +102,7 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
         return;
     }
     n += 4;
-    p = fn_80268b30(n, D_803174d0, D_802ee728 + 0x18a, 0xd1, 0x40);
+    p = fn_80268b30(n, D_803174d0, &D_802ee728[0x18a], 0xd1, 0x40);    /* "environment_load.cpp" */
     buf = p;
     file.Rewind();
     file.Read(p, n);
@@ -114,7 +114,7 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
             if (v > max) max = v;
         }
     }
-    PathfinderSortPad_alloc(&sda_m7354, max, D_802ee728 + 0x19f);
+    PathfinderSortPad_alloc(&sda_m7354, max, &D_802ee728[0x19f]);    /* "pathfinder sort pad" */
     fn_80268d78(buf);
     fn_8000bbc8(&file);
 }

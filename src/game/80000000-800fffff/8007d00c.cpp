@@ -32,7 +32,7 @@ extern "C" void fn_8007d00c(O *o) {
     }
     Open_sections_txt();
     {
-        Str s(D_802f3608 + 0x1d4);
+        Str s(&D_802f3608[0x1d4]);    /* "gendata.pak" */
         sda_m7464 = fn_8000a760(s.get(), 0);
     }
     fn_800797a8(&o->x8);

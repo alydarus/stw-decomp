@@ -44,7 +44,7 @@ extern "C" void fn_80069f20(O *o) {
     if (!o->b3ed2) return;
     o->b3ed2 = 0;
     o->b3ed3 = 0;
-    EntityManager_log(o, D_802edc2c + 0x8f8);
+    EntityManager_log(o, &D_802edc2c[0x8f8]);    /* "Stopping entity system\n" */
     freeall(o->x14);
     fn_8028f0a0(D_804575a0);
     a3all(o, 0);

@@ -6,6 +6,8 @@
 // variant 5: dz = m->m[11] - o->v.z;     dy / d.x = v.m[0] - dx;     d.y = v
 #include "match/G2/act3.h"
 struct M44 { float m[16]; };
+/* fields of the owner that act3.h leaves out (character_generated.h) */
+struct Character { char p0[6]; unsigned short uid; char p8[0x254 - 8]; int activity_id; char p258[0x5f4 - 0x258]; char weapon_points[4]; };
 struct Sk { int x0; int n; char p[0x624 - 8]; unsigned char map[0x23]; };
 extern M44 gIdent;
 extern int gBone[];
@@ -30,10 +32,10 @@ struct A : Activity {
     char p10[0x10]; Owner *x20; unsigned int x24; float x28; int x2c; signed char x30;
     void set(V4 *);
     void f();
-    bool valid() { if (x20 == 0) return false; if (x24 != *(unsigned short *)((char *)x20 + 6)) { x20 = 0; return false; } return true; }
+    bool valid() { if (x20 == 0) return false; if (x24 != ((Character *)x20)->uid) { x20 = 0; return false; } return true; }
 };
 void A::f() {
-    if (!valid() || *(int *)((char *)x20 + 0x254) != 0xb7) {
+    if (!valid() || ((Character *)x20)->activity_id != 0xb7) {
         bf().b2 = 1;
         bf().b1 = 1;
         loop(owner, 0x1a);
@@ -46,7 +48,7 @@ void A::f() {
     }
     switch (x2c) {
     case 0:
-        if (*(int *)((char *)x20 + 0x254) != 0xb7) {
+        if (((Character *)x20)->activity_id != 0xb7) {
             bf().b2 = 1;
             bf().b1 = 1;
             loop(owner, 0x1a);
@@ -59,7 +61,7 @@ void A::f() {
         {
             Owner *t = x20;
             int k = x30;
-            fb((char *)t + 0x5f4, k, &v, bone(t, gBone[k]));
+            fb(((Character *)t)->weapon_points, k, &v, bone(t, gBone[k]));
         }
         {
             Owner *o = owner;

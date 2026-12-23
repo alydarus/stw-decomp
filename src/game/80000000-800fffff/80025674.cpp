@@ -19,6 +19,7 @@ static inline void playS(Owner *o, int st, float sp) {
     o->f1b0.b0 = 0;
     FUN_800abb38(&o->tm, &o->tm);
 }
+struct BattleStats { char p0[0x2c]; float attack_speed; };     /* battlestats_generated.h ATTACK_SPEED */
 struct A : Activity {
     char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; B8 x70; char p71[3]; int x74;
     int pick(int b);
@@ -47,7 +48,7 @@ void A::f() {
         int st = pick(x70.b0);
         if (st != 0x184) {
             Owner *p = owner;
-            playS(p, st, *(float *)((char *)p->stats + 0x2c));
+            playS(p, st, ((BattleStats *)p->stats)->attack_speed);
             ((H16 *)this)->h6 = 2;
             x70.b0 = 0;
             x34 = 0;

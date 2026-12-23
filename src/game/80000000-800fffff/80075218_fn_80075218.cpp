@@ -24,22 +24,22 @@ extern "C" void fn_80075218(Sys *sys, u8 quiet) {
     u8 ok = fn_80007678(0x4000) != 0;
     u32 st = fn_80008d10(1);
     if (!ok) {
-        fn_8007bad8(D_802ef4d8 + 0x21f);
+        fn_8007bad8(&D_802ef4d8[0x21f]);    /* "Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n" */
         for (;;) {}
     }
     if (st != 1) {
-        fn_8007bad8(D_802ef4d8 + 0x260);
+        fn_8007bad8(&D_802ef4d8[0x260]);    /* "Couldn't compress UNI_STRING handle table to minimum size of 1 - G..." */
         for (;;) {}
     }
-    fn_8007bad8(D_802ef4d8 + 0x2bd);
+    fn_8007bad8(&D_802ef4d8[0x2bd]);    /* "Memory check on close\n" */
     fn_80268f30();
     if (!quiet) {
         fn_8026918c();
         if (sys->xd8 != 0) {
-            fn_8007bad8(D_802ef4d8 + 0x2d4, fn_80269380(sys->xd8), fn_80269380(0));
-            fn_8007bad8(D_802ef4d8 + 0x344);
+            fn_8007bad8(&D_802ef4d8[0x2d4], fn_80269380(sys->xd8), fn_80269380(0));    /* "Memory leak! Some memory has not been freed during closedown. Mem ..." */
+            fn_8007bad8(&D_802ef4d8[0x344]);    /* "ps2malloc detailed report follows:\n" */
             fn_80269188();
-            fn_8007bad8(D_802ef4d8 + 0x368);
+            fn_8007bad8(&D_802ef4d8[0x368]);    /* "The game is now in an infinite loop waiting for you to break into ..." */
             for (;;) {}
         }
     }

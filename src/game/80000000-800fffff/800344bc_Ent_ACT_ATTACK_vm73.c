@@ -46,7 +46,7 @@ static inline E *alloc(Q *q) {
         }
         if (++c == 10) c = 0;
     } while (c != orig);
-    fn_8007bad8(D_802dfbd0 + 0x198);
+    fn_8007bad8(&D_802dfbd0[0x198]);    /* "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Faile..." */
     fn_8007bb7c();
     return 0;
 }

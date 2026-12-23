@@ -56,6 +56,8 @@ extern void *g_player;
 extern float fdt(float *);
 extern "C" double fn_802d1ea0(double, double);
 extern "C" void fn_8001bf00(f32 *, f32 *, f32 *);
+struct Ent;
+struct Rig { char p0[0xc]; Ent *anims[0x184]; };     /* skeleton_generated.h */
 struct Ent {
 char p[8];
 f32 x8;
@@ -145,7 +147,7 @@ void A::upd() {
             out = 0;
             {
                 Owner *o = owner;
-                Ent *e = *(Ent **)(o->skeleton + o->state * 4 + 0xc);
+                Ent *e = ((Rig *)o->skeleton)->anims[o->state];
                 if (e->t == 1) {
                     f32 a = 0.05f * (f32)e->x32;
                     lim = -1.0f;

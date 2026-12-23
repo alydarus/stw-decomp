@@ -125,8 +125,8 @@ extern "C" void fn_80062b00(M *m) {
     int lang;
     u8 ok;
     if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
-    else scpy(name, D_802ec9e0 + 0x1ab);
-    strcat(name, D_802ec9e0 + 0x1ac);
+    else scpy(name, &D_802ec9e0[0x1ab]);    /* "" */
+    strcat(name, &D_802ec9e0[0x1ac]);    /* "WORLD" */
     {
         char e1[12] = "\\MODELS.AAB";
         strcpy(path, name);
@@ -142,7 +142,7 @@ extern "C" void fn_80062b00(M *m) {
     n = ((n & 0xff) << 24) | ((n & 0xff00) << 8) | ((n & 0xff0000) >> 8) | ((n & 0xff000000) >> 24);
     f1.pos = f1.base;
     if (f1.pos < f1.lo || f1.end <= f1.pos) vrefill(&f1);
-    m->x4 = fn_80268b30(n + 0x10, D_80316cb0, D_802ec9e0 + 0x264, 0x38, 4);
+    m->x4 = fn_80268b30(n + 0x10, D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     {
         void *mem = align(m->x4);
         p = (char *)mem;
@@ -150,17 +150,17 @@ extern "C" void fn_80062b00(M *m) {
     }
     for (u32 *w = (u32 *)p; w < (u32 *)(p + n); w++) *w = Sw(*w);
     f1.close();
-    fn_80205df0(D_803d843c, D_802ec9e0 + 0x2ad);
+    fn_80205df0(D_803d843c, &D_802ec9e0[0x2ad]);    /* "after loading MODELS.AAB" */
     {
         char e2[12] = "\\MODELS.MTL";
         strcpy(path, name);
         strcat(path, e2);
     }
-    sprintf(txt, D_802ec9e0 + 0x2c6, D_8031bc8c[D_80361bf8[0]]);
+    sprintf(txt, &D_802ec9e0[0x2c6], D_8031bc8c[D_80361bf8[0]]);    /* "DATA\TEXT\%s" */
     lang = fn_8007fba0(D_80365d8c, path, name, txt, 0);
-    fn_80205df0(D_803d843c, D_802ec9e0 + 0x2d3);
+    fn_80205df0(D_803d843c, &D_802ec9e0[0x2d3]);    /* "after loading MODELS.MTL" */
     fn_80062420(m->x18, lang);
-    fn_80205df0(D_803d843c, D_802ec9e0 + 0x2ec);
+    fn_80205df0(D_803d843c, &D_802ec9e0[0x2ec]);    /* "after loading MODELS.BIN" */
     {
         char e3[12] = "\\MODELS.STL";
         strcpy(path, name);
@@ -175,23 +175,23 @@ extern "C" void fn_80062b00(M *m) {
     Read32(&f2);
     u32 n2 = Read32(&f2);
     n2 = ((n2 & 0xff) << 24) | ((n2 & 0xff00) << 8) | ((n2 & 0xff0000) >> 8) | ((n2 & 0xff000000) >> 24);
-    fn_8005dd10(&m->x8, n2, D_802ec9e0 + 0x305);
+    fn_8005dd10(&m->x8, n2, &D_802ec9e0[0x305]);    /* "sprite material indices" */
     for (u32 i = 0; i < n2; i++) {
         u32 &x = m->x8[i];
         x = Read32(&f2);
         m->x8[i] = Sw(m->x8[i]);
     }
     f2.close();
-    fn_80205df0(D_803d843c, D_802ec9e0 + 0x31d);
+    fn_80205df0(D_803d843c, &D_802ec9e0[0x31d]);    /* "after loading MODELS.STL" */
     idx_800a90cc(D_8038b774);
     fn_800614dc(m->x170);
     fn_8006199c(m->x180);
     fn_80061e04(m->x198);
     m->x0 = p + ((u32 *)p)[3];
     u32 n3 = *(u32 *)(p + roundup(sda_m7f34));
-    fn_8003c820(sda_m75a0, n3, D_802ec9e0 + 0x336);
-    fn_80063e28(&sda_m7598, n3, D_802ec9e0 + 0x356);
-    fn_80063d8c(sda_m7590, n3, D_802ec9e0 + 0x373);
+    fn_8003c820(sda_m75a0, n3, &D_802ec9e0[0x336]);    /* "static geometry master settings" */
+    fn_80063e28(&sda_m7598, n3, &D_802ec9e0[0x356]);    /* "static geometry master names" */
+    fn_80063d8c(sda_m7590, n3, &D_802ec9e0[0x373]);    /* "static geometry master entities" */
     {
         u32 o = roundup(sda_m7f30);
         char *q = p + o + 4;

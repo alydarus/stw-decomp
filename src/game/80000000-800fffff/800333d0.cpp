@@ -54,7 +54,7 @@ struct O {
     u8 b239_0 : 1, b239_1 : 1, b239_2 : 1, b239_3 : 1, b239_4 : 1, b239_5 : 3;
     u8 b23a_0 : 1, b23a_1 : 1, b23a_2 : 1, b23a_3 : 1, b23a_4 : 1, b23a_5 : 1, b23a_6 : 2;
     char p23b[0x24c - 0x23b];
-    u8 b24c_0 : 1, b24c_1 : 1, b24c_2 : 6;
+    struct { u8 b0 : 1, b1 : 1, b2 : 6; } activity;
     char p24d[0x254 - 0x24d]; int activity_id; char p258[0x2d8 - 0x258]; int walk_activity; int walk_state;
     char p2e0[0x53c - 0x2e0]; A *order_cur; char p540[0x554 - 0x540]; int order_default;
 };
@@ -68,7 +68,7 @@ extern float sda2_m7c40;
 extern void fn_800666ac(A *);
 extern void fn_800440ec(O *, int, int);
 extern u8 fn_800ed910(int *, char *, int, int, int, float);
-extern void fn_80021620(u8 *, int, char *, char *, float);
+extern void fn_80021620(void *, int, char *, char *, float);
 extern void fn_80230ec4(P *);
 }
 static inline void inl(A *a) {
@@ -112,7 +112,7 @@ extern "C" void fn_800333d0(A *a) {
             o->walk_state = 0;
             a->started = 0;
         }
-        if (!a->owner->b24c_1) return;
+        if (!a->owner->activity.b1) return;
         if (!a->owner->xb8()) {
             if (!fn_800ed910(&a->owner->walk_activity, a->place, 1, 1, 0, sda2_m7c40)) return;
         }
@@ -134,7 +134,7 @@ extern "C" void fn_800333d0(A *a) {
             break;
         }
         if (p) p = (P *)p->x20;
-        fn_80021620((u8 *)a->owner + 0x24c, s, a->x54, (char *)p, a->x84);
+        fn_80021620(&a->owner->activity, s, a->x54, (char *)p, a->x84);
         a->started = 1;
         if (!f) fn_80230ec4(a->x88);
     } else if (o->b23a_5) {

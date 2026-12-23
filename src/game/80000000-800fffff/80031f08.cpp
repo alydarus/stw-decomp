@@ -28,7 +28,7 @@ struct H {
         return false;
     }
 };
-struct TT { char p[0x2d8]; int a, b; };
+struct TT { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x24c - 0x54]; char activity[0x2d8 - 0x24c]; int a, b; };
 extern "C" void *fn_8015e8dc(TT *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
@@ -36,7 +36,6 @@ extern float sda2_m7c40;
 extern char sda13_m6630;
 extern "C" int fn_80206120(void *, int);
 typedef struct { float x, y, z, w; } V4;
-struct TT2 { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; };
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern float sda2_m7c70;
@@ -67,22 +66,22 @@ static inline void first0(O2 *o) {
     V4 v; V4 *pv = &v;
     V4 pos;
     mk(pv, 0.0f, 0.0f, 1.0f);
-    rot(pv, ((TT2 *)o->owner)->yaw);
+    rot(pv, o->owner->yaw);
     {
-        TT2 *t = (TT2 *)o->owner;
+        TT *t = o->owner;
         s3f_(&pos.x, t->pos_x + v.x, t->pos_y + v.y, t->pos_z + v.z);
-        fn_80020bdc((char *)t + 0x24c, &pos, 1);
+        fn_80020bdc(t->activity, &pos, 1);
     }
 }
 static inline void first1(O2 *o, V4 *u) {
     V4 v; V4 *pv = &v;
     V4 pos;
     mk(pv, 0.0f, 0.0f, 1.0f);
-    rotp(pv, ((TT2 *)o->owner)->yaw);
+    rotp(pv, o->owner->yaw);
     {
-        TT2 *t = (TT2 *)o->owner;
+        TT *t = o->owner;
         s3f_(&pos.x, t->pos_x + v.x, t->pos_y + v.y, t->pos_z + v.z);
-        fn_80020ed4((char *)t + 0x24c, &pos, u, 1);
+        fn_80020ed4(t->activity, &pos, u, 1);
     }
 }
 static inline void tail(O2 *o, float a, float z, float w) {
@@ -90,7 +89,7 @@ static inline void tail(O2 *o, float a, float z, float w) {
     mk(pv, 0.0f, 0.0f, z);
     rot(pv, a);
     {
-        TT2 *t = (TT2 *)o->owner;
+        TT *t = o->owner;
         float sx, sz, sy;
         sx = t->pos_x + v.x;
         sz = t->pos_z + v.z;
@@ -109,26 +108,26 @@ extern "C" void fn_80031f08(O2 *o) {
     case 0:
         o->state = 4;
         first0(o);
-        { float b = ((TT2 *)o->owner)->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - fn_80206100(&sda13_m6630))), -1.0f, w); }
+        { float b = o->owner->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - fn_80206100(&sda13_m6630))), -1.0f, w); }
         break;
     case 1: {
         V4 u;
         o->state = 4;
         s3f_(&u.x, 0.0f, 4.0f, 5.0f);
         first1(o, &u);
-        { float b = ((TT2 *)o->owner)->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - fn_80206100(&sda13_m6630))), -1.0f, w); }
+        { float b = o->owner->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - fn_80206100(&sda13_m6630))), -1.0f, w); }
         break;
     }
     default:
         o->state = 5;
-        tail(o, wrap(((TT2 *)o->owner)->yaw), -2.0f, w);
+        tail(o, wrap(o->owner->yaw), -2.0f, w);
         break;
     }
     if (!o->h.valid()) {
         void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
-            fn_80180b20(&o->h, (char *)o->owner + 0x14);
+            fn_80180b20(&o->h, &o->owner->pos_x);
         }
     }
 }

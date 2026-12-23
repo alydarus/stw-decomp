@@ -7,6 +7,8 @@ struct Q { char p[0x34]; void *x34; char p38[0x4c - 0x38]; void *x4c; };
 struct O { Q *x0; char p4[0x18]; void **vt; };
 struct W { Q *x0; char p4[0x18]; virtual void s0(); virtual void s1(); virtual void f(); };
 struct V { Q **data; u32 cap; u32 n; };
+/* the class tables of this object, one after the other from 0x80311588: what stands before and between them is not read here */
+struct Tables { char p0[0x68]; void *base[(0x90 - 0x68) / 4]; void *derived[7]; };
 extern "C" char D_80311588[];
 extern "C" char D_802df550[];
 extern "C" V D_8034da9c;
@@ -19,7 +21,7 @@ static inline void grow(V *v, char *b) {
     u32 i;
     v->cap *= 2;
     v->n = 0;
-    D_8034da9c.data = fn_80268b30(w << 2, b + 0x48, D_802df550 + 0x19c, 0x38, 4);
+    D_8034da9c.data = fn_80268b30(w << 2, b + 0x48, &D_802df550[0x19c], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     for (i = 0; i < cnt; i++) D_8034da9c.data[v->n++] = old[i];
     fn_80268d78(old);
 }
@@ -31,9 +33,9 @@ extern "C" O *fn(O *o, short del) {
     char *b;
     b = D_80311588;
     if (o != 0) {
-        o->vt = (void **)(b + 0x90);
+        o->vt = ((Tables *)b)->derived;
         if (o != 0) {
-            o->vt = (void **)(b + 0x68);
+            o->vt = ((Tables *)b)->base;
             if (o->x0 != 0) {
                 if (o->x0->x34 != 0 || o->x0->x4c != 0) ((W *)o)->f();
                 push(&D_8034da9c, o, b);

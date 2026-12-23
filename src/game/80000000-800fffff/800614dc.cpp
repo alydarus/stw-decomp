@@ -100,8 +100,8 @@ extern "C" void fn_800614dc(Set *t) {
     u32 size;
     u8 ok;
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
-    else scpy(path, D_802ec9e0 + 0x1ab);
-    strcat(path, D_802ec9e0 + 0x1ac);
+    else scpy(path, &D_802ec9e0[0x1ab]);    /* "" */
+    strcat(path, &D_802ec9e0[0x1ac]);    /* "WORLD" */
     ext = D_802ec980;
     strcpy(full, path);
     strcat(full, (char *)&ext);
@@ -112,14 +112,14 @@ extern "C" void fn_800614dc(Set *t) {
     size = ((size & 0xff) << 24) | ((size & 0xff00) << 8) | ((size & 0xff0000) >> 8) | ((size & 0xff000000) >> 24);
     st.pos = st.base;
     if (st.pos < st.lo || st.end <= st.pos) vrefill(&st);
-    mem = fn_80268b30(size + 0x10, D_80316cb0, D_802ec9e0 + 0x1b2, 0x61, 0x20);
+    mem = fn_80268b30(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0x61, 0x20);    /* "model_database.cpp" */
     p = (u32 *)align(mem);
     rd(&st, p, size);
     st.close();
     p[0] = Sw(p[0]);
     p[1] = Sw(p[1]);
     n = p[1];
-    FlipbookArray_Alloc(t, n, D_802ec9e0 + 0x1c5);
+    FlipbookArray_Alloc(t, n, &D_802ec9e0[0x1c5]);    /* "flipbooks" */
     cnt = 0;
     e = (Mesh *)((char *)p + roundup(sda_m7f48));
     for (u32 k = 0; k < n; k++, e++) {
@@ -137,8 +137,8 @@ extern "C" void fn_800614dc(Set *t) {
         fn_80061074(&t->objs[k], e, D_80359ce0.x18 + e->tex * 0xc);
         if (e->big) cnt++;
     }
-    fn_8007bad8(D_802ec9e0 + 0x1cf, n, cnt);
-    FlipbookPointerArray_Alloc(&t->big, cnt, D_802ec9e0 + 0x1eb);
+    fn_8007bad8(&D_802ec9e0[0x1cf], n, cnt);    /* "Flipbooks: %d Thinkers: %d\n" */
+    FlipbookPointerArray_Alloc(&t->big, cnt, &D_802ec9e0[0x1eb]);    /* "thinking flipbooks" */
     u32 j = 0;
     e = (Mesh *)((char *)p + roundup(sda_m7f44));
     for (u32 k = 0; k < n; k++, e++) {
