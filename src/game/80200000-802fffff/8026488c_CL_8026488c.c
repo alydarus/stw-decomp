@@ -1,45 +1,78 @@
-/* 8026488c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026488c */
+/* 8026488c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026488c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Voice as in 802643a0 and 80264d20 (voice tables beginning at 0x80449aa0 through 0x80449e64). ax: the AXVPB that
+ * AXAcquireVoice (802a83b8) returns to 8026488c and AXFreeVoice (802a8338) takes; sound: the AXARTSound passed to
+ * AXARTRemoveSound (8029c75c). state: +0x146 is pb.state of the AXVPB (pb at +0x138), set by AXSetVoiceState
+ * (802aaaa8). The SDK calls now use their library names (AXAcquireVoice, SPPrepareSound, AXARTInitSound,
+ * AXARTInitArt3D, AXARTAddArticulator, AXARTAddSound, AXSetVoiceState). */
 #include "match/ctx.h"
-void fn_802640b4();
-int fn_80297d50(void);
-void fn_80297d78(int);
-void fn_8029c75c(char *);
-void fn_802a8338(int);
-int fn_802a83b8(int, char *, char *);
-void fn_8029bda0(char *, int, int);
-void fn_8029c458(char *, int, int);
-void fn_8029c7d8(char *);
-void fn_8029cb30(char *, char *);
-void fn_8029c48c(char *);
-void fn_802aaaa8(int, int);
+typedef struct {
+    char p0[0x146];
+    u16 state;
+} AXVPB;
+typedef struct {
+    AXVPB *ax; /* 0: silent */
+    char sound[0x14];
+    char art3d[0x40];
+    u32 mode;
+    f32 volume;
+    f32 range;
+    char p64[0x18];
+    f32 volumeStep;
+    u16 steps;
+    u16 delay;
+} Voice;
+typedef struct {
+    char p0[4];
+    char entry[4]; /* sound table entry for SPPrepareSound */
+    int sampleRate;
+} Sample;
+
+void Stop__10SoundOwnerFv(void *owner); /* 802640b4, AX voice callback */
+int OSDisableInterrupts(void);
+int OSRestoreInterrupts(int level);
+void AXARTRemoveSound(void *sound);
+void AXFreeVoice(AXVPB *voice);
+AXVPB *AXAcquireVoice(u32 priority, void *callback, void *userContext);
+void SPPrepareSound(void *entry, AXVPB *axvpb, u32 sampleRate);
+void AXARTInitSound(void *sound, AXVPB *axvpb, u32 sampleRate);
+void AXARTInitArt3D(void *articulator);
+void AXARTAddArticulator(void *sound, void *articulator);
+void AXARTAddSound(void *sound);
+void AXSetVoiceState(AXVPB *axvpb, u16 state);
 void fn_802643a0(void);
-void fn_8026488c(char *o, char *s) {
-    int b; int a; int p; char *r; char *q;
-    if (s) {
-        if (*(u16 *)(o + 0x82) == 0) {
-            a = fn_80297d50();
-            if (*(u32 *)o) {
-                b = fn_80297d50();
-                if (*(u32 *)o) {
-                    fn_8029c75c(o + 4);
-                    fn_802a8338(*(int *)o);
-                    *(int *)o = 0;
+
+void fn_8026488c(Voice *voice, Sample *sample) {
+    int inner;
+    int level;
+    AXVPB *ax;
+    void *art3d;
+    void *sound;
+
+    if (sample) {
+        if (voice->delay == 0) {
+            level = OSDisableInterrupts();
+            if (voice->ax) {
+                inner = OSDisableInterrupts();
+                if (voice->ax) {
+                    AXARTRemoveSound(voice->sound);
+                    AXFreeVoice(voice->ax);
+                    voice->ax = 0;
                 }
-                fn_80297d78(b);
+                OSRestoreInterrupts(inner);
             }
-            p = fn_802a83b8(0x10, (char *)fn_802640b4, o);
-            if (p) {
-                fn_8029bda0(s + 4, p, *(int *)(s + 8));
-                q = o + 4;
-                fn_8029c458(q, p, *(int *)(s + 8));
-                r = o + 0x18;
-                fn_8029c7d8(r);
-                fn_8029cb30(q, r);
-                fn_8029c48c(q);
-                fn_802aaaa8(p, 1);
-                *(int *)o = p;
+            ax = AXAcquireVoice(0x10, Stop__10SoundOwnerFv, voice);
+            if (ax) {
+                SPPrepareSound(sample->entry, ax, sample->sampleRate);
+                sound = voice->sound;
+                AXARTInitSound(sound, ax, sample->sampleRate);
+                art3d = voice->art3d;
+                AXARTInitArt3D(art3d);
+                AXARTAddArticulator(sound, art3d);
+                AXARTAddSound(sound);
+                AXSetVoiceState(ax, 1);
+                voice->ax = ax;
             }
-            fn_80297d78(a);
+            OSRestoreInterrupts(level);
             fn_802643a0();
         }
     }

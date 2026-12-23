@@ -1,6 +1,7 @@
-/* 80266738 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80266738 */
+/* 80266738 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80266738; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * count: Playlist as in 80266510 (the pool at 0x8044e3b4); 802670b0 lowers the same word when it erases an entry. */
 #include "match/ctx.h"
-typedef struct { char p[0x10]; unsigned x10; } Q;
+typedef struct { char p[0x10]; unsigned count; } Playlist;
 extern char D_8044e3b4[], D_8044e394[];
 extern void fn_80267c58(void *);
 extern void fn_802674b4(void *, int *);
@@ -11,13 +12,13 @@ extern void fn_80266510(void);
 extern void fn_802679ac(void *, int);
 extern void fn_80267888(void *, int);
 void fn_80266738(void) {
-    Q *q;
+    Playlist *q;
     int z;
     fn_80267c58(D_8044e3b4);
     z = 0;
     fn_802674b4(D_8044e3b4, &z);
-    q = (Q *)D_8044e3b4;
-    while (q->x10 != 0 && fn_802ae160() != 0) {
+    q = (Playlist *)D_8044e3b4;
+    while (q->count != 0 && fn_802ae160() != 0) {
         fn_80006b18();
         if (fn_802ae160() == 2) fn_802adf70(0);
         fn_80266510();
