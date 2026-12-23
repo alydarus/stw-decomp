@@ -1,6 +1,9 @@
-/* call_pool_init @ 8007d3f4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* call_pool_init @ 8007d3f4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-extern char D_80365D8C[];
+typedef struct {
+    char p0[0xcc];
+    char materials[1];    /* the object gc_material_database.cpp works on: 8007fba0 passes +0xcc to its loader 8007f714 */
+} O_80365d8c;
+extern O_80365d8c D_80365d8c;
 void fn_8007fc34(char *);
-void fn_8007d3f4(void) { fn_8007fc34(D_80365D8C + 0xcc); }
+void call_pool_init(void) { fn_8007fc34(D_80365d8c.materials); }
