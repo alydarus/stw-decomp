@@ -1,4 +1,4 @@
-/* fn_801545f4 @ 801545f4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* Act9e_Hydra158_dtor @ 801545f4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Rewrite of a tricked match. Destructor body of an activity whose vtable is 0x803239d4: it reinstalls that vtable,
  * resets the arena slot named by its byte at +0x10 and chains to the base destructor 80022bbc (Activity_base_dtor)
  * with zero, as its twin 80153440 does for the vtable 0x80323a24.
@@ -8,6 +8,8 @@
  * - Slots 0..6 get the default four floats at 0x803a8a1c and the two floats at r13-0x7e24/-0x7e28; the others copy
  *   slot 15 and get 2 and 100. Each four-float copy is one float at a time through f0 (non-const source).
  * - .sdata2 (checked by hand): 2.0f r2-0x5d88, 100.0f r2-0x5d78. */
+/* destructor: slot +0x8 of the activity vtable 0x803239d4. The constructor 0x801542ac installs that vtable and stores the activity id 0x9e at +8;
+   Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 #include "match/ctx.h"
 
 struct Quad { f32 x, y, z, w; };
@@ -22,7 +24,7 @@ struct Arena_801545f4 {
 struct Act_801545f4 {
     char pad0[0xc];
     void *vtbl;
-    s8 x10;
+    s8 head;
 };
 
 extern "C" {
@@ -47,11 +49,11 @@ static inline void restore_slot(Arena_801545f4 *ar, s8 k)
     }
 }
 
-extern "C" Act_801545f4 *fn_801545f4(Act_801545f4 *a)
+extern "C" Act_801545f4 *Act9e_Hydra158_dtor(Act_801545f4 *a)
 {
     if (a != 0) {
         a->vtbl = D_803239d4;
-        s8 k = a->x10;
+        s8 k = a->head;
         restore_slot(fn_80155e18(), k);
         Activity_base_dtor(a, 0);
     }

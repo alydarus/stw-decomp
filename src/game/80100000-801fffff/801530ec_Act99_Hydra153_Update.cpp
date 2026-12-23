@@ -1,4 +1,4 @@
-/* FUN_801530ec @ 801530ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* Act99_Hydra153_Update @ 801530ec  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Hydra unit (hydra2.cpp neighbours): in state 6, when the owner is the character that fn_80155e18__Fv reports at +0x24,
  * take the player's weapon points (WeaponVolume_world_points_single for the default key 0x3c, WeaponVolume_world_points for the key of a keyframe
  * animation, as in 80287b88) and measure the first point against the translation column of the owner's bone 6;
@@ -12,6 +12,8 @@
  * The direction is the full vector expression: the DOL scales all three components by len - 2 into the stack
  * temporary (0x801533b8..0x801533dc) and applies 1 / len only to the z it uses. Field names follow
  * include/include (character_generated.h, skeleton_generated.h); the animation format and weapon bone also follow 802025b8. */
+/* Update: slot +0xc of the activity vtable 0x80323a24. The constructor 0x80152dd0 installs that vtable and stores the activity id 0x99 at +8;
+   Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 
@@ -96,7 +98,7 @@ static inline M44 *bone_matrix(Character *c, s32 bone) {
     return &c->bone_matrices[b];
 }
 
-extern "C" void FUN_801530ec(T_801530ec *t) {
+extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
     if (t->x14 != 6)
         return;
     S_80155e18 *g = fn_80155e18();

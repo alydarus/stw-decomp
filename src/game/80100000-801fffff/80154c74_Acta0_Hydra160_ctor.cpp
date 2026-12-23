@@ -1,4 +1,6 @@
-/* 80154c74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__1DFP5Owner */
+/* Acta0_Hydra160_ctor @ 80154c74  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* constructor of the activity whose vtable is 0x803239ac; it stores the activity id 0xa0 at +8. Its caller 0x8014ece8 takes the slot from 0x8001e6fc.
+   Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 //CPP
 #include "match/ctx.h"
 
@@ -16,11 +18,11 @@ static inline void loopN(Owner *o, int st, int k) {
     start(&o->tm, &o->tm);
 }
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
-struct D_803239ac : Activity {
+struct Acta0_Hydra160 : Activity {
     virtual void d0();
-    D_803239ac(Owner *o);
+    Acta0_Hydra160(Owner *o);
 };
-D_803239ac::D_803239ac(Owner *o) : Activity(o, 0xa0) {
+Acta0_Hydra160::Acta0_Hydra160(Owner *o) : Activity(o, 0xa0) {
     o->f30c.b5 = 1;
     ((BF *)this)->f5 = 1;
     ((BF *)this)->f6 = 1;

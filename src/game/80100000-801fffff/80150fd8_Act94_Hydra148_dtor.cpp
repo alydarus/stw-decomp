@@ -1,4 +1,6 @@
-/* 80150fd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80150fd8 */
+/* Act94_Hydra148_dtor @ 80150fd8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* destructor: slot +0x8 of the activity vtable 0x80323a74. The constructor 0x8014f238 installs that vtable and stores the activity id 0x94 at +8;
+   Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 //CPP
 #include "match/ctx.h"
 
@@ -50,7 +52,7 @@ static inline bool special(A *a) {
     if (a->xc4 == 0x43 || a->xc4 == 0x27) r = true;
     return r;
 }
-extern "C" O *fn_80150fd8(O *o) {
+extern "C" O *Act94_Hydra148_dtor(O *o) {
     if (o) {
         o->xc = D_80323a74;
         if (o->h.valid()) fn_8018109c(&o->h);

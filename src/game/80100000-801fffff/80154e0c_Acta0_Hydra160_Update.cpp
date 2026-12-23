@@ -1,4 +1,4 @@
-/* fn_80154e0c @ 80154e0c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* Acta0_Hydra160_Update @ 80154e0c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    AI-generated. Clean rewrite of the catalogued source. Aims the
    owner's entity at the point held at +0x1bc of the object returned by fn_80155e18: the offset from the entity's
    position (+0x14) is stored as its direction at +0x24, or a zero vector when the squared distance is below 4.0;
@@ -9,6 +9,8 @@
      is the never-written f31 stored at 80154e94/80154eac (Direction4 v = Direction4(x, y, z) leaves w unset).
    Constants checked in .sdata2: 4.0f (r2-0x5d70), 0.0f (r2-0x5dc0).
    ORIGINAL READS UNSET VALUES: both paths store the saved, otherwise unwritten f31 at entity+0x30. */
+/* Update: slot +0xc of the activity vtable 0x803239ac. The constructor 0x80154c74 installs that vtable and stores the activity id 0xa0 at +8;
+   Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 typedef float f32;
 struct Direction4 {
     f32 x, y, z, w;
@@ -21,8 +23,8 @@ struct E { char p0[0x14]; f32 x, y, z; char p20[4]; Direction4 v24; char p34[0x2
 struct R { char p0[0x1bc]; Direction4 v; };
 struct O { char p0[4]; E *e; };
 R *fn_80155e18();
-extern "C" void fn_80154e0c(O *o);
-void fn_80154e0c(O *o)
+extern "C" void Acta0_Hydra160_Update(O *o);
+void Acta0_Hydra160_Update(O *o)
 {
     E *e = o->e;
     R *r = fn_80155e18();

@@ -1,4 +1,4 @@
-/* fn_801551b8 @ 801551b8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* Acta3_HydraHeadHitReact_Update @ 801551b8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Rewrite of a tricked match. Per-frame step of an object that follows a character (sda_m7708): while not done it
  * eases its position towards a height of -2, a depth 28 in front of the character and its own x (+0x20), then starts
  * or stops an effect handle between the current animation's two phase frames (bytes +0x32/+0x33 of the phase entry,
@@ -12,6 +12,8 @@
  * The two bone points leave w unwritten (80155500..08, 8015557c..84). The distance tests at 800e4be0 and 801c1b88 read xyz.
  * The wrapper at 8027988c forwards the radius in f1 and the point through r5 to slot +0x24; Xbox ea671 tests al.
  * Names describe the code; unknown fields are named by offset. */
+/* Update: slot +0xc of the activity vtable 0x80323998. The constructor 0x80154fa8 installs that vtable and stores the activity id 0xa3 at +8;
+   Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 #include "match/ctx.h"
 
 struct V4 { f32 x, y, z, w; };
@@ -129,7 +131,7 @@ struct Follower {
     }
 };
 
-extern "C" void fn_801551b8(Follower *o)
+extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
 {
     f32 dz, dx, dy;
     if (!o->done) {

@@ -1,4 +1,6 @@
-/* 80154220 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_803239E8Fv */
+/* Act9d_Hydra157_dtor @ 80154220  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* destructor: slot +8 of the activity vtable 0x803239e8. The constructor 0x80153f2c installs that vtable and stores the activity id 0x9d at +8;
+   Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 //CPP
 #include "match/ctx.h"
 
@@ -19,14 +21,14 @@ struct Activity {    /* destructor 0x80022bbc */
     virtual void AnimEnded() = 0;
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-struct Activity_803239E8 : Activity {    /* vtable 0x803239E8, constructor 0x801542ac */
+struct Act9d_Hydra157 : Activity {    /* vtable 0x803239E8, constructor 0x80153f2c */
     signed char head;
     virtual void Update();    /* 0x80154108 */
     virtual void AnimEnded();    /* 0x80154124 */
-    virtual ~Activity_803239E8();
+    virtual ~Act9d_Hydra157();
 };
 extern "C" void fn_80048ac4(Character *, int);
-Activity_803239E8::~Activity_803239E8() {
+Act9d_Hydra157::~Act9d_Hydra157() {
     owner->flags233.b1 = 1;
     flags.b5 = 1;
     flags.b6 = 1;
