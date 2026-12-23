@@ -1,16 +1,27 @@
-/* 802015dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802015dc */
+/* 802015dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802015dc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80337680 identifies plasma.cpp. 801ffee8 constructs eight 0x54-byte bolts at +0x14.
+   GC 802014dc passes left, right and end to Pattern_328. 80202f78 alternates starts in the same order. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { char p[0x54]; } E;
-typedef struct { char p[0x14]; E e[8]; u8 n; char r[0x328 - 0x2b5]; char x328[4]; } O;
-extern void fn_80203088(void *, void *, void *, E *);
-void fn_802015dc(O *o, void *a, void *b, void *c) {
+
+typedef struct { char data[0x54]; } Bolt;
+typedef struct { f32 x, y, z, w; } Vec4;
+typedef struct {
+    char pad0[0x14];
+    Bolt bolt[8];
+    u8 count;
+    char pad2b5[0x328 - 0x2b5];
+    char beam[4];
+} Plasma;
+
+void fn_80203088(void *, const Vec4 *, const Vec4 *, Bolt *);
+
+void fn_802015dc(Plasma *p, const Vec4 *left, const Vec4 *right, const Vec4 *end) {
     int i;
-    for (i = 0; i < o->n; i++) {
+    for (i = 0; i < p->count; i++) {
         if (i % 2 != 0) {
-            fn_80203088(o->x328, a, c, &o->e[i]);
+            fn_80203088(p->beam, left, end, &p->bolt[i]);
         } else {
-            fn_80203088(o->x328, b, c, &o->e[i]);
+            fn_80203088(p->beam, right, end, &p->bolt[i]);
         }
     }
 }
