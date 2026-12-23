@@ -1,0 +1,7 @@
+/* fn_800e8bdc @ 800e8bdc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   Static initialiser, listed at 0x802de060. The two values of the header shared by all files (as in 80012ae8). */
+#include "match/ctx.h"
+
+struct U16Value { u16 value; U16Value(u16 v) : value(v) {} };
+U16Value a(0x7fff);
+U16Value b(0x4000);

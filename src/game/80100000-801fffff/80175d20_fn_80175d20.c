@@ -1,0 +1,3 @@
+/* fn_80175d20 @ 80175d20  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   In the class table at 0x8032d29c. */
+void fn_80175d20(void) {}

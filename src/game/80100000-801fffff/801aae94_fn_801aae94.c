@@ -1,0 +1,16 @@
+/* fn_801aae94 @ 801aae94  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   Its address is taken at 0x801aa294, in Init__1XFPP3EntP3ResPCc. */
+#include "match/ctx.h"
+
+typedef struct {
+    char p0[0x38];
+    int x38;
+    int x3c;
+    int x40;
+} Object_801aae94;
+
+void fn_801aae94(Object_801aae94 *p) {
+    p->x40 = 0;
+    p->x3c = 0;
+    p->x38 = 0;
+}
