@@ -1,7 +1,7 @@
 /* FUN_80242020 @ 80242020  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8023f830();
+M2C_UNK fn_8023f830(void *);
 
-void fn_80242020(void) {
-    fn_8023f830();
+void fn_80242020(void *o) {
+    fn_8023f830(o);
 }

@@ -12,10 +12,10 @@ typedef struct Leash {
     f32 x3c;
 } Leash;
 void fn_8016906c(Leash *);
-void fn_80169488(Leash *);
-void fn_80169038(Leash *l) {
+void fn_80169488(Leash *, const void *, const void *, void *);
+void fn_80169038(Leash *l, const void *arg1, const void *b, void *out) {
     if (l->x38 != 0) {
-        fn_80169488(l);
+        fn_80169488(l, arg1, b, out);
         return;
     }
     fn_8016906c(l);

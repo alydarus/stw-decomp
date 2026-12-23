@@ -2,8 +2,9 @@
 #include "match/ctx.h"
 #include "match/color_bgra.h"
 /* colour from (r, g, b), alpha left as it is; see color_bgra.h */
-void fn_801011dc(ColorBGRA *c, s8 r, s8 g, s8 b) {
+ColorBGRA *fn_801011dc(ColorBGRA *c, s8 r, s8 g, s8 b) {
     c->r = r;
     c->g = g;
     c->b = b;
+    return c;
 }

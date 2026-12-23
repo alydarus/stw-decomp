@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 #include "match/params38.h"
 typedef struct Params38Owner { u8 x0[4]; Params38 params; } Params38Owner;
-void fn_801477f8(Params38 *);
+void fn_801477f8(Params38 *, unsigned int, int);
 
-void fn_801472cc(Params38Owner *o) {
-    fn_801477f8(&o->params);
+void fn_801472cc(Params38Owner *o, unsigned int k, int pos) {
+    fn_801477f8(&o->params, k, pos);
 }

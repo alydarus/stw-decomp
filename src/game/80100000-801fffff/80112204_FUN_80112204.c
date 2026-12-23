@@ -6,8 +6,9 @@ typedef struct Rec8 {
     s16 x4;
     s16 x6;
 } Rec8;
-void fn_80112204(Rec8 *r, s32 a, s16 b, s16 c) {
+Rec8 *fn_80112204(Rec8 *r, s32 a, s16 b, s16 c) {
     r->x0 = a;
     r->x4 = b;
     r->x6 = c;
+    return r;
 }

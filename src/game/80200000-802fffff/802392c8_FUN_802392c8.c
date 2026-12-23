@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 #include "match/obj_80239138.h"
 s32 fn_802398b0(const Obj_80239138 *, s32);
-void fn_802392c8(const Obj_80239138 *self) {
-    fn_802398b0(self, self->character->anim_id);
+s32 fn_802392c8(const Obj_80239138 *self) {
+    return fn_802398b0(self, self->character->anim_id);
 }

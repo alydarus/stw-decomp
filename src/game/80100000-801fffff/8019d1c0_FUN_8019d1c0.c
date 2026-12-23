@@ -9,7 +9,7 @@ typedef struct {
     f32 scale[4];
 } Config;
 
-void fn_8019d1c0(Config *cfg, const u8 *rgb, const u8 *counts, u8 bounce, const f32 *scale,
+Config *fn_8019d1c0(Config *cfg, const u8 *rgb, const u8 *counts, u8 bounce, const f32 *scale,
                  f32 speed, f32 size, f32 life) {
     cfg->speed = speed;
     cfg->size = size;
@@ -29,4 +29,5 @@ void fn_8019d1c0(Config *cfg, const u8 *rgb, const u8 *counts, u8 bounce, const 
     cfg->scale[1] = scale[1];
     cfg->scale[2] = scale[2];
     cfg->scale[3] = scale[3];
+    return cfg;
 }

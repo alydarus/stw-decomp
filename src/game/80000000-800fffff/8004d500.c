@@ -8,12 +8,12 @@ typedef unsigned short u16;
 typedef struct { char p[6]; u16 uid; char p8[0xc]; char pos[0x10]; char p24[0x232 - 0x24]; u8 alliance_group; } B;
 typedef struct { char p[0x232]; u8 alliance_group; char p233[0x370 - 0x233]; B *last_hitter; char p374[0x5e4 - 0x374]; B *last_attacker; int last_attacker_uid; } A;
 extern unsigned D_8038ca98[];
-extern void fn_8004c5d8(A *, char *, B *, B *, int, int, int, int, float, int);
+extern u32 fn_8004c5d8(A *, char *, B *, B *, int, int, int, int, float, int);
 static inline unsigned hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
-void fn_8004d500(A *a, B *b, int c, int d, int e, float g, int f)
+u32 fn_8004d500(A *a, B *b, int c, int d, int e, float g, int f)
 {
     a->last_hitter = b;
     a->last_attacker = b;
     if (b) a->last_attacker_uid = b->uid;
-    fn_8004c5d8(a, b->pos, b, b, c, hostile(b->alliance_group, a->alliance_group) != 0, d, e, g, f);
+    return fn_8004c5d8(a, b->pos, b, b, c, hostile(b->alliance_group, a->alliance_group) != 0, d, e, g, f);
 }
