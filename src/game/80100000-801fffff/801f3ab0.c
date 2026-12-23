@@ -1,6 +1,6 @@
 /* 801f3ab0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f3ab0 */
 #include "match/ctx.h"
-int fn_801f3f10(char *, int, int);
+void fn_801f3f10(f32, char *, int, int);
 int fn_801f4ffc(char *, int, int);
 
 s32 fn_801f3ab0(char *arg0, int p1, int p2, f32 farg0, f32 farg1) {
@@ -26,14 +26,14 @@ s32 fn_801f3ab0(char *arg0, int p1, int p2, f32 farg0, f32 farg1) {
     t = *(char **)(arg0 + 0x20);
     if (*(u8 *)(t + 0xA8) == 0) {
     if ((var_f1 > farg1) && ((u8) (*(u8 *)((char *)(arg0) + 0xC)) == 0)) {
-        fn_801f3f10(arg0, p1, p2);
+        fn_801f3f10(var_f1, arg0, p1, p2);
         if (var_r31 != 0) {
             fn_801f4ffc(arg0 + 8, 0, 1);
         }
         return 1;
     }
     if ((var_f1 < -farg1) && ((u8) (*(u8 *)((char *)(arg0) + 0xD)) == 0)) {
-        fn_801f3f10(arg0, p1, p2);
+        fn_801f3f10(var_f1, arg0, p1, p2);
         if (var_r31 != 0) {
             fn_801f4ffc(arg0 + 8, 1, 1);
         }

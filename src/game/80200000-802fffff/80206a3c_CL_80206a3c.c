@@ -46,7 +46,7 @@ void fn_8008ad54(void *, int);
 void fn_800a0f10(int);
 void fn_800e309c(void *, void *);
 void fn_800e7584(int);
-void fn_801465ec(int);
+void fn_801465ec(int, void *);
 void fn_80204340(int, int, int);
 void fn_8027ff3c(int, int, f32, int);
 
@@ -70,7 +70,7 @@ void fn_80206a3c(struct Obj *obj)
         fn_800e7584((int)obj->actor->v548);
     actor = obj->actor;
     if (actor->v520 != 0 && actor != sda13_m7708)
-        fn_801465ec((int)actor->v520);
+        fn_801465ec((int)actor->v520, actor);
     obj->flags54.b7 = 0;
     obj->flags54.b6 = 1;
     obj->actor->v22c = 0.0f;

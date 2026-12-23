@@ -12,7 +12,7 @@ typedef struct { char p[0x2c]; E *x2c; char p30[0x4c - 0x30]; struct F8 f4c; s8 
 typedef struct { char p[0x14]; V4 v; } P;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
-extern u8 fn_8003aee0(E *, float);
+extern u8 fn_8003aee0(E *, P *, float);
 extern int fn_80206120(R *, int);
 static inline float sq(v) float v; { return v * v; }
 static inline float len2(V4 *v) {
@@ -28,7 +28,7 @@ u8 fn_80131018(O *o, P *t) {
     float dy;
     float dz;
     if (o->f4c.a0) return 1;
-    if (!fn_8003aee0(o->x2c, 0.0f)) return 0;
+    if (!fn_8003aee0(o->x2c, t, 0.0f)) return 0;
     if (o->x2c->f30c.a3) return 0;
     dy = o->x2c->v.y - t->v.y;
     dx = o->x2c->v.x - t->v.x;

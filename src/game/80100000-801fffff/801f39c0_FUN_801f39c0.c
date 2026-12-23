@@ -1,6 +1,6 @@
 /* FUN_801f39c0 @ 801f39c0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_801f3bb0(char *);
+M2C_UNK fn_801f3bb0(char *, f32);
 M2C_UNK fn_801f4ffc(char *, M2C_UNK, M2C_UNK);
 
 s32 fn_801f39c0(char *arg0, f32 farg0, f32 farg1) {
@@ -23,14 +23,14 @@ s32 fn_801f39c0(char *arg0, f32 farg0, f32 farg1) {
         var_r31 = 0;
     }
     if ((var_f1 > farg1) && ((u8) M2C_FIELD(arg0, u8 *, 0xE) == 0)) {
-        fn_801f3bb0(arg0);
+        fn_801f3bb0(arg0, var_f1);
         if (var_r31 != 0) {
             fn_801f4ffc(arg0 + 8, 2, 1);
         }
         return 1;
     }
     if ((var_f1 < -farg1) && ((u8) M2C_FIELD(arg0, u8 *, 0xF) == 0)) {
-        fn_801f3bb0(arg0);
+        fn_801f3bb0(arg0, var_f1);
         if (var_r31 != 0) {
             fn_801f4ffc(arg0 + 8, 3, 1);
         }

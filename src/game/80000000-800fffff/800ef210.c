@@ -17,8 +17,8 @@ extern void fn_801aefe0(void);
 extern void fn_801ad828(void);
 extern void fn_800f25a4(O *);
 extern void fn_800f1e80(O *);
-extern void fn_800ff5f0(void *);
-extern void fn_800ff274(void);
+extern void *fn_800ff5f0(void *);
+extern void fn_800ff274(void *);
 extern void fn_800f62c8(It *, void *);
 extern void fn_800f626c(It *, It *);
 extern Item *fn_800f6264(It *);
@@ -49,8 +49,7 @@ void fn_800ef210(O *o) {
     fn_801ad828();
     fn_800f25a4(o);
     fn_800f1e80(o);
-    fn_800ff5f0(D_80365d8c + 8);
-    fn_800ff274();
+    fn_800ff274(fn_800ff5f0(D_80365d8c + 8));
     if (o->xa8) {
         fn_800f62c8(&b, o->xa8->x318);
         for (fn_800f626c(&it, &b); OSLink(&e, o->xa8->x318), fn_800f6104(&it, &e); fn_800f61dc(&it)) {

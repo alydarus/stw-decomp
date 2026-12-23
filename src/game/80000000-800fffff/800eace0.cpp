@@ -123,7 +123,7 @@ extern "C" {
 int fn_800eabb8(DebugMenu *, int, int);
 void fn_801471d8(char *, char *);
 void fn_801470b0(char *);
-void fn_80043d1c(void);
+void fn_80043d1c(void *);
 void fn_80163904(int, Fighter *);
 double cos(double);
 void fn_80040824(Fighter *, Fighter *, int);
@@ -162,8 +162,8 @@ void fn_80048be4(Fighter *, int);
 void fn_80254ff8(char *);
 void fn_8023f360(char *);
 void fn_8023f298(char *, char *, int);
-void fn_8023f2c4(char *);
-void fn_8023f2f8(char *);
+void fn_8023f2c4(char *, char *);
+void fn_8023f2f8(char *, char *);
 void fn_8023f32c(char *, char *);
 u32 EntityManager_get_scripted_master_count(char *);
 Spawner *EntityManager_get_scripted_master(char *, u32);
@@ -217,7 +217,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
             fn_801471d8(D_803a871c, D_803a871c + 0x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(D_803a871c);
-                if (GM->x234.b6) fn_80043d1c();
+                if (GM->x234.b6) fn_80043d1c(GM);
             }
         }
         menu->on[FreeCamera] = 0;
@@ -352,7 +352,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
             fn_801471d8(D_803a871c, D_803a871c + 0x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(D_803a871c);
-                if (GM->x234.b6) fn_80043d1c();
+                if (GM->x234.b6) fn_80043d1c(GM);
             }
         }
     }
@@ -527,10 +527,10 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
             fn_8023f298(D_80447ecc, m, sda13_m6030 ? *(int *)(sda13_m6030 + 0x18) : -1);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayChecked) {
-            fn_8023f2c4(D_80447ecc);
+            fn_8023f2c4(D_80447ecc, m);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayUnchecked) {
-            fn_8023f2f8(D_80447ecc);
+            fn_8023f2f8(D_80447ecc, m);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayToMovie) {
             fn_8023f32c(D_80447ecc, m);

@@ -26,7 +26,7 @@ extern int D_80351b98[];
 extern M44 D_803d67d8;
 extern char D_8038d9e0[];
 extern int sda_m662c;
-void fn_80201de8(O *);
+void fn_80201de8(O *, Voice *);
 float Random_float(void *);
 void fn_8005ab0c(int *, M44 *, M44 *);
 void fn_8005ab3c(int *, int, M44 *, M44 *);
@@ -50,7 +50,7 @@ u8 fn_80201a4c(O *o, Voice *v, u8 n) {
     for (int i = 0; i < n; i++) {
         Voice *e = &v[i];
         e->x4c--;
-        if (e->x4c < 0) fn_80201de8(o);
+        if (e->x4c < 0) fn_80201de8(o, e);
     }
     timer -= D_80360434[1];
     if (timer < 0.0f) {

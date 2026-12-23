@@ -146,7 +146,7 @@ extern char D_80323288[];
 extern int __ct__10UNI_STRINGFRC10UNI_STRING();
 extern int fn_80007fb4();
 extern int FUN_800088c0();
-extern int FUN_80008ab0();
+extern int FUN_80008ab0(int);
 extern int FUN_800f6cf4();
 extern unsigned char FUN_801067fc();
 extern int fn_80112164();
@@ -911,8 +911,7 @@ int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
                 puVar9 = (int *) FUN_80117188(&param_1->x8->pool[19]);
                 *param_2 = (int)puVar9;
                 *puVar9 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar9 + 4,FUN_80008ab0());
+                fn_80124734(puVar9 + 4,FUN_80008ab0(chunkidx(param_3,param_4 + 1)));
                 param_4 = param_4 + 2;
                 param_2 = puVar9 + 2;
             } else {
@@ -923,8 +922,7 @@ int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
                 puVar9 = (int *) FUN_80116e28(&param_1->x8->pool[20]);
                 *param_2 = (int)puVar9;
                 *puVar9 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar9 + 4,FUN_80008ab0());
+                fn_80124734(puVar9 + 4,FUN_80008ab0(chunkidx(param_3,param_4 + 1)));
                 param_4 = param_4 + 2;
                 param_2 = puVar9 + 2;
             } else {
@@ -935,8 +933,7 @@ int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
                 puVar9 = (int *) FUN_80116ac8(&param_1->x8->pool[21]);
                 *param_2 = (int)puVar9;
                 *puVar9 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar9 + 4,FUN_80008ab0());
+                fn_80124734(puVar9 + 4,FUN_80008ab0(chunkidx(param_3,param_4 + 1)));
                 param_4 = param_4 + 2;
                 param_2 = puVar9 + 2;
             } else {
@@ -947,8 +944,7 @@ int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
                 puVar4 = (int *) FUN_8011674c(&param_1->x8->pool[22]);
                 *param_2 = (int)puVar4;
                 *puVar4 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar4 + 4,FUN_80008ab0());
+                fn_80124734(puVar4 + 4,FUN_80008ab0(chunkidx(param_3,param_4 + 1)));
                 param_2 = puVar4 + 2;
                 *(char *)(puVar4 + 0x24) = 0;
                 param_4 = param_4 + 2;
@@ -962,8 +958,7 @@ int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
                 puVar4 = (int *) FUN_8011674c(&param_1->x8->pool[22]);
                 *param_2 = (int)puVar4;
                 *puVar4 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar4 + 4,FUN_80008ab0());
+                fn_80124734(puVar4 + 4,FUN_80008ab0(chunkidx(param_3,param_4 + 1)));
                 *(char *)(puVar4 + 0x24) = 1;
                 param_2 = puVar4 + 2;
                 param_4 = param_4 + 2;
@@ -977,8 +972,7 @@ int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
                 puVar4 = (int *) FUN_8011674c(&param_1->x8->pool[22]);
                 *param_2 = (int)puVar4;
                 *puVar4 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar4 + 4,FUN_80008ab0());
+                fn_80124734(puVar4 + 4,FUN_80008ab0(chunkidx(param_3,param_4 + 1)));
                 *(char *)(puVar4 + 0x24) = 0;
                 param_2 = puVar4 + 2;
                 param_4 = param_4 + 2;
@@ -1020,8 +1014,7 @@ int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
             if (FUN_801067fc(param_3,param_4 + 2)) {
                 iVar3 = FUN_80115d04(&param_1->x8->pool[24]);
                 *param_2 = iVar3;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(iVar3 + 0x10,FUN_80008ab0());
+                fn_80124734(iVar3 + 0x10,FUN_80008ab0(chunkidx(param_3,param_4 + 1)));
                 param_4 = param_4 + 2;
                 param_2 = (int *)(iVar3 + 8);
             } else {

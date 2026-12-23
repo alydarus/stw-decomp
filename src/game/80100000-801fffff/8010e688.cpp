@@ -162,7 +162,6 @@ extern int FUN_800081a0(int, int);
 extern int FUN_800081f0(const void *, const void *);
 extern int FUN_800086bc(const void *, int, const void *);
 extern int FUN_800088c0(const void *, int, int);
-extern int FUN_80008ab0();
 extern int FUN_80008ab0(int);
 extern int FUN_8007faf4(const void *, const void *);
 extern unsigned int FUN_800f6cf4(const void *);
@@ -381,8 +380,7 @@ extern "C" int FUN_8010e688(int param_1)
                             return 0;
                         }
                     } else if (FUN_80124890(FUN_80112284(puVar13,0),"FONT")) {
-                        FUN_80112284(puVar13,1);
-                        FUN_80124734(auStack_138,FUN_80008ab0());
+                        FUN_80124734(auStack_138,FUN_80008ab0(FUN_80112284(puVar13,1)));
                         iVar7 = *(int *)(param_1 + 0xfc);
                         *(int *)(param_1 + 0xfc) = iVar7 + 1;
                         D_80361bf8.LoadFont(auStack_138, iVar7, true);
@@ -694,8 +692,7 @@ LAB_8010fe18:;
                         iv6 = FUN_801236b8(auStack_410);
                         FUN_80123824(auStack_410,0xffffffff);
                         if (FUN_801067fc(puVar13,3)) {
-                            FUN_80112284(puVar13,2);
-                            FUN_80124734(auStack_338,FUN_80008ab0());
+                            FUN_80124734(auStack_338,FUN_80008ab0(FUN_80112284(puVar13,2)));
                             iVar12 = *(int *)(*(int *)(param_1 + 8) + 0x288);
                             *(int *)(iv6 + 4) = *(int *) (*(int *)(*(int *)(*(int *)(param_1 + 8) + 0x288) + 0x20) + ((V1 *)iVar12)->f1(auStack_338) * 4);
                         } else {
