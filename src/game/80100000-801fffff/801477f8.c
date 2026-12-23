@@ -1,112 +1,128 @@
-/* 801477f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801477f8 */
+/* 801477f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801477f8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80147a98 subtracts dt from remaining and divides elapsed time by duration. It interpolates
+   amplitude across four phase boundaries and attenuates it by distance / radius.
+   80147338 multiplies elapsed time by the phase rate to index the waveform. */
 #include "match/ctx.h"
-typedef struct { float x, y, z, w; } V4;
-typedef struct T { V4 p; float x10, x14, x18, x1c, x20, x24, x28, x2c, x30, x34; } T;
+
+typedef struct V4 {
+    f32 x, y, z, w;
+} V4;
+
+typedef struct T {
+    V4 pos;
+    f32 remaining, duration;
+    f32 amplitude;
+    f32 phase[4];
+    f32 sustain;
+    f32 phaseRate;
+    f32 radius;
+} T;
+
 void fn_801477f8(T *t, unsigned int k, V4 pos) {
     switch (k) {
     case 0:
-        t->x14 = 5.0f;
-        t->x18 = 0.3f;
-        t->x1c = 0.1f;
-        t->x20 = 0.2f;
-        t->x24 = 0.9f;
-        t->x28 = 1.0f;
-        t->x2c = 0.2f;
-        t->x30 = 200.0f;
-        t->x34 = 100.0f;
+        t->duration = 5.0f;
+        t->amplitude = 0.3f;
+        t->phase[0] = 0.1f;
+        t->phase[1] = 0.2f;
+        t->phase[2] = 0.9f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.2f;
+        t->phaseRate = 200.0f;
+        t->radius = 100.0f;
         break;
     case 1:
-        t->x14 = 0.5f;
-        t->x18 = 0.2f;
-        t->x1c = 0.1f;
-        t->x20 = 1.0f;
-        t->x24 = 1.0f;
-        t->x28 = 1.0f;
-        t->x2c = 0.0f;
-        t->x30 = 150.0f;
-        t->x34 = -1.0f;
+        t->duration = 0.5f;
+        t->amplitude = 0.2f;
+        t->phase[0] = 0.1f;
+        t->phase[1] = 1.0f;
+        t->phase[2] = 1.0f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.0f;
+        t->phaseRate = 150.0f;
+        t->radius = -1.0f;
         break;
     case 2:
-        t->x14 = 1.0f;
-        t->x18 = 0.8f;
-        t->x1c = 0.1f;
-        t->x20 = 0.3f;
-        t->x24 = 1.0f;
-        t->x28 = 1.0f;
-        t->x2c = 0.5f;
-        t->x30 = 150.0f;
-        t->x34 = 10.0f;
+        t->duration = 1.0f;
+        t->amplitude = 0.8f;
+        t->phase[0] = 0.1f;
+        t->phase[1] = 0.3f;
+        t->phase[2] = 1.0f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.5f;
+        t->phaseRate = 150.0f;
+        t->radius = 10.0f;
         break;
     case 3:
-        t->x14 = 1.0f;
-        t->x18 = 0.8f;
-        t->x1c = 0.1f;
-        t->x20 = 0.3f;
-        t->x24 = 1.0f;
-        t->x28 = 1.0f;
-        t->x2c = 0.5f;
-        t->x30 = 150.0f;
-        t->x34 = 50.0f;
+        t->duration = 1.0f;
+        t->amplitude = 0.8f;
+        t->phase[0] = 0.1f;
+        t->phase[1] = 0.3f;
+        t->phase[2] = 1.0f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.5f;
+        t->phaseRate = 150.0f;
+        t->radius = 50.0f;
         break;
     case 4:
-        t->x14 = 3.0f;
-        t->x18 = 0.5f;
-        t->x1c = 0.1f;
-        t->x20 = 0.2f;
-        t->x24 = 0.7f;
-        t->x28 = 1.0f;
-        t->x2c = 0.4f;
-        t->x30 = 120.0f;
-        t->x34 = -1.0f;
+        t->duration = 3.0f;
+        t->amplitude = 0.5f;
+        t->phase[0] = 0.1f;
+        t->phase[1] = 0.2f;
+        t->phase[2] = 0.7f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.4f;
+        t->phaseRate = 120.0f;
+        t->radius = -1.0f;
         break;
     case 5:
-        t->x14 = 2.0f;
-        t->x18 = 1.0f;
-        t->x1c = 0.1f;
-        t->x20 = 0.6f;
-        t->x24 = 0.6f;
-        t->x28 = 1.0f;
-        t->x2c = 0.5f;
-        t->x30 = 100.0f;
-        t->x34 = 100.0f;
+        t->duration = 2.0f;
+        t->amplitude = 1.0f;
+        t->phase[0] = 0.1f;
+        t->phase[1] = 0.6f;
+        t->phase[2] = 0.6f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.5f;
+        t->phaseRate = 100.0f;
+        t->radius = 100.0f;
         break;
     case 6:
-        t->x14 = 2.0f;
-        t->x18 = 0.5f;
-        t->x1c = 0.05f;
-        t->x20 = 0.1f;
-        t->x24 = 0.1f;
-        t->x28 = 1.0f;
-        t->x2c = 0.1f;
-        t->x30 = 350.0f;
-        t->x34 = -1.0f;
+        t->duration = 2.0f;
+        t->amplitude = 0.5f;
+        t->phase[0] = 0.05f;
+        t->phase[1] = 0.1f;
+        t->phase[2] = 0.1f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.1f;
+        t->phaseRate = 350.0f;
+        t->radius = -1.0f;
         break;
     case 7:
-        t->x14 = 3.0f;
-        t->x18 = 0.5f;
-        t->x1c = 0.4f;
-        t->x20 = 0.1f;
-        t->x24 = 0.5f;
-        t->x28 = 1.0f;
-        t->x2c = 0.1f;
-        t->x30 = 350.0f;
-        t->x34 = -1.0f;
+        t->duration = 3.0f;
+        t->amplitude = 0.5f;
+        t->phase[0] = 0.4f;
+        t->phase[1] = 0.1f;
+        t->phase[2] = 0.5f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.1f;
+        t->phaseRate = 350.0f;
+        t->radius = -1.0f;
         break;
     default:
-        t->x14 = 0.0f;
-        t->x18 = 0.0f;
-        t->x1c = 0.0f;
-        t->x20 = 0.0f;
-        t->x24 = 0.0f;
-        t->x28 = 1.0f;
-        t->x2c = 0.0f;
-        t->x30 = 0.0f;
-        t->x34 = 0.0f;
+        t->duration = 0.0f;
+        t->amplitude = 0.0f;
+        t->phase[0] = 0.0f;
+        t->phase[1] = 0.0f;
+        t->phase[2] = 0.0f;
+        t->phase[3] = 1.0f;
+        t->sustain = 0.0f;
+        t->phaseRate = 0.0f;
+        t->radius = 0.0f;
         break;
     }
-    t->p.x = pos.x;
-    t->p.y = pos.y;
-    t->p.z = pos.z;
-    t->p.w = pos.w;
-    t->x10 = t->x14;
+    t->pos.x = pos.x;
+    t->pos.y = pos.y;
+    t->pos.z = pos.z;
+    t->pos.w = pos.w;
+    t->remaining = t->duration;
 }

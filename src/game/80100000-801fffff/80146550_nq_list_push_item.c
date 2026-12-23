@@ -1,35 +1,53 @@
-/* nq_list_push_item @ 80146550  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* nq_list_push_item @ 80146550  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801462ec writes the key at entry +4. 80146550 copies it to +0x51c and stores the
+   group at +0x520. 8016bbd0 links the member through +0x524, prev and next follow
+   at +0x528 and +0x52c (8016bc70). */
 #include "match/ctx.h"
-/* an item joins a list: it leaves its old list first (fn_801465ec), takes the list's word at +4, and is linked
-   after the first item (fn_8016bbd0); the list keeps its count and the highest count seen */
-typedef struct Item80146550 Item80146550;
-typedef struct Lst {
-    Item80146550 *first;
-    s32 x4;
-    s32 x8;
+
+typedef struct Member Member;
+typedef struct Group {
+    Member *first;
+    u32 key;
+    int index;
     u16 count;
     u16 maxCount;
-} Lst;
-struct Item80146550 {
-    char x0[0x239];
-    u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1;
-    char x23a[0x51c - 0x23a];
-    s32 x51c;
-    Lst *list;
-    char link[4];
+} Group;
+
+typedef struct GroupLink {
+    Member *member;
+    Member *prev;
+    Member *next;
+} GroupLink;
+
+struct Member {
+    char p0[0x239];
+    u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1;
+    char p23a[0x51c - 0x23a];
+    u32 key;
+    Group *list;
+    GroupLink link;
 };
-void fn_801465ec(Lst *, Item80146550 *);
-void fn_8016bbd0(char *, Item80146550 *);
-void fn_80146550(Lst *l, Item80146550 *it) {
-    Lst *old = it->list;
-    if (old != NULL) {
-        if (old == l) return;
-        fn_801465ec(old, it);
+
+void fn_801465ec(Group *, Member *);
+void fn_8016bbd0(GroupLink *, Member *);
+
+void fn_80146550(Group *group, Member *item)
+{
+    Group *old = item->list;
+    if (old) {
+        if (old == group)
+            return;
+        fn_801465ec(old, item);
     }
-    it->list = l;
-    it->x51c = l->x4;
-    it->d = 1;
-    if (l->first == NULL) l->first = it; else fn_8016bbd0(it->link, l->first);
-    l->count += 1;
-    if (l->maxCount < l->count) l->maxCount = l->count;
+    item->list = group;
+    item->key = group->key;
+    item->d = 1;
+    if (!group->first)
+        group->first = item;
+    else
+        fn_8016bbd0(&item->link, group->first);
+
+    group->count++;
+    if (group->maxCount < group->count)
+        group->maxCount = group->count;
 }

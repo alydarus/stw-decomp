@@ -1,13 +1,25 @@
-/* 8014ece8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014ece8 */
+/* 8014ece8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014ece8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* character_generated.h places activity at +0x24c and activity_owner at +0x2cc.
+   8001e67c stores that pointer at slot +0x80 and 8001e6c4 deletes only the current activity. */
 //CPP
 #include "match/ctx.h"
 
-struct O { char p0[0x80]; int x80; };
-extern "C" void fn_8001e6c4(O *);
-extern "C" void *fn_8001e6fc(int size, O *);
-extern "C" void fn_80154c74(void *, int);
-extern "C" void fn_8014ece8(O *o) {
-    fn_8001e6c4(o);
-    void *state = fn_8001e6fc(16, o);
-    if (state) fn_80154c74(state, o->x80);
+struct Character;
+typedef struct ActivitySlot {
+    char activity[0x80];
+    struct Character *activity_owner;
+} ActivitySlot;
+
+extern "C" void fn_8001e6c4(ActivitySlot *);
+extern "C" void *fn_8001e6fc(int size, ActivitySlot *);
+extern "C" void fn_80154c74(void *, struct Character *);
+
+extern "C" void fn_8014ece8(ActivitySlot *slot)
+{
+    void *state;
+
+    fn_8001e6c4(slot);
+    state = fn_8001e6fc(16, slot);
+    if (state)
+        fn_80154c74(state, slot->activity_owner);
 }

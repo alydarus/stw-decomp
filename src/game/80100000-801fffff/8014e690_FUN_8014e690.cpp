@@ -1,4 +1,8 @@
-/* 8014e690 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014e690 */
+/* 8014e690 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014e690; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 8014e598 stores the Guide in HydraHeads +0x32c and writes its slot at +0x68.
+   8014cdb8 case 16 passes that entry to 8014e690, which sets +0x69.
+   8014e618 consumes the pending flag and forwards the slot to 8014accc.
+   8014e520 uses the same EndActivity bits on the embedded activity. */
 //CPP
 #include "match/ctx.h"
 
@@ -25,14 +29,14 @@ struct Guide {
     char p0[0x20];
     Character *actor;
     char p24[0x68 - 0x24];
-    u8 x68;
-    u8 x69;
+    u8 slot;
+    u8 pending;
 };
 extern "C" void fn_8014edc8(ActivitySlot *, u8);
 extern "C" void fn_8014e690(Guide *guide) {
     if (guide->actor) {
         guide->actor->EndActivity();
-        fn_8014edc8(&guide->actor->activity, guide->x68);
-        guide->x69 = 1;
+        fn_8014edc8(&guide->actor->activity, guide->slot);
+        guide->pending = 1;
     }
 }
