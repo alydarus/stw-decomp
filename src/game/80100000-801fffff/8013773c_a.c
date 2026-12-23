@@ -1,6 +1,6 @@
 /* a @ 8013773c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 80137784 calls fn_801384cc (formerly labelled ca), which switches to the
- * slot at +0x7d and applies the weight at +0x68. GC 80138284 also picks a slot
+ * group at +0x7d and applies the weight at +0x68. GC 80138284 also picks a group
  * relative to +0xc5. GC 801377d8 uses the clamped value as the XZ step and
  * reads the owner slot at +0x445 (assigned by 800a13dc). The navigator
  * at +0x30 and owner at +0x2c are also used by 801374a0. */
@@ -13,7 +13,7 @@ typedef struct {
 
 typedef struct {
     char p0[0xc5];
-    u8 slot;
+    u8 octant;
 } Navigator;
 
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
     f32 maxWeight;
     char p74[8];
     u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-    u8 slot;
+    u8 wantedGroup;
 } TacticalModule;
 
 extern void fn_801384cc(TacticalModule *);
@@ -40,7 +40,7 @@ void fn_8013773c(TacticalModule *module)
 
     if (!module->b02) module->b02 = 1;
     if (module->body) {
-        module->slot = module->navigator->slot;
+        module->wantedGroup = module->navigator->octant;
         fn_801384cc(module);
     }
     step = module->weight;

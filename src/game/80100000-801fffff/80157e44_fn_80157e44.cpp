@@ -5,7 +5,8 @@
  *   return register (fcmpo f0,f1 at 80157ea4);
  * - the flag is a one-bit field (rlwinm. 26,31,31 at 80157eb8: bit 0x40);
  * - sda_m6cf8 (80478f88) has five used bytes: GC 801587a0/a4 and 801587fc..80158824 clear five entries;
- * - fn_8015b128 is declared u8 (issue #14): only its low byte is tested (clrlwi. after each bl). */
+ * - fn_8015b128 is declared u8 (issue #14): only its low byte is tested (clrlwi. after each bl).
+ * Virtual layout and its evidence: see the header of 801572ec. */
 //CPP
 #include "match/ctx.h"
 

@@ -2,11 +2,11 @@
 //CPP
 #include "match/ctx.h"
 
-// Goes over the owner's eight slots, refreshes each and keeps the found target with the highest score.
+// Goes over the owner's eight slots, refreshes each and keeps the found target with the highest dist_sq.
 // The slot work is written as a helper: the DOL numbers its locals (found, old) apart from the loop's own (r30/r29 against r26/r25).
 struct Character {
     char p[0x320];
-    f32 score;
+    f32 dist_sq;
     char p324[0x445 - 0x324];
     u8 state;
     char p446[0x548 - 0x446];
@@ -56,7 +56,7 @@ extern "C" void fn_800a0130(Owner *o)
     Character *best = 0;
     for (s8 i = 0; i < 8; i++) {
         Character *found = RefreshSlot(o, i);
-        if (found != 0 && (best == 0 || found->score > best->score)) best = found;
+        if (found != 0 && (best == 0 || found->dist_sq > best->dist_sq)) best = found;
     }
     if (best != 0) {
         if (o->c40) fn_800e7694(best->id, o->x4, 1);

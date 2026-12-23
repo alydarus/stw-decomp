@@ -1,13 +1,13 @@
 /* 800a1a74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a1a74; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* Full ring: if 8007bb7c returns, GC 800a1c14..20 and 800a1d44..50 store through a null slot. */
-/* GC 800a0130 compares score at +0x320. health_generated.h gives the counters and reserved2c (float store here). character_generated.h gives combat_mgr and ringm.h gives the slot and ring fields. */
+/* GC 800a0130 compares dist_sq at +0x320. health_generated.h gives the counters and reserved2c (float store here). character_generated.h gives combat_mgr and ringm.h gives the slot and ring fields. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { union { int i; float f; } x0; u8 x4; char p5[3]; u8 isfree; u8 flag; char pa[2]; int type; int listeners; } Slot;
 typedef struct { Slot e[10]; unsigned int pending; char pcc[0xd5 - 0xcc]; u8 live; signed char write; } Ring;
 typedef struct { u8 x0; char p1[7]; Ring q; } CombatManager;
 
-typedef struct { char p[0x320]; float score; char p324[0x548 - 0x324]; CombatManager *combat_mgr; } Character;
+typedef struct { char p[0x320]; float dist_sq; char p324[0x548 - 0x324]; CombatManager *combat_mgr; } Character;
 typedef struct { Character *t; float a; float b; char pc[8]; } Group;
 typedef struct { char p0[0x2c]; float reserved2c; u8 muller_count_a; u8 muller_count_b; char p32[0x64 - 0x32]; Group s[8]; } Health;
 extern char D_802f54d8[];
@@ -72,7 +72,7 @@ void fn_800a1a74(Health *p, u8 on, float f) {
         Character *t = p->s[i].t;
         if (t) {
             if (p->s[i].a < 2.0f) p->s[i].a = 2.0f;
-            if (t->score < 0.25f || p->s[i].b < 2.0f) {
+            if (t->dist_sq < 0.25f || p->s[i].b < 2.0f) {
                 if (p->s[i].b < 2.0f) {
                     CombatManager *x = t->combat_mgr;
                     if (x->x0) {

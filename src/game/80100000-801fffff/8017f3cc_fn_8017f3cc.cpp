@@ -10,7 +10,7 @@
      V3 at sp+0x1c and the difference at sp+0xc and never reads them back, differences computed y, x, z.
    - Squared length with named products (no fmadds in the DOL); sqrtf is the MSL inline (0.5/3.0/0.0 at
      r2-0x5758/-0x5750/-0x5748); 0.0f at r2-0x5760 checked in the DOL. SoundStream_is_active is 80264810.
- * GC 8017cd40 tests Stream::queued and Stream::data at +0x82 and +0 before SoundStream_is_active.
+ * GC 8017cd40 tests Stream::delay and Stream::data at +0x82 and +0 before SoundStream_is_active.
  * GC 8017f610 receives the sound type from +0x14 and stores it in SoundTrigger::type. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
@@ -43,7 +43,7 @@ static inline f32 len2(const V4 *v)
     f32 zz = v->z * v->z;
     return xx + yy + zz;
 }
-struct Ent { void *data; char p4[0x48 - 4]; V4 at; char p58[0x82 - 0x58]; u16 queued; char p84[4]; u32 id; };
+struct Ent { void *data; char p4[0x48 - 4]; V4 at; char p58[0x82 - 0x58]; u16 delay; char p84[4]; u32 id; };
 struct Link { Ent *ent; f32 dist; };
 struct Track {
     Link *link; char p4; u8 b0 : 1, b1 : 1, b2 : 6; u8 on; char p7[0x10 - 7]; u32 id; int type; f32 range;
@@ -66,7 +66,7 @@ void fn_8017f3cc(Track *t, const V4 *p)
     if (t->link) {
         Ent *e = t->link->ent;
         bool ok = false;
-        if (t->id == e->id && (e->queued != 0 || (e->data && SoundStream_is_active(e))))
+        if (t->id == e->id && (e->delay != 0 || (e->data && SoundStream_is_active(e))))
             ok = true;
         if (ok) {
             if (t->scale != 0.0f) {

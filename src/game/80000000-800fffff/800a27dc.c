@@ -1,7 +1,7 @@
 /* 800a27dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a27dc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 800a2a14..2a28 accepts preferred_pos_ref without an upper limit. GC 800a2b80..2b88 shifts 1 by slot - 1 without a range check. */
 /* Full ring: if 8007bb7c returns, GC 800a297c..88 and 800a2b68..70 store through a null slot. */
-/* GC 800a0130 compares score at +0x320. 800a13dc/800a2774 identify leader, next, slot, used mask and preferred_pos_ref. character_generated.h and health_generated.h give combat_mgr and stats. */
+/* GC 800a0130 compares dist_sq at +0x320. 800a13dc/800a2774 identify leader, next, slot, used mask and preferred_pos_ref. character_generated.h and health_generated.h give combat_mgr and stats. */
 #include "match/ctx.h"
 /* from Ghidra + RING_POST macro ([FP-CODDOG2] rule 1) */
 #include "match/B/ringm.h"
@@ -39,7 +39,7 @@ typedef struct Fighter {
     char p0[0x310];
     BattleStats *stats;
     char p314[0x320 - 0x314];
-    float score;
+    float dist_sq;
     char p324[0x352 - 0x324];
     B8 b352;
     char p353[0x43c - 0x353];
@@ -67,7 +67,7 @@ Fighter *fn_800a27dc(Group *o, int unused, u8 sel) {
         u32 v;
         if (sel && e->b352.b4) res = e;
         next = e->next;
-        if ((e->score > o->x8 || o->x8 < 1.5f) && e->combat_mgr->x0) {
+        if ((e->dist_sq > o->x8 || o->x8 < 1.5f) && e->combat_mgr->x0) {
             struct CombatManager *m = e->combat_mgr;
             struct Ring *r_;
             struct Slot *s;
@@ -80,7 +80,7 @@ Fighter *fn_800a27dc(Group *o, int unused, u8 sel) {
             s->flag = 1;
         }
         if (next) {
-            if (next->score < e->score) {
+            if (next->dist_sq < e->dist_sq) {
                 if (next->stats->preferred_pos_ref <= e->stats->preferred_pos_ref) {
                     fn_800a2bc8(o, e, next);
                     e = next;

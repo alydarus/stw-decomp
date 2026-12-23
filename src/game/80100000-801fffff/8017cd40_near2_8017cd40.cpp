@@ -18,7 +18,7 @@ typedef struct Voice {
     char p9[3];
     StreamRef *stream;
 } Voice;
-struct Stream { void *data; char p4[0x78 - 4]; Voice *owner; char p7c[0x82 - 0x7c]; u16 queued; u32 owner_id; };
+struct Stream { void *data; char p4[0x78 - 4]; Voice *owner; char p7c[0x82 - 0x7c]; u16 delay; u32 owner_id; };
 typedef struct Mgr { char p0[0x104]; char handles[0x10]; } Mgr;
 typedef struct Sound {
     char p0[0x30];
@@ -38,7 +38,7 @@ static inline u8 stream_owned(Stream *st, Voice *v, u32 id)
 {
     u8 live = 0;
     if (v == st->owner && id == st->owner_id
-        && (st->queued != 0 || (st->data != 0 && (u8)SoundStream_is_active(st)))) {
+        && (st->delay != 0 || (st->data != 0 && (u8)SoundStream_is_active(st)))) {
         live = 1;
     }
     return live;

@@ -50,7 +50,7 @@ struct V4 {
     V4 &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
 };
 struct Character { char p0[0x14]; V4 pos; char p24[0x445 - 0x24]; u8 slot; };
-struct Navigator { char p0[0x54]; V4 targetPos; char p64[0xc5 - 0x64]; u8 slot; };
+struct Navigator { char p0[0x54]; V4 targetPos; char p64[0xc5 - 0x64]; u8 octant; };
 struct Place { f32 distance; char p4[0x10]; };
 struct Body { char p0[0x37c]; Place place[8]; };
 struct Steering { char p0[0x60]; int direction; char p64[0xc]; f32 radius; };
@@ -75,7 +75,7 @@ extern "C" void fn_801377d8(TacticalModule *o, f32 stepLength) {
     o->mode = o->owner->slot;
     o->steering->direction = 3;
     V4 d = o->owner->pos - o->navigator->targetPos; /* ORIGINAL READS UNSET VALUE: d.w is never set and is copied to offset.w (0x8013797c stfs f0) */
-    f32 lim = o->body->place[o->navigator->slot].distance;
+    f32 lim = o->body->place[o->navigator->octant].distance;
     if (lim < stepLength) {
         stepLength = lim;
     }

@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 /* a box and how the view sees it: 0 not at all; fn_80081c08 works it out */
 struct Box {
-    float centre[3];
+    float corner[3];
     int x0c;
     float size[3];
     int view;

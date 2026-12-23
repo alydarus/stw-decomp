@@ -1,6 +1,7 @@
 /* 801ab554 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ab554; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Member names are the ones this function prints after setting up each member.
-   Count names are the words of effect_requirements.txt, which 0x8009ab7c adds into the same table of halfwords. */
+   Count names are the words of effect_requirements.txt, which 0x8009ab7c adds into the same table of halfwords.
+   The object at manager +0x188 (801ab6e4), not the one at +4 (801ab1a0), which holds m_character_breaths. */
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef struct EffectCounts {
@@ -17,7 +18,7 @@ typedef struct EffectCounts {
     u16 steam;
     u16 priestesssteam;
 } EffectCounts;
-typedef struct Effects {
+typedef struct Effects_188 {
     char m_fires[0x10];
     char m_blood_pools[0x10];
     char m_zombies_rising[0x10];
@@ -28,7 +29,7 @@ typedef struct Effects {
     char m_sparks[0x10];
     char m_steams[0x10];
     char m_priestess_steams[0x10];
-} Effects;
+} Effects_188;
 extern void fn_8007bad8(const char *, ...);
 extern void fn_80212870(char *, u16);
 extern void fn_8021ede0(char *, u16);
@@ -75,7 +76,7 @@ static const char *earlierText[22] = {
     "\nm_ladon_decays %fK\n",
     "\nm_power_dusts %fK\n",
 };
-static inline void body(EffectCounts *a, Effects *o) {
+static inline void body(EffectCounts *a, Effects_188 *o) {
     fn_80212870(o->m_fires, a->groundfires);
     fn_8007bad8("\nm_fires %fK\n", sda2_m5084);
     fn_8021ede0(o->m_zombies_rising, a->zombierise);
@@ -97,4 +98,4 @@ static inline void body(EffectCounts *a, Effects *o) {
     fn_80291524(o->m_priestess_steams, a->priestesssteam);
     fn_8007bad8("\nm_priestess_steams %fK\n", sda2_m5084);
 }
-void fn_801ab554(Effects *o, const EffectCounts *a) { body((EffectCounts *)a, o); }
+void fn_801ab554(Effects_188 *o, const EffectCounts *a) { body((EffectCounts *)a, o); }

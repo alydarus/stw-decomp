@@ -3,14 +3,14 @@
    D_80360434 +4 is the time step also subtracted by the stopwatch at 801f59a4. */
 #include "match/ctx.h"
 
-typedef struct Gush {
+typedef struct Ent_USE_PACKAGE {
     char p0[0x48];
     f32 remaining;
-} Gush;
+} Ent_USE_PACKAGE;
 
 extern f32 D_80360434[];
 
-int fn_801bf310(Gush *gush) {
-    gush->remaining -= D_80360434[1];
-    return gush->remaining <= 0.0f;
+int fn_801bf310(Ent_USE_PACKAGE *package) {
+    package->remaining -= D_80360434[1];
+    return package->remaining <= 0.0f;
 }

@@ -12,9 +12,9 @@ typedef struct {
     char pad[0x40];
     f32 clock;
     s32 frames;
-} Scheduler;
+} EntityManager;
 
-extern Scheduler D_8035B330;
+extern EntityManager D_8035B330;
 
 s32 fn_801cf734(Trigger *trigger) {
     return trigger->enabledFrame == D_8035B330.frames;

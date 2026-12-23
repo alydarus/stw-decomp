@@ -29,9 +29,9 @@ typedef struct {
     f32 remaining;
     u8 use_animation;
     u8 duration_set;
-} Gush;
+} Ent_USE_PACKAGE;
 
-void arr_801bf348(Gush *gush, Character *who) {
-    gush->remaining = (who->skeleton->anim_data[who->anim_id]->x8 - who->anim_time) / who->anim_rate;
-    gush->duration_set = 1;
+void arr_801bf348(Ent_USE_PACKAGE *package, Character *who) {
+    package->remaining = (who->skeleton->anim_data[who->anim_id]->x8 - who->anim_time) / who->anim_rate;
+    package->duration_set = 1;
 }

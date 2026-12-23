@@ -1,5 +1,5 @@
 /* fn_80081c08 @ 80081c08  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
- * Evidence: 80064cbc (DrawWhole__4NodeFv) defines the Box struct (centre, size, view) and states fn_80081c08 computes view via 80090140 frustum test.
+ * Evidence: 80064cbc (DrawWhole__4NodeFv) defines the Box struct (corner, size, view) and states fn_80081c08 computes view via 80090140 frustum test.
  */
 //CPP
 #include "match/ctx.h"
@@ -18,7 +18,7 @@ struct Vec4 {
 };
 inline Vec4 Sum(const Vec3 &a, const Vec3 &b) { return Vec4(a.x + b.x, a.y + b.y, a.z + b.z); }
 struct Box {    /* 0x20 bytes */
-    Vec3 centre;
+    Vec3 corner;
     float pad_c;
     Vec3 size;
     int view;
@@ -34,7 +34,7 @@ extern "C" void fn_80081c08(void *, Box *table, unsigned count) {
     for (i = 0; i < count; i++) {
         e = &table[i];
         Vec3 step = e->size * (1.0f / sda_m7ecc);
-        Vec3 to = Sum(e->centre, step).Xyz();
+        Vec3 to = Sum(e->corner, step).Xyz();
         e->view = fn_80090140(D_803848e8, &to, &step);
     }
 }

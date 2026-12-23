@@ -3,6 +3,7 @@
  * allocates entries at +0x8 and fills the pointer array at +0xc with their addresses.
  * GC 8021c4c0 passes the array index to 8021c668 for +0x10. The handle at +0x14
  * is reset to -1 by 80194278, tested by 80194268 and released by 80193e28 in 8021c774.
+ * Adapted from structural twin 8027a14c (src/game/80200000-802fffff/8027a14c_CL_8027a14c.c).
  * GC 8021ca40 and 8021ca48 compute the entry address without a bounds check.
  */
 #include "match/ctx.h"

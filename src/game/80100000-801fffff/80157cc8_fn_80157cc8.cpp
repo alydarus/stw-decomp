@@ -8,7 +8,8 @@
  * - the flag is a u8 compared with 1 (clrlwi + cmplwi 1 at 80157d84) and the bit is a one-bit field
  *   (rlwinm. 26,31,31 at 80157d78);
  * - sda_m6cf8 (80478f88) has five used bytes: GC 801587a0/a4 and 801587fc..80158824 clear five entries;
- * - fn_8015b128 / fn_8015b440 are declared u8 (issue #14): only their low byte is tested (clrlwi. after each bl). */
+ * - fn_8015b128 / fn_8015b440 are declared u8 (issue #14): only their low byte is tested (clrlwi. after each bl).
+ * Virtual layout and its evidence: see the header of 801572ec. */
 //CPP
 #include "match/ctx.h"
 

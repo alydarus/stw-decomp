@@ -19,26 +19,26 @@ typedef struct {
     char pad[0x40];
     f32 clock;
     s32 frames;
-} Scheduler;
+} EntityManager;
 
-extern Scheduler D_8035B330;
-void fn_80066f40(Scheduler *, int, u32);
+extern EntityManager D_8035B330;
+void fn_80066f40(EntityManager *, int, u32);
 u8 fn_80066998(Trigger *);
 void fn_800668a0(Trigger *);
 
 void fn_801cfd90(Trigger *trigger) {
-    Scheduler *scheduler;
+    EntityManager *manager;
 
     if (fn_80066998(trigger)) {
-        scheduler = &D_8035B330;
-        if (scheduler->clock >= trigger->startTime + (f32)trigger->triggerDelay) {
+        manager = &D_8035B330;
+        if (manager->clock >= trigger->startTime + (f32)trigger->triggerDelay) {
             u32 arg = trigger->pendingArg;
             if (arg != 0) {
-                fn_80066f40(scheduler, trigger->id, arg);
+                fn_80066f40(manager, trigger->id, arg);
                 trigger->pendingArg = 0;
             }
         }
-        if (scheduler->clock >= trigger->startTime + (f32)trigger->removeDelay) {
+        if (manager->clock >= trigger->startTime + (f32)trigger->removeDelay) {
             if (trigger->pendingArg == 0) {
                 fn_800668a0(trigger);
             }

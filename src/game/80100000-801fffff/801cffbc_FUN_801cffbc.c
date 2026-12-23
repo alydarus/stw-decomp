@@ -19,10 +19,10 @@ typedef struct {
     char pad[0x40];
     f32 clock;
     s32 frames;
-} Scheduler;
+} EntityManager;
 
-extern Scheduler D_8035B330;
-void fn_80066f40(Scheduler *, int, u32);
+extern EntityManager D_8035B330;
+void fn_80066f40(EntityManager *, int, u32);
 void fn_80066840(Trigger *);
 
 void fn_801cffbc(Trigger *trigger, void *unused, u32 arg) {

@@ -62,9 +62,9 @@ struct ActLadon {
     char p24[0x54 - 0x24];
     u32 previousNode;                    /* previous node */
     u32 currentNode;                    /* current node */
-    int state;                    /* director state */
+    int state;                    /* message type being run */
     int previousState;                    /* state last frame */
-    u32 stepIndex;                    /* cut step */
+    u32 stepIndex;                    /* step of the state 5 sequence */
     F68 f68;
     char p69[3];
     int x6c;
@@ -104,7 +104,7 @@ static inline int step(LadonManager *g, u32 *k) {
     }
     return 0;
 }
-/* switch *cur to the director's node, step the director on; 1 when *cur changed */
+/* switch *cur to the manager's marker, step the manager on; 1 when *cur changed */
 static inline int take(LadonManager *g, u32 *cur) {
     int b = 0;
     if (*cur != g->messageArg) b = 1;

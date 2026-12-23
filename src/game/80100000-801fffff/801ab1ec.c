@@ -2,7 +2,8 @@
    Member names are the ones this function prints after setting up each member.
    The text after +0x30 repeats "m_characters_gassed"; its count is the word standardgibs, and +0xc0 takes gassedents,
    so +0x30 is standardgibs.
-   Count names are the words of effect_requirements.txt, which 0x8009ab7c adds into the same table of halfwords. */
+   Count names are the words of effect_requirements.txt, which 0x8009ab7c adds into the same table of halfwords.
+   The object at manager +4 (801ab1a0), not the one at +0x188 (801ab6e4), which holds m_fires. */
 #include "match/ctx.h"
 typedef unsigned short u16;
 extern float sda2_m5084;

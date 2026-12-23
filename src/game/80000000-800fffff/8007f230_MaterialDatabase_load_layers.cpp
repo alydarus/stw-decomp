@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 
 /* Reads the render layers of a file block (little-endian count, then 5 bytes a layer) into the layer table and appends the three
-   fixed layers. Called by MaterialDatabase_load. MaterialDatabase_load_materials indexes the table. */
+   fixed layers. Called by 8007f714. 8007f4f4 indexes the table. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
