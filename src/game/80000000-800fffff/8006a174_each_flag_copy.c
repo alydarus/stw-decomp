@@ -1,5 +1,25 @@
-/* each_flag_copy @ 8006a174  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* each_flag_copy @ 8006a174  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Types: entity table +0xc and enabled bits as in the loader 80067ad0, which sets both bits from the same word of the record; Entity_set_enabled (80066724)
+ * changes only the first, so this gives every entity its first state back. count: +0x30 is the number of entities in the file (80067368). */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct B12 { char pad[0x12]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_8006a174(char *p) { struct B12 *o; u32 i; for (i = 0; i < *(u32 *)(p + 0x30); i++) { o = ((struct B12 **)*(char **)(p + 0xc))[i]; if (o != 0) o->a0 = o->a1; } }
+
+struct Entity {
+    char p0[0x12];
+    u8 enabled : 1;
+    u8 start_enabled : 1;
+};
+struct EntityManager {
+    char p0[0xc];
+    struct Entity **entities;
+    char p10[0x30 - 0x10];
+    u32 loaded_count;
+};
+
+void each_flag_copy(struct EntityManager *m) {
+    struct Entity *e;
+    u32 i;
+    for (i = 0; i < m->loaded_count; i++) {
+        e = m->entities[i];
+        if (e != 0) e->enabled = e->start_enabled;
+    }
+}

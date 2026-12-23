@@ -1,13 +1,17 @@
-/* FUN_800666e8 @ 800666e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800666e8 @ 800666e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * EntityManager_trigger (80066f40) on the entity whose number is at +4, with the caller's entity as the argument; Entity_trigger_self (800666ac) does
+ * the same with the entity itself as the argument. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-M2C_UNK fn_80066f40(M2C_UNK, u16, s32);
 
-void fn_800666e8(void *arg0, s32 arg1) {
-    u16 temp_r0;
+typedef struct Entity {
+    void *vtable;
+    u16 target_id;
+} Entity;
+typedef struct EntityManager EntityManager;
 
-    temp_r0 = M2C_FIELD(arg0, u16 *, 4);
-    if (temp_r0 != 0) {
-        fn_80066f40(((s32)D_8035B330), temp_r0, arg1);
-    }
+extern EntityManager D_8035b330;
+void fn_80066f40(EntityManager *, u32 id, void *who);
+
+void fn_800666e8(const Entity *e, void *who) {
+    if (e->target_id != 0) fn_80066f40(&D_8035b330, e->target_id, who);
 }

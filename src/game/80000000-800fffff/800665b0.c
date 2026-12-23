@@ -1,11 +1,18 @@
-/* 800665b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800665b0 */
+/* fn_800665b0 @ 800665b0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800665b0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * parent at +0xc: the loader 80067ad0 turns the entity number there into a pointer. 80066434 reads the bit Entity_set_enabled stores, for the
+ * entity and its parents. True without a parent. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { char p[0xc]; void *x0c; } O;
-extern u8 fn_80066434(void *);
-int fn_800665b0(const O *o) {
-    void *p = o->x0c;
-    int r = 0;
-    if (p == 0 || fn_80066434(p)) r = 1;
-    return r;
+
+typedef struct Entity {
+    char p0[0xc];
+    struct Entity *parent;
+} Entity;
+
+extern u8 fn_80066434(Entity *);    /* enabled, and all its parents too */
+
+int fn_800665b0(const Entity *e) {
+    Entity *parent = e->parent;
+    int enabled = 0;
+    if (parent == 0 || fn_80066434(parent)) enabled = 1;
+    return enabled;
 }
