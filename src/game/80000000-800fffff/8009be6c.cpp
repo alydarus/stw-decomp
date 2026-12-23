@@ -98,7 +98,7 @@ extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void CopyBytes(void *, const void *, u32);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void Allocate__12PointerArrayFUii(V *, int, int);
-extern "C" void Allocate__10EntryArrayFUi(E **, int, int);
+extern "C" void Allocate__10EntryArrayFUiPCc(E **, u32, const char *);
 extern "C" u8 fn_8009bae8(O *, char *, T *);
 extern "C" void fn_8019a9bc(E *, T *);
 extern "C" u16 fn_80063714(void *, u8);
@@ -279,7 +279,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
             }
         }
     }
-    Allocate__10EntryArrayFUi(&o->v, n1 + n3 + n2, 0);
+    Allocate__10EntryArrayFUiPCc(&o->v, n1 + n3 + n2, 0);
     {
         int i;
         int j;
