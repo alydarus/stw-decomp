@@ -1,11 +1,22 @@
 /* FUN_80066024 @ 80066024  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern char D_80360434[];
-void fn_80066024(void *arg0) {
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x24) != 0) {
-        M2C_FIELD(arg0, f32 *, 0x54) = (f32) (M2C_FIELD(arg0, f32 *, 0x54) - (*(f32 *)(D_80360434 + 4)));
-        if (M2C_FIELD(arg0, f32 *, 0x54) < (0.0f)) {
-            M2C_FIELD(arg0, u8 *, 0x24) = 0U;
+typedef struct SlotLight {
+    char p0[0x24];
+    u8 active;
+    char p25[3];
+    s32 id;
+    char p2c[0x54 - 0x2c];
+    f32 time_left;              /* 80065f54 sets it, 80066024 counts it down */
+    u8 priority;                /* 80065f54: a higher one replaces a light that is still on */
+    char p59[3];
+} SlotLight;
+typedef struct Clock { f32 now, step, x8; } Clock;
+extern Clock D_80360434;
+void fn_80066024(SlotLight *l) {
+    if (l->active != 0) {
+        l->time_left -= D_80360434.step;
+        if (l->time_left < 0.0f) {
+            l->active = 0;
         }
     }
 }

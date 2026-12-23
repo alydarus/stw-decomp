@@ -1,5 +1,35 @@
 /* init_copy2 @ 80061074  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-struct B64 { int w[16]; };
-void fn_80061074(char *p, char *q, int r) { *(struct B64 *)(p + 8) = *(struct B64 *)q; *(int *)(p + 0x4c) = *(int *)(q + 0x40); *(int *)(p + 0x54) = *(int *)(q + 0x48); *(int *)(p + 0x60) = 1; *(int *)(p + 0x58) = 1; *(int *)(p + 0x50) = r; *(u8 *)(p + 0x65) = 1; *(u8 *)(p + 0x64) = 1; *(u8 *)(p + 0x66) = 1; *(int *)(p + 0x48) = *(int *)(p + 0x50) + *(int *)(p + 0x5c) * 0xc; }
+typedef struct Matrix { int w[16]; } Matrix;
+typedef struct StaticModel { char p0[0xc]; } StaticModel;
+/* Flipbook as in 800610dc */
+typedef struct Flipbook {
+    int x0;
+    u8 x4;
+    Matrix matrix;
+    StaticModel *model;
+    int x4c;
+    StaticModel *frames;
+    u32 frameCount;
+    int ticksPerFrame;
+    int frame;
+    int ticksLeft;
+    s8 step;
+    u8 active;
+    u8 loop;
+    u8 deactivateAtEnd;
+} Flipbook;
+typedef struct FlipbookInfo { Matrix matrix; int x40; int x44; int frameCount; } FlipbookInfo;
+void fn_80061074(Flipbook *f, FlipbookInfo *info, StaticModel *frames) {
+    f->matrix = info->matrix;
+    f->x4c = info->x40;
+    f->frameCount = info->frameCount;
+    f->ticksLeft = 1;
+    f->ticksPerFrame = 1;
+    f->frames = frames;
+    f->active = 1;
+    f->step = 1;
+    f->loop = 1;
+    f->model = &f->frames[f->frame];
+}

@@ -1,12 +1,20 @@
 /* 80056a7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80056a7c */
 #include "match/ctx.h"
-typedef unsigned char u8;
-int fn_80056a7c(u8 *o) {
+/* names as in 8005697c (weapon tiers of CHARACTER_PROGRESSION.TXT): +0xa8 weapon has a power attack, +0xb0 its tier,
+   +0xc8 weapon owned */
+typedef struct Progress {
+    char p0[0xa8];
+    u8 power_flags[6];
+    char pae[2];
+    int weapon_tier[6];
+    u8 weapon_owned[6];
+} Progress;
+int fn_80056a7c(Progress *o) {
     int i;
     for (i = 0; i < 6; i++) {
-        if (o[0xa8 + i] != 0) {
+        if (o->power_flags[i] != 0) {
             int r;
-            if (o[0xc8 + (u8)i] != 0 && *(int *)((char *)o + 0xb0 + ((u8)i << 2)) != 3) r = 1; else r = 0;
+            if (o->weapon_owned[(u8)i] != 0 && o->weapon_tier[(u8)i] != 3) r = 1; else r = 0;
             if ((u8)r) return 1;
         }
     }
