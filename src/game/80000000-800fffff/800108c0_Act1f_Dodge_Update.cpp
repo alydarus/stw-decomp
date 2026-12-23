@@ -46,17 +46,17 @@ struct T_800108c0_310 {
 
 struct S_e0 {
     u8 gap0[0xa8];
-    T_a8 *xa8;
-    u8 *xac;
+    T_a8 *skeleton;
+    u8 *bone_matrices;
     u8 gapb0[4];
-    int xb4;
-    f32 xb8;
-    f32 xbc;
-    f32 xc0;
-    f32 xc4;
-    int xc8;
-    int xcc;
-    Bits_800108c0 xd0;
+    int frame;
+    f32 time;
+    f32 speed;
+    f32 loop_start;
+    f32 loop_duration;
+    int loop_end_frame;
+    int clip_id;
+    Bits_800108c0 flags;
 };
 
 struct T_4 {
@@ -120,18 +120,18 @@ static inline void set_x50(T_4 *w, f32 v)
 
 static inline void update_xe0(T_4 *w, int id, f32 rate)
 {
-    if (w->anim.xd0.bit0)
+    if (w->anim.flags.bit0)
         fn_8007b3ec(&w->anim);
-    w->anim.xcc = id;
-    w->anim.xb8 = 0.0f;
-    w->anim.xbc = rate;
-    w->anim.xb4 = (int)(w->anim.xb8 / 0.05f);
-    w->anim.xd0.bit0 = 1;
-    w->anim.xc0 = w->anim.xb8;
-    w->anim.xc8 = w->anim.xb4 + 2;
+    w->anim.clip_id = id;
+    w->anim.time = 0.0f;
+    w->anim.speed = rate;
+    w->anim.frame = (int)(w->anim.time / 0.05f);
+    w->anim.flags.bit0 = 1;
+    w->anim.loop_start = w->anim.time;
+    w->anim.loop_end_frame = w->anim.frame + 2;
     {
-        f32 end = 0.05f * (f32)w->anim.xc8;
-        w->anim.xc4 = end - w->anim.xc0;
+        f32 end = 0.05f * (f32)w->anim.loop_end_frame;
+        w->anim.loop_duration = end - w->anim.loop_start;
     }
     FUN_800abb38(&w->anim, &w->anim);
 }
@@ -153,7 +153,7 @@ struct O_800108c0 {
 
 extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
 {
-    S_800108c0 *cur = activity->x4->anim.xa8->xc[activity->x18];
+    S_800108c0 *cur = activity->x4->anim.skeleton->xc[activity->x18];
     u8 repeat;
     int next;
     T_4 *w;

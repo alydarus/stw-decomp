@@ -18,7 +18,7 @@ typedef struct A {
 } A;
 typedef struct O {
     char p0[0x20]; A *owner; char p24[0x58 - 0x24]; Q **pad; char p5c[0x77 - 0x5c]; u8 power_armed; Snd s78, s88, s98;
-    char pa8[0xb8 - 0xa8]; BF xb8;
+    char pa8[0xb8 - 0xa8]; BF flags_b8;
 } O;
 extern u8 fn_801edb18(C0 *);
 extern void fn_801edb4c(C0 *);
@@ -67,23 +67,23 @@ void fn_8002b39c(O *o) {
             fn_801edb4c(o->owner->power);
             o->power_armed = 1;
             st = playing(&o->s78);
-            if (!st && o->xb8.b0) {
+            if (!st && o->flags_b8.b0) {
                 fn_8015a14c(0x39, o->owner->pos, 0);
                 fn_80180b20(&o->s78, o->owner->pos);
             }
-            o->xb8.b0 = 0;
+            o->flags_b8.b0 = 0;
         } else {
             st = playing(&o->s78);
             if (st) fn_8018109c(&o->s78);
             st = vok(&o->s98);
-            if (!st && o->xb8.b0) {
+            if (!st && o->flags_b8.b0) {
                 fn_8017fec0(&o->s98);
-                o->xb8.b0 = 0;
+                o->flags_b8.b0 = 0;
             }
         }
     } else {
         o->owner->power->guard = 0;
-        o->xb8.b0 = 1;
+        o->flags_b8.b0 = 1;
         st = playing(&o->s78);
         if (st) fn_8018109c(&o->s78);
     }
@@ -91,6 +91,6 @@ void fn_8002b39c(O *o) {
     if (st) fn_8018072c(&o->s78, o->owner->pos);
     if (o->s88.x4) fn_8018072c(&o->s88, o->owner->pos);
     {
-        if (released(*o->pad)) o->xb8.b2 = 1;
+        if (released(*o->pad)) o->flags_b8.b2 = 1;
     }
 }

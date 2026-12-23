@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef struct SC { void **list; u16 *arr; void *x; } SC;
 typedef struct S18 { u8 b[0x4c]; } S18;
 typedef struct E { char p[0x24]; char name[1]; } E;
-typedef struct T { char p[0x3f08]; char x3f08[4]; } T;
+typedef struct T { char p[0x3f08]; char particle_parser[4]; } T;
 extern char D_80361984[];
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -89,22 +89,22 @@ void fn_80066cd0(T *t) {
         scpy(buf, "");
     }
     strcat(buf, "PARTICLES\\");
-    r = fn_8009be6c(t->x3f08, buf);
+    r = fn_8009be6c(t->particle_parser, buf);
     if (r != 0xffff) sda_m7290 = r;
     fill(arr);
-    fn_8009aa14(t->x3f08, arr, buf);
-    LoadEffectList__6ParserFPCc(t->x3f08, buf);
-    list = fn_80268b30((fn_8009cb7c(t->x3f08) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    fn_8009aa14(t->particle_parser, arr, buf);
+    LoadEffectList__6ParserFPCc(t->particle_parser, buf);
+    list = fn_80268b30((fn_8009cb7c(t->particle_parser) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     cnt = 0;
-    for (k = 0; k < fn_8009cb7c(t->x3f08); k++) {
-        int id = fn_8009cb84(t->x3f08, k);
-        list[cnt] = fn_8009cc08(t->x3f08, id, buf, &tmp);
+    for (k = 0; k < fn_8009cb7c(t->particle_parser); k++) {
+        int id = fn_8009cb84(t->particle_parser, k);
+        list[cnt] = fn_8009cc08(t->particle_parser, id, buf, &tmp);
         cnt++;
     }
     list[cnt] = 0;
     sc.list = list;
     sc.arr = arr;
-    sc.x = t->x3f08;
+    sc.x = t->particle_parser;
     fn_80199a60(&s18, &sc);
     p = fn_80268b30(0x228, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = fn_8006ba4c(p);

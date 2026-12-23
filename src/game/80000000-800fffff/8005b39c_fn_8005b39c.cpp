@@ -21,7 +21,7 @@ struct View_80358f58 {
     char p0[8];
     Ch *x8;
     char pc[0x4a8 - 0xc];
-    u16 x4a8;
+    u16 size;
 };
 struct Opts_803a64dc {
     char p0[0x52];
@@ -48,7 +48,7 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
     case 1: {
         Ch *c;
         int i;
-        for (i = 0; i < w->x4a8; i++) {
+        for (i = 0; i < w->size; i++) {
             c = &w->x8[i];
             if (!c->flags233.m80 && !IsDead(c) && (u8)(u32)c->s45()) {
                 fn_80047100(c, 0);
@@ -59,7 +59,7 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
     case 2: {
         Ch *c;
         int i;
-        for (i = 0; i < w->x4a8; i++) {
+        for (i = 0; i < w->size; i++) {
             c = &w->x8[i];
             if (!c->flags233.m80 && !IsDead(c)) {
                 fn_80047100(c, 0);

@@ -7,9 +7,9 @@ u8 r, g, b;
 typedef struct {
 int x0;
 char pad[0x15];
-u8 x19;
-char x1a[0x18];
-char x32[4];
+u8 aa;
+char sample_pattern[0x18];
+char vfilter[4];
 } G;
 typedef struct { u8 b[7]; } K7;
 extern const K7 sda2_m215c;
@@ -47,7 +47,7 @@ static inline void put(G *g, u8 l, u8 a) {
     k.b[4] = d;
     k.b[5] = m;
     k.b[6] = h;
-    GXSetCopyFilter(g->x19, g->x1a, 1, k.b);
+    GXSetCopyFilter(g->aa, g->sample_pattern, 1, k.b);
 }
 static inline void put__w(G *g, u8 l, u8 a) {
 put(g, l, a);
@@ -69,7 +69,7 @@ void fn_8000664c(void) {
     GXSetAlphaUpdate(1);
     GXCopyDisp(sda_m792c, 1);
     g = sda_m7ff8;
-    GXSetCopyFilter(g->x19, g->x1a, 0, g->x32);
+    GXSetCopyFilter(g->aa, g->sample_pattern, 0, g->vfilter);
     GXDrawDone();
     VISetNextFrameBuffer(sda_m792c);
     if (sda_m7ffb) {

@@ -12,7 +12,7 @@ typedef struct O {
     int ladder; int x568; struct F8 flags56c; struct F8 flags56d; char p56e[0x12];
     int neighbour_count; char p584[0x14]; int enemy_count; char p59c[0x24]; int aim_target; char p5c4[0xc]; struct F8 flags5d0; char p5d1[0x2b];
     char missile_hits; char p5fd[0x17]; void *cell; } O;
-typedef struct G { char p[0x350]; int x350[1]; } G;
+typedef struct G { char p[0x350]; int per_type[1]; } G;
 extern G D_80358f58;
 extern void fn_800495f0(O *, int);
 extern void fn_8006da6c(void *, O *, void *);
@@ -44,7 +44,7 @@ void fn_80046410(O *o) {
             return;
         }
         fn_8009f224(&o->stats);
-        D_80358f58.x350[o->char_type]++;
+        D_80358f58.per_type[o->char_type]++;
         fn_80048ac4(o, o->x230);
         o->flags233.a6 = 1;
         o->flags233.a7 = 0;

@@ -21,7 +21,7 @@ struct Unit {
 inline Unit *UnitRef::get() { if (unit && id != unit->x6) unit = 0; return unit; }
 inline void UnitRef::set(Unit *u) { unit = u; if (u) id = u->x6; }
 struct Pad { char p0[4]; u8 x4; char p5[0x18 - 5]; V4 dir; };
-struct Ctl { char p0[0x20]; Unit *unit; char p24[0x58 - 0x24]; Pad *pad; char p5c[0xb9 - 0x5c]; u8 xb9; char pba[2]; f32 xbc; };
+struct Ctl { char p0[0x20]; Unit *unit; char p24[0x58 - 0x24]; Pad *pad; char p5c[0xb9 - 0x5c]; u8 target_lost; char pba[2]; f32 retarget_timer; };
 extern "C" {
 extern f32 D_80360434[];
 f64 cos(f64);
@@ -50,12 +50,12 @@ static inline f32 distSq(const V4 *a, const V4 *b) {
 extern "C" void fn_8002c558(Ctl *c) {
     u8 pick = 0;
     u8 far = 0;
-    if (c->xb9) {
-        c->xbc = 0.5f;
-        c->xb9 = 0;
+    if (c->target_lost) {
+        c->retarget_timer = 0.5f;
+        c->target_lost = 0;
     } else {
-        c->xbc -= D_80360434[1];
-        if (c->xbc > 0.0f) pick = 1;
+        c->retarget_timer -= D_80360434[1];
+        if (c->retarget_timer > 0.0f) pick = 1;
     }
     if (c->unit->flags5d0.b0) {
         Unit *t = c->unit->target.get();

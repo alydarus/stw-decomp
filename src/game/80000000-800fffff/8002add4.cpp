@@ -53,7 +53,7 @@ struct Control {
     Vec4 direction;
     char p74[0x88 - 0x74];
     char shield[0x30];
-    Bits xb8;
+    Bits flags_b8;
 };
 struct PadState { Bits buttons; u8 x1, x2; s8 stickY; char p4[8]; };
 struct Screen { char p0[0xc]; int texts; };
@@ -193,12 +193,12 @@ void fn_8002add4(Control *c) {
             if (!HeldDown(c->stick)) {
                 power->x0.b6 = 0;
                 fn_8018109c(c->shield);
-                if (c->xb8.b1) {
+                if (c->flags_b8.b1) {
                     fn_80204340(D_803af484, 0x17, c->fighter);
-                    c->xb8.b1 = 0;
+                    c->flags_b8.b1 = 0;
                 }
-            } else if (!c->xb8.b1) {
-                c->xb8.b1 = 1;
+            } else if (!c->flags_b8.b1) {
+                c->flags_b8.b1 = 1;
                 fn_80180b20(c->shield, &c->fighter->position);
             }
         }

@@ -12,8 +12,8 @@
 
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct O { char p0[0xe0]; char xe0[0xd0]; } O;
-typedef struct A { char p0[4]; O *x4; char p8[0x3a - 8]; B8 x3a; } A;
+typedef struct O { char p0[0xe0]; char anim[0xd0]; } O;
+typedef struct A { char p0[4]; O *x4; char p8[0x3a - 8]; B8 flags3a; } A;
 typedef struct K { char p0[0x38]; f32 impact_time; char p3c[2]; B8 flags3e; } K;
 
 extern "C" void fn_8003bccc(void *, V4 *, float);
@@ -23,13 +23,13 @@ extern "C" void fn_8002385c(A *a, const K *k)
     V4 v;
     f32 z;
 
-    fn_8003bccc(a->x4->xe0, &v, k->impact_time);
+    fn_8003bccc(a->x4->anim, &v, k->impact_time);
     z = v.z;
     if (k->flags3e.b0) {
         if (z > -0.1f) {
-            a->x3a.b2 = 0;
+            a->flags3a.b2 = 0;
         }
     } else if (z < 0.1f) {
-        a->x3a.b2 = 0;
+        a->flags3a.b2 = 0;
     }
 }

@@ -21,8 +21,8 @@ struct M_80058a28 {
     int x1d4;
 };
 struct S_80058a28 {
-    char p0[4]; int x4; char p8[4]; int xc; char p10[4]; int style_pending; u32 combo_count; int combo_pending; f32 combo_timer; f32 kill_timer; char p28[8];
-    int total; int x34; M_80058a28 m; int difficulty; char p214; u8 combo_open;
+    char p0[4]; int x4; char p8[4]; int xc; char p10[4]; int fatality_score; u32 combo_hits; int combo_score; f32 combo_time; f32 fast_kill_time; char p28[8];
+    int total; int x34; M_80058a28 m; int grade; char p214; u8 combo_shown;
 };
 extern "C" {
 extern void *D_804575a0[];
@@ -107,38 +107,38 @@ void Score_update(S_80058a28 *s) {
         pick(s, dt);
     }
     v = s->m.x1c4;
-    if (s->difficulty < v) s->difficulty = v;
-    if (s->difficulty > v) s->difficulty = v;
-    s->combo_timer -= D_80360434.x4;
-    if (s->combo_count != 0 && s->combo_timer < 0.0f) {
-        if (s->combo_count >= 5) {
-            s->total += s->combo_pending;
-            s->combo_pending = 0;
+    if (s->grade < v) s->grade = v;
+    if (s->grade > v) s->grade = v;
+    s->combo_time -= D_80360434.x4;
+    if (s->combo_hits != 0 && s->combo_time < 0.0f) {
+        if (s->combo_hits >= 5) {
+            s->total += s->combo_score;
+            s->combo_score = 0;
             Hud_score_popup_close(sda_m7504);
-            s->combo_open = 0;
+            s->combo_shown = 0;
         }
-        s->combo_timer = 0.0f;
-        s->combo_count = 0;
+        s->combo_time = 0.0f;
+        s->combo_hits = 0;
     }
     static f32 lim = 30.0f;
-    s->kill_timer -= D_80360434.x4;
-    if (s->kill_timer < 0.0f) {
-        s->kill_timer = 0.0f;
-    } else if (s->kill_timer > lim) {
+    s->fast_kill_time -= D_80360434.x4;
+    if (s->fast_kill_time < 0.0f) {
+        s->fast_kill_time = 0.0f;
+    } else if (s->fast_kill_time > lim) {
         int amt;
         int n;
-        n = s->difficulty;
+        n = s->grade;
         amt = 2500;
         if (n == 0) amt >>= 1;
         if (n == 2) amt <<= 1;
         if (n == 3) amt <<= 2;
         if (fn_80206140(&sda_m6630, 0, 100) < n * 25) fn_801cf390(0x20);
-        fn_800bf40c(sda_m7504, 1, amt, -1, s->difficulty + 0x20, 0, 0, 1);
+        fn_800bf40c(sda_m7504, 1, amt, -1, s->grade + 0x20, 0, 0, 1);
         s->total += amt;
-        s->kill_timer = 0.0f;
+        s->fast_kill_time = 0.0f;
     }
-    s->x34 = s->combo_pending;
+    s->x34 = s->combo_score;
     s->x34 += s->xc;
-    s->x34 += s->style_pending;
+    s->x34 += s->fatality_score;
     s->x34 += s->x4;
 }

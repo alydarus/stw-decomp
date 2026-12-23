@@ -18,7 +18,7 @@ typedef struct E_80076634 {
 
 typedef struct P_80076634 {
     char p0[0x7620];
-    E_80076634 *x7620;
+    E_80076634 *pages;
 } P_80076634;
 
 typedef struct O_80076634 {
@@ -43,7 +43,7 @@ static inline void P_80076634_x7620(P_80076634 *p) {
     u32 j;
 
     for (j = 0; j < 0x39; j++) {
-        FUN_800a94a8(&D_8038b774, &p->x7620[j]);
+        FUN_800a94a8(&D_8038b774, &p->pages[j]);
     }
 }
 

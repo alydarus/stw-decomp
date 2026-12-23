@@ -110,7 +110,7 @@ struct CharacterOrderState : Class_v803145bc {
 };
 struct Order_8002a6b0 : CharacterOrderState {
     char p24[0xc0 - 0x24];
-    u8 xc0;
+    u8 locked;
 };
 struct CombatManager;
 
@@ -148,10 +148,10 @@ struct ActiveCharacters {
     char p0[8];
     Character *x8;
     char pc[8];
-    int *x14;
+    int *order;
     char p18[4];
-    int x1c;
-    u8 x20;
+    int order_count;
+    u8 in_update;
     char p21[0x350 - 0x21];
     int per_type[0x57];
 };
@@ -607,7 +607,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
             x554 = x540;
             if (x54c) {
                 progress->f0.f80 = 0;
-                x54c->xc0 = 1;
+                x54c->locked = 1;
             }
         }
         int id = D_804575a0.get_x2c();
@@ -645,10 +645,10 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         if (!f233.f80 && !is_dead()) fn_800470c0(this);
         break;
     }
-    if (D_80358f58.x20) {
+    if (D_80358f58.in_update) {
         int index = this - D_80358f58.x8;
-        int n = D_80358f58.x1c++;
-        D_80358f58.x14[n] = index;
+        int n = D_80358f58.order_count++;
+        D_80358f58.order[n] = index;
         f233.f80 = 1;
     }
 }

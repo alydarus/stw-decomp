@@ -14,7 +14,7 @@ typedef struct O {
     char p24[0x58 - 0x24];
     HH *pad;
     char p5c[4];
-    float x60;
+    float heading;
     char p64[0xc4 - 0x64];
     float xc4;
 } O;
@@ -66,7 +66,7 @@ u8 fn_8002dcf0(O *o) {
                 return 1;
             }
             if (hh->x4) {
-                fn_8001ee8c(&o->owner->activity, 0, o->x60);
+                fn_8001ee8c(&o->owner->activity, 0, o->heading);
                 return 1;
             }
             { S *s = &o->owner->activity; if (s->x8 != 0x1b) fn_8001ee28(s); }

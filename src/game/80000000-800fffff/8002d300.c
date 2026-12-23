@@ -12,7 +12,7 @@ typedef struct A { char p0[0xbc]; F8 *progress; void *power; char pc4[0x24c - 0x
     char p258[0x570 - 0x258]; T **neighbours; char p574[0x580 - 0x574]; int neighbour_count; char p584[0x5f4 - 0x584]; int weapon_kind; } A;
 typedef struct C2 { int *x0; int x4; } C2;
 typedef struct M { C2 *x0; char p4[0x14]; char dir[4]; } M;
-typedef struct O { char p0[0x20]; A *owner; char p24[0x58 - 0x24]; M *pad; char p5c[0x77 - 0x5c]; u8 power_armed; char p78[0xb8 - 0x78]; F8 xb8; } O;
+typedef struct O { char p0[0x20]; A *owner; char p24[0x58 - 0x24]; M *pad; char p5c[0x77 - 0x5c]; u8 power_armed; char p78[0xb8 - 0x78]; F8 flags_b8; } O;
 extern E8 D_80385970[];
 extern E8 D_80385940[];
 extern s8 sda_m77d4;
@@ -88,7 +88,7 @@ int fn_8002d300(O *o) {
             if (f) SetBusy(a);
             if (mode == 1) {
                 fn_8001f7ec(&o->owner->activity_flags);
-                o->xb8.a2 = 0;
+                o->flags_b8.a2 = 0;
             } else if (mode == 0) {
                 fn_801edb58(o->owner->power);
                 fn_8001f72c(&o->owner->activity_flags);

@@ -38,14 +38,14 @@ struct Rec_80076f84 {
 
 struct Mgr_80076f84 {
     u8 pad0[0x238];
-    s32 x238;
-    s32 x23c;
+    s32 next_record;
+    s32 text_count;
     Slot_80076f84 slots[0x48];
     Arr_80076f84<Entry_80076f84, 0x48> entries;
     Rec_80076f84 *recs;
     s32 x7624;
-    s32 x7628;
-    s32 x762c;
+    s32 sprite;
+    s32 page;
 };
 
 struct B_8038b774 {
@@ -64,10 +64,10 @@ extern "C" void Font_Reset(Mgr_80076f84 *m)
 
     for (i = 0; i < 0x48; i++)
         m->entries[i].reset();
-    m->x238 = 0;
-    m->x23c = 0;
-    m->x762c = 0;
-    m->x7628 = 0;
+    m->next_record = 0;
+    m->text_count = 0;
+    m->page = 0;
+    m->sprite = 0;
     Slot_80076f84 *e = &empty;
     e->b = -1;
     for (i = 0; i < 0x48; i++)

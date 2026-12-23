@@ -1,7 +1,7 @@
 /* 8000a61c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000a61c */
 #include "match/ctx.h"
 typedef unsigned int u32;
-typedef struct { char p0[0x3c]; int x3c; } F;
+typedef struct { char p0[0x3c]; int position; } F;
 extern const float sda2_m7fd0;
 extern void fn_80006ed8(void);
 extern void OSCheckActiveThreads(void);
@@ -20,23 +20,23 @@ int fn_8000a61c(char *dst, int len, F *f) {
     int c;
     fn_80006ed8();
     p = dst;
-    if (((u32)dst & 31) == 0 && (len & 31) == 0 && (f->x3c & 31) == 0) {
+    if (((u32)dst & 31) == 0 && (len & 31) == 0 && (f->position & 31) == 0) {
         OSCheckActiveThreads();
-        r = fn_80006b84(f, dst, len, f->x3c);
-        if (r >= 0) f->x3c += r;
+        r = fn_80006b84(f, dst, len, f->position);
+        if (r >= 0) f->position += r;
         else return 0;
     } else {
     rem = len;
     buf = (char *)(((u32)raw + 0x1f) & ~0x1f);
     while (rem != 0) {
-        mis = f->x3c & 31;
+        mis = f->position & 31;
         a = (mis + rem + 0x1f) & ~0x1f;
-        r = fn_80006b84(f, buf, fn_8000e8d4((const int *)&sda2_m7fd0, &a), f->x3c - mis);
+        r = fn_80006b84(f, buf, fn_8000e8d4((const int *)&sda2_m7fd0, &a), f->position - mis);
         if (r >= 0) {
         tmp = r - mis;
         c = fn_8000e8d4(&tmp, &rem);
         CopyBytes(p, buf + mis, c);
-        f->x3c += c;
+        f->position += c;
         p += c;
         rem -= c;
         } else return 0;

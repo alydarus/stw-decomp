@@ -46,7 +46,7 @@ struct Character {
 };
 
 struct Tuning { char pad0[0x2d1c]; u16 x2d1c; };
-struct EntityManager { char pad0[0x3ee8]; u16 x3ee8; };
+struct EntityManager { char pad0[0x3ee8]; u16 pickup_health; };
 struct Rng { u32 seed; };
 
 extern "C" {
@@ -83,7 +83,7 @@ void death_drop_pickups(Character *c)
                 }
             }
             if (ok) {
-                u16 have = sda_m7708->health.hp + D_8035b330.x3ee8;
+                u16 have = sda_m7708->health.hp + D_8035b330.pickup_health;
                 u16 limit = (f32)D_803c2e54.x2d1c;
                 if (have < limit && (u16)fn_80206120(&sda_m6630, limit * 3 >> 1) > have)
                     fn_80046d04(c, 1, sda_m7708->health.drop_count());

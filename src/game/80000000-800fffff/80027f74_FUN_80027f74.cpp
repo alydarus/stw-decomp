@@ -29,8 +29,8 @@ struct M44 { f32 m[16]; };
 struct E { char p0[0x20]; f32 offset_x; char p24[0x3c - 0x24]; s8 weapon; };
 struct K { int x0; int x4; int x8; E *xc[0x186]; u8 bone_map[0x23]; };
 struct N {
-    char p0[0xa8]; K *xa8; M44 *xac; char pb0[4];
-    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[3];
+    char p0[0xa8]; K *skeleton; M44 *bone_matrices; char pb0[4];
+    int frame; f32 time; f32 speed; f32 loop_start; f32 loop_duration; int loop_end_frame; int clip_id; B8 flags; char pd1[3];
 };
 struct S24c { B8 x0; B8 x1; char p2[0x84 - 2]; };
 struct O {
@@ -71,33 +71,33 @@ void clr_set(A *p);
 }
 
 static inline M44 *fn_x22cf0(O *o, int id) {
-    K *sk = o->anim.xa8;
+    K *sk = o->anim.skeleton;
     if (!sk) return &D_8034de30;
     s8 c = id;
     u8 b = c;
     if (c < 0x23) b = sk->bone_map[c];
     if (b >= sk->x4) b = sk->bone_map[0];
-    return &o->anim.xac[b];
+    return &o->anim.bone_matrices[b];
 }
 static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
-    if (o->anim.xd0.b0) fn_8007b3ec(&o->anim);
-    o->anim.xcc = st;
-    o->anim.xb8 = t;
-    o->anim.xbc = speed;
-    o->anim.xb4 = (int)(o->anim.xb8 / 0.05f);
+    if (o->anim.flags.b0) fn_8007b3ec(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = t;
+    o->anim.speed = speed;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
     if (k) {
-        o->anim.xd0.b0 = 1;
-        o->anim.xc0 = o->anim.xb8;
-        o->anim.xc8 = o->anim.xb4 + k;
-        f32 end = 0.05f * o->anim.xc8;
-        o->anim.xc4 = end - o->anim.xc0;
+        o->anim.flags.b0 = 1;
+        o->anim.loop_start = o->anim.time;
+        o->anim.loop_end_frame = o->anim.frame + k;
+        f32 end = 0.05f * o->anim.loop_end_frame;
+        o->anim.loop_duration = end - o->anim.loop_start;
     }
     FUN_800abb38(&o->anim, &o->anim);
 }
 
 extern "C" void FUN_80027f74(A *s)
 {
-    E *e = s->x4->anim.xa8->xc[s->x4->anim.xcc];
+    E *e = s->x4->anim.skeleton->xc[s->x4->anim.clip_id];
     V3 v[4];
     if (fn_80012ad0(&e->offset_x) > 0.1f) {
         fn_80029604(s, e->offset_x < 0.0f);
@@ -171,9 +171,9 @@ extern "C" void FUN_80027f74(A *s)
                         u = 0xdf;
                         break;
                     case 9:
-                        if (s->x4->anim.xcc == 0x45 || s->x4->anim.xcc == 0x44) {
+                        if (s->x4->anim.clip_id == 0x45 || s->x4->anim.clip_id == 0x44) {
                             u = 0xe2;
-                        } else if (s->x4->anim.xcc == 0x47 || s->x4->anim.xcc == 0x46) {
+                        } else if (s->x4->anim.clip_id == 0x47 || s->x4->anim.clip_id == 0x46) {
                             u = 0xe3;
                         } else {
                             u = 0xe1;
@@ -189,10 +189,10 @@ extern "C" void FUN_80027f74(A *s)
                     fn_8001fc3c(&s->x18->activity, s->x4, 1, u);
                     s->x5c = s->x18->health_mode;
                     {
-                        if (s->x4->anim.xcc == 0x44) {
+                        if (s->x4->anim.clip_id == 0x44) {
                             fn_x64980(s->x4, 0x45, 0.0f, 1.0f, 2);
                             s->x44 = 0x45;
-                        } else if (s->x4->anim.xcc == 0x46) {
+                        } else if (s->x4->anim.clip_id == 0x46) {
                             fn_x64980(s->x4, 0x47, 0.0f, 1.0f, 2);
                             s->x44 = 0x47;
                         } else {

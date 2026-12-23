@@ -6,7 +6,7 @@ typedef struct { F8 f; char p[11]; } T;
 typedef struct E { char p[0xc0]; int power; char pc4[0x24c - 0xc4]; F8 f24c; F8 f24d; char p24e[0x254 - 0x24e]; int activity_id;
     char p258[0x5f4 - 0x258]; int weapon_kind; } E;
 typedef struct Q { int *x0; int x4; } Q;
-typedef struct S { char p[0x20]; E *owner; char p24[0x58 - 0x24]; Q **pad; F8 f5c; char p5d[0x64 - 0x5d]; char x64[4]; } S;
+typedef struct S { char p[0x20]; E *owner; char p24[0x58 - 0x24]; Q **pad; F8 f5c; char p5d[0x64 - 0x5d]; char direction[4]; } S;
 extern T D_80385940[];
 extern T D_80385970[];
 extern char D_803af484[];
@@ -56,7 +56,7 @@ u8 fn_8002ba30(S *s) {
         if (s->f5c.a0) return 0;
         if (fn_80079538(*(*s->pad)->x0) && fn_801ede04(s->owner->power)) {
             if (chkA(s->pad)) {
-                h = fn_800543cc(s->owner, s->x64, 1, 0, 0, sda2_m7cc0);
+                h = fn_800543cc(s->owner, s->direction, 1, 0, 0, sda2_m7cc0);
                 if (h) {
                     void *m;
                     if (f) {

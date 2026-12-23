@@ -20,7 +20,7 @@ typedef struct {
     char p190[0x1ac - 0x190]; int animation; char p1b0[0x224 - 0x1b0]; float ground; char p228[0x233 - 0x228]; F8 flags233;
     char p234[0x254 - 0x234]; int kind; char p258[0x2e4 - 0x258]; V3 goal;
 } Unit;
-typedef struct { char p[4]; Unit *unit; char p8[0x18 - 8]; Unit *target; char p1c[0x3a - 0x1c]; F8 x3a; } Walk;
+typedef struct { char p[4]; Unit *unit; char p8[0x18 - 8]; Unit *target; char p1c[0x3a - 0x1c]; F8 flags3a; } Walk;
 extern Mtx D_8034de30;
 extern void fn_8002385c(Walk *, Anim *);
 extern double fn_802d1ea0(double, double);
@@ -50,8 +50,8 @@ void fn_8002312c(Walk *o) {
     float w; /* never set: the original stores f31 into the w of d (80023250, 80023288, 80023300) before anything loads it */
     float ang;
     if (e->flags233.a7 || t->kind != 1) return;
-    if (o->x3a.a2) fn_8002385c(o, t);
-    if (o->target && o->x3a.a4) {
+    if (o->flags3a.a2) fn_8002385c(o, t);
+    if (o->target && o->flags3a.a4) {
         Unit *g = o->target;
         if (o->unit->animation == 0x40 || o->unit->animation == 0x4b) {
             Unit *h = o->unit;
@@ -62,7 +62,7 @@ void fn_8002312c(Walk *o) {
             sub(&d, &g->pos, &o->unit->pos, w);
         }
         if (o->target->kind == 0x39 && o->unit->pos.y - o->target->ground > 4.0f) {
-            o->x3a.a0 = 0;
+            o->flags3a.a0 = 0;
             return;
         }
     } else {
@@ -78,7 +78,7 @@ void fn_8002312c(Walk *o) {
         off.x = 0.0f;
         off.y = 0.0f;
         off.z = 0.0f;
-        if (o->x3a.a2) fn_80023444(o, &d, t, (V3 *)&off, ang);
+        if (o->flags3a.a2) fn_80023444(o, &d, t, (V3 *)&off, ang);
         np.x = bx + off.x;
         np.y = by + off.y;
         np.z = bz + off.z;

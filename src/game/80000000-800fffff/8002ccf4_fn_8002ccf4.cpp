@@ -51,7 +51,7 @@ struct V4_8002ccf4 {
 typedef struct A_8002ccf4 { char p0[0x14]; V4_8002ccf4 pos; char p24[0x50 - 0x24]; f32 yaw; char p54[0xbc - 0x54]; F8_8002ccf4 *progress; char pc0[0x24c - 0xc0]; struct { struct { F8_8002ccf4 flags; char rest[0x7f]; } activity; A_8002ccf4 *activity_owner; } activity_flags; } A_8002ccf4;
 typedef struct C2_8002ccf4 { int *x0; int x4; } C2_8002ccf4;
 typedef struct M_8002ccf4 { C2_8002ccf4 *x0; u8 x4; char p5[0x18 - 5]; V4_8002ccf4 dir; } M_8002ccf4;
-typedef struct O_8002ccf4 { char p0[0x20]; A_8002ccf4 *owner; char p24[0x54 - 0x24]; int attack_buffer; M_8002ccf4 *pad; char p5c[0x77 - 0x5c]; u8 power_armed; char p78[0xb8 - 0x78]; F8_8002ccf4 xb8; } O_8002ccf4;
+typedef struct O_8002ccf4 { char p0[0x20]; A_8002ccf4 *owner; char p24[0x54 - 0x24]; int attack_buffer; M_8002ccf4 *pad; char p5c[0x77 - 0x5c]; u8 power_armed; char p78[0xb8 - 0x78]; F8_8002ccf4 flags_b8; } O_8002ccf4;
 
 
 extern "C" void fn_8001f110(void *, void *, int, int);
@@ -102,7 +102,7 @@ extern "C" u8 fn_8002ccf4(O_8002ccf4 *o) {
         m = o->pad;
         if (chk(m) || o->attack_buffer == 0) {
             mode = 0;
-        } else if (chk2(m) && o->xb8.a2) {
+        } else if (chk2(m) && o->flags_b8.a2) {
             mode = 1;
         }
         if (mode == 0 || mode == 1) {
@@ -136,13 +136,13 @@ extern "C" u8 fn_8002ccf4(O_8002ccf4 *o) {
                     if (mode == 0) {
                         fn_8001f218(&o->owner->activity_flags, &q, id, 0);
                     } else {
-                        o->xb8.a2 = 0;
+                        o->flags_b8.a2 = 0;
                         fn_8001f990(&o->owner->activity_flags, &q, id);
                     }
                 } else if (mode == 0) {
                     fn_8001f298(&o->owner->activity_flags, id, 0);
                 } else {
-                    o->xb8.a2 = 0;
+                    o->flags_b8.a2 = 0;
                     fn_8001fa0c(&o->owner->activity_flags, id);
                 }
             }

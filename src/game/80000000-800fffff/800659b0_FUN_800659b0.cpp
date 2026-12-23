@@ -9,7 +9,7 @@ struct V4 {
     f32 x, y, z, w;
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
-struct Light { V4 pos; f32 range_sq; V4 colour; u8 x24; char p25[0x2c - 0x25]; };
+struct Light { V4 pos; f32 range_sq; V4 colour; u8 active; char p25[0x2c - 0x25]; };
 struct Lights {
     Light *lights;
     char p4[0x10 - 4];
@@ -39,7 +39,7 @@ extern "C" u16 FUN_800659b0(Lights *l, const V4 *pos, f32 r)
     e->pos = *pos;
     e->range_sq = r * r;
     e->colour = *colour;
-    e->x24 = 0;
+    e->active = 0;
     n = l->count;
     fn_80065b7c(l, n, pos, r);
     l->count++;

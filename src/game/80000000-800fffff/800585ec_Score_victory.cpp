@@ -22,12 +22,12 @@
 struct O {
     u32 x0;
     char p4[0x20];
-    f32 kill_timer;
+    f32 fast_kill_time;
     char p28[8];
     int total;
     char p34[4];
-    char tracker[0x210 - 0x38];
-    u32 difficulty;
+    char counters[0x210 - 0x38];
+    u32 grade;
 };
 
 static const f32 D_8047aa54 = 2.0f;
@@ -50,19 +50,19 @@ extern "C" void Score_victory(O *o, u8 n)
         if (n >= 5) m = 0x31;
         if (n >= 10) m = 0x32;
         b = Score_scale(o, n * 100);
-        lim = o->difficulty * 25;
+        lim = o->grade * 25;
         if (fn_80206140(&sda_m6630, 0, 100) < lim) fn_801cf390(m);
-        if (m == 0x25) m = o->difficulty + 0x25;
-        if (m == 0x33) m = o->difficulty + 0x33;
-        if (m == 0x29) m = o->difficulty + 0x29;
-        if (m == 0x37) m = o->difficulty + 0x37;
-        if (m == 0x1c) m = o->difficulty + 0x1c;
-        if (m == 0x20) m = o->difficulty + 0x20;
+        if (m == 0x25) m = o->grade + 0x25;
+        if (m == 0x33) m = o->grade + 0x33;
+        if (m == 0x29) m = o->grade + 0x29;
+        if (m == 0x37) m = o->grade + 0x37;
+        if (m == 0x1c) m = o->grade + 0x1c;
+        if (m == 0x20) m = o->grade + 0x20;
         fn_800bf40c(sda_m7504, 0, b, -1, m, 0, 0, 1);
         o->total += b;
     }
     o->x0++;
-    fn_800574e4(o->tracker, 1);
+    fn_800574e4(o->counters, 1);
     static f32 s = D_8047aa54;
-    o->kill_timer += s;
+    o->fast_kill_time += s;
 }

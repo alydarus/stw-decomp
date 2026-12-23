@@ -18,7 +18,7 @@ struct Vo {
 };
 struct W { char p0[0xbc]; BF *progress; char pc0[4]; int char_type; char pc8[0x1b0 - 0xc8]; BF anim_flags; char p1b1[0x233 - 0x1b1]; BF flags233; char p234; BF flags235; BF flags236; char p237[0x5b4 - 0x237]; u32 attack_target; char p5b8[0x5d0 - 0x5b8]; BF flags5d0; BF flags5d1; char p5d2[0x5e4 - 0x5d2]; Vo *last_attacker; u32 last_attacker_uid; };
 struct T { u16 a : 6, st : 4, c : 6; char p2[2]; W *x4; char p8[4]; void *xc; char p10[8]; Ob *x18; u32 x1c; };
-struct G { char p0[0xbc]; char *xbc; };
+struct G { char p0[0xbc]; char *progress; };
 extern "C" {
 extern char D_80311b5c[];
 extern char D_80311bac[];
@@ -54,7 +54,7 @@ extern "C" T *fn_80027898(T *t) {
             fn_80029264(t, v, 0);
             fn_80028d90(t, v);
             if (get(t->x4)) {
-                if (get(t->x4)->v44()) fn_80058058(sda_m7708->xbc + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
+                if (get(t->x4)->v44()) fn_80058058(sda_m7708->progress + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
             }
         }
         if (t) {

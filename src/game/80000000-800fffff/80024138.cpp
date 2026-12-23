@@ -93,17 +93,17 @@ struct Own {
 static inline An *canim(const Own *o) { return o->skeleton->arr[o->anim_id]; }
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline void Diff(V4 *d, Own *a, Own *b) { set3(d, a->x - b->x, a->y - b->y, a->z - b->z); }
-struct T { F8 f0; char p1[3]; Own *x4; char p8[0x3c - 8]; f32 x3c; f32 x40; int x44; F8 x48;
+struct T { F8 f0; char p1[3]; Own *x4; char p8[0x3c - 8]; f32 resume_time; f32 resume_wait; int resume_anim; F8 resume_flags;
     Own *Owner() { return x4; }
 };
 static inline void Tick(T *t) {
-    t->x40 += D_80360434.x4;
+    t->resume_wait += D_80360434.x4;
     static f32 s2 = 0.083333336f;
-    if (t->x40 >= s2) {
+    if (t->resume_wait >= s2) {
         Own *me = t->x4;
         f32 spd = me->stats->attack_speed;
-        me->Start(t->x44, t->x3c, spd, 1);
-        t->x48.a0 = 0;
+        me->Start(t->resume_anim, t->resume_time, spd, 1);
+        t->resume_flags.a0 = 0;
     }
 }
 extern "C" void fn_80024138(T *t) {
@@ -157,26 +157,26 @@ extern "C" void fn_80024138(T *t) {
     }
     o = t->x4;
     if (o->flags235.a5) {
-        if (!t->x48.a0) {
+        if (!t->resume_flags.a0) {
             An *a = canim(o);
             if (o->anim_frame + 2 < a->xc) {
-                t->x44 = o->anim_id;
-                t->x48.a0 = 1;
-                t->x3c = t->x4->anim_time;
-                t->x40 = 0.0f;
-                st = t->x44;
+                t->resume_anim = o->anim_id;
+                t->resume_flags.a0 = 1;
+                t->resume_time = t->x4->anim_time;
+                t->resume_wait = 0.0f;
+                st = t->resume_anim;
                 if (st != 0x49) {
                     me = t->x4;
                     me->Start(0x9c, 0.0f, 1.0f, 8);
-                } else if (t->x3c < 0.1f) {
+                } else if (t->resume_time < 0.1f) {
                     me = t->x4;
                     me->Start(st, 0.0f, me->stats->attack_speed, 2);
                 } else {
                     me = t->x4;
                     if (me->anim_frame < a->xc - 2) {
-                        me->Start(st, t->x3c - 0.1f, me->stats->attack_speed, 2);
+                        me->Start(st, t->resume_time - 0.1f, me->stats->attack_speed, 2);
                     } else {
-                        f32 time = t->x3c - 0.1f;
+                        f32 time = t->resume_time - 0.1f;
                         me->StartOnce(st, time, me->stats->attack_speed);
                     }
                 }
@@ -185,5 +185,5 @@ extern "C" void fn_80024138(T *t) {
         t->x4->flags235.a5 = 0;
         return;
     }
-    if (t->x48.a0) Tick(t);
+    if (t->resume_flags.a0) Tick(t);
 }

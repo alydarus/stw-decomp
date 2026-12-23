@@ -5,12 +5,12 @@
 typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Order;
-struct OrderB { char p0[0xc0]; u8 xc0; };
+struct OrderB { char p0[0xc0]; u8 locked; };
 struct Character { char p0[0x234]; Bits flags234; char p235[0x317]; OrderB *player_input; char p550[0x4]; Order *order_default; char p558[0x4]; Order *x55c; };
 extern "C" void fn_800440ec(Character *, Order *, u8);
 extern "C" void fn_80043d1c(Character *c) {
     c->flags234.b1 = 0;
     c->order_default = c->x55c;
     fn_800440ec(c, c->order_default, 1);
-    if (c->player_input) c->player_input->xc0 = 0;
+    if (c->player_input) c->player_input->locked = 0;
 }

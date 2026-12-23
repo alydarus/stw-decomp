@@ -52,18 +52,18 @@ typedef struct O {
     u32 cellWidth, cellHeight, size, columns, rows;
     int type;
     char ext[0xc];
-    short x30;
+    short flags;
     char widths[0x200];
     char p232[2];
     int textureId;
-    int x238;
-    int x23c;
+    int next_record;
+    int text_count;
     S slots[0x48];
     RTable records;
     char *pages;
     int x7624;
-    int x7628;
-    int x762c;
+    int sprite;
+    int page;
 } O;
 extern char D_802efb18[];
 extern char D_8038b774[];
@@ -114,15 +114,15 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     fn_8000bbc8(&f);
     fn_80078854(&o->pages, 0x39, 0);
     LoadPages(o);
-    o->x30 = 0;
+    o->flags = 0;
     for (i = 0; i < 0x48; i++) {
         R &e = o->records.at(i);
         e.x8 = 0;
     }
-    o->x238 = 0;
-    o->x23c = 0;
-    o->x762c = 0;
-    o->x7628 = 0;
+    o->next_record = 0;
+    o->text_count = 0;
+    o->page = 0;
+    o->sprite = 0;
     pt->b = -1;
     for (i = 0; i < 0x48; i++) o->slots[i] = *pt;
     if (o->widths[0] == -0x33 || o->widths[0] == 0) o->widths[0] = 0x10;

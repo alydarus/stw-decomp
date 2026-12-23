@@ -3,7 +3,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct { void *a[10]; u8 x28; } C;
-typedef struct { char p0[0x24]; void *arr[0x20]; u32 xa4; C *xa8[0x55]; int x1fc[0x55]; } O;
+typedef struct { char p0[0x24]; void *arr[0x20]; u32 kind_count; C *kinds[0x55]; int per_kind[0x55]; } O;
 extern char D_80316af8[];
 extern char D_8034df78[];
 extern void *fn_80268b30(int, char *, const char *, int, int);
@@ -52,117 +52,117 @@ void fn_8005b5ac(O *o, u32 type, int flag) {
     case 1: case 38: case 39: case 67: case 68: case 69:
         p = new_(0x27c);
         if (p) p = fn_80094a38(p, type);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 10:
         p = new_(0x280);
         if (p) p = fn_800959b4(p);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 22:
         p = new_(0x6c);
         if (p) p = __ct__9StoneKindFi(p, 0x16);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 32:
         p = new_(0x6c);
         if (p) p = fn_80093b04(p, 0x20, 0);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 26:
         p = new_(0xf54);
         if (p) p = fn_80096084(p, flag);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 57:
         p = new_(0x4a4);
         if (p) p = fn_80096528(p);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 63: case 72:
         p = new_(0x280);
         if (p) p = fn_80094f78(p, type, flag);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 52:
         p = new_(0xb54);
         if (p) p = __ct__8AresKindFv(p);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 16:
         p = new_(0x24b4);
         if (p) p = fn_80092bc4(p);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 56:
         p = new_(0x1188);
         if (p) p = fn_800920dc(p);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 53:
         p = new_(0x1a34);
         if (p) p = fn_80093604(p);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 76:
         p = new_(0x7c8);
         if (p) p = __ct__9TalosKindFii(p, type, 0);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 9:
         p = new_(0x6b0);
         if (p) p = fn_80095504(p);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 47:
         p = new_(0x6c);
         if (p) p = fn_80093b04(p, type, 0xa);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 41:
         p = new_(0x6c);
         if (p) p = fn_80093b04(p, type, 4);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 15: case 18: case 78:
         p = new_(0xf5c);
         if (p) p = __ct__13Kind_8031B168Fiii(p, type, 0xb, 1);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 14:
         p = new_(0x15a4);
         if (p) p = __ct__10CastorKindFiii(p, type, 0xb, 1);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 55:
         p = new_(0xf5c);
         if (p) p = __ct__13Kind_8031B168Fiii(p, type, 5, 0);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 17: case 51:
         p = new_(0xf5c);
         if (p) p = __ct__13Kind_8031B168Fiii(p, type, 4, 0);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 25: case 49: case 50:
         p = new_(0xf5c);
         if (p) p = __ct__13Kind_8031B168Fiii(p, type, 0, 0);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     case 12: case 13: case 20: case 23: case 24: case 31: case 33: case 34: case 35: case 36: case 37: case 40: case 46: case 48: case 70: case 71: case 74: case 75:
         p = new_(0x6c);
         if (p) p = fn_80093b04(p, type, 0);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     default:
         p = new_(0x6c);
         if (p) p = fn_80093b04(p, type, 0);
-        o->arr[o->xa4] = p;
+        o->arr[o->kind_count] = p;
         break;
     }
-    o->xa8[type] = o->arr[o->xa4];
-    o->x1fc[type] = flag;
-    fn_80060c50(o->arr[o->xa4]);
-    o->xa4++;
-    for (k = 0; k < o->xa8[type]->x28; k++) fn_8003c3dc(D_8034df78, o->xa8[type]->a[(u8)k]);
+    o->kinds[type] = o->arr[o->kind_count];
+    o->per_kind[type] = flag;
+    fn_80060c50(o->arr[o->kind_count]);
+    o->kind_count++;
+    for (k = 0; k < o->kinds[type]->x28; k++) fn_8003c3dc(D_8034df78, o->kinds[type]->a[(u8)k]);
 }

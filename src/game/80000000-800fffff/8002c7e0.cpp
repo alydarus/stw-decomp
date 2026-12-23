@@ -33,7 +33,7 @@ struct Target {
     virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
     virtual Person *AsPerson(); virtual Thing *AsThing();
 };
-struct S { char p0[0x20]; Owner *o; char p24[0x58 - 0x24]; Input *input; char p5c[0xb9 - 0x5c]; u8 xb9; char pba[2]; f32 xbc; };
+struct S { char p0[0x20]; Owner *o; char p24[0x58 - 0x24]; Input *input; char p5c[0xb9 - 0x5c]; u8 target_lost; char pba[2]; f32 retarget_timer; };
 struct Pad { char p0[8]; f32 x8; };
 struct Setup { char p0[0x2a]; u8 : 7, flip : 1; };
 extern Key D_80385970[];
@@ -121,10 +121,10 @@ extern "C" void fn_8002c7e0(S *s) {
         if (D_803a7ed0.flip) turn = -turn;
         if (fn_80012ad0(&turn) > 0.2f) {
             f32 step = turn * (turn * (turn * (turn * (turn * turn))));
-            s->xbc = s->xbc - step;
-            if (s->xbc < 0.0f) turned = 1;
+            s->retarget_timer = s->retarget_timer - step;
+            if (s->retarget_timer < 0.0f) turned = 1;
         } else {
-            s->xbc = -1.0f;
+            s->retarget_timer = -1.0f;
         }
     }
     if (t == 0) none = 1;
@@ -140,11 +140,11 @@ extern "C" void fn_8002c7e0(S *s) {
         if (next) {
             if (next != t) {
                 fn_800563d8(s->o, next);
-                s->xbc = 10.0f;
+                s->retarget_timer = 10.0f;
             }
         } else if (t && lost) {
             fn_80056514(s->o);
-            s->xb9 = 1;
+            s->target_lost = 1;
         }
     }
 }

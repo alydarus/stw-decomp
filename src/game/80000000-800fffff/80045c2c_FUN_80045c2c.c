@@ -20,11 +20,11 @@ typedef struct {
     char p1[0x2c - 1];
     u32 stock;
     char p30[0xd0 - 0x30];
-    char xd0[0x215];
+    char score[0x215];
     char p2e5[3];
     u8 steps, drops;
 } Stats;
-typedef struct { char p0[0xc0]; u8 xc0; } Mount;
+typedef struct { char p0[0xc0]; u8 locked; } Mount;
 typedef struct {
     char p0[0xbc];
     Stats *stats;
@@ -78,7 +78,7 @@ void FUN_80045c2c(Unit *u, const Snapshot *s)
     u32 n;
     u8 k;
     fn_80055720(u, s->x44);
-    fn_80058ecc(u->stats->xd0, s->xc);
+    fn_80058ecc(u->stats->score, s->xc);
     u->health_hp = s->x0;
     fn_801eda98(u->power, s->x4);
     u->stats->stock -= take(sda_m7708->stats->stock, u->stats->stock);
@@ -110,7 +110,7 @@ void FUN_80045c2c(Unit *u, const Snapshot *s)
         u->order_default = u->x540;
         if (u->mount) {
             u->stats->flags.f80 = 0;
-            u->mount->xc0 = 1;
+            u->mount->locked = 1;
         }
     }
 }

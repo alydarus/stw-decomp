@@ -27,7 +27,7 @@ struct Material {
     Layer *layer;
     Texture *texture;
     char name[8];
-    u8 x10;
+    u8 priority;
 };
 extern "C" {
 extern int sda_m7434;
@@ -95,7 +95,7 @@ void fn_8007f4f4(u8 **pp)
         swap16(p + 2);
         if (((MaterialIndices *)p)->texture == 0xffff) m->texture = 0;
         else m->texture = &D_803669c4[((MaterialIndices *)p)->texture];
-        u8 &priority = m->x10; /* its address is kept in r7 (8007f628) */
+        u8 &priority = m->priority; /* its address is kept in r7 (8007f628) */
         swap16(p + 4);
         priority = ((MaterialIndices *)p)->priority;
         p += 6;
@@ -103,7 +103,7 @@ void fn_8007f4f4(u8 **pp)
             u32 count = sda_m7434;
             int at = 0;
             for (u32 j = 0; j < count; j++) {
-                if (D_803662e4[D_80366924[j]].x10 < priority) break;
+                if (D_803662e4[D_80366924[j]].priority < priority) break;
                 at++;
             }
             for (int k = count - 1; k >= at; k--) D_80366924[k + 1] = D_80366924[k];

@@ -36,14 +36,14 @@ struct Reaction {
     char p8[0x18 - 0x8];
     Character *target;
     char p1c[0x3a - 0x1c];
-    Bits x3a;
+    Bits flags3a;
 };
 extern "C" void fn_80025130(Reaction *r) {
     Character *target = r->target;
     if (!target) return;
-    if (!r->x3a.b3) return;
+    if (!r->flags3a.b3) return;
     if (!target->state30c.b5) return;
     r->owner->SetGoal(target->position);
     r->target = 0;
-    r->x3a.b3 = 0;
+    r->flags3a.b3 = 0;
 }

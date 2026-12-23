@@ -6,10 +6,10 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 #define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct W { V10(a) V10(b) virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual ~W(); };
-struct N { char p[0x18]; N *x18; };
-struct O { char p[8]; u8 x8, x9, xa; char pb; W **xc; u32 x10; N *x14; char p18[0x20 - 0x18]; char x20[8]; char x28[8]; u32 x30; u32 x34; void *x38; void *x3c; float x40; int x44;
-    char p48[0x3ed0 - 0x48]; u8 b3ed0; char p3ed1; u8 b3ed2; u8 b3ed3; char p3ed4[0x3ed8 - 0x3ed4]; int x3ed8; int x3edc; u8 b3ee0, b3ee1, b3ee2, b3ee3; int x3ee4;
-    char p3ee8[0x3ef8 - 0x3ee8]; u32 x3ef8; char p3efc[0x3f04 - 0x3efc]; u32 x3f04; char x3f08[0x3f38 - 0x3f08]; void *x3f38; char x3f3c[8]; char x3f44[8]; };
+struct N { char p[0x18]; N *next; };
+struct O { char p[8]; u8 x8, x9, xa; char pb; W **xc; u32 count; N *update_list; char p18[0x20 - 0x18]; char ladder_handles[8]; char pf_linkers[8]; u32 loaded_count; u32 first_free; void *data; void *names; float clock; int frames;
+    char p48[0x3ed0 - 0x48]; u8 b3ed0; char p3ed1; u8 b3ed2; u8 b3ed3; char p3ed4[0x3ed8 - 0x3ed4]; int x3ed8; int x3edc; u8 b3ee0, b3ee1, b3ee2, b3ee3; int pickup_manager;
+    char p3ee8[0x3ef8 - 0x3ee8]; u32 text_name_count; char p3efc[0x3f04 - 0x3efc]; u32 text_index_count; char particle_parser[0x3f38 - 0x3f08]; void *state; char scripted_masters[8]; char masters[8]; };
 extern "C" char D_802edc2c[];
 extern "C" char D_804575a0[];
 extern "C" char D_803a8674[];
@@ -33,31 +33,31 @@ void fn_8006b3dc(O *);
 }
 static inline void freeall(N *n) {
     while (n != 0) {
-        N *nx = n->x18;
+        N *nx = n->next;
         fn_800668a0(n);
         n = nx;
     }
 }
-static inline void a3all(O *o, u32 z) { u32 i; for (i = z; i < o->x10; i++) { if (o->xc[i] != 0) o->xc[i]->a3(); } }
+static inline void a3all(O *o, u32 z) { u32 i; for (i = z; i < o->count; i++) { if (o->xc[i] != 0) o->xc[i]->a3(); } }
 extern "C" void fn_80069f20(O *o) {
     u32 i;
     if (!o->b3ed2) return;
     o->b3ed2 = 0;
     o->b3ed3 = 0;
     EntityManager_log(o, &D_802edc2c[0x8f8]);    /* "Stopping entity system\n" */
-    freeall(o->x14);
+    freeall(o->update_list);
     fn_8028f0a0(D_804575a0);
     a3all(o, 0);
-    o->x34 = o->x30;
-    for (i = o->x34; i < o->x30 + 200; i++) o->xc[i] = 0;
+    o->first_free = o->loaded_count;
+    for (i = o->first_free; i < o->loaded_count + 200; i++) o->xc[i] = 0;
     Checkpoints_free(o);
-    fn_80063de4(o->x3f3c);
-    fn_80063de4(o->x3f44);
-    fn_8006b834(o->x20);
-    PfLinkers_free(o->x28);
+    fn_80063de4(o->scripted_masters);
+    fn_80063de4(o->masters);
+    fn_8006b834(o->ladder_handles);
+    PfLinkers_free(o->pf_linkers);
     fn_80146250(D_803a8674);
     {
-        u32 n = o->x30;
+        u32 n = o->loaded_count;
         while (n != 0) {
             W *w;
             n--;
@@ -67,28 +67,28 @@ extern "C" void fn_80069f20(O *o) {
         }
     }
     EntityArray_free(&o->xc);
-    fn_80268d78(o->x38);
-    o->x38 = 0;
-    fn_80268d78(o->x3c);
-    o->x3c = 0;
-    o->x3ee4 = 0;
+    fn_80268d78(o->data);
+    o->data = 0;
+    fn_80268d78(o->names);
+    o->names = 0;
+    o->pickup_manager = 0;
     o->x3ed8 = 0;
     fn_8006572c(D_8035a138);
     fn_8018f2c4(&sda_m6ac8);
     o->x3edc = 0;
     o->xa = 0;
-    while (o->x3f04 != 0) o->x3f04--;
-    while (o->x3ef8 != 0) o->x3ef8--;
-    Clear__6ParserFv(o->x3f08);
-    o->x40 = 0.0f;
-    o->x44 = 0;
+    while (o->text_index_count != 0) o->text_index_count--;
+    while (o->text_name_count != 0) o->text_name_count--;
+    Clear__6ParserFv(o->particle_parser);
+    o->clock = 0.0f;
+    o->frames = 0;
     fn_8006b3dc(o);
     o->x9 = 0;
     o->x8 = 0;
-    fn_80268d78(o->x3f38);
-    o->x3f38 = 0;
-    o->x34 = 0;
-    o->x30 = 0;
+    fn_80268d78(o->state);
+    o->state = 0;
+    o->first_free = 0;
+    o->loaded_count = 0;
     o->b3ee0 = 0;
     o->b3ee1 = 0;
     o->b3ee2 = 0;

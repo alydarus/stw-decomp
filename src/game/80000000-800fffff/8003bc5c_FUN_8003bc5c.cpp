@@ -13,23 +13,23 @@ struct Reader {
     char p14[0xa8 - 0x14];
     AnimationSet *set;
     char pac[0xb4 - 0xac];
-    int xb4;
-    f32 xb8;
-    f32 xbc;
+    int frame;
+    f32 time;
+    f32 speed;
     char pc0[0xc4 - 0xc0];
-    f32 xc4;
+    f32 loop_duration;
     char pc8[0xcc - 0xc8];
     int current;
-    Bits xd0;
+    Bits flags;
 };
 extern "C" void FUN_800abb38(Reader *, Reader *);
 extern "C" void fn_8003bc5c(Reader *r) {
     if (r->set) r->x10 = 0;
-    r->xb4 = 0;
-    r->xb8 = 0.0f;
-    r->xbc = 1.0f;
-    r->xd0.b7 = 0;
-    r->xc4 = 0.0f;
+    r->frame = 0;
+    r->time = 0.0f;
+    r->speed = 1.0f;
+    r->flags.b7 = 0;
+    r->loop_duration = 0.0f;
     r->current = 0;
     if (r->set) FUN_800abb38(r, r);
 }

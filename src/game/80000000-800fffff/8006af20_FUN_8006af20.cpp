@@ -5,7 +5,7 @@
 
 struct EntityManager {
     char p0[0x3ee4];
-    void *x3ee4;
+    void *pickup_manager;
 };
 extern char sda_m6ac8[8];    /* pointer and count */
 extern "C" {
@@ -15,7 +15,7 @@ void fn_801f73cc(void);
 void fn_8018f2e4(void *);
 }
 extern "C" void fn_8006af20(EntityManager *m) {
-    if (m->x3ee4) fn(m->x3ee4);
+    if (m->pickup_manager) fn(m->pickup_manager);
     fn_801bf928();
     fn_801f73cc();
     fn_8018f2e4(sda_m6ac8);

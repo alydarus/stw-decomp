@@ -45,7 +45,7 @@ struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 struct V4 { f32 x, y, z, w; V4() {} V4(const V3 &v) : x(v.x), y(v.y), z(v.z) {} };
 struct Mt { f32 m[3][4]; char pad[0x10]; };
 struct Bn { int x0; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; };
-struct Sk { char p[0x188]; Bn *x188; Mt *x18c; };
+struct Sk { char p[0x188]; Bn *skeleton; Mt *bone_matrices; };
 struct Cam {
     virtual void v0();
     virtual void v1();
@@ -102,13 +102,13 @@ static inline Mt *getm(Sk *q, Bn *t, int c) {
     idx = (signed char)c;
     if ((signed char)c < 0x23) idx = t->bone_map[(signed char)c];
     if (idx >= t->x4) idx = t->bone_map[0];
-    return &q->x18c[idx];
+    return &q->bone_matrices[idx];
 }
 extern "C" void fn_80029318(T *t, V4 *out, P *p) {
     V3 pos;
     if (t->x4c->skel()) {
         Sk *k = t->x4c->skel();
-        Mt *m = getm(k, k->x188, 0);
+        Mt *m = getm(k, k->skeleton, 0);
         pos = V3(m->m[0][3], m->m[1][3], m->m[2][3]);
     } else {
         V3 *q = t->x4c->pos();
