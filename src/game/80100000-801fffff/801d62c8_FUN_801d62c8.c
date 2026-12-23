@@ -17,7 +17,7 @@ void fn_801d62c8(Ladder *ladder, Climber *c) {
     }
     if (listed != 0) {
         fn_801d6424(ladder, c, 1);
-        if (c->y > ladder->x48) {
+        if (c->y > ladder->split_y) {
             c->mount.b80 = 0;
         } else {
             c->mount.b80 = 1;

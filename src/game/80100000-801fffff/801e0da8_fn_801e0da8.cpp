@@ -8,6 +8,7 @@
  * GC 801e0f4c calls fn_801e1190 at 801e1190; the callee reads +0x44 through r4.
  * GC 801e0f5c calls fn_801e1128 at 801e1128.
  */
+/* Names: the module as in 801e3e8c and 801e441c. */
 #include "match/ctx.h"
 
 extern "C" {

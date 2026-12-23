@@ -1,4 +1,7 @@
 /* 801c8a80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Turn__1OFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h; the voice as in 801bb320. yaw_changed is set with every new yaw (8001001c). */
+/* Whirl of 801c91f0: speed, state and trail are named there; target is the entity it turns to next. */
 //CPP
 #include "match/ctx.h"
 
@@ -139,11 +142,11 @@ struct O {
     char p0[4];
     Y *owner;
     char p8[0x1c - 8];
-    f32 x1c;
+    f32 speed;
     char p20[0x2c - 0x20];
-    Ctl *x2c;
-    int x30;
-    Hd h;
+    Ctl *target;
+    int state;
+    Hd trail;
     void fn_801c90f8();
     void Turn();
 };
@@ -151,11 +154,11 @@ void O::Turn() {
     Y *y;
     V3 *t;
     f32 dx, dz, d;
-    if (h.p) {
-        if (valid(&h)) fn_8018072c(&h, (char *)&owner->pos_x);
+    if (trail.p) {
+        if (valid(&trail)) fn_8018072c(&trail, (char *)&owner->pos_x);
     }
     y = owner;
-    t = x2c->pos();
+    t = target->pos();
     dz = t->z - y->pos_z;
     dx = t->x - y->pos_x;
     {
@@ -164,22 +167,22 @@ void O::Turn() {
         ang = fn_802d1ea0(dx, dz);
         cur = owner->yaw;
         d = wrap(ang - cur);
-    if (d < -x1c * D_80360434.step) d = -x1c * D_80360434.step;
-    else if (d > x1c * D_80360434.step) d = x1c * D_80360434.step;
+    if (d < -speed * D_80360434.step) d = -speed * D_80360434.step;
+    else if (d > speed * D_80360434.step) d = speed * D_80360434.step;
         d = wrap(d + cur);
     }
     { Y *a = owner; if (a->yaw != d) a->yaw_changed = 1;
     a->yaw = d; }
     if (dx * dx + dz * dz < 9.0f) {
-        x2c->stop();
+        target->stop();
         fn_801c90f8();
     } else {
         u8 b;
         b = 0;
         if (owner->flags235.a2 || owner->flags235.a3) b = 1;
         if (b) {
-            fn_8008cbc8(owner->path, x2c->pos(), 0);
-            x30 = 2;
+            fn_8008cbc8(owner->path, target->pos(), 0);
+            state = 2;
         }
     }
 }

@@ -18,6 +18,8 @@
    Grey-area call (CONTRIBUTING "Rulings"): the slots between those used are declared from the DOL vtables with the
    body each one installs (same practice as V800bc6f4 in the published 80193f64); +0x98 returns a pointer to the
    xyz prefix of the position (Character override 8003b11c: this + 0x14). Fields are named by offset. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 #include "match/CH/sdk/tpshim/global.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 typedef unsigned char u8;
@@ -49,23 +51,23 @@ struct Order : Class_v803145bc {
     virtual f32 vf15c();                            /* +15c 802083cc: returns a float constant (lfs f1 / Xbox fld) */
 };
 struct P {char p0[0x14];V pos;char p20[0x544-0x20];Order *order_next;};
-struct O {int x0;P *owner;char p8[0x2c-8];Class_v80316cf0 *x2c;};
+struct O {int x0;P *owner;char p8[0x2c-8];Class_v80316cf0 *target;};
 
 static inline V operator-(const V &a, const V &b) { return V(a.x - b.x, a.y - b.y, a.z - b.z); }
 
 extern "C" void fn_801c8300(O *o) {
     if (o->owner->order_next->vf150()) {
-        o->x2c = o->owner->order_next->vf150();
+        o->target = o->owner->order_next->vf150();
         return;
     }
     Class_v80316cf0 *s = o->owner->order_next->vf154();
     if (!s) {
-        o->x2c = 0;
+        o->target = 0;
         return;
     }
     Class_v80316cf0 *it = s->vf0e8();
     if (!it || it->vf0d8()) {
-        o->x2c = s;
+        o->target = s;
         o->owner->order_next->vf14c(s);
         return;
     }
@@ -88,5 +90,5 @@ extern "C" void fn_801c8300(O *o) {
         }
     }
     o->owner->order_next->vf14c(pick);
-    o->x2c = pick;
+    o->target = pick;
 }

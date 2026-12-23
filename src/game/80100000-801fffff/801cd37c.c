@@ -1,4 +1,6 @@
 /* 801cd37c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 #include "match/ctx.h"
 double __frsqrte(double);
 extern f32 D_804782E0[16];

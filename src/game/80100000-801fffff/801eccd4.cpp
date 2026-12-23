@@ -1,4 +1,7 @@
 /* 801eccd4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eccd4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. yaw_changed is set with every new yaw (8001001c). */
+/* held_projectile (+0x5cc): 800433fc draws the projectile it names in the character's hand; 800495f0 sets it. */
 //CPP
 #include "match/ctx.h"
 
@@ -60,7 +63,7 @@ typedef struct
   char p234[0x239 - 0x234];
   BA flags239;
   char p23a[0x5cc - 0x23a];
-  int x5cc;
+  int held_projectile;
 } O;
 typedef struct 
 {
@@ -201,7 +204,7 @@ extern "C" void fn_801eccd4(E *e)
     }
     e->x1c = e->x24 != 0;
     e->x28 = sda13_m6740;
-    e->owner->x5cc = 0;
+    e->owner->held_projectile = 0;
   } else {
     e->x28--;
   }

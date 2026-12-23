@@ -1,4 +1,8 @@
 /* 801c4698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c4698; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
+   skeleton_generated.h; owner, id and target of the activity as in gc_types.h and 801c9b90. yaw_changed is set with
+   every new yaw (8001001c). */
+/* held_projectile (+0x5cc): 800433fc draws the projectile it names in the character's hand; 800495f0 sets it. */
 //CPP
 #include "match/ctx.h"
 
@@ -27,7 +31,7 @@ struct O {
     char p19c[0x1ac - 0x19c]; int anim_id;
     char p1b0[0x1c4 - 0x1b0]; u8 yaw_changed;
     char p1c5[0x310 - 0x1c5]; Q *stats;
-    char p314[0x5cc - 0x314]; int x5cc;
+    char p314[0x5cc - 0x314]; int held_projectile;
 };
 struct Obj;
 struct VO {
@@ -76,7 +80,7 @@ extern "C" void fn_801c4698(S *s)
 {
     static u8 cnt = 0;
     O *o = s->owner;
-    if (o->anim_id == 0xdd && o->x5cc != 0) {
+    if (o->anim_id == 0xdd && o->held_projectile != 0) {
     if (s->target) {
         V3 *p = s->target->pos();
         f32 yaw = (f32)fn_802d1ea0(p->x - o->pos_x, p->z - o->pos_z);
@@ -103,7 +107,7 @@ extern "C" void fn_801c4698(S *s)
         V4 ps;
         M4 *m;
         Obj *g;
-        s->owner->x5cc = 0;
+        s->owner->held_projectile = 0;
         m = getm(s->owner);
         set4(&ps, m->m[3], m->m[7], m->m[11], w);
         g = s->target->tgt();

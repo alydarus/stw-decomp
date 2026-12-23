@@ -1,4 +1,5 @@
-/* 801dbb80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dbb80 */
+/* 801dbb80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dbb80; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -70,7 +71,7 @@ struct Fighter {
     char p190[0x1ac - 0x190];
     int motion;
     char p1b0[0x234 - 0x1b0];
-    Bits x234;
+    Bits flags234;
     char p235[0x588 - 0x235];
     Fighter **near;
     char p58c[0x598 - 0x58c];
@@ -164,7 +165,7 @@ u8 fn_801dbb80(Swing *s) {
         int result;
         if (other == 0) break;
         if (fn_80023f6c(&s->struck, other)) continue;
-        if (other->x234.b1) continue;
+        if (other->flags234.b1) continue;
         drop = s->owner->y - other->y;
         if (fn_80012ad0(&drop) > 1.5f) {
             if (other->type != 0x3f && other->type != 0x48) continue;

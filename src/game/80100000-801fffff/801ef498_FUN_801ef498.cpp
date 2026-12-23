@@ -1,4 +1,5 @@
 /* FUN_801ef498 @ 801ef498  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the swarm slot as in 801ee68c; the swarm as in 801ee590. */
 /* 801ef5d0..d8 returns zero or a zero-extended byte; 801eeaf0 stores that byte directly. */
 /* GC 801ef50c/18 passes just the two pointers as Xbox 102527/33; 80203544/64 reads w of both V4s. 801ef640 stores unset f3 on the attached path; Xbox 10255f forwards both vector addresses. */
 /* Draws the links of the eight-target ring of fn_801ee918: starting at the current slot, for seven steps, when a

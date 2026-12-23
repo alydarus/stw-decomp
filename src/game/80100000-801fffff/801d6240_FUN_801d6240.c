@@ -1,7 +1,7 @@
 /* FUN_801d6240 @ 801d6240  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "include/ladder.h"
-void fn_800498c0(Climber *, Ladder *, s32);
+void fn_800498c0(Climber *, Ladder *, char *);
 void fn_800498e8(Climber *);
 u8 FUN_800669d8();
 void fn_801d62c8(Ladder *, Climber *);
@@ -12,7 +12,7 @@ void fn_801d6240(Ladder *ladder, Climber *c, u8 enter) {
             fn_800498e8(c);
             ladder->xcc = 0;
             if (enter != 0) {
-                fn_800498c0(c, ladder, ladder->xb0);
+                fn_800498c0(c, ladder, ladder->text);
             }
         } else {
             fn_801d62c8(ladder, c);

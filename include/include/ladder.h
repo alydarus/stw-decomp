@@ -14,7 +14,7 @@ typedef struct LadderUsers { LadderUser *users; u32 capacity, count; } LadderUse
 
 typedef struct Ladder {
     char p0[0x48];
-    f32 x48;                    /* height that parts the two ends (801d637c, 801d62c8) */
+    f32 split_y;                /* height that parts the two ends (801d637c, 801d62c8) */
     char p4c[0x58 - 0x4c];
     f32 y_in;
     char p5c[0x68 - 0x5c];
@@ -23,7 +23,7 @@ typedef struct Ladder {
     s32 x84;
     char p88[0xa4 - 0x88];
     LadderUsers list;
-    s32 xb0;
+    char *text;                 /* message 800498c0 shows at the foot of the ladder */
     LadderBits fb4;
     char pb5[0xcc - 0xb5];
     s32 xcc;

@@ -9,6 +9,7 @@
  * s42 returns the character: Character's override 80049d40 returns this; the base 80012ac8 returns 0.
  * The character test comes before the null test and the null test is repeated: the GC tests c at 801d17dc and again
  * at 801d17fc, where both the null path and the flagged paths join (Xbox 0x121847 keeps only the first test). */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 /* Review (GPT-6.2 Astra): The address-specific spelling is in signatures_800.csv; 80066448 and 80066588 read the linked entity at +0xc and +0x12. */
 //CPP
 #include "match/ctx.h"

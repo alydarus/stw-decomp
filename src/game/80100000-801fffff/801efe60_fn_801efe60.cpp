@@ -10,6 +10,7 @@
    - .sdata2 (checked by hand): 0.0f r2-0x484c, 6.2831855f r2-0x4848, 0.1f r2-0x4844, 2.0f r2-0x4840,
      1.5f r2-0x483c.
    801d0308..0314 passes the entity from 8006a218 to 801efdb8, which stores it at +0x34. 801effc8..e8 reads x/z through +0x98. */
+/* Names: the formation as in 801efe60 (formation_area.h). */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 
@@ -24,8 +25,8 @@ struct Orbit {
     Class_v80316cf0 *focus;
     u8 armed;
     char p39[0x3c - 0x39];
-    Vec4 offset, drift, x5c;
-    int steps, x70, x74;
+    Vec4 offset, drift, rank_step;
+    int steps, ranks, per_rank;
     f32 span;
     f32 radius;
     int aim_mode;
@@ -58,7 +59,7 @@ void fn_801efe60(Orbit *o, u8 armed)
         o->offset.x = o->offset.x * c + o->offset.z * s;
         o->offset.z = x0 * -s + o->offset.z * c;
         o->steps = 6.2831855f * o->span / (2.0f * o->radius + 0.1f);
-        o->x70 = o->x74 = 0;
+        o->ranks = o->per_rank = 0;
         o->drift.x = 0.0f;
         o->drift.y = 0.0f;
         o->drift.z = 0.0f;

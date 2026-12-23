@@ -5,5 +5,5 @@ u8 fn_801f1050(Formation *formation) {
     if (formation->mode == 3) {
         return 1;
     }
-    return formation->x14 != 0;
+    return formation->arranged != 0;
 }

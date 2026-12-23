@@ -95,7 +95,7 @@ struct O {
     u8 alt : 1; u8 r64 : 4; u8 landed : 1; u8 r64b : 2;
     char p65[0x68 - 0x65]; int state; char p6c[0x70 - 0x6c]; int effect; s8 slot;
 };
-typedef struct { char p0[0x24]; O *free; O *list; int live; char p30[0x44 - 0x30]; char x58[0x14]; char x6c[4]; } M;
+typedef struct { char p0[0x24]; O *free; O *list; int live; char p30[0x44 - 0x30]; char pool3[0x14]; char trail[4]; } M;
 extern char D_8038d9e0[];
 extern int sda13_m6a54;
 extern int sda13_m6948;
@@ -179,15 +179,15 @@ extern "C" void fn_801b4540(M *m) {
         if (Is34(st)) {
             Rel(m, o);
             o->pitch = 0.0f;
-            fn(m->x58, o);
+            fn(m->pool3, o);
         } else if (st == 5) {
             Rel(m, o);
             o->pitch = 0.0f;
-            fn_801b75b4(m->x6c, o, 0);
+            fn_801b75b4(m->trail, o, 0);
         } else if (st == 6) {
             Rel(m, o);
             o->pitch = 0.0f;
-            fn_801b75b4(m->x6c, o, 1);
+            fn_801b75b4(m->trail, o, 1);
         } else if (st == 7) {
             Rel(m, o);
         } else if (st == 8) {

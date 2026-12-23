@@ -1,4 +1,6 @@
 /* 801cdb60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cdb60; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. yaw_changed is set with every new yaw (8001001c). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;

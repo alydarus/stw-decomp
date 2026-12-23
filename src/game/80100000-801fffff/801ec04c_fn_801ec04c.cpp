@@ -18,6 +18,8 @@
  * GC 801ec1f0 calls fn_8007b3ec at 8007b3ec.
  * GC 801ec284 calls FUN_800abb38 at 800abb38.
  */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
 #define MSL_INLINE inline

@@ -1,4 +1,6 @@
 /* 801dcdb4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dcdb4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
+   skeleton_generated.h; owner and id of the activity as in gc_types.h. */
 #include "match/ctx.h"
 typedef struct BF
 {
@@ -38,14 +40,14 @@ typedef struct Skel
 typedef struct T
 {
   char p0[0xc4];
-  int xc4;
+  int char_type;
   char pc8[0x234 - 0xc8];
-  BF x234;
+  BF flags234;
   char p235[0x24c - 0x235];
-  BF x24c;
-  BF x24d;
+  BF activity;
+  BF activity_flags2;
   char p24e[0x30c - 0x24e];
-  BF x30c;
+  BF state30c;
 } T;
 typedef struct O
 {
@@ -57,9 +59,9 @@ typedef struct O
   char p190[0x1ac - 0x190];
   int anim_id;
   char p1b0[0x588 - 0x1b0];
-  T **x588;
+  T **far_targets;
   char p58c[0x598 - 0x58c];
-  int x598;
+  int far_count;
   char p59c[0x5f4 - 0x59c];
   int weapon_kind;
 } O;
@@ -68,7 +70,7 @@ typedef struct S
   char p0[4];
   O *owner;
   char p8[0x18 - 8];
-  T *x18;
+  T *target;
   char p1c[4];
   int x20;
   char p24[0x34 - 0x24];
@@ -136,14 +138,14 @@ void fn_801dcdb4(S *s)
   }
   fn_800266b0(&s->x4c, s->owner, &v);
   t = 0;
-  if (s->x18 && s->x3a.e)
+  if (s->target && s->x3a.e)
   {
-    t = s->x18;
+    t = s->target;
   }
   else
-    if (s->owner->x598 != 0)
+    if (s->owner->far_count != 0)
   {
-    t = *s->owner->x588;
+    t = *s->owner->far_targets;
   }
   if (!t)
   {
@@ -153,13 +155,13 @@ void fn_801dcdb4(S *s)
   {
     return;
   }
-  if ((t->x234.b && (s->owner->anim_id != 0x40)) && (0x4b != s->owner->anim_id))
+  if ((t->flags234.b && (s->owner->anim_id != 0x40)) && (0x4b != s->owner->anim_id))
   {
     return;
   }
-  if (t->x234.a)
+  if (t->flags234.a)
   {
-    if (((!(t->x30c.b && (!t->x30c.d))) && (t->xc4 != 0x3f)) && (t->xc4 != 0x48))
+    if (((!(t->state30c.b && (!t->state30c.d))) && (t->char_type != 0x3f)) && (t->char_type != 0x48))
     {
       return;
     }
@@ -178,13 +180,13 @@ void fn_801dcdb4(S *s)
     s->x38++;
     fn_8004ac08(s->owner, t);
     {
-      BF *f = &t->x24c;
+      BF *f = &t->activity;
       f->b = 1;
       f->e = 1;
       f[1].d = 1;
     }
-    fn_800210a4(&t->x24c, s->owner, 4, 0);
-    if ((s->owner->char_type == 0) || (t->xc4 == 0))
+    fn_800210a4(&t->activity, s->owner, 4, 0);
+    if ((s->owner->char_type == 0) || (t->char_type == 0))
     {
       fn_80051ea0(t, (int)(s->owner));
     }

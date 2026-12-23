@@ -1,4 +1,5 @@
-/* 801dca60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dca60 */
+/* 801dca60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dca60; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 #include "match/ctx.h"
 /* Walks around a target: keeps at the distance of the animation (reach) from it, or goes to the point goal. Types and
@@ -15,8 +16,8 @@ typedef struct { char p[0xc]; Anim *anim[0x40]; } AnimTable;
 typedef struct {
     char p[0x14]; V4 pos; char p24[0x188 - 0x24];
     AnimTable *model; void *bone;
-    char p190[0x1ac - 0x190]; int animation; char p1b0[0x224 - 0x1b0]; float ground; char p228[0x233 - 0x228]; F8 x233;
-    F8 x234; char p235[0x254 - 0x235]; int kind; char p258[0x2e4 - 0x258]; V4 goal; char p2f4[0x308 - 0x2f4]; F8 x308;
+    char p190[0x1ac - 0x190]; int animation; char p1b0[0x224 - 0x1b0]; float ground; char p228[0x233 - 0x228]; F8 flags233;
+    F8 flags234; char p235[0x254 - 0x235]; int kind; char p258[0x2e4 - 0x258]; V4 goal; char p2f4[0x308 - 0x2f4]; F8 flags308;
 } Unit;
 typedef struct { char p[4]; Unit *unit; char p8[0x18 - 8]; Unit *target; char p1c[0x3a - 0x1c]; F8 x3a; } Walk;
 extern double fn_802d1ea0(double, double);
@@ -46,7 +47,7 @@ void fn_801dca60(Walk *o) {
                 p.y = e->ground;
                 copy4(&e->goal, &p);
             }
-            e->x308.a2 = 1;
+            e->flags308.a2 = 1;
             o->x3a.a1 = 1;
             o->x3a.a4 = 0;
             sub(&d, &o->unit->goal, &o->unit->pos, w);
@@ -84,7 +85,7 @@ void fn_801dca60(Walk *o) {
         off.x = 0.0f;
         off.y = 0.0f;
         off.z = 0.0f;
-        if (h->x234.a0) fn_801dcd14(o, &d, t, (V3 *)&off);
+        if (h->flags234.a0) fn_801dcd14(o, &d, t, (V3 *)&off);
         np.x = bx + off.x;
         np.y = by + off.y;
         np.z = bz + off.z;

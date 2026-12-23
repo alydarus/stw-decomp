@@ -1,4 +1,6 @@
 /* fn_801ef694 @ 801ef694  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the skeleton as in skeleton_generated.h; the character fields are named as in character_generated.h and
+   health_generated.h; the swarm slot as in 801ee68c. */
 /* GC 800214a8 reads this+0x80 and 800214b0 forwards the target to 800b4990, which reads target+6 at 800b4a44; Xbox 0x8ca90 and 0x8786d confirm the chain. */
 /* GC 8007c198/8007c1b4 read and update the seed through r3, and 8007c1d0 returns f1; Xbox 0x101dd2 calls 0x11270. */
 /* GC 801ef760..801ef770 reads z/y/x, then 801ef778..801ef780 writes x/y/z only; 800e0028 forwards r4 to 800e06e0 and 80065f54, with reads of the unset w at 800e0e20 and 80065fd8. Xbox 0x101e30..0x101e42 supplies four lanes. */

@@ -1,4 +1,7 @@
 /* FUN_801cb2bc @ 801cb2bc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra, from the public context draft); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
+   skeleton_generated.h; owner and id of the activity as in gc_types.h; the combat manager by its use in 801e3e8c
+   (message ring, frame time, modules). */
 /* Xbox pair 0x6c9e0: d = e->pos - p (0x1ad760), d2 = d.mag2() (0x1ad530), thresholds, d.normalize() (0x1ad8b0), then the XZ dot, as in the exact twin 801ca6f4. */
 /* The cell query takes the radius immediately after the position (Xbox 0x6ca8b stores it between the list and the position), as declared in 801ca6f4. */
 /* Callees declared as the binary shows (issue #14): 80127128 reads its argument at +0x24/+0x3c; 80134e9c reads r3 at +0x24/+0x5c, stores r4 at +0x5c and f1 at +0x80. */
@@ -22,7 +25,7 @@ typedef struct K { char p0[0xc0]; void *xc0; } K;
 struct E;
 struct Control { char p0[0x5c]; E *x5c; char p60[5]; F8 x65; char p66[0x80 - 0x66]; f32 x80; };
 struct State;
-typedef struct R { u8 x0; char p1[0xfc - 1]; K *xfc; char p100[4]; State *x104; Control *x108; } R;
+typedef struct R { u8 x0; char p1[0xfc - 1]; K *character; char p100[4]; State *navigator; Control *steering; } R;
 typedef struct Ai { char p0[4]; int bone_count; char p8[0x624 - 8]; s8 bone_map; char p625[0x62d - 0x625]; u8 x62d; } Ai;
 typedef struct Mx { f32 m[4][4]; } Mx;
 typedef struct E {
@@ -154,16 +157,16 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                         E *w;
                         if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
                             w = o->owner;
-                            if (r->x0 != 0 && r->xfc->xc0 == 0) {
+                            if (r->x0 != 0 && r->character->xc0 == 0) {
                                 u8 t = 0;
                                 if (sda_m7068[1] || sda_m7068[0]) t = 1;
                                 if (!t) {
-                                    fn_80134e9c(r->x108, w, 0.2f);
-                                    fn_80127128(r->x104);
+                                    fn_80134e9c(r->steering, w, 0.2f);
+                                    fn_80127128(r->navigator);
                                 }
                             }
                         } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {
-                            r->x108->x65.a6 = 1;
+                            r->steering->x65.a6 = 1;
                         }
                     }
                 }

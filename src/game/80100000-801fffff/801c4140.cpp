@@ -1,5 +1,7 @@
 /* 801c4140 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c4140; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* The owner is a Character (character_generated.h); target follows 801c9b90. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
+   the activity as in gc_types.h and 801c9b90. yaw_changed is set with every new yaw (8001001c). */
+/* held_projectile (+0x5cc): 800433fc draws the projectile it names in the character's hand; 800495f0 sets it. */
 /* The owner is a Character (character_generated.h); target follows 801c9b90. */
 //CPP
 #include "match/ctx.h"
@@ -16,7 +18,7 @@ struct A {
     char p0[0x14]; f32 pos_x; char p18[4]; f32 pos_z; char p20[0x50 - 0x20]; f32 yaw;
     char p54[0x188 - 0x54]; LE *skeleton; char p18c[0x198 - 0x18c]; f32 anim_time; char p19c[0x1ac - 0x19c]; int anim_id;
     char p1b0[0x1c4 - 0x1b0]; u8 yaw_changed; char p1c5[0x236 - 0x1c5]; B236 b236; char p237[0x310 - 0x237]; Q *stats;
-    char p314[0x5cc - 0x314]; int x5cc;
+    char p314[0x5cc - 0x314]; int held_projectile;
 };
 struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -42,7 +44,7 @@ extern "C" void fn_801c4140(O *o) {
     a = o->owner;
     if (!a->b236.b5 && !a->b236.b3) a->b236.b5 = 1;
     a = o->owner;
-    if (a->x5cc == 0 && a->anim_time >= 0.05f * (float)a->skeleton->e[a->anim_id]->release_frame) fn_800495f0(a, 0x20);
+    if (a->held_projectile == 0 && a->anim_time >= 0.05f * (float)a->skeleton->e[a->anim_id]->release_frame) fn_800495f0(a, 0x20);
     {
         T *t = o->target;
         a = o->owner;

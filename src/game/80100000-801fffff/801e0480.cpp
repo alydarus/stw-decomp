@@ -1,4 +1,7 @@
 /* 801e0480 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e0480; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the power state as in power_state.h; the battle stats as in battlestats_generated.h; the character fields
+   are named as in character_generated.h and health_generated.h; the combat manager by its use in 801e3e8c (message
+   ring, frame time, modules); the module as in 801e3e8c and 801e441c. dist2 is compared with squares (801e1840). */
 //CPP
 #include "match/ctx.h"
 

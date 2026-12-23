@@ -1,10 +1,14 @@
 /* 801e3560 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e3560; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the power state as in power_state.h; the character fields are named as in character_generated.h and
+   health_generated.h; the combat manager by its use in 801e3e8c (message ring, frame time, modules); owner, id and
+   target of the activity as in gc_types.h and 801c9b90; the clock as in 801ede30. dist2 is compared with squares
+   (801e1840). incoming is raised by 80040aac. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { char p[0x14]; u8 x14; char p15[7]; u8 rage_mode; } C;
+typedef struct { char p[0x14]; u8 filling_blocked; char p15[7]; u8 rage_mode; } C;
 typedef struct { char p[0xc0]; C *power; } B;
-typedef struct { char p[0x2c]; B *x2c; } X104;
+typedef struct { char p[0x2c]; B *target; } X104;
 typedef struct { char p[0x104]; X104 *navigator; } X548;
 typedef struct { char p[0xc0]; void *power; char pc4[0x320 - 0xc4]; float dist2; char p324[0x548 - 0x324]; X548 *combat_mgr; char p54c[0x5fd - 0x54c]; u8 incoming; } A;
 typedef struct { char p[4]; A *owner; char p8[8]; B *target; char p14[0x2c - 0x14]; float x2c; char p30[4]; float x34; char p38[4]; F8 f3c; } O;
@@ -17,7 +21,7 @@ extern void fn_801b88b0(void *, int, A *, u8 *);
 extern float fn_80206100(char *);
 extern void fn_801e37b8(O *);
 void fn_801e3560(O *o) {
-    o->target = o->owner->combat_mgr->navigator->x2c;
+    o->target = o->owner->combat_mgr->navigator->target;
     if (!o->target) return;
     if (fn_801ee234(o->owner->power)) {
         o->x34 = 0.0f;
@@ -35,7 +39,7 @@ void fn_801e3560(O *o) {
             fn_801b88b0(D_803c76ec, 0, o->owner, &tmp);
             return;
         }
-        if (o->target->power->rage_mode || o->target->power->x14) {
+        if (o->target->power->rage_mode || o->target->power->filling_blocked) {
             if (!o->f3c.a6) {
                 o->f3c.a6 = 1;
                 if (fn_80206100(&sda_m6630) < o->x2c) {

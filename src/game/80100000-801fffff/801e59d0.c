@@ -1,11 +1,12 @@
 /* 801e59d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e59d0; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F8;
 typedef struct { char p[0x14]; f32 pos_x, pos_y, pos_z; char p20[0xc4 - 0x20]; int char_type; char pc8[0x235 - 0xc8]; F8 f235; char p236[3]; F8 f239; } Pl;
 typedef struct { char p[0x14]; f32 pos_x, pos_y, pos_z; char p20[0x58 - 0x20]; f32 x58, x5c, x60; char p64[0xc4 - 0x64]; int char_type; char pc8[0x30c - 0xc8]; F8 f30c; } T;
-typedef struct { char p[0x1c]; int group; char p20[4]; f32 delay2; char p28[4]; Pl *owner; } O;
+typedef struct { char p[0x1c]; int group; char p20[4]; f32 x24; char p28[4]; Pl *owner; } O;
 typedef struct { char p[0x8ac]; int f; } E1;
 typedef struct { char p[0x408]; int f; } E2;
 typedef struct { char p[0xac]; E1 *xac; char pb0[0x11c - 0xb0]; E2 *x11c; } W;
@@ -24,7 +25,7 @@ static inline f32 dotp(T *t, Pl *p) {
 u8 fn_801e59d0(O *o, T *t, T *pl, f32 d) {
     u8 r;
     f32 k;
-    if (t->char_type == 0 && o->delay2 >= D_80360434.t) return 0;
+    if (t->char_type == 0 && o->x24 >= D_80360434.t) return 0;
     r = 0;
     k = 2.25f;
     if (o->owner->char_type == 0x1f) k = 1.0f;
@@ -36,7 +37,7 @@ u8 fn_801e59d0(O *o, T *t, T *pl, f32 d) {
         }
         if (ok) {
             if (t == pl) r = 1;
-            if (t->char_type == 0) o->delay2 = 1.5f + D_80360434.t;
+            if (t->char_type == 0) o->x24 = 1.5f + D_80360434.t;
             fn_80204340(D_803af484, 6, t);
             fn_80204340(D_803af484, 0x8c, t);
             fn_8004bd64(t, 4, o->owner, 0x14, 1);

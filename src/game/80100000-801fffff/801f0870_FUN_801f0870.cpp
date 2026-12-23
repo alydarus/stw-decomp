@@ -1,4 +1,6 @@
 /* FUN_801f0870 @ 801f0870  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
+   named as in character_generated.h and health_generated.h; the formation as in 801efe60 (formation_area.h). */
 /* GC 801e7e00 stores arr[idx] through r4 at 801e7e18; all four callers test the low byte and use the output as a record with position at +0x508. Xbox 0xdb8e0 passes the iterator and the output slot to 0xcc380 and tests AL. */
 /* Xbox 0xdb8e0 rotates the offset, assigns the sum and applies the angle. GC stores the unset fourth component of that sum at +0x514; the FPR used there has no definition in the function. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"

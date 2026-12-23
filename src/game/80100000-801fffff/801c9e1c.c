@@ -1,4 +1,7 @@
 /* 801c9e1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c9e1c; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
+   the activity as in gc_types.h and 801c9b90; the voice as in 801bb320; the sound handle as in 801bb320; the clock
+   as in 801ede30; the entity uid as in character_generated.h. yaw_changed is set with every new yaw (8001001c). */
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
@@ -9,7 +12,7 @@ typedef struct { char p0[0xc]; R *xc[1]; } E;
 typedef struct { char p0[0x14]; V3 pos; char p20[0x50 - 0x20]; float yaw; char p54[0x188 - 0x54]; E *skeleton; char p18c[0x198 - 0x18c]; float anim_time; char p19c[0x1ac - 0x19c]; int anim_id; char p1b0[0x1c4 - 0x1b0]; u8 yaw_changed; } P;
 typedef struct { char p0[6]; u16 h6; char p8[0x14 - 8]; float pos_x; float pos_y; float pos_z; } Tg;
 typedef struct { char p0[4]; P *owner; char p8[0x10 - 8]; Tg *target; u32 target_uid; int x18; int x1c; int x20; float x24; char x28[4]; int x2c; H x30; } O;
-typedef struct { float now, step, x8, scale, real; } DT;
+typedef struct { float x0, x4, x8, xc, x10; } DT;
 extern DT D_80360434;
 extern char D_803af484[];
 extern char *sda_m69c0;
@@ -65,7 +68,7 @@ void fn_801c9e1c(O *o) {
     float t;
     float delta;
     if (o->target && o->target_uid != o->target->h6) o->target = 0;
-    k = 1.5707964f * D_80360434.step;
+    k = 1.5707964f * D_80360434.x4;
     r = o->owner->skeleton->xc[o->owner->anim_id];
     if (o->target) tgt = ang(o->target, o->owner);
     else tgt = o->owner->yaw;
@@ -86,9 +89,9 @@ void fn_801c9e1c(O *o) {
             o->x2c = 3;
             break;
         }
-        o->x24 += D_80360434.step;
-        if (o->x24 > 0.333f && fn_80012ad0(&t) < 0.7853982f && FUN_801ca6f4(o->owner, 0.925f, o->real, o->x28, tgt)) {
-            if (o->x30.step == 0) {
+        o->x24 += D_80360434.x4;
+        if (o->x24 > 0.333f && fn_80012ad0(&t) < 0.7853982f && FUN_801ca6f4(o->owner, 0.925f, o->target, o->x28, tgt)) {
+            if (o->x30.range == 0) {
                 void *s = fn_802049ac(D_803af484, 0x11);
                 if (s) fn_801806ac(&o->x30, s);
             }
@@ -105,16 +108,16 @@ void fn_801c9e1c(O *o) {
         }
         break;
     case 2:
-        if (o->step->anim_time >= 0.05f * r->x33) {
+        if (o->owner->anim_time >= 0.05f * r->x33) {
             stop(o);
             o->x2c = 3;
             break;
         }
-        o->x24 += D_80360434.step;
-        if (FUN_801ca6f4(o->step, 0.9f, o->real, o->x28, tgt)) {
-            setang(o->step, k);
+        o->x24 += D_80360434.x4;
+        if (FUN_801ca6f4(o->owner, 0.9f, o->target, o->x28, tgt)) {
+            setang(o->owner, k);
         } else if (o->x24 > 0.5f) {
-            delta = wrap(tgt - o->step->yaw);
+            delta = wrap(tgt - o->owner->yaw);
             if (fn_80012ad0(&delta) > 0.7853982f) {
                 stop(o);
                 o->x24 = 0.0f;
@@ -130,8 +133,8 @@ void fn_801c9e1c(O *o) {
     case 3:
         if (o->x20 != -1) fn_8021d764(sda_m69c0 + 0x1f8, &o->x20);
     case 4:
-        setang(o->step, k);
-        if (o->x30.step && valid(&o->x30)) fn_8018109c(&o->x30);
+        setang(o->owner, k);
+        if (o->x30.range && valid(&o->x30)) fn_8018109c(&o->x30);
         break;
     }
 }

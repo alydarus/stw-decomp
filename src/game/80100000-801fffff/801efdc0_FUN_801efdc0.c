@@ -16,9 +16,9 @@ void fn_801efdc0(Formation *formation, AIChar *c) {
         }
     } else {
         c->post_set = 0;
-        formation->x10 = 0;
+        formation->next_place = 0;
         formation->xc = 0;
-        formation->x14 = 0;
+        formation->arranged = 0;
     }
     fn_801e7d64();
 }

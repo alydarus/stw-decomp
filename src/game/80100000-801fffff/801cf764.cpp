@@ -1,4 +1,5 @@
 /* 801cf764 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func check__1AFP1BUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,5 @@
 /* 801f15a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f15a0; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the camera orbit as in 801f3bb0. */
 #include "match/ctx.h"
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];

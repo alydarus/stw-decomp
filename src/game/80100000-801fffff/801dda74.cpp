@@ -1,4 +1,5 @@
-/* 801dda74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dda74 */
+/* 801dda74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dda74; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -63,7 +64,7 @@ struct Skeleton {
     char p10c[0x624 - 0x10c];
     u8 slot[0x24];
 };
-struct Unit { char p0[0x1d]; u8 x1d; };
+struct Unit { char p0[0x1d]; u8 guard; };
 struct Fighter {
     char p0[0x14];
     float x, y, z;
@@ -78,13 +79,13 @@ struct Fighter {
     char p190[0x1ac - 0x190];
     int motion;
     char p1b0[0x234 - 0x1b0];
-    Bits x234;
+    Bits flags234;
     char p235[0x588 - 0x235];
     Fighter **near;
     char p58c[0x598 - 0x58c];
     int nearCount;
     char p59c[0x5d0 - 0x59c];
-    Bits x5d0;
+    Bits flags5d0;
     char p5d1[0x5f4 - 0x5d1];
     int weapon;
 };
@@ -173,13 +174,13 @@ int fn_801dda74(Swing *s) {
         int result;
         if (other == 0) break;
         if (fn_80023f6c(&s->struck, other)) continue;
-        if (other->x234.b1) continue;
+        if (other->flags234.b1) continue;
         drop = s->owner->y - other->y;
         if (fn_80012ad0(&drop) > 1.5f) continue;
         if (s->struck.count >= 5) continue;
         if (!fn_80048a60(other, &from, &facing, reach)) continue;
         fn_80023fa4(&s->struck, other);
-        if (other->x5d0.b2 || (other->unit != 0 && other->x5d0.b1 && other->unit->x1d != 0)) {
+        if (other->flags5d0.b2 || (other->unit != 0 && other->flags5d0.b1 && other->unit->guard != 0)) {
             fn_801dded4(s, other);
             result = 0;
         } else {

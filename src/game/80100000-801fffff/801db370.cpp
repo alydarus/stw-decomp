@@ -1,4 +1,5 @@
-/* 801db370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10Reaction2bFP7SoldierP3HitPC5Placeiii */
+/* 801db370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10Reaction2bFP7SoldierP3HitPC5Placeiii; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -60,9 +61,9 @@ struct Soldier {
     char pc8[0xe0 - 0xc8];
     Anim anim;
     char p1b4[0x235 - 0x1b4];
-    Bits x235;
+    Bits flags235;
     char p236[0x30c - 0x236];
-    Bits x30c;
+    Bits state30c;
     char p30d[3];
     Stats *stats;
     char p314[0x548 - 0x314];
@@ -93,9 +94,9 @@ struct Reaction2b : Reaction {
     Reaction2b(Soldier *o, Hit *hit, const Place *place, int motion, int, int);
 };
 Reaction2b::Reaction2b(Soldier *o, Hit *hit, const Place *place, int motion, int, int) : Reaction(o, 0x2b, hit, place) {
-    o->x30c.b1 = 1;
+    o->state30c.b1 = 1;
     u8 turned = 0;
-    o->x235.b5 = 0;
+    o->flags235.b5 = 0;
     x70 = 0.0f;
     int clip = motion;
     if (o->team == 0) clip = Pick(motion, &turned);

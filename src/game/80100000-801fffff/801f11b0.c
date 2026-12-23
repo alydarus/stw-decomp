@@ -1,4 +1,5 @@
 /* 801f11b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f11b0; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the camera orbit as in 801f3bb0. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p0[0x8]; float x8; float xc; float x10; float x14; float x18; float x1c; float x20; float x24; } CamS;

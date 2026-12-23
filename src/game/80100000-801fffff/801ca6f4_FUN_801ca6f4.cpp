@@ -9,6 +9,8 @@
    The hit result spans 0x20 bytes. Both fn_8005f108 and its callee fn_80085eb8 access the final word at +0x1c.
    ORIGINAL READS UNSET VALUE: constructing xyz and copying four lanes stores the unset w in p and d.
    The predicate combines a team mask and three further conditions. Its labels preserve the retail block order. */
+/* Names: the skeleton as in skeleton_generated.h; the character fields are named as in character_generated.h and
+   health_generated.h. */
 #include "include/game/inl_shared.h"
 
 

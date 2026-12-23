@@ -1,4 +1,5 @@
 /* __ct__1DFP5OwnerP2Pp @ 801eca54  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 /* v.w is uninitialised in the original: 0x801ecbb4 stores f3 to x2c.w (0x38(r30)) without a prior write to f3 in this constructor. */
 #include "match/ctx.h"

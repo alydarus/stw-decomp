@@ -6,6 +6,7 @@
  * The vector methods are Xbox 0x1ad160 (set) and 0x1ada20 (turn about y, inline here with cos and sin of the
  * float angle). The window test is an inline returning bool, as the materialised 0/1 tests show; arguments keep
  * the catalogue order (object, dx, dz, flag). */
+/* Names: the formation as in 801efe60 (formation_area.h). */
 #include "match/ctx.h"
 
 extern "C" {

@@ -1,4 +1,6 @@
 /* fn_801e8e50 @ 801e8e50  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the Ladon manager as in
+   801e93f8. */
 /* Xbox pair 0xf20d0: after the base test (0x115980, GC 80066998) and unless flag 0x80 of +0x34 is set: flag 0x04 of +0x34 */
 /* = (sda_m7708 +0x254 == 0xbb), copied to bit 0x40 of D_80448bc0 +0x753 (Xbox 0xf2128 writes bit 9 of the halfword at 0x2d2eaa); */
 /* 801e84cc (Xbox 0xf1d80); flag 0x08 = !(bits 0x40 and 0x20 of sda_m7708 +0x352), the getter's byte materialised first (Xbox */

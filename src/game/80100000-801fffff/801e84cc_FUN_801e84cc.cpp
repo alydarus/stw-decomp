@@ -1,4 +1,5 @@
 /* FUN_801e84cc @ 801e84cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the clock as in 801ede30; the Ladon manager as in 801e93f8. */
 /* Xbox partner 0xf1d80: the player position is copied to a local first (4 dwords, pos plus its 4th lane), then
    d = target pos - that copy (V4 operator- by value, 0x1ad760) and its length; ok is a byte on the Xbox (shr 6 / not / and 1),
    here a bool: assigned from (b6 == 0) and from b6 && !b3, which gives the DOL's unmasked word stores and its low-byte tests.

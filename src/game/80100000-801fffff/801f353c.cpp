@@ -1,4 +1,5 @@
 /* 801f353c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn__1OFfPvUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the camera orbit as in 801f3bb0. */
 //CPP
 #include "match/ctx.h"
 

@@ -1,10 +1,12 @@
 /* 801eb17c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eb17c; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;
 typedef struct P {
     char p0[0x34];
-    f32 x34, x38, x3c, x40;
+    f32 grav_x, grav_y, grav_z, x40;
     char p44[0xe0 - 0x44];
     char anim[0x194 - 0xe0];
     int anim_frame;
@@ -44,9 +46,9 @@ static inline void _blk0(O * o) {
 void fn_801eb17c(O *o, f32 v) {
     P *p = o->owner;
     if (p->anim_id == 0x80) {
-        p->x34 = sda2_m4978;
-        p->x38 = sda2_m4978;
-        p->x3c = sda2_m4978;
+        p->grav_x = sda2_m4978;
+        p->grav_y = sda2_m4978;
+        p->grav_z = sda2_m4978;
         p->x40 = v;
         o->owner->g233 = 1;
         o->owner->h233 = 0;

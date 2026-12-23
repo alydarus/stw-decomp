@@ -1,4 +1,5 @@
 /* 801ea860 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ea860; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: owner and id of the activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -56,7 +57,7 @@ struct Actor {
     char p0[0x14];
     V4 pos;
     V4 vel;
-    V4 accel;
+    V4 grav;
     char p44[0x233 - 0x44];
     F8 f233;
 };
@@ -92,7 +93,7 @@ extern "C" void fn_801ea860(O *o, int kind, const V4 *target, void *look, f32 un
     o->id = kind;
     o->x10 = look;
     o->x14 = 0.0f;
-    o->owner->accel = V4(0.0f, 0.0f, 0.0f);
+    o->owner->grav = V4(0.0f, 0.0f, 0.0f);
     V4 vel(0.0f, 0.0f, 0.0f);
     o->owner->f233.a6 = 0;
     o->owner->f233.a7 = 0;

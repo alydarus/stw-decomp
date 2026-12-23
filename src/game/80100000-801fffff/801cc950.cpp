@@ -1,4 +1,7 @@
 /* 801cc950 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3OwnP1QUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the entity uid as in character_generated.h; the character fields are named as in character_generated.h and
+   health_generated.h; owner and id of the activity as in gc_types.h; owner, id and target of the activity as in
+   gc_types.h and 801c9b90. */
 //CPP
 #include "match/ctx.h"
 

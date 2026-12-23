@@ -7,6 +7,7 @@
  * positions; the table test is inline there too, indexing with the zero-extended byte (movzx). On the GC the index is
  * masked after the load (rlwinm 2,22,29) and the shift count is used as loaded, which is what passing the two signed
  * bytes to u8 parameters gives; a u8 field indexes with slwi (1 of 58 words off). */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 
 struct V3 {

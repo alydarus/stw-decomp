@@ -12,6 +12,7 @@
      dz in f2 (801e4514, 801e451c); computed in the caller, or x, y, z, they land in f3/f1 or f5/f1.
    - .sdata2 (checked by hand): 1e30f r2-0x4a68, 0.75f r2-0x4a64, 0.1f r2-0x4ab0, 0.5f r2-0x4a9c.
    80177f3c installs the entity base and 80177f74 the pickup vtable 8032e05c. 8017af88 and 8017afdc tag integer handles; 8017b100 resolves the two tags. */
+/* Names: the power state as in power_state.h. */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 

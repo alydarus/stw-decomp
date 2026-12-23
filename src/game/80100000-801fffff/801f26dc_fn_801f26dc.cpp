@@ -6,6 +6,7 @@
  * (0x801f277c): `pos = V4(x, y, z)` copies the 3-argument temporary's unset w. The scaled direction is built in a
  * named V3 through a pointer: its three stores to the stack (0x801f275c..0x801f2778) are never read back.
  * The sums are computed z, y, x before the assignment (x, y, z order gives 5 REG). */
+/* Names: the camera orbit as in 801f3bb0. */
 #include "match/ctx.h"
 struct V3 {
     f32 x, y, z;

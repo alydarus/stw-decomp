@@ -4,6 +4,7 @@
    when a->x164 < b->x174, else each from its own margin test; a flagged a not yet marked (0x56d & 0x40) gets
    0x56c bits 0x04/0x08 and 0x56d bit 0x40 and the result 1; b likewise with 0x04/0x10 and 0x80.
    Constant checked in .sdata2: 0.05f (r2-0x4c78). */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 typedef unsigned char u8;
 typedef float f32;
 typedef struct B8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } B8;

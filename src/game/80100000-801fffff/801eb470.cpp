@@ -1,4 +1,6 @@
 /* 801eb470 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eb470; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
+   the activity as in gc_types.h and 801c9b90. yaw_changed is set with every new yaw (8001001c). */
 //CPP
 #include "match/ctx.h"
 
@@ -63,7 +65,7 @@ struct O {
     }
 };
 struct S {
-    F8 f0; char p1[3]; O *owner; char p8[8]; T *target; f32 target_uid; char p18[4]; f32 x1c; f32 x20; f32 x24; F8 f28;
+    F8 f0; char p1[3]; O *owner; char p8[8]; T *target; f32 time; char p18[4]; f32 x1c; f32 x20; f32 x24; F8 f28;
 };
 struct D { char p[0x28]; f32 x28; };
 extern "C" {
@@ -120,10 +122,10 @@ extern "C" void fn_801eb470(S *s) {
     if (s->f28.b2) {
         return;
     }
-    s->target_uid = s->target_uid + D_80360434[1];
-    near = s->target_uid >= D_803cc81c.x28;
-    fn_8018af80(&D_803cc81c, &a, &s->target_uid);
-    fn_801ed3c0(&D_803cc81c, &b, &s->target_uid);
+    s->time = s->time + D_80360434[1];
+    near = s->time >= D_803cc81c.x28;
+    fn_8018af80(&D_803cc81c, &a, &s->time);
+    fn_801ed3c0(&D_803cc81c, &b, &s->time);
     pitch = 0.0f;
     yaw = s->owner->yaw;
     if (s->target != 0 && (s->f28.b0 || (near && s->f28.b1))) {
@@ -166,7 +168,7 @@ extern "C" void fn_801eb470(S *s) {
         s->x1c = wrap(s->x1c + dp, 6.2831855f);
     }
     if (!near) {
-        fn_801ed2c8(&D_803cc81c, &c, &s->target_uid);
+        fn_801ed2c8(&D_803cc81c, &c, &s->time);
     }
     {
         static f32 up = 30.0f;

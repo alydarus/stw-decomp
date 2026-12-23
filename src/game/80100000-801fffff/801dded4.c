@@ -1,4 +1,8 @@
 /* 801dded4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dded4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: owner and id of the activity as in gc_types.h; the character fields are named as in character_generated.h
+   and health_generated.h; the combat manager by its use in 801e3e8c (message ring, frame time, modules); the
+   character fields are named as in character_generated.h and health_generated.h; the character fields are named as
+   in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -12,8 +16,8 @@ typedef struct S { void *x0; f32 x4; u8 x8; u8 x9; char pa[2]; int xc; int x10; 
 typedef struct Q { S s[10]; u32 xc8; char pcc[0xd5 - 0xcc]; u8 xd5; s8 xd6; char pd7; } Q;
 typedef struct L { u8 x0; char p1[7]; Q q; } L;
 typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3; } BF;
-typedef struct E { char p0[0x232]; u8 x232; char p233[0x548 - 0x233]; L *x548; char p54c[0xea0 - 0x54c]; } E;
-typedef struct G { char p0[8]; E *x8; char pc[0x4aa - 0xc]; u16 x4aa; } G;
+typedef struct E { char p0[0x232]; u8 alliance_group; char p233[0x548 - 0x233]; L *combat_mgr; char p54c[0xea0 - 0x54c]; } E;
+typedef struct G { char p0[8]; E *character; char pc[0x4aa - 0xc]; u16 x4aa; } G;
 typedef struct O { char p0[4]; E *owner; char p8[8]; u32 x10; f32 x14; } O;
 extern G D_80358f58;
 extern u32 D_8038ca98[];
@@ -65,19 +69,19 @@ static inline S *qalloc(Q *q, int k) {
     fn_8007bb7c();
     return 0;
 }
-typedef struct W { char p0[0xc0]; int xc0; char pc4[0x5d0 - 0xc4]; BF x5d0; } W;
+typedef struct W { char p0[0xc0]; int power; char pc4[0x5d0 - 0xc4]; BF flags5d0; } W;
 typedef struct QQ {
     char p0[0x14];
     char x14[0xc0 - 0x14];
-    int xc0;
-    int xc4;
+    int power;
+    int char_type;
     char pc8[0x234 - 0xc8];
-    BF x234;
+    BF flags234;
     char p235[0x24c - 0x235];
-    BF x24c;
-    BF x24d;
+    BF activity;
+    BF activity_flags2;
     char p24e[0x548 - 0x24e];
-    L *x548;
+    L *combat_mgr;
 } QQ;
 typedef struct OO { char p0[4]; W *x4; } OO;
 extern void *sda_m62a8;
@@ -92,25 +96,25 @@ extern void fn_8015a14c(int, char *, int);
 extern void fn_8020100c(char *, QQ *, W *);
 void fn_801dded4(OO *o, QQ *q) {
     L *l;
-    BF *b = &q->x24c;
-    o->x4->x5d0.b3 = 0;
-    q->x24c.b1 = 1;
-    q->x24c.b4 = 1;
-    q->x24d.b3 = 1;
-    if (!q->x234.b0) fn_80020b5c(b, o->x4, 3, 4, 0);
+    BF *b = &q->activity;
+    o->x4->flags5d0.b3 = 0;
+    q->activity.b1 = 1;
+    q->activity.b4 = 1;
+    q->activity_flags2.b3 = 1;
+    if (!q->flags234.b0) fn_80020b5c(b, o->x4, 3, 4, 0);
     else fn_80020d5c(b, o->x4, 4, 0);
-    fn_801edaac(q->xc0, 0x19);
-    fn_801edaac(o->x4->xc0, 100);
-    if (q->xc4 == 0x34) {
+    fn_801edaac(q->power, 0x19);
+    fn_801edaac(o->x4->power, 100);
+    if (q->char_type == 0x34) {
         if (sda_m62a8) {
             fn_80204340(D_803af484, 0x8e, q);
             fn_802585cc(sda_m62a8, 0x28);
         }
-    } else if (q->xc4 != 0x1f && q->xc4 != 0x11) {
+    } else if (q->char_type != 0x1f && q->char_type != 0x11) {
         fn_8015a14c(0x41, q->x14, 0);
         fn_8020100c(D_803d6c24, q, o->x4);
     }
-    l = q->x548;
+    l = q->combat_mgr;
     if (l && l->x0) {
         char *m = (char *)l;
         struct Ring *r_;

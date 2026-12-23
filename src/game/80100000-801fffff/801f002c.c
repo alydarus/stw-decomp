@@ -1,4 +1,6 @@
 /* 801f002c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f002c; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the formation as in 801efe60 (formation_area.h). */
+/* A formation is a grid of places: see formation_area.h. */
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;
@@ -41,7 +43,7 @@ typedef struct O {
     f32 reach_a, reach_b;
     char p30[0xc];
     V4 a, b, c;
-    u32 steps, x70, x74;
+    u32 steps, ranks, per_rank;
 } O;
 extern void fn_801f02d4(O *, f32, f32, u8 *);
 extern f32 sda2_m4840;
@@ -76,16 +78,16 @@ void fn_801f002c(O *o, f32 s) {
     if (flag) {
         nz = kk * dz / k;
         nx = kk * dx / k;
-        o->x74 = nz + 1;
-        o->x70 = nx + 1;
+        o->per_rank = nz + 1;
+        o->ranks = nx + 1;
     } else {
         nx = kk * dx / k;
         nz = kk * dz / k;
-        o->x74 = nx + 1;
-        o->x70 = nz + 1;
+        o->per_rank = nx + 1;
+        o->ranks = nz + 1;
     }
-    if (o->x74 > 3 && !(o->x74 & 1)) {
-        o->x74 = o->x74 - 1;
+    if (o->per_rank > 3 && !(o->per_rank & 1)) {
+        o->per_rank = o->per_rank - 1;
     }
-    o->steps = o->x70 * o->x74;
+    o->steps = o->ranks * o->per_rank;
 }

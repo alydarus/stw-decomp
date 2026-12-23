@@ -1,4 +1,7 @@
 /* 801f0b34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f0b34; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
+   named as in character_generated.h and health_generated.h; the formation as in 801efe60 (formation_area.h). */
+/* A formation is a grid of places: see formation_area.h. P is the member character with its post at +0x504 (ai_character.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -6,7 +9,7 @@ typedef struct V4 { float x, y, z, w; } V4;
 typedef struct P {
     char pad0[0x2d8];
     int walker;
-    int x2dc;
+    int walker_state;
     char pad1[0x504 - 0x2e0];
     u8 post_set;
     char pad2[3];
@@ -15,19 +18,19 @@ typedef struct P {
 } P;
 typedef struct O {
     char pad0[0x10];
-    u32 x10;
+    u32 next_place;
     char pad1[4];
-    float center, x1c, x20;
+    float center_x, center_y, center_z;
     char pad2[0x30 - 0x24];
     float heading;
     char pad3[0x3c - 0x34];
-    float offset, x40, x44;
+    float offset_x, offset_y, offset_z;
     char pad4[0x4c - 0x48];
-    float drift, x50, x54;
+    float drift_x, drift_y, drift_z;
     char pad5[0x5c - 0x58];
-    float x5c, x60, x64;
+    float rank_step_x, rank_step_y, rank_step_z;
     char pad6[0x74 - 0x68];
-    u32 x74;
+    u32 per_rank;
     char pad7[0x80 - 0x78];
     int aim_mode;
 } O;
@@ -38,7 +41,7 @@ int fn_801f0b34(O *o) {
     u8 done = 0;
     float w;
     while (!done) {
-        u32 n = o->x10;
+        u32 n = o->next_place;
         P *p;
         u32 q, r;
         float fq, x, y, z, ax, ay, az, h;
@@ -46,24 +49,24 @@ int fn_801f0b34(O *o) {
             done = 1;
             continue;
         }
-        q = n / o->x74;
-        r = n - q * o->x74;
+        q = n / o->per_rank;
+        r = n - q * o->per_rank;
         {
             float mx, my, mz;
             P *e;
-            x = o->center + o->offset;
-            y = o->x1c + o->x40;
-            z = o->x20 + o->x44;
+            x = o->center_x + o->offset_x;
+            y = o->center_y + o->offset_y;
+            z = o->center_z + o->offset_z;
             fq = (float)q;
-            mx = o->x5c * fq;
-            my = o->x60 * fq;
-            mz = o->x64 * fq;
+            mx = o->rank_step_x * fq;
+            my = o->rank_step_y * fq;
+            mz = o->rank_step_z * fq;
             x = x + mx;
             y = y + my;
             z = z + mz;
-            ax = o->drift;
-            ay = o->x50;
-            az = o->x54;
+            ax = o->drift_x;
+            ay = o->drift_y;
+            az = o->drift_z;
             if ((r & 1) == 1) {
                 ax *= sda_m7ce8;
                 ay *= sda_m7ce8;
@@ -87,10 +90,10 @@ int fn_801f0b34(O *o) {
             P *e = p;
             switch (o->aim_mode) {
             case 0:
-                e->post_yaw = fn_802d1ea0(e->pos.x - o->center, e->pos.z - o->x20);
+                e->post_yaw = fn_802d1ea0(e->pos.x - o->center_x, e->pos.z - o->center_z);
                 break;
             case 3:
-                e->post_yaw = fn_802d1ea0(o->center - e->pos.x, o->x20 - e->pos.z);
+                e->post_yaw = fn_802d1ea0(o->center_x - e->pos.x, o->center_z - e->pos.z);
                 break;
             case 1:
             case 2:
@@ -101,7 +104,7 @@ int fn_801f0b34(O *o) {
         {
             P *e = p;
             e->walker = 0xd3;
-            e->x2dc = 0;
+            e->walker_state = 0;
         }
     }
     return 1;

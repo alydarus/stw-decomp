@@ -1,4 +1,6 @@
 /* __ct__17Activity_801da3a0FP9Characterii @ 801da3a0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_801da3a0FP9Characterii; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 /* Constructor of the activity that 80021730 builds in the slot of a character; the class name keeps the address. */
 //CPP
 #include "match/ctx.h"

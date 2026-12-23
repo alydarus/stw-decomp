@@ -18,7 +18,7 @@ typedef struct
   T *skeleton;
   M44 *bone_matrices;
   char p190[0x5cc - 0x190];
-  int x5cc;
+  int held_projectile;
 } Q;
 typedef struct 
 {
@@ -49,7 +49,7 @@ void fn_801b7344(O *o, Q *q)
 {
   if (o->used >= o->count)
     return;
-  if (q->x5cc & 0x55) {
+  if (q->held_projectile & 0x55) {
     M44 *m = getm(q, 0xc);
     {
       M44 *d = &o->sprites[o->used].m;

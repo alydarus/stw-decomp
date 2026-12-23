@@ -1,4 +1,6 @@
-/* 801c2de4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c2de4 */
+/* 801c2de4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c2de4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
+   skeleton_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -72,10 +74,10 @@ typedef struct
 typedef struct 
 {
   char p0[4];
-  int x4;
+  int bone_count;
   char p8[4];
-  Ent *xc[0x186];
-  u8 x624[0x24];
+  Ent *anim_data[0x186];
+  u8 bone_map[0x24];
 } Skel;
 typedef struct 
 {
@@ -84,19 +86,19 @@ typedef struct
 typedef struct 
 {
   char p0[0x50];
-  f32 x50;
+  f32 yaw;
   char p54[0x188 - 0x54];
-  Skel *x188;
-  Mtx *x18c;
+  Skel *skeleton;
+  Mtx *bone_matrices;
   char p190[0x1ac - 0x190];
-  int x1ac;
+  int anim_id;
   char p1b0[0x5f4 - 0x1b0];
-  int x5f4;
+  int weapon_kind;
 } Own;
 typedef struct 
 {
   int x0;
-  Own *x4;
+  Own *owner;
   u16 x8;
   u16 xa;
   f32 xc;
@@ -104,7 +106,7 @@ typedef struct
   f32 x14;
   u8 x18;
   char p19[0x2c - 0x19];
-  Mesh *x2c[0x50];
+  Mesh *particles[0x50];
   P p[0x50];
   char pb6c[0xba0 - 0xb6c];
   int xba0;
@@ -187,7 +189,7 @@ inline static int Round(f32 t)
 }
 inline static Mtx *GetBone(Own *o, int b)
 {
-  Skel *k = o->x188;
+  Skel *k = o->skeleton;
   int m = D_80351b98[b];
   u8 i;
   s8 j;
@@ -196,10 +198,10 @@ inline static Mtx *GetBone(Own *o, int b)
   j = m;
   i = j;
   if (j < 0x23)
-    i = k->x624[j];
-  if (i >= k->x4)
-    i = k->x624[0];
-  return &o->x18c[i];
+    i = k->bone_map[j];
+  if (i >= k->bone_count)
+    i = k->bone_map[0];
+  return &o->bone_matrices[i];
 }
 static inline P *parts(Obj *o) { return o->p; }
 static inline void moveBy(Vtx *v, f32 x, f32 y, f32 z) { v->x += x; v->y += y; v->z += z; }
@@ -272,7 +274,7 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
   Own *own;
   for (i = 0; i < 0x50 && left != 0; i++)
   {
-    m = o->x2c[i];
+    m = o->particles[i];
     v = &m->b->v[m->idx];
     if (v->c != -1)
     {
@@ -296,8 +298,8 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
   }
   if (o->x18 == 0)
   {
-    own = o->x4;
-    Ent *e = own->x188->xc[own->x1ac];
+    own = o->owner;
+    Ent *e = own->skeleton->anim_data[own->anim_id];
     int bone;
     V3 cur;
     V3 step;
@@ -309,9 +311,9 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
     else
       bone = e->x3c;
     if (bone == 0x3c)
-      fn_8005ab0c(&own->x5f4, &pos[0], GetBone(own, own->x5f4));
+      fn_8005ab0c(&own->weapon_kind, &pos[0], GetBone(own, own->weapon_kind));
     else
-      fn_8005ab3c(&own->x5f4, bone, &pos[0], GetBone(own, bone));
+      fn_8005ab3c(&own->weapon_kind, bone, &pos[0], GetBone(own, bone));
     cnt = 1;
     V3 start;
     start.x = pos[0].x;
@@ -321,7 +323,7 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
     if (o->x0 != -1)
     {
       /* fill the gap since the last spawn with particles every k units */
-      Mesh *m = o->x2c[o->x0];
+      Mesh *m = o->particles[o->x0];
       Vtx *v = at(m->b, m->idx);
       V4 *dp = &d, *np = &n;
       V4 dl(cur.x - v->x, cur.y - v->y, cur.z - v->z);
@@ -338,7 +340,7 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
     for (j = 0; j < cnt; j++)
     {
       u32 r = fn_80206140(&sda13_m6630, 0, 0xff);    /* bit 1: larger flash */
-      m = o->x2c[o->xba4];
+      m = o->particles[o->xba4];
       u32 flg;
       f32 fade;
       f32 ang;
@@ -369,7 +371,7 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
       fade = -(f32) c[3] / (f32) (life >> 1);
       q0 = parts(o) + o->xba4;
       V4 dir(0.0f, fn_80206100(&sda13_m6630), o->xc);
-      base = own->x50;
+      base = own->yaw;
       ang = Wrap(base + (0.18849556f * fn_80206100(&sda13_m6630) + -0.09424778f));
       V3 vel = rotY(dir, ang);
       q = parts(o) + o->xba4;

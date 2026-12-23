@@ -1,4 +1,7 @@
 /* 801cebe0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cebe0; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
+   named as in character_generated.h and health_generated.h. near_targets is the list of 801e5bd8. */
+/* near_targets (+0x570) is the list 801e5bd8 names; 801e3560 and others walk it. */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -13,7 +16,7 @@ typedef struct P {
     char p0[0x232];
     u8 alliance_group;
     char p233[0x570 - 0x233];
-    A **x570;
+    A **near_targets;
     char p574[0x580 - 0x574];
     int hurt_timer;
 } P;
@@ -67,7 +70,7 @@ void fn_801cebe0(A *o) {
             clr(c, 0);
             for (i = 0; i < sda_m7708->hurt_timer; i++) {
                 A *x;
-                x = sda_m7708->x570[i];
+                x = sda_m7708->near_targets[i];
                 if (x != o) c[D_803caaec[x->char_type]] = x;
             }
             act(o, pick(c));

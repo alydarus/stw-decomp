@@ -1,4 +1,6 @@
 /* 801e66ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e66ec; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the combat manager by
+   its use in 801e3e8c (message ring, frame time, modules); the power state as in power_state.h. */
 //CPP
 #include "match/ctx.h"
 

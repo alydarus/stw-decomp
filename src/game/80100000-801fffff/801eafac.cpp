@@ -1,4 +1,6 @@
 /* 801eafac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eafac; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -19,7 +21,7 @@ struct V4 {
 struct A {
     char p0[0x24];
     V4 pos;
-    V4 x34;
+    V4 grav;
     char p44[0xe0 - 0x44];
     char anim[0x194 - 0xe0];
     int anim_frame;
@@ -75,7 +77,7 @@ extern "C" void fn_801eafac(O *o) {
         V4 p = o->owner->pos;
         p.y = s;
         o->owner->pos = p;
-        o->owner->x34 = V4(0.0f, -30.0f, 0.0f);
+        o->owner->grav = V4(0.0f, -30.0f, 0.0f);
         o->owner->f233.a6 = 0;
         o->owner->f233.a7 = 1;
         o->x1c = 0.0f;

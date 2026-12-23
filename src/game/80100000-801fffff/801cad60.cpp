@@ -1,4 +1,7 @@
 /* 801cad60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cad60; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
+   skeleton_generated.h; owner, id and target of the activity as in gc_types.h and 801c9b90; the combat manager by
+   its use in 801e3e8c (message ring, frame time, modules). */
 //CPP
 #include "match/ctx.h"
 
@@ -19,12 +22,12 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     f32 len2() const { return x * x + y * y + z * z; }
 };
-struct N { char p[0xc]; f32 xc; char p10[0xc]; f32 x1c; char p20[0xc]; f32 x2c; char p30[0x10]; };
+struct N { char p[0xc]; f32 x; char p10[0xc]; f32 y; char p20[0xc]; f32 z; char p30[0x10]; };
 struct Y { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map; char p625[8]; u8 x62d; };
 struct B65 { u8 a : 6, f : 1, g : 1; };
 struct S108 { char p[0x65]; B65 x65; };
 struct S { char p[0xc0]; void *xc0; };
-struct C { u8 x0; char p1[0xfc - 1]; S *xfc; char p100[4]; void *x104; S108 *x108; };
+struct C { u8 x0; char p1[0xfc - 1]; S *character; char p100[4]; void *navigator; S108 *steering; };
 struct F233 { u8 a : 1, f : 1, r : 6; };
 struct E {
     char p0[0x14]; f32 x, y, z; char p20[0x50 - 0x20]; f32 yaw; char p54[0x100 - 0x54]; E *x100; char p104[0x188 - 0x104];
@@ -90,9 +93,9 @@ static inline f32 Cosf(f32 a) { return (f32)sin(a); }
 static inline V4 RotV(const V4 &v, f32 a) { f32 s = Sinf(a); f32 c = Cosf(a); return V4(v.x * s + v.z * c, v.y, v.x * -c + v.z * s); }
 static inline void Muzzle(E *me, V4 &p) {
     N *n = curn(me);
-    p.x = n->xc;
-    p.y = n->x1c;
-    p.z = n->x2c;
+    p.x = n->x;
+    p.y = n->y;
+    p.z = n->z;
     static f32 off = -0.25f;
     V4 o1(0.0f, 0.0f, off);
     V4 o2 = RotV(o1, me->yaw);
@@ -140,16 +143,16 @@ void fn_801cad60(O *o) {
                         f32 dot = v.x * d.x + v.z * d.z;
                         if (cc && !hostile(e->team, o->owner->Team())) {
                             if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
-                                if (cc->x0 && cc->xfc->xc0 == 0) {
+                                if (cc->x0 && cc->character->xc0 == 0) {
                                     u8 b = 0;
                                     if (sda_m7068[1] || sda_m7068[0]) b = 1;
                                     if (!b) {
-                                        fn_80134e9c(cc->x108, o->owner, 0.2f);
-                                        fn_80127128(cc->x104);
+                                        fn_80134e9c(cc->steering, o->owner, 0.2f);
+                                        fn_80127128(cc->navigator);
                                     }
                                 }
                             } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {
-                                cc->x108->x65.f = 1;
+                                cc->steering->x65.f = 1;
                             }
                         }
                     }

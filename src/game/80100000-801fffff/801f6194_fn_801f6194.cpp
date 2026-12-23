@@ -12,6 +12,7 @@
  * r2-0x46e8 = 0.0f.
  * Grey area: the stored word is reached through a reference formed before the second slot-61 call: the DOL loads
  * +0x30 at 801f6220, before the bctrl at 801f6230 (a plain assignment loads it after the call). */
+/* Names: the clock as in 801ede30. */
 /* Review (GPT-6.2 Astra): 800c8edc/8f38 traverse 26 records with stride 0x68, testing the key at +0x10 and writing +8. 80066588 reads entity+0x12. */
 //CPP
 #include "match/ctx.h"

@@ -1,14 +1,16 @@
 /* 801c7938 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c7938; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h; the skeleton as in skeleton_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef short s16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0xc]; float xc; char p10[0xc]; float x1c; char p20[0xc]; float x2c; char p30[0x40 - 0x30]; } M;
+typedef struct { char p[0xc]; float x; char p10[0xc]; float y; char p20[0xc]; float z; char p30[0x40 - 0x30]; } M;
 struct C0 { char p[0x1a]; s16 h1a; };
 struct L { char p[4]; int bone_count; char p8[0x624 - 8]; u8 b624; char p625[3]; u8 b628; };
 struct Ent { char p[0xc0]; struct C0 *power; char pc4[0x188 - 0xc4]; struct L *skeleton; M *bone_matrices; char p190[0x352 - 0x190]; struct F8 f352; };
-struct O { int x0; struct Ent *owner; int id; char *vt; int x10; };
+struct O { int x0; struct Ent *owner; int id; char *vt; int anim_slot; };
 extern char D_8032ff14[];
 extern M D_803ca968;
 extern char D_8035b330[];
@@ -33,8 +35,8 @@ struct O *fn_801c7938(struct O *p) {
         e = p->owner;
         if (e->power->h1a != 0) {
             M *m = getM(e);
-            set4(&t, m->xc, m->x1c, m->x2c, w);
-            fn_8006a8f0(D_8035b330, p->owner, &t, 7, 10, p->x10, 1, 0, 0);
+            set4(&t, m->x, m->y, m->z, w);
+            fn_8006a8f0(D_8035b330, p->owner, &t, 7, 10, p->anim_slot, 1, 0, 0);
             fn_801eda98(p->owner->power, 0);
         }
         p->owner->f352.a1 = 1;

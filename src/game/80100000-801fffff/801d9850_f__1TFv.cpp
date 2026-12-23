@@ -4,6 +4,7 @@
  * (vtable +0x120) of the object's +0x53c member, or, with no pending item, fn_800440ec with the object's own +0x554.
  * Grey decision: the second flag test goes through a const reader. Evidence: the DOL loads +0x233 for each bit test
  * (0x801d9870, 0x801d987c) with no store in between; a plain bit-field read reuses the first load. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
 

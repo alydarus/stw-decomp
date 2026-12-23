@@ -1,4 +1,6 @@
 /* 801c90f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c90f8; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -206,23 +208,23 @@ struct Z {
     virtual void v81(X *);
 };
 struct P { char p[0x450]; char path[0xf4]; Z *order_next; };
-struct O { int x0; P *owner; char p8[0x10 - 8]; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *x2c; int x30; };
+struct O { int x0; P *owner; char p8[0x10 - 8]; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *target; int state; };
 extern char D_803c8678[];
 extern "C" void fn_801c87d0(O *);
 extern "C" void fn_801bda40(void *, P *, int, float, int);
 extern "C" void fn_8008cbc8(void *, void *, int);
 extern "C" void fn_801c90f8(O *o) {
-    X *x = o->x2c->v56();
+    X *x = o->target->v56();
     if (x == 0 || x->v52()) {
-        o->x30 = 3;
+        o->state = 3;
         return;
     }
     o->b28 = 0;
     o->owner->order_next->v81(x);
-    o->x2c = (Y *)x;
-    if (o->x30 != 2) fn_801c87d0(o);
+    o->target = (Y *)x;
+    if (o->state != 2) fn_801c87d0(o);
     fn_801bda40(D_803c8678, o->owner, 0, 30.0f, o->x10);
     fn_801c87d0(o);
-    fn_8008cbc8(o->owner->path, o->x2c->v36(), 0);
-    o->x30 = 2;
+    fn_8008cbc8(o->owner->path, o->target->v36(), 0);
+    o->state = 2;
 }

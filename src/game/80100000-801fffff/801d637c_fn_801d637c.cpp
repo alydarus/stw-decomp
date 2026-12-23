@@ -8,6 +8,7 @@
    - Its result is narrowed to a byte and then to bool here (clrlwi + addic/subfe, 801d6400..801d6410), so it is
      declared u8 and this function returns bool. GC 801d81e4/e8 compares the address in r4 as a 32-bit key
      (R8 table interface). 801d6424 writes through +0x56d of a; the two range checks read o through +0xdc. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;

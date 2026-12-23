@@ -1,11 +1,12 @@
-/* fn_801b97c4 @ 801b97c4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile-steered match)
+/* fn_801b97c4 @ 801b97c4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile-steered match); polished by alydarus (AI-generated: Claude Opus 5.6)
  * GC 801b97d8 tests the first count; 801b97fc reloads it after the table lookup.
  * 80062af8 returns the indexed word. 8023de38/44 walks the second argument in 0x48-byte steps.
  * The caller at 801b93d4 dispatches to five address-named members in order. Reviewed by GPT-6.2 Astra. */
+/* Burst is the SpritePool of 801bb320: the emitter's own pool and the second one, as in the constructors 801bbe20 and 801bbbdc. */
 #include "match/ctx.h"
 
-typedef struct Burst { int x0; int kind; u32 count; char *entries; } Burst;
-typedef struct Shot { Burst x0; char p10[0x30 - 0x10]; Burst x30; } Shot;
+typedef struct Burst { int capacity; int kind; u32 count; char *entries; } Burst;
+typedef struct Shot { Burst emitter; char p10[0x30 - 0x10]; Burst pool2; } Shot;
 
 extern char D_80359ce0[];
 extern "C" int fn_80062af0(char *table, int i);
@@ -21,6 +22,6 @@ static inline void burst_play(Burst *b)
 
 extern "C" void fn_801b97c4(Shot *s)
 {
-    burst_play(&s->x0);
-    burst_play(&s->x30);
+    burst_play(&s->emitter);
+    burst_play(&s->pool2);
 }

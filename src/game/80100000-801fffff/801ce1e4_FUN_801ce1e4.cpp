@@ -1,4 +1,6 @@
 /* FUN_801ce1e4 @ 801ce1e4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, from a Kimi k3.1-pro draft); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. yaw_changed is set with every new yaw (8001001c). */
 /* Xbox pair 0x6bb70: case 0 is operator- 0x1ad760, y = 0, normalize 0x1ad8b0, operator*= 0x1ad2e0, operator+ 0x1ad720, operator- again, len 0x1ad980, then operator* / operator/ 0x1ad7a0/0x1ad7e0. */
 /* sqrt is MSL <cmath> std::sqrt(float) -> ::sqrtf, one inline level more than ::sqrtf alone: Xbox normalize 0x1ad8b0 and len 0x1ad980 each take the root themselves, and in GC the fpclassify words of the two roots sit at 0xc then 8 (801ce320, 801ce458), which needs both roots at the same inline depth. */
 /* ORIGINAL READS UNSET VALUE: V4(x, y, z) leaves w unset (Xbox 0x1ad190 writes three floats) and q / pos + e carry it to 8001e704, which copies four floats. */

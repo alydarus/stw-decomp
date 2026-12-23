@@ -1,4 +1,7 @@
 /* 801e4a54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e4a54; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the power state as in power_state.h; the character fields are named as in character_generated.h and
+   health_generated.h; the character fields are named as in character_generated.h and health_generated.h. dist2 is
+   compared with squares (801e1840). */
 //CPP
 #include "match/ctx.h"
 
@@ -159,6 +162,6 @@ extern "C" void fn_801e4a54(T *t) {
         t->x38 = 0x5a;
         return;
     }
-    if (canAct(t) && !t->leader->state30c.b3 && D_803cc540.x3c.b3 && t->leader->dist2 < 9.0f && !t->x3c->flags234.b0) t->x38 = 0x5a;
+    if (canAct(t) && !t->leader->state30c.b3 && D_803cc540.x3c.b3 && t->leader->dist2 < 9.0f && !t->target->flags234.b0) t->x38 = 0x5a;
     else t->x38 = 0;
 }

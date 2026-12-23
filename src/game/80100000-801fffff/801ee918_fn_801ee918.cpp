@@ -1,4 +1,5 @@
 /* fn_801ee918 @ 801ee918  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the swarm slot as in 801ee68c; the swarm as in 801ee590; the clock as in 801ede30. */
 /* GC 801ef84c forwards the owner to 80053b24 (load +0xbc); 801ef6ac/b4 stores the target and reads its ID; 801eeaf0 takes the low byte of the index. */
 /* 801eeb10 reads owner+0x580; 801ef3cc/d4/e0 reads xyz; 801eea1c/88 passes two pointers to 801ef5e0, whose attached branch stores unset f3 at 801ef640. */
 /* Ring of eight targets (0x1c bytes each, same type as FUN_801ef86c). Every frame: timer -= frame time (clock

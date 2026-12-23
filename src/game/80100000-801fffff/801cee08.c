@@ -1,9 +1,11 @@
 /* 801cee08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
+   named as in character_generated.h and health_generated.h. near_targets is the list of 801e5bd8. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct E { char p[0xc4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group; } E;
-typedef struct P { char p[0x232]; u8 alliance_group; char p233[0x570 - 0x233]; E **x570; char p574[0xc]; int hurt_timer; } P;
+typedef struct P { char p[0x232]; u8 alliance_group; char p233[0x570 - 0x233]; E **near_targets; char p574[0xc]; int hurt_timer; } P;
 extern u32 sda_m68a8;
 extern P *sda_m7708;
 extern float sda_m8000;
@@ -45,7 +47,7 @@ void fn(E *self) {
     clr(c, 0);
     for (i = 0; i < sda_m7708->hurt_timer; i++) {
         E *x;
-        x = sda_m7708->x570[i];
+        x = sda_m7708->near_targets[i];
         if (x != self) c[D_803caaec[x->char_type]] = x;
     }
     act(pick(c));

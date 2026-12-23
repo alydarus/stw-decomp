@@ -1,4 +1,4 @@
-/* 801bda40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Light__5BurnsFP9Charactersfi */
+/* 801bda40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Light__5BurnsFP9Charactersfi; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -27,7 +27,7 @@ struct Character {
     char p314[6];
     short stagger;
     char p31c[0xe50 - 0x31c];
-    char xe50[4];
+    char burn_slot[4];
 };
 struct Flags8 { u8 b[8]; };
 struct Link {    /* 0x801806ac links, 0x80180b20 places */
@@ -155,5 +155,5 @@ void Burns::Light(Character *who, short time, float length, int by) {
     burn[count].Place(who->at);
     count++;
     who->burning = 1;
-    if (who->big) fn_800e2d24(who->xe50);
+    if (who->big) fn_800e2d24(who->burn_slot);
 }

@@ -1,4 +1,7 @@
 /* 801cd8a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd8a4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
+   named as in character_generated.h and health_generated.h; owner and id of the activity as in gc_types.h.
+   yaw_changed is set with every new yaw (8001001c). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;

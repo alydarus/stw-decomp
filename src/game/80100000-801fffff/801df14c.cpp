@@ -1,4 +1,6 @@
 /* 801df14c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801df14c; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
 

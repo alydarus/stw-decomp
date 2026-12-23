@@ -6,6 +6,7 @@
  * Callees as the binary shows (#14): fn_80206120 returns the int it adds to 0xf5 (forwards r3/r4 to 8007c1dc, as in the
  * reviewed fn_8015e8dc); fn_8001ed4c takes the activity and the target Character.
  * The caller 801d8a18 returns void; Xbox 0x97e50..58 sets state and exits without a result. GC 8001ed8c loads the activity owner; 800152ec writes owner+0x30c and 80015314 reads target+6. Reviewed by GPT-6.2 Astra. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 
 struct F8 { u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1; };

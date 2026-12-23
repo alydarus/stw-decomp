@@ -1,4 +1,6 @@
 /* 801c5880 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c5880; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; } B8;
