@@ -8,7 +8,7 @@ typedef struct { char p[0x2a]; u16 x2a[10]; u8 x3e[10]; float x48[10]; float x70
 typedef struct { char p[0x320]; float x320; } B;
 typedef struct { char p[0x2c]; B *x2c; void *x30; char p34[0x64 - 0x34]; F8 f64; char p65[0x78 - 0x65]; u8 x78; F8 f79; u8 x7a; u8 x7b; char p7c[4]; float x80; float x84; float x88; s8 x8c; } O;
 extern char sda_m6630;
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 extern void fn_80142738(O *, int);
 extern float fn_80144f04(void *, u8, T *);
 static inline u8 chk(u16 h) {
@@ -24,7 +24,7 @@ u8 fn_80145e98(O *o, T *t) {
     float v;
     u8 neg;
     if (o->x78 == 1) {
-        if (o->x2c->x320 < 25.0f && fn_80206100(&sda_m6630) < 0.20000000298023224f) {
+        if (o->x2c->x320 < 25.0f && Rng_float(&sda_m6630) < 0.20000000298023224f) {
             fn_80142738(o, 0x12);
         }
         return 2;

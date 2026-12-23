@@ -60,9 +60,9 @@ typedef struct T6 { char p[6]; u16 x6; } T6;
 extern char D_80311958[], D_8031c0f0[];
 extern M44 D_8038cc50;
 extern int D_80351b98[];
-extern void fn_8005ab0c(Ani *, M44 *, M44 *);
-extern void fn_8005ab3c(Ani *, int, M44 *, M44 *);
-extern void fn_8001e704(A *, V4 *);
+extern void WeaponVolume_world_points_single(Ani *, M44 *, M44 *);
+extern void WeaponVolume_world_points(Ani *, int, M44 *, M44 *);
+extern void SetMoveGoal__8ActivityFRC4Vec4(A *, V4 *);
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 inline static void init0(A *s, Owner *o, int z, int one)
@@ -162,14 +162,14 @@ A *__ct__17Activity_800b2828FP9CharacterP9Character(A *s, Owner *o, Owner *t)
             k = 0x3c;
         q = s->x14;
         if (k == 0x3c)
-            fn_8005ab0c(&s->x14->ani, &v, bone(q, D_80351b98[o2->ani.cur]));
+            WeaponVolume_world_points_single(&s->x14->ani, &v, bone(q, D_80351b98[o2->ani.cur]));
         else
-            fn_8005ab3c(&s->x14->ani, k, &v, bone(s->x14, D_80351b98[k]));
+            WeaponVolume_world_points(&s->x14->ani, k, &v, bone(s->x14, D_80351b98[k]));
         o->f233.a6 = 0;
         o->f233.a7 = 0;
         o->f234.a0 = 1;
         o->x240 = 0;
-        fn_8001e704(s, (V4 *)&v.m[4]);
+        SetMoveGoal__8ActivityFRC4Vec4(s, (V4 *)&v.m[4]);
     }
     switch (s->x14->ani.cur) {
     case 0: st = 0xd0; break;

@@ -57,7 +57,7 @@ extern G2 D_80358f58;
 extern int sda13_m6ac8;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" Ent *fn_8006a218(O *, u32);
+extern "C" Ent *EntityManager_get_entity_mapped(O *, u32);
 extern "C" void fn_8017a878(int, int, Ent *);
 extern "C" void fn_800310f4(int);
 extern "C" void fn_80176854(Ent *);
@@ -73,17 +73,17 @@ extern "C" void fn_800637a8(void *);
 extern "C" void fn_801bf15c(void);
 extern "C" void EntityTypes_free(u32 **);
 extern "C" void fn_80032e78(Ent *);
-extern "C" void fn_8017059c(Ent *);
-extern "C" void fn_80170d20(Ent *);
+extern "C" void Register__11SquadEntityFv(Ent *);
+extern "C" void Init__12CameraEntityFv(Ent *);
 extern "C" void fn_80174dc4(Ent *);
 extern "C" void fn_8017791c(Ent *);
 extern "C" void fn_8017b2a0(Ent *);
 extern "C" void fn_801be988(Ent *);
-extern "C" void fn(Ent *);
+extern "C" void fn_801bf1b8(Ent *);
 extern "C" void fn_801d02e0(Ent *);
 extern "C" void fn_801d0348(Ent *);
 extern "C" void fn_801d0884(Ent *);
-extern "C" void fn_801d1640(Ent *);
+extern "C" void f__1OFv(Ent *);
 extern "C" void fn_801d2910(Ent *);
 extern "C" void fn_801d7f48(Ent *);
 extern "C" void fn_801d8478(Ent *);
@@ -94,7 +94,7 @@ extern "C" void fn_80227730(Ent *);
 extern "C" void fn_80227b1c(Ent *);
 extern "C" void fn_80228530(Ent *);
 extern "C" void fn_802289dc(Ent *);
-extern "C" void fn_80228f28(Ent *);
+extern "C" void Init__1OFv(Ent *);
 extern "C" void fn_8022c88c(Ent *);
 extern "C" void fn_8022e1b4(Ent *);
 extern "C" void fn_8022fc78(Ent *);
@@ -185,25 +185,25 @@ extern "C" void fn_8006901c(O *o) {
         switch (o->x18[i]) {
         case 0x3:
             name = "ET_CAMERA";
-            fn_80170d20(fn_8006a218(&D_8035b330, i));
+            Init__12CameraEntityFv(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0x11:
             name = "ET_PICKUP";
-            e = fn_8006a218(o, i);
+            e = EntityManager_get_entity_mapped(o, i);
             e->x54 = D_80358f58.x8;
             fn_8017a878(o->x3ee4, npick++, e);
             break;
         case 0x5:
             name = "ET_POSITION_MARKER";
-            fn_80227730(fn_8006a218(o, i));
+            fn_80227730(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x4e:
             name = "ET_LADDER_POSITION_MARKER";
-            fn_801d7f48(fn_8006a218(o, i));
+            fn_801d7f48(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x7:
             name = "ET_SPAWNER";
-            fn_8006a218(o, i)->v130();
+            EntityManager_get_entity_mapped(o, i)->v130();
             break;
         case 0x10:
             name = "ET_ACT_GROUP_MOVE";
@@ -214,23 +214,23 @@ extern "C" void fn_8006901c(O *o) {
             break;
         case 0xf:
             name = "ET_RELAY";
-            fn_80174dc4(fn_8006a218(o, i));
+            fn_80174dc4(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xb5:
             name = "ET_USE_PACKAGE";
-            fn(fn_8006a218(o, i));
+            fn_801bf1b8(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x15:
             name = "ET_SET_USE_TARGET";
-            fn_801be988(fn_8006a218(o, i));
+            fn_801be988(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x16:
             name = "ET_ACT_USE";
-            fn_80032e78(fn_8006a218(o, i));
+            fn_80032e78(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x23:
             name = "ET_MASTER";
-            e = fn_8006a218(o, i);
+            e = EntityManager_get_entity_mapped(o, i);
             fn_80176854(e);
             if (e->x18) o->x3f3c[nm1++] = e;
             o->x3f44[nm2++] = e;
@@ -241,238 +241,238 @@ extern "C" void fn_8006901c(O *o) {
             break;
         case 0x9e:
             name = "ET_PF_LINKER";
-            { Ent **a = &o->x28[npf++]; *a = fn_8006a218(o, i); }
+            { Ent **a = &o->x28[npf++]; *a = EntityManager_get_entity_mapped(o, i); }
             break;
         case 0x2e:
             name = "ET_ACT_CHANGE_ALLIANCE";
-            fn_802289dc(fn_8006a218(&D_8035b330, i));
+            fn_802289dc(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0x37:
             name = "ET_ACT_KILLZONE";
-            fn_8006a218(o, i)->v164(0, 0, 0.0f);
+            EntityManager_get_entity_mapped(o, i)->v164(0, 0, 0.0f);
             break;
         case 0x3a:
             name = "ET_SETUP_REACTIONS";
             break;
         case 0x38:
             name = "ET_ANIMATION";
-            fn_80227b1c(fn_8006a218(o, i));
+            fn_80227b1c(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x12:
             name = "ET_LEVER";
-            fn_80230a0c(fn_8006a218(o, i));
+            fn_80230a0c(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x3c:
             name = "ET_SAMPLED_EFFECT";
-            e = fn_8006a218(o, i);
+            e = EntityManager_get_entity_mapped(o, i);
             push(&v, e);
             fn_80234ac0(e, fn_8009cb94(&o->x3f08, e->x14));
             break;
         case 0x3f:
             name = "ET_TORCH";
-            fn_802352b8(fn_8006a218(o, i));
+            fn_802352b8(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x47:
             name = "ET_ACT_GUARD";
-            fn_801d8478(fn_8006a218(o, i));
+            fn_801d8478(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xa6:
             name = "ET_TARGET_ACQUIRE_AREA";
-            fn_801d0348(fn_8006a218(&D_8035b330, i));
+            fn_801d0348(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0xa7:
             name = "ET_PURSUE_AREA";
-            fn_801d0884(fn_8006a218(&D_8035b330, i));
+            fn_801d0884(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0xa8:
             name = "ET_FORMATION_AREA";
-            fn_801d02e0(fn_8006a218(&D_8035b330, i));
+            fn_801d02e0(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0x4f:
             name = "ET_ACT_TOGGLE_INVINCIBILITY";
-            fn_80235da8(fn_8006a218(&D_8035b330, i));
+            fn_80235da8(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0xba:
             name = "ET_ACT_TOGGLE_VIP";
-            fn_80235a34(fn_8006a218(&D_8035b330, i));
+            fn_80235a34(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0x50:
             name = "ET_SNOW";
             break;
         case 0x51:
             name = "ET_ANIM_COMPOUND";
-            fn_80231b2c(fn_8006a218(o, i));
+            fn_80231b2c(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x68:
             name = "ET_HYDRA_TARGET";
             break;
         case 0x64:
             name = "ET_INANIMATE_OBJECT";
-            fn_8022e830(fn_8006a218(o, i)->vb4()->v15c());
+            fn_8022e830(EntityManager_get_entity_mapped(o, i)->vb4()->v15c());
             break;
         case 0x66:
             name = "ET_ARTILLERY";
-            fn_80228530(fn_8006a218(o, i));
+            fn_80228530(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x75:
             name = "ET_STOPWATCH";
-            fn_801f5954(fn_8006a218(o, i));
+            fn_801f5954(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x77:
             name = "ET_RADAR_PULSE";
-            fn_801f64ac(fn_8006a218(o, i));
+            fn_801f64ac(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x80:
             name = "ET_ACT_FIRE_ONE_ARROW";
-            fn_801d9eb8(fn_8006a218(o, i));
+            fn_801d9eb8(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x6d:
             name = "ET_ACT_JOIN_SQUAD";
-            fn_8006a218(&D_8035b330, i);
+            EntityManager_get_entity_mapped(&D_8035b330, i);
             break;
         case 0x6e:
             name = "ET_ACT_LEAVE_SQUAD";
-            fn_8006a218(&D_8035b330, i);
+            EntityManager_get_entity_mapped(&D_8035b330, i);
             break;
         case 0x7b:
             name = "ET_SQUAD_JOIN_SQUAD";
-            fn_8006a218(&D_8035b330, i);
+            EntityManager_get_entity_mapped(&D_8035b330, i);
             break;
         case 0x6f:
             name = "ET_SQUAD_MANAGER";
-            fn_80233e38(fn_8006a218(o, i), i);
+            fn_80233e38(EntityManager_get_entity_mapped(o, i), i);
             break;
         case 0x74:
             name = "ET_SQUAD_FORMATION";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x70:
             name = "ET_SQUAD_ACT_ATTACK";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x71:
             name = "ET_SQUAD_ACT_ATTACK_INANIMATE";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x72:
             name = "ET_SQUAD_ACT_PATROL";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xbd:
             name = "ET_SQUAD_ACT_PATHFIND_TO_POINT";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x73:
             name = "ET_SQUAD_ACT_GUARD";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x8e:
             name = "ET_SQUAD_ACT_KILLZONE";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x8f:
             name = "ET_SQUAD_ACT_IDLE";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x90:
             name = "ET_SQUAD_ACT_ANIMATE";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x91:
             name = "ET_SQUAD_ACT_CHANGE_ALLIANCE";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x92:
             name = "ET_SQUAD_ACT_TOGGLE_INVINCIBILITY";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xbb:
             name = "ET_SQUAD_ACT_TOGGLE_VIP";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x93:
             name = "ET_SQUAD_ACT_MURDER";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xa3:
             name = "ET_SQUAD_ACT_CELEBRATE";
-            fn_8017059c(fn_8006a218(o, i));
+            Register__11SquadEntityFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x86:
             name = "ET_DROP_PICKUP";
-            fn_8017b2a0(fn_8006a218(o, i));
+            fn_8017b2a0(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x88:
             name = "ET_CHECKPOINT";
-            { Ent **a = o->x0; Ent *x = fn_8006a218(o, i); a[nchk] = x; nchk++; }
+            { Ent **a = o->x0; Ent *x = EntityManager_get_entity_mapped(o, i); a[nchk] = x; nchk++; }
             break;
         case 0x95:
             name = "ET_LIGHTSOURCE";
-            fn_80231760(fn_8006a218(o, i));
+            fn_80231760(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x99:
             name = "ET_IGNITE_AREA";
-            fn_8022e1b4(fn_8006a218(o, i));
+            fn_8022e1b4(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x9a:
             name = "ET_FLAMMABLE_AREA";
-            fn_8022c88c(fn_8006a218(o, i));
+            fn_8022c88c(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x98:
             name = "ET_CHEST";
-            fn_80228f28(fn_8006a218(o, i));
+            Init__1OFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x9c:
             name = "ET_BALLISTA3";
-            e = fn_8006a218(o, i);
+            e = EntityManager_get_entity_mapped(o, i);
             fn_8018f864(e);
             fn_8018f2b4(&sda13_m6ac8, nbal++, e);
             break;
         case 0xac:
             name = "ET_AUTO_PICKUP_DROP_MARKER";
-            e = fn_8006a218(o, i);
-            f = fn_8006a218(&D_8035b330, e->x28);
+            e = EntityManager_get_entity_mapped(o, i);
+            f = EntityManager_get_entity_mapped(&D_8035b330, e->x28);
             fn_8017d360(f, e);
             e->x14 = f->x2c;
             break;
         case 0xad:
             name = "ET_VOICEOVER";
-            fn_801d1640(fn_8006a218(o, i));
+            f__1OFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xbf:
             name = "ET_SHRINE";
-            fn_80232c6c(fn_8006a218(o, i));
+            fn_80232c6c(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc2:
             name = "ET_WORLDSPAWN_ANIM";
-            fn_80234710(fn_8006a218(o, i));
+            fn_80234710(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc3:
             name = "ET_KICKABLE";
-            fn_8022fc78(fn_8006a218(o, i));
+            fn_8022fc78(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc6:
             name = "ET_DOOR";
-            fn_8023d010(fn_8006a218(o, i));
+            fn_8023d010(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc9:
             name = "ET_BREAKPOINT";
-            fn_8017791c(fn_8006a218(o, i));
+            fn_8017791c(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xca:
             name = "ET_ACT_HURT";
-            fn_802512b0(fn_8006a218(o, i));
+            fn_802512b0(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xcf:
             name = "ET_ARES_FIREBALL";
-            fn_8006a218(o, i)->v12c();
+            EntityManager_get_entity_mapped(o, i)->v12c();
             break;
         case 0xd0:
             name = "ET_GENERIC_CHAT_MANAGER";
-            fn_801d2910(fn_8006a218(o, i));
+            fn_801d2910(EntityManager_get_entity_mapped(o, i));
             break;
         }
-        if (name) fn_8006a218(o, i);
+        if (name) EntityManager_get_entity_mapped(o, i);
     }
     for (i = 0; i < v.n; i++) fn_80234abc(v.data[i]);
     fn_800637a8(D_80359ce0);

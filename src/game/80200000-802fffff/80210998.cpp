@@ -28,11 +28,11 @@ void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_80359ce0[];
 extern char D_80339728[];
 extern char D_80306988[];
-extern "C" P8 *fn_80062af0(char *, int);
+extern "C" P8 *Table_get_word(char *, int);
 extern "C" void Entity_set_enabled(void *, int);
 static inline void setp(P8 *d, char *base, int id) {
     P8 *r;
-    r = fn_80062af0(base, id);
+    r = Table_get_word(base, id);
     d->a = r->a;
     d->b = r->b;
 }
@@ -49,13 +49,13 @@ inline void E_802111b0::setup(int i) {
         x4 = 0;
         for (j = 0; j < 20; j++) ((X *)((char *)b + j * sizeof(X)))->x94 = 0;
         for (j = 0; j < 4; j++) {
-            ((*(X *)((char *)a + (j) * (int)sizeof(X))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x1d));
+            ((*(X *)((char *)a + (j) * (int)sizeof(X))).p = *Table_get_word(D_80359ce0 + 0x18, 0x1d));
             (*(X *)((char *)a + (j) * (int)sizeof(X))).flag = 1;
         }
         for (j = 0; j < 20; j++) {
-            ((*(X *)((char *)b + (j) * (int)sizeof(X))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x3a));
+            ((*(X *)((char *)b + (j) * (int)sizeof(X))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
             (*(X *)((char *)b + (j) * (int)sizeof(X))).flag = 1;
-            ((*(X *)((char *)c + (j) * (int)sizeof(X))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x3a));
+            ((*(X *)((char *)c + (j) * (int)sizeof(X))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
             (*(X *)((char *)c + (j) * (int)sizeof(X))).flag = 1;
         }
         setp(&y64.p, D_80359ce0 + 0x18, 0x1d);

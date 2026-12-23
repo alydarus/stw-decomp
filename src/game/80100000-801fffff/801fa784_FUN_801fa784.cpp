@@ -30,7 +30,7 @@ struct List {
 };
 
 extern char D_8038b774[];
-extern void FUN_800a94a8(char *, Handle *);
+extern void Handle__8ItemListFPC7Message(char *, Handle *);
 
 void FUN_801fa784(List *list) {
     Emitter *emitter;
@@ -38,9 +38,9 @@ void FUN_801fa784(List *list) {
 
     for (i = 0; i < list->n; i++) {
         emitter = list->e[i];
-        FUN_800a94a8(D_8038b774, emitter->a50[0].h);
-        FUN_800a94a8(D_8038b774, emitter->a190[0].h);
-        FUN_800a94a8(D_8038b774, emitter->a2f0[0].h);
+        Handle__8ItemListFPC7Message(D_8038b774, emitter->a50[0].h);
+        Handle__8ItemListFPC7Message(D_8038b774, emitter->a190[0].h);
+        Handle__8ItemListFPC7Message(D_8038b774, emitter->a2f0[0].h);
     }
 }
 }

@@ -33,8 +33,8 @@ struct Mid_80311bac : Base {
     virtual ~Mid_80311bac();
 };
 struct X_80311b5c : Mid_80311bac { X_80311b5c(Owner *o, Owner *h, Tg *t); virtual ~X_80311b5c(); };
-extern "C" double fn_802d1ea0(double, double);
-extern "C" float fn_80012ad0(float *);
+extern "C" double atan2(double, double);
+extern "C" float fabsf_ptr(float *);
 extern "C" void fn_8001fc3c(B8 *, Owner *, int, int);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -60,9 +60,9 @@ X_80311b5c::X_80311b5c(Owner *o, Owner *h, Tg *t) : Mid_80311bac(o, h) {
     x->x14 = 0.0f;
     x->x44 = 0x42;
     if (o->xc4 == 9 && h) {
-        float ang = (float)fn_802d1ea0(h->v.x - x->owner->v.x, h->v.z - x->owner->v.z);
+        float ang = (float)atan2(h->v.x - x->owner->v.x, h->v.z - x->owner->v.z);
         float a = wrap(ang - x->owner->x50, 6.2831855f);
-        if (fn_80012ad0(&a) > 1.5707964f) x->x44 = 0x46;
+        if (fabsf_ptr(&a) > 1.5707964f) x->x44 = 0x46;
     }
     loop(x->owner, x->x44);
     ((T16 *)x)->st = 0;

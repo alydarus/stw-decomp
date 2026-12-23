@@ -11,8 +11,8 @@ typedef struct {
 } Ent_PURSUE_AREA;
 
 extern char D_8035B330[];
-extern struct Entity *fn_8006a218(void *manager, int id);
+extern struct Entity *EntityManager_get_entity_mapped(void *manager, int id);
 
 void fn_801d0884(Ent_PURSUE_AREA *area) {
-    area->target_acquire_area = fn_8006a218(D_8035B330, area->target_acquire_area_id);
+    area->target_acquire_area = EntityManager_get_entity_mapped(D_8035B330, area->target_acquire_area_id);
 }

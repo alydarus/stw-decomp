@@ -40,9 +40,9 @@ static const char *const pre_8030daf8[] = {
 struct T_80039538 { char pad0[96]; T_80039538(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80039614(T_80039538 *, int, int, int);
-void fn_8002ecd4(T_80039538 *, char *, char *);
-void fn_80172114(int, T_80039538 *);
+extern "C" void fn_80039614(T_80039538 *, int, int, int);
+extern "C" void fn_8002ecd4(T_80039538 *, char *, char *);
+extern "C" void EntityZone_add_entity(int, T_80039538 *);
 typedef struct S80271d80b {
     char p0[0x38];
     int  x38;
@@ -59,6 +59,6 @@ extern "C" T_80039538 *fn_80271d80(S80271d80 *self, S80271d80b **argp) {
     fn_80039614(o, s->x70, s->x74, s->x78);
     int d = ((int *)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
-    fn_80172114(d, o);
+    EntityZone_add_entity(d, o);
     return o;
 }

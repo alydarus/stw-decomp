@@ -13,6 +13,6 @@ struct M { void f(); ~M(); char d[0x218]; };
 struct X_8020e424 { void Release(); char d[0xc]; };    /* 8020e424 */
 struct N_800988c0 : X_8020e424 { ~N_800988c0(); };    /* 800988c0 */
 struct W { M m; ~W() {} };
-extern void fn(void *, int);
+extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b1d0 : P, Y { M m[2]; W w; N_800988c0 b[2]; virtual void a(); virtual ~Dd_8031b1d0(); };
-Dd_8031b1d0::~Dd_8031b1d0() { fn(q, 1); m[0].f(); b[0].Release(); m[1].f(); b[1].Release(); }
+Dd_8031b1d0::~Dd_8031b1d0() { __dt__8SkeletonFv(q, 1); m[0].f(); b[0].Release(); m[1].f(); b[1].Release(); }

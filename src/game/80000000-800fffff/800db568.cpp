@@ -60,7 +60,7 @@ extern u32 D_804575a0[];
 void fn_800dfb2c(void);
 void fn_800df364(MS *);
 void fn_800dfc08(MS *);
-void fn_800bdde0(void *);
+void Stop__7DisplayFv(void *);
 void fn_80043c9c(PL *, int);
 void fn_8015ab28(void);
 char *fn_80076740(TX *, int, int);
@@ -73,7 +73,7 @@ void fn_8006b310(FE *, char *);
 f32 fn_800589e4(int *);
 u8 fn_800570e8(PS *);
 void fn_800dc2c8(O *, int);
-void fn_800e82c8(u8 *);
+void Pause__10DebugPauseFv(u8 *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9060
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -128,7 +128,7 @@ extern "C" void fn_800db568(O *o) {
                 fn_800dfb2c();
                 fn_800df364(&D_8038d9e0);
                 fn_800dfc08(&D_8038d9e0);
-                fn_800bdde0(sda_m7504);
+                Stop__7DisplayFv(sda_m7504);
                 fn_80043c9c(sda_m7708, 1);
                 p = D_80365d8c.x20;
                 if (p->x4 > -1) p->x4--;
@@ -154,7 +154,7 @@ extern "C" void fn_800db568(O *o) {
             FE *fe;
             if (sda_m7508 == 0x1f) {
                 PC *p;
-                fn_800bdde0(sda_m7504);
+                Stop__7DisplayFv(sda_m7504);
                 fn_80043c9c(sda_m7708, 1);
                 p = g->x20;
                 if (p->x4 > -1) p->x4--;
@@ -340,7 +340,7 @@ extern "C" void fn_800db568(O *o) {
                 sda_m70e8 += D_80360434.x10;
                 if (sda_m70e8 > 120.0f) {
                     sda_m70e8 = 0.0f;
-                    fn_800e82c8(sda_m7068);
+                    Pause__10DebugPauseFv(sda_m7068);
                 }
             }
         }

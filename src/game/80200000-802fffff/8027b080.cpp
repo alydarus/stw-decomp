@@ -119,14 +119,14 @@ extern char *sda_m69c0;     /* world */
 extern "C" {
 u8 fn_80085eb8(char *cell, V4 *from, V4 *delta, Hit *hit, int mode, f32 r);
 void fn_80213198(f32 a, f32 b, char *w, V4 *pos, int n, int f);
-f32 fn_80206100(char *rng);       /* random 0..1 */
-u32 fn_80206140(char *rng, int lo, int hi);
+f32 Rng_float(char *rng);       /* random 0..1 */
+u32 Rng_range(char *rng, int lo, int hi);
 double cos(double);
 double sin(double);
 void fn_8019a8f8(int fx, u32 f, u8 *uv);
 }
 void fn_8027bea0(f32 *v);
-u8 fn_8027be34(P *p);
+extern "C" u8 fn_8027be34(P *p);
 extern "C" u32 fn_8027bcc0(P *p, u32 i);
 struct Buf { Vt v[16]; u32 uv[16]; u8 col[16][4]; u8 x180[16]; u8 *flags() { return x180; } };
 static inline Vt *vert(X *x) { return (Vt *)(x->data + (x->h6 << 4)); }
@@ -197,9 +197,9 @@ extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
                         nv = neg(vel);
                         V3 b = nv * k;
                         f32 c1, s1, c2, s2, t;
-                        cosSin(1.5707964f * fn_80206100(sda_m6630) + -0.7853982f, &c1, &s1);
+                        cosSin(1.5707964f * Rng_float(sda_m6630) + -0.7853982f, &c1, &s1);
                         t = b.x * -s1 + b.z * c1;
-                        cosSin(1.5707964f * fn_80206100(sda_m6630) + -0.7853982f, &c2, &s2);
+                        cosSin(1.5707964f * Rng_float(sda_m6630) + -0.7853982f, &c2, &s2);
                         f32 y = b.y;
                         b.y = y * c2 - t * s2;
                         t = y * s2 + t * c2;
@@ -256,7 +256,7 @@ extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
         up.y = 1.0f;
         up.z = 0.05f;
         for (j = 0; j < cnt; j++) {
-            u32 rnd = fn_80206140(sda_m6630, 0, 0xff);    /* 1 in 2: larger flash */
+            u32 rnd = Rng_range(sda_m6630, 0, 0xff);    /* 1 in 2: larger flash */
             u32 big;
             x = e->slot[e->next];
             u32 k;
@@ -276,7 +276,7 @@ extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
                 c[2] >>= 1;
             }
             {
-                f32 f = 0.25f * fn_80206100(sda_m6630) + 0.75f;
+                f32 f = 0.25f * Rng_float(sda_m6630) + 0.75f;
                 k = e->next;
                 life = (int)((f32)e->life * f);
             }

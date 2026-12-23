@@ -16,8 +16,8 @@ struct Character { char p[0x24c]; Activity activity; char p258[0x5c0 - 0x258]; T
 struct Ent_ACT_FIRE_ONE_ARROW { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; S *target; };
 extern "C" float sda2_m4c00;
 extern "C" void fn_8002220c(Activity *, S *, float);
-extern "C" void fn_8002214c(Activity *);
-extern "C" void fn_800221ac(Activity *);
+extern "C" void Activities_StartArcherDraw(Activity *);
+extern "C" void Activities_StartArcherAim(Activity *);
 extern "C" void fn_8002ebcc(Ent_ACT_FIRE_ONE_ARROW *);
 extern "C" void fn_801da028(Ent_ACT_FIRE_ONE_ARROW *order) {
     TargetCharacter *p = order->target->v42();
@@ -42,11 +42,11 @@ extern "C" void fn_801da028(Ent_ACT_FIRE_ONE_ARROW *order) {
             fn_8002220c(activity, order->target, sda2_m4c00);
             break;
         case 0x5c:
-            fn_8002214c(activity);
+            Activities_StartArcherDraw(activity);
             fn_8002ebcc(order);
             break;
         default:
-            fn_800221ac(activity);
+            Activities_StartArcherAim(activity);
             break;
         }
     }

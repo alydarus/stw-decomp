@@ -123,13 +123,13 @@ typedef struct Q {
 } Q;
 typedef struct C { int n; P *p; Q *q; } C;
 extern char D_8031baa8[];
-extern void fn_8000ba54(F *);
-extern void fn_8000ba74(F *, int);
+extern "C" void __ct__10PackedFileFv(F *);
+extern "C" void __dt__10PackedFileFv(F *, int);
 extern "C" void fn_80007d68(Str *, char *);
 extern "C" char *fn_80008ab0(Str *);
 extern "C" void fn_80007fb4(Str *, int);
-extern int fn_802cc014(char *, const char *, ...);
-extern int fn_802d2188(const char *, const char *);
+extern "C" int sscanf(char *, const char *, ...);
+extern "C" int stricmp(const char *, const char *);
 extern "C" void *fn_80268b30(int, char *, const char *, int, int);
 extern "C" int fn_80268d78(void *);
 extern "C" void fn_8007bad8(const char *, ...);
@@ -162,12 +162,12 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
     u16 idx;
     float w;
     int ret;
-    fn_8000ba54((F *)fb);
+    __ct__10PackedFileFv((F *)fb);
     fn_80007d68(&s, name);
     r = ((F *)fb)->open(fn_80008ab0(&s), 0);
     fn_80007fb4(&s, -1);
     if (!r) {
-        fn_8000ba74((F *)fb, -1);
+        __dt__10PackedFileFv((F *)fb, -1);
         return 0;
     }
     state = 2;
@@ -176,7 +176,7 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
     pt = 0;
     idx = 0;
     for (i = 0; i < (u16)o->n; i++) {
-        if (fn_802d2188(o->list[i].name, "app_smoke") == 0) {
+        if (stricmp(o->list[i].name, "app_smoke") == 0) {
             idx = i;
             break;
         }
@@ -190,11 +190,11 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
         *p = 0;
         q = line;
         n = 0;
-        fn_802cc014(q, " %n", &n);
+        sscanf(q, " %n", &n);
         q += n;
         switch (state) {
         case 2:
-            if (fn_802cc014(q, "%d", &cnt) == 1) {
+            if (sscanf(q, "%d", &cnt) == 1) {
                 C *nc = (C *)fn_80268b30(0xc, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                 if (nc) {
                     nc->p = 0;
@@ -209,8 +209,8 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
             if (*q == '{') state = 4;
             break;
         case 4:
-            if (fn_802cc014(q, "%s", key) == 1) {
-                if (fn_802d2188(key, "EMITTER") == 0) {
+            if (sscanf(q, "%s", key) == 1) {
+                if (stricmp(key, "EMITTER") == 0) {
                     P *np = (P *)fn_80268b30(0x78, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                     if (np) {
                         np->view = 0;
@@ -238,7 +238,7 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
                     c->p = np;
                     smp = np;
                     state = 5;
-                } else if (fn_802d2188(key, "PARTICLE") == 0) {
+                } else if (stricmp(key, "PARTICLE") == 0) {
                     Q *nq = (Q *)fn_80268b30(0xe4, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                     if (nq) {
                         nq->x8 = 0.0f;
@@ -272,7 +272,7 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
                     c->q = nq;
                     pt = nq;
                     state = 7;
-                } else if (fn_802d2188(key, "}") == 0) {
+                } else if (stricmp(key, "}") == 0) {
                     state = 2;
                 }
             }
@@ -317,6 +317,6 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
         }
         fn_80268d78(c);
     }
-    fn_8000ba74((F *)fb, -1);
+    __dt__10PackedFileFv((F *)fb, -1);
     return ret;
 }

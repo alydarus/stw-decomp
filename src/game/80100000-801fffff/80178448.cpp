@@ -24,7 +24,7 @@ extern "C" void *sda_m7708;
 extern "C" float sda_m7528;
 extern "C" float sda_m7df0;
 extern "C" char D_80359ce0[];
-extern "C" int *fn_80062af0(void *, int);
+extern "C" int *Table_get_word(void *, int);
 extern "C" void Entity_set_enabled(O *, int);
 extern "C" void fn_8017940c(O *, u32, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
@@ -82,7 +82,7 @@ extern "C" void fn_80178448(O *o, Def d, void *a, u8 flag) {
         case 0x3c: case 0x3d: case 0x3e: k = 0x51; break;
         default: k = 4; break;
         }
-        r = fn_80062af0(D_80359ce0 + 0x18, k);
+        r = Table_get_word(D_80359ce0 + 0x18, k);
         o->x5c = r[0];
         o->x60 = r[1];
     }

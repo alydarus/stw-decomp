@@ -27,8 +27,8 @@ typedef struct {
 extern char sda_m6630;
 extern void fn_80021868(F8 *, Character *);
 extern void fn_801e2230(Machine *, int);
-extern float fn_80206100(char *);
-static inline float frnd(void) { return fn_80206100(&sda_m6630); }
+extern float Rng_float(char *);
+static inline float frnd(void) { return Rng_float(&sda_m6630); }
 static inline u8 chk(Character *t) {
     u8 r = 1;
     if (!t->f24c.a2) {
@@ -53,7 +53,7 @@ void fn_801e2098(Machine *o) {
                 float r;
                 fn_801e2230(o, 1);
                 t = 0.1f * o->fighter->retaliate_level;
-                r = fn_80206100(&sda_m6630);
+                r = Rng_float(&sda_m6630);
                 o->delay = 0.5f * t + 0.5f * (r * t);
             }
             break;

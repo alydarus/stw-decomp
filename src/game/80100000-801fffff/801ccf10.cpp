@@ -18,8 +18,8 @@ struct Owner {
     struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; char p2c[0x77 - 0x2c]; unsigned char hi : 2, mid : 2, rank : 2, lo : 2; B8 x78; } *x310; char p314[0x31a - 0x314]; short x31a; char pad7[0x4fa - 0x31c]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
     void *x544; void *x548; char pad7c[0x5b4 - 0x54c]; void *x5b4; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
     Owner *owner; int id;
@@ -27,7 +27,7 @@ struct Activity {
     Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 static inline void Play(Owner *o, int anim, float start_t, int ahead) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = anim;
     o->x198 = start_t;
     o->x19c = 1.0f;
@@ -37,7 +37,7 @@ static inline void Play(Owner *o, int anim, float start_t, int ahead) {
     o->n2 = o->n + ahead;
     float end = 0.05f * (float)o->n2;
     o->x1a4 = end - o->x1a0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 struct B8i { bool b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Hd { int a; int b; B8 c; char p[3]; int d; };
@@ -48,7 +48,7 @@ extern "C" void fn_80204340(char *, int, Owner *);
 extern "C" void *fn_8015e8dc(Owner *, int);
 extern "C" void fn_801806ac(Hd *, void *);
 extern "C" void fn_80180b20(Hd *, V4 *);
-extern "C" float fn_80206100(int *);
+extern "C" float Rng_float(int *);
 struct D_8032fe9c : Activity {
     V4 x10; Owner *x20; int x24; Hd x28; int x38; float x3c; float x40; int x44; B8i x48;
     D_8032fe9c(Owner *o, Owner *t, const V4 *v);
@@ -112,7 +112,7 @@ D_8032fe9c::D_8032fe9c(Owner *o, Owner *t, const V4 *v) : Activity(o, 0x1a) {
     f2 = 0;
     f1 = 0;
     f3 = 1;
-    if (fn_80206100(&sda_m6630) < 0.5f) {
+    if (Rng_float(&sda_m6630) < 0.5f) {
         x3c = 0.75f;
     } else {
         x3c = -0.75f;

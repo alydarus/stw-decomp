@@ -81,7 +81,7 @@ typedef struct
 extern float sda_m7524;
 extern char sda_m6630;
 extern void fn_8019a710(int *, E *);
-extern u8 fn_80206140(void *, int, int);
+extern u8 Rng_range(void *, int, int);
 inline static void setcol(u8 *d, C4 c, u8 f)
 {
   if (f)
@@ -125,7 +125,7 @@ void fn_800bc058(O *o, const T *t, V3 pos, P p, X *x)
     e->v.x = t->x14.x;
     e->v.y = t->x14.y;
     e->v.z = t->x14.z;
-    pb[0x180] = fn_80206140(&sda_m6630, 0, 0xff);
+    pb[0x180] = Rng_range(&sda_m6630, 0, 0xff);
     setcol(pc, p.x10, o->x1f);
   }
 }

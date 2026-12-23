@@ -49,7 +49,7 @@ struct Cell { char pad[0x434]; void Init(int i, Sub *s, T *t); };
 struct CellArr { Cell *p; void Alloc(int n); };
 struct PtrArr { Cell **p; void Alloc(int n); };
 struct V4Tmp { V4 Set(V4 *o, const V4 &v); };
-V4 Place(V4 *o, const V4 &v);
+extern "C" V4 FUN_800bc4e4(V4 *o, const V4 &v);
 
 struct Self {
     int x0;
@@ -214,16 +214,16 @@ void Self::Init(u16 count, const List *list)
             for (k = 0; k < rn; k++) {
                 switch (side) {
                 case 0:
-                    Place(&buf.data[off++], V4(negX, 0.0f, (f32)(-k) * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(negX, 0.0f, (f32)(-k) * sp));
                     break;
                 case 1:
-                    Place(&buf.data[off++], V4(posX, 0.0f, (f32)(-k) * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(posX, 0.0f, (f32)(-k) * sp));
                     break;
                 case 2:
-                    Place(&buf.data[off++], V4(negX, 0.0f, (f32)k * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(negX, 0.0f, (f32)k * sp));
                     break;
                 case 3:
-                    Place(&buf.data[off++], V4(posX, 0.0f, (f32)k * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(posX, 0.0f, (f32)k * sp));
                     break;
                 }
             }

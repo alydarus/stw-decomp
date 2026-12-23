@@ -35,7 +35,7 @@ extern W D_803a871c;
 extern char *sda_m69c0;
 extern u8 fn_80264810(V *);
 extern void fn_8015a14c(int, void *, int);
-extern void fn_801806d4(void *, int, int);
+extern void init_if_ready_b(void *, int, int);
 extern void fn_80180b20(Snd *, void *);
 extern void fn_8018109c(Snd *);
 extern void fn_8018072c(Snd *, void *);
@@ -78,13 +78,13 @@ extern "C" void fn_80232ed8(O *o) {
             p.y += 2.5f;
             fn_8015a14c(0x33, &p, 0);
             if (o->s58.x4 == 0) {
-                fn_801806d4(&o->s58, 0x34, 0);
+                init_if_ready_b(&o->s58, 0x34, 0);
             }
         } else {
             p.y += 3.0f;
             fn_8015a14c(0x35, &p, 0);
             if (o->s58.x4 == 0) {
-                fn_801806d4(&o->s58, 0x36, 0);
+                init_if_ready_b(&o->s58, 0x36, 0);
             }
         }
         if (o->s58.x4 && !playing(&o->s58)) {

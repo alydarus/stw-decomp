@@ -30,7 +30,7 @@ void fn_8001f72c(void *);
 void fn_8001f78c(void *);
 void fn_8001f6cc(void *);
 void fn_801edb58(void *);
-float fn_80206100(void *);
+float Rng_float(void *);
 void fn_80134e9c(void *, void *, float);
 void fn_80127128(void *);
 static inline int isS(int s) {
@@ -112,7 +112,7 @@ int fn_8002d300(O *o) {
         for (; i < o->x20->x580; i++) {
             T *e = Member(o->x20, i);
             if (e->x548 != 0 && e != sda_m77d8) {
-                float v = 0.4f * fn_80206100(&sda_m6630) + 0.4f;
+                float v = 0.4f * Rng_float(&sda_m6630) + 0.4f;
                 void *w = sda_m7708;
                 R *rr = Member(o->x20, i)->x548;
                 if (rr->x0 != 0 && rr->xfc->xc0 == 0) {

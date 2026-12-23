@@ -9,7 +9,7 @@ struct M44 { float m[16]; };
 struct Sk { int x0; int n; char p[0x624 - 8]; unsigned char map[0x23]; };
 extern M44 gIdent;
 extern int gBone[];
-extern void fb(void *, int, M44 *, M44 *);
+extern "C" void WeaponVolume_world_points(void *, int, M44 *, M44 *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -59,7 +59,7 @@ void A_80029ca0::f() {
         {
             Owner *t = x20;
             int k = x30;
-            fb((char *)t + 0x5f4, k, &v, bone(t, gBone[k]));
+            WeaponVolume_world_points((char *)t + 0x5f4, k, &v, bone(t, gBone[k]));
         }
         {
             Owner *o = owner;

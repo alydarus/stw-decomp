@@ -31,12 +31,12 @@ typedef struct O {
 } O;
 
 extern "C" u8 sda_m6cbd;
-extern "C" u8 SoundStream_is_active(char **);
+extern "C" u8 fn_80264810(char **);
 extern "C" void fn_8017fec0(O *o);
 
 static inline u8 busy(E *e, O *o, u32 id) {
     u8 r = 0;
-    if (o == e->owner && id == e->owner_id && (e->delay != 0 || (e->data != 0 && SoundStream_is_active(&e->data)))) {
+    if (o == e->owner && id == e->owner_id && (e->delay != 0 || (e->data != 0 && fn_80264810(&e->data)))) {
         r = 1;
     }
     return r;

@@ -26,7 +26,7 @@ typedef struct Watch {
 extern "C" {
 extern char D_803af484[];
 void fn_80204340(void *queue, int msg, Character *a);
-void clr_set(Watch *w);
+void fn_800288dc(Watch *w);
 
 }
 extern "C" void fn_800287dc(Watch *w)
@@ -42,7 +42,7 @@ extern "C" void fn_800287dc(Watch *w)
         u8 bit = 1u << i;
         if ((w->reached & bit) == 0 && w->actor->anim_time >= 0.05f * st->frame[(u8)i]) {
             w->reached |= bit;
-            clr_set(w);
+            fn_800288dc(w);
         }
     }
 }

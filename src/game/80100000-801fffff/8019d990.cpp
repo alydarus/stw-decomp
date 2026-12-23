@@ -90,8 +90,8 @@ void fn_8019f390(Emitter *, const Config *);
 void fn_80199c64(f32 *, V4 *, V4 *);
 void fn_8019a8f8(Texture *, int, Rect *);
 V4 fn_8019f238(const V4 &v);    /* unit vector of v */
-f32 fn_80206100(int *);
-int fn_80206140(int *, int, int);
+f32 Rng_float(int *);
+int Rng_range(int *, int, int);
 double cos(double);
 double sin(double);
 void fn_8019d990(Emitter *o, const V4 &pos, const Config *c);
@@ -103,10 +103,10 @@ inline int Round(f32 x) {
 }
 inline f32 Wrap(f32 a) { return a - 6.2831855f * (f32)Round(a / 6.2831855f); }
 /* random number between lo and hi */
-#define RANDOM(lo, hi) (((hi) - (lo)) * fn_80206100(&sda_m6630) + (lo))
+#define RANDOM(lo, hi) (((hi) - (lo)) * Rng_float(&sda_m6630) + (lo))
 /* random number between -1 and 1 */
-inline f32 Spread() { return -fn_80206100(&sda_m6630) + fn_80206100(&sda_m6630); }
-inline int RandomInt(int lo, int hi) { return fn_80206140(&sda_m6630, lo, hi); }
+inline f32 Spread() { return -Rng_float(&sda_m6630) + Rng_float(&sda_m6630); }
+inline int RandomInt(int lo, int hi) { return Rng_range(&sda_m6630, lo, hi); }
 inline int RandomSize(const Emitter *o, f32 lo, f32 hi) { return RandomInt(o->Scaled(lo), o->Scaled(hi)); }
 
 void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
@@ -131,7 +131,7 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
     o->ez = 16.0f;
     f32 lo = 10.0f * c->speed;
     f32 hi = 40.0f * c->speed;
-    life = Round(o->life * (f32)fn_80206140(&sda_m6630, sda_m7ffc, 2 * sda_m7ffc));
+    life = Round(o->life * (f32)Rng_range(&sda_m6630, sda_m7ffc, 2 * sda_m7ffc));
     int i;
     f32 speed;
     {    /* ring in the horizontal plane */
@@ -139,12 +139,12 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
         for (i = 0; i < c->n[1]; i++) {
             u32 side = RandomSize(o, 50.0f, 100.0f);
             size = side | side << 16;
-            fn_8019a8f8(texture, fn_80206140(&sda_m6630, 1, 2), &uv);
+            fn_8019a8f8(texture, Rng_range(&sda_m6630, 1, 2), &uv);
             Sprite *s = o->Link(k);
             s->SetColour(col.r, col.g, col.b, col.a);
             s->SetPos(o->pos);
             s->SetSize(*(f32 *)&size);
-            s->SetSpin(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetSpin(Rng_range(&sda_m6630, 0, 0xff));
             s->SetRect(uv);
             V4 v(0.0f, RANDOM(lo, hi), RANDOM(lo, hi));
             f32 a = Wrap(RANDOM(-3.1415927f, 3.1415927f));
@@ -169,12 +169,12 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
         for (i = 0; i < c->n[0]; i++) {
             u32 side = RandomSize(o, 50.0f, 100.0f);
             size = side | side << 16;
-            fn_8019a8f8(texture, fn_80206140(&sda_m6630, 4, 5), &uv);
+            fn_8019a8f8(texture, Rng_range(&sda_m6630, 4, 5), &uv);
             Sprite *s = o->Link(k);
             s->SetColour(col.r, col.g, col.b, col.a);
             s->SetPos(o->pos);
             s->SetSize(*(f32 *)&size);
-            s->SetSpin(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetSpin(Rng_range(&sda_m6630, 0, 0xff));
             s->SetRect(uv);
             speed = RANDOM(lo, hi);
             V4 vel = fn_8019f238(V4(c->sx * Spread(), c->sy * RANDOM(0.25f, 1.0f), c->sz * Spread())) * speed;
@@ -197,12 +197,12 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
         for (i = 0; i < c->n[2]; i++) {
             u32 side = RandomSize(o, 50.0f, 100.0f);
             size = side | side << 16;
-            fn_8019a8f8(texture, fn_80206140(&sda_m6630, 6, 7), &uv);
+            fn_8019a8f8(texture, Rng_range(&sda_m6630, 6, 7), &uv);
             Sprite *s = o->Link(k);
             s->SetColour(col.r, col.g, col.b, col.a);
             s->SetPos(o->pos);
             s->SetSize(*(f32 *)&size);
-            s->SetSpin(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetSpin(Rng_range(&sda_m6630, 0, 0xff));
             s->SetRect(uv);
             speed = RANDOM(lo, hi);
             V4 vel = fn_8019f238(V4(c->sx * Spread(), c->sy * RANDOM(0.25f, 1.0f), c->sz * Spread())) * speed;
@@ -230,7 +230,7 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
             s->SetColour(col.r, col.g, col.b, col.a);
             s->SetPos(o->pos);
             s->SetSize(*(f32 *)&size);
-            s->SetSpin(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetSpin(Rng_range(&sda_m6630, 0, 0xff));
             s->SetRect(uv);
             speed = RANDOM(lo, hi);
             V4 vel = fn_8019f238(V4(c->sx * Spread(), c->sy * RANDOM(0.25f, 1.0f), c->sz * Spread())) * speed;
@@ -253,12 +253,12 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
         for (i = 0; i < c->n[6]; i++) {
             u32 side = RandomSize(o, 50.0f, 100.0f);
             size = side | side << 16;
-            fn_8019a8f8(texture, fn_80206140(&sda_m6630, 10, 11), &uv);
+            fn_8019a8f8(texture, Rng_range(&sda_m6630, 10, 11), &uv);
             Sprite *s = o->Link(k);
             s->SetColour(col.r, col.g, col.b, col.a);
             s->SetPos(o->pos);
             s->SetSize(*(f32 *)&size);
-            s->SetSpin(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetSpin(Rng_range(&sda_m6630, 0, 0xff));
             s->SetRect(uv);
             speed = RANDOM(lo, hi);
             V4 vel = fn_8019f238(V4(c->sx * Spread(), c->sy * RANDOM(0.25f, 1.0f), c->sz * Spread())) * speed;
@@ -281,12 +281,12 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
         for (i = 0; i < c->n[5]; i++) {
             u32 side = RandomSize(o, 50.0f, 100.0f);
             size = side | side << 16;
-            fn_8019a8f8(texture, fn_80206140(&sda_m6630, 8, 9), &uv);
+            fn_8019a8f8(texture, Rng_range(&sda_m6630, 8, 9), &uv);
             Sprite *s = o->Link(k);
             s->SetColour(col.r, col.g, col.b, col.a);
             s->SetPos(o->pos);
             s->SetSize(*(f32 *)&size);
-            s->SetSpin(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetSpin(Rng_range(&sda_m6630, 0, 0xff));
             s->SetRect(uv);
             speed = RANDOM(lo, hi);
             V4 vel = fn_8019f238(V4(c->sx * Spread(), c->sy * RANDOM(0.25f, 1.0f), c->sz * Spread())) * speed;
@@ -315,7 +315,7 @@ void fn_8019d990(Emitter *o, const V4 &pos, const Config *c) {
             s->SetColour(col.r, col.g, col.b, col.a);
             s->SetPos(o->pos);
             s->SetSize(*(f32 *)&size);
-            s->SetSpin(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetSpin(Rng_range(&sda_m6630, 0, 0xff));
             s->SetRect(uv);
             speed = RANDOM(lo, hi);
             V4 vel = fn_8019f238(V4(c->sx * Spread(), c->sy * RANDOM(0.25f, 1.0f), c->sz * Spread())) * speed;

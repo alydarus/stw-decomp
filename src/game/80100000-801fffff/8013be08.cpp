@@ -1,5 +1,5 @@
 extern "C" { void fn_8013e900(); void fn_8013e920(); void fn_8013e940(); void fn_8013e960(); void fn_8013e980(); void fn_8013e9a0();
-float fn_80206100(char *);
+float Rng_float(char *);
 extern char sda13_m6630;
 extern char D_8032369C[]; extern char D_80323690[]; }
 typedef void (*FP)();
@@ -35,6 +35,6 @@ D_80323680::D_80323680(Own1 *a, Own2 *b, int c, int d) : C_803236c8(a, b, c, d) 
     p->vt = D_8032369C; p->b = (int)b; p->fn = fn_8013e900;
     p->next = sda13_m7078; sda13_m7078 = p;
     p->vt = D_80323690;
-    m84 = 8.0f * fn_80206100(&sda13_m6630);
+    m84 = 8.0f * Rng_float(&sda13_m6630);
     m90 = 100.0f; m8c = 100.0f;
 }

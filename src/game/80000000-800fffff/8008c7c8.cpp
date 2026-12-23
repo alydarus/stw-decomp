@@ -19,7 +19,7 @@ struct EntityManager;
 extern "C" {
 extern EntityManager D_8035b330;
 extern Waypoint *sda13_m733c;    /* the table of waypoints */
-void fn_80066f40(EntityManager *, int entity, Character *);
+void EntityManager_trigger(EntityManager *, int entity, Character *);
 }
 struct Path {
     char p0[0xc];
@@ -40,6 +40,6 @@ extern "C" void fn_8008c7c8(Path *path) {
     int entity = sda13_m733c[path->waypoints[current]].entity;
     if (entity > -1) {
         int before = current - 1;
-        if (sda13_m733c[path->waypoints[before]].HasEntity(entity)) fn_80066f40(&D_8035b330, entity, path->owner);
+        if (sda13_m733c[path->waypoints[before]].HasEntity(entity)) EntityManager_trigger(&D_8035b330, entity, path->owner);
     }
 }

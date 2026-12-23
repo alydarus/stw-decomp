@@ -46,7 +46,7 @@ extern Camera D_80365d8c;
 extern f32 D_803c2c18[4];
 extern Flags D_803a64dc;
 double atan2(double, double);    /* 0x802d1ea0 */
-f32 fn_80012ad0(f32 *);
+f32 fabsf_ptr(f32 *);
 }
 /* rounds to the nearest whole number */
 static inline int Round(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
@@ -69,7 +69,7 @@ extern "C" void fn_80168ce8(Turn *t, const V3 *a, const V3 *b, const V3 *c, int 
     t->angle = d - 6.2831855f * Round(d / 6.2831855f);
     if (t->angle > 0.0f) t->dir = 1;
     else t->dir = -1;
-    t->angle = fn_80012ad0(&t->angle);
+    t->angle = fabsf_ptr(&t->angle);
     t->rate = s;
     if (t->quick) {
         if (t->angle >= 0.7853982f) {

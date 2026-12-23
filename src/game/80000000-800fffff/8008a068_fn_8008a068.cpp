@@ -15,7 +15,7 @@ extern u8 D_80478926;
 u8 fn_8008a494(O *o, const V4 *b, const V4 *c, int s1, s16 s2, int *x, u8 y, f32 f);
 int fn_8008ad94(O *o, const V4 *b, const V4 *c, int *d, f32 x);
 int fn_8008afe8(O *o, const V4 *b, const V4 *c, int *d, s16 e, f32 x);
-void FUN_8008ad54(O *o, int f);
+void SetActive__4PathFb(O *o, int f);
 }
 extern "C" u8 fn_8008a068(O *o, int *a, const V4 *b, int c, f32 f) {
     if (o->at064 == -1 && o->at066 == -1) {
@@ -28,7 +28,7 @@ extern "C" u8 fn_8008a068(O *o, int *a, const V4 *b, int c, f32 f) {
     if (o->at066 == -1) {
         o->at066 = fn_8008ad94(o, b, &o->at050, a, f);
         o->f76.b7 = 1;
-        if (o->at066 == -1) FUN_8008ad54(o, 1);
+        if (o->at066 == -1) SetActive__4PathFb(o, 1);
     }
     if (*a < 1) return 0;
     D_80478926 = o->f77.b1 != 0;
@@ -39,7 +39,7 @@ extern "C" u8 fn_8008a068(O *o, int *a, const V4 *b, int c, f32 f) {
     o->f77.b1 = 0;
     o->at064 = fn_8008afe8(o, b, &o->at050, a, c, f);
     o->f76.b5 = 1;
-    if (o->at064 == -1) FUN_8008ad54(o, 1);
+    if (o->at064 == -1) SetActive__4PathFb(o, 1);
     if (o->f76.b4) return 0;
     if (o->at064 == o->at066) {
         s16 i = o->at06a++;

@@ -110,8 +110,8 @@ extern S_m69c0 *sda_m69c0;
 void fn_801bd380(T *, E *);
 void fn_801bd728(T *, int *);
 int fn_80275374(S_134 *, int, C *, void *, float);
-void fn_8001f000(S_24c *, int, int, int, int);
-void fn_800217fc(S_24c *, int, int, int);
+void Activities_StartDodge(S_24c *, int, int, int, int);
+void Activities_StartExplosiveDeath(S_24c *, int, int, int);
 void fn_80021794(S_24c *, int);
 void fn_8004f294(C *, short, T_801bcfd4_4 *, unsigned char);
 void fn_8018072c(H *, const Vec4 *);
@@ -154,7 +154,7 @@ extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
             a->x24c.b1 = 1;
             a->x24c.b4 = 1;
             a->x24c.b11 = 1;
-            fn_8001f000(&e->a->x24c, 2, 0, 0, 1);
+            Activities_StartDodge(&e->a->x24c, 2, 0, 0, 1);
         } else {
             if (!a->vf0b8()) {
                 a = e->a;
@@ -165,7 +165,7 @@ extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
                             a->x24c.b1 = 1;
                             a->x24c.b4 = 1;
                             a->x24c.b11 = 1;
-                            fn_800217fc(&e->a->x24c, 0, 0, 0);
+                            Activities_StartExplosiveDeath(&e->a->x24c, 0, 0, 0);
                         }
                     } else if (e->x1a.b4 && a->x24c.x8 != 0xbe) {
                         a->x24c.b1 = 1;

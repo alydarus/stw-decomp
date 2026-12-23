@@ -24,11 +24,11 @@ typedef struct {
 extern Display *sda13_m7504;
 extern u8 fn_80066434(Ent_INFOTEXT_LABELLED *infotext);
 extern void fn_80066840(Ent_INFOTEXT_LABELLED *infotext);
-extern void fn_800668a0(Ent_INFOTEXT_LABELLED *infotext);
+extern void Entity_remove_from_update_list(Ent_INFOTEXT_LABELLED *infotext);
 extern void fn_800cd48c(Messages *messages, s32 text, int kind, u32 priority, f32 time);
-extern void fn_800cdef4(Messages *messages, s32 text, int kind);
+extern void Remove__8MessagesFPCci(Messages *messages, s32 text, int kind);
 extern void fn_800d0eb4(TextPair *pair, s32 text, int);
-extern void fn_800d12b4(TextPair *pair);
+extern void Hide__8TextPairFv(TextPair *pair);
 
 void fn_801d134c(Ent_INFOTEXT_LABELLED *infotext) {
     if (fn_80066434(infotext) != 0 && infotext->active == 0) {
@@ -42,11 +42,11 @@ void fn_801d134c(Ent_INFOTEXT_LABELLED *infotext) {
         return;
     }
     if (fn_80066434(infotext) == 0 && infotext->active != 0) {
-        fn_800668a0(infotext);
+        Entity_remove_from_update_list(infotext);
         if (infotext->as_text_pair != 0) {
-            fn_800d12b4(&sda13_m7504->text_pair);
+            Hide__8TextPairFv(&sda13_m7504->text_pair);
             return;
         }
-        fn_800cdef4(&sda13_m7504->messages, infotext->text, 0);
+        Remove__8MessagesFPCci(&sda13_m7504->messages, infotext->text, 0);
     }
 }

@@ -19,7 +19,7 @@ extern void fn_80020bdc(S24c *, int, u16);
 extern void fn_80020cdc(S24c *, int, u16, float);
 extern void fn_80020ddc(S24c *, int);
 extern void fn_80020ed4(S24c *, int, V3 *, int);
-extern void fn_8001f000(S24c *, int, int, int, int);
+extern void Activities_StartDodge(S24c *, int, int, int, int);
 extern void fn_800212d8(S24c *, int, int);
 extern void fn_80020fc4(S24c *, int, int);
 extern void fn_80021348(S24c *);
@@ -82,7 +82,7 @@ void fn_800529e0(O *o, u16 id, int a, V3 *v, int b) {
         fn_80020ed4(&o->activity, a, v, 1);
         break;
     case 0xb:
-        fn_8001f000(s, 3, 0, 1, 1);
+        Activities_StartDodge(s, 3, 0, 1, 1);
         break;
     case 0xc:
         fn_800212d8(s, a, b);

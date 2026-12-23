@@ -35,7 +35,7 @@ struct Orbit {
 extern "C" {
 double cos(double);
 double sin(double);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 void fn_801f002c(Orbit *o, f32 r);
 void fn_801efe60(Orbit *o, u8 armed);
 }
@@ -78,7 +78,7 @@ void fn_801efe60(Orbit *o, u8 armed)
     switch (o->aim_mode) {
     case 2: {
         V *p = o->focus->vf098();
-        o->heading = fn_802d1ea0(p->x - o->x, p->z - o->z);
+        o->heading = atan2(p->x - o->x, p->z - o->z);
         break;
     }
     }

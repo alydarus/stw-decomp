@@ -2,12 +2,12 @@
 //CPP
 struct O24 { virtual int v0(); };
 struct S24 { char p[0x3f44]; O24 **arr; unsigned n; };
-extern "C" int fn_helper156(int, int);
+extern "C" int stricmp(int, int);
 extern "C" O24 *fn_8006b4fc(S24 *s, int x) {
     unsigned i;
     for (i = 0; i < s->n; i++) {
         O24 *o = s->arr[i];
-        if (fn_helper156(o->v0(), x) == 0) return s->arr[i];
+        if (stricmp(o->v0(), x) == 0) return s->arr[i];
     }
     return 0;
 }

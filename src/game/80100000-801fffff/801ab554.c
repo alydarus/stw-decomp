@@ -36,7 +36,7 @@ extern void fn_8021ede0(char *, u16);
 extern void fn_8021f974(char *, u16);
 extern void fn_80211d54(char *, u16);
 extern void fn_80214aa4(char *, u16);
-extern void fn_80213d60(char *, u16);
+extern void Init__1OFi(char *, u16);
 extern void fn_8021c4c0(char *, u16);
 extern void fn_8021d030(char *, u16);
 extern void fn_80280b08(char *, u16);
@@ -87,7 +87,7 @@ static inline void body(EffectCounts *a, Effects_188 *o) {
     fn_8007bad8("\nm_explosion_rings %fK\n", sda2_m5084);
     fn_80214aa4(o->m_magic_dusts, a->magicdust);
     fn_8007bad8("\nm_magic_dusts %fK\n", sda2_m5084);
-    fn_80213d60(o->m_highlights, a->objhighlights);
+    Init__1OFi(o->m_highlights, a->objhighlights);
     fn_8007bad8("\nm_highlights %fK\n", sda2_m5084);
     fn_8021c4c0(o->m_shrines, a->shrines);
     fn_8007bad8("\nm_shrines %fK\n", sda2_m5084);

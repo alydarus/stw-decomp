@@ -51,7 +51,7 @@ struct S_8014cbe8 {
 };
 
 extern "C" {
-void v1(S_8014cbe8 *t, int n);
+void fn_8014ccc4(S_8014cbe8 *t, int n);
 void fn_8014cbe8(S_8014cbe8 *self);
 }
 
@@ -66,7 +66,7 @@ extern "C" void fn_8014cbe8(S_8014cbe8 *self) {
         return;
     }
     if (self->x20->bone6_mtx()->m[2][3] > -144.0f) {
-        v1(self, 9);
+        fn_8014ccc4(self, 9);
         self->x78 = 1.5f;
     }
 }

@@ -12,12 +12,12 @@ typedef struct {
 } Entry;
 
 extern void *sda13_m6a54;
-int fn_80194268(void *table, int handle);
+int neg_minus_one(void *table, int handle);
 void fn_80193e28(void *table, int *handle);
 
 void fn_8021c774(Entry *entry)
 {
-    if ((u8)fn_80194268(sda13_m6a54, entry->handle)) {
+    if ((u8)neg_minus_one(sda13_m6a54, entry->handle)) {
         fn_80193e28(sda13_m6a54, &entry->handle);
     }
 }

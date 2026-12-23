@@ -11,7 +11,7 @@ typedef struct { int eventType; } Ev;
 extern StepStatus D_8034b344;
 extern CPU D_804761f0;
 extern TS D_8047614c;
-extern void fn_802c2d6c(int, const char *, ...);
+extern void MWTRACE(int, const char *, ...);
 extern int TRKDoNotifyStopped(int);
 static inline BOOL TRKTargetStepDone(void) {
     BOOL result = 1;
@@ -30,7 +30,7 @@ static inline BOOL TRKTargetStepDone(void) {
 static inline void TRKTargetSetStopped(int v) { D_8047614c.stopped = v; }
 static inline int TRKTargetDoStep(void) {
     D_8034b344.active = 1;
-    fn_802c2d6c(1, "TargetDoStep()\n");
+    MWTRACE(1, "TargetDoStep()\n");
     D_804761f0.msr |= 0x400;
     if (D_8034b344.type == 0 || D_8034b344.type == 0x10) D_8034b344.count--;
     TRKTargetSetStopped(0);

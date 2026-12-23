@@ -23,7 +23,7 @@ static const char *earlierText[1] = {
 extern "C" char D_8032ea68[];
 extern "C" char D_8038b774[];
 extern "C" void fn_80078a88(void);
-extern "C" void fn_80074914(void);
+extern "C" void __dt__13Page_80074914Fv(void);
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
@@ -33,12 +33,12 @@ struct E {
     int x0; u16 x4; u16 x6;
     E &operator=(const E &o) { x0 = o.x0; x4 = o.x4; x6 = o.x6; return *this; }
 };
-extern "C" void fn(void *, E *);
+extern "C" void fn_800a92fc(void *, E *);
 struct AE {
     E *p;
     void set(u32 c) {
-        if (p) { __destroy_new_array(p, (void *)fn_80074914); p = 0; }
-        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_80078a88, (void *)fn_80074914, 8, c);
+        if (p) { __destroy_new_array(p, (void *)__dt__13Page_80074914Fv); p = 0; }
+        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_80078a88, (void *)__dt__13Page_80074914Fv, 8, c);
     }
 };
 struct AB {
@@ -61,7 +61,7 @@ void O::init(int cnt) {
     x14.set((xc + 7) >> 3);
     x18.set(xc * 16);
     for (int i = 0; i < (xc + 7) >> 3; i++) x14.p[i] = 0;
-    for (int i = 0; i < xc; i++) fn(D_8038b774, &x10.p[i]);
+    for (int i = 0; i < xc; i++) fn_800a92fc(D_8038b774, &x10.p[i]);
     int k = 0;
     u16 a1; E *p; int a0; E *d; E *s;
     for (int i = 0; i < xc; i++) {

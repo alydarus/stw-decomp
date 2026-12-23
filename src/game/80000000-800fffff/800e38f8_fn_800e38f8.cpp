@@ -28,8 +28,8 @@ extern char D_8038b774[];
 extern "C" void __destroy_new_array(void *, void *(*)(void *, s16));
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_800a9508(void *, int);
-extern "C" void *FUN_800e5020(void *, s16);
-extern "C" void *FUN_80074914(void *, s16);
+extern "C" void *__dt__7EmitterFv(void *, s16);
+extern "C" void *__dt__13Page_80074914Fv(void *, s16);
 
 /* Hands every entry's id at +0x4 to fn_800a9508 on the table at 0x8038b774. */
 static inline void x20_i1(S800e38f8 *o) {
@@ -42,7 +42,7 @@ static inline void x20_i1(S800e38f8 *o) {
 
 extern "C" void fn_800e38f8(S800e38f8 *o) {
     if (o->x8) {
-        __destroy_new_array(o->x8, FUN_800e5020);
+        __destroy_new_array(o->x8, __dt__7EmitterFv);
         o->x8 = 0;
     }
     if (o->xc) {
@@ -51,11 +51,11 @@ extern "C" void fn_800e38f8(S800e38f8 *o) {
     }
     x20_i1(o);
     if (o->x20) {
-        __destroy_new_array(o->x20, FUN_80074914);
+        __destroy_new_array(o->x20, __dt__13Page_80074914Fv);
         o->x20 = 0;
     }
     if (o->x28) {
-        __destroy_new_array(o->x28, FUN_80074914);
+        __destroy_new_array(o->x28, __dt__13Page_80074914Fv);
         o->x28 = 0;
     }
     if (o->x24) {

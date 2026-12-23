@@ -28,10 +28,10 @@ void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_80359ce0[];
 extern char D_80339930[];
 extern char D_80307400[];
-extern "C" P8 *fn_80062af0(char *, int);
+extern "C" P8 *Table_get_word(char *, int);
 static inline void setp(P8 *d, char *base, int id) {
     P8 *r;
-    r = fn_80062af0(base, id);
+    r = Table_get_word(base, id);
     d->a = r->a;
     d->b = r->b;
 }
@@ -60,13 +60,13 @@ inline void E_80219d00::setup(int i) {
     setp(&x7c.p, D_80359ce0 + 0x18, 0x37);
     x7c.flag = 1;
     for (j = 0; j < 4; j++) {
-        ((*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x39));
+        ((*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x39));
         (*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).flag = 1;
     }
     for (j = 0; j < 10; j++) {
-        ((*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x3a));
+        ((*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
         (*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).flag = 1;
-        ((*(I *)((char *)xd0 + (j) * (int)sizeof(I))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x3a));
+        ((*(I *)((char *)xd0 + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
         (*(I *)((char *)xd0 + (j) * (int)sizeof(I))).flag = 1;
     }
 }

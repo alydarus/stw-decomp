@@ -41,12 +41,12 @@ extern char D_8031bc78[];
 extern "C" void fn_80007d68(T *, char *);
 extern "C" char *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" void fn_8000bbc8(F *);
+extern "C" void Close__10PackedFileFv(F *);
 extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" int fn_800a9d00(O *, char *, u32, int);
+extern "C" int Convert__12TextDatabaseFPUsii(O *, char *, u32, int);
 extern "C" void fn_800a9e0c(O *, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -91,9 +91,9 @@ extern "C" void fn_800a9b5c(O *o, char *name) {
         f.Read(buf, n);
         buf[n] = 0;
         buf[n + 1] = 0;
-        fn_8000bbc8(&f);
+        Close__10PackedFileFv(&f);
     }
-    o->x18 = fn_800a9d00(o, buf, n + 2, o->x0);
+    o->x18 = Convert__12TextDatabaseFPUsii(o, buf, n + 2, o->x0);
     fn_80268d78(buf);
     fn_800a9e0c(o, o->x18);
 }

@@ -13,14 +13,14 @@ typedef struct {
 typedef struct { f32 x, y, z, w; } Vec4;
 
 extern int sda_m6630;
-float fn_80206100(void *);
+float Rng_float(void *);
 void fn_80203088(void *, const Vec4 *, const Vec4 *, Bolt *);
 
 void fn_80202f78(void *pattern, const Vec4 *left, const Vec4 *right, const Vec4 *end,
                  Bolt *bolts, u8 count) {
     int i;
     for (i = 0; i < count; i++) {
-        float random = fn_80206100(&sda_m6630);
+        float random = Rng_float(&sda_m6630);
         Bolt *bolt = &bolts[i];
         bolt->taper = 1;
         bolt->scale = 4.5f + random;

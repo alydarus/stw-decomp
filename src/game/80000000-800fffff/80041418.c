@@ -40,7 +40,7 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern char sda_m6630;
 extern void fn_8004adf0(A *, int, E *);
-extern float fn_80206100(void *);
+extern float Rng_float(void *);
 extern double cos(double);
 extern double sin(double);
 extern void fn_80020ed4(F8 *, V4 *, V3 *, int);
@@ -127,7 +127,7 @@ int fn_80041418(A *o, V3 *v, u8 flag, A *t) {
         dx = dx * inv;
         dy = dy * inv;
         dz = dz * inv;
-        if (fn_80206100(&sda_m6630) < 0.5f) {
+        if (Rng_float(&sda_m6630) < 0.5f) {
             float c = cos(0.7853982f);
             float s = sin(0.7853982f);
             rx = dx * c + dz * s;

@@ -17,7 +17,7 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_8027ac78(void *, int, char *, u8 *);
+extern void fn__10O_8027ac78Fiii(void *, int, char *, u8 *);
 extern void fn_8027c0b8(void);
 extern void fn_8027c170(void);
 void fn_8027a6f8(O *o, int key, const Cfg *cfg) {
@@ -72,7 +72,7 @@ void fn_8027a6f8(O *o, int key, const Cfg *cfg) {
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x18 at 0x8027a88c) */
         sz = j * 0xbb4;
-        fn_8027ac78((char *)o->x8 + sz, j, o->x10, &o->x2c);
+        fn__10O_8027ac78Fiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
         ((void **)o->xc)[j] = (char *)o->x8 + sz;
     }
 }

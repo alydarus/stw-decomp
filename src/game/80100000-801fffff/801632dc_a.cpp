@@ -5,6 +5,6 @@
 
 struct V4 { float a, b, c, d; V4() {} V4(const V4 &o) { a = o.a; b = o.b; c = o.c; d = o.d; } };
 struct T;
-V4 get(T *, int, int, int);
-void g(T *, int, V4 *);
-extern "C" void fn_801632dc(T *t, int k, int u) { V4 b = get(t, u, k, 1); g(t, k, &b); }
+extern "C" V4 fn_80163650(T *, int, int, int);
+extern "C" void fn_80163540(T *, int, V4 *);
+extern "C" void fn_801632dc(T *t, int k, int u) { V4 b = fn_80163650(t, u, k, 1); fn_80163540(t, k, &b); }

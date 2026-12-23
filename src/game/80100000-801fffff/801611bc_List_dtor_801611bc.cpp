@@ -1,6 +1,6 @@
 /* List_dtor_801611bc @ 801611bc  EXACT GC/2.7 -O4,s (list-fam) - worker B */
 //CPP
-void fn_80268d78(void *);
+extern "C" void fn_80268d78(void *);
 struct N { char pad[16]; N *next; };
 struct L_801611bc { N *head; N *cur; ~L_801611bc(); };
 L_801611bc::~L_801611bc() { while (head != 0) { cur = head->next; fn_80268d78(head); head = cur; } head = 0; cur = 0; }

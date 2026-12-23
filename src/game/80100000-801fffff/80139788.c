@@ -30,13 +30,13 @@ extern char D_803af484[];
 extern char D_802fb6c8[];
 extern int sda_m6630;
 extern void fn_801374a0(T *);
-extern f32 fn_80206100(int *);
-extern int fn_80206120(int *, int);
+extern f32 Rng_float(int *);
+extern int Rng_int(int *, int);
 extern void fn_80204340(char *, int, A *);
-extern X *fn_800e9124(void *);
+extern X *AttackTable_get(void *);
 extern void fn_8012a564(C *, int, int);
 extern void fn_8003d900(G *, f32 *, int, int);
-extern f32 fn_80012ad0(void *);
+extern f32 fabsf_ptr(void *);
 extern void fn_80139e10(T *, int, int);
 extern void fn_8007bad8(const char *, ...);
 extern void fn_8007bb7c(void);
@@ -113,7 +113,7 @@ void fn_80139788(T *t) {
     }
     if (t->x94.a0) {
         t->x74 = 0.0f;
-        t->x8c = t->x90 * fn_80206100(&sda_m6630);
+        t->x8c = t->x90 * Rng_float(&sda_m6630);
         t->x94.a0 = 0;
         tick(t);
         return;
@@ -138,7 +138,7 @@ void fn_80139788(T *t) {
         fn_80204340(D_803af484, 0x84, t->x2c);
         c = t->x30;
         c->xac = 0x33;
-        x = fn_800e9124(c->x24);
+        x = AttackTable_get(c->x24);
         setr(c, x->x50, x->x78);
         c->x3c.a3 = 1;
         c->xc8 = 1;
@@ -179,8 +179,8 @@ void fn_80139788(T *t) {
         t->x96 = 0;
     } else if (a->x320 < 64.0f) {
         f32 dd;
-        fn_800e9124(a);
-        dd = fn_80012ad0(t->x68) - t->x88;
+        AttackTable_get(a);
+        dd = fabsf_ptr(t->x68) - t->x88;
         if (t->x94.a3 && t->x2c->x320 < dd * dd) {
             t->x96 = 3;
             go = 1;
@@ -196,13 +196,13 @@ void fn_80139788(T *t) {
                 break;
             case 0:
             case 3: {
-                f32 ds = t->x84 + fn_80012ad0(t->x68);
+                f32 ds = t->x84 + fabsf_ptr(t->x68);
                 if (t->x94.a2 && t->x2c->x320 > ds * ds) {
                     t->x96 = 0;
                     go = 1;
                 } else {
                     go = t->x94.a5;
-                    if (fn_80206100(&sda_m6630) > 0.5f) t->x96 = 2;
+                    if (Rng_float(&sda_m6630) > 0.5f) t->x96 = 2;
                     else t->x96 = 1;
                 }
                 break;
@@ -211,9 +211,9 @@ void fn_80139788(T *t) {
         }
     }
     if (go) {
-        if (t->x94.a6 && fn_80206120(&sda_m6630, 100) < 0x32) fn_80139e10(t, t->x96, 0);
+        if (t->x94.a6 && Rng_int(&sda_m6630, 100) < 0x32) fn_80139e10(t, t->x96, 0);
         else fn_80139e10(t, t->x96, t->x94.a7);
         return;
     }
-    t->x8c = t->x90 * fn_80206100(&sda_m6630);
+    t->x8c = t->x90 * Rng_float(&sda_m6630);
 }

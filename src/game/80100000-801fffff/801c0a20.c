@@ -48,7 +48,7 @@ typedef struct {
 
 extern char sda_m6630;
 extern void fn_801c1e24(Params *, const Params *);
-extern int fn_80206140(char *, int, int);
+extern int Rng_range(char *, int, int);
 
 static inline u8 valid(Item *item, const Params *params) {
     fn_801c1e24(&item->params, params);
@@ -77,7 +77,7 @@ void fn_801c0a20(Item *item, const Params *params, void *config) {
     item->emissionStopped = 0;
     item->burstLeft = item->burstLength = params->burstLength;
     if (maxRepeats != 0) {
-        item->repeatsLeft = item->repeats = fn_80206140(&sda_m6630, params->minRepeats, maxRepeats);
+        item->repeatsLeft = item->repeats = Rng_range(&sda_m6630, params->minRepeats, maxRepeats);
     } else {
         item->repeatsLeft = item->repeats = 0;
     }

@@ -20,7 +20,7 @@ struct Unit {
 };
 extern "C" {
 extern int sda_m6630;    /* random number state */
-float fn_80206100(void *);
+float Rng_float(void *);
 }
 struct Block {
     char p0[0x2c];
@@ -42,7 +42,7 @@ extern "C" void fn_8012ef50(Block *block, float least) {
     }
     s8 n = block->unit->stats->block_up_time;
     if (n > 0) {
-        block->timer = 0.5f * (fn_80206100(&sda_m6630) * block->unit->stats->BlockUpTime()) + 0.5f * block->unit->stats->BlockUpTime();
+        block->timer = 0.5f * (Rng_float(&sda_m6630) * block->unit->stats->BlockUpTime()) + 0.5f * block->unit->stats->BlockUpTime();
         if (block->timer < least) block->timer = least;
     } else {
         block->timer = least;

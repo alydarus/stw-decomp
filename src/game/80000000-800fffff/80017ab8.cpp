@@ -38,7 +38,7 @@ struct Activity_turn : Activity {
     void f();               /* 800173d8 */
     void fn_80017ab8();
 };
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" float sda_m8000;
 extern "C" float D_80360434[];
 /* returns whether the owner now has the wanted direction (the DOL tests the low byte, 0x80017d78) */
@@ -67,7 +67,7 @@ void Activity_turn::fn_80017ab8() {
         t.y = o->targetPos.y - o->pos.y;
         t.x = o->targetPos.x - o->pos.x;
         d = t;
-        o->targetAngle = (float)fn_802d1ea0(d.x, d.z);
+        o->targetAngle = (float)atan2(d.x, d.z);
         ang = o->targetDelta = wrap(o->targetAngle - o->yaw, 6.2831855f);
     }
     float lim = turnRate(owner);

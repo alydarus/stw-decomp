@@ -19,10 +19,10 @@ struct Order_80313b5c {
     f32 heading;
     int state;
 };
-extern "C" double fn_802d1ea0(double, double);       /* atan2 */
+extern "C" double atan2(double, double);       /* atan2 */
 /* heading from the owner to the target */
 extern "C" void fn_80030ecc(Order_80313b5c *o, Character *target) {
     Character *c = o->owner;
-    o->heading = fn_802d1ea0(target->pos.x - c->pos.x, target->pos.z - c->pos.z);
+    o->heading = atan2(target->pos.x - c->pos.x, target->pos.z - c->pos.z);
     o->state = 5;
 }

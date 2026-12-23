@@ -18,13 +18,13 @@ void fn_800cd48c(void *, void *, int, int, f32);
 void *fn_80076740(void *, int, int);
 void fn_80159cc4(int);
 void fn_8015f5b8(VO **);
-int fn_8006a218(void *, void *);
+int EntityManager_get_entity_mapped(void *, void *);
 void Entity_set_enabled(int, int);
-void fn_800cdef4(void *, void *, int);
-void fn_800668a0(T *);
+void Remove__8MessagesFPCci(void *, void *, int);
+void Entity_remove_from_update_list(T *);
 }
 static inline void snd(void *h) {
-    if (h) Entity_set_enabled(fn_8006a218(D_8035b330, h), 1);
+    if (h) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, h), 1);
 }
 extern "C" void fn_8028c45c(T *t) {
     switch (t->st) {
@@ -52,7 +52,7 @@ extern "C" void fn_8028c45c(T *t) {
     case 1:
         if (D_80360434.a > sda13_m6070) {
             if (t->x3c) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x3c), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x3c), 1);
                 sda13_m6070 = 1.0f + D_80360434.a;
             }
             t->st = 2;
@@ -61,7 +61,7 @@ extern "C" void fn_8028c45c(T *t) {
     case 2:
         if (D_80360434.a > sda13_m6070) {
             if (t->x40) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x40), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x40), 1);
                 sda13_m6070 = 1.0f + D_80360434.a;
             }
             t->st = 3;
@@ -70,11 +70,11 @@ extern "C" void fn_8028c45c(T *t) {
     case 3:
         if (D_80360434.a > sda13_m6070) {
             if (t->x44) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x44), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x44), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             if (t->x50) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x50), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x50), 1);
                 if (!t->x44) sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 4;
@@ -83,11 +83,11 @@ extern "C" void fn_8028c45c(T *t) {
     case 4:
         if (D_80360434.a > sda13_m6070) {
             if (t->x48) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x48), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x48), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             if (t->x54) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x54), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x54), 1);
                 if (!t->x48) sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 5;
@@ -96,11 +96,11 @@ extern "C" void fn_8028c45c(T *t) {
     case 5:
         if (D_80360434.a > sda13_m6070) {
             if (t->x4c) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x4c), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x4c), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             if (t->x58) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x58), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x58), 1);
                 if (!t->x4c) sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 6;
@@ -109,7 +109,7 @@ extern "C" void fn_8028c45c(T *t) {
     case 6:
         if (D_80360434.a > sda13_m6070) {
             if (t->x5c) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, t->x5c), 1);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x5c), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 7;
@@ -117,7 +117,7 @@ extern "C" void fn_8028c45c(T *t) {
         break;
     case 7:
         if (D_80360434.a > sda13_m6070) {
-            if (t->x60) Entity_set_enabled(fn_8006a218(D_8035b330, t->x60), 1);
+            if (t->x60) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x60), 1);
             {
                 f32 one = 1.0f, half = 0.5f;
                 sda13_m6070 = D_80360434.a;
@@ -134,8 +134,8 @@ extern "C" void fn_8028c45c(T *t) {
         break;
     case 8:
         if (D_80360434.a > sda13_m6070) {
-            if (t->x28) fn_800cdef4(g_stats + 0x1ac8, t->x28, 3);
-            fn_800668a0(t);
+            if (t->x28) Remove__8MessagesFPCci(g_stats + 0x1ac8, t->x28, 3);
+            Entity_remove_from_update_list(t);
         }
         break;
     case 9:
@@ -146,7 +146,7 @@ extern "C" void fn_8028c45c(T *t) {
         snd(t->x58);
         snd(t->x5c);
         snd(t->x60);
-        fn_800668a0(t);
+        Entity_remove_from_update_list(t);
         break;
     }
 }

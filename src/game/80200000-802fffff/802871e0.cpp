@@ -10,7 +10,7 @@ struct Blender { char p0[16]; };
 extern "C" {
 void fn_8007b3ec(Blender *);
 void FUN_800abb38(Blender *, Blender *);
-u8 fn_801ee234(void *);
+u8 Rage_is_active(void *);
 void fn_801ee260(void *);
 }
 /* animation player of an actor */
@@ -70,5 +70,5 @@ Act802871e0::Act802871e0(Actor *a) : Activity(a, 0x29) {
     f1 = 0;
     f2 = 0;
     a->animation.Loop(0);
-    if (a->power && fn_801ee234(a->power)) fn_801ee260(a->power);
+    if (a->power && Rage_is_active(a->power)) fn_801ee260(a->power);
 }

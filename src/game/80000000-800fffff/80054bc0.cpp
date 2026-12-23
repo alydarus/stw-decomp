@@ -51,7 +51,7 @@ struct BB { char p[0x2c]; E *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 -
 struct A { char p[0x104]; BB *x104; };
 struct E { char p[0x14]; V3 pos; char p20[0x234 - 0x20]; F8 f234; char p235[0x30c - 0x235]; F8 f30c; char p30d[0x548 - 0x30d]; A *x548; char p54c[0x588 - 0x54c]; E **x588; char p58c[4]; float *x590; char p594[4]; int x598; };
 extern char D_8035b330[];
-extern "C" G *fn_8006a218(char *, u32);
+extern "C" G *EntityManager_get_entity_mapped(char *, u32);
 extern "C" E *fn_80054bc0(E *o, V3 *dir, f32 r) {
     f32 r2 = r * r;
     int n = o->x598;
@@ -74,7 +74,7 @@ extern "C" E *fn_80054bc0(E *o, V3 *dir, f32 r) {
                 E *t;
                 BB *b = a->x104;
                 if (b->f3c.a4) {
-                    if (b->x98) t = fn_8006a218(D_8035b330, b->x98)->get();
+                    if (b->x98) t = EntityManager_get_entity_mapped(D_8035b330, b->x98)->get();
                     else t = 0;
                 } else {
                     t = b->x2c;

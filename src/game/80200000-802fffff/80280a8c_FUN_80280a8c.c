@@ -9,14 +9,14 @@ typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
 typedef struct S { int cap; int n; E *items; E **arr; } S;
 extern int sda13_m6a54;
-u8 fn_80194268(int, int);
+u8 neg_minus_one(int, int);
 void fn_80194014(int, int *, int);
 
 void fn_80280a8c(S *p) {
     E *e; int i;
     for (i = 0; i < p->n; i++) {
         e = p->arr[i];
-        if (fn_80194268(sda13_m6a54, e->x24) != 0) {
+        if (neg_minus_one(sda13_m6a54, e->x24) != 0) {
             fn_80194014(sda13_m6a54, &e->x24, 1);
         }
     }

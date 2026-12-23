@@ -17,7 +17,7 @@ void fn_800c8fe0(void *a, void *b, u8 r, u32 c);
 void fn_800cafe4(void *a, void *b, u8 r, u32 c);
 void fn_800bdfc8(void *a, void *b, u8 r, u32 c);
 void fn_800c31d0(void *a, void *b, u8 r, u32 c);
-void fn_800c4d30(void *a, void *b, u8 r, u32 c);
+void fn_800c4d30__1OFP4PooliUi(void *a, void *b, u8 r, u32 c);
 void fn_800c60d8(void *a, void *b, u8 r, u32 c);
 void fn_800c2530(void *a, void *b, u8 r, u32 c, Pt p, float f);
 void fn_800cb170(void *a, void *b, u8 r, u32 c);
@@ -61,7 +61,7 @@ void fn_800bd888(char *s)
     fn_800c31d0(s + 0x1c4, s + 0x1c54, r, c);
     c += 9;
     for (; c >= 16; c -= 16) r++;
-    fn_800c4d30(s + 0xd0, s + 0x1c54, r, c);
+    fn_800c4d30__1OFP4PooliUi(s + 0xd0, s + 0x1c54, r, c);
     c += 7;
     for (; c >= 16; c -= 16) r++;
     fn_800c60d8(s + 0x1c44, s + 0x1c54, r, c);

@@ -79,7 +79,7 @@ struct SampleHeader { u32 version; char p4[0x4e - 4]; };
 enum { HEADER_BYTES = 0x4e };
 struct Request { char p0[0x20]; };
 extern "C" {
-void fn_8000bbc8(PackedFile *);
+void Close__10PackedFileFv(PackedFile *);
 void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
 void *fn_80268964(u32);
@@ -137,7 +137,7 @@ int fn_8026549c(const char *name) {
     if (!headerFile.IsReady()) return 0;
     if (headerFile.Length() != HEADER_BYTES) return 0;
     headerFile.Read(&header, HEADER_BYTES);
-    fn_8000bbc8(&headerFile);
+    Close__10PackedFileFv(&headerFile);
     PackedFile soundFile;
     soundFile.Use(soundName);
     if (!soundFile.IsReady()) return 0;

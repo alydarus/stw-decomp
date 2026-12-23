@@ -63,8 +63,8 @@ void MeleeModule_choose_state(Melee *m);
 u8 fn_8008a920(char *moves, Fighter *target);
 int fn_80049138(Fighter *self, Fighter *target);
 void fn_8014218c(Melee *m);
-void sw_state(void *sm);
-void set_mode(Melee *m, int mode);
+void fn_8012b8c4(void *sm);
+void fn_80142738(Melee *m, int mode);
 f32 Rng_float(int *rng);
 
 static inline u16 hit_pending(const Activity *a)
@@ -114,9 +114,9 @@ void fn_80141f68(Melee *m)
     if (res == 0)
         fn_8014218c(m);
     else if (res == 1)
-        sw_state(m->sm);
+        fn_8012b8c4(m->sm);
     m->x50 = 0.0f;
-    set_mode(m, 3);
+    fn_80142738(m, 3);
     scale = 0.1f * (f32)m->self->skill;
     delay = m->delay;
     if (m->target && m->target->guard > 0.1f * (f32)m->target->skill) scale = 1.0f;

@@ -11,12 +11,12 @@ typedef struct {
 } Ent_USE_PACKAGE;
 
 extern char D_8035B330[], D_803A871C[], D_803CA774[];
-void fn_80066f40(void *, int, int);
+void EntityManager_trigger(void *, int, int);
 void fn_80146978(void *, const void *);
 
 void fn_801bf2bc(Ent_USE_PACKAGE *package) {
     if (package->triggerEntity) {
-        fn_80066f40(D_8035B330, package->entityId, 0);
+        EntityManager_trigger(D_8035B330, package->entityId, 0);
         return;
     }
     fn_80146978(D_803A871C, D_803CA774);

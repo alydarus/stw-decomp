@@ -30,7 +30,7 @@ void fn_80028d90(T *, void *);
 void fn_80058058(void *, int, int, int, int, int, int);
 void fn_8018a99c(void *, int);
 void fn_8018a870(void *);
-void fn_80022bbc(T *, int);
+void __dt__8ActivityFv(T *, int);
 }
 static inline u8 valid(T *t) {
     if (!t->x18) return 0;
@@ -83,7 +83,7 @@ extern "C" T *fn_80027898(T *t) {
                 } else {
                     w->x236.b5 = 0;
                 }
-                fn_80022bbc(t, 0);
+                __dt__8ActivityFv(t, 0);
             }
         }
     }

@@ -13,7 +13,7 @@ extern R sda_m6630;
 extern const float sda2_m6b80;
 extern M D_8038b718;
 extern char D_803c76ec[];
-extern float fn_80206100(R *);
+extern float Rng_float(R *);
 extern double cos(double);
 extern double sin(double);
 extern void fn_801b8a50(void *, V4 *, E *, V3 *, u8, char *);
@@ -44,7 +44,7 @@ void fn_800a4498(O *o) {
     V4 q;
     base = 4.0f;
     ang = o->x28;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->x18 != 0) base += Rng_float(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;

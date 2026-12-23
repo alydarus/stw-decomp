@@ -38,7 +38,7 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
-int fn_8007675c(char *, int, int);
+extern "C" int fn_8007675c(char *, int, int);
 typedef struct S802720f8 {
     char p0[0x3c];
     int  x3c;

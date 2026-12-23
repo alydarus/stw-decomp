@@ -12,8 +12,8 @@ struct Order_80030d44 {
     int xb4;
 };
 extern int sda13_m6630;       /* state of the random numbers */
-extern "C" int fn_80206120(int *state, int maximum);
+extern "C" int Rng_int(int *state, int maximum);
 extern "C" void fn_80030d44(Order_80030d44 *o) {
     o->xb4 = 1;
-    o->x94 = fn_80206120(&sda13_m6630, 20) + 20;
+    o->x94 = Rng_int(&sda13_m6630, 20) + 20;
 }

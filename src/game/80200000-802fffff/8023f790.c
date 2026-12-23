@@ -10,7 +10,7 @@ extern char D_8038F4F4[];
 
 extern u8 sda_m638a;
 
-void fn_8018c454(void *, int);
+void __dt__8BallistaFv(void *, int);
 
 void *fn_8023f790(void *o) {
 
@@ -26,7 +26,7 @@ void *fn_8023f790(void *o) {
 
         sda_m638a = 0;
 
-        fn_8018c454(o, 0);
+        __dt__8BallistaFv(o, 0);
 
     }
 

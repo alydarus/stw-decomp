@@ -52,14 +52,14 @@ struct Ent_ACT_ANIMATE {
 };
 extern "C" {
 void fn_800440ec(Character *, int, int);
-void fn_800666ac(Ent_ACT_ANIMATE *);
+void Entity_trigger_self(Ent_ACT_ANIMATE *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Ent_ACT_ANIMATE *o) {
     o->x1c.b6 = 0;
     Character *c = o->owner;
     if (o->x50) c->x239.b4 = 1;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
 }
 struct Clock { f32 now; f32 step; int x8; f32 xc; f32 x10; };

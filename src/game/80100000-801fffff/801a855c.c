@@ -12,7 +12,7 @@ typedef struct R
   int x0;
 } R;
 extern R sda_m6630;
-extern int fn_80206140(R *, int, int);
+extern int Rng_range(R *, int, int);
 extern void *fn_80268b30(int, void *, char *, int, int);
 extern char D_8032eab8[];
 extern char D_80301058[];
@@ -54,8 +54,8 @@ inline static void pick2(int *d, int *pd, int i, int max)
   int k = 0;
   do
   {
-    d[0] = fn_80206140(&sda_m6630, 0, max);
-    d[1] = fn_80206140(&sda_m6630, 0, max);
+    d[0] = Rng_range(&sda_m6630, 0, max);
+    d[1] = Rng_range(&sda_m6630, 0, max);
   }
   while ((((i != 0) && (d[0] == pd[0])) && (d[1] == pd[1])) && ((++k) < 4));
 }
@@ -65,7 +65,7 @@ inline static void pick1(int *d, int *pd, int i, int max)
   int k = 0;
   do
   {
-    d[0] = fn_80206140(&sda_m6630, 0, max);
+    d[0] = Rng_range(&sda_m6630, 0, max);
   }
   while (((i != 0) && (d[0] == pd[0])) && ((++k) < 4));
 }
@@ -117,8 +117,8 @@ void fn_801a855c(E **out, int unused, X *x, u16 n)
       k = 0;
       do
       {
-        e->start_y_size = fn_80206140(&sda_m6630, 0, n - 1);
-        e->end_y_size = fn_80206140(&sda_m6630, 0, n - 1);
+        e->start_y_size = Rng_range(&sda_m6630, 0, n - 1);
+        e->end_y_size = Rng_range(&sda_m6630, 0, n - 1);
       }
       while (i != 0 && e->start_y_size == p->start_y_size && e->end_y_size == p->end_y_size && ++k < 4);
     }

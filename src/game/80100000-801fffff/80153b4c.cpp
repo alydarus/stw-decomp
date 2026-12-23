@@ -14,10 +14,10 @@ typedef struct P { char p0[0x24]; float vel_x; float vel_y; float vel_z; float x
 typedef struct M { char p0[0x14c]; V4 x14c[8]; char p1cc[0x120]; P *x2ec[8]; } M;
 extern "C" char D_803af484[];
 extern "C" int sda_m6630;
-extern "C" int fn_80206120(int *, int);
-extern "C" float fn_80206100(int *);
+extern "C" int Rng_int(int *, int);
+extern "C" float Rng_float(int *);
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" M *fn_80155e18(void);
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
@@ -27,7 +27,7 @@ struct Activity {
     Activity(P *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(i) {}
 };
 struct D_803239fc;
-extern "C" void fn_8001e704(D_803239fc *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(D_803239fc *, V4 *);
 extern "C" void fn_80204340(void *, int, P *);
 static inline s8 find(P *p) {
     s8 i;
@@ -56,16 +56,16 @@ D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
     p->flags233.a6 = 1;
     p->flags233.a7 = 0;
     p->flags233.a2 = 1;
-    st = fn_80206120(&sda_m6630, 2) + 0x7a;
-    a = 0.2f * fn_80206100(&sda_m6630);
-    s = 0.2f * fn_80206100(&sda_m6630) - a;
+    st = Rng_int(&sda_m6630, 2) + 0x7a;
+    a = 0.2f * Rng_float(&sda_m6630);
+    s = 0.2f * Rng_float(&sda_m6630) - a;
     if (p->anim_flags.a0) fn_8007b3ec(p->xe0);
     p->anim_id = st;
     p->anim_time = 0.0f;
     p->anim_rate = 1.0f + s;
     p->anim_frame = p->anim_time / 0.05f;
     p->anim_flags.a0 = 0;
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
     {
         V4 v;
         i = find(p);
@@ -74,7 +74,7 @@ D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
         v.y = m->x14c[(u8)i].y;
         v.z = m->x14c[(u8)i].z;
         v.w = m->x14c[(u8)i].w;
-        fn_8001e704(this, &v);
+        SetMoveGoal__8ActivityFRC4Vec4(this, &v);
     }
     fn_80204340(D_803af484, 0x76, p);
     p->vel_x = 0.0f;

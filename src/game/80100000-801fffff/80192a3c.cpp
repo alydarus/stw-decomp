@@ -115,7 +115,7 @@ void fn_801fe014(E08 *o, u16 key, const Cfg *cfg);
 void fn_8020e748(E09 *o, u16 key, const Cfg *cfg);
 void fn_80249718(E10 *o, u16 key, const Cfg *cfg);
 void fn_8027c6e0(E11 *o, u16 key, const Cfg *cfg);
-void fn_801f9138(E12 *o, u16 key, const Cfg *cfg);
+void Init__4SelfFUsPC4List(E12 *o, u16 key, const Cfg *cfg);
 void fn_8019f480(E14 *o, u32 key, const Cfg *cfg);
 void fn_801a3474(E16 *o, int key, const Cfg *cfg);
 void fn_80293170(E17 *o, u16 key, const Cfg *cfg);
@@ -244,7 +244,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
             break;
         case 12:
             o->fire = new E12;
-            fn_801f9138(o->fire, key, cfg);
+            Init__4SelfFUsPC4List(o->fire, key, cfg);
             break;
         case 29:
             o->aresFire = new E29;

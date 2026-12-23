@@ -41,8 +41,8 @@ struct C_803127e8 : Base { char pad[0x90]; C_803127e8() : Base(35, 0) {  } virtu
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_80035c98(void *, int, int, float *);
-void fn_80172114(int, void *);
+extern "C" void fn_80035c98(void *, int, int, float *);
+extern "C" void EntityZone_add_entity(int, void *);
 struct Record {
     char p0[0x38];
     int x38;
@@ -67,6 +67,6 @@ extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
     x = s->x44;
     loc[0] = x; loc[1] = y; loc[2] = z;
     fn_80035c98(o, s->x3c, s->x40, loc);
-    fn_80172114((int)self->xc[s->x38], o);
+    EntityZone_add_entity((int)self->xc[s->x38], o);
     return o;
 }

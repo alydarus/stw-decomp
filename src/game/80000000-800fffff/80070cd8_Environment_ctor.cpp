@@ -42,7 +42,7 @@ extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
 extern "C" C *fn_80075154(char *);
-extern "C" void fn_8000bbc8(F *);
+extern "C" void Close__10PackedFileFv(F *);
 extern "C" void fn_80205df0(void *, const char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
@@ -71,7 +71,7 @@ Environment::Environment() {
     f.Open(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);
     all(f);
-    fn_8000bbc8(&f);
+    Close__10PackedFileFv(&f);
     }
     fn_80205df0(D_803d843c, "after loading terrain patches");
     fn_8006c0a8(this);

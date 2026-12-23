@@ -89,7 +89,7 @@ struct A
   char p65[3];
   H **x68;
 };
-extern "C" void fn_800666ac(A *);
+extern "C" void Entity_trigger_self(A *);
 extern "C" void fn_800440ec(O *, int, int);
 extern "C" u8 fn_80264810(H *);
 extern "C" void fn_80180b20(unsigned int *, char *);
@@ -104,7 +104,7 @@ inline static void inl(A *a)
   o = a->x20;
   if (a->x50)
     o->b239_3 = 1;
-  fn_800666ac(a);
+  Entity_trigger_self(a);
   if ((!a->b1c_1) && (o->x53c == a))
     fn_800440ec(o, o->x554, 1);
 }

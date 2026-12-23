@@ -58,7 +58,7 @@ struct Camera {
 };
 struct CameraManager { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Start(Vec4 *, Source *); int x4; Camera *camera; };
 extern "C" {
-int fn_80206120(char *, int);    /* random number up to n */
+int Rng_int(char *, int);    /* random number up to n */
 extern char sda13_m6630;
 extern Camera *sda_m6d7c;
 extern CameraManager *sda_m6d78;
@@ -131,12 +131,12 @@ extern "C" void fn_80204340(Table *t, int idx, Source *p) {
     if (e->used) {
         if (e->type == 7) {
             int k = e->val;
-            int n = fn_80206120(&sda13_m6630, t->SoundRow(k).count - 1);
+            int n = Rng_int(&sda13_m6630, t->SoundRow(k).count - 1);
             void *sound = Find(t->SoundRow(k).head, n);
             if (sound) fn_8015a5d4(sound, &p->pos, p);
         } else if (e->type == 3) {
             int k = e->val;
-            int n = fn_80206120(&sda13_m6630, t->ShotRow(k).count - 1);
+            int n = Rng_int(&sda13_m6630, t->ShotRow(k).count - 1);
             Shot *shot = (Shot *)Find(t->ShotRow(k).head, n);
             if (shot) {
                 Vec4 pos = p->pos;

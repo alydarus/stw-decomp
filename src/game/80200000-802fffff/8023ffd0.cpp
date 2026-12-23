@@ -38,8 +38,8 @@ static f32 D_fc[4];
 #define outTarget (*(V4 *)D_fc)
 extern "C" {
 extern f32 sda_m7c28;
-extern double fn_802d1ea0(double, double);
-extern float fn_80012ad0(float *);
+extern double atan2(double, double);
+extern float fabsf_ptr(float *);
 extern void fn_802403c8(O *, V4 *, V4 *);
 extern u8 fn_802404b4(O *, V4 *, V4 *, V4 *);
 extern void fn_80240688(O *, V4 *, V4 *, V4 *, u8, const V4 *);
@@ -47,7 +47,7 @@ extern void fn_802407b8(O *, V4 *, V4 *, V4 *, u8, const V4 *);
 void fn_8023ffd0(O *o, const V4 *p);
 }
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
-static inline f32 YawTo(const V4 &a, const V4 &b) { return (f32)fn_802d1ea0(a.x - b.x, a.z - b.z); }
+static inline f32 YawTo(const V4 &a, const V4 &b) { return (f32)atan2(a.x - b.x, a.z - b.z); }
 
 void fn_8023ffd0(O *o, const V4 *p)
 {
@@ -61,7 +61,7 @@ void fn_8023ffd0(O *o, const V4 *p)
 
     a = YawTo(o->x3c->pos, o->x2c->pos) - o->x2c->x50;
     d = a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f);
-    if (fn_80012ad0(&d) > 1.6022123f) {
+    if (fabsf_ptr(&d) > 1.6022123f) {
         if (o->x128 < 6) o->x128 = 4;
         else o->x128 = 9;
         return;

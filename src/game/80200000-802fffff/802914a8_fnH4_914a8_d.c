@@ -14,7 +14,7 @@ typedef struct Pool {
     Item **arr;
 } Pool;
 extern void *sda13_m6a54;
-u8 fn_80194268(void *a, void *b);
+u8 neg_minus_one(void *a, void *b);
 void fn_80194014(void *a, void **b, s32 c);
 
 void fn_802914a8(Pool *s) {
@@ -22,7 +22,7 @@ void fn_802914a8(Pool *s) {
     s32 i;
     for (i = 0; i < s->n; i++) {
         o = s->arr[i];
-        if (fn_80194268(sda13_m6a54, o->x24)) {
+        if (neg_minus_one(sda13_m6a54, o->x24)) {
             fn_80194014(sda13_m6a54, &o->x24, 1);
         }
     }

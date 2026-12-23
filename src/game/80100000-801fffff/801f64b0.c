@@ -21,11 +21,11 @@ extern DT D_80360434;
 extern char D_8035b330[];
 extern Hud *sda_m7504;
 extern u8 fn_80066434(O *);
-extern void *fn_8006a218(char *, int);
+extern void *EntityManager_get_entity_mapped(char *, int);
 extern void fn_800c8edc(char *, void *);
 extern void fn_800c8f38(char *, void *);
 extern void fn_80066840(O *);
-extern void fn_800668a0(O *);
+extern void Entity_remove_from_update_list(O *);
 void fn_801f64b0(O *o) {
     unsigned i;
     void *p;
@@ -33,7 +33,7 @@ void fn_801f64b0(O *o) {
     if (fn_80066434(o)) {
         float k = 0.0f;
         for (i = 0; i < o->count; i++) {
-            p = fn_8006a218(D_8035b330, o->targets[i]);
+            p = EntityManager_get_entity_mapped(D_8035b330, o->targets[i]);
             v = o->times[i];
             if (v != k) {
                 o->timers[i] = D_80360434.x0 + v;
@@ -45,9 +45,9 @@ void fn_801f64b0(O *o) {
         }
     } else {
         for (i = 0; i < o->count; i++) {
-            p = fn_8006a218(D_8035b330, o->targets[i]);
+            p = EntityManager_get_entity_mapped(D_8035b330, o->targets[i]);
             fn_800c8f38(sda_m7504->radar, p);
-            fn_800668a0(o);
+            Entity_remove_from_update_list(o);
         }
     }
 }

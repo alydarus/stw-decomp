@@ -18,7 +18,7 @@ extern Tab D_803dfbf4;
 extern Tab D_803dfc54;
 double cos(double);
 double sin(double);
-f32 fn_80206100(Rng *);
+f32 Rng_float(Rng *);
 void fn_80197908(void *, void *, V4 *, Tab *, F8 *);
 }
 static inline f32 cosf_(f32 a) { return cos(a); }
@@ -88,7 +88,7 @@ int fn_80214554(T *t, f32 dt)
         {
             g = t->rg;
             f32 lo = g->lo;
-            t->x18 += lo + fn_80206100(&sda13_m6630) * (g->hi - lo);
+            t->x18 += lo + Rng_float(&sda13_m6630) * (g->hi - lo);
         }
         if (t->x14 >= t->cnt->n) t->x14 = 0;
     }

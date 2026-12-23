@@ -45,7 +45,7 @@ struct L3_80330320 : L2 { int m44, m48; L3_80330320(int b, int a) { m48 = 0; m44
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801cfc58(void *, int, int);
+extern "C" void fn_801cfc58(void *, int, int);
 typedef struct S8027007cb {
     char p0[0x38];
     int  x38;

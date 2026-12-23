@@ -10,8 +10,8 @@ typedef struct { char p[4]; E *x4; } O;
 typedef struct { char p[0x28]; float x28, x2c, x30, x34; char p38[0x4c - 0x38]; int x4c; char p50[4]; } A;
 extern M44 D_803d67d8;
 extern int D_80351b98[];
-extern void fn_8005ab0c(int *, M44 *, M44 *);
-extern void fn_8005ab3c(int *, int, M44 *, M44 *);
+extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 static inline M44 *getm(E *q, int v) {
     u8 idx;
     s8 c;
@@ -27,8 +27,8 @@ static inline void body(E *e, M44 *m) {
     T *t = e->skeleton->arr[e->anim_id];
     if (t->lo == 1) v = t->x3c;
     else v = 0x3c;
-    if (v == 0x3c) fn_8005ab0c(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
-    else fn_8005ab3c(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
+    if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
+    else WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }
 void fn_80201c54(O *o, float *out, A *arr, u8 n) {
     M44 m;

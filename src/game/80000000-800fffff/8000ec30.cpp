@@ -28,7 +28,7 @@ extern "C" void FUN_800abb38(void *, void *);
 extern "C" void *fn_8005650c(struct Own *);
 extern "C" void fn_80056324(struct Own *);
 extern "C" G8 *fn_8005cf7c(void *);
-extern "C" int fn_80206120(int *, int);
+extern "C" int Rng_int(int *, int);
 extern char D_80358f58[];
 extern Gd D_803a7ed0;
 extern int sda_m6630;
@@ -144,7 +144,7 @@ Der_803116a4::Der_803116a4(Own *o, int m) : Mid_8031bc48(o, m) {
         fn_80056324(o);
         o->xbc->b1 = 1;
     } else if (x10 == 0) {
-        if (o->x188->x78 && fn_80206120(&sda_m6630, 1) == 0) {
+        if (o->x188->x78 && Rng_int(&sda_m6630, 1) == 0) {
             a = 0x1b;
             b2 = 0x1a;
         } else {

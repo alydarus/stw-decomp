@@ -9,11 +9,11 @@ typedef struct {
 
 extern s32 sda13_m7504;
 u8 fn_80066434(Ballista3 *);
-void fn_800ce0c4(s32, int);
+void Clear__8MessagesFi(s32, int);
 
 void fn_80191810(Ballista3 *ballista) {
     if (!fn_80066434(ballista) && ballista->attachedPlayer) {
         ballista->attachedPlayer = 0;
-        fn_800ce0c4(sda13_m7504 + 0x1ac8, 2);
+        Clear__8MessagesFi(sda13_m7504 + 0x1ac8, 2);
     }
 }

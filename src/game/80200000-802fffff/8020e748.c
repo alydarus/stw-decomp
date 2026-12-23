@@ -19,8 +19,8 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(M *, L *);
-extern void fn_80199fd4(void *, M *);
+extern void add__1VFRC1E(M *, L *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void fn_8020ec04(void *, void *, u8 *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80306660
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -69,8 +69,8 @@ void fn_8020e748(O *o, u16 key, const Cfg *cfg) {
     m.p = 0;
     l.a = o->x40;
     l.b = key * sda2_m4150.x4;
-    fn_80199d18(&m, &l);
-    fn_80199fd4(o->x10, &m);
+    add__1VFRC1E(&m, &l);
+    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x5 = 0;
     o->x4 = key;
     o->x48 = (u32)(o->x4 + 15) >> 4;

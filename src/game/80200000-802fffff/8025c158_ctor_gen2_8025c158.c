@@ -34,7 +34,7 @@ extern char D_80448BC0[];
 extern Band *sda13_m62a8;
 void fn_8025cf28(Trail *);
 void fn_802556a0(char *, int);
-void fn_80022bbc(Activity *, int);
+void __dt__8ActivityFv(Activity *, int);
 
 Activity *fn_8025c158(Activity *activity)
 {
@@ -45,7 +45,7 @@ Activity *fn_8025c158(Activity *activity)
         activity->owner->flags5d0.b4 = 0;
         sda13_m62a8->effect2On = 0;
         fn_802556a0(D_80448BC0, 0);
-        fn_80022bbc(activity, 0);
+        __dt__8ActivityFv(activity, 0);
     }
     return activity;
 }

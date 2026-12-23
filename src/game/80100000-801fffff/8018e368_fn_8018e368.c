@@ -33,7 +33,7 @@ typedef struct E {
 typedef struct { char p0[4]; E *e; char p8[0x14 - 8]; u16 x14; } O;
 extern double cos(double);
 extern double sin(double);
-extern f32 fn_80012ad0(f32 *);
+extern f32 fabsf_ptr(f32 *);
 extern void fn_8004dedc(E *, E *, u16);
 static inline void set3(V3 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 
@@ -63,7 +63,7 @@ void fn_8018e368(O *o)
                     set3(&d, dx * c + dz * s, 0.0f, dx * ns + dz * c);
                     if (d.z < -0.5f)
                         ok = 0;
-                    else if (fn_80012ad0(&d.x) > 3.0f)
+                    else if (fabsf_ptr(&d.x) > 3.0f)
                         ok = 0;
                 }
                 if (ok)

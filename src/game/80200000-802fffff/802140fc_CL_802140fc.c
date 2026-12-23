@@ -3,14 +3,14 @@
 struct DD { char pad[0x18]; int x; };
 extern struct DD D_80359ce0;
 struct R { int a, b; };
-struct R *fn_80062af0(void *, int);
+struct R *Table_get_word(void *, int);
 struct E { int p0; int a; int b; char p0c[8]; u8 f14; char pad[0x3f]; };
 void fn_802140fc(struct E *t, int a) {
     int i;
     struct R *r;
     t->p0 = a;
     for (i = 0; i < 3; i++) {
-        r = fn_80062af0(&D_80359ce0.x, 0x49);
+        r = Table_get_word(&D_80359ce0.x, 0x49);
         t[i].a = r->a;
         t[i].b = r->b;
         t[i].f14 = 1;

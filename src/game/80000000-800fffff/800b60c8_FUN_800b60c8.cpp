@@ -46,8 +46,8 @@ struct Step {
 extern "C" {
 extern Mtx44 D_8038cc50;
 extern int D_80351b98[];
-void fn_8005ab0c(const int *kind, WeaponPoint *out, const Mtx44 *bone);
-void fn_8005ab3c(const int *kind, int anim, WeaponPoint *out, const Mtx44 *bone);
+void WeaponVolume_world_points_single(const int *kind, WeaponPoint *out, const Mtx44 *bone);
+void WeaponVolume_world_points(const int *kind, int anim, WeaponPoint *out, const Mtx44 *bone);
 bool FUN_800b60c8(Step *s);
 }
 
@@ -70,9 +70,9 @@ static inline void weapon_points(Unit *u, WeaponPoint *out)
     AnimData *ad = static_cast<AnimData *>(u->skeleton->anim_data[u->anim_id]);
     int anim = ad->format == 1 ? ad->weapon_bone : 0x3c;
     if (anim == 0x3c)
-        fn_8005ab0c(&u->weapon_kind, out, bone_mtx(u, D_80351b98[u->weapon_kind]));
+        WeaponVolume_world_points_single(&u->weapon_kind, out, bone_mtx(u, D_80351b98[u->weapon_kind]));
     else
-        fn_8005ab3c(&u->weapon_kind, anim, out, bone_mtx(u, D_80351b98[anim]));
+        WeaponVolume_world_points(&u->weapon_kind, anim, out, bone_mtx(u, D_80351b98[anim]));
 }
 
 bool FUN_800b60c8(Step *s)

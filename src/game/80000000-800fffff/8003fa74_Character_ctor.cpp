@@ -22,9 +22,9 @@ extern s8 sda_m7939;
 extern void *sda_m7538;
 extern "C" {
 void fn_800591bc(void *);
-void fn_800e2484(void *, void *);
-void fn_8008ad54(void *, int);
-void fn_80089ff8(void *);
+void __ct__10HighlightsFPv(void *, void *);
+void SetActive__4PathFb(void *, int);
+void Stop__4PathFv(void *);
 void fn_8001e67c(void *, void *);
 void fn_8009f1e0(void *, void *);
 void fn_800494a0(void *, void *);
@@ -162,7 +162,7 @@ struct Character : Bs {
 };
 Character::Character() : xc4(0x55) {
     S450 *s = &m450;
-    fn_8008ad54(s, 0);
+    SetActive__4PathFb(s, 0);
     s->f76.h3 = 0;
     s->f76.h6 = 0;
     s->f76.h5 = 1;
@@ -171,7 +171,7 @@ Character::Character() : xc4(0x55) {
     s->f76.h9 = 0;
     s->x90 = 0;
     s->x70 = s;
-    fn_80089ff8(s);
+    Stop__4PathFv(s);
     x524 = 0;
     x528 = 0;
     x52c = 0;
@@ -194,7 +194,7 @@ Character::Character() : xc4(0x55) {
     m610.a = 0;
     m610.b = 0;
     m610.c = 0;
-    fn_800e2484(&me40, this);
+    __ct__10HighlightsFPv(&me40, this);
     void *t;
     x48.a = 1.0f;
     x48.b = 0.0f;

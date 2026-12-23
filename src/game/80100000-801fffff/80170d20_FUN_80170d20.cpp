@@ -34,12 +34,12 @@ struct CameraEntity {    /* vtable 0x8032B770 */
     void Init();
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" Entity *fn_8006a218(void *manager, int id);    /* finds an entity */
+extern "C" Entity *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
 void CameraEntity::Init() {
     pos = Vec4(info->pos);
     x40 = info->x58;
     x48 = info->x5c;
     x50 = info->x60;
-    target = fn_8006a218(D_8035b330, info->targetId);
+    target = EntityManager_get_entity_mapped(D_8035b330, info->targetId);
     x5e = info->x88 != 0;
 }

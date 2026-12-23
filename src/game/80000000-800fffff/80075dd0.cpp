@@ -30,13 +30,13 @@ void fn_80075fe4(u16, u16, int *);
 void fn_801d7d60(T *, int);
 int fn_801d7df0(T *, u16);
 }
-extern "C" T *fn_8006a218(char *, int);
+extern "C" T *EntityManager_get_entity_mapped(char *, int);
 
 extern "C" void fn_80075dd0(void) {
     if (!sda_m7348.n) return;
     for (u32 i = 0; i < sda_m7348.n; i++) {
         int id = EntityManager_get_ladder_handle(D_8035b330, sda_m7348[i].x4);
-        T *t = fn_8006a218(D_8035b330, id);
+        T *t = EntityManager_get_entity_mapped(D_8035b330, id);
         if (t && t->ok()) {
             int there, back;
             sda_m7348[i].x4 = id;

@@ -18,8 +18,8 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(M *, L *);
-extern void fn_80199fd4(void *, M *);
+extern void add__1VFRC1E(M *, L *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void fn_801fe60c(void *, int, void *, Rec *);
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
@@ -66,9 +66,9 @@ void fn_801fe014(O *o, u16 key, const Cfg *cfg) {
     for (k = 0; k < 2; k++) {
         l.a = o->slot[k].a14;
         l.b = kv * D_80303e80[k].x4;
-        fn_80199d18(&m, &l);
+        add__1VFRC1E(&m, &l);
     }
-    fn_80199fd4(o->x10, &m);
+    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x6 = 0;
     o->x4 = key;
     o->x64 = o->x4 * 4;

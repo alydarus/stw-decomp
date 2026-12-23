@@ -40,8 +40,8 @@ struct D_8014904c { char pad0[0x358]; D_8014904c(); };
 extern D_8014904c *sda13_g;
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80149234(D_8014904c *);
-void fn_80149a54(D_8014904c *, int, int);
+extern "C" void fn_80149234(D_8014904c *);
+extern "C" void fn_80149a54(D_8014904c *, int, int);
 struct Record {
     char p0[0x38];
     int x38[7];

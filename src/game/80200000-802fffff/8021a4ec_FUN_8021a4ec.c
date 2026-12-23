@@ -6,7 +6,7 @@ typedef struct S8021a4ec {
     u32 x8;
     u32 xc;
 } S8021a4ec;
-extern char D_8021C1E8[];
+extern char fn_8021c1e8[];
 s32 fn_80268d78(s32);
 s32 __destroy_new_array(s32, s32);
 void fn_8021a4ec(S8021a4ec *arg0) {
@@ -22,7 +22,7 @@ void fn_8021a4ec(S8021a4ec *arg0) {
     arg0->x4 = 0;
     temp_r3 = arg0->x8;
     if (temp_r3 != 0U) {
-        __destroy_new_array((s32) temp_r3, ((s32)D_8021C1E8));
+        __destroy_new_array((s32) temp_r3, ((s32)fn_8021c1e8));
         arg0->x8 = 0U;
     }
     temp_r3_2 = arg0->xc;

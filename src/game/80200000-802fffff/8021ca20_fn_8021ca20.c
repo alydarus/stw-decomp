@@ -23,7 +23,7 @@ typedef struct {
 } Pool;
 
 extern void *D_8047922c;
-int fn_80194268(void *table, int handle);
+int neg_minus_one(void *table, int handle);
 void fn_80193e28(void *table, int *handle);
 
 void fn_8021ca20(Pool *pool, int *index)
@@ -31,7 +31,7 @@ void fn_8021ca20(Pool *pool, int *index)
     Entry *entry = &pool->entries[*index];
     int i;
 
-    if ((u8)fn_80194268(D_8047922c, entry->handle)) {
+    if ((u8)neg_minus_one(D_8047922c, entry->handle)) {
         fn_80193e28(D_8047922c, &entry->handle);
     }
     for (i = 0; i < pool->count; i++) {

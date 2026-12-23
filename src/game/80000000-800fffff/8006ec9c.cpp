@@ -23,7 +23,7 @@ struct L { E *e; char p[0x18]; };
 struct O { char p[0x44]; L *cylinders; char p48[4]; L *boxes; unsigned box_count; unsigned first; char p58[8]; unsigned end; };
 struct P { char p[0x14]; V3 pos; };
 extern "C" {
-float fn_80012ad0(float *);
+float fabsf_ptr(float *);
 extern double __frsqrte(double);
 }
 extern f32 D_804782E0[16];
@@ -73,7 +73,7 @@ static inline void scl2(V4 *v, float k) { v->x *= k; v->y *= k; v->z *= k; }
             d.y = ey; \
             d.z = ez; \
             d.w = w; \
-            if (!(fn_80012ad0(&d.y) > 3.0f)) { \
+            if (!(fabsf_ptr(&d.y) > 3.0f)) { \
                 SQK \
                 float dot; \
                 NRM \

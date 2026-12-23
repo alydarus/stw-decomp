@@ -41,8 +41,8 @@ typedef struct {
 
 extern float D_80360434[];
 extern char sda_m6630;
-extern float fn_80206100(char *);
-extern void fn_8012dc28(Block *);
+extern float Rng_float(char *);
+extern void Stop__5BlockFv(Block *);
 void fn_8012f140(Block *block) {
     s8 skill;
     float now;
@@ -64,10 +64,10 @@ void fn_8012f140(Block *block) {
     else skill = block->owner->stats->block_skill;
     if (skill >= 80) {
         now = D_80360434[0];
-        block->next_time = 0.15f + (now + 0.25f * fn_80206100(&sda_m6630));
+        block->next_time = 0.15f + (now + 0.25f * Rng_float(&sda_m6630));
     } else {
         now = D_80360434[0];
-        block->next_time = 0.5f + (now + 0.5f * fn_80206100(&sda_m6630));
+        block->next_time = 0.5f + (now + 0.5f * Rng_float(&sda_m6630));
     }
-    fn_8012dc28(block);
+    Stop__5BlockFv(block);
 }

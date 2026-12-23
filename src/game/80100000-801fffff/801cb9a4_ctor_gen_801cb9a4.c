@@ -22,7 +22,7 @@ typedef struct Activity {
 } Activity;
 
 extern char D_8032FED8[];
-void fn_80022bbc(Activity *, int);
+void __dt__8ActivityFv(Activity *, int);
 
 Activity *fn_801cb9a4(Activity *activity)
 {
@@ -33,7 +33,7 @@ Activity *fn_801cb9a4(Activity *activity)
         activity->owner->flags5d0.b10 = 0;
         activity->owner->flags233.b02 = 1;
         activity->owner->flags234.b80 = 0;
-        fn_80022bbc(activity, 0);
+        __dt__8ActivityFv(activity, 0);
     }
     return activity;
 }

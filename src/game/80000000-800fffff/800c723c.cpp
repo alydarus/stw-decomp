@@ -31,10 +31,10 @@ struct Hd {
 };
 extern "C" char D_80359ce0[];
 struct P2;
-extern "C" P2 *fn_80062af0(void *, int);
+extern "C" P2 *Table_get_word(void *, int);
 struct P2 { u32 a, b; };
 inline void nuv(Hd *&h, u32 &k, int r, int g, int b, int a) { if (++k == 16) { k = 0; h++; } h->uv(k, r, g, b, a); }
-struct E { char p0[0xc]; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; char pd[3]; u32 x10; u32 x14; char p18[4]; P2 x1c; char p24[0x68 - 0x24]; void init() { x10 = 0; x14 = 0; b7 = 0; b6 = 0; b5 = 0; x1c = *fn_80062af0(D_80359ce0 + 0x18, 0x15); } };
+struct E { char p0[0xc]; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; char pd[3]; u32 x10; u32 x14; char p18[4]; P2 x1c; char p24[0x68 - 0x24]; void init() { x10 = 0; x14 = 0; b7 = 0; b6 = 0; b5 = 0; x1c = *Table_get_word(D_80359ce0 + 0x18, 0x15); } };
 struct Q { Hd *x0; u32 x4; char p8[0xa98 - 8]; u32 xa98; s16 xa9c; s16 xa9e; u8 xaa0; Hd *blk(u32 b) { return &x0[b]; } };
 struct S2 { s16 x, y; };
 extern "C" const C4 D_802f60a8[];

@@ -6,7 +6,7 @@ typedef struct { char p[0xc]; float px, py, pz; char p18[0x20]; void *x38; char 
 typedef struct { char p[0x38]; int x38; int x3c; } O;
 extern char D_8033e328[], D_8030daf8[];
 extern void *fn_80268b30(int, char *, char *, int, int);
-extern void *fn_8022c49c(void *);
+extern void *__ct__11L3_8033b2c4Fv(void *);
 extern int __cvt_fp2unsigned(float);
 extern void fn_8022c6c4(void *, S *);
 extern void fn_801cfc58(void *, void *, int);
@@ -16,7 +16,7 @@ void *fn_8026f83c(O *o, const P **pp) {
     float w;
     S s;
     x = fn_80268b30(0xd8, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (x) x = fn_8022c49c(x);
+    if (x) x = __ct__11L3_8033b2c4Fv(x);
     {
         float y = p->py, z = p->pz, x0 = p->px;
         s.pos.x = x0;

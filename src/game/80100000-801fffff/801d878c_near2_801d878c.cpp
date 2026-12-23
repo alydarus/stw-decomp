@@ -22,7 +22,7 @@ typedef struct {
 } O801d878c;
 
 extern s32 D_80479650;
-extern f32 fn_80206100(s32 *seed);
+extern f32 Rng_float(s32 *seed);
 
 void near2_801d878c(O801d878c *o, void *p) {
     if (!p) {
@@ -30,7 +30,7 @@ void near2_801d878c(O801d878c *o, void *p) {
             o->x55 = 0;
         }
     } else {
-        o->x5c = 2.0f + fn_80206100(&D_80479650);
+        o->x5c = 2.0f + Rng_float(&D_80479650);
     }
 }
 }

@@ -72,8 +72,8 @@ extern int sda_m6630;
 void fn_801c8300(O *);
 void fn_800468e0(A *, int, int, int);
 void fn_801c8784(O *);
-void fn_801bda40(void *, A *, int, G *, f32);
-f32 fn_80206100(void *);
+void Light__5BurnsFP9Charactersfi(void *, A *, int, G *, f32);
+f32 Rng_float(void *);
 void *fn_8015e8dc(A *, int);
 void fn_801806ac(int *, void *);
 void fn_80180b20(int *, void *);
@@ -122,18 +122,18 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x3
             if (x2c) x30 = 7;
             else x30 = 7;
         } else {
-            fn_801bda40(D_803c8678, a, 0, g, 30.0f);
+            Light__5BurnsFP9Charactersfi(D_803c8678, a, 0, g, 30.0f);
             if (f && a->f233.a1) {
-                if (a->x1ac == 1 || a->x1ac == 2) x18 = 0.1f * fn_80206100(&sda_m6630) + 0.05f;
-                else x18 = 0.25f * fn_80206100(&sda_m6630) + 0.2f;
+                if (a->x1ac == 1 || a->x1ac == 2) x18 = 0.1f * Rng_float(&sda_m6630) + 0.05f;
+                else x18 = 0.25f * Rng_float(&sda_m6630) + 0.2f;
                 x30 = 4;
             } else {
                 fn_801806ac(&x34, fn_8015e8dc(a, 0x1e));
                 if (x38) fn_80180b20(&x34, a->x14);
                 if (f || a->x310->m == 2) {
-                    x18 = 0.5f + fn_80206100(&sda_m6630);
+                    x18 = 0.5f + Rng_float(&sda_m6630);
                 } else {
-                    f32 r = fn_80206100(&sda_m6630);
+                    f32 r = Rng_float(&sda_m6630);
                     x18 = 2.0f * r + 2.0f;
                 }
                 x18 = x18 - a->x22c;
@@ -148,7 +148,7 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x3
                     fn_801c87d0(this);
                     a->x544->f54.a3 = 1;
                 } else {
-                    x18 = 0.25f * fn_80206100(&sda_m6630);
+                    x18 = 0.25f * Rng_float(&sda_m6630);
                     x30 = 4;
                 }
             }

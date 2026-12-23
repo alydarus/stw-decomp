@@ -43,8 +43,8 @@ struct L2_8032e180 : L1 { int m20; unsigned char g24_0:1, g24_1:1, g24_2:1, g24_
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_8017dc94(void *, float *, int, int);
-void fn_80183708(int, int);
+extern "C" void fn_8017dc94(void *, float *, int, int);
+extern "C" void fn_80183708(int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];

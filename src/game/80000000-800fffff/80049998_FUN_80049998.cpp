@@ -49,7 +49,7 @@ struct Messages { MessageLine line0, line1, line2, line3, line4, line5; };
 struct Hud { char p0[0x1ac8]; Messages messages; };
 extern Hud *sda_m7504;
 extern "C" int fn_800cd48c(Messages *, char *, int, u32, f32);
-extern "C" void fn_800ce0c4(Messages *, int);
+extern "C" void Clear__8MessagesFi(Messages *, int);
 extern "C" void fn_80049998(Character *c) {
     if (c->v44()) {
         if (c->carried_object && c->text && c->carried_object->v64(c)) {
@@ -59,6 +59,6 @@ extern "C" void fn_80049998(Character *c) {
         }
         if (sda_m7504->messages.line2.text &&
             (!c->carried_object || !c->carried_object->v64(c)))
-            fn_800ce0c4(&sda_m7504->messages, 2);
+            Clear__8MessagesFi(&sda_m7504->messages, 2);
     }
 }

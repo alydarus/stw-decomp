@@ -41,13 +41,13 @@ extern "C" {
 extern M D_8035b330;
 extern Tab_m62a8 *sda_m62a8;
 int fn_8006a8f0(M *, O *, const V4 *, int, int, O *, u8, int, const V4 *);
-void FUN_80258be8(Activity *, int);
+void fn_80258be8(Activity *, int);
 void fn_80258a8c(O *o) {
     if (o->xc4 == 52) return;
     if (o->x24c.x8 == 198) {
         Activity *a = &o->x24c;
         a->start();
-        FUN_80258be8(a, 0);
+        fn_80258be8(a, 0);
         sda_m62a8->add(o);
     } else {
         V4 v(0.0f, 0.5f, 0.0f);

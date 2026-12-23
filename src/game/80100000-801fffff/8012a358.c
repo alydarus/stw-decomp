@@ -24,12 +24,12 @@ typedef struct P { char p0[0x1ac]; int anim_id; char p1b0[0x24c - 0x1b0]; B8 b24
 /* the combat manager: message ring at +8 (ringm.h), script override at +0x12c (AI modules spec) */
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x12c - 0xe0]; int script_override; } Mgr;
 typedef struct O { char p0[0x24]; P *x24; Mgr *control; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 xc8; } O;
-extern Tab *fn_800e9124(P *);
+extern Tab *AttackTable_get(P *);
 int fn_8012a358(O *o) {
     P *p = o->x24;
     int k;
     if (!p->b30c.b1) return 0;
-    if (p->attack_state == 2 && (k = p->anim_id, k <= 0x3a) && k >= 0x31 && !(*(u16 *)((char *)fn_800e9124(p)->v + (k - 0x31) * 2) & 0x80)) {
+    if (p->attack_state == 2 && (k = p->anim_id, k <= 0x3a) && k >= 0x31 && !(*(u16 *)((char *)AttackTable_get(p)->v + (k - 0x31) * 2) & 0x80)) {
         Mgr *m;
         struct Slot *s;
         struct Ring *r_;

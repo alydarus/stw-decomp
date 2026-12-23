@@ -3,7 +3,7 @@
 typedef short s16;
 typedef struct { char p[0xa]; s16 ha; char pc[0x34 - 0xc]; float x34; float x38; float x3c; s16 h40; s16 h42; s16 h44; char p46[2]; float x48; float x4c; } O;
 extern char sda_m6630;
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 int fn_801a75e8(O *o, float dt) {
     float lo;
     float zero = 0.0f;
@@ -11,7 +11,7 @@ int fn_801a75e8(O *o, float dt) {
         o->x34 -= dt;
         if (o->x34 <= 0.0f) {
             lo = o->x48;
-            o->x34 += lo + (o->x4c - lo) * fn_80206100(&sda_m6630);
+            o->x34 += lo + (o->x4c - lo) * Rng_float(&sda_m6630);
             if (++o->h44 >= o->h42) o->x3c = o->x38;
             return 1;
         }
@@ -22,7 +22,7 @@ int fn_801a75e8(O *o, float dt) {
             o->h44 = 0;
             o->ha = o->h40;
             lo = o->x48;
-            o->x34 = lo + (o->x4c - lo) * fn_80206100(&sda_m6630);
+            o->x34 = lo + (o->x4c - lo) * Rng_float(&sda_m6630);
             if (++o->h44 >= o->h42) o->x3c = o->x38;
             return 1;
         }

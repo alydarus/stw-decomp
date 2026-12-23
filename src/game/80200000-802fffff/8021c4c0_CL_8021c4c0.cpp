@@ -27,8 +27,8 @@ struct Pool { int cap; int cnt; E_8021ce84 *arr; E_8021ce84 **ptrs; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_803399a0[];
-void fn_8021c668(E_8021ce84 *, int);
-void fn_80268d78(void *);
+extern "C" void fn_8021c668(E_8021ce84 *, int);
+extern "C" void fn_80268d78(void *);
 extern "C" void fn_8021c4c0(Pool *t, int n) {
     unsigned c; int i;
     t->cap = n;

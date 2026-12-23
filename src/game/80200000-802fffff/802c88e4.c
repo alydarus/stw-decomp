@@ -18,9 +18,9 @@ typedef struct F {
     u8 *buffer_ptr;
     unsigned buffer_len;
 } F;
-extern int fn_802cecc4(F *, int);
+extern int fwide(F *, int);
 extern void __stdio_atexit(void);
-extern int fn_802c93d0(F *, long, int);
+extern int fseek(F *, long, int);
 extern void __prep_buffer(F *);
 extern int __flush_buffer(F *, size_t *);
 extern void *__memrchr(const void *, int, size_t);
@@ -32,7 +32,7 @@ size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
     size_t bytes_written;
     size_t num_bytes;
     int ioresult;
-    if (fn_802cecc4(file, 0) == 0) fn_802cecc4(file, -1);
+    if (fwide(file, 0) == 0) fwide(file, -1);
     bytes_to_go = memb_size * num_memb;
     if (!bytes_to_go || file->state.error || file->mode.file_kind == 0) return 0;
     if (file->mode.file_kind == 2) __stdio_atexit();
@@ -40,7 +40,7 @@ size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
     if (file->state.io_state == 0) {
         if (file->mode.io_mode & 2) {
             if (file->mode.io_mode & 4)
-                if (fn_802c93d0(file, 0, 2)) return 0;
+                if (fseek(file, 0, 2)) return 0;
             file->state.io_state = 1;
             __prep_buffer(file);
         }

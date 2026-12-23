@@ -16,9 +16,9 @@ struct HydraHeads {
 };
 
 extern "C" {
-void FUN_8014db8c(Guide *slot, s32 v);
+void fn_8014db8c(Guide *slot, s32 v);
 }
 
 extern "C" void arr_8014b008(HydraHeads *self, s8 idx, s32 v) {
-    FUN_8014db8c(self->children[idx], v);
+    fn_8014db8c(self->children[idx], v);
 }

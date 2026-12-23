@@ -11,6 +11,6 @@ struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} int x; };
 struct M_8020da30 { void stop(); ~M_8020da30(); char d[8]; };
 struct Q { M_8020da30 m; char d[0x210]; ~Q() {} };
 struct R { void clear(); void fin(); ~R() { fin(); } char d[8]; };
-extern void fn(void *, int);
+extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b370 : P, Q, R { virtual void a(); virtual ~Dd_8031b370(); };
-Dd_8031b370::~Dd_8031b370() { m.stop(); clear(); fn(q, 1); }
+Dd_8031b370::~Dd_8031b370() { m.stop(); clear(); __dt__8SkeletonFv(q, 1); }

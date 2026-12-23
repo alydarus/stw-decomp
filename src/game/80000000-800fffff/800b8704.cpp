@@ -33,11 +33,11 @@ void __destroy_new_array(void *, void *);
 void *fn_80268b30(u32, char *, char *, int, int);
 void *__construct_new_array(void *, void *, void *, int, u32);
 void fn_80268d78(void *);
-void fn_80199d18(M *, L *);
-void fn_80199fd4(void *, M *);
+void add__1VFRC1E(M *, L *);
+void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 void fn_800b9c28(void *, void *, void *);
 void __construct_array(void *, void (*)(void *), int, int, int);
-f32 fn_80206100(void *);
+f32 Rng_float(void *);
 V4c *fn_800bc528(const V4c &, f32);
 V4c *fn_800bc448(const V4c &, f32);
 V4c FUN_800bc4e4(V4c *, const V4c &);
@@ -82,8 +82,8 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
     m.p = 0;
     l.a = o->x40;
     l.b = key * sda2_m6a28.x4;
-    fn_80199d18(&m, &l);
-    fn_80199fd4(o->x10, &m);
+    add__1VFRC1E(&m, &l);
+    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x6 = 0;
     o->x4 = key;
     o->x48 = (u32)(o->x4 + 15) >> 4;
@@ -111,16 +111,16 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
     }
     __construct_array(a1, fn_8005aec0, 0, 0x10, 0x10);
     for (int a = 0; a < 0x10; a++) {
-        FUN_800bc4e4((V4c *)&a1[a], *fn_800bc528(V4c(0.0f, 1.0f + fn_80206100(&sda13_m6630), 3.0f * fn_80206100(&sda13_m6630) + 3.0f), 0.39269909f * (f32)a + -3.1415927f));
+        FUN_800bc4e4((V4c *)&a1[a], *fn_800bc528(V4c(0.0f, 1.0f + Rng_float(&sda13_m6630), 3.0f * Rng_float(&sda13_m6630) + 3.0f), 0.39269909f * (f32)a + -3.1415927f));
     }
     FUN_80192334(&sda13_m7220, 0x10, a1);
     __construct_array(a2, fn_8005aec0, 0, 0x10, 0x10);
     for (int a = 0; a < 0x10; a++) {
-        FUN_800bc4e4((V4c *)&a2[a], *fn_800bc528(V4c(0.0f, fn_80206100(&sda13_m6630), 2.0f * fn_80206100(&sda13_m6630) + 8.0f), 0.39269909f * (f32)a + -3.1415927f));
+        FUN_800bc4e4((V4c *)&a2[a], *fn_800bc528(V4c(0.0f, Rng_float(&sda13_m6630), 2.0f * Rng_float(&sda13_m6630) + 8.0f), 0.39269909f * (f32)a + -3.1415927f));
     }
     FUN_80192334(&sda13_m7210, 0x10, a2);
     for (int a = 0; a < 8; a++) {
-        FUN_800bc4e4((V4c *)&a3[a], *fn_800bc528(V4c(0.0f, 1.0f + fn_80206100(&sda13_m6630), 1.0f + fn_80206100(&sda13_m6630)), 0.78539819f * (f32)a + -3.1415927f));
+        FUN_800bc4e4((V4c *)&a3[a], *fn_800bc528(V4c(0.0f, 1.0f + Rng_float(&sda13_m6630), 1.0f + Rng_float(&sda13_m6630)), 0.78539819f * (f32)a + -3.1415927f));
     }
     FUN_80192334(&sda13_m7208, 8, a3);
     V4c s1(0.0f, 0.25f, 0.0f);
@@ -145,19 +145,19 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
     V4 a20[20];
     __construct_array(a20, fn_8005aec0, 0, 0x10, 0x14);
     for (int a = 0; a < 0x14; a++) {
-        FUN_800bc4e4((V4c *)&a20[a], *fn_800bc528(V4c(0.0f, 5.0f * fn_80206100(&sda13_m6630), 5.0f * fn_80206100(&sda13_m6630)), 0.31415927f * (f32)a + -3.1415927f));
+        FUN_800bc4e4((V4c *)&a20[a], *fn_800bc528(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630), 5.0f * Rng_float(&sda13_m6630)), 0.31415927f * (f32)a + -3.1415927f));
     }
     FUN_80192334(&sda13_m71f8, 0x14, a20);
     for (int a = 0; a < 8; a++) {
-        FUN_800bc4e4((V4c *)&a4[a], *fn_800bc528(V4c(0.0f, 5.0f * fn_80206100(&sda13_m6630) + 1.0f, 5.0f * fn_80206100(&sda13_m6630) + 1.0f), 0.78539819f * (f32)a + -3.1415927f));
+        FUN_800bc4e4((V4c *)&a4[a], *fn_800bc528(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f), 0.78539819f * (f32)a + -3.1415927f));
     }
     FUN_80192334(&sda13_m71f0, 8, a4);
     for (int a = 0; a < 8; a++) {
-        FUN_800bc4e4((V4c *)&a5[a], *fn_800bc528(V4c(0.0f, 5.0f * fn_80206100(&sda13_m6630) + 1.0f, 5.0f * fn_80206100(&sda13_m6630) + 1.0f), 0.78539819f * (f32)a + -3.1415927f));
+        FUN_800bc4e4((V4c *)&a5[a], *fn_800bc528(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f), 0.78539819f * (f32)a + -3.1415927f));
     }
     FUN_80192334(&sda13_m71e8, 8, a5);
     for (int a = 0; a < 4; a++) {
-        FUN_800bc4e4((V4c *)&a6[a], *fn_800bc528(V4c(0.0f, 5.0f * fn_80206100(&sda13_m6630), 5.0f * fn_80206100(&sda13_m6630)), 1.5707964f * (f32)a + -3.1415927f));
+        FUN_800bc4e4((V4c *)&a6[a], *fn_800bc528(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630), 5.0f * Rng_float(&sda13_m6630)), 1.5707964f * (f32)a + -3.1415927f));
     }
     FUN_80192334(&sda13_m7218, 4, a6);
     V4c s3(0.0f, -0.25f, 0.0f);
@@ -169,7 +169,7 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
         f32 r = 0.78539819f * (f32)a;
         V4 *e;
         for (int b = 0; b < 4; b++) {
-            FUN_800bc4e4((V4c *)(e = &c1[b + a * 4]), *fn_800bc528(*fn_800bc448(V4c(0.0f, 0.0f, 0.5f * (8.0f * fn_80206100(&sda13_m6630)) + 8.0f), r), 1.5707964f * (f32)b + -3.1415927f));
+            FUN_800bc4e4((V4c *)(e = &c1[b + a * 4]), *fn_800bc528(*fn_800bc448(V4c(0.0f, 0.0f, 0.5f * (8.0f * Rng_float(&sda13_m6630)) + 8.0f), r), 1.5707964f * (f32)b + -3.1415927f));
             e->y *= 0.5f;
         }
     }
@@ -187,7 +187,7 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
         f32 r = 0.78539819f * (f32)a;
         V4 *e;
         for (int b = 0; b < 4; b++) {
-            FUN_800bc4e4((V4c *)(e = &c2[b + a * 4]), *fn_800bc528(*fn_800bc448(V4c(0.0f, 0.0f, 0.5f * (4.0f * fn_80206100(&sda13_m6630)) + 4.0f), r), 1.5707964f * (f32)b + -3.1415927f));
+            FUN_800bc4e4((V4c *)(e = &c2[b + a * 4]), *fn_800bc528(*fn_800bc448(V4c(0.0f, 0.0f, 0.5f * (4.0f * Rng_float(&sda13_m6630)) + 4.0f), r), 1.5707964f * (f32)b + -3.1415927f));
             e->y *= 0.5f;
         }
     }

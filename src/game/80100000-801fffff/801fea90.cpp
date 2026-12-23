@@ -64,9 +64,9 @@ extern int sda_m6630;
 extern f32 sda_m7528;
 double sin(double);
 double cos(double);
-double fn_802d1ea0(double, double);
-f32 fn_80206100(int *);
-u32 fn_80206140(int *, int, int);
+double atan2(double, double);
+f32 Rng_float(int *);
+u32 Rng_range(int *, int, int);
 void fn_801ff328(Slot *, V4 *, V4 *, Colour *, u32, char *);
 void fn_8019a710(char *, Buf *);
 void fn_801fea90(Emitter *o, int k);
@@ -95,14 +95,14 @@ inline void RotX(V4 &v, f32 a) {
     v.z = o * s + v.z * c;
 }
 inline u8 Brighten(u8 c) { return c + (u8)Round(0.5f * (255.0f - c)); }
-inline f32 Yaw(const V4 &d) { return (f32)fn_802d1ea0(d.x, d.z); }
+inline f32 Yaw(const V4 &d) { return (f32)atan2(d.x, d.z); }
 inline f32 Length(const V4 *v) { return My_sqrtf(v->z * v->z + (v->x * v->x + v->y * v->y)); }
 inline f32 Pitch(V4 *flat, const Emitter *o) {
     f32 x = o->dir->x, z = o->dir->z;
     flat->x = x;
     flat->y = 0.0f;
     flat->z = z;
-    return (f32)fn_802d1ea0(Length(flat), o->dir->y) - 1.5707964f;
+    return (f32)atan2(Length(flat), o->dir->y) - 1.5707964f;
 }
 
 void fn_801fea90(Emitter *o, int k) {
@@ -117,7 +117,7 @@ void fn_801fea90(Emitter *o, int k) {
     f32 min;
     if (desc->aimed) {
         min = desc->speed.min;
-        f32 speed = (desc->speed.max - min) * fn_80206100(&sda_m6630) + min;
+        f32 speed = (desc->speed.max - min) * Rng_float(&sda_m6630) + min;
         f32 yaw = Yaw(*o->dir);
         f32 angle = Pitch(&flat, o);
         f32 pitch = wrap(angle);
@@ -126,24 +126,24 @@ void fn_801fea90(Emitter *o, int k) {
         f32 side = o->desc->spread.max;
         f32 down = -up;
         f32 back = -side;
-        f32 dx = (up - down) * fn_80206100(&sda_m6630) + down;
-        f32 dy = (side - back) * fn_80206100(&sda_m6630) + back;
+        f32 dx = (up - down) * Rng_float(&sda_m6630) + down;
+        f32 dy = (side - back) * Rng_float(&sda_m6630) + back;
         RotX(v, wrap(pitch + dx));
         RotY(v, wrap(yaw + dy));
     } else {
         min = desc->spread.min;
-        v = V4(0.0f, 0.0f, (desc->spread.max - min) * fn_80206100(&sda_m6630) + min);
-        RotY(v, wrap(6.2831855f * fn_80206100(&sda_m6630)));
+        v = V4(0.0f, 0.0f, (desc->spread.max - min) * Rng_float(&sda_m6630) + min);
+        RotY(v, wrap(6.2831855f * Rng_float(&sda_m6630)));
         desc = o->desc;
         min = desc->speed.min;
-        v.y = (desc->speed.max - min) * fn_80206100(&sda_m6630) + min;
+        v.y = (desc->speed.max - min) * Rng_float(&sda_m6630) + min;
     }
-    u32 life = fn_80206140(&sda_m6630, o->desc->x0, o->desc->x2);
+    u32 life = Rng_range(&sda_m6630, o->desc->x0, o->desc->x2);
     life |= life << 16;
-    f32 along = fn_80206100(&sda_m6630);
+    f32 along = Rng_float(&sda_m6630);
     pos = *o->pos + v * along * sda_m7528;
     fn_801ff328(&o->slots[k], &pos, &v, col, life, o->x0);
-    u32 bits = life << (fn_80206140(&sda_m6630, 0, 2) + 2);
+    u32 bits = life << (Rng_range(&sda_m6630, 0, 2) + 2);
     bits |= bits << 16;
     fn_8019a710(o->x0 + 0xc, o->bufs[k]);
     Buf *buf = o->bufs[k];

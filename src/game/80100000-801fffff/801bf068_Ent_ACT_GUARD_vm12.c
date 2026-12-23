@@ -10,12 +10,12 @@ typedef struct Ent_SET_USE_TARGET {
     int state;
 } Ent_SET_USE_TARGET;
 
-void fn_800668a0(Ent_SET_USE_TARGET *);
+void Entity_remove_from_update_list(Ent_SET_USE_TARGET *);
 void fn_801cfc4c(Ent_SET_USE_TARGET *);
 
 void fn_801bf068(Ent_SET_USE_TARGET *target) {
     fn_801cfc4c(target);
     target->state = 0;
     target->victim = 0;
-    fn_800668a0(target);
+    Entity_remove_from_update_list(target);
 }

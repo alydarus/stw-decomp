@@ -56,12 +56,12 @@ struct T {
 extern "C" {
 extern char D_802ebbf0[];
 void fn_8007bad8(char *, ...);
-Order *fn_8020773c(void *);
-Order *fn_802071b4(void *);
-Order *fn_80206898(void *);
-Order *fn_80206c14(void *);
-Order *fn_80206ef4(void *);
-Order *fn_80206180(void *);
+Order *__ct__10D_80338204Fv(void *);
+Order *__ct__10D_80338364Fv(void *);
+Order *__ct__10D_80338784Fv(void *);
+Order *__ct__10D_80338624Fv(void *);
+Order *__ct__10D_803384c4Fv(void *);
+Order *__ct__1MFv(void *);
 }
 static inline void *palloc(T::Pool *pl, int sz) {
     int old = pl->used;
@@ -77,27 +77,27 @@ extern "C" void fn_800405b0(T *t) {
         void *p;
         if (t->char_type == CT_ROMAN_ZOMBIE_WARRIOR) {
             p = palloc(&t->module_pool, 0x70);
-            if (p) p = fn_8020773c(p);
+            if (p) p = __ct__10D_80338204Fv(p);
             t->order_next = (Order *)p;
         } else if (t->health.stats->explosive) {
             p = palloc(&t->module_pool, 0x90);
-            if (p) p = fn_802071b4(p);
+            if (p) p = __ct__10D_80338364Fv(p);
             t->order_next = (Order *)p;
         } else if (t->char_type == CT_GIGANTES_WARRIOR || t->char_type == CT_GIGANTES_BOSS || t->char_type == CT_GIGANTES_PET) {
             p = palloc(&t->module_pool, 0x60);
-            if (p) p = fn_80206898(p);
+            if (p) p = __ct__10D_80338784Fv(p);
             t->order_next = (Order *)p;
         } else if (t->char_type == CT_SEJANUS || t->char_type == CT_UNDEAD_SEJANUS) {
             p = palloc(&t->module_pool, 0x60);
-            if (p) p = fn_80206c14(p);
+            if (p) p = __ct__10D_80338624Fv(p);
             t->order_next = (Order *)p;
         } else if (t->char_type == CT_ROMAN_PRIEST) {
             p = palloc(&t->module_pool, 0x60);
-            if (p) p = fn_80206ef4(p);
+            if (p) p = __ct__10D_803384c4Fv(p);
             t->order_next = (Order *)p;
         } else {
             p = palloc(&t->module_pool, 0x60);
-            if (p) p = fn_80206180(p);
+            if (p) p = __ct__1MFv(p);
             t->order_next = (Order *)p;
         }
     }

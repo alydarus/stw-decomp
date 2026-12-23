@@ -17,16 +17,16 @@ struct Unit { char p0[0x239]; Bits x239; char p23a[0x12]; Anim x24c; char p258[0
     } };
 struct O { char p0[0x1c]; Bits x1c; char p1d[3]; Unit *x20; char p24[0x2c]; u32 x50; int x54; int x58; int x5c; int x60; };
 extern "C" void fn_800440ec(Unit *, int, int);
-extern "C" void fn_800666ac(O *);
-extern "C" u8 fn_800edb98(void *, int, int, int, int);
+extern "C" void Entity_trigger_self(O *);
+extern "C" u8 StepTo__4WalkFP6Entitybii(void *, int, int, int, int);
 static inline void Finish(O *o) {
     o->x1c.b6 = 0;
     Unit *u = o->x20;
     if (o->x50) u->x239.b4 = 1;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (!o->x1c.b6 && u->x53c == o) fn_800440ec(u, u->x554, 1);
 }
 extern "C" void Ent_ACT_PATHFIND_TO_POINT_Think(O *o) {
     Unit *u = o->x20;
-    if (u->Moving() && fn_800edb98(u->x2d8, o->x58, 0, o->x5c, o->x60)) Finish(o);
+    if (u->Moving() && StepTo__4WalkFP6Entitybii(u->x2d8, o->x58, 0, o->x5c, o->x60)) Finish(o);
 }

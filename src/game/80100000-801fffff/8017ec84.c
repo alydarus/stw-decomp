@@ -37,10 +37,10 @@ extern u8 sda_m6cbd;
 extern u8 sda_m6dba;
 extern char sda_m6630[8];
 extern int fn_802060e0(void *);
-extern int fn_80206120(void *, int);
+extern int Rng_int(void *, int);
 extern V *fn_8015f28c(float);
 extern void fn_802647ec(C *);
-extern void fn_80264d20(C *, float, float);
+extern void FadeTo__5VoiceFff(C *, float, float);
 extern void fn_80267e38(C *, u32, int);
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
@@ -62,13 +62,13 @@ static inline C *chan(V *v) {
     if (v) return v->x0;
     return (C *)v;
 }
-static inline void setp(V *v, float a, float b) { if (v) fn_80264d20(v->x0, a, b); }
+static inline void setp(V *v, float a, float b) { if (v) FadeTo__5VoiceFff(v->x0, a, b); }
 void fn_8017ec84(O *o) {
     if (sda_m6cbd && !sda_m6dba && o->x10) {
         if (roll(o->x12)) {
             C *c = 0;
             float f = o->x14;
-            o->xc = pick(o->x4, fn_80206120(sda_m6630, o->x10 - 1));
+            o->xc = pick(o->x4, Rng_int(sda_m6630, o->x10 - 1));
             if (o->x0) {
                 if (o->xc != o->x0->x0->x88) o->x0 = fn_8015f28c(f);
                 if (o->x0) c = o->x0->x0;

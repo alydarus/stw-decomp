@@ -18,8 +18,8 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(M *, L *);
-extern void fn_80199fd4(void *, M *);
+extern void add__1VFRC1E(M *, L *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void fn_80208d98(void *, u8, void *, Rec *, float *);
 extern float D_803d84a0[256];
 extern const float sda2_m4294, sda2_m4290;
@@ -70,9 +70,9 @@ void fn_802086cc(O *o, u16 key, const Cfg *cfg) {
     for (k = 0; k < 2; k++) {
         l.a = o->slot[k].a14;
         l.b = kv * D_80306288[k].x4;
-        fn_80199d18(&m, &l);
+        add__1VFRC1E(&m, &l);
     }
-    fn_80199fd4(o->x10, &m);
+    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x5 = 0;
     o->x4 = key;
     o->x64 = (u32)(o->x4 * 0x78 + 15) >> 4;

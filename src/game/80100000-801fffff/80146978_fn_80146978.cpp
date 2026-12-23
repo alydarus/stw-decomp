@@ -86,7 +86,7 @@ extern "C" f32 D_80360434[];
 extern "C" u8 D_803a87cc[];
 extern "C" View D_803849c8;
 extern "C" Blend D_80365d8c;
-extern "C" V4 *FUN_80163bd8(Rig *);
+extern "C" V4 *fn_80163bd8(Rig *);
 void fn_80146bd4(O *, const T *, const V4 *, int, int);
 extern "C" void fn_80165d10(u8 *, const V4 *, const V4 *, const V4 *, const V4 *, int, f32, f32, bool);
 
@@ -114,7 +114,7 @@ extern "C" void fn_80146978(O *c, const T *s)
         mode = 0;
         snap = 1;
     } else {
-        eye = *FUN_80163bd8(c->rig);
+        eye = *fn_80163bd8(c->rig);
     }
     fn_80146bd4(c, s, &at, kind, mode);
     D_803849c8.fov = c->rig->fov();
@@ -122,13 +122,13 @@ extern "C" void fn_80146978(O *c, const T *s)
         D_80365d8c.on = 1;
         D_80365d8c.x50 = 0.70710677f;
         D_80365d8c.from = D_80365d8c.to;
-        fn_80165d10(D_803a87cc, &D_803849c8.target, &eye, &at, FUN_80163bd8(c->rig), n, t, 1.0f, kind == 1);
+        fn_80165d10(D_803a87cc, &D_803849c8.target, &eye, &at, fn_80163bd8(c->rig), n, t, 1.0f, kind == 1);
     } else {
-        c->eye = *FUN_80163bd8(c->rig);
+        c->eye = *fn_80163bd8(c->rig);
         c->target = c->node->pos;
     }
     if (snap) {
-        D_803849c8.eye = *FUN_80163bd8(c->rig);
+        D_803849c8.eye = *fn_80163bd8(c->rig);
         D_803849c8.target = c->node->pos;
     }
 }

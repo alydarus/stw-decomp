@@ -13,7 +13,7 @@ struct Entity_8033ACB8 {
 
 extern char D_8033ACB8[];
 void fn_8018109c(struct Sound *);
-void fn_8022a320(void *, s16);
+void __dt__15Entity_8033AA88Fv(void *, s16);
 void fn_80268d78(void *);
 
 struct Entity_8033ACB8 *fn_8022a518(struct Entity_8033ACB8 *entity, s16 release) {
@@ -24,7 +24,7 @@ struct Entity_8033ACB8 *fn_8022a518(struct Entity_8033ACB8 *entity, s16 release)
             fn_80268d78(entity->sound);
             entity->sound = NULL;
         }
-        fn_8022a320(entity, 0);
+        __dt__15Entity_8033AA88Fv(entity, 0);
         if (release > 0) fn_80268d78(entity);
     }
     return entity;

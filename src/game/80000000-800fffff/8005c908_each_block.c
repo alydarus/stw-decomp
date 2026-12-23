@@ -5,8 +5,8 @@
 #include "match/ctx.h"
 typedef struct Character { char p0[0x310]; char health[0x44]; char p354[0xea0 - 0x354]; } Character;
 typedef struct ActiveCharacters { char p0[8]; Character *characters; int xc; u32 count; } ActiveCharacters;
-void fn_8009f538(char *);
+void SetTypeFromOwner__7TacticsFv(char *);
 void fn_8005c908(ActiveCharacters *a) {
     u32 i;
-    for (i = 0; i < a->count; i++) fn_8009f538(a->characters[i].health);
+    for (i = 0; i < a->count; i++) SetTypeFromOwner__7TacticsFv(a->characters[i].health);
 }

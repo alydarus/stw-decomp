@@ -26,11 +26,11 @@ extern u8 *sda_m7308;
 extern u8 sda_m7eb0;
 extern void __ct__13Kind_8031B168Fiii(T *, int, int, int);
 extern void idx_8020c7f8(Snd *);
-extern void fn_8008ed04(void *, int, char *);
+extern void __ct__8FileNameFiPCc(void *, int, char *);
 extern char *strcpy(char *, char *);
 extern char *strcat(char *, char *);
 extern void fn_8020c844(Snd *, char *, int);
-extern I2 *fn_80062af0(char *, int);
+extern I2 *Table_get_word(char *, int);
 T *fn_80092bc4(T *p) {
     char tmp[0x118];
     Cfg cfg;
@@ -71,7 +71,7 @@ T *fn_80092bc4(T *p) {
     p->c1 = 0xff;
     p->c2 = 0xff;
     p->c3 = 0xff;
-    fn_8008ed04(tmp, 0, D_80318280);
+    __ct__8FileNameFiPCc(tmp, 0, D_80318280);
     cfg.a = 0;
     cfg.b = 1;
     cfg.c = 200;
@@ -146,7 +146,7 @@ T *fn_80092bc4(T *p) {
     sda_m7308 = &p->bf5c;
     p->b245c = 0;
     {
-        I2 *r = fn_80062af0(D_80359ce0 + 0x18, 0x23);
+        I2 *r = Table_get_word(D_80359ce0 + 0x18, 0x23);
         p->x2460.a = r->a;
         p->x2460.b = r->b;
     }

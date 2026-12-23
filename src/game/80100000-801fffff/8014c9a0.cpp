@@ -17,7 +17,7 @@ extern "C" char D_803af484[];
 extern "C" void fn_8014ccc4(O *, int);
 extern "C" void fn_8020468c(char *, int, char *);
 extern "C" R *fn_8006a260(D *, const char *, int);
-extern "C" void fn_80066f40(D *, u16, O *);
+extern "C" void EntityManager_trigger(D *, u16, O *);
 extern "C" void fn_8014c9a0(O *o);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fbc98
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -79,7 +79,7 @@ void fn_8014c9a0(O *o) {
     if (!isk(o->x20)) return;
     fn_8020468c(D_803af484, 0x79, o->x20->x14);
     r1 = fn_8006a260(&D_8035b330, "_CHECKPOINT_L07C", 1);
-    if (r1 && !r1->v52()) fn_80066f40(&D_8035b330, r1->x6, o);
+    if (r1 && !r1->v52()) EntityManager_trigger(&D_8035b330, r1->x6, o);
     r2 = fn_8006a260(&D_8035b330, "_MM_Cutscene_L07C", 1);
-    if (r2 && !r1->v52()) fn_80066f40(&D_8035b330, r2->x6, o);
+    if (r2 && !r1->v52()) EntityManager_trigger(&D_8035b330, r2->x6, o);
 }

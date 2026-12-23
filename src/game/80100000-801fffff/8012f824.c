@@ -10,11 +10,11 @@ typedef struct { char p0[0x65]; BF x65; } S34;
 typedef struct T { char p0[0x2c]; P *x2c; char *x30; S34 *x34; char p38[0xc]; P *x44; char p48[4]; float x4c, x50, x54, x58; char p5c[4]; float x60, x64; char p68[8]; int x70; BF x74; BF x75; } T;
 extern float D_80360434[3];
 extern int sda_m6630;
-extern float fn_80206100(int *);
+extern float Rng_float(int *);
 extern void fn_8001f390(BF *, P *, char *, int, int);
 extern void fn_800a0798(void *, int, int);
-extern void fn_8012b900(char *, int);
-extern void fn_8012dc28(T *);
+extern void Navigator_set_flag3c(char *, int);
+extern void Stop__5BlockFv(T *);
 void fn_8012f824(T *t) {
     P *e;
     P *p;
@@ -23,7 +23,7 @@ void fn_8012f824(T *t) {
     float b;
     t->x2c->x344 = 0;
     b = D_80360434[0];
-    t->x54 = 1.5f + (b + fn_80206100(&sda_m6630));
+    t->x54 = 1.5f + (b + Rng_float(&sda_m6630));
     e = t->x44;
     p = t->x2c;
     dz = p->x1c - e->x1c;
@@ -39,7 +39,7 @@ void fn_8012f824(T *t) {
         else fn_8001f390(&p->x24c, t->x44, t->x30 + 0x64, 0x63, 1);
         if (t->x75.b1) t->x75.b1 = 0;
         fn_800a0798(&t->x44->stats, 1, 1);
-        fn_8012b900(t->x30, 1);
+        Navigator_set_flag3c(t->x30, 1);
     }
     t->x4c = 0.0f;
     t->x74.b7 = 0;
@@ -61,11 +61,11 @@ void fn_8012f824(T *t) {
         else m = t->x2c->stats->block_skill;
         if (m >= 0x50) {
             b = D_80360434[0];
-            t->x50 = 0.15f + (0.25f * fn_80206100(&sda_m6630) + b);
+            t->x50 = 0.15f + (0.25f * Rng_float(&sda_m6630) + b);
         } else {
             b = D_80360434[0];
-            t->x50 = 0.5f + (0.5f * fn_80206100(&sda_m6630) + b);
+            t->x50 = 0.5f + (0.5f * Rng_float(&sda_m6630) + b);
         }
-        fn_8012dc28(t);
+        Stop__5BlockFv(t);
     }
 }

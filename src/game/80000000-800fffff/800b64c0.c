@@ -9,7 +9,7 @@ typedef struct { float t; float dt; float pad[2]; } TM;
 extern TM D_80360434;
 extern void fn_800a0798(void *, int, int);
 extern void fn_8004adf0(E *, int, int);
-extern void fn_800b6600(O *);
+extern void Restore__17Activity_8031C08CFv(O *);
 extern void fn_800b6650(O *);
 static inline u8 chk(E *e) {
     u8 r = 0;
@@ -39,7 +39,7 @@ void fn_800b64c0(O *o) {
     } else {
         o->x14 = o->x14 - D_80360434.dt;
         if (o->x4->x31a <= o->x20 - o->x1c || o->x14 <= 0.0f) {
-            fn_800b6600(o);
+            Restore__17Activity_8031C08CFv(o);
             fn_800b6650(o);
         }
     }

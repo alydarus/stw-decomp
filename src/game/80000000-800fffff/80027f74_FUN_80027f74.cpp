@@ -56,18 +56,18 @@ extern "C" {
 extern M44 D_8034de30;
 extern int D_80351b98[];
 extern u32 D_80479650;
-f32 fn_80012ad0(f32 *p);
+f32 fabsf_ptr(f32 *p);
 void fn_80029604(A *s, u8 rev);
 void fn_8002312c(A *s);
-void fn_8005ab3c(void *a0, int kind, V3 *out, const f32 *m);
-u8 fn_801ee234(char *p);
-double fn_802d1ea0(double, double);
-s32 fn_80206120(u32 *seed, s32 n);
+void WeaponVolume_world_points(void *a0, int kind, V3 *out, const f32 *m);
+u8 Rage_is_active(char *p);
+double atan2(double, double);
+s32 Rng_int(u32 *seed, s32 n);
 void fn_8007b3ec(N *p);
 void FUN_800abb38(N *p, N *q);
 void fn_8015e46c(O *o, u32 snd0, int type);
 void fn_8001fc3c(S24c *t, O *p1, int p2, int p3);
-void clr_set(A *p);
+void fn_800288dc(A *p);
 }
 
 static inline M44 *fn_x22cf0(O *o, int id) {
@@ -99,7 +99,7 @@ extern "C" void FUN_80027f74(A *s)
 {
     E *e = s->x4->xe0.xa8->xc[s->x4->xe0.xcc];
     V3 v[4];
-    if (fn_80012ad0(&e->x20) > 0.1f) {
+    if (fabsf_ptr(&e->x20) > 0.1f) {
         fn_80029604(s, e->x20 < 0.0f);
     } else {
         fn_8002312c(s);
@@ -109,23 +109,23 @@ extern "C" void FUN_80027f74(A *s)
     }
     {
         int k = e->x3c;
-        fn_8005ab3c(&s->x4->x5f4, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
+        WeaponVolume_world_points(&s->x4->x5f4, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
     }
-    if (s->x18->xc0 && fn_801ee234(s->x18->xc0)) {
+    if (s->x18->xc0 && Rage_is_active(s->x18->xc0)) {
         f32 a;
         s->x4->x30c.b0 = 1;
         s->x4->x30c.b1 = 0;
         {
             V3 d = s->x18->x14 - s->x4->x14;
-            a = fn_802d1ea0(d.x, d.z);
+            a = atan2(d.x, d.z);
         }
         {
             f32 d = wrap(s->x4->x50 - a, 6.2831855f);
-            if (fn_80012ad0(&d) > 1.5707964f) {
+            if (fabsf_ptr(&d) > 1.5707964f) {
                 a = wrap(3.1415927f + a, 6.2831855f);
-                fn_x64980(s->x4, fn_80206120(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
+                fn_x64980(s->x4, Rng_int(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
             } else {
-                fn_x64980(s->x4, fn_80206120(&D_80479650, 2) + 0x88, 0.0f, 1.0f, 2);
+                fn_x64980(s->x4, Rng_int(&D_80479650, 2) + 0x88, 0.0f, 1.0f, 2);
             }
         }
         {
@@ -201,7 +201,7 @@ extern "C" void FUN_80027f74(A *s)
                         }
                     }
                     if (s->x4->xc4 == 9) {
-                        clr_set(s);
+                        fn_800288dc(s);
                     }
                 }
                 return;

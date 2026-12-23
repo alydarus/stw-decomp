@@ -40,7 +40,7 @@ struct Data_803C76EC {
 extern "C" char D_8035b330[];
 extern "C" Data_803C76EC D_803c76ec;
 extern "C" u8 FUN_800669d8(Entity_8033A428 *);
-extern "C" Entity *fn_8006a218(void *, int);
+extern "C" Entity *EntityManager_get_entity_mapped(void *, int);
 extern "C" void fn_801b8b2c(MissilePool *, const Vec4 *, Entity_8033A428 *, Entity *, u8, float);
 
 extern "C" void fn_80228548(Entity_8033A428 *entity) {
@@ -50,13 +50,13 @@ extern "C" void fn_80228548(Entity_8033A428 *entity) {
         return;
     }
     entity->ready = 0;
-    Vec4 *origin = fn_8006a218(D_8035b330, entity->originId)->v36();
+    Vec4 *origin = EntityManager_get_entity_mapped(D_8035b330, entity->originId)->v36();
     entity->position.x = origin->x;
     entity->position.y = origin->y;
     entity->position.z = origin->z;
     entity->position.w = origin->w;
 
-    Entity *target = fn_8006a218(D_8035b330, entity->targetId);
+    Entity *target = EntityManager_get_entity_mapped(D_8035b330, entity->targetId);
     fn_801b8b2c(&D_803c76ec.missiles, &entity->position, entity, target, 1, 0.0f);
     entity->launchCount++;
 }

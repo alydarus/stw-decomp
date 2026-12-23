@@ -18,7 +18,7 @@ extern char D_8035b330[];
 extern D D_80360434[];
 extern f32 sda_m7c30;
 extern char sda_m70d8;
-void fn_80066f40(void *, int, void *);
+void EntityManager_trigger(void *, int, void *);
 void fn_800d9660(Q *);
 void fn_8015f5b0(Lis **);
 void fn_800dc8c0(void *, int);
@@ -28,7 +28,7 @@ struct T {
     char p0[0x44]; int x44; char p48[4]; int x4c; char p50[4]; int x54; char p58[0x98 - 0x58]; int x98; int x9c;
     u8 xa0, xa1, xa2; char pa3; f32 xa4; void *xa8;
     void FireA() {
-        fn_80066f40(D_8035b330, x44, this);
+        EntityManager_trigger(D_8035b330, x44, this);
         Q *q = &(*(Q **)D_8038d280)[x98];
         fn_800d9660(q);
         q->x54 = 1;
@@ -50,7 +50,7 @@ struct T {
         else fn_800dc984(&sda_m70d8, x54);
     }
     void FireB() {
-        fn_80066f40(D_8035b330, x4c, this);
+        EntityManager_trigger(D_8035b330, x4c, this);
         Q *q = &(*(Q **)D_8038d280)[x9c];
         fn_800d9660(q);
         q->x54 = 1;
@@ -72,7 +72,7 @@ struct T {
         else fn_800dc984(&sda_m70d8, x54);
     }
 };
-extern "C" void fn_800668a0(T *);
+extern "C" void Entity_remove_from_update_list(T *);
 extern "C" void fn_8023d350(T *t) {
     if (t->xa1) return;
     if (t->xa8 && !t->xa0) t->FireA();
@@ -80,5 +80,5 @@ extern "C" void fn_8023d350(T *t) {
         t->xa4 = t->xa4 + D_80360434[0].x4;
         if (t->xa4 >= sda_m7c30) t->FireB();
     }
-    if (!t->xa8 && !t->xa0) fn_800668a0(t);
+    if (!t->xa8 && !t->xa0) Entity_remove_from_update_list(t);
 }

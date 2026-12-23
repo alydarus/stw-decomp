@@ -21,7 +21,7 @@ extern V4 D_80448254;
 extern V4 D_80448264;
 
 extern "C" {
-void FUN_802417a0(void *a, V4 *o1, V4 *o2, const V4 *p, int fl, const V4 *b);
+void fn_802417a0(void *a, V4 *o1, V4 *o2, const V4 *p, int fl, const V4 *b);
 }
 
 extern "C" void fn_802407b8(void *a, V4 *o1, V4 *o2, const V4 *p, int fl, const V4 *b) {
@@ -56,6 +56,6 @@ extern "C" void fn_802407b8(void *a, V4 *o1, V4 *o2, const V4 *p, int fl, const 
         }
         o2->z = o1->z;
     } else {
-        FUN_802417a0(a, o1, o2, p, fl, b);
+        fn_802417a0(a, o1, o2, p, fl, b);
     }
 }

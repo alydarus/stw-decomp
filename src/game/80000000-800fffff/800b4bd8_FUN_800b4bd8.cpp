@@ -58,7 +58,7 @@ extern int sda_m6630;
 extern u8 sda_m7249;    /* the next of four animations */
 extern "C" void fn_8018072c(Link *, Vec4 *);
 extern "C" void fn_800e288c(int *);
-extern "C" f32 fn_80206100(int *);
+extern "C" f32 Rng_float(int *);
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -111,7 +111,7 @@ void Activity_8031C0B4::Update() {
         x18 -= D_80360434.step;
         if (x18 < 0.0f) {
             fn_800e288c(&owner->xe50);
-            x18 = 0.1f * fn_80206100(&sda_m6630);
+            x18 = 0.1f * Rng_float(&sda_m6630);
         }
         x1c -= D_80360434.step;
         if (x1c < 0.0f) {

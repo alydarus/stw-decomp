@@ -124,7 +124,7 @@ extern M D_8038d1b4;
 extern Cm D_803849c8;
 extern double cos(double);
 extern double sin(double);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 static inline void scale(V4 *v, float k) { v->x *= k; v->y *= k; v->z *= k; }
 void fn_800c080c(O *o)
 {
@@ -163,7 +163,7 @@ void fn_800c080c(O *o)
       e->y = Y;
       e->z = 0.0f;
       quad(t, j)->xc = (o->x50 << 16) | o->x54;
-      inv = fn_802d1ea0(rx, ry);
+      inv = atan2(rx, ry);
       angle(t, j)->a = (128.0f * inv) / 3.1415927f;
       setColor(color(t, j), 0x80, 0, 0, o->x9[i]);
       o->x9[i]--;

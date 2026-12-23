@@ -105,8 +105,8 @@ void fn_800468e0(Actor *, int, int, int);
 void fn_80206810(void *);
 void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
-float fn_80012ad0(float *);
-double fn_802d1ea0(double, double);
+float fabsf_ptr(float *);
+double atan2(double, double);
 void fn_80082658(Thrown *t);
 }
 static inline int RoundToInt(float q) {
@@ -203,8 +203,8 @@ void fn_80082658(Thrown *t) {
         if (r) {
             float flat = SidewaysSpeed(a);
             if (flat != 0.0f) {
-                float turn = WrapAngle(t->owner->facing - (float)fn_802d1ea0(a->speed.x, a->speed.z), 6.2831855f);
-                if (fn_80012ad0(&turn) < 1.5707964f) Play(t->owner, 0x115, 1);
+                float turn = WrapAngle(t->owner->facing - (float)atan2(a->speed.x, a->speed.z), 6.2831855f);
+                if (fabsf_ptr(&turn) < 1.5707964f) Play(t->owner, 0x115, 1);
                 else Play(t->owner, 0x117, 1);
             } else {
                 Play(a, 0x115, 1);

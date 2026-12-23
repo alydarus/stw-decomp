@@ -8,5 +8,5 @@ struct ItemList {
     Item *items[1200]; /* cleared by 0x800a90cc */
     void Set(int slot, int value);
 };
-extern "C" void fn_80220b74(Item *, int);
-void ItemList::Set(int slot, int value) { fn_80220b74(items[slot], value); }
+extern "C" void SetKind__6KeySetFi(Item *, int);
+void ItemList::Set(int slot, int value) { SetKind__6KeySetFi(items[slot], value); }

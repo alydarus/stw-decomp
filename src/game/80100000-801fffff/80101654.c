@@ -4,7 +4,7 @@
 typedef struct { int *p; int n; int m; int cap; int x14; } Arr;
 typedef struct { int x0; Arr a[3]; int x40[10]; int x68; char *x6c; } O;
 extern char D_80322dbc[], D_80323258[], D_802fa548[];
-extern void fn_80007f3c(O *);
+extern void __ct__7WStringFv(O *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -31,7 +31,7 @@ static inline void tail(O *o, int z) {
 }
 O *fn_80101654(O *o) {
     o->x6c = D_80322dbc;
-    fn_80007f3c(o);
+    __ct__7WStringFv(o);
     ini(&o->a[0]);
     ini(&o->a[1]);
     ini(&o->a[2]);

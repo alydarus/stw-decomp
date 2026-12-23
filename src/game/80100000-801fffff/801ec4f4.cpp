@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/G3/act.h"
-extern "C" void fn_8001e704(void *, void *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(void *, void *);
 struct D_8033187c : Activity {
     virtual void d0();
     D_8033187c(Owner *o, float yaw, void *arg);
@@ -21,7 +21,7 @@ D_8033187c::D_8033187c(Owner *o, float yaw, void *arg) : Activity(o, 0xaf) {
     o->v24.w = yaw;
     if (o->x50 != yaw) o->x1c4 = 1;
     o->x50 = yaw;
-    fn_8001e704(this, arg);
+    SetMoveGoal__8ActivityFRC4Vec4(this, arg);
     loopN(o, 0xb, 2);
     ((BF *)this)->f6 = 1;
     ((BF *)this)->f5 = 1;

@@ -33,7 +33,7 @@ struct Cell {
 extern "C" {
 u8 fn_80078e34(Walk *w, u32 *ix, u32 *iz);
 u8 fn_80078ef0(Walk *w, u32 *ix, u32 *iz);
-void fn_80079114(Walk *w, const V4 *p, const V4 *d, V4 *from, V4 *delta);
+void fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(Walk *w, const V4 *p, const V4 *d, V4 *from, V4 *delta);
 u8 fn_80087250(const Cell *c, const V4 *p, const V4 *d, int list, float r);
 }
 static inline void Clamp(float &v) {
@@ -77,7 +77,7 @@ struct Grid {
             n++;
             done = fn_80078ef0(&w, &ix, &iz);
             if (steep) {
-                fn_80079114(&w, p, d, &from, &delta);
+                fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
                 ok = SegmentMayHit(&cells[ix][iz], &from, &delta);
             }
             if (ok && fn_80087250(&cells[ix][iz], p, d, list, r)) {
@@ -105,7 +105,7 @@ extern "C" u8 fn_800601dc(Grid *__restrict g, const V4 *p, const V4 *d, int list
     if (xz < yy && yy + xz > 255.0f) steep = 1;
     u8 done = fn_80078e34(&w, &ix, &iz);
     if (steep) {
-        fn_80079114(&w, p, d, &from, &delta);
+        fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
         ok = SegmentMayHit(&g->cells[ix][iz], &from, &delta);
     }
     return g->Search(p, d, list, steps, r, w, from, delta, ix, iz, n, ok, done, steep);

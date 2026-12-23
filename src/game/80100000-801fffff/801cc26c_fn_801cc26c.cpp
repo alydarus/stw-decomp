@@ -33,9 +33,9 @@ void fn_801f7104(void *, Unit *, Unit *, int);
 void fn_8007b3ec(Anim *);
 void FUN_800abb38(Anim *, Anim *);
 void fn_801cc26c(Charge *c);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 }
-static inline f32 yaw_to(const Unit *a, const Unit *b) { return (f32)fn_802d1ea0(b->x - a->x, b->z - a->z); }
+static inline f32 yaw_to(const Unit *a, const Unit *b) { return (f32)atan2(b->x - a->x, b->z - a->z); }
 static inline bool primed(const Unit *u) { return u->f30c.b1; }
 static inline void set_yaw(Unit *u, f32 a)
 {

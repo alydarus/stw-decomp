@@ -53,23 +53,23 @@ struct Ent_REPOSITION_CHARACTER {
 };
 extern "C" {
 void fn_800440ec(Character *, int, int);
-void fn_800666ac(Ent_REPOSITION_CHARACTER *);
+void Entity_trigger_self(Ent_REPOSITION_CHARACTER *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Ent_REPOSITION_CHARACTER *o) {
     o->x1c.b6 = 0;
     Character *c = o->owner;
     if (o->x50) c->x239.b4 = 1;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
 }
 extern char D_8035b330[];
 extern "C" {
 void fn_8001eb28(Activity *, Place *, f32);
-Actor *fn_8006a218(void *, int);
+Actor *EntityManager_get_entity_mapped(void *, int);
 }
 extern "C" void Ent_REPOSITION_CHARACTER_Think(Ent_REPOSITION_CHARACTER *o) {
-    if (!o->entity) o->entity = fn_8006a218(D_8035b330, o->target);
+    if (!o->entity) o->entity = EntityManager_get_entity_mapped(D_8035b330, o->target);
     o->owner->activity.Restart();
     fn_8001eb28(&o->owner->activity, o->entity->v36(), o->x5c);
     Finish(o);

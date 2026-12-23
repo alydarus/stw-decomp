@@ -21,15 +21,15 @@ typedef struct {
 extern const K8027d904 D_8047f668;
 extern char D_8033f958[];
 extern char D_8030e940[];
-extern void *FUN_8027e558(void *, s16);
-extern void *FUN_8027e600(void *, s16);
+extern void *fn_8027e558(void *, s16);
+extern void *fn_8027e600(void *, s16);
 extern int stricmp(const char *, const char *);
 extern void __destroy_new_array(void *, void *(*)(void *, s16));
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *(*)(void *, s16), void *(*)(void *, s16), u32, u32);
 extern void fn_80268d78(void *);
 extern void add__1VFRC1E(M8027d904 *, const L8027d904 *);
-extern void set__3SubFRC3Loc(void *, const M8027d904 *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, const M8027d904 *);
 extern void fn_8027dde0(E8027d904 *, int, char *, const R8027d904 *);
 
 /* free a block from fn_80268b30 and clear the field that held it */
@@ -81,7 +81,7 @@ void fn_8027d904(S8027d904 *o, u16 key, const C8027d904 *cfg) {
     entry.x0 = o->x2c.x14;
     entry.x4 = key * D_8047f668.x4;
     add__1VFRC1E(&m, &entry);
-    set__3SubFRC3Loc(o->x10, &m);
+    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x6 = 0;
     o->x4 = key;
     o->x48 = o->x4;
@@ -91,11 +91,11 @@ void fn_8027d904(S8027d904 *o, u16 key, const C8027d904 *cfg) {
         o->x4c = alloc_8027d904(n3 * sizeof(void *));
     n = o->x4;
     if (o->x8) {
-        __destroy_new_array(o->x8, FUN_8027e600);
+        __destroy_new_array(o->x8, fn_8027e600);
         o->x8 = 0;
     }
     if (n)
-        o->x8 = __construct_new_array(alloc_8027d904(n * sizeof(E8027d904) + 0x10), FUN_8027e558, FUN_8027e600,
+        o->x8 = __construct_new_array(alloc_8027d904(n * sizeof(E8027d904) + 0x10), fn_8027e558, fn_8027e600,
                             sizeof(E8027d904), n);
     n2 = o->x4;
     FREE_80268D78(o->xc);

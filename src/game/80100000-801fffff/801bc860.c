@@ -8,7 +8,7 @@ extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void fn_800da704(void);
 extern void fn_801bcf08(void);
-extern void fn_801bcaf0(void *, int, int);
+extern void __ct__10D_8032fa14FiUi(void *, int, int);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -40,7 +40,7 @@ O *fn_801bc860(O *o) {
     o->x10.xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->x10.x0; i++) {
     }
-    fn_801bcaf0(o->x20, 0, 0x28);
+    __ct__10D_8032fa14FiUi(o->x20, 0, 0x28);
     o->x58.x0 = 10;
     o->x58.x4 = 0;
     o->x58.x8 = 0;

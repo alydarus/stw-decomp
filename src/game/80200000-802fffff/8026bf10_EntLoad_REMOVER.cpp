@@ -53,7 +53,7 @@ struct L2_8032cbb0 : L1 {
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_80176c6c(void *, int);
+extern "C" void fn_80176c6c(void *, int);
 struct Record {
     char p0[0x38];
     int x38;

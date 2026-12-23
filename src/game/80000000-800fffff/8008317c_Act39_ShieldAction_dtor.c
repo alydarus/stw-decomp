@@ -20,7 +20,7 @@ typedef struct Activity_80318234 {
 } Activity_80318234;
 
 extern char D_80318234[];
-void fn_80022bbc(Activity_80318234 *, int);
+void __dt__8ActivityFv(Activity_80318234 *, int);
 void fn_8018109c(Sound *);
 
 Activity_80318234 *fn_8008317c(Activity_80318234 *self) {
@@ -29,7 +29,7 @@ Activity_80318234 *fn_8008317c(Activity_80318234 *self) {
         if (self->sound.started != 0U) {
             fn_8018109c(&self->sound);
         }
-        fn_80022bbc(self, 0);
+        __dt__8ActivityFv(self, 0);
     }
     return self;
 }

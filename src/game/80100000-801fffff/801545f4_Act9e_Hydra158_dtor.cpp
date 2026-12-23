@@ -32,9 +32,9 @@ extern char D_803239d4[];
 extern Quad D_803a8a1c;
 extern f32 sda_m7e24;
 extern f32 sda_m7e28;
-Act_801545f4 *Activity_base_dtor(Act_801545f4 *a, int del);
+Act_801545f4 *__dt__8ActivityFv(Act_801545f4 *a, int del);
 }
-Arena_801545f4 *fn_80155e18();
+extern "C" Arena_801545f4 *fn_80155e18();
 
 static inline void restore_slot(Arena_801545f4 *ar, s8 k)
 {
@@ -55,7 +55,7 @@ extern "C" Act_801545f4 *Act9e_Hydra158_dtor(Act_801545f4 *a)
         a->vtbl = D_803239d4;
         s8 k = a->head;
         restore_slot(fn_80155e18(), k);
-        Activity_base_dtor(a, 0);
+        __dt__8ActivityFv(a, 0);
     }
     return a;
 }

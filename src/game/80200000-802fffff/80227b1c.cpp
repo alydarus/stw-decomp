@@ -11,7 +11,7 @@ extern "C" char D_8038d280[];
 extern "C" char D_8035b330[];
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" int fn_8006a218(char *, int);
+extern "C" int EntityManager_get_entity_mapped(char *, int);
 extern "C" int fn_800d9fe0(char *, void *, void *, int, B1 *, int, M44 *);
 static inline void trans(f32 *row0, f32 *row1, f32 *row2, f32 *row3, f32 x, f32 y, f32 z) {
     int i;
@@ -59,7 +59,7 @@ void fn_80227b1c(O *o) {
         trans2(m.m[0], row1, row2, row3, (V3x *)&o->x18);
     }
     if (o->x38) {
-        o->x3c = fn_800d9fe0(D_8038d280, o->x2c, o->x30, o->x34 ? 1 : 4, o, fn_8006a218(D_8035b330, o->x38), o->x35 ? &m : 0);
+        o->x3c = fn_800d9fe0(D_8038d280, o->x2c, o->x30, o->x34 ? 1 : 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x38), o->x35 ? &m : 0);
     } else {
         o->x3c = fn_800d9fe0(D_8038d280, o->x2c, o->x30, o->x34 ? 1 : 4, o, 0, o->x35 ? &m : 0);
     }

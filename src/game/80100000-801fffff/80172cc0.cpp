@@ -23,8 +23,8 @@ void Entity_set_enabled(P *, int);
 C *fn_8005bf10(void *, void *, void *);
 int strcmp(const char *, const char *);
 void fn_80044034(C *, s8, Q **);
-void fn_80044474(C *, P *, void *, int);
-void fn_80066f40(void *, void *, void *);
+void fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(C *, P *, void *, int);
+void EntityManager_trigger(void *, void *, void *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fe2b0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -73,8 +73,8 @@ static inline u8 spawn(A *a) {
     if (p->x90) fn_80044034(p->x84, p->x90, p->x88);
     p->x84->x558 = found;
     p->x84->x4 = p->x4;
-    fn_80044474(p->x84, p, p->x14, 0);
-    if (p->x78) fn_80066f40(D_8035b330, p->x78, p);
+    fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(p->x84, p, p->x14, 0);
+    if (p->x78) EntityManager_trigger(D_8035b330, p->x78, p);
     a->x4c[i] = 1;
     a->x54++;
     a->x58++;
@@ -87,5 +87,5 @@ extern "C" void fn_80172cc0(A *a, u32 n) {
     while (n--) {
         if (!spawn(a)) a->x61 = 0;
     }
-    if (a->x54 != start && a->x38) fn_80066f40(D_8035b330, a->x38, a);
+    if (a->x54 != start && a->x38) EntityManager_trigger(D_8035b330, a->x38, a);
 }

@@ -11,14 +11,14 @@ typedef struct { char p[0x14]; V4 pos; char p24[0x50 - 0x24]; float yaw; char p5
 typedef struct { char p[6]; u16 x6; char p8[0xc]; V4 pos; } T;
 typedef struct { char p[4]; A *owner; char p8[8]; T *target; unsigned int targetId; } O;
 extern float D_80360434[];
-extern float fn_80012ad0(float *);
-extern double fn_802d1ea0(double, double);
+extern float fabsf_ptr(float *);
+extern double atan2(double, double);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline float ang(A *me, T *tg) { return (float)fn_802d1ea0(tg->pos.x - me->pos.x, tg->pos.z - me->pos.z); }
+static inline float ang(A *me, T *tg) { return (float)atan2(tg->pos.x - me->pos.x, tg->pos.z - me->pos.z); }
 void Act36_TurnToTarget_Update(O *o) {
     A *a;
     if (o->target && o->targetId != o->target->x6) o->target = 0;
@@ -29,7 +29,7 @@ void Act36_TurnToTarget_Update(O *o) {
         float cur = o->owner->yaw;
         float d = wrap(t - o->owner->yaw, 6.2831855f);
         float step = o->owner->stats->turnRate * D_80360434[1];
-        if (fn_80012ad0(&d) > step) {
+        if (fabsf_ptr(&d) > step) {
             if (d > step) cur += step;
             else if (d < -step) cur -= step;
         } else {

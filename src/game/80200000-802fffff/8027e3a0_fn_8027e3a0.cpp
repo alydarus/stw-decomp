@@ -61,7 +61,7 @@ struct System {
 
 extern "C" {
 extern f32 sda_m7524;
-void dec_first(char *bank, Entry *e);
+void fn_8019a768(char *bank, Entry *e);
 }
 
 static inline Entry *entry_of(u32 h) { return (Entry *)(h & ~0x40000000); }
@@ -87,7 +87,7 @@ extern "C" int fn_8027e3a0(Particle *p, u8 spin, System *s, f32 dt)
                 Slot *q = &f->buf->slot[f->idx];
                 if (q->w != 0xffffffff) {
                     q->w = 0xffffffff;
-                    dec_first(s->bank, f);
+                    fn_8019a768(s->bank, f);
                 }
                 p->handle &= ~0x40000000;
             }

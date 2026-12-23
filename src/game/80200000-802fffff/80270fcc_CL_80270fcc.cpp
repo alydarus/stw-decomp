@@ -42,8 +42,8 @@ struct C_80312278 : Base { char pad[0x50]; int m54, m58, m5c, m60; float f64; C_
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_8002ecd4(void *, const char *, const char *);
-void fn_80172114(int, void *);
+extern "C" void fn_8002ecd4(void *, const char *, const char *);
+extern "C" void EntityZone_add_entity(int, void *);
 typedef struct S80270fccb {
     char p0[0x38];
     int  x38;
@@ -65,6 +65,6 @@ extern "C" C_80312278 *fn_80270fcc(S80270fcc *self, S80270fccb **argp) {
     o->m58 = b;
     o->f64 = f;
     fn_8002ecd4(o, s->x40, s->x58);
-    fn_80172114(((int *)self->xc)[s->x38], o);
+    EntityZone_add_entity(((int *)self->xc)[s->x38], o);
     return o;
 }

@@ -41,9 +41,9 @@ static inline void SetIdle(Character *c) {
     c->x2dc = 0;
 }
 extern char D_8035b330[];
-extern "C" Actor *fn_8006a218(void *, u32);
+extern "C" Actor *EntityManager_get_entity_mapped(void *, u32);
 extern "C" void Ent_ACT_KILLZONE_BALLISTA3_vm73(Ent_ACT_KILLZONE_BALLISTA3 *o) {
-    if (o->target) o->place = *fn_8006a218(D_8035b330, o->target)->v36();
+    if (o->target) o->place = *EntityManager_get_entity_mapped(D_8035b330, o->target)->v36();
     else o->place = o->owner->position;
     SetIdle(o->owner);
 }

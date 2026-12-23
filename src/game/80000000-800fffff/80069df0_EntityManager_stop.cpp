@@ -10,12 +10,12 @@ struct Entity { char p[0x18]; Entity *next; };
 struct EntityManager { char p[0xc]; W **entities; u32 count; Entity *update_list; char p18[0x30 - 0x18]; u32 loaded_count; u32 first_free; char p38[0x3ed2 - 0x38]; u8 started; u8 flushing; };
 extern "C" char D_804575a0[];
 extern "C" void EntityManager_log(EntityManager *, const char *);
-extern "C" void fn_800668a0(Entity *);
+extern "C" void Entity_remove_from_update_list(Entity *);
 extern "C" void fn_8028f0a0(char *);
 static inline void freeall(Entity *n) {
     while (n != 0) {
         Entity *nx = n->next;
-        fn_800668a0(n);
+        Entity_remove_from_update_list(n);
         n = nx;
     }
 }

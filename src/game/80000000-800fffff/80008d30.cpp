@@ -33,7 +33,7 @@ int *fn_80009af0(void *, const int *);         /* Pool<int>::Add */
 u32 fn_800099c8(void *);                       /* Pool<int>::Capacity */
 u32 fn_80009450(void *);                       /* Pool<int>::Count */
 void fn_800095a4(void *, const int *, u32);    /* Pool<int>::push, n copies */
-void fn_80009f58(void *, int);                 /* destructor of a block */
+void __dt__14Block_80009fbcFv(void *, int);                 /* destructor of a block */
 }
 
 /* growing list, kept in blocks */
@@ -105,7 +105,7 @@ extern "C" inline u32 fn_80008d30(u32 want) {
             }
         }
         Pool<int> *o = p->owner;
-        fn_80009f58(p, 1);
+        __dt__14Block_80009fbcFv(p, 1);
         o->next = 0;
         p = o;
     }

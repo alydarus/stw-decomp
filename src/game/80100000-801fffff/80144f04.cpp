@@ -34,8 +34,8 @@ struct Actor {
 };
 struct Attacks { char p0[0x2a]; u16 flags[15]; float range[10]; float lead[10]; };
 
-extern "C" float fn_80012ad0(const float *);    // absolute value (compare with 0, fneg at 0x80012ae0)
-static inline float Abs(float v) { return fn_80012ad0(&v); }
+extern "C" float fabsf_ptr(const float *);    // absolute value (compare with 0, fneg at 0x80012ae0)
+static inline float Abs(float v) { return fabsf_ptr(&v); }
 
 // (a - b) . (x, z) on the ground plane
 static inline float DotXZ(const V3 &a, const V3 &b, float x, float z) {

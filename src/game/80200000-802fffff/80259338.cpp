@@ -51,7 +51,7 @@ char *fn_80043ff4(void *, u32);
 void fn_800440ec(void *, void *, u8);
 void fn_8001e6c4(void *);
 u32 fn_8001e6fc(int, void *);
-void *fn_80259c7c(u32, void *, u8);
+void *__ct__10D_8033dfa4FP5OwnerUc(u32, void *, u8);
 void fn_80022bb8(void *, int);
 int fn_80259338(Ring *ring, u8 countOnly, float r);
 }
@@ -106,7 +106,7 @@ int fn_80259338(Ring *ring, u8 countOnly, float r) {
                                 body[1].a3 = 1;
                                 fn_8001e6c4(body);
                                 u32 q = fn_8001e6fc(0x18, u->flags24c);
-                                if (q) fn_80259c7c(q, u->activity_owner, 1);
+                                if (q) __ct__10D_8033dfa4FP5OwnerUc(q, u->activity_owner, 1);
                                 fn_80022bb8(u->flags24c, 0);
                                 Bone *bone = WeaponBone(ring->owner);
                                 from = bone->Column(3);

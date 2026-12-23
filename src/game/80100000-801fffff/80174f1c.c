@@ -22,14 +22,14 @@ typedef struct {
 } Relay;
 
 extern char D_8035b330[];
-void fn_80066f40(void *manager, u32 id, Entity *who);
+void EntityManager_trigger(void *manager, u32 id, Entity *who);
 
 void fn_80174f1c(Relay *self) {
     u32 i;
     for (i = 0; i < self->handles.count; i++) {
         if (!self->triggered.data[i] && self->frameCounts.data[i] <= self->frame) {
             if (self->handles.data[i]) {
-                fn_80066f40(D_8035b330, self->handles.data[i], self->who);
+                EntityManager_trigger(D_8035b330, self->handles.data[i], self->who);
             }
             self->triggered.data[i] = 1;
         }

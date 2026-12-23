@@ -32,7 +32,7 @@ static u8 AllocCacheNode(DSCacheNodePtr* cacheNode, char* name) {
         return FALSE;
     }
 
-    (*cacheNode)->Name = OSAlloc(Strlen(name) + 1);
+    (*cacheNode)->Name = OSAlloc(TRK_strlen(name) + 1);
     if (!(*cacheNode)->Name) {
         return FALSE;
     }

@@ -93,12 +93,12 @@ extern void fn_80246d60(char *, V4 *, int);
 extern void fn_801975f0(void *, V4 *);
 extern void fn_800e0124(void *, V3 *, float);
 extern void fn_80211f30(char *, V3 *, f32);
-extern f32 fn_80206100(void *);
+extern f32 Rng_float(void *);
 extern void fn_80196c1c(void *, V4 *, f32, f32);
 extern void fn_80196d2c(void *, V4 *, f32, f32);
 extern void fn_8021d4f4(char *, V4 *, int, int, int, V3 *);
 extern void fn_80071118(void *, V4 *, V4 *);
-extern f32 fn_80012ad0(f32 *);
+extern f32 fabsf_ptr(f32 *);
 extern void fn_80213198(char *, V4 *, f32, f32, int, int);
 inline static void Set3(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 inline static void AddS(V3 *d, const V3 *a, f32 bx, f32 by, f32 bz) { Set3(d, a->x + bx, a->y + by, a->z + bz); }
@@ -169,13 +169,13 @@ void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
             fn_80211f30(sda_m69c0 + 0x1b8, (V3 *) (&r), a);
             if (flag)
         {
-            f32 t = (0.20000000298023224f * fn_80206100(&sda_m6630)) + 0.4000000059604645f;
-            fn_80196c1c(sda_m6a54, (V4 *) p, 1.0f + fn_80206100(&sda_m6630), t);
+            f32 t = (0.20000000298023224f * Rng_float(&sda_m6630)) + 0.4000000059604645f;
+            fn_80196c1c(sda_m6a54, (V4 *) p, 1.0f + Rng_float(&sda_m6630), t);
         }
         else
         {
-            f32 t = (0.20000000298023224f * fn_80206100(&sda_m6630)) + 0.4000000059604645f;
-            fn_80196d2c(sda_m6a54, (V4 *) p, 1.0f + fn_80206100(&sda_m6630), t);
+            f32 t = (0.20000000298023224f * Rng_float(&sda_m6630)) + 0.4000000059604645f;
+            fn_80196d2c(sda_m6a54, (V4 *) p, 1.0f + Rng_float(&sda_m6630), t);
         }
             z.x = 0.0f;
             z.y = 0.0f;
@@ -187,7 +187,7 @@ void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
         }
             fn_80071118(sda_m7538, &w, &o);
             f = w.y - p->y;
-            if (fn_80012ad0(&f) < 0.5f)
+            if (fabsf_ptr(&f) < 0.5f)
         {
             fn_80213198(sda_m69c0 + 0x188, &w, 3.0f, 0.0f, 0, 0);
         }

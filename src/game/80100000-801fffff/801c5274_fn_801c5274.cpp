@@ -40,7 +40,7 @@ struct B {
     int x8;
     VTable *vt;
 };
-extern "C" B *Activity_base_dtor(B *b, int flag);
+extern "C" B *__dt__8ActivityFv(B *b, int flag);
 
 struct C : B {
     char p10[0x24 - 0x10];
@@ -48,7 +48,7 @@ struct C : B {
     ~C() {
         vt = &D_8032ff64;
         if (handle != -1) fn_80291a18(&sda_m69c0->pool, &handle);
-        Activity_base_dtor(this, 0);
+        __dt__8ActivityFv(this, 0);
     }
 };
 struct O : C {

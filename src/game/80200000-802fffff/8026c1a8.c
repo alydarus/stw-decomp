@@ -27,7 +27,7 @@ extern char D_8033e328[];
 extern char D_8030daf8[];
 extern char D_80361bf8[];
 extern C *fn_80268b30(int, void *, char *, int, int);
-extern C *fn_8028c0c8(C *);
+extern C *__ct__10C_8033fc90Fv(C *);
 extern int EntityManager_find_text_database(O *, int);
 extern int fn_8007675c(void *, int, int);
 extern void fn_8028c208(C *, int, int, int, int, int, u8, int, int, int, int, int, int, int, int, int, int);
@@ -43,7 +43,7 @@ C *fn_8026c1a8(O *o, S **pp)
   int p;
   s = *pp;
   c = fn_80268b30(0x64, D_8033e328, &D_8030daf8[0x1c2], 0x33, 4);
-  if (c) c = fn_8028c0c8(c);
+  if (c) c = __ct__10C_8033fc90Fv(c);
   b = EntityManager_find_text_database(o, s->v3c);
   f = s->v50;
   k = s->v58 ? look(o, s->v58, b) : 0;

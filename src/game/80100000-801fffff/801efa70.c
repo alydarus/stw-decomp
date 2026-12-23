@@ -13,7 +13,7 @@ extern void *fn_80268b30(u32, void *, char *, int, int);
 extern void memset(void *, int, u32);
 extern E *__construct_new_array(void *, void *, void *, int, int);
 extern void fn_8003f83c(void);
-extern void fn_8003f7c0(void);
+extern void __dt__5OwnerFv(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803030f8
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -34,7 +34,7 @@ void fn_801efa70(void) {
         D_803cc944[k] = 0;
         D_803cc924[k] = fn_80268b30(0x8000, D_80331d90, "anim_stream_resource.cpp", 0x22, 0x40);
         memset(D_803cc924[k], 0, 0x8000);
-        arr = __construct_new_array(fn_80268b30(0x70, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f83c, fn_8003f7c0, 8, 0xc);
+        arr = __construct_new_array(fn_80268b30(0x70, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f83c, __dt__5OwnerFv, 8, 0xc);
         b = fn_80268b30(0x30, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (j = 0; j < 0xc; j++) {
             e = &arr[j];

@@ -18,7 +18,7 @@ extern "C" char D_803a871c[];
 extern "C" char *sda_m69c0;
 extern "C" void *sda_m7538;
 extern "C" u8 FUN_800669d8(O *);
-extern "C" W *fn_8006a218(char *, int);
+extern "C" W *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_8022430c(char *, V4 *, void *, float);
 extern "C" void fn_801472cc(char *, int, V4 *);
 extern "C" void fn_800714f0(void *, V4 *, float, int, V4 *, bool, int, int);
@@ -31,7 +31,7 @@ extern "C" void fn_8022bf6c(O *o) {
         v.z = o->v.z;
         v.w = o->v.w;
         if (o->x30 != 0) {
-            V4 *r = fn_8006a218(D_8035b330, o->x30)->pos();
+            V4 *r = EntityManager_get_entity_mapped(D_8035b330, o->x30)->pos();
             v.x = r->x;
             v.y = r->y;
             v.z = r->z;

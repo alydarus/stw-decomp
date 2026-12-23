@@ -9,8 +9,8 @@ typedef struct { char p[0x30c]; F8 x30c; } B;
 typedef struct { char p[4]; A *x4; char p8[0x20 - 8]; B *x20; char p24[0x38 - 0x24]; int x38; char p3c[4]; float x40; char p44[4]; F8 x48; } O;
 extern float D_80360434[];
 extern void fn_801cd768(O *, V3 *);
-extern double fn_802d1ea0(double, double);
-extern float fn_80012ad0(float *);
+extern double atan2(double, double);
+extern float fabsf_ptr(float *);
 static inline int rnd(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float x) { return x - 6.2831855f * (float)rnd(x / 6.2831855f); }
 static inline float ang(A *a) { return a->x50; }
@@ -28,13 +28,13 @@ void fn_801cd8a4(O *o) {
     dz = t.z - o->x4->z;
     dy = t.y - o->x4->y;
     dx = t.x - o->x4->x;
-    d = wrap((float)fn_802d1ea0(dx, dz) - o->x4->x50);
+    d = wrap((float)atan2(dx, dz) - o->x4->x50);
     if (o->x48.a0) {
         float xx = dx * dx;
         float zz = dz * dz;
         if (xx + zz < 9.0f) maxr *= 0.5f;
         b = o->x20;
-        if ((b && b->x30c.a0) || (fn_80012ad0(&d) > 0.7853982f && zz + (xx + dy * dy) < 36.0f)) o->x38 = 2;
+        if ((b && b->x30c.a0) || (fabsf_ptr(&d) > 0.7853982f && zz + (xx + dy * dy) < 36.0f)) o->x38 = 2;
     } else {
         if (dx * dx + dz * dz < 4.0f) o->x38 = 2;
     }

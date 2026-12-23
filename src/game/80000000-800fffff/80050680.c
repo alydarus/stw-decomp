@@ -84,7 +84,7 @@ extern const C3 sda2_m7924;
 extern Mtx D_80350938;
 extern void fn_800e2920(char *);
 extern void fn_800e288c(char *);
-extern f32 fn_80206100(int *);
+extern f32 Rng_float(int *);
 extern void fn_80053c74(O *);
 extern void fn_80053cf0(O *);
 extern void fn_80206810(int);
@@ -98,10 +98,10 @@ extern void fn_801958f0(void *, O *, int, V4 *, int, C3, int, int);
 static inline float sq(float v) { return v * v; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void dustPos(V4 *v, float w) {
-    set4(v, -fn_80206100(&sda_m6630) + fn_80206100(&sda_m6630), 3.0f * fn_80206100(&sda_m6630) + 7.0f, -fn_80206100(&sda_m6630) + fn_80206100(&sda_m6630), w);
+    set4(v, -Rng_float(&sda_m6630) + Rng_float(&sda_m6630), 3.0f * Rng_float(&sda_m6630) + 7.0f, -Rng_float(&sda_m6630) + Rng_float(&sda_m6630), w);
 }
 static inline void dustVel(V4 *v, float w) {
-    set4(v, 2.0f * fn_80206100(&sda_m6630) - 1.0f, 5.0f * fn_80206100(&sda_m6630) + 1.0f, 2.0f * fn_80206100(&sda_m6630) - 1.0f, w);
+    set4(v, 2.0f * Rng_float(&sda_m6630) - 1.0f, 5.0f * Rng_float(&sda_m6630) + 1.0f, 2.0f * Rng_float(&sda_m6630) - 1.0f, w);
 }
 static inline void set3(V4 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void scale(V4 *t, V4 *e, float k) {
@@ -192,7 +192,7 @@ void fn_80050680(O *a, O *b, u8 flag)
     kind = 0;
     n = 8;
     mulk(&vel, norm(subv((V4 *)d, b, a)), &sda_m7f68); vel.w = w;
-    vel.y = fn_80206100(&sda_m6630);
+    vel.y = Rng_float(&sda_m6630);
     ty = b->x1ac;
     if (b->xc4 == 0) {
         switch (ty) {
@@ -201,24 +201,24 @@ void fn_80050680(O *a, O *b, u8 flag)
             break;
         case 0x32:
             if (b->x188->x61c == 0x52) {
-                set4(&vel, 0.0f, 3.0f * fn_80206100(&sda_m6630) + 3.0f, 0.0f, w);
+                set4(&vel, 0.0f, 3.0f * Rng_float(&sda_m6630) + 3.0f, 0.0f, w);
                 n = 0xf;
             } else {
-                set4(&vel, 0.0f, 3.0f * fn_80206100(&sda_m6630) + 3.0f, 0.0f, w);
+                set4(&vel, 0.0f, 3.0f * Rng_float(&sda_m6630) + 3.0f, 0.0f, w);
                 n = 0xf;
             }
             break;
         case 0x33: {
             float e[4];
             mulk(&vel, norm(subv((V4 *)e, a, b)), &sda_m7f64); vel.w = w;
-            vel.y = 4.0f * fn_80206100(&sda_m6630) + 2.0f;
+            vel.y = 4.0f * Rng_float(&sda_m6630) + 2.0f;
             break;
         }
         case 0x36: case 0x37: case 0x38: case 0x39: {
             float t[4];
             float e[4];
-            scale(&vel, mulk((V4 *)t, norm(subv((V4 *)e, b, a)), &sda_m7f60), 3.0f * fn_80206100(&sda_m6630)); vel.w = w;
-            vel.y = 2.0f * fn_80206100(&sda_m6630) + 1.0f;
+            scale(&vel, mulk((V4 *)t, norm(subv((V4 *)e, b, a)), &sda_m7f60), 3.0f * Rng_float(&sda_m6630)); vel.w = w;
+            vel.y = 2.0f * Rng_float(&sda_m6630) + 1.0f;
             roty(&vel, 1.5707964f);
             n = 0xf;
             break;
@@ -232,7 +232,7 @@ void fn_80050680(O *a, O *b, u8 flag)
             kind = 6;
             dustPos(&v2, w);
             n = 0x14;
-            set4(&vel, 0.0f, 4.0f * fn_80206100(&sda_m6630) + 2.0f, 0.0f, w);
+            set4(&vel, 0.0f, 4.0f * Rng_float(&sda_m6630) + 2.0f, 0.0f, w);
             break;
         }
         case 0x66:
@@ -252,8 +252,8 @@ void fn_80050680(O *a, O *b, u8 flag)
             } else {
                 float t[4];
                 float e[4];
-                scale(&vel, mulk((V4 *)t, norm(subv((V4 *)e, b, a)), &sda_m7f5c), 3.0f * fn_80206100(&sda_m6630)); vel.w = w;
-                vel.y = 2.0f * fn_80206100(&sda_m6630) + 1.0f;
+                scale(&vel, mulk((V4 *)t, norm(subv((V4 *)e, b, a)), &sda_m7f5c), 3.0f * Rng_float(&sda_m6630)); vel.w = w;
+                vel.y = 2.0f * Rng_float(&sda_m6630) + 1.0f;
                 roty(&vel, 1.5707964f);
             }
             break;

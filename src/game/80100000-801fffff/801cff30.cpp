@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern char D_TBL[0x80];
-extern "C" void fn_80066f40(void *, int, int);
+extern "C" void EntityManager_trigger(void *, int, int);
 extern "C" void fn_80066840(void *);
 struct Tb { char p[0x40]; float x40; };
 extern Tb D_TB;
@@ -16,7 +16,7 @@ struct T_801cff30 {
 void T_801cff30::f(int a) {
     if (x1c == 0) {
         if (x48 != 0) x64 = a;
-        else fn_80066f40(D_TBL, x4, a);
+        else EntityManager_trigger(D_TBL, x4, a);
         if (x48 != 0 || x4c != 0) {
             fn_80066840(this);
             x68 = D_TB.x40;

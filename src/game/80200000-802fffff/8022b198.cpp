@@ -25,7 +25,7 @@ extern void *sda_m7538;
 extern u8 fn_80066998(O *);
 extern void fn_8018072c(void *, void *);
 extern void fn_8006a8f0(void *, O *, V4 *, int, int, int, int, int, int);
-extern void fn_800668a0(O *);
+extern void Entity_remove_from_update_list(O *);
 extern void fn_800611e0(void *, u8);
 extern void fn_80221f80(char *, void *);
 extern void fn_80222328(char *, void *);
@@ -33,8 +33,8 @@ extern void fn_80222030(char *, void *);
 extern void fn_8015a14c(int, void *, int);
 extern void fn_80222f54(char *, void *, int, int, f32);
 extern void fn_800714f0(f32, void *, void *, int, V4 *, int, int, int);
-extern void fn_800666ac(O *);
-extern void fn_80066f40(void *, void *, O *);
+extern void Entity_trigger_self(O *);
+extern void EntityManager_trigger(void *, void *, O *);
 extern void fn_8022b664(O *);
 static inline void Set(V4 *v, f32 x, f32 y, f32 z) {
     v->x = x;
@@ -62,7 +62,7 @@ void fn_8022b198(O *o) {
                 }
                 fn_8006a8f0(D_8035b330, o, &p, o->x78, 10, 0, 1, 0, 0);
             }
-            fn_800668a0(o);
+            Entity_remove_from_update_list(o);
             return;
         }
     }
@@ -103,8 +103,8 @@ void fn_8022b198(O *o) {
             s.z = 2.0f;
             fn_800714f0(e->x10, sda_m7538, o->x24, e->xc, &s, 1, o->x9c, 0);
         }
-        fn_800666ac(o);
-        if (o->x64 && o->x98 == 0) fn_80066f40(D_8035b330, o->x64, o);
+        Entity_trigger_self(o);
+        if (o->x64 && o->x98 == 0) EntityManager_trigger(D_8035b330, o->x64, o);
         fn_8022b664(o);
         o->x99 = 1;
         return;

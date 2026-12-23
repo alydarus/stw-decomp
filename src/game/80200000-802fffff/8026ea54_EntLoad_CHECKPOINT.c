@@ -13,14 +13,14 @@ extern char D_8033e328[], D_8030daf8[];
 extern G D_803a7b14;
 extern C *sda_m602c, *sda_m6030;
 extern C *fn_80268b30(int, void *, char *, int, int);
-extern C *fn_8028e920(C *);
-extern void fn_8028ea1c(C *, T *);
+extern C *__ct__10C_80340508Fv(C *);
+extern void set__1XFRC4Info(C *, T *);
 C *fn_8026ea54(X *o, Y *y) {
     C *c;
     Q *a = y->x0;
     T t;
     c = fn_80268b30(0x34, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (c) c = fn_8028e920(c);
+    if (c) c = __ct__10C_80340508Fv(c);
     t.a0 = o->x3c + a->x24;
     t.a4 = a->x38;
     t.a8 = a->x3c;
@@ -28,7 +28,7 @@ C *fn_8026ea54(X *o, Y *y) {
     t.b0 = a->x44;
     t.b4 = a->x48;
     t.b8 = a->x4c;
-    fn_8028ea1c(c, &t);
+    set__1XFRC4Info(c, &t);
     if (a->x38 == D_803a7b14.x1c) {
         y->x3c = 0;
         sda_m602c = c;

@@ -42,7 +42,7 @@ typedef struct Ch {
     int x348;
 } Ch;
 
-f32 fn_80012ad0(f32 *v);
+f32 fabsf_ptr(f32 *v);
 void fn_80058058(void *score, int a, int b, int c, int d, int e, int f);
 
 static inline int round_f(f32 v)
@@ -77,7 +77,7 @@ u8 fn_80047c3c(Ch *a, Ch *b)
     if (a->anim_time >= t - 0.1f && a->anim_time <= 0.2f + t) {
         f32 d = 3.1415927f + (a->yaw - b->yaw);
         f32 v = wrap(d, 6.2831855f);
-        if (fn_80012ad0(&v) > 0.25f) return 0;
+        if (fabsf_ptr(&v) > 0.25f) return 0;
         if (b->char_type == 0) fn_80058058(b->progress->score, 0, 0x32, 0x19, 0, 0, -1);
         else if (a->char_type == 0) fn_80058058(a->progress->score, 0, 0x32, 0x19, 0, 0, -1);
         return 1;

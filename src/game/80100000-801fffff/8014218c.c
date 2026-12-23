@@ -25,10 +25,10 @@ typedef struct T {
     u8 e0 : 1; u8 e1 : 1; u8 e2 : 1; u8 e3 : 1; u8 e4 : 1; u8 e5 : 1; u8 e6 : 1; u8 e7 : 1;
     char p7a; u8 x7b;
 } T;
-void fn_8012b900(A *, int);
-u8 fn_8003aee0(Ch *, int, f32);
+void Navigator_set_flag3c(A *, int);
+u8 attacker_in_front_of(Ch *, int, f32);
 void fn_8012a564(A *, int, int);
-D *fn_800e9124(Ch *);
+D *AttackTable_get(Ch *);
 void fn_80142738(T *, int);
 static inline void play(T *t, int id, f32 rad) {
     A *a = t->x30;
@@ -46,8 +46,8 @@ void fn_8014218c(T *t) {
     if (t->b5) t->b5 = 0;
     switch (t->x44) {
     case 0x10:
-        fn_8012b900(t->x30, 1);
-        if (!t->b0 || fn_8003aee0(t->x2c, t->x3c, 0.0f)) id = 0x3a;
+        Navigator_set_flag3c(t->x30, 1);
+        if (!t->b0 || attacker_in_front_of(t->x2c, t->x3c, 0.0f)) id = 0x3a;
         else id = 0x49;
         play(t, id, t->x2c->skeleton->arr[id]->x34 + t->x2c->skeleton->arr[id]->x28);
         t->x6d = 0;
@@ -62,7 +62,7 @@ void fn_8014218c(T *t) {
         break;
     default: {
         u8 f = t->e3;
-        D *d = fn_800e9124(t->x2c);
+        D *d = AttackTable_get(t->x2c);
         int i;
         id = t->x7b + 0x31;
         a = t->x30;

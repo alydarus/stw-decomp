@@ -11,7 +11,7 @@ extern "C" C4 sda13_m7ff0;
 extern "C" T D_80360434;
 extern "C" void *sda13_m6d88;
 extern "C" void fn_800e19fc(void *);
-extern "C" void fn_b(void *);
+extern "C" void fn_8015be48(void *);
 extern "C" void fn_800e18a4(void *);
 extern "C" void fn_800dfc08(O *o) {
     if (o->x1168) {
@@ -20,7 +20,7 @@ extern "C" void fn_800dfc08(O *o) {
         sda13_m7ff0 = D_8038d9e0.c2;
         D_80360434.flag = 0;
         D_80360434.f = 1.0f;
-        if (sda13_m6d88) fn_b(sda13_m6d88);
+        if (sda13_m6d88) fn_8015be48(sda13_m6d88);
     }
     fn_800e18a4(o->x112c);
 }

@@ -33,7 +33,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect fn_80242a4c(void *, const Settings *);
+extern "C" Effect alloc__13Pool_80242a4cFi(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void fn_80193aec(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -61,7 +61,7 @@ extern "C" int fn_801952e8(EffectTable *o, int owner) {
     if (o->characterBreath && 500 - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;
-        const Effect &e = fn_80242a4c(o->minataurSnort, &s);
+        const Effect &e = alloc__13Pool_80242a4cFi(o->minataurSnort, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;

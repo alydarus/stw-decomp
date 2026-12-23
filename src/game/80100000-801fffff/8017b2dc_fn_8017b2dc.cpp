@@ -63,7 +63,7 @@ u32 Rng_int(int *rng, int n);
 void Entity_set_enabled(Class_v80316cf0 *e, int en);
 void fn_80046d04(Char_8017b2dc *c, int a, int b);
 int fn_8006a8f0(char *mgr, Class_v80316cf0 *e, const V *v, int k, int c, int f, u8 d, int g, const V *w);
-void FUN_800666e8(Class_v80316cf0 *self, Class_v80316cf0 *other);
+void fn_800666e8(Class_v80316cf0 *self, Class_v80316cf0 *other);
 }
 
 extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
@@ -91,6 +91,6 @@ extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
             }
         }
     }
-    FUN_800666e8(t, e);
+    fn_800666e8(t, e);
     }
 }

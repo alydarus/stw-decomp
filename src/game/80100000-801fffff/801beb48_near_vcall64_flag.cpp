@@ -69,11 +69,11 @@ struct VT {
 };
 extern char D_8035B330[];
 extern "C" int fn_80066434(void);
-extern "C" VT *fn_8006a218(char *, unsigned short);
+extern "C" VT *EntityManager_get_entity_mapped(char *, unsigned short);
 unsigned char fn_801beb48(char *p, int a) {
     unsigned char r = 0;
     if ((unsigned char)fn_80066434() != 0) {
-        if ((unsigned char)fn_8006a218(D_8035B330, *(unsigned short *)(p + 4))->v64(a) != 0) {
+        if ((unsigned char)EntityManager_get_entity_mapped(D_8035B330, *(unsigned short *)(p + 4))->v64(a) != 0) {
             if (*(unsigned *)(p + 0xA0) == 0) r = 1;
         }
     }

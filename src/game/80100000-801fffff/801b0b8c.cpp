@@ -24,7 +24,7 @@ double __frsqrte(double);
 extern f32 D_804782E0[];
 void fn_8018072c(char *, P *);
 void fn_801b1948(O *, int);
-double fn_802d1e80(double);
+double asin(double);
 double cos(double);
 double sin(double);
 }
@@ -92,7 +92,7 @@ extern "C" void fn_801b0b8c(O *o) {
                 float inv = 1.0f / len;
                 vy = vy * inv;
             }
-            p->x3c = -(f32)fn_802d1e80(vy);
+            p->x3c = -(f32)asin(vy);
         }
         {
             float pa = p->x3c;

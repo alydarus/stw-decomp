@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char D_80359CE0[];
-char *fn_80062af0(char *p, s32 n);
+char *Table_get_word(char *p, s32 n);
 void fn_800e086c(char *p) {
-    char *r = fn_80062af0(D_80359CE0 + 0x18, 0x3b);
+    char *r = Table_get_word(D_80359CE0 + 0x18, 0x3b);
     *(u32 *)p = *(u32 *)r;
     *(u32 *)(p + 4) = *(u32 *)(r + 4);
     *(u8 *)(p + 0x10) = 1;

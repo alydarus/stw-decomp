@@ -8,7 +8,7 @@ struct Stats { char pad[0x7b]; unsigned char f7b; };
 struct Host { char pad[0xc4]; int type; char padc8[0x310 - 0xc8]; Stats *st; };
 struct Mgr { char pad[0x100]; int type; };
 struct TAB { char pad[0xc]; float f0c; };
-extern "C" TAB *fn_800e9124(Host *, int, float);
+extern "C" TAB *AttackTable_get(Host *, int, float);
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = fn_801460c0; z = fn_801460a0; f1 = fn_80146080; f2 = fn_80146060; f3 = fn_80146040; n = 5; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; int a28, a2c, a30, a34; short s38; unsigned char c3a; int a3c, a40;
@@ -41,7 +41,7 @@ C_803237c4::C_803237c4(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) {
         Host *h = (Host *)a2c;
         unsigned char v = h->st->f7b;
         f64.b2 = (unsigned char)(v >> 5 & 1) != 0;
-        m48 = ((TAB *(*)(Host *, int))fn_800e9124)((Host *)a2c, (v >> 5) & 1)->f0c;
+        m48 = ((TAB *(*)(Host *, int))AttackTable_get)((Host *)a2c, (v >> 5) & 1)->f0c;
     }
     if (((Mgr *)a28)->type == 56) {
         m48 = 0.0f;

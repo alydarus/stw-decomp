@@ -119,7 +119,7 @@ struct Brain {
 };
 extern "C" {
 extern char D_8035b330[];
-Thing *fn_8006a218(char *, void *);
+Thing *EntityManager_get_entity_mapped(char *, void *);
 void fn_800a1580(Stats **, Fighter *);
 u8 fn_800a1a44(Stats **);
 void fn_801271a0(Brain *);
@@ -243,7 +243,7 @@ static inline void ClearOrders(Brain *o) {
    The DOL also keeps the result apart from the caller's variable: that is what puts o in r31 and the mailbox in r30. */
 static inline Fighter *OrderTarget(Brain *o) {
     if (!o->x98) return 0;
-    Fighter *t = fn_8006a218(D_8035b330, o->x98)->owner();
+    Fighter *t = EntityManager_get_entity_mapped(D_8035b330, o->x98)->owner();
     if (o->xa4 == 6) {
         if (!fn_80129a84(o, t)) t = 0;
         if (!fn_80129a84(o, o->x2c)) DropTarget(o);
@@ -252,7 +252,7 @@ static inline Fighter *OrderTarget(Brain *o) {
 }
 void fn_801265e4(Brain *o) {
     if (o->x84) {
-        if (!o->x80) o->x80 = fn_8006a218(D_8035b330, (void *)o->x84)->owner();
+        if (!o->x80) o->x80 = EntityManager_get_entity_mapped(D_8035b330, (void *)o->x84)->owner();
         if (!o->x80 || o->x84 != o->x80->x6) {
             o->x80 = 0;
             o->x84 = 0;

@@ -14,7 +14,7 @@ struct V4 {
 };
 extern "C" {
 extern int sda_m6630;
-f32 fn_80206100(int *);
+f32 Rng_float(int *);
 void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 }
@@ -72,7 +72,7 @@ extern "C" {
 void fn_80012d64(O *, s8, int *, int *);
 void fn_80012e6c(O *o, int a, int k, u8 f);
 }
-static inline f32 Spread(f32 r) { return r - 2.0f * r * fn_80206100(&sda_m6630); }
+static inline f32 Spread(f32 r) { return r - 2.0f * r * Rng_float(&sda_m6630); }
 void fn_80012e6c(O *o, int a, int k, u8 f)
 {
     int lo;

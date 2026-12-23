@@ -7,7 +7,7 @@ typedef struct { char p[0xc4]; int xc4; char pc8[0x233 - 0xc8]; F8 f233; } T;
 typedef struct { char p[0x235]; F8 f235; char p236[0x24c - 0x236]; F8 f24c; F8 f24d; } E;
 typedef struct { char p[4]; T *x4; char p8[0x20 - 8]; E *x20; } O;
 extern void *sda_m7708;
-extern void *fn_8004c0d0(E *, T *, int);
+extern void *ScaleDamageForDifficulty(E *, T *, int);
 extern void fn_800468e0(void *, void *, T *, int);
 extern void fn_80020e54(F8 *, T *, V3 *, int);
 void fn_8014fd08(O *o) {
@@ -24,7 +24,7 @@ void fn_8014fd08(O *o) {
         t = o->x4;
         ok = (u8)(t->xc4 == 0x43 || t->xc4 == 0x27);
         if (ok != 0) n = 50;
-        fn_800468e0(sda_m7708, fn_8004c0d0(o->x20, t, n), t, 0);
+        fn_800468e0(sda_m7708, ScaleDamageForDifficulty(o->x20, t, n), t, 0);
         v.x = 0.0f; v.y = 7.0f; v.z = 18.0f;
         if (o->x4->xc4 == 0x43) v.z = 25.0f;
         if (!o->x4->f233.a1) o->x20->f235.a7 = 0;

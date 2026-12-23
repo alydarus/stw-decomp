@@ -12,7 +12,7 @@ typedef struct { char p[0x20]; E *x20; char p24[0x54 - 0x24]; u8 x54; } O;
 extern void fn_800468e0(E *, int, int, int);
 extern void fn_80021034(struct F8 *, int, int);
 extern void fn_80020d5c(struct F8 *, int, int, int);
-extern void fn_80020f54(struct F8 *, int, int *);
+extern void Activities_StartDeathStanding_v1(struct F8 *, int, int *);
 static inline void setb(E *e) {
     e->f24c.a1 = 1;
     e->f24c.a4 = 1;
@@ -39,6 +39,6 @@ void Ent_ACT_MURDER_Think(O *o) {
         fn_80020d5c(&e->f24c, 0, 0xf, 0);
     } else {
         int v = 0xb6;
-        fn_80020f54(&o->x20->f24c, 0, &v);
+        Activities_StartDeathStanding_v1(&o->x20->f24c, 0, &v);
     }
 }

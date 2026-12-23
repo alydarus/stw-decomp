@@ -19,8 +19,8 @@ extern int sda_m7708;
 void fn_801ea054(W *, f32);
 void fn_801ea25c(W *, int, int);
 void fn_801f70a0(char *, Ch *, int);
-It *fn_8006a218(char *, u32);
-void fn_80066f40(char *, u16, int);
+It *EntityManager_get_entity_mapped(char *, u32);
+void EntityManager_trigger(char *, u16, int);
 void fn_801f7188(char *, int);
 void fn_801f7104(char *, Ch *, int, int);
 void fn_801e93e4(W *);
@@ -50,8 +50,8 @@ void fn_801e8f80(O *o, u32 type, u32 arg) {
         break;
     case 0xa:
         if (!o->x34.f && !o->x34.d && !o->x34.e) {
-            It *p = fn_8006a218(D_8035b330, arg);
-            if (p) fn_80066f40(D_8035b330, p->x6, 0);
+            It *p = EntityManager_get_entity_mapped(D_8035b330, arg);
+            if (p) EntityManager_trigger(D_8035b330, p->x6, 0);
         }
         break;
     case 0xc:
@@ -80,7 +80,7 @@ void fn_801e8f80(O *o, u32 type, u32 arg) {
         fn_801f7194(D_803d5988);
         break;
     case 0xe: {
-        It *p = fn_8006a218(D_8035b330, arg);
+        It *p = EntityManager_get_entity_mapped(D_8035b330, arg);
         if (p && o->x28) fn_8022748c(p, o->x28->x20->x31a - 0x271, 1, o->x28->x20->x6, 1);
         break;
     }

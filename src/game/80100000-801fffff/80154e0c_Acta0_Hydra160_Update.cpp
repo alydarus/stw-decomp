@@ -22,7 +22,7 @@ struct B8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b0
 struct E { char p0[0x14]; f32 x, y, z; char p20[4]; Direction4 v24; char p34[0x236 - 0x34]; B8 f236; };
 struct R { char p0[0x1bc]; Direction4 v; };
 struct O { char p0[4]; E *e; };
-R *fn_80155e18();
+extern "C" R *fn_80155e18();
 extern "C" void Acta0_Hydra160_Update(O *o);
 void Acta0_Hydra160_Update(O *o)
 {

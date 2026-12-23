@@ -85,7 +85,7 @@ int Rng_int(int *rng, int max);
 u8 fn_8012bb0c(Character *self, const Character *target);
 void Activities_StartArcherDraw(struct Activity *a);
 void Activities_StartArcherAim(Activity *a);
-void FUN_8002220c(Activity *a, Character *target, f32 t);
+void fn_8002220c(Activity *a, Character *target, f32 t);
 }
 
 struct T_8012c1e8 {
@@ -137,7 +137,7 @@ extern "C" u8 fn_8012c1e8(T_8012c1e8 *t, u8 flag)
                 if (!t->target->health.m40_and_m20()) {
                     Activities_StartArcherDraw(&t->owner->activity);
                 } else if (fn_8012bb0c(t->owner, t->target)) {
-                    FUN_8002220c(&t->owner->activity, t->target, t->update_shot_time());
+                    fn_8002220c(&t->owner->activity, t->target, t->update_shot_time());
                     t->update_shots();
                 } else {
                     t->shots = 10;

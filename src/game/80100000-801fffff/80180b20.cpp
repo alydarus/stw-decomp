@@ -88,7 +88,7 @@ template <class T> struct List {
     }
 };
 extern char sda_m6630;
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 struct Range {
     float low, high;
 };
@@ -109,7 +109,7 @@ struct SoundDef {
     float falloff;
     Range pitch;
     Range reverb;
-    int Pick() const { return samples.At(fn_80206120(&sda_m6630, sampleCount - 1)); }
+    int Pick() const { return samples.At(Rng_int(&sda_m6630, sampleCount - 1)); }
 };
 struct Sound {
     u32 sample;
@@ -122,7 +122,7 @@ extern u8 sda_m6cbd;
 extern Matrix D_8044ac18;
 extern "C" {
 int fn_802060e0(void *);
-float fn_80206100(void *);
+float Rng_float(void *);
 void fn_802647ec(Voice *);
 Channel *fn_8015f37c(float);
 void fn_8026488c(Voice *, int);
@@ -181,7 +181,7 @@ void fn_80180b20(Sound *s, const Vec4 *position) {
                         if (s->def->pitch.low == none && s->def->pitch.high == none) voice->pitch = none;
                         else {
                             float span = s->def->pitch.high - s->def->pitch.low;
-                            span *= fn_80206100(&sda_m6630);
+                            span *= Rng_float(&sda_m6630);
                             voice->pitch = s->def->pitch.low + span;
                         }
                         if (s->def->reverb.low == none) {
@@ -190,7 +190,7 @@ void fn_80180b20(Sound *s, const Vec4 *position) {
                         } else {
                             {
                                 float span = s->def->reverb.high - s->def->reverb.low;
-                                span *= fn_80206100(&sda_m6630);
+                                span *= Rng_float(&sda_m6630);
                                 voice->reverb = s->def->reverb.low + span;
                             }
                             fn_802647ec(voice);

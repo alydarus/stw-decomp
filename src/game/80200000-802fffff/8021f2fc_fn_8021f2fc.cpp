@@ -11,7 +11,7 @@ typedef struct Mgr Mgr;
 
 extern "C" {
 extern Mgr *sda13_m6a54;
-void wrap_if_field_801974e8(Mgr *m, const V4 *pos);
+void fn_801974e8(Mgr *m, const V4 *pos);
 void fn_80197674(Mgr *m, const V4 *pos);
 
 void fn_8021f2fc(Cmd *c, const V4 *pos)
@@ -23,7 +23,7 @@ void fn_8021f2fc(Cmd *c, const V4 *pos)
     c->pos.w = pos->w;
     c->x1c = 0;
     c->kind = 60;
-    wrap_if_field_801974e8(sda13_m6a54, pos);
+    fn_801974e8(sda13_m6a54, pos);
     fn_80197674(sda13_m6a54, pos);
 }
 }

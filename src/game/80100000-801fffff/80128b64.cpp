@@ -45,9 +45,9 @@ typedef struct
   char p28[4];
   Ch *x2c;
 } A;
-Ch *fn_800a2594(L *l, u8 *st, Ch *c);
-u8 fn_8012b0ac(float r, A *a, Ch *c);
-void fn_80125968(A *a, Ch *c, int k, float f);
+extern "C" Ch *fn_800a2594(L *l, u8 *st, Ch *c);
+extern "C" u8 fn_8012b0ac(float r, A *a, Ch *c);
+extern "C" void fn_80125968(A *a, Ch *c, int k, float f);
 inline static u8 full(A *a, Ch *c)
 {
   u8 cap = a->x24->x310.p->x5b;

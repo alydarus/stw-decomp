@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { char p[0x14]; int x14; void **x18; u32 x1c; u8 b20; } O;
 extern char D_8035b330[];
-extern void *fn_8006a218(void *, void *);
+extern void *EntityManager_get_entity_mapped(void *, void *);
 extern void Entity_set_enabled(void *, u8);
 void fn_80176b80(O *o, void *x, u8 flag) {
     u32 i;
@@ -13,13 +13,13 @@ void fn_80176b80(O *o, void *x, u8 flag) {
         if (o->x14 != 1) {
             if (flag) {
                 for (i = 0; i < o->x1c; i++) {
-                    void *r = fn_8006a218(D_8035b330, o->x18[i]);
+                    void *r = EntityManager_get_entity_mapped(D_8035b330, o->x18[i]);
                     if (r != x) Entity_set_enabled(r, 0);
                 }
             }
         } else {
             for (i = 0; i < o->x1c; i++) {
-                Entity_set_enabled(fn_8006a218(D_8035b330, o->x18[i]), flag);
+                Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, o->x18[i]), flag);
             }
         }
         o->b20 = 0;

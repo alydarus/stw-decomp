@@ -58,10 +58,10 @@ struct Node { Sound *sound; int x4; Node *next; };
 struct List { Node *first; int x4; u8 count; u8 Count() const { return count; } Node *First() const { return first; } };
 struct Entry { List list; };
 extern "C" int sda13_m6630;
-extern "C" int fn_80206120(int *, int);
+extern "C" int Rng_int(int *, int);
 struct Table { u16 x0; u16 columns; Entry *entry;
     Sound *Pick(int row, int col) {
-        int r = fn_80206120(&sda13_m6630, entry[row * columns + col].list.Count() - 1);
+        int r = Rng_int(&sda13_m6630, entry[row * columns + col].list.Count() - 1);
         Node *n = entry[row * columns + col].list.First();
         int i = 0;
         while (n) { if (i == r) return n->sound; n = n->next; i++; }

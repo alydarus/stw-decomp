@@ -18,8 +18,8 @@ extern float D_80360434[];
 
 extern int D_80351b98[];
 extern M44 D_8038d994;
-extern void fn_8005ab0c(int *, R *, M44 *);
-extern void fn_8005ab3c(int *, int, R *, M44 *);
+extern void WeaponVolume_world_points_single(int *, R *, M44 *);
+extern void WeaponVolume_world_points(int *, int, R *, M44 *);
 static inline M44 *bone(O *o, int idx) {
     s8 i;
     u8 b;
@@ -55,9 +55,9 @@ void fn_800e0b74(T *t) {
             C *c = o->x188->arr[o->x1ac];
             int v = c->lo == 1 ? c->x3c : 0x3c;
             if (v == 0x3c) {
-                fn_8005ab0c(&o->x5f4, &r, bone(o, D_80351b98[o->x5f4]));
+                WeaponVolume_world_points_single(&o->x5f4, &r, bone(o, D_80351b98[o->x5f4]));
             } else {
-                fn_8005ab3c(&o->x5f4, v, &r, bone(o, D_80351b98[v]));
+                WeaponVolume_world_points(&o->x5f4, v, &r, bone(o, D_80351b98[v]));
             }
             t->xa8[0] = r.v[0];
             t->xa8[1] = r.v[1];

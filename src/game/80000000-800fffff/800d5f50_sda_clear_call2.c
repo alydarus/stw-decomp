@@ -3,6 +3,6 @@
 #include "match/A/ctx_A.h"
 extern char sda13_m7068;
 extern char D_8038D3C8[];
-void fn_800e832c(char *);
+void Resume__10DebugPauseFv(char *);
 void fn_800dc2c8(char *, int);
-void fn_800d5f50(void) { (&sda13_m7068)[2] = 0; fn_800e832c(&sda13_m7068); fn_800dc2c8(D_8038D3C8, 1); }
+void fn_800d5f50(void) { (&sda13_m7068)[2] = 0; Resume__10DebugPauseFv(&sda13_m7068); fn_800dc2c8(D_8038D3C8, 1); }

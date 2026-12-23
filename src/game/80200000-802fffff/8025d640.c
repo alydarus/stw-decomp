@@ -12,8 +12,8 @@ extern void fn_8025de68(O *);
 extern void fn_8025dd8c(O *);
 extern void fn_8025d898(O *);
 extern void fn_8025dc34(O *);
-extern u8 fn_8003aee0(E *, E *, float);
-extern void fn_80136654(void *);
+extern u8 attacker_in_front_of(E *, E *, float);
+extern void Stop__10MoveModuleFv(void *);
 static inline u8 busy(O *o) {
     u8 r = 1;
     E *b = o->x28->xfc;
@@ -50,7 +50,7 @@ void fn_8025d640(O *o) {
         {
             E *q = o->x3c;
             E *t;
-            if (q->f30c.a2 || (t = o->x2c)->x320 > 9.0f || !fn_8003aee0(t, q, 0.0f)) fn_8025d898(o);
+            if (q->f30c.a2 || (t = o->x2c)->x320 > 9.0f || !attacker_in_front_of(t, q, 0.0f)) fn_8025d898(o);
             else fn_8025dc34(o);
         }
         break;
@@ -58,7 +58,7 @@ void fn_8025d640(O *o) {
     case 1:
         break;
     default:
-        fn_80136654(o->x34);
+        Stop__10MoveModuleFv(o->x34);
         break;
     }
 }

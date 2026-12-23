@@ -2,12 +2,12 @@
 //CPP
 #include "match/ctx.h"
 extern char sda13_m6630;
-int fn_80206120(char *, int);
+extern "C" int Rng_int(char *, int);
 struct T { char p[0x58]; int f58, f5c; };
 extern "C" void fn_8025fb80(T *t, int a, int b) {
     int i;
     for (i = 0; i < 2; i++) {
-        int r = fn_80206120(&sda13_m6630, 100);
+        int r = Rng_int(&sda13_m6630, 100);
         static int ov = 0;
         if (ov) r = ov;
         if (r < 10) t->f58 = 3;

@@ -89,7 +89,7 @@ struct Plasma { char data[0x750]; };
 extern Plasma D_803d6c24[];
 int fn_801eda30(void *, int);
 void fn_80201118(void *, void *, int);
-void fn_80022a8c(void *, int, int);
+void Activities_StartImpactInAirFrontOnGround(void *, int, int);
 int fn_800468e0(void *, int, int, int);
 void fn_80020ddc(void *, V3 *);
 void fn_80020d5c(void *, int, int, int);
@@ -152,7 +152,7 @@ void fn_801e1190(TacticalModule *o, Projectile *p) {
             e->f24c.a4 = 1;
             e->f24d.a3 = 1;
             fn_80201118(&D_803d6c24[1], o->owner, 0xb4);
-            fn_80022a8c(&o->owner->f24c, o->target, 0);
+            Activities_StartImpactInAirFrontOnGround(&o->owner->f24c, o->target, 0);
         }
     } else {
         e->f24c.a1 = 1;

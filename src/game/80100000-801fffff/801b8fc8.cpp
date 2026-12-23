@@ -60,7 +60,7 @@ struct Out { char p[0x10]; V4 x10; char p20[0x70 - 0x20]; int x70; };
 extern "C" {
 Out *fn_801b7a48(void *, V4 *, Q *, R *, int, int, f32);
 extern char sda_m6630;
-f32 fn_80206100(void *);
+f32 Rng_float(void *);
 double cos(double);
 double sin(double);
 extern char *sda_m69c0;
@@ -79,7 +79,7 @@ extern "C" void fn_801b8fc8(char *self, V4 *p, Q *q, R *r)
     V4 a = c.withLen(k1);
     V4 b = e.withLen(k1);
     static f32 k2 = 1.5707963705062866f;
-    f32 ang = k2 * (0.5f - fn_80206100(&sda_m6630));
+    f32 ang = k2 * (0.5f - Rng_float(&sda_m6630));
     f32 sn = sinf(ang);
     f32 cs = cosf(ang);
     V4 t = a * cs + b * sn;

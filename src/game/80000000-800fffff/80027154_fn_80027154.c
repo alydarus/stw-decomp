@@ -51,7 +51,7 @@ extern Mtx44 D_8034de30;
 void fn_8005ac38(WeaponAnim *anim, V4 *out, Mtx44 *bone);
 void fn_8005ac68(WeaponAnim *anim, int bone_id, V4 *out, Mtx44 *bone);
 u8 fn_80048334(Target *t, V4 *pts, int *out);
-void Character_TakeHit2__FP9CharacterP9CharacterUsiiUc(Target *t, Ch *by, u16 impact, const void *at, int flag, u8 enabled);
+void Character_TakeHit2(Target *t, Ch *by, u16 impact, const void *at, int flag, u8 enabled);
 
 static inline Mtx44 *bone_mtx(Ch *c, int v)
 {
@@ -110,6 +110,6 @@ void fn_80027154(Sweep *s)
         if (!fn_80048334(t, pts, &tmp)) continue;
         s->hit[s->hit_count] = t;
         s->hit_count++;
-        Character_TakeHit2__FP9CharacterP9CharacterUsiiUc(t, s->owner, 0, s->owner->pos, 1, 1);
+        Character_TakeHit2(t, s->owner, 0, s->owner->pos, 1, 1);
     }
 }

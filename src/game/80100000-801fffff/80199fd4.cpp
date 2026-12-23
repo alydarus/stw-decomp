@@ -60,8 +60,8 @@ struct NeedList {
 struct SpriteList { void Make(int n); void Add(Sprite_80078a88 *s); };
 extern char pictures_8038b774[];
 extern "C" {
-void fn(void *, Sprite_80078a88 *);
-void fn_800a94d8(void *, u16, u32);
+void fn_800a92fc(void *, Sprite_80078a88 *);
+void Set__8ItemListFii(void *, u16, u32);
 }
 struct SpriteStore {
     u8 ready;
@@ -73,10 +73,10 @@ struct SpriteStore {
 };
 inline void SpriteStore::LoadPage(int i, int j, u32 key, int &n, const NeedList &list) {
     Sprite_80078a88 *s = &group.item[i].sprite.item[j * 16];
-    fn(pictures_8038b774, s);
+    fn_800a92fc(pictures_8038b774, s);
     all.Add(s);
     group.item[i].pageNumber.item[j] = s->page;
-    fn_800a94d8(pictures_8038b774, s->page, key);
+    Set__8ItemListFii(pictures_8038b774, s->page, key);
     n++;
     for (u32 m = 1; m < 16 && n < list.need[i].sprites; m++) {
         SpriteId local;

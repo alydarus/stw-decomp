@@ -41,8 +41,8 @@ struct T_80039b18 { char pad0[152]; T_80039b18(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern "C" void Ent_COMPOSITE_HEALTH_init(T_80039b18 *, int, int, int, int, int);
-void fn_8002ecd4(T_80039b18 *, char *, char *);
-void fn_80172114(int, T_80039b18 *);
+extern "C" void fn_8002ecd4(T_80039b18 *, char *, char *);
+extern "C" void EntityZone_add_entity(int, T_80039b18 *);
 typedef struct S80271ec0b {
     char p0[0x38];
     int  x38;
@@ -61,6 +61,6 @@ extern "C" T_80039b18 *fn_80271ec0(S80271ec0 *self, S80271ec0b **argp) {
     Ent_COMPOSITE_HEALTH_init(o, s->x70, s->x74, s->x78, s->x7c, s->x80);
     int d = ((int *)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
-    fn_80172114(d, o);
+    EntityZone_add_entity(d, o);
     return o;
 }

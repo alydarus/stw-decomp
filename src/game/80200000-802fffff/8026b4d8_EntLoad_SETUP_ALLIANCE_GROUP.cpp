@@ -39,7 +39,7 @@ static const char *const pre_8030daf8[] = {
 struct T { char pad0[0x28]; T(u8); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80236330(T *, u8, u8);
+extern "C" void Set__8KillzoneFUcUc(T *, u8, u8);
 struct Record {
     char p0[0x38];
     int x38;
@@ -49,6 +49,6 @@ extern "C" T *fn_8026b4d8(char *self, Record **argp) {
     Record *s = *argp;
     u32 j;
     T *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T(s->x38);
-    for (j = 1; j < 18; j++) fn_80236330(o, j, s->x3c[j]);
+    for (j = 1; j < 18; j++) Set__8KillzoneFUcUc(o, j, s->x3c[j]);
     return o;
 }

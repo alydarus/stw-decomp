@@ -53,7 +53,7 @@ struct CombatManager {
 
 extern EntityManager D_8035b330;
 extern char D_803028f0[];
-extern "C" VO *fn_8006a218(EntityManager *, u32);
+extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" void fn_800e786c(CombatManager *, int, int, int);
 extern "C" int fn_8007bad8(const char *, ...);
 extern "C" void fn_8007bb7c(void);
@@ -79,7 +79,7 @@ static inline void ring_rel(CombatManager *m, int type) {
 inline void *T_80125414::x2c_x98() {
     if (x3c.b4) {
         if (x98 != 0) {
-            return fn_8006a218(&D_8035b330, x98)->s42();
+            return EntityManager_get_entity_mapped(&D_8035b330, x98)->s42();
         }
         return 0;
     }

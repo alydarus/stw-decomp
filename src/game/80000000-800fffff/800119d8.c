@@ -27,7 +27,7 @@ typedef struct O {
     char p32[2];
     float x34;
 } O;
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
 static inline int rnd(float x) {
@@ -40,7 +40,7 @@ void fn_800119d8(O *o) {
     float r, w, s, t;
     A *a;
     if (!o->x30) return;
-    ang = fn_802d1ea0(o->x10 - o->x4->x14, o->x18 - o->x4->x1c);
+    ang = atan2(o->x10 - o->x4->x14, o->x18 - o->x4->x1c);
     a = o->x4;
     if (a->x50 != ang) a->x1c4 = 1;
     a->x50 = ang;

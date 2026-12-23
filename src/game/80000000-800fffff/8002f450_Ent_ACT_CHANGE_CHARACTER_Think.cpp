@@ -13,14 +13,14 @@ struct O;
 struct Unit { char p0[0x1b0]; Bits x1b0; char p1b1[0x88]; Bits x239; char p23a[0x12]; Anim x24c; char p258[0x2e4]; O *x53c; char p540[0x14]; int x554; };
 struct O { char p0[0x1c]; Bits x1c; char p1d[3]; Unit *x20; char p24[0x2c]; u32 x50; int x54; };
 extern "C" void fn_800440ec(Unit *, int, int);
-extern "C" void fn_800666ac(O *);
+extern "C" void Entity_trigger_self(O *);
 extern "C" void fn_8001e73c(Anim *);
 extern "C" void fn_800494d0(Unit *, int, int);
 static inline void Finish(O *o) {
     o->x1c.b6 = 0;
     Unit *u = o->x20;
     if (o->x50) u->x239.b4 = 1;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (!o->x1c.b6 && u->x53c == o) fn_800440ec(u, u->x554, 1);
 }
 extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(O *o) {

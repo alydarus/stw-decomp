@@ -8,7 +8,7 @@ typedef unsigned int u32;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 }
 struct Vec4 {
     float x, y, z, w;
@@ -48,7 +48,7 @@ struct Fighter {
         rate = r;
         frame = (int)(time / 0.05f);
         x1b0.b0 = loop;
-        fn_800abb38(timer, timer);
+        FUN_800abb38(timer, timer);
     }
     Motion *Current() {
         Motion *m = motions->motion[motion];

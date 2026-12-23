@@ -40,7 +40,7 @@ u32 EntityManager_get_scripted_master_count(Lst *);
 Nm *EntityManager_get_scripted_master(Lst *, u32);
 u8 fn_80066434(Nm *);
 void fn_80205afc(Env *, void *);
-u16 fn_8005ad5c(int, int);
+u16 battle_damage_table_damage(int, int);
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 char *strncpy(char *, const char *, u32);
@@ -164,7 +164,7 @@ extern "C" void fn_800e92ec(O *o) {
         } else {
             o->x28[0x1b] = 1;
         }
-        if (fn_8005ad5c(0, 0x31) > 500) {
+        if (battle_damage_table_damage(0, 0x31) > 500) {
             o->x28[0x2b] = 1;
         } else {
             o->x28[0x2b] = 0;

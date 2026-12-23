@@ -93,7 +93,7 @@ extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
 extern "C" C *fn_80075154(char *);
-extern "C" void fn_8000bbc8(F *);
+extern "C" void Close__10PackedFileFv(F *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
@@ -190,5 +190,5 @@ extern "C" void fn_80056aec(O *o) {
             o->x0[i] = v - 1;
         }
     }
-    fn_8000bbc8(&f);
+    Close__10PackedFileFv(&f);
 }

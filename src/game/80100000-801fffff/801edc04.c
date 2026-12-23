@@ -35,9 +35,9 @@ extern Fallers D_80455130;
 extern u32 D_8038ca98[];
 extern char sda_m6630;
 extern u8 fn_802850a4(Fallers *);
-extern float fn_80206100(char *);
-extern void fn_802850e4(Fallers *, Character *);
-extern u8 fn_80285204(Fallers *);
+extern float Rng_float(char *);
+extern void Drop__7FallersFP5Actor(Fallers *, Character *);
+extern u8 Update__7FallersFv(Fallers *);
 void fn_801edc04(PowerState *o) {
     o->delay = o->delay - D_80360434.step;
     if (o->delay <= 0.0f && !o->f7c.a0 && fn_802850a4(&D_80455130)) {
@@ -56,12 +56,12 @@ void fn_801edc04(PowerState *o) {
             if (!(D_8038ca98[e->alliance_group] & (1 << o->owner->alliance_group))) continue;
             if (!ok) continue;
             found = 1;
-            o->delay = 0.15f * fn_80206100(&sda_m6630);
+            o->delay = 0.15f * Rng_float(&sda_m6630);
             o->dropCount++;
-            fn_802850e4(&D_80455130, e);
+            Drop__7FallersFP5Actor(&D_80455130, e);
             break;
         }
         if (!found) o->f7c.a0 = 1;
     }
-    if (!fn_80285204(&D_80455130) && o->f7c.a0) o->f7c.a1 = 0;
+    if (!Update__7FallersFv(&D_80455130) && o->f7c.a0) o->f7c.a1 = 0;
 }

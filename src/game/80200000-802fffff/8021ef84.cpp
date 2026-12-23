@@ -60,8 +60,8 @@ typedef struct { int x0; char p4[4]; f32 x8, xc, x10; char p14[0x1c - 0x14]; int
 extern "C" {
 extern Rnd sda13_m6630;
 extern void *sda13_m6a54;
-extern int fn_80206140(Rnd *, int, int);
-extern f32 fn_80206100(Rnd *);
+extern int Rng_range(Rnd *, int, int);
+extern f32 Rng_float(Rnd *);
 extern void fn_801976f8(void *, V4 *, V4 *);
 extern double cos(double);
 extern double sin(double);
@@ -72,14 +72,14 @@ extern "C" void fn_8021ef84(O *o, u8 on) {
         if (o->x0) {
             o->x0--;
         } else {
-            fn_80206100(&sda13_m6630);
-            fn_80206100(&sda13_m6630);
+            Rng_float(&sda13_m6630);
+            Rng_float(&sda13_m6630);
             if (o->x1c == 0) {
                 f32 a, ang, c, s;
                 f32 vx, vz;
                 f32 rx, ry, rz, rw;
-                o->x1c = fn_80206140(&sda13_m6630, 3, 6);
-                a = 2.0f * (3.1415927f * fn_80206100(&sda13_m6630));
+                o->x1c = Rng_range(&sda13_m6630, 3, 6);
+                a = 2.0f * (3.1415927f * Rng_float(&sda13_m6630));
                 ang = a - 6.2831855f * (float)rndi(a / 6.2831855f);
                 vx = 0.0f;
                 vz = 0.5f;

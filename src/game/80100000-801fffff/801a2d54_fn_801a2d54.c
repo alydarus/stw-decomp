@@ -15,7 +15,7 @@ typedef struct { char p0[0xc]; int id; char p10[4]; void *drv; V3 *at; char p1c[
 
 extern int sda_m6630;
 u8 fn_80066434(void *);
-int fn_80206140(int *seed, int lo, int hi);
+int Rng_range(int *seed, int lo, int hi);
 u8 fn_801a2d54(Owner *o, u8 f);
 
 static inline void v3_copy(V3 *d, const V3 *s)
@@ -64,7 +64,7 @@ u8 fn_801a2d54(Owner *o, u8 f)
             *n |= *n << 16;
             word_of(c)->f = packed.f;
         } else if (i) {
-            *n = fn_80206140(&sda_m6630, 0x80, 0x100);
+            *n = Rng_range(&sda_m6630, 0x80, 0x100);
             *n |= *n << 16;
             word_of(c)->f = packed.f;
         }

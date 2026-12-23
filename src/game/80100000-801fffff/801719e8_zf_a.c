@@ -5,6 +5,6 @@
 typedef struct Member Member;
 typedef struct EntGroup { u8 x0[0x1c]; u8 x1c; u8 x1d[3]; Member **members; u32 count; } EntGroup;
 void fn_80171cd0(Member *);
-void fn_800668a0(EntGroup *);
+void Entity_remove_from_update_list(EntGroup *);
 static inline void each(EntGroup *p, int z) { int i; for (i = z; i < p->count; i++) fn_80171cd0(p->members[i]); }
-void fn_801719e8(EntGroup *p) { each(p, 0); fn_800668a0(p); }
+void fn_801719e8(EntGroup *p) { each(p, 0); Entity_remove_from_update_list(p); }

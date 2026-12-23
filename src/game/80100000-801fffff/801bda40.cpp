@@ -40,9 +40,9 @@ extern "C" {
 extern Clock D_80360434;
 extern char *sda_m69c0;
 extern Random sda_m6630;
-u8 fn_801ee234(void *);
+u8 Rage_is_active(void *);
 int fn_80275374(char *, int, float, Character *, Flags8 *);    /* starts a sound */
-int fn_80206120(Random *, int top);
+int Rng_int(Random *, int top);
 void *fn_8015e8dc(Character *, int);
 void fn_801806ac(Link *, void *);
 void fn_80180b20(Link *, const void *);
@@ -62,7 +62,7 @@ struct Burn {
     Link flame;
     char p28[8];
     int Sound() { return sound; }
-    void PickTone() { x1a = fn_80206120(&sda_m6630, 8); }
+    void PickTone() { x1a = Rng_int(&sda_m6630, 8); }
     void Light(Character *c) { fn_801806ac(&flame, fn_8015e8dc(c, 0x1d)); }
     void Place(const void *at) {
         if (flame.x4) fn_80180b20(&flame, at);
@@ -93,7 +93,7 @@ void Burns::Light(Character *who, short time, float length, int by) {
     int spread;
     int i;
     if (who->kind == 0x34 || who->gone) return;
-    if (who->rider && fn_801ee234(who->rider)) return;
+    if (who->rider && Rage_is_active(who->rider)) return;
     screamIn = 6.99993f + time;
     spread = 1;
     scream = who->type->screams ? 0 : 1;

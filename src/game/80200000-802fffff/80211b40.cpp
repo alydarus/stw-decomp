@@ -2,8 +2,8 @@
 //CPP
 #include "match/ctx.h"
 
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct C4 { u8 r, g, b, a; };
 struct M {
     float m[4][4];
@@ -40,8 +40,8 @@ extern "C" void fn_80211b40(O *o, const V4 &q, float f) {
     m.m[0][1] = m.m[2][1] = m.m[3][1] = 0.0f;
     m.m[0][2] = m.m[1][2] = m.m[3][2] = 0.0f;
     m.m[0][3] = m.m[1][3] = m.m[2][3] = 0.0f;
-    float s = (float)fn_802d17a8(1.5707963705062866);
-    float c = (float)fn_802d1d10(1.5707963705062866);
+    float s = (float)cos(1.5707963705062866);
+    float c = (float)sin(1.5707963705062866);
     float *row1 = m.m[1];
     float *row2 = m.m[2];
     rot(row1, row2, s, c);

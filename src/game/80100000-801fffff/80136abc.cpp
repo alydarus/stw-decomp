@@ -150,7 +150,7 @@ extern "C" {
 void fn_80137374(Brain *);
 void fn_80137688(Brain *);
 void fn_80138334(Brain *, u8, float);
-void fn_800a1eec(void *, int, float);
+void BlockPlace__7TacticsFUcf(void *, int, float);
 void fn_80136abc(Brain *b);
 }
 /* which of eight ways a step on the floor goes, 0 along z */
@@ -255,7 +255,7 @@ void fn_80136abc(Brain *b) {
                 Vec4 away;
                 away.SetStep(b->fighter->position, b->place->position);
                 float distance = away.Length() - 1.25f * b->fighter->radius;
-                fn_800a1eec(b->target->x310, EighthOf(away.x, away.z), distance);
+                BlockPlace__7TacticsFUcf(b->target->x310, EighthOf(away.x, away.z), distance);
                 b->x7c.b1 = 1;
             }
             fn_80137688(b);

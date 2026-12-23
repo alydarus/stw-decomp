@@ -14,8 +14,8 @@ typedef struct { int x; char p[0x40]; } G;
 extern M44 D_8034de30;
 extern int D_80351b98[];
 extern G D_8038d6b8;
-extern void fn_8005ab0c(int *, M44 *, M44 *);
-extern void fn_8005ab3c(int *, int, M44 *, M44 *);
+extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 extern void fn_800de220(G *, M44 *, int, float, E *);
 extern const float sda2_m7d70;
 static inline M44 *getm(E *q, int v) {
@@ -37,9 +37,9 @@ static inline void body(O *o, E *e) {
             if (t->lo == 1) v = t->weapon_bone_id;
             else v = 0x3c;
             if (v == 0x3c) {
-                fn_8005ab0c(&e->weapon_kind, &m, getm(e, D_80351b98[e->weapon_kind]));
+                WeaponVolume_world_points_single(&e->weapon_kind, &m, getm(e, D_80351b98[e->weapon_kind]));
             } else {
-                fn_8005ab3c(&e->weapon_kind, v, &m, getm(e, D_80351b98[v]));
+                WeaponVolume_world_points(&e->weapon_kind, v, &m, getm(e, D_80351b98[v]));
             }
             fn_800de220(&D_8038d6b8, &m, 5, 5.0f, o->owner);
             o->f3a.a5 = 1;

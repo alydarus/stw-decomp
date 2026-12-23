@@ -13,7 +13,7 @@ struct Score { char p0[0x18]; u32 combo_hits; int combo_score; f32 combo_time; c
 extern Hud *sda_m7504;
 extern "C" int Score_scale(Score *, int);
 extern "C" void fn_800bf40c(Hud *, int, int, int, int, int, int, int);
-extern "C" void fn_800bfa14(Hud *, int, int);
+extern "C" void Set__5ScoreFiUi(Hud *, int, int);
 extern "C" void fn_8005875c(Score *s, int hits) {
     s->combo_hits += hits;
     if (s->combo_hits < 10) s->combo_score += Score_scale(s, 50);
@@ -24,7 +24,7 @@ extern "C" void fn_8005875c(Score *s, int hits) {
     else s->combo_score += Score_scale(s, 1000);
     if (s->combo_hits >= 5) {
         if (s->combo_shown) {
-            fn_800bfa14(sda_m7504, s->combo_score, s->combo_hits);
+            Set__5ScoreFiUi(sda_m7504, s->combo_score, s->combo_hits);
         } else {
             fn_800bf40c(sda_m7504, 1, s->combo_score, 0, 20, s->combo_hits, 70, 0);
             s->combo_shown = 1;

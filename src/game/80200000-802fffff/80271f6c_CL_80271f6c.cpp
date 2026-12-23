@@ -36,10 +36,10 @@ static const char *const pre_8030daf8[] = {
 struct T_8017d384 { char pad0[0x4c]; T_8017d384(); };
 struct V { int v[12]; };
 extern u8 sda13_m6ffc;
-u8 fn_80177ee4(int);
+extern "C" u8 fn_80177ee4(int);
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8017d448(T_8017d384 *, V *);
+extern "C" void fn_8017d448(T_8017d384 *, V *);
 typedef struct S80271f6c {
     char p0[0x38];
     int  x38;

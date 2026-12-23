@@ -8,10 +8,10 @@ typedef struct FakeInt {
 } FakeInt;
 
 extern char D_80322E98[];
-void fn_800f45c8(FakeInt *);
+void __ct__7FakeIntFv(FakeInt *);
 
 FakeInt *fn_800fef2c(FakeInt *self) {
-    fn_800f45c8(self);
+    __ct__7FakeIntFv(self);
     self->vtbl = D_80322E98;
     return self;
 }

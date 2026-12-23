@@ -34,7 +34,7 @@ extern P *sda_m7708;
 extern int sda_m6630;
 double cos(double);
 double sin(double);
-f32 fn_80206100(void *);
+f32 Rng_float(void *);
 }
 static inline void SetTarget(O *o, int m, f32 x, f32 y, f32 z, f32 w) { o->xb84 = m; o->xb88 = x; o->xb8c = y; o->xb90 = z; o->xb94 = w; }
 extern "C" int fn_801e8a48(O *o, W4 *out) {
@@ -68,7 +68,7 @@ extern "C" int fn_801e8a48(O *o, W4 *out) {
         x = dx * k;
         sn = cos(a);
         cs = sin(a);
-        h = s7 * fn_80206100(&sda_m6630);
+        h = s7 * Rng_float(&sda_m6630);
         SetTarget(o, 3, px + (x * sn + z * cs), py + h, pz + (x * -cs + z * sn), w);
     } else if (o->xb98 == 1) {
         f32 w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written FPR as xb94 (fix for PC port) */

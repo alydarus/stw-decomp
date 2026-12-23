@@ -53,8 +53,8 @@ extern char *sda13_m7504;
 extern char D_8035B330[];
 extern "C" {
 int fn_80191bec(char *);
-void fn_800cd3dc(char *, int, int, int, int, f32);
-void fn_80066f40(char *, int, O *);
+void Show__8MessagesFiUiiUif(char *, int, int, int, int, f32);
+void EntityManager_trigger(char *, int, O *);
 void fn_80066840(char *);
 }
 extern "C" void fn_801910e0(char *p, O *o) {
@@ -65,9 +65,9 @@ extern "C" void fn_801910e0(char *p, O *o) {
         ((O *)*(O **)(p + 0x194))->v4(p);
         int f = x->v44();
         if (*(u32 *)(p + 0xcc) != 0 && (f & 0xff) != 0) {
-            fn_800cd3dc(sda13_m7504 + 0x1ac8, fn_80191bec(p), 0, 2, 0, 0.0f);
+            Show__8MessagesFiUiiUif(sda13_m7504 + 0x1ac8, fn_80191bec(p), 0, 2, 0, 0.0f);
         }
-        fn_80066f40(D_8035B330, *(int *)(p + 0xcc), o);
+        EntityManager_trigger(D_8035B330, *(int *)(p + 0xcc), o);
         fn_80066840(p);
         *(u8 *)(p + 0x1b3) = x->v44();
         *(f32 *)(p + 0x148) = 45.0f;

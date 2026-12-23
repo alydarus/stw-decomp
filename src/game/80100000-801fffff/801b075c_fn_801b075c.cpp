@@ -103,7 +103,7 @@ struct Debris {
 extern f32 D_80360434[];
 extern M44 D_8044ac18;
 extern "C" void fn_8018109c(Emitter *);
-extern "C" void fn_801806d4(Emitter *, int, int);
+extern "C" void init_if_ready_b(Emitter *, int, int);
 extern "C" void fn_80180b20(Emitter *, const V4 *);
 extern "C" void fn_8018072c(Emitter *, const V4 *);
 extern "C" void fn_801b1948(Debris *, int);
@@ -148,9 +148,9 @@ extern "C" void fn_801b075c(Debris *d)
             s->landed = 1;
             if (s->kind == 1) {
                 if (!s->alt)
-                    fn_801806d4(&s->snd, 0x26, 0);
+                    init_if_ready_b(&s->snd, 0x26, 0);
                 else
-                    fn_801806d4(&s->snd, 0x27, 0);
+                    init_if_ready_b(&s->snd, 0x27, 0);
             }
             fn_80180b20(&s->snd, &s->pos);
             if (s->snd2)

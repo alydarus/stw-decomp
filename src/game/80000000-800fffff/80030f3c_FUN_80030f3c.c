@@ -30,7 +30,7 @@ extern T0 D_80360434;
 extern f32 sda_m77c0;
 extern Rnd sda_m6630;
 extern void fn_801d2df0(void *p);
-extern int fn_80206120(Rnd *r, int max);
+extern int Rng_int(Rnd *r, int max);
 
 void FUN_80030f3c(Obj *self) {
     self->xb4 = 4;
@@ -41,5 +41,5 @@ void FUN_80030f3c(Obj *self) {
     } else {
         self->x9c = 2;
     }
-    self->x98 = 60.0f + fn_80206120(&sda_m6630, 60);
+    self->x98 = 60.0f + Rng_int(&sda_m6630, 60);
 }

@@ -82,8 +82,8 @@ extern T_803a7ed0 D_803a7ed0;
 extern f32 D_80360434[];
 T_8005cf7c *fn_8005cf7c(void *pads);
 f32 fn_80147d70(f32 v, f32 power);
-f32 fn_80012ad0(f32 *v);
-void FUN_80168534(void *rumble, f32 amount);
+f32 fabsf_ptr(f32 *v);
+void Update__11PushCounterFf(void *rumble, f32 amount);
 int fn_801596c4(int id, int flags);
 void fn_801806ac(S_f0 *h, int sound);
 u8 fn_80264810(T_f0_c *s);
@@ -156,11 +156,11 @@ extern "C" void fn_80037ec8(O_80037ec8 *act)
     if (D_803a7ed0.x2b != 0)
         tx = -tx;
     {
-        f32 mag = fn_80012ad0(&tx);
-        if (fn_80012ad0(&ty) > mag)
-            FUN_80168534(act->xbc, ty);
+        f32 mag = fabsf_ptr(&tx);
+        if (fabsf_ptr(&ty) > mag)
+            Update__11PushCounterFf(act->xbc, ty);
         else
-            FUN_80168534(act->xbc, tx);
+            Update__11PushCounterFf(act->xbc, tx);
     }
     if (act->x5c->x44 == 2 && act->xf0.x4 == 0)
         fn_801806ac(&act->xf0, fn_801596c4(0x22, 0));
@@ -171,7 +171,7 @@ extern "C" void fn_80037ec8(O_80037ec8 *act)
         ty = ty * scale;
         tx = tx * scale;
     }
-    if (fn_80012ad0(&ty) > 1.1920929e-07f) {
+    if (fabsf_ptr(&ty) > 1.1920929e-07f) {
         if (act->xf0.x4 != 0 && !test_xf0(&act->xf0))
             fn_80180b20(&act->xf0, &act->x20->x14);
         static f32 D_804784c4 = 2.0f;
@@ -186,7 +186,7 @@ extern "C" void fn_80037ec8(O_80037ec8 *act)
         }
         turned = 1;
     }
-    if (fn_80012ad0(&tx) > 1.1920929e-07f) {
+    if (fabsf_ptr(&tx) > 1.1920929e-07f) {
         if (act->xf0.x4 != 0 && !test_xf0(&act->xf0))
             fn_80180b20(&act->xf0, &act->x20->x14);
         static f32 D_804784cc = 1.0f;

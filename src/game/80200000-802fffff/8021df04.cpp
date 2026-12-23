@@ -76,8 +76,8 @@ extern int *D_803399d4[];
 extern BN D_803e03f4[];
 extern char D_80359ce0[];
 extern f32 D_804782E0[16];
-float fn_80206100(int *);
-N8 *fn_80062af0(void *, int);
+float Rng_float(int *);
+N8 *Table_get_word(void *, int);
 void fn_8021dc70(Part *, V4 *, V3 *, C4 *, float, float);
 u8 fn_801ab124(void *, const void *);
 void fn_80195818(void *, const P *, int, V3 *, int, C3);
@@ -222,13 +222,13 @@ extern "C" void fn_8021df04(O *o, const P *p, float t) {
             for (k = 0; k < n; k++) {
                 float sc;
                 u8 v;
-                sc = (2.0f - 0.5f) * fn_80206100(&sda_m6630) + 0.5f;
-                set3((V3 *)&vel, dx * fn_80206100(&sda_m6630) + xlo, dy * fn_80206100(&sda_m6630) + ylo, dx * fn_80206100(&sda_m6630) + xlo);
-                v = (int)((80.0f - 48.0f) * fn_80206100(&sda_m6630) + 48.0f);
+                sc = (2.0f - 0.5f) * Rng_float(&sda_m6630) + 0.5f;
+                set3((V3 *)&vel, dx * Rng_float(&sda_m6630) + xlo, dy * Rng_float(&sda_m6630) + ylo, dx * Rng_float(&sda_m6630) + xlo);
+                v = (int)((80.0f - 48.0f) * Rng_float(&sda_m6630) + 48.0f);
                 C4 col = {0, 0, 0, 0x80};
                 col.r = v & rm;
                 col.g = v & gm;
-                fn_8021dc70(&o->x10[cnt], &pos, (V3 *)&vel, &col, sc, (3.1415927f + 3.1415927f) * fn_80206100(&sda_m6630) + -3.1415927f);
+                fn_8021dc70(&o->x10[cnt], &pos, (V3 *)&vel, &col, sc, (3.1415927f + 3.1415927f) * Rng_float(&sda_m6630) + -3.1415927f);
                 if ((j & 1) && k == n - 1) {
                     u8 same = 0;
                     if (pos.x == cx && pos.y == cy && pos.z == cz) same = 1;
@@ -236,9 +236,9 @@ extern "C" void fn_8021df04(O *o, const P *p, float t) {
                         set4((V4 *)d, pos.x - cx, pos.y - cy, pos.z - cz, w2);
                         norm((V4 *)d);
                         V3 vv(((V4 *)d)->x, ((V4 *)d)->y, ((V4 *)d)->z);
-                        vv.x *= (3.0f + fn_80206100(&sda_m6630));
-                        vv.y *= (2.0f * fn_80206100(&sda_m6630) + 6.0f);
-                        vv.z *= (3.0f + fn_80206100(&sda_m6630));
+                        vv.x *= (3.0f + Rng_float(&sda_m6630));
+                        vv.y *= (2.0f * Rng_float(&sda_m6630) + 6.0f);
+                        vv.z *= (3.0f + Rng_float(&sda_m6630));
                         hit(p, id, &v2, &vv, t, 8);
                     }
                 }
@@ -255,18 +255,18 @@ extern "C" void fn_8021df04(O *o, const P *p, float t) {
         for (int i = 0; i < 12; i++) {
             float sc2;
             E *e;
-            o->x10[cnt].x0 = *fn_80062af0(D_80359ce0 + 0x18, D_803e03f4[i].name);
+            o->x10[cnt].x0 = *Table_get_word(D_80359ce0 + 0x18, D_803e03f4[i].name);
             e = &p->bone_matrices[(s8)cur3(lsb, slotAt(i))];
             set4(&pos2, e->xc, e->x1c, e->x2c, w3);
-            sc2 = (1.2f - 1.0f) * fn_80206100(&sda_m6630) + 1.0f;
-            set3((V3 *)&vel2, dx * fn_80206100(&sda_m6630) + xlo, dy * fn_80206100(&sda_m6630) + ylo, dx * fn_80206100(&sda_m6630) + xlo);
+            sc2 = (1.2f - 1.0f) * Rng_float(&sda_m6630) + 1.0f;
+            set3((V3 *)&vel2, dx * Rng_float(&sda_m6630) + xlo, dy * Rng_float(&sda_m6630) + ylo, dx * Rng_float(&sda_m6630) + xlo);
             if (i == 0) vel2.y *= 1.4f;
-            fn_8021dc70(&o->x10[cnt], &pos2, (V3 *)&vel2, &col2, sc2, (3.1415927f + 3.1415927f) * fn_80206100(&sda_m6630) + -3.1415927f);
+            fn_8021dc70(&o->x10[cnt], &pos2, (V3 *)&vel2, &col2, sc2, (3.1415927f + 3.1415927f) * Rng_float(&sda_m6630) + -3.1415927f);
             cnt++;
         }
     }
     {
-        float s3 = (1.2f - 1.0f) * fn_80206100(&sda_m6630) + 1.0f;
+        float s3 = (1.2f - 1.0f) * Rng_float(&sda_m6630) + 1.0f;
         o->x8 = s3;
         o->xc = s3;
     }

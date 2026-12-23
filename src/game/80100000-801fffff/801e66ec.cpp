@@ -78,7 +78,7 @@ struct Hunter {
 };
 extern int sda_m6630;
 extern "C" {
-float fn_80206100(int *);
+float Rng_float(int *);
 void fn_801e6434(Hunter *);
 void fn_800225d4(Activity *, Fighter *, Vec4 *, Vec4 *, int);
 void fn_800226bc(Activity *);
@@ -154,12 +154,12 @@ void fn_801e66ec(Hunter *h) {
                     grab = 0;
                 } else {
                     grab = 0;
-                    if (me->position.y > 3.1f + me->x224 || (dx * dx + dz * dz < 144.0f && fn_80206100(&sda_m6630) < h->chance)) grab = 1;
+                    if (me->position.y > 3.1f + me->x224 || (dx * dx + dz * dz < 144.0f && Rng_float(&sda_m6630) < h->chance)) grab = 1;
                 }
                 if (fn_801e6ba0(h, grab)) {
                     h->x64 = 0.5f * (0.1f * (float)h->fighter->x350);
                     {
-                        float more = fn_80206100(&sda_m6630);
+                        float more = Rng_float(&sda_m6630);
                         h->x64 = h->x64 * more + h->x64;
                     }
                     if (grab) {

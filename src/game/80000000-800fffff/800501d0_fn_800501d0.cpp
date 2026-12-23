@@ -94,7 +94,7 @@ extern Fighter *sda_m7708;
 
 extern "C" void fn_80204340(char *, int, Fighter *);
 extern "C" void fn_80021120(Flinch *, const V3 *, int);
-extern "C" void fn_8009fb18(HitState *, Fighter *);
+extern "C" void CountX34__7TacticsFP9Character(HitState *, Fighter *);
 extern "C" void fn_80040524(Fighter *);
 extern "C" int fn_800468e0(Fighter *, int, Fighter *, int);
 extern "C" void fn_8015e46c(Fighter *, int, int);
@@ -143,7 +143,7 @@ extern "C" void fn_800501d0(Fighter *a, Fighter *b, const V3 *contact, u16 dmg, 
     if ((heavy || a->guard) && !a->blocking) {
         if (!a->busy()) {
             start_flinch(a->flinch_ctl(), contact, 1);
-            fn_8009fb18(&a->hit, b);
+            CountX34__7TacticsFP9Character(&a->hit, b);
         } else if (a->xc4 == 0) {
             fn_80040524(a);
         }

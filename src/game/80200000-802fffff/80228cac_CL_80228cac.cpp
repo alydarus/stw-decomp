@@ -5,7 +5,7 @@ struct Entity_8033AA88 { /* Entity layout: 29 functions come before the destruct
 struct S1 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); };
 struct S2 { virtual void q0(); };
 struct Obj { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void o13(); virtual void o14(); virtual void o15(); virtual void o16(); virtual void o17(); virtual void o18(); virtual void o19(); virtual void o20(); virtual void o21(); virtual void o22(); virtual void o23(); virtual void o24(); virtual void o25(); virtual void o26(); virtual void o27(); virtual void o28(); virtual ~Obj() {} };
-void fn_80268d78(void *);
+extern "C" void fn_80268d78(void *);
 struct D_80228cac : Entity_8033AA88, S1, S2 { char pad[0xb4]; Obj *mf8; char pad2[8]; void *m104; virtual ~D_80228cac();
     virtual void v2(); /* 0x802295ec */ virtual void v3(); /* 0x8022969c */ virtual void v4(); /* 0x802296dc */
     virtual void v5(); /* 0x80229a0c */ virtual void v6(); /* 0x80229a2c */ virtual void v10(); /* 0x80229a60 */

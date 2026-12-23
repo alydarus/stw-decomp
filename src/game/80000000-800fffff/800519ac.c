@@ -46,8 +46,8 @@ extern M44 D_80350938;
 extern char D_8038d9e0[];
 extern void *sda_m69c0;
 extern const float sda2_m7918;
-void fn_8005ab0c(int *, V4 *, M44 *);
-void fn_8005ab3c(int *, int, V4 *, M44 *);
+void WeaponVolume_world_points_single(int *, V4 *, M44 *);
+void WeaponVolume_world_points(int *, int, V4 *, M44 *);
 void fn_8005ac38(int *, V4 *, M44 *);
 void fn_8005ac68(int *, int, V4 *, M44 *);
 void fn_800e0268(char *, V4 *);
@@ -70,9 +70,9 @@ void fn_800519ac(O *a, O *b) {
         A *e = b->skeleton->anims[b->anim_id];
         int n = e->lo == 1 ? e->volume[0] : 0x3c;
         if (n == 0x3c) {
-            fn_8005ab0c(&b->weapon_kind, bb, bone(b, D_80351b98[b->weapon_kind]));
+            WeaponVolume_world_points_single(&b->weapon_kind, bb, bone(b, D_80351b98[b->weapon_kind]));
         } else {
-            fn_8005ab3c(&b->weapon_kind, n, bb, bone(b, D_80351b98[n]));
+            WeaponVolume_world_points(&b->weapon_kind, n, bb, bone(b, D_80351b98[n]));
         }
     }
     {

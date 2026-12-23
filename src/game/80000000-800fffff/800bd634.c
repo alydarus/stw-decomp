@@ -26,7 +26,7 @@ extern u32 sda_m7e80;
 
 void fn_80078854(void *, u32, const char *);
 
-void fn(void *, E *, void *);
+void fn_800a93c0(void *, E *, void *);
 
 void fn_800d16a0(void *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f6288
@@ -99,7 +99,7 @@ void fn_800bd634(O *o, void *a, void *b, void *c) {
 
     for (i = 0; i < sda_m7e80; i++) {
 
-        fn(D_8038b774, &o->x1c54[i], a);
+        fn_800a93c0(D_8038b774, &o->x1c54[i], a);
 
         for (j = 0; j < 16; j++) { E *e = &o->x1c54[i]; *(int *)(e->x0 + e->x6 * 16 + j * 16 + 0xc) = -1; }
 
@@ -107,7 +107,7 @@ void fn_800bd634(O *o, void *a, void *b, void *c) {
 
     for (; i < sda_m7e80 + sda_m7e88; i++) {
 
-        fn(D_8038b774, &o->x1c54[i], b);
+        fn_800a93c0(D_8038b774, &o->x1c54[i], b);
 
         for (j = 0; j < 16; j++) { E *e = &o->x1c54[i]; *(int *)(e->x0 + e->x6 * 16 + j * 16 + 0xc) = -1; }
 
@@ -115,7 +115,7 @@ void fn_800bd634(O *o, void *a, void *b, void *c) {
 
     for (; i < sda_m7e80 + (sda_m7e88 + sda_m7e84); i++) {
 
-        fn(D_8038b774, &o->x1c54[i], c);
+        fn_800a93c0(D_8038b774, &o->x1c54[i], c);
 
         for (j = 0; j < 16; j++) { E *e = &o->x1c54[i]; *(int *)(e->x0 + e->x6 * 16 + j * 16 + 0xc) = -1; }
 

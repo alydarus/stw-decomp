@@ -55,7 +55,7 @@ extern "C" {
 Module *fn_80125414(void *, CombatManager *, Character *);
 Module *fn_80134670(void *, CombatManager *, Character *, Module *);
 void fn_800e5550(CombatManager *);
-void fn_800e55f4(CombatManager *);
+void Build__13CombatManagerFv(CombatManager *);
 void fn_800e53c8(CombatManager *o, Character *e);
 }
 void fn_800e53c8(CombatManager *o, Character *e) {
@@ -71,6 +71,6 @@ void fn_800e53c8(CombatManager *o, Character *e) {
     if (p) p = fn_80134670(p, o, o->owner, o->navigator);
     o->steering = (Module *)p;
     fn_800e5550(o);
-    fn_800e55f4(o);
+    Build__13CombatManagerFv(o);
     o->reset();
 }

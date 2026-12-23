@@ -8,7 +8,7 @@ struct AnimPlayer { char p0[0xa8]; ~AnimPlayer(); };
 struct Tail { char p0[0x60]; ~Tail(); };
 struct Combo { char p0[0x1f0]; ~Combo(); };
 extern "C" void fn_80043e48(Character *);
-extern "C" void fn_80043f54(Character *);
+extern "C" void f__10T_80043f54Fv(Character *);
 extern "C" void fn_80049b60(Vec *);
 extern "C" void fn_80049b70(Vec *);
 extern "C" void fn_80049bd8(Vec *);
@@ -65,7 +65,7 @@ struct Character : Entity {
     virtual ~Character();
 };
 Character::~Character() {
-    fn_80043f54(this);
+    f__10T_80043f54Fv(this);
     fn_80043e48(this);
     if (xbc) delete xbc;
     if (xc0) xc0 = 0;

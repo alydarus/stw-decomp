@@ -5,12 +5,12 @@ typedef struct { u8 p[2]; } Pr;
 typedef struct { Pr c[0x14]; char pad[0x54 - 0x28]; } Row;
 typedef struct { char p[0x10]; int kind; Row r[8]; char q[0x738 - 0x14 - 8 * 0x54]; int pattern; } O;
 extern int sda_m6630;
-extern void fn_80200cf8(O *);
+extern void StopSound__6PlasmaFv(O *);
 extern u8 fn_802060c0(void *);
 void fn_802001dc(O *o) {
     int i;
     unsigned j;
-    fn_80200cf8(o);
+    StopSound__6PlasmaFv(o);
     o->kind = 9;
     o->pattern = 0;
     for (i = 0; i < 8; i++) {

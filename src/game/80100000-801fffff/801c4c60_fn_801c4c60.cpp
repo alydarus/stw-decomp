@@ -32,13 +32,13 @@ struct Cam { char p0[4]; Actor *actor; char p8[0x10 - 8]; Actor *target; char p1
 extern "C" {
 extern f32 D_80360434[];
 double sin(double);
-double fn_802d1ea0(double, double);
-f32 Character_set_move_goal(Cam *c, const V4 &at);
+double atan2(double, double);
+f32 SetMoveGoal__8ActivityFRC4Vec4(Cam *c, const V4 &at);
 }
 
 static inline f32 yaw_to(const Actor *from, const Actor *to)
 {
-    return fn_802d1ea0(to->x - from->x, to->z - from->z);
+    return atan2(to->x - from->x, to->z - from->z);
 }
 
 static inline f32 get_yaw(const Actor *a) { return a->yaw; }
@@ -85,7 +85,7 @@ extern "C" f32 fn_801c4c60(Cam *s, u8 follow, const V4 *v, u8 fast, u8 low)
         else if (h < -lim) h = -lim;
     }
     at.y = at.y + h;
-    Character_set_move_goal(s, at);
+    SetMoveGoal__8ActivityFRC4Vec4(s, at);
     if (s->target) {
         Actor *a;
         f32 ang, d, lim, cur;

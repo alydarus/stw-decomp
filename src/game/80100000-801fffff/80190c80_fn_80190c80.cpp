@@ -18,7 +18,7 @@
 #undef MSL_INLINE
 
 extern "C" {
-f64 fn_802d1ea0(f64, f64);
+f64 atan2(f64, f64);
 f64 cos(f64);
 f64 sin(f64);
 }
@@ -58,8 +58,8 @@ struct O_80190c80 {
 extern "C" void fn_80190c80(O_80190c80 *o, const V4 *p, f32 *pitch, f32 *yaw) {
     V4 v = *p;
     v -= o->x48;
-    *yaw = fn_802d1ea0(v.x, v.z);
+    *yaw = atan2(v.x, v.z);
     v.rotY(-*yaw);
     v -= o->x88 + V4(0.0f, 1.25f, 0.0f);
-    *pitch = fn_802d1ea0(-v.y, v.z);
+    *pitch = atan2(-v.y, v.z);
 }

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct O { char p[0x18]; unsigned x18; char p1c[8]; float x24; float x28; } O;
 extern char sda13_m6630;
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -10,7 +10,7 @@ static inline int rndi(float q) {
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 void fn_800a461c(O *o) {
     if (o->x18 != 0) {
-        float v = o->x24 + (1.0471976f * fn_80206100(&sda13_m6630) - 0.5235988f);
+        float v = o->x24 + (1.0471976f * Rng_float(&sda13_m6630) - 0.5235988f);
         o->x28 = wrap(v, 6.2831855f);
     } else {
         o->x28 = o->x24;

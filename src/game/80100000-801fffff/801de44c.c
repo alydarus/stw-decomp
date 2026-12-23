@@ -11,14 +11,14 @@ typedef struct {
     char p4; char x3c[8]; u8 x44; u8 x45;
 } O;
 extern char D_803316e8[];
-extern void fn_80022df4(O *, void *, int, B *, int);
+extern void __ct__10D_80311bc0FP5OwneriP1HPC2V4(O *, void *, int, B *, int);
 extern void fn_801dfb10(void *);
 extern void fn_801de530(O *);
 extern void fn_801de648(O *);
 extern void fn_8002a10c(void *, void *);
 extern void fn_80023b50(O *);
 O *fn_801de44c(O *o, void *a, B *b) {
-    fn_80022df4(o, a, 0x2e, b, 0);
+    __ct__10D_80311bc0FP5OwneriP1HPC2V4(o, a, 0x2e, b, 0);
     fn_801dfb10(o->x3c);
     o->vt = D_803316e8;
     o->x18 = b;

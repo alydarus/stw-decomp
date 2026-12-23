@@ -92,11 +92,11 @@ extern BP4 *sda_m7b38[2];
 extern void *sda_m6a54;
 extern R sda_m6630;
 void fn_80194014(void *, int *, int);
-void fn_8005ab0c(int *, M44 *, M44 *);
-void fn_8005ab3c(int *, int, M44 *, M44 *);
-u8 fn_80194268(void *, int);
-f32 fn_80206100(R *);
-int fn_80206140(R *, int, int);
+void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+void WeaponVolume_world_points(int *, int, M44 *, M44 *);
+u8 neg_minus_one(void *, int);
+f32 Rng_float(R *);
+int Rng_range(R *, int, int);
 double cos(double);
 double sin(double);
 }
@@ -150,8 +150,8 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
         f32 step, old, k, dx, dy, dz;
         V4 *pd = &dir, *pe = &d;
         if (t->lo == 1) v = t->x3c; else v = 0x3c;
-        if (v == 0x3c) fn_8005ab0c(&e->weapon_kind, &m, bonem(x, e, D_80351b98[e->weapon_kind]));
-        else fn_8005ab3c(&e->weapon_kind, v, &m, bonem(x, e, D_80351b98[v]));
+        if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, &m, bonem(x, e, D_80351b98[e->weapon_kind]));
+        else WeaponVolume_world_points(&e->weapon_kind, v, &m, bonem(x, e, D_80351b98[v]));
         o.x = m.m[2][0];
         o.y = m.m[2][1];
         o.z = m.m[2][2];
@@ -182,8 +182,8 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
             if (pos > len) {
                 pos -= len;
                 if (b + old <= len) {
-                    f32 r = fn_80206100(&sda_m6630) * 0.5f;
-                    if (fn_80206140(&sda_m6630, 0, 1)) r = -r;
+                    f32 r = Rng_float(&sda_m6630) * 0.5f;
+                    if (Rng_range(&sda_m6630, 0, 1)) r = -r;
                     s->x2a0[u] = r;
                 }
             }
@@ -340,7 +340,7 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
         if (s->x20c <= 0.0f) {
             for (i = 0; i < 0x20; i++) {
                 p = &((int *)s->x218)[i];
-                if (!fn_80194268(sda_m6a54, *p)) break;
+                if (!neg_minus_one(sda_m6a54, *p)) break;
                 fn_80194014(sda_m6a54, p, 1);
             }
             s->x204.state = 2;

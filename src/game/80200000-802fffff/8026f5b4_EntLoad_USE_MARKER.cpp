@@ -39,8 +39,8 @@ static const char *const pre_8030daf8[] = {
 struct T_801bf43c { char pad0[0xb4]; T_801bf43c(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_801bf6a0(T_801bf43c *, float *, float);
-void fn_801cfc58(T_801bf43c *, int, int);
+extern "C" void Ent_TYPE_151_init(T_801bf43c *, float *, float);
+extern "C" void fn_801cfc58(T_801bf43c *, int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -62,7 +62,7 @@ extern "C" T_801bf43c *fn_8026f5b4(EntityManager *self, Record **argp) {
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    fn_801bf6a0(o, loc, s->x44);
+    Ent_TYPE_151_init(o, loc, s->x44);
     fn_801cfc58(o, s->x38, self->x38 + s->x40);
     return o;
 }

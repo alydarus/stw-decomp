@@ -17,7 +17,7 @@
 #include "match/ctx.h"
 
 struct Pool;
-extern "C" u32 fn_8019a390(Pool *p, int key);
+extern "C" u32 FUN_8019a390(Pool *p, int key);
 
 struct Rec { f32 x, y, z; int tag; };
 struct Item {
@@ -46,7 +46,7 @@ struct Chan {
 };
 static inline void bind(Chan *c, Pool *p, u16 id)
 {
-    c->item = p->find(fn_8019a390(p, id));
+    c->item = p->find(FUN_8019a390(p, id));
     c->active = 0;
     c->item->tag() = -1;
 }

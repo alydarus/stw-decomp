@@ -21,7 +21,7 @@ struct PtrArray_80174414 {
     void **data;
     s32 count;
 };
-extern "C" void array_alloc_ctor_80174414(PtrArray_80174414 *a, s32 n, s32 unused);
+extern "C" void fn_80174414(PtrArray_80174414 *a, s32 n, s32 unused);
 struct Obj_80171e4c {
     u8 pad0[0x14];
     V4_80171e4c x14;
@@ -60,7 +60,7 @@ extern "C" void fn_80171e4c(Obj_80171e4c *o, s32 a, const V4_80171e4c *v, s8 n, 
     o->x71 = b71;
     o->x72 = b72;
     o->x74 = x74;
-    array_alloc_ctor_80174414(&o->x88, n, 0);
+    fn_80174414(&o->x88, n, 0);
     o->x78 = x78;
     o->x91 = b91;
     for (s8 i = 0; i < 6; i++) {

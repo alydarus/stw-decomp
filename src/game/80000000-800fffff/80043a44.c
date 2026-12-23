@@ -10,7 +10,7 @@ typedef struct { char p[0x1c]; V3 eye; } D;
 extern D D_803849c8;
 extern O *sda_m7708;
 extern void *sda_m6a54;
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern void fn_80197514(void *, V4 *);
 static inline float sq(float v) { return v * v; }
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
@@ -24,7 +24,7 @@ void fn_80043a44(O *o) {
     V4 *p;
     float a;
     float w;
-    a = fn_802d1ea0(o->steer.x - o->pos.x, o->steer.z - o->pos.z);
+    a = atan2(o->steer.x - o->pos.x, o->steer.z - o->pos.z);
     if (o == sda_m7708 && a != o->yaw) {
     set3(pd, o->pos.x - D_803849c8.eye.x, o->pos.y - D_803849c8.eye.y, o->pos.z - D_803849c8.eye.z);
     if (sq(pd->z) + (sq(pd->x) + sq(pd->y)) < 900.0f) {

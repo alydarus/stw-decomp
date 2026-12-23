@@ -27,7 +27,7 @@ typedef struct Activity {
 } Activity;
 
 void fn_80023978(Activity *, f32);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 
 void fn_801dd9dc(Activity *activity)
 {
@@ -39,7 +39,7 @@ void fn_801dd9dc(Activity *activity)
         if (link && ((state >> 3) & 1)) {
             Character *owner = activity->owner;
             f32 x = link->pos_x;
-            fn_80023978(activity, (f32)fn_802d1ea0(x - owner->pos_x, link->pos_z - owner->pos_z));
+            fn_80023978(activity, (f32)atan2(x - owner->pos_x, link->pos_z - owner->pos_z));
             return;
         }
     }

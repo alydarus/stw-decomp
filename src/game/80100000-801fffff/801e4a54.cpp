@@ -24,11 +24,11 @@ extern f32 D_80360434[3];
 extern char D_80302cc0[];
 extern int sda_m6630;
 void fn_800a22a0(void *, s16);
-u8 fn_801ee234(Ctrl *);
+u8 Rage_is_active(Ctrl *);
 u8 fn_801edb18(Ctrl *);
 void fn_802556a0(G *, int);
 void fn_801e50b0(T *);
-int fn_80206120(int *, int);
+int Rng_int(int *, int);
 void fn_8007bad8(const char *, ...);
 void fn_8007bb7c(void);
 }
@@ -92,8 +92,8 @@ extern "C" void fn_801e4a54(T *t) {
     Player *a = t->x2c;
     if (last < a->x31a) fn_800a22a0(a->x310, (s16)((a->x31a - last) * 2));
     t->x4c = t->x2c->x31a;
-    if (D_80448bc0.x753.b2 && t->x2c->xc0->x1c == 0 && !fn_801ee234(t->x2c->xc0)) fn_802556a0(&D_80448bc0, 0);
-    if (fn_801ee234(t->x2c->xc0)) t->x50 = 4;
+    if (D_80448bc0.x753.b2 && t->x2c->xc0->x1c == 0 && !Rage_is_active(t->x2c->xc0)) fn_802556a0(&D_80448bc0, 0);
+    if (Rage_is_active(t->x2c->xc0)) t->x50 = 4;
     Brain *b = t->x28;
     b->q.wanted = 2;
     if (count(&b->q)) fn_801e50b0(t);
@@ -109,9 +109,9 @@ extern "C" void fn_801e4a54(T *t) {
         if (t->x4f.b6) {
             if (!t->x4f.b0) {
                 t->x4f.b0 = 1;
-                if (fn_80206120(&sda_m6630, 100) < t->x4e) {
+                if (Rng_int(&sda_m6630, 100) < t->x4e) {
                     t->x4f.b1 = 1;
-                    t->x48 = 5.0f + (f32)fn_80206120(&sda_m6630, 20);
+                    t->x48 = 5.0f + (f32)Rng_int(&sda_m6630, 20);
                 }
             }
             if (t->x4f.b1) {
@@ -137,7 +137,7 @@ extern "C" void fn_801e4a54(T *t) {
         m->flag = 1;
     }
     a = t->x2c;
-    if (a->xc4 == 0x38 && fn_801ee234(a->xc0)) {
+    if (a->xc4 == 0x38 && Rage_is_active(a->xc0)) {
         t->x38 = 0;
         b = t->x28;
         if (b->x0 != 0) {

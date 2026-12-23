@@ -87,7 +87,7 @@ extern "C" {
 void fn_801d9530(Reaction *r, u16 arg);
 void fn_801d9564(Reaction *r);
 u8 fn_800e78bc(CombatManager *m, Character *c, bool f);
-f32 fn_80206100(Rnd *rng);
+f32 Rng_float(Rnd *rng);
 void fn_800440ec(Character *c, Order *next, u8 notify);
 void fn_8007bad8(const char *, ...);
 void fn_8007bb7c(void);
@@ -198,7 +198,7 @@ extern "C" void fn_801d90c4(Reaction *a, Character *b, int k) {
         a->mode = 3;
         break;
     case 6:
-        a->x64 = 2.5f * fn_80206100(&D_80479650) + 2.5f;
+        a->x64 = 2.5f * Rng_float(&D_80479650) + 2.5f;
         if (a->mode != 3 || a->owner->order_cur != a)
             a->mode = t;
         break;

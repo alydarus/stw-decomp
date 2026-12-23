@@ -40,7 +40,7 @@ else cls = 3;
         return x;
     }
 }
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
 struct V3 { f32 x, y, z; };
@@ -75,7 +75,7 @@ void O::fn_80169cb4(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir)
     Add(&t, pos, dir);
     t.w = w;
     x4 = t;
-    x60 = fn_802d1ea0(dir->x, dir->z);
+    x60 = atan2(dir->x, dir->z);
     if (dir->y != 0.0f) {
         f32 dx, dz;
         ang = -x60;
@@ -85,7 +85,7 @@ void O::fn_80169cb4(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir)
         f32 co = sin(ang);
         f32 rx = dx * s + dz * co;
         f32 rz = dx * -co + dz * s;
-        x5c = fn_802d1ea0(rx, My_sqrtf(rx * rx + rz * rz));
+        x5c = atan2(rx, My_sqrtf(rx * rx + rz * rz));
     } else {
         x5c = 0.0f;
     }

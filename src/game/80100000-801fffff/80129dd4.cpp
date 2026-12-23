@@ -61,7 +61,7 @@ struct O {
     char p30[0x44 - 0x30]; V4 v;  /* 0x44 */
     char p54[0x74 - 0x54]; Fl f74;
 };
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" f32 fabsf_ptr(f32 *);
 extern "C" f32 sda13_m7e40;
 extern "C" f32 sda13_m8000;
 extern "C" f32 sda13_m7e3c;
@@ -73,7 +73,7 @@ void fn_80129dd4(O *o)
     V4 s = (p->pos - p->old) * sda13_m7e40 * sda13_m8000 + o->v * sda13_m7e3c;
     f32 lim = 0.025f * sda13_m8000;
     static f32 unused = 5.0f;
-    if (fn_80012ad0(&s.x) < lim && fn_80012ad0(&s.z) < lim) {
+    if (fabsf_ptr(&s.x) < lim && fabsf_ptr(&s.z) < lim) {
         o->v.x = 0.0f;
         o->v.y = 0.0f;
         o->v.z = 0.0f;

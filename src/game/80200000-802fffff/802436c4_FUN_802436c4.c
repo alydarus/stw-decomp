@@ -5,7 +5,7 @@
    record of 80199c64; 80242af8 sets it to 1, 3000 squared and 2000 squared. */
 #include "match/ctx.h"
 extern char D_80243778[];
-extern char D_8024373C[];
+extern char fn_8024373c[];
 void __construct_array(char *, char *, char *, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
@@ -24,7 +24,7 @@ typedef struct {
 } Item;
 Item *fn_802436c4(Item *item) {
     f32 zero;
-    __construct_array(item->particles[0], D_80243778, D_8024373C, 0x30, 0x80);
+    __construct_array(item->particles[0], D_80243778, fn_8024373c, 0x30, 0x80);
     zero = 0.0f;
     item->box.corner.x = zero;
     item->box.corner.y = zero;

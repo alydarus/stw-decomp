@@ -7,7 +7,7 @@ typedef Blk *Row[8];
 typedef struct { char p[8]; Row *x8; } Tb;
 typedef struct { char p[0x14]; u16 x14; } Q;
 typedef struct { char p[0x14]; int x14; float x18, x1c, x20, x24, x28, x2c, x30; char p34[0x50 - 0x34]; Blk *x50; } O;
-extern u32 fn_8019a390(Tb *, u16);
+extern u32 FUN_8019a390(Tb *, u16);
 extern void fn_8019a8f8(const Q *, u32, char *);
 static inline Blk *blk(Tb *t, u32 h) { int j = 6; return &t->x8[h >> 16][j][h & 0xffff]; }
 void fn_8027dde0(O *o, int a, Tb *t, const Q *q)
@@ -18,7 +18,7 @@ void fn_8027dde0(O *o, int a, Tb *t, const Q *q)
     o->x14 = a;
     for (i = 0; i < 1; i++) {
         Blk *b;
-        ia[i] = fn_8019a390(t, q->x14);
+        ia[i] = FUN_8019a390(t, q->x14);
         b = blk(t, ia[i]);
         { char *c = b->data; c += b->base << 2; fn_8019a8f8(q, (i & 1) + 4, c + 0x100); }
     }

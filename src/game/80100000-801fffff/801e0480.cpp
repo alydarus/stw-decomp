@@ -100,9 +100,9 @@ extern f32 sda_m7d10;
 extern "C" void fn_801e0da8(P *);
 extern "C" void fn_802556a0(void *, int);
 extern "C" void fn_800468e0(C *, int, int, int);
-extern "C" void fn_80066f40(void *, unsigned short, void *);
+extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 fn_801edb18(TT *);
-extern "C" void fn_8013c8f0(P *);
+extern "C" void upd__1OFv(P *);
 extern "C" void fn_801e2fa8(M *, int, int);
 
 
@@ -203,7 +203,7 @@ extern "C" void fn_801e0480(P *p) {
             f32 f = 4.0f * ((f32)c->x31a / (f32)c->x310->MaxHealth()) + 2.0f;
             if (c->x341 >= c->x310->x61) f *= 0.5f;
             if (p->xd8 > f) {
-                fn_80066f40(D_8035b330, p->xc4->x6, c);
+                EntityManager_trigger(D_8035b330, p->xc4->x6, c);
                 if (!p->xc8) p->xb0 = (int)(p->xc8 = (T *)p->v3());
                 p->xd8 = -10.0f;
             }
@@ -211,7 +211,7 @@ extern "C" void fn_801e0480(P *p) {
     }
     if (!p->xc0 && p->x2c->xc0 && fn_801edb18(p->x2c->xc0)) p->xd4 += p->x28->x118;
     if (p->xdc) {
-        fn_8013c8f0(p);
+        upd__1OFv(p);
         if (p->xa8 >= 5) {
             if (p->x2c->x320 < 16.0f) {
                 if (!p->de.a0) {
@@ -228,7 +228,7 @@ extern "C" void fn_801e0480(P *p) {
             }
         }
     } else {
-        fn_8013c8f0(p);
+        upd__1OFv(p);
     }
     {
         C *c = p->x2c;

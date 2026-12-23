@@ -50,7 +50,7 @@ extern R *sda_m70d8;
 double cos(double);
 double sin(double);
 int strcmp(const char *, const char *);
-int fn_8006a218(void *, int);
+int EntityManager_get_entity_mapped(void *, int);
 int fn_800d9fe0(void *, int, char *, int, SB *, int, M44 *);
 void fn_8003c820(u8 **, u32, const char *);
 }
@@ -89,23 +89,23 @@ extern "C" void fn_80231b2c(S *o) {
     m.m[0][3] = 0.0f;
     tr(o, &m);
     if (strcmp(o->x30, "") != 0) {
-        o->x68 = fn_800d9fe0(D_8038d280, o->x2c, o->x30, 4, o, fn_8006a218(D_8035b330, o->x4c), o->x58 ? &m : 0);
+        o->x68 = fn_800d9fe0(D_8038d280, o->x2c, o->x30, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x4c), o->x58 ? &m : 0);
         o->x64 = 1;
     } else {
         o->x64 = 0;
     }
     if (strcmp(o->x38, "") != 0) {
-        o->x70 = fn_800d9fe0(D_8038d280, o->x34, o->x38, 4, o, fn_8006a218(D_8035b330, o->x50), o->x58 ? &m : 0);
+        o->x70 = fn_800d9fe0(D_8038d280, o->x34, o->x38, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x50), o->x58 ? &m : 0);
         o->x6c = 1;
     } else {
         o->x6c = 0;
     }
     o->x74 = o->x3c;
     o->x78 = o->x40;
-    o->x7c = fn_8006a218(D_8035b330, o->x44);
-    o->x80 = fn_8006a218(D_8035b330, o->x48);
-    o->x84 = fn_8006a218(D_8035b330, o->x4c);
-    o->x88 = fn_8006a218(D_8035b330, o->x50);
+    o->x7c = EntityManager_get_entity_mapped(D_8035b330, o->x44);
+    o->x80 = EntityManager_get_entity_mapped(D_8035b330, o->x48);
+    o->x84 = EntityManager_get_entity_mapped(D_8035b330, o->x4c);
+    o->x88 = EntityManager_get_entity_mapped(D_8035b330, o->x50);
     o->x8c = o->x54;
     if (o->x78) {
         u8 *ix;

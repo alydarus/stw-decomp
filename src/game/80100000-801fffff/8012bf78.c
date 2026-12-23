@@ -20,8 +20,8 @@ extern float sda_m8000;
 extern u8 fn_8012bb0c(O *, W *);
 extern void fn_800222e4(Sub *);
 extern void fn_80022344(Sub *, W *, float);
-extern float fn_80206100(void *);
-extern int fn_80206120(void *, int);
+extern float Rng_float(void *);
+extern int Rng_int(void *, int);
 u8 fn_8012bf78(T *t, u8 flag) {
     Sub *s;
     O *o;
@@ -57,7 +57,7 @@ u8 fn_8012bf78(T *t, u8 flag) {
                                 if (t->x0) {
                                     float v = (float)t->x0->x355;
                                     if (v > 9.0f) v = 9.0f;
-                                    t->xc = v * v * fn_80206100(&sda_m6630) / 25.0f;
+                                    t->xc = v * v * Rng_float(&sda_m6630) / 25.0f;
                                 } else {
                                     t->xc = 0.0f;
                                 }
@@ -65,7 +65,7 @@ u8 fn_8012bf78(T *t, u8 flag) {
                             fn_80022344(&t->x4->x24c, t->x0, t->xc);
                             q = 0.1f * (float)t->x4->stats->missile_rof;
                             if (q > 0.0f) {
-                                t->x8 = fn_80206120(&sda_m6630, (int)(sda_m8000 * q)) + 1;
+                                t->x8 = Rng_int(&sda_m6630, (int)(sda_m8000 * q)) + 1;
                             } else {
                                 t->x8 = 0;
                             }

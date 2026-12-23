@@ -30,10 +30,10 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_8033D5C8[];
 extern char G_8038B774[];
-void fn_8019a8f8(Owner *, int, u8 *);
-void fn_800a92fc(char *, QuadHandle *);
-void fn_800a94d8(char *, int, int);
-void fn_80268d78(void *);
+extern "C" void fn_8019a8f8(Owner *, int, u8 *);
+extern "C" void fn_800a92fc(char *, QuadHandle *);
+extern "C" void Set__8ItemListFii(char *, int, int);
+extern "C" void fn_80268d78(void *);
 extern "C" void fn_80242250(Sprites *t, int amount, const Owner *owner) {
     u8 colour[4];
     u32 size;
@@ -72,7 +72,7 @@ extern "C" void fn_80242250(Sprites *t, int amount, const Owner *owner) {
                 to.block = made.block;
                 to.page = made.page;
                 to.slot = made.slot;
-                if (k == 0) fn_800a94d8(G_8038B774, t->quads[quad].page, texture);
+                if (k == 0) Set__8ItemListFii(G_8038B774, t->quads[quad].page, texture);
                 Handle *h = &t->quads[quad];
                 Colour *c = (Colour *)h->block + h->slot; /* colours start 64 words into the block */
                 c[64].r = colour[0];

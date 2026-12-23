@@ -56,8 +56,8 @@ extern M44 D_803c60d8;
 extern const float sda2_m56d0;
 extern void fn_8018ae10(void *);
 extern void fn_8018ab58(void *, float *, float *, u32);
-extern void fn_8005ab0c(int *, float *, M44 *);
-extern void fn_8005ab3c(int *, int, float *, M44 *);
+extern void WeaponVolume_world_points_single(int *, float *, M44 *);
+extern void WeaponVolume_world_points(int *, int, float *, M44 *);
 static inline M44 *getm(A *q, T *t, int c) {
     u8 idx;
     if (t == 0) return &D_803c60d8;
@@ -88,8 +88,8 @@ void fn_80189ac8(O *o) {
         e = t->arr[a->x1ac];
         if (e->x30 == 1) k = e->x3c;
         else k = 0x3c;
-        if (k == 0x3c) fn_8005ab0c(&a->x5f4, v, getm(a, t, D_80351b98[a->x5f4]));
-        else fn_8005ab3c(&a->x5f4, k, v, getm(a, t, D_80351b98[k]));
+        if (k == 0x3c) WeaponVolume_world_points_single(&a->x5f4, v, getm(a, t, D_80351b98[a->x5f4]));
+        else WeaponVolume_world_points(&a->x5f4, k, v, getm(a, t, D_80351b98[k]));
         fn_8018ab58(o->x51c, &v[0], &f, o->x510);
         fn_8018ab58(o->xa38, &v[8], &f, o->x510);
         o->x510++;

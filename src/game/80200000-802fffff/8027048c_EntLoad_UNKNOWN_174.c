@@ -8,7 +8,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 s32 fn_8002ecd4(s32, s32, s32);
-s32 fn_8003406c(s32);
+s32 __ct__10D_803130fcFv(s32);
 s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 char *fn_8027048c(S8027048c *arg0, char **arg1) {
@@ -18,7 +18,7 @@ char *fn_8027048c(S8027048c *arg0, char **arg1) {
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0x5C, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-        var_r31 = fn_8003406c(var_r31);
+        var_r31 = __ct__10D_803130fcFv(var_r31);
     }
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) M2C_FIELD(temp_r30, s32 *, 0x3C);
     EntityZone_add_entity((*(s32 *)((arg0->xc + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);

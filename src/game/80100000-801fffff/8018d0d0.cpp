@@ -70,8 +70,8 @@ struct Grab {
     f32 maxDistance;
     f32 cooldown;
 };
-extern "C" double fn_802d1ea0(double, double);
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" double atan2(double, double);
+extern "C" f32 fabsf_ptr(f32 *);
 extern "C" u8 fn_8008a818(char *, V4 *, V4 *, V4 *);
 extern "C" void fn_8018d4f4(Grab *, int);
 static inline int rndi(f32 q) {
@@ -83,8 +83,8 @@ extern "C" void fn_8018d0d0(Grab *a) {
     Character *me = a->character;
     if (me->distance > 225.0f && me->distance < a->maxDistance) {
         V4 df = a->navigator->target->pos - me->pos;
-        f32 v = wrap((f32)fn_802d1ea0(df.x, df.z) - a->character->yaw, 6.2831855f);
-        if (fn_80012ad0(&v) < 0.07853982f) {
+        f32 v = wrap((f32)atan2(df.x, df.z) - a->character->yaw, 6.2831855f);
+        if (fabsf_ptr(&v) < 0.07853982f) {
             f32 len = df.x * df.x + df.y * df.y + df.z * df.z;
             Sq(len);
             f32 inv = 1.0f / len;

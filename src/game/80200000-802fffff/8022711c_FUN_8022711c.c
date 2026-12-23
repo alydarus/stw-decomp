@@ -12,7 +12,7 @@ typedef struct S8022711cb {
     char p0[0x108];
     s32 x108;
 } S8022711cb;
-M2C_UNK fn_8008cd40(char *);
+M2C_UNK Finish__4PathFv(char *);
 M2C_UNK fn_80134860(s32, s32);
 
 void fn_8022711c(s32 arg0, S8022711ca *arg1, u8 arg2) {
@@ -24,7 +24,7 @@ void fn_8022711c(s32 arg0, S8022711ca *arg1, u8 arg2) {
             return;
         }
         arg1->flags23a.b2 = 1;
-        fn_8008cd40(arg1->x450);
+        Finish__4PathFv(arg1->x450);
         temp_r3 = arg1->combat_mgr;
         if (temp_r3 != NULL) {
             fn_80134860(temp_r3->x108, arg0 + 0x44);

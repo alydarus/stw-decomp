@@ -6,7 +6,7 @@ extern char D_80323A38[];
 /* activity destructor: restores the owner's state bits and health mode, then 80048ac4(owner, 9) */
 typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; int id; const void *vtbl; } Act;
 void fn_80048ac4(AIChar *, int);
-void fn_80022bbc(Act *, int);
+void __dt__8ActivityFv(Act *, int);
 Act *fn_80152d34(Act *p) {
     if (p != 0) {
         p->vtbl = D_80323A38;
@@ -16,7 +16,7 @@ Act *fn_80152d34(Act *p) {
         p->owner->health.mode = 0;
         p->owner->flags233.b2 = 0;
         fn_80048ac4(p->owner, 9);
-        fn_80022bbc(p, 0);
+        __dt__8ActivityFv(p, 0);
     }
     return p;
 }

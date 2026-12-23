@@ -42,7 +42,7 @@ void __construct_array(void *, void *, int, int, int);
 f32 fn_80200560(Bolt *, M44 *);
 void fn_80200894(Plasma *, V4 *, void *, M44 *, f32);
 void fn_80203f98(void *, void *, u32);
-void *fn_80062af0(void *, int);
+void *Table_get_word(void *, int);
 void fn_8023de0c(void *, void *, u32);
 void fn_80200268(Plasma *o);
 }
@@ -106,7 +106,7 @@ void fn_80200268(Plasma *o) {
             }
         }
         if (o->entryCount) {
-            void *owner = fn_80062af0(&D_80359ce0.table, o->tableIndex);
+            void *owner = Table_get_word(&D_80359ce0.table, o->tableIndex);
             fn_8023de0c(owner, o->entries, o->entryCount);
         }
     }

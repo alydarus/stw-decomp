@@ -10,7 +10,7 @@ extern char D_80360434[];
 extern char sda13_m6630;
 extern float sda2_m4c2c, sda2_m4c30;
 extern void fn_801d8994(O *);
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 void fn_801d88e0(O *o) {
     u8 k = 0;
     F *fl;
@@ -22,7 +22,7 @@ void fn_801d88e0(O *o) {
         if (o->x74->x6c != 0) {
             o->x55 = 1;
             o->x54 = 1;
-            o->x5c = sda2_m4c30 + fn_80206100(&sda13_m6630);
+            o->x5c = sda2_m4c30 + Rng_float(&sda13_m6630);
         }
     }
 }

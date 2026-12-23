@@ -29,12 +29,12 @@ extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 struct O { char p[0x20]; TT *x20; char q[0x6c - 0x24]; int x6c, x70; float x74; H h; };
 extern "C" void fn_80031a14(O *o) {
     o->x70 = o->x6c;
     o->x6c = 1;
-    o->x74 = sda2_m7c40 + (float)fn_80206120(&sda13_m6630, 2);
+    o->x74 = sda2_m7c40 + (float)Rng_int(&sda13_m6630, 2);
     { TT *t = o->x20; t->a = 0xd3; t->b = 0; }
     if (!o->h.valid()) {
         void *r = fn_8015e8dc(o->x20, 0x34);

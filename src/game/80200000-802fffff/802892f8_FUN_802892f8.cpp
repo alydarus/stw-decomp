@@ -43,7 +43,7 @@ struct P {
     u16 x20, x22;
 };
 
-extern "C" void dec_first(char *, H *);
+extern "C" void fn_8019a768(char *, H *);
 
 extern "C" u8 FUN_802892f8(P *p, u8 flag, char *o, f32 dt) {
     PV *pos = &p->x10->x0->pos[p->x10->x6];
@@ -106,7 +106,7 @@ extern "C" u8 FUN_802892f8(P *p, u8 flag, char *o, f32 dt) {
         pos->w = r | (q << 16);
     } else if (p->x1d == 0) {
         pos->w = -1;
-        dec_first(o + 0xc, p->x10);
+        fn_8019a768(o + 0xc, p->x10);
         return 0;
     }
     return 1;

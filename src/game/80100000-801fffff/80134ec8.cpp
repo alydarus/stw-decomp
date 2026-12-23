@@ -22,7 +22,7 @@ struct O { char p[0x24]; C *x24; L *x28; Ai *x2c; char p30[0x50 - 0x30]; Tg *x50
 extern f32 sda_m7e38;
 extern char *sda_m7538;
 extern "C" {
-void fn_8012b900(Ai *, int);
+void Navigator_set_flag3c(Ai *, int);
 void fn_8001f190(void *, void *, void *, int, int, int);
 En *fn_80071450(char *, V4 *, int, f32);
 u8 fn_8012a358(Ai *);
@@ -40,7 +40,7 @@ extern "C" u8 fn_80134ec8(O *o) {
         if (c->x320 < 3.0625f && c->skeleton->x12c && inl(o)) {
             f32 dy = o->x50->x14.y - c->pos_y;
             if (dy > 0.5f && dy < 1.5f) {
-                fn_8012b900(o->x2c, 0);
+                Navigator_set_flag3c(o->x2c, 0);
                 fn_8001f190(o->x24->x24c, &o->x50->x14, o->x50, 0x48, 0, 0);
                 return 1;
             }
@@ -78,7 +78,7 @@ extern "C" u8 fn_80134ec8(O *o) {
                     }
                 }
                 q = *e->pos();
-                fn_8012b900(o->x2c, 0);
+                Navigator_set_flag3c(o->x2c, 0);
                 fn_8001f218(o->x24->x24c, &q, 0x61, 0);
                 return 1;
             }

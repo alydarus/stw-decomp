@@ -51,7 +51,7 @@ struct L3_80340628 : L2_8033aa88 { char padz[0x58 - 0x3c]; L3_80340628() {} virt
 struct V4 { float x, y, z, w; };
 struct Desc { V4 p; float a, b; bool f; };
 struct S { char p[0xc]; V4 pos; char q[0x38 - 0x1c]; float a, b; int f; };
-void fn_8028f6a0(void *, Desc *);
+extern "C" void fn_8028f6a0(void *, Desc *);
 extern "C" L3_80340628 *fn_80271c4c(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0x58, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

@@ -19,9 +19,9 @@ typedef struct Ch {
 } Ch;
 typedef struct Turn { int id; Ch *owner; char p8[0x18 - 8]; Ch *target; } Turn;
 
-extern double fn_802d1ea0(double y, double x);
+extern double atan2(double y, double x);
 extern f32 D_80360434[];
-f32 fn_80012ad0(f32 *v);
+f32 fabsf_ptr(f32 *v);
 
 static inline int round_f(f32 v)
 {
@@ -36,7 +36,7 @@ static inline f32 wrap(f32 v, f32 period)
 
 static inline f32 yaw_to(const Ch *from, const Ch *to)
 {
-    return (f32)fn_802d1ea0(to->x - from->x, to->z - from->z);
+    return (f32)atan2(to->x - from->x, to->z - from->z);
 }
 
 void fn_80029604(Turn *t, u8 side)
@@ -53,7 +53,7 @@ void fn_80029604(Turn *t, u8 side)
         yaw = t->owner->yaw;
         d = wrap(goal - t->owner->yaw, 6.2831855f);
         step = 4.0f * (t->owner->stats->turn_speed * D_80360434[1]);
-        if (fn_80012ad0(&d) > step) {
+        if (fabsf_ptr(&d) > step) {
             if (d > step) yaw += step;
             else if (d < step) yaw -= step;
         } else {

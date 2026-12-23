@@ -48,10 +48,10 @@ extern G D_803a871c;
 int fn_800495f0(A *, int);
 VO *fn_8005650c(A *);
 void fn_8015a31c(A *, u8);
-f64 fn_802d1ea0(f64, f64);
+f64 atan2(f64, f64);
 u8 fn_8001001c(O *, f32);
 void fn_80147f40(G *, f32);
-void fn(O *);
+void fn_800a3464(O *);
 }
 
 extern "C" void FUN_8000fe0c(O *o) {
@@ -99,7 +99,7 @@ extern "C" void FUN_8000fe0c(O *o) {
         }
     }
     if (has) {
-        r = fn_8001001c(o, (f32)fn_802d1ea0(d.x, d.z));
+        r = fn_8001001c(o, (f32)atan2(d.x, d.z));
     }
     if (o->x14 == 2 && o->x4->xc4 == 0) {
         if (r) {
@@ -107,5 +107,5 @@ extern "C" void FUN_8000fe0c(O *o) {
         }
         D_803a871c.xa9 = 1;
     }
-    fn(o);
+    fn_800a3464(o);
 }

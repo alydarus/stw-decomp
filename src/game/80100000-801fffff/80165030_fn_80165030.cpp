@@ -60,9 +60,9 @@ struct T80165030 {
 extern "C" {
 f64 sin(f64);
 f64 cos(f64);
-f64 FUN_802d1e60(f64 x);
+f64 acos(f64 x);
 f32 fabsf_ptr(f32 *x);
-u8 FUN_801e8180(V3 *a, V3 *b, f32 *out);
+u8 fn_801e8180(V3 *a, V3 *b, f32 *out);
 }
 static inline f32 sinf(f32 x) { return sin(x); }
 static inline f32 cosf(f32 x) { return cos(x); }
@@ -78,14 +78,14 @@ extern "C" void fn_80165030(T80165030 *t) {
     dir.y = 0.0f;
     dir.z = cosf(a);
     f32 c;
-    if (FUN_801e8180(&dir, &t->x54, &c)) {
+    if (fn_801e8180(&dir, &t->x54, &c)) {
         if (c >= -0.70710677f) t->x24 = 0;
         else t->x24 = 2;
     } else {
         if (c >= -0.70710677f) t->x24 = 2;
         else t->x24 = 0;
     }
-    f32 r = FUN_802d1e60(c);
+    f32 r = acos(c);
     t->x30 = (int)(fabsf_ptr(&r) / 0.7853982f) + 1;
     t->x30 = t->x30 < 1 ? 1 : (t->x30 > 8 ? 8 : t->x30);
 }

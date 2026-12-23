@@ -18,8 +18,8 @@ struct Owner {
     char p1b1[0x30c - 0x1b1];
     B8 state30c;
 };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Owner *owner; int id;
@@ -27,7 +27,7 @@ struct Activity {
     Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 static inline void loop(Owner *o, int id) {
-    if (o->anim_flags.b0) stop(&o->tm);
+    if (o->anim_flags.b0) fn_8007b3ec(&o->tm);
     o->anim_id = id;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;
@@ -36,7 +36,7 @@ static inline void loop(Owner *o, int id) {
     o->loop_start = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->loop_duration = e - o->loop_start; }
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 
 struct M1 : Activity { M1(Owner *o, int i) : Activity(o, i) {} virtual ~M1(); virtual void d1(); };

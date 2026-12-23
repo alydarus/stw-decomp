@@ -35,7 +35,7 @@ extern EntityManager D_8035b330;
 extern "C" {
 void FUN_801d0594(O_801d0418 *o, K_801d0418 *k);
 void fn_801d05b8(O_801d0418 *o, K_801d0418 *k);
-void fn_80066f40(EntityManager *m, int idx, void *arg);
+void EntityManager_trigger(EntityManager *m, int idx, void *arg);
 }
 
 extern "C" void fn_801d0418(O_801d0418 *o, K_801d0418 *k, u8 flag)
@@ -44,7 +44,7 @@ extern "C" void fn_801d0418(O_801d0418 *o, K_801d0418 *k, u8 flag)
         if (flag) {
             FUN_801d0594(o, k);
             if (!o->x90) {
-                fn_80066f40(&D_8035b330, o->x94, o);
+                EntityManager_trigger(&D_8035b330, o->x94, o);
                 o->x90 = 1;
             }
         } else {

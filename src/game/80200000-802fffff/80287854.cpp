@@ -47,7 +47,7 @@ void fn_800404ac(void *, f32);
 void fn_80040524(void *);
 void fn_80127128(char *);
 void fn_80134e9c(char *, Unit *, f32);
-f32 fn_80206100(int *);
+f32 Rng_float(int *);
 void fn_8028801c(S *);
 }
 static inline u8 paused() { return sda_m7068.b || sda_m7068.a; }
@@ -65,7 +65,7 @@ extern "C" void fn_80287854(S *s) {
     }
     for (s8 i = 0; i < s->owner->count; i++) {
         if (s->owner->member(i)->combat_mgr && s->owner->member(i) != s->target.unit) {
-            f32 t = 0.4f * fn_80206100(&sda_m6630) + 0.4f;
+            f32 t = 0.4f * Rng_float(&sda_m6630) + 0.4f;
             s->owner->member(i)->combat_mgr->hurry(s->owner, t);
         }
     }

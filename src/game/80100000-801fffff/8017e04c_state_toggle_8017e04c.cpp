@@ -14,7 +14,7 @@ struct Toggled {
 extern "C" {
 u8 fn_80066434(void);
 void fn_80066840(Toggled *);
-void fn_800668a0(Toggled *);
+void Entity_remove_from_update_list(Toggled *);
 }
 extern "C" void fn_8017e04c(Toggled *p) {
     if (fn_80066434() != 0) {
@@ -28,6 +28,6 @@ extern "C" void fn_8017e04c(Toggled *p) {
         p->a1 = 0;
         p->a2 = 1;
         if (p->x20 != 0) p->x20->v5();
-        fn_800668a0(p);
+        Entity_remove_from_update_list(p);
     }
 }

@@ -77,8 +77,8 @@ struct O { char p0[0x28]; C *x28; A *x2c; char p30[4]; Mover *x34; char p38[4]; 
 extern "C" u8 fn_8008a818(Col *, V4 *, V4 *, V4 *);
 extern "C" void fn_8008c880(Col *, V4 *, void *);
 extern "C" void fn_80127174(void *);
-extern "C" void fn_800a1eec(void *, u8, float);
-extern "C" void fn_800a1fc4(void *, u8, float);
+extern "C" void BlockPlace__7TacticsFUcf(void *, u8, float);
+extern "C" void OpenPlace__7TacticsFUcf(void *, u8, float);
 static inline u8 Sector(const V4 &d)
 {
     switch ((d.x >= 0.0f) | ((d.z >= 0.0f) << 1)) {
@@ -174,9 +174,9 @@ extern "C" void fn_80138b04(O *o)
             e->f65.a0 = 1;
             e->f65.a1 = 1;
             if (!e->Busy()) Retarget(e);
-            fn_800a1eec(o->x3c->x310, dir, h);
+            BlockPlace__7TacticsFUcf(o->x3c->x310, dir, h);
         } else {
-            fn_800a1fc4(o->x3c->x310, dir, h);
+            OpenPlace__7TacticsFUcf(o->x3c->x310, dir, h);
         }
     }
     o->x28->f128.a4 = 0;

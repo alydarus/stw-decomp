@@ -13,7 +13,7 @@ typedef struct { char p[0x20]; struct F8 f20; char p21[0x38 - 0x21]; int x38; ch
 extern char D_8035b330[];
 extern char D_802fbc98[];
 extern T *fn_8006a260(void *, char *, int);
-extern void fn_80066f40(void *, u16, O *);
+extern void EntityManager_trigger(void *, u16, O *);
 extern u8 fn_8014a238(O *);
 void fn_8014a0e0(O *o) {
     int k;
@@ -47,7 +47,7 @@ void fn_8014a0e0(O *o) {
                 t = fn_8006a260(D_8035b330, D_802fbc98 + 0x387, 1);
                 break;
             }
-            fn_80066f40(D_8035b330, t->h6, o);
+            EntityManager_trigger(D_8035b330, t->h6, o);
             o->x354 = k;
         }
     }

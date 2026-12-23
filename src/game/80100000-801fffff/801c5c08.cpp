@@ -70,8 +70,8 @@ extern char sda_m6630;          /* random numbers */
 extern float sda_m8000;
 void *fn_80291920(void *obstacles, Vec4 *position, int, Actor *, Vec3 *velocity, float);
 void fn_80204340(char *, int voice, Actor *);
-float fn_80206100(char *);      /* from 0 to 1 */
-double fn_802d1ea0(double, double);     /* atan2 */
+float Rng_float(char *);      /* from 0 to 1 */
+double atan2(double, double);     /* atan2 */
 }
 /* activities that keep other actors out of the way */
 struct Moving : Activity {
@@ -185,15 +185,15 @@ Thrown::Thrown(Actor *a, Actor *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSp
             a->f30c.b1 = 1;
             turn = 0.3926991f;
         }
-        angle = fn_802d1ea0(x, z);
+        angle = atan2(x, z);
     } else {
         float dx = a->position.x - a->lastPosition.x;
         float dz = a->position.z - a->lastPosition.z;
         if (dx * dx + dz * dz > 0.0f) {
-            angle = fn_802d1ea0(dx, dz);
+            angle = atan2(dx, dz);
         } else {
-            angle = fn_802d1ea0(x, z);
-            angle += 3.1415927f - 0.5f * (3.1415927f * fn_80206100(&sda_m6630));
+            angle = atan2(x, z);
+            angle += 3.1415927f - 0.5f * (3.1415927f * Rng_float(&sda_m6630));
         }
         a->f30c.b7 = 1;
     }

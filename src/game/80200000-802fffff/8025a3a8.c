@@ -24,7 +24,7 @@ typedef struct S {
 extern const f32 sda2_m31d8, sda2_m31c0, sda2_m31b4;
 extern char D_803c8678[];
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 void fn_801bdeac(char *, P *);
 static inline void setState(P *p, int s) {
     if (p->anim_flags.a) fn_8007b3ec(p->xe0);
@@ -36,7 +36,7 @@ static inline void setState(P *p, int s) {
     p->anim_time_prev = p->anim_time;
     p->anim_frame_end = p->anim_frame + 2;
     { f32 e = sda2_m31b4 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 void fn_8025a3a8(S *s) {
     P *p;
@@ -44,7 +44,7 @@ void fn_8025a3a8(S *s) {
         p = s->x4;
         p->anim_time = sda2_m31d8;
         p->anim_frame = 0;
-        fn_800abb38(p->xe0, p->xe0);
+        FUN_800abb38(p->xe0, p->xe0);
         return;
     }
     p = s->x4;
@@ -70,6 +70,6 @@ void fn_8025a3a8(S *s) {
     } else {
         p->anim_time = sda2_m31d8;
         p->anim_frame = 0;
-        fn_800abb38(p->xe0, p->xe0);
+        FUN_800abb38(p->xe0, p->xe0);
     }
 }

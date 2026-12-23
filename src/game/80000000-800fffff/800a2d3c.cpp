@@ -54,7 +54,7 @@ struct CombatManager {
 struct K { V10(0) V10(1) V10(2) V10(3) V(40) V(41) virtual void *get(); };
 extern "C" char D_8035b330[];
 extern "C" unsigned int D_8038ca98[];
-extern "C" K *fn_8006a218(char *, u32);
+extern "C" K *EntityManager_get_entity_mapped(char *, u32);
 extern "C" void fn_800e786c(CombatManager *, u16, int, int);
 extern "C" void fn_800a2d3c(CombatManager *o, Character *p) {
     Navigator *r;
@@ -69,7 +69,7 @@ extern "C" void fn_800a2d3c(CombatManager *o, Character *p) {
     if (r->b3c_4) {
         if (r->target_handle) {
             K *k;
-            k = fn_8006a218(D_8035b330, r->target_handle);
+            k = EntityManager_get_entity_mapped(D_8035b330, r->target_handle);
             x = k->get();
         } else {
             x = 0;

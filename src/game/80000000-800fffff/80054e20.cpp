@@ -29,10 +29,10 @@ extern int D_8038ca98[];
 extern char D_8035b330[];
 extern int sda13_m7538;
 extern double __frsqrte(double);
-double fn_802d1ea0(f32, f32);
+double atan2(f32, f32);
 double cos(double);
 double sin(double);
-Mgr *fn_8006a218(char *, int id);
+Mgr *EntityManager_get_entity_mapped(char *, int id);
 Ent *fn_8006ec58(Cell *, u32);
 void fn_80071c04(int, V3 *, Cell **, int, u8 *, f32);
 }
@@ -95,7 +95,7 @@ extern "C" Ent *fn_80054e20(Ent *ent, Ent *self, int mode, f32 ang)
     any = 0;
     if (mode == 1 || mode == 0) {
         V3 *p = self->v98();
-        a = Wrap(fn_802d1ea0(p->x - ent->pos.x, p->z - ent->pos.z));
+        a = Wrap(atan2(p->x - ent->pos.x, p->z - ent->pos.z));
         if (mode == 1) b = Wrap(1.5707964f + a);
         else if (mode == 0) b = Wrap(a - 1.5707964f);
     } else {
@@ -123,7 +123,7 @@ extern "C" Ent *fn_80054e20(Ent *ent, Ent *self, int mode, f32 ang)
                                 Q *q = e->x548->q;
                                 Ent *r;
                                 if ((q->x3c >> 3) & 1) {
-                                    if (q->x98) r = fn_8006a218(D_8035b330, q->x98)->vb0();
+                                    if (q->x98) r = EntityManager_get_entity_mapped(D_8035b330, q->x98)->vb0();
                                     else r = 0;
                                 } else {
                                     r = q->x2c;

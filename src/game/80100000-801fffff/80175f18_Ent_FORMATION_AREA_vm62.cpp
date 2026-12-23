@@ -37,8 +37,8 @@ struct Entity_8032D288 : Entity {    /* vtable 0x8032D288: waits until enough ot
     virtual int Wanted();
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" Entity *fn_8006a218(void *manager, u32 id);
+extern "C" Entity *EntityManager_get_entity_mapped(void *manager, u32 id);
 int Entity_8032D288::Wanted() {
-    if (counter) return fn_8006a218(D_8035b330, counter)->Count();
+    if (counter) return EntityManager_get_entity_mapped(D_8035b330, counter)->Count();
     return wanted;
 }

@@ -58,7 +58,7 @@ struct Cell { char p[0x110]; };
 struct Grid { Cell cell[0x28][0x28]; };
 extern "C" {
 void fn_8000ba74(PackedFile *, int);
-void fn_8000bbc8(PackedFile *);
+void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -98,7 +98,7 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
     file.Read(&n, 4);
     n = (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24);
     if (n == 0) {
-        fn_8000bbc8(&file);
+        Close__10PackedFileFv(&file);
         return;
     }
     n += 4;
@@ -116,5 +116,5 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
     }
     PathfinderSortPad_alloc(&sda_m7354, max, D_802ee728 + 0x19f);
     fn_80268d78(buf);
-    fn_8000bbc8(&file);
+    Close__10PackedFileFv(&file);
 }

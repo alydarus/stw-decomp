@@ -15,17 +15,17 @@ extern char D_8035b330[];
 extern Ent_MOCAP_ENTITY *sda13_m6040;
 extern "C" {
 u8 fn_80066434(Ent_MOCAP_ENTITY *);
-void fn_80066f40(void *, u32, Ent_MOCAP_ENTITY *);
+void EntityManager_trigger(void *, u32, Ent_MOCAP_ENTITY *);
 void fn_8015aa6c(void);
 void fn_80066840(Ent_MOCAP_ENTITY *);
-Class_v80316cf0 *fn_8006a218(void *, u32);
+Class_v80316cf0 *EntityManager_get_entity_mapped(void *, u32);
 void fn_8015a9b8(void);
 void fn_801aef80(void);
-void fn_800668a0(Ent_MOCAP_ENTITY *);
+void Entity_remove_from_update_list(Ent_MOCAP_ENTITY *);
 }
 extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
     if (fn_80066434(t)) {
-        if (t->trigger_target) fn_80066f40(D_8035b330, t->trigger_target, t);
+        if (t->trigger_target) EntityManager_trigger(D_8035b330, t->trigger_target, t);
         fn_8015aa6c();
         sda13_m6040 = t;
         t->b48.a0 = 1;
@@ -35,7 +35,7 @@ extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
         u32 i;
         for (i = 0; i < 4; i++) {
             if (t->arr[i]) {
-                Character *p = (Character *)fn_8006a218(D_8035b330, t->arr[i])->vf0b0();
+                Character *p = (Character *)EntityManager_get_entity_mapped(D_8035b330, t->arr[i])->vf0b0();
                 if (p) {
                     p->f24c.a1 = 1;
                     p->f24c.a4 = 1;
@@ -49,6 +49,6 @@ extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
         if (sda13_m6040 == t) sda13_m6040 = 0;
         t->b48.a0 = 0;
         t->b48.a1 = 0;
-        fn_800668a0(t);
+        Entity_remove_from_update_list(t);
     }
 }

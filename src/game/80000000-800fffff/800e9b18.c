@@ -15,8 +15,8 @@ extern char D_802f9f40[];
 extern u8 sda_m7cc0;
 extern void fn_800ec1a8(O *);
 extern void fn_80043c9c(E *, int);
-extern void fn_801471d8(void *, void *);
-extern void fn_800ebe44(O *);
+extern void Take__11CameraStateFP11ModeRequest(void *, void *);
+extern void Changed__9DebugMenuFv(O *);
 extern void fn_800e9c94(O *);
 extern void strcpy(char *, const char *);
 void fn_800e9b18(O *o) {
@@ -31,14 +31,14 @@ void fn_800e9b18(O *o) {
         if (D_804575a0[0] == 0) {
             if (!D_80358f58.x8->f234.a6) fn_80043c9c(D_80358f58.x8, 1);
         } else {
-            fn_801471d8(D_803a871c, D_803a871c + 0x50);
+            Take__11CameraStateFP11ModeRequest(D_803a871c, D_803a871c + 0x50);
         }
     }
     if (o->x130 && o->x7c4) {
         *o->x7c4 = sda_m7cc0;
         if (o->x76) {
             o->x76 = 0;
-            fn_800ebe44(o);
+            Changed__9DebugMenuFv(o);
         }
     }
     o->x7c4 = 0;

@@ -12,7 +12,7 @@ extern "C" void *fn_80163bd8(void *);
 extern "C" V4 fn_80163650(O *, V4 *, void *, int);
 extern "C" u8 fn_80166d04(O *, V4 *);
 extern "C" u8 fn_80163540(O *, void *, V4 *);
-extern "C" void fn_80164844(O *, V4 *);
+extern "C" void Update__8UnitWalkFPv(O *, V4 *);
 extern "C" void fn_80166b50(O *, V4 *);
 extern "C" void fn_80167280(O *, V4 *, void *);
 extern "C" void fn_801669c0(O *o, V4 *out);
@@ -22,7 +22,7 @@ void fn_801669c0(O *o, V4 *out) {
     o->x6d = 0;
     o->x6c = fn_80166d04(o, &p);
     o->x6e = !fn_80163540(o, fn_80163bd8(o->x1c->x58), &p);
-    if (!D_803a64dc.x68) fn_80164844(o, &p);
+    if (!D_803a64dc.x68) Update__8UnitWalkFPv(o, &p);
     fn_80166b50(o, &p);
     fn_80167280(o, &p, fn_80163bd8(o->x1c->x58));
     *out = fn_80163650(o, &p, fn_80163bd8(o->x1c->x58), 0);

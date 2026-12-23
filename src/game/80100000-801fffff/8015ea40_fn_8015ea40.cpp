@@ -133,7 +133,7 @@ struct Obj1c { char p0[0x1c]; };
 struct Opts { char p0[0x61]; u8 x61; };
 struct State { char p0[0xd0]; u32 xd0; };
 
-extern "C" int fn_80206120(int *, int);
+extern "C" int Rng_int(int *, int);
 extern "C" int sda_m6630;
 
 struct Node { void *item; int x4; Node *next; };
@@ -155,7 +155,7 @@ struct Table {
     Cell *cells;
     Cell &cell(int row, int col) { return cells[col + row * cols]; }
     void *pick(int row, int col) {
-        int r = fn_80206120(&sda_m6630, cell(row, col).count - 1);
+        int r = Rng_int(&sda_m6630, cell(row, col).count - 1);
         return cell(row, col).at(r);
     }
 };

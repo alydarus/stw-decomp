@@ -15,7 +15,7 @@ struct O;
 struct T_800430e8;
 extern "C" {
 void fn_800431b0(T_800430e8 *t);
-void fn(T_800430e8 *t);
+void fn_800433fc(T_800430e8 *t);
 void fn_8009fc08(void *p);
 void fn_80055648(T_800430e8 *t);
 void fn_8006d150(O *o, T_800430e8 *t);
@@ -68,7 +68,7 @@ void T_800430e8::f()
         x14 = p;
     }
     x236_40 = 0;
-    fn(this);
+    fn_800433fc(this);
     fn_8009fc08(x310);
     if (xc4 == 0) {
         fn_80055648(this);

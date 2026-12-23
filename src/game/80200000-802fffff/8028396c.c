@@ -31,9 +31,9 @@ extern char D_80455eec[], D_8038d9e0[], D_803a871c[], D_803d6c24[], D_803af484[]
 extern char *sda_m69c0;
 extern void *sda_m62a8;
 extern float sda2_m2ba8;
-extern void fn_8005ab0c(int *, M44 *, M44 *);
-extern void fn_8005ab3c(int *, int, M44 *, M44 *);
-extern void fn_8028bbcc(char *);
+extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
+extern void Stop__9ParticlesFv(char *);
 extern void fn_800e0794(char *, u8);
 extern void fn_802755d0(char *, int *);
 extern void fn_80222f54(char *, M44 *, int, int, float);
@@ -58,8 +58,8 @@ static inline void body(E *e, M44 *m) {
     T *t = e->x188->arr[e->x1ac];
     if (t->lo == 1) v = t->x3c;
     else v = 0x3c;
-    if (v == 0x3c) fn_8005ab0c(&e->x5f4, m, getm(e, D_80351b98[e->x5f4]));
-    else fn_8005ab3c(&e->x5f4, v, m, getm(e, D_80351b98[v]));
+    if (v == 0x3c) WeaponVolume_world_points_single(&e->x5f4, m, getm(e, D_80351b98[e->x5f4]));
+    else WeaponVolume_world_points(&e->x5f4, v, m, getm(e, D_80351b98[v]));
 }
 
 void fn_8028396c(O *o) {
@@ -67,7 +67,7 @@ void fn_8028396c(O *o) {
     switch (o->x4->x5f4) {
     case 0:
     case 0x19:
-        fn_8028bbcc(D_80455eec);
+        Stop__9ParticlesFv(D_80455eec);
         if ((s8)o->x48 != -1) {
             fn_800e0794(D_8038d9e0 + 0x14, o->x48);
             *(s8 *)&o->x48 = -1;

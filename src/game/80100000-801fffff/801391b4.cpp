@@ -4,13 +4,13 @@
 
 typedef unsigned char u8;
 typedef void (*F)();
-extern void f1(), f2(), f3(), f4(), f5();
+extern "C" void fn_8013e840(), fn_8013e820(), fn_8013e800(), fn_8013e7e0(), fn_8013e7c0();
 struct Tb { char p[0x18]; float x18; char q[0x98 - 0x1c]; };
 extern Tb D_803a314c[];
 struct R { char p[0x114]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
 struct W { char p[0xc4]; int xc4; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
-struct M { F x8, xc, x10, x14, x18; int x1c; M() { x8 = f1; xc = f2; x10 = f3; x14 = f4; x18 = f5; x1c = 8; } };
+struct M { F x8, xc, x10, x14, x18; int x1c; M() { x8 = fn_8013e840; xc = fn_8013e820; x10 = fn_8013e800; x14 = fn_8013e7e0; x18 = fn_8013e7c0; x1c = 8; } };
 struct B_8031ccf0 : A_8031cd00, M {
     int x20; int x24; R *x28; W *x2c; int x30, x34; short x38; u8 x3a; int x3c, x40;
     B_8031ccf0(R *a, W *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }

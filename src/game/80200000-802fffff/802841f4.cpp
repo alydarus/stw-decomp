@@ -14,7 +14,7 @@ struct O {
 struct T { unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4; unsigned short pad; O *o; char pad8[9]; s8 b11; char pad12[2]; f32 v14; };
 extern char D_803d6c24[];
 extern "C" {
-void stop(Tm *);
+void fn_8007b3ec(Tm *);
 void FUN_800abb38(Tm *, Tm *);
 void fn_80284404(T *);
 void fn_801edaac(void *, int);
@@ -24,7 +24,7 @@ void fn_80201488(void *, f32, void *);
 void fn_802013c4(void *);
 }
 static inline void playAt(O *o, int st, float t) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->animTime = t;
     o->animSpeed = 0.0f;

@@ -22,7 +22,7 @@ struct RT { char p0[0xc]; R *e[1]; };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_8003bccc(void *, LV *, f32);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void fn_8005fe0c(int, V4 *);
@@ -87,7 +87,7 @@ struct Der_8031191c : Base_80311958 {
     virtual ~Der_8031191c();
     Der_8031191c(Own *o, int k, int m, const V4 *v);
 };
-extern "C" void fn_8001e704(Der_8031191c *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Der_8031191c *, V4 *);
 Der_8031191c::Der_8031191c(Own *o, int k, int m, const V4 *v) : Base_80311958(o, 0x6a), x3c(0), x40(0), g0(0), x48(0) {
     f32 ang;
     o->q5 = 1;
@@ -111,7 +111,7 @@ Der_8031191c::Der_8031191c(Own *o, int k, int m, const V4 *v) : Base_80311958(o,
         dz = x14.z;
         dz -= o->x1c;
         dx = x14.x - o->x14;
-        ang = fn_802d1ea0(dx, dz);
+        ang = atan2(dx, dz);
     }
     {
         f32 x = x24.x;
@@ -127,5 +127,5 @@ Der_8031191c::Der_8031191c(Own *o, int k, int m, const V4 *v) : Base_80311958(o,
     o->r2 = 1;
     if (o->x50 != ang) o->x1c4 = 1;
     o->x50 = ang;
-    fn_8001e704(this, &x24);
+    SetMoveGoal__8ActivityFRC4Vec4(this, &x24);
 }

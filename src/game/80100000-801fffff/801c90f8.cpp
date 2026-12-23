@@ -209,7 +209,7 @@ struct P { char p[0x450]; char x450[0xf4]; Z *x544; };
 struct O { int x0; P *x4; char p8[0x10 - 8]; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *x2c; int x30; };
 extern char D_803c8678[];
 extern "C" void fn_801c87d0(O *);
-extern "C" void fn_801bda40(void *, P *, int, float, int);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, P *, int, float, int);
 extern "C" void fn_8008cbc8(void *, void *, int);
 extern "C" void fn_801c90f8(O *o) {
     X *x = o->x2c->v56();
@@ -221,7 +221,7 @@ extern "C" void fn_801c90f8(O *o) {
     o->x4->x544->v81(x);
     o->x2c = (Y *)x;
     if (o->x30 != 2) fn_801c87d0(o);
-    fn_801bda40(D_803c8678, o->x4, 0, 30.0f, o->x10);
+    Light__5BurnsFP9Charactersfi(D_803c8678, o->x4, 0, 30.0f, o->x10);
     fn_801c87d0(o);
     fn_8008cbc8(o->x4->x450, o->x2c->v36(), 0);
     o->x30 = 2;

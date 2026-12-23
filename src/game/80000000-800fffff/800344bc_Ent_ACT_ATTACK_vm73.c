@@ -22,12 +22,12 @@ extern G D_80358f58;
 extern char D_8035b330[];
 extern H *sda_m7708;
 extern char D_802dfbd0[];
-extern R *fn_8006a218(char *, int);
+extern R *EntityManager_get_entity_mapped(char *, int);
 extern void fn_8007bad8(char *, ...);
 extern void fn_8007bb7c(void);
 extern void fn_800e786c(C *, int, int, int);
 extern void fn_800e7890(C *, u32, int, int);
-extern void fn_800e7c18(C *, int, int);
+extern void f__10X_800e7c18Fii(C *, int, int);
 
 static inline E *alloc(Q *q) {
     s8 c = q->start;
@@ -61,7 +61,7 @@ void Ent_ACT_ATTACK_vm73(O *o) {
         o->x54 = D_80358f58.x8->x6;
     }
     if (!ch) return;
-    if (o->x58 == 4) o->x60 = fn_8006a218(D_8035b330, o->x54)->x30;
+    if (o->x58 == 4) o->x60 = EntityManager_get_entity_mapped(D_8035b330, o->x54)->x30;
     if (o->x20->xc4 == 0xe || o->x20->xc4 == 0xf || o->x20->xc4 == 0x4e || o->x20->xc4 == 0x37) {
         if (o->x58 == 1 && !o->x24) {
             o->x58 = 2;
@@ -109,7 +109,7 @@ void Ent_ACT_ATTACK_vm73(O *o) {
         p2->x84 = o->x54;
         p2->x80 = 0;
     }
-    fn_800e7c18(ch, o->x68, o->x6c);
+    f__10X_800e7c18Fii(ch, o->x68, o->x6c);
     if (o->x58 == 3) {
         P *p3 = ch->x104;
         p3->x74.b1 = 0;

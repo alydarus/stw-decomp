@@ -42,7 +42,7 @@ extern int sda13_m69c0;
 extern struct Actor *sda13_m7708;
 void fn_80046ad0(int);
 void fn_80053c74(int);
-void fn_8008ad54(void *, int);
+void SetActive__4PathFb(void *, int);
 void fn_800a0f10(int);
 void fn_800e309c(void *, void *);
 void fn_800e7584(int);
@@ -58,7 +58,7 @@ void fn_80206690(struct Obj *obj)
     fn_800e309c(D_8038F4F4, actor->v450);
     actor->v4fb = 0;
     actor->v4fa = 0;
-    fn_8008ad54(actor->v450, 0);
+    SetActive__4PathFb(actor->v450, 0);
     actor->v4c6.b4 = 0;
     actor->v4c6.b1 = 0;
     actor->v4c6.b2 = 1;

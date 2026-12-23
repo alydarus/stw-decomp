@@ -12,11 +12,11 @@ extern "C" char D_8038ca98[];
 extern "C" void fn_80045dd4(Unit *, int, int);
 extern "C" void fn_80045e0c(Unit *, int, int);
 extern "C" void fn_80048ac4(Unit *, int);
-extern "C" void fn_800666ac(O *);
-extern "C" Obj *fn_8006a218(void *, int);
+extern "C" void Entity_trigger_self(O *);
+extern "C" Obj *EntityManager_get_entity_mapped(void *, int);
 extern "C" int fn_800ab310(void *, int, int);
 extern "C" void fn_802289e0(O *o) {
-    Obj *obj = fn_8006a218(D_8035b330, o->x14);
+    Obj *obj = EntityManager_get_entity_mapped(D_8035b330, o->x14);
     if (!obj) return;
     Unit *u = obj->v42();
     if (!u) return;
@@ -27,5 +27,5 @@ extern "C" void fn_802289e0(O *o) {
     fn_80045dd4(u, old, now);
     fn_80048ac4(u, now);
     fn_80045e0c(u, old, now);
-    fn_800666ac(o);
+    Entity_trigger_self(o);
 }

@@ -69,18 +69,18 @@ extern char D_802efb18[];
 extern char D_8038b774[];
 extern "C" char D_80078a04[];
 extern "C" char fn_800789c8[];
-extern "C" char D_80078964[];
+extern "C" char __ct__5TableFv[];
 extern "C" char fn_800788cc[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" char *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" void fn_8000bbc8(F *);
+extern "C" void Close__10PackedFileFv(F *);
 extern "C" void __construct_array(void *, char *, char *, int, int);
 extern "C" void fn_80078854(void *, int, int);
-extern "C" void fn(char *, char *, int);
+extern "C" void fn_800a93c0(char *, char *, int);
 /* loads the pages of the font */
-static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) fn(D_8038b774, p->pages + i * 8, p->textureId); }
+static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) fn_800a93c0(D_8038b774, p->pages + i * 8, p->textureId); }
 extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) {
     u32 i;
     o->id = a;
@@ -97,7 +97,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     default: strcpy(o->ext, D_802efb18 + 0x1b0); break;
     }
     __construct_array(o->slots, D_80078a04, fn_800789c8, 8, 0x48);
-    __construct_array(o->records.s, D_80078964, fn_800788cc, 0x194, 0x48);
+    __construct_array(o->records.s, __ct__5TableFv, fn_800788cc, 0x194, 0x48);
     o->pages = 0;
     o->x7624 = 0;
     o->textureId = a;
@@ -111,7 +111,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     f.OpenRead(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);
     f.Read(o->widths, 0x200);
-    fn_8000bbc8(&f);
+    Close__10PackedFileFv(&f);
     fn_80078854(&o->pages, 0x39, 0);
     LoadPages(o);
     o->x30 = 0;

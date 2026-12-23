@@ -25,7 +25,7 @@ typedef struct O {
     float xe0;
     float xe4;
 } O;
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 extern void fn_801d5f7c(O *);
 extern void fn_801d60a0(O *);
 static inline int rnd(float x) {
@@ -66,8 +66,8 @@ void fn_801d5c54(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, float
     o->x98 = x98Value;
     o->xb0 = s;
     {
-        float l1 = fn_80012ad0(&o->x74.z);
-        if (fn_80012ad0(&o->x74.x) > l1) {
+        float l1 = fabsf_ptr(&o->x74.z);
+        if (fabsf_ptr(&o->x74.x) > l1) {
             o->xb8.x = o->x74.x;
             o->xb8.y = 0.0f;
             o->xb8.z = 0.0f;

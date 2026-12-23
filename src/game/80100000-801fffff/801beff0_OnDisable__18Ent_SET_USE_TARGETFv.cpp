@@ -24,7 +24,7 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on an
 };
 extern u32 D_804575a0[];
 extern "C" {
-void fn_800668a0(Entity *);    /* switches an entity off */
+void Entity_remove_from_update_list(Entity *);    /* switches an entity off */
 u8 fn_801bf380(Entity *);
 }
 struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
@@ -41,5 +41,5 @@ struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     }
 };
 void Ent_SET_USE_TARGET::OnDisable() {
-    if (IsIdle()) fn_800668a0(this);
+    if (IsIdle()) Entity_remove_from_update_list(this);
 }

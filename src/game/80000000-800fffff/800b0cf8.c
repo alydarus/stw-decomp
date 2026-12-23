@@ -37,8 +37,8 @@ static inline void stopanim(A *a) {
     FUN_800abb38(&a->xe0, &a->xe0);
 }
 typedef struct { float x, y, z; } V3;
-extern double fn_802d1ea0(double, double);
-extern float fn_80012ad0(float *);
+extern double atan2(double, double);
+extern float fabsf_ptr(float *);
 extern void fn_80040524(void *);
 extern u8 sda_m724a;
 void fn_800b0cf8(P *p, V3 *pos, int mode) {
@@ -54,10 +54,10 @@ void fn_800b0cf8(P *p, V3 *pos, int mode) {
         go = 1;
     } else {
         float d;
-        float t = fn_802d1ea0(pos->x - p->a->x14, pos->z - p->a->x1c);
+        float t = atan2(pos->x - p->a->x14, pos->z - p->a->x1c);
         ang = t;
         d = wrap(t -= p->a->ang, 6.2831855f);
-        if (fn_80012ad0(&d) < 1.5707964f) go = 1; else go = 0;
+        if (fabsf_ptr(&d) < 1.5707964f) go = 1; else go = 0;
     }
     if (go) n = wrap(ang, 6.2831855f);
     else n = wrap(3.1415927f + ang, 6.2831855f);

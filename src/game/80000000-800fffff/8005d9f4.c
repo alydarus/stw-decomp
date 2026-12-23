@@ -10,7 +10,7 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 typedef struct { char p[0x236]; struct F8 flags236; } Character;
 typedef struct { char p[4]; float y; char p8[0x14 - 8]; u8 neighbours[0xf]; u8 neighbour_count; float dist2[0xf]; } Node;
 typedef struct { Character **sorted; char p4[0xc]; unsigned count; char p14[0x4b4 - 0x14]; float max_dist2; char p4b8[0x4cc - 0x4b8]; Node *nodes; } ActiveCharacters;
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 extern void fn_8005db14(ActiveCharacters *, Character *, Character *, float *, Node *, Node *);
 void fn_8005d9f4(ActiveCharacters *o) {
     unsigned i;
@@ -29,7 +29,7 @@ void fn_8005d9f4(ActiveCharacters *o) {
             if (b < a) continue;
             if (!b->flags236.a2) continue;
             u = o->nodes[k].y - o->nodes[i].y;
-            if (fn_80012ad0(&u) > 1.5f) continue;
+            if (fabsf_ptr(&u) > 1.5f) continue;
             fn_8005db14(o, a, b, &t, &o->nodes[i], &o->nodes[k]);
         }
     }

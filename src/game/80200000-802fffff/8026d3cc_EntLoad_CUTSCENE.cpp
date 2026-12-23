@@ -40,7 +40,7 @@ struct T_8028cf80 { char pad0[0x48]; T_8028cf80(); };
 struct V { int a; bool b; int c, d; bool e; int f; V() { c = 0; d = 0; e = 1; } };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8028d0e0(T_8028cf80 *, V *, int, int);
+extern "C" void fn_8028d0e0(T_8028cf80 *, V *, int, int);
 struct Record {
     char p0[0x24];
     u32 x24;

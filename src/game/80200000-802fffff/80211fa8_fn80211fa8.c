@@ -11,11 +11,11 @@ typedef struct S80211fa8 {
     u8 x30;
 } S80211fa8;
 extern char D_80359ce0[];
-Pair_80211fa8 *fn_80062af0(char *p, s32 n);
+Pair_80211fa8 *Table_get_word(char *p, s32 n);
 void fn_80211fa8(S80211fa8 *p, s32 v) {
     Pair_80211fa8 *r;
     p->x10 = v;
-    r = fn_80062af0(D_80359ce0 + 0x18, 0x40);
+    r = Table_get_word(D_80359ce0 + 0x18, 0x40);
     p->x20.a = r->a;
     p->x20.b = r->b;
     p->x30 = 1;

@@ -11,9 +11,9 @@ struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 struct O { char p0[0x14]; int x14; u32 x18; };
 extern "C" char D_8035b330[];
 extern "C" u8 fn_80066434(O *);
-extern "C" Obj *fn_8006a218(void *, int);
+extern "C" Obj *EntityManager_get_entity_mapped(void *, int);
 extern "C" void fn_80235ba8(O *o) {
-    Obj *obj = fn_8006a218(D_8035b330, o->x14);
+    Obj *obj = EntityManager_get_entity_mapped(D_8035b330, o->x14);
     if (!obj) return;
     Unit *u = obj->v42();
     if (!u) return;

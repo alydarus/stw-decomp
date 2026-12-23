@@ -6,10 +6,10 @@ typedef struct NamedWord {
     WString name;
     s32 x4;
 } NamedWord;
-void fn_80007f3c(WString *);
+void __ct__7WStringFv(WString *);
 
 NamedWord *fn_80111e88(NamedWord *e) {
-    fn_80007f3c(&e->name);
+    __ct__7WStringFv(&e->name);
     e->x4 = 0;
     return e;
 }

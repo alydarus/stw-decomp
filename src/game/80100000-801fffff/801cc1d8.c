@@ -16,7 +16,7 @@ extern char D_8032fec4[];
 extern char D_803d5988[];
 extern void fn_801f7164(void *);
 extern void fn_801f7194(void *);
-extern void fn_80022bbc(void *, int);
+extern void __dt__8ActivityFv(void *, int);
 
 Charge *fn_801cc1d8(Charge *charge) {
     if (charge != NULL) {
@@ -34,7 +34,7 @@ Charge *fn_801cc1d8(Charge *charge) {
         case 3:
             break;
         }
-        fn_80022bbc(charge, 0);
+        __dt__8ActivityFv(charge, 0);
     }
     return charge;
 }

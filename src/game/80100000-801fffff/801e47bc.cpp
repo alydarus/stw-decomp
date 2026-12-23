@@ -39,7 +39,7 @@ extern char D_80448bc0[];
 struct Text { char formats[0x172]; char diagnostic[93]; };
 extern Text D_80302cc0;   /* this unit's string table; the message text is at +0x172 */
 extern int sda_m6630;
-f32 fn_80206100(int *);
+f32 Rng_float(int *);
 void fn_8001f7ec(void *);
 void fn_8001f5ec(void *, Other *);
 void fn_802556a0(void *, int);
@@ -97,7 +97,7 @@ extern "C" void fn_801e47bc(T *t) {
     if (!busy(t->manager->owner)) return;
     if (!D_803cc540.flags.b0) return;
     if (t->target->flags234.b0) return;
-    if (!t->remaining && fn_80206100(&sda_m6630) < 0.5f && t->player->v.hp < 0.75f * t->player->v.maxHp()) {
+    if (!t->remaining && Rng_float(&sda_m6630) < 0.5f && t->player->v.hp < 0.75f * t->player->v.maxHp()) {
         t->lastActionTime = D_80360434[0];
         fn_8001f7ec(t->player->activity);
         fn_802556a0(D_80448bc0, 1);

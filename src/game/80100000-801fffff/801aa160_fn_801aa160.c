@@ -10,14 +10,14 @@ typedef struct {
     void *sample;
 } S801aa160;
 
-extern void *fn_801aaea8(void *, s16);
+extern void *__dt__7SamplesFv(void *, s16);
 extern void *fn_801ab0d4(void *, s16);
 extern void __destroy_new_array(void *, void *(*)(void *, s16));
 extern void fn_80268d78(void *);
 
 void fn_801aa160(S801aa160 *o) {
     if (o->clip) {
-        __destroy_new_array(o->clip, fn_801aaea8);
+        __destroy_new_array(o->clip, __dt__7SamplesFv);
         o->clip = 0;
     }
     if (o->index) {

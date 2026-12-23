@@ -9,14 +9,14 @@ typedef struct { char p[0x104]; X *x104; } R;
 typedef struct { char p[0x548]; R *x548; } Q;
 typedef struct { char p[0x20]; Q *x20; char p24[0x6c - 0x24]; void *x6c; char p70[8]; int x78; } O;
 extern "C" char D_8035b330[];
-extern "C" Obj *fn_8006a218(void *, void *);
+extern "C" Obj *EntityManager_get_entity_mapped(void *, void *);
 extern "C" void near2_801d878c(O *, void *);
 extern "C" void fn_801d87f4(O *, R *);
 extern "C" void fn_801d8854(O *, void *);
 static inline void *get(X *x) {
     if (x->f3c.e) {
         if (x->x98) {
-            Obj *b = fn_8006a218(D_8035b330, x->x98);
+            Obj *b = EntityManager_get_entity_mapped(D_8035b330, x->x98);
             return b->v42();
         }
         return 0;

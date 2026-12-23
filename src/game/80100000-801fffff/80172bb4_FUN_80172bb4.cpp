@@ -10,10 +10,10 @@ struct Entity_8032BE8C {    /* vtable 0x8032BE8C */
     u8 x60, x61;
     void Stop();
 };
-extern "C" void fn_800668a0(Entity_8032BE8C *);    /* takes the entity out of the list of active ones */
+extern "C" void Entity_remove_from_update_list(Entity_8032BE8C *);    /* takes the entity out of the list of active ones */
 void Entity_8032BE8C::Stop() {
     x58 = 0;
     x61 = 0;
     x60 = 1;
-    fn_800668a0(this);
+    Entity_remove_from_update_list(this);
 }

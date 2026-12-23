@@ -15,11 +15,11 @@ extern u32 sda13_m6ee8;
 extern char D_8033E328[];
 
 extern char D_80323BE8[];
-s32 fn_8002ea68(s32, s32, s32);
-s32 fn_8014904c(s32);
+s32 __ct__10D_803145bcFii(s32, s32, s32);
+s32 __ct__10D_8014904cFv(s32);
 s32 fn_80149234(s32);
 s32 fn_8014c6bc(s32);
-s32 fn_8014e704(s32);
+s32 __ct__11D2_80323a9cFv(s32);
 s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 s32 fn_8026d004(S8026d004 *arg0, S8026d004b **arg1) {
@@ -33,7 +33,7 @@ s32 fn_8026d004(S8026d004 *arg0, S8026d004b **arg1) {
     if ((u32) sda13_m6ee8 == 0U) {
      var_r0 = fn_80268b30(0x358, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
      if (var_r0 != 0) {
-     var_r0 = fn_8014904c(var_r0);
+     var_r0 = __ct__10D_8014904cFv(var_r0);
         }
      sda13_m6ee8 = (u32) var_r0;
      fn_80149234(var_r0);
@@ -41,13 +41,13 @@ s32 fn_8026d004(S8026d004 *arg0, S8026d004b **arg1) {
     if ((u32) temp_r31->x3c != 0U) {
      var_r0_2 = fn_80268b30(0x3EC, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
      if (var_r0_2 != 0) {
-     var_r0_2 = fn_8014e704(var_r0_2);
+     var_r0_2 = __ct__11D2_80323a9cFv(var_r0_2);
         }
      var_r29 = var_r0_2;
     } else if ((u32) temp_r31->x40 != 0U) {
      var_r29 = fn_80268b30(0x6C, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
      if (var_r29 != 0) {
-     fn_8002ea68(var_r29, 0x3A, 0);
+     __ct__10D_803145bcFii(var_r29, 0x3A, 0);
             M2C_FIELD(var_r29, s32 *, 0) = ((s32)D_80323BE8);
             M2C_FIELD(var_r29, s8 *, 0x69) = 0;
         }

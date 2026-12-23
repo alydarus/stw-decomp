@@ -11,8 +11,8 @@ typedef struct { char p[0x44]; int x44; char p48[0x15c - 0x48]; float x15c; floa
 typedef struct { char p[0x20]; W *x20; char p24[0x5c - 0x24]; S5c *x5c; char p60[0x74 - 0x60]; W *x74; char p78[0x8c - 0x78]; float *x8c; } O;
 extern "C" {
 extern float sda_m7fa0;
-extern double fn_802d1ea0(double, double);
-extern float fn_80012ad0(float *);
+extern double atan2(double, double);
+extern float fabsf_ptr(float *);
 extern void fn_80191868(S5c *);
 extern void fn_8019188c(S5c *);
 extern void fn_801918b0(S5c *);
@@ -85,17 +85,17 @@ extern "C" void fn_800389f8(O *o) {
         dz = q->z - t->z;
     }
     {
-        float yaw = (float)fn_802d1ea0(dx, dz) - o->x5c->x15c;
+        float yaw = (float)atan2(dx, dz) - o->x5c->x15c;
         a = WRAP(yaw);
     }
     {
-        float pit = (1.5707964f - (float)fn_802d1ea0(My_sqrtf(dx * dx + k0 + dz * dz), dy)) - o->x5c->x160;
+        float pit = (1.5707964f - (float)atan2(My_sqrtf(dx * dx + k0 + dz * dz), dy)) - o->x5c->x160;
         p = WRAP(pit);
     }
-    if (fn_80012ad0(&a) > 0.017453292f) {
+    if (fabsf_ptr(&a) > 0.017453292f) {
         if (a < 0.0f) fn_80191868(o->x5c);
         else fn_8019188c(o->x5c);
-    } else if (fn_80012ad0(&p) > 0.017453292f) {
+    } else if (fabsf_ptr(&p) > 0.017453292f) {
         if (p > 0.0f) fn_801918e4(o->x5c);
         else fn_801918b0(o->x5c);
     } else if (fn_80191a50(o->x5c)) {

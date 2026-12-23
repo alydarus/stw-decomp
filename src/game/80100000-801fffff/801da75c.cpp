@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 #include "match/G3/act.h"
 extern u32 D_803cc944[];
-extern "C" void fn_8001e704(void *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(void *, V4 *);
 struct D : Activity {
     u32 x10; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
     virtual void d0();
@@ -35,7 +35,7 @@ void D::f() {
         v.x = owner->v.x; v.y = owner->v.y; v.z = owner->v.z; v.w = owner->v.w;
         v.y = *(float *)((char *)owner + 0x224);
         v.y += 0.1f;
-        fn_8001e704(this, &v);
+        SetMoveGoal__8ActivityFRC4Vec4(this, &v);
     }
     if (x24 == 0) {
         owner->f234.b0 = 0;

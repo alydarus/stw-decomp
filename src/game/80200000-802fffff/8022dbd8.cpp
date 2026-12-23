@@ -13,7 +13,7 @@ struct X {
 struct O { char p0[0x44]; int x44; char p48[4]; int x4c; char p50[0xc]; int x5c; X *x60[20]; float xb0[20]; };
 extern char D_803c8678[];
 extern "C" {
-void fn_801bda40(void *, X *, float, int, int);
+void Light__5BurnsFP9Charactersfi(void *, X *, float, int, int);
 void fn_801be180(void *, X *, float, int, int);
 void fn_800468e0(X *, int, int, int);
 void fn_801bde3c(void *, X *);
@@ -21,7 +21,7 @@ void fn_800404ac(X *);
 void fn_8004b000(X *, int);
 void fn_8015e46c(X *, int, int);
 void fn_80021b9c(B *);
-void fn_80020f54(B *, X *, int);
+void Activities_StartDeathStanding_v1(B *, X *, int);
 }
 static inline void setb(B *b) {
     b[0].b6 = 1;
@@ -49,7 +49,7 @@ extern "C" void fn_8022dbd8(O *o, X *k) {
     o->x60[idx] = k;
     o->xb0[idx] = 0.0f;
     o->x5c++;
-    if (o->x4c == 1) fn_801bda40(D_803c8678, o->x60[idx], 6.0f, 0, 0);
+    if (o->x4c == 1) Light__5BurnsFP9Charactersfi(D_803c8678, o->x60[idx], 6.0f, 0, 0);
     if (o->x4c == 2) fn_801be180(D_803c8678, o->x60[idx], 6.0f, 0, 0);
     x = o->x60[idx];
     switch (o->x4c) {
@@ -73,7 +73,7 @@ extern "C" void fn_8022dbd8(O *o, X *k) {
             b = &x->activity_flags;
             setb(b);
             if (x->flags234.b7) fn_80021b9c(b);
-            else fn_80020f54(b, x, 0);
+            else Activities_StartDeathStanding_v1(b, x, 0);
         }
     }
     if (o->x60[idx]->flags233.b6) {

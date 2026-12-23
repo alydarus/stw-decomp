@@ -24,7 +24,7 @@ typedef struct {
     V3 x60; char p6c[4]; V4 x70; float x80;
 } S;
 extern u8 fn_800362b0(S *);
-extern void fn_800666ac(S *);
+extern void Entity_trigger_self(S *);
 extern void fn_800440ec(E *, int, int);
 extern u8 fn_8022f76c(Q *);
 extern void fn_8001e9c0(S24 *, int, int);
@@ -40,7 +40,7 @@ static inline void fin(S *s) {
     s->b1c_40 = 0;
     e = s->x20;
     if (s->x50 != 0) e->b239_10 = 1;
-    fn_800666ac(s);
+    Entity_trigger_self(s);
     if (s->b1c_40) return;
     if (e->x53c != s) return;
     fn_800440ec(e, e->x554, 1);

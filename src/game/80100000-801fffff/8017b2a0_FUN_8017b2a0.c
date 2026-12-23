@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char D_8035B330[];
 typedef struct Obj28 { u8 x0[0x24]; s32 x24; s32 x28; } Obj28;
-s32 fn_8006a218(char *, s32);
+s32 EntityManager_get_entity_mapped(char *, s32);
 void fn_8017b2a0(Obj28 *o) {
-    o->x28 = fn_8006a218(D_8035B330, o->x24);
+    o->x28 = EntityManager_get_entity_mapped(D_8035B330, o->x24);
 }

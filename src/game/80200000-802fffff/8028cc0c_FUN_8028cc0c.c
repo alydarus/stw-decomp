@@ -26,21 +26,21 @@ typedef struct Entity_8033FC90 {
 extern char *sda13_m7504;
 extern char D_8035B330[];
 void Entity_set_enabled(void *, int);
-void fn_800668a0(Entity_8033FC90 *);
-void *fn_8006a218(void *, u32);
-void fn_800cdef4(void *, u32, int);
+void Entity_remove_from_update_list(Entity_8033FC90 *);
+void *EntityManager_get_entity_mapped(void *, u32);
+void Remove__8MessagesFPCci(void *, u32, int);
 
 void fn_8028cc0c(Entity_8033FC90 *e) {
-    fn_800668a0(e);
-    if (e->x28 != 0) fn_800cdef4(sda13_m7504 + 0x1AC8, e->x28, 3);
-    if (e->targets[0] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[0]), 0);
-    if (e->targets[1] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[1]), 0);
-    if (e->targets[2] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[2]), 0);
-    if (e->targets[3] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[3]), 0);
-    if (e->targets[4] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[4]), 0);
-    if (e->targets[5] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[5]), 0);
-    if (e->targets[6] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[6]), 0);
-    if (e->targets[7] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[7]), 0);
-    if (e->targets[8] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[8]), 0);
-    if (e->targets[9] != 0) Entity_set_enabled(fn_8006a218(D_8035B330, e->targets[9]), 0);
+    Entity_remove_from_update_list(e);
+    if (e->x28 != 0) Remove__8MessagesFPCci(sda13_m7504 + 0x1AC8, e->x28, 3);
+    if (e->targets[0] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[0]), 0);
+    if (e->targets[1] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[1]), 0);
+    if (e->targets[2] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[2]), 0);
+    if (e->targets[3] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[3]), 0);
+    if (e->targets[4] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[4]), 0);
+    if (e->targets[5] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[5]), 0);
+    if (e->targets[6] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[6]), 0);
+    if (e->targets[7] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[7]), 0);
+    if (e->targets[8] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[8]), 0);
+    if (e->targets[9] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[9]), 0);
 }

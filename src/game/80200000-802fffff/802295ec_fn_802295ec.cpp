@@ -31,7 +31,7 @@ extern "C" {
 extern int sda_m64c0;
 extern s32 sda_m7c4c;
 extern s32 sda_m7c48;
-void FUN_80229b48(Ent_8033a7a4 *o, s32 *mode);
+void fn_80229b48(Ent_8033a7a4 *o, s32 *mode);
 void Entity_remove_from_update_list(Ent_8033a7a4 *o);
 }
 
@@ -43,11 +43,11 @@ extern "C" void fn_802295ec(Ent_8033a7a4 *o)
     o->x94 = -1;
     switch (o->xb0) {
     case 2:
-        FUN_80229b48(o, &sda_m7c4c);
+        fn_80229b48(o, &sda_m7c4c);
         o->x34 = 1;
         break;
     default:
-        FUN_80229b48(o, &sda_m7c48);
+        fn_80229b48(o, &sda_m7c48);
         o->x34 = 0;
         break;
     }

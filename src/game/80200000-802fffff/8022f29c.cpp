@@ -37,8 +37,8 @@ struct AmbientSound {
 
 extern "C" {
 extern char D_8035b330[];
-Voice *fn_8006a218(void *mixer, int id);
-void fn_80066f40(void *mixer, int id, AmbientSound *s);
+Voice *EntityManager_get_entity_mapped(void *mixer, int id);
+void EntityManager_trigger(void *mixer, int id, AmbientSound *s);
 void fn_8022f3c0(AmbientSound *s);
 }
 
@@ -51,14 +51,14 @@ extern "C" void fn_8022f29c(AmbientSound *s, u32 dt, Player *p)
 
     if (dt < s->timeLeft) {
         s->timeLeft -= dt;
-        if (!fn_8006a218(D_8035b330, s->loopId)->busy())
-            fn_80066f40(D_8035b330, s->loopId, s);
+        if (!EntityManager_get_entity_mapped(D_8035b330, s->loopId)->busy())
+            EntityManager_trigger(D_8035b330, s->loopId, s);
     } else {
         fn_8022f3c0(s);
     }
     for (i = 0; i < s->cueCount; i++) {
         if (s->length - s->timeLeft >= s->cueTimes[i]) {
-            fn_80066f40(D_8035b330, s->cueIds[i], s);
+            EntityManager_trigger(D_8035b330, s->cueIds[i], s);
             s->cueTimes[i] += s->length;
         }
     }

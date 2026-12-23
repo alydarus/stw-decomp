@@ -12,7 +12,7 @@ typedef struct { char p[0x1f6c]; void *impact; } EffectTable;
 extern char sda_m6630;
 extern const C3 sda2_m54d0;
 extern const float sda2_m5330;
-extern float fn_80206100(void *);
+extern float Rng_float(void *);
 extern X *fn_8019d1c0(X *, C3 *, const float *, int, V4 *, float, float, float);
 extern void fn_8019d66c(void *, int, X *);
 void fn_80196c1c(EffectTable *o, int a, float f1, float f2) {
@@ -22,9 +22,9 @@ void fn_80196c1c(EffectTable *o, int a, float f1, float f2) {
         V4 v;
         X b;
         C3 d;
-        x = 1.0f + fn_80206100(&sda_m6630);
-        y = 1.0f + fn_80206100(&sda_m6630);
-        z = 1.0f + fn_80206100(&sda_m6630);
+        x = 1.0f + Rng_float(&sda_m6630);
+        y = 1.0f + Rng_float(&sda_m6630);
+        z = 1.0f + Rng_float(&sda_m6630);
         v.x = z;
         v.y = y;
         v.z = x;

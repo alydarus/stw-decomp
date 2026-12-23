@@ -8,9 +8,9 @@ typedef struct Item_8027a0fc {
 } Item_8027a0fc;
 extern s32 sda13_m6a54;
 M2C_UNK fn_80193e28(s32, s32 *);
-u8 fn_80194268(s32, s32);
+u8 neg_minus_one(s32, s32);
 void fn_8027a0fc(Item_8027a0fc *item) {
-    if (fn_80194268(sda13_m6a54, item->handle) != 0) {
+    if (neg_minus_one(sda13_m6a54, item->handle) != 0) {
         fn_80193e28(sda13_m6a54, &item->handle);
     }
     item->x8 = 0;

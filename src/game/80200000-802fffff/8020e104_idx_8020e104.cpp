@@ -57,11 +57,11 @@ struct Display {
 
 extern "C" {
 void idx_8020c7f8(Entry *, int);
-Entry *FUN_8020d9e8(Entry *, s16);
+Entry *__dt__13Grid_8020d9e8Fv(Entry *, s16);
 
 Display *idx_8020e104(Display *self)
 {
-    __construct_array(self->entries, (void *)idx_8020c7f8, (void *)FUN_8020d9e8, sizeof(Entry), 5);
+    __construct_array(self->entries, (void *)idx_8020c7f8, (void *)__dt__13Grid_8020d9e8Fv, sizeof(Entry), 5);
     self->first.init();
     self->second.init();
     return self;

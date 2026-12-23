@@ -11,8 +11,8 @@ typedef struct { char p0[0xc0]; void *xc0; char pc4[0x30c - 0xc4]; BA x30c; char
 typedef struct { char p0[4]; P *x4; char p8[0x18]; A *x20; char p24[0x14]; u8 x38; } T;
 extern int D_80351b98[];
 extern M44 D_803a89d0;
-extern u8 fn_801ee234(void *);
-extern void fn_8005ab3c(void *, int, M44 *, M44 *);
+extern u8 Rage_is_active(void *);
+extern void WeaponVolume_world_points(void *, int, M44 *, M44 *);
 extern u8 fn_80047eac(A *, M44 *, void *, P *);
 extern void *fn_80155e18(void);
 extern void arr_8014b008(void *, u8, int);
@@ -48,7 +48,7 @@ void fn_8014fe38(T *t) {
     s8 i;
     int *d;
     ok = head(o, 0);
-    if (o->xc0 && fn_801ee234(o->xc0)) ok = 1;
+    if (o->xc0 && Rage_is_active(o->xc0)) ok = 1;
     s = t->x4->basis_zz;
     if (t->x20->x30c.b1) s *= 0.75f;
     if (!ok) return;
@@ -57,10 +57,10 @@ void fn_8014fe38(T *t) {
         M44 m;
         char tmp[4];
         int k;
-        { int j = i; fn_8005ab3c(t->x4->weapon_kind, j, &m, bone(t->x4, d[j])); }
+        { int j = i; WeaponVolume_world_points(t->x4->weapon_kind, j, &m, bone(t->x4, d[j])); }
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
         if (fn_80047eac(t->x20, &m, tmp, t->x4)) {
-            if (t->x20->xc0 && fn_801ee234(t->x20->xc0)) {
+            if (t->x20->xc0 && Rage_is_active(t->x20->xc0)) {
                 arr_8014b008(fn_80155e18(), t->x38, 200);
                 return;
             }
@@ -74,10 +74,10 @@ void fn_8014fe38(T *t) {
         M44 m;
         char tmp[4];
         int k;
-        { int j = i; fn_8005ab3c(t->x4->weapon_kind, j, &m, bone(t->x4, d[j])); }
+        { int j = i; WeaponVolume_world_points(t->x4->weapon_kind, j, &m, bone(t->x4, d[j])); }
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
         if (fn_80047eac(t->x20, &m, tmp, t->x4)) {
-            if (t->x20->xc0 && fn_801ee234(t->x20->xc0)) {
+            if (t->x20->xc0 && Rage_is_active(t->x20->xc0)) {
                 arr_8014b008(fn_80155e18(), t->x38, 200);
                 return;
             }

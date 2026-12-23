@@ -18,7 +18,7 @@ struct BattleStats {    /* one for each of the 85 character types */
 };
 extern "C" BattleStats D_803C2E54[85];
 extern "C" int sda13_m6630;    /* random generator */
-extern "C" f32 fn_80206100(int *);    /* Rng_float */
+extern "C" f32 Rng_float(int *);    /* Rng_float */
 struct Character {
     char p0[0xc4];
     int type;
@@ -39,7 +39,7 @@ inline void Tactics::SetType(u16 newType) {
     stats = &D_803C2E54[newType];
     type = newType;
     agression_dist = stats->min_agression_dist;
-    if (stats->agression_dist_range) agression_dist += stats->agression_dist_range * fn_80206100(&sda13_m6630);
+    if (stats->agression_dist_range) agression_dist += stats->agression_dist_range * Rng_float(&sda13_m6630);
     attack_interval = stats->attack_interval_time;
     attack_selection_frames = stats->attack_selection_num_frames;
 }

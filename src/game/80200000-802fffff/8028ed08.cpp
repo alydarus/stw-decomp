@@ -30,7 +30,7 @@ void fn_800d1348(void *, int);
 void fn_8015f5c0(S30 *);
 void EntityManager_restore_state(void *, int);
 void FUN_80045c2c(void *, void *);
-void fn_800666ac(T *);
+void Entity_trigger_self(T *);
 }
 extern "C" void fn_8028ed08(T *t) {
     fn_8015f5c0(&t->s30);
@@ -61,7 +61,7 @@ extern "C" void fn_8028ed08(T *t) {
         D_8038f4f4.c = b < 5 ? 5 : b;
         D_8038f4f4.b = c < 5 ? 5 : c;
     }
-    fn_800666ac(t);
+    Entity_trigger_self(t);
     if (D_803a64dc.b10a) t->v4(0);
 }
 

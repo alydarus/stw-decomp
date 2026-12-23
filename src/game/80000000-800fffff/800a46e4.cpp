@@ -67,11 +67,11 @@ extern u32 D_802f56c0[];
 extern GL D_803a871c;
 extern u8 sda_m72aa;
 extern s8 sda_m72a9;
-extern "C" float fn_80206100(R *);
+extern "C" float Rng_float(R *);
 extern "C" double cos(double);
 static inline float fsw(float a) { return cos(a); }
 extern "C" double sin(double);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" void fn_8000f84c(void *, E *, V4 *);
 extern "C" void fn_801b8a50(void *, V4 *, E *, V3 *, u8, void *);
 extern "C" void fn_801b86f8(void *, V4 *, E *, void *, u32, u8, void *);
@@ -137,7 +137,7 @@ static inline M *getm(E *e) {
 }
 static inline M * getm__w1(E *e) { return getm(e); }
 
-static inline float yaw(V4 *d) { return (float)fn_802d1ea0(d->x, d->z); }
+static inline float yaw(V4 *d) { return (float)atan2(d->x, d->z); }
 static inline u8 moving(E *e) {
     u8 r = 0;
     if (e->xbc && e->xbc->x8 != sda2_m6b80) r = 1;
@@ -200,7 +200,7 @@ static inline void fire(O *o) {
     V4 q;
     ang = o->x28;
     base = 4.0f;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->x18 != 0) base += Rng_float(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;
@@ -227,7 +227,7 @@ static inline void fire_w(O *o) {
     V4 q;
     ang = o->x28;
     base = 4.0f;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->x18 != 0) base += Rng_float(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;

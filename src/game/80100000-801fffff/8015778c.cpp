@@ -72,7 +72,7 @@ extern "C" float D_803a9290[];
 extern "C" u32 D_803a9240[];
 extern "C" V4 D_803a90bc[];
 extern "C" T *D_803a910c[];
-extern "C" int fn_80206120(R *, int);
+extern "C" int Rng_int(R *, int);
 extern "C" u8 fn_8015b128(u32);
 extern "C" u8 fn_8015b440(u32);
 extern "C" void fn_8015b354(u32);
@@ -91,7 +91,7 @@ extern "C" void fn_8015778c(T *t, V4 *__restrict pos)
         if (d.len2() < x->x24) {
             SD *sd = &sda_m6e10;
             int x0 = getx0(x);
-            int r = fn_80206120(&sda_m6630, ((u8 *)&sd->x4[x0 * sd->x2])[8] - 1);
+            int r = Rng_int(&sda_m6630, ((u8 *)&sd->x4[x0 * sd->x2])[8] - 1);
             Node *p = sd->x4[x0 * sd->x2].head;
             int i = 0;
             while (p) {

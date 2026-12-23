@@ -9,6 +9,6 @@ struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct
 struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct M { void clear(); ~M(); char d[8]; };
-extern void fn(void *, int);
+extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b440 : P { M m; virtual void a(); virtual ~Dd_8031b440(); };
-Dd_8031b440::~Dd_8031b440() { fn(q, 1); m.clear(); }
+Dd_8031b440::~Dd_8031b440() { __dt__8SkeletonFv(q, 1); m.clear(); }

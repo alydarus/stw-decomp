@@ -18,8 +18,8 @@ extern u8 fn_801ede04(int);
 extern void *fn_800543cc(E *, void *, int, int, int, float);
 extern void fn_8001fb64(F8 *, void *);
 extern int fn_8015b00c(E *);
-extern void fn_8015c1b0(void *, int);
-extern void fn_8015c2d8(void *, int);
+extern void StartCentre__13WeaponReverbsFi(void *, int);
+extern void StartRadius__13WeaponReverbsFi(void *, int);
 extern void fn_80204340(char *, int, E *);
 extern void fn_8001faf4(F8 *, float);
 extern void fn_8001fa84(F8 *, float);
@@ -66,7 +66,7 @@ u8 fn_8002ba30(S *s) {
                         t->f24d.a3 = 1;
                     }
                     fn_8001fb64(&s->x20->f24c, h);
-                                        if ((m = sda_m6d84) != 0) fn_8015c1b0(m, fn_8015b00c(s->x20));
+                                        if ((m = sda_m6d84) != 0) StartCentre__13WeaponReverbsFi(m, fn_8015b00c(s->x20));
                     switch (fn_8015b00c(s->x20)) {
                     case 1:
                         fn_80204340(D_803af484, 0x1e, s->x20);
@@ -91,7 +91,7 @@ u8 fn_8002ba30(S *s) {
             }
             if (chkB(s->x58)) {
                 void *m;
-                        if ((m = sda_m6d84) != 0) fn_8015c2d8(m, fn_8015b00c(s->x20));
+                        if ((m = sda_m6d84) != 0) StartRadius__13WeaponReverbsFi(m, fn_8015b00c(s->x20));
             switch (fn_8015b00c(s->x20)) {
             case 1:
                 fn_80204340(D_803af484, 0x23, s->x20);

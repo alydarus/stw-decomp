@@ -46,7 +46,7 @@ struct L1_8032b530 : B {
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801711ac(void *, float, float);
+extern "C" void fn_801711ac(void *, float, float);
 struct Record {
     char p0[0x38];
     float x38;

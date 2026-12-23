@@ -20,7 +20,7 @@ typedef struct W_80078c0c {
     f32 x3c, x40;
 } W_80078c0c;
 
-f32 fn_80012ad0(f32 *arg0); /* 80012ad0, as data/signatures_800.csv */
+f32 fabsf_ptr(f32 *arg0); /* 80012ad0, as data/signatures_800.csv */
 
 void fn_80078c0c(W_80078c0c *w)
 {
@@ -39,9 +39,9 @@ void fn_80078c0c(W_80078c0c *w)
     else
         w->x31 = 0;
     d0 = w->x0 - w->x10;
-    a0 = fn_80012ad0(&d0);
+    a0 = fabsf_ptr(&d0);
     d8 = w->x8 - w->x18;
-    a8 = fn_80012ad0(&d8);
+    a8 = fabsf_ptr(&d8);
     if (a0 > a8) {
         if (a8 == 0.0f)
             w->x34 = 1000000.0f;

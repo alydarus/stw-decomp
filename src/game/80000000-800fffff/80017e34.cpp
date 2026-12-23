@@ -25,9 +25,9 @@ struct Activity {
     char p10[4]; float x14; char p18[4]; int x1c; u8 x20, x21; char p22[2]; int x24;
 };
 extern "C" int sda_m6630;
-extern "C" int fn_80206120(void *, int);
-extern "C" float fn_80206100(void *);
-extern "C" void fn_80018c58(Activity *);
+extern "C" int Rng_int(void *, int);
+extern "C" float Rng_float(void *);
+extern "C" void upd__10A_80018c58Fv(Activity *);
 struct D_803118a4 : Activity {
     float x28; char p2c[8]; float x34, x38;
     D_803118a4(Owner *o, int id, int st, u8 a, u8 b, float r, float r2);
@@ -51,7 +51,7 @@ D_803118a4::D_803118a4(Owner *o, int id, int st, unsigned char a, unsigned char 
     cur = o->state;
     s = st;
     if (cur != st && cur != alt && (st == 0x14 || st == 0x15) && o->x188->e[alt]) {
-        if (fn_80206120(&sda_m6630, 100) > 0x32) s = alt;
+        if (Rng_int(&sda_m6630, 100) > 0x32) s = alt;
     }
     Activity *base = this;
     {
@@ -59,11 +59,11 @@ D_803118a4::D_803118a4(Owner *o, int id, int st, unsigned char a, unsigned char 
         float dx = o->v2e4.x - o->v.x;
         x28 = dx * dx + dz * dz;
     }
-    if (x28 <= r * r || x28 <= x14) fn_80018c58(base);
+    if (x28 <= r * r || x28 <= x14) upd__10A_80018c58Fv(base);
     else if (cur != s && cur != alt) {
         x34 = o->x310->x24;
         if (x34 > 0.0f) {
-            x34 = x34 * fn_80206100(&sda_m6630);
+            x34 = x34 * Rng_float(&sda_m6630);
             x24 = 0;
         } else x24 = 1;
     } else base->x24 = 4;

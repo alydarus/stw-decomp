@@ -3,10 +3,10 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
-static inline float yawTo(Owner *a, Owner *b) { return (float)fn_802d1ea0(b->v.x - a->v.x, b->v.z - a->v.z); }
+static inline float yawTo(Owner *a, Owner *b) { return (float)atan2(b->v.x - a->v.x, b->v.z - a->v.z); }
 struct Tgt { float x, y, z; };
 struct L1 { char p[8]; float x8; };
 struct A_800a76fc : Activity {

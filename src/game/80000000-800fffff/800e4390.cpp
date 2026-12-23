@@ -68,8 +68,8 @@ extern "C" u32 sda2_m6480;
 extern "C" u8 fn_800e4b74(EL *);
 extern "C" short fn_800e4b24(EL *);
 extern "C" void fn_8019a8f8(void *, int, u32 *);
-extern "C" int fn_80206140(int *, int, int);
-extern "C" float fn_80206100(int *);
+extern "C" int Rng_range(int *, int, int);
+extern "C" float Rng_float(int *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline u8 bone(const SB *x, int v) {
@@ -170,19 +170,19 @@ extern "C" u8 fn_800e4390(O *o, u8 flag, float dt) {
         UF uu;
         float decay, spin;
         int c;
-        c = fn_80206140(&sda_m6630, 0, 0xff) | 0xf;
+        c = Rng_range(&sda_m6630, 0, 0xff) | 0xf;
         *(u32 *)&col = sda2_m6480;
         col.r = c & 0x1f;
         col.g = col.r - 4;
         {
-            float rr = fn_80206100(&sda_m6630);
+            float rr = Rng_float(&sda_m6630);
             al = col.a;
             uu.i = o->x24 | (o->x24 << 16);
             rr = 0.25f * rr + 0.75f;
             life = (int)((float)o->x2c * rr);
             decay = -(float)al / (float)(life >> 1);
         }
-        spin = 5.0f * fn_80206100(&sda_m6630);
+        spin = 5.0f * Rng_float(&sda_m6630);
         cg = col.g;
         cbb = col.b;
         for (int j = 0; j < 3; j++) {
@@ -213,7 +213,7 @@ extern "C" u8 fn_800e4390(O *o, u8 flag, float dt) {
             }
             *(float *)&newSlot->Sprites()->size = uu.f;
             {
-                int turn = fn_80206140(&sda_m6630, 0, 0xff);
+                int turn = Rng_range(&sda_m6630, 0, 0xff);
                 *newSlot->Depths() = turn;
             }
             newSlot->Colours()->Set(col.r, cg, cbb, al);

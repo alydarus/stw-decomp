@@ -74,8 +74,8 @@ struct Fighter {
 };
 extern "C" {
 extern int D_80351b98[];    /* the place of a body that holds a weapon, for each kind */
-void fn_8005ab0c(Weapon *, HitPoints *, const Matrix *);
-void fn_8005ab3c(Weapon *, int volume, HitPoints *, const Matrix *);
+void WeaponVolume_world_points_single(Weapon *, HitPoints *, const Matrix *);
+void WeaponVolume_world_points(Weapon *, int volume, HitPoints *, const Matrix *);
 u8 fn_800266b0(void *, Fighter *, HitPoints *);
 u8 fn_80047eac(Fighter *, HitPoints *, int *where, Fighter *by);
 u8 fn_80047c3c(Fighter *, Fighter *by);
@@ -83,7 +83,7 @@ void fn_8004ac08(Fighter *by, Fighter *);
 void fn_80020d5c(Activity *, Fighter *by, int, int);
 void fn_80021268(Activity *);
 void fn_80051ea0(Fighter *, Fighter *by);
-int fn_8004b050(Fighter *, Fighter *by, int);    /* takes the blow */
+int Character_TakeMeleeHit(Fighter *, Fighter *by, int);    /* takes the blow */
 }
 /* one blow of a fighter */
 struct Blow {
@@ -145,8 +145,8 @@ u8 Blow::Test(u8 flags) {
     }
     HitPoints points;
     int volume = f->model->move[f->move]->HitVolume();
-    if (volume == Move::OWN_WEAPON) fn_8005ab0c(&f->weapon, &points, f->Bone(D_80351b98[f->weapon.kind]));
-    else fn_8005ab3c(&f->weapon, volume, &points, f->Bone(D_80351b98[volume]));
+    if (volume == Move::OWN_WEAPON) WeaponVolume_world_points_single(&f->weapon, &points, f->Bone(D_80351b98[f->weapon.kind]));
+    else WeaponVolume_world_points(&f->weapon, volume, &points, f->Bone(D_80351b98[volume]));
     if (fighter->type == 0 || !target) touched = fn_800266b0(trail, fighter, &points);
     Fighter *other;
     for (int i = 0; i < count; i++) {
@@ -171,7 +171,7 @@ u8 Blow::Test(u8 flags) {
                 else fn_80021268(activity);
                 if (fighter->type == 0 || other->type == 0) fn_80051ea0(other, fighter);
             } else {
-                int result = fn_8004b050(other, fighter, 0);
+                int result = Character_TakeMeleeHit(other, fighter, 0);
                 if (result == 0) landed++;
                 else if (result == 2) blocked++;
             }

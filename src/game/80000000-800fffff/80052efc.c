@@ -66,11 +66,11 @@ typedef struct
 extern char sda_m662c;
 extern M44 D_80350938;
 extern char D_8038d9e0[];
-extern u16 fn_8005ad5c(int, int);
+extern u16 battle_damage_table_damage(int, int);
 extern void fn_8015e46c(O *, int, int);
 extern float Random_float(void *);
 extern void fn_800e0028(void *, V3 *, float);
-extern void fn_8004b050(O *, O *, int);
+extern void Character_TakeMeleeHit(O *, O *, int);
 extern void fn_800468e0(O *, int, O *, int);
 extern void fn_80040524(O *);
 inline static int sc(O *b, int v)
@@ -125,7 +125,7 @@ void fn_80052efc(O *a, O *b)
     int hp;
     int v;
     hp = a->hp;
-    v = fn_8005ad5c(b->skeleton->battle_table, b->anim_id);
+    v = battle_damage_table_damage(b->skeleton->battle_table, b->anim_id);
     if (b->char_type == 0)
       v = sc(b, v);
     else
@@ -146,14 +146,14 @@ void fn_80052efc(O *a, O *b)
         fn_800e0028(D_8038d9e0, &p, r);
       }
     }
-    fn_8004b050(a, b, 0);
+    Character_TakeMeleeHit(a, b, 0);
   }
   else if (b->activity_id == 0x27)
   {
     int v;
     int hp;
     int d;
-    v = fn_8005ad5c(b->skeleton->battle_table, b->anim_id);
+    v = battle_damage_table_damage(b->skeleton->battle_table, b->anim_id);
     hp = a->hp;
     d = (u16)v;
     if (b->char_type == 0)
@@ -176,7 +176,7 @@ void fn_80052efc(O *a, O *b)
         if (bit || a->health_mode == 2 || a->health_mode == 4 || a->flags233.b0)
           r = 1;
         if (!r)
-          fn_8004b050(a, b, 0);
+          Character_TakeMeleeHit(a, b, 0);
       }
     }
     else

@@ -30,10 +30,10 @@ typedef struct A {
 extern B *sda_m7708;
 extern void fn_8015a234(B *, A *);
 extern void fn_8015e46c(A *, int, int);
-extern void fn(A *);
+extern void fn_801cee08(A *);
 extern void fn_801cef68(B *);
-extern void fn_8009f650(void *, B *);
-extern void fn_80040824(A *, B *, int);
+extern void CountAttack__7TacticsFP9Character(void *, B *);
+extern void Character_notify_ai_of_hit(A *, B *, int);
 extern void fn_800e288c(void *);
 extern void fn_800404ac(B *);
 extern void fn_80021b9c(struct F8 *);
@@ -49,12 +49,12 @@ void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
     if (!a->x23a.a6) {
         fn_8015e46c(a, 0xf, -1);
         if (b) {
-            if (b == sda_m7708) fn(a);
+            if (b == sda_m7708) fn_801cee08(a);
             else fn_801cef68(b);
         }
     }
-    fn_8009f650(a->x310, b);
-    fn_80040824(a, b, 0);
+    CountAttack__7TacticsFP9Character(a->x310, b);
+    Character_notify_ai_of_hit(a, b, 0);
     if (a->xc4 == 0 || b->xc4 == 0) {
         fn_800e288c(a->xe50);
         fn_800404ac(sda_m7708);

@@ -11,7 +11,7 @@ struct O { char p[4]; struct X *x4; char p8[0x20 - 8]; struct P *x20; char p24[0
 extern void *sda_m7708;
 extern char D_803af484[];
 extern struct G *fn_80155e18(void);
-extern int fn_8004c0d0(struct P *, struct X *, int);
+extern int ScaleDamageForDifficulty(struct P *, struct X *, int);
 extern void fn_800468e0(void *, int, struct X *, int);
 extern void fn_8020468c(char *, int, char *);
 extern void fn_80020d5c(struct F8 *, struct X *, int, int);
@@ -31,7 +31,7 @@ void fn_801503fc(struct O *o) {
     p->f24c.a4 = 1;
     p->f24d.a3 = 1;
     x = o->x4;
-    fn_800468e0(sda_m7708, fn_8004c0d0(o->x20, x, 0x14), x, 0);
+    fn_800468e0(sda_m7708, ScaleDamageForDifficulty(o->x20, x, 0x14), x, 0);
     fn_8020468c(D_803af484, 0x6d, o->x4->items[1]);
     o->x20->f235.a7 = 1;
     fn_80020d5c(&o->x20->f24c, o->x4, 0xf, 0);

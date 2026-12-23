@@ -69,7 +69,7 @@ struct String {
     }
 };
 
-extern "C" void cat__FRC2WSRC2WS(String *out, const String *a, const String *b);
+extern "C" void cat(String *out, const String *a, const String *b);
 
 extern "C" String *fn_800081f0(String *s, String *other)
 {
@@ -85,7 +85,7 @@ extern "C" String *fn_800081f0(String *s, String *other)
         s->h->buf->len = s->h->buf->len + other->h->buf->len;
     } else {
         String t;
-        cat__FRC2WSRC2WS(&t, s, other);
+        cat(&t, s, other);
         t.h->buf->refs++;
         s->unref();
         s->h->buf = t.h->buf;

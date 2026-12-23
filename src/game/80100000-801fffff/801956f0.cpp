@@ -30,7 +30,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect fn_8027abcc(void *, const Settings *);
+extern "C" Effect alloc__13Pool_8027abccFi(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void fn_80193aec(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -59,7 +59,7 @@ extern "C" int fn_801956f0(EffectTable *o, int owner, unsigned char kind) {
         Settings s = defaults;
         s.kind = kind;
         s.owner = owner;
-        const Effect &e = fn_8027abcc(o->hydrafire, &s);
+        const Effect &e = alloc__13Pool_8027abccFi(o->hydrafire, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;

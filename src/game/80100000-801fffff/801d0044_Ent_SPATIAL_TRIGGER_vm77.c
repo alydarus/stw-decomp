@@ -25,14 +25,14 @@ typedef struct {
 
 extern EntityManager D_8035b330;
 extern void fn_80066840(Ent_SPATIAL_TRIGGER *entity);
-extern void fn_80066f40(EntityManager *manager, u16 id, Ent_SPATIAL_TRIGGER *sender);
+extern void EntityManager_trigger(EntityManager *manager, u16 id, Ent_SPATIAL_TRIGGER *sender);
 
 void Ent_SPATIAL_TRIGGER_vm77(Ent_SPATIAL_TRIGGER *trigger) {
     if (trigger->active == 0) {
         if (trigger->x48 != 0) {
             trigger->x64 = trigger;
         } else {
-            fn_80066f40(&D_8035b330, trigger->id, trigger);
+            EntityManager_trigger(&D_8035b330, trigger->id, trigger);
         }
         if (trigger->x48 != 0 || trigger->x4c != 0) {
             fn_80066840(trigger);

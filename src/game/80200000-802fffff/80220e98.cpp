@@ -111,7 +111,7 @@ void GXLoadPosMtxImm(M44 *m, int id);
 void GXLoadNrmMtxImm(M44 *m, int id);
 void GXBegin(int prim, int fmt, int n);
 }
-void fn_80221a14(f32 *a, f32 *b);   /* swap */
+extern "C" void fn_80221a14(f32 *a, f32 *b);   /* swap */
 static inline M44 Inverse(const M44 &o) {
     M44 r = o;
     f32 *row1 = r.m[1];

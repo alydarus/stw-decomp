@@ -78,14 +78,14 @@ typedef struct T
   BF flags233;
 } T;
 extern char D_8035a138[];
-extern f32 fn_80012ad0(void *);
+extern f32 fabsf_ptr(void *);
 extern void fn_80065618(void *, void *, V4 *);
 
 int fn_800479a0(T *t, void *a, u8 *out) {
     f32 ow; /* never set: the original copies an unset f31 into o.w */
     f32 thr = 0.7f;
     if (t->flags233.b3) thr = 0.8f;
-    if (fn_80012ad0(&t->ground_normal.y) < thr) return 0;
+    if (fabsf_ptr(&t->ground_normal.y) < thr) return 0;
     {
         f32 a14; f32 w; f32 a1c; f32 x; f32 y; f32 z; f32 inv; f32 dot; f32 cy, cx, cz;
         x = t->to_eye.x; y = t->to_eye.y; z = t->to_eye.z;

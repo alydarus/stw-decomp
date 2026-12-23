@@ -61,7 +61,7 @@ struct L2_8032d3a8 : L1 {
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_80174d3c(void *, int, int);
+extern "C" void Init__5RelayFPii(void *, int, int);
 struct Record {
     char p0[0x3c];
     int x3c;
@@ -76,6 +76,6 @@ extern "C" L2_8032d3a8 *fn_80269f30(EntityManager *self, Record **argp) {
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_8032d3a8 *o = new (p) L2_8032d3a8;
     Record *s = *argp;
-    fn_80174d3c(o, self->x38 + s->x3c, s->x40);
+    Init__5RelayFPii(o, self->x38 + s->x3c, s->x40);
     return o;
 }

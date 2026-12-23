@@ -45,12 +45,12 @@ struct PakIterator {
     PakIterator(const PakIterator &o) : node(o.node) {}
     PakIterator &operator++() { node = node->next; return *this; }
 };
-PakIterator fn_8000e7e8(Pak *pak, const PakIterator &first, const PakIterator &last);    /* find */
+extern "C" PakIterator FUN_8000e7e8(Pak *pak, const PakIterator &first, const PakIterator &last);    /* find */
 struct PakList {
     PakNode *first, *last;
     PakIterator begin() { return first; }
     PakIterator end() { return 0; }
-    PakIterator find(Pak *pak) { return fn_8000e7e8(pak, begin(), end()); }
+    PakIterator find(Pak *pak) { return FUN_8000e7e8(pak, begin(), end()); }
     PakIterator erase(const PakIterator &it);    /* out of line on Xbox: 0x1af530 */
 };
 extern PakList sda_m7844;

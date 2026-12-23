@@ -11,7 +11,7 @@ extern R sda_m6630;
 extern void *sda_m7504;
 extern int Score_scale(O *, int);
 extern int Score_unscale(O *, int);
-extern u32 fn_80206140(R *, int, int);
+extern u32 Rng_range(R *, int, int);
 extern void fn_801cf390(int);
 extern void fn_800bf40c(void *, int, int, int, u32, u32, int, int);
 void fn_8005815c(O *o) {
@@ -28,7 +28,7 @@ void fn_8005815c(O *o) {
     if (n % 10 == 0) {
         r = Score_scale(o, Score_unscale(o, o->bow_score));
         lim = o->grade * 25;
-        if (fn_80206140(&sda_m6630, 0, 100) < lim) fn_801cf390(XP_BOW);
+        if (Rng_range(&sda_m6630, 0, 100) < lim) fn_801cf390(XP_BOW);
         id = o->grade + XP_BOW;
         if (id == XP_KILLS) id = o->grade + XP_KILLS;
         if (id == XP_HEAD_SHOT) id = o->grade + XP_HEAD_SHOT;

@@ -67,7 +67,7 @@ extern float sda_m7fac;
 extern "C" {
 void fn_80077174(int, int);
 int FUN_80077eb8(int, char *, Vec4 *, Size *, Color *, int, int, float, float);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 double cos(double);
 double sin(double);
 void fn_800555f0(Fighter *, Vec4 *);
@@ -127,7 +127,7 @@ void fn_8002add4(Control *c) {
     }
     stick = c->stick;
     if (stick->pushed) {
-        c->heading = fn_802d1ea0(stick->direction.x, stick->direction.z);
+        c->heading = atan2(stick->direction.x, stick->direction.z);
         f = c->fighter;
         f->power->heading = c->heading;
         f->power->x0.b0 = 1;

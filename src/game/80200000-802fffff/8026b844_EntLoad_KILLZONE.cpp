@@ -44,9 +44,9 @@ struct L3_80330ca8 : L2 { char pad[0x18]; char b1[0x2a8]; int *p1; int n1; char 
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801cfc58(void *, int, int);
-int fn_800ab310(char *, int, int);
-void fn_801d330c(void *, unsigned char, int, float);
+extern "C" void fn_801cfc58(void *, int, int);
+extern "C" int fn_800ab310(char *, int, int);
+extern "C" void fn_801d330c(void *, unsigned char, int, float);
 struct Record {
     char p0[0x38];
     int x38;

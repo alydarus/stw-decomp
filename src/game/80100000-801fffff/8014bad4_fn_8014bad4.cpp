@@ -15,7 +15,7 @@
 extern "C" {
 f64 cos(f64);
 f64 sin(f64);
-f32 fn_80012ad0(const f32 *);
+f32 fabsf_ptr(const f32 *);
 }
 
 /* MSL_C cmath float forms: cosf/sinf call the double function */
@@ -145,19 +145,19 @@ extern "C" void fn_8014bad4(T_8014bad4 *self, s8 idx, V4 *out) {
                 if (d.z < -5.0f || d.z > 30.0f) {
                     continue;
                 }
-                if (fn_80012ad0(&d.x) < max_x && (b2 || self->x211 < 4) && d.z < max_z) {
+                if (fabsf_ptr(&d.x) < max_x && (b2 || self->x211 < 4) && d.z < max_z) {
                     fn_8014cbe8(self->x30c[idx]);
                     return;
                 }
-                if (fn_80012ad0(&d.x) > 12.0f) {
+                if (fabsf_ptr(&d.x) > 12.0f) {
                     continue;
                 }
                 V4 v2 = chr->bone6_pos() - n->x0;
                 v2.rotY(-ang);
                 if (v2.x > 0.0f) {
-                    d.x = 12.0f - fn_80012ad0(&d.x);
+                    d.x = 12.0f - fabsf_ptr(&d.x);
                 } else {
-                    d.x = -12.0f + fn_80012ad0(&d.x);
+                    d.x = -12.0f + fabsf_ptr(&d.x);
                 }
                 V4 v3(d.x, 0.0f, 0.0f);
                 v3.rotY(ang);

@@ -10,6 +10,6 @@ struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct Mb { void clear(); ~Mb() { clear(); } char d[0xc]; };
 struct M_8020e1dc { void stop(); ~M_8020e1dc(); char d[8]; };
-extern void fn(void *, int);
+extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b308 : P, Mb { M_8020e1dc m; virtual void a(); virtual ~Dd_8031b308(); };
-Dd_8031b308::~Dd_8031b308() { m.stop(); fn(q, 1); }
+Dd_8031b308::~Dd_8031b308() { m.stop(); __dt__8SkeletonFv(q, 1); }

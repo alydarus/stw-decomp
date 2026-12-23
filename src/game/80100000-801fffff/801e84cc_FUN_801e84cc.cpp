@@ -48,10 +48,10 @@ extern "C" T0 D_80360434;
 extern "C" Character *sda_m7708;
 extern "C" EntityManager D_8035b330;
 extern "C" char D_80302e90[];
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void fn_801ea25c(void *, int, int);
 extern "C" Gun *fn_8006a260(EntityManager *, const char *, int);
-extern "C" void fn_80066f40(EntityManager *, int, O *);
+extern "C" void EntityManager_trigger(EntityManager *, int, O *);
 
 extern "C" void FUN_801e84cc(O *o);
 void FUN_801e84cc(O *o) {
@@ -75,7 +75,7 @@ void FUN_801e84cc(O *o) {
         if (o->xb98 == 0) {
             if (o->xba0 > l6) {
                 ok = t->flags239.b6 == 0;
-                if (d.y < 0.0f || fn_80012ad0(&d.y) > 0.5f * len || len < 40.0f) ok = false;
+                if (d.y < 0.0f || fabsf_ptr(&d.y) > 0.5f * len || len < 40.0f) ok = false;
                 k = 4 - (t->health.hp * 4) / t->health.stats->max_health;
                 if (k == 0) k++;
             }
@@ -89,7 +89,7 @@ void FUN_801e84cc(O *o) {
                 if (!o->x30) o->x30 = fn_8006a260(&D_8035b330, D_80302e90 + 0x172, 0);
                 if (o->x30) {
                     o->x30->s35();
-                    if (!o->x30->x1c) fn_80066f40(&D_8035b330, o->x30->x6, o);
+                    if (!o->x30->x1c) EntityManager_trigger(&D_8035b330, o->x30->x6, o);
                 }
                 o->x28->s35();
                 o->xb98 = 1;
@@ -98,7 +98,7 @@ void FUN_801e84cc(O *o) {
         } else if (o->xb98 == 1) {
             if (o->xba0 > l10) {
                 ok = t->flags239.b6 == 0;
-                if (d.y < 0.0f || fn_80012ad0(&d.y) > 0.5f * len || len < 40.0f) ok = false;
+                if (d.y < 0.0f || fabsf_ptr(&d.y) > 0.5f * len || len < 40.0f) ok = false;
             }
             if (ok && !o->x34.b4 && o->x2c) o->xba0 = 0.0f;
             if (o->xb9c > l30) {
@@ -111,7 +111,7 @@ void FUN_801e84cc(O *o) {
         } else if (o->xb98 == 2) {
             if (o->xba0 > l15) {
                 ok = o->x34.b6 && !o->x34.b3;
-                if (d.y < 0.0f || fn_80012ad0(&d.y) > 0.5f * len || len < 40.0f) ok = false;
+                if (d.y < 0.0f || fabsf_ptr(&d.y) > 0.5f * len || len < 40.0f) ok = false;
             }
             if (ok && !o->x34.b4 && o->x2c) {
                 fn_801ea25c(o->x2c, 0, 1);

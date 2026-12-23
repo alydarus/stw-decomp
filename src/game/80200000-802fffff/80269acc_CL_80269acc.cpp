@@ -41,8 +41,8 @@ struct T_80034310 { char pad0[0x50]; int m50; char pad1[8]; int m5c; char pad2[8
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern "C" void Ent_ACT_ATTACK_init(T_80034310 *, int, int);
-void fn_8002ecd4(T_80034310 *, char *, char *);
-void fn_80172114(int, T_80034310 *);
+extern "C" void fn_8002ecd4(T_80034310 *, char *, char *);
+extern "C" void EntityZone_add_entity(int, T_80034310 *);
 typedef struct S80269accb {
     char p0[0x38];
     int  x38;
@@ -67,6 +67,6 @@ extern "C" T_80034310 *fn_80269acc(S80269acc *self, S80269accb **argp) {
     o->m6c = b;
     int d = ((int *)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
-    fn_80172114(d, o);
+    EntityZone_add_entity(d, o);
     return o;
 }

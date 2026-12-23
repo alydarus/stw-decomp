@@ -39,7 +39,7 @@ struct T_80228448 { char pad0[56]; T_80228448(); };
 struct V { int a, b, c; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80228514(T_80228448 *, V *);
+extern "C" void fn_80228514(T_80228448 *, V *);
 struct Record {
     char p0[0x38];
     int x38;

@@ -12,6 +12,6 @@ struct E1 { void f(); void c2(); ~E1() { c2(); } char d[0xc]; };
 struct E2 { void f(); void c3(); ~E2() { c3(); } char d[0xc]; };
 struct M { ~M(); void f(); char d[0x218]; };
 struct W { M m; ~W() {} };
-extern void fn1(void *, int);
+extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b2a0 : P { E1 e1; E2 e2; W w6c; W w284; virtual void a(); virtual ~Dd_8031b2a0(); };
-Dd_8031b2a0::~Dd_8031b2a0() { fn1(q, 1); w6c.m.f(); w284.m.f(); e1.f(); e2.f(); }
+Dd_8031b2a0::~Dd_8031b2a0() { __dt__8SkeletonFv(q, 1); w6c.m.f(); w284.m.f(); e1.f(); e2.f(); }

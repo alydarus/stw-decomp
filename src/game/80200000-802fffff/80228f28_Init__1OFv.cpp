@@ -136,14 +136,14 @@ struct O : B0, B1 {
     void Init();
 };
 
-extern "C" u8 FUN_80229acc(O *);
-extern "C" u8 FUN_80229ae0(O *);
+extern "C" u8 fn_80229acc(O *);
+extern "C" u8 fn_80229ae0(O *);
 
 void O::Init()
 {
     xe0 = &D_80359ce0.slots[slot];
     xec = EntityManager_get_entity_mapped(D_8035b330, xcc);
-    if (FUN_80229acc(this)) {
+    if (fn_80229acc(this)) {
         helper = new (&D_8033a788, D_80308b20 + 0x172, 0x33, 4) Helper;
         init_if_ready_b(helper, 0x3b, 0);
     }
@@ -151,7 +151,7 @@ void O::Init()
     m.SetRotY(rot_y);
     m.Translate(&pos);
     xe4 = fn_800d9fe0(D_8038d280, xc0, xbc, 4, this, xec, &m);
-    if (FUN_80229ae0(this)) {
+    if (fn_80229ae0(this)) {
         xf0 = EntityManager_get_entity_mapped(D_8035b330, xd0);
         xe8 = fn_800d9fe0(D_8038d280, xc8, xc4, 4, this, xf0, &m);
     }

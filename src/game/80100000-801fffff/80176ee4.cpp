@@ -7,8 +7,8 @@ typedef unsigned int u32;
 struct X { virtual void *get(); };
 extern char D_8035b330[];
 struct O;
-extern "C" void fn_80066f40(void *, void *, O *);
-extern "C" void fn_800666ac(O *);
+extern "C" void EntityManager_trigger(void *, void *, O *);
+extern "C" void Entity_trigger_self(O *);
 struct O {
     virtual void v0(); virtual void v1(); virtual void v2();
     int x4, x8, xc, x10;
@@ -27,10 +27,10 @@ void O::step(X *x) {
     b2c = b2c & (x->get() == e);
     x28++;
     if (b2c == 0 && (b24 == 0 || x28 == x18)) {
-        fn_80066f40(D_8035b330, x20, this);
+        EntityManager_trigger(D_8035b330, x20, this);
         v2();
     } else if (b2c != 0 && x28 == x18) {
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         v2();
     }
 }

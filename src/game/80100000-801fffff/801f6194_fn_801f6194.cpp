@@ -40,7 +40,7 @@ struct T801f6194 {
 extern EntityManager D_8035b330;
 extern T0 D_80360434;
 extern Hud *sda_m7504;
-extern "C" Entity *fn_8006a218(EntityManager *, u32);
+extern "C" Entity *EntityManager_get_entity_mapped(EntityManager *, u32);
 extern "C" u8 fn_80066434(Entity *e);
 extern "C" void fn_800c8edc(Score *p, VO *e);
 extern "C" void fn_800c8f38(Score *p, VO *e);
@@ -48,7 +48,7 @@ extern "C" void fn_800c8f38(Score *p, VO *e);
 extern "C" void fn_801f6194(T801f6194 *t) {
     if (t->x40) {
         for (u8 i = 0; i < t->x21; i++) {
-            Entity *e = fn_8006a218(&D_8035b330, t->x28[i]);
+            Entity *e = EntityManager_get_entity_mapped(&D_8035b330, t->x28[i]);
             if (fn_80066434(e)) {
                 if ((u32)e->s61() < t->x30[i]) {
                     fn_800c8edc(&sda_m7504->x1f8, e);

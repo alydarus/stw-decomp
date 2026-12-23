@@ -5,6 +5,6 @@ struct S { int a, b, c; };
 extern struct S D_803A8674;
 extern char D_803A8668[];
 extern short sda13_m6f18, sda13_m6f14;
-void fn_801464e4(void);
+void __dt__9SquadListFv(void);
 void __register_global_object(void *, void *, void *);
-void fn_80146490(void) { sda13_m6f18 = 0x7fff; sda13_m6f14 = 0x4000; D_803A8674.a = 0; D_803A8674.b = 0; D_803A8674.c = 0; __register_global_object(&D_803A8674, (void *)fn_801464e4, D_803A8668); }
+void fn_80146490(void) { sda13_m6f18 = 0x7fff; sda13_m6f14 = 0x4000; D_803A8674.a = 0; D_803A8674.b = 0; D_803A8674.c = 0; __register_global_object(&D_803A8674, (void *)__dt__9SquadListFv, D_803A8668); }

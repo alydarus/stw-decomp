@@ -10,7 +10,7 @@ typedef struct { char p[0x2c]; A *x2c; char p30[0x4c - 0x30]; float x4c, x50, x5
 typedef struct { float x0; float x4; char p[8]; } DT;
 extern DT D_80360434;
 extern char sda_m6630;
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 void fn_8012dd2c(O *o) {
     A *a;
     s8 l;
@@ -29,6 +29,6 @@ void fn_8012dd2c(O *o) {
     o->x64 = -1.0f;
     a = o->x2c;
     l = (a->x34c == 5) ? 5 : a->stats->block_skill;
-    if (l >= 0x50) { float d = D_80360434.x0; o->x50 = 0.15f + (d + 0.25f * fn_80206100(&sda_m6630));
-    } else { float d = D_80360434.x0; o->x50 = 0.5f + (d + 0.5f * fn_80206100(&sda_m6630)); }
+    if (l >= 0x50) { float d = D_80360434.x0; o->x50 = 0.15f + (d + 0.25f * Rng_float(&sda_m6630));
+    } else { float d = D_80360434.x0; o->x50 = 0.5f + (d + 0.5f * Rng_float(&sda_m6630)); }
 }

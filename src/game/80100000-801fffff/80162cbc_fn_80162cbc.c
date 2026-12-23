@@ -10,12 +10,12 @@
 typedef struct V { void **data; int n; } V;
 typedef struct O { V *x0[85]; V *x154[85]; } O;
 
-void FUN_80063e80(V *t);
+void fn_80063e80(V *t);
 void fn_80268d78(void *);
 
 static inline void destroy(V *v) {
     if (v) {
-        FUN_80063e80(v);
+        fn_80063e80(v);
         fn_80268d78(v);
     }
 }

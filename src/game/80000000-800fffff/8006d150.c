@@ -9,7 +9,7 @@ typedef struct { void *owner; V3 min, max; } B;
 typedef struct { void *owner; float lo, hi; } H;
 typedef struct { char p[0x68]; B *boxes; u32 box_count; H *bands; u32 band_count; } O;
 typedef struct { char p[0x14]; V3 now; char p20[0x58 - 0x20]; V3 prev; } W;
-extern void fn_801cf764(void *, void *, int);
+extern void check__1AFP1BUc(void *, void *, int);
 extern u8 fn_801cf734(void *);
 static inline u8 inBoxP(B *b, V3 *p) {
     u8 r = 0;
@@ -22,7 +22,7 @@ static inline u8 inSpan(H *h, float y) {
     return r;
 }
 static inline B *boxes(O *o) { return o->boxes; }
-static inline void test(O *o, u32 i, V3 *p, V3 *n, W *w) { B *b = boxes(o); b += i; if (inBoxP(b, p) && !inBoxP(b, n)) fn_801cf764(b->owner, w, 0); }
+static inline void test(O *o, u32 i, V3 *p, V3 *n, W *w) { B *b = boxes(o); b += i; if (inBoxP(b, p) && !inBoxP(b, n)) check__1AFP1BUc(b->owner, w, 0); }
 void fn_8006d150(O *o, W *w) {
     u32 i;
     u32 j;
@@ -34,7 +34,7 @@ void fn_8006d150(O *o, W *w) {
     }
     for (j = 0; j < o->band_count; j++) {
         H *h = &o->bands[j];
-        if (inSpan(h, p.y) && !inSpan(h, n.y)) fn_801cf764(h->owner, w, 0);
+        if (inSpan(h, p.y) && !inSpan(h, n.y)) check__1AFP1BUc(h->owner, w, 0);
     }
 }
 

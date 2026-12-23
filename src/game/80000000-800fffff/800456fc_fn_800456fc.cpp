@@ -105,14 +105,14 @@ void fn_80161e30(void *o, Character *c);
 void fn_8001e808(HitActivity *a, int frames);
 void fn_8015e9a4(Character *c);
 void fn_800e309c(char *t, S450 *o);
-void fn_8008ad54(S450 *o, u8 on);
+void SetActive__4PathFb(S450 *o, u8 on);
 void fn_80048ac4(Character *c, int group);
 void fn_8004942c(char *o);
 void fn_80049b60(CharacterOrderState ***v);
 void fn_800e52e8(CombatManager *m, int flag);
 void fn_8018a99c(void *o, Character *c);
 void fn_8018a870(void *o, Character *c);
-void fn_801ed9a8(PowerState *p);
+void f__10T_801ed9a8Fv(PowerState *p);
 void fn_801465ec(void *o, Character *c);
 void fn_8006ae90(void *o, Character *c);
 void fn_80047150(Character *c);
@@ -122,7 +122,7 @@ static inline void release_power(PowerState *p) {
     s8 i;
     for (i = 0; i < 5; i++) {
         if (&D_803500b0[i] == p) {
-            fn_801ed9a8(&D_803500b0[i]);
+            f__10T_801ed9a8Fv(&D_803500b0[i]);
             sda_m7f80[i] = 0;
             return;
         }
@@ -185,7 +185,7 @@ extern "C" void fn_800456fc(Character *c) {
     fn_800e309c(D_8038f4f4, &c->x450);
     c->x4fb = 0;
     c->x4fa = 0;
-    fn_8008ad54(&c->x450, 0);
+    SetActive__4PathFb(&c->x450, 0);
     c->x450.f76.f10 = 0;
     c->x450.f76.f02 = 0;
     c->x450.f76.f04 = 1;
@@ -217,7 +217,7 @@ extern "C" void fn_800456fc(Character *c) {
         if (c->char_type != 0)
             release_power(c->power);
         else
-            fn_801ed9a8(c->power);
+            f__10T_801ed9a8Fv(c->power);
     }
     c->power = 0;
     if (c->x520)

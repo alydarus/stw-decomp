@@ -9,7 +9,7 @@ struct It { int p[5]; It(); It(const It &); Ent **get(); void next(); bool ne(co
 struct List { It begin() const; It end() const; };
 struct Holder { int z; List l; };
 struct O { Ent *first; Holder *h; };
-extern void f2(O *, Holder *, Holder *);
+extern "C" void Run__6ActionFii(O *, Holder *, Holder *);
 void fn_800f5a8c(O *o, Ent *a, Holder *b) {
     if (o->first) o->first->rel(0);
     else if (o->h) {
@@ -19,5 +19,5 @@ void fn_800f5a8c(O *o, Ent *a, Holder *b) {
     else if (b) {
         for (It c = b->l.begin(); c.ne(b->l.end()); c.next()) (*c.get())->rel(0);
     }
-    f2(o, (Holder *)a, b);
+    Run__6ActionFii(o, (Holder *)a, b);
 }

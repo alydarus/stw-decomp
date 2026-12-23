@@ -83,14 +83,14 @@ extern int sda_m6630;
 extern u8 fn_801d3184(void *);
 extern u8 fn_801d29f4(void *, void *);
 extern u8 fn_801d2b98(void *, A *, A *);
-extern void fn_80066f40(char *, unsigned, A *);
+extern void EntityManager_trigger(char *, unsigned, A *);
 extern void fn_80030ecc(T *, A *);
 extern u8 fn_800edea0(char *, char *, f32, int);
 extern void fn_80030f30(T *);
 extern void FUN_80030f3c(T *);
 extern void fn_80030f24(T *);
 extern void fn_8001fe58(S *, f32, int);
-extern int fn_80206140(int *, int, int);
+extern int Rng_range(int *, int, int);
 extern void fn_8001e9c0(S *, int, int);
 extern void fn_80030d28(T *);
 extern void fn_80030da4(T *, A *);
@@ -182,7 +182,7 @@ static inline void check(T *t, A *b)
 {
       if (b->x30c.a1 || b->x30c.a0)
       {
-        fn_80066f40(D_8035b330, t->x90, t->x20);
+        EntityManager_trigger(D_8035b330, t->x90, t->x20);
       }
       else
       {
@@ -190,7 +190,7 @@ static inline void check(T *t, A *b)
         if ((c != 0) && (c->x18 == 0x1e))
         {
           if (near(t))
-            fn_80066f40(D_8035b330, t->x90, t->x20);
+            EntityManager_trigger(D_8035b330, t->x90, t->x20);
           else
             fn_80030ecc(t, b);
         }
@@ -242,7 +242,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
     case 6:
       a = t->x20;
       if (a->s.x8 != 0x6d)
-        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0x7a, 0x7b), 1);
+        fn_8001e9c0(&t->x20->s, Rng_range(&sda_m6630, 0x7a, 0x7b), 1);
       else if (a->s.f0.a2)
         fn_80030d28(t);
       break;
@@ -254,7 +254,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       {
         if (t->x9c)
           t->x9c--;
-        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0x106, 0x10b), 1);
+        fn_8001e9c0(&t->x20->s, Rng_range(&sda_m6630, 0x106, 0x10b), 1);
       }
       else
       {
@@ -265,13 +265,13 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       a = t->x20;
       if (a->s.x8 != 0x6d)
       {
-        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
+        fn_8001e9c0(&t->x20->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
         say(t);
       }
       else if (a->s.f0.a2)
       {
         if (t->xbc)
-          fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
+          fn_8001e9c0(&t->x20->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
         else
           fn_80030d28(t);
       }

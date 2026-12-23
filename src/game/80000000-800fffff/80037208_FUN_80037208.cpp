@@ -7,7 +7,7 @@ struct VT0 : VB0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual
 extern "C" {
 extern int sda13_m7504;
 void fn_80038f24(int, int, int, int, int);
-void fn_800cd3dc(int, int, int, int, int, f32);
+void Show__8MessagesFiUiiUif(int, int, int, int, int, f32);
 int fn_80191bec(int);
 }
 /* copies six words (+0x2c) and six halfwords (+0x44) from the record, asks the object at +0x20 (virtual
@@ -28,7 +28,7 @@ extern "C" void fn_80037208(int obj, int rec) {
     (*(u8 *)((char *)obj + 0x60)) = ((VT0 *)(*(int *)((char *)obj + 0x20)))->v44(rec, offHalf, offWord);
     if ((*(u8 *)((char *)obj + 0x60)) != 0) {
         fn_80038f24(obj, (*(int *)((char *)obj + 0x20)), 0, 1, 0);
-        fn_800cd3dc(sda13_m7504 + 6856, fn_80191bec((*(int *)((char *)obj + 0x5c))), 0, 2, 0, 0.0f);
+        Show__8MessagesFiUiiUif(sda13_m7504 + 6856, fn_80191bec((*(int *)((char *)obj + 0x5c))), 0, 2, 0, 0.0f);
         (*(f32 *)((char *)obj + 0x88)) = 0.0f;
     }
     (*(u8 *)((char *)obj + 0x80)) = 0;

@@ -61,7 +61,7 @@ void *operator new(size_t, void *);
 struct NS { char p[0x28]; NS(void *, Owner *); };
 extern char D_8035b330[];
 extern "C" R *fn_8006a260(void *, const char *, int);
-extern "C" void fn_80066f40(void *, u16, G *);
+extern "C" void EntityManager_trigger(void *, u16, G *);
 struct OwnerC { char p[0xc4]; int xc4; };
 struct A1 : Activity { float v10[4]; Ow *x20; char p24[4]; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; A1(); };
 static inline void setx(s8 k) {
@@ -111,7 +111,7 @@ extern "C" void fn_80150134(A1 *a) {
             r = fn_8006a260(D_8035b330, "_MM_HYDRA_FIXCAM-MED", 1);
             g->x354 = 1;
         }
-        fn_80066f40(D_8035b330, r->x6, g);
+        EntityManager_trigger(D_8035b330, r->x6, g);
     }
 }
 

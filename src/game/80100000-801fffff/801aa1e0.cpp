@@ -52,7 +52,7 @@ void fn_80268d78(void *);
 void fn_80007d68(Name *, char *);
 char *fn_80008ab0(Name *);
 void fn_80007fb4(Name *, int);
-void fn_8000bbc8(PackedFile *);
+void Close__10PackedFileFv(PackedFile *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 }
@@ -133,7 +133,7 @@ void X::Init(Ent **list, Res *r, const char *name) {
         loaded = 0;
         if (ok) {
             if (load(&f, list, c)) loaded = 1;
-            fn_8000bbc8(&f);
+            Close__10PackedFileFv(&f);
         }
         if (!loaded) {
             makeOrder(c);

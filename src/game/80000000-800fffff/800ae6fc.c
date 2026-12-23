@@ -15,7 +15,7 @@ extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 extern void fn_800404ac(E *);
 extern void fn_8015a14c(int, float *, int);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
     if (e->f1b0.a0) fn_8007b3ec(e->xe0);
@@ -55,7 +55,7 @@ void fn_800ae6fc(S *s, V3 *pos, E *t, u8 c, u16 k, int m) {
     if (t) s->x14 = t->h6;
     s->x18 = k;
     s->x1c = m;
-    if (pos) setang(s->x4, fn_802d1ea0(pos->x - s->x4->x14, pos->z - s->x4->x1c));
+    if (pos) setang(s->x4, atan2(pos->x - s->x4->x14, pos->z - s->x4->x1c));
     setanim(s->x4, id, 0.0f, 1.0f, 1);
     s->x4->f5d0.a1 = 1;
     if (s->x4->xc4 == 0) fn_800404ac(s->x4);

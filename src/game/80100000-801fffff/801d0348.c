@@ -27,7 +27,7 @@ typedef struct {
 
 extern char D_8035B330[];
 extern void fn_80049c1c(CharacterList *list, int capacity, int);
-extern FormationArea *fn_8006a218(void *manager, int id);
+extern FormationArea *EntityManager_get_entity_mapped(void *manager, int id);
 
 static inline void clear(Ent_TARGET_ACQUIRE_AREA *area, int zero) {
     u32 i;
@@ -37,7 +37,7 @@ static inline void clear(Ent_TARGET_ACQUIRE_AREA *area, int zero) {
 }
 
 void fn_801d0348(Ent_TARGET_ACQUIRE_AREA *area) {
-    FormationArea *formation = fn_8006a218(D_8035B330, area->formation_area_id);
+    FormationArea *formation = EntityManager_get_entity_mapped(D_8035B330, area->formation_area_id);
     area->formation_area = formation;
     fn_80049c1c(&area->characters, formation->capacity, 0);
     clear(area, 0);

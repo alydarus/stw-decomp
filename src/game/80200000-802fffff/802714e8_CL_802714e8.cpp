@@ -41,7 +41,7 @@ struct T_8023cd0c { char pad0[0xac]; T_8023cd0c(); };
 struct V { float a, b, c, d; int e, f, g, h, i, j, k, l, m; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_8023ce18(T_8023cd0c *, V *);
+extern "C" void fn_8023ce18(T_8023cd0c *, V *);
 typedef struct S802714e8b {
     char p0[0xc];
     f32  xc;

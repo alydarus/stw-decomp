@@ -52,7 +52,7 @@ struct Random { int state; };
 extern "C" {
 extern Clock D_80360434;
 extern Random sda_m6630;
-float fn_80206100(Random *);    /* 0 to 1 */
+float Rng_float(Random *);    /* 0 to 1 */
 }
 struct Block {
     char p0[0x28];
@@ -94,10 +94,10 @@ struct Block {
         else skill = owner->skills->x60;
         if (skill >= 80) {
             float now = D_80360434.now;
-            wait = 0.15f + (0.25f * fn_80206100(&sda_m6630) + now);
+            wait = 0.15f + (0.25f * Rng_float(&sda_m6630) + now);
         } else {
             float now = D_80360434.now;
-            wait = 0.5f + (0.5f * fn_80206100(&sda_m6630) + now);
+            wait = 0.5f + (0.5f * Rng_float(&sda_m6630) + now);
         }
     }
     void Stop();                  /* 0x8012dc28 */

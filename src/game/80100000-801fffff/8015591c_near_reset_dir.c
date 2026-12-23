@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 /* turns the owner back to face -270 degrees (8001e704) once, when the flag at +0x10 is set */
 typedef struct DirReset { u8 x0[0x10]; u8 x10; } DirReset;
-void fn_8001e704(DirReset *, f32 *, f32);
-void fn_8015591c(DirReset *p) { f32 v[3]; if (p->x10 != 0) { f32 z = 0.0f; v[0] = z; v[1] = z; v[2] = -270.0f; fn_8001e704(p, v, z); p->x10 = 0; } }
+void SetMoveGoal__8ActivityFRC4Vec4(DirReset *, f32 *, f32);
+void fn_8015591c(DirReset *p) { f32 v[3]; if (p->x10 != 0) { f32 z = 0.0f; v[0] = z; v[1] = z; v[2] = -270.0f; SetMoveGoal__8ActivityFRC4Vec4(p, v, z); p->x10 = 0; } }

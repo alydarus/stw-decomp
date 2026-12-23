@@ -81,7 +81,7 @@ struct Rope {
     }
 };
 extern "C" {
-void fn_801a4938(NameList *, int);
+void init__1OFi(NameList *, int);
 void fn_801a6a88(Emitter_801a5b70 *, int, NameList *);
 void fn_801a4b94(Rope *rope, u16 count, int library, int level);
 }
@@ -92,7 +92,7 @@ void fn_801a4b94(Rope *rope, u16 count, int library, int level) {
     rope->library = library;
     rope->used = 0;
     rope->count = count;
-    fn_801a4938(&rope->names, rope->count);
+    init__1OFi(&rope->names, rope->count);
     rope->MakeStrands(rope->count);
     rope->MakeOrder(rope->count);
     for (i = 0; i < rope->count; i++) {

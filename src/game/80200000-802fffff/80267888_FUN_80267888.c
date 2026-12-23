@@ -36,7 +36,7 @@ typedef struct Block_80267c58 {
     u32 used;
 } Block;
 
-Block *fn_80267948(Block *, int);
+Block *__dt__12Blk_80267948Fv(Block *, int);
 void fn_80267c58(Block *);
 void *fn_80268b30(u32, char *, const char *, int, u32);
 
@@ -44,10 +44,10 @@ void fn_80267888(Block *block, u32 capacity)
 {
     if (capacity == block->capacity) {
         fn_80267c58(block);
-        fn_80267948(block->next, 1);
+        __dt__12Blk_80267948Fv(block->next, 1);
         block->next = NULL;
     } else {
-        fn_80267948(block, -1);
+        __dt__12Blk_80267948Fv(block, -1);
         if (block != NULL) {
             block->next = NULL;
             block->previous = NULL;

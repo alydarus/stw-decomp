@@ -11,7 +11,7 @@ struct T {
     char pad40[4];
     float v44, v48;
 };
-struct T *fn_802571a8(struct T *);
+struct T *Reset__5ProbeFv(struct T *);
 
 struct T *fn_8025712c(struct T *t)
 {
@@ -27,6 +27,6 @@ struct T *fn_8025712c(struct T *t)
     t->v18 = 1.0f;
     t->v1c = 5.0f;
     t->v10 = 0.1f;
-    fn_802571a8(t);
+    Reset__5ProbeFv(t);
     return t;
 }

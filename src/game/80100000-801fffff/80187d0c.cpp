@@ -142,14 +142,14 @@ void fn_801841fc(u8 *, void *, int);
 void fn_80186b84(void);
 void fn_80188250(void);
 void fn_80188430(void);
-void fn_8015bbb8(char *);
+void Load__8QueueSetFv(char *);
 void fn_801885f4(void);
 void fn_801885f8(u32);
 void fn_801887ec(void);
-void fn_8017fda0(A10 *, int, int);
-void fn_8015bdc8(void);
+void init_if_ready_a(A10 *, int, int);
+void Load__9RageMusicFv(void);
 void *fn_8015bf18(void *);
-void fn_8015bf40(void *);
+void Load__13WeaponReverbsFv(void *);
 }
 
 static inline u32 bsw(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
@@ -217,7 +217,7 @@ extern "C" void fn_80187d0c(void) {
         if (bin) fn_80268d78(bin);
         fn_80188250();
         fn_80188430();
-        fn_8015bbb8(D_803a912c);
+        Load__8QueueSetFv(D_803a912c);
         fn_801885f4();
         sprintf(buf, "DATA\\ENV\\%s\\ENTITIES\\CHAR_TYPES.BIN", fn_8018c330());
         fn_80007d68(&s2, buf);
@@ -240,7 +240,7 @@ extern "C" void fn_80187d0c(void) {
                 a->xc = 0;
             }
             sda_m6c94 = a;
-            fn_8017fda0(a, 0x63, 0);
+            init_if_ready_a(a, 0x63, 0);
         }
         {
             A8 *a = (A8 *)fn_80268b30(8, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
@@ -250,12 +250,12 @@ extern "C" void fn_80187d0c(void) {
             }
             sda_m6d88 = a;
         }
-        fn_8015bdc8();
+        Load__9RageMusicFv();
         {
             void *a = fn_80268b30(0x20, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) a = fn_8015bf18(a);
             sda_m6d84 = a;
-            fn_8015bf40(a);
+            Load__13WeaponReverbsFv(a);
         }
     }
 }

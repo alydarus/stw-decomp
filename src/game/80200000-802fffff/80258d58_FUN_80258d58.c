@@ -7,7 +7,7 @@ typedef struct ActivitySlot {
     s32 owner;
 } ActivitySlot;
 s32 fn_8001e6c4(ActivitySlot *);
-s32 fn_8025bf80(s32, s32);
+s32 __ct__10D_8033df54FP5Owner(s32, s32);
 u32 fn_8001e6fc(M2C_UNK, ActivitySlot *);
 M2C_UNK fn_80022bb8(ActivitySlot *, M2C_UNK);
 
@@ -17,7 +17,7 @@ void fn_80258d58(ActivitySlot *arg0) {
     fn_8001e6c4(arg0);
     temp_r3 = fn_8001e6fc(0x10, arg0);
     if (temp_r3 != 0U) {
-        fn_8025bf80((s32) temp_r3, arg0->owner);
+        __ct__10D_8033df54FP5Owner((s32) temp_r3, arg0->owner);
     }
     fn_80022bb8(arg0, 0);
 }

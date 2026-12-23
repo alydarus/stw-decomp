@@ -7,7 +7,7 @@ extern float sda_m8000;
 extern char D_8035b330[];
 extern void fn_8018fed4(O *);
 extern u32 __cvt_fp2unsigned(float);
-extern void fn_80066f40(void *, int, O *);
+extern void EntityManager_trigger(void *, int, O *);
 static inline u8 can(O *o) {
     u8 r = 0;
     if (o->x1a4 != 0 || o->xd4 == 0) r = 1;
@@ -22,7 +22,7 @@ void fn_80191a80(O *o) {
         if (can(o) && o->x1a8 == 0 && can(o)) {
             o->x1a0 = 0;
             o->x1a8 = __cvt_fp2unsigned(o->xc8 * sda_m8000);
-            fn_80066f40(D_8035b330, o->xd8, o);
+            EntityManager_trigger(D_8035b330, o->xd8, o);
             if (o->xd4 != 0) o->x1a4--;
         }
     } else {

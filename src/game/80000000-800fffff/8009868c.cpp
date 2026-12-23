@@ -24,8 +24,8 @@ struct T {
 struct M54 { void f(); ~M54(); char d[0xee4]; };
 struct X_8020e424 { void Release(); void c3(); ~X_8020e424() { c3(); } char d[0x14]; };    /* Release 8020e424 */
 struct Z { void g(); ~Z(); char d[0x10]; };
-extern void fn(void *, int);
-struct Mid_8031b168 : P, T { M54 m; X_8020e424 x; Z z; virtual void a(); virtual ~Mid_8031b168() { m.f(); x.Release(); fn(q, 1); z.g(); } };
+extern "C" void __dt__8SkeletonFv(void *, int);
+struct Mid_8031b168 : P, T { M54 m; X_8020e424 x; Z z; virtual void a(); virtual ~Mid_8031b168() { m.f(); x.Release(); __dt__8SkeletonFv(q, 1); z.g(); } };
 struct M218 { void f(); ~M218(); char d[0x218]; };
 struct Top : Mid_8031b168 { M218 arr[3]; virtual void a(); virtual ~Top(); };
 Top::~Top() { arr[0].f(); arr[1].f(); arr[2].f(); }

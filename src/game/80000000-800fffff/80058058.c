@@ -9,14 +9,14 @@ typedef struct { char p[0x30]; int total; char p34[0x210 - 0x34]; int grade; } O
 extern int sda_m6630;
 extern void *sda_m7504;
 extern int Score_scale(O *, int);
-extern u32 fn_80206140(void *, int, int);
+extern u32 Rng_range(void *, int, int);
 extern void fn_801cf390(u32);
 extern void fn_800bf40c(void *, int, int, int, u32, int, int, int);
 void fn_80058058(O *o, int a, int b, u32 c, int d, int e, int f) {
     u32 lim;
     b = Score_scale(o, b);
     lim = o->grade * 25;
-    if (fn_80206140(&sda_m6630, 0, 100) < lim) fn_801cf390(c);
+    if (Rng_range(&sda_m6630, 0, 100) < lim) fn_801cf390(c);
     if (c == XP_BOW) c = o->grade + XP_BOW;
     if (c == XP_KILLS) c = o->grade + XP_KILLS;
     if (c == XP_HEAD_SHOT) c = o->grade + XP_HEAD_SHOT;

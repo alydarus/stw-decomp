@@ -54,7 +54,7 @@ void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 double cos(double);
 double sin(double);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 int fn_8004f874(A *, V4 *);
 void fn_8004f4b8(A *, f32);
 }
@@ -117,7 +117,7 @@ D_80318220::D_80318220(A *a, V4 *p) : Mid_80318234(a) {
         f32 ang = a->x50;
         f32 c = cos(ang);
         f32 s = sin(ang);
-        x2c = fn_802d1ea0(p->x, p->z);
+        x2c = atan2(p->x, p->z);
         if (dot(rotY(0.0f, 0.0f, 1.0f, c, s), *p) > 0.0f) {
             setState(a, 0xab);
         } else {

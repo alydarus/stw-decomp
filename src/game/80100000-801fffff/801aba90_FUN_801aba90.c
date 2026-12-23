@@ -12,14 +12,14 @@ typedef struct Effects_188 {
     char m_highlights[0x10];
 } Effects_188;
 
-void FUN_802118c0(void *);
-void FUN_80212a38(void *);
-void FUN_8021375c(void *);
-void FUN_8021f60c(void *);
+void fn_802118c0(void *);
+void fn_80212a38(void *);
+void fn_8021375c(void *);
+void fn_8021f60c(void *);
 
 void fn_801aba90(Effects_188 *o) {
-    FUN_80212a38(o->m_fires);
-    FUN_8021f60c(o->m_blood_pools);
-    FUN_802118c0(o->m_explosion_rings);
-    FUN_8021375c(o->m_highlights);
+    fn_80212a38(o->m_fires);
+    fn_8021f60c(o->m_blood_pools);
+    fn_802118c0(o->m_explosion_rings);
+    fn_8021375c(o->m_highlights);
 }

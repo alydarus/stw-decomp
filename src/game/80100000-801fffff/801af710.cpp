@@ -34,7 +34,7 @@ extern "C" int fn_80214f50(char *, P *, int, float, float);
 extern "C" void fn_801b84e0(O *, V4 *, P *, V4 *, float);
 extern "C" void fn_80040aac(Ob *, int, float);
 extern "C" int fn_80194e68(void *, P *, int);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline int rndi(float q) {
@@ -93,7 +93,7 @@ extern "C" void fn_801af710(O *o) {
             p->x14 = r.y;
             p->x18 = r.z;
             p->x1c = r.w;
-            p->x38 = (float)fn_802d1ea0(p->x10, p->x18);
+            p->x38 = (float)atan2(p->x10, p->x18);
             fn_80040aac(p->x44, p->x40->vb0(), p->x38);
             if (p->x68 == 2) {
                 p->b64.b0 = 1;

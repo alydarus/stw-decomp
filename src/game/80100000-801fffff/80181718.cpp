@@ -45,8 +45,8 @@ extern World *sda_m7538;
 extern void *sda_m7708;
 extern char D_8035b330[];
 extern void memset(void *, int, int);
-extern f32 fn_80012ad0(f32 *);
-extern VObj *fn_8006a218(char *, void *);
+extern f32 fabsf_ptr(f32 *);
+extern VObj *EntityManager_get_entity_mapped(char *, void *);
 extern int fn_801596c4(int, int);
 extern void fn_801806ac(C *, int);
 extern void fn_8018072c(C *, V4 *);
@@ -260,9 +260,9 @@ extern "C" void fn_80181718(W *w, f32 *pos) {
                                 }
                                 case 1:
                                     t1 = bb->x14 - a->x40;
-                                    if (fn_80012ad0(&t1) <= 1.0f) {
+                                    if (fabsf_ptr(&t1) <= 1.0f) {
                                         t2 = bb->x18 - a->x44;
-                                        if (fn_80012ad0(&t2) <= 1.0f && bb->x24 == 0) found = m;
+                                        if (fabsf_ptr(&t2) <= 1.0f && bb->x24 == 0) found = m;
                                     }
                                     break;
                                 case 2:
@@ -372,7 +372,7 @@ extern "C" void fn_80181718(W *w, f32 *pos) {
                                     Q3 *q = (Q3 *)ct->x104;
                                     if (q->x3c.b3) {
                                         if (q->x98) {
-                                            VObj *vo = fn_8006a218(D_8035b330, (void *)q->x98);
+                                            VObj *vo = EntityManager_get_entity_mapped(D_8035b330, (void *)q->x98);
                                             ow = vo->fb0();
                                         } else {
                                             ow = 0;

@@ -42,7 +42,7 @@ extern Rng sda13_m6630;
 extern void *sda13_m6a54;
 int Rng_range(Rng *, int, int);
 f32 Rng_float(Rng *);
-void wrap_if_field_80197254(void *, void *, V4 *);
+void fn_80197254(void *, void *, V4 *);
 u8 fn_80291728(Spawner *t, f32 dt);
 }
 
@@ -65,7 +65,7 @@ u8 fn_80291728(Spawner *t, f32 dt)
                 V4 *p = &v;
                 rot_y(*p, ang);
                 out = *p;
-                wrap_if_field_80197254(sda13_m6a54, t->target, &out);
+                fn_80197254(sda13_m6a54, t->target, &out);
             }
         }
     }

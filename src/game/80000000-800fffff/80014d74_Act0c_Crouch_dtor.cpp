@@ -6,12 +6,12 @@ struct A { int a[3]; void *vtbl; };
 struct A2 : A { };
 struct W { int x0; O *owner; int x8; void *vtbl; };
 extern "C" char D_80311740[];
-extern "C" void fn_80022bbc(W *, int);
+extern "C" void __dt__8ActivityFv(W *, int);
 extern "C" W *Act0c_Crouch_dtor(W *t) {
     if (t) {
         t->vtbl = D_80311740;
         t->owner->f = 0;
-        fn_80022bbc(t, 0);
+        __dt__8ActivityFv(t, 0);
     }
     return t;
 }

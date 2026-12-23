@@ -63,7 +63,7 @@ void fn_802585cc(void *fx, int id);
 void fn_8015a14c(int sound, const Vec3 *pos, int a);
 void fn_8020100c(char *fx, Ch *c, Ch *by);
 u8 fn_8005331c(Ch *c, Ch *by);
-void fn(Ch *c);
+void fn_8015a470(Ch *c);
 void fn_8007b3ec(AnimState *t);
 void FUN_800abb38(AnimState *t, AnimState *from);
 void fn_80023c68(Grab *g);
@@ -123,7 +123,7 @@ void fn_801dee5c(Grab *g)
         if (fn_8005331c(g->target, g->owner)) {
             Ch *o;
             t = g->target;
-            if (!t->f23a.b6) fn(g->owner);
+            if (!t->f23a.b6) fn_8015a470(g->owner);
             else if (!t->f233.b1) fn_8015a14c(0x42, &t->pos, 0);
             o = g->owner;
             if (o->anim.f1b0.b0) fn_8007b3ec(&o->anim);

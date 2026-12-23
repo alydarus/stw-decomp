@@ -12,7 +12,7 @@ typedef struct {
 extern HUD *sda13_m7504;
 u8 fn_80066434(Ent_STOPWATCH *);
 void fn_80066840(Ent_STOPWATCH *);
-void fn_800668a0(Ent_STOPWATCH *);
+void Entity_remove_from_update_list(Ent_STOPWATCH *);
 void fn_800c9114(void *, Ent_STOPWATCH *);
 void fn_800c9608(void *);
 void fn_800c9710(void *);
@@ -26,5 +26,5 @@ void fn_801f5ba8(Ent_STOPWATCH *watch) {
         return;
     }
     fn_800c9710(sda13_m7504->clock);
-    fn_800668a0(watch);
+    Entity_remove_from_update_list(watch);
 }

@@ -3,7 +3,7 @@
 #include "match/C/ctx_C.h"
 extern char D_8033DFA4[];
 extern char D_803C8678[];
-M2C_UNK fn_80022bbc(char *, M2C_UNK);
+M2C_UNK __dt__8ActivityFv(char *, M2C_UNK);
 M2C_UNK fn_801bdeac(M2C_UNK, char *);
 
 char *fn_8025a1cc(char *arg0) {
@@ -23,7 +23,7 @@ char *fn_8025a1cc(char *arg0) {
             M2C_FIELD(arg0, u8 *, 0x15) = 0U;
             fn_801bdeac(((s32)D_803C8678), M2C_FIELD(arg0, char **, 4));
         }
-        fn_80022bbc(arg0, 0);
+        __dt__8ActivityFv(arg0, 0);
     }
     return arg0;
 }

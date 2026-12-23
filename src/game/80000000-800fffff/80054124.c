@@ -14,7 +14,7 @@ typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; T *skeleton; Mtx
 extern Mtx D_80350938;
 extern void *sda_m6a54;
 extern int sda_m6630;
-extern f32 fn_80206100(int *);
+extern f32 Rng_float(int *);
 extern u8 fn_801ab124(void *, const V4 *);
 extern void fn_80197770(void *, V4 *, C3 *);
 extern void fn_801959cc(void *, const O *, int, V4 *, s16, C3, int, int);
@@ -23,11 +23,11 @@ static inline void set3(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z =
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void dustPos(V4 *v, f32 w)
 {
-    set4(v, -fn_80206100(&sda_m6630) + fn_80206100(&sda_m6630), 3.0f * fn_80206100(&sda_m6630) + 7.0f, -fn_80206100(&sda_m6630) + fn_80206100(&sda_m6630), w);
+    set4(v, -Rng_float(&sda_m6630) + Rng_float(&sda_m6630), 3.0f * Rng_float(&sda_m6630) + 7.0f, -Rng_float(&sda_m6630) + Rng_float(&sda_m6630), w);
 }
 static inline void dustVel(V4 *v, f32 w)
 {
-    set4(v, 2.0f * fn_80206100(&sda_m6630) - 1.0f, 5.0f * fn_80206100(&sda_m6630) + 1.0f, 2.0f * fn_80206100(&sda_m6630) - 1.0f, w);
+    set4(v, 2.0f * Rng_float(&sda_m6630) - 1.0f, 5.0f * Rng_float(&sda_m6630) + 1.0f, 2.0f * Rng_float(&sda_m6630) - 1.0f, w);
 }
 static inline u8 idx(const O *o)
 {

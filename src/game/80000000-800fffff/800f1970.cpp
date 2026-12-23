@@ -10,9 +10,9 @@ struct E8 { char p[8]; E8(); ~E8(); };
 struct V { char p[8]; u16 x8; char xa; char pb; E8 *xc; };
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void fn_80078a88(void);
-extern "C" void fn_80074914(void);
+extern "C" void __dt__13Page_80074914Fv(void);
 void *operator new[](unsigned long);
-static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(operator new[](c * 8 + 16), (void *)fn_80078a88, (void *)fn_80074914, 8, c); }
+static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(operator new[](c * 8 + 16), (void *)fn_80078a88, (void *)__dt__13Page_80074914Fv, 8, c); }
 struct It_800f626c {
     char p[0x14];
     It_800f626c(const It_800f626c &o);
@@ -23,7 +23,7 @@ struct It_800f626c {
 struct Map { It_800f626c begin(); It_800f626c end(); };
 struct H { char p[0x318]; Map m; };
 extern "C" char D_8038b774[];
-extern "C" void fn(void *, E8 *, int);
+extern "C" void fn_800a93c0(void *, E8 *, int);
 extern "C" T16 *fn_800ffa88(E8 *);
 extern "C" void fn_800ffa7c(T16 *);
 struct X {
@@ -36,7 +36,7 @@ int X::Init() {
         u32 n;
         it->xc = newarr(n = (u32)(it->x8 + 15) >> 4);
         for (u32 i = 0; i < n; i++) {
-            fn(D_8038b774, &it->xc[i], it->xa);
+            fn_800a93c0(D_8038b774, &it->xc[i], it->xa);
             for (u32 j = 0; j < 16; j++) fn_800ffa7c(fn_800ffa88(&it->xc[i]) + j);
         }
     }

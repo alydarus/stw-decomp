@@ -41,8 +41,8 @@ struct T_80039710 { char pad0[0x64]; T_80039710(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern "C" void Ent_SUCK_POWER_init(T_80039710 *, int);
-void fn_8002ecd4(T_80039710 *, char *, char *);
-void fn_80172114(int, T_80039710 *);
+extern "C" void fn_8002ecd4(T_80039710 *, char *, char *);
+extern "C" void EntityZone_add_entity(int, T_80039710 *);
 typedef struct S80271e24b {
     char p0[0x38];
     int  x38;
@@ -57,6 +57,6 @@ extern "C" T_80039710 *fn_80271e24(S80271e24 *self, S80271e24b **argp) {
     Ent_SUCK_POWER_init(o, s->x70);
     int d = ((int *)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
-    fn_80172114(d, o);
+    EntityZone_add_entity(d, o);
     return o;
 }

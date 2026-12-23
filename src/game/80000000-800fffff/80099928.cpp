@@ -14,7 +14,7 @@ extern "C" S *sda_m69c0;
 extern "C" char D_8035b330[];
 extern "C" u8 FUN_800669d8(O *);
 extern "C" void fn_80066840(O *);
-extern "C" W *fn_8006a218(void *, unsigned);
+extern "C" W *EntityManager_get_entity_mapped(void *, unsigned);
 extern "C" int fn_80216f88(void *, int);
 extern "C" float fn_80216cf4(void *, V3 *, float);
 extern "C" float fn_80216f70(float);
@@ -24,7 +24,7 @@ extern "C" void fn_80099928(O *o) {
     if (o->x1c != 0) return;
     fn_80066840(o);
     if (o->x3c) {
-        o->x40 = fn_8006a218(D_8035b330, o->x3c);
+        o->x40 = EntityManager_get_entity_mapped(D_8035b330, o->x3c);
         o->v20 = *o->x40->pos();
     } else {
         o->x40 = 0;

@@ -17,7 +17,7 @@ extern u32 D_8038ca98[];
 extern "C" u8 FUN_800669d8(Ent *e);
 extern "C" int fn_800ab310(u32 *t, int g, int k);
 extern "C" int fn_800ab230(u32 *t, u8 a, u8 b);
-extern "C" int FUN_800ab3ac(u32 *t, int v);
+extern "C" int fn_800ab3ac(u32 *t, int v);
 extern "C" void fn_800ab3c0(u32 *t, u8 a, u8 b, u8 m);
 
 extern "C" void Ent_TYPE_45_Trigger(Ent *self, u32 on) {
@@ -27,7 +27,7 @@ extern "C" void Ent_TYPE_45_Trigger(Ent *self, u32 on) {
             u8 otherGroup = fn_800ab310(D_8038ca98, squad, 0x55);
             u8 relation = fn_800ab230(D_8038ca98, group, otherGroup);
             if (self->squadOverride[squad])
-                relation = FUN_800ab3ac(D_8038ca98, self->squadOverride[squad]);
+                relation = fn_800ab3ac(D_8038ca98, self->squadOverride[squad]);
             fn_800ab3c0(D_8038ca98, group, otherGroup, relation);
         }
     }

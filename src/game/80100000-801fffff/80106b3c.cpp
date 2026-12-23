@@ -72,11 +72,11 @@ struct TokenPool {
 };
 struct Script;
 extern "C" {
-u8 fn_800f1ac4(Script *, void *);
+u8 load__1XFPCc(Script *, void *);
 u8 FUN_801081d4(Script *);
 u8 FUN_8010a758(Script *);
 u8 FUN_8010e688(Script *);
-u8 fn_800f1970(Script *);
+u8 Init__1XFv(Script *);
 u8 fn_800f335c(Script *);
 }
 /* a menu script: a table of names for each kind of thing in it */
@@ -96,7 +96,7 @@ Script::Script(int a, void *file)
       name3(7, String(), String(" ")), name4(7, String(), String(" ")), name5(7, String(), String(" ")),
       name6(7, String(), String(" ")), name7(31, String(), String(" ")), name8(1000, String(), String(" ")),
       name9(127, String(), String(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
-    if (!fn_800f1ac4(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
-        !fn_800f1970(this) || !fn_800f335c(this))
+    if (!load__1XFPCc(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
+        !Init__1XFv(this) || !fn_800f335c(this))
         x0 = 0;
 }

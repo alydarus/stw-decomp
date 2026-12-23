@@ -30,7 +30,7 @@ struct O {
     u32 x48;
 };
 extern "C" u8 FUN_800669d8(O *);
-extern "C" void fn_80066f40(void *, int, O *);
+extern "C" void EntityManager_trigger(void *, int, O *);
 extern "C" u32 fn_802060e0(void *);
 extern "C" void fn_8006a8f0(void *, A *, V4 *, int, int, int, int, int, int);
 extern "C" char D_8035b330[];
@@ -40,11 +40,11 @@ void fn_8017d4bc(O *o, A *a) {
     if (FUN_800669d8(o) && o->x44 < o->x1c) {
         o->x44++;
         if (o->x44 <= o->x18) {
-            fn_80066f40(D_8035b330, o->x2c, o);
+            EntityManager_trigger(D_8035b330, o->x2c, o);
             return;
         }
-        fn_80066f40(D_8035b330, o->x30, o);
-        if (o->x44 == o->x1c) fn_80066f40(D_8035b330, o->x34, o);
+        EntityManager_trigger(D_8035b330, o->x30, o);
+        if (o->x44 == o->x1c) EntityManager_trigger(D_8035b330, o->x34, o);
         if (o->x48 < o->x28) {
             u8 hit = 0;
             if (fn_802060e0(&sda_m6630) < o->x20) hit = 1;
@@ -58,10 +58,10 @@ void fn_8017d4bc(O *o, A *a) {
                 v.w = p->w;
                 fn_8006a8f0(D_8035b330, a, &v, o->x14, 0, 0, 0, 0, 0);
                 o->x48++;
-                fn_80066f40(D_8035b330, o->x3c, o);
-                if (o->x48 == o->x28) fn_80066f40(D_8035b330, o->x40, o);
+                EntityManager_trigger(D_8035b330, o->x3c, o);
+                if (o->x48 == o->x28) EntityManager_trigger(D_8035b330, o->x40, o);
             } else {
-                fn_80066f40(D_8035b330, o->x38, o);
+                EntityManager_trigger(D_8035b330, o->x38, o);
             }
         }
     }

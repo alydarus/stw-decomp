@@ -59,7 +59,7 @@ struct EntityManager {
 extern "C" {
 extern EntityManager D_8035b330;
 u8 fn_80066998(Entity *);       /* its parents are enabled */
-Entity *fn_8006a218(EntityManager *, int id);
+Entity *EntityManager_get_entity_mapped(EntityManager *, int id);
 }
 /* vtable 0x8033a548 */
 struct ResponseTrigger : Entity {
@@ -69,7 +69,7 @@ struct ResponseTrigger : Entity {
 };
 void ResponseTrigger::Trigger() {
     if (!fn_80066998(this)) return;
-    Responder *s = fn_8006a218(&D_8035b330, target)->vb4();
+    Responder *s = EntityManager_get_entity_mapped(&D_8035b330, target)->vb4();
     if (s) {
         Response *t = s->v15c();
         if (t) t->v148(x18, 0);

@@ -4,15 +4,15 @@
 struct E { int w; unsigned short h4; unsigned short h6; };
 struct V { char d[0x14]; };
 struct T { char p[0xd4]; int w0xd4, w0xd8, w0xdc, w0xe0; unsigned short h0xe4, h0xe6, h0xe8, h0xea; char q[4]; struct V v; int i; int j; };
-extern void base_800f47d4(struct T *);
-extern struct E *get(struct V *, int);
+extern void run__1SFv(struct T *);
+extern struct E *fn_800ff20c(struct V *, int);
 extern unsigned fn_800ff1b8(struct V *);
 void fn_800f5c9c(struct T *t) {
-    base_800f47d4(t);
-    if (t->j++ >= get(&t->v, t->i)->h4) {
+    run__1SFv(t);
+    if (t->j++ >= fn_800ff20c(&t->v, t->i)->h4) {
         t->i = (t->i + 1) % fn_800ff1b8(&t->v);
         t->j = 0;
     }
-    t->w0xd8 = t->w0xe0 = t->w0xdc = t->w0xd4 = get(&t->v, t->i)->w;
-    t->h0xe4 = t->h0xe6 = t->h0xe8 = t->h0xea = get(&t->v, t->i)->h6;
+    t->w0xd8 = t->w0xe0 = t->w0xdc = t->w0xd4 = fn_800ff20c(&t->v, t->i)->w;
+    t->h0xe4 = t->h0xe6 = t->h0xe8 = t->h0xea = fn_800ff20c(&t->v, t->i)->h6;
 }

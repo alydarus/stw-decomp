@@ -6,8 +6,8 @@ typedef struct { char p[0x10]; float x10; } S;
 typedef struct { char p[0x50]; float x50; char p54[0x1c4 - 0x54]; u8 x1c4; char p1c5[0x233 - 0x1c5]; F8 f233; char p234[0x310 - 0x234]; S *x310; } A;
 typedef struct { char p[4]; A *x4; char p8[0x44 - 8]; u8 x44; } O;
 extern float D_80360434[];
-extern float fn_80012ad0(float *);
-extern void fn_8001b684(O *, float);
+extern float fabsf_ptr(float *);
+extern void f__10A_8001b684Ff(O *, float);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -20,8 +20,8 @@ u8 fn_8001b470(O *o, float t) {
     float lim;
     if (o->x44) lim = 2.0f * step;
     else lim = 20.0f * step;
-    if (fn_80012ad0(&d) > lim) {
-        fn_8001b684(o, d);
+    if (fabsf_ptr(&d) > lim) {
+        f__10A_8001b684Ff(o, d);
         return 0;
     }
     o->x4->f233.a6 = 1;

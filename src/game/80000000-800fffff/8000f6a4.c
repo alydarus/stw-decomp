@@ -56,10 +56,10 @@ inline static f32 My_sqrtf(f32 x)
 typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct O { char p[0x1b0]; F8 anim_flags; char p1b1[3]; f32 pitch; } O;
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 void fn_8000f6a4(f32 *out, O *o, V3 *v) {
     f32 len = My_sqrtf(v->x * v->x + v->z * v->z);
-    f32 angle = -(f32)fn_802d1ea0(v->y, len);
+    f32 angle = -(f32)atan2(v->y, len);
     f32 drop = -(0.008f * len);
     f32 target = angle + drop;
     f32 delta = target - *out;

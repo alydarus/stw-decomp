@@ -9,7 +9,7 @@
 #include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/NMWException.h"
 struct S_8038d6b8;
 extern "C" S_8038d6b8 *fn_800de6a8(S_8038d6b8 *);
-extern "C" S_8038d6b8 *FUN_800de614(S_8038d6b8 *, short);
+extern "C" S_8038d6b8 *__dt__6ShadowFv(S_8038d6b8 *, short);
 struct S_8038d6b8 {
     u8 x0[0xa8];
     S_8038d6b8();
@@ -20,5 +20,5 @@ static StartupHalf sda_m70c4(0x4000);
 static StartupColour D_8038d660[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static StartupMatrix D_8038d66c(-2000.0f);
 static DestructorChain dtor_link;
-inline S_8038d6b8::S_8038d6b8() { __register_global_object(fn_800de6a8(this), (void *)FUN_800de614, &dtor_link); }
+inline S_8038d6b8::S_8038d6b8() { __register_global_object(fn_800de6a8(this), (void *)__dt__6ShadowFv, &dtor_link); }
 S_8038d6b8 D_8038d6b8;

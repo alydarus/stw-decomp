@@ -5,7 +5,7 @@ extern char D_80477538[0x34];
 void __begin_critical_region(int);
 void __end_critical_region(int);
 void *memset(void *, int, unsigned);
-int fn_y(void *, int);
+int fn_802c3dd8(void *, int);
 int fn_802c3d04(int a) {
     int r;
     __begin_critical_region(1);
@@ -13,7 +13,7 @@ int fn_802c3d04(int a) {
         memset(D_80477538, 0, 0x34);
         sda13_m5b10 = 1;
     }
-    r = fn_y(D_80477538, a);
+    r = fn_802c3dd8(D_80477538, a);
     __end_critical_region(1);
     return r;
 }

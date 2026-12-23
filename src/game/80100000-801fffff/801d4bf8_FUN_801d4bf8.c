@@ -9,9 +9,9 @@ typedef struct {
     Character *target;
 } Ent_SHOOTER;
 
-extern void fn_800668a0(Ent_SHOOTER *shooter);
+extern void Entity_remove_from_update_list(Ent_SHOOTER *shooter);
 
 void FUN_801d4bf8(Ent_SHOOTER *shooter) {
     shooter->target = 0;
-    fn_800668a0(shooter);
+    Entity_remove_from_update_list(shooter);
 }

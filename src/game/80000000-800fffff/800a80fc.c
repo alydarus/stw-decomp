@@ -13,8 +13,8 @@ extern char D_8031bb44[];
 extern void *sda_m7538;
 extern void fn_800563b8(struct Character *);
 extern void fn_8005fe0c(void *, V4 *);
-extern void fn_800a0ad8(struct Health *);
-extern void fn_80022bbc(struct Activity *, int);
+extern void ClearFlag42__7TacticsFv(struct Health *);
+extern void __dt__8ActivityFv(struct Activity *, int);
 struct Activity *fn_800a80fc(struct Activity *p) {
     if (p != 0) {
         V4 t;
@@ -31,8 +31,8 @@ struct Activity *fn_800a80fc(struct Activity *p) {
         t.w = p->owner->pos.w;
         fn_8005fe0c(sda_m7538, &t);
         p->owner->health.mode = p->saved_mode;
-        if (p->owner->health.stats->f79.a4) fn_800a0ad8(&p->owner->health);
-        fn_80022bbc(p, 0);
+        if (p->owner->health.stats->f79.a4) ClearFlag42__7TacticsFv(&p->owner->health);
+        __dt__8ActivityFv(p, 0);
     }
     return p;
 }

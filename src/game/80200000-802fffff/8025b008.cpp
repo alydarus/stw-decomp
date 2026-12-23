@@ -89,8 +89,8 @@ struct S {
 };
 extern f32 D_80360434[];
 extern f32 sda13_m8000;
-extern "C" double fn_802d1ea0(double, double);
-extern "C" void fn_8001e704(S *, f32 *);
+extern "C" double atan2(double, double);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(S *, f32 *);
 
 /* leap/charge controller: moves the owner towards (x10, x18) at speed x20, timed by the frame bytes of the current anim, and turns it that way */
 extern "C" void fn_8025b008(S *s) {
@@ -148,12 +148,12 @@ extern "C" void fn_8025b008(S *s) {
                 p = s->x4;
                 d *= step;
                 P4 pos(p->x14 + d.x, p->x18 + d.y, p->x1c + d.z);
-                fn_8001e704(s, &pos.x);
+                SetMoveGoal__8ActivityFRC4Vec4(s, &pos.x);
             }
         }
     }
     if (s->x24 == 0 || s->x28) {
-        f32 a = (f32)fn_802d1ea0(d.x, d.z);
+        f32 a = (f32)atan2(d.x, d.z);
         O *p = s->x4;
         f32 turn, step, cur;
         cur = p->yaw;

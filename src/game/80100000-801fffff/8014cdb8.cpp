@@ -104,7 +104,7 @@ void fn_8014e474(Guide *, int, int, int);
 void fn_8005cf58(void *);
 void fn_8014e690(int);
 void fn_8014e520(int);
-f32 fn_80206100(int *);
+f32 Rng_float(int *);
 void fn_8014dc64(Guide *);
 void fn_8014d7ec(Guide *, Vec3 *);
 void fn_8014cdb8(Guide *guide);
@@ -351,11 +351,11 @@ void fn_8014cdb8(Guide *guide) {
         if (guide->actor->activityId == 0x9f || guide->actor->activityId == 0x97 || guide->actor->activityId == 0x9e || guide->actor->activityId == 0x9a) {
             static Countdown pause(0.0f);
             if (pause.left <= 0.0f) {
-                fn_80206100(&sda_m6630);
-                fn_80206100(&sda_m6630);
-                fn_80206100(&sda_m6630);
-                fn_80206100(&sda_m6630);
-                fn_80206100(&sda_m6630);
+                Rng_float(&sda_m6630);
+                Rng_float(&sda_m6630);
+                Rng_float(&sda_m6630);
+                Rng_float(&sda_m6630);
+                Rng_float(&sda_m6630);
                 pause.left = 0.5f;
             } else {
                 pause.left = pause.left - D_80360434.step;

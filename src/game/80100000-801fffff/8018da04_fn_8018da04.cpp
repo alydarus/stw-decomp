@@ -90,7 +90,7 @@ extern "C" {
 extern u32 D_8038ca98[];
 extern int sda_m6630;
 extern Character *sda_m7708;
-f32 fn_80206100(int *rng);
+f32 Rng_float(int *rng);
 void fn_8001fbcc(Activity *a, Character *target, Target *other);
 void fn_8018ecec(Cue *q);
 }
@@ -136,7 +136,7 @@ extern "C" void fn_8018da04(Ctl *c)
     arm(c);
     if (busy(c->x28->xfc)) {
         Character *pl = sda_m7708;
-        if (allied(c->x2c->x232, pl->x232) || fn_80206100(&sda_m6630) < 0.15f)
+        if (allied(c->x2c->x232, pl->x232) || Rng_float(&sda_m6630) < 0.15f)
             fn_8001fbcc(&c->x2c->activity, c->xf8, sda_m7708->xc8);
         else if (sda_m7708->x598)
             fn_8001fbcc(&c->x2c->activity, c->xf8, sda_m7708->member(sda_m7708->x598 - 1)->xc8);

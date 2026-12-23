@@ -37,14 +37,14 @@ struct Q {
 };
 extern "C" {
 extern int sda_m6630;
-f32 fn_80206100(int *);
+f32 Rng_float(int *);
 void FUN_8019aa64(C4Pair *, void *);
 void fn_8027674c(const P *a, const P *b, Q *q, void *out, const C4Pair *fixed);
 }
 void fn_8027674c(const P *a, const P *b, Q *q, void *out, const C4Pair *fixed)
 {
-    f32 s = fn_80206100(&sda_m6630);
-    f32 t = fn_80206100(&sda_m6630);
+    f32 s = Rng_float(&sda_m6630);
+    f32 t = Rng_float(&sda_m6630);
     q->x1 = q->x2 = a->x0 + (s16)(s * (b->x0 - a->x0));
     q->x3 = a->x1 + (u8)(s * (b->x1 - a->x1));
     C4Pair c;

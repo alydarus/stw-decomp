@@ -61,7 +61,7 @@ extern "C" u8 fn_8012b22c(Brain *, Fighter *, int, int, float);
 extern "C" void fn_80125968(Brain *, Fighter *, int, float);
 extern "C" u8 fn_800a1a44(Stats **);
 extern "C" void fn_8012b848(Brain *);
-extern "C" Thing *fn_8006a218(char *, void *);
+extern "C" Thing *EntityManager_get_entity_mapped(char *, void *);
 #define RING_POSTN(MGR, TYPE, MSG, SLOT) \
     r_->pending |= (TYPE); i_ = r_->write; st_ = i_; \
     do { (SLOT) = &r_->slot[i_]; \
@@ -160,7 +160,7 @@ static inline u8 KeepTarget(Brain *o) {
 }
 static inline Fighter *owner(Weapon *x) {
     if (x->f3c.a4) {
-        if (x->x98) return fn_8006a218(D_8035b330, x->x98)->owner();
+        if (x->x98) return EntityManager_get_entity_mapped(D_8035b330, x->x98)->owner();
         return 0;
     }
     return x->x2c;

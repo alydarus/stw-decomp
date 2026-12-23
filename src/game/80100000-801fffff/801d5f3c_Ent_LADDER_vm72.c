@@ -15,11 +15,11 @@ typedef struct {
 } Ent_LADDER;
 
 extern void fn_801d6750(Ent_LADDER *ladder);
-extern void fn_800668a0(Ent_LADDER *ladder);
+extern void Entity_remove_from_update_list(Ent_LADDER *ladder);
 
 void Ent_LADDER_vm72(Ent_LADDER *ladder) {
     fn_801d6750(ladder);
     if (ladder->users.count == 0) {
-        fn_800668a0(ladder);
+        Entity_remove_from_update_list(ladder);
     }
 }

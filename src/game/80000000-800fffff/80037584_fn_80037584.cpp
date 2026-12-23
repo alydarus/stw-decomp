@@ -115,7 +115,7 @@ void fn_800404ac(Fighter *f);
 void fn_800df710(SceneLighting *l, u8 alpha);
 void fn_800df73c(SceneLighting *l);
 void fn_80191f9c(f32 t);
-void fn_800666ac(GrabState *g);
+void Entity_trigger_self(GrabState *g);
 void fn_800440ec(Fighter *f, void *target, u8 flag);
 void fn_80037584(GrabState *g);
 }
@@ -193,7 +193,7 @@ struct GrabState {
         flags.f40 = 0;
         Fighter *actor = fighter;
         if (x50) actor->f239.f10 = 1;
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->x554, 1);
     }
 };

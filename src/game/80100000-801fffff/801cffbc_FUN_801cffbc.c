@@ -22,7 +22,7 @@ typedef struct {
 } EntityManager;
 
 extern EntityManager D_8035B330;
-void fn_80066f40(EntityManager *, int, u32);
+void EntityManager_trigger(EntityManager *, int, u32);
 void fn_80066840(Trigger *);
 
 void fn_801cffbc(Trigger *trigger, void *unused, u32 arg) {
@@ -30,7 +30,7 @@ void fn_801cffbc(Trigger *trigger, void *unused, u32 arg) {
         if (trigger->triggerDelay != 0) {
             trigger->pendingArg = arg;
         } else {
-            fn_80066f40(&D_8035B330, trigger->id, arg);
+            EntityManager_trigger(&D_8035B330, trigger->id, arg);
         }
         if (trigger->triggerDelay != 0 || trigger->removeDelay != 0) {
             fn_80066840(trigger);

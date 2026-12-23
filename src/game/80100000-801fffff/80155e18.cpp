@@ -123,7 +123,7 @@ inline void HydraHeads::Reset() {
     }
 }
 extern HydraHeads *sda_m6ee8;
-void fn_80066840(HydraHeads *);
+extern "C" void fn_80066840(HydraHeads *);
 extern "C" HydraHeads *fn_80155e18() {
     if (sda_m6ee8 == 0) {
         /* made in place in its block: the original keeps both pointers (mr r30, r31 at 0x80155e9c) */

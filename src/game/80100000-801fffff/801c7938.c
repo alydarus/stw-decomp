@@ -14,7 +14,7 @@ extern M D_803ca968;
 extern char D_8035b330[];
 extern void fn_8006a8f0(char *, struct Ent *, V4 *, int, int, int, int, int, int);
 extern void fn_801eda98(struct C0 *, int);
-extern void fn_80022bbc(struct O *, int);
+extern void __dt__8ActivityFv(struct O *, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 static inline M *getM(struct Ent *e) {
     struct L *l = e->x188;
@@ -38,7 +38,7 @@ struct O *fn_801c7938(struct O *p) {
             fn_801eda98(p->x4->xc0, 0);
         }
         p->x4->f352.a1 = 1;
-        fn_80022bbc(p, 0);
+        __dt__8ActivityFv(p, 0);
     }
     return p;
 }

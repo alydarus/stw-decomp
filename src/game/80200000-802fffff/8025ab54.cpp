@@ -20,7 +20,7 @@ extern "C" D D_8035b330;
 extern "C" char D_8030c8d0[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" C *fn_8006a260(D *, char *, int);
-extern "C" void fn_80066f40(D *, u16, E *);
+extern "C" void EntityManager_trigger(D *, u16, E *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030c8d0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -59,7 +59,7 @@ void fn_8025ab54(O *o) {
                     sprintf(buf, "_Spawner_%s_Cloners", g->xc8->v8());
                     g->xcc = fn_8006a260(&D_8035b330, buf, 1);
                 }
-                fn_80066f40(&D_8035b330, g->xcc->x6, o->x4);
+                EntityManager_trigger(&D_8035b330, g->xcc->x6, o->x4);
             }
             o->x4->f236.a2 = 1;
         }

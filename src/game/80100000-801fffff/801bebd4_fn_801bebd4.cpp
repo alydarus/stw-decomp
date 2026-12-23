@@ -66,7 +66,7 @@ void fn_800df55c(void *a, f32 k);
 void fn_800a1324(CombatState *combat);
 void fn_801bf27c(Gush *g);
 void fn_8028d178(Clip *c, int id);
-void fn_80066f40(Game *g, int id, int a);
+void EntityManager_trigger(Game *g, int id, int a);
 u8 fn_801bf380(Gush *g);
 void fn_800df578(void *a, f32 k);
 void fn_801bf2bc(Gush *g);
@@ -74,7 +74,7 @@ u8 fn_801bf310(Gush *g);
 void arr_801bf348(Gush *g, Ch *c);
 void fn_80147070(void *a);
 void Entity_set_enabled(BloodGush *o, int a);
-void fn_800668a0(BloodGush *o);
+void Entity_remove_from_update_list(BloodGush *o);
 u8 fn_80066434(BloodGush *o);
 }
 
@@ -98,7 +98,7 @@ extern "C" void fn_801bebd4(BloodGush *o)
                     fn_8001eb28(&o->victim->activity, &o->gush->pos, o->gush->x40);
                     fn_801bf27c(o->gush);
                     fn_8028d178(g->clip, o->clip_id);
-                    fn_80066f40(&D_8035b330, g->clip->id, 0);
+                    EntityManager_trigger(&D_8035b330, g->clip->id, 0);
                     o->state = 2;
                 }
             }
@@ -136,7 +136,7 @@ extern "C" void fn_801bebd4(BloodGush *o)
                 if (k) {
                     arr_801bf348(a, o->victim);
                 } else {
-                    fn_80066f40(&D_8035b330, g->clip->id, 0);
+                    EntityManager_trigger(&D_8035b330, g->clip->id, 0);
                     fn_800df55c(D_8038d9e0, 0.0f);
                     o->state = 4;
                 }
@@ -158,13 +158,13 @@ extern "C" void fn_801bebd4(BloodGush *o)
                 o->state = 0;
                 o->victim = NULL;
                 Entity_set_enabled(o, 0);
-                fn_800668a0(o);
+                Entity_remove_from_update_list(o);
             } else {
                 o->state = 0;
                 o->victim = NULL;
-                fn_800668a0(o);
+                Entity_remove_from_update_list(o);
             }
-            if (!fn_80066434(o)) fn_800668a0(o);
+            if (!fn_80066434(o)) Entity_remove_from_update_list(o);
             break;
         }
     } while (again);

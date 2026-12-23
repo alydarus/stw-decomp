@@ -67,7 +67,7 @@ extern int sda_m6630;
 extern "C" {
 int fn_80199c64(void *, V4 *, void *);
 void fn_8019a710(char *, Sprite *);
-u32 fn_80206140(void *, int, int);
+u32 Rng_range(void *, int, int);
 int fn_801a2478(Glow *o, int a, V4 *at, int kind);
 }
 int fn_801a2478(Glow *o, int a, V4 *at, int kind) {
@@ -91,7 +91,7 @@ int fn_801a2478(Glow *o, int a, V4 *at, int kind) {
             s->SetColor(r, g, b, alpha >> 2);
             s->SetPos(*o->at);
             s->SetSize(big.f);
-            s->SetAngle(fn_80206140(&sda_m6630, 0, 0xff));
+            s->SetAngle(Rng_range(&sda_m6630, 0, 0xff));
         } else {
             s->SetColor(r, g, b, alpha);
             s->SetPos(*o->at);

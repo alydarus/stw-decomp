@@ -4,10 +4,10 @@ typedef struct { int w[16]; } S;
 typedef struct { char p[0x190]; struct { char q[8]; S s; } e[1]; } A;
 typedef struct { char p[0x4c0]; S s; } B;
 extern char D_80359ce0[];
-extern void *fn_80062af0(char *, int);
+extern void *Table_get_word(char *, int);
 extern void fn_800808b8(void *, void *);
 void fn_80203f98(A *a, B *b, int i) {
-    void *h = fn_80062af0(D_80359ce0 + 0x18, 0x4c);
+    void *h = Table_get_word(D_80359ce0 + 0x18, 0x4c);
     a->e[i].s = b->s;
     fn_800808b8(h, &a->e[i]);
 }

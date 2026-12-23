@@ -40,7 +40,7 @@ struct Voice3D_80264100 {
 
 extern "C" u8 D_8044ac18[];
 extern "C" f32 sda_m7b58;
-extern "C" void copyret(Mtx44_80264100 *dst, void *src);
+extern "C" void fn_80264fc4(Mtx44_80264100 *dst, void *src);
 extern "C" void PSMTXMultVec(Mtx44_80264100 *m, Vec3_80264100 *src, Vec3_80264100 *dst);
 extern "C" double atan(double x);
 
@@ -50,7 +50,7 @@ extern "C" void fn_80264100(Voice3D_80264100 *vc)
     Vec3_80264100 rel;
     f32 bear, elev;
 
-    copyret(&view, D_8044ac18);
+    fn_80264fc4(&view, D_8044ac18);
     PSMTXMultVec(&view, &vc->where, &rel);
     if (rel.z > 0.0f) {
         if (rel.x > 0.0f) {

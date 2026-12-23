@@ -10,13 +10,13 @@ typedef struct {
 } Ballista3;
 
 extern char D_8035b330[];
-void *fn_8006a218(char *, s32);
+void *EntityManager_get_entity_mapped(char *, s32);
 void Entity_set_enabled(void *, s32);
 
 void fn_8018fe78(Ballista3 *ballista) {
     if (ballista->hidden) {
-        Entity_set_enabled(fn_8006a218(D_8035b330, ballista->entityIndex), 0);
+        Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, ballista->entityIndex), 0);
     } else {
-        Entity_set_enabled(fn_8006a218(D_8035b330, ballista->entityIndex), 1);
+        Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, ballista->entityIndex), 1);
     }
 }

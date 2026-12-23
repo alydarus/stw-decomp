@@ -33,9 +33,9 @@ typedef struct {
     int pending;
 } Task;
 
-extern void fn_80131d00(Task *t);
-extern void fn_80131fc8(Task *t);
-extern void fn_80131e6c(Task *t, int force);
+extern "C" void fn_80131d00(Task *t);
+extern "C" void fn_80131fc8(Task *t);
+extern "C" void fn_80131e6c(Task *t, int force);
 
 static inline AnimId wanted(Task *t) { return (AnimId)t->wantedAnim; }
 static inline AnimId current(Animator *a) { return a->current; }

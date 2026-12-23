@@ -27,12 +27,12 @@ struct Entity {
 struct EntityManager;
 extern "C" EntityManager D_8035b330;
 struct ActRideLadon { char p0[0x20]; Character *owner; char p24[0x30]; int ladonId; Character *ladon; };
-extern "C" Entity *fn_8006a218(EntityManager *, int id);
+extern "C" Entity *EntityManager_get_entity_mapped(EntityManager *, int id);
 extern "C" void fn_801ea508(ActivitySlot *, Character *);
 /* vtable 0x803318A4, slot +0x120 */
 extern "C" void fn_801ea1d0(ActRideLadon *o) {
     if (!o->ladon)
-        o->ladon = fn_8006a218(&D_8035b330, o->ladonId)->GetCharacter();
+        o->ladon = EntityManager_get_entity_mapped(&D_8035b330, o->ladonId)->GetCharacter();
     Character *owner = o->owner;
     u8 busy = 0;
     if (owner->activity.flags.b5 || owner->activity.flags.b6) busy = 1;

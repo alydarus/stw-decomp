@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 struct S { u8 pad[6]; u16 n; int pad2; int *arr; u8 q[1]; };
 u8 FUN_802892f8(int, int, void *, f32);
-void fn_80288e44(int, void *);
+void Release__6SpriteFP8FreeList(int, void *);
 void fn_80288c1c(struct S *p, int a, f32 x) {
     int i;
     for (i = 0; i < p->n; i++) {
         if (!FUN_802892f8(p->arr[i], a, (void *)&p->q, x)) {
             u16 t;
             p->n = p->n - 1;
-            fn_80288e44(p->arr[i], (void *)&p->q);
+            Release__6SpriteFP8FreeList(p->arr[i], (void *)&p->q);
             t = p->n;
             if (t != i) {
                 int u = p->arr[t];

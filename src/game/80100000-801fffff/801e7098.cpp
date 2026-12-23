@@ -21,7 +21,7 @@ struct Character {
 };
 extern "C" void fn_8018072c(H *, void *);
 extern "C" void fn_80180b20(H *, void *);
-extern "C" u8 fn_801e5bd8(void *, void *);
+extern "C" u8 Update__6ChargeFi(void *, void *);
 extern "C" void fn_80022560(void *, void *, void *, int);
 struct Charge {
     char p0[4];
@@ -53,7 +53,7 @@ struct T {
 extern "C" void fn_801e7098(T *t) {
     if (t->fighter->f23a.b6) t->fa5.b1 = 0;
     t->charge.flags.b0 = t->fa5.b1 && t->charge.gauge >= t->charge.full;
-    if (fn_801e5bd8(&t->charge, t->target) && t->fighter->activityId == 0x64) {
+    if (Update__6ChargeFi(&t->charge, t->target) && t->fighter->activityId == 0x64) {
         Character *o = t->fighter;
         o->f24c.b1 = 1;
         o->f24c.b4 = 1;

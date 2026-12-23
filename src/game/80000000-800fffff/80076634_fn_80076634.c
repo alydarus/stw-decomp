@@ -36,14 +36,14 @@ typedef struct B_8038b774 {
 extern B_8038b774 D_8038b774;
 
 void fn_800a9484(B_8038b774 *b);
-void FUN_800a94a8(B_8038b774 *b, E_80076634 *e);
+void Handle__8ItemListFPC7Message(B_8038b774 *b, E_80076634 *e);
 void fn_800a949c(B_8038b774 *b);
 
 static inline void P_80076634_x7620(P_80076634 *p) {
     u32 j;
 
     for (j = 0; j < 0x39; j++) {
-        FUN_800a94a8(&D_8038b774, &p->x7620[j]);
+        Handle__8ItemListFPC7Message(&D_8038b774, &p->x7620[j]);
     }
 }
 

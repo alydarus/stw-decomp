@@ -64,12 +64,12 @@ typedef struct O {
 } O;
 extern "C" {
 extern f32 D_804782E0[16];
-extern u8 fn_8003aee0(Y *, void *, float);
+extern u8 attacker_in_front_of(Y *, void *, float);
 extern u8 fn_8003af04(A *, float *, float);
 extern void fn_8008cd7c(void *, float *, float);
 extern u8 fn_80066434(W *);
-extern float fn_80012ad0(float *);
-extern double fn_802d1ea0(double, double);
+extern float fabsf_ptr(float *);
+extern double atan2(double, double);
 extern u8 fn_8013e23c(O *, float);
 extern u8 fn_8013e3b4(O *, u8, float); // third (float) arg as passed by the exact caller in FP/game (fn_8013e3b4(o, 1, 3.1415927f - d))
 double __frsqrte(double);
@@ -143,12 +143,12 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline float yaw(B *b, A *a) { return (float)fn_802d1ea0(a->x14 - b->x54, a->x1c - b->x5c); }
+static inline float yaw(B *b, A *a) { return (float)atan2(a->x14 - b->x54, a->x1c - b->x5c); }
 extern "C" u8 fn_8013da44(O *o) {
     float diff;
     if (!o->b10 && !o->b04) return 0;
     if (o->x2c->x320 > 36.0f) return 0;
-    if (!fn_8003aee0(o->x3c, o->x2c, 0.85f)) return 0;
+    if (!attacker_in_front_of(o->x3c, o->x2c, 0.85f)) return 0;
     {
         X *t = o->x34;
         if (flagged(t)) {
@@ -185,12 +185,12 @@ extern "C" u8 fn_8013da44(O *o) {
             return 0;
         }
         a0 = yaw(o->x30, o->x2c);
-        d = wrap((float)fn_802d1ea0(d2.x, d2.z) - a0, 6.2831855f);
-        a2 = (float)fn_802d1ea0(d1.x, d1.z);
-        if (fn_80012ad0(&d) < 1.88495576f) return fn_8013e23c(o, wrap(3.1415927f + a2, 6.2831855f));
+        d = wrap((float)atan2(d2.x, d2.z) - a0, 6.2831855f);
+        a2 = (float)atan2(d1.x, d1.z);
+        if (fabsf_ptr(&d) < 1.88495576f) return fn_8013e23c(o, wrap(3.1415927f + a2, 6.2831855f));
         if (o->x2c->x320 > 9.0f) return 0;
         if (o->b40) {
-            if (!fn_8013e3b4(o, d > 0.0f, fn_80012ad0(&d))) {
+            if (!fn_8013e3b4(o, d > 0.0f, fabsf_ptr(&d))) {
                 o->setstate(AIS_9);
                 return 0;
             }

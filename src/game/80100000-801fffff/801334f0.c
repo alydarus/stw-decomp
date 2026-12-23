@@ -18,18 +18,18 @@ typedef struct { char p0[0x65]; BF x65; } S;
 typedef struct { char p0[0x28]; W *x28; P *x2c; char p30[4]; S *x34; u16 x38; char p3a[2]; T *x3c; char p40[4]; T *x44; char p48[4]; int x4c; float x50; u16 x54; BF x56; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
-s8 fn_80206120(void *, int);
-float fn_80206100(void *);
+s8 Rng_int(void *, int);
+float Rng_float(void *);
 void fn_8001ed4c(BF *, T *, int, int);
 void fn_80131fc8(O *);
-void fn_80136654(S *);
+void Stop__10MoveModuleFv(S *);
 static inline void apply(O *o, int s) {
     if (o->x4c == s) return;
     o->x4c = s;
     switch (s) {
     case 1: {
         int v = o->x2c->stats->taunt_interval;
-        float r = fn_80206100(&sda_m6630);
+        float r = Rng_float(&sda_m6630);
         o->x50 = r * (v >> 1) + ((u8)v >> 1);
     }
     case 0:
@@ -74,7 +74,7 @@ void fn_801334f0(O *o) {
             if (o->x3c) {
                 int k;
                 hit = 1;
-                k = fn_80206120(&sda_m6630, 3) + 0xf5;
+                k = Rng_int(&sda_m6630, 3) + 0xf5;
                 if (o->x2c->skeleton->xc[k]) {
                     fn_8001ed4c(&o->x2c->x24c, o->x3c, k, 0);
                     setstate(o, 4);
@@ -89,7 +89,7 @@ void fn_801334f0(O *o) {
             if (o->x44) {
                 int k;
                 hit = 1;
-                k = fn_80206120(&sda_m6630, 4) + 0xfa;
+                k = Rng_int(&sda_m6630, 4) + 0xfa;
                 if (o->x2c->skeleton->xc[k]) {
                     fn_8001ed4c(&o->x2c->x24c, o->x44, k, 0);
                     setstate(o, 5);
@@ -104,7 +104,7 @@ void fn_801334f0(O *o) {
         }
         if (hit) {
             o->x54 = o->x2c->x254;
-            fn_80136654(o->x34);
+            Stop__10MoveModuleFv(o->x34);
             o->x34->x65.b6 = 1;
         }
     } else {

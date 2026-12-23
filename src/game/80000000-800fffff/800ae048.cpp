@@ -64,7 +64,7 @@ struct Base_8031c1b8 : Root {
 };
 struct D_8031c17c : Base_8031c1b8 { D_8031c17c(A *a, A *other, u8 flag); virtual ~D_8031c17c(); };
 extern "C" void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
     a->x1ac = s;
@@ -80,12 +80,12 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
             a->x1a4 = d - a->x1a0;
         }
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 extern "C" void fn_8004b000(A *, A *);
-extern void fn_8001e704(O *, V3 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(O *, V3 *);
 extern "C" void fn_800404ac(A *);
-extern "C" float fn_80206100(void *);
+extern "C" float Rng_float(void *);
 extern int sda_m6630;
 extern float sda_m7528;
 /* the original reads the byte again for the clear (second lbz 0x234 at 0x800ae1c0): const-pointer accessor */
@@ -106,7 +106,7 @@ D_8031c17c::D_8031c17c(A *a, A *other, u8 flag) : Base_8031c1b8(a) {
     f1 = 0;
     if (flag) {
         if (a->x310->f) c = 0;
-        else c = fn_80206100(&sda_m6630) < 0.5f;
+        else c = Rng_float(&sda_m6630) < 0.5f;
     } else {
         c = up(a->x18c);
     }
@@ -117,7 +117,7 @@ D_8031c17c::D_8031c17c(A *a, A *other, u8 flag) : Base_8031c1b8(a) {
             a->f234.a0 = 0;
             {
                 V3c p(a->x14, a->x224, a->x1c);
-                fn_8001e704((O *)this, (V3 *)&p);
+                SetMoveGoal__8ActivityFRC4Vec4((O *)this, (V3 *)&p);
             }
         }
         play(a, s, a->x188->k[s]->x8 - sda_m7528 - 0.001f, 1.0f, 0);

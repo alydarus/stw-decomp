@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/FP/bitf1t/act1a.h"
-extern "C" void fn_80017338(void *, void *, float);
+extern "C" void Start__15Act05_SteerBaseFif(void *, void *, float);
 struct D_803118b8 : Activity { char p10[0x1c - 0x10]; unsigned char x1c; D_803118b8(Owner *o, const V4 *p, void *a, float f); virtual void d0(); };
 D_803118b8::D_803118b8(Owner *o, const V4 *p, void *a, float f) : Activity(o, 5) {
     o->v2e4.x = p->x;
@@ -12,6 +12,6 @@ D_803118b8::D_803118b8(Owner *o, const V4 *p, void *a, float f) : Activity(o, 5)
     o->v2e4.w = p->w;
     o->f308.b2 = 1;
     x1c = 0;
-    fn_80017338(this, a, f);
+    Start__15Act05_SteerBaseFif(this, a, f);
 }
 void use_d(Owner *o, const V4 *p, void *a, float f) { new D_803118b8(o, p, a, f); }

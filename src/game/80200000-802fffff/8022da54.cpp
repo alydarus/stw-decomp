@@ -16,7 +16,7 @@ extern "C" void fn_800404ac(R *);
 extern "C" void fn_8004b000(E *, int);
 extern "C" void fn_8015e46c(E *, int, int);
 extern "C" void fn_80021b9c(F8 *);
-extern "C" void fn_80020f54(F8 *, E *, int);
+extern "C" void Activities_StartDeathStanding_v1(F8 *, E *, int);
 extern "C" void fn_8022dba8(O *, int);
 extern "C" void fn_8022da54(O *o, int i);
 static inline void kill(E *e) {
@@ -32,7 +32,7 @@ static inline void kill(E *e) {
         f->a4 = 1;
         f[1].a3 = 1;
         if (e->f234.a0) fn_80021b9c(f);
-        else fn_80020f54(f, e, 0);
+        else Activities_StartDeathStanding_v1(f, e, 0);
     }
 }
 void fn_8022da54(O *o, int i) {

@@ -9,17 +9,17 @@ typedef struct {
 } O;
 extern char D_8031b098[], D_80316c4c[];
 extern void *sda_m7310;
-extern void fn_8003ba70(void *, int);
+extern void __dt__8SkeletonFv(void *, int);
 extern void fn_8020da30(void *);
-extern void fn_8020e424(void *);
-extern void fn_8020d9e8(void *, int);
+extern void Release__10X_8020e424Fv(void *);
+extern void __dt__13Grid_8020d9e8Fv(void *, int);
 extern void __dt__14SharedTexturesFv(void *, int);
 extern void fn_80268d78(void *);
 extern void fn_8027339c(void *);
-extern void fn_80273660(void *, int);
+extern void __dt__15Buffer_80273660Fv(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
-extern void fn_800640a4(void);
-extern void fn_80098908(void);
+extern void __dt__14Entry_800640a4Fv(void);
+extern void __dt__8ModelSetFv(void);
 O *fn_80091990(O *o, short f) {
     if (o != 0) {
         void *p;
@@ -32,11 +32,11 @@ O *fn_80091990(O *o, short f) {
         o->x34 = D_8031b098 + 0x20;
         o->x38 = D_8031b098 + 0x2c;
         o->x3c = D_8031b098 + 0x38;
-        fn_8020e424(o->x5458);
-        fn_8020e424(sda_m7310);
+        Release__10X_8020e424Fv(o->x5458);
+        Release__10X_8020e424Fv(sda_m7310);
         if (sda_m7310 != 0) {
             p = sda_m7310;
-            fn_8020e424(p);
+            Release__10X_8020e424Fv(p);
             fn_80268d78(p);
         }
         if ((q = o->x5464) != 0) {
@@ -57,17 +57,17 @@ O *fn_80091990(O *o, short f) {
         fn_8020da30(o->x5468);
         fn_8020da30(o->x5680);
         for (j = 0; j < 10; j++) {
-            if (o->x0[j] != 0) fn_8003ba70(o->x0[j], 1);
+            if (o->x0[j] != 0) __dt__8SkeletonFv(o->x0[j], 1);
         }
         fn_8027339c(o->x589c);
-        if (o->x58a8 != 0) __destroy_arr(o->x58b0, fn_800640a4, 0x54, 8);
-        fn_80273660(o->x589c, -1);
+        if (o->x58a8 != 0) __destroy_arr(o->x58b0, __dt__14Entry_800640a4Fv, 0x54, 8);
+        __dt__15Buffer_80273660Fv(o->x589c, -1);
         if (o->x5468 != 0) {
-            fn_8020d9e8(o->x5680, -1);
-            fn_8020d9e8(o->x5468, -1);
+            __dt__13Grid_8020d9e8Fv(o->x5680, -1);
+            __dt__13Grid_8020d9e8Fv(o->x5468, -1);
         }
-        if (o->x5458 != 0) fn_8020e424(o->x5458);
-        __destroy_arr(o->x54, fn_80098908, 0xa80, 8);
+        if (o->x5458 != 0) Release__10X_8020e424Fv(o->x5458);
+        __destroy_arr(o->x54, __dt__8ModelSetFv, 0xa80, 8);
         __dt__14SharedTexturesFv(o->x54, 0);
         if (o != 0) {
             o->x50 = D_80316c4c;

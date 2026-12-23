@@ -1,6 +1,6 @@
 /* 800f3fa0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f3fa0 */
 #include "match/ctx.h"
-extern void fn_800f0ae4(char *, int);
+extern void Delete__9ItemOwnerFP4Item(char *, int);
 extern void fn_800f43c4(char *);
 extern void fn_800f7860(char *, int);
 extern void fn_800f7a4c(char *, int);
@@ -76,7 +76,7 @@ extern void fn_800ff090(char *, int);
 extern void fn_800ff124(char *, int);
 char *fn_800f3fa0(char *o, short d) {
     if (o != 0) {
-        fn_800f0ae4(o, *(int *)(o + 0x288));
+        Delete__9ItemOwnerFP4Item(o, *(int *)(o + 0x288));
         fn_800f7860(o + 0x764, -1);
         fn_800f7a4c(o + 0x750, -1);
         fn_800f7c38(o + 0x73c, -1);

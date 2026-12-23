@@ -16,8 +16,8 @@ extern G D_80359ce0;
 extern TE D_803e2ff4[];
 extern int sda_m6630;
 extern void *sda_m6a54;
-extern "C" S8 *fn_80062af0(void *, int);
-extern "C" float fn_80206100(void *);
+extern "C" S8 *Table_get_word(void *, int);
+extern "C" float Rng_float(void *);
 extern "C" void fn_80224844(float, float, float, E *, V4 *, V4 *, void *);
 extern "C" void fn_80197330(void *, const P *);
 /* The matrix pointer of a character is set in 8003c23c (8003c2b8 stw 0xac of the part at +0xe0), so the member is not const; it is read through a const character. */
@@ -53,7 +53,7 @@ extern "C" void fn_80224b54(float s, O *o, const P *p, void *q) {
         V4 v;
         t = &D_803e2ff4[i];
         {
-            r = fn_80062af0(names, t->x4);
+            r = Table_get_word(names, t->x4);
             e = &o->x10[n];
             e->s.a = r->a;
             e->s.b = r->b;
@@ -62,16 +62,16 @@ extern "C" void fn_80224b54(float s, O *o, const P *p, void *q) {
             m = &Bones(p)[t->x0];
             set4(&pos, m->xc, m->x1c, m->x2c, w);
         }
-        fn_80206100(&sda_m6630);
-        rot = 12.566371f * fn_80206100(&sda_m6630) + -6.28318548f;
-        z = xz * fn_80206100(&sda_m6630) + a;
-        y = yr * fn_80206100(&sda_m6630) + b;
-        v.x = xz * fn_80206100(&sda_m6630) + a;
+        Rng_float(&sda_m6630);
+        rot = 12.566371f * Rng_float(&sda_m6630) + -6.28318548f;
+        z = xz * Rng_float(&sda_m6630) + a;
+        y = yr * Rng_float(&sda_m6630) + b;
+        v.x = xz * Rng_float(&sda_m6630) + a;
         v.y = y;
         v.z = z;
         if (i == 0) v.y *= 1.4f;
         fn_80224844(0.9f, 0.0f, rot, &o->x10[n], &pos, &v, q);
     }
     fn_80197330(sda_m6a54, p);
-    o->xc = o->x8 = 0.200000048f * fn_80206100(&sda_m6630) + 1.0f;
+    o->xc = o->x8 = 0.200000048f * Rng_float(&sda_m6630) + 1.0f;
 }

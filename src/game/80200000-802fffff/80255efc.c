@@ -6,7 +6,7 @@ typedef struct { char p[0x76]; u8 b76; } Q;
 typedef struct { char p[0x234]; F8 f234; char p235[0x310 - 0x235]; Q *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */ } E;
 typedef struct { char p[0x588]; E **x588; char p58c[4]; float *x590; char p594[4]; int x598; } S;
 extern S *sda_m7708;
-extern u8 fn_8003aee0(S *, E *, float);
+extern u8 attacker_in_front_of(S *, E *, float);
 u8 fn_80255efc(void) {
     int n;
     u8 r = 0;
@@ -20,7 +20,7 @@ u8 fn_80255efc(void) {
         if (e != 0 && !e->f234.a0) {
             u32 t = sda_m7708->x590[i] < 6.25f;
             if (t) any = 1;
-            if (fn_8003aee0(sda_m7708, e, 0.5f)) {
+            if (attacker_in_front_of(sda_m7708, e, 0.5f)) {
                 if (e->stats->b76) r |= 2;
                 if (t && e->f234.a1) f = 1;
                 else r |= 0x20;

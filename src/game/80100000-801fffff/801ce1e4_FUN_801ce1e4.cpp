@@ -76,14 +76,14 @@ extern f32 D_80360434[];
 extern f32 sda_m7d40;
 f32 fabsf_ptr(f32 *p);
 /* 8001e704 reads the owner through r3 and four floats through r4; Xbox 0x8b070 takes one pointer (ret 4) and returns nothing */
-void Character_set_move_goal(D *a, const V4 &v);
+void SetMoveGoal__8ActivityFRC4Vec4(D *a, const V4 &v);
 /* Xbox 0x133e50 is called on the manager with the index and the owner entity (ret 8, 0x6bd12) */
 void EntityManager_trigger(char *m, int idx, Owner *o);
-void FUN_800494d0(Owner *o, int a, int b);
+void fn_800494d0(Owner *o, int a, int b);
 /* Xbox 0xa07e0 is a method of owner+0x3a0 with one argument (ret 4) and the caller passes 1 (0x6bd36); GC passes 1 in r4 */
-void near_ring_post_cond3(Health *h, int a);
+void Health_break_shield(Health *h, int a);
 /* Xbox 0xa0d80 is a method of the same owner+0x3a0 field */
-void FUN_8009f538(Health *h);
+void SetTypeFromOwner__7TacticsFv(Health *h);
 }
 
 extern "C" void FUN_801ce1e4(D *a) {
@@ -102,11 +102,11 @@ extern "C" void FUN_801ce1e4(D *a) {
         e.y = 0.0f;
         f32 l = e.len();
         if (l < 0.05f) {
-            Character_set_move_goal(a, q);
+            SetMoveGoal__8ActivityFRC4Vec4(a, q);
             a->x20 = 1;
         } else {
             e = e * sda_m7d40 / l;
-            Character_set_move_goal(a, a->x4->pos + e);
+            SetMoveGoal__8ActivityFRC4Vec4(a, a->x4->pos + e);
         }
     }
     case 1:
@@ -116,9 +116,9 @@ extern "C" void FUN_801ce1e4(D *a) {
             a->x20 = 2;
             turn = 0;
             EntityManager_trigger(D_8035b330, a->x18, a->x4);
-            FUN_800494d0(a->x4, a->x1c, 1);
-            near_ring_post_cond3(&a->x4->health, 1);
-            FUN_8009f538(&a->x4->health);
+            fn_800494d0(a->x4, a->x1c, 1);
+            Health_break_shield(&a->x4->health, 1);
+            SetTypeFromOwner__7TacticsFv(&a->x4->health);
             a->x4->flags5d0.b3 = 0;
         } else {
             turn = 1;

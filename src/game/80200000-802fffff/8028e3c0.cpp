@@ -117,7 +117,7 @@ void fn_801aeeac(void);
 void fn_8015ea40(void);
 void stricmp(int, int);
 unsigned char fn_8015b440(int);
-A *fn_8006a218(char *, unsigned);
+A *EntityManager_get_entity_mapped(char *, unsigned);
 void fn_80021730(F *, int, unsigned);
 void fn_8017e784(S *);
 }
@@ -156,7 +156,7 @@ extern "C" void fn_8028e3c0(T *t) {
     }
     for (i = 0; i < 4; i++) {
         if (t->x24[i]) {
-            R *r = fn_8006a218(D_8035b330, t->x24[i])->fb0();
+            R *r = EntityManager_get_entity_mapped(D_8035b330, t->x24[i])->fb0();
             if (r) {
                 F *f = &r->f;
                 f->a6 = 1;

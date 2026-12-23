@@ -3,5 +3,5 @@
 #include "match/A/ctx_A.h"
 typedef struct N { char *k; unsigned short id; struct N *pad; struct N *next; } N;
 typedef struct L { N *head; } L;
-int cmp(void *, void *);
-int fn_80185294(L *l, void *key) { N *n; for (n = l->head; n; n = n->next) if (cmp(key, n->k) == 0) return n->id; return 0xffff; }
+int stricmp(void *, void *);
+int fn_80185294(L *l, void *key) { N *n; for (n = l->head; n; n = n->next) if (stricmp(key, n->k) == 0) return n->id; return 0xffff; }

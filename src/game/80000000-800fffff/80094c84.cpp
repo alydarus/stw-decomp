@@ -13,16 +13,16 @@ struct M { void f(); ~M(); char d[8]; };
 struct W { M m; ~W() {} };
 struct T { void clear(); char d[12]; };
 extern T *gArr;
-extern char tag[];
+extern char __dt__10N_800988c0Fv[];
 void operator delete(void *, char *);
-extern void fn(void *, int);
+extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b4a8 : P, Y { W w; virtual void a(); virtual ~Dd_8031b4a8(); };
 Dd_8031b4a8::~Dd_8031b4a8() {
     w.m.f();
     if (gArr) {
         for (int i = 0; i < 5; i++) gArr[i].clear();
-        operator delete(gArr, tag);
+        operator delete(gArr, __dt__10N_800988c0Fv);
         gArr = 0;
     }
-    fn(q, 1);
+    __dt__8SkeletonFv(q, 1);
 }

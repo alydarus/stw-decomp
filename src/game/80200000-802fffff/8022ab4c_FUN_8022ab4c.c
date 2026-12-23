@@ -12,7 +12,7 @@ struct Entity_8033ACB8 {
 
 struct Character;
 void fn_8022aed8(struct Entity_8033ACB8 *, struct Character *, f32);
-void fn_8022ae44(struct Entity_8033ACB8 *, struct Character *);
+void Take__15Entity_8033ACB8FP9Character(struct Entity_8033ACB8 *, struct Character *);
 
 void fn_8022ab4c(struct Entity_8033ACB8 *entity, u32 amount, struct Character *by) {
     if (amount && entity->counter) {
@@ -21,6 +21,6 @@ void fn_8022ab4c(struct Entity_8033ACB8 *entity, u32 amount, struct Character *b
             return;
         }
         fn_8022aed8(entity, by, 0.2f);
-        fn_8022ae44(entity, by);
+        Take__15Entity_8033ACB8FP9Character(entity, by);
     }
 }

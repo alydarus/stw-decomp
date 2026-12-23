@@ -89,20 +89,20 @@ extern char D_8035b330[];
 extern f32 D_80360434[];
 extern int sda_m7030;
 extern const f32 sda2_m7c70, sda2_m7c78;
-extern "C" O *fn_8006a218(char *, int);
+extern "C" O *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_80030330(S *);
-extern u8 fn_800ed910(int *, V4 *, f32, int, int, int);
+extern "C" u8 fn_800ed910__4WalkFP2V3biif(int *, V4 *, f32, int, int, int);
 extern "C" void fn_800ed2ec(int *, G *, O *, O *);
-extern void fn_80048e18(G *, int);
-extern "C" void fn_800666ac(S *);
+extern "C" void fn_80048e18(G *, int);
+extern "C" void Entity_trigger_self(S *);
 extern "C" void fn_800440ec(G *, int, int);
-extern "C" u8 fn_8003aee0(G *, int, f32);
-extern "C" void fn_80040824(G *, int, int);
+extern "C" u8 attacker_in_front_of(G *, int, f32);
+extern "C" void Character_notify_ai_of_hit(G *, int, int);
 static inline u8 chk(G *g)
 {
     if (g->x598 == 0) return 0;
     if (*g->x590 < sda2_m7c78) return 1;
-    return fn_8003aee0(g, *g->x588, sda2_m7c70);
+    return attacker_in_front_of(g, *g->x588, sda2_m7c70);
 }
 extern "C" void fn_8002ff3c(S *s)
 {
@@ -115,7 +115,7 @@ extern "C" void fn_8002ff3c(S *s)
         g->x2d8 = 0xd3;
         g->x2dc = 0;
         if (s->x64 == 0) {
-            s->x64 = fn_8006a218(D_8035b330, s->x60);
+            s->x64 = EntityManager_get_entity_mapped(D_8035b330, s->x60);
             s->x68 = s->x64->fe8();
             {
                 V4 *p = s->x64->f98();
@@ -142,7 +142,7 @@ extern "C" void fn_8002ff3c(S *s)
         }
     }
     if (s->x5c == 1) {
-        if (fn_800ed910(&s->x20->x2d8, &s->x78, s->x88, sda2_m7c70 == s->x54, s->x6c, s->x70))
+        if (fn_800ed910__4WalkFP2V3biif(&s->x20->x2d8, &s->x78, s->x88, sda2_m7c70 == s->x54, s->x6c, s->x70))
             s->x5c = 2;
     }
     if (s->x5c == 2) {
@@ -179,13 +179,13 @@ extern "C" void fn_8002ff3c(S *s)
         s->b1c.f1 = 0;
         h = s->x20;
         if (s->x50 != 0) h->b239.f3 = 1;
-        fn_800666ac(s);
+        Entity_trigger_self(s);
         if (!s->b1c.f1 && h->x53c == s) fn_800440ec(h, h->x554, 1);
     } else if (s->b74) {
         g = s->x20;
         if (g->x598 != 0) {
-            if (*g->x590 < sda2_m7c78 || fn_8003aee0(g, *g->x588, sda2_m7c70))
-                fn_80040824(s->x20, *s->x20->x588, 0);
+            if (*g->x590 < sda2_m7c78 || attacker_in_front_of(g, *g->x588, sda2_m7c70))
+                Character_notify_ai_of_hit(s->x20, *s->x20->x588, 0);
         }
     }
 }

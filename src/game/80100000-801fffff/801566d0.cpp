@@ -9,7 +9,7 @@ struct N { u16 id; char p[2]; int x4; char p8[4]; N *next; };
 struct Y { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(int, int); };
 extern N *sda_m6d34;
 extern char D_8035b330[];
-extern "C" void fn_80066f40(char *, int, int);
+extern "C" void EntityManager_trigger(char *, int, int);
 extern "C" void fn_80067038(char *, int, int);
 struct X_801566d0 {
     int p0; Y *x4; unsigned x8; F xc;
@@ -20,7 +20,7 @@ void X_801566d0::f(int a, int b) {
         N *n;
         for (n = sda_m6d34; n != 0; n = n->next) {
             if (x8 == n->id) {
-                if (xc.a) fn_80066f40(D_8035b330, n->x4, 0);
+                if (xc.a) EntityManager_trigger(D_8035b330, n->x4, 0);
                 else fn_80067038(D_8035b330, n->x4, 0);
             }
         }

@@ -35,8 +35,8 @@ struct E {
     V3 *xf14;
 };
 extern "C" int sda_m6630;
-extern "C" f32 fn_80206100(int *);
-extern "C" int fn_80206140(int *, int, int);
+extern "C" f32 Rng_float(int *);
+extern "C" int Rng_range(int *, int, int);
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline float wrap(float a) { return a - 6.2831855f * rndi(a / 6.2831855f); }
 static inline void set4c(C4 *d, u8 r, u8 g, u8 b, u8 a) { d->r = r; d->g = g; d->b = b; d->a = a; }
@@ -48,14 +48,14 @@ extern "C" void fn_802180e0(E *o, V3 *pos) {
     C4 c = { 0x80, 0x80, 0x80, 0x80 };
     o->xcb0[0].col = c;
     for (int i = 0; i < 4; i++) {
-        set4c(&c, fn_80206140(&sda_m6630, 0x78, 0x80), fn_80206140(&sda_m6630, 0x64, 0x6e), fn_80206140(&sda_m6630, 0x3c, 0x64), 0x80 - (u8)(int)(32.0f * (float)i));
+        set4c(&c, Rng_range(&sda_m6630, 0x78, 0x80), Rng_range(&sda_m6630, 0x64, 0x6e), Rng_range(&sda_m6630, 0x3c, 0x64), 0x80 - (u8)(int)(32.0f * (float)i));
         // each one is a tenth larger than the first; the DOL step is 0x3ca3d70b (0.2f * 0.1f), not 0.02f (0x3ca3d70a)
         o->xcb0[i].sc = 0.2f * 0.1f * (float)i + 0.2f;
         o->xcb0[i].col = c;
-        o->xcb0[i].a[0] = wrap(6.2831855f * fn_80206100(&sda_m6630));
-        o->xcb0[i].a[1] = wrap(6.2831855f * fn_80206100(&sda_m6630));
-        o->xcb0[i].a[2] = wrap(6.2831855f * fn_80206100(&sda_m6630));
-        o->xcb0[i].p0 = V4(0.2f * fn_80206100(&sda_m6630) + -0.1f, 0.2f * fn_80206100(&sda_m6630) + -0.1f, 0.2f * fn_80206100(&sda_m6630) + -0.1f);
-        o->xcb0[i].p1 = V4(0.2f * fn_80206100(&sda_m6630) + -0.1f, 0.2f * fn_80206100(&sda_m6630) + -0.1f, 0.2f * fn_80206100(&sda_m6630) + -0.1f);
+        o->xcb0[i].a[0] = wrap(6.2831855f * Rng_float(&sda_m6630));
+        o->xcb0[i].a[1] = wrap(6.2831855f * Rng_float(&sda_m6630));
+        o->xcb0[i].a[2] = wrap(6.2831855f * Rng_float(&sda_m6630));
+        o->xcb0[i].p0 = V4(0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f);
+        o->xcb0[i].p1 = V4(0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f);
     }
 }

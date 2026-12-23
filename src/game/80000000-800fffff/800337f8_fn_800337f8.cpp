@@ -16,7 +16,7 @@ struct Chr {
     char p540[0x554 - 0x540]; Act *x554;
 };
 extern "C" void fn_800218d0(Anim *a, int p1, int p2, void *p3);
-extern "C" void fn_800666ac(Act *a);
+extern "C" void Entity_trigger_self(Act *a);
 extern "C" void fn_800440ec(Chr *c, Act *p, u8 f);
 struct Act {
     char p0[0x1c]; F8 x1c;
@@ -28,7 +28,7 @@ struct Act {
         x1c.a1 = 0;
         Chr *c = x20;
         if (x50 > 0) c->x239.a3 = 1;
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         if (!x1c.a1 && c->x53c == this) fn_800440ec(c, c->x554, 1);
     }
 };

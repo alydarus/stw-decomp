@@ -44,7 +44,7 @@ struct L3_80339e48 : L2 { float m44, m48, m4c; L3_80339e48(float a, float b, flo
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801cfc58(void *, int, int);
+extern "C" void fn_801cfc58(void *, int, int);
 struct Record {
     char p0[0x38];
     int x38;

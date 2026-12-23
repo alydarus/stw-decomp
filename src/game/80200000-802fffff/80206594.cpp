@@ -26,7 +26,7 @@ extern char D_80358f58[];
 void fn_80049794(Actor *);
 void fn_80046ad0(Actor *);
 void death_drop_pickups(Actor *);
-void fn_801724d8(void *, Actor *, int);
+void Reset__15Entity_8032C0F4FP5ActorUc(void *, Actor *, int);
 void fn_8005bd60(void *, Actor *);
 void fn_80206594(Brain *b);
 }
@@ -50,7 +50,7 @@ void fn_80206594(Brain *b) {
     b->b5 = 0;
     if (!b->joined) {
         b->joined = 1;
-        fn_801724d8(b->actor->group, b->actor, 0);
+        Reset__15Entity_8032C0F4FP5ActorUc(b->actor->group, b->actor, 0);
     } else {
         b->actor->a7 = 0;
         b->actor->a6 = 0;

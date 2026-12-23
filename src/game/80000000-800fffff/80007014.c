@@ -23,7 +23,7 @@ void MIXSetSoundMode(int);
 void AXARTSet3DDopplerScale(float);
 void AXARTSet3DDistanceScale(float);
 void AXSetCompressor(int);
-void AIRegisterDMACallback(void (*)(void));
+void AXRegisterCallback(void (*)(void));
 void fn_80006e40(void);
 void fn_80007014(void) {
     P4 st;
@@ -49,5 +49,5 @@ void fn_80007014(void) {
     AXARTSet3DDopplerScale(40.0f);
     AXARTSet3DDistanceScale(25.0f);
     AXSetCompressor(1);
-    AIRegisterDMACallback(fn_80006e40);
+    AXRegisterCallback(fn_80006e40);
 }

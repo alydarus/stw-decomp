@@ -101,7 +101,7 @@ extern int sda13_m7538;
 extern char *sda13_m69c0;
 void fn_802237a8(void *, O *, int);
 extern "C" {
-u8 fn_80194268(int, int);
+u8 neg_minus_one(int, int);
 void fn_80194014(int, int *, int);
 void fn_800e0794(void *, s8);
 u8 fn_80264810(R *);
@@ -133,7 +133,7 @@ static inline u8 Is34(int s) {
 static inline void Rel(M *m, O *o) {
     void *pp = D_8038d9e0 + 0x14;
     P44 *q;
-    if (fn_80194268(sda13_m6a54, o->x70)) fn_80194014(sda13_m6a54, &o->x70, 1);
+    if (neg_minus_one(sda13_m6a54, o->x70)) fn_80194014(sda13_m6a54, &o->x70, 1);
     if (o->x74 != -1) {
         fn_800e0794(pp, o->x74);
         o->x74 = -1;
@@ -160,7 +160,7 @@ static inline void Rel(M *m, O *o) {
     m->x1c--;
 }
 extern "C" {
-void fn(void *, O *);
+void fn_801b744c(void *, O *);
 void fn_801b75b4(void *, O *, int);
 }
 extern "C" void fn_801b3940(M *m) {
@@ -177,7 +177,7 @@ extern "C" void fn_801b3940(M *m) {
         if (Is34(st)) {
             Rel(m, o);
             o->x3c = -0.78539819f;
-            fn(m->x58, o);
+            fn_801b744c(m->x58, o);
         } else if (st == 5) {
             Rel(m, o);
             o->x3c = -0.78539819f;

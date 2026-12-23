@@ -35,7 +35,7 @@ struct Ent_ACT_PATHFIND_TO_POINT {
 };
 extern char D_8038f4f4[];
 extern "C" {
-void fn_8008ad54(CharacterBody *, int);
+void SetActive__4PathFb(CharacterBody *, int);
 void fn_800e309c(void *, CharacterBody *);
 }
 /* same block in exact 800456fc */
@@ -43,7 +43,7 @@ static inline void RemoveBody(Character *c) {
     fn_800e309c(D_8038f4f4, &c->body);
     c->x4fb = 0;
     c->x4fa = 0;
-    fn_8008ad54(&c->body, 0);
+    SetActive__4PathFb(&c->body, 0);
     c->body.x76.b4 = 0;
     c->body.x76.b1 = 0;
     c->body.x76.b2 = 1;
@@ -57,9 +57,9 @@ static inline void SetIdle(Character *c) {
     c->x2dc = 0;
 }
 extern char D_8035b330[];
-extern "C" Actor *fn_8006a218(void *, int);
+extern "C" Actor *EntityManager_get_entity_mapped(void *, int);
 extern "C" void Ent_ACT_PATHFIND_TO_POINT_vm73(Ent_ACT_PATHFIND_TO_POINT *o) {
     SetIdle(o->owner);
     RemoveBody(o->owner);
-    o->entity = fn_8006a218(D_8035b330, o->target);
+    o->entity = EntityManager_get_entity_mapped(D_8035b330, o->target);
 }

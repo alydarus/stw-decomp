@@ -27,7 +27,7 @@ extern G D_803cc540;
 extern char D_80448bc0[];
 extern float sda2_m4b34, sda2_m4ae8, sda2_m4ae4, sda2_m4ae0, sda2_m4b28, sda2_m4b1c, sda2_m4b2c, sda2_m4b30;
 extern float fn_80099900(X *);
-extern void fn_80022a8c(B8 *, void *, int);
+extern void Activities_StartImpactInAirFrontOnGround(B8 *, void *, int);
 extern void fn_80136414(U *, V4 *, V4 *, int);
 extern void fn_8001f5ec(B8 *, void *);
 extern void fn_802556a0(char *, int);
@@ -64,7 +64,7 @@ void fn_801e148c(O *o) {
             p->x24c.b1 = 1;
             p->x24c.b4 = 1;
             p->x24d.b3 = 1;
-            fn_80022a8c(&o->x2c->x24c, o->x3c, 1);
+            Activities_StartImpactInAirFrontOnGround(&o->x2c->x24c, o->x3c, 1);
         } else {
             S *p = o->x2c;
             if (p->x254 == 0xc3 && p->x320 < sda2_m4ae8 && fn_80099900(o->xc0) > sda2_m4b2c) {

@@ -13,10 +13,10 @@ extern float sda2_m57a8;
 extern signed char sda_m6b48;
 extern float sda_m6b4c;
 extern void fn_8018072c(char *, O *);
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 extern void near2_8017cd40(O *);
 extern void fn_8017c1a8(O *, V4 *);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern void fn_8017bc4c(O *, float *);
 extern void fn_8017bdf8(O *);
 static inline void step(O *o, float dt) {
@@ -51,7 +51,7 @@ void fn_8017ba2c(O *o) {
     }
     fn_8018072c(o->x3c, o);
     o->x2c = o->x2c + D_80360434.x4;
-    if (fn_80012ad0(&o->x0) >= 320.0f || fn_80012ad0(&o->x8) >= 320.0f) {
+    if (fabsf_ptr(&o->x0) >= 320.0f || fabsf_ptr(&o->x8) >= 320.0f) {
         near2_8017cd40(o);
         return;
     }
@@ -71,7 +71,7 @@ void fn_8017ba2c(O *o) {
         sda_m6b48 = 1;
         sda_m6b4c = 0.3f;
     }
-    ang = (float)fn_802d1ea0(o->x10, o->x18);
+    ang = (float)atan2(o->x10, o->x18);
     step(o, D_80360434.x4);
     if (!o->f30.a1) return;
     fn_8017bc4c(o, &ang);

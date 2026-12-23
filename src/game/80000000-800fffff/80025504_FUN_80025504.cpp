@@ -18,12 +18,12 @@ struct Reaction {
 extern char D_803c6124[];
 extern "C" {
 void fn_8018a804(void *, Character *, int);
-void fn(void *, Character *, int);
+void fn_8018a8d4(void *, Character *, int);
 }
 extern "C" void fn_80025504(Reaction *r) {
     Character *c = r->owner;
     if (!c->x5d1.b6 && c->x5d1.b7) {
-        if (c->character != 0) fn(D_803c6124, c, 60);
+        if (c->character != 0) fn_8018a8d4(D_803c6124, c, 60);
         else fn_8018a804(D_803c6124, c, 60);
         c->x5d1.b6 = 1;
     }

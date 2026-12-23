@@ -14,8 +14,8 @@ extern u8 sda_m6cbd;
 extern f32 sda2_m5760;
 extern int sda_m6630;
 extern int fn_802060e0(int *);
-extern int fn_80206120(int *, int);
-extern f32 fn_80206100(int *);
+extern int Rng_int(int *, int);
+extern f32 Rng_float(int *);
 extern EH *fn_8015f490(f32);
 extern void fn_802647ec(E *);
 extern void fn_8026488c(E *, unsigned int);
@@ -48,7 +48,7 @@ void fn_8017fec0(O *o) {
         int n;
         u8 created;
         sc = d->x14;
-        n = fn_80206120(&sda_m6630, d->x8 - 1);
+        n = Rng_int(&sda_m6630, d->x8 - 1);
         o->x0 = nth(d->x0, n);
         if (o->xc) {
             if (!same(o->xc->x0, o, o->x0)) {
@@ -71,7 +71,7 @@ void fn_8017fec0(O *o) {
                     e->x64 = sda2_m5760;
                 } else {
                     t = o->x4->x1c - o->x4->x18;
-                    t *= fn_80206100(&sda_m6630);
+                    t *= Rng_float(&sda_m6630);
                     e->x64 = o->x4->x18 + t;
                 }
                 if (o->x4->x20 == sda2_m5760) {
@@ -79,7 +79,7 @@ void fn_8017fec0(O *o) {
                     fn_802647ec(e);
                 } else {
                     t = o->x4->x24 - o->x4->x20;
-                    t *= fn_80206100(&sda_m6630);
+                    t *= Rng_float(&sda_m6630);
                     e->x5c = o->x4->x20 + t;
                     fn_802647ec(e);
                 }

@@ -98,14 +98,14 @@ struct Watch {
 
 } // namespace
 
-extern "C" u8 FUN_800a1884(HealthView *g, Fighter *f);
+extern "C" u8 fn_800a1884(HealthView *g, Fighter *f);
 extern "C" void fn_800e7694(CombatManager *m, Fighter *f, u8 n);
 
 extern "C" void fn_801413c0(Watch *w)
 {
     Fighter *pick = 0;
     w->ready = 0;
-    if (w->foe && (FUN_800a1884(&w->foe->health, w->self) || w->mgr->script_override == 1)) {
+    if (w->foe && (fn_800a1884(&w->foe->health, w->self) || w->mgr->script_override == 1)) {
         Fighter *f = w->foe;
         if (f->health.count < f->health.x43) {
             w->ready = 1;

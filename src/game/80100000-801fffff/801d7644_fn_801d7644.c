@@ -10,7 +10,7 @@
 
 extern char D_8038f4f4[];
 void fn_800e309c(void *q, void *ctl);
-void fn_8008ad54(void *ctl, int on);
+void SetActive__4PathFb(void *ctl, int on);
 u8 fn_801d7e9c(Stable *s, Rider *r);
 u8 fn_801d7b84(Stable *s, Rider *r);
 
@@ -22,7 +22,7 @@ u8 fn_801d7644(Stable *s, Rider *r)
             fn_800e309c(D_8038f4f4, &r->ctl);
             r->x4fb = 0;
             r->x4fa = 0;
-            fn_8008ad54(&r->ctl, 0);
+            SetActive__4PathFb(&r->ctl, 0);
             r->ctl.f76.b10 = 0;
             r->ctl.f76.b02 = 0;
             r->ctl.f76.b04 = 1;

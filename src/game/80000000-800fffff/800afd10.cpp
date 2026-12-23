@@ -171,7 +171,7 @@ void fn_80046ad0(Actor *);
 u8 FUN_800b07f4(Knockdown *);
 void fn_800b0604(Knockdown *, u8);
 void fn_8009fbf0(char *);
-Entity *fn_8006a218(char *, u32 id);
+Entity *EntityManager_get_entity_mapped(char *, u32 id);
 void fn_800afd10(Knockdown *k);
 }
 /* the motion has played to its end: go on to the next one */
@@ -220,7 +220,7 @@ void fn_800afd10(Knockdown *k) {
             if (brain && brain->awake) {
                 Prop *prop = brain->prop;
                 if (prop->x3c.b4 && prop->entityId) {
-                    Entity *e = fn_8006a218(entities_8035b330, prop->entityId);
+                    Entity *e = EntityManager_get_entity_mapped(entities_8035b330, prop->entityId);
                     e->v42();
                 }
                 {

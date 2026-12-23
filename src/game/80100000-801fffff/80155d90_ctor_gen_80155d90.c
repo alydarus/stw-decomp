@@ -15,7 +15,7 @@ typedef struct Act14 {
 } Act14;
 typedef struct Owner54 { u8 x0[0x54]; f32 x54; } Owner54;
 void fn_80048ac4(AIChar *, int);
-void fn_80022bbc(Act14 *, int);
+void __dt__8ActivityFv(Act14 *, int);
 Act14 *fn_80155d90(Act14 *p) {
     if (p != 0) {
         p->vtbl = D_80323970;
@@ -23,7 +23,7 @@ Act14 *fn_80155d90(Act14 *p) {
         p->owner->flags236.b5 = 0;
         ((Owner54 *)p->owner)->x54 = p->x14;
         fn_80048ac4(p->owner, 9);
-        fn_80022bbc(p, 0);
+        __dt__8ActivityFv(p, 0);
     }
     return p;
 }

@@ -40,7 +40,7 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct C_8033cdc0 : B { int g, h; C_8033cdc0() { g = 0; } virtual ~C_8033cdc0(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80235d9c(C_8033cdc0 *, int, int);
+extern "C" void fn_80235d9c(C_8033cdc0 *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 struct Record {
     char p0[0x38];

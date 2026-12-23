@@ -24,7 +24,7 @@ struct M { Buf *x0; u16 x4; u16 x6; };
 struct Q { f32 x0, x4, x8, xc, x10, x14; GXColor x18; u8 x1c; char p1d[3]; };
 struct O;
 extern "C" void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag);
-extern "C" void dec_first(char *p, M *m);
+extern "C" void fn_8019a768(char *p, M *m);
 
 struct O {
     u8 x0; char p1[3]; f32 x4; char p8[4]; f32 xc; V3 x10; char p1c[4]; char *x20;
@@ -64,7 +64,7 @@ extern "C" void FUN_80209434(O *t, unsigned int i, f32 dt)
             Vtx *e = &m->x0->v[m->x6];
             if (e->xc != 0xffffffff) {
                 e->xc = -1;
-                dec_first(t->x20 + 0xc, m);
+                fn_8019a768(t->x20 + 0xc, m);
             }
         }
     } else {

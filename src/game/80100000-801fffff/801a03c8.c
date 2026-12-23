@@ -41,8 +41,8 @@ extern Ent D_80300988[];
 extern char sda_m6630;
 extern f32 sda_m7d84;
 extern const C4 sda2_m51f0;
-extern float fn_80206100(void *);
-extern int fn_80206140(void *, int, int);
+extern float Rng_float(void *);
+extern int Rng_range(void *, int, int);
 extern void fn_8019a710(void *, H *);
 extern void fn_8019a768(void *, H *);
 inline static f32 My_sqrtf(f32 x)
@@ -185,7 +185,7 @@ int fn_801a03c8(O *o) {
         sx = d.x * inv;
         sy = d.y * inv;
         sz = d.z * inv;
-        r = fn_80206140(&sda_m6630, 0, 0xff);
+        r = Rng_range(&sda_m6630, 0, 0xff);
         a = 0.25f * (f32)e->x0;
         b = 0.25f * (f32)e->x2;
         a2 = 2.0f * a; na = -a; b2 = 2.0f * b; nb = -b;
@@ -195,10 +195,10 @@ int fn_801a03c8(O *o) {
             H *h;
             R *q;
             u8 alive;
-            life = e->x2 + rnd(fn_80206100(&sda_m6630) * b2 + nb);
+            life = e->x2 + rnd(Rng_float(&sda_m6630) * b2 + nb);
             life = life | (life << 16);
             {
-                int d = rnd(fn_80206100(&sda_m6630) * a2 + na);
+                int d = rnd(Rng_float(&sda_m6630) * a2 + na);
                 px += sx; py += sy; pz += sz;
                 o->fire[idx].life = o->fire[idx].max_life = e->x0 + d;
             }

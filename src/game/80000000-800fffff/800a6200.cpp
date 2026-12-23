@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern void g(void *, Owner *);
+extern "C" void Release__8AnimHoldFP9Character(void *, Owner *);
 struct A_800a6200 : Activity {
     int x10;
     void f();
@@ -13,7 +13,7 @@ void A_800a6200::f() {
     switch (o->state) {
     case 0xdd:
         loop(o, 0xde);
-        g(&x10, owner);
+        Release__8AnimHoldFP9Character(&x10, owner);
         break;
     case 0xde:
         loop(o, 0xdb);

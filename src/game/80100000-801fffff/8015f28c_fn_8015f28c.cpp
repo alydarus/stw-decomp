@@ -18,7 +18,7 @@ extern u8 sda_m6cbd;
 extern s8 sda_m6dcc;
 extern u32 sda_m6dd0;
 extern E_8015f28c **sda_m6da8;
-u8 FUN_80264864(char *p);
+u8 fn_80264864(char *p);
 }
 
 enum { NSLOTS_8015f28c = 1 };
@@ -40,7 +40,7 @@ extern "C" E_8015f28c *fn_8015f28c(f32 x) {
         u32 k = next_8015f28c(sda_m6dd0);
         e = sda_m6da8[k];
         for (u32 i = 0; i < NSLOTS_8015f28c; i++) {
-            if (!FUN_80264864(e->x0)) {
+            if (!fn_80264864(e->x0)) {
                 sda_m6dd0 = k;
                 return e;
             }

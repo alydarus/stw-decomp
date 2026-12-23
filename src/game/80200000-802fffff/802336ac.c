@@ -8,7 +8,7 @@ extern void fn_80061198(void *);
 extern void fn_800611d4(void *);
 extern void fn_8006120c(void *, int);
 extern u8 fn_800665b0(O *);
-extern void fn_800668a0(O *);
+extern void Entity_remove_from_update_list(O *);
 extern void fn_800dc870(void *, void *, void *);
 extern void fn_800dc820(void *, void *, void *);
 void fn_802336ac(O *o) {
@@ -27,5 +27,5 @@ void fn_802336ac(O *o) {
         fn_800dc820(&sda_m70d8, o->x38, o->x3c);
         fn_800dc820(&sda_m70d8, o->x40, o->x44);
     }
-    fn_800668a0(o);
+    Entity_remove_from_update_list(o);
 }

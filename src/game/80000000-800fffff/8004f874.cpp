@@ -137,7 +137,7 @@ extern "C" {
 extern u8 D_803c1e58[];
 void fn_8015e46c(Character *, int, int);
 int fn_800468e0(Character *, int, Character *, int);
-void fn(Character *);
+void fn_801cee08(Character *);
 void fn_801cef68(Character *);
 void fn_801cf01c(Character *);
 int fn_80053c74(Character *);
@@ -206,7 +206,7 @@ int fn_8004f874(Character *c, Vec3 *speed) {
             if (!killed) {
                 fn_8015e46c(c, 0xf, -1);
                 if (c) {
-                    if (c == sda_m7708) fn(c);
+                    if (c == sda_m7708) fn_801cee08(c);
                     else fn_801cef68(c);
                 }
             } else {

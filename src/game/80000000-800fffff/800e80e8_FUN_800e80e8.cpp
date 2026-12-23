@@ -41,7 +41,7 @@ extern DebugMenu D_803a64dc;
 extern Menus *sda_m7500;
 u8 fn_8007944c(int pad);    /* a pad is connected */
 void fn_800e92ec(DebugMenu *);    /* Build */
-void fn_800e9d48(DebugMenu *);    /* Update */
+void Update__9DebugMenuFv(DebugMenu *);    /* Update */
 void fn_800d8368(Menus *);
 }
 /* stops the game for the debug menu */
@@ -71,7 +71,7 @@ void DebugPause::Update() {
         fn_800e92ec(&D_803a64dc);
     }
     if (paused) {
-        fn_800e9d48(&D_803a64dc);
+        Update__9DebugMenuFv(&D_803a64dc);
         fn_800d8368(sda_m7500);
         if (D_8038d3c8.IsOver()) Toggle();
     }

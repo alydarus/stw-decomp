@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char D_8035B330[];
 M2C_UNK fn_8006ae48(M2C_UNK, s32, s32, M2C_UNK, M2C_UNK, f32);
-M2C_UNK fn_8013c8f0(char *);
+M2C_UNK upd__1OFv(char *);
 M2C_UNK fn_801e3e8c(char *);
 
 void fn_801e3df4(char *arg0) {
@@ -22,7 +22,7 @@ void fn_801e3df4(char *arg0) {
     }
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x2C);
     fn_8006ae48(((s32)D_8035B330), temp_r4, temp_r4 + 0x14, 1, 9, (1.5f));
-    fn_8013c8f0(arg0);
+    upd__1OFv(arg0);
     if ((u32) M2C_FIELD(arg0, u32 *, 0xB0) == 0U) {
         M2C_FIELD(arg0, s32 *, 0xC0) = 0;
     }

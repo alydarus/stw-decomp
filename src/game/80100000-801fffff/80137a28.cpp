@@ -45,7 +45,7 @@ u8 fn_80138284(T *, u8 start, u8 n);
 u8 fn_801380ac(T *, u8 cur, u8 tgt, f32 rangeSq);
 void fn_80127174(void *);
 void fn_8008c880(void *, V4 *, E *);
-int fn_80206120(int *, int);
+int Rng_int(int *, int);
 void fn_80137a28(T *t, s8 side);
 }
 static inline bool Within(Arr<Group, 9> &group, int i, f32 rangeSq) { return Sq(group[i].dist) <= rangeSq; }
@@ -195,7 +195,7 @@ void fn_80137a28(T *t, s8 side) {
     if (cost > 1 && any) {
         u8 step;
         if ((next && prev) || (!next && !prev)) {
-            if (fn_80206120(&sda_m6630, 100) > 50) step = 7;
+            if (Rng_int(&sda_m6630, 100) > 50) step = 7;
             else step = 1;
         } else if (next) {
             step = 7;

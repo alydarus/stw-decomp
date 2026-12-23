@@ -12,14 +12,14 @@ typedef struct { float x0; float x4; char p8[8]; } DT;
 extern DT D_80360434;
 extern char D_803c76ec[];
 extern char sda_m6630;
-extern u8 fn_801ee234(void *);
+extern u8 Rage_is_active(void *);
 extern void fn_801b88b0(void *, int, A *, u8 *);
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 extern void fn_801e37b8(O *);
 void fn_801e3560(O *o) {
     o->x10 = o->x4->x548->x104->x2c;
     if (!o->x10) return;
-    if (fn_801ee234(o->x4->xc0)) {
+    if (Rage_is_active(o->x4->xc0)) {
         o->x34 = 0.0f;
         o->f3c.a1 = 0;
         o->f3c.a2 = 0;
@@ -38,7 +38,7 @@ void fn_801e3560(O *o) {
         if (o->x10->xc0->x1c || o->x10->xc0->x14) {
             if (!o->f3c.a6) {
                 o->f3c.a6 = 1;
-                if (fn_80206100(&sda_m6630) < o->x2c) {
+                if (Rng_float(&sda_m6630) < o->x2c) {
                     o->f3c.a1 = 1;
                     o->x34 = 0.0f;
                     fn_801e37b8(o);

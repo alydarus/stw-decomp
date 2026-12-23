@@ -9,7 +9,7 @@ struct Q {
     Q() {}
     Q(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {}
 };
-extern "C" double fn_802d1e60(double);
+extern "C" double acos(double);
 extern "C" double sin(double);
 
 /* |a - b|^2 - |a + b|^2 > 0: the other sign of b is closer to a */
@@ -42,7 +42,7 @@ extern "C" Q fn_8007b79c(const Q *a, Q b, f32 t)
     if (1.0f - dot < 0.007f) {
         return Q(t * (b.x - a->x) + a->x, t * (b.y - a->y) + a->y, t * (b.z - a->z) + a->z, t * (b.w - a->w) + a->w);
     }
-    f32 th = fn_802d1e60(dot);
+    f32 th = acos(dot);
     f32 inv = 1.0f / (f32)sin(th);
     f32 s0 = inv * (f32)sin((1.0f - t) * th);
     f32 s1 = inv * (f32)sin(t * th);

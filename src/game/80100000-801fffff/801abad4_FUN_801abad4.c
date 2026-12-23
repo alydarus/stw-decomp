@@ -32,15 +32,15 @@ typedef struct Effects {
     char m_power_dusts[0x10];
 } Effects;
 
-void FUN_8020f004(void *);
-void FUN_8020f9ec(void *);
-void FUN_80216840(void *);
-void FUN_80218044(void *);
-void FUN_8021a4ec(void *);
+void fn_8020f004(void *);
+void fn_8020f9ec(void *);
+void fn_80216840(void *);
+void fn_80218044(void *);
+void fn_8021a4ec(void *);
 void fn_8021d9f8(void *);
 void fn_802245cc(void *);
-void FUN_80239fa8(void *);
-void FUN_8023be88(void *);
+void fn_80239fa8(void *);
+void fn_8023be88(void *);
 void fn_8023c82c(void *);
 void fn_8024676c(void *);
 void fn_80246e9c(void *);
@@ -49,24 +49,24 @@ void fn_8024a2d8(void *);
 void fn_8026222c(void *);
 void fn_80273778(void *);
 void fn_8027977c(void *);
-void FUN_80279e2c(void *);
+void fn_80279e2c(void *);
 void fn_8027e664(void *);
 void fn_8027f5a0(void *);
-void FUN_80281778(void *);
+void fn_80281778(void *);
 void fn_80290728(void *);
 void fn_802929a4(void *);
 
 void fn_801abad4(Effects *o) {
     fn_8024a2d8(o->m_characters_gassed);
     fn_8027f5a0(o->m_characters_vaporised);
-    FUN_8020f004(o->m_characters_fireballing);
+    fn_8020f004(o->m_characters_fireballing);
     fn_8023c82c(o->m_sejanus_fireballs);
-    FUN_80218044(o->m_priestesses_attacking);
-    FUN_8021a4ec(o->m_priestesses_defending);
-    FUN_80216840(o->m_medusa_beams);
-    FUN_8020f9ec(o->m_deathfogs);
-    FUN_80239fa8(o->m_sejanus_shields);
-    FUN_8023be88(o->m_sejanus_teleports);
+    fn_80218044(o->m_priestesses_attacking);
+    fn_8021a4ec(o->m_priestesses_defending);
+    fn_80216840(o->m_medusa_beams);
+    fn_8020f9ec(o->m_deathfogs);
+    fn_80239fa8(o->m_sejanus_shields);
+    fn_8023be88(o->m_sejanus_teleports);
     fn_8021d9f8(o->standardgibs);
     fn_80248744(o->m_hydra_gibs);
     fn_80290728(o->m_giganties_gibs);
@@ -76,8 +76,8 @@ void fn_801abad4(Effects *o) {
     fn_80246e9c(o->m_minataur_snorts);
     fn_8026222c(o->m_ares_fires);
     fn_80273778(o->m_character_fires);
-    FUN_80279e2c(o->m_flamethrowers);
+    fn_80279e2c(o->m_flamethrowers);
     fn_8027977c(o->m_hydrafires);
     fn_8027e664(o->m_ladon_decays);
-    FUN_80281778(o->m_power_dusts);
+    fn_80281778(o->m_power_dusts);
 }

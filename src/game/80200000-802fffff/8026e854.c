@@ -6,7 +6,7 @@ typedef struct { char p[0x3c]; char *x3c; } X;
 typedef struct C C;
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 extern C *fn_80268b30(int, void *, char *, int, int);
-extern C *fn_801d0f68(C *);
+extern C *__ct__11C1_801d0f68Fv(C *);
 extern int EntityManager_find_text_database(X *, int);
 extern int fn_8007675c(void *, char *, int);
 extern void fn_801d108c(C *, int, int, char *, int);
@@ -23,7 +23,7 @@ C *fn_8026e854(X *o, Q **pa) {
     Q *a = *pa;
     int r;
     c = fn_80268b30(0x38, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (c) c = fn_801d0f68(c);
+    if (c) c = __ct__11C1_801d0f68Fv(c);
     a->x1c = 0;
     r = EntityManager_find_text_database(o, a->x3c);
     name = o->x3c + a->x44;

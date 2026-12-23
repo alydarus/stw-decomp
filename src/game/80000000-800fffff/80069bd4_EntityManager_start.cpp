@@ -43,7 +43,7 @@ extern S_8038d3c8 D_8038d3c8;
 extern Player *D_80478578;
 void EntityManager_log(EntityManager *m, const char *s);
 void fn_801d32e0(void);
-void fn_8028f054(S_804575a0 *p);
+void Reset__12RestartPointFv(S_804575a0 *p);
 void fn_8020599c(S_803d837c *p);
 u8 fn_800dc374(S_8038d3c8 *p);
 }
@@ -113,7 +113,7 @@ extern "C" void EntityManager_start(EntityManager *m) {
     m->flushing = 1;
     m->x3ed4 = 0;
     m->pickup_health = 0;
-    fn_8028f054(&D_804575a0);
+    Reset__12RestartPointFv(&D_804575a0);
     for (u32 i = 0; i < m->count; i++) {
         if (m->entities[i]) {
             m->entities[i]->vf00c();

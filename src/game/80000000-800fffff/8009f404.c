@@ -32,9 +32,9 @@ struct Tactics {
     u8 shield_broken : 1;    /* bit 7 of +0x42, also set by 800a0ac4 and 800a0954 */
 };
 extern struct BattleStats D_803c2e54[];
-extern void fn_8009f4a0(struct Tactics *, u16);
+extern void SetType__7TacticsFUs(struct Tactics *, u16);
 void fn_8009f404(struct Tactics *t) {
-    fn_8009f4a0(t, t->owner->type);
+    SetType__7TacticsFUs(t, t->owner->type);
     t->shield_broken = D_803c2e54[t->owner->type].shield_removed != 0;
     t->hp = t->stats->max_health;
     t->shield_strength = t->stats->max_shield_strength;

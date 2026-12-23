@@ -33,7 +33,7 @@ extern void fn_800de200(void *);
 extern void fn_80220b98(void *);
 extern void fn_800a9484(void *);
 extern void fn_8019465c(void *);
-extern void fn_800bd590(void *);
+extern void f__1WFv(void *);
 extern void fn_800d83e4(void *);
 extern void fn_80076634(void *);
 extern void fn_800a949c(void *);
@@ -59,7 +59,7 @@ void fn_80124b18(void *o) {
     fn_800a9484(D_8038b774);
     fn_8019465c(sda_m6a54);
     fn_80220b98(D_8038b774);
-    fn_800bd590(sda_m7504);
+    f__1WFv(sda_m7504);
     fn_800d83e4(sda_m7500);
     fn_80076634(D_80361bf8);
     fn_800a949c(D_8038b774);

@@ -35,9 +35,9 @@ typedef struct {
 } Steering;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
-extern double fn_802d1ea0(double, double);
-extern float fn_80012ad0(float *);
-extern float fn_80206100(R *);
+extern double atan2(double, double);
+extern float fabsf_ptr(float *);
+extern float Rng_float(R *);
 extern void fn_8001fdd8(void *, V3 *, int, float);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 void fn_80135cc4(Steering *o, V3 *p) {
@@ -49,16 +49,16 @@ void fn_80135cc4(Steering *o, V3 *p) {
     if (!e->stats->turn_when_enemy_rolls) return;
     o->state = 1;
     if (o->owner->dist_sq < 36.0f) {
-        a = (float)fn_802d1ea0(p->x - o->owner->pos.x, p->z - o->owner->pos.z) - o->owner->yaw;
+        a = (float)atan2(p->x - o->owner->pos.x, p->z - o->owner->pos.z) - o->owner->yaw;
         d = a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f);
-        if (fn_80012ad0(&d) > 1.0461504459381104f) {
+        if (fabsf_ptr(&d) > 1.0461504459381104f) {
             {
                 Character *q = o->owner;
                 q->activityFlags.a1 = 1;
                 q->activityFlags.a4 = 1;
                 q->activityFlags2.a3 = 1;
             }
-            fn_8001fdd8(&o->owner->activityFlags, p, 0x1a, 0.25f * fn_80206100(&sda_m6630));
+            fn_8001fdd8(&o->owner->activityFlags, p, 0x1a, 0.25f * Rng_float(&sda_m6630));
         }
     }
 }

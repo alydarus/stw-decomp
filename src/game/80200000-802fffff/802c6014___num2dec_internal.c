@@ -4,10 +4,10 @@
 
 #include "match/ctx.h"
 typedef struct { char sign; char unused; short exp; struct { unsigned char length; unsigned char text[36]; } sig; } decimal;
-extern double fn_802d19c4(double, int *);
+extern double frexp(double, int *);
 extern void __two_exp(decimal *, long);
 extern double ldexp(double, int);
-extern double fn_802d1c14(double, double *);
+extern double modf(double, double *);
 extern void __timesdec(decimal *, const decimal *, const decimal *);
 static inline int __count_trailing_zerol(unsigned long x) {
     int result = 0;
@@ -87,12 +87,12 @@ void __num2dec_internal(decimal *d, double x) {
     if (sign) x = -x;
     {
         int exp;
-        double frac = fn_802d19c4(x, &exp);
+        double frac = frexp(x, &exp);
         long num_bits_extract = 53 - __count_trailing_zero(frac);
         double integer;
         decimal int_d, pow2_d;
         __two_exp(&pow2_d, exp - num_bits_extract);
-        frac = fn_802d1c14(ldexp(frac, num_bits_extract), &integer);
+        frac = modf(ldexp(frac, num_bits_extract), &integer);
         __ull2dec(&int_d, (unsigned long long)integer);
         __timesdec(d, &int_d, &pow2_d);
         d->sign = sign;

@@ -7,7 +7,7 @@ struct B5d0 { char pad[1488]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1;
 extern char D_803316FC[];
 void fn_801edfc8(char *);
 void fn_801dfb48(char *, int);
-void fn_80025c84(char *, int);
+void __dt__17Reaction_80311b84Fv(char *, int);
 char *fn_801de36c(char *p) {
     if (p != 0) {
         *(char **)(p + 12) = D_803316FC;
@@ -19,7 +19,7 @@ char *fn_801de36c(char *p) {
         fn_801edfc8((char *)*(s32 *)(*(char **)(p + 4) + 192));
         ((struct B23b *)*(char **)(p + 4))->a3 = 0;
         fn_801dfb48((char *)(p + 112), 0);
-        fn_80025c84(p, 0);
+        __dt__17Reaction_80311b84Fv(p, 0);
     }
     return p;
 }

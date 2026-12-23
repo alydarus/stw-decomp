@@ -68,9 +68,9 @@ struct T {
 
 extern char D_80308d80[];
 extern char D_8033abf0[];
-extern "C" void FUN_8022a3cc(T *t, V4 *v, int n);
-extern "C" void FUN_80061198(G *g);
-extern "C" void FUN_800611d4(G *g);
+extern "C" void fn_8022a3cc(T *t, V4 *v, int n);
+extern "C" void fn_80061198(G *g);
+extern "C" void fn_800611d4(G *g);
 extern "C" void fn_8018383c(char *name, T_38 **head, u32 *out);
 extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void init_if_ready_b(R *r, int a, int b);
@@ -81,11 +81,11 @@ inline void *operator new(unsigned long size, char *file, const char *name, int 
 
 extern "C" void fn_8022a6a8(T *t, S s) {
     t->x40 = s;
-    FUN_8022a3cc(t, &t->x40.x8, 1);
+    fn_8022a3cc(t, &t->x40.x8, 1);
     t->x7c = t->x40.x8 + V4(0.0f, t->x40.x20 / 2.0f, 0.0f);
     t->x8c = t->x40.x0;
-    FUN_80061198(t->x8c);
-    FUN_800611d4(t->x8c);
+    fn_80061198(t->x8c);
+    fn_800611d4(t->x8c);
     t->x8c->x66 = 0;
     t->x8c->x58 = 1;
     t->x3c = -1;

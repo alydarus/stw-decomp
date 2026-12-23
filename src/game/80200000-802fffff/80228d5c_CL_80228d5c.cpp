@@ -29,21 +29,21 @@ struct Src { float a0, a1, a2, a3, a4, a5; int b0, b1, b2, b3, b4, b5, b6, b7, b
 struct D : Base, S1 { char pad[0x44]; float v84, v88, v8c, v90; int pad3; Src blk; char pad2[0x18]; void *mf8; };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033A788[];
-double fn_802d17a8(double); double fn_802d1d10(double);
-void *fn_800338d0(void *, float *, int, S1 *, float);
+extern "C" double cos(double); extern "C" double sin(double);
+extern "C" void *__ct__10D_80313394FRC2V4fii(void *, float *, int, S1 *, float);
 extern "C" void fn_80228d5c(D *self, const Src *s) {
     self->blk = *s;
     self->v24 = self->blk.a0; self->v28 = self->blk.a1; self->v2c = self->blk.a2; self->v30 = self->blk.a3;
     self->v84 = self->blk.a0; self->v88 = self->blk.a1; self->v8c = self->blk.a2; self->v90 = self->blk.a3;
     float a = self->blk.a4;
-    float sn = (float)fn_802d17a8(a);
-    float cs = (float)fn_802d1d10(a);
+    float sn = (float)cos(a);
+    float cs = (float)sin(a);
     float x = 0.0f, z = -1.3f;
     self->v84 += x * sn + z * cs;
     self->v88 += x;
     self->v8c += x * -cs + z * sn;
     void *o = operator new(0x74, D_8033A788, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (o) o = fn_800338d0(o, &self->blk.a0, 0x11a, self, self->blk.a4);
+    if (o) o = __ct__10D_80313394FRC2V4fii(o, &self->blk.a0, 0x11a, self, self->blk.a4);
     self->mf8 = o;
     *(void **)((char *)self->mf8 + 0x14) = self;
 }

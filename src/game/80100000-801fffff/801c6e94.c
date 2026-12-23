@@ -13,7 +13,7 @@ extern const f32 sda2_m4e30, sda2_m4e2c, sda2_m4e28, sda2_m4dc4;
 extern int sda_m6630;
 void fn_8007b3ec(int *);
 void FUN_800abb38(int *, int *);
-f32 fn_80206100(int *);
+f32 Rng_float(int *);
 void fn_8015e46c(A *, int, int);
 static inline f32 FrameT(int n) { f32 t = sda2_m4e28 * (f32)n; return t; }
 static inline void Play(A *a, int id) {
@@ -34,7 +34,7 @@ static inline void Hold(A *a) {
     FUN_800abb38(&a->xe0, &a->xe0);
 }
 static inline u8 TryF5(S *s) {
-    if (fn_80206100(&sda_m6630) < sda2_m4dc4) {
+    if (Rng_float(&sda_m6630) < sda2_m4dc4) {
         fn_8015e46c(s->x4, 3, -1);
         Play(s->x4, 0xf5);
         return 1;

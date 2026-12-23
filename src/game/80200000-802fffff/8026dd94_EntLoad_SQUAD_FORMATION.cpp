@@ -44,11 +44,11 @@ struct L3_8033ef34 : L2_8032b2b8 { char pad[0x30]; int m5c, m60, m64, m68; float
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_8017053c(void *, char *, char *);
+extern "C" void EntLoad_UNKNOWN_116_helper1(void *, char *, char *);
 extern "C" L3_8033ef34 *fn_8026dd94(char *self, char **argp) {
     char *s = *argp;
     void *p = operator new(124, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033ef34 *o = new (p) L3_8033ef34(*(int *)(s + 0x38), *(int *)(s + 0x3c), *(int *)(s + 0x40), *(int *)(s + 0x44), *(int *)(s + 0x48), *(float *)(s + 0x4c), *(int *)(s + 0x50), *(float *)(s + 0x54), *(int *)(s + 0x58));
-    fn_8017053c(o, s + 0x5c, s + 0x74);
+    EntLoad_UNKNOWN_116_helper1(o, s + 0x5c, s + 0x74);
     return o;
 }

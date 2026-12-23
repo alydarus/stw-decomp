@@ -17,14 +17,14 @@ typedef struct {
 } Ent_FORMATION_AREA;
 
 extern char D_8035B330[];
-extern struct Entity *fn_8006a218(void *manager, u32 id);
+extern struct Entity *EntityManager_get_entity_mapped(void *manager, u32 id);
 extern void fn_801efdb8(Orbit *orbit, struct Entity *focus);
 extern void fn_801efe60(Orbit *orbit, u8 armed);
 
 void fn_801d02e0(Ent_FORMATION_AREA *area) {
     u32 id = area->entity_id;
     if (id != 0) {
-        fn_801efdb8(&area->orbit, fn_8006a218(D_8035B330, id));
+        fn_801efdb8(&area->orbit, EntityManager_get_entity_mapped(D_8035B330, id));
     } else {
         fn_801efdb8(&area->orbit, 0);
     }

@@ -52,7 +52,7 @@ struct V4 {
 struct T { char p[0x14c]; V4 x14c[1]; V4 Pos(int i) const { return x14c[i]; } };
 struct E { char p[0x14]; V4 x14; char p24[0x254 - 0x24]; int x254; };
 extern "C" f32 sda_m7e18;
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void fn_8014bf58(T *t, u8 idx, E *e, V4 *out, V4 *p, f32 r, f32 lim) {
     V4 v = *p - e->x14;
     f32 cy = t->Pos(idx).y;
@@ -66,7 +66,7 @@ extern "C" void fn_8014bf58(T *t, u8 idx, E *e, V4 *out, V4 *p, f32 r, f32 lim) 
         *out += n;
     }
     f32 dy = cy - e->x14.y;
-    if (fn_80012ad0(&dy) > 2.0f) {
+    if (fabsf_ptr(&dy) > 2.0f) {
         if (dy < 0.0f) dy += 2.0f;
         else dy -= 2.0f;
         out->y += dy * k;

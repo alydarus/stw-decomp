@@ -135,7 +135,7 @@ struct Der_80311930 : Base_80311958 {
     virtual ~Der_80311930();
     Der_80311930(Own *o, int st, S *s, V4 v, f32 ang);
 };
-extern "C" void fn_8001e704(Der_80311930 *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Der_80311930 *, V4 *);
 Der_80311930::Der_80311930(Own *o, int st, S *s, V4 v, f32 ang) : Base_80311958(o, 0x69) {
     f32 w;
     o->q5 = 1;
@@ -172,7 +172,7 @@ Der_80311930::Der_80311930(Own *o, int st, S *s, V4 v, f32 ang) : Base_80311958(
     if (o->vb8()) {
         if (o->x50 != ang) o->x1c4 = 1;
         o->x50 = ang;
-        fn_8001e704(this, &x24);
+        SetMoveGoal__8ActivityFRC4Vec4(this, &x24);
         g1 = 1;
         g2 = 1;
     } else {

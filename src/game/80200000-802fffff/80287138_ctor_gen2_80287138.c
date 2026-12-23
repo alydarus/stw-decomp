@@ -19,7 +19,7 @@ extern char D_8033FAD4[];
 extern char D_8038D9E0[];
 void fn_801edb64(PowerState *);
 void fn_800df73c(char *);
-void fn_80023018(Act *, int);
+void __dt__17Activity_80311bc0Fv(Act *, int);
 
 Act *fn_80287138(Act *p) {
     if (p != 0) {
@@ -31,7 +31,7 @@ Act *fn_80287138(Act *p) {
         fn_801edb64(p->owner->power);
         if (p != 0) {
             p->vtbl = D_8033FAD4;
-            fn_80023018(p, 0);
+            __dt__17Activity_80311bc0Fv(p, 0);
         }
     }
     return p;

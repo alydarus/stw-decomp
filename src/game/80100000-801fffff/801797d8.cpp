@@ -85,8 +85,8 @@ extern f32 sda_m7528;
 extern void *sda_m6a54;
 extern f32 D_80360434[];
 extern M44 D_803c5e9c;
-extern f32 fn_80012ad0(f32 *);
-extern void fn_80179114(O *);
+extern f32 fabsf_ptr(f32 *);
+extern void FUN_80179114(O *);
 extern void Entity_set_enabled(O *, int);
 extern void fn_80193e28(void *, int *);
 extern void fn_8019415c(void *, int);
@@ -96,7 +96,7 @@ static inline M44 *getm(E *q) {
     if (!q->skeleton) return &D_803c5e9c;
     return &q->bone_matrices[q->skeleton->Map()];
 }
-static inline f32 Abs(f32 &a) { return fn_80012ad0(&a); }
+static inline f32 Abs(f32 &a) { return fabsf_ptr(&a); }
 static inline u32 Bit(int n) { return 1 << n; }
 static inline void mark(O *o, int i, u32 b) {
     E *t = o->x54;
@@ -117,7 +117,7 @@ static inline bool StopAll(O *o, bool keep) {
 extern "C" void fn_801797d8(O *o) {
     u32 i;
     V4 d, tgt, c, dir, n;
-    if (!o->x14) fn_80179114(o);
+    if (!o->x14) FUN_80179114(o);
     if (o->x3c && (float)o->x50 > (float)o->x3c * sda_m8000) {
         if (StopAll(o, true)) return;
     }

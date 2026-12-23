@@ -10,7 +10,7 @@ typedef signed char s8;
 extern char sda13_m6630;
 extern void *D_803cc4c4[];
 extern struct { float a, b, c, d; } D_8038b5dc;
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 struct VO {
     virtual void v0();
     virtual void v1();
@@ -66,7 +66,7 @@ extern "C" void *fn_801e1a60(TacticalModule *o) {
     if (o->projectile) return o->projectile;
     if (o->marker) return o->marker;
     for (i = 0; i < 5; i++) {
-        o->marker = (VO *)D_803cc4c4[fn_80206120(&sda13_m6630, o->markerCount - 1)];
+        o->marker = (VO *)D_803cc4c4[Rng_int(&sda13_m6630, o->markerCount - 1)];
         if (o->marker) {
             float *v = o->marker->position();
             D_8038b5dc.a = v[0]; D_8038b5dc.b = v[1]; D_8038b5dc.c = v[2]; D_8038b5dc.d = v[3];

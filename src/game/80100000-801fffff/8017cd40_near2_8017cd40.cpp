@@ -31,14 +31,14 @@ typedef struct Sound {
 
 extern Mgr *sda13_m69c0;
 extern "C" void CL_80219838(void *handles, int *h);
-extern "C" s32 SoundStream_is_active(Stream *s);
+extern "C" s32 fn_80264810(Stream *s);
 extern "C" void fn_8018109c(Voice *v);
 
 static inline u8 stream_owned(Stream *st, Voice *v, u32 id)
 {
     u8 live = 0;
     if (v == st->owner && id == st->owner_id
-        && (st->delay != 0 || (st->data != 0 && (u8)SoundStream_is_active(st)))) {
+        && (st->delay != 0 || (st->data != 0 && (u8)fn_80264810(st)))) {
         live = 1;
     }
     return live;

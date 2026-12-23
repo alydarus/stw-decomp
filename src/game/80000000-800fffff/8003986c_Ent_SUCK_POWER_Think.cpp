@@ -59,7 +59,7 @@ struct Fighter {
 
 extern "C" {
 extern f32 D_80360434[];
-void fn_800666ac(Grab *g);
+void Entity_trigger_self(Grab *g);
 void fn_800440ec(Fighter *f, Action *a, int b);
 void fn_80021b9c(React *r);
 void fn_800226bc(React *r, Fighter *by);
@@ -82,7 +82,7 @@ struct Grab {
         flags.m40 = 0;
         Fighter *fi = f;
         if (x50) fi->f239.m10 = 1;
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         if (!flags.m40 && fi->holder == this) fn_800440ec(fi, fi->x554, 1);
     }
 };

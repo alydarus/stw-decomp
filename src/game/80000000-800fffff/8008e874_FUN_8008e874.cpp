@@ -30,12 +30,12 @@ typedef struct {
 
 extern E8008e874 D_803c2e54[];
 extern s32 D_80479650;
-extern f32 fn_80206100(s32 *seed);
+extern f32 Rng_float(s32 *seed);
 
 void FUN_8008e874(void *o, int i, f32 *out) {
     *out = D_803c2e54[i].x7c;
     if (D_803c2e54[i].x82.b7) {
-        *out *= 1.0f + 2.0f * (0.05f * fn_80206100(&D_80479650)) - 0.05f;
+        *out *= 1.0f + 2.0f * (0.05f * Rng_float(&D_80479650)) - 0.05f;
     }
 }
 }

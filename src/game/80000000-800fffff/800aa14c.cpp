@@ -56,7 +56,7 @@ extern char *D_8031bc8c[];
 extern "C" void fn_80007d68(T *, char *);
 extern "C" char *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" void fn_8000bbc8(F *);
+extern "C" void Close__10PackedFileFv(F *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" void fn_8007bad8(const void *, ...);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
@@ -158,7 +158,7 @@ fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
                 ok = f.Open(fn_80008ab0(&tmp));
                 fn_80007fb4(&tmp, -1);
                 if (ok) {
-                    fn_8000bbc8(&f);
+                    Close__10PackedFileFv(&f);
                 }
             }
         }
@@ -177,7 +177,7 @@ fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
             f.Read(buf, n);
             buf[n] = 0;
             buf[1 + n] = 0;
-            fn_8000bbc8(&f);
+            Close__10PackedFileFv(&f);
             this->x18 = Convert((u16 *)buf, n, n2, this->x0);
             fn_80268d78(buf);
             fn_800aa648(this, this->x18);

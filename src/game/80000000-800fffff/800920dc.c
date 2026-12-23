@@ -58,8 +58,8 @@ extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
-extern void fn_8008ed04(void *, int, char *);
-extern P2 *fn_80062af0(void *, int);
+extern void __ct__8FileNameFiPCc(void *, int, char *);
+extern P2 *Table_get_word(void *, int);
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -176,7 +176,7 @@ O *fn_800920dc(O *o) {
     strcpy(buf, D_80318280 + (o->x6ac << 6));
     strcat(buf, suffix);
     fn_8020e388(&o->x54, buf);
-    fn_8008ed04(tmp.w, 0, D_80318280);
+    __ct__8FileNameFiPCc(tmp.w, 0, D_80318280);
     L = D_802f3fd8;
     strcpy(L.name, D_80318280);
     strcat(L.name, "spear\\variation_2\\");
@@ -212,7 +212,7 @@ O *fn_800920dc(O *o) {
     }
     o->x1130 = 0;
     {
-        P2 *r = fn_80062af0(D_80359ce0 + 0x18, 0x25);
+        P2 *r = Table_get_word(D_80359ce0 + 0x18, 0x25);
         o->x1134 = r->a;
         o->x1138 = r->b;
     }

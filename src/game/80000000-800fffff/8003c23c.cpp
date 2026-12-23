@@ -17,28 +17,28 @@ struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1
 struct Anim { void *joints; int bone_count, file_count; void *anim_data[0x184]; int battle_table; };
 struct Res { int a[8]; };
 extern Res gRes;
-extern void rel(Res *, int);
-extern int lookup(Res *, int);
-extern void *getA(Res *, int);
-extern void *getB(Res *, int);
+extern "C" void fn_8003c73c(Res *, int);
+extern "C" int fn_8003c658(Res *, int);
+extern "C" void *fn_8003c758(Res *, int);
+extern "C" void *fn_8003c798(Res *, int);
 struct Tm {
     char p0[0x10]; int x10; char p14[0x40 - 0x14]; M44 m3c; char p7c[0xa0 - 0x80]; float xa0; char pa4[4];
     Anim *xa8; char *xac; void *xb0; int n; float x198; float x19c; float x1a0; float x1a4; int n2; int state; B8 fd0; char pd1[3]; float xd4; int xd8; int xdc;
     void prep(Tm *);
     void set(Anim *a);
 };
-extern void start(Tm *, Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 void Tm::set(Anim *a) {
     if (xa8 == a) return;
-    rel(&gRes, xdc);
+    fn_8003c73c(&gRes, xdc);
     xdc = -1;
     xac = 0;
     xb0 = 0;
     xa8 = a;
     if (xa8) {
-        xdc = lookup(&gRes, a->battle_table);
-        xac = (char *)getA(&gRes, xdc);
-        xb0 = getB(&gRes, xdc);
+        xdc = fn_8003c658(&gRes, a->battle_table);
+        xac = (char *)fn_8003c758(&gRes, xdc);
+        xb0 = fn_8003c798(&gRes, xdc);
         prep(this);
         if (xa8->anim_data[state] == 0) state = 0;
         {
@@ -48,6 +48,6 @@ void Tm::set(Anim *a) {
                 *d = ident();
             }
         }
-        start(this, this);
+        FUN_800abb38(this, this);
     }
 }

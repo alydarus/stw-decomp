@@ -16,8 +16,8 @@ struct Order_80313df4 {
     Actor *entity;
 };
 extern EntityManager D_8035b330;
-extern "C" Actor *fn_8006a218(EntityManager *, int);     /* finds an entity by its number */
+extern "C" Actor *EntityManager_get_entity_mapped(EntityManager *, int);     /* finds an entity by its number */
 extern "C" void fn_8002f9c4(Order_80313df4 *o) {
-    o->entity = fn_8006a218(&D_8035b330, o->entityId);
+    o->entity = EntityManager_get_entity_mapped(&D_8035b330, o->entityId);
     o->x54 = 0;
 }

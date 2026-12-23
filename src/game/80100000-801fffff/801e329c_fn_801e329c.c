@@ -42,9 +42,9 @@ typedef struct FrameTime { f32 a, dt; char p8[8]; } FrameTime;
 
 extern FrameTime D_80360434;
 u8 fn_801edb18(PowerState *p);
-u8 fn_801ee234(PowerState *p);
+u8 Rage_is_active(PowerState *p);
 void fn_801edb4c(PowerState *p);
-void fn_80143d3c(Order *o);
+void MeleeModule_choose_state(Order *o);
 void fn_801e3810(Rage *r);
 
 static inline Order *kind5_order(Ai *ai)
@@ -61,7 +61,7 @@ static inline Order *kind5_order(Ai *ai)
 void fn_801e329c(Rage *r)
 {
     r->f3c.b08 = fn_801edb18(r->ch->power);
-    if (r->ch->f30c.b80 || r->ch->f30c.b20 || fn_801ee234(r->ch->power))
+    if (r->ch->f30c.b80 || r->ch->f30c.b20 || Rage_is_active(r->ch->power))
         r->f3c.b10 = 0;
     else if (r->ch->f30c.b40 && !r->ch->f30c.b10)
         r->f3c.b10 = 0;
@@ -73,7 +73,7 @@ void fn_801e329c(Rage *r)
             if (kind5_order(r->ch->ai)) {
                 Order *o = kind5_order(ai);
                 o->f64.b01 = 1;
-                if (o->state != 1) fn_80143d3c(o);
+                if (o->state != 1) MeleeModule_choose_state(o);
             }
         }
     } else {
@@ -83,7 +83,7 @@ void fn_801e329c(Rage *r)
             if (kind5_order(r->ch->ai)) {
                 Order *o = kind5_order(ai);
                 if (o->f64.b01) o->f64.b01 = 0;
-                if (o->state <= 1) fn_80143d3c(o);
+                if (o->state <= 1) MeleeModule_choose_state(o);
             }
         }
     }

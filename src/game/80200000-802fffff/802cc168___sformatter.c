@@ -16,7 +16,7 @@ extern void *__va_arg(void *, int);
 extern unsigned long long __strtoull(int, int, int (*)(void *, int, int), void *, int *, int *, int *);
 extern unsigned long __strtoul(int, int, int (*)(void *, int, int), void *, int *, int *, int *);
 extern long double __strtold(int, int (*)(void *, int, int), void *, int *, int *);
-extern int fn_802c98a8(wchar_t *, const char *, int);
+extern int mbtowc(wchar_t *, const char *, int);
 int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, void *arg) {
     int num_chars, chars_read, items_assigned, conversions;
     int base, negative, overflow;
@@ -172,7 +172,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                 while (format.field_width-- && (rval = fetch()) != -1) {
                     c = rval;
                     if (format.argument_options == 7) {
-                        fn_802c98a8((wchar_t *)arg_ptr, &c, 1);
+                        mbtowc((wchar_t *)arg_ptr, &c, 1);
                         arg_ptr++;
                     } else
                         *arg_ptr++ = c;
@@ -208,7 +208,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
                 num_chars = 0;
                 while (format.field_width-- && (c = fetch()) != -1 && TST_CHAR_BIT(format.char_set, c)) {
                     if (format.argument_options == 7) {
-                        fn_802c98a8((wchar_t *)arg_ptr, &c, 1);
+                        mbtowc((wchar_t *)arg_ptr, &c, 1);
                         arg_ptr = (char *)((wchar_t *)arg_ptr + 1);
                     } else
                         *arg_ptr++ = c;

@@ -48,7 +48,7 @@ Target *fn_80054e20(Owner *, Target *, int, f32);
 void fn_800563d8(Owner *, Target *);
 void fn_80056514(Owner *);
 Pad *fn_8005cf7c(char *);
-f32 fn_80012ad0(f32 *);
+f32 fabsf_ptr(f32 *);
 }
 /* pressed now, not pressed before; same form as PressedA / PressedC in exact 8002d918 */
 static inline u8 Pressed4(KeyRef **key) {
@@ -119,7 +119,7 @@ extern "C" void fn_8002c7e0(S *s) {
         }
         turn = fn_8005cf7c(D_80358f58)->x8;
         if (D_803a7ed0.flip) turn = -turn;
-        if (fn_80012ad0(&turn) > 0.2f) {
+        if (fabsf_ptr(&turn) > 0.2f) {
             f32 step = turn * (turn * (turn * (turn * (turn * turn))));
             s->xbc = s->xbc - step;
             if (s->xbc < 0.0f) turned = 1;

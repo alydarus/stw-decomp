@@ -12,8 +12,8 @@ struct T { char pad[0x28]; f32 f28; f32 f2c; O *p30; int x34; };
 struct Rnd { int a, b; };
 extern Rnd sda13_m6630;
 extern void *sda13_m6a54;
-extern "C" int fn_80206140(Rnd *, int, int);
-extern "C" f32 fn_80206100(Rnd *);
+extern "C" int Rng_range(Rnd *, int, int);
+extern "C" f32 Rng_float(Rnd *);
 extern "C" void fn_801971fc(void *, V4 *, V3 *);
 extern "C" u8 fn_80280d0c(T *t, f32 dt) {
     if ((t->f28 = t->f28 - dt) <= 0.0f) {
@@ -28,8 +28,8 @@ extern "C" u8 fn_80280d0c(T *t, f32 dt) {
             M44 *mats;
             Q *q;
             u8 k;
-            t->f28 = 0.016f * fn_80206140(&sda13_m6630, 1, 4);
-            vy = 4.0f + fn_80206100(&sda13_m6630);
+            t->f28 = 0.016f * Rng_range(&sda13_m6630, 1, 4);
+            vy = 4.0f + Rng_float(&sda13_m6630);
             o = t->p30;
             q = o->q;
             mats = o->mats;

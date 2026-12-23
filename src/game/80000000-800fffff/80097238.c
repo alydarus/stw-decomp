@@ -7,7 +7,7 @@ extern G *sda_m62a8;
 extern float sda2_m6c88;
 extern char D_803c6124[];
 extern void FUN_8008e874(O *, void *, float *);
-extern void fn_80258354(G *);
+extern void Reset__4BandFv(G *);
 extern void fn_8004423c(void *, O *, void *, void *, float);
 extern void fn_8018a4c8(void *, void *, int);
 void fn_80097238(O *o, void *x) {
@@ -24,7 +24,7 @@ void fn_80097238(O *o, void *x) {
     FUN_8008e874(o, o->xaf8, &t);
     g = sda_m62a8;
     if (g->xc8 == 0) {
-        fn_80258354(g);
+        Reset__4BandFv(g);
         g->xc8 = x;
     }
     if (x == sda_m62a8->xc8) t = sda2_m6c88;

@@ -163,7 +163,7 @@ void fn_8025f860(FighterControl *);
 void fn_80258d58(Activity *);
 void fn_800a0288(Target *);
 void fn_8025dee4(FighterControl *);
-float fn_80012ad0(float *);
+float fabsf_ptr(float *);
 void fn_8025e158(FighterControl *h);
 }
 /* a message replaces an older one of its kind */
@@ -427,7 +427,7 @@ void fn_8025e158(FighterControl *h) {
     case 15: {
         h->order = 0x4b;
         float turn = h->enemy->heading - h->heading;
-        if (fn_80012ad0(&turn) > 0.01f) {
+        if (fabsf_ptr(&turn) > 0.01f) {
             h->heading = h->enemy->heading;
             D_803a871c.camera->Restart(1);
         }

@@ -44,7 +44,7 @@ extern Z D_803a9240;
 
 extern Z D_803a9254;
 
-extern int fn_80206120(void *, int);
+extern int Rng_int(void *, int);
 
 extern u8 fn_80264810(R *);
 
@@ -122,7 +122,7 @@ extern Y D_803a9268b;
 
 extern V4 D_803af468;
 
-extern void fn_8017f610(NB *, V4 *, int);
+extern void Play__12SoundTriggerFRC6Vectori(NB *, V4 *, int);
 
 void fn_80159b1c(int k, V4 * __restrict v) {
 
@@ -130,7 +130,7 @@ void fn_80159b1c(int k, V4 * __restrict v) {
 
     if (sda_m6cbd && k >= 0x66 && k < 0x7e) {
 
-        int r = fn_80206120(&sda_m6630, ((u8 *)(&sda_m6e48)->tab)[(k - 0x66) * (&sda_m6e48)->h2 * 0xc + 8] - 1);
+        int r = Rng_int(&sda_m6630, ((u8 *)(&sda_m6e48)->tab)[(k - 0x66) * (&sda_m6e48)->h2 * 0xc + 8] - 1);
 
         N *c = (&sda_m6e48)->tab[(k - 0x66) * (&sda_m6e48)->h2].head;
 
@@ -184,7 +184,7 @@ void fn_80159b1c(int k, V4 * __restrict v) {
 
         }
 
-        fn_8017f610((NB *)n, v, 4);
+        Play__12SoundTriggerFRC6Vectori((NB *)n, v, 4);
 
     }
 

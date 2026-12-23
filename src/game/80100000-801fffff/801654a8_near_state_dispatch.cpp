@@ -42,8 +42,8 @@ struct VT {
 /* the part at +0x1c holds at +0x5c the object whose virtual 36 handles kind 15 (given +0x54) */
 struct Part1c { char x0[0x5c]; VT *x5c; };
 struct Dispatch { char x0[0x1c]; Part1c *x1c; int x20; int x24; unsigned x28; unsigned x2c; unsigned x30; char x34[0x54 - 0x34]; char x54[0x64 - 0x54]; unsigned x64; };
-void fn_801656b0(Dispatch *, int, int);
-void fn_801655ec(Dispatch *, int, int);
+extern "C" void fn_801656b0(Dispatch *, int, int);
+extern "C" void fn_801655ec(Dispatch *, int, int);
 extern "C" void fn_801654a8(Dispatch *p, int a, int b) {
     if (p->x64 == 0xF) {
         p->x1c->x5c->v36(p->x54, a, b);

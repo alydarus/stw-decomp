@@ -21,11 +21,11 @@ typedef struct {
 } Emitter;
 
 extern char D_8038b774[];
-void fn_800a94a8(char *, Handle *);
+void Handle__8ItemListFPC7Message(char *, Handle *);
 
 void fn_800e3c68(Emitter *emitter)
 {
     u32 i;
     for (i = 0; i < 19; i++)
-        fn_800a94a8(D_8038b774, &emitter->pool->entries[emitter->handles[i]]);
+        Handle__8ItemListFPC7Message(D_8038b774, &emitter->pool->entries[emitter->handles[i]]);
 }

@@ -12,7 +12,7 @@ extern "C" void fn_800a96c0();
 extern "C" void fn_800a96cc();
 extern "C" void fn_800a96e8();
 struct Sheet { char x0[16][16]; char x100[16][4]; char p140[0x40]; char x180[16]; int x190; char p194[4]; };
-extern "C" void fn_80220b74(Sheet *, int);
+extern "C" void SetKind__6KeySetFi(Sheet *, int);
 extern "C" void fn_80220b94(Sheet *);
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void __construct_array(void *, void (*)(), void (*)(), u32, u32);
@@ -39,7 +39,7 @@ static inline Sheet *NewSheet() {
 extern "C" void fn_800a91e4(O *o) {
     o->sheet[o->count] = NewSheet();
     fn_80220b94(o->sheet[o->count]);
-    fn_80220b74(o->sheet[o->count], 0x7fffffff);
+    SetKind__6KeySetFi(o->sheet[o->count], 0x7fffffff);
     o->count++;
     if (o->count > o->most) o->most = o->count;
 }

@@ -47,10 +47,10 @@ extern f32 D_80360434[];
 extern M4 D_803ca968;
 extern char D_803c76ec[];
 extern int D_80301e80[];
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
-extern f32 fn_80012ad0(f32 *);
+extern f32 fabsf_ptr(f32 *);
 extern f32 sda2_m4e30, sda2_m4e28, sda2_m4e00, sda2_m4dfc;
 extern void fn_801b8c98(void *, V4 *, O *, Obj *, int, f32, int);
 extern void fn_801b8d20(void *, V4 *, O *, VO *, int, f32);
@@ -79,12 +79,12 @@ extern "C" void fn_801c4698(S *s)
     if (o->x1ac == 0xdd && o->x5cc != 0) {
     if (s->x10) {
         V3 *p = s->x10->pos();
-        f32 yaw = (f32)fn_802d1ea0(p->x - o->x14, p->z - o->x1c);
+        f32 yaw = (f32)atan2(p->x - o->x14, p->z - o->x1c);
         f32 cur = s->x4->x50;
         f32 t = wrap(yaw - cur, 6.2831855f);
         f32 lim = s->x4->x310->x10 * D_80360434[1];
         f32 r;
-        if (fn_80012ad0(&t) > lim) {
+        if (fabsf_ptr(&t) > lim) {
             if (t > lim) r = cur + lim;
             else r = cur - lim;
         } else {

@@ -28,7 +28,7 @@ struct Cursor {
 extern Cursor D_8038d1b4[];
 extern TextPrinter D_80361bf8;
 void fn_800765fc(TextPrinter *, int text, int font);    /* takes a text away */
-void fn_800c9c1c(Panel *);
+void fn_800c9c1c__1OFv(Panel *);
 }
 /* a small window at the cursor: six vertices for the frame and one for the picture */
 struct Panel {
@@ -63,7 +63,7 @@ struct Panel {
     void MoveTo(Place to) {
         place.x = to.x;
         place.y = to.y;
-        fn_800c9c1c(this);
+        fn_800c9c1c__1OFv(this);
     }
 };
 struct PanelScreen {

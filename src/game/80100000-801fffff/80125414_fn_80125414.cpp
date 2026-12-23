@@ -5,9 +5,9 @@ extern "C" {
 }
 /* TargetModule constructor: Module base (vtable 8031cd00) filled in line, then the TargetModule vtable 80323488
  * and its reset 801254f4; see target_module.h */
-extern char D_8012b974[];
-extern char D_8012b994[];
-extern char D_8012b9b4[];
+extern char fn_8012b974[];
+extern char fn_8012b994[];
+extern char fn_8012b9b4[];
 extern char D_80130000[];
 extern char D_8031cd00[];
 extern char D_80320000[];
@@ -17,9 +17,9 @@ extern "C" TargetModule *fn_80125414(TargetModule *m, void *a1, AIChar *owner) {
     m->vtbl = D_8031cd00;
     m->x8 = 0;
     m->xc = 0;
-    m->x10 = D_8012b9b4;
-    m->x14 = D_8012b994;
-    m->x18 = D_8012b974;
+    m->x10 = fn_8012b9b4;
+    m->x14 = fn_8012b994;
+    m->x18 = fn_8012b974;
     m->x1c = 26;
     m->vtbl = D_80323488;
     m->owner = owner;

@@ -17,13 +17,13 @@ struct Activity {
     void *vtable;
 };
 extern char D_80323984[];
-void fn_80022bbc(struct Activity *, int);    /* __dt__8ActivityFv */
+void __dt__8ActivityFv(struct Activity *, int);    /* __dt__8ActivityFv */
 
 struct Activity *Acta5_Hydra165_dtor(struct Activity *act) {
     if (act != 0) {
         act->vtable = D_80323984;
         act->owner->flags236.b5 = 1;
-        fn_80022bbc(act, 0);
+        __dt__8ActivityFv(act, 0);
     }
     return act;
 }

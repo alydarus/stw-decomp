@@ -10,10 +10,10 @@ typedef struct Rage {
 } Rage;
 
 extern s32 sda13_m6630;
-f32 fn_80206100(void *);
+f32 Rng_float(void *);
 
 void fn_801e3810(Rage *rage) {
     f32 width = rage->hi - rage->lo;
-    f32 fraction = fn_80206100(&sda13_m6630);
+    f32 fraction = Rng_float(&sda13_m6630);
     rage->limit = width * fraction + rage->lo;
 }

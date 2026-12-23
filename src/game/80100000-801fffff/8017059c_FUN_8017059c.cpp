@@ -10,6 +10,6 @@ struct SquadEntity {
     void Register();
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" SquadManager *fn_8006a218(void *manager, int id);    /* finds an entity */
+extern "C" SquadManager *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
 extern "C" void fn_80233e14(SquadManager *, SquadEntity *);
-void SquadEntity::Register() { fn_80233e14(fn_8006a218(D_8035b330, managerId), this); }
+void SquadEntity::Register() { fn_80233e14(EntityManager_get_entity_mapped(D_8035b330, managerId), this); }

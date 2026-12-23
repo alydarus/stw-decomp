@@ -58,8 +58,8 @@ typedef struct { u8 r, g, b, a; } C4;
 extern int sda_m6630;
 extern "C" {
 V4 *fn_801a46dc(O *);
-int fn_80206140(int *, int, int);
-f32 fn_80206100(int *);
+int Rng_range(int *, int, int);
+f32 Rng_float(int *);
 void fn_8019a8f8(int, int, u32 *);
 int fn_801a4580(S *);
 u8 fn_801a4620(S *);
@@ -126,9 +126,9 @@ extern "C" bool fn_801a3ce0(O *o) {
     pos = o->pos;
     for (i = 0; i < cnt; i++) {
         C4 col = { 0x2d, 0x19, 0x2d, 0x80 };
-        int life = fn_80206140(&sda_m6630, 2, 4);
+        int life = Rng_range(&sda_m6630, 2, 4);
         f32 inv = 1.0f / (f32)life;
-        int sz = (int)(o->x24 * (f32)fn_80206140(&sda_m6630, 0x1e, 0x32));
+        int sz = (int)(o->x24 * (f32)Rng_range(&sda_m6630, 0x1e, 0x32));
         f32 vy = inv * -128.0f;
         UF pk;
         u8 b;
@@ -138,8 +138,8 @@ extern "C" bool fn_801a3ce0(O *o) {
         E *e;
         pk.u = sz << 16 | sz;
         vz = inv * (f32)(300 - sz);
-        b = fn_80206140(&sda_m6630, 0, 0xff);
-        r = 3.0f * fn_80206100(&sda_m6630);
+        b = Rng_range(&sda_m6630, 0, 0xff);
+        r = 3.0f * Rng_float(&sda_m6630);
         pos.x = pos.x + st.x;
         pos.y += st.y;
         pos.z += st.z;
@@ -177,7 +177,7 @@ extern "C" bool fn_801a3ce0(O *o) {
         }
         {
             int h = o->x1a94;
-            int k = fn_80206140(&sda_m6630, 0, 2);
+            int k = Rng_range(&sda_m6630, 0, 2);
             fn_8019a8f8(h, k, (u32 *)((char *)e->x0->x100 + e->h6 * (int)sizeof(u32)));
         }
         {

@@ -22,7 +22,7 @@ struct O {
     Hd *slot(u32 &k) { k += x4; u32 q = k >> 4; k -= q * 16; return &x0[q]; }
     void fn_800c9c1c();
 };
-extern "C" void fn_800cac5c(O *);
+extern "C" void Hide__9ListEntryFv(O *);
 void O::fn_800c9c1c() {
     u32 w2;
     u32 w = rnd(x10) - 3;
@@ -50,5 +50,5 @@ void O::fn_800c9c1c() {
     h->size(k, x28, x2c);
     x8->pos(xc, 14.0f + x38, x3a - 2.5f);
     x38++;
-    fn_800cac5c(this);
+    Hide__9ListEntryFv(this);
 }

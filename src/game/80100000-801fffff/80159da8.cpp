@@ -29,7 +29,7 @@ struct Stream {
     bool Alive();
 };
 extern "C" {
-int fn_80206120(void *, int);
+int Rng_int(void *, int);
 u8 fn_80264810(Stream *);
 extern int sda_m6630;
 }
@@ -41,7 +41,7 @@ struct Grid {
     List &At(int row, int col) { return lists[row * cols + col]; }
     Sound *Pick(int row, int col)
     {
-        int r = fn_80206120(&sda_m6630, At(row, col).count - 1);
+        int r = Rng_int(&sda_m6630, At(row, col).count - 1);
         Node *n = At(row, col).head;
         int i = 0;
         while (n) {

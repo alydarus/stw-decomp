@@ -81,7 +81,7 @@ struct Mesh {
 extern "C" {
 void fn_8007bc74(bool, ...);
 void fn_8007c284(void *, u32);
-void fn_801006b0(Rd *, void *, u32);
+void read__1SFPvi(Rd *, void *, u32);
 void fn_8020e648(B8 *);
 void fn_8020e660(s16 *);
 void fn_8020e678(s16 *);
@@ -160,8 +160,8 @@ void fn_8020c844(Mesh *o, char *file) {
     }
     o->x164 = nv != 0 ? (s16 *)fn_80268b30(nv * sizeof(S3), D_80339688, FILE_, 0x51, 4) : 0;
     o->x168 = nt != 0 ? (s16 *)fn_80268b30(nt * sizeof(S2), D_80339688, FILE_, 0x52, 4) : 0;
-    fn_801006b0(&s, o->x164, nv * 6);
-    fn_801006b0(&s, o->x168, nt * 4);
+    read__1SFPvi(&s, o->x164, nv * 6);
+    read__1SFPvi(&s, o->x168, nt * 4);
     for (int i = 0; i < nv; i++) fn_8020e678(&o->x164[i * 3]);
     for (int i = 0; i < nt; i++) fn_8020e660(&o->x168[i * 2]);
     for (int m = 0; m < nm; m++) {
@@ -231,10 +231,10 @@ void fn_8020c844(Mesh *o, char *file) {
         o->x178 = (S2 *)fn_80268b30(bt * 4, D_80339688, FILE_, 0x17d, 0x20);
         o->x18c[0] = (B8 *)fn_80268b30(bb * 8, D_80339688, FILE_, 0x17e, 0x20);
         o->x1a4[0] = (u16 *)fn_80268b30(ba * 2, D_80339688, FILE_, 0x17f, 0x20);
-        fn_801006b0(&s, o->x170, bv * 6);
+        read__1SFPvi(&s, o->x170, bv * 6);
         o->x174 = (V4 *)fn_80268b30(bv * 16, D_80339688, FILE_, 0x184, 0x20);
-        fn_801006b0(&s, o->x178, bt * 4);
-        fn_801006b0(&s, o->x18c[0], bb * 8);
+        read__1SFPvi(&s, o->x178, bt * 4);
+        read__1SFPvi(&s, o->x18c[0], bb * 8);
         o->x17c = 0;
         for (u32 j = 0; j < bb; j++) {
             if (o->x18c[0][j].b >= o->x17c) o->x17c = o->x18c[0][j].b + 1;
@@ -257,7 +257,7 @@ void fn_8020c844(Mesh *o, char *file) {
             { u16 &ra = o->x182[m]; ra = Sw(o->x182[m]); }
             { u16 &rb = o->x19c[m]; rb = Sw(o->x19c[m]); }
             SWAP16(bx);
-            fn_801006b0(&s, o->x1a4[m], o->x19c[m] * 2);
+            read__1SFPvi(&s, o->x1a4[m], o->x19c[m] * 2);
             for (int q = 0; q < o->x19c[m]; q++) o->x1a4[m][q] = Sw(o->x1a4[m][q]);
             pb += bx + o->x19c[m] * 2;
             pi += o->x19c[m];

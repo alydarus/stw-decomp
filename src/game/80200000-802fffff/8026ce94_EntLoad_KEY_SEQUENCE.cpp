@@ -39,8 +39,8 @@ static const char *const pre_8030daf8[] = {
 struct T_80176d90 { char pad[0x30]; T_80176d90(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80176e74(T_80176d90 *, int, int, bool);
-void fn_80176ec0(T_80176d90 *, u32, int);
+extern "C" void fn_80176e74(T_80176d90 *, int, int, bool);
+extern "C" void fn_80176ec0(T_80176d90 *, u32, int);
 struct Pair { int x0, x4; };
 struct Record {
     char p0[0x38];

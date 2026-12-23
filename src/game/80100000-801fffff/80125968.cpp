@@ -60,8 +60,8 @@ typedef struct O {
 extern "C" f32 D_80360434[];
 extern "C" int sda_m6630;
 extern "C" void fn_80126404(O *);
-extern "C" f32 fn_80206100(int *);
-extern "C" int fn_80206120(int *, int);
+extern "C" f32 Rng_float(int *);
+extern "C" int Rng_int(int *, int);
 extern "C" void fn_800a13dc(struct S *, int, A *);
 extern "C" f32 fn_800a026c(struct S *);
 extern "C" void fn_800e7694(Mg *, A *, int);
@@ -140,7 +140,7 @@ static inline bool owns(X *x, A *a) {
     return 0;
 }
 
-static inline int pickMode() { s8 c = fn_80206120(&sda_m6630, 100); int v = 2; if (c < 30) v = 1; return v; }
+static inline int pickMode() { s8 c = Rng_int(&sda_m6630, 100); int v = 2; if (c < 30) v = 1; return v; }
 static inline void set3(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline f32 distSq(f32 x, f32 z) { f32 d = z * z; d += x * x; return d; }
 extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
@@ -150,7 +150,7 @@ extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
     if (o->x2c) fn_80126404(o);
     if (t->xc4 == 0) o->xc0 = 2.0f + D_80360434[0];
     else o->xc0 = D_80360434[0];
-    o->xbc = 5.0f * fn_80206100(&sda_m6630) + 5.0f;
+    o->xbc = 5.0f * Rng_float(&sda_m6630) + 5.0f;
     {
         o->xb8 = 0;
         o->x74.a0 = 1;
@@ -169,7 +169,7 @@ extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
             X *x = g->navigator;
             if (owns(x, a) && distSq(dx, dz) > 144.0f) {
                 int v = pickMode();
-                if (fn_80206120(&sda_m6630, 100) > 50) {
+                if (Rng_int(&sda_m6630, 100) > 50) {
                     SetMode(o->x28, v);
                     SetMode(o->x2c->x548, 1);
                 } else {

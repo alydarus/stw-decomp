@@ -45,8 +45,8 @@ struct L3_8033d3f8 : L2 { L3_8033d3f8() { m28 = 2; m2c = 2; m30 = 1; } virtual ~
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801cfc58(void *, int, int);
-void fn_8023d884(void *, int *);
+extern "C" void fn_801cfc58(void *, int, int);
+extern "C" void fn_8023d884(void *, int *);
 typedef struct S80271384b {
     char p0[0x38];
     int  x38;

@@ -6,12 +6,12 @@ typedef unsigned char u8;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
 extern float sda_m751c;
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 double cos(double);
 double sin(double);
-float fn_80012ad0(float *);
+float fabsf_ptr(float *);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 }
 static inline int RoundToInt(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -22,7 +22,7 @@ static inline float SquareLength(float x, float z) {
     float square = x * x + z * z;
     return square;
 }
-static inline float AngleOf(float x, float z) { return (float)fn_802d1ea0(x, z); }
+static inline float AngleOf(float x, float z) { return (float)atan2(x, z); }
 static inline float Sin(float a) { return (float)sin(a); }
 static inline float Cos(float a) { return (float)cos(a); }
 static inline u8 IsBetween(float x, float low, float high) {
@@ -87,7 +87,7 @@ struct Fighter {
         start = time;
         end = frame + 2;
         length = FrameTime(end) - start;
-        fn_800abb38(joints, joints);
+        FUN_800abb38(joints, joints);
     }
     float Heading() const { return heading; }
     void SetHeading(float a) {
@@ -124,7 +124,7 @@ struct Approach {
     int motionAtGoal;
     Bits x3c;
 };
-extern "C" void fn_8001e704(Approach *, Vec4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Approach *, Vec4 *);
 static const float CloseEnough = 0.1f;
 static const int StandStill = 0x1a, WalkLeft = 0x1c, WalkAhead = 0x1d, WalkRight = 0x1e, WalkBack = 0x1f;
 /* does the walk that is playing still fit the direction? */
@@ -152,9 +152,9 @@ static inline u8 StillFits(int motion, float turn) {
 }
 static inline int ChooseWalk(float turn) {
     int motion;
-    if (fn_80012ad0(&turn) < 0.7853982f) {
+    if (fabsf_ptr(&turn) < 0.7853982f) {
         motion = WalkAhead;
-    } else if (fn_80012ad0(&turn) < 2.3561945f) {
+    } else if (fabsf_ptr(&turn) < 2.3561945f) {
         if (turn > 0.0f) motion = WalkRight;
         else motion = WalkLeft;
     } else {
@@ -169,7 +169,7 @@ extern "C" u8 fn_8023824c(Approach *a) {
     if (a->x3c.b0) return 1;
     {
         Vec4 *to = a->lookAt->Place();
-        float angle = (float)fn_802d1ea0(to->x - a->goal.x, to->z - a->goal.z);
+        float angle = (float)atan2(to->x - a->goal.x, to->z - a->goal.z);
         Fighter *f = a->fighter;
         dz = a->goal.z - f->z;
         dx = a->goal.x - f->x;
@@ -183,14 +183,14 @@ extern "C" u8 fn_8023824c(Approach *a) {
         a->fighter->SetHeading(Wrap(heading, 6.2831855f));
     }
     if (square < CloseEnough * CloseEnough || a->fighter->IsHeld()) {
-        fn_8001e704(a, &a->goal);
+        SetMoveGoal__8ActivityFRC4Vec4(a, &a->goal);
         if (a->fighter->motion != StandStill) a->fighter->Play(StandStill, 1.0f);
         {
             Fighter *f = a->fighter;
             f->flags233.b6 = 1;
             f->flags233.b7 = 0;
         }
-        if (fn_80012ad0(&turn) < 0.017453292f) {
+        if (fabsf_ptr(&turn) < 0.017453292f) {
             a->x3c.b0 = 1;
             a->fighter->Play(a->motionAtGoal, 1.0f);
             a->fighter->flags236.b6 = 1;

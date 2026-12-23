@@ -51,11 +51,11 @@ extern void *sda_m6a54;
 extern E *fn_80075154(char *);
 extern void strcat(char *, const char *);
 extern int fn_8009be6c(void *, char *);
-extern void fn_8009aa14(void *, u16 *, char *);
+extern void fn__1OFPvPCc(void *, u16 *, char *);
 extern void LoadEffectList__6ParserFPCc(void *, char *);
 extern u32 fn_8009cb7c(void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern int fn_8009cb84(void *, u32);
+extern int Get__6ParserFi(void *, u32);
 extern void *fn_8009cc08(void *, int, char *, int *);
 extern void fn_80199a60(S18 *, SC *);
 extern void *fn_8006ba4c(void *);
@@ -92,12 +92,12 @@ void fn_80066cd0(T *t) {
     r = fn_8009be6c(t->x3f08, buf);
     if (r != 0xffff) sda_m7290 = r;
     fill(arr);
-    fn_8009aa14(t->x3f08, arr, buf);
+    fn__1OFPvPCc(t->x3f08, arr, buf);
     LoadEffectList__6ParserFPCc(t->x3f08, buf);
     list = fn_80268b30((fn_8009cb7c(t->x3f08) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     cnt = 0;
     for (k = 0; k < fn_8009cb7c(t->x3f08); k++) {
-        int id = fn_8009cb84(t->x3f08, k);
+        int id = Get__6ParserFi(t->x3f08, k);
         list[cnt] = fn_8009cc08(t->x3f08, id, buf, &tmp);
         cnt++;
     }

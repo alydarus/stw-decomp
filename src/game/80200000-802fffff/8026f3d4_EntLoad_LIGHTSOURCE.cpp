@@ -53,7 +53,7 @@ struct LoadContext {
 extern "C" {
     extern char D_8033e328[], D_8030daf8[];
     void *fn_80268b30(unsigned, char *, const char *, int, unsigned);
-    void *fn_80231630(void *);
+    void *__ct__9C80231630Fv(void *);
     void fn_802316f4(void *, const InitData *);
 }
 
@@ -66,7 +66,7 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
 
     entity = fn_80268b30(0x4c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (entity)
-        entity = fn_80231630(entity);
+        entity = __ct__9C80231630Fv(entity);
 
     float y = record->y;
     float z = record->z;

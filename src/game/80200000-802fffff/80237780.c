@@ -9,7 +9,7 @@ typedef struct { char p[8]; int x8; S *xc[1]; } A;
 typedef struct { char p[0x14]; V4 v; char p24[0x184 - 0x24]; float x184; A *skeleton; char p18c[0x194 - 0x18c]; int anim_frame; char p198[0x1ac - 0x198]; int anim_id; char p1b0[0x224 - 0x1b0]; float x224; } E;
 typedef struct { char p[4]; E *x4; } O;
 extern u8 fn_80239318(O *);
-extern void fn_8001e704(O *, V4 *);
+extern void SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 float fn_80237780(O *o, u8 f) {
     V4 v;
     v.x = o->x4->v.x;
@@ -31,6 +31,6 @@ float fn_80237780(O *o, u8 f) {
         }
     }
     if (v.y < o->x4->x224) v.y = o->x4->x224;
-    fn_8001e704(o, &v);
+    SetMoveGoal__8ActivityFRC4Vec4(o, &v);
     return v.y;
 }

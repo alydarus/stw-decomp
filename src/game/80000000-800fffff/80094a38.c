@@ -19,7 +19,7 @@ extern void fn_8020c844(char *, char *, int);
 extern void fn_8020e388(char *, char *);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80098998(void);
-extern void fn_800988c0(void);
+extern void __dt__10N_800988c0Fv(void);
 extern int sprintf(char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -84,7 +84,7 @@ O *fn_80094a38(O *o, int k) {
     strcat(buf, D_803197c0[o->x278]);
     fn_8020c844(o->x60, buf, 0);
     if (sda_m72f0 == 0) {
-        sda_m72f0 = __construct_new_array(fn_80268b30(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)fn_80098998, fn_800988c0, 0xc, 5);
+        sda_m72f0 = __construct_new_array(fn_80268b30(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)fn_80098998, __dt__10N_800988c0Fv, 0xc, 5);
         for (i = 0; i < 4; i++) {
             sprintf(buf, "%sTYPE%d", D_80318280[1], i + 1);
             fn_8020e388(sda_m72f0 + i * 0xc, buf);

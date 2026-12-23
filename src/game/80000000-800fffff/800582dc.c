@@ -13,7 +13,7 @@ extern void *sda_m7504;
 extern void Score_victory(O *, u8);
 extern int Score_scale(O *, int);
 extern int Score_unscale(O *, int);
-extern u32 fn_80206140(char *, int, int);
+extern u32 Rng_range(char *, int, int);
 extern void fn_801cf390(int);
 extern void fn_800bf40c(void *, int, int, int, u32, u32, int, int);
 void fn_800582dc(O *o, u8 nVictories) {
@@ -31,7 +31,7 @@ void fn_800582dc(O *o, u8 nVictories) {
     if (n % 20 == 0) {
         v = Score_scale(o, Score_unscale(o, o->kill_score));
         lim = o->grade * 25;
-        if (fn_80206140(&sda_m6630, 0, 100) < lim) fn_801cf390(XP_KILLS);
+        if (Rng_range(&sda_m6630, 0, 100) < lim) fn_801cf390(XP_KILLS);
         k = o->grade + XP_KILLS;
         if (k == XP_HEAD_SHOT) k = o->grade + XP_HEAD_SHOT;
         if (k == XP_MASS_DEATH) k = o->grade + XP_MASS_DEATH;

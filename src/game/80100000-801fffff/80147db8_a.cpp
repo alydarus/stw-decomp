@@ -7,11 +7,11 @@ struct Obj { virtual void v0(); virtual void v1(int, float *, float); };
 struct Dst { char p[0x10]; float f[4]; };
 struct T { char p[0x58]; Obj *o; Dst *d; };
 extern char gB_803a87cc[]; extern float gT_803849c8[];
-void pre(T *, int);
+extern "C" void fn_80146e44(T *, int);
 extern "C" void fn_80147db8(T *t) {
   float v[3];
   gB_803a87cc[0] = 0;
-  pre(t, 3);
+  fn_80146e44(t, 3);
   v[0] = 0.0f; v[1] = 0.0f; v[2] = 0.0f;
   t->o->v1(0, v, 45.0f);
   Dst *d = t->d;

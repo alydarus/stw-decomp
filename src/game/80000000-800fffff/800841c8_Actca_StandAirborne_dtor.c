@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 extern char D_803181F8[];
 typedef struct Act { int a[3]; void *vtbl; } Act;
-void fn_80022bbc(Act *, int);
+void __dt__8ActivityFv(Act *, int);
 Act *fn_800841c8(Act *a) {
     if (a != NULL) {
         a->vtbl = D_803181F8;
-        fn_80022bbc(a, 0);
+        __dt__8ActivityFv(a, 0);
     }
     return a;
 }

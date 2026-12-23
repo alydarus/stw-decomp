@@ -12,8 +12,8 @@ extern Mg D_8035b330;
 extern char sda_m6630;
 extern "C" W *fn_8006a38c(void *, int);
 extern "C" u8 fn_80066434(W *);
-extern "C" void fn_8006a218(void *, int);
-extern "C" u32 fn_80206120(void *, int);
+extern "C" void EntityManager_get_entity_mapped(void *, int);
+extern "C" u32 Rng_int(void *, int);
 extern "C" void fn_80177144(O *o) {
     u32 k;
     Mg *m;
@@ -31,9 +31,9 @@ extern "C" void fn_80177144(O *o) {
             { u32 c = o->x24; k = c; o->x24 = (c + 1) % o->x14; }
             break;
         case 1:
-            k = fn_80206120(&sda_m6630, o->x1c - 1);
+            k = Rng_int(&sda_m6630, o->x1c - 1);
             break;
         }
     } while (!fn_80066434(fn_8006a38c(&D_8035b330, o->x18[k])) && !fn_8006a38c(&D_8035b330, o->x18[k])->f());
-    fn_8006a218(&D_8035b330, o->x18[k]);
+    EntityManager_get_entity_mapped(&D_8035b330, o->x18[k]);
 }

@@ -17,7 +17,7 @@ typedef struct { char p[0x2c]; E *x2c; B *x30; char p34[0xf8 - 0x34]; void *xf8;
 extern void *sda_m7538;
 extern u8 fn_8005ffbc(void *, V4 *, V4 *, int, int, f32);
 extern void fn_8018cee0(A *, E *);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
 static inline void roty(V4 *v, f32 a) {
@@ -46,7 +46,7 @@ void fn_8018cbd4(A *a, u8 flag) {
                     p.y = e->y;
                     p.z = e->z;
                     p.w = e->w;
-                    ang = fn_802d1ea0(t->x - a->x2c->x, t->z - a->x2c->z);
+                    ang = atan2(t->x - a->x2c->x, t->z - a->x2c->z);
                     off.x = 0.0f;
                     off.y = 4.0f;
                     off.z = 0.5f;

@@ -11,7 +11,7 @@ typedef struct { char p[0x13904]; u16 a; char p6[0x1390c - 0x13906]; u16 c; char
 extern N *sda_m7078;
 extern BIG D_8038f4f4;
 extern void fn_80163dac(O *);
-extern void fn_80126584(O *);
+extern void UpdateTargets__8BodyListFv(O *);
 extern void fn_801348c0(O *);
 extern void fn_800e7630(E *);
 static inline void run(E *e) {
@@ -59,7 +59,7 @@ void fn_80164588(O *o)
     D_8038f4f4.c = D_8038f4f4.a + D_8038f4f4.b;
     if (o->x0 != 0) {
         fn_80163dac(o);
-        fn_80126584(o);
+        UpdateTargets__8BodyListFv(o);
         upd(o);
         fn_801348c0(o);
         fin(o);

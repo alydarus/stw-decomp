@@ -61,7 +61,7 @@ struct Cell { char p[0x110]; };
 struct Grid { Cell cell[0x28][0x28]; };
 extern "C" {
 void fn_8000ba74(PackedFile *, int);
-void fn_8000bbc8(PackedFile *);
+void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -141,7 +141,7 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     file.Read(&n, 4);
     sz = n = Swap(n);
     if (sz == 0) {
-        fn_8000bbc8(&file);
+        Close__10PackedFileFv(&file);
         return;
     }
     buf = fn_80268b30(sz, D_803174d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
@@ -182,5 +182,5 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     fn_8006c684(o);
     fn_800dc7fc(&sda_m70d8);
     fn_80268d78(buf);
-    fn_8000bbc8(&file);
+    Close__10PackedFileFv(&file);
 }

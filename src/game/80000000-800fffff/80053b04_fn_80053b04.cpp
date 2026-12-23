@@ -21,7 +21,7 @@ extern "C" {
 int fn_800468e0(Ch *victim, int amount, Ch *from, bool force);
 void fn_8015e46c(Ch *c, u32 snd, int type);
 void fn_80054124(void *e, const Ch *c);
-void fn_80020f54(HitActivity *t, Ch *from, int b);
+void Activities_StartDeathStanding_v1(HitActivity *t, Ch *from, int b);
 }
 
 extern "C" int fn_80053b04(Ch *victim, Ch *from) {
@@ -40,7 +40,7 @@ extern "C" int fn_80053b04(Ch *victim, Ch *from) {
         }
         HitActivity *act = &victim->activity;
         act->set_0812();
-        fn_80020f54(act, from, 0);
+        Activities_StartDeathStanding_v1(act, from, 0);
         return 1;
     }
     return 0;

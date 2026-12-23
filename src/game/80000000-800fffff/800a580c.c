@@ -8,9 +8,9 @@ typedef struct { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float
 typedef struct { F8 f0; char p1[3]; A *x4; char p8[8]; char x10[4]; } O;
 typedef struct { float x, y, z, w; } V4;
 extern float D_80360434[];
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 extern void fn_8000f6a4(char *, A *, V4 *);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -33,12 +33,12 @@ void fn_800a580c(O *o) {
             fn_8000f6a4(o->x10, me, pv);
         }
         {
-            float t = (float)fn_802d1ea0(pv->x, pv->z);
+            float t = (float)atan2(pv->x, pv->z);
             cur = o->x4->x50;
             d = wrap(t - cur, 6.2831855f);
         }
         step = o->x4->x310->x10 * D_80360434[1];
-        if (fn_80012ad0(&d) > step) {
+        if (fabsf_ptr(&d) > step) {
             if (d > step) nc = cur + step;
             else nc = cur - step;
         } else {

@@ -18,8 +18,8 @@ int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *d, const char *s);
 void *memset(void *d, int c, u32 n);
 void *fn_80268b30(u32 size, char *heap, const char *file, int line, u32 align);
-char *FUN_8018c330(void);
-int FUN_801aecac(const char *path);
+char *fn_8018c330(void);
+int fn_801aecac(const char *path);
 extern char D_803085e0[];
 extern char D_80339bc8[];
 void fn_8022634c(Cut *c, const char *name, int slot) {
@@ -28,13 +28,13 @@ void fn_8022634c(Cut *c, const char *name, int slot) {
         u32 n;
         memset(buf, 0, sizeof(buf));
         c->count++;
-        sprintf(buf, D_803085e0 + 0x172, FUN_8018c330(), name);
+        sprintf(buf, D_803085e0 + 0x172, fn_8018c330(), name);
         n = strlen(buf);
         c->path[slot] = static_cast<char *>(
             fn_80268b30(n + 1, D_80339bc8, D_803085e0 + 0x18a, 0x4d, 4));
         memset(c->path[slot], 0, n + 1);
         strcpy(c->path[slot], buf);
-        FUN_801aecac(c->path[slot]);
+        fn_801aecac(c->path[slot]);
         c->shown = c->count;
     }
     c->busy = 0;

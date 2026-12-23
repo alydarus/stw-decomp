@@ -20,7 +20,7 @@ struct Attack {
 };
 struct Clock { float now, step; char p8[8]; };
 extern "C" Clock D_80360434;
-extern "C" void fn_8012dc28(Attack *);
+extern "C" void Stop__5BlockFv(Attack *);
 extern "C" void fn_8012f01c(Attack *, Hit *);
 extern "C" bool fn_8012eaac(Attack *o, Hit *hit, int mode, bool again) {
     o->f74.b3 = 1;
@@ -33,7 +33,7 @@ extern "C" bool fn_8012eaac(Attack *o, Hit *hit, int mode, bool again) {
     if (mode == 1) o->f75.b0 = o->man->Special();
     else o->f75.b0 = 0;
     o->f74.b7 = o->f75.b0;
-    fn_8012dc28(o);
+    Stop__5BlockFv(o);
     if (o->man->move->f79.b5 && !o->man->f235.b4) fn_8012f01c(o, hit);
     bool r = again;
     if (again) r = o->man->CanPay();

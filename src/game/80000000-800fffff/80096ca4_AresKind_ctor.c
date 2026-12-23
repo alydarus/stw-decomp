@@ -54,7 +54,7 @@ extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
-extern P2 *fn_80062af0(void *, int);
+extern P2 *Table_get_word(void *, int);
 extern void fn_802582cc(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -180,7 +180,7 @@ O *__ct__8AresKindFv(O *o) {
     fn_8020c844(o->x8cc, buf, 0);
     o->xafd = 0;
     {
-        P2 *r = fn_80062af0(D_80359ce0 + 0x18, 0x2d);
+        P2 *r = Table_get_word(D_80359ce0 + 0x18, 0x2d);
         o->xb00 = r->a;
         o->xb04 = r->b;
     }

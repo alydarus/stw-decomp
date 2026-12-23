@@ -35,9 +35,9 @@ typedef struct { char p[0x54]; F8 x54; } C;
 typedef struct { char p[0x24]; A *x24; char p28[0x2cc - 0x28]; u8 x2cc[8]; u8 x2d4[8]; char p2dc[0x30c - 0x2dc]; C *x30c[8]; } G;
 extern "C" int sda_m6630;
 extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(void *, void *);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" G *fn_80155e18(void);
-extern "C" int fn_80206120(int *, int);
+extern "C" int Rng_int(int *, int);
 static inline C *getC(signed char i) { G *g = fn_80155e18(); int k = i; return g->x30c[k]; }
 static inline void clr(signed char i) { G *g = fn_80155e18(); g->x2cc[i] = 0; g->x2d4[i] = 0; }
 static inline void setState(A *a, int s, int k) {
@@ -54,7 +54,7 @@ static inline void setState(A *a, int s, int k) {
         e = 0.05f * (float)a->anim_frame_end;
         a->anim_frame_err = e - a->anim_time_prev;
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
@@ -98,7 +98,7 @@ D_80323a24::D_80323a24(A *a, u8 b, unsigned m) : Activity(a, 0x99) {
         c->x54.a5 = 1;
         clr(x18);
     } else {
-        setState(a, fn_80206120(&sda_m6630, 2) + 0xc5, 5);
+        setState(a, Rng_int(&sda_m6630, 2) + 0xc5, 5);
     }
 }
 void use_d(A *a, u8 b, unsigned m) { new D_80323a24(a, b, m); }

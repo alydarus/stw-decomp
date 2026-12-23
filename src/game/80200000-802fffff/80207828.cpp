@@ -101,11 +101,11 @@ extern char D_803af484[];
 extern Fighter *sda_m7708;
 extern char *sda_m69c0;
 extern "C" {
-void fn_8004669c(Fighter *, Attacker *);
+void Kill__9CharacterFP9Character(Fighter *, Attacker *);
 void fn_80046ad0(Fighter *);
 void fn_800a0f10(char *);
 void fn_800e309c(char *, Combo *);
-void fn_8008ad54(Combo *, int);
+void SetActive__4PathFb(Combo *, int);
 void fn_800e7584(void *);
 void fn_801465ec(void *, Fighter *);
 int fn_80053c74(Fighter *);
@@ -120,7 +120,7 @@ void fn_800440ec(Fighter *, void *, u8);
 void fn_8002ebcc(Knockdown *);
 void fn_8001e79c(Activity *, int);
 void fn_80020ddc(Activity *, const Vec3 *);
-void fn_80020f54(Activity *, int, int);
+void Activities_StartDeathStanding_v1(Activity *, int, int);
 void fn_802080b4(Knockdown *);
 void fn_80207828(Knockdown *k);
 }
@@ -129,7 +129,7 @@ static inline void StopCombo(Fighter *f) {
     fn_800e309c(D_8038f4f4, &f->combo);
     f->combo.step = 0;
     f->combo.length = 0;
-    fn_8008ad54(&f->combo, 0);
+    SetActive__4PathFb(&f->combo, 0);
     f->combo.x76.b3 = 0;
     f->combo.x76.b6 = 0;
     f->combo.x76.b5 = 1;
@@ -160,7 +160,7 @@ void fn_80207828(Knockdown *k) {
             k->state = Dead;
             k->fighter->health = 0;
             k->fighter->flags23a.b0 = 0;
-            fn_8004669c(k->fighter, k->fighter->LastAttacker());
+            Kill__9CharacterFP9Character(k->fighter, k->fighter->LastAttacker());
             if (k->x54.b5) fn_80046ad0(k->fighter);
             fn_800a0f10(k->fighter->target);
             StopCombo(k->fighter);
@@ -200,7 +200,7 @@ void fn_80207828(Knockdown *k) {
                 fn_80020ddc(&k->fighter->activity, &k->fighter->Home());
             } else {
                 f->activity.Release();
-                fn_80020f54(&k->fighter->activity, 0, 0);
+                Activities_StartDeathStanding_v1(&k->fighter->activity, 0, 0);
             }
         }
     }

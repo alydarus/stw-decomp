@@ -27,9 +27,9 @@ extern Mtx D_803a89d0;
 extern int sda_m6630;
 f32 fn_8014a600(Boss *);
 u8 fn_8014a528(Boss *, s8);
-int fn_80206120(int *, int);
+int Rng_int(int *, int);
 u8 fn_8014db4c(void *);
-f32 fn_80012ad0(f32 *);
+f32 fabsf_ptr(f32 *);
 void fn_8014c84c(void *, Place *, s8);
 static inline short most(Owner *t) { return t->stats->most; }
 static inline Mtx *boneMatrix(Part *e) {
@@ -62,7 +62,7 @@ void fn_8014a258(Boss *t) {
         short h = s->health;
         if (h <= 0x1e) {
             for (i = 0; i < 4; i++) {
-                int r = fn_80206120(&sda_m6630, 6);
+                int r = Rng_int(&sda_m6630, 6);
                 if (fn_8014a528(t, r)) {
                     cur = r;
                     break;
@@ -86,7 +86,7 @@ void fn_8014a258(Boss *t) {
             Place way;
             set3(&way, b->place.x - m.m[3], b->place.y - m.m[7], b->place.z - m.m[11]);
             d = way.x * ahead.x + way.y * ahead.y + way.z * ahead.z;
-            far = fn_80012ad0(&d);
+            far = fabsf_ptr(&d);
             if (far < best) {
                 best = far;
                 nearest = i;

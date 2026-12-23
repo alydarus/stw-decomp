@@ -16,7 +16,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 s32 fn_8002ecd4(s32, s32, s32);
-s32 fn_800361c4(s32);
+s32 __ct__10D_8031269cFv(s32);
 s32 Ent_ACT_ATTACK_INANIMATE_init(s32, s32);
 s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
@@ -27,7 +27,7 @@ s32 fn_8026d22c(S8026d22c *arg0, S8026d22cb **arg1) {
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0x84, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-     var_r31 = fn_800361c4(var_r31);
+     var_r31 = __ct__10D_8031269cFv(var_r31);
     }
     Ent_ACT_ATTACK_INANIMATE_init(var_r31, temp_r30->x70);
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) temp_r30->x3c;

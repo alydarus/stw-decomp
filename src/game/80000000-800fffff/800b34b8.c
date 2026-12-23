@@ -28,8 +28,8 @@ extern int fn_801596c4(int, int);
 extern void fn_801806ac(unsigned int *, int);
 extern u8 fn_80264810(Q *);
 extern void fn_80180b20(unsigned int *, float *);
-extern double fn_802d1ea0(double, double);
-extern float fn_80206100(int *);
+extern double atan2(double, double);
+extern float Rng_float(int *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
     if (e->f1b0.a0) fn_8007b3ec(e->xe0);
@@ -106,6 +106,6 @@ void fn_800b34b8(S *s, T2 *t, u8 flag) {
     s->x4->f234.a1 = 1;
     e = s->x4;
     g = e->x598 ? *e->x588 : sda_m7708;
-    a = fn_802d1ea0(g->x14 - e->x14, g->x1c - e->x1c);
-    setang(s->x4, wrap(a + 3.1415927f * (0.25f - 0.5f * fn_80206100(&sda_m6630))));
+    a = atan2(g->x14 - e->x14, g->x1c - e->x1c);
+    setang(s->x4, wrap(a + 3.1415927f * (0.25f - 0.5f * Rng_float(&sda_m6630))));
 }

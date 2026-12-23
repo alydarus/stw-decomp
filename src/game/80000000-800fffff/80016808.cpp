@@ -5,7 +5,7 @@
 #include "match/FP/bitf1t/act1a.h"
 extern "C" void fn_80043a44(Owner *);
 extern "C" int sda_m6630;
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 static inline void loop4(Owner *o, int st, float sp) {
     if (o->f1b0.b0) stop(&o->tm);
     o->state = st;
@@ -33,7 +33,7 @@ D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
         fn_80043a44(o);
         a = 0x184;
         while (a == 0x184) {
-            a = fn_80206120(&sda_m6630, 1) + 0x14;
+            a = Rng_int(&sda_m6630, 1) + 0x14;
             if (!HASANIM(o, a)) a = 0x184;
         }
         loop4(o, a, o->x310->speed);

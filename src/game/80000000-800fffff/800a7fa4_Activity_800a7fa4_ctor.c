@@ -9,7 +9,7 @@ typedef struct { char p[0xc4]; int xc4; char pc8[0x233 - 0xc8]; struct F8 f233; 
 typedef struct { u16 h; char p2[2]; A *x4; int x8; void *xc; int x10; int x14; } O;
 typedef struct { struct F8 b; } OB;
 extern char D_80311958[], D_8031bb44[];
-extern void fn_800a0ac4(S **);
+extern void SetFlag42__7TacticsFv(S **);
 extern void fn_80056358(A *);
 static inline void init(O *o, A *a, int z, int one) {
     o->xc = D_80311958;
@@ -33,7 +33,7 @@ O *__ct__17Activity_800a7fa4FP9Characteri(O *o, A *a, int v) {
     a->f236.a2 = 0;
     a->f236.a6 = 1;
     a->f5d1.a2 = 1;
-    if (a->x310->f79.a4) fn_800a0ac4(&a->x310);
+    if (a->x310->f79.a4) SetFlag42__7TacticsFv(&a->x310);
     if (a->xc4 == 0) fn_80056358(a);
     o->x14 = a->x34c;
     if (o->x14 == 0) a->x34c = 4;

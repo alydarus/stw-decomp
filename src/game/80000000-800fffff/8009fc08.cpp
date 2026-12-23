@@ -77,7 +77,7 @@ extern float sda_m7ea4;
 extern void fn_800a0798(O *, int, int);
 extern void fn_800a05a8(O *);
 extern u8 fn_8008a818(void *, float *, V4 *, float *);
-extern void fn_800a1fc4(O *, u8, float);
+extern void OpenPlace__7TacticsFUcf(O *, u8, float);
 extern void fn_800a0130(O *);
 extern void fn_800a006c(O *, s8, int);
 void fn_8009fc08(O *o);
@@ -146,7 +146,7 @@ void fn_8009fc08(O *o)
         if (fn_8008a818(o->x4->x450, o->x4->pos(), &p, &out.x) == 0) {
           k = o->x44;
           float r = 1.0f + o->sl[k].x8;
-          if (r > 10.0f) fn_800a1fc4(o, k, 2000.0f);
+          if (r > 10.0f) OpenPlace__7TacticsFUcf(o, k, 2000.0f);
           else o->sl[k].x8 = r;
         }
       }
@@ -157,7 +157,7 @@ void fn_8009fc08(O *o)
       for (i = 0; (int)i < 8; i++) {
         if (o->sl[i].xc > 0.0f) {
           o->sl[i].xc = o->sl[i].xc - dt;
-          if (o->sl[i].xc <= 0.0f) fn_800a1fc4(o, i, 2000.0f);
+          if (o->sl[i].xc <= 0.0f) OpenPlace__7TacticsFUcf(o, i, 2000.0f);
         }
       }
     }

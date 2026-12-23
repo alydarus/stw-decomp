@@ -25,18 +25,18 @@ struct O_80229938 {
 
 extern "C" {
 extern char *sda_m69c0;
-u8 FUN_80229acc(O_80229938 *o);
-s32 FUN_8021d4f4(char *o, const V4 &p, int a, int b, int c, const V4 &v);
+u8 fn_80229acc(O_80229938 *o);
+s32 fn_8021d4f4(char *o, const V4 &p, int a, int b, int c, const V4 &v);
 }
 
 static inline s32 call_8021d4f4(const V4 &p, int n, int b)
 {
-    return FUN_8021d4f4(sda_m69c0 + 0x1f8, p, n, b, 0, V4(0.0f, 0.0f, 0.0f));
+    return fn_8021d4f4(sda_m69c0 + 0x1f8, p, n, b, 0, V4(0.0f, 0.0f, 0.0f));
 }
 
 extern "C" void fn_80229938(O_80229938 *o)
 {
-    if (FUN_80229acc(o)) {
+    if (fn_80229acc(o)) {
         o->x94 = call_8021d4f4(o->pos + V4(0.0f, 1.0f, 0.0f), 0xc, -1);
     }
 }

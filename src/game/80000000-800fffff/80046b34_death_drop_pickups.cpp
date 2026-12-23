@@ -54,7 +54,7 @@ extern Tuning D_803c2e54;
 extern EntityManager D_8035b330;
 extern Rng sda_m6630;
 extern Character *sda_m7708;
-int fn_80206120(Rng *r, int n);
+int Rng_int(Rng *r, int n);
 void fn_80046d04(Character *c, int type, u32 count);
 void fn_80046fa0(Character *c);
 void death_drop_pickups(Character *c);
@@ -65,14 +65,14 @@ void death_drop_pickups(Character *c)
     if (c->flags239.b40 && c->kill_flag != 0) {
         if (c->health.drop_type() != 0) {
             u8 chance = c->health.drop_chance();
-            if (chance == 100 || fn_80206120(&sda_m6630, 100) <= chance)
+            if (chance == 100 || Rng_int(&sda_m6630, 100) <= chance)
                 fn_80046d04(c, c->health.drop_type(), c->health.drop_count());
         }
         if (c->health.drop_type() != 0 || c->health.drop_chance() < 100) {
             u8 ok, i;
             if (sda_m7708->health.drop_type() != 0) {
                 u8 chance = sda_m7708->health.drop_chance();
-                if (chance == 100 || fn_80206120(&sda_m6630, 100) <= chance)
+                if (chance == 100 || Rng_int(&sda_m6630, 100) <= chance)
                     fn_80046d04(c, sda_m7708->health.drop_type(), sda_m7708->health.drop_count());
             }
             ok = 1;
@@ -85,7 +85,7 @@ void death_drop_pickups(Character *c)
             if (ok) {
                 u16 have = sda_m7708->health.hp + D_8035b330.x3ee8;
                 u16 limit = (f32)D_803c2e54.x2d1c;
-                if (have < limit && (u16)fn_80206120(&sda_m6630, limit * 3 >> 1) > have)
+                if (have < limit && (u16)Rng_int(&sda_m6630, limit * 3 >> 1) > have)
                     fn_80046d04(c, 1, sda_m7708->health.drop_count());
             }
         }

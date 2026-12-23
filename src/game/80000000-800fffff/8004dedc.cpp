@@ -46,16 +46,16 @@ struct Tuning { char p0[0x2d28]; float damageToPlayer, damageFromPlayer; };
 extern Tuning D_803c2e54;
 extern float sda_m7704;
 extern "C" {
-u16 fn_8005ad5c(int table, int anim);  /* damage */
+u16 battle_damage_table_damage(int table, int anim);  /* damage */
 u16 battle_damage_table_impact(int table, int anim);  /* impact */
 u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
 void fn_8015e46c(void *, int, int);
 int fn_800468e0(Character *, int, Character *, int);
 u8 fn_8004adf0(Character *, int, Character *);
-void fn_800217fc(Activity *, Character *, int, int);
-u8 fn_8003aee0(Character *, Character *, float);
-void fn_80040824(Character *, Character *, int);
-void fn_8009f650(HealthStats **, Character *);
+void Activities_StartExplosiveDeath(Activity *, Character *, int, int);
+u8 attacker_in_front_of(Character *, Character *, float);
+void Character_notify_ai_of_hit(Character *, Character *, int);
+void CountAttack__7TacticsFP9Character(HealthStats **, Character *);
 void fn_800525c0(Character *, u16, Character *, Vec4 *, int);
 void fn_8004dedc(Character *, Character *, u16);
 }
@@ -69,7 +69,7 @@ inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *vi
         *impact = 10;
         *deny_remap = 1;
     } else {
-        dmg = fn_8005ad5c(skeleton->damage_table, anim);
+        dmg = battle_damage_table_damage(skeleton->damage_table, anim);
         *impact = battle_damage_table_impact(skeleton->damage_table, anim);
         *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
         if (char_type == 0) {
@@ -131,7 +131,7 @@ void fn_8004dedc(Character *victim, Character *attacker, u16 flags) {
     if ((victim->stats->x77 >> 4) & 3 && victim->x239.b6) {
         Activity *act = &victim->activity;
         act->End();
-        fn_800217fc(act, attacker, 1, 1);
+        Activities_StartExplosiveDeath(act, attacker, 1, 1);
         return;
     }
     if (victim->x234.b0) {
@@ -141,7 +141,7 @@ void fn_8004dedc(Character *victim, Character *attacker, u16 flags) {
     push.x = 0.0f;
     push.y = 0.0f;
     push.z = 0.0f;
-    if (victim->x5d0.b1 && fn_8003aee0(victim, attacker, 0.0f)) {
+    if (victim->x5d0.b1 && attacker_in_front_of(victim, attacker, 0.0f)) {
         if (victim->health_mode != 6) {
             if (!CannotReact(victim)) impact = flags;
             else impact = 9;
@@ -152,13 +152,13 @@ void fn_8004dedc(Character *victim, Character *attacker, u16 flags) {
             fn_8015e46c(victim, 0x11, -1);
             impact = 7;
             if (flags & 0x30) impact = (flags & 0x30) | 7;
-        } else if (!CannotReact(victim) && !(victim->x5d0.b5 && (fn_8003aee0(victim, attacker, 0.0f) || victim->x5d0.b7))) {
+        } else if (!CannotReact(victim) && !(victim->x5d0.b5 && (attacker_in_front_of(victim, attacker, 0.0f) || victim->x5d0.b7))) {
             impact = flags;
-            fn_80040824(victim, attacker, 0);
-        } else if (!CannotReact(victim) && victim->x5d0.b5 && (fn_8003aee0(victim, attacker, 0.0f) || victim->x5d0.b7)) {
+            Character_notify_ai_of_hit(victim, attacker, 0);
+        } else if (!CannotReact(victim) && victim->x5d0.b5 && (attacker_in_front_of(victim, attacker, 0.0f) || victim->x5d0.b7)) {
             victim->x235.b5 = 1;
         }
-        if (victim->x30c.b0) fn_8009f650(&victim->stats, attacker);
+        if (victim->x30c.b0) CountAttack__7TacticsFP9Character(&victim->stats, attacker);
         else fn_8015e46c(attacker, 0x2d, -1);
     }
     if (!deny_remap && !victim->x234.b0)

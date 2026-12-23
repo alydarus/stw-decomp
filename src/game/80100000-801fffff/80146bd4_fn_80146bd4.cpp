@@ -37,7 +37,7 @@ struct Snd { virtual void s08(); virtual void s0c(); };
 struct O { char p0[0x58]; Fx *x58; Body *x5c; Snd *x60; };
 struct Db { char p0[0x40]; };
 extern "C" Db D_8035b330;
-extern "C" Kind *fn_8006a218(Db *, int);
+extern "C" Kind *EntityManager_get_entity_mapped(Db *, int);
 extern "C" void fn_80146e08(O *, int);
 void fn_80146bd4(O *o, const T *t, const V4 *p, int k, int m)
 {
@@ -47,7 +47,7 @@ void fn_80146bd4(O *o, const T *t, const V4 *p, int k, int m)
     fn_80146e08(o, k);
     if (k == 0)
         o->x5c->b84(t);
-    Kind *q = fn_8006a218(&D_8035b330, t->id);
+    Kind *q = EntityManager_get_entity_mapped(&D_8035b330, t->id);
     f32 x48 = t->x48;
     f32 x70 = t->x70;
     V4 a(0.0f, t->lift, 0.0f);

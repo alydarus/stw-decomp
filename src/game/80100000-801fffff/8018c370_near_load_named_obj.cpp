@@ -5,7 +5,7 @@ extern char D_803C6268[];
 extern void *sda13_m6ae8;
 struct Str { Str(char *); ~Str(); char *c_str(); };
 extern "C" void fn_8000ade4(void *);
-int sprintf(char *, const char *, ...);
+extern "C" int sprintf(char *, const char *, ...);
 extern "C" void *fn_8000a760(char *, int);
 extern "C" void fn_8018c370() {
     char buf[48];

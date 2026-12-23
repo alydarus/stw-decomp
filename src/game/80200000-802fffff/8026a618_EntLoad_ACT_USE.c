@@ -15,7 +15,7 @@ typedef struct S8026a618 {
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
 
-s32 fn_80032d88(s32);
+s32 __ct__10D_80313778Fv(s32);
 M2C_UNK fn_8002ecd4(s32, char *, char *);
 M2C_UNK Ent_ACT_USE_init(s32, s32);
 M2C_UNK EntityZone_add_entity(s32, s32);
@@ -28,7 +28,7 @@ s32 fn_8026a618(S8026a618 *arg0, S8026a618b **arg1) {
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0x60, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-     var_r31 = fn_80032d88(var_r31);
+     var_r31 = __ct__10D_80313778Fv(var_r31);
     }
     Ent_ACT_USE_init(var_r31, temp_r30->x70);
     EntityZone_add_entity((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);

@@ -27,7 +27,7 @@ extern int D_80449338[38];
 extern "C" void fn_80255178(Game *g);
 extern "C" void fn_8025316c(Game *g, u32 n);
 extern "C" void fn_80254020(Game *g, u32 n);
-extern "C" void FUN_80255260(Game *g);
+extern "C" void Reset__5HintsFv(Game *g);
 
 static inline void reset_state(Game *g)
 {
@@ -56,5 +56,5 @@ extern "C" void fn_802550a4(Game *g)
     fn_8025316c(g, n);
     fn_80254020(g, n);
     reset_state(g);
-    FUN_80255260(g);
+    Reset__5HintsFv(g);
 }

@@ -36,17 +36,17 @@ extern struct { char p[8]; Tbl t; } D_803af484;
 extern struct { char p[0x14]; float x14; } D_8044ab24;
 extern struct { char p[4]; float x4; char p8[4]; float xc; } D_803a92a4;
 extern char D_803afe30[];
-int fn_80206120(int *, int);
+int Rng_int(int *, int);
 void fn_80266898(X2 *, float);
 void fn_8017e784(S *);
 void fn_802647ec(X2 *);
 void fn_8017ec84(S *);
 int __cvt_fp2unsigned(float);
 void fn_8015c400(void *, int, int, float);
-void fn_8017f610(S *, int, int);
+void Play__12SoundTriggerFRC6Vectori(S *, int, int);
 
 static inline S *Pick(Tbl *t, int row, int col) {
-    int r = fn_80206120(&sda13_m6630, *((u8 *)t->e + (row * t->stride + col) * 12 + 8) - 1);
+    int r = Rng_int(&sda13_m6630, *((u8 *)t->e + (row * t->stride + col) * 12 + 8) - 1);
     Node *n = t->e[row * t->stride + col].first;
     int i = 0;
     while (n) {
@@ -121,7 +121,7 @@ void fn_8015b570(u32 a, int b, int c)
             p->x5c = s->x34;
             fn_802647ec(p);
         }
-        fn_8017f610(sda13_m6d94, c, b);
+        Play__12SoundTriggerFRC6Vectori(sda13_m6d94, c, b);
         break;
     case 4:
         s = Pick(&sda13_m6e10, a, 0);
@@ -132,7 +132,7 @@ void fn_8015b570(u32 a, int b, int c)
             p->x5c = s->x34;
             fn_802647ec(p);
         }
-        fn_8017f610(sda13_m6d90, c, b);
+        Play__12SoundTriggerFRC6Vectori(sda13_m6d90, c, b);
         break;
     }
 }

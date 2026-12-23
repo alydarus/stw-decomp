@@ -85,7 +85,7 @@ extern void fn_800e86e8(char *);
 extern void fn_800daec8(char *);
 extern void fn_801b9844(char *);
 extern void fn_802001dc(Channel *);
-extern void fn_8028bbcc(char *);
+extern void Stop__9ParticlesFv(char *);
 extern void fn_8005b090(char *);
 extern void fn_801bcf2c(char *);
 extern void fn_800df364(char *);
@@ -144,7 +144,7 @@ void fn_80073fb8(Level *level)
   fn_802001dc(&D_803d6c24[0]);
   fn_802001dc(&D_803d6c24[1]);
   fn_802001dc(&D_803d6c24[2]);
-  fn_8028bbcc(D_80455eec);
+  Stop__9ParticlesFv(D_80455eec);
   fn_8005b090(D_80358f58);
   fn_801bcf2c(D_803c8678);
   fn_800df364(D_8038d9e0);

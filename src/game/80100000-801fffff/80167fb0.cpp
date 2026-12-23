@@ -24,7 +24,7 @@ struct Sp {
 };
 extern "C" double __frsqrte(double);
 extern f32 D_804782E0[16];
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" f32 fabsf_ptr(f32 *);
 static inline f32 My_sqrtf(f32 x)
 {
     const double _half = .5;
@@ -85,21 +85,21 @@ extern "C" bool fn_80167fb0(Sp *s, const V4 *C, V4 *__restrict T, const V4 *Tp, 
     f32 ux = d.x * inv;
     f32 uy = d.y * inv;
     f32 uz = d.z * inv;
-    if (fn_80012ad0(&step) < s->eps) {
+    if (fabsf_ptr(&step) < s->eps) {
         if (step < 0.0f) step = -s->eps;
         else step = s->eps;
     }
-    if (maxstep > 0.0f && fn_80012ad0(&step) > maxstep) {
+    if (maxstep > 0.0f && fabsf_ptr(&step) > maxstep) {
         if (step < 0.0f) {
             f32 m = -maxstep;
             ux *= m; uy *= m; uz *= m;
         } else {
             ux *= maxstep; uy *= maxstep; uz *= maxstep;
         }
-        *moved = fn_80012ad0(&maxstep);
+        *moved = fabsf_ptr(&maxstep);
     } else {
         ux *= step; uy *= step; uz *= step;
-        *moved = fn_80012ad0(&step);
+        *moved = fabsf_ptr(&step);
     }
     V4 r(C->x + ux, C->y + uy, C->z + uz);
     /* ORIGINAL READS UNSET VALUE: r.w is never set and is stored into out->w (DOL 80168398; fix for PC port) */

@@ -45,8 +45,8 @@ struct V { int a, b, c, d, e, f, g, h; V() { a = 0; c = 0; b = 0; d = 0; e = 1; 
 void *operator new(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801cfc58(void *, int, int);
-void fn_801cfc68(void *, V *, int);
+extern "C" void fn_801cfc58(void *, int, int);
+extern "C" void fn_801cfc68(void *, V *, int);
 struct Record {
     char p0[0x38];
     int x38;

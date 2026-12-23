@@ -17,7 +17,7 @@ extern ActiveCharacters D_80358f58;
 extern Alliances D_8038ca98;
 extern char D_8035b330[];
 extern int fn_800ab4c8(Alliances *, u8);
-extern Entity *fn_8006a218(char *, int);
+extern Entity *EntityManager_get_entity_mapped(char *, int);
 
 static inline unsigned ally(int a, int b) { return (1 << a) & D_8038ca98.mask[(u8)b]; }
 
@@ -38,7 +38,7 @@ unsigned fn_80173858(ET_MAN_COUNTER *o) {
         }
         break;
     case 3:
-        n = fn_8006a218(D_8035b330, o->arg)->info->xc;
+        n = EntityManager_get_entity_mapped(D_8035b330, o->arg)->info->xc;
         break;
     default:
         return 0;

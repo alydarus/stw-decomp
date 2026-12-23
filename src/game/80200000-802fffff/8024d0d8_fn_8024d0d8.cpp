@@ -50,7 +50,7 @@ extern int sda_m6630;
 u8 fn_8024d4c4(Pt *p, f32 damp, f32 k, f32 t, f32 dt, u8 flag, char *out);
 int Rng_range(int *seed, int lo, int hi);
 u8 fn_8024d964(O *p, int n, u8 flag, u8 upd, char *out, f32 damp, f32 dt);
-void inc_first(char *p, Em *e);
+void fn_8019a710(char *p, Em *e);
 }
 void fn_8024d7a4(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q);
 
@@ -78,7 +78,7 @@ extern "C" u8 fn_8024d0d8(S *s, u8 flag, f32 dt) {
                     Em *pe = p->em();
                     O *e = &s->e2[j];
                     fn_8024d7a4(e, &pe->buf->pos[pe->idx].p, &p->v, key(ke), &c, &s->sprites[1]);
-                    inc_first(s->x8 + 0xc, e->em());
+                    fn_8019a710(s->x8 + 0xc, e->em());
                 }
             }
         }

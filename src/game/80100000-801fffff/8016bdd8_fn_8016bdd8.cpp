@@ -38,7 +38,7 @@ struct T8016bdd8 {
 extern "C" char D_803c5b88[];
 extern "C" bool D_804790f8;
 
-extern "C" double fn_802cd3e8(const char *);
+extern "C" double atof(const char *);
 
 /* digits and '-' */
 static inline u8 c_num(char c) {
@@ -88,5 +88,5 @@ extern "C" f32 fn_8016bdd8(void *self, T8016bdd8 *s, u8 comments, u8 *ok) {
         *p = 0;
         D_804790f8 = last == '\n';
     }
-    return fn_802cd3e8(D_803c5b88);
+    return atof(D_803c5b88);
 }

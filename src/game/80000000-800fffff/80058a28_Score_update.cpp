@@ -31,8 +31,8 @@ extern void *sda_m7708;
 extern void *sda_m7504;
 extern int sda_m6630;
 void fn_80057c50(M_80058a28 *, int);
-void Hud_score_popup_close(void *);
-u32 fn_80206140(int *, int, int);
+void Advance__5ScoreFv(void *);
+u32 Rng_range(int *, int, int);
 int fn_801cf390(int);
 void fn_800bf40c(void *, int, int, int, int, int, int, int);
 }
@@ -114,7 +114,7 @@ void Score_update(S_80058a28 *s) {
         if (s->x18 >= 5) {
             s->x30 += s->x1c;
             s->x1c = 0;
-            Hud_score_popup_close(sda_m7504);
+            Advance__5ScoreFv(sda_m7504);
             s->x215 = 0;
         }
         s->x20 = 0.0f;
@@ -132,7 +132,7 @@ void Score_update(S_80058a28 *s) {
         if (n == 0) amt >>= 1;
         if (n == 2) amt <<= 1;
         if (n == 3) amt <<= 2;
-        if (fn_80206140(&sda_m6630, 0, 100) < n * 25) fn_801cf390(0x20);
+        if (Rng_range(&sda_m6630, 0, 100) < n * 25) fn_801cf390(0x20);
         fn_800bf40c(sda_m7504, 1, amt, -1, s->x210 + 0x20, 0, 0, 1);
         s->x30 += amt;
         s->x24 = 0.0f;

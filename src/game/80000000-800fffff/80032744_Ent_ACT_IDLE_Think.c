@@ -59,7 +59,7 @@ struct FaceActor {
 typedef struct Clock { float now, step, rate; } Clock;
 extern Clock clock_80360434;
 extern float sda_m7518;
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 float fn_8003b134(const float *);
 void fn_80043b9c(Actor *, float, float);
 void fn_8001ec7c(Motion *, int);
@@ -67,7 +67,7 @@ void fn_8001ece4(Motion *, int);
 void fn_8001edc4(Motion *);
 void fn_8001ee28(Motion *);
 void fn_8001e874(Motion *, int, int);
-void fn_800666ac(FaceActor *);
+void Entity_trigger_self(FaceActor *);
 void fn_800440ec(Actor *, int, int);
 void fn_8001fdd8(Motion *, Vec4 *, int, float);
 static inline void Set(Vec4 *v, float x, float y, float z) {
@@ -96,7 +96,7 @@ static inline float TurnLeft(Actor *a) {
     float turn;
     Set(to, a->lookAt.x - a->pos.x, a->lookAt.y - a->pos.y, a->lookAt.z - a->pos.z);
     Copy(flat, to);
-    a->lookHeading = fn_802d1ea0(flat->x, flat->z);
+    a->lookHeading = atan2(flat->x, flat->z);
     turn = Wrap(a->lookHeading - a->heading, 6.2831855f);
     a->turn = turn;
     return turn;
@@ -172,12 +172,12 @@ void Ent_ACT_IDLE_Think(FaceActor *t) {
             if (!t->forever) t->time += clock_80360434.step;
         } else if (!t->done) {
             t->done = 1;
-            fn_800666ac(t);
+            Entity_trigger_self(t);
         } else {
             t->active = 0;
             a = t->actor;
             if (t->target) a->arrived = 1;
-            fn_800666ac(t);
+            Entity_trigger_self(t);
             if (!t->active && a->task == t) fn_800440ec(a, a->idle, 1);
         }
     } else {

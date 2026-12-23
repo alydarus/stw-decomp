@@ -22,13 +22,13 @@ struct AnimSoundEntity {    /* vtable 0x8032BB00 */
     void EnabledChanged();
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" Entity *fn_8006a218(void *manager, int id);    /* finds an entity */
+extern "C" Entity *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
 extern "C" u8 fn_80066434(AnimSoundEntity *);      /* is the entity switched on */
 extern "C" void fn_80066840(AnimSoundEntity *);    /* puts the entity into the list of active ones */
-extern "C" void fn_800668a0(AnimSoundEntity *);    /* takes it out of the list */
+extern "C" void Entity_remove_from_update_list(AnimSoundEntity *);    /* takes it out of the list */
 extern "C" void fn_801cedc0(void);
 inline void AnimSoundEntity::FindActor() {
-    if (!flags.b5) actor = fn_8006a218(D_8035b330, actorId)->GetActor();
+    if (!flags.b5) actor = EntityManager_get_entity_mapped(D_8035b330, actorId)->GetActor();
 }
 void AnimSoundEntity::EnabledChanged() {
     if (fn_80066434(this)) {
@@ -37,6 +37,6 @@ void AnimSoundEntity::EnabledChanged() {
         if (flags.b4) fn_801cedc0();
     } else {
         actor = 0;
-        fn_800668a0(this);
+        Entity_remove_from_update_list(this);
     }
 }

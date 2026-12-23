@@ -33,7 +33,7 @@ struct Projectile {
 };
 extern "C" {
 Projectile *fn_801b8050(void *);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 void fn_801b7ddc(Projectile *);
 Projectile *fn_801b7c90(void *a, const V4 &pos, void *obj, const V4 &dir, u8 bit, const F8 *fl);
 }
@@ -44,7 +44,7 @@ Projectile *fn_801b7c90(void *a, const V4 &pos, void *obj, const V4 &dir, u8 bit
     x->owner = obj;
     x->unit = 0;
     x->vel = dir;
-    x->yaw = (float)fn_802d1ea0(x->vel.x, x->vel.z);
+    x->yaw = (float)atan2(x->vel.x, x->vel.z);
     x->pitch = 0.0f;
     x->flags.b0 = bit;
     x->setFlags(fl);

@@ -5,8 +5,8 @@
 
 #include "match/G2/act3.h"
 struct X { char p[6]; unsigned short h6; };
-extern void fa(Owner *);
-extern void fb(Owner *);
+extern "C" void fn_801cf294(Owner *);
+extern "C" void fn_801cf304(Owner *);
 struct Act36_TurnToTarget : Activity {
     X *x; int h;
     virtual void d0();
@@ -14,8 +14,8 @@ struct Act36_TurnToTarget : Activity {
 };
 Act36_TurnToTarget::Act36_TurnToTarget(Owner *o, X *p, int st, unsigned char b) : Activity(o, 0x36) {
     x = 0;
-    if (st >= 0xf5 && st <= 0xff) fa(o);
-    else if (st == 0x100) fb(o);
+    if (st >= 0xf5 && st <= 0xff) fn_801cf294(o);
+    else if (st == 0x100) fn_801cf304(o);
     o->f30c.b5 = 1;
     bf().b1 = 0;
     bf().b2 = 0;

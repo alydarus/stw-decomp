@@ -28,8 +28,8 @@ extern char D_8038d9e0[];
 extern int sda_m662c;
 void fn_80201de8(O *);
 float Random_float(void *);
-void fn_8005ab0c(int *, M44 *, M44 *);
-void fn_8005ab3c(int *, int, M44 *, M44 *);
+void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 void fn_800dfe78(float, void *, M44 *);
 u8 fn_80201a4c(O *, Voice *, u8);
 }
@@ -60,9 +60,9 @@ u8 fn_80201a4c(O *o, Voice *v, u8 n) {
         int id = EntryBone(t->entry[u->anim_id]);
         M44 m;
         if (id == 0x3c) {
-            fn_8005ab0c(&u->weapon_kind, &m, BoneMatrix(u, t, D_80351b98[u->weapon_kind]));
+            WeaponVolume_world_points_single(&u->weapon_kind, &m, BoneMatrix(u, t, D_80351b98[u->weapon_kind]));
         } else {
-            fn_8005ab3c(&u->weapon_kind, id, &m, BoneMatrix(u, t, D_80351b98[id]));
+            WeaponVolume_world_points(&u->weapon_kind, id, &m, BoneMatrix(u, t, D_80351b98[id]));
         }
         fn_800dfe78(r, D_8038d9e0, &m);
         timer = 0.3f * r;

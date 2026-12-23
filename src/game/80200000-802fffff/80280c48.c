@@ -3,14 +3,14 @@
 struct S { int pad0; int n; int pad8; int **arr; };
 extern int sda13_m6a54;
 void fn_80194014(int, int *, int);
-u8 fn_80194268(int, int);
+u8 neg_minus_one(int, int);
 u8 fn_80280d0c(int *, f32);
 void fn_80280c48(struct S *p, f32 x) {
     int *e; int i;
     for (i = 0; i < p->n; i++) {
         if (!fn_80280d0c(p->arr[i], x)) {
             e = p->arr[i];
-            if (fn_80194268(sda13_m6a54, e[9])) fn_80194014(sda13_m6a54, &e[9], 1);
+            if (neg_minus_one(sda13_m6a54, e[9])) fn_80194014(sda13_m6a54, &e[9], 1);
             p->n = p->n - 1;
             {
                 int k = p->n;

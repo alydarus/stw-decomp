@@ -16,14 +16,14 @@ typedef struct CharSlot {
     s32 x18;
     u8 x1c[4];
 } CharSlot;
-void fn_8016bc70(u8 *);
+void UnlinkAll__9GroupLinkFv(u8 *);
 
 void fn_80146658(CharSlot *s) {
     AIChar *c;
 
     c = s->c;
     if (c != 0U) {
-        fn_8016bc70(c->x524);
+        UnlinkAll__9GroupLinkFv(c->x524);
         s->c = 0U;
     }
     s->xc = 0;

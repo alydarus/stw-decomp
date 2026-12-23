@@ -17,8 +17,8 @@ extern void idx_8020c7f8(void *);
 extern void fn_8020c844(void *, char *, int);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void fn_8008ed04(void *, int, char *);
-extern P2 *fn_80062af0(void *, int);
+extern void __ct__8FileNameFiPCc(void *, int, char *);
+extern P2 *Table_get_word(void *, int);
 /* the unit's string pool, in DOL order from 0x802f4320 (the header tables, the operator names, then the texture names used by the constructors in this file) */
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -137,7 +137,7 @@ Q *fn_80093604(Q *o) {
     o->x19e9 = 0xff;
     o->x19ea = 0xff;
     o->x19eb = 0xff;
-    fn_8008ed04(tmp.w, 0, D_80318280);
+    __ct__8FileNameFiPCc(tmp.w, 0, D_80318280);
     L = D_802f40e0;
     strcpy(L.name, D_80318280);
     strcat(L.name, "axe\\variation_1\\");
@@ -172,7 +172,7 @@ Q *fn_80093604(Q *o) {
         fn_8020c844(o->x17c4, sbuf, 0);
     }
     {
-        P2 *r = fn_80062af0(D_80359ce0 + 0x18, 0x27);
+        P2 *r = Table_get_word(D_80359ce0 + 0x18, 0x27);
         o->x19dc = r->a;
         o->x19e0 = r->b;
     }

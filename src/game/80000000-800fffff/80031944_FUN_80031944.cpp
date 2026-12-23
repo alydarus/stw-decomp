@@ -45,10 +45,10 @@ struct Order_80031944 {
     char p74[0x78 - 0x74];
     Link x78;
 };
-extern "C" void fn_800666ac(Order_80031944 *);
+extern "C" void Entity_trigger_self(Order_80031944 *);
 extern "C" void fn_80031944(Order_80031944 *o) {
     o->x70 = o->x6c;
     o->x6c = 0;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (o->x78.kind && o->x78.IsAlive()) fn_8018109c(&o->x78);
 }

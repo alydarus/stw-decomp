@@ -21,12 +21,12 @@ static const char *const pre_[] = {
 };
 
 extern char D_80311570[];
-extern void *gcmm21(int, char *, const char *, int, int);
+extern void *fn_80268b30(int, char *, const char *, int, int);
 typedef struct V21 { void *data; int n; int m; unsigned cap; int d; } V21;
 V21 *fn_800098f8(V21 *t, unsigned c) {
     t->n = 0; t->m = 0;
     t->cap = c ? c : 8;
     t->d = 0;
-    t->data = gcmm21((t->cap * 4 + 3) & ~3, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    t->data = fn_80268b30((t->cap * 4 + 3) & ~3, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4);
     return t;
 }

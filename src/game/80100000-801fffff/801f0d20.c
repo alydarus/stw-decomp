@@ -32,7 +32,7 @@ typedef struct O {
     int x80;
 } O;
 extern u8 fn_801e7e00(O *, P **);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern float sda_m7ce4;
 int fn_801f0d20(O *o) {
     u8 done = 0;
@@ -87,10 +87,10 @@ int fn_801f0d20(O *o) {
             P *e = p;
             switch (o->x80) {
             case 0:
-                e->x518 = fn_802d1ea0(e->pos.x - o->x18, e->pos.z - o->x20);
+                e->x518 = atan2(e->pos.x - o->x18, e->pos.z - o->x20);
                 break;
             case 3:
-                e->x518 = fn_802d1ea0(o->x18 - e->pos.x, o->x20 - e->pos.z);
+                e->x518 = atan2(o->x18 - e->pos.x, o->x20 - e->pos.z);
                 break;
             case 1:
             case 2:

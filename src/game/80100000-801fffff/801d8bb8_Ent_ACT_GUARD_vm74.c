@@ -21,8 +21,8 @@ extern void fn_801e7c14(void *, Character *);
 extern void fn_801efe40(void *, Character *);
 extern void fn_800e786c(S *, int, int, int);
 extern void fn_800e309c(char *, void *);
-extern void fn_8008ad54(void *, int);
-extern void fn_800668a0(Ent_TARGET_ACQUIRE_AREA *);
+extern void SetActive__4PathFb(void *, int);
+extern void Entity_remove_from_update_list(Ent_TARGET_ACQUIRE_AREA *);
 static inline void flag(Ent_ACT_GUARD *order, Character *q, int on, int off, int a, int b, int c) {
     P *p = q->combat_mgr->x104;
     p->x74.a1 = on;
@@ -38,7 +38,7 @@ void Ent_ACT_GUARD_vm74(Ent_ACT_GUARD *order) {
     fn_800e309c(D_8038f4f4, q->path);
     q->x4fb = 0;
     q->x4fa = 0;
-    fn_8008ad54(q->path, 0);
+    SetActive__4PathFb(q->path, 0);
     q->x4c6.a3 = 0;
     q->x4c6.a6 = 0;
     q->x4c6.a5 = 1;
@@ -46,5 +46,5 @@ void Ent_ACT_GUARD_vm74(Ent_ACT_GUARD *order) {
     q->x4c6.a7 = 1;
     q->x4c7.a1 = 0;
     q->x4e0 = 0;
-    if (order->area->character_count == 0) fn_800668a0(order->area);
+    if (order->area->character_count == 0) Entity_remove_from_update_list(order->area);
 }

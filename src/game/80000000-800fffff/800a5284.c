@@ -7,11 +7,11 @@ typedef struct { char p[0xbc]; Q *xbc; char pc0[4]; int xc4; char pc8[0x5cc - 0x
 typedef struct { char p[4]; P *x4; char p8[4]; void *xc; char x10[4]; } O;
 extern char D_8031bc0c[], D_8031bc48[];
 extern void fn_8005633c(P *);
-extern void fn_8000f9b4(void *, P *);
+extern void Release__8AnimHoldFP9Character(void *, P *);
 extern void fn_80055d8c(Q *);
 extern u8 fn_8005670c(Q *);
 extern void fn_80056720(Q *);
-extern void fn_80022bbc(O *, int);
+extern void __dt__8ActivityFv(O *, int);
 static inline u8 take(Q *q) {
     u8 r = q->b1.c != 0;
     q->b1.c = 0;
@@ -23,7 +23,7 @@ static inline void base(O *o) {
         if (o->x4 && o->x4->xc4 == 0 && fn_8005670c(o->x4->xbc)) {
             if (!take(o->x4->xbc)) fn_80056720(o->x4->xbc);
         }
-        fn_80022bbc(o, 0);
+        __dt__8ActivityFv(o, 0);
     }
 }
 O *fn_800a5284(O *o) {
@@ -32,7 +32,7 @@ O *fn_800a5284(O *o) {
         fn_8005633c(o->x4);
         o->x4->x5cc = 0;
         o->x4->xbc->b0.b = 0;
-        fn_8000f9b4(o->x10, o->x4);
+        Release__8AnimHoldFP9Character(o->x10, o->x4);
         fn_80055d8c(o->x4->xbc);
         base(o);
     }

@@ -4,11 +4,11 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
-extern void fturn(Owner *, float, float);
-extern void fc(Owner *);
+extern "C" void fn_80043b9c(Owner *, float, float);
+extern "C" void fn_80043a44(Owner *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -34,11 +34,11 @@ void Act31_ZTargetForward::Update() {
         dy = o->v2e4.y - o->v.y;
         t.x = dx; t.y = dy; t.z = dz;
         d = t;
-        o->x2fc = (float)fn_802d1ea0(d.x, d.z);
+        o->x2fc = (float)atan2(d.x, d.z);
         {
             float v = wrap(o->x2fc - o->x50, 6.2831855f);
             o->x300 = v;
-            fturn(owner, v, rate);
+            fn_80043b9c(owner, v, rate);
         }
     }
     {
@@ -52,7 +52,7 @@ void Act31_ZTargetForward::Update() {
             bf().b2 = 1;
             bf().b1 = 1;
         } else if (l < 0.09f) {
-            fc(p);
+            fn_80043a44(p);
         }
     }
 }

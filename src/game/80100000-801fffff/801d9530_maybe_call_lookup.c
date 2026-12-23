@@ -9,11 +9,11 @@ typedef struct Order {
 } Order;
 
 extern char D_8035B330[];
-void fn_80066f40(void *, int, int);
+void EntityManager_trigger(void *, int, int);
 
 void fn_801d9530(Order *order, u32 index)
 {
     if (index != 0) {
-        fn_80066f40(D_8035B330, index, (int)order->owner);
+        EntityManager_trigger(D_8035B330, index, (int)order->owner);
     }
 }

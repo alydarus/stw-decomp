@@ -15,7 +15,7 @@ struct VO { virtual void v0(); virtual void v1(); virtual void v2(); virtual voi
 typedef struct { F8 f0; char p1[0xf]; float x10, x14, x18; char p1c[4]; A *x20; unsigned int x24; VO *x28; int x2c; } O;
 extern "C" M D_8034dbc0;
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-extern "C" void fn_8001e704(O *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 static inline u8 bone(Tb *t, int c) {
     u8 idx = (s8)c;
     if ((s8)c < 0x23) idx = t->x624[(s8)c];
@@ -56,5 +56,5 @@ void fn_8001443c(O *o) {
             return;
         }
     }
-    fn_8001e704(o, &v);
+    SetMoveGoal__8ActivityFRC4Vec4(o, &v);
 }

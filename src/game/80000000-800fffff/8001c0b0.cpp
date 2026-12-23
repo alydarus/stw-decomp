@@ -144,7 +144,7 @@ struct Mv : Base_80311958 {
     virtual ~Mv();
     Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang);
 };
-extern "C" void fn_8001e704(Mv *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Mv *, V4 *);
 Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68) {
     f32 x, c, s, w;
     o->q5 = 1;
@@ -182,7 +182,7 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
     if (o->vb8()) {
         if (o->x50 != ang) o->x1c4 = 1;
         o->x50 = ang;
-        fn_8001e704(this, &x24);
+        SetMoveGoal__8ActivityFRC4Vec4(this, &x24);
         x40 = 1;
         x41 = 1;
         x43 = 1;

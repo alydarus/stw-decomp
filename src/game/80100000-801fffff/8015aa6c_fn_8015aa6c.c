@@ -22,7 +22,7 @@ extern f32 D_80478f98;
 extern G_8015aa6c D_8044ab24;
 extern H_8015aa6c D_803a92a4;
 
-void FUN_8026498c(A_8015aa6c *);
+void fn_8026498c(A_8015aa6c *);
 void fn_80263f98(K_8015aa6c *);
 
 void fn_8015aa6c(void) {
@@ -30,9 +30,9 @@ void fn_8015aa6c(void) {
     f32 v;
 
     for (i = 0; i < 2; i++) {
-        FUN_8026498c(D_80478ed0[i]->x0);
+        fn_8026498c(D_80478ed0[i]->x0);
     }
-    FUN_8026498c(D_80478ed8[0]->x0);
+    fn_8026498c(D_80478ed8[0]->x0);
     D_80478ec6 = 1;
     D_80478ec5 = 1;
     D_80478f90 = D_8044ab24.x8.x4;

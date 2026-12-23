@@ -116,13 +116,13 @@ extern "C" {
 extern int D_80351b98[];
 extern Mtx D_803ca918;
 extern int sda13_m6630;
-void fn_8005ab0c(int *, V4 *, Mtx *);
-void fn_8005ab3c(int *, int, V4 *, Mtx *);
+void WeaponVolume_world_points_single(int *, V4 *, Mtx *);
+void WeaponVolume_world_points(int *, int, V4 *, Mtx *);
 void fn_801c3b7c(P *);
 int fn_801c3b10(P *);
 u32 fn_801c39c0(P *, u32, f32);
-u32 fn_80206140(void *, int, int);
-f32 fn_80206100(void *);
+u32 Rng_range(void *, int, int);
+f32 Rng_float(void *);
 void fn_8019a8f8(int, u32, u32 *);
 double cos(double);
 double sin(double);
@@ -209,7 +209,7 @@ static inline V3 rotY(const V4 &v, f32 a) {
   f32 s = sin(a);
   return V3(v.x * c + v.z * s, v.y, v.x * -s + v.z * c);
 }
-static inline f32 Range(f32 lo, f32 w) { return lo + w * fn_80206100(&sda13_m6630); }
+static inline f32 Range(f32 lo, f32 w) { return lo + w * Rng_float(&sda13_m6630); }
 static inline f32 Scaled(f32 v, f32 scale) { return v * scale; }
 static inline void Fade(Mesh *m, P *p, f32 t) {
   u8 *cl = (u8 *) m->b + (m->idx << 2);
@@ -309,9 +309,9 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
     else
       bone = e->x3c;
     if (bone == 0x3c)
-      fn_8005ab0c(&own->x5f4, &pos[0], GetBone(own, own->x5f4));
+      WeaponVolume_world_points_single(&own->x5f4, &pos[0], GetBone(own, own->x5f4));
     else
-      fn_8005ab3c(&own->x5f4, bone, &pos[0], GetBone(own, bone));
+      WeaponVolume_world_points(&own->x5f4, bone, &pos[0], GetBone(own, bone));
     cnt = 1;
     V3 start;
     start.x = pos[0].x;
@@ -337,7 +337,7 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
     }
     for (j = 0; j < cnt; j++)
     {
-      u32 r = fn_80206140(&sda13_m6630, 0, 0xff);    /* bit 1: larger flash */
+      u32 r = Rng_range(&sda13_m6630, 0, 0xff);    /* bit 1: larger flash */
       m = o->x2c[o->xba4];
       u32 flg;
       f32 fade;
@@ -368,9 +368,9 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
         life >>= 1;
       fade = -(f32) c[3] / (f32) (life >> 1);
       q0 = parts(o) + o->xba4;
-      V4 dir(0.0f, fn_80206100(&sda13_m6630), o->xc);
+      V4 dir(0.0f, Rng_float(&sda13_m6630), o->xc);
       base = own->x50;
-      ang = Wrap(base + (0.18849556f * fn_80206100(&sda13_m6630) + -0.09424778f));
+      ang = Wrap(base + (0.18849556f * Rng_float(&sda13_m6630) + -0.09424778f));
       V3 vel = rotY(dir, ang);
       q = parts(o) + o->xba4;
       q0->vx = vel.x;

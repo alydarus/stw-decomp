@@ -9,13 +9,13 @@ struct A { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 struct Bd { void *vt; char p[0x24]; int x28; char p2c[4]; unsigned x30; };
 struct O { char p[0x14]; int x14; int x18; };
 extern "C" char D_8035b330[];
-extern "C" A *fn_8006a218(char *, int);
+extern "C" A *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_801465ec(unsigned, Y *);
-extern "C" void fn_800666ac(O *);
+extern "C" void Entity_trigger_self(O *);
 extern "C" void fn_80234098(O *o) {
-    Y *a = fn_8006a218(D_8035b330, o->x14)->f();
+    Y *a = EntityManager_get_entity_mapped(D_8035b330, o->x14)->f();
     if (a != 0 && a->x520 != 0) {
-        B *b = (B *)fn_8006a218(D_8035b330, o->x18);
+        B *b = (B *)EntityManager_get_entity_mapped(D_8035b330, o->x18);
         if (b != 0 && !b->f()) {
             if (a->x520 == ((Bd *)b)->x30) fn_801465ec(a->x520, a);
             ((Bd *)b)->x28 = 1;
@@ -23,5 +23,5 @@ extern "C" void fn_80234098(O *o) {
             fn_801465ec(a->x520, a);
         }
     }
-    fn_800666ac(o);
+    Entity_trigger_self(o);
 }

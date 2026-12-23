@@ -40,10 +40,10 @@ void fn_80020ddc(BF *, int);
 void fn_800219b0(BF *, Ct *);
 void fn_80147070(void *);
 int fn_80191bec(Ct *);
-void fn_800cd440(void *, int, int, int);
+void Remove__8MessagesFiUii(void *, int, int, int);
 u8 fn_80264810(Q *);
 void fn_8018109c(H *);
-void fn(Ct *, int);
+void fn_801911f4(Ct *, int);
 }
 static inline u8 valid(H *h) {
     if (!h->x8.b0) return 0;
@@ -81,10 +81,10 @@ void A::upd(int a) {
     if (x60) {
         fn_80147070(D_803a871c);
         x20->xbc->b2 = 0;
-        fn_800cd440(sda_m7504 + 0x1ac8, fn_80191bec(x5c), 0, 2);
+        Remove__8MessagesFiUii(sda_m7504 + 0x1ac8, fn_80191bec(x5c), 0, 2);
     }
     if (xd0.x4 && valid(&xd0)) fn_8018109c(&xd0);
     if (xf0.x4 && valid(&xf0)) fn_8018109c(&xf0);
-    fn(x5c, a);
+    fn_801911f4(x5c, a);
     w35();
 }

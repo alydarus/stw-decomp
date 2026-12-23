@@ -51,7 +51,7 @@ struct Clock {
 };
 extern Clock D_80360434;
 extern "C" f32 fn_80163be0(Follow *);
-extern "C" f32 fn_80012ad0(f32 *arg0);
+extern "C" f32 fabsf_ptr(f32 *arg0);
 
 extern "C" void fn_80148548(DeadZone *t, V3 *p)
 {
@@ -84,7 +84,7 @@ extern "C" void fn_80148548(DeadZone *t, V3 *p)
         if (p->y >= t->anchor.y - 0.2f && p->y <= t->anchor.y + t->v.half) in_band = 1;
     } else {
         f32 dy = p->y - t->anchor.y;
-        in_band = fn_80012ad0(&dy) < t->h.half;
+        in_band = fabsf_ptr(&dy) < t->h.half;
     }
     if (!(in_band && dist_ok)) {
         t->anchor.y = p->y;
