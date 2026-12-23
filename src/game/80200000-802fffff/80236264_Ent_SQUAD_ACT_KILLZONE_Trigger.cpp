@@ -1,15 +1,15 @@
 /* Ent_TYPE_45_Trigger @ 80236264  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80236178 initializes the 18 per-squad overrides and group. 800ab3c0 updates both alliance rows. */
-/* Xbox pair 0x12f040 (thiscall, ret 4): after the base trigger test (0x1159b0, GC 800669d8, this only), for squads 1..17 */
-/* it maps the entity's group +0x26 and the squad (0x9afa0, GC 800ab310), reads their relation (0x9aec0, GC 800ab230), */
-/* replaces it with the per-squad override at +0x14+k when set (0x9afc0, GC 800ab3ac) and writes it back (0x9afd0, GC 800ab3c0); */
+/* GC 80236178 initializes the 18 per-group overrides and group. 800ab3c0 updates both alliance rows. */
+/* Xbox pair 0x12f040 (thiscall, ret 4): after the base trigger test (0x1159b0, GC 800669d8, this only), for alliance groups 1..17 */
+/* it maps the entity's group +0x26 and the other group (0x9afa0, GC 800ab310), reads their relation (0x9aec0, GC 800ab230), */
+/* replaces it with the per-group override at +0x14+k when set (0x9afc0, GC 800ab3ac) and writes it back (0x9afd0, GC 800ab3c0); */
 /* all four are methods of the 22-row alliance table D_8038ca98 (Xbox 0x30f970). */
 /* 800ab310, 800ab230 and 800ab3ac return int (published signatures); the results are kept as bytes (Xbox stores al). */
 #include "match/ctx.h"
 
 struct Ent {
     char pad[0x14];
-    u8 squadOverride[18];
+    u8 relationOverride[18];
     u8 group;
 };
 
@@ -22,12 +22,12 @@ extern "C" void fn_800ab3c0(u32 *t, u8 a, u8 b, u8 m);
 
 extern "C" void Ent_TYPE_45_Trigger(Ent *self, u32 on) {
     if (FUN_800669d8(self) && on) {
-        for (u32 squad = 1; squad < 0x12; squad++) {
+        for (u32 otherGroupId = 1; otherGroupId < 0x12; otherGroupId++) {
             u8 group = fn_800ab310(D_8038ca98, self->group, 0x55);
-            u8 otherGroup = fn_800ab310(D_8038ca98, squad, 0x55);
+            u8 otherGroup = fn_800ab310(D_8038ca98, otherGroupId, 0x55);
             u8 relation = fn_800ab230(D_8038ca98, group, otherGroup);
-            if (self->squadOverride[squad])
-                relation = FUN_800ab3ac(D_8038ca98, self->squadOverride[squad]);
+            if (self->relationOverride[otherGroupId])
+                relation = FUN_800ab3ac(D_8038ca98, self->relationOverride[otherGroupId]);
             fn_800ab3c0(D_8038ca98, group, otherGroup, relation);
         }
     }
