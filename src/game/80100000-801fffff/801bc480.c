@@ -28,7 +28,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-O *fn_801bc480(O *o) {
+O *__ct__13Part_801bc480Fv(O *o) {
     u32 i;
     u32 n;
     o->x0.x0 = 0x28;

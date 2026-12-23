@@ -8,7 +8,7 @@ extern char fn_801da584[];
 void fn_801aeeac(void);
 void fn_8015ea40(void);
 void fn_801da984(char *);
-void f__1DFv(char *);
+void Stop__17Activity_80331608Fv(char *);
 void fn_801aed28(s32, s32, s32, char *, char *, s32, s32);
 void fn_801da5ec(char *p) {
     char *q;
@@ -45,6 +45,6 @@ void fn_801da5ec(char *p) {
             *(s32 *)(p + 0x14) = 0;
         }
     } else {
-        f__1DFv(p);
+        Stop__17Activity_80331608Fv(p);
     }
 }

@@ -50,7 +50,7 @@ void fn_8001b9c8(O *o, f32 t, int st, int s, u8 c);
 }
 static inline f32 atan2f(f32 y, f32 x) { return atan2(y, x); }
 
-extern "C" int fn_8001b2c8(O *o, u8 f) {
+extern "C" int TryNext__17Activity_80311818FUc(O *o, u8 f) {
     int anim;
     f32 r = o->x28;
     if (o->x30 < r * r)

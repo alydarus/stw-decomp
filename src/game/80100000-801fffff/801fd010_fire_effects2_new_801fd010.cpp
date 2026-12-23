@@ -21,7 +21,7 @@ static const char *pixelFormatName[18] = {
 static const char *effectName[3] = { "app_projectile", "app_torch", "app_smoke" };
 static inline void *Alloc(u32 size) { return fn_80268b30(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
 struct Array { int *data; };
-extern "C" void fn_801fd010(Array *a, u32 n) {
+extern "C" void Alloc__6PtrArrFi(Array *a, u32 n) {
     if (a->data) {
         fn_80268d78(a->data);
         a->data = 0;

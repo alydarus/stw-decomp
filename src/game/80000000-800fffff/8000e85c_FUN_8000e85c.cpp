@@ -4,7 +4,7 @@
 
 struct Buffer { void *data; };
 extern "C" void fn_80268d78(void *);
-extern "C" Buffer *fn_8000e85c(Buffer *b) {
+extern "C" Buffer *Clear__5NamesFv(Buffer *b) {
     if (b->data) fn_80268d78(b->data);
     b->data = 0;
     return b;

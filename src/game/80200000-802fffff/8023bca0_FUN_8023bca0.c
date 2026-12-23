@@ -4,7 +4,7 @@ extern char fn_8023bcfc[];
 s32 __destroy_arr(M2C_UNK, M2C_UNK, M2C_UNK, s32);
 M2C_UNK fn_80268d78(s32);
 
-s32 fn_8023bca0(s32 arg0, s16 arg1) {
+s32 __dt__10E_8023bd68Fv(s32 arg0, s16 arg1) {
 
     if (arg0 != 0) {
         if (arg0 != 0) {

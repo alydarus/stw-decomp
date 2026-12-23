@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK fn_800f43f4(s32);
 
-void fn_801000c8(void *arg0, s32 arg1) {
+void Free__10ActionListFPP6Action(void *arg0, s32 arg1) {
     fn_800f43f4(arg1);
 }

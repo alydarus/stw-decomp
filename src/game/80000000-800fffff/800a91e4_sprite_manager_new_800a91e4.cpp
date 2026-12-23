@@ -6,8 +6,8 @@
 
 typedef unsigned int u32;
 extern "C" char D_8031bc60[];
-extern "C" void fn_80078a4c();
-extern "C" void fn_800a9684();
+extern "C" void __dt__5ColorFv();
+extern "C" void __dt__4FlagFv();
 extern "C" void fn_800a96c0();
 extern "C" void fn_800a96cc();
 extern "C" void fn_800a96e8();
@@ -30,8 +30,8 @@ static inline Sheet *NewSheet() {
     Sheet *s = (Sheet *)fn_80268b30(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
     if (s) {
         __construct_array(s->x0, fn_800a96e8, 0, 16, 16);
-        __construct_array(s->x100, fn_800a96cc, fn_80078a4c, 4, 16);
-        __construct_array(s->x180, fn_800a96c0, fn_800a9684, 1, 16);
+        __construct_array(s->x100, fn_800a96cc, __dt__5ColorFv, 4, 16);
+        __construct_array(s->x180, fn_800a96c0, __dt__4FlagFv, 1, 16);
         s->x190 = 0x7fffffff;
     }
     return s;

@@ -16,7 +16,7 @@ static inline u8 chk(E *e) {
     if (e->x233.b && !e->x233.d) r = 1;
     return r;
 }
-void fn_800b64c0(O *o) {
+void Track__17Activity_8031C08CFv(O *o) {
     u8 ok;
     E *e;
     if (o->x18 <= 0.0f) {

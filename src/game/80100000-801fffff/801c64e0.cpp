@@ -78,7 +78,7 @@ extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void fn_801c6d34(O *);
 extern "C" void fn_801c62b8(O *, V4 *);
-extern "C" void fn_801c4c60(O *, int, V4 *, int, int);
+extern "C" void Show__6VolleyFiPvii(O *, int, V4 *, int, int);
 inline static f32 My_sqrtf(f32 x)
 {
   const double _half = .5;
@@ -331,7 +331,7 @@ void fn_801c64e0(O *o)
     o->x34 = nx;
     o->x38 = nz;
   }
-  fn_801c4c60(o, 1, &pos, o->x58.b, 0);
+  Show__6VolleyFiPvii(o, 1, &pos, o->x58.b, 0);
   if (o->x58.b)
   {
     o->x0.c = 0;

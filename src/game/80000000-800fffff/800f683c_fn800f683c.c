@@ -14,12 +14,12 @@ typedef struct StringList {
 
 extern void fn_80007fb4(String *, s32);
 
-void fn_800f683c(StringList *list) {
+void clear__10StringListFv(StringList *list) {
     while (list->count) {
         --list->count;
         fn_80007fb4(&list->data[list->count], -1);
     }
     if (list->next) {
-        fn_800f683c(list->next);
+        clear__10StringListFv(list->next);
     }
 }

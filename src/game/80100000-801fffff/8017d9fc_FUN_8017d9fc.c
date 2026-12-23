@@ -9,7 +9,7 @@ typedef struct Member5c { u8 x0[8]; const void *vtbl; } Member5c;
 typedef struct Ent5c { const void *vtbl; u8 x4[4]; s32 x8; s32 xc; u8 x10[0x5c - 0x10]; Member5c m; } Ent5c;
 M2C_UNK fn_80268d78(Ent5c *);
 
-Ent5c *fn_8017d9fc(Ent5c *arg0, s16 arg1) {
+Ent5c *__dt__6PickupFv(Ent5c *arg0, s16 arg1) {
     if (arg0 != NULL) {
         arg0->vtbl = D_8032E05C;
         if (&arg0->m != 0) {

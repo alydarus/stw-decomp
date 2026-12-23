@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 M2C_UNK fn_800f629c();
 
-s32 fn_800f626c(s32 arg0) {
+s32 __ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(s32 arg0) {
     fn_800f629c();
     return arg0;
 }

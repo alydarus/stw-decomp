@@ -18,7 +18,7 @@ struct Burns {
 };
 
 extern "C" void fn_801bdeac(Burns *, Character *);
-extern "C" void fn_801be3dc(Burns *, Character *);
+extern "C" void Spread__5BurnsFP9Character(Burns *, Character *);
 
 extern "C" void fn_801bd9a4(Burns *burns)
 {
@@ -27,6 +27,6 @@ extern "C" void fn_801bd9a4(Burns *burns)
         if (who->burning)
             fn_801bdeac(burns, who);
         if (who->b7)
-            fn_801be3dc(burns, who);
+            Spread__5BurnsFP9Character(burns, who);
     }
 }

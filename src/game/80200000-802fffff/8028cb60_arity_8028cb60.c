@@ -8,7 +8,7 @@ int fn_80066434(void);
 int fn_80066840();
 void fn_800db0b0(int, int);
 void fn_800db25c(int, int);
-void fn_8028cc0c(int);
+void Stop__15Entity_8033FC90Fv(int);
 /* field names are address names */
 struct Obj { char pad0[0x30]; u8 v30; u8 v31; char pad32[3]; u8 v35; };
 
@@ -27,7 +27,7 @@ void fn_8028cb60(struct Obj *obj)
             }
         }
     } else {
-        fn_8028cc0c((int)obj);
+        Stop__15Entity_8033FC90Fv((int)obj);
         fn_800db25c((int)D_8038D3C8, (int)obj);
     }
 }

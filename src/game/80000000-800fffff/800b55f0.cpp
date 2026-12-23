@@ -57,7 +57,7 @@ extern "C" {
 extern const f32 sda2_m6ab4, sda2_m6ac0, sda2_m6aa4;
 void fn_8007b3ec(int *);
 void FUN_800abb38(int *, int *);
-u8 FUN_800b60c8(S *);
+u8 HasEnded__17Activity_8031C08CFv(S *);
 double cos(double);
 double sin(double);
 }
@@ -116,7 +116,7 @@ extern "C" void fn_800b55f0(S *s, u8 a, u8 c) {
             }
             s->x4->x233.h = 1;
             s->x4->x44 = 1;
-        } else if (FUN_800b60c8(s)) {
+        } else if (HasEnded__17Activity_8031C08CFv(s)) {
             s->x10 = 1;
             b = s->x4;
             b->x233.g = 1;

@@ -1,7 +1,7 @@
 /* Ent_UNKNOWN_194_init @ 8023468c  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
-void fn_8023468c(char *arg0, const char *arg1) {
+void setup__15Object_802345c8FRC5Setup(char *arg0, const char *arg1) {
     M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_CFIELD(arg1, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) M2C_CFIELD(arg1, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_CFIELD(arg1, f32 *, 8);

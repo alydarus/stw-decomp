@@ -48,14 +48,14 @@ struct MessageLine { const char *text; char p4[0x38 - 4]; };
 struct Messages { MessageLine line0, line1, line2, line3, line4, line5; };
 struct Hud { char p0[0x1ac8]; Messages messages; };
 extern Hud *sda_m7504;
-extern "C" int fn_800cd48c(Messages *, char *, int, u32, f32);
+extern "C" int Show__8MessagesFPCciUif(Messages *, char *, int, u32, f32);
 extern "C" void Clear__8MessagesFi(Messages *, int);
 extern "C" void fn_80049998(Character *c) {
     if (c->v44()) {
         if (c->carried_object && c->text && c->carried_object->v64(c)) {
             Messages *p = &sda_m7504->messages;
             if (!p->line2.text)
-                fn_800cd48c(p, c->text, 2, 0, 0.0f);
+                Show__8MessagesFPCciUif(p, c->text, 2, 0, 0.0f);
         }
         if (sda_m7504->messages.line2.text &&
             (!c->carried_object || !c->carried_object->v64(c)))

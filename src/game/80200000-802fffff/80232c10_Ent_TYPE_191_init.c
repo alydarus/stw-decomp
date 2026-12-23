@@ -16,7 +16,7 @@ typedef struct S80232c10 {
     char p48[0x8];
     s32 x50;
 } S80232c10;
-void fn_80232c10(S80232c10 *arg0, const char *arg1) {
+void setup__10D_8033bfacFRC5Setup(S80232c10 *arg0, const char *arg1) {
     arg0->x20 = (f32) M2C_CFIELD(arg1, f32 *, 0);
     arg0->x24 = (f32) M2C_CFIELD(arg1, f32 *, 4);
     arg0->x28 = (f32) M2C_CFIELD(arg1, f32 *, 8);

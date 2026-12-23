@@ -66,7 +66,7 @@ inline bool Close(const V4 *a, const V4 *b, f32 e)
     if (a->z < b->z - e || a->z > b->z + e) return false;
     return true;
 }
-extern "C" bool fn_80167fb0(Sp *s, const V4 *C, V4 *__restrict T, const V4 *Tp, V4 *out, f32 *moved, f32 dt, f32 maxstep)
+extern "C" bool Integrate__6SpringFffPC12SpringParamsRC4Vec4P4Vec4P4Vec4Pf(Sp *s, const V4 *C, V4 *__restrict T, const V4 *Tp, V4 *out, f32 *moved, f32 dt, f32 maxstep)
 {
     V4 d(C->x - T->x, C->y - T->y, C->z - T->z);
     if (0.0f == d.x && 0.0f == d.y && 0.0f == d.z) {

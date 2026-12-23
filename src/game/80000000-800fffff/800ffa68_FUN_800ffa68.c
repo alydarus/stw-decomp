@@ -8,6 +8,6 @@ struct Vertex {
     int size;
 };
 
-s32 fn_800ffa68(const struct Vertex *vertex) {
+s32 IsShown__6VertexFv(const struct Vertex *vertex) {
     return vertex->size != -1;
 }

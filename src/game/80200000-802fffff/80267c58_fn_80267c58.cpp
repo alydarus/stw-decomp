@@ -16,18 +16,18 @@ struct Block_80267c58 {
     u32 used;
 };
 
-extern "C" inline void fn_80267c58(Block_80267c58 *block) {
+extern "C" inline void Clear__12Blk_80267948Fv(Block_80267c58 *block) {
     while (block->used) {
         --block->used;
     }
     if (block->next) {
-        fn_80267c58(block->next);
+        Clear__12Blk_80267948Fv(block->next);
     }
 }
 
 extern "C" Block_80267c58 *fn_80267948(Block_80267c58 *block, int flag) {
     if (block) {
-        fn_80267c58(block);
+        Clear__12Blk_80267948Fv(block);
         if (block->next) {
             fn_80267948(block->next, 1);
         }

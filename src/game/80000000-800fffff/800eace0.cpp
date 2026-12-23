@@ -192,7 +192,7 @@ inline void ListSpawners(DebugMenu *menu) {
     }
 }
 /* carries out what belongs to an item of the menu that was just switched */
-extern "C" int fn_800eace0(DebugMenu *menu, int id) {
+extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     int item = fn_800eabb8(menu, id, 1);
     if (item == Invincible) {
         if (menu->on[item]) GM->damage = 3;

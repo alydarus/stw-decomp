@@ -48,7 +48,7 @@ extern Mtx44 D_8038cc50;
 extern int D_80351b98[];
 void WeaponVolume_world_points_single(const int *kind, WeaponPoint *out, const Mtx44 *bone);
 void WeaponVolume_world_points(const int *kind, int anim, WeaponPoint *out, const Mtx44 *bone);
-bool FUN_800b60c8(Step *s);
+bool HasEnded__17Activity_8031C08CFv(Step *s);
 }
 
 static inline Mtx44 *bone_mtx(Unit *u, int v)
@@ -75,7 +75,7 @@ static inline void weapon_points(Unit *u, WeaponPoint *out)
         WeaponVolume_world_points(&u->weapon_kind, anim, out, bone_mtx(u, D_80351b98[anim]));
 }
 
-bool FUN_800b60c8(Step *s)
+bool HasEnded__17Activity_8031C08CFv(Step *s)
 {
     f32 limit = s->owner->x54;
     limit = 0.3f * limit;

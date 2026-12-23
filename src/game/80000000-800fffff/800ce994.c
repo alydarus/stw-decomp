@@ -42,7 +42,7 @@ static inline void play(Snd *e) {
         fn_80077738();
     }
 }
-void fn_800ce994(O *o) {
+void Start__8MessagesFv(O *o) {
     play(&o->s[0]);
     play(&o->s[1]);
     play(&o->s[2]);

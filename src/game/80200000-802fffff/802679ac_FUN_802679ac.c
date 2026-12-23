@@ -37,13 +37,13 @@ typedef struct Block_80267ad0 {
 } Block;
 
 Block *__dt__12Blk_80267a6cFv(Block *, int);
-void fn_80267ad0(Block *);
+void Clear__12Blk_80267a6cFv(Block *);
 void *fn_80268b30(u32, char *, const char *, int, u32);
 
 void fn_802679ac(Block *block, u32 capacity)
 {
     if (capacity == block->capacity) {
-        fn_80267ad0(block);
+        Clear__12Blk_80267a6cFv(block);
         __dt__12Blk_80267a6cFv(block->next, 1);
         block->next = NULL;
     } else {

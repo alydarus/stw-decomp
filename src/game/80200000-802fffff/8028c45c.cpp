@@ -14,7 +14,7 @@ extern char *g_stats;
 extern char D_80361bf8[], D_8035b330[];
 extern "C" {
 void fn_800d0eb4(void *, void *, int);
-void fn_800cd48c(void *, void *, int, int, f32);
+void Show__8MessagesFPCciUif(void *, void *, int, int, f32);
 void *fn_80076740(void *, int, int);
 void fn_80159cc4(int);
 void fn_8015f5b8(VO **);
@@ -34,7 +34,7 @@ extern "C" void fn_8028c45c(T *t) {
             if (sda13_m7010 == 3) {
                 fn_800d0eb4(g_stats + 0x1c20, t->x28, 0);
             } else {
-                fn_800cd48c(g_stats + 0x1ac8, t->x28, 3, 0, 0.0f);
+                Show__8MessagesFPCciUif(g_stats + 0x1ac8, t->x28, 3, 0, 0.0f);
                 fn_800d0eb4(g_stats + 0x1c20, fn_80076740(D_80361bf8, 0x129, 0), 0);
             }
             fn_80159cc4(0x5d);

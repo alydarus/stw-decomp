@@ -3,7 +3,7 @@
 extern char D_8023BDB0[];
 extern char fn_8023bcfc[];
 s32 __construct_array(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-s32 fn_8023bd68(s32 arg0) {
+s32 __ct__10E_8023bd68Fv(s32 arg0) {
     __construct_array(arg0, ((s32)D_8023BDB0), ((s32)fn_8023bcfc), 0x6C, 0x14);
     return arg0;
 }

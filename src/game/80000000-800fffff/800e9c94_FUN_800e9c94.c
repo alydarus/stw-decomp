@@ -52,7 +52,7 @@ typedef struct DebugMenu {
     u8 changed[0x166];
 } DebugMenu;
 
-void fn_800e9c94(DebugMenu *menu) {
+void Apply__9DebugMenuFv(DebugMenu *menu) {
     menu->changed[KillTarget] = 0;
     menu->changed[TargetSeePlayer] = 0;
     menu->changed[GibTarget] = 0;

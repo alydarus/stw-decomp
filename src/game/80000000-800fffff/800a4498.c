@@ -34,7 +34,7 @@ static inline u8 moving(E *e) {
     if (e->xbc && e->xbc->x8 != sda2_m6b80) r = 1;
     return r;
 }
-void fn_800a4498(O *o) {
+void f4498__12Der_8031bc0cFv(O *o) {
     float k;
     float base;
     float w;

@@ -1,14 +1,14 @@
 /* 800a9138 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a9138 */
 #include "match/ctx.h"
 typedef unsigned char u8;
-extern char fn_800a9684[], fn_80078a4c[];
+extern char __dt__4FlagFv[], __dt__5ColorFv[];
 extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80268d78(void *);
 typedef struct { u8 b0; char p[3]; unsigned x4; unsigned x8; void *tab[8]; } O;
 static inline void kill(void *p) {
     if (p) {
-        __destroy_arr((char *)p + 0x180, fn_800a9684, 1, 0x10);
-        __destroy_arr((char *)p + 0x100, fn_80078a4c, 4, 0x10);
+        __destroy_arr((char *)p + 0x180, __dt__4FlagFv, 1, 0x10);
+        __destroy_arr((char *)p + 0x100, __dt__5ColorFv, 4, 0x10);
         fn_80268d78(p);
     }
 }

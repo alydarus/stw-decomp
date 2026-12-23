@@ -25,7 +25,7 @@ struct H { char p[0x318]; Map m; };
 extern "C" char D_8038b774[];
 extern "C" void fn_800a93c0(void *, E8 *, int);
 extern "C" T16 *fn_800ffa88(E8 *);
-extern "C" void fn_800ffa7c(T16 *);
+extern "C" void Hide__6VertexFv(T16 *);
 struct X {
     char p[8];
     H *x8;
@@ -37,7 +37,7 @@ int X::Init() {
         it->xc = newarr(n = (u32)(it->x8 + 15) >> 4);
         for (u32 i = 0; i < n; i++) {
             fn_800a93c0(D_8038b774, &it->xc[i], it->xa);
-            for (u32 j = 0; j < 16; j++) fn_800ffa7c(fn_800ffa88(&it->xc[i]) + j);
+            for (u32 j = 0; j < 16; j++) Hide__6VertexFv(fn_800ffa88(&it->xc[i]) + j);
         }
     }
     return 1;

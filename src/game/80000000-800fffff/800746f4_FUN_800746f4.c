@@ -18,7 +18,7 @@ extern char D_80316CD0[];
 extern char D_80316CC4[];
 M2C_UNK fn_80268d78(Slot_800d874c *);
 
-Slot_800d874c *fn_800746f4(Slot_800d874c *arg0, s16 arg1) {
+Slot_800d874c *__dt__13Slot_800d874cFv(Slot_800d874c *arg0, s16 arg1) {
     if (arg0 != NULL) {
         if (&arg0->sub != NULL) {
             arg0->sub.vtbl = D_80316CD0;

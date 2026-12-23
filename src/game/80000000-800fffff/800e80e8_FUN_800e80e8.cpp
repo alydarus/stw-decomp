@@ -40,7 +40,7 @@ extern GameState D_8038d3c8;
 extern DebugMenu D_803a64dc;
 extern Menus *sda_m7500;
 u8 fn_8007944c(int pad);    /* a pad is connected */
-void fn_800e92ec(DebugMenu *);    /* Build */
+void Build__9DebugMenuFv(DebugMenu *);    /* Build */
 void Update__9DebugMenuFv(DebugMenu *);    /* Update */
 void fn_800d8368(Menus *);
 }
@@ -68,7 +68,7 @@ void DebugPause::Update() {
         Toggle();
     } else if (wasPaused && wasPaused != paused) {
         paused = 1;
-        fn_800e92ec(&D_803a64dc);
+        Build__9DebugMenuFv(&D_803a64dc);
     }
     if (paused) {
         Update__9DebugMenuFv(&D_803a64dc);

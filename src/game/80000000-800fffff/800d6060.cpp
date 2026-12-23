@@ -92,7 +92,7 @@ static inline void createLists(O *o, int arg) {
         }
     }
 }
-extern "C" O *fn_800d6060(O *o, int arg) {
+extern "C" O *__ct__10InGameMenuFP4Page(O *o, int arg) {
     u8 i;
     u32 s;
     u32 v;

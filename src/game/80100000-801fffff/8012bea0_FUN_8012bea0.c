@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/combat_module.h"
 /* TargetRef::Release, called by __dt__8ShootingFv 8012bdcc: one shooter less on the target */
-void fn_8012bea0(Shooting *s) {
+void Release__9TargetRefFv(Shooting *s) {
     AIChar *target;
 
     target = s->target;

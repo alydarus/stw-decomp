@@ -30,7 +30,7 @@ void Entity_remove_from_update_list(Entity_8033FC90 *);
 void *EntityManager_get_entity_mapped(void *, u32);
 void Remove__8MessagesFPCci(void *, u32, int);
 
-void fn_8028cc0c(Entity_8033FC90 *e) {
+void Stop__15Entity_8033FC90Fv(Entity_8033FC90 *e) {
     Entity_remove_from_update_list(e);
     if (e->x28 != 0) Remove__8MessagesFPCci(sda13_m7504 + 0x1AC8, e->x28, 3);
     if (e->targets[0] != 0) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, e->targets[0]), 0);

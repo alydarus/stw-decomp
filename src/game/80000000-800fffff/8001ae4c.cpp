@@ -70,7 +70,7 @@ extern const f32 sda2_m7e78, sda2_m7ea0, sda2_m7e3c;
 extern "C" double atan2(double, double);
 extern "C" void PlayIdle__17Activity_80311818Fv(S *);
 extern "C" u8 fn_8001b470(S *, f32);
-extern "C" void fn_8001b2c8(S *, int);
+extern "C" void TryNext__17Activity_80311818FUc(S *, int);
 extern "C" void fn_8001ae4c(S *s)
 {
     s->x48++;
@@ -120,7 +120,7 @@ extern "C" void fn_8001ae4c(S *s)
             b = 1;
             break;
         default:
-            fn_8001b2c8(s, 0);
+            TryNext__17Activity_80311818FUc(s, 0);
             return;
         }
         if (!a) {
@@ -135,13 +135,13 @@ extern "C" void fn_8001ae4c(S *s)
             } else if (s->x4c > 0.0f) {
                 s->x4c -= D_80360434[1];
             }
-            if (st != s->x4->x1ac) fn_8001b2c8(s, 1);
+            if (st != s->x4->x1ac) TryNext__17Activity_80311818FUc(s, 1);
         } else {
             s->x4c = 0.0f;
             if (b) {
-                if (s->x38 > s->x34 * s->x34) fn_8001b2c8(s, 0);
+                if (s->x38 > s->x34 * s->x34) TryNext__17Activity_80311818FUc(s, 0);
             } else {
-                if (s->x38 < s->x34 * s->x34) fn_8001b2c8(s, 0);
+                if (s->x38 < s->x34 * s->x34) TryNext__17Activity_80311818FUc(s, 0);
             }
         }
     }

@@ -4,12 +4,12 @@ extern char D_a_8044e3b4[];
 extern char D_b_8033e298[];
 struct G { int a, b, c; };
 extern struct G D_c_8044e3c8;
-void fn_80267c58(char *);
+void Clear__12Blk_80267948Fv(char *);
 u32 DTKGetState(void);
 void DTKSetState(int);
 void DTKQueueTrack(char *, char *, int, int);
 void fn_80266914(int a, char *p) {
-    fn_80267c58(D_a_8044e3b4);
+    Clear__12Blk_80267948Fv(D_a_8044e3b4);
     while (DTKGetState() == 3) {}
     if (DTKGetState() != 0) {
         DTKSetState(0);

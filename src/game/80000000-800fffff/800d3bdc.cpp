@@ -11,8 +11,8 @@ struct DD { char p[0x10]; s16 x10; s16 x12; };
 extern "C" char D_8031c26c[];
 extern "C" DD D_8038d1b4;
 extern "C" u32 sda_m7118;
-extern "C" O *fn_800d3bdc(O *o, int a, W **items, u8 n);
-O *fn_800d3bdc(O *o, int a, W **items, u8 n) {
+extern "C" O *__ct__4MenuFPvPPvUc(O *o, int a, W **items, u8 n);
+O *__ct__4MenuFPvPPvUc(O *o, int a, W **items, u8 n) {
     u8 i;
     o->vt = D_8031c26c;
     o->x10 = 0;

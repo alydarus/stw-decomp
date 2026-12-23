@@ -10,12 +10,12 @@ typedef struct Character {
 
 typedef struct Burns Burns;
 extern void fn_801bdeac(Burns *, Character *);
-extern void fn_801be3dc(Burns *, Character *);
+extern void Spread__5BurnsFP9Character(Burns *, Character *);
 
 void fn_801bd950(Burns *burns, Character *who)
 {
     if (who->burning)
         fn_801bdeac(burns, who);
     if (who->b7)
-        fn_801be3dc(burns, who);
+        Spread__5BurnsFP9Character(burns, who);
 }

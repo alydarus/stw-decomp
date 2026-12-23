@@ -4,11 +4,11 @@
 struct E { int w; unsigned short h4; unsigned short h6; };
 struct V { char d[0x14]; };
 struct T { char p[0xd4]; int w0xd4, w0xd8, w0xdc, w0xe0; unsigned short h0xe4, h0xe6, h0xe8, h0xea; char q[4]; struct V v; int i; int j; };
-extern void run__1SFv(struct T *);
+extern void Run__6WidgetFv(struct T *);
 extern struct E *fn_800ff20c(struct V *, int);
 extern unsigned fn_800ff1b8(struct V *);
 void fn_800f5c9c(struct T *t) {
-    run__1SFv(t);
+    Run__6WidgetFv(t);
     if (t->j++ >= fn_800ff20c(&t->v, t->i)->h4) {
         t->i = (t->i + 1) % fn_800ff1b8(&t->v);
         t->j = 0;

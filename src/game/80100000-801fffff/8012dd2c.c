@@ -11,7 +11,7 @@ typedef struct { float x0; float x4; char p[8]; } DT;
 extern DT D_80360434;
 extern char sda_m6630;
 extern float Rng_float(char *);
-void fn_8012dd2c(O *o) {
+void Reset__5BlockFv(O *o) {
     A *a;
     s8 l;
     o->x74.a3 = 0;

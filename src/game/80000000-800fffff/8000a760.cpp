@@ -90,12 +90,12 @@ struct PackedFile {
         return v;
     }
 };
-extern "C" void fn_8000e85c(char **names);    /* frees the names */
+extern "C" void Clear__5NamesFv(char **names);    /* frees the names */
 struct Pak {
     PackedFile st;
     Map map;
     char *names;
-    ~Pak() { fn_8000e85c(&names); }
+    ~Pak() { Clear__5NamesFv(&names); }
 };
 struct PakNode { Pak pak; PakNode *prev, *next; };
 /* file list; pop_back is out of line on Xbox (0x1af470, called from 0x1af2a8) */

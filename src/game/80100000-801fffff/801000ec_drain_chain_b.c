@@ -9,7 +9,7 @@ typedef struct ActionList {
     u32 count;
 } ActionList;
 //@ 801000ec drain_chain_b
-void fn_801000ec(ActionList *list) {
+void Clear__10ActionListFv(ActionList *list) {
     while (list->count != 0) list->count -= 1;
-    if (list->next != NULL) fn_801000ec(list->next);
+    if (list->next != NULL) Clear__10ActionListFv(list->next);
 }

@@ -31,7 +31,7 @@ static inline void clr(H *h, u32 k, int n) {
         k++;
     }
 }
-void fn_800bfb04(O *o) {
+void Start__5ScoreFv(O *o) {
     u8 v;
     o->x2e = 0;
     o->x2c = 0;

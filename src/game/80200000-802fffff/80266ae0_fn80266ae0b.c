@@ -10,13 +10,13 @@ typedef struct {
 
 extern char D_8044e3b4[];
 extern Music D_8044e3c8;
-void fn_80267c58(char *p);
+void Clear__12Blk_80267948Fv(char *p);
 void fn_802674b4(char *p, s32 *q);
 
 void fn_80266ae0(void) {
     s32 none;
 
-    fn_80267c58(D_8044e3b4);
+    Clear__12Blk_80267948Fv(D_8044e3b4);
     none = 0;
     fn_802674b4(D_8044e3b4, &none);
     D_8044e3c8.current = 0;

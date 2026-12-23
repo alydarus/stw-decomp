@@ -28,7 +28,7 @@ void fn_800c2718(void *a, void *b, u8 r, u32 c);
 void fn_800c2980(void *a, short x, short y);
 void fn_800be2fc(void *a, void *b, u8 r, u32 c);
 
-void fn_800bd888(char *s)
+void Start__13UserInterfaceFv(char *s)
 {
     u32 r;
     u32 c;

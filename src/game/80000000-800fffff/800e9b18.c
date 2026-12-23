@@ -17,7 +17,7 @@ extern void fn_800ec1a8(O *);
 extern void fn_80043c9c(E *, int);
 extern void Take__11CameraStateFP11ModeRequest(void *, void *);
 extern void Changed__9DebugMenuFv(O *);
-extern void fn_800e9c94(O *);
+extern void Apply__9DebugMenuFv(O *);
 extern void strcpy(char *, const char *);
 void fn_800e9b18(O *o) {
     o->x797 = 0;
@@ -42,7 +42,7 @@ void fn_800e9b18(O *o) {
         }
     }
     o->x7c4 = 0;
-    fn_800e9c94(o);
+    Apply__9DebugMenuFv(o);
     o->x795 = 0;
     o->x796 = 0;
     o->x7c0 = 0;

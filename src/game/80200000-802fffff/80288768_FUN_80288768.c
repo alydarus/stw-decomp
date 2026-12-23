@@ -8,7 +8,7 @@ extern char D_80316CD0[];
 extern char D_80316CC4[];
 void fn_80268d78(void *);
 
-Node *fn_80288768(Node *self, s16 dealloc) {
+Node *__dt__4GlowFv(Node *self, s16 dealloc) {
     if (self != NULL) {
         if (self != NULL) {
             self->vtbl = D_80316CD0;

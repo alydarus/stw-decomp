@@ -160,7 +160,7 @@ extern "C" unsigned int fn_800f6cf4(const void *);
 extern "C" int fn_800ffde0(const void *, int);
 extern "C" int __pp__14ActionIteratorFv(const void *);
 extern "C" int fn_800ffef8(const void *, const void *);
-extern "C" int fn_800fff54(const void *, int);
+extern "C" int begin__4ListCFv(const void *, int);
 extern "C" unsigned char fn_8010622c(const void *);
 extern "C" unsigned int fn_80106488(const void *);
 extern "C" unsigned char fn_801067fc(const void *, int);
@@ -806,7 +806,7 @@ extern "C" unsigned char FUN_801081d4(int *param_1)
                             if (puVar8) {
                                 fn_80111e20(uVar6, *puVar8);
                             } else {
-                                fn_800fff54(auStack_b4, *piVar10 + 4);
+                                begin__4ListCFv(auStack_b4, *piVar10 + 4);
                                 fn_800ffef8(local_64, auStack_b4);
                                 while (fn_800ffde0(local_c8, *piVar10 + 4), local_64[0] != local_c8[0]) {
                                     fn_80111e20(uVar6, *local_64[0]);

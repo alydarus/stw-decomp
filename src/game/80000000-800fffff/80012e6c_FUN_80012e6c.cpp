@@ -70,10 +70,10 @@ struct O {
 };
 extern "C" {
 void fn_80012d64(O *, s8, int *, int *);
-void fn_80012e6c(O *o, int a, int k, u8 f);
+void Init__8ActivityFiii(O *o, int a, int k, u8 f);
 }
 static inline f32 Spread(f32 r) { return r - 2.0f * r * Rng_float(&sda_m6630); }
-void fn_80012e6c(O *o, int a, int k, u8 f)
+void Init__8ActivityFiii(O *o, int a, int k, u8 f)
 {
     int lo;
     int hi;

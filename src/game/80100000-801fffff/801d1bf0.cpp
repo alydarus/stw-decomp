@@ -43,7 +43,7 @@ u8 fn_80066434(Ent_VOICEOVER *);
 void Entity_set_enabled(Ent_VOICEOVER *, int);
 void fn_80066840(Ent_VOICEOVER *);
 void Entity_remove_from_update_list(Ent_VOICEOVER *);
-void fn_800cd48c(char *, int, int, u32, float);
+void Show__8MessagesFPCciUif(char *, int, int, u32, float);
 void fn_800c6d2c(char *, Entity *);
 void Remove__8MessagesFPCci(char *, int, int);
 void fn_800c6fdc(char *, Entity *);
@@ -72,7 +72,7 @@ extern "C" void fn_801d1bf0(Ent_VOICEOVER *voiceover) {
             if (dx * dx + dy * dy + dz * dz > r2) near = 0;
         }
         if (sda_m6888 == voiceover) {
-            if (near) fn_800cd48c(sda_m7504 + 0x1ac8, voiceover->text, 1, voiceover->priority, (float)voiceover->frames * sda_m7528);
+            if (near) Show__8MessagesFPCciUif(sda_m7504 + 0x1ac8, voiceover->text, 1, voiceover->priority, (float)voiceover->frames * sda_m7528);
             if (voiceover->show_speaker && voiceover->speaker) fn_800c6d2c(sda_m7504 + 0x1f8, voiceover->speaker);
         }
     } else if (!fn_80066434(voiceover) && voiceover->active) {

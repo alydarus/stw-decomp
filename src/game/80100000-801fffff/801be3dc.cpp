@@ -73,7 +73,7 @@ struct World {
 extern struct World *sda13_m69c0;
 extern "C" void fn_801abeac(struct S_801abeac *, Character *);
 
-extern "C" void fn_801be3dc(Burns *burns, Character *who)
+extern "C" void Spread__5BurnsFP9Character(Burns *burns, Character *who)
 {
     for (int i = 0; i < burns->count; i++) {
         Burn *burn = &burns->burn[i];

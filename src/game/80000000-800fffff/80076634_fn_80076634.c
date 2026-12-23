@@ -35,7 +35,7 @@ typedef struct B_8038b774 {
 
 extern B_8038b774 D_8038b774;
 
-void fn_800a9484(B_8038b774 *b);
+void Begin__8RendererFv(B_8038b774 *b);
 void Handle__8ItemListFPC7Message(B_8038b774 *b, E_80076634 *e);
 void fn_800a949c(B_8038b774 *b);
 
@@ -51,7 +51,7 @@ void fn_80076634(O_80076634 *o) {
     P_80076634 *p;
     u32 i;
 
-    fn_800a9484(&D_8038b774);
+    Begin__8RendererFv(&D_8038b774);
     for (i = 0; i < 4; i++) {
         p = o->xc[i];
         if (p != NULL) {

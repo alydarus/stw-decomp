@@ -25,8 +25,8 @@ void fn_8019f774(void *s);
 void fn_801a375c(void *s);
 void fn_80293424(void *s);
 void clear__13Pool_801c2748Fv(void *s);
-void fn(void *s);
-void fn(void *s);
+void fn_800e39ec(void *s);
+void fn_801c04ec(void *s);
 void fn_80244250(void *s);
 void fn_801fe380(void *s);
 void fn_8020e9fc(void *s);
@@ -94,10 +94,10 @@ void fn_80194844(World *w)
         clear__13Pool_801c2748Fv(w->sys[14]);
     }
     if (w->sys[15]) {
-        fn(w->sys[15]);
+        fn_800e39ec(w->sys[15]);
     }
     if (w->sys[16]) {
-        fn(w->sys[16]);
+        fn_801c04ec(w->sys[16]);
     }
     if (w->sys[17]) {
         fn_80244250(w->sys[17]);

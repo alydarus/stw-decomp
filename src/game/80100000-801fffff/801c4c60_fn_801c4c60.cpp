@@ -50,7 +50,7 @@ static inline void set_yaw(Actor *a, f32 yaw)
     a->yaw = yaw;
 }
 
-extern "C" f32 fn_801c4c60(Cam *s, u8 follow, const V4 *v, u8 fast, u8 low)
+extern "C" f32 Show__6VolleyFiPvii(Cam *s, u8 follow, const V4 *v, u8 fast, u8 low)
 {
     V4 at;
     f32 h;

@@ -39,7 +39,7 @@ static inline void show(Item *e, u8 v) {
         fn_80077738();
     }
 }
-void fn_800cf0ec(Menu *m) {
+void Stop__8MessagesFv(Menu *m) {
     show(&m->it[0], 0);
     show(&m->it[1], 0);
     show(&m->it[2], 0);

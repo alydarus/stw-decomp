@@ -32,7 +32,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033A788[];
 extern "C" double cos(double); extern "C" double sin(double);
 extern "C" void *__ct__10D_80313394FRC2V4fii(void *, float *, int, S1 *, float);
-extern "C" void fn_80228d5c(D *self, const Src *s) {
+extern "C" void setup__10D_8033a7a4FRC5Setup(D *self, const Src *s) {
     self->blk = *s;
     self->v24 = self->blk.a0; self->v28 = self->blk.a1; self->v2c = self->blk.a2; self->v30 = self->blk.a3;
     self->v84 = self->blk.a0; self->v88 = self->blk.a1; self->v8c = self->blk.a2; self->v90 = self->blk.a3;

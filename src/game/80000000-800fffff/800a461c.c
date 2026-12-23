@@ -8,7 +8,7 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-void fn_800a461c(O *o) {
+void f461c__12Der_8031bc0cFv(O *o) {
     if (o->x18 != 0) {
         float v = o->x24 + (1.0471976f * Rng_float(&sda13_m6630) - 0.5235988f);
         o->x28 = wrap(v, 6.2831855f);

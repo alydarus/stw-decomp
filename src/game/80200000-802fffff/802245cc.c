@@ -3,7 +3,7 @@
 struct E { int a; int b; int c; int d; void *p; };
 struct S { int n; int w4; struct E *e; void *q; };
 extern char fn_802253a8[];
-extern char fn_8022536c[];
+extern char __dt__10E_80225414Fv[];
 void __destroy_new_array(void *, char *);
 void fn_80268d78(void *);
 void fn_802245cc(struct S *p) {
@@ -13,6 +13,6 @@ void fn_802245cc(struct S *p) {
         if (e->p) { __destroy_new_array(e->p, fn_802253a8); e->p = 0; }
     }
     p->w4 = 0;
-    if (p->e) { __destroy_new_array(p->e, fn_8022536c); p->e = 0; }
+    if (p->e) { __destroy_new_array(p->e, __dt__10E_80225414Fv); p->e = 0; }
     if (p->q) { fn_80268d78(p->q); p->q = 0; }
 }

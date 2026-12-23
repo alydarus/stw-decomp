@@ -81,7 +81,7 @@ static inline void cpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {
     }
 }
-extern "C" void fn_800e92ec(O *o) {
+extern "C" void Build__9DebugMenuFv(O *o) {
     O2 *q = (O2 *)o;
     q->x797 = 1;
     if (q->x795 == 0) {

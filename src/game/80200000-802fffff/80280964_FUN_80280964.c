@@ -8,7 +8,7 @@ typedef struct E { Q x0[32]; int x200; int x204; } E;
 extern char D_8005AEC0[];
 void *__construct_array(void *, void *, void *, int, int);
 
-E *fn_80280964(E *e) {
+E *__ct__10E_80280964Fv(E *e) {
     __construct_array(e->x0, D_8005AEC0, 0, sizeof(Q), 32);
     e->x204 = 0;
     return e;

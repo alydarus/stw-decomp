@@ -4,6 +4,6 @@ typedef struct S80205f4c {
     char p0[0x1];
     s8 x1;
 } S80205f4c;
-void fn_80205f4c(S80205f4c *arg0) {
+void Finish__7LoadLogFv(S80205f4c *arg0) {
     arg0->x1 = 1;
 }

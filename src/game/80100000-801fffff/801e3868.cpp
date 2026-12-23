@@ -12,7 +12,7 @@ struct G { struct G *next; Owner *owner; char pad8[8]; int x10; float x14, x18, 
 extern G D_803CC540;
 extern G *sda13_m7078;
 struct T { char pad[0x20]; int m20; char pad24[8]; Owner *m2c; };
-void *fn_801e3868(T *t, int a, int b, int c, int d) {
+void *__ct__9HeroBlockFP13CombatManagerP9Characterii(T *t, int a, int b, int c, int d) {
     __ct__10C_803234b8FiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(t, a, b, c, d, 17, fn_801e53d0, fn_801e53b0, fn_801e5390, 0, fn_801e5370);
     *(char **)t = D_803317AC;
     Owner *o = t->m2c;

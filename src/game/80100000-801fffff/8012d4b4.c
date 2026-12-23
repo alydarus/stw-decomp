@@ -20,7 +20,7 @@ extern f32 D_80360434[];
 extern void fn_8012d744(O *);
 extern void fn_8012db84(O *, int);
 extern void Stop__5BlockFv(O *);
-extern void fn_8012dd2c(O *);
+extern void Reset__5BlockFv(O *);
 extern void Update__5BlockFv(O *);
 extern u8 attacker_in_front_of(Y *, f32);
 static inline void chk(O *o) {
@@ -81,7 +81,7 @@ void fn_8012d4b4(O *o) {
     }
     if (!(o->x64 > D_80360434[0] - 0.5f) && !ok) {
         if (o->x4c <= 0.0f) {
-            fn_8012dd2c(o);
+            Reset__5BlockFv(o);
             Stop__5BlockFv(o);
             return;
         }

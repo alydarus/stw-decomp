@@ -53,7 +53,7 @@ static const char *earlierText[10] = {
     "/",
 };
 
-void fn_800bd634(O *o, void *a, void *b, void *c) {
+void SetPages__13UserInterfaceFP4PageP4PageP4Page(O *o, void *a, void *b, void *c) {
 
     u8 i;
 
@@ -97,7 +97,7 @@ void fn_800bd634(O *o, void *a, void *b, void *c) {
 
     fn_80078854(&o->x1c54, sda_m7e80 + (sda_m7e88 + sda_m7e84), "UI spritelists");
 
-    for (i = 0; i < sda_m7e80; i++) {
+    for (i = 0; i < sda_m7e88; i++) {
 
         fn_800a93c0(D_8038b774, &o->x1c54[i], a);
 
@@ -105,7 +105,7 @@ void fn_800bd634(O *o, void *a, void *b, void *c) {
 
     }
 
-    for (; i < sda_m7e80 + sda_m7e88; i++) {
+    for (; i < sda_m7e88 + sda_m7e84; i++) {
 
         fn_800a93c0(D_8038b774, &o->x1c54[i], b);
 

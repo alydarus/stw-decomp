@@ -8,7 +8,7 @@ extern u8 neg_minus_one(void *, int);
 extern void fn_80193e28(void *, int *);
 extern void __destroy_new_array(void *, void *);
 extern void fn_80268d78(void *);
-extern void fn_802134b4(void);
+extern void __dt__15Effect_80213584Fv(void);
 static inline void rel(O *o, int idx, int z) {
     int *p;
     int i = z;
@@ -27,7 +27,7 @@ void fn_8021226c(O *o) {
     }
     o->x4 = 0;
     if (o->x8) {
-        __destroy_new_array(o->x8, fn_802134b4);
+        __destroy_new_array(o->x8, __dt__15Effect_80213584Fv);
         o->x8 = 0;
     }
     if (o->xc) {

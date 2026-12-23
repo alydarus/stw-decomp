@@ -9,7 +9,7 @@ typedef struct Banner {
     int handle;
 } Banner;
 
-void fn_800d1360(Banner *banner) {
+void Start__17TextLine_800d15d8Fv(Banner *banner) {
     banner->shown = 1;
     banner->x9 = 0;
 }

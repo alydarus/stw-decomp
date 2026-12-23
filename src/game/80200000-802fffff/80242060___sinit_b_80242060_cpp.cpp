@@ -122,7 +122,7 @@ void __ct__10C_8032e484FiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(O *o, int a, int b, int c
 void fn_8018d4f4(O *o, u32 mode);
 }
 
-extern "C" O *FUN_8023f624(O *o, int a, int b, int c, int d) {
+extern "C" O *__ct__19GigantesHeadSpecialFP13CombatManagerP9Characterii(O *o, int a, int b, int c, int d) {
     __ct__10C_8032e484FiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(o, a, b, c, d, 0x17, fn_80242040, fn_80242020, fn_80242000, 0, 0);
     o->vt = D_8033d5b8;
     o->next_time = 0.0f;

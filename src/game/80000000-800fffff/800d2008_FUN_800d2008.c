@@ -4,7 +4,7 @@
 extern char D_8031C328[];
 extern char D_8031C3D0[];
 void fn_800d205c(int, int, int, int, f32);
-int fn_800d2008(int a0, int a1, f32 fa0) {
+int __ct__8TextItemFPCcf(int a0, int a1, f32 fa0) {
     (*(int *)(a0)) = ((int)D_8031C3D0);
     (*(int *)(a0)) = ((int)D_8031C328);
     (*(int *)((char *)a0 + 0x1c)) = -1;

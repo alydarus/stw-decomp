@@ -20,13 +20,13 @@ extern void fn_800f1e80(O *);
 extern void fn_800ff5f0(void *);
 extern void fn_800ff274(void);
 extern void fn_800f62c8(It *, void *);
-extern void fn_800f626c(It *, It *);
-extern Item *fn_800f6264(It *);
+extern void __ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
+extern Item *__rf__19SpriteBatchIteratorFv(It *);
 extern void __destroy_new_array(void *, void *);
 extern void __dt__13Page_80074914Fv(void);
 extern void __pp__19SpriteBatchIteratorFv(It *);
 extern void fn_800f6154(It *, void *);
-extern u8 fn_800f6104(It *, It *);
+extern u8 __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
 extern void fn_800f3fa0(L *, int);
 extern void fn_80076858(void *);
 extern void MaterialDatabase_free(void *);
@@ -53,8 +53,8 @@ void fn_800ef210(O *o) {
     fn_800ff274();
     if (o->xa8) {
         fn_800f62c8(&b, o->xa8->x318);
-        for (fn_800f626c(&it, &b); fn_800f6154(&e, o->xa8->x318), fn_800f6104(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {
-            __destroy_new_array(fn_800f6264(&it)->xc, __dt__13Page_80074914Fv);
+        for (__ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &b); fn_800f6154(&e, o->xa8->x318), __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {
+            __destroy_new_array(__rf__19SpriteBatchIteratorFv(&it)->xc, __dt__13Page_80074914Fv);
         }
         fn_800f3fa0(o->xa8, 1);
         o->xa8 = 0;

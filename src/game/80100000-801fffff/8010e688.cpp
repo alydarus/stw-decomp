@@ -164,14 +164,14 @@ extern "C" int cat(const void *, int, const void *);
 extern "C" int fn_800088c0(const void *, int, int);
 extern int FUN_80008ab0();
 extern int FUN_80008ab0(int);
-extern "C" int fn_8007faf4(const void *, const void *);
+extern "C" int Find__7PageSetFPCc(const void *, const void *);
 extern "C" unsigned int fn_800f6cf4(const void *);
 extern "C" unsigned int fn_800ff1b8(int);
 extern "C" int fn_800ff20c(int, int);
 extern "C" int fn_800ffde0(const void *, int);
 extern "C" int __pp__14ActionIteratorFv(const void *);
 extern "C" int fn_800ffef8(const void *, const void *);
-extern "C" int fn_800fff54(const void *, int);
+extern "C" int begin__4ListCFv(const void *, int);
 extern "C" int fn_80106488(const void *);
 extern "C" unsigned char fn_801067fc(const void *, int);
 extern "C" unsigned char fn_80106834(const void *, int);
@@ -360,7 +360,7 @@ extern "C" int FUN_8010e688(int param_1)
                                 k18 = uVar18;
                                 piVar9 = (int *)fn_8011f94c(param_1 + 0x28,chunkidx(puVar13,k18));
                                 if (piVar9) {
-                                    fn_800fff54(auStack_388,*piVar9 + 4);
+                                    begin__4ListCFv(auStack_388,*piVar9 + 4);
                                     fn_800ffef8(local_360,auStack_388);
                                     while (fn_800ffde0(local_39c,*piVar9 + 4), local_360[0] != local_39c[0]) {
                                         fn_80112214(iv2,*local_360[0]);
@@ -394,7 +394,7 @@ extern "C" int FUN_8010e688(int param_1)
                             __as__7WStringFRC7WString(iv3,chunkidx(puVar13,1));
                             __as__7WStringFRC7WString(iv3 + 4,chunkidx(puVar13,2));
                             fn_80124734(auStack_238,FUN_80008ab0(iv3));
-                            *(char *)(iv3 + 10) = fn_8007faf4(D_80365d8c + 0xcc,auStack_238);
+                            *(char *)(iv3 + 10) = Find__7PageSetFPCc(D_80365d8c + 0xcc,auStack_238);
                         } else {
                             fn_80007fb4(auStack_43c,0xffffffff);
                             return 0;

@@ -28,7 +28,7 @@ static inline void restart(E *e) {
     e->x194 = 0;
     FUN_800abb38(e->xe0, e->xe0);
 }
-void fn_800b6bc0(S *s) {
+void LeaveEnded__17Activity_8031C08CFv(S *s) {
     E *e = s->x4;
     switch (e->x1ac) {
     case 0xa9: case 0xa6: case 0xa7:
