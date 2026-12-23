@@ -6,7 +6,7 @@ void Start__17TextLine_800d15d8Fv(void *);
 
 void fn_800bdd98(UserInterface *ui) {
     ui->x1c5c = 1;
-    ui->x1c60 = 0.0f;
+    ui->alpha = 0.0f;
     Start__8MessagesFv(ui->x1ac8);
     Start__17TextLine_800d15d8Fv(ui->x1c34);
 }

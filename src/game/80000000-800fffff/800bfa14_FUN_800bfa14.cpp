@@ -20,48 +20,49 @@ struct TextHandle {
 };
 extern "C" u32 fn_800bffb4(u32 number, f32 size);    /* width of a number on the screen */
 struct Counter { int x0, x4, x8; };
+/* field names: include/match/score_display.h */
 struct Score {
     int x0[5];
-    TextHandle x14, x18;
-    int x1c;
-    f32 x20;
-    int x24;
-    f32 x28;
-    u8 x2c, x2d, x2e;
-    int x30, x34;
-    int target;
-    int x3c;
-    int total, gain;    /* gain is added to total when the next one comes */
-    int x48[6];
-    u8 busy;
-    int x64, x68;
-    int nextTarget;
-    u32 nextShown;
-    u32 shown;
-    int x78;
-    Counter x7c, x88;
-    f32 x94;
-    int x98;
-    TextHandle x9c, xa0, xa4;
+    TextHandle award_text, label_text;
+    int slide;
+    f32 count_size;
+    int old_count_size;
+    f32 gain_offset;
+    u8 state, count_state, may_close;
+    int award, label;
+    int points;
+    int total_shown;
+    int to_add, gain;    /* gain is added to to_add when the next one comes */
+    int frames_left[6];
+    u8 pending;
+    int next_award, next_label;
+    int next_points;
+    u32 next_count;
+    u32 count;
+    int old_count;
+    Counter count_digits, old_count_digits;
+    f32 count_x;
+    int old_count_x;
+    TextHandle points_text, total_text, gain_text;
     Counter xa8, xb4, xc0;
-    void Set(int target, u32 shown);
+    void Set(int points, u32 count);
 };
 void Score::Set(int t, u32 n) {
-    if (busy) {
-        nextTarget = t;
-        nextShown = n;
+    if (pending) {
+        next_points = t;
+        next_count = n;
     } else {
-        nextTarget = t;
-        nextShown = n;
-        target = t;
-        x9c.Release();
-        shown = n;
-        if (shown) {
-            if (shown > 999) shown = 999;
-            x2d = 1;
-            x20 = 3.0f;
-            x94 = fn_800bffb4(shown, 16.5f);
-            x18.Release();
+        next_points = t;
+        next_count = n;
+        points = t;
+        points_text.Release();
+        count = n;
+        if (count) {
+            if (count > 999) count = 999;
+            count_state = 1;
+            count_size = 3.0f;
+            count_x = fn_800bffb4(count, 16.5f);
+            label_text.Release();
         }
     }
 }

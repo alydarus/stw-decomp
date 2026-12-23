@@ -30,7 +30,7 @@
 
    Names follow character_generated.h, health_generated.h, battlestats_generated.h and 800456fc.
    GC 800453f0 sets a cursor at +0x64. The first store at 80045404 puts the matrix at +0x68.
-   GC 80044d30..80044d34 takes max_rage from progress. GC 801ed9c8 copies it to rage and 801eda70..801eda7c caps rage.
+   GC 80044d30..80044d34 takes max_power from progress. GC 801ed9c8 copies it to power and 801eda70..801eda7c caps power.
    GC 800445bc, 80044688 and 800450d4 test the low byte from 800456b0. GC 80044540 compares Init+0x20 unsigned.
    Boolean arguments at 80044584, 80044698 and 80045580. GC 80045474 passes a full word to 801d8fa4, narrowed at
    801d8ffc. GC 800451ec..800451fc forwards the saved pointer to 80045c2c as a read-only snapshot.
@@ -70,15 +70,15 @@ struct Flags8 { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1
 /* Character+0xc0: five entries at D_803500b0, the player's own at D_8034ff18 */
 struct PowerState {
     char p0[0x18];
-    s16 max_rage;
-    s16 rage;
+    s16 max_power;
+    s16 power;
     char p1c[0x18c - 0x1c];
 };
 
 struct PlayerProgress {
     Flags8 f0;
     char p1[0x4c - 1];
-    s16 max_rage;
+    s16 max_power;
 };
 
 struct BattleStats {
@@ -387,7 +387,7 @@ inline void Character::set_order(CharacterOrderState *next, u8 notify)
 void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void *saved)
 {
     V4 at;
-    u8 full_rage;
+    u8 full_power;
 
     spawner = from;
     uid = spawner->uid;
@@ -464,7 +464,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     fn_8009f224(&health);
     fn_80048be4(this, data->x5e);
     f233.f02 = 1;
-    full_rage = 0;
+    full_power = 0;
     f233.f01 = 0;
     f5d0.f80 = 0;
     x5c0 = 0;
@@ -476,44 +476,44 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     switch (char_type) {
     case CT_NEMESIS:
         power = take_power(this);
-        full_rage = 1;
-        power->max_rage = 200;
+        full_power = 1;
+        power->max_power = 200;
         break;
     case CT_BEOWULF:
         power = take_power(this);
-        full_rage = 0;
-        power->max_rage = 100;
+        full_power = 0;
+        power->max_power = 100;
         break;
     case CT_ARES:
         if (this == sda_m62a8->xc8) {
             power = take_power(this);
-            full_rage = 1;
-            power->max_rage = 300;
+            full_power = 1;
+            power->max_power = 300;
         }
         break;
     case CT_CRASSUS:
         power = take_power(this);
-        full_rage = 1;
-        power->max_rage = 100;
+        full_power = 1;
+        power->max_power = 100;
         break;
     case CT_SEJANUS:
         power = take_power(this);
-        power->max_rage = 100;
+        power->max_power = 100;
         break;
     case CT_UNDEAD_SEJANUS:
         power = take_power(this);
-        power->max_rage = 100;
+        power->max_power = 100;
         break;
     case CT_ROMAN_PRIEST:
         power = take_power(this);
-        power->max_rage = 100;
+        power->max_power = 100;
         break;
     case CT_THE_SPARTAN:
         fn_801ed924(&D_8034ff18, this);
         power = &D_8034ff18;
-        power->max_rage = progress->max_rage;
+        power->max_power = progress->max_power;
         f__10T_801ed9a8Fv(power);
-        full_rage = 1;
+        full_power = 1;
         break;
     default:
         power = 0;
@@ -598,7 +598,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     }
     if (power) {
         f__10T_801ed9a8Fv(power);
-        if (!full_rage) fn_801edaa0(power);
+        if (!full_power) fn_801edaa0(power);
     }
     if (saved) FUN_80045c2c(this, saved);
     if (char_type == CT_THE_SPARTAN) {

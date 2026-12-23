@@ -15,7 +15,7 @@ typedef struct { u8 b7:1, b6:1, b5:1, b4:1, b3:1, b2:1, b1:1, b0:1; } BF;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { char p[0x2c]; unsigned int x2c; char q[0xd0 - 0x30]; char xd0[1]; } XB;
-typedef struct { char p[0x18]; short x18, x1a; } XC;
+typedef struct { char p[0x18]; short max_power, power; } XC;
 typedef struct { char p[0x52]; short max_health; } X310;
 typedef struct { char p[0xd0]; char xd0[1]; } XD;
 typedef struct { char p[0xbc]; XD *xbc; } PL;
@@ -135,9 +135,9 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             break;
         case 7: case 8: case 9:
             if (o->char_type == CT_ROMAN_PRIEST) fn_80204340(D_803af484, 0x10, o);
-            if (o->power->x1a < o->power->x18) {
+            if (o->power->power < o->power->max_power) {
                 fn_8015a14c(0x32, &o->x14, 0);
-                if (o == sda_m7708 && o->power->x1a + T(s->x18) >= o->power->x18) fn_80159cc4(0x4c);
+                if (o == sda_m7708 && o->power->power + T(s->x18) >= o->power->max_power) fn_80159cc4(0x4c);
             }
             {
                 fn_801eda30(o->power, T(s->x18));

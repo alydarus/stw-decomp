@@ -7,7 +7,7 @@
    801da398 (returns +0x5c), 801da390 (returns +0x60) and 801d9cf8; 801d3c24 stores those two as target mode and target uid.
    killzone_id / killzone: 801d9d20 looks +0x58 up and registers the owner with that killzone (801d3c24). marker_id: +0x64, the
    entity whose position becomes the post at +0x6c.
-   Character: +0x14 position, +0x24c activity (id at +8), +0x2d8 / +0x2dc animation request, +0x548 combat manager with the
+   Character: +0x14 position, +0x24c activity (id at +8), +0x2d8 / +0x2dc the walk step of 800edea0 (activity it last saw, state), +0x548 combat manager with the
    ranged helper at +0x10c. */
 //CPP
 #include "match/ctx.h"
@@ -15,7 +15,7 @@
 typedef struct { float x, y, z, w; } V4;
 struct Mgr { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *get(); };
 typedef struct { char p0[0x10c]; void *ranged_helper; } CombatManager;
-typedef struct { char p0[0x14]; float x, y, z, w; char p24[0x2d8 - 0x24]; int anim_request; int anim_request_state; char p2e0[0x548 - 0x2e0]; CombatManager *combat_mgr; } Character;
+typedef struct { char p0[0x14]; float x, y, z, w; char p24[0x2d8 - 0x24]; int walk_activity; int walk_state; char p2e0[0x548 - 0x2e0]; CombatManager *combat_mgr; } Character;
 struct Order { char p0[0x20]; Character *owner; char p24[0x54 - 0x24]; };
 struct Listener { int s0; };
 struct Ent_ACT_KILLZONE : Order, Listener { void *killzone_id; int target_mode; int target_uid; void *marker_id; char p68[4]; V4 post; int target; void *killzone; };
@@ -48,7 +48,7 @@ extern "C" void Ent_ACT_KILLZONE_vm73(Ent_ACT_KILLZONE *order) {
     if (order->owner && order->owner->combat_mgr && order->owner->combat_mgr->ranged_helper) fn_8012bebc(order->owner->combat_mgr->ranged_helper, order->target, 0, 0.0f);
     {
         Character *e = order->owner;
-        e->anim_request = 0xd3;
-        e->anim_request_state = 0;
+        e->walk_activity = 0xd3;
+        e->walk_state = 0;
     }
 }

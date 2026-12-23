@@ -20,7 +20,7 @@ struct Activity {
         x1.b3 = 1;
     }
 };
-struct Grip { char p0[0x1a]; short rage; };
+struct Grip { char p0[0x1a]; short power; };
 struct Fighter {
     char p0[0x14];
     Vec4 position;
@@ -134,7 +134,7 @@ void fn_801e66ec(Hunter *h) {
         }
     } else if (IsBusy(h->world->character) && h->x84 >= h->x80) {
         Grip *grip = target->grip;
-        if (grip != 0 && dx * dx + dy * dy + dz * dz < 400.0f && grip->rage > 0 && (target->activity.x0.b1 || target->activity.x0.b2)) {
+        if (grip != 0 && dx * dx + dy * dy + dz * dz < 400.0f && grip->power > 0 && (target->activity.x0.b1 || target->activity.x0.b2)) {
             fn_800226bc(&me->activity, target);
             h->target->activity.Interrupt();
             fn_80022718(&h->target->activity, h->fighter);

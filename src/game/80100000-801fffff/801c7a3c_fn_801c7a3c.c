@@ -1,5 +1,5 @@
 /* fn_801c7a3c @ 801c7a3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
-/* AI-generated. fn_801c7a3c: rage-drain attack tick + turn towards the target, exact without volatile or extern sda2.
+/* AI-generated. fn_801c7a3c: power-drain attack tick + turn towards the target, exact without volatile or extern sda2.
    Evidence: yaw re-read for the compare after cur was used = const get_yaw() in set_yaw (const lever on a loaded pointer; plain read = 241 words).
    Evidence: play_at() = the anim start inline of exact 80259e2c (FUN_800abb38) with the start time as argument (k * start_frame computed before the playing test).
    Evidence: fn_802d1ea0 operands load actor before target = locals assigned in that order; d = ang - cur then wrap(d) fixes the clamp colours (wrap(ang - cur) = 8 REG). */
@@ -12,7 +12,7 @@
 typedef struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Bits;
 typedef struct AnimInfo { char p0[0x32]; u8 start_frame; u8 end_frame; } AnimInfo;
 typedef struct Position { f32 x, y, z, w; } Position;
-typedef struct PowerState { char p0[0x1a]; s16 rage; } PowerState;
+typedef struct PowerState { char p0[0x1a]; s16 power; } PowerState;
 typedef struct Stats { char p0[0x10]; f32 turn_rate; } Stats;
 typedef struct Target { char p0[6]; u16 uid; char p8[0x14 - 8]; f32 x, y, z; } Target;
 typedef struct Actor {
@@ -110,7 +110,7 @@ void fn_801c7a3c(Task *o)
         if (a->time >= k * info->end_frame) {
             int n;
             play_at(a, 0x7e, k * info->start_frame);
-            n = o->actor->power->rage;
+            n = o->actor->power->power;
             if (n > 0) {
                 if (o->actor->char_type == 0) fn_80040524(o->actor);
                 n -= D_803c2e54.drain;

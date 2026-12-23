@@ -2,12 +2,12 @@
 //CPP
 #include "match/ctx.h"
 
-// Starts the display with new values, or queues them (pending, x64..x70) when one is already shown.
-// Names are descriptive guesses; x.. names are offsets.
+// Starts the display with new values, or queues them (pending, next_award .. next_count) when one is already shown.
+// Field names: include/match/score_display.h. may_close is 0 for a combo, which 800bf9a8 closes.
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Vertex { char p[0xc]; u32 tex; };
+struct Vertex { char p[0xc]; u32 size; };
 // 16 vertices per chunk, starting at entry 'first' of its array
 struct Chunk {
     Vertex *data;
@@ -27,34 +27,34 @@ struct Sprite {
     Vertex *Get() { return At(index); }
 };
 struct Display {
-    Sprite x0;
-    Sprite x8;
+    Sprite panel;
+    Sprite sweep;
     char p10[4];
-    int x14;
-    int x18;
-    float x1c, x20;
+    int award_text;
+    int label_text;
+    float slide, count_size;
     char p24[4];
-    float x28;
-    u8 active;
-    u8 x2d, x2e;
+    float gain_offset;
+    u8 state;
+    u8 count_state, may_close;
     char p2f;
-    u32 x30;
-    int x34, x38;
+    u32 award;
+    int label, points;
     char p3c[4];
-    int x40, x44, x48;
+    int to_add, gain, frames_left;
     char p4c[4];
-    int x50, x54, x58, x5c;
+    int width, height, sweep_width, sweep_height;
     u8 pending;
     char p61[3];
-    u32 x64;
-    int x68, x6c;
-    u32 x70;
-    u32 x74;
+    u32 next_award;
+    int next_label, next_points;
+    u32 next_count;
+    u32 count;
     char p78[4];
-    char x7c[0x94 - 0x7c];
-    float x94;
+    char count_digits[0x94 - 0x7c];
+    float count_x;
     char p98[4];
-    int x9c;
+    int points_text;
 };
 extern "C" {
 extern char D_80361bf8[];
@@ -64,7 +64,7 @@ int fn_80076740(char *, int, int);
 void fn_800c0044(char *);
 void FUN_800bf6c4(Display *, float, float);
 u32 fn_800bffb4(u32, float);
-void fn_800bf40c(Display *o, int, int a, int, u32 b, u32 c, int d, u8 f);
+void fn_800bf40c(Display *o, int, int points, int, u32 award, u32 count, int label, u8 may_close);
 }
 static inline void Release(int *handle) {
     if (*handle != -1) {
@@ -73,59 +73,59 @@ static inline void Release(int *handle) {
     }
 }
 
-void fn_800bf40c(Display *o, int, int a, int, u32 b, u32 c, int d, u8 f) {
-    if (o->active) {
-        if (b != o->x30 && a > o->x38) {
-            if (!o->x2e) {
-                o->pending = 1;
+void fn_800bf40c(Display *display, int, int points, int, u32 award, u32 count, int label, u8 may_close) {
+    if (display->state) {
+        if (award != display->award && points > display->points) {
+            if (!display->may_close) {
+                display->pending = 1;
             } else {
-                if (o->x44) o->x40 += o->x44;
-                o->x44 = o->x38;
-                o->x28 = 1.0f;
+                if (display->gain) display->to_add += display->gain;
+                display->gain = display->points;
+                display->gain_offset = 1.0f;
             }
         } else {
-            if (f) {
-                if (o->x44) o->x40 += o->x44;
-                o->x44 = a;
-                o->x28 = 1.0f;
+            if (may_close) {
+                if (display->gain) display->to_add += display->gain;
+                display->gain = points;
+                display->gain_offset = 1.0f;
             } else {
-                o->pending = 1;
-                o->x64 = b;
-                o->x68 = d;
-                o->x70 = c;
-                o->x6c = a;
+                display->pending = 1;
+                display->next_award = award;
+                display->next_label = label;
+                display->next_count = count;
+                display->next_points = points;
             }
             return;
         }
     }
-    if (!f) {
-        o->x64 = b;
-        o->x68 = d;
-        o->x70 = c;
-        o->x6c = a;
+    if (!may_close) {
+        display->next_award = award;
+        display->next_label = label;
+        display->next_count = count;
+        display->next_points = points;
     }
-    o->x0.Get()->tex = (o->x50 << 16) | o->x54;
-    o->x8.Get()->tex = (o->x58 << 16) | o->x5c;
-    o->x30 = b;
-    o->x38 = a;
-    o->x74 = c;
-    o->x2e = f;
-    o->active = 1;
-    o->x1c = -195.0f;
-    FUN_800bf6c4(o, o->x1c, 0.0f);
-    fn_800c0044(o->x7c);
-    Release(&o->x14);
-    Release(&o->x18);
-    Release(&o->x9c);
-    if (o->x74) {
-        if (o->x74 > 999) o->x74 = 999;
-        o->x34 = fn_80076740(D_80361bf8, d, 0);
-        o->x2d = 1;
-        o->x20 = 3.0f;
-        o->x48 = (sda_m7ffc * 7) >> 2;
-        o->x94 = fn_800bffb4(o->x74, 16.5f);
+    display->panel.Get()->size = (display->width << 16) | display->height;
+    display->sweep.Get()->size = (display->sweep_width << 16) | display->sweep_height;
+    display->award = award;
+    display->points = points;
+    display->count = count;
+    display->may_close = may_close;
+    display->state = 1;
+    display->slide = -195.0f;
+    FUN_800bf6c4(display, display->slide, 0.0f);
+    fn_800c0044(display->count_digits);
+    Release(&display->award_text);
+    Release(&display->label_text);
+    Release(&display->points_text);
+    if (display->count) {
+        if (display->count > 999) display->count = 999;
+        display->label = fn_80076740(D_80361bf8, label, 0);
+        display->count_state = 1;
+        display->count_size = 3.0f;
+        display->frames_left = (sda_m7ffc * 7) >> 2;
+        display->count_x = fn_800bffb4(display->count, 16.5f);
     } else {
-        o->x2d = 0;
-        o->x48 = sda_m7ffc * 2;
+        display->count_state = 0;
+        display->frames_left = sda_m7ffc * 2;
     }
 }

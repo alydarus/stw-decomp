@@ -29,7 +29,7 @@ struct H {
         return false;
     }
 };
-struct TT { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x24c - 0x54]; char activity[0x2d8 - 0x24c]; int a, b; };
+struct TT { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x24c - 0x54]; char activity[0x2d8 - 0x24c]; int walk_activity, walk_state; };
 extern "C" void *fn_8015e8dc(TT *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
@@ -100,7 +100,7 @@ static inline void tail(O2 *o, float a, float z, float w) {
         o->target_z = sz;
         o->target_w = w;
     }
-    { TT *t = o->owner; t->a = 0xd3; t->b = 0; }
+    { TT *t = o->owner; t->walk_activity = 0xd3; t->walk_state = 0; }
 }
 extern "C" void fn_80031f08(O2 *o) {
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the saved f31 to o->x68 in tail() (fix for PC port) */

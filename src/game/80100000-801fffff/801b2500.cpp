@@ -139,7 +139,7 @@ struct V4 {
     V4(float X, float Y, float Z) { x = X; y = Y; z = Z; }
     V4 operator+(const V4 &b) const { return V4(x + b.x, y + b.y, z + b.z); }
 };
-struct GX { char p0[0x1a]; s16 rage; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
+struct GX { char p0[0x1a]; s16 power; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
 typedef struct { V4 pos; char p10[8]; s16 x18; char p1a[2]; u32 x1c; } Out;
 typedef struct { char p0[0x10]; u8 x10; char p11[0x20 - 0x11]; } Ent;
 typedef struct { Ent *p; u32 n; } Arr;
@@ -294,7 +294,7 @@ extern "C" void fn_801b2500(O *o, int w) {
         P44 *pp = o->owner->g();
         t = V4(o->prev_x - o->x, o->prev_y - o->y, o->prev_z - o->z);
         g = pp->power;
-        if (g->rage >= 100) {
+        if (g->power >= 100) {
             fn_801ee68c(g->swarm, &o->prev_x, g->owner, &t);
             fn_801edaac(g, 100);
         }

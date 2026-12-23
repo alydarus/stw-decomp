@@ -4,7 +4,7 @@
 /* Character fields used by the AI files that keep a local struct, with the code the names rest on (others: character_generated.h,
  * health_generated.h, battlestats_generated.h; Health starts at +0x310):
  * +0xbc progress, its +0x10 invisible_time (timers[2] of 80055720, 30 s set by Character_Invisible 80055c1c); +0x1a / +0x18 of power:
- *   rage / max_rage (801eda98); +0xa8 radius (8013e23c); +0x1e8 wall_normal (point of contact handed over by 80042f34, flags235.b2)
+ *   power / max_power (801eda98); +0xa8 radius (8013e23c); +0x1e8 wall_normal (point of contact handed over by 80042f34, flags235.b2)
  * +0x224 ground_y (800431b0, 8009a1b8: height used for the y of a target); +0x24c / +0x24d flags24c / flags24d and +0x254 activity_id:
  *   the activity slot, its flags and its id (AIActivity below)
  * +0x320 dist_sq: to its own target (80129ac0); +0x328 impact_eta: time to the latest announced blow (8012a564)
@@ -127,7 +127,8 @@ typedef struct AIChar {
     u8 x240[0x24c - 0x240];
     AIActivity activity;                /* 0x24c */
     u8 x2cc[0x2d8 - 0x2cc];
-    u8 walker[0xc];                     /* 0x2d8 WalkTo object (800ed4c0), its state at +4 */
+    u8 walker[0xc];                     /* 0x2d8 WalkTo object (800ed4c0, 800edea0, 800ed910): walk_activity = the activity id
+                                           it last saw (0xd3 none), walk_state at +4; 801d9bc8 passes it to 800edea0 */
     u8 x2e4[0x30c - 0x2e4];
     AIBits state30c;                    /* 0x30c b2 (0x20) impact ... */
     u8 x30d[3];

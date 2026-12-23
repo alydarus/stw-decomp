@@ -18,7 +18,7 @@ struct V4 { float x, y, z, w; };
 struct MI { char p0[4]; int x4; char p8[0x624 - 8]; u8 b[16]; };
 struct M44 { float m[4][4]; };
 struct P310 { char p0[0x52]; short x52; };
-struct C0 { char p0[0x1a]; short x1a; };
+struct C0 { char p0[0x1a]; short power; };
 struct E {
     char p0[0x14]; float x, y, z; char p20[0xc0 - 0x20]; C0 *power; char pc4[0x188 - 0xc4]; MI *skeleton; M44 *bone_matrices;
     char p190[0x24c - 0x190]; char x24c[0x30c - 0x24c]; F8 state30c; char p30d[3]; P310 *x310; char p314[0x31a - 0x314]; short hp;
@@ -297,7 +297,7 @@ extern "C" void fn_8013ad08(O *o) {
             o->x88 += o->x28->x118;
             c = o->x2c->power;
             if (c) {
-                fn_801edaac(c, c->x1a);
+                fn_801edaac(c, c->power);
             }
             e = o->x2c;
             if (e->state30c.a0) {

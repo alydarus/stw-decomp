@@ -33,7 +33,7 @@ struct Pickup : Class_v80316cf0 {
     char p2c[0x50 - 0x2c];
     u32 age;
 };
-struct Wave { char p0[0x18]; s16 max_rage, rage; };
+struct Wave { char p0[0x18]; s16 max_power, power; };
 struct Leader { char p0[0x14]; V pos; char p24[0xc0 - 0x24]; Wave *wave; };
 struct Aim {
     char p0[0x2c];
@@ -61,7 +61,7 @@ Pickup *fn_801e441c(Aim *a)
     u32 it;
     Pickup *found = 0;
     u32 min_age;
-    if (w->rage == w->max_rage) {
+    if (w->power == w->max_power) {
         min_age = (u32)(0.75f * sda_m8000);
     } else {
         min_age = (u32)(0.1f * sda_m8000);

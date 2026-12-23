@@ -73,7 +73,7 @@ inline u8 Voice::plays(Sound *e, u32 h) {
     }
     return r;
 }
-struct GX { char p0[0x1a]; s16 rage; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
+struct GX { char p0[0x1a]; s16 power; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
 struct Anim { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
 struct Unit {
     char p0[0x14]; f32 pos_x; char p18[4]; f32 pos_z; char p20[0xc0 - 0x20]; GX *power; char pc4[0x188 - 0xc4];
@@ -837,7 +837,7 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
         Unit *pp = o->owner->g();
         t = V4(o->prev.x - o->pos.x, o->prev.y - o->pos.y, o->prev.z - o->pos.z);
         g = pp->power;
-        if (g->rage >= 100) {
+        if (g->power >= 100) {
             fn_801ee68c(g->swarm, &o->prev, g->owner, &t);
             fn_801edaac(g, 100);
         }

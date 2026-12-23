@@ -1,6 +1,7 @@
 /* 800db568 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800db568 */
 //CPP
 #include "match/ctx.h"
+#include "include/text_ids.h"
 
 
 typedef unsigned char u8;
@@ -8,71 +9,95 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct Pad { BF x0; char p1[11]; } Pad;
-extern Pad D_80385970[4];
-extern Pad D_80385940[4];
-typedef struct { f32 x, y, z; } V3;
+/* the buttons of a pad (PADStatus.button, as in 800e80e8) */
+typedef struct PadStatus {
+    u8 x0 : 3, start : 1, y : 1, x : 1, b : 1, a : 1;
+    char p1[11];
+} PadStatus;
+extern PadStatus D_80385970[4];    /* the pads now */
+extern PadStatus D_80385940[4];    /* the pads last frame */
 typedef struct { f32 x, y, z, w; } V4;
-typedef union { struct { int a, b; } s; u32 w[2]; } S2;
-typedef union { u32 v; struct { u8 r, g, b, a; } c; } C4;
-typedef struct { int *x0; int x4; } PC;
-typedef struct { char p[0x20]; PC *x20; u8 x24; char p25[0x98 - 0x25]; PC *x98; char p9c[0xc8 - 0x9c]; int xc8; } GL;
-typedef struct { char p[0xd0]; int xd0; char pd4[0x100 - 0xd4]; int x100; int x104; } PS;
-typedef struct { char p[0xbc]; PS *xbc; char pc0[0x233 - 0xc0]; BF x233; } PL;
-struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void f14(V4 *, int); };
-typedef struct { char p[0x78]; char *x78; int x7c; char *x80; int x84; int x88; int x8c; int x90; int x94; int x98; int x9c; int xa0; char pa4[4]; Obj *xa8; u8 xac; u8 xad; } O;
-typedef struct { char p[0x113c]; u8 x113c; char p113d[3]; int x1140; } MS;
-typedef struct { char p[0xc]; void *xc; } TX;
-typedef struct { char p[0x3ee0]; C4 x3ee0; } FE;
-typedef struct { char p[0x18]; u8 x18; } SV;
-typedef struct { char p[0x1c]; int x1c; } SC;
-typedef struct { char p[0x109]; u8 x109; } OPT;
-typedef struct { char p[0x10]; f32 x10; } TM;
-typedef struct { char p[0x18]; u32 x18; } LV;
+typedef union { struct { int w, h; } s; u32 word[2]; } TextBox;
+typedef union { u32 rgba; struct { u8 r, g, b, a; } c; } Colour;
+typedef struct { int *first; int count; } PadList;
+typedef struct { char p[0x20]; PadList *game_pads; u8 x24; char p25[0x98 - 0x25]; PadList *menu_pads; char p9c[0xc8 - 0x9c]; int xc8; } Game;
+typedef struct { u32 kills; char p4[0x30 - 4]; int total; int pending; } Score;    /* 80057fbc */
+typedef struct { char p[0xd0]; Score score; } PlayerProgress;
+typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Bits;
+typedef struct { char p[0xbc]; PlayerProgress *progress; char pc0[0x233 - 0xc0]; Bits flags233; } Player;
+struct Effect { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Play(V4 *, int); };
+/* state: 0 playing, 1 won, 2 failed, 3 killed, 4 back to the front end, 5 on to next_level, 6 starting again (800dc2c8).
+   The texts are the sprites 80077eb8 gives, -1: none; 800daf24 gives them back. */
+typedef struct GameState {
+    char p[0x78];
+    char *next_level;
+    int state;
+    char *message;    /* the text below the title when won or failed */
+    int scene;
+    int title_text;
+    int message_text;
+    int button_text;
+    int kills_text;
+    int time_text;
+    int score_text;
+    int secrets_text;
+    char pa4[4];
+    Effect *killed_effect;    /* "GENERIC_PLAYER_KILLED" (800dae90) */
+    u8 killed_effect_played;
+    u8 xad;
+} GameState;
+typedef struct { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; } SlowDown;    /* 800e18a4 */
+typedef struct { char p[0x112c]; SlowDown slow_down; } Mission;
+typedef struct { char p[0xc]; void *font; } Texts;
+typedef struct { char p[0x3ee0]; Colour text_colour; } EntityManager;
+typedef struct { char p[0x18]; u8 last_level; } GameOptions;
+typedef struct { char p[0x1c]; int checkpoint; } SaveGame;    /* 999: none (800d5fc0) */
+typedef struct { char p[0x109]; u8 x109; } DebugMenu;
+typedef struct { char p[0x10]; f32 real; } Clock;             /* seconds since the last frame */
+typedef struct { char p[0x18]; u32 number; } Checkpoint;
 extern "C" {
-extern s8 sda_m70e4;
-extern f32 sda_m70e8;
-extern PL *sda_m7708;
-extern u32 sda_m7508;
+extern s8 sda_m70e4;       /* sda_m70e8 is set */
+extern f32 sda_m70e8;      /* seconds without a button; the game stops itself after 120 */
+extern Player *sda_m7708;
+extern u32 sda_m7508;      /* number of the level */
 extern void *sda_m7504;
 extern u8 sda_m7068[2];
 extern u16 sda_m7ff4;
-extern u32 sda_m74e0;
-extern int sda_m7010;
-extern u8 sda_m70e3;
-extern LV *sda_m6030;
-extern u8 sda_m6ffc;
+extern u32 sda_m74e0;      /* the front end, 0: none */
+extern int sda_m7010;      /* 3: arena */
+extern u8 sda_m70e3;       /* the score went into the arena's high score table (800f1cf8) */
+extern Checkpoint *sda_m6030;    /* the last one reached */
+extern u8 sda_m6ffc;       /* secrets of the level; m6ffb: found, m7004: kills, m7000: time */
 extern int sda_m7004;
 extern u8 sda_m6ffb;
 extern f32 sda_m7000;
-extern const S2 sda2_m66e8;
-extern const C4 sda2_m66e0;
-extern GL D_80365d8c;
-extern MS D_8038d9e0;
-extern TX D_80361bf8;
-extern FE D_8035b330;
-extern SV D_803a7ed0;
-extern SC D_803a7b14;
-extern OPT D_803a64dc;
-extern TM D_80360434;
+extern const TextBox sda2_m66e8;
+extern const Colour sda2_m66e0;
+extern Game D_80365d8c;
+extern Mission D_8038d9e0;
+extern Texts D_80361bf8;
+extern EntityManager D_8035b330;
+extern GameOptions D_803a7ed0;
+extern SaveGame D_803a7b14;
+extern DebugMenu D_803a64dc;
+extern Clock D_80360434;
 extern u32 D_804575a0[];
 void fn_800dfb2c(void);
-void fn_800df364(MS *);
-void fn_800dfc08(MS *);
+void fn_800df364(Mission *);
+void fn_800dfc08(Mission *);
 void Stop__7DisplayFv(void *);
-void fn_80043c9c(PL *, int);
+void fn_80043c9c(Player *, int);
 void fn_8015ab28(void);
-char *fn_80076740(TX *, int, int);
+char *fn_80076740(Texts *, int, int);
 void sprintf(char *, const char *, ...);
-int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
+int FUN_80077eb8(void *, char *, V4 *, TextBox *, Colour *, int, int, f32, f32);
 u8 fn_800f1cf8(int);
 u8 fn_800dc514(u8 *, u8 *);
 void fn_80159668(int, f32);
-void fn_8006b310(FE *, char *);
-f32 fn_800589e4(int *);
-u8 fn_800570e8(PS *);
-void fn_800dc2c8(O *, int);
+void fn_8006b310(EntityManager *, char *);
+f32 fn_800589e4(Score *);
+u8 fn_800570e8(PlayerProgress *);
+void fn_800dc2c8(GameState *, int);
 void Pause__10DebugPauseFv(u8 *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9060
@@ -102,126 +127,125 @@ static const char *earlierText[14] = {
     "GENERIC_PLAYER_KILLED",
     "%d/%d",
 };
-extern "C" void fn_800db568(O *o) {
-    char b1[100];
-    char b2[100];
-    char b3[100];
+extern "C" void fn_800db568(GameState *game) {
+    char title[100];
+    char button[100];
+    char line[100];
     V4 pos;
     V4 v;
-    S2 sz;
-    C4 col;
-    u8 act;
+    TextBox box;
+    Colour colour;
+    u8 over;
     if (!sda_m70e4) {
         sda_m70e8 = 0.0f;
         sda_m70e4 = 1;
     }
-    if (sda_m7708->x233.b1 && o->x7c == 0) o->x7c = 3;
-    act = 0;
-    if (o->x7c != 0 && o->x7c != 6) act = 1;
-    if (act) {
-        GL *g;
-        u8 *f;
+    if (sda_m7708->flags233.b1 && game->state == 0) game->state = 3;
+    over = 0;
+    if (game->state != 0 && game->state != 6) over = 1;
+    if (over) {
+        Game *g;
         D_80365d8c.xc8 = 1;
         if (sda_m7508 != 0x1f) {
-            if (D_8038d9e0.x113c == 0) {
-                PC *p;
+            if (D_8038d9e0.slow_down.active == 0) {
+                PadList *pads;
                 fn_800dfb2c();
                 fn_800df364(&D_8038d9e0);
                 fn_800dfc08(&D_8038d9e0);
                 Stop__7DisplayFv(sda_m7504);
                 fn_80043c9c(sda_m7708, 1);
-                p = D_80365d8c.x20;
-                if (p->x4 > -1) p->x4--;
-                if (o->x7c == 3) {
+                pads = D_80365d8c.game_pads;
+                if (pads->count > -1) pads->count--;
+                if (game->state == 3) {
                     fn_8015ab28();
-                    if (o->xa8 && !o->xac) {
+                    if (game->killed_effect && !game->killed_effect_played) {
                         v.x = 0.0f;
                         v.y = 0.0f;
                         v.z = 0.0f;
-                        o->xa8->f14(&v, 0);
-                        o->xac = 1;
+                        game->killed_effect->Play(&v, 0);
+                        game->killed_effect_played = 1;
                     }
                 }
             }
-            if (D_8038d9e0.x1140 == 0) return;
+            if (D_8038d9e0.slow_down.done == 0) return;
         } else {
-            PC *p = D_80365d8c.x20;
-            if (p->x4 >= 0 && p->x4 > -1) p->x4--;
+            PadList *pads = D_80365d8c.game_pads;
+            if (pads->count >= 0 && pads->count > -1) pads->count--;
         }
         sda_m7068[1] = 1;
         g = &D_80365d8c;
-        if (o->xad == 0 && o->x88 == -1) {
-            FE *fe;
+        if (game->xad == 0 && game->title_text == -1) {
+            EntityManager *entities;
             if (sda_m7508 == 0x1f) {
-                PC *p;
+                PadList *pads;
                 Stop__7DisplayFv(sda_m7504);
                 fn_80043c9c(sda_m7708, 1);
-                p = g->x20;
-                if (p->x4 > -1) p->x4--;
+                pads = g->game_pads;
+                if (pads->count > -1) pads->count--;
             }
-            sz = sda2_m66e8;
-            fe = &D_8035b330;
-            sz.s.a = sda_m7ff4 - 0x20;
-            col = fe->x3ee0;
+            box = sda2_m66e8;
+            entities = &D_8035b330;
+            box.s.w = sda_m7ff4 - 0x20;
+            colour = entities->text_colour;
             pos.x = 16.0f;
             pos.y = 89.0f;
             pos.z = 0.0f;
-            switch (o->x7c) {
+            switch (game->state) {
             case 1:
                 fn_8015ab28();
                 if (sda_m74e0) {
-                    sprintf(b1, fn_80076740(&D_80361bf8, 0xc, 0));
-                    o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                    sprintf(title, fn_80076740(&D_80361bf8, MISSION_SUCCESS, 0));
+                    game->title_text = FUN_80077eb8(D_80361bf8.font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
                     if (sda_m7010 == 3) {
-                        PS *ps = sda_m7708->xbc;
-                        u8 c = fn_800f1cf8(ps->x100 + ps->x104);
-                        sda_m70e3 = c;
-                        if (c) sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
-                        else sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                        PlayerProgress *progress = sda_m7708->progress;
+                        u8 high_score = fn_800f1cf8(progress->score.total + progress->score.pending);
+                        sda_m70e3 = high_score;
+                        if (high_score) sprintf(button, fn_80076740(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
+                        else sprintf(button, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                     } else {
-                        u8 tmp;
-                        u8 *sv = &D_803a7ed0.x18;
-                        tmp = sda_m7508;
-                        *sv = fn_800dc514(&tmp, sv);
-                        sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
+                        u8 level;
+                        u8 *last = &D_803a7ed0.last_level;
+                        level = sda_m7508;
+                        *last = fn_800dc514(&level, last);
+                        sprintf(button, fn_80076740(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
                     }
-                    D_803a7b14.x1c = 999;
+                    D_803a7b14.checkpoint = 999;
                 } else {
-                    sprintf(b1, "To be continued...");
-                    o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
-                    sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    sprintf(title, "To be continued...");
+                    game->title_text = FUN_80077eb8(D_80361bf8.font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
+                    sprintf(button, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 }
                 pos.y = 179.0f;
-                o->x8c = FUN_80077eb8(D_80361bf8.xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                game->message_text = FUN_80077eb8(D_80361bf8.font, game->message, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
                 pos.y = 268.0f;
                 break;
             case 2: {
-                TX *tx;
+                Texts *texts;
                 fn_8015ab28();
-                sprintf(b1, fn_80076740(&D_80361bf8, 0xd, 0));
-                tx = &D_80361bf8;
-                o->x88 = FUN_80077eb8(tx->xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
-                sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                sprintf(title, fn_80076740(&D_80361bf8, MISSION_FAILED, 0));
+                texts = &D_80361bf8;
+                game->title_text = FUN_80077eb8(texts->font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
+                sprintf(button, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 pos.y = 179.0f;
-                o->x8c = FUN_80077eb8(tx->xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                game->message_text = FUN_80077eb8(texts->font, game->message, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
                 pos.y = 268.0f;
                 fn_80043c9c(sda_m7708, 1);
                 break;
             }
             case 3:
-                if (sda_m7508 != 0xe || sda_m6030 == 0 || sda_m6030->x18 < 0x50)
-                    sprintf(b1, fn_80076740(&D_80361bf8, 9, 0));
+                if (sda_m7508 != 0xe || sda_m6030 == 0 || sda_m6030->number < 0x50)
+                    sprintf(title, fn_80076740(&D_80361bf8, PLAYER_KILLED, 0));
                 else
-                    sprintf(b1, fn_80076740(&D_80361bf8, 0xa, 0));
-                o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
+                    sprintf(title, fn_80076740(&D_80361bf8, PLAYER_KILLED_ARES, 0));
+                game->title_text = FUN_80077eb8(D_80361bf8.font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
                 if (sda_m7010 == 3) {
-                    PS *ps = sda_m7708->xbc;
-                    u8 c = fn_800f1cf8(ps->x100 + ps->x104);
-                    sda_m70e3 = c;
-                    if (c) sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
-                    else sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    PlayerProgress *progress = sda_m7708->progress;
+                    u8 high_score = fn_800f1cf8(progress->score.total + progress->score.pending);
+                    sda_m70e3 = high_score;
+                    if (high_score) sprintf(button, fn_80076740(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
+                    else sprintf(button, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 } else {
-                    sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    sprintf(button, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 }
                 pos.y = 224.0f;
                 break;
@@ -232,25 +256,25 @@ extern "C" void fn_800db568(O *o) {
                 fn_8006b310(&D_8035b330, "fe_main");
                 return;
             case 5:
-                D_803a7b14.x1c = 999;
-                fn_8006b310(fe, o->x78);
+                D_803a7b14.checkpoint = 999;
+                fn_8006b310(entities, game->next_level);
                 return;
             }
             if (sda_m7010 == 3 || D_803a64dc.x109) {
-                PS *ps;
+                PlayerProgress *progress;
                 if (sda_m6ffc) pos.y -= 40.0f;
                 else pos.y -= 30.0f;
-                ps = sda_m7708->xbc;
-                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5f, 0), ps->x100 + ps->x104);
+                progress = sda_m7708->progress;
+                sprintf(line, "%s: %d", fn_80076740(&D_80361bf8, OPTION_SCORE, 0), progress->score.total + progress->score.pending);
                 if (sda_m70e3) {
-                    C4 c2;
-                    C4 t;
-                    c2 = sda2_m66e0;
-                    t = fe->x3ee0;
-                    c2.c.a = t.c.a;
-                    o->x9c = FUN_80077eb8(D_80361bf8.xc, b3, &pos, &sz, &c2, 0, 2, 16.0f, 0.0f);
+                    Colour high;
+                    Colour normal;
+                    high = sda2_m66e0;
+                    normal = entities->text_colour;
+                    high.c.a = normal.c.a;
+                    game->score_text = FUN_80077eb8(D_80361bf8.font, line, &pos, &box, &high, 0, 2, 16.0f, 0.0f);
                 } else {
-                    o->x9c = FUN_80077eb8(D_80361bf8.xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                    game->score_text = FUN_80077eb8(D_80361bf8.font, line, &pos, &box, &colour, 0, 2, 16.0f, 0.0f);
                 }
                 pos.y += 20.0f;
             } else if (sda_m6ffc) {
@@ -259,85 +283,85 @@ extern "C" void fn_800db568(O *o) {
                 pos.y -= 20.0f;
             }
             {
-                TX *tx;
-                int n = sda_m7708->xbc->xd0;
-                f32 t;
-                u32 m, s;
-                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5e, 0), n);
-                tx = &D_80361bf8;
-                o->x94 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
-                t = fn_800589e4(&sda_m7708->xbc->xd0);
-                m = (u32)(t / 60.0f);
-                s = (u32)(t - (f32)(m * 60));
-                if (m > 99) m = 99;
+                Texts *texts;
+                int kills = sda_m7708->progress->score.kills;
+                f32 time;
+                u32 minutes, seconds;
+                sprintf(line, "%s: %d", fn_80076740(&D_80361bf8, OPTION_KILLS, 0), kills);
+                texts = &D_80361bf8;
+                game->kills_text = FUN_80077eb8(texts->font, line, &pos, &box, &colour, 0, 2, 16.0f, 0.0f);
+                time = fn_800589e4(&sda_m7708->progress->score);
+                minutes = (u32)(time / 60.0f);
+                seconds = (u32)(time - (f32)(minutes * 60));
+                if (minutes > 99) minutes = 99;
                 pos.y += 20.0f;
-                sprintf(b3, "%s: %.2d:%.2d", fn_80076740(&D_80361bf8, 0x60, 0), m, s);
-                o->x98 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                sprintf(line, "%s: %.2d:%.2d", fn_80076740(&D_80361bf8, OPTION_TIME, 0), minutes, seconds);
+                game->time_text = FUN_80077eb8(texts->font, line, &pos, &box, &colour, 0, 2, 16.0f, 0.0f);
                 if (sda_m6ffc) {
-                    u8 k;
+                    u8 found;
                     pos.y += 20.0f;
-                    k = fn_800570e8(sda_m7708->xbc);
-                    sprintf(b3, "%s: %d/%d", fn_80076740(&D_80361bf8, 0x61, 0), k, sda_m6ffc);
-                    o->xa0 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                    found = fn_800570e8(sda_m7708->progress);
+                    sprintf(line, "%s: %d/%d", fn_80076740(&D_80361bf8, OPTION_SECRETS, 0), found, sda_m6ffc);
+                    game->secrets_text = FUN_80077eb8(texts->font, line, &pos, &box, &colour, 0, 2, 16.0f, 0.0f);
                 }
                 pos.x = 16.0f;
                 pos.y = 358.0f;
                 pos.z = 0.0f;
-                o->x90 = FUN_80077eb8(tx->xc, b2, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
+                game->button_text = FUN_80077eb8(texts->font, button, &pos, &box, &colour, 0, 2, 16.0f, 0.0f);
             }
-            g->x98->x4++;
+            g->menu_pads->count++;
             sda_m7068[1] = 1;
-            { PL *p = sda_m7708; PS *q = p->xbc; sda_m7004 = q->xd0; q = p->xbc;
-            sda_m6ffb = fn_800570e8(q); }
-            sda_m7000 = fn_800589e4(&sda_m7708->xbc->xd0);
+            { Player *player = sda_m7708; PlayerProgress *progress = player->progress; sda_m7004 = progress->score.kills; progress = player->progress;
+            sda_m6ffb = fn_800570e8(progress); }
+            sda_m7000 = fn_800589e4(&sda_m7708->progress->score);
         }
         {
-            u8 r = 0;
-            PC *q = g->x98;
-            int i = *q->x0;
-            if (D_80385970[i].x0.b3 && !D_80385940[i].x0.b3) r = 1;
-            if (!r) return;
-            if (q->x4 > -1) q->x4--;
+            u8 pressed = 0;
+            PadList *pads = g->menu_pads;
+            int pad = *pads->first;
+            if (D_80385970[pad].start && !D_80385940[pad].start) pressed = 1;
+            if (!pressed) return;
+            if (pads->count > -1) pads->count--;
             if (sda_m74e0) {
                 if (sda_m7010 == 3) {
                     if (sda_m70e3) {
                         fn_8006b310(&D_8035b330, "fe_main");
                         return;
                     }
-                    fn_800dc2c8(o, 1);
+                    fn_800dc2c8(game, 1);
                     return;
                 }
-                if (o->x7c == 1) {
+                if (game->state == 1) {
                     fn_8006b310(&D_8035b330, "fe_main");
                     return;
                 }
-                fn_800dc2c8(o, 0);
+                fn_800dc2c8(game, 0);
                 return;
             }
-            fn_800dc2c8(o, 0);
+            fn_800dc2c8(game, 0);
             return;
         }
     }
     if (D_804575a0[0] == 0) {
-        u8 *f = sda_m7068;
-        u8 b = 0;
-        if (f[1] || sda_m7068[0]) b = 1;
-        if (!b) {
-            PC *p = D_80365d8c.x20;
-            u8 h;
-            if (p->x4 >= 0) {
-                int i = *p->x0;
-                h = 0;
-                if ((!D_80385940[i].x0.b7 && D_80385970[i].x0.b7) || (!D_80385940[i].x0.b6 && D_80385970[i].x0.b6) ||
-                    (!D_80385940[i].x0.b5 && D_80385970[i].x0.b5) || (!D_80385940[i].x0.b4 && D_80385970[i].x0.b4))
-                    h = 1;
+        u8 *pause = sda_m7068;
+        u8 paused = 0;
+        if (pause[1] || sda_m7068[0]) paused = 1;
+        if (!paused) {
+            PadList *pads = D_80365d8c.game_pads;
+            u8 any;
+            if (pads->count >= 0) {
+                int pad = *pads->first;
+                any = 0;
+                if ((!D_80385940[pad].a && D_80385970[pad].a) || (!D_80385940[pad].b && D_80385970[pad].b) ||
+                    (!D_80385940[pad].x && D_80385970[pad].x) || (!D_80385940[pad].y && D_80385970[pad].y))
+                    any = 1;
             } else {
-                h = 0;
+                any = 0;
             }
-            if (h || D_80365d8c.x24) {
+            if (any || D_80365d8c.x24) {
                 sda_m70e8 = 0.0f;
             } else {
-                sda_m70e8 += D_80360434.x10;
+                sda_m70e8 += D_80360434.real;
                 if (sda_m70e8 > 120.0f) {
                     sda_m70e8 = 0.0f;
                     Pause__10DebugPauseFv(sda_m7068);

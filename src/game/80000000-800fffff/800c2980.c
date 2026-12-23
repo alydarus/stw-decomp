@@ -1,5 +1,5 @@
 /* 800c2980 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c2980 */
-/* Rage bar: 800bd888 passes the maximum rage and the rage of the player (character_hit_800468e0.h); one segment per 100. */
+/* Power bar: 800bd888 passes the maximum power and the power of the player (power_state.h); one segment per 100. */
 #include "match/sprite_block.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -9,8 +9,8 @@ typedef struct O {
     u32 index;
     SpriteSlot *fill_slot;
     u32 fill_index;
-    u32 rage;
-    u32 max_rage;
+    u32 power;
+    u32 max_power;
     char p18[0x28 - 0x18];
     u8 segments;
     char p29[0x34 - 0x29];
@@ -25,9 +25,9 @@ void fn_800c2980(O *o, u32 n, u32 m) {
     u32 b;
     if (n > 300) n = 300;
     if (m > n) m = n;
-    o->max_rage = n;
-    o->segments = o->max_rage / 100;
-    o->rage = m;
+    o->max_power = n;
+    o->segments = o->max_power / 100;
+    o->power = m;
     k = o->index - (o->index & ~15);
     e = o->slot + (o->index >> 4);
     for (j = o->segments; j < 3; j++) {

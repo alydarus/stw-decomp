@@ -44,7 +44,7 @@ struct MessageRing {
 };
 struct Mailbox { char p0[8]; MessageRing ring; char pe0[0x118 - 0xe0]; float frame_time; };
 struct Stats { char p0[0x52]; short maxHealth; };
-struct PowerState { char p0[0x18]; short max_rage; short rage; }; /* 801eda98 */
+struct PowerState { char p0[0x18]; short max_power; short power; }; /* power_state.h; 801eda98 */
 struct Fighter {
     char p0[0xc0];
     PowerState *power;
@@ -126,8 +126,8 @@ void fn_8013a504(Brain *b) {
     power = b->fighter->power;
     if (power && b->step == 0) {
         int now = (int)(100.0f * b->time / (b->limit - 2.0f));
-        if (now > power->max_rage) now = power->max_rage;
-        if (power->rage < now) fn_801eda98(power, now);
+        if (now > power->max_power) now = power->max_power;
+        if (power->power < now) fn_801eda98(power, now);
     }
     if (b->mailbox->ring.Waiting(0x40ba23a)) fn_80136abc(b);
     if (b->target == 0) {

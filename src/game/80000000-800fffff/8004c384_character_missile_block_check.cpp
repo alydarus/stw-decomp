@@ -45,7 +45,7 @@ struct Ch {
 extern "C" {
 extern void *sda_m62a8;
 void fn_80021120(Activity *a, f32 *at, int mode);
-void fn_801edaac(PowerState *p, int rage);
+void fn_801edaac(PowerState *p, int cost);
 void fn_802585cc(void *fx, int id);
 void Health_break_shield(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
