@@ -1,10 +1,11 @@
-/* 80076970 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80076970__8FontListFPCcUib */
+/* TextManager_LoadFont @ 80076970  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80076970__8FontListFPCcUib; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
 /* Loads one font (DATA\\generic_graphics\\Fonts or the text folder of the current language) into a slot: idx = 0xffffffff
- * takes the next free slot, any other idx replaces what is there. Names are guesses from the paths and the file types.
- */
+ * takes the next free slot, any other idx replaces what is there. Evidence: the file name passed to the allocator is
+ * "text_manager.cpp" (0x80317560), the paths and file types in the code, and 800731bc, which calls this with "APP_ps2font"
+ * right before the log text "After installing font". The text folder is named by the table at 0x8031bc8c: "English", "French", ... */
 struct Font;
 extern "C" {
 extern char D_80361984[];
@@ -16,10 +17,10 @@ char *fn_80075154(void *);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 char *fn_800a9740(char *, const char *);
-void fn_80076ee8(Font *, int);
+void __dt__4FontFv(Font *, int);
 int fn_8007faf4(char *, const char *);
-void *fn_80268b30(u32 size, void *heap, const char *file, int line, int align);
-Font *fn_80076bf0(void *, char *, int, void *, int, int, int);
+void *fn_80268b30(u32 size, const char *file, const char *header, int line, int align);
+Font *Font_ctor(Font *, char *, int, int language, u32, u32, u32);
 }
 
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802efb18
@@ -32,12 +33,12 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 
-struct FontList {
-    void *x0;
+struct TextManager {
+    int language;
     char p4[4];
-    int x8;
-    Font *xc[1];
-    int fn_80076970(const char *name, u32 idx, bool localised);
+    int fontCount;
+    Font *fonts[4];
+    int LoadFont(const char *name, u32 idx, bool localised);
 };
 
 static inline void copy(char *d, const char *s)
@@ -46,7 +47,7 @@ static inline void copy(char *d, const char *s)
     }
 }
 
-int FontList::fn_80076970(const char *name, u32 idx, bool localised)
+int TextManager::LoadFont(const char *name, u32 idx, bool localised)
 {
     char path[256];
     char imageFile[256];
@@ -70,17 +71,17 @@ int FontList::fn_80076970(const char *name, u32 idx, bool localised)
     replace = false;
     if (idx != 0xffffffff) {
         slot = idx;
-        if (xc[idx]) {
+        if (fonts[idx]) {
             replace = true;
-            fn_80076ee8(xc[idx], 1);
+            __dt__4FontFv(fonts[idx], 1);
         }
     } else {
-        slot = x8;
+        slot = fontCount;
     }
     k = fn_8007faf4(D_80365d8c + 0xcc, name);
     p = (Font *)fn_80268b30(0x7630, D_80317560, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = fn_80076bf0(p, sizeFile, k, x0, 0x10, 0x10, 0x100);
-    xc[slot] = (Font *)p;
+    if (p) p = Font_ctor(p, sizeFile, k, language, 0x10, 0x10, 0x100);
+    fonts[slot] = (Font *)p;
     if (replace) return idx;
-    return x8++;
+    return fontCount++;
 }
