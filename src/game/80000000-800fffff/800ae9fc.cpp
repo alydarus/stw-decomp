@@ -9,7 +9,7 @@ extern "C" void fn_800ae9fc(A1 *a) {
     Owner *o = a->owner;
     switch (o->state) {
     case 0x9a: case 0x9b:
-        *(int *)((char *)o + 0x5e4) = 0;
+        o->last_attacker = 0;
         ((BF *)a)->f5 = 1;
         ((BF *)a)->f6 = 1;
         loop(a->owner, 0x20);

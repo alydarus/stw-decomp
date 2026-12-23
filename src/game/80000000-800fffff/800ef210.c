@@ -2,10 +2,11 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { int a, b, c, d, e; } It;
-typedef struct { char p[0xc]; void *xc; } Item;
-typedef struct { char p[0x318]; char x318[4]; } L;
-typedef struct { char p[0xa4]; char *xa4; L *xa8; } O;
-extern char D_80365d8c[];
+typedef struct { char p[0xc]; void *data; } Item;
+typedef struct { char p[0x318]; char items[4]; } L;
+typedef struct { char p[0xa4]; char *name; L *level; } O;
+typedef struct { char p0[8]; char x8[0xc4]; char materials[4]; } Game;
+extern Game D_80365d8c;
 extern char D_80361bf8[];
 extern char D_8038b774[];
 extern char D_80361984[];
@@ -64,25 +65,25 @@ void fn_800ef210(O *o) {
     It b;
     It e;
     char name[0x100];
-    fn_8007d1bc(D_80365d8c);
-    strncpy(name, o->xa4, 0x100);
+    fn_8007d1bc(&D_80365d8c);
+    strncpy(name, o->name, 0x100);
     fn_8007bad8("Loading level %s\n", name);
     fn_801aefe0();
     fn_801ad828();
     fn_800f25a4(o);
     fn_800f1e80(o);
-    fn_800ff5f0(D_80365d8c + 8);
+    fn_800ff5f0(D_80365d8c.x8);
     fn_800ff274();
-    if (o->xa8) {
-        fn_800f62c8(&b, o->xa8->x318);
-        for (fn_800f626c(&it, &b); OSLink(&e, o->xa8->x318), fn_800f6104(&it, &e); fn_800f61dc(&it)) {
-            __destroy_new_array(fn_800f6264(&it)->xc, fn_80074914);
+    if (o->level) {
+        fn_800f62c8(&b, o->level->items);
+        for (fn_800f626c(&it, &b); OSLink(&e, o->level->items), fn_800f6104(&it, &e); fn_800f61dc(&it)) {
+            __destroy_new_array(fn_800f6264(&it)->data, fn_80074914);
         }
-        fn_800f3fa0(o->xa8, 1);
-        o->xa8 = 0;
+        fn_800f3fa0(o->level, 1);
+        o->level = 0;
     }
     fn_80076858(D_80361bf8);
-    MaterialDatabase_free(D_80365d8c + 0xcc);
+    MaterialDatabase_free(D_80365d8c.materials);
     fn_800a9138(D_8038b774);
     fn_801586a0();
     fn_801fdff4();

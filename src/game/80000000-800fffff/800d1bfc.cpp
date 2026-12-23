@@ -1,4 +1,5 @@
 /* 800d1bfc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1XFP2V3 */
+/* font: TextManager of 800731bc. */
 //CPP
 #include "match/ctx.h"
 
@@ -15,10 +16,11 @@ struct V4 {
     V4(const V3 &o) { x = o.x; y = o.y; z = o.z; }
 };
 struct S2 { int a; int b; };
-struct G { char p[0xc]; void *xc; };
+struct TextManager { char p[0xc]; void *font; };
+struct Particles { char p0[0x3ee0]; u32 colour; };
 extern "C" {
-extern char D_8035b330[];
-extern G D_80361bf8;
+extern Particles D_8035b330;
+extern TextManager D_80361bf8;
 extern int __cvt_fp2unsigned(float);
 extern void *FUN_80077eb8(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
 }
@@ -48,16 +50,16 @@ void X::f(V3 *p) {
     pos.y += 8.0f;
     S2 s = {0, 100};
     s.a = __cvt_fp2unsigned(0.8f * (float)v8());
-    w = *(u32 *)(D_8035b330 + 0x3ee0);
+    w = D_8035b330.colour;
     {
         V4 q(pos);
-        x1c = FUN_80077eb8(D_80361bf8.xc, x18, &q, &s, &w, 1, 0, 16.0f, 0.0f);
+        x1c = FUN_80077eb8(D_80361bf8.font, x18, &q, &s, &w, 1, 0, 16.0f, 0.0f);
     }
     pos.x += 0.8f * (float)v8();
     pos.y += (float)((v9() - 0x10) >> 1);
     s.a = __cvt_fp2unsigned(0.2f * (float)v8());
     {
         V4 q(pos);
-        x24 = FUN_80077eb8(D_80361bf8.xc, x20, &q, &s, &w, 0, 0, 16.0f, 0.0f);
+        x24 = FUN_80077eb8(D_80361bf8.font, x20, &q, &s, &w, 0, 0, 16.0f, 0.0f);
     }
 }

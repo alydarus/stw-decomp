@@ -10,15 +10,15 @@ void fn_800ab148(struct M *m) {
     int k, j, i;
     unsigned nmask, mask;
     for (i = 0; (u8)i < 22; i++) {
-        k = (u8)i << 2;
-        mask = 1 << (u8)i;
+        k = (u8)i;
+        mask = 1 << k;
         nmask = ~mask;
         for (j = 0; (u8)j < 22; j++) {
             if (fn_800ab230(m, i, j) == 3) {
-                *(unsigned *)((char *)m + k) |= 1 << (u8)j;
+                m->r[k] |= 1 << (u8)j;
                 m->r[(u8)j] |= mask;
             } else {
-                *(unsigned *)((char *)m + k) &= ~(1 << (u8)j);
+                m->r[k] &= ~(1 << (u8)j);
                 m->r[(u8)j] &= nmask;
             }
         }

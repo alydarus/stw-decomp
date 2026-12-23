@@ -1,27 +1,28 @@
 /* 800a9138 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a9138 */
-#include "match/ctx.h"
+/* Frees the sprite blocks of the batch at 8038b774 (open: 800a9484). */
+#include "match/sprite_block.h"
 typedef unsigned char u8;
 extern char fn_800a9684[], fn_80078a4c[];
 extern void __destroy_arr(void *, void *, int, int);
 extern void fn_80268d78(void *);
-typedef struct { u8 b0; char p[3]; unsigned x4; unsigned x8; void *tab[8]; } O;
-static inline void kill(void *p) {
+typedef struct Batch { u8 x0, open; char p2[2]; u32 x4; u32 count; SpriteBlock *blocks[8]; } Batch;
+static inline void Free(SpriteBlock *p) {
     if (p) {
-        __destroy_arr((char *)p + 0x180, fn_800a9684, 1, 0x10);
-        __destroy_arr((char *)p + 0x100, fn_80078a4c, 4, 0x10);
+        __destroy_arr(p->angle, fn_800a9684, 1, 0x10);
+        __destroy_arr(p->uv, fn_80078a4c, 4, 0x10);
         fn_80268d78(p);
     }
 }
-void fn_800a9138(O *o) {
+void fn_800a9138(Batch *batch) {
     unsigned i;
-    for (i = 0; i < o->x8; i++) {
-        void *p = o->tab[i];
+    for (i = 0; i < batch->count; i++) {
+        SpriteBlock *p = batch->blocks[i];
         if (p) {
-            kill(o->tab[i]);
-            o->tab[i] = 0;
+            Free(batch->blocks[i]);
+            batch->blocks[i] = 0;
         }
     }
-    o->x4 = 0;
-    o->x8 = 0;
-    o->b0 = 0;
+    batch->x4 = 0;
+    batch->count = 0;
+    batch->x0 = 0;
 }
