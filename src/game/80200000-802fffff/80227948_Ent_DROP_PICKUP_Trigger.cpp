@@ -1,18 +1,29 @@
-/* Ent_TYPE_53_Trigger @ 80227948  EXACT with GC/2.7 -O4,s (variant boolst) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_TYPE_53_Trigger @ 80227948  EXACT with GC/2.7 -O4,s (variant boolst) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8026b77c constructs vtable 8033a1d8. 80227924 stores both copies of the
+   starting value. 802279b4/80227a00 adjust +1c and write it only while +20 is set.
+   800ab4d8 writes the indexed byte at +84, and 800ab510 clears it. */
 //CPP
 #include "match/ctx.h"
+
+typedef struct Entity_8033A1D8 {
+    char base[0x14];
+    u8 index;
+    s32 initialValue;
+    s32 value;
+    bool active;
+} Entity_8033A1D8;
+
 extern "C" {
 extern char D_8038CA98[];
-M2C_UNK fn_800ab4d8(M2C_UNK, u8, s32);
-M2C_UNK fn_800ab510(M2C_UNK, u8);
+int fn_800ab4d8(void *, int, int);
+int fn_800ab510(void *, int);
 
-void fn_80227948(char *arg0) {
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x20) == 0) {
-        fn_800ab4d8(((s32)D_8038CA98), M2C_FIELD(arg0, u8 *, 0x14), M2C_FIELD(arg0, s32 *, 0x1C));
+void fn_80227948(Entity_8033A1D8 *entity) {
+    if (!entity->active) {
+        fn_800ab4d8(D_8038CA98, entity->index, entity->value);
     } else {
-        fn_800ab510(((s32)D_8038CA98), M2C_FIELD(arg0, u8 *, 0x14));
+        fn_800ab510(D_8038CA98, entity->index);
     }
-    M2C_FIELD(arg0, bool *, 0x20) = (M2C_FIELD(arg0, u8 *, 0x20) == 0);
+    entity->active = !entity->active;
 }
-
 }

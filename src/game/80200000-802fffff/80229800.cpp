@@ -1,11 +1,19 @@
-/* 80229800 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_80229800 */
+/* 80229800 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_80229800; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80229570 starts the sound at +104 at the position +24, and
+   saves the manager time at +100 as does 80229214. 80229b70 switches on
+   state +fc. 8022430c identifies the blasts receiver at manager +188. */
 //CPP
 #include "match/ctx.h"
 
 #include "match/G3/hnd.h"
-struct D35 { char p[0x40]; float x40; };
+struct D35 { char base[0x40]; float time; };
 extern D35 D_8035b330;
-extern char *sda13_m69c0;
+struct Blasts { char base[4]; };
+struct EffectManager {
+    char base[0x188];
+    Blasts blasts;
+};
+extern EffectManager *sda13_m69c0;
 extern void *sda13_m7538;
 extern int sda13_m7c40;
 extern int sda13_m7c44;
@@ -17,27 +25,35 @@ extern "C" void fn_80229b48(void *, int *);
 extern "C" void fn_8015a14c(int, void *, int);
 extern "C" void fn_80224024(void *, void *, float);
 extern "C" void fn_800714f0(void *, void *, int, V3 *, float, int, int, int);
-struct T { char p[0x24]; char x24[0xfc - 0x24]; int xfc; float x100; H *x104; };
-extern "C" void fn_80229800(T *t) {
-    if (t->xfc == 5) {
-        if (t->x104) fn_8018072c(t->x104, t->x24);
-        if (D_8035b330.x40 >= 2.0f + t->x100) {
-            fn_800668a0(t);
-            if (t->x104) fn_8018109c(t->x104);
-            fn_80229b48(t, &sda13_m7c40);
-            fn_8015a14c(0xb, t->x24, 0);
-            fn_80224024(sda13_m69c0 + 0x188, t->x24, 5.0f);
+struct Entity_8033A7A4 {
+    char base[0x24];
+    float position[4];
+    char pad[0xfc - 0x34];
+    int state;
+    float startTime;
+    H *sound;
+};
+
+extern "C" void fn_80229800(Entity_8033A7A4 *entity) {
+    if (entity->state == 5) {
+        if (entity->sound) fn_8018072c(entity->sound, entity->position);
+        if (D_8035b330.time >= 2.0f + entity->startTime) {
+            fn_800668a0(entity);
+            if (entity->sound) fn_8018109c(entity->sound);
+            fn_80229b48(entity, &sda13_m7c40);
+            fn_8015a14c(0xb, entity->position, 0);
+            fn_80224024(&sda13_m69c0->blasts, entity->position, 5.0f);
             V3 v;
             v.x = 0.0f;
             v.y = 2.0f;
             v.z = 2.0f;
-            fn_800714f0(sda13_m7538, t->x24, 0x32, &v, 5.0f, 1, 0, 0);
-            fn_800666e8(t, t);
+            fn_800714f0(sda13_m7538, entity->position, 0x32, &v, 5.0f, 1, 0, 0);
+            fn_800666e8(entity, entity);
         }
-    } else if (t->xfc == 3) {
-        if (D_8035b330.x40 >= 10.0f + t->x100) {
-            fn_800668a0(t);
-            fn_80229b48(t, &sda13_m7c44);
+    } else if (entity->state == 3) {
+        if (D_8035b330.time >= 10.0f + entity->startTime) {
+            fn_800668a0(entity);
+            fn_80229b48(entity, &sda13_m7c44);
         }
     }
 }

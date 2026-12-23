@@ -1,12 +1,34 @@
-/* Ent_TYPE_25_vm5 @ 8022b070  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_TYPE_25_vm5 @ 8022b070  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8022b438 stores the result of 8021d4f4 at +3c. That allocator
+   and 8021d654 share the pool at manager +1f8. 8021d654 indexes its array
+   with the supplied index, removes the entry and writes -1 back. */
 #include "match/ctx.h"
-extern s32 sda13_m69c0;
-M2C_UNK fn_800668a0(char *);
-M2C_UNK fn_8021d654(s32, char *);
 
-void fn_8022b070(char *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x3C) != -1) {
-        fn_8021d654(sda13_m69c0 + 0x1F8, arg0 + 0x3C);
+struct EffectPool {
+    int capacity;
+    int count;
+    void *entries;
+    void **items;
+};
+
+struct EffectManager {
+    char base[0x1f8];
+    struct EffectPool effects;
+};
+
+extern struct EffectManager *sda13_m69c0;
+void fn_8021d654(struct EffectPool *, int *);
+
+struct Entity_8033ACB8 {
+    char base[0x3c];
+    int effectIndex;
+};
+
+void fn_800668a0(struct Entity_8033ACB8 *);
+
+void fn_8022b070(struct Entity_8033ACB8 *entity) {
+    if (entity->effectIndex != -1) {
+        fn_8021d654(&sda13_m69c0->effects, &entity->effectIndex);
     }
-    fn_800668a0(arg0);
+    fn_800668a0(entity);
 }

@@ -1,35 +1,71 @@
-/* 802274c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 802274c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8026c364 passes the threshold, two booleans and an entity ID to 8022748c.
+   In 802274c4, +20 and +24 bracket a crossing of Character::health.hp
+   (character_generated.h +310, health_generated.h +a). +28 selects the direction,
+   +2c feeds 8006a218 and +30 controls removal from the active list via 800668a0.
+   80066f40 uses +4 as the entity index to trigger. Character +233 bit 7
+   is the high bit of flags233 in character_generated.h.
+   GC 802274f0..500 calls slot +b0 on the lookup result without a null check. */
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct B { u8 a : 1; u8 b : 1; u8 c : 6; };
-struct P { char p[0x233]; B b233; char p234[0x31a - 0x234]; short h31a; };
-struct W {  virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual P *f(); };
-struct O { char p[4]; u16 h4; char p6[0x20 - 6]; int x20; int x24; u8 b28; char p29[3]; int x2c; u8 b30; };
+struct Character {
+    char base[0x233];
+    u8 flags233High : 1;
+    u8 : 7;
+    char pad[0x31a - 0x234];
+    s16 hp;
+};
+
+struct Entity {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
+    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
+    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
+    virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31();
+    virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
+    virtual void s40(); virtual void s41();
+    virtual Character *v42();
+};
+
+struct Entity_80339F80 {
+    char vtable[4];
+    u16 triggerId;
+    char base[0x20 - 6];
+    int threshold;
+    int previousHp;
+    u8 below;
+    int entityId;
+    u8 removeOnTrigger;
+};
+
 extern "C" char D_8035b330[];
-extern "C" u8 fn_800669d8(O *);
-extern "C" W *fn_8006a218(void *, int);
-extern "C" void fn_80066f40(void *, int, O *);
-extern "C" void fn_800668a0(O *);
-extern "C" void fn(O *o) {
-    if (fn_800669d8(o)) {
-        P *p = fn_8006a218(D_8035b330, o->x2c)->f();
-        if (p && !p->b233.a) {
-            int h = p->h31a;
-            if (o->b28) {
-                if (h < o->x20 && o->x24 >= o->x20) {
-                    fn_80066f40(D_8035b330, o->h4, o);
-                    if (o->b30) fn_800668a0(o);
+extern "C" u8 fn_800669d8(Entity_80339F80 *);
+extern "C" Entity *fn_8006a218(void *, int);
+extern "C" void fn_80066f40(void *, int, Entity_80339F80 *);
+extern "C" void fn_800668a0(Entity_80339F80 *);
+
+extern "C" void fn(Entity_80339F80 *entity) {
+    if (fn_800669d8(entity)) {
+        Character *character = fn_8006a218(D_8035b330, entity->entityId)->v42();
+        if (character && !character->flags233High) {
+            int hp = character->hp;
+            if (entity->below) {
+                if (hp < entity->threshold && entity->previousHp >= entity->threshold) {
+                    fn_80066f40(D_8035b330, entity->triggerId, entity);
+                    if (entity->removeOnTrigger) fn_800668a0(entity);
                 }
             } else {
-                if (h > o->x20 && o->x24 <= o->x20) {
-                    fn_80066f40(D_8035b330, o->h4, o);
-                    if (o->b30) fn_800668a0(o);
+                if (hp > entity->threshold && entity->previousHp <= entity->threshold) {
+                    fn_80066f40(D_8035b330, entity->triggerId, entity);
+                    if (entity->removeOnTrigger) fn_800668a0(entity);
                 }
             }
-            o->x24 = h;
+            entity->previousHp = hp;
         }
     }
 }
