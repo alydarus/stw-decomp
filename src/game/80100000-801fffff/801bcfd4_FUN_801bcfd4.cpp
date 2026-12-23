@@ -110,7 +110,7 @@ extern T0 D_80360434;  /* Same time fields as FUN_80240d68. */
 extern S_m69c0 *sda_m69c0;
 void fn_801bd380(T *, E *);
 void fn_801bd728(T *, int *);
-int fn_80275374(S_134 *, int, C *, void *, float);
+int fn_80275374(S_134 *, int, float, C *, void *);
 void Activities_StartDodge(S_24c *, int, int, int, int);
 void Activities_StartExplosiveDeath(S_24c *, int, int, int);
 void fn_80021794(S_24c *, int);
@@ -136,7 +136,7 @@ extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
         buf[5] = 0;
         buf[6] = 0;
         buf[7] = 0;
-        e->sound = fn_80275374(&sda_m69c0->x134, 0, e->a, buf, -1.0f);
+        e->sound = fn_80275374(&sda_m69c0->x134, 0, -1.0f, e->a, buf);
         if (e->sound == -1) {
             if (e->start < D_80360434.x0 - 0.5f) {
                 fn_801bd380(t, e);

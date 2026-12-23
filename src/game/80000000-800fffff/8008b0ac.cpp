@@ -25,7 +25,7 @@ extern P *sda_m733c;
 extern void *sda_m7538;
 extern DD D_8038f4f4;
 extern const float sda2_m6d50; /* 10000.0f */
-u8 fn_80060904(void *, V4 *, V4 *, int *, float);
+u8 fn_80060904(void *, V4 *, V4 *, float, int *);
 int fn_8008b0ac(O *o, V4 *p, int u, int *budget, float r);
 }
 int fn_8008b0ac(O *o, V4 *p, int u, int *budget, float r) {
@@ -39,7 +39,7 @@ int fn_8008b0ac(O *o, V4 *p, int u, int *budget, float r) {
         int cost = 0;
         V4 d;
         d.set(q->v.x - from.x, q->v.y - from.y, q->v.z - from.z);
-        if (!fn_80060904(sda_m7538, p, &d, &cost, r)) {
+        if (!fn_80060904(sda_m7538, p, &d, r, &cost)) {
             *budget -= cost;
             D_8038f4f4.x3904 += cost;
             return sda_m7354[i].id;

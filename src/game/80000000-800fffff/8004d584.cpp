@@ -56,7 +56,7 @@ struct X {
 struct F { u8 a : 1, b : 1, c : 1, d : 1, e : 4; };
 struct O { char p[0xc4]; int char_type; };
 extern "C" u32 fn_8004c5d8(O *, void *, int, X *, int, void *, int, int, F *, float);
-extern "C" u32 fn_8004d584(O *o, X *x, int a, int b, int c, float f) {
+extern "C" u32 fn_8004d584(O *o, float f, X *x, int a, int b, int c) {
     void *r = o->char_type == 0 ? x->f46() : 0;
     F fl;
     fl.a = 0;

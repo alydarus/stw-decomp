@@ -105,7 +105,7 @@ void fn_800e0794(void *, s8);
 u8 fn_80264810(R *);
 void fn_8018109c(H *);
 void fn_8015a14c(int, O *, int);
-void fn_800714f0(int, O *, int, V3 *, float, int, int, int);
+void fn_800714f0(int, O *, float, int, V3 *, int, int, int);
 }
 static inline u8 Valid(H *h) {
     u8 ok;
@@ -174,7 +174,7 @@ extern "C" void fn_801b62c8(M *m) {
             v.x = 2.0f;
             v.y = 2.0f;
             v.z = 2.0f;
-            fn_800714f0(sda13_m7538, o, 0x1f4, &v, 10.0f, 1, 0, 0);
+            fn_800714f0(sda13_m7538, o, 10.0f, 0x1f4, &v, 1, 0, 0);
             o->owner->f(o);
         } else if (st == 8) {
             Rel(m, o, pool);

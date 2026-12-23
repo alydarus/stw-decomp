@@ -87,9 +87,9 @@ void FUN_800abb38(S_e0 *a, S_e0 *from);
 double sin(double);
 double cos(double);
 double atan2(double, double);
-u8 fn_8008a36c(f32 h, void *probe, int a, V *at, int b, int c);
-int fn_8004918c(f32 h, T_4 *w, int a, V *at);
-u8 fn_800601dc(void *world, f32 r, V *from, V *dir, int a, int b);
+u8 fn_8008a36c(void *probe, int a, V *at, int b, int c, f32 h);
+int fn_8004918c(T_4 *w, int a, V *at, f32 h);
+u8 fn_800601dc(void *world, V *from, V *dir, int a, int b, f32 r);
 }
 extern f32 sda_m751c;
 
@@ -182,16 +182,16 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             }
             probe = activity->x4->pos + d;
             if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((T_4 *)activity->x24->vf0b0())->char_type == 0) {
-                if (fn_8008a36c(activity->x4->radius, activity->x4->path, 0, &probe, -2, 1)) {
+                if (fn_8008a36c(activity->x4->path, 0, &probe, -2, 1, activity->x4->radius)) {
                     res = 1;
                     repeat = 1;
                 } else {
                     res = 0;
                 }
             } else if (d.x * d.x + d.z * d.z < 25.0f) {
-                res = fn_8004918c(activity->x4->radius, activity->x4, 0, &probe);
+                res = fn_8004918c(activity->x4, 0, &probe, activity->x4->radius);
             } else {
-                if (fn_800601dc(sda_m7538, 0.0f, &activity->x4->pos, &d, 2, 0))
+                if (fn_800601dc(sda_m7538, &activity->x4->pos, &d, 2, 0, 0.0f))
                     res = 1;
                 else
                     res = 0;

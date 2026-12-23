@@ -1,4 +1,4 @@
-/* 8017490c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Add__12MultiManagerFif */
+/* 8017490c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Add__12MultiManagerFfi */
 //CPP
 #include "match/ctx.h"
 
@@ -14,9 +14,9 @@ struct MultiManager {    /* vtable 0x8032D4D4 */
     IntArray targets;
     char p34[0x40 - 0x34];
     ByteArray flags;
-    void Add(int target, f32 time);
+    void Add(f32 time, int target);
 };
-void MultiManager::Add(int target, f32 time) {
+void MultiManager::Add(f32 time, int target) {
     times.data[count] = time;
     targets.data[count] = target;
     flags.data[count] = 0;

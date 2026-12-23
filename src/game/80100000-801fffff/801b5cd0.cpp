@@ -221,7 +221,7 @@ void fn_8018109c(H *);
 
 void fn_8015a14c(int, O *, int);
 
-void fn_800714f0(int, O *, int, V3 *, float, int, int, int);
+void fn_800714f0(int, O *, float, int, V3 *, int, int, int);
 
 }
 
@@ -363,7 +363,7 @@ extern "C" void fn_801b5cd0(M *m) {
 
                 v.z = 2.0f;
 
-                fn_800714f0(sda13_m7538, o, 500, &v, 10.0f, 1, o->owner->g(), 1);
+                fn_800714f0(sda13_m7538, o, 10.0f, 500, &v, 1, o->owner->g(), 1);
 
             }
 

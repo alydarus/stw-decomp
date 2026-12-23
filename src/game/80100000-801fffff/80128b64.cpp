@@ -46,7 +46,7 @@ typedef struct
   Ch *target;
 } A;
 extern "C" Ch *fn_800a2594(L *l, u8 *st, Ch *c);
-extern "C" u8 fn_8012b0ac(float r, A *a, Ch *c);
+extern "C" u8 fn_8012b0ac(A *a, Ch *c, float r);
 extern "C" void fn_80125968(A *a, Ch *c, int k, float f);
 inline static u8 full(A *a, Ch *c)
 {
@@ -81,7 +81,7 @@ extern "C" int fn_80128b64(A *a)
     p = fn_800a2594(&a->owner->health, &st, p);
     if (!p)
       break;
-    if (p != a->target && fn_8012b0ac(144.0f, a, p) && p->dist_sq > 36.0f && p->dist_sq < 100.0f && !full(a, p))
+    if (p != a->target && fn_8012b0ac(a, p, 144.0f) && p->dist_sq > 36.0f && p->dist_sq < 100.0f && !full(a, p))
     {
       fn_80125968(a, p, 1, p->dist_sq);
       return 1;
@@ -95,7 +95,7 @@ extern "C" int fn_80128b64(A *a)
     p = fn_800a2594(&a->owner->health, &st, p);
     if (!p)
       break;
-    if (p != a->target && fn_8012b0ac(144.0f, a, p) && p->dist_sq > 9.0f && p->dist_sq < 100.0f && !full(a, p))
+    if (p != a->target && fn_8012b0ac(a, p, 144.0f) && p->dist_sq > 9.0f && p->dist_sq < 100.0f && !full(a, p))
     {
       fn_80125968(a, p, 1, p->dist_sq);
       return 1;
@@ -105,7 +105,7 @@ extern "C" int fn_80128b64(A *a)
 
     for (int i = a->owner->enemy_count - 1; i >= 0; i--) {
         Ch *x = who(a, i);
-        if (x != a->target && fn_8012b0ac(144.0f, a, x) && dst(a, i) > 9.0f && !full(a, x)) {
+        if (x != a->target && fn_8012b0ac(a, x, 144.0f) && dst(a, i) > 9.0f && !full(a, x)) {
             fn_80125968(a, x, 1, dst(a, i));
             return 1;
         }

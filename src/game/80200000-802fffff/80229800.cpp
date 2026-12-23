@@ -24,7 +24,7 @@ extern "C" void fn_800666e8(void *, void *);
 extern "C" void fn_80229b48(void *, int *);
 extern "C" void fn_8015a14c(int, void *, int);
 extern "C" void fn_80224024(void *, void *, float);
-extern "C" void fn_800714f0(void *, void *, int, V3 *, float, int, int, int);
+extern "C" void fn_800714f0(void *, void *, float, int, V3 *, int, int, int);
 struct Entity_8033A7A4 {
     char base[0x24];
     float position[4];
@@ -47,7 +47,7 @@ extern "C" void fn_80229800(Entity_8033A7A4 *entity) {
             v.x = 0.0f;
             v.y = 2.0f;
             v.z = 2.0f;
-            fn_800714f0(sda13_m7538, entity->position, 0x32, &v, 5.0f, 1, 0, 0);
+            fn_800714f0(sda13_m7538, entity->position, 5.0f, 0x32, &v, 1, 0, 0);
             fn_800666e8(entity, entity);
         }
     } else if (entity->state == 3) {

@@ -13,8 +13,8 @@ extern "C" D D_8035b330;
 extern "C" D D_803c8678;
 extern "C" R *EntityManager_get_entity_mapped(D *, int);
 extern "C" void fn_800468e0(E *, int, int, int);
-extern "C" void Light__5BurnsFP9Charactersfi(D *, E *, s16, int, float);
-extern "C" void fn_801be180(D *, E *, s16, int, float);
+extern "C" void Light__5BurnsFP9Charactersfi(D *, E *, s16, float, int);
+extern "C" void fn_801be180(D *, E *, s16, float, int);
 extern "C" void fn_8004b000(E *, E *);
 extern "C" void fn_80021b9c(F8 *);
 extern "C" void Activities_StartDeathStanding_v1(F8 *, E *, int);
@@ -43,10 +43,10 @@ void fn_802512b4(O *o, int a) {
             fn_800468e0(e, o->x18, 0, 0);
             break;
         case 1:
-            Light__5BurnsFP9Charactersfi(&D_803c8678, e, o->x18, 0, 3.0f);
+            Light__5BurnsFP9Charactersfi(&D_803c8678, e, o->x18, 3.0f, 0);
             break;
         case 2:
-            fn_801be180(&D_803c8678, e, o->x18, 0, 3.0f);
+            fn_801be180(&D_803c8678, e, o->x18, 3.0f, 0);
             break;
         }
         kill(e);

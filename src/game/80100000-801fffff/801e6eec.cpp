@@ -9,7 +9,7 @@ extern "C" void fn_801e72d8(PriestessIdleModule *);
 extern "C" void fn_801e72cc(PriestessIdleModule *);
 extern "C" void fn_8018072c(H *, void *);
 extern "C" void fn_80180b20(H *, void *);
-extern "C" void fn_8006ae48(void *, AIChar *, float *, float, int, int);
+extern "C" void fn_8006ae48(void *, AIChar *, float *, int, int, float);
 extern char D_8035b330[];
 extern "C" void fn_801e6eec(PriestessIdleModule *m) {
     if (MsgRing_Pump(m->base.manager, 6)) fn_801e72d8(m);
@@ -31,5 +31,5 @@ extern "C" void fn_801e6eec(PriestessIdleModule *m) {
     }
     if (!m->base.host->state30c.b1) m->grab_timer -= m->base.manager->frame_time;
     m->attack_timer -= m->base.manager->frame_time;
-    if (m->base.target) fn_8006ae48(D_8035b330, m->base.host, m->base.navigator->target_pos, 10.0f, 7, 9);
+    if (m->base.target) fn_8006ae48(D_8035b330, m->base.host, m->base.navigator->target_pos, 7, 9, 10.0f);
 }

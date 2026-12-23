@@ -52,7 +52,7 @@ extern f32 D_80360434[];
 extern char D_803c8678[];
 void fn_8007b3ec(Animation *);
 void FUN_800abb38(Animation *, Animation *);
-void Light__5BurnsFP9Charactersfi(void *, Actor *, f32, s16, Actor *);
+void Light__5BurnsFP9Charactersfi(void *, Actor *, s16, f32, Actor *);
 void fn_80046d04(Actor *, int, u32);
 }
 
@@ -86,7 +86,7 @@ extern "C" void fn_80259e2c(Task *task)
     task->done = 0;
     task->until = D_80360434[0] + 3.0f;
     task->armed = 1;
-    Light__5BurnsFP9Charactersfi(D_803c8678, task->actor, 10.0f, -1, 0);
+    Light__5BurnsFP9Charactersfi(D_803c8678, task->actor, -1, 10.0f, 0);
     task->actor->flags.b2 = 1;
     task->actor->flags.b5 = 1;
     fn_80046d04(task->actor, 0x22, 10);

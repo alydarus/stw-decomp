@@ -25,7 +25,7 @@ static inline bool has_zero_xc4(const E *t) {
     return t != 0 && t->xc4 == 0;
 }
 
-extern "C" int fn_80275374(O_80275374 *pool, int type, E *t, void *at, f32 value) {
+extern "C" int fn_80275374(O_80275374 *pool, int type, f32 value, E *t, void *at) {
     if (t->xc4 != 0x3f && t->xc4 != 0x48 && pool->x4 < pool->x0) {
         bool zero_kind = has_zero_xc4(t);
         bool type10 = type == 10;

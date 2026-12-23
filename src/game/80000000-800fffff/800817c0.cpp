@@ -47,12 +47,12 @@ typedef struct O {
 extern "C" const C sda2_m2144;
 extern "C" char D_803848e8[];
 extern "C" f32 fn_8001bf60(f32 *, f32 *);
-extern "C" void GXSetFog(void *, C, f32, f32, f32, f32);
-extern "C" void fn_8008f2e0(void *, V3, V3, V3, V2 *, V2 *, f32, f32, f32, f32);
+extern "C" void GXSetFog(void *, f32, f32, f32, f32, C);
+extern "C" void fn_8008f2e0(void *, V3, V3, V3, f32, f32, f32, f32, V2 *, V2 *);
 extern "C" void fn_80081b58(O *);
 extern "C" double atan2(double, double);
 extern "C" void fn_8020b89c(void);
-static inline void draw(O *o) { C col; f32 f; f32 r; *(u32 *)&col = *(const u32 *)&sda2_m2144; col.r = o->c94; col.g = o->c95; col.b = o->c96; col.a = o->c97; f = 45.254833f + (f32)o->x40; r = fn_8001bf60(&o->x8c, &f) - 45.254833f; GXSetFog(o->x98, col, 0.0f, r, o->x88, o->x8c); }
+static inline void draw(O *o) { C col; f32 f; f32 r; *(u32 *)&col = *(const u32 *)&sda2_m2144; col.r = o->c94; col.g = o->c95; col.b = o->c96; col.a = o->c97; f = 45.254833f + (f32)o->x40; r = fn_8001bf60(&o->x8c, &f) - 45.254833f; GXSetFog(o->x98, 0.0f, r, o->x88, o->x8c, col); }
 static inline f32 sq(f32 x) { return x * x; }
 static inline f32 len3(V4 *v) { return My_sqrtf(sq(v->x) + sq(v->y) + sq(v->z)); }
 static inline void sub(V4 *r, V4 *a, V4 *b) { r->y = a->y - b->y; r->z = a->z - b->z; r->x = a->x - b->x; }
@@ -92,7 +92,7 @@ extern "C" void fn_800817c0(O *o) {
     w.b = 1.0f;
     u.a = -1.0f;
     u.b = -1.0f;
-    fn_8008f2e0(D_803848e8, *(V3 *)&o->x44, *(V3 *)&o->x54, *(V3 *)&o->x64, &u, &w, o->x84, o->x90 * w.a, o->x88, r);
+    fn_8008f2e0(D_803848e8, *(V3 *)&o->x44, *(V3 *)&o->x54, *(V3 *)&o->x64, o->x84, o->x90 * w.a, o->x88, r, &u, &w);
     fn_80081b58(o);
     draw(o);
     o->xa0 = 1;

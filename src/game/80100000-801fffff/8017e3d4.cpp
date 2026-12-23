@@ -17,8 +17,8 @@ static inline void ct(N *e, int n, N *prev) {
     e->x4 = prev;
     e->x8 = 0;
 }
-extern "C" void fn_8017e3d4(L *l, int key, u8 b, int c, int d, float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue);
-void fn_8017e3d4(L *l, int key, u8 b, int c, int d, float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue) {
+extern "C" void fn_8017e3d4(float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue, L *l, int key, u8 b, int c, int d);
+void fn_8017e3d4(float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue, L *l, int key, u8 b, int c, int d) {
     int n;
     N *e;
     if (sda_m6cbd == 0) return;

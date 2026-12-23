@@ -57,7 +57,7 @@ void fn_801ef5e0(Tgt *, V4 *);
 void fn_801ef7b8(Tgt *, V4 *);
 f32 fabsf_ptr(f32 *);
 f32 Rng_float(void *);
-u8 fn_8005f108(void *, f32, const V4 *, const V4 *, Hit *, int, int);
+u8 fn_8005f108(void *, const V4 *, const V4 *, f32, Hit *, int, int);
 f32 fn_8005fef4(void *, V4 *);
 f32 Random_float(char *);
 void fn_800e0028(char *, V4 *, f32);
@@ -152,7 +152,7 @@ extern "C" void fn_801eebd0(Swarm *o)
     Transform(m, &v);
     o->contactFlags.a0 = 0;
     o->contactFlags.a1 = 0;
-    if (!far && fn_8005f108(sda_m7538, 0.0f, &p, &v, &hit, 1, 0)) {
+    if (!far && fn_8005f108(sda_m7538, &p, &v, 0.0f, &hit, 1, 0)) {
         set4(&res, hit.pos.x, hit.pos.y, hit.pos.z, hit.pos.w);
         V4 *n = hit.n;
         o->normal.x = n->x;

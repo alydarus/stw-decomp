@@ -76,7 +76,7 @@ struct Grid {
         return 0;
     }
 };
-extern "C" u8 fn_8005f108(float r, Grid *g, const V3 *p, const V3 *d, Hit *hit, int k, int *steps) {
+extern "C" u8 fn_8005f108(Grid *g, const V3 *p, const V3 *d, float r, Hit *hit, int k, int *steps) {
     Hit best;
     Walk w;
     u32 ix, iz;

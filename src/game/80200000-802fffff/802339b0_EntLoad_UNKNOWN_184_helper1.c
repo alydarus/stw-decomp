@@ -10,7 +10,7 @@ typedef struct S802339b0 {
     s32 x34;
     f32 x38;
 } S802339b0;
-void fn_802339b0(S802339b0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 farg0, f32 farg1) {
+void fn_802339b0(S802339b0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, s32 arg3, s32 arg4) {
     f32 temp_f1;
     f32 temp_f2;
 

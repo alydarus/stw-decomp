@@ -16,7 +16,7 @@ struct ActivitySlot { char storage[0x80]; Owner *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
 struct Act05_SteerBase : Activity { Act05_SteerBase(Owner *, void *, f32); virtual ~Act05_SteerBase(); };    /* constructor 0x80017290 */
-extern "C" void fn_8001fe58(ActivitySlot *slot, void *a, f32 x) {
+extern "C" void fn_8001fe58(ActivitySlot *slot, f32 x, void *a) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act05_SteerBase(slot->owner, a, x);
     fn_80022bb8(slot->storage, 0);

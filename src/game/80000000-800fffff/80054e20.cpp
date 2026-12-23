@@ -35,7 +35,7 @@ double cos(double);
 double sin(double);
 Mgr *EntityManager_get_entity_mapped(char *, int id);
 Ent *fn_8006ec58(Cell *, u32);
-void fn_80071c04(int, V3 *, Cell **, int, u8 *, f32);
+void fn_80071c04(int, V3 *, f32, Cell **, int, u8 *);
 }
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
@@ -107,7 +107,7 @@ extern "C" Ent *fn_80054e20(Ent *ent, Ent *self, int mode, f32 ang)
     }
     V3 A = Heading(a);
     V3 B = Heading(b);
-    fn_80071c04(sda13_m7538, &ent->pos, list, 25, &cnt, 25.0f);
+    fn_80071c04(sda13_m7538, &ent->pos, 25.0f, list, 25, &cnt);
     for (i = 0; i < cnt; i++) {
         if (mode != 3) {
             for (e = list[i]->head; e; e = e->next) {

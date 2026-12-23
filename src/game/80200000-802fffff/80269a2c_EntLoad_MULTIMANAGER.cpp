@@ -41,13 +41,13 @@ extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Alloc__12MultiManagerFi(T_80174748 *, u32);
-extern "C" void Add__12MultiManagerFif(T_80174748 *, float, int);
+extern "C" void Add__12MultiManagerFfi(T_80174748 *, float, int);
 extern "C" T_80174748 *fn_80269a2c(char *self, char **argp) {
     char *s = *argp;
     T_80174748 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80174748;
     u32 i;
     Alloc__12MultiManagerFi(o, *(u32 *)(s + 0x38));
     for (i = 0; i < *(u32 *)(s + 0x38); i++)
-        Add__12MultiManagerFif(o, ((float *)(s + 0x3c))[i], ((int *)(s + 0xa4))[i]);
+        Add__12MultiManagerFfi(o, ((float *)(s + 0x3c))[i], ((int *)(s + 0xa4))[i]);
     return o;
 }

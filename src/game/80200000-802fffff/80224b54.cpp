@@ -18,7 +18,7 @@ extern int sda_m6630;
 extern void *sda_m6a54;
 extern "C" S8 *Table_get_word(void *, int);
 extern "C" float Rng_float(void *);
-extern "C" void fn_80224844(float, float, float, E *, V4 *, V4 *, void *);
+extern "C" void fn_80224844(E *, V4 *, V4 *, void *, float, float, float);
 extern "C" void fn_80197330(void *, const P *);
 /* The matrix pointer of a character is set in 8003c23c (8003c2b8 stw 0xac of the part at +0xe0), so the member is not const; it is read through a const character. */
 static inline M44 *Bones(const P *p) { return p->bone_matrices; }
@@ -70,7 +70,7 @@ extern "C" void fn_80224b54(float s, O *o, const P *p, void *q) {
         v.y = y;
         v.z = z;
         if (i == 0) v.y *= 1.4f;
-        fn_80224844(0.9f, 0.0f, rot, &o->x10[n], &pos, &v, q);
+        fn_80224844(&o->x10[n], &pos, &v, q, 0.9f, 0.0f, rot);
     }
     fn_80197330(sda_m6a54, p);
     o->xc = o->x8 = 0.200000048f * Rng_float(&sda_m6630) + 1.0f;

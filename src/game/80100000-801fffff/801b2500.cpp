@@ -110,7 +110,7 @@ void fn_800e0794(void *, s8);
 u8 fn_80264810(R *);
 void fn_8018109c(H *);
 void fn_8015a14c(int, O *, int);
-void fn_800714f0(int, O *, int, V3 *, float, int, int, int);
+void fn_800714f0(int, O *, float, int, V3 *, int, int, int);
 }
 static inline u8 Valid(H *h) {
     u8 ok;

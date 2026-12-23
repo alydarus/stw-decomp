@@ -107,7 +107,7 @@ void fn_8019740c(void *, V3 *);
 void fn_80197bb0(void *, V3 *);
 void FUN_80281a38(void *, V3 *, int, int);
 void fn_801472a8(void *, int);
-void fn_80071ecc(f32, void *, V4 *, O **, u8 *, int);
+void fn_80071ecc(void *, V4 *, O **, u8 *, int, f32);
 f32 fabsf_ptr(const f32 &);
 void Character_notify_ai_of_hit(O *, O *, int);
 void fn_8004e974(f32, f32, f32, O *, V4 *, V3 *, int, O *, int);
@@ -190,7 +190,7 @@ extern "C" void fn_80285af4(T *t) {
             }
             fn_801472a8(D_803a871c, 6);
             t->b10 = 0;
-            fn_80071ecc(10.0f, sda13_m7538, &pos, list, &t->b10, 0x32);
+            fn_80071ecc(sda13_m7538, &pos, list, &t->b10, 0x32, 10.0f);
             {
                 O *p = t->o;
                 f32 k = 1.0f;

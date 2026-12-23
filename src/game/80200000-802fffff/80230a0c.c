@@ -55,7 +55,7 @@ extern void fn_8018383c(int, char *, int);
 extern void fn_8015f5c4(char *, int);
 extern int fn_800d9fe0(char *, int, int, int, void *, int, M44 *);
 extern void *fn_80268b30(unsigned, char *, char *, int, int);
-extern N *__ct__10E_8003306cFPC2V4fi(void *, V4 *, O *, f32);
+extern N *__ct__10E_8003306cFPC2V4fi(void *, V4 *, f32, O *);
 extern char D_8038d280[];
 extern char D_8033bbc0[];
 extern char D_80309a18[];
@@ -130,7 +130,7 @@ void fn_80230a0c(O *o)
   }
   {
     void *r = fn_80268b30(0x90, D_8033bbc0, D_80309a18 + 0x172, 0x33, 4);
-    if (r) r = __ct__10E_8003306cFPC2V4fi(r, &p, o, o->x54);
+    if (r) r = __ct__10E_8003306cFPC2V4fi(r, &p, o->x54, o);
     o->x28 = r;
   }
   ((N *)o->x28)->x14 = o;

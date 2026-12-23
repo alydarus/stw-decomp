@@ -32,7 +32,7 @@ extern Game *sda_m7708;
 extern Mgr *D_804792c0;
 extern "C" u8 fn_80066998(Obj *o);
 extern "C" void FUN_801e84cc(Obj *o);
-extern "C" int fn_8027f0b0(Snd *s, f32 vol, int n, Chr *c);
+extern "C" int fn_8027f0b0(Snd *s, int n, Chr *c, f32 vol);
 
 extern "C" void fn_801e8e50(Obj *o) {
     if (fn_80066998(o) && !o->flags.f80) {
@@ -48,6 +48,6 @@ extern "C" void fn_801e8e50(Obj *o) {
                 break;
             }
         }
-        if (c && o->x24 == -1) o->x24 = fn_8027f0b0(&D_804792c0->x168, -1.0f, 1, c);
+        if (c && o->x24 == -1) o->x24 = fn_8027f0b0(&D_804792c0->x168, 1, c, -1.0f);
     }
 }

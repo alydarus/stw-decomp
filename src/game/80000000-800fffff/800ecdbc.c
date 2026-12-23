@@ -13,7 +13,7 @@ extern u8 fn_8008cd7c(void *, B *, float);
 extern void fn_80048d04(E *, int, B *, int, float);
 extern void fn_80042248(E *);
 extern void fn_8008c880(void *, int, int);
-int fn_800ecdbc(int a, E *e, int b, int c, int d, u8 flag, float f, float lim) {
+int fn_800ecdbc(float f, int a, E *e, int b, int c, int d, float lim, u8 flag) {
     int r = 0;
     B buf;
     if (e->walking) {

@@ -55,8 +55,8 @@ struct Chain {
     }
 };
 
-extern "C" void fn_8018027c(Chain *c, const char *name, u8 kind, int enabled, u8, int, int mode, f32 range, f32 b, f32 x18,
-                            f32 x20, f32 x24, f32 x28, f32 x2c, f32 x30, f32 x34, f32 x14) {
+extern "C" void fn_8018027c(f32 range, f32 b, f32 x18, f32 x20, f32 x24, f32 x28, f32 x2c, f32 x30, Chain *c, const char *name,
+                            u8 kind, int enabled, u8, int, int mode, f32 x34, f32 x14) {
     if (sda_m6cbd) {
         c->size = 0;
         c->append(fn_8026549c(name, 1));

@@ -54,7 +54,7 @@ struct Stats {
 extern "C" {
 extern Stats D_8038f4f4;
 extern Cell (*sda_m7538)[40];
-u8 fn_8005f5f8(f32 r, Cell (*grid)[40], const Pt *from, const Pt *dir, Contact *out, int *steps);
+u8 fn_8005f5f8(Cell (*grid)[40], const Pt *from, const Pt *dir, Contact *out, f32 r, int *steps);
 u8 fn_80086818(Cell *cell, const Pt *from, const Pt *dir, Contact *out, f32 r);
 }
 
@@ -70,7 +70,7 @@ extern "C" u8 fn_8008ab1c(const Walker *w, const Pt *from, const Pt *to, int tri
         d = Pt(to->x - at.x, to->y - at.y, to->z - at.z);
         steps = 1;
         if (d.x * d.x + d.z * d.z > 1.0f) {
-            hit = fn_8005f5f8(r, sda_m7538, &at, &d, out, &steps);
+            hit = fn_8005f5f8(sda_m7538, &at, &d, out, r, &steps);
         } else {
             hit = fn_80086818(&sda_m7538[(u32)(s32)(at.x + 320.0f) >> 4][(u32)(s32)(at.z + 320.0f) >> 4], &at, &d, out, r);
             break;

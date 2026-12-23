@@ -43,7 +43,7 @@ u8 fn_801b24c0(O *, P40 *);
 u8 fn_800489fc(P40 *, Sg *, int, u8, int *);
 u8 fn_80048858(P40 *, Sg *, int, int *, u8, float);
 void fn_80159fc0(int, P40 *);
-int fn_8004d500(P40 *, P44 *, int, u8, bool, F8 *, float);
+int fn_8004d500(P40 *, P44 *, int, u8, bool, float, F8 *);
 int fn_8004d584(P40 *, float, P40 *, int, u8, bool);
 void init_if_ready_b(H *, int, int);
 void fn_80180b20(H *, O *);
@@ -104,7 +104,7 @@ extern "C" u8 fn_801b1e84(O *o, P40 *e, Sg *s, u8 first, u8 c) {
             fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
             fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
             fl.a = o->s0; fl.b = o->s1; fl.c = o->s2; fl.d = o->s3;
-            res = fn_8004d500(e, g, k, o->alt, o->kind == 4, &fl, o->yaw);
+            res = fn_8004d500(e, g, k, o->alt, o->kind == 4, o->yaw, &fl);
         } else {
             res = fn_8004d584(e, o->yaw, o->owner, k, o->alt, o->kind == 4);
         }

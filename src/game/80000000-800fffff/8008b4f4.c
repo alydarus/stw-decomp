@@ -22,7 +22,7 @@ typedef struct {
     Character *owner;
 } Path;
 extern u8 fn_8008b620(Path *, s16 *, int *, V4 *, s16 *, int *, V4 *);
-extern u8 fn_8008a5a4(Path *, V3 *, V4 *, s16, s16, int *, int, float);
+extern u8 fn_8008a5a4(float, Path *, V3 *, V4 *, s16, s16, int *, int);
 extern u8 fn_8008b71c(Path *, V3 *, V4 *, V4 *, s16 *, s16 *, int *, float);
 static inline void set(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 u8 fn_8008b4f4(Path *path, int *test_count) {
@@ -41,7 +41,7 @@ u8 fn_8008b4f4(Path *path, int *test_count) {
         tests = 0;
         set(&vv.v, path->owner->x, path->height + path->owner->y, path->owner->z);
         if (owner_area == next_area) {
-            if (!fn_8008a5a4(path, &vv.v, &next, current_area, next_area, &tests, 0, radius)) {
+            if (!fn_8008a5a4(radius, path, &vv.v, &next, current_area, next_area, &tests, 0)) {
                 path->current++;
                 r = 1;
             }

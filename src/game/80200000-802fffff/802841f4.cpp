@@ -20,7 +20,7 @@ void fn_80284404(T *);
 void fn_801edaac(void *, int);
 void *fn_802847b0(T *, f32);
 void fn_80052efc(void *, O *);
-void fn_80201488(void *, f32, void *);
+void fn_80201488(void *, void *, f32);
 void fn_802013c4(void *);
 }
 static inline void playAt(O *o, int st, float t) {
@@ -55,11 +55,11 @@ extern "C" void fn_802841f4(T *t) {
                 void *r = fn_802847b0(t, t->v14 * t->v14);
                 if (r) {
                     fn_80052efc(r, t->o);
-                    fn_80201488(D_803d6c24, t->v14, r);
+                    fn_80201488(D_803d6c24, r, t->v14);
                     cnt = 0;
                 } else {
                     cnt++;
-                    if (cnt > 2) fn_80201488(D_803d6c24, t->v14, r);
+                    if (cnt > 2) fn_80201488(D_803d6c24, r, t->v14);
                 }
                 t->b11 = 1;
             }
