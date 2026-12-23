@@ -1,4 +1,6 @@
-/* FUN_80281a38 @ 80281a38  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review: GPT-6.2 Astra) */
+/* FUN_80281a38 @ 80281a38  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review: GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80281a58..80281a64 indexes the definition table directly by type.
+ * GC 80281240 defines the Ring and RingDef fields (mode, pos, timer, idx, type and def). GC 80281874 assigns id via 80281af8. */
 /* Takes the next free item of the pool (capacity +0, count +4, item pointers +0xc): -1 when full, otherwise it fills
  * the item (flag byte, type, the type's definition from the table at 8033fa04, the position, a zero float) and the
  * counter +0x1c (0 for flag 1, else the definition's +0x18 truncated minus one), then returns the item's +4.
@@ -12,49 +14,49 @@ struct V4 {
     f32 x, y, z, w;
 };
 
-struct Def_80281a38 {
+struct RingDef {
     u8 pad0[0x18];
-    f32 x18;
+    f32 count;
 };
 
-struct Item_80281a38 {
-    u8 x0;
+struct Ring {
+    u8 mode;
     u8 pad1[3];
-    int x4;
-    V4 x8;
-    f32 x18;
-    int x1c;
-    int x20;
-    Def_80281a38 *x24;
+    int id;
+    V4 pos;
+    f32 timer;
+    int idx;
+    int type;
+    RingDef *def;
 };
 
-struct S_80281a38 {
+struct Pool {
     int cap;
     int used;
     u8 pad8[4];
-    Item_80281a38 **items;
+    Ring **arr;
 };
 
 extern "C" {
-extern Def_80281a38 *D_8033fa04[];
+extern RingDef *D_8033fa04[];
 }
 
-extern "C" int FUN_80281a38(S_80281a38 *s, const V4 *v, int type, u8 flag)
+extern "C" int FUN_80281a38(Pool *s, const V4 *v, int type, u8 flag)
 {
     if (s->used < s->cap) {
-        Def_80281a38 *def = D_8033fa04[type];
-        Item_80281a38 *it = s->items[s->used];
-        it->x18 = 0.0f;
-        it->x0 = flag;
-        it->x20 = type;
-        it->x24 = def;
-        it->x8.x = v->x;
-        it->x8.y = v->y;
-        it->x8.z = v->z;
-        it->x8.w = v->w;
-        it->x1c = it->x0 == 1 ? 0 : (int)it->x24->x18 - 1;
+        RingDef *def = D_8033fa04[type];
+        Ring *it = s->arr[s->used];
+        it->timer = 0.0f;
+        it->mode = flag;
+        it->type = type;
+        it->def = def;
+        it->pos.x = v->x;
+        it->pos.y = v->y;
+        it->pos.z = v->z;
+        it->pos.w = v->w;
+        it->idx = it->mode == 1 ? 0 : (int)it->def->count - 1;
         int n = s->used++;
-        return s->items[n]->x4;
+        return s->arr[n]->id;
     }
     return -1;
 }

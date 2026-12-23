@@ -1,31 +1,35 @@
-/* fn_80283d80 @ 80283d80  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5)
- * Rewritten from its structural twin 8015390c (src/game/80100000-801fffff/8015390c_near_anim_start_8015390c.c), in the earlier public revision e42a817. */
+/* fn_80283d80 @ 80283d80  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * Rewritten from its structural twin 8015390c (src/game/80100000-801fffff/8015390c_near_anim_start_8015390c.c), in the earlier public revision e42a817.
+ * Clip IDs 0x66 and 0x67 follow game_enums.h. Activity flags follow 802871e0.
+ * gc_types.h puts owner at +4. ActorAnimView (+0xe0) and play() match GC 801c7538..75d4 (anim_player.h, anim_play.h). */
 //CPP
 #include "match/ctx.h"
+#include "include/game_enums.h"
+#include "include/anim_player.h"
 
-typedef struct { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } F800abb38;
-typedef struct { u8 pad0[0xb4]; int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; F800abb38 xd0; } N800abb38;
-typedef struct { u8 pad0[0xe0]; N800abb38 xe0; } O80283d80;
-typedef struct { unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:4; unsigned short pad2[1]; O80283d80 *x4; } T80283d80;
-extern "C" void fn_8007b3ec(void *);
-extern "C" void fn_800abb38(N800abb38 *, N800abb38 *);
-extern "C" void fn_80283d80(T80283d80 *t) {
-    O80283d80 *o = t->x4;
-    switch (o->xe0.xcc) {
-    case 0x66:
-        if (o->xe0.xd0.a0) fn_8007b3ec(&o->xe0);
-        o->xe0.xcc = 0x1a;
-        o->xe0.xb8 = 0.0f;
-        o->xe0.xbc = 1.0f;
-        o->xe0.xb4 = (int)(o->xe0.xb8 / 0.05f);
-        o->xe0.xd0.a0 = 1;
-        o->xe0.xc0 = o->xe0.xb8;
-        o->xe0.xc8 = o->xe0.xb4 + 2;
-        o->xe0.xc4 = (f32)(0.05f * o->xe0.xc8) - o->xe0.xc0;
-        fn_800abb38(&o->xe0, &o->xe0);
-        t->a2 = 1;
-        t->a1 = 1;
-        t->a6 = 8;
+struct Character {
+    u8 pad0[0xe0];
+    ActorAnimView anim;
+};
+
+struct Activity {
+    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, state : 4;
+    Character *owner;
+};
+
+extern "C" void fn_8007b3ec(ActorAnimView *);
+extern "C" void FUN_800abb38(ActorAnimView *, ActorAnimView *);
+#include "include/anim_play.h"
+
+extern "C" void fn_80283d80(Activity *activity)
+{
+    Character *owner = activity->owner;
+    switch (owner->anim.clip_id) {
+    case ANIM_POWER_ATTACK_CENTERED_GENERIC:
+        play(owner, 0x1a, 0.0f, 1.0f, 1);
+        activity->f2 = 1;
+        activity->f1 = 1;
+        activity->state = 8;
         break;
     }
 }

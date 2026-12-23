@@ -1,4 +1,7 @@
-/* 80287440 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerfP5Owner */
+/* 80287440 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerfP5Owner; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80287618 skips the UID copy on null, but 80287644 and 80287688 still dereference the target.
+ * GC 8028751c/68 and 80287584/d0 call the animation stop and start routines at 8007b3ec and 800abb38.
+ * Character offsets follow w6_types.h. game/player_800a8204.h gives turned at +0x1c4. GC 80287854 validates the target UID at +0x14. */
 //CPP
 #include "match/ctx.h"
 
@@ -13,18 +16,18 @@ struct OwnerV { virtual void v0(); virtual void v1(); virtual void v2(); virtual
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual u8 v44(); };
 struct Owner : OwnerV {
-    unsigned short h4, h6; char p0[0xc]; V4 v; V4 v24; char pad[0x44 - 0x34]; unsigned char x44; char pad45[0x50 - 0x45]; float x50; char pad54[0x58 - 0x54]; float x58, x5c, x60; char pad64[0xbc - 0x64];
-    B8 *xbc; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; char padc4[0xe0 - 0xc4];
-    Tm tm; char pad2[0x188 - 0xf0]; char *x188; char *x18c; char pad2b[0x194 - 0x190];
-    int n; float animTime; float animSpeed; float v1a0; float v1a4; int n2; int state; B8 f1b0;
-    char pad3[0x1c4 - 0x1b1]; unsigned char x1c4; char pad3b[0x233 - 0x1c5];
-    B8 f233; B8 f234; B8 f235; B8 f236; char x237, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
+    unsigned short h4, uid; char p0[0xc]; V4 v; V4 v24; char pad[0x44 - 0x34]; unsigned char phys_enabled; char pad45[0x50 - 0x45]; float yaw; char pad54[0x58 - 0x54]; float x58, x5c, x60; char pad64[0xbc - 0x64];
+    B8 *progress; struct C0 { char p[0x1d]; unsigned char b1d; } *power; char padc4[0xe0 - 0xc4];
+    Tm tm; char pad2[0x188 - 0xf0]; char *skeleton; char *bone_matrices; char pad2b[0x194 - 0x190];
+    int n; float anim_time; float anim_rate; float v1a0; float v1a4; int n2; int anim_id; B8 f1b0;
+    char pad3[0x1c4 - 0x1b1]; unsigned char turned; char pad3b[0x233 - 0x1c5];
+    B8 f233; B8 f234; B8 f235; B8 f236; char kill_flag, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
     unsigned char x240; char pad5[0x2e4 - 0x241]; V4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
-    struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; } *x310; char pad7[0x4fa - 0x314]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
-    void *x544; void *x548; char pad7c[0x5d0 - 0x54c]; B8 f5d0; B8 f5d1;
+    struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; } *stats; char pad7[0x4fa - 0x314]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
+    void *order_next; void *combat_mgr; char pad7c[0x5d0 - 0x54c]; B8 f5d0; B8 f5d1;
 };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
     Owner *owner; int id;
@@ -45,44 +48,44 @@ struct D_8033fa34;
 extern "C" void fn_80287a78(D_8033fa34 *);
 extern "C" void fn_80287b88(D_8033fa34 *);
 static inline void Play(Owner *o, int anim, float start_t) {
-    if (o->f1b0.b0) stop(&o->tm);
-    o->state = anim;
-    o->animTime = start_t;
-    o->animSpeed = 0.0f;
-    o->n = (int)(o->animTime / 0.05f);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    o->anim_id = anim;
+    o->anim_time = start_t;
+    o->anim_rate = 0.0f;
+    o->n = (int)(o->anim_time / 0.05f);
     o->f1b0.b0 = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 static inline void Face(Owner *o, const Owner *at) {
     float yaw = (float)fn_802d1ea0(at->v.x - o->v.x, at->v.z - o->v.z);
-    if (o->x50 != yaw) o->x1c4 = 1;
-    o->x50 = yaw;
+    if (o->yaw != yaw) o->turned = 1;
+    o->yaw = yaw;
 }
 struct D_8033fa34 : Activity {
-    Owner *tp; u32 tid; float x18; float x1c; char pad[0x10]; signed char b30;
+    Owner *target; u32 targetId; float x18; float x1c; char pad[0x10]; signed char b30;
     virtual void d0();
     D_8033fa34(Owner *o, float f, Owner *t);
 };
 D_8033fa34::D_8033fa34(Owner *o, float f, Owner *t) : Activity(o, 0x2a) {
-    tp = 0;
+    target = 0;
     o->f236.b5 = 1;
     o->f5d0.b3 = 1;
     o->f30c.b6 = 1;
-    if (o->state != 0x20) Play(o, 0x20, 0.0f);
-    else Play(o, 0x20, o->animTime);
+    if (o->anim_id != 0x20) Play(o, 0x20, 0.0f);
+    else Play(o, 0x20, o->anim_time);
     f2 = 0;
     f1 = 0;
     f4 = 0;
     b30 = -1;
-    fn_801edaac(o->xc0, 100);
-    tp = t;
-    if (t) tid = t->h6;
+    fn_801edaac(o->power, 100);
+    target = t;
+    if (t) targetId = t->uid;
     x18 = 0.0f;
     x1c = f;
     fn_801472a8(D_803a871c, 7);
     if (t->v44() || o->v44()) fn_800404ac(sda13_m7708);
-    Face(o, tp);
-    if (fn_801ee234(o->xc0)) fn_801ee260(o->xc0);
+    Face(o, target);
+    if (fn_801ee234(o->power)) fn_801ee260(o->power);
     fn_80287a78(this);
     fn_80287b88(this);
 }

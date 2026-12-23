@@ -1,4 +1,5 @@
-/* 802871e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Act802871e0FP5Actor */
+/* 802871e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Act802871e0FP5Actor; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * character_generated.h gives power at +0xc0 and invulnerable at +0x5d0 mask 0x10. The player start is FUN_800abb38 (gc_types.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -8,7 +9,7 @@ typedef signed char s8;
 struct Blender { char p0[16]; };
 extern "C" {
 void fn_8007b3ec(Blender *);
-void fn_800abb38(Blender *, Blender *);
+void FUN_800abb38(Blender *, Blender *);
 u8 fn_801ee234(void *);
 void fn_801ee260(void *);
 }
@@ -32,14 +33,14 @@ struct Animation {
         loopFrame = frame + 2;
         float end = 0.05f * (float)loopFrame;
         loopLength = end - loopStart;
-        fn_800abb38(&blender, &blender);
+        FUN_800abb38(&blender, &blender);
     }
 };
 struct Actor {
     char p0[0x14];
     float position[4];
     char p24[0xc0 - 0x24];
-    void *xc0;
+    void *power;
     char pc4[0xe0 - 0xc4];
     Animation animation;
     char p1b4[0x236 - 0x1b4];
@@ -47,7 +48,7 @@ struct Actor {
     char p237[0x30c - 0x237];
     u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1;
     char p30d[0x5d0 - 0x30d];
-    u8 c0 : 1, c1 : 1, c2 : 1, c3 : 1;
+    u8 c0 : 1, c1 : 1, c2 : 1, invulnerable : 1;
 };
 /* what an actor is doing; vtable 0x80311958 */
 struct Activity {
@@ -65,9 +66,9 @@ Act802871e0::Act802871e0(Actor *a) : Activity(a, 0x29) {
     a->a5 = 1;
     a->b6 = 1;
     f4 = 0;
-    a->c3 = 1;
+    a->invulnerable = 1;
     f1 = 0;
     f2 = 0;
     a->animation.Loop(0);
-    if (a->xc0 && fn_801ee234(a->xc0)) fn_801ee260(a->xc0);
+    if (a->power && fn_801ee234(a->power)) fn_801ee260(a->power);
 }
