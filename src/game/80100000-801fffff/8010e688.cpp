@@ -399,7 +399,7 @@ extern "C" int FUN_8010e688(Script *script)
                         FUN_801246fc(&boolKey, &script->bools, FUN_80112284(words, 1));
                         flag = FUN_80124540(&boolKey);
                         FUN_801246ac(&boolKey, -1);
-                        if (!((!FUN_801067fc(words, 3)) || !FUN_80106834(words, 2))) {
+                        if (FUN_801067fc(words, 3) && FUN_80106834(words, 2)) {
                             FUN_80007e84(&flag->name, FUN_80112284(words, 1));
                             flag->Set(FUN_80124890(FUN_80112284(words, 2), "true"));
                             if (3 < FUN_800f6cf4(words)) {
@@ -415,7 +415,7 @@ extern "C" int FUN_8010e688(Script *script)
                         FUN_80124508(&intKey, &script->ints, FUN_80112284(words, 1));
                         number = FUN_8012434c(&intKey);
                         FUN_801244b8(&intKey, -1);
-                        if (!((!FUN_801067fc(words, 3)) || !FUN_8010691c(words, 2))) {
+                        if (FUN_801067fc(words, 3) && FUN_8010691c(words, 2)) {
                             FUN_80007e84(&number->name, FUN_80112284(words, 1));
                             __ct__10UNI_STRINGFRC10UNI_STRING(&intValue, FUN_80112284(words, 2));
                             number->value = FUN_80106488(&intValue);
@@ -484,7 +484,7 @@ extern "C" int FUN_8010e688(Script *script)
                         FUN_80123f2c(&textureKey, &script->textures, FUN_80112284(words, 1));
                         texture = FUN_80123d70(&textureKey);
                         FUN_80123edc(&textureKey, -1);
-                        if (!((((!FUN_801067fc(words, 7)) || !FUN_80106974(words, 3)) || !FUN_80106974(words, 4)) || ((!FUN_80106974(words, 5) || !FUN_80106974(words, 6))))) {
+                        if (FUN_801067fc(words, 7) && FUN_80106974(words, 3) && FUN_80106974(words, 4) && FUN_80106974(words, 5) && FUN_80106974(words, 6)) {
                             FUN_80007e84(&texture->name, FUN_80112284(words, 1));
                             Page **sheet = FUN_80123c08(&script->pages, FUN_80112284(words, 2));
                             if (sheet == 0) {
@@ -513,7 +513,7 @@ extern "C" int FUN_8010e688(Script *script)
                         script->widget = FUN_80123a14(&spriteKey);
                         FUN_80123b80(&spriteKey, -1);
                         script->buttons = &script->widget->actions;
-                        if (!(((!FUN_801067fc(words, 7)) || !FUN_80106974(words, 3)) || ((!FUN_80106974(words, 4) || ((!FUN_80106974(words, 5) || !FUN_80106974(words, 6))))))) {
+                        if (FUN_801067fc(words, 7) && FUN_80106974(words, 3) && FUN_80106974(words, 4) && FUN_80106974(words, 5) && FUN_80106974(words, 6)) {
                             FUN_80007e84(&script->widget->name, FUN_80112284(words, 1));
                             Texture **found = FUN_801238ac(&script->textures, FUN_80112284(words, 2));
                             if (found == 0) {
@@ -535,13 +535,13 @@ extern "C" int FUN_8010e688(Script *script)
                             script->widget->width = script->widget->width << 0x10;
                             FUN_80124758(FUN_80112284(words, 6), &script->widget->height);
                             script->widget->height = script->widget->height << 0x10;
-                            if (!((!(FUN_800f6cf4(words) > 7)) || !FUN_80106974(words, 7))) {
+                            if (FUN_800f6cf4(words) > 7 && FUN_80106974(words, 7)) {
                                 FUN_80124758(FUN_80112284(words, 7), &script->widget->angle);
                                 script->widget->angle = script->widget->angle << 0x10;
                             } else {
                                 script->widget->angle = 0;
                             }
-                            if (!((!(FUN_800f6cf4(words) > 8)) || !FUN_80106974(words, 8))) {
+                            if (FUN_800f6cf4(words) > 8 && FUN_80106974(words, 8)) {
                                 FUN_80124758(FUN_80112284(words, 8), &script->widget->x10);
                             } else {
                                 script->widget->x10 = 0;
@@ -562,7 +562,7 @@ extern "C" int FUN_8010e688(Script *script)
                         script->widget = FUN_80123a14(&flipbookKey);
                         FUN_80123b80(&flipbookKey, -1);
                         script->buttons = &script->widget->actions;
-                        if (!((((!FUN_801067fc(words, 8)) || !FUN_80106974(words, 2)) || !FUN_80106974(words, 3)) || ((!FUN_80106974(words, 4) || !FUN_80106974(words, 5))))) {
+                        if (FUN_801067fc(words, 8) && FUN_80106974(words, 2) && FUN_80106974(words, 3) && FUN_80106974(words, 4) && FUN_80106974(words, 5)) {
                             Flipbook *flipbook = (Flipbook *)script->widget;
                             FUN_80007e84(&script->widget->name, FUN_80112284(words, 1));
                             FUN_80124758(FUN_80112284(words, 2), &script->widget->x);
@@ -576,7 +576,7 @@ extern "C" int FUN_8010e688(Script *script)
                             FUN_80124758(FUN_80112284(words, 5), &script->widget->height);
                             unsigned int next = 6;
                             script->widget->height = script->widget->height << 0x10;
-                            if (!((!(FUN_800f6cf4(words) > 6)) || !FUN_80106974(words, 6))) {
+                            if (FUN_800f6cf4(words) > 6 && FUN_80106974(words, 6)) {
                                 FUN_80124758(FUN_80112284(words, 6), &script->widget->angle);
                                 next = 7;
                                 script->widget->angle = script->widget->angle << 0x10;
@@ -618,7 +618,7 @@ extern "C" int FUN_8010e688(Script *script)
                         script->widget = FUN_80123a14(&buttonKey);
                         FUN_80123b80(&buttonKey, -1);
                         script->buttons = &script->widget->actions;
-                        if (!((((!FUN_801067fc(words, 10)) || !FUN_80106974(words, 6)) || !FUN_80106974(words, 7)) || ((!FUN_80106974(words, 8) || !FUN_80106974(words, 9))))) {
+                        if (FUN_801067fc(words, 10) && FUN_80106974(words, 6) && FUN_80106974(words, 7) && FUN_80106974(words, 8) && FUN_80106974(words, 9)) {
                             FUN_80007e84(&script->widget->name, FUN_80112284(words, 1));
                             Texture **texture = FUN_801238ac(&script->textures, FUN_80112284(words, 2));
                             if (texture == 0) {
@@ -654,13 +654,13 @@ extern "C" int FUN_8010e688(Script *script)
                             script->widget->width = script->widget->width << 0x10;
                             FUN_80124758(FUN_80112284(words, 9), &script->widget->height);
                             script->widget->height = script->widget->height << 0x10;
-                            if (!((!(FUN_800f6cf4(words) > 10)) || !FUN_80106974(words, 10))) {
+                            if (FUN_800f6cf4(words) > 10 && FUN_80106974(words, 10)) {
                                 FUN_80124758(FUN_80112284(words, 10), &script->widget->angle);
                                 script->widget->angle = script->widget->angle << 0x10;
                             } else {
                                 script->widget->angle = 0;
                             }
-                            if (!((!(FUN_800f6cf4(words) > 11)) || !FUN_80106974(words, 11))) {
+                            if (FUN_800f6cf4(words) > 11 && FUN_80106974(words, 11)) {
                                 FUN_80124758(FUN_80112284(words, 11), &script->widget->x10);
                             } else {
                                 script->widget->x10 = 0;
@@ -687,7 +687,7 @@ extern "C" int FUN_8010e688(Script *script)
                         script->widget = slider;
                         FUN_80123b80(&sliderKey, -1);
                         script->buttons = &script->widget->actions;
-                        if (!((((!FUN_801067fc(words, 13)) || !FUN_80106974(words, 6)) || !FUN_80106974(words, 7)) || ((!FUN_80106974(words, 8) || !FUN_80106974(words, 9))))) {
+                        if (FUN_801067fc(words, 13) && FUN_80106974(words, 6) && FUN_80106974(words, 7) && FUN_80106974(words, 8) && FUN_80106974(words, 9)) {
                             if (FUN_80122ef8(&script->ints, FUN_80112284(words, 10)) == 0) {
                                 goto LAB_8010fe18;
                             }
@@ -740,13 +740,13 @@ extern "C" int FUN_8010e688(Script *script)
                             FUN_801244b8(&sliderValueKey, -1);
                             FUN_80124758(FUN_80112284(words, 11), &slider->stepX);
                             FUN_80124758(FUN_80112284(words, 12), &slider->stepY);
-                            if (!((!(FUN_800f6cf4(words) > 12)) || !FUN_80106974(words, 12))) {
+                            if (FUN_800f6cf4(words) > 12 && FUN_80106974(words, 12)) {
                                 FUN_80124758(FUN_80112284(words, 12), &script->widget->angle);
                                 script->widget->angle = script->widget->angle << 0x10;
                             } else {
                                 script->widget->angle = 0;
                             }
-                            if (!((!(FUN_800f6cf4(words) > 13)) || !FUN_80106974(words, 13))) {
+                            if (FUN_800f6cf4(words) > 13 && FUN_80106974(words, 13)) {
                                 FUN_80124758(FUN_80112284(words, 13), &script->widget->x10);
                             } else {
                                 script->widget->x10 = 0;
@@ -797,7 +797,7 @@ LAB_8010fe18:;
                             script->widget->x = script->widget->x << 0x10;
                             FUN_80124758(FUN_80112284(words, 4), &num->y);
                             script->widget->y = script->widget->y << 0x10;
-                            if (!(!(FUN_800f6cf4(words) > 8))) {
+                            if (FUN_800f6cf4(words) > 8) {
                                 FUN_80124758(FUN_80112284(words, 5), &num->width);
                                 script->widget->width = script->widget->width << 0x10;
                                 FUN_80124758(FUN_80112284(words, 6), &num->height);
@@ -841,7 +841,7 @@ LAB_8010fe18:;
                             }
                             textWidget->labels[0] = label ? *label : 0;
                             textWidget->counters[0] = counter ? *counter : 0;
-                            if (!(!(FUN_800f6cf4(words) > 10))) {
+                            if (FUN_800f6cf4(words) > 10) {
                                 label = FUN_80120450(&script->labels, FUN_80112284(words, 3));
                                 counter = FUN_80122ef8(&script->ints, FUN_80112284(words, 3));
                                 textWidget->labels[1] = label ? *label : 0;
@@ -865,7 +865,7 @@ LAB_8010fe18:;
                                 FUN_80124758(FUN_80112284(words, 9), &textWidget->height);
                                 script->widget->height = script->widget->height << 0x10;
                                 FUN_80124758(FUN_80112284(words, 10), &textWidget->font);
-                                if (!((!(FUN_800f6cf4(words) > 11)) || !FUN_80106974(words, 11))) {
+                                if (FUN_800f6cf4(words) > 11 && FUN_80106974(words, 11)) {
                                     FUN_80124758(FUN_80112284(words, 11), &textWidget->align);
                                 } else {
                                     textWidget->align = 5;
@@ -882,7 +882,7 @@ LAB_8010fe18:;
                                 FUN_80124758(FUN_80112284(words, 6), &textWidget->height);
                                 script->widget->height = script->widget->height << 0x10;
                                 FUN_80124758(FUN_80112284(words, 7), &textWidget->font);
-                                if (!((!(FUN_800f6cf4(words) > 8)) || !FUN_80106974(words, 8))) {
+                                if (FUN_800f6cf4(words) > 8 && FUN_80106974(words, 8)) {
                                     FUN_80124758(FUN_80112284(words, 8), &textWidget->align);
                                 } else {
                                     textWidget->align = 5;
