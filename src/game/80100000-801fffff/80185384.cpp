@@ -25,7 +25,7 @@ int fn_8017f13c(void *);
 void fn_80180490(void *, char *, int, u8);
 void fn_8018027c(float, float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int, float, float);
 void fn_8017fc88(void *, char *, int, u8);
-void fn(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
+void fn_8017fb20(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
 struct E *fn_80189890(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];
@@ -443,7 +443,7 @@ extern "C" int fn_80185384(P *p, int arg)
             int v;
             p->x21d = 0;
             strlen(p->x94);
-            fn(p->x24, p->x1c, p->x1c0, p->x1c4, p->x1c8, p->x1cc, p->x1dc, &D_803b55f4[sda13_m6d10], p->x94, p->x28, p->x2a0, p->x228, 0, p->x2c);
+            fn_8017fb20(p->x24, p->x1c, p->x1c0, p->x1c4, p->x1c8, p->x1cc, p->x1dc, &D_803b55f4[sda13_m6d10], p->x94, p->x28, p->x2a0, p->x228, 0, p->x2c);
             if (!p->x208[p->x22c] || p->x21b) {
                 DE *d;
                 d = sda13_m6d64.push();

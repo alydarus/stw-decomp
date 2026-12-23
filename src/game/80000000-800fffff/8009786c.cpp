@@ -4,15 +4,17 @@
 
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct S3 { virtual void a() = 0; }; struct S4 { virtual void a() = 0; }; struct S5 { virtual void a() = 0; };    /* 0 in vtable 0x80316C4C */
 struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
-struct Y { ~Y(); char d[8]; };
-struct M { void f(); ~M(); char d[0x218]; };
+struct SharedTextures { ~SharedTextures(); char d[8]; };
+struct Grid_8020d9e8 { void f(); ~Grid_8020d9e8(); char d[0x218]; };
 struct X_8020e424 { void Release(); char d[0xc]; };    /* 8020e424 */
 struct N_800988c0 : X_8020e424 { ~N_800988c0(); };    /* 800988c0 */
-struct W { M m; ~W() {} };
-extern void fn(void *, int);
-struct Dd_8031b1d0 : P, Y { M m[2]; W w; N_800988c0 b[2]; virtual void a(); virtual ~Dd_8031b1d0(); };
-Dd_8031b1d0::~Dd_8031b1d0() { fn(q, 1); m[0].f(); b[0].Release(); m[1].f(); b[1].Release(); }
+struct W { Grid_8020d9e8 m; ~W() {} };
+extern "C" void __dt__8SkeletonFv(void *, int);
+struct Dd_8031b1d0 : P, SharedTextures { Grid_8020d9e8 m[2]; W w; N_800988c0 b[2]; virtual void a(); virtual ~Dd_8031b1d0(); };
+Dd_8031b1d0::~Dd_8031b1d0() { __dt__8SkeletonFv(q, 1); m[0].f(); b[0].Release(); m[1].f(); b[1].Release(); }

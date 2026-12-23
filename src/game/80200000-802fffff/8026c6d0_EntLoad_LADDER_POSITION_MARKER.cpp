@@ -8,7 +8,8 @@ typedef unsigned long size_t;
 struct V3 { float x, y, z; };
 struct Q { char p[0xc]; V3 xc; float x18; char p1c[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; };
 extern char D_8033e328[], D_8030daf8[];
-void *operator new(size_t, void *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
+inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(size_t, void *p) { return p; }
 struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };

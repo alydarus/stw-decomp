@@ -7,7 +7,7 @@ typedef struct { char p[0x10]; char *x10; char **x14; char p18[4]; char *x1c; ch
 extern char D_802f59a0[];
 extern char D_8031bc78[];
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern char *fn_800aa0cc(T *, char *, int);
+extern char *Find__4TextFPcc(T *, char *, int);
 extern void memcpy(void *, void *, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -51,8 +51,8 @@ void fn_800a9e0c(T *o, char *str) {
         }
         n = 0;
         while (*p) {
-            if (!(s = fn_800aa0cc(o, p, '['))) break;
-            if (!(e = fn_800aa0cc(o, s, ']'))) break;
+            if (!(s = Find__4TextFPcc(o, p, '['))) break;
+            if (!(e = Find__4TextFPcc(o, s, ']'))) break;
             if ((u8)cnt) {
                 k = e - (s + 1);
                 la += k + 1;
@@ -64,7 +64,7 @@ void fn_800a9e0c(T *o, char *str) {
                 o->x14[n] = o->x10 + pa;
                 pa += k;
             }
-            if ((s = fn_800aa0cc(o, p, '{')) && (e = fn_800aa0cc(o, s, '}'))) {
+            if ((s = Find__4TextFPcc(o, p, '{')) && (e = Find__4TextFPcc(o, s, '}'))) {
                 if ((u8)cnt) {
                     k = e - (s + 1);
                     lb += k + 1;

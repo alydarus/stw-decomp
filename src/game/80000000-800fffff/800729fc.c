@@ -7,7 +7,7 @@ typedef struct W { char p[0x6a400]; f32 lim; } W;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern W *sda_m7538;
-extern f32 fn_80012ad0(f32 *);
+extern f32 fabsf_ptr(f32 *);
 extern u8 fn_800601dc(W *, V3 *, V4 *, int, int, f32);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
@@ -92,11 +92,11 @@ int fn_800729fc(void * __restrict unused, V3 * __restrict a, const V3 * __restri
         y *= inv;
         z *= inv;
         t1 = xs - nx;
-        if (fn_80012ad0(&t1) > 0.0001f) goto done;
+        if (fabsf_ptr(&t1) > 0.0001f) goto done;
         t2 = y - ny;
-        if (fn_80012ad0(&t2) > 0.0001f) goto done;
+        if (fabsf_ptr(&t2) > 0.0001f) goto done;
         t3 = z - nz;
-        fn_80012ad0(&t3);
+        fabsf_ptr(&t3);
     }
 done:
     return !fn_800601dc(sda_m7538, a, &d, 1, 0, 0.0f);

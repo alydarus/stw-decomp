@@ -21,7 +21,7 @@ extern "C" G *sda_m6d74;
 extern "C" H *sda_m6d70;
 extern "C" u8 fn_8015b128(int);
 extern "C" u8 fn_8015b440(int);
-extern "C" int fn_80206120(R *, int);
+extern "C" int Rng_int(R *, int);
 static inline F *pick(L *p, int r) {
     int i = 0;
     while (p) {
@@ -39,7 +39,7 @@ void fn_801cf47c(int idx) {
     if (fn_8015b440(2)) return;
     {
         T *t = &sda_m6e30;
-        int r = fn_80206120(&sda_m6630, ((u8 *)t->x4)[idx * t->x2 * 12 + 8] - 1);
+        int r = Rng_int(&sda_m6630, ((u8 *)t->x4)[idx * t->x2 * 12 + 8] - 1);
         F *f = pick(t->x4[idx * t->x2].x0, r);
         if (f) {
             V3 v;

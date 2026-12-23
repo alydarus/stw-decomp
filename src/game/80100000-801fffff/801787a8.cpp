@@ -22,9 +22,9 @@ struct O {
 };
 extern "C" float sda_m7528;
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
-extern "C" float fn_80206100(void *);
+extern "C" float Rng_float(void *);
 extern "C" int sda_m6630;
-static inline float rnd() { return fn_80206100(&sda_m6630); }
+static inline float rnd() { return Rng_float(&sda_m6630); }
 extern "C" const float sda2_m5814;
 extern "C" void fn_80179060(O *);
 extern "C" void fn_801787a8(O *o) {

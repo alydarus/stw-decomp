@@ -17,12 +17,12 @@ typedef struct {
 } KeyTable;
 
 extern char D_8038b774[];
-void fn_800a94a8(char *, Key *);
+void Handle__8ItemListFPC7Message(char *, Key *);
 
 void fn_8019a4c4(KeyTable *table) {
     int i;
 
     for (i = 0; i < table->activeCount; i++) {
-        fn_800a94a8(D_8038b774, table->entries[table->indices[i]].key);
+        Handle__8ItemListFPC7Message(D_8038b774, table->entries[table->indices[i]].key);
     }
 }

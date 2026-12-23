@@ -25,7 +25,7 @@ static inline void fade(O *o) {
     if (o->alpha > 2) o->alpha -= 2;
     else o->alpha = 0;
 }
-extern "C" void fn(O *o) {
+extern "C" void fn_801bf7bc(O *o) {
     if (fn_80066434(o) && fn_80066610(o)->vis(sda_m7708) && D_804575a0[0] == 0) {
         V3 d;
         V3 *pd = &d;

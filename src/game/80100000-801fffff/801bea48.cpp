@@ -57,7 +57,7 @@ struct VO {
 extern "C" u8 fn_80066434(void);
 extern "C" u8 fn_800570d0(void *);
 extern "C" void fn_800570c0(void *);
-extern "C" void fn_80066f40(void *, int, void *);
+extern "C" void EntityManager_trigger(void *, int, void *);
 extern "C" void fn_80066840(void *);
 struct O {
     char p[0x78]; int x78; char q[4]; int x80; char r[0x9c - 0x84]; TT *user; unsigned state; float start; char s[4]; u8 xac; 
@@ -68,7 +68,7 @@ extern "C" void fn_801bea48(O *o, VO *a, u8 b) {
     t = a->g();
     if (t->char_type == 0) {
         int k = fn_800570d0(t->progress) ? (o->x78 == 11) : (o->x78 == 10);
-        if (k) { fn_80066f40(&D_8035b330, o->x80, t); return; }
+        if (k) { EntityManager_trigger(&D_8035b330, o->x80, t); return; }
     }
     if (o->x78 == 10) fn_800570c0(t->progress);
     o->user = t;

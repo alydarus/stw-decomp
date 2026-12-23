@@ -63,10 +63,10 @@ extern const Col sda2_m20d8;
 extern Clock D_80360434[];
 double cos(double);
 double sin(double);
-f32 fn_80206100(Rng *);
-int fn_80206140(Rng *, int, int);
+f32 Rng_float(Rng *);
+int Rng_range(Rng *, int, int);
 void fn_80071118(void *, V4 *, V4 *);
-u8 fn_80194268(void *, int);
+u8 neg_minus_one(void *, int);
 void fn_80194014(void *, int *, int);
 }
 static inline int Round(f32 x) { return x >= 0.0f ? (int)(0.5f + x) : (int)(x - 0.5f); }
@@ -96,7 +96,7 @@ static inline void Stop(O *o) {
     o->stopped = 1;
     for (int i = 0; i < 10; i++) {
         int *id = &o->effects[i];
-        if (!fn_80194268(sda13_m6a54, *id)) break;
+        if (!neg_minus_one(sda13_m6a54, *id)) break;
         fn_80194014(sda13_m6a54, id, 1);
     }
 }
@@ -119,12 +119,12 @@ extern "C" bool fn_80212bbc(O *o, f32 dt)
                         pos->y += 1.0f;
                         fn_80071118(sda13_m7538, pos, &out);
                         pos->y += 0.1f;
-                        RotY(&m, -3.1415927f + 2.0f * (3.1415927f * fn_80206100(&sda13_m6630)));
-                        Scale(&m, 2.0f + fn_80206100(&sda13_m6630), 0.0f, 2.0f + fn_80206100(&sda13_m6630));
+                        RotY(&m, -3.1415927f + 2.0f * (3.1415927f * Rng_float(&sda13_m6630)));
+                        Scale(&m, 2.0f + Rng_float(&sda13_m6630), 0.0f, 2.0f + Rng_float(&sda13_m6630));
                         Translate(&m, *pos);
                         o->sprites[j].m = m;
-                        u8 r = fn_80206140(&sda13_m6630, 100, 0x80);
-                        int g = fn_80206140(&sda13_m6630, 0x3c, 0x50);
+                        u8 r = Rng_range(&sda13_m6630, 100, 0x80);
+                        int g = Rng_range(&sda13_m6630, 0x3c, 0x50);
                         Col c = sda2_m20d8;
                         c.r = r;
                         c.g = g;

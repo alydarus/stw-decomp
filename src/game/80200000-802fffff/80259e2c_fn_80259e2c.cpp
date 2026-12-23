@@ -51,8 +51,8 @@ extern "C" {
 extern f32 D_80360434[];
 extern char D_803c8678[];
 void fn_8007b3ec(Animation *);
-void fn_800abb38(Animation *, Animation *);
-void fn_801bda40(void *, Actor *, f32, s16, Actor *);
+void FUN_800abb38(Animation *, Animation *);
+void Light__5BurnsFP9Charactersfi(void *, Actor *, f32, s16, Actor *);
 void fn_80046d04(Actor *, int, u32);
 }
 
@@ -73,7 +73,7 @@ static inline void play(Actor *act, int id)
     act->anim.start = act->anim.time;
     act->anim.end = act->anim.frame + 2;
     act->anim.length = frames_to_time(act->anim.end) - act->anim.start;
-    fn_800abb38(&act->anim, &act->anim);
+    FUN_800abb38(&act->anim, &act->anim);
 }
 
 extern "C" void fn_80259e2c(Task *task)
@@ -86,7 +86,7 @@ extern "C" void fn_80259e2c(Task *task)
     task->done = 0;
     task->until = D_80360434[0] + 3.0f;
     task->armed = 1;
-    fn_801bda40(D_803c8678, task->actor, 10.0f, -1, 0);
+    Light__5BurnsFP9Charactersfi(D_803c8678, task->actor, 10.0f, -1, 0);
     task->actor->flags.b2 = 1;
     task->actor->flags.b5 = 1;
     fn_80046d04(task->actor, 0x22, 10);

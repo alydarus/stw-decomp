@@ -51,7 +51,7 @@ extern Projectiles D_803c76ec;
 extern char D_803d6c24[];
 extern Tm D_80360434;
 extern Grid *sda_m7538;
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 double cos(double);
 double sin(double);
 unsigned char fn_8005f108(Grid *, float, V4 *, V4 *, Hit *, int, int);
@@ -82,7 +82,7 @@ inline void RotY(V4 &v, float a) {
 void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to) {
     Hit hit;
     V4 d = *to - *from;
-    float heading = (float)fn_802d1ea0(d.x, d.z);
+    float heading = (float)atan2(d.x, d.z);
     float left = 1.5707964f + heading;
     float leftAng = Wrap(left);
     float rightAng = Wrap(heading - 1.5707964f);

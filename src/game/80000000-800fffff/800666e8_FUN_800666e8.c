@@ -10,8 +10,8 @@ typedef struct Entity {
 typedef struct EntityManager EntityManager;
 
 extern EntityManager D_8035b330;
-void fn_80066f40(EntityManager *, u32 id, void *who);
+void EntityManager_trigger(EntityManager *, u32 id, void *who);
 
 void fn_800666e8(const Entity *e, void *who) {
-    if (e->target_id != 0) fn_80066f40(&D_8035b330, e->target_id, who);
+    if (e->target_id != 0) EntityManager_trigger(&D_8035b330, e->target_id, who);
 }

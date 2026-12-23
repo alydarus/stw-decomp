@@ -15,7 +15,7 @@ extern char D_802f6288[];
 extern const S2 sda2_m6804;
 extern void fn_800765fc(D2 *, int, int);
 extern int FUN_80077eb8(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
-void fn_800c97a4(O *o) {
+void Hide__13Part_800c97a4Fv(O *o) {
     if (o->text_handle != -1) {
         C4 col;
         S2 sz;

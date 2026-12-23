@@ -80,7 +80,7 @@ struct Lever : Entity_8031B858 {
 extern "C" {
 extern EntityManager D_8035b330;
 u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
-void fn_80066f40(EntityManager *, int id, Entity *by);     /* triggers an entity */
+void EntityManager_trigger(EntityManager *, int id, Entity *by);     /* triggers an entity */
 void fn_800440ec(Character *, Order *, u8);     /* gives it the order */
 void fn_8015f5b0(Sound **);
 void fn_80230ec4(Lever *);
@@ -102,6 +102,6 @@ void Lever::Trigger(Entity *by) {
             }
         }
         user = by;
-        if (!on) fn_80066f40(&D_8035b330, x5c, by);
+        if (!on) EntityManager_trigger(&D_8035b330, x5c, by);
     }
 }

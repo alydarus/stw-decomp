@@ -16,14 +16,14 @@ typedef struct { float now; float step; char p8[8]; } DT;
 extern DT D_80360434;
 extern char D_803c76ec[];
 extern char sda_m6630;
-extern u8 fn_801ee234(void *);
+extern u8 Rage_is_active(void *);
 extern void fn_801b88b0(void *, int, A *, u8 *);
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 extern void fn_801e37b8(O *);
 void fn_801e3560(O *o) {
     o->target = o->owner->combat_mgr->navigator->target;
     if (!o->target) return;
-    if (fn_801ee234(o->owner->power)) {
+    if (Rage_is_active(o->owner->power)) {
         o->x34 = 0.0f;
         o->f3c.a1 = 0;
         o->f3c.a2 = 0;
@@ -42,7 +42,7 @@ void fn_801e3560(O *o) {
         if (o->target->power->rage_mode || o->target->power->filling_blocked) {
             if (!o->f3c.a6) {
                 o->f3c.a6 = 1;
-                if (fn_80206100(&sda_m6630) < o->x2c) {
+                if (Rng_float(&sda_m6630) < o->x2c) {
                     o->f3c.a1 = 1;
                     o->x34 = 0.0f;
                     fn_801e37b8(o);

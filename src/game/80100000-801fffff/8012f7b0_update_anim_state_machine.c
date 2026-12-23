@@ -6,7 +6,7 @@
  * else hand it on to 8001ee28 unless it is 0x1b with state30c.b3 set */
 void fn_8001edc4(AIActivity *);
 void fn_8001ee28(AIActivity *, u8);
-void fn_8012f7b0(CombatModule *m) {
+void update_anim_state_machine(CombatModule *m) {
     AIChar *o = m->host;
     AIActivity *s;
     u8 f;

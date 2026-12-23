@@ -3,7 +3,7 @@
 struct Rider { char data[0xb4]; };
 
 extern "C" { void fn_8018f020(); void fn_8018f040(); void fn_8018f060(); void fn_8018f080();
-void fn_8018dda4(Rider *, int);
+void __ct__5RiderFP9Character(Rider *, int);
 void fn_8018c688(void *);
 extern char D_8031CCF0[]; }
 typedef void (*FP)();
@@ -16,7 +16,7 @@ struct C_8032e484 : B_8031ccf0 {
     int mf8;
     C_8032e484(int a, int b, int c, int d); virtual ~C_8032e484(); };
 C_8032e484::C_8032e484(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) {
-    fn_8018dda4(&rider, b);
+    __ct__5RiderFP9Character(&rider, b);
     mf8 = 0;
     fn_8018c688(this);
 }

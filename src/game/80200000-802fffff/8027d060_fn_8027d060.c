@@ -54,7 +54,7 @@ typedef struct { char p0[0xc]; EmitterList em; } System;
 extern f32 sda_m7528;
 typedef struct { int seed; } Rng;
 extern Rng sda_m6630;
-void inc_first(EmitterList *em, Handle *h);
+void fn_8019a710(EmitterList *em, Handle *h);
 int Rng_range(Rng *rng, int lo, int hi);
 
 static inline void v3_set(V3 *r, f32 x, f32 y, f32 z) { r->x = x; r->y = y; r->z = z; }
@@ -74,7 +74,7 @@ void fn_8027d060(Mote *m, const V3 *at, V3 pos, V3 dir, Style st, System *sys)
     v3_copy(&m->pos, &pos);
     m->k0c = st.k1c;
     m->k24 = st.k20;
-    inc_first(&sys->em, m->h);
+    fn_8019a710(&sys->em, m->h);
     v = &m->h->blk->vert[m->h->idx];
     v->p.x = at->x;
     v->p.y = at->y;

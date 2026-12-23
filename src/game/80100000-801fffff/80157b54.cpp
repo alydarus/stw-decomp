@@ -36,12 +36,12 @@ u8 fn_8015b440(u32 group);
 void fn_8015b354(u32 group);
 }
 static inline u32 PlayingIndex(u32 group) { return D_803a9240[group]; }
-struct O : Effect {    /* vtable 0x8032500C */
+struct O_80157b54 : Effect {    /* vtable 0x8032500C */
     Entry *entry;
     u8 requested;    /* set at 0x80157420 */
     void fn();
 };
-void O::fn() {
+void O_80157b54::fn() {
     requested = 0;
     if (entry) {
         if (fn_8015b128(entry->group) || fn_8015b440(entry->group)) {

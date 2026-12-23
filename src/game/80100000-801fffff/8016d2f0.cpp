@@ -13,7 +13,7 @@ extern "C" char D_803c5b88[];
 extern "C" bool sda_m6b88;
 extern "C" KT sda_m6ba8;
 extern "C" KT sda_m6b98;
-extern "C" int fn_802ce480(char *);
+extern "C" int atoi(char *);
 extern "C" void OSPanic(const char *, int, const char *, ...);
 extern "C" u16 fn_800e8a78(KT *, char *);
 static inline char get(S *s) {
@@ -89,7 +89,7 @@ static inline int num(void *a, S *s, u8 cm, u8 *ok) {
         *p = get(s);
     }
     { int k = *p; *p = 0; sda_m6b88 = k == '\n'; }
-    return fn_802ce480(D_803c5b88);
+    return atoi(D_803c5b88);
 }
 static inline int kw(void *a, S *s, u8 cm, u8 *ok) {
     char *w;

@@ -16,11 +16,11 @@ extern int sda_m6630;
 extern void *sda_m6a54;
 extern f32 sda_m7b14;
 extern const f32 sda2_m2c60, sda2_m2c5c, sda2_m2c58;
-int fn_80206140(int *, int, int);
+int Rng_range(int *, int, int);
 void fn_801971a4(void *, V4 *);
 void fn_801971d0(void *, V4 *);
 void fn_801956b0(void *, V4 *, V4 *);
-u8 fn_80194268(void *, int);
+u8 neg_minus_one(void *, int);
 void fn_80194014(void *, int *, int);
 static inline u8 bidx(Q *q, int j) {
     u8 idx;
@@ -44,7 +44,7 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
         Seg *sg;
         int j = 0;
         int c = 0;
-        int sel = fn_80206140(&sda_m6630, 0, o->x1110 - 1);
+        int sel = Rng_range(&sda_m6630, 0, o->x1110 - 1);
         int k;
         for (k = 0; (sg = sda_m7b20[o->x1100]->segs[k]) != 0; k++) {
             int m;
@@ -95,7 +95,7 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
                         if (o->x1100 == 0) fn_801971a4(sda_m6a54, &P);
                         else fn_801971d0(sda_m6a54, &P);
                     }
-                    if (fn_80206140(&sda_m6630, 0, 10) == 0) {
+                    if (Rng_range(&sda_m6630, 0, 10) == 0) {
                         V4 v;
                         f32 vz = P.z - o->pts[c].z;
                         f32 vy = P.y - o->pts[c].y;
@@ -123,7 +123,7 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
         if (o->x1104 <= sda2_m2c58) {
             for (i = 0; i < 0x20; i++) {
                 p = &((int *)o->h)[i];
-                if (!fn_80194268(sda_m6a54, *p)) break;
+                if (!neg_minus_one(sda_m6a54, *p)) break;
                 fn_80194014(sda_m6a54, p, 1);
             }
             return 0;

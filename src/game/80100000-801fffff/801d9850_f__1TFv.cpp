@@ -23,7 +23,7 @@ extern "C" void fn_800440ec(O *o, Q *p, u8 f);
 
 static inline u32 top_flag(const O *o) { return o->f233.b0; }
 
-struct T {
+struct T_801d9850 {
     char p0[0x20];
     O *owner;
     char p24[0x5c - 0x24];
@@ -31,7 +31,7 @@ struct T {
     void f();
 };
 
-void T::f()
+void T_801d9850::f()
 {
     O *o = owner;
 

@@ -22,8 +22,8 @@ typedef struct { char p0[0x188]; struct Skeleton *skeleton; M44 *mats; char p190
 typedef struct { char p0[4]; A *owner; char p8[0x18 - 8]; A *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
 extern int D_80351b98[];
 extern M44 D_803cc428;
-extern void fn_8005ab0c(const int *, Point *, const M44 *);
-extern void fn_8005ab3c(const int *, int, Point *, const M44 *);
+extern void WeaponVolume_world_points_single(const int *, Point *, const M44 *);
+extern void WeaponVolume_world_points(const int *, int, Point *, const M44 *);
 extern u8 fn_80047eac(void *, const Point *, int *, A *);
 extern void fn_80023fa4(void *, void *);
 extern int Character_TakeMeleeHit(A *, A *, void *);
@@ -61,9 +61,9 @@ u8 fn_801df59c(O *o)
     else
         bone = 0x3c;
     if (bone == 0x3c)
-        fn_8005ab0c(&own->weapon_kind, points, bone_mtx(own, tab, D_80351b98[own->weapon_kind]));
+        WeaponVolume_world_points_single(&own->weapon_kind, points, bone_mtx(own, tab, D_80351b98[own->weapon_kind]));
     else
-        fn_8005ab3c(&own->weapon_kind, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
+        WeaponVolume_world_points(&own->weapon_kind, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
     if (o->target && fn_80047eac(o->target, points, &hit_bone, o->owner)) {
         int res;
         fn_80023fa4(&o->fx, o->target);

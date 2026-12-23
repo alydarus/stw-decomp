@@ -1,6 +1,8 @@
 /* 800640a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__7DerivedFv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 typedef unsigned char u8;
 /* vtables 0x80316cc4 (Item_800641cc, destructor 800641cc, named as in its source) and 0x80316cd0 (this class); constructor 80064100 */

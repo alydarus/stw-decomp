@@ -14,7 +14,7 @@ typedef struct Number {
 extern char D_80323088[];
 extern void *fn_80101548(void *);
 
-Number *fn_800f0b24(Number *number) {
+Number *__ct__13Elem_800f0b24Fv(Number *number) {
     fn_80101548(number);
     number->vtbl = D_80323088;
     number->value = 0;

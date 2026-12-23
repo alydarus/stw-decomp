@@ -3,13 +3,13 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct String {
+struct WString {
     char *text;
-    String();     /* 0x80007f3c */
+    WString();     /* 0x80007f3c */
 };
 /* a flag of the menu, vtable 0x80323220 */
 struct FakeBool {
-    String name;
+    WString name;
     u8 value;
     int key;
     FakeBool();

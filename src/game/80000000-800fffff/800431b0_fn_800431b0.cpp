@@ -44,7 +44,7 @@ struct Fighter {
 
 extern "C" {
 extern f32 sda_m7f78;
-f32 fn_80012ad0(f32 *v);
+f32 fabsf_ptr(f32 *v);
 void fn_80022b5c(MoveBits *m, V4 *at);
 u8 FUN_8004279c(Fighter *f, f32 *h, V4 *at, f32 reach, f32 drop);
 void fn_80021c64(MoveBits *m);
@@ -71,7 +71,7 @@ void fn_800431b0(Fighter *o)
 {
     if (o->kind == 0x3f || o->kind == 0x48)
         return;
-    static f32 reach = fn_80012ad0(&sda_m7f78);
+    static f32 reach = fabsf_ptr(&sda_m7f78);
     if (o->hanging) {
         bool g = gripping(o);
         if (g && o->pos.y < -10000.0f) {

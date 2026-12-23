@@ -54,7 +54,7 @@ static const char *const pre_[] = {
 "gc_morph_targets.cpp"
 };
 extern "C" {
-void fn_8000ba74(F *, int);
+void __dt__10PackedFileFv(F *, int);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -87,5 +87,5 @@ extern "C" void fn_802731e8(O *o, const char *name) {
     h->xc += (u32)h;
     o->x0 = h;
     o->x8 = o->x0->x13;
-    fn_8000ba74((F *)fb, -1);
+    __dt__10PackedFileFv((F *)fb, -1);
 }

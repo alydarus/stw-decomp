@@ -80,7 +80,7 @@ extern "C" u16 sda_m7ff4;
 extern "C" f32 sda_m7ce0;
 extern "C" void fn_800ec86c(Pan *, const char *, ...);
 extern "C" void __register_global_object(Pan *, void *, char *);
-extern "C" void fn_80074884(void);
+extern "C" void __dt__4LineFv(void);
 extern "C" void fn_801f48d4(f32 *, f32, f32, f32);
 static inline void init(Pan *p, char *chain) {
     p->xa8.f80 = 0;
@@ -100,7 +100,7 @@ static inline void init(Pan *p, char *chain) {
     p->x90 = 10.0f;
     p->x94 = 430.0f;
     p->xa4 = 0x1e;
-    __register_global_object(p, fn_80074884, chain);
+    __register_global_object(p, __dt__4LineFv, chain);
 }
 static inline float clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 /* button tests: bit n of the pad state now (80385970) and one frame before (80385940) */

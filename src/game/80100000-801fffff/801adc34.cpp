@@ -56,7 +56,7 @@ static const char *const pre_[] = {
 "save_game.tpl"
 };
 extern "C" {
-void fn_8000ba74(F *, int);
+void __dt__10PackedFileFv(F *, int);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -77,5 +77,5 @@ extern "C" void fn_801adc34(void) {
     fn_80007fb4(&tmp, -1);
     ((F *)fb)->Skip(0x40);
     ((F *)fb)->Read(sda_m6988, 0x800);
-    fn_8000ba74((F *)fb, -1);
+    __dt__10PackedFileFv((F *)fb, -1);
 }

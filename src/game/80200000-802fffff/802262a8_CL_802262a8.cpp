@@ -1,5 +1,7 @@
 /* CL_802262a8 @ 802262a8  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
     virtual void Trigger(B *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
@@ -9,6 +11,6 @@ struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by thei
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
     short a, b; int c, d; int e; virtual ~B() { c = 0; d = 0; } };
-void fn_80268d78(void *);
+extern "C" void fn_80268d78(void *);
 struct D_80339bf0 : B { void *arr[4]; virtual void f10(); /* 0x80226618 */ virtual void Trigger(B *who); /* 0x80226644 */ virtual void f1C(); /* 0x80226694 */ virtual void f20(); /* 0x802267e0 */ virtual void OnEnable(); /* 0x8022692c */ virtual void OnDisable(); /* 0x80226a78 */ virtual ~D_80339bf0(); };
 D_80339bf0::~D_80339bf0() { unsigned i; for (i = 0; i < 4; i++) { if (arr[i]) { fn_80268d78(arr[i]); arr[i] = 0; } } }

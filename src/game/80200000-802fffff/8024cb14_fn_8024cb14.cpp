@@ -63,7 +63,7 @@ extern f32 D_80479958, D_8047995c, D_80479960, D_80479964, D_80479968, D_8047996
 extern f32 D_80479970, D_80479974, D_80479978, D_8047997c, D_80479980, D_80479984;
 f32 Rng_float(int *seed);
 void fn_8024d398(Pt *o, const V3 *v, const V3 *p, const C4 *c, void *q);
-void inc_first(char *p, Em *e);
+void fn_8019a710(char *p, Em *e);
 }
 
 extern "C" void fn_8024cb14(S *o, const V3 *a, int type, const P *p, void *e) {
@@ -126,6 +126,6 @@ extern "C" void fn_8024cb14(S *o, const V3 *a, int type, const P *p, void *e) {
         }
         Pt *t = &o->pts[i];
         fn_8024d398(t, a, &v, &col, e);
-        inc_first(o->x8 + 0xc, t->em());
+        fn_8019a710(o->x8 + 0xc, t->em());
     }
 }

@@ -24,14 +24,14 @@ extern void fn_80020b5c(S24c *, A *, int, int, int);
 extern void fn_80020c4c(S24c *, A *, int, int, int, float);
 extern void fn_80020d5c(S24c *, A *, int, int);
 extern void fn_80020e54(S24c *, A *, V3 *, int);
-extern void fn_8001f000(S24c *, int, A *, int, int);
+extern void Activities_StartDodge(S24c *, int, A *, int, int);
 extern void fn_80021190(S24c *, A *, int);
-extern void fn_80020f54(S24c *, A *, int *);
+extern void Activities_StartDeathStanding_v1(S24c *, A *, int *);
 extern void fn_80021200(S24c *, A *);
 extern void fn_80021034(S24c *, A *, int);
 extern float fn_80052c30(O *, A *, u16 *);
 extern void fn_800404ac(void *);
-extern float fn_80206100(int *);
+extern float Rng_float(int *);
 extern int sda_m6630;
 extern void *sda_m7708;
 static inline void set3(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
@@ -51,7 +51,7 @@ void fn_800525c0(O *o, u16 id, A *a, V3 *v, int b) {
             s->b1 = 1;
             s->b4 = 1;
             s->c3 = 1;
-            fn_80020f54(s, a, &t);
+            Activities_StartDeathStanding_v1(s, a, &t);
             return;
         }
     }
@@ -99,19 +99,19 @@ void fn_800525c0(O *o, u16 id, A *a, V3 *v, int b) {
         break;
     case 0x14: case 0x15: case 0x17:
         if (v->z < 0.1f) {
-            float r = fn_80206100(&sda_m6630);
+            float r = Rng_float(&sda_m6630);
             set3(v, 0.0f, 8.0f + r, 10.0f + r);
         }
         fn_80020e54(&o->activity, a, v, 1);
         break;
     case 0x24: case 0x25: case 0x27: {
-        float r = 4.0f * fn_80206100(&sda_m6630);
+        float r = 4.0f * Rng_float(&sda_m6630);
         set3(v, 0.0f, 10.0f + r, 12.0f + r);
         fn_80020e54(&o->activity, a, v, 1);
         break;
     }
     case 0xb:
-        fn_8001f000(s, 3, a, 1, 1);
+        Activities_StartDodge(s, 3, a, 1, 1);
         break;
     case 0xc:
         rel(o, a);
@@ -124,7 +124,7 @@ void fn_800525c0(O *o, u16 id, A *a, V3 *v, int b) {
         break;
     case 8:
         rel(o, a);
-        fn_80020f54(&o->activity, a, 0);
+        Activities_StartDeathStanding_v1(&o->activity, a, 0);
         break;
     case 0xd:
         fn_80021200(s, a);

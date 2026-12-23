@@ -29,7 +29,7 @@ struct Pool {
 
 extern "C" void FUN_80040bec(O *o);
 extern "C" void fn_80041ecc(O *o);
-extern "C" void fn_800430e8(O *o);
+extern "C" void f__10T_800430e8Fv(O *o);
 
 extern "C" void fn_8005cf8c(Pool *p) {
     int i, j, n;
@@ -39,5 +39,5 @@ extern "C" void fn_8005cf8c(Pool *p) {
         FUN_80040bec(&p->ents[k]);
     }
     for (j = 0; j < p->order.count; j++) fn_80041ecc(&p->ents[p->order[j]]);
-    for (n = 0; n < p->order.count; n++) fn_800430e8(&p->ents[p->order[n]]);
+    for (n = 0; n < p->order.count; n++) f__10T_800430e8Fv(&p->ents[p->order[n]]);
 }

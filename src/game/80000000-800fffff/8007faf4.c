@@ -12,7 +12,7 @@ extern void strcpy(char *, char *);
 
 extern int stricmp(char *, char *);
 
-int fn_8007faf4(void *t, char *s) {
+int Find__7PageSetFPCc(void *t, char *s) {
 
     char buf[8];
 

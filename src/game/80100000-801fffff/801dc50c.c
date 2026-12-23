@@ -9,7 +9,7 @@ typedef struct O { struct F8 x0; char p1[0xb]; void *xc; char p10[0x8]; Q *x18; 
 extern char D_80331710[];
 extern char D_803af484[];
 extern P *sda_m7708;
-extern void fn_80025c0c(O *, P *, int, int, int);
+extern void __ct__8ReactionFP9CharacteriP3HitPC5Place(O *, P *, int, int, int);
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 extern void fn_80023b50(O *);
@@ -17,7 +17,7 @@ extern void fn_801dfcc8(void *, P *);
 extern void fn_80204340(void *, int, P *);
 O *fn_801dc50c(O *o, P *p, int a, int b, int c) {
     float u;
-    fn_80025c0c(o, p, 0x24, a, b);
+    __ct__8ReactionFP9CharacteriP3HitPC5Place(o, p, 0x24, a, b);
     o->xc = D_80331710;
     p->state30c.a1 = 1;
     o->x0.a1 = 0;

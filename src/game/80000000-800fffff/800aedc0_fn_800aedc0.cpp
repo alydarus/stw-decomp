@@ -150,10 +150,10 @@ struct Act_800aedc0 {
 extern "C" Mtx44 D_8038cc50;
 
 extern "C" {
-double fn_802d1ea0(double, double);
-f32 fn_80012ad0(f32 *);
+double atan2(double, double);
+f32 fabsf_ptr(f32 *);
 void fn_800af584(int *first_anim, int back);
-void fn_8001e704(Act_800aedc0 *a, const V4 *goal);
+void SetMoveGoal__8ActivityFRC4Vec4(Act_800aedc0 *a, const V4 *goal);
 void fn_8007b3ec(void *anim);
 void FUN_800abb38(void *anim, void *anim2);
 void *fn_8015e8dc(Character *c, u32 kind);
@@ -222,7 +222,7 @@ static inline void set_yaw(Character *c, f32 yaw)
     c->yaw = yaw;
 }
 
-static inline f32 yaw_to(const Character *c, const V4 *p) { return fn_802d1ea0(p->x - c->pos.x, p->z - c->pos.z); }
+static inline f32 yaw_to(const Character *c, const V4 *p) { return atan2(p->x - c->pos.x, p->z - c->pos.z); }
 
 static inline u8 facing(Act_800aedc0 *a, const V4 *from, f32 *ang)
 {
@@ -233,7 +233,7 @@ static inline u8 facing(Act_800aedc0 *a, const V4 *from, f32 *ang)
     }
     *ang = yaw_to(a->owner, from);
     d = wrap(*ang - a->owner->yaw, TWO_PI);
-    if (fn_80012ad0(&d) < 1.5707964f)
+    if (fabsf_ptr(&d) < 1.5707964f)
         return 1;
     return 0;
 }
@@ -290,14 +290,14 @@ extern "C" void fn_800aedc0(Act_800aedc0 *a, const V4 *from, Character *attacker
             step = 1;
             Mtx44 *m = bone_mtx(a->owner, 0);
             goal = V4(m->m[0][3], m->m[1][3], m->m[2][3]);
-            fn_8001e704(a, &goal);
+            SetMoveGoal__8ActivityFRC4Vec4(a, &goal);
             a->owner->float180 = 0.0f;
         } else if (upright) {
             a->word14 = 1;
             step = 1;
             ground = a->owner->pos;
             ground.y -= a->owner->skeleton->entry((AnimId)(a->first_anim + step))->block04->float04;
-            fn_8001e704(a, &ground);
+            SetMoveGoal__8ActivityFRC4Vec4(a, &ground);
             frames = 0;
         } else {
             a->word14 = 0;

@@ -52,11 +52,11 @@ typedef struct {
     char pc0[6];
     u8 xc6;
 } T;
-extern void fn_80125968(T *, E *, int, f32);
-extern u8 fn_8012b0ac(T *, E *, f32);
-extern u8 fn_8012b22c(T *, E *, int, int, f32);
-extern u8 fn_800a1884(void *, int);
-extern f32 fn_80206100(void *);
+extern "C" void fn_80125968(T *, E *, int, f32);
+extern "C" u8 fn_8012b0ac(T *, E *, f32);
+extern "C" u8 fn_8012b22c(T *, E *, int, int, f32);
+extern "C" u8 fn_800a1884(void *, int);
+extern "C" f32 Rng_float(void *);
 extern int sda_m6630;
 static inline int rnd(f32 x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
@@ -114,7 +114,7 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
     t->xbc -= t->control->frame_time;
     if (!flag && !t->x74.b1) return;
     if (t->host != 0 && !(t->xbc < 0.0f) && !t->control->x108->b66.b0) return;
-    t->xbc = 5.0f * fn_80206100(&sda_m6630) + 5.0f;
+    t->xbc = 5.0f * Rng_float(&sda_m6630) + 5.0f;
     if (!flag && t->control->melee_flag == 1) return;
     if (!flag) {
         E *c;

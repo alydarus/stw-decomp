@@ -18,7 +18,7 @@ extern K_8014e810 D_803a64dc;
 extern L_8014e810 D_80448bc0;
 extern "C" void fn_80058058(char *, int, int, int, int, int, int);
 extern "C" int fn_800468e0(C_8014e810 *, int, G_8014e810 *, int);
-void *fn_80155e18();
+extern "C" void *fn_80155e18();
 extern "C" void notify_children(void *);
 
 extern "C" void fn_8014e810(O_8014e810 *o, u8 on, int k) {

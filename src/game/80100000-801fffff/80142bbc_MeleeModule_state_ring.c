@@ -2,13 +2,13 @@
 #include "match/ctx.h"
 #include "match/melee_module.h"
 typedef struct Melee800e9124 { u8 x0[4]; f32 x4; } Melee800e9124;
-Melee800e9124 *fn_800e9124(AIChar *);
+Melee800e9124 *AttackTable_get(AIChar *);
 
 void fn_80142bbc(MeleeModule *m) {
     Melee800e9124 *r;
     MeleeRing *ring;
 
-    r = fn_800e9124(m->base.host);
+    r = AttackTable_get(m->base.host);
     m->state = 4;
     ((MeleeRing *)m->base.x30)->xb0 = r->x4;
     ring = m->base.x30;

@@ -50,10 +50,10 @@ float fn_801b8ed8(void *, E *, W *, void *);
 void fn_8009f744(float, void *, E *);
 void fn_8001f78c(void *);
 void fn_80136414(Y *, V4 *, V4 *, int);
-void fn_80136654(Y *);
+void Stop__10MoveModuleFv(Y *);
 void fn_802556a0(void *, int);
 void fn_8002242c(void *, int);
-void fn_8012b900(X *, int);
+void Navigator_set_flag3c(X *, int);
 void fn_801edaac(C0 *, int);
 void fn_801b8e58(void *, V4 *, E *);
 void fn_80022494(void *, W *);
@@ -83,7 +83,7 @@ static inline void Steer(O *o) {
     o->x34->x70 = 0.15f;
 }
 static inline void Hold(O *o) {
-    fn_80136654(o->x34);
+    Stop__10MoveModuleFv(o->x34);
     o->x34->x65.a6 = 1;
 }
 static inline M44 *Bone(E *e, int k) {
@@ -271,7 +271,7 @@ extern "C" void fn_8013ad08(O *o) {
                 o->x8c = 8;
                 o->xbf.a1 = 0;
                 fn_8002242c(o->x2c->x24c, o->xa8[o->xbd]);
-                fn_8012b900(o->x30, 1);
+                Navigator_set_flag3c(o->x30, 1);
                 o->x88 = 0.0f;
                 o->x28->x128.a5 = 1;
             }

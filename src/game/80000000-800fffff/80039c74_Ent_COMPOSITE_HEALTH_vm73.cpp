@@ -22,15 +22,15 @@ struct S { Q *character; int uid; };
 struct O { char p[0x54]; int entity_ids[5]; S members[5]; s8 count; char p91[3]; float max_health; };
 struct D { char p[0x40]; };
 extern "C" D D_8035b330;
-extern "C" R *fn_8006a218(D *, int);
+extern "C" R *EntityManager_get_entity_mapped(D *, int);
 extern "C" void Ent_COMPOSITE_HEALTH_vm73(O *o);
 void Ent_COMPOSITE_HEALTH_vm73(O *o) {
     s8 i;
     o->count = 0;
     o->max_health = 0.0f;
     for (i = 0; i < 5; i++) {
-        if (fn_8006a218(&D_8035b330, o->entity_ids[i])->v42() != 0) {
-            Q *q = fn_8006a218(&D_8035b330, o->entity_ids[i])->v42();
+        if (EntityManager_get_entity_mapped(&D_8035b330, o->entity_ids[i])->v42() != 0) {
+            Q *q = EntityManager_get_entity_mapped(&D_8035b330, o->entity_ids[i])->v42();
             S *e = &o->members[o->count];
             e->character = q;
             if (q) e->uid = q->uid;

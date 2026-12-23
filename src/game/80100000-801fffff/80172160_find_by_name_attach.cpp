@@ -25,10 +25,10 @@ extern char D_802FE2B0[];
 extern char D_80358F58[];
 extern char D_8035B330[];
 void fn_80044034(SpawnChar *, int, O **);
-void fn_80044474(SpawnChar *, Spawner *, char *, int);
+void fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(SpawnChar *, Spawner *, char *, int);
 SpawnChar *fn_8005bf10(char *, int, char *);
 void Entity_set_enabled(Spawner *, int);
-void fn_80066f40(char *, u32, Spawner *);
+void EntityManager_trigger(char *, u32, Spawner *);
 int strcmp(int, char *);
 }
 extern "C" void fn_80172160(Spawner *p, int a, int b) {
@@ -45,6 +45,6 @@ char *name; O *found; u32 i; O *obj;
     if (p->x90 != 0) fn_80044034(p->x84, (u8)p->x90, p->x88);
     p->x84->x558 = found;
     p->x84->x4 = p->x4;
-    fn_80044474(p->x84, p, p->x14, b);
-    if (p->x78 != 0) fn_80066f40(D_8035B330, p->x78, p);
+    fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(p->x84, p, p->x14, b);
+    if (p->x78 != 0) EntityManager_trigger(D_8035B330, p->x78, p);
 }

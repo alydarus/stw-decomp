@@ -19,14 +19,14 @@ struct Mod {
 extern char sda13_m6630;
 extern "C" {
 void fn_8008c880(void *, void *, void *);
-TAB *fn_800e9124(Host *, f32);
+TAB *AttackTable_get(Host *, f32);
 void fn_80127174(void *);
 void fn_80142738(Mod *, int, f32, f32);
 void fn_80143e74(Mod *, int);
 int fn_80144774(Rec *);
 u8 fn_801448c0(Mod *, u8, f32);
 u8 fn_80144a10(Mod *);
-f32 fn_80206100(char *);
+f32 Rng_float(char *);
 }
 static inline u16 Info(TAB *t, u32 c) { u16 *p = (u16 *)t; return p[c + 0x15]; }
 static inline void ResetSel(Mod *m) {
@@ -39,13 +39,13 @@ static inline void ResetSel(Mod *m) {
         m->x7c = 0;
     }
 }
-extern "C" int fn_80144338(Mod *m, f32 now) {
+extern "C" int MeleeModule_validateLaunch(Mod *m, f32 now) {
     u32 cur = m->cur;
     f32 rangeSq;
     f32 o;
     f32 junk;
     u8 cls;
-    if (fn_801448c0(m, (Info(fn_800e9124(m->host, now), cur) >> 5) & 1, m->x88) == 0) {
+    if (fn_801448c0(m, (Info(AttackTable_get(m->host, now), cur) >> 5) & 1, m->x88) == 0) {
         f32 v, s;
         if (m->x84 < 2.20000005f) {
             fn_80143e74(m, 1);
@@ -60,7 +60,7 @@ extern "C" int fn_80144338(Mod *m, f32 now) {
                 v = 1.0f;
             }
         }
-        s = v * fn_80206100(&sda13_m6630);
+        s = v * Rng_float(&sda13_m6630);
         { f32 z = 0.0f; m->x4c = 0.5f * s + z; }
         m->x4c = 0.5f * v + m->x4c;
         fn_80142738(m, 3, 0.5f, s);
@@ -73,7 +73,7 @@ extern "C" int fn_80144338(Mod *m, f32 now) {
     m->x54 = o + m->mgr->x118;
     {
         u8 neg = m->x79.b3;
-        TAB *tab = fn_800e9124(m->host, o);
+        TAB *tab = AttackTable_get(m->host, o);
         Rec *r = m->rec;
         s32 sel = m->cur + 0x31;
         s32 idx;
@@ -143,7 +143,7 @@ extern "C" int fn_80144338(Mod *m, f32 now) {
         Host *h = m->host;
         if (h->st->x79.b6 && h->x580 >= 4) {
             u32 c2 = m->cur;
-            if ((Info(((TAB *(*)(Host *))fn_800e9124)(h), c2) & 0x40) == 0x40) {
+            if ((Info(((TAB *(*)(Host *))AttackTable_get)(h), c2) & 0x40) == 0x40) {
                 cls = 4;
             }
         }

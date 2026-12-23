@@ -14,7 +14,7 @@ struct O { char p[0x2c]; E *owner; char p30[0x3c - 0x30]; E *target; char p40[0x
 extern "C" {
 extern R *D_80448804[];
 extern int sda_m6630;
-int fn_80206120(void *, int);
+int Rng_int(void *, int);
 void fn_800229a8(void *, R *, int, float);
 void fn_8024ad28(O *o);
 }
@@ -53,7 +53,7 @@ void fn_8024ad28(O *o) {
                 do {
                     int k;
                     tries++;
-                    k = fn_80206120(&sda_m6630, o->marker_count - 1);
+                    k = Rng_int(&sda_m6630, o->marker_count - 1);
                     if (!pass) {
                         while (used[k]) {
                             k++;

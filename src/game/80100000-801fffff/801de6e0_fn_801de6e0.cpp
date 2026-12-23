@@ -122,8 +122,8 @@ struct Activity {
 extern "C" {
 extern M44 D_803cc428;
 extern int D_80351b98[];
-void fn_8005ab0c(const int *kind, V4 *out, const M44 *m);
-void fn_8005ab3c(const int *kind, int bone, V4 *out, const M44 *m);
+void WeaponVolume_world_points_single(const int *kind, V4 *out, const M44 *m);
+void WeaponVolume_world_points(const int *kind, int bone, V4 *out, const M44 *m);
 }
 
 struct Character {
@@ -149,9 +149,9 @@ struct Character {
     void weapon_points(V4 *out, int bone) const
     {
         if (bone == 0x3c)
-            fn_8005ab0c(&weapon_kind, out, bone_mtx(D_80351b98[weapon_kind]));
+            WeaponVolume_world_points_single(&weapon_kind, out, bone_mtx(D_80351b98[weapon_kind]));
         else
-            fn_8005ab3c(&weapon_kind, bone, out, bone_mtx(D_80351b98[bone]));
+            WeaponVolume_world_points(&weapon_kind, bone, out, bone_mtx(D_80351b98[bone]));
     }
     void clip_weapon_points(V4 *out) const
     {

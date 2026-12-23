@@ -9,7 +9,7 @@
    as Close; the field names are the ones used there. */
 #include "match/ctx.h"
 struct File { void *handle; char p4[0x18 - 4]; bool failed; bool Close(); virtual ~File(); };
-extern "C" int fn_802c9214(void *);
+extern "C" int fclose(void *);
 
 static inline bool take_failed(File *o) {
     bool v = o->failed;
@@ -24,7 +24,7 @@ bool File::Close() {
     if (!handle) {
         return false;
     }
-    ok = fn_802c9214(handle) == 0;
+    ok = fclose(handle) == 0;
     failed = take_failed(this) || !ok;
     handle = 0;
     return ok;

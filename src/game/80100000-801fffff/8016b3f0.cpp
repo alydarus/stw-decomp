@@ -45,7 +45,7 @@ typedef struct O { char p[0x24]; V4 a; V4 b; N *x44; N *x48; float x4c;
 typedef struct D { char p[0x74]; int x74; int x78; int x7c; N *x80; float x84; } D;
 extern "C" {
 extern char D_8035b330[];
-extern N *fn_8006a218(char *, int);
+extern N *EntityManager_get_entity_mapped(char *, int);
 extern float sda_m7dfc;
 extern float sda_m7e00;
 }
@@ -64,12 +64,12 @@ static inline void mulp(V3 *r, V4 *a, float k) { r->x = a->x * k; r->y = a->y * 
 static inline void cp(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 extern "C" void fn_8016b3f0(O *o, const D *d) {
     float w;
-    cp(&o->a, fn_8006a218(D_8035b330, d->x78)->pos());
-    cp(&o->b, fn_8006a218(D_8035b330, d->x7c)->pos());
-    o->x48 = fn_8006a218(D_8035b330, d->x74);
+    cp(&o->a, EntityManager_get_entity_mapped(D_8035b330, d->x78)->pos());
+    cp(&o->b, EntityManager_get_entity_mapped(D_8035b330, d->x7c)->pos());
+    o->x48 = EntityManager_get_entity_mapped(D_8035b330, d->x74);
     o->x4c = d->x84;
     if (d->x80 == 0) o->x44 = 0;
-    else o->x44 = fn_8006a218(D_8035b330, (int)d->x80);
+    else o->x44 = EntityManager_get_entity_mapped(D_8035b330, (int)d->x80);
     set4(&o->x50, o->b.x - o->a.x, o->b.y - o->a.y, o->b.z - o->a.z, w);
     setlen(&o->x50, o->x4c);
     o->a.x -= o->x50;

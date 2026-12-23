@@ -73,7 +73,7 @@ void fn_801f7068(void *);
 void fn_800ddfbc(void *);
 void fn_8005c960(void *);
 void fn_8005c9d0(void *);
-void fn_800e80e8(PS *);
+void Update__10DebugPauseFv(PS *);
 void fn_800db568(void *);
 void fn_80074654(void);
 void fn_80074230(G *);
@@ -84,7 +84,7 @@ void fn_8023eae0(void *);
 void fn_8016598c(void *);
 void Camera_update_view_matrix(void *);
 void call_pool_init(void);
-void fn(void *);
+void fn_80124b18(void *);
 void fn_80081f48(void);
 float fn_8007d20c(void *, int);
 }
@@ -178,7 +178,7 @@ extern "C" int fn_80073830(G *g) {
         fn_8005c9d0(D_80358f58);
     }
     mark(255, 255, 0);
-    fn_800e80e8(&sda_m7068);
+    Update__10DebugPauseFv(&sda_m7068);
     fn_800db568(D_8038d3c8);
     fn_80074654();
     fn_80074230(g);
@@ -193,7 +193,7 @@ extern "C" int fn_80073830(G *g) {
     fn_8016598c(D_803a871c);
     Camera_update_view_matrix(&D_80365d8c);
     call_pool_init();
-    fn(D_803a8210);
+    fn_80124b18(D_803a8210);
     mark(0, 0, 255);
     fn_80081f48();
     if ((D_803a64dc.xf4 && !paused(s)) || D_80447ecc.x203) sda_m7920 = 1;

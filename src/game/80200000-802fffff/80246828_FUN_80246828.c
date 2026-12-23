@@ -7,7 +7,7 @@ typedef struct S80246828 {
     void *xc;
 } S80246828;
 extern int sda13_m6a54;
-u8 fn_80194268(int, int);
+u8 neg_minus_one(int, int);
 void fn_80194014(int, int, int);
 void fn_80268d78(int);
 void fn_802c2f6c(int, int);
@@ -16,7 +16,7 @@ void fn_80246828(S80246828 *p) {
     char *e; int z = 0; int i;
     for (i = z; i < p->x4; i++) {
         e = ((char **)p->xc)[i];
-        if (fn_80194268(sda13_m6a54, *(int *)(e + 0xc)) != 0) {
+        if (neg_minus_one(sda13_m6a54, *(int *)(e + 0xc)) != 0) {
             fn_80194014(sda13_m6a54, (int)(e + 12), 1);
         }
         *(int *)(e + 0x10) = z;

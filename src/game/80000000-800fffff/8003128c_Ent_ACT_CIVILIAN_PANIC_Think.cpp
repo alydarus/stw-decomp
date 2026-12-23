@@ -36,11 +36,11 @@ void FUN_80031c20(Act *);
 void fn_80031d20(Act *);
 void fn_80031f08(Act *);
 void fn_800324d8(Act *);
-bool fn_8003aee0(Ent *, Ent *, f32);
+bool attacker_in_front_of(Ent *, Ent *, f32);
 bool fn_8003af04(Ent *, V3 *, f32);
 bool fn_800edea0(int *, V3 *, int, f32);
-f32 fn_80206100(int *);
-int fn_80206120(int *, int);
+f32 Rng_float(int *);
+int Rng_int(int *, int);
 void fn_8018072c(char *, V3 *);
 double cos(double);
 double sin(double);
@@ -62,7 +62,7 @@ static inline f32 Wrap(f32 a) {
 
 /* [FD1b] the heading is the PARAMETER of this inline in the case-3 block (coloured before the declared locals: DOL f30)
    and a declared local passed to it in case 4 (coloured after them: DOL f28) */
-static inline f32 RandAng(f32 h) { return Wrap(h + 3.14159274f * (0.5f - fn_80206100(&sda13_m6630))); }
+static inline f32 RandAng(f32 h) { return Wrap(h + 3.14159274f * (0.5f - Rng_float(&sda13_m6630))); }
 
 void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
 {
@@ -96,13 +96,13 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         } else {
             u8 b = o->ent->flags235;
             if ((b >> 5) & 1) {
-                switch (fn_80206120(&sda13_m6630, 1)) {
+                switch (Rng_int(&sda13_m6630, 1)) {
                 case 0:
                     FUN_80031c20(o);
                     break;
                 case 1:
                     fn_80031f08(o);
-                    o->timer = 3.0f + (f32)fn_80206120(&sda13_m6630, 3);
+                    o->timer = 3.0f + (f32)Rng_int(&sda13_m6630, 3);
                     break;
                 }
             } else if ((b >> 4) & 1) {
@@ -190,7 +190,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
                 int k = i;
                 t = o->ent->list[k];
                 if (t->vc0() || t == sda13_m7708) {
-                    if (!fn_8003aee0(o->ent, t, 0.5f)) {
+                    if (!attacker_in_front_of(o->ent, t, 0.5f)) {
                         Ent *e;
                         V4 d;
                         V4 *pd = &d;

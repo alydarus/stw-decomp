@@ -15,8 +15,8 @@ struct A { char p[0x239]; F8 f239; char p23a[0x24c - 0x23a]; F8 f24c; char p24d[
 struct O { char p[0x1c]; F8 f1c; char p1d[3]; A *owner; char p24[0x50 - 0x24]; unsigned squad_filter; int x54; W *target; char p5c; u8 ready; };
 extern "C" u8 fn_800edea0(void *, V4 *, int);
 extern "C" void fn_800498c0(A *, W *, int);
-extern "C" u8 fn_80049924(A *, int);
-extern "C" void fn_800666ac(O *);
+extern "C" u8 f__1AFi(A *, int);
+extern "C" void Entity_trigger_self(O *);
 extern "C" void fn_800440ec(A *, int, int);
 extern "C" void fn_800498e8(A *);
 static inline u8 chk(A *a) {
@@ -42,11 +42,11 @@ void Ent_ACT_USE_Think(O *o) {
     if (!fn_800edea0(o->owner->walk, &t, 0x10)) return;
     if (!o->owner->f24c.a1) return;
     if (o->owner->carried_object == 0) fn_800498c0(o->owner, o->target, 0);
-    if (!fn_80049924(o->owner, 1)) {
+    if (!f__1AFi(o->owner, 1)) {
         o->f1c.a1 = 0;
         a = o->owner;
         if (o->squad_filter != 0) a->f239.a3 = 1;
-        fn_800666ac(o);
+        Entity_trigger_self(o);
         if (!o->f1c.a1 && a->order_cur == o) fn_800440ec(a, a->order_default, 1);
     }
     fn_800498e8(o->owner);

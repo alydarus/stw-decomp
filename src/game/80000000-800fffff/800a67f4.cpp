@@ -3,7 +3,7 @@
 //CPP
 #include "match/ctx.h"
 struct Tm { char d[0x10]; };
-struct Owner {
+struct Character {
     char pad[0xe0];
     Tm tm;
     char pad2[0x194 - 0xf0];
@@ -11,14 +11,14 @@ struct Owner {
     float anim_time, anim_rate, loop_start, loop_duration;
     int anim_frame_end, anim_id;
     unsigned char looping : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity {
     unsigned short flags;
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0();
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -29,13 +29,13 @@ struct Activity {
 };
 struct D_8031bba8 : Activity {
     virtual void d0();
-    D_8031bba8(Owner *o);
+    D_8031bba8(Character *o);
 };
-D_8031bba8::D_8031bba8(Owner *o) : Activity(o, 0x5e) {
+D_8031bba8::D_8031bba8(Character *o) : Activity(o, 0x5e) {
     o->c5 = 1;
     ((BF *)this)->f6 = 1;
     ((BF *)this)->f5 = 1;
-    if (o->looping) stop(&o->tm);
+    if (o->looping) fn_8007b3ec(&o->tm);
     o->anim_id = 0x1a;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;
@@ -44,5 +44,5 @@ D_8031bba8::D_8031bba8(Owner *o) : Activity(o, 0x5e) {
     o->loop_start = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->loop_duration = e - o->loop_start; }
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }

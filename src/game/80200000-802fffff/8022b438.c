@@ -12,7 +12,7 @@ extern u8 fn_8022b694(O *);
 extern int fn_8021d4f4(char *, V3 *, int, int, int, V3 *);
 extern void fn_80180b20(void *, float *);
 static inline void set(V3 *p, float a, float b, float c) { p->x = a; p->y = b; p->z = c; }
-void fn(O *o) {
+void fn_8022b438(O *o) {
     V3 p;
     struct { V3 v; float w; } z4;
     if (fn_8022b694(o)) {

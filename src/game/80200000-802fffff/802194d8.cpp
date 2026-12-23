@@ -1,6 +1,8 @@
 /* 802194d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func init__1SFi */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete[](void *p) { fn_80268d78(p); }
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -9,7 +11,7 @@ struct P8 { int a, b; };
 struct I { P8 p; char p8[8]; u8 flag; char p11[0x98 - 0x11]; };
 struct J { P8 p; char p8[8]; u8 flag; char p11[0x94 - 0x11]; int x94; };
 struct B { P8 p; char p8[8]; u8 flag; char p11[0x54 - 0x11]; };
-struct E_80219d00 {
+struct O_80219d00 {
     int x0;
     f32 x4, x8, xc, x10, x14, x18, x1c, x20, x24;
     B x28;
@@ -19,19 +21,20 @@ struct E_80219d00 {
     I xcb0[4];
     int xf10;
     int xf14;
-    E_80219d00();
-    ~E_80219d00();
+    O_80219d00();
+    ~O_80219d00();
     void setup(int i);
 };
-struct S { int x0; int x4; E_80219d00 *x8; E_80219d00 **xc; void init(int n); };
-void *operator new[](unsigned long, const char *, const char *, int, int);
+struct S_802194d8 { int x0; int x4; O_80219d00 *x8; O_80219d00 **xc; void init(int n); };
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_80359ce0[];
 extern char D_80339930[];
 extern char D_80307400[];
-extern "C" P8 *fn_80062af0(char *, int);
+extern "C" P8 *Table_get_word(char *, int);
 static inline void setp(P8 *d, char *base, int id) {
     P8 *r;
-    r = fn_80062af0(base, id);
+    r = Table_get_word(base, id);
     d->a = r->a;
     d->b = r->b;
 }
@@ -42,7 +45,7 @@ template <class T> static inline void rs(T *&p, u32 n) {
     }
     if (n) p = new (D_80339930, D_80307400 + 0x172, 0x38, 4) T[n];
 }
-inline void E_80219d00::setup(int i) {
+inline void O_80219d00::setup(int i) {
     int j;
     xf10 = i;
     xc = 0.0f;
@@ -60,17 +63,17 @@ inline void E_80219d00::setup(int i) {
     setp(&x7c.p, D_80359ce0 + 0x18, 0x37);
     x7c.flag = 1;
     for (j = 0; j < 4; j++) {
-        ((*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x39));
+        ((*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x39));
         (*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).flag = 1;
     }
     for (j = 0; j < 10; j++) {
-        ((*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x3a));
+        ((*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
         (*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).flag = 1;
-        ((*(I *)((char *)xd0 + (j) * (int)sizeof(I))).p = *fn_80062af0(D_80359ce0 + 0x18, 0x3a));
+        ((*(I *)((char *)xd0 + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
         (*(I *)((char *)xd0 + (j) * (int)sizeof(I))).flag = 1;
     }
 }
-void S::init(int n) {
+void S_802194d8::init(int n) {
     int i;
     x0 = n;
     x4 = 0;

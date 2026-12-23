@@ -60,7 +60,7 @@ extern "C" R sda_m6630;
 extern "C" f32 sda_m8000;
 extern "C" char D_80311958[];
 extern "C" char D_8031bb94[];
-extern "C" float fn_80206100(R *);
+extern "C" float Rng_float(R *);
 extern "C" void fn_800495f0(E *, int);
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
@@ -109,7 +109,7 @@ extern "C" O *__ct__17Activity_800a6bd4FP9CharacterPvf(O *o, E *e, Y *y, f32 f) 
             r = sda_m8000 * My_sqrtf(dx * dx + dy * dy + dz * dz);
         }
         if (r > 10.0f) r = 10.0f;
-        add += 0.02500000037252903f * r + 0.05000000074505806f * (r * fn_80206100(&sda_m6630));
+        add += 0.02500000037252903f * r + 0.05000000074505806f * (r * Rng_float(&sda_m6630));
         o->x10 = o->x10 + add;
     } else {
         e->shots_fired = 0;

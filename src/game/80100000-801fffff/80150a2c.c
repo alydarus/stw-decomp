@@ -38,14 +38,14 @@ extern char D_803af484[];
 extern int sda_m6630;
 extern const f32 sda2_m5dc0, sda2_m5db8, sda2_m5d38;
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 u8 fn_8014f584(O *);
 u8 fn_80150f00(O *);
 void fn_80150518(O *);
 void fn_8020468c(char *, int, void *);
 void fn_8018109c(int *);
 void fn_80180b20(int *, void *);
-int fn_80206120(int *, int);
+int Rng_int(int *, int);
 static inline void setState(A *p, int s, int n) {
     if (p->f1b0.a0) fn_8007b3ec(p->xe0);
     p->anim_id = s;
@@ -56,12 +56,12 @@ static inline void setState(A *p, int s, int n) {
     p->anim_time_prev = p->anim_time;
     p->anim_frame_end = p->anim_frame + n;
     { f32 e = sda2_m5d38 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 static inline void stop(A *p) {
     p->anim_time = sda2_m5dc0;
     p->anim_frame = 0;
-    fn_800abb38(p->xe0, p->xe0);
+    FUN_800abb38(p->xe0, p->xe0);
 }
 static inline void attach(O *o) {
     if (o->x40) {
@@ -95,7 +95,7 @@ void fn_80150a2c(O *o) {
             setState(o->x4, 0x4c, 2);
             o->x28 = 5;
         } else if (fn_80150f00(o)) {
-            if (fn_80206120(&sda_m6630, 2) + 1 < o->x34) {
+            if (Rng_int(&sda_m6630, 2) + 1 < o->x34) {
                 fn_80150518(o);
             } else {
                 attach(o);

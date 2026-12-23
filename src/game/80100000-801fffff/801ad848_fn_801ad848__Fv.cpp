@@ -6,7 +6,7 @@
    machine-tuned draft. */
 typedef void (*Handler)(int);
 
-extern "C" int fn_801aded8(void);
+extern "C" int MemoryCardStep(void);
 extern int sda13_m6998;
 extern char sda13_m698a;
 extern Handler sda13_m69a8;
@@ -19,7 +19,7 @@ enum { LINK_NONE = 15 };
 extern "C" void fn_801ad848(void)
 {
     static int last_link = 0;
-    int link = fn_801aded8();
+    int link = MemoryCardStep();
     int before = last_link;
     last_link = link;
     if (before == LINK_NONE && link != LINK_NONE) {

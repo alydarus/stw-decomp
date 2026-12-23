@@ -10,8 +10,8 @@ typedef struct Q { float x0; float x4; float x8; float xc; float x10; float x14;
 typedef struct O { char p[0x20]; char *x20; } O;
 extern int sda_m6630;
 extern float sda_m7528;
-extern int fn_80206140(int *, int, int);
-extern float fn_80206100(int *);
+extern int Rng_range(int *, int, int);
+extern float Rng_float(int *);
 extern void fn_8019a768(void *, M *);
 void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag) {
     if (flag) {
@@ -22,7 +22,7 @@ void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag) {
         p[0x141] = c.g;
         p[0x142] = c.b;
         p[0x143] = c.a;
-        m->x0[m->x6 + 0x180] = fn_80206140(&sda_m6630, 0, 0xff);
+        m->x0[m->x6 + 0x180] = Rng_range(&sda_m6630, 0, 0xff);
         e = (E *)(m->x0 + m->x6 * 16);
         if (e->xc != 0xffffffff) {
             e->xc = -1;
@@ -33,21 +33,21 @@ void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag) {
         q->x1a = c.b;
         q->x1b = c.a;
         q->xc = 10.0f * sda_m7528 * n;
-        q->x4 = 6.2831855f * fn_80206100(&sda_m6630);
-        q->x0 = 6.2831855f * fn_80206100(&sda_m6630);
+        q->x4 = 6.2831855f * Rng_float(&sda_m6630);
+        q->x0 = 6.2831855f * Rng_float(&sda_m6630);
         q->x8 = 10.0f;
     } else {
         GXColor c = {0x28, 0, 0x50, 0};
         u8 *p;
         E *e;
-        u8 g = fn_80206140(&sda_m6630, 0, 4);
+        u8 g = Rng_range(&sda_m6630, 0, 4);
         p = m->x0 + m->x6 * 4;
         p[0x140] = c.r;
         p[0x141] = g;
         c.g = g;
         p[0x142] = c.b;
         p[0x143] = c.a;
-        m->x0[m->x6 + 0x180] = fn_80206140(&sda_m6630, 0, 0xff);
+        m->x0[m->x6 + 0x180] = Rng_range(&sda_m6630, 0, 0xff);
         e = (E *)(m->x0 + m->x6 * 16);
         if (e->xc != 0xffffffff) {
             e->xc = -1;
@@ -58,8 +58,8 @@ void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag) {
         q->x1a = c.b;
         q->x1b = c.a;
         q->xc = 1.5f * sda_m7528 * n;
-        q->x0 = 6.2831855f * fn_80206100(&sda_m6630);
-        q->x10 = 4.0f * (-1.0f + fn_80206100(&sda_m6630));
+        q->x0 = 6.2831855f * Rng_float(&sda_m6630);
+        q->x10 = 4.0f * (-1.0f + Rng_float(&sda_m6630));
         q->x14 = 0.0f;
         q->x8 = 6.0f;
     }

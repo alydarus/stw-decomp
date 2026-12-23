@@ -31,7 +31,7 @@ typedef struct T {
     E *quads[0x80]; char particles[0x80][0x30]; Pool *pool; Box box; char p1a58[0x1a68 - 0x1a58]; Run run; Sprite *sprite;
 } T;
 extern "C" char D_8038b774[];
-extern "C" void fn_800a94d8(void *, int, int);
+extern "C" void Set__8ItemListFii(void *, int, int);
 extern "C" void fn_8019a8f8(Sprite *, int, int *);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
@@ -90,7 +90,7 @@ extern "C" void fn_80242c2c(T *t, Settings d, Sprite *q0) {
         Pool *pl = t->pool;
         f = palloc(pl);
         block = f;
-        fn_800a94d8(D_8038b774, (int)(t->pool->blocks[f].page), qx);
+        Set__8ItemListFii(D_8038b774, (int)(t->pool->blocks[f].page), qx);
         for (j = 0; j < 16 && n < 0x80; j ++) {
             t->quads[n] = &t->pool->quads[(u16)(f * 16 + j)];
             fn_8019a8f8(q, 0, &t->quads[n]->block->uv[t->quads[n]->slot]);

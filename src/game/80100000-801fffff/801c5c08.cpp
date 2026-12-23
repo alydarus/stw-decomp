@@ -39,7 +39,7 @@ struct Animation {
         FUN_800abb38(&blender, &blender);
     }
 };
-struct Actor {
+struct Character {
     char p0[6];
     u16 number;
     char p8[0x14 - 8];
@@ -57,10 +57,10 @@ struct Actor {
 };
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Actor *actor;
+    Character *actor;
     int id;
     virtual ~Activity();
-    Activity(Actor *a, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), id(i) {}
+    Activity(Character *a, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), id(i) {}
 };
 struct World { char p0[0x218]; char obstacles[4]; };
 extern "C" {
@@ -68,18 +68,18 @@ extern World *sda_m69c0;
 extern char D_803af484[];       /* plays voices */
 extern char sda_m6630;          /* random numbers */
 extern float sda_m8000;
-void *fn_80291920(void *obstacles, Vec4 *position, int, Actor *, Vec3 *velocity, float);
-void fn_80204340(char *, int voice, Actor *);
-float fn_80206100(char *);      /* from 0 to 1 */
-double fn_802d1ea0(double, double);     /* atan2 */
+void *fn_80291920(void *obstacles, Vec4 *position, int, Character *, Vec3 *velocity, float);
+void fn_80204340(char *, int voice, Character *);
+float Rng_float(char *);      /* from 0 to 1 */
+double atan2(double, double);     /* atan2 */
 }
 /* activities that keep other actors out of the way */
 struct Moving : Activity {
-    Actor *other;
+    Character *other;
     int otherNumber;
     float radius, height, x20;
     void *obstacle;
-    Moving(Actor *a, int i) : Activity(a, i) {
+    Moving(Character *a, int i) : Activity(a, i) {
         other = 0;
         height = 0.4f;
         radius = 0.4f;
@@ -100,12 +100,12 @@ struct Thrown : Moving {
     float x3c, x40;
     float angle, turn, x4c, x50, x54;
     Bits f58;
-    Thrown(Actor *a, Actor *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSpeed);
+    Thrown(Character *a, Character *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSpeed);
     virtual ~Thrown();
 };
 extern "C" void fn_801c61b4(Thrown *);
 extern "C" u8 fn_801c6190(Thrown *, int animation);
-Thrown::Thrown(Actor *a, Actor *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSpeed) : Moving(a, 0x64) {
+Thrown::Thrown(Character *a, Character *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSpeed) : Moving(a, 0x64) {
     int animation;
     u8 restart;
     u8 moving;
@@ -185,15 +185,15 @@ Thrown::Thrown(Actor *a, Actor *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSp
             a->f30c.b1 = 1;
             turn = 0.3926991f;
         }
-        angle = fn_802d1ea0(x, z);
+        angle = atan2(x, z);
     } else {
         float dx = a->position.x - a->lastPosition.x;
         float dz = a->position.z - a->lastPosition.z;
         if (dx * dx + dz * dz > 0.0f) {
-            angle = fn_802d1ea0(dx, dz);
+            angle = atan2(dx, dz);
         } else {
-            angle = fn_802d1ea0(x, z);
-            angle += 3.1415927f - 0.5f * (3.1415927f * fn_80206100(&sda_m6630));
+            angle = atan2(x, z);
+            angle += 3.1415927f - 0.5f * (3.1415927f * Rng_float(&sda_m6630));
         }
         a->f30c.b7 = 1;
     }

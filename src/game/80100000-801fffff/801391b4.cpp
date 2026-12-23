@@ -4,22 +4,22 @@
 
 typedef unsigned char u8;
 typedef void (*F)();
-extern void f1(), f2(), f3(), f4(), f5();
+extern "C" void fn_8013e840(), fn_8013e820(), fn_8013e800(), fn_8013e7e0(), fn_8013e7c0();
 struct Tb { char p[0x18]; float x18; char q[0x98 - 0x1c]; };
 extern Tb D_803a314c[];
-struct R { char p[0x114]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
-struct W { char p[0xc4]; int xc4; };
+struct CombatManager { char p[0x114]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
+struct Character { char p[0xc4]; int xc4; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
-struct M { F x8, xc, x10, x14, x18; int x1c; M() { x8 = f1; xc = f2; x10 = f3; x14 = f4; x18 = f5; x1c = 8; } };
+struct M { F x8, xc, x10, x14, x18; int x1c; M() { x8 = fn_8013e840; xc = fn_8013e820; x10 = fn_8013e800; x14 = fn_8013e7e0; x18 = fn_8013e7c0; x1c = 8; } };
 struct B_8031ccf0 : A_8031cd00, M {
-    int x20; int x24; R *x28; W *x2c; int x30, x34; short x38; u8 x3a; int x3c, x40;
-    B_8031ccf0(R *a, W *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }
+    int x20; int x24; CombatManager *x28; Character *x2c; int x30, x34; short x38; u8 x3a; int x3c, x40;
+    B_8031ccf0(CombatManager *a, Character *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }
     virtual ~B_8031ccf0();
 };
 struct C_803236c8 : B_8031ccf0 {
     char p44[0x54 - 0x44]; float x54, x58, x5c; char p60[4]; int x64; float x68, x6c, x70, x74; int x78;
     u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; u8 b7d, b7e; char p7f; u8 b80;
-    C_803236c8(R *a, W *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+    C_803236c8(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
         x28->c0 = 1;
         c5 = 0;
         b7d = 0;
@@ -47,12 +47,12 @@ struct C_803236c8 : B_8031ccf0 {
     }
     virtual ~C_803236c8();
 };
-struct D_803236b8 : C_803236c8 {
+struct AssassinReach : C_803236c8 {
     float x84, x88; char p8c[0x94 - 0x8c];
     u8 d0:1, d1:1, d2:1, d3:1, d4:1, d5:1, d6:1, d7:1; u8 e0:1, e1:1;
-    D_803236b8(R *a, W *b, int c, int d); virtual ~D_803236b8(); void g();
+    AssassinReach(CombatManager *a, Character *b, int c, int d); virtual ~AssassinReach(); void g();
 };
-D_803236b8::D_803236b8(R *a, W *b, int c, int d) : C_803236c8(a, b, c, d) {
+AssassinReach::AssassinReach(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
     x84 = -1.0f;
     x88 = -1.0f;
     d1 = 0;

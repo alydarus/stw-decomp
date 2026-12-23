@@ -30,7 +30,7 @@ typedef struct Task {
 
 extern char sda13_m6630;
 void fn_80131e6c(Task *, int);
-f32 fn_80206100(char *);
+f32 Rng_float(char *);
 
 void fn_80131ab4(Task *task) {
     f32 random;
@@ -40,7 +40,7 @@ void fn_80131ab4(Task *task) {
     task->state = 9;
     fn_80131e6c(task, 0);
     task->wantedAnim = 0;
-    random = fn_80206100(&sda13_m6630);
+    random = Rng_float(&sda13_m6630);
     task->timer = random * (f32)(task->owner->stats->taunt_interval >> 1);
     if (task->owner->stats->taunt_interval >= 100) {
         task->bit5 = 0;

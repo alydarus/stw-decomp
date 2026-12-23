@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 struct V { void *data; int n; };
 extern "C" void fn_80268d78(void *);
-extern "C" void fn_800dc4d0(V *t) {
+extern "C" void Free__15Buffer_800dc4d0Fv(V *t) {
     if (t->data) fn_80268d78(t->data);
     t->data = 0;
     t->n = 0;

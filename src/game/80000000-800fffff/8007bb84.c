@@ -9,7 +9,7 @@ typedef struct { char c[0x1000]; } BUF;
 extern const BUF D_802f13c8;
 extern W *sda_m7478;
 extern int vsprintf(char *, const char *, va_list);
-extern void fn_802c8628(char *, W *);
+extern void fputs(char *, W *);
 extern void fflush(W *);
 extern void OSReport(const char *, ...);
 void fn_8007bb84(const char *fmt, ...) {
@@ -19,7 +19,7 @@ void fn_8007bb84(const char *fmt, ...) {
     buf = D_802f13c8;
     vsprintf(buf.c, fmt, ap);
     if (sda_m7478 && (int)sda_m7478->b0a == 0) {
-        fn_802c8628(buf.c, sda_m7478);
+        fputs(buf.c, sda_m7478);
         fflush(sda_m7478);
     }
     OSReport(buf.c);

@@ -17,12 +17,12 @@ struct Pool_80245354 {
     Item_80245354 **active;
 };
 
-extern "C" void FUN_80245d5c(Item_80245354 *it);
+extern "C" void Release__5StripFv(Item_80245354 *it);
 
 extern "C" void FUN_80245354(Pool_80245354 *l, int idx)
 {
     Item_80245354 *it = &l->items[idx];
-    FUN_80245d5c(it);
+    Release__5StripFv(it);
     for (int i = 0; i < l->count; i++) {
         if (l->active[i] == it) {
             if (--l->count != i) {

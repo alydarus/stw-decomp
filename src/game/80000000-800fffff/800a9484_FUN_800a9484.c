@@ -4,7 +4,7 @@
 
 typedef struct Batch { u8 x0, open; } Batch;
 
-void fn_800a9484(Batch *batch) {
+void Begin__8RendererFv(Batch *batch) {
     if (batch->open == 0) {
         batch->open = 1;
     }

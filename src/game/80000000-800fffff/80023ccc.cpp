@@ -32,11 +32,11 @@ static const char *pixelFormatName[18] = {
 };
 struct H16 { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 #define X348(o) (*(int *)((char *)(o) + 0x348))
-struct A : Activity {
+struct A_80023ccc : Activity {
     char p10[0x3b - 0x10]; unsigned char x3b;
     void f();
 };
-void A::f() {
+void A_80023ccc::f() {
     s32 k_;
     ((H16 *)this)->h6 = 6;
     owner->f235.b4 = 0;

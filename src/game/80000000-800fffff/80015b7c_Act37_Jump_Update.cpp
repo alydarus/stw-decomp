@@ -29,15 +29,15 @@ struct GP { char p[0x1c]; float x, y, z; };
 extern GP gGP;
 extern void *gSnd;
 extern float gSd, gSe;
-extern void fsnd(void *, V4 *);
-extern void fA(Owner *, float);
-extern void fB(Owner *, Owner *);
-extern void h1(H *);
-extern void h2(H *, V4 *);
-extern void h3(H *, V4 *);
-extern void fC(Owner *, int, int, int);
-extern void fD(void *);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" void fn_801974e8(void *, V4 *);
+extern "C" void fn_8004f4b8(Owner *, float);
+extern "C" void fn_8004aae0(Owner *, Owner *);
+extern "C" void fn_8018109c(H *);
+extern "C" void fn_80180b20(H *, V4 *);
+extern "C" void fn_8018072c(H *, V4 *);
+extern "C" void fn_800468e0(Owner *, int, int, int);
+extern "C" void fn_80206810(void *);
+extern "C" double atan2(double, double);
 static inline float sqf(float a) { return a * a; }
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
 #define X224(o) (*(float *)((char *)(o) + 0x224))
@@ -70,11 +70,11 @@ void Act37_Jump::Update() {
     ty = p.y - gGP.y;
     tz = p.z - gGP.z;
                 d.x = tx; d.y = ty; d.z = tz;
-                if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) fsnd(gSnd, &p);
+                if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) fn_801974e8(gSnd, &p);
             }
-            fA(owner, 0.0f);
-            fB(owner, owner);
-            if (h.obj) h1(&h);
+            fn_8004f4b8(owner, 0.0f);
+            fn_8004aae0(owner, owner);
+            if (h.obj) fn_8018109c(&h);
             {
                 Owner *q = owner;
                 unsigned char ok = q->f233.b1 && !q->f233.b3;
@@ -95,17 +95,17 @@ void Act37_Jump::Update() {
             if (XC4(owner) == 0) owner->progress->b4 = 0;
         } else if (o->v24.y < gSd) {
             if (!h.valid()) {
-                if (h.obj) h2(&h, &owner->v);
+                if (h.obj) fn_80180b20(&h, &owner->v);
             } else if (h.obj && h.valid()) {
-                h3(&h, &owner->v);
+                fn_8018072c(&h, &owner->v);
             }
             {
                 Owner *q = owner;
                 if (q->v24.y < 2.0f * gSe) {
                     unsigned char c = X34C(q) == 2 || X34C(q) == 3;
                     if (!c) {
-                        if (!q->f233.b1) fC(q, X31A(q), 0, 1);
-                        fD(owner->order_next);
+                        if (!q->f233.b1) fn_800468e0(q, X31A(q), 0, 1);
+                        fn_80206810(owner->order_next);
                     }
                 }
             }
@@ -117,7 +117,7 @@ void Act37_Jump::Update() {
     }
     if (owner->f234.b0) {
         Owner *q = owner;
-        float a = (float)fn_802d1ea0(q->v24.x, q->v24.z);
+        float a = (float)atan2(q->v24.x, q->v24.z);
         Owner *r = owner;
         if (r->yaw != a) r->yawChanged = 1;
         r->yaw = a;

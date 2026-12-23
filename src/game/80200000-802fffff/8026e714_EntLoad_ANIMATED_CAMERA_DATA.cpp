@@ -51,10 +51,11 @@ struct L2_8032b404 : L1 {
     char padz[12];
     virtual ~L2_8032b404();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_80171204(void *, int, int);
+extern "C" void Init__15Entity_8032B404FPii(void *, int, int);
 struct Record {
     char p0[0x3c];
     int x3c;
@@ -69,6 +70,6 @@ extern "C" L2_8032b404 *fn_8026e714(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(52, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_8032b404 *o = new (p) L2_8032b404;
-    fn_80171204(o, self->x38 + s->x3c, s->x40);
+    Init__15Entity_8032B404FPii(o, self->x38 + s->x3c, s->x40);
     return o;
 }

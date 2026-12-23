@@ -39,8 +39,8 @@ struct E {
 };
 static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 0x34 + 0x10), (void *)fn_801a8000, 0, 0x34, c); }
 static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - 0x10); }
-struct V { int n; E *d; void push(const E &v); };
-void V::push(const E &v) {
+struct V_801a7d44 { int n; E *d; void push(const E &v); };
+void V_801a7d44::push(const E &v) {
     E *tmp = 0;
     int i;
     if (d) {

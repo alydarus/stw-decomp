@@ -22,7 +22,7 @@ extern f32 D_80307240[4];
 extern R D_80307250[4];
 extern int sda_m6630;
 extern f32 sda2_m3f80;
-extern f32 fn_80206100(void *);
+extern f32 Rng_float(void *);
 extern void FUN_8021754c(Em *, V3 *, f32);
 extern void fn_802175c4(Em *);
 extern void fn_802176a8(Em *, V3 *, f32);
@@ -62,7 +62,7 @@ void fn_802159dc(T *t, V4 b) {
                 V4 q;
                 f32 s, d, z;
                 lo = r->a;
-                s = fn_80206100(&sda_m6630);
+                s = Rng_float(&sda_m6630);
                 d = r->b - lo;
                 z = t->x48;
                 q.x = t->x40;
@@ -94,7 +94,7 @@ void fn_802159dc(T *t, V4 b) {
                 f32 s, xx, d, yy, z;
                 r = &D_80307250[j];
                 l3 = r->a;
-                s = fn_80206100(&sda_m6630);
+                s = Rng_float(&sda_m6630);
                 d = r->b - l3;
                 z = t->x48;
                 xx = t->x40;

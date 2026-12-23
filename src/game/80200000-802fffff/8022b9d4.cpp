@@ -106,13 +106,13 @@ struct ActorList {
 };
 struct Smash { char p0[0x14]; int camera; int mode; };
 extern Actor *sda_m7708;
-Cam *fn_8006a218(char *, int);
+extern "C" Cam *EntityManager_get_entity_mapped(char *, int);
 extern "C" {
 extern ActorList D_80358f58;
 extern char D_8035b330[], D_803a871c[];
 extern int sda_m6630;
 u8 fn_80066998(Smash *);
-int fn_80206120(int *, int);
+int Rng_int(int *, int);
 void fn_80146df4(char *);
 void fn_800529e0(Actor *, int, Vec4 *, Vec4 *, int);
 void fn_8005cf58(ActorList *);
@@ -121,7 +121,7 @@ void fn_801472a8(char *, int);
 static inline bool Shielded(const Actor *a) { return a->x564 != 0 && !a->x56c.b2; }
 extern "C" void fn_8022b9d4(Smash *t) {
     if (!fn_80066998(t)) return;
-    Cam *cam = fn_8006a218(D_8035b330, t->camera);
+    Cam *cam = EntityManager_get_entity_mapped(D_8035b330, t->camera);
     const Vec4 eye = *cam->pos();
     Vec4 at = eye;
     for (u32 i = 0; i < D_80358f58.count; i++) {
@@ -154,7 +154,7 @@ extern "C" void fn_8022b9d4(Smash *t) {
             }
             if (!a->flags234.b0) hit = 1;
             if (a->kind != 0) {
-                int r = fn_80206120(&sda_m6630, 1);
+                int r = Rng_int(&sda_m6630, 1);
                 if (Shielded(a) || (r != 0 && hit != 0)) hit = 2;
             }
         }

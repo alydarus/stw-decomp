@@ -21,4 +21,4 @@ static inline void body(PursueArea *area, int a, u32 z) {
         }
     }
 }
-extern "C" void fn_801d09cc(PursueArea *area, int a) { body(area, a, 0); }
+extern "C" void fn_801d0a60(PursueArea *area, int a) { body(area, a, 0); }

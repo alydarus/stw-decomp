@@ -72,7 +72,7 @@ struct Pace {
 extern "C" {
 extern char D_803a871c[];
 extern f32 sda_m7528;
-void fn_800666ac(GrabState *g);
+void Entity_trigger_self(GrabState *g);
 void fn_800440ec(Fighter *f, void *target, u8 flag);
 void fn_80021948(React *r, Class_v8032e4c4 *v);
 void fn_80021a18(React *r, Class_v8032e4c4 *v);
@@ -107,7 +107,7 @@ struct GrabState {
         flags.f40 = 0;
         Fighter *actor = fighter;
         if (x50) actor->f239.f10 = 1;
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->order_default, 1);
     }
 };

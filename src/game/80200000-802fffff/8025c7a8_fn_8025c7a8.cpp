@@ -53,7 +53,7 @@ extern "C" char *sda_m69c0;
 extern "C" f32 D_80360434[];
 extern "C" void fn_8025cf28(Trail *);
 extern "C" void fn_8025cb50(Trail *, V4 *, f32);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" int fn_80213198(void *, f32, V4 *, int, int, f32);
@@ -111,7 +111,7 @@ extern "C" void fn_8025c7a8(Trail *t)
     f32 rate = speed / turn;
     V4 goal;
     fn_8025cb50(t, &goal, speed);
-    f32 d = wrap((f32)fn_802d1ea0(goal.x - t->pos.x, goal.z - t->pos.z) - t->yaw, 6.2831855f);
+    f32 d = wrap((f32)atan2(goal.x - t->pos.x, goal.z - t->pos.z) - t->yaw, 6.2831855f);
     f32 m = rate * D_80360434[1];
     if (d < -m)
         d = -m;

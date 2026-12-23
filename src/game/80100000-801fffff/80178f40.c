@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { char p[0x3c]; unsigned x3c; char p40[0x10]; unsigned x50; char p54[0xb0 - 0x54]; u8 bb0; char pb1[0x120 - 0xb1]; int x120[3]; } O;
 extern float sda_m8000;
-extern void fn_80179114(O *);
+extern void FUN_80179114(O *);
 extern void fn_801797d8(O *);
 extern void Entity_set_enabled(O *, int);
 static inline u8 any(O *o) {
@@ -16,7 +16,7 @@ static inline u8 any(O *o) {
 }
 void fn_80178f40(O *o) {
     o->x50++;
-    if (!any(o)) fn_80179114(o);
+    if (!any(o)) FUN_80179114(o);
     if (o->bb0) {
         fn_801797d8(o);
     } else if (o->x3c) {

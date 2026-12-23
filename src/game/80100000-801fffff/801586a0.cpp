@@ -1,6 +1,8 @@
 /* 801586a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801586a0 */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* level shutdown: delete the managers, clear the 17 cell grids, the list pools and the global lists */
 typedef unsigned char u8;
@@ -107,7 +109,7 @@ void fn_80265384(void);
 void fn_8015ac98(void);
 void fn_80265338(void);
 void fn_8015be48(void *);
-void fn_8015c028(void *, int);
+void __dt__13WeaponReverbsFv(void *, int);
 void fn_8015bc34(void *);
 void fn_802041d4(void *);
 void fn_8015f5c8(void);
@@ -137,7 +139,7 @@ extern "C" void fn_801586a0(void) {
             sda13_m6d88 = 0;
         }
         if (sda13_m6d84) {
-            fn_8015c028(sda13_m6d84, 1);
+            __dt__13WeaponReverbsFv(sda13_m6d84, 1);
             sda13_m6d84 = 0;
         }
         fn_8015bc34(D_803a912c);

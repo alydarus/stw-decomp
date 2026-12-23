@@ -13,7 +13,7 @@ extern "C" int sda_m61a0;
 extern "C" U8 sda_m784c, sda_m7848;
 extern "C" char D_803115d0[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-struct B { char p[0x20]; B(); ~B(); };
+struct PackedFile { char p[0x20]; PackedFile(); ~PackedFile(); };
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -29,7 +29,7 @@ static const char *earlierText[2] = {
     "Unknown DVD code %d\n",
 };
 inline void *operator new(unsigned long, void *p) { return p; }
-struct NB : B { int x20; u32 x24; E *x28; U8 x2c, x2d; char p2e[2]; int x30; int x34; int x38;
+struct NB : PackedFile { int x20; u32 x24; E *x28; U8 x2c, x2d; char p2e[2]; int x30; int x34; int x38;
     NB();
     void set(U8 a, U8 b) { x24 = 0x1f; x2c = a; x2d = b; }
 };

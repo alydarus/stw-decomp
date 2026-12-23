@@ -38,7 +38,7 @@ extern char D_802f59a0[];
 extern "C" void fn_80007d68(String *, char *);
 extern "C" char *fn_80008ab0(String *);
 extern "C" void fn_80007fb4(String *, int);
-extern "C" void fn_8000bbc8(PackedFile *);
+extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" Disc *fn_80075154(char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int sprintf(char *, const char *, ...);
@@ -106,7 +106,7 @@ extern "C" Text *__ct__12TextDatabaseFPvPci(Text *o, int sel, char *ext, u8 flag
             fn_80007d68(&tmp, full);
             ok = f.OpenRead(fn_80008ab0(&tmp));
             fn_80007fb4(&tmp, -1);
-            if (ok) fn_8000bbc8(&f);    /* close */
+            if (ok) Close__10PackedFileFv(&f);    /* close */
         }
     }
     o->language = sel;

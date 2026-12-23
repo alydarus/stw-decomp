@@ -24,20 +24,20 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
+template <class T> struct Pool_8011342c {
+    T *base; Pool_8011342c *next; Pool_8011342c *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc(al4w(n * sizeof(T))); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
+    Pool_8011342c(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
+    Pool_8011342c() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
     T *alloc() {
         if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
+        if (next == 0) { next = new Pool_8011342c(cap * 2); next->owner = this; }
         return next->alloc();
     }
 };
 struct P4 { int a; };
-struct M0 { int x; M0(); ~M0(); };
+struct WString { int x; WString(); ~WString(); };
 
-struct E_80322dbc { M0 m; Pool<P4> a, b, c; int arr[10]; int x68; virtual void f(); E_80322dbc() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
+struct E_80322dbc { WString m; Pool_8011342c<P4> a, b, c; int arr[10]; int x68; virtual void f(); E_80322dbc() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
 /* one caller, so that the compiler writes the member function out */
-E_80322dbc *Use(Pool<E_80322dbc> *p) { return p->alloc(); }
+E_80322dbc *Use(Pool_8011342c<E_80322dbc> *p) { return p->alloc(); }

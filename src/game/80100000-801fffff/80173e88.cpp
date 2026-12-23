@@ -14,7 +14,7 @@ extern "C" E *sda_m7708;
 extern "C" void *D_8031c408[];
 extern "C" u8 fn_801740f8(O *);
 extern "C" void fn_8015f5bc(void *);
-extern "C" void fn_80174020(O *);
+extern "C" void FindActor__15AnimSoundEntityFv(O *);
 extern "C" void fn_80173e88(O *o);
 void fn_80173e88(O *o) {
     if (o->x3c > 0) {
@@ -41,7 +41,7 @@ void fn_80173e88(O *o) {
         if (o->x2c) o->x2c->v4(o->x20->x14);
         if (o->x20->anim_time >= 0.10000000149011612f) o->f24.a1 = 0;
     } else {
-        fn_80174020(o);
+        FindActor__15AnimSoundEntityFv(o);
     }
     o->x3c = 3;
 }

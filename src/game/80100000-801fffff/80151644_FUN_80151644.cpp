@@ -26,7 +26,7 @@ extern M44 D_803a89d0;
 extern s8 sda_m6e9c, sda_m6e94;
 extern int sda_m6ea0;
 extern f32 sda_m6e98;
-f32 Character_set_move_goal(O *, const V4 &);
+f32 SetMoveGoal__8ActivityFRC4Vec4(O *, const V4 &);
 }
 
 static inline u8 bone_index(const Bones *table, int value) {
@@ -53,5 +53,5 @@ extern "C" void FUN_80151644(O *o) {
         sda_m6e98 = 1.5f;
     }
     V4 goal = pos + m.column(2) * sda_m6e98 + m.column(1);
-    Character_set_move_goal(o, goal);
+    SetMoveGoal__8ActivityFRC4Vec4(o, goal);
 }

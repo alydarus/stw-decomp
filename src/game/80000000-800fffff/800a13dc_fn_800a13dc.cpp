@@ -67,9 +67,9 @@ struct Manager {
 } // namespace
 
 extern "C" {
-void FUN_800a1650(Manager *m);
+void SetLimit__5CrowdFv(Manager *m);
 int fn_800a24f8(Manager *m, s8 id, Member *o);
-void fn(Group *g, Member *o, u8 n);
+void fn_800a2608(Group *g, Member *o, u8 n);
 }
 
 extern "C" u8 fn_800a13dc(Manager *m, u8 id, Member *o)
@@ -80,17 +80,17 @@ extern "C" u8 fn_800a13dc(Manager *m, u8 id, Member *o)
     Member *owner = m->owner;
     o->group = id;
     o->x448 = owner;
-    FUN_800a1650(m);
+    SetLimit__5CrowdFv(m);
     if (!o->flags.m40) {
         o->slot = 0x10;
-        fn(&m->groups[id], o, 0x10);
+        fn_800a2608(&m->groups[id], o, 0x10);
         return 0x10;
     }
     if (o->flags.m80) {
         u16 *mask = &m->groups[id].used;
         Group *g = &m->groups[id];
         if (!(*mask & 1)) {
-            fn(g, o, 1);
+            fn_800a2608(g, o, 1);
             fn_800a24f8(m, id, o);
             *mask |= 1;
             o->slot = 1;
@@ -109,11 +109,11 @@ extern "C" u8 fn_800a13dc(Manager *m, u8 id, Member *o)
         if (!(m->used(id) & bit)) {
             m->groups[id].used |= bit;
             o->slot = i;
-            fn(&m->groups[id], o, i);
+            fn_800a2608(&m->groups[id], o, i);
             return i;
         }
     }
-    fn(&m->groups[id], o, 0x10);
+    fn_800a2608(&m->groups[id], o, 0x10);
     o->slot = 0x10;
     return 0x10;
 }

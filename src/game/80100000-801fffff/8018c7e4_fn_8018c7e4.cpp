@@ -93,7 +93,7 @@ struct AI {
 };
 
 extern "C" int sda_m6630;
-extern "C" f32 fn_80206100(int *);
+extern "C" f32 Rng_float(int *);
 extern "C" void fn_8018cbd4(AI *, bool);
 extern "C" void fn_8018d0d0(AI *);
 extern "C" void fn_8018d3fc(AI *);
@@ -179,7 +179,7 @@ extern "C" void fn_8018c7e4(AI *a)
             a->x100 = 0;
             fn_8018cbd4(a, true);
         } else if (a->x2c->xc4 == 9 && a->x2c->st.dist < 25.0f) {
-            fn_8018cbd4(a, full(&a->x2c->st) || fn_80206100(&sda_m6630) < 0.25f);
+            fn_8018cbd4(a, full(&a->x2c->st) || Rng_float(&sda_m6630) < 0.25f);
         }
         if (a->xf8 == 0 && a->f114.b3 && a->x30->x2c != 0)
             fn_8018d3fc(a);

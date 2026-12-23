@@ -149,7 +149,7 @@ extern "C" {
 extern unsigned int D_804575a0[];
 extern char *sda_m69c0;
 unsigned char fn_80066434(A *);
-unsigned int fn_8004c1e0(T *, short *, short *, int);
+unsigned int Character_GetAttackDamage(T *, short *, short *, int);
 void fn_800404ac(T *);
 void fn_80221ed0(char *, int);
 }
@@ -181,7 +181,7 @@ unsigned char A::f(B *b, unsigned char c, unsigned char d, int e) {
         if ((x20 == 0 && t->xc4 == 0) || (x20 == 2 && t->xc4 != 0) || x20 == 1) {
             short s1;
             short s2;
-            k = fn_8004c1e0(t, &s1, &s2, 0);
+            k = Character_GetAttackDamage(t, &s1, &s2, 0);
         } else k = 0;
     } else {
         k = 0;

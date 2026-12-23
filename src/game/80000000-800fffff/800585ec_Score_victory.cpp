@@ -35,7 +35,7 @@ static const f32 D_8047aa54 = 2.0f;
 extern int sda_m6630;
 extern void *sda_m7504;
 extern "C" int Score_scale(void *, int);
-extern "C" int fn_80206140(int *, int, int);
+extern "C" int Rng_range(int *, int, int);
 extern "C" int fn_801cf390(int);
 extern "C" void fn_800bf40c(void *, int, int, int, u32, u32, int, u8);
 extern "C" void fn_800574e4(void *, unsigned int);
@@ -52,7 +52,7 @@ extern "C" void Score_victory(O *o, u8 n)
         if (n >= 10) m = 0x32;
         b = Score_scale(o, n * 100);
         lim = o->grade * 25;
-        if (fn_80206140(&sda_m6630, 0, 100) < lim) fn_801cf390(m);
+        if (Rng_range(&sda_m6630, 0, 100) < lim) fn_801cf390(m);
         if (m == 0x25) m = o->grade + 0x25;
         if (m == 0x33) m = o->grade + 0x33;
         if (m == 0x29) m = o->grade + 0x29;

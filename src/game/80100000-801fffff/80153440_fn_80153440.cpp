@@ -41,9 +41,9 @@ struct Arena {
 extern "C" V4 D_803a8a1c;
 extern "C" f32 sda_m7e24;
 extern "C" f32 sda_m7e28;
-Arena *fn_80155e18();
+extern "C" Arena *fn_80155e18();
 extern "C" void fn_80048ac4(Owner *, int);
-extern "C" void fn8014aef8(Arena *);
+extern "C" void fn_8014aef8(Arena *);
 
 struct B {
     Bits8 f0;
@@ -53,7 +53,7 @@ struct B {
     void *vtable;
 };
 extern "C" char D_80323a24[];
-extern "C" B *Activity_base_dtor(B *, int);
+extern "C" B *__dt__8ActivityFv(B *, int);
 struct O : B {
     char p10[0x18 - 0x10];
     s8 x18;
@@ -98,7 +98,7 @@ struct O : B {
         }
         p = fn_80155e18();
         if (x4 == p->x24)
-            fn8014aef8(fn_80155e18());
+            fn_8014aef8(fn_80155e18());
     }
 };
 
@@ -106,7 +106,7 @@ extern "C" O *fn_80153440(O *o)
 {
     if (o) {
         o->finish();
-        Activity_base_dtor(o, 0);
+        __dt__8ActivityFv(o, 0);
     }
     return o;
 }

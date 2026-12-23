@@ -78,13 +78,13 @@ extern const int sda2_m2998[1];
 extern C3 sda2_m2990;
 extern C4 sda2_m298c;
 extern C4 sda2_m2988;
-extern "C" float fn_80206100(int *);
+extern "C" float Rng_float(int *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void fn_801973b4(int, V4 *);
 extern "C" u8 fn_801ab124(int, const char *);
 extern "C" void fn_80195818(int, const Q *, int, V4 *, short, C3);
-extern "C" const N8 *fn_80062af0(char *, int);
+extern "C" const N8 *Table_get_word(char *, int);
 static inline int rnd(float n) {
 return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
 }
@@ -98,7 +98,7 @@ d->z = s->z;
 d->w = s->w;
 }
 static inline float rf(void) {
-return fn_80206100(&sda_m6630);
+return Rng_float(&sda_m6630);
 }
 static inline void cp(C4 *d, C4 *s) {
 d->r = s->r;
@@ -110,7 +110,7 @@ static inline void setxc(E *e, C4 c) {
 cp(&e->xc, &c);
 }
 static inline void hit(const Q *q, int idx, V4 *d, C3 c) { if (fn_801ab124(sda_m69c0, q->x14)) fn_80195818(sda_m6a54, q, idx, d, 8, c); }
-static inline float Rand(float hi) { return fn_80206100(&sda_m6630) * hi; }
+static inline float Rand(float hi) { return Rng_float(&sda_m6630) * hi; }
 #define rr(lo, hi) (((hi) - (lo)) * rf() + (lo))
 static inline u8 boneq(const Q *q, int v) { u8 idx; s8 c; if (q->x188 == 0) return 0; c = v; idx = c; if (c < 0x23) idx = q->x188->x624[c]; if (idx >= q->x188->x4) idx = q->x188->x624[0]; return idx; }
 static inline M44 *boneMtx(const Q *q, int v) { M44 *m = q->x18c; return &m[(s8)boneq(q, v)]; }
@@ -182,7 +182,7 @@ extern "C" void fn_8028f9c8(O *o, const Q *q, int idx, float a, float b, float w
         V4 pos(mm->m[3], mm->m[7], mm->m[11]);
         o->x8[cnt].x70 = pos;
         {
-            const N8 *s = fn_80062af0(D_80359ce0 + 0x18, e->name);
+            const N8 *s = Table_get_word(D_80359ce0 + 0x18, e->name);
             E *d = &o->x8[cnt];
             d->x0.a = s->a;
             d->x0.b = s->b;

@@ -14,11 +14,11 @@ struct T { char p[0x310]; S *stats; char q[6]; s16 hp; };
 struct O { char p[0x350]; T *x350; };
 struct G { char p[0xc0]; void *xc0; };
 extern "C" G *sda_m7708;
-extern "C" u8 fn_801ee234(void *);
+extern "C" u8 Rage_is_active(void *);
 static inline s16 cur(T *t) { return t->hp; }
 static inline s16 most(T *t) { return t->stats->max_health; }
 extern "C" float fn_8014a600(O *o) {
     float f = cur(o->x350) / most(o->x350);
-    if (fn_801ee234(sda_m7708->xc0)) f = 1.0f;
+    if (Rage_is_active(sda_m7708->xc0)) f = 1.0f;
     return 2.0f * f + 2.0f;
 }

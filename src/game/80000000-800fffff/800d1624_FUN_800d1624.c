@@ -6,7 +6,7 @@ typedef struct ListA { void *data; int count; } ListA;
 typedef struct ListB { void *data; int count; } ListB;
 typedef struct Lists { ListA a; ListB b; } Lists;
 
-void fn_800d1624(Lists *lists) {
+void __ct__7PartcbcFv(Lists *lists) {
     lists->a.data = NULL;
     lists->a.count = 0;
     lists->b.data = NULL;

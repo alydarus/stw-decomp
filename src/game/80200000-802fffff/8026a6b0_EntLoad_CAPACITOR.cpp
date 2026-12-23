@@ -47,10 +47,11 @@ struct L1_8032d288 : B {
     L1_8032d288() { m14 = 1; m18 = 1; m1c = 0; m20 = 3; m24 = 0; }
     virtual ~L1_8032d288();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_80175cf8(void *, int, int, int);
+extern "C" void fn_80175cf8(void *, int, int, int);
 struct Record {
     char p0[0x38];
     int x38;

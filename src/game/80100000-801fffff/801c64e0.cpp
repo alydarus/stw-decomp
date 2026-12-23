@@ -74,13 +74,13 @@ extern f32 sda_m7d50;
 extern f32 sda_m7d4c;
 extern f32 sda_m7d48;
 extern f32 sda_m7d44;
-extern "C" float fn_80206100(void *);
-extern "C" float fn_80012ad0(float *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
-extern void fn_801c6d34(O *);
+extern "C" float Rng_float(void *);
+extern "C" float fabsf_ptr(float *);
+extern "C" double cos(double);
+extern "C" double sin(double);
+extern "C" void fn_801c6d34(O *);
 extern "C" void fn_801c62b8(O *, V4 *);
-extern "C" void fn_801c4c60(O *, int, V4 *, int, int);
+extern "C" void Show__6VolleyFiPvii(O *, int, V4 *, int, int);
 inline static f32 My_sqrtf(f32 x)
 {
   const double _half = .5;
@@ -224,9 +224,9 @@ void fn_801c64e0(O *o)
     }
     else
     {
-      o->x50 = 2.0f + 2.0f * fn_80206100(&sda_m6630);
+      o->x50 = 2.0f + 2.0f * Rng_float(&sda_m6630);
       fn_801c6d34(o);
-      o->x54 = 1.0f + fn_80206100(&sda_m6630);
+      o->x54 = 1.0f + Rng_float(&sda_m6630);
       o->x4c = 0.0f;
       if (o->x58.b)
       {
@@ -236,7 +236,7 @@ void fn_801c64e0(O *o)
       }
     }
     t = o->x48 * D_80360434[1];
-    o->x4c += fn_80012ad0(&t);
+    o->x4c += fabsf_ptr(&t);
     if (!o->x58.b && o->x4c > 1.5707964f)
       o->x48 = 0.0f;
     a = o->x48 * D_80360434[1] + o->x44;
@@ -254,8 +254,8 @@ void fn_801c64e0(O *o)
       y = 0.0f;
     }
     a = o->x44;
-    s = fn_802d17a8(a);
-    c = fn_802d1d10(a);
+    s = cos(a);
+    c = sin(a);
     k = sda_m7d50;
     rx = x * s + z * c;
     rz = x * -c + z * s;
@@ -333,7 +333,7 @@ void fn_801c64e0(O *o)
     o->x34 = nx;
     o->x38 = nz;
   }
-  fn_801c4c60(o, 1, &pos, o->x58.b, 0);
+  Show__6VolleyFiPvii(o, 1, &pos, o->x58.b, 0);
   if (o->x58.b)
   {
     o->x0.c = 0;

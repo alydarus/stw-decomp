@@ -5,7 +5,8 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-void operator delete(void *);    /* 0x80268d78 */
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 /* destructor 0x800c0098 */
 struct Counter { int x0, x4, x8; ~Counter(); };
 struct Score {

@@ -19,7 +19,7 @@ typedef struct { char p0[8]; Q q; char pdc[0x11c - 0xe0]; int melee_flag; char p
 typedef struct { char p0[0x1c]; int x1c; char p20[0x28 - 0x20]; W *control; P *host; char p30[0x38 - 0x30]; u16 x38; char p3a[2]; T *x3c; char p40[4]; T *x44; int x48; int x4c; float x50; u16 x54; BF x56; char p57; int x58; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
-float fn_80206100(void *);
+float Rng_float(void *);
 void fn_80131fc8(O *);
 void fn_80132f84(O *, int);
 void fn_8001e79c(BF *, int);
@@ -69,7 +69,7 @@ static inline void apply(O *o, int s) {
     switch (s) {
     case 1: {
         int v = o->host->stats->taunt_interval;
-        float r = fn_80206100(&sda_m6630);
+        float r = Rng_float(&sda_m6630);
         o->x50 = r * (v >> 1) + ((u8)v >> 1);
     }
     case 0:

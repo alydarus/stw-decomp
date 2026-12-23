@@ -34,9 +34,9 @@ extern "C" void fn_800470c0(Character *);
 extern "C" void fn_800a1324(void *);
 extern "C" void fn_8004965c(Character *, int);
 extern "C" void fn_8005c4a4(void *, Character *);
-extern "C" float fn_80012ad0(float *);
+extern "C" float fabsf_ptr(float *);
 extern "C" void fn_80048be4(Character *, int);
-extern "C" float fn_80206100(int *);
+extern "C" float Rng_float(int *);
 /* the original reads the byte again for the later clear (second lbz 0x234 at 0x80099fac): const-pointer accessor */
 static inline u8 flag234(const Character *p) { return p->flags234.a0; }
 static inline R *cur(Character *p) {
@@ -82,7 +82,7 @@ Act90_Cower::Act90_Cower(Character *p) : Root(p, 0x90) {
     r = cur(p);
     {
         float d = r->x1c - p->ground;
-        if (fn_80012ad0(&d) < 0.6f) {
+        if (fabsf_ptr(&d) < 0.6f) {
             x20 = 1;
             p->flags234.a1 = 1;
             fn_80048be4(p, 1);
@@ -91,5 +91,5 @@ Act90_Cower::Act90_Cower(Character *p) : Root(p, 0x90) {
             p->flags234.a1 = 0;
         }
     }
-    x18 = fn_80206100(&sda_m6630);
+    x18 = Rng_float(&sda_m6630);
 }

@@ -16,7 +16,7 @@ typedef struct { int a, b; } Rnd;
 extern "C" {
 extern Rnd sda_m6630;
 extern char D_803c76ec[];
-extern float fn_80206100(Rnd *);
+extern float Rng_float(Rnd *);
 extern double cos(double);
 extern double sin(double);
 }
@@ -61,11 +61,11 @@ extern "C" void fn_801b7c90(void *, void *, int, V4 *, int, int);
 extern "C" void fn_800385e0(O *o, const V4 *p) {
     V4 v = *p;
     if (o->x88 > 0.01f) {
-        v.RotY(wrap(0.08f * (o->x88 * fn_80206100(&sda_m6630)) - 0.04f * o->x88));
-        v.RotX(wrap(0.08f * (o->x88 * fn_80206100(&sda_m6630)) - 0.04f * o->x88));
+        v.RotY(wrap(0.08f * (o->x88 * Rng_float(&sda_m6630)) - 0.04f * o->x88));
+        v.RotX(wrap(0.08f * (o->x88 * Rng_float(&sda_m6630)) - 0.04f * o->x88));
     } else if (!o->x60) {
-        v.RotY(wrap(0.08f * fn_80206100(&sda_m6630) - 0.04f));
-        v.RotX(wrap(0.08f * fn_80206100(&sda_m6630) - 0.04f));
+        v.RotY(wrap(0.08f * Rng_float(&sda_m6630) - 0.04f));
+        v.RotX(wrap(0.08f * Rng_float(&sda_m6630) - 0.04f));
     }
     switch (o->x5c->x44) {
     case 0:

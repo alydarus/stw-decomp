@@ -10,7 +10,7 @@ struct O {
 };
 extern "C" GG D_8035b330;
 extern "C" u8 FUN_800669d8(O *);
-extern "C" void fn_80066f40(GG *, void *, int);
+extern "C" void EntityManager_trigger(GG *, void *, int);
 extern "C" void fn_80174a0c(O *o) {
     unsigned i;
     if (!FUN_800669d8(o)) return;
@@ -23,7 +23,7 @@ extern "C" void fn_80174a0c(O *o) {
                 o->b48 = 0;
                 done = 1;
             }
-            fn_80066f40(&D_8035b330, o->x2c[i], o->x38);
+            EntityManager_trigger(&D_8035b330, o->x2c[i], o->x38);
             if (done) {
                 if (!o->b48) o->fin();
                 return;

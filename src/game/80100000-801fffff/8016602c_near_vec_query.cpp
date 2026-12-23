@@ -4,8 +4,8 @@ struct V4 { float a, b, c, d; };
 struct O58 { virtual void v0(); };
 struct O5c { virtual void v0(void *, V4 *); float x4[3]; float x10, x14, x18, x1c; };
 struct P { char pad[0x58]; O58 *o58; O5c *o5c; };
-V4 *fn_80163bd8(O58 *);
-unsigned char fn_801660fc(void *, V4 *, V4 *, V4 *);
+extern "C" V4 *fn_80163bd8(O58 *);
+extern "C" unsigned char FUN_801660fc(void *, V4 *, V4 *, V4 *);
 extern char D_803A87CC[];
 extern "C" void fn_8016602c(P *p, V4 *a, V4 *b) {
     V4 loc;
@@ -15,7 +15,7 @@ extern "C" void fn_8016602c(P *p, V4 *a, V4 *b) {
         b->a = s->a; b->b = s->b; b->c = s->c; b->d = s->d;
     }
     p->o5c->v0((char *)p->o58 + 4, &loc);
-    if ((unsigned char)fn_801660fc((void *)D_803A87CC, &loc, a, b) != 0) {
+    if ((unsigned char)FUN_801660fc((void *)D_803A87CC, &loc, a, b) != 0) {
         O5c *q = p->o5c;
         q->x10 = a->a; q->x14 = a->b; q->x18 = a->c; q->x1c = a->d;
     }

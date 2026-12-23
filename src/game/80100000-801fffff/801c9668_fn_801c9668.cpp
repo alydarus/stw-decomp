@@ -81,8 +81,8 @@ extern "C" {
 void fn_8004965c(Character *c, int id);
 void fn_801c8d60(O *o);
 void fn_801c91f0(O *o);
-f32 fn_80206100(Rnd *rng);
-int fn_80206120(Rnd *rng, int n);
+f32 Rng_float(Rnd *rng);
+int Rng_int(Rnd *rng, int n);
 int fn_800468e0(Character *c, int amount, Character *from, bool force);
 void fn_80223d24(char *o, Character *c, f32 t);
 void fn_8015a14c(int id, V3 *at, int c);
@@ -137,7 +137,7 @@ extern "C" void fn_801c9668(O *s) {
         else
             s->wait = 1.0f;
     case 4:
-        if (fn_80206100(&D_80479650) < 0.5f)
+        if (Rng_float(&D_80479650) < 0.5f)
             play(s->actor, 1, 0.0f, 1.0f, 1);
         else
             play(s->actor, 2, 0.0f, 1.0f, 1);
@@ -154,8 +154,8 @@ extern "C" void fn_801c9668(O *s) {
         hp = s->actor->hp;
         fn_800468e0(s->actor, hp, s->actor->attacker(), 0);
     case 8:
-        fn_80206100(&D_80479650);
-        fn_80206120(&D_80479650, 2);
+        Rng_float(&D_80479650);
+        Rng_int(&D_80479650, 2);
         fn_80223d24(sda_m69c0 + 0x188, s->actor, 10.0f);
         fn_8015a14c(0xb, &s->actor->pos, 0);
         play(s->actor, 0xc9, 0.0f, 0.0f, 0);

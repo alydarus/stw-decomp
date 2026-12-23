@@ -27,7 +27,7 @@ typedef struct { char p0[0x28]; W *x28; P *x2c; char p30[4]; S *x34; u16 x38; ch
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
 s8 fn_80206120(void *, int);
-float fn_80206100(void *);
+extern "C" float Rng_float(void *);
 void fn_8001ed4c(BF *, T *, int, int);
 void fn_80131fc8(O *);
 void fn_80136654(S *);
@@ -37,7 +37,7 @@ static inline void apply(O *o, int s) {
     switch (s) {
     case 1: {
         int v = o->x2c->stats->taunt_interval;
-        float r = fn_80206100(&sda_m6630);
+        float r = Rng_float(&sda_m6630);
         o->x50 = r * (v >> 1) + ((u8)v >> 1);
     }
     case 0:

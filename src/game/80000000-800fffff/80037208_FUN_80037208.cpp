@@ -8,7 +8,7 @@ struct VT0 : VB0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual
 extern "C" {
 extern int sda13_m7504;
 void fn_80038f24(int, int, int, int, int);
-void fn_800cd3dc(int, int, int, int, int, f32);
+void Show__8MessagesFiUiiUif(int, int, int, int, int, f32);
 int fn_80191bec(int);
 }
 /* An order with a grab object (+0x5c); 80038f24 gets the same object (its owner is +0x20). The two offsets of the
@@ -45,7 +45,7 @@ extern "C" void fn_80037208(Order *o, Order *from) {
     o->taken = o->owner->v44((int)from, offHalf, offWord);
     if (o->taken != 0) {
         fn_80038f24((int)o, (int)o->owner, 0, 1, 0);
-        fn_800cd3dc(sda13_m7504 + 6856, fn_80191bec(o->x5c), 0, 2, 0, 0.0f);
+        Show__8MessagesFiUiiUif(sda13_m7504 + 6856, fn_80191bec(o->x5c), 0, 2, 0, 0.0f);
         o->x88 = 0.0f;
     }
     o->x80 = 0;

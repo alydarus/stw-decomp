@@ -65,7 +65,7 @@ typedef struct AnimTab {
     char p0[0xc];
     Anim *a[1];
 } AnimTab;
-typedef struct Ch {
+typedef struct Character {
     char p0[0x14];
     V4 pos;
     V4 vel;
@@ -93,13 +93,13 @@ typedef struct Ch {
     F8 state30c;
     char p30d[3];
     char health[4];
-} Ch;
+} Character;
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Ch *owner;
+    Character *owner;
     int id;
     virtual void v0();
-    Activity(Ch *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 struct Leap : Activity {
     V4 tgt;
@@ -107,15 +107,15 @@ struct Leap : Activity {
     u8 has;
     u8 dir;
     f32 x34;
-    Leap(Ch *c, Ch *t, u8 dir_, f32 ang);
+    Leap(Character *c, Character *t, u8 dir_, f32 ang);
     virtual void v0();
 };
 extern "C" char D_803c8678[];
 extern "C" f32 sda_m7528;
 extern "C" f32 sda_m7fd8;
 extern "C" void fn_800a0798(void *, int, int);
-extern "C" void fn_801be0c4(void *, Ch *, f32);
-extern "C" void fn_8015e46c(Ch *, int, int);
+extern "C" void fn_801be0c4(void *, Character *, f32);
+extern "C" void fn_8015e46c(Character *, int, int);
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_800a040c(void *, V4 *);
@@ -126,9 +126,9 @@ static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
     *oz = x * -c + z * s;
 }
 static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
-static inline Anim *anim(Ch *c) { return c->skeleton->a[c->anim_id]; }
+static inline Anim *anim(Character *c) { return c->skeleton->a[c->anim_id]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
-static inline void setanim(Ch *c, int id, int loop) {
+static inline void setanim(Character *c, int id, int loop) {
     if (c->anim_flags.b7) fn_8007b3ec(c->anim);
     c->anim_id = id;
     c->anim_time = 0.0f;
@@ -142,7 +142,7 @@ static inline void setanim(Ch *c, int id, int loop) {
     }
     FUN_800abb38(c->anim, c->anim);
 }
-Leap::Leap(Ch *c, Ch *t, u8 dir_, f32 ang) : Activity(c, 30) {
+Leap::Leap(Character *c, Character *t, u8 dir_, f32 ang) : Activity(c, 30) {
     has = 0;
     c->state30c.b5 = 1;
     f2 = 0;
@@ -199,4 +199,4 @@ Leap::Leap(Ch *c, Ch *t, u8 dir_, f32 ang) : Activity(c, 30) {
     }
     fn_800a040c(c->health, &dst);
 }
-void use_d(Ch *c, Ch *t, u8 d, f32 a) { new Leap(c, t, d, a); }
+void use_d(Character *c, Character *t, u8 d, f32 a) { new Leap(c, t, d, a); }

@@ -17,14 +17,14 @@ extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
-void fn_dtor1_8024377c(void);
-void fn_dtor2(void);
+void fn_8024377c(void);
+void __dt__13Page_80074914Fv(void);
 inline static void fn_80242768_h(O *o, int z)
 {
   int i;
   if (o->v8)
   {
-    __destroy_new_array(o->v8, fn_dtor1_8024377c);
+    __destroy_new_array(o->v8, fn_8024377c);
     o->v8 = 0;
   }
   if (o->vc)
@@ -37,12 +37,12 @@ inline static void fn_80242768_h(O *o, int z)
 
   if (o->v20)
   {
-    __destroy_new_array(o->v20, fn_dtor2);
+    __destroy_new_array(o->v20, __dt__13Page_80074914Fv);
     o->v20 = 0;
   }
   if (o->v28)
   {
-    __destroy_new_array(o->v28, fn_dtor2);
+    __destroy_new_array(o->v28, __dt__13Page_80074914Fv);
     o->v28 = 0;
   }
   if (o->v24)

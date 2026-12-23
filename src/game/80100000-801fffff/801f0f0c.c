@@ -12,8 +12,8 @@ extern u8 fn_801f1050(O *);
 extern u8 fn_801f0ad8(O *);
 extern void fn_802060c0(Rn *);
 extern void fn_80206090(Rn *, int);
-extern int fn_80206120(Rn *, int);
-extern float fn_80206100(Rn *);
+extern int Rng_int(Rn *, int);
+extern float Rng_float(Rn *);
 u8 fn_801f0f0c(O *o) {
     int off;
     E *e;
@@ -28,10 +28,10 @@ u8 fn_801f0f0c(O *o) {
         for (; i < o->capacity; i++, off += 4) {
             e = *(E **)((char *)o->members + off);
             if (e != 0) {
-                sg = (int)(fn_80206120(&sda_m6630, 1) == 0 ? -1.5f : 1.5f);
-                fn_80206120(&sda_m6630, 1);
-                e->post_x = e->post_x + o->radius * ((float)sg * fn_80206100(&sda_m6630));
-                e->post_z = e->post_z + o->radius * ((float)sg * fn_80206100(&sda_m6630));
+                sg = (int)(Rng_int(&sda_m6630, 1) == 0 ? -1.5f : 1.5f);
+                Rng_int(&sda_m6630, 1);
+                e->post_x = e->post_x + o->radius * ((float)sg * Rng_float(&sda_m6630));
+                e->post_z = e->post_z + o->radius * ((float)sg * Rng_float(&sda_m6630));
             }
         }
         return 1;

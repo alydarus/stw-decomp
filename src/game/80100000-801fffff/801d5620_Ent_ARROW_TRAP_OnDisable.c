@@ -12,7 +12,7 @@ typedef struct {
 
 extern u8 fn_80066434(Ent_ARROW_TRAP *trap);
 extern void fn_80066840(Ent_ARROW_TRAP *trap);
-extern void fn_800668a0(Ent_ARROW_TRAP *trap);
+extern void Entity_remove_from_update_list(Ent_ARROW_TRAP *trap);
 
 void Ent_ARROW_TRAP_OnDisable(Ent_ARROW_TRAP *trap) {
     if (fn_80066434(trap)) {
@@ -20,5 +20,5 @@ void Ent_ARROW_TRAP_OnDisable(Ent_ARROW_TRAP *trap) {
         fn_80066840(trap);
         return;
     }
-    fn_800668a0(trap);
+    Entity_remove_from_update_list(trap);
 }

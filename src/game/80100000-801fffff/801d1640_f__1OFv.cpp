@@ -11,7 +11,7 @@ struct O : VO {
     f32 len; char p44[4]; Base *x48; void *x4c; char p50[4]; u32 x54;
     void f();
 };
-extern "C" void *fn_8006a218(void *mgr, u32 id);
+extern "C" void *EntityManager_get_entity_mapped(void *mgr, u32 id);
 extern "C" u32 strlen(const char *s);
 extern "C" u32 fn_8003c95c(u32 *minimum, u32 *key);
 extern "C" void fn_8018383c(char *name, Base **head, u32 *out);
@@ -20,7 +20,7 @@ extern char D_8035b330[];
 extern f32 D_80477c80;
 extern u32 D_80477f5c;
 void O::f() {
-    if (ent) x4c = fn_8006a218(D_8035b330, ent);
+    if (ent) x4c = EntityManager_get_entity_mapped(D_8035b330, ent);
     x54 = (u32)(len * D_80477c80);
     if (len < 0.0f) {
         u32 key = (u32)(0.05f * (f32)strlen(name));

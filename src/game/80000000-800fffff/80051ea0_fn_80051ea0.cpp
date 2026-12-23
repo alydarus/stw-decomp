@@ -49,8 +49,8 @@ struct T_8038d9e0;
 extern M_40 D_80350938;
 extern int D_80351b98[];
 extern T_8038d9e0 D_8038d9e0;
-extern void fn_8005ab0c(const int *, P4 *, const M_40 *);
-extern void fn_8005ab3c(const int *, int, P4 *, const M_40 *);
+extern void WeaponVolume_world_points_single(const int *, P4 *, const M_40 *);
+extern void WeaponVolume_world_points(const int *, int, P4 *, const M_40 *);
 extern void fn_800e0268(T_8038d9e0 *, P4 *);
 
 static inline M_40 *mtx_80051ea0(E *q, int n)
@@ -74,8 +74,8 @@ static inline void w_80051ea0(E *e)
     t = e->skeleton->xc[e->anim_id];
     if (t->lo == 1) v = t->weapon;
     else v = 0x3c;
-    if (v == 0x3c) fn_8005ab0c(&e->weapon_kind, pts, mtx_80051ea0(e, D_80351b98[e->weapon_kind]));
-    else fn_8005ab3c(&e->weapon_kind, v, pts, mtx_80051ea0(e, D_80351b98[v]));
+    if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, pts, mtx_80051ea0(e, D_80351b98[e->weapon_kind]));
+    else WeaponVolume_world_points(&e->weapon_kind, v, pts, mtx_80051ea0(e, D_80351b98[v]));
     fn_800e0268(&D_8038d9e0, &pts[1]);
 }
 

@@ -39,8 +39,8 @@ extern char D_8033dce0[];
 extern char D_8033dd00[];
 extern char D_8033dd20[];
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *fn_802560d4(void *, int, int, int, int);
-extern void *fn_80256030(void *, int, int, int);
+extern void *__ct__10X_8033d900Fiiii(void *, int, int, int, int);
+extern void *__ct__10O_8033d900Fiii(void *, int, int, int);
 extern void sink(const char *);
 void strpad_fn(void) {
     sink("PIXEL_FORMAT_555 "); /* 0x0 */
@@ -81,7 +81,7 @@ static inline void push(O *o, T *p) {
 static inline void add4(O *o, int a, int b, int c, int d, char *vt) {
     T *p = (T *)fn_80268b30(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
-        fn_802560d4(p, a, b, c, d);
+        __ct__10X_8033d900Fiiii(p, a, b, c, d);
         p->vt = vt;
     }
     push(o, p);
@@ -89,7 +89,7 @@ static inline void add4(O *o, int a, int b, int c, int d, char *vt) {
 static inline void add3(O *o, int a, int b, int c, char *vt) {
     T *p = (T *)fn_80268b30(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
-        fn_80256030(p, a, b, c);
+        __ct__10O_8033d900Fiii(p, a, b, c);
         p->vt = vt;
     }
     push(o, p);

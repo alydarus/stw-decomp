@@ -10,7 +10,7 @@ extern Def D_803dfc54;
 extern char sda_m65b0;
 extern char sda_m65a8;
 extern char sda_m6630;
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 int fn_80214f50(Pool *p, const V4 *pos, int kind, float a, float b) {
     Ent *e;
     Def *def;
@@ -36,7 +36,7 @@ int fn_80214f50(Pool *p, const V4 *pos, int kind, float a, float b) {
         e->pos.w = pos->w;
         e->tex = tex;
         lo = def->min;
-        e->v18 = lo + (def->max - lo) * fn_80206100(&sda_m6630);
+        e->v18 = lo + (def->max - lo) * Rng_float(&sda_m6630);
         e->v1c = 0.0f;
         e->v14 = 0;
         idx = p->count;

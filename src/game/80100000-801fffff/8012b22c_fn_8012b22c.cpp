@@ -22,7 +22,7 @@
 
 extern "C" {
 extern u32 D_8038ca98[];
-f32 FUN_800a026c(void *health);
+f32 fn_800a026c(void *health);
 }
 
 namespace {
@@ -111,7 +111,7 @@ extern "C" bool fn_8012b22c(Navigator *nav, CharacterView *c, bool check_count, 
     if (check_count && c->health.enough_attackers(self->health.stats->effective_attacker_num)) {
         if (dist2 < 0.0f)
             dist2 = (self->pos - c->pos).magXZ2();
-        if (FUN_800a026c(&c->health) <= dist2)
+        if (fn_800a026c(&c->health) <= dist2)
             return false;
     }
     if (check_ready && !c->health.ready())

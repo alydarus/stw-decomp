@@ -69,9 +69,9 @@ static inline void SetVtable(CharacterKind *kind, char *vtable) {
 extern char D_8031b5e0[];                  /* class table of BeowulfKind */
 extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
 extern void fn_8020da30(SkinMesh *);       /* frees a mesh */
-extern void fn_8020d9e8(SkinMesh *, int);  /* its destructor */
+extern void __dt__13Grid_8020d9e8Fv(SkinMesh *, int);  /* its destructor */
 extern void fn_80268d78(void *);           /* operator delete */
-extern void fn_80097df8(Kind_8031B168 *, int);    /* ~Kind_8031B168 */
+extern void __dt__11Dd_8031b168Fv(Kind_8031B168 *, int);    /* ~Kind_8031B168 */
 
 BeowulfKind *BeowulfKind_dtor(BeowulfKind *kind, short release) {
     SkinMesh *shadow, *second;
@@ -87,13 +87,13 @@ BeowulfKind *BeowulfKind_dtor(BeowulfKind *kind, short release) {
             if (&kind->item != 0) kind->item.vtable = D_80316cc4;
         }
         if (&kind->axe != 0) {
-            if (shadow != 0) fn_8020d9e8(shadow, -1);
-            if (second != 0) fn_8020d9e8(second, -1);
-            fn_8020d9e8(&kind->axe.metallic, -1);
-            fn_8020d9e8(&kind->axe.shiney, -1);
-            fn_8020d9e8(&kind->axe.standard, -1);
+            if (shadow != 0) __dt__13Grid_8020d9e8Fv(shadow, -1);
+            if (second != 0) __dt__13Grid_8020d9e8Fv(second, -1);
+            __dt__13Grid_8020d9e8Fv(&kind->axe.metallic, -1);
+            __dt__13Grid_8020d9e8Fv(&kind->axe.shiney, -1);
+            __dt__13Grid_8020d9e8Fv(&kind->axe.standard, -1);
         }
-        fn_80097df8(&kind->single, 0);
+        __dt__11Dd_8031b168Fv(&kind->single, 0);
         if (release > 0) fn_80268d78(kind);
     }
     return kind;

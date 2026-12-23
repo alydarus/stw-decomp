@@ -6,8 +6,8 @@
 
 #include "match/replay.h"
 
-void CL_8023ec8c(ReplayController *);
-void CL_8023edd4(ReplayController *);
+void fn_8023ec8c(ReplayController *);
+void fn_8023edd4(ReplayController *);
 
 static inline void x00108310_8023eae0(ReplayFrame *r, const u8 *p) {
     u32 i;
@@ -19,12 +19,12 @@ static inline void x00108310_8023eae0(ReplayFrame *r, const u8 *p) {
 
 int fn_8023eae0(ReplayController *o) {
     if (o->saving) {
-        CL_8023ec8c(o);
+        fn_8023ec8c(o);
         return 0;
     }
     if (o->playing) {
         if (o->stopRequested || o->pos >= o->end) {
-            CL_8023edd4(o);
+            fn_8023edd4(o);
             return 0;
         }
         x00108310_8023eae0(o->frame, o->buffer + o->pos);

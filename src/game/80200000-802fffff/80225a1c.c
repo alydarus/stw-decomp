@@ -10,7 +10,7 @@ typedef struct {
     float x48, x4c, x50, x54, x58, x5c, x60, x64, x68, x6c, x70; C *x74;
 } O;
 typedef struct { float x, y, z; } V3;
-extern u32 fn_8019a390(B *, u16);
+extern u32 FUN_8019a390(B *, u16);
 void fn_80225a1c(O *o, int a, B *b, C *c) {
     u16 h;
     u32 i;
@@ -22,7 +22,7 @@ void fn_80225a1c(O *o, int a, B *b, C *c) {
     o->x44 = b;
     h = o->x74->h14;
     for (i = 0; i < 2; i++) {
-        u32 r = fn_8019a390(o->x44, h);
+        u32 r = FUN_8019a390(o->x44, h);
         o->h30[i] = r;
         o->x3c[i] = o->x44->x8[(r & 0xffff) >> 16].x18 + (r & 0xffff) * 8;
     }

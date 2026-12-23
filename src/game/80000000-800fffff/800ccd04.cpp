@@ -72,7 +72,7 @@ extern Gm *sda_m7708;
 extern unsigned int D_8038ca98[];
 extern int sprintf(char *, const char *, ...);
 extern void fn_800ca01c(Sub *, const char *, u8, u8, int, int, unsigned int);
-extern void fn_800c9c1c(Sub *);
+extern void fn_800c9c1c__1OFv(Sub *);
 extern void fn_800ca440(Sub *, unsigned int);
 static inline unsigned int mask(int k) {
 return D_8038ca98[(u8)k];
@@ -229,7 +229,7 @@ void fn_800ccd04(Hud *h, Ob *obj, const char *text, u8 col, int a, int b, unsign
         }
         fn_800ca01c(&h->sub, text, sel, col, a, b, c);
         setpos(&h->sub, pos);
-        fn_800c9c1c(&h->sub);
+        fn_800c9c1c__1OFv(&h->sub);
         return;
     }
     if (h->ent[(unsigned char)h->start].obj == obj) {

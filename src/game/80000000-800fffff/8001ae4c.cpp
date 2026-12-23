@@ -69,15 +69,15 @@ struct S {
 };
 extern f32 D_80360434[];
 extern const f32 sda2_m7e78, sda2_m7ea0, sda2_m7e3c;
-extern "C" double fn_802d1ea0(double, double);
-extern void fn_8001bbc0(S *);
+extern "C" double atan2(double, double);
+extern "C" void PlayIdle__17Activity_80311818Fv(S *);
 extern "C" u8 fn_8001b470(S *, f32);
-extern "C" void fn_8001b2c8(S *, int);
+extern "C" void TryNext__17Activity_80311818FUc(S *, int);
 extern "C" void fn_8001ae4c(S *s)
 {
     s->x48++;
     if (s->x20 == 0) {
-        fn_8001bbc0(s);
+        PlayIdle__17Activity_80311818Fv(s);
         return;
     }
     s->x40 = s->x30;
@@ -88,7 +88,7 @@ extern "C" void fn_8001ae4c(S *s)
         s->x30 = dx * dx + dz * dz;
     }
     if (s->x30 < sda2_m7e78) {
-        fn_8001bbc0(s);
+        PlayIdle__17Activity_80311818Fv(s);
         return;
     }
     {
@@ -97,7 +97,7 @@ extern "C" void fn_8001ae4c(S *s)
         f32 dx, dz;
         dz = t->z - o->pos_z;
         dx = t->x - o->pos_x;
-        s->x2c = (f32)fn_802d1ea0(dx, dz);
+        s->x2c = (f32)atan2(dx, dz);
         s->x38 = dx * dx + dz * dz;
     }
     if (!fn_8001b470(s, s->x2c)) return;
@@ -122,28 +122,28 @@ extern "C" void fn_8001ae4c(S *s)
             b = 1;
             break;
         default:
-            fn_8001b2c8(s, 0);
+            TryNext__17Activity_80311818FUc(s, 0);
             return;
         }
         if (!a) {
             int st = 0x1c;
-            s->x3c = wrap((f32)fn_802d1ea0(dx, dz) - s->x2c, 6.2831855f);
+            s->x3c = wrap((f32)atan2(dx, dz) - s->x2c, 6.2831855f);
             if (s->x3c < 0.0f) st = 0x1e;
             if (s->x40 <= s->x30) {
                 if (s->x4c > sda2_m7e3c)
-                    fn_8001bbc0(s);
+                    PlayIdle__17Activity_80311818Fv(s);
                 else
                     s->x4c += D_80360434[1];
             } else if (s->x4c > 0.0f) {
                 s->x4c -= D_80360434[1];
             }
-            if (st != s->x4->anim_id) fn_8001b2c8(s, 1);
+            if (st != s->x4->anim_id) TryNext__17Activity_80311818FUc(s, 1);
         } else {
             s->x4c = 0.0f;
             if (b) {
-                if (s->x38 > s->x34 * s->x34) fn_8001b2c8(s, 0);
+                if (s->x38 > s->x34 * s->x34) TryNext__17Activity_80311818FUc(s, 0);
             } else {
-                if (s->x38 < s->x34 * s->x34) fn_8001b2c8(s, 0);
+                if (s->x38 < s->x34 * s->x34) TryNext__17Activity_80311818FUc(s, 0);
             }
         }
     }

@@ -40,11 +40,12 @@ struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
 struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
 struct L2_8032e180 : L1 { int m20; unsigned char g24_0:1, g24_1:1, g24_2:1, g24_3:1, g24_4:1, g24_5:1, g24_6:1, g24_7:1; int m28; L2_8032e180() { m20 = 0; g24_0 = 0; g24_1 = 0; m28 = 0; } virtual ~L2_8032e180(); char padz[0x24]; };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_8017dc94(void *, float *, int, int);
-void fn_80183708(int, int);
+extern "C" void fn_8017dc94(void *, float *, int, int);
+extern "C" void fn_80183708(int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];

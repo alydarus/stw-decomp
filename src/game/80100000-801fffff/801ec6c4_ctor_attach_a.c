@@ -23,7 +23,7 @@ struct Activity {
 };
 
 extern char D_8033187C[];
-void fn_80022bbc(struct Activity *, int);
+void __dt__8ActivityFv(struct Activity *, int);
 
 struct Activity *fn_801ec6c4(struct Activity *activity) {
     if (activity) {
@@ -34,7 +34,7 @@ struct Activity *fn_801ec6c4(struct Activity *activity) {
         activity->owner->flags236.b6 = 0;
         activity->owner->flags234.b0 = 0;
         activity->owner->flags233.b7 = 1;
-        fn_80022bbc(activity, 0);
+        __dt__8ActivityFv(activity, 0);
     }
     return activity;
 }

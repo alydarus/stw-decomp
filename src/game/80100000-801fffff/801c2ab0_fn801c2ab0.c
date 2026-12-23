@@ -21,13 +21,13 @@ typedef struct {
 } Item;
 
 extern char D_8038b774[];
-void fn_800a94a8(void *, QuadHandle *);
+void Handle__8ItemListFPC7Message(void *, QuadHandle *);
 
 void fn_801c2ab0(Item *item) {
     u32 i;
 
     for (i = 0; i < 5; i++) {
         Sprites *sprites = item->sprites;
-        fn_800a94a8(D_8038b774, &sprites->blocks[item->blockIndices[i]]);
+        Handle__8ItemListFPC7Message(D_8038b774, &sprites->blocks[item->blockIndices[i]]);
     }
 }

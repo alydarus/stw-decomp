@@ -21,11 +21,11 @@ typedef struct Entity_8033FC90 {
     Script *script;
     u32 targets[10];
 } Entity_8033FC90;
-void fn_8028cc0c(Entity_8033FC90 *);
+void Stop__15Entity_8033FC90Fv(Entity_8033FC90 *);
 
 void fn_8028cb00(Entity_8033FC90 *e) {
     if (e->state == 0) {
         e->state = 2;
-        fn_8028cc0c(e);
+        Stop__15Entity_8033FC90Fv(e);
     }
 }

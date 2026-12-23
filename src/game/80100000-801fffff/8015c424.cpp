@@ -117,12 +117,12 @@ extern bool fn_802669a0(Snd *s);
 extern bool fn_802668e8(Snd *s, u32 id);
 extern f32 fn_80266890(Snd *s);
 extern void fn_802664bc(Snd *s, f32 v, f32 t);
-extern void fn_80264d20(Snd *s, f32 v, f32 t);
-extern void fn_80264de8(Snd *s, f32 v, f32 t);
+extern void FadeTo__5VoiceFff(Snd *s, f32 v, f32 t);
+extern void SlideVolumeTo__5VoiceFff(Snd *s, f32 v, f32 t);
 extern void fn_8017e940(S *s);
 extern void fn_8017faa4(S *s);
 extern void fn_8017ee88(S *s);
-extern int fn_80206120(R *r, int n);
+extern int Rng_int(R *r, int n);
 extern void fn_80266898(Snd *s, f32 v);
 extern void fn_8017e694(S *s, f32 t);
 extern void fn_8015b570(u32 id, int slot, V4 *pos);
@@ -296,13 +296,13 @@ static inline void fadeto(int k, f32 t)
             if (sda_m6d8c && sda_m6d8c->q) fn_802664bc(sda_m6d8c->q->x0, t, 0.0f);
             break;
         case 2:
-            if (sda_m6d98 && sda_m6d98->q) fn_80264d20(sda_m6d98->q->x0, t, 0.0f);
+            if (sda_m6d98 && sda_m6d98->q) FadeTo__5VoiceFff(sda_m6d98->q->x0, t, 0.0f);
             break;
         case 3:
-            if (sda_m6d94 && sda_m6d94->q) fn_80264de8(sda_m6d94->q->x0, t, 0.0f);
+            if (sda_m6d94 && sda_m6d94->q) SlideVolumeTo__5VoiceFff(sda_m6d94->q->x0, t, 0.0f);
             break;
         case 4:
-            if (sda_m6d90 && sda_m6d90->q) fn_80264de8(sda_m6d90->q->x0, t, 0.0f);
+            if (sda_m6d90 && sda_m6d90->q) SlideVolumeTo__5VoiceFff(sda_m6d90->q->x0, t, 0.0f);
             break;
         }
     }
@@ -364,7 +364,7 @@ static inline void runfade(Fade *f)
 /* pick one of the variants of a cue at random */
 static inline S *Pick(Tbl *t, int row, int col)
 {
-    int r = fn_80206120(&sda_m6630, *((u8 *)t->e + (row * t->stride + col) * 12 + 8) - 1);
+    int r = Rng_int(&sda_m6630, *((u8 *)t->e + (row * t->stride + col) * 12 + 8) - 1);
     Node *n = t->e[row * t->stride + col].first;
     int i = 0;
     while (n) {

@@ -75,8 +75,8 @@ extern "C" Character *sda_m7708;
 extern "C" LadonManager *sda_m6800;
 extern "C" char D_8035b330[];
 extern "C" f32 D_80360434[];
-extern "C" W *fn_8006a218(char *, u32);
-extern "C" void fn_80066f40(char *, u32, int);
+extern "C" W *EntityManager_get_entity_mapped(char *, u32);
+extern "C" void EntityManager_trigger(char *, u32, int);
 extern "C" u32 fn_801e8a48(LadonManager *, V4 *);
 extern "C" void fn_801ea3e8(char *, V4 *, f32, f32, Character *);
 extern "C" void fn_801ea2cc(char *, V4 *, f32, f32, Character *);
@@ -118,8 +118,8 @@ static inline void cue(LadonManager *g, u32 k) {
     u32 i;
     for (i = 0; i < g->markerCount; i++) {
         if (g->markers[i].key == k) {
-            W *w = fn_8006a218(D_8035b330, g->markers[i].triggerId);
-            if (w) fn_80066f40(D_8035b330, w->uid, 0);
+            W *w = EntityManager_get_entity_mapped(D_8035b330, g->markers[i].triggerId);
+            if (w) EntityManager_trigger(D_8035b330, w->uid, 0);
             break;
         }
     }
@@ -183,7 +183,7 @@ extern "C" void fn_801e93f8(ActLadon *o) {
         if (o->f68.b) {
             c = targetId(sda_m6800, o->currentNode);
             if (c == 0) cpy(&va, &o->owner->v);
-            else cpy(&va, fn_8006a218(D_8035b330, c)->pos());
+            else cpy(&va, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
             if (o->state != 0) fn_801ea3e8(o->owner->activity, &va, 1.0f, 80.0f, sda_m7708);
             else fn_801ea2cc(o->owner->activity, &va, 1.0f, 80.0f, sda_m7708);
         }
@@ -194,8 +194,8 @@ extern "C" void fn_801e93f8(ActLadon *o) {
         o->f68.b = take(sda_m6800, &o->currentNode);
         if (o->f68.b) {
             c = targetId(sda_m6800, o->currentNode);
-            cpy(&vb, fn_8006a218(D_8035b330, c)->pos());
-            fn_801ea5c4(o->owner->activity, &vb, fn_8006a218(D_8035b330, c)->speed());
+            cpy(&vb, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
+            fn_801ea5c4(o->owner->activity, &vb, EntityManager_get_entity_mapped(D_8035b330, c)->speed());
         }
         break;
     }
@@ -215,7 +215,7 @@ extern "C" void fn_801e93f8(ActLadon *o) {
         }
         if (c != 0) {
             u32 a;
-            cpy(&vc, fn_8006a218(D_8035b330, c)->pos());
+            cpy(&vc, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
             a = o->currentNode;
             step(sda_m6800, &a);
             if (o->state != 7) {
@@ -237,13 +237,13 @@ extern "C" void fn_801e93f8(ActLadon *o) {
         }
         if (o->stepIndex == 1) {
             u32 c = targetId(sda_m6800, o->currentNode);
-            cpy(&vd, fn_8006a218(D_8035b330, c)->pos());
-            fn_8006a218(D_8035b330, c)->speed();
+            cpy(&vd, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
+            EntityManager_get_entity_mapped(D_8035b330, c)->speed();
             fn_801ea478(o->owner->activity, &vd, 1.0f, 80.0f, 0);
             o->stepIndex = 3;
         } else if (o->stepIndex == 2) {
             u32 c = targetId(sda_m6800, o->currentNode);
-            Character *w = (Character *)fn_8006a218(D_8035b330, c);
+            Character *w = (Character *)EntityManager_get_entity_mapped(D_8035b330, c);
             fn_801ea3e8(o->owner->activity, o->owner->pos(), 1.0f, 80.0f, w);
             o->stepIndex = 3;
         } else if (o->stepIndex == 3) {
@@ -251,7 +251,7 @@ extern "C" void fn_801e93f8(ActLadon *o) {
             o->previousNode = o->currentNode;
             o->f68.b = step(sda_m6800, &o->currentNode);
             c = targetId(sda_m6800, o->currentNode);
-            cpy(&ve, fn_8006a218(D_8035b330, c)->pos());
+            cpy(&ve, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
             fn_801ea478(o->owner->activity, &ve, 1.0f, 80.0f, 0);
             o->stepIndex = 1;
         }

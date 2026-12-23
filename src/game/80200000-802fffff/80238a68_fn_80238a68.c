@@ -45,7 +45,7 @@ typedef struct {
     f32 x20;
 } O;
 
-extern f32 fn_80012ad0(f32 *);
+extern f32 fabsf_ptr(f32 *);
 
 void fn_80238a68(O *o, u8 flag, f32 target) {
     f32 a = 0.0f;
@@ -75,13 +75,13 @@ void fn_80238a68(O *o, u8 flag, f32 target) {
         r = e->skeleton->x4c4;
         l = e->skeleton->x4c8;
         a = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
-        a = fn_80012ad0(&a);
+        a = fabsf_ptr(&a);
 
         e = o->x04;
         r = e->skeleton->x48c;
         l = e->skeleton->x490;
         b = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
-        b = fn_80012ad0(&b);
+        b = fabsf_ptr(&b);
 
         diff = target - (b + o->x10->x58);
     }

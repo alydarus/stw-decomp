@@ -21,7 +21,7 @@ extern int sda_m6630;
 extern Pl *sda_m7708;
 extern G1 D_8035b330;
 extern G2 D_803c2e54;
-int fn_8004c1e0(Ent *, short *, short *, int);
+int Character_GetAttackDamage(Ent *, short *, short *, int);
 void fn_800404ac(Ent *);
 unsigned int fn_802060e0(void *);
 void fn_8006a9e4(void *, void *, void *, int, int, int, int);
@@ -60,7 +60,7 @@ u8 Obj::Do(Src *s, u8 b, u8 a) {
         n = 0x14;
     } else if (e) {
         short hitA, hitB;
-        n = fn_8004c1e0(e, &hitA, &hitB, 0);
+        n = Character_GetAttackDamage(e, &hitA, &hitB, 0);
     } else {
         n = 0;
     }

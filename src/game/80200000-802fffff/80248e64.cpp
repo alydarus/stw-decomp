@@ -14,8 +14,8 @@ struct V3 { f32 x, y, z; V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 struct Random { int seed; };
 extern "C" {
 extern Random sda_m6630;
-f32 fn_80206100(Random *);             /* 0..1 */
-int fn_80206140(Random *, int, int);   /* whole number in a range */
+f32 Rng_float(Random *);             /* 0..1 */
+int Rng_range(Random *, int, int);   /* whole number in a range */
 }
 struct Fx {
     s16 x0, x2, x4;
@@ -29,26 +29,26 @@ struct Fx {
 };
 extern "C" s16 fn_80248e64(const Fx &a, const Fx &b, Fx &o) {
     f32 r;
-    r = fn_80206100(&sda_m6630);
+    r = Rng_float(&sda_m6630);
     { int d = b.x0 - a.x0; o.x0 = a.x0 + (s16)((f32)d * r); }
-    r = fn_80206100(&sda_m6630);
+    r = Rng_float(&sda_m6630);
     { int d = b.x2 - a.x2; o.x2 = a.x2 + (s16)((f32)d * r); }
-    r = fn_80206100(&sda_m6630);
+    r = Rng_float(&sda_m6630);
     { int d = b.x4 - a.x4; o.x4 = a.x4 + (s16)((f32)d * r); }
-    o.x6 = ((f32)b.x6 - (f32)a.x6) * fn_80206100(&sda_m6630) + (f32)a.x6;
-    o.x7 = ((f32)b.x7 - (f32)a.x7) * fn_80206100(&sda_m6630) + (f32)a.x7;
-    o.x8 = ((f32)b.x8 - (f32)a.x8) * fn_80206100(&sda_m6630) + (f32)a.x8;
-    o.x9 = ((f32)b.x9 - (f32)a.x9) * fn_80206100(&sda_m6630) + (f32)a.x9;
-    r = fn_80206100(&sda_m6630);
+    o.x6 = ((f32)b.x6 - (f32)a.x6) * Rng_float(&sda_m6630) + (f32)a.x6;
+    o.x7 = ((f32)b.x7 - (f32)a.x7) * Rng_float(&sda_m6630) + (f32)a.x7;
+    o.x8 = ((f32)b.x8 - (f32)a.x8) * Rng_float(&sda_m6630) + (f32)a.x8;
+    o.x9 = ((f32)b.x9 - (f32)a.x9) * Rng_float(&sda_m6630) + (f32)a.x9;
+    r = Rng_float(&sda_m6630);
     { int d = b.xa - a.xa; o.xa = a.xa + (s16)((f32)d * r); }
-    r = fn_80206100(&sda_m6630);
+    r = Rng_float(&sda_m6630);
     { int d = b.xc - a.xc; o.xc = a.xc + (s8)((f32)d * r); }
-    if (fn_80206140(&sda_m6630, 0, 1)) o.xc = -o.xc;
-    o.size = V3((b.size.x - a.size.x) * fn_80206100(&sda_m6630) + a.size.x,
-                (b.size.y - a.size.y) * fn_80206100(&sda_m6630) + a.size.y,
-                (b.size.z - a.size.z) * fn_80206100(&sda_m6630) + a.size.z);
-    { f32 v = a.x24; r = fn_80206100(&sda_m6630); o.x24 = r * (b.x24 - v) + v; }
-    { f32 v = a.x10; r = fn_80206100(&sda_m6630); o.x10 = r * (b.x10 - v) + v; }
-    { f32 v = a.x14; r = fn_80206100(&sda_m6630); o.x14 = r * (b.x14 - v) + v; }
+    if (Rng_range(&sda_m6630, 0, 1)) o.xc = -o.xc;
+    o.size = V3((b.size.x - a.size.x) * Rng_float(&sda_m6630) + a.size.x,
+                (b.size.y - a.size.y) * Rng_float(&sda_m6630) + a.size.y,
+                (b.size.z - a.size.z) * Rng_float(&sda_m6630) + a.size.z);
+    { f32 v = a.x24; r = Rng_float(&sda_m6630); o.x24 = r * (b.x24 - v) + v; }
+    { f32 v = a.x10; r = Rng_float(&sda_m6630); o.x10 = r * (b.x10 - v) + v; }
+    { f32 v = a.x14; r = Rng_float(&sda_m6630); o.x14 = r * (b.x14 - v) + v; }
     return o.x0;
 }

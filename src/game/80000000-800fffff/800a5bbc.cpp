@@ -67,7 +67,7 @@ extern "C" u8 sda_m72a8;
 extern "C" f32 sda_m8000;
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
-extern "C" f32 fn_80206100(int *);
+extern "C" f32 Rng_float(int *);
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_8000f84c(f32 *, Owner *, V4 *);
@@ -209,7 +209,7 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
                 k = sda_m8000 * My_sqrtf(dx * dx + dy * dy + dz * dz);
                 if (k > 10.0f)
                     k = 10.0f;
-                add += 0.025f * k + 0.05f * (k * fn_80206100(&sda_m6630));
+                add += 0.025f * k + 0.05f * (k * Rng_float(&sda_m6630));
             }
         } else {
             o->shots_fired = 0;

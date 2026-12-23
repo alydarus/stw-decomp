@@ -24,7 +24,7 @@ struct Uv { u32 a, b; };
 struct E { f32 t; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; Key *key; Key *obj; int x14; Uv uv; u8 p1c[0xc]; M44 m; };
 struct Tab { char p[0x18]; int x18; };
 extern "C" Tab D_80359ce0;
-extern "C" Uv *fn_80062af0(int *, int);
+extern "C" Uv *Table_get_word(int *, int);
 extern "C" void fn_80159cc4(int);
 struct L { E a[26]; E &operator[](int i) { return a[i]; } };
 struct O {
@@ -49,10 +49,10 @@ void O::add(Key *obj, u8 type) {
     e[n].b5 = 1;
     e[n].t = 10.0f;
     if (e[n].obj) {
-        if (e[n].obj->vbc()) { e[n].uv = *fn_80062af0(&D_80359ce0.x18, 0x15); c.set(0, 0x80, 0, 0x80); fn_80159cc4(0x51); }
-        else { e[n].uv = *fn_80062af0(&D_80359ce0.x18, 0x16); c.set(0x80, 0, 0, 0x80); fn_80159cc4(0x52); }
+        if (e[n].obj->vbc()) { e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x15); c.set(0, 0x80, 0, 0x80); fn_80159cc4(0x51); }
+        else { e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x16); c.set(0x80, 0, 0, 0x80); fn_80159cc4(0x52); }
     } else {
-        if (e[n].key->ve4()) e[n].uv = *fn_80062af0(&D_80359ce0.x18, 0x50);
+        if (e[n].key->ve4()) e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x50);
         switch (type) {
         case 1: c.set(0, 0x80, 0, 0x80); fn_80159cc4(0x51); break;
         case 2: c.set(0x80, 0, 0, 0x80); fn_80159cc4(0x52); break;

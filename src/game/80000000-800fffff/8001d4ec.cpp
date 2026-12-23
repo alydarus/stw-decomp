@@ -60,7 +60,7 @@ double __frsqrte(double);
 extern f32 D_804782E0[];
 extern K D_80360434;
 extern f32 sda_m7fbc;
-f32 fn_8001e704(O *, V4 *);
+f32 SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 void fn_800404ac(void);
 }
 static inline void sqrtInPlace(f32 &x)
@@ -113,7 +113,7 @@ extern "C" void fn_8001d4ec(O *o)
             V4 p;
             mul(&d, sda_m7fbc);
             (V3 &)p = o->x4->pos + d;
-            fn_8001e704(o, &p);
+            SetMoveGoal__8ActivityFRC4Vec4(o, &p);
         } else {
             o->f40.a1 = 1;
         }

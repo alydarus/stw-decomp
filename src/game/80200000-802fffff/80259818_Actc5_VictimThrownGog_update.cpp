@@ -77,9 +77,9 @@ extern World *sda_m69c0;
 extern void *sda_m6a54;
 extern FrameTime D_80360434[];
 void fn_8007b3ec(Anim *a);
-void fn_800abb38(Anim *a, Anim *b);
+void FUN_800abb38(Anim *a, Anim *b);
 double atan2(double y, double x);
-int FUN_802638ac(Lights *lights, f32 t, int a, int layer);
+int fn_802638ac(Lights *lights, f32 t, int a, int layer);
 u8 neg_minus_one(void *fx, int id);
 void fn_80193f64(void *fx, int id, int colour, f32 t);
 void fn_80259338(Throw *t, int a, f32 shake);
@@ -124,7 +124,7 @@ extern "C" void Actc5_VictimThrownGog_update(Throw *t)
             f32 end = 0.05f * (f32)c->anim.end_frame;
             c->anim.length = end - c->anim.start;
         }
-        fn_800abb38(&c->anim, &c->anim);
+        FUN_800abb38(&c->anim, &c->anim);
         t->victim->f235.b04 = 0;
     }
     set_yaw(t->victim, yaw_to(t->thrower, t->victim));
@@ -138,7 +138,7 @@ extern "C" void Actc5_VictimThrownGog_update(Throw *t)
                 t->fade = 0.75f;
                 s = sda_m62a8;
                 if (s->group == -1) {
-                    s->group = FUN_802638ac(&sda_m69c0->lights, -1.0f, 1, s->layer);
+                    s->group = fn_802638ac(&sda_m69c0->lights, -1.0f, 1, s->layer);
                     s->colour = 0;
                 }
                 s->active = 1;

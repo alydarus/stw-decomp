@@ -66,7 +66,7 @@ struct Node {
         if (partFigures) partFigures->DrawVisible();
     }
 };
-extern "C" void fn_80064cbc(Node *node);
+extern "C" void DrawWhole__4NodeFv(Node *node);
 extern "C" void fn_80064954(Node *node, int view);
 /* draws the part of the tree that the view can see */
 void fn_80064954(Node *node, int view) {
@@ -80,7 +80,7 @@ void fn_80064954(Node *node, int view) {
         for (u32 i = 0; i < 4; i++) {
             int seen = node->box[i].view;
             if (seen > 0) {
-                if (seen == 4) fn_80064cbc(node->child[i]);
+                if (seen == 4) DrawWhole__4NodeFv(node->child[i]);
                 else fn_80064954(node->child[i], seen);
             }
         }

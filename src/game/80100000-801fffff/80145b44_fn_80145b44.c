@@ -35,42 +35,42 @@ typedef struct Ai {
     int next_state;
 } Ai;
 
-void set_mode(Ai *ai, int state);
+void fn_80142738(Ai *ai, int state);
 
 static inline void choose(Ai *ai)
 {
     ai->timer = 0.0f;
     ai->next_state = 3;
     if (!ai->goal || ai->f64.b7) {
-        set_mode(ai, 1);
+        fn_80142738(ai, 1);
     } else {
         if (ai->f65.b0) {
             switch (ai->brain->order) {
             case 2:
-                set_mode(ai, 2);
+                fn_80142738(ai, 2);
                 return;
             case 1:
-                set_mode(ai, 7);
+                fn_80142738(ai, 7);
                 return;
             }
             ai->f65.b0 = 0;
         }
         if (ai->brain->stance != 1) {
-            if (ai->prev_state != 1) set_mode(ai, 0);
+            if (ai->prev_state != 1) fn_80142738(ai, 0);
         } else if (ai->squad->f3c.b0) {
-            set_mode(ai, 9);
+            fn_80142738(ai, 9);
         } else {
             if (ai->owner->f30c.b0) {
                 u8 ok = 1;
                 B8 *act = &ai->brain->target->activity;
                 if (!act->b2 && !act->b1) ok = 0;
                 if (!ok) {
-                    set_mode(ai, 10);
+                    fn_80142738(ai, 10);
                     return;
                 }
             }
-            if (ai->next_state != 3) set_mode(ai, ai->next_state);
-            else set_mode(ai, 3);
+            if (ai->next_state != 3) fn_80142738(ai, ai->next_state);
+            else fn_80142738(ai, 3);
         }
     }
 }
@@ -81,6 +81,6 @@ void fn_80145b44(Ai *ai)
     if (ai->timer <= 0.0f) choose(ai);
     else if (ai->owner->f30c.b1) {
         ai->next_state = 3;
-        set_mode(ai, 9);
+        fn_80142738(ai, 9);
     }
 }

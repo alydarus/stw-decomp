@@ -24,9 +24,9 @@ typedef struct {
 typedef struct { char p[4]; Unit *unit; char p8[0x18 - 8]; Unit *target; char p1c[0x3a - 0x1c]; F8 flags3a; } Walk;
 extern Mtx D_8034de30;
 extern void fn_8002385c(Walk *, Anim *);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern void fn_80023444(Walk *, V4 *, Anim *, V3 *, float);
-extern void fn_8001e704(Walk *, V3 *);
+extern void SetMoveGoal__8ActivityFRC4Vec4(Walk *, V3 *);
 extern void fn_80023978(Walk *, float);
 static inline Mtx *boneMatrix(Unit *q, signed char c) {
     u8 i;
@@ -70,7 +70,7 @@ void fn_8002312c(Walk *o) {
         Unit *h = o->unit;
         sub(&d, &h->goal, &h->pos, w);
     }
-    ang = fn_802d1ea0(d.x, d.z);
+    ang = atan2(d.x, d.z);
     {
         Unit *h = o->unit;
         float bx = h->pos.x;
@@ -83,7 +83,7 @@ void fn_8002312c(Walk *o) {
         np.x = bx + off.x;
         np.y = by + off.y;
         np.z = bz + off.z;
-        fn_8001e704(o, (V3 *)&np);
+        SetMoveGoal__8ActivityFRC4Vec4(o, (V3 *)&np);
     }
     if (t->flags3e.a0) {
         float a = 3.1415927410125732f + ang;

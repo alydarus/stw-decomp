@@ -35,13 +35,14 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct Base { Base(int, int); virtual ~Base(); };
-struct D_80331348 : Base { char pad[0x58]; D_80331348() : Base(0x36, 0) {} virtual ~D_80331348(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+struct D_803145bc { D_803145bc(int, int); virtual ~D_803145bc(); };
+struct D_80331348 : D_803145bc { char pad[0x58]; D_80331348() : D_803145bc(0x36, 0) {} virtual ~D_80331348(); };
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-void fn_80172114(int, void *);
-void fn_801d9eb0(void *, int);
-void fn_8002ecd4(void *, char *, char *);
+extern "C" void EntityZone_add_entity(int, void *);
+extern "C" void fn_801d9eb0(void *, int);
+extern "C" void fn_8002ecd4(void *, char *, char *);
 struct Record {
     char p0[0x38];
     int x38;
@@ -58,7 +59,7 @@ extern "C" D_80331348 *fn_8026e5ac(EntityManager *self, Record **argp) {
     Record *s = *argp;
     D_80331348 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80331348;
     fn_801d9eb0(o, s->x70);
-    fn_80172114((int)self->xc[s->x38], o);
+    EntityZone_add_entity((int)self->xc[s->x38], o);
     fn_8002ecd4(o, s->x40, s->x58);
     return o;
 }

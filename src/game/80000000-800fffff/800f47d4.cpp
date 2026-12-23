@@ -16,16 +16,16 @@ struct SB {
     int xd0;
     char pd4[0xec - 0xd4];
 };
-struct S : SB {
+struct Widget : SB {
     virtual void v0();
     virtual u8 f0c();
     virtual u8 f10();
     virtual u8 f14();
     virtual u8 f18();
     virtual u8 f1c();
-    void run();
+    void Run();
 };
-void S::run()
+void Widget::Run()
 {
     u8 a = 0, b, c, d, e;
     if (xb8 != 0 && f0c()) a = 1;

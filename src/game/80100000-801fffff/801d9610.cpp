@@ -27,13 +27,13 @@ struct CombatManager {
 };
 
 extern "C" char D_8035b330[];
-extern "C" VO *fn_8006a218(void *, u32);
+extern "C" VO *EntityManager_get_entity_mapped(void *, u32);
 
 static inline void *get_target(Navigator *nav)
 {
     if (nav->by_handle) {
         if (nav->handle) {
-            return fn_8006a218(D_8035b330, nav->handle)->s42();
+            return EntityManager_get_entity_mapped(D_8035b330, nav->handle)->s42();
         }
         return 0;
     }
@@ -71,8 +71,8 @@ extern CombatManager *sda_m6c50;
 extern int D_80479650;
 void fn_800e786c(CombatManager *, int, int, int);
 void fn_8001edc4(Bits *);
-f32 fn_80206100(int *);
-void f__1TFv(Reaction *);
+f32 Rng_float(int *);
+void f__10T_801d9850Fv(Reaction *);
 }
 
 static inline void push(CombatManager *manager)
@@ -95,7 +95,7 @@ extern "C" void fn_801d9610(Reaction *reaction)
         } else if (!bash) {
             if (reaction->timer <= 0.0f) {
                 reaction->target = 0;
-                f__1TFv(reaction);
+                f__10T_801d9850Fv(reaction);
                 break;
             }
             reaction->timer -= D_80360434[1];
@@ -109,7 +109,7 @@ extern "C" void fn_801d9610(Reaction *reaction)
         if (!reaction->target || reaction->timer <= 0.0f) {
             fn_800e786c(manager, 0, 1, 0);
             reaction->target = 0;
-            f__1TFv(reaction);
+            f__10T_801d9850Fv(reaction);
             break;
         }
         if (!get_target(manager->navigator)) {
@@ -119,7 +119,7 @@ extern "C" void fn_801d9610(Reaction *reaction)
                 fn_8001edc4(flags);
             }
             reaction->target = 0;
-            f__1TFv(reaction);
+            f__10T_801d9850Fv(reaction);
             break;
         }
         push(manager);
@@ -127,7 +127,7 @@ extern "C" void fn_801d9610(Reaction *reaction)
             reaction->timer -= D_80360434[1];
             if (reaction->owner->state30c.b80 || reaction->owner->state30c.b20 ||
                 reaction->owner->state30c.b10) {
-                f32 r = fn_80206100(&D_80479650);
+                f32 r = Rng_float(&D_80479650);
                 reaction->timer = 2.5f * r + 2.5f;
             }
         }
@@ -141,7 +141,7 @@ extern "C" void fn_801d9610(Reaction *reaction)
     case 8:
     default:
         reaction->target = 0;
-        f__1TFv(reaction);
+        f__10T_801d9850Fv(reaction);
         break;
     }
 }

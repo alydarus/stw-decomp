@@ -49,9 +49,9 @@ extern Voice D_8038d9e0[];
 extern char D_80455130[];
 void fn_8007b3ec(N *p);
 void FUN_800abb38(N *p, N *q);
-void FUN_8028509c(char *arg0, s32 arg1);
-void FUN_80285174(int r3, int r4);
-int FUN_80285204(int r3);
+void fn_8028509c(char *arg0, s32 arg1);
+void DropGently__7FallersFP5Actor(int r3, int r4);
+int Update__7FallersFv(int r3);
 }
 
 static inline void restart(Ent *e, int st, f32 t, f32 speed, int k) {
@@ -80,12 +80,12 @@ extern "C" void fn_80283760(T *t) {
         if (t->x48 != -1)
             D_8038d9e0[t->x48].xe0 = 6.0f * t->x4c;
         if (t->x3c < 1.05f && !t->x50 && !t->x51) {
-            FUN_8028509c(D_80455130, (s32)t->x4);
-            FUN_80285174((int)D_80455130, t->x18);
+            fn_8028509c(D_80455130, (s32)t->x4);
+            DropGently__7FallersFP5Actor((int)D_80455130, t->x18);
             t->x50 = 1;
         }
         if (t->x50)
-            FUN_80285204((int)D_80455130);
+            Update__7FallersFv((int)D_80455130);
         break;
     case 2: {
         t->x4->x233.b6 = 0;

@@ -12,15 +12,15 @@ typedef struct { int p; char *q; } M;
 typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; char *x8; void **xc; char x10[0x1c]; u8 x2c; char q2d[3]; int x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; char p46[2]; u32 x48; } O;
 extern const K sda2_m6688;
 extern char D_8031cba0[];
-extern void fn_800dd758(void);
-extern void fn_800dd810(void);
+extern void __ct__4PathFv(void);
+extern void __dt__4PathFv(void);
 extern int stricmp(int, char *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(M *, L *);
-extern void fn_80199fd4(void *, M *);
+extern void add__1VFRC1E(M *, L *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void fn_800dd26c(void *, u8, void *, u16);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f92c0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -69,18 +69,18 @@ void fn_800dcd00(O *o, u16 key, const Cfg *cfg) {
     m.p = 0;
     l.a = o->x40;
     l.b = key * sda2_m6688.x4;
-    fn_80199d18(&m, &l);
-    fn_80199fd4(o->x10, &m);
+    add__1VFRC1E(&m, &l);
+    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x5 = 0;
     o->x4 = key;
     o->x48 = (u32)(o->x4 + 15) >> 4;
     n = o->x4;
     if (o->x8) {
-        __destroy_new_array(o->x8, fn_800dd810);
+        __destroy_new_array(o->x8, __dt__4PathFv);
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(fn_80268b30(n * 0x4c + 0x10, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800dd758, fn_800dd810, 0x4c, n);
+        o->x8 = __construct_new_array(fn_80268b30(n * 0x4c + 0x10, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4PathFv, __dt__4PathFv, 0x4c, n);
     }
     n2 = o->x4;
     if (o->xc) {

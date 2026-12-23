@@ -20,7 +20,7 @@ struct T {
 struct E { T *t; int x4; F8 f; u8 get(T **out) const { if (!f.b1) return 0; *out = t; return 1; } };
 struct O { char p0[0xa4]; E *users; char pa8[4]; u32 user_count; char pb0[0xc8 - 0xb0]; int xc8; };
 extern "C" T *sda_m7708;
-extern "C" float fn_80012ad0(float *);
+extern "C" float fabsf_ptr(float *);
 extern "C" void fn_801d7310(O *o) {
     float mine = 0.5f * (sda_m7708->x164 + sda_m7708->x164);
     o->xc8 = 0;
@@ -29,7 +29,7 @@ extern "C" void fn_801d7310(O *o) {
         T *t;
         if (o->users[i].get(&t) && t->char_type != 0 && t->v46()) {
             float d = 0.5f * (t->x164 + t->x164) - mine;
-            if (fn_80012ad0(&best) > fn_80012ad0(&d)) best = d;
+            if (fabsf_ptr(&best) > fabsf_ptr(&d)) best = d;
         }
     }
     if (best < 0.0f) o->xc8 = -1; else o->xc8 = 1;

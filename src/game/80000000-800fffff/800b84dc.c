@@ -12,14 +12,14 @@ typedef struct {
 struct HullSet;
 
 extern u8 fn_800b80f4(const struct HullSet *, const Vec3 *, HullHit *, int, float);
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 
 void fn_800b84dc(const struct HullSet *set, const Vec3 *p, HullHit *hit, int list, Vec3 *out, float radius)
 {
     if (fn_800b80f4(set, p, hit, list, radius)) {
         float distance = (hit->plane->x * p->x + hit->plane->y * p->y + hit->plane->z * p->z)
                        - (hit->plane->w + radius);
-        float t = fn_80012ad0(&distance);
+        float t = fabsf_ptr(&distance);
         const Plane *plane = hit->plane;
         float dx = plane->x * t;
         float dz = plane->z * t;

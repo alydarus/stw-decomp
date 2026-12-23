@@ -27,7 +27,7 @@ struct N {
 };
 
 extern "C" {
-s32 fn_8000e8a0(s32 *a, s32 *b);
+s32 EntLoad_TYPE_85_helper1(s32 *a, s32 *b);
 void fn_80088d7c(void);
 void fn_800ab958(u32 req); /* ARQCallback shape; catalogue: (int) */
 }
@@ -40,7 +40,7 @@ static inline void post_x20(N *s, int k, int o, int n)
     }
     s32 left = s->x10->xc - s->x1a[k];
     s32 cap = s->x18 + 1;
-    int m = fn_8000e8a0(&cap, &left);
+    int m = EntLoad_TYPE_85_helper1(&cap, &left);
     u16 w = s->x16;
     int size = w * m;
     u32 src = s->x10->x60 + w * s->x1a[k];

@@ -12,8 +12,8 @@ extern World D_8035b330;
 extern char D_80360434[];
 extern char D_8038d9e0[];
 extern O *sda_m6b70;
-extern void fn_800668a0(O *);
-extern void fn_80066f40(void *, void *, O *);
+extern void Entity_remove_from_update_list(O *);
+extern void EntityManager_trigger(void *, void *, O *);
 extern void fn_800666e8(O *, O *);
 extern void fn_800df578(void *, float);
 extern void fn_801470b0(G *);
@@ -34,7 +34,7 @@ static inline void flush(G *g) {
 void fn_80170e74(O *o) {
     if (D_803a87cc[0]) {
         if (sda_m6b70 != o) {
-            fn_800668a0(o);
+            Entity_remove_from_update_list(o);
             o->x5c = 1;
         }
         return;
@@ -49,22 +49,22 @@ void fn_80170e74(O *o) {
         o->x5d = 1;
     }
     if (o->x38 != D_8035b330.x44) o->x34 += *(float *)(D_80360434 + 4);
-    if (chk(o, o->x50, &o->x54)) fn_80066f40(&D_8035b330, o->x20->x64, o);
+    if (chk(o, o->x50, &o->x54)) EntityManager_trigger(&D_8035b330, o->x20->x64, o);
     if (chk(o, o->x40, &o->x44)) {
         fn_800666e8(o, o);
         o->x5c = 1;
     }
     if (sda_m6b70 != o) {
-        fn_800668a0(o);
+        Entity_remove_from_update_list(o);
         o->x5c = 1;
         return;
     }
     if (chk(o, o->x48, &o->x4c)) {
-        fn_80066f40(&D_8035b330, o->x20->x6c, o);
+        EntityManager_trigger(&D_8035b330, o->x20->x6c, o);
         setb((G *)D_803a871c);
     }
     if (o->x5c) {
-        fn_800668a0(o);
+        Entity_remove_from_update_list(o);
         flush((G *)D_803a871c);
         fn_801470b0((G *)D_803a871c);
     }

@@ -46,17 +46,17 @@ struct O {
 };
 
 extern "C" {
-f64 fn_802d1ea0(f64, f64);
-int FUN_8001bbc0(O *o);
+f64 atan2(f64, f64);
+int PlayIdle__17Activity_80311818Fv(O *o);
 void fn_8001b9c8(O *o, f32 t, int st, int s, u8 c);
 }
-static inline f32 atan2f(f32 y, f32 x) { return fn_802d1ea0(y, x); }
+static inline f32 atan2f(f32 y, f32 x) { return atan2(y, x); }
 
-extern "C" int fn_8001b2c8(O *o, u8 f) {
+extern "C" int TryNext__17Activity_80311818FUc(O *o, u8 f) {
     int anim;
     f32 r = o->x28;
     if (o->x30 < r * r)
-        return FUN_8001bbc0(o);
+        return PlayIdle__17Activity_80311818Fv(o);
     f32 h = 0.5f * r;
     f32 c = o->x34;
     f32 lo = c - h;
@@ -66,7 +66,7 @@ extern "C" int fn_8001b2c8(O *o, u8 f) {
     } else if (o->x38 > hi * hi) {
         anim = 0x1d;
     } else if (o->x4c > 0.5f) {
-        return FUN_8001bbc0(o);
+        return PlayIdle__17Activity_80311818Fv(o);
     } else {
         if (!f) {
             Ent *e = o->x4;
@@ -78,7 +78,7 @@ extern "C" int fn_8001b2c8(O *o, u8 f) {
         else if (o->x3c > 0.1f)
             anim = 0x1c;
         else
-            return FUN_8001bbc0(o);
+            return PlayIdle__17Activity_80311818Fv(o);
     }
     if (anim != o->x4->anim_id) {
         fn_8001b9c8(o, 0.0f, o->x4->anim_id, anim, 1);

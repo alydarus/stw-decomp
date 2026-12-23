@@ -77,7 +77,7 @@ extern T0 D_80360434;
 extern void *D_80478748;
 void *fn_80071b28(void *g, const V4 *p, void *a, f32 *h);
 u8 fn_80086d28(void *c, const V4 *p, const V4 *d, H *hit, int face, f32 t);
-f32 fn_80012ad0(f32 *p);
+f32 fabsf_ptr(f32 *p);
 }
 
 static inline bool in6_11(int s) { return s >= 6 && s <= 11; }
@@ -115,9 +115,9 @@ extern "C" u8 FUN_8004279c(const A *o, f32 *h, V4 *v, f32 lim, f32) {
         nv += b * D_80360434.x4;
         c = nv * D_80360434.x4;
         pos += c;
-        if (fn_80012ad0(&pos.x) >= 320.0f) return true;
-        if (fn_80012ad0(&pos.y) >= 320.0f) return true;
-        if (fn_80012ad0(&pos.z) >= 320.0f) return true;
+        if (fabsf_ptr(&pos.x) >= 320.0f) return true;
+        if (fabsf_ptr(&pos.y) >= 320.0f) return true;
+        if (fabsf_ptr(&pos.z) >= 320.0f) return true;
     }
     return true;
 }

@@ -141,13 +141,13 @@ typedef struct {
 
 extern s8 D_8038f4f4[];
 extern void fn_800e309c(s8 *, A80134b18 *);
-extern void FUN_8008ad54(A80134b18 *, u8);
+extern void SetActive__4PathFb(A80134b18 *, u8);
 
 static inline void c_clear(C80134b18 *c) {
     fn_800e309c(D_8038f4f4, &c->x450);
     c->x450.xab = 0;
     c->x450.xaa = 0;
-    FUN_8008ad54(&c->x450, 0);
+    SetActive__4PathFb(&c->x450, 0);
     c->x450.x76.b4 = 0;
     c->x450.x76.b1 = 0;
     c->x450.x76.b2 = 1;

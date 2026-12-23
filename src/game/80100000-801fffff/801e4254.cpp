@@ -14,9 +14,9 @@ struct Character {
     PowerState *power;
 };
 
-extern "C" bool fn_8003aee0(Character *, Character *, float);
+extern "C" bool attacker_in_front_of(Character *, Character *, float);
 
-struct A {
+struct A_801e4254 {
     char p0[0x2c];
     Character *player;
     char p30[0xc];
@@ -24,7 +24,7 @@ struct A {
     bool f();
 };
 
-bool A::f() {
+bool A_801e4254::f() {
     PowerState *power;
     u8 rage_mode;
     u8 guard;
@@ -38,5 +38,5 @@ bool A::f() {
     if (rage_mode != 0) return false;
     if (!ready) return true;
     if (target == 0) return true;
-    return !fn_8003aee0(target, player, 0.95f);
+    return !attacker_in_front_of(target, player, 0.95f);
 }

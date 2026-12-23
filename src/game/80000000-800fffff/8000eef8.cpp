@@ -36,8 +36,8 @@ struct M { char p0[0xa9]; u8 xa9; };
 extern "C" M D_803a871c;
 extern "C" f32 D_80360434[];
 extern "C" void fn_8000f1ec(S *, V4 *, u8 *);
-extern "C" double fn_802d1ea0(double, double);
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" double atan2(double, double);
+extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void fn_80147f40(M *, f32);
 extern "C" void fn_800a3464(S *);
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(0.5f + t) : (int)(t - 0.5f); }
@@ -63,12 +63,12 @@ extern "C" void fn_8000eef8(S *s) {
         }
     }
     if (have) {
-        f32 ang = fn_802d1ea0(d.x, d.z);
+        f32 ang = atan2(d.x, d.z);
         f32 yaw = s->x4->yaw;
         f32 cur = yaw;
         f32 v = adiff(ang, yaw);
         f32 lim = s->x4->stats->target_angular_velocity * D_80360434[1];
-        if (fn_80012ad0(&v) > lim) {
+        if (fabsf_ptr(&v) > lim) {
             s->x0.c = 0;
             if (v > lim) {
                 cur += lim;

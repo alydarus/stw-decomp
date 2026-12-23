@@ -18,7 +18,7 @@ struct Chr {
     char p540[0x554 - 0x540]; Act *order_default;
 };
 extern "C" void fn_800218d0(Anim *a, int p1, int p2, void *p3);
-extern "C" void fn_800666ac(Act *a);
+extern "C" void Entity_trigger_self(Act *a);
 extern "C" void fn_800440ec(Chr *c, Act *p, u8 f);
 struct Act {
     char p0[0x1c]; F8 order_flags;
@@ -30,7 +30,7 @@ struct Act {
         order_flags.a1 = 0;
         Chr *c = owner;
         if (squad_filter > 0) c->flags239.a3 = 1;
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         if (!order_flags.a1 && c->order_cur == this) fn_800440ec(c, c->order_default, 1);
     }
 };

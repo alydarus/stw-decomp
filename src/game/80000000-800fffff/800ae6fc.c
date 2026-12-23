@@ -17,7 +17,7 @@ extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 extern void fn_800404ac(E *);
 extern void fn_8015a14c(int, float *, int);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
     if (e->anim_flags.a0) fn_8007b3ec(e->anim);
@@ -57,7 +57,7 @@ void fn_800ae6fc(S *s, V3 *pos, E *t, u8 c, u16 k, int m) {
     if (t) s->target_uid = t->uid;
     s->x18 = k;
     s->x1c = m;
-    if (pos) setang(s->owner, fn_802d1ea0(pos->x - s->owner->pos_x, pos->z - s->owner->pos_z));
+    if (pos) setang(s->owner, atan2(pos->x - s->owner->pos_x, pos->z - s->owner->pos_z));
     setanim(s->owner, id, 0.0f, 1.0f, 1);
     s->owner->flags5d0.a1 = 1;
     if (s->owner->char_type == 0) fn_800404ac(s->owner);

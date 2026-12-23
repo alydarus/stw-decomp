@@ -168,11 +168,11 @@ extern FogState sda_m7068;
 extern s8 sda_m6f19;
 extern u8 sda_m6f1a;
 extern char sda_m6630;
-float fn_80206100(char *);
+float Rng_float(char *);
 void fn_80142738(Attacker *, int);
-void fn_80143d3c(Attacker *);
-u8 fn_8003aee0(Fighter *, Fighter *, float);
-ComboTable *fn_800e9124(Fighter *);
+void MeleeModule_choose_state(Attacker *);
+u8 attacker_in_front_of(Fighter *, Fighter *, float);
+ComboTable *AttackTable_get(Fighter *);
 void fn_80134e9c(int, u32, float);
 void fn_80127128(int);
 void fn_80143060(Attacker *a);
@@ -204,7 +204,7 @@ static inline void SetWait(Attacker *a) {
     float span;
     span = 0.1f * (float)a->fighter->retaliate_level;
     if (a->target && a->target->x334 > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
-    a->wait = 0.5f * (span * fn_80206100(&sda_m6630)) + least;
+    a->wait = 0.5f * (span * Rng_float(&sda_m6630)) + least;
 }
 /* the same, and a fixed part on top */
 static inline void SetLongWait(Attacker *a) {
@@ -212,7 +212,7 @@ static inline void SetLongWait(Attacker *a) {
     float span;
     span = 0.1f * (float)a->fighter->retaliate_level;
     if (a->target && a->target->x334 > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
-    a->wait = 0.5f * (span * fn_80206100(&sda_m6630)) + least;
+    a->wait = 0.5f * (span * Rng_float(&sda_m6630)) + least;
     a->wait = 0.5f * span + a->wait;
 }
 static inline int IdOf(const Soldier *s) { return s->id; }
@@ -244,20 +244,20 @@ void fn_80143060(Attacker *a) {
                 a->x64.b3 = 0;
                 a->wait = 0.0f;
                 a->x50 = 0.0f;
-                fn_80143d3c(a);
+                MeleeModule_choose_state(a);
             }
             break;
         case 4:
             if (a->target && a->target == (Fighter *)m->about && m->value <= 2) {
                 Fighter *f = a->fighter;
                 if (IsWornDown(f)) {
-                    if (a->x64.b0 && !fn_8003aee0(f, a->target, 0.0f)) {
+                    if (a->x64.b0 && !attacker_in_front_of(f, a->target, 0.0f)) {
                         if (a->blocked >= a->blockLimit) fn_80142738(a, 0x10);
                         else {
                             a->blocked++;
                             fn_80142738(a, 10);
                         }
-                    } else if (a->x64.b1 && (a->fighter->muller_count_b >= a->fighter->stats->totally_mullered_block_count || fn_80206100(&sda_m6630) < 0.333f)) {
+                    } else if (a->x64.b1 && (a->fighter->muller_count_b >= a->fighter->stats->totally_mullered_block_count || Rng_float(&sda_m6630) < 0.333f)) {
                         fn_80142738(a, 0x12);
                     } else {
                         fn_80142738(a, 10);
@@ -278,7 +278,7 @@ void fn_80143060(Attacker *a) {
                     a->combo = n - 0x31;
                     a->x79.b3 = 1;
                     a->x79.b4 = 1;
-                    t = fn_800e9124(a->fighter);
+                    t = AttackTable_get(a->fighter);
                     a->comboFrom = t->from[a->combo];
                     a->comboTo = t->to[a->combo];
                     a->comboState = 3;
@@ -313,10 +313,10 @@ void fn_80143060(Attacker *a) {
                 a->x90 = 0;
                 a->wait = 0.0f;
             }
-            fn_80143d3c(a);
+            MeleeModule_choose_state(a);
             break;
         case 0x20000:
-            fn_80143d3c(a);
+            MeleeModule_choose_state(a);
             break;
         case 0x80000: {
             u8 b = 0;
@@ -390,7 +390,7 @@ void fn_80143060(Attacker *a) {
             }
             break;
         case 0x2000000:
-            fn_80143d3c(a);
+            MeleeModule_choose_state(a);
             break;
         }
     }

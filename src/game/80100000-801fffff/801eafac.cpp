@@ -43,7 +43,7 @@ struct O {
 };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0)
         fn_8007b3ec(a->anim);
@@ -81,7 +81,7 @@ extern "C" void fn_801eafac(O *o) {
         o->owner->f233.a6 = 0;
         o->owner->f233.a7 = 1;
         o->x1c = 0.0f;
-        o->x24 = fn_802d1ea0(p.x, p.z);
+        o->x24 = atan2(p.x, p.z);
         o->x20 = 0.0f;
     }
 }

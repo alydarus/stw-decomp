@@ -28,7 +28,7 @@ struct Act_800a8204 {
     Params_800a8204 *params;
 };
 
-extern "C" void Character_set_move_goal(Act_800a8204 *a, Goal_800a8204 *goal);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Act_800a8204 *a, Goal_800a8204 *goal);
 extern "C" void fn_8007b3ec(Player_800a8204 *);
 extern "C" void FUN_800abb38(Player_800a8204 *, Player_800a8204 *);
 
@@ -51,7 +51,7 @@ extern "C" void fn_800a8204(Act_800a8204 *a)
 {
     Goal_800a8204 goal;
     goal = a->params->goal;
-    Character_set_move_goal(a, &goal);
+    SetMoveGoal__8ActivityFRC4Vec4(a, &goal);
     launch(a->owner);
     a->owner->flags236.b02 = 1;
     launch(a->owner);

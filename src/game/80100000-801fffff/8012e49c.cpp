@@ -56,9 +56,9 @@ struct Clock { f32 now, step; u8 x8; f32 xc, x10; };
 extern "C" {
 extern Clock D_80360434;
 extern char sda_m6630;
-extern float fn_80206100(char *);
-extern int fn_80206120(char *, int);
-extern u8 fn_8003aee0(Character *, Foe *, float);
+extern float Rng_float(char *);
+extern int Rng_int(char *, int);
+extern u8 attacker_in_front_of(Character *, Foe *, float);
 u8 fn_8012e49c(Block *block, Foe *foe);
 }
 
@@ -85,10 +85,10 @@ u8 fn_8012e49c(Block *block, Foe *foe) {
             else skill = owner->stats->block_skill;
             if (skill >= 0x50) {
                 float t = D_80360434.now;
-                block->next_time = 0.15f + (0.25f * fn_80206100(&sda_m6630) + t);
+                block->next_time = 0.15f + (0.25f * Rng_float(&sda_m6630) + t);
             } else {
                 float t = D_80360434.now;
-                block->next_time = 0.5f + (0.5f * fn_80206100(&sda_m6630) + t);
+                block->next_time = 0.5f + (0.5f * Rng_float(&sda_m6630) + t);
             }
         }
         return 0;
@@ -98,10 +98,10 @@ u8 fn_8012e49c(Block *block, Foe *foe) {
     if (owner->f352.a0) return 0;
     if (foe->char_type && block->next_time > D_80360434.now) return 0;
     if (owner->mullerCount >= owner->stats->MaxMullerCount()) return 1;
-    if (!owner->stats->f7a.a1 && !fn_8003aee0(owner, foe, 0.0f)) return 0;
+    if (!owner->stats->f7a.a1 && !attacker_in_front_of(owner, foe, 0.0f)) return 0;
     {
         s8 chance = block->owner->stats->arrow_block_skill;
-        if (fn_80206120(&sda_m6630, 100) < chance) return 1;
+        if (Rng_int(&sda_m6630, 100) < chance) return 1;
     }
     return 0;
 }

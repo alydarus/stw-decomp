@@ -20,7 +20,7 @@ extern "C" char D_8035a138[];
 extern "C" int sda_m6ac8;
 extern "C" {
 void EntityManager_log(O *, char *);
-void fn_800668a0(N *);
+void Entity_remove_from_update_list(N *);
 void fn_8028f0a0(char *);
 void Checkpoints_free(O *);
 void fn_80063de4(void *);
@@ -37,7 +37,7 @@ void fn_8006b3dc(O *);
 static inline void freeall(N *n) {
     while (n != 0) {
         N *nx = n->next;
-        fn_800668a0(n);
+        Entity_remove_from_update_list(n);
         n = nx;
     }
 }

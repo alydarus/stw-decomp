@@ -37,7 +37,7 @@ struct E_8033ac10 {
 static inline u8 *address_x9(E_8033ac10 *e) { return &e->x9; }
 
 struct X;
-extern "C" void FUN_8022aed8(X *x, const Y *y, f32 t);
+extern "C" void fn_8022aed8(X *x, const Y *y, f32 t);
 
 struct X : Class_v80316cf0 {
     virtual void vf120();                     /* +120 8022b198 */
@@ -63,7 +63,7 @@ int X::f(const Y *y, f32 t)
     if (y->x254 == 0x3e && x34 != 0 && *address_x9(&sda_m64a0.x0[x44]) == 0 && t > 0.1f) {
         vf148(vf0fc(), y);
         if (x34 == 0) {
-            FUN_8022aed8(this, y, 0.0f);
+            fn_8022aed8(this, y, 0.0f);
         }
     }
     return 1;

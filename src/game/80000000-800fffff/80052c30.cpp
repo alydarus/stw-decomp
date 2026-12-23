@@ -47,7 +47,7 @@ struct Ch {
 static inline int scale_damage(const PlayerProgress *progress, int amount, SdkS32 slot) {
     return (int)(amount * progress->hit_damage(slot));
 }
-extern "C" u16 fn_8005ad5c(int table, int id);
+extern "C" u16 battle_damage_table_damage(int table, int id);
 
 extern "C" f32 fn_80052c30(Ch *victim, Ch *from, u16 *flags) {
     u8 heavy = 0;
@@ -73,7 +73,7 @@ extern "C" f32 fn_80052c30(Ch *victim, Ch *from, u16 *flags) {
         return factor;
     }
     if (from) {
-        int amount = fn_8005ad5c(from->skeleton->battle_table, 0x31);
+        int amount = battle_damage_table_damage(from->skeleton->battle_table, 0x31);
         if (from->char_type == 0) amount = scale_damage(from->progress, amount, 0);
         if (amount * 3 > victim->health.hp && !victim->f5d0.f40) {
             if (heavy) *flags |= 0x80;

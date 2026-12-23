@@ -35,7 +35,7 @@ typedef struct O {
     int aim_mode;
 } O;
 extern u8 fn_801e7e00(O *, P **);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern float sda_m7ce4;
 int fn_801f0d20(O *o) {
     u8 done = 0;
@@ -90,10 +90,10 @@ int fn_801f0d20(O *o) {
             P *e = p;
             switch (o->aim_mode) {
             case 0:
-                e->post_yaw = fn_802d1ea0(e->pos.x - o->center_x, e->pos.z - o->center_z);
+                e->post_yaw = atan2(e->pos.x - o->center_x, e->pos.z - o->center_z);
                 break;
             case 3:
-                e->post_yaw = fn_802d1ea0(o->center_x - e->pos.x, o->center_z - e->pos.z);
+                e->post_yaw = atan2(o->center_x - e->pos.x, o->center_z - e->pos.z);
                 break;
             case 1:
             case 2:

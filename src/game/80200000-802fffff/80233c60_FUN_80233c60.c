@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 u8 fn_80066434();
 M2C_UNK fn_80066840(char *);
-M2C_UNK fn_800668a0(char *);
+M2C_UNK Entity_remove_from_update_list(char *);
 
 void fn_80233c60(char *arg0) {
     if (fn_80066434() == 0) {
-        fn_800668a0(arg0);
+        Entity_remove_from_update_list(arg0);
     } else {
         fn_80066840(arg0);
     }

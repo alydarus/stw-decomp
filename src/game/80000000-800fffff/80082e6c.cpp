@@ -10,11 +10,11 @@ struct Character : Owner {
     char pad[0x5e4 - sizeof(Owner)];
     Character *last_attacker;
 };
-extern void g(Owner *);
-struct A : Activity {
+extern "C" void fn_80046ad0(Owner *);
+struct A_80082e6c : Activity {
     void f();
 };
-void A::f() {
+void A_80082e6c::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0x112:
@@ -31,11 +31,11 @@ void A::f() {
         break;
     case 0x115:
         loop(o, 0x116);
-        g(owner);
+        fn_80046ad0(owner);
         break;
     case 0x117:
         loop(o, 0x118);
-        g(owner);
+        fn_80046ad0(owner);
         break;
     case 0x116:
     case 0x118:

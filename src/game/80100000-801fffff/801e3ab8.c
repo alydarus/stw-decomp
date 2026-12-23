@@ -37,8 +37,8 @@ extern D D_80360434;
 extern char sda_m6630[8];
 extern void fn_8002a10c(void *, int);
 extern void fn_8012d4b4(O *);
-extern float fn_80206100(void *);
-extern void fn_8012dc28(O *);
+extern float Rng_float(void *);
+extern void Stop__5BlockFv(O *);
 void fn_801e3ab8(O *o) {
     T *e = o->x30->x2c;
     u8 c;
@@ -69,10 +69,10 @@ void fn_801e3ab8(O *o) {
             o->x74.a2 = 0;
             o->x74.a7 = 0;
             {
-                float r = fn_80206100(sda_m6630);
+                float r = Rng_float(sda_m6630);
                 o->x4c = r * (float)o->x2c->stats->block_up_time + 1.5f;
             }
-            fn_8012dc28(o);
+            Stop__5BlockFv(o);
             o->x38 = 0x50;
         }
     }

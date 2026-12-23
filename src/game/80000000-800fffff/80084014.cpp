@@ -5,8 +5,8 @@
 
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Tm { char d[0xa8]; };
-struct V4 { float x, y, z, w; };
-struct Owner {
+struct Vec4 { float x, y, z, w; };
+struct Character {
     char p0[0xe0];
     Tm anim;
     char p188[0x194 - 0x188];
@@ -20,28 +20,28 @@ struct Owner {
     char p23b[0x544 - 0x23b];
     void *order_next;
 };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
-static inline void play(Owner *o, int st) {
-    if (o->anim_flags.b0) stop(&o->anim);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
+static inline void play(Character *o, int st) {
+    if (o->anim_flags.b0) fn_8007b3ec(&o->anim);
     o->anim_id = st;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;
     o->anim_frame = (int)(o->anim_time / 0.05f);
     o->anim_flags.b0 = 0;
-    start(&o->anim, &o->anim);
+    FUN_800abb38(&o->anim, &o->anim);
 }
 struct Rnd { int a, b; };
 extern Rnd gRnd;
-extern float frand(Rnd *);
-extern void fa(void *);
-extern void fh(V4 *);
+extern "C" float Rng_float(Rnd *);
+extern "C" void fn_80206810(void *);
+extern "C" void fn_8008d014(Vec4 *);
 struct Activity {
     unsigned short flags;
-    Owner *owner;
+    Character *owner;
     int id;
     virtual void d0();
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -54,25 +54,25 @@ struct Activity {
 };
 struct D_803181f8 : Activity {
     unsigned char x10;
-    V4 v;
+    Vec4 v;
     virtual void d0();
-    D_803181f8(Owner *o, const V4 *p);
+    D_803181f8(Character *o, const Vec4 *p);
 };
-D_803181f8::D_803181f8(Owner *o, const V4 *p) : Activity(o, 0xca) {
+D_803181f8::D_803181f8(Character *o, const Vec4 *p) : Activity(o, 0xca) {
     bf().b2 = 0;
     bf().b1 = 0;
     v = *p;
     x10 = 1;
     if (o->flags23a.b1) {
-        fa(o->order_next);
+        fn_80206810(o->order_next);
         bf().b2 = 1;
         bf().b1 = 1;
         return;
     }
     {
-        fh(&v);
-        v.x += 0.1f - 0.2f * frand(&gRnd);
-        v.z += 0.1f - 0.2f * frand(&gRnd);
+        fn_8008d014(&v);
+        v.x += 0.1f - 0.2f * Rng_float(&gRnd);
+        v.z += 0.1f - 0.2f * Rng_float(&gRnd);
         play(o, 0);
     }
 }

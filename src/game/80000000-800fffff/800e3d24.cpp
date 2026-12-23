@@ -94,8 +94,8 @@ extern "C" int sda_m6630;
 extern "C" u32 sda2_m64a8;
 extern "C" u8 fn_800e4b74(EL *);
 extern "C" void fn_8019a8f8(void *, int, u32 *);
-extern "C" int fn_80206140(int *, int, int);
-extern "C" float fn_80206100(int *);
+extern "C" int Rng_range(int *, int, int);
+extern "C" float Rng_float(int *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline u8 bone(const SB *x, int v) {
@@ -155,10 +155,10 @@ u8 fn_800e3d24(O *o, u8 flag, float dt) {
                     b = (u8 *)h->x0 + h->x6;
                     if (i & 1) {
                         u8 v = b[0x180];
-                        b[0x180] = v + fn_80206140(&sda_m6630, 1, 3);
+                        b[0x180] = v + Rng_range(&sda_m6630, 1, 3);
                     } else {
                         u8 v = b[0x180];
-                        b[0x180] = v - fn_80206140(&sda_m6630, 1, 3);
+                        b[0x180] = v - Rng_range(&sda_m6630, 1, 3);
                     }
                     {
                         V3c tt = *(V3c *)&e->x0 + *(V3c *)&e->x10 * e->x28;
@@ -188,13 +188,13 @@ u8 fn_800e3d24(O *o, u8 flag, float dt) {
         u32 life;
         float decay;
         u8 al;
-        fn_80206140(&sda_m6630, 0, 0xff);
+        Rng_range(&sda_m6630, 0, 0xff);
         p22 = o->x5fac;
         newSlot = o->x68[o->x5fa0];
         if (((u32 *)newSlot->x0)[newSlot->x6 * 4 + 3] == 0xffffffff) o->x5f98++;
         *(u32 *)&col = sda2_m64a8;
         {
-            float rr = fn_80206100(&sda_m6630);
+            float rr = Rng_float(&sda_m6630);
             al = col.a;
             rr = 0.25f * rr + 0.75f;
             life = (int)((float)o->e0.life * rr);
@@ -213,9 +213,9 @@ u8 fn_800e3d24(O *o, u8 flag, float dt) {
         newPart->x38 = 0.0f;
         newPart->x30 = o->e0.damp;
         newPart->x20 = 0.5f;
-        newPart->x24 = 3.0f * fn_80206100(&sda_m6630);
+        newPart->x24 = 3.0f * Rng_float(&sda_m6630);
         {
-            u32 n = fn_80206140(&sda_m6630, o->e0.c0, o->e0.c1);
+            u32 n = Rng_range(&sda_m6630, o->e0.c0, o->e0.c1);
             u.i = n;
             u.i |= n << 16;
             *(float *)&newSlot->x0->v[newSlot->x6].c = u.f;
@@ -226,7 +226,7 @@ u8 fn_800e3d24(O *o, u8 flag, float dt) {
             v->y = newPart->x0.y;
             v->z = newPart->x0.z;
         }
-        { int rv = fn_80206140(&sda_m6630, 0, 0xff); u8 *b = (u8 *)newSlot->x0; b += newSlot->x6; b[0x180] = rv; }
+        { int rv = Rng_range(&sda_m6630, 0, 0xff); u8 *b = (u8 *)newSlot->x0; b += newSlot->x6; b[0x180] = rv; }
         fn_8019a8f8(p22, 0, &Uvs(newSlot)[newSlot->x6]);
         {
             u8 *cb = (u8 *)newSlot->x0;

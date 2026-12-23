@@ -18,7 +18,7 @@ typedef float f32;
 extern "C" {
 extern f32 D_804782E0[];
 double __frsqrte(double);
-f32 fn_80012ad0(const f32 &v); /* absolute value */
+f32 fabsf_ptr(const f32 &v); /* absolute value */
 }
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
@@ -104,7 +104,7 @@ struct Projectiles {
 extern Projectiles D_803c76ec;
 extern f32 sda_m7528, sda_m8000, sda_m7cc8;
 extern int sda_m6630;
-f32 fn_80206100(int *);
+f32 Rng_float(int *);
 void fn_801b7c90(void *, const V4 &pos, void *obj, const V4 &dir, u8 bit, const void *fl);
 void fn_801f77e4(Throw *o);
 }
@@ -136,7 +136,7 @@ void fn_801f77e4(Throw *o) {
     V4 from = m->Pos(); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores an unwritten f4 to from.w at 801f797c (fix for PC port) */
     V4 d(to.x - from.x, to.y - from.y, to.z - from.z);
     f32 dist = My_sqrtf(d.FlatLenSq());
-    dist *= 0.5f + fn_80206100(&sda_m6630);
+    dist *= 0.5f + Rng_float(&sda_m6630);
     Unit *u = o->target.unit;
     V4 v(u->pos.x - u->previous.x, u->pos.y - u->previous.y, u->pos.z - u->previous.z);
     f32 vsq = v.x * v.x + v.z * v.z;
@@ -145,12 +145,12 @@ void fn_801f77e4(Throw *o) {
         f32 len = My_sqrtf(d.LenSq());
         f32 speed = My_sqrtf(vsq);
         f32 up = d.Cross(v).y;
-        f32 sine = fn_80012ad0(up) / (len * speed);
+        f32 sine = fabsf_ptr(up) / (len * speed);
         f32 t = dist / 40.0f;
         if (sine > limit.v) t = 0.0f;
         to.x += sda_m8000 * (v.x * t);
         to.z += sda_m8000 * (v.z * t);
-        f32 j = 0.05f * (0.5f - fn_80206100(&sda_m6630));
+        f32 j = 0.05f * (0.5f - Rng_float(&sda_m6630));
         to.x += d.z * j;
         to.z -= d.x * j;
     }

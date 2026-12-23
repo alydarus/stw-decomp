@@ -9,7 +9,7 @@ extern char D_80316CD0[];
 extern char D_80316CC4[];
 void fn_80268d78(void *);
 
-Spark *fn_80288628(Spark *self, s16 dealloc) {
+Spark *__dt__5SparkFv(Spark *self, s16 dealloc) {
     if (self != NULL) {
         if (&self->glow != NULL && &self->glow != NULL) {
             self->glow.vtbl = D_80316CD0;

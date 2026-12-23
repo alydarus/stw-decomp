@@ -9,7 +9,8 @@
    The position is copied from three floats, so its w is never set: the DOL stores f31, which nothing sets, at 0x80270ea4. */
 typedef unsigned char u8;
 extern "C" char D_8033e328[];
-void *operator new(unsigned long size, const char *pool, const char *file, int line, int align);    /* 0x80268b30 */
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -40,15 +41,15 @@ struct Record {
     int p3c;
     int x40, x44, x48, x4c, x50;
 };
-class Object_80232a6c {
+class D_8033bfac {
 public:
     char p0[0x68];
-    Object_80232a6c();    /* 0x80232a6c */
+    D_8033bfac();    /* 0x80232a6c */
     void setup(const Setup &s);    /* 0x80232c10 */
 };
-extern "C" Object_80232a6c *fn_80270e34(void *, Record **record) {
+extern "C" D_8033bfac *fn_80270e34(void *, Record **record) {
     Record *r = *record;
-    Object_80232a6c *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_80232a6c;
+    D_8033bfac *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8033bfac;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x38;

@@ -37,7 +37,7 @@ struct UnitWalk {
     void Update(void *target);
 };
 extern "C" void fn_80164c38(UnitWalk *, void *);
-extern "C" void fn_801648fc(UnitWalk *, void *);
+extern "C" void Step__8UnitWalkFPv(UnitWalk *, void *);
 void UnitWalk::Update(void *target) {
     if (unit->brain->v30()) {
         state = 1;
@@ -45,6 +45,6 @@ void UnitWalk::Update(void *target) {
     } else if (state != 1) {
         fn_80164c38(this, target);
     } else {
-        fn_801648fc(this, target);
+        Step__8UnitWalkFPv(this, target);
     }
 }

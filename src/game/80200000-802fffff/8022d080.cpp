@@ -13,7 +13,7 @@ extern "C" void fn_801cfc08(O *);
 extern "C" void fn_800d9660(E *);
 extern "C" void fn_8015f5b0(W **);
 static inline void set(V4 *p, float x, float y, float z, float w) { p->x = x; p->y = y; p->z = z; p->w = w; }
-extern "C" void fn(O *o) {
+extern "C" void fn_8022d080(O *o) {
     float w;
     fn_801cfc08(o);
     if (o->b84) {

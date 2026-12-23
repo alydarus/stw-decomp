@@ -295,14 +295,14 @@ void fn_8003bc5c(void *anim);
 void fn_8009f224(Health *h);
 void fn_80048be4(Character *c, int on);
 void fn_801ed924(PowerState *p, Character *c);
-void fn_801ed9a8(PowerState *p);
+void f__10T_801ed9a8Fv(PowerState *p);
 void fn_801edaa0(PowerState *p);
 void fn_802039d0(void *o, Character *c);
-CharacterOrderState *fn_8002ed34(void *p);
+CharacterOrderState *__ct__10D_80314470Fv(void *p);
 CombatManager *fn_800e51bc(void *p);
 void fn_800e53c8(CombatManager *m, Character *c);
-Order_8002a6b0 *fn_8002a6b0(void *p);
-CharacterOrderState *fn_801d8e9c(void *p, Character *c);
+Order_8002a6b0 *__ct__3ObjFv(void *p);
+CharacterOrderState *__ct__10D_803311fcFi(void *p, Character *c);
 void fn_800405b0(Character *c);
 void fn_8001e79c(Activity *a, int frames);
 void fn_8003c168(void *anim);
@@ -512,7 +512,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         fn_801ed924(&D_8034ff18, this);
         power = &D_8034ff18;
         power->max_rage = progress->max_rage;
-        fn_801ed9a8(power);
+        f__10T_801ed9a8Fv(power);
         full_rage = 1;
         break;
     default:
@@ -523,7 +523,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     f23a.f80 = char_type == CT_ROMAN_ZOMBIE_WARRIOR;
     if (!x540) {
         CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x60);
-        if (o) o = fn_8002ed34(o);
+        if (o) o = __ct__10D_80314470Fv(o);
         x540 = o;
     }
     x540->owner = this;
@@ -538,7 +538,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     if (char_type == CT_THE_SPARTAN) {
         if (!x54c) {
             Order_8002a6b0 *o = (Order_8002a6b0 *)modules.alloc(0xe0);
-            if (o) o = fn_8002a6b0(o);
+            if (o) o = __ct__3ObjFv(o);
             x54c = o;
         }
         x54c->owner = this;
@@ -547,7 +547,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     if (health.stats->combat_module_set) {
         if (!reaction_table) {
             CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x70);
-            if (o) o = fn_801d8e9c(o, this);
+            if (o) o = __ct__10D_803311fcFi(o, this);
             reaction_table = o;
         }
         reaction_table->vf094();
@@ -597,7 +597,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         fn_80056118(this);
     }
     if (power) {
-        fn_801ed9a8(power);
+        f__10T_801ed9a8Fv(power);
         if (!full_rage) fn_801edaa0(power);
     }
     if (saved) FUN_80045c2c(this, saved);

@@ -10,7 +10,7 @@ typedef struct {
 } O;
 extern void *sda_m6a54;
 extern void fn_80193f64(void *, int, int, float);
-extern u8 fn_80194268(void *, int);
+extern u8 neg_minus_one(void *, int);
 extern void fn_80194278(void *, int *);
 extern int fn_80195a78(void *, V4 *, int);
 extern int fn_80195b74(void *, V3 *, int);
@@ -59,7 +59,7 @@ u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
         break;
     case 3:
         o->xb0[0] = fn_80195c74(sda_m6a54, pos, k);
-        if (fn_80194268(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
+        if (neg_minus_one(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
         break;
     case 5:
         o->xb0[0] = fn_80195d74(sda_m6a54, pos, &o->v[0]);
@@ -77,7 +77,7 @@ u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
             s3f_(&o->v[0].x, pos->x + t.x, pos->y + t.y, pos->z + t.z);
             o->v[0].w = w;
             o->xb0[0] = fn_80195a78(sda_m6a54, &o->v[0], 0);
-            if (fn_80194268(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
+            if (neg_minus_one(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
         }
         {
             V4 t; V3 *pt;
@@ -88,7 +88,7 @@ u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
             s3f_(&o->v[1].x, pos->x + t.x, pos->y + t.y, pos->z + t.z);
             o->v[1].w = w;
             o->xb0[1] = fn_80195a78(sda_m6a54, &o->v[1], 0);
-            if (fn_80194268(sda_m6a54, o->xb0[1])) fn_80193f64(sda_m6a54, o->xb0[1], 0x28, 2.5f);
+            if (neg_minus_one(sda_m6a54, o->xb0[1])) fn_80193f64(sda_m6a54, o->xb0[1], 0x28, 2.5f);
         }
         break;
     }
@@ -96,6 +96,6 @@ u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
         o->xb0[0] = fn_80195b74(sda_m6a54, pos, k);
         break;
     }
-    for (o->xac = 0; fn_80194268(sda_m6a54, *(int *)((char *)o->xb0 + o->xac * 4)); o->xac++) {}
-    return fn_80194268(sda_m6a54, o->xb0[0]);
+    for (o->xac = 0; neg_minus_one(sda_m6a54, *(int *)((char *)o->xb0 + o->xac * 4)); o->xac++) {}
+    return neg_minus_one(sda_m6a54, o->xb0[0]);
 }

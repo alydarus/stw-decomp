@@ -30,8 +30,8 @@ extern int fn_801596c4(int, int);
 extern void fn_801806ac(unsigned int *, int);
 extern u8 fn_80264810(Q *);
 extern void fn_80180b20(unsigned int *, float *);
-extern double fn_802d1ea0(double, double);
-extern float fn_80206100(int *);
+extern double atan2(double, double);
+extern float Rng_float(int *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
     if (e->anim_flags.a0) fn_8007b3ec(e->anim);
@@ -108,6 +108,6 @@ void fn_800b34b8(S *s, T2 *t, u8 flag) {
     s->owner->flags234.a1 = 1;
     e = s->owner;
     g = e->x598 ? *e->x588 : sda_m7708;
-    a = fn_802d1ea0(g->pos_x - e->pos_x, g->pos_z - e->pos_z);
-    setang(s->owner, wrap(a + 3.1415927f * (0.25f - 0.5f * fn_80206100(&sda_m6630))));
+    a = atan2(g->pos_x - e->pos_x, g->pos_z - e->pos_z);
+    setang(s->owner, wrap(a + 3.1415927f * (0.25f - 0.5f * Rng_float(&sda_m6630))));
 }

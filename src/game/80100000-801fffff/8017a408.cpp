@@ -92,7 +92,7 @@ extern E *sda_m7708;
 extern char *sda_m69c0;
 extern void *sda_m6a54;
 extern u8 fn_80066434(E *);
-extern f32 fn_80012ad0(f32 *);
+extern f32 fabsf_ptr(f32 *);
 extern void CL_80214174(void *, int *);
 extern void fn_80193e28(void *, int *);
 extern void fn_8017a974(O *);
@@ -135,11 +135,11 @@ extern "C" void fn_8017a408(O *o) {
                 if (!o->x20[i]->xb0) {
                     V3 *p = o->x20[i]->pos();
                     a = px - p->x;
-                    if (fn_80012ad0(&a) <= 1.3f) {
+                    if (fabsf_ptr(&a) <= 1.3f) {
                         b = pz - p->z;
-                        if (fn_80012ad0(&b) <= 1.3f) {
+                        if (fabsf_ptr(&b) <= 1.3f) {
                             c = py - p->y;
-                            if (fn_80012ad0(&c) <= 3.0f) o->x20[i]->touch(sda_m7708);
+                            if (fabsf_ptr(&c) <= 3.0f) o->x20[i]->touch(sda_m7708);
                         }
                     }
                 }
@@ -174,7 +174,7 @@ extern "C" void fn_8017a408(O *o) {
                     }
                     if (pd->x * pd->x + pd->z * pd->z < 2.25f) {
                         t = pd->y;
-                        if (fn_80012ad0(&t) < 3.0f) {
+                        if (fabsf_ptr(&t) < 3.0f) {
                             o->x28[i].touch(sda_m7708);
                             fn_8017b23c(o, i);
                         }

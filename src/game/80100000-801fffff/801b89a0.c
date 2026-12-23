@@ -22,7 +22,7 @@ typedef struct Part_801bc860 {
     Emitter emitter;
 } Part_801bc860;
 
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 
 Projectile *fn_801b89a0(Part_801bc860 *part, int *index, float *yaw, u8 *b1, u8 *b2)
 {
@@ -32,7 +32,7 @@ Projectile *fn_801b89a0(Part_801bc860 *part, int *index, float *yaw, u8 *b1, u8 
     for (shot = part->emitter.list; shot; shot = shot->next) {
         if (i == *index) {
             (*index)++;
-            *yaw = (float)fn_802d1ea0(shot->vel.x, shot->vel.z);
+            *yaw = (float)atan2(shot->vel.x, shot->vel.z);
             *b1 = shot->b80;
             *b2 = (shot->b40 | shot->b20) != 0;
             goto done;

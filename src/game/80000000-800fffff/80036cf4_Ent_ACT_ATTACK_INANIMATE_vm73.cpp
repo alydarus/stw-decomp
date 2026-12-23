@@ -33,9 +33,9 @@ static inline void SetIdle(Character *c) {
     c->walk_state = 0;
 }
 extern char D_8035b330[];
-extern "C" Actor *fn_8006a218(void *, u32);
+extern "C" Actor *EntityManager_get_entity_mapped(void *, u32);
 extern "C" void Ent_ACT_ATTACK_INANIMATE_vm73(Ent_ACT_ATTACK_INANIMATE *o) {
     SetIdle(o->owner);
-    if (o->target) o->user = fn_8006a218(D_8035b330, o->target)->v43()->v85();
+    if (o->target) o->user = EntityManager_get_entity_mapped(D_8035b330, o->target)->v43()->v85();
     else o->user = 0;
 }

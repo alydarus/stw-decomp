@@ -86,7 +86,7 @@ void fn_8007b3ec(S_e0 *a);
 void FUN_800abb38(S_e0 *a, S_e0 *from);
 double sin(double);
 double cos(double);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 u8 fn_8008a36c(f32 h, void *probe, int a, V *at, int b, int c);
 int fn_8004918c(f32 h, T_4 *w, int a, V *at);
 u8 fn_800601dc(void *world, f32 r, V *from, V *dir, int a, int b);
@@ -288,7 +288,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
                 f32 ex = at->x - w->pos.x;
                 f32 d2 = ex * ex + ez * ez;
                 if (d2 > 9.0f) {
-                    f32 face = norm_angle((f32)fn_802d1ea0(ex, ez), 6.2831855f);
+                    f32 face = norm_angle((f32)atan2(ex, ez), 6.2831855f);
                     T_4 *me = activity->x4;
                     if (me->char_type != 0 && d2 < 25.0f) {
                         f32 now = me->yaw;

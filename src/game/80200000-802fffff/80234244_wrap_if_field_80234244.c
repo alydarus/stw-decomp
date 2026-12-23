@@ -5,7 +5,7 @@ typedef struct S80234244 {
     s32 x4;
 } S80234244;
 void fn_80268d78(void *);
-void fn_80234244(S80234244 *p) {
+void Free__13ActivityArrayFv(S80234244 *p) {
     void *q = p->x0;
     if (q != 0) fn_80268d78(q);
     p->x0 = 0;

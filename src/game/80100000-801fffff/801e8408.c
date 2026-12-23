@@ -12,7 +12,7 @@ extern S *sda_m69c0;
 
 extern void fn_8027f11c(char *, int *);
 extern void fn_80066840(O *);
-void fn(O *o) {
+void fn_801e8408(O *o) {
     float k;
     if (o->x24 != -1) fn_8027f11c(sda_m69c0->x168, &o->x24);
     if (o->x20 != -1) fn_8027f11c(sda_m69c0->x168, &o->x20);

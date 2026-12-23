@@ -209,7 +209,7 @@ extern "C" void fn_80223a84(void *, O *, float, int);
 
 extern "C" {
 
-u8 fn_80194268(int, int);
+u8 neg_minus_one(int, int);
 
 void fn_80194014(int, int *, int);
 
@@ -271,7 +271,7 @@ static inline void Rel(M *m, O *o, void *pool) {
 
     P44 *q;
 
-    if (fn_80194268(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
+    if (neg_minus_one(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
 
     if (o->slot != -1) {
 

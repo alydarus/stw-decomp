@@ -30,8 +30,8 @@ struct Ac { char p0[4]; Chr *owner; char p8[0x10 - 8]; VO *at010; Chr *at014; u3
 struct T0 { f32 x0; f32 x4; u8 x8; f32 xc, dt; };
 extern T0 D_80360434;
 extern "C" {
-double fn_802d1ea0(double y, double x);
-f32 fn_80012ad0(f32 *p);
+double atan2(double y, double x);
+f32 fabsf_ptr(f32 *p);
 int fn_800495f0(Chr *o, int f);
 void fn_800a8520(Ac *a);
 }
@@ -69,12 +69,12 @@ extern "C" void fn_800a88e0(Ac *a) {
         ok = false;
     }
     if (ok) {
-        f32 want = (f32)fn_802d1ea0(dx, dz);
+        f32 want = (f32)atan2(dx, dz);
         f32 cur = a->owner->at050;
         f32 d = wrap(want - cur);
         f32 step = a->owner->at310->at010 * D_80360434.x4;
         f32 n;
-        if (fn_80012ad0(&d) > step) {
+        if (fabsf_ptr(&d) > step) {
             if (d > step) n = cur + step;
             else n = cur - step;
         } else {

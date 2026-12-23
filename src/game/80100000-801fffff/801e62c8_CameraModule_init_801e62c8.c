@@ -61,7 +61,7 @@ typedef struct CameraModule_801e62c8 {
 } CameraModule_801e62c8;
 
 /* issue #14: receives the pointer at +0x34 (GC 0x801e62f0; Xbox 0xc3116 passes it as this to 0xbc280, the pair of 80136654) */
-void FUN_80136654(void *p);
+void Stop__10MoveModuleFv(void *p);
 
 static inline void V4_Copy(V4 *d, const V4 *s)
 {
@@ -74,7 +74,7 @@ static inline void V4_Copy(V4 *d, const V4 *s)
 void CameraModule_init_801e62c8(CameraModule_801e62c8 *m)
 {
     m->x2c->x235.b5 = 0;
-    FUN_80136654(m->x34);
+    Stop__10MoveModuleFv(m->x34);
     V4_Copy(&m->x44, &m->x2c->x1f8);
     m->x64 = 0.1f * m->x2c->x350;
     m->x68 = 3.0f * (0.1f * m->x2c->x350);

@@ -9,11 +9,11 @@ extern char D_8035b330[];
 extern char *sda13_m69c0;
 extern "C" void fn_8018072c(H *, void *);
 extern "C" void fn_80180b20(H *, void *);
-extern "C" void fn_801806d4(H *, int, int);
-extern "C" void fn_800668a0(void *);
-extern "C" void fn_800666ac(void *);
+extern "C" void init_if_ready_b(H *, int, int);
+extern "C" void Entity_remove_from_update_list(void *);
+extern "C" void Entity_trigger_self(void *);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" void *fn_8006a218(void *, int);
+extern "C" void *EntityManager_get_entity_mapped(void *, int);
 extern "C" int fn_80213198(void *, void *, float, int, float, int);
 extern "C" void fn_80213304(void *, int);
 struct T {
@@ -25,25 +25,25 @@ extern "C" void fn_8022ce64(T *t) {
     fn_8018072c(&t->h, t->x44);
     if (t->x7c) {
         if (t->x70 >= 3.0f) {
-            fn_800668a0(t);
+            Entity_remove_from_update_list(t);
             t->x7c = 0;
             t->v4(0);
-            fn_800666ac(t);
+            Entity_trigger_self(t);
         } else if (t->x78 == -1) {
             t->x78 = fn_80213198(sda13_m69c0 + 0x188, t->x44, 20.0f, 3, 0.0f, 0);
-            fn_801806d4(&t->h, 0x3c, 0);
+            init_if_ready_b(&t->h, 0x3c, 0);
             fn_80180b20(&t->h, t->x44);
         }
     } else if (t->x70 >= (float)t->x54) {
         fn_8018109c(&t->h);
-        Entity_set_enabled(fn_8006a218(D_8035b330, t->x58), 0);
-        Entity_set_enabled(fn_8006a218(D_8035b330, t->x5c), 0);
-        Entity_set_enabled(fn_8006a218(D_8035b330, t->x60), 0);
+        Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x58), 0);
+        Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x5c), 0);
+        Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x60), 0);
         if (t->x74 != -1) {
             fn_80213304(sda13_m69c0 + 0x188, t->x74);
             t->x74 = -1;
         }
-        fn_800668a0(t);
+        Entity_remove_from_update_list(t);
         Entity_set_enabled(t, 0);
     }
 }

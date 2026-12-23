@@ -9,5 +9,5 @@ u32 fn_8001e6fc(s32, ActivitySlot *);
 
 void fn_8014ea50(ActivitySlot *p, s32 a1, s32 a2, s32 a3, s32 a4) {
     fn_8001e6c4(p, a1, a2, a3, a4);
-    { u32 r = fn_8001e6fc(0x1C, p); if (r != 0) fn_801517d8(r, p->next, a1, a2, a3, a4); }
+    { u32 r = fn_8001e6fc(0x1C, p); if (r != 0) __ct__10D_80323a4cFP1AUcUcSci(r, p->next, a1, a2, a3, a4); }
 }

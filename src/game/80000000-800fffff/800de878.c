@@ -49,7 +49,7 @@ int fn_80007678(int);
 int fn_80008d10(int);
 int fn_800071d0(void);
 void fn_8018c228(void);
-void fn_800aaba4(Parser *, const char *);
+void __ct__1TFi(Parser *, const char *);
 char *fn_800aafe8(Parser *);
 char *fn_800aafec(Parser *);
 char *fn_800aaff4(Parser *);
@@ -71,7 +71,7 @@ float fn_80159650(int);
 void fn_801ad3a8(const char *);
 void fn_801efa70(void);
 void fn_8018c234(void);
-void fn_800aac94(Parser *, int);
+void __dt__10T_800aac94Fv(Parser *, int);
 static inline void CopyName(char *to, u32 size, const char *from) {
     while (size-- != 0 && (*to++ = *from++) != 0) ;
 }
@@ -99,7 +99,7 @@ void fn_800de878(void) {
     }
     fn_8007bad8("UNI_STRING::gc() returns %d\n", fn_800071d0());
     fn_8018c228();
-    fn_800aaba4(&p, "data\\sections.txt");
+    __ct__1TFi(&p, "data\\sections.txt");
     if (p.open) {
         while (fn_800aad0c(&p)) {
             Game *game = &game_803a7b14;
@@ -159,5 +159,5 @@ void fn_800de878(void) {
     fn_801ad3a8("DATA\\GENERIC_GRAPHICS\\MemCard\\");
     fn_801efa70();
     fn_8018c234();
-    fn_800aac94(&p, -1);
+    __dt__10T_800aac94Fv(&p, -1);
 }

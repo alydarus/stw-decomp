@@ -57,7 +57,7 @@ struct Act {
     f32 timer;
 };
 extern "C" char D_803316fc[];
-extern "C" Act *FUN_80025c0c(Act *, Fighter *, int, int, int);
+extern "C" Act *__ct__8ReactionFP9CharacteriP3HitPC5Place(Act *, Fighter *, int, int, int);
 extern "C" void fn_801dfb10(f32 *);
 extern "C" void fn_801edfd4(FighterState *);
 extern "C" void fn_8007b3ec(AnimPlayer *a);
@@ -66,9 +66,9 @@ extern "C" void fn_80023b50(Act *);
 extern "C" void fn_8002a10c(void *, Fighter *);
 #include "include/anim_play.h"
 
-extern "C" Act *fn_801dd4cc(Act *o, Fighter *e)
+extern "C" Act *__ct__17Activity_801dd4ccFP9Characterf(Act *o, Fighter *e)
 {
-    FUN_80025c0c(o, e, 0x2c, 0, 0);
+    __ct__8ReactionFP9CharacteriP3HitPC5Place(o, e, 0x2c, 0, 0);
     fn_801dfb10(&o->timer);
     o->vtbl = D_803316fc;
     e->state30c.b1 = 1;

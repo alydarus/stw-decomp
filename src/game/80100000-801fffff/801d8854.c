@@ -27,7 +27,7 @@ typedef struct Order {
 
 extern f32 D_80360434[];
 extern s32 D_80479650;
-extern f32 fn_80206100(s32 *);
+extern f32 Rng_float(s32 *);
 
 void fn_801d8854(Order *order, void *target)
 {
@@ -36,7 +36,7 @@ void fn_801d8854(Order *order, void *target)
         if (order->timer <= 0.0f) {
             Character *owner;
             order->track_target = 0;
-            order->delay = 1.0f + fn_80206100(&D_80479650);
+            order->delay = 1.0f + Rng_float(&D_80479650);
             owner = order->owner;
             owner->walker.action = 211;
             owner->walker.state = 0;

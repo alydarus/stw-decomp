@@ -8,8 +8,8 @@
 typedef struct Character Character;
 typedef struct BeowulfKind BeowulfKind;
 
-void fn_80098028(BeowulfKind *kind, Character *c);
+void Remove__13Kind_8031B168FP9Character(BeowulfKind *kind, Character *c);
 
 void BeowulfKind_Remove(BeowulfKind *kind, Character *c) {
-    fn_80098028(kind, c);
+    Remove__13Kind_8031B168FP9Character(kind, c);
 }

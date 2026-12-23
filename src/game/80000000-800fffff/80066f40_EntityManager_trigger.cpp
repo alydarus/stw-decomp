@@ -9,7 +9,7 @@ void EntityManager_queue_trigger(char *, int, int);
 bool fn_800dc374(char *);
 }
 struct Mgr { char pad0[9]; u8 f9; char pad1[2]; EntV **tab; char pad2[0x3ed0 - 0x10]; u8 f3ed0, f3ed1, f3ed2; };
-extern "C" void fn_80066f40(Mgr *m, int idx, int arg) {
+extern "C" void EntityManager_trigger(Mgr *m, int idx, int arg) {
     if (idx != 0) {
         Player *p = *(Player **)&sda13_m7708;
         if (!((p->f233 >> 6) & 1)) {

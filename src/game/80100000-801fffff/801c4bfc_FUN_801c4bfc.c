@@ -22,7 +22,7 @@ typedef struct {
 
 extern M *sda13_m69c0;
 extern char D_8032FF64[];
-void fn_80022bbc(Activity *, int);
+void __dt__8ActivityFv(Activity *, int);
 void fn_80291a18(Pool *, int *);
 
 Activity *fn_801c4bfc(Activity *activity) {
@@ -31,7 +31,7 @@ Activity *fn_801c4bfc(Activity *activity) {
         if (activity->handle != -1) {
             fn_80291a18(&sda13_m69c0->pool, &activity->handle);
         }
-        fn_80022bbc(activity, 0);
+        __dt__8ActivityFv(activity, 0);
     }
     return activity;
 }

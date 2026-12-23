@@ -4,13 +4,14 @@
 #include "match/A/ctx_A.h"
 
 typedef unsigned long size_t;
-void *operator new(size_t, void *);
+extern "C" void *fn_8000a1c0(unsigned long, void *);
+inline void *operator new(unsigned long n, void *place) { return fn_8000a1c0(n, place); }
 void *operator new(size_t);
 struct Elem_800f69f0 { Elem_800f69f0(int); char d[24]; };
-struct Pool { Elem_800f69f0 *base; Pool *next; Pool *owner; unsigned cap; unsigned cnt; Pool(int); Elem_800f69f0 *alloc(int); };
-Pool *initPool(Pool *, int);
-Elem_800f69f0 *Pool::alloc(int a) {
+struct Pool_800f68a8 { Elem_800f69f0 *base; Pool_800f68a8 *next; Pool_800f68a8 *owner; unsigned cap; unsigned cnt; Pool_800f68a8(int); Elem_800f69f0 *alloc(int); };
+extern "C" Pool_800f68a8 *fn_800f6960(Pool_800f68a8 *, int);
+Elem_800f69f0 *Pool_800f68a8::alloc(int a) {
     if (cnt < cap) return new (&base[cnt++]) Elem_800f69f0(a);
-    if (next == 0) { Pool *p = (Pool *)operator new(0x14); if (p) p = initPool(p, cap * 2); next = p; next->owner = this; }
+    if (next == 0) { Pool_800f68a8 *p = (Pool_800f68a8 *)operator new(0x14); if (p) p = fn_800f6960(p, cap * 2); next = p; next->owner = this; }
     return next->alloc(a);
 }

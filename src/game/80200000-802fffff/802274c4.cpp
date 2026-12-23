@@ -45,24 +45,24 @@ struct Entity_80339F80 {
 
 extern "C" char D_8035b330[];
 extern "C" u8 FUN_800669d8(Entity_80339F80 *);
-extern "C" Entity *fn_8006a218(void *, int);
-extern "C" void fn_80066f40(void *, int, Entity_80339F80 *);
-extern "C" void fn_800668a0(Entity_80339F80 *);
+extern "C" Entity *EntityManager_get_entity_mapped(void *, int);
+extern "C" void EntityManager_trigger(void *, int, Entity_80339F80 *);
+extern "C" void Entity_remove_from_update_list(Entity_80339F80 *);
 
-extern "C" void fn(Entity_80339F80 *entity) {
+extern "C" void fn_802274c4(Entity_80339F80 *entity) {
     if (FUN_800669d8(entity)) {
-        Character *character = fn_8006a218(D_8035b330, entity->entityId)->v42();
+        Character *character = EntityManager_get_entity_mapped(D_8035b330, entity->entityId)->v42();
         if (character && !character->flags233High) {
             int hp = character->hp;
             if (entity->below) {
                 if (hp < entity->threshold && entity->previousHp >= entity->threshold) {
-                    fn_80066f40(D_8035b330, entity->triggerId, entity);
-                    if (entity->removeOnTrigger) fn_800668a0(entity);
+                    EntityManager_trigger(D_8035b330, entity->triggerId, entity);
+                    if (entity->removeOnTrigger) Entity_remove_from_update_list(entity);
                 }
             } else {
                 if (hp > entity->threshold && entity->previousHp <= entity->threshold) {
-                    fn_80066f40(D_8035b330, entity->triggerId, entity);
-                    if (entity->removeOnTrigger) fn_800668a0(entity);
+                    EntityManager_trigger(D_8035b330, entity->triggerId, entity);
+                    if (entity->removeOnTrigger) Entity_remove_from_update_list(entity);
                 }
             }
             entity->previousHp = hp;

@@ -17,7 +17,7 @@ struct V4 {
 };
 struct Entity;
 struct O { char p[0x14]; u8 x14; char p15[3]; int x18; char p1c[0x54 - 0x1c]; Entity *x54; char p58[0xb4 - 0x58]; V4 e[3]; };
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void fn_8017940c(O *, int, u8);
 extern "C" void fn_80178108(O *o, Entity *a, const V4 *p, int lo, int hi, f32 r);
 void fn_80178108(O *o, Entity *a, const V4 *p, int lo, int hi, f32 r)
@@ -30,7 +30,7 @@ void fn_80178108(O *o, Entity *a, const V4 *p, int lo, int hi, f32 r)
             V4 d;
             V4 off(0.0f, 1.0f, 0.0f);
             d = V4(p->x + off.x - o->e[i].x, p->y + off.y - o->e[i].y, p->z + off.z - o->e[i].z);
-            if (fn_80012ad0(&d.x) < r && fn_80012ad0(&d.y) < r && fn_80012ad0(&d.z) < r) any = 1;
+            if (fabsf_ptr(&d.x) < r && fabsf_ptr(&d.y) < r && fabsf_ptr(&d.z) < r) any = 1;
         }
     }
     if (any) {

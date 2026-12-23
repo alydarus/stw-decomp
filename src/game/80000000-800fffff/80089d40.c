@@ -18,7 +18,7 @@ extern const float sda2_m6d84;
 int fn_80084eb0(O *, int *);
 void fn_80089fb4(O *, int, V3 *);
 unsigned char fn_8008a068(O *, int *, int, short, float);
-void fn_8008ad54(O *, int);
+void SetActive__4PathFb(O *, int);
 unsigned char fn_8008b4f4(O *, int *);
 short fn_8008c704(O *, V3 *);
 void fn_8008d400(short, short, O *);
@@ -66,5 +66,5 @@ void fn_80089d40(O *o, int n, int a, V3 *p, int s, int id, float f)
             o->x6c = 1;
         }
     }
-    if (r == 0) fn_8008ad54(o, 1);
+    if (r == 0) SetActive__4PathFb(o, 1);
 }

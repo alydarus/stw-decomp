@@ -20,13 +20,13 @@ extern "C" char D_8035b330[];
 extern "C" void fn_8001fdd8(Anim *, int, int, f32);
 extern "C" void fn_8001fe58(Anim *, int, f32);
 extern "C" u8 fn_80066434(Entity *);
-extern "C" Entity *fn_8006a218(void *, u32);
+extern "C" Entity *EntityManager_get_entity_mapped(void *, u32);
 extern "C" void fn_80033ed8(O *o) {
     Unit *u = o->owner;
     Anim *anim = &u->activity;
     if (anim->x8 != 5 && u->Moving()) {
         if (o->facing_entity_id) {
-            Entity *e = fn_8006a218(D_8035b330, o->facing_entity_id);
+            Entity *e = EntityManager_get_entity_mapped(D_8035b330, o->facing_entity_id);
             if (e && fn_80066434(e)) fn_8001fdd8(&o->owner->activity, e->v36(), 388, 0.0f);
         } else {
             fn_8001fe58(anim, 388, o->heading);

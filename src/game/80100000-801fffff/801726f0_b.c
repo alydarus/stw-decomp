@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct T { char p[0x3c]; int *src; unsigned n; int *dst; } T;
-extern char gO[]; int look(void *, int);
-void fn_801726f0(T *t) { unsigned i; for (i = 0; i < t->n; i++) { int *d = t->dst + i; *d = look(gO, t->src[i]); } }
+extern char gO[]; int fn_8006a38c(void *, int);
+void fn_801726f0(T *t) { unsigned i; for (i = 0; i < t->n; i++) { int *d = t->dst + i; *d = fn_8006a38c(gO, t->src[i]); } }

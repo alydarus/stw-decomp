@@ -19,7 +19,7 @@ typedef struct F {
     int (*close_fn)(unsigned);
 } F;
 extern int __flush_all(void);
-extern long fn_802c96ac(F *);
+extern long ftell(F *);
 extern int __flush_buffer(F *, void *);
 extern void free(void *);
 static inline int fflush(F *file) {
@@ -34,7 +34,7 @@ static inline int fflush(F *file) {
         return 0;
     }
     if (file->mode.file_kind != 1) position = 0;
-    else position = fn_802c96ac(file);
+    else position = ftell(file);
     if (__flush_buffer(file, 0)) {
         file->state.error = 1;
         file->buffer_len = 0;
@@ -45,7 +45,7 @@ static inline int fflush(F *file) {
     file->buffer_len = 0;
     return 0;
 }
-int fn_802c9214(F *file) {
+int fclose(F *file) {
     int flush_result, close_result;
     if (file == 0) return -1;
     if (file->mode.file_kind == 0) return 0;

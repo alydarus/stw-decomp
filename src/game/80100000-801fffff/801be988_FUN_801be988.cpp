@@ -30,8 +30,8 @@ struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     Entity *marker;
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" Entity *fn_8006a218(void *manager, u32 id);
+extern "C" Entity *EntityManager_get_entity_mapped(void *manager, u32 id);
 extern "C" void fn_801be988(Ent_SET_USE_TARGET *e) {
     e->marker = 0;
-    if (e->markerId) e->marker = fn_8006a218(D_8035b330, e->markerId);
+    if (e->markerId) e->marker = EntityManager_get_entity_mapped(D_8035b330, e->markerId);
 }

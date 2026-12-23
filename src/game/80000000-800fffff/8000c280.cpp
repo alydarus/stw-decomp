@@ -29,7 +29,7 @@ static inline void push(V *v, O *o, char *b) {
     if (v->n == v->cap) grow(v, b);
     D_8034da9c.data[v->n++] = o->x0;
 }
-extern "C" O *fn(O *o, short del) {
+extern "C" O *fn_8000c280(O *o, short del) {
     char *b;
     b = D_80311588;
     if (o != 0) {

@@ -37,10 +37,10 @@ extern V4 D_804482a4;
 extern f32 sda13_m7c28;
 extern "C" {
 void fn_802413b4(O *, V4 *, V4 *);
-void CL_80241944(O *, V4 *, V4 *, const V4 *, u8, const V4 *);
+void fn_80241944(O *, V4 *, V4 *, const V4 *, u8, const V4 *);
 u8 fn_80241714(O *, V4 *, V4 *, u8);
 void fn_8023fa7c(O *, V4 *, V4 *, u8);
-void mode_set(O *, u32);
+void fn_8018d4f4(O *, u32);
 void fn_80136414(O34 *, V4 *, V4 *, u8);
 }
 extern "C" double atan2(double, double);
@@ -84,7 +84,7 @@ void FUN_80240d68(O *o)
     } else {
         d = xb9f00(&o->x3c->x14, &o->x2c->x14);
     }
-    CL_80241944(o, &v, &b, &D_804482f4, d, t);
+    fn_80241944(o, &v, &b, &D_804482f4, d, t);
     k = 0;
     f = 1;
     {
@@ -98,9 +98,9 @@ void FUN_80240d68(O *o)
             if (p && p->x1d) k = 1;
         }
         if (o->x2c->x320 < 49.0f) {
-            mode_set(o, 0);
+            fn_8018d4f4(o, 0);
         } else {
-            mode_set(o, 0);
+            fn_8018d4f4(o, 0);
             if (o->x2c->x320 < 225.0f || o->x2c->x320 > r * r) k = 1;
             else if (o->x120 <= D_80360434.x0) k = 1;
         }

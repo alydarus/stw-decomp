@@ -12,11 +12,11 @@ typedef struct Character {
     f32 anim_time;
 } Character;
 typedef struct Act { int x0; Character *owner; } Act;
-void fn_800abb38(AnimPlayer *a, AnimPlayer *b);
+void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
 
 void fn_80287a3c(Act *p) {
     Character *o = p->owner;
     o->anim_time = 0.0f;
     o->anim_frame = 0;
-    fn_800abb38(&o->anim, &o->anim);
+    FUN_800abb38(&o->anim, &o->anim);
 }

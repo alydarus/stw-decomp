@@ -51,10 +51,10 @@ extern f32 D_80360434[];
 extern M4 D_803ca968;
 extern char D_803c76ec[];
 extern int D_80301e80[];
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
-extern f32 fn_80012ad0(f32 *);
+extern f32 fabsf_ptr(f32 *);
 extern f32 sda2_m4e30, sda2_m4e28, sda2_m4e00, sda2_m4dfc;
 extern void fn_801b8c98(void *, V4 *, O *, Obj *, int, f32, int);
 extern void fn_801b8d20(void *, V4 *, O *, VO *, int, f32);
@@ -83,12 +83,12 @@ extern "C" void fn_801c4698(S *s)
     if (o->anim_id == 0xdd && o->held_projectile != 0) {
     if (s->target) {
         V3 *p = s->target->pos();
-        f32 yaw = (f32)fn_802d1ea0(p->x - o->pos_x, p->z - o->pos_z);
+        f32 yaw = (f32)atan2(p->x - o->pos_x, p->z - o->pos_z);
         f32 cur = s->owner->yaw;
         f32 t = wrap(yaw - cur, 6.2831855f);
         f32 lim = s->owner->stats->target_angular_velocity * D_80360434[1];
         f32 r;
-        if (fn_80012ad0(&t) > lim) {
+        if (fabsf_ptr(&t) > lim) {
             if (t > lim) r = cur + lim;
             else r = cur - lim;
         } else {

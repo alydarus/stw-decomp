@@ -10,8 +10,8 @@ typedef struct Entity {
 typedef struct EntityManager EntityManager;
 
 extern EntityManager D_8035b330;
-void *fn_8006a218(EntityManager *, int id);
+void *EntityManager_get_entity_mapped(EntityManager *, int id);
 
 void *fn_80066674(const Entity *e) {
-    return fn_8006a218(&D_8035b330, e->target_id);
+    return EntityManager_get_entity_mapped(&D_8035b330, e->target_id);
 }

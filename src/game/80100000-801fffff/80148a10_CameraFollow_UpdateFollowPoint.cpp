@@ -10,7 +10,7 @@ extern G2 sda13_m7068;
 extern "C" {
 void fn_80163a2c(CF *, f32 *);
 void fn_80148548(char *, f32 *);
-void fn_80167edc(char *, f32, V4 *, f32 *, V4 *);
+void Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(char *, f32, V4 *, f32 *, V4 *);
 void fn_80148bc0(CF *, f32);
 }
 static inline bool Dbg() { return sda13_m7068.b || sda13_m7068.a; }
@@ -33,7 +33,7 @@ extern "C" void fn_80148a10(CF *t) {
         out.w = p[3];
     } else {
         fn_80148548(t->dead, p);
-        fn_80167edc(t->spring, -1.0f, &t->pos, p, &out);
+        Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(t->spring, -1.0f, &t->pos, p, &out);
     }
     eps = 0.001f;
     if (out.x < t->pos.x - eps || out.x > t->pos.x + eps) {

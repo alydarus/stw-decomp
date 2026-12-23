@@ -6,15 +6,15 @@ struct Vt { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3
 struct E { char pad0[0x28]; int v28; char pad2c[4]; int v30; };
 struct T { char pad0[0x14]; int v14; int v18; };
 extern char D_8035b330[];
-Vt *fn_8006a218(char *, int);
-void fn_80146550(int, int, int);
-void fn_800666ac(T *);
+extern "C" Vt *EntityManager_get_entity_mapped(char *, int);
+extern "C" void fn_80146550(int, int, int);
+extern "C" void Entity_trigger_self(T *);
 void fn_80234014(T *t) {
-    int p = fn_8006a218(D_8035b330, t->v14)->v42();
+    int p = EntityManager_get_entity_mapped(D_8035b330, t->v14)->v42();
     if (p) {
-        E *e = (E *)fn_8006a218(D_8035b330, t->v18);
+        E *e = (E *)EntityManager_get_entity_mapped(D_8035b330, t->v18);
         fn_80146550(e->v30, p, 0);
         e->v28 = 1;
     }
-    fn_800666ac(t);
+    Entity_trigger_self(t);
 }

@@ -112,9 +112,9 @@ extern f32 sda_m7d10;
 extern "C" void fn_801e0da8(P *);
 extern "C" void fn_802556a0(void *, int);
 extern "C" void fn_800468e0(C *, int, int, int);
-extern "C" void fn_80066f40(void *, unsigned short, void *);
+extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 fn_801edb18(TT *);
-extern "C" void fn_8013c8f0(P *);
+extern "C" void upd__1OFv(P *);
 extern "C" void fn_801e2fa8(M *, int, int);
 
 
@@ -216,7 +216,7 @@ extern "C" void fn_801e0480(P *p) {
             f32 f = 4.0f * ((f32)c->hp / (f32)c->stats->MaxHealth()) + 2.0f;
             if (c->muller_count_b >= c->stats->x61) f *= 0.5f;
             if (p->xd8 > f) {
-                fn_80066f40(D_8035b330, p->xc4->x6, c);
+                EntityManager_trigger(D_8035b330, p->xc4->x6, c);
                 if (!p->xc8) p->order = (int)(p->xc8 = (T *)p->v3());
                 p->xd8 = -10.0f;
             }
@@ -224,7 +224,7 @@ extern "C" void fn_801e0480(P *p) {
     }
     if (!p->pickup && p->leader->power && fn_801edb18(p->leader->power)) p->xd4 += p->manager->frame_time;
     if (p->xdc) {
-        fn_8013c8f0(p);
+        upd__1OFv(p);
         if (p->state >= 5) {
             if (p->leader->dist2 < 16.0f) {
                 if (!p->de.a0) {
@@ -241,7 +241,7 @@ extern "C" void fn_801e0480(P *p) {
             }
         }
     } else {
-        fn_8013c8f0(p);
+        upd__1OFv(p);
     }
     {
         C *c = p->leader;

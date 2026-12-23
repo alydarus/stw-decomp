@@ -90,7 +90,7 @@ inline u8 OutsideHullBounds(const HullBounds *b, const Vec3 *p, f32 r) {
   return 0;
 }
 
-extern "C" f32 fn_80012ad0(const f32 *v);  // absolute value of *v
+extern "C" f32 fabsf_ptr(const f32 *v);  // absolute value of *v
 
 extern "C" u8 fn_800b80f4(const HullSet *set, const Vec3 *p, HullHit *hit, int list, f32 r)
 {
@@ -149,7 +149,7 @@ extern "C" u8 fn_800b80f4(const HullSet *set, const Vec3 *p, HullHit *hit, int l
         if (inside) {
           const Plane *a = &planes[nearest];
           u32 best;
-          if (fn_80012ad0(&a->y) < 0.707f) {
+          if (fabsf_ptr(&a->y) < 0.707f) {
             best = nearest;
           } else {
             const Plane *b = &planes[second];

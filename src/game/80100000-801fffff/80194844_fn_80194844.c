@@ -11,7 +11,7 @@ typedef struct World {
 } World;
 
 void fn_801a4f98(void *s);
-void fn_800b99a8(void *s);
+void FreeAll__10SpritePoolFv(void *s);
 void fn_80288b84(void *s);
 void fn_80220244(void *s);
 void fn_80208b48(void *s);
@@ -24,19 +24,19 @@ void fn_801f9098(void *s);
 void fn_8019f774(void *s);
 void fn_801a375c(void *s);
 void fn_80293424(void *s);
-void fn_801c2748(void *s);
-void fn(void *s);
-void fn(void *s);
+void clear__13Pool_801c2748Fv(void *s);
+void fn_800e39ec(void *s);
+void fn_801c04ec(void *s);
 void fn_80244250(void *s);
 void fn_801fe380(void *s);
 void fn_8020e9fc(void *s);
 void fn_802256dc(void *s);
-void fn_8024572c(void *s);
-void fn_8024285c(void *s);
+void clear__13Pool_8024572cFv(void *s);
+void clear__13Pool_8024285cFv(void *s);
 void fn_8024c6ec(void *s);
 void fn_80260a80(void *s);
 void fn_80276d98(void *s);
-void fn_8027a9dc(void *s);
+void clear__13Pool_8027a9dcFv(void *s);
 void fn_8027dc18(void *s);
 void fn_8019acb4(World *w);
 
@@ -46,7 +46,7 @@ void fn_80194844(World *w)
         fn_801a4f98(w->sys[0]);
     }
     if (w->sys[1]) {
-        fn_800b99a8(w->sys[1]);
+        FreeAll__10SpritePoolFv(w->sys[1]);
     }
     if (w->sys[2]) {
         fn_80288b84(w->sys[2]);
@@ -91,13 +91,13 @@ void fn_80194844(World *w)
         fn_80293424(w->sys[13]);
     }
     if (w->sys[14]) {
-        fn_801c2748(w->sys[14]);
+        clear__13Pool_801c2748Fv(w->sys[14]);
     }
     if (w->sys[15]) {
-        fn(w->sys[15]);
+        fn_800e39ec(w->sys[15]);
     }
     if (w->sys[16]) {
-        fn(w->sys[16]);
+        fn_801c04ec(w->sys[16]);
     }
     if (w->sys[17]) {
         fn_80244250(w->sys[17]);
@@ -106,10 +106,10 @@ void fn_80194844(World *w)
         fn_802256dc(w->sys[20]);
     }
     if (w->sys[21]) {
-        fn_8024572c(w->sys[21]);
+        clear__13Pool_8024572cFv(w->sys[21]);
     }
     if (w->sys[22]) {
-        fn_8024285c(w->sys[22]);
+        clear__13Pool_8024285cFv(w->sys[22]);
     }
     if (w->sys[23]) {
         fn_8024c6ec(w->sys[23]);
@@ -121,7 +121,7 @@ void fn_80194844(World *w)
         fn_80276d98(w->sys[25]);
     }
     if (w->sys[26]) {
-        fn_8027a9dc(w->sys[26]);
+        clear__13Pool_8027a9dcFv(w->sys[26]);
     }
     if (w->sys[27]) {
         fn_8027dc18(w->sys[27]);

@@ -43,7 +43,8 @@ struct L1 : B {
     L1() { m1c = 0; *(int *)((char *)this + 0x18) = 0; *(int *)((char *)this + 0x14) = 0; }
     virtual ~L1();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 struct Sx { virtual void s0(); Sx() {} };
@@ -53,8 +54,8 @@ struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float x18; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int x70; int x74; int x78; int x7c; };
 struct Desc { V4 p; float a; int x1c, x20, x24, x28, x2c, x30, x34, x38, x3c, x40, x44; bool b48; int x4c, x50; };
 struct T { char p[0x3c]; int x3c; };
-void *fn_802cd3cc(int);
-void fn_802319e8(void *, Desc *, int);
+extern "C" void *strlen(int);
+extern "C" void fn_802319e8(void *, Desc *, int);
 extern "C" X_8033be60 *fn_8026c894(T *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
@@ -80,7 +81,7 @@ extern "C" X_8033be60 *fn_8026c894(T *self, S **argp) {
     d.b48 = b;
     d.x4c = k;
     d.x50 = s->x74;
-    if (fn_802cd3cc(self->x3c + s->x7c)) fn_802319e8(o, &d, self->x3c + s->x7c);
+    if (strlen(self->x3c + s->x7c)) fn_802319e8(o, &d, self->x3c + s->x7c);
     else fn_802319e8(o, &d, 0);
     return o;
 }

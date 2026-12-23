@@ -145,9 +145,9 @@ void fn_801cee08(Character *);
 void fn_801cef68(Character *);
 void fn_801cf01c(Character *);
 int fn_800468e0(Character *, int, Character *, int);
-void fn_800217fc(Activity *, Character *, int, u8);
-void fn_801bda40(float, void *, Character *, int, Character *);
-float fn_80206100(int *);
+void Activities_StartExplosiveDeath(Activity *, Character *, int, u8);
+void Light__5BurnsFP9Charactersfi(float, void *, Character *, int, Character *);
+float Rng_float(int *);
 int fn_802060e0(int *);
 u16 fn_80052e80(u16);
 void fn_800529e0(Character *, u16, int, Vec4 *, int);
@@ -186,7 +186,7 @@ static inline void Explode(Character *c, Character *by, u8 airborne) {
     a->x0.b1 = 1;
     a->x0.b4 = 1;
     a->x1.b3 = 1;
-    fn_800217fc(a, by, 1, airborne);
+    Activities_StartExplosiveDeath(a, by, 1, airborne);
 }
 static inline float LiftOf(const Character *c) { return c->stats->lift; }
 /* a blast reaches a character: damage by distance, then how it is thrown */
@@ -228,7 +228,7 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
     if ((killed || nearness > 0.5f) && c->stats->explodes) {
         if (!CannotExplode(c)) {
             if (!c->flags234.b0) Explode(c, by, 0);
-            fn_801bda40(10.0f, D_803c8678, c, 0, by);
+            Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, by);
             killed = 1;
             hurt = c->health;
         }
@@ -260,20 +260,20 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
                 float speed = 0.01f * hurt;
                 push = *way;
                 push.Scale(speed);
-                push.y = 2.0f * fn_80206100(&sda_m6630) + push.y;
-                push.z = 2.0f * fn_80206100(&sda_m6630) + push.z;
+                push.y = 2.0f * Rng_float(&sda_m6630) + push.y;
+                push.z = 2.0f * Rng_float(&sda_m6630) + push.z;
             }
             if (killed) {
-                push.y = 160.0f * (nearness * (16.0f * fn_80206100(&sda_m6630))) * LiftOf(c) + push.y;
+                push.y = 160.0f * (nearness * (16.0f * Rng_float(&sda_m6630))) * LiftOf(c) + push.y;
             }
             impact = 0x14;
             if (loud && fn_802060e0(&sda_m6630) < 50) {
-                if (killed) fn_801bda40(3.0f, D_803c8678, c, 0, by);
-                else fn_801bda40(10.0f, D_803c8678, c, 0, by);
+                if (killed) Light__5BurnsFP9Charactersfi(3.0f, D_803c8678, c, 0, by);
+                else Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, by);
             }
         } else if (force > 0.2f) {
             impact = 2;
-            if (loud && fn_802060e0(&sda_m6630) < 30) fn_801bda40(10.0f, D_803c8678, c, 0, by);
+            if (loud && fn_802060e0(&sda_m6630) < 30) Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, by);
         } else {
             impact = 1;
         }

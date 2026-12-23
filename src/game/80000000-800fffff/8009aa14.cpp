@@ -4,7 +4,7 @@
 
 typedef unsigned char u8;
 struct Str { Str(const char *); ~Str(); char *get(); };
-struct F { char p[0x1c]; F(); ~F(); void close(); virtual void s0(); virtual u8 open(char *, int); };
+struct PackedFile { char p[0x1c]; PackedFile(); ~PackedFile(); void Close(); virtual void s0(); virtual u8 open(char *, int); };
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" void fn_8007bad8(int, const char *, ...);
@@ -22,10 +22,10 @@ static const char *earlierText[1] = {
     "GC_HW2_Release_Prefix.h",
 };
 
-static inline u8 op(F *f, char *n) { return f->open(n, 0); }
-struct O { void load(F *, void *); void fn(void *a, const char *name); };
+static inline u8 op(PackedFile *f, char *n) { return f->open(n, 0); }
+struct O { void load(PackedFile *, void *); void fn(void *a, const char *name); };
 void O::fn(void *a, const char *name) {
-    F f;
+    PackedFile f;
     char buf[0x100];
     strcpy(buf, "data\\particles\\");
     strcat(buf, "base_effects.txt");
@@ -34,7 +34,7 @@ void O::fn(void *a, const char *name) {
         op(&f, s.get());
     }
     load(&f, a);
-    f.close();
+    f.Close();
     strcpy(buf, name);
     strcat(buf, "effect_requirements.txt");
     u8 ok;
@@ -47,5 +47,5 @@ void O::fn(void *a, const char *name) {
         return;
     }
     load(&f, a);
-    f.close();
+    f.Close();
 }

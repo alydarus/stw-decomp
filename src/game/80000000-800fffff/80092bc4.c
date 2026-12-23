@@ -15,11 +15,11 @@ extern u8 *sda_m7308;
 extern u8 sda_m7eb0;
 extern void __ct__13Kind_8031B168Fiii(Kind_8031B168 *, int, int, int);
 extern void idx_8020c7f8(SkinMesh *);
-extern void fn_8008ed04(void *, int, char *);
+extern void __ct__8FileNameFiPCc(void *, int, char *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void fn_8020c844(SkinMesh *, char *, int);
-extern I2 *fn_80062af0(char *, int);
+extern I2 *Table_get_word(char *, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -83,7 +83,7 @@ CrassusKind *fn_80092bc4(CrassusKind *p) {
     p->item.colour.g = 0xff;
     p->item.colour.b = 0xff;
     p->item.colour.a = 0xff;
-    fn_8008ed04(tmp, 0, D_80318280);
+    __ct__8FileNameFiPCc(tmp, 0, D_80318280);
     choice.x0 = 0;
     choice.standard = 1;
     choice.shiney = 200;
@@ -158,7 +158,7 @@ CrassusKind *fn_80092bc4(CrassusKind *p) {
     sda_m7308 = &p->shield.on;
     p->show_item = 0;
     {
-        I2 *r = fn_80062af0(D_80359ce0 + 0x18, 0x23);
+        I2 *r = Table_get_word(D_80359ce0 + 0x18, 0x23);
         p->item.value = r->a;
         p->item.list = r->b;
     }

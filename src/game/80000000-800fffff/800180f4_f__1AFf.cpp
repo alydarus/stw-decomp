@@ -34,7 +34,7 @@ struct Owner {
 
 extern "C" void fn_8007b3ec(Tm *);
 extern "C" void FUN_800abb38(Tm *from, Tm *to);
-extern "C" float fn_80012ad0(float *);
+extern "C" float fabsf_ptr(float *);
 extern "C" float sda_m7520;
 
 static inline void play_loop(Owner *o, int anim, f32 rate)
@@ -62,7 +62,7 @@ struct Activity {
     virtual void d0();
 };
 
-struct A : Activity {
+struct A_800180f4 : Activity {
     char p10[0xc];
     int want;
     char p20[4];
@@ -74,11 +74,11 @@ struct A : Activity {
 
 enum { TURN_FIRST = 7, TURN_LAST = 7 };
 
-static inline int wanted(const A *a) { return a->want; }
+static inline int wanted(const A_800180f4 *a) { return a->want; }
 
-void A::f(float dt)
+void A_800180f4::f(float dt)
 {
-    if (fn_80012ad0(&dt) < 3.1415927f * sda_m7520) {
+    if (fabsf_ptr(&dt) < 3.1415927f * sda_m7520) {
         Owner *o = owner;
         if (want != o->tm.anim || o->tm.rate != o->gait->speed)
             play_loop(o, wanted(this), o->gait->speed);

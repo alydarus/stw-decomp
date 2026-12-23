@@ -4,4 +4,4 @@
 
 struct Str { void *p; Str(const Str &); ~Str(); };
 struct P { int a; Str s; P(int x, const Str &t) : a(x), s(t) {} };
-P mk(int x, const Str &t) { return P(x, t); }
+P mk_80124508(int x, const Str &t) { return P(x, t); }

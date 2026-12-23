@@ -19,8 +19,8 @@ struct Owner {
     union { Sp *x310, *stats; }; char p314[0x31a - 0x314]; union { short x31a, health_hp; }; char pad7[0x4fa - 0x31c]; union { unsigned char x4fa, path_last_point; }; union { unsigned char x4fb, path_active; }; unsigned char x4fc; char pad7b[0x544 - 0x4fd];
     union { void *x544, *order_next; }; union { void *x548, *combat_mgr; }; char pad7c[0x5b4 - 0x54c]; union { void *x5b4, *attack_target; }; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 #ifndef AF_DEFINED
 struct AF { unsigned short f0 : 2, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4; };
 #endif
@@ -87,21 +87,21 @@ struct Activity {
     B8 &bf() { return *(B8 *)this; }
 };
 static inline void play(Owner *o, int st) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 static inline void rewind(Owner *o) {
     o->t1 = 0.0f;
     o->n = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 static inline void loopS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = sp;
@@ -110,18 +110,18 @@ static inline void loopS(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 struct Rnd { int a, b; };
 extern Rnd gRnd;
-extern int chance(Rnd *, int);
-extern int range(Rnd *, int, int);
-extern int rnd(Rnd *, int);
-extern float frand(Rnd *);
+extern "C" int Rng_int(Rnd *, int);
+extern "C" int Rng_range(Rnd *, int, int);
+extern "C" int Rng_int(Rnd *, int);
+extern "C" float Rng_float(Rnd *);
 /* anim table entry present */
 #define HASANIM(o, st) (*(void **)((o)->x188 + (st) * 4 + 0xc))
 static inline void loop(Owner *o, int st) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;
@@ -130,5 +130,5 @@ static inline void loop(Owner *o, int st) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }

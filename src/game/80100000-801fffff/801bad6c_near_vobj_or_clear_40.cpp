@@ -8,7 +8,7 @@ struct EmitterGroup {
 };
 extern "C" void fn_801b6da8(EmitterGroup *);
 extern "C" void fn_801badd0(void *);
-void fn_801bb098(EmitterGroup *p) {
+void fn_801bad6c(EmitterGroup *p) {
     if (p->emitter.list != 0) {
         p->emitter.Update();
         fn_801b6da8(p);

@@ -46,7 +46,7 @@ struct MsgSlot {
 extern "C" {
 extern char D_802fab8c[];
 void fn_8007bad8(const char *, ...);
-s32 debug_flush_stub(void);
+s32 fn_8007bb7c(void);
 }
 
 struct MsgRing {
@@ -92,7 +92,7 @@ struct MsgRing {
                 at = 0;
         } while (at != first);
         fn_8007bad8(&D_802fab8c[0x172]);
-        debug_flush_stub();
+        fn_8007bb7c();
         return 0;
     }
 
@@ -166,7 +166,7 @@ struct AttackTable {
 extern "C" {
 AttackTable *AttackTable_get(Character *c);
 void Activities_StartNpcAttack(void *activity, Character *target, AnimId attack);
-void FUN_8001f190(void *activity, const f32 *point, Character *target, AnimId attack, u16 flags, int uninterruptible);
+void fn_8001f190(void *activity, const f32 *point, Character *target, AnimId attack, u16 flags, int uninterruptible);
 void Navigator_set_flag3c(Navigator *n, u8 flag);
 }
 
@@ -184,12 +184,12 @@ extern "C" void fn_8012a564(Navigator *n, u32 payload, u8 use_target)
         if (n->flags74.b01)
             Activities_StartNpcAttack(n->owner->activity, n->target, n->attack);
         else
-            FUN_8001f190(n->owner->activity, n->point, n->target, n->attack, flags, n->owner->stats->uninterruptible_attacks);
+            fn_8001f190(n->owner->activity, n->point, n->target, n->attack, flags, n->owner->stats->uninterruptible_attacks);
     } else {
         if (n->flags74.b01)
             Activities_StartNpcAttack(n->owner->activity, 0, n->attack);
         else
-            FUN_8001f190(n->owner->activity, 0, 0, n->attack, flags, n->owner->stats->uninterruptible_attacks);
+            fn_8001f190(n->owner->activity, 0, 0, n->attack, flags, n->owner->stats->uninterruptible_attacks);
     }
     if (n->owner->stats->min_impact_time_diff > 0.0f) {
         f32 t = n->owner->skeleton->entry(n->attack)->float38;

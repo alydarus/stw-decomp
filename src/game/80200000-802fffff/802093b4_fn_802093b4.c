@@ -22,7 +22,7 @@ typedef struct {
     SpriteId *handles[120];
 } Field;
 
-void dec_first(SpriteList *, SpriteId *);
+void fn_8019a768(SpriteList *, SpriteId *);
 
 static inline u32 *slot_state(SpriteId *handle) {
     return &handle->data[handle->cell].state;
@@ -33,7 +33,7 @@ void fn_802093b4(Field *field) {
     for (i = 0; i < 120; i++) {
         if (*slot_state(field->handles[i]) != 0xffffffffu) {
             *slot_state(field->handles[i]) = 0xffffffffu;
-            dec_first(&field->store->all, field->handles[i]);
+            fn_8019a768(&field->store->all, field->handles[i]);
         }
     }
 }

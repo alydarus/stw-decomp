@@ -44,13 +44,13 @@ extern "C" f32 sda13_m7528;
 extern "C" Rng sda13_m6630;
 extern "C" const f32 sda2_m5110;
 extern "C" u8 fn_801a75e8(P *, f32);
-extern "C" int fn_80206140(Rng *, int, int);
-extern "C" f32 fn_80206100(Rng *);
+extern "C" int Rng_range(Rng *, int, int);
+extern "C" f32 Rng_float(Rng *);
 extern "C" V3 fn_801921fc(void *, u16);
 extern "C" void fn_801a7bc4(Ctx *, Box *);
 extern "C" void fn_80191fe4(void *);
 extern "C" S34 fn_801a802c(P *);
-extern "C" void fn_801a7d44(void *, S34 *);
+extern "C" void push__10V_801a7d44FRC1E(void *, S34 *);
 static inline void SetPos(Buf *b, const V3 &q) { V4 *d = &b->d->pos[b->idx]; d->x = q.x; d->y = q.y; d->z = q.z; }
 static inline void Move(V4 *a, const V3 &q) { a->x += q.x; a->y += q.y; a->z += q.z; }
 static inline void MoveBox(Box *x, const V3 &q) { Move(&x->a, q); Move(&x->b, q); }
@@ -86,13 +86,13 @@ void fn_801a5d50(P *p, Src *s, void *out, Ctx *ctx)
                     Slot &sl = p->slot[k];
                     int r = 0;
                     Ent *e;
-                    if (def->nent > 1) r = fn_80206140(&sda13_m6630, 0, def->nent - 1);
+                    if (def->nent > 1) r = Rng_range(&sda13_m6630, 0, def->nent - 1);
                     e = &def->ent[r];
                     sl.set(e->t0, e->dur);
                     f32 ox, oy, oz;
-                    ox = def->lo[0] + fn_80206100(&sda13_m6630) * (def->hi[0] - def->lo[0]);
-                    oy = def->lo[1] + fn_80206100(&sda13_m6630) * (def->hi[1] - def->lo[1]);
-                    oz = def->lo[2] + fn_80206100(&sda13_m6630) * (def->hi[2] - def->lo[2]);
+                    ox = def->lo[0] + Rng_float(&sda13_m6630) * (def->hi[0] - def->lo[0]);
+                    oy = def->lo[1] + Rng_float(&sda13_m6630) * (def->hi[1] - def->lo[1]);
+                    oz = def->lo[2] + Rng_float(&sda13_m6630) * (def->hi[2] - def->lo[2]);
                     {
                         Buf *b;
                         V3 q;
@@ -155,6 +155,6 @@ void fn_801a5d50(P *p, Src *s, void *out, Ctx *ctx)
     {
         S34 st = fn_801a802c(p);
         st.ctx = *ctx;
-        fn_801a7d44(out, &st);
+        push__10V_801a7d44FRC1E(out, &st);
     }
 }

@@ -6,7 +6,7 @@ typedef struct { char p[0x10]; float turnRate; } S;
 typedef struct { char p[0x50]; float yaw; char p54[0x1c4 - 0x54]; u8 yawChanged; char p1c5[0x310 - 0x1c5]; S *stats; } A;
 typedef struct { char p[4]; A *owner; } O;
 extern float D_80360434[];
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -17,7 +17,7 @@ u8 fn_8001001c(O *o, float t) {
     float cur = o->owner->yaw;
     float d = wrap(t - o->owner->yaw, 6.2831855f);
     float step = o->owner->stats->turnRate * D_80360434[1];
-    if (fn_80012ad0(&d) > step) {
+    if (fabsf_ptr(&d) > step) {
         if (d > step) cur += step;
         else if (d < -step) cur -= step;
     } else {

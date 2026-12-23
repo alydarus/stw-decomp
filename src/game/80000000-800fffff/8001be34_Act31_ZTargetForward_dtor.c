@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 extern char D_80311868[];
 typedef struct Act { int a[3]; void *vtbl; } Act;
-void fn_80022bbc(Act *, int);
+void __dt__8ActivityFv(Act *, int);
 Act *Act31_ZTargetForward_dtor(Act *a) {
     if (a != NULL) {
         a->vtbl = D_80311868;
-        fn_80022bbc(a, 0);
+        __dt__8ActivityFv(a, 0);
     }
     return a;
 }

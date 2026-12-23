@@ -11,13 +11,13 @@ typedef struct {
 } O;
 
 extern char D_8038B774[];
-void fn_800a94a8(char *, Handle *);
+void Handle__8ItemListFPC7Message(char *, Handle *);
 
 void fn_800d83e4(O *o)
 {
     u8 i;
     if (o->x0 != 0) {
         for (i = 0; i < o->count; i++)
-            fn_800a94a8(D_8038B774, &o->entries[i]);
+            Handle__8ItemListFPC7Message(D_8038B774, &o->entries[i]);
     }
 }

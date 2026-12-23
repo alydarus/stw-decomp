@@ -12,14 +12,14 @@ typedef struct { char p[0x14]; float pos_x; char p18[4]; float pos_z; char p20[0
 typedef struct T { char p[6]; u16 x6; char p8[0xc]; float x14; char p18[4]; float x1c; } T;
 typedef struct { char p[4]; A *owner; char p8[8]; T *x10; unsigned int x14; } O;
 extern float D_80360434[];
-extern float fn_80012ad0(float *);
-extern double fn_802d1ea0(double, double);
+extern float fabsf_ptr(float *);
+extern double atan2(double, double);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline float ang(A *me, T *tg) { return (float)fn_802d1ea0(tg->x14 - me->pos_x, tg->x1c - me->pos_z); }
+static inline float ang(A *me, T *tg) { return (float)atan2(tg->x14 - me->pos_x, tg->x1c - me->pos_z); }
 void fn_800a6958(O *o) {
     T *tg;
     A *a;
@@ -31,7 +31,7 @@ void fn_800a6958(O *o) {
         float cur = o->owner->yaw;
         float d = wrap(t - o->owner->yaw, 6.2831855f);
         float step = o->owner->stats->target_angular_velocity * D_80360434[1];
-        if (fn_80012ad0(&d) > step) {
+        if (fabsf_ptr(&d) > step) {
             if (d > step) cur += step;
             else cur -= step;
         } else {

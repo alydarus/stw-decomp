@@ -44,7 +44,7 @@ struct O {
     Arr<Slot, 10> b;
 };
 extern "C" void *sda_m7538;
-extern "C" void CL_80217614(Timer *);
+extern "C" void fn_80217614(Timer *);
 extern "C" void fn_80071118(void *, V4 *, V4 *);
 
 static inline void reset(O *o)
@@ -60,7 +60,7 @@ static inline void reset(O *o)
         o->a[i].t = 0.0f;
     }
     for (int j = 0; j < 4; j++)
-        CL_80217614(&o->timers[j]);
+        fn_80217614(&o->timers[j]);
     for (int k = 0; k < 10; k++)
         o->b[k].on = 0;
     o->x14c = 0;

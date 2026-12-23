@@ -46,10 +46,10 @@ struct O {
 };
 extern "C" u32 D_80479650;
 extern float D_80360434[];
-extern "C" float fn_80206100(u32 *);
+extern "C" float Rng_float(u32 *);
 extern "C" void fn_80180b20(H *, Vec4 *);
 extern "C" void fn_8018072c(H *, Vec4 *);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" void fn_8007b3ec(Anim *);
 extern "C" void FUN_800abb38(Anim *, Anim *);
 static inline void repeat(Owner *w, int st) {
@@ -72,8 +72,8 @@ static inline void face(Owner *w, float a) {
 }
 static inline void back(Owner *w, float a, float s) { a -= s * D_80360434[1]; face(w, norm(a)); }
 static inline void ahead(Owner *w, float a, float s) { a += s * D_80360434[1]; face(w, norm(a)); }
-static inline float bearing(Owner *w, const Vec4 &g) { return fn_802d1ea0(g.x - w->v.x, g.z - w->v.z); }
-static inline float draw() { return fn_80206100(&D_80479650); }
+static inline float bearing(Owner *w, const Vec4 &g) { return atan2(g.x - w->v.x, g.z - w->v.z); }
+static inline float draw() { return Rng_float(&D_80479650); }
 /* new signed turn: the body of the standalone function 800b3fa8, inlined here */
 static inline void retarget(O *o) {
     if (!o->x10) {

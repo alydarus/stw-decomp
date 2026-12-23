@@ -81,7 +81,7 @@ void fn_8018072c(Effect *, float *position);    /* moves it */
 void fn_80180b20(Effect *, float *position);    /* starts it */
 void fn_8018109c(Effect *);                     /* stops it */
 u8 fn_801edda8(void *combat);
-u8 fn_801ee234(void *combat);
+u8 Rage_is_active(void *combat);
 u8 fn_80264810(Body *);
 void fn_8002aa60(PlayerInput *in);
 }
@@ -141,7 +141,7 @@ void fn_8002aa60(PlayerInput *in) {
     if (in->player->action.canChange) in->combo = 0;
     if (fn_8002dcf0(in)) return;
     if (fn_8002defc(in)) return;
-    if (fn_801ee234(in->player->combat)) {
+    if (Rage_is_active(in->player->combat)) {
         if (in->aura.kind && !in->aura.IsAlive()) fn_80180b20(&in->aura, in->player->position);
     } else if (in->aura.kind && in->aura.IsAlive()) {
         fn_8018109c(&in->aura);

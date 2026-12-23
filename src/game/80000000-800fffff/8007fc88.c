@@ -64,7 +64,7 @@ extern void GXSetTevKColor(int, Col *);
 extern void GXCallDisplayList(int, int);
 extern void fn_80268f30(void);
 extern void __register_global_object(Pan *, void *, char *);
-extern void fn_80074884(void);
+extern void __dt__4LineFv(void);
 extern int fn_80268954(void);
 extern int fn_80268944(void);
 extern int fn_80268934(void);
@@ -242,7 +242,7 @@ void fn_8007fc88(void) {
             p->x90 = 10.0f;
             p->x94 = 410.0f;
             p->xa4 = 0x3c;
-            __register_global_object(p, fn_80074884, D_803846e4);
+            __register_global_object(p, __dt__4LineFv, D_803846e4);
             sda_m7400 = 1;
         }
         fn_800ec86c(&D_803846f0, "ARAM - Used: %dK (Audio: %dK, Anims: %dK) Free: %dK", fn_80268934() / 1024 + fn_80268944() / 1024, fn_80268934() / 1024, fn_80268944() / 1024, fn_80268954() / 1024);

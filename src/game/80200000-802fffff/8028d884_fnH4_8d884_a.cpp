@@ -13,8 +13,8 @@ struct Entity_80340148 {
 };
 extern char D_8038d3c8[];
 extern f32 sda2_m2a08;
-void fn_800dc3d8(void *a, int b);
-void fn_8015f5b8(Effect **e);
+extern "C" void fn_800dc3d8(void *a, int b);
+extern "C" void fn_8015f5b8(Effect **e);
 void fn_8028d884(Entity_80340148 *o) {
     f32 v[3];
     Effect *effect;

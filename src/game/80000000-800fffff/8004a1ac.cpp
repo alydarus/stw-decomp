@@ -23,14 +23,14 @@ struct A {
 extern A *sda_m7708;
 extern u32 D_8038ca98[];
 extern char D_8035b330[];
-extern "C" Ob *fn_8006a218(void *, int);
+extern "C" Ob *EntityManager_get_entity_mapped(void *, int);
 extern "C" u8 fn_8004a5fc(A *, A *);
-extern "C" u8 fn_8003aee0(A *, A *, float);
+extern "C" u8 attacker_in_front_of(A *, A *, float);
 extern "C" void fn_80058058(void *, int, int, int, int, int, int);
 static inline A *getT(T *t) {
     if (t->flags3c.b4) {
         if (t->target_uid) {
-            Ob *o = fn_8006a218(D_8035b330, t->target_uid);
+            Ob *o = EntityManager_get_entity_mapped(D_8035b330, t->target_uid);
             return o->get();
         }
         return 0;
@@ -93,7 +93,7 @@ extern "C" void fn_8004a1ac(A *self, u8 flag) {
         }
         if (hostile(t->alliance_group, p->alliance_group)) return;
         if (!self->state30c.b1) return;
-        if (fn_8003aee0(t, self, 0.0f) && !isX(t->char_type)) {
+        if (attacker_in_front_of(t, self, 0.0f) && !isX(t->char_type)) {
             if (t->flags5d0.b1) return;
             if (!t->combat_mgr) return;
             if (t->state30c.b1 && getT(t->combat_mgr->navigator) == self && t->health_hp > 0x32) return;

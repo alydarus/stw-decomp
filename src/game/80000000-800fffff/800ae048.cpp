@@ -13,7 +13,7 @@ typedef struct K { char p[8]; float duration; } K;
 typedef struct T { char p[0xc]; K *k[1]; } T;
 typedef struct Mx { char p[8]; float zx; char pc[0xc]; float zy; char p1c[0xc]; float zz; } Mx;
 struct Bm { char p[0x77]; u8 h : 2, f : 2, l : 4; };
-typedef struct A {
+typedef struct Character {
     char p[0x14];
     float pos_x;
     char p18[4];
@@ -45,29 +45,29 @@ typedef struct A {
     struct F8 state30c;
     char p30d[3];
     struct Bm *stats;
-} A;
-typedef struct O { u16 h; char p2[2]; A *owner; int id; void *xc; } O;
+} Character;
+typedef struct O { u16 h; char p2[2]; Character *owner; int id; void *xc; } O;
 typedef struct OB { struct F8 b; } OB;
 typedef struct V3 { float x, y, z; } V3;
 struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern char D_80311958[], D_8031c1b8[], D_8031c17c[];
 struct Root {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *owner; int id;
+    Character *owner; int id;
     virtual ~Root();
-    Root(A *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
+    Root(Character *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
 };
 struct Base_8031c1b8 : Root {
-    Base_8031c1b8(A *a) : Root(a, 0x40) {
+    Base_8031c1b8(Character *a) : Root(a, 0x40) {
         a->state30c.a0 = 1;
         a->flags308.a2 = 0;
     }
     virtual ~Base_8031c1b8();
 };
-struct D_8031c17c : Base_8031c1b8 { D_8031c17c(A *a, A *other, u8 flag); virtual ~D_8031c17c(); };
+struct D_8031c17c : Base_8031c1b8 { D_8031c17c(Character *a, Character *other, u8 flag); virtual ~D_8031c17c(); };
 extern "C" void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
-static inline void play(A *a, int s, float t, float r, u8 loop) {
+extern "C" void FUN_800abb38(void *, void *);
+static inline void play(Character *a, int s, float t, float r, u8 loop) {
     if (a->anim_flags.a0) fn_8007b3ec(a->anim);
     a->anim_id = s;
     a->anim_time = t;
@@ -82,16 +82,16 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
             a->anim_loop_duration = d - a->anim_loop_start;
         }
     }
-    fn_800abb38(a->anim, a->anim);
+    FUN_800abb38(a->anim, a->anim);
 }
-extern "C" void fn_8004b000(A *, A *);
-extern void fn_8001e704(O *, V3 *);
-extern "C" void fn_800404ac(A *);
-extern "C" float fn_80206100(void *);
+extern "C" void fn_8004b000(Character *, Character *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(O *, V3 *);
+extern "C" void fn_800404ac(Character *);
+extern "C" float Rng_float(void *);
 extern int sda_m6630;
 extern float sda_m7528;
 /* the original reads the byte again for the clear (second lbz 0x234 at 0x800ae1c0): const-pointer accessor */
-static inline u8 flag234(const A *a) { return a->flags234.a0; }
+static inline u8 flag234(const Character *a) { return a->flags234.a0; }
 static inline u8 up(Mx *m) {
     u8 c;
     float dd[4];
@@ -101,14 +101,14 @@ static inline u8 up(Mx *m) {
     else c = 0;
     return c;
 }
-D_8031c17c::D_8031c17c(A *a, A *other, u8 flag) : Base_8031c1b8(a) {
+D_8031c17c::D_8031c17c(Character *a, Character *other, u8 flag) : Base_8031c1b8(a) {
     u8 c;
     int s;
     if (a->char_type == 0x15) fn_8004b000(a, other);
     f1 = 0;
     if (flag) {
         if (a->stats->f) c = 0;
-        else c = fn_80206100(&sda_m6630) < 0.5f;
+        else c = Rng_float(&sda_m6630) < 0.5f;
     } else {
         c = up(a->bone_matrices);
     }
@@ -119,7 +119,7 @@ D_8031c17c::D_8031c17c(A *a, A *other, u8 flag) : Base_8031c1b8(a) {
             a->flags234.a0 = 0;
             {
                 V3c p(a->pos_x, a->ground, a->pos_z);
-                fn_8001e704((O *)this, (V3 *)&p);
+                SetMoveGoal__8ActivityFRC4Vec4((O *)this, (V3 *)&p);
             }
         }
         play(a, s, a->skeleton->k[s]->duration - sda_m7528 - 0.001f, 1.0f, 0);

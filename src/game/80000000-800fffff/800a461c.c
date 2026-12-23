@@ -4,15 +4,15 @@
 #include "match/ctx.h"
 typedef struct O { char p[0x18]; unsigned shots_done; char p1c[8]; float base_yaw; float shot_yaw; } O;
 extern char sda13_m6630;
-extern float fn_80206100(char *);
+extern float Rng_float(char *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-void fn(O *o) {
+void f461c__12Der_8031bc0cFv(O *o) {
     if (o->shots_done != 0) {
-        float v = o->base_yaw + (1.0471976f * fn_80206100(&sda13_m6630) - 0.5235988f);
+        float v = o->base_yaw + (1.0471976f * Rng_float(&sda13_m6630) - 0.5235988f);
         o->shot_yaw = wrap(v, 6.2831855f);
     } else {
         o->shot_yaw = o->base_yaw;

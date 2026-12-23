@@ -97,8 +97,8 @@ extern int sda_m6630;
 u8 fn_80129a84(O *, T *);
 u8 fn_8012b0ac(O *, T *, float);
 void fn_80125968(O *, T *, int, float);
-u8 fn_8003aee0(A *, T *, float);
-float fn_80206100(int *);
+u8 attacker_in_front_of(A *, T *, float);
+float Rng_float(int *);
 u8 fn_800a1884(S3 *, T *);
 T *fn_80127f40(S3 *, u8);
 void fn_80127bf0(O *o, u8 flag)
@@ -128,7 +128,7 @@ void fn_80127bf0(O *o, u8 flag)
         if (m != o->host && fn_8012b0ac(o, m, sda2_m6288)) {
             if (!o->host) {
                 fn_80125968(o, m, 1, o->x24->x590[0]);
-            } else if (o->x24->x590[0] < 1.25f * (1.25f * o->x24->stats.x10) && fn_8003aee0(o->x24, m, sda2_m6238)) {
+            } else if (o->x24->x590[0] < 1.25f * (1.25f * o->x24->stats.x10) && attacker_in_front_of(o->x24, m, sda2_m6238)) {
                 fn_80125968(o, m, 1, o->x24->x590[0]);
                 return;
             }
@@ -138,7 +138,7 @@ void fn_80127bf0(O *o, u8 flag)
     if (!flag && !o->x74.a1) return;
     if (o->host && !(o->xbc < sda2_m6298) && !o->control->x108->x66.a0) return;
     {
-        float r = fn_80206100(&sda_m6630);
+        float r = Rng_float(&sda_m6630);
         o->xbc = sda2_m628c + sda2_m628c * r;
     }
     if (!flag && o->control->melee_flag == 1) return;

@@ -29,7 +29,7 @@ typedef struct Pool {
     Item **active;
 } Pool;
 extern char *sda_m6a54;
-extern u8 fn_80194268(char *, unsigned);
+extern u8 neg_minus_one(char *, unsigned);
 extern void fn_80193e28(char *, unsigned *);
 static inline int find(Pool *pool, void *owner) {
     int i;
@@ -39,7 +39,7 @@ static inline int find(Pool *pool, void *owner) {
     }
     return -1;
 }
-int fn(Pool *pool, void *owner) {
+int fn_8027575c(Pool *pool, void *owner) {
     int index;
     int i;
     Item *item;
@@ -49,7 +49,7 @@ int fn(Pool *pool, void *owner) {
         for (i = 0; i < 0x20; i++) {
             unsigned *handles = item->handles;
             unsigned *handle = &handles[i];
-            if (!fn_80194268(sda_m6a54, *handle)) break;
+            if (!neg_minus_one(sda_m6a54, *handle)) break;
             fn_80193e28(sda_m6a54, handle);
         }
         item->u.state = 3;

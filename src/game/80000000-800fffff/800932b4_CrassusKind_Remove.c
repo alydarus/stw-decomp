@@ -8,8 +8,8 @@
 typedef struct Character Character;
 typedef struct CrassusKind CrassusKind;
 
-void fn_80098028(CrassusKind *kind, Character *c);
+void Remove__13Kind_8031B168FP9Character(CrassusKind *kind, Character *c);
 
 void CrassusKind_Remove(CrassusKind *kind, Character *c) {
-    fn_80098028(kind, c);
+    Remove__13Kind_8031B168FP9Character(kind, c);
 }

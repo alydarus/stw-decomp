@@ -5,7 +5,7 @@ extern char fn_8005712c[];
 M2C_UNK fn_80268d78(s32);
 M2C_UNK __destroy_arr(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 fn_80057200(s32 arg0, s16 arg1) {
+s32 __dt__5ComboFv(s32 arg0, s16 arg1) {
     if (arg0 != 0) {
         if ((arg0 + 0x170) != 0) {
             __destroy_arr(arg0 + 0x170, ((s32)fn_80059028), 0x14, 4);

@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef struct R { u16 a; u16 b; u8 c; u8 d; } R;
 typedef struct T { R r[57]; } T;
 extern T D_80351ca8[];
-u16 fn_8005ad5c(int a, int b)
+u16 battle_damage_table_damage(int a, int b)
 {
     return D_80351ca8[a].r[b - 49].a;
 }

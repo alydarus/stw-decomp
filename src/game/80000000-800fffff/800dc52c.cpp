@@ -47,24 +47,24 @@ void *fn_80268b30(unsigned long, char *, const char *, int, int);
 }
 inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_8031cb88, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* constructor 800d1ad0, destructor 800dc428 */
-struct Objective {
+struct Queue {
     char p0[0x28];
-    Objective();
-    ~Objective();
+    Queue();
+    ~Queue();
 };
 struct ObjectiveStore {
     int x0;
     int *handle;
     int handles;
-    Objective *item;
+    Queue *item;
     int items;
     ObjectiveStore() : handle(0), handles(0), item(0), items(0) {}
     virtual void Read();
 };
 enum { OBJECTIVES = 99 };
-struct Objectives : ObjectiveStore {
+struct Panel : ObjectiveStore {
     char p18[0x10];
-    Objective x28, x50;
+    Queue x28, x50;
     char p78[4];
     int x7c;
     char p80[8];
@@ -73,7 +73,7 @@ struct Objectives : ObjectiveStore {
     int xa8;
     u8 xac, xad;
     virtual void Read();
-    Objectives() {
+    Panel() {
         x88 = -1;
         x90 = -1;
         x8c = -1;
@@ -87,15 +87,15 @@ struct Objectives : ObjectiveStore {
         xa8 = 0;
         handle = new int[OBJECTIVES];
         handles = OBJECTIVES;
-        item = new Objective[OBJECTIVES];
+        item = new Queue[OBJECTIVES];
         items = OBJECTIVES;
     }
-    ~Objectives();   /* 800dad70 */
+    ~Panel();   /* 800dad70 */
 };
 /* shared header statics */
 Half g1(0x7fff);
 Half g2(0x4000);
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
-static Objectives gobjectives;
+static Panel gobjectives;
 

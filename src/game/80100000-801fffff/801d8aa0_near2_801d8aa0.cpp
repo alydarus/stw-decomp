@@ -26,7 +26,7 @@ struct Ai {
 
 extern "C" Rnd sda_m6630;
 extern "C" Chr *sda_m7708;
-extern "C" int fn_80206120(Rnd *rng, int max);
+extern "C" int Rng_int(Rnd *rng, int max);
 extern "C" void fn_8001ed4c(Act *a, Chr *target, int anim, int p3);
 
 extern "C" void near2_801d8aa0(Ai *self)
@@ -36,7 +36,7 @@ extern "C" void near2_801d8aa0(Ai *self)
     if (self->owner->activity.id == 0x36 && !self->owner->activity.x0.m20) {
         return;
     }
-    anim = fn_80206120(&sda_m6630, 4) + 0xf5;
+    anim = Rng_int(&sda_m6630, 4) + 0xf5;
     if (self->owner->skeleton->anim_data[anim]) {
         fn_8001ed4c(&self->owner->activity, sda_m7708, anim, 0);
     } else {

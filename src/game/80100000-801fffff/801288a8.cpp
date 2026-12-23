@@ -18,10 +18,10 @@ typedef struct { char p0[0x2c]; E *x2c; char p30[0x50]; E *x80; } T;
 struct V { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual void *get(); };
 extern "C" E *sda_m7708;
 extern "C" char D_8035b330[];
-extern "C" V *fn_8006a218(void *, void *);
+extern "C" V *EntityManager_get_entity_mapped(void *, void *);
 extern "C" void fn_80125968(T *, E *, int, float);
 extern "C" u8 fn_8012b0ac(T *, E *, float);
-extern "C" u8 fn_8003aee0(E *, E *, float);
+extern "C" u8 attacker_in_front_of(E *, E *, float);
 extern "C" void fn_801288a8(T *t) {
     E *me = t->x80;
     int n = me->x598;
@@ -43,7 +43,7 @@ extern "C" void fn_801288a8(T *t) {
                 void *own;
                 if (s->x3c.b4) {
                     if (s->x98) {
-                        V *v = fn_8006a218(D_8035b330, s->x98);
+                        V *v = EntityManager_get_entity_mapped(D_8035b330, s->x98);
                         own = v->get();
                     } else {
                         own = 0;
@@ -64,7 +64,7 @@ extern "C" void fn_801288a8(T *t) {
         e = m->x588[j];
         dz = e->pos_z - m->pos_z;
         dx = e->pos_x - m->pos_x;
-        if (e != t->x2c && dx * dx + dz * dz <= 64.0f && !fn_8003aee0(m, e, 0.0f) && fn_8012b0ac(t, e, 144.0f)) {
+        if (e != t->x2c && dx * dx + dz * dz <= 64.0f && !attacker_in_front_of(m, e, 0.0f) && fn_8012b0ac(t, e, 144.0f)) {
             fn_80125968(t, e, 1, t->x80->x590[j]);
             return;
         }

@@ -74,7 +74,7 @@ void fn_8014abe8(R *);
 void fn_8020468c(void *, int, void *);
 void fn_8014fe38(O *);
 void fn_8014fd08(O *);
-void fn_8001e704(O *, V4 *);
+void SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 }
 static inline f32 ht(A *b) { return b->skeleton->xd0->x24 * b->basis_zz; }
 static inline void set3(V4 *r, f32 x, f32 y, f32 z) { r->x = x; r->y = y; r->z = z; }
@@ -269,7 +269,7 @@ extern "C" void fn_8014f640(O *o) {
             dy = ((16.5288f - ht(b)) - b->pos_y) / (10.0f * dt);
             set3(pd, dx * dt, dy * dt, dz * dt);
             set3(&p, b->pos_x + pd->x, b->pos_y + pd->y, b->x1c + pd->z);
-            fn_8001e704(o, &p);
+            SetMoveGoal__8ActivityFRC4Vec4(o, &p);
         } else {
             A *b = o->x4;
             f32 dx = 0.0f;
@@ -285,7 +285,7 @@ extern "C" void fn_8014f640(O *o) {
             pd = (V4 *)dd2;
             set3(pd, dx * dt, dy * dt, dz * dt);
             set3(&p2, b->pos_x + pd->x, b->pos_y + pd->y, b->x1c + pd->z);
-            fn_8001e704(o, &p2);
+            SetMoveGoal__8ActivityFRC4Vec4(o, &p2);
         }
     }
 }

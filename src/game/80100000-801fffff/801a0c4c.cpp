@@ -66,8 +66,8 @@ extern TB D_80300988[];
 extern int sda_m6630;
 extern const C4 sda2_m51c8;
 extern "C" {
-int fn_80206140(int *, int, int);
-f32 fn_80206100(int *);
+int Rng_range(int *, int, int);
+f32 Rng_float(int *);
 void fn_8019a710(char *, E *);
 void fn_8019a768(char *, E *);
 }
@@ -126,8 +126,8 @@ extern "C" bool fn_801a0c4c(O *o) {
         }
     }
     if (n != 0) {
-        u8 b = fn_80206140(&sda_m6630, 0, 0xff);
-        u8 g = fn_80206140(&sda_m6630, 0x19, 0x41);
+        u8 b = Rng_range(&sda_m6630, 0, 0xff);
+        u8 g = Rng_range(&sda_m6630, 0x19, 0x41);
         stp = len / (f32)n;
         u8 life;
         u32 pk;
@@ -158,7 +158,7 @@ extern "C" bool fn_801a0c4c(O *o) {
         u32 ring;
         a1 = 0.25f * (f32)tb->x1;
         a2 = 0.25f * (f32)tb->x4;
-        fn_80206100(&sda_m6630);
+        Rng_float(&sda_m6630);
         {
             C4 col = sda2_m51c8;
             px = o->px;
@@ -168,9 +168,9 @@ extern "C" bool fn_801a0c4c(O *o) {
             col.g = g;
             col.b = g;
             ring = o->next_smoke;
-            life = tb->x1 + rnd(2.0f * a1 * fn_80206100(&sda_m6630) + -a1);
+            life = tb->x1 + rnd(2.0f * a1 * Rng_float(&sda_m6630) + -a1);
             {
-                u32 c = tb->x4 + rnd(2.0f * a2 * fn_80206100(&sda_m6630) + -a2);
+                u32 c = tb->x4 + rnd(2.0f * a2 * Rng_float(&sda_m6630) + -a2);
                 c |= c << 16;
                 pk = c;
             }

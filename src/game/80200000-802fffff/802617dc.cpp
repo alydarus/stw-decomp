@@ -19,7 +19,7 @@ struct Pool24 { E24 s[1]; E24 &at(int i) { return s[i]; } };
 typedef struct O {
     V3 *x0; short x4, x6, x8, xa, xc, xe; V3 x10; f32 x1c; Pool20 x20; Pool24 xa0; char pc4[4]; char *xc8; char *xcc; void *xd0;
 } O;
-extern "C" u8 fn_80261c30(E20 *, V4 *, u8, f32, f32);
+extern "C" u8 Move__9WaveModelFP4Vec3Ucff(E20 *, V4 *, u8, f32, f32);
 extern "C" u8 fn_802614d4(E24 *, V4 *, char *, u8, f32, f32);
 extern "C" void fn_8019a768(char *, H *);
 extern "C" void fn_8019a710(char *, H *);
@@ -64,7 +64,7 @@ extern "C" u8 fn_802617dc(O *o, u8 flag, f32 f) {
             E20 *e = &o->x20.at(i);
             if (e->x6) {
                 n--;
-                if (!fn_80261c30(e, &d, flag, k, f)) {
+                if (!Move__9WaveModelFP4Vec3Ucff(e, &d, flag, k, f)) {
                     e->x6 = 0;
                     e->x0->x0[e->x0->x6].id = -1;
                     o->x4--;

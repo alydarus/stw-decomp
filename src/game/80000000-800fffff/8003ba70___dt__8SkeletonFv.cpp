@@ -12,8 +12,9 @@ typedef short s16;
 typedef float f32;
 typedef unsigned int u32;
 extern "C" void *memset(void *, int, u32);
-void operator delete(void *);
-void operator delete[](void *);
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
+inline void operator delete[](void *p) { fn_80268d78(p); }
 struct Entry { int id; s16 clip; s16 x6; };
 struct Row { Entry *list[4]; };
 struct Pair;

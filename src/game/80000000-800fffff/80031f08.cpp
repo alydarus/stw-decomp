@@ -35,7 +35,7 @@ extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 typedef struct { float x, y, z, w; } V4;
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -43,7 +43,7 @@ extern float sda2_m7c70;
 struct O2 { char p[0x20]; TT *owner; char q[0x5c - 0x24]; float target_x, target_y, target_z, target_w; int state, prev_state; float x74; H h; };
 extern "C" void fn_80020bdc(void *, V4 *, int);
 extern "C" void fn_80020ed4(void *, V4 *, V4 *, int);
-extern "C" float fn_80206100(void *);
+extern "C" float Rng_float(void *);
 static inline int rndi(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
 static inline float wrap(float v) { return v - 6.2831855f * (float)rndi(v / 6.2831855f); }
 static inline void mk(V4 *v, double x, double y, double z) { v->x = x; v->y = y; v->z = z; }
@@ -105,18 +105,18 @@ static inline void tail(O2 *o, float a, float z, float w) {
 extern "C" void fn_80031f08(O2 *o) {
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the saved f31 to o->x68 in tail() (fix for PC port) */
     o->prev_state = o->state;
-    switch (fn_80206120(&sda13_m6630, 4)) {
+    switch (Rng_int(&sda13_m6630, 4)) {
     case 0:
         o->state = 4;
         first0(o);
-        { float b = o->owner->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - fn_80206100(&sda13_m6630))), -1.0f, w); }
+        { float b = o->owner->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - Rng_float(&sda13_m6630))), -1.0f, w); }
         break;
     case 1: {
         V4 u;
         o->state = 4;
         s3f_(&u.x, 0.0f, 4.0f, 5.0f);
         first1(o, &u);
-        { float b = o->owner->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - fn_80206100(&sda13_m6630))), -1.0f, w); }
+        { float b = o->owner->yaw; tail(o, wrap(b + 3.1415927f * (0.5f - Rng_float(&sda13_m6630))), -1.0f, w); }
         break;
     }
     default:

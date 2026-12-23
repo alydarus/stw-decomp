@@ -41,13 +41,13 @@ typedef struct SP { int a, b, c, d; char p10[0xc]; float e, f, g, h; char p2c[0x
 extern "C" char D_8035b330[];
 extern "C" int sda_m7f00;
 extern "C" float sda2_m7188;
-extern "C" void *fn_8006a218(void *, void *);
+extern "C" void *EntityManager_get_entity_mapped(void *, void *);
 extern "C" void fn_8006fdb4(SP *, E3 *, int, int, int (*)(const void *, const void *));
 extern "C" int fn_8006cc04(const void *, const void *);
 template <class T> inline void Resolve(List<T> &list) {
     for (unsigned i = 0; i < list.count; i++) {
         T *a = list.item;
-        a[i].x0 = fn_8006a218(D_8035b330, a[i].x0);
+        a[i].x0 = EntityManager_get_entity_mapped(D_8035b330, a[i].x0);
     }
 }
 extern "C" void fn_8006cc64(O *o) {
@@ -61,11 +61,11 @@ extern "C" void fn_8006cc64(O *o) {
     Resolve(o->kind1_bands);
     for (i = 0; i < o->boxes.count; i++) {
         E3 *a = o->boxes.item;
-        a[i].x0 = ((V *)fn_8006a218(D_8035b330, a[i].x0))->fb4();
+        a[i].x0 = ((V *)EntityManager_get_entity_mapped(D_8035b330, a[i].x0))->fb4();
     }
     for (i = 0; i < o->cylinders.count; i++) {
         E3 *a = o->cylinders.item;
-        a[i].x0 = ((V *)fn_8006a218(D_8035b330, a[i].x0))->fb4();
+        a[i].x0 = ((V *)EntityManager_get_entity_mapped(D_8035b330, a[i].x0))->fb4();
     }
     if (o->cylinders.count) {
         SP s;

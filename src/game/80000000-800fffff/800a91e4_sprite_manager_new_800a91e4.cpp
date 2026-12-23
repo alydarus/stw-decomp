@@ -6,13 +6,13 @@
 
 typedef unsigned int u32;
 extern "C" char D_8031bc60[];
-extern "C" void fn_80078a4c();
-extern "C" void fn_800a9684();
+extern "C" void __dt__5ColorFv();
+extern "C" void __dt__4FlagFv();
 extern "C" void fn_800a96c0();
 extern "C" void fn_800a96cc();
 extern "C" void fn_800a96e8();
 struct Sheet { char x0[16][16]; char x100[16][4]; char p140[0x40]; char x180[16]; int x190; char p194[4]; };
-extern "C" void fn_80220b74(Sheet *, int);
+extern "C" void SetKind__6KeySetFi(Sheet *, int);
 extern "C" void fn_80220b94(Sheet *);
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void __construct_array(void *, void (*)(), void (*)(), u32, u32);
@@ -30,8 +30,8 @@ static inline Sheet *NewSheet() {
     Sheet *s = (Sheet *)fn_80268b30(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
     if (s) {
         __construct_array(s->x0, fn_800a96e8, 0, 16, 16);
-        __construct_array(s->x100, fn_800a96cc, fn_80078a4c, 4, 16);
-        __construct_array(s->x180, fn_800a96c0, fn_800a9684, 1, 16);
+        __construct_array(s->x100, fn_800a96cc, __dt__5ColorFv, 4, 16);
+        __construct_array(s->x180, fn_800a96c0, __dt__4FlagFv, 1, 16);
         s->x190 = 0x7fffffff;
     }
     return s;
@@ -39,7 +39,7 @@ static inline Sheet *NewSheet() {
 extern "C" void fn_800a91e4(O *o) {
     o->sheet[o->count] = NewSheet();
     fn_80220b94(o->sheet[o->count]);
-    fn_80220b74(o->sheet[o->count], 0x7fffffff);
+    SetKind__6KeySetFi(o->sheet[o->count], 0x7fffffff);
     o->count++;
     if (o->count > o->most) o->most = o->count;
 }

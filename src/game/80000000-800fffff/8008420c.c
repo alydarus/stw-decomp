@@ -37,7 +37,7 @@ static inline void blk(Activity_803181f8 *o, int z, int one, float w) {
     o->owner->state30c.g = one;
     fn_80045e44(o->owner, &o->pos, 1);
 }
-void fn(Activity_803181f8 *o) {
+void fn_8008420c(Activity_803181f8 *o) {
     float w;
     if (o->first_update) {
         o->first_update = 0;

@@ -4,6 +4,6 @@
 
 typedef struct Part0d0 { char p0[0x20]; int type; char p24[0x44 - 0x24]; } Part0d0;
 
-void fn_800c4ce8(Part0d0 *bar) {
+void __ct__7Part0d0Fv(Part0d0 *bar) {
     bar->type = 6;    /* none: 80055858 uses 0 to 3 */
 }

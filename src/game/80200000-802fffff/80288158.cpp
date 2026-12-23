@@ -20,7 +20,7 @@ extern f32 sda13_m7b04;
 extern char *g_world;
 extern void *sda13_m6a54;
 extern "C" {
-void fn_8028bbcc(void *);
+void Stop__9ParticlesFv(void *);
 void fn_800e0794(void *, int);
 void fn_802755d0(void *, s32 *);
 void fn_80222f54(void *, V4 *, int, int, f32);
@@ -33,7 +33,7 @@ extern "C" void fn_80288158(T *t) {
     switch (t->o->s5f4) {
     case 0:
     case 0x19:
-        fn_8028bbcc(D_80455eec);
+        Stop__9ParticlesFv(D_80455eec);
         if (t->b30 != -1) {
             fn_800e0794(D_8038d9e0.x14, (u8)t->b30);
             t->b30 = -1;

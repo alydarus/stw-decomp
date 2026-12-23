@@ -27,7 +27,7 @@ struct B9 { bool a : 1; };
 struct O { N *head; N *tail; u8 n; B9 f9; u8 xa; char pb; float xc; int x10; float x14, x18, x1c, x20, x24, x28; };
 extern "C" u8 sda_m6cbd;
 extern "C" int fn_8026549c(const char *, int);
-extern "C" void fn(O *o, const char *name, u8 a, int b, int u1, int u2, int c, float xcValue, float x14Value, float x18Value, float x1cValue, float x20Value, float x24Value, float x28Value) {
+extern "C" void fn_8017fb20(O *o, const char *name, u8 a, int b, int u1, int u2, int c, float xcValue, float x14Value, float x18Value, float x1cValue, float x20Value, float x24Value, float x28Value) {
     if (sda_m6cbd) {
         int id;
         o->n = 0;

@@ -1,6 +1,8 @@
 /* 8000ade4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000ade4 */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 typedef unsigned int u32;
 /* An opened pak file and the global list of them (r13-0x7844).  Same classes as 0x8000a760 and 0x8000da38. */
@@ -26,14 +28,14 @@ struct Map {
     }
 };
 struct Names { char *text; Names *Clear(); };    /* 0x8000e85c */
-struct Stream {    /* destructor 0x8000ba74 */
+struct PackedFile {    /* destructor 0x8000ba74 */
     char x0[0x1c];
     virtual void v0();
     u32 users;
-    ~Stream();
+    ~PackedFile();
 };
 struct Pak {
-    Stream stream;
+    PackedFile stream;
     Map map;
     Names names;
     ~Pak() { names.Clear(); }
@@ -45,12 +47,12 @@ struct PakIterator {
     PakIterator(const PakIterator &o) : node(o.node) {}
     PakIterator &operator++() { node = node->next; return *this; }
 };
-PakIterator fn_8000e7e8(Pak *pak, const PakIterator &first, const PakIterator &last);    /* find */
+extern "C" PakIterator FUN_8000e7e8(Pak *pak, const PakIterator &first, const PakIterator &last);    /* find */
 struct PakList {
     PakNode *first, *last;
     PakIterator begin() { return first; }
     PakIterator end() { return 0; }
-    PakIterator find(Pak *pak) { return fn_8000e7e8(pak, begin(), end()); }
+    PakIterator find(Pak *pak) { return FUN_8000e7e8(pak, begin(), end()); }
     PakIterator erase(const PakIterator &it);    /* out of line on Xbox: 0x1af530 */
 };
 extern PakList sda_m7844;

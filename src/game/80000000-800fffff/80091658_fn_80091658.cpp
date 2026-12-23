@@ -12,7 +12,7 @@ struct Pair { int a, b; };
 struct Tab { char pad[0xc]; Pair *e[0x52]; };
 struct Owner { char pad[0x18]; Tab tab; };
 extern Owner D_80359ce0;
-extern "C" Pair *fn_80062af0(Tab *t, int i);
+extern "C" Pair *Table_get_word(Tab *t, int i);
 
 extern int D_8031afd8[8][3];
 
@@ -44,7 +44,7 @@ extern "C" void fn_80091658(O *o, const S *src)
         if (k) {
             int id = D_8031afd8[i][(u8)(k - 1)];
             if (id != 0x52) {
-                o->slots[i].x8 = *fn_80062af0(&D_80359ce0.tab, id);
+                o->slots[i].x8 = *Table_get_word(&D_80359ce0.tab, id);
                 o->slots[i].x18 = 1;
                 o->x2b0[i] = 1;
             } else {

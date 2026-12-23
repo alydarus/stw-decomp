@@ -11,7 +11,7 @@ typedef struct { char p[0xc4]; int char_type; char pc8[0x233 - 0xc8]; struct F8 
 typedef struct { u16 h; char p2[2]; A *owner; int id; void *xc; int x10; int saved_health_mode; } O;
 typedef struct { struct F8 b; } OB;
 extern char D_80311958[], D_8031bb44[];
-extern void fn_800a0ac4(S **);
+extern void SetFlag42__7TacticsFv(S **);
 extern void fn_80056358(A *);
 static inline void init(O *o, A *a, int z, int one) {
     o->xc = D_80311958;
@@ -35,7 +35,7 @@ O *__ct__17Activity_800a7fa4FP9Characteri(O *o, A *a, int v) {
     a->flags236.a2 = 0;
     a->flags236.a6 = 1;
     a->f5d1.a2 = 1;
-    if (a->stats->flags_79.a4) fn_800a0ac4(&a->stats);
+    if (a->stats->flags_79.a4) SetFlag42__7TacticsFv(&a->stats);
     if (a->char_type == 0) fn_80056358(a);
     o->saved_health_mode = a->health_mode;
     if (o->saved_health_mode == 0) a->health_mode = 4;

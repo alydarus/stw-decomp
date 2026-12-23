@@ -2,7 +2,9 @@
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 struct M { char pad[0xcac - 0x28]; u32 cnt; ~M() { while (cnt) cnt--; } };
-struct T { char pad[0x28]; M m; ~T(); };
-T::~T() {}
+struct TextLines { char pad[0x28]; M m; ~TextLines(); };
+TextLines::~TextLines() {}

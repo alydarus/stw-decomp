@@ -11,7 +11,8 @@
      the place is computed ahead of it (8022e17c). With plain int constants the compiler turns it into subfic / subfe. */
 typedef unsigned char u8;
 extern const char D_8033b778[];
-void *operator new(unsigned long size, const char *pool, const char *file, int line, int align);    /* 0x80268b30 */
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 /* shared header string table; only its strings were kept, they open this file's pool at 0x803092a8 as in 0x8026f790 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -45,12 +46,12 @@ struct Effect {
     char p18[0x70 - 0x18];
     Effect(const Vector4 &pos, EffectKind kind, Listener *listener);    /* 0x80033618 */
 };
-struct Object : Entity, Listener {
+struct Object_8022dfe4 : Entity, Listener {
     Setup setup;
     Effect *effect;
     void fn_8022e0fc(const Setup &s);
 };
-void Object::fn_8022e0fc(const Setup &s) {
+void Object_8022dfe4::fn_8022e0fc(const Setup &s) {
     setup = s;
     effect = new (D_8033b778, "GC_HW2_Release_Prefix.h", 0x33, 4)
         Effect(setup.pos, s.small ? EFFECT_147 : EFFECT_148, this);

@@ -53,8 +53,8 @@ struct Track {
 extern "C" {
 extern Cam D_8044ac18;
 extern u8 sda_m6cbd;
-u8 SoundStream_is_active(Ent *e);
-void fn_8017f610(Track *, const V4 *, int);
+u8 fn_80264810(Ent *e);
+void Play__12SoundTriggerFRC6Vectori(Track *, const V4 *, int);
 void fn_8017f3cc(Track *t, const V4 *p);
 }
 void fn_8017f3cc(Track *t, const V4 *p)
@@ -66,7 +66,7 @@ void fn_8017f3cc(Track *t, const V4 *p)
     if (t->link) {
         Ent *e = t->link->ent;
         bool ok = false;
-        if (t->id == e->id && (e->delay != 0 || (e->data && SoundStream_is_active(e))))
+        if (t->id == e->id && (e->delay != 0 || (e->data && fn_80264810(e))))
             ok = true;
         if (ok) {
             if (t->scale != 0.0f) {
@@ -83,6 +83,6 @@ void fn_8017f3cc(Track *t, const V4 *p)
             t->link = 0;
         }
     } else if (t->b1 && (t->flags & 0x10000) && (t->flags & 0x100)) {
-        fn_8017f610(t, p, t->type);
+        Play__12SoundTriggerFRC6Vectori(t, p, t->type);
     }
 }

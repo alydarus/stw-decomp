@@ -19,7 +19,7 @@ C g2 = {0};
 C g3 = {0};
 extern char sda_m6630[8];
 extern void *sda_m6a54;
-extern float fn_80206100(void *);
+extern float Rng_float(void *);
 extern void fn_80197908(void *, E *, V3 *, C *, B8 *);
 static inline C *pick(E *e) {
     if (e->x18 == 0) {
@@ -48,7 +48,7 @@ void fn_8021c7bc(L *l, float dt) {
             B8 z;
             V3 v;
             lo = c->x48;
-            e->x1c = (c->x4c - lo) * fn_80206100(sda_m6630) + lo;
+            e->x1c = (c->x4c - lo) * Rng_float(sda_m6630) + lo;
             z.b[0] = 0;
             z.b[1] = 0;
             z.b[2] = 0;

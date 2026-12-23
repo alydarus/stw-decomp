@@ -16,16 +16,16 @@ typedef struct UserInterface {
     char x1c44[0x1c54 - 0x1c44];
     char x1c54[4];
 } UserInterface;
-extern char fn_800746f4[];
+extern char __dt__13Slot_800d874cFv[];
 void fn_800746a8(char *);
-void fn_800bdf44(char *, s32);
-void fn_800c24d4(char *, s32);
+void __dt__5ScoreFv(char *, s32);
+void __dt__4PageFv(char *, s32);
 void fn_800c3194(char *, s32);
 void fn_800c4cf4(char *, s32);
 void fn_800c6090(char *, s32);
-void fn_800c8f80(char *, s32);
-void fn_800cadb0(char *, s32);
-void fn_800d163c(char *, s32);
+void __dt__17TextLine_800c8f80Fv(char *, s32);
+void __dt__8TextListFv(char *, s32);
+void __dt__5ListsFv(char *, s32);
 void fn_80268d78(UserInterface *);
 void __destroy_arr(void *, char *, s32, s32);
 
@@ -37,19 +37,19 @@ UserInterface *UserInterface_dtor(UserInterface *ui, s16 del) {
             fn_800746a8(ui->x1c54);
         }
         fn_800c6090(ui->x1c44, -1);
-        fn_800cadb0(ui->xcd4, -1);
-        fn_800d163c(ui->xcbc, -1);
-        fn_800c8f80(ui->xca0, -1);
+        __dt__8TextListFv(ui->xcd4, -1);
+        __dt__5ListsFv(ui->xcbc, -1);
+        __dt__17TextLine_800c8f80Fv(ui->xca0, -1);
         if (ui->x1f8 != 0) {
             lines = ui->x200[0];
             if (lines != 0) {
-                __destroy_arr(lines, fn_800746f4, 0x68, 0x1a);
+                __destroy_arr(lines, __dt__13Slot_800d874cFv, 0x68, 0x1a);
             }
         }
         fn_800c3194(ui->x1c4, -1);
-        fn_800c24d4(ui->x188, -1);
+        __dt__4PageFv(ui->x188, -1);
         fn_800c4cf4(ui->xd0, -1);
-        fn_800bdf44(ui->x0, -1);
+        __dt__5ScoreFv(ui->x0, -1);
         if (del > 0) {
             fn_80268d78(ui);
         }

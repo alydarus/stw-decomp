@@ -4,9 +4,9 @@ extern char sda13_m7068;
 extern int sda13_m7708;
 extern int sda13_m7504;
 extern char D_8038D9E0[];
-void fn_80047100(int, int);
-void fn_800bdd98(int);
-void fn_800dfb2c(int);
+extern "C" void fn_80047100(int, int);
+extern "C" void fn_800bdd98(int);
+extern "C" void fn_800dfb2c(int);
 struct SG { char pad[1]; signed char x; };
 extern "C" void fn_8025561c(char *arg0) {
     if (*(VO **)(arg0 + 0xD0) != 0) {

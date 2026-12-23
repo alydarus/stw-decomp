@@ -17,7 +17,7 @@ extern "C" char D_803316e8[];
 extern "C" void fn_801edfc8(void *);
 extern "C" void fn_801dfb48(void *, int);
 struct O { u16 p0 : 6, k : 4, p1 : 6; char p2[2]; A *owner; char p8[4]; void *vt; char p10[8]; Ref x18; char p20[0x1c]; char x3c[4]; };
-extern "C" void fn_80023018(O *, int);
+extern "C" void __dt__17Activity_80311bc0Fv(O *, int);
 extern "C" O *fn_801df14c(O *o) {
     if (o) {
         o->vt = D_803316e8;
@@ -34,7 +34,7 @@ extern "C" O *fn_801df14c(O *o) {
         }
         fn_801edfc8(o->owner->power);
         fn_801dfb48(o->x3c, 0);
-        fn_80023018(o, 0);
+        __dt__17Activity_80311bc0Fv(o, 0);
     }
     return o;
 }

@@ -21,7 +21,7 @@ typedef struct F {
     void *idle_proc;
 } F;
 extern int fn_802c83cc(F *, char *, int, unsigned);
-extern int fn_802c1dec(), fn_802c217c(), fn_802c20c8(), fn_802c1ec8();
+extern int fn_802c1dec(), fn_802c217c(), fn_802c20c8(), __close_file();
 void fn_802c4c84(F *file, Modes mode, char *buff, unsigned size) {
     file->handle = 0;
     file->mode = mode;
@@ -38,7 +38,7 @@ void fn_802c4c84(F *file, Modes mode, char *buff, unsigned size) {
         file->position_fn = fn_802c1dec;
         file->read_fn = fn_802c217c;
         file->write_fn = fn_802c20c8;
-        file->close_fn = fn_802c1ec8;
+        file->close_fn = __close_file;
     }
     file->idle_proc = 0;
 }

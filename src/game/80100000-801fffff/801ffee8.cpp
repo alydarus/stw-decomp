@@ -54,7 +54,7 @@ struct P {
 };
 struct B1 { u8 b; B1() : b(0) {} };
 struct BF { u8 b7 : 1; u8 r : 7; };
-struct O {
+struct Plasma {
     P x0;
     int x10;
     E54 a[8];
@@ -69,11 +69,11 @@ struct O {
     int x73c, x740;
     BF x744;
     int x748, x74c;
-    O();
+    Plasma();
     void f1();
     void f2();
 };
-O::O() {
+Plasma::Plasma() {
     x73c = 0;
     x740 = 0;
     x744.b7 = 0;

@@ -17,7 +17,7 @@ struct O { int x0; int n; E *x8; E **xc; };
 }
 extern "C" {
 extern void *sda_m6a54;
-int fn_80194268(void *s, int id);
+int neg_minus_one(void *s, int id);
 void fn_80193e28(void *s, int *id);
 void fn_8021320c(O *o, int k, u8 flag);
 }
@@ -25,7 +25,7 @@ static inline void release_handles(E *e)
 {
     for (int i = 0; i < 10; i++) {
         int *h = &e->handles[i];
-        if (!(u8)fn_80194268(sda_m6a54, *h)) {
+        if (!(u8)neg_minus_one(sda_m6a54, *h)) {
             break;
         }
         fn_80193e28(sda_m6a54, h);

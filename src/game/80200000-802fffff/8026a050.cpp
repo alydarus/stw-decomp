@@ -41,11 +41,12 @@ struct S { char p[0xc]; V3 pos; char q[0x1c - 0x18]; int x1c; char r[0x28 - 0x20
 struct A { S *s; char p[0x44]; int x48; };
 struct Desc { int x8; V4 p; float a, b, c; int pad; int x2c; bool x30; int x34; int x38; u8 x3c; u8 x3d; };
 struct X_80177efc { X_80177efc(); void init(Desc *); char p[0x13c]; };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern u8 sda_m6ffc;
 extern float sda2_m2f28;
-u8 fn_80177ee4(int);
+extern "C" u8 fn_80177ee4(int);
 extern "C" X_80177efc *fn_8026a050(int u, A *a) {
     a->x48++;
     S *s = a->s;

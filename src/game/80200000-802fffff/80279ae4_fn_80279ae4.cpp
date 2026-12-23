@@ -50,7 +50,7 @@ extern "C" {
     extern void *sda_m6a54;
     extern char *sda_m69c0;
     int fn_801956f0(void *, const Source *, s8);
-    u8 fn_80194268(void *, int);
+    u8 neg_minus_one(void *, int);
     int fn_8021d4f4(char *, const Vec4 *, int, int, int, const Vec4 *);
 }
 
@@ -61,7 +61,7 @@ extern "C" int fn_80279ae4(Pool *pool, const Source *source, s8 index)
     if (pool->count < pool->capacity) {
         Slot *slot = pool->slots[pool->count];
         slot->handle = fn_801956f0(sda_m6a54, source, index);
-        u8 valid = fn_80194268(sda_m6a54, slot->handle);
+        u8 valid = neg_minus_one(sda_m6a54, slot->handle);
         if (valid) {
             Vec4 position, zero;
             slot->index = index;

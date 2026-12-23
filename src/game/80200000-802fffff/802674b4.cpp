@@ -23,13 +23,13 @@ inline void *operator new(size_t size) { return fn_80268b30(size, D_8033e280, "G
 inline void *operator new(size_t, void *place) { return place; }
 inline void *Allocate(u32 size) { return fn_80268b30(size, D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* a chain of blocks; when one is full the next, twice as large, takes over */
-template <class T> struct Pool {
+template <class T> struct Pool_802674b4 {
     T *base;
-    Pool *next;
-    Pool *owner;
+    Pool_802674b4 *next;
+    Pool_802674b4 *owner;
     u32 room;
     u32 count;
-    Pool(int size) : next(0), owner(0) {
+    Pool_802674b4(int size) : next(0), owner(0) {
         room = size ? size : 8;
         count = 0;
         base = AllocateItems(room);
@@ -38,11 +38,11 @@ template <class T> struct Pool {
     T *Add(const T &item) {
         if (count < room) return new (&base[count++]) T(item);
         if (next == 0) {
-            next = new Pool(room * 2);
+            next = new Pool_802674b4(room * 2);
             next->owner = this;
         }
         return next->Add(item);
     }
 };
 /* a user of the pool: makes the compiler keep the one copy that calls itself */
-extern "C" int *AddNumber(Pool<int> *pool, const int &n) { return pool->Add(n); }
+extern "C" int *AddNumber(Pool_802674b4<int> *pool, const int &n) { return pool->Add(n); }

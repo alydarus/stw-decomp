@@ -44,14 +44,14 @@ struct Order_80313394 {
 };
 extern "C" {
 void fn_800440ec(Character *, int, int);
-void fn_800666ac(Order_80313394 *);
+void Entity_trigger_self(Order_80313394 *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Order_80313394 *o) {
     o->order_flags.b6 = 0;
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b4 = 1;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 extern "C" void fn_800216a8(Activity *, int, int, void *, f32);

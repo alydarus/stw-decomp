@@ -6,8 +6,8 @@
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct A1 : Activity { A1(); };
 extern "C" void fn_80152c10(A1 *a) {
-    float s = 0.2f * frand(&gRnd);
-    s = 0.2f * frand(&gRnd) - s;
+    float s = 0.2f * Rng_float(&gRnd);
+    s = 0.2f * Rng_float(&gRnd) - s;
     loopS(a->owner, 0x7f, 1.0f + s);
     ((BF *)a)->f5 = 1;
     ((BF *)a)->f6 = 1;

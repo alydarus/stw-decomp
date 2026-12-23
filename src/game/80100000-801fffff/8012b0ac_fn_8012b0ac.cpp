@@ -37,7 +37,7 @@ typedef struct Sel {
     char p98[0xa4 - 0x98]; int mode;
 } Sel;
 
-extern "C" f32 FUN_800a026c(void *arg0);
+extern "C" f32 fn_800a026c(void *arg0);
 
 static inline int IsDead(const Ch *c)
 {
@@ -81,7 +81,7 @@ extern "C" u8 fn_8012b0ac(Sel *s, Ch *c, f32 limit)
     if (c->char_type != CT_THE_SPARTAN && engaged(c)) {
         return 0;
     }
-    if ((s8)s->x24->x310->effective_attacker_num + c->x310.x124 >= c->x310.stats->ideal_min_attackers * 2 && FUN_800a026c(&c->x310) <= limit) {
+    if ((s8)s->x24->x310->effective_attacker_num + c->x310.x124 >= c->x310.stats->ideal_min_attackers * 2 && fn_800a026c(&c->x310) <= limit) {
         return 0;
     }
     if (!ready(c)) {

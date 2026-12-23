@@ -17,18 +17,18 @@ struct PowerState {
 };
 extern Character *g_player;
 extern unsigned char D_803d6c24[];
-bool Rage_is_active(void *power);
-void Rumble_player_hit_taken(Character *c);
-void Sound_play_character_voice(Character *c, int id, int arg);
-void HudA(Character *c);
-void HudB(Character *c);
-void Rage_apply_to_victim(void *power, Character *c);
-void Character_register_combat_pair(Character *a, Character *b);
-bool attack_comes_from_front(Character *victim, void *pt);
-void Stat_bump(void *s, int k);
-void Shield_feedback(Character *c);
-bool character_apply_damage_check_death(Character *c, int dmg, Character *by);
-int character_apply_damage_notify(Character *c, int dmg, Character *by, int force);
+extern "C" bool Rage_is_active(void *power);
+extern "C" void fn_80040524(Character *c);
+extern "C" void fn_8015e46c(Character *c, int id, int arg);
+extern "C" void fn_801cee08(Character *c);
+extern "C" void fn_801cef68(Character *c);
+extern "C" void fn_801ee2f0(void *power, Character *c);
+extern "C" void fn_8015a234(Character *a, Character *b);
+extern "C" bool attack_comes_from_front(Character *victim, void *pt);
+extern "C" void fn_800574e4(void *s, int k);
+extern "C" void fn_800404ac(Character *c);
+extern "C" bool fn_8004adf0(Character *c, int dmg, Character *by);
+extern "C" int fn_800468e0(Character *c, int dmg, Character *by, int force);
 extern "C" void fn_8005130c(Character *v, Character *a, int x);
 extern "C" void fn_800515fc(Character *v, Character *a);
 extern "C" void fn_80159fc0(int k, Character *v);
@@ -37,11 +37,11 @@ extern "C" void fn_8020100c(void *t, Character *a, Character *b);
 extern "C" void fn_801edaac(void *power, int v);
 extern "C" void fn_800519ac(Character *v, Character *a);
 extern "C" void fn_8009fb54(Health *h, int k, Character *a);
-void fn_8009fb18(Health *h, Character *a);
+extern "C" void CountX34__7TacticsFP9Character(Health *h, Character *a);
 extern "C" void fn_800a0288(Health *h);
-unsigned short impact_kill_remap(unsigned short imp);
-void impact_dispatch(Character *v, unsigned short impact, Character *a, float *p, int x);
-extern "C" void fn_80040824(Character *v, Character *a, int x);
+extern "C" unsigned short fn_80052e80(unsigned short imp);
+extern "C" void fn_800525c0(Character *v, unsigned short impact, Character *a, float *p, int x);
+extern "C" void Character_notify_ai_of_hit(Character *v, Character *a, int x);
 /* the skill bonus that a power gives while its mode runs */
 static inline bool PowerModeRuns(Character *c) { return c->power && FB(c->flags5d0)->b40 && ((PowerState *)c->power)->byte1d; }
 static inline bool GuardsAllRound(const Character *c) { return ((const F8 *)&c->flags5d0)->b01; }
@@ -55,10 +55,10 @@ static inline void EndActivity(Character *c) {
 /* the voice of the one that was hit, and the mark on the screen */
 static inline void ShowHit(Character *hit, Character *by) {
     if (!FB(hit->flags23a)->b02) {
-        Sound_play_character_voice(hit, 0xf, -1);
+        fn_8015e46c(hit, 0xf, -1);
         if (by) {
-            if (by == g_player) HudA(hit);
-            else HudB(by);
+            if (by == g_player) fn_801cee08(hit);
+            else fn_801cef68(by);
         }
     }
 }
@@ -68,19 +68,19 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
     if (self->power && Rage_is_active(self->power)) {
         bool shielded = FB(a->flags5d0)->b20 || PowerModeRuns(a);
         if (!shielded) {
-            if (self->char_type == 0) Rumble_player_hit_taken(self);
+            if (self->char_type == 0) fn_80040524(self);
             ShowHit(a, self);
-            Rage_apply_to_victim(self->power, a);
-            Character_register_combat_pair(a, self);
+            fn_801ee2f0(self->power, a);
+            fn_8015a234(a, self);
             return true;
         }
     }
     if (a->power && Rage_is_active(a->power)) {
         bool shielded = FB(self->flags5d0)->b20 || PowerModeRuns(self);
         if (!shielded) {
-            Rage_apply_to_victim(a->power, self);
+            fn_801ee2f0(a->power, self);
             ShowHit(self, a);
-            Character_register_combat_pair(a, self);
+            fn_8015a234(a, self);
         }
     }
     return false;
@@ -93,7 +93,7 @@ static inline unsigned short ImpactFor(Character *c, unsigned short impact) {
     if (other != (impact & 0xf)) return other;
     return impact;
 }
-void Character_TakeHit2(Character *self, Character *a, unsigned short p3, int p4, int p5, unsigned char p6) {
+extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short p3, int p4, int p5, unsigned char p6) {
     if (FB(self->flags233)->b40) return;
     self->last_hitter = a;
     self->last_attacker = a;
@@ -105,16 +105,16 @@ void Character_TakeHit2(Character *self, Character *a, unsigned short p3, int p4
         return;
     }
     bool front = attack_comes_from_front(self, &a->pos_x);
-    if (self->char_type == 0) Stat_bump(StatsOf(self), 5);
-    else if (a->char_type == 0) Stat_bump(StatsOf(a), 2);
+    if (self->char_type == 0) fn_800574e4(StatsOf(self), 5);
+    else if (a->char_type == 0) fn_800574e4(StatsOf(a), 2);
     if (FB(self->flags5d0)->b02 && (front || GuardsAllRound(self))) {
-        if (self->char_type == 0) Shield_feedback(self);
-        else if (a->char_type == 0) Shield_feedback(a);
+        if (self->char_type == 0) fn_800404ac(self);
+        else if (a->char_type == 0) fn_800404ac(a);
         FB(self->flags235)->b04 = 1;
         return;
     }
     if (FB(self->flags23a)->b02) {
-        character_apply_damage_check_death(self, 0, a);
+        fn_8004adf0(self, 0, a);
         return;
     }
     {
@@ -128,7 +128,7 @@ void Character_TakeHit2(Character *self, Character *a, unsigned short p3, int p4
     if (FB(self->flags5d0)->b40 && self->power && ((PowerState *)self->power)->byte1d) power = true;
     if (p3 && !power) {
         hard = true;
-        if (a->char_type == 0x10) character_apply_damage_notify(self, 0x1e, a, 0);
+        if (a->char_type == 0x10) fn_800468e0(self, 0x1e, a, 0);
     }
     float p[4];
     p[0] = 0.0f;
@@ -214,15 +214,15 @@ void Character_TakeHit2(Character *self, Character *a, unsigned short p3, int p4
         FB(a->flags239)->b08 = 1;
         EndActivity(self);
         fn_800210a4(&self->activity, a, 0xf, 0);
-        fn_8009fb18(&self->health, a);
+        CountX34__7TacticsFP9Character(&self->health, a);
         fn_800519ac(self, a);
     } else {
         fn_800a0288(&a->health);
         if (!hard) imp = ImpactFor(self, imp);
         bool killed = false;
         if (FB(self->flags233)->b40 && !FB(self->flags233)->b10) killed = true;
-        if (killed) imp = impact_kill_remap(imp);
-        impact_dispatch(self, imp, a, p, 0x23);
-        fn_80040824(self, a, 0);
+        if (killed) imp = fn_80052e80(imp);
+        fn_800525c0(self, imp, a, p, 0x23);
+        Character_notify_ai_of_hit(self, a, 0);
     }
 }

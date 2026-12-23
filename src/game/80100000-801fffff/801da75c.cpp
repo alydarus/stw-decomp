@@ -5,14 +5,14 @@
 #include "match/ctx.h"
 #include "match/G3/act.h"
 extern u32 D_803cc944[];
-extern "C" void fn_8001e704(void *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(void *, V4 *);
 struct Skel { char p0[0x620]; int x620; };    /* 801da984 keeps the cutscene track table there */
-struct D : Activity {
+struct Activity_80331608 : Activity {
     u32 slot; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
     virtual void d0();
-    void f();
+    void Stop();
 };
-void D::f() {
+void Activity_80331608::Stop() {
     if (slot != 0xffffffff) {
         D_803cc944[slot] = 0;
         slot = 0xffffffff;
@@ -36,7 +36,7 @@ void D::f() {
         v.x = owner->v.x; v.y = owner->v.y; v.z = owner->v.z; v.w = owner->v.w;
         v.y = owner->ground;
         v.y += 0.1f;
-        fn_8001e704(this, &v);
+        SetMoveGoal__8ActivityFRC4Vec4(this, &v);
     }
     if (x24 == 0) {
         owner->f234.b0 = 0;

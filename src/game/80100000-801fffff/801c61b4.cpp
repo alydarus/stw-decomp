@@ -18,7 +18,7 @@ static inline void loopN(Owner *o, int st, int k) {
 struct A1 : Activity { char p10[4]; float x14; A1(); };
 extern "C" void fn_8015e46c(Owner *, int, int);
 extern "C" int fn_801c61b4(A1 *a) {
-    if (frand(&gRnd) < 0.125f) {
+    if (Rng_float(&gRnd) < 0.125f) {
         fn_8015e46c(a->owner, 3, -1);
         loopN(a->owner, 0xf5, 2);
         return 1;

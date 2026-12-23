@@ -33,12 +33,12 @@ static const char *message[6] = {
     "true", "false", "%s multiply defined",
 };
 /* counted string (0x80007f3c, 0x80007d68, 0x80007ee0, 0x80007fb4) */
-struct String {
+struct UNI_STRING {
     struct Text *text;
-    String();
-    String(const char *s);
-    String(const String &s);
-    ~String();
+    UNI_STRING();
+    UNI_STRING(const char *s);
+    UNI_STRING(const UNI_STRING &s);
+    ~UNI_STRING();
 };
 template <class K> struct Hash {};
 template <class K> struct Equal {};
@@ -59,7 +59,7 @@ template <class K, class V, class H, class E> struct HashTable {
         for (u32 i = 0; i < size; i++) new (&entry[i].key) K(f);
     }
 };
-typedef HashTable<String, int, Hash<String>, Equal<String> > NameTable;
+typedef HashTable<UNI_STRING, int, Hash<UNI_STRING>, Equal<UNI_STRING> > NameTable;
 /* things handed out one after the other */
 struct Token { char p0[0x18]; };
 struct TokenPool {
@@ -72,11 +72,11 @@ struct TokenPool {
 };
 struct Script;
 extern "C" {
-u8 fn_800f1ac4(Script *, void *);
+u8 load__1XFPCc(Script *, void *);
 u8 FUN_801081d4(Script *);
 u8 FUN_8010a758(Script *);
 u8 FUN_8010e688(Script *);
-u8 fn_800f1970(Script *);
+u8 Init__1XFv(Script *);
 u8 fn_800f335c(Script *);
 }
 /* a menu script: a table of names for each kind of thing in it */
@@ -92,11 +92,11 @@ struct Script {
 };
 Script::Script(int a, void *file)
     : x0(0), x4(0), x8(a),
-      name0(31, String(), String(" ")), name1(7, String(), String(" ")), name2(7, String(), String(" ")),
-      name3(7, String(), String(" ")), name4(7, String(), String(" ")), name5(7, String(), String(" ")),
-      name6(7, String(), String(" ")), name7(31, String(), String(" ")), name8(1000, String(), String(" ")),
-      name9(127, String(), String(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
-    if (!fn_800f1ac4(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
-        !fn_800f1970(this) || !fn_800f335c(this))
+      name0(31, UNI_STRING(), UNI_STRING(" ")), name1(7, UNI_STRING(), UNI_STRING(" ")), name2(7, UNI_STRING(), UNI_STRING(" ")),
+      name3(7, UNI_STRING(), UNI_STRING(" ")), name4(7, UNI_STRING(), UNI_STRING(" ")), name5(7, UNI_STRING(), UNI_STRING(" ")),
+      name6(7, UNI_STRING(), UNI_STRING(" ")), name7(31, UNI_STRING(), UNI_STRING(" ")), name8(1000, UNI_STRING(), UNI_STRING(" ")),
+      name9(127, UNI_STRING(), UNI_STRING(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
+    if (!load__1XFPCc(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
+        !Init__1XFv(this) || !fn_800f335c(this))
         x0 = 0;
 }

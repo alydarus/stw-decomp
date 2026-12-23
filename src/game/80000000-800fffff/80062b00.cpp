@@ -8,10 +8,10 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
-struct St {
-    St();
-    ~St();
-    void close();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
+    void Close();
     int x0; char *lo; char *end; char *base; int x10; char *pos; int x18;
     virtual void v8();
     virtual u8 open(char *, int);
@@ -86,7 +86,7 @@ const char kModelFiles[5][12] = {"\\MODELS.FLP", "\\MODELS.MVR", "\\MODELS.INS",
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
 }
-static inline void rd(St *s, void *dst, u32 n) {
+static inline void rd(PackedFile *s, void *dst, u32 n) {
     if (s->pos + n >= s->end) {
         u32 k = s->end - s->pos;
         CopyBytes(dst, s->pos, k);
@@ -97,15 +97,15 @@ static inline void rd(St *s, void *dst, u32 n) {
         s->pos += n;
     }
 }
-static inline u8 vopen(St *s, char *n) { return s->open(n, 0); }
-static inline void vrefill(St *s) { s->refill(); }
+static inline u8 vopen(PackedFile *s, char *n) { return s->open(n, 0); }
+static inline void vrefill(PackedFile *s) { s->refill(); }
 static inline u32 Sw(u32 x) { return ((x & 0xff000000) >> 24) | ((x & 0xff0000) >> 8) | ((x & 0xff00) << 8) | ((x & 0xff) << 24); }
 static inline u32 roundup(u32 x) {
     u32 r = x % sda2_m7258;
     if (r == 0) return x;
     return x + (sda2_m7258 - r);
 }
-static inline u32 Read32(St *s) {
+static inline u32 Read32(PackedFile *s) {
     u32 v;
     rd(s, &v, 4);
     return v;
@@ -132,7 +132,7 @@ extern "C" void fn_80062b00(M *m) {
         strcpy(path, name);
         strcat(path, e1);
     }
-    St f1;
+    PackedFile f1;
     {
         Str s(path);
         ok = vopen(&f1, s.c_str());
@@ -149,7 +149,7 @@ extern "C" void fn_80062b00(M *m) {
         rd(&f1, mem, n);
     }
     for (u32 *w = (u32 *)p; w < (u32 *)(p + n); w++) *w = Sw(*w);
-    f1.close();
+    f1.Close();
     fn_80205df0(D_803d843c, &D_802ec9e0[0x2ad]);    /* "after loading MODELS.AAB" */
     {
         char e2[12] = "\\MODELS.MTL";
@@ -166,7 +166,7 @@ extern "C" void fn_80062b00(M *m) {
         strcpy(path, name);
         strcat(path, e3);
     }
-    St f2;
+    PackedFile f2;
     {
         Str s(path);
         ok = vopen(&f2, s.c_str());
@@ -181,7 +181,7 @@ extern "C" void fn_80062b00(M *m) {
         x = Read32(&f2);
         m->x8[i] = Sw(m->x8[i]);
     }
-    f2.close();
+    f2.Close();
     fn_80205df0(D_803d843c, &D_802ec9e0[0x31d]);    /* "after loading MODELS.STL" */
     idx_800a90cc(D_8038b774);
     fn_800614dc(m->x170);

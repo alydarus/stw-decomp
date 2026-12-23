@@ -9,10 +9,10 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-struct St {
-    St();
-    ~St();
-    void close();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
+    void Close();
     int x0; char *lo; char *end; char *base; int x10; char *pos; int x18;
     virtual void v8();
     virtual u8 open(char *, int);
@@ -54,7 +54,7 @@ void FlipbookPointerArray_Alloc(Obj ***, u32, char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
 }
-static inline void rd(St *s, void *dst, u32 n) {
+static inline void rd(PackedFile *s, void *dst, u32 n) {
     if (s->pos + n >= s->end) {
         u32 k = s->end - s->pos;
         CopyBytes(dst, s->pos, k);
@@ -65,7 +65,7 @@ static inline void rd(St *s, void *dst, u32 n) {
         s->pos += n;
     }
 }
-static inline void vrefill(St *s) { s->refill(); }
+static inline void vrefill(PackedFile *s) { s->refill(); }
 static inline u32 Sw(u32 x) { return ((x & 0xff000000) >> 24) | ((x & 0xff0000) >> 8) | ((x & 0xff00) << 8) | ((x & 0xff) << 24); }
 static inline char *ent(u32 i) { return D_80359ce0.x18 + i * 0xc; }
 static inline u32 roundup(u32 x) {
@@ -82,8 +82,8 @@ static inline char *align(char *x) {
     return x;
    
 }
-static inline u8 OpenFile(St *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
-static inline u32 Read32(St *s) {
+static inline u8 OpenFile(PackedFile *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
+static inline u32 Read32(PackedFile *s) {
     u32 v;
     rd(s, &v, 4);
     return v;
@@ -105,7 +105,7 @@ extern "C" void fn_800614dc(Set *t) {
     ext = D_802ec980;
     strcpy(full, path);
     strcat(full, (char *)&ext);
-    St st;
+    PackedFile st;
     ok = OpenFile(&st, full);
     if (!ok) return;
     size = Read32(&st);
@@ -115,7 +115,7 @@ extern "C" void fn_800614dc(Set *t) {
     mem = fn_80268b30(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0x61, 0x20);    /* "model_database.cpp" */
     p = (u32 *)align(mem);
     rd(&st, p, size);
-    st.close();
+    st.Close();
     p[0] = Sw(p[0]);
     p[1] = Sw(p[1]);
     n = p[1];

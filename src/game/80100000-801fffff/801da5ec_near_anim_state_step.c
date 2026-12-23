@@ -23,7 +23,7 @@ void fn_801da584(void);
 void fn_801aeeac(void);
 void fn_8015ea40(void);
 void fn_801da984(Actbc *);
-void fn_801da75c(Actbc *);
+void Stop__17Activity_80331608Fv(Actbc *);
 void fn_801aed28(s32, u8 *, s32, void (*)(void), Actbc *, s32, s32);
 void fn_801da5ec(Actbc *p) {
     AIChar *q;
@@ -60,6 +60,6 @@ void fn_801da5ec(Actbc *p) {
             p->x14 = 0;
         }
     } else {
-        fn_801da75c(p);
+        Stop__17Activity_80331608Fv(p);
     }
 }

@@ -5,11 +5,11 @@ struct PlayerProgress { uchar pad0[0x60]; float weapon_scale[6][3]; /* +0x60 */ 
 struct PowerState { uchar pad[0x1c]; uchar rage_mode; };
 struct SkeletonB { uchar pad[0x61c]; void *battle_table; };
 struct CombatManagerB { uchar pad[0x138]; int battle_mode_b; };
-int battle_damage_table_damage(void *table, int id);   // 8000f6xx
-int battle_damage_table_impact(void *table, int id);
-int battle_damage_table_deny(void *table, int id);
+extern "C" int battle_damage_table_damage(void *table, int id);   // 8000f6xx
+extern "C" int battle_damage_table_impact(void *table, int id);
+extern "C" int battle_damage_table_deny(void *table, int id);
 // 8004c1e0  Character::GetAttackDamage(impact_out, deny_remap_out, victim)
-unsigned Character_GetAttackDamage(Character *self, unsigned short *impact_out, unsigned char *deny_remap_out, Character *victim)
+extern "C" unsigned Character_GetAttackDamage(Character *self, unsigned short *impact_out, unsigned char *deny_remap_out, Character *victim)
 {
     int id = self->anim_id;
     unsigned h;

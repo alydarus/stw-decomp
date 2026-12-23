@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 void fn_8007b3ec(u8 *);
-void fn_800abb38(u8 *, u8 *, s32);
+void FUN_800abb38(u8 *, u8 *, s32);
 void fn_80153db0(AIActivity *p) {
     AIChar *q = p->owner;
     s32 base;
@@ -16,7 +16,7 @@ void fn_80153db0(AIActivity *p) {
     base = q->anim_frame;
     q->anim_frame_end = base + 5;
     q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
-    fn_800abb38(q->anim, q->anim, base);
+    FUN_800abb38(q->anim, q->anim, base);
     p->x0.b2 = 1;
     p->x0.b1 = 1;
 }

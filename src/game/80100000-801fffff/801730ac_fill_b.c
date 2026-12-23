@@ -12,6 +12,6 @@ typedef struct Table4c {
     s32 x5c;
     s32 x60;
 } Table4c;
-void fn_800668a0(Table4c *);
+void Entity_remove_from_update_list(Table4c *);
 static inline void fill(Table4c *p, u32 z) { u32 i = z; for (; i < p->x50; i++) p->x4c[i] = sda13_m7df6; }
-void fn_801730ac(Table4c *p) { int z = 0; p->x58 = z; p->x54 = z; p->x5c = z; p->x60 = z; fill(p, z); fn_800668a0(p); }
+void fn_801730ac(Table4c *p) { int z = 0; p->x58 = z; p->x54 = z; p->x5c = z; p->x60 = z; fill(p, z); Entity_remove_from_update_list(p); }

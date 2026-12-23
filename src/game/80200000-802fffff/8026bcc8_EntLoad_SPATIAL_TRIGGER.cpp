@@ -42,11 +42,12 @@ struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtua
 struct L2 : L1 { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; L2() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~L2(); };
 struct L3_803300b0 : L2 { int m44, m48, m4c, m50, m54, m58, m5c, m60; L3_803300b0() { m44 = 0; m4c = 0; m48 = 0; m50 = 0; m54 = 1; m58 = 0; m5c = 0; m60 = 0; } virtual ~L3_803300b0(); char padz[8]; };
 struct V { int a, b, c, d, e, f, g, h; V() { a = 0; c = 0; b = 0; d = 0; e = 1; f = 0; g = 0; h = 0; } };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801cfc58(void *, int, int);
-void fn_801cfc68(void *, V *, int);
+extern "C" void fn_801cfc58(void *, int, int);
+extern "C" void fn_801cfc68(void *, V *, int);
 struct Record {
     char p0[0x38];
     int x38;

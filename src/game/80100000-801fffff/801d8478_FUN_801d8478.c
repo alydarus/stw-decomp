@@ -30,10 +30,10 @@ typedef struct {
 } Ent_ACT_GUARD;
 
 extern char D_8035B330[];
-extern Ent_TARGET_ACQUIRE_AREA *fn_8006a218(void *manager, s32 id);
+extern Ent_TARGET_ACQUIRE_AREA *EntityManager_get_entity_mapped(void *manager, s32 id);
 
 void fn_801d8478(Ent_ACT_GUARD *order) {
-    order->area = fn_8006a218(D_8035B330, order->area_id);
+    order->area = EntityManager_get_entity_mapped(D_8035B330, order->area_id);
     if (order->wait_arg == 0xB) {
         order->wait_arg = order->area->formation_area->guard_wait_arg;
     }

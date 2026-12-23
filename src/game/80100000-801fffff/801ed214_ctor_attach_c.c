@@ -31,7 +31,7 @@ struct Activity {
 };
 
 extern char D_80331854[];
-void fn_80022bbc(struct Activity *, int);
+void __dt__8ActivityFv(struct Activity *, int);
 
 struct Activity *fn_801ed214(struct Activity *activity) {
     if (activity) {
@@ -43,7 +43,7 @@ struct Activity *fn_801ed214(struct Activity *activity) {
         activity->owner->flags239.b5 = 0;
         activity->owner->flags239.b0 = activity->savedFlag239;
         activity->owner->mode = activity->savedMode;
-        fn_80022bbc(activity, 0);
+        __dt__8ActivityFv(activity, 0);
     }
     return activity;
 }

@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 typedef unsigned int u32;
 
-extern "C" void fn_800a94a8(void *, void *);
+extern "C" void Handle__8ItemListFPC7Message(void *, void *);
 
 extern "C" void fn_800d19f8(void *);
 
@@ -31,7 +31,7 @@ void W::f() {
 
         int i;
 
-        for (i = 0; (u8)i < x1c58; i++) fn_800a94a8(D_8038b774, x1c54 + ((i << 3) & 0x7f8));
+        for (i = 0; (u8)i < x1c58; i++) Handle__8ItemListFPC7Message(D_8038b774, x1c54 + ((i << 3) & 0x7f8));
 
     }
 

@@ -6,7 +6,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long size_t;
-void *operator new(size_t, void *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
+inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char sda_m7e90;
 inline void *operator new(size_t s) { return operator new(s, &sda_m7e90, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* shared header string tables and the texts of the earlier functions of this file; the linker kept only the strings,
@@ -38,7 +39,7 @@ struct M { void **a; int n; M() { a = 0; n = 0; } ~M(); };
 extern "C" void fn_800d88e0(M *, int, const char *);
 struct S16 { char p[0xc]; int xc; };
 struct SP { S16 *a; u16 x4; u16 n6; };
-extern "C" void fn(char *, SP *, int);
+extern "C" void fn_800a93c0(char *, SP *, int);
 struct W { void *vp; char p4[0x10]; void *x14; u32 x18; };
 struct Mn { void *vp; void *x4; int x8; };
 struct Menu { char p[0x2c]; Menu(void *parent, void **a, u8 n); };
@@ -84,14 +85,14 @@ static inline void next(u32 &s, u32 &v) { if (++v == 0x10) { s = s + 1; v = 0; }
 static inline void createLists(O *o, int arg) {
     fn_80078854(&o->xf8, 3, "in game menu spritelists");
     for (u8 i = 0; i < o->xfc; i++) {
-        fn(D_8038b774, &o->xf8[i], arg);
+        fn_800a93c0(D_8038b774, &o->xf8[i], arg);
         for (u8 k = 0; k < 16; k++) {
             SP &p = o->xf8[i];
             (p.a + p.n6)[k].xc = -1;
         }
     }
 }
-extern "C" O *fn_800d6060(O *o, int arg) {
+extern "C" O *__ct__10InGameMenuFP4Page(O *o, int arg) {
     u8 i;
     u32 s;
     u32 v;

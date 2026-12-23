@@ -13,7 +13,7 @@ typedef unsigned short u16;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Hit;
 struct Place;
-struct Soldier;
+struct Character;
 struct Activity;
 struct Anim;
 struct Stats;
@@ -23,7 +23,7 @@ void FUN_800abb38(Anim *, Anim *);
 void fn_800a0b60(Stats **);
 void fn_80023b1c(Activity *);
 void fn_80023b50(Activity *);
-void fn_8002a10c(void *, Soldier *);
+void fn_8002a10c(void *, Character *);
 }
 static inline float FrameTime(int n) { return 0.05f * (float)n; }
 /* animation player inside the character */
@@ -55,7 +55,7 @@ struct Anim {
         FUN_800abb38(this, this);
     }
 };
-struct Soldier {
+struct Character {
     char p0[0xc4];
     int team;
     char pc8[0xe0 - 0xc8];
@@ -76,24 +76,24 @@ struct Activity {
     u16 p0b : 3;
     u16 phase : 4;
     u16 p0c : 6;
-    Soldier *owner;
+    Character *owner;
     int id;
     virtual ~Activity();
 };
 /* constructor 80025c0c */
 struct Reaction : Activity {
     char p10[8];
-    Soldier *target;
+    Character *target;
     char p1c[0x70 - 0x1c];
-    Reaction(Soldier *o, int id, Hit *hit, const Place *place);
+    Reaction(Character *o, int id, Hit *hit, const Place *place);
 };
 struct Reaction2b : Reaction {
     float x70;
     virtual ~Reaction2b();
     int Pick(int motion, u8 *turned);
-    Reaction2b(Soldier *o, Hit *hit, const Place *place, int motion, int, int);
+    Reaction2b(Character *o, Hit *hit, const Place *place, int motion, int, int);
 };
-Reaction2b::Reaction2b(Soldier *o, Hit *hit, const Place *place, int motion, int, int) : Reaction(o, 0x2b, hit, place) {
+Reaction2b::Reaction2b(Character *o, Hit *hit, const Place *place, int motion, int, int) : Reaction(o, 0x2b, hit, place) {
     o->state30c.b1 = 1;
     u8 turned = 0;
     o->flags235.b5 = 0;

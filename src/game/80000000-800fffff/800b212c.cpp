@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 /* activity 0x49: the actor falls */
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Actor {
+struct Character {
     char p0[0x234];
     Bits f234, f235, f236;
     char p237[0x30c - 0x237];
@@ -15,18 +15,18 @@ struct Actor {
 };
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Actor *actor;
+    Character *actor;
     int id;
     virtual void Update();
-    Activity(Actor *a, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), id(i) {}
+    Activity(Character *a, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), id(i) {}
 };
 struct Fall : Activity {
-    Fall(Actor *a);
+    Fall(Character *a);
     virtual void Update();
 };
-extern "C" void fn_80046410(Actor *);
+extern "C" void fn_80046410(Character *);
 extern "C" void fn_800b2230(Fall *);      /* picks the fall animation */
-Fall::Fall(Actor *a) : Activity(a, 0x49) {
+Fall::Fall(Character *a) : Activity(a, 0x49) {
     a->f30c.b6 = 1;
     f1 = 0;
     f2 = 0;

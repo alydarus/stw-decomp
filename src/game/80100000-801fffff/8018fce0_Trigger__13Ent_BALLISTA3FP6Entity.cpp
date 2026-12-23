@@ -36,8 +36,8 @@ extern "C" void *sda_m7538;
 extern "C" void fn_8015a14c(int, V3 *, int);
 extern "C" void fn_80224024(char *, V3 *, float);
 extern "C" void fn_800714f0(void *, V3 *, int, V3 *, int, int, int, float);
-extern "C" void fn_800668a0(Ent_BALLISTA3 *);
-extern "C" void *fn_8006a218(D *, int);
+extern "C" void Entity_remove_from_update_list(Ent_BALLISTA3 *);
+extern "C" void *EntityManager_get_entity_mapped(D *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void fn_8018fe78(Ent_BALLISTA3 *);
 void Ent_BALLISTA3::Trigger(Entity *) {
@@ -50,8 +50,8 @@ void Ent_BALLISTA3::Trigger(Entity *) {
     t.z = 2.0f;
     fn_800714f0(sda_m7538, &pos, 0x64, &t, 1, 0, 0, 5.0f);
     hidden = 1;
-    fn_800668a0(this);
-    Entity_set_enabled(fn_8006a218(&D_8035b330, xe4), 1);
+    Entity_remove_from_update_list(this);
+    Entity_set_enabled(EntityManager_get_entity_mapped(&D_8035b330, xe4), 1);
     if (xe8) {
         E *e = &D_8038d280[0][x1b4];
         e->x54 = 0;

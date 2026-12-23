@@ -69,7 +69,7 @@ struct Block {
 extern "C" {
 extern Clock D_80360434;
 void fn_8012ef50(Block *b, f32 least);
-void fn_8012dc28(Block *b);
+void Stop__5BlockFv(Block *b);
 void fn_8012f01c(Block *b, Character *foe);
 }
 
@@ -103,7 +103,7 @@ extern "C" void fn_8012e348(Block *b, Character *foe)
     if (b->x4c < 1.0f) {
         b->x4c += 1.0f;
     }
-    fn_8012dc28(b);
+    Stop__5BlockFv(b);
     if (b->owner->health.stats->flags_79.b04 && !b->owner->x235.b08) {
         fn_8012f01c(b, foe);
     }

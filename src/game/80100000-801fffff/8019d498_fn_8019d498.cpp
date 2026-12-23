@@ -8,6 +8,8 @@
  * bytes from fn_80268b30. fn_80199f24 reads +4 and +8 of x10 and hands +0xc to fn_8019a618, which reads 0x10 bytes. */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 struct E8019f194 {
     ~E8019f194();

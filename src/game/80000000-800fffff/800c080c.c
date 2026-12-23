@@ -97,7 +97,7 @@ extern ScreenAnchors D_8038d1b4;
 extern Camera D_803849c8;
 extern double cos(double);
 extern double sin(double);
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 static inline void scale(V4 *v, float k) { v->x *= k; v->y *= k; v->z *= k; }
 void fn_800c080c(WarningArrows *o)
 {
@@ -136,7 +136,7 @@ void fn_800c080c(WarningArrows *o)
       e->y = Y;
       e->z = 0.0f;
       SpriteVertexAt(t, j)->size = (o->width << 16) | o->height;
-      inv = fn_802d1ea0(rx, ry);
+      inv = atan2(rx, ry);
       angle(t, j)->a = (128.0f * inv) / 3.1415927f;
       setColor(SpriteColourAt(t, j), 0x80, 0, 0, o->alpha[i]);
       o->alpha[i]--;

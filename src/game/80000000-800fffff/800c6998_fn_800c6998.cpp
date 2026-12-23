@@ -51,7 +51,7 @@ struct Slot {
 };
 static inline bool owns(const Slot *s, int i, Unit *u) { return s[i].owner.is(u); }
 extern "C" char D_80359ce0[];
-extern "C" Anim *fn_80062af0(char *block, int id);
+extern "C" Anim *Table_get_word(char *block, int id);
 extern "C" void fn_800c6998(Slot *s, Unit *who)
 {
     int i;
@@ -60,8 +60,8 @@ extern "C" void fn_800c6998(Slot *s, Unit *who)
         Slot *sl = &s[i];
         sl->bits.f1 = 1;
         if (!sl->bits.f0) {
-            if (sl->ctl->at0bc()) sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x19);
-            else sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x1a);
+            if (sl->ctl->at0bc()) sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x19);
+            else sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x1a);
         }
         return;
     }
@@ -80,10 +80,10 @@ extern "C" void fn_800c6998(Slot *s, Unit *who)
     k -= q * 16;
     Hd *h = s->blk(q);
     if (sl->ctl->at0bc()) {
-        sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x19);
+        sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x19);
         h->setc(k, 0, 0x80, 0, 0x80);
     } else {
-        sl->anim = *fn_80062af0(D_80359ce0 + 0x18, 0x1a);
+        sl->anim = *Table_get_word(D_80359ce0 + 0x18, 0x1a);
         h->setc(k, 0x80, 0, 0, 0x80);
     }
 }

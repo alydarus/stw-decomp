@@ -14,9 +14,9 @@ extern void fn_80210020(O *, float, float);
 extern void fn_8020fed8(O *, float);
 extern void Entity_set_enabled(void *, int);
 extern u8 fn_8020f668(void *, float);
-extern u8 fn_80194268(void *, int);
+extern u8 neg_minus_one(void *, int);
 extern void fn_80194014(void *, int *, int);
-extern float fn_80206100(void *);
+extern float Rng_float(void *);
 extern void fn_80197908(void *, V4 *, V3 *, M *, Fl *);
 
 int fn_8020fb50(O *o, float dt) {
@@ -65,7 +65,7 @@ int fn_8020fb50(O *o, float dt) {
         if (!fn_8020f668(o->x14, dt)) {
             o->x8 = 0.5f;
             o->x4 = 4;
-            if (fn_80194268(sda_m6a54, o->xc)) fn_80194014(sda_m6a54, &o->xc, 1);
+            if (neg_minus_one(sda_m6a54, o->xc)) fn_80194014(sda_m6a54, &o->xc, 1);
         }
         break;
     case 4:
@@ -85,7 +85,7 @@ int fn_8020fb50(O *o, float dt) {
             float a = m->x48;
             Fl fl;
             V3 sc;
-            o->x10 = (m->x4c - a) * fn_80206100(&sda_m6630) + a;
+            o->x10 = (m->x4c - a) * Rng_float(&sda_m6630) + a;
             fl.b[0] = 0;
             fl.b[1] = 0;
             fl.b[2] = 0;

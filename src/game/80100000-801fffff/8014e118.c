@@ -23,11 +23,11 @@ typedef struct B {
     char p57c[4]; int x580; char p584[0x5a0 - 0x584]; f32 x5a0;
 } B;
 typedef struct { char p[0x20]; X *x20; } A;
-extern double fn_802d1ea0(double, double);
-extern f32 fn_80012ad0(f32 *);
+extern double atan2(double, double);
+extern f32 fabsf_ptr(f32 *);
 extern void fn_8020468c(char *, int, char *);
 extern void fn_80020ddc(F *, f32 *);
-extern int fn_8004c0d0(Y *, X *, int);
+extern int ScaleDamageForDifficulty(Y *, X *, int);
 extern void fn_800468e0(void *, int, X *, int);
 extern void *sda_m7708;
 extern char D_803af484[];
@@ -74,11 +74,11 @@ void fn_8014e118(A *a, B *b, u8 ev) {
         if (y->char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) continue;
         if (y->char_type == CT_HYDRA_MOTHERHEAD_DECAPITATED_HEAD) continue;
         if (y->x254 == 0x3e) continue;
-        a1 = fn_802d1ea0(y->x58 - b->x14, y->x60 - b->x1c);
+        a1 = atan2(y->x58 - b->x14, y->x60 - b->x1c);
         a0 = a->x20->yaw;
-        t = fn_80012ad0(&a0);
-        a2 = fn_80012ad0(&a1) - t;
-        if (fn_80012ad0(&a2) < 0.7853982f) {
+        t = fabsf_ptr(&a0);
+        a2 = fabsf_ptr(&a1) - t;
+        if (fabsf_ptr(&a2) < 0.7853982f) {
         fn_8020468c(D_803af484, 0x6d, a->x20->x14);
         {
             F *f = &y->x24c;
@@ -88,7 +88,7 @@ void fn_8014e118(A *a, B *b, u8 ev) {
             fn_80020ddc(f, &b->x14);
         }
         x2 = a->x20;
-        fn_800468e0(sda_m7708, fn_8004c0d0(y, x2, 0x14), x2, 0);
+        fn_800468e0(sda_m7708, ScaleDamageForDifficulty(y, x2, 0x14), x2, 0);
         }
         } else return;
     }

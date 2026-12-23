@@ -36,7 +36,7 @@ typedef struct O {
     Link sound_link;
 } O;
 extern int sda_m6630;
-int fn_80206120(int *state, int maximum);
+int Rng_int(int *state, int maximum);
 u8 fn_80264810(Node *n);
 void fn_8018109c(Link *l);
 static inline u8 is_linked(O *o)
@@ -58,7 +58,7 @@ void FUN_80031c20(O *o)
     int prev = o->state;
     o->prev_state = prev;
     o->state = 3;
-    o->timer = 1.0f + (f32)fn_80206120(&sda_m6630, 3);
+    o->timer = 1.0f + (f32)Rng_int(&sda_m6630, 3);
     if (o->sound_link.x4) {
         if (is_linked(o)) {
             fn_8018109c(&o->sound_link);

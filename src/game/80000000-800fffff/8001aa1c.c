@@ -7,7 +7,7 @@ typedef struct { char p[0x10]; float target_angular_velocity; } R;
 typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x2e4 - 0x54]; float steer_x, steer_y, steer_z; char p2f0[0x2fc - 0x2f0]; float steer_yaw; float steer_turn; char p304[0x310 - 0x304]; R *stats; } E;
 typedef struct { int x0; E *x4; } O;
 extern float D_80360434[];
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern void fn_80043b9c(E *, float, float);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline int rndi(float q) {
@@ -30,7 +30,7 @@ void fn_8001aa1c(O *o) {
     pv->y = pt->y;
     pv->z = pt->z;
     pv->w = pt->w;
-    e->steer_yaw = fn_802d1ea0(pv->x, pv->z);
+    e->steer_yaw = atan2(pv->x, pv->z);
     d = wrap(e->steer_yaw - e->yaw, 6.2831855f);
     e->steer_turn = d;
     fn_80043b9c(o->x4, d, r);

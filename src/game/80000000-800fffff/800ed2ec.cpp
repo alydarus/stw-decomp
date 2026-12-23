@@ -21,7 +21,7 @@ struct A {
 };
 extern "C" int fn_801d7e64(A *);
 extern "C" int fn_801d7e2c(A *);
-extern "C" void fn_80066f40(void *, u16, void *);
+extern "C" void EntityManager_trigger(void *, u16, void *);
 extern "C" char D_8035b330[];
 extern "C" int fn_800ed2ec(void *, void *, A *, A *);
 int fn_800ed2ec(void *x, void *y, A *a, A *b) {
@@ -34,7 +34,7 @@ int fn_800ed2ec(void *x, void *y, A *a, A *b) {
         if (a->v98()->x4 > c->v98()->x4 && b->v98()->x4 < c->v98()->x4) ok = fn_801d7e64(c) != -1;
         else if (a->v98()->x4 < c->v98()->x4 && b->v98()->x4 > c->v98()->x4) ok = fn_801d7e2c(c) != -1;
         if (ok) {
-            fn_80066f40(D_8035b330, a->vF4()->x6, y);
+            EntityManager_trigger(D_8035b330, a->vF4()->x6, y);
             return 1;
         }
     }

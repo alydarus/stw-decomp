@@ -10,13 +10,13 @@ typedef struct O { char p[0x2c]; R *x2c; char p30[0x4c - 0x30]; float x4c; float
 typedef struct { float dt; char p[0xc]; } DT;
 extern DT D_80360434;
 extern char sda_m6630;
-extern float fn_80206100(void *);
-extern void fn_8012dc28(O *);
+extern float Rng_float(void *);
+extern void Stop__5BlockFv(O *);
 static inline s8 lvl(R *r) {
     if (r->x34c == 5) return 5;
     return r->stats->block_skill;
 }
-void fn(O *o) {
+void fn_8012f274(O *o) {
     if (o->x6c == 2 && o->f74.a && !o->x2c->f30c.d && !o->x2c->f30c.b) {
         o->f74.d = 0;
         o->x60 = -1.0f;
@@ -33,11 +33,11 @@ void fn(O *o) {
         o->x64 = -1.0f;
         if (lvl(o->x2c) >= 0x50) {
             float t = D_80360434.dt;
-            o->x50 = 0.15f + (0.25f * fn_80206100(&sda_m6630) + t);
+            o->x50 = 0.15f + (0.25f * Rng_float(&sda_m6630) + t);
         } else {
             float t = D_80360434.dt;
-            o->x50 = 0.5f + (0.5f * fn_80206100(&sda_m6630) + t);
+            o->x50 = 0.5f + (0.5f * Rng_float(&sda_m6630) + t);
         }
-        fn_8012dc28(o);
+        Stop__5BlockFv(o);
     }
 }

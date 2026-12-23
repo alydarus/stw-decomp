@@ -71,10 +71,10 @@ void fn_80025130(Attack *);
 void fn_80025f8c(Attack *);
 void fn_80025504(Attack *);
 void fn_8002312c(Attack *);
-void fn_80023ccc(Attack *);
+void f__10A_80023cccFv(Attack *);
 void fn_80025044(Attack *);
 void fn_800251a0(Attack *);
-u8 fn_80026250(Attack *, u8);
+u8 Test__4BlowFUc(Attack *, u8);
 void fn_80025334(Attack *);
 void fn_800a03f4(Stats **);
 }
@@ -99,11 +99,11 @@ extern "C" void fn_80024c2c(Attack *a)
             Owner *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
                 if (a->x3b > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
-                    fn_80023ccc(a);
+                    f__10A_80023cccFv(a);
                     return;
                 }
                 if (!o->isBusy() && tooFar(a->tgt, a->owner->stats->reach)) {
-                    fn_80023ccc(a);
+                    f__10A_80023cccFv(a);
                     return;
                 }
             }
@@ -119,7 +119,7 @@ extern "C" void fn_80024c2c(Attack *a)
     case 3:
         if (w->kind == 1) {
             if (a->f3a.b0 && a->fl.h6 == 3) fn_8002312c(a);
-            a->f70.b0 |= fn_80026250(a, a->x78);
+            a->f70.b0 |= Test__4BlowFUc(a, a->x78);
             if (a->owner->t1 >= w->hitEnd) {
                 a->fl.h6 = 4;
                 if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->attack_state = 0;
@@ -136,7 +136,7 @@ extern "C" void fn_80024c2c(Attack *a)
                 fn_800a03f4(&a->owner->stats);
                 a->owner->attack_state = 0;
             }
-            a->f70.b0 |= fn_80026250(a, a->x78);
+            a->f70.b0 |= Test__4BlowFUc(a, a->x78);
         }
         break;
     case 8:

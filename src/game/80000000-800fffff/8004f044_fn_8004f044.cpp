@@ -63,18 +63,18 @@ extern Tuning D_803c2e54;
 extern char D_803c8678[];
 extern f32 sda_m7704;
 
-extern "C" int fn_801ee234(void *);
+extern "C" int Rage_is_active(void *);
 extern "C" int fn_800468e0(Fighter *, int, Target *, int);
 extern "C" void fn_800525c0(Fighter *, u16, Fighter *, V3 *, int);
-extern "C" void fn_80040824(Fighter *, Target *, int);
-extern "C" void fn_801bda40(void *, Fighter *, f32, s16, Target *);
+extern "C" void Character_notify_ai_of_hit(Fighter *, Target *, int);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, Fighter *, f32, s16, Target *);
 
 extern "C" void fn_8004f044(Fighter *f, Target *t)
 {
     u8 r;
     if (f->stunned || f->busy() || f->scripted)
         return;
-    if (f->power && (u8)fn_801ee234(f->power))
+    if (f->power && (u8)Rage_is_active(f->power))
         return;
     if (!f->frozen && !f->rig->locked) {
         int n;
@@ -103,7 +103,7 @@ extern "C" void fn_8004f044(Fighter *f, Target *t)
                     fn_800525c0(f, 8, 0, &z, 0x23);
             }
         }
-        fn_80040824(f, t, 0);
+        Character_notify_ai_of_hit(f, t, 0);
     }
-    fn_801bda40(D_803c8678, f, 5.0f, 10, t);
+    Light__5BurnsFP9Charactersfi(D_803c8678, f, 5.0f, 10, t);
 }

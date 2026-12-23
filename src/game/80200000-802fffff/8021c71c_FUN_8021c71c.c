@@ -7,11 +7,11 @@ typedef struct S8021c71c {
     s8 x20;
 } S8021c71c;
 extern s32 sda13_m6a54;
-u8 fn_80194268(s32, s32);
+u8 neg_minus_one(s32, s32);
 M2C_UNK fn_801942e4(s32, s32, s32);
 
 void fn_8021c71c(S8021c71c *arg0, s32 arg1) {
-    if (fn_80194268(sda13_m6a54, arg0->x14) != 0) {
+    if (neg_minus_one(sda13_m6a54, arg0->x14) != 0) {
         fn_801942e4(sda13_m6a54, arg0->x14, arg1);
     }
     arg0->x20 = 0;

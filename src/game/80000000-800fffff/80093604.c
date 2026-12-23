@@ -14,8 +14,8 @@ extern void idx_8020c7f8(SkinMesh *);
 extern void fn_8020c844(SkinMesh *, char *, int);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void fn_8008ed04(void *, int, char *);
-extern P2 *fn_80062af0(void *, int);
+extern void __ct__8FileNameFiPCc(void *, int, char *);
+extern P2 *Table_get_word(void *, int);
 /* the unit's string pool, in DOL order from 0x802f4320 (the header tables, the operator names, then the texture names used by the constructors in this file) */
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -105,7 +105,7 @@ BeowulfKind *fn_80093604(BeowulfKind *o) {
     o->item.colour.g = 0xff;
     o->item.colour.b = 0xff;
     o->item.colour.a = 0xff;
-    fn_8008ed04(tmp.w, 0, D_80318280);
+    __ct__8FileNameFiPCc(tmp.w, 0, D_80318280);
     choice = D_802f40e0;
     strcpy(choice.path, D_80318280);
     strcat(choice.path, "axe\\variation_1\\");
@@ -140,7 +140,7 @@ BeowulfKind *fn_80093604(BeowulfKind *o) {
         fn_8020c844(&o->axe.shadow, sbuf, 0);
     }
     {
-        P2 *r = fn_80062af0(D_80359ce0 + 0x18, 0x27);
+        P2 *r = Table_get_word(D_80359ce0 + 0x18, 0x27);
         o->item.value = r->a;
         o->item.list = r->b;
     }

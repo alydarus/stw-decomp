@@ -53,7 +53,7 @@ extern u32 D_804792c0;
 extern void *D_8047922c;
 extern EntityManager D_8035b330;
 void fn_80205a88(O802052c0 *, I_802052c0 *);
-void nq_two_cond(void *);
+void fn_801929c0(void *);
 void EntityManager_trigger(EntityManager *, int, int);
 }
 
@@ -91,7 +91,7 @@ extern "C" void fn_802052c0(O802052c0 *o) {
         k.x2c = o->x38.x2c + rndi(t * ((f32)o->x6c.x2c - (f32)o->x38.x2c));
         k.x30 = lerp(o->x38.x30, o->x6c.x30, t);
         fn_80205a88(o, &k);
-        if (k.x2c != o->x38.x2c && D_804792c0 != 0) nq_two_cond(D_8047922c);
+        if (k.x2c != o->x38.x2c && D_804792c0 != 0) fn_801929c0(D_8047922c);
         o->xa8++;
         if (o->xa8 > n) {
             o->x38 = o->x6c;

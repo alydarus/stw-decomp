@@ -4,16 +4,16 @@
 /* counts +0x2c down each time the entity fires; at zero it fires on (800666ac) and either stops (mode +0x28 = 1,
  * 800668a0) or restarts (801766c4) */
 typedef struct EntCount { EntBase base; u8 x14[0x28 - 0x14]; s32 x28; s32 x2c; } EntCount;
-void fn_800666ac(EntCount *);
-void fn_800668a0(EntCount *);
+void Entity_trigger_self(EntCount *);
+void Entity_remove_from_update_list(EntCount *);
 u8 FUN_800669d8(EntCount *);
 void FUN_801766c4(EntCount *);
 void fn_801765f0(EntCount *e) {
     s32 n;
     if ((FUN_800669d8(e) != 0) && (n = e->x2c - 1, e->x2c = n, ((n == 0) != 0))) {
-        fn_800666ac(e);
+        Entity_trigger_self(e);
         if (e->x28 == 1) {
-            fn_800668a0(e);
+            Entity_remove_from_update_list(e);
             return;
         }
         FUN_801766c4(e);

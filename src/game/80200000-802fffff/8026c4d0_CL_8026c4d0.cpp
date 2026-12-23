@@ -33,22 +33,23 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_8028d6f8 { char pad[28]; T_8028d6f8(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+struct C_80340148 { char pad[28]; C_80340148(); };
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
-int fn_8007675c(char *, int, int);
-void fn_8028d7f4(T_8028d6f8 *, int, int);
+extern "C" int fn_8007675c(char *, int, int);
+extern "C" void fn_8028d7f4(C_80340148 *, int, int);
 typedef struct S8026c4d0 {
     char p0[0x3c];
     int  x3c;
     char p40[0x4];
     int  x44;
 } S8026c4d0;
-extern "C" T_8028d6f8 *fn_8026c4d0(char *self, S8026c4d0 **argp) {
+extern "C" C_80340148 *fn_8026c4d0(char *self, S8026c4d0 **argp) {
     S8026c4d0 *s = *argp;
-    T_8028d6f8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8028d6f8;
+    C_80340148 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_80340148;
     int a = EntityManager_find_text_database(self, s->x3c);
     int off = *(int *)(self + 0x3c) + s->x44;
     fn_8028d7f4(o, fn_8007675c(D_80361bf8, off, a), off);

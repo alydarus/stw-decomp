@@ -51,7 +51,7 @@ struct O {
 };
 static inline void SetC(O *o, int r, int g, int b, int al) { o->x48 = r; o->x49 = g; o->x4a = b; o->x4b = al; }
 extern "C" f32 sda_m7f28;
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" void FUN_8020bba0(void *, int);
 extern "C" void fn_8020bd9c(void *, V4 *);
 extern "C" void fn_8020bebc(void *, V4 *);
@@ -63,7 +63,7 @@ extern "C" void fn_8006521c(O *o, const A *a) {
     V4 d(a->p1.x - a->p0.x, a->p1.y - a->p0.y, a->p1.z - a->p0.z, w);
     d *= 1.0f / My_sqrtf(d.Dot3());
     o->x4 = V4(d.x * sda_m7f28, d.y * sda_m7f28, d.z * sda_m7f28, w);
-    o->x14 = fn_802d1ea0(o->x4.x, o->x4.z);
+    o->x14 = atan2(o->x4.x, o->x4.z);
     o->x18 = V4(a->x20, a->x21, a->x22, 0.0f);
     SetC(o, a->x26, a->x27, a->x28, a->x29);
     FUN_8020bba0(o->x0, 0);

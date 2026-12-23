@@ -28,9 +28,9 @@ struct T {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V3 *pos();
 };
 struct O { char p0[4]; A *owner; char p8[0x10 - 8]; T *target; };
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" void fn_800495f0(A *, int);
-extern "C" double fn_80012ad0(f32 *);
+extern "C" double fabsf_ptr(f32 *);
 extern float D_80360434[];
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
@@ -50,14 +50,14 @@ extern "C" void fn_801c4140(O *o) {
         a = o->owner;
         p = t->pos();
     }
-    ang = (float)fn_802d1ea0(p->x - a->pos_x, p->z - a->pos_z) - 1.57f;
+    ang = (float)atan2(p->x - a->pos_x, p->z - a->pos_z) - 1.57f;
     w = o->owner->yaw;
     {
         f32 t = ang - w;
         d = WRAP(t);
     }
     m = o->owner->stats->target_angular_velocity * D_80360434[1];
-    if (fn_80012ad0(&d) > m) {
+    if (fabsf_ptr(&d) > m) {
         if (d > m) r = w + m;
         else r = w - m;
     } else {

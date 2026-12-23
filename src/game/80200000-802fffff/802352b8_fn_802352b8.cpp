@@ -25,7 +25,7 @@ struct G;
 
 extern "C" {
 extern G D_8035a138;
-u16 FUN_80065864(G *g, V *v, f32 w);
+u16 fn_80065864(G *g, V *v, f32 w);
 
 }
 
@@ -38,7 +38,7 @@ extern "C" void fn_802352b8(O *o)
         o->x34[i] = -1;
         if (o->x20[i].x8 > 0.1f) {
             u16 *dst = &o->x3c[j++];
-            *dst = FUN_80065864(&D_8035a138, &o->x24[i], o->x20[i].x8);
+            *dst = fn_80065864(&D_8035a138, &o->x24[i], o->x20[i].x8);
         }
     }
 }

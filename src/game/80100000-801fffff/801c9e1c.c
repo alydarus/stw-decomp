@@ -17,8 +17,8 @@ extern DT D_80360434;
 extern char D_803af484[];
 extern char *sda_m69c0;
 extern float sda2_m4e10;
-extern double fn_802d1ea0(double, double);
-float fn_80012ad0(float *);
+extern double atan2(double, double);
+float fabsf_ptr(float *);
 u8 FUN_801ca6f4(P *, float, Tg *, void *, float);
 void fn_801cad60(O *);
 u8 FUN_801cb2bc(O *);
@@ -38,7 +38,7 @@ static inline float wrap(float a) {
     int n = rnd(a / 6.2831855f);
     { float k = gk(); return a - k * n; }
 }
-static inline float ang(Tg *g, P *p) { return fn_802d1ea0(g->pos_x - p->pos.x, g->pos_z - p->pos.z); }
+static inline float ang(Tg *g, P *p) { return atan2(g->pos_x - p->pos.x, g->pos_z - p->pos.z); }
 static inline void setang(P *p, float a) {
     if (p->yaw != a) p->yaw_changed = 1;
     p->yaw = a;
@@ -90,7 +90,7 @@ void fn_801c9e1c(O *o) {
             break;
         }
         o->x24 += D_80360434.x4;
-        if (o->x24 > 0.333f && fn_80012ad0(&t) < 0.7853982f && FUN_801ca6f4(o->owner, 0.925f, o->target, o->x28, tgt)) {
+        if (o->x24 > 0.333f && fabsf_ptr(&t) < 0.7853982f && FUN_801ca6f4(o->owner, 0.925f, o->target, o->x28, tgt)) {
             if (o->x30.range == 0) {
                 void *s = fn_802049ac(D_803af484, 0x11);
                 if (s) fn_801806ac(&o->x30, s);
@@ -118,7 +118,7 @@ void fn_801c9e1c(O *o) {
             setang(o->owner, k);
         } else if (o->x24 > 0.5f) {
             delta = wrap(tgt - o->owner->yaw);
-            if (fn_80012ad0(&delta) > 0.7853982f) {
+            if (fabsf_ptr(&delta) > 0.7853982f) {
                 stop(o);
                 o->x24 = 0.0f;
                 o->x2c = 1;

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 void fn_8003af04(int, int);
-void fn_8003aee0(int a0, int a1) {
+void attacker_in_front_of(int a0, int a1) {
     fn_8003af04(a0, (a1 + 20));
 }

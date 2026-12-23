@@ -53,7 +53,7 @@ extern E24 D_8033dd94[];
 extern Gm *sda_m62a8;
 extern Mg *sda_m69c0;
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *);
+extern void FUN_800abb38(void *, void *);
 extern int fn_802638ac(void *, int, f32, Owner *);
 extern int fn_80259338(A *, int, f32);
 inline static void init0(A *s, Owner *o, int z, int one)
@@ -83,7 +83,7 @@ inline static void play(Owner *a, int s, f32 t, f32 r, u8 loop)
             a->anim_frame_err = d - a->anim_time_prev;
         }
     }
-    fn_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->xe0, a->xe0);
 }
 /* [FP-NEARFIN15] two indexed byte stores per pass: one 12-byte array indexed c and c + 6 through a short index (separate x20[c] / x26[c] members share s + c and store with displacements) */
 #define CLEAR(s) { signed char c; for (c = 0; c < 6; c++) { (s)->x20[(short)c] = 0; (s)->x20[(short)c + 6] = 0; } }

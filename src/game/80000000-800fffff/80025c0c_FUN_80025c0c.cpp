@@ -34,12 +34,12 @@ struct Reaction_80311bac : HitBase {
     virtual void v0();
 };
 /* vtable 80311b84 */
-struct Reaction_80311b84 : Reaction_80311bac {
+struct Reaction : Reaction_80311bac {
     u8 x6c;
-    Reaction_80311b84(Character *c, int id, Hit *hit, const Place *place);
+    Reaction(Character *c, int id, Hit *hit, const Place *place);
     virtual void v0();
 };
-Reaction_80311b84::Reaction_80311b84(Character *c, int id, Hit *hit, const Place *place)
+Reaction::Reaction(Character *c, int id, Hit *hit, const Place *place)
     : Reaction_80311bac(c, id, hit, place), x6c(0) {
     c->flags239.b3 = 0;
 }

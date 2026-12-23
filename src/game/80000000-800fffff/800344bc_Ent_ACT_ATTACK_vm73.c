@@ -25,12 +25,12 @@ extern G D_80358f58;
 extern char D_8035b330[];
 extern H *sda_m7708;
 extern char D_802dfbd0[];
-extern R *fn_8006a218(char *, int);
+extern R *EntityManager_get_entity_mapped(char *, int);
 extern void fn_8007bad8(char *, ...);
 extern void fn_8007bb7c(void);
 extern void fn_800e786c(C *, int, int, int);
 extern void fn_800e7890(C *, u32, int, int);
-extern void fn_800e7c18(C *, int, int);
+extern void f__10X_800e7c18Fii(C *, int, int);
 
 static inline E *alloc(Q *q) {
     s8 c = q->start;
@@ -64,7 +64,7 @@ void Ent_ACT_ATTACK_vm73(O *o) {
         o->target = D_80358f58.x8->x6;
     }
     if (!ch) return;
-    if (o->kind == 4) o->target_squad = fn_8006a218(D_8035b330, o->target)->x30;
+    if (o->kind == 4) o->target_squad = EntityManager_get_entity_mapped(D_8035b330, o->target)->x30;
     if (o->owner->char_type == 0xe || o->owner->char_type == 0xf || o->owner->char_type == 0x4e || o->owner->char_type == 0x37) {
         if (o->kind == 1 && !o->x24) {
             o->kind = 2;
@@ -112,7 +112,7 @@ void Ent_ACT_ATTACK_vm73(O *o) {
         p2->named_target_uid = o->target;
         p2->x80 = 0;
     }
-    fn_800e7c18(ch, o->battle_mode_a, o->battle_mode_b);
+    f__10X_800e7c18Fii(ch, o->battle_mode_a, o->battle_mode_b);
     if (o->kind == 3) {
         P *p3 = ch->navigator;
         p3->flags74.b1 = 0;

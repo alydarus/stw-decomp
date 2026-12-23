@@ -1,7 +1,7 @@
 /* fill_mem @ 8000543c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-void fn_8000543c(void *dst, int val, unsigned long n) {
+void fill_mem(void *dst, int val, unsigned long n) {
     unsigned long v = (unsigned char)val;
     unsigned long i;
     dst = ((unsigned char *)dst) - 1;

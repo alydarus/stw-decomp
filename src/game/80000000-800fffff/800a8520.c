@@ -54,7 +54,7 @@ extern u8 sda_m729d;
 extern int D_802f56fc[];
 extern M D_8038b718;
 extern char D_803c76ec[];
-extern float fn_80206100(R *);
+extern float Rng_float(R *);
 extern double cos(double);
 extern double sin(double);
 extern void fn_801b782c(void *, V4 *, E *, X *, int, int, int, float);
@@ -105,7 +105,7 @@ void fn_800a8520(O *o) {
                 r = sda_m8000 * My_sqrtf(dx * dx + dy * dy + dz * dz);
             }
             if (r > 10.0f) r = 10.0f;
-            add += 0.02500000037252903f * r + 0.05000000074505806f * (r * fn_80206100(&sda_m6630));
+            add += 0.02500000037252903f * r + 0.05000000074505806f * (r * Rng_float(&sda_m6630));
         } else {
             o->owner->shots_fired = 0;
         }

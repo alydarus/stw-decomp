@@ -34,10 +34,10 @@ extern "C" char D_8038f4f4[];
 extern "C" u8 fn_80264810(Q *);
 extern "C" void fn_8018072c(unsigned int *, float *);
 extern "C" void fn_800e309c(char *, char *);
-extern "C" void fn_8008ad54(char *, int);
+extern "C" void SetActive__4PathFb(char *, int);
 extern "C" u8 fn_8008cd7c(char *, V4 *, float);
 extern "C" void fn_801c90f8(S *);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
 }
@@ -78,7 +78,7 @@ extern "C" void fn_801c8d60(S *s) {
             fn_800e309c(D_8038f4f4, e->path);
             e->x4fb = 0;
             e->x4fa = 0;
-            fn_8008ad54(e->path, 0);
+            SetActive__4PathFb(e->path, 0);
             e->f4c6.a3 = 0;
             e->f4c6.a6 = 0;
             e->f4c6.a5 = 1;
@@ -118,7 +118,7 @@ extern "C" void fn_801c8d60(S *s) {
         }
     }
     {
-        float t = (float)fn_802d1ea0(dx, dz);
+        float t = (float)atan2(dx, dz);
         E *e = s->owner;
         float cur = e->yaw;
         float d = wrap(t - cur);

@@ -8,7 +8,8 @@
 /* Makes the object of a placement record: constructor 0x802287a0, which sets only the 0x14 byte base class, then its
    two fields. */
 extern "C" char D_8033e328[];
-void *operator new(unsigned long size, const char *pool, const char *file, int line, int align);    /* 0x80268b30 */
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -21,20 +22,20 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-class Object_802287a0 {
+class C_8033a548 {
 public:
     char p0[0x14];
     int x14, x18;
-    Object_802287a0();    /* 0x802287a0 */
+    C_8033a548();    /* 0x802287a0 */
     void setup(int a, int b) { x14 = a; x18 = b; }
 };
 struct Record {
     char p0[0x38];
     int x38, x3c;
 };
-extern "C" Object_802287a0 *fn_8026ebc4(void *, Record **record) {
+extern "C" C_8033a548 *fn_8026ebc4(void *, Record **record) {
     Record *r = *record;
-    Object_802287a0 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_802287a0;
+    C_8033a548 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033a548;
     o->setup(r->x38, r->x3c);
     return o;
 }

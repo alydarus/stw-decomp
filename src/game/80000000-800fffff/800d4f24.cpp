@@ -41,7 +41,7 @@ static inline void body(O *o, int a, u8 z) {
     o->x10 = D_8038d1b4.x1c - D_8038d1b4.x20;
     o->x14 = D_8038d1b4.x1a - D_8038d1b4.x16;
 }
-extern "C" O *fn_800d4f24(O *o, int a) {
+extern "C" O *__ct__5Menu2FPv(O *o, int a) {
     body(o, a, 0);
     return o;
 }

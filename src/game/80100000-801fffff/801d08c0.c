@@ -28,4 +28,4 @@ static inline void body(PursueArea *area, Character *c, int enter, int zero) {
         }
     }
 }
-void fn(PursueArea *area, Character *c, int enter) { body(area, c, enter, 0); }
+void fn_801d08c0(PursueArea *area, Character *c, int enter) { body(area, c, enter, 0); }

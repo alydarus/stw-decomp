@@ -55,7 +55,7 @@ struct Brain {
 extern "C" int sda_m6630;
 extern "C" u8 fn_8008a36c(void *, V4 *, V4 *, short, int, f32);
 extern "C" void fn_8001ef08(void *, void *, u8, f32);
-extern "C" f32 fn_80206100(int *);
+extern "C" f32 Rng_float(int *);
 extern "C" u8 fn_80139ef0(Brain *a, u8 flag, f32 lim);
 u8 fn_80139ef0(Brain *a, u8 flag, f32 lim)
 {
@@ -72,6 +72,6 @@ u8 fn_80139ef0(Brain *a, u8 flag, f32 lim)
         if (fn_8008a36c(a->owner->mover, &prev, &cur, -2, 1, a->owner->radius)) return 0;
     }
     fn_8001ef08(a->owner->activity, a->target, flag, lim);
-    a->delay = a->maxDelay * fn_80206100(&sda_m6630);
+    a->delay = a->maxDelay * Rng_float(&sda_m6630);
     return 1;
 }

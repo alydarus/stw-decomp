@@ -57,9 +57,9 @@ struct Walk {
         if (x0 != now && x0 != 0xd3) changed = 1;
         return changed;
     }
-    u8 fn_800edc18(V3 *pos, bool stop, int kind, int arg, f32 f);
+    u8 StepTo(V3 *pos, bool stop, int kind, int arg, f32 f);
 };
-u8 Walk::fn_800edc18(V3 *pos, bool stop, int kind, int arg, f32 f)
+u8 Walk::StepTo(V3 *pos, bool stop, int kind, int arg, f32 f)
 {
     if (actor->airborne) return 0;
     if (Changed(actor->activity_id)) {

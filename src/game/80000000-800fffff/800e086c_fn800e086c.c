@@ -5,12 +5,12 @@
 typedef struct Asset { u32 value, list; } Asset;
 typedef struct Assets { char p0[0x18]; char list[8]; } Assets;
 extern Assets D_80359CE0;
-Asset *fn_80062af0(void *, s32 n);
+Asset *Table_get_word(void *, s32 n);
 typedef struct Model { Asset asset; char p8[8]; u8 ready; char p11[0x54 - 0x11]; } Model;    /* 80080474 draws it */
 typedef struct Light { Model model[2]; char pa8[0x100 - 0xa8]; } Light;
 
 void fn_800e086c(Light *light) {
-    Asset *asset = fn_80062af0(D_80359CE0.list, 0x3b);
+    Asset *asset = Table_get_word(D_80359CE0.list, 0x3b);
     light->model[0].asset.value = asset->value;
     light->model[0].asset.list = asset->list;
     light->model[0].ready = 1;

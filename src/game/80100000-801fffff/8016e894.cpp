@@ -184,7 +184,7 @@ int fn_8016c5b4(void *, File *, u8, u8 *);
 int fn_800e8a78(NameTable *, char *);
 Character *fn_80170074(Character *, const Character *);
 void fn_8005adbc(int, int, u16, int, int);
-u16 fn_8005ad5c(int, int);
+u16 battle_damage_table_damage(int, int);
 int battle_damage_table_impact(int, int);
 int battle_damage_table_deny(int, int);
 void fn_8016e894(Character *c, short kind, File *file);
@@ -212,7 +212,7 @@ void fn_8016e894(Character *c, short kind, File *file) {
                 s8 i;
                 for (i = 0; i < AttackCount; i++) {
                     int attack = i + FirstAttack;
-                    u16 damage = fn_8005ad5c(other, attack);
+                    u16 damage = battle_damage_table_damage(other, attack);
                     int impact = battle_damage_table_impact(other, attack);
                     int denied = battle_damage_table_deny(other, attack);
                     fn_8005adbc(kind, attack, damage, impact, denied);

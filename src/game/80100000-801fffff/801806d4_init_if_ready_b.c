@@ -16,7 +16,7 @@ typedef struct {
 extern u8 sda13_m6cbd;
 SoundDef *fn_801596c4(s32, s32);
 
-void fn_801806d4(Sound *sound, s32 kind, s32 column) {
+void init_if_ready_b(Sound *sound, s32 kind, s32 column) {
     if (sda13_m6cbd) {
         sound->def = fn_801596c4(kind, column);
         sound->channel = 0;

@@ -40,11 +40,11 @@ extern f32 D_80360434[3];
 extern void *sda_m69c0;
 extern char D_80448bc0[];
 void fn_801ab838(void *hud, Ch *c, int level);
-Squad *fn_80155e18__Fv(void);
+Squad *fn_80155e18(void);
 void child_list_update(Squad *s, u8 a);
-void FUN_802556a0(void *snd, int a);
-void FUN_800494d0(Ch *c, int type, int a);
-void tryaction_8014ed78(Flags8 *a, u8 mode);
+void fn_802556a0(void *snd, int a);
+void fn_800494d0(Ch *c, int type, int a);
+void fn_8014ed78(Flags8 *a, u8 mode);
 static inline u8 is_type_a(Ch *c)
 {
     u8 r = 0;
@@ -90,21 +90,21 @@ void fn_8014dc64(Fade *f)
     if (level < 4) {
         Squad *sq;
         a = is_type_a(f->ch);
-        child_list_update(fn_80155e18__Fv(), a);
+        child_list_update(fn_80155e18(), a);
         c = f->ch;
         if (is_type_b(c)) {
-            FUN_802556a0(D_80448bc0, 0);
-            if (c->char_type == 0x44) FUN_800494d0(c, 1, 0);
-            else if (c->char_type == 0x27) FUN_800494d0(c, 0x43, 0);
+            fn_802556a0(D_80448bc0, 0);
+            if (c->char_type == 0x44) fn_800494d0(c, 1, 0);
+            else if (c->char_type == 0x27) fn_800494d0(c, 0x43, 0);
         }
         c = f->ch;
         c->f24c.b40 = 1;
         c->f24c.b08 = 1;
         c->f24d.b10 = 1;
-        tryaction_8014ed78(&f->ch->f24c, f->mode);
+        fn_8014ed78(&f->ch->f24c, f->mode);
         f->timer = 0x14;
         c = f->ch;
-        sq = fn_80155e18__Fv();
+        sq = fn_80155e18();
         {
             int k;
             for (k = 0; k < 7; k++) {

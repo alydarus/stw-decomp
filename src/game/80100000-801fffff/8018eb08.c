@@ -10,8 +10,8 @@ typedef struct { char p[0x188]; C2 *skeleton; } C1;
 typedef struct { char p[4]; C1 *attacker; } O;
 extern float sda_m8000;
 extern u8 fn_80048858(E *e, V3 *p, int k, int *out, int z);
-extern void fn_8005ad5c(void *t, int id);
-extern void fn_8004b050(E *e, C1 *c, int z);
+extern void battle_damage_table_damage(void *t, int id);
+extern void Character_TakeMeleeHit(E *e, C1 *c, int z);
 double __frsqrte(double);
 extern f32 D_804782E0[16];
 inline static f32 My_sqrtf(f32 x)
@@ -79,11 +79,11 @@ u8 fn_8018eb08(O *o, E *e, V3 *p, V3 *dir) {
         dy *= inv; dx *= inv; { float iz = dz; iz *= inv; inv = iz; }
         d = dir->x * dx + dir->y * dy + dir->z * inv;
         d *= sda_m8000;
-        fn_8005ad5c(o->attacker->skeleton->damageTable, 0x31);
+        battle_damage_table_damage(o->attacker->skeleton->damageTable, 0x31);
         if (d < 10.0f) {
             r = 0;
         } else {
-            fn_8004b050(e, o->attacker, 0);
+            Character_TakeMeleeHit(e, o->attacker, 0);
             r = 1;
         }
     } else {

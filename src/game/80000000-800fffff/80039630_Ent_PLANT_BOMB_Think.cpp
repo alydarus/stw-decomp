@@ -40,7 +40,7 @@ struct Character {
 };
 
 extern "C" void fn_80022930(CurActivity *a, int p1, int p2, int p3);
-extern "C" void fn_800666ac(Ent_PLANT_BOMB *a);
+extern "C" void Entity_trigger_self(Ent_PLANT_BOMB *a);
 extern "C" void fn_800440ec(Character *c, void *p, u8 k);
 
 struct Ent_PLANT_BOMB {
@@ -58,7 +58,7 @@ struct Ent_PLANT_BOMB {
         Character *c = owner;
         if (x50 != 0)
             c->flags239.b10 = 1;
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         if (!flags.b40 && c->order_cur == this)
             fn_800440ec(c, c->order_default, 1);
     }

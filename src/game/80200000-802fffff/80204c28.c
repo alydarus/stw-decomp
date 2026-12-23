@@ -55,7 +55,7 @@ static inline void init_sound_node(SoundNode *n, SoundNode *prev) {
     sda_m61a0 = s; \
 }
 
-void fn(AnimSounds *o, char *name) {
+void fn_80204c28(AnimSounds *o, char *name) {
     struct Sound *h = 0;
     int i;
     char buf[0x58];

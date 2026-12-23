@@ -150,7 +150,7 @@ extern LS *D_8033f6dc[];
 extern SL *sda_m7b38[2];
 extern void *sda_m6a54;
 extern R sda_m6630;
-void FUN_80194278(void *, int *);
+void fn_80194278(void *, int *);
 int fn_80196374(void *, int, const void *, const void *);
 void WeaponVolume_world_points_single(const int *, V4 *, const M44 *);
 void WeaponVolume_world_points(const int *, int, V4 *, const M44 *);
@@ -222,7 +222,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
     s->owner = o;
     s->x0 = b0;
     s->x1 = b1;
-    for (i = 0; i < 0x20; i++) FUN_80194278(sda_m6a54, &s->h[i]);
+    for (i = 0; i < 0x20; i++) fn_80194278(sda_m6a54, &s->h[i]);
     switch (s->mode) {
     case 7:
     case 9: {

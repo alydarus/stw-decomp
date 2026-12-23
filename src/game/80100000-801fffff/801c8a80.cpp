@@ -109,7 +109,7 @@ char p8[8];
 extern "C" {
 u8 fn_80264810(X *);
 void fn_8018072c(Hd *, void *);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 void fn_8008cbc8(void *, V3 *, int);
 extern K D_80360434;
 }
@@ -164,7 +164,7 @@ void O::Turn() {
     {
         f32 ang;
         f32 cur;
-        ang = fn_802d1ea0(dx, dz);
+        ang = atan2(dx, dz);
         cur = owner->yaw;
         d = wrap(ang - cur);
     if (d < -speed * D_80360434.step) d = -speed * D_80360434.step;

@@ -15,7 +15,7 @@ typedef struct Actc0 {
 typedef struct Effects { char p0[0x148]; char x148[0x1f8 - 0x148]; char x1f8[0x208 - 0x1f8]; char x208[1]; } Effects;
 extern Effects *sda13_m69c0;
 extern char D_8032FEEC[];
-void fn_80022bbc(Actc0 *, s32);
+void __dt__8ActivityFv(Actc0 *, s32);
 void fn_8021d764(char *, s32 *);
 void fn_8027a14c(char *, s32 *);
 void fn_80280ff4(char *, s32 *);
@@ -32,7 +32,7 @@ Actc0 *fn_801c9d80(Actc0 *a) {
         if (a->effect_c != -1) {
             fn_8021d764(sda13_m69c0->x1f8, &a->effect_c);
         }
-        fn_80022bbc(a, 0);
+        __dt__8ActivityFv(a, 0);
     }
     return a;
 }

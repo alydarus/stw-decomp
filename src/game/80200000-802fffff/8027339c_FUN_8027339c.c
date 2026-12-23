@@ -6,7 +6,7 @@ typedef struct S8027339c {
     s32 x8;
 } S8027339c;
 s32 fn_80268d78(s32);
-M2C_UNK fn_802736cc(char *);
+M2C_UNK Release__6HandleFv(char *);
 
 void fn_8027339c(S8027339c *arg0) {
     u32 temp_r3;
@@ -17,5 +17,5 @@ void fn_8027339c(S8027339c *arg0) {
         fn_80268d78((s32) temp_r3);
         arg0->x0 = 0U;
     }
-    fn_802736cc(arg0->x4);
+    Release__6HandleFv(arg0->x4);
 }

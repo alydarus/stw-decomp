@@ -74,7 +74,7 @@ void fn_80071d2c(f32, int, void *, int *, u8 *, int);
 void fn_801b8b74(void *, void *, Thrower *, int, f32, int, int);
 void fn_801b8bfc(void *, void *, Thrower *, V4 *, int);
 void fn_8020468c(void *, int, void *);
-f32 fn_80206100(void *);
+f32 Rng_float(void *);
 u8 fn_8020f668(Thrower *p, f32 dt);
 }
 static inline void Turned(V4 &d, f32 length, f32 angle) {
@@ -101,7 +101,7 @@ u8 fn_8020f668(Thrower *p, f32 dt) {
                 V4 &a = turned;
                 V4 &b = copy;
                 V4 &c = unit;
-                Turned(a, reach, fn_80206100(&sda_m6630) * 6.2831855f - 3.1415927f);
+                Turned(a, reach, Rng_float(&sda_m6630) * 6.2831855f - 3.1415927f);
                 b = a;
                 b.Normalise();
                 c = b;

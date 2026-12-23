@@ -36,22 +36,22 @@ struct Bank { char p0[0x38]; int x38; u32 sample[4]; int x4c; struct { int name,
 struct BankRef { Bank *bank; };
 struct Strings { char p0[0x3c]; char *text; const char *At(int i) const { return text + i; } };
 extern "C" {
-void fn_8028e168(void *, Request *);
+void load__1MFP1P(void *, Request *);
 void *fn_802715cc(Strings *s, BankRef *ref);
 }
 inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
-struct Loaded { char p[0x50]; Loaded(); };
+struct Entity_803403DC { char p[0x50]; Entity_803403DC(); };
 void *fn_802715cc(Strings *s, BankRef *ref) {
     Bank *bank = ref->bank;
     Request r;
-    Loaded *made = new Loaded;
+    Entity_803403DC *made = new Entity_803403DC;
     r.x0 = bank->x38;
     for (u32 i = 0; i < 4; i++) {
         r.sample[i] = bank->sample[i];
         if (r.sample[i] != 0) r.file[i].Set(s->At(bank->set[i].name));
     }
     r.name.Set(s->At(bank->name));
-    fn_8028e168(made, &r);
+    load__1MFP1P(made, &r);
     return made;
 }
 

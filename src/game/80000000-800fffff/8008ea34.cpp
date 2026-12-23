@@ -20,9 +20,9 @@ static const char *earlierText[2] = {
     "Not used by this level",
     "variation_%d\\",
 };
-struct F {
-    F();
-    ~F();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *x8;
     int xc;
@@ -40,7 +40,7 @@ struct F {
     void F5() { f5(); }
     char Get() { if (x14 == x8 && !fill()) return -1; return *x14++; }
 };
-struct G : F { G() {} ~G() {} };
+struct G : PackedFile { G() {} ~G() {} };
 typedef struct T { int a; } T;
 typedef struct DisplayAttributes {
     u8 mutiweighted, standard, shiney, metallic;

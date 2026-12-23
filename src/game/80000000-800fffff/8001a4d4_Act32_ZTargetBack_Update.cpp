@@ -27,7 +27,7 @@ struct Owner {
 struct Act32_ZTargetBack { Bits flags; char p1[3]; Owner *owner; char p8[8]; Vec4 at; void Update(); };
 extern "C" void fn_8007b3ec(Anim *tm);
 extern "C" void FUN_800abb38(Anim *tm, Anim *from);
-extern "C" double fn_802d1ea0(double y, double x);
+extern "C" double atan2(double y, double x);
 extern f32 D_80478768;
 static inline f32 cur_of(const Owner *o) { return o->yaw; }
 static inline void set_angle(Owner *o, f32 v) {
@@ -57,7 +57,7 @@ void Act32_ZTargetBack::Update() {
         f32 dx = o->v.x - at.x;
         f32 d2 = dx * dx + dz * dz;
         if (d2 > 0.1f * 0.1f) {
-            f32 want = (f32)fn_802d1ea0(dx, dz);
+            f32 want = (f32)atan2(dx, dz);
             Owner *w = owner;
             f32 d = wrap(want - cur_of(w), 6.2831855f);
             f32 n = cur_of(w);

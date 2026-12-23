@@ -20,12 +20,12 @@ struct Tm {
     void upd();
     void setX(float f);
 };
-extern void start(Tm *, Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 void Tm::setX(float f) {
     prep(this);
     xa4 = f;
     m40 = ident();
     m40.m[5] = xa4;
     upd();
-    start(this, this);
+    FUN_800abb38(this, this);
 }

@@ -14,24 +14,24 @@ typedef struct ProjectileGroups {
     char xde8[1];
 } ProjectileGroups;
 
-void fn_801bad6c(char *);
-void fn_801baed8(char *);
+void fn_801bad6c__FPc(char *);
+void fn_801baed8__FP1S(char *);
 void fn_801baf30(char *);
-void fn_801baf88(char *);
-void fn_801bafe0(char *);
+void fn_801baf88__FP1S(char *);
+void fn_801bb03c__FPc(char *);
 void fn_801bb03c(char *);
 void fn_801bb098(char *);
-void fn_801bb0fc(char *);
+void fn_801bb0fc__FPc(char *);
 void fn_801bb160(char *);
 
 void fn_801bad00(ProjectileGroups *groups) {
     fn_801bb160(groups->x0);
-    fn_801bb0fc(groups->x350);
+    fn_801bb0fc__FPc(groups->x350);
     fn_801bb098(groups->x68c);
     fn_801bb03c(groups->x9c8);
-    fn_801bafe0(groups->xde8);
-    fn_801baf88(groups->xa08);
+    fn_801bb03c__FPc(groups->xde8);
+    fn_801baf88__FP1S(groups->xa08);
     fn_801baf30(groups->xa50);
-    fn_801baed8(groups->xa80);
-    fn_801bad6c(groups->xac4);
+    fn_801baed8__FP1S(groups->xa80);
+    fn_801bad6c__FPc(groups->xac4);
 }

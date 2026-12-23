@@ -6,7 +6,7 @@ typedef struct S80211824 {
     u32 x8;
     u32 xc;
 } S80211824;
-extern char D_80212138[];
+extern char __dt__10E_802121a0Fv[];
 s32 fn_80268d78(s32);
 s32 __destroy_new_array(s32, s32);
 void fn_80211824(S80211824 *arg0) {
@@ -16,7 +16,7 @@ void fn_80211824(S80211824 *arg0) {
     }
     arg0->x4 = 0;
     if (arg0->x8 != 0U) {
-        __destroy_new_array(arg0->x8, (s32)D_80212138);
+        __destroy_new_array(arg0->x8, (s32)__dt__10E_802121a0Fv);
         arg0->x8 = 0U;
     }
     if (arg0->xc != 0U) {

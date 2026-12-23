@@ -4,8 +4,8 @@
 typedef struct E { bool flag; u8 f1; char p[2]; float t; int pad; int h; int k; } E;
 typedef struct L { int p0; int cnt; int p1; E **items; } L;
 extern int g1_; extern int g2;
-extern "C" float fn_80206100(int *);
-extern "C" u8 fn_80194268(int, int);
+extern "C" float Rng_float(int *);
+extern "C" u8 neg_minus_one(int, int);
 extern "C" void fn_80194014(int, int *, int);
 extern "C" int fn_80195414(int, int, int);
 extern "C" void fn_802469fc(L *l, float dt) {
@@ -15,10 +15,10 @@ extern "C" void fn_802469fc(L *l, float dt) {
         e->t -= dt;
         if (e->t <= 0.0f) {
             if (e->flag) {
-                e->t = 0.5f * fn_80206100(&g1_) + 2.0f;
-                if (fn_80194268(g2, e->h)) fn_80194014(g2, &e->h, 1);
+                e->t = 0.5f * Rng_float(&g1_) + 2.0f;
+                if (neg_minus_one(g2, e->h)) fn_80194014(g2, &e->h, 1);
             } else {
-                e->t = 0.20000002f * fn_80206100(&g1_) + 0.4f;
+                e->t = 0.20000002f * Rng_float(&g1_) + 0.4f;
                 if (e->f1 == 0) e->h = fn_80195414(g2, e->k, 0);
                 else e->h = fn_80195414(g2, e->k, 1);
             }

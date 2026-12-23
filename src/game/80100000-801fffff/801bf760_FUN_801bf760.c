@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { char p0[0xa8]; s8 xa8; } Ent_TYPE_151;
 void fn_80066840(Ent_TYPE_151 *);
-void fn_800668a0(Ent_TYPE_151 *);
+void Entity_remove_from_update_list(Ent_TYPE_151 *);
 u8 FUN_800669d8();
 
 void fn_801bf760(Ent_TYPE_151 *e, void *who, u8 enabled) {
@@ -12,6 +12,6 @@ void fn_801bf760(Ent_TYPE_151 *e, void *who, u8 enabled) {
             fn_80066840(e);
             return;
         }
-        fn_800668a0(e);
+        Entity_remove_from_update_list(e);
     }
 }

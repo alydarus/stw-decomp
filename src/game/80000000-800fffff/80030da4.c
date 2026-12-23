@@ -22,7 +22,7 @@ typedef struct {
 typedef struct { char pad[0x14]; float x, y, z; } Target;
 
 extern float sda_m7fa8;
-extern double fn_802d1ea0(double a, double b);
+extern double atan2(double a, double b);
 
 static inline void setVec4(Vec4 *v, float x, float y, float z, float w)
 {
@@ -40,7 +40,7 @@ void fn_80030da4(Mover *m, Target *t)
     dz = t->z - m->actor->z;
     dx = t->x - m->actor->x;
     dy = t->y - m->actor->y;
-    m->heading = fn_802d1ea0(dx, dz);
+    m->heading = atan2(dx, dz);
     if (dx * dx + dy * dy + dz * dz > 4.0f) {
         m->state = 3;
         s = 1.0f / sda_m7fa8;

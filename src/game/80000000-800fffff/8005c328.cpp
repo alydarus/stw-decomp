@@ -15,7 +15,7 @@ struct E { char p[0xc4]; int char_type; char pc8[0x310 - 0xc8]; Q *stats; char p
 struct ActiveCharacters { char p[0xa8]; W *kinds[0x55]; };
 extern "C" void fn_8004443c(E *);
 extern "C" void fn_800441f8(E *, W *, int);
-extern "C" void fn_8009f538(Q **);
+extern "C" void SetTypeFromOwner__7TacticsFv(Q **);
 extern "C" void fn_8005c328(ActiveCharacters *g, E *e, int k, u8 f);
 void fn_8005c328(ActiveCharacters *g, E *e, int k, u8 f) {
     if (f) {
@@ -25,7 +25,7 @@ void fn_8005c328(ActiveCharacters *g, E *e, int k, u8 f) {
         fn_8004443c(e);
         g->kinds[k]->v18(e);
         fn_800441f8(e, g->kinds[k], k);
-        fn_8009f538(&e->stats);
+        SetTypeFromOwner__7TacticsFv(&e->stats);
         v = r * (float)e->stats->max_health;
         if (v < 10.0f) v = 10.0f;
         e->hp = (int)v;

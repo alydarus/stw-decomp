@@ -4,6 +4,6 @@
 
 typedef struct Part1c44 { char p0[8]; int x8; char pc[4]; } Part1c44;
 
-void fn_800c6084(Part1c44 *part) {
+void __ct__8Part1c44Fv(Part1c44 *part) {
     part->x8 = -1;
 }

@@ -77,8 +77,8 @@ struct CameraEntity {
 };
 extern "C" void fn_80146978(void *, CameraInfo *);
 extern "C" void fn_800df578(void *, float);
-extern "C" void fn_80066f40(void *, unsigned, void *);
-extern "C" void fn_80171100(CameraEntity *);
+extern "C" void EntityManager_trigger(void *, unsigned, void *);
+extern "C" void Start__12CameraEntityFv(CameraEntity *);
 extern "C" void fn_80170dc4(CameraEntity *o) {
     fn_80146978(D_803a871c, o->info);
     sda13_m6b70 = o;
@@ -91,6 +91,6 @@ extern "C" void fn_80170dc4(CameraEntity *o) {
             z->b3c = 0;
         }
     }
-    fn_80066f40(D_8035b330, o->target->h6, o);
-    fn_80171100(o);
+    EntityManager_trigger(D_8035b330, o->target->h6, o);
+    Start__12CameraEntityFv(o);
 }

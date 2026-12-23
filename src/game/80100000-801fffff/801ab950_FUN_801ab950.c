@@ -16,26 +16,26 @@ typedef struct Effects_188 {
     char m_priestess_steams[0x10];
 } Effects_188;
 
-void CL_802118a0(void *);
+void fn_802118a0(void *);
 void fn_80212338(void *);
-void CL_8021373c(void *);
-void CL_80214534(void *);
-void FUN_8021c464(void *);
-void FUN_8021cf78(void *);
-void CL_8021edc0(void *);
-void CL_8021f5ec(void *);
-void FUN_80280a8c(void *);
+void fn_8021373c(void *);
+void fn_80214534(void *);
+void fn_8021c464(void *);
+void fn_8021cf78(void *);
+void fn_8021edc0(void *);
+void fn_8021f5ec(void *);
+void fn_80280a8c(void *);
 void fn_802914a8(void *);
 
 void fn_801ab950(Effects_188 *o) {
     fn_80212338(o->m_fires);
-    CL_8021f5ec(o->m_blood_pools);
-    CL_8021edc0(o->m_zombies_rising);
-    CL_802118a0(o->m_explosion_rings);
-    CL_80214534(o->m_magic_dusts);
-    CL_8021373c(o->m_highlights);
-    FUN_8021c464(o->m_shrines);
-    FUN_8021cf78(o->m_sparks);
-    FUN_80280a8c(o->m_steams);
+    fn_8021f5ec(o->m_blood_pools);
+    fn_8021edc0(o->m_zombies_rising);
+    fn_802118a0(o->m_explosion_rings);
+    fn_80214534(o->m_magic_dusts);
+    fn_8021373c(o->m_highlights);
+    fn_8021c464(o->m_shrines);
+    fn_8021cf78(o->m_sparks);
+    fn_80280a8c(o->m_steams);
     fn_802914a8(o->m_priestess_steams);
 }

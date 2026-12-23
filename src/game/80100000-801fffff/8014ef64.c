@@ -9,7 +9,7 @@ extern char D_80360434[];
 
 extern u8 fn_8014f02c(O *);
 extern void fn_8014f0a4(O *, int);
-void fn(O *o) {
+void fn_8014ef64(O *o) {
     float c;
     if (fn_8014f02c(o)) {
         o->f.b2 = 1;

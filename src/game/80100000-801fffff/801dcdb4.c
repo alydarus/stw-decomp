@@ -84,8 +84,8 @@ typedef struct S
 } S;
 extern int D_80351b98[];
 extern Mtx D_803cc428;
-void fn_8005ab0c(int *, V4 *, Mtx *);
-void fn_8005ab3c(int *, int, V4 *, Mtx *);
+void WeaponVolume_world_points_single(int *, V4 *, Mtx *);
+void WeaponVolume_world_points(int *, int, V4 *, Mtx *);
 void fn_800266b0(int *, O *, V4 *);
 unsigned char fn_80023f6c(int *, T *);
 u8 fn_80047eac(T *, V4 *, int *, O *);
@@ -94,7 +94,7 @@ u8 fn_80047c3c(T *, O *);
 void fn_8004ac08(O *, T *);
 void fn_800210a4(BF *, O *, int, int);
 void fn_80051ea0(T *, int);
-int fn_8004b050(T *, O *, int);
+int Character_TakeMeleeHit(T *, O *, int);
 inline static Mtx *GetBone(O *o, int b)
 {
   Skel *k = o->skeleton;
@@ -130,11 +130,11 @@ void fn_801dcdb4(S *s)
   }
   if (bone == 0x3c)
   {
-    fn_8005ab0c(&o->weapon_kind, &v, GetBone(s->owner, s->owner->weapon_kind));
+    WeaponVolume_world_points_single(&o->weapon_kind, &v, GetBone(s->owner, s->owner->weapon_kind));
   }
   else
   {
-    fn_8005ab3c(&s->owner->weapon_kind, bone, &v, GetBone(s->owner, bone));
+    WeaponVolume_world_points(&s->owner->weapon_kind, bone, &v, GetBone(s->owner, bone));
   }
   fn_800266b0(&s->x4c, s->owner, &v);
   t = 0;
@@ -193,7 +193,7 @@ void fn_801dcdb4(S *s)
   }
   else
   {
-    int r = fn_8004b050(t, s->owner, 0);
+    int r = Character_TakeMeleeHit(t, s->owner, 0);
     if (0 == r)
     {
       s->x38++;

@@ -63,7 +63,7 @@ struct TB { char p[0xbc]; float xbc, xc0, xc4, xc8; char pcc[0x100 - 0xcc]; };
 extern "C" TB D_8038d9e0[];
 struct O { char p[8]; int x8; E *xc; char p10[8]; P *x18; char p1c[0xc]; float x28; char p2c[4]; void *x30; Q *x34; };
 extern "C" void fn_801af70c(void *, P *, float);
-extern "C" double fn_802d1e80(double);
+extern "C" double asin(double);
 struct DT { float x0, x4; char p8[8]; };
 extern DT D_80360434;
 extern "C" const float sda2_m504c;
@@ -76,7 +76,7 @@ extern "C" int fn_80214f50(char *, P *, int, float, float);
 extern "C" void fn_801b84e0(O *, V4 *, P *, V4 *, float);
 extern "C" void fn_80040aac(Ob *, int, float);
 extern "C" int fn_80194e68(void *, P *, int);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline void SqrtIn(f32 &x)
@@ -150,7 +150,7 @@ extern "C" void fn_801af14c(O *o) {
                     float inv = 1.0f / len;
                     vy = vy * inv;
                 }
-                p->x3c = -(f32)fn_802d1e80(vy);
+                p->x3c = -(f32)asin(vy);
             }
         } else if (p->x68 == 1 || p->x68 == 2) {
             V4 q;
@@ -171,7 +171,7 @@ extern "C" void fn_801af14c(O *o) {
             p->x14 = r.y;
             p->x18 = r.z;
             p->x1c = r.w;
-            p->x38 = (float)fn_802d1ea0(p->x10, p->x18);
+            p->x38 = (float)atan2(p->x10, p->x18);
             fn_80040aac(p->x44, p->x40->vb0(), p->x38);
             if (p->x68 == 2) {
                 p->b64.b0 = 1;

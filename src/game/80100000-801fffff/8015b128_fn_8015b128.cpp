@@ -35,15 +35,15 @@ extern H4 *sda_m6d90;
 extern H4 *sda_m6d94;
 extern H8 *sda_m6d98;
 extern H4 *sda_m6d9c;
-extern "C" u8 SoundStream_is_active(R *);
-extern "C" u8 FUN_802668e8(R *, u32);
+extern "C" u8 fn_80264810(R *);
+extern "C" u8 fn_802668e8(R *, u32);
 
 static inline u8 play4(H4 *h) {
     u8 on;
     if (h->stream != 0) {
         R *s = *h->stream;
         on = 0;
-        if (h->id == s->id && (s->playing || (s->open && SoundStream_is_active(s))))
+        if (h->id == s->id && (s->playing || (s->open && fn_80264810(s))))
             on = 1;
     } else {
         on = 0;
@@ -56,7 +56,7 @@ static inline u8 play8(H8 *h) {
     if (h->stream != 0) {
         R *s = *h->stream;
         on = 0;
-        if (h->id == s->id && (s->playing || (s->open && SoundStream_is_active(s))))
+        if (h->id == s->id && (s->playing || (s->open && fn_80264810(s))))
             on = 1;
     } else {
         on = 0;
@@ -65,7 +65,7 @@ static inline u8 play8(H8 *h) {
 }
 
 static inline u8 ask4(H4 *h) {
-    if (h->stream) return FUN_802668e8(*h->stream, h->id);
+    if (h->stream) return fn_802668e8(*h->stream, h->id);
     return 0;
 }
 

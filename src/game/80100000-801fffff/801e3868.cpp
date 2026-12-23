@@ -2,8 +2,8 @@ extern "C" {
 typedef void (*FP)();
 void fn_801e53d0(); void fn_801e53b0(); void fn_801e5390(); void fn_801e5370();
 extern char D_803317AC[];
-void fn_8012d234(void *, int, int, int, int, int, FP, FP, FP, FP, FP);
-float fn_80206100(char *);
+void __ct__10C_803234b8FiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(void *, int, int, int, int, int, FP, FP, FP, FP, FP);
+float Rng_float(char *);
 extern char sda13_m6630;
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Sub { char pad[0x110]; void *m110; };
@@ -12,8 +12,8 @@ struct G { struct G *next; Owner *owner; char pad8[8]; int x10; float x14, x18, 
 extern G D_803CC540;
 extern G *sda13_m7078;
 struct T { char pad[0x20]; int m20; char pad24[8]; Owner *m2c; };
-void *fn_801e3868(T *t, int a, int b, int c, int d) {
-    fn_8012d234(t, a, b, c, d, 17, fn_801e53d0, fn_801e53b0, fn_801e5390, 0, fn_801e5370);
+void *__ct__9HeroBlockFP13CombatManagerP9Characterii(T *t, int a, int b, int c, int d) {
+    __ct__10C_803234b8FiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(t, a, b, c, d, 17, fn_801e53d0, fn_801e53b0, fn_801e5390, 0, fn_801e5370);
     *(char **)t = D_803317AC;
     Owner *o = t->m2c;
     D_803CC540.owner = o;
@@ -29,11 +29,11 @@ void *fn_801e3868(T *t, int a, int b, int c, int d) {
     D_803CC540.x2c = 0.5f;
     D_803CC540.x10 = 0;
     float d1 = D_803CC540.x28 - D_803CC540.x24;
-    float rand1 = fn_80206100(&sda13_m6630);
+    float rand1 = Rng_float(&sda13_m6630);
     D_803CC540.x30 = d1 * rand1 + D_803CC540.x24;
     D_803CC540.x34 = 0.0f;
     float d2 = D_803CC540.x18 - D_803CC540.x14;
-    float rand2 = fn_80206100(&sda13_m6630);
+    float rand2 = Rng_float(&sda13_m6630);
     D_803CC540.x1c = d2 * rand2 + D_803CC540.x14;
     D_803CC540.x20 = 0.0f;
     t->m20 = 3;

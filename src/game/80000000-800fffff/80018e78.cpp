@@ -11,9 +11,9 @@ struct V3 { float x, y, z; };
 static inline void sub(V3 *r, const V3 *a, const V3 *b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; }
 static inline float sq(float a) { return a * a; }
 static inline float mag2(const V3 *a) { return sq(a->x) + sq(a->y) + sq(a->z); }
-extern float fdt(float *);
-extern void fc(Owner *);
-struct A : Activity {
+extern "C" float fabsf_ptr(float *);
+extern "C" void fn_80043a44(Owner *);
+struct A_800183d4 : Activity {
     int x10; int x14; int x18; int x1c; unsigned char x20; int x24; float x28;
     void upd() {
         bf().b2 = 1;
@@ -37,7 +37,7 @@ struct A : Activity {
     }
     void f(float dt, unsigned char *out);
 };
-void A::f(float dt, unsigned char *out) {
+void A_800183d4::f(float dt, unsigned char *out) {
     unsigned char done = 0;
     *out = 0;
     {
@@ -50,7 +50,7 @@ void A::f(float dt, unsigned char *out) {
             done = 1;
         } else {
             unsigned char ok = (!o->path_last_point && o->path_active) || o->f308.b4;
-            if (ok) fc(o);
+            if (ok) fn_80043a44(o);
             else *out = 1;
             if (x24 != 4 && x24 != 5) {
                 if (x28 <= owner->steer_radius_sq) {
@@ -58,7 +58,7 @@ void A::f(float dt, unsigned char *out) {
                     done = 1;
                 }
             } else {
-                if (fdt(&dt) > 1.5707964f) {
+                if (fabsf_ptr(&dt) > 1.5707964f) {
                     *out = 0;
                     done = 1;
                 }

@@ -20,8 +20,8 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(NeedList *, Need *);
-extern void fn_80199fd4(void *, NeedList *);
+extern void add__1VFRC1E(NeedList *, Need *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, NeedList *);
 extern void fn_80249b30(void *, int, void *, Sprite *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030bee0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -72,8 +72,8 @@ void fn_80249718(O *o, u16 key, const SpriteArray *sprites) {
     list.count = 0;
     need.key = o->sprite.texture;
     need.sprites = kv * sda2_m3480.sprites;
-    fn_80199d18(&list, &need);
-    fn_80199fd4(o->store, &list);
+    add__1VFRC1E(&list, &need);
+    Fill__11SpriteStoreFRC8NeedList(o->store, &list);
     o->count = 0;
     o->capacity = kv;
     o->pages = (u32)(o->capacity * 32 + 15) >> 4;

@@ -33,7 +33,7 @@ static inline void tail(TrackSet *set, int zero)
         set->pool.used[k] = zero;
 }
 
-void fn(TrackSet *set)
+void fn_800e39ec(TrackSet *set)
 {
     u8 i;
 

@@ -55,7 +55,7 @@ static const char *const pre_[] = {
 "invalid version number for texture palette"
 };
 extern "C" {
-void fn_8000ba74(F *, int);
+void __dt__10PackedFileFv(F *, int);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -106,5 +106,5 @@ extern "C" void fn_80084670(O *o, const char *name) {
     if (h->x0 != 0x20af30) OSPanic("gc_texture_file.cpp", 0x52, "invalid version number for texture palette");
     h->x8 = (P *)((u32)h->x8 + (u32)h);
     fix(h);
-    fn_8000ba74((F *)fb, -1);
+    __dt__10PackedFileFv((F *)fb, -1);
 }

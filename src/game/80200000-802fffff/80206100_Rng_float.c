@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Random_float();
 
-void fn_80206100(void) {
+void Rng_float(void) {
     Random_float();
 }

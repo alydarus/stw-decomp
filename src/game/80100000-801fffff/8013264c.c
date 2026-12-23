@@ -10,14 +10,14 @@ typedef struct W { char p[0x5f]; u8 taunt_interval; } W;
 typedef struct R { char p[0x310]; W *stats; } R;
 typedef struct O { char p[0x2c]; R *x2c; char p30[8]; u16 x38; char p3a[2]; T *x3c; char p40[0xc]; int x4c; float x50; u16 x54; F8 f56; } O;
 extern char sda_m6630;
-extern float fn_80206100(void *);
+extern float Rng_float(void *);
 static inline void set(O *o, int s) {
     if (o->x4c != s) {
         o->x4c = s;
         switch (s) {
         case 1: {
             int n = o->x2c->stats->taunt_interval;
-            float r = fn_80206100(&sda_m6630); o->x50 = r * (float)(n >> 1) + (float)((u8)n >> 1);
+            float r = Rng_float(&sda_m6630); o->x50 = r * (float)(n >> 1) + (float)((u8)n >> 1);
         }
         case 0:
             o->x38 = 1;
@@ -45,4 +45,4 @@ static inline void body(O *o, int s) {
     if (o->x3c == 0) s = 0;
     if (old != s) set(o, s);
 }
-static inline void w(O *o, int s) { o->x3c = (T *)s; body(o, s); } void fn(O *o) { w(o, 0); }
+static inline void w(O *o, int s) { o->x3c = (T *)s; body(o, s); } void fn_8013264c(O *o) { w(o, 0); }

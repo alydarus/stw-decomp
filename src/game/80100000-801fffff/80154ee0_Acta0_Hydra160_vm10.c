@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 /* restarts the owner's animation from frame 0 */
-void fn_800abb38(u8 *, u8 *, AIChar *);
+void FUN_800abb38(u8 *, u8 *, AIChar *);
 
 void fn_80154ee0(AIActivity *a) {
     u8 *anim;
@@ -12,5 +12,5 @@ void fn_80154ee0(AIActivity *a) {
     o->anim_time = 0.0f;
     anim = o->anim;
     o->anim_frame = 0;
-    fn_800abb38(anim, anim, o);
+    FUN_800abb38(anim, anim, o);
 }

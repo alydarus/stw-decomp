@@ -13,6 +13,6 @@ struct RespawnEntity {    /* vtable 0x8032B9E0 */
     void Trigger();
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" Entity_8032C0F4 *fn_8006a218(void *manager, int id);    /* finds an entity */
+extern "C" Entity_8032C0F4 *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
 extern "C" void fn_80172270(Entity_8032C0F4 *, const Vec4 *pos, f32 angle);    /* puts its character back into the world */
-void RespawnEntity::Trigger() { fn_80172270(fn_8006a218(D_8035b330, pointId), &pos, angle); }
+void RespawnEntity::Trigger() { fn_80172270(EntityManager_get_entity_mapped(D_8035b330, pointId), &pos, angle); }

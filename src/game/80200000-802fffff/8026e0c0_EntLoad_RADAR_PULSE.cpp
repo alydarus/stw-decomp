@@ -54,10 +54,11 @@ struct L2_80331e68 : L1 {
     char padz[4];
     virtual ~L2_80331e68();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_801f63b8(void *, char *, char *);
+extern "C" void fn_801f63b8(void *, char *, char *);
 extern "C" L2_80331e68 *fn_8026e0c0(char *self, char **argp) {
 
     void *p = operator new(60, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

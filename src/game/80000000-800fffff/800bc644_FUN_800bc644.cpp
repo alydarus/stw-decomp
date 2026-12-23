@@ -2,8 +2,9 @@
 //CPP
 #include "match/ctx.h"
 
-void operator delete(void *);    /* 0x80268d78 */
-void operator delete[](void *);    /* 0x80268d78 */
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
+inline void operator delete[](void *p) { fn_80268d78(p); }
 /* a constructor without a destructor gives the 16-byte array header, as in 8006422c */
 struct Element { int x0; Element(); };
 struct ElementArray {

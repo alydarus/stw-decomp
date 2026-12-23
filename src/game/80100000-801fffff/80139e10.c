@@ -32,18 +32,18 @@ typedef struct {
 
 extern int sda_m6630;
 extern u8 fn_80139ef0(Brain *, int, float);
-extern void fn_8001f000(void *, u8, Character *, int, u8);
-extern float fn_80206100(void *);
+extern void Activities_StartDodge(void *, u8, Character *, int, u8);
+extern float Rng_float(void *);
 
 void fn_80139e10(Brain *brain, u8 mode, int arg)
 {
     u8 option = arg;
     if (brain->flags94.b40 && brain->owner->dist_sq < 16.0f && (mode == 1 || mode == 2)) {
         if (!fn_80139ef0(brain, mode == 1, 3.1415927f)) {
-            fn_8001f000(brain->owner->activity, mode, brain->target, brain->flags95.b40, option);
+            Activities_StartDodge(brain->owner->activity, mode, brain->target, brain->flags95.b40, option);
         }
     } else {
-        fn_8001f000(brain->owner->activity, mode, brain->target, brain->flags95.b40, option);
+        Activities_StartDodge(brain->owner->activity, mode, brain->target, brain->flags95.b40, option);
     }
-    brain->delay = brain->maxDelay * fn_80206100(&sda_m6630);
+    brain->delay = brain->maxDelay * Rng_float(&sda_m6630);
 }

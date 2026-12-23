@@ -11,7 +11,7 @@ extern float sda2_m2f38;
 extern void fn_8005fe0c(void *, V3 *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern R *fn_80272e48(void *, V3 *, float, float, int, int, int, int, float, int, u8);
-R *fn(int a, S **pp) {
+R *fn_802701b8(int a, S **pp) {
     S *s = *pp;
     V3 p;
     R *o;

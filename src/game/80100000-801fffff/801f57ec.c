@@ -29,7 +29,7 @@ extern void fn_80049b80(float **, int, char *);
 extern void fn_8006b7dc(void ***, int, char *);
 extern void fn_8018383c(char *, Effect **, u32 *);
 
-void fn(Ent_STOPWATCH *watch, float *times, void **targets, u8 countDown, float length, float flashThreshold) {
+void fn_801f57ec(Ent_STOPWATCH *watch, float *times, void **targets, u8 countDown, float length, float flashThreshold) {
     int count = 0;
     int i, j;
     watch->countDown = countDown;

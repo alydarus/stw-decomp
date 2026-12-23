@@ -96,13 +96,13 @@ extern char D_803af484[];
 extern char D_803c8678[];
 struct Follower;
 extern "C" {
-f32 fn_80012ad0(f32 *);
-f32 fn_8001e704(Follower *, V4 *);
+f32 fabsf_ptr(f32 *);
+f32 SetMoveGoal__8ActivityFRC4Vec4(Follower *, V4 *);
 s32 fn_80279ae4(EffectPool *, Chr *, s8);
 void fn_80279bf4(EffectPool *, s32 *);
 void fn_80204340(void *, s32, Chr *);
 u8 fn_8027988c(EffectEntry *, V4 *, f32); /* result tested and 0.5f passed in f1 here; the catalogue signature lists two arguments */
-void fn_801bda40(void *, Chr *, s16, f32, Chr *);
+void Light__5BurnsFP9Charactersfi(void *, Chr *, s16, f32, Chr *);
 }
 
 struct Follower {
@@ -142,16 +142,16 @@ extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
             v = c->pos;
             static f32 base_y = -2.0f;
             dy = v.y - base_y;
-            if (fn_80012ad0(&dy) > 0.25f) {
+            if (fabsf_ptr(&dy) > 0.25f) {
                 f32 step = 3.0f * (base_y - v.y);
                 v.y += step * D_80360434.dt;
             }
             static f32 dist = 28.0f;
             dz = dist + sda_m7708->pos.z - o->chr->pos.z;
-            if (fn_80012ad0(&dz) > 0.5f) v.z = 3.0f * dz * D_80360434.dt + v.z;
+            if (fabsf_ptr(&dz) > 0.5f) v.z = 3.0f * dz * D_80360434.dt + v.z;
             dx = o->x20 - o->chr->pos.x;
-            if (fn_80012ad0(&dx) > 0.5f) v.x = 3.0f * dx * D_80360434.dt + v.x;
-            fn_8001e704(o, &v);
+            if (fabsf_ptr(&dx) > 0.5f) v.x = 3.0f * dx * D_80360434.dt + v.x;
+            SetMoveGoal__8ActivityFRC4Vec4(o, &v);
         }
         Chr *c = o->chr;
         Phase *ph = c->skel->phase[c->anim];
@@ -171,6 +171,6 @@ extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
     if (o->delay >= 0.0f) {
         o->delay -= D_80360434.dt;
     } else if (!sda_m7708->busy() && o->handle != -1) {
-        if (o->near_bone(5) || o->near_bone(6)) fn_801bda40(D_803c8678, sda_m7708, 0x14, 10.0f, o->chr);
+        if (o->near_bone(5) || o->near_bone(6)) Light__5BurnsFP9Charactersfi(D_803c8678, sda_m7708, 0x14, 10.0f, o->chr);
     }
 }

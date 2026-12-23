@@ -42,7 +42,8 @@ static const char *earlierText[24] = {
     "_MM_HYDRA_RAILCAM-MED",
 };
 extern char D_80323858[];
-void *operator new(size_t, char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
+inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(size_t, void *p) {
 return p;
 }
@@ -123,8 +124,8 @@ inline void HydraHeads::Reset() {
     }
 }
 extern HydraHeads *sda_m6ee8;
-void fn_80066840(HydraHeads *);
-HydraHeads *fn_80155e18() {
+extern "C" void fn_80066840(HydraHeads *);
+extern "C" HydraHeads *fn_80155e18() {
     if (sda_m6ee8 == 0) {
         /* made in place in its block: the original keeps both pointers (mr r30, r31 at 0x80155e9c) */
         HydraHeads *heads = new (operator new(sizeof(HydraHeads), D_80323858, "GC_HW2_Release_Prefix.h", 0x33, 4)) HydraHeads;

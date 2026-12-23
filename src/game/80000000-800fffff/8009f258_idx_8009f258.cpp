@@ -65,7 +65,7 @@ struct Health_8009f258 {
 };
 
 extern "C" {
-void FUN_800a1650(Health_8009f258 *h);
+void SetLimit__5CrowdFv(Health_8009f258 *h);
 void idx_8009f258(Health_8009f258 *h);
 }
 
@@ -85,7 +85,7 @@ void idx_8009f258(Health_8009f258 *h) {
     h->x124 = 0;
     h->x118 = 0;
     h->x119 = 0;
-    FUN_800a1650(h);
+    SetLimit__5CrowdFv(h);
     h->x43 = 3;
     h->f42.m40 = 1;
     h->f42.m20 = 1;

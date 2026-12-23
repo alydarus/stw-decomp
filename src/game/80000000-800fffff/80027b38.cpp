@@ -20,7 +20,7 @@ struct Entity { char p0[6]; unsigned short uid; };
 struct Rig { char p0[0xc]; AE *anims[0x184]; };     /* skeleton_generated.h */
 static const float kS = 0.01f;
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
-struct A : Activity {
+struct A_80027b38 : Activity {
     char p10[8]; Owner *x18; unsigned int x1c; char p20[0x48 - 0x20]; B8 x48; char p49[3]; X *x4c; float x50, x54;
     void g0();
     void g1();
@@ -30,7 +30,7 @@ struct A : Activity {
     void g4();
     void f();
 };
-void A::f() {
+void A_80027b38::f() {
     if (x18 && x1c != ((Entity *)x18)->uid) x18 = 0;
     if (x4c && x4c->alive() && x4c->get() == 0) x4c = 0;
     g0();

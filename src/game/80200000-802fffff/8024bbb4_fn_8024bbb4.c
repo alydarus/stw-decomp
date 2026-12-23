@@ -61,9 +61,9 @@ typedef struct Ctl {
 
 extern struct { char p[0x753]; Bits8 f753; } D_80448bc0;
 extern f32 D_80360434[3];
-void fn_801e5bd8(Charge *a, Ch *c);
+void Update__6ChargeFi(Charge *a, Ch *c);
 void Activities_StartImpactInAirFrontOnGround(Activity *a, Ch *c, int mode);
-void FUN_802556a0(void *a, int on);
+void fn_802556a0(void *a, int on);
 
 static inline void set_0812(Activity *a)
 {
@@ -117,7 +117,7 @@ void fn_8024bbb4(Ctl *o)
         o->charge_state.level += m->rate;
         if (o->charge_state.level > o->charge_state.level_max) o->charge_state.level = o->charge_state.level_max;
     }
-    fn_801e5bd8(&o->charge_state, o->target);
+    Update__6ChargeFi(&o->charge_state, o->target);
     if (!ok) {
         o->f70.b02 = 0;
     } else if (!o->f70.b02 && o->charge_state.charge > 0.0f) {
@@ -136,6 +136,6 @@ void fn_8024bbb4(Ctl *o)
             }
         }
     }
-    if (o->charge_state.charge > o->charge_state.full && D_80448bc0.f753.b20) FUN_802556a0(&D_80448bc0, 0);
-    else if (!(o->charge_state.charge > o->charge_state.full) && !D_80448bc0.f753.b20) FUN_802556a0(&D_80448bc0, 1);
+    if (o->charge_state.charge > o->charge_state.full && D_80448bc0.f753.b20) fn_802556a0(&D_80448bc0, 0);
+    else if (!(o->charge_state.charge > o->charge_state.full) && !D_80448bc0.f753.b20) fn_802556a0(&D_80448bc0, 1);
 }

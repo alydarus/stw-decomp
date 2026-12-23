@@ -21,17 +21,17 @@ struct Listener { int s0; };
 struct Ent_ACT_KILLZONE : Order, Listener { void *killzone_id; int target_mode; int target_uid; void *marker_id; char p68[4]; V4 post; int target; void *killzone; };
 extern "C" {
 extern char D_8035b330[];
-extern void *fn_8006a218(void *, void *);
+extern void *EntityManager_get_entity_mapped(void *, void *);
 extern void fn_801d3c24(void *, Character *, Listener *);
 extern void fn_8012bebc(void *, int, int, float);
 }
 extern "C" void Ent_ACT_KILLZONE_vm73(Ent_ACT_KILLZONE *order) {
     if (order->killzone_id) {
-        if (order->killzone == 0) order->killzone = fn_8006a218(D_8035b330, order->killzone_id);
+        if (order->killzone == 0) order->killzone = EntityManager_get_entity_mapped(D_8035b330, order->killzone_id);
         fn_801d3c24(order->killzone, order->owner, order);
     }
     if (order->marker_id) {
-        Mgr *m = (Mgr *)fn_8006a218(D_8035b330, order->marker_id);
+        Mgr *m = (Mgr *)EntityManager_get_entity_mapped(D_8035b330, order->marker_id);
         V4 *v = m->get();
         order->post.x = v->x;
         order->post.y = v->y;

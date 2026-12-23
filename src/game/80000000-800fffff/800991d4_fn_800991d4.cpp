@@ -115,7 +115,7 @@ extern "C" {
 extern f32 D_80360434[];
 extern int sda_m6630;
 extern u8 sda_m7068[2];
-f32 fn_80206100(int *seed);
+f32 Rng_float(int *seed);
 void fn_80134e9c(void *, Hit *, f32);
 void fn_80127128(void *);
 void fn_80020ed4(React *, const V4 &, f32 *, int);
@@ -156,7 +156,7 @@ static inline void release(MsgRing *ring, int kind) {
 
 static inline void tell(Hit *h, Body *b) {
     f32 now = D_80360434[0];
-    f32 rnd = fn_80206100(&sda_m6630);
+    f32 rnd = Rng_float(&sda_m6630);
     Brain *br = b->brain;
     f32 delay = 0.2f * rnd + (h->x38 - now);
     if (!br->on)
@@ -207,7 +207,7 @@ static inline void flinch(Hit *h, Body *b) {
     b->react.b0.m08 = 1;
     b->react.b1.m10 = 1;
     now = D_80360434[0];
-    fn_80020610(&b->react, h->v20, h->x44 * h->x44, 0.2f * fn_80206100(&sda_m6630) + (h->x38 - now));
+    fn_80020610(&b->react, h->v20, h->x44 * h->x44, 0.2f * Rng_float(&sda_m6630) + (h->x38 - now));
 }
 
 static inline u8 mode8_or_bit10(Body *b) {
@@ -261,7 +261,7 @@ extern "C" void fn_800991d4(Hit *h, Body *b, int mode, f32 range, f32 dist2) {
     }
     if (mode == 0 && h->opts.m40 && dist2 < range * range && b->react.state != 0x16 && !b->f30c.m80 &&
         !b->f30c.m40) {
-        f32 r = fn_80206100(&sda_m6630);
+        f32 r = Rng_float(&sda_m6630);
         if (r < 0.3f)
             flinch(h, b);
         else if (r < 0.6f)

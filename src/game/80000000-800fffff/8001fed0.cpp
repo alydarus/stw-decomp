@@ -21,7 +21,7 @@ struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
 struct Activity_80017e34 : Activity { Activity_80017e34(Character *, int id, int animId, u8, u8, f32, f32); virtual ~Activity_80017e34(); };    /* constructor 0x80017e34 */
 extern "C" int sda_m6630;
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 extern "C" void fn_80022bb8(void *, int);
 extern "C" void fn_8001fed0(ActivitySlot *slot, const Vec4 *target, f32 radius) {
     int animId;
@@ -35,7 +35,7 @@ extern "C" void fn_8001fed0(ActivitySlot *slot, const Vec4 *target, f32 radius) 
         c->flags308.b5 = 1;
     }
     do {
-        animId = fn_80206120(&sda_m6630, 5) + 0xb;    /* one of the walk animations 0xb..0x10 */
+        animId = Rng_int(&sda_m6630, 5) + 0xb;    /* one of the walk animations 0xb..0x10 */
     } while (!slot->owner->anim.set->entries[animId]);
     new (slot->storage) Activity_80017e34(slot->owner, 0xe, animId, 0, 0, radius, 0.3f);
     fn_80022bb8(slot->storage, 0);

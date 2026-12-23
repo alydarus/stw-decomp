@@ -64,7 +64,7 @@ extern Game *sda_m7708;
 u16 battle_damage_table_damage(int a, int b);
 void fn_8024ad28(Ai *ai);
 void fn_8024b1b0(Ai *ai);
-void FUN_80136654(struct State *state);
+void Stop__10MoveModuleFv(struct State *state);
 
 static inline u8 ready(Ai *ai)
 {
@@ -116,8 +116,8 @@ void FUN_8024b3bc(Ai *ai)
         if (ai->delay <= 0.0f && ai->time >= ai->min_time && (ai->dist > ai->min_dist || !(ai->dist > 0.0f)))
             fn_8024b1b0(ai);
         else
-            FUN_80136654(ai->state);
+            Stop__10MoveModuleFv(ai->state);
     } else {
-        FUN_80136654(ai->state);
+        Stop__10MoveModuleFv(ai->state);
     }
 }

@@ -11,12 +11,12 @@ struct Ent_CONVERSATION : Class_v80316cf0 {
 };
 extern char D_8035B330[];
 extern "C" u8 fn_80066434(void);
-extern "C" int fn_8006a218(char *, int);
+extern "C" int EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_80174bd0(int);
 void fn_801d2168(Ent_CONVERSATION *p) {
     if (fn_80066434() == 0) {
         u32 current = p->current;
-        if (current != 0xffffffff) fn_80174bd0(fn_8006a218(D_8035B330, current));
+        if (current != 0xffffffff) fn_80174bd0(EntityManager_get_entity_mapped(D_8035B330, current));
         p->vf094();
     }
 }

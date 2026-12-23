@@ -19,7 +19,7 @@ typedef struct F {
     int (*close_proc)(unsigned);
 } F;
 extern int __flush_all(void);
-extern long fn_802c96ac(F *);
+extern long ftell(F *);
 extern int __flush_buffer(F *, unsigned *);
 extern void free(void *);
 extern F *fn_802c4d60(void);
@@ -30,7 +30,7 @@ extern void __end_critical_region(int);
 extern int __get_file_modes(const char *, Modes *);
 extern void fn_802c4c84(F *, Modes, char *, unsigned);
 extern int __open_file(const char *, Modes, unsigned *);
-extern int fn_802c93d0(F *, long, int);
+extern int fseek(F *, long, int);
 
 static int fflush(F *file)
 {
@@ -42,7 +42,7 @@ static int fflush(F *file)
     if (file->state.io_state == 2) file->buffer_len = 0;
     if (file->state.io_state != 1) { file->state.io_state = 0; return 0; }
     if (file->mode.file_kind != 1) position = 0;
-    else position = fn_802c96ac(file);
+    else position = ftell(file);
     if (__flush_buffer(file, 0)) { file->state.error = 1; file->buffer_len = 0; return -1; }
     file->state.io_state = 0;
     file->position = position;
@@ -77,11 +77,11 @@ static F *freopen(const char *name, const char *mode, F *file)
         if (file->state.free_buffer) free(file->buffer);
         return 0;
     }
-    if (modes.io_mode & 4) fn_802c93d0(file, 0, 2);
+    if (modes.io_mode & 4) fseek(file, 0, 2);
     return file;
 }
 
-F *fn_802c8e8c(const char *name, const char *mode)
+F *fopen(const char *name, const char *mode)
 {
     F *file;
     __begin_critical_region(2);

@@ -9,14 +9,14 @@ typedef unsigned int u32;
 typedef float f32;
 extern f32 D_803d6824[256];
 extern int sda_m6630;
-f32 fn_80206100(int *rng);
+f32 Rng_float(int *rng);
 void FUN_802000e8(void)
 {
     u32 i;
     u32 p;
     u32 j;
     for (i = 0; i < 256; i++) {
-        D_803d6824[i] = 5.0f * fn_80206100(&sda_m6630) - 2.5f;
+        D_803d6824[i] = 5.0f * Rng_float(&sda_m6630) - 2.5f;
     }
     for (p = 0; p < 6; p++) {
         for (j = 0; j < 256; j++) {

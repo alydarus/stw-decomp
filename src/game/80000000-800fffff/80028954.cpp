@@ -46,7 +46,7 @@ struct O {
 };
 extern "C" {
 void fn_80029318(O *, V3 *, int);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 void fn_80028954(O *o, int k);
 }
 static inline int Round(f32 v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
@@ -55,7 +55,7 @@ void fn_80028954(O *o, int k)
 {
     V3 v;
     fn_80029318(o, &v, k);
-    f32 a = fn_802d1ea0(v.x - o->target->pos.x, v.z - o->target->pos.z);
+    f32 a = atan2(v.x - o->target->pos.x, v.z - o->target->pos.z);
     E *e = o->owner;
     if (e->char_type == 0x2f) a -= 2.3561945f;
     f32 c = e->yaw;

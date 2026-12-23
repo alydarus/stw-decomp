@@ -25,7 +25,7 @@ void fn_8014aef8(int);
 void fn_8014ccc4(Child8014a6ec *, int);
 void fn_8014e810(Child8014a6ec *, u8, int);
 int fn_80155e18(void);
-void fn_8014a6ec(Obj8014a6ec *obj, u8 force) {
+void child_list_update(Obj8014a6ec *obj, u8 force) {
     u32 i;
     if (force == 0 && obj->bit7) {
         return;

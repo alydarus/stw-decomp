@@ -13,14 +13,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef void (*Handler)();
 extern "C" void fn_801e5490(), fn_801e54b0(), fn_801e54d0(), fn_801e54f0();    /* the four handlers stored below */
-extern "C" float fn_80206100(void *);
+extern "C" float Rng_float(void *);
 extern int sda_m6630;
 struct Range {
     char p0[0x14];
     float lo, hi, value;
     char p20[0xc];
     float x2c;
-    void Pick() { float d = hi - lo; value = lo + d * fn_80206100(&sda_m6630); }
+    void Pick() { float d = hi - lo; value = lo + d * Rng_float(&sda_m6630); }
 };
 extern Range D_803cc540;
 struct Flags { char p[0x753]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };

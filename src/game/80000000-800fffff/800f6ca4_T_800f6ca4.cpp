@@ -3,7 +3,7 @@
 /* Destructor of T_800f6ca4 (0x18 bytes; built and destroyed by 800f1ac4, kept in the blocks cleared by 800f77f4): the
    list at +4 is destroyed through 800f6e64; the deleting form frees through 800f43c4. */
 struct T_800f6ca4;
-extern "C" void fn_800f6e64(void *list, short f);
+extern "C" void __dt__10StringListFv(void *list, short f);
 extern "C" void fn_800f43c4(void *p);
 struct T_800f6ca4 {
     int x0;
@@ -12,5 +12,5 @@ struct T_800f6ca4 {
     static void operator delete(void *p) { fn_800f43c4(p); }
 };
 T_800f6ca4::~T_800f6ca4() {
-    fn_800f6e64(x4, -1);
+    __dt__10StringListFv(x4, -1);
 }

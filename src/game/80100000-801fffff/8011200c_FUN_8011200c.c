@@ -9,11 +9,11 @@ typedef struct PoolE {
     s8 xa;
     s32 xc;
 } PoolE;
-void fn_80007f3c(WString *);
+void __ct__7WStringFv(WString *);
 
 PoolE *fn_8011200c(PoolE *e) {
-    fn_80007f3c(&e->x0);
-    fn_80007f3c(&e->x4);
+    __ct__7WStringFv(&e->x0);
+    __ct__7WStringFv(&e->x4);
     e->x8 = 0;
     e->xa = -1;
     e->xc = 0;

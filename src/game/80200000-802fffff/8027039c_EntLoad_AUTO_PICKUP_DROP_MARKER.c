@@ -38,7 +38,7 @@ static const char *const pre_8030daf8[] = {
 };
 
 extern char D_8033E328[];
-int fn_8017ce28(int, int, int);
+int __ct__10D_8032dbc4FiRC2V3fff(int, int, int);
 /* fn_80268b30: allocation with a tag, the source file name, the line and the alignment */
 int fn_80268b30(int, int, int, int, int);
 /* field names are address names; v3c..v44 is a 3-float vector */
@@ -53,7 +53,7 @@ int fn_8027039c(int unused, struct Src **srcp)
         v.x = src->v3c;
         v.y = src->v40;
         v.z = src->v44;
-        obj = fn_8017ce28(obj, src->v38, (int)&v);
+        obj = __ct__10D_8032dbc4FiRC2V3fff(obj, src->v38, (int)&v);
     }
     return obj;
 }

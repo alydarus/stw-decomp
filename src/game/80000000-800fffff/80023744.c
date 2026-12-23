@@ -18,8 +18,8 @@ typedef struct {
 typedef struct { char pad[0x28]; float scale; char pad2c[0x38 - 0x2c]; float top; } Probe;
 typedef struct { char pad[4]; Body *self; char pad8[0x14 - 8]; float offset; Body *other; } Contact;
 
-extern float fn_80012ad0(float *v);
-extern double fn_802d1ea0(double a, double b);
+extern float fabsf_ptr(float *v);
+extern double atan2(double a, double b);
 
 static inline float floorOf(Body *b) { return b->floorY; }
 
@@ -39,13 +39,13 @@ void fn_80023744(Contact *c, Probe *p)
         dy = other->y - y;
 
         r = dx;
-        if (fn_80012ad0(&dy) < 0.5f)
+        if (fabsf_ptr(&dy) < 0.5f)
             r += dy;
         else if (dx < 0.0f)
             r -= 0.5f;
         else
             r += 0.5f;
-        r = fn_802d1ea0(r, h);
+        r = atan2(r, h);
         c->self->flags.pushed = 1;
         c->self->push = -r * k;
     }

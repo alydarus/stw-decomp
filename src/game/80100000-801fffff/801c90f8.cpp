@@ -211,7 +211,7 @@ struct P { char p[0x450]; char path[0xf4]; Z *order_next; };
 struct O { int x0; P *owner; char p8[0x10 - 8]; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *target; int state; };
 extern char D_803c8678[];
 extern "C" void fn_801c87d0(O *);
-extern "C" void fn_801bda40(void *, P *, int, float, int);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, P *, int, float, int);
 extern "C" void fn_8008cbc8(void *, void *, int);
 extern "C" void fn_801c90f8(O *o) {
     X *x = o->target->v56();
@@ -223,7 +223,7 @@ extern "C" void fn_801c90f8(O *o) {
     o->owner->order_next->v81(x);
     o->target = (Y *)x;
     if (o->state != 2) fn_801c87d0(o);
-    fn_801bda40(D_803c8678, o->owner, 0, 30.0f, o->x10);
+    Light__5BurnsFP9Charactersfi(D_803c8678, o->owner, 0, 30.0f, o->x10);
     fn_801c87d0(o);
     fn_8008cbc8(o->owner->path, o->target->v36(), 0);
     o->state = 2;

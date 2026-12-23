@@ -42,7 +42,7 @@ extern Hit D_803849c8;
 extern int sda_m6630;
 int fn_80199c64(void *, V3 *, void *);
 void fn_8019a710(void *, Slot *);
-int fn_80206140(int *, int, int);
+int Rng_range(int *, int, int);
 void *fn_800dd374(Pickup *o, const V3 *p, f32 scale);
 }
 /* the size word (width << 16 | height) travels in the float w of the vertex row */
@@ -65,7 +65,7 @@ void *fn_800dd374(Pickup *o, const V3 *p, f32 scale)
         s->pos(i).set(o->pos);
         s->pos(i).w = bits(wh);
         s->angle(i).a = 0;
-        o->frame = (f32)(u32)fn_80206140(&sda_m6630, 0, 15);
+        o->frame = (f32)(u32)Rng_range(&sda_m6630, 0, 15);
     }
     return o->x10;
 }

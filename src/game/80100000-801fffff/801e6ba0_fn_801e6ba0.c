@@ -43,8 +43,8 @@ typedef struct Rel_801e6ba0 {
 } Rel_801e6ba0;
 
 extern u32 D_8038ca98[];
-extern f32 fn_80012ad0(void *p);
-extern double fn_802d1ea0(double y, double x);
+extern f32 fabsf_ptr(void *p);
+extern double atan2(double y, double x);
 extern double cos(double x);
 extern double sin(double x);
 
@@ -67,12 +67,12 @@ u8 fn_801e6ba0(Pair_801e6ba0 *pr, u8 wide)
     int j;
 
     lean = 1.0f - pr->other->sway;
-    if (fn_80012ad0(&lean) < pr->self->tuning->min_sway)
+    if (fabsf_ptr(&lean) < pr->self->tuning->min_sway)
         return 0;
 
     dz = pr->other->pz - pr->self->pz;
     dx = pr->other->px - pr->self->px;
-    ang = fn_802d1ea0(dx, dz);
+    ang = atan2(dx, dz);
     cos(ang);
     sin(ang);
     len = My_sqrtf(dx * dx + dz * dz);
@@ -92,7 +92,7 @@ u8 fn_801e6ba0(Pair_801e6ba0 *pr, u8 wide)
             rel.x = rx * fwd + rz * dx;
             rel.y = 0.0f;
             rel.z = rx * side_x + rz * fwd;
-            if (rel.z > -0.5f && fn_80012ad0(&rel) < reach)
+            if (rel.z > -0.5f && fabsf_ptr(&rel) < reach)
                 return 0;
         }
     }
@@ -107,7 +107,7 @@ u8 fn_801e6ba0(Pair_801e6ba0 *pr, u8 wide)
             v.x = rx * fwd + rz * dx;
             v.y = 0.0f;
             v.z = rx * side_x + rz * fwd;
-            if (v.z > -0.5f && fn_80012ad0(&v) < reach)
+            if (v.z > -0.5f && fabsf_ptr(&v) < reach)
                 return 0;
         }
     }

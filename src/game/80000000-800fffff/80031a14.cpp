@@ -29,12 +29,12 @@ extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 struct O { char p[0x20]; TT *owner; char q[0x6c - 0x24]; int state, prev_state; float timer; H h; };
 extern "C" void fn_80031a14(O *o) {
     o->prev_state = o->state;
     o->state = 1;
-    o->timer = sda2_m7c40 + (float)fn_80206120(&sda13_m6630, 2);
+    o->timer = sda2_m7c40 + (float)Rng_int(&sda13_m6630, 2);
     { TT *t = o->owner; t->a = 0xd3; t->b = 0; }
     if (!o->h.valid()) {
         void *r = fn_8015e8dc(o->owner, 0x34);

@@ -7,7 +7,7 @@
    ends with 801ed9a8. */
 typedef unsigned char u8;
 typedef unsigned short u16;
-extern "C" void fn_801ed9a8(void *);
+extern "C" void f__10T_801ed9a8Fv(void *);
 struct F { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
 struct Cleared { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; Cleared() { a = 0; } };
 struct Base_801eddd4 {
@@ -52,5 +52,5 @@ Obj_8004a0f4::Obj_8004a0f4() : x24(0), x28(0), x30(0) {
     f7c.b = 0;
     x6c = -1;
     x68 = -1;
-    fn_801ed9a8(this);
+    f__10T_801ed9a8Fv(this);
 }

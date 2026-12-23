@@ -22,7 +22,7 @@ extern char D_8035b330[];      /* the entity manager */
 extern "C" {
 void fn_80067334(void *manager, Entity *);    /* takes it out of the list */
 }
-extern "C" void fn_800668a0(Entity *e) {
+extern "C" void Entity_remove_from_update_list(Entity *e) {
     if (e->active) {
         fn_80067334(D_8035b330, e);
         e->active = 0;

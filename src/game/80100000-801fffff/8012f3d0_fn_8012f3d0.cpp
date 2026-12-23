@@ -12,7 +12,7 @@
  * GC 8012f654..8012f688 sign-extends the requested octant and passes the difference by address to iabs. */
 #include "match/ctx.h"
 
-extern "C" int iabs(int *v);
+extern "C" int fn_8013039c(int *v);
 
 namespace {
 
@@ -94,7 +94,7 @@ struct Mover {
         if (wanted == 8)
             return 1;
         d = ((octant + 4) & 7) - wanted;
-        return iabs(&d) < 2;
+        return fn_8013039c(&d) < 2;
     }
 };
 
@@ -131,7 +131,7 @@ static inline u8 owner_engaged(const Block *b)
 
 extern "C" f32 D_80360434[3];
 extern "C" u8 fn_8012f6c8(Block *b);
-extern "C" void fn_80136654(MoveModule *m);
+extern "C" void Stop__10MoveModuleFv(MoveModule *m);
 extern "C" void update_anim_state_machine(Block *b);
 extern "C" void fn_8012fac0(Block *b);
 extern "C" void fn_8012f824(Block *b);
@@ -144,7 +144,7 @@ extern "C" void fn_8012f3d0(Block *b)
     if (!owner_engaged(b) && !fn_8012f6c8(b))
         return;
     b->f74.b80 = 1;
-    fn_80136654(b->move);
+    Stop__10MoveModuleFv(b->move);
     foe = b->foe;
     if (foe) {
         if (foe->f233.b40) {

@@ -8,7 +8,7 @@ typedef struct { u16 h0; u16 h2; T *tab; } G;
 typedef struct { int x0; int x4; struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } f8; char p9[3]; int xc; } S;
 extern G sda_m6e50;
 extern int sda_m6630;
-extern int fn_80206120(void *, int);
+extern int Rng_int(void *, int);
 extern void fn_8017fd78(S *, N *);
 extern void fn_8017fec0(S *);
 static inline N *pick(N *n, int r) {
@@ -29,7 +29,7 @@ void fn_80159cc4(int k) {
     s.f8.a = 0;
     s.xc = 0;
     if (k >= 0x4a && k < 0x66) {
-        int r = fn_80206120(&sda_m6630, ((u8 *)(&sda_m6e50)->tab)[(k - 0x4a) * (&sda_m6e50)->h2 * 0xc + 8] - 1);
+        int r = Rng_int(&sda_m6630, ((u8 *)(&sda_m6e50)->tab)[(k - 0x4a) * (&sda_m6e50)->h2 * 0xc + 8] - 1);
         n = pick((&sda_m6e50)->tab[(k - 0x4a) * (&sda_m6e50)->h2].head, r);
     }
     if (n) {

@@ -15,12 +15,12 @@ struct Activity {
 struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
-struct Activity_801ccf10 : Activity {
-    Activity_801ccf10(Character *, Character *, const Vec4 *);
-    virtual ~Activity_801ccf10();
+struct D_8032fe9c : Activity {
+    D_8032fe9c(Character *, Character *, const Vec4 *);
+    virtual ~D_8032fe9c();
 };
 extern "C" void fn_80020294(ActivitySlot *slot, const Vec4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_801ccf10(slot->owner, 0, a);
+    new (slot->storage) D_8032fe9c(slot->owner, 0, a);
     fn_80022bb8(slot->storage, 0);
 }

@@ -13,9 +13,9 @@ struct L : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50;
     L() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
     virtual ~L(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
-struct E_80039c44 { char p[8]; E_80039c44(); ~E_80039c44(); };
+struct Item_80014400 { char p[8]; Item_80014400(); ~Item_80014400(); };
 struct Ent_COMPOSITE_HEALTH : L {
-    char p54[0x68 - 0x54]; E_80039c44 arr[5];
+    char p54[0x68 - 0x54]; Item_80014400 arr[5];
     Ent_COMPOSITE_HEALTH();
     virtual ~Ent_COMPOSITE_HEALTH();
 };

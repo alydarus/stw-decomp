@@ -46,10 +46,10 @@ struct Order_80031944 {
     char p74[0x78 - 0x74];
     Link sound_link;
 };
-extern "C" void fn_800666ac(Order_80031944 *);
+extern "C" void Entity_trigger_self(Order_80031944 *);
 extern "C" void fn_80031944(Order_80031944 *o) {
     o->prev_state = o->state;
     o->state = 0;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (o->sound_link.kind && o->sound_link.IsAlive()) fn_8018109c(&o->sound_link);
 }

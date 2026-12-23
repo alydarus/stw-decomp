@@ -131,15 +131,15 @@ extern u8 sda13_m65fa;
 extern u8 sda13_m7068;
 extern "C" {
 int fn_800eabb8(DebugMenu *, int, int);
-void fn_801471d8(CameraControl *, char *);
+void Take__11CameraStateFP11ModeRequest(CameraControl *, char *);
 void fn_801470b0(CameraControl *);
 void fn_80043d1c(void);
 void fn_80163904(int, Fighter *);
 double cos(double);
-void fn_80040824(Fighter *, Fighter *, int);
+void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
 void fn_8004bd64(Fighter *, int, Fighter *, int, int);
 void fn_80020ddc(Activity *, char *);
-void fn_801bda40(float, char *, Fighter *, int, int);
+void Light__5BurnsFP9Charactersfi(float, char *, Fighter *, int, int);
 void fn_801be180(float, char *, Fighter *, int, int);
 void fn_800214dc(float, Activity *, int, int, u8, u8);
 void fn_800468e0(Fighter *, int, Fighter *, int);
@@ -164,10 +164,10 @@ void Character_FlamingArrows(Fighter *);
 void Character_Invisible(Fighter *);
 void Character_RagePickup(Fighter *);
 void fn_800ec41c(DebugMenu *);
-void fn_800ec420(DebugMenu *);
+void Load__9DebugMenuFv(DebugMenu *);
 u8 fn_800ebe0c(DebugMenu *, int);
 void fn_800bdd98(int);
-void fn_800bdde0(int);
+void Stop__7DisplayFv(int);
 void fn_80048be4(Fighter *, int);
 void fn_80254ff8(char *);
 void fn_8023f360(char *);
@@ -202,7 +202,7 @@ inline void ListSpawners(DebugMenu *menu) {
     }
 }
 /* carries out what belongs to an item of the menu that was just switched */
-extern "C" int fn_800eace0(DebugMenu *menu, int id) {
+extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     int item = fn_800eabb8(menu, id, 1);
     if (item == Invincible) {
         if (menu->on[item]) GM->damage = 3;
@@ -224,7 +224,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     }
     if (item == CameraFollow) {
         if (menu->on[FreeCamera]) {
-            fn_801471d8(&D_803a871c, D_803a871c.x50);
+            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(&D_803a871c);
                 if (GM->x234.b6) fn_80043d1c();
@@ -264,7 +264,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         menu->on[LevelReset] = 1;
     }
     if (item == SeePlayer && menu->on[SeePlayer]) {
-        if (menu->target && menu->target->brain && !menu->target->flags233.b1) fn_80040824(menu->target, sda13_m7708, 1);
+        if (menu->target && menu->target->brain && !menu->target->flags233.b1) Character_notify_ai_of_hit(menu->target, sda13_m7708, 1);
         menu->wait = 10;
     }
     if (item == KillTarget && menu->on[KillTarget]) {
@@ -288,7 +288,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->flags233.b1 && !IsBlocked(c)) fn_801bda40(10.0f, D_803c8678, c, 0, 0);
+        if (c && !c->flags233.b1 && !IsBlocked(c)) Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, 0);
     }
     if (item == GasTarget && menu->on[GasTarget]) {
         Fighter *c;
@@ -359,7 +359,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         if (menu->on[FreeCamera]) {
             fn_80147db8(&D_803a871c);
         } else {
-            fn_801471d8(&D_803a871c, D_803a871c.x50);
+            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(&D_803a871c);
                 if (GM->x234.b6) fn_80043d1c();
@@ -509,13 +509,13 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     }
     if (item == LoadSelections) {
         menu->on[item] = 0;
-        fn_800ec420(menu);
+        Load__9DebugMenuFv(menu);
     }
     if (fn_800ebe0c(menu, WorldSpawn) || fn_800ebe0c(menu, DebugLines) || item == LevelReset
         || item == LevelReset2 || item == LevelSoftReload || item == LevelHardReload)
         ((bool *)&sda13_m7068)[2] = !((bool *)&sda13_m7068)[2];
     if (item == ToggleUi) {
-        if (menu->on[item]) fn_800bdde0(sda13_m7504);
+        if (menu->on[item]) Stop__7DisplayFv(sda13_m7504);
         else fn_800bdd98(sda13_m7504);
     }
     if (item == SetUnreachable) {

@@ -25,9 +25,9 @@ struct Leash {
     }
 };
 extern "C" void fn_80168fc4(int *, Character *, Vec4 *, Vec4 *);
-extern "C" u8 fn_801f36a0(Leash *, Character *, Vec4 *);
+extern "C" u8 Attack__1OFP1Pi(Leash *, Character *, Vec4 *);
 extern "C" void fn_801f1b64(Leash *l, Character *c, Vec4 *to) {
-    if (l->v38() && fn_801f36a0(l, c, to)) l->MoveEnd(*to);
+    if (l->v38() && Attack__1OFP1Pi(l, c, to)) l->MoveEnd(*to);
     if (l->limit) {
         fn_80168fc4(&l->limit, c, &l->end, to);
         l->MoveEnd(*to);

@@ -15,7 +15,7 @@ typedef struct Item {
 extern char D_8005AEC0[];
 M2C_UNK __construct_array();
 
-Item *fn_80276650(Item *item) {
+Item *__ct__10E_80276650Fv(Item *item) {
     __construct_array(item->points, (s32)D_8005AEC0, 0, sizeof(Vector4), 0x20);
     item->owner = NULL;
     return item;

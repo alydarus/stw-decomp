@@ -54,8 +54,8 @@ extern Mtx D_803e0364;
 extern int D_80351b98[];
 extern double sin(double);
 extern double cos(double);
-void fn_8005ab0c(int *, f32 *, Mtx *);
-void fn_8005ab3c(int *, int, f32 *, Mtx *);
+void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
+void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
 inline static void set3(V4 *d, f32 x, f32 y, f32 z)
 {
   d->x = x;
@@ -89,9 +89,9 @@ inline static void bone(O *o, f32 *mm)
   E *e = o->q->a[o->anim_id];
   int k = (e->lo == 1) ? (e->b3c) : (0x3c);
   if (k == 0x3c)
-    fn_8005ab0c(&o->s5f4, mm, getm(o, D_80351b98[o->s5f4]));
+    WeaponVolume_world_points_single(&o->s5f4, mm, getm(o, D_80351b98[o->s5f4]));
   else
-    fn_8005ab3c(&o->s5f4, k, mm, getm(o, D_80351b98[k]));
+    WeaponVolume_world_points(&o->s5f4, k, mm, getm(o, D_80351b98[k]));
 }
 
 extern const f32 sda2_m3de0;

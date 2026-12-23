@@ -6,11 +6,11 @@
 struct Clip { char p[8]; float duration; };
 struct ClipTable { int p0[3]; Clip *clips[1]; };    /* Skeleton anim_data (skeleton_generated.h) */
 extern "C" void fn_8004ab74(Owner *, Owner *);
-struct A : Activity {
+struct A_800ade4c : Activity {
     char p10[1]; B8 f11;
     void f();
 };
-void A::f() {
+void A_800ade4c::f() {
     if (!f11.b0) {
         Owner *o = owner;
         int state = o->state;

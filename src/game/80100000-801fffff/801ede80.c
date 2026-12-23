@@ -7,7 +7,7 @@ typedef struct E { char p[0xbc]; R *progress; char pc0[0x254 - 0xc0]; int activi
 typedef struct O { char p[0x20]; E *owner; } O;
 extern unsigned __cvt_fp2unsigned(float);
 extern void fn_801edf44(O *, unsigned);
-void fn(O *o, unsigned a) {
+void fn_801ede80(O *o, unsigned a) {
     E *e = o->owner;
     int s = e->activity_id;
     if (s == 0x20 || s == 0x24 || s == 0x2b) {

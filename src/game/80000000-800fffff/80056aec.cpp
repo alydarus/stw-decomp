@@ -51,9 +51,9 @@ void strpad_fn(void) {
     sink(" %d"); /* 0x1ef */
 }
 typedef unsigned char u8;
-struct F {
-    F();
-    ~F();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *x8;
     int xc;
@@ -94,7 +94,7 @@ extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
 extern "C" C *fn_80075154(char *);
-extern "C" void fn_8000bbc8(F *);
+extern "C" void Close__10PackedFileFv(PackedFile *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
@@ -118,7 +118,7 @@ extern "C" void fn_80056aec(O *o) {
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
     else scpy(path, "");
     strcat(path, "ENTITIES\\character_progression.txt");
-    F f;
+    PackedFile f;
     fn_80007d68(&tmp, path);
     f.Open(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);
@@ -191,5 +191,5 @@ extern "C" void fn_80056aec(O *o) {
             o->x0[i] = v - 1;
         }
     }
-    fn_8000bbc8(&f);
+    Close__10PackedFileFv(&f);
 }

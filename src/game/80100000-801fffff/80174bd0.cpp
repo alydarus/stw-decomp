@@ -47,16 +47,16 @@ struct O {
     char p[0x20 - 4]; unsigned n; char q[0x2c - 0x24]; int *tab;
 };
 extern char D_8035B330[];
-extern "C" E *fn_8006a218(void *, int);
+extern "C" E *EntityManager_get_entity_mapped(void *, int);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" void fn_800668a0(void *);
+extern "C" void Entity_remove_from_update_list(void *);
 extern "C" void fn_80174bd0(O *o) {
     E *e;
     unsigned i;
     for (i = 0; i < o->n; i++) {
-        e = fn_8006a218(D_8035B330, o->tab[i]);
+        e = EntityManager_get_entity_mapped(D_8035B330, o->tab[i]);
         if (e) { Entity_set_enabled(e, 0); e->h(); }
     }
     o->k();
-    fn_800668a0(o);
+    Entity_remove_from_update_list(o);
 }

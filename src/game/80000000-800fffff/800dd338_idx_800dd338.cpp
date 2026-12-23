@@ -11,7 +11,7 @@ typedef struct Entry { char p0[0xc]; int id; } Entry;
 typedef struct Pool { Entry *entries; u16 x4; u16 cur; } Pool;
 typedef struct Obj { char p0[0x14]; Pool *pool; char p18[0x4c-0x18]; } Obj;
 
-extern "C" void fn_800dd51c(Obj *o);
+extern "C" void release__1OFv(Obj *o);
 
 static inline int *id_of(Entry *e) { return &e->id; }
 
@@ -19,5 +19,5 @@ extern "C" void idx_800dd338(Obj *o)
 {
     Pool *p = o->pool;
     *id_of(&p->entries[p->cur]) = -1;
-    fn_800dd51c(o);
+    release__1OFv(o);
 }

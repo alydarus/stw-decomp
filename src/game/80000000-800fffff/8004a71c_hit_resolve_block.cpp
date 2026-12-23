@@ -60,7 +60,7 @@ struct Ch {
 
 extern "C" {
 extern u8 sda_m7068[2];
-void fn_800a0954(Health *h, int a);
+void Health_break_shield(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
 void fn_80051cc4(Ch *c, Ch *by);
 void fn_800519ac(Ch *c, Ch *by);
@@ -68,10 +68,10 @@ void fn_80053ea4(Ai *ai, int on);
 void fn_80134e9c(void *steering, Ch *by, f32 k);
 void fn_80127128(void *navigator);
 void fn_80040524(Ch *c);
-void fn_80040824(Ch *c, Ch *by, int how);
+void Character_notify_ai_of_hit(Ch *c, Ch *by, int how);
 void fn_800210a4(Activity *a, Ch *by, int impact, int x);
 void fn_80020b5c(Activity *a, Ch *by, int level, int impact, int x);
-void FUN_8009fb18(Health *h, Ch *by);
+void CountX34__7TacticsFP9Character(Health *h, Ch *by);
 }
 
 static inline void set_0812(Activity *a)
@@ -94,7 +94,7 @@ static inline void hit_shield(Ch *c, u8 breakable, s16 dmg)
     if (breakable) {
         c->health.shield -= dmg;
         if (c->health.shield <= 0) {
-            fn_800a0954(&c->health, 0);
+            Health_break_shield(&c->health, 0);
             fn_8015e46c(c->health.owner, 0x20, -1);
         }
     }
@@ -144,7 +144,7 @@ extern "C" int hit_resolve_block(Ch *victim, Ch *by, void *at, int *dmg, bool fo
                 if (!victim->health.f42.b80) {
                     set_0812(&victim->activity);
                     fn_800210a4(&victim->activity, by, 0xf, 0);
-                    FUN_8009fb18(&victim->health, by);
+                    CountX34__7TacticsFP9Character(&victim->health, by);
                 } else {
                     set_0812(&victim->activity);
                     fn_80020b5c(&victim->activity, by, 2, 0xf, 0);
@@ -153,7 +153,7 @@ extern "C" int hit_resolve_block(Ch *victim, Ch *by, void *at, int *dmg, bool fo
                 victim->f235.b04 = 1;
             }
             by->f239.b08 = 1;
-            fn_80040824(victim, by, 0);
+            Character_notify_ai_of_hit(victim, by, 0);
             return 0;
         }
         if (victim->char_type == 0) fn_80040524(victim);

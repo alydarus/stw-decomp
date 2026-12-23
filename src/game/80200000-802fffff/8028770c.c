@@ -23,7 +23,7 @@ extern void fn_80288158(O *);
 extern void fn_802882e0(O *);
 extern void fn_80222f54(char *, V4 *, int, int, float);
 extern void fn_801472a8(char *, int);
-extern void fn_80022bbc(O *, int);
+extern void __dt__8ActivityFv(O *, int);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void add2(V3 *d, F *f, Actor *e) { set3(d, f->pos.x + e->pos.x, f->pos.y + e->pos.y, f->pos.z + e->pos.z); }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
@@ -53,7 +53,7 @@ O *fn_8028770c(O *p) {
             fn_80222f54(sda_m69c0 + 0x188, &t, 9, 0, 3.0f);
             fn_801472a8(D_803a871c, 3);
         }
-        fn_80022bbc(p, 0);
+        __dt__8ActivityFv(p, 0);
     }
     return p;
 }

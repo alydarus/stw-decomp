@@ -19,7 +19,7 @@ extern "C" void fn_8007b3ec(AnimPlayer *);
 extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 extern "C" int sda13_m6630;    /* random generator */
-extern "C" int fn_80206120(int *, int);    /* Rng_int */
+extern "C" int Rng_int(int *, int);    /* Rng_int */
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -68,7 +68,7 @@ struct Activity_803116A4 : Activity_8031BC48 {
 void Activity_803116A4::AnimEnded() {
     if (x10 == 0) {
         int id;
-        if (owner->anim.set->entries[27] && fn_80206120(&sda13_m6630, 1) == 0) id = 27;
+        if (owner->anim.set->entries[27] && Rng_int(&sda13_m6630, 1) == 0) id = 27;
         else id = 26;
         owner->Play(id, 1.0f, true);
     } else {

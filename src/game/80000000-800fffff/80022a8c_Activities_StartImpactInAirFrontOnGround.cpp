@@ -18,7 +18,7 @@ struct Activity_801cc950 : Activity {
     Activity_801cc950(Character *, void *, u8);
     virtual ~Activity_801cc950();
 };
-extern "C" void fn_80022a8c(ActivitySlot *slot, void *a, u8 b) {
+extern "C" void Activities_StartImpactInAirFrontOnGround(ActivitySlot *slot, void *a, u8 b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_801cc950(slot->owner, a, b);
     fn_80022bb8(slot->storage, 0);

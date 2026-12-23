@@ -30,18 +30,18 @@ typedef struct T {
     f32 x74; char p78[0x84 - 0x78]; f32 x84; f32 x88; f32 x8c; f32 x90;
 } T;
 extern int sda_m6630;
-extern void fn_801374a0(T *);
-extern f32 fn_80206100(int *);
-static inline f32 frand(f32 a) { f32 r = fn_80206100(&sda_m6630); return r * a; }
-static inline f32 frange(f32 lo, f32 w) { return lo + fn_80206100(&sda_m6630) * w; }
-extern X *fn_800e9124(void *);
-extern void fn_8012a564(C *, u32, bool);
+extern "C" void fn_801374a0(T *);
+extern "C" f32 Rng_float(int *);
+static inline f32 frand(f32 a) { f32 r = Rng_float(&sda_m6630); return r * a; }
+static inline f32 frange(f32 lo, f32 w) { return lo + Rng_float(&sda_m6630) * w; }
+extern "C" X *AttackTable_get(void *);
+extern "C" void fn_8012a564(C *, u32, bool);
 struct D3 { float x, y, z; D3(float a, float b, float c) { x = a; y = b; z = c; } };
-extern double fn_802d1ea0(double, double);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
-extern void fn_80136414(D *, V3 *, void *, int);
-extern u8 fn_8013c778(T *);
+extern "C" double atan2(double, double);
+extern "C" double cos(double);
+extern "C" double sin(double);
+extern "C" void fn_80136414(D *, V3 *, void *, int);
+extern "C" u8 fn_8013c778(T *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -55,7 +55,7 @@ static inline void tick(T *t) {
     t->x74 -= t->x28->x118;
     if (t->x3c) fn_801374a0(t);
 }
-static inline f32 angTo(A *to, A *from) { return (f32)fn_802d1ea0(to->pos_x - from->pos_x, to->pos_z - from->pos_z); }
+static inline f32 angTo(A *to, A *from) { return (f32)atan2(to->pos_x - from->pos_x, to->pos_z - from->pos_z); }
 extern "C" void fn_8013c19c(T *t) {
     A *a = t->x2c;
     if (a->flags233.a4) {
@@ -63,9 +63,9 @@ extern "C" void fn_8013c19c(T *t) {
         if (t->x90 > 3.1415927f || t->x8c > 3.1415927f) {
             t->x8c = a->yaw;
             ang = t->x2c->yaw;
-            f32 r = fn_80206100(&sda_m6630) - 0.5f;
+            f32 r = Rng_float(&sda_m6630) - 0.5f;
             t->x90 = wrap(r + ang, 6.2831855f);
-            t->x88 = 0.031415928f + 0.25f * (3.1415927f * fn_80206100(&sda_m6630));
+            t->x88 = 0.031415928f + 0.25f * (3.1415927f * Rng_float(&sda_m6630));
         }
         {
             f32 d = wrap(t->x90 - t->x8c, 6.2831855f);
@@ -78,16 +78,16 @@ extern "C" void fn_8013c19c(T *t) {
                 t->x8c = wrap(t->x8c, 6.2831855f);
             } else {
                 w = wrap(angTo(t->x3c, t->x2c) - t->x90, 6.2831855f);
-                w *= 0.5f + fn_80206100(&sda_m6630);
-                w = (1.5707964f - 0.5f * fn_80206100(&sda_m6630) * 3.1415927f) + w;
+                w *= 0.5f + Rng_float(&sda_m6630);
+                w = (1.5707964f - 0.5f * Rng_float(&sda_m6630) * 3.1415927f) + w;
                 t->x90 = wrap(w + t->x90, 6.2831855f);
-                t->x88 = 0.25f * (3.1415927f * fn_80206100(&sda_m6630)) + 0.031415928f;
+                t->x88 = 0.25f * (3.1415927f * Rng_float(&sda_m6630)) + 0.031415928f;
             }
         }
         {
             an = t->x8c;
-            sn = fn_802d17a8(an);
-            f32 c = fn_802d1d10(an);
+            sn = cos(an);
+            f32 c = sin(an);
             f32 x = 4.0f;
             f32 y = 0.0f;
             f32 z = 0.0f;
@@ -123,7 +123,7 @@ extern "C" void fn_8013c19c(T *t) {
                 q->x24d.a3 = 1;
                 c = t->x30;
                 c->xac = 0x31;
-                x = fn_800e9124(c->x24);
+                x = AttackTable_get(c->x24);
                 setr(c, x->x48, x->x70);
                 c->x3c.a3 = 1;
                 c->xc8 = 1;

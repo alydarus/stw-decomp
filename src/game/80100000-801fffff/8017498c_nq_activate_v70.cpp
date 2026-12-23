@@ -78,11 +78,11 @@ struct World { char x0[0x40]; float x40; };
 extern World D_8035B330;
 /* activates (800669d8), stores the request, start time and on-flag, then calls its virtual 70 */
 struct Nq : VT { char x4[0x34 - 4]; int x34; int x38; float x3c; char x40[8]; unsigned char x48; };
-int fn_800669d8(void);
-void fn_80066840(void *);
-void fn_80174c70(void *);
+extern "C" int FUN_800669d8(void);
+extern "C" void fn_80066840(void *);
+extern "C" void fn_80174c70(void *);
 void fn_8017498c(Nq *p, int a) {
-    if ((unsigned char)fn_800669d8() != 0) {
+    if ((unsigned char)FUN_800669d8() != 0) {
         p->x38 = a;
         p->x48 = 1;
         p->x34 = 0;

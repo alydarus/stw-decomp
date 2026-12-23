@@ -10,12 +10,12 @@ extern O *sda_m7708;
 extern float sda_m8000;
 extern char sda_m6630;
 extern void *sda_m6a54;
-extern float fn_80012ad0(float *);
-extern int fn_80206140(void *, int, int);
+extern float fabsf_ptr(float *);
+extern int Rng_range(void *, int, int);
 extern void fn_80197514(void *, V4 *);
 extern void fn_80197228(void *, V4 *);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
-void fn(O *o, float f) {
+void fn_800438e4(O *o, float f) {
     V4 a;
     V4 b;
     V4 c;
@@ -25,7 +25,7 @@ void fn(O *o, float f) {
     int n;
     u8 flag;
     M *m;
-    t = 10.0f * fn_80012ad0(&f);
+    t = 10.0f * fabsf_ptr(&f);
     if (t > 3.1415927f) t = 3.1415927f;
     flag = 0;
     n = (int)((0.5f * sda_m8000) * (0.31830987f * (3.1415927f - t)));
@@ -33,7 +33,7 @@ void fn(O *o, float f) {
         n >>= 2;
         flag = 1;
     }
-    if (fn_80206140(&sda_m6630, 0, n + 1) != 0) return;
+    if (Rng_range(&sda_m6630, 0, n + 1) != 0) return;
     m = o->bone_matrices;
     set4(&a, m->b0, m->b1, m->b2, w);
     set4(&b, m->a0, m->a1, m->a2, w);

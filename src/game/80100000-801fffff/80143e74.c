@@ -19,8 +19,8 @@ typedef struct O {
     char p40[0x10]; f32 x50; char p54[0x8c - 0x54]; s8 x8c;
 } O;
 extern int sda_m6630;
-extern int fn_80206120(int *, int);
-extern T *fn_800e9124(void *);
+extern int Rng_int(int *, int);
+extern T *AttackTable_get(void *);
 extern void fn_8007bad8(const char *, ...);
 extern void fn_8007bb7c(void);
 extern f32 sda2_m5f34, sda2_m5f14, sda2_m5f4c;
@@ -82,8 +82,8 @@ void fn_80143e74(O *o, u8 flag) {
     if (o->x50 <= sda2_m5f34) {
         o->x34->f = 0;
         best = -1;
-        t = fn_800e9124(o->x2c);
-        r = fn_80206120(&sda_m6630, 100);
+        t = AttackTable_get(o->x2c);
+        r = Rng_int(&sda_m6630, 100);
         for (i = 0; r >= 0 && i < 10; i++) {
             if (r <= t->x20[i] && !isbad(t->x2a[i]) && (t->x2a[i] & 2) != 2) {
                 best = i;
@@ -104,7 +104,7 @@ void fn_80143e74(O *o, u8 flag) {
                     s->x0 = d;
                     s->x9 = 1;
                     o->x8c = best;
-                    o->x50 = sda2_m5f4c + fn_80206120(&sda_m6630, 2);
+                    o->x50 = sda2_m5f4c + Rng_int(&sda_m6630, 2);
                 }
             }
         }

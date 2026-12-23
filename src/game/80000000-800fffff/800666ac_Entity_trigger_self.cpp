@@ -10,7 +10,7 @@ struct Entity {
     u16 x4;
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" void fn_80066f40(void *manager, u32 id, Entity *);
-extern "C" void fn_800666ac(Entity *e) {
-    if (e->x4) fn_80066f40(D_8035b330, e->x4, e);
+extern "C" void EntityManager_trigger(void *manager, u32 id, Entity *);
+extern "C" void Entity_trigger_self(Entity *e) {
+    if (e->x4) EntityManager_trigger(D_8035b330, e->x4, e);
 }

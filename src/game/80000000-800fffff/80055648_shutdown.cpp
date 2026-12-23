@@ -8,15 +8,15 @@ struct Q { virtual void a0(); virtual void a1(); virtual void a2(); virtual void
 struct Pp { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32(); virtual void b33(); virtual void b34(); virtual void b35(); virtual void b36(); virtual void b37(); virtual void b38(); virtual void b39(); virtual void b40(); virtual void b41(); virtual void b42(); virtual Q *q(); };
 struct Z { char pad[0x20]; float f; unsigned char flag; char pad2[0xd0 - 0x25]; char sub[4]; };
 struct O { char pad[0xbc]; Z *z; void *c0; char pad2[0x5f0 - 0xc4]; Pp *p; };
-extern void fa(Z *); extern void fb(O *, int); extern void fc(O *); extern "C" void Score_update(void *); extern void fe(void *);
-extern void ff(); extern void fg(O *);
+extern "C" void fn_80055858(Z *); extern "C" void fn_80047100(O *, int); extern "C" void fn_80055e64(O *); extern "C" void Score_update(void *); extern "C" void fn_801ed92c(void *);
+extern "C" void fn_8022af2c(); extern "C" void fn_80049998(O *);
 static inline bool chk(Z *z) { bool b = false; if (z->flag) { if (z->f <= 0.0f) b = true; } return b; }
 extern "C" void fn_80055648(O *o) {
-    fa(o->z);
-    if (chk(o->z)) { fb(o, 1); o->z->flag = 0; }
-    fc(o);
+    fn_80055858(o->z);
+    if (chk(o->z)) { fn_80047100(o, 1); o->z->flag = 0; }
+    fn_80055e64(o);
     Score_update(o->z->sub);
-    fe(o->c0);
-    if (o->p) { Q *q = o->p->q(); if (q) { q->q160(); ff(); } }
-    fg(o);
+    fn_801ed92c(o->c0);
+    if (o->p) { Q *q = o->p->q(); if (q) { q->q160(); fn_8022af2c(); } }
+    fn_80049998(o);
 }

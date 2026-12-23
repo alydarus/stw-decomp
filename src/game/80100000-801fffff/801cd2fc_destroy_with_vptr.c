@@ -6,14 +6,14 @@ typedef struct Sound { u32 id; void *range; } Sound;
 typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; s32 id; const void *vtbl; u8 x10[0x28 - 0x10]; Sound sound; } Act;
 extern char D_8032FE9C[];
 void fn_8018109c(Sound *);
-void fn_80022bbc(Act *, int);
+void __dt__8ActivityFv(Act *, int);
 Act *fn_801cd2fc(Act *p) {
     if (p != 0) {
         p->vtbl = D_8032FE9C;
         if (p->sound.range != 0) fn_8018109c(&p->sound);
         p->owner->flags236.b2 = 1;
         p->owner->flags236.b5 = 1;
-        fn_80022bbc(p, 0);
+        __dt__8ActivityFv(p, 0);
     }
     return p;
 }

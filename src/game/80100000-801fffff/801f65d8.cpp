@@ -24,7 +24,7 @@ typedef struct Hud {
 extern "C" GG D_80360434;
 extern "C" char D_8035b330[];
 extern "C" Hud *sda_m7504;
-extern "C" void *fn_8006a218(char *, int);
+extern "C" void *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_800c8f38(char *, void *);
 extern "C" void fn_800c8edc(char *, void *);
 extern "C" void fn_80066840(O *);
@@ -33,7 +33,7 @@ extern "C" void fn_801f65d8(O *o) {
     float zero = 0.0f;
     unsigned i;
     for (i = 0; i < o->count; i++) {
-        void *e = fn_8006a218(D_8035b330, o->targets[i]);
+        void *e = EntityManager_get_entity_mapped(D_8035b330, o->targets[i]);
         float v = o->times[i];
         if (v != zero) {
             o->timers[i] = D_80360434.v + v;

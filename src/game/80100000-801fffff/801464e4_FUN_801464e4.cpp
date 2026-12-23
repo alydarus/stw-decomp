@@ -34,6 +34,6 @@ struct SquadList {
     SquadArray squads;
     u32 used;
     ~SquadList();
-    void operator delete(void *);    /* 0x80268d78 */
+    void operator delete(void *p) { fn_80268d78(p); }
 };
 SquadList::~SquadList() {}

@@ -1,4 +1,4 @@
-/* 800bd634 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800bd634 */
+/* 800bd634 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SetPages__13UserInterfaceFP4PageP4PageP4Page */
 #include "match/user_interface.h"
 typedef unsigned char u8;
 
@@ -51,7 +51,7 @@ static const char *earlierText[10] = {
     "/",
 };
 
-void fn_800bd634(UserInterface *o, void *a, void *b, void *c) {
+void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, void *b, void *c) {
 
     u8 i;
 

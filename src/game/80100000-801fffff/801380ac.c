@@ -26,7 +26,7 @@ typedef struct {
     float weight;
 } TacticalModule;
 extern float fn_800a174c(Tactics *, u8, u8, Character *);
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 static inline u8 step(u8 cur, u8 tgt) {
     u8 delta = (tgt - cur) & 7;
     if (delta > 4) return (cur + 7) & 7;
@@ -45,7 +45,7 @@ u8 fn_801380ac(TacticalModule *o, u8 cur, u8 tgt, float rangeSq) {
             r = fn_800a174c(&o->body->tactics, i, 1, o->owner);
             if (o->body->tactics.place[i].taken & 1) {
                 float t = o->weight - r;
-                if (fn_80012ad0(&t) < 1.5f) return 0;
+                if (fabsf_ptr(&t) < 1.5f) return 0;
             }
         }
     } else goto distant;

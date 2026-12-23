@@ -17,7 +17,7 @@ typedef struct {
 
 extern u8 sda_m6cbd;
 extern int sda_m6630;
-extern int fn_80206120(void *rng, int max);
+extern int Rng_int(void *rng, int max);
 extern u8 fn_802668d4(void *obj, void *item);
 extern Handle *fn_8015f234(float f);
 extern void fn_802668a8(void *obj, int mode);
@@ -36,7 +36,7 @@ static inline void *list_nth(Node *n, int k)
 void fn_8017e694(Picker *p, float f)
 {
     if (sda_m6cbd) {
-        p->chosen = list_nth(p->list, fn_80206120(&sda_m6630, p->count - 1));
+        p->chosen = list_nth(p->list, Rng_int(&sda_m6630, p->count - 1));
         if (p->chosen) {
             if (p->handle) {
                 if (!fn_802668d4(p->handle->obj, p->chosen))

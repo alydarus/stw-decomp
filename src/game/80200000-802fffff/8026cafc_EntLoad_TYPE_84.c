@@ -17,7 +17,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 s32 fn_8002ecd4(s32, s32, s32);
-s32 fn_8002f1a8(s32, s32, s32);
+s32 __ct__10D_803141d8Fii(s32, s32, s32);
 s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 char *fn_8026cafc(S8026cafc *arg0, S8026cafcb **arg1) {
@@ -27,7 +27,7 @@ char *fn_8026cafc(S8026cafc *arg0, S8026cafcb **arg1) {
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0x60, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-     var_r31 = fn_8002f1a8(var_r31, temp_r30->x70, temp_r30->x74);
+     var_r31 = __ct__10D_803141d8Fii(var_r31, temp_r30->x70, temp_r30->x74);
     }
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) temp_r30->x3c;
     EntityZone_add_entity((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);

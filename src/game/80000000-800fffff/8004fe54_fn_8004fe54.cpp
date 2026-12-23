@@ -22,7 +22,7 @@ struct Rnd { u32 seed; };
 extern Rnd D_80479650;
 extern "C" {
 void fn_8015a14c(int id, V3 *at, int c);
-f32 fn_80206100(Rnd *rng);
+f32 Rng_float(Rnd *rng);
 void fn_800214dc(HitActivity *a, Ch *from, f32 time, int amount, u8 down, u8 flag);
 }
 
@@ -41,7 +41,7 @@ extern "C" void fn_8004fe54(Ch *c, Ch *from, u8 heavy) {
         c->char_type == 0x27 || c->char_type == 0x26 || c->char_type == 0x1f)
         return;
     amount = (int)(250.0f * sda_m7708->progress->hit_damage(0));
-    time = 10.0f + fn_80206100(&D_80479650);
+    time = 10.0f + Rng_float(&D_80479650);
     if (heavy) {
         time = 2.0f;
         amount = (int)(300.0f * sda_m7708->progress->hit_damage(0) + 1.0f);

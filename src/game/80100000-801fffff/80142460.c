@@ -6,12 +6,12 @@ typedef struct P { char p0[0x310]; char x310[0x24]; float x334; char p338[0x350 
 typedef struct M { char p0[0x138]; unsigned int x138; } M;
 typedef struct T { char p0[0x28]; M *x28; P *x2c; char p30[0xc]; P *x3c; char p40[0xc]; float x4c; char p50[0x14]; B8 x64; } T;
 extern int sda_m6630;
-extern float fn_80206100(int *);
+extern float Rng_float(int *);
 extern void ResetAttackInterval__7TacticsFv(void *);
 extern void ScaleAttackInterval__7TacticsFf(void *, float);
 extern void SetAttackSelectionFrames__7TacticsFi(void *, int);
 extern void ResetAttackSelectionFrames__7TacticsFv(void *);
-extern void fn_80143d3c(T *);
+extern void MeleeModule_choose_state(T *);
 
 static inline void rate(T *t, float s) {
     float z0 = 0.0f;
@@ -19,7 +19,7 @@ static inline void rate(T *t, float s) {
     ScaleAttackInterval__7TacticsFf(t->x2c->x310, s);
     a = 0.1f * (float)t->x2c->x350;
     if (t->x3c && t->x3c->x334 > 0.1f * (float)t->x3c->x350) a = 1.0f;
-    t->x4c = 0.5f * (a * fn_80206100(&sda_m6630)) + z0;
+    t->x4c = 0.5f * (a * Rng_float(&sda_m6630)) + z0;
     t->x4c = 0.5f * a + t->x4c;
 }
 
@@ -51,12 +51,12 @@ void fn_80142460(T *t) {
     case 5:
         t->x64.b7 = 1;
         k = 1;
-        fn_80143d3c(t);
+        MeleeModule_choose_state(t);
         break;
     }
     if (!j) ResetAttackSelectionFrames__7TacticsFv(t->x2c->x310);
     if (!k && t->x64.b7) {
         t->x64.b7 = 0;
-        fn_80143d3c(t);
+        MeleeModule_choose_state(t);
     }
 }

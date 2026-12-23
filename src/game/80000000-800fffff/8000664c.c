@@ -13,7 +13,6 @@ char sample_pattern[0x18];
 char vfilter[4];
 } G;
 typedef struct { u8 b[7]; } K7;
-extern const K7 sda2_m215c;
 extern int sda2_m7ffc;
 extern int sda2_m8000;
 extern C3 sda_m7ff0;
@@ -39,7 +38,7 @@ static inline void put(G *g, u8 l, u8 a) {
     u8 rem = l - a * 2;
     unsigned int m;
     u8 d = rem / 3;
-    K7 k = sda2_m215c; /* .sbss2 (zero) aggregate-init template: source is a u8 k[7] = {0} local, all 7 bytes overwritten */
+    K7 k = {{0}}; /* the zero templates are 804801a4 and 804801ac, one for each inlined copy */
     m = a; m = m - h;
     k.b[0] = h;
     k.b[1] = (int)m;

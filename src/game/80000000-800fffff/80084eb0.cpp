@@ -67,7 +67,7 @@ Edge *fn_80085450(Path *, s16);
 u8 fn_80085610(Mark *);
 u8 fn_800855f8(Mark *);
 int fn_80085314(Path *, s16, Link *);
-void fn_800856a4(Mark *, f32);
+void Set__6ValuesFf(Mark *, f32);
 void fn_80085640(Mark *);
 u8 fn_8008538c(Path *, Link *);
 void fn_80085588(Heap *, Link *, int);
@@ -111,7 +111,7 @@ int fn_80084eb0(Path *o, int *steps)
             next.from = cur.to;
             next.to = l->to;
             next.cost = cost + V4(node->pos.x - o->goal.x, node->pos.y - o->goal.y, node->pos.z - o->goal.z).Len();
-            fn_800856a4(mark, cost);
+            Set__6ValuesFf(mark, cost);
             if (slot == -1) {
                 fn_80085640(mark);
                 if (!fn_8008538c(o, &next)) {

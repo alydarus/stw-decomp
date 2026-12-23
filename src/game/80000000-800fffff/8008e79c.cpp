@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 extern "C" char D_8031af88[], D_8031af7c[], D_8031af70[], D_8031af64[], D_8031af58[], D_80316c4c[];
-extern "C" void fn_8008e8ec(void *);
+extern "C" void __ct__10ModelTableFv(void *);
 
 struct CharacterKind {
     char p0[0x2c];
@@ -17,7 +17,7 @@ struct CharacterKind {
 extern "C" CharacterKind *fn_8008e79c(CharacterKind *kind) {
     f32 width;
     f32 height;
-    fn_8008e8ec(kind);
+    __ct__10ModelTableFv(kind);
     kind->interfaces[0] = D_8031af88;
     kind->interfaces[1] = D_8031af7c;
     kind->interfaces[2] = D_8031af70;

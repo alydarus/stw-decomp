@@ -41,7 +41,7 @@ extern "C" inline void fn_8008e1e4(S *s, E *a, const int &i, const int &j) {
     a[j] = s->spare;
 }
 
-inline void fn_8008d9cc(S *s, E *a, int lo, int hi, Cmp cmp, const int &cutoff) {
+extern "C" inline void fn_8008d9cc(S *s, E *a, int lo, int hi, Cmp cmp, const int &cutoff) {
     if (lo + cutoff <= hi) {
         E pivot = fn_8008e33c(s, a, lo, hi, cmp);
         int i = lo, j = hi - 1;

@@ -6,8 +6,8 @@
 struct Ob { char p[0xc4]; int k; };
 struct P { char p[0x2dc]; char fl[0x40]; };
 struct T { char p[0x20]; Ob *o; char q[0x34]; int st; signed char idx; };
-P *getp(void);
-void fn_8014ccc4(T *t, int n) {
+extern "C" P *fn_80155e18(void);
+extern "C" void fn_8014ccc4(T *t, int n) {
   switch (t->st) {
   case 16: case 17: case 18:
     if (n < 0x10) { if (n == 3) goto sto; break; }
@@ -15,7 +15,7 @@ void fn_8014ccc4(T *t, int n) {
     sto:
     t->st = n;
     break;
-  case 11: { int i = t->idx; P *p = getp(); p->fl[i] = 1; t->st = n; } break;
+  case 11: { int i = t->idx; P *p = fn_80155e18(); p->fl[i] = 1; t->st = n; } break;
   case 19: if (n == 0x14) t->st = n; break;
   case 3:
     if (n == 0x13) t->st = n;

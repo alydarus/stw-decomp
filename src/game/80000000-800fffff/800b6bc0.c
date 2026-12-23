@@ -30,7 +30,7 @@ static inline void restart(E *e) {
     e->anim_frame = 0;
     FUN_800abb38(e->anim, e->anim);
 }
-void fn_800b6bc0(S *s) {
+void LeaveEnded__17Activity_8031C08CFv(S *s) {
     E *e = s->x4;
     switch (e->anim_id) {
     case 0xa9: case 0xa6: case 0xa7:

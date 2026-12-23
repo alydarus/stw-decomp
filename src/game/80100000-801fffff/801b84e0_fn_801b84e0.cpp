@@ -26,7 +26,7 @@ struct Thrower {
 
 extern "C" {
 extern int sda_m6630;
-f32 fn_80206100(int *seed);
+f32 Rng_float(int *seed);
 }
 
 extern "C" void fn_801b84e0(Thrower *th, const V3 *target, const V3 *origin, V3 *vel, f32 r) {
@@ -35,9 +35,9 @@ extern "C" void fn_801b84e0(Thrower *th, const V3 *target, const V3 *origin, V3 
     f32 z = target->z;
     if (r > 0.0f) {
         f32 lo;
-        x += (lo = -r) + r * (2.0f * fn_80206100(&sda_m6630));
-        y += lo + r * (2.0f * fn_80206100(&sda_m6630));
-        z += lo + r * (2.0f * fn_80206100(&sda_m6630));
+        x += (lo = -r) + r * (2.0f * Rng_float(&sda_m6630));
+        y += lo + r * (2.0f * Rng_float(&sda_m6630));
+        z += lo + r * (2.0f * Rng_float(&sda_m6630));
     }
     V3 d(x - origin->x, y - origin->y, z - origin->z);
     f32 len = sqrtf(d.x * d.x + d.z * d.z);

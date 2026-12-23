@@ -8,7 +8,7 @@ extern char D_803d6c24[];
 struct Gx { char pad[0x14]; char f14[0x40]; };
 extern Gx g_x_8038d9e0;
 extern W *sda13_m69c0;
-extern "C" void fn_8028bbcc(void *);
+extern "C" void Stop__9ParticlesFv(void *);
 extern "C" void fn_800e0794(void *, int);
 extern "C" void fn_802755d0(void *, void *);
 extern "C" void fn_80200fe8(void *);
@@ -16,7 +16,7 @@ extern "C" void fn_80283f64(O *o) {
     switch (o->p->weapon_kind) {
     case 0:
     case 0x19:
-        fn_8028bbcc(D_80455eec);
+        Stop__9ParticlesFv(D_80455eec);
         if ((signed char)o->b48 != -1) {
             fn_800e0794(g_x_8038d9e0.f14, o->b48);
             *(signed char *)&o->b48 = -1;

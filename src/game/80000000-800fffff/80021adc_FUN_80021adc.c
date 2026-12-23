@@ -4,10 +4,10 @@
 #include "match/ctx.h"
 typedef struct Character Character;
 typedef struct Activity { u16 flags; u16 pad2; Character *owner; int id; } Activity;
-void fn_8001e0f4(Activity *);
+void Stop__17Activity_8001e0f4Fv(Activity *);
 
 void fn_80021adc(Activity *activity) {
     if (activity->id == 0x6B) {
-        fn_8001e0f4(activity);
+        Stop__17Activity_8001e0f4Fv(activity);
     }
 }

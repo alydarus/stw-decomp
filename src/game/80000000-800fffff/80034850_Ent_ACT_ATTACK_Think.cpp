@@ -24,11 +24,11 @@ struct O { char p[0x1c]; F8 f1c; char p1d[3]; C *owner; char p24[0x50 - 0x24]; u
 extern A *sda_m6c50;
 extern T *sda_m7708;
 extern char D_8035b330[];
-extern "C" G *fn_8006a218(char *, unsigned int);
+extern "C" G *EntityManager_get_entity_mapped(char *, unsigned int);
 extern "C" {
 void fn_800e786c(A *, int, int, int);
 void fn_8001edc4(F8 *);
-void fn_800666ac(O *);
+void Entity_trigger_self(O *);
 void fn_800440ec(C *, int, int);
 }
 static inline u8 isDead(T *t) {
@@ -58,13 +58,13 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
         BB *b = a->navigator;
         T *t;
         if (b->f3c.a4) {
-            if (b->target_uid) t = fn_8006a218(D_8035b330, b->target_uid)->get();
+            if (b->target_uid) t = EntityManager_get_entity_mapped(D_8035b330, b->target_uid)->get();
             else t = 0;
         } else {
             t = b->target;
         }
         if (!t) {
-            T *t2 = fn_8006a218(D_8035b330, o->target)->get();
+            T *t2 = EntityManager_get_entity_mapped(D_8035b330, o->target)->get();
             if (t2 && !t2->f233.a1 && !isDead(t2)) {
                 fn_800e786c(a, o->target, 0, 1);
             } else if (t2 != sda_m7708) {
@@ -80,7 +80,7 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
         o->f1c.a1 = 0;
         c = o->owner;
         if (o->squad_filter) c->f239.a3 = 1;
-        fn_800666ac(o);
+        Entity_trigger_self(o);
         if (!o->f1c.a1 && c->order_cur == o) fn_800440ec(c, c->order_default, 1);
     }
 }

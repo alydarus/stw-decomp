@@ -11,12 +11,12 @@ typedef struct {
 } Ent_KILLZONE;
 
 extern void fn_801d3b78(Ent_KILLZONE *killzone, Character *target);
-extern void fn_800668a0(Ent_KILLZONE *killzone);
+extern void Entity_remove_from_update_list(Ent_KILLZONE *killzone);
 
 void Ent_KILLZONE_vm8(Ent_KILLZONE *killzone) {
     while (killzone->target_count != 0) {
         killzone->target_count--;
     }
     fn_801d3b78(killzone, 0);
-    fn_800668a0(killzone);
+    Entity_remove_from_update_list(killzone);
 }

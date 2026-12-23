@@ -87,7 +87,8 @@ struct C_8032fb58 : B {
     }
     virtual ~C_8032fb58();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" C_8032fb58 *fn_802708cc(int a, S **pp) {

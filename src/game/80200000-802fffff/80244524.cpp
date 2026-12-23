@@ -24,7 +24,7 @@ typedef struct T {
     Box box; Q *sprite; void *vectors; void *directions;
 } T;
 extern "C" char D_8038b774[];
-extern "C" void fn_800a94d8(void *, int, int);
+extern "C" void Set__8ItemListFii(void *, int, int);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
     if (pl->next != 0xffff) {
@@ -74,6 +74,6 @@ extern "C" void fn_80244524(T *t, Pool *p0, Q *q0, void *a, void *b, float f) {
             t->quads[n] = &t->pool->quads[(u16)(h * 16 + j)];
             n++;
         }
-        fn_800a94d8(D_8038b774, (int)(t->pool->blocks[h].page), qx);
+        Set__8ItemListFii(D_8038b774, (int)(t->pool->blocks[h].page), qx);
     }
 }

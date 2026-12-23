@@ -21,8 +21,8 @@ typedef struct {
     G28 a50[8]; G2c a190[8]; G28 a2f0[8]; Tab *x430;
 } O;
 extern int sda_m6630;
-extern int fn_80206140(void *, int, int);
-extern f32 fn_80206100(void *);
+extern int Rng_range(void *, int, int);
+extern f32 Rng_float(void *);
 extern u8 fn_801fd21c(G28 *, V4 *, void *, f32, f32);
 extern u8 fn_801fb98c(G2c *, V4 *, void *, void *, f32, f32);
 extern u8 fn_801fd1e8(G28 *, V4 *, void *, f32, f32);
@@ -147,7 +147,7 @@ u8 fn_801fafcc(O *o, void *arg, f32 f) {
                     char *em = o_emitter(o, 0);
                     g->id = fn_801f8c24(o->x430->a, o->x430->b, g->d);
                     h = g_h(g);
-                    emit(em, fn_80206140(&sda_m6630, 0, 2), h);
+                    emit(em, Rng_range(&sda_m6630, 0, 2), h);
                     place(&g->h, px, py, pz);
                     o->x34++;
                     {
@@ -163,13 +163,13 @@ u8 fn_801fafcc(O *o, void *arg, f32 f) {
                 }
             }
         }
-        if (o->x38 < 8 && fn_80206140(&sda_m6630, 0, 10) == 0) {
+        if (o->x38 < 8 && Rng_range(&sda_m6630, 0, 10) == 0) {
             int i;
             for (i = 0; i < 8; i++) {
                 if (wof(o->a190[i].h) == 0xffffffff) {
                     G2c *g = &o->a190[i];
                     Tab *tb = o->x430;
-                    g->x28 = 15.0f * fn_80206100(&sda_m6630);
+                    g->x28 = 15.0f * Rng_float(&sda_m6630);
                     g->id = fn_801f8c24(tb->c, tb->d, g->d);
                     place(&g->h, px, py, pz);
                     o->x38++;
@@ -177,7 +177,7 @@ u8 fn_801fafcc(O *o, void *arg, f32 f) {
                 }
             }
         }
-        if (o->x0 && o->x3c < 8 && fn_80206140(&sda_m6630, 0, 5) == 0) {
+        if (o->x0 && o->x3c < 8 && Rng_range(&sda_m6630, 0, 5) == 0) {
             int i;
             for (i = 0; i < 8; i++) {
                 if (wof(g_h(&o->a2f0[i])) == 0xffffffff) {

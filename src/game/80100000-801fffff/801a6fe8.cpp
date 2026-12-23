@@ -45,8 +45,8 @@ extern "C" f32 sda13_m7528;
 extern "C" Rng sda13_m6630;
 extern "C" const f32 sda2_m5110;
 extern "C" u8 fn_801a75e8(P *, f32);
-extern "C" int fn_80206140(Rng *, int, int);
-extern "C" f32 fn_80206100(Rng *);
+extern "C" int Rng_range(Rng *, int, int);
+extern "C" f32 Rng_float(Rng *);
 extern "C" V3 fn_801921fc(void *, u16);
 extern "C" void fn_801a7bc4(Ctx *, Box *);
 extern "C" void fn_80191fe4(void *);
@@ -88,12 +88,12 @@ u8 fn_801a6fe8(P *p, Src *s, int *cnt, Ctx *ctx, u8 full, f32 dt)
                 int r = 0;
                 Ent *e;
                 f32 ox, oy, oz;
-                if (def->nent > 1) r = fn_80206140(&sda13_m6630, 0, def->nent - 1);
+                if (def->nent > 1) r = Rng_range(&sda13_m6630, 0, def->nent - 1);
                 e = &def->ent[r];
                 sl.set(e->t0, e->dur);
-                ox = def->lo[0] + fn_80206100(&sda13_m6630) * (def->hi[0] - def->lo[0]);
-                oy = def->lo[1] + fn_80206100(&sda13_m6630) * (def->hi[1] - def->lo[1]);
-                oz = def->lo[2] + fn_80206100(&sda13_m6630) * (def->hi[2] - def->lo[2]);
+                ox = def->lo[0] + Rng_float(&sda13_m6630) * (def->hi[0] - def->lo[0]);
+                oy = def->lo[1] + Rng_float(&sda13_m6630) * (def->hi[1] - def->lo[1]);
+                oz = def->lo[2] + Rng_float(&sda13_m6630) * (def->hi[2] - def->lo[2]);
                 {
                     Buf *b;
                     V3 q;

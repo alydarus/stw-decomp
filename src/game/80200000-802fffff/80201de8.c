@@ -65,8 +65,8 @@ typedef struct
 } A;
 extern M44 D_803d67d8;
 extern int D_80351b98[];
-extern void fn_8005ab0c(int *, M44 *, M44 *);
-extern void fn_8005ab3c(int *, int, M44 *, M44 *);
+extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 inline static M44 *getm(E *q, int v)
 {
   u8 idx;
@@ -91,9 +91,9 @@ inline static void body(E *e, M44 *m)
   else
     v = 0x3c;
   if (v == 0x3c)
-    fn_8005ab0c(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
+    WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
   else
-    fn_8005ab3c(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
+    WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }
 
 typedef struct 
@@ -120,7 +120,7 @@ extern const float sda2_m43ac;
 extern const float sda2_m4358;
 extern void *sda_m7538;
 extern char *sda_m69c0;
-extern float fn_80206100(int *);
+extern float Rng_float(int *);
 extern int fn_802060c0(int *);
 extern double cos(double);
 extern double sin(double);
@@ -150,14 +150,14 @@ void fn_80201de8(O *o, A *a)
   V4 z;
   M44 m;
   u8 ok;
-  a1 = ((1.5707964f * fn_80206100(&sda_m6630)) + (-0.3926991f)) - 0.7853982f;
-  a2 = (3.1415927f * (2.0f * fn_80206100(&sda_m6630))) - 3.1415927f;
+  a1 = ((1.5707964f * Rng_float(&sda_m6630)) + (-0.3926991f)) - 0.7853982f;
+  a2 = (3.1415927f * (2.0f * Rng_float(&sda_m6630))) - 3.1415927f;
   body(o->x4, &m);
   px = m.m[0][0];
   py = m.m[0][1];
   pz = m.m[0][2];
   pw = m.m[0][3];
-  rnd = fn_80206100(&sda_m6630);
+  rnd = Rng_float(&sda_m6630);
   sp = 4.0f + (rnd * sda2_m4358);
   a->x4c = fn_802060c0(&sda_m6630) % 16;
   s1 = (float) cos(a1);

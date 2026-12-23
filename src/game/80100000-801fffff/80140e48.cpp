@@ -14,7 +14,7 @@
    - When the ring is full the post returns a null slot and it is still written to: the original does that (Xbox 0xc5199, no test). */
 extern "C" {
 void fn_8007bad8(const char *, ...);
-s32 debug_flush_stub(void);
+s32 fn_8007bb7c(void);
 extern char D_802fb8f8[];
 }
 struct Fighter;
@@ -74,7 +74,7 @@ struct NoteRing {
                 at = 0;
         } while (at != first);
         fn_8007bad8(D_802fb8f8 + 0x172);
-        debug_flush_stub();
+        fn_8007bb7c();
         return 0; /* ring full: the caller still writes through it (see above) */
     }
 };
@@ -209,7 +209,7 @@ struct Watch {
     u8 ready : 1;
 };
 
-extern "C" u8 fn_8003aee0(Fighter *, Fighter *, f32);
+extern "C" u8 attacker_in_front_of(Fighter *, Fighter *, f32);
 
 extern "C" void fn_80140e48(Watch *w, u8 always, int flag)
 {
@@ -223,7 +223,7 @@ extern "C" void fn_80140e48(Watch *w, u8 always, int flag)
                 if (m && (mb = m->mgr) != 0 && mb->melee_flag == 0) {
                     f32 v = mb->time_in_flag * (f32)m->health.stats->battle_priority;
                     if (m->health.stats->battle_priority >= w->self->health.stats->battle_priority) {
-                        if (!fn_8003aee0(w->foe, m, 0.0f))
+                        if (!attacker_in_front_of(w->foe, m, 0.0f))
                             v *= 10.0f;
                         if (top < v) {
                             w->ready = 1;

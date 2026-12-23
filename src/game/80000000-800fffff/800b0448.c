@@ -13,9 +13,9 @@ typedef struct {
 typedef struct { char p[4]; E *owner; char p8[8]; int x10; char p14[4]; E *x18; } O;
 extern int sda_m6630;
 extern u8 FUN_800b07f4(O *);
-extern float fn_80206100(int *);
+extern float Rng_float(int *);
 extern int fn_800b09cc(O *);
-extern u16 fn_8005ad5c(int, int);
+extern u16 battle_damage_table_damage(int, int);
 static inline u8 Busy(E *e) {
     u8 b = 0;
     if (((e->flags23a >> 6) & 1) && !((e->flags233 >> 4) & 1)) b = 1;
@@ -31,12 +31,12 @@ int fn_800b0448(O *o) {
     if (Busy(o->owner)) return 0;
     if (FUN_800b07f4(o) && o->owner->char_type != 0 && o->owner->char_type != 0x38) return 0;
     if (o->owner->char_type == 7) {
-        if (o->x10 != 0x9d || fn_80206100(&sda_m6630) < 0.75f) return fn_800b09cc(o);
+        if (o->x10 != 0x9d || Rng_float(&sda_m6630) < 0.75f) return fn_800b09cc(o);
         return 0;
     }
     v = 0x32;
     if (o->x18 != 0) {
-        v = fn_8005ad5c(o->x18->skeleton->battle_table, 0x31) * 4;
+        v = battle_damage_table_damage(o->x18->skeleton->battle_table, 0x31) * 4;
         if (v > 0x32) v = 0x32;
         t = o->x18;
         if (t->char_type == 0) {

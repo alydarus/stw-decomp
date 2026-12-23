@@ -94,20 +94,20 @@ extern char D_8035b330[];
 extern f32 D_80360434[];
 extern int sda_m7030;
 extern const f32 sda2_m7c70, sda2_m7c78;
-extern "C" O *fn_8006a218(char *, int);
+extern "C" O *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_80030330(S *);
-extern u8 fn_800ed910(int *, V4 *, f32, int, int, int);
+extern "C" u8 fn_800ed910__4WalkFP2V3biif(int *, V4 *, f32, int, int, int);
 extern "C" void fn_800ed2ec(int *, G *, O *, O *);
-extern void fn_80048e18(G *, int);
-extern "C" void fn_800666ac(S *);
+extern "C" void fn_80048e18(G *, int);
+extern "C" void Entity_trigger_self(S *);
 extern "C" void fn_800440ec(G *, int, int);
-extern "C" u8 fn_8003aee0(G *, int, f32);
-extern "C" void fn_80040824(G *, int, int);
+extern "C" u8 attacker_in_front_of(G *, int, f32);
+extern "C" void Character_notify_ai_of_hit(G *, int, int);
 static inline u8 chk(G *g)
 {
     if (g->enemy_count == 0) return 0;
     if (*g->enemy_dist2 < sda2_m7c78) return 1;
-    return fn_8003aee0(g, *g->enemies, sda2_m7c70);
+    return attacker_in_front_of(g, *g->enemies, sda2_m7c70);
 }
 extern "C" void fn_8002ff3c(S *s)
 {
@@ -120,7 +120,7 @@ extern "C" void fn_8002ff3c(S *s)
         g->walk_activity = 0xd3;
         g->walk_state = 0;
         if (s->waypoint == 0) {
-            s->waypoint = fn_8006a218(D_8035b330, s->waypoint_id);
+            s->waypoint = EntityManager_get_entity_mapped(D_8035b330, s->waypoint_id);
             s->next_waypoint = s->waypoint->fe8();
             {
                 V4 *p = s->waypoint->f98();
@@ -147,7 +147,7 @@ extern "C" void fn_8002ff3c(S *s)
         }
     }
     if (s->state == 1) {
-        if (fn_800ed910(&s->owner->walk_activity, &s->waypoint_pos, s->waypoint_heading, sda2_m7c70 == s->wait_time, s->move_style, s->end_activity))
+        if (fn_800ed910__4WalkFP2V3biif(&s->owner->walk_activity, &s->waypoint_pos, s->waypoint_heading, sda2_m7c70 == s->wait_time, s->move_style, s->end_activity))
             s->state = 2;
     }
     if (s->state == 2) {
@@ -184,13 +184,13 @@ extern "C" void fn_8002ff3c(S *s)
         s->b1c.f1 = 0;
         h = s->owner;
         if (s->squad_filter != 0) h->b239.f3 = 1;
-        fn_800666ac(s);
+        Entity_trigger_self(s);
         if (!s->b1c.f1 && h->order_cur == s) fn_800440ec(h, h->order_default, 1);
     } else if (s->b74) {
         g = s->owner;
         if (g->enemy_count != 0) {
-            if (*g->enemy_dist2 < sda2_m7c78 || fn_8003aee0(g, *g->enemies, sda2_m7c70))
-                fn_80040824(s->owner, *s->owner->enemies, 0);
+            if (*g->enemy_dist2 < sda2_m7c78 || attacker_in_front_of(g, *g->enemies, sda2_m7c70))
+                Character_notify_ai_of_hit(s->owner, *s->owner->enemies, 0);
         }
     }
 }

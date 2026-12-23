@@ -32,8 +32,8 @@ extern "C" const f32 sda2_m359c;
 extern "C" const f32 sda2_m35a0;
 extern "C" const f32 sda2_m35b4;
 extern "C" const f32 sda2_m35b8;
-extern "C" f32 fn_80206100(Rng *);
-extern "C" int fn_80206140(Rng *, int, int);
+extern "C" f32 Rng_float(Rng *);
+extern "C" int Rng_range(Rng *, int, int);
 extern "C" int fn_8024627c(Part *);
 extern "C" int fn_802462c8(Part *);
 extern "C" void fn_80246318(Part *);
@@ -86,7 +86,7 @@ int fn_80245d98(E *e, u8 full, f32 dt)
     if (e->stop == 0) {
         e->timer -= dt;
         if (e->timer <= sda2_m35b8) {
-            f32 r = fn_80206100(&sda13_m6630);
+            f32 r = Rng_float(&sda13_m6630);
             e->timer = sda2_m35a0 * r + sda2_m35a0;
             {
                 Obj *o = e->obj;
@@ -105,7 +105,7 @@ int fn_80245d98(E *e, u8 full, f32 dt)
                 if (Key(b) == 0xffffffff) {
                     e->live++;
                 }
-                r = fn_80206100(&sda13_m6630);
+                r = Rng_float(&sda13_m6630);
                 r = sda2_m3598 * r + sda2_m359c;
                 life = (int)(e->life * r);
                 inv = sda2_m35b4 / life;
@@ -116,7 +116,7 @@ int fn_80245d98(E *e, u8 full, f32 dt)
                 ax = m3[0] * e->scale;
                 ay = m3[4] * e->scale;
                 q = Parts(e) + e->next;
-                r = fn_80206100(&sda13_m6630);
+                r = Rng_float(&sda13_m6630);
                 ang = sda2_m3590 * r + sda2_m3594;
                 c = cos(ang);
                 s = sin(ang);
@@ -151,7 +151,7 @@ int fn_80245d98(E *e, u8 full, f32 dt)
                     v->z = tz;
                 }
                 ((f32 *)&b->d->pos[b->idx])[3] = *(f32 *)&k2;
-                b->d->random_byte[b->idx] = fn_80206140(&sda13_m6630, 0, 0xff);
+                b->d->random_byte[b->idx] = Rng_range(&sda13_m6630, 0, 0xff);
                 if (++e->next >= 16) {
                     e->next = 0;
                 }

@@ -13,10 +13,10 @@ typedef struct {
 } O;
 extern C sda2_m3f30, sda2_m3f2c, sda2_m3f28;
 extern char D_80359ce0[];
-extern P8 *fn_80062af0(char *, int);
+extern P8 *Table_get_word(char *, int);
 extern void fn_80217614(J *);
 static inline void setp(P8 *d, int id) {
-    P8 *r = fn_80062af0(D_80359ce0 + 0x18, id);
+    P8 *r = Table_get_word(D_80359ce0 + 0x18, id);
     d->a = r->a;
     d->b = r->b;
 }

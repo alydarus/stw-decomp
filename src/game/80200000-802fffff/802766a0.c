@@ -3,7 +3,7 @@
 typedef struct { int a, b, c, d; } R;
 typedef struct { R r[1]; } E;
 typedef struct { int a; int n; int k; E **list; } O;
-void fn_802766a0(O *o, int a, E **list) {
+void __ct__7SlotSetFiPP4Slot(O *o, int a, E **list) {
     E *e;
     int i;
     o->a = a;

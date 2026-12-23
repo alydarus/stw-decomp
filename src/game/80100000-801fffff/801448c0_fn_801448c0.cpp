@@ -50,7 +50,7 @@ struct Ctl {
 };
 
 extern "C" u8 fn_8012bb0c(Entity *, const Entity *);
-extern "C" f32 fn_80012ad0(f32 *);
+extern "C" f32 fabsf_ptr(f32 *);
 
 static inline f32 range_scale(Entity *t)
 {
@@ -70,7 +70,7 @@ extern "C" u8 fn_801448c0(Ctl *c, u8 check, f32 value)
     if (c->owner->settings->range <= 0.0f)
         return 1;
     f32 d = value - c->target->x328;
-    f32 dist = fn_80012ad0(&d);
+    f32 dist = fabsf_ptr(&d);
     f32 range = c->owner->settings->range;
     return dist > range * range_scale(c->target);
 }

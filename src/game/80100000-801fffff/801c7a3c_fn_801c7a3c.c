@@ -53,7 +53,7 @@ typedef struct Game { char p0[0x2ce4]; u8 drain; } Game;
 extern Game D_803c2e54;
 extern char D_8035b330[];
 extern f32 D_80360434[];
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 void fn_80040524(Actor *);
@@ -128,7 +128,7 @@ void fn_801c7a3c(Task *o)
         Actor *me;
         me = o->actor;
         t = o->target;
-        ang = fn_802d1ea0(t->x - me->pos.x, t->z - me->pos.z);
+        ang = atan2(t->x - me->pos.x, t->z - me->pos.z);
     }
     ang = wrap(ang);
     a = o->actor;

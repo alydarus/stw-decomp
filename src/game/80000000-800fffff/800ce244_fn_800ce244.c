@@ -59,7 +59,7 @@ static inline void sub_800ce244(E800ce244 *e, u8 v) {
     }
 }
 
-void fn_800ce244(S800ce244 *m) {
+void Reset__8MessagesFv(S800ce244 *m) {
     sub_800ce244(&m->x0[0], 1);
     sub_800ce244(&m->x0[1], 1);
     sub_800ce244(&m->x0[2], 0);

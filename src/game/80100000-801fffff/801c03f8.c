@@ -16,7 +16,7 @@ void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
 void fn_801c1f6c(void);
-void fn_dtor2(void);
+void __dt__13Page_80074914Fv(void);
 inline static void fn_801c03f8_h(O *o, int z)
 {
   int i;
@@ -35,12 +35,12 @@ inline static void fn_801c03f8_h(O *o, int z)
 
   if (o->x20)
   {
-    __destroy_new_array(o->x20, fn_dtor2);
+    __destroy_new_array(o->x20, __dt__13Page_80074914Fv);
     o->x20 = 0;
   }
   if (o->x28)
   {
-    __destroy_new_array(o->x28, fn_dtor2);
+    __destroy_new_array(o->x28, __dt__13Page_80074914Fv);
     o->x28 = 0;
   }
   if (o->x24)

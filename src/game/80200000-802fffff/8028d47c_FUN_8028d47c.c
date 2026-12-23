@@ -29,7 +29,7 @@ extern u8 sda13_m7e10;
 extern char D_804575A0[];
 extern f32 D_80360434[4];
 extern char D_8035B330[];
-void fn_80066f40(void *, u32, Cutscene *);
+void EntityManager_trigger(void *, u32, Cutscene *);
 void fn_80066840(Cutscene *);
 void fn_8015f5a8(Effect **);
 void fn_8028f0ac(void *, Cutscene *);
@@ -43,6 +43,6 @@ void fn_8028d47c(Cutscene *o) {
     o->effect_waiting = 1;
     o->skip_time = 1.5f + D_80360434[0];
     if (o->x28 != 0) {
-        fn_80066f40(D_8035B330, o->x28, o);
+        EntityManager_trigger(D_8035B330, o->x28, o);
     }
 }

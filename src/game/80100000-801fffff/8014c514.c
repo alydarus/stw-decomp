@@ -16,7 +16,7 @@ extern Q *fn_80155e18(void);
 extern u8 fn_8014caf4(void *);
 extern void fn_8005cf58(void *);
 extern void fn_801472a8(void *, int);
-extern void fn_80066f40(void *, int, int);
+extern void EntityManager_trigger(void *, int, int);
 static inline u8 isk(int k) {
     u8 r = 0;
     if (k == 0x43 || k == 0x27) r = 1;
@@ -67,7 +67,7 @@ void fn_8014c514(O *o, A *a) {
         }}
     }
     if (r) {
-        fn_80066f40(D_8035b330, o->x58, 0);
+        EntityManager_trigger(D_8035b330, o->x58, 0);
         o->x5c++;
     }
 }

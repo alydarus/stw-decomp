@@ -13,20 +13,20 @@ typedef unsigned short u16;
 typedef float f32;
 extern "C" double __frsqrte(double);
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
-    V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
-    V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); } };
-static inline f32 dot(const V4 &a, const V4 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-static inline V4 scl(const V4 *a, f32 k) { V4 r; r.z = a->z * k; r.y = a->y * k; r.x = a->x * k; return r; }
-static inline f32 pdot(const V4 *a, const V4 *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
-struct A {
+struct Vec4 { f32 x, y, z, w; Vec4() {} Vec4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    Vec4 operator*(f32 k) const { return Vec4(x * k, y * k, z * k); }
+    Vec4 operator-(const Vec4 &b) const { return Vec4(x - b.x, y - b.y, z - b.z); } };
+static inline f32 dot(const Vec4 &a, const Vec4 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline Vec4 scl(const Vec4 *a, f32 k) { Vec4 r; r.z = a->z * k; r.y = a->y * k; r.x = a->x * k; return r; }
+static inline f32 pdot(const Vec4 *a, const Vec4 *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
+struct Character {
     char p0[0x14];
-    V4 pos;
-    V4 vel;
+    Vec4 pos;
+    Vec4 vel;
     char p34[0x50 - 0x34];
     f32 yaw;
     char p54[0x58 - 0x54];
-    V4 old;
+    Vec4 old;
     char p68[0xe0 - 0x68];
     char anim[0x194 - 0xe0];
     int anim_frame;
@@ -56,9 +56,9 @@ void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 double cos(double);
 double sin(double);
-double fn_802d1ea0(double, double);
-int fn_8004f874(A *, V4 *);
-void fn_8004f4b8(A *, f32);
+double atan2(double, double);
+int fn_8004f874(Character *, Vec4 *);
+void fn_8004f4b8(Character *, f32);
 }
 static inline double dsqrt(double x) {
     const double _half = .5;
@@ -71,24 +71,24 @@ static inline double dsqrt(double x) {
 }
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(0.5f + t) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
-static inline V4 rotY(f32 x, f32 y, f32 z, f32 c, f32 s) { return V4(x * c + z * s, y, x * -s + z * c); }
+static inline Vec4 rotY(f32 x, f32 y, f32 z, f32 c, f32 s) { return Vec4(x * c + z * s, y, x * -s + z * c); }
 struct Root {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *owner; int id;
+    Character *owner; int id;
     virtual ~Root();
-    Root(A *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
+    Root(Character *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
 };
 struct Mid_80318234 : Root {
     int x10; f32 x14; int x18; int x1c; F8 f20; char p21[3]; int x24;
     virtual ~Mid_80318234();
-    Mid_80318234(A *a) : Root(a, 0x46) { x14 = 0.2f; x18 = 0; x1c = 0; f20.a0 = 0; x24 = 0; x10 = 0; }
+    Mid_80318234(Character *a) : Root(a, 0x46) { x14 = 0.2f; x18 = 0; x1c = 0; f20.a0 = 0; x24 = 0; x10 = 0; }
 };
 struct D_80318220 : Mid_80318234 {
     char p28[4]; f32 x2c;
-    D_80318220(A *a, V4 *p);
+    D_80318220(Character *a, Vec4 *p);
     virtual ~D_80318220();
 };
-static inline void setState(A *p, int s) {
+static inline void setState(Character *p, int s) {
     if (p->anim_flags.a0) fn_8007b3ec(p->anim);
     p->anim_id = s;
     p->anim_time = 0.0f;
@@ -100,9 +100,9 @@ static inline void setState(A *p, int s) {
     { f32 e = 0.05f * (f32)p->anim_loop_end_frame; p->anim_loop_duration = e - p->anim_loop_start; }
     FUN_800abb38(p->anim, p->anim);
 }
-static inline void s234(A *a) { a->flags234.a0 = 1; a->hang_time = 0; }
-static inline void s233(A *a) { a->flags233.a6 = 0; a->flags233.a7 = 1; }
-D_80318220::D_80318220(A *a, V4 *p) : Mid_80318234(a) {
+static inline void s234(Character *a) { a->flags234.a0 = 1; a->hang_time = 0; }
+static inline void s233(Character *a) { a->flags233.a6 = 0; a->flags233.a7 = 1; }
+D_80318220::D_80318220(Character *a, Vec4 *p) : Mid_80318234(a) {
     f32 w;
     f32 lim = -(f32)dsqrt(360.0);
     a->flags308.a2 = 0;
@@ -119,7 +119,7 @@ D_80318220::D_80318220(A *a, V4 *p) : Mid_80318234(a) {
         f32 ang = a->yaw;
         f32 c = cos(ang);
         f32 s = sin(ang);
-        x2c = fn_802d1ea0(p->x, p->z);
+        x2c = atan2(p->x, p->z);
         if (dot(rotY(0.0f, 0.0f, 1.0f, c, s), *p) > 0.0f) {
             setState(a, 0xab);
         } else {
@@ -128,8 +128,8 @@ D_80318220::D_80318220(A *a, V4 *p) : Mid_80318234(a) {
         }
     }
     {
-        V4 dk = (a->pos - a->old) * sda13_m8000;
-        V4 r = scl(p, pdot(&dk, p));
+        Vec4 dk = (a->pos - a->old) * sda13_m8000;
+        Vec4 r = scl(p, pdot(&dk, p));
         fn_8004f874(a, &r);
     }
     if (a->pos.y > 3.0f + a->ground || a->vel.y < 0.5f * lim) fn_8004f4b8(a, 3.5f);

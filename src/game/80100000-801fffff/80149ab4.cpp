@@ -24,27 +24,27 @@ extern G *sda_m7708;
 extern f32 D_80360434[3];
 extern char D_8035b330[];
 extern char D_802fbc98[];
-extern u8 fn_80066998(O *);
-extern void fn_80149f08(O *);
-extern void fn_8014a0e0(O *);
-extern void fn_8014a9ec(O *, int);
-extern void fn_8014a67c(O *);
-extern void fn_8014a7b0(O *, int);
-extern u8 fn_8014a944(O *);
-extern void fn_8014a830(O *);
-extern u8 fn_8014a8a4(O *);
-extern P *fn_8006a260(void *, char *, int);
-extern void fn_80066f40(void *, int, O *);
-extern void fn_8014e3a0(void *);
-extern u8 fn_8014db4c(void *);
-extern void fn_8014e918(void *);
-extern u8 fn_8014a034(O *);
-extern u8 fn_8014a238(O *);
-extern u8 fn_8014a218(O *);
-extern void fn_8014a258(O *);
-extern void fn_8014b0d8(O *);
-extern s8 fn_801495e8(O *);
-extern f32 fn_80206100(R *);
+extern "C" u8 fn_80066998(O *);
+extern "C" void fn_80149f08(O *);
+extern "C" void fn_8014a0e0(O *);
+extern "C" void fn_8014a9ec(O *, int);
+extern "C" void fn_8014a67c(O *);
+extern "C" void fn_8014a7b0(O *, int);
+extern "C" u8 fn_8014a944(O *);
+extern "C" void fn_8014a830(O *);
+extern "C" u8 fn_8014a8a4(O *);
+extern "C" P *fn_8006a260(void *, char *, int);
+extern "C" void EntityManager_trigger(void *, int, O *);
+extern "C" void fn_8014e3a0(void *);
+extern "C" u8 fn_8014db4c(void *);
+extern "C" void fn_8014e918(void *);
+extern "C" u8 fn_8014a034(O *);
+extern "C" u8 fn_8014a238(O *);
+extern "C" u8 fn_8014a218(O *);
+extern "C" void fn_8014a258(O *);
+extern "C" void fn_8014b0d8(O *);
+extern "C" s8 fn_801495e8(O *);
+extern "C" f32 Rng_float(R *);
 void fn_80149ab4(O *o) {
     if (!fn_80066998(o)) return;
     fn_80149f08(o);
@@ -79,7 +79,7 @@ void fn_80149ab4(O *o) {
         o->x30 += D_80360434[1];
         if (o->x30 > 1.5f) {
             P *p = fn_8006a260(D_8035b330, D_802fbc98 + 0x327, 1);
-            if (p && !p->busy()) fn_80066f40(D_8035b330, p->x6, o);
+            if (p && !p->busy()) EntityManager_trigger(D_8035b330, p->x6, o);
             o->x38 = 9;
             fn_8014e3a0(o->x34c);
         }
@@ -134,7 +134,7 @@ void fn_80149ab4(O *o) {
     case 2:
         if (o->x2e3 && fn_8014a238(o)) {
             o->x2c = 0.0f;
-            if (!o->x20.b1 && fn_80206100(&sda_m6630) < 0.25f) {
+            if (!o->x20.b1 && Rng_float(&sda_m6630) < 0.25f) {
                 o->x38 = 0xb;
                 break;
             }

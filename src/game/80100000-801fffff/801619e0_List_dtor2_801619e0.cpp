@@ -1,6 +1,8 @@
 /* List_dtor2_801619e0 @ 801619e0  EXACT GC/2.7 -O4,s (list2-fam) - worker B */
 //CPP
-void fn_80268d78(void *);
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void fn_80268d78(void *);
 struct N { char pad[8]; N *next; };
 struct Lb { N *head; N *cur; void clear() { while (head != 0) { cur = head->next; fn_80268d78(head); head = cur; } head = 0; cur = 0; } ~Lb() { clear(); } };
 struct Cell_801619e0 : Lb { char flag; ~Cell_801619e0(); };    /* the grid cell of 80161630 (Grid::~Grid passes this destructor to __destroy_new_array) */

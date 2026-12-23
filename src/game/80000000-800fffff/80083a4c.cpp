@@ -5,7 +5,7 @@
 
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Tm { char d[0xa8]; };
-struct Owner {
+struct Character {
     char p0[0xbc];
     B8 *progress;
     char pc0[0xe0 - 0xc0];
@@ -23,10 +23,10 @@ struct Owner {
     char p241[0x30c - 0x241];
     B8 state30c;
 };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
-static inline void loop(Owner *o, int st) {
-    if (o->anim_flags.b0) stop(&o->anim);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
+static inline void loop(Character *o, int st) {
+    if (o->anim_flags.b0) fn_8007b3ec(&o->anim);
     o->anim_id = st;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;
@@ -35,14 +35,14 @@ static inline void loop(Owner *o, int st) {
     o->anim_time_prev = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->anim_frame_err = e - o->anim_time_prev; }
-    start(&o->anim, &o->anim);
+    FUN_800abb38(&o->anim, &o->anim);
 }
 struct Activity {
     unsigned short flags;
-    Owner *owner;
+    Character *owner;
     int id;
     virtual void d0();
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -56,9 +56,9 @@ struct Activity {
 struct D_8031820c : Activity {
     int x10; float x14;
     virtual void d0();
-    D_8031820c(Owner *o);
+    D_8031820c(Character *o);
 };
-D_8031820c::D_8031820c(Owner *o) : Activity(o, 0x3a) {
+D_8031820c::D_8031820c(Character *o) : Activity(o, 0x3a) {
     o->state30c.b5 = 1;
     bf().b2 = 0;
     bf().b1 = 0;

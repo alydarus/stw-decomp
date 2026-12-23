@@ -13,7 +13,7 @@ void LCEnable(void);
 int fn_802dd920(void);
 int OSDisableInterrupts(void);
 void OSRestoreInterrupts(int);
-void *fn_802a5754(void *);
+void *AIRegisterDMACallback(void *);
 void DCFlushRange(void *, int);
 void AIInitDMA(void *, int);
 void AIStartDMA(void);
@@ -28,9 +28,9 @@ int fn_802899e8(int a) {
     sda13_m609c = 0;
     sda13_m6094 = 0;
     sda13_m6090 = 0;
-    sda13_m6098 = fn_802a5754(fn_8028acfc);
+    sda13_m6098 = AIRegisterDMACallback(fn_8028acfc);
     if (sda13_m6098 == 0 && sda13_m608c != 0) {
-        fn_802a5754(0);
+        AIRegisterDMACallback(0);
         OSRestoreInterrupts(lvl);
         return 0;
     }

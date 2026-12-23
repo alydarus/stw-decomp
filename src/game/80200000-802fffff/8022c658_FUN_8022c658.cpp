@@ -40,7 +40,7 @@ struct Entity_8031B858 : Entity {
     u8 active;
 };
 extern "C" {
-void fn_800668a0(Entity *);     /* takes it out of the list of active ones */
+void Entity_remove_from_update_list(Entity *);     /* takes it out of the list of active ones */
 }
 /* vtable 0x8033b2c4 */
 struct FlammableArea : Entity_8031B858 {
@@ -51,7 +51,7 @@ struct FlammableArea : Entity_8031B858 {
 void FlammableArea::v130(int, Entity *by) {
     if (!active || x7c) {
         x7c = 0;
-        fn_800668a0(this);
+        Entity_remove_from_update_list(this);
         Trigger(by);
     }
 }

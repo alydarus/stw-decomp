@@ -5,7 +5,7 @@ typedef struct N N;
 struct N { char p[0x23a]; u8 pad:4; u8 fl:1; char p23b[0xd]; N *next; };
 typedef struct O { char p[0x4c4]; N *head; N **tail; } O;
 extern N *fn_8005cf30(O *);
-void fn(O *o, N *x) {
+void fn_8005bd60(O *o, N *x) {
     N *cur;
     N **prev;
     u8 found;

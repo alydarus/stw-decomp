@@ -45,7 +45,7 @@ struct SoundTable { u16 rows, columns; SoundList *lists; };
 extern "C" {
 extern SoundTable sda_m6df8;
 extern int sda_m6630;    /* random number state */
-int fn_80206120(void *, int);
+int Rng_int(void *, int);
 void fn_801806ac(Sound *, SoundDef *);    /* FxHandle_attach */
 void fn_80180b20(Sound *, const Vec4 &);
 }
@@ -66,7 +66,7 @@ struct C_80324fbc : Effect {    /* vtable 0x80324FBC */
 };
 static inline void Play(C_80324fbc *o, const Vec4 &pos, Actor * owner, SoundTable *t) {
     int row = o->row;
-    int k = fn_80206120(&sda_m6630, ((u8 *)t->lists)[row * t->columns * 0xc + 8] - 1);
+    int k = Rng_int(&sda_m6630, ((u8 *)t->lists)[row * t->columns * 0xc + 8] - 1);
     SoundDef *def = At(t->lists[row * t->columns].head, k);
     if (def) {
         fn_801806ac(&o->sound, def);

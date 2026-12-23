@@ -4,6 +4,8 @@
 
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct S3 { virtual void a() = 0; }; struct S4 { virtual void a() = 0; }; struct S5 { virtual void a() = 0; };    /* 0 in vtable 0x80316C4C */
 struct D0 { void *q; char d[0x28]; };
@@ -21,11 +23,11 @@ struct T {
         }
     }
 };
-struct M54 { void f(); ~M54(); char d[0xee4]; };
+struct LodMeshes { void f(); ~LodMeshes(); char d[0xee4]; };
 struct X_8020e424 { void Release(); void c3(); ~X_8020e424() { c3(); } char d[0x14]; };    /* Release 8020e424 */
-struct Z { void g(); ~Z(); char d[0x10]; };
-extern void fn(void *, int);
-struct Mid_8031b168 : P, T { M54 m; X_8020e424 x; Z z; virtual void a(); virtual ~Mid_8031b168() { m.f(); x.Release(); fn(q, 1); z.g(); } };
-struct M218 { void f(); ~M218(); char d[0x218]; };
-struct Top : Mid_8031b168 { M218 arr[3]; virtual void a(); virtual ~Top(); };
+struct Buffer_80273660 { void g(); ~Buffer_80273660(); char d[0x10]; };
+extern "C" void __dt__8SkeletonFv(void *, int);
+struct Mid_8031b168 : P, T { LodMeshes m; X_8020e424 x; Buffer_80273660 z; virtual void a(); virtual ~Mid_8031b168() { m.f(); x.Release(); __dt__8SkeletonFv(q, 1); z.g(); } };
+struct Grid_8020d9e8 { void f(); ~Grid_8020d9e8(); char d[0x218]; };
+struct Top : Mid_8031b168 { Grid_8020d9e8 arr[3]; virtual void a(); virtual ~Top(); };
 Top::~Top() { arr[0].f(); arr[1].f(); arr[2].f(); }

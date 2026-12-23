@@ -9,7 +9,7 @@ struct Obj { char pad0[4]; struct Owner *owner; char pad8[4]; void *table; };
 struct Global { char pad0[0xe4]; u8 ve4; };
 extern char D_8033DFB8[];
 extern struct Global *sda13_m62a8;
-void fn_80022bbc();
+void __dt__8ActivityFv();
 
 struct Obj *fn_802597a8(struct Obj *obj)
 {
@@ -18,7 +18,7 @@ struct Obj *fn_802597a8(struct Obj *obj)
         obj->owner->v5d0.b3 = 0;
         obj->owner->v235.b3 = 0;
         sda13_m62a8->ve4 = 0;
-        fn_80022bbc(obj, 0);
+        __dt__8ActivityFv(obj, 0);
     }
     return obj;
 }

@@ -16,7 +16,7 @@ extern R sda_m6630;
 extern const float sda2_m6b80;
 extern M D_8038b718;
 extern char D_803c76ec[];
-extern float fn_80206100(R *);
+extern float Rng_float(R *);
 extern double cos(double);
 extern double sin(double);
 extern void fn_801b8a50(void *, V4 *, E *, V3 *, u8, char *);
@@ -37,7 +37,7 @@ static inline u8 moving(E *e) {
     if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
     return r;
 }
-void fn_800a4498(O *o) {
+void f4498__12Der_8031bc0cFv(O *o) {
     float k;
     float base;
     float w;
@@ -47,7 +47,7 @@ void fn_800a4498(O *o) {
     V4 q;
     base = 4.0f;
     ang = o->shot_yaw;
-    if (o->shots_done != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->shots_done != 0) base += Rng_float(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;

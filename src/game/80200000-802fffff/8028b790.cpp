@@ -62,7 +62,7 @@ typedef struct O
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 extern "C" char D_80359ce0[];
-extern "C" void *fn_80062af0(void *, int);
+extern "C" void *Table_get_word(void *, int);
 extern "C" void fn_8023de0c(void *, EN *, u32);
 inline static f32 My_sqrtf(f32 x)
 {
@@ -165,7 +165,7 @@ extern "C" void fn_8028b790(O *o)
 
   if (o->x8 != 0)
   {
-    void *h = fn_80062af0(0x18 + D_80359ce0, o->x4);
+    void *h = Table_get_word(0x18 + D_80359ce0, o->x4);
     fn_8023de0c(h, o->xc, o->x8);
   }
 }

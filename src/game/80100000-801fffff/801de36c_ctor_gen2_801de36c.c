@@ -6,7 +6,7 @@ typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; int id; const void *vtb
 extern char D_803316FC[];
 void fn_801edfc8(void *);
 void fn_801dfb48(u8 *, int);
-void fn_80025c84(Act *, int);
+void __dt__17Reaction_80311b84Fv(Act *, int);
 Act *fn_801de36c(Act *p) {
     if (p != 0) {
         p->vtbl = D_803316FC;
@@ -18,7 +18,7 @@ Act *fn_801de36c(Act *p) {
         fn_801edfc8(p->owner->power);
         p->owner->flags23b.b3 = 0;
         fn_801dfb48(p->x70, 0);
-        fn_80025c84(p, 0);
+        __dt__17Reaction_80311b84Fv(p, 0);
     }
     return p;
 }

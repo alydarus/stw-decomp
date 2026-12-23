@@ -21,7 +21,7 @@ typedef struct {
     FreeList freeList;
 } List;
 
-extern void fn_80288e44(Sprite *, FreeList *);
+extern void Release__6SpriteFP8FreeList(Sprite *, FreeList *);
 
 static inline void fn_80288cfc_inl(List *p, int idx) {
     int i;
@@ -39,6 +39,6 @@ static inline void fn_80288cfc_inl(List *p, int idx) {
 }
 
 void fn_80288cfc(List *p, int idx) {
-    fn_80288e44(&p->sprites[idx], &p->freeList);
+    Release__6SpriteFP8FreeList(&p->sprites[idx], &p->freeList);
     fn_80288cfc_inl(p, idx);
 }

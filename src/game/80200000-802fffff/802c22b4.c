@@ -4,7 +4,7 @@
 unsigned char GetUseSerialIO(int);
 int GetTRKConnected(void);
 unsigned char TRKAccessFile(int, int, int *, int);
-int fn_802c22b4(int a, int b, int *p) {
+int __TRK_write_console(int a, int b, int *p) {
     int tmp;
     unsigned char r;
     if (GetUseSerialIO(a) == 0) return 1;

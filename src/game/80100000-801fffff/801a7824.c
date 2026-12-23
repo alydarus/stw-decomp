@@ -10,7 +10,7 @@ typedef struct R { int first; int count; void *mesh; } R;
 extern V4 fn_801921fc(void *, u16);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 static inline int First(const R *r) { return r->first; }
-void fn(R *r, V4 *b) {
+void fn_801a7824(R *r, V4 *b) {
     float w; /* ORIGINAL READS UNSET VALUE w (fix for PC port) */
     float minx = 3.4028234663852886e+38f, maxx = -3.4028234663852886e+38f, miny = 3.4028234663852886e+38f, maxy = -3.4028234663852886e+38f, minz = 3.4028234663852886e+38f, maxz = -3.4028234663852886e+38f;
     V4 p;

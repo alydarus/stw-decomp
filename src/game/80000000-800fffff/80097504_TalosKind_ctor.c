@@ -8,9 +8,9 @@ extern char D_8031af98[];
 extern void fn_8008e79c(CharacterKind *);
 extern void fn_8009799c(void *);
 extern void idx_8020c7f8(SkinMesh *);
-extern void fn_8020d9e8(void *);
+extern void __dt__13Grid_8020d9e8Fv(void *);
 extern void fn_80098998(void *);
-extern void fn_800988c0(void *);
+extern void __dt__10N_800988c0Fv(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
@@ -18,7 +18,7 @@ extern void *fn_80268b30(int, char *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
 extern void fn_8020c844(SkinMesh *, char *, int);
 extern void fn_8020e388(void *, char *);
-extern void fn_8008ed04(char *, int, char *);
+extern void __ct__8FileNameFiPCc(char *, int, char *);
 extern void fn_8008ea34(char *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -71,9 +71,9 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     fn_8008e79c(&o->base);
     fn_8009799c(&o->character);
     SetVtable(&o->base, D_8031b1d0);
-    __construct_array(o->mesh, idx_8020c7f8, fn_8020d9e8, 0x218, 2);
+    __construct_array(o->mesh, idx_8020c7f8, __dt__13Grid_8020d9e8Fv, 0x218, 2);
     idx_8020c7f8(&o->x48c);
-    __construct_array(o->textures, fn_80098998, fn_800988c0, 0xc, 2);
+    __construct_array(o->textures, fn_80098998, __dt__10N_800988c0Fv, 0xc, 2);
     o->character = 0;
     o->type = k;
     strcpy(buf, D_80318280[k]);
@@ -98,7 +98,7 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     strcat(buf, D_803197c0[k]);
     strcat(buf, "2");
     fn_8020e388(&o->textures[1], buf);
-    fn_8008ed04(buf2, k, D_80318280[k]);
+    __ct__8FileNameFiPCc(buf2, k, D_80318280[k]);
     strcpy(o->path, D_80318280[k]);
     fn_8008ea34(buf2, o->x6c0);
     o->group = a;

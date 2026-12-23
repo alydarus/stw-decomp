@@ -1,6 +1,7 @@
 /* 800fdd38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__16Element_800fdd38Fv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_800f43c4(void *);
 
 struct String {
     char *text;
@@ -11,6 +12,6 @@ struct Element_800fdd38 {
     String name;
     int x4[3];
     ~Element_800fdd38();
-    void operator delete(void *);    /* 0x800f43c4 */
+    void operator delete(void *p) { fn_800f43c4(p); }
 };
 Element_800fdd38::~Element_800fdd38() {}

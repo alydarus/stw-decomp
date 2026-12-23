@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 struct V { int a[3]; void *vtbl; };
 extern "C" char D_80323024[];
-extern "C" void fn_800f5024(V *, int);
+extern "C" void __dt__6ActionFv(V *, int);
 extern "C" void fn_800f43c4(V *);
 extern "C" V *fn_800fa784(V *t, short f) {
     if (t) {
         t->vtbl = D_80323024;
-        fn_800f5024(t, 0);
+        __dt__6ActionFv(t, 0);
         if (f > 0) fn_800f43c4(t);
     }
     return t;

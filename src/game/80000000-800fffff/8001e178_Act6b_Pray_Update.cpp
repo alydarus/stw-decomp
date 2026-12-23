@@ -35,7 +35,7 @@ struct Playback {
 extern "C" {
 void fn_8007b3ec(Playback *a);
 void FUN_800abb38(Playback *a, const Playback *b);
-double fn_802d1ea0(double y, double x);
+double atan2(double y, double x);
 extern FrameTime D_80360434;
 }
 
@@ -91,7 +91,7 @@ extern "C" void Act6b_Pray_Update(Act6b_Pray *t)
         f32 cur;
         o = t->ch;
         p = t->target->vf098();
-        ang = fn_802d1ea0(p->x - o->x, p->z - o->z);
+        ang = atan2(p->x - o->x, p->z - o->z);
         c = t->ch;
         cur = c->yaw;
         d = ang - cur;

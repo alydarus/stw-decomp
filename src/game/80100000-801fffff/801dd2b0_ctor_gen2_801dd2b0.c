@@ -30,7 +30,7 @@ typedef struct Reaction {
 } Reaction;
 
 extern char D_80331710[];
-void fn_80025c84(Reaction *, int);
+void __dt__17Reaction_80311b84Fv(Reaction *, int);
 
 Reaction *fn_801dd2b0(Reaction *reaction)
 {
@@ -46,7 +46,7 @@ Reaction *fn_801dd2b0(Reaction *reaction)
         owner = reaction->owner;
         owner->flags233.b02 = 1;
         owner->flags233.b01 = 0;
-        fn_80025c84(reaction, 0);
+        __dt__17Reaction_80311b84Fv(reaction, 0);
     }
     return reaction;
 }

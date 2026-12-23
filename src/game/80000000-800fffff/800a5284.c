@@ -9,11 +9,11 @@ typedef struct { char p[0xbc]; Q *progress; char pc0[4]; int char_type; char pc8
 typedef struct { char p[4]; P *owner; char p8[4]; void *xc; char x10[4]; } O;
 extern char D_8031bc0c[], D_8031bc48[];
 extern void fn_8005633c(P *);
-extern void fn_8000f9b4(void *, P *);
+extern void Release__8AnimHoldFP9Character(void *, P *);
 extern void fn_80055d8c(Q *);
 extern u8 fn_8005670c(Q *);
 extern void fn_80056720(Q *);
-extern void fn_80022bbc(O *, int);
+extern void __dt__8ActivityFv(O *, int);
 static inline u8 take(Q *q) {
     u8 r = q->b1.c != 0;
     q->b1.c = 0;
@@ -25,7 +25,7 @@ static inline void base(O *o) {
         if (o->owner && o->owner->char_type == 0 && fn_8005670c(o->owner->progress)) {
             if (!take(o->owner->progress)) fn_80056720(o->owner->progress);
         }
-        fn_80022bbc(o, 0);
+        __dt__8ActivityFv(o, 0);
     }
 }
 O *fn_800a5284(O *o) {
@@ -34,7 +34,7 @@ O *fn_800a5284(O *o) {
         fn_8005633c(o->owner);
         o->owner->loaded_missile = 0;
         o->owner->progress->b0.b = 0;
-        fn_8000f9b4(o->x10, o->owner);
+        Release__8AnimHoldFP9Character(o->x10, o->owner);
         fn_80055d8c(o->owner->progress);
         base(o);
     }

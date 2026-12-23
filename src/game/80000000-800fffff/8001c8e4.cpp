@@ -39,7 +39,7 @@ extern "C" {
 void fn_8007b3ec(Tm *);
 void FUN_800abb38(Tm *, Tm *);
 void fn_8003d900(Anim *, V3 *, int, int);
-void fn_8001e704(void *, V3 *);
+void SetMoveGoal__8ActivityFRC4Vec4(void *, V3 *);
 void fn_8015e46c(Owner *, int, int);
 double cos(double);
 double sin(double);
@@ -146,9 +146,9 @@ void Mv::update() {
             V4 q;
             mul(&d, sda_m7fc0);
             (V3 &)q = owner->pos + d;
-            fn_8001e704(this, &q);
+            SetMoveGoal__8ActivityFRC4Vec4(this, &q);
         } else {
-            fn_8001e704(this, &p);
+            SetMoveGoal__8ActivityFRC4Vec4(this, &p);
             x40 = 1;
         }
     } else if (!x43) {

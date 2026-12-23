@@ -31,8 +31,8 @@ extern C D_803dfe1c;
 extern "C" int sda_m6630;
 extern "C" void *sda_m6a54;
 extern "C" C4 sda2_m20d0;
-extern "C" f32 fn_80206100(int *);
-extern "C" int fn_80206140(int *, int, int);
+extern "C" f32 Rng_float(int *);
+extern "C" int Rng_range(int *, int, int);
 extern "C" M44 *fn_8021a45c(M44 *);
 extern "C" f32 *fn_8021a404(M44 *, V3 *);
 extern "C" f32 *fn_8021a364(M44 *, f32);
@@ -41,7 +41,7 @@ extern "C" f32 *fn_8021a224(M44 *, f32);
 extern "C" f32 fn_8021a120(V4 *);
 extern "C" V3 *fn_80219ff0(V4 *);
 extern "C" void fn_80197908(void *, V3 *, V3 *, C *, B8 *);
-static inline int rndr(int lo, int hi) { return fn_80206140(&sda_m6630, lo, hi); }
+static inline int rndr(int lo, int hi) { return Rng_range(&sda_m6630, lo, hi); }
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline float wrap(float a) {
     return a - 6.2831855f * rndi(a / 6.2831855f);
@@ -51,11 +51,11 @@ static inline void upd(f32 *v, f32 *t) {
     if (x < *t) {
         x += 0.01f;
         *v = x;
-        if (x >= *t) *t = -(0.6f * fn_80206100(&sda_m6630) + 0.4f);
+        if (x >= *t) *t = -(0.6f * Rng_float(&sda_m6630) + 0.4f);
     } else {
         x -= 0.01f;
         *v = x;
-        if (x <= *t) *t = 0.6f * fn_80206100(&sda_m6630) + 0.4f;
+        if (x <= *t) *t = 0.6f * Rng_float(&sda_m6630) + 0.4f;
     }
 }
 static inline void scaleRows(M44 *m, float s) { float *b = m->m[1]; float *c = m->m[2]; float *a = m->m[0]; int k; for (k = 0; k < 4; k++) { a[k] *= s; b[k] *= s; c[k] *= s; } }
@@ -114,7 +114,7 @@ extern "C" void fn_80218444(E *o, u8 flag, float dt) {
         set4(&d, o->xcb0[j].p1.x - o->xcb0[j].p0.x, o->xcb0[j].p1.y - o->xcb0[j].p0.y, o->xcb0[j].p1.z - o->xcb0[j].p0.z, w);
         if (fn_8021a120(&d) <= lim) {
             cp4(&o->xcb0[j].p0, &o->xcb0[j].p1);
-            set4(&o->xcb0[j].p1, 0.2f * fn_80206100(&sda_m6630) + -0.1f, 0.2f * fn_80206100(&sda_m6630) + -0.1f, 0.2f * fn_80206100(&sda_m6630) + -0.1f, w);
+            set4(&o->xcb0[j].p1, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, w);
         } else {
             V3 *n = fn_80219ff0(&d);
             float kx = n->x * lim;
@@ -190,15 +190,15 @@ extern "C" void fn_80218444(E *o, u8 flag, float dt) {
             if (o->x6c0[i].n == 0) {
                 o->x6c0[i].t = 0;
                 o->x6c0[i].n = (rndr(0x1e, 0x3c) + 1) & ~1;
-                o->x6c0[i].a[0] = 6.2831855f * fn_80206100(&sda_m6630);
-                o->x6c0[i].a[1] = 6.2831855f * fn_80206100(&sda_m6630);
-                o->x6c0[i].a[2] = 6.2831855f * fn_80206100(&sda_m6630);
-                o->x6c0[i].sc = 0.8f * fn_80206100(&sda_m6630) + 0.2f;
+                o->x6c0[i].a[0] = 6.2831855f * Rng_float(&sda_m6630);
+                o->x6c0[i].a[1] = 6.2831855f * Rng_float(&sda_m6630);
+                o->x6c0[i].a[2] = 6.2831855f * Rng_float(&sda_m6630);
+                o->x6c0[i].sc = 0.8f * Rng_float(&sda_m6630) + 0.2f;
                 o->xd0[i].a[0] = 0.02f;
                 o->xd0[i].a[1] = 0.0f;
                 o->xd0[i].a[2] = 0.02f;
                 o->xd0[i].sc = 0.75f * o->x6c0[i].sc;
-                { u32 q = i; set4c(&o->xd0[q].col, fn_80206140(&sda_m6630, 0x78, 0x80), fn_80206140(&sda_m6630, 0x5a, 0x64), fn_80206140(&sda_m6630, 0x50, 0x5a), 0); }
+                { u32 q = i; set4c(&o->xd0[q].col, Rng_range(&sda_m6630, 0x78, 0x80), Rng_range(&sda_m6630, 0x5a, 0x64), Rng_range(&sda_m6630, 0x50, 0x5a), 0); }
             }
         }
     }
@@ -206,7 +206,7 @@ extern "C" void fn_80218444(E *o, u8 flag, float dt) {
         C *c = &D_803dfe1c;
         if ((float)o->x0 <= 0.0f) {
             float lo = c->x48;
-            o->x0 = (c->x4c - lo) * fn_80206100(&sda_m6630) + lo;
+            o->x0 = (c->x4c - lo) * Rng_float(&sda_m6630) + lo;
             z.b[0] = 0;
             z.b[1] = 0;
             z.b[2] = 0;

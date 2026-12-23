@@ -17,15 +17,15 @@ struct Owner {
     int anim_id;
     B8 anim_flags;
 };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 static inline void rewind(Owner *o) {
     o->anim_time = 0.0f;
     o->anim_frame = 0;
-    start(&o->anim, &o->anim);
+    FUN_800abb38(&o->anim, &o->anim);
 }
 static inline void loop(Owner *o, int st) {
-    if (o->anim_flags.b0) stop(&o->anim);
+    if (o->anim_flags.b0) fn_8007b3ec(&o->anim);
     o->anim_id = st;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;
@@ -34,7 +34,7 @@ static inline void loop(Owner *o, int st) {
     o->anim_time_prev = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->anim_frame_err = e - o->anim_time_prev; }
-    start(&o->anim, &o->anim);
+    FUN_800abb38(&o->anim, &o->anim);
 }
 struct Activity {
     unsigned short flags;
@@ -43,11 +43,11 @@ struct Activity {
     virtual void d0();
     B8 &bf() { return *(B8 *)this; }
 };
-struct A : Activity {
+struct A_80083be0 : Activity {
     int x10;
     void f();
 };
-void A::f() {
+void A_80083be0::f() {
     Owner *o = owner;
     switch (o->anim_id) {
     case 0x11c:

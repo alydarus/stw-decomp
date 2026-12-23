@@ -15,25 +15,25 @@ typedef struct Colour { u8 r, g, b, a; } Colour;
 typedef struct ColourRange { ColourKey from; Colour to; } ColourRange;
 
 extern int sda_m6630;
-f32 fn_80206100(int *rng);
+f32 Rng_float(int *rng);
 
 void FUN_8019aa64(const ColourRange *c, u8 *out)
 {
-    out[0] = c->from.r + ((f32)c->to.r - (f32)c->from.r) * fn_80206100(&sda_m6630);
+    out[0] = c->from.r + ((f32)c->to.r - (f32)c->from.r) * Rng_float(&sda_m6630);
     if (c->from.r == c->from.g && c->to.r == c->to.g)
         out[1] = out[0];
     else
-        out[1] = c->from.g + ((f32)c->to.g - (f32)c->from.g) * fn_80206100(&sda_m6630);
+        out[1] = c->from.g + ((f32)c->to.g - (f32)c->from.g) * Rng_float(&sda_m6630);
     if (c->from.r == c->from.b && c->to.r == c->to.b)
         out[2] = out[0];
     else if (c->from.g == c->from.b && c->to.g == c->to.b)
         out[2] = out[1];
     else
-        out[2] = c->from.b + ((f32)c->to.b - (f32)c->from.b) * fn_80206100(&sda_m6630);
+        out[2] = c->from.b + ((f32)c->to.b - (f32)c->from.b) * Rng_float(&sda_m6630);
     {
         int alpha = c->from.a;
         f32 a0 = alpha;
         f32 a1 = c->to.a;
-        out[3] = a0 + (a1 - a0) * fn_80206100(&sda_m6630);
+        out[3] = a0 + (a1 - a0) * Rng_float(&sda_m6630);
     }
 }

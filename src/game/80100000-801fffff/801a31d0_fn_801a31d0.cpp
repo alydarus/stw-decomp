@@ -12,7 +12,7 @@ extern "C" const char D_8032ea10[];
 extern "C" const char D_80300d30[];
 extern "C" char D_8038b774[];
 extern "C" void fn_80078a88(void *, int);
-extern "C" void *FUN_80074914(void *, s16);
+extern "C" void *__dt__13Page_80074914Fv(void *, s16);
 extern "C" void *fn_80268b30(u32 size, const char *file, const char *name, int line, u32 align);
 extern "C" void fn_80268d78(void *p);
 
@@ -23,13 +23,13 @@ struct Entry {
     u16 kind;
     u16 sub;
 };
-extern "C" void fn(void *src, Entry *out);
+extern "C" void fn_800a92fc(void *src, Entry *out);
 
 struct EntryArray {
     Entry *p;
     void set(u32 n) {
-        if (p) { __destroy_new_array(p, (void *)FUN_80074914); p = 0; }
-        if (n) p = (Entry *)__construct_new_array(Alloc(n * 8 + 0x10), (void *)fn_80078a88, (void *)FUN_80074914, 8, n);
+        if (p) { __destroy_new_array(p, (void *)__dt__13Page_80074914Fv); p = 0; }
+        if (n) p = (Entry *)__construct_new_array(Alloc(n * 8 + 0x10), (void *)fn_80078a88, (void *)__dt__13Page_80074914Fv, 8, n);
     }
 };
 struct ByteArray {
@@ -61,7 +61,7 @@ extern "C" void fn_801a31d0(O *pool, u16 n)
     for (u32 i = 0; i < (pool->count + 7) >> 3; i++) pool->used.p[i] = 0;
     u32 k = 0;
     for (u32 i = 0; i < pool->count; i++) {
-        fn(D_8038b774, &pool->entries.p[i]);
+        fn_800a92fc(D_8038b774, &pool->entries.p[i]);
         Entry *s; void *buffer; Entry *d; u16 kind; u32 j;
         for (j = 0; j < 16 && k < pool->count * 16; j++) {
             s = &pool->entries.p[i];

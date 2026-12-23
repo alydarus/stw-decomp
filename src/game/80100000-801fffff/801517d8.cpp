@@ -94,21 +94,21 @@ extern int sda_m6630;
 extern A *sda_m7708;
 extern W *sda_m69c0;
 R *fn_80155e18(void);
-u8 fn_801ee234(void *);
+u8 Rage_is_active(void *);
 void fn_8014a9ec(R *, int);
 void fn_8014adc0(R *);
 void fn_8014ad6c(R *, u8);
 void fn_8014aef8(R *);
 void fn_8007b3ec(void *);
-void fn_800abb38(void *, void *);
+void FUN_800abb38(void *, void *);
 void fn_802556a0(char *, int);
 void fn_8020468c(char *, int, f32 *);
 void fn_800494d0(A *, int, int);
-void fn_8005ab0c(int *, M44 *, M44 *);
-void fn_8005ab3c(int *, int, M44 *, M44 *);
-f32 fn_80012ad0(f32 *);
-f32 fn_80206100(int *);
-u16 fn_80206120(int *, int);
+void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+void WeaponVolume_world_points(int *, int, M44 *, M44 *);
+f32 fabsf_ptr(f32 *);
+f32 Rng_float(int *);
+u16 Rng_int(int *, int);
 double cos(double);
 
 double sin(double);
@@ -128,7 +128,7 @@ static inline void setanim(A *e, int id, u8 loop) {
         e->anim_frame_end = e->anim_frame + 2;
         e->anim_frame_err = f2t(e->anim_frame_end) - e->anim_time_prev;
     }
-    fn_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->xe0, e->xe0);
 }
 static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
@@ -144,7 +144,7 @@ static inline void rotY(V4 *v, float ang) {
     v->z = x * -s + v->z * c;
 }
 /* facing b plus a random offset of +-45 degrees */
-static inline float sprayYaw(float b) { return 1.57f * fn_80206100(&sda_m6630) + b - 0.785f; }
+static inline float sprayYaw(float b) { return 1.57f * Rng_float(&sda_m6630) + b - 0.785f; }
 static inline M44 *getm(const A *q) {
     u8 idx;
     if (q->skeleton == 0) return &D_803a89d0;
@@ -205,7 +205,7 @@ D_80323a4c::D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
         q->f54.a4 = 0;
     }
     x14 = 1.5f;
-    if ((a->anim_id == 0xc4 || fn_801ee234(sda_m7708->power)) && (sda_m7708->f30c.a1 || D_803a64dc.xc2)) f = 1;
+    if ((a->anim_id == 0xc4 || Rage_is_active(sda_m7708->power)) && (sda_m7708->f30c.a1 || D_803a64dc.xc2)) f = 1;
     if (p4 && isA(a)) {
         n = 0;
         fn_8014a9ec(fn_80155e18(), 1);
@@ -224,9 +224,9 @@ D_80323a4c::D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
         int id;
         if (st->lo == 1) id = st->x3c; else id = 0x3c;
         if (id == 0x3c) {
-            fn_8005ab0c(&g->weapon_kind, &buf, getbm(g, D_80351b98[g->weapon_kind]));
+            WeaponVolume_world_points_single(&g->weapon_kind, &buf, getbm(g, D_80351b98[g->weapon_kind]));
         } else {
-            fn_8005ab3c(&g->weapon_kind, id, &buf, getbm(g, D_80351b98[id]));
+            WeaponVolume_world_points(&g->weapon_kind, id, &buf, getbm(g, D_80351b98[id]));
         }
         ident();
         if (isB(a)) n = 10;
@@ -251,7 +251,7 @@ D_80323a4c::D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
         }
     } else {
         done = 1;
-        if (!fn_801ee234(sda_m7708->power)) n = 6;
+        if (!Rage_is_active(sda_m7708->power)) n = 6;
         if (!isA(a)) {
             fn_802556a0(D_80448bc0, 1);
             if (a->char_type == CT_HYDRA) {
@@ -279,7 +279,7 @@ tail:
         set4(&pos, px, py, pz, w);
         pos.y = getm(g)->m[1][3];
         set4(&d, g->x14 - pos.x, g->x18 - pos.y, g->pos_z - pos.z, w);
-        if (fn_80012ad0(&d.z) < 12.0f) {
+        if (fabsf_ptr(&d.z) < 12.0f) {
             s8 i;
             u16 cur, lim;
             for (i = 0; i < n; i++) {
@@ -292,7 +292,7 @@ tail:
             }
             cur = sda_m7708->hp + D_8035b330.x3ee8;
             lim = (float)D_803c2e54.x2d1c;
-            if (cur < lim && fn_80206120(&sda_m6630, (lim * 3) >> 1) > cur) {
+            if (cur < lim && Rng_int(&sda_m6630, (lim * 3) >> 1) > cur) {
                 V4 v;
                 v.x = 0.0f;
                 v.y = 0.0f;

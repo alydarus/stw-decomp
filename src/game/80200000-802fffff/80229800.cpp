@@ -19,7 +19,7 @@ extern int sda13_m7c40;
 extern int sda13_m7c44;
 struct V3 { float x, y, z; };
 extern "C" void fn_8018072c(H *, void *);
-extern "C" void fn_800668a0(void *);
+extern "C" void Entity_remove_from_update_list(void *);
 extern "C" void fn_800666e8(void *, void *);
 extern "C" void fn_80229b48(void *, int *);
 extern "C" void fn_8015a14c(int, void *, int);
@@ -38,7 +38,7 @@ extern "C" void fn_80229800(Entity_8033A7A4 *entity) {
     if (entity->state == 5) {
         if (entity->sound) fn_8018072c(entity->sound, entity->position);
         if (D_8035b330.time >= 2.0f + entity->startTime) {
-            fn_800668a0(entity);
+            Entity_remove_from_update_list(entity);
             if (entity->sound) fn_8018109c(entity->sound);
             fn_80229b48(entity, &sda13_m7c40);
             fn_8015a14c(0xb, entity->position, 0);
@@ -52,7 +52,7 @@ extern "C" void fn_80229800(Entity_8033A7A4 *entity) {
         }
     } else if (entity->state == 3) {
         if (D_8035b330.time >= 10.0f + entity->startTime) {
-            fn_800668a0(entity);
+            Entity_remove_from_update_list(entity);
             fn_80229b48(entity, &sda13_m7c44);
         }
     }

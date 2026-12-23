@@ -39,13 +39,13 @@ struct Effect {
     f32 &Life(unsigned int i) { return sprites.item[i].life; }
 };
 extern "C" Assets D_80359ce0;
-extern "C" Tex *fn_80062af0(void *bank, int id);
+extern "C" Tex *Table_get_word(void *bank, int id);
 
 extern "C" void fn_80212b28(Effect *effect, int index)
 {
     effect->index = index;
     for (int i = 0; i < 160; i++) {
         effect->Life(i) = 0.0f;
-        effect->sprites[i].SetTex(*fn_80062af0(D_80359ce0.textures, 0x35));
+        effect->sprites[i].SetTex(*Table_get_word(D_80359ce0.textures, 0x35));
     }
 }

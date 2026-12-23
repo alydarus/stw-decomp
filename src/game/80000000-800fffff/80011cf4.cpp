@@ -145,14 +145,13 @@ static inline void setanim(Ch *c, int id, int loop) {
     }
     FUN_800abb38(c->anim, c->anim);
 }
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 static inline void cp3(V4 *p, const V4 &v) { p->x = v.x; p->y = v.y; p->z = v.z; }
 static inline f32 Lead(Ch *t) { f32 k = 1.5f; if (t->char_type == 0x1f) k = 2.0f; return k; }
 static inline void Mul(V4 *o, const V4 *a, f32 k) { o->set(a->x * k, a->y * k, a->z * k); }
 
 extern "C" f32 sda_m7fd4;
 extern "C" f32 sda_m7fd0;
-extern "C" double fn_802d1ea0(double, double);
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline bool Has(Hd *h) { bool b = h->f.b7; return b; }
@@ -185,7 +184,7 @@ Leap2::Leap2(Ch *c, Ch *t) : Activity(c, 30) {
     else setanim(c, 0x27, 1);
     if (has) {
         V4 d = t->pos - c->pos;
-        fn_802d1ea0(d.x, d.z);
+        atan2(d.x, d.z);
         f32 k = Lead(t);
         has = 1;
         V4 n = d.Normalise();

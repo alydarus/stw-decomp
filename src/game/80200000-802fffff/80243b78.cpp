@@ -61,7 +61,7 @@ struct L { Ent *ents; u32 cnt; };
 struct E { char p[0x1a4]; Falloff falloff; char vectors[0x240 - 0x1b0]; char directions[0x2c0 - 0x240]; };
 struct O { char p0[4]; u8 x4; char p5[3]; int capacity; int count; E *items; E **active; char blocks[0x34 - 0x18]; Blk startups[15]; Blk *startup[15]; Ent sprite; };
 extern "C" {
-void fn_8000bbc8(PackedFile *);
+void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
@@ -69,12 +69,12 @@ char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void *);
 void *__construct_new_array(void *, void *, void *, int, u32);
-void fn_80244ef0(void);
-void fn_80244fe8(void);
+void __ct__1DFv(void);
+void __dt__7TileSetFv(void);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 int stricmp(char *, char *);
-void fn_80243918(void *, int);
+void init__1OFUs(void *, int);
 void fn_80244524(E *, void *, Ent *, void *, void *);
 }
 extern char D_8033d618[];
@@ -109,14 +109,14 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
             break;
         }
     }
-    fn_80243918(o->blocks, cnt);
+    init__1OFUs(o->blocks, cnt);
     o->count = 0;
     o->x4 = 0;
     o->capacity = (u16)cnt;
     {
         u32 c = o->capacity;
-        if (o->items) { __destroy_new_array(o->items, fn_80244fe8); o->items = 0; }
-        if (c) o->items = (E *)__construct_new_array(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), fn_80244ef0, fn_80244fe8, 0x2c0, c);
+        if (o->items) { __destroy_new_array(o->items, __dt__7TileSetFv); o->items = 0; }
+        if (c) o->items = (E *)__construct_new_array(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), __ct__1DFv, __dt__7TileSetFv, 0x2c0, c);
     }
     {
         u32 c = o->capacity;
@@ -158,7 +158,7 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
                     S32(&ptrs[k]->r[j].e);
                     S32(&ptrs[k]->r[j].f);
                 }
-                fn_8000bbc8(&file);
+                Close__10PackedFileFv(&file);
             }
         }
     }

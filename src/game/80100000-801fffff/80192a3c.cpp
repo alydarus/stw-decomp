@@ -43,7 +43,7 @@ extern "C" char *strcat(char *, const char *);
 static inline void scpy(char *d, const char *s) { while ((*d++ = *s++) != 0) ; }
 
 struct Ent;
-struct Cfg { struct R *res; };
+struct Cfg { struct Res *res; };
 struct Prof { char p0[0x24]; char dir[1]; };
 extern "C" Prof *fn_80075154(void *);
 /* particle library (0x1c bytes) */
@@ -55,7 +55,7 @@ struct X {
     char p18[4];
     X() { xc = 0; x10 = 0; x14 = 0; x6 = 0; }
     ~X();
-    void Init(Ent **ents, R *res, const char *dir);
+    void Init(Ent **ents, Res *res, const char *dir);
 };
 extern "C" void fn_801aa160(X *);
 inline X::~X() { fn_801aa160(this); }
@@ -115,7 +115,7 @@ void fn_801fe014(E08 *o, u16 key, const Cfg *cfg);
 void fn_8020e748(E09 *o, u16 key, const Cfg *cfg);
 void fn_80249718(E10 *o, u16 key, const Cfg *cfg);
 void fn_8027c6e0(E11 *o, u16 key, const Cfg *cfg);
-void fn_801f9138(E12 *o, u16 key, const Cfg *cfg);
+void Init__4SelfFUsPC4List(E12 *o, u16 key, const Cfg *cfg);
 void fn_8019f480(E14 *o, u32 key, const Cfg *cfg);
 void fn_801a3474(E16 *o, int key, const Cfg *cfg);
 void fn_80293170(E17 *o, u16 key, const Cfg *cfg);
@@ -176,7 +176,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
         if (key == 0) continue;
         switch (k) {
         case 0: {
-            R *res = d->cfg.res;
+            Res *res = d->cfg.res;
             if (o->sampledData == 0) {
                 char dir[0x100];
                 if (fn_80075154(D_80361984)) scpy(dir, fn_80075154(D_80361984)->dir);
@@ -244,7 +244,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
             break;
         case 12:
             o->fire = new E12;
-            fn_801f9138(o->fire, key, cfg);
+            Init__4SelfFUsPC4List(o->fire, key, cfg);
             break;
         case 29:
             o->aresFire = new E29;

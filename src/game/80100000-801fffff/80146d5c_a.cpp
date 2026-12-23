@@ -8,11 +8,11 @@ struct S { char p[0x128]; float f[4]; };
 struct T { char p[0x5c]; Obj *o; };
 struct GA { char p[0x3c]; void *f; }; struct GB { char p[0x24]; void *f; };
 extern char gB_803a87cc[]; extern GA gA_803c2850; extern GB gB2;
-void pre(T *, int);
+extern "C" void fn_80146e08(T *, int);
 extern "C" void fn_80146d5c(T *t, int a, S *s) {
   float v[4]; char buf[0x20];
   gB_803a87cc[0] = 0;
-  pre(t, 8);
+  fn_80146e08(t, 8);
   v[0] = s->f[0]; v[1] = s->f[1]; v[2] = s->f[2]; v[3] = s->f[3];
   gA_803c2850.f = s; gB2.f = s;
   t->o->v22(v, buf, 0.0f);

@@ -3,9 +3,9 @@
 struct BF65 { char pad[101]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 struct BF66 { char pad[102]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 extern char D_8031CD00[];
-extern char D_8013676C[];
-extern char D_8013674C[];
-extern char D_8013672C[];
+extern char fn_8013676c[];
+extern char fn_8013674c[];
+extern char fn_8013672c[];
 extern char D_8031CD10[];
 void fn_80134670(char *arg0, s32 arg1, char *arg2, s32 arg3) {
     f32 temp_f0;
@@ -20,9 +20,9 @@ void fn_80134670(char *arg0, s32 arg1, char *arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
     M2C_FIELD(arg0, s32 *, 0xC) = 0;
     temp_f3 = (0.0f);
-    M2C_FIELD(arg0, s32 *, 0x10) = ((s32)D_8013676C);
-    M2C_FIELD(arg0, s32 *, 0x14) = ((s32)D_8013674C);
-    M2C_FIELD(arg0, s32 *, 0x18) = ((s32)D_8013672C);
+    M2C_FIELD(arg0, s32 *, 0x10) = ((s32)fn_8013676c);
+    M2C_FIELD(arg0, s32 *, 0x14) = ((s32)fn_8013674c);
+    M2C_FIELD(arg0, s32 *, 0x18) = ((s32)fn_8013672c);
     temp_f0 = (-1.0f);
     M2C_FIELD(arg0, s32 *, 0x1C) = 0x1B;
     M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8031CD10);

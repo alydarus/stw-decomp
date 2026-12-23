@@ -67,7 +67,7 @@ struct O {
 };
 inline It::It(Class_v803230cc **c, O *o) : cur(c), before((unsigned long)o->widgets - sizeof(Class_v803230cc *)), last(o->widgets + o->count), prev(o->prev), seg(o->next) {}
 
-extern "C" void FUN_80101b1c(O *o) {
+extern "C" void Place__4MenuFv(O *o) {
     for (It i = o->begin(); i.cur != o->end().cur; ++i) {
         (*i)->vf2c(o->pane->widget);
     }

@@ -40,10 +40,10 @@ struct Character {
     u32 GetAttackDamage(u16 *impact, u8 *deny_remap, Character *victim);
 };
 extern "C" {
-u16 fn_8005ad5c(int table, int anim);  /* damage */
+u16 battle_damage_table_damage(int table, int anim);  /* damage */
 u16 battle_damage_table_impact(int table, int anim);  /* impact */
 u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
-void fn_800a0954(HealthStats **, int);
+void Health_break_shield(HealthStats **, int);
 void fn_8015e46c(void *, int, int);
 void fn_80051cc4(Character *, Character *);
 int fn_800468e0(Character *, int, Character *, int);
@@ -51,7 +51,7 @@ void fn_80021408(Activity *, Character *);
 void fn_800404ac(Character *);
 void fn_80050680(Character *, Character *, u8, float);
 void fn_8015a234(Character *, Character *);
-int fn_8004b050(Character *, Character *, int);
+int Character_TakeMeleeHit(Character *, Character *, int);
 u8 fn_8005331c(Character *victim, Character *attacker);
 }
 /* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test */
@@ -64,7 +64,7 @@ inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *vi
         *impact = 10;
         *deny_remap = 1;
     } else {
-        dmg = fn_8005ad5c(skeleton->damage_table, anim);
+        dmg = battle_damage_table_damage(skeleton->damage_table, anim);
         *impact = battle_damage_table_impact(skeleton->damage_table, anim);
         *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
         if (char_type == 0) {
@@ -105,7 +105,7 @@ u8 fn_8005331c(Character *victim, Character *attacker) {
             if (victim->stats->flags_79.b4) {
                 victim->shield_strength = victim->shield_strength - 4000;
                 if (victim->shield_strength <= 0) {
-                    fn_800a0954(&victim->stats, 0);
+                    Health_break_shield(&victim->stats, 0);
                     fn_8015e46c(victim->health_owner, 0x20, -1);
                 }
             }
@@ -120,6 +120,6 @@ u8 fn_8005331c(Character *victim, Character *attacker) {
         fn_8015a234(attacker, victim);
         return 1;
     }
-    fn_8004b050(victim, attacker, 0);
+    Character_TakeMeleeHit(victim, attacker, 0);
     return 0;
 }

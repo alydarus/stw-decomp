@@ -55,8 +55,8 @@ extern "C" {
 u8 fn_801ef5a8(Swarm *, u8);
 void fn_801ef5e0(Tgt *, V4 *);
 void fn_801ef7b8(Tgt *, V4 *);
-f32 fn_80012ad0(f32 *);
-f32 fn_80206100(void *);
+f32 fabsf_ptr(f32 *);
+f32 Rng_float(void *);
 u8 fn_8005f108(void *, f32, const V4 *, const V4 *, Hit *, int, int);
 f32 fn_8005fef4(void *, V4 *);
 f32 Random_float(char *);
@@ -121,7 +121,7 @@ extern "C" void fn_801eebd0(Swarm *o)
             fn_801ef5e0(&o->s[prev], &q);
             f32 &y = r->y;
             set4(r, p.x - q.x, p.y - q.y, p.z - q.z, w);
-            if (o->contactFlags.a1) y = fn_80012ad0(&y);
+            if (o->contactFlags.a1) y = fabsf_ptr(&y);
         }
         r->y *= 0.1f;
         /* written out here: this square root uses stack slot 0xc (0x801eeecc), the one inside Normalize() slot 8 (0x801eece8) */
@@ -146,9 +146,9 @@ extern "C" void fn_801eebd0(Swarm *o)
     m.m[0][1] = dir.y * m.m[2][0] - dir.z * m.m[1][0];
     m.m[1][1] = dir.z * m.m[0][0] - dir.x * m.m[2][0];
     m.m[2][1] = dir.x * m.m[1][0] - dir.y * m.m[0][0];
-    v.z = 10.0f * fn_80206100(&sda_m6630) + 2.0f;
-    v.x = 3.0f * fn_80206100(&sda_m6630) - 1.5f;
-    v.y = 0.5f * fn_80206100(&sda_m6630) - 0.25f;
+    v.z = 10.0f * Rng_float(&sda_m6630) + 2.0f;
+    v.x = 3.0f * Rng_float(&sda_m6630) - 1.5f;
+    v.y = 0.5f * Rng_float(&sda_m6630) - 0.25f;
     Transform(m, &v);
     o->contactFlags.a0 = 0;
     o->contactFlags.a1 = 0;

@@ -17,9 +17,9 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_800e3b88(void *, int, char *, u8 *);
-extern void fn_800e4f68(void);
-extern void fn_800e5020(void);
+extern void fn__10O_800e3b88Fiii(void *, int, char *, u8 *);
+extern void __ct__7EmitterFv(void);
+extern void __dt__7EmitterFv(void);
 void fn_800e3704(O *o, int key, const Cfg *cfg) {
     u32 cnt;
     Rec *recs;
@@ -52,12 +52,12 @@ void fn_800e3704(O *o, int key, const Cfg *cfg) {
     o->x4 = 1;
     n = o->x4;
     if (o->x8) {
-        __destroy_new_array(o->x8, fn_800e5020);
+        __destroy_new_array(o->x8, __dt__7EmitterFv);
         o->x8 = 0;
     }
     if (n) {
         void *m = fn_80268b30(n * 0x5fb0 + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
-        o->x8 = __construct_new_array(m, (char *)fn_800e4f68, fn_800e5020, 0x5fb0, n);
+        o->x8 = __construct_new_array(m, (char *)__ct__7EmitterFv, __dt__7EmitterFv, 0x5fb0, n);
     }
     n2 = o->x4;
     if (o->xc) {
@@ -72,7 +72,7 @@ void fn_800e3704(O *o, int key, const Cfg *cfg) {
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r28, r26, 0x18 at 0x800e389c) */
         sz = j * 0x5fb0;
-        fn_800e3b88((char *)o->x8 + sz, j, o->x10, &o->x2c);
+        fn__10O_800e3b88Fiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
         ((void **)o->xc)[j] = (char *)o->x8 + sz;
     }
 }

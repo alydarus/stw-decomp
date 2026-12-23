@@ -24,7 +24,8 @@ static const char *earlierText[13] = {
     "English", "French", "German", "Italian", "Spanish", "Japanese", "Polish", "Czech", " ", "",
     "TEXT\\", "DATA\\TEXT\\", "\\",
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new[](unsigned long s) { return operator new(s, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* allocates a copy of n bytes */
 static inline void Duplicate(char *&copy, const void *from, u32 n) {

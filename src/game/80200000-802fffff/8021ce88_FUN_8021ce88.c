@@ -6,20 +6,20 @@ typedef struct Item_8021ce88 {
     int handle[3];    /* each checked with 80194268 (valid handle) before it is released */
 } Item_8021ce88;
 extern int sda13_m6a54;
-u8 fn_80194268(int, int);
+u8 neg_minus_one(int, int);
 void fn_80193e28(int, int *);
 void fn_80268d78(void *);           /* heap free */
 void __destroy_new_array(void *, void *);   /* __destroy_new_array */
-void fn_8021d9b8(void);
+void __dt__10E_8021d9f4Fv(void);
 void fn_8021ce88(PtrPool *p) {
     Item_8021ce88 *e; int i;
     for (i = 0; i < p->count; i++) {
         e = p->items[i];
-        if (fn_80194268(sda13_m6a54, e->handle[0]) != 0) fn_80193e28(sda13_m6a54, &e->handle[0]);
-        if (fn_80194268(sda13_m6a54, e->handle[1]) != 0) fn_80193e28(sda13_m6a54, &e->handle[1]);
-        if (fn_80194268(sda13_m6a54, e->handle[2]) != 0) fn_80193e28(sda13_m6a54, &e->handle[2]);
+        if (neg_minus_one(sda13_m6a54, e->handle[0]) != 0) fn_80193e28(sda13_m6a54, &e->handle[0]);
+        if (neg_minus_one(sda13_m6a54, e->handle[1]) != 0) fn_80193e28(sda13_m6a54, &e->handle[1]);
+        if (neg_minus_one(sda13_m6a54, e->handle[2]) != 0) fn_80193e28(sda13_m6a54, &e->handle[2]);
     }
     p->count = 0;
-    if (p->blocks != NULL) { __destroy_new_array(p->blocks, fn_8021d9b8); p->blocks = NULL; }
+    if (p->blocks != NULL) { __destroy_new_array(p->blocks, __dt__10E_8021d9f4Fv); p->blocks = NULL; }
     if (p->items != NULL) { fn_80268d78(p->items); p->items = NULL; }
 }

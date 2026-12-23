@@ -24,7 +24,7 @@ extern "C" void fn_802556a0(G *, int);
 extern "C" void fn_800494d0(Character *, int, int);
 extern "C" void fn_80048ac4(Character *, int);
 extern "C" T *fn_80155e18(void);
-extern "C" void fn_80022bbc(Activity *, int);
+extern "C" void __dt__8ActivityFv(Activity *, int);
 static inline u8 chk(int k) {
     return k == 0x44 || k == 0x27;
 }
@@ -63,7 +63,7 @@ Activity *Act9f_Hydra159_dtor(Activity *o) {
             t->f1cc[i] = 2.0f;
             t->f1ec[i] = 100.0f;
         }
-        fn_80022bbc(o, 0);
+        __dt__8ActivityFv(o, 0);
     }
     return o;
 }

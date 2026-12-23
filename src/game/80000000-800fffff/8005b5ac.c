@@ -8,7 +8,7 @@ typedef struct { char p0[0x24]; void *arr[0x20]; u32 kind_count; C *kinds[0x55];
 extern char D_80316af8[];
 extern char D_8034df78[];
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *fn_800910f0(void *);
+extern void *__ct__4BodyFv(void *);
 extern void *fn_800920dc(void *);
 extern void *fn_80092bc4(void *);
 extern void *fn_80093604(void *);
@@ -47,7 +47,7 @@ void fn_8005b5ac(O *o, u32 type, int flag) {
     switch (type) {
     case 0:
         p = new_(0x5b64);
-        if (p) p = fn_800910f0(p);
+        if (p) p = __ct__4BodyFv(p);
         o->arr[0] = p;
         break;
     case 1: case 38: case 39: case 67: case 68: case 69:

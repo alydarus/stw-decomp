@@ -51,7 +51,7 @@ void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 void fn_80046ad0(Actor *);
 u8 fn_8004adf0(Actor *, int, void *);
-f32 fn_80012ad0(const f32 *);
+f32 fabsf_ptr(const f32 *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
 struct Actor {
@@ -138,7 +138,7 @@ void fn_8009a1b8(O *o)
         if (o->x21 == 0) {
             if (o->x20 == 0) {
                 f32 d = o->actor->BoneMatrix(6).m[1][3] - o->actor->ground;
-                if (fn_80012ad0(&d) < 0.6f) {
+                if (fabsf_ptr(&d) < 0.6f) {
                     o->x20 = 1;
                     o->actor->flags234.b6 = 1;
                 }

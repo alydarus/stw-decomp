@@ -91,7 +91,7 @@ extern signed char sda13_m7939;
 extern const float sda2_m4920;
 extern const float sda2_m4928;
 extern const float sda2_m4978;
-void fn_8001e704(E *, void *);
+void SetMoveGoal__8ActivityFRC4Vec4(E *, void *);
 void fn_80047150(O *);
 int fn_800495f0(O *, int);
 void Matrix_multiply(M44 *, M44 *, M44 *);
@@ -175,7 +175,7 @@ extern "C" void fn_801eccd4(E *e)
     Pos(&r, &a);
     Pos(pq, Bone(e->x14, 6));
     d = *pq - r;   /* ORIGINAL READS UNSET VALUE: V4(x,y,z) ctor leaves .w unset, copied to d.w (DOL stfs f31 0x54(r1), f31 never written) */
-    fn_8001e704(e, &d);
+    SetMoveGoal__8ActivityFRC4Vec4(e, &d);
   } else {
     O *o;
     float f;
@@ -185,7 +185,7 @@ extern "C" void fn_801eccd4(E *e)
     if (o->yaw != f) o->yaw_changed = 1;
     o->yaw = f;
     Pos(&s, Bone(e->x14, 6));
-    fn_8001e704(e, &s);
+    SetMoveGoal__8ActivityFRC4Vec4(e, &s);
   }
   Pos(&e->x2c, Bone(e->x14, 6));
   e->x2c.w = uw;

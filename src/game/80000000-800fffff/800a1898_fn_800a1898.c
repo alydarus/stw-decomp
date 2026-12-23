@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 x, y, z; } V3;
 
-extern void fn_800a1eec(void *o, u8 dir, f32 k);
+extern void BlockPlace__7TacticsFUcf(void *o, u8 dir, f32 k);
 
 #define TAN_22_5 0.41421357f
 #define TAN_67_5 2.4142134f
@@ -74,7 +74,7 @@ static inline int octant(V3 *p)
 void fn_800a1898(void *o, V3 *p)
 {
     u8 back = (octant(p) + 4) & 7;
-    fn_800a1eec(o, back, 0.75f);
-    fn_800a1eec(o, (back + 1) & 7, 0.75f);
-    fn_800a1eec(o, (back + 7) & 7, 0.75f);
+    BlockPlace__7TacticsFUcf(o, back, 0.75f);
+    BlockPlace__7TacticsFUcf(o, (back + 1) & 7, 0.75f);
+    BlockPlace__7TacticsFUcf(o, (back + 7) & 7, 0.75f);
 }

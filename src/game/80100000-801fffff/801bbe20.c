@@ -40,7 +40,7 @@ extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_800da704();
 extern void fn_801bb8b4();
 extern void fn_801bc09c();
-T *fn_801bbe20(T *t) {
+T *__ct__13Part_801bbe20Fv(T *t) {
     u32 i;
     u32 n;
     H *h;

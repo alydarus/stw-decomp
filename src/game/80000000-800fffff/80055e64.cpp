@@ -19,11 +19,11 @@ struct BB { char p[0x2c]; T *target; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x9
 struct A { char p[0x104]; BB *navigator; };
 struct E { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x235 - 0x54]; F8 f235; char p236[0x24c - 0x236]; F8 f24c; char p24d[0x548 - 0x24d]; A *combat_mgr; char p54c[0x570 - 0x54c]; E **neighbours; char p574[4]; float *neighbour_dist2; char p57c[4]; u32 neighbour_count; };
 extern char D_8035b330[];
-extern "C" G *fn_8006a218(char *, u32);
+extern "C" G *EntityManager_get_entity_mapped(char *, u32);
 extern "C" {
-float fn_80012ad0(float *);
-double fn_802d1ea0(double, double);
-void fn_80040824(E *, E *, int);
+float fabsf_ptr(float *);
+double atan2(double, double);
+void Character_notify_ai_of_hit(E *, E *, int);
 u8 fn_80040be4(E *);
 }
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
@@ -49,7 +49,7 @@ extern "C" void fn_80055e64(E *o) {
         T *t;
         BB *b = a->navigator;
         if (b->f3c.a4) {
-            if (b->target_uid) t = fn_8006a218(D_8035b330, b->target_uid)->get();
+            if (b->target_uid) t = EntityManager_get_entity_mapped(D_8035b330, b->target_uid)->get();
             else t = 0;
         } else {
             t = b->target;
@@ -57,10 +57,10 @@ extern "C" void fn_80055e64(E *o) {
         if (t) continue;
         set3(pv, o->pos_x - e->pos_x, o->pos_y - e->pos_y, o->pos_z - e->pos_z);
         pv->w = w;
-        if (fn_80012ad0(py) <= 4.0f) {
-            float d = wrap((float)fn_802d1ea0(pv->x, pv->z) - e->yaw, 6.2831855f);
-            if (fn_80012ad0(&d) < 1.5707964f) fn_80040824(e, o, 1);
-            else if (o->neighbour_dist2[i] < 16.0f && !fn_80040be4(o)) fn_80040824(e, o, 1);
+        if (fabsf_ptr(py) <= 4.0f) {
+            float d = wrap((float)atan2(pv->x, pv->z) - e->yaw, 6.2831855f);
+            if (fabsf_ptr(&d) < 1.5707964f) Character_notify_ai_of_hit(e, o, 1);
+            else if (o->neighbour_dist2[i] < 16.0f && !fn_80040be4(o)) Character_notify_ai_of_hit(e, o, 1);
         }
     }
 }

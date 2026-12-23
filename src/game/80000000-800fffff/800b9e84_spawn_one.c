@@ -8,16 +8,16 @@ struct Sub { int w[4]; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };
 extern char gRng[8];
 extern struct Cfg gCfg;
-extern float frand(void *);
+extern float Rng_float(void *);
 extern void fn_800bc058(void *, int, struct V3 *, struct Cfg *, struct Sub *);
 void fn_800b9e84(struct Obj *o, int arg) {
     struct V3 v;
     float a, b, c, d, e;
-    a = frand(gRng);
-    b = frand(gRng) - a;
-    c = frand(gRng);
-    d = frand(gRng);
-    e = frand(gRng) - d;
+    a = Rng_float(gRng);
+    b = Rng_float(gRng) - a;
+    c = Rng_float(gRng);
+    d = Rng_float(gRng);
+    e = Rng_float(gRng) - d;
     v.x = e; v.y = c; v.z = b;
     if (o->idx < o->cap) {
         fn_800bc058(o->objs[o->idx], arg, &v, &gCfg, &o->sub);

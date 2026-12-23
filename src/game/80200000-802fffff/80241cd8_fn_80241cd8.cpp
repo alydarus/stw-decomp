@@ -114,7 +114,7 @@ typedef struct {
     f32 next_time;
 } O80241cd8;
 
-extern void mode_set(O80241cd8 *, u32);
+extern void fn_8018d4f4(O80241cd8 *, u32);
 
 void fn_80241cd8(O80241cd8 *o) {
     Ev *e;
@@ -124,7 +124,7 @@ void fn_80241cd8(O80241cd8 *o) {
         case 2:
             o->target = e->x0.p;
             if (o->target != 0) {
-                mode_set(o, 7);
+                fn_8018d4f4(o, 7);
             }
             break;
         case 4:

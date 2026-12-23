@@ -16,7 +16,7 @@ typedef struct { char p[0xc]; float xc, x10, x14; char p18[0x38 - 0x18]; int x38
 extern char D_8033e328[];
 extern char D_8030daf8[];
 extern void *fn_80268b30(int, void *, void *, int, int);
-extern void *fn_8022be5c(void *);
+extern void *__ct__9C8022be5cFv(void *);
 extern void Ent_EXPLOSION_init(Ent_EXPLOSION *, const Ent_EXPLOSION_InitData *);
 static inline void set(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 void *fn_8026a970(void *unused, Q **pp) {
@@ -25,7 +25,7 @@ void *fn_8026a970(void *unused, Q **pp) {
     float u, yy, zz;
     Ent_EXPLOSION_InitData s;
     m = fn_80268b30(0x38, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (m) m = fn_8022be5c(m);
+    if (m) m = __ct__9C8022be5cFv(m);
     yy = q->x10;
     zz = q->x14;
     set(&s.v0, q->xc, yy, zz, u);

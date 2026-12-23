@@ -20,8 +20,8 @@ struct Fighter {
 extern "C" {
 void fn_800a276c(struct Group *, int);    /* empty */
 void fn_800a2548(struct Crowd *, s8 group);
-void fn_800a2774(struct Group *, Fighter *);
-void fn_800a1650(struct Crowd *);
+void Remove__5GroupFP7Fighter(struct Group *, Fighter *);
+void SetLimit__5CrowdFv(struct Crowd *);
 }
 struct Group {
     Fighter *leader;
@@ -51,8 +51,8 @@ extern "C" void fn_800a1580(Crowd *crowd, Fighter *fighter) {
         fn_800a2548(crowd, number);
         group->x4 = -1.0f;
     }
-    fn_800a2774(group, fighter);
+    Remove__5GroupFP7Fighter(group, fighter);
     if (crowd->count) crowd->count--;
-    fn_800a1650(crowd);
+    SetLimit__5CrowdFv(crowd);
     if (place < 16) group->Free(place);
 }

@@ -124,11 +124,11 @@ struct S {
 extern "C" int sda_m7030;
 extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
 extern "C" u8 fn_800ed2d4(int *, A *);
-extern "C" void fn_800ed284(int *, A *, int);
+extern "C" void Turn__4WalkFP5Actorif(int *, A *, int);
 extern "C" void fn_80048e18(A *, int);
-extern "C" void fn_800666ac(S *);
+extern "C" void Entity_trigger_self(S *);
 extern "C" void fn_800440ec(A *, int, int);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 extern "C" void fn_80021bfc(Bt *, V3 *);
 extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
     A *a = s->owner;
@@ -143,13 +143,13 @@ extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
             s->order_flags.b = 0;
             a = s->owner;
             if (s->squad_filter) a->flags239.d = 1;
-            fn_800666ac(s);
+            Entity_trigger_self(s);
             if (s->order_flags.b) return;
             if (a->order_cur != s) return;
             fn_800440ec(a, a->order_default, 1);
         } else {
             s->entity->fa8();
-            fn_800ed284(&sda_m7030, s->owner, 0);
+            Turn__4WalkFP5Actorif(&sda_m7030, s->owner, 0);
         }
         return;
     }
@@ -157,7 +157,7 @@ extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
         V4 *p = s->entity->pos();
         V4 d = *p - a->pos;
         f32 dx = d.x, dz = d.z, dy = d.y;
-        f32 ang = fn_802d1ea0(dx, dz);
+        f32 ang = atan2(dx, dz);
         f32 k;
         V4 v;
         A *b = s->owner;

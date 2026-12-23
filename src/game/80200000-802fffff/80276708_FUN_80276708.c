@@ -7,7 +7,7 @@ typedef struct S80276708 {
     f32 x8;
     f32 xc;
 } S80276708;
-void fn_80276708(S80276708 *arg0, const char *arg1) {
+void __ct__4SlotFRC4Slot(S80276708 *arg0, const char *arg1) {
     arg0->x0 = (f32) M2C_CFIELD(arg1, f32 *, 0);
     arg0->x4 = (f32) M2C_CFIELD(arg1, f32 *, 4);
     arg0->x8 = (f32) M2C_CFIELD(arg1, f32 *, 8);

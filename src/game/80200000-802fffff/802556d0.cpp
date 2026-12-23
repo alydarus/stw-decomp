@@ -75,11 +75,11 @@ void fn_800470c0(Pl *);
 void fn_800dfb2c(void *);
 void fn_800dfb0c(void *);
 void fn_800bdd98(void *);
-void fn_800bdd28(void *);
+void Hide__7DisplayFv(void *);
 void fn_8015b354(int);
 void fn_80159da8(int);
 Sh *fn_8006a260(void *, const char *, int);
-void fn_80066f40(void *, u16, int);
+void EntityManager_trigger(void *, u16, int);
 }
 static inline void quit(O *o) {
     if (o->xd0) {
@@ -175,7 +175,7 @@ extern "C" void fn_802556d0(O *o) {
     if (sda_m7068.a) {
         if (o->xd0) {
             quit(o);
-            fn_800bdd28(sda_m7504);
+            Hide__7DisplayFv(sda_m7504);
         }
         return;
     }
@@ -229,13 +229,13 @@ extern "C" void fn_802556d0(O *o) {
         if (sp || o->xd4 > lim) {
             if (ty == 0x22 && !o->xf6) {
                 Sh *s = fn_8006a260(&D_8035b330, D_8030c6c0 + 0x1fc, 1);
-                if (s && !s->done()) fn_80066f40(&D_8035b330, s->x6, 0);
+                if (s && !s->done()) EntityManager_trigger(&D_8035b330, s->x6, 0);
                 o->xd0 = best;
                 o->xf6 = 1;
             } else {
                 fn_800470c0(sda_m7708);
                 fn_800dfb0c(D_8038d9e0);
-                fn_800bdd28(sda_m7504);
+                Hide__7DisplayFv(sda_m7504);
                 o->xd0 = best;
                 o->xd0->start();
                 o->xdc = 0.0f;

@@ -11,7 +11,7 @@ extern u8 fn_80239188(O *);
 extern void fn_8023788c(O *, V4 *);
 extern void fn_80237c50(O *, V4 *);
 extern void fn_80237e0c(O *, V4 *);
-extern void fn_8001e704(O *, V4 *);
+extern void SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 void fn_80237350(O *o) {
     V4 v;
     v.x = o->x4->x14.x;
@@ -27,7 +27,7 @@ void fn_80237350(O *o) {
         }
         fn_8023788c(o, &v);
         if (fn_80239200(o)) fn_80237e0c(o, &v);
-        fn_8001e704(o, &v);
+        SetMoveGoal__8ActivityFRC4Vec4(o, &v);
     } else if (fn_80239188(o)) {
         if (o->x4->flags236.a1) {
             v.x = o->x4->x208.x;
@@ -37,6 +37,6 @@ void fn_80237350(O *o) {
         }
         fn_80237c50(o, &v);
         fn_80237e0c(o, &v);
-        fn_8001e704(o, &v);
+        SetMoveGoal__8ActivityFRC4Vec4(o, &v);
     }
 }

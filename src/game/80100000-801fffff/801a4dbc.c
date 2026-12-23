@@ -23,7 +23,7 @@ void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
 void __dt__16Emitter_801a5b70Fv(void);
-void fn_80074914(void);
+void __dt__13Page_80074914Fv(void);
 void fn_801a7cf4(void);
 void fn_801a7cb8(void);
 static inline void del(void *p) { if (p) fn_80268d78((char *)p - 0x10); }
@@ -51,7 +51,7 @@ inline static void body(O *o, int z)
     fn_800a9508(D_8038b774, *((u16 *) ((o->x2c + (i * 8)) + 4)));
   if (o->x2c)
   {
-    __destroy_new_array(o->x2c, fn_80074914);
+    __destroy_new_array(o->x2c, __dt__13Page_80074914Fv);
     o->x2c = 0;
   }
   if (o->x30)
@@ -61,7 +61,7 @@ inline static void body(O *o, int z)
   }
   if (o->x34)
   {
-    __destroy_new_array(o->x34, fn_80074914);
+    __destroy_new_array(o->x34, __dt__13Page_80074914Fv);
     o->x34 = 0;
   }
   for (i = 0; i < o->x40; i++)

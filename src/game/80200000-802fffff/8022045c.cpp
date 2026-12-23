@@ -16,12 +16,12 @@ typedef struct O {
     const Model *x64;
     Bank *x68;
 } O;
-extern "C" u32 fn_8019a390(Bank *, int);
+extern "C" u32 FUN_8019a390(Bank *, int);
 extern "C" void fn_8022045c(O *o, Bank *bank, const Model *m)
 {
     o->x68 = bank;
     o->x64 = m;
-    o->x0 = fn_8019a390(bank, m->x14);
+    o->x0 = FUN_8019a390(bank, m->x14);
     {
         u32 h = o->x0;
         o->x4 = (Entry *)(((char **)bank->x8)[(h >> 16) * 8 + 6] + (h & 0xffff) * 8);

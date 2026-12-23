@@ -9,8 +9,8 @@ struct B { char p[0x1c]; };
 struct O : A, B { P prm; X *x70; void f(const P *p); };
 extern "C" char D_8033ba40[], D_803097b8[];
 extern "C" void *fn_80268b30(int, char *, char *, int, int);
-extern "C" X *fn_800338d0(void *, P *, int, B *, float);
-extern "C" void fn_8022fb8c(O *o, const P *p) {
+extern "C" X *__ct__10D_80313394FRC2V4fii(void *, P *, int, B *, float);
+extern "C" void setup__10D_8033ba5cFRC5Setup(O *o, const P *p) {
     void *x;
     o->prm.a = p->a;
     o->prm.b = p->b;
@@ -26,7 +26,7 @@ extern "C" void fn_8022fb8c(O *o, const P *p) {
     o->prm.i[6] = p->i[6];
     o->prm.i[7] = p->i[7];
     x = fn_80268b30(0x74, D_8033ba40, D_803097b8 + 0x172, 0x33, 4);
-    if (x) x = fn_800338d0(x, &o->prm, 0x11a, o, o->prm.e);
+    if (x) x = __ct__10D_80313394FRC2V4fii(x, &o->prm, 0x11a, o, o->prm.e);
     o->x70 = (X *)x;
     o->x70->x14 = o;
 }

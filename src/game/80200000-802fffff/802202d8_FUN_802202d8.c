@@ -1,7 +1,7 @@
 /* FUN_802202d8 @ 802202d8 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) update loop */
 #include "match/ctx.h"
 u8 fn_802207a4(int, int, f32);
-void fn_8022074c(int);
+void Free__9BlockUserFv(int);
 /* item list with an 8-bit count at +5 and the item array at +0xc; finished items are released and
    swapped behind the end */
 struct List { char pad0[5]; u8 count; char pad6[6]; int *items; };
@@ -14,7 +14,7 @@ void fn_802202d8(struct List *list, int arg, f32 dt)
             u8 last;
             int item;
             list->count = list->count - 1;
-            fn_8022074c(list->items[i]);
+            Free__9BlockUserFv(list->items[i]);
             last = list->count;
             if (last != i) {
                 item = list->items[last];

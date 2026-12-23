@@ -24,8 +24,8 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(M *, L *);
-extern void fn_80199fd4(void *, M *);
+extern void add__1VFRC1E(M *, L *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void fn_801a2110(void *, int, void *, u8 *);
 extern void fn_801a2208(void *, int, void *, u8 *);
 static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
@@ -68,8 +68,8 @@ void fn_801a181c(O *o, u16 key, const Cfg *cfg) {
     kk = key;
     l.a = o->rec.a14;
     l.b = kk * sda2_m51b8.x4 + 0x140;
-    fn_80199d18(&m, &l);
-    fn_80199fd4(o->x24, &m);
+    add__1VFRC1E(&m, &l);
+    Fill__11SpriteStoreFRC8NeedList(o->x24, &m);
     o->x10 = 0;
     o->xc = 0;
     o->x4 = kk;

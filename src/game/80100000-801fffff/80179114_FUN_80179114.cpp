@@ -28,12 +28,12 @@ struct O {
 };
 struct M;
 struct FxSys;
-extern "C" int FUN_80214090(FxSys *s, const V4 &v, int n);
+extern "C" int fn_80214090(FxSys *s, const V4 &v, int n);
 struct FxSys {
     int capacity, count;
     char p08[4];
     void **entries;
-    int add(const V4 &v, int n) { return FUN_80214090(this, v, n); }
+    int add(const V4 &v, int n) { return fn_80214090(this, v, n); }
 };
 struct World {
     char p0[0x1d8];

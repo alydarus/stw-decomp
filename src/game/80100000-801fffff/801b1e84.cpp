@@ -45,7 +45,7 @@ u8 fn_80048858(P40 *, Sg *, int, int *, u8, float);
 void fn_80159fc0(int, P40 *);
 int fn_8004d500(P40 *, P44 *, int, u8, bool, F8 *, float);
 int fn_8004d584(P40 *, float, P40 *, int, u8, bool);
-void fn_801806d4(H *, int, int);
+void init_if_ready_b(H *, int, int);
 void fn_80180b20(H *, O *);
 }
 static inline u8 Valid(H *h) {
@@ -144,12 +144,12 @@ extern "C" u8 fn_801b1e84(O *o, P40 *e, Sg *s, u8 first, u8 c) {
             o->pitch = 0.0f;
             if (res == 5) {
                 o->state = 2;
-                fn_801806d4(&o->sound, 0x2a, 0);
+                init_if_ready_b(&o->sound, 0x2a, 0);
                 if (o->sound.range) fn_80180b20(&o->sound, o);
                 fn_8015a14c(0x48, o, 0);
             } else {
                 o->state = 1;
-                fn_801806d4(&o->sound, 0x26, 0);
+                init_if_ready_b(&o->sound, 0x26, 0);
                 if (o->sound.range) fn_80180b20(&o->sound, o);
             }
             break;

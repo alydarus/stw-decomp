@@ -27,13 +27,13 @@ extern char D_8003f81c[];
 extern Pth **sda13_m7790;
 extern const float sda2_m4bf0;
 void memset(void *, int, int);
-void fn_8001e704(Self *, V3 *);
+void SetMoveGoal__8ActivityFRC4Vec4(Self *, V3 *);
 int fn_8003b3a8(u32, int);
 void fn_800461a8(Obj *, V3 *, int);
 void __construct_array(void *, void *, int, int, int);
 int strncmp(char *, char *, int);
 int strlen(char *);
-double fn_802cd3e8(char *);
+double atof(char *);
 static inline u32 Sw(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
 /* data file is little-endian: swap floats in place (Xbox twin 00064130 has the same copies without the swaps) */
 static inline void SwapFloat(f32 *f) { *(u32 *)f = Sw(*(u32 *)f); }
@@ -139,17 +139,17 @@ void fn_801da984(Self *self)
                 memset(buf, 0, 0x14);
                 d = buf;
                 do { k++; *d++ = *p; } while (*++p != 'Y');
-                v.x = fn_802cd3e8(buf);
+                v.x = atof(buf);
                 p++; k++;
                 memset(buf, 0, 0x14);
                 d = buf;
                 do { k++; *d++ = *p; } while (*++p != 'Z');
-                v.y = fn_802cd3e8(buf);
+                v.y = atof(buf);
                 p++; k++;
                 memset(buf, 0, 0x14);
                 d = buf;
                 do { k++; *d++ = *p; } while (*++p != 'O');
-                v.z = fn_802cd3e8(buf);
+                v.z = atof(buf);
                 p++; k++;
                 do { k++; p++; } while (k < len);
             }
@@ -166,7 +166,7 @@ void fn_801da984(Self *self)
                 o->vel.x = 0.0f; o->vel.y = 0.0f; o->vel.z = 0.0f; o->vel.w = w;
                 self->obj->b30c.b1 = 1;
             }
-            fn_8001e704(self, (V3 *)&v);
+            SetMoveGoal__8ActivityFRC4Vec4(self, (V3 *)&v);
             self->obj->b233.b1 = 1;
             {
                 Obj *o = self->obj;

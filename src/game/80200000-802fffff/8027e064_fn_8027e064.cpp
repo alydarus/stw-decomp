@@ -34,7 +34,7 @@ extern int sda_m6630;
 extern "C" {
 int Rng_range(void *rng, int lo, int hi);
 f32 Rng_float(void *rng);
-void inc_first(void *list, void *h);
+void fn_8019a710(void *list, void *h);
 }
 
 extern "C" void fn_8027e064(Smoke *s, const V3 *pos, const V3 *vel, char *owner)
@@ -46,7 +46,7 @@ extern "C" void fn_8027e064(Smoke *s, const V3 *pos, const V3 *vel, char *owner)
     if (rndi(s->shade) & 1) s->spin = -s->spin;
     s->life = rndi(60.0f * Rng_float(&sda_m6630)) + 0x3c;
     s->handle |= sda2_m2c84;
-    inc_first(owner + 0xc, (void *)(s->handle & ~0x40000000));
+    fn_8019a710(owner + 0xc, (void *)(s->handle & ~0x40000000));
     s->vel.x = vel->x;
     s->vel.y = vel->y;
     s->vel.z = vel->z;

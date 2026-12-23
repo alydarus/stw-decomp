@@ -104,7 +104,7 @@ extern int sda13_m7538;
 extern char *sda13_m69c0;
 void fn_802237a8(void *, O *, int);
 extern "C" {
-u8 fn_80194268(int, int);
+u8 neg_minus_one(int, int);
 void fn_80194014(int, int *, int);
 void fn_800e0794(void *, s8);
 u8 fn_80264810(R *);
@@ -190,7 +190,7 @@ extern "C" void fn_801b2500(O *o, int w) {
         Drop(o);
         o->state = 4;
         if (o->alt) {
-            if (fn_80194268(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
+            if (neg_minus_one(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
             fn_80221e24(sda13_m69c0, o);
         }
         o->x = out.pos.x;

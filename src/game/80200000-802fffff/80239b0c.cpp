@@ -24,14 +24,14 @@ extern "C" char D_803c6124[];
 extern "C" char *sda_m69c0;
 extern "C" void *sda_m6a54;
 extern "C" int sda_m6630;
-extern "C" V *fn_8006a218(void *, void *);
+extern "C" V *EntityManager_get_entity_mapped(void *, void *);
 extern "C" void fn_800468e0(O *, int, int, int);
 extern "C" void fn_80020ddc(Sub *, void *);
-extern "C" void fn_80020f54(Sub *, int, int);
+extern "C" void Activities_StartDeathStanding_v1(Sub *, int, int);
 extern "C" void fn_80206810(void *);
 extern "C" void fn_80053c74(O *);
 extern "C" void fn_80223d24(void *, O *, float);
-extern "C" float fn_80206100(void *);
+extern "C" float Rng_float(void *);
 extern "C" u8 fn_801ab124(void *, void *);
 extern "C" void fn_801958f0(void *, O *, int, V3 *, int, C3, int, int);
 extern "C" void fn_8018a8d4(void *, O *, int);
@@ -39,10 +39,10 @@ extern "C" void fn_8018a804(void *, O *, int);
 extern "C" void fn_8018a99c(void *, O *);
 extern "C" void fn_8018a870(void *, O *);
 extern "C" void fn_80054124(void *, O *);
-extern "C" void fn_800666ac(T *);
+extern "C" void Entity_trigger_self(T *);
 static inline void setBits(Sub *s) { s->a.b1 = 1; s->a.b4 = 1; s->b.b3 = 1; }
-static inline float rs(float k) { return k * fn_80206100(&sda_m6630); }
-static inline float rnd() { return fn_80206100(&sda_m6630); }
+static inline float rs(float k) { return k * Rng_float(&sda_m6630); }
+static inline float rnd() { return Rng_float(&sda_m6630); }
 static inline u8 bone(O *o) {
     P *q = o->skeleton;
     u8 i;
@@ -54,7 +54,7 @@ static inline u8 bone(O *o) {
 static inline C3 col(O *o) { return o->stats->x3c; }
 static inline void emit(O *o, int b, V3 *v, C3 c) { if (fn_801ab124(sda_m69c0, o->x14)) fn_801958f0(sda_m6a54, o, b, v, 8, c, 1, 0); }
 extern "C" void fn_80239b0c(T *t) {
-    O *o = fn_8006a218(D_8035b330, t->x14)->get();
+    O *o = EntityManager_get_entity_mapped(D_8035b330, t->x14)->get();
     if (o) {
         switch (t->x18) {
         default:
@@ -68,7 +68,7 @@ extern "C" void fn_80239b0c(T *t) {
             } else {
                 Sub *s = &o->activity;
                 setBits(s);
-                fn_80020f54(s, 0, 0);
+                Activities_StartDeathStanding_v1(s, 0, 0);
             }
             fn_80206810(o->order_next);
             break;
@@ -109,5 +109,5 @@ extern "C" void fn_80239b0c(T *t) {
             break;
         }
     }
-    fn_800666ac(t);
+    Entity_trigger_self(t);
 }

@@ -35,7 +35,7 @@ struct Entity {
 };
 
 extern "C" u8 fn_80066434(char *);
-Entity *fn_80066610(char *);
+extern "C" Entity *fn_80066610(char *);
 
 int fn_8022e1f0(char *self, int arg) {
     int result = 0;

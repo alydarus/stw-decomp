@@ -15,14 +15,14 @@ struct O;
 struct Unit { char p0[0x1b0]; Bits anim_flags; char p1b1[0x88]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x2e4]; O *order_cur; char p540[0x14]; int order_default; };
 struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int new_char_type; };
 extern "C" void fn_800440ec(Unit *, int, int);
-extern "C" void fn_800666ac(O *);
+extern "C" void Entity_trigger_self(O *);
 extern "C" void fn_8001e73c(Anim *);
 extern "C" void fn_800494d0(Unit *, int, int);
 static inline void Finish(O *o) {
     o->order_flags.b6 = 0;
     Unit *u = o->owner;
     if (o->squad_filter) u->flags239.b4 = 1;
-    fn_800666ac(o);
+    Entity_trigger_self(o);
     if (!o->order_flags.b6 && u->order_cur == o) fn_800440ec(u, u->order_default, 1);
 }
 extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(O *o) {

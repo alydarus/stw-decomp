@@ -20,7 +20,7 @@
 
 extern "C" {
 extern u32 D_8038ca98[];
-f32 FUN_800a026c(void *health);
+f32 fn_800a026c(void *health);
 }
 
 namespace {
@@ -111,7 +111,7 @@ extern "C" bool fn_8012b418(Navigator *nav, CharacterView *c)
         f32 dx, dz;
         dz = self->pos.z - c->pos.z;
         dx = self->pos.x - c->pos.x;
-        if (FUN_800a026c(&c->health) <= dx * dx + dz * dz)
+        if (fn_800a026c(&c->health) <= dx * dx + dz * dz)
             return false;
     }
     if (!c->health.ready())

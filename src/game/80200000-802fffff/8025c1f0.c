@@ -7,9 +7,9 @@ typedef struct { char p[0xd0]; W *xd0; } G;
 typedef struct { char p[0x14]; float x14; float x18; float x1c; char p20[0x50 - 0x20]; float yaw; char p54[0xe0 - 0x54]; char xe0[0x194 - 0xe0]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id; struct F8 anim_flags; char p1b1[0x1c4 - 0x1b1]; u8 x1c4; } E;
 typedef struct { int x0; E *x4; } O;
 extern G *sda_m62a8;
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern void fn_8007b3ec(void *);
-extern void fn_800abb38(void *, void *, int);
+extern void FUN_800abb38(void *, void *, int);
 void fn_8025c1f0(O *o) {
     float a;
     E *p;
@@ -18,7 +18,7 @@ void fn_8025c1f0(O *o) {
     {
         W *w = sda_m62a8->xd0;
         E *e = o->x4;
-        a = fn_802d1ea0(w->x20 - e->x14, w->x28 - e->x1c);
+        a = atan2(w->x20 - e->x14, w->x28 - e->x1c);
     }
     p = o->x4;
     if (p->yaw != a) p->x1c4 = 1;
@@ -37,7 +37,7 @@ void fn_8025c1f0(O *o) {
             p->anim_frame_end = n + 2;
             d = 0.05f * p->anim_frame_end;
             p->anim_frame_err = d - p->anim_time_prev;
-            fn_800abb38(p->xe0, p->xe0, n);
+            FUN_800abb38(p->xe0, p->xe0, n);
         }
     }
 }

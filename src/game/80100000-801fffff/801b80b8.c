@@ -66,7 +66,7 @@ extern M44 D_803c76ac;
 extern f32 sda_m7528;
 extern f32 sda_m8000;
 extern char sda_m6630;
-extern f32 fn_80206100(char *);
+extern f32 Rng_float(char *);
 static inline M44 *bone_matrix(Character *q, int v) {
     u8 idx;
     s8 c;
@@ -90,9 +90,9 @@ void fn_801b80b8(f32 sp, Thrower *a, Character *b, s8 bone, V3 *tg, V3 *out) {
     y = m->m[1][3];
     z = m->m[2][3];
     if (sp > 0.0f) {
-        x += sp * (2.0f * fn_80206100(&sda_m6630)) + -sp;
-        y += sp * (2.0f * fn_80206100(&sda_m6630)) + -sp;
-        z += sp * (2.0f * fn_80206100(&sda_m6630)) + -sp;
+        x += sp * (2.0f * Rng_float(&sda_m6630)) + -sp;
+        y += sp * (2.0f * Rng_float(&sda_m6630)) + -sp;
+        z += sp * (2.0f * Rng_float(&sda_m6630)) + -sp;
     }
     dz = z - tg->z;
     dx = x - tg->x;

@@ -21,13 +21,13 @@ typedef struct O {
     F8 flags308;
 } O;
 extern float sda_m7528;
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline float yaw(V4 d) { return (float)fn_802d1ea0(d.x, d.z); }
+static inline float yaw(V4 d) { return (float)atan2(d.x, d.z); }
 void fn_800434c0(O *o, u8 flag, float d) {
     float k = 7.0f * sda_m7528;
     o->flags308.b2 = 0;
@@ -42,7 +42,7 @@ void fn_800434c0(O *o, u8 flag, float d) {
         b->y = a->y;
         b->z = a->z;
         b->w = a->w;
-        o->steer_yaw = (float)fn_802d1ea0(b->x, b->z);
+        o->steer_yaw = (float)atan2(b->x, b->z);
         d = o->steer_turn = wrap(o->steer_yaw - o->yaw, 6.2831855f);
     }
     }

@@ -23,13 +23,13 @@ struct O {
     char pb4[0xc];
     struct Pickup *pickup;
 };
-extern "C" u8 fn_8003aee0(Unit *, Unit *, f32);
+extern "C" u8 attacker_in_front_of(Unit *, Unit *, f32);
 extern "C" void fn_8013ce10(O *);
 extern "C" void fn_8013d894(O *, int);
 extern "C" void fn_801e4320(O *o) {
     if (o->target) {
         if (o->state <= 1 && o->target && o->target->attack_state == 1 &&
-            fn_8003aee0(o->target, o->leader, 0.0f) &&
+            attacker_in_front_of(o->target, o->leader, 0.0f) &&
             !o->leader->state30c.b4) {
             fn_8013d894(o, 3);
         }

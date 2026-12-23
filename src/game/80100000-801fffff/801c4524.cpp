@@ -5,16 +5,16 @@
 
 #include "match/ctx.h"
 struct Tm { char d[0x10]; };
-struct Owner { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int n; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int n2; int state;
+struct Character { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int n; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int n2; int state;
     unsigned char b7 : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 1, c1 : 1, c2 : 6; };
-extern void stop(Tm *);
-extern void start(Tm *, Tm *);
+extern "C" void fn_8007b3ec(Tm *);
+extern "C" void FUN_800abb38(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity {
     unsigned short flags;
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0();
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -26,15 +26,15 @@ struct Activity {
 struct D_8032ff78 : Activity {
     int x10;
     virtual void d0();
-    D_8032ff78(Owner *o, int x);
+    D_8032ff78(Character *o, int x);
 };
-D_8032ff78::D_8032ff78(Owner *o, int x) : Activity(o, 0x62) {
+D_8032ff78::D_8032ff78(Character *o, int x) : Activity(o, 0x62) {
     o->c1 = 1;
     x10 = x;
     ((BF *)this)->f6 = 0;
     ((BF *)this)->f5 = 0;
     if (o->state != 0xdd) {
-        if (o->b7) stop(&o->tm);
+        if (o->b7) fn_8007b3ec(&o->tm);
         o->state = 0xdd;
         o->anim_time = 0.0f;
         o->anim_rate = 1.0f;
@@ -43,6 +43,6 @@ D_8032ff78::D_8032ff78(Owner *o, int x) : Activity(o, 0x62) {
         o->anim_time_prev = o->anim_time;
         o->n2 = o->n + 2;
         { float e = 0.05f * (float)o->n2; o->anim_frame_err = e - o->anim_time_prev; }
-        start(&o->tm, &o->tm);
+        FUN_800abb38(&o->tm, &o->tm);
     }
 }

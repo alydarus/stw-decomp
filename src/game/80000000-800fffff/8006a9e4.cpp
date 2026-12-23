@@ -89,7 +89,7 @@ extern V4 D_8035b314;
 extern u8 D_803c2e54[];
 extern Ob *sda_m7708;
 extern char sda_m6630;
-extern f32 fn_80206100(char *);
+extern f32 Rng_float(char *);
 extern int fn_8017a888(void *, Ev *);
 extern double cos(double);
 extern double sin(double);
@@ -128,12 +128,12 @@ extern "C" int fn_8006a9e4(Mgr *m, int a, const V4 *p, int type, int x34, u8 x44
         d.x *= inv;
         d.y *= inv;
         d.z *= inv;
-        ev.dir = rotY(d, -(0.1f * fn_80206100(&sda_m6630) + 0.02f));
+        ev.dir = rotY(d, -(0.1f * Rng_float(&sda_m6630) + 0.02f));
         m->pickup_health += D_803c2e54[type + 0x2cdc];
     } else if (type >= 7 && type <= 9) {
         V4 d(ev.pos.x - sda_m7708->pos.x, 0.0f, ev.pos.z - sda_m7708->pos.z);
         norm(d);
-        ev.dir = rotY(d, 0.1f * fn_80206100(&sda_m6630) + 0.02f);
+        ev.dir = rotY(d, 0.1f * Rng_float(&sda_m6630) + 0.02f);
     } else if (type == 0x21 || type == 0x22) {
         ev.dir.x = 0.0f;
         ev.dir.y = 0.75f;

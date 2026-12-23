@@ -5,12 +5,12 @@
 
 typedef long long OSTime; typedef unsigned int u32;   /* OSTime is signed: the DOL divides with __div2i */
 extern "C" OSTime OSGetTime(void);
-extern "C" void on_tick(void);
+extern "C" void fn_80006890(void);
 extern "C" void fn_80006b18(void) {
     static u32 last = 0;
     u32 v = (u32)(OSGetTime() / (OSTime)((*(u32 *)0x800000f8) >> 2));
     if (v != last) {
         last = v;
-        on_tick();
+        fn_80006890();
     }
 }

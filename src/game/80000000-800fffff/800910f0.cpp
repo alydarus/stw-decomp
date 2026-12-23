@@ -35,11 +35,11 @@ char *strcat(char *, const char *);
 void *fn_80268b30(int, char *, const char *, int, int);
 void fn_8020c844(Texture *, char *, int);
 void fn_8020e388(void *, char *);
-void fn_8008ed04(Outfit *, int, char *);
+void __ct__8FileNameFiPCc(Outfit *, int, char *);
 u8 fn_8008e920(Outfit *, int, int, Choice *);
 void fn_80091658(void *, Outfit *);
 void fn_802731e8(void *, char *);
-void OSLink(void *, char *);
+void fn_8009196c(void *, char *);
 }
 struct Texture {
     char p[0x218];
@@ -102,7 +102,7 @@ struct ModelSet {
         if (c.shadow && on) {
             strcpy(name, c.path);
             strcat(name, "shadow");
-            OSLink(&shadow, name);
+            fn_8009196c(&shadow, name);
         }
     }
 };
@@ -183,7 +183,7 @@ Body::Body() {
     anim[2] = new Anim(0x53, name);
     anim[3] = new Anim(0x54, name);
     x28 = 4;
-    fn_8008ed04(&outfit, 0, row);
+    __ct__8FileNameFiPCc(&outfit, 0, row);
     fn_8008e920(&outfit, 0, 8, &choice);
     skin.Load(choice);
     strcpy(name, choice.path);

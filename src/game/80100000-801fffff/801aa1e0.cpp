@@ -42,7 +42,7 @@ struct PackedFile {
 struct Name { int x0; };
 struct Ent { char p0[0x7c]; s16 samples; u16 texture; };
 struct Res { char p0[0x14]; u16 texture_slot; char p16[6]; };
-struct Part_801aae94 { char p0[0x32]; u16 texture_slot; char p34[0x10]; Part_801aae94(); ~Part_801aae94(); };
+struct Samples { char p0[0x32]; u16 texture_slot; char p34[0x10]; Samples(); ~Samples(); };
 struct User { char p0[0x20]; User(); ~User(); };
 extern "C" {
 extern char D_8032eab8[];
@@ -52,7 +52,7 @@ void fn_80268d78(void *);
 void fn_80007d68(Name *, char *);
 char *fn_80008ab0(Name *);
 void fn_80007fb4(Name *, int);
-void fn_8000bbc8(PackedFile *);
+void Close__10PackedFileFv(PackedFile *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 }
@@ -71,7 +71,7 @@ template <class E> struct Array {
 };
 struct X {
     u16 x0, x2, x4, x6, x8, xa;
-    Array<Part_801aae94> part;
+    Array<Samples> part;
     Array<u16> order;
     Array<User> user;
     Res *res;
@@ -133,7 +133,7 @@ void X::Init(Ent **list, Res *r, const char *name) {
         loaded = 0;
         if (ok) {
             if (load(&f, list, c)) loaded = 1;
-            fn_8000bbc8(&f);
+            Close__10PackedFileFv(&f);
         }
         if (!loaded) {
             makeOrder(c);

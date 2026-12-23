@@ -47,7 +47,7 @@ void fn_80048c18(Character *, int action, Point *to, float speed);    /* starts 
 int fn_800ecf7c(int *, Character *, Point *to, int far, float speed);  /* 1 arrived, 2 lost */
 void fn_8001e79c(struct TurnState *, int);
 void fn_8001fe58(struct TurnState *, float heading, int);
-float fn_80012ad0(float *);    /* absolute value */
+float fabsf_ptr(float *);    /* absolute value */
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float Wrap(float a) { return a - 6.2831855f * (float)Round(a / 6.2831855f); }
@@ -85,7 +85,7 @@ u8 WalkTo::Step(Point *to, int how, float heading, float near, float far) {
     if (running) speed = near;
     if (state != TURNING && !running && distance <= far * far) {
         float off = Wrap(c->heading - heading);
-        if (fn_80012ad0(&off) > 0.08726646f) state = TURN;
+        if (fabsf_ptr(&off) > 0.08726646f) state = TURN;
     } else {
         changed = 0;
         if (action != now && action != 0xd3) changed = 1;

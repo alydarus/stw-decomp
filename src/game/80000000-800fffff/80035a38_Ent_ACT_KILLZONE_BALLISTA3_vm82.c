@@ -4,11 +4,11 @@
    entity_id: 8006a218 looks an entity up by its id in 8035b330; the result is not used here. */
 #include "match/ctx.h"
 extern char D_8035b330[];
-extern void *fn_8006a218(void *, int);
+extern void *EntityManager_get_entity_mapped(void *, int);
 typedef struct {
     char p0[0x54];
     int entity_id;
 } Ent_ACT_KILLZONE_BALLISTA3;
 void Ent_ACT_KILLZONE_BALLISTA3_vm82(Ent_ACT_KILLZONE_BALLISTA3 *o) {
-    fn_8006a218(D_8035b330, o->entity_id);
+    EntityManager_get_entity_mapped(D_8035b330, o->entity_id);
 }

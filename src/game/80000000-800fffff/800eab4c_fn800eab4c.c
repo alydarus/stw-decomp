@@ -12,7 +12,7 @@ typedef struct DebugMenu {
     u8 redraw;
 } DebugMenu;
 
-void fn_800eace0(DebugMenu *menu, int item);
+void Choose__9DebugMenuFi(DebugMenu *menu, int item);
 
 void fn_800eab4c(DebugMenu *menu) {
     int saved = menu->item;
@@ -20,8 +20,8 @@ void fn_800eab4c(DebugMenu *menu) {
     for (i = 0; i < 0x166; i++) {
         if (menu->changed[i]) {
             menu->item = i;
-            fn_800eace0(menu, menu->item);
-            fn_800eace0(menu, menu->item);
+            Choose__9DebugMenuFi(menu, menu->item);
+            Choose__9DebugMenuFi(menu, menu->item);
         }
     }
     menu->item = saved;

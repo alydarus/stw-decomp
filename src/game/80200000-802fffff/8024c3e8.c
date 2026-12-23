@@ -21,8 +21,8 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn_80199d18(NeedList *, Need *);
-extern void fn_80199fd4(void *, NeedList *);
+extern void add__1VFRC1E(NeedList *, Need *);
+extern void Fill__11SpriteStoreFRC8NeedList(void *, NeedList *);
 extern void fn_8024c8f8(void *, void *, Sprite *);
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
@@ -68,9 +68,9 @@ void fn_8024c3e8(O *o, u16 key, const SpriteArray *sprites) {
     for (k = 0; k < 2; k++) {
         need.key = o->sprite[k].texture;
         need.sprites = kv * D_8030c388[k].sprites;
-        fn_80199d18(&list, &need);
+        add__1VFRC1E(&list, &need);
     }
-    fn_80199fd4(o->store, &list);
+    Fill__11SpriteStoreFRC8NeedList(o->store, &list);
     o->count = 0;
     o->capacity = key;
     o->pages = o->capacity * 3;

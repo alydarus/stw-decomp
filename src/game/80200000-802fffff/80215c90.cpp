@@ -7,10 +7,10 @@ typedef unsigned char u8;
 typedef signed char s8;
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 static inline float cosf(float a) { return cos(a); }
 static inline float sinf(float a) { return sin(a); }
-static inline float atan2f(float y, float x) { return fn_802d1ea0(y, x); }
+static inline float atan2f(float y, float x) { return atan2(y, x); }
 struct Vec4 { float x, y, z, w; Vec4() {} Vec4(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec4 operator+(const Vec4 &b) const { return Vec4(x + b.x, y + b.y, z + b.z); } };
 struct Matrix {

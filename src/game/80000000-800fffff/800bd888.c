@@ -21,7 +21,7 @@ void fn_800c8fe0(void *a, void *b, u8 r, u32 c);
 void fn_800cafe4(void *a, void *b, u8 r, u32 c);
 void fn_800bdfc8(void *a, void *b, u8 r, u32 c);
 void fn_800c31d0(void *a, void *b, u8 r, u32 c);
-void fn_800c4d30(void *a, void *b, u8 r, u32 c);
+void fn_800c4d30__1OFP4PooliUi(void *a, void *b, u8 r, u32 c);
 void fn_800c60d8(void *a, void *b, u8 r, u32 c);
 void fn_800c2530(void *a, void *b, u8 r, u32 c, Pt p, float f);
 void fn_800cb170(void *a, void *b, u8 r, u32 c);
@@ -32,7 +32,7 @@ void fn_800c2718(void *a, void *b, u8 r, u32 c);
 void fn_800c2980(void *a, short x, short y);
 void fn_800be2fc(void *a, void *b, u8 r, u32 c);
 
-void fn_800bd888(UserInterface *ui)
+void Start__13UserInterfaceFv(UserInterface *ui)
 {
     u32 r;
     u32 c;
@@ -65,7 +65,7 @@ void fn_800bd888(UserInterface *ui)
     fn_800c31d0(ui->x1c4, &ui->sprites, r, c);
     c += 9;
     for (; c >= 16; c -= 16) r++;
-    fn_800c4d30(ui->pickup_bar, &ui->sprites, r, c);
+    fn_800c4d30__1OFP4PooliUi(ui->pickup_bar, &ui->sprites, r, c);
     c += 7;
     for (; c >= 16; c -= 16) r++;
     fn_800c60d8(ui->x1c44, &ui->sprites, r, c);

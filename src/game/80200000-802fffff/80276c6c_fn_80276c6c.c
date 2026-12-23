@@ -30,7 +30,7 @@ typedef struct {
 } Spawned;
 
 extern int sda_m6630;
-int fn_80206140(int *seed, int lo, int hi);
+int Rng_range(int *seed, int lo, int hi);
 void fn_8027674c(const void *, const void *, KeyOut *, Tint *, const u8 *);
 
 static inline u8 *tint_of(u8 (*table)[16][4], u16 n) { return (*table)[n]; }
@@ -50,7 +50,7 @@ void fn_80276c6c(Spawned *p, const V3 *at, const Emitter *em, const u8 *flags)
     p->kind = key.flag[3];
     p->depth = key.depth;
     p->scale = key.scale;
-    p->phase = fn_80206140(&sda_m6630, 0, 15) << 16;
+    p->phase = Rng_range(&sda_m6630, 0, 15) << 16;
     rgba = tint_of(&p->h->buf->col, p->h->idx);
     rgba[0] = tint.rgba[0];
     rgba[1] = tint.rgba[1];

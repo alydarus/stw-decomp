@@ -11,11 +11,11 @@ typedef struct TRKState {
 } TRKState;
 extern TRKState D_8047614C;
 extern u32 D_804766C8[];    /* lc_base; unsized: the DOL addresses it in full (lis/addi), not through r13 */
-u32 PPCMfmsr(void);
+u32 __TRK_get_MSR(void);
 
 int TRKInitializeTarget(void) {
     D_8047614C.isStopped = 1;
-    D_8047614C.msr = PPCMfmsr();
+    D_8047614C.msr = __TRK_get_MSR();
     D_804766C8[0] = 0xE0000000;
     return 0;
 }

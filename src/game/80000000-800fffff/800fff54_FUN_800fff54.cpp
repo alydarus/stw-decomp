@@ -2,4 +2,4 @@
 #include "match/ctx.h"
 struct S { void *data; int a; int b; int c; unsigned n; };
 extern "C" void fn_800ffe04(void *, S *, void *);
-extern "C" void fn_800fff54(void *d, S *s) { fn_800ffe04(d, s, s->n ? s->data : 0); }
+extern "C" void begin__4ListCFv(void *d, S *s) { fn_800ffe04(d, s, s->n ? s->data : 0); }

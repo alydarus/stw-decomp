@@ -22,7 +22,7 @@ typedef struct T {
     E *particles[0x40]; char p1a8[0x9a8 - 0x1a8]; Pool *sprites; char p9ac[0x9cc - 0x9ac]; Q *config;
 } T;
 extern "C" char D_8038b774[];
-extern "C" void fn_800a94d8(void *, int, int);
+extern "C" void Set__8ItemListFii(void *, int, int);
 extern "C" void fn_8019a8f8(Q *, int, char *);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
@@ -66,7 +66,7 @@ extern "C" void fn_801c0770(T *t, int a, Pool *p0, Q *q0) {
         Pool *pl = t->sprites;
         f = palloc(pl);
         *(u16 *)(hp + 0x9e) = f;
-        fn_800a94d8(D_8038b774, (int)(t->sprites->blocks[f].page), qx);
+        Set__8ItemListFii(D_8038b774, (int)(t->sprites->blocks[f].page), qx);
         for (j = 0; j < 16 && n < 0x40; j ++) {
             t->particles[n] = &t->sprites->handles[(u16)(f * 16 + j)];
             {

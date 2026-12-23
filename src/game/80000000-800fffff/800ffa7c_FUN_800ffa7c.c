@@ -7,6 +7,6 @@ typedef struct Vertex {
     u32 size;
 } Vertex;
 
-void fn_800ffa7c(Vertex *vertex) {
+void Hide__6VertexFv(Vertex *vertex) {
     vertex->size = 0xffffffff;
 }

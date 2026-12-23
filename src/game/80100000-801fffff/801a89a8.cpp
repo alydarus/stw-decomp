@@ -101,12 +101,12 @@ struct Recipe {
 };
 extern "C" {
 extern int sda_m6630;
-float fn_80012ad0(const float &);
+float fabsf_ptr(const float &);
 double floor(double);
-int fn_80206140(int *, int, int);
+int Rng_range(int *, int, int);
 void fn_8019a8f8(Texture *, int, u32 *);
 PickTable fn_801a855c(SampledEffect *, const Recipe &, u16);
-void fn_801a9f4c(Clip *, u16, u16, const Space &);
+void fn_801a9f4c__4ClipFUsUsRC5Space(Clip *, u16, u16, const Space &);
 float fn_801aaf0c(u8, u8, float, float, float);
 float fn_801aafbc(u16, u16, float, float, float);
 float fn_801ab06c(float, float, float, float, float);
@@ -171,9 +171,9 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
         int frame = 0;
         bool playing = p.play != 0;
         bool back = false;
-        if (p.play == 2) frame = fn_80206140(&sda_m6630, p.firstFrame, p.lastFrame);
+        if (p.play == 2) frame = Rng_range(&sda_m6630, p.firstFrame, p.lastFrame);
         int still = p.frameLow;
-        if (p.frameLow != p.frameHigh) still = fn_80206140(&sda_m6630, p.frameLow, p.frameHigh);
+        if (p.frameLow != p.frameHigh) still = Rng_range(&sda_m6630, p.frameLow, p.frameHigh);
         float dragFrom = (float)(p.x14d - p.x14c) / (float)count * (float)table.item[i].x0 + (float)p.x14c;
         float dragTo = (float)(p.x14f - p.x14e) / (float)count * (float)table.item[i].x4 + (float)p.x14e;
         float weightFrom = (p.xec - p.xe8) / (float)count * (float)table.item[i].x8 + p.xe8;
@@ -235,7 +235,7 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
                 case 2: {  /* any frame */
                     int now = To<int>(time);
                     time += dt * p.rate;
-                    if (now != To<int>(time)) frame = fn_80206140(&sda_m6630, p.firstFrame, p.lastFrame);
+                    if (now != To<int>(time)) frame = Rng_range(&sda_m6630, p.firstFrame, p.lastFrame);
                     fn_8019a8f8(texture, frame, &s->x10);
                     break;
                 }
@@ -287,8 +287,8 @@ void fn_801a89a8(SampledEffect *e, int n, const Recipe &p, u16 count) {
         minZ -= 0.005f * (0.5f * maxWidth);
         maxZ += 0.005f * (0.5f * maxWidth);
         Space space(Vec4(minX, minY, minZ),
-                    Vec4(maxX + fn_80012ad0(minX), maxY + fn_80012ad0(minY), maxZ + fn_80012ad0(minZ)));
-        fn_801a9f4c(&e->clip[n], first, frames, space);
+                    Vec4(maxX + fabsf_ptr(minX), maxY + fabsf_ptr(minY), maxZ + fabsf_ptr(minZ)));
+        fn_801a9f4c__4ClipFUsUsRC5Space(&e->clip[n], first, frames, space);
         e->clips++;
     }
     Clip &clip = e->clip[n];

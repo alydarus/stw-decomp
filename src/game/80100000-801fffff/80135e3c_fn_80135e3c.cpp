@@ -106,8 +106,8 @@ double atan2(double y, double x);
 f32 fabsf_ptr(f32 *v);
 f32 Rng_float(Rnd *r);
 void fn_8001fdd8(Activity_80135e3c *a, const V4 *pos, s32 n, f32 f);
-void FUN_8001edc4(Activity_80135e3c *a);
-void FUN_80136654(O_80135e3c *o);
+void fn_8001edc4(Activity_80135e3c *a);
+void Stop__10MoveModuleFv(O_80135e3c *o);
 void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other);
 }
 
@@ -134,12 +134,12 @@ void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other) {
         {
             Activity_80135e3c *act = &o->owner->activity;
             if (act->type != 0x1b || o->owner->state30c.m10) {
-                FUN_8001edc4(act);
+                fn_8001edc4(act);
             }
         }
         o->f65.m10 = 1;
         break;
     }
-    FUN_80136654(o);
+    Stop__10MoveModuleFv(o);
     o->distanceSq = 0.0f;
 }

@@ -149,8 +149,8 @@ typedef struct {
 typedef struct { f32 now, step; u8 x8; f32 xc, x10; } Clock;
 extern Clock D_80360434;
 
-extern "C" void fn_8012dd2c(Block *);
-extern "C" void BlockModule_recompute(Block *);
+extern "C" void Reset__5BlockFv(Block *);
+extern "C" void Stop__5BlockFv(Block *);
 extern "C" void fn_8012e6ac(Block *, void *, int);
 extern "C" void fn_8012e348(Block *, void *);
 extern "C" void fn_8012ed40(Block *, void *, int);
@@ -174,8 +174,8 @@ extern "C" void fn_8012d744(Block *o) {
     for (e = evq_first(&o->manager->queue, 1 << o->moduleId); e != 0; e = evq_next(&o->manager->queue)) {
         switch (e->type) {
         case 0x1000:
-            fn_8012dd2c(o);
-            BlockModule_recompute(o);
+            Reset__5BlockFv(o);
+            Stop__5BlockFv(o);
             break;
         case 8:
             switch (e->value.i) {
@@ -206,14 +206,14 @@ extern "C" void fn_8012d744(Block *o) {
             break;
         case 4:
             if (e->payload.p != 0 && e->value.i <= 2 && activityId(static_cast<Attacker *>(e->payload.p)) == 0x24) {
-                fn_8012dd2c(o);
-                BlockModule_recompute(o);
+                Reset__5BlockFv(o);
+                Stop__5BlockFv(o);
             }
             if (e->value.i == 5) {
                 o->lastType4Arg5Time = D_80360434.now;
             }
             o->next_time = 0.0f;
-            BlockModule_recompute(o);
+            Stop__5BlockFv(o);
             break;
         }
     }

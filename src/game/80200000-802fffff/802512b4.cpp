@@ -11,13 +11,13 @@ struct D { char p[0x40]; };
 struct O { char p[0x14]; int x14; int x18; int x1c; };
 extern "C" D D_8035b330;
 extern "C" D D_803c8678;
-extern "C" R *fn_8006a218(D *, int);
+extern "C" R *EntityManager_get_entity_mapped(D *, int);
 extern "C" void fn_800468e0(E *, int, int, int);
-extern "C" void fn_801bda40(D *, E *, s16, int, float);
+extern "C" void Light__5BurnsFP9Charactersfi(D *, E *, s16, int, float);
 extern "C" void fn_801be180(D *, E *, s16, int, float);
 extern "C" void fn_8004b000(E *, int);
 extern "C" void fn_80021b9c(F8 *);
-extern "C" void fn_80020f54(F8 *, E *, int);
+extern "C" void Activities_StartDeathStanding_v1(F8 *, E *, int);
 extern "C" void fn_800666e8(O *, int);
 extern "C" void fn_802512b4(O *o, int a);
 static inline void kill(E *e) {
@@ -32,18 +32,18 @@ static inline void kill(E *e) {
         f->a4 = 1;
         f[1].a3 = 1;
         if (e->f234.a0) fn_80021b9c(f);
-        else fn_80020f54(f, e, 0);
+        else Activities_StartDeathStanding_v1(f, e, 0);
     }
 }
 void fn_802512b4(O *o, int a) {
-    E *e = fn_8006a218(&D_8035b330, o->x14)->v42();
+    E *e = EntityManager_get_entity_mapped(&D_8035b330, o->x14)->v42();
     if (e) {
         switch (o->x1c) {
         case 0:
             fn_800468e0(e, o->x18, 0, 0);
             break;
         case 1:
-            fn_801bda40(&D_803c8678, e, o->x18, 0, 3.0f);
+            Light__5BurnsFP9Charactersfi(&D_803c8678, e, o->x18, 0, 3.0f);
             break;
         case 2:
             fn_801be180(&D_803c8678, e, o->x18, 0, 3.0f);

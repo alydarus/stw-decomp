@@ -78,11 +78,11 @@ struct S_80155e18 {
 extern "C" M44 D_803a89d0;
 extern "C" s32 D_80351b98[];
 extern "C" Character *D_80478578;
-S_80155e18 *fn_80155e18(void);
+extern "C" S_80155e18 *fn_80155e18(void);
 extern "C" void WeaponVolume_world_points_single(const s32 *kind, V4 *out, const M44 *m);
 extern "C" void WeaponVolume_world_points(const s32 *kind, s32 key, V4 *out, const M44 *m);
 /* returns a float that this caller ignores; the goal is read as four floats */
-extern "C" f32 Character_set_move_goal(T_801530ec *t, const V4 &goal);
+extern "C" f32 SetMoveGoal__8ActivityFRC4Vec4(T_801530ec *t, const V4 &goal);
 
 static inline M44 *bone_matrix(Character *c, s32 bone) {
     u8 b;
@@ -122,6 +122,6 @@ extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
     SqrtIn(len);
     if (len > 2.0f) {
         V4 dir = d * (len - 2.0f) * (1.0f / len);
-        Character_set_move_goal(t, t->x4->pos + V4(0.0f, 0.0f, dir.z));
+        SetMoveGoal__8ActivityFRC4Vec4(t, t->x4->pos + V4(0.0f, 0.0f, dir.z));
     }
 }

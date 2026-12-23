@@ -18,7 +18,7 @@ typedef struct { char p[0x2c]; Feed *feed; Target *target; char p34[0x4c - 0x34]
 extern Ev *AttackTable_get(Feed *);
 extern int MeleeModule_walk_ascending(Combo *, Ev *);
 extern void flags_init(Combo *, int);
-extern int FUN_80144bcc(Combo *, Ev *);
+extern int Choose__12AttackModuleFP7Attacks(Combo *, Ev *);
 extern int MeleeModule_validateLaunch(Combo *);
 int fn_8014411c(Combo *o) {
     u8 left = o->feed->pending;
@@ -34,7 +34,7 @@ int fn_8014411c(Combo *o) {
                 flags_init(o, v);
                 o->stage = 1;
             }
-            res = FUN_80144bcc(o, ev);
+            res = Choose__12AttackModuleFP7Attacks(o, ev);
             if (res == 2)
                 return 2;
             if (o->stage == 1) {

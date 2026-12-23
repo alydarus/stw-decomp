@@ -72,7 +72,7 @@ struct Attack {
 
 extern Clock clock_80360434;
 extern "C" {
-float fn_80012ad0(const float *);
+float fabsf_ptr(const float *);
 void fn_800238e8(Attack *, float);
 void fn_80023744(Attack *, const Move *);
 void fn_8003bccc(Animation *, Vec4 *, float);
@@ -114,7 +114,7 @@ void fn_80023444(Attack *t, const Vec3 *to, const Move *m, Vec3 *step, float ang
             t->tooShort = 0;
         }
     }
-    if (fn_80012ad0(&off) > 0.001f) {
+    if (fabsf_ptr(&off) > 0.001f) {
         float next = t->actor->animation.time + clock_80360434.step * t->actor->Speed();
         if (next > m->hitTime) next = m->hitTime;
         fn_8003bccc(&t->actor->animation, &sofar, next);

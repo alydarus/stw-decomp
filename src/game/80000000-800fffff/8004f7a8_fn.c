@@ -37,7 +37,7 @@ static inline f32 damage_for_slot(const HitTable *h, s32 slot)
     return h->dmg[slot][level];
 }
 
-void fn(Victim *v, Attacker *from)
+void fn_8004f7a8(Victim *v, Attacker *from)
 {
     int amount = (int)(300.0f * damage_for_slot(from->hits, 2));
     u8 survived;

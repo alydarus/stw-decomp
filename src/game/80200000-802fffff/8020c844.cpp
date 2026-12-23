@@ -17,30 +17,30 @@ typedef unsigned int u32;
 typedef float f32;
 extern char D_80339688[];
 /* buffered file reader (0x20 bytes, vptr at 0x1c) */
-struct Rd {
+struct PackedFile {
     int x0, x4;
     u8 *end;
     int xc;
     u8 *lim;
     u8 *cur;
     int x18;
-    Rd(char *, int);
-    ~Rd();
+    PackedFile(char *, int);
+    ~PackedFile();
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual bool isOpen();
     virtual void v4(); virtual void v5();
     virtual bool fill();
 };
-static inline bool IsOpen(Rd *r) { return r->isOpen(); }
-static inline int getc(Rd *r) {
+static inline bool IsOpen(PackedFile *r) { return r->isOpen(); }
+static inline int getc(PackedFile *r) {
     if (r->cur == r->end) {
         if (!r->fill()) return -1;
     }
     return *r->cur++;
 }
-static inline bool atEnd(Rd *r) { return r->cur == r->lim; }
-static inline u8 get8(Rd &r) { return getc(&r); }
-static inline Rd &operator>>(Rd &r, u8 &c) { c = get8(r); return r; }
+static inline bool atEnd(PackedFile *r) { return r->cur == r->lim; }
+static inline u8 get8(PackedFile &r) { return getc(&r); }
+static inline PackedFile &operator>>(PackedFile &r, u8 &c) { c = get8(r); return r; }
 /* shared header string tables, as in the exact 8020daf8 of the same file (pool opens at 0x80306440) */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -81,17 +81,17 @@ struct Mesh {
 extern "C" {
 void fn_8007bc74(bool, ...);
 void fn_8007c284(void *, u32);
-void fn_801006b0(Rd *, void *, u32);
+void read__1SFPvi(PackedFile *, void *, u32);
 void fn_8020e648(B8 *);
 void fn_8020e660(s16 *);
 void fn_8020e678(s16 *);
-Rd *fn_8020e69c(Rd *, u16 *);
+PackedFile *fn_8020e69c(PackedFile *, u16 *);
 void *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void DCFlushRange(void *, u32);
 void fn_8020c844(Mesh *o, char *file);
 }
-static inline Rd &operator>>(Rd &r, u16 &v) { return *fn_8020e69c(&r, &v); }
+static inline PackedFile &operator>>(PackedFile &r, u16 &v) { return *fn_8020e69c(&r, &v); }
 static inline u16 Sw(u16 x) { return ((x << 8) & 0xff00) | ((x >> 8) & 0xff); }
 #define SWAP16(x) x = ((x & 0xff00) >> 8) | ((x & 0xff) << 8)
 static inline void swp(u16 &v) { v = Sw(v); }
@@ -116,7 +116,7 @@ static inline void swp(u16 &v) { v = Sw(v); }
         dl += 2; \
         break; \
     }
-static inline void Read(Rd &s, u8 &mi, u8 &ni, u16 &vi, u16 &ti) {
+static inline void Read(PackedFile &s, u8 &mi, u8 &ni, u16 &vi, u16 &ti) {
     s >> mi >> ni;
     s >> vi >> ti;
     swp(vi);
@@ -137,7 +137,7 @@ void fn_8020c844(Mesh *o, char *file) {
     char name[0x100];
 
     scpy(scpy(name, file) - 1, ".sam");
-    Rd s(name, 0);
+    PackedFile s(name, 0);
     u16 h34, nv, nt, vfmt, tfmt, nm, nb;
     u16 id, nstrip, ntri, nidx, cnt, vi, ti, vi2, ti2;
     u16 bv, bt, bb, be, bc, ba, bx;
@@ -160,8 +160,8 @@ void fn_8020c844(Mesh *o, char *file) {
     }
     o->x164 = nv != 0 ? (s16 *)fn_80268b30(nv * sizeof(S3), D_80339688, FILE_, 0x51, 4) : 0;
     o->x168 = nt != 0 ? (s16 *)fn_80268b30(nt * sizeof(S2), D_80339688, FILE_, 0x52, 4) : 0;
-    fn_801006b0(&s, o->x164, nv * 6);
-    fn_801006b0(&s, o->x168, nt * 4);
+    read__1SFPvi(&s, o->x164, nv * 6);
+    read__1SFPvi(&s, o->x168, nt * 4);
     for (int i = 0; i < nv; i++) fn_8020e678(&o->x164[i * 3]);
     for (int i = 0; i < nt; i++) fn_8020e660(&o->x168[i * 2]);
     for (int m = 0; m < nm; m++) {
@@ -231,10 +231,10 @@ void fn_8020c844(Mesh *o, char *file) {
         o->x178 = (S2 *)fn_80268b30(bt * 4, D_80339688, FILE_, 0x17d, 0x20);
         o->x18c[0] = (B8 *)fn_80268b30(bb * 8, D_80339688, FILE_, 0x17e, 0x20);
         o->x1a4[0] = (u16 *)fn_80268b30(ba * 2, D_80339688, FILE_, 0x17f, 0x20);
-        fn_801006b0(&s, o->x170, bv * 6);
+        read__1SFPvi(&s, o->x170, bv * 6);
         o->x174 = (V4 *)fn_80268b30(bv * 16, D_80339688, FILE_, 0x184, 0x20);
-        fn_801006b0(&s, o->x178, bt * 4);
-        fn_801006b0(&s, o->x18c[0], bb * 8);
+        read__1SFPvi(&s, o->x178, bt * 4);
+        read__1SFPvi(&s, o->x18c[0], bb * 8);
         o->x17c = 0;
         for (u32 j = 0; j < bb; j++) {
             if (o->x18c[0][j].b >= o->x17c) o->x17c = o->x18c[0][j].b + 1;
@@ -257,7 +257,7 @@ void fn_8020c844(Mesh *o, char *file) {
             { u16 &ra = o->x182[m]; ra = Sw(o->x182[m]); }
             { u16 &rb = o->x19c[m]; rb = Sw(o->x19c[m]); }
             SWAP16(bx);
-            fn_801006b0(&s, o->x1a4[m], o->x19c[m] * 2);
+            read__1SFPvi(&s, o->x1a4[m], o->x19c[m] * 2);
             for (int q = 0; q < o->x19c[m]; q++) o->x1a4[m][q] = Sw(o->x1a4[m][q]);
             pb += bx + o->x19c[m] * 2;
             pi += o->x19c[m];

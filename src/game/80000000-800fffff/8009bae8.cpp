@@ -18,15 +18,15 @@ typedef struct Str { char *p; } Str;
 typedef struct S { u8 x0; char p1[3]; s16 x4, x6, x8, xa; } S;
 extern char D_802f48f0[];
 extern char D_80311618[];
-extern void fn_802cd314(char *, const char *);
-extern void fn_802cd2a4(char *, const char *);
-extern void fn_8000ba54(F *);
-extern void fn_8000bbc8(F *);
-extern void fn_8000ba74(F *, int);
+extern "C" void strcpy(char *, const char *);
+extern "C" void strcat(char *, const char *);
+extern "C" void __ct__10PackedFileFv(F *);
+extern "C" void Close__10PackedFileFv(F *);
+extern "C" void __dt__10PackedFileFv(F *, int);
 extern "C" void fn_80007d68(Str *, char *);
 extern "C" char *fn_80008ab0(Str *);
 extern "C" void fn_80007fb4(Str *, int);
-extern int fn_802cc014(char *, const char *, ...);
+extern "C" int sscanf(char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f48f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -109,11 +109,11 @@ extern "C" u8 fn_8009bae8(void *self, char *name, S *out) {
     u8 r;
     char *q;
     char c;
-    fn_802cd314(path, "data\\particles\\");
-    fn_802cd2a4(path, name);
-    fn_802cd2a4(path, ".txt");
+    strcpy(path, "data\\particles\\");
+    strcat(path, name);
+    strcat(path, ".txt");
     ok = 0;
-    fn_8000ba54((F *)fb);
+    __ct__10PackedFileFv((F *)fb);
     *(char **)&fb[7] = D_80311618;
     fn_80007d68(&s, path);
     r = ((F *)fb)->open(fn_80008ab0(&s), 0);
@@ -121,28 +121,28 @@ extern "C" u8 fn_8009bae8(void *self, char *name, S *out) {
     if (r) {
         q = line;
         while ((*q = c = getc_((F *)fb)) != '\n') q++;
-        fn_802cc014(line, "%d", &v);
+        sscanf(line, "%d", &v);
         out->x0 = v != 0;
         q = line;
         while ((*q = c = getc_((F *)fb)) != '\n') q++;
-        fn_802cc014(line, "%d", &v);
+        sscanf(line, "%d", &v);
         out->x4 = v;
         q = line;
         while ((*q = c = getc_((F *)fb)) != '\n') q++;
-        fn_802cc014(line, "%d", &v);
+        sscanf(line, "%d", &v);
         out->x6 = v;
         q = line;
         while ((*q = c = getc_((F *)fb)) != '\n') q++;
-        fn_802cc014(line, "%d", &v);
+        sscanf(line, "%d", &v);
         out->x8 = v;
         q = line;
         while ((*q = c = getc_((F *)fb)) != '\n') q++;
-        fn_802cc014(line, "%d", &v);
+        sscanf(line, "%d", &v);
         ok = 1;
         out->xa = v;
-        fn_8000bbc8((F *)fb);
+        Close__10PackedFileFv((F *)fb);
     }
     *(char **)&fb[7] = D_80311618;
-    fn_8000ba74((F *)fb, 0);
+    __dt__10PackedFileFv((F *)fb, 0);
     return ok;
 }

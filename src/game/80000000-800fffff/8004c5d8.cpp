@@ -55,19 +55,19 @@ extern int sda13_m6630;
 extern const float sda2_m796c;
 extern const float sda2_m7968;
 extern const float sda2_m7964;
-u8 fn_8004d394(f32, Obj *, int *, Obj *, u8, u8);
+u8 hit_precheck_invulnerable(f32, Obj *, int *, Obj *, u8, u8);
 void fn_80051ffc(f32, Obj *, Obj *, int);
-u8 fn_8004ad9c(Obj *, void *);
+u8 attack_comes_from_front(Obj *, void *);
 u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
 void fn_800574e4(char *, int);
 void fn_801edaac(Cnt *, int);
 void fn_800e0204(f32, char *, V4 *);
 void fn_801ee590(char *, Obj *, int);
 void fn_8004090c(Obj *, Obj *, int);
-void fn_80040824(Obj *, Obj *, int);
+void Character_notify_ai_of_hit(Obj *, Obj *, int);
 int fn_800468e0(Obj *, int, Obj *, int);
 void fn_8004adf0(Obj *, int, Obj *);
-void fn_8009f708(Cfg **, Obj *);
+void CountHit__7TacticsFP9Character(Cfg **, Obj *);
 void fn_80022860(Bits *, Obj *);
 void fn_8015e46c(Obj *, int, int);
 void fn_801cee08(Obj *);
@@ -79,12 +79,12 @@ void fn_8016226c(char *, char *, int, u16);
 int fn_80049518(Obj *);
 void fn_800ccd04(char *, int, char *, int, int, int, int);
 void fn_800523a8(Obj *, void *, bool, int);
-void fn_800217fc(Bits *, Obj *, int, int);
-void fn_801bda40(f32, char *, Obj *, int, Obj *);
+void Activities_StartExplosiveDeath(Bits *, Obj *, int, int);
+void Light__5BurnsFP9Charactersfi(f32, char *, Obj *, int, Obj *);
 void fn_801cebe0(Obj *);
 void fn_80058058(char *, int, int, int, int, int, int);
 void fn_8005815c(char *, u8, s16);
-int fn_80206120(char *, int);
+int Rng_int(char *, int);
 void fn_800404ac(Obj *);
 void fn_800525c0(Obj *, u16, Obj *, V3 *, int);
 void fn_800529e0(Obj *, u16, void *, V3 *, int);
@@ -168,7 +168,7 @@ static inline u8 Heavy(Bits *f) {
 }
 static inline void Push(Obj *o, Obj *by) {
     fn_8004090c(o, by, 3);
-    fn_80040824(o, by, 3);
+    Character_notify_ai_of_hit(o, by, 3);
 }
 static inline void Set(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline u8 IsPlayer(const Obj *o) { return o->char_type == 0; }
@@ -245,7 +245,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     u16 st;
 
     hard = Heavy(fl);
-    if (fn_8004d394(f, o, &res, att, p7, hard)) {
+    if (hit_precheck_invulnerable(f, o, &res, att, p7, hard)) {
         if (res == 1) fn_80051ffc(f, o, att, type);
         return res;
     }
@@ -253,7 +253,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
         D_80448bc0.b752.b1 = 1;
         D_80448bc0.x74c++;
     }
-    front = fn_8004ad9c(o, dir);
+    front = attack_comes_from_front(o, dir);
     if (o->b5d0.b6 && front && !hard) {
         u32 b = character_missile_block_check(o, dir, att, p7, fl);
         if (b) {
@@ -309,7 +309,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
         else if (fl->b7) m = 4;
         else if (p8) m = 2;
         o->order_cur->f138(p5, hp, m, 0);
-        fn_8009f708(&o->stats, att);
+        CountHit__7TacticsFP9Character(&o->stats, att);
         return 0;
     }
     if (o->char_type == 0x15 && o->anim_id == 0xc9 && o->anim_time < 0.05f * (f32)o->skeleton->xc[o->anim_id]->x32) {
@@ -350,7 +350,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     if (o->stats->b77.m) {
         if (!Down(o)) {
             if ((dead || p8) && o->activity_id != 0xbf) {
-                fn_800217fc(Mark(o), att, 0, 0);
+                Activities_StartExplosiveDeath(Mark(o), att, 0, 0);
             }
             return 0;
         }
@@ -358,7 +358,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     if (!dead && att) {
         Credit(o, att);
     }
-    if (p8) fn_801bda40(3.0f, D_803c8678, o, 0, att);
+    if (p8) Light__5BurnsFP9Charactersfi(3.0f, D_803c8678, o, 0, att);
     ok = 0;
     if (!o->b5d0.b2 || (!front && !Bit0(o->b5d0))) ok = 1;
     if (dead) {
@@ -387,12 +387,12 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
             st = 0;
         } else if (o->stats->arrow_block_skill > 0) {
             st = 0;
-        } else if (fn_80206120((char *)&sda13_m6630, 2)) {
+        } else if (Rng_int((char *)&sda13_m6630, 2)) {
             st = 2;
         } else {
             st = 1;
         }
-        if (p7 && att) fn_80040824(o, att, 3);
+        if (p7 && att) Character_notify_ai_of_hit(o, att, 3);
     } else {
     if (!Busy(o) && !ok) {
         o->b235.b2 = 1;
@@ -405,7 +405,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     }
     }
     }
-    fn_8009f708(&o->stats, att);
+    CountHit__7TacticsFP9Character(&o->stats, att);
     if (st != 9) {
         Set(&v, 0.0f, 0.0f, 0.0f);
         if (fl->b6 && dead) {

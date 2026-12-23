@@ -19,16 +19,16 @@ struct Character {
     int weapon_kind;
     int second_volume_index;
 };
-extern "C" void fn_8003c23c(AnimPlayer *, Anim *);
+extern "C" void set__2TmFP4Anim(AnimPlayer *, Anim *);
 extern "C" u8 fn_80056a38(Progress *, int);
 /* takes weapon_kind 0 if 80056a38 allows it, else weapon_kind 1; exact 80056090 does the same for a given weapon_kind */
 extern "C" void fn_80056118(Character *c) {
     if (fn_80056a38(c->progress, 0)) {
-        fn_8003c23c(&c->anim, c->weapon_anims[0]);
+        set__2TmFP4Anim(&c->anim, c->weapon_anims[0]);
         c->weapon_kind = 0;
         c->second_volume_index = 0;
     } else {
-        fn_8003c23c(&c->anim, c->weapon_anims[1]);
+        set__2TmFP4Anim(&c->anim, c->weapon_anims[1]);
         c->weapon_kind = 1;
         c->second_volume_index = 1;
     }

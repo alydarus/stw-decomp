@@ -5,7 +5,7 @@
 typedef struct Asset { u32 value, list; } Asset;
 typedef struct Assets { char p0[0x18]; char list[8]; } Assets;
 extern Assets D_80359CE0;
-Asset *fn_80062af0(void *, s32 n);
+Asset *Table_get_word(void *, s32 n);
 typedef struct Object_8038d6b8 {
     char p0[0x40];
     Asset x40;
@@ -14,10 +14,10 @@ typedef struct Object_8038d6b8 {
 } Object_8038d6b8;
 
 void fn_800ddff0(Object_8038d6b8 *o) {
-    Asset *asset = fn_80062af0(D_80359CE0.list, 0x31);
+    Asset *asset = Table_get_word(D_80359CE0.list, 0x31);
     o->x40.value = asset->value;
     o->x40.list = asset->list;
-    asset = fn_80062af0(D_80359CE0.list, 0x32);
+    asset = Table_get_word(D_80359CE0.list, 0x32);
     o->x94.value = asset->value;
     o->x94.list = asset->list;
 }

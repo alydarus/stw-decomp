@@ -16,7 +16,7 @@ typedef struct { struct F8 f0; char p1[3]; Q *x4; char p8[0x14 - 8]; float x14; 
 extern M44 D_803a89d0;
 extern float D_80360434[];
 extern R *fn_80155e18(void);
-extern void fn_8001e704(O *, V4 *);
+extern void SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 static inline M44 *getm(const Q *q) {
     u8 idx;
     if (q->skeleton == 0) return &D_803a89d0;
@@ -44,7 +44,7 @@ void fn_80155ba8(O *o) {
     n = getm(p);
     bz = n->m[2][3]; by = n->m[1][3]; bx = n->m[0][3]; set3(pb, bx, by, bz);
     set4(&d, ax - (pb->x - p->x14), ay - (pb->y - p->x18), az - (pb->z - p->x1c), w);
-    fn_8001e704(o, &d);
+    SetMoveGoal__8ActivityFRC4Vec4(o, &d);
     if (o->f0.a2) return;
     {
     float q = 0.25f;

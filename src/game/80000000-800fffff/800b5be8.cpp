@@ -67,9 +67,9 @@ extern s8 sda_m7246;
 extern s8 sda_m7247;
 void fn_8004f4b8(Actor *, f32);
 void fn_8004adf0(Actor *, int, int);
-void fn_800b5be8(Act *o);
+void Enter__17Activity_8031C08CFv(Act *o);
 }
-void fn_800b5be8(Act *o)
+void Enter__17Activity_8031C08CFv(Act *o)
 {
     Actor *a = o->owner;
     if (a->pos.y - a->ground < 0.0f) {

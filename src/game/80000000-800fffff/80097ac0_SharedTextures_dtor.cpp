@@ -3,11 +3,13 @@
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 struct Ref { int n; };
 struct A { Ref *ref; ~A() { if (ref) ref->n--; } };
-struct B { void fin(); ~B() { fin(); } };
-extern unsigned char gf; extern A *ga; extern B *gb;
+struct X_8020e424 { void Release(); ~X_8020e424() { Release(); } };
+extern unsigned char gf; extern A *ga; extern X_8020e424 *gb;
 struct SharedTextures { int x; ~SharedTextures(); };
 SharedTextures::~SharedTextures() {
     if (gf) {

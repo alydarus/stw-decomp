@@ -9,7 +9,7 @@ extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void fn_800da704(void);
 extern void fn_801bcf08(void);
-extern void fn_801bcaf0(void *, int, int);
+extern void __ct__10D_8032fa14FiUi(void *, int, int);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -22,7 +22,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-O *fn_801bc860(O *o) {
+O *__ct__13Part_801bc860Fv(O *o) {
     u32 i;
     u32 n;
     o->pool.count = 0x28;
@@ -41,7 +41,7 @@ O *fn_801bc860(O *o) {
     o->pool2.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
     for (i = 0; i < o->pool2.count; i++) {
     }
-    fn_801bcaf0(o->x20, 0, 0x28);
+    __ct__10D_8032fa14FiUi(o->x20, 0, 0x28);
     o->pool3.count = 10;
     o->pool3.kind = 0;
     o->pool3.used = 0;

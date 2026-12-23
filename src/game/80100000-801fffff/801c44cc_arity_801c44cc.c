@@ -14,12 +14,12 @@ typedef struct Activity801c44cc {
     void *vtbl;
 } Activity801c44cc;
 extern char D_8032FF8C[];
-void fn_80022bbc(Activity801c44cc *, int);
+void __dt__8ActivityFv(Activity801c44cc *, int);
 Activity801c44cc *fn_801c44cc(Activity801c44cc *act) {
     if (act != NULL) {
         act->vtbl = D_8032FF8C;
         act->owner->flag = 0;
-        fn_80022bbc(act, 0);
+        __dt__8ActivityFv(act, 0);
     }
     return act;
 }

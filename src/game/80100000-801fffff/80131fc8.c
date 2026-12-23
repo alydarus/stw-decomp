@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 extern int sda13_m6630;
-extern float fn_80206100(int *);
+extern float Rng_float(int *);
 typedef struct { char p[0x10]; float f10; } BB;
 typedef struct { char p[0xbc]; BB *xbc; char pc0[4]; int xc4; } E;
 typedef struct { char p[0x5f]; u8 b5f; } P310;
@@ -25,7 +25,7 @@ static inline void SetState(T *t, int s) {{ __typeof__(t->x3c) vc16;
     switch (s) {
     case 1: {
         int b = t->x2c->x310->b5f;
-        { float r = fn_80206100(&sda13_m6630); t->x50 = r * (float)(b >> 1) + (float)((u8)b >> 1); }
+        { float r = Rng_float(&sda13_m6630); t->x50 = r * (float)(b >> 1) + (float)((u8)b >> 1); }
     }
     case 0:
         t->x38 = 1;

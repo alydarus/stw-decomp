@@ -16,12 +16,12 @@ typedef struct NamedItemList {
     u32 count;
 } NamedItemList;
 
-extern void fn_800fd978(NamedItem *, s32);
+extern void __dt__9NamedItemFv(NamedItem *, s32);
 
 void fn_800fd90c(NamedItemList *list) {
     while (list->count) {
         --list->count;
-        fn_800fd978(&list->data[list->count], -1);
+        __dt__9NamedItemFv(&list->data[list->count], -1);
     }
     if (list->next) {
         fn_800fd90c(list->next);

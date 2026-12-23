@@ -13,7 +13,7 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 typedef struct K { char p[8]; float duration; } K;
 typedef struct T { char p[0xc]; K *k[1]; } T;
 typedef struct Mx { char p[8]; float zx; char pc[0xc]; float zy; char p1c[0xc]; float zz; } Mx;
-typedef struct A {
+typedef struct Character {
     char p[0xc4];
     int char_type;
     char pc8[0xe0 - 0xc8];
@@ -33,12 +33,12 @@ typedef struct A {
     struct F8 flags234;
     char p235[0x30c - 0x235];
     struct F8 state30c;
-} A;
+} Character;
 typedef struct V3 { float x, y, z; } V3;
 struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
-static inline void play(A *a, int s, float t, float r, u8 loop) {
+static inline void play(Character *a, int s, float t, float r, u8 loop) {
     if (a->anim_flags.a0) fn_8007b3ec(a->anim);
     a->anim_id = s;
     a->anim_time = t;
@@ -57,13 +57,13 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
 }
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *owner;
+    Character *owner;
     int id;
     virtual void v0();
-    Activity(A *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
-struct D_8031c118 : Activity { D_8031c118(A *a); virtual void v0(); };
-D_8031c118::D_8031c118(A *a) : Activity(a, 0x4a) {
+struct D_8031c118 : Activity { D_8031c118(Character *a); virtual void v0(); };
+D_8031c118::D_8031c118(Character *a) : Activity(a, 0x4a) {
     u8 t;
     a->state30c.a6 = 1;
     a->flags234.a1 = 1;
@@ -90,4 +90,4 @@ D_8031c118::D_8031c118(A *a) : Activity(a, 0x4a) {
     }
     a->flags234.a1 = 1;
 }
-void use_d(A *a) { new D_8031c118(a); }
+void use_d(Character *a) { new D_8031c118(a); }

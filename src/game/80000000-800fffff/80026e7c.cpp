@@ -5,10 +5,10 @@
 
 #include "match/G2/act3.h"
 struct H16 { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-struct A : Activity {
+struct A_80026e7c : Activity {
     void f();
 };
-void A::f() {
+void A_80026e7c::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0x62:

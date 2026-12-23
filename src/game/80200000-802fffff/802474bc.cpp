@@ -33,9 +33,9 @@ extern "C" char *sda_m6a54;
 extern "C" f32 D_8030bd28[5];
 extern "C" int D_8030bd3c[5];
 extern "C" char D_80359ce0[];
-extern "C" f32 fn_80206100(int *);
-extern "C" int fn_80206140(int *, int, int);
-extern "C" N8 *fn_80062af0(void *, int);
+extern "C" f32 Rng_float(int *);
+extern "C" int Rng_range(int *, int, int);
+extern "C" N8 *Table_get_word(void *, int);
 extern "C" u8 fn_801ab124(char *, V4 *);
 extern "C" void fn_80195818(char *, A *, int, V4 *, short, C3);
 extern "C" double cos(double);
@@ -70,8 +70,8 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-static inline f32 rnd(void) { return fn_80206100(&sda_m6630); }
-static inline f32 Rand(f32 hi) { return fn_80206100(&sda_m6630) * hi; }
+static inline f32 rnd(void) { return Rng_float(&sda_m6630); }
+static inline f32 Rand(f32 hi) { return Rng_float(&sda_m6630) * hi; }
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline float wrap(float a) {
     f32 q = a / 6.2831855f;
@@ -195,7 +195,7 @@ extern "C" void fn_802474bc(O *o, A *a, int b, float sc) {
         E *e;
         V4 v;
         float r;
-        { int t = fn_80206140(&sda_m6630, 0x44, 0x47); o->x8[i].x0 = *fn_80062af0(D_80359ce0 + 0x18, t); }
+        { int t = Rng_range(&sda_m6630, 0x44, 0x47); o->x8[i].x0 = *Table_get_word(D_80359ce0 + 0x18, t); }
         r = rnd();
         v.x = 0.0f;
         v.y = 0.0f;

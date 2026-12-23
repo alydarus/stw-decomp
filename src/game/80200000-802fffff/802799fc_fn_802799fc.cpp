@@ -20,7 +20,7 @@ struct X { s8 b0; char p1[0xb]; Y *xc; };
 struct O { char p[4]; int n; char p8[4]; X **tab; };
 extern int sda_m6630;
 extern char *sda_m69c0;
-extern "C" int fn_80206140(void *, int, int);
+extern "C" int Rng_range(void *, int, int);
 extern "C" int fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 extern "C" void fn_802799fc(O *o, u8 on);
 void fn_802799fc(O *o, u8 on)
@@ -29,7 +29,7 @@ void fn_802799fc(O *o, u8 on)
     int i;
     for (i = 0; i < o->n; i++) {
         x = o->tab[i];
-        if (on && fn_80206140(&sda_m6630, 0, 0x3c) == 0) {
+        if (on && Rng_range(&sda_m6630, 0, 0x3c) == 0) {
             V4 p;
             p = x->xc->bone_matrices[x->b0].pos();
             V4 s(0.0f, 0.0f, 0.0f);

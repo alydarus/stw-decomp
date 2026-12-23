@@ -13,11 +13,11 @@ typedef struct {
     Item **active;
 } Pool;
 extern char D_8038b774[]; /* sprite manager */
-void fn_800a94a8(char *, s32 quad);
+void Handle__8ItemListFPC7Message(char *, s32 quad);
 void fn_80249a0c(Pool *pool) {
     s32 i;
     for (i = 0; i < pool->count; i++) {
         Item *item = pool->active[i];
-        fn_800a94a8(D_8038b774, item->slots[0].quad);
+        Handle__8ItemListFPC7Message(D_8038b774, item->slots[0].quad);
     }
 }

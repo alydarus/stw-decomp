@@ -74,18 +74,18 @@ extern D D_803cc81c;
 extern M D_8034c0fc;
 extern signed char sda_m7939;
 extern f32 sda_m6794;
-double fn_802d1ea0(double, double);
-double fn_802d1e80(double);
+double atan2(double, double);
+double asin(double);
 double cos(double);
 double sin(double);
 void fn_8018af80(D *, V4 *, f32 *);
 void fn_801ed3c0(D *, V4 *, f32 *);
 void fn_801ed2c8(D *, V4 *, f32 *);
-void fn_8001e704(S *, V4 *);
+void SetMoveGoal__8ActivityFRC4Vec4(S *, V4 *);
 void fn_801ec04c(S *, bool);
 }
 static inline f32 len2s(f32 x, f32 y, f32 z) { f32 r = sq(x) + sq(y) + sq(z); return My_sqrtf(r); }
-static inline f32 at2(f32 a, f32 b) { return fn_802d1ea0(a, b); }
+static inline f32 at2(f32 a, f32 b) { return atan2(a, b); }
 static inline void rotA(f32 *a, f32 *b, f32 c, f32 s) {
     int k;
     for (k = 0; k < 4; k++) {
@@ -136,12 +136,12 @@ extern "C" void fn_801eb470(S *s) {
         dy = t->y - a.y;
         dx = t->x - a.x;
         yaw = at2(dx, dz);
-        pitch = -(f32)fn_802d1e80(dy / My_sqrtf(dx * dx + dy * dy + dz * dz));
+        pitch = -(f32)asin(dy / My_sqrtf(dx * dx + dy * dy + dz * dz));
     } else {
         if (b.x * b.x + b.y * b.y + b.z * b.z > 0.0f) {
             f32 x = b.x, z = b.z, y = b.y;
             yaw = at2(x, z);
-            pitch = -(f32)fn_802d1e80(y / My_sqrtf(x * x + y * y + z * z));
+            pitch = -(f32)asin(y / My_sqrtf(x * x + y * y + z * z));
         }
     }
     {
@@ -175,7 +175,7 @@ extern "C" void fn_801eb470(S *s) {
         c.y += up;
         unrotY(&c, s->x24);
     }
-    r = (f32)fn_802d1e80(-c.x / len2s(c.x, c.y, c.z));
+    r = (f32)asin(-c.x / len2s(c.x, c.y, c.z));
     {
         f32 dr;
         static f32 maxr = 0.01f;
@@ -234,7 +234,7 @@ extern "C" void fn_801eb470(S *s) {
     }
     sda_m6794 = sda_m6794 + D_80360434[1];
     a.y += (f32)sin(wrap(2.0943952f * sda_m6794, 6.2831855f)) * 3.0f;
-    fn_8001e704(s, &a);
+    SetMoveGoal__8ActivityFRC4Vec4(s, &a);
     s->owner->x68 = m;
     s->owner->vel = b;
     s->owner->setyaw(s->x24);

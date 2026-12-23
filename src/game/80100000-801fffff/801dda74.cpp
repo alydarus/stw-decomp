@@ -106,14 +106,14 @@ extern float sda_m7d14;
 extern "C" {
 double cos(double);
 double sin(double);
-void fn_8005ab0c(int *, Matrix *, Matrix *);
-void fn_8005ab3c(int *, int, Matrix *, Matrix *);
+void WeaponVolume_world_points_single(int *, Matrix *, Matrix *);
+void WeaponVolume_world_points(int *, int, Matrix *, Matrix *);
 u8 fn_800266b0(void *, Fighter *, Matrix *);
 u8 fn_80023f6c(HitList *, Fighter *);
 void fn_80023fa4(HitList *, Fighter *);
-float fn_80012ad0(float *);
+float fabsf_ptr(float *);
 u8 fn_80048a60(Fighter *, Vec4 *, Vec4 *, float);
-int fn_8004b050(Fighter *, Fighter *, int);
+int Character_TakeMeleeHit(Fighter *, Fighter *, int);
 void fn_801dded4(Swing *, Fighter *);
 int fn_801dda74(Swing *s);
 }
@@ -161,8 +161,8 @@ int fn_801dda74(Swing *s) {
         Motion *m = k->motion[me->motion];
         if (m->kind == 1) weapon = m->weapon;
         else weapon = 60;
-        if (weapon == 60) fn_8005ab0c(&me->weapon, &tip, JointOf(me, k, D_80351b98[me->weapon]));
-        else fn_8005ab3c(&me->weapon, weapon, &tip, JointOf(me, k, D_80351b98[weapon]));
+        if (weapon == 60) WeaponVolume_world_points_single(&me->weapon, &tip, JointOf(me, k, D_80351b98[me->weapon]));
+        else WeaponVolume_world_points(&me->weapon, weapon, &tip, JointOf(me, k, D_80351b98[weapon]));
     }
     fn_800266b0(s->sweep, s->owner, &tip);
     {
@@ -176,7 +176,7 @@ int fn_801dda74(Swing *s) {
         if (fn_80023f6c(&s->struck, other)) continue;
         if (other->flags234.b1) continue;
         drop = s->owner->y - other->y;
-        if (fn_80012ad0(&drop) > 1.5f) continue;
+        if (fabsf_ptr(&drop) > 1.5f) continue;
         if (s->struck.count >= 5) continue;
         if (!fn_80048a60(other, &from, &facing, reach)) continue;
         fn_80023fa4(&s->struck, other);
@@ -184,7 +184,7 @@ int fn_801dda74(Swing *s) {
             fn_801dded4(s, other);
             result = 0;
         } else {
-            result = fn_8004b050(other, s->owner, 0);
+            result = Character_TakeMeleeHit(other, s->owner, 0);
         }
         if (result == 0) s->hits++;
         else if (result == 2) s->kills++;

@@ -25,23 +25,23 @@ struct Y {
 struct Z { char p[0x310]; Sub *sub; };
 extern float G434[8];
 extern char D_8035B330[];
-void fn_80206254(Y *);
-void fn_80066f40(char *, int, X *);
-void fn_800217fc(Activity *, Ref *, int, int);    /* Activities_StartExplosiveDeath */
+extern "C" void fn_80206254(Y *);
+extern "C" void EntityManager_trigger(char *, int, X *);
+extern "C" void Activities_StartExplosiveDeath(Activity *, Ref *, int, int);    /* Activities_StartExplosiveDeath */
 inline void fire(Y *y, int p) {
     X *x = y->x;
     x->activity.g1 = 1; x->activity.g4 = 1; x->activity.h3 = 1;
     x = y->x;
     if (x->r5e4) { if (x->m5e8 != x->r5e4->h6) x->r5e4 = 0; }
-    fn_800217fc(&y->x->activity, x->r5e4, p, p);
+    Activities_StartExplosiveDeath(&y->x->activity, x->r5e4, p, p);
 }
 void fn_8020724c(Y *y) {
     X *x;
     if (!((Z *)y->x)->sub->mode) { fn_80206254(y); return; }
     y->f84 += G434[1];
     if (y->f5 && !y->x->b238) {
-        if (y->r58) fn_80066f40(D_8035B330, y->r58->h4, y->x);
-        else { Ref *r = y->v74(); if (r) fn_80066f40(D_8035B330, r->h4, y->x); }
+        if (y->r58) EntityManager_trigger(D_8035B330, y->r58->h4, y->x);
+        else { Ref *r = y->v74(); if (r) EntityManager_trigger(D_8035B330, r->h4, y->x); }
     }
     x = y->x;
     if (x->e3 && !y->f5) fire(y, 1);

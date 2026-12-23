@@ -47,7 +47,7 @@ struct Tuning { char p0[0x2d28]; float damageToPlayer; };
 extern Tuning D_803c2e54;
 extern float sda_m7704;
 extern "C" {
-u16 fn_8005ad5c(int table, int anim);  /* damage */
+u16 battle_damage_table_damage(int table, int anim);  /* damage */
 u16 battle_damage_table_impact(int table, int anim);  /* impact */
 u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
 void fn_8001ea34(Activity *);
@@ -68,7 +68,7 @@ inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *vi
         *impact = 10;
         *deny_remap = 1;
     } else {
-        dmg = fn_8005ad5c(skeleton->damage_table, anim);
+        dmg = battle_damage_table_damage(skeleton->damage_table, anim);
         *impact = battle_damage_table_impact(skeleton->damage_table, anim);
         *deny_remap = battle_damage_table_deny(skeleton->damage_table, anim);
         if (char_type == 0) {

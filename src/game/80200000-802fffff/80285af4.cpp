@@ -101,15 +101,15 @@ extern void *g_effects;
 extern void *sda13_m7538;
 extern char D_803a871c[], D_8038d9e0[];
 extern "C" {
-void fn_8005ab0c(int *, f32 *, Mtx *);
-void fn_8005ab3c(int *, int, f32 *, Mtx *);
+void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
+void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
 void fn_8019740c(void *, V3 *);
 void fn_80197bb0(void *, V3 *);
 void FUN_80281a38(void *, V3 *, int, int);
 void fn_801472a8(void *, int);
 void fn_80071ecc(f32, void *, V4 *, O **, u8 *, int);
-f32 fn_80012ad0(const f32 &);
-void fn_80040824(O *, O *, int);
+f32 fabsf_ptr(const f32 &);
+void Character_notify_ai_of_hit(O *, O *, int);
 void fn_8004e974(f32, f32, f32, O *, V4 *, V3 *, int, O *, int);
 void fn_80020ed4(F8 *, V4 *, V3 *, int);
 void fn_80159b1c(int, V3 *);
@@ -134,8 +134,8 @@ static inline Mtx *getm(O *o, int j) {
 static inline void bone(O *o, f32 *mm) {
     E *e = o->skeleton->anim_data[o->anim_id];
     int k = e->lo == 1 ? e->b3c : 0x3c;
-    if (k == 0x3c) fn_8005ab0c(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
-    else fn_8005ab3c(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
+    if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
+    else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
 static inline unsigned ally(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 static inline u8 held(O *q) {
@@ -219,7 +219,7 @@ extern "C" void fn_80285af4(T *t) {
                 q = list[i];
                 if (q != t->o && !q->f234.a0 && !q->f233.a3) {
                     d = V4(q->pos.x - pos.x, q->pos.y - pos.y, q->pos.z - pos.z, w);
-                    if (!(fn_80012ad0(d.y) > 2.0f)) {
+                    if (!(fabsf_ptr(d.y) > 2.0f)) {
                         if (!ally(q->alliance_group, t->o->alliance_group) || held(q)) {
                             imp.x = 0.0f;
                             imp.y = 6.0f;
@@ -230,7 +230,7 @@ extern "C" void fn_80285af4(T *t) {
                             fn_80020ed4(&q->f24c, &pos, &imp, 0);
                         } else {
                             f32 len = My_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
-                            fn_80040824(q, t->o, 0);
+                            Character_notify_ai_of_hit(q, t->o, 0);
                             fn_8004e974(12.0f, len, mk, q, &pos, &v, 0, t->o, 0);
                         }
                     }

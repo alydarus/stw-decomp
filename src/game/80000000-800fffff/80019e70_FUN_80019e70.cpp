@@ -35,15 +35,15 @@ struct Activity {
     virtual void AnimEnded();
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-struct Activity_803118A4 : Activity {    /* vtable 0x803118A4 */
-    virtual ~Activity_803118A4();
+struct A_800183d4 : Activity {    /* vtable 0x803118A4 */
+    virtual ~A_800183d4();
     virtual void Update();    /* 0x800183d4 */
 };
-struct Activity_8031187C : Activity_803118A4 {    /* vtable 0x8031187C */
+struct Activity_8031187C : A_800183d4 {    /* vtable 0x8031187C */
     virtual ~Activity_8031187C();
     virtual void Update();
 };
 void Activity_8031187C::Update() {
-    Activity_803118A4::Update();
+    A_800183d4::Update();
     owner->flags236.b5 = 0;
 }

@@ -34,8 +34,8 @@ extern float sda_m8000;
 extern u8 fn_8012bb0c(O *, W *);
 extern void fn_800222e4(Sub *);
 extern void fn_80022344(Sub *, W *, float);
-extern float fn_80206100(void *);
-extern int fn_80206120(void *, int);
+extern float Rng_float(void *);
+extern int Rng_int(void *, int);
 static inline u8 st(T *t, u8 flag, Sub *s0) {
     Sub *s;
     O *o;
@@ -71,7 +71,7 @@ static inline u8 st(T *t, u8 flag, Sub *s0) {
                                 if (t->x0) {
                                     float v = (float)t->x0->x355;
                                     if (v > 9.0f) v = 9.0f;
-                                    t->xc = v * v * fn_80206100(&sda_m6630) / 25.0f;
+                                    t->xc = v * v * Rng_float(&sda_m6630) / 25.0f;
                                 } else {
                                     t->xc = 0.0f;
                                 }
@@ -79,7 +79,7 @@ static inline u8 st(T *t, u8 flag, Sub *s0) {
                             fn_80022344(&t->x4->x24c, t->x0, t->xc);
                             q = 0.1f * (float)t->x4->stats->missile_rof;
                             if (q > 0.0f) {
-                                t->x8 = fn_80206120(&sda_m6630, (int)(sda_m8000 * q)) + 1;
+                                t->x8 = Rng_int(&sda_m6630, (int)(sda_m8000 * q)) + 1;
                             } else {
                                 t->x8 = 0;
                             }
@@ -108,14 +108,14 @@ static inline u8 st(T *t, u8 flag, Sub *s0) {
 typedef struct { char p[0x3c]; BA x3c; } P;
 typedef struct { char p[0xfc]; O *xfc; char p100[0x10c - 0x100]; T *x10c; } M;
 typedef struct { char p[0x28]; M *x28; char p2c[4]; P *x30; char p34[0x44 - 0x34]; float x44; } Q;
-extern void fn_8012b900(P *, int);
+extern void Navigator_set_flag3c(P *, int);
 extern u8 fn_8012c1e8(T *, u8);
 void fn_8012cc24(Q *q) {
     T *t;
     u8 r;
     u8 b = 1;
     if (!q->x28->xfc->x24c.b.b2) { if (!q->x28->xfc->x24c.b.b1) b = 0; }
-    if (b && !q->x30->x3c.b0) fn_8012b900(q->x30, 0);
+    if (b && !q->x30->x3c.b0) Navigator_set_flag3c(q->x30, 0);
     t = q->x28->x10c;
     if (t->x8 != 0) {
         switch (t->x4->x254) {

@@ -196,7 +196,7 @@ extern "C" {
     u8 fn_80282320(T *, f32 *, u8 *);
     void fn_8001f654(Act *, O *, f32);
     void fn_8001f8b4(Act *);
-    void fn_80287000(T *);
+    void Pause__11Act80286788Fv(T *);
     void fn_801edaac(C0 *, int);
     void fn_801472a8(void *, int);
     void fn_80159b1c(int, V3 *);
@@ -304,7 +304,7 @@ extern "C" void fn_80286788(T *t) {
                 if (grab(t)) t->b45 = fn_80282320(t, &t->v48, &flag);
                 if (t->b45) {
                     if (flag) fn_8001f654(&t->victim->act, t->o, t->v48);
-                    fn_80287000(t);
+                    Pause__11Act80286788Fv(t);
                 } else {
                     fn_8001f8b4(&t->victim->act);
                 }

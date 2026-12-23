@@ -51,9 +51,9 @@ extern s8 sda_m72a9;
 extern u8 sda_m72aa;
 void fn_801b86f8(G *, V4 *, E *, void *, int, u8, u8 *, float);
 void fn_801b87d4(G *, V4 *, E *, W *, u8, u8 *, float);
-void fn_800a4300(O *o, int i);
+void f4300__12Der_8031bc0cFUi(O *o, int i);
 }
-void fn_800a4300(O *o, int i) {
+void f4300__12Der_8031bc0cFUi(O *o, int i) {
     float w;
     V4 q;
     if (!sda_m72a9) {

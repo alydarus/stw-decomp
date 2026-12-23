@@ -7,7 +7,7 @@ typedef unsigned int u32;
 struct H { char p[6]; unsigned short h6; };
 extern char D_4cd0[0x40];
 extern "C" void fn_8006707c(void *, int, int);
-struct O {
+struct O_80172be8 {
     virtual void v0(); virtual void v1(); virtual void tgt();
     char p4[0x20 - 4]; u32 x20; char p24[0x44 - 0x24]; H **x44; char p48[4]; u8 *x4c;
     void fn();
@@ -18,7 +18,7 @@ struct O {
         }
     }
 };
-void O::fn() {
+void O_80172be8::fn() {
     body(0);
     tgt();
 }

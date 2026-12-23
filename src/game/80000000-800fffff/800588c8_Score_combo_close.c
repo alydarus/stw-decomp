@@ -14,7 +14,7 @@ typedef struct Score {
     s8 combo_shown;
 } Score;
 extern void *sda13_m7504;
-extern void fn_800bf9a8(void *, int);
+extern void Advance__5ScoreFv(void *, int);
 
 void fn_800588c8(Score *s) {
     int total;
@@ -23,7 +23,7 @@ void fn_800588c8(Score *s) {
         total = s->total;
         s->total = total + s->combo_score;
         s->combo_score = 0;
-        fn_800bf9a8(sda13_m7504, total);
+        Advance__5ScoreFv(sda13_m7504, total);
         s->combo_shown = 0;
     }
     s->combo_time = 0.0f;

@@ -4,18 +4,18 @@
 
 #include "match/G2/act3.h"
 struct H16 { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-extern void g(void *, Owner *);
-extern void fh(B8 *);
+extern "C" void Release__8AnimHoldFP9Character(void *, Owner *);
+extern "C" void fn_80055d8c(B8 *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-struct A : Activity {
+struct A_800a4f70 : Activity {
     int x10; int x14; unsigned int x18; unsigned int x1c; unsigned int x20; float x24; float x28; B8 x2c; B8 x2d;
     void f();
 };
-void A::f() {
+void A_800a4f70::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0x6a:
@@ -24,16 +24,16 @@ void A::f() {
             ((H16 *)this)->h6 = 1;
             if (x2d.b3 && !(x18 < x1c)) {
                 if (x18 != 0) {
-                    float v = x24 + (1.0471976f * frand(&gRnd) - 0.5235988f);
+                    float v = x24 + (1.0471976f * Rng_float(&gRnd) - 0.5235988f);
                     x28 = v - 6.2831855f * (float)rndi(v / 6.2831855f);
                 } else {
                     x28 = x24;
                 }
             }
         } else {
-            g(&x10, owner);
+            Release__8AnimHoldFP9Character(&x10, owner);
             ((H16 *)this)->h6 = 3;
-            fh(owner->xbc);
+            fn_80055d8c(owner->xbc);
         }
         break;
     case 0x6d: {

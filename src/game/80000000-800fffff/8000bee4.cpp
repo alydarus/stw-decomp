@@ -37,7 +37,7 @@ struct PackedFile {
     int limit;
     int cur;
 };
-extern "C" int fn_8000e8a0(const int *, const int *);
+extern "C" int EntLoad_TYPE_85_helper1(const int *, const int *);
 extern "C" int fn_8000a61c(char *, int, FileRecord *);
 extern "C" void CopyBytes(char *, u32, int);
 extern "C" int sda_m7fe0;
@@ -58,7 +58,7 @@ bool fn_8000bee4(PackedFile *file) {
             PackFile *source;
             char *buf;
             u32 want;
-            want = fn_8000e8a0(&remaining, &sda_m7fe0);
+            want = EntLoad_TYPE_85_helper1(&remaining, &sda_m7fe0);
             source = file->record->pack;
             buf = file->record->buffer;
             if (source->cur + want >= source->end) {
@@ -75,7 +75,7 @@ bool fn_8000bee4(PackedFile *file) {
         }
     } else {
         int remaining = file->limit - file->cur;
-        bytesRead = fn_8000a61c(file->record->buffer, fn_8000e8a0(&remaining, &sda_m7fdc), file->record);
+        bytesRead = fn_8000a61c(file->record->buffer, EntLoad_TYPE_85_helper1(&remaining, &sda_m7fdc), file->record);
     }
     file->record->streamOffset += bytesRead;
     {

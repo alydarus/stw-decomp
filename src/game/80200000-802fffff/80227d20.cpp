@@ -16,7 +16,7 @@ struct QT { Q *q; Q *Get(int i) { return &q[i]; } };
 extern "C" {
 extern char D_8038d280[];
 extern char D_8035b330[];
-void *fn_8006a218(void *, void *);
+void *EntityManager_get_entity_mapped(void *, void *);
 void Entity_set_enabled(void *, u8);
 void fn_800d8e54(Q *, int);
 void fn_800d906c(Q *);
@@ -52,7 +52,7 @@ struct O {
     u8 *Msg(u8 *m);
 };
 u8 *O::Msg(u8 *m) {
-    if (x38) Entity_set_enabled(fn_8006a218(D_8035b330, x38), m[0] != 0);
+    if (x38) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, x38), m[0] != 0);
     switch (m[1]) {
     case 0: break;
     case 1: A(); break;

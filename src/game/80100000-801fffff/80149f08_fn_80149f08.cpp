@@ -29,7 +29,7 @@ struct T_80149f08 {
     Character *x230[7];
 };
 
-extern "C" f32 fn_80012ad0(f32 *arg0);
+extern "C" f32 fabsf_ptr(f32 *arg0);
 
 extern "C" void fn_80149f08(T_80149f08 *o) {
     s8 i;
@@ -41,7 +41,7 @@ extern "C" void fn_80149f08(T_80149f08 *o) {
             } else {
                 Character *c = o->x230[i];
                 V4 d = V4(c->pos_x - o->x5c[i].x, c->pos_y - o->x5c[i].y, c->pos_z - o->x5c[i].z);
-                if (d.z > 7.0f || fn_80012ad0(&d.x) > 7.0f || d.z < -70.0f) o->x230[i] = 0;
+                if (d.z > 7.0f || fabsf_ptr(&d.x) > 7.0f || d.z < -70.0f) o->x230[i] = 0;
             }
         }
     }

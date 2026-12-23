@@ -14,8 +14,10 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern char D_8031C020[];    /* "gc_skeleton.cpp", the name of the memory block */
-void *operator new[](unsigned long size, const char *name, const char *file, int line, int align);    /* 0x80268b30 */
-void operator delete[](void *);    /* 0x80268d78 */
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void fn_80268d78(void *);
+inline void operator delete[](void *p) { fn_80268d78(p); }
 struct Row { f32 x, y, z, w; };
 struct Bones { int x0; int count; };
 struct Skeleton { char p0[0xa8]; Bones *bones; };

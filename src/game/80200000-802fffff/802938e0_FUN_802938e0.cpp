@@ -42,7 +42,7 @@ extern "C" {
 extern f32 sda_m7524;    // square of the time of one frame (stored at 0x8007302c)
 extern char sda_m6630;
 void fn_8019a710(char *, Page *);
-u8 fn_80206140(void *, int, int);    // random number in a range
+u8 Rng_range(void *, int, int);    // random number in a range
 }
 struct Particle {
     Vector3 pos;
@@ -83,6 +83,6 @@ extern "C" void fn_802938e0(Particle *o, const Target *t, const Vector3 *pos, Pa
     size |= size << 16;    // width and height
     sprite->size = size;
     sprite->SetPosition(t->pos);
-    *depth = fn_80206140(&sda_m6630, 0, 0xff);
+    *depth = Rng_range(&sda_m6630, 0, 0xff);
     SetColour(colour, p.colour, o->hidden);
 }

@@ -3,7 +3,7 @@
 /* entity type 206: a word and five values from its setup */
 typedef struct Ent206Setup { s32 x0; f32 x4, x8, xc, x10, x14; } Ent206Setup;
 typedef struct Ent206 { u8 x0[0x14]; s32 x14; f32 x18, x1c, x20, x24, x28; } Ent206;
-void fn_80174294(Ent206 *e, const Ent206Setup *s) {
+void setup__15Object_801741d0FRC5Setup(Ent206 *e, const Ent206Setup *s) {
     e->x14 = s->x0;
     e->x18 = s->x4;
     e->x1c = s->x8;

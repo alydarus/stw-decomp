@@ -16,5 +16,5 @@ Act0b_Cower::Act0b_Cower(Owner *o, int a) : Activity(o, 0xb) {
     x14 = 0;
     x10 = 0;
     x10 = a;
-    if (o->state < 1 || o->state > 2) loop(o, range(&gRnd, 1, 2));
+    if (o->state < 1 || o->state > 2) loop(o, Rng_range(&gRnd, 1, 2));
 }

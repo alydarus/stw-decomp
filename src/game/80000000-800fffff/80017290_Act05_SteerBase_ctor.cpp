@@ -31,9 +31,9 @@ struct Act05_SteerBase : Base_80311958 {
     virtual ~Act05_SteerBase();    /* 0x80017db0; class table 0x803118b8 */
 
 };
-extern "C" void fn_80017338(Act05_SteerBase *, void *, float);
+extern "C" void Start__15Act05_SteerBaseFif(Act05_SteerBase *, void *, float);
 Act05_SteerBase::Act05_SteerBase(Owner *a, void *b, float f) : Base_80311958(a) {
     f10 = f;
     b1c = 1;
-    fn_80017338(this, b, 0.0f);
+    Start__15Act05_SteerBaseFif(this, b, 0.0f);
 }

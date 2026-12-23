@@ -15,7 +15,7 @@ typedef struct {
 typedef struct { char p0[0x98]; } Entry;
 extern Entry D_803A314C[];
 
-Entry *fn_800e9124(Character *character)
+Entry *AttackTable_get(Character *character)
 {
     return &D_803A314C[character->skeleton->battle_table];
 }

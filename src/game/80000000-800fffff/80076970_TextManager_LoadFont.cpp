@@ -18,7 +18,7 @@ char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 char *fn_800a9740(char *, const char *);
 void __dt__4FontFv(Font *, int);
-int fn_8007faf4(char *, const char *);
+int Find__7PageSetFPCc(char *, const char *);
 void *fn_80268b30(u32 size, const char *file, const char *header, int line, int align);
 Font *Font_ctor(Font *, char *, int, int language, u32, u32, u32);
 }
@@ -78,7 +78,7 @@ int TextManager::LoadFont(const char *name, u32 idx, bool localised)
     } else {
         slot = fontCount;
     }
-    k = fn_8007faf4(D_80365d8c + 0xcc, name);
+    k = Find__7PageSetFPCc(D_80365d8c + 0xcc, name);
     p = (Font *)fn_80268b30(0x7630, D_80317560, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = Font_ctor(p, sizeFile, k, language, 0x10, 0x10, 0x100);
     fonts[slot] = (Font *)p;

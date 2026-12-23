@@ -40,10 +40,11 @@ struct L1_8033d11c : B {
     char padz[8];
     virtual ~L1_8033d11c();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_80239b00(void *, int, int);
+extern "C" void fn_80239b00(void *, int, int);
 typedef struct S80272190 {
     char p0[0x38];
     int  x38;

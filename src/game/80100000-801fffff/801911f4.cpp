@@ -61,25 +61,25 @@ struct O {
 };
 extern "C" char D_8035b330[];
 extern "C" char *sda_m7504;
-extern "C" void fn_80066f40(void *, int, P *);
+extern "C" void EntityManager_trigger(void *, int, P *);
 extern "C" int fn_80191bec(O *);
 extern "C" u8 fn_80191a08(O *);
 extern "C" int fn_80191bcc(O *);
-extern "C" void fn_800cd440(void *, int, int, int);
-extern "C" void fn_800cd3dc(void *, int, int, int, int, float);
+extern "C" void Remove__8MessagesFiUii(void *, int, int, int);
+extern "C" void Show__8MessagesFiUiiUif(void *, int, int, int, int, float);
 extern "C" void fn_800cc378(void *, O *);
-extern "C" void fn_800668a0(O *);
-extern "C" void fn(O *o, P *p) {
+extern "C" void Entity_remove_from_update_list(O *);
+extern "C" void fn_801911f4(O *o, P *p) {
     if (o->active) {
-        if (o->detachTrigger) fn_80066f40(D_8035b330, o->detachTrigger, p);
+        if (o->detachTrigger) EntityManager_trigger(D_8035b330, o->detachTrigger, p);
         if (p->isPlayer()) {
-            fn_800cd440(sda_m7504 + 0x1ac8, fn_80191bec(o), 0, 2);
-            fn_800cd3dc(sda_m7504 + 0x1ac8, fn_80191a08(o) ? 0x120 : fn_80191bcc(o), 0, 2, 0, 0.0f);
+            Remove__8MessagesFiUii(sda_m7504 + 0x1ac8, fn_80191bec(o), 0, 2);
+            Show__8MessagesFiUiiUif(sda_m7504 + 0x1ac8, fn_80191a08(o) ? 0x120 : fn_80191bcc(o), 0, 2, 0, 0.0f);
             if (o->b1b0) {
                 fn_800cc378(sda_m7504 + 0xcd4, o);
                 o->b1b0 = 0;
             }
         }
-        fn_800668a0(o);
+        Entity_remove_from_update_list(o);
     }
 }

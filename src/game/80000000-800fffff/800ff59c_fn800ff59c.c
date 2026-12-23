@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 extern char D_80385970[];
 extern const f32 sda2_m6348;
-f32 fn_800ff59c(char *p) {
+f32 StickX__9PadReaderFv(char *p) {
     char *a = *(char **)p;
     char *b = *(char **)a;
     s32 idx = *(s32 *)b;

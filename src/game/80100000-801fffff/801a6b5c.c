@@ -6,13 +6,13 @@
 #include "match/ctx.h"
 extern char D_8038B774[];
 typedef short s16; typedef unsigned short u16;
-extern void fn_800a94a8(void *, int);
+extern void Handle__8ItemListFPC7Message(void *, int);
 typedef struct { char p[0x10]; int page; } Pool;
 typedef struct { char p[0x24]; s16 slots, live; char q[0x28]; u16 block[1]; char r[0xd4 - 0x52]; Pool *pool; } P;
 void fn_801a6b5c(P *o) {
     if (o->live != 0) {
         int n = (unsigned)(o->slots + 15) >> 4;
         int i = 0;
-        for (; i < n; i++) fn_800a94a8(D_8038B774, o->pool->page + (o->block[i] << 3));
+        for (; i < n; i++) Handle__8ItemListFPC7Message(D_8038B774, o->pool->page + (o->block[i] << 3));
     }
 }

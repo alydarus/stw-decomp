@@ -24,11 +24,11 @@ struct Entity_8033ACB8 {
     int effectIndex;
 };
 
-void fn_800668a0(struct Entity_8033ACB8 *);
+void Entity_remove_from_update_list(struct Entity_8033ACB8 *);
 
 void fn_8022b070(struct Entity_8033ACB8 *entity) {
     if (entity->effectIndex != -1) {
         fn_8021d654(&sda13_m69c0->effects, &entity->effectIndex);
     }
-    fn_800668a0(entity);
+    Entity_remove_from_update_list(entity);
 }

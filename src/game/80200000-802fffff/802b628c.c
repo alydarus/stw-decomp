@@ -16,7 +16,7 @@ void __GXWriteFifoIntReset(int, int);
 void __GXFifoLink(int);
 void __GXFifoReadEnable(void);
 void OSRestoreInterrupts(int);
-void fn_802b628c(C *c) {
+void GXSetGPFifo(C *c) {
     int ie = OSDisableInterrupts();
     fn_b_802b662c();
     __GXWriteFifoIntEnable(0, 0);

@@ -62,10 +62,10 @@ extern Matrix identity_8038b718;
 extern Clock clock_80360434;
 extern int arrowKind_802f56e8[5];
 extern char world_803c76ec[];
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 double cos(double);
 double sin(double);
-float fn_80012ad0(const float *);
+float fabsf_ptr(const float *);
 void fn_801b782c(void *, Vec4 *, Actor *, Target *, int, float, int, int);
 void fn_801b7a48(void *, Vec4 *, Actor *, Target *, float, int, int);
 void fn_801b7c90(void *, Vec4 *, Actor *, Vec4 *, int, int);
@@ -110,11 +110,11 @@ void fn_800a6f90(Shot *s) {
             dx = t->pos.x - s->actor->pos.x;
             dz = t->pos.z - s->actor->pos.z;
         }
-        want = fn_802d1ea0(dx, dz);
+        want = atan2(dx, dz);
         now = s->actor->heading;
         turn = Wrap(want - now);
         most = s->actor->stats->turnSpeed * clock_80360434.step;
-        if (fn_80012ad0(&turn) > most) {
+        if (fabsf_ptr(&turn) > most) {
             if (turn > most) heading = now + most;
             else heading = now - most;
         } else {

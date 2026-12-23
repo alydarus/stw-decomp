@@ -46,7 +46,7 @@ struct Character_8002f780 {
 struct Act_8002f780;
 extern "C" void fn_80021730(CurActivity_8002f780 *a, void *p, s32 k);
 extern "C" void fn_8001e79c(CurActivity_8002f780 *a, s32 k);
-extern "C" void fn_800666ac(Act_8002f780 *a);
+extern "C" void Entity_trigger_self(Act_8002f780 *a);
 extern "C" void fn_800440ec(Character_8002f780 *c, void *p, u8 k);
 struct Act_8002f780 {
     u8 pad0[0x1c];
@@ -64,7 +64,7 @@ struct Act_8002f780 {
         Character_8002f780 *c = owner;
         if (x50 != 0)
             c->flags239.b10 = 1;
-        fn_800666ac(this);
+        Entity_trigger_self(this);
         if (!flags.b40 && c->order_cur == this)
             fn_800440ec(c, c->order_default, 1);
     }

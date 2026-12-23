@@ -20,11 +20,11 @@ typedef struct {
     F8 flags234; char p235[0x254 - 0x235]; int kind; char p258[0x2e4 - 0x258]; V4 goal; char p2f4[0x308 - 0x2f4]; F8 flags308;
 } Unit;
 typedef struct { char p[4]; Unit *unit; char p8[0x18 - 8]; Unit *target; char p1c[0x3a - 0x1c]; F8 x3a; } Walk;
-extern double fn_802d1ea0(double, double);
+extern double atan2(double, double);
 extern void fn_801dcd14(Walk *, V4 *, Anim *, V3 *);
 extern double cos(double);
 extern double sin(double);
-extern void fn_8001e704(Walk *, V3 *);
+extern void SetMoveGoal__8ActivityFRC4Vec4(Walk *, V3 *);
 extern void fn_80023978(Walk *, float);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
@@ -58,7 +58,7 @@ void fn_801dca60(Walk *o) {
             float s;
             float c;
             V3 at;
-            a = fn_802d1ea0(e->pos.x - o->target->pos.x, e->pos.z - o->target->pos.z);
+            a = atan2(e->pos.x - o->target->pos.x, e->pos.z - o->target->pos.z);
             reach = t->reach;
             s = cos(a);
             c = sin(a);
@@ -89,10 +89,10 @@ void fn_801dca60(Walk *o) {
         np.x = bx + off.x;
         np.y = by + off.y;
         np.z = bz + off.z;
-        fn_8001e704(o, (V3 *)&np);
+        SetMoveGoal__8ActivityFRC4Vec4(o, (V3 *)&np);
     }
     {
         Unit *g = o->target;
-        if (g && o->x3a.a4) fn_80023978(o, fn_802d1ea0(g->pos.x - o->unit->pos.x, g->pos.z - o->unit->pos.z));
+        if (g && o->x3a.a4) fn_80023978(o, atan2(g->pos.x - o->unit->pos.x, g->pos.z - o->unit->pos.z));
     }
 }

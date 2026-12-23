@@ -40,8 +40,8 @@ extern "C" {
 void fn_801edaac(void *, int);
 void fn_801472a8(void *, int);
 void fn_800404ac(void *);
-double fn_802d1ea0(double, double);
-u8 fn_801ee234(void *);
+double atan2(double, double);
+u8 Rage_is_active(void *);
 void fn_801ee260(void *);
 }
 struct D_8033fa34;
@@ -57,7 +57,7 @@ static inline void Play(Owner *o, int anim, float start_t) {
     FUN_800abb38(&o->tm, &o->tm);
 }
 static inline void Face(Owner *o, const Owner *at) {
-    float yaw = (float)fn_802d1ea0(at->v.x - o->v.x, at->v.z - o->v.z);
+    float yaw = (float)atan2(at->v.x - o->v.x, at->v.z - o->v.z);
     if (o->yaw != yaw) o->turned = 1;
     o->yaw = yaw;
 }
@@ -85,7 +85,7 @@ D_8033fa34::D_8033fa34(Owner *o, float f, Owner *t) : Activity(o, 0x2a) {
     fn_801472a8(D_803a871c, 7);
     if (t->v44() || o->v44()) fn_800404ac(sda13_m7708);
     Face(o, target);
-    if (fn_801ee234(o->power)) fn_801ee260(o->power);
+    if (Rage_is_active(o->power)) fn_801ee260(o->power);
     fn_80287a78(this);
     fn_80287b88(this);
 }

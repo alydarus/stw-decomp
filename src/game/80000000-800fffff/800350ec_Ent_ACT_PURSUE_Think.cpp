@@ -84,7 +84,7 @@ struct Chase {
 extern "C" {
 extern World D_80358f58;
 extern char D_8035b330[];
-Class_v80316cf0 *fn_8006a218(char *mgr, int id);
+Class_v80316cf0 *EntityManager_get_entity_mapped(char *mgr, int id);
 u8 fn_80034f30(Chase *c, const V4 *p, int region);
 void fn_8001e79c(ChaseActivity *a, int frames);
 u8 fn_8008a36c(Navigator *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
@@ -98,7 +98,7 @@ inline void Chase::update_target()
 {
     if (!cached) {
         if (mode == 1)
-            target = (Entity *)fn_8006a218(D_8035b330, id)->vf0b0();
+            target = (Entity *)EntityManager_get_entity_mapped(D_8035b330, id)->vf0b0();
         else if (mode == 0)
             target = D_80358f58.player;
         cached = target;

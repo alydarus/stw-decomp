@@ -30,7 +30,7 @@ extern G D_803cc540;
 extern char D_80448bc0[];
 extern float sda2_m4b34, sda2_m4ae8, sda2_m4ae4, sda2_m4ae0, sda2_m4b28, sda2_m4b1c, sda2_m4b2c, sda2_m4b30;
 extern float fn_80099900(X *);
-extern void fn_80022a8c(B8 *, void *, int);
+extern void Activities_StartImpactInAirFrontOnGround(B8 *, void *, int);
 extern void fn_80136414(U *, V4 *, V4 *, int);
 extern void fn_8001f5ec(B8 *, void *);
 extern void fn_802556a0(char *, int);
@@ -67,7 +67,7 @@ void fn_801e148c(O *o) {
             p->activity.b1 = 1;
             p->activity.b4 = 1;
             p->activity_flags2.b3 = 1;
-            fn_80022a8c(&o->leader->activity, o->target, 1);
+            Activities_StartImpactInAirFrontOnGround(&o->leader->activity, o->target, 1);
         } else {
             S *p = o->leader;
             if (p->activity_id == 0xc3 && p->dist2 < sda2_m4ae8 && fn_80099900(o->pickup) > sda2_m4b2c) {

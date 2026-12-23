@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef float f32;
 /* the parts of the display; the number of a class is the address of its Hide() */
-struct Part_800bf8cc { int x0[0x328]; void Hide(); };
+struct Score { int x0[0x328]; void Hide(); };
 struct Part_800c97a4 { int x0[7]; void Hide(); };
 struct Part_800d1a58 { int x0[6]; void Start(); };    /* Start = 0x800d1a58 */
 struct TextList { int x0[0x37d]; void Clear(); void Hide(); };    /* Clear = 0x800caf18, Hide = 0x800cd1f8 */
@@ -14,7 +14,7 @@ struct TextPair { int x0[5]; void Hide(); };    /* 0x800d12b4 */
 struct TextLine_800d15d8 { int x0[4]; void Hide(); };
 struct TextLine_800c6568 { int x0[6]; void Hide(); };
 struct Display {
-    Part_800bf8cc score;
+    Score score;
     Part_800c97a4 xca0;
     Part_800d1a58 xcbc;
     TextList list;

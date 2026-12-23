@@ -36,7 +36,7 @@ extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
-extern "C" int fn_80206120(void *, int);    /* random number up to n */
+extern "C" int Rng_int(void *, int);    /* random number up to n */
 typedef struct { float x, y, z, w; } V4;
 extern "C" double cos(double);    /* cos */
 extern "C" double sin(double);    /* sin */
@@ -52,7 +52,7 @@ extern "C" void fn_80031d20(Wander *o) {
     V4 *v = &off;
     o->lastState = o->state;
     o->state = 4;
-    float t = 3.0f + (float)fn_80206120(&sda13_m6630, 3);
+    float t = 3.0f + (float)Rng_int(&sda13_m6630, 3);
     add = sda2_m7c70;
     v->x = add;
     v->y = add;

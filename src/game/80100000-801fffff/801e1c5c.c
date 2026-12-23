@@ -67,7 +67,7 @@ extern void fn_800a1d80(void *, int);
 extern u8 FUN_801ca6f4(P *, float, float, C *, float *);
 extern void fn_80127174(void *);
 extern void fn_8008c880(void *, void *, void *);
-extern float fn_80206100(int *);
+extern float Rng_float(int *);
 static inline s8 chk(A *a, int m) {
     a->t.xcc = m;
     return (a->t.xc8 & m) ? a->t.count : 0;
@@ -187,7 +187,7 @@ void fn_801e1c5c(O *o) {
             float a, r;
             fn_801e2230(o, 1);
             a = sda2_m4acc * (float)o->leader->retaliate_level;
-            r = fn_80206100(&sda_m6630);
+            r = Rng_float(&sda_m6630);
             r *= a;
             o->x48 = sda2_m4b1c * a + sda2_m4b1c * r;
         }

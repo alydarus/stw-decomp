@@ -36,8 +36,8 @@ extern f32 D_80360434[];
 extern f32 sda_m7528;
 extern int sda_m6630;
 int Rng_range(int *, int, int);
-void dec_first(char *, Handle *);
-void inc_first(char *, Handle *);
+void fn_8019a768(char *, Handle *);
+void fn_8019a710(char *, Handle *);
 void FUN_802096ac(Field *, u32, f32);
 void FUN_80209434(Field *, u32, f32);
 int fn_80209b74(Field *s, f32 dt);
@@ -71,7 +71,7 @@ int fn_80209b74(Field *s, f32 dt)
                 v = &e->buf->pos[e->idx];
                 if (v->w.u != 0xffffffff) {
                     v->w.u = 0xffffffff;
-                    dec_first(s->sys + 0xc, e);
+                    fn_8019a768(s->sys + 0xc, e);
                 }
             }
             return 0;
@@ -90,7 +90,7 @@ int fn_80209b74(Field *s, f32 dt)
                 packed.u = r;
                 packed.u |= packed.u << 16;
                 word_of(e)->f = packed.f;
-                inc_first(s->sys + 0xc, e);
+                fn_8019a710(s->sys + 0xc, e);
                 g->tone = 0x40 + (u8)rndi(64.0f * (1.0f - (f32)r / 300.0f));
             }
         } else {
@@ -110,7 +110,7 @@ int fn_80209b74(Field *s, f32 dt)
                 packed.u = r;
                 packed.u |= packed.u << 16;
                 word_of(e)->f = packed.f;
-                inc_first(s->sys + 0xc, e);
+                fn_8019a710(s->sys + 0xc, e);
                 g->tone = 0x40 + (u8)rndi(64.0f * (1.0f - (f32)r / 300.0f));
             }
         } else {

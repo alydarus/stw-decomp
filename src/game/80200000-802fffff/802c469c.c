@@ -1,15 +1,15 @@
 /* 802c469c EXACT GC/2.7 -proc gekko -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH2 func fn_802c469c */
 #include "match/ctx.h"
 typedef struct N { struct N *n0; struct N *n4; } N;
-void *fn_alloc_802c3aec(unsigned);
-void fn_init(N *, unsigned);
+void *__sys_alloc(unsigned);
+void Block_construct(N *, unsigned);
 N *fn_802c469c(N **head, unsigned size) {
     N *n;
     size = (size + 0x1f) & ~7;
     if (size < 0x10000) size = 0x10000;
-    n = fn_alloc_802c3aec(size);
+    n = __sys_alloc(size);
     if (n == 0) return 0;
-    fn_init(n, size);
+    Block_construct(n, size);
     if (*head != 0) {
         n->n0 = (*head)->n0;
         n->n0->n4 = n;

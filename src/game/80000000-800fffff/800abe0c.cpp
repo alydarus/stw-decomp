@@ -27,7 +27,7 @@ struct Timer {
     u32 Bones() const { return anim->bones; }
     u32 Frame() const { return blending && !held ? loopFrame : frame; }
 };
-extern "C" int fn_8000e8a0(const int &, const int &);
+extern "C" int EntLoad_TYPE_85_helper1(const int &, const int &);
 extern "C" void fn_80088d7c();
 extern "C" void ARQPostRequest(Task *, Stream *, int, int, char *, char *, int, void (*)());
 extern "C" void fn_800ab958();
@@ -55,7 +55,7 @@ extern "C" void fn_800abe0c(Stream *s, Timer *t) {
                 if (s->first[cur] == s->first[next]) s->first[cur]--;
                 s->first[next]--;
             }
-            int n = fn_8000e8a0(s->count + 1, s->source->total - s->first[next]);
+            int n = EntLoad_TYPE_85_helper1(s->count + 1, s->source->total - s->first[next]);
             Read(s, s->buffer[next], s->source->data + s->first[next] * s->stride, s->stride * n);
             s->frames = s->buffer[cur] - s->first[cur] * bones * 16;
             return;

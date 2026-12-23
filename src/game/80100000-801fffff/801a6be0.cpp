@@ -30,9 +30,9 @@ struct O {
 struct CD { char p0[0xc]; float c; char p10[0x1c - 0x10]; char t[4]; };
 extern "C" CD D_803849c8;
 extern "C" char D_8038b774[];
-extern "C" void fn_800a94d8(void *, int, int);
+extern "C" void Set__8ItemListFii(void *, int, int);
 extern "C" void fn_80199c64(float *, V3 *, void *);
-extern "C" void fn(u32 *, Box *);
+extern "C" void fn_801a7824(u32 *, Box *);
 static inline u16 palloc(Pool *pl) {
     int found = 0xffff;
     if (pl->x8 != 0xffff) {
@@ -111,7 +111,7 @@ extern "C" void fn_801a6be0(O *o, const float *p4, u8 a5, u16 a6, u16 a7, u32 a8
             o->x94[n] = &o->xd4->x18[(u16)(f * 16 + j)];
             n++;
         }
-        fn_800a94d8(D_8038b774, (int)(o->xd4->x10[o->x50[m]].x4), (int)(qx));
+        Set__8ItemListFii(D_8038b774, (int)(o->xd4->x10[o->x50[m]].x4), (int)(qx));
     }
     {
         V4 c;
@@ -126,7 +126,7 @@ extern "C" void fn_801a6be0(O *o, const float *p4, u8 a5, u16 a6, u16 a7, u32 a8
         b.hi.x = -10000000.0f;
         b.hi.y = -10000000.0f;
         b.hi.z = -10000000.0f;
-        fn(&o->xd8, &b);
+        fn_801a7824(&o->xd8, &b);
         b.lo.x = b.lo.x + p4[0];
         b.lo.y += p4[1];
         b.lo.z += p4[2];

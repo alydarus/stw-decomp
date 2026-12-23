@@ -45,9 +45,9 @@ extern char sda_m6630;
 extern char *sda_m7538;
 extern char *sda_m69c0;
 extern void fn_801c1e24(E **);
-extern "C" int fn_80206140(char *, int, int);
+extern "C" int Rng_range(char *, int, int);
 extern "C" char *fn_80071b28(char *, V4 *, V4 *, float *);
-extern u8 fn_80085eb8(char *, V4 *, V4 *, HT *, int, float);
+extern "C" u8 fn_80085eb8(char *, V4 *, V4 *, HT *, int, float);
 extern "C" void fn_8021fbc4(char *, void *, void *, C4 *);
 extern "C" int fn_801c1b38(Sl *);
 extern "C" s16 fn_801c1acc(Sl *, s16);
@@ -320,7 +320,7 @@ extern "C" int fn_801c0bc8(O *o, u8 flag, float dt) {
                         np->y = cy;
                         np->z = cz;
                         np->w = *(f32 *)&pw;
-                        nh->mt(fn_80206140(&sda_m6630, 0, 0xff));
+                        nh->mt(Rng_range(&sda_m6630, 0, 0xff));
                         {
                             C4 *c = c1p(nh);
                             c->r = col.r;
@@ -340,7 +340,7 @@ extern "C" int fn_801c0bc8(O *o, u8 flag, float dt) {
                 }
                 if (--o->burstLeft <= 0) {
                     if (--o->repeatsLeft < 0) o->emissionStopped = 1;
-                    else o->delay = fn_80206140(&sda_m6630, o->minDelay, o->maxDelay);
+                    else o->delay = Rng_range(&sda_m6630, o->minDelay, o->maxDelay);
                 }
             }
         }

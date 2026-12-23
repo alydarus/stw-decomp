@@ -40,7 +40,7 @@ static const char *earlierText[18] = {
 extern "C" char D_8033d618[];
 extern "C" char D_8038b774[];
 extern "C" void fn_80078a88(void);
-extern "C" void fn_80074914(void);
+extern "C" void __dt__13Page_80074914Fv(void);
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
@@ -54,8 +54,8 @@ extern "C" void fn_800a92fc(void *, E *);
 struct AE {
     E *p;
     void set(u32 c) {
-        if (p) { __destroy_new_array(p, (void *)fn_80074914); p = 0; }
-        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_80078a88, (void *)fn_80074914, 8, c);
+        if (p) { __destroy_new_array(p, (void *)__dt__13Page_80074914Fv); p = 0; }
+        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_80078a88, (void *)__dt__13Page_80074914Fv, 8, c);
     }
 };
 struct AB {

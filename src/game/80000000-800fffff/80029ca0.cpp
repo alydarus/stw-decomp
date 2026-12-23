@@ -12,7 +12,7 @@ struct Character { char p0[6]; unsigned short uid; char p8[0x254 - 8]; int activ
 struct Sk { int x0; int n; char p[0x624 - 8]; unsigned char map[0x23]; };
 extern M44 gIdent;
 extern int gBone[];
-extern void fb(void *, int, M44 *, M44 *);
+extern "C" void WeaponVolume_world_points(void *, int, M44 *, M44 *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -29,13 +29,13 @@ static inline M44 *bone(Owner *o, int id) {
     if (b >= sk->n) b = sk->map[0];
     return (M44 *)(o->bone_matrices + b * 0x40);
 }
-struct A : Activity {
+struct A_80029ca0 : Activity {
     char p10[0x10]; Owner *x20; unsigned int x24; float x28; int x2c; signed char x30;
     void set(V4 *);
     void f();
     bool valid() { if (x20 == 0) return false; if (x24 != ((Character *)x20)->uid) { x20 = 0; return false; } return true; }
 };
-void A::f() {
+void A_80029ca0::f() {
     if (!valid() || ((Character *)x20)->activity_id != 0xb7) {
         bf().b2 = 1;
         bf().b1 = 1;
@@ -62,7 +62,7 @@ void A::f() {
         {
             Owner *t = x20;
             int k = x30;
-            fb(((Character *)t)->weapon_points, k, &v, bone(t, gBone[k]));
+            WeaponVolume_world_points(((Character *)t)->weapon_points, k, &v, bone(t, gBone[k]));
         }
         {
             Owner *o = owner;

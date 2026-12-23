@@ -13,9 +13,9 @@ extern G g_G;
 extern unsigned g_arr[];
 extern Zz *g_Z;
 extern float g_f;
-void fn_802562fc(S *, int);
-u8 fn_80056a70(int, int);
-u8 fn_801edb18(int);
+extern "C" void fn_802562fc(S *, int);
+extern "C" u8 fn_80056a70(int, int);
+extern "C" u8 fn_801edb18(int);
 int fn_80251ab4(S *s) {
     fn_802562fc(s, g_G.h75e);
     fn_802562fc(s, g_G.h760);

@@ -59,7 +59,8 @@ struct V4 { f32 x, y, z, w; };
 struct Body_8003b7d4 { f32 x, y, z, w; int x10; u8 x14; Body_8003b7d4(); void SetPos(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
 struct Skeleton { Body_8003b7d4 *bodies; int count; int refs; char pc[0x624 - 0xc]; u8 map[0x23]; };
 struct Rec { f32 x, y, z; u32 parent; };
-void *operator new(size_t, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern "C" void fn_8003c8bc(PackedFile *, Rec *);
 extern char D_80314788[];
 static const char *const pre_[] = {

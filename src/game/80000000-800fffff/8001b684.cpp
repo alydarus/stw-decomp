@@ -12,14 +12,14 @@ struct Rig { char p0[0xc]; AE *anims[0x184]; };
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
 extern float gS;
-extern float fdt(float *);
-extern void fturn(Owner *, float, float);
-struct A : Activity {
+extern "C" float fabsf_ptr(float *);
+extern "C" void fn_80043b9c(Owner *, float, float);
+struct A_8001b684 : Activity {
     char p10[0x44 - 0x10]; unsigned char x44;
     void f(float dt);
 };
-void A::f(float dt) {
-    if (fdt(&dt) > 0.7853982f) {
+void A_8001b684::f(float dt) {
+    if (fabsf_ptr(&dt) > 0.7853982f) {
         Owner *o;
         int st;
         if (dt > 2.0734513f) st = 6;
@@ -62,7 +62,7 @@ void A::f(float dt) {
         } else {
             s = owner->stats->target_angular_velocity * gG.b;
         }
-        if (s > -1.0f) fturn(owner, dt, s);
+        if (s > -1.0f) fn_80043b9c(owner, dt, s);
     }
 }
 

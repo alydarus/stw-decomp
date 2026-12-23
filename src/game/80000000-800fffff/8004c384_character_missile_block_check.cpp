@@ -47,11 +47,11 @@ extern void *sda_m62a8;
 void fn_80021120(Activity *a, f32 *at, int mode);
 void fn_801edaac(PowerState *p, int rage);
 void fn_802585cc(void *fx, int id);
-void fn_800a0954(Health *h, int a);
+void Health_break_shield(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
 void fn_80051cc4(Ch *c, Ch *by);
-void Health_count_hit(Health *h, Ch *by);
-void fn_80040824(Ch *c, Ch *by, int how);
+void CountHit__7TacticsFP9Character(Health *h, Ch *by);
+void Character_notify_ai_of_hit(Ch *c, Ch *by, int how);
 void fn_8004090c(Ch *c, Ch *by, int how);
 }
 
@@ -75,7 +75,7 @@ static inline void hit_shield(Ch *c, u8 breakable, int dmg)
     if (breakable) {
         c->health.shield -= dmg;
         if (c->health.shield <= 0) {
-            fn_800a0954(&c->health, 0);
+            Health_break_shield(&c->health, 0);
             fn_8015e46c(c->health.owner, 0x20, -1);
         }
     }
@@ -104,8 +104,8 @@ extern "C" bool character_missile_block_check(Ch *c, f32 *at, Ch *shooter, bool 
             if (shooter) fn_80051cc4(c, shooter);
         }
         if (hostile && shooter) {
-            Health_count_hit(&c->health, shooter);
-            fn_80040824(c, shooter, 3);
+            CountHit__7TacticsFP9Character(&c->health, shooter);
+            Character_notify_ai_of_hit(c, shooter, 3);
             fn_8004090c(c, shooter, 3);
         }
         return true;

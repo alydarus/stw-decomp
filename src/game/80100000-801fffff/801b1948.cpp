@@ -44,7 +44,7 @@ struct Emitter {
 extern EffectTable *sda13_m6a54;
 extern int sda13_m7538;
 extern "C" {
-int fn_80194268(EffectTable *, int);
+int neg_minus_one(EffectTable *, int);
 void fn_80194014(EffectTable *, int *, int);
 u8 fn_80264810(Voice *);
 void fn_8018109c(Sound *);
@@ -99,7 +99,7 @@ extern "C" void fn_801b1948(Emitter *emitter, int w)
             if (shot->state != 0) {
                 if (shot->state != 1 && shot->state != 2)
                     Drop(shot);
-                if (shot->effect != -1 && (u8)fn_80194268(sda13_m6a54, shot->effect))
+                if (shot->effect != -1 && (u8)neg_minus_one(sda13_m6a54, shot->effect))
                     fn_80194014(sda13_m6a54, &shot->effect, 1);
                 fn_8006e624(cell, shot);
             }

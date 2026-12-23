@@ -8,7 +8,7 @@ typedef struct { char p[0x188]; T *skeleton; M44 *bone_matrices; } Q;
 typedef struct { char p[0x14]; float x14; } R;
 typedef struct { char p[4]; Q *x4; char p8[0x10 - 8]; float x10; char p14[0x20 - 0x14]; R *x20; } O;
 extern M44 D_803a89d0;
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 static inline M44 *getm(Q *q, int c) {
     T *t = q->skeleton;
     u8 idx;
@@ -22,8 +22,8 @@ u8 fn_80150f00(O *o) {
     float d;
     if (o->x20 == 0) return 0;
     d = o->x20->x14 - o->x10;
-    if (fn_80012ad0(&d) < 4.0f) return 1;
+    if (fabsf_ptr(&d) < 4.0f) return 1;
     d = dy(o->x4, o->x20);
-    if (fn_80012ad0(&d) < 8.0f) return 1;
+    if (fabsf_ptr(&d) < 8.0f) return 1;
     return 0;
 }

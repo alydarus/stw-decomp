@@ -54,8 +54,8 @@ void fn_80071118(void *, V4 *, V4 *);
 void fn_80243634(Part *);
 int fn_802435e4(Part *);
 int fn_80243598(Part *);
-f32 fn_80206100(int *);
-int fn_80206140(int *, int, int);
+f32 Rng_float(int *);
+int Rng_range(int *, int, int);
 double cos(double);
 double sin(double);
 }
@@ -169,7 +169,7 @@ u8 O::update(f32 dt, u8 spawn)
                 s = spr[next];
                 if (*(u32 *)&s->b->pos[s->idx].w == 0xffffffffu) count++;
                 *(u32 *)&col = sda2_m3648;
-                lf = (int)((f32)life * (0.25f * fn_80206100(&sda_m6630) + 0.75f)) + 1;
+                lf = (int)((f32)life * (0.25f * Rng_float(&sda_m6630) + 0.75f)) + 1;
                 q = Parts() + next;
                 inv = 1.0f / (f32)lf;
                 da = -(f32)col.a * inv;
@@ -196,7 +196,7 @@ u8 O::update(f32 dt, u8 spawn)
                     x = rx * k;
                     y = y0 * k;
                 }
-                ang = 0.18849556f * fn_80206100(&sda_m6630) + -0.09424778f;
+                ang = 0.18849556f * Rng_float(&sda_m6630) + -0.09424778f;
                 {
                     f32 c = (f32)cos(ang);
                     f32 s = (f32)sin(ang);
@@ -230,7 +230,7 @@ u8 O::update(f32 dt, u8 spawn)
                 pv->y = by;
                 pv->z = bz;
                 s->b->pos[s->idx].w = u.f;
-                { int rb = fn_80206140(&sda_m6630, 0, 0xff); c = (u8 *)s->b; c += s->idx; c[0x180] = rb; }
+                { int rb = Rng_range(&sda_m6630, 0, 0xff); c = (u8 *)s->b; c += s->idx; c[0x180] = rb; }
                 if (++next >= 0x80) next = 0;
             }
         }

@@ -32,7 +32,7 @@ typedef struct O {
 } O;
 extern float sda2_m4a98, sda2_m4a74;
 void fn_8013d894(O *, int);
-u8 fn_8003aee0(P *, S *, float);
+u8 attacker_in_front_of(P *, S *, float);
 
 static inline int has(Ring *q, int f) { f = q->pump_mask & f; return f; }
 static inline int Cur(Ring *q) { return has(q, q->e[q->ring_cursor].type); }
@@ -91,7 +91,7 @@ void fn_801e3e8c(O *o) {
         case 8:
             if (e->t.i <= 2 && o->state <= 2) {
                 P *p = o->target;
-                if (p && p->attack_state == 1 && p && fn_8003aee0(p, o->leader, sda2_m4a98) && !(o->leader->state30c >> 4 & 1))
+                if (p && p->attack_state == 1 && p && attacker_in_front_of(p, o->leader, sda2_m4a98) && !(o->leader->state30c >> 4 & 1))
                     fn_8013d894(o, 3);
             }
             break;

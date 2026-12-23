@@ -13,9 +13,9 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 typedef unsigned char u8;
-struct F {
-    F();
-    ~F();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *x8;
     int xc;
@@ -42,16 +42,16 @@ extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
 extern "C" C *fn_80075154(char *);
-extern "C" void fn_8000bbc8(F *);
+extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void fn_80205df0(void *, const char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
-struct E_8006cb18 { char p[0x110]; E_8006cb18(); ~E_8006cb18(); void load(F *f); };
+struct World { char p[0x110]; World(); ~World(); void load(PackedFile *f); };
 struct Environment {
-    E_8006cb18 arr[40][40];
+    World arr[40][40];
     Environment();
-    void all(F &f) { int j, i; for (i = 0; i < 40; i++) for (j = 0; j < 40; j++) arr[i][j].load(&f); }
+    void all(PackedFile &f) { int j, i; for (i = 0; i < 40; i++) for (j = 0; j < 40; j++) arr[i][j].load(&f); }
 };
 extern "C" void fn_8006c0a8(Environment *);    /* loads the collision planes, finds the highest cell */
 Environment::Environment() {
@@ -66,12 +66,12 @@ Environment::Environment() {
     strcpy(full, path);
     strcat(full, ext);
     {
-    F f;
+    PackedFile f;
     fn_80007d68(&tmp, full);
     f.Open(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);
     all(f);
-    fn_8000bbc8(&f);
+    Close__10PackedFileFv(&f);
     }
     fn_80205df0(D_803d843c, "after loading terrain patches");
     fn_8006c0a8(this);

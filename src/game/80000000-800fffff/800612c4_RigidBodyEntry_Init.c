@@ -26,10 +26,10 @@ typedef struct RigidBodyEntry { char *name; StaticModel *model; unsigned modelIn
 extern int strlen(const char *);
 extern char *strcpy(char *, const char *);
 extern char D_80316CA0[];
-extern void *gcmm20(int, char *, const char *, int, int);
+extern void *fn_80268b30(int, char *, const char *, int, int);
 void RigidBodyEntry_Init(RigidBodyEntry *entry, char *name, StaticModel *model, unsigned modelIndex, unsigned c) {
     int n = strlen(name) + 1;
-    entry->name = (char *)gcmm20(n, D_80316CA0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    entry->name = (char *)fn_80268b30(n, D_80316CA0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     strcpy(entry->name, name);
     entry->model = model;
     entry->modelIndex = modelIndex;

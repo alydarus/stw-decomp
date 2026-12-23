@@ -22,7 +22,7 @@ static inline void body(P *p, u8 f) {
     if (f && !r) fn_80056694(p->owner->progress, p->owner);
     else if (!f && r) fn_80056720(p->owner->progress);
 }
-void fn(P *p) {
+void fn_800a3464(P *p) {
     if (p->owner != 0 && p->owner->char_type == 0) {
         body(p, 0);
     }

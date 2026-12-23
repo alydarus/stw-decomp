@@ -10,13 +10,13 @@ extern char D_8031c1a4[];
 extern char D_8031c1b8[];
 extern void fn_8007b3ec(char *);
 extern void FUN_800abb38(char *, char *);
-extern void fn_80022bbc(O *, int);
+extern void __dt__8ActivityFv(O *, int);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 static inline void base(O *o) {
     if (o) {
         o->xc = D_8031c1b8;
         o->x4->state30c = 0;
-        fn_80022bbc(o, 0);
+        __dt__8ActivityFv(o, 0);
     }
 }
 static inline void stop(E *q, int z) {

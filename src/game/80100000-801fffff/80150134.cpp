@@ -57,11 +57,12 @@ struct S24c { char p[0x80]; void *x80; };
 struct Ow { char p[0x24c]; B8 f24c; B8 f24d; char p2[2]; };
 struct R { char p[6]; u16 x6; };
 extern "C" void fn_8001e6c4(void *);
-void *operator new(size_t, void *);
+extern "C" void *fn_8001e6fc(unsigned long, void *);
+inline void *operator new(unsigned long n, void *place) { return fn_8001e6fc(n, place); }
 struct NS { char p[0x28]; NS(void *, Owner *); };
 extern char D_8035b330[];
 extern "C" R *fn_8006a260(void *, const char *, int);
-extern "C" void fn_80066f40(void *, u16, G *);
+extern "C" void EntityManager_trigger(void *, u16, G *);
 struct OwnerC { char p[0xc4]; int xc4; };
 struct A1 : Activity { float v10[4]; Ow *x20; char p24[4]; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; A1(); };
 static inline void setx(s8 k) {
@@ -75,7 +76,7 @@ extern "C" void fn_80150134(A1 *a) {
     setx(a->x38);
     if (a->h.valid()) fn_8018109c(&a->h);
     {
-        int st = rnd(&gRnd, 2) + 0x3b;
+        int st = Rng_int(&gRnd, 2) + 0x3b;
         loopN(a->owner, st, 5);
     }
     {
@@ -111,7 +112,7 @@ extern "C" void fn_80150134(A1 *a) {
             r = fn_8006a260(D_8035b330, "_MM_HYDRA_FIXCAM-MED", 1);
             g->x354 = 1;
         }
-        fn_80066f40(D_8035b330, r->x6, g);
+        EntityManager_trigger(D_8035b330, r->x6, g);
     }
 }
 

@@ -12,7 +12,8 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
 extern "C" char D_80337530[];
-void *operator new(unsigned long, char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
+inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 
 struct V4 {
     f32 x, y, z, w;
@@ -26,13 +27,13 @@ struct NameMult { const char *name; int mult; };
 static NameMult sEffects[3] = { { "app_projectile", 8 }, { "app_torch", 8 }, { "app_smoke", 8 } };
 extern "C" int stricmp(const char *, const char *);
 struct E8 { u32 key; int val; E8(u32 k, int v) { key = k; val = v; } };
-struct Loc {
+struct ElementArray {
     int x0, x4;
-    Loc() { x4 = 0; x0 = 0; }
-    ~Loc();
+    ElementArray() { x4 = 0; x0 = 0; }
+    ~ElementArray();
     void add(const E8 &e);
 };
-struct Sub { void set(const Loc &l); char pad[0x1c - 0]; };
+struct Sub { void set(const ElementArray &l); char pad[0x1c - 0]; };
 struct Buf {
     V4 *data;
     int n;
@@ -49,7 +50,7 @@ struct Cell { char pad[0x434]; void Init(int i, Sub *s, T *t); };
 struct CellArr { Cell *p; void Alloc(int n); };
 struct PtrArr { Cell **p; void Alloc(int n); };
 struct V4Tmp { V4 Set(V4 *o, const V4 &v); };
-V4 Place(V4 *o, const V4 &v);
+extern "C" V4 FUN_800bc4e4(V4 *o, const V4 &v);
 
 struct Self {
     int x0;
@@ -79,7 +80,7 @@ void Self::Init(u16 count, const List *list)
         }
     }
     u16 c = count;
-    Loc loc;
+    ElementArray loc;
     int k;
     for (k = 0; k < 3; k++) {
         loc.add(E8(t[k].g, c * sEffects[k].mult));
@@ -214,16 +215,16 @@ void Self::Init(u16 count, const List *list)
             for (k = 0; k < rn; k++) {
                 switch (side) {
                 case 0:
-                    Place(&buf.data[off++], V4(negX, 0.0f, (f32)(-k) * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(negX, 0.0f, (f32)(-k) * sp));
                     break;
                 case 1:
-                    Place(&buf.data[off++], V4(posX, 0.0f, (f32)(-k) * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(posX, 0.0f, (f32)(-k) * sp));
                     break;
                 case 2:
-                    Place(&buf.data[off++], V4(negX, 0.0f, (f32)k * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(negX, 0.0f, (f32)k * sp));
                     break;
                 case 3:
-                    Place(&buf.data[off++], V4(posX, 0.0f, (f32)k * sp));
+                    FUN_800bc4e4(&buf.data[off++], V4(posX, 0.0f, (f32)k * sp));
                     break;
                 }
             }

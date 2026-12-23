@@ -19,7 +19,7 @@ extern void fn_8025866c(G *);
 extern void fn_802586cc(G *);
 extern void fn_80258434(G *);
 extern void fn_8006a9e4(char *, E *, V4 *, int, int, int, int);
-extern int fn_80206120(int *, int);
+extern int Rng_int(int *, int);
 static inline short maxhp(P *p) { return p->stats->max_health; }
 static inline E *pop(void) {
     G *g = sda_m62a8;
@@ -70,7 +70,7 @@ void fn_802600b4(T *t) {
         }
         if (p != 0) {
             if (t->x3c->hp < maxhp(t->x3c) >> 1) p += 0x14;
-            if (fn_80206120(&sda_m6630, 100) < p) {
+            if (Rng_int(&sda_m6630, 100) < p) {
                 V4 v;
                 v.x = e->pos.x; v.y = e->pos.y; v.z = e->pos.z; v.w = e->pos.w;
                 fn_8006a9e4(D_8035b330, e, &v, 1, 10, 0, 0);

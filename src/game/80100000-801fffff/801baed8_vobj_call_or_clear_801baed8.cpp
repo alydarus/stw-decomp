@@ -2,7 +2,7 @@
 //CPP
 #include "include/projectile_emitter.h"
 extern "C" void fn_801b67ec(ProjectileEmitter *);
-void fn_801baf30(ProjectileEmitter *p) {
+void fn_801baed8(ProjectileEmitter *p) {
     if (p->list != 0) {
         p->Update();
         fn_801b67ec(p);

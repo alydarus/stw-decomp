@@ -29,7 +29,7 @@ typedef struct {
 } Activity;
 
 void fn_8007b3ec(ActorAnimView *);
-void fn_800abb38(ActorAnimView *, ActorAnimView *);
+void FUN_800abb38(ActorAnimView *, ActorAnimView *);
 
 void fn_8025accc(Activity *activity)
 {
@@ -49,7 +49,7 @@ void fn_8025accc(Activity *activity)
         owner->anim.loop_end_frame = owner->anim.frame + 2;
         loop_end = 0.05f * owner->anim.loop_end_frame;
         owner->anim.loop_duration = loop_end - owner->anim.loop_start;
-        fn_800abb38(&owner->anim, &owner->anim);
+        FUN_800abb38(&owner->anim, &owner->anim);
 
         activity->f6 = 1;
         activity->f5 = 1;
@@ -57,6 +57,6 @@ void fn_8025accc(Activity *activity)
     } else {
         owner->anim.time = 0.0f;
         owner->anim.frame = 0;
-        fn_800abb38(&owner->anim, &owner->anim);
+        FUN_800abb38(&owner->anim, &owner->anim);
     }
 }

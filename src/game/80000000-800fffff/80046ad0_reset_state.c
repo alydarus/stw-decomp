@@ -9,12 +9,12 @@ typedef struct Character {
     char p239[0x5cc - 0x239];
     s32 x5cc;
 } Character;
-void fn_800666ac(Character *);
+void Entity_trigger_self(Character *);
 void fn_80046ad0(Character *c) {
     if (!c->a3) c->a3 = 1;
     if (c->x238 != 0) {
         c->x238 = 0;
-        fn_800666ac(c);
+        Entity_trigger_self(c);
     }
     c->x5cc = 0;
 }

@@ -15,19 +15,19 @@ struct Character {
 };
 
 extern char D_8035B330[];
-void fn_800666ac(char *);
+extern "C" void Entity_trigger_self(char *);
 extern "C" void Entity_set_enabled(char *, bool);
-VO *fn_8006a218(char *, int);
+extern "C" VO *EntityManager_get_entity_mapped(char *, int);
 
 void fn_80235ab0(char *entityData)
 {
     Action *action = reinterpret_cast<Action *>(entityData);
-    VO *entity = fn_8006a218(D_8035B330, action->entityId);
+    VO *entity = EntityManager_get_entity_mapped(D_8035B330, action->entityId);
     if (entity) {
         Character *character = reinterpret_cast<Character *>(entity->s42());
         if (character) {
             Entity_set_enabled(entityData, character->battle_mode != 8);
-            fn_800666ac(entityData);
+            Entity_trigger_self(entityData);
         }
     }
 }

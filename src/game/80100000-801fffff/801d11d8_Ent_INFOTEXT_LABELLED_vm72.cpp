@@ -29,7 +29,7 @@ struct Ent_INFOTEXT_LABELLED : Class_v80316cf0 {
 };
 extern "C" {
 void Entity_set_enabled(Ent_INFOTEXT_LABELLED *infotext, int enabled);
-void fn_800666ac(Ent_INFOTEXT_LABELLED *infotext);
+void Entity_trigger_self(Ent_INFOTEXT_LABELLED *infotext);
 void Ent_INFOTEXT_LABELLED_vm72(Ent_INFOTEXT_LABELLED *infotext);
 }
 
@@ -39,7 +39,7 @@ void Ent_INFOTEXT_LABELLED_vm72(Ent_INFOTEXT_LABELLED *infotext) {
     if (infotext->frame >= infotext->frames) {
         Entity_set_enabled(infotext, 0);
         infotext->vf094();
-        fn_800666ac(infotext);
+        Entity_trigger_self(infotext);
     } else if (infotext->start_sound != 0) {
         Sound *sound = infotext->sound;
         if (sound != 0) {

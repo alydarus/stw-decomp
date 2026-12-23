@@ -75,7 +75,7 @@ struct Part1c4 { char p0[0x34]; Part1c4(); };       /* 0x800c3190 */
 struct Part1f8 { char p0[0xab8]; Part1f8(); };      /* 0x800c65b4 */
 struct Partcbc { char p0[0x18]; Partcbc(); };       /* 0x800d1624 */
 struct Partcd4 { char p0[0xdf4]; Partcd4(); };      /* 0x800caca8 */
-struct Part1ac8 { char p0[0x158]; Part1ac8(); };    /* 0x800cd2f8 */
+struct Messages { char p0[0x158]; Messages(); };    /* 0x800cd2f8 */
 struct Part1c20 { char p0[0x14]; Part1c20(); };     /* 0x800d0e98 */
 struct Part1c34 { char p0[0x10]; Part1c34(); };     /* 0x800d1324 */
 struct Part1c44 { char p0[0x10]; Part1c44(); };     /* 0x800c6084 */
@@ -92,7 +92,7 @@ struct UserInterface : Hud {
     int xcb8;
     Partcbc xcbc;
     Partcd4 xcd4;
-    Part1ac8 x1ac8;
+    Messages x1ac8;
     Part1c20 x1c20;
     Part1c34 x1c34;
     Part1c44 x1c44;

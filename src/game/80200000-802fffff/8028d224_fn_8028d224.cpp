@@ -91,14 +91,14 @@ extern Controls D_80365d8c;
 extern PadState D_80385970[4], D_80385940[4];
 extern GameState D_8038d3c8;
 extern u8 sda13_m7e10;
-void fn_8028f28c(CurrentCutscene *c, Cutscene *t);
+void Restart__12RestartPointFP6Entity(CurrentCutscene *c, Cutscene *t);
 void fn_8028d47c(Cutscene *t);
 void fn_8015a890(void);
-void fn_800668a0(Cutscene *t);
+void Entity_remove_from_update_list(Cutscene *t);
 Entity *fn_80066610(Cutscene *t); /* returns what 8006a218 finds; used here at 8028d400 and 8028d420 */
 void fn_800dc268(GameState *g, Entity *e, u8 reset);
 void fn_8015a880(Effect *e);
-void fn_800666ac(Cutscene *t);
+void Entity_trigger_self(Cutscene *t);
 }
 
 static inline u8 pressed_b7(Input *in)
@@ -120,7 +120,7 @@ extern "C" void fn_8028d224(Cutscene *t)
     if (t->start_waiting) {
         if (t->kind == CUTSCENE_KIND_1 || (D_80358f58.player->activity_flags.b1 && !D_804575a0.cutscene) || D_804575a0.is_kind_0()) {
             if (D_804575a0.cutscene)
-                fn_8028f28c(&D_804575a0, t);
+                Restart__12RestartPointFP6Entity(&D_804575a0, t);
             fn_8028d47c(t);
             t->start_waiting = 0;
         }
@@ -137,7 +137,7 @@ extern "C" void fn_8028d224(Cutscene *t)
             if (t->end_effect)
                 t->end_effect->v3(Vec4(0.0f, 0.0f, 0.0f), 0);
             t->effect_waiting = 0;
-            fn_800668a0(t);
+            Entity_remove_from_update_list(t);
         }
     }
     if (t->can_skip && D_80360434[0] > t->skip_time && pressed_b7(D_80365d8c.input)) {
@@ -150,7 +150,7 @@ extern "C" void fn_8028d224(Cutscene *t)
                 fn_8015a880(t->start_effect);
             sda13_m7e10 = 1;
         } else {
-            fn_800666ac(t);
+            Entity_trigger_self(t);
         }
     }
 }

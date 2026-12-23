@@ -7,10 +7,10 @@ typedef struct PageRef { char p0[8]; } PageRef;
 typedef struct Pool { char p0[0x10]; PageRef *page; } Pool;
 typedef struct Effect { char p0[0x30]; u16 block[8]; char p40[0x1a40 - 0x40]; Pool *pool; } Effect;
 extern char D_8038b774[];
-void fn_800a94a8(char *, PageRef *);
+void Handle__8ItemListFPC7Message(char *, PageRef *);
 void fn_801a3af0(Effect *e) {
     u32 i;
     for (i = 0; i < 8; i++) {
-        fn_800a94a8(D_8038b774, &e->pool->page[e->block[i]]);
+        Handle__8ItemListFPC7Message(D_8038b774, &e->pool->page[e->block[i]]);
     }
 }

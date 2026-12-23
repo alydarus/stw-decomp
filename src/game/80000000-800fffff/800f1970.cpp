@@ -10,34 +10,34 @@ struct E8 { char p[8]; E8(); ~E8(); };
 struct V { char p[8]; u16 x8; char xa; char pb; E8 *xc; };
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void fn_80078a88(void);
-extern "C" void fn_80074914(void);
+extern "C" void __dt__13Page_80074914Fv(void);
 void *operator new[](unsigned long);
-static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(operator new[](c * 8 + 16), (void *)fn_80078a88, (void *)fn_80074914, 8, c); }
-struct It_800f626c {
+static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(operator new[](c * 8 + 16), (void *)fn_80078a88, (void *)__dt__13Page_80074914Fv, 8, c); }
+struct SpriteBatchIterator {
     char p[0x14];
-    It_800f626c(const It_800f626c &o);
+    SpriteBatchIterator(const SpriteBatchIterator &o);
     V *operator->();
-    It_800f626c &operator++();
-    bool operator!=(const It_800f626c &o);
+    SpriteBatchIterator &operator++();
+    bool operator!=(const SpriteBatchIterator &o);
 };
-struct Map { It_800f626c begin(); It_800f626c end(); };
+struct Map { SpriteBatchIterator begin(); SpriteBatchIterator end(); };
 struct H { char p[0x318]; Map m; };
 extern "C" char D_8038b774[];
-extern "C" void fn(void *, E8 *, int);
+extern "C" void fn_800a93c0(void *, E8 *, int);
 extern "C" T16 *fn_800ffa88(E8 *);
-extern "C" void fn_800ffa7c(T16 *);
+extern "C" void Hide__6VertexFv(T16 *);
 struct X {
     char p[8];
     H *x8;
     int Init();
 };
 int X::Init() {
-    for (It_800f626c it = x8->m.begin(); it != x8->m.end(); ++it) {
+    for (SpriteBatchIterator it = x8->m.begin(); it != x8->m.end(); ++it) {
         u32 n;
         it->xc = newarr(n = (u32)(it->x8 + 15) >> 4);
         for (u32 i = 0; i < n; i++) {
-            fn(D_8038b774, &it->xc[i], it->xa);
-            for (u32 j = 0; j < 16; j++) fn_800ffa7c(fn_800ffa88(&it->xc[i]) + j);
+            fn_800a93c0(D_8038b774, &it->xc[i], it->xa);
+            for (u32 j = 0; j < 16; j++) Hide__6VertexFv(fn_800ffa88(&it->xc[i]) + j);
         }
     }
     return 1;

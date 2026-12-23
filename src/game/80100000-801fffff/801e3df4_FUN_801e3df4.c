@@ -20,7 +20,7 @@ typedef struct Module {
 } Module;
 extern char D_8035B330[];
 void fn_8006ae48(char *, Leader *, f32 *, s32, s32, f32);
-void fn_8013c8f0(Module *);
+void upd__1OFv(Module *);
 void fn_801e3e8c(Module *);
 
 void fn_801e3df4(Module *m) {
@@ -40,7 +40,7 @@ void fn_801e3df4(Module *m) {
     }
     leader = m->leader;
     fn_8006ae48(D_8035B330, leader, leader->pos, 1, 9, 1.5f);
-    fn_8013c8f0(m);
+    upd__1OFv(m);
     if (m->order == NULL) {
         m->pickup = NULL;
     }

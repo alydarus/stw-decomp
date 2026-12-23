@@ -30,9 +30,9 @@ struct G { float x0; float x4; char p[8]; };
 extern "C" {
 extern G D_80360434;
 extern char D_8035b330[];
-void fn_80066f40(char *, void *, Stopwatch *);
-void fn_800666ac(Stopwatch *);
-void fn_800668a0(Stopwatch *);
+void EntityManager_trigger(char *, void *, Stopwatch *);
+void Entity_trigger_self(Stopwatch *);
+void Entity_remove_from_update_list(Stopwatch *);
 void Entity_set_enabled(Stopwatch *, int);
 }
 extern "C" void fn_801f59a4(Stopwatch *o) {
@@ -41,7 +41,7 @@ extern "C" void fn_801f59a4(Stopwatch *o) {
     if (o->countingDown) {
         o->time = previous - D_80360434.x4;
         for (i = 0; i < o->count; i++) {
-            if (previous > o->times[i] && o->time <= o->times[i]) fn_80066f40(D_8035b330, o->targets[i], o);
+            if (previous > o->times[i] && o->time <= o->times[i]) EntityManager_trigger(D_8035b330, o->targets[i], o);
         }
         for (i = 0; i < 6; i++) {
             if (previous >= (float)(i + 1) && o->time < (float)(i + 1) && o->countdown[i]) {
@@ -53,14 +53,14 @@ extern "C" void fn_801f59a4(Stopwatch *o) {
             }
         }
         if (o->time <= 0.0f) {
-            fn_800666ac(o);
-            fn_800668a0(o);
+            Entity_trigger_self(o);
+            Entity_remove_from_update_list(o);
             Entity_set_enabled(o, 0);
         }
     } else {
         o->time = previous + D_80360434.x4;
         for (i = 0; i < o->count; i++) {
-            if (previous < o->times[i] && o->time >= o->times[i]) fn_80066f40(D_8035b330, o->targets[i], o);
+            if (previous < o->times[i] && o->time >= o->times[i]) EntityManager_trigger(D_8035b330, o->targets[i], o);
         }
     }
 }

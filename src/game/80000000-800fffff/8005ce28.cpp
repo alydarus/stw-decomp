@@ -10,8 +10,8 @@ struct F8 { u8 fa : 1, fb : 1, fc : 1, fd : 1, fe : 1, ff : 1, fg : 1, fh : 1; }
 struct S { u8 b0; F8 f1; char p2[0xc - 2]; float rage_time; };
 struct E { char p[0xbc]; S *progress; char pc0[0x233 - 0xc0]; F8 flags233; char p234[4]; u8 b238; char p239[0xea0 - 0x239]; };
 struct A { char p[8]; E *characters; char pc[4]; unsigned count; };
-extern "C" void fn_800430e8(E *);
-extern "C" void fn_800666ac(E *);
+extern "C" void f__10T_800430e8Fv(E *);
+extern "C" void Entity_trigger_self(E *);
 static inline bool slowmo(S *s) { if (s->f1.fb || s->rage_time > 0.0f) return true; return false; }
 extern "C" void fn_8005ce28(A *a) {
     unsigned i = 0;
@@ -20,16 +20,16 @@ extern "C" void fn_8005ce28(A *a) {
         D_80360434.step = D_80360434.real;
         i = 1;
     }
-    fn_800430e8(a->characters);
+    f__10T_800430e8Fv(a->characters);
     { u8 t = i; i = 1; if (t) { D_80360434.step = D_80360434.real * D_80360434.scale; i = 1; } }
     for (; i < a->count; i++) {
         E *e = &a->characters[i];
         if (!e->flags233.fa && !e->flags233.fd) {
-            fn_800430e8(e);
+            f__10T_800430e8Fv(e);
             e = &a->characters[i];
             if (e->b238 != 0) {
                 e->b238 = 0;
-                fn_800666ac(&a->characters[i]);
+                Entity_trigger_self(&a->characters[i]);
             }
         }
     }

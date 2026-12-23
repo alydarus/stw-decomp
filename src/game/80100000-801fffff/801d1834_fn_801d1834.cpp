@@ -50,12 +50,12 @@ extern Cue *sda_m6888;
 extern char *sda_m7504;
 extern f32 sda_m7528;
 extern Player *sda_m7708;
-extern "C" void fn_800cd48c(char *mixer, const char *track, int a, f32 t, int volume);
-extern "C" void FUN_800cdef4(char *mixer, const char *track, int a);
+extern "C" void Show__8MessagesFPCciUif(char *mixer, const char *track, int a, f32 t, int volume);
+extern "C" void Remove__8MessagesFPCci(char *mixer, const char *track, int a);
 extern "C" void fn_800c6d2c(char *list, Class_v80316cf0 *e);
 extern "C" void fn_800c6fdc(char *list, Class_v80316cf0 *e);
 extern "C" void Entity_set_enabled(Cue *c, int a);
-extern "C" void fn_800666ac(Cue *c);
+extern "C" void Entity_trigger_self(Cue *c);
 extern "C" u8 fn_80066434(Class_v80316cf0 *e);
 
 static inline f32 dist2(const V *a, const V *b)
@@ -71,14 +71,14 @@ extern "C" void fn_801d1834(Cue *c)
     Ch *who;
     if (sda_m6888 == 0) {
         sda_m6888 = c;
-        fn_800cd48c(sda_m7504 + 0x1ac8, c->track, 1, (f32)c->frames * sda_m7528, c->volume);
+        Show__8MessagesFPCciUif(sda_m7504 + 0x1ac8, c->track, 1, (f32)c->frames * sda_m7528, c->volume);
         if (c->duck && c->source) fn_800c6d2c(sda_m7504 + 0x1f8, c->source);
     }
     if (sda_m6888 != c) return;
     c->frame++;
     if (c->frame >= c->frames) {
         Entity_set_enabled(c, 0);
-        fn_800666ac(c);
+        Entity_trigger_self(c);
         return;
     }
     if (c->rebind) {
@@ -103,7 +103,7 @@ extern "C" void fn_801d1834(Cue *c)
         if (dist2(at, &p->pos) > r2) {
             c->in_range = 0;
             if (c->follower) c->follower->stop();
-            FUN_800cdef4(sda_m7504 + 0x1ac8, c->track, 1);
+            Remove__8MessagesFPCci(sda_m7504 + 0x1ac8, c->track, 1);
             if (c->duck && c->source) fn_800c6fdc(sda_m7504 + 0x1f8, c->source);
         }
     }

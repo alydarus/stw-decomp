@@ -21,8 +21,8 @@ static inline f32 mag2(const V4 *v) {
 extern int D_80351b98[];
 extern M D_803e2f14[];
 extern void *sda_m6a54;
-extern void fn_8005ab0c(int *, V4 *, M *);
-extern void fn_8005ab3c(int *, int, V4 *, M *);
+extern void WeaponVolume_world_points_single(int *, V4 *, M *);
+extern void WeaponVolume_world_points(int *, int, V4 *, M *);
 extern void fn_80197cb8(void *, V4 *, f32, f32);
 extern void fn_80197388(void *, V3 *);
 static inline M *bone(T *t, const A *a, int v) {
@@ -52,9 +52,9 @@ void fn_802220e0(int unused, A *p, A *a) {
         if (q->x30 == 1) k = q->x3c;
         else k = 0x3c;
         if (k == 0x3c) {
-            fn_8005ab0c(&a->weapon_kind, out, bone(t, a, D_80351b98[a->weapon_kind]));
+            WeaponVolume_world_points_single(&a->weapon_kind, out, bone(t, a, D_80351b98[a->weapon_kind]));
         } else {
-            fn_8005ab3c(&a->weapon_kind, k, out, bone(t, a, D_80351b98[k]));
+            WeaponVolume_world_points(&a->weapon_kind, k, out, bone(t, a, D_80351b98[k]));
         }
         m.x = out[0].x;
         m.y = out[0].y;

@@ -18,7 +18,7 @@ struct Activity_800a5694 : Activity {
     Activity_800a5694(Character *);
     virtual ~Activity_800a5694();
 };
-extern "C" void fn_800221ac(ActivitySlot *slot) {
+extern "C" void Activities_StartArcherAim(ActivitySlot *slot) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_800a5694(slot->owner);
     fn_80022bb8(slot->storage, 0);

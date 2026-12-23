@@ -115,7 +115,7 @@ struct SampledEffect {
         if (n) sample = new Sample[n];
     }
 };
-extern "C" void fn_801a9f4c(Clip *, u16, u16, Box *);
+extern "C" void fn_801a9f4c__4ClipFUsUsRC5Space(Clip *, u16, u16, Box *);
 struct Boxes {
     Box *item;
     Boxes(u32 n) : item(0) {
@@ -170,7 +170,7 @@ extern "C" int fn_801aa4fc(SampledEffect *e, Stream *s, Track **track, u16 expec
     int next = 0;
     for (u16 c = 0; c < e->clips; c++) {
         for (int j = 0; j < track[c]->boxes; j++) {
-            fn_801a9f4c(&e->clip[c], box[next].first, box[next].last, &box[next]);
+            fn_801a9f4c__4ClipFUsUsRC5Space(&e->clip[c], box[next].first, box[next].last, &box[next]);
             next++;
         }
     }

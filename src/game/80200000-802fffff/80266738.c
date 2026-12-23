@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct { char p[0x10]; unsigned count; } Playlist;
 extern char D_8044e3b4[], D_8044e394[];
-extern void fn_80267c58(void *);
+extern void Clear__12Blk_80267948Fv(void *);
 extern void fn_802674b4(void *, int *);
 extern void fn_80006b18(void);
 extern unsigned DTKGetState(void);
@@ -14,7 +14,7 @@ extern void fn_80267888(void *, int);
 void fn_80266738(void) {
     Playlist *q;
     int z;
-    fn_80267c58(D_8044e3b4);
+    Clear__12Blk_80267948Fv(D_8044e3b4);
     z = 0;
     fn_802674b4(D_8044e3b4, &z);
     q = (Playlist *)D_8044e3b4;

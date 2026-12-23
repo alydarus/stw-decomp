@@ -23,13 +23,13 @@ typedef struct { float x0, x4, x8, xc; float x10, x14, x18; float x1c; int x20; 
 extern GameClock D_80360434;
 extern T_803a7b14 D_803a7b14;
 extern float sda_m7dd4;
-extern double fn_802d1ea0(double, double);
-extern u8 fn_8004ad9c(E *, O *);
-extern float fn_80012ad0(float *);
-extern void fn_8017c4ac(O *, int);
-extern u8 fn_8003af04(float, E *, O *);
-extern u8 fn_80048858(E *, V4 *, int, void *, int, float);
-extern void fn_8017c9c4(O *, int, E *);
+extern "C" double atan2(double, double);
+extern "C" u8 attack_comes_from_front(E *, O *);
+extern "C" float fabsf_ptr(float *);
+extern "C" void fn_8017c4ac(O *, int);
+extern "C" u8 fn_8003af04(float, E *, O *);
+extern "C" u8 fn_80048858(E *, V4 *, int, void *, int, float);
+extern "C" void fn_8017c9c4(O *, int, E *);
 static inline int Rnd(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
 /* 8017c1a8: projectile/hit test against the owner entity */
 extern "C" void fn_8017c1a8(O *p, V3 *v) {
@@ -52,10 +52,10 @@ extern "C" void fn_8017c1a8(O *p, V3 *v) {
     if (x * p->x10 + y * p->x14 + z * p->x18 < 0.0f) return;
     if ((p->x24->state30c >> 6) & 1) {
         if (x * x + y * y + z * z > 1.5f) return;
-        a = (float)fn_802d1ea0(p->x10, p->x18) - p->x24->yaw;
+        a = (float)atan2(p->x10, p->x18) - p->x24->yaw;
         r = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
-        front = fn_8004ad9c(p->x24, p);
-        if (fn_80012ad0(&r) > 1.5707964f && front && ((p->x24->state30c >> 6) & 1) &&
+        front = attack_comes_from_front(p->x24, p);
+        if (fabsf_ptr(&r) > 1.5707964f && front && ((p->x24->state30c >> 6) & 1) &&
             (p->x24->attack_state > 1 || D_803a7b14.x28 == 0)) {
             if (p->x24->anim_id == 0x62) {
                 fn_8017c4ac(p, 1);

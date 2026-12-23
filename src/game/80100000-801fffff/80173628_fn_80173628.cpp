@@ -31,17 +31,17 @@ extern "C" {
 extern ActiveCharacters D_80358f58;
 extern Alliances D_8038ca98;
 extern EntityManager D_8035b330;
-void fn_800666ac(Trigger *t);
-void fn_800668a0(Trigger *t);
+void Entity_trigger_self(Trigger *t);
+void Entity_remove_from_update_list(Trigger *t);
 int fn_800ab4c8(Alliances *a, u8 group);
-Entity *fn_8006a218(EntityManager *m, int id);
+Entity *EntityManager_get_entity_mapped(EntityManager *m, int id);
 }
 
 /* the same two calls end all five paths (8017368c, 801736bc, 80173730, 80173768, 8017377c) */
 static inline void fire(Trigger *t)
 {
-    fn_800666ac(t);
-    fn_800668a0(t);
+    Entity_trigger_self(t);
+    Entity_remove_from_update_list(t);
 }
 
 extern "C" void fn_80173628(Trigger *t)
@@ -64,7 +64,7 @@ extern "C" void fn_80173628(Trigger *t)
         break;
     }
     case 3:
-        if (fn_8006a218(&D_8035b330, t->arg)->info->xc <= t->limit) fire(t);
+        if (EntityManager_get_entity_mapped(&D_8035b330, t->arg)->info->xc <= t->limit) fire(t);
         break;
     default:
         fire(t);

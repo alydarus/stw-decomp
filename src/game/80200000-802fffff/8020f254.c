@@ -7,8 +7,8 @@ typedef struct { char p[4]; int n; char p8[4]; X **tab; } O;
 extern int sda_m6630;
 extern void *sda_m6a54;
 extern float sda2_m4130, sda2_m4134, sda2_m4138;
-extern int fn_80206140(void *, int, int);
-extern float fn_80206100(void *);
+extern int Rng_range(void *, int, int);
+extern float Rng_float(void *);
 extern void fn_80196fd4(void *, V4 *, float, float);
 void fn_8020f254(O *o) {
     X *x;
@@ -16,7 +16,7 @@ void fn_8020f254(O *o) {
     int i;
     for (i = 0; i < o->n; i++) {
         x = o->tab[i];
-        if (fn_80206140(&sda_m6630, 0, 10) == 0) {
+        if (Rng_range(&sda_m6630, 0, 10) == 0) {
             V4 t;
             if (x->x10) {
                 const V4 *s = x->x10;
@@ -34,7 +34,7 @@ void fn_8020f254(O *o) {
                 t.y = y;
                 t.z = z;
             }
-            fn_80196fd4(sda_m6a54, pt, sda2_m4138, sda2_m4130 * fn_80206100(&sda_m6630) + sda2_m4134);
+            fn_80196fd4(sda_m6a54, pt, sda2_m4138, sda2_m4130 * Rng_float(&sda_m6630) + sda2_m4134);
         }
     }
 }

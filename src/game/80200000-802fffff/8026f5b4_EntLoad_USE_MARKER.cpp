@@ -36,11 +36,12 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_801bf43c { char pad0[0xb4]; T_801bf43c(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+struct D_8032fa20 { char pad0[0xb4]; D_8032fa20(); };
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-void fn_801bf6a0(T_801bf43c *, float *, float);
-void fn_801cfc58(T_801bf43c *, int, int);
+extern "C" void Ent_TYPE_151_init(D_8032fa20 *, float *, float);
+extern "C" void fn_801cfc58(D_8032fa20 *, int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -55,14 +56,14 @@ struct EntityManager {
     char p0[0x38];
     int x38;
 };
-extern "C" T_801bf43c *fn_8026f5b4(EntityManager *self, Record **argp) {
+extern "C" D_8032fa20 *fn_8026f5b4(EntityManager *self, Record **argp) {
     Record *s = *argp;
-    T_801bf43c *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_801bf43c;
+    D_8032fa20 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8032fa20;
     float loc[3];
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    fn_801bf6a0(o, loc, s->x44);
+    Ent_TYPE_151_init(o, loc, s->x44);
     fn_801cfc58(o, s->x38, self->x38 + s->x40);
     return o;
 }

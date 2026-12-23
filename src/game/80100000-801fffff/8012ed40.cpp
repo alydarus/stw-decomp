@@ -30,10 +30,10 @@ struct Attack {
     char p64[0x70 - 0x64]; int x70; F8 f74; F8 f75;
 };
 extern "C" {
-void fn_8012e9ec(Attack *, Hit *, int);
-u8 fn_8003aee0(Man *, Hit *, float);
+void BlockModule_retarget(Attack *, Hit *, int);
+u8 attacker_in_front_of(Man *, Hit *, float);
 void fn_8012ef50(Attack *, float);
-void fn_8012dc28(Attack *);
+void Stop__5BlockFv(Attack *);
 void fn_8012ed40(Attack *o, Hit *hit, int force);
 }
 static inline bool Special(const Man *m) { return m->move->Guarded() && m->Free(); }
@@ -54,17 +54,17 @@ static inline void Start(Attack *o, Hit *hit, int force) {
     o->f75.b2 = o->f75.b0 && o->man->f352.b0;
     o->f74.b7 = 1;
     fn_8012ef50(o, 2.0f);
-    fn_8012dc28(o);
+    Stop__5BlockFv(o);
 }
 void fn_8012ed40(Attack *o, Hit *hit, int force) {
     if (o->man->f352.b0 && !o->man->move->f7a.b0) return;
     if (!hit) hit = o->x30->hit;
     if (!hit) return;
     if (o->f74.b3) {
-        fn_8012e9ec(o, hit, o->x70);
+        BlockModule_retarget(o, hit, o->x70);
         o->f74.b7 = 1;
         return;
     }
-    if (!force && hit != o->x30->hit && !fn_8003aee0(o->man, hit, 0.0f)) return;
+    if (!force && hit != o->x30->hit && !attacker_in_front_of(o->man, hit, 0.0f)) return;
     Start(o, hit, force);
 }

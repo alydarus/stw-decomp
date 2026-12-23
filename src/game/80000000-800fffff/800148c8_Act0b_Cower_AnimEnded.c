@@ -4,15 +4,15 @@
 #include "match/G2/act.h"
 struct Rnd { int a, b; };
 extern struct Rnd gRnd;
-extern int chance(struct Rnd *, int);
-extern int range(struct Rnd *, int, int);
+extern int Rng_int(struct Rnd *, int);
+extern int Rng_range(struct Rnd *, int, int);
 void Act0b_Cower_AnimEnded(struct Act *a) {
-    if (chance(&gRnd, 3)) {
+    if (Rng_int(&gRnd, 3)) {
         struct Owner *o = a->o;
         o->t1 = 0.0f;
         o->n = 0;
         FUN_800abb38(&o->tm, &o->tm);
     } else {
-        loop(a->o, range(&gRnd, 1, 2));
+        loop(a->o, Rng_range(&gRnd, 1, 2));
     }
 }

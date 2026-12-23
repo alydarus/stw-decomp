@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 typedef float f32;
 extern "C" void fn_80268d78(void *);
-extern "C" void fn_8020e424(void *);
+extern "C" void Release__10X_8020e424Fv(void *);
 extern "C" void fn_8020da30(void *);
 extern "C" void fn_80258328(void);    /* frees the band that 802582cc makes */
 inline void operator delete(void *p) { fn_80268d78(p); }
@@ -28,7 +28,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 struct Skeleton { ~Skeleton(); };    /* 0x8003ba70 */
 struct Texture {
     int x0, x4, x8;
-    void Release() { fn_8020e424(this); }
+    void Release() { Release__10X_8020e424Fv(this); }
     ~Texture() { Release(); }
 };
 struct Grid_8020d9e8 {

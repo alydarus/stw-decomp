@@ -3,7 +3,7 @@
 M2C_UNK fn_8023e94c();
 M2C_UNK fn_80268d78(s32);
 
-s32 fn_8023e904(s32 arg0, s16 arg1) {
+s32 __dt__10T_80447eccFv(s32 arg0, s16 arg1) {
     if (arg0 != 0) {
         fn_8023e94c();
         if (arg1 > 0) {

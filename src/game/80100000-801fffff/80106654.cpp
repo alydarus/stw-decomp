@@ -7,7 +7,7 @@ typedef unsigned short u16;
 struct WC { u16 c; WC() {} WC(const WC &o) : c(o.c) {} };
 struct Str;
 extern "C" char D_802fa548[];
-extern WC fn_800088c0(Str *, u16);
+extern "C" WC fn_800088c0(Str *, u16);
 extern "C" u16 *fn_80008ab0(Str *);
 extern "C" u16 fn_80008d00(Str *);
 extern "C" void fn_8007bc74(int, char *, ...);

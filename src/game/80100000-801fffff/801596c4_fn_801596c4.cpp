@@ -24,7 +24,7 @@ struct Cell {
 extern "C" {
 extern u8 sda_m6cbd;
 extern int sda_m6630;
-int fn_80206120(int *seed, int max);
+int Rng_int(int *seed, int max);
 }
 
 static inline int nth(Entry *e, int n) {
@@ -43,7 +43,7 @@ struct Table {
 
     Cell &cell(int row, int col) { return cells[row * cols + col]; }
     int pick(int row, int col) {
-        int n = fn_80206120(&sda_m6630, cell(row, col).count - 1);
+        int n = Rng_int(&sda_m6630, cell(row, col).count - 1);
         return nth(cell(row, col).head, n);
     }
 };

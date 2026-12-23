@@ -1,6 +1,8 @@
 /* 8000e5fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__5BlockFv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* pool block; the rest of the chain is freed before this block's items. Same layout as the repo's 8000e660_fn_8000e660.cpp (gama20000) */
 struct Block_8000e660 {

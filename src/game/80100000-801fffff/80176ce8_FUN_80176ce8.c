@@ -6,11 +6,11 @@ extern char D_8035B330[];
  * the world by its id (8006707c) */
 typedef struct World40 { u8 x0[0x40]; f32 x40; } World40;
 typedef struct EntTimer { EntBase base; u8 x14[0x20 - 0x14]; u32 x20; f32 x24; } EntTimer;
-void fn_800668a0(EntTimer *);
+void Entity_remove_from_update_list(EntTimer *);
 void fn_8006707c(char *, u16, EntTimer *);
 void fn_80176ce8(EntTimer *e) {
     if (((World40 *)D_8035B330)->x40 >= (e->x24 + (f32)e->x20)) {
-        fn_800668a0(e);
+        Entity_remove_from_update_list(e);
         fn_8006707c(D_8035B330, e->base.x4, e);
     }
 }

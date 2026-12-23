@@ -8,7 +8,7 @@ typedef struct { u8 pad[0x24]; int handle; u8 pad28[0x10]; } Item;
 typedef struct { int capacity; int used; Item *items; Item **arr; } Pool;
 
 extern void *D_8047922c;
-extern u8 fn_80194268(void *, int);
+extern u8 neg_minus_one(void *, int);
 extern void fn_80194014(void *, int *, u8);
 
 void fn_80280ff4(Pool *l, int *index) {
@@ -16,7 +16,7 @@ void fn_80280ff4(Pool *l, int *index) {
     int i;
     Item **a;
     Item *t;
-    if (fn_80194268(D_8047922c, e->handle)) {
+    if (neg_minus_one(D_8047922c, e->handle)) {
         fn_80194014(D_8047922c, &e->handle, 1);
     }
     for (i = 0; i < l->used; i++) {

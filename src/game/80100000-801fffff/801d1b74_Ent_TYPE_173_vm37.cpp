@@ -27,13 +27,13 @@ struct Ent_VOICEOVER {
     u8 in_range;
 };
 extern "C" Ent_VOICEOVER *sda13_m6888;    /* the one that speaks */
-extern "C" void fn_800668a0(Ent_VOICEOVER *voiceover);
+extern "C" void Entity_remove_from_update_list(Ent_VOICEOVER *voiceover);
 
 extern "C" void fn_801d1b74(Ent_VOICEOVER *voiceover) {
     voiceover->start_sound = 0;
     voiceover->frame = 0;
     voiceover->in_range = 0;
-    fn_800668a0(voiceover);
+    Entity_remove_from_update_list(voiceover);
     if (voiceover->sound && !voiceover->sound->busy()) voiceover->sound->stop();
     sda13_m6888 = 0;
 }

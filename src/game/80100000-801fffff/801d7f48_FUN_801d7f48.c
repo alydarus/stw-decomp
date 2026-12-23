@@ -11,10 +11,10 @@ typedef struct {
 } Ent_LADDER_POSITION_MARKER;
 
 extern char D_8035B330[];
-extern struct Entity *fn_8006a218(void *manager, int id);
+extern struct Entity *EntityManager_get_entity_mapped(void *manager, int id);
 extern void fn_80227730(Ent_LADDER_POSITION_MARKER *marker);
 
 void fn_801d7f48(Ent_LADDER_POSITION_MARKER *marker) {
     fn_80227730(marker);
-    marker->entity = fn_8006a218(D_8035B330, marker->entity_id);
+    marker->entity = EntityManager_get_entity_mapped(D_8035B330, marker->entity_id);
 }

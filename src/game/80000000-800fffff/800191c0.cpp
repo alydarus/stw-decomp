@@ -4,11 +4,11 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct A : Activity {
+struct A_800191c0 : Activity {
     int x10; int x14; int x18; int x1c; unsigned char x20; int x24; float x28; char p2c[0x3d - 0x2c]; unsigned char x3d;
     void f();
 };
-void A::f() {
+void A_800191c0::f() {
     unsigned char rw = 1;
     if (owner->state >= 3 && owner->state <= 10) {
         x3d = 1;

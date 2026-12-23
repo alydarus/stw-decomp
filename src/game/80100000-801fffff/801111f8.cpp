@@ -22,16 +22,16 @@ inline void *operator new(size_t s) { return fn_80268b30(s, D_80323258, "GC_HW2_
 inline void *operator new(size_t, void *p) { return p; }
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 typedef int Elem;
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
+template <class T> struct Pool_801111f8 {
+    T *base; Pool_801111f8 *next; Pool_801111f8 *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
+    Pool_801111f8(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
     T *alloc(const T &v) {
         if (cnt < cap) return new (&base[cnt++]) T(v);
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
+        if (next == 0) { next = new Pool_801111f8(cap * 2); next->owner = this; }
         return next->alloc(v);
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-Elem *Use(Pool<Elem> *p, const Elem &v) { return p->alloc(v); }
+Elem *Use(Pool_801111f8<Elem> *p, const Elem &v) { return p->alloc(v); }

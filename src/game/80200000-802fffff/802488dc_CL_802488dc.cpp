@@ -24,11 +24,12 @@ static const char *const pre_80306be8[] = {
 };
 struct E_80248e58 { char pad[0xc]; E_80248e58(); ~E_80248e58(); };
 struct Pool { int cap; int cnt; E_80248e58 *arr; E_80248e58 **ptrs; };
-void *operator new(unsigned long, const char *, const char *, int, int);
-void *operator new[](unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033d6a8[];
-void fn_80248ab8(E_80248e58 *, int);
-void fn_80268d78(void *);
+extern "C" void fn_80248ab8(E_80248e58 *, int);
+extern "C" void fn_80268d78(void *);
 extern "C" void fn_802488dc(Pool *t, int n) {
     unsigned c; int i;
     t->cap = n;

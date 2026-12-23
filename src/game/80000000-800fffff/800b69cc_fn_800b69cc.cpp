@@ -61,7 +61,7 @@ static inline void play(Character *owner, int state, float time, float speed, in
     FUN_800abb38(&owner->animation, &owner->animation);
 }
 
-extern "C" void fn_800b69cc(Activity *a)
+extern "C" void HoldEnded__17Activity_8031C08CFv(Activity *a)
 {
     Character *owner = a->owner;
     if (owner->kind == 7) {

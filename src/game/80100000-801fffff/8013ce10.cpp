@@ -41,9 +41,9 @@ void fn_8013d894(Brain *, int);
 void fn_80139788(Brain *);
 void fn_80139e10(Brain *, int, int);
 void fn_80136414(Mover *, float *, float *, int);
-double fn_802d1ea0(double, double);
+double atan2(double, double);
 void fn_8013e3b4(Brain *, int, float);
-float fn_80206100(void *);
+float Rng_float(void *);
 void fn_8013d990(Brain *);
 void fn_8008c880(void *, Vec4 *, int);
 void fn_80127174(void *);
@@ -126,11 +126,11 @@ extern "C" void fn_8013ce10(Brain *o) {
         if (IsBusy(o->x28)) {
             Target *a = o->x2c;
             if (a->x320 <= 16.0f) {
-                float d = WrapAngle((float)fn_802d1ea0(a->x14 - o->x30->x54, a->x1c - o->x30->x5c) - o->x3c->x50, 6.2831855f);
+                float d = WrapAngle((float)atan2(a->x14 - o->x30->x54, a->x1c - o->x30->x5c) - o->x3c->x50, 6.2831855f);
                 if (d < 0.0f) fn_8013e3b4(o, 0, 3.1415927f + d);
                 else fn_8013e3b4(o, 1, 3.1415927f - d);
                 o->xb4 = 1.5f;
-                o->x8c = o->x90 * fn_80206100(&sda_m6630);
+                o->x8c = o->x90 * Rng_float(&sda_m6630);
                 fn_8013d894(o, 4);
             } else {
                 fn_80136414(o->x34, &o->x30->x54, &o->x30->x54, 0);

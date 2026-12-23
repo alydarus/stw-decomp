@@ -9,7 +9,7 @@ struct O { char p0[0x1c]; Q *x1c; char p20[8]; int x28; char p2c[0x18]; float x4
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" double sda2_m5b88;
-extern "C" void fn(O *o, int a, int b) {
+extern "C" void fn_801656b0(O *o, int a, int b) {
     float x = o->x44;
     float c = (float)cos(sda2_m5b88);
     float s = (float)sin(sda2_m5b88);

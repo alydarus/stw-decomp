@@ -8,9 +8,9 @@ struct O { char pad[0xa0]; unsigned char a0; unsigned char a1; };
 extern char gG_803848a8[0x100];
 extern u16 gw1, gw2;
 extern void GXLoadPosMtxImm(void *, int); extern void GXLoadNrmMtxImm(void *, int);
-extern void tctor(struct T *); extern void tf(struct T *, int); extern void tg(struct T *, int);
-extern void mk(struct U *, float, float, float, float, float, float);
-extern void uh(struct U *, int);
+extern void PSMTXIdentity(struct T *); extern void tf(struct T *, int); extern void tg(struct T *, int);
+extern void C_MTXOrtho(struct U *, float, float, float, float, float, float);
+extern void GXSetProjection(struct U *, int);
 extern void GXSetScissor(int, int, int, int);
 void fn_8008154c(struct O *o) {
     struct T t;
@@ -19,10 +19,10 @@ void fn_8008154c(struct O *o) {
     o->a0 = 1;
     GXLoadPosMtxImm(gG_803848a8, 0);
     GXLoadNrmMtxImm(gG_803848a8, 0);
-    tctor(&t);
+    PSMTXIdentity(&t);
     tf(&t, 0);
     tg(&t, 0);
-    mk(&u, 0.0f, 448.0f, 0.0f, (float)gw1, 0.0f, 1.0f);
-    uh(&u, 1);
+    C_MTXOrtho(&u, 0.0f, 448.0f, 0.0f, (float)gw1, 0.0f, 1.0f);
+    GXSetProjection(&u, 1);
     GXSetScissor(0, 0, gw1, gw2);
 }

@@ -3,18 +3,18 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" double fn_802d1ea0(double, double);
+extern "C" double atan2(double, double);
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
-static inline float yawTo(Owner *a, Owner *b) { return (float)fn_802d1ea0(b->v.x - a->v.x, b->v.z - a->v.z); }
+static inline float yawTo(Owner *a, Owner *b) { return (float)atan2(b->v.x - a->v.x, b->v.z - a->v.z); }
 struct Tgt { float x, y, z; };
 struct Clip { char p[8]; float duration; };
 struct ClipTable { char p0[0xc]; Clip *clips[0x184]; };    /* Skeleton anim_data (skeleton_generated.h) */
-struct A : Activity {
+struct A_800a76fc : Activity {
     Owner **x10; float *x14; float x18;
     void f();
 };
-void A::f() {
+void A_800a76fc::f() {
     Owner *t = *x10;
     if (!t) return;
     {
@@ -28,7 +28,7 @@ void A::f() {
         if (o->state != 0x1a) return;
         if (x18 <= 0.0f) {
             loop(o, 0x71);
-            x18 = 10.0f * frand(&gRnd) + 2.0f;
+            x18 = 10.0f * Rng_float(&gRnd) + 2.0f;
         } else {
             x18 = x18 - gG.b;
         }

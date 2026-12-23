@@ -44,7 +44,7 @@ static inline void clr1(H *h, u32 k) {
     u32 m = 0xffffffff;
     (&((Q *)h->x0)[h->x6])[k].xc = m;
 }
-void fn_800caf18(O *o) {
+void Clear__8TextListFv(O *o) {
     o->count = 0;
     o->first = 0;
     o->active = 0;

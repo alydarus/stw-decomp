@@ -19,10 +19,10 @@ typedef struct O {
 extern f32 D_80360434[];
 extern void fn_8012d744(O *);
 extern void fn_8012db84(O *, int);
-extern void fn_8012dc28(O *);
-extern void fn_8012dd2c(O *);
-extern void fn_8012de54(O *);
-extern u8 fn_8003aee0(Y *, f32);
+extern void Stop__5BlockFv(O *);
+extern void Reset__5BlockFv(O *);
+extern void Update__5BlockFv(O *);
+extern u8 attacker_in_front_of(Y *, f32);
 static inline void chk(O *o) {
     Y *h = o->x44;
     if (h && o->x48 != h->x6) o->x44 = 0;
@@ -58,7 +58,7 @@ void fn_8012d4b4(O *o) {
     case 1:
         if (o->x2c->f20) o->x50 = 0.0f;
         if (o->x50 <= D_80360434[0]) {
-            fn_8012dc28(o);
+            Stop__5BlockFv(o);
             if (o->x6c == 2) break;
             return;
         }
@@ -76,16 +76,16 @@ void fn_8012d4b4(O *o) {
         pv->x = pt->x; pv->y = pt->y; pv->z = pt->z; pv->w = pt->w;
         if (sq(pv->x) + sq(pv->z) > 16.0f) ok = 0;
         else if (h->x254 == 0x20) {
-            if (!fn_8003aee0(h, 0.0f)) ok = 0;
+            if (!attacker_in_front_of(h, 0.0f)) ok = 0;
         }
     }
     if (!(o->x64 > D_80360434[0] - 0.5f) && !ok) {
         if (o->x4c <= 0.0f) {
-            fn_8012dd2c(o);
-            fn_8012dc28(o);
+            Reset__5BlockFv(o);
+            Stop__5BlockFv(o);
             return;
         }
         o->x4c = o->x4c - o->x28->x118;
     }
-    fn_8012de54(o);
+    Update__5BlockFv(o);
 }

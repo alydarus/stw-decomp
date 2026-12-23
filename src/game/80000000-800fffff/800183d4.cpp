@@ -55,8 +55,8 @@ extern f32 sda_m8000;
 extern f32 sda_m7520;
 extern f32 sda_m7fc8;
 extern void *g_player;
-extern float fdt(float *);
-extern "C" double fn_802d1ea0(double, double);
+extern "C" float fabsf_ptr(float *);
+extern "C" double atan2(double, double);
 extern "C" void fn_8001bf00(f32 *, f32 *, f32 *);
 struct Ent;
 struct Rig { char p0[0xc]; Ent *anims[0x184]; };     /* skeleton_generated.h */
@@ -70,7 +70,7 @@ unsigned char x32;
 unsigned char x33;
 };
 #define OX(o, off, T) (*(T *)((char *)(o) + (off)))
-struct A : Activity {
+struct A_800183d4 : Activity {
     int x10;
 f32 x14;
 f32 x18;
@@ -87,22 +87,22 @@ unsigned char x3d;
     void f(float dt);
     void f(float dt, unsigned char *out);
     void g(float dt);
-    void upd();
+    void Update();
 };
 /* target(): first entry of the owner target list x570 (DOL loads owner->x570[0] before g_player, 800183d4+0x71c) */
 static inline void *target(Owner *o) { return *OX(o, 0x570, void **); }
 /* turnRate(): value-returning inline (DOL keeps the return copy fmr f30,f0 at 800183d4+0x214) */
 static inline f32 turnRate(Owner *o) { return o->stats->target_angular_velocity * D_80360434[1]; }
-static inline f32 angto(A *a) {
+static inline f32 angto(A_800183d4 *a) {
     Owner *o = a->owner;
     f32 dz = o->v2e4.z - o->v.z;
     f32 dx = o->v2e4.x - o->v.x;
-    f32 v = (f32)fn_802d1ea0(dx, dz) - a->owner->yaw;
+    f32 v = (f32)atan2(dx, dz) - a->owner->yaw;
     f32 r = wrap(v, 6.2831855f);
     a->x28 = dx * dx + dz * dz;
     return r;
 }
-void A::upd() {
+void A_800183d4::Update() {
     unsigned char out;
     f32 dt;
     f32 lim;
@@ -180,7 +180,7 @@ void A::upd() {
             unsigned char done;
             f32 t = dt;
             if (x24 == 3 || x3d) lim = sda_m7520;
-            if (x3d && x28 > 0.010000001f && fdt(&t) < lim) {
+            if (x3d && x28 > 0.010000001f && fabsf_ptr(&t) < lim) {
                 Owner *o = owner;
                 if (*( int *)&x1c != o->state || o->t2 != o->stats->speed) loopS(o, x1c, o->stats->speed);
                 done = 0;

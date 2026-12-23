@@ -8,7 +8,7 @@ typedef struct { char p[0x50]; float yaw; char p54[0x1c4 - 0x54]; u8 yawChanged;
 typedef struct { char p[4]; E *owner; } O;
 typedef struct { float x0; float x4; char p8[8]; } DT;
 extern DT D_80360434;
-extern float fn_80012ad0(float *);
+extern float fabsf_ptr(float *);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 void fn_80023978(O *o, float t) {
     float c = o->owner->yaw;
@@ -19,7 +19,7 @@ void fn_80023978(O *o, float t) {
     float r;
     d = a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f);
     m = 4.0f * (o->owner->stats->target_angular_velocity * D_80360434.x4);
-    if (fn_80012ad0(&d) > m) {
+    if (fabsf_ptr(&d) > m) {
         if (d > m) cur += m;
         else if (d < m) cur -= m;
     } else {

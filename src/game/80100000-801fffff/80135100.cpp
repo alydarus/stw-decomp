@@ -39,7 +39,7 @@ void fn_80135e3c(O *, E *);
 void fn_80127174(void *);
 void fn_8008c880(void *, V4 *, E *);
 int fn_800ecdbc(float, void *, E *, V4 *, bool, E *, float, bool);
-void fn_80136654(O *);
+void Stop__10MoveModuleFv(O *);
 u8 fn_80135ffc(O *, u8);
 void fn_80135100(O *o);
 }
@@ -210,7 +210,7 @@ void fn_80135100(O *o) {
         e = o->x24;
         if (Act(e)) {
             if (!o->x24->flags235.a2 || !fn_80134ec8(o)) {
-                fn_80136654(o);
+                Stop__10MoveModuleFv(o);
                 if (d > 4.0f) Retarget(o);
                 o->x65.a0 = 1;
             }

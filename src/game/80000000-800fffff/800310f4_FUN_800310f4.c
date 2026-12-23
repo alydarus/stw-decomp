@@ -4,12 +4,12 @@
 #include "match/ctx.h"
 struct Entity;
 extern char D_8035b330[];
-extern struct Entity *fn_8006a218(void *, int);
+extern struct Entity *EntityManager_get_entity_mapped(void *, int);
 typedef struct {
     char p0[0x54];
     int entity_id;
     struct Entity *entity;
 } Ent_ACT_CIVILIAN_PANIC;
 void fn_800310f4(Ent_ACT_CIVILIAN_PANIC *o) {
-    o->entity = fn_8006a218(D_8035b330, o->entity_id);
+    o->entity = EntityManager_get_entity_mapped(D_8035b330, o->entity_id);
 }

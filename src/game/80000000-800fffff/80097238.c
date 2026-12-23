@@ -7,7 +7,7 @@ extern Band *sda_m62a8;
 extern float sda2_m6c88;
 extern char D_803c6124[];
 extern void FUN_8008e874(AresKind *, int, float *);
-extern void fn_80258354(Band *);
+extern void Reset__4BandFv(Band *);
 extern void fn_8004423c(void *, AresKind *, int, f32 *, float);
 extern void fn_8018a4c8(void *, void *, int);
 void fn_80097238(AresKind *o, void *character) {
@@ -24,7 +24,7 @@ void fn_80097238(AresKind *o, void *character) {
     FUN_8008e874(o, o->type, &scale);
     band = sda_m62a8;
     if (band->leader == 0) {
-        fn_80258354(band);
+        Reset__4BandFv(band);
         band->leader = character;
     }
     if (character == sda_m62a8->leader) scale = sda2_m6c88;

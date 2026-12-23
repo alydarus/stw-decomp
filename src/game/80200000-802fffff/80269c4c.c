@@ -19,7 +19,7 @@ extern void *fn_80268b30(u32, void *, char *, int, int);
 extern N *__ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(void *, int, int, int, int, int, int, float, int, int);
 extern void EntityZone_add_entity(X *, N *);
 extern void fn_8002ecd4(N *, char *, char *);
-N *fn(M *m, D **pd) {
+N *fn_80269c4c(M *m, D **pd) {
     D *d = *pd;
     X *x = m->xc[d->x38];
     int y = x->x80->x1c;

@@ -7,7 +7,7 @@ typedef struct { char p[0x320]; float x320; } B;
 typedef struct { char p[0x3c]; F8 f3c; } C;
 typedef struct O { char p[0x28]; A *x28; B *x2c; C *x30; char p34[0x44 - 0x34]; int x44; char p48[8]; float x50; } O;
 extern void fn_80143e74(O *, int);
-extern void fn_80143d3c(O *);
+extern void MeleeModule_choose_state(O *);
 extern void fn_80142994(O *);
 extern u8 fn_80142ae0(O *);
 extern void fn_80142bbc(O *);
@@ -29,7 +29,7 @@ void fn_80142804(O *o) {
     if (o->x44 == 9) {
         if (!o->x30->f3c.a0) {
             fn_80143e74(o, 0);
-            fn_80143d3c(o);
+            MeleeModule_choose_state(o);
         } else {
             return;
         }

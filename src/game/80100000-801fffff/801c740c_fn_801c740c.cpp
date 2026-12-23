@@ -93,7 +93,7 @@ extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 extern "C" u8 fn_8006ae6c(char *, Actor *, int);
 extern "C" void fn_8015a14c(int, const Vec4 *, int);
 extern "C" void fn_80159cc4(int);
-extern "C" f32 fn_801c4c60(Climb *, u8, const Vec4 *, u8, u8);
+extern "C" f32 Show__6VolleyFiPvii(Climb *, u8, const Vec4 *, u8, u8);
 
 #include "include/anim_play.h"
 
@@ -115,7 +115,7 @@ extern "C" void fn_801c740c(Climb *c)
         }
     }
     if (!c->done) {
-        fn_801c4c60(c, c->active, &c->actor->pos, 0, 0);
+        Show__6VolleyFiPvii(c, c->active, &c->actor->pos, 0, 0);
         if (!c->active && c->actor->pos.y < 0.25f + c->actor->floor_height()) {
             c->done = 1;
             c->actor->airborne = 0;

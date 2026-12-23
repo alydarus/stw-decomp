@@ -43,8 +43,8 @@ struct Act02_Stand : Activity {
     virtual void Update();
     virtual void AnimEnded();
 };
-extern "C" void fn_8001e704(Activity *, Vec4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Activity *, Vec4 *);
 void Act02_Stand::AnimEnded() {
     owner->RestartAnim();
-    if (owner->flags236.b2) fn_8001e704(this, &goal);
+    if (owner->flags236.b2) SetMoveGoal__8ActivityFRC4Vec4(this, &goal);
 }

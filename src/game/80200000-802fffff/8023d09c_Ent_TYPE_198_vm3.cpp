@@ -59,8 +59,8 @@ struct Door {
 };
 extern "C" {
 extern EntityManager D_8035b330;
-void fn_800668a0(Door *);       /* takes it out of the list of active ones */
-void fn_80066f40(EntityManager *, int id, Door *by);       /* triggers an entity */
+void Entity_remove_from_update_list(Door *);       /* takes it out of the list of active ones */
+void EntityManager_trigger(EntityManager *, int id, Door *by);       /* triggers an entity */
 void fn_8023d21c(Door *);
 }
 /* the motion has ended: turns the door over */
@@ -71,13 +71,13 @@ extern "C" void fn_8023d09c(Door *d) {
         d->open = 1;
         D_8038d280.body[d->openBody].Halt();
         fn_800d9660(&D_8038d280.body[d->closeBody]);
-        fn_80066f40(&D_8035b330, d->openedTrigger, d);
+        EntityManager_trigger(&D_8035b330, d->openedTrigger, d);
     } else {
         d->open = 0;
         D_8038d280.body[d->closeBody].Halt();
         fn_800d9660(&D_8038d280.body[d->openBody]);
-        fn_80066f40(&D_8035b330, d->closedTrigger, d);
-        if (!d->inside) fn_800668a0(d);
+        EntityManager_trigger(&D_8035b330, d->closedTrigger, d);
+        if (!d->inside) Entity_remove_from_update_list(d);
     }
     d->forceClose = 0;
     fn_8023d21c(d);

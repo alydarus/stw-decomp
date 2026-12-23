@@ -8,7 +8,7 @@ typedef struct S80227fb0 {
 extern char D_8035B330[];
 extern char D_8038D280[];
 u8 fn_80066434(s32);
-s32 fn_8006a218(M2C_UNK, s32);
+s32 EntityManager_get_entity_mapped(M2C_UNK, s32);
 s8 fn_800d9018(s32);
 
 char *fn_80227fb0(S80227fb0 *arg0, char *arg1, s32 *arg2) {
@@ -18,7 +18,7 @@ char *fn_80227fb0(S80227fb0 *arg0, char *arg1, s32 *arg2) {
     var_r31 = 0;
     *arg2 -= 2;
     temp_r4 = arg0->x38;
-    if ((temp_r4 != 0U) && (fn_80066434(fn_8006a218(((s32)D_8035B330), (s32) temp_r4)) != 0)) {
+    if ((temp_r4 != 0U) && (fn_80066434(EntityManager_get_entity_mapped(((s32)D_8035B330), (s32) temp_r4)) != 0)) {
         var_r31 = 1;
     }
     M2C_FIELD(arg1, s8 *, 0) = var_r31;

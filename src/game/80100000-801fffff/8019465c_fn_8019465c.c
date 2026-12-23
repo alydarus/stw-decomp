@@ -24,18 +24,18 @@ void fn_8019fd54(void *s);
 void fn_801a39dc(void *s);
 void fn_802935a4(void *s);
 void fn_801c28e4(void *s);
-void fn_800e3b34(void *s);
+void UpdateAll__8TrackSetFv(void *s);
 void fn_801c0670(void *s);
 void fn_802443a0(void *s);
 void fn_801fe524(void *s);
 void fn_8020eb34(void *s);
 void fn_80225828(void *s);
-void fn_802458b8(void *s);
-void fn_802429f8(void *s);
+void Update__13Pool_8024590CFv(void *s);
+void Update__13Pool_80242A4CFv(void *s);
 void fn_8024c828(void *s);
 void fn_80260f10(void *s);
 void fn_802772b8(void *s);
-void fn_8027ab78(void *s);
+void Free__10SpriteListFv(void *s);
 void fn_8027ddbc(void *s);
 
 void fn_8019465c(World *w)
@@ -92,7 +92,7 @@ void fn_8019465c(World *w)
         fn_801c28e4(w->sys[14]);
     }
     if (w->sys[15]) {
-        fn_800e3b34(w->sys[15]);
+        UpdateAll__8TrackSetFv(w->sys[15]);
     }
     if (w->sys[16]) {
         fn_801c0670(w->sys[16]);
@@ -104,10 +104,10 @@ void fn_8019465c(World *w)
         fn_80225828(w->sys[20]);
     }
     if (w->sys[21]) {
-        fn_802458b8(w->sys[21]);
+        Update__13Pool_8024590CFv(w->sys[21]);
     }
     if (w->sys[22]) {
-        fn_802429f8(w->sys[22]);
+        Update__13Pool_80242A4CFv(w->sys[22]);
     }
     if (w->sys[23]) {
         fn_8024c828(w->sys[23]);
@@ -119,7 +119,7 @@ void fn_8019465c(World *w)
         fn_802772b8(w->sys[25]);
     }
     if (w->sys[26]) {
-        fn_8027ab78(w->sys[26]);
+        Free__10SpriteListFv(w->sys[26]);
     }
     if (w->sys[27]) {
         fn_8027ddbc(w->sys[27]);

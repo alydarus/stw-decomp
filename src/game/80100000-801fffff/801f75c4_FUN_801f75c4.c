@@ -3,7 +3,7 @@
 extern u32 sda13_m66b8;
 M2C_UNK fn_80268d78(u32);
 
-u32 fn_801f75c4(u32 arg0, s16 arg1) {
+u32 __dt__15Effect_801F75C4Fv(u32 arg0, s16 arg1) {
     if (arg0 != 0U) {
         if ((u32) sda13_m66b8 == arg0) {
             sda13_m66b8 = 0U;

@@ -56,14 +56,14 @@ extern int sda_m7538;
 extern char D_80358f58[];
 extern char D_8035b330[];
 void fn_80045b0c(Actor *, ActorState *);
-void fn_80172440(Entity *, int);
+void RemoveActor__15Entity_8032C0F4FUc(Entity *, int);
 void fn_8005fe0c(int, Vec4 *);
 void Entity_set_enabled(Entity *, int);
 Actor *fn_8005bf10(char *, int, Vec4 *);
 int strcmp(const char *, const char *);
 void fn_80044034(Actor *, s8, Item **);
-void fn_80044474(Actor *, Entity *, Vec4 *, ActorState *);
-void fn_80066f40(char *, int, Entity *);
+void fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(Actor *, Entity *, Vec4 *, ActorState *);
+void EntityManager_trigger(char *, int, Entity *);
 void fn_80172270(Entity *e, const Vec4 *p, f32 angle);
 }
 
@@ -99,7 +99,7 @@ void fn_80172270(Entity *e, const Vec4 *p, f32 angle)
         fn_80045b0c(e->actor, &state);
         hasState = true;
     }
-    fn_80172440(e, 1);
+    RemoveActor__15Entity_8032C0F4FUc(e, 1);
     e->startPos.Set(p->x, p->y, p->z);
     e->startAngle = angle;
     Vec4 v;
@@ -117,6 +117,6 @@ void fn_80172270(Entity *e, const Vec4 *p, f32 angle)
     if (e->itemCount) fn_80044034(e->actor, e->itemCount, e->items);
     e->actor->item = item;
     e->actor->id = e->id;
-    fn_80044474(e->actor, e, &e->pos, hasState ? &state : 0);
-    if (e->x78) fn_80066f40(D_8035b330, e->x78, e);
+    fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(e->actor, e, &e->pos, hasState ? &state : 0);
+    if (e->x78) EntityManager_trigger(D_8035b330, e->x78, e);
 }

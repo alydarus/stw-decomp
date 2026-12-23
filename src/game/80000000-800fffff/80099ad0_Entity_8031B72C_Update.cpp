@@ -74,7 +74,7 @@ extern f32 sda_m72c8;
 void fn_8020468c(void *, int, Vec4 *at);
 void fn_80098fdc(Entity_8031B72C *, int mode, f32 range);
 void fn_8005cf58(void *);
-void fn_800668a0(Entity_8031B72C *);    /* takes it out of the update list */
+void Entity_remove_from_update_list(Entity_8031B72C *);    /* takes it out of the update list */
 void fn_8005008c(Character *, Entity_8031B72C *, f32, f32);
 }
 /* the character of the tactical module 0x80331764: set at 0x801e0234, cleared by the destructor 0x801e03c4 */
@@ -120,7 +120,7 @@ void Entity_8031B72C::Update() {
             if (wave > radius) {
                 fn_80098fdc(this, 1, radius);
                 target = 0;
-                fn_800668a0(this);
+                Entity_remove_from_update_list(this);
                 Character *c = ModuleCharacter();
                 if (c) {
                     f32 to_character[4];

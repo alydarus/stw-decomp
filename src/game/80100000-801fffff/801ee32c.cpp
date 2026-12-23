@@ -43,13 +43,13 @@ extern "C" Effects *sda13_m69c0;
 extern "C" void *sda13_m6a54;
 extern "C" float sda13_m8000;
 extern "C" void fn_80193fbc(void *, int, int, int);
-extern "C" bool fn_80194268(void *, int);
-extern "C" void fn_801bda40(void *, Unit *, float, int, Owner *);
+extern "C" bool neg_minus_one(void *, int);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, Unit *, float, int, Owner *);
 extern "C" void fn_80275488(void *, int *);
 static inline void Show(int which, u8 bright) {
     Group &g = sda13_m69c0->At(which);
     for (int i = 0; i < 32; i++) {
-        if (!fn_80194268(sda13_m6a54, g.part[i])) break;
+        if (!neg_minus_one(sda13_m6a54, g.part[i])) break;
         fn_80193fbc(sda13_m6a54, g.part[i], bright, 3);
     }
 }
@@ -76,7 +76,7 @@ extern "C" void fn_801ee32c(Beam *o) {
                     Show(o->trail, bright);
                     shown = true;
                 }
-                fn_801bda40(D_803c8678, o->hit[i].Raw(), 3.0f, damage, o->owner);
+                Light__5BurnsFP9Charactersfi(D_803c8678, o->hit[i].Raw(), 3.0f, damage, o->owner);
                 o->hit[i].Clear();
             }
         }

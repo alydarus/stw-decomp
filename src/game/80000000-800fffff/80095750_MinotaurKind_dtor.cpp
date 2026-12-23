@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 extern "C" {
 void fn_80268d78(void *);
-void fn_8020e424(void *);
+void Release__10X_8020e424Fv(void *);
 void fn_8020da30(void *);
 }
 inline void operator delete(void *p) { fn_80268d78(p); }
@@ -28,7 +28,7 @@ struct SharedTextures { ~SharedTextures(); };
 /* filled by 8020e388 */
 struct TextureFile {
     void *file, *buffer, *texture;
-    void Release() { fn_8020e424(this); }
+    void Release() { Release__10X_8020e424Fv(this); }
     ~TextureFile() { Release(); }
 };
 struct Grid_8020d9e8 {

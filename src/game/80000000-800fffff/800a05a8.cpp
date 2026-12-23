@@ -70,7 +70,7 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern "C" {
 extern char D_8035b330[];
-extern VO *fn_8006a218(void *, u32);
+extern VO *EntityManager_get_entity_mapped(void *, u32);
 extern void fn_800e786c(CombatManager *, int, int, int);
 extern void fn_8007bad8(char *, ...);
 extern void fn_8007bb7c(void);
@@ -113,7 +113,7 @@ static inline Ent *alloc(Ring *t) {
 static inline void *getp(Navigator *x) {
     if (x->flags >> 3 & 1) {
         if (x->target_handle) {
-            VO *p = fn_8006a218(D_8035b330, x->target_handle);
+            VO *p = EntityManager_get_entity_mapped(D_8035b330, x->target_handle);
             return p->get();
         }
         return 0;

@@ -7,7 +7,7 @@ typedef struct Q { char p[0x2c]; int x2c; } Q;
 typedef struct R { char p[0x30c]; B8 f30c; char p30d[0x343 - 0x30d]; u8 b343; } R;
 typedef struct O { char p0[0x2c]; R *x2c; Q *x30; char p34[4]; u16 x38; char p3a[2]; int x3c; char p40[8]; float x48; B8 f4c; u8 x4d; u8 x4e; } O;
 extern void fn_8013118c(O *, int);
-void fn(O *o, int dummy) {
+void fn_80130f50(O *o, int dummy) {
     int one = 1;
     int zero = 0;
     if (o->f4c.b0) {

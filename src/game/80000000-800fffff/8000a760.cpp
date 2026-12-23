@@ -53,7 +53,7 @@ struct Map {
     }
 };
 /* file reader; "end" and "pos" bound the bytes already in memory */
-struct Stream {
+struct PackedFile {
     int x0; int x4; char *end; char *base; int x10; char *pos; int x18;
     virtual void v0();
     virtual u8 open(const char *name, int m);
@@ -61,9 +61,9 @@ struct Stream {
     virtual void v3();
     virtual void v4();
     virtual void refill(void *d, u32 n);
-    ~Stream();
+    ~PackedFile();
     int x20;
-    Stream &get(char &c);
+    PackedFile &get(char &c);
     /* same body as File::Read in 8003b414 */
     void Read(void *d, u32 n) {
         if (pos + n >= end) {
@@ -90,12 +90,12 @@ struct Stream {
         return v;
     }
 };
-extern "C" void fn_8000e85c(char **names);    /* frees the names */
+extern "C" void Clear__5NamesFv(char **names);    /* frees the names */
 struct Pak {
-    Stream st;
+    PackedFile st;
     Map map;
     char *names;
-    ~Pak() { fn_8000e85c(&names); }
+    ~Pak() { Clear__5NamesFv(&names); }
 };
 struct PakNode { Pak pak; PakNode *prev, *next; };
 /* file list; pop_back is out of line on Xbox (0x1af470, called from 0x1af2a8) */

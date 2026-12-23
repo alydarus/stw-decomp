@@ -25,7 +25,7 @@ typedef struct T {
     E *x30[0x50]; char p170[0xb70 - 0x170]; Pool *xb6c; V4 xb70; float xb80, xb84, xb88; char pb90[0xba4 - 0xb90]; u32 xba0, xba4, xba8; Q *xbac;
 } T;
 extern "C" char D_8038b774[];
-extern "C" void fn_800a94d8(void *, int, int);
+extern "C" void Set__8ItemListFii(void *, int, int);
 extern "C" void fn_8019a8f8(Q *, int, char *);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
@@ -83,7 +83,7 @@ extern "C" void fn_8027adac(T *t, D d, Q *q0) {
         Pool *pl = t->xb6c;
         f = palloc(pl);
         *(u16 *)(hp + 0x24) = f;
-        fn_800a94d8(D_8038b774, (int)(t->xb6c->x10[f].x4), qx);
+        Set__8ItemListFii(D_8038b774, (int)(t->xb6c->x10[f].x4), qx);
         for (j = 0; j < 16 && n < 0x50; j ++) {
             t->x30[n] = &t->xb6c->x18[(u16)(f * 16 + j)];
             {

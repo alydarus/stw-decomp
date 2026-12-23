@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 /* BattleStats copy: the base part (801700c0), then the scale, keyword count and flags */
-void fn_801700c0(AIBattleStats *, const AIBattleStats *);
+void __as__1SFRC1S(AIBattleStats *, const AIBattleStats *);
 AIBattleStats *fn_80170074(AIBattleStats *d, const AIBattleStats *s) {
-    fn_801700c0(d, s);
+    __as__1SFRC1S(d, s);
     d->character_scale = s->character_scale;
     d->keyword_count = s->keyword_count;
     d->flags_82 = s->flags_82;

@@ -16,7 +16,7 @@ struct Walk { char p0[0x2c]; float speed; };
 struct Pose { char p0[0x10]; };
 struct Owner;
 struct Effects;
-struct Actor {
+struct Character {
     char p0[0x14];
     char place[0xbc - 0x14];
     char *effects;
@@ -41,15 +41,15 @@ struct Actor {
     char p314[0x348 - 0x314];
     int attack_state;
     char p34c[0x548 - 0x34c];
-    Actor *combat_mgr;
+    Character *combat_mgr;
     char p54c[0x5d0 - 0x54c];
     Bits f5d0;
 };
 struct Game { char p0[0x750]; u16 hits; char p752; u8 hit : 1; };
 extern "C" {
 extern Game D_80448bc0;
-extern Actor *sda13_m7708;        /* the player */
-void fn_8002a328(Actor *, Actor *);
+extern Character *sda13_m7708;        /* the player */
+void fn_8002a328(Character *, Character *);
 void fn_800574e4(char *, int);
 void fn_8007b3ec(Pose *);
 void fn_800a0bc4(Walk **);
@@ -58,7 +58,7 @@ void fn_8015a14c(int, char *, int);
 }
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 3, state : 4, fa : 6;
-    Actor *actor;
+    Character *actor;
     int id;
     virtual void d0();
 };
@@ -66,14 +66,14 @@ struct Activity {
 enum ReactionId { LIGHT = 0x22, HARD = 0x21 };
 struct HitBase : Activity {
     char p10[8];
-    Actor *victim;
+    Character *victim;
     char p1c[0x3c - 0x1c];
-    HitBase(Actor *o, ReactionId id, Hit *h, const V4 *v);
-    Actor *Victim() const { return victim; }
+    HitBase(Character *o, ReactionId id, Hit *h, const V4 *v);
+    Character *Victim() const { return victim; }
 };
 /* 0.05 is the length of one animation frame */
 static inline float seconds(int frames) { return 0.05f * (float)frames; }
-static inline void loop(Actor *o, int animation, float rate) {
+static inline void loop(Character *o, int animation, float rate) {
     if (o->f1b0.b0) fn_8007b3ec(&o->pose);
     o->animation = animation;
     o->time = 0.0f;
@@ -88,7 +88,7 @@ static inline void loop(Actor *o, int animation, float rate) {
 static inline bool hard(int animation) { return (animation == 0x62 || animation == 0x64) ? true : false; }
 struct HitReaction : HitBase {
     int isHard;
-    HitReaction(Actor *o, Hit *h, const V4 *v, int animation, u8 flag);
+    HitReaction(Character *o, Hit *h, const V4 *v, int animation, u8 flag);
     virtual void d0();
     void Begin() {
         state = 2;
@@ -101,7 +101,7 @@ struct HitReaction : HitBase {
         }
     }
 };
-HitReaction::HitReaction(Actor *o, Hit *h, const V4 *v, int animation, u8 flag)
+HitReaction::HitReaction(Character *o, Hit *h, const V4 *v, int animation, u8 flag)
     : HitBase(o, hard(animation) ? HARD : LIGHT, h, v) {
     o->f30c.b1 = 1;
     o->f30c.b3 = 1;

@@ -41,8 +41,8 @@ struct Entity_8031B858 : Entity {
 };
 extern "C" {
 u8 fn_80066998(Entity *);       /* its parents are enabled */
-void fn_800668a0(Entity *);     /* takes it out of the list of active ones */
-void fn_800666ac(Entity *);      /* Entity_trigger_self */
+void Entity_remove_from_update_list(Entity *);     /* takes it out of the list of active ones */
+void Entity_trigger_self(Entity *);      /* Entity_trigger_self */
 u8 fn_801466ec(Character **);
 }
 /* vtable 0x8033c7c4 */
@@ -62,7 +62,7 @@ void SquadManager::Update() {
         else if (fn_801466ec(squad)) done = true;
     }
     if (done) {
-        fn_800668a0(this);
-        fn_800666ac(current);
+        Entity_remove_from_update_list(this);
+        Entity_trigger_self(current);
     }
 }

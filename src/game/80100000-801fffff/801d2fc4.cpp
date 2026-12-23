@@ -42,7 +42,7 @@ static const char *earlierText[12] = {
 extern "C" char sda_m6630;
 extern "C" u8 fn_8015b128(int);
 extern "C" u8 fn_8015b440(int);
-extern "C" int fn_80206120(void *, int);
+extern "C" int Rng_int(void *, int);
 extern "C" void fn_8007bad8(const char *, ...);
 static inline u8 valid(Ent_GENERIC_CHAT_MANAGER *chat, int z) {
     u8 r = z;
@@ -65,17 +65,17 @@ extern "C" void fn_801d2fc4(Ent_GENERIC_CHAT_MANAGER *chat) {
         switch (chat->pair_kind) {
         case 0:
             if (chat->male_male_count) {
-                t = chat->male_male_end[fn_80206120(&sda_m6630, chat->male_male_count - 1)];
+                t = chat->male_male_end[Rng_int(&sda_m6630, chat->male_male_count - 1)];
             }
             break;
         case 1:
             if (chat->male_female_count) {
-                t = chat->male_female_end[fn_80206120(&sda_m6630, chat->male_female_count - 1)];
+                t = chat->male_female_end[Rng_int(&sda_m6630, chat->male_female_count - 1)];
             }
             break;
         case 2:
             if (chat->female_female_count) {
-                t = chat->female_female_end[fn_80206120(&sda_m6630, chat->female_female_count - 1)];
+                t = chat->female_female_end[Rng_int(&sda_m6630, chat->female_female_count - 1)];
             }
             break;
         }

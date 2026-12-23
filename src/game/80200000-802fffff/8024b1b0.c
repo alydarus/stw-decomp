@@ -27,7 +27,7 @@ extern char sda_m6630;
 extern u8 fn_801f7044(void *);
 extern void fn_801f7188(void *, int);
 extern void fn_80022a1c(void *, A *, int);
-extern float fn_80206100(void *);
+extern float Rng_float(void *);
 void fn_8024b1b0(O *o) {
     A *a, *b;
     float dz, dx, d2;
@@ -44,7 +44,7 @@ void fn_8024b1b0(O *o) {
     } else {
         if (d2 < 49.0f) o->choice = 2;
         else if (d2 > 1600.0f) o->choice = 1;
-        else if (fn_80206100(&sda_m6630) < 0.5f) o->choice = 1;
+        else if (Rng_float(&sda_m6630) < 0.5f) o->choice = 1;
         else o->choice = 2;
         if (o->choice == 1 && !fn_801f7044(D_803d5988)) o->choice = 2;
     }
@@ -52,7 +52,7 @@ void fn_8024b1b0(O *o) {
         fn_801f7188(D_803d5988, o->manager->battle_mode_a == 8);
         fn_80022a1c(o->owner->activity, o->target, o->choice);
         o->flags.b7 = o->choice == 1;
-        o->delay = o->delay_range * fn_80206100(&sda_m6630);
+        o->delay = o->delay_range * Rng_float(&sda_m6630);
         o->flags.b0 = 1;
         if (o->manager->battle_mode_b == 2) o->flags.b1 = 0;
         if (o->manager->battle_mode_b == 3) o->delay *= 0.5f;

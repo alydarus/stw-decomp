@@ -19,14 +19,14 @@ struct Ent_ACT_GUARD { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; u8
 extern "C" char sda_m6630;
 extern "C" char D_8038f4f4[];
 extern "C" void fn_80066840(Ent_TARGET_ACQUIRE_AREA *);
-extern "C" float fn_80206100(void *);
+extern "C" float Rng_float(void *);
 extern "C" void fn_801e7be0(char *, Character *);
 extern "C" void fn_801efdc0(char *, Character *);
 extern "C" void fn_800e309c(char *, char *);
-extern "C" void fn_8008ad54(char *, int);
+extern "C" void SetActive__4PathFb(char *, int);
 extern "C" void Ent_ACT_GUARD_vm73(Ent_ACT_GUARD *order) {
     fn_80066840(order->area);
-    order->x5c = 2.0f + fn_80206100(&sda_m6630);
+    order->x5c = 2.0f + Rng_float(&sda_m6630);
     order->x60 = 0.0f;
     order->state = 0;
     order->engaged = 0;
@@ -50,7 +50,7 @@ extern "C" void Ent_ACT_GUARD_vm73(Ent_ACT_GUARD *order) {
         fn_800e309c(D_8038f4f4, e->path);
         e->x4fb = 0;
         e->x4fa = 0;
-        fn_8008ad54(e->path, 0);
+        SetActive__4PathFb(e->path, 0);
         e->f4c6.d = 0;
         e->f4c6.g = 0;
         e->f4c6.f = 1;

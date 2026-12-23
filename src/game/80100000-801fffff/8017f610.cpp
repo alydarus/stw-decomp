@@ -71,7 +71,7 @@ struct Voice {
 };
 extern "C" {
 void fn_802647ec(Voice *);
-void fn_80264de8(Voice *, float, float);
+void SlideVolumeTo__5VoiceFff(Voice *, float, float);
 void fn_80267e38(Voice *, int sample, int);
 }
 struct Channel {
@@ -80,7 +80,7 @@ struct Channel {
 };
 /* a channel may be missing */
 static inline void Adjust(Channel *c, float a, float b) {
-    if (c) fn_80264de8(c->voice, a, b);
+    if (c) SlideVolumeTo__5VoiceFff(c->voice, a, b);
 }
 struct Sample {
     int id;
@@ -90,7 +90,7 @@ struct Sample {
 struct Random { int state; };
 extern "C" {
 int fn_802060e0(Random *);           /* 0 to 99 */
-int fn_80206120(Random *, int top);  /* 0 to top */
+int Rng_int(Random *, int top);  /* 0 to top */
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 extern "C" {
@@ -164,7 +164,7 @@ void SoundTrigger::Play(const Vector &at, int kind) {
             if (go) {
                 Voice *voice = 0;
                 float loud;
-                chosen = Pick(fn_80206120(&sda_m6630, samples - 1));
+                chosen = Pick(Rng_int(&sda_m6630, samples - 1));
                 if (0.0f != falloff) loud = volume - falloff * CameraDistance(at);
                 else loud = volume;
                 if (channel) {

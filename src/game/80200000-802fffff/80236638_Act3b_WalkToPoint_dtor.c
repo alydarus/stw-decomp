@@ -1,7 +1,7 @@
 /* Act3b_WalkToPoint_dtor @ 80236638  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 extern char D_8033D0EC[];
-s32 fn_80022bbc(s32, s32);
+s32 __dt__8ActivityFv(s32, s32);
 s32 fn_800563b8(s32);
 s32 fn_80237278(s32);
 s32 fn_80237780(s32, s32);
@@ -19,7 +19,7 @@ char *fn_80236638(char *arg0) {
         if ((s32) M2C_FIELD(temp_r3, s32 *, 0xC4) == 0) {
             fn_800563b8((s32) temp_r3);
         }
-        fn_80022bbc((s32) arg0, 0);
+        __dt__8ActivityFv((s32) arg0, 0);
     }
     return arg0;
 }

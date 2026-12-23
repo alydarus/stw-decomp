@@ -21,7 +21,7 @@ extern "C" u32 D_804575a0[];
 extern "C" char sda_m6630;
 extern "C" u8 fn_8015b128(int);
 extern "C" u8 fn_8015b440(int);
-extern "C" int fn_80206120(char *, int);
+extern "C" int Rng_int(char *, int);
 extern "C" void fn_8007bad8(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -64,13 +64,13 @@ void fn_801d2df0(Ent_GENERIC_CHAT_MANAGER *chat) {
     if (chat->state == 2 && check(chat) && !busy()) {
         switch (chat->pair_kind) {
         case 0:
-            if (chat->male_male_count) w = chat->male_male_start[fn_80206120(&sda_m6630, chat->male_male_count - 1)];
+            if (chat->male_male_count) w = chat->male_male_start[Rng_int(&sda_m6630, chat->male_male_count - 1)];
             break;
         case 1:
-            if (chat->male_female_count) w = chat->male_female_start[fn_80206120(&sda_m6630, chat->male_female_count - 1)];
+            if (chat->male_female_count) w = chat->male_female_start[Rng_int(&sda_m6630, chat->male_female_count - 1)];
             break;
         case 2:
-            if (chat->female_female_count) w = chat->female_female_start[fn_80206120(&sda_m6630, chat->female_female_count - 1)];
+            if (chat->female_female_count) w = chat->female_female_start[Rng_int(&sda_m6630, chat->female_female_count - 1)];
             break;
         }
         if (w) {

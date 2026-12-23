@@ -49,7 +49,7 @@ extern void fn_801f15a0(O *, void *, const P *);
 extern double sin(double);
 extern double cos(double);
 extern void fn_80167e4c(u8 *, int);
-extern void fn_802571a8(void *);
+extern void Reset__5ProbeFv(void *);
 
 static inline void set4(V4 *d, f32 x, f32 y, f32 z, f32 w) { d->x = x; d->y = y; d->z = z; d->w = w; }
 void fn_801f12e0(O *o, void *a, const P *p) {
@@ -91,7 +91,7 @@ void fn_801f12e0(O *o, void *a, const P *p) {
     o->x64 = 0.0f;
     o->x6d = 1;
     o->x91 = 0;
-    fn_802571a8(o->xec);
+    Reset__5ProbeFv(o->xec);
     o->xf = 0;
     o->xe = 0;
     o->xd = 0;

@@ -64,10 +64,10 @@ extern "C" {
     extern u32 D_8038ca98[];
     extern char *sda_m7538;
     u8 fn_800ddf80(Area *, Body *);
-    float fn_80012ad0(float *);
-    int fn_8004b050(Body *, Owner *, void *);
+    float fabsf_ptr(float *);
+    int Character_TakeMeleeHit(Body *, Owner *, void *);
     void fn_8004bd64(Body *, u16, Owner *, u32, u8);
-    void fn_8004d66c(Body *, Owner *, u16, float *, int, u8);
+    void Character_TakeHit2(Body *, Owner *, u16, float *, int, u8);
     void fn_800ddf58(Area *, Body *);
 }
 
@@ -120,12 +120,12 @@ extern "C" void fn_800ddb6c(Area *area)
                     body = body->next;
                     continue;
                 }
-                if (fn_80012ad0(&d.y) < 1.5f) {
+                if (fabsf_ptr(&d.y) < 1.5f) {
                     if (d.x * d.x + d.z * d.z < r2) {
                         if (area->f3c.a2) {
                             int result;
                             if (area->owner) {
-                                result = fn_8004b050(body, area->owner, 0);
+                                result = Character_TakeMeleeHit(body, area->owner, 0);
                             } else {
                                 fn_8004bd64(body, 4, 0, 0x32, 0);
                                 result = 2;
@@ -141,7 +141,7 @@ extern "C" void fn_800ddb6c(Area *area)
                                 owner->x5e0 = area->position.w;
                             }
                             if (area->owner)
-                                fn_8004d66c(body, area->owner, 0, area->owner->x14, 1, area->f3c.a4 != 0);
+                                Character_TakeHit2(body, area->owner, 0, area->owner->x14, 1, area->f3c.a4 != 0);
                             else
                                 fn_8004bd64(body, 4, 0, 0, 0);
                             if (area->owner) area->owner->f5d1.a3 = 0;

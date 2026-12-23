@@ -5,7 +5,7 @@ typedef struct S8020e994 {
     PtrPool pool;
     char x10[4];
 } S8020e994;
-extern char D_8020EFB4[];
+extern char fn_8020efb4[];
 s32 fn_80268d78(void *);    /* heap free */
 s32 __destroy_new_array(void *, void *);    /* __destroy_new_array */
 M2C_UNK fn_80199f24(char *);
@@ -14,7 +14,7 @@ void fn_8020e994(S8020e994 *self) {
     void **q;
     p = self->pool.blocks;
     if (p != NULL) {
-        __destroy_new_array(p, D_8020EFB4);
+        __destroy_new_array(p, fn_8020efb4);
         self->pool.blocks = NULL;
     }
     q = self->pool.items;

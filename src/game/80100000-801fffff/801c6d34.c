@@ -6,9 +6,9 @@ typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; }
 typedef struct P { char p[0x14]; float x, y, z; } P;
 typedef struct O { char p[4]; P *owner; char p8[8]; P *target; char p14[0x28 - 0x14]; float x28, x2c, x30; char p34[0x44 - 0x34]; float x44, x48; char p4c[4]; float x50; char p54[4]; F8 f58; } O;
 extern char sda_m6630;
-extern float fn_80206100(void *);
-extern double fn_802d1ea0(double, double);
-void fn(O *o) {
+extern float Rng_float(void *);
+extern double atan2(double, double);
+void fn_801c6d34(O *o) {
     float dx, dz, a;
     P *t;
     if (o->f58.b && (t = o->target) != 0) {
@@ -19,11 +19,11 @@ void fn(O *o) {
         dz = o->x30 - o->owner->z;
     }
     if (o->f58.b || dx * dx + dz * dz > 225.0f) {
-        a = (float)fn_802d1ea0(dx, dz) - o->x44;
+        a = (float)atan2(dx, dz) - o->x44;
     if (o->f58.b && a > 0.7853982f) o->x50 = -1.0f;
-    if (a < -0.3926991f) o->x48 = -0.09817477f - 0.5f * (0.0625f * (3.1415927f * fn_80206100(&sda_m6630)));
-    else if (a > 0.3926991f) o->x48 = 0.5f * (0.0625f * (3.1415927f * fn_80206100(&sda_m6630))) + 0.09817477f;
+    if (a < -0.3926991f) o->x48 = -0.09817477f - 0.5f * (0.0625f * (3.1415927f * Rng_float(&sda_m6630)));
+    else if (a > 0.3926991f) o->x48 = 0.5f * (0.0625f * (3.1415927f * Rng_float(&sda_m6630))) + 0.09817477f;
     } else {
-        o->x48 = 0.0625f * (3.1415927f * (2.0f * fn_80206100(&sda_m6630))) - 0.19634955f;
+        o->x48 = 0.0625f * (3.1415927f * (2.0f * Rng_float(&sda_m6630))) - 0.19634955f;
     }
 }

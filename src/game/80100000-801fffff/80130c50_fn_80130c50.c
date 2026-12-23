@@ -64,7 +64,7 @@ typedef struct Clock { f32 now; f32 dt; char p8[0x10]; } Clock;
 
 extern Clock D_80360434;
 extern int sda_m6630;
-u8 FUN_801edb18(PowerState *p);
+u8 fn_801edb18(PowerState *p);
 u8 attacker_in_front_of(Ch *c, Attacker *a, f32 t);
 int Rng_int(int *rng, int n);
 void fn_8013118c(Counter *c, Attacker *a);
@@ -96,7 +96,7 @@ void fn_80130c50(Counter *c, Attacker *a, int how)
     s8 chance;
     int roll;
     u8 forced, tired;
-    if (a->power && a->power->guard && c->owner->power && FUN_801edb18(c->owner->power)) return;
+    if (a->power && a->power->guard && c->owner->power && fn_801edb18(c->owner->power)) return;
     if (c->f4c.b0) return;
     if (c->cooldown > 0.0f) return;
     o = c->owner;

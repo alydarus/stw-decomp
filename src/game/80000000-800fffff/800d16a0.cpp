@@ -41,7 +41,7 @@ struct Sprites {
 extern "C" {
 extern char palettes_8038b774[];
 void fn_80078854(Sprites *, int, const char *);
-void fn(char *, Slot *, int);
+void fn_800a93c0(char *, Slot *, int);
 void fn_8005dd10(int **, int, int);
 void fn_800d16a0(Sprites *s, int format);
 }
@@ -49,7 +49,7 @@ void fn_800d16a0(Sprites *s, int format) {
     u32 rows;
     fn_80078854(s, 1, "Overlay spritelists");
     for (u8 i = 0; i < 1; i++) {
-        fn(palettes_8038b774, &s->slot.item[i], format);
+        fn_800a93c0(palettes_8038b774, &s->slot.item[i], format);
         rows = 16;
         for (u8 k = 0; k < rows; k++) {
             Slot &p = s->slot.item[i];

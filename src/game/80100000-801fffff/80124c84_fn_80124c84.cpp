@@ -28,11 +28,11 @@ struct Stream_80124c84 {
     }
 };
 
-extern "C" bool SoundStream_is_active(Stream_80124c84 *s);
+extern "C" bool fn_80264810(Stream_80124c84 *s);
 
 inline bool Stream_80124c84::live()
 {
-    return pending || (data && SoundStream_is_active(this));
+    return pending || (data && fn_80264810(this));
 }
 
 struct Slot_80124c84 {
@@ -105,7 +105,7 @@ extern void *sda_m7504;
 extern Hero_80124c84 *sda_m7708;
 extern Lock_80124c84 sda_m7068;
 
-extern "C" s32 FUN_801ede20(Body_80124c84 *b);
+extern "C" s32 fn_801ede20(Body_80124c84 *b);
 extern "C" void fn_800bd2f8(void *t, int a, int b, int c, u8 skip);
 extern "C" void fn_80180180(Cue_80124c84 *c);
 extern "C" void fn_8017fec0(Cue_80124c84 *c);
@@ -127,7 +127,7 @@ extern "C" void fn_80124c84(Owner_80124c84 *o, u8 skip)
     Hero_80124c84 *h = D_80358f58.hero;
     u32 hp = h->health;
     s16 stance = h->body->stance;
-    s32 lv = FUN_801ede20(h->body);
+    s32 lv = fn_801ede20(h->body);
     fn_800bd2f8(sda_m7504, hp, stance, lv, skip);
     if (D_804575a0.owner || menuOpen()) {
         if (o->cue.voice && o->cue.playing())

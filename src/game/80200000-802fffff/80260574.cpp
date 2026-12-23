@@ -36,7 +36,7 @@ struct Generated {
     float v18;
 };
 extern int sda_m6630;
-extern "C" float fn_80206100(int *);
+extern "C" float Rng_float(int *);
 template <class T> inline T To(float x) { return (T)(int)x; }
 static inline int Round(float x)
 {
@@ -49,8 +49,8 @@ static inline void Blend(u8 *out, const u8 *a, const u8 *b, float r)
 }
 extern "C" void fn_80260574(const Source *a, const Source *b, Generated *o, u8 *colour)
 {
-    float rnd1 = fn_80206100(&sda_m6630);
-    float rnd2 = fn_80206100(&sda_m6630);
+    float rnd1 = Rng_float(&sda_m6630);
+    float rnd2 = Rng_float(&sda_m6630);
     u8 v0 = a->c0 + To<short>(rnd1 * (float)(b->c0 - a->c0));
     u8 v1 = a->c1 + To<u8>(rnd1 * (float)(b->c1 - a->c1));
     o->x2 = v0;

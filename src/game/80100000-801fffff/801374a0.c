@@ -26,7 +26,7 @@ struct O {
     F8 x7c;
 };
 extern char sda_m6630;
-extern float fn_80206100(void *);
+extern float Rng_float(void *);
 extern void fn_80136414(void *, V3 *, V3 *, int);
 extern void fn_80138b04(O *);
 extern void fn_8013773c(O *);
@@ -55,7 +55,7 @@ void fn_801374a0(O *o) {
             set3(&s, o->x54.x + t->x54.x, o->x54.y + t->x54.y, z);
             fn_80136414(o->x34, &s, &t->x54, 0);
         } else {
-            o->x74 = 0.5f * fn_80206100(&sda_m6630) + 0.5f;
+            o->x74 = 0.5f * Rng_float(&sda_m6630) + 0.5f;
             switch (o->x78) {
             case 0:
                 return;

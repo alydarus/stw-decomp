@@ -48,7 +48,7 @@ extern EntityManager D_8035b330;
 extern KillzoneLink D_803cac8c[170];
 extern Globals D_80358f58;
 extern u8 fn_80066434(Ent_SHOOTER *shooter);
-extern Ent_KILLZONE *fn_8006a218(EntityManager *manager, int id);
+extern Ent_KILLZONE *EntityManager_get_entity_mapped(EntityManager *manager, int id);
 extern void fn_801d3ea8(Ent_KILLZONE *killzone, Ent_SHOOTER *shooter);
 extern void FUN_801d4bf8(Ent_SHOOTER *shooter);
 
@@ -90,7 +90,7 @@ static inline void add_shooter(Ent_KILLZONE *killzone, Ent_SHOOTER *shooter, int
 }
 void fn_801d4a80(Ent_SHOOTER *shooter) {
     if (fn_80066434(shooter)) {
-        shooter->killzone = fn_8006a218(&D_8035b330, shooter->killzone_id);
+        shooter->killzone = EntityManager_get_entity_mapped(&D_8035b330, shooter->killzone_id);
         add_shooter(shooter->killzone, shooter, shooter->target_mode, shooter->target_uid);
         shooter->wait = 0;
         shooter->shot_count = 0;

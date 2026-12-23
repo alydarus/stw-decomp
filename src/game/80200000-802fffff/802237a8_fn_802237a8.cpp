@@ -37,9 +37,9 @@ extern f32 *D_80339b10[3];
 extern char D_8038d9e0[];
 extern void *sda_m6a54;
 extern char *sda_m69c0;
-void wrap_if_field_80197dd0(void *fx, const V4 *p, int k);
+void fn_80197dd0(void *fx, const V4 *p, int k);
 void fn_800e0124(char *o, const V4 &p, f32 t);
-s32 FUN_8021d4f4(char *o, const V4 *p, int a, int b, int c, const V4 &v);
+s32 fn_8021d4f4(char *o, const V4 *p, int a, int b, int c, const V4 &v);
 }
 
 /* distance band of p from the camera, inlined in all its Xbox users (0x15030d, 0x150549, 0x1506b9, 0x1507f9, 0x150909) */
@@ -62,14 +62,14 @@ static inline int camera_distance_band(const V4 *p, int col) {
 
 /* 8021d4f4 on the object at sda_m69c0 + 0x1f8 with a zero vector: the same call in seven Xbox functions of the unit */
 static inline void emit_burst(const V4 *p, int n) {
-    FUN_8021d4f4(sda_m69c0 + 0x1f8, p, n, 1, 0, V4(0.0f, 0.0f, 0.0f));
+    fn_8021d4f4(sda_m69c0 + 0x1f8, p, n, 1, 0, V4(0.0f, 0.0f, 0.0f));
 }
 
 extern "C" void fn_802237a8(void *receiver, const V4 *p, bool flag) {
     switch (camera_distance_band(p, 0)) {
     case 2:
     case 3:
-        wrap_if_field_80197dd0(sda_m6a54, p, 6);
+        fn_80197dd0(sda_m6a54, p, 6);
     case 0:
     case 1:
         fn_800e0124(D_8038d9e0, *p + V4(0.0f, 0.0f, 0.0f), 0.0f);

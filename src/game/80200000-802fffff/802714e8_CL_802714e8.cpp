@@ -37,11 +37,12 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_8023cd0c { char pad0[0xac]; T_8023cd0c(); };
+struct D_8033d2b8 { char pad0[0xac]; D_8033d2b8(); };
 struct V { float a, b, c, d; int e, f, g, h, i, j, k, l, m; };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-void fn_8023ce18(T_8023cd0c *, V *);
+extern "C" void fn_8023ce18(D_8033d2b8 *, V *);
 typedef struct S802714e8b {
     char p0[0xc];
     f32  xc;
@@ -61,9 +62,9 @@ typedef struct S802714e8b {
     int  x60;
     int  x64;
 } S802714e8b;
-extern "C" T_8023cd0c *fn_802714e8(S802714e8 *self, S802714e8b **argp) {
+extern "C" D_8033d2b8 *fn_802714e8(S802714e8 *self, S802714e8b **argp) {
     S802714e8b *s = *argp;
-    T_8023cd0c *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8023cd0c;
+    D_8033d2b8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8033d2b8;
     V v;
     float x, y, z;
     y = s->x10; z = s->x14; x = s->xc;

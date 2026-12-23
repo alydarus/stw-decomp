@@ -6,19 +6,19 @@
 // variant 11: t.z = o->v2e4.z - o->v.z;      / if (x18 != o->state) loop(o, x
 // variant 1: int st;     int st0;
 #include "match/G2/act3.h"
-extern "C" double fn_802d1ea0(double, double);
-extern float fdt(float *);
+extern "C" double atan2(double, double);
+extern "C" float fabsf_ptr(float *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-struct A : Activity {
+struct Act05_SteerBase : Activity {
     float x10; char p14[4]; int x18; unsigned char x1c, x1d, x1e;
     int pick();
-    void f();
+    void Begin();
 };
-void A::f() {
+void Act05_SteerBase::Begin() {
     Owner *o2;
     int s;
     Owner *o;
@@ -40,10 +40,10 @@ void A::f() {
     t.y = o->v2e4.y - o->v.y;
     t.x = o->v2e4.x - o->v.x;
             d = t;
-            o->steer_yaw = (float)fn_802d1ea0(d.x, d.z);
+            o->steer_yaw = (float)atan2(d.x, d.z);
             ang = o->steer_turn = wrap(o->steer_yaw - o->yaw, 6.2831855f);
         }
-        if (fdt(&ang) < 0.08726646f) {
+        if (fabsf_ptr(&ang) < 0.08726646f) {
             bf().b2 = 1;
             bf().b1 = 1;
             if (!x1e) {

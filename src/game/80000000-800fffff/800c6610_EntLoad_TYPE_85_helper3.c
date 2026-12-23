@@ -4,6 +4,6 @@
 
 typedef struct Part1f8 { char p0[0xaa0]; u8 xaa0; } Part1f8;
 
-void fn_800c6610(Part1f8 *part, u8 on) {
+void EntLoad_TYPE_85_helper3(Part1f8 *part, u8 on) {
     part->xaa0 = on;
 }

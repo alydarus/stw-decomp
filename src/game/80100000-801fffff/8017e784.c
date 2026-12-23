@@ -10,7 +10,7 @@ typedef struct R { int a, b; } R;
 extern u8 sda_m6cbd;
 extern R sda_m6630;
 extern int fn_802060e0(R *);
-extern int fn_80206120(R *, int);
+extern int Rng_int(R *, int);
 extern u8 fn_802668d4(Q *, int);
 extern H *fn_8015f234(float);
 extern void fn_80266898(Q *, float);
@@ -47,7 +47,7 @@ void fn_8017e784(O *o)
   if (ready(o)) {
   q = 0;
   t = o->x14;
-  o->x10 = nth(o->x8, fn_80206120(&sda_m6630, o->x4 - 1));
+  o->x10 = nth(o->x8, Rng_int(&sda_m6630, o->x4 - 1));
   if (o->x0) {
     if (!fn_802668d4(o->x0->x0, o->x10)) o->x0 = fn_8015f234(t);
     if (o->x0) q = o->x0->x0;

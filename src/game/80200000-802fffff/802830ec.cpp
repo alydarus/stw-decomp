@@ -118,8 +118,8 @@ extern "C" {
 void fn_8028bbe0(void *, V4 *, f32);
 void fn_80065f54(void *, V4 *, V4 *, int, f32, f32);
 int fn_80275374(void *, int, f32, O *, LC *);
-void fn_8005ab0c(int *, f32 *, Mtx *);
-void fn_8005ab3c(int *, int, f32 *, Mtx *);
+void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
+void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
 void fn_800dff4c(void *, f32 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 void fn_80200ee4(void *, O *);
@@ -144,8 +144,8 @@ static inline Mtx *getm(O *o, int j) {
 static inline void bone(O *o, f32 *mm) {
     E *e = o->skeleton->anim_data[o->anim_id];
     int k = e->lo == 1 ? e->b3c : 0x3c;
-    if (k == 0x3c) fn_8005ab0c(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
-    else fn_8005ab3c(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
+    if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
+    else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
 static inline s8 bidx(O *o) {
     Q *q = o->skeleton;

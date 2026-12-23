@@ -1,5 +1,5 @@
 extern "C" { void fn_8013e900(); void fn_8013e920(); void fn_8013e940(); void fn_8013e960(); void fn_8013e980(); void fn_8013e9a0();
-float fn_80206100(char *);
+float Rng_float(char *);
 extern char sda13_m6630;
 extern char D_8032369C[]; extern char D_80323690[]; }
 typedef void (*FP)();
@@ -8,14 +8,14 @@ struct Ent { char pad[0x18]; float x; char pad2[0x98 - 0x1c]; };
 extern Ent D_803A314C[];
 struct Node { Node *next; int b; FP fn; char *vt; };
 extern Node *sda13_m7078;
-struct Own1 { char pad[0x114]; Bits f114; };
-struct Own2 { char pad[0xc4]; int idx; };
+struct CombatManager { char pad[0x114]; Bits f114; };
+struct Character { char pad[0xc4]; int idx; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = fn_8013e9a0; z = fn_8013e980; f1 = fn_8013e960; f2 = fn_8013e940; f3 = fn_8013e920; n = 13; } };
-struct B_8031ccf0 : A_8031cd00 { int p20; int a24; Own1 *a28; Own2 *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
-    B_8031ccf0(Own1 *a, Own2 *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
+struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
+    B_8031ccf0(CombatManager *a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; float m68, m6c, m70, m74; int m78; Bits f7c; unsigned char m7d, m7e; char pad7f[1]; unsigned char m80;
-    C_803236c8(Own1 *a, Own2 *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+    C_803236c8(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
         a28->f114.b0 = 1;
         f7c.b5 = 0; m7d = 0; m80 = 0; m64 = 0; m74 = -1.0f;
         f7c.b0 = 0; f7c.b1 = 1; f7c.b3 = 0; f7c.b6 = 0; f7c.b7 = 0;
@@ -28,13 +28,13 @@ struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad
         m6c = m6c * m6c;
     }
     virtual ~C_803236c8(); };
-struct D_80323680 : C_803236c8 { float m84; char pad88[4]; float m8c, m90; Node n94;
-    D_80323680(Own1 *a, Own2 *b, int c, int d); virtual ~D_80323680(); };
-D_80323680::D_80323680(Own1 *a, Own2 *b, int c, int d) : C_803236c8(a, b, c, d) {
+struct ZombieReach : C_803236c8 { float m84; char pad88[4]; float m8c, m90; Node n94;
+    ZombieReach(CombatManager *a, Character *b, int c, int d); virtual ~ZombieReach(); };
+ZombieReach::ZombieReach(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
     Node *p = &n94;
     p->vt = D_8032369C; p->b = (int)b; p->fn = fn_8013e900;
     p->next = sda13_m7078; sda13_m7078 = p;
     p->vt = D_80323690;
-    m84 = 8.0f * fn_80206100(&sda13_m6630);
+    m84 = 8.0f * Rng_float(&sda13_m6630);
     m90 = 100.0f; m8c = 100.0f;
 }

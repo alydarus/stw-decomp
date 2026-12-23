@@ -11,7 +11,7 @@ extern G g_x;
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *__construct_new_array(void *, void *, void *, int, int);
 extern "C" void *fn_80268b30(int, const char *, const char *, int, int);
-extern "C" V8 *fn_80062af0(void *, int);
+extern "C" V8 *Table_get_word(void *, int);
 extern "C" void fn_80292e00(void);
 extern "C" void fn_802930f8(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803102e0
@@ -32,7 +32,7 @@ extern "C" void fn_80292d18(Obj *o, int a) {
     }
     o->arr = (El *)__construct_new_array(fn_80268b30(0x760, D_80342558, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)fn_80292e00, (void *)fn_802930f8, 0x90, 13);
     for (i = 0; i < 13; i++) {
-        V8 *v = fn_80062af0(g_x.f18, 0x41);
+        V8 *v = Table_get_word(g_x.f18, 0x41);
         o->arr[i].v = *v;
         o->arr[i].on = 1;
     }

@@ -21,7 +21,7 @@ extern "C" char sda_m6630;
 extern "C" u8 fn_8015b128(int);
 extern "C" u8 fn_8015b440(int);
 extern "C" u8 fn_80066434(Character *);
-extern "C" int fn_80206120(char *, int);
+extern "C" int Rng_int(char *, int);
 extern "C" void fn_8007bad8(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -60,12 +60,12 @@ u8 fn_801d29f4(Ent_GENERIC_CHAT_MANAGER *chat, Character *e) {
         case 0x17:
         case 0x21:
         case 0x4a:
-            if (chat->male_chat_count) w = chat->male_chat[fn_80206120(&sda_m6630, chat->male_chat_count - 1)];
+            if (chat->male_chat_count) w = chat->male_chat[Rng_int(&sda_m6630, chat->male_chat_count - 1)];
             break;
         case 0x18:
         case 0x22:
         case 0x4b:
-            if (chat->female_chat_count) w = chat->female_chat[fn_80206120(&sda_m6630, chat->female_chat_count - 1)];
+            if (chat->female_chat_count) w = chat->female_chat[Rng_int(&sda_m6630, chat->female_chat_count - 1)];
             break;
         }
         if (w) {

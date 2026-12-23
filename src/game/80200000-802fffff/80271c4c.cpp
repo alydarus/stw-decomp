@@ -43,7 +43,8 @@ struct L1 : B {
     L1() { m1c = 0; *(int *)((char *)this + 0x18) = 0; *(int *)((char *)this + 0x14) = 0; }
     virtual ~L1();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 struct L2_8033aa88 : L1 { int m20, m24, m28, m2c, m30, m34; int m38; L2_8033aa88() { m38 = 0; } virtual ~L2_8033aa88(); };
@@ -51,7 +52,7 @@ struct L3_80340628 : L2_8033aa88 { char padz[0x58 - 0x3c]; L3_80340628() {} virt
 struct V4 { float x, y, z, w; };
 struct Desc { V4 p; float a, b; bool f; };
 struct S { char p[0xc]; V4 pos; char q[0x38 - 0x1c]; float a, b; int f; };
-void fn_8028f6a0(void *, Desc *);
+extern "C" void fn_8028f6a0(void *, Desc *);
 extern "C" L3_80340628 *fn_80271c4c(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0x58, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);

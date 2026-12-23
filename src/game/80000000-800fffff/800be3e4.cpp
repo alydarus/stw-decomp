@@ -42,7 +42,7 @@ extern "C" u32 strlen(char *);
 extern "C" void fn_800765fc(D2 *, int, int);
 extern "C" int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 extern "C" void fn_800bf40c(O *, int, int, int, int, int, int, int);
-extern "C" void fn_800bf8cc(O *);
+extern "C" void Hide__5ScoreFv(O *);
 extern "C" void fn_800c0044(char *);
 extern "C" void fn_800bfcec(char *, u32, C4 *, V4 *, int, int, f32);
 extern "C" u32 fn_800bffb4(f32, int);
@@ -186,7 +186,7 @@ extern "C" void fn_800be3e4(O *o) {
             o->x60 = 0;
             fn_800bf40c(o, 0, o->x6c, 0, o->x64, o->x70, o->x68, 0);
         } else {
-            fn_800bf8cc(o);
+            Hide__5ScoreFv(o);
             clr(o->x0, o->x4, 2);
             clr(o->x8, o->xc, 0x15);
             o->x2e = 0;

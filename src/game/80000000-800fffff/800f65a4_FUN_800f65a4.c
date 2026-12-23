@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 M2C_UNK fn_800f65d4();
 
-s32 fn_800f65a4(s32 arg0) {
+s32 __ct__11It_800f65a4FRC11It_800f65a4(s32 arg0) {
     fn_800f65d4();
     return arg0;
 }

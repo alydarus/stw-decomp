@@ -29,7 +29,7 @@ struct Projectile {
 };
 
 extern "C" M44 *fn_801bcda0(M44 *, float, float, float);
-extern "C" void fn(SpritePool *pool, const Projectile *shot) {
+extern "C" void fn_801b744c(SpritePool *pool, const Projectile *shot) {
     static MI I;
     M44 m;
     m = I.v;

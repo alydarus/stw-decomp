@@ -5,9 +5,9 @@
 
 struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
 struct T { char p[0x2c]; Obj *o[6]; };
-unsigned char chk(T *); void fin(T *, int);
+extern "C" unsigned char fn_80066434(T *); extern "C" void Entity_set_enabled(T *, int);
 void fn_801f5c50(T *t) {
   unsigned i; int o;
   for (i = 0, o = 0; i < 6; i++, o += 4) { Obj *ob = t->o[i]; if (ob) ob->v5(); }
-  if (chk(t)) fin(t, 0);
+  if (fn_80066434(t)) Entity_set_enabled(t, 0);
 }

@@ -16,7 +16,7 @@ extern float sda_m7e24;
 extern float sda_m7e28;
 extern struct G *fn_80155e18(void);
 extern void fn_8014a9a4(struct G *);
-extern void fn_80022bbc(struct Activity *, int);
+extern void __dt__8ActivityFv(struct Activity *, int);
 struct Activity *Act97_Hydra151_dtor(struct Activity *p) {
     if (p != 0) {
         s8 i;
@@ -55,7 +55,7 @@ struct Activity *Act97_Hydra151_dtor(struct Activity *p) {
             }
         }
         fn_8014a9a4(fn_80155e18());
-        fn_80022bbc(p, 0);
+        __dt__8ActivityFv(p, 0);
     }
     return p;
 }
