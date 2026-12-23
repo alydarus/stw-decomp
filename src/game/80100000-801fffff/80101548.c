@@ -1,26 +1,53 @@
-/* 80101548 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80101548 */
+/* 80101548 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80101548; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800f124c uses colour and hidden/second. 801017dc identifies the name. 800f5c40 indexes handlers at +88.
+    800f47d4 calls actions at +b8..+cc with +b0/+b4 and decrements the timer at +d0. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { int x[0x50/4]; int a[4]; int b[4]; int c[4]; char m80[4]; u8 b84; u8 b85; char p86[2]; int t[10]; int xb0; int xb4; int xb8, xbc, xc0, xc4, xc8, xcc, xd0; char pd4[0xec - 0xd4]; char *vt; } O;
+
+struct Widget {
+    int x[0x50 / 4];
+    int colour[4];
+    int colourStep[4];
+    int targetColour[4];
+    struct StringNode *name;
+    u8 hidden, second;
+    char p86[2];
+    struct Action *handlers[10];
+    struct Widget *widget;
+    struct Menu *menu;
+    struct Action *onAnimationEnd;
+    struct Action *onMoveEnd;
+    struct Action *onResizeEnd;
+    struct Action *onRotationEnd;
+    struct Action *onColourEnd;
+    struct Action *onTimerEnd;
+    int timer;
+    char pd4[0xec - 0xd4];
+    char *vtable;
+};
+
 extern char D_803230cc[];
 extern void fn_80007f3c(void *);
-static inline void tail(O *o, int z) {
+
+static inline void tail(struct Widget *o, int z) {
     int i;
-    o->b84 = z;
-    o->b85 = z;
-    o->xb8 = z;
-    o->xbc = z;
-    o->xc0 = z;
-    o->xc4 = z;
-    o->xc8 = z;
-    o->xcc = z;
-    o->xd0 = z;
-    o->xb0 = z;
-    o->xb4 = z;
-    for (i = z; i < 10; i++) o->t[i] = z;
+    o->hidden = z;
+    o->second = z;
+    o->onAnimationEnd = NULL;
+    o->onMoveEnd = NULL;
+    o->onResizeEnd = NULL;
+    o->onRotationEnd = NULL;
+    o->onColourEnd = NULL;
+    o->onTimerEnd = NULL;
+    o->timer = z;
+    o->widget = NULL;
+    o->menu = NULL;
+    for (i = z; i < 10; i++) {
+        o->handlers[i] = NULL;
+    }
 }
-O *fn_80101548(O *o) {
-    o->vt = D_803230cc;
+
+struct Widget *fn_80101548(struct Widget *o) {
+    o->vtable = D_803230cc;
     o->x[2] = 0;
     o->x[3] = 0;
     o->x[4] = 0;
@@ -39,19 +66,19 @@ O *fn_80101548(O *o) {
     o->x[17] = 0;
     o->x[18] = 0;
     o->x[19] = 0;
-    o->a[0] = 0x800000;
-    o->a[1] = 0x800000;
-    o->a[2] = 0x800000;
-    o->a[3] = 0x800000;
-    o->b[0] = 0;
-    o->b[1] = 0;
-    o->b[2] = 0;
-    o->b[3] = 0;
-    o->c[0] = 0x800000;
-    o->c[1] = 0x800000;
-    o->c[2] = 0x800000;
-    o->c[3] = 0x800000;
-    fn_80007f3c(o->m80);
+    o->colour[0] = 0x800000;
+    o->colour[1] = 0x800000;
+    o->colour[2] = 0x800000;
+    o->colour[3] = 0x800000;
+    o->colourStep[0] = 0;
+    o->colourStep[1] = 0;
+    o->colourStep[2] = 0;
+    o->colourStep[3] = 0;
+    o->targetColour[0] = 0x800000;
+    o->targetColour[1] = 0x800000;
+    o->targetColour[2] = 0x800000;
+    o->targetColour[3] = 0x800000;
+    fn_80007f3c(&o->name);
     tail(o, 0);
     return o;
 }

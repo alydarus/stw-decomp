@@ -1,32 +1,41 @@
-/* 80106834 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80106834 */
+/* 80106834 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80106834; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* DOL 802fa74e and 802fa753 hold "true" and "false". 80112240 indexes the word block and 80008ab0 returns the string data. */
 #include "match/ctx.h"
-typedef signed char s8;
-typedef unsigned short u16;
-extern char D_802fa548[];
+
+struct WordBlock;
+extern struct {
+    char pad0[0x206];
+    s8 trueText[5];
+    s8 falseText[6];
+} D_802fa548;
 extern u16 sda_m78b8;
-extern void *fn_80112240(void *, void *);
-extern u16 *fn_80008ab0(void *);
-int fn_80106834(void *a, void *b) {
-    s8 *s;
-    u16 *p;
-    void *t;
-    t = fn_80112240(a, b);
-    s = (s8 *)(D_802fa548 + 0x206);
-    p = fn_80008ab0(t);
-    while (sda_m78b8 != *p && (u16)*s == *p) {
+extern const u32 *fn_80112240(const struct WordBlock *, u32);
+extern const u16 *fn_80008ab0(const void *);
+
+int fn_80106834(const struct WordBlock *words, u32 index) {
+    const s8 *text;
+    const u16 *p;
+    const u32 *word;
+
+    word = fn_80112240(words, index);
+    text = D_802fa548.trueText;
+    p = fn_80008ab0(word);
+    while (sda_m78b8 != *p && (u16)*text == *p) {
         p++;
-        s++;
+        text++;
     }
-    if (*s == *p) goto yes;
-    t = fn_80112240(a, b);
-    s = (s8 *)(D_802fa548 + 0x20b);
-    p = fn_80008ab0(t);
-    while (sda_m78b8 != *p && (u16)*s == *p) {
+    if (*text == *p) goto found;
+
+    word = fn_80112240(words, index);
+    text = D_802fa548.falseText;
+    p = fn_80008ab0(word);
+    while (sda_m78b8 != *p && (u16)*text == *p) {
         p++;
-        s++;
+        text++;
     }
-    if (*s == *p) goto yes;
+    if (*text == *p) goto found;
     return 0;
-yes:
+
+found:
     return 1;
 }
