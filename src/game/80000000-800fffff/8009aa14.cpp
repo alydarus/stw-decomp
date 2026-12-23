@@ -4,7 +4,7 @@
 
 typedef unsigned char u8;
 struct Str { Str(const char *); ~Str(); char *get(); };
-struct PackedFile { char p[0x1c]; PackedFile(); ~PackedFile(); void close(); virtual void s0(); virtual u8 open(char *, int); };
+struct PackedFile { char p[0x1c]; PackedFile(); ~PackedFile(); void Close(); virtual void s0(); virtual u8 open(char *, int); };
 extern "C" char D_802f48f0[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
@@ -21,7 +21,7 @@ void O::fn(void *a, const char *name) {
         op(&f, s.get());
     }
     load(&f, a);
-    f.close();
+    f.Close();
     strcpy(buf, name);
     strcat(buf, D_802f48f0 + 0x1ab);
     u8 ok;
@@ -34,5 +34,5 @@ void O::fn(void *a, const char *name) {
         return;
     }
     load(&f, a);
-    f.close();
+    f.Close();
 }

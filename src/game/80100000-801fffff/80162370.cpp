@@ -5,7 +5,7 @@
 struct Str { Str(const char *); ~Str(); char *get(); };
 struct PackedFile {
     char p0[4]; char *beg; char *end; char *base; char *fend; char *cur; char p18[4];
-    PackedFile(); ~PackedFile(); void close();
+    PackedFile(); ~PackedFile(); void Close();
     virtual void v0(); virtual u8 open(char *, int); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual u8 fill(); virtual void seek();
 };
@@ -77,7 +77,7 @@ extern "C" void fn_80162370(void *self) {
                 Str s(path1);
                 r = op(&f, s.get());
             }
-            if (r) f.close();
+            if (r) f.Close();
         }
     }
     D_80361bf8[0] = cur;
@@ -217,5 +217,5 @@ extern "C" void fn_80162370(void *self) {
             }
         }
     }
-    f.close();
+    f.Close();
 }

@@ -11,7 +11,7 @@ typedef unsigned int u32;
 struct PackedFile {
     PackedFile();
     ~PackedFile();
-    void close();
+    void Close();
     int x0; char *lo; char *end; char *base; char *x10; char *pos; int x18;
     virtual void v8();
     virtual u8 open(char *, int);
@@ -127,7 +127,7 @@ void fn_80062420(Models *m, int lang)
     char *text = (char *)fn_80268b30(names.Size(), D_80316cb0, "model_database.cpp", 0x248, 0x20);
     rd(&names, text, names.Size());
     fn_8023dedc(text + 4);
-    names.close();
+    names.Close();
     PackedFile st;
     if (!OpenFile(&st, path)) return;
     char *headerMem = new char[sizeof(Header) + 0x40];
@@ -148,7 +148,7 @@ void fn_80062420(Models *m, int lang)
     m->data = new char[size + 0x40];
     char *data = align(m->data, sda2_m7254);
     rd(&st, data, size);
-    st.close();
+    st.Close();
     sda_m7508 = h->x10;
     StaticModelArray_Alloc(m, h->count, "static models");
     u32 n = m->count;

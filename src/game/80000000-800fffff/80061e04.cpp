@@ -12,7 +12,7 @@ typedef float f32;
 struct PackedFile {
     PackedFile();
     ~PackedFile();
-    void close();
+    void Close();
     int x0; char *lo; char *end; char *base; int x10; char *pos; int x18;
     virtual void v8();
     virtual u8 open(char *, int);
@@ -105,7 +105,7 @@ extern "C" void fn_80061e04(T *t) {
         else p = (u32 *)(mem + (sda2_m7258 - r));
     }
     rd(&st, p, size);
-    st.close();
+    st.Close();
     p[0] = Sw(p[0]);
     p[1] = Sw(p[1]);
     p[2] = Sw(p[2]);

@@ -11,7 +11,7 @@ typedef unsigned int u32;
 struct PackedFile {
     PackedFile();
     ~PackedFile();
-    void close();
+    void Close();
     int x0; char *lo; char *end; char *base; int x10; char *pos; int x18;
     virtual void v8();
     virtual u8 open(char *, int);
@@ -149,7 +149,7 @@ extern "C" void fn_80062b00(M *m) {
         rd(&f1, mem, n);
     }
     for (u32 *w = (u32 *)p; w < (u32 *)(p + n); w++) *w = Sw(*w);
-    f1.close();
+    f1.Close();
     fn_80205df0(D_803d843c, D_802ec9e0 + 0x2ad);
     {
         char e2[12] = "\\MODELS.MTL";
@@ -181,7 +181,7 @@ extern "C" void fn_80062b00(M *m) {
         x = Read32(&f2);
         m->x8[i] = Sw(m->x8[i]);
     }
-    f2.close();
+    f2.Close();
     fn_80205df0(D_803d843c, D_802ec9e0 + 0x31d);
     idx_800a90cc(D_8038b774);
     fn_800614dc(m->x170);

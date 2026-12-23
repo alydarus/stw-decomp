@@ -8,7 +8,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 extern "C" void CopyBytes(void *, u32, u32);
 struct PackedFile {
-    PackedFile(); ~PackedFile(); void close();
+    PackedFile(); ~PackedFile(); void Close();
     char p0[4]; u32 start; u32 end; u32 base; char p10[4]; u32 cur; char p18[4];
     virtual void v0(); virtual u8 open(char *, int); virtual void v2(); virtual void v3(); virtual void v4(); virtual int fill(void *, u32); virtual void v6(); virtual void refill();
     int read(void *dst, u32 n) {
@@ -146,7 +146,7 @@ extern "C" void fn_80067368(O *o) {
     seek(&f, h->x10 + 4);
     n4 = n3 - 4;
     f.read(o->x3c, n4);
-    f.close();
+    f.Close();
     EntityArray_alloc(&o->xc, h->x14 + 200, "entities");
     for (i = 0; i < o->x10; i++) o->xc[i] = 0;
     o->x30 = o->x34 = h->x14;
