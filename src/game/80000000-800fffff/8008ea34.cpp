@@ -22,25 +22,26 @@ static const char *earlierText[2] = {
 };
 struct F {
     F();
-    ~F();
     int x0, x4;
     char *x8;
     int xc;
     char *x10;
     char *x14;
     int x18;
-    virtual void v0();
-    virtual void open(void *, int);
-    virtual void v2();
-    virtual void f5();
-    virtual void v4();
-    virtual void v5();
-    virtual u8 fill();
+    /* vtable 0x803115f0; f_<address> is the function the table holds in that slot */
+    virtual ~F();    /* 0x8000ba74 */
+    virtual void open(void *, int);    /* 0x8000b0e8 */
+    virtual void Close_8000bbc8();
+    virtual void f_8000bc7c();
+    virtual void f_8000c120();
+    virtual void f_8000bcac();
+    virtual u8 fill_8000bee4();
+    virtual void f_8000c0b8();
     void Open(void *p) { open(p, 0); }
-    void F5() { f5(); }
-    char Get() { if (x14 == x8 && !fill()) return -1; return *x14++; }
+    void F5() { f_8000bc7c(); }
+    char Get() { if (x14 == x8 && !fill_8000bee4()) return -1; return *x14++; }
 };
-struct G : F { G() {} ~G() {} };
+struct G : F { G() {} virtual ~G() {} /* 0x8000c280 */ virtual void open(void *, int); /* 0x8000b0c8 */ };    /* vtable 0x80311618 */
 typedef struct T { int a; } T;
 typedef struct DisplayAttributes {
     u8 mutiweighted, standard, shiney, metallic;
