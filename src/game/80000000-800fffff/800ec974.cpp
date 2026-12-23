@@ -26,7 +26,6 @@ struct Palette {
 extern "C" {
 extern char D_8031d160[];            /* difficulty menu text buffer */
 extern u8 D_803a7b14[];
-extern char D_802f9f40[];            /* this file's string pool; +0x36c = "vu1 render" */
 char *strncpy(char *, const char *, unsigned long);
 }
 enum { KEYS = 358, PADS = 24 };
@@ -117,6 +116,75 @@ struct Profile {
         name[0x1f] = 0;
     }
 };
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9f40
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+/* text of the functions that come before this one in the file, in pool order from 0x802fa0eb */
+static const char *earlierText[55] = {
+    "<",
+    ">",
+    "=",
+    "<=",
+    ">=",
+    "!=",
+    "+",
+    "-",
+    "*",
+    "/",
+    "%d",
+    "%f",
+    "%.02f",
+    "%.03f",
+    "",
+    "Back",
+    "checkpoint: %d",
+    "No checkpoint",
+    "Cross on Bone '%s' (%d)",
+    "MOVIE.LRF",
+    "debug_menu.sav",
+    "\n",
+    "\n\n",
+    "Warning-->",
+    "normal",
+    "sparring",
+    "superman",
+    "invincible",
+    "PCP addict",
+    "damage magnet",
+    "deadman",
+    "survivor",
+    "VIP",
+    "duno???",
+    "Camera",
+    "Missile",
+    "Standard",
+    "Traversible",
+    "Pathfind",
+    "col type: Unknown",
+    "Stone",
+    "Wood",
+    "Metal",
+    "Earth",
+    "Gravel",
+    "Fence",
+    "Stone_slippy",
+    "Wood_slippy",
+    "Metal_slippy",
+    "Earth_slippy",
+    "Gravel_slippy",
+    "Fence_slippy",
+    "Fire",
+    "Fall_to_floor",
+    "col material: Unknown",
+};
+
 /* shared header statics */
 Half g1(0x7fff);
 Half g2(0x4000);
@@ -124,4 +192,4 @@ static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
 static DebugOptions goptions;
 static TextLines glines;
-static Profile gprofile(D_802f9f40 + 0x36c);
+static Profile gprofile("vu1 render");

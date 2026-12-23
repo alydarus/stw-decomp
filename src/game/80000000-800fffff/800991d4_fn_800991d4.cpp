@@ -115,7 +115,6 @@ extern "C" {
 extern f32 D_80360434[];
 extern int sda_m6630;
 extern u8 sda_m7068[2];
-extern char D_802f4638[];
 f32 fn_80206100(int *seed);
 void fn_80134e9c(void *, Hit *, f32);
 void fn_80127128(void *);
@@ -126,6 +125,20 @@ void fn_80020610(React *, const V4 &, f32, f32);
 void fn_8007bad8(const char *, ...);
 s32 fn_8007bb7c(void);
 }
+
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4638
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* text of the functions that come before this one in the file, in pool order from 0x802f47aa */
+static const char *earlierText[1] = {
+    "MEDUSA_BEAM_SOUND",
+};
 
 static inline void release(MsgRing *ring, int kind) {
     int n;
@@ -171,7 +184,7 @@ static inline void tell(Hit *h, Body *b) {
             }
             if (++at == 10) at = 0;
         } while (at != first);
-        fn_8007bad8(D_802f4638 + 0x184);
+        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
         fn_8007bb7c();
         m = 0; /* ring full: the original stores through the null slot below (see header) */
     post:

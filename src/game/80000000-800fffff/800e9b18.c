@@ -11,7 +11,6 @@ extern u32 D_804575a0[];
 extern G D_80358f58;
 extern char D_803a871c[];
 extern char D_8031d160[];
-extern char D_802f9f40[];
 extern u8 sda_m7cc0;
 extern void fn_800ec1a8(O *);
 extern void fn_80043c9c(E *, int);
@@ -19,6 +18,34 @@ extern void fn_801471d8(void *, void *);
 extern void fn_800ebe44(O *);
 extern void fn_800e9c94(O *);
 extern void strcpy(char *, const char *);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9f40
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+/* text of the functions that come before this one in the file, in pool order from 0x802fa0eb */
+static const char *earlierText[14] = {
+    "<",
+    ">",
+    "=",
+    "<=",
+    ">=",
+    "!=",
+    "+",
+    "-",
+    "*",
+    "/",
+    "%d",
+    "%f",
+    "%.02f",
+    "%.03f",
+};
+
 void fn_800e9b18(O *o) {
     o->x797 = 0;
     fn_800ec1a8(o);
@@ -46,7 +73,7 @@ void fn_800e9b18(O *o) {
     o->x795 = 0;
     o->x796 = 0;
     o->x7c0 = 0;
-    strcpy(D_8031d160 + 0x600, D_802f9f40 + 0x1d4);
+    strcpy(D_8031d160 + 0x600, "");
     if (o->x78c == 0x14) {
         o->x78c = 0;
         o->x788 = 0;
