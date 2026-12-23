@@ -27,16 +27,16 @@ struct TT { char p[0x2d8]; int a, b; };
 extern "C" void *fn_8015e8dc(TT *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
-struct O { char p[0x20]; TT *x20; char q[0x6c - 0x24]; int x6c, x70; char r[0x78 - 0x74]; H h; };
+struct O { char p[0x20]; TT *owner; char q[0x6c - 0x24]; int state, prev_state; char r[0x78 - 0x74]; H h; };
 extern "C" void fn_80031b34(O *o) {
-    o->x70 = o->x6c;
-    o->x6c = 2;
-    { TT *t = o->x20; t->a = 0xd3; t->b = 0; }
+    o->prev_state = o->state;
+    o->state = 2;
+    { TT *t = o->owner; t->a = 0xd3; t->b = 0; }
     if (!o->h.valid()) {
-        void *r = fn_8015e8dc(o->x20, 0x34);
+        void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
-            fn_80180b20(&o->h, (char *)o->x20 + 0x14);
+            fn_80180b20(&o->h, (char *)o->owner + 0x14);
         }
     }
 }

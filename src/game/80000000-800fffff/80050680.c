@@ -14,8 +14,8 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Bt;
 typedef struct { f32 m[16]; } Mtx;
-typedef struct { char p[4]; int x4; char p8[0x61c - 8]; int x61c; char p620[4]; u8 x624[6]; u8 x62a; } T;
-typedef struct { char p[0x3c]; C3 x3c; char p3f[0x7a - 0x3f]; Bt x7a; } S;
+typedef struct { char p[4]; int x4; char p8[0x61c - 8]; int battle_table; char p620[4]; u8 bone_map[6]; u8 x62a; } T;
+typedef struct { char p[0x3c]; C3 gore_colour; char p3f[0x7a - 0x3f]; Bt flags_7a; } S;
 typedef struct {
     char p[0x14]; float pos_x, pos_y, pos_z; char p20[0xb4 - 0x20]; int xb4; char pb8[0xc4 - 0xb8]; int char_type;
     char pc8[0x188 - 0xc8]; T *skeleton; Mtx *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x233 - 0x1b0]; Bt flags233;
@@ -150,7 +150,7 @@ static inline u8 idx(O *o) {
     u8 i;
     if (o->skeleton == 0) return 0;
     i = o->skeleton->x62a;
-    if (i >= o->skeleton->x4) i = o->skeleton->x624[0];
+    if (i >= o->skeleton->x4) i = o->skeleton->bone_map[0];
     return i;
 }
 static inline int idx2(O *o) { return (s8)idx(o); }
@@ -158,10 +158,10 @@ static inline Mtx *bone(O *o) {
     u8 i;
     if (o->skeleton == 0) return &D_80350938;
     i = o->skeleton->x62a;
-    if (i >= o->skeleton->x4) i = o->skeleton->x624[0];
+    if (i >= o->skeleton->x4) i = o->skeleton->bone_map[0];
     return &o->bone_matrices[i];
 }
-static inline C3 col(O *o) { return o->stats->x3c; }
+static inline C3 col(O *o) { return o->stats->gore_colour; }
 
 static inline void hitA(O *a, V4 *v, s16 n) {
     C3 c = col(a);
@@ -200,7 +200,7 @@ void fn_80050680(O *a, O *b, u8 flag)
         default:
             break;
         case 0x32:
-            if (b->skeleton->x61c == 0x52) {
+            if (b->skeleton->battle_table == 0x52) {
                 set4(&vel, 0.0f, 3.0f * fn_80206100(&sda_m6630) + 3.0f, 0.0f, w);
                 n = 0xf;
             } else {
@@ -236,13 +236,13 @@ void fn_80050680(O *a, O *b, u8 flag)
             break;
         }
         case 0x66:
-            if (flag && a->stats->x7a.b1) {
+            if (flag && a->stats->flags_7a.b1) {
                 fn_80053cf0(a);
                 fn_80206810(a->order_next);
                 return;
             }
         case 0x45: case 0x48: case 0x49: case 0x4a:
-            if (flag && a->stats->x7a.b0) {
+            if (flag && a->stats->flags_7a.b0) {
                 a->flags233.b3 = 1;
                 kind = 0xc;
                 dustPos(&v2, w);
@@ -258,7 +258,7 @@ void fn_80050680(O *a, O *b, u8 flag)
             }
             break;
         }
-    } else if (flag && b->stats->x7a.b3) {
+    } else if (flag && b->stats->flags_7a.b3) {
         a->flags233.b3 = 1;
         kind = 0xc;
         dustPos(&v2, w);

@@ -60,8 +60,8 @@ struct O {
 };
 typedef struct P { char p[0x20]; char x20[0x38]; int x58; char p5c[4]; int x60; char p64[0x88 - 0x64]; u8 x88; } P;
 struct A {
-    char p[0x1c]; u8 b1c_0 : 1, b1c_1 : 1, b1c_2 : 6; char p1d[3]; O *x20; char p24[0x50 - 0x24];
-    unsigned int x50; char x54[0x10]; char x64[0x20]; float x84; P *x88; u8 x8c;
+    char p[0x1c]; u8 b1c_0 : 1, b1c_1 : 1, b1c_2 : 6; char p1d[3]; O *owner; char p24[0x50 - 0x24];
+    unsigned int squad_filter; char x54[0x10]; char place[0x20]; float x84; P *x88; u8 started;
 };
 extern "C" {
 extern float sda2_m7c40;
@@ -74,8 +74,8 @@ extern void fn_80230ec4(P *);
 static inline void inl(A *a) {
     O *o;
     a->b1c_1 = 0;
-    o = a->x20;
-    if (a->x50) o->b239_3 = 1;
+    o = a->owner;
+    if (a->squad_filter) o->b239_3 = 1;
     fn_800666ac(a);
     if (!a->b1c_1 && o->order_cur == a) fn_800440ec(o, o->order_default, 1);
 }
@@ -97,12 +97,12 @@ static inline int getId(P *p) {
 extern "C" void fn_800333d0(A *a) {
     O *o;
     u8 c;
-    c = a->x8c;
-    if (c && a->x20->char_type == 0x10 && a->x20->activity_id != 0x68) {
+    c = a->started;
+    if (c && a->owner->char_type == 0x10 && a->owner->activity_id != 0x68) {
         inl(a);
         return;
     }
-    o = a->x20;
+    o = a->owner;
     if (o->activity_id != 0x68 && !o->b23a_5) {
         unsigned int id; int s;
         P *p;
@@ -110,11 +110,11 @@ extern "C" void fn_800333d0(A *a) {
         if (c) {
             o->walk_activity = 0xd3;
             o->walk_state = 0;
-            a->x8c = 0;
+            a->started = 0;
         }
-        if (!a->x20->b24c_1) return;
-        if (!a->x20->xb8()) {
-            if (!fn_800ed910(&a->x20->walk_activity, a->x64, 1, 1, 0, sda2_m7c40)) return;
+        if (!a->owner->b24c_1) return;
+        if (!a->owner->xb8()) {
+            if (!fn_800ed910(&a->owner->walk_activity, a->place, 1, 1, 0, sda2_m7c40)) return;
         }
         p = a->x88;
         id = 0x144;
@@ -134,8 +134,8 @@ extern "C" void fn_800333d0(A *a) {
             break;
         }
         if (p) p = (P *)p->x20;
-        fn_80021620((u8 *)a->x20 + 0x24c, s, a->x54, (char *)p, a->x84);
-        a->x8c = 1;
+        fn_80021620((u8 *)a->owner + 0x24c, s, a->x54, (char *)p, a->x84);
+        a->started = 1;
         if (!f) fn_80230ec4(a->x88);
     } else if (o->b23a_5) {
         inl(a);

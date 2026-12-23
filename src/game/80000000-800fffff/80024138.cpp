@@ -47,7 +47,7 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 struct V4 { f32 x, y, z, w; };
 struct An { char p[0xc]; u16 xc; };
 struct Tb { char p[0xc]; An *arr[0x100]; };
-struct S310 { char p[0x2c]; f32 x2c; };
+struct S310 { char p[0x2c]; f32 attack_speed; };
 struct K { char p[4]; f32 x4; char p8[8]; };
 extern "C" {
 void fn_8007b3ec(void *);
@@ -101,7 +101,7 @@ static inline void Tick(T *t) {
     static f32 s2 = 0.083333336f;
     if (t->x40 >= s2) {
         Own *me = t->x4;
-        f32 spd = me->stats->x2c;
+        f32 spd = me->stats->attack_speed;
         me->Start(t->x44, t->x3c, spd, 1);
         t->x48.a0 = 0;
     }
@@ -170,14 +170,14 @@ extern "C" void fn_80024138(T *t) {
                     me->Start(0x9c, 0.0f, 1.0f, 8);
                 } else if (t->x3c < 0.1f) {
                     me = t->x4;
-                    me->Start(st, 0.0f, me->stats->x2c, 2);
+                    me->Start(st, 0.0f, me->stats->attack_speed, 2);
                 } else {
                     me = t->x4;
                     if (me->anim_frame < a->xc - 2) {
-                        me->Start(st, t->x3c - 0.1f, me->stats->x2c, 2);
+                        me->Start(st, t->x3c - 0.1f, me->stats->attack_speed, 2);
                     } else {
                         f32 time = t->x3c - 0.1f;
-                        me->StartOnce(st, time, me->stats->x2c);
+                        me->StartOnce(st, time, me->stats->attack_speed);
                     }
                 }
             }

@@ -7,7 +7,7 @@ typedef float f32;
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); } };
 struct Bt { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
-struct Q { char p0[0x10]; f32 x10; };
+struct Q { char p0[0x10]; f32 target_angular_velocity; };
 struct P { char p0[0x14]; V4 pos; };
 struct A {
     char p0[0x14];
@@ -65,7 +65,7 @@ extern "C" void fn_8000eef8(S *s) {
         f32 yaw = s->x4->yaw;
         f32 cur = yaw;
         f32 v = adiff(ang, yaw);
-        f32 lim = s->x4->stats->x10 * D_80360434[1];
+        f32 lim = s->x4->stats->target_angular_velocity * D_80360434[1];
         if (fn_80012ad0(&v) > lim) {
             s->x0.c = 0;
             if (v > lim) {

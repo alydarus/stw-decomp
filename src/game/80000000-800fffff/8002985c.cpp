@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/FP/bitf1t/act1a.h"
-struct RA { char p[0x3c]; unsigned char x3c; };
+struct RA { char p[0x3c]; unsigned char weapon; };
 struct AT { char p[0xc]; RA *e[1]; };
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -29,7 +29,7 @@ D_80311b48::D_80311b48(Owner *o, Owner *t, unsigned char f, int st) : Activity(o
     if (t->char_type == 0x34) x28 = 3.1415927f;
     else x28 = 0.0f;
     if (f) {
-        x30 = ((RA **)(x20->skeleton + 0xc))[x20->state]->x3c;
+        x30 = ((RA **)(x20->skeleton + 0xc))[x20->state]->weapon;
         owner->f233.b6 = 0;
         owner->f233.b7 = 0;
         f4 = 0;

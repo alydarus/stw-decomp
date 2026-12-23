@@ -7,7 +7,7 @@
  */
 #include "match/ctx.h"
 
-typedef struct Progress { char p0[0x2c]; int x2c; } Progress;
+typedef struct Progress { char p0[0x2c]; int arrows; } Progress;
 typedef struct Ent {
     char p0[0xbc];
     Progress *progress;
@@ -51,7 +51,7 @@ extern "C" void fn_8002c480(Ctl *c)
             e->aim_target = 0;
         }
     }
-    if (FUN_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->x2c) {
+    if (FUN_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->arrows) {
         fn_8002c7e0(c);
     } else if (fn_8005650c(c->ent)) {
         fn_80056514(c->ent);

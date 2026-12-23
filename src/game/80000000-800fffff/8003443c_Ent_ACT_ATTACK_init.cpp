@@ -11,25 +11,25 @@ struct Ent_ACT_ATTACK {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void v35();
     char p4[0x2c - 0x4];
-    int x2c[6];
+    int reaction_codes[6];
     char p44[0x54 - 0x44];
     int target;
     int kind;
     char p5c[0x64 - 0x5c];
-    u8 x64;
+    u8 can_finish;
 };
 extern "C" void Ent_ACT_ATTACK_init(Ent_ACT_ATTACK *o, int kind, int target) {
     o->target = target;
     o->kind = kind;
     if (o->kind == 3 || o->kind == 4 || o->kind == 0) {
-        o->x64 = 1;
+        o->can_finish = 1;
     } else {
-        o->x2c[0] = 5;
-        o->x2c[1] = 5;
-        o->x2c[2] = 5;
-        o->x2c[3] = 5;
-        o->x2c[4] = 10;
-        o->x2c[5] = 10;
+        o->reaction_codes[0] = 5;
+        o->reaction_codes[1] = 5;
+        o->reaction_codes[2] = 5;
+        o->reaction_codes[3] = 5;
+        o->reaction_codes[4] = 10;
+        o->reaction_codes[5] = 10;
     }
     o->v35();
 }

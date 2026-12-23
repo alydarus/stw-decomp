@@ -56,7 +56,7 @@ typedef struct Act_8002b7f4 {
 
 typedef struct C0_8002b7f4 {
     char p0[0x1c];
-    u8 x1c;
+    u8 rage_mode;
 } C0_8002b7f4;
 
 /* pos_x..pos_w as in include/include/character_generated.h: fn_80204340 reads +0x14..+0x20 of its third argument
@@ -75,9 +75,9 @@ struct Ch_8002b7f4 {
 
 typedef struct O_8002b7f4 {
     char p0[0x20];
-    Ch_8002b7f4 *x20;
+    Ch_8002b7f4 *owner;
     char p24[0x58 - 0x24];
-    In_8002b7f4 **x58;
+    In_8002b7f4 **pad;
 } O_8002b7f4;
 
 extern "C" {
@@ -117,44 +117,44 @@ static inline u8 fn_b6_80385970(In_8002b7f4 *in) {
 }
 
 extern "C" void fn_8002b7f4(O_8002b7f4 *o) {
-    Act_8002b7f4 *a = &o->x20->activity;
+    Act_8002b7f4 *a = &o->owner->activity;
 
-    if (a->x0.b1 && (a->x8 == 10 || a->x8 == 0 || a->x8 == 0x1b || a->x8 == 3) && !o->x20->power->x1c) {
+    if (a->x0.b1 && (a->x8 == 10 || a->x8 == 0 || a->x8 == 0x1b || a->x8 == 3) && !o->owner->power->rage_mode) {
         u8 changed = 0;
-        int old = o->x20->weapon_kind;
+        int old = o->owner->weapon_kind;
 
-        if (fn_b7_80385970(*o->x58)) {
-            fn_80022afc(&o->x20->activity);
-            a = &o->x20->activity;
+        if (fn_b7_80385970(*o->pad)) {
+            fn_80022afc(&o->owner->activity);
+            a = &o->owner->activity;
             if (a->x8 == 0x1b) {
                 fn_8001ee28(a);
             }
-            fn_80056190(o->x20);
+            fn_80056190(o->owner);
             changed = 1;
         }
-        if (fn_b6_80385970(*o->x58)) {
-            fn_80022afc(&o->x20->activity);
-            a = &o->x20->activity;
+        if (fn_b6_80385970(*o->pad)) {
+            fn_80022afc(&o->owner->activity);
+            a = &o->owner->activity;
             if (a->x8 == 0x1b) {
                 fn_8001ee28(a);
             }
-            fn_8005625c(o->x20);
+            fn_8005625c(o->owner);
             changed = 1;
         }
-        if (changed && old != o->x20->weapon_kind) {
-            switch (o->x20->weapon_kind) {
+        if (changed && old != o->owner->weapon_kind) {
+            switch (o->owner->weapon_kind) {
             case 0:
-                fn_80204340(&D_803af484, 0x41, o->x20);
+                fn_80204340(&D_803af484, 0x41, o->owner);
                 break;
             case 3:
             case 5:
-                fn_80204340(&D_803af484, 0x42, o->x20);
+                fn_80204340(&D_803af484, 0x42, o->owner);
                 break;
             case 1:
-                fn_80204340(&D_803af484, 0x43, o->x20);
+                fn_80204340(&D_803af484, 0x43, o->owner);
                 break;
             case 2:
-                fn_80204340(&D_803af484, 0x44, o->x20);
+                fn_80204340(&D_803af484, 0x44, o->owner);
                 break;
             }
         }

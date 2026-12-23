@@ -19,7 +19,7 @@ struct V4 {
     void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
     void scale(f32 s) { x *= s; y *= s; z *= s; }
 };
-struct P { char p[0x28]; f32 x28; char p2c[0x38 - 0x2c]; f32 x38; };
+struct P { char p[0x28]; f32 offset_z; char p2c[0x38 - 0x2c]; f32 impact_time; };
 struct PT { char p[0xc]; P *xc[3]; void *x18; void *x1c; };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
@@ -162,8 +162,8 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
     {
         V4 t;
         P *p = o->skeleton->xc[st];
-        fn_8003d900(p, &t, 0, (int)(p->x38 / 0.05f));
-        x24.set(0.0f, 0.0f, -(t.z + p->x28), w);
+        fn_8003d900(p, &t, 0, (int)(p->impact_time / 0.05f));
+        x24.set(0.0f, 0.0f, -(t.z + p->offset_z), w);
     }
     x24.scale(o->x184);
     if (st == 0x145) x24.sub(0.0f, 0.0f, 0.5f);

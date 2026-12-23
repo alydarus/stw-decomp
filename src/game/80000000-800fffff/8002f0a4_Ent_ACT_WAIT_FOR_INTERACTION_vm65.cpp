@@ -21,11 +21,11 @@ struct Character {
 /* vtable 80314324 */
 struct Ent_ACT_WAIT_FOR_INTERACTION {
     char p0[0x1c - 0x0];
-    Bits x1c;
+    Bits order_flags;
     char p1d[0x20 - 0x1d];
     Character *owner;
     char p24[0x50 - 0x24];
-    u32 x50;
+    u32 squad_filter;
 };
 extern "C" {
 void fn_800440ec(Character *, int, int);
@@ -33,9 +33,9 @@ void fn_800666ac(Ent_ACT_WAIT_FOR_INTERACTION *);
 }
 /* the order ends: its owner goes on to the next one. Finish() in exact 8002f450 is the same code inlined */
 extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm65(Ent_ACT_WAIT_FOR_INTERACTION *o) {
-    o->x1c.b6 = 0;
+    o->order_flags.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->flags239.b4 = 1;
+    if (o->squad_filter) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
+    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }

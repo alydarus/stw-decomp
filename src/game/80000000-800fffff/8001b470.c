@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { char p[0x10]; float x10; } S;
+typedef struct { char p[0x10]; float target_angular_velocity; } S;
 typedef struct { char p[0x50]; float yaw; char p54[0x1c4 - 0x54]; u8 yawChanged; char p1c5[0x233 - 0x1c5]; F8 f233; char p234[0x310 - 0x234]; S *stats; } A;
 typedef struct { char p[4]; A *x4; char p8[0x44 - 8]; u8 x44; } O;
 extern float D_80360434[];
@@ -16,7 +16,7 @@ static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); 
 u8 fn_8001b470(O *o, float t) {
     float cur = o->x4->yaw;
     float d = wrap(t - cur, 6.2831855f);
-    float step = o->x4->stats->x10 * D_80360434[1];
+    float step = o->x4->stats->target_angular_velocity * D_80360434[1];
     float lim;
     if (o->x44) lim = 2.0f * step;
     else lim = 20.0f * step;

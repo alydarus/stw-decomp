@@ -7,20 +7,20 @@
 
 typedef struct O {
     u8 pad0[0x14];
-    f32 x14, x18, x1c;
-    u8 pad20[0xac - 0x20];
-    f32 xac;
+    f32 pos_x, pos_y, pos_z;
+    u8 pos_w[0xac - 0x20];
+    f32 height;
     u8 padb0[0xc4 - 0xb0];
-    s32 xc4;
+    s32 char_type;
 } O;
 
 u8 fn_800489fc(O *o, f32 *p) {
     f32 dx, dy, dz;
-    if (o->xc4 == 31) {
-        dz = o->x1c - p[2];
-        dx = o->x14 - p[0];
-        dy = o->x18 - p[1];
-        dy += 0.5f * o->xac;
+    if (o->char_type == 31) {
+        dz = o->pos_z - p[2];
+        dx = o->pos_x - p[0];
+        dy = o->pos_y - p[1];
+        dy += 0.5f * o->height;
         if (dx * dx + dy * dy + dz * dz < 2.25f) {
             return 1;
         }

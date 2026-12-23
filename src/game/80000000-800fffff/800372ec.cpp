@@ -8,7 +8,7 @@ typedef unsigned int u32;
 #define V8 virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
 struct VB { V8 };
 struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Q { u32 x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; };
+struct Q { u32 x0; char p4[0x78 - 4]; void *link; char p7c[0x82 - 0x7c]; u16 active; u32 id; };
 struct H { u32 x0; u32 x4; BF x8; char p9[3]; Q **xc; };
 struct Pl { char p0[0xbc]; BF *progress; char pc0[0x23a - 0xc0]; BF flags23a; char p23b[0x24c - 0x23b]; BF activity_flags; BF activity_flags2; };
 struct Ct { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7();
@@ -52,8 +52,8 @@ static inline u8 valid(H *h) {
         void *me = h;
         u32 id = h->x0;
         u8 ok = 0;
-        if (me == q->x78 && id == q->x84) {
-            if (q->x82 || (q->x0 && fn_80264810(q))) ok = 1;
+        if (me == q->link && id == q->id) {
+            if (q->active || (q->x0 && fn_80264810(q))) ok = 1;
         }
         return ok;
     }

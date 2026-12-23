@@ -18,7 +18,7 @@ struct Ent { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 };
 struct Src { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V3 *v98(); };
 struct Act {
-    char p0[0x20]; Ent *ent; char p24[0x34]; Src *x58; V4 tgt; int state; int x70; f32 timer; char x78[4]; unsigned int x7c;
+    char p0[0x20]; Ent *ent; char p24[0x34]; Src *flee_point; V4 tgt; int state; int prev_state; f32 timer; char sound_link[4]; unsigned int sound;
 };
 extern "C" {
 extern f32 D_80360434[];
@@ -66,7 +66,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
 {
     u8 f;
     f32 w;   /* ORIGINAL READS UNSET VALUE: never written; set4(&o->tgt, .., w) stores it (DOL stfs f31, 0x68(r31), f31 only saved / restored) (fix for PC port) */
-    if (o->x7c) fn_8018072c(o->x78, &o->ent->pos);
+    if (o->sound) fn_8018072c(o->sound_link, &o->ent->pos);
     f = 0;
     {
         u8 b = o->ent->activity.b0;
@@ -82,7 +82,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         }
         break;
     case 1:
-        if (fn_800edea0(&o->ent->walk_activity, o->x58->v98(), 0x14, 0.3f)) {
+        if (fn_800edea0(&o->ent->walk_activity, o->flee_point->v98(), 0x14, 0.3f)) {
             fn_80031944(o);
         } else if (o->ent->x2f4 > 16.0f && o->timer <= sda2_m7c70) {
             fn_800324d8(o);
@@ -202,7 +202,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
                     return;
                 }
             }
-            if (fn_8003af04(o->ent, o->x58->v98(), 0.5f) || o->x70 == 3) fn_80031a14(o);
+            if (fn_8003af04(o->ent, o->flee_point->v98(), 0.5f) || o->prev_state == 3) fn_80031a14(o);
             else FUN_80031c20(o);
         }
         break;

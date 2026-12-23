@@ -4,7 +4,7 @@
 
 #include "match/FP/act1t/act1.h"
 struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-struct HX { char p[0x658]; float x658; };
+struct HX { char p[0x658]; float hitbox_radius0; };
 struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *skeleton; };
 struct D_80311bc0 : Activity {
     float x10; float x14; H *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; B8 x3a; unsigned char x3b;
@@ -15,7 +15,7 @@ D_80311bc0::D_80311bc0(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x
     x3a.b2 = 1;
     if (h) {
         o->attack_target = h;
-        x14 = h->skeleton->x658;
+        x14 = h->skeleton->hitbox_radius0;
         x14 = x14 - 0.4f;
         if (x14 < 0.0f) x14 = 0.0f;
     } else {

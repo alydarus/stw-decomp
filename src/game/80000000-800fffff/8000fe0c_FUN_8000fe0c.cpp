@@ -22,7 +22,7 @@ struct V3 {
     V3(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
     V3 operator-(const V3 &b) const { return V3(x - b.x, y - b.y, z - b.z); }
 };
-struct C0 { char p0[0x1d]; u8 x1d; };
+struct C0 { char p0[0x1d]; u8 guard; };
 struct B { char p0[0x14]; V3 x14; };
 struct A {
     char p0[0x14]; V3 pos;
@@ -60,7 +60,7 @@ extern "C" void FUN_8000fe0c(O *o) {
     u8 r = 0;
     u8 has = 0;
     if (o->x14 == 2 && o->x4->char_type == 0) {
-        if (o->x4->power->x1d) {
+        if (o->x4->power->guard) {
             fn_800495f0(o->x4, 0x100);
         } else {
             fn_800495f0(o->x4, 8);

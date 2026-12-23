@@ -41,7 +41,7 @@ struct Activities {
 };
 /* bone index bytes at +0x624: [0] default, [2] and [3] used here; +4 is the bone count */
 struct Skel { char p0[4]; int n; char p8[0x624 - 8]; u8 slot[4]; };
-struct Stats { char p0[0x7a]; BF8 x7a; };
+struct Stats { char p0[0x7a]; BF8 flags_7a; };
 extern M44 D_80350938;
 
 struct Character {
@@ -95,7 +95,7 @@ extern "C" void FUN_8005363c(Character *o, Character *q) {
         p.y = o->ground_y;
         o->pos = p;
         o->flags234.b0 = 0;
-        if (o->stats->x7a.b7) {
+        if (o->stats->flags_7a.b7) {
             o->flags233.b4 = 1;
             fn_80054124(D_804792c0, o);
         }

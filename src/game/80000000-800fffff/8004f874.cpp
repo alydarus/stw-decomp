@@ -43,7 +43,7 @@ struct Stats {
     char p0[0x52];
     short maxHealth;
     char p54[0x77 - 0x54];
-    u8 x77;
+    u8 flags_77;
 };
 struct Character {
     virtual void v0();
@@ -184,7 +184,7 @@ int fn_8004f874(Character *c, Vec3 *speed) {
     if (!c->flags235.b7) return 0;
     bool immune = c->flags5d0.b3 || c->mode == 2 || c->mode == 3;
     if (immune) damage = 0;
-    else if ((c->stats->x77 >> 4) & 3) damage = c->health;
+    else if ((c->stats->flags_77 >> 4) & 3) damage = c->health;
     else {
         float hardness = Sqrt(speed->x * speed->x + speed->y * speed->y + speed->z * speed->z);
         static float soft = 14.0f;

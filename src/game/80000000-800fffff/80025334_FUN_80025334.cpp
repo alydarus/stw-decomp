@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Stats { char p0[0x2c]; f32 x2c; };
+struct Stats { char p0[0x2c]; f32 attack_speed; };
 struct Unit { char p0[0xc4]; int char_type; char pc8[0x18]; char anim[0xb4]; int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_time_prev; f32 anim_frame_err; int anim_frame_end; int anim_id; Bits anim_flags; char p1b1[0x82]; Bits flags233; char p234[0xdc]; Stats *stats; };
 struct O { u16 x0_10 : 6, x0_6 : 4, x0_0 : 6; char p2[2]; Unit *x4; char p8[0x10]; Unit *x18; char p1c[0x18]; u8 x34; char p35[3]; u8 x38; u8 x39; char p3a[0x32]; u8 x6c; char p6d[3]; Bits x70; };
 extern "C" void fn_8007b3ec(void *);
@@ -57,7 +57,7 @@ extern "C" void fn_80025334(O *o) {
         if (anim == 91) next = 96;
     }
     if (next != 388) {
-        Play(u, next, u->stats->x2c, false);
+        Play(u, next, u->stats->attack_speed, false);
         o->x0_6 = 2;
         o->x70.b7 = 0;
         o->x6c = 0;

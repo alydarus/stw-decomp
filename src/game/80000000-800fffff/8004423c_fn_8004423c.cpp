@@ -14,7 +14,7 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 
-struct Anim { u8 prefix[0x61c]; int x61c; };
+struct Anim { u8 prefix[0x61c]; int battle_table; };
 struct Tm {
     u8 p0[0x40];
     f32 m40[16];
@@ -80,7 +80,7 @@ void fn_8004423c(O *o, Tb *t, int st, const V3 *p, f32 s) {
         for (u8 i = 0; i <= n; i++) {
             if (o->x1c0->e[i]) {
                 o->anim.set(o->x1c0->e[i]);
-                fn_800e8bf0(&D_803a314c[o->anim.xa8->x61c], &o->anim);
+                fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
             }
         }
     }
@@ -107,5 +107,5 @@ void fn_8004423c(O *o, Tb *t, int st, const V3 *p, f32 s) {
     fn_8005a91c(o->weapon_kind, o->char_type);
     o->x5a0 = 0.35f + p->z;
     fn_8008c868(o->path, o);
-    fn_800e8bf0(&D_803a314c[o->anim.xa8->x61c], &o->anim);
+    fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
 }

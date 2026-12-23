@@ -26,8 +26,8 @@
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 static inline f32 magXZ2(const V3 &v) { return v.x * v.x + v.z * v.z; }
 struct M44 { f32 m[16]; };
-struct E { char p0[0x20]; f32 x20; char p24[0x3c - 0x24]; s8 x3c; };
-struct K { int x0; int x4; int x8; E *xc[0x186]; u8 x624[0x23]; };
+struct E { char p0[0x20]; f32 offset_x; char p24[0x3c - 0x24]; s8 weapon; };
+struct K { int x0; int x4; int x8; E *xc[0x186]; u8 bone_map[0x23]; };
 struct N {
     char p0[0xa8]; K *xa8; M44 *xac; char pb0[4];
     int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[3];
@@ -75,8 +75,8 @@ static inline M44 *fn_x22cf0(O *o, int id) {
     if (!sk) return &D_8034de30;
     s8 c = id;
     u8 b = c;
-    if (c < 0x23) b = sk->x624[c];
-    if (b >= sk->x4) b = sk->x624[0];
+    if (c < 0x23) b = sk->bone_map[c];
+    if (b >= sk->x4) b = sk->bone_map[0];
     return &o->anim.xac[b];
 }
 static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
@@ -99,8 +99,8 @@ extern "C" void FUN_80027f74(A *s)
 {
     E *e = s->x4->anim.xa8->xc[s->x4->anim.xcc];
     V3 v[4];
-    if (fn_80012ad0(&e->x20) > 0.1f) {
-        fn_80029604(s, e->x20 < 0.0f);
+    if (fn_80012ad0(&e->offset_x) > 0.1f) {
+        fn_80029604(s, e->offset_x < 0.0f);
     } else {
         fn_8002312c(s);
     }
@@ -108,7 +108,7 @@ extern "C" void FUN_80027f74(A *s)
         return;
     }
     {
-        int k = e->x3c;
+        int k = e->weapon;
         fn_8005ab3c(&s->x4->weapon_kind, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
     }
     if (s->x18->power && fn_801ee234(s->x18->power)) {

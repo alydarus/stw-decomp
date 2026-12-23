@@ -42,7 +42,7 @@ struct PadInput {
 };
 struct FighterInput {
     char p0[0x2ec];
-    PadInput **x2ec;
+    PadInput **input;
 };
 struct GrabState;
 struct Fighter {
@@ -73,10 +73,10 @@ struct Class_v8032e4c4 : Class_v80316cf0 {
 struct Stream {
     u32 x0;
     u8 gap4[0x74];
-    void *x78;
+    void *link;
     u8 gap7c[6];
-    u16 x82;
-    u32 x84;
+    u16 active;
+    u32 id;
 };
 struct Sound {
     u32 x0;
@@ -128,8 +128,8 @@ static inline u8 playing(Sound *h)
         Stream *s = *h->xc;
         u32 serial = h->x0;
         u8 yes = 0;
-        if (h == s->x78 && serial == s->x84) {
-            if (s->x82 != 0 || (s->x0 != 0 && fn_80264810(s)))
+        if (h == s->link && serial == s->id) {
+            if (s->active != 0 || (s->x0 != 0 && fn_80264810(s)))
                 yes = 1;
         }
         return yes;
@@ -202,7 +202,7 @@ void fn_80037584(GrabState *g)
 {
     if (g->fighter->f234.f02) return;
     fn_80037ec8(g);
-    PadInput **pad = g->fighter->progress->x2ec;
+    PadInput **pad = g->fighter->progress->input;
     if (pad_08_new(*pad) && fn_801919c4(g->victim)) fn_8019194c(g->victim);
     fn_80191a78(g->victim, pad_01_held(*pad));
     if (g->victim->x44 == 2) {

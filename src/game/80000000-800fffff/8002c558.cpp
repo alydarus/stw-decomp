@@ -20,7 +20,7 @@ struct Unit {
 };
 inline Unit *UnitRef::get() { if (unit && id != unit->x6) unit = 0; return unit; }
 inline void UnitRef::set(Unit *u) { unit = u; if (u) id = u->x6; }
-struct Pad { char p0[4]; u8 x4; char p5[0x18 - 5]; V4 x18; };
+struct Pad { char p0[4]; u8 x4; char p5[0x18 - 5]; V4 dir; };
 struct Ctl { char p0[0x20]; Unit *unit; char p24[0x58 - 0x24]; Pad *pad; char p5c[0xb9 - 0x5c]; u8 xb9; char pba[2]; f32 xbc; };
 extern "C" {
 extern f32 D_80360434[];
@@ -78,7 +78,7 @@ extern "C" void fn_8002c558(Ctl *c) {
     if (pick) {
         V4 dir;
         if (c->pad->x4) {
-            dir = c->pad->x18;
+            dir = c->pad->dir;
         } else {
             dir.x = 0.0f;
             dir.y = 0.0f;

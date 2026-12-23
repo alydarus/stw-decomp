@@ -14,9 +14,9 @@ struct V3 {
 };
 struct V4 : V3 { f32 w; };
 inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
-struct C { char p[0x31]; u8 x31; };
+struct C { char p[0x31]; u8 frames_to_impact; };
 struct Tb { char p[0xc]; C *arr[0x100]; };
-struct S310 { char p[0x10]; f32 x10; };
+struct S310 { char p[0x10]; f32 target_angular_velocity; };
 struct K { char p[4]; f32 x4; char p8[8]; };
 struct A {
     char p0[0x14];
@@ -103,7 +103,7 @@ extern "C" void fn_8001d4ec(O *o)
 {
     if (o->f0.a2) return;
     A *a = o->x4;
-    f32 lim = 0.05f * (f32)a->skeleton->arr[a->anim_id]->x31;
+    f32 lim = 0.05f * (f32)a->skeleton->arr[a->anim_id]->frames_to_impact;
     if (!o->f40.a1) {
         V3 d(o->x24.x - a->pos.x, o->x24.y - a->pos.y, o->x24.z - a->pos.z);
         if (lenXZ(&d) > 0.1f * 0.1f) {
@@ -121,7 +121,7 @@ extern "C" void fn_8001d4ec(O *o)
         f32 from = o->x4->yaw;
         int n = turns(to - from);
         f32 d = to - from - 6.2831855f * n;
-        f32 m = o->x4->stats->x10 * D_80360434.x4;
+        f32 m = o->x4->stats->target_angular_velocity * D_80360434.x4;
         f32 c = d;
         if (d < -m) c = -m;
         else if (d > m) c = m;

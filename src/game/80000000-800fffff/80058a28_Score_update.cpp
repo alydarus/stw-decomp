@@ -7,7 +7,7 @@ typedef float f32;
 struct T0 { float x0; float x4; float x8; };
 struct Character_80058a28;
 struct Activity_80058a28 { unsigned short flags; Character_80058a28 *owner; int id; void *vtbl; char data[0x70]; };
-struct Character_80058a28 { char p0[0x1ac]; int anim_id; char p1b0[0x24c - 0x1b0]; Activity_80058a28 activity; char p2cc[0x598 - 0x2cc]; int x598; };
+struct Character_80058a28 { char p0[0x1ac]; int anim_id; char p1b0[0x24c - 0x1b0]; Activity_80058a28 activity; char p2cc[0x598 - 0x2cc]; int enemy_count; };
 struct R_80058a28 { int x0; f32 x4; f32 x8; f32 xc; f32 x10; };
 struct M_80058a28 {
     int x0;
@@ -21,8 +21,8 @@ struct M_80058a28 {
     int x1d4;
 };
 struct S_80058a28 {
-    char p0[4]; int x4; char p8[4]; int xc; char p10[4]; int x14; u32 x18; int x1c; f32 x20; f32 x24; char p28[8];
-    int x30; int x34; M_80058a28 m; int x210; char p214; u8 x215;
+    char p0[4]; int x4; char p8[4]; int xc; char p10[4]; int style_pending; u32 combo_count; int combo_pending; f32 combo_timer; f32 kill_timer; char p28[8];
+    int total; int x34; M_80058a28 m; int difficulty; char p214; u8 combo_open;
 };
 extern "C" {
 extern void *D_804575a0[];
@@ -73,7 +73,7 @@ static inline void pick(S_80058a28 *s, f32 dt) {
     int best;
     int i;
     best = s->m.x1c4;
-    if (static_cast<Character_80058a28 *>(sda_m7708)->x598 > 0) {
+    if (static_cast<Character_80058a28 *>(sda_m7708)->enemy_count > 0) {
         rr = s->m.r;
         for (i = 0; i < 4; i++) {
             e = &rr[i];
@@ -107,38 +107,38 @@ void Score_update(S_80058a28 *s) {
         pick(s, dt);
     }
     v = s->m.x1c4;
-    if (s->x210 < v) s->x210 = v;
-    if (s->x210 > v) s->x210 = v;
-    s->x20 -= D_80360434.x4;
-    if (s->x18 != 0 && s->x20 < 0.0f) {
-        if (s->x18 >= 5) {
-            s->x30 += s->x1c;
-            s->x1c = 0;
+    if (s->difficulty < v) s->difficulty = v;
+    if (s->difficulty > v) s->difficulty = v;
+    s->combo_timer -= D_80360434.x4;
+    if (s->combo_count != 0 && s->combo_timer < 0.0f) {
+        if (s->combo_count >= 5) {
+            s->total += s->combo_pending;
+            s->combo_pending = 0;
             Hud_score_popup_close(sda_m7504);
-            s->x215 = 0;
+            s->combo_open = 0;
         }
-        s->x20 = 0.0f;
-        s->x18 = 0;
+        s->combo_timer = 0.0f;
+        s->combo_count = 0;
     }
     static f32 lim = 30.0f;
-    s->x24 -= D_80360434.x4;
-    if (s->x24 < 0.0f) {
-        s->x24 = 0.0f;
-    } else if (s->x24 > lim) {
+    s->kill_timer -= D_80360434.x4;
+    if (s->kill_timer < 0.0f) {
+        s->kill_timer = 0.0f;
+    } else if (s->kill_timer > lim) {
         int amt;
         int n;
-        n = s->x210;
+        n = s->difficulty;
         amt = 2500;
         if (n == 0) amt >>= 1;
         if (n == 2) amt <<= 1;
         if (n == 3) amt <<= 2;
         if (fn_80206140(&sda_m6630, 0, 100) < n * 25) fn_801cf390(0x20);
-        fn_800bf40c(sda_m7504, 1, amt, -1, s->x210 + 0x20, 0, 0, 1);
-        s->x30 += amt;
-        s->x24 = 0.0f;
+        fn_800bf40c(sda_m7504, 1, amt, -1, s->difficulty + 0x20, 0, 0, 1);
+        s->total += amt;
+        s->kill_timer = 0.0f;
     }
-    s->x34 = s->x1c;
+    s->x34 = s->combo_pending;
     s->x34 += s->xc;
-    s->x34 += s->x14;
+    s->x34 += s->style_pending;
     s->x34 += s->x4;
 }

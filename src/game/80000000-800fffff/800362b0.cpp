@@ -58,10 +58,10 @@ struct EB {
     virtual V4 *pos();
 };
 struct E : EB { char p4[0x30]; void *x34; char p38[0x14]; u8 x4c; char p4d[0x18c - 0x4d]; E *next; };
-struct D0 { char p0[0x28]; float x28; char p2c[8]; float x34; };
-struct M188 { char p0[0xd0]; D0 *xd0; };
+struct D0 { char p0[0x28]; float offset_z; char p2c[8]; float travel; };
+struct M188 { char p0[0xd0]; D0 *attack1_anim; };
 struct T { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; M188 *skeleton; char p18c[0x2d8 - 0x18c]; int walk_activity; int walk_state; };
-struct O { char p0[0x20]; T *x20; char p24[0x58 - 0x24]; E *x58; u8 x5c; char p5d[3]; V4 x60; V4 x70; float x80; };
+struct O { char p0[0x20]; T *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
 
 extern E *sda13_m6450;
 extern "C" u8 fn_8022f000(E *, V4 *, float *, T *);
@@ -91,24 +91,24 @@ extern "C" int fn_800362b0(O *o)
     E *e;
     E *best;
     float bd;
-    if (o->x58 && o->x58->x34) flag = 0;
+    if (o->object && o->object->x34) flag = 0;
     e = sda13_m6450;
     best = 0;
     bd = 10000.0f;
     for (; e; e = e->next) {
         if (e->x34 && e->x4c) {
-            V4 d = *e->pos() - o->x20->pos; V4 *pd = &d;
+            V4 d = *e->pos() - o->owner->pos; V4 *pd = &d;
             float l = d.len2();
             if (l < bd) { bd = l; best = e; }
         }
     }
     if (best) {
-        if (best != o->x58) {
-            o->x58 = best;
-            o->x5c = fn_8022f000(o->x58, &o->x60, &o->x80, o->x20);
-            float h = o->x20->skeleton->xd0->x34 + o->x20->skeleton->xd0->x28;
-            if (o->x5c) {
-                float a = wrap(o->x80);
+        if (best != o->object) {
+            o->object = best;
+            o->slot = fn_8022f000(o->object, &o->slot_pos, &o->slot_yaw, o->owner);
+            float h = o->owner->skeleton->attack1_anim->travel + o->owner->skeleton->attack1_anim->offset_z;
+            if (o->slot) {
+                float a = wrap(o->slot_yaw);
                 V4 v(0.0f, 0.0f, h); V4 *pv = &v;
                 {
                     /* [FD1d] rotation written out in this block only (the other two use roty): a f29 / c f28 as in the DOL;
@@ -121,36 +121,36 @@ extern "C" int fn_800362b0(O *o)
                     v.x = x * c + z * s;
                     v.z = x * -s + z * c;
                 }
-                o->x70 = o->x60 + v;
-                o->x80 += 3.1415927f;
+                o->stand_pos = o->slot_pos + v;
+                o->slot_yaw += 3.1415927f;
             } else {
-                float a = wrap(o->x80);
+                float a = wrap(o->slot_yaw);
                 V4 v(0.0f, 0.0f, 5.0f); V4 *pv = &v;
                 roty(v, a);
-                o->x70 = o->x60 + v;
+                o->stand_pos = o->slot_pos + v;
             }
-            T *t = o->x20;
+            T *t = o->owner;
             t->walk_activity = 0xd3;
             t->walk_state = 0;
         }
     } else if (flag) {
         for (e = sda13_m6450; e; e = e->next) {
             if (e->x34) {
-                V4 d = *e->pos() - o->x20->pos; V4 *pd = &d;
+                V4 d = *e->pos() - o->owner->pos; V4 *pd = &d;
                 float l = d.len2();
                 if (l < bd) { bd = l; best = e; }
             }
         }
         if (best) {
-        o->x58 = best;
-        o->x5c = fn_8022f000(o->x58, &o->x60, &o->x80, o->x20);
+        o->object = best;
+        o->slot = fn_8022f000(o->object, &o->slot_pos, &o->slot_yaw, o->owner);
         {
-            float a = wrap(o->x80);
+            float a = wrap(o->slot_yaw);
             V4 v(0.0f, 0.0f, 5.0f); V4 *pv = &v;
             roty(v, a);
-            o->x70 = o->x60 + v;
+            o->stand_pos = o->slot_pos + v;
         }
-        T *t = o->x20;
+        T *t = o->owner;
         t->walk_activity = 0xd3;
         t->walk_state = 0;
         } else return 0;

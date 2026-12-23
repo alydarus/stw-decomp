@@ -13,21 +13,21 @@ struct Unit { char p0[0x24c]; Anim activity; bool Moving() {
         if (activity.x0.b5 || activity.x0.b6) moving = true;
         return moving;
     } };
-struct O { char p0[0x20]; Unit *x20; char p24[0x40]; f32 x64; char p68[0xc]; u32 x74; };
+struct O { char p0[0x20]; Unit *owner; char p24[0x40]; f32 heading; char p68[0xc]; u32 facing_entity_id; };
 extern "C" char D_8035b330[];
 extern "C" void fn_8001fdd8(Anim *, int, int, f32);
 extern "C" void fn_8001fe58(Anim *, int, f32);
 extern "C" u8 fn_80066434(Entity *);
 extern "C" Entity *fn_8006a218(void *, u32);
 extern "C" void fn_80033ed8(O *o) {
-    Unit *u = o->x20;
+    Unit *u = o->owner;
     Anim *anim = &u->activity;
     if (anim->x8 != 5 && u->Moving()) {
-        if (o->x74) {
-            Entity *e = fn_8006a218(D_8035b330, o->x74);
-            if (e && fn_80066434(e)) fn_8001fdd8(&o->x20->activity, e->v36(), 388, 0.0f);
+        if (o->facing_entity_id) {
+            Entity *e = fn_8006a218(D_8035b330, o->facing_entity_id);
+            if (e && fn_80066434(e)) fn_8001fdd8(&o->owner->activity, e->v36(), 388, 0.0f);
         } else {
-            fn_8001fe58(anim, 388, o->x64);
+            fn_8001fe58(anim, 388, o->heading);
         }
     }
 }

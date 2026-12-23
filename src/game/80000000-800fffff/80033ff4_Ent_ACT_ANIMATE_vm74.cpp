@@ -31,11 +31,11 @@ struct Ent_ACT_ANIMATE {
     char p0[0x20 - 0x0];
     Character *owner;
     char p24[0x62 - 0x24];
-    u8 x62;
+    u8 stop_on_leave;
 };
 extern "C" void fn_8001e79c(Activity *, int);
 extern "C" void Ent_ACT_ANIMATE_vm74(Ent_ACT_ANIMATE *o) {
-    if (o->x62) {
+    if (o->stop_on_leave) {
         Character *c = o->owner;
         if (!c->flags234.b7 && !c->flags234.b6) {
             c->activity.Restart();

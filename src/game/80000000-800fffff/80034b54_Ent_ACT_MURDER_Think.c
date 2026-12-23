@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef short s16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0x233]; struct F8 f233; struct F8 f234; char p235; struct F8 f236; char p237[0x24c - 0x237]; struct F8 f24c; struct F8 f24d; char p24e[0x254 - 0x24e]; int activity_id; char p258[0x31a - 0x258]; s16 health_hp; } E;
-typedef struct { char p[0x20]; E *x20; char p24[0x54 - 0x24]; u8 x54; } O;
+typedef struct { char p[0x20]; E *owner; char p24[0x54 - 0x24]; u8 death_on_ground; } O;
 extern void fn_800468e0(E *, int, int, int);
 extern void fn_80021034(struct F8 *, int, int);
 extern void fn_80020d5c(struct F8 *, int, int, int);
@@ -20,25 +20,25 @@ static inline void setb(E *e) {
 }
 void Ent_ACT_MURDER_Think(O *o) {
     E *e;
-    o->x20->f236.a0 = 1;
-    if (o->x20->f233.a1) return;
-    fn_800468e0(o->x20, o->x20->health_hp, 0, 1);
-    e = o->x20;
+    o->owner->f236.a0 = 1;
+    if (o->owner->f233.a1) return;
+    fn_800468e0(o->owner, o->owner->health_hp, 0, 1);
+    e = o->owner;
     if (e->f234.a0) return;
-    if (o->x54) {
+    if (o->death_on_ground) {
         if (e->activity_id == 0x40) return;
         setb(e);
-        fn_80021034(&o->x20->f24c, 0, 1);
+        fn_80021034(&o->owner->f24c, 0, 1);
         return;
     }
     setb(e);
-    e = o->x20;
-    if (e->f234.a1 || o->x54) {
+    e = o->owner;
+    if (e->f234.a1 || o->death_on_ground) {
         fn_80021034(&e->f24c, 0, 0);
     } else if (e->f234.a0) {
         fn_80020d5c(&e->f24c, 0, 0xf, 0);
     } else {
         int v = 0xb6;
-        fn_80020f54(&o->x20->f24c, 0, &v);
+        fn_80020f54(&o->owner->f24c, 0, &v);
     }
 }

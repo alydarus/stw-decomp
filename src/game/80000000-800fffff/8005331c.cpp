@@ -24,7 +24,7 @@ struct Activity {
 static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 rage_mode; };
-struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 x77; char p78; Bits x79; };
+struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags_77; char p78; Bits flags_79; };
 struct CombatManager { char p0[0x138]; int battle_mode; };
 struct Skeleton { char p0[0x61c]; int damage_table; };
 struct Character {
@@ -100,8 +100,8 @@ u8 fn_8005331c(Character *victim, Character *attacker) {
     }
     if (victim->flags234.b0) can_die = 0;
     if (kill && can_die) {
-        if ((victim->flags5d0.b1 || victim->flags235.b4) && victim->stats->x79.b4) {
-            if (victim->stats->x79.b4) {
+        if ((victim->flags5d0.b1 || victim->flags235.b4) && victim->stats->flags_79.b4) {
+            if (victim->stats->flags_79.b4) {
                 victim->shield_strength = victim->shield_strength - 4000;
                 if (victim->shield_strength <= 0) {
                     fn_800a0954(&victim->stats, 0);

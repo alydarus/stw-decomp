@@ -50,8 +50,8 @@ struct V4_8002ccf4 {
 };
 typedef struct A_8002ccf4 { char p0[0x14]; V4_8002ccf4 pos; char p24[0x50 - 0x24]; f32 yaw; char p54[0xbc - 0x54]; F8_8002ccf4 *progress; char pc0[0x24c - 0xc0]; struct { struct { F8_8002ccf4 flags; char rest[0x7f]; } activity; A_8002ccf4 *activity_owner; } activity_flags; } A_8002ccf4;
 typedef struct C2_8002ccf4 { int *x0; int x4; } C2_8002ccf4;
-typedef struct M_8002ccf4 { C2_8002ccf4 *x0; u8 x4; char p5[0x18 - 5]; V4_8002ccf4 x18; } M_8002ccf4;
-typedef struct O_8002ccf4 { char p0[0x20]; A_8002ccf4 *x20; char p24[0x54 - 0x24]; int x54; M_8002ccf4 *x58; char p5c[0x77 - 0x5c]; u8 x77; char p78[0xb8 - 0x78]; F8_8002ccf4 xb8; } O_8002ccf4;
+typedef struct M_8002ccf4 { C2_8002ccf4 *x0; u8 x4; char p5[0x18 - 5]; V4_8002ccf4 dir; } M_8002ccf4;
+typedef struct O_8002ccf4 { char p0[0x20]; A_8002ccf4 *owner; char p24[0x54 - 0x24]; int attack_buffer; M_8002ccf4 *pad; char p5c[0x77 - 0x5c]; u8 power_armed; char p78[0xb8 - 0x78]; F8_8002ccf4 xb8; } O_8002ccf4;
 
 
 extern "C" void fn_8001f110(void *, void *, int, int);
@@ -92,15 +92,15 @@ extern "C" u8 fn_8002ccf4(O_8002ccf4 *o) {
     u8 noRun;
     int id;
     f32 t;
-    if ((u8)fn_8007964c(*o->x58->x0->x0) || o->x77 != 0) return 0;
-    if (o->x20->activity_flags.activity.flags.a1) {
+    if ((u8)fn_8007964c(*o->pad->x0->x0) || o->power_armed != 0) return 0;
+    if (o->owner->activity_flags.activity.flags.a1) {
         t = fn_8002d144(o);
-        o->x20->progress->a5 = 0;
+        o->owner->progress->a5 = 0;
         mode = 4;
         noRun = 0;
-        if (o->x54 == 0) noRun = 1;
-        m = o->x58;
-        if (chk(m) || o->x54 == 0) {
+        if (o->attack_buffer == 0) noRun = 1;
+        m = o->pad;
+        if (chk(m) || o->attack_buffer == 0) {
             mode = 0;
         } else if (chk2(m) && o->xb8.a2) {
             mode = 1;
@@ -111,42 +111,42 @@ extern "C" u8 fn_8002ccf4(O_8002ccf4 *o) {
             V4_8002ccf4 out;
             void *r;
             if (m->x4) {
-                p = m->x18;
+                p = m->dir;
             } else {
                 p.Set(0.0f, 0.0f, 1.0f);
-                p.rotY(o->x20->yaw);
+                p.rotY(o->owner->yaw);
             }
             hit = 0;
             id = fn_8002d69c(o, mode);
-            r = fn_800547f4(o->x20, &p, 1, &hit, &out, t);
+            r = fn_800547f4(o->owner, &p, 1, &hit, &out, t);
             if (r) {
-                if (mode == 0) fn_8001f110(&o->x20->activity_flags, r, id, 0);
-                else fn_8001f914(&o->x20->activity_flags, r, id);
+                if (mode == 0) fn_8001f110(&o->owner->activity_flags, r, id, 0);
+                else fn_8001f914(&o->owner->activity_flags, r, id);
             } else if (hit) {
-                o->x20->progress->a5 = 1;
-                if (mode == 0) fn_8001f218(&o->x20->activity_flags, &out, 0x61, 0);
-                else fn_8001f990(&o->x20->activity_flags, &out, id);
+                o->owner->progress->a5 = 1;
+                if (mode == 0) fn_8001f218(&o->owner->activity_flags, &out, 0x61, 0);
+                else fn_8001f990(&o->owner->activity_flags, &out, id);
             } else if (noRun) {
-                o->x54 = 4;
+                o->attack_buffer = 4;
                 return 0;
             } else {
-                M_8002ccf4 *n = o->x58;
+                M_8002ccf4 *n = o->pad;
                 if (n->x4) {
-                    V4_8002ccf4 q = o->x20->pos + n->x18 * 10.0f;
+                    V4_8002ccf4 q = o->owner->pos + n->dir * 10.0f;
                     if (mode == 0) {
-                        fn_8001f218(&o->x20->activity_flags, &q, id, 0);
+                        fn_8001f218(&o->owner->activity_flags, &q, id, 0);
                     } else {
                         o->xb8.a2 = 0;
-                        fn_8001f990(&o->x20->activity_flags, &q, id);
+                        fn_8001f990(&o->owner->activity_flags, &q, id);
                     }
                 } else if (mode == 0) {
-                    fn_8001f298(&o->x20->activity_flags, id, 0);
+                    fn_8001f298(&o->owner->activity_flags, id, 0);
                 } else {
                     o->xb8.a2 = 0;
-                    fn_8001fa0c(&o->x20->activity_flags, id);
+                    fn_8001fa0c(&o->owner->activity_flags, id);
                 }
             }
-            o->x54 = 4;
+            o->attack_buffer = 4;
             return 1;
         }
     }

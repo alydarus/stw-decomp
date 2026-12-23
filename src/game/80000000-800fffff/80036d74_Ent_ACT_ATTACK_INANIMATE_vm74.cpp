@@ -10,12 +10,12 @@ typedef unsigned char u8;
 struct Ent_ACT_ATTACK_INANIMATE {
     char p0[0x58 - 0x0];
     void *user;
-    u8 x5c;
+    u8 slot;
 };
 extern "C" void fn_8022f274(void *, int);
 extern "C" void Ent_ACT_ATTACK_INANIMATE_vm74(Ent_ACT_ATTACK_INANIMATE *o) {
-    if (o->x5c) {
-        fn_8022f274(o->user, o->x5c);
-        o->x5c = 0;
+    if (o->slot) {
+        fn_8022f274(o->user, o->slot);
+        o->slot = 0;
     }
 }

@@ -17,7 +17,7 @@ struct Key { Bits b; char p1[11]; };
 struct KeyRef { int *id; int player; };
 struct Input { KeyRef *key; u8 x4; };
 struct Xbc { char p0[8]; f32 x8; };
-struct Owner { char p0[0x14]; V3 pos; char p20[0x50 - 0x20]; f32 x50; char p54[0xbc - 0x54]; Xbc *xbc; };
+struct Owner { char p0[0x14]; V3 pos; char p20[0x50 - 0x20]; f32 yaw; char p54[0xbc - 0x54]; Xbc *progress; };
 struct Person {
     virtual void v8();
     char p4[0x233 - 4]; Bits flags233, flags234; char p235[0x239 - 0x235]; Bits flags239;
@@ -80,7 +80,7 @@ static inline u8 Only233b1(const Person *p) {
 /* 0 / 1 value as above (li r0, 0 at 0x8002ca54, clrlwi. at 0x8002ca78) */
 static inline u8 HasXbc(const Owner *o) {
     u8 is = 0;
-    if (o->xbc && o->xbc->x8) is = 1;
+    if (o->progress && o->progress->x8) is = 1;
     return is;
 }
 extern "C" void fn_8002c7e0(S *s) {
@@ -89,7 +89,7 @@ extern "C" void fn_8002c7e0(S *s) {
     Thing *g;
     Target *t;
     if (s->input->x4 == 0) {
-        f32 angle = s->o->x50;
+        f32 angle = s->o->yaw;
         cos(angle);
         sin(angle);
     }
@@ -132,10 +132,10 @@ extern "C" void fn_8002c7e0(S *s) {
         f32 angle = 0.0f;
         int how = 2;
         Target *from = 0;
-        if (none) { from = 0; how = 2; angle = s->o->x50; }
+        if (none) { from = 0; how = 2; angle = s->o->yaw; }
         if (turned) { how = turn > 0.0f ? 1 : 0; from = t; }
-        if (lost) { from = t; how = 2; angle = s->o->x50; }
-        if (picked) { how = pick; from = t; angle = s->o->x50; }
+        if (lost) { from = t; how = 2; angle = s->o->yaw; }
+        if (picked) { how = pick; from = t; angle = s->o->yaw; }
         Target *next = fn_80054e20(s->o, from, how, angle);
         if (next) {
             if (next != t) {

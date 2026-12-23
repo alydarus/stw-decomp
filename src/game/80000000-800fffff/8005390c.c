@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct V3 { float x, y, z; } V3;
-typedef struct B { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; } B;
+typedef struct B { char p[6]; u16 x6; char p8[0xc4 - 8]; int char_type; } B;
 typedef struct C { char p[0x58]; float x58; char p5c[0x84 - 0x5c]; float x84; } C;
 typedef struct A {
     char p[0x18];
@@ -55,7 +55,7 @@ void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
     }
     fn_8009f650(a->health, b);
     fn_80040824(a, b, 0);
-    if (a->char_type == 0 || b->xc4 == 0) {
+    if (a->char_type == 0 || b->char_type == 0) {
         fn_800e288c(a->xe50);
         fn_800404ac(sda_m7708);
     }

@@ -10,7 +10,7 @@ typedef float Mtx[4][4];
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0x30]; u8 x30h : 1, kind : 7; char p31[0x3e - 0x31]; F8 x3e; } Anim;
+typedef struct { char p[0x30]; u8 x30h : 1, kind : 7; char p31[0x3e - 0x31]; F8 flags3e; } Anim;
 typedef struct { char p[0xc]; Anim *anim[0x40]; } AnimTable;
 typedef struct { char p[4]; int bones; char p8[0x624 - 8]; u8 boneOf[0x24]; } Skeleton;
 typedef struct {
@@ -84,7 +84,7 @@ void fn_8002312c(Walk *o) {
         np.z = bz + off.z;
         fn_8001e704(o, (V3 *)&np);
     }
-    if (t->x3e.a0) {
+    if (t->flags3e.a0) {
         float a = 3.1415927410125732f + ang;
         ang = a - 6.2831854820251465f * (float)nearest(a / 6.2831854820251465f);
     }

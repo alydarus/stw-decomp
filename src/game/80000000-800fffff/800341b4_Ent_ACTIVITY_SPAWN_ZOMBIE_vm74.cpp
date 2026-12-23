@@ -37,7 +37,7 @@ struct Ent_ACTIVITY_SPAWN_ZOMBIE {
     char p6[0x20 - 0x6];
     Character *owner;
     char p24[0x58 - 0x24];
-    u8 x58;
+    u8 started;
 };
 extern "C" void fn_800227f0(Activity *, int);
 extern "C" void Ent_ACTIVITY_SPAWN_ZOMBIE_vm74(Ent_ACTIVITY_SPAWN_ZOMBIE *o) {
@@ -45,6 +45,6 @@ extern "C" void Ent_ACTIVITY_SPAWN_ZOMBIE_vm74(Ent_ACTIVITY_SPAWN_ZOMBIE *o) {
     if (c->character == 20 && !c->flags233.b6 && c->activity.id == 189 && !o->x4) {
         c->activity.Restart();
         fn_800227f0(&o->owner->activity, 1);
-        o->x58 = 1;
+        o->started = 1;
     }
 }

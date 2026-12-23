@@ -8,7 +8,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character { char p0[0xc8]; int spawner; char pcc[0x160]; f32 x22c; char p230[0x9]; Bits flags239; char p23a[0xe]; Character *x248; char p24c[0xc54]; };
+struct Character { char p0[0xc8]; int spawner; char pcc[0x160]; f32 corpse_time; char p230[0x9]; Bits flags239; char p23a[0xe]; Character *next_corpse; char p24c[0xc54]; };
 struct Pool { char p0[0x8]; Character *x8; char pc[0x498]; s16 x4a4; u16 x4a6; char p4a8[0x6]; u16 x4ae; char p4b0[0x18]; Character **x4c8; };
 extern "C" void fn_80043f54(Character *);
 extern "C" void fn_8005cf30(Pool *);
@@ -22,9 +22,9 @@ extern "C" void fn_8005c25c(Pool *o, Character *c) {
         c->spawner = 0;
         fn_80043f54(c);
         *o->x4c8 = c;
-        o->x4c8 = &c->x248;
-        c->x248 = 0;
-        c->x22c = 0.0f;
+        o->x4c8 = &c->next_corpse;
+        c->next_corpse = 0;
+        c->corpse_time = 0.0f;
     }
     fn_8005cf30(o);
 }

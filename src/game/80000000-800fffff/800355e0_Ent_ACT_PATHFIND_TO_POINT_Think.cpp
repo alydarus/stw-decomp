@@ -15,18 +15,18 @@ struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; cha
         if (activity.x0.b5 || activity.x0.b6) moving = true;
         return moving;
     } };
-struct O { char p0[0x1c]; Bits x1c; char p1d[3]; Unit *x20; char p24[0x2c]; u32 x50; int x54; int x58; int x5c; int x60; };
+struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int x54; int destination; int move_style; int end_activity; };
 extern "C" void fn_800440ec(Unit *, int, int);
 extern "C" void fn_800666ac(O *);
 extern "C" u8 fn_800edb98(void *, int, int, int, int);
 static inline void Finish(O *o) {
-    o->x1c.b6 = 0;
-    Unit *u = o->x20;
-    if (o->x50) u->flags239.b4 = 1;
+    o->order_flags.b6 = 0;
+    Unit *u = o->owner;
+    if (o->squad_filter) u->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && u->order_cur == o) fn_800440ec(u, u->order_default, 1);
+    if (!o->order_flags.b6 && u->order_cur == o) fn_800440ec(u, u->order_default, 1);
 }
 extern "C" void Ent_ACT_PATHFIND_TO_POINT_Think(O *o) {
-    Unit *u = o->x20;
-    if (u->Moving() && fn_800edb98(u->walk, o->x58, 0, o->x5c, o->x60)) Finish(o);
+    Unit *u = o->owner;
+    if (u->Moving() && fn_800edb98(u->walk, o->destination, 0, o->move_style, o->end_activity)) Finish(o);
 }

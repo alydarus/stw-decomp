@@ -8,10 +8,10 @@
 typedef float f32;
 struct Character {
     char p0[0x218];
-    f32 x218;
-    f32 x21c;
+    f32 wall_time;
+    f32 slope_time;
 };
 extern "C" void fn_80042248(Character *c) {
-    c->x218 = 0.0f;
-    c->x21c = 0.0f;
+    c->wall_time = 0.0f;
+    c->slope_time = 0.0f;
 }

@@ -20,10 +20,10 @@ typedef struct Obj {
     f32 x98;
     u8 x9c;
     char pad9d[0xb4 - 0x9d];
-    int xb4;
+    int state;
     char padb8[4];
-    u8 xbc;
-    void *xc0;
+    u8 chatting;
+    void *chat_manager;
 } Obj;
 
 extern T0 D_80360434;
@@ -33,9 +33,9 @@ extern void fn_801d2df0(void *p);
 extern int fn_80206120(Rnd *r, int max);
 
 void FUN_80030f3c(Obj *self) {
-    self->xb4 = 4;
-    if (self->xbc != 0) {
-        fn_801d2df0(self->xc0);
+    self->state = 4;
+    if (self->chatting != 0) {
+        fn_801d2df0(self->chat_manager);
         self->x9c = 0;
         sda_m77c0 = D_80360434.x0;
     } else {

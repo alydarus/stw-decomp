@@ -42,11 +42,11 @@ struct Character {
 /* vtable 80312934 */
 struct Ent_REPOSITION_CHARACTER {
     char p0[0x1c - 0x0];
-    Bits x1c;
+    Bits order_flags;
     char p1d[0x20 - 0x1d];
     Character *owner;
     char p24[0x50 - 0x24];
-    u32 x50;
+    u32 squad_filter;
     int target;
     Actor *entity;
     f32 x5c;
@@ -57,11 +57,11 @@ void fn_800666ac(Ent_REPOSITION_CHARACTER *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Ent_REPOSITION_CHARACTER *o) {
-    o->x1c.b6 = 0;
+    o->order_flags.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->flags239.b4 = 1;
+    if (o->squad_filter) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
+    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 extern char D_8035b330[];
 extern "C" {

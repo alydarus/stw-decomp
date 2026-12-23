@@ -12,8 +12,8 @@ typedef struct E { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x188 - 0x2
     char p1a0[0x1ac - 0x1a0]; int anim_id; char p1b0[0x24c - 0x1b0]; F8 f24c; F8 f24d; char p24e[0x254 - 0x24e]; int activity_id;
     char p258[0x5c0 - 0x258]; void *aim_target; char p5c4[0x5d0 - 0x5c4]; F8 f5d0; } E;
 typedef struct Q { int *x0; int x4; } Q;
-typedef struct W { Q *q; u8 x4; char p5[0x18 - 5]; float x18, x1c, x20; } W;
-typedef struct S { char p[0x20]; E *x20; char p24[0x58 - 0x24]; W *x58; } S;
+typedef struct W { Q *q; u8 x4; char p5[0x18 - 5]; float dir_x, dir_y, dir_z; } W;
+typedef struct S { char p[0x20]; E *owner; char p24[0x58 - 0x24]; W *pad; } S;
 typedef struct { float x, y, z, w; } V4;
 extern T D_80385940[];
 extern T D_80385970[];
@@ -49,8 +49,8 @@ static inline u8 PressedC(Q **pad) {
     return r;
 }
 static inline void Play(S *s, void *at, int id) {
-    if (at) fn_8001f314(&s->x20->f24c, at, id, 1);
-    else fn_8001f48c(&s->x20->f24c, id, 1);
+    if (at) fn_8001f314(&s->owner->f24c, at, id, 1);
+    else fn_8001f48c(&s->owner->f24c, id, 1);
 }
 /* move id for the chosen attack: 0x63 for A, 0x62 otherwise; built in r0 and copied to r31 (mr r31, r0 at 0x8002dba8) */
 static inline u32 AttackSound(int which) {
@@ -69,14 +69,14 @@ u8 fn_8002d918(S *s) {
         sda_m77d0 = 4;
         sda_m77cc = 1;
     }
-    if (fn_8007964c(*s->x58->q->x0)) {
-        e = s->x20;
+    if (fn_8007964c(*s->pad->q->x0)) {
+        e = s->owner;
         if (e->f24c.a1) {
             busy = 1;
         } else if (e->activity_id == 0x1e) {
             if ((e->skeleton->xc[e->anim_id]->x8 - e->anim_time) / e->anim_rate < 0.2f) {
-                if (PressedA(&s->x58->q)) sda_m77d0 = 0;
-                if (PressedC(&s->x58->q)) sda_m77d0 = 1;
+                if (PressedA(&s->pad->q)) sda_m77d0 = 0;
+                if (PressedC(&s->pad->q)) sda_m77d0 = 1;
             }
         } else {
             sda_m77d0 = 4;
@@ -84,27 +84,27 @@ u8 fn_8002d918(S *s) {
     }
     if (busy) {
     which = 4;
-    if (PressedA(&s->x58->q)) which = 0;
-    if (PressedC(&s->x58->q)) which = 1;
+    if (PressedA(&s->pad->q)) which = 0;
+    if (PressedC(&s->pad->q)) which = 1;
     if (sda_m77d0 != 4) {
         which = sda_m77d0;
         sda_m77d0 = 4;
     }
     if (which != 4) {
     id = AttackSound(which);
-    e = s->x20;
+    e = s->owner;
     if (e->f5d0.a0) at = e->aim_target;
-    else at = fn_800543cc(e, &s->x58->x18, 1, 0, 0, sda2_m7cc0);
+    else at = fn_800543cc(e, &s->pad->dir_x, 1, 0, 0, sda2_m7cc0);
     if (id == 0x62) {
         E *t;
-        W *w = s->x58;
+        W *w = s->pad;
         if (w->x4) {
             V4 p;
             float k = 10.0f;
-            float dz = w->x20 * k;
-            float dy = w->x1c * k;
-            float dx = w->x18 * k;
-            t = s->x20;
+            float dz = w->dir_z * k;
+            float dy = w->dir_y * k;
+            float dx = w->dir_x * k;
+            t = s->owner;
             pos.z = t->pos_z + dz;
             pos.y = t->pos_y + dy;
             pos.x = t->pos_x + dx;

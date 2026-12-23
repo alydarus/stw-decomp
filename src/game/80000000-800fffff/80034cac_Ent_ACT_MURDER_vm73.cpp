@@ -32,15 +32,15 @@ struct Ent_ACT_MURDER {
     char p0[0x20 - 0x0];
     Character *owner;
     char p24[0x54 - 0x24];
-    u8 x54;
+    u8 death_on_ground;
 };
 extern "C" void fn_80021034(Activity *, int, int);
 extern "C" void Ent_ACT_MURDER_vm73(Ent_ACT_MURDER *o) {
-    if (o->x54) {
+    if (o->death_on_ground) {
         Character *c = o->owner;
         if (!c->flags234.b7) {
             c->activity.Restart();
-            fn_80021034(&o->owner->activity, 0, o->x54);
+            fn_80021034(&o->owner->activity, 0, o->death_on_ground);
         }
     }
 }

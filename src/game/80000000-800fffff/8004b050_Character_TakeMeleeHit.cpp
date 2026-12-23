@@ -8,7 +8,7 @@ struct F8 { unsigned char b80:1, b40:1, b20:1, b10:1, b08:1, b04:1, b02:1, b01:1
 #define FB(x) ((F8 *)&(x))
 struct PowerState { unsigned char pad[0x1c]; unsigned char rage_mode; unsigned char byte1d; };
 struct PlayerProgress { unsigned char pad0[0xc]; float power_bar; unsigned char pad1[0xd0 - 0x10]; unsigned char power[0x38]; };
-struct StatsX { unsigned char pad[0x14]; float rump; unsigned char pad2[0x40 - 0x18]; unsigned short impact_remap[9]; unsigned char pad3[0x76 - 0x52]; unsigned char x76; unsigned char x77; unsigned char x78; unsigned char x79; unsigned char x7a; unsigned char x7b; };
+struct StatsX { unsigned char pad[0x14]; float rump; unsigned char pad2[0x40 - 0x18]; unsigned short impact_remap[9]; unsigned char pad3[0x76 - 0x52]; unsigned char experience; unsigned char flags_77; unsigned char flags_78; unsigned char flags_79; unsigned char flags_7a; unsigned char flags_7b; };
 struct Order { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75();  virtual void TakeHit(Character *a, int dmg, int p, int q); };
 struct SkelX { unsigned char pad[0x61c]; int battle_table; };
 struct AnimEnt { unsigned char pad[0x32]; unsigned char rise_frames; };
@@ -219,7 +219,7 @@ ret0:
     if (killed) {
         short ms = *(short *)&self->health.stats->max_shield_strength;
         if (ms == 1) {
-            unsigned br = FB(((StatsX *)self->health.stats)->x79)->b08;
+            unsigned br = FB(((StatsX *)self->health.stats)->flags_79)->b08;
             if (br && !FB(self->health.flags42)->b80) {
                 DamageShield(self, br, ms);
                 fn_80051cc4(self, a);
@@ -231,15 +231,15 @@ ret0:
     if (!killed) goto not_killed;
     if (killed) {
         StatsX *as = (StatsX *)a->health.stats;
-        if ((FB(as->x7a)->b08 || a->activity.id == 0x2b || a->activity.id == 0x27 || a->activity.id == 0x2c) && !deny) {
+        if ((FB(as->flags_7a)->b08 || a->activity.id == 0x2b || a->activity.id == 0x27 || a->activity.id == 0x2c) && !deny) {
             deny = 1; impact = 8;
         }
     }
     if (impact == 10) {
-        if (!FB(((StatsX *)self->health.stats)->x7b)->b10) return 0;
+        if (!FB(((StatsX *)self->health.stats)->flags_7b)->b10) return 0;
         if (a->char_type == 0) {
             fn_801cebe0(self);
-            Score_finisher_streak((char *)a->progress + 0xd0, ((StatsX *)self->health.stats)->x76, *(short *)&self->health.stats->max_health);
+            Score_finisher_streak((char *)a->progress + 0xd0, ((StatsX *)self->health.stats)->experience, *(short *)&self->health.stats->max_health);
         }
     }
     goto after_react;
@@ -259,7 +259,7 @@ react:
     if (a->char_type == 0) Rumble_player_hit_dealt(a);
     else if (self->char_type == 0) Rumble_player_hit_taken(self);
 after_react:
-    if (FB(self->flags23a)->b02 && (!killed || FB(((StatsX *)self->health.stats)->x7a)->b02)) {
+    if (FB(self->flags23a)->b02 && (!killed || FB(((StatsX *)self->health.stats)->flags_7a)->b02)) {
         if (character_apply_damage_check_death(self, dmg, a)) return 2;
         return 1;
     }
@@ -271,7 +271,7 @@ after_react:
         { int r = 1; if (killed) r = 2; return r; }
     }
     StatsX *vs = (StatsX *)self->health.stats;
-    if (((vs->x77 >> 4) & 3) && killed) {
+    if (((vs->flags_77 >> 4) & 3) && killed) {
         character_apply_damage_notify(self, dmg, a, 0);
         if (!FB(self->flags234)->b40 && !FB(self->flags234)->b80 && self->activity.id != 0xbf) {
             EndActivity(self);
@@ -280,7 +280,7 @@ after_react:
         return 2;
     }
     unsigned short imp = impact;
-    if (!deny && (!raging || FB(vs->x78)->b01)) {
+    if (!deny && (!raging || FB(vs->flags_78)->b01)) {
         impact = ImpactFor(vs, imp);
     }
     if (impact == 0xe) impact = 1;

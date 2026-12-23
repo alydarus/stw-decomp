@@ -4,7 +4,7 @@
 typedef struct { float m[4][4]; } M44;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24]; int x648[4]; float x658[4]; char p668[0x10]; s8 x678; char p679[7]; int x680; } T;
+typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; int x648[4]; float hitbox_cfg[4]; char p668[0x10]; s8 x678; char p679[7]; int x680; } T;
 typedef struct { char p[0x54]; float scale; char p58[0x188 - 0x58]; T *skeleton; M44 *bone_matrices; char p190[0x234 - 0x190]; u8 b80 : 1; } Q;
 extern M44 D_8034fec0;
 extern float sda13_m7f74;
@@ -17,15 +17,15 @@ static inline M44 *getm(Q *q, int v) {
     if (q->skeleton == 0) return &D_8034fec0;
     c = v;
     idx = c;
-    if (c < 0x23) idx = q->skeleton->x624[c];
-    if (idx >= q->skeleton->x4) idx = q->skeleton->x624[0];
+    if (c < 0x23) idx = q->skeleton->bone_map[c];
+    if (idx >= q->skeleton->x4) idx = q->skeleton->bone_map[0];
     return &q->bone_matrices[idx];
 }
 static inline f32 posy(Q *q) { return getm(q, 0)->m[1][3]; }
 static inline M44 *get(Q *o) {
     T *s = o->skeleton;
     if (s == 0) return &D_8034fec0;
-    { u8 k = s->x624[0]; u8 i = k < s->x4 ? k : k; return &o->bone_matrices[i]; }
+    { u8 k = s->bone_map[0]; u8 i = k < s->x4 ? k : k; return &o->bone_matrices[i]; }
 }
 static inline void set3(V4 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
@@ -76,7 +76,7 @@ u8 fn_80047eac(Q *o, M44 *mt, int *out, Q *o2, float arg4, float arg5, float r)
     for (i = 0; i < o->skeleton->x678; i++) {
         M44 *m = getm(o, o->skeleton->x648[(s8)i]);
         set4(&s[i], m->m[0][3], m->m[1][3], m->m[2][3], r);
-        d[i] = o->skeleton->x658[(s8)i] * o->scale;
+        d[i] = o->skeleton->hitbox_cfg[(s8)i] * o->scale;
     }
     t.x = mt->m[0][3];
     t.y = mt->m[1][3];

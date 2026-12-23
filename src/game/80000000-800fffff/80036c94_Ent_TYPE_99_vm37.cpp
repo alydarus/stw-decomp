@@ -15,7 +15,7 @@ struct Order_8031269c {
     Character *owner;
     char p24[0x58 - 0x24];
     void *user;
-    u8 x5c;
+    u8 slot;
 };
 static inline void SetIdle(Character *c) {
     c->walk_activity = 211;
@@ -23,9 +23,9 @@ static inline void SetIdle(Character *c) {
 }
 extern "C" void fn_8022f274(void *, int);
 extern "C" void fn_80036c94(Order_8031269c *o) {
-    if (o->x5c) {
-        fn_8022f274(o->user, o->x5c);
+    if (o->slot) {
+        fn_8022f274(o->user, o->slot);
         if (o->owner) SetIdle(o->owner);
-        o->x5c = 0;
+        o->slot = 0;
     }
 }

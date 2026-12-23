@@ -41,7 +41,7 @@ typedef struct Pl
 typedef struct Q
 {
   char p[0x2ec];
-  Pl **x2ec;
+  Pl **input;
 } Q;
 typedef struct O
 {
@@ -65,10 +65,10 @@ typedef struct H
 {
   void *x0;
   char p4[0x78 - 4];
-  void *x78;
+  void *link;
   char p7c[6];
-  unsigned short x82;
-  unsigned int x84;
+  unsigned short active;
+  unsigned int id;
 } H;
 struct A
 {
@@ -112,8 +112,8 @@ inline static void inl(A *a)
 static inline u8 hmatch(H *h, unsigned int *k)
 {
   u8 r = 0;
-  if (h->x78 == k && h->x84 == *k) {
-    if (h->x82) r = 1;
+  if (h->link == k && h->id == *k) {
+    if (h->active) r = 1;
     else if (h->x0 && fn_80264810(h)) r = 1;
     else r = 0;
   }
@@ -130,15 +130,15 @@ extern "C" void fn_800390a8(A *a)
       unsigned int *k = &a->x5c;
       unsigned int kv = a->x5c;
       ok = 0;
-      if (k == h->x78 && kv == h->x84) {
-        if (h->x82 || (h->x0 && fn_80264810(h))) ok = 1;
+      if (k == h->link && kv == h->id) {
+        if (h->active || (h->x0 && fn_80264810(h))) ok = 1;
       }
     } else ok = 0;
     if (!ok) fn_80180b20(&a->x5c, a->x20->pos);
   }
   a->x58 -= D_80360434[1];
   {
-    Pl *p = *a->x20->progress->x2ec;
+    Pl *p = *a->x20->progress->input;
     u8 r;
     if (p->x4 >= 0) {
       int i = *p->x0;

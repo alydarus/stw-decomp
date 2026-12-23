@@ -13,7 +13,7 @@ struct V3 {
 };
 static inline void Nrm(V3 &v, f32 l) { f32 s = 1.0f / l; v.x *= s; v.y *= s; v.z *= s; }  /* as in exact 801cad60 */
 struct Ent;
-struct Q { char p0[0x2c]; Ent *x2c; char p30[0xc]; u8 x3c; char p3d[0x98 - 0x3d]; u32 x98; };    /* x98: id for 8006a218 */
+struct Q { char p0[0x2c]; Ent *target; char p30[0xc]; u8 flags3c; char p3d[0x98 - 0x3d]; u32 target_uid; };    /* x98: id for 8006a218 */
 struct P { char p0[0x104]; Q *q; };
 struct Bc { char p0[8]; f32 x8; };
 struct Ent {
@@ -122,11 +122,11 @@ extern "C" Ent *fn_80054e20(Ent *ent, Ent *self, int mode, f32 ang)
                             if (e->combat_mgr) {
                                 Q *q = e->combat_mgr->q;
                                 Ent *r;
-                                if ((q->x3c >> 3) & 1) {
-                                    if (q->x98) r = fn_8006a218(D_8035b330, q->x98)->vb0();
+                                if ((q->flags3c >> 3) & 1) {
+                                    if (q->target_uid) r = fn_8006a218(D_8035b330, q->target_uid)->vb0();
                                     else r = 0;
                                 } else {
-                                    r = q->x2c;
+                                    r = q->target;
                                 }
                                 if (r == ent && d2 < 6.0f) {
                                     f32 closeness = 6.0f - d2;

@@ -7,9 +7,9 @@ typedef unsigned char u8;
 typedef struct { float x, y, z; } V3;
 typedef struct O {
     char p0[0x14];
-    float x14, x18, x1c;
+    float pos_x, pos_y, pos_z;
     char p20[0x50 - 0x20];
-    float x50;
+    float yaw;
 } O;
 double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -68,9 +68,9 @@ u8 fn_8003af04(O *o, V3 *p, float lim) {
     float dx, dz, a, dy, ty, c, s;
     /* [FD1c] the y difference goes through a named local declared between a and c: its callee-saved colour follows the
        declaration rank (DOL a f28, dy f27, c f26); as a bare inline argument it is coloured before a */
-    ty = p->y - o->x18;
-    s3p_(&dx, &dy, &dz, p->x - o->x14, ty, p->z - o->x1c);
-    a = o->x50;
+    ty = p->y - o->pos_y;
+    s3p_(&dx, &dy, &dz, p->x - o->pos_x, ty, p->z - o->pos_z);
+    a = o->yaw;
     c = cos(a);
     s = sin(a);
     {

@@ -29,11 +29,11 @@ struct Character {
 /* vtable 80313394 */
 struct Order_80313394 {
     char p0[0x1c - 0x0];
-    Bits x1c;
+    Bits order_flags;
     char p1d[0x20 - 0x1d];
     Character *owner;
     char p24[0x50 - 0x24];
-    u32 x50;
+    u32 squad_filter;
     char x54[0x10];
     f32 x64;
     int x68;
@@ -46,11 +46,11 @@ void fn_800666ac(Order_80313394 *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Order_80313394 *o) {
-    o->x1c.b6 = 0;
+    o->order_flags.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->flags239.b4 = 1;
+    if (o->squad_filter) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
+    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 extern "C" void fn_800216a8(Activity *, int, int, void *, f32);
 extern "C" void fn_80033ab4(Order_80313394 *o) {

@@ -29,10 +29,10 @@ struct T_803a7ed0 {
 struct T_f0_c {
     u32 x0;
     u8 gap4[0x74];
-    void *x78;
+    void *link;
     u8 gap7c[6];
-    u16 x82;
-    u32 x84;
+    u16 active;
+    u32 id;
 };
 
 struct S_f0 {
@@ -117,8 +117,8 @@ static inline u8 test_xf0(S_f0 *h)
         T_f0_c *s = *h->xc;
         u32 serial = h->x0;
         u8 yes = 0;
-        if (h == s->x78 && serial == s->x84) {
-            if (s->x82 != 0 || (s->x0 != 0 && fn_80264810(s)))
+        if (h == s->link && serial == s->id) {
+            if (s->active != 0 || (s->x0 != 0 && fn_80264810(s)))
                 yes = 1;
         }
         return yes;

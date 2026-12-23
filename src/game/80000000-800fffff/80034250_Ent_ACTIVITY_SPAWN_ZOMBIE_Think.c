@@ -19,7 +19,7 @@ typedef struct Entity80034250 {
     u8 x1d[3];
     Character80034250 *owner;
     u8 x24[0x50 - 0x24];
-    unsigned int x50;
+    unsigned int squad_filter;
     u8 x54[4];
     u8 started;
 } Entity80034250;
@@ -49,7 +49,7 @@ void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Entity80034250 *ent, int arg) {
     }
     ent->bit6 = 0;
     chr = ent->owner;
-    if (ent->x50 != 0) {
+    if (ent->squad_filter != 0) {
         chr->x239_bit4 = 1;
     }
     fn_800666ac(ent, arg);

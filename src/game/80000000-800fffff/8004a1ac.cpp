@@ -9,8 +9,8 @@ typedef unsigned int u32;
 typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
 typedef struct A A;
 struct Ob { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual A *get(); };
-typedef struct T { char p[0x2c]; A *x2c; char p30[0x3c - 0x30]; BF x3c; char p3d[0x88 - 0x3d]; A *x88; char p8c[0x98 - 0x8c]; unsigned int x98; } T;
-typedef struct M { char p[0x104]; T *x104; } M;
+typedef struct T { char p[0x2c]; A *target; char p30[0x3c - 0x30]; BF flags3c; char p3d[0x88 - 0x3d]; A *old_target; char p8c[0x98 - 0x8c]; unsigned int target_uid; } T;
+typedef struct M { char p[0x104]; T *navigator; } M;
 typedef struct Sl { A *x0; char p4[0x13 - 4]; BF x13; } Sl;
 struct A {
     char p0[0xbc]; char *progress; char pc0[4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group;
@@ -25,14 +25,14 @@ extern "C" u8 fn_8004a5fc(A *, A *);
 extern "C" u8 fn_8003aee0(A *, A *, float);
 extern "C" void fn_80058058(void *, int, int, int, int, int, int);
 static inline A *getT(T *t) {
-    if (t->x3c.b4) {
-        if (t->x98) {
-            Ob *o = fn_8006a218(D_8035b330, t->x98);
+    if (t->flags3c.b4) {
+        if (t->target_uid) {
+            Ob *o = fn_8006a218(D_8035b330, t->target_uid);
             return o->get();
         }
         return 0;
     }
-    return t->x2c;
+    return t->target;
 }
 static inline u8 isX(int k) {
     u8 r;
@@ -67,10 +67,10 @@ static inline void play(int x) {
 extern "C" void fn_8004a1ac(A *self, u8 flag) {
     A *t;
     if (!self->combat_mgr) return;
-    t = getT(self->combat_mgr->x104);
+    t = getT(self->combat_mgr->navigator);
     if (flag) {
         A *e;
-        if (t == 0 || t == sda_m7708) e = self->combat_mgr->x104->x88;
+        if (t == 0 || t == sda_m7708) e = self->combat_mgr->navigator->old_target;
         else if (fn_8004a5fc(t, self)) e = t;
         else e = 0;
         if (!e) return;
@@ -84,7 +84,7 @@ extern "C" void fn_8004a1ac(A *self, u8 flag) {
         if (!t) return;
         p = sda_m7708;
         if (t == p) {
-            A *n = self->combat_mgr->x104->x88;
+            A *n = self->combat_mgr->navigator->old_target;
             t = n;
             if (!n) return;
         }
@@ -93,7 +93,7 @@ extern "C" void fn_8004a1ac(A *self, u8 flag) {
         if (fn_8003aee0(t, self, 0.0f) && !isX(t->char_type)) {
             if (t->flags5d0.b1) return;
             if (!t->combat_mgr) return;
-            if (t->state30c.b1 && getT(t->combat_mgr->x104) == self && t->health_hp > 0x32) return;
+            if (t->state30c.b1 && getT(t->combat_mgr->navigator) == self && t->health_hp > 0x32) return;
         }
         play(isX(t->char_type));
     }

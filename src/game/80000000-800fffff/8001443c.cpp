@@ -9,7 +9,7 @@ typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 :
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { float m0, m4, m8, mc, m10, m14, m18, m1c, m20, m24, m28, m2c, p[4]; } M;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x23]; } Tb;
+typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x23]; } Tb;
 typedef struct { char p[6]; u16 x6; char p8[0x188 - 8]; Tb *skeleton; M *bone_matrices; } A;
 struct VO { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V3 *v36(); };
 typedef struct { F8 f0; char p1[0xf]; float x10, x14, x18; char p1c[4]; A *x20; unsigned int x24; VO *x28; int x2c; } O;
@@ -18,16 +18,16 @@ static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v
 extern "C" void fn_8001e704(O *, V4 *);
 static inline u8 bone(Tb *t, int c) {
     u8 idx = (s8)c;
-    if ((s8)c < 0x23) idx = t->x624[(s8)c];
-    if (idx >= t->x4) idx = t->x624[0];
+    if ((s8)c < 0x23) idx = t->bone_map[(s8)c];
+    if (idx >= t->x4) idx = t->bone_map[0];
     return idx;
 }
 static inline M *mat(A *a, int idx) {
     u8 i;
     if (a->skeleton == 0) return &D_8034dbc0;
     i = (s8)idx;
-    if ((s8)idx < 0x23) i = a->skeleton->x624[(s8)idx];
-    if (i >= a->skeleton->x4) i = a->skeleton->x624[0];
+    if ((s8)idx < 0x23) i = a->skeleton->bone_map[(s8)idx];
+    if (i >= a->skeleton->x4) i = a->skeleton->bone_map[0];
     return &a->bone_matrices[i];
 }
 static inline M * mat__w(A *a, int idx) { return mat(a, idx); }

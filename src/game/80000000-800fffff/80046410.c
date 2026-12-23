@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct S { u8 x0; char p1[0x127]; struct F8 x128; } S;
-typedef struct P { char p[0x52]; short x52; } P;
+typedef struct P { char p[0x52]; short max_health; } P;
 typedef struct O {
     char p0[0x14]; char pos[0xb0]; int char_type; char pc8[0x150];
     float wall_time; float slope_time; char p220[0x10];
@@ -37,7 +37,7 @@ void fn_80046410(O *o) {
         }
         o->missile_hits = 0;
         if (o->flags23a.a0) {
-            o->health_hp = o->stats->x52;
+            o->health_hp = o->stats->max_health;
             t = o->cell;
             if (o->char_type == 0) fn_8006da6c(t, o, o->pos);
             fn_8006e4c4(t, o, o->pos);

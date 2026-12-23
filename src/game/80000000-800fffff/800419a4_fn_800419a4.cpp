@@ -26,7 +26,7 @@ struct E {
     V4 pos() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
 extern "C" E D_8034fec0;
-struct S { char p0[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24]; };
+struct S { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; };
 struct P310 { f32 x0, x4, x8; };
 struct O {
     char p0[0x14];
@@ -52,8 +52,8 @@ struct O {
         if (skeleton == 0) return &D_8034fec0;
         c = v;
         idx = c;
-        if (c < 0x23) idx = skeleton->x624[c];
-        if (idx >= skeleton->x4) idx = skeleton->x624[0];
+        if (c < 0x23) idx = skeleton->bone_map[c];
+        if (idx >= skeleton->x4) idx = skeleton->bone_map[0];
         return &bone_matrices[idx];
     }
 };

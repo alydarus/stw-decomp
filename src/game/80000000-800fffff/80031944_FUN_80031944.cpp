@@ -40,15 +40,15 @@ extern "C" void fn_8018109c(Link *);     /* stops it */
 /* class not known: no vtable holds this function, so it is named after it */
 struct Order_80031944 {
     char p0[0x6c - 0x0];
-    int x6c;
-    int x70;
+    int state;
+    int prev_state;
     char p74[0x78 - 0x74];
-    Link x78;
+    Link sound_link;
 };
 extern "C" void fn_800666ac(Order_80031944 *);
 extern "C" void fn_80031944(Order_80031944 *o) {
-    o->x70 = o->x6c;
-    o->x6c = 0;
+    o->prev_state = o->state;
+    o->state = 0;
     fn_800666ac(o);
-    if (o->x78.kind && o->x78.IsAlive()) fn_8018109c(&o->x78);
+    if (o->sound_link.kind && o->sound_link.IsAlive()) fn_8018109c(&o->sound_link);
 }

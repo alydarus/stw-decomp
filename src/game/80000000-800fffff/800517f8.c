@@ -4,8 +4,8 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } C3;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[6]; u8 x62a; } T;
-typedef struct { char p[0x3c]; C3 x3c; } S;
+typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[6]; u8 x62a; } T;
+typedef struct { char p[0x3c]; C3 gore_colour; } S;
 typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x188 - 0x20]; T *skeleton; char p18c[0x310 - 0x18c]; S *stats; } O;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
@@ -16,10 +16,10 @@ static inline u8 idx(O *o) {
     u8 i;
     if (o->skeleton == 0) return 0;
     i = o->skeleton->x62a;
-    if (i >= o->skeleton->x4) i = o->skeleton->x624[0];
+    if (i >= o->skeleton->x4) i = o->skeleton->bone_map[0];
     return i;
 }
-static inline C3 col(O *o) { return o->stats->x3c; }
+static inline C3 col(O *o) { return o->stats->gore_colour; }
 static inline void hit(O *o, V4 *a) {
     C3 c = col(o);
     int i = (s8)idx(o);

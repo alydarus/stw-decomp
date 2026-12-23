@@ -13,7 +13,7 @@ f32 x28;
 } M;
 typedef struct T {
 char p[0x52];
-short x52;
+short max_health;
 char p54[0x23];
 u8 a77 : 2, b77 : 2, c77 : 4;
 } T;
@@ -103,10 +103,10 @@ int fn_8004f4b8(O *o, f32 h) {
     d = o->vel_y - h;
     if (n == 0) {
         if (d > sda_m7774) n = 0;
-        else if (d < sda_m7778) n = o->stats->x52;
+        else if (d < sda_m7778) n = o->stats->max_health;
         else {
             f32 t = (d - sda_m7774) / (sda_m7778 - sda_m7774);
-            n = (int)(t * (f32)o->stats->x52);
+            n = (int)(t * (f32)o->stats->max_health);
         }
     }
     if (o->c23a) {

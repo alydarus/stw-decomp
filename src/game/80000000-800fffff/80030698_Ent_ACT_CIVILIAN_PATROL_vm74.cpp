@@ -10,10 +10,10 @@ struct Attached;
 /* vtable 80313b5c */
 struct Ent_ACT_CIVILIAN_PATROL {
     char p0[0xbc];
-    bool xbc;
-    Attached *xc0;
+    bool chatting;
+    Attached *chat_manager;
 };
 extern "C" void fn_801d3194(Attached *);
 extern "C" void Ent_ACT_CIVILIAN_PATROL_vm74(Ent_ACT_CIVILIAN_PATROL *o) {
-    if (o->xc0 && o->xbc) fn_801d3194(o->xc0);
+    if (o->chat_manager && o->chatting) fn_801d3194(o->chat_manager);
 }

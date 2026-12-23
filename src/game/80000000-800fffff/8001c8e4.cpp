@@ -15,9 +15,9 @@ struct V3 {
 inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
 struct V4 : V3 { f32 w; V4() {} void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } V4(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 struct Tm { char d[0x10]; };
-struct Anim { char p[0x28]; f32 x28; char p2c[0x31 - 0x2c]; u8 x31; char p32[0x38 - 0x32]; f32 x38; };
+struct Anim { char p[0x28]; f32 offset_z; char p2c[0x31 - 0x2c]; u8 frames_to_impact; char p32[0x38 - 0x32]; f32 impact_time; };
 struct ATab { char p[0xc]; Anim *anim[0x40]; };
-struct Lim { char p[0x10]; f32 x10; };
+struct Lim { char p[0x10]; f32 target_angular_velocity; };
 struct VB {
     virtual void v0();
 };
@@ -160,7 +160,7 @@ void Mv::update() {
         f32 from = owner->yaw;
         int n = turns(to - from);
         f32 d = to - from - 6.2831855f * n;
-        f32 m = owner->stats->x10 * D_80360434[1];
+        f32 m = owner->stats->target_angular_velocity * D_80360434[1];
         f32 c = d;
         if (d < -m) c = -m;
         else if (d > m) c = m;
@@ -168,7 +168,7 @@ void Mv::update() {
         owner->setAngle(c + owner->yaw);
     }
     if (!x42 && x43) {
-        if (owner->anim_time > 0.05f * (f32)owner->skeleton->anim[owner->state]->x31) {
+        if (owner->anim_time > 0.05f * (f32)owner->skeleton->anim[owner->state]->frames_to_impact) {
             x3c->o0();
             x42 = 1;
             owner->flags23a.b5 = 1;

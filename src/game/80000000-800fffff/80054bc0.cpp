@@ -47,8 +47,8 @@ struct G {
     virtual void e0(); virtual void e1();
     virtual E *get();
 };
-struct BB { char p[0x2c]; E *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 x98; };
-struct A { char p[0x104]; BB *x104; };
+struct BB { char p[0x2c]; E *target; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 target_uid; };
+struct A { char p[0x104]; BB *navigator; };
 struct E { char p[0x14]; V3 pos; char p20[0x234 - 0x20]; F8 f234; char p235[0x30c - 0x235]; F8 f30c; char p30d[0x548 - 0x30d]; A *combat_mgr; char p54c[0x588 - 0x54c]; E **enemies; char p58c[4]; float *enemy_dist2; char p594[4]; int enemy_count; };
 extern char D_8035b330[];
 extern "C" G *fn_8006a218(char *, u32);
@@ -72,12 +72,12 @@ extern "C" E *fn_80054bc0(E *o, V3 *dir, f32 r) {
             a = e->combat_mgr;
             if (a) {
                 E *t;
-                BB *b = a->x104;
+                BB *b = a->navigator;
                 if (b->f3c.a4) {
-                    if (b->x98) t = fn_8006a218(D_8035b330, b->x98)->get();
+                    if (b->target_uid) t = fn_8006a218(D_8035b330, b->target_uid)->get();
                     else t = 0;
                 } else {
-                    t = b->x2c;
+                    t = b->target;
                 }
                 if (t == o && e->f30c.a1) w -= 2.0f;
             }

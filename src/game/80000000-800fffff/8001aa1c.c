@@ -1,7 +1,7 @@
 /* 8001aa1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001aa1c */
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0x10]; float x10; } R;
+typedef struct { char p[0x10]; float target_angular_velocity; } R;
 typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x2e4 - 0x54]; float steer_x, steer_y, steer_z; char p2f0[0x2fc - 0x2f0]; float steer_yaw; float steer_turn; char p304[0x310 - 0x304]; R *stats; } E;
 typedef struct { int x0; E *x4; } O;
 extern float D_80360434[];
@@ -22,7 +22,7 @@ void fn_8001aa1c(O *o) {
     float r;
     float d;
     e = o->x4;
-    r = e->stats->x10 * D_80360434[1];
+    r = e->stats->target_angular_velocity * D_80360434[1];
     set3(pt, e->steer_x - e->pos_x, e->steer_y - e->pos_y, e->steer_z - e->pos_z);
     pv->x = pt->x;
     pv->y = pt->y;

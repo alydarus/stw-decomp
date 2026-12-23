@@ -12,7 +12,7 @@ typedef unsigned short u16;
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct V4 { float x, y, z, w; };
 struct AT { char p[0xc]; void *e[1]; };
-struct Sp { char p0[0x24]; float x24; };
+struct Sp { char p0[0x24]; float walk_start_delay; };
 struct Owner {
     char p0[0x14]; V4 v; char p24[0x188 - 0x24]; AT *skeleton; char p18c[0x1ac - 0x18c]; int state; char p1b0[0x2e4 - 0x1b0]; V4 v2e4;
     char p2f4[0x304 - 0x2f4]; float steer_radius_sq; char p308[0x30c - 0x308]; B8 f30c; char p30d[3]; Sp *stats;
@@ -61,7 +61,7 @@ D_803118a4::D_803118a4(Owner *o, int id, int st, unsigned char a, unsigned char 
     }
     if (x28 <= r * r || x28 <= x14) fn_80018c58(base);
     else if (cur != s && cur != alt) {
-        x34 = o->stats->x24;
+        x34 = o->stats->walk_start_delay;
         if (x34 > 0.0f) {
             x34 = x34 * fn_80206100(&sda_m6630);
             x24 = 0;

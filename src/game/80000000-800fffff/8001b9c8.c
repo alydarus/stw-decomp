@@ -1,6 +1,6 @@
 /* 8001b9c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001b9c8 */
 #include "match/ctx.h"
-typedef struct K { char p0[8]; f32 x8; char pc[4]; f32 x10; } K;
+typedef struct K { char p0[8]; f32 x8; char pc[4]; f32 target_angular_velocity; } K;
 typedef struct L { char p0[0xc]; f32 xc; } L;
 typedef struct FrameTime { f32 x0, dt; char p8[8]; } FrameTime;
 typedef struct T { char p0[0xc]; K *xc[100]; } T;
@@ -45,7 +45,7 @@ void fn_8001b9c8(O *o, int st, int s, u8 c)
     K *k = o->x4->skeleton->xc[s];
     f32 l = o->x4->stats->xc;
     if (l > 0.0f) {
-        r = l / (k->x10 / k->x8);
+        r = l / (k->target_angular_velocity / k->x8);
         if (r > 1.2f) r = 1.2f;
     }
     if (c) {

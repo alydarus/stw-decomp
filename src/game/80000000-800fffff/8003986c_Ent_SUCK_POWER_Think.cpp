@@ -32,7 +32,7 @@ struct React {
 
 struct Stats {
     u8 p0[0x1a];
-    s16 x1a;
+    s16 power;
 };
 
 struct Grab;
@@ -92,7 +92,7 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
     if (g->x60) {
         g->release();
     } else if (g->f->engaged()) {
-        if (g->other->stats->x1a <= 0) {
+        if (g->other->stats->power <= 0) {
             g->timer += D_80360434[1];
             if (g->timer > 3.0f && g->f->f234.m80) {
                 Fighter *f = g->f;
@@ -110,7 +110,7 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
         }
     }
     Fighter *o = g->other;
-    if (o->stats->x1a > 0 && g->f->react.state == 0x65) {
+    if (o->stats->power > 0 && g->f->react.state == 0x65) {
         React *r = &o->react;
         if (r->state != 0x66 && o->engaged()) fn_80022718(r, g->f);
     }

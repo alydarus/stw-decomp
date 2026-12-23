@@ -71,7 +71,7 @@ struct Holder {
 
 struct Cfg {
     char p0[0x1d];
-    u8 x1d;
+    u8 guard;
 };
 
 struct Player {
@@ -152,7 +152,7 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
     Holder *h;
     Actor *a;
     int id;
-    if (c->actor->cfg->x1d)
+    if (c->actor->cfg->guard)
         fn_800495f0(c->actor, 0x100);
     else
         fn_800495f0(c->actor, 8);

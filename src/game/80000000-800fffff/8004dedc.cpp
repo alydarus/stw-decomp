@@ -24,7 +24,7 @@ struct Activity {
 static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 rage_mode; };
-struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 x77; char p78; Bits x79; };
+struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags_77; char p78; Bits flags_79; };
 struct CombatManager { char p0[0x138]; int battle_mode; };
 struct Skeleton { char p0[0x61c]; int damage_table; };
 struct Character {
@@ -121,14 +121,14 @@ void fn_8004dedc(Character *victim, Character *attacker, u16 flags) {
     if (victim->flags233.b1) return;
     if (victim->state30c.b2) return;
     u16 raw = attacker->GetAttackDamage(&impact, &deny_remap, victim);
-    if (deny_remap && victim->stats->x79.b2) deny_remap = 0;
+    if (deny_remap && victim->stats->flags_79.b2) deny_remap = 0;
     u16 dmg = scaleByDifficulty(victim, attacker, raw);
     if (attacker->char_type == 9 && victim->char_type != 0) dmg = victim->hp;
     if (victim->flags23a.b6) {
         fn_8004adf0(victim, dmg, attacker);
         return;
     }
-    if ((victim->stats->x77 >> 4) & 3 && victim->flags239.b6) {
+    if ((victim->stats->flags_77 >> 4) & 3 && victim->flags239.b6) {
         Activity *act = &victim->activity;
         act->End();
         fn_800217fc(act, attacker, 1, 1);

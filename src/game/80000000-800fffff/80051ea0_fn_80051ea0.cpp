@@ -23,14 +23,14 @@ extern "C" {
 
 typedef struct { f32 m[4][4]; } M_40;
 typedef struct { f32 x, y, z, w; } P4;
-typedef struct { char p0[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 x3c; } A_40;
+typedef struct { char p0[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 weapon; } A_40;
 typedef struct {
     char p0[4];
     int x4;
     char p8[4];
     A_40 *xc[0x184];
     char p61c[8];
-    u8 x624[0x23];
+    u8 bone_map[0x23];
 } Sk;
 typedef struct {
     char p0[0xc4];
@@ -59,8 +59,8 @@ static inline M_40 *mtx_80051ea0(E *q, int n)
     if (q->skeleton == 0) return &D_80350938;
     c = n;
     k = c;
-    if (c < 0x23) k = q->skeleton->x624[c];
-    if (k >= q->skeleton->x4) k = q->skeleton->x624[0];
+    if (c < 0x23) k = q->skeleton->bone_map[c];
+    if (k >= q->skeleton->x4) k = q->skeleton->bone_map[0];
     return &q->bone_matrices[k];
 }
 
@@ -71,7 +71,7 @@ static inline void w_80051ea0(E *e)
     int v;
 
     t = e->skeleton->xc[e->anim_id];
-    if (t->lo == 1) v = t->x3c;
+    if (t->lo == 1) v = t->weapon;
     else v = 0x3c;
     if (v == 0x3c) fn_8005ab0c(&e->weapon_kind, pts, mtx_80051ea0(e, D_80351b98[e->weapon_kind]));
     else fn_8005ab3c(&e->weapon_kind, v, pts, mtx_80051ea0(e, D_80351b98[v]));

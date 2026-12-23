@@ -107,16 +107,16 @@ struct A {
 };
 struct S {
     char p0[0x1c];
-    Bt x1c;
+    Bt order_flags;
     char p1d[0x20 - 0x1d];
-    A *x20;
+    A *owner;
     char p24[0x50 - 0x24];
-    void *x50;
-    u8 x54;
+    void *squad_filter;
+    u8 jumped;
     char p55[0x5c - 0x55];
-    Cam *x5c;
+    Cam *entity;
     char p60[0x70 - 0x60];
-    int x70;
+    int end_activity;
 };
 extern "C" int sda_m7030;
 extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
@@ -128,43 +128,43 @@ extern "C" void fn_800440ec(A *, int, int);
 extern "C" double fn_802d1ea0(double, double);
 extern "C" void fn_80021bfc(Bt *, V3 *);
 extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
-    A *a = s->x20;
+    A *a = s->owner;
     u8 ok = 0;
     if (a->activity_flags.c || a->activity_flags.b) ok = 1;
     if (!ok) return;
-    if (s->x54) {
+    if (s->jumped) {
         if (a->activity_id == 5) {
-            s->x5c->fa8();
-            if (!fn_800ed2d4(&sda_m7030, s->x20)) return;
-            fn_80048e18(s->x20, s->x70);
-            s->x1c.b = 0;
-            a = s->x20;
-            if (s->x50) a->flags239.d = 1;
+            s->entity->fa8();
+            if (!fn_800ed2d4(&sda_m7030, s->owner)) return;
+            fn_80048e18(s->owner, s->end_activity);
+            s->order_flags.b = 0;
+            a = s->owner;
+            if (s->squad_filter) a->flags239.d = 1;
             fn_800666ac(s);
-            if (s->x1c.b) return;
+            if (s->order_flags.b) return;
             if (a->order_cur != s) return;
             fn_800440ec(a, a->order_default, 1);
         } else {
-            s->x5c->fa8();
-            fn_800ed284(&sda_m7030, s->x20, 0);
+            s->entity->fa8();
+            fn_800ed284(&sda_m7030, s->owner, 0);
         }
         return;
     }
     {
-        V4 *p = s->x5c->pos();
+        V4 *p = s->entity->pos();
         V4 d = *p - a->pos;
         f32 dx = d.x, dz = d.z, dy = d.y;
         f32 ang = fn_802d1ea0(dx, dz);
         f32 k;
         V4 v;
-        A *b = s->x20;
+        A *b = s->owner;
         if (b->yaw != ang) b->yawChanged = 1;
         b->yaw = ang;
         k = sda2_m7c6c * (sda2_m7c48 + My_sqrtf(sda2_m7c6c * (sda2_m7c68 - dy) / sda2_m7c64));
         v.y = sda2_m7c44;
         v.x = dx / k;
         v.z = dz / k;
-        fn_80021bfc(&s->x20->activity_flags, (V3 *)&v);
-        s->x54 = 1;
+        fn_80021bfc(&s->owner->activity_flags, (V3 *)&v);
+        s->jumped = 1;
     }
 }

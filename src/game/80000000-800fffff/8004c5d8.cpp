@@ -19,15 +19,15 @@ typedef struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1,
 typedef struct Bits2 { u8 hi : 2, m : 2, lo : 4; } Bits2;
 struct Hd { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37(); virtual void w38(); virtual void w39(); virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52(); virtual void w53(); virtual void w54(); virtual void w55(); virtual void w56(); virtual void w57(); virtual void w58(); virtual void w59(); virtual void w60(); virtual void w61(); virtual void w62(); virtual void w63(); virtual void w64(); virtual void w65(); virtual void w66(); virtual void w67(); virtual void w68(); virtual void w69(); virtual void w70(); virtual void w71(); virtual void w72(); virtual void w73(); virtual void w74(); virtual void w75(); virtual void f138(int, int, int, int); };
 typedef struct Cfg {
-    char p0[4]; f32 x4; char p8[0x40 - 8]; u16 x40[9]; s16 x52; char p54[0x63 - 0x54]; s8 x63; char p64[4];
-    u8 x68; u8 x69; char p6a[0x76 - 0x6a]; u8 x76; Bits2 b77; Bits b78; char p79; Bits b7a; Bits b7b;
+    char p0[4]; f32 x4; char p8[0x40 - 8]; u16 impact_level_remap[9]; s16 max_health; char p54[0x63 - 0x54]; s8 arrow_block_skill; char p64[4];
+    u8 missile_damage; u8 missile_defence; char p6a[0x76 - 0x6a]; u8 experience; Bits2 b77; Bits b78; char p79; Bits b7a; Bits b7b;
 } Cfg;
 typedef struct Sk { char p0[0x60]; f32 x60[6][3]; char pa8[8]; int xb0[6]; } Sk;
 typedef struct Ent { char p0[0x32]; u8 x32; } Ent;
 struct Obj;
-typedef struct Tbl { char p0[4]; int x4; char p8[4]; Ent *xc[0x100]; char p[0x624 - 0x40c]; u8 x624[0x40]; } Tbl;
+typedef struct Tbl { char p0[4]; int x4; char p8[4]; Ent *xc[0x100]; char p[0x624 - 0x40c]; u8 bone_map[0x40]; } Tbl;
 typedef struct Mtx { f32 m[16]; } Mtx;
-typedef struct Cnt { char p0[0x1a]; s16 x1a; char p1c[4]; int x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
+typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; int x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual int vf8();
     char p4[2]; u16 x6; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; int spawner; char pcc[0x188 - 0xcc];
@@ -109,8 +109,8 @@ static inline Mtx *Bone(Obj *o, s8 id) {
     u8 k;
     if (t == 0) return &D_80350938;
     k = id;
-    if (id < 0x23) k = t->x624[id];
-    if (k >= t->x4) k = t->x624[0];
+    if (id < 0x23) k = t->bone_map[id];
+    if (k >= t->x4) k = t->bone_map[0];
     return &o->bone_matrices[k];
 }
 // DOL re-reads o->b5d0 for the bit-0 test (lbz r3,0x5d0(r31) at 0x8004cecc): bit read through a Bits reference.
@@ -125,7 +125,7 @@ static inline u16 Remap(Obj *o, u16 s) {
     if (s >= 9) {
         r = s;
     } else {
-        u16 v = o->stats->x40[s & 0xf];
+        u16 v = o->stats->impact_level_remap[s & 0xf];
         if (v != (s & 0xf)) r = v; else r = s;
     }
     return r;
@@ -170,7 +170,7 @@ static inline void Push(Obj *o, Obj *by) {
 static inline void Set(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline u8 IsPlayer(const Obj *o) { return o->char_type == 0; }
 static inline u32 Damage(Obj *a, u8 b6, u8 b7) {
-    u32 base = a->stats->x68;
+    u32 base = a->stats->missile_damage;
     if (a->char_type == 0) return Calc(a, base, b6, b7);
     return base;
 }
@@ -196,7 +196,7 @@ static inline void Kill(Obj *o, Obj *by, int hp, u8 hit, int part) {
                     char *q = by->progress + 0xd0;
                     fn_80058058(q, 2, o->vf8(), 0x29, 0, 0, -1);
                 }
-                fn_8005815c(by->progress + 0xd0, o->stats->x76, o->stats->x52);
+                fn_8005815c(by->progress + 0xd0, o->stats->experience, o->stats->max_health);
             } else {
                 if (Elite(o)) Penalty(o, by, 0x16); else Penalty(o, by, 0x15);
             }
@@ -214,7 +214,7 @@ static inline int HitPoints(Obj *o, u16 dmg, int part, u8 crit, u8 raw, u32 &ret
         if (crit) hp <<= 1;
         if (part == 6) ret = 1;
         if (!raw) {
-            u8 k = o->stats->x69;
+            u8 k = o->stats->missile_defence;
             if (k != 0) hp = (int)((f32)hp * ((100.0f - (f32)k) / 100.0f));
         }
         if (IsPlayer(o)) hp = Round(sda13_m7704 * (f32)(int)((f32)hp * *(f32 *)(D_803c2e54 + 0x2d28) + 0.5f));
@@ -279,7 +279,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
             Cnt *c;
             if (o->b233.b6 || o->b234.b7) return 3;
             c = att->power;
-            if (c->x1a >= 100) {
+            if (c->power >= 100) {
                 fn_801ee590(c->x80, o, c->x20);
                 fn_801edaac(c, 100);
             }
@@ -339,7 +339,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
             fn_8016226c(D_803c1e58, buf, o->char_type, o->x6);
             s = buf;
         }
-        fn_800ccd04(sda13_m7504 + 0xcd4, o->spawner, s, fn_80049518(o), o->stats->x52, sv, r);
+        fn_800ccd04(sda13_m7504 + 0xcd4, o->spawner, s, fn_80049518(o), o->stats->max_health, sv, r);
     }
     fn_800523a8(o, dir, dead, type);
     kd = hard;
@@ -382,7 +382,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
             kd = 1;
         } else if (att && att->char_type == 0x11) {
             st = 0;
-        } else if (o->stats->x63 > 0) {
+        } else if (o->stats->arrow_block_skill > 0) {
             st = 0;
         } else if (fn_80206120((char *)&sda13_m6630, 2)) {
             st = 2;

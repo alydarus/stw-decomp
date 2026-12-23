@@ -17,7 +17,7 @@ struct V4 {
     void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
 };
 struct LV { f32 x, y, z; };
-struct R { char p0[0x28]; f32 x28; char p2c[0xc]; f32 x38; };
+struct R { char p0[0x28]; f32 offset_z; char p2c[0xc]; f32 impact_time; };
 struct RT { char p0[0xc]; R *e[1]; };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
@@ -103,8 +103,8 @@ Der_8031191c::Der_8031191c(Own *o, int k, int m, const V4 *v) : Base_80311958(o,
     {
         LV l;
         R *r = o->skeleton->e[o->anim_id];
-        fn_8003bccc(o->anim, &l, r->x38);
-        x24.set(0.0f, 0.0f, -(l.z + r->x28), ang);
+        fn_8003bccc(o->anim, &l, r->impact_time);
+        x24.set(0.0f, 0.0f, -(l.z + r->offset_z), ang);
     }
     {
         f32 dx, dz;
