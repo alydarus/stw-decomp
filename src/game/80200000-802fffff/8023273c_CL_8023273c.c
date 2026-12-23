@@ -5,7 +5,7 @@ struct E { char pad0[0x20]; int v20; float v24; char pad28[0x7c]; };
 extern char D_8038D280[];
 void fn_800d8e54(struct E *, int);
 void fn_800d906c(struct E *, float);
-void fn_80232044();
+void fn_80232044(void *);
 void fn_80232220(void *);
 struct T { char pad0[0x64]; u8 v64; char pad65[3]; int index; char pad6c[0x2c]; u8 state; };
 void fn_8023273c(struct T *t) {
@@ -32,7 +32,7 @@ void fn_8023273c(struct T *t) {
         t->state = 2;
         break;
     case 3:
-        fn_80232044();
+        fn_80232044(t);
         t->state = 2;
         break;
     }

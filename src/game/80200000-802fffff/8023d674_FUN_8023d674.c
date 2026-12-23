@@ -7,10 +7,10 @@ typedef struct S8023d674 {
     f32 xa4;
 } S8023d674;
 extern f32 sda13_m7c30;
-M2C_UNK fn_80066840();
+M2C_UNK fn_80066840(void *);
 
 void fn_8023d674(S8023d674 *arg0) {
     arg0->xa2 = 1;
     arg0->xa4 = (f32) sda13_m7c30;
-    fn_80066840();
+    fn_80066840(arg0);
 }

@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 extern s32 sda13_m69a4;
 extern s32 sda13_m6998;
-M2C_UNK fn_801aeab0();
+M2C_UNK fn_801aeab0(void *);
 
 void fn_801ad5dc(char *arg0, s32 arg1) {
     sda13_m69a4 = arg1;
     sda13_m6998 = 2;
-    fn_801aeab0();
+    fn_801aeab0(arg0);
 }

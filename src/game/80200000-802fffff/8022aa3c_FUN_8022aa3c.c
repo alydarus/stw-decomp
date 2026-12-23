@@ -7,11 +7,11 @@ typedef struct S8022aa3c {
     char p38[0xc];
     int  x44;
 } S8022aa3c;
-int fn_80066434(void);
+int fn_80066434(void *);
 int fn_8022aa3c(S8022aa3c *r3) {
     if (r3->x34 == 0) {
         int i = r3->x44;
         return ((u8 *)sda13_m64a0 + i * 0x1c)[8] == 0;
     }
-    return (fn_80066434() & 0xff) == 0;
+    return (fn_80066434(r3) & 0xff) == 0;
 }

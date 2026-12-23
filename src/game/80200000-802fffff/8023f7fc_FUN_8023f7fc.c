@@ -4,9 +4,9 @@ typedef struct S8023f7fc {
     char p0[0x128];
     s32 x128;
 } S8023f7fc;
-M2C_UNK fn_8018d59c();
+M2C_UNK fn_8018d59c(void *);
 
 void fn_8023f7fc(S8023f7fc *arg0) {
-    fn_8018d59c();
+    fn_8018d59c(arg0);
     arg0->x128 = 0;
 }
