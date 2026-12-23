@@ -47,7 +47,7 @@ extern "C" {
 void fn_801e2a90(void *ai, int a);
 int fn_800468e0(Fighter *a, int health, Fighter *b, int k);
 void Activities_StartCower(Flinch *f);
-void fn_8005008c(Fighter *a);
+void fn_8005008c(Fighter *a, int b);
 }
 
 static inline int kind_of(const Fighter *a) { return a->char_type; }

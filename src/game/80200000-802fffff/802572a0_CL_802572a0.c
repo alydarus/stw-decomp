@@ -14,7 +14,7 @@ struct T {
     u8 b80;
 };
 
-void fn_802572a0(struct T *t)
+void fn_802572a0__5ProbeFv(struct T *t)
 {
     t->a6 = t->a7 = 0;
     t->v7c = t->v0 + t->v1c;

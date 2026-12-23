@@ -11,6 +11,17 @@
    - operatorName is the second part of the table at 0x80323264 ("+", "-", "*", "/"). "$" stands for the widget that
      runs the action. Numbers are 16.16 fixed point. */
 #include "match/ctx.h"
+/* the classes the pools make, by their tables or constructors; alloc is written out once per class (8011f1ec .. 801124ac) */
+struct Elem_80322dc8; struct Elem_80322dd8; struct Elem_80322de8; struct Elem_80322df8; struct Elem_80322e08; struct Elem_80322e18;
+struct Elem_80322e28; struct Elem_80322e38; struct Elem_80322e48; struct Elem_80322ed4; struct Elem_80322ee4; struct Elem_80322ef4;
+struct Elem_80322f04; struct Elem_80322f14; struct Elem_80322f24; struct Elem_80322f34; struct Elem_80322f44; struct Elem_80322f54;
+struct Elem_80322f64; struct Elem_80322f74; struct Elem_80322f84; struct Elem_80322f94; struct Elem_80322fa4; struct Elem_80322fb4;
+struct Elem_80322fc4; struct Elem_80322fd4; struct Elem_80322fe4; struct Elem_80322ff4; struct Elem_80323004; struct Elem_80323014;
+struct Elem_80323024; struct Elem_80323034; struct Elem_80323298; struct Elem_803232a4; struct Elem_803232c0; struct Elem_803232d0;
+struct Elem_803232e0; struct Elem_803232f0; struct Elem_80323300; struct Elem_80323310; struct Elem_80323320; struct Elem_80323330;
+struct Elem_80323340; struct Elem_80323350; struct Elem_80323360; struct Elem_80323370; struct Elem_80323380;
+template <class T> struct Pool { T *alloc(); };
+extern "C" {
 extern void sink(const char *);
 void strpad_fn(void) {
     sink("PIXEL_FORMAT_555 "); /* 0x0 */
@@ -187,16 +198,16 @@ typedef struct LevelAction { Action base; char name[0x20]; } LevelAction;
 typedef struct TransitionAction { Action base; MenuPage *menu; } TransitionAction;
 typedef struct RunAction { Action base; ActionList *actions; } RunAction;
 
-typedef struct Pool { void *base; struct Pool *next, *owner; unsigned int capacity, count; } Pool;
+typedef struct PoolData { void *base; struct PoolData *next, *owner; unsigned int capacity, count; } PoolData;
 typedef struct ActionPools {
     char p0[0x3a4];
-    Pool ifs, boolConditions, compareConditions, emitters, lines;    /* the last two: 801081d4 */
-    Pool setBool, setInt, inc, dec, hide, show, lock, unlock, focus, animate, colour, resize, rotate, sleep;
-    Pool play, speak, stream, movie, stopSpeech, level, run;
-    Pool readMemoryCard, formatCard, load, save, readMemoryCardQ, formatCardQ, loadQ, saveQ;
-    Pool loadConfig, saveConfig, loadConfigQ, saveConfigQ;
-    Pool translate, transition, resetSpartan, animateFrom, resizeSimple, translateSimple, resetPos;
-    Pool rebootToOs, deleteSave, checkRemoval, endCheck;
+    PoolData ifs, boolConditions, compareConditions, emitters, lines;    /* the last two: 801081d4 */
+    PoolData setBool, setInt, inc, dec, hide, show, lock, unlock, focus, animate, colour, resize, rotate, sleep;
+    PoolData play, speak, stream, movie, stopSpeech, level, run;
+    PoolData readMemoryCard, formatCard, load, save, readMemoryCardQ, formatCardQ, loadQ, saveQ;
+    PoolData loadConfig, saveConfig, loadConfigQ, saveConfigQ;
+    PoolData translate, transition, resetSpartan, animateFrom, resizeSimple, translateSimple, resetPos;
+    PoolData rebootToOs, deleteSave, checkRemoval, endCheck;
 } ActionPools;
 typedef struct NameTable { unsigned int size; void *entry; int functors; String *freeKey, *removedKey; } NameTable;
 typedef struct Script {
@@ -227,53 +238,6 @@ ActionList **fn_8012308c(NameTable *table, const String *name);
 FakeBool **fn_8011fdc0(NameTable *table, const String *name);
 FakeInt **fn_80122ef8(NameTable *table, const String *name);
 MenuPage **fn_801231f4(NameTable *table, const String *name);
-IfAction *FUN_8011f1ec(Pool *);
-BoolCondition *FUN_8011eea0(Pool *);
-CompareCondition *FUN_8011eb44(Pool *);
-SetBoolAction *FUN_8011e7c8(Pool *);
-SetIntAction *FUN_8011e468(Pool *);
-IntAction *FUN_8011e0ec(Pool *);
-IntAction *FUN_8011dd70(Pool *);
-IntAction *FUN_8011d2fc(Pool *);
-IntAction *FUN_8011cf80(Pool *);
-IntAction *FUN_8011be14(Pool *);
-IntAction *FUN_8011ba98(Pool *);
-Action *FUN_8011d9f4(Pool *);
-Action *FUN_8011d678(Pool *);
-Action *FUN_8011cc04(Pool *);
-Action *FUN_8011c888(Pool *);
-Action *FUN_8011c50c(Pool *);
-Action *FUN_8011c190(Pool *);
-Action *FUN_8011b71c(Pool *);
-Action *FUN_8011b3a0(Pool *);
-Action *FUN_8011b024(Pool *);
-Action *FUN_8011aca8(Pool *);
-Action *FUN_8011a92c(Pool *);
-Action *FUN_8011a5b0(Pool *);
-Action *FUN_8011a234(Pool *);
-Action *FUN_80119eb8(Pool *);
-Action *FUN_80119b3c(Pool *);
-Action *FUN_801174e8(Pool *);
-Action *FUN_801163fc(Pool *);
-Action *FUN_80115988(Pool *);
-Action *FUN_8011560c(Pool *);
-FocusAction *FUN_801197c0(Pool *);
-AnimateAction *FUN_80119444(Pool *);
-AnimateAction *FUN_801190c8(Pool *);
-TranslateAction *FUN_80118d4c(Pool *);
-TranslateAction *FUN_801189d0(Pool *);
-ResizeAction *FUN_80118654(Pool *);
-ResizeAction *FUN_801182d8(Pool *);
-RotateAction *FUN_80117f5c(Pool *);
-ColourAction *FUN_80117be0(Pool *);
-SleepAction *FUN_80117864(Pool *);
-SoundAction *FUN_80117188(Pool *);
-SoundAction *FUN_80116e28(Pool *);
-SoundAction *FUN_80116ac8(Pool *);
-MovieAction *FUN_8011674c(Pool *);
-TransitionAction *FUN_80116080(Pool *);
-LevelAction *FUN_80115d04(Pool *);
-RunAction *FUN_80115290(Pool *);
 
 static inline unsigned char islow(int c) {
     unsigned char r = 0;
@@ -294,12 +258,12 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
     if (fn_80124890(chunkidx(words, pos), "IF")) {
         if (fn_801067fc(words, pos + 3)) {
             FakeBool **flag;
-            IfAction *action = FUN_8011f1ec(&script->pools->ifs);
+            IfAction *action = (IfAction *)((Pool<Elem_803232c0> *)&script->pools->ifs)->alloc();
             *link = &action->base;
             link = &action->base.next;
             flag = fn_8011fdc0(&script->bools, chunkidx(words, pos + 1));
             if (flag) {
-                BoolCondition *condition = FUN_8011eea0(&script->pools->boolConditions);
+                BoolCondition *condition = (BoolCondition *)((Pool<Elem_803232a4> *)&script->pools->boolConditions)->alloc();
                 pos = pos + 2;
                 condition->value = *flag;
                 action->condition = &condition->base;
@@ -307,7 +271,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
                 char sign[12];
                 FakeInt **left;
                 FakeInt **right;
-                CompareCondition *condition = FUN_8011eb44(&script->pools->compareConditions);
+                CompareCondition *condition = (CompareCondition *)((Pool<Elem_80323298> *)&script->pools->compareConditions)->alloc();
                 left = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
                 if (left == 0) {
                     return 0;
@@ -334,7 +298,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 3)) {
             FakeBool **flag = fn_8011fdc0(&script->bools, chunkidx(words, pos + 1));
             if (flag) {
-                SetBoolAction *action = FUN_8011e7c8(&script->pools->setBool);
+                SetBoolAction *action = (SetBoolAction *)((Pool<Elem_80322dc8> *)&script->pools->setBool)->alloc();
                 *link = &action->base;
                 action->dst = *flag;
                 flag = fn_8011fdc0(&script->bools, chunkidx(words, pos + 2));
@@ -346,7 +310,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
                 FakeInt **dst;
                 FakeInt **left;
                 FakeInt **right;
-                SetIntAction *action = FUN_8011e468(&script->pools->setInt);
+                SetIntAction *action = (SetIntAction *)((Pool<Elem_80322dd8> *)&script->pools->setInt)->alloc();
                 *link = &action->base;
                 dst = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
                 if (dst == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
@@ -403,7 +367,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
-            IntAction *action = FUN_8011e0ec(&script->pools->inc);
+            IntAction *action = (IntAction *)((Pool<Elem_80322de8> *)&script->pools->inc)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
             if (value == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
@@ -419,7 +383,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 2)) {
             unsigned short first[2];
             FakeInt **value;
-            IntAction *action = FUN_8011dd70(&script->pools->dec);
+            IntAction *action = (IntAction *)((Pool<Elem_80322df8> *)&script->pools->dec)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
             if (value == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
@@ -433,7 +397,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "READ_MEMORY_CARD")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011d9f4(&script->pools->readMemoryCard);
+            Action *action = (Action *)((Pool<Elem_80322ff4> *)&script->pools->readMemoryCard)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -442,7 +406,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "FORMAT_CARD")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011d678(&script->pools->formatCard);
+            Action *action = (Action *)((Pool<Elem_80322fe4> *)&script->pools->formatCard)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -452,7 +416,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
     } else if (fn_80124890(chunkidx(words, pos), "LOAD")) {
         if (fn_801067fc(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = FUN_8011d2fc(&script->pools->load);
+            IntAction *action = (IntAction *)((Pool<Elem_80322fd4> *)&script->pools->load)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
             if (value == 0) {
@@ -467,7 +431,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
     } else if (fn_80124890(chunkidx(words, pos), "SAVE")) {
         if (fn_801067fc(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = FUN_8011cf80(&script->pools->save);
+            IntAction *action = (IntAction *)((Pool<Elem_80322fc4> *)&script->pools->save)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
             if (value == 0) {
@@ -481,7 +445,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "LOAD_CONFIG")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011cc04(&script->pools->loadConfig);
+            Action *action = (Action *)((Pool<Elem_80322fb4> *)&script->pools->loadConfig)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -490,7 +454,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "SAVE_CONFIG")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011c888(&script->pools->saveConfig);
+            Action *action = (Action *)((Pool<Elem_80322fa4> *)&script->pools->saveConfig)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -499,7 +463,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "READ_MEMORY_CARD_Q")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011c50c(&script->pools->readMemoryCardQ);
+            Action *action = (Action *)((Pool<Elem_80322f94> *)&script->pools->readMemoryCardQ)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -508,7 +472,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "FORMAT_CARD_Q")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011c190(&script->pools->formatCardQ);
+            Action *action = (Action *)((Pool<Elem_80322f84> *)&script->pools->formatCardQ)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -518,7 +482,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
     } else if (fn_80124890(chunkidx(words, pos), "LOAD_Q")) {
         if (fn_801067fc(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = FUN_8011be14(&script->pools->loadQ);
+            IntAction *action = (IntAction *)((Pool<Elem_80322f74> *)&script->pools->loadQ)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
             if (value == 0) {
@@ -533,7 +497,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
     } else if (fn_80124890(chunkidx(words, pos), "SAVE_Q")) {
         if (fn_801067fc(words, pos + 3)) {
             FakeInt **value;
-            IntAction *action = FUN_8011ba98(&script->pools->saveQ);
+            IntAction *action = (IntAction *)((Pool<Elem_80322f64> *)&script->pools->saveQ)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
             if (value == 0) {
@@ -547,7 +511,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "LOAD_CONFIG_Q")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011b71c(&script->pools->loadConfigQ);
+            Action *action = (Action *)((Pool<Elem_80322f54> *)&script->pools->loadConfigQ)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -556,7 +520,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "SAVE_CONFIG_Q")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011b3a0(&script->pools->saveConfigQ);
+            Action *action = (Action *)((Pool<Elem_80322f44> *)&script->pools->saveConfigQ)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -565,7 +529,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "CHECK_REMOVAL")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011b024(&script->pools->checkRemoval);
+            Action *action = (Action *)((Pool<Elem_80322f34> *)&script->pools->checkRemoval)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -574,7 +538,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "END_CHECK")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011aca8(&script->pools->endCheck);
+            Action *action = (Action *)((Pool<Elem_80322f24> *)&script->pools->endCheck)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -583,7 +547,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "RESET_SPARTAN")) {
         if (fn_801067fc(words, pos + 2)) {
-            Action *action = FUN_8011a92c(&script->pools->resetSpartan);
+            Action *action = (Action *)((Pool<Elem_80323034> *)&script->pools->resetSpartan)->alloc();
             *link = action;
             pos = pos + 1;
             link = &action->next;
@@ -594,7 +558,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
-            Action *action = FUN_8011a5b0(&script->pools->hide);
+            Action *action = (Action *)((Pool<Elem_80322e08> *)&script->pools->hide)->alloc();
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
                 action->items = *items;
@@ -616,7 +580,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
-            Action *action = FUN_8011a234(&script->pools->show);
+            Action *action = (Action *)((Pool<Elem_80322e18> *)&script->pools->show)->alloc();
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
                 action->items = *items;
@@ -642,7 +606,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
-            action = FUN_80119eb8(&script->pools->lock);
+            action = (Action *)((Pool<Elem_80322e28> *)&script->pools->lock)->alloc();
             *link = action;
             action->widget = widget ? *widget : 0;
             pos = pos + 2;
@@ -658,7 +622,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
-            action = FUN_80119b3c(&script->pools->unlock);
+            action = (Action *)((Pool<Elem_80322e38> *)&script->pools->unlock)->alloc();
             *link = action;
             action->widget = widget ? *widget : 0;
             pos = pos + 2;
@@ -680,7 +644,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0 && items == 0) {
                 return 0;
             }
-            action = FUN_801197c0(&script->pools->focus);
+            action = (FocusAction *)((Pool<Elem_80323370> *)&script->pools->focus)->alloc();
             *link = &action->base;
             action->pools = script->pools;
             action->base.widget = widget ? *widget : 0;
@@ -694,7 +658,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
-            AnimateAction *action = FUN_80119444(&script->pools->animateFrom);
+            AnimateAction *action = (AnimateAction *)((Pool<Elem_80323360> *)&script->pools->animateFrom)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -727,7 +691,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 8)) {
             WidgetList **items;
             Widget **widget;
-            AnimateAction *action = FUN_801190c8(&script->pools->animate);
+            AnimateAction *action = (AnimateAction *)((Pool<Elem_80323350> *)&script->pools->animate)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -760,7 +724,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            TranslateAction *action = FUN_80118d4c(&script->pools->translate);
+            TranslateAction *action = (TranslateAction *)((Pool<Elem_80323330> *)&script->pools->translate)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -787,7 +751,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            TranslateAction *action = FUN_801189d0(&script->pools->translateSimple);
+            TranslateAction *action = (TranslateAction *)((Pool<Elem_80323340> *)&script->pools->translateSimple)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -814,7 +778,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            ResizeAction *action = FUN_80118654(&script->pools->resize);
+            ResizeAction *action = (ResizeAction *)((Pool<Elem_80323320> *)&script->pools->resize)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -841,7 +805,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 5)) {
             WidgetList **items;
             Widget **widget;
-            ResizeAction *action = FUN_801182d8(&script->pools->resizeSimple);
+            ResizeAction *action = (ResizeAction *)((Pool<Elem_80323310> *)&script->pools->resizeSimple)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -868,7 +832,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 4)) {
             WidgetList **items;
             Widget **widget;
-            RotateAction *action = FUN_80117f5c(&script->pools->rotate);
+            RotateAction *action = (RotateAction *)((Pool<Elem_80323300> *)&script->pools->rotate)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -893,7 +857,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 7)) {
             WidgetList **items;
             Widget **widget;
-            ColourAction *action = FUN_80117be0(&script->pools->colour);
+            ColourAction *action = (ColourAction *)((Pool<Elem_803232f0> *)&script->pools->colour)->alloc();
             *link = &action->base;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -928,7 +892,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0) {
                 return 0;
             }
-            action = FUN_80117864(&script->pools->sleep);
+            action = (SleepAction *)((Pool<Elem_803232e0> *)&script->pools->sleep)->alloc();
             *link = &action->base;
             action->base.widget = widget ? *widget : 0;
             fn_80124758(chunkidx(words, pos + 2), &action->steps);
@@ -941,7 +905,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 2)) {
             WidgetList **items;
             Widget **widget;
-            Action *action = FUN_801174e8(&script->pools->resetPos);
+            Action *action = (Action *)((Pool<Elem_803232d0> *)&script->pools->resetPos)->alloc();
             *link = action;
             items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
             if (items) {
@@ -961,7 +925,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "PLAY")) {
         if (fn_801067fc(words, pos + 2)) {
-            SoundAction *action = FUN_80117188(&script->pools->play);
+            SoundAction *action = (SoundAction *)((Pool<Elem_80322ee4> *)&script->pools->play)->alloc();
             *link = &action->base;
             action->base.widget = 0;
             fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
@@ -972,7 +936,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "SPEAK")) {
         if (fn_801067fc(words, pos + 2)) {
-            SoundAction *action = FUN_80116e28(&script->pools->speak);
+            SoundAction *action = (SoundAction *)((Pool<Elem_80322ef4> *)&script->pools->speak)->alloc();
             *link = &action->base;
             action->base.widget = 0;
             fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
@@ -983,7 +947,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "STREAM")) {
         if (fn_801067fc(words, pos + 2)) {
-            SoundAction *action = FUN_80116ac8(&script->pools->stream);
+            SoundAction *action = (SoundAction *)((Pool<Elem_80322f04> *)&script->pools->stream)->alloc();
             *link = &action->base;
             action->base.widget = 0;
             fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
@@ -994,7 +958,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "PLAY_MPEG")) {
         if (fn_801067fc(words, pos + 2)) {
-            MovieAction *action = FUN_8011674c(&script->pools->movie);
+            MovieAction *action = (MovieAction *)((Pool<Elem_80322f14> *)&script->pools->movie)->alloc();
             *link = &action->base;
             action->base.widget = 0;
             fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
@@ -1008,7 +972,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "PLAY_LOOPED_MPEG")) {
         if (fn_801067fc(words, pos + 2)) {
-            MovieAction *action = FUN_8011674c(&script->pools->movie);
+            MovieAction *action = (MovieAction *)((Pool<Elem_80322f14> *)&script->pools->movie)->alloc();
             *link = &action->base;
             action->base.widget = 0;
             fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
@@ -1022,7 +986,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "PLAY_FULLSCREEN_MPEG")) {
         if (fn_801067fc(words, pos + 2)) {
-            MovieAction *action = FUN_8011674c(&script->pools->movie);
+            MovieAction *action = (MovieAction *)((Pool<Elem_80322f14> *)&script->pools->movie)->alloc();
             *link = &action->base;
             action->base.widget = 0;
             fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
@@ -1035,7 +999,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             return 0;
         }
     } else if (fn_80124890(chunkidx(words, pos), "STOP_MPEG")) {
-        MovieAction *action = FUN_8011674c(&script->pools->movie);
+        MovieAction *action = (MovieAction *)((Pool<Elem_80322f14> *)&script->pools->movie)->alloc();
         *link = &action->base;
         link = &action->base.next;
         action->base.widget = 0;
@@ -1044,7 +1008,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         action->wait = 0;
         action->stop = 1;
     } else if (fn_80124890(chunkidx(words, pos), "STOP_SPEECH")) {
-        Action *action = FUN_801163fc(&script->pools->stopSpeech);
+        Action *action = (Action *)((Pool<Elem_80322ed4> *)&script->pools->stopSpeech)->alloc();
         *link = action;
         link = &action->next;
         pos = pos + 1;
@@ -1056,7 +1020,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             if (menu == 0) {
                 return 0;
             }
-            action = FUN_80116080(&script->pools->transition);
+            action = (TransitionAction *)((Pool<Elem_80322e48> *)&script->pools->transition)->alloc();
             *link = &action->base;
             link = &action->base.next;
             pos = pos + 2;
@@ -1066,7 +1030,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         }
     } else if (fn_80124890(chunkidx(words, pos), "LEVEL")) {
         if (fn_801067fc(words, pos + 2)) {
-            LevelAction *action = FUN_80115d04(&script->pools->level);
+            LevelAction *action = (LevelAction *)((Pool<Elem_80323024> *)&script->pools->level)->alloc();
             *link = &action->base;
             fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
             pos = pos + 2;
@@ -1075,12 +1039,12 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             return 0;
         }
     } else if (fn_80124890(chunkidx(words, pos), "REBOOT_TO_OS")) {
-        Action *action = FUN_80115988(&script->pools->rebootToOs);
+        Action *action = (Action *)((Pool<Elem_80323014> *)&script->pools->rebootToOs)->alloc();
         *link = action;
         pos = pos + 1;
         link = &action->next;
     } else if (fn_80124890(chunkidx(words, pos), "DELETE_SAVE")) {
-        Action *action = FUN_8011560c(&script->pools->deleteSave);
+        Action *action = (Action *)((Pool<Elem_80323004> *)&script->pools->deleteSave)->alloc();
         *link = action;
         pos = pos + 1;
         link = &action->next;
@@ -1089,7 +1053,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (actions) {
             WidgetList **items;
             Widget **widget;
-            RunAction *action = FUN_80115290(&script->pools->run);
+            RunAction *action = (RunAction *)((Pool<Elem_80323380> *)&script->pools->run)->alloc();
             *link = &action->base;
             action->actions = *actions;
             if (fn_800f6cf4(words) > pos + 1) {
@@ -1117,4 +1081,5 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         return FUN_8010c1ec(script, link, words, pos);
     }
     return 1;
+}
 }

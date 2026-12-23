@@ -4,7 +4,7 @@
    of 80090140 in view; 80245ac4 sets corner and extent. falloff is the
    record of 80199c64; the constructor 80244ef0 of another effect starts it the same way. */
 #include "match/ctx.h"
-extern char D_802465CC[];
+extern char fn_802465cc[];
 extern char fn_80246590[];
 void __construct_array(char *, char *, char *, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
@@ -24,7 +24,7 @@ typedef struct {
 } Item;
 Item *fn_80246518(Item *item) {
     f32 zero;
-    __construct_array(item->particles[0], D_802465CC, fn_80246590, 0x2c, 0x10);
+    __construct_array(item->particles[0], fn_802465cc, fn_80246590, 0x2c, 0x10);
     zero = 0.0f;
     item->box.corner.x = zero;
     item->box.corner.y = zero;

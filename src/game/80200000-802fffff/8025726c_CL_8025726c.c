@@ -10,7 +10,7 @@ struct Q {
     float v60, v64, v68;
 };
 
-void fn_8025726c(struct Q *q)
+void fn_8025726c__5ProbeFv(struct Q *q)
 {
     q->a4 = q->a5 = 0;
     q->v24 = q->v64 = q->v68 = 0.0f;

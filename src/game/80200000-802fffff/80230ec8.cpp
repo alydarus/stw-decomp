@@ -1,4 +1,4 @@
-/* 80230ec8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80230ec8 */
+/* 80230ec8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80230ec8__9Ent_LEVERFv */
 /* ORIGINAL READS UNSET VALUE: f31 at 80230f60: nothing in the function sets it before the read (a fourth component left out). */
 //CPP
 #include "match/ctx.h"
@@ -13,7 +13,7 @@ extern "C" E *D_8038d280[4];
 extern "C" void fn_800d9660(E *);
 extern "C" void fn_8015f5b0(C **);
 static inline void set4(V4 &t, float x, float y, float z, float w) { t.x = x; t.y = y; t.z = z; t.w = w; }
-extern "C" void fn_80230ec8(O *o) {
+extern "C" void fn_80230ec8__9Ent_LEVERFv(O *o) {
     E *e;
     if (o->v88 != 0) return;
     e = &D_8038d280[0][o->index];

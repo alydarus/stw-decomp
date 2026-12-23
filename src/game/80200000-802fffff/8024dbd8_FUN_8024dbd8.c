@@ -3,9 +3,9 @@
    arrays. 8030c388 lists 32 app_projectile and 2 app_smoke sprites (8024c3e8, 8024c8f8).
    8024ca60 makes corner (the place minus 4) and extent (8), and 8024cb14 stores them here. */
 #include "match/ctx.h"
-extern char D_8024DCDC[];
+extern char fn_8024dcdc[];
 extern char fn_8024dca0[];
-extern char D_8024DC9C[];
+extern char fn_8024dc9c[];
 extern char fn_8024dc60[];
 void __construct_array(void *, char *, char *, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
@@ -26,7 +26,7 @@ Item *fn_8024dbd8(Item *item) {
     item->extent.x = zero;
     item->extent.y = zero;
     item->extent.z = zero;
-    __construct_array(item->projectiles, D_8024DCDC, fn_8024dca0, 0x10, 0x20);
-    __construct_array(item->smoke, D_8024DC9C, fn_8024dc60, 0x20, 2);
+    __construct_array(item->projectiles, fn_8024dcdc, fn_8024dca0, 0x10, 0x20);
+    __construct_array(item->smoke, fn_8024dc9c, fn_8024dc60, 0x20, 2);
     return item;
 }

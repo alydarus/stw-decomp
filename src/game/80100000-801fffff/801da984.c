@@ -23,7 +23,7 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 enum { CUTSCENE_CLIP = 0x180 };    /* 801da5ec starts clip 0x180 + idx on the owner */
 extern Anim *D_803cc934[];
-extern char D_8003f81c[];
+extern char fn_8003f81c[];
 extern Pth **sda13_m7790;
 extern const float sda2_m4bf0;
 void memset(void *, int, int);
@@ -177,7 +177,7 @@ void fn_801da984(Self *self)
         }
         a->n = n;
         p = (char *)((u32)(p + 3) & ~3);
-        __construct_array(arr, D_8003f81c, 0, 0x10, 0x41);
+        __construct_array(arr, fn_8003f81c, 0, 0x10, 0x41);
         {
             u32 i;
             for (i = 0; i < m; i++) {

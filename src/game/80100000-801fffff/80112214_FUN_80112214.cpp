@@ -1,0 +1,11 @@
+/* FUN_80112214 @ 80112214  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+/* the list of numbers at +4; alloc is written out at 801111f8 */
+template <class T> struct Pool_801111f8 { T *alloc(const T &v); };
+
+extern "C" void fn_80112214(s32 arg0, s32 arg1) {
+    s32 sp8;
+
+    sp8 = arg1;
+    ((Pool_801111f8<int> *)(arg0 + 4))->alloc(sp8);
+}

@@ -1,4 +1,4 @@
-/* 80231f60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80231f60 */
+/* 80231f60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80231f60__9BreakableFv */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p[0xa4]; } E;
@@ -11,7 +11,7 @@ extern void fn_800d9660(E *);
 extern void EntityManager_trigger(void *, void *, O *);
 extern void fn_80232044(O *);
 extern void fn_80232220(O *);
-void fn_80231f60(O *o) {
+void fn_80231f60__9BreakableFv(O *o) {
     switch (o->b98) {
     case 1:
         o->b98 = o->b98 + 1;

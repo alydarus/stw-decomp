@@ -50,13 +50,14 @@ static inline V4 rotY(V4 v, f32 a) {
     f32 c = sin(a);
     return V4(v.x * s + v.z * c, v.y, v.x * -c + v.z * s, v.w);
 }
+struct O;
+extern "C" void fn_8018fe78(O *);
 struct O {
     char p0[0x48]; f32 x48, x4c, x50; char p54[4]; f32 x58; char p5c[0x68 - 0x5c]; V4 x68;
     char p78[0xc4 - 0x78]; unsigned int xc4; char pc8[0xd4 - 0xc8]; unsigned int xd4; char pd8[0xe4 - 0xd8]; int xe4; u8 xe8;
     char pe9[0xf4 - 0xe9]; u8 xf4; char pf5[3]; int xf8; char pfc[0x10c - 0xfc];
     f32 x10c, x110, x114, x118; int x11c, x120; u8 x124, x125; char p126[0x164 - 0x126]; V4 x164;
     char p174[0x1a0 - 0x174]; unsigned int x1a0, x1a4; char p1a8[0x1b0 - 0x1a8]; u8 x1b0, x1b1; char p1b2[2]; unsigned int x1b4; int x1b8;
-    void fn_8018fe78();
     void Reset();
 };
 void O::Reset() {
@@ -108,5 +109,5 @@ void O::Reset() {
     Entity_set_enabled(this, 1);
     x1b1 = 0;
     Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, xe4), 0);
-    fn_8018fe78();
+    fn_8018fe78(this);
 }

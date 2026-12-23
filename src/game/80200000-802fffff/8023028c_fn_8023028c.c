@@ -1,4 +1,4 @@
-/* fn_8023028c @ 8023028c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
+/* fn_8023028c__12Ent_KICKABLEFv @ 8023028c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
 /* Virtual function: +0x154 of the class table 8033ba5c (Ent_KICKABLE); called from 802307d4. */
 #include "match/ctx.h"
-f32 fn_8023028c(void) { return 0.0f; }
+f32 fn_8023028c__12Ent_KICKABLEFv(void) { return 0.0f; }

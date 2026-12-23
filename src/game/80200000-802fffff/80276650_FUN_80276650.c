@@ -12,11 +12,11 @@ typedef struct Item {
     void *owner;
 } Item;
 
-extern char D_8005AEC0[];
+extern char fn_8005aec0[];
 M2C_UNK __construct_array();
 
 Item *__ct__10E_80276650Fv(Item *item) {
-    __construct_array(item->points, (s32)D_8005AEC0, 0, sizeof(Vector4), 0x20);
+    __construct_array(item->points, (s32)fn_8005aec0, 0, sizeof(Vector4), 0x20);
     item->owner = NULL;
     return item;
 }

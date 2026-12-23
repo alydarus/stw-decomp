@@ -1,4 +1,4 @@
-/* 80231188 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80231188 */
+/* 80231188 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80231188__9Ent_LEVERFv */
 //CPP
 #include "match/ctx.h"
 
@@ -105,7 +105,7 @@ struct Lever : Entity_8031B858 {
     Sound *sound;
 };
 /* called through the thunk 0x80231600 (r3 - 0x20): a virtual function of the base class at +0x20, left out above */
-extern "C" void fn_80231188(Lever *l) {
+extern "C" void fn_80231188__9Ent_LEVERFv(Lever *l) {
     D_8038d280.body[l->body].Finish();
     l->x7c = 0;
     l->busy = 0;
