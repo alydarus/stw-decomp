@@ -1,57 +1,62 @@
-/* 801d2b98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d2b98 */
+/* fn_801d2b98 @ 801d2b98  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d2b98; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   chat: the ET_GENERIC_CHAT_MANAGER object (its slot +0x120, 801d2944, works on the same state).
+   state: 1 "Playing Ambient one liner", 3 "Playing start of conversation", 4 "Playing end of conversation" (texts of 801d29f4,
+   801d2df0, 801d2fc4); 2 a pair is chosen (801d2b98); 0 none.
+   pair_kind: 0 male and male, 1 male and female, 2 female and female, by the count 801d2df0 and 801d2fc4 use for each.
+   Character: +6 uid, +0xc4 char_type. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; } P;
-typedef struct { char p[0x20]; int x20; int x24; char p28[0x5c - 0x28]; P *x5c; int x60; P *x64; int x68; } O;
+typedef struct { char p[6]; u16 uid; char p8[0xc4 - 8]; int char_type; } Character;
+typedef struct { char p[0x20]; int pair_kind; int state; char p28[0x5c - 0x28]; Character *starter; int starter_uid; Character *responder; int responder_uid; } Ent_GENERIC_CHAT_MANAGER;
 extern u8 fn_8015b128(int);
 extern u8 fn_8015b440(int);
-extern u8 fn_80066434(P *);
+extern u8 fn_80066434(Character *);
 extern unsigned int D_804575a0[];
 static inline u8 busy(void)
 {
   if (fn_8015b128(3) || fn_8015b440(3) || fn_8015b128(2) || fn_8015b440(2) || D_804575a0[0]) return 1;
   return 0;
 }
-static inline void set(O *o, P *a, P *b)
+static inline void set_pair(Ent_GENERIC_CHAT_MANAGER *chat, Character *a, Character *b)
 {
-  o->x5c = a;
-  if (a) o->x60 = a->x6;
-  o->x64 = b;
-  if (b) o->x68 = b->x6;
+  chat->starter = a;
+  if (a) chat->starter_uid = a->uid;
+  chat->responder = b;
+  if (b) chat->responder_uid = b->uid;
 }
-int fn_801d2b98(O *o, P *a, P *b)
+int fn_801d2b98(Ent_GENERIC_CHAT_MANAGER *chat, Character *a, Character *b)
 {
-  if (o->x24) return 0;
-  o->x24 = 0;
+  if (chat->state) return 0;
+  chat->state = 0;
   if (!busy() && a && b && fn_80066434(a) && fn_80066434(b)) {
     u8 ka = 0, kb = 0;
-    switch (a->xc4) {
+    switch (a->char_type) {
     case 0x17: case 0x21: case 0x4a: ka = 1;
     }
-    switch (b->xc4) {
+    switch (b->char_type) {
     case 0x17: case 0x21: case 0x4a: kb = 1;
     }
-    o->x5c = 0;
-    o->x64 = 0;
+    chat->starter = 0;
+    chat->responder = 0;
     if (ka && kb) {
-      o->x24 = 0;
+      chat->state = 0;
       return 0;
     }
     if (ka && !kb) {
-      set(o, a, b);
-      o->x20 = 1;
+      set_pair(chat, a, b);
+      chat->pair_kind = 1;
     } else if (!ka && kb) {
-      set(o, b, a);
-      o->x20 = 1;
+      set_pair(chat, b, a);
+      chat->pair_kind = 1;
     } else if (!ka && !kb) {
-      set(o, a, b);
-      o->x20 = 2;
+      set_pair(chat, a, b);
+      chat->pair_kind = 2;
     } else {
-      o->x24 = 0;
+      chat->state = 0;
       return 0;
     }
-    o->x24 = 2;
+    chat->state = 2;
     return 1;
   }
   return 0;

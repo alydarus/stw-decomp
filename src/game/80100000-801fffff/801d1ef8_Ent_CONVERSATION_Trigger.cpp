@@ -1,4 +1,8 @@
-/* 801d1ef8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func v18__15Entity_803306D8FP6Entity */
+/* Trigger__16Ent_CONVERSATIONFP6Entity @ 801d1ef8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func v18__15Entity_803306D8FP6Entity; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   80066f40 dispatches the trigger to the entity at slot +0x18.
+   Class: the loader switch of 80067ad0 sends entity type 182 to 80270a04, which builds this class (vtable 803306d8);
+   the Xbox build names type 182 ET_CONVERSATION.
+   Trigger: slot +0x18 of that vtable. */
 //CPP
 #include "match/ctx.h"
 
@@ -8,7 +12,7 @@ typedef unsigned int u32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 /* the virtual functions are named after their table slots */
 struct Entity {
-    virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(Entity *by); virtual void v1c();
+    virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void Trigger(Entity *by); virtual void v1c();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
     virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64();
@@ -31,20 +35,19 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
 struct VoiceOver : Entity_8031B858 {    /* vtable 0x803307F8; the same class as in 0x801d1590 */
     u32 next;    /* number of the entity that goes on after it, or 0 */
 };
-/* vtable 0x803306D8: goes through a chain of voice-overs; the names are guesses from use */
-struct Entity_803306D8 : Entity {
+/* goes through a chain of voice-overs; first starts the chain, current advances and last is triggered at the end */
+struct Ent_CONVERSATION : Entity {
     int first;
     u32 last;       /* triggered at the end of the chain, or 0xffffffff */
     u32 current;
-    virtual void v18(Entity *by);
+    virtual void Trigger(Entity *by);
 };
 struct EntityManager;
 extern "C" EntityManager D_8035b330;
 extern "C" u8 fn_80066434(Entity *);              /* is it switched on */
 extern "C" void fn_80066724(Entity *, int on);    /* switches it on or off */
 extern "C" void fn_80066f40(EntityManager *, int id, Entity *by);    /* triggers the entity with that id */
-/* table offset 0x18 */
-void Entity_803306D8::v18(Entity *by) {
+void Ent_CONVERSATION::Trigger(Entity *by) {
     if (by && by->IsVoiceOver()) {
         VoiceOver *voice = (VoiceOver *)by;
         if (voice->next == voice->id && voice->next == x6) {

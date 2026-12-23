@@ -1,4 +1,7 @@
-/* Ent_dtor_801d8e14 @ 801d8e14  EXACT GC/2.7 -O4,s (dtor-fam) - worker B */
+/* __dt__13Ent_ACT_GUARDFv @ 801d8e14  EXACT GC/2.7 -O4,s (dtor-fam) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 71 to 8026c3f4, which builds this class (vtable 80331058);
+   8006901c holds "ET_ACT_GUARD" for the same number, and so does the Xbox build.
+   Destructor: slot +0x7c of that vtable. */
 //CPP
 struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -11,5 +14,5 @@ struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by thei
     short a, b; int c, d; virtual ~B() { c = 0; d = 0; } };
 struct C2_801d8e14 : B { virtual ~C2_801d8e14() {} };
 struct C1_801d8e14 : C2_801d8e14 { virtual void Trigger(B *who); /* 0x8002eb34 */ virtual ~C1_801d8e14() {} };
-struct C0_801d8e14 : C1_801d8e14 { virtual ~C0_801d8e14(); };
-C0_801d8e14::~C0_801d8e14() {}
+struct Ent_ACT_GUARD : C1_801d8e14 { virtual ~Ent_ACT_GUARD(); };
+Ent_ACT_GUARD::~Ent_ACT_GUARD() {}

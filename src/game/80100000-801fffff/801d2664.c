@@ -1,11 +1,15 @@
-/* 801d2664 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d2664 */
+/* fn_801d2664 @ 801d2664  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d2664; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 208 to 80271b20, which builds this class (vtable 803305ac);
+   8006901c holds "ET_GENERIC_CHAT_MANAGER" for the same number, and so does the Xbox build.
+   init: the loader calls it on the new object. 8018383c looks a sound up by name and builds it at the given place. */
 #include "match/ctx.h"
 typedef unsigned int u32;
-typedef struct O {
+typedef struct Ent_GENERIC_CHAT_MANAGER {
     char p0[0x28];
-    u32 *x28, *x2c, *x30, *x34, *x38, *x3c, *x40, *x44;
-    int x48, x4c, x50, x54, x58;
-} O;
+    u32 *male_male_start, *male_male_end, *male_female_start, *male_female_end;
+    u32 *female_female_start, *female_female_end, *male_chat, *female_chat;
+    int male_male_count, male_female_count, female_female_count, male_chat_count, female_chat_count;
+} Ent_GENERIC_CHAT_MANAGER;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -21,46 +25,46 @@ static const char *earlierText[1] = {
 };
 extern int sprintf(char *, const char *, ...);
 extern void fn_8018383c(char *, u32 *, int);
-void fn_801d2664(O *o) {
+void fn_801d2664(Ent_GENERIC_CHAT_MANAGER *chat) {
     char buf[40];
     u32 i;
     for (i = 0; i < 5; i++) {
-        o->x28[i] = 0;
+        chat->male_male_start[i] = 0;
         sprintf(buf, "MaleMaleConvStart%d", i + 1);
-        fn_8018383c(buf, &o->x28[i], 0);
-        if (o->x28[i]) {
-            o->x48++;
-            o->x2c[i] = 0;
+        fn_8018383c(buf, &chat->male_male_start[i], 0);
+        if (chat->male_male_start[i]) {
+            chat->male_male_count++;
+            chat->male_male_end[i] = 0;
             sprintf(buf, "MaleMaleConvEnd%d", i + 1);
-            fn_8018383c(buf, &o->x2c[i], 0);
+            fn_8018383c(buf, &chat->male_male_end[i], 0);
         }
-        o->x38[i] = 0;
+        chat->female_female_start[i] = 0;
         sprintf(buf, "FemaleFemaleConvStart%d", i + 1);
-        fn_8018383c(buf, &o->x38[i], 0);
-        if (o->x38[i]) {
-            o->x50++;
-            o->x3c[i] = 0;
+        fn_8018383c(buf, &chat->female_female_start[i], 0);
+        if (chat->female_female_start[i]) {
+            chat->female_female_count++;
+            chat->female_female_end[i] = 0;
             sprintf(buf, "FemaleFemaleConvEnd%d", i + 1);
-            fn_8018383c(buf, &o->x3c[i], 0);
+            fn_8018383c(buf, &chat->female_female_end[i], 0);
         }
-        o->x30[i] = 0;
+        chat->male_female_start[i] = 0;
         sprintf(buf, "MaleFemaleConvStart%d", i + 1);
-        fn_8018383c(buf, &o->x30[i], 0);
-        if (o->x30[i]) {
-            o->x4c++;
+        fn_8018383c(buf, &chat->male_female_start[i], 0);
+        if (chat->male_female_start[i]) {
+            chat->male_female_count++;
             sprintf(buf, "MaleFemaleConvEnd%d", i + 1);
-            o->x34[i] = 0;
-            fn_8018383c(buf, &o->x34[i], 0);
+            chat->male_female_end[i] = 0;
+            fn_8018383c(buf, &chat->male_female_end[i], 0);
         }
     }
     for (i = 0; i < 10; i++) {
-        o->x40[i] = 0;
+        chat->male_chat[i] = 0;
         sprintf(buf, "MaleGenChat%d", i + 1);
-        fn_8018383c(buf, &o->x40[i], 0);
-        if (o->x40[i]) o->x54++;
-        o->x44[i] = 0;
+        fn_8018383c(buf, &chat->male_chat[i], 0);
+        if (chat->male_chat[i]) chat->male_chat_count++;
+        chat->female_chat[i] = 0;
         sprintf(buf, "FemaleGenChat%d", i + 1);
-        fn_8018383c(buf, &o->x44[i], 0);
-        if (o->x44[i]) o->x58++;
+        fn_8018383c(buf, &chat->female_chat[i], 0);
+        if (chat->female_chat[i]) chat->female_chat_count++;
     }
 }

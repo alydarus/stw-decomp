@@ -1,4 +1,7 @@
-/* 801d0fe0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Entity_80330924Fv */
+/* __dt__21Ent_INFOTEXT_LABELLEDFv @ 801d0fe0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Entity_80330924Fv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 132 to 8026e854, which builds this class (vtable 80330924);
+   the Xbox build names type 132 ET_INFOTEXT_LABELLED.
+   Destructor: slot +0x7c of that vtable. */
 //CPP
 #include "match/ctx.h"
 
@@ -31,7 +34,7 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
 struct Object {
     virtual ~Object();
 };
-struct Entity_80330924 : Entity_8031B858 {    /* vtable 0x80330924 */
+struct Ent_INFOTEXT_LABELLED : Entity_8031B858 {    /* vtable 0x80330924 */
     char p20[0x10];
     Object *x30;
     virtual void f10();    /* 0x801d1168 */
@@ -40,9 +43,9 @@ struct Entity_80330924 : Entity_8031B858 {    /* vtable 0x80330924 */
     virtual void f20();    /* 0x801d12ac */
     virtual void OnEnable();    /* 0x801d12cc */
     virtual void OnDisable();    /* 0x801d12ec */
-    virtual ~Entity_80330924();
+    virtual ~Ent_INFOTEXT_LABELLED();
 };
-Entity_80330924::~Entity_80330924() {
+Ent_INFOTEXT_LABELLED::~Ent_INFOTEXT_LABELLED() {
     if (x30) {
         delete x30;
         x30 = 0;

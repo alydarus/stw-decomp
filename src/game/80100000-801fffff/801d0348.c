@@ -1,10 +1,44 @@
-/* 801d0348 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d0348 */
+/* fn_801d0348 @ 801d0348  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d0348; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   8006901c calls this on the entities of type 166 and names them ET_TARGET_ACQUIRE_AREA (case 0xa6). 8006a218 looks an
+   entity up by its id. 80049c1c(list, capacity, 0) allocates the list and stores its capacity. The class keeps it at +0x44;
+   801d06c4 walks it with the index, visited count and reset flag. */
 #include "match/ctx.h"
-typedef unsigned char u8;
+
+typedef struct Character Character;
+typedef struct {
+    Character **items;
+    u32 capacity;
+    int count;
+    int index;
+    int visited;
+    u8 reset;
+} CharacterList;
+typedef struct {
+    char p0[0x24];
+    int capacity;
+} FormationArea;
+typedef struct {
+    char p0[0x44];
+    CharacterList characters;
+    char p5c[0x88 - 0x5c];
+    int formation_area_id;
+    FormationArea *formation_area;
+} Ent_TARGET_ACQUIRE_AREA;
+
 extern char D_8035B330[];
-typedef struct { char p[0x24]; int x24; } Q;
-typedef struct { char p[0x44]; int *x44; unsigned x48; int x4c; char q[8]; u8 b58; char r[0x2f]; int x88; Q *x8c; } O;
-extern void fn_80049c1c(void *, int, int);
-extern Q *fn_8006a218(void *, int);
-static inline void clr(O *o, int z) { unsigned i; o->b58 = 1; o->x4c = z; for (i = z; i < o->x48; i++) o->x44[i] = z; }
-void fn_801d0348(O *o) { Q *q = fn_8006a218(D_8035B330, o->x88); o->x8c = q; fn_80049c1c((char *)o + 0x44, q->x24, 0); clr(o, 0); }
+extern void fn_80049c1c(CharacterList *list, int capacity, int);
+extern FormationArea *fn_8006a218(void *manager, int id);
+
+static inline void clear(Ent_TARGET_ACQUIRE_AREA *area, int zero) {
+    u32 i;
+    area->characters.reset = 1;
+    area->characters.count = zero;
+    for (i = zero; i < area->characters.capacity; i++) area->characters.items[i] = (Character *)zero;
+}
+
+void fn_801d0348(Ent_TARGET_ACQUIRE_AREA *area) {
+    FormationArea *formation = fn_8006a218(D_8035B330, area->formation_area_id);
+    area->formation_area = formation;
+    fn_80049c1c(&area->characters, formation->capacity, 0);
+    clear(area, 0);
+}
