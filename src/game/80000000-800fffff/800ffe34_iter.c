@@ -1,4 +1,29 @@
-/* iter @ 800ffe34  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* iter @ 800ffe34  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* ActionIterator::operator++ at 800ffe68 uses these fields. GC 800ffe40 forms the one-before sentinel. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-void fn_800ffe34(char *it, const char *c, int x) { *(int *)it = x; *(int *)(it + 4) = *(const int *)c - 4; *(int *)(it + 8) = *(const int *)c + *(const int *)(c + 0x10) * 4; *(int *)(it + 0xc) = *(const int *)(c + 8); *(int *)(it + 0x10) = *(const int *)(c + 4); }
+
+typedef struct Action Action;
+
+typedef struct ActionList {
+    Action **data;
+    struct ActionList *next;
+    struct ActionList *prev;
+    u32 room;
+    u32 count;
+} ActionList;
+
+typedef struct ActionIterator {
+    Action **at;
+    Action **before;
+    Action **past;
+    ActionList *prev;
+    ActionList *next;
+} ActionIterator;
+
+void fn_800ffe34(ActionIterator *it, const ActionList *list, Action **at) {
+    it->at = at;
+    it->before = list->data - 1;
+    it->past = list->data + list->count;
+    it->prev = list->prev;
+    it->next = list->next;
+}

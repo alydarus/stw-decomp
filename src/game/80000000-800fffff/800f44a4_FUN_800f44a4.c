@@ -1,7 +1,15 @@
-/* FUN_800f44a4 @ 800f44a4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800f44a4 @ 800f44a4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Frontend::Update (800ee928) reads screen at +0xa8. GC 800f4e54 consumes the forwarded line, text. */
 #include "match/ctx.h"
-M2C_UNK fn_800f4e54(s32);
 
-void fn_800f44a4(void *arg0) {
-    fn_800f4e54(M2C_FIELD(arg0, s32 *, 0xA8));
+typedef struct MenuScreen MenuScreen;
+typedef struct Frontend {
+    char x0[0xa8];
+    MenuScreen *screen;
+} Frontend;
+
+extern void fn_800f4e54(MenuScreen *, u8 line, const char *text);
+
+void fn_800f44a4(Frontend *frontend, u8 line, const char *text) {
+    fn_800f4e54(frontend->screen, line, text);
 }

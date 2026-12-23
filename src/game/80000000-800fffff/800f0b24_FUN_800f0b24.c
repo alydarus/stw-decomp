@@ -1,12 +1,23 @@
-/* FUN_800f0b24 @ 800f0b24  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800f0b24 @ 800f0b24  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Widget constructor 80101548 sets +0xec. Table 80323088 includes Number::Run (800f0bc8), which checks printed at +0xfc. */
 #include "match/ctx.h"
-extern char D_80323088[];
-M2C_UNK fn_80101548();
 
-void *fn_800f0b24(void *arg0) {
-    fn_80101548();
-    M2C_FIELD(arg0, s32 *, 0xEC) = ((s32)D_80323088);
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = -1;
-    return arg0;
+typedef struct Number {
+    char x0[0xec];
+    void *vtbl;
+    void *value;
+    int font;
+    int shownNumber;
+    int printed;
+} Number;
+
+extern char D_80323088[];
+extern void *fn_80101548(void *);
+
+Number *fn_800f0b24(Number *number) {
+    fn_80101548(number);
+    number->vtbl = D_80323088;
+    number->value = 0;
+    number->printed = -1;
+    return number;
 }

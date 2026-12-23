@@ -1,10 +1,17 @@
-/* FUN_800ff17c @ 800ff17c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800ff17c @ 800ff17c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* FakeInt constructor 800f45c8 sets the base vtable at +0xc. Table 80322ec8 overrides Set with 800f375c. */
 #include "match/ctx.h"
-extern char D_80322EC8[];
-M2C_UNK fn_800f45c8();
 
-void *fn_800ff17c(void *arg0) {
-    fn_800f45c8();
-    M2C_FIELD(arg0, s32 *, 0xC) = ((s32)D_80322EC8);
-    return arg0;
+typedef struct FakeInt {
+    char x0[0xc];
+    void *vtbl;
+} FakeInt;
+
+extern char D_80322EC8[];
+void fn_800f45c8(FakeInt *);
+
+FakeInt *fn_800ff17c(FakeInt *self) {
+    fn_800f45c8(self);
+    self->vtbl = D_80322EC8;
+    return self;
 }
