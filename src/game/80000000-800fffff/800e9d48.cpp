@@ -16,7 +16,7 @@ struct PadStatus {
 };
 struct Colour3 { u8 r, g, b; };
 struct Colour4 { u8 r, g, b, a; };
-struct Light { Colour3 fog; Colour3 amb; Colour4 sh; int n; Colour4 col; };
+struct Light { Colour3 sun; Colour3 amb; Colour4 sh; int fog; Colour4 fogColour; };    /* texts of items 0x77 to 0x8b: Fog, Fog R, Sun R, Ambient R, Shadow R */
 struct Vector { f32 x, y, z, w; };
 struct Scene { Vector pos; Vector tgt; Light l; };
 /* a page of the menu: its title item and its items first to end */
@@ -214,14 +214,14 @@ void DebugMenu::Update() {
         changed[item] = 1;
         applyIn = 10;
         switch (item) {
-        case 0x77: c.l.n += d; break;
-        case 0x78: c.l.col.r += d; break;
-        case 0x79: c.l.col.g += d; break;
-        case 0x7a: c.l.col.b += d; break;
-        case 0x7b: c.l.col.a += d; break;
-        case 0x82: c.l.fog.r += d; break;
-        case 0x83: c.l.fog.g += d; break;
-        case 0x84: c.l.fog.b += d; break;
+        case 0x77: c.l.fog += d; break;
+        case 0x78: c.l.fogColour.r += d; break;
+        case 0x79: c.l.fogColour.g += d; break;
+        case 0x7a: c.l.fogColour.b += d; break;
+        case 0x7b: c.l.fogColour.a += d; break;
+        case 0x82: c.l.sun.r += d; break;
+        case 0x83: c.l.sun.g += d; break;
+        case 0x84: c.l.sun.b += d; break;
         case 0x7c: c.pos.x += d; break;
         case 0x7d: c.pos.z += d; break;
         case 0x7e: c.pos.y += d; break;
@@ -252,20 +252,20 @@ void DebugMenu::Update() {
             ty = now.tgt.y;
             tz = now.tgt.z;
             shown.l = now.l;
-            sprintf(D_8031d160[0x77] + 0xd, "%d", shown.l.n);
-            sprintf(D_8031d160[0x78] + 0xd, "%d", shown.l.col.r);
-            sprintf(D_8031d160[0x79] + 0xd, "%d", shown.l.col.g);
-            sprintf(D_8031d160[0x7a] + 0xd, "%d", shown.l.col.b);
-            sprintf(D_8031d160[0x7b] + 0xd, "%d", shown.l.col.a);
+            sprintf(D_8031d160[0x77] + 0xd, "%d", shown.l.fog);
+            sprintf(D_8031d160[0x78] + 0xd, "%d", shown.l.fogColour.r);
+            sprintf(D_8031d160[0x79] + 0xd, "%d", shown.l.fogColour.g);
+            sprintf(D_8031d160[0x7a] + 0xd, "%d", shown.l.fogColour.b);
+            sprintf(D_8031d160[0x7b] + 0xd, "%d", shown.l.fogColour.a);
             sprintf(D_8031d160[0x7c] + 0xd, "%f", px);
             sprintf(D_8031d160[0x7d] + 0xd, "%f", pz);
             sprintf(D_8031d160[0x7e] + 0xd, "%f", py);
             sprintf(D_8031d160[0x7f] + 0xd, "%f", tx);
             sprintf(D_8031d160[0x80] + 0xd, "%f", tz);
             sprintf(D_8031d160[0x81] + 0xd, "%f", ty);
-            sprintf(D_8031d160[0x82] + 0xd, "%d", shown.l.fog.r);
-            sprintf(D_8031d160[0x83] + 0xd, "%d", shown.l.fog.g);
-            sprintf(D_8031d160[0x84] + 0xd, "%d", shown.l.fog.b);
+            sprintf(D_8031d160[0x82] + 0xd, "%d", shown.l.sun.r);
+            sprintf(D_8031d160[0x83] + 0xd, "%d", shown.l.sun.g);
+            sprintf(D_8031d160[0x84] + 0xd, "%d", shown.l.sun.b);
             sprintf(D_8031d160[0x85] + 0xd, "%d", shown.l.amb.r);
             sprintf(D_8031d160[0x86] + 0xd, "%d", shown.l.amb.g);
             sprintf(D_8031d160[0x87] + 0xd, "%d", shown.l.amb.b);
