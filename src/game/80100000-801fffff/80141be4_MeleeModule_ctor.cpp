@@ -15,9 +15,9 @@ struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP
     A_8031cd00() { f0 = fn_801460c0; z = fn_801460a0; f1 = fn_80146080; f2 = fn_80146060; f3 = fn_80146040; n = 5; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
     B_8031ccf0(CombatManager *a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
-struct Defence : B_8031ccf0 { int m44; float m48; float m4c; float m50; float m54; char pad58[12]; Bits f64; Bits f65; char pad66[2]; int m68; char pad6c[1]; unsigned char m6d; unsigned char m6e; char pad6f[1]; unsigned char m70; char pad71[3]; int m74; unsigned char m78; Bits f79; unsigned char m7a; unsigned char m7b; int m7c; float m80; char pad84[8]; unsigned char m8c; char pad8d[3]; int m90; 
-    Defence(CombatManager *a, Character *b, int c, int d); virtual ~Defence(); };
-Defence::Defence(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+struct MeleeModule : B_8031ccf0 { int m44; float m48; float m4c; float m50; float m54; char pad58[12]; Bits f64; Bits f65; char pad66[2]; int m68; char pad6c[1]; unsigned char m6d; unsigned char m6e; char pad6f[1]; unsigned char m70; char pad71[3]; int m74; unsigned char m78; Bits f79; unsigned char m7a; unsigned char m7b; int m7c; float m80; char pad84[8]; unsigned char m8c; char pad8d[3]; int m90; 
+    MeleeModule(CombatManager *a, Character *b, int c, int d); virtual ~MeleeModule(); };
+MeleeModule::MeleeModule(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     m44 = 1;
     m4c = 0.0f; m50 = 0.0f; m54 = 0.0f;
     f64.b0 = 0; f64.b1 = 0; f64.b2 = 0; f64.b3 = 0; f64.b4 = 0; f64.b5 = 0; f64.b6 = 0; f64.b7 = 0;

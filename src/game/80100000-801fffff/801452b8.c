@@ -20,7 +20,7 @@ typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b
 typedef struct C { char p0[0x30c]; B8 b30c; } C;
 typedef struct F { char p0[0x24c]; B8 b24c; } F;
 typedef struct T { char p0[0x3c]; B8 b3c; } T;
-/* the control object at +0x28 (CMControl of combat_module.h): +0xfc character, +0x11c and +0x12c modes */
+/* the control object at +0x28 (CombatManager of combat_manager.h): +0xfc character, +0x11c and +0x12c modes */
 typedef struct K { char p0[0xfc]; F *xfc; char p100[0x11c - 0x100]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } K;
 typedef struct O { char p0[0x28]; K *x28; C *host; T *x30; char p34[0x3c - 0x34]; void *x3c; char p40[4]; int x44; char p48[0x50 - 0x48]; float x50; char p54[0x64 - 0x54]; B8 b64; B8 b65; char p66[2]; int x68; } O;
 extern void fn_80142738(O *, int);

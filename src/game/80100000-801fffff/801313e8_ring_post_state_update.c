@@ -7,19 +7,19 @@ extern char D_802FB158[];
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x100 - 0xe0]; s32 class_id; } Mgr;
 typedef struct Host { char p0[0x30c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } Host;
 typedef struct Module {
-    char p0[0x28]; Mgr *control; Host *host; char p30[0x38 - 0x30]; s16 priority; char p3a[0x48 - 0x3a]; f32 cooldown;
-    u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; u8 saved_muller_count; u8 state;
+    char p0[0x28]; Mgr *manager; Host *host; char p30[0x38 - 0x30]; s16 priority; char p3a[0x48 - 0x3a]; f32 cooldown;
+    u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; u8 saved_hit_count; u8 state;
 } Module;
 void fn_801313e8(Module *p, u8 flag) {
     Mgr *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
     p->a0 = 0;
     p->a2 = 0;
     if (flag) {
-        c = p->control;
+        c = p->manager;
         r_ = &c->ring;
         RING_POST_R(0x100, D_802FB158 + 0x172, s)
         *(s32 *)s = 0;
-        s->sender = p->control->class_id;
+        s->sender = p->manager->class_id;
         s->flag = 1;
     }
     if (p->cooldown > 0.0f) {

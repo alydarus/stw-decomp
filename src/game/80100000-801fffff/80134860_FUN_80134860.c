@@ -4,7 +4,7 @@
 void fn_80134860(SteeringHelper *s) {
     AIChar *owner;
 
-    if (*s->control != 0) {
+    if (s->manager->active != 0) {
         s->x58 = 1;
         owner = s->owner;
         owner->flags23a.b2 = 0;

@@ -1,10 +1,11 @@
-/* 800e55f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Build__13CombatManagerFv */
+/* 800e55f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Build__13CombatManagerFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
 /* Builds the combat modules of one character from its kind, in the character's own memory pool, and the first time
-   prints how much pool each kind needs. Module names follow the slot each fills; the kind names (ITPM_B, _BD, _BR, _R)
-   show which slots are block, dodge and ranged. The loop counter is compared with plain numbers: compared with the
+   prints how much pool each kind needs. The slots are named after the kind names: ITPM builds
+   idle, tactical, positional and melee in this order; _B, _D and _R add block, dodge and ranged. A class built for one
+   kind only carries that name (fields in match/boss_modules.h); GIGANTES gives the Minotaur (model 9) its own. The loop counter is compared with plain numbers: compared with the
    Kind constants the s8 counter is kept another way (the DOL extends it at the switch, 0x800e6898). */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -51,107 +52,107 @@ struct Character {
 };
 struct CombatManager;
 struct Module {};
-struct Reach : Module {
+struct TacticalModule : Module {
     char p0[0x84];
-    Reach(CombatManager *, Character *, int, int);    /* 0x800e7f14 */
+    TacticalModule(CombatManager *, Character *, int, int);    /* 0x800e7f14 */
 };
-struct Ranged : Module {
+struct RangedModule : Module {
     char p0[0x4c];
-    Ranged(CombatManager *, Character *, int, int);    /* 0x8012c4a4 */
+    RangedModule(CombatManager *, Character *, int, int);    /* 0x8012c4a4 */
 };
-struct Block : Module {
+struct BlockModule : Module {
     char p0[0x78];
-    Block(CombatManager *, Character *, int, int);    /* 0x8012d2e4 */
+    BlockModule(CombatManager *, Character *, int, int);    /* 0x8012d2e4 */
 };
-struct Dodge : Module {
+struct DodgeModule : Module {
     char p0[0x50];
-    Dodge(CombatManager *, Character *, int, int);    /* 0x801304e8 */
+    DodgeModule(CombatManager *, Character *, int, int);    /* 0x801304e8 */
 };
-struct Moves : Module {
+struct IdleModule : Module {
     char p0[0x5c];
-    Moves(CombatManager *, Character *, int, int);    /* 0x801319f0 */
+    IdleModule(CombatManager *, Character *, int, int);    /* 0x801319f0 */
 };
-struct ArchiMoves : Module {
+struct ArchiIdleModule : Module {
     char p0[0x44];
-    ArchiMoves(CombatManager *, Character *, int, int);    /* 0x80133c7c */
+    ArchiIdleModule(CombatManager *, Character *, int, int);    /* 0x80133c7c */
 };
-struct AssassinReach : Module {
+struct AssassinTacticalModule : Module {
     char p0[0x98];
-    AssassinReach(CombatManager *, Character *, int, int);    /* 0x801391b4 */
+    AssassinTacticalModule(CombatManager *, Character *, int, int);    /* 0x801391b4 */
 };
-struct BeowulfReach : Module {
+struct BeowulfTacticalModule : Module {
     char p0[0xc0];
-    BeowulfReach(CombatManager *, Character *, int, int);    /* 0x8013a114 */
+    BeowulfTacticalModule(CombatManager *, Character *, int, int);    /* 0x8013a114 */
 };
-struct ZombieReach : Module {
+struct ZombieTacticalModule : Module {
     char p0[0xa4];
-    ZombieReach(CombatManager *, Character *, int, int);    /* 0x8013be08 */
+    ZombieTacticalModule(CombatManager *, Character *, int, int);    /* 0x8013be08 */
 };
-struct Attack : Module {
+struct PositionalModule : Module {
     char p0[0x68];
-    Attack(CombatManager *, Character *, int, int);    /* 0x8013ec84 */
+    PositionalModule(CombatManager *, Character *, int, int);    /* 0x8013ec84 */
 };
-struct Defence : Module {
+struct MeleeModule : Module {
     char p0[0x94];
-    Defence(CombatManager *, Character *, int, int);    /* 0x80141be4 */
+    MeleeModule(CombatManager *, Character *, int, int);    /* 0x80141be4 */
 };
-struct GigantesSpecial : Module {
+struct GigantesSpecialModule : Module {
     char p0[0x120];
-    GigantesSpecial(CombatManager *, Character *, int, int);    /* 0x8018c4e8 */
+    GigantesSpecialModule(CombatManager *, Character *, int, int);    /* 0x8018c4e8 */
 };
-struct CrassusReach : Module {
+struct CrassusTacticalModule : Module {
     char p0[0xe0];
-    CrassusReach(CombatManager *, Character *, int, int);    /* 0x801e0018 */
+    CrassusTacticalModule(CombatManager *, Character *, int, int);    /* 0x801e0018 */
 };
-struct InfernusDefence : Module {
+struct InfernusMeleeModule : Module {
     char p0[0x4c];
-    InfernusDefence(CombatManager *, Character *, int, int);    /* 0x801e1b48 */
+    InfernusMeleeModule(CombatManager *, Character *, int, int);    /* 0x801e1b48 */
 };
-struct SapperSpecial : Module {
+struct SapperSpecialModule : Module {
     char p0[0x5c];
-    SapperSpecial(CombatManager *, Character *, int, int);    /* 0x801e2698 */
+    SapperSpecialModule(CombatManager *, Character *, int, int);    /* 0x801e2698 */
 };
-struct HeroBlock : Module {
+struct PowerBlockModule : Module {
     char p0[0x7c];
-    HeroBlock(CombatManager *, Character *, int, int);    /* 0x801e3868 */
+    PowerBlockModule(CombatManager *, Character *, int, int);    /* 0x801e3868 */
 };
-struct PowerReach : Module {
+struct PowerTacticalModule : Module {
     char p0[0xc4];
-    PowerReach(CombatManager *, Character *, int, int);    /* 0x801e3cec */
+    PowerTacticalModule(CombatManager *, Character *, int, int);    /* 0x801e3cec */
 };
-struct PowerSpecial : Module {
+struct PowerSpecialModule : Module {
     char p0[0x54];
-    PowerSpecial(CombatManager *, Character *, int, int);    /* 0x801e4590 */
+    PowerSpecialModule(CombatManager *, Character *, int, int);    /* 0x801e4590 */
 };
-struct PriestessMoves : Module {
+struct PriestessIdleModule : Module {
     char p0[0xc8];
-    PriestessMoves(CombatManager *, Character *, int, int);    /* 0x801e6138 */
+    PriestessIdleModule(CombatManager *, Character *, int, int);    /* 0x801e6138 */
 };
-struct GigantesHeadSpecial : Module {
+struct MinotaurSpecialModule : Module {
     char p0[0x130];
-    GigantesHeadSpecial(CombatManager *, Character *, int, int);    /* 0x8023f624 */
+    MinotaurSpecialModule(CombatManager *, Character *, int, int);    /* 0x8023f624 */
 };
-struct SejanusSpecial : Module {
+struct SejanusSpecialModule : Module {
     char p0[0xb0];
-    SejanusSpecial(CombatManager *, Character *, int, int);    /* 0x8024a940 */
+    SejanusSpecialModule(CombatManager *, Character *, int, int);    /* 0x8024a940 */
 };
-struct AresSpecial : Module {
+struct AresSpecialModule : Module {
     char p0[0x84];
-    AresSpecial(CombatManager *, Character *, int, int);    /* 0x8025d2e4 */
+    AresSpecialModule(CombatManager *, Character *, int, int);    /* 0x8025d2e4 */
 };
 struct CombatManager {
     char p0[0xe0];
-    Module *attack;
-    Module *moves;
-    Module *reach;
-    Module *block;
-    Module *dodge;
-    Module *defence;
-    Module *special;
+    Module *mod_positional;
+    Module *mod_idle;
+    Module *mod_tactical;
+    Module *mod_block;
+    Module *mod_dodge;
+    Module *mod_melee;
+    Module *mod_special;
     Character *character;
     int range;
-    int x104;
-    int x108;
+    int navigator;
+    int steering;
     void Build();
 };
 struct World { char p0[0xc8]; Character *player; };
@@ -169,136 +170,136 @@ void CombatManager::Build() {
     const char *name;
     switch (character->type->kind) {
     case ITPM_BD:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        block = new (character->pool) Block(this, character, x104, x108);
-        dodge = new (character->pool) Dodge(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_block = new (character->pool) BlockModule(this, character, navigator, steering);
+        mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
         break;
     case ITPM_B:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        block = new (character->pool) Block(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_block = new (character->pool) BlockModule(this, character, navigator, steering);
         break;
     case ITPM_BR:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        special = new (character->pool) Ranged(this, character, x104, x108);
-        block = new (character->pool) Block(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_special = new (character->pool) RangedModule(this, character, navigator, steering);
+        mod_block = new (character->pool) BlockModule(this, character, navigator, steering);
         break;
     case ITPM:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         break;
     case SAPPER:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        special = new (character->pool) SapperSpecial(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_special = new (character->pool) SapperSpecialModule(this, character, navigator, steering);
         break;
     case ARCHI:
-        moves = new (character->pool) ArchiMoves(this, character, x104, x108);
+        mod_idle = new (character->pool) ArchiIdleModule(this, character, navigator, steering);
         break;
     case ITPM_R:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        special = new (character->pool) Ranged(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_special = new (character->pool) RangedModule(this, character, navigator, steering);
         break;
     case BERSERKER:
         range = 0x24;
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        block = new (character->pool) Block(this, character, x104, x108);
-        dodge = new (character->pool) Dodge(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_block = new (character->pool) BlockModule(this, character, navigator, steering);
+        mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
         break;
     case BEOWULF:
         range = 0x24;
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) BeowulfReach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        block = new (character->pool) Block(this, character, x104, x108);
-        dodge = new (character->pool) Dodge(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) BeowulfTacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_block = new (character->pool) BlockModule(this, character, navigator, steering);
+        mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
         break;
     case GIGANTES:
         if (character->model == 9) {
-            special = new (character->pool) GigantesHeadSpecial(this, character, x104, x108);
+            mod_special = new (character->pool) MinotaurSpecialModule(this, character, navigator, steering);
         } else {
             range = 0x2e;
-            special = new (character->pool) GigantesSpecial(this, character, x104, x108);
-            defence = new (character->pool) Defence(this, character, x104, x108);
+            mod_special = new (character->pool) GigantesSpecialModule(this, character, navigator, steering);
+            mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         }
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
         break;
     case ASSASSIN:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) AssassinReach(this, character, x104, x108);
-        block = new (character->pool) Block(this, character, x104, x108);
-        dodge = new (character->pool) Dodge(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) AssassinTacticalModule(this, character, navigator, steering);
+        mod_block = new (character->pool) BlockModule(this, character, navigator, steering);
+        mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         break;
     case ZOMBIE:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) ZombieReach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) ZombieTacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         break;
     case CRASSUS:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) CrassusReach(this, character, x104, x108);
-        block = new (character->pool) HeroBlock(this, character, x104, x108);
-        dodge = new (character->pool) Dodge(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) CrassusTacticalModule(this, character, navigator, steering);
+        mod_block = new (character->pool) PowerBlockModule(this, character, navigator, steering);
+        mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         break;
     case INFERNUS:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) InfernusDefence(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) InfernusMeleeModule(this, character, navigator, steering);
         break;
     case PRIESTESS:
-        moves = new (character->pool) PriestessMoves(this, character, x104, x108);
+        mod_idle = new (character->pool) PriestessIdleModule(this, character, navigator, steering);
         break;
     case POWER:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) PowerReach(this, character, x104, x108);
-        block = new (character->pool) HeroBlock(this, character, x104, x108);
-        dodge = new (character->pool) Dodge(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
-        special = new (character->pool) PowerSpecial(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) PowerTacticalModule(this, character, navigator, steering);
+        mod_block = new (character->pool) PowerBlockModule(this, character, navigator, steering);
+        mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
+        mod_special = new (character->pool) PowerSpecialModule(this, character, navigator, steering);
         break;
     case SEJANUS:
-        special = new (character->pool) SejanusSpecial(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
+        mod_special = new (character->pool) SejanusSpecialModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         break;
     case ARES:
-        moves = new (character->pool) Moves(this, character, x104, x108);
-        reach = new (character->pool) Reach(this, character, x104, x108);
-        attack = new (character->pool) Attack(this, character, x104, x108);
-        defence = new (character->pool) Defence(this, character, x104, x108);
+        mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
+        mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
+        mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
+        mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         if (character == sda_m62a8->player) {
-            block = new (character->pool) HeroBlock(this, character, x104, x108);
+            mod_block = new (character->pool) PowerBlockModule(this, character, navigator, steering);
         }
-        special = new (character->pool) AresSpecial(this, character, x104, x108);
+        mod_special = new (character->pool) AresSpecialModule(this, character, navigator, steering);
     }
     if (!sda_m7073) {
         sda_m7074 = 0;
@@ -313,151 +314,151 @@ void CombatManager::Build() {
         switch (i) {
         case ITPM_BD:
             name = "ITPM_BD";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(Block));
-            sum += PoolSize(sizeof(Dodge));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(BlockModule));
+            sum += PoolSize(sizeof(DodgeModule));
             break;
         case ITPM_B:
             name = "ITPM_B";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(Block));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(BlockModule));
             break;
         case ITPM_BR:
             name = "ITPM_BR";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(Ranged));
-            sum += PoolSize(sizeof(Block));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(RangedModule));
+            sum += PoolSize(sizeof(BlockModule));
             break;
         case ITPM:
             name = "ITPM";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
             break;
         case SAPPER:
             name = "SAPPER";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(SapperSpecial));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(SapperSpecialModule));
             break;
         case ARCHI:
             name = "ARCHI";
-            sum = PoolSize(sizeof(ArchiMoves));
+            sum = PoolSize(sizeof(ArchiIdleModule));
             break;
         case ITPM_R:
             name = "ITPM_R";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(Ranged));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(RangedModule));
             break;
         case BERSERKER:
             name = "BERSERKER";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(Block));
-            sum += PoolSize(sizeof(Dodge));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(BlockModule));
+            sum += PoolSize(sizeof(DodgeModule));
             break;
         case BEOWULF:
             name = "BEOWULF";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(BeowulfReach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(Block));
-            sum += PoolSize(sizeof(Dodge));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(BeowulfTacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(BlockModule));
+            sum += PoolSize(sizeof(DodgeModule));
             break;
         case GIGANTES:
             name = "GIGANTES";
-            sum = PoolSize(sizeof(GigantesHeadSpecial));
-            sum += PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
+            sum = PoolSize(sizeof(MinotaurSpecialModule));
+            sum += PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
             break;
         case ASSASSIN:
             name = "ASSASSIN";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(AssassinReach));
-            sum += PoolSize(sizeof(Block));
-            sum += PoolSize(sizeof(Dodge));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(AssassinTacticalModule));
+            sum += PoolSize(sizeof(BlockModule));
+            sum += PoolSize(sizeof(DodgeModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
             break;
         case ZOMBIE:
             name = "ZOMBIE";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(ZombieReach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(ZombieTacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
             break;
         case CYCLOPS:
             name = "CYCLOPS";
             break;
         case PRIESTESS:
             name = "PRIESTESS";
-            sum = PoolSize(sizeof(PriestessMoves));
+            sum = PoolSize(sizeof(PriestessIdleModule));
             break;
         case POWER:
             name = "POWER";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(PowerReach));
-            sum += PoolSize(sizeof(HeroBlock));
-            sum += PoolSize(sizeof(Dodge));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(PowerSpecial));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(PowerTacticalModule));
+            sum += PoolSize(sizeof(PowerBlockModule));
+            sum += PoolSize(sizeof(DodgeModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(PowerSpecialModule));
             break;
         case CRASSUS:
             name = "CRASSUS";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(CrassusReach));
-            sum += PoolSize(sizeof(Block));
-            sum += PoolSize(sizeof(Dodge));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(CrassusTacticalModule));
+            sum += PoolSize(sizeof(BlockModule));
+            sum += PoolSize(sizeof(DodgeModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
             break;
         case INFERNUS:
             name = "INFERNUS";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(InfernusDefence));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(InfernusMeleeModule));
             break;
         case NONE:
             name = "NONE";
             break;
         case SEJANUS:
             name = "SEJANUS";
-            sum = PoolSize(sizeof(SejanusSpecial));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(Block));
+            sum = PoolSize(sizeof(SejanusSpecialModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(BlockModule));
             break;
         case ARES:
             name = "ARES";
-            sum = PoolSize(sizeof(Moves));
-            sum += PoolSize(sizeof(Reach));
-            sum += PoolSize(sizeof(Attack));
-            sum += PoolSize(sizeof(Defence));
-            sum += PoolSize(sizeof(HeroBlock));
-            sum += PoolSize(sizeof(AresSpecial));
+            sum = PoolSize(sizeof(IdleModule));
+            sum += PoolSize(sizeof(TacticalModule));
+            sum += PoolSize(sizeof(PositionalModule));
+            sum += PoolSize(sizeof(MeleeModule));
+            sum += PoolSize(sizeof(PowerBlockModule));
+            sum += PoolSize(sizeof(AresSpecialModule));
             break;
         }
             if (i == 9) {    /* ZOMBIE */

@@ -86,7 +86,7 @@ struct Character : Bs {
     F8 f23a;
     F8 f23b;
     f32 x23c;
-    u8 x240;
+    u8 hang_time;
     char p241[0x24c - 0x241];
     char m24c[0x2d8 - 0x24c];
     S2d8 m2d8;
@@ -209,7 +209,7 @@ Character::Character() : xc4(0x55) {
     f308.a1 = 0;
     f308.a4 = 0;
     f234.a0 = 0;
-    x240 = 0;
+    hang_time = 0;
     xc8 = 0;
     fn_8001e67c(m24c, this);
     m0e0.xe8.x = 0.0f;

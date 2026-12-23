@@ -44,7 +44,7 @@ typedef struct N
 typedef struct O
 {
   char p0[0x28];
-  L *control;
+  L *manager;
   char p2c[8];
   N *steering;
   char p38[0x84 - 0x38];
@@ -140,14 +140,14 @@ void fn_8013a940(O *o)
   int new_var3;
   S *new_var2;
   O *new_var = o;
-  new_var2 = First_(&o->control->q, 0);
-  for (e = new_var2; e; e = Next_(&o->control->q))
+  new_var2 = First_(&o->manager->q, 0);
+  for (e = new_var2; e; e = Next_(&o->manager->q))
   {
     switch (e->type)
     {
       break;
       case 0x2000:
-        if ((o->step == 5) && (1 == o->control->melee_flag))
+        if ((o->step == 5) && (1 == o->manager->melee_flag))
       {
         reset(o);
       }

@@ -1,7 +1,7 @@
 /* steering_helper.h - SteeringHelper (constructor 80134670: Module base 8031cd00 with the handlers 8013676c,
  * 8013674c, 8013672c and module index 0x1b, then vtable 8031cd10). +0x24 is the character it steers (its position is
- * copied at +0x30, +0x40 and +0x8c by the constructor), control (+0x28) the combat manager and navigator (+0x2c)
- * the other two constructor words (800e53c8).
+ * copied at +0x30, +0x40 and +0x8c by the constructor), manager (+0x28) the combat manager (80134860 asks its active byte; 80134ec8
+ * reads its owner) and navigator (+0x2c) the target module (80127174 and 8012b900 take it), as 800e53c8 passes them.
  * 80134890 is reached from the handler 8013672c; 80134860 / 80134e9c use the same fields.
  * Callback names and module_index as in combat_module.h (800e7584, 8016419c). Other names, by the code that uses them:
  * goal_pos and path_goal: the two points of 80136414, the first steered to directly, the second handed to the path (8008c880);
@@ -13,6 +13,7 @@
 #define MATCH_STEERING_HELPER_H
 
 #include "match/ai_character.h"
+#include "match/combat_manager.h"
 
 typedef struct SHBits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } SHBits;
 
@@ -27,11 +28,11 @@ typedef struct SteeringHelper {
     s32 module_index;
     s32 x20;
     AIChar *owner;              /* 0x24 */
-    u8 *control;                /* 0x28 its first byte is the manager's state (80134860) */
-    s32 navigator;
+    struct CombatManager *manager;  /* 0x28 */
+    struct TargetModule *navigator; /* 0x2c */
     f32 goal_pos[4];
     f32 path_goal[4];
-    s32 target;
+    AIChar *target;             /* 0x50 80136414 looks at its state before it walks */
     s32 x54;
     s8 x58;
     u8 x59[3];
@@ -45,7 +46,7 @@ typedef struct SteeringHelper {
     f32 last_length;
     f32 radius;
     f32 near_dist;
-    s32 x78;
+    s32 move_mode;              /* 0x78 80135100 passes "is it 1" to 800ecdbc */
     f32 goal_dist_sq;
     f32 look_time;
     f32 x84;

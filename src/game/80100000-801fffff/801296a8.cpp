@@ -41,7 +41,7 @@ typedef struct { char p0[0x108]; Q2 *steering; char p10c[0x118 - 0x10c]; f32 fra
 typedef struct {
     char p0[0x24];
     E *owner;
-    Q *control;
+    Q *manager;
     E *target;
     char p30[0x74 - 0x30];
     BA flags74;
@@ -111,11 +111,11 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
             }
         }
     }
-    t->interest_timer -= t->control->frame_time;
+    t->interest_timer -= t->manager->frame_time;
     if (!flag && !t->flags74.b1) return;
-    if (t->target != 0 && !(t->interest_timer < 0.0f) && !t->control->steering->b66.b0) return;
+    if (t->target != 0 && !(t->interest_timer < 0.0f) && !t->manager->steering->b66.b0) return;
     t->interest_timer = 5.0f * Rng_float(&sda_m6630) + 5.0f;
-    if (!flag && t->control->melee_flag == 1) return;
+    if (!flag && t->manager->melee_flag == 1) return;
     if (!flag) {
         E *c;
         c = t->target;

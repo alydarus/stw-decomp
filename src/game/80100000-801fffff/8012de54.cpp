@@ -1,4 +1,4 @@
-/* 8012de54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__5BlockFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 8012de54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__11BlockModuleFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* health fields (character +0x310) named from include/include/health_generated.h */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
@@ -54,7 +54,7 @@ extern Clock D_80360434;
 extern Random sda_m6630;
 float Rng_float(Random *);    /* 0 to 1 */
 }
-struct Block {
+struct BlockModule {
     char p0[0x28];
     Body *body;
     Character *owner;
@@ -105,7 +105,7 @@ struct Block {
     u8 Keep();                    /* 0x8012e2d0 */
     void Update();
 };
-void Block::Update() {
+void BlockModule::Update() {
     Character *me = owner;
     if (!me->dead) {
         u8 busy = 1;

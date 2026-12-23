@@ -32,7 +32,7 @@ struct B {
     void Take() { flags128.a4 = 1; flags128.a3 = 0; }
 };
 struct O {
-    char p0[0x24]; A *owner; B *control; A *target; A *prev_target; char p34[4]; float scan_timer; char p3c[4]; int target_change;
+    char p0[0x24]; A *owner; B *manager; A *target; A *prev_target; char p34[4]; float scan_timer; char p3c[4]; int target_change;
     char p44[0x54 - 0x44]; float target_pos_x; char p58[4]; float target_pos_z; char p60[0x74 - 0x60]; F8 flags74;
     char p75[0x80 - 0x75]; A *named_target; int named_target_uid;
 };
@@ -89,7 +89,7 @@ void fn_80128000(O *o) {
         o->target = 0;
         return;
     }
-    if (o->control->flags128.a3) {
+    if (o->manager->flags128.a3) {
         u8 a = 0, b = 0;
         o->scan_timer = sda2_m6240;
         o->flags74.a6 = 0;
@@ -122,8 +122,8 @@ void fn_80128000(O *o) {
             else fn_801283a0(o);
         }
         if (o->target == 0) fn_80128ea0(o);
-        o->control->Take();
-        o->control->flags128.a4 = 0;
+        o->manager->Take();
+        o->manager->flags128.a4 = 0;
         return;
     }
     if (o->target && p->hp > 0x32) fn_80127bf0(o, 0);

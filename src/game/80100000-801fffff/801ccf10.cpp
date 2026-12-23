@@ -16,7 +16,7 @@ struct Character {
     int n; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int n2; int state; B8 f1b0;
     char pad3[0x1c4 - 0x1b1]; unsigned char yaw_changed; char pad3b[0x232 - 0x1c5]; unsigned char alliance_group;
     B8 f233; B8 f234; B8 f235; B8 f236; char kill_flag, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
-    unsigned char x240; char pad5[0x2e4 - 0x241]; Vec4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
+    unsigned char hang_time; char pad5[0x2e4 - 0x241]; Vec4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
     struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; char p2c[0x77 - 0x2c]; unsigned char hi : 2, mid : 2, rank : 2, lo : 2; B8 x78; } *stats; char p314[0x31a - 0x314]; short hp; char pad7[0x4fa - 0x31c]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
     void *order_next; void *combat_mgr; char pad7c[0x5b4 - 0x54c]; void *x5b4; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };

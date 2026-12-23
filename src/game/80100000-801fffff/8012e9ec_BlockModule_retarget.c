@@ -46,5 +46,5 @@ void BlockModule_retarget(BlockModule *m, AIChar *c) {
         }
     }
     host2 = m->base.host;
-    m->flags75.b3 = (s8)host2->health.muller_count_b >= (s8)host2->health.stats->totally_mullered_block_count;
+    m->flags75.b3 = host2->health.muller_count_b >= host2->health.stats->totally_mullered_block_count;
 }

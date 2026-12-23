@@ -29,7 +29,7 @@ typedef struct E {
 typedef struct G { char p[0x24c]; F8 flags24c; } G;
 typedef struct M { char p0[0xfc]; G *owner; } M;
 typedef struct O {
-    char p0[0x24]; E *owner; M *control; void *navigator; V4 goal_pos; V4 path_goal; E *target; char p54[4]; u8 x58; char p59[0x65 - 0x59];
+    char p0[0x24]; E *owner; M *manager; void *navigator; V4 goal_pos; V4 path_goal; E *target; char p54[4]; u8 x58; char p59[0x65 - 0x59];
     F8 flags65; F8 flags66; char p67[0x70 - 0x67]; float radius; float near_dist; int x78; float goal_dist_sq;
 } O;
 extern int sda_m7030;
@@ -146,7 +146,7 @@ static inline struct Slot *Send(struct Ring *r, int type) {
     return Post(r, type);
 }
 static inline void Tell(O *o) {
-    struct Slot *s = Send((struct Ring *)((char *)o->control + 8), 0x200);
+    struct Slot *s = Send((struct Ring *)((char *)o->manager + 8), 0x200);
     *(u8 *)s = o->flags65.a1;
     s->flag = 1;
 }
@@ -248,9 +248,9 @@ void fn_80135100(O *o) {
         q = 0;
         o->goal_dist_sq = dx * dx + dz * dz;
         o->flags65.a3 = o->goal_dist_sq <= o->radius * o->radius;
-        if (o->flags65.a3 && o->control->owner->flags24c.a2) {
+        if (o->flags65.a3 && o->manager->owner->flags24c.a2) {
             q = 1;
-        } else if (!Busy(o) && (o->control->owner->flags24c.a2 || o->owner->state30c.a7)) {
+        } else if (!Busy(o) && (o->manager->owner->flags24c.a2 || o->owner->state30c.a7)) {
             q = !fn_80135ffc(o, o->flags65.a3);
         } else {
             e = o->owner;

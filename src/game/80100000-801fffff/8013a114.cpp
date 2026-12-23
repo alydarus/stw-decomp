@@ -49,9 +49,9 @@ struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad
         m6c = m6c * m6c;
     }
     virtual ~C_803236c8(); };
-struct BeowulfReach : C_803236c8 { float m84; char pad88[4]; int m8c; float m90; void *arr94[5]; void *arra8[5]; unsigned char mbc, mbd; char padbe; Bits fbf;
-    BeowulfReach(CombatManager *a, Character *b, int c, int d); virtual ~BeowulfReach(); };
-BeowulfReach::BeowulfReach(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
+struct BeowulfTacticalModule : C_803236c8 { float m84; char pad88[4]; int m8c; float m90; void *arr94[5]; void *arra8[5]; unsigned char mbc, mbd; char padbe; Bits fbf;
+    BeowulfTacticalModule(CombatManager *a, Character *b, int c, int d); virtual ~BeowulfTacticalModule(); };
+BeowulfTacticalModule::BeowulfTacticalModule(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
     m90 = 20.0f;
     m8c = 0;
     m84 = m90 - 5.0f;

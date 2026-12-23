@@ -16,7 +16,7 @@ typedef struct { char p0[6]; u16 h6; char p8[0xbc - 8]; QF *progress; char pc0[4
 typedef struct { char p0[0x5f]; u8 taunt_interval; } U;
 typedef struct { char p0[0x24c]; BF flags24c; BF flags24d; char p24e[0x30c - 0x24e]; BF state30c; char p30d[3]; U *stats; } P;
 typedef struct { char p0[8]; Q q; char pdc[0x11c - 0xe0]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } W;
-typedef struct { char p0[0x1c]; int module_index; char p20[0x28 - 0x20]; W *control; P *host; char p30[0x38 - 0x30]; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; int beaten_target_uid; int state; float timer; u16 taunt_activity; BF flags56; char p57; int order; } O;
+typedef struct { char p0[0x1c]; int module_index; char p20[0x28 - 0x20]; W *manager; P *host; char p30[0x38 - 0x30]; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; int beaten_target_uid; int state; float timer; u16 taunt_activity; BF flags56; char p57; int order; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
 float Rng_float(void *);
@@ -109,7 +109,7 @@ static inline void upd(O *o) {
 }
 void fn_801327b0(O *o) {
     E *ev;
-    for (ev = First(&o->control->q, 1 << o->module_index); ev != 0; ev = Next(&o->control->q)) {
+    for (ev = First(&o->manager->q, 1 << o->module_index); ev != 0; ev = Next(&o->manager->q)) {
         switch (ev->type) {
         case 2: {
             T *t = o->target;
@@ -155,7 +155,7 @@ void fn_801327b0(O *o) {
             o->flags56.b0 = o->order != 0;
             break;
         case 0x20000:
-            if (o->control->script_override) o->flags56.b0 = 1;
+            if (o->manager->script_override) o->flags56.b0 = 1;
             else o->flags56.b0 = o->order != 0;
             break;
         case 0x4000:
@@ -168,7 +168,7 @@ void fn_801327b0(O *o) {
             }
             break;
         case 0x2000:
-            if (o->control->melee_flag != 1) o->flags56.b0 = 0;
+            if (o->manager->melee_flag != 1) o->flags56.b0 = 0;
             break;
         }
     }

@@ -13,7 +13,7 @@ extern char D_8031cd00[];
 extern char D_80320000[];
 extern char D_80323488[];
 extern "C" void fn_801254f4(TargetModule *, void *, AIChar *);
-extern "C" TargetModule *fn_80125414(TargetModule *m, void *a1, AIChar *owner) {
+extern "C" TargetModule *fn_80125414(TargetModule *m, struct CombatManager *manager, AIChar *owner) {
     m->vtbl = D_8031cd00;
     m->update_cb = 0;
     m->late_update_cb = 0;
@@ -23,8 +23,8 @@ extern "C" TargetModule *fn_80125414(TargetModule *m, void *a1, AIChar *owner) {
     m->module_index = 26;
     m->vtbl = D_80323488;
     m->owner = owner;
-    m->control = a1;
+    m->manager = manager;
     m->oldTarget = 0;
-    fn_801254f4(m, a1, owner);
+    fn_801254f4(m, manager, owner);
     return m;
 }

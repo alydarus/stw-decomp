@@ -6,12 +6,12 @@ void fn_80137370(TacticalModule *);
 
 void fn_80136a54(TacticalModule *m) {
     u8 answer;
-    CMControl *c;
+    CombatManager *c;
 
-    c = m->base.control;
-    c->sub_mask = 0x040BA23A;
-    if (c->pending & 0x040BA23A) {
-        answer = c->live;
+    c = m->base.manager;
+    c->ring.pump_mask = 0x040BA23A;
+    if (c->ring.posted_types & 0x040BA23A) {
+        answer = c->ring.live;
     } else {
         answer = 0;
     }

@@ -25,7 +25,7 @@ typedef struct {
     char p235;
     F8 flags236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
     char p241[0x308 - 0x241];
     F8 flags308;
     char p309[3];
@@ -75,7 +75,7 @@ D_80323a24::D_80323a24(A *a, u8 b, unsigned m) : Activity(a, 0x99) {
     f2 = 0;
     f1 = 1;
     a->flags234.a0 = 1;
-    a->x240 = 0;
+    a->hang_time = 0;
     a->flags236.a6 = 1;
     a->flags236.a2 = 0;
     a->flags233.a6 = 0;

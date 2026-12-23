@@ -7,8 +7,8 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x1d]; u8 active; } C;
 typedef struct { char p[0x64]; s8 arrow_dodge_skill; } T;
-typedef struct { char p[0x14]; V4 v; char p24[0xc0 - 0x24]; C *power; int char_type; char pc8[0x30c - 0xc8]; struct F8 f30c; char p30d[3]; T *stats; char p314[0x343 - 0x314]; s8 mullerCount; char p344[0x5d0 - 0x344]; struct F8 f5d0; } E;
-typedef struct { char p[0x2c]; E *host; char p30[0x4c - 0x30]; struct F8 f4c; s8 saved_muller_count; } O;
+typedef struct { char p[0x14]; V4 v; char p24[0xc0 - 0x24]; C *power; int char_type; char pc8[0x30c - 0xc8]; struct F8 f30c; char p30d[3]; T *stats; char p314[0x343 - 0x314]; s8 hit_count; char p344[0x5d0 - 0x344]; struct F8 f5d0; } E;
+typedef struct { char p[0x2c]; E *host; char p30[0x4c - 0x30]; struct F8 f4c; s8 saved_hit_count; } O;
 typedef struct { char p[0x14]; V4 v; } P;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
@@ -43,9 +43,9 @@ u8 fn_80131018(O *o, P *t) {
     if (len2(p2) < 49.0f) return 0;
     if (o->host->char_type == 0x38) return 0;
     if (o->host->f5d0.a1 && o->host->power && o->host->power->active) return 0;
-    o->saved_muller_count = o->host->mullerCount;
+    o->saved_hit_count = o->host->hit_count;
     {
-        int m = o->saved_muller_count * 30;
+        int m = o->saved_hit_count * 30;
         k = m + o->host->stats->arrow_dodge_skill;
     }
     return Rng_int(&sda_m6630, 100) < k;

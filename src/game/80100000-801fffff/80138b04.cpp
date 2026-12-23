@@ -73,7 +73,7 @@ struct Mover {
 };
 struct C { char p0[0x128]; F8 f128; };
 struct S { char p0[0x14]; V4 pos; char p24[0x310 - 0x24]; char health[4]; };
-struct O { char p0[0x28]; C *control; A *host; char p30[4]; Mover *steering; char p38[4]; S *target; char p40[4]; V4 probe_start; char p54[0x7c - 0x54]; F8 f7c; };
+struct O { char p0[0x28]; C *manager; A *host; char p30[4]; Mover *steering; char p38[4]; S *target; char p40[4]; V4 probe_start; char p54[0x7c - 0x54]; F8 f7c; };
 extern "C" u8 fn_8008a818(Col *, V4 *, V4 *, V4 *);
 extern "C" void fn_8008c880(Col *, V4 *, void *);
 extern "C" void fn_80127174(void *);
@@ -157,7 +157,7 @@ extern "C" void fn_80138b04(O *o)
     }
     if (!ok) return;
     {
-        C *c = o->control;
+        C *c = o->manager;
         c->f128.a4 = 1;
         c->f128.a3 = 0;
     }
@@ -179,5 +179,5 @@ extern "C" void fn_80138b04(O *o)
             OpenPlace__7TacticsFUcf(o->target->health, dir, h);
         }
     }
-    o->control->f128.a4 = 0;
+    o->manager->f128.a4 = 0;
 }

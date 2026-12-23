@@ -27,7 +27,7 @@ struct Body { char p[0x310]; Tactics tactics; };
 struct Control { char p[0x444]; u8 group; u8 slot; };
 struct Obj {
     char p[0x2c];
-    Control *control;
+    Control *manager;
     char p30[0x3c - 0x30];
     Body *body;
     char p40[0x64 - 0x40];
@@ -50,15 +50,15 @@ inline void Weight(Body *b, int group, f32 w)
 
 extern "C" void fn_801384cc(Obj *o)
 {
-    if (o->wantedGroup == o->control->group) return;
+    if (o->wantedGroup == o->manager->group) return;
     o->surroundingCountdown = 0;
     o->f20 = 1;
-    int old = o->control->group;
+    int old = o->manager->group;
     if (old < 8) {
-        if (o->control->slot == 1) Weight(o->body, old, 0.5f);
-        fn_800a1580(&o->body->tactics, o->control);
+        if (o->manager->slot == 1) Weight(o->body, old, 0.5f);
+        fn_800a1580(&o->body->tactics, o->manager);
     }
-    u8 assignedSlot = fn_800a13dc(&o->body->tactics, o->wantedGroup, o->control);
+    u8 assignedSlot = fn_800a13dc(&o->body->tactics, o->wantedGroup, o->manager);
     o->f10 = 1;
     if (assignedSlot == 1) Weight(o->body, o->wantedGroup, o->weight);
 }

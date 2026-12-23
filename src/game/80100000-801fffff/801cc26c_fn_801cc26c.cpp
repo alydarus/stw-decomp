@@ -1,6 +1,6 @@
 /* fn_801cc26c @ 801cc26c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.2 Astra; from the DOL)
    AI-generated. Per-frame update of a charge: while not finished, compares the unit's animation time with the
-   current stage's hold and full marks (0.05 s units); past the full mark it restarts the stage animation while
+   running animation's hold and full marks (0.05 s units); past the full mark it restarts the animation while
    the shared counter allows (fn_801f71c4 / fn_801f71b8 < 19), otherwise marks the charge finished; between the
    marks it fires fn_801f7104(..., 5) once at the target; before the hold mark it primes the unit 0.75 s early.
    Then it turns the unit towards the target (fn_802d1ea0 of the xz offset; `turned` set when the yaw changes).
@@ -15,13 +15,13 @@
 typedef unsigned char u8;
 typedef float f32;
 struct Bits8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Stage { char p0[0x31]; u8 hold; u8 full; };
-struct Stages { char p0[0xc]; Stage *list[0x184]; };
+struct AnimData { char p0[0x31]; u8 hold; u8 full; };
+struct Skeleton { char p0[0xc]; AnimData *anim_data[0x184]; };
 struct Anim { char p[0xa8]; };
 struct Unit {
     char p0[0x14]; f32 x; char p18[4]; f32 z; char p20[0x30]; f32 yaw; char p54[0xe0 - 0x54]; Anim anim;
-    Stages *stages; char p18c[0x194 - 0x18c]; int frame; f32 time; f32 rate; char p1a0[0xc];
-    int stage; Bits8 f1b0; char p1b1[0x13]; u8 turned; char p1c5[0x233 - 0x1c5]; Bits8 f233; char p234[0x30c - 0x234];
+    Skeleton *skeleton; char p18c[0x194 - 0x18c]; int frame; f32 time; f32 rate; char p1a0[0xc];
+    int anim_id; Bits8 f1b0; char p1b1[0x13]; u8 turned; char p1c5[0x233 - 0x1c5]; Bits8 f233; char p234[0x30c - 0x234];
     Bits8 f30c;
 };
 struct Charge { char p0[4]; Unit *who; char p8[8]; Unit *target; char p14[0x11]; Bits8 f25; };
@@ -47,7 +47,7 @@ void fn_801cc26c(Charge *c)
 {
     f32 now;
     if (!c->f25.b1) {
-        Stage *s = c->who->stages->list[c->who->stage];
+        AnimData *s = c->who->skeleton->anim_data[c->who->anim_id];
         static f32 step = 0.1f;
         static int max_count = 20;
         f32 lim = 0.05f * (f32)s->hold;
@@ -62,10 +62,10 @@ void fn_801cc26c(Charge *c)
                     f32 t;
                     u = c->who;
                     t = 0.05f * (f32)s->hold;
-                    k = u->stage;
+                    k = u->anim_id;
                     if (u->f1b0.b0)
                         fn_8007b3ec(&u->anim);
-                    u->stage = k;
+                    u->anim_id = k;
                     u->time = t;
                     u->rate = 1.0f;
                     u->frame = (int)(u->time / 0.05f);

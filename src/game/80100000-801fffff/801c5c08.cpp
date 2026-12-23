@@ -51,7 +51,7 @@ struct Character {
     char p1b4[0x233 - 0x1b4];
     Bits f233, f234;
     char p235[0x240 - 0x235];
-    u8 x240;
+    u8 hang_time;
     char p241[0x30c - 0x241];
     Bits f30c;
 };
@@ -125,7 +125,7 @@ Thrown::Thrown(Character *a, Character *by, Vec3 *v, const Vec4 *from, u8 hit, u
         animation = 0x35;
         moving = keepSpeed;
         restart = 0;
-        a->x240 = 0;
+        a->hang_time = 0;
     } else if (a->f234.b0) {
         animation = 0x1a;
         moving = keepSpeed;
@@ -137,7 +137,7 @@ Thrown::Thrown(Character *a, Character *by, Vec3 *v, const Vec4 *from, u8 hit, u
         case 0xf5:
             a->f234.b0 = 1;
             moving = keepSpeed;
-            a->x240 = 0;
+            a->hang_time = 0;
         case 0x3d:
         case 0xcb:
             animation = 0x1a;

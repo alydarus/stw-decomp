@@ -30,7 +30,7 @@ D_80323a60::D_80323a60(Owner *o, Pp *p) : Activity(o, 0x95), x10(0) {
     if (p) x14 = p->uid;
     loop(o, 0xe5);
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     fn_8005cf58(D_80358f58);
     {
         Mt *m = mat(p);

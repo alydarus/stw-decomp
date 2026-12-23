@@ -30,9 +30,9 @@ struct Turner { char p0[0x50]; float yaw; char p54[0x30c - 0x54]; u8 b30c : 1; }
 struct Order { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual Vec4 *get(); };
 struct Brain {
     virtual void s0(); virtual void s1(); virtual u8 ready(); virtual void *pick(); virtual u8 alive();
-    char p4[0x28 - 4]; Body *control; Target *host; Place *navigator; Mover *steering; char p38[4]; Turner *target; char p40[0x74 - 0x40]; float move_timer; char p78[4];
+    char p4[0x28 - 4]; Body *manager; Target *host; Place *navigator; Mover *steering; char p38[4]; Turner *target; char p40[0x74 - 0x40]; float move_timer; char p78[4];
     u8 r7c : 2; u8 b20 : 1; u8 r7cb : 5; char p7d[0x8c - 0x7d]; float delay; float max_delay; u8 r94 : 7; u8 b01 : 1; char p95[3];
-    Vec4 marker_pos; int state; float timer; Order *marker; float xb4; float marker_radius; char pbc[2]; u8 c80 : 1; u8 c40 : 1;
+    Vec4 goal_pos; int state; float timer; Order *goal; float xb4; float goal_radius; char pbc[2]; u8 c80 : 1; u8 c40 : 1;
     void Update();
 };
 extern "C" {
@@ -97,14 +97,14 @@ extern "C" void fn_8013ce10(Brain *o) {
     char *c;
     if (o->target == 0) return;
     fn_80138b04(o);
-    if (o->state >= 5 && o->marker && !o->alive()) {
-        o->marker = 0;
+    if (o->state >= 5 && o->goal && !o->alive()) {
+        o->goal = 0;
         fn_8013d894(o, 0);
         o->timer = 0.5f;
     }
     switch (o->state) {
     case 0:
-        c = (char *)o->control;
+        c = (char *)o->manager;
         { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
         POST(c, 0x100000, s1)
         *(int *)&s->arg = 0;
@@ -117,13 +117,13 @@ extern "C" void fn_8013ce10(Brain *o) {
         fn_80139788(o);
         break;
     case 2:
-        if (IsBusy(o->control)) {
+        if (IsBusy(o->manager)) {
             if (o->host->dist_sq < 36.0f) fn_80139e10(o, 3, o->b01);
             fn_8013d894(o, 1);
         }
         break;
     case 3:
-        if (IsBusy(o->control)) {
+        if (IsBusy(o->manager)) {
             Target *a = o->host;
             if (a->dist_sq <= 16.0f) {
                 float d = WrapAngle((float)atan2(a->pos_x - o->navigator->target_pos_x, a->pos_z - o->navigator->target_pos_z) - o->target->yaw, 6.2831855f);
@@ -134,7 +134,7 @@ extern "C" void fn_8013ce10(Brain *o) {
                 fn_8013d894(o, 4);
             } else {
                 fn_80136414(o->steering, &o->navigator->target_pos_x, &o->navigator->target_pos_x, 0);
-                o->steering->radius = 0.75f * o->marker_radius;
+                o->steering->radius = 0.75f * o->goal_radius;
                 o->steering->step_length = 2.0f;
                 o->move_timer = 0.0f;
                 o->b20 = 1;
@@ -142,8 +142,8 @@ extern "C" void fn_8013ce10(Brain *o) {
         }
         break;
     case 4:
-        c = (char *)o->control;
-        if (IsBusy(o->control)) {
+        c = (char *)o->manager;
+        if (IsBusy(o->manager)) {
             { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
             r_ = (struct Ring *)(c + 8);
             RING_POSTL(((char *)r_ - 8), 0x40000, MSG, s, s2)
@@ -157,7 +157,7 @@ extern "C" void fn_8013ce10(Brain *o) {
         break;
     case 6:
         o->steering->near_dist = 2.0f;
-        c = (char *)o->control;
+        c = (char *)o->manager;
         { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
         POST(c, 0x100000, s3)
         *(int *)&s->arg = 1;
@@ -167,26 +167,26 @@ extern "C" void fn_8013ce10(Brain *o) {
         fn_8013d894(o, 7);
     case 7: {
         if (!o->c80) {
-            o->marker_pos = *o->marker->get();
-            SetGoal(o->steering, &o->marker_pos);
+            o->goal_pos = *o->goal->get();
+            SetGoal(o->steering, &o->goal_pos);
             o->c80 = 1;
             o->c40 = 0;
         }
         if (o->steering->Stopped()) {
-            if (o->steering->Near(&o->marker_pos, 0.1f)) fn_8013d894(o, 5);
+            if (o->steering->Near(&o->goal_pos, 0.1f)) fn_8013d894(o, 5);
             else if (!o->steering->b10) o->steering->b02 = 1;
         } else {
-            o->marker_pos = *o->marker->get();
+            o->goal_pos = *o->goal->get();
             fn_8013d894(o, 5);
         }
         break;
     }
     case 5:
-        if (o->marker) fn_8013d990(o);
+        if (o->goal) fn_8013d990(o);
         else fn_8013d894(o, 0);
         break;
     case 9:
-        c = (char *)o->control;
+        c = (char *)o->manager;
         { struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
         POST(c, 0x100000, s4)
         *(int *)&s->arg = 0;
@@ -197,7 +197,7 @@ extern "C" void fn_8013ce10(Brain *o) {
         fn_8013d894(o, 8);
     case 8:
         if (o->timer > 0.0f) {
-            o->timer = o->timer - o->control->frame_time;
+            o->timer = o->timer - o->manager->frame_time;
             if (o->timer < 0.0f) {
                 o->timer = 0.0f;
                 fn_8013d894(o, 6);
@@ -207,7 +207,7 @@ extern "C" void fn_8013ce10(Brain *o) {
             o->timer = 0.0f;
             fn_8013d894(o, 6);
         }
-        if (o->marker) fn_8013d990(o);
+        if (o->goal) fn_8013d990(o);
         else fn_8013d894(o, 0);
         break;
     }

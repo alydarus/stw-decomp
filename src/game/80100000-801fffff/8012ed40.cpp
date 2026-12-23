@@ -26,14 +26,14 @@ struct Character { char p[6]; u16 uid; };
 struct Navigator { char p[0x2c]; Character *target; };
 struct Mode { char p[0x11c]; int melee_flag; };
 struct Attack {
-    char p[0x28]; Mode *control; Man *man; Navigator *navigator; char p34[0x44 - 0x34]; Character *attacker; int attacker_uid; char p4c[0x60 - 0x4c]; float until;
+    char p[0x28]; Mode *manager; Man *man; Navigator *navigator; char p34[0x44 - 0x34]; Character *attacker; int attacker_uid; char p4c[0x60 - 0x4c]; float until;
     char p64[0x70 - 0x64]; int attack_kind; F8 f74; F8 f75;
 };
 extern "C" {
 void BlockModule_retarget(Attack *, Character *, int);
 u8 attacker_in_front_of(Man *, Character *, float);
 void fn_8012ef50(Attack *, float);
-void Stop__5BlockFv(Attack *);
+void Stop__11BlockModuleFv(Attack *);
 void fn_8012ed40(Attack *o, Character *hit, int force);
 }
 static inline bool Special(const Man *m) { return m->stats->Guarded() && m->Free(); }
@@ -42,7 +42,7 @@ static inline void Start(Attack *o, Character *hit, int force) {
     if (!man->Can()) return;
     if (!force) {
         if (!(man->dist_sq < 20.25f)) return;
-        if (o->control->melee_flag != 1) return;
+        if (o->manager->melee_flag != 1) return;
     }
     o->f75.b0 = Special(man);
     o->f74.b3 = 1;
@@ -54,7 +54,7 @@ static inline void Start(Attack *o, Character *hit, int force) {
     o->f75.b2 = o->f75.b0 && o->man->f352.b0;
     o->f74.b7 = 1;
     fn_8012ef50(o, 2.0f);
-    Stop__5BlockFv(o);
+    Stop__11BlockModuleFv(o);
 }
 void fn_8012ed40(Attack *o, Character *hit, int force) {
     if (o->man->f352.b0 && !o->man->stats->f7a.b0) return;

@@ -19,7 +19,7 @@ typedef struct { char p[0x54]; V3 target_pos; char p60[0xc5 - 0x60]; u8 directio
 typedef struct { char p[0x60]; int direction; char p64[4]; float step_length; char p6c[4]; float radius; } D;
 typedef struct { u8 a : 1, st : 7; } F8;
 typedef struct {
-    char p[0x28]; W *control; C *host; X *navigator; D *steering; char p38[4]; T *target; char p40[0x54 - 0x40]; V3 goal_offset; char p60[4]; int surrounding_countdown;
+    char p[0x28]; W *manager; C *host; X *navigator; D *steering; char p38[4]; T *target; char p40[0x54 - 0x40]; V3 goal_offset; char p60[4]; int surrounding_countdown;
     char p68[8]; float max_dist; char p74[0x7d - 0x74]; u8 wanted_group; u8 next_group; u8 ring_slot; F8 f80;
 } O;
 extern "C" {
@@ -75,7 +75,7 @@ extern "C" void fn_801385e8(O *o) {
         if (chg) o->next_group = nv;
         b = o->host->slot;
         if (o->next_group != o->wanted_group) {
-            if (o->control->melee_flag == 1) o->ring_slot = b;
+            if (o->manager->melee_flag == 1) o->ring_slot = b;
             else if (b > 1) {
                 o->ring_slot = b + 3;
                 if ((int)o->ring_slot > 16) o->ring_slot = 16;
@@ -109,7 +109,7 @@ extern "C" void fn_801385e8(O *o) {
         if (m < r) r = m;
         if (t < r) { f = 0.0f; lim = 1; }
         if (b == 1) {
-            if (o->control->melee_flag != 1) {
+            if (o->manager->melee_flag != 1) {
                 float k7 = 0.7f;
                 o->steering->radius = 2.0f;
                 r = r + k7;

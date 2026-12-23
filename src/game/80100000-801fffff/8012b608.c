@@ -15,7 +15,7 @@ typedef struct R { char p0[0x24]; C *owner; char p28[4]; Q *navigator; char p30[
 typedef struct S { char p0[0x108]; R *steering; } S;
 typedef struct E { char p0[0x31a]; short hp; } E;
 typedef struct T {
-    char p0[0x24]; C *owner; S *control; void *target; char p30[0x80 - 0x30]; E *named_target; char p84[0xa0 - 0x84]; H *target_crowd; unsigned int mode; unsigned int saved_mode;
+    char p0[0x24]; C *owner; S *manager; void *target; char p30[0x80 - 0x30]; E *named_target; char p84[0xa0 - 0x84]; H *target_crowd; unsigned int mode; unsigned int saved_mode;
     char pac[0xbc - 0xac]; float interest_timer;
 } T;
 extern void fn_80127bf0(T *, int);
@@ -92,5 +92,5 @@ void fn_8012b608(T *t) {
     case 7:
         break;
     }
-    if (t->target == old) g(t->control->steering);
+    if (t->target == old) g(t->manager->steering);
 }

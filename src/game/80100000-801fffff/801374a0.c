@@ -13,7 +13,7 @@ typedef struct { char p0[0x54]; V3 target_pos; } Navigator; /* target_module.h *
 typedef struct O O;
 struct O {
     char p0[0x28];
-    A28 *control;
+    A28 *manager;
     A2c *host;
     Navigator *navigator;
     void *steering;
@@ -37,7 +37,7 @@ extern void fn_801384cc(O *);
 extern void fn_801385e8(O *);
 static inline void set3(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 void fn_801374a0(O *o) {
-    if (o->control->flags128.b3) fn_80138b04(o);
+    if (o->manager->flags128.b3) fn_80138b04(o);
     switch (o->mode) {
     case 4: {
         V3 *p = &o->navigator->target_pos;

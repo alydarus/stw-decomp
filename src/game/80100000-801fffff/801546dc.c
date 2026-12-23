@@ -42,7 +42,7 @@ typedef struct {
     char p235;
     struct F8 f236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
     char p241[0x308 - 0x241];
     struct F8 f308;
     char p309[3];
@@ -100,7 +100,7 @@ static inline void init(O *o, A *a, int z, int one) {
     ((OB *)o)->b.a2 = z;
     ((OB *)o)->b.a1 = z;
     a->f234.a0 = one;
-    a->x240 = z;
+    a->hang_time = z;
     a->f236.a6 = one;
     a->f233.a6 = one;
     a->f233.a7 = z;

@@ -64,14 +64,14 @@ struct Skeleton {
     char p10c[0x624 - 0x10c];
     u8 slot[0x24];
 };
-struct Unit { char p0[0x1d]; u8 guard; };
+struct Power { char p0[0x1d]; u8 guard; };
 struct Fighter {
     char p0[0x14];
     float x, y, z;
     char p20[0x50 - 0x20];
     float heading;
     char p54[0xc0 - 0x54];
-    Unit *unit;
+    Power *power;
     int type;
     char pc8[0x188 - 0xc8];
     Skeleton *skeleton;
@@ -180,7 +180,7 @@ int fn_801dda74(Swing *s) {
         if (s->struck.count >= 5) continue;
         if (!fn_80048a60(other, &from, &facing, reach)) continue;
         fn_80023fa4(&s->struck, other);
-        if (other->flags5d0.b2 || (other->unit != 0 && other->flags5d0.b1 && other->unit->guard != 0)) {
+        if (other->flags5d0.b2 || (other->power != 0 && other->flags5d0.b1 && other->power->guard != 0)) {
             fn_801dded4(s, other);
             result = 0;
         } else {

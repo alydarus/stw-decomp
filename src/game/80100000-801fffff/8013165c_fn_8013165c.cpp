@@ -36,7 +36,7 @@ struct Character {
     char pad30d[0x310 - 0x30d];
     BattleStats *stats;
     char pad314[0x343 - 0x314];
-    u8 mullerCount;
+    u8 hit_count;
 };
 
 struct CombatManager { char pad0[0xfc]; Character *owner; };
@@ -97,7 +97,7 @@ extern "C" void fn_8013165c(Counter *b) {
         return;
     if (!test_24c_60(b->manager->owner))
         return;
-    b->owner->mullerCount = 0;
+    b->owner->hit_count = 0;
     s8 roll = Rng_int(&sda_m6630, 100);
     int choice;
     if (roll < 20)

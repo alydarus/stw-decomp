@@ -9,9 +9,9 @@ struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP
     A_8031cd00() { f0 = fn_80141b8c; z = fn_80141b6c; f1 = fn_80141b4c; f2 = fn_80141b2c; f3 = fn_80141b0c; n = 0; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
     B_8031ccf0(CombatManager *a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
-struct Attack : B_8031ccf0 { int m44; Bits f48; Bits f49; char p4a[2]; int m4c; unsigned char m50, m51; char p52[2]; float m54, m58, m5c, m60, m64;
-    Attack(CombatManager *a, Character *b, int c, int d); virtual ~Attack(); };
-Attack::Attack(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+struct PositionalModule : B_8031ccf0 { int m44; Bits f48; Bits f49; char p4a[2]; int m4c; unsigned char m50, m51; char p52[2]; float m54, m58, m5c, m60, m64;
+    PositionalModule(CombatManager *a, Character *b, int c, int d); virtual ~PositionalModule(); };
+PositionalModule::PositionalModule(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     m44 = 0;
     f48.b1 = 0; f48.b3 = 0; f48.b4 = 0; f48.b6 = 0; f48.b7 = 0;
     f49.b0 = 0;

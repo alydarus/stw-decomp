@@ -74,7 +74,7 @@ struct Fighter {
     Bits x235;
     Bits flags236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
     char p241[0x310 - 0x241];
     Stats *stats;
     void Play(int motion_, float speed_) {
@@ -197,7 +197,7 @@ extern "C" u8 fn_8023824c(Approach *a) {
             {
                 Fighter *f = a->fighter;
                 f->flags234.b0 = 1;
-                f->x240 = 0;
+                f->hang_time = 0;
             }
             a->x0.b4 = 0;
         }

@@ -5,7 +5,7 @@
 
 #include "match/ctx.h"
 struct Tm { char d[0x10]; };
-struct Character { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int n; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int n2; int state;
+struct Character { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id;
     unsigned char b7 : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 1, c1 : 1, c2 : 6; };
 extern "C" void fn_8007b3ec(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
@@ -33,16 +33,16 @@ D_8032ff78::D_8032ff78(Character *o, int x) : Activity(o, 0x62) {
     x10 = x;
     ((BF *)this)->f6 = 0;
     ((BF *)this)->f5 = 0;
-    if (o->state != 0xdd) {
+    if (o->anim_id != 0xdd) {
         if (o->b7) fn_8007b3ec(&o->tm);
-        o->state = 0xdd;
+        o->anim_id = 0xdd;
         o->anim_time = 0.0f;
         o->anim_rate = 1.0f;
-        o->n = (int)(o->anim_time / 0.05f);
+        o->anim_frame = (int)(o->anim_time / 0.05f);
         o->b7 = 1;
         o->anim_time_prev = o->anim_time;
-        o->n2 = o->n + 2;
-        { float e = 0.05f * (float)o->n2; o->anim_frame_err = e - o->anim_time_prev; }
+        o->anim_frame_end = o->anim_frame + 2;
+        { float e = 0.05f * (float)o->anim_frame_end; o->anim_frame_err = e - o->anim_time_prev; }
         FUN_800abb38(&o->tm, &o->tm);
     }
 }

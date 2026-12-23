@@ -14,7 +14,7 @@ extern float Rng_float(int *);
 extern void fn_8001f390(BF *, P *, char *, int, int);
 extern void fn_800a0798(void *, int, int);
 extern void Navigator_set_flag3c(char *, int);
-extern void Stop__5BlockFv(T *);
+extern void Stop__11BlockModuleFv(T *);
 void fn_8012f824(T *t) {
     P *e;
     P *p;
@@ -66,6 +66,6 @@ void fn_8012f824(T *t) {
             b = D_80360434[0];
             t->next_time = 0.5f + (0.5f * Rng_float(&sda_m6630) + b);
         }
-        Stop__5BlockFv(t);
+        Stop__11BlockModuleFv(t);
     }
 }

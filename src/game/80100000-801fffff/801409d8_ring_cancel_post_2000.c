@@ -5,7 +5,7 @@
 #include "match/B/ringm.h"
 extern char D_802FB8F8[];
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x11c - 0xe0]; s32 melee_flag; char p120[4]; f32 melee_flag_time; } Mgr;
-typedef struct Module { char p0[0x28]; Mgr *control; } Module;
+typedef struct Module { char p0[0x28]; Mgr *manager; } Module;
 void fn_801409d8(Module *host) {
     Mgr *c;
     struct Ring *r_;
@@ -13,7 +13,7 @@ void fn_801409d8(Module *host) {
     s8 i_;
     s8 st_;
     s32 k_;
-    c = host->control;
+    c = host->manager;
     if (c->melee_flag != 0) {
         r_ = &c->ring;
         k_ = 0;

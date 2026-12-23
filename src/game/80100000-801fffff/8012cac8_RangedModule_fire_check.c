@@ -24,7 +24,7 @@ void fn_8012cac8(RangedModule *m) {
     }
     t = m->fire_delay;
     if (t > 0.0f) {
-        m->fire_delay = t - m->base.control->frame_time;
+        m->fire_delay = t - m->base.manager->frame_time;
         m->base.priority = 0;
         return;
     }

@@ -37,13 +37,13 @@ typedef struct {
     char p68[8];
     int mode;
     Bits flags, flags2;
-} Block;
+} BlockModule;
 
 extern float D_80360434[];
 extern char sda_m6630;
 extern float Rng_float(char *);
-extern void Stop__5BlockFv(Block *);
-void fn_8012f140(Block *block) {
+extern void Stop__11BlockModuleFv(BlockModule *);
+void fn_8012f140(BlockModule *block) {
     s8 skill;
     float now;
     block->foe = 0;
@@ -69,5 +69,5 @@ void fn_8012f140(Block *block) {
         now = D_80360434[0];
         block->next_time = 0.5f + (now + 0.5f * Rng_float(&sda_m6630));
     }
-    Stop__5BlockFv(block);
+    Stop__11BlockModuleFv(block);
 }

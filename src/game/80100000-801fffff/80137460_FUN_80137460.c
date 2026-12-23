@@ -4,7 +4,7 @@
 void fn_801374a0(TacticalModule *);
 
 void fn_80137460(TacticalModule *m) {
-    m->move_timer = m->move_timer - m->base.control->frame_time;
+    m->move_timer = m->move_timer - m->base.manager->frame_time;
     if (m->base.target != 0) {
         fn_801374a0(m);
     }

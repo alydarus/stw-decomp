@@ -27,7 +27,7 @@ typedef struct MeleeModule {
     f32 x58;
     f32 x5c;
     u8 x60[4];
-    AIBits x64;
+    AIBits flags64;
     u8 x65[3];
     u32 return_state;
     u8 x6c[3];

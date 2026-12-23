@@ -11,8 +11,8 @@ struct Target801f3450 {
 };
 struct Obj801f3450 {
     char x0[0x10];
-    Vec801f3450 x10;
-    Target801f3450 *x20;
+    Vec801f3450 pos;
+    Target801f3450 *camera;
     char x24[2];
     unsigned char x26;
 };
@@ -22,12 +22,12 @@ extern "C" void fn_801f3450(Obj801f3450 *obj, int arg, Vec801f3450 *v) {
     int turns;
     if (fn_801f38d4(obj, arg, v) != 0) {
         obj->x26 = 1;
-        obj->x10.x = v->x;
-        obj->x10.y = v->y;
-        obj->x10.z = v->z;
-        obj->x10.w = v->w;
+        obj->pos.x = v->x;
+        obj->pos.y = v->y;
+        obj->pos.z = v->z;
+        obj->pos.w = v->w;
     }
-    float a = 3.1415927f + obj->x20->angle;
+    float a = 3.1415927f + obj->camera->angle;
     if (a / 6.2831855f >= 0.0f) {
         turns = (int)(0.5f + a / 6.2831855f);
     } else {

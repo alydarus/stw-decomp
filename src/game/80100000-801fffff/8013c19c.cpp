@@ -26,7 +26,7 @@ typedef struct { char p0[0x7c]; f32 goal_dist_sq; } D;
 typedef struct { char p0[0x2a]; u16 attack1_flags; char p2c[0x48 - 0x2c]; f32 attack1_range; char p4c[0x70 - 0x4c]; f32 attack1_impact_time; } X;
 typedef struct { char p0[0x24]; void *owner; char p28[0x3c - 0x28]; F8 order_flags; char p3d[0x54 - 0x3d]; char target_pos[0x74 - 0x54]; F8 flags74; char p75[0xac - 0x75]; int attack; f32 attack_impact_time; f32 attack_range_sq; char pb8[0xc8 - 0xb8]; u8 aim_mode; } C;
 typedef struct T {
-    char p0[0x28]; B *control; A *host; C *navigator; D *steering; char p38[4]; A *target; char p40[0x74 - 0x40];
+    char p0[0x28]; B *manager; A *host; C *navigator; D *steering; char p38[4]; A *target; char p40[0x74 - 0x40];
     f32 move_timer; char p78[0x84 - 0x78]; f32 attack_timer; f32 turn_rate; f32 heading; f32 wanted_heading;
 } T;
 extern int sda_m6630;
@@ -52,7 +52,7 @@ static inline void setr(C *c, f32 r, f32 s) {
     c->attack_impact_time = s;
 }
 static inline void tick(T *t) {
-    t->move_timer -= t->control->frame_time;
+    t->move_timer -= t->manager->frame_time;
     if (t->target) fn_801374a0(t);
 }
 static inline f32 angTo(A *to, A *from) { return (f32)atan2(to->pos_x - from->pos_x, to->pos_z - from->pos_z); }
@@ -69,7 +69,7 @@ extern "C" void fn_8013c19c(T *t) {
         }
         {
             f32 d = wrap(t->wanted_heading - t->heading, 6.2831855f);
-            f32 step = t->turn_rate * t->control->frame_time;
+            f32 step = t->turn_rate * t->manager->frame_time;
             if (d < -step) {
                 t->heading -= step;
                 t->heading = wrap(t->heading, 6.2831855f);
@@ -109,7 +109,7 @@ extern "C" void fn_8013c19c(T *t) {
         tick(t);
     }
     if (!t->navigator->order_flags.a0) {
-        t->attack_timer -= t->control->frame_time;
+        t->attack_timer -= t->manager->frame_time;
         if (t->attack_timer <= 0.0f) {
             f32 low, spread;
             low = spread = 0.1f * (f32)t->host->retaliate_level;

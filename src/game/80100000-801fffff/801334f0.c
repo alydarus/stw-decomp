@@ -15,7 +15,7 @@ typedef struct { char p0[0x5f]; u8 taunt_interval; } U;
 typedef struct { char p0[0x188]; TB *skeleton; char p18c[0x24c - 0x18c]; BF flags24c; char p24d[0x254 - 0x24d]; int activity_id; char p258[0x310 - 0x258]; U *stats; } P;
 typedef struct { char p0[0xfc]; P *owner; } W;
 typedef struct { char p0[0x65]; BF flags65; } S;
-typedef struct { char p0[0x28]; W *control; P *host; char p30[4]; S *steering; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; char p48[4]; int state; float timer; u16 taunt_activity; BF flags56; } O;
+typedef struct { char p0[0x28]; W *manager; P *host; char p30[4]; S *steering; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; char p48[4]; int state; float timer; u16 taunt_activity; BF flags56; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
 s8 Rng_int(void *, int);
@@ -62,7 +62,7 @@ static inline void setstate(O *o, int s) {
 }
 static inline u8 ok(O *o) {
     u8 r = 1;
-    BF *b = &o->control->owner->flags24c;
+    BF *b = &o->manager->owner->flags24c;
     if (!b->b2 && !b->b1) r = 0;
     return r;
 }

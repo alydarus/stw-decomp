@@ -6,8 +6,8 @@ void FUN_800abb38(u8 *, u8 *, s32);
 void fn_801555d4(AIActivity *p) {
     AIChar *q;
     s32 base;
-    p->x0.b2 = 1;
-    p->x0.b1 = 1;
+    p->flags.b2 = 1;
+    p->flags.b1 = 1;
     q = p->owner;
     if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
     q->anim_id = 0xE6;

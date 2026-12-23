@@ -16,11 +16,11 @@ void fn_80137688(TacticalModule *m) {
         m->mode = 4;
         return;
     }
-    if (m->base.control->battle_mode_a == 1) {
+    if (m->base.manager->battle_mode_a == 1) {
         m->mode = 5;
         return;
     }
-    if (m->base.control->script_override != 0) {
+    if (m->base.manager->script_override != 0) {
         if (m->mode == 3) return;
         m->mode = 3;
         m->flags7c.b1 = 1;

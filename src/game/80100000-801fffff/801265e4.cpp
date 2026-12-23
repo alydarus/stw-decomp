@@ -113,7 +113,7 @@ struct Mailbox {
     }
 };
 struct Brain {
-    char p0[0x24]; Fighter *owner; Mailbox *control; Fighter *target; Fighter *prev_target; char p34[4]; float scan_timer; Bits order_flags; char p3d[3]; int target_change;
+    char p0[0x24]; Fighter *owner; Mailbox *manager; Fighter *target; Fighter *prev_target; char p34[4]; float scan_timer; Bits order_flags; char p3d[3]; int target_change;
     char p44[0x74 - 0x44]; Bits flags74; char p75[0x80 - 0x75]; Fighter *named_target; u32 named_target_uid; Fighter *oldTarget; u32 oldTargetId; char p90[0x98 - 0x90];
     void *wantedId; u8 wanted_check_count; u8 wanted_force; Crowd *target_crowd; int mode; int saved_mode; char pac[0xb8 - 0xac]; int target_frames; char pbc[0xc6 - 0xbc]; u8 ownerOctant; char pc7; u8 aim_mode;
 };
@@ -218,7 +218,7 @@ static inline void ClearOrders(Brain *o) {
     o->order_flags.a0 = k;
     o->order_flags.a1 = k;
     o->aim_mode = k;
-    Mailbox *m = o->control;
+    Mailbox *m = o->manager;
     if (m->script_override) {
         Ring *r = &m->ring;
         if (r->pending & 0x20000) {
@@ -260,10 +260,10 @@ void fn_801265e4(Brain *o) {
     }
     if (o->oldTarget && o->oldTargetId != o->oldTarget->uid) o->oldTarget = 0;
     o->ownerOctant = Sector(o->owner->yaw);
-    if (o->control->Held(0x8c30006)) fn_801271a0(o);
+    if (o->manager->Held(0x8c30006)) fn_801271a0(o);
     o->target_frames++;
     if (o->order_flags.a0) {
-        if (Gone(o->control->owner) || !o->owner->state30c.a1) {
+        if (Gone(o->manager->owner) || !o->owner->state30c.a1) {
             ClearOrders(o);
         }
     }
@@ -290,7 +290,7 @@ void fn_801265e4(Brain *o) {
             break;
         case 5:
             UpdateCrowd(o);
-            if (!o->target_crowd && o->control->flags128.a3) fn_80129238(o);
+            if (!o->target_crowd && o->manager->flags128.a3) fn_80129238(o);
             fn_80129394(o);
             break;
         case 9:
@@ -298,7 +298,7 @@ void fn_801265e4(Brain *o) {
                 Message *s;
                 o->scan_timer = 0.0f;
                 o->mode = 10;
-                s = o->control->Post(0x40000);
+                s = o->manager->Post(0x40000);
                 s->a.b = 1;
                 s->t.b = 1;
                 s->flag = 1;
@@ -315,7 +315,7 @@ void fn_801265e4(Brain *o) {
         }
     }
     if (o->flags74.a0) {
-        Message *s = o->control->Post(2);
+        Message *s = o->manager->Post(2);
         s->a.p = o->target;
         s->flag = 1;
         o->flags74.a0 = 0;

@@ -1,74 +1,69 @@
 /* 801e4590 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFiP4Unitii; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* Names: the character fields are named as in character_generated.h and health_generated.h. */
+/* Constructor of the special module of POWER (vtable 0x80331780, bases 0x8031ccf0 and 0x8031cd00), Xbox twin 0xc2810; the
+   fields are those of PowerSpecialModule in match/boss_modules.h.
+   - last_hp is an unsigned short: 801e4a54 reads it with lhz (0x801e4a6c). The source field +0x52 is signed (lha here at
+     0x801e46d4, and at 0x801e4854 in 801e47bc).
+   - The handler block at +8 (four handlers, two numbers) and the bases are those of 801e2698 (id 0x18 there, 0x13 here).
+   - Pick is the calculation of 801e3810, inlined. */
 //CPP
 #include "match/ctx.h"
+#include "match/boss_modules.h"
+#include "include/game_enums.h"
 
-/* Constructor of the state class with vtable 0x80331780 (bases 0x8031ccf0 and 0x8031cd00), Xbox twin 0xc2810.
-   - x4c is an unsigned short: this constructor stores handler 0x801e54f0 at +8, whose only call is to exact 801e4a54; that
-     method reads the field with lhz (0x801e4a6c) and declares it u16. The source field +0x52 is signed (lha here at
-     0x801e46d4, and at 0x801e4854 in exact 801e47bc, the method behind handler 0x801e54d0).
-   - The handler block at +8 (four handlers, two numbers) and the bases are those of exact 801e2698 (kind 0x18 there, 0x13 here).
-   - The pick x1c = x14 + (x18 - x14) * random is the calculation of exact 801e3810, inlined. */
-typedef unsigned char u8;
-typedef unsigned short u16;
 typedef void (*Handler)();
 extern "C" void fn_801e5490(), fn_801e54b0(), fn_801e54d0(), fn_801e54f0();    /* the four handlers stored below */
 extern "C" float Rng_float(void *);
 extern int sda_m6630;
-struct Range {
-    char p0[0x14];
-    float lo, hi, value;
-    char p20[0xc];
-    float x2c;
-    void Pick() { float d = hi - lo; value = lo + d * Rng_float(&sda_m6630); }
-};
-extern Range D_803cc540;
+extern PowerTask D_803cc540;
+static inline void PickGuardLimit(PowerTask *task) {
+    float d = task->guard_max - task->guard_min;
+    task->guard_limit = task->guard_min + d * Rng_float(&sda_m6630);
+}
 struct Flags { char p[0x753]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
 extern Flags D_80448bc0;
-struct Xc0 { char p[0x1d]; u8 b1d; };
-struct X1a4 { char p[0x32]; u8 level; };
-struct X188 { char p[0x1a4]; X1a4 *x1a4; };
-struct X310 { char p[0x52]; short h52; };
-struct Unit { char p0[0xc0]; Xc0 *power; char pc4[0xc4]; X188 *skeleton; char p18c[0x184]; X310 *stats; };
+/* the frame marks of an animation, 0.05 s each (801cc26c) */
+struct AnimData { char p0[0x31]; u8 hold; u8 full; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
-struct M { Handler x8; int xc; Handler x10, x14, x18; int x1c; M() { x8 = fn_801e54f0; xc = 0; x10 = fn_801e54d0; x14 = fn_801e54b0; x18 = fn_801e5490; x1c = 0x13; } };
+struct M { Handler update_cb; int late_update_cb; Handler run_cb, release_cb, reset_cb; int module_index; M() { update_cb = fn_801e54f0; late_update_cb = 0; run_cb = fn_801e54d0; release_cb = fn_801e54b0; reset_cb = fn_801e5490; module_index = 0x13; } };
 struct B_8031ccf0 : A_8031cd00, M {
-    int x20;
+    int alt_id;
     int x24;
-    int x28;
-    Unit *x2c;
-    int x30, x34;
-    short x38;
+    CombatManager *manager;
+    AIChar *host;
+    TargetModule *navigator;
+    SteeringHelper *steering;
+    short priority;
     u8 x3a;
-    int x3c, x40;
-    B_8031ccf0(int a, Unit *b, int c, int d) { x24 = 0; x28 = a; x2c = b; x30 = c; x34 = d; x3a = 1; x3c = 0; x40 = 0; x38 = 0; }
+    AIChar *target;
+    int x40;
+    B_8031ccf0(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
     virtual ~B_8031ccf0();
 };
 struct D_80331780 : B_8031ccf0 {
-    float x44;
-    float x48;
-    u16 x4c;
-    u8 x4e;
-    u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1;
-    u8 x50;
-    D_80331780(int a, Unit *b, int c, int d);
+    float last_use_time;
+    float answer_time;
+    u16 last_hp;
+    u8 answer_chance;
+    AIBits flags;
+    u8 uses_left;
+    D_80331780(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d);
     virtual ~D_80331780();
 };
-D_80331780::D_80331780(int a, Unit *b, int c, int d) : B_8031ccf0(a, b, c, d) {
-    x38 = 0;
-    x2c->power->b1d = 0;
-    c3 = 0;
-    c5 = 0;
-    c4 = 0;
-    c6 = 0;
-    x4e = 0x14;
-    c0 = 0;
-    c1 = 0;
-    x50 = 1;
-    x44 = -10.0f;
-    x4c = x2c->stats->h52;
-    D_803cc540.hi = 0.15f + (D_803cc540.lo = 0.05f * x2c->skeleton->x1a4->level);
-    D_803cc540.Pick();
-    D_803cc540.x2c = 0.75f;
+D_80331780::D_80331780(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
+    priority = 0;
+    host->power->guard = 0;
+    flags.b3 = 0;
+    flags.b5 = 0;
+    flags.b4 = 0;
+    flags.b6 = 0;
+    answer_chance = 0x14;
+    flags.b0 = 0;
+    flags.b1 = 0;
+    uses_left = 1;
+    last_use_time = -10.0f;
+    last_hp = host->health.stats->max_health;
+    D_803cc540.guard_max = 0.15f + (D_803cc540.guard_min = 0.05f * ((AnimData *)host->skeleton->anim_data[ANIM_POWER_ATTACK_CENTERED_GENERIC])->full);
+    PickGuardLimit(&D_803cc540);
+    D_803cc540.chance = 0.75f;
     D_80448bc0.c1 = 1;
 }

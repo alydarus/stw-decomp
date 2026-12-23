@@ -130,7 +130,7 @@ typedef struct {
     int module_index;
     char p20[4];
     C80134b18 *owner;
-    EvH *control;
+    EvH *manager;
     char p2c[0x50 - 0x2c];
     void *target;
     char p54[0x60 - 0x54];
@@ -160,7 +160,7 @@ static inline void c_clear(C80134b18 *c) {
 void fn_80134b18(O80134b18 *o) {
     Ev *e;
 
-    for (e = evq_first(&o->control->queue, 1 << o->module_index); e != 0; e = evq_next(&o->control->queue)) {
+    for (e = evq_first(&o->manager->queue, 1 << o->module_index); e != 0; e = evq_next(&o->manager->queue)) {
         switch (e->type) {
         case 2:
             if (o->target != e->payload.p) {

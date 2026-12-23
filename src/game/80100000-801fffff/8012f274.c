@@ -11,7 +11,7 @@ typedef struct { float dt; char p[0xc]; } DT;
 extern DT D_80360434;
 extern char sda_m6630;
 extern float Rng_float(void *);
-extern void Stop__5BlockFv(O *);
+extern void Stop__11BlockModuleFv(O *);
 static inline s8 lvl(R *r) {
     if (r->health_mode == 5) return 5;
     return r->stats->block_skill;
@@ -38,6 +38,6 @@ void fn_8012f274(O *o) {
             float t = D_80360434.dt;
             o->next_time = 0.5f + (0.5f * Rng_float(&sda_m6630) + t);
         }
-        Stop__5BlockFv(o);
+        Stop__11BlockModuleFv(o);
     }
 }

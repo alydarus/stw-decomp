@@ -143,17 +143,17 @@ typedef struct {
     F8 flags;
     char p75;
     u8 wanted_octant;
-} Block;
+} BlockModule;
 
 /* 0x14 bytes: fn_80073034 writes all five fields (80073078..80073088), +0x8 only by stb/lbz; next symbol at +0x14 */
 typedef struct { f32 now, step; u8 x8; f32 xc, x10; } Clock;
 extern Clock D_80360434;
 
-extern "C" void Reset__5BlockFv(Block *);
-extern "C" void Stop__5BlockFv(Block *);
-extern "C" void fn_8012e6ac(Block *, void *, int);
-extern "C" void fn_8012e348(Block *, void *);
-extern "C" void fn_8012ed40(Block *, void *, int);
+extern "C" void Reset__11BlockModuleFv(BlockModule *);
+extern "C" void Stop__11BlockModuleFv(BlockModule *);
+extern "C" void fn_8012e6ac(BlockModule *, void *, int);
+extern "C" void fn_8012e348(BlockModule *, void *);
+extern "C" void fn_8012ed40(BlockModule *, void *, int);
 
 static inline int activityId(Attacker *t) {
     return t->activityId;
@@ -168,14 +168,14 @@ static inline u8 can_bash_or_kick(BattleStats *s) {
     return r;
 }
 
-extern "C" void fn_8012d744(Block *o) {
+extern "C" void fn_8012d744(BlockModule *o) {
     Ev *e;
 
     for (e = evq_first(&o->manager->queue, 1 << o->moduleId); e != 0; e = evq_next(&o->manager->queue)) {
         switch (e->type) {
         case 0x1000:
-            Reset__5BlockFv(o);
-            Stop__5BlockFv(o);
+            Reset__11BlockModuleFv(o);
+            Stop__11BlockModuleFv(o);
             break;
         case 8:
             switch (e->value.i) {
@@ -206,14 +206,14 @@ extern "C" void fn_8012d744(Block *o) {
             break;
         case 4:
             if (e->payload.p != 0 && e->value.i <= 2 && activityId(static_cast<Attacker *>(e->payload.p)) == 0x24) {
-                Reset__5BlockFv(o);
-                Stop__5BlockFv(o);
+                Reset__11BlockModuleFv(o);
+                Stop__11BlockModuleFv(o);
             }
             if (e->value.i == 5) {
                 o->lastType4Arg5Time = D_80360434.now;
             }
             o->next_time = 0.0f;
-            Stop__5BlockFv(o);
+            Stop__11BlockModuleFv(o);
             break;
         }
     }

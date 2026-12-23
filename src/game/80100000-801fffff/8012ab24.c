@@ -36,7 +36,7 @@ typedef struct B { char p0[0x11c]; int melee_flag; } B;
 typedef struct O {
     char p0[0x24];
     P *owner;
-    B *control;
+    B *manager;
     P *target;
     P *prev_target;
     char p34[4];
@@ -132,7 +132,7 @@ u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
                 o->target_frames = 0;
                 return 1;
             }
-        } else if ((f32)o->target_frames > sda2_m6290 * sda_m8000 && o->control->melee_flag != 1 && !(o->owner->state30c >> 6 & 1)) {
+        } else if ((f32)o->target_frames > sda2_m6290 * sda_m8000 && o->manager->melee_flag != 1 && !(o->owner->state30c >> 6 & 1)) {
             V4 d;
             f32 dist;
             sub((V3 *)&d, &o->owner->pos, &t->pos);

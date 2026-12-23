@@ -16,7 +16,7 @@ struct Character {
     char p0[0x24c];
     Bits activityFlags;
     char p24d[0x343 - 0x24d];
-    s8 mullerCount;
+    s8 hit_count;
     char p344[4];
     int attack_state;    /* 0, 2 or 3, set by the activities (80023b50, 80023bec) */
     bool Busy() const {
@@ -40,7 +40,7 @@ struct Counter {
     f32 until;
     char p48[4];
     Bits flags;
-    s8 savedMullerCount;
+    s8 savedHitCount;
 };
 extern "C" {
 extern Clock D_80360434;
@@ -50,7 +50,7 @@ void fn_8013123c(Counter *m);
 }
 void fn_8013123c(Counter *m) {
     u8 active = m->flags.b1;
-    if (!active && m->savedMullerCount < m->owner->mullerCount) {
+    if (!active && m->savedHitCount < m->owner->hit_count) {
         fn_801313e8(m, 0);
     } else if (active && (!m->target || m->target->attack_state < 2)) {
         fn_801313e8(m, 0);

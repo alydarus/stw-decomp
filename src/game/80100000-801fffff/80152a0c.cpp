@@ -29,7 +29,7 @@ D_80323a38::D_80323a38(Owner *o, u8 x) : Activity(o, 0x98) {
     f1 = 1;
     x10 = x;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     o->f236.b2 = 0;
     o->f233.b7 = 0;

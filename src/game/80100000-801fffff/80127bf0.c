@@ -74,7 +74,7 @@ typedef struct O
 {
   char p0[0x24];
   A *owner;
-  B *control;
+  B *manager;
   T *target;
   char p30[0x74 - 0x30];
   F8 flags74;
@@ -134,14 +134,14 @@ void fn_80127bf0(O *o, u8 flag)
             }
         }
     }
-    o->interest_timer = o->interest_timer - o->control->frame_time;
+    o->interest_timer = o->interest_timer - o->manager->frame_time;
     if (!flag && !o->flags74.a1) return;
-    if (o->target && !(o->interest_timer < sda2_m6298) && !o->control->steering->flags66.a0) return;
+    if (o->target && !(o->interest_timer < sda2_m6298) && !o->manager->steering->flags66.a0) return;
     {
         float r = Rng_float(&sda_m6630);
         o->interest_timer = sda2_m628c + sda2_m628c * r;
     }
-    if (!flag && o->control->melee_flag == 1) return;
+    if (!flag && o->manager->melee_flag == 1) return;
     if (!flag) {
         T *c = o->target;
         if (!c) return;

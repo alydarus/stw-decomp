@@ -8,7 +8,7 @@ extern AIAttackTable D_803A314C[];
 void fn_801368c4(TacticalModule *m) {
     AIAttackTable *attacks;
 
-    m->base.control->flags114.b0 = 1;
+    m->base.manager->flags114.b0 = 1;
     m->flags7c.b5 = 0;
     m->wanted_group = 0;
     m->flank_type = 0;

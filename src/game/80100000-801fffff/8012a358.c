@@ -23,7 +23,7 @@ typedef struct Tab { char p[0x2a]; u16 v[8]; } Tab;
 typedef struct P { char p0[0x1ac]; int anim_id; char p1b0[0x24c - 0x1b0]; B8 b24c; B8 b24d; char p24e[0x30c - 0x24e]; B8 b30c; char p30d[0x348 - 0x30d]; int attack_state; } P;
 /* the combat manager: message ring at +8 (ringm.h), script override at +0x12c (AI modules spec) */
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x12c - 0xe0]; int script_override; } Mgr;
-typedef struct O { char p0[0x24]; P *owner; Mgr *control; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 aim_mode; } O;
+typedef struct O { char p0[0x24]; P *owner; Mgr *manager; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 aim_mode; } O;
 extern Tab *AttackTable_get(P *);
 int fn_8012a358(O *o) {
     P *p = o->owner;
@@ -46,7 +46,7 @@ int fn_8012a358(O *o) {
         o->b3c.b0 = k_;
         o->b3c.b1 = k_;
         o->aim_mode = k_;
-        m = o->control;
+        m = o->manager;
         if (m->script_override) {
             r_ = &m->ring;
             CANCEL(m, 0x20000)

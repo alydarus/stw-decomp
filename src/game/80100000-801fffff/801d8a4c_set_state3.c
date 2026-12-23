@@ -7,5 +7,5 @@ void fn_801d8a4c(Ent_ACT_GUARD *guard) {
     AIActivity *activity;
     guard->state = 3;
     activity = &guard->owner->activity;
-    if (activity->id != 0 && activity->x0.b2) fn_8001e874(activity, -1, guard->x7c);
+    if (activity->id != 0 && activity->flags.b2) fn_8001e874(activity, -1, guard->x7c);
 }

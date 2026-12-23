@@ -6,11 +6,11 @@
  * Further names, by the code that sets or reads them:
  * - run_cb: called once a frame for the navigator (80126584 and 8012b9b4 -> 801265e4); release_cb: before the manager lets
  *   go of its modules (800e7584, 800e52e8); reset_cb: the manager's reset 8016419c. update_cb / late_update_cb as in combat_module.h;
- * - module_index: 1 << it is the module's bit in a message's listeners (801271a0); control = the combat manager (800e53c8);
+ * - module_index: 1 << it is the module's bit in a message's listeners (801271a0); manager = the combat manager (800e53c8);
  * - prev_target: the target before the last change (80125968, 80126404), target_change: 2 taken, 1 dropped (same places);
  * - announced_target: payload of message 2, "new target" (801271a0); scan_timer: 1.0 s between target scans (80128ea0, 80129394);
  * - order_flags as in 80127128: b0 an attack activity runs, b2 / b3 / b4 orders waiting (801265e4, 8012aa80, 8012b900);
- * - target_vel: smoothed movement of the target (80129dd4), target_pos: where it is, goal_pos: target_pos, plus target_vel times the
+ * - target_vel: smoothed movement of the target (80129dd4), target_pos: where it is, at the height of the ground below it (8012ab24), goal_pos: target_pos, plus target_vel times the
  *   time to the impact when aim_mode is 2 (80129c44); goal_dist_sq: squared distance to goal_pos (80129ac0);
  * - named_target / _uid: the character that mode 2 attacks, looked up by its id (801265e4, 80128000);
  * - candidates: the list mode 6 may choose from (8012b0ac, 8012b22c, 80128ea0);
@@ -36,7 +36,7 @@ typedef struct TargetModule {
     s32 module_index;
     s32 x20;
     AIChar *owner;         /* 0x24 */
-    void *control;
+    struct CombatManager *manager;
     AIChar *target;        /* 0x2c */
     s32 prev_target;
     s32 announced_target;

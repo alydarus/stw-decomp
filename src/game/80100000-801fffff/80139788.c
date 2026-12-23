@@ -23,7 +23,7 @@ typedef struct { u16 p : 10, b5 : 1, q : 5; } F16;
 typedef struct { char p0[0x2e]; u16 attack3_flags; char p30[0x50 - 0x30]; f32 attack3_range; char p54[0x78 - 0x54]; f32 attack3_impact_time; } X;
 typedef struct { char p0[0x24]; void *owner; char p28[0x3c - 0x28]; F8 order_flags; char p3d[0x74 - 0x3d]; F8 flags74; char p75[0xac - 0x75]; int attack; f32 attack_impact_time; f32 attack_range_sq; char pb8[0xc8 - 0xb8]; u8 aim_mode; } C;
 typedef struct T {
-    char p0[0x1c]; int module_index; char p20[8]; B *control; A *host; C *navigator; D *steering; char p38[4]; void *target; char p40[0x68 - 0x40];
+    char p0[0x1c]; int module_index; char p20[8]; B *manager; A *host; C *navigator; D *steering; char p38[4]; void *target; char p40[0x68 - 0x40];
     f32 group_dist; char p6c[0x74 - 0x6c]; f32 move_timer; char p78[0x84 - 0x78]; f32 forward_travel; f32 back_travel; f32 delay; f32 max_delay; F8 flags94; F8 flags95; u8 dodge_dir;
 } T;
 extern char D_803af484[];
@@ -90,7 +90,7 @@ static inline void setr(C *c, f32 r, f32 s) {
     c->attack_impact_time = s;
 }
 static inline void tick(T *t) {
-    t->move_timer -= t->control->frame_time;
+    t->move_timer -= t->manager->frame_time;
     if (t->target) fn_801374a0(t);
 }
 static inline u8 busy(Q *q) {
@@ -152,14 +152,14 @@ void fn_80139788(T *t) {
         c->aim_mode = 1;
         c->flags74.a7 = (x->attack3_flags >> 5) & 1;
         fn_8012a564(t->navigator, 8, 1);
-        e = push(t->control, 0x800);
+        e = push(t->manager, 0x800);
         e->u.i = t->module_index;
         e->u.c[4] = 0;
         e->b = 1;
         return;
     }
-    t->delay -= t->control->frame_time;
-    if (t->delay > 0.0f || !busy(t->control->owner)) {
+    t->delay -= t->manager->frame_time;
+    if (t->delay > 0.0f || !busy(t->manager->owner)) {
         tick(t);
         return;
     }

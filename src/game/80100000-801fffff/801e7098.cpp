@@ -1,69 +1,29 @@
-/* 801e7098 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801e7098; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* 801e5bd8 is Charge::Update, called with the embedded Charge at +0x70.
-   Its time, full, gauge and delay are at +4, +0x10, +0x14 and +0x20.
-   801e66ec passes the same fighter, target and position to 80022560.
-   Character position and activity ID follow w6_types.h. */
+/* 801e7098 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801e7098; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* +0xc handler of the idle module of the priestess (801e76c8): runs the charge. 801e66ec passes the same character, target and
+   position to 80022560. */
 //CPP
 #include "match/ctx.h"
+#include "match/boss_modules.h"
 
-#include "match/G3/hnd.h"
-struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct Character {
-    char p[0x14];
-    float pos[4];
-    char p24[0x23a - 0x24];
-    B8 f23a;
-    char p1[0x24c - 0x23b];
-    B8 f24c;
-    B8 f24d;
-    char p2[0x254 - 0x24e];
-    int activityId;
-};
 extern "C" void fn_8018072c(H *, void *);
 extern "C" void fn_80180b20(H *, void *);
-extern "C" u8 Update__6ChargeFi(void *, void *);
-extern "C" void fn_80022560(void *, void *, void *, int);
-struct Charge {
-    char p0[4];
-    float time;
-    char p8[8];
-    float full, gauge;
-    char p18[8];
-    float delay;
-    char p24[4];
-    B8 flags;
-    char p29[0x34 - 0x29];
-};
+extern "C" u8 Update__6ChargeFi(Charge *, AIChar *);
+extern "C" void fn_80022560(AIActivity *, AIChar *, float *, int);
 
-struct T {
-    char p0[0x2c];
-    Character *fighter;
-    char p30[0x3c - 0x30];
-    void *target;
-    char p40[4];
-    float position[4];
-    char p54[0x70 - 0x54];
-    Charge charge;
-    char pa4;
-    B8 fa5;
-    char pa6[0xb8 - 0xa6];
-    H h;
-};
-
-extern "C" void fn_801e7098(T *t) {
-    if (t->fighter->f23a.b6) t->fa5.b1 = 0;
-    t->charge.flags.b0 = t->fa5.b1 && t->charge.gauge >= t->charge.full;
-    if (Update__6ChargeFi(&t->charge, t->target) && t->fighter->activityId == 0x64) {
-        Character *o = t->fighter;
-        o->f24c.b1 = 1;
-        o->f24c.b4 = 1;
-        o->f24d.b3 = 1;
-        fn_80022560(&t->fighter->f24c, t->target, t->position, 0);
+extern "C" void fn_801e7098(PriestessIdleModule *m) {
+    if (m->base.host->flags23a.b6) m->flags.b1 = 0;
+    m->charge.flags.b0 = m->flags.b1 && m->charge.gauge >= m->charge.full;
+    if (Update__6ChargeFi(&m->charge, m->base.target) && m->base.host->activity.id == 0x64) {
+        AIChar *o = m->base.host;
+        o->activity.flags.b1 = 1;
+        o->activity.flags.b4 = 1;
+        o->activity.flags2.b3 = 1;
+        fn_80022560(&m->base.host->activity, m->base.target, m->home_pos, 0);
     }
-    if (t->charge.time > t->charge.delay) {
-        if (t->h.obj && !t->h.valid()) fn_80180b20(&t->h, t->fighter->pos);
-        fn_8018072c(&t->h, t->fighter->pos);
+    if (m->charge.time > m->charge.delay) {
+        if (m->charge_sound.obj && !m->charge_sound.valid()) fn_80180b20(&m->charge_sound, &m->base.host->pos_x);
+        fn_8018072c(&m->charge_sound, &m->base.host->pos_x);
     } else {
-        rel(&t->h);
+        rel(&m->charge_sound);
     }
 }

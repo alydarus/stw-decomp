@@ -120,7 +120,7 @@ struct C4 {
 };
 struct T {
     char p0[0x28];
-    P *control;
+    P *manager;
     C2 *host;
     C3 *navigator;
     char p34[8];
@@ -139,8 +139,8 @@ void fn_801413c0(T *);
 void fn_80140b84(T *);
 }
 extern "C" void fn_8013f270(T *t) {
-    if (t->control->Held(0x1f20e6)) fn_8013f990(t);
-    t->think_timer -= t->control->frame_time;
+    if (t->manager->Held(0x1f20e6)) fn_8013f990(t);
+    t->think_timer -= t->manager->frame_time;
     switch (t->state) {
     case 0:
         return;
@@ -152,13 +152,13 @@ extern "C" void fn_8013f270(T *t) {
         if (!(t->target->x334 >= 0.1f * t->target->retaliate_level)) {
             if (t->flags48.b1) {
                 t->flags48.b1 = 0;
-                if (!t->flags48.b0) t->control->SetMode(0);
+                if (!t->flags48.b0) t->manager->SetMode(0);
             }
             FUN_8013ee14(t);
-        } else if (!t->flags48.b0 && !t->host->flags44c.b6 && t->control->Mode() == 1) {
-            t->control->SetMode(0);
-        } else if (t->host->flags44c.b6 && t->control->Mode() != 1) {
-            t->control->SetMode(1);
+        } else if (!t->flags48.b0 && !t->host->flags44c.b6 && t->manager->Mode() == 1) {
+            t->manager->SetMode(0);
+        } else if (t->host->flags44c.b6 && t->manager->Mode() != 1) {
+            t->manager->SetMode(1);
         }
         break;
     case 5: {
@@ -167,7 +167,7 @@ extern "C" void fn_8013f270(T *t) {
         c = t->target;
         if (c->token_count > (n = c->melee_limit)) {
             fn_80140e48(t, 1, 0);
-        } else if (t->control->time_in_flag > t->melee_time) {
+        } else if (t->manager->time_in_flag > t->melee_time) {
             if (c->member_count >= n || t->host->stats->preferred_pos_ref > 10)
                 fn_80140e48(t, t->host->stats->preferred_pos_ref > 10, 0);
         }
@@ -177,7 +177,7 @@ extern "C" void fn_8013f270(T *t) {
         if (t->flags48.b6 || t->think_timer <= 0.0f) fn_801413c0(t);
         break;
     }
-    t->flank_timer -= t->control->frame_time;
+    t->flank_timer -= t->manager->frame_time;
     if (t->think_timer <= 0.0f) {
         if (t->target) fn_80140b84(t);
         t->think_timer = 1.0f;

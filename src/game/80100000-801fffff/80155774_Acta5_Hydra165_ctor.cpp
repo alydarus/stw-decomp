@@ -13,7 +13,7 @@ struct Acta5_Hydra165 : Activity {
 Acta5_Hydra165::Acta5_Hydra165(Owner *o, u8 x) : Activity(o, 0xa5) {
     o->f30c.b5 = 1;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     ((BF *)this)->f5 = 1;
     ((BF *)this)->f6 = 1;

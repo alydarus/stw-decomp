@@ -12,7 +12,7 @@ typedef struct Q { char p[0x5b]; u8 max_muller_count; } Q;
 typedef struct T { char p[0x310]; Q *stats; char p314[0x320 - 0x314]; float dist_sq; } T;
 typedef struct E { char p[0x340]; s8 muller_count_a; s8 muller_count_b; } E;
 typedef struct P { char p[0x2c]; E *target; } P;
-typedef struct O { char p[0x28]; R *control; T *host; P *navigator; char p34[8]; E *target; char p40[0xc]; int state; float timer; char p54[2]; F8 f56; char p57; int order; } O;
+typedef struct O { char p[0x28]; R *manager; T *host; P *navigator; char p34[8]; E *target; char p40[0xc]; int state; float timer; char p54[2]; F8 f56; char p57; int order; } O;
 extern void fn_80131e6c(O *, int);
 static inline u8 busy(X *x) {
     u8 r = 1;
@@ -26,9 +26,9 @@ static inline u8 near(T *t, E *e) {
     return 0;
 }
 void fn_80131d00(O *o) {
-    o->timer -= o->control->frame_time;
+    o->timer -= o->manager->frame_time;
     if (!o->f56.a) {
-        R *r = o->control;
+        R *r = o->manager;
         if (busy(r->owner)) {
             T *t = o->host;
             if (t->dist_sq < 225.0f) {

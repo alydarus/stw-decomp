@@ -14,7 +14,7 @@ typedef struct { char p0[0x30c]; BF x30c; } B;
 typedef struct { char p0[0x3c]; BF x3c; } C;
 typedef struct {
     char p0[0x28];
-    A *control;
+    A *manager;
     B *host;
     C *x30;
     char p34[8];
@@ -52,7 +52,7 @@ static inline void pick(S *s)
         return;
     }
     if (s->x65.b0) {
-        switch (s->control->script_override) {
+        switch (s->manager->script_override) {
         case 2:
             fn_80142738(s, 2);
             return;
@@ -62,7 +62,7 @@ static inline void pick(S *s)
         }
         s->x65.b0 = 0;
     }
-    if (s->control->melee_flag != 1) {
+    if (s->manager->melee_flag != 1) {
         if (s->x44 != 1) fn_80142738(s, 0);
         return;
     }
@@ -73,7 +73,7 @@ static inline void pick(S *s)
     if (s->host->x30c.b0) {
         P2 *p;
         u8 t;
-        p = s->control->xfc;
+        p = s->manager->xfc;
         t = 1;
         if (!p->x24c.b2) {
             if (!p->x24c.b1) t = 0;
@@ -141,7 +141,7 @@ void fn_80145720(S *s)
         s8 st_;
         s32 k_;
         if (s->x50 <= 0.0f) pick(s);
-        m = (char *)s->control;
+        m = (char *)s->manager;
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 0x4000, D_802fbac8 + 0x172, t)
         *(int *)t = s->x3c;

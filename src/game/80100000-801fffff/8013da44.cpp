@@ -22,10 +22,10 @@ enum AiState { AIS_NONE = -1, AIS_0, AIS_1, AIS_2, AIS_3, AIS_4, AIS_5, AIS_6, A
 typedef struct O {
     char p0[0x2c]; A *host; B *navigator; X *steering; char p38[4]; Y *target; char p40[0x94 - 0x40];
     u8 b80 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 b08 : 1; u8 b04 : 1; char p95[3];
-    float marker_pos_x, marker_pos_y, marker_pos_z, marker_pos_w; u32 state; char pac[4]; W *marker; char pb4[8]; short state_priority; u8 c80 : 1;
+    float goal_pos_x, goal_pos_y, goal_pos_z, goal_pos_w; u32 state; char pac[4]; W *goal; char pb4[8]; short state_priority; u8 c80 : 1;
     void setstate(AiState s) {
         O *o = this;
-        if (s <= AIS_1 && o->marker && fn_80066434(o->marker)) s = AIS_6;
+        if (s <= AIS_1 && o->goal && fn_80066434(o->goal)) s = AIS_6;
         o->state = s;
         switch (o->state) {
         case 0:
@@ -152,31 +152,31 @@ extern "C" u8 fn_8013da44(O *o) {
     {
         X *t = o->steering;
         if (flagged(t)) {
-            if (!o->steering->b10) fn_8008cd7c(t->owner->p0 + 0x450, &o->marker_pos_x, 0.1f);
+            if (!o->steering->b10) fn_8008cd7c(t->owner->p0 + 0x450, &o->goal_pos_x, 0.1f);
         } else {
-            V4 *v = o->marker->get();
-            o->marker_pos_x = v->x;
-            o->marker_pos_y = v->y;
-            o->marker_pos_z = v->z;
-            o->marker_pos_w = v->w;
+            V4 *v = o->goal->get();
+            o->goal_pos_x = v->x;
+            o->goal_pos_y = v->y;
+            o->goal_pos_z = v->z;
+            o->goal_pos_w = v->w;
             o->setstate(AIS_5);
         }
     }
     {
         A *a = o->host;
         B *b = o->navigator;
-        V3 e2(o->marker_pos_x - b->target_pos_x, o->marker_pos_y - b->target_pos_y, o->marker_pos_z - b->target_pos_z);
-        V3 e1(o->marker_pos_x - a->pos_x, o->marker_pos_y - a->pos_y, o->marker_pos_z - a->pos_z);
+        V3 e2(o->goal_pos_x - b->target_pos_x, o->goal_pos_y - b->target_pos_y, o->goal_pos_z - b->target_pos_z);
+        V3 e1(o->goal_pos_x - a->pos_x, o->goal_pos_y - a->pos_y, o->goal_pos_z - a->pos_z);
         float l1 = e1.x * e1.x + e1.y * e1.y + e1.z * e1.z;
         Sq(&l1);
         diff = l1 - My_sqrtf(e2.x * e2.x + e2.y * e2.y + e2.z * e2.z);
     }
-    if (fn_8003af04(o->host, &o->marker_pos_x, 0.9f) && diff > -1.0f) return 0;
+    if (fn_8003af04(o->host, &o->goal_pos_x, 0.9f) && diff > -1.0f) return 0;
     {
         B *b = o->navigator;
         A *a = o->host;
-        V3 d2(o->marker_pos_x - b->target_pos_x, o->marker_pos_y - b->target_pos_y, o->marker_pos_z - b->target_pos_z);
-        V3 d1(o->marker_pos_x - a->pos_x, o->marker_pos_y - a->pos_y, o->marker_pos_z - a->pos_z);
+        V3 d2(o->goal_pos_x - b->target_pos_x, o->goal_pos_y - b->target_pos_y, o->goal_pos_z - b->target_pos_z);
+        V3 d1(o->goal_pos_x - a->pos_x, o->goal_pos_y - a->pos_y, o->goal_pos_z - a->pos_z);
         float a0;
         float a2;
         float d;

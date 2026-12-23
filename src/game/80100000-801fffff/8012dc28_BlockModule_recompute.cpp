@@ -1,4 +1,4 @@
-/* 8012dc28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Stop__5BlockFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 8012dc28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Stop__11BlockModuleFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* Character.health (+0x310) and Health.flags42 bit 7 give shield_broken (character_generated.h, health_generated.h).
    GC 8012e348 sets the guard bit at +0x74. GC 8012e9ec stores the muller test in bit 0x10 at +0x75. */
 //CPP
@@ -14,7 +14,7 @@ struct Character {
     u8 shield_broken : 1, rest : 7;
 };
 /* the block module of a character (as in 8012de54) */
-struct Block {
+struct BlockModule {
     char p0[0x2c];
     Character *owner;
     char p30[8];
@@ -29,7 +29,7 @@ struct Block {
     void Reset();    /* 0x8012dd2c */
     void Stop();
 };
-void Block::Stop() {
+void BlockModule::Stop() {
     if (owner->shield_broken && !x75c) {
         if (guarding) Reset();
         state = 3;

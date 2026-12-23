@@ -14,6 +14,6 @@ struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP
     A_8031cd00() { f0 = fn_801344a8; z = fn_80134488; f1 = fn_80134468; f2 = fn_80134448; f3 = fn_80134428; n = 16; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
     B_8031ccf0(CombatManager *a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
-struct ArchiMoves : B_8031ccf0 { 
-    ArchiMoves(CombatManager *a, Character *b, int c, int d); virtual ~ArchiMoves(); };
-ArchiMoves::ArchiMoves(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) { fn_80133d48(this, a, b, c, d); }
+struct ArchiIdleModule : B_8031ccf0 { 
+    ArchiIdleModule(CombatManager *a, Character *b, int c, int d); virtual ~ArchiIdleModule(); };
+ArchiIdleModule::ArchiIdleModule(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) { fn_80133d48(this, a, b, c, d); }

@@ -14,7 +14,7 @@ D_803239d4::D_803239d4(Owner *o, signed char c) : Activity(o, 0x9e) {
     f2 = 0;
     f1 = 0;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     o->f233.b6 = 1;
     o->f233.b7 = 0;

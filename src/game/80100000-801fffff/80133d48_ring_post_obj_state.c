@@ -7,14 +7,14 @@ extern char D_802FB328[];
 typedef struct Character { char p0[0x352]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } Character;
 typedef struct Mgr { char p0[8]; struct Ring ring; } Mgr;
 typedef struct Navigator {
-    char p0[0x24]; Character *owner; Mgr *control; void *target; char p30[0x80 - 0x30]; s32 named_target; char p84[0xa4 - 0x84];
+    char p0[0x24]; Character *owner; Mgr *manager; void *target; char p30[0x80 - 0x30]; s32 named_target; char p84[0xa4 - 0x84];
     s32 mode;
 } Navigator;
 typedef struct Module { char p0[0x30]; Navigator *nav; } Module;
 void fn_80133d48(Module *host) {
     Navigator *c = host->nav;
     if (c->target != 0 && c->mode != 8) {
-        struct Ring *r_ = &c->control->ring;
+        struct Ring *r_ = &c->manager->ring;
         struct Slot *s;
         s8 i_;
         s8 st_;

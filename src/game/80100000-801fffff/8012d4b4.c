@@ -13,15 +13,15 @@ typedef struct Y {
 } Y;
 typedef struct { char p[0xd0]; u32 pending; u32 pump_mask; char pd8[5]; u8 live; char pde[0x118 - 0xde]; f32 frame_time; } P;
 typedef struct O {
-    char p0[0x28]; P *control; Y *host; char p30[0x44 - 0x30]; Y *attacker; u32 attacker_uid; f32 block_time_left; f32 next_time;
+    char p0[0x28]; P *manager; Y *host; char p30[0x44 - 0x30]; Y *attacker; u32 attacker_uid; f32 block_time_left; f32 next_time;
     char p54[0x64 - 0x54]; f32 last_guard_time; char p68[4]; int state;
 } O;
 extern f32 D_80360434[];
 extern void fn_8012d744(O *);
 extern void fn_8012db84(O *, int);
-extern void Stop__5BlockFv(O *);
-extern void Reset__5BlockFv(O *);
-extern void Update__5BlockFv(O *);
+extern void Stop__11BlockModuleFv(O *);
+extern void Reset__11BlockModuleFv(O *);
+extern void Update__11BlockModuleFv(O *);
 extern u8 attacker_in_front_of(Y *, Y *, f32);
 static inline void chk(O *o) {
     Y *h = o->attacker;
@@ -49,7 +49,7 @@ void fn_8012d4b4(O *o) {
     u8 ok;
     Y *h;
     chk(o);
-    if (flag(o->control, 0x8500c)) fn_8012d744(o);
+    if (flag(o->manager, 0x8500c)) fn_8012d744(o);
     if (o->state == 3) return;
     switch (o->state) {
     case 2:
@@ -58,7 +58,7 @@ void fn_8012d4b4(O *o) {
     case 1:
         if (o->host->f20) o->next_time = 0.0f;
         if (o->next_time <= D_80360434[0]) {
-            Stop__5BlockFv(o);
+            Stop__11BlockModuleFv(o);
             if (o->state == 2) break;
             return;
         }
@@ -81,11 +81,11 @@ void fn_8012d4b4(O *o) {
     }
     if (!(o->last_guard_time > D_80360434[0] - 0.5f) && !ok) {
         if (o->block_time_left <= 0.0f) {
-            Reset__5BlockFv(o);
-            Stop__5BlockFv(o);
+            Reset__11BlockModuleFv(o);
+            Stop__11BlockModuleFv(o);
             return;
         }
-        o->block_time_left = o->block_time_left - o->control->frame_time;
+        o->block_time_left = o->block_time_left - o->manager->frame_time;
     }
-    Update__5BlockFv(o);
+    Update__11BlockModuleFv(o);
 }

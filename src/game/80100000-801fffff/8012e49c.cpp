@@ -28,7 +28,7 @@ struct Character {
     char p0[0x310];
     BattleStats *stats;
     char p314[0x343 - 0x314];
-    s8 mullerCount;
+    s8 hit_count;
     char p344[0x34c - 0x344];
     int mode;
     char p350[2];
@@ -97,7 +97,7 @@ u8 fn_8012e49c(Block *block, Foe *foe) {
     owner = block->owner;
     if (owner->f352.a0) return 0;
     if (foe->char_type && block->next_time > D_80360434.now) return 0;
-    if (owner->mullerCount >= owner->stats->MaxMullerCount()) return 1;
+    if (owner->hit_count >= owner->stats->MaxMullerCount()) return 1;
     if (!owner->stats->f7a.a1 && !attacker_in_front_of(owner, foe, 0.0f)) return 0;
     {
         s8 chance = block->owner->stats->arrow_block_skill;

@@ -11,7 +11,7 @@ void fn_80142bbc(MeleeModule *m) {
     r = AttackTable_get(m->base.host);
     m->state = 4;
     ((MeleeRing *)m->base.navigator)->xb0 = r->x4;
-    ring = m->base.navigator;
+    ring = (MeleeRing *)m->base.navigator;
     if (ring->xc8 != 3) {
         ring->xc8 = 2U;
     }

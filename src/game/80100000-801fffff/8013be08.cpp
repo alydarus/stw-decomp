@@ -28,9 +28,9 @@ struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad
         m6c = m6c * m6c;
     }
     virtual ~C_803236c8(); };
-struct ZombieReach : C_803236c8 { float m84; char pad88[4]; float m8c, m90; Node n94;
-    ZombieReach(CombatManager *a, Character *b, int c, int d); virtual ~ZombieReach(); };
-ZombieReach::ZombieReach(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
+struct ZombieTacticalModule : C_803236c8 { float m84; char pad88[4]; float m8c, m90; Node n94;
+    ZombieTacticalModule(CombatManager *a, Character *b, int c, int d); virtual ~ZombieTacticalModule(); };
+ZombieTacticalModule::ZombieTacticalModule(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
     Node *p = &n94;
     p->vt = D_8032369C; p->b = (int)b; p->fn = fn_8013e900;
     p->next = sda13_m7078; sda13_m7078 = p;

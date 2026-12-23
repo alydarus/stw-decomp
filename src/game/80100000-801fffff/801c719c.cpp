@@ -34,7 +34,7 @@ D_8032ff28::D_8032ff28(Owner *o, unsigned short *k) : Base_8032ff64(o) {
     f2 = 0;
     f1 = 0;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     x28 = 1;
     x29 = 0;
 }

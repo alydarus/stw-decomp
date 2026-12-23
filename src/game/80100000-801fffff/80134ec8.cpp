@@ -18,7 +18,7 @@ struct Fb { char p[0x24c]; Bt f24c; };
 struct L { char p[0xfc]; Fb *owner; };
 struct Ai { char p[0x3c]; Bt f3c; };
 struct Tg { char p[0x14]; V4 pos; };
-struct O { char p[0x24]; C *owner; L *control; Ai *navigator; char p30[0x50 - 0x30]; Tg *target; };
+struct O { char p[0x24]; C *owner; L *manager; Ai *navigator; char p30[0x50 - 0x30]; Tg *target; };
 extern f32 sda_m7e38;
 extern char *sda_m7538;
 extern "C" {
@@ -28,7 +28,7 @@ En *fn_80071450(char *, V4 *, int, f32);
 u8 fn_8012a358(Ai *);
 void fn_8001f218(void *, V4 *, int, int);
 }
-static inline u8 inl(O *o) { u8 r = 1; Bt *f = &o->control->owner->f24c; if (!f->b2 && !f->b1) r = 0; return r; }
+static inline u8 inl(O *o) { u8 r = 1; Bt *f = &o->manager->owner->f24c; if (!f->b2 && !f->b1) r = 0; return r; }
 extern "C" u8 fn_80134ec8(O *o) {
     C *c = o->owner;
     if (c->f235.b2 && c->dist_sq < 64.0f) {

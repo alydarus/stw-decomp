@@ -92,7 +92,7 @@ typedef struct Mover {
     u8 aim_mode;
 } Mover;
 
-typedef struct Block {
+typedef struct BlockModule {
     char pad0[0x28];
     CombatManager *arena;
     Fighter *self;
@@ -111,20 +111,20 @@ typedef struct Block {
     int next;
     Bits f74;
     Bits f75;
-} Block;
+} BlockModule;
 
 } // namespace
 
 extern "C" f32 D_80360434[3];
 extern "C" int sda_m6630;
 extern "C" f32 Rng_float(int *seed);
-extern "C" void Stop__5BlockFv(Block *b);
-extern "C" void fn_8012f824(Block *b);
+extern "C" void Stop__11BlockModuleFv(BlockModule *b);
+extern "C" void fn_8012f824(BlockModule *b);
 extern "C" Swing *AttackTable_get(void *table);
 extern "C" void fn_8012a564(Mover *m, u32 ev, u8 on);
 extern "C" void fn_8012a804(Mover *m, int ev, Fighter *f);
 
-static inline void stand_down(Block *b)
+static inline void stand_down(BlockModule *b)
 {
     s8 skill;
     f32 base;
@@ -167,7 +167,7 @@ static inline int has_24c_08(const Fighter *f)
     return f->flags24c.b08;
 }
 
-extern "C" void fn_8012fac0(Block *b)
+extern "C" void fn_8012fac0(BlockModule *b)
 {
     Fighter *self;
     Style *style;
@@ -216,7 +216,7 @@ extern "C" void fn_8012fac0(Block *b)
             b->delay = (0.5f * roll) * (f32)block_up_time + (0.5f * (f32)block_up_time + base);
         }
         stand_down(b);
-        Stop__5BlockFv(b);
+        Stop__11BlockModuleFv(b);
         break;
     }
     case 3: {

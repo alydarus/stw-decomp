@@ -107,16 +107,16 @@ static inline u8 st(T *t, u8 flag, Sub *s0) {
 }
 typedef struct { char p[0x3c]; BA order_flags; } P;
 typedef struct { char p[0xfc]; O *owner; char p100[0x10c - 0x100]; T *shooting; } M;
-typedef struct { char p[0x28]; M *control; char p2c[4]; P *navigator; char p34[0x44 - 0x34]; float fire_delay; } Q;
+typedef struct { char p[0x28]; M *manager; char p2c[4]; P *navigator; char p34[0x44 - 0x34]; float fire_delay; } Q;
 extern void Navigator_set_flag3c(P *, int);
 extern u8 fn_8012c1e8(T *, u8);
 void fn_8012cc24(Q *q) {
     T *t;
     u8 r;
     u8 b = 1;
-    if (!q->control->owner->activity.b.b2) { if (!q->control->owner->activity.b.b1) b = 0; }
+    if (!q->manager->owner->activity.b.b2) { if (!q->manager->owner->activity.b.b1) b = 0; }
     if (b && !q->navigator->order_flags.b0) Navigator_set_flag3c(q->navigator, 0);
-    t = q->control->shooting;
+    t = q->manager->shooting;
     if (t->shotCountdown != 0) {
         switch (t->owner->activity_id) {
         case 0x5b: case 0x5c: case 0x5e: case 0x5f:
@@ -137,7 +137,7 @@ void fn_8012cc24(Q *q) {
     if (!r) {
         char *mg;
         q->fire_delay = 1.0f;
-        mg = (char *)q->control;
+        mg = (char *)q->manager;
         {
             struct Ring *r_;
             struct Slot *s;

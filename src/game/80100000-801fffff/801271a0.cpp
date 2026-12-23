@@ -51,7 +51,7 @@ typedef struct Message { union { Fighter *p; int i; } a; union { int i; f32 f; }
 typedef struct Queue { Message e[10]; u32 pending; int cmask; int accum; s8 cur; u8 count; s8 start; } Queue;
 typedef struct Mailbox { char p0[8]; Queue q; char pe0[0x11c - 0xe0]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } Mailbox;
 typedef struct Brain {
-    char p0[0x1c]; int module_index; char p20[4]; Fighter *owner; Mailbox *control; Fighter *target; Fighter *prev_target; int announced_target; float scan_timer; Bits b3c; char p3d[3]; int target_change;
+    char p0[0x1c]; int module_index; char p20[4]; Fighter *owner; Mailbox *manager; Fighter *target; Fighter *prev_target; int announced_target; float scan_timer; Bits b3c; char p3d[3]; int target_change;
     char p44[0x74 - 0x44]; Bits flags74; char p75[0x7c - 0x75]; float oldTargetTime; char p80[0x88 - 0x80]; u32 oldTarget; char p8c[0xa0 - 0x8c];
     Crowd *target_crowd; int mode; char pa8[0xc8 - 0xa8]; u8 aim_mode; u8 default_aim_mode;
 } Brain;
@@ -169,7 +169,7 @@ static inline Fighter *owner(Weapon *x) {
 /* reads the messages for this soldier: targets that die, get near or leave, and its orders to wait or go on */
 extern "C" void fn_801271a0(Brain *o) {
     Message *e;
-    for (e = First(&o->control->q, 1 << o->module_index); e != 0; e = Next(&o->control->q)) {
+    for (e = First(&o->manager->q, 1 << o->module_index); e != 0; e = Next(&o->manager->q)) {
         switch (e->type) {
         case 0x800000:
             if (e->t.i == 1) {
@@ -181,7 +181,7 @@ extern "C" void fn_801271a0(Brain *o) {
         case 0x8000000: {
             f32 r = e->t.f;
             Fighter *t = e->a.p;
-            if (o->mode == 1 && o->control->melee_flag != 1) {
+            if (o->mode == 1 && o->manager->melee_flag != 1) {
                 if (o->target && o->target->combat_mgr && owner(o->target->combat_mgr->navigator) == o->owner) break;
                 if (!o->b3c.a4) {
                     Fighter *s = o->owner;
@@ -218,7 +218,7 @@ extern "C" void fn_801271a0(Brain *o) {
                     o->b3c.a0 = k_;
                     o->b3c.a1 = k_;
                     o->aim_mode = k_;
-                    m = o->control;
+                    m = o->manager;
                     if (m->script_override) {
                         r_ = (struct Ring *)&m->q;
                         CANCEL(m, 0x20000)
@@ -234,7 +234,7 @@ extern "C" void fn_801271a0(Brain *o) {
         case 0x10000:
             break;
         case 0x20000:
-            if (o->control->script_override) o->aim_mode = 3;
+            if (o->manager->script_override) o->aim_mode = 3;
             else o->aim_mode = o->default_aim_mode;
             break;
         case 0x400000:

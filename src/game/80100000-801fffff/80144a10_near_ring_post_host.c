@@ -5,17 +5,17 @@
 extern char D_802FBAC8[];
 /* posts message 0x40 (argument +0x84) on the control ring, then mode 4 with animation 0x31 + attack index (+0x7b) */
 s32 fn_80144a10(MeleeModule *host) {
-    struct Ring *r_ = (struct Ring *)((char *)host->base.control + 8);
+    struct Ring *r_ = (struct Ring *)((char *)host->base.manager + 8);
     struct Slot *s;
     s8 i_;
     s8 st_;
     s32 k_;
-    RING_POST((char *)host->base.control, 0x40, D_802FBAC8 + 0x172, s)
+    RING_POST((char *)host->base.manager, 0x40, D_802FBAC8 + 0x172, s)
     s->arg = host->attack_range;
     s->flag = 1;
     host->select_state = 4;
     host->x90 = (u8)host->chosen_attack + 0x31;
-    host->x64.b3 = 0;
+    host->flags64.b3 = 0;
     host->x6f = host->chosen_attack;
     host->aggression_timer = 0.0f;
     return 1;

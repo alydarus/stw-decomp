@@ -27,7 +27,7 @@ Acta0_Hydra160::Acta0_Hydra160(Owner *o) : Activity(o, 0xa0) {
     ((BF *)this)->f5 = 1;
     ((BF *)this)->f6 = 1;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     o->f233.b7 = 1;
     if (o->state != 0xe6) loopN(o, 0xe6, 10);

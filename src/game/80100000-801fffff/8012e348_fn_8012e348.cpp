@@ -26,12 +26,12 @@ struct BattleStats {
 struct Health {
     BattleStats *stats;
     char p4[0x33 - 4];
-    s8 mullerCount;
+    s8 hit_count;
     char p34[0x42 - 0x34];
     Bits flags42;
     char p43;
 
-    int X33() const { return mullerCount; }
+    int X33() const { return hit_count; }
     int MaxMullerCount() const { return stats->max_muller_count; }
 };
 
@@ -51,7 +51,7 @@ struct Clock {
     f32 xc, x10;
 };
 
-struct Block {
+struct BlockModule {
     char p0[0x2c];
     Character *owner;
     char p30[0x44 - 0x30];
@@ -68,12 +68,12 @@ struct Block {
 
 extern "C" {
 extern Clock D_80360434;
-void fn_8012ef50(Block *b, f32 least);
-void Stop__5BlockFv(Block *b);
-void fn_8012f01c(Block *b, Character *foe);
+void fn_8012ef50(BlockModule *b, f32 least);
+void Stop__11BlockModuleFv(BlockModule *b);
+void fn_8012f01c(BlockModule *b, Character *foe);
 }
 
-extern "C" void fn_8012e348(Block *b, Character *foe)
+extern "C" void fn_8012e348(BlockModule *b, Character *foe)
 {
     if (b->owner->health.flags42.b80) {
         return;
@@ -103,7 +103,7 @@ extern "C" void fn_8012e348(Block *b, Character *foe)
     if (b->block_time_left < 1.0f) {
         b->block_time_left += 1.0f;
     }
-    Stop__5BlockFv(b);
+    Stop__11BlockModuleFv(b);
     if (b->owner->health.stats->flags_79.b04 && !b->owner->flags235.b08) {
         fn_8012f01c(b, foe);
     }

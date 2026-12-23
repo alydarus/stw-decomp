@@ -36,7 +36,7 @@ struct E {
 };
 struct O { char p0[0x24]; E *owner; char p28[4]; void *navigator; V4 goal_pos; V4 path_goal; E *target; char p54[0x65 - 0x54]; F8 flags65; F8 flags66; };
 struct T {
-    char p0[0x28]; Mode *control; Control *host; Dir *navigator; O *steering; char p38[4]; Body *target; char p40[0x7c - 0x40];
+    char p0[0x28]; Mode *manager; Control *host; Dir *navigator; O *steering; char p38[4]; Body *target; char p40[0x7c - 0x40];
     F8 flags7c; u8 wanted_group; char p7e[2]; u8 flank_type; u8 ally_octant;
 };
 extern int sda_m6630;
@@ -79,7 +79,7 @@ static inline void Retarget(O *o) {
     }
 }
 static inline u8 MinCost(T *t) {
-    if (t->control->melee_flag == 1) return 0;
+    if (t->manager->melee_flag == 1) return 0;
     u8 n = t->host->stats->preferred_pos_ref;
     if (n > 10) return 0;
     return n;
@@ -99,7 +99,7 @@ void fn_80137a28(T *t, s8 side) {
     u8 start;
     u8 any = 1;
     int slot = t->host->group;
-    if ((slot >= 8 && t->host->member_count <= 1) || t->control->battle_mode_a == 2) {
+    if ((slot >= 8 && t->host->member_count <= 1) || t->manager->battle_mode_a == 2) {
         any = 0;
         n = 1;
         start = t->navigator->directionOctant;

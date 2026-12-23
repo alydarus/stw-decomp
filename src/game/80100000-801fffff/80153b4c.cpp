@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct V4 { float x, y, z, w; } V4;
-typedef struct P { char p0[0x24]; float vel_x; float vel_y; float vel_z; float x30; char p34[0xac]; char xe0[4]; char pe4[0xb0]; int anim_frame; float anim_time; float anim_rate; char p1a0[0xc]; int anim_id; struct F8 anim_flags; char p1b1[0x82]; struct F8 flags233; struct F8 flags234; char p235[0x1]; struct F8 flags236; char p237[0x9]; u8 x240; char p241[0xc7]; struct F8 flags308; char p309[0x3]; struct F8 state30c; } P;
+typedef struct P { char p0[0x24]; float vel_x; float vel_y; float vel_z; float x30; char p34[0xac]; char xe0[4]; char pe4[0xb0]; int anim_frame; float anim_time; float anim_rate; char p1a0[0xc]; int anim_id; struct F8 anim_flags; char p1b1[0x82]; struct F8 flags233; struct F8 flags234; char p235[0x1]; struct F8 flags236; char p237[0x9]; u8 hang_time; char p241[0xc7]; struct F8 flags308; char p309[0x3]; struct F8 state30c; } P;
 typedef struct M { char p0[0x14c]; V4 x14c[8]; char p1cc[0x120]; P *x2ec[8]; } M;
 extern "C" char D_803af484[];
 extern "C" int sda_m6630;
@@ -51,7 +51,7 @@ D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
     f1 = 0;
     p->flags236.a2 = 0;
     p->flags234.a0 = 1;
-    p->x240 = 0;
+    p->hang_time = 0;
     p->flags236.a6 = 1;
     p->flags233.a6 = 1;
     p->flags233.a7 = 0;

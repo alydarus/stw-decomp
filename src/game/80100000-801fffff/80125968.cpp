@@ -54,7 +54,7 @@ public:
 };
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct O {
-    char p0[0x24]; A *owner; Mg *control; A *target; A *prev_target; char p34[0x40 - 0x34]; int target_change; char p44[0x54 - 0x44];
+    char p0[0x24]; A *owner; Mg *manager; A *target; A *prev_target; char p34[0x40 - 0x34]; int target_change; char p44[0x54 - 0x44];
     V4 v54; V4 v64; F8 flags74; F8 flags75; char p76[0xb8 - 0x76]; int target_frames; float interest_timer; float acquire_time;
 } O;
 extern "C" f32 D_80360434[];
@@ -158,7 +158,7 @@ extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
         o->target_change = 2;
         o->target = t;
         o->flags75.a1 = 0;
-        SetMode(o->control, 0);
+        SetMode(o->manager, 0);
     }
     {
         A *a = o->owner;
@@ -170,10 +170,10 @@ extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
             if (owns(x, a) && distSq(dx, dz) > 144.0f) {
                 int v = pickMode();
                 if (Rng_int(&sda_m6630, 100) > 50) {
-                    SetMode(o->control, v);
+                    SetMode(o->manager, v);
                     SetMode(o->target->combat_mgr, 1);
                 } else {
-                    SetMode(o->control, 1);
+                    SetMode(o->manager, 1);
                     SetMode(o->target->combat_mgr, v);
                 }
             }

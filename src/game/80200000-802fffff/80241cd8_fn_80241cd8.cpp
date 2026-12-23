@@ -7,7 +7,7 @@
  * GC 80241e78 lis r3, -0x7fca references D_80360434.
  * GC 80241e64 calls mode_set at 8018d4f4; the callee stores its mode at +0x11c.
  */
-/* The object is the module 800e55f4 calls GigantesHeadSpecial (constructor 8023f624). manager is its CombatManager:
+/* The object is the module 800e55f4 calls MinotaurSpecialModule (constructor 8023f624). manager is its CombatManager:
    the ring at +8, posted types, pump bit and cursors are those of w6_types.h (MsgSlot). target: the payload of a
    message of kind 2. */
 #include "match/ctx.h"

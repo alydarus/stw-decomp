@@ -23,7 +23,7 @@ typedef struct { char p0[0x5f]; u8 taunt_interval; } U;
 typedef struct { char p0[0x188]; TB *skeleton; char p18c[0x24c - 0x18c]; BF flags24c; BF flags24d; char p24e[0x254 - 0x24e]; int activity_id; char p258[0x310 - 0x258]; U *stats; char p314[0x590 - 0x314]; float *enemy_dist2; char p594[4]; int enemy_count; } P;
 typedef struct { char p0[0xfc]; P *owner; } W;
 typedef struct { char p0[0x65]; BF flags65; } S;
-typedef struct { char p0[0x28]; W *control; P *host; char p30[4]; S *steering; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; char p48[4]; int state; float timer; short taunt_activity; BF flags56; char p57; int order; } O;
+typedef struct { char p0[0x28]; W *manager; P *host; char p30[4]; S *steering; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; char p48[4]; int state; float timer; short taunt_activity; BF flags56; char p57; int order; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
 s8 fn_80206120(void *, int);

@@ -16,7 +16,7 @@ typedef struct Sub { char pad[0x620]; u32 *x620; } Sub;
 typedef struct Obj {
     char p0[0x24]; V4 vel; char p34[0x50 - 0x34]; f32 yaw; char p54[0xc4 - 0x54]; u32 char_type;
     char pc8[0x188 - 0xc8]; Sub *skeleton; char p18c[0x1c4 - 0x18c]; u8 yaw_changed; char p1c5[0x233 - 0x1c5];
-    Bits b233; Bits b234; char p235; Bits b236; char p237[0x240 - 0x237]; u8 x240; char p241[0x30c - 0x241]; Bits b30c;
+    Bits b233; Bits b234; char p235; Bits b236; char p237[0x240 - 0x237]; u8 hang_time; char p241[0x30c - 0x241]; Bits b30c;
 } Obj;
 typedef struct Self { char p0[4]; Obj *obj; char p8[8]; int idx; char p14[4]; u8 *data; } Self;
 extern double __frsqrte(double);
@@ -157,7 +157,7 @@ void fn_801da984(Self *self)
             {
                 Obj *o = self->obj;
                 o->b234.b7 = 1;
-                o->x240 = 0;
+                o->hang_time = 0;
                 self->obj->b236.b5 = 0;
                 self->obj->b233.b0 = 0;
                 self->obj->b233.b1 = 0;

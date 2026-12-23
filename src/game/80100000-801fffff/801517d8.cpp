@@ -52,7 +52,7 @@ typedef struct {
     char p235;
     struct F8 f236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
     char p241[0x308 - 0x241];
     struct F8 f308;
     char p309[3];
@@ -188,7 +188,7 @@ D_80323a4c::D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
     f2 = 0;
     f1 = 0;
     a->f234.a0 = 1;
-    a->x240 = 0;
+    a->hang_time = 0;
     a->f236.a6 = 1;
     a->f233.a7 = 0;
     a->f236.a2 = 0;

@@ -34,13 +34,13 @@ struct Q { int target; Character *owner; int shotCountdown; char pc[8]; u8 x14, 
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { F update_cb; int late_update_cb; F run_cb, release_cb, reset_cb; int module_index; M() { update_cb = fn_8012d0dc; late_update_cb = 0; run_cb = fn_8012d0bc; release_cb = fn_8012d09c; reset_cb = fn_8012d07c; module_index = 0x16; } };
 struct B_8031ccf0 : A_8031cd00, M {
-    int x20; int x24; CombatManager *control; Character *host; int navigator, steering; short priority; u8 x3a; int target, x40;
-    B_8031ccf0(CombatManager *a, Character *b, int c, int d) { x24 = 0; control = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
+    int x20; int x24; CombatManager *manager; Character *host; int navigator, steering; short priority; u8 x3a; int target, x40;
+    B_8031ccf0(CombatManager *a, Character *b, int c, int d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
     virtual ~B_8031ccf0();
 };
-struct Ranged : B_8031ccf0 { int fire_delay; u8 too_close; Ranged(CombatManager *a, Character *b, int c, int d); virtual ~Ranged(); };
-Ranged::Ranged(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+struct RangedModule : B_8031ccf0 { int fire_delay; u8 too_close; RangedModule(CombatManager *a, Character *b, int c, int d); virtual ~RangedModule(); };
+RangedModule::RangedModule(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     too_close = 0;
-    control->shooting = new (&host->pool) Q(host);
-    control->c6 = 1;
+    manager->shooting = new (&host->pool) Q(host);
+    manager->c6 = 1;
 }
