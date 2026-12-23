@@ -44,7 +44,7 @@ typedef struct Trail {
 
 extern Mtx44 D_803c76ac[];
 Mtx44 *FUN_800e1d28(Mtx44 *m);
-Mtx44 *fn(Mtx44 *m, f32 a, f32 b, f32 c);
+Mtx44 *fn_801bcda0(Mtx44 *m, f32 a, f32 b, f32 c);
 void Matrix_multiply(Mtx44 *out, const Mtx44 *a, const Mtx44 *b);
 
 static inline Mtx44 *bone_of(Body *b, int j)
@@ -84,7 +84,7 @@ void fn_801b75b4(Trail *t, const Shot *s, u8 still)
     rot.m[1][3] = 0.0f;
     rot.m[2][3] = 0.0f;
     FUN_800e1d28(&rot);
-    fn(&turn, s->yaw, s->pitch, 0.0f);
+    fn_801bcda0(&turn, s->yaw, s->pitch, 0.0f);
     turn.m[0][3] += dx;
     turn.m[1][3] += dy;
     turn.m[2][3] += dz;

@@ -162,7 +162,7 @@ static inline void Rel(M *m, O *o) {
     m->live--;
 }
 extern "C" {
-void fn(void *, O *);
+void fn_801b744c(void *, O *);
 void fn_801b75b4(void *, O *, int);
 }
 extern "C" void fn_801b2d58(M *m) {
@@ -178,7 +178,7 @@ extern "C" void fn_801b2d58(M *m) {
         st = o->state;
         if (Is34(st)) {
             Rel(m, o);
-            fn(m->pool3, o);
+            fn_801b744c(m->pool3, o);
         } else if (st == 5) {
             Rel(m, o);
             fn_801b75b4(m->trail, o, 0);
