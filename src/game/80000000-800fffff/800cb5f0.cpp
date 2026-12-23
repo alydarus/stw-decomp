@@ -15,7 +15,7 @@ typedef struct { int a, b, c, d; } El;
 typedef struct { El *el; u16 x4; u16 base; } Blk;
 typedef struct { u8 r, g, b, a; } RGBA;
 typedef struct { char *data; u16 x4; u16 base; } CBlk;
-struct Y { char p0[0x1a]; short x1a; };
+struct Y { char p0[0x1a]; short rage; };
 struct X {
     virtual void v0();
     virtual void v1();
@@ -80,7 +80,7 @@ struct X {
     virtual void v60();
     virtual unsigned cnt();
     char p4[0xc0 - 4];
-    Y *xc0;
+    Y *power;
 };
 struct Sl {
     Blk *slot;
@@ -112,7 +112,7 @@ struct T {
     u8 active;
     u8 flash;
     char p42[2];
-    char x44[0x80 - 0x44];
+    char rage_bar[0x80 - 0x44];
     X *target_object;
     Sl sl[6];
     X *obj[5];
@@ -183,8 +183,8 @@ static inline void bf4o_12(T * t) {
                     fn_800ccbec(t, t->target_object);
                 } else {
                     fn_800c2154(t);
-                    if (x->xc0) {
-                        fn_800c2b40(t->x44, x->xc0->x1a);
+                    if (x->power) {
+                        fn_800c2b40(t->rage_bar, x->power->rage);
                     }
                 }
             } else {

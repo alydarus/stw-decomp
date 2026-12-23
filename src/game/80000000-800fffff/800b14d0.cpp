@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
-struct M18c { char p[8]; f32 x8; char pc[0xc]; f32 x18; char p1c[0xc]; f32 x28; };
+struct M18c { char p[8]; f32 zx; char pc[0xc]; f32 zy; char p1c[0xc]; f32 zz; };
 struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
@@ -64,7 +64,7 @@ Der_8031c12c::Der_8031c12c(Own *o, Q *q) : Mid(o), x10(0) {
     f1 = 0;
     c0 = 0;
     M18c *m = o->bone_matrices;
-    V3 vv(m->x8, m->x18, m->x28); V3 *v = &vv;
+    V3 vv(m->zx, m->zy, m->zz); V3 *v = &vv;
     if (v->y > 0.0f) {
         o->start(0xb4, 0.0f);
     } else {

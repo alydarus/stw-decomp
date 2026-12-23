@@ -1,4 +1,5 @@
 /* 80080474 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80080474 */
+/* Field names are the parameters of the GX calls that take them (GXSetBlendMode, GXSetAlphaCompare, GXSetZMode ...). */
 #include "match/ctx.h"
 typedef struct 
 {
@@ -9,21 +10,21 @@ typedef struct
 } GXColor;
 typedef struct Mat
 {
-  int x0;
-  int x4;
-  int x8;
-  int xc;
-  int x10;
-  int x14;
-  int x18;
-  int x1c;
-  u8 x20;
-  u8 x21;
-  u8 x22;
-  u8 x23;
-  u8 x24;
+  int cull_mode;
+  int blend_type;
+  int src_factor;
+  int dst_factor;
+  int logic_op;
+  int alpha_comp0;
+  int alpha_op;
+  int alpha_comp1;
+  u8 alpha_ref0;
+  u8 alpha_ref1;
+  u8 z_comp_before_tex;
+  u8 z_compare;
+  u8 z_update;
   char p25[3];
-  float x28;
+  float z_offset;
 } Mat;
 typedef struct S32
 {
@@ -174,12 +175,12 @@ void fn_80080474(void)
     mt = me->x0;
     if (sda_m7458 != mt)
     {
-      GXSetCullMode(mt->x0);
-      GXSetBlendMode(mt->x4, mt->x8, mt->xc, mt->x10);
-      GXSetAlphaCompare(mt->x14, mt->x20, mt->x18, mt->x1c, mt->x21);
-      GXSetZCompLoc(mt->x22);
-      GXSetZMode(mt->x23, 3, mt->x24);
-      GXSetZScaleOffset(1.0f, mt->x28);
+      GXSetCullMode(mt->cull_mode);
+      GXSetBlendMode(mt->blend_type, mt->src_factor, mt->dst_factor, mt->logic_op);
+      GXSetAlphaCompare(mt->alpha_comp0, mt->alpha_ref0, mt->alpha_op, mt->alpha_comp1, mt->alpha_ref1);
+      GXSetZCompLoc(mt->z_comp_before_tex);
+      GXSetZMode(mt->z_compare, 3, mt->z_update);
+      GXSetZScaleOffset(1.0f, mt->z_offset);
       sda_m7458 = mt;
     }
     if ((*pt) != 0)
