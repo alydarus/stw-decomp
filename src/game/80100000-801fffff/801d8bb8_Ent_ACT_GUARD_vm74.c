@@ -6,7 +6,7 @@
    vm74: slot +0x128 of that vtable.
    area_id / area: 801d8478 looks +0x70 up; it is a target acquire area (801d8500 and 801d8bb8 use its character list at +0x44
    and its formation area at +0x8c). owner: order +0x20.
-   Character: +0x2d8 / +0x2dc animation request, +0x450 path (8008ad54 is Path::SetActive), +0x548 combat manager. */
+   Character: +0x2d8 / +0x2dc the walk step of 800edea0 (activity it last saw, state), +0x450 path (8008ad54 is Path::SetActive), +0x548 combat manager. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };

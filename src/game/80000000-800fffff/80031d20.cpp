@@ -30,7 +30,7 @@ struct H {
         return false;
     }
 };
-struct Character { char p[0x14]; float x, y, z; char p20[0x50 - 0x20]; float heading; char p54[0x2d8 - 0x54]; int anim, animFrame; };
+struct Character { char p[0x14]; float x, y, z; char p20[0x50 - 0x20]; float heading; char p54[0x2d8 - 0x54]; int walk_activity, walk_state; };
 extern "C" void *fn_8015e8dc(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
@@ -76,8 +76,8 @@ extern "C" void fn_80031d20(Wander *o) {
     }
     {
         Character *ch = o->who;
-        ch->anim = 0xd3;
-        ch->animFrame = 0;
+        ch->walk_activity = 0xd3;
+        ch->walk_state = 0;
     }
     if (!o->marker.valid()) {
         void *r = fn_8015e8dc(o->who, 0x34);

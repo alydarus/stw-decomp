@@ -23,7 +23,7 @@ struct H {
         return false;
     }
 };
-struct TT { char p0[0x14]; char pos[0x10]; char p24[0x2d8 - 0x24]; int a, b; };
+struct TT { char p0[0x14]; char pos[0x10]; char p24[0x2d8 - 0x24]; int walk_activity, walk_state; };
 extern "C" void *fn_8015e8dc(TT *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void fn_80180b20(void *, void *);
@@ -35,7 +35,7 @@ extern "C" void fn_80031a14(O *o) {
     o->prev_state = o->state;
     o->state = 1;
     o->timer = sda2_m7c40 + (float)fn_80206120(&sda13_m6630, 2);
-    { TT *t = o->owner; t->a = 0xd3; t->b = 0; }
+    { TT *t = o->owner; t->walk_activity = 0xd3; t->walk_state = 0; }
     if (!o->h.valid()) {
         void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {

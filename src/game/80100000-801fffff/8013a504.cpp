@@ -44,7 +44,7 @@ struct MessageRing {
 };
 struct Mailbox { char p0[8]; MessageRing ring; char pe0[0x118 - 0xe0]; float x118; };
 struct Stats { char p0[0x52]; short maxHealth; };
-struct Grip { char p0[0x18]; short most; short x1a; };
+struct Grip { char p0[0x18]; short max_power; short power; };
 struct Fighter {
     char p0[0xc0];
     Grip *grip;
@@ -126,8 +126,8 @@ void fn_8013a504(Brain *b) {
     grip = b->fighter->grip;
     if (grip && b->step == 0) {
         int now = (int)(100.0f * b->time / (b->limit - 2.0f));
-        if (now > grip->most) now = grip->most;
-        if (grip->x1a < now) fn_801eda98(grip, now);
+        if (now > grip->max_power) now = grip->max_power;
+        if (grip->power < now) fn_801eda98(grip, now);
     }
     if (b->mailbox->ring.Waiting(0x40ba23a)) fn_80136abc(b);
     if (b->target == 0) {

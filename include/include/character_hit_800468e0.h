@@ -20,7 +20,7 @@ struct CharacterOrderState : Class_v803145bc {
 struct StatCounters { char storage[0x1d8]; };
 struct PlayerProgress {
     char p0[0xc];
-    f32 power_bar;            /* 8004b050: a positive bar forces the hit through a block */
+    f32 rage_time;            /* 80055720: time left of the "Rage pickup" (80055cd4); 8004b050: a positive time forces the hit through a block */
     char p10[0x60 - 0x10];
     f32 damage[6][3];
     char pa8[8];
@@ -82,7 +82,7 @@ struct BattleStats {
 /* Character+0xc0; one of the five 0x18c-byte entries of D_803500b0 (800456fc hands it back) */
 struct PowerState {
     char p0[0x1a];
-    s16 rage;                 /* 8004c908: lha, spent in steps of 100 */
+    s16 power;                /* 8004c908: lha, spent in steps of 100; "refill power bar" fills it (power_state.h) */
     u8 rage_mode;
     u8 guard;
     char p1e[0x20 - 0x1e];

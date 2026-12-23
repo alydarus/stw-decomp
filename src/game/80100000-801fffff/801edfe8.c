@@ -1,5 +1,5 @@
 /* 801edfe8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801edfe8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* PowerState.rage, rage_mode and guard from character_hit_800468e0.h. 801ee32c
+/* PowerState.power, rage_mode and guard from character_hit_800468e0.h. 801ee32c
    decrements left, checks the five hit references and releases glow and trail via
    the effects list. 801ee2f0 writes a unit pointer and its serial to each hit. */
 #include "match/ctx.h"
@@ -13,7 +13,7 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 typedef struct { char p[0x239]; struct F8 flags239; } Character;
 typedef struct { Character *unit; u32 serial; } Ref;
 typedef struct {
-    char p0[0x1a]; short rage; u8 rage_mode; u8 guard; char p1e[2]; Character *owner; char p24[0x38 - 0x24];
+    char p0[0x1a]; short power; u8 rage_mode; u8 guard; char p1e[2]; Character *owner; char p24[0x38 - 0x24];
     f32 left; Ref hit[5]; u8 hits; char p65[3]; int glow; int trail;
 } PowerState;
 extern const C4 sda2_m48b8;
@@ -70,12 +70,12 @@ void fn_801edfe8(PowerState *o) {
     for (i = 0; i < 5; i++) o->hit[i].unit = 0;
     o->rage_mode = 1;
     fn_80159cc4(0x4b);
-    o->rage -= 100;
-    if (o->rage < 0) o->rage = 0;
+    o->power -= 100;
+    if (o->power < 0) o->power = 0;
     if (o->guard) {
         u8 v;
         if (o->rage_mode) v = 0;
-        else if (o->rage >= 100) v = 1;
+        else if (o->power >= 100) v = 1;
         else v = 0;
         o->guard = v;
     }

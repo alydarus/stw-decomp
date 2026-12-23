@@ -8,7 +8,7 @@ extern float sda2_m6928;
 extern float sda2_m6924;
 extern int sda_m7e88;
 extern int sda_m7e84;
-typedef struct { char p0[0x18]; short max_rage, rage; } PowerState;
+typedef struct { char p0[0x18]; short max_power, power; } PowerState;
 typedef struct { char p0[0x52]; short max_health; } BattleStats;
 typedef struct { char p0[0xc0]; PowerState *power; char pc4[0x310 - 0xc4]; BattleStats *stats; } Character;
 extern Character *sda_m7708;    /* the player */
@@ -77,7 +77,7 @@ void fn_800bd888(UserInterface *ui)
     p = D_8038d1b4[0];
     p.x += 0x5f;
     p.y += 0x2d;
-    fn_800c2530(ui->rage_bar, &ui->sprites, r, c, p, 40.0f);
+    fn_800c2530(ui->power_bar, &ui->sprites, r, c, p, 40.0f);
     c += 6;
     for (; c >= 16; c -= 16) r++;
     fn_800cb170(ui->xcd4, &ui->sprites, r, c);
@@ -95,8 +95,8 @@ void fn_800bd888(UserInterface *ui)
     fn_800cb5a8(ui->xcd4, &ui->sprites, r, c);
     c += 6;
     for (; c >= 16; c -= 16) r++;
-    fn_800c2718(ui->rage_bar, &ui->sprites, r, c);
-    fn_800c2980(ui->rage_bar, sda_m7708->power->max_rage, sda_m7708->power->rage);
+    fn_800c2718(ui->power_bar, &ui->sprites, r, c);
+    fn_800c2980(ui->power_bar, sda_m7708->power->max_power, sda_m7708->power->power);
     c += 6;
     for (; c >= 16; c -= 16) r++;
     fn_800be2fc(ui->hud, &ui->sprites, r, c);
