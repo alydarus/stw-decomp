@@ -3,7 +3,7 @@
 extern s32 sda13_m61ec;
 extern u8 sda13_m61e8;
 M2C_UNK DTKSetState(M2C_UNK);
-u32 DTKGetState();
+u32 DTKGetState(void);
 
 void fn_8026683c(void) {
     s32 temp_r0;

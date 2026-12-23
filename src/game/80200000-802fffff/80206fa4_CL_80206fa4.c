@@ -87,5 +87,5 @@ void fn_80206fa4(struct Obj *obj)
     fn_80046ad0((int)obj->actor);
     obj->flags54.b2 = 1;
     obj->flags54.b3 = 0;
-    fn_8027ff3c(sda13_m69c0 + 212, 1, (int)obj->actor, 1.0f);
+    fn_8027ff3c(sda13_m69c0 + 212, 1, 1.0f, (int)obj->actor);
 }

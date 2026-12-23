@@ -1,7 +1,7 @@
 /* SpriteEffectsManager_reset @ 80192904  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 extern char D_80197EFC[];
-M2C_UNK __construct_array(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void __construct_array(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 char *fn_80192904(char *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;

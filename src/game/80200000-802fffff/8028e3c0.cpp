@@ -111,7 +111,7 @@ void fn_8015b354(int);
 B *fn_802264b8(void);
 unsigned char fn_802264c0(B *);
 void fn_801aecb4(void);
-void fn_801aed28(int, int, int, void (*)(), T *, int, int);
+int fn_801aed28(int, int, int, void (*)(), T *, int, int);
 void fn_8028e7d4();
 void fn_801aeeac(void);
 void fn_8015ea40(void);

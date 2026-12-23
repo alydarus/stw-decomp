@@ -14,7 +14,7 @@ extern "C" void Entity_remove_from_update_list(void *);
 extern "C" void Entity_trigger_self(void *);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
-extern "C" int fn_80213198(void *, void *, float, int, float, int);
+extern "C" int fn_80213198(void *, void *, int, int, float, float);
 extern "C" void fn_80213304(void *, int);
 struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int);
@@ -30,7 +30,7 @@ extern "C" void fn_8022ce64(T *t) {
             t->v4(0);
             Entity_trigger_self(t);
         } else if (t->x78 == -1) {
-            t->x78 = fn_80213198(sda13_m69c0 + 0x188, t->x44, 20.0f, 3, 0.0f, 0);
+            t->x78 = fn_80213198(sda13_m69c0 + 0x188, t->x44, 3, 0, 20.0f, 0.0f);
             init_if_ready_b(&t->h, 0x3c, 0);
             fn_80180b20(&t->h, t->x44);
         }

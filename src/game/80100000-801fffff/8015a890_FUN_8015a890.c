@@ -10,7 +10,7 @@ typedef struct Mixer { u8 x0[8]; MixChannel ch[4]; } Mixer;
 typedef struct MixEcho { u8 x0[4]; f32 x4; } MixEcho;
 extern Mixer D_8044AB24;
 extern char D_803A92A4[];
-M2C_UNK fn_80263f98(MixChannel *);
+void fn_80263f98(MixChannel *);
 
 void fn_8015a890(void) {
     f32 temp_f31;

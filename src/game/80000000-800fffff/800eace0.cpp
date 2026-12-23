@@ -146,7 +146,7 @@ void fn_800468e0(Fighter *, int, Fighter *, int);
 void fn_800404ac(Fighter *);
 void fn_80053c74(Fighter *);
 void fn_80206810(int);
-void fn_80223a84(float, int, Vec4 *, int);
+void fn_80223a84(int, Vec4 *, float, int);
 void fn_800714f0(int, Vec4 *, int, Vec4 *, int, int, int, float);
 void fn_801eda30(int, int);
 void fn_801480b8(CameraControl *, Vec4 *, Vec4 *);
@@ -326,7 +326,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         v.y = menu->place.y;
         v.z = menu->place.z;
         v.w = menu->place.w;
-        fn_80223a84(1.0f, sda13_m69c0 + 0x188, &v, 1);
+        fn_80223a84(sda13_m69c0 + 0x188, &v, 1.0f, 1);
         s.x = 2.0f;
         s.y = s.x;
         s.z = s.x;

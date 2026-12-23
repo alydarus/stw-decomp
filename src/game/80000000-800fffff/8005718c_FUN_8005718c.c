@@ -5,7 +5,7 @@ extern char fn_8005712c[];
 extern char D_80059064[];
 extern char fn_80059028[];
 M2C_UNK fn_80057284(s32);
-M2C_UNK __construct_array(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void __construct_array(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_8005718c(s32 arg0) {
     __construct_array(arg0 + 4, ((s32)fn_800570f0), ((s32)fn_8005712c), 0x18, 0xF);

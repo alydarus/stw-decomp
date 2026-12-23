@@ -3,7 +3,7 @@
 extern char D_80064100[];
 extern char __dt__14Entry_800640a4Fv[];
 extern char D_801BCF08[];
-M2C_UNK __construct_array(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void __construct_array(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_802143e8(s32 arg0) {
     __construct_array(arg0 + 4, ((s32)D_80064100), ((s32)__dt__14Entry_800640a4Fv), 0x54, 3);

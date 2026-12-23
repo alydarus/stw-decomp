@@ -14,7 +14,7 @@ typedef struct Obj8008f240 {
     u8 xdc;
 } Obj8008f240;
 extern char D_8003F838[];
-int __construct_array(void *, void *, int, int, int);
+void __construct_array(void *, void *, int, int, int);
 Obj8008f240 *fn_8008f240(Obj8008f240 *obj) {
     __construct_array(obj->x20, D_8003F838, 0, 12, 6);
     obj->m[3][0] = 0.0f;

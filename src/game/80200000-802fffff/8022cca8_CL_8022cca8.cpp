@@ -20,7 +20,7 @@ extern "C" void fn_8015a14c(int, float *, int);
 extern "C" void init_if_ready_b(int *, int, int);
 extern "C" void fn_80180b20(int *, float *);
 extern "C" void fn_80213304(char *, int);
-extern "C" int fn_80213198(char *, float *, float, int, float, int);
+extern "C" int fn_80213198(char *, float *, int, int, float, float);
 void fn_8022cca8(S *s) {
     if (FUN_800669d8(s)) {
         if (!s->b1c || s->b7c) {
@@ -38,7 +38,7 @@ void fn_8022cca8(S *s) {
                     fn_80213304(g_69c0->sub, s->m78);
                     s->m78 = -1;
                 }
-                s->m74 = fn_80213198(g_69c0->sub, &s->pos44, -1.0f, 5, 0.0f, 0);
+                s->m74 = fn_80213198(g_69c0->sub, &s->pos44, 5, 0, -1.0f, 0.0f);
                 if (s->b84) {
                     Ent *e = &tbl.e[s->m80];
                     e->b54 = 0;

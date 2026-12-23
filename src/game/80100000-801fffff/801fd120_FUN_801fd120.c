@@ -3,7 +3,7 @@
 extern char D_801FD1A8[];
 extern char D_801FD1A4[];
 extern char D_801FD1A0[];
-M2C_UNK __construct_array(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void __construct_array(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_801fd120(s32 arg0) {
     __construct_array(arg0 + 0x50, ((s32)D_801FD1A8), 0, 0x28, 8);

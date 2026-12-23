@@ -1,6 +1,6 @@
 /* FUN_802669a0 @ 802669a0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-u32 DTKGetState();
+u32 DTKGetState(void);
 
 s32 fn_802669a0(void *unused) {
     s32 var_r31;
