@@ -31,7 +31,10 @@ Exit code 1 when anything is wrong or duplicate. --selftest checks the duplicate
   resolved only through functions.csv or the address in its name). verify.py and the checks above accept these, but a
   real link (the PC port) fails on them. Typical case: a C file calls fn_8014904c while the callee's source is C++ and
   defines it as __ct__4NameFv. Each line says what the target's own source defines instead (C++ name, other C name,
-  a file-local static, or nothing because the address is inside another function). With --undef the exit code is 1
+  a file-local static, or nothing because the address is inside another function). "static" lines come from SDK
+  files (OSContext, DVD, Pad, CARD, GXFifo, THPDec, MSL ...) that are recorded as several rows, each with its own copy
+  of the file: the original function is static, so the reference is right and resolves once the file is linked as one
+  unit. Do not make such a function global for this check. With --undef the exit code is 1
   also when such references exist."""
 import argparse, collections, csv, os, re, shlex, struct, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
