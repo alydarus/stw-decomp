@@ -23,7 +23,7 @@ struct Stats { char p0[0x5b]; u8 reach; char p5c[0x79 - 0x5c]; B8 f79; };
 struct Grab { char p0[0x12c]; int held; };
 struct Owner : OV {
     char p4[0xc4 - 4];
-    int xc4;
+    int char_type;
     char pc8[0x188 - 0xc8];
     char *anims;
     char p18c[0x198 - 0x18c];
@@ -35,10 +35,10 @@ struct Owner : OV {
     char p236[0x310 - 0x236];
     Stats *stats;
     char p314[0x348 - 0x314];
-    int x348;
+    int attack_state;
     char p34c[0x548 - 0x34c];
     Grab *grab;
-    int Type() const { return xc4; }
+    int Type() const { return char_type; }
 };
 struct Target { char p0[6]; u16 id; char p8[0x234 - 8]; B8 f234; char p235[0x340 - 0x235]; s8 x340; s8 x341; };
 struct Anim { char p0[0x30]; u8 hi : 1, kind : 7; char p31; u8 start; u8 end; char p34[4]; f32 hitEnd; };
@@ -107,8 +107,8 @@ extern "C" void fn_80024c2c(Attack *a)
         }
         if (w->kind == 1 && a->owner->t1 >= (f32)w->start * 0.05f) {
             a->fl.h6 = 3;
-            if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->x348 = 0;
-            else a->owner->x348 = 3;
+            if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->attack_state = 0;
+            else a->owner->attack_state = 3;
             fn_80025044(a);
             fn_800251a0(a);
         }
@@ -119,8 +119,8 @@ extern "C" void fn_80024c2c(Attack *a)
             a->f70.b0 |= fn_80026250(a, a->x78);
             if (a->owner->t1 >= w->hitEnd) {
                 a->fl.h6 = 4;
-                if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->x348 = 0;
-                else a->owner->x348 = 3;
+                if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->attack_state = 0;
+                else a->owner->attack_state = 3;
                 if (a->f70.b0) fn_80025334(a);
             }
         }
@@ -131,7 +131,7 @@ extern "C" void fn_80024c2c(Attack *a)
                 a->fl.h6 = 5;
                 a->owner->f235.b4 = 0;
                 fn_800a03f4(&a->owner->stats);
-                a->owner->x348 = 0;
+                a->owner->attack_state = 0;
             }
             a->f70.b0 |= fn_80026250(a, a->x78);
         }

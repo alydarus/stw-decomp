@@ -13,8 +13,8 @@ extern Pad D_80385940[4];
 typedef struct Q { int *x0; int x4; } Q;
 typedef struct C0 { char p[0x1d]; u8 x1d; } C0;
 typedef struct A {
-    char p0[0x14]; char x14[0xbc - 0x14]; void *xbc; C0 *xc0; char pc4[0x24c - 0xc4]; BF x24c;
-    char p24d[0x254 - 0x24d]; int x254; char p258[0x5f4 - 0x258]; int x5f4;
+    char p0[0x14]; char pos[0xbc - 0x14]; void *progress; C0 *power; char pc4[0x24c - 0xc4]; BF activity_flags;
+    char p24d[0x254 - 0x24d]; int activity_id; char p258[0x5f4 - 0x258]; int weapon_kind;
 } A;
 typedef struct O {
     char p0[0x20]; A *x20; char p24[0x58 - 0x24]; Q **x58; char p5c[0x77 - 0x5c]; u8 x77; Snd s78, s88, s98;
@@ -59,17 +59,17 @@ void fn_8002b39c(O *o) {
     u8 st;
     u8 k;
     o->x77 = 0;
-    st = fn_801edb18(o->x20->xc0);
+    st = fn_801edb18(o->x20->power);
     k = 0;
-    if (o->x20->x254 == 0x20 || o->x20->x254 == 0x2b) k = 1;
-    if ((o->x20->x24c.b1 || k) && fn_80079474(*(*o->x58)->x0) && fn_80056a70(o->x20->xbc, o->x20->x5f4)) {
+    if (o->x20->activity_id == 0x20 || o->x20->activity_id == 0x2b) k = 1;
+    if ((o->x20->activity_flags.b1 || k) && fn_80079474(*(*o->x58)->x0) && fn_80056a70(o->x20->progress, o->x20->weapon_kind)) {
         if (st) {
-            fn_801edb4c(o->x20->xc0);
+            fn_801edb4c(o->x20->power);
             o->x77 = 1;
             st = playing(&o->s78);
             if (!st && o->xb8.b0) {
-                fn_8015a14c(0x39, o->x20->x14, 0);
-                fn_80180b20(&o->s78, o->x20->x14);
+                fn_8015a14c(0x39, o->x20->pos, 0);
+                fn_80180b20(&o->s78, o->x20->pos);
             }
             o->xb8.b0 = 0;
         } else {
@@ -82,14 +82,14 @@ void fn_8002b39c(O *o) {
             }
         }
     } else {
-        o->x20->xc0->x1d = 0;
+        o->x20->power->x1d = 0;
         o->xb8.b0 = 1;
         st = playing(&o->s78);
         if (st) fn_8018109c(&o->s78);
     }
     st = playing(&o->s78);
-    if (st) fn_8018072c(&o->s78, o->x20->x14);
-    if (o->s88.x4) fn_8018072c(&o->s88, o->x20->x14);
+    if (st) fn_8018072c(&o->s78, o->x20->pos);
+    if (o->s88.x4) fn_8018072c(&o->s88, o->x20->pos);
     {
         if (released(*o->x58)) o->xb8.b2 = 1;
     }

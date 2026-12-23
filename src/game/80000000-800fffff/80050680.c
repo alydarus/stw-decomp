@@ -17,9 +17,9 @@ typedef struct { f32 m[16]; } Mtx;
 typedef struct { char p[4]; int x4; char p8[0x61c - 8]; int x61c; char p620[4]; u8 x624[6]; u8 x62a; } T;
 typedef struct { char p[0x3c]; C3 x3c; char p3f[0x7a - 0x3f]; Bt x7a; } S;
 typedef struct {
-    char p[0x14]; float x14, x18, x1c; char p20[0xb4 - 0x20]; int xb4; char pb8[0xc4 - 0xb8]; int xc4;
-    char pc8[0x188 - 0xc8]; T *x188; Mtx *x18c; char p190[0x1ac - 0x190]; int x1ac; char p1b0[0x233 - 0x1b0]; Bt x233;
-    char p234[0x310 - 0x234]; S *x310; char p314[0x544 - 0x314]; int x544; char p548[0x5f4 - 0x548]; int x5f4;
+    char p[0x14]; float pos_x, pos_y, pos_z; char p20[0xb4 - 0x20]; int xb4; char pb8[0xc4 - 0xb8]; int char_type;
+    char pc8[0x188 - 0xc8]; T *skeleton; Mtx *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x233 - 0x1b0]; Bt flags233;
+    char p234[0x310 - 0x234]; S *stats; char p314[0x544 - 0x314]; int order_next; char p548[0x5f4 - 0x548]; int weapon_kind;
     char p5f8[0xe50 - 0x5f8]; char xe50[4];
 } O;
 double __frsqrte(double);
@@ -118,9 +118,9 @@ static inline float len2(V4 *v) { return sq(v->z) + (sq(v->x) + sq(v->y)); }
 static inline V4 *norm(V4 *d) { scl(d, 1.0f / My_sqrtf(len2(d))); return d; }
 static inline V4 *subv(V4 *d, O *p, O *q) {
     float dz, dy, dx;
-    dz = p->x1c - q->x1c;
-    dy = p->x18 - q->x18;
-    dx = p->x14 - q->x14;
+    dz = p->pos_z - q->pos_z;
+    dy = p->pos_y - q->pos_y;
+    dx = p->pos_x - q->pos_x;
     d->x = dx;
     d->y = dy;
     d->z = dz;
@@ -148,30 +148,30 @@ static inline void roty(V4 *v, f32 a) {
 }
 static inline u8 idx(O *o) {
     u8 i;
-    if (o->x188 == 0) return 0;
-    i = o->x188->x62a;
-    if (i >= o->x188->x4) i = o->x188->x624[0];
+    if (o->skeleton == 0) return 0;
+    i = o->skeleton->x62a;
+    if (i >= o->skeleton->x4) i = o->skeleton->x624[0];
     return i;
 }
 static inline int idx2(O *o) { return (s8)idx(o); }
 static inline Mtx *bone(O *o) {
     u8 i;
-    if (o->x188 == 0) return &D_80350938;
-    i = o->x188->x62a;
-    if (i >= o->x188->x4) i = o->x188->x624[0];
-    return &o->x18c[i];
+    if (o->skeleton == 0) return &D_80350938;
+    i = o->skeleton->x62a;
+    if (i >= o->skeleton->x4) i = o->skeleton->x624[0];
+    return &o->bone_matrices[i];
 }
-static inline C3 col(O *o) { return o->x310->x3c; }
+static inline C3 col(O *o) { return o->stats->x3c; }
 
 static inline void hitA(O *a, V4 *v, s16 n) {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(sda_m69c0, &a->x14)) fn_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
+    if (fn_801ab124(sda_m69c0, &a->pos_x)) fn_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
 }
 static inline void hitB(O *a, V4 *v, int n) {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(sda_m69c0, &a->x14)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
+    if (fn_801ab124(sda_m69c0, &a->pos_x)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
 }
 void fn_80050680(O *a, O *b, u8 flag)
 {
@@ -184,7 +184,7 @@ void fn_80050680(O *a, O *b, u8 flag)
     int ty;
     int n;
 
-    if (a->xc4 == 0 || b->xc4 == 0) {
+    if (a->char_type == 0 || b->char_type == 0) {
         if (flag) fn_800e2920(a->xe50);
         else fn_800e288c(a->xe50);
     }
@@ -193,14 +193,14 @@ void fn_80050680(O *a, O *b, u8 flag)
     n = 8;
     mulk(&vel, norm(subv((V4 *)d, b, a)), &sda_m7f68); vel.w = w;
     vel.y = fn_80206100(&sda_m6630);
-    ty = b->x1ac;
-    if (b->xc4 == 0) {
+    ty = b->anim_id;
+    if (b->char_type == 0) {
         switch (ty) {
         case 0x31: case 0x34: case 0x35: case 0x3a: case 0x3b:
         default:
             break;
         case 0x32:
-            if (b->x188->x61c == 0x52) {
+            if (b->skeleton->x61c == 0x52) {
                 set4(&vel, 0.0f, 3.0f * fn_80206100(&sda_m6630) + 3.0f, 0.0f, w);
                 n = 0xf;
             } else {
@@ -224,9 +224,9 @@ void fn_80050680(O *a, O *b, u8 flag)
             break;
         }
         case 0x40: {
-            if (flag && (b->x5f4 == 2 || a->xc4 == 0x14 || a->xc4 == 0x15)) {
+            if (flag && (b->weapon_kind == 2 || a->char_type == 0x14 || a->char_type == 0x15)) {
                 fn_80053c74(a);
-                fn_80206810(a->x544);
+                fn_80206810(a->order_next);
                 return;
             }
             kind = 6;
@@ -236,14 +236,14 @@ void fn_80050680(O *a, O *b, u8 flag)
             break;
         }
         case 0x66:
-            if (flag && a->x310->x7a.b1) {
+            if (flag && a->stats->x7a.b1) {
                 fn_80053cf0(a);
-                fn_80206810(a->x544);
+                fn_80206810(a->order_next);
                 return;
             }
         case 0x45: case 0x48: case 0x49: case 0x4a:
-            if (flag && a->x310->x7a.b0) {
-                a->x233.b3 = 1;
+            if (flag && a->stats->x7a.b0) {
+                a->flags233.b3 = 1;
                 kind = 0xc;
                 dustPos(&v2, w);
                 dustVel(&vel, w);
@@ -258,8 +258,8 @@ void fn_80050680(O *a, O *b, u8 flag)
             }
             break;
         }
-    } else if (flag && b->x310->x7a.b3) {
-        a->x233.b3 = 1;
+    } else if (flag && b->stats->x7a.b3) {
+        a->flags233.b3 = 1;
         kind = 0xc;
         dustPos(&v2, w);
         dustVel(&vel, w);

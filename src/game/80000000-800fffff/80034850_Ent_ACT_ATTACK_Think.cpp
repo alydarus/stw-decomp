@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 #define D10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct T { char p[0x233]; F8 f233; char p234[0x31a - 0x234]; short x31a; };
+struct T { char p[0x233]; F8 f233; char p234[0x31a - 0x234]; short health_hp; };
 struct G {
     D10(a) D10(b) D10(c) D10(d)
     virtual void e0(); virtual void e1();
@@ -16,7 +16,7 @@ struct G {
 };
 struct BB { char p[0x2c]; T *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; unsigned int x98; };
 struct A { u8 x0; char p1[3]; A *x4; char p8[0x104 - 8]; BB *x104; };
-struct C { char p[0x239]; F8 f239; char p23a[0x24c - 0x23a]; F8 f24c; char p24d[0x53c - 0x24d]; void *x53c; char p540[0x548 - 0x540]; A *x548; char p54c[0x554 - 0x54c]; int x554; };
+struct C { char p[0x239]; F8 f239; char p23a[0x24c - 0x23a]; F8 f24c; char p24d[0x53c - 0x24d]; void *order_cur; char p540[0x548 - 0x540]; A *combat_mgr; char p54c[0x554 - 0x54c]; int order_default; };
 struct H { unsigned int x0; };
 struct O { char p[0x1c]; F8 f1c; char p1d[3]; C *x20; char p24[0x50 - 0x24]; unsigned int x50; int x54; int x58; char p5c[4]; H *x60; u8 x64; };
 extern A *sda_m6c50;
@@ -31,7 +31,7 @@ void fn_800440ec(C *, int, int);
 }
 static inline u8 isDead(T *t) {
     u8 r = 0;
-    if (!t->f233.a1 && t->x31a == 0) r = 1;
+    if (!t->f233.a1 && t->health_hp == 0) r = 1;
     return r;
 }
 static inline void link(A *a) {
@@ -40,7 +40,7 @@ static inline void link(A *a) {
     a->x0 = 1;
 }
 extern "C" void Ent_ACT_ATTACK_Think(O *o) {
-    A *a = o->x20->x548;
+    A *a = o->x20->combat_mgr;
     if (!a) return;
     if (!a->x0) {
         a->x4 = sda_m6c50;
@@ -79,6 +79,6 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
         c = o->x20;
         if (o->x50) c->f239.a3 = 1;
         fn_800666ac(o);
-        if (!o->f1c.a1 && c->x53c == o) fn_800440ec(c, c->x554, 1);
+        if (!o->f1c.a1 && c->order_cur == o) fn_800440ec(c, c->order_default, 1);
     }
 }

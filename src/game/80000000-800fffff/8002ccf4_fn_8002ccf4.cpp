@@ -48,7 +48,7 @@ struct V4_8002ccf4 {
         z = t * -s + z * c;
     }
 };
-typedef struct A_8002ccf4 { char p0[0x14]; V4_8002ccf4 pos; char p24[0x50 - 0x24]; f32 x50; char p54[0xbc - 0x54]; F8_8002ccf4 *xbc; char pc0[0x24c - 0xc0]; struct { struct { F8_8002ccf4 flags; char rest[0x7f]; } activity; A_8002ccf4 *activity_owner; } x24c; } A_8002ccf4;
+typedef struct A_8002ccf4 { char p0[0x14]; V4_8002ccf4 pos; char p24[0x50 - 0x24]; f32 yaw; char p54[0xbc - 0x54]; F8_8002ccf4 *progress; char pc0[0x24c - 0xc0]; struct { struct { F8_8002ccf4 flags; char rest[0x7f]; } activity; A_8002ccf4 *activity_owner; } activity_flags; } A_8002ccf4;
 typedef struct C2_8002ccf4 { int *x0; int x4; } C2_8002ccf4;
 typedef struct M_8002ccf4 { C2_8002ccf4 *x0; u8 x4; char p5[0x18 - 5]; V4_8002ccf4 x18; } M_8002ccf4;
 typedef struct O_8002ccf4 { char p0[0x20]; A_8002ccf4 *x20; char p24[0x54 - 0x24]; int x54; M_8002ccf4 *x58; char p5c[0x77 - 0x5c]; u8 x77; char p78[0xb8 - 0x78]; F8_8002ccf4 xb8; } O_8002ccf4;
@@ -93,9 +93,9 @@ extern "C" u8 fn_8002ccf4(O_8002ccf4 *o) {
     int id;
     f32 t;
     if ((u8)fn_8007964c(*o->x58->x0->x0) || o->x77 != 0) return 0;
-    if (o->x20->x24c.activity.flags.a1) {
+    if (o->x20->activity_flags.activity.flags.a1) {
         t = fn_8002d144(o);
-        o->x20->xbc->a5 = 0;
+        o->x20->progress->a5 = 0;
         mode = 4;
         noRun = 0;
         if (o->x54 == 0) noRun = 1;
@@ -114,18 +114,18 @@ extern "C" u8 fn_8002ccf4(O_8002ccf4 *o) {
                 p = m->x18;
             } else {
                 p.Set(0.0f, 0.0f, 1.0f);
-                p.rotY(o->x20->x50);
+                p.rotY(o->x20->yaw);
             }
             hit = 0;
             id = fn_8002d69c(o, mode);
             r = fn_800547f4(o->x20, &p, 1, &hit, &out, t);
             if (r) {
-                if (mode == 0) fn_8001f110(&o->x20->x24c, r, id, 0);
-                else fn_8001f914(&o->x20->x24c, r, id);
+                if (mode == 0) fn_8001f110(&o->x20->activity_flags, r, id, 0);
+                else fn_8001f914(&o->x20->activity_flags, r, id);
             } else if (hit) {
-                o->x20->xbc->a5 = 1;
-                if (mode == 0) fn_8001f218(&o->x20->x24c, &out, 0x61, 0);
-                else fn_8001f990(&o->x20->x24c, &out, id);
+                o->x20->progress->a5 = 1;
+                if (mode == 0) fn_8001f218(&o->x20->activity_flags, &out, 0x61, 0);
+                else fn_8001f990(&o->x20->activity_flags, &out, id);
             } else if (noRun) {
                 o->x54 = 4;
                 return 0;
@@ -134,16 +134,16 @@ extern "C" u8 fn_8002ccf4(O_8002ccf4 *o) {
                 if (n->x4) {
                     V4_8002ccf4 q = o->x20->pos + n->x18 * 10.0f;
                     if (mode == 0) {
-                        fn_8001f218(&o->x20->x24c, &q, id, 0);
+                        fn_8001f218(&o->x20->activity_flags, &q, id, 0);
                     } else {
                         o->xb8.a2 = 0;
-                        fn_8001f990(&o->x20->x24c, &q, id);
+                        fn_8001f990(&o->x20->activity_flags, &q, id);
                     }
                 } else if (mode == 0) {
-                    fn_8001f298(&o->x20->x24c, id, 0);
+                    fn_8001f298(&o->x20->activity_flags, id, 0);
                 } else {
                     o->xb8.a2 = 0;
-                    fn_8001fa0c(&o->x20->x24c, id);
+                    fn_8001fa0c(&o->x20->activity_flags, id);
                 }
             }
             o->x54 = 4;

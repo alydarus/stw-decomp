@@ -49,7 +49,7 @@ struct Fighter {
     u8 p0[0x14];
     V4 pos;
     u8 p24[0xbc - 0x24];
-    FighterInput *xbc;
+    FighterInput *progress;
     u8 pc0[0x234 - 0xc0];
     Flags8 f234;
     u8 p235[0x239 - 0x235];
@@ -57,7 +57,7 @@ struct Fighter {
     u8 p23a[0x53c - 0x23a];
     GrabState *current_order;
     u8 p540[0x554 - 0x540];
-    void *x554;
+    void *order_default;
 };
 struct Class_v8032e4c4 : Class_v80316cf0 {
     u8 p14[0x44 - 0x14];
@@ -194,7 +194,7 @@ struct GrabState {
         Fighter *actor = fighter;
         if (x50) actor->f239.f10 = 1;
         fn_800666ac(this);
-        if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->x554, 1);
+        if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->order_default, 1);
     }
 };
 
@@ -202,7 +202,7 @@ void fn_80037584(GrabState *g)
 {
     if (g->fighter->f234.f02) return;
     fn_80037ec8(g);
-    PadInput **pad = g->fighter->xbc->x2ec;
+    PadInput **pad = g->fighter->progress->x2ec;
     if (pad_08_new(*pad) && fn_801919c4(g->victim)) fn_8019194c(g->victim);
     fn_80191a78(g->victim, pad_01_held(*pad));
     if (g->victim->x44 == 2) {

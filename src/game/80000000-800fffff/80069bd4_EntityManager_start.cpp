@@ -28,7 +28,7 @@ template <class T, int N> struct Arr {
 struct Flags233 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Player {
     char p0[0x233];
-    Flags233 x233;
+    Flags233 flags233;
 };
 struct S_804575a0;
 struct S_803d837c;
@@ -83,7 +83,7 @@ struct EntityManager {
     }
     void send(u32 id, Class_v80316cf0 *arg) {
         if (id == 0) return;
-        if (D_80478578->x233.b1 || fn_800dc374(&D_8038d3c8)) return;
+        if (D_80478578->flags233.b1 || fn_800dc374(&D_8038d3c8)) return;
         if (!started) return;
         if (!enabled) return;
         if (deferring) {

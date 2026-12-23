@@ -17,7 +17,7 @@ typedef struct {
     char p[0x14]; V3 pos; char p20[0x188 - 0x20];
     void *model; /* the animation table and the skeleton start at the same address */
     Mtx *bone;
-    char p190[0x1ac - 0x190]; int animation; char p1b0[0x224 - 0x1b0]; float ground; char p228[0x233 - 0x228]; F8 x233;
+    char p190[0x1ac - 0x190]; int animation; char p1b0[0x224 - 0x1b0]; float ground; char p228[0x233 - 0x228]; F8 flags233;
     char p234[0x254 - 0x234]; int kind; char p258[0x2e4 - 0x258]; V3 goal;
 } Unit;
 typedef struct { char p[4]; Unit *unit; char p8[0x18 - 8]; Unit *target; char p1c[0x3a - 0x1c]; F8 x3a; } Walk;
@@ -49,7 +49,7 @@ void fn_8002312c(Walk *o) {
     V4 np;
     float w; /* never set: the original stores f31 into the w of d (80023250, 80023288, 80023300) before anything loads it */
     float ang;
-    if (e->x233.a7 || t->kind != 1) return;
+    if (e->flags233.a7 || t->kind != 1) return;
     if (o->x3a.a2) fn_8002385c(o, t);
     if (o->target && o->x3a.a4) {
         Unit *g = o->target;

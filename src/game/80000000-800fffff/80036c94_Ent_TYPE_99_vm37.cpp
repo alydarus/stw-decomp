@@ -6,8 +6,8 @@
 typedef unsigned char u8;
 struct Character {
     char p0[0x2d8 - 0x0];
-    int x2d8;
-    int x2dc;
+    int walk_activity;
+    int walk_state;
 };
 /* vtable 8031269c */
 struct Order_8031269c {
@@ -18,8 +18,8 @@ struct Order_8031269c {
     u8 x5c;
 };
 static inline void SetIdle(Character *c) {
-    c->x2d8 = 211;
-    c->x2dc = 0;
+    c->walk_activity = 211;
+    c->walk_state = 0;
 }
 extern "C" void fn_8022f274(void *, int);
 extern "C" void fn_80036c94(Order_8031269c *o) {

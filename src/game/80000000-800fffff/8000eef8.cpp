@@ -13,20 +13,20 @@ struct A {
     char p0[0x14];
     V4 pos;
     char p24[0x50 - 0x24];
-    f32 x50;
+    f32 yaw;
     char p54[0xc4 - 0x54];
-    int xc4;
+    int char_type;
     char pc8[0x1c4 - 0xc8];
-    u8 x1c4;
+    u8 yawChanged;
     char p1c5[0x236 - 0x1c5];
-    Bt x236;
+    Bt flags236;
     char p237[0x310 - 0x237];
-    Q *x310;
+    Q *stats;
     char p314[0x5c0 - 0x314];
-    P *x5c0;
+    P *aim_target;
     void setyaw(f32 y) {
-        if (x50 != y) x1c4 = 1;
-        x50 = y;
+        if (yaw != y) yawChanged = 1;
+        yaw = y;
     }
 };
 struct S { Bt x0; char p1[3]; A *x4; char p8[8]; int x10; };
@@ -44,17 +44,17 @@ static inline f32 adiff(f32 a, f32 b) { return wrap(a - b); }
 extern "C" void fn_8000eef8(S *s) {
     u8 turned = 0;
     A *a = s->x4;
-    if (!a->x236.f && !a->x236.d) {
-        a->x236.f = 1;
+    if (!a->flags236.f && !a->flags236.d) {
+        a->flags236.f = 1;
     }
     V4 d;
     u8 have = 0;
-    if (s->x10 == 2 && s->x4->xc4 == 0) {
+    if (s->x10 == 2 && s->x4->char_type == 0) {
         fn_8000f1ec(s, &d, &have);
     } else {
         P *t;
         A *b = s->x4;
-        t = b->x5c0;
+        t = b->aim_target;
         if (t) {
             d = t->pos - b->pos; /* ORIGINAL READS UNSET VALUE: the w of the difference (0x8000efc0 stfs f5) */
             have = 1;
@@ -62,10 +62,10 @@ extern "C" void fn_8000eef8(S *s) {
     }
     if (have) {
         f32 ang = fn_802d1ea0(d.x, d.z);
-        f32 yaw = s->x4->x50;
+        f32 yaw = s->x4->yaw;
         f32 cur = yaw;
         f32 v = adiff(ang, yaw);
-        f32 lim = s->x4->x310->x10 * D_80360434[1];
+        f32 lim = s->x4->stats->x10 * D_80360434[1];
         if (fn_80012ad0(&v) > lim) {
             s->x0.c = 0;
             if (v > lim) {
@@ -83,9 +83,9 @@ extern "C" void fn_8000eef8(S *s) {
         s->x0.c = 1;
         turned = 1;
     }
-    if (s->x10 == 2 && s->x4->xc4 == 0) {
+    if (s->x10 == 2 && s->x4->char_type == 0) {
         if (turned) {
-            fn_80147f40(&D_803a871c, s->x4->x50);
+            fn_80147f40(&D_803a871c, s->x4->yaw);
         }
         D_803a871c.xa9 = 1;
     }

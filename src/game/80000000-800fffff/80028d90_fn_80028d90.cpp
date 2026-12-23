@@ -37,10 +37,10 @@ struct P {
     char p24[0x5c - 0x24];
     f32 x5c;
     char p60[0x24c - 0x60];
-    Activity x24c;
-    P *x2cc;
+    Activity activity;
+    P *activity_owner;
     char p2d0[0x34c - 0x2d0];
-    int x34c;
+    int health_mode;
 };
 #include "include/entity_iface_803145bc.h"
 struct A {
@@ -66,13 +66,13 @@ static inline u8 valid(A *a) {
 }
 extern "C" void fn_80028d90(A *a, B *b) {
     if (!valid(a)) return;
-    a->p->x34c = a->x5c;
-    if (a->p->x24c.x8 != 0xb8) return;
+    a->p->health_mode = a->x5c;
+    if (a->p->activity.x8 != 0xb8) return;
     {
         P *q = a->p;
-        q->x24c.f0.b6 = 1;
-        q->x24c.f0.b3 = 1;
-        q->x24c.f1.b4 = 1;
+        q->activity.f0.b6 = 1;
+        q->activity.f0.b3 = 1;
+        q->activity.f1.b4 = 1;
     }
     V4 v(a->x50, a->p->x5c, a->x54);
     if (a->obj != 0 && a->obj->vf0dc()) {
@@ -95,5 +95,5 @@ extern "C" void fn_80028d90(A *a, B *b) {
             if (k < 0.75f * b->x8) b->x4 = k;
         }
     }
-    fn_80020ed4(&a->p->x24c, &v, b, 0);
+    fn_80020ed4(&a->p->activity, &v, b, 0);
 }

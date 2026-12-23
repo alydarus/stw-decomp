@@ -69,29 +69,29 @@ typedef struct Ch {
     V4 pos;
     V4 vel;
     char p34[0x44 - 0x34];
-    u8 x44;
+    u8 phys_enabled;
     char p45[0x50 - 0x45];
     f32 ang;
     char p54[0xe0 - 0x54];
-    char xe0[0x188 - 0xe0];
-    AnimTab *x188;
+    char anim[0x188 - 0xe0];
+    AnimTab *skeleton;
     char p18c[0x194 - 0x18c];
-    int x194;
-    f32 x198;
-    f32 x19c;
-    f32 x1a0;
-    f32 x1a4;
-    int x1a8;
-    int x1ac;
-    F8 x1b0;
+    int anim_frame;
+    f32 anim_time;
+    f32 anim_rate;
+    f32 anim_time_prev;
+    f32 anim_frame_err;
+    int anim_frame_end;
+    int anim_id;
+    F8 anim_flags;
     char p1b1[0x233 - 0x1b1];
-    F8 x233;
+    F8 flags233;
     char p234[0x239 - 0x234];
-    F8 x239;
+    F8 flags239;
     char p23a[0x30c - 0x23a];
-    F8 x30c;
+    F8 state30c;
     char p30d[3];
-    char x310[4];
+    char health[4];
 } Ch;
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
@@ -125,25 +125,25 @@ static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
     *oz = x * -c + z * s;
 }
 static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
-static inline Anim *anim(Ch *c) { return c->x188->a[c->x1ac]; }
+static inline Anim *anim(Ch *c) { return c->skeleton->a[c->anim_id]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
 static inline void setanim(Ch *c, int id, int loop) {
-    if (c->x1b0.b7) fn_8007b3ec(c->xe0);
-    c->x1ac = id;
-    c->x198 = 0.0f;
-    c->x19c = 1.0f;
-    c->x194 = c->x198 / 0.05f;
-    c->x1b0.b7 = loop;
+    if (c->anim_flags.b7) fn_8007b3ec(c->anim);
+    c->anim_id = id;
+    c->anim_time = 0.0f;
+    c->anim_rate = 1.0f;
+    c->anim_frame = c->anim_time / 0.05f;
+    c->anim_flags.b7 = loop;
     if (loop) {
-        c->x1a0 = c->x198;
-        c->x1a8 = c->x194 + 2;
-        c->x1a4 = f2t(c->x1a8) - c->x1a0;
+        c->anim_time_prev = c->anim_time;
+        c->anim_frame_end = c->anim_frame + 2;
+        c->anim_frame_err = f2t(c->anim_frame_end) - c->anim_time_prev;
     }
-    FUN_800abb38(c->xe0, c->xe0);
+    FUN_800abb38(c->anim, c->anim);
 }
 Leap::Leap(Ch *c, Ch *t, u8 dir_, f32 ang) : Activity(c, 30) {
     has = 0;
-    c->x30c.b5 = 1;
+    c->state30c.b5 = 1;
     f2 = 0;
     f1 = 0;
     if (t) {
@@ -154,13 +154,13 @@ Leap::Leap(Ch *c, Ch *t, u8 dir_, f32 ang) : Activity(c, 30) {
         has = 1;
     }
     dir = dir_;
-    fn_800a0798(c->x310, 1, 1);
-    if (c->x239.b1) fn_801be0c4(D_803c8678, c, 0.5f);
+    fn_800a0798(c->health, 1, 1);
+    if (c->flags239.b1) fn_801be0c4(D_803c8678, c, 0.5f);
     fn_8015e46c(c, 0x2c, -1);
     if (dir_) setanim(c, 0x26, 1);
     else setanim(c, 0x27, 1);
-    c->x233.b0 = 1;
-    c->x44 = 0;
+    c->flags233.b0 = 1;
+    c->phys_enabled = 0;
     if (has) {
         /* aim: distance to the target, leap speed over the animation length */
         f32 dx, dy, dz, ww, d2, dur;
@@ -196,6 +196,6 @@ Leap::Leap(Ch *c, Ch *t, u8 dir_, f32 ang) : Activity(c, 30) {
         f32 inv = 1.0f / anim(c)->len;
         c->vel = o * inv;
     }
-    fn_800a040c(c->x310, &dst);
+    fn_800a040c(c->health, &dst);
 }
 void use_d(Ch *c, Ch *t, u8 d, f32 a) { new Leap(c, t, d, a); }

@@ -49,7 +49,7 @@ struct Fighter {
     u8 p2d0[0x53c - 0x2d0];
     Grab *holder;
     u8 p540[0x554 - 0x540];
-    Action *x554;
+    Action *order_default;
     u8 engaged() {
         u8 r = 0;
         if (react.b0.m20 || react.b0.m40) r = 1;
@@ -83,7 +83,7 @@ struct Grab {
         Fighter *fi = f;
         if (x50) fi->f239.m10 = 1;
         fn_800666ac(this);
-        if (!flags.m40 && fi->holder == this) fn_800440ec(fi, fi->x554, 1);
+        if (!flags.m40 && fi->holder == this) fn_800440ec(fi, fi->order_default, 1);
     }
 };
 

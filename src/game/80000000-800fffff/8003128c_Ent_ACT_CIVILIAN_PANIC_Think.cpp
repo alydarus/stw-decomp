@@ -12,8 +12,8 @@ struct V4 { f32 x, y, z, w; };
 struct S8 { int a, b; };
 struct Sub { u8 b0; char p1[7]; int x8; };
 struct Ent { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual bool vc0();
-    char p4[0x10]; V3 pos; char p20[0x30]; f32 heading; char p54[0x235 - 0x54]; u8 x235; char p236[0x24c - 0x236];
-    Sub x24c; char p258[0x2d8 - 0x258]; int x2d8; int x2dc; char p2e0[0x2f4 - 0x2e0]; f32 x2f4; char p2f8[0x570 - 0x2f8];
+    char p4[0x10]; V3 pos; char p20[0x30]; f32 heading; char p54[0x235 - 0x54]; u8 flags235; char p236[0x24c - 0x236];
+    Sub activity; char p258[0x2d8 - 0x258]; int walk_activity; int walk_state; char p2e0[0x2f4 - 0x2e0]; f32 x2f4; char p2f8[0x570 - 0x2f8];
     Ent **list; char p574[0xc]; int count;
 };
 struct Src { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V3 *v98(); };
@@ -69,7 +69,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
     if (o->x7c) fn_8018072c(o->x78, &o->ent->pos);
     f = 0;
     {
-        u8 b = o->ent->x24c.b0;
+        u8 b = o->ent->activity.b0;
         if ((b >> 5) & 1 || (b >> 6) & 1) f = 1;
     }
     if (!f) return;
@@ -77,22 +77,22 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
     switch (o->state) {
     case 0:
         {
-            Sub *s = &o->ent->x24c;
+            Sub *s = &o->ent->activity;
             if (s->x8 != 0xb) fn_8001ec7c(s, -1);
         }
         break;
     case 1:
-        if (fn_800edea0(&o->ent->x2d8, o->x58->v98(), 0x14, 0.3f)) {
+        if (fn_800edea0(&o->ent->walk_activity, o->x58->v98(), 0x14, 0.3f)) {
             fn_80031944(o);
         } else if (o->ent->x2f4 > 16.0f && o->timer <= sda2_m7c70) {
             fn_800324d8(o);
         }
         break;
     case 2:
-        if (fn_800edea0(&o->ent->x2d8, (V3 *)&o->tgt, 0x15, 0.3f)) {
+        if (fn_800edea0(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
             fn_800324d8(o);
         } else {
-            u8 b = o->ent->x235;
+            u8 b = o->ent->flags235;
             if ((b >> 5) & 1) {
                 switch (fn_80206120(&sda13_m6630, 1)) {
                 case 0:
@@ -111,14 +111,14 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
     case 3:
         {
             Ent *e = o->ent;
-            Sub *s = &e->x24c;
+            Sub *s = &e->activity;
             if (s->x8 != 0xb) {
                 fn_8001ec7c(s, -1);
                 break;
             }
             if (o->timer <= sda2_m7c70) {
                 f = 0;
-                if ((e->x235 >> 5) & 1 || (e->x235 >> 4) & 1) f = 1;
+                if ((e->flags235 >> 5) & 1 || (e->flags235 >> 4) & 1) f = 1;
                 if (f) {
                     V4 v;
                     V4 *pv = &v;
@@ -144,7 +144,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         }
         break;
     case 4:
-        if (fn_800edea0(&o->ent->x2d8, (V3 *)&o->tgt, 0x15, 0.3f)) {
+        if (fn_800edea0(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
             V4 v;
             V4 *pv = &v;
             f32 a, h, z0;
@@ -158,22 +158,22 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
             e = o->ent;
             set4(&o->tgt, e->pos.x + pv->x, e->pos.y + pv->y, e->pos.z + pv->z, w);
             e = o->ent;
-            e->x2d8 = 0xd3;
-            e->x2dc = 0;
+            e->walk_activity = 0xd3;
+            e->walk_state = 0;
         } else {
             u8 b;
             f = 0;
-            b = o->ent->x235;
+            b = o->ent->flags235;
             if ((b >> 5) & 1 || (b >> 4) & 1) f = 1;
             if (f) fn_80031f08(o);
             else if (o->timer <= sda2_m7c70) fn_800324d8(o);
         }
         break;
     case 5:
-        if (!fn_800edea0(&o->ent->x2d8, (V3 *)&o->tgt, 0x15, 0.3f)) {
+        if (!fn_800edea0(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
             u8 b;
             f = 0;
-            b = o->ent->x235;
+            b = o->ent->flags235;
             if ((b >> 5) & 1 || (b >> 4) & 1) f = 1;
             if (f) break;
         }

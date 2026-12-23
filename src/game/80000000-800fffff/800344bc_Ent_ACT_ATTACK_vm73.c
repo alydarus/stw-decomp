@@ -15,7 +15,7 @@ typedef struct K { char p0[0x352]; B8 x352; } K;
 typedef struct P { char p0[0x24]; K *x24; char *x28; u32 x2c; char p30[0x74 - 0x30]; B8 x74; char p75[0x80 - 0x75]; int x80; int x84; char p88[0xa4 - 0x88]; int xa4; } P;
 typedef struct L { char p0[0x78]; int x78; } L;
 typedef struct C { char p0[0x104]; P *x104; L *x108; } C;
-typedef struct A { char p0[0xc4]; int xc4; char pc8[0x548 - 0xc8]; C *x548; } A;
+typedef struct A { char p0[0xc4]; int char_type; char pc8[0x548 - 0xc8]; C *combat_mgr; } A;
 typedef struct R { char p0[0x30]; int x30; } R;
 typedef struct O { char p0[0x20]; A *x20; void *x24; char p28[0x54 - 0x28]; int x54; int x58; int x5c; u32 x60; char p64[4]; int x68; int x6c; } O;
 extern G D_80358f58;
@@ -55,14 +55,14 @@ void Ent_ACT_ATTACK_vm73(O *o) {
     int st;
     P *p;
     C *ch;
-    ch = o->x20->x548;
+    ch = o->x20->combat_mgr;
     if (o->x58 == 0) {
         o->x58 = 3;
         o->x54 = D_80358f58.x8->x6;
     }
     if (!ch) return;
     if (o->x58 == 4) o->x60 = fn_8006a218(D_8035b330, o->x54)->x30;
-    if (o->x20->xc4 == 0xe || o->x20->xc4 == 0xf || o->x20->xc4 == 0x4e || o->x20->xc4 == 0x37) {
+    if (o->x20->char_type == 0xe || o->x20->char_type == 0xf || o->x20->char_type == 0x4e || o->x20->char_type == 0x37) {
         if (o->x58 == 1 && !o->x24) {
             o->x58 = 2;
             o->x54 = sda_m7708->x6;

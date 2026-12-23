@@ -25,7 +25,7 @@ struct Character {
     char p0[0xc4 - 0x0];
     int character;
     char pc8[0x233 - 0xc8];
-    Bits x233;
+    Bits flags233;
     char p234[0x24c - 0x234];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
@@ -42,7 +42,7 @@ struct Ent_ACTIVITY_SPAWN_ZOMBIE {
 extern "C" void fn_800227f0(Activity *, int);
 extern "C" void Ent_ACTIVITY_SPAWN_ZOMBIE_vm74(Ent_ACTIVITY_SPAWN_ZOMBIE *o) {
     Character *c = o->owner;
-    if (c->character == 20 && !c->x233.b6 && c->activity.id == 189 && !o->x4) {
+    if (c->character == 20 && !c->flags233.b6 && c->activity.id == 189 && !o->x4) {
         c->activity.Restart();
         fn_800227f0(&o->owner->activity, 1);
         o->x58 = 1;

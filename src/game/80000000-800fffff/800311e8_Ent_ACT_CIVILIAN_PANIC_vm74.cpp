@@ -18,8 +18,8 @@ struct Character {
     char p0[0x450 - 0x0];
     CharacterBody body;
     char p4e4[0x4fa - 0x4e4];
-    u8 x4fa;
-    u8 x4fb;
+    u8 path_last_point;
+    u8 path_active;
 };
 /* vtable 80313a10 */
 struct Ent_ACT_CIVILIAN_PANIC {
@@ -34,8 +34,8 @@ void fn_800e309c(void *, CharacterBody *);
 /* same block in exact 800456fc */
 static inline void RemoveBody(Character *c) {
     fn_800e309c(D_8038f4f4, &c->body);
-    c->x4fb = 0;
-    c->x4fa = 0;
+    c->path_active = 0;
+    c->path_last_point = 0;
     fn_8008ad54(&c->body, 0);
     c->body.x76.b4 = 0;
     c->body.x76.b1 = 0;

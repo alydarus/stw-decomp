@@ -97,15 +97,15 @@ struct Character {
     u16 id;
     char p8[0xc4 - 8];
     int type;
-    int xc8;
+    int spawner;
     char pcc[0x1ac - 0xcc];
     int motion;
     char p1b0[0x233 - 0x1b0];
-    Bits x233;
+    Bits flags233;
     char p234;
-    Bits x235;
+    Bits flags235;
     char p236[0x23a - 0x236];
-    Bits x23a;
+    Bits flags23a;
     char p23b[0x244 - 0x23b];
     int build;
     char p248[0x310 - 0x248];
@@ -115,9 +115,9 @@ struct Character {
     char p31c[0x34c - 0x31c];
     int mode;
     char p350[0x544 - 0x350];
-    void *x544;
+    void *order_next;
     char p548[0x5d0 - 0x548];
-    Bits x5d0;
+    Bits flags5d0;
     char p5d1[0x5e4 - 0x5d1];
     Character *lastAttacker;
     u32 lastAttackerId;
@@ -181,8 +181,8 @@ static inline void CryOut(Character *c) {
 int fn_8004f874(Character *c, Vec3 *speed) {
     int damage;
     fn_8015e46c(c, 0x1c, -1);
-    if (!c->x235.b7) return 0;
-    bool immune = c->x5d0.b3 || c->mode == 2 || c->mode == 3;
+    if (!c->flags235.b7) return 0;
+    bool immune = c->flags5d0.b3 || c->mode == 2 || c->mode == 3;
     if (immune) damage = 0;
     else if ((c->stats->x77 >> 4) & 3) damage = c->health;
     else {
@@ -202,7 +202,7 @@ int fn_8004f874(Character *c, Vec3 *speed) {
             killed = 1;
         }
         fn_800468e0(c, damage, c->Attacker(), 1);
-        if (!c->x23a.b6) {
+        if (!c->flags23a.b6) {
             if (!killed) {
                 fn_8015e46c(c, 0xf, -1);
                 if (c) {
@@ -221,8 +221,8 @@ int fn_8004f874(Character *c, Vec3 *speed) {
             }
         }
         if (killed && c->type == 0x15) {
-            if (c->x233.b5) fn_80053c74(c);
-            fn_80206810(c->x544);
+            if (c->flags233.b5) fn_80053c74(c);
+            fn_80206810(c->order_next);
         }
         if (c->Attacker() == sda_m7708) {
             c->ShowHealth();
@@ -234,7 +234,7 @@ int fn_8004f874(Character *c, Vec3 *speed) {
                 fn_8016226c(D_803c1e58, buffer, c->type, c->id);
                 name = buffer;
             }
-            fn_800ccd04(sda_m7504->target, c->xc8, name, fn_80049518(c), c->stats->maxHealth, before, after);
+            fn_800ccd04(sda_m7504->target, c->spawner, name, fn_80049518(c), c->stats->maxHealth, before, after);
         }
         fn_800517f8(c, speed);
     }

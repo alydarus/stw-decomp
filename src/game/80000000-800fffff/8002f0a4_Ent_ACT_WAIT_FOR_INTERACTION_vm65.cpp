@@ -12,11 +12,11 @@ struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1;
 struct Ent_ACT_WAIT_FOR_INTERACTION;
 struct Character {
     char p0[0x239 - 0x0];
-    Bits x239;
+    Bits flags239;
     char p23a[0x53c - 0x23a];
     Ent_ACT_WAIT_FOR_INTERACTION *order;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 /* vtable 80314324 */
 struct Ent_ACT_WAIT_FOR_INTERACTION {
@@ -35,7 +35,7 @@ void fn_800666ac(Ent_ACT_WAIT_FOR_INTERACTION *);
 extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm65(Ent_ACT_WAIT_FOR_INTERACTION *o) {
     o->x1c.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->x239.b4 = 1;
+    if (o->x50) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
+    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }

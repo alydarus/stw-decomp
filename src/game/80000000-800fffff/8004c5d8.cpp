@@ -30,12 +30,12 @@ typedef struct Mtx { f32 m[16]; } Mtx;
 typedef struct Cnt { char p0[0x1a]; s16 x1a; char p1c[4]; int x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual int vf8();
-    char p4[2]; u16 x6; char p8[0xbc - 8]; char *xbc; Cnt *xc0; int xc4; int xc8; char pcc[0x188 - 0xcc];
-    Tbl *x188; Mtx *x18c; char p190[0x198 - 0x190]; f32 x198; char p19c[0x1ac - 0x19c]; int x1ac; char p1b0[0x233 - 0x1b0];
+    char p4[2]; u16 x6; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; int spawner; char pcc[0x188 - 0xcc];
+    Tbl *skeleton; Mtx *bone_matrices; char p190[0x198 - 0x190]; f32 anim_time; char p19c[0x1ac - 0x19c]; int anim_id; char p1b0[0x233 - 0x1b0];
     Bits b233; Bits b234; Bits b235; char p236[0x23a - 0x236]; Bits b23a; char p23b[0x24c - 0x23b]; Bits b24c[2];
-    char p24e[0x254 - 0x24e]; int x254; char p258[0x310 - 0x258]; Cfg *x310; char p314[0x31a - 0x314]; s16 x31a;
-    char p31c[0x34c - 0x31c]; int x34c; char p350[0x53c - 0x350]; Hd *x53c; char p540[0x5d0 - 0x540]; Bits b5d0;
-    char p5d1[0x5fc - 0x5d1]; u8 x5fc;
+    char p24e[0x254 - 0x24e]; int activity_id; char p258[0x310 - 0x258]; Cfg *stats; char p314[0x31a - 0x314]; s16 health_hp;
+    char p31c[0x34c - 0x31c]; int health_mode; char p350[0x53c - 0x350]; Hd *order_cur; char p540[0x5d0 - 0x540]; Bits b5d0;
+    char p5d1[0x5fc - 0x5d1]; u8 missile_hits;
 };
 typedef struct Gst { char p0[0x74a]; u16 x74a; u16 x74c; char p74e[4]; Bits b752; } Gst;
 extern "C" {
@@ -98,26 +98,26 @@ static inline f32 Stat(Sk *s, StatId i) {
     return s->x60[i][j];
 }
 static inline u32 Calc(Obj *a, u32 base, u8 b6, u8 b7) {
-    f32 m = Stat((Sk *)a->xbc, ST4);
+    f32 m = Stat((Sk *)a->progress, ST4);
     s16 s = 0;
     if (b7) base = s;
     else if (b6) s = 200;
     return (int)(m * (f32)(int)(base + s));
 }
 static inline Mtx *Bone(Obj *o, s8 id) {
-    Tbl *t = o->x188;
+    Tbl *t = o->skeleton;
     u8 k;
     if (t == 0) return &D_80350938;
     k = id;
     if (id < 0x23) k = t->x624[id];
     if (k >= t->x4) k = t->x624[0];
-    return &o->x18c[k];
+    return &o->bone_matrices[k];
 }
 // DOL re-reads o->b5d0 for the bit-0 test (lbz r3,0x5d0(r31) at 0x8004cecc): bit read through a Bits reference.
 static inline u8 Bit0(const Bits &b) { return b.b0; }
 static inline u8 Busy(Obj *o) {
     u8 q = 0;
-    if (o->b5d0.b4 || o->x34c == 2 || o->x34c == 4 || o->b233.b7) q = 1;
+    if (o->b5d0.b4 || o->health_mode == 2 || o->health_mode == 4 || o->b233.b7) q = 1;
     return q;
 }
 static inline u16 Remap(Obj *o, u16 s) {
@@ -125,7 +125,7 @@ static inline u16 Remap(Obj *o, u16 s) {
     if (s >= 9) {
         r = s;
     } else {
-        u16 v = o->x310->x40[s & 0xf];
+        u16 v = o->stats->x40[s & 0xf];
         if (v != (s & 0xf)) r = v; else r = s;
     }
     return r;
@@ -148,11 +148,11 @@ static inline Bits *Mark(Obj *o) {
 }
 static inline u8 Down(Obj *o) {
     u8 c = 0;
-    if (o->b5d0.b4 || o->x34c == 2 || o->x34c == 3) c = 1;
+    if (o->b5d0.b4 || o->health_mode == 2 || o->health_mode == 3) c = 1;
     return c;
 }
 static inline u8 Elite(Obj *o) {
-    switch (o->xc4) {
+    switch (o->char_type) {
     case 0x17: case 0x18: case 0x21: case 0x22: case 0x4a: case 0x4b:
         return 1;
     }
@@ -168,10 +168,10 @@ static inline void Push(Obj *o, Obj *by) {
     fn_80040824(o, by, 3);
 }
 static inline void Set(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
-static inline u8 IsPlayer(const Obj *o) { return o->xc4 == 0; }
+static inline u8 IsPlayer(const Obj *o) { return o->char_type == 0; }
 static inline u32 Damage(Obj *a, u8 b6, u8 b7) {
-    u32 base = a->x310->x68;
-    if (a->xc4 == 0) return Calc(a, base, b6, b7);
+    u32 base = a->stats->x68;
+    if (a->char_type == 0) return Calc(a, base, b6, b7);
     return base;
 }
 static inline void Origin(V4 *v, Mtx *m) {
@@ -183,20 +183,20 @@ static inline void Origin(V4 *v, Mtx *m) {
     v->z = z;
 }
 static inline void Penalty(Obj *o, Obj *by, int why) {
-    char *q = by->xbc + 0xd0;
+    char *q = by->progress + 0xd0;
     fn_80058058(q, 0, -o->vf8(), why, 0, 0, -1);
-    fn_800574e4(by->xbc + 0x108, 4);
+    fn_800574e4(by->progress + 0x108, 4);
 }
 static inline void Kill(Obj *o, Obj *by, int hp, u8 hit, int part) {
     if (hp != 0 && by) {
-        if (by->xc4 == 0) {
+        if (by->char_type == 0) {
             fn_801cebe0(o);
             if (hit) {
                 if (part == 6) {
-                    char *q = by->xbc + 0xd0;
+                    char *q = by->progress + 0xd0;
                     fn_80058058(q, 2, o->vf8(), 0x29, 0, 0, -1);
                 }
-                fn_8005815c(by->xbc + 0xd0, o->x310->x76, o->x310->x52);
+                fn_8005815c(by->progress + 0xd0, o->stats->x76, o->stats->x52);
             } else {
                 if (Elite(o)) Penalty(o, by, 0x16); else Penalty(o, by, 0x15);
             }
@@ -207,14 +207,14 @@ static inline void Kill(Obj *o, Obj *by, int hp, u8 hit, int part) {
 }
 static inline int HitPoints(Obj *o, u16 dmg, int part, u8 crit, u8 raw, u32 &ret) {
     int hp = dmg;
-    if (crit && o->x310->b78.b5) hp = 0;
-    if (part == 6 && o->x310->b78.b3) {
-        hp = o->x31a;
+    if (crit && o->stats->b78.b5) hp = 0;
+    if (part == 6 && o->stats->b78.b3) {
+        hp = o->health_hp;
     } else {
         if (crit) hp <<= 1;
         if (part == 6) ret = 1;
         if (!raw) {
-            u8 k = o->x310->x69;
+            u8 k = o->stats->x69;
             if (k != 0) hp = (int)((f32)hp * ((100.0f - (f32)k) / 100.0f));
         }
         if (IsPlayer(o)) hp = Round(sda13_m7704 * (f32)(int)((f32)hp * *(f32 *)(D_803c2e54 + 0x2d28) + 0.5f));
@@ -257,20 +257,20 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
             if (IsPlayer(o)) {
                 D_80448bc0.b752.b2 = 1;
                 D_80448bc0.x74a++;
-                fn_800574e4(o->xbc + 0x108, 5);
+                fn_800574e4(o->progress + 0x108, 5);
             }
             fn_80051ffc(f, o, att, type);
             return b;
         }
     }
     ret = 0;
-    if (o->xc4 == 0x32) ret = 1;
+    if (o->char_type == 0x32) ret = 1;
     if (p9) {
         dmg = 0x32;
     } else if (att) {
         u8 b6 = fl->b6; dmg = Damage(att, b6, fl->b7); if (b6) {
             Mtx *mt;
-            fn_801edaac(att->xc0, 100);
+            fn_801edaac(att->power, 100);
             mt = Bone(o, type);
             Origin(&mv, mt); mv.w = w;
             fn_800e0204(1.0f, D_8038d9e0, &mv);
@@ -278,7 +278,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
         if (fl->b7) {
             Cnt *c;
             if (o->b233.b6 || o->b234.b7) return 3;
-            c = att->xc0;
+            c = att->power;
             if (c->x1a >= 100) {
                 fn_801ee590(c->x80, o, c->x20);
                 fn_801edaac(c, 100);
@@ -292,24 +292,24 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
         dmg = 0x32;
     }
     hp = HitPoints(o, dmg, type, p8, p9, ret);
-    if (o->b234.b6 && !o->x310->b7b.b4) return 1;
-    sv = o->x31a;
+    if (o->b234.b6 && !o->stats->b7b.b4) return 1;
+    sv = o->health_hp;
     r = fn_800468e0(o, hp, att, 0);
     dead = r == 0;
     if (o->b23a.b1) {
-        if (!dead || o->x310->b7a.b1) fn_8004adf0(o, hp, att);
+        if (!dead || o->stats->b7a.b1) fn_8004adf0(o, hp, att);
         return 1;
     }
-    if (o->xc4 == 0x3f || o->xc4 == 0x48) {
+    if (o->char_type == 0x3f || o->char_type == 0x48) {
         int m = 1;
         if (fl->b6) m = 3;
         else if (fl->b7) m = 4;
         else if (p8) m = 2;
-        o->x53c->f138(p5, hp, m, 0);
-        fn_8009f708(&o->x310, att);
+        o->order_cur->f138(p5, hp, m, 0);
+        fn_8009f708(&o->stats, att);
         return 0;
     }
-    if (o->xc4 == 0x15 && o->x1ac == 0xc9 && o->x198 < 0.05f * (f32)o->x188->xc[o->x1ac]->x32) {
+    if (o->char_type == 0x15 && o->anim_id == 0xc9 && o->anim_time < 0.05f * (f32)o->skeleton->xc[o->anim_id]->x32) {
         fn_80022860(Mark(o), att);
         return 1;
     }
@@ -324,7 +324,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
             fn_8015e46c(o, 0x2b, -1);
             if (att) {
                 fn_801cf01c(att);
-                if (att->x1ac == 0x66) fn_8015e46c(o, 0x2f, -1);
+                if (att->anim_id == 0x66) fn_8015e46c(o, 0x2f, -1);
                 else fn_8015e46c(o, 0x11, -1);
             } else {
                 fn_8015e46c(o, 0x11, -1);
@@ -336,17 +336,17 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
         fn_8004a1ac(o, dead);
         s = fn_801f5454(o);
         if (s == 0) {
-            fn_8016226c(D_803c1e58, buf, o->xc4, o->x6);
+            fn_8016226c(D_803c1e58, buf, o->char_type, o->x6);
             s = buf;
         }
-        fn_800ccd04(sda13_m7504 + 0xcd4, o->xc8, s, fn_80049518(o), o->x310->x52, sv, r);
+        fn_800ccd04(sda13_m7504 + 0xcd4, o->spawner, s, fn_80049518(o), o->stats->x52, sv, r);
     }
     fn_800523a8(o, dir, dead, type);
     kd = hard;
     st = 9;
-    if (o->x310->b77.m) {
+    if (o->stats->b77.m) {
         if (!Down(o)) {
-            if ((dead || p8) && o->x254 != 0xbf) {
+            if ((dead || p8) && o->activity_id != 0xbf) {
                 fn_800217fc(Mark(o), att, 0, 0);
             }
             return 0;
@@ -360,13 +360,13 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     if (!o->b5d0.b2 || (!front && !Bit0(o->b5d0))) ok = 1;
     if (dead) {
         Kill(o, att, sv, p7, type);
-        o->x5fc++;
+        o->missile_hits++;
         if (o->b234.b7 || hard) {
             st = 0x17;
             kd = 1;
         } else if (o->b234.b6) {
             st = 0xd;
-        } else if (o->x310->x4 < sda2_m796c && type == 5) {
+        } else if (o->stats->x4 < sda2_m796c && type == 5) {
             st = 0x17;
             kd = Held(o);
         } else {
@@ -380,9 +380,9 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
         } else if (o->b234.b6) {
             st = 0xd;
             kd = 1;
-        } else if (att && att->xc4 == 0x11) {
+        } else if (att && att->char_type == 0x11) {
             st = 0;
-        } else if (o->x310->x63 > 0) {
+        } else if (o->stats->x63 > 0) {
             st = 0;
         } else if (fn_80206120((char *)&sda13_m6630, 2)) {
             st = 2;
@@ -402,7 +402,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     }
     }
     }
-    fn_8009f708(&o->x310, att);
+    fn_8009f708(&o->stats, att);
     if (st != 9) {
         Set(&v, 0.0f, 0.0f, 0.0f);
         if (fl->b6 && dead) {

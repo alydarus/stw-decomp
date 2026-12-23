@@ -21,7 +21,7 @@ struct Activity {
 };
 struct Character {
     char p0[0x234 - 0x0];
-    Bits x234;
+    Bits flags234;
     char p235[0x24c - 0x235];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
@@ -37,7 +37,7 @@ extern "C" void fn_8001e79c(Activity *, int);
 extern "C" void Ent_ACT_ANIMATE_vm74(Ent_ACT_ANIMATE *o) {
     if (o->x62) {
         Character *c = o->owner;
-        if (!c->x234.b7 && !c->x234.b6) {
+        if (!c->flags234.b7 && !c->flags234.b6) {
             c->activity.Restart();
             fn_8001e79c(&o->owner->activity, 0);
         }

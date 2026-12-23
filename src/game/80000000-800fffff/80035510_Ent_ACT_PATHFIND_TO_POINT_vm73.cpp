@@ -17,13 +17,13 @@ struct CharacterBody {
 struct Actor;
 struct Character {
     char p0[0x2d8 - 0x0];
-    int x2d8;
-    int x2dc;
+    int walk_activity;
+    int walk_state;
     char p2e0[0x450 - 0x2e0];
     CharacterBody body;
     char p4e4[0x4fa - 0x4e4];
-    u8 x4fa;
-    u8 x4fb;
+    u8 path_last_point;
+    u8 path_active;
 };
 /* vtable 80312bcc */
 struct Ent_ACT_PATHFIND_TO_POINT {
@@ -41,8 +41,8 @@ void fn_800e309c(void *, CharacterBody *);
 /* same block in exact 800456fc */
 static inline void RemoveBody(Character *c) {
     fn_800e309c(D_8038f4f4, &c->body);
-    c->x4fb = 0;
-    c->x4fa = 0;
+    c->path_active = 0;
+    c->path_last_point = 0;
     fn_8008ad54(&c->body, 0);
     c->body.x76.b4 = 0;
     c->body.x76.b1 = 0;
@@ -53,8 +53,8 @@ static inline void RemoveBody(Character *c) {
     c->body.x90 = 0;
 }
 static inline void SetIdle(Character *c) {
-    c->x2d8 = 211;
-    c->x2dc = 0;
+    c->walk_activity = 211;
+    c->walk_state = 0;
 }
 extern char D_8035b330[];
 extern "C" Actor *fn_8006a218(void *, int);

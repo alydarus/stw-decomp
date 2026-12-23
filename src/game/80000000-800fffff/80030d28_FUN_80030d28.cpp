@@ -7,8 +7,8 @@
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 struct Character {
     char p0[0x2d8];
-    int x2d8;
-    int x2dc;
+    int walk_activity;
+    int walk_state;
 };
 /* vtable 80313b5c */
 struct Order_80313b5c {
@@ -19,8 +19,8 @@ struct Order_80313b5c {
 };
 /* same block in exact 80035510 */
 static inline void SetIdle(Character *c) {
-    c->x2d8 = 211;
-    c->x2dc = 0;
+    c->walk_activity = 211;
+    c->walk_state = 0;
 }
 extern "C" void fn_80030d28(Order_80313b5c *o) {
     o->state = 0;

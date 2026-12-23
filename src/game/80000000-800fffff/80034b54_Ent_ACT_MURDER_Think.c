@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 typedef short s16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { char p[0x233]; struct F8 f233; struct F8 f234; char p235; struct F8 f236; char p237[0x24c - 0x237]; struct F8 f24c; struct F8 f24d; char p24e[0x254 - 0x24e]; int x254; char p258[0x31a - 0x258]; s16 x31a; } E;
+typedef struct { char p[0x233]; struct F8 f233; struct F8 f234; char p235; struct F8 f236; char p237[0x24c - 0x237]; struct F8 f24c; struct F8 f24d; char p24e[0x254 - 0x24e]; int activity_id; char p258[0x31a - 0x258]; s16 health_hp; } E;
 typedef struct { char p[0x20]; E *x20; char p24[0x54 - 0x24]; u8 x54; } O;
 extern void fn_800468e0(E *, int, int, int);
 extern void fn_80021034(struct F8 *, int, int);
@@ -22,11 +22,11 @@ void Ent_ACT_MURDER_Think(O *o) {
     E *e;
     o->x20->f236.a0 = 1;
     if (o->x20->f233.a1) return;
-    fn_800468e0(o->x20, o->x20->x31a, 0, 1);
+    fn_800468e0(o->x20, o->x20->health_hp, 0, 1);
     e = o->x20;
     if (e->f234.a0) return;
     if (o->x54) {
-        if (e->x254 == 0x40) return;
+        if (e->activity_id == 0x40) return;
         setb(e);
         fn_80021034(&o->x20->f24c, 0, 1);
         return;

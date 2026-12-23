@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x180]; u8 x180; } Q;
-typedef struct P { char p0[0x14]; float x14; char p18[4]; float x1c; char p20[4]; V4 x24; char p34[0x50 - 0x34]; float x50; char p54[0xbc - 0x54]; Q *xbc; char pc0[0x1c4 - 0xc0]; u8 x1c4; char p1c5[0x310 - 0x1c5]; char x310[4]; } P;
+typedef struct P { char p0[0x14]; float pos_x; char p18[4]; float pos_z; char p20[4]; V4 vel; char p34[0x50 - 0x34]; float yaw; char p54[0xbc - 0x54]; Q *progress; char pc0[0x1c4 - 0xc0]; u8 yawChanged; char p1c5[0x310 - 0x1c5]; char health[4]; } P;
 typedef struct S { char p0[4]; P *x4; char p8[8]; float x10; char p14[4]; float x18; char p1c[4]; char x20[0x10]; u8 x30, x31, x32, x33; float x34; } S;
 extern double fn_802d1ea0(double, double);
 extern double cos(double);
@@ -18,23 +18,23 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 void Act1e_Roll_Update(S *s) {
-    if (!s->x33) s->x33 = s->x4->xbc->x180;
+    if (!s->x33) s->x33 = s->x4->progress->x180;
     if (s->x33) {
         if (!s->x32) {
-            fn_800a0798(s->x4->x310, 1, 1);
+            fn_800a0798(s->x4->health, 1, 1);
             s->x32 = 1;
         }
     } else {
-        fn_800a0040(s->x4->x310);
+        fn_800a0040(s->x4->health);
     }
-    fn_800a040c(s->x4->x310, s->x20);
+    fn_800a040c(s->x4->health, s->x20);
     if (s->x30) {
         P *p;
         float a, r, c, d, w, t, z;
-        a = fn_802d1ea0(s->x10 - s->x4->x14, s->x18 - s->x4->x1c);
+        a = fn_802d1ea0(s->x10 - s->x4->pos_x, s->x18 - s->x4->pos_z);
         p = s->x4;
-        if (p->x50 != a) p->x1c4 = 1;
-        p->x50 = a;
+        if (p->yaw != a) p->yawChanged = 1;
+        p->yaw = a;
         r = s->x34;
         if (s->x31) t = wrap(a - 1.5707964f, 6.2831855f);
         else t = wrap(1.5707964f + a, 6.2831855f);
@@ -42,9 +42,9 @@ void Act1e_Roll_Update(S *s) {
         d = sin(t);
         z = 0.0f;
         p = s->x4;
-        p->x24.x = z * c + r * d;
-        p->x24.y = z;
-        p->x24.z = z * -d + r * c;
-        p->x24.w = w;
+        p->vel.x = z * c + r * d;
+        p->vel.y = z;
+        p->vel.z = z * -d + r * c;
+        p->vel.w = w;
     }
 }

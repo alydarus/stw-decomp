@@ -10,10 +10,10 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 struct Anim { F8 x0; char p1[0x84 - 1]; };
 struct Act;
 struct Chr {
-    char p0[0x239]; F8 x239;
-    char p23a[0x24c - 0x23a]; Anim x24c;
-    char p2d0[0x53c - 0x2d0]; Act *x53c;
-    char p540[0x554 - 0x540]; Act *x554;
+    char p0[0x239]; F8 flags239;
+    char p23a[0x24c - 0x23a]; Anim activity;
+    char p2d0[0x53c - 0x2d0]; Act *order_cur;
+    char p540[0x554 - 0x540]; Act *order_default;
 };
 extern "C" void fn_800218d0(Anim *a, int p1, int p2, void *p3);
 extern "C" void fn_800666ac(Act *a);
@@ -27,17 +27,17 @@ struct Act {
     void kill() {
         x1c.a1 = 0;
         Chr *c = x20;
-        if (x50 > 0) c->x239.a3 = 1;
+        if (x50 > 0) c->flags239.a3 = 1;
         fn_800666ac(this);
-        if (!x1c.a1 && c->x53c == this) fn_800440ec(c, c->x554, 1);
+        if (!x1c.a1 && c->order_cur == this) fn_800440ec(c, c->order_default, 1);
     }
 };
 
 extern "C" void fn_800337f8(Act *self) {
-    if (!self->x6c && self->x20->x24c.x0.a1) {
-        fn_800218d0(&self->x20->x24c, self->x64, self->x68, self->x54);
+    if (!self->x6c && self->x20->activity.x0.a1) {
+        fn_800218d0(&self->x20->activity, self->x64, self->x68, self->x54);
         self->x6c = 1;
         return;
     }
-    if (self->x20->x24c.x0.a2 || self->x20->x24c.x0.a1) self->kill();
+    if (self->x20->activity.x0.a2 || self->x20->activity.x0.a1) self->kill();
 }

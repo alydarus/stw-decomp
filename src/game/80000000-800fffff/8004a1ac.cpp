@@ -13,9 +13,9 @@ typedef struct T { char p[0x2c]; A *x2c; char p30[0x3c - 0x30]; BF x3c; char p3d
 typedef struct M { char p[0x104]; T *x104; } M;
 typedef struct Sl { A *x0; char p4[0x13 - 4]; BF x13; } Sl;
 struct A {
-    char p0[0xbc]; char *xbc; char pc0[4]; int xc4; char pc8[0x232 - 0xc8]; u8 x232;
-    char p233[0x30c - 0x233]; BF x30c; char p30d[0x31a - 0x30d]; short x31a; char p31c[0x374 - 0x31c];
-    Sl x374[8]; char p414[0x548 - 0x414]; M *x548; char p54c[0x5d0 - 0x54c]; BF x5d0;
+    char p0[0xbc]; char *progress; char pc0[4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group;
+    char p233[0x30c - 0x233]; BF state30c; char p30d[0x31a - 0x30d]; short health_hp; char p31c[0x374 - 0x31c];
+    Sl x374[8]; char p414[0x548 - 0x414]; M *combat_mgr; char p54c[0x5d0 - 0x54c]; BF flags5d0;
 };
 extern A *sda_m7708;
 extern u32 D_8038ca98[];
@@ -61,40 +61,40 @@ static inline A *slot(A *e, A *self) {
     return 0;
 }
 static inline void play(int x) {
-    if (x) fn_80058058(sda_m7708->xbc + 0xd0, 0, 0x96, 0x17, 0, 0, -1);
-    else fn_80058058(sda_m7708->xbc + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
+    if (x) fn_80058058(sda_m7708->progress + 0xd0, 0, 0x96, 0x17, 0, 0, -1);
+    else fn_80058058(sda_m7708->progress + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
 }
 extern "C" void fn_8004a1ac(A *self, u8 flag) {
     A *t;
-    if (!self->x548) return;
-    t = getT(self->x548->x104);
+    if (!self->combat_mgr) return;
+    t = getT(self->combat_mgr->x104);
     if (flag) {
         A *e;
-        if (t == 0 || t == sda_m7708) e = self->x548->x104->x88;
+        if (t == 0 || t == sda_m7708) e = self->combat_mgr->x104->x88;
         else if (fn_8004a5fc(t, self)) e = t;
         else e = 0;
         if (!e) return;
-        if (!isX(e->xc4)) {
-            if (hostile(e->x232, sda_m7708->x232)) return;
+        if (!isX(e->char_type)) {
+            if (hostile(e->alliance_group, sda_m7708->alliance_group)) return;
         }
         if (slot(e, self)) return;
-        play(isX(e->xc4));
+        play(isX(e->char_type));
     } else {
         A *p;
         if (!t) return;
         p = sda_m7708;
         if (t == p) {
-            A *n = self->x548->x104->x88;
+            A *n = self->combat_mgr->x104->x88;
             t = n;
             if (!n) return;
         }
-        if (hostile(t->x232, p->x232)) return;
-        if (!self->x30c.b1) return;
-        if (fn_8003aee0(t, self, 0.0f) && !isX(t->xc4)) {
-            if (t->x5d0.b1) return;
-            if (!t->x548) return;
-            if (t->x30c.b1 && getT(t->x548->x104) == self && t->x31a > 0x32) return;
+        if (hostile(t->alliance_group, p->alliance_group)) return;
+        if (!self->state30c.b1) return;
+        if (fn_8003aee0(t, self, 0.0f) && !isX(t->char_type)) {
+            if (t->flags5d0.b1) return;
+            if (!t->combat_mgr) return;
+            if (t->state30c.b1 && getT(t->combat_mgr->x104) == self && t->health_hp > 0x32) return;
         }
-        play(isX(t->xc4));
+        play(isX(t->char_type));
     }
 }

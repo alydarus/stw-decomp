@@ -12,10 +12,10 @@
 struct F8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct O {
     char p0[0xc4]; int char_type;
-    char pc8[0x233 - 0xc8]; F8 x233;
-    char p234[0x31a - 0x234]; s16 x31a;
-    char p31c[0x34c - 0x31c]; int x34c;
-    char p350[0x5d0 - 0x350]; F8 x5d0; char p5d1[0x5f4 - 0x5d1]; int x5f4;
+    char pc8[0x233 - 0xc8]; F8 flags233;
+    char p234[0x31a - 0x234]; s16 health_hp;
+    char p31c[0x34c - 0x31c]; int health_mode;
+    char p350[0x5d0 - 0x350]; F8 flags5d0; char p5d1[0x5f4 - 0x5d1]; int weapon_kind;
 };
 
 extern "C" {
@@ -26,18 +26,18 @@ void fn_80050680(O *o, O *src, bool flag, f32 t);
 
 static inline bool IsDead(const O *o)
 {
-    return o->x233.b6;
+    return o->flags233.b6;
 }
 
 static inline bool dead_without_10(const O *o)
 {
-    return IsDead(o) && !o->x233.b4;
+    return IsDead(o) && !o->flags233.b4;
 }
 
 static inline u8 blocked(O *o)
 {
     u8 r = 0;
-    if (o->x5d0.b4 || o->x34c == 2 || o->x34c == 4 || o->x233.b7) {
+    if (o->flags5d0.b4 || o->health_mode == 2 || o->health_mode == 4 || o->flags233.b7) {
         r = 1;
     }
     return r;
@@ -46,7 +46,7 @@ static inline u8 blocked(O *o)
 static inline u8 no_hit(O *o)
 {
     u8 r = 0;
-    if (o->x5d0.b4 || o->x34c == 2 || o->x34c == 3) {
+    if (o->flags5d0.b4 || o->health_mode == 2 || o->health_mode == 3) {
         r = 1;
     }
     return r;
@@ -60,7 +60,7 @@ extern "C" void fn_8004e868(O *o, O *src)
     if (blocked(o)) {
         return;
     }
-    s16 dmg = o->x31a;
+    s16 dmg = o->health_hp;
     if (o->char_type == 0) {
         fn_800404ac(o);
         dmg = 0x1e;

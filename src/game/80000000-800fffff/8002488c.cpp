@@ -25,24 +25,24 @@ struct Soldier {
     float loopTime;
     int loopEnd;
     int motion;
-    Bits x1b0;
+    Bits anim_flags;
     char p1b1[0x30c - 0x1b1];
-    Bits x30c;
+    Bits state30c;
     char p30d[3];
     Stats *stats;
     char p314[0x348 - 0x314];
-    int x348;
+    int attack_state;
     char p34c[0x548 - 0x34c];
     void *hand;
     char p54c[0x5d0 - 0x54c];
-    Bits x5d0;
+    Bits flags5d0;
     void Loop(int m, float r) {
-        if (x1b0.b0) fn_8007b3ec(timer);
+        if (anim_flags.b0) fn_8007b3ec(timer);
         motion = m;
         time = 0.0f;
         rate = r;
         frame = (int)(time / 0.05f);
-        x1b0.b0 = 1;
+        anim_flags.b0 = 1;
         loopFrom = time;
         loopEnd = frame + 2;
         float end = 0.05f * (float)loopEnd;
@@ -98,29 +98,29 @@ void fn_8002a10c(void *, Soldier *);
 }
 /* starts an attack with this motion */
 Attack::Attack(Soldier *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
-    o->x30c.b1 = 1;
+    o->state30c.b1 = 1;
     first = motion;
     x70.b0 = 0;
     x78 = c;
     kind = k;
     x48.b0 = 0;
     switch (kind) {
-    case 3: o->x5d0.b7 = 1;
-    case 2: o->x5d0.b6 = 1;
-    case 1: o->x5d0.b5 = 1;
+    case 3: o->flags5d0.b7 = 1;
+    case 2: o->flags5d0.b6 = 1;
+    case 1: o->flags5d0.b5 = 1;
     }
     if (o->team == 0) motion = Pick(motion);
     else if (target && target->team == 0) fn_800dfe1c(noise_8038d9e0, o);
     a1 = 0;
     a2 = 0;
     if (o->team == 0x2e || o->team == 0x30 || o->team == 0x2f) {
-        if (motion == 0x39) o->x5d0.b4 = 1;
+        if (motion == 0x39) o->flags5d0.b4 = 1;
         x3a.b2 = 0;
     }
     o->Loop(motion, o->stats->speed);
     phase = 2;
-    if (owner->motion == 0x40 || owner->motion == 0x4b) owner->x348 = 0;
-    else owner->x348 = 2;
+    if (owner->motion == 0x40 || owner->motion == 0x4b) owner->attack_state = 0;
+    else owner->attack_state = 2;
     if (target == sda_m7708) {
         score_80448bc0.x753.b0 = 1;
         score_80448bc0.attacks++;

@@ -50,13 +50,13 @@ struct O {
     virtual void v42();
     virtual void v43();
     virtual u8 xb8();
-    char p4[0xc4 - 4]; int xc4; char pc8[0x239 - 0xc8];
+    char p4[0xc4 - 4]; int char_type; char pc8[0x239 - 0xc8];
     u8 b239_0 : 1, b239_1 : 1, b239_2 : 1, b239_3 : 1, b239_4 : 1, b239_5 : 3;
     u8 b23a_0 : 1, b23a_1 : 1, b23a_2 : 1, b23a_3 : 1, b23a_4 : 1, b23a_5 : 1, b23a_6 : 2;
     char p23b[0x24c - 0x23b];
     u8 b24c_0 : 1, b24c_1 : 1, b24c_2 : 6;
-    char p24d[0x254 - 0x24d]; int x254; char p258[0x2d8 - 0x258]; int x2d8; int x2dc;
-    char p2e0[0x53c - 0x2e0]; A *x53c; char p540[0x554 - 0x540]; int x554;
+    char p24d[0x254 - 0x24d]; int activity_id; char p258[0x2d8 - 0x258]; int walk_activity; int walk_state;
+    char p2e0[0x53c - 0x2e0]; A *order_cur; char p540[0x554 - 0x540]; int order_default;
 };
 typedef struct P { char p[0x20]; char x20[0x38]; int x58; char p5c[4]; int x60; char p64[0x88 - 0x64]; u8 x88; } P;
 struct A {
@@ -77,7 +77,7 @@ static inline void inl(A *a) {
     o = a->x20;
     if (a->x50) o->b239_3 = 1;
     fn_800666ac(a);
-    if (!a->b1c_1 && o->x53c == a) fn_800440ec(o, o->x554, 1);
+    if (!a->b1c_1 && o->order_cur == a) fn_800440ec(o, o->order_default, 1);
 }
 static inline int getId(P *p) {
     int id = 0x144;
@@ -98,23 +98,23 @@ extern "C" void fn_800333d0(A *a) {
     O *o;
     u8 c;
     c = a->x8c;
-    if (c && a->x20->xc4 == 0x10 && a->x20->x254 != 0x68) {
+    if (c && a->x20->char_type == 0x10 && a->x20->activity_id != 0x68) {
         inl(a);
         return;
     }
     o = a->x20;
-    if (o->x254 != 0x68 && !o->b23a_5) {
+    if (o->activity_id != 0x68 && !o->b23a_5) {
         unsigned int id; int s;
         P *p;
         u8 f;
         if (c) {
-            o->x2d8 = 0xd3;
-            o->x2dc = 0;
+            o->walk_activity = 0xd3;
+            o->walk_state = 0;
             a->x8c = 0;
         }
         if (!a->x20->b24c_1) return;
         if (!a->x20->xb8()) {
-            if (!fn_800ed910(&a->x20->x2d8, a->x64, 1, 1, 0, sda2_m7c40)) return;
+            if (!fn_800ed910(&a->x20->walk_activity, a->x64, 1, 1, 0, sda2_m7c40)) return;
         }
         p = a->x88;
         id = 0x144;

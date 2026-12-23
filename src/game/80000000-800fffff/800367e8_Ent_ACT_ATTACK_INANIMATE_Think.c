@@ -12,10 +12,10 @@ typedef struct { char p[0xd0]; F *xd0; } G;
 typedef struct { u8 r0 : 1; u8 b40 : 1; u8 r1 : 6; char p1[7]; int x8; } S24;
 typedef struct { int a; int b; } P2;
 typedef struct {
-    char p0[0x188]; G *x188; char p18c[0x239 - 0x18c];
+    char p0[0x188]; G *skeleton; char p18c[0x239 - 0x18c];
     u8 r239 : 3; u8 b239_10 : 1; u8 r2391 : 4;
-    char p23a[0x24c - 0x23a]; S24 s24c; char p258[0x2d8 - 0x258]; P2 x2d8;
-    char p2e0[0x53c - 0x2e0]; void *x53c; char p540[0x554 - 0x540]; int x554;
+    char p23a[0x24c - 0x23a]; S24 s24c; char p258[0x2d8 - 0x258]; P2 walk;
+    char p2e0[0x53c - 0x2e0]; void *order_cur; char p540[0x554 - 0x540]; int order_default;
 } E;
 typedef struct { char p[0x34]; void *x34; } Q;
 typedef struct {
@@ -42,8 +42,8 @@ static inline void fin(S *s) {
     if (s->x50 != 0) e->b239_10 = 1;
     fn_800666ac(s);
     if (s->b1c_40) return;
-    if (e->x53c != s) return;
-    fn_800440ec(e, e->x554, 1);
+    if (e->order_cur != s) return;
+    fn_800440ec(e, e->order_default, 1);
 }
 static inline void mk(v, x, y, z) V3 *v; float x, y, z; { v->x = x; v->y = y; v->z = z; }
 static inline float fs(float a) { return cos(a); }
@@ -77,7 +77,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
         float w;
         float h;
         if (!e->s24c.b40) return;
-        h = e->x188->xd0->x34 + e->x188->xd0->x28;
+        h = e->skeleton->xd0->x34 + e->skeleton->xd0->x28;
         if (s->b5c == 0) {
             s->b5c = fn_8022f000(q, &s->x60, &s->x80, e);
             if (s->b5c != 0) {
@@ -89,7 +89,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
                 s3f_(&s->x70.x, s->x60.x + t.x, s->x60.y + t.y, s->x60.z + t.z);
                 s->x70.w = w;
                 s->x80 += 3.1415927f;
-                { P2 *p = &s->x20->x2d8; p->a = 0xd3; p->b = 0; }
+                { P2 *p = &s->x20->walk; p->a = 0xd3; p->b = 0; }
             } else if (s->x54 == 0) {
                 fn_800362b0(s);
             } else {
@@ -103,10 +103,10 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
             }
         }
         if (s->b5c != 0) {
-            if (fn_800edea0(&s->x20->x2d8, &s->x70, 0x10, 1.0f)) {
+            if (fn_800edea0(&s->x20->walk, &s->x70, 0x10, 1.0f)) {
                 fn_8001f218(&s->x20->s24c, &s->x60, 0x31, 0);
             }
-        } else if (fn_800edea0(&s->x20->x2d8, &s->x70, 0x10, h)) {
+        } else if (fn_800edea0(&s->x20->walk, &s->x70, 0x10, h)) {
             S24 *p = &s->x20->s24c;
             if (p->x8 != 0x6c) fn_8001e9c0(p, 0x1a, 0);
         }

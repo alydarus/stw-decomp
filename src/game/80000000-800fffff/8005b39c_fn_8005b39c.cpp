@@ -10,11 +10,11 @@
 struct Flags8 { u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1; };
 struct Ch : VO {
     char p4[0x233 - 4];
-    Flags8 x233;
+    Flags8 flags233;
     char p234[0x34c - 0x234];
-    int x34c;
+    int health_mode;
     char p350[2];
-    Flags8 x352;
+    Flags8 flags352;
     char p353[0xea0 - 0x353];
 };
 struct View_80358f58 {
@@ -36,7 +36,7 @@ extern "C" void fn_80047100(Ch *c, int r4);
 
 static inline int IsDead(const Ch *c)
 {
-    return c->x233.m40;
+    return c->flags233.m40;
 }
 
 extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
@@ -50,7 +50,7 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
         int i;
         for (i = 0; i < w->x4a8; i++) {
             c = &w->x8[i];
-            if (!c->x233.m80 && !IsDead(c) && (u8)(u32)c->s45()) {
+            if (!c->flags233.m80 && !IsDead(c) && (u8)(u32)c->s45()) {
                 fn_80047100(c, 0);
             }
         }
@@ -61,7 +61,7 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
         int i;
         for (i = 0; i < w->x4a8; i++) {
             c = &w->x8[i];
-            if (!c->x233.m80 && !IsDead(c)) {
+            if (!c->flags233.m80 && !IsDead(c)) {
                 fn_80047100(c, 0);
             }
         }
@@ -69,9 +69,9 @@ extern "C" void fn_8005b39c(View_80358f58 *w, int mode)
     }
     }
     if (D_803a64dc.x61) {
-        sda_m7708->x352.m40 = 0;
+        sda_m7708->flags352.m40 = 0;
     }
     if (D_803a64dc.x52) {
-        sda_m7708->x34c = 3;
+        sda_m7708->health_mode = 3;
     }
 }

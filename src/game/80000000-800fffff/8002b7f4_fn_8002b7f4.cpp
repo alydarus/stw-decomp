@@ -65,11 +65,11 @@ struct Ch_8002b7f4 {
     char p0[0x14];
     f32 pos_x, pos_y, pos_z, pos_w;
     char p24[0xc0 - 0x24];
-    C0_8002b7f4 *xc0;
+    C0_8002b7f4 *power;
     char pc4[0x24c - 0xc4];
-    Act_8002b7f4 x24c;
+    Act_8002b7f4 activity;
     char p2d0[0x5f4 - 0x2d0];
-    int x5f4;
+    int weapon_kind;
     int x5f8;
 };
 
@@ -117,15 +117,15 @@ static inline u8 fn_b6_80385970(In_8002b7f4 *in) {
 }
 
 extern "C" void fn_8002b7f4(O_8002b7f4 *o) {
-    Act_8002b7f4 *a = &o->x20->x24c;
+    Act_8002b7f4 *a = &o->x20->activity;
 
-    if (a->x0.b1 && (a->x8 == 10 || a->x8 == 0 || a->x8 == 0x1b || a->x8 == 3) && !o->x20->xc0->x1c) {
+    if (a->x0.b1 && (a->x8 == 10 || a->x8 == 0 || a->x8 == 0x1b || a->x8 == 3) && !o->x20->power->x1c) {
         u8 changed = 0;
-        int old = o->x20->x5f4;
+        int old = o->x20->weapon_kind;
 
         if (fn_b7_80385970(*o->x58)) {
-            fn_80022afc(&o->x20->x24c);
-            a = &o->x20->x24c;
+            fn_80022afc(&o->x20->activity);
+            a = &o->x20->activity;
             if (a->x8 == 0x1b) {
                 fn_8001ee28(a);
             }
@@ -133,16 +133,16 @@ extern "C" void fn_8002b7f4(O_8002b7f4 *o) {
             changed = 1;
         }
         if (fn_b6_80385970(*o->x58)) {
-            fn_80022afc(&o->x20->x24c);
-            a = &o->x20->x24c;
+            fn_80022afc(&o->x20->activity);
+            a = &o->x20->activity;
             if (a->x8 == 0x1b) {
                 fn_8001ee28(a);
             }
             fn_8005625c(o->x20);
             changed = 1;
         }
-        if (changed && old != o->x20->x5f4) {
-            switch (o->x20->x5f4) {
+        if (changed && old != o->x20->weapon_kind) {
+            switch (o->x20->weapon_kind) {
             case 0:
                 fn_80204340(&D_803af484, 0x41, o->x20);
                 break;

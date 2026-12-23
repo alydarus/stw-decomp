@@ -30,7 +30,7 @@ struct GrabState;
 
 struct Fighter {
     u8 p0[0xbc];
-    Flags8 *xbc;
+    Flags8 *progress;
     u8 pc0[0x239 - 0xc0];
     Flags8 f239;
     u8 p23a[0x24c - 0x23a];
@@ -38,7 +38,7 @@ struct Fighter {
     u8 p2d0[0x53c - 0x2d0];
     GrabState *current_order;
     u8 p540[0x554 - 0x540];
-    void *x554;
+    void *order_default;
 };
 
 
@@ -107,7 +107,7 @@ struct GrabState {
         Fighter *actor = fighter;
         if (x50) actor->f239.f10 = 1;
         fn_800666ac(this);
-        if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->x554, 1);
+        if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->order_default, 1);
     }
 };
 
@@ -138,7 +138,7 @@ extern "C" void fn_80036f3c(GrabState *g)
                 g->xcc = (int)(g->pace.len / g->pace.step);
                 if (g->xcc < 0) g->xcc = 0;
                 g->xc8 = 0;
-                g->fighter->xbc->f20 = 1;
+                g->fighter->progress->f20 = 1;
             }
             g->state = 3;
         } else if (r->state != 0xb9) {

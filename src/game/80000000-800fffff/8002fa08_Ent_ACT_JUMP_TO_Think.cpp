@@ -91,19 +91,19 @@ struct A {
     char p0[0x14];
     V4 pos;
     char p24[0x50 - 0x24];
-    f32 x50;
+    f32 yaw;
     char p54[0x1c4 - 0x54];
-    u8 x1c4;
+    u8 yawChanged;
     char p1c5[0x239 - 0x1c5];
-    Bt x239;
+    Bt flags239;
     char p23a[0x24c - 0x23a];
-    Bt x24c;
+    Bt activity_flags;
     char p24d[0x254 - 0x24d];
-    int x254;
+    int activity_id;
     char p258[0x53c - 0x258];
-    S *x53c;
+    S *order_cur;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 struct S {
     char p0[0x1c];
@@ -130,20 +130,20 @@ extern "C" void fn_80021bfc(Bt *, V3 *);
 extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
     A *a = s->x20;
     u8 ok = 0;
-    if (a->x24c.c || a->x24c.b) ok = 1;
+    if (a->activity_flags.c || a->activity_flags.b) ok = 1;
     if (!ok) return;
     if (s->x54) {
-        if (a->x254 == 5) {
+        if (a->activity_id == 5) {
             s->x5c->fa8();
             if (!fn_800ed2d4(&sda_m7030, s->x20)) return;
             fn_80048e18(s->x20, s->x70);
             s->x1c.b = 0;
             a = s->x20;
-            if (s->x50) a->x239.d = 1;
+            if (s->x50) a->flags239.d = 1;
             fn_800666ac(s);
             if (s->x1c.b) return;
-            if (a->x53c != s) return;
-            fn_800440ec(a, a->x554, 1);
+            if (a->order_cur != s) return;
+            fn_800440ec(a, a->order_default, 1);
         } else {
             s->x5c->fa8();
             fn_800ed284(&sda_m7030, s->x20, 0);
@@ -158,13 +158,13 @@ extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
         f32 k;
         V4 v;
         A *b = s->x20;
-        if (b->x50 != ang) b->x1c4 = 1;
-        b->x50 = ang;
+        if (b->yaw != ang) b->yawChanged = 1;
+        b->yaw = ang;
         k = sda2_m7c6c * (sda2_m7c48 + My_sqrtf(sda2_m7c6c * (sda2_m7c68 - dy) / sda2_m7c64));
         v.y = sda2_m7c44;
         v.x = dx / k;
         v.z = dz / k;
-        fn_80021bfc(&s->x20->x24c, (V3 *)&v);
+        fn_80021bfc(&s->x20->activity_flags, (V3 *)&v);
         s->x54 = 1;
     }
 }

@@ -55,42 +55,42 @@ void FUN_800abb38(void *, void *);
 extern K D_80360434;
 }
 struct Own {
-    char p0[6]; u16 x6; char p8[0x14 - 8]; f32 x, y, z; char p20[4]; V4 vel; char p34[0xc4 - 0x34]; int xc4; char pc8[0xe0 - 0xc8];
-    char xe0[0x188 - 0xe0]; Tb *x188; char p18c[0x194 - 0x18c];
-    int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac;
-    F8 k; char p1b1[0x233 - 0x1b1]; F8 x233; char p234; F8 x235; char p236[0x310 - 0x236]; S310 *x310;
-    char p314[0x5e4 - 0x314]; Own *x5e4; u32 x5e8;
+    char p0[6]; u16 x6; char p8[0x14 - 8]; f32 x, y, z; char p20[4]; V4 vel; char p34[0xc4 - 0x34]; int char_type; char pc8[0xe0 - 0xc8];
+    char anim[0x188 - 0xe0]; Tb *skeleton; char p18c[0x194 - 0x18c];
+    int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_time_prev; f32 anim_frame_err; int anim_frame_end; int anim_id;
+    F8 k; char p1b1[0x233 - 0x1b1]; F8 flags233; char p234; F8 flags235; char p236[0x310 - 0x236]; S310 *stats;
+    char p314[0x5e4 - 0x314]; Own *last_attacker; u32 last_attacker_uid;
     void CheckTarget() {
-        if (x5e4 && x5e8 != x5e4->x6) x5e4 = 0;
+        if (last_attacker && last_attacker_uid != last_attacker->x6) last_attacker = 0;
     }
     Own *GetTarget() {
         CheckTarget();
-        return x5e4;
+        return last_attacker;
     }
     void Start(int s, f32 d, f32 e, int n) {
-        if (k.a0) fn_8007b3ec(xe0);
-        x1ac = s;
-        x198 = d;
-        x19c = e;
-        x194 = (int)(x198 / 0.05f);
+        if (k.a0) fn_8007b3ec(anim);
+        anim_id = s;
+        anim_time = d;
+        anim_rate = e;
+        anim_frame = (int)(anim_time / 0.05f);
         k.a0 = 1;
-        x1a0 = x198;
-        x1a8 = x194 + n;
-        f32 t = 0.05f * (f32)x1a8;
-        x1a4 = t - x1a0;
-        FUN_800abb38(xe0, xe0);
+        anim_time_prev = anim_time;
+        anim_frame_end = anim_frame + n;
+        f32 t = 0.05f * (f32)anim_frame_end;
+        anim_frame_err = t - anim_time_prev;
+        FUN_800abb38(anim, anim);
     }
     void StartOnce(int s, f32 d, f32 e) {
-        if (k.a0) fn_8007b3ec(xe0);
-        x1ac = s;
-        x198 = d;
-        x19c = e;
-        x194 = (int)(x198 / 0.05f);
+        if (k.a0) fn_8007b3ec(anim);
+        anim_id = s;
+        anim_time = d;
+        anim_rate = e;
+        anim_frame = (int)(anim_time / 0.05f);
         k.a0 = 0;
-        FUN_800abb38(xe0, xe0);
+        FUN_800abb38(anim, anim);
     }
 };
-static inline An *canim(const Own *o) { return o->x188->arr[o->x1ac]; }
+static inline An *canim(const Own *o) { return o->skeleton->arr[o->anim_id]; }
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline void Diff(V4 *d, Own *a, Own *b) { set3(d, a->x - b->x, a->y - b->y, a->z - b->z); }
 struct T { F8 f0; char p1[3]; Own *x4; char p8[0x3c - 8]; f32 x3c; f32 x40; int x44; F8 x48;
@@ -101,7 +101,7 @@ static inline void Tick(T *t) {
     static f32 s2 = 0.083333336f;
     if (t->x40 >= s2) {
         Own *me = t->x4;
-        f32 spd = me->x310->x2c;
+        f32 spd = me->stats->x2c;
         me->Start(t->x44, t->x3c, spd, 1);
         t->x48.a0 = 0;
     }
@@ -112,21 +112,21 @@ extern "C" void fn_80024138(T *t) {
     int st;
     if (t->f0.a2 || t->f0.a1) return;
     o = t->x4;
-    st = o->xc4;
+    st = o->char_type;
     if (st == 9 || st == 0x34 || (u32)(st - 0xe) <= 1 || st == 0x37) {
-        o->x235.a5 = 0;
+        o->flags235.a5 = 0;
         return;
     }
-    if (o->x235.a5) {
+    if (o->flags235.a5) {
         if (o->GetTarget()) {
             V4 d;
-            t->x4->x233.a7 = 1;
+            t->x4->flags233.a7 = 1;
             Own *me;
             Own *tg;
             o = t->Owner();
             o->CheckTarget();
             me = t->x4;
-            tg = o->x5e4;
+            tg = o->last_attacker;
             Diff(&d, me, tg);
             if (d.x * d.x + d.z * d.z > 1.0f) {
                 f32 inv = 1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
@@ -140,29 +140,29 @@ extern "C" void fn_80024138(T *t) {
                 d.x *= s; d.y *= s; d.z *= s; t->x4->vel = d;
             }
         }
-    } else if (o->x233.a7) {
+    } else if (o->flags233.a7) {
         V4 v;
         v = o->vel;
         v.x *= 0.9f;
         v.y *= 0.0f;
         v.z *= 0.9f;
         if (v.x * v.x + v.z * v.z < 1.0f) {
-            o->x233.a6 = 1;
+            o->flags233.a6 = 1;
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 0.0f;
-            o->x233.a7 = 0;
+            o->flags233.a7 = 0;
         }
         t->x4->vel = v;
     }
     o = t->x4;
-    if (o->x235.a5) {
+    if (o->flags235.a5) {
         if (!t->x48.a0) {
             An *a = canim(o);
-            if (o->x194 + 2 < a->xc) {
-                t->x44 = o->x1ac;
+            if (o->anim_frame + 2 < a->xc) {
+                t->x44 = o->anim_id;
                 t->x48.a0 = 1;
-                t->x3c = t->x4->x198;
+                t->x3c = t->x4->anim_time;
                 t->x40 = 0.0f;
                 st = t->x44;
                 if (st != 0x49) {
@@ -170,19 +170,19 @@ extern "C" void fn_80024138(T *t) {
                     me->Start(0x9c, 0.0f, 1.0f, 8);
                 } else if (t->x3c < 0.1f) {
                     me = t->x4;
-                    me->Start(st, 0.0f, me->x310->x2c, 2);
+                    me->Start(st, 0.0f, me->stats->x2c, 2);
                 } else {
                     me = t->x4;
-                    if (me->x194 < a->xc - 2) {
-                        me->Start(st, t->x3c - 0.1f, me->x310->x2c, 2);
+                    if (me->anim_frame < a->xc - 2) {
+                        me->Start(st, t->x3c - 0.1f, me->stats->x2c, 2);
                     } else {
                         f32 time = t->x3c - 0.1f;
-                        me->StartOnce(st, time, me->x310->x2c);
+                        me->StartOnce(st, time, me->stats->x2c);
                     }
                 }
             }
         }
-        t->x4->x235.a5 = 0;
+        t->x4->flags235.a5 = 0;
         return;
     }
     if (t->x48.a0) Tick(t);

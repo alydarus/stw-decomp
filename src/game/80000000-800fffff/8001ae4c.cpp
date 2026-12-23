@@ -52,9 +52,9 @@ struct T {
     virtual V4 *f98();
 };
 struct O {
-    char p0[0x14]; f32 x14; char p18[4]; f32 x1c;
-    char p20[0x1ac - 0x20]; int x1ac;
-    char p1b0[0x2e4 - 0x1b0]; f32 x2e4; char p2e8[4]; f32 x2ec;
+    char p0[0x14]; f32 pos_x; char p18[4]; f32 pos_z;
+    char p20[0x1ac - 0x20]; int anim_id;
+    char p1b0[0x2e4 - 0x1b0]; f32 steer_x; char p2e8[4]; f32 steer_z;
 };
 struct S {
     char p0[4]; O *x4;
@@ -81,8 +81,8 @@ extern "C" void fn_8001ae4c(S *s)
     s->x40 = s->x30;
     {
         O *o = s->x4;
-        f32 dz = o->x2ec - o->x1c;
-        f32 dx = o->x2e4 - o->x14;
+        f32 dz = o->steer_z - o->pos_z;
+        f32 dx = o->steer_x - o->pos_x;
         s->x30 = dx * dx + dz * dz;
     }
     if (s->x30 < sda2_m7e78) {
@@ -93,8 +93,8 @@ extern "C" void fn_8001ae4c(S *s)
         O *o = s->x4;
         V4 *t = s->x20->f98();
         f32 dx, dz;
-        dz = t->z - o->x1c;
-        dx = t->x - o->x14;
+        dz = t->z - o->pos_z;
+        dx = t->x - o->pos_x;
         s->x2c = (f32)fn_802d1ea0(dx, dz);
         s->x38 = dx * dx + dz * dz;
     }
@@ -102,13 +102,13 @@ extern "C" void fn_8001ae4c(S *s)
     {
         O *o = s->x4;
         V4 *t = s->x20->f98();
-        f32 dz = t->z - o->x2ec;
-        f32 dx = t->x - o->x2e4;
+        f32 dz = t->z - o->steer_z;
+        f32 dx = t->x - o->steer_x;
         u8 a, b;
         s->x34 = My_sqrtf(dx * dx + dz * dz);
         a = 1;
         b = 0;
-        switch (s->x4->x1ac) {
+        switch (s->x4->anim_id) {
         case 0x1a:
         case 0x1c:
         case 0x1e:
@@ -135,7 +135,7 @@ extern "C" void fn_8001ae4c(S *s)
             } else if (s->x4c > 0.0f) {
                 s->x4c -= D_80360434[1];
             }
-            if (st != s->x4->x1ac) fn_8001b2c8(s, 1);
+            if (st != s->x4->anim_id) fn_8001b2c8(s, 1);
         } else {
             s->x4c = 0.0f;
             if (b) {

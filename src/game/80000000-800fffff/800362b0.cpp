@@ -60,7 +60,7 @@ struct EB {
 struct E : EB { char p4[0x30]; void *x34; char p38[0x14]; u8 x4c; char p4d[0x18c - 0x4d]; E *next; };
 struct D0 { char p0[0x28]; float x28; char p2c[8]; float x34; };
 struct M188 { char p0[0xd0]; D0 *xd0; };
-struct T { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; M188 *x188; char p18c[0x2d8 - 0x18c]; int x2d8; int x2dc; };
+struct T { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; M188 *skeleton; char p18c[0x2d8 - 0x18c]; int walk_activity; int walk_state; };
 struct O { char p0[0x20]; T *x20; char p24[0x58 - 0x24]; E *x58; u8 x5c; char p5d[3]; V4 x60; V4 x70; float x80; };
 
 extern E *sda13_m6450;
@@ -106,7 +106,7 @@ extern "C" int fn_800362b0(O *o)
         if (best != o->x58) {
             o->x58 = best;
             o->x5c = fn_8022f000(o->x58, &o->x60, &o->x80, o->x20);
-            float h = o->x20->x188->xd0->x34 + o->x20->x188->xd0->x28;
+            float h = o->x20->skeleton->xd0->x34 + o->x20->skeleton->xd0->x28;
             if (o->x5c) {
                 float a = wrap(o->x80);
                 V4 v(0.0f, 0.0f, h); V4 *pv = &v;
@@ -130,8 +130,8 @@ extern "C" int fn_800362b0(O *o)
                 o->x70 = o->x60 + v;
             }
             T *t = o->x20;
-            t->x2d8 = 0xd3;
-            t->x2dc = 0;
+            t->walk_activity = 0xd3;
+            t->walk_state = 0;
         }
     } else if (flag) {
         for (e = sda13_m6450; e; e = e->next) {
@@ -151,8 +151,8 @@ extern "C" int fn_800362b0(O *o)
             o->x70 = o->x60 + v;
         }
         T *t = o->x20;
-        t->x2d8 = 0xd3;
-        t->x2dc = 0;
+        t->walk_activity = 0xd3;
+        t->walk_state = 0;
         } else return 0;
     }
     return 1;

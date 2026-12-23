@@ -24,8 +24,8 @@ struct Character {
     char p0[0x14 - 0x0];
     V4 position;
     char p24[0x2d8 - 0x24];
-    int x2d8;
-    int x2dc;
+    int walk_activity;
+    int walk_state;
 };
 /* vtable 80312a80 */
 struct Ent_ACT_KILLZONE_BALLISTA3 {
@@ -37,8 +37,8 @@ struct Ent_ACT_KILLZONE_BALLISTA3 {
     V4 place;
 };
 static inline void SetIdle(Character *c) {
-    c->x2d8 = 211;
-    c->x2dc = 0;
+    c->walk_activity = 211;
+    c->walk_state = 0;
 }
 extern char D_8035b330[];
 extern "C" Actor *fn_8006a218(void *, u32);

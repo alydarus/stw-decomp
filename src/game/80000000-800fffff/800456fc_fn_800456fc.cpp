@@ -57,12 +57,12 @@ struct Character : Class_v80316cf0 {
     char p2d0[0x310 - 0x2d0];
     Health health;
     char p354[0x450 - 0x354];
-    S450 x450;
+    S450 path;
     char p4f8[0x4fa - 0x4f8];
-    u8 x4fa;
-    u8 x4fb;
+    u8 path_last_point;
+    u8 path_active;
     char p4fc[0x520 - 0x4fc];
-    void *x520;
+    void *squad;
     char p524[0x530 - 0x524];
     s8 queue_n;
     char p531[3];
@@ -72,15 +72,15 @@ struct Character : Class_v80316cf0 {
     Class_v803145bc *x540;
     Class_v803145bc *order_next;
     CombatManager *combat_mgr;
-    Class_v803145bc *x54c;
+    Class_v803145bc *player_input;
     Class_v80316cf0 *x550;
     char p554[0x560 - 0x554];
     Class_v803145bc *reaction_table;
     char p564[0x5d1 - 0x564];
     Flags8 f5d1;
     char p5d2[0x60c - 0x5d2];
-    int x60c;
-    char x610[0x10];
+    int prev_cell;
+    char cell_link[0x10];
 
     void clear_queue();
     void delete_orders();
@@ -148,9 +148,9 @@ inline void Character::delete_orders() {
         delete order_next;
         order_next = 0;
     }
-    if (x54c) {
-        delete x54c;
-        x54c = 0;
+    if (player_input) {
+        delete player_input;
+        player_input = 0;
     }
     if (reaction_table) {
         delete reaction_table;
@@ -182,23 +182,23 @@ extern "C" void fn_800456fc(Character *c) {
         c->order_cur->vf128(c, 0);
         c->order_cur->vf094();
     }
-    fn_800e309c(D_8038f4f4, &c->x450);
-    c->x4fb = 0;
-    c->x4fa = 0;
-    fn_8008ad54(&c->x450, 0);
-    c->x450.f76.f10 = 0;
-    c->x450.f76.f02 = 0;
-    c->x450.f76.f04 = 1;
-    c->x450.f77.f80 = 0;
-    c->x450.f76.f01 = 1;
-    c->x450.f77.f40 = 0;
-    c->x450.x90 = 0;
+    fn_800e309c(D_8038f4f4, &c->path);
+    c->path_active = 0;
+    c->path_last_point = 0;
+    fn_8008ad54(&c->path, 0);
+    c->path.f76.f10 = 0;
+    c->path.f76.f02 = 0;
+    c->path.f76.f04 = 1;
+    c->path.f77.f80 = 0;
+    c->path.f76.f01 = 1;
+    c->path.f77.f40 = 0;
+    c->path.x90 = 0;
     if (c->alliance_group < 0x13) {
         D_80358f58.per_type[c->char_type]--;
         fn_80048ac4(c, 0x13);
     }
-    fn_8004942c(c->x610);
-    c->x60c = 0;
+    fn_8004942c(c->cell_link);
+    c->prev_cell = 0;
     c->clear_queue();
     if (c->combat_mgr) {
         fn_800e52e8(c->combat_mgr, 1);
@@ -220,8 +220,8 @@ extern "C" void fn_800456fc(Character *c) {
             fn_801ed9a8(c->power);
     }
     c->power = 0;
-    if (c->x520)
-        fn_801465ec(c->x520, c);
+    if (c->squad)
+        fn_801465ec(c->squad, c);
     if (c->f23b.f02)
         fn_8006ae90(D_8035b330, c);
     fn_80047150(c);

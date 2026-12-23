@@ -7,7 +7,7 @@
 typedef unsigned int u32;
 struct Progress;
 struct Meter { int x0; int x4; };
-struct O { char p0[0xbc]; Progress *xbc; char pc0[0x4b0]; Meter x570; Meter x578; char p580[4]; int x584; Meter x588; Meter x590; char p598[4]; int x59c; };
+struct O { char p0[0xbc]; Progress *progress; char pc0[0x4b0]; Meter neighbours; Meter neighbour_dist2; char p580[4]; int neighbour_max; Meter enemies; Meter enemy_dist2; char p598[4]; int enemy_max; };
 extern "C" char D_80315fc8[];
 extern "C" void fn_80049b80(Meter *, int, int);
 extern "C" void fn_80049bd8(Meter *);
@@ -32,15 +32,15 @@ static inline Progress *NewProgress(O *o) {
     return p;
 }
 extern "C" void fn_8004029c(O *o) {
-    fn_80049c74(&o->x588);
-    fn_80049bd8(&o->x590);
-    fn_80049c74(&o->x570);
-    fn_80049bd8(&o->x578);
-    o->x59c = 50;
-    o->x584 = 50;
-    fn_80049c1c(&o->x588, o->x59c, 0);
-    fn_80049b80(&o->x590, o->x59c, 0);
-    fn_80049c1c(&o->x570, o->x584, 0);
-    fn_80049b80(&o->x578, o->x584, 0);
-    o->xbc = NewProgress(o);
+    fn_80049c74(&o->enemies);
+    fn_80049bd8(&o->enemy_dist2);
+    fn_80049c74(&o->neighbours);
+    fn_80049bd8(&o->neighbour_dist2);
+    o->enemy_max = 50;
+    o->neighbour_max = 50;
+    fn_80049c1c(&o->enemies, o->enemy_max, 0);
+    fn_80049b80(&o->enemy_dist2, o->enemy_max, 0);
+    fn_80049c1c(&o->neighbours, o->neighbour_max, 0);
+    fn_80049b80(&o->neighbour_dist2, o->neighbour_max, 0);
+    o->progress = NewProgress(o);
 }

@@ -34,18 +34,18 @@ extern Gd D_803a7ed0;
 extern int sda_m6630;
 struct Own {
     char p0[0xbc];
-Bc *xbc;
+Bc *progress;
 char pc0[0xe0 - 0xc0];
-char xe0[0x188 - 0xe0];
-    M188 *x188;
+char anim[0x188 - 0xe0];
+    M188 *skeleton;
 char p18c[0x194 - 0x18c];
-    int x194;
-f32 x198;
-f32 x19c;
-f32 x1a0;
-f32 x1a4;
-int x1a8;
-int x1ac;
+    int anim_frame;
+f32 anim_time;
+f32 anim_rate;
+f32 anim_time_prev;
+f32 anim_frame_err;
+int anim_frame_end;
+int anim_id;
     u8 k0 : 1;
 u8 k1 : 1;
 u8 k2 : 1;
@@ -76,17 +76,17 @@ u8 q7 : 1;
     u8 s0 : 1;
 u8 s1 : 1;
     void start(int id, f32 d) {
-        if (k0) fn_8007b3ec(xe0);
-        x1ac = id;
-        x198 = d;
-        x19c = 1.0f;
-        x194 = (int)(x198 / 0.05f);
+        if (k0) fn_8007b3ec(anim);
+        anim_id = id;
+        anim_time = d;
+        anim_rate = 1.0f;
+        anim_frame = (int)(anim_time / 0.05f);
         k0 = 1;
-        x1a0 = x198;
-        x1a8 = x194 + 2;
-        f32 tt = 0.05f * (f32)x1a8;
-        x1a4 = tt - x1a0;
-        FUN_800abb38(xe0, xe0);
+        anim_time_prev = anim_time;
+        anim_frame_end = anim_frame + 2;
+        f32 tt = 0.05f * (f32)anim_frame_end;
+        anim_frame_err = tt - anim_time_prev;
+        FUN_800abb38(anim, anim);
     }
 };
 enum Id { ID_A = 0x1b, ID_B = 0x1c };
@@ -142,9 +142,9 @@ Der_803116a4::Der_803116a4(Own *o, int m) : Mid_8031bc48(o, m) {
             a = 0x6c;
         }
         fn_80056324(o);
-        o->xbc->b1 = 1;
+        o->progress->b1 = 1;
     } else if (x10 == 0) {
-        if (o->x188->x78 && fn_80206120(&sda_m6630, 1) == 0) {
+        if (o->skeleton->x78 && fn_80206120(&sda_m6630, 1) == 0) {
             a = 0x1b;
             b2 = 0x1a;
         } else {
@@ -154,7 +154,7 @@ Der_803116a4::Der_803116a4(Own *o, int m) : Mid_8031bc48(o, m) {
     } else {
         a = 0x184;
     }
-    if (a != o->x1ac && b2 != o->x1ac) {
+    if (a != o->anim_id && b2 != o->anim_id) {
         o->start(a, 0.0f);
     }
 }

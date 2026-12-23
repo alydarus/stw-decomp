@@ -49,27 +49,27 @@ struct G {
 };
 struct BB { char p[0x2c]; E *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 x98; };
 struct A { char p[0x104]; BB *x104; };
-struct E { char p[0x14]; V3 pos; char p20[0x234 - 0x20]; F8 f234; char p235[0x30c - 0x235]; F8 f30c; char p30d[0x548 - 0x30d]; A *x548; char p54c[0x588 - 0x54c]; E **x588; char p58c[4]; float *x590; char p594[4]; int x598; };
+struct E { char p[0x14]; V3 pos; char p20[0x234 - 0x20]; F8 f234; char p235[0x30c - 0x235]; F8 f30c; char p30d[0x548 - 0x30d]; A *combat_mgr; char p54c[0x588 - 0x54c]; E **enemies; char p58c[4]; float *enemy_dist2; char p594[4]; int enemy_count; };
 extern char D_8035b330[];
 extern "C" G *fn_8006a218(char *, u32);
 extern "C" E *fn_80054bc0(E *o, V3 *dir, f32 r) {
     f32 r2 = r * r;
-    int n = o->x598;
+    int n = o->enemy_count;
     E *e;
     E *best = 0;
     f32 bv = 2.0f + r2;
     s8 i;
     for (i = 0; i < n; i++) {
-        e = *(E **)((char *)o->x588 + i * 4);
+        e = *(E **)((char *)o->enemies + i * 4);
         if (!e) break;
         if (e->f234.a1) continue;
         {
             V3 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
-            f32 w = *(f32 *)((char *)o->x590 + i * 4);
+            f32 w = *(f32 *)((char *)o->enemy_dist2 + i * 4);
             d.Scale(1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z));
             w = w - r2 * (d.x * dir->x + d.z * dir->z);
             A *a;
-            a = e->x548;
+            a = e->combat_mgr;
             if (a) {
                 E *t;
                 BB *b = a->x104;

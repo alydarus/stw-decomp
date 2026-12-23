@@ -18,17 +18,17 @@ struct V4 {
 struct Character {
     /* the same five stores as the helper Goal() in exact 80135100, which uses it twice */
     void SetGoal(const V4 &place) {
-        x2e4 = place;
-        x308.b5 = 1;
+        steer = place;
+        flags308.b5 = 1;
     }
     char p0[0x14 - 0x0];
     V4 position;
     char p24[0x2e4 - 0x24];
-    V4 x2e4;
+    V4 steer;
     char p2f4[0x308 - 0x2f4];
-    Bits x308;
+    Bits flags308;
     char p309[0x30c - 0x309];
-    Bits x30c;
+    Bits state30c;
 };
 struct Reaction {
     char p0[0x4 - 0x0];
@@ -42,7 +42,7 @@ extern "C" void fn_80025130(Reaction *r) {
     Character *target = r->target;
     if (!target) return;
     if (!r->x3a.b3) return;
-    if (!target->x30c.b5) return;
+    if (!target->state30c.b5) return;
     r->owner->SetGoal(target->position);
     r->target = 0;
     r->x3a.b3 = 0;

@@ -27,14 +27,14 @@ struct Ent_PLANT_BOMB;
 struct Character {
     char pad0[0xc4];
     s32 char_type;
-    char padc8[0x239 - 0xc8];
+    char spawner[0x239 - 0xc8];
     Bits flags239;
-    char pad23a[0x24c - 0x23a];
+    char flags23a[0x24c - 0x23a];
     CurActivity activity;
     char pad258[0x53c - 0x258];
     Ent_PLANT_BOMB *order_cur;
     char pad540[0x554 - 0x540];
-    void *x554;
+    void *order_default;
 };
 
 extern "C" void fn_80022930(CurActivity *a, int p1, int p2, int p3);
@@ -58,7 +58,7 @@ struct Ent_PLANT_BOMB {
             c->flags239.b10 = 1;
         fn_800666ac(this);
         if (!flags.b40 && c->order_cur == this)
-            fn_800440ec(c, c->x554, 1);
+            fn_800440ec(c, c->order_default, 1);
     }
     void Think();
 };

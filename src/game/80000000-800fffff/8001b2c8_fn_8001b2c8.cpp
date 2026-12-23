@@ -21,13 +21,13 @@ struct V3 {
 
 struct Ent {
     char p0[0x1ac];
-    int x1ac;
+    int anim_id;
     char p1b0[0x2e4 - 0x1b0];
-    f32 x2e4;
-    f32 x2e8;
-    f32 x2ec;
+    f32 steer_x;
+    f32 steer_y;
+    f32 steer_z;
     char p2f0[0x310 - 0x2f0];
-    void *x310;
+    void *stats;
 };
 
 struct O {
@@ -69,7 +69,7 @@ extern "C" int fn_8001b2c8(O *o, u8 f) {
         if (!f) {
             Ent *e = o->x4;
             V3 *p = (V3 *)o->x20->s36();
-            o->x3c = wrap(atan2f(p->x - e->x2e4, p->z - e->x2ec) - o->x2c, 6.2831855f);
+            o->x3c = wrap(atan2f(p->x - e->steer_x, p->z - e->steer_z) - o->x2c, 6.2831855f);
         }
         if (o->x3c < 0.1f)
             anim = 0x1e;
@@ -78,8 +78,8 @@ extern "C" int fn_8001b2c8(O *o, u8 f) {
         else
             return FUN_8001bbc0(o);
     }
-    if (anim != o->x4->x1ac) {
-        fn_8001b9c8(o, 0.0f, o->x4->x1ac, anim, 1);
+    if (anim != o->x4->anim_id) {
+        fn_8001b9c8(o, 0.0f, o->x4->anim_id, anim, 1);
         return 1;
     }
     return 0;

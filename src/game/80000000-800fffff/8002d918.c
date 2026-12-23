@@ -8,9 +8,9 @@ typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 :
 typedef struct { F8 f; char p[11]; } T;
 typedef struct { char p[8]; float x8; } K8;
 typedef struct { char p[0xc]; K8 *xc[1]; } A188;
-typedef struct E { char p[0x14]; float x14, x18, x1c; char p20[0x188 - 0x20]; A188 *x188; char p18c[0x198 - 0x18c]; float x198; float x19c;
-    char p1a0[0x1ac - 0x1a0]; int x1ac; char p1b0[0x24c - 0x1b0]; F8 f24c; F8 f24d; char p24e[0x254 - 0x24e]; int x254;
-    char p258[0x5c0 - 0x258]; void *x5c0; char p5c4[0x5d0 - 0x5c4]; F8 f5d0; } E;
+typedef struct E { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x188 - 0x20]; A188 *skeleton; char p18c[0x198 - 0x18c]; float anim_time; float anim_rate;
+    char p1a0[0x1ac - 0x1a0]; int anim_id; char p1b0[0x24c - 0x1b0]; F8 f24c; F8 f24d; char p24e[0x254 - 0x24e]; int activity_id;
+    char p258[0x5c0 - 0x258]; void *aim_target; char p5c4[0x5d0 - 0x5c4]; F8 f5d0; } E;
 typedef struct Q { int *x0; int x4; } Q;
 typedef struct W { Q *q; u8 x4; char p5[0x18 - 5]; float x18, x1c, x20; } W;
 typedef struct S { char p[0x20]; E *x20; char p24[0x58 - 0x24]; W *x58; } S;
@@ -73,8 +73,8 @@ u8 fn_8002d918(S *s) {
         e = s->x20;
         if (e->f24c.a1) {
             busy = 1;
-        } else if (e->x254 == 0x1e) {
-            if ((e->x188->xc[e->x1ac]->x8 - e->x198) / e->x19c < 0.2f) {
+        } else if (e->activity_id == 0x1e) {
+            if ((e->skeleton->xc[e->anim_id]->x8 - e->anim_time) / e->anim_rate < 0.2f) {
                 if (PressedA(&s->x58->q)) sda_m77d0 = 0;
                 if (PressedC(&s->x58->q)) sda_m77d0 = 1;
             }
@@ -93,7 +93,7 @@ u8 fn_8002d918(S *s) {
     if (which != 4) {
     id = AttackSound(which);
     e = s->x20;
-    if (e->f5d0.a0) at = e->x5c0;
+    if (e->f5d0.a0) at = e->aim_target;
     else at = fn_800543cc(e, &s->x58->x18, 1, 0, 0, sda2_m7cc0);
     if (id == 0x62) {
         E *t;
@@ -105,9 +105,9 @@ u8 fn_8002d918(S *s) {
             float dy = w->x1c * k;
             float dx = w->x18 * k;
             t = s->x20;
-            pos.z = t->x1c + dz;
-            pos.y = t->x18 + dy;
-            pos.x = t->x14 + dx;
+            pos.z = t->pos_z + dz;
+            pos.y = t->pos_y + dy;
+            pos.x = t->pos_x + dx;
             p.x = pos.x;
             p.y = pos.y;
             p.z = pos.z;

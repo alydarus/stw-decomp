@@ -26,12 +26,12 @@ typedef struct Entity80034250 {
 struct Character80034250 {
     u8 x0[0x239];
     u8 x239_hi : 3, x239_bit4 : 1, x239_lo : 4;
-    u8 x23a[0x24c - 0x23a];
+    u8 flags23a[0x24c - 0x23a];
     Activity80034250 rise;
-    u8 x24d[0x53c - 0x24d];
-    Entity80034250 *x53c;
+    u8 activity_flags2[0x53c - 0x24d];
+    Entity80034250 *order_cur;
     u8 x540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 void fn_800227f0(Activity80034250 *, int);
 void fn_800440ec(Character80034250 *, int, int);
@@ -53,7 +53,7 @@ void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Entity80034250 *ent, int arg) {
         chr->x239_bit4 = 1;
     }
     fn_800666ac(ent, arg);
-    if (!ent->bit6 && chr->x53c == ent) {
-        fn_800440ec(chr, chr->x554, 1);
+    if (!ent->bit6 && chr->order_cur == ent) {
+        fn_800440ec(chr, chr->order_default, 1);
     }
 }

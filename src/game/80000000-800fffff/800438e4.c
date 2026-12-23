@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct U { char p[0x10]; float x10; } U;
 typedef struct M { char p[0xcc]; float a0; char pd0[0xc]; float a1; char pe0[0xc]; float a2; char pf0[0x3cc - 0xf0]; float b0; char p3d0[0xc]; float b1; char p3e0[0xc]; float b2; } M;
-typedef struct O { char p[0xbc]; U *xbc; char pc0[0x18c - 0xc0]; M *x18c; } O;
+typedef struct O { char p[0xbc]; U *progress; char pc0[0x18c - 0xc0]; M *bone_matrices; } O;
 extern O *sda_m7708;
 extern float sda_m8000;
 extern char sda_m6630;
@@ -28,12 +28,12 @@ void fn(O *o, float f) {
     if (t > 3.1415927f) t = 3.1415927f;
     flag = 0;
     n = (int)((0.5f * sda_m8000) * (0.31830987f * (3.1415927f - t)));
-    if (o == sda_m7708 && o->xbc->x10 > 0.0f) {
+    if (o == sda_m7708 && o->progress->x10 > 0.0f) {
         n >>= 2;
         flag = 1;
     }
     if (fn_80206140(&sda_m6630, 0, n + 1) != 0) return;
-    m = o->x18c;
+    m = o->bone_matrices;
     set4(&a, m->b0, m->b1, m->b2, w);
     set4(&b, m->a0, m->a1, m->a2, w);
     p = a.y < b.y ? &a : &b;

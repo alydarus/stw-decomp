@@ -5,13 +5,13 @@ typedef float f32;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct O {
-    char p0[0x14]; V4 x14; char p24[0x58 - 0x24]; V4 x58; char p68[0xc4 - 0x68]; int xc4;
-    char pc8[0x218 - 0xc8]; f32 x218; f32 x21c; char p220[0x234 - 0x220]; F8 f234; F8 f235; F8 f236; char p237[3]; F8 f23a;
-    char p23b[0x240 - 0x23b]; u8 x240; char p241[0x308 - 0x241]; F8 f308;
-    char p309[0x564 - 0x309]; int x564; int x568; F8 f56c; F8 f56d; char p56e[0x580 - 0x56e]; int x580;
-    char p584[0x598 - 0x584]; int x598; char p59c[0x5a4 - 0x59c]; f32 x5a4, x5a8, x5ac; char p5b0[4]; int x5b4;
-    char p5b8[0x60c - 0x5b8]; void *x60c; char x610[4]; void *x614; char p618[0xe40 - 0x618]; char xe40[0x2c];
-    u8 xe6c; char pe6d[3]; f32 xe70, xe74, xe78;
+    char p0[0x14]; V4 pos; char p24[0x58 - 0x24]; V4 prev_pos; char p68[0xc4 - 0x68]; int char_type;
+    char pc8[0x218 - 0xc8]; f32 wall_time; f32 slope_time; char p220[0x234 - 0x220]; F8 f234; F8 f235; F8 f236; char p237[3]; F8 f23a;
+    char p23b[0x240 - 0x23b]; u8 hang_time; char p241[0x308 - 0x241]; F8 f308;
+    char p309[0x564 - 0x309]; int ladder; int x568; F8 f56c; F8 f56d; char p56e[0x580 - 0x56e]; int neighbour_count;
+    char p584[0x598 - 0x584]; int enemy_count; char p59c[0x5a4 - 0x59c]; f32 push_x, push_y, push_z; char p5b0[4]; int attack_target;
+    char p5b8[0x60c - 0x5b8]; void *prev_cell; char cell_link[4]; void *cell; char p618[0xe40 - 0x618]; char xe40[0x2c];
+    u8 sliding; char pe6d[3]; f32 slide_vel_x, slide_vel_y, slide_vel_z;
 } O;
 extern struct { char p[0x61]; u8 x61; } D_803a64dc;
 typedef struct Cell { char b[0x110]; } Cell;
@@ -28,17 +28,17 @@ extern void fn_8006da6c(void *, O *, const V4 *);
 extern void fn_8006e4c4(void *, O *, const V4 *);
 extern void fn_800e23d8(void *);
 static inline void save(O *o) {
-    o->x58.x = o->x14.x;
-    o->x58.y = o->x14.y;
-    o->x58.z = o->x14.z;
-    o->x58.w = o->x14.w;
-    o->x60c = o->x614;
+    o->prev_pos.x = o->pos.x;
+    o->prev_pos.y = o->pos.y;
+    o->prev_pos.z = o->pos.z;
+    o->prev_pos.w = o->pos.w;
+    o->prev_cell = o->cell;
 }
 static inline void reset2(O *o, int z) {
-    o->x5b4 = z;
-    o->x598 = z;
-    o->x580 = z;
-    o->x564 = z;
+    o->attack_target = z;
+    o->enemy_count = z;
+    o->neighbour_count = z;
+    o->ladder = z;
     o->x568 = z;
     o->f56c.a1 = z;
     o->f56c.a2 = z;
@@ -50,28 +50,28 @@ static inline void reset2(O *o, int z) {
     o->f56d.a1 = z;
     o->f56c.a6 = z;
     o->f56d.a2 = z;
-    o->x5a4 = 0.0f;
-    o->x5a8 = 0.0f;
-    o->x5ac = 0.0f;
+    o->push_x = 0.0f;
+    o->push_y = 0.0f;
+    o->push_z = 0.0f;
     o->f236.a3 = z;
 }
 static inline void reset1(O *o, u8 k, int z, int one) {
-    o->xe6c = z;
-    o->xe70 = 0.0f;
-    o->xe74 = 0.0f;
-    o->xe78 = 0.0f;
+    o->sliding = z;
+    o->slide_vel_x = 0.0f;
+    o->slide_vel_y = 0.0f;
+    o->slide_vel_z = 0.0f;
     o->f308.a0 = z;
     o->f308.a1 = z;
     o->f308.a4 = z;
-    o->x218 = 0.0f;
-    o->x21c = 0.0f;
+    o->wall_time = 0.0f;
+    o->slope_time = 0.0f;
     o->f235.a2 = z;
     o->f23a.a2 = z;
     o->f235.a3 = z;
     o->f236.a7 = one;
     if (k) {
         o->f234.a0 = z;
-        o->x240 = z;
+        o->hang_time = z;
     }
 }
 void fn_80045e44(O *o, const V4 *p, u8 k) {
@@ -83,34 +83,34 @@ void fn_80045e44(O *o, const V4 *p, u8 k) {
         t.z = p->z;
         t.w = p->w;
         fn_800461a8(o, &t);
-        o->x14.x = t.x;
-        o->x14.y = t.y;
-        o->x14.z = t.z;
-        o->x14.w = t.w;
+        o->pos.x = t.x;
+        o->pos.y = t.y;
+        o->pos.z = t.z;
+        o->pos.w = t.w;
         if (!D_803a64dc.x61) {
             void *g;
-            if (o->xc4 == 0) fn_8006d630(o->x60c, o, &o->x58, p);
-            fn_8006e0ac(o->x60c, o, &o->x58, p);
-            g = o->x614;
-            if (o->xc4 == 0) fn_8006d83c(g, o, &o->x58, p);
-            fn_8006e2b8(g, o, &o->x58, p);
+            if (o->char_type == 0) fn_8006d630(o->prev_cell, o, &o->prev_pos, p);
+            fn_8006e0ac(o->prev_cell, o, &o->prev_pos, p);
+            g = o->cell;
+            if (o->char_type == 0) fn_8006d83c(g, o, &o->prev_pos, p);
+            fn_8006e2b8(g, o, &o->prev_pos, p);
         }
     } else {
         Cell *cell;
         f32 kk;
         unsigned gx, gz;
         o->f234.a3 = 1;
-        o->x14.x = p->x;
-        o->x14.y = p->y;
-        o->x14.z = p->z;
-        o->x14.w = p->w;
+        o->pos.x = p->x;
+        o->pos.y = p->y;
+        o->pos.z = p->z;
+        o->pos.w = p->w;
         kk = 320.0f;
-        gx = (unsigned)(int)(kk + o->x14.x) >> 4;
-        gz = (unsigned)(int)(kk + o->x14.z) >> 4;
+        gx = (unsigned)(int)(kk + o->pos.x) >> 4;
+        gz = (unsigned)(int)(kk + o->pos.z) >> 4;
         cell = &sda_m7538[gx][gz];
-        if (o->x614) fn_80049390(o->x610, cell);
-        else fn_800494a0(o->x610, cell);
-        if (o->xc4 == 0) fn_8006da6c(cell, o, p);
+        if (o->cell) fn_80049390(o->cell_link, cell);
+        else fn_800494a0(o->cell_link, cell);
+        if (o->char_type == 0) fn_8006da6c(cell, o, p);
         fn_8006e4c4(cell, o, p);
     }
     save(o);

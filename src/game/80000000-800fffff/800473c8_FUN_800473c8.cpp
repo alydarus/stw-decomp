@@ -25,14 +25,14 @@ struct O {
     char p[0x14];
     V3 pos;
     char p20[0x50 - 0x20];
-    f32 x50;
-    f32 x54;
+    f32 yaw;
+    f32 scale;
     char p58[0x68 - 0x58];
     M44 m68;
     char pa8[0xc4 - 0xa8];
-    int xc4;
+    int char_type;
     char pc8[0xe0 - 0xc8];
-    Xe0 xe0;
+    Xe0 anim;
     char p1b8[0x1d8 - 0x1b8];
     V4 v1d8;
     char p1e8[0x233 - 0x1e8];
@@ -77,7 +77,7 @@ extern "C" void FUN_800473c8(O *o) {
     V3 *p = &o->pos;
     o->v1d8 = V4(D_803849c8.pos.x - p->x, D_803849c8.pos.y - p->y, D_803849c8.pos.z - p->z);
     if (o->f233.b3) {
-        if (o->xc4 == 0x39)
+        if (o->char_type == 0x39)
             fn_800478b8(o);
         else
             fn_800477d0(o);
@@ -85,11 +85,11 @@ extern "C" void FUN_800473c8(O *o) {
     }
     sda_m74f0++;
     if (o->f239.b5)
-        scale_trans(&o->xe0.m, &o->m68, o->x54, p);
+        scale_trans(&o->anim.m, &o->m68, o->scale, p);
     else
-        fn_80049d68(&o->xe0, o->x50, o->x54, p);
-    fn_8007abfc(&o->xe0);
-    if (o->xc4 == 0x39)
+        fn_80049d68(&o->anim, o->yaw, o->scale, p);
+    fn_8007abfc(&o->anim);
+    if (o->char_type == 0x39)
         fn_800478b8(o);
     else
         fn_800477d0(o);

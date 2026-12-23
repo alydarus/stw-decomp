@@ -18,7 +18,7 @@ struct Character {
     char p0[0xe0];
     AnimPlayer anim;
     char p19c[0x236 - 0x19c];
-    Bits x236;
+    Bits flags236;
     /* the animation runs again from its first frame */
     void RestartAnim() {
         anim.time = 0.0f;
@@ -45,5 +45,5 @@ struct Act02_Stand : Activity {
 extern "C" void fn_8001e704(Activity *, Vec4 *);
 void Act02_Stand::AnimEnded() {
     owner->RestartAnim();
-    if (owner->x236.b2) fn_8001e704(this, &goal);
+    if (owner->flags236.b2) fn_8001e704(this, &goal);
 }

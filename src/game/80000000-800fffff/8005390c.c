@@ -8,22 +8,22 @@ typedef struct B { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; } B;
 typedef struct C { char p[0x58]; float x58; char p5c[0x84 - 0x5c]; float x84; } C;
 typedef struct A {
     char p[0x18];
-    float x18;
+    float pos_y;
     char p1c[0xc4 - 0x1c];
-    int xc4;
+    int char_type;
     char pc8[0x233 - 0xc8];
-    struct F8 x233;
+    struct F8 flags233;
     char p234[0x23a - 0x234];
-    struct F8 x23a;
+    struct F8 flags23a;
     char p23b[0x24c - 0x23b];
-    struct F8 x24c;
-    struct F8 x24d;
+    struct F8 activity_flags;
+    struct F8 activity_flags2;
     char p24e[0x310 - 0x24e];
-    char x310[0x370 - 0x310];
-    B *x370;
+    char health[0x370 - 0x310];
+    B *last_hitter;
     char p374[0x5e4 - 0x374];
-    B *x5e4;
-    int x5e8;
+    B *last_attacker;
+    int last_attacker_uid;
     char p5ec[0xe50 - 0x5ec];
     char xe50[4];
 } A;
@@ -41,30 +41,30 @@ extern void fn_80020e54(struct F8 *, B *, V3 *, int);
 extern double cos(double);
 extern double sin(double);
 void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
-    a->x370 = b;
-    a->x5e4 = b;
-    if (b) a->x5e8 = b->x6;
-    if (a->x233.a1) return;
+    a->last_hitter = b;
+    a->last_attacker = b;
+    if (b) a->last_attacker_uid = b->x6;
+    if (a->flags233.a1) return;
     fn_8015a234(b, a);
-    if (!a->x23a.a6) {
+    if (!a->flags23a.a6) {
         fn_8015e46c(a, 0xf, -1);
         if (b) {
             if (b == sda_m7708) fn(a);
             else fn_801cef68(b);
         }
     }
-    fn_8009f650(a->x310, b);
+    fn_8009f650(a->health, b);
     fn_80040824(a, b, 0);
-    if (a->xc4 == 0 || b->xc4 == 0) {
+    if (a->char_type == 0 || b->xc4 == 0) {
         fn_800e288c(a->xe50);
         fn_800404ac(sda_m7708);
     }
     if (f7) {
-        struct F8 *p = &a->x24c;
+        struct F8 *p = &a->activity_flags;
         p[0].a1 = 1;
         p[0].a4 = 1;
         p[1].a3 = 1;
-        if (!f6 && a->x18 < 2.0f + c->x58) {
+        if (!f6 && a->pos_y < 2.0f + c->x58) {
             fn_80021b9c(p);
         } else {
             V3 v;
@@ -79,7 +79,7 @@ void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
             co = sin(ang);
             v.x = v.x * s + v.z * co;
             v.z = vx * -co + v.z * s;
-            fn_80020e54(&a->x24c, b, &v, 1);
+            fn_80020e54(&a->activity_flags, b, &v, 1);
         }
     }
 }

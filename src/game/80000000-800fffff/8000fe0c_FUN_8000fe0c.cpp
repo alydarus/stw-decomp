@@ -25,11 +25,11 @@ struct V3 {
 struct C0 { char p0[0x1d]; u8 x1d; };
 struct B { char p0[0x14]; V3 x14; };
 struct A {
-    char p0[0x14]; V3 x14;
-    char p20[0x50 - 0x20]; f32 x50;
-    char p54[0xc0 - 0x54]; C0 *xc0; int xc4;
-    char pc8[0x198 - 0xc8]; f32 x198;
-    char p19c[0x5c0 - 0x19c]; B *x5c0;
+    char p0[0x14]; V3 pos;
+    char p20[0x50 - 0x20]; f32 yaw;
+    char p54[0xc0 - 0x54]; C0 *power; int char_type;
+    char pc8[0x198 - 0xc8]; f32 anim_time;
+    char p19c[0x5c0 - 0x19c]; B *aim_target;
     char p5c4[0x5cc - 0x5c4]; int x5cc;
     char p5d0[0x5f0 - 0x5d0]; VO *x5f0;
 };
@@ -59,36 +59,36 @@ extern "C" void FUN_8000fe0c(O *o) {
     V3 d;
     u8 r = 0;
     u8 has = 0;
-    if (o->x14 == 2 && o->x4->xc4 == 0) {
-        if (o->x4->xc0->x1d) {
+    if (o->x14 == 2 && o->x4->char_type == 0) {
+        if (o->x4->power->x1d) {
             fn_800495f0(o->x4, 0x100);
         } else {
             fn_800495f0(o->x4, 8);
         }
         VO *t = fn_8005650c(o->x4);
         if (t) {
-            d = *(V3 *)t->s36() - o->x4->x14;
+            d = *(V3 *)t->s36() - o->x4->pos;
             has = 1;
         }
     } else {
         a = o->x4;
-        if (a->x5c0) {
-            d = a->x5c0->x14 - a->x14;
+        if (a->aim_target) {
+            d = a->aim_target->x14 - a->pos;
             has = 1;
         }
     }
-    switch (o->x4->xc4) {
+    switch (o->x4->char_type) {
     case 0:
     case 0xe:
     case 0xf:
     case 0x37:
         {
             u8 hit = 0;
-            if (!o->x19 && o->x4->x198 > 0.05f) {
+            if (!o->x19 && o->x4->anim_time > 0.05f) {
                 hit = 1;
                 o->x19 = 1;
             }
-            if (!o->x1a && o->x4->x198 > 0.3f) {
+            if (!o->x1a && o->x4->anim_time > 0.3f) {
                 hit = 1;
                 o->x1a = 1;
             }
@@ -101,9 +101,9 @@ extern "C" void FUN_8000fe0c(O *o) {
     if (has) {
         r = fn_8001001c(o, (f32)fn_802d1ea0(d.x, d.z));
     }
-    if (o->x14 == 2 && o->x4->xc4 == 0) {
+    if (o->x14 == 2 && o->x4->char_type == 0) {
         if (r) {
-            fn_80147f40(&D_803a871c, o->x4->x50);
+            fn_80147f40(&D_803a871c, o->x4->yaw);
         }
         D_803a871c.xa9 = 1;
     }

@@ -12,7 +12,7 @@ typedef struct Ent {
     char p0[0xbc];
     Progress *progress;
     char pc0[0x5c0 - 0xc0];
-    void *x5c0;
+    void *aim_target;
     char p5c4[0x5d0 - 0x5c4];
     u8 busy : 1;
     char p5d1[0xea0 - 0x5d1];
@@ -48,7 +48,7 @@ extern "C" void fn_8002c480(Ctl *c)
         e = c->ent;
         if (busy_of(e)) {
             e->busy = 0;
-            e->x5c0 = 0;
+            e->aim_target = 0;
         }
     }
     if (FUN_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->x2c) {

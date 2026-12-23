@@ -40,20 +40,20 @@ typedef struct A
   char p0[0x14];
   V3 pos;
   char p20[0x234 - 0x20];
-  F8 x234;
+  F8 flags234;
   char p235;
-  F8 x236;
+  F8 flags236;
   char p237[0x24c - 0x237];
   S s;
   char p258[0x2d8 - 0x258];
-  char x2d8[0x30c - 0x2d8];
-  F8 x30c;
+  char walk[0x30c - 0x2d8];
+  F8 state30c;
   char p30d[0x53c - 0x30d];
-  struct T *x53c;
+  struct T *order_cur;
   char p540[0x570 - 0x540];
-  struct A **x570;
+  struct A **neighbours;
   char p574[0x580 - 0x574];
-  int x580;
+  int neighbour_count;
 } A;
 typedef struct T
 {
@@ -142,7 +142,7 @@ inline static u8 busy(A *a)
 inline static u8 gone(A *a)
 {
   u8 r = 0;
-  if (a->x30c.a1 || a->x30c.a0)
+  if (a->state30c.a1 || a->state30c.a0)
     r = 1;
   return r;
 }
@@ -150,7 +150,7 @@ inline static u8 gone(A *a)
 inline static u8 tryo(T *o, T *t, A *a)
 {
   u8 r;
-  if (((o->x98 != 0.0f) || (o->xb4 != 0)) || o->x20->x236.a3)
+  if (((o->x98 != 0.0f) || (o->xb4 != 0)) || o->x20->flags236.a3)
   {
     r = 0;
   }
@@ -167,8 +167,8 @@ inline static u8 tryo(T *o, T *t, A *a)
 }
 
 
-static inline A *Member(A *a, int k) { return a->x570[k]; }
-static inline int count(A *a) { return a->x580; }
+static inline A *Member(A *a, int k) { return a->neighbours[k]; }
+static inline int count(A *a) { return a->neighbour_count; }
 static inline void say(T *t)
 {
         if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(t))
@@ -180,13 +180,13 @@ static inline void say(T *t)
 }
 static inline void check(T *t, A *b)
 {
-      if (b->x30c.a1 || b->x30c.a0)
+      if (b->state30c.a1 || b->state30c.a0)
       {
         fn_80066f40(D_8035b330, t->x90, t->x20);
       }
       else
       {
-        T *c = b->x53c;
+        T *c = b->order_cur;
         if ((c != 0) && (c->x18 == 0x1e))
         {
           if (near(t))
@@ -209,7 +209,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
   a = t->x20;
   if (!busy(a))
     return;
-  if (a->x234.a0)
+  if (a->flags234.a0)
     return;
   if (t->x90 != 0)
   {
@@ -222,7 +222,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
   switch (t->xb4)
   {
     case 3:
-      if (fn_800edea0(t->x20->x2d8, t->xa0, 1.0f, 0xe))
+      if (fn_800edea0(t->x20->walk, t->xa0, 1.0f, 0xe))
         fn_80030f30(t);
       break;
     case 2:
@@ -284,12 +284,12 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       else
       {
         t->x98 = 0.0f;
-        if (!t->x20->x236.a3)
+        if (!t->x20->flags236.a3)
         {
           for (i = 0; i < count(t->x20); i++)
           {
             A *b = Member(t->x20, i);
-            T *o = b->x53c;
+            T *o = b->order_cur;
             if ((o != 0) && (o->x18 == 0x1d))
             {
               if (tryo(o, t, t->x20))
@@ -309,7 +309,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       else
       {
         t->x94 = 0.0f;
-        if (t->x20->x236.a3)
+        if (t->x20->flags236.a3)
           fn_8002ff3c(t);
         else
           fn_80030d44(t);

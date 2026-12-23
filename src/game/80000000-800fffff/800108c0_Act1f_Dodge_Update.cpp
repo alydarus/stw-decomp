@@ -61,21 +61,21 @@ struct S_e0 {
 
 struct T_4 {
     u8 gap0[0x14];
-    V x14;
+    V pos;
     u8 gap24[0x2c];
-    f32 x50;
+    f32 yaw;
     u8 gap54[0x54];
-    f32 xa8;
+    f32 radius;
     u8 gapac[0x18];
-    int xc4;
+    int char_type;
     u8 gapc8[0x18];
-    S_e0 xe0;
+    S_e0 anim;
     u8 gap1b4[0x10];
-    u8 x1c4;
+    u8 yawChanged;
     u8 gap1c5[0x14b];
-    T_800108c0_310 *x310;
+    T_800108c0_310 *stats;
     u8 gap314[0x13c];
-    u8 x450[0x90];
+    u8 path[0x90];
 };
 
 extern "C" {
@@ -109,31 +109,31 @@ static inline f32 limit(f32 v, f32 lo, f32 hi)
     return v;
 }
 
-static inline f32 read_x50(const T_4 *w) { return w->x50; }
+static inline f32 read_x50(const T_4 *w) { return w->yaw; }
 
 static inline void set_x50(T_4 *w, f32 v)
 {
-    if (w->x50 != v)
-        w->x1c4 = 1;
-    w->x50 = v;
+    if (w->yaw != v)
+        w->yawChanged = 1;
+    w->yaw = v;
 }
 
 static inline void update_xe0(T_4 *w, int id, f32 rate)
 {
-    if (w->xe0.xd0.bit0)
-        fn_8007b3ec(&w->xe0);
-    w->xe0.xcc = id;
-    w->xe0.xb8 = 0.0f;
-    w->xe0.xbc = rate;
-    w->xe0.xb4 = (int)(w->xe0.xb8 / 0.05f);
-    w->xe0.xd0.bit0 = 1;
-    w->xe0.xc0 = w->xe0.xb8;
-    w->xe0.xc8 = w->xe0.xb4 + 2;
+    if (w->anim.xd0.bit0)
+        fn_8007b3ec(&w->anim);
+    w->anim.xcc = id;
+    w->anim.xb8 = 0.0f;
+    w->anim.xbc = rate;
+    w->anim.xb4 = (int)(w->anim.xb8 / 0.05f);
+    w->anim.xd0.bit0 = 1;
+    w->anim.xc0 = w->anim.xb8;
+    w->anim.xc8 = w->anim.xb4 + 2;
     {
-        f32 end = 0.05f * (f32)w->xe0.xc8;
-        w->xe0.xc4 = end - w->xe0.xc0;
+        f32 end = 0.05f * (f32)w->anim.xc8;
+        w->anim.xc4 = end - w->anim.xc0;
     }
-    FUN_800abb38(&w->xe0, &w->xe0);
+    FUN_800abb38(&w->anim, &w->anim);
 }
 
 struct O_800108c0 {
@@ -153,7 +153,7 @@ struct O_800108c0 {
 
 extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
 {
-    S_800108c0 *cur = activity->x4->xe0.xa8->xc[activity->x18];
+    S_800108c0 *cur = activity->x4->anim.xa8->xc[activity->x18];
     u8 repeat;
     int next;
     T_4 *w;
@@ -168,28 +168,28 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             d.z = cur->x1c;
             V probe;
             int res;
-            d.y = 0.5f + activity->x4->xa8;
+            d.y = 0.5f + activity->x4->radius;
             {
                 f32 ang, sn, cs, ox;
                 ox = d.x;
-                ang = activity->x4->x50;
+                ang = activity->x4->yaw;
                 cs = cos(ang);
                 sn = sin(ang);
                 d.x = d.x * cs + d.z * sn;
                 d.z = ox * -sn + d.z * cs;
             }
-            probe = activity->x4->x14 + d;
-            if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((T_4 *)activity->x24->vf0b0())->xc4 == 0) {
-                if (fn_8008a36c(activity->x4->xa8, activity->x4->x450, 0, &probe, -2, 1)) {
+            probe = activity->x4->pos + d;
+            if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((T_4 *)activity->x24->vf0b0())->char_type == 0) {
+                if (fn_8008a36c(activity->x4->radius, activity->x4->path, 0, &probe, -2, 1)) {
                     res = 1;
                     repeat = 1;
                 } else {
                     res = 0;
                 }
             } else if (d.x * d.x + d.z * d.z < 25.0f) {
-                res = fn_8004918c(activity->x4->xa8, activity->x4, 0, &probe);
+                res = fn_8004918c(activity->x4->radius, activity->x4, 0, &probe);
             } else {
-                if (fn_800601dc(sda_m7538, 0.0f, &activity->x4->x14, &d, 2, 0))
+                if (fn_800601dc(sda_m7538, 0.0f, &activity->x4->pos, &d, 2, 0))
                     res = 1;
                 else
                     res = 0;
@@ -260,7 +260,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             activity->x15 = 2;
             rate = 1.0f;
             me = activity->x4;
-            spd = me->x310->xc;
+            spd = me->stats->xc;
             if (spd > 0.0f) {
                 rate = spd / (cur->x10 / cur->x8);
                 if (rate > 2.0f)
@@ -282,14 +282,14 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             } else if (activity->x24 != 0) {
                 w = activity->x4;
                 V *at = activity->x24->vf098();
-                f32 ez = at->z - w->x14.z;
-                f32 ex = at->x - w->x14.x;
+                f32 ez = at->z - w->pos.z;
+                f32 ex = at->x - w->pos.x;
                 f32 d2 = ex * ex + ez * ez;
                 if (d2 > 9.0f) {
                     f32 face = norm_angle((f32)fn_802d1ea0(ex, ez), 6.2831855f);
                     T_4 *me = activity->x4;
-                    if (me->xc4 != 0 && d2 < 25.0f) {
-                        f32 now = me->x50;
+                    if (me->char_type != 0 && d2 < 25.0f) {
+                        f32 now = me->yaw;
                         f32 half = norm_angle(face - now, 6.2831855f);
                         half *= 0.5f;
                         face = norm_angle(half + now, 6.2831855f);

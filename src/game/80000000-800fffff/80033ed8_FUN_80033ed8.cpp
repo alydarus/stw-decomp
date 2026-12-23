@@ -8,9 +8,9 @@ typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Anim { Bits x0; char p1[7]; int x8; };
 struct Entity { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual int v36(); };
-struct Unit { char p0[0x24c]; Anim x24c; bool Moving() {
+struct Unit { char p0[0x24c]; Anim activity; bool Moving() {
         bool moving = false;
-        if (x24c.x0.b5 || x24c.x0.b6) moving = true;
+        if (activity.x0.b5 || activity.x0.b6) moving = true;
         return moving;
     } };
 struct O { char p0[0x20]; Unit *x20; char p24[0x40]; f32 x64; char p68[0xc]; u32 x74; };
@@ -21,11 +21,11 @@ extern "C" u8 fn_80066434(Entity *);
 extern "C" Entity *fn_8006a218(void *, u32);
 extern "C" void fn_80033ed8(O *o) {
     Unit *u = o->x20;
-    Anim *anim = &u->x24c;
+    Anim *anim = &u->activity;
     if (anim->x8 != 5 && u->Moving()) {
         if (o->x74) {
             Entity *e = fn_8006a218(D_8035b330, o->x74);
-            if (e && fn_80066434(e)) fn_8001fdd8(&o->x20->x24c, e->v36(), 388, 0.0f);
+            if (e && fn_80066434(e)) fn_8001fdd8(&o->x20->activity, e->v36(), 388, 0.0f);
         } else {
             fn_8001fe58(anim, 388, o->x64);
         }

@@ -16,8 +16,8 @@ struct Actor {
 };
 struct Character {
     char p0[0x2d8 - 0x0];
-    int x2d8;
-    int x2dc;
+    int walk_activity;
+    int walk_state;
 };
 /* vtable 8031269c */
 struct Ent_ACT_ATTACK_INANIMATE {
@@ -28,8 +28,8 @@ struct Ent_ACT_ATTACK_INANIMATE {
     void *user;
 };
 static inline void SetIdle(Character *c) {
-    c->x2d8 = 211;
-    c->x2dc = 0;
+    c->walk_activity = 211;
+    c->walk_state = 0;
 }
 extern char D_8035b330[];
 extern "C" Actor *fn_8006a218(void *, u32);

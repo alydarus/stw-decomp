@@ -39,7 +39,7 @@ typedef struct Ch {
     char p258[0x310 - 0x258];
     BattleStats *stats;
     char p314[0x348 - 0x314];
-    int x348;
+    int attack_state;
 } Ch;
 
 f32 fn_80012ad0(f32 *v);
@@ -68,7 +68,7 @@ u8 fn_80047c3c(Ch *a, Ch *b)
     if (a->activity != 0x20) return 0;
     if (b->char_type == 0 && b->power->active) return 0;
     if (a->char_type == 0 && a->power->active) return 0;
-    if (a->x348 == 0 || b->x348 == 0) return 0;
+    if (a->attack_state == 0 || b->attack_state == 0) return 0;
     if (a->stats->uninterruptible_attacks || unblockable(a->stats) || a->f235.b08) return 0;
     if (b->stats->uninterruptible_attacks || unblockable(b->stats) || b->f235.b08) return 0;
     ad = a->skeleton->anim_data[a->current_anim];

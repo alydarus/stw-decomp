@@ -70,13 +70,13 @@ struct S;
 typedef struct G {
     char p0[0x239]; BF b239;
     char p23a[0x24c - 0x23a]; BF b24c;
-    char p24d[0x2d8 - 0x24d]; int x2d8; int x2dc;
+    char p24d[0x2d8 - 0x24d]; int walk_activity; int walk_state;
     char p2e0[0x308 - 0x2e0]; BF b308;
-    char p309[0x53c - 0x309]; struct S *x53c;
-    char p540[0x554 - 0x540]; int x554;
-    char p558[0x588 - 0x558]; int *x588;
-    char p58c[4]; f32 *x590;
-    char p594[4]; int x598;
+    char p309[0x53c - 0x309]; struct S *order_cur;
+    char p540[0x554 - 0x540]; int order_default;
+    char p558[0x588 - 0x558]; int *enemies;
+    char p58c[4]; f32 *enemy_dist2;
+    char p594[4]; int enemy_count;
 } G;
 typedef struct S {
     char p0[0x1c]; BF b1c;
@@ -100,9 +100,9 @@ extern "C" u8 fn_8003aee0(G *, int, f32);
 extern "C" void fn_80040824(G *, int, int);
 static inline u8 chk(G *g)
 {
-    if (g->x598 == 0) return 0;
-    if (*g->x590 < sda2_m7c78) return 1;
-    return fn_8003aee0(g, *g->x588, sda2_m7c70);
+    if (g->enemy_count == 0) return 0;
+    if (*g->enemy_dist2 < sda2_m7c78) return 1;
+    return fn_8003aee0(g, *g->enemies, sda2_m7c70);
 }
 extern "C" void fn_8002ff3c(S *s)
 {
@@ -112,8 +112,8 @@ extern "C" void fn_8002ff3c(S *s)
     if (g->b24c.f2 || g->b24c.f1) act = 1;
     if (!act) return;
     if (s->x5c == 0) {
-        g->x2d8 = 0xd3;
-        g->x2dc = 0;
+        g->walk_activity = 0xd3;
+        g->walk_state = 0;
         if (s->x64 == 0) {
             s->x64 = fn_8006a218(D_8035b330, s->x60);
             s->x68 = s->x64->fe8();
@@ -142,7 +142,7 @@ extern "C" void fn_8002ff3c(S *s)
         }
     }
     if (s->x5c == 1) {
-        if (fn_800ed910(&s->x20->x2d8, &s->x78, s->x88, sda2_m7c70 == s->x54, s->x6c, s->x70))
+        if (fn_800ed910(&s->x20->walk_activity, &s->x78, s->x88, sda2_m7c70 == s->x54, s->x6c, s->x70))
             s->x5c = 2;
     }
     if (s->x5c == 2) {
@@ -180,12 +180,12 @@ extern "C" void fn_8002ff3c(S *s)
         h = s->x20;
         if (s->x50 != 0) h->b239.f3 = 1;
         fn_800666ac(s);
-        if (!s->b1c.f1 && h->x53c == s) fn_800440ec(h, h->x554, 1);
+        if (!s->b1c.f1 && h->order_cur == s) fn_800440ec(h, h->order_default, 1);
     } else if (s->b74) {
         g = s->x20;
-        if (g->x598 != 0) {
-            if (*g->x590 < sda2_m7c78 || fn_8003aee0(g, *g->x588, sda2_m7c70))
-                fn_80040824(s->x20, *s->x20->x588, 0);
+        if (g->enemy_count != 0) {
+            if (*g->enemy_dist2 < sda2_m7c78 || fn_8003aee0(g, *g->enemies, sda2_m7c70))
+                fn_80040824(s->x20, *s->x20->enemies, 0);
         }
     }
 }

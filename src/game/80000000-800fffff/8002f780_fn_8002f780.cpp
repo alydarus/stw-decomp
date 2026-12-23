@@ -33,14 +33,14 @@ struct CurActivity_8002f780 {
 struct Character_8002f780 {
     u8 pad0[0x14];
     V3_8002f780 pos;
-    u8 pad20[0x239 - 0x20];
+    u8 pos_w[0x239 - 0x20];
     Bits_8002f780 flags239;
-    u8 pad23a[0x24c - 0x23a];
+    u8 flags23a[0x24c - 0x23a];
     CurActivity_8002f780 activity;
     u8 pad258[0x53c - 0x258];
     void *order_cur;
     u8 pad540[0x554 - 0x540];
-    void *x554;
+    void *order_default;
 };
 struct Act_8002f780;
 extern "C" void fn_80021730(CurActivity_8002f780 *a, void *p, s32 k);
@@ -65,7 +65,7 @@ struct Act_8002f780 {
             c->flags239.b10 = 1;
         fn_800666ac(this);
         if (!flags.b40 && c->order_cur == this)
-            fn_800440ec(c, c->x554, 1);
+            fn_800440ec(c, c->order_default, 1);
     }
 };
 

@@ -20,19 +20,19 @@ struct Power {
 struct Fighter {
     char p0[0x14];
     Vec4 position;
-    Vec4 x24;
+    Vec4 vel;
     char p34[0x50 - 0x34];
     float heading;
     char p54[0xbc - 0x54];
     Power *power;
     char pc0[0x233 - 0xc0];
-    u8 x233;
+    u8 flags233;
     char p234[0x254 - 0x234];
     int motion;
     char p258[0x34c - 0x258];
     int mode;
     char p350[0x56c - 0x350];
-    Bits x56c;
+    Bits flags56c;
 };
 struct Pad { int *number; int connected; };
 /* where the stick points, as a direction on the floor and how far it is pushed */
@@ -148,7 +148,7 @@ void fn_8002add4(Control *c) {
     f = c->fighter;
     motion = f->motion;
     if (motion == 0x37 || motion == 0xcb) {
-        if ((f->x233 & 1) && (stick = c->stick)->pushed) {
+        if ((f->flags233 & 1) && (stick = c->stick)->pushed) {
             float k = stick->amount * stick->amount;
             step.z = stick->direction.z * k;
             step.y = stick->direction.y * k;
@@ -157,7 +157,7 @@ void fn_8002add4(Control *c) {
             fn_800555f0(c->fighter, &push);
         }
     } else if (motion == 0x38) {
-        if ((f->x233 & 1) && (stick = c->stick)->pushed) {
+        if ((f->flags233 & 1) && (stick = c->stick)->pushed) {
             float k = stick->amount * stick->amount;
             float speed = sda_m7fac;
             step.Set(stick->direction.x * k, stick->direction.y * k, stick->direction.z * k);
@@ -172,20 +172,20 @@ void fn_8002add4(Control *c) {
         stick = c->stick;
         if (stick->pushed) {
             if (StickY(stick) < -0.1f) {
-                f->x56c.b0 = 1;
+                f->flags56c.b0 = 1;
                 turn = 1.0f;
-                c->fighter->x56c.b7 = 0;
+                c->fighter->flags56c.b7 = 0;
             } else if (StickY(stick) > 0.1f) {
-                f->x56c.b0 = 0;
+                f->flags56c.b0 = 0;
                 turn = -1.0f;
-                c->fighter->x56c.b7 = 0;
+                c->fighter->flags56c.b7 = 0;
             }
         } else {
-            f->x56c.b7 = 1;
+            f->flags56c.b7 = 1;
         }
         step.Set(0.0f, turn, 0.0f);
-        c->fighter->x24 = step;
-        if (JustPressed(c->stick)) c->fighter->x56c.b6 = 1;
+        c->fighter->vel = step;
+        if (JustPressed(c->stick)) c->fighter->flags56c.b6 = 1;
     }
     {
         Power *power = c->fighter->power;

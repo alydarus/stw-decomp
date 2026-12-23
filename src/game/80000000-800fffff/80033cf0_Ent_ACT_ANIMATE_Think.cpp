@@ -20,14 +20,14 @@ struct Activity {
 };
 struct Character {
     char p0[0x239 - 0x0];
-    Bits x239;
+    Bits flags239;
     char p23a[0x24c - 0x23a];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
     char p2cc[0x53c - 0x2cc];
     Ent_ACT_ANIMATE *order;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 /* vtable 80313248 */
 struct Ent_ACT_ANIMATE {
@@ -58,9 +58,9 @@ void fn_800666ac(Ent_ACT_ANIMATE *);
 static inline void Finish(Ent_ACT_ANIMATE *o) {
     o->x1c.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->x239.b4 = 1;
+    if (o->x50) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
+    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 struct Clock { f32 now; f32 step; int x8; f32 xc; f32 x10; };
 extern Clock D_80360434;

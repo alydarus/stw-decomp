@@ -30,11 +30,11 @@ struct Skeleton { char p0[0x61c]; int damage_table; };
 struct Character {
     char p0[6]; u16 uid; char p8[0x14 - 8]; float x, y, z; char p20[0x50 - 0x20]; float yaw; char p54[0xbc - 0x54];
     PlayerProgress *progress; PowerState *power; int char_type; char pc8[0x188 - 0xc8]; Skeleton *skeleton;
-    char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x233 - 0x1b0]; Bits x233, x234, x235;
-    char p236[0x239 - 0x236]; Bits x239, x23a; char p23b[0x24c - 0x23b]; Activity activity;
-    char p258[0x30c - 0x258]; Bits x30c; char p30d[3]; HealthStats *stats; void *x314; char p318[2]; short hp, x31c;
-    char p31e[0x34c - 0x31e]; int health_mode; char p350[0x370 - 0x350]; Character *x370; char p374[0x548 - 0x374];
-    CombatManager *combat_mgr; char p54c[0x5d0 - 0x54c]; Bits x5d0; char p5d1[0x5e4 - 0x5d1]; Character *x5e4; int x5e8;
+    char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x233 - 0x1b0]; Bits flags233, flags234, flags235;
+    char p236[0x239 - 0x236]; Bits flags239, flags23a; char p23b[0x24c - 0x23b]; Activity activity;
+    char p258[0x30c - 0x258]; Bits state30c; char p30d[3]; HealthStats *stats; void *health_owner; char p318[2]; short hp, shield_strength;
+    char p31e[0x34c - 0x31e]; int health_mode; char p350[0x370 - 0x350]; Character *last_hitter; char p374[0x548 - 0x374];
+    CombatManager *combat_mgr; char p54c[0x5d0 - 0x54c]; Bits flags5d0; char p5d1[0x5e4 - 0x5d1]; Character *last_attacker; int last_attacker_uid;
     char p5ec[0x5f4 - 0x5ec]; int weapon_kind;
     u32 GetAttackDamage(u16 *impact, u8 *deny_remap, Character *victim);
 };
@@ -97,7 +97,7 @@ static inline int Round(float f) {
 }
 static inline u8 CannotReact(const Character *c) {
     u8 is = 0;
-    if (c->x5d0.b3 || c->health_mode == 2 || c->health_mode == 4 || c->x233.b0) is = 1;
+    if (c->flags5d0.b3 || c->health_mode == 2 || c->health_mode == 4 || c->flags233.b0) is = 1;
     return is;
 }
 /* a player takes damage scaled by the difficulty; same block at 0x8004e0a0 in 8004dedc */
@@ -108,7 +108,7 @@ static inline int onVictim(const Character *victim, int dmg) {
 /* the character is hurt by its own blow */
 void fn_8004e4f4(Character *c) {
     float w;  /* ORIGINAL READS UNSET VALUE: f31 is stored to at.w at 0x8004e7e8 and never written */
-    if (!c->x233.b1 && !CannotReact(c)) {
+    if (!c->flags233.b1 && !CannotReact(c)) {
         u16 impact;
         u8 deny_remap;
         int dmg = onVictim(c, c->GetAttackDamage(&impact, &deny_remap, c));

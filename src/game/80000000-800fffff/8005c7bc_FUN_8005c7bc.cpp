@@ -6,13 +6,13 @@ typedef unsigned char u8;
 typedef short s16;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Order;
-struct Character { char p0[0x220]; s16 x220; char p222[0x11]; Bits x233; char p234[0x14]; Character *x248; char p24c[0x2f8]; Order *x544; };
+struct Character { char p0[0x220]; s16 x220; char p222[0x11]; Bits flags233; char p234[0x14]; Character *x248; char p24c[0x2f8]; Order *order_next; };
 struct Pool { char p0[0x4c4]; Character *x4c4; };
 extern "C" void fn_80206810(Order *);
 extern "C" void fn_8005c7bc(Pool *o, int id) {
     Character *next;
     for (Character *c = o->x4c4; c; c = next) {
         next = c->x248;
-        if (c->x233.b4 && id == c->x220) fn_80206810(c->x544);
+        if (c->flags233.b4 && id == c->x220) fn_80206810(c->order_next);
     }
 }

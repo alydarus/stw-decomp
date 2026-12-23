@@ -26,7 +26,7 @@ struct Flags_8000f84c {
 
 struct O_8000f84c {
     u8 pad0[0x1b0];
-    Flags_8000f84c x1b0;
+    Flags_8000f84c anim_flags;
     u8 pad1b1[3];
     f32 x1b4;
 };
@@ -37,6 +37,6 @@ extern "C" void fn_8000f84c(f32 *out, O_8000f84c *o, const V3_8000f84c *v) {
     f32 drop = -(0.011f * len);
     pitch += drop;
     *out = pitch;
-    o->x1b0.m40 = 1;
+    o->anim_flags.m40 = 1;
     o->x1b4 = *out;
 }

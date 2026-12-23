@@ -13,17 +13,17 @@ struct Character {
     char pc0[0xc4 - 0xc0];
     int character;
     char pc8[0x1b0 - 0xc8];
-    Bits x1b0;
+    Bits anim_flags;
     char p1b1[0x233 - 0x1b1];
-    Bits x233;
-    u8 x234;
-    Bits x235;
-    Bits x236;
+    Bits flags233;
+    u8 flags234;
+    Bits flags235;
+    Bits flags236;
     char p237[0x5b4 - 0x237];
-    int x5b4;
+    int attack_target;
     char p5b8[0x5d0 - 0x5b8];
-    Bits x5d0;
-    Bits x5d1;
+    Bits flags5d0;
+    Bits flags5d1;
 };
 struct Activity {
     int x0;
@@ -41,20 +41,20 @@ void fn_8018a99c(void *, Character *);
 struct Activity_80311bc0 : Activity {
     virtual ~Activity_80311bc0() {
         Character *c = owner;
-        c->x5d1.b6 = 0;
-        if (c->x5d1.b7) {
+        c->flags5d1.b6 = 0;
+        if (c->flags5d1.b7) {
             if (c->character != 0) fn_8018a99c(D_803c6124, c);
             else fn_8018a870(D_803c6124, c);
         }
-        owner->x5b4 = 0;
-        owner->x235.b3 = 0;
-        owner->x1b0.b6 = 0;
+        owner->attack_target = 0;
+        owner->flags235.b3 = 0;
+        owner->anim_flags.b6 = 0;
         if (owner->character == 0) {
-            owner->x236.b5 = 1;
+            owner->flags236.b5 = 1;
             owner->flags->b3 = 0;
             owner->flags->b1 = 0;
         } else {
-            owner->x236.b2 = 0;
+            owner->flags236.b2 = 0;
         }
     }
 };
@@ -64,8 +64,8 @@ struct Activity_80311bac : Activity_80311bc0 {
 };
 Activity_80311bac::~Activity_80311bac() {
     Character *c = owner;
-    c->x5d0.b0 = c->x5d0.b2 = c->x5d0.b1 = 0;
+    c->flags5d0.b0 = c->flags5d0.b2 = c->flags5d0.b1 = 0;
     c = owner;
-    c->x233.b1 = 1;
-    c->x233.b0 = 0;
+    c->flags233.b1 = 1;
+    c->flags233.b0 = 0;
 }

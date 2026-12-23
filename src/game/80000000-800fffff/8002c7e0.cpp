@@ -20,7 +20,7 @@ struct Xbc { char p0[8]; f32 x8; };
 struct Owner { char p0[0x14]; V3 pos; char p20[0x50 - 0x20]; f32 x50; char p54[0xbc - 0x54]; Xbc *xbc; };
 struct Person {
     virtual void v8();
-    char p4[0x233 - 4]; Bits x233, x234; char p235[0x239 - 0x235]; Bits x239;
+    char p4[0x233 - 4]; Bits flags233, flags234; char p235[0x239 - 0x235]; Bits flags239;
 };
 struct Thing {
     virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc(); virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc(); virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc(); virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec(); virtual void vf0(); virtual void vf4(); virtual void vf8(); virtual void vfc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130();
@@ -75,7 +75,7 @@ static inline u8 Pressed5(KeyRef **key) {
 }
 /* the DOL makes a 0 / 1 value first and tests that (li r4, 0 at 0x8002c9d0, clrlwi. at 0x8002c9e8) */
 static inline u8 Only233b1(const Person *p) {
-    return p->x233.b1 && !p->x233.b3;
+    return p->flags233.b1 && !p->flags233.b3;
 }
 /* 0 / 1 value as above (li r0, 0 at 0x8002ca54, clrlwi. at 0x8002ca78) */
 static inline u8 HasXbc(const Owner *o) {
@@ -107,9 +107,9 @@ extern "C" void fn_8002c7e0(S *s) {
         p = t->AsPerson();
         if ((s->o->pos - *t->Position()).LengthSq() > 900.0f) lost = 1;
         if (p) {
-            if (!p->x234.b1 && !p->x239.b0) lost = 1;
+            if (!p->flags234.b1 && !p->flags239.b0) lost = 1;
             if (Only233b1(p)) lost = 1;
-            if (p->x233.b3) lost = 1;
+            if (p->flags233.b3) lost = 1;
         } else {
             g = t->AsThing();
             if (g) {

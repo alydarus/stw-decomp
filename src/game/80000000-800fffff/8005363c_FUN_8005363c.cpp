@@ -55,10 +55,10 @@ struct Character {
     Skel *skel;
     M44 *bones;
     char p190[0x224 - 0x190];
-    f32 x224;
+    f32 ground_y;
     char p228[0x233 - 0x228];
-    BF8 x233;
-    BF8 x234;
+    BF8 flags233;
+    BF8 flags234;
     char p235[0x24c - 0x235];
     Activities act;
     char p24e[0x310 - 0x24e];
@@ -88,15 +88,15 @@ extern "C" void FUN_8005363c(Character *o, Character *q) {
     act->b4 = 1;
     act->c3 = 1;
     if (m == 3) {
-        o->x233.b6 = 1;
-        o->x233.b7 = 0;
+        o->flags233.b6 = 1;
+        o->flags233.b7 = 0;
         V4 p = o->pos;
-        f32 d = p.y - o->x224;
-        p.y = o->x224;
+        f32 d = p.y - o->ground_y;
+        p.y = o->ground_y;
         o->pos = p;
-        o->x234.b0 = 0;
+        o->flags234.b0 = 0;
         if (o->stats->x7a.b7) {
-            o->x233.b4 = 1;
+            o->flags233.b4 = 1;
             fn_80054124(D_804792c0, o);
         }
         o->x180 = d;

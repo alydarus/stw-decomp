@@ -17,14 +17,14 @@ struct Activity {
 };
 struct Character {
     char p0[0x239 - 0x0];
-    Bits x239;
+    Bits flags239;
     char p23a[0x24c - 0x23a];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
     char p2cc[0x53c - 0x2cc];
     Order_80313394 *order;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 /* vtable 80313394 */
 struct Order_80313394 {
@@ -48,9 +48,9 @@ void fn_800666ac(Order_80313394 *);
 static inline void Finish(Order_80313394 *o) {
     o->x1c.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->x239.b4 = 1;
+    if (o->x50) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
+    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 extern "C" void fn_800216a8(Activity *, int, int, void *, f32);
 extern "C" void fn_80033ab4(Order_80313394 *o) {

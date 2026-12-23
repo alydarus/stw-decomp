@@ -14,8 +14,8 @@ struct V4 { float x, y, z, w; };
 struct AT { char p[0xc]; void *e[1]; };
 struct Sp { char p0[0x24]; float x24; };
 struct Owner {
-    char p0[0x14]; V4 v; char p24[0x188 - 0x24]; AT *x188; char p18c[0x1ac - 0x18c]; int state; char p1b0[0x2e4 - 0x1b0]; V4 v2e4;
-    char p2f4[0x304 - 0x2f4]; float x304; char p308[0x30c - 0x308]; B8 f30c; char p30d[3]; Sp *x310;
+    char p0[0x14]; V4 v; char p24[0x188 - 0x24]; AT *skeleton; char p18c[0x1ac - 0x18c]; int state; char p1b0[0x2e4 - 0x1b0]; V4 v2e4;
+    char p2f4[0x304 - 0x2f4]; float steer_radius_sq; char p308[0x30c - 0x308]; B8 f30c; char p30d[3]; Sp *stats;
 };
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
@@ -38,8 +38,8 @@ D_803118a4::D_803118a4(Owner *o, int id, int st, unsigned char a, unsigned char 
     o->f30c.b4 = 1;
     f1 = 1;
     f2 = 0;
-    if (r > 0.1f) o->x304 = r * r;
-    else o->x304 = 0.1f * 0.1f;
+    if (r > 0.1f) o->steer_radius_sq = r * r;
+    else o->steer_radius_sq = 0.1f * 0.1f;
     if (r2 < 0.1f) r2 = 0.1f;
     x14 = r2 * r2;
     x20 = a;
@@ -50,7 +50,7 @@ D_803118a4::D_803118a4(Owner *o, int id, int st, unsigned char a, unsigned char 
     else if (st == 0x15) alt = 0x14;
     cur = o->state;
     s = st;
-    if (cur != st && cur != alt && (st == 0x14 || st == 0x15) && o->x188->e[alt]) {
+    if (cur != st && cur != alt && (st == 0x14 || st == 0x15) && o->skeleton->e[alt]) {
         if (fn_80206120(&sda_m6630, 100) > 0x32) s = alt;
     }
     Activity *base = this;
@@ -61,7 +61,7 @@ D_803118a4::D_803118a4(Owner *o, int id, int st, unsigned char a, unsigned char 
     }
     if (x28 <= r * r || x28 <= x14) fn_80018c58(base);
     else if (cur != s && cur != alt) {
-        x34 = o->x310->x24;
+        x34 = o->stats->x24;
         if (x34 > 0.0f) {
             x34 = x34 * fn_80206100(&sda_m6630);
             x24 = 0;
