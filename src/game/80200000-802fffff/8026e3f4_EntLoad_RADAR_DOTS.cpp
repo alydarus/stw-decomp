@@ -1,0 +1,18 @@
+/* EntLoad_RADAR_DOTS @ 8026e3f4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026e3f4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: 80067ad0 calls this for entity type 0x7d (switch on word 1 of the record). The Xbox loader switch (table
+ * at 0x138791) runs the partner 0x13b5a0 for 0x7d next to the text "ET_RADAR_DOTS"; the 69 types named in both
+ * builds have the same numbers (GC names: 8006901c). */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned long size_t;
+struct Q { char p[0x38]; int x38; char x3c[0xa4 - 0x3c]; int xa4; int xa8; int xac; };
+extern char D_8033e328[];
+extern char D_8030daf8[];
+void *operator new(size_t, void *, const char *, int, int);
+struct T { T(void *, u8, u8, bool, int); char d[0x44]; };
+extern "C" T *fn_8026e3f4(void *unused, Q **pp) {
+    Q *q = *pp;
+    return new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) T(q->x3c, q->xa4, q->x38, q->xac, q->xa8);
+}
