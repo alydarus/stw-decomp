@@ -5,7 +5,21 @@
 #pragma exceptions off
 typedef unsigned char u8;
 struct E { float x, y, z, w; E(); };
-struct B { B(int, int);  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); char p4[0x88]; };
-struct D1 : B { E arr[40]; float f[40]; u8 b[40]; D1() : B(0x3b, 0) { signed char i; for (i = 0; i < 40; i++) { arr[i].x = 0.0f; arr[i].y = 0.0f; arr[i].z = 0.0f; b[i] = 0; f[i] = 1.0f; } v35(); } };
-struct D2_80323a9c : D1 { D2_80323a9c(); virtual void v35(); };
+/* the base order: constructor 0x8002ea68, vtable 0x803145BC. f_<address> is the function that table holds in the slot;
+   v29 (+7c) is the destructor and v35 (+94) is replaced by D1 */
+struct Order_803145bc {
+    Order_803145bc(int, int);
+    virtual void f_800666a4(); virtual void f_8002e550(); virtual void f_8002e554(); virtual void f_8002e558(); virtual void f_8002eb34();
+    virtual void f_8002e560(); virtual void f_8002e564(); virtual void f_8002e568(); virtual void f_8002e56c(); virtual void f_8002e570();
+    virtual void f_8002e5a0(); virtual void f_8002e5d0(); virtual void f_8002e600(); virtual void f_8002e630(); virtual void f_8002e660();
+    virtual void f_8002e690(); virtual void f_8002e6c0(); virtual void f_8002e6f0(); virtual void f_8002e720(); virtual void f_8002e750();
+    virtual void f_8002e780(); virtual void f_8002e7b0(); virtual void f_8002e7e0(); virtual void f_8002e810(); virtual void f_8002e840();
+    virtual void f_8002e870(); virtual void f_8002e8a0(); virtual void f_8002e8d0(); virtual void f_8002e900(); virtual void v29();
+    virtual void f_8002e45c(); virtual void f_8002e458(); virtual void f_8002e460(); virtual void f_8002e464(); virtual void f_8002e46c();
+    virtual void v35();
+    char p4[0x88];
+};
+/* vtable 0x80323D34 */
+struct D1 : Order_803145bc { E arr[40]; float f[40]; u8 b[40]; D1() : Order_803145bc(0x3b, 0) { signed char i; for (i = 0; i < 40; i++) { arr[i].x = 0.0f; arr[i].y = 0.0f; arr[i].z = 0.0f; b[i] = 0; f[i] = 1.0f; } v35(); } virtual void v29(); /* 0x80156068 */ virtual void v35(); /* 0x8014c780 */ };
+struct D2_80323a9c : D1 { D2_80323a9c(); virtual void v29(); /* 0x801560fc */ };    /* its table has the v35 of D1 too */
 D2_80323a9c::D2_80323a9c() {}
