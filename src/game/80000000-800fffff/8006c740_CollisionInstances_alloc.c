@@ -1,4 +1,5 @@
-/* CollisionInstances_alloc @ 8006c740 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* CollisionInstances_alloc @ 8006c740 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Evidence: 8006c124 passes the text "collision instances". */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802ee728[] = {
@@ -28,10 +29,15 @@ static const char *const pre_802ee728[] = {
 "GC_HW2_Release_Prefix.h"
 };
 
-extern char D_803174D0[];
-int fn_80268b30(int, int, int, int, int);
-void fn_8006c740(int a0, int a1) {
-    int c0 = fn_80268b30((a1 << 2), ((int)D_803174D0), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
-    (*(int *)(a0)) = c0;
-    (*(int *)((char *)a0 + 0x4)) = a1;
+/* owned array: pointer and element count */
+typedef struct CollisionInstances {
+    int *data;
+    int count;
+} CollisionInstances;
+extern char D_803174D0[];    /* name of this file */
+extern void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+/* name says what the memory is for; the release build does not use it */
+void fn_8006c740(CollisionInstances *a, int n, const char *name) {
+    a->data = fn_80268b30(n * 4, D_803174D0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    a->count = n;
 }

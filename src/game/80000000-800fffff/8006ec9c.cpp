@@ -1,7 +1,7 @@
-/* 8006ec9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006ec9c */
+/* fn_8006ec9c @ 8006ec9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006ec9c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Evidence: +0x44 is the list that 8026a914 fills and +0x4c the one that 8026ab34 fills without a trigger kind (Xbox names of entity types:
+   ET_GRID_COLLISION_CYLINDERS and ET_GRID_COLLISION_RECTANGLES); same names as in 8006e838 and 8006ea44. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef float f32;
@@ -20,7 +20,7 @@ struct E {
     virtual unsigned v160();
 };
 struct L { E *e; char p[0x18]; };
-struct O { char p[0x44]; L *x44; char p48[4]; L *x4c; unsigned x50; unsigned x54; char p58[8]; unsigned x60; };
+struct O { char p[0x44]; L *cylinders; char p48[4]; L *boxes; unsigned box_count; unsigned first; char p58[8]; unsigned end; };
 struct P { char p[0x14]; V3 pos; };
 extern "C" {
 float fn_80012ad0(float *);
@@ -103,15 +103,15 @@ extern "C" u8 fn_8006ec9c(O *o, const P *p, float best, float s, const float *di
     found = 0;
     pos = getpos(p);
     s2 = s * s;
-    n = o->x60;
-    i = o->x54;
+    n = o->end;
+    i = o->first;
     for (; i < n; i++) {
-        E *e = o->x44[i].e;
+        E *e = o->cylinders[i].e;
         BODY
     }
     unsigned j;
-    for (j = 0; j < o->x50; j++) {
-        E *e = o->x4c[j].e;
+    for (j = 0; j < o->box_count; j++) {
+        E *e = o->boxes[j].e;
         BODY
     }
     return found;

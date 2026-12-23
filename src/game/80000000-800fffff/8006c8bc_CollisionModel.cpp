@@ -1,4 +1,4 @@
-/* FUN_8006c8bc @ 8006c8bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8006c8bc @ 8006c8bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 /* Destructor of CollisionModel (the elements of the table destroyed by 800dcc94): the three owned buffers at +0x14,
    +8 and +0 are released (8006c930, 8006b834, 8006c974); the deleting form frees the object (80268d78). */
@@ -8,14 +8,14 @@ struct Buf_8006c974;
 struct Buf_8006b834;
 struct Buf_8006c930;
 extern "C" {
-void fn_8006c974(Buf_8006c974 *);
+void CollisionInstances_free(Buf_8006c974 *);
 void fn_8006b834(Buf_8006b834 *);
-void fn_8006c930(Buf_8006c930 *);
+void CollisionGridElements_free(Buf_8006c930 *);
 }
 struct Buf_8006c974 {
     void *p;
     int n;
-    ~Buf_8006c974() { fn_8006c974(this); }
+    ~Buf_8006c974() { CollisionInstances_free(this); }
 };
 struct Buf_8006b834 {
     void *p;
@@ -25,7 +25,7 @@ struct Buf_8006b834 {
 struct Buf_8006c930 {
     void *p;
     int n;
-    ~Buf_8006c930() { fn_8006c930(this); }
+    ~Buf_8006c930() { CollisionGridElements_free(this); }
 };
 struct CollisionModel {
     Buf_8006c974 x0;
