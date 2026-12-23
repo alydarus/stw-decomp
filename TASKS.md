@@ -22,7 +22,7 @@ the DOL, through `tools/constcheck.py`. A clear difference fails.
 
 ## How to find work
 
-`data/census.csv` has one row per function. The columns `unnamed`, `raw_fields`, `pseudo_c` and `unset_read` are 1
+`data/census.csv` has one row per function. The columns `unnamed`, `raw_fields`, `neutral_fields`, `pseudo_c` and `unset_read` are 1
 where that readability problem is still there; `cls` is `clean` or `hacked`. For example:
 
 ```
@@ -35,13 +35,14 @@ Claim a range or a task before you start (`CONTRIBUTING.md`).
 ## 1. Names
 
 About **7,080** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`.
-About **4,400** read fields by raw offset (`->x1c`, `*(int *)(p + 0x10)`) - census flag `raw_fields`.
+About **1,200** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
+About **2,900** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
 
 - Give a real name only with evidence: a string or assert text in the DOL, an existing header (including the notes
   from the Xbox build), what the callers and callees do, `include/include/game_enums.h`. Cite it in the header comment or
   the pull request.
 - No evidence: use a neutral offset name such as `x3c` in a proper struct, instead of pointer + offset arithmetic.
-  That alone clears `raw_fields`.
+  That alone clears `raw_fields`; the function moves to `neutral_fields` until the fields get real names, which counts as progress.
 - A shared struct changes many functions at once. Run the full `verify_all.py` after a header change.
 
 ## 2. The 26 functions that are not clean
