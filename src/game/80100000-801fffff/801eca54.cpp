@@ -1,10 +1,9 @@
-/* 801eca54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP2Pp */
+/* __ct__1DFP5OwnerP2Pp @ 801eca54  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
+/* v.w is uninitialised in the original: 0x801ecbb4 stores f3 to x2c.w (0x38(r30)) without a prior write to f3 in this constructor. */
 #include "match/ctx.h"
 
-#define ACT_HM
-#define HM 7
-#include "match/FP/this1t/act1h.h"
+#include "match/FP/bitf1t/act1a.h"
 struct V4c { float x, y, z, w; V4c(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };
 struct Mt { float m[16]; };
 extern "C" Mt D_803cc7d0;
@@ -22,8 +21,8 @@ struct D_80331854 : Activity {
 };
 D_80331854::D_80331854(Owner *o, Pp *p) : Activity(o, 170) {
     o->f30c.b4 = 1;
-    bf().b1 = 1;
-    bf().b2 = 0;
+    f1 = 1;
+    f2 = 0;
     o->f236.b5 = 1;
     o->f234.b0 = 1;
     o->x240 = 0;

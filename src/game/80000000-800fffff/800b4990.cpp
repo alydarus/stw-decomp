@@ -1,8 +1,7 @@
-/* 800b4990 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP2Bxf */
+/* __ct__1DFP5OwnerP2Bxf @ 800b4990  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
-#define ACT_ASM
 #include "match/FP/bitf1t/act1a.h"
 struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 struct Bx { char p[6]; unsigned short x6; };
@@ -19,10 +18,10 @@ struct D_8031c0b4 : Activity {
 D_8031c0b4::D_8031c0b4(Owner *o, Bx *b, float f) : Activity(o, 0x47), x10(0) {
     x10 = b;
     if (b) x14 = b->x6;
-    bf().b3 = 0;
-    bf().b1 = 0;
-    bf().b2 = 0;
-    bf().b4 = 0;
+    f3 = 0;
+    f1 = 0;
+    f2 = 0;
+    f4 = 0;
     o->f236.b5 = 1;
     o->f30c.b0 = 1;
     loop(o, 0xc4);

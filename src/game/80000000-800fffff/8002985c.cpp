@@ -1,9 +1,8 @@
-/* 8002985c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP5OwnerUci */
+/* __ct__1DFP5OwnerP5OwnerUci @ 8002985c  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
-#define ACT_AFS
-#include "match/FP/fam11/act1f.h"
+#include "match/FP/bitf1t/act1a.h"
 struct RA { char p[0x3c]; unsigned char x3c; };
 struct AT { char p[0xc]; RA *e[1]; };
 static inline int rndi(float q) {
@@ -20,8 +19,8 @@ D_80311b48::D_80311b48(Owner *o, Owner *t, unsigned char f, int st) : Activity(o
     x20 = 0;
     owner->f30c.b0 = 1;
     owner->f308.b2 = 0;
-    bf().b2 = 0;
-    bf().b1 = 0;
+    f2 = 0;
+    f1 = 0;
     owner->f236.b2 = 0;
     owner->f236.b5 = 0;
     x20 = t;
@@ -33,7 +32,7 @@ D_80311b48::D_80311b48(Owner *o, Owner *t, unsigned char f, int st) : Activity(o
         x30 = ((RA **)(x20->x188 + 0xc))[x20->state]->x3c;
         owner->f233.b6 = 0;
         owner->f233.b7 = 0;
-        bf().b4 = 0;
+        f4 = 0;
         { Owner *w = owner; w->f234.b0 = 1; w->x240 = 0; }
         loopS(owner, st, 1.0f);
         x2c = 1;

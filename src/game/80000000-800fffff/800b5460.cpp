@@ -1,9 +1,8 @@
-/* 800b5460 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerifiPvPv */
+/* __ct__1DFP5OwnerifiPvPv @ 800b5460  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
-#define ACT_AFS
-#include "match/FP/fam11/act1f.h"
+#include "match/FP/bitf1t/act1a.h"
 extern "C" int sda_m6630;
 extern "C" char D_803c8678[], D_80358f58[];
 extern "C" float fn_80206100(void *);
@@ -16,9 +15,9 @@ struct D_8031c08c : Activity {
     virtual void d0();
 };
 D_8031c08c::D_8031c08c(Owner *o, int u, float f, int a, void *b, void *c) : Activity(o, 0xcd) {
-    bf().b2 = 0;
-    bf().b1 = 0;
-    bf().b4 = 0;
+    f2 = 0;
+    f1 = 0;
+    f4 = 0;
     o->f30c.b6 = 1;
     o->f30c.b0 = 1;
     x14 = f;
