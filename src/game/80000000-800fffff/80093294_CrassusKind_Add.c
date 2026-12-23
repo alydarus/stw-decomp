@@ -1,0 +1,15 @@
+/* CrassusKind_Add @ 80093294  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Calls the version of the base class (80097f64).
+   CrassusKind: 8005b5ac builds this class for character type 0x10 (CT_CRASSUS) only, and its constructor 80092bc4 loads
+   from "DATA\CHR_MDLS\CRASSUS\".
+   Add is vtable slot +0x48, named as in the matched 80091bb4 and 80093f24. */
+#include "match/ctx.h"
+
+typedef struct Character Character;
+typedef struct CrassusKind CrassusKind;
+
+void fn_80097f64(CrassusKind *kind, Character *c);
+
+void CrassusKind_Add(CrassusKind *kind, Character *c) {
+    fn_80097f64(kind, c);
+}

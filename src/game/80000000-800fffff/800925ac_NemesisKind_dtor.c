@@ -1,0 +1,109 @@
+/* NemesisKind_dtor @ 800925ac  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800925ac; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Destructor (vtable slot +0x44): sets the tables of the class, frees the meshes, destroys the members and the base class
+   and frees the object when the second argument asks for it.
+   NemesisKind: 8005b5ac builds this class for character type 0x38 (CT_NEMESIS) only, and its constructor 800920dc loads
+   from "DATA\CHR_MDLS\NEMESIS\". */
+#include "match/ctx.h"
+
+typedef struct { f32 m[4][4]; } Mtx44;
+
+typedef struct Character Character;
+
+/* base class of all kinds, constructor 8008e79c; stone: set by 8008e85c when 8005c4a4 turns the kind to stone */
+typedef struct {
+    void *skeletons[10];
+    u8 skeleton_count;
+    char p29[3];
+    char *interfaces[5];
+    f32 size[3];
+    u8 x4c, stone;
+    char *vtable;
+} CharacterKind;
+
+/* the meshes of one weapon, named after the files the constructors load ("standard", "shiney", "metallic", "shadow") */
+typedef struct { u16 count, x2; u32 x4[0x85]; } SkinMesh;    /* 0x218 bytes, see 8020c844 */
+typedef struct {
+    u8 on;
+    SkinMesh standard, shiney, metallic, second;
+    u8 gloss;
+    SkinMesh shadow;
+} ModelSet;
+
+typedef struct { void *set; int index; } TextureRef;    /* arguments of 800845c0 */
+typedef struct { void *x0, *x4; TextureRef *ref; } TextureFile;    /* 8020e388, 8020e424 */
+
+/* a model queued for drawing (800808b8 takes value and list; 80080474 draws it with colour and matrix) */
+typedef struct { u8 r, g, b, a; } Colour;
+typedef struct {
+    int value, list;
+    char *vtable;
+    Colour colour;
+    u8 x10;
+    Mtx44 matrix;
+} Entry_800640a4;
+
+/* vtable 0x8031b6b0, 0x1188 bytes */
+typedef struct {
+    CharacterKind base;
+    TextureFile textures;
+    SkinMesh standard, shiney, x490;    /* 800920dc constructs a third mesh but does not load it */
+    Character *character;
+    int type;
+    ModelSet spear;    /* "spear\variation_2\" */
+    u8 show_item;
+    Entry_800640a4 item;
+} NemesisKind;
+
+/* the class table and the five interface tables behind it */
+static inline void SetVtable(CharacterKind *kind, char *vtable) {
+    kind->vtable = vtable;
+    kind->interfaces[0] = vtable + 8;
+    kind->interfaces[1] = vtable + 0x14;
+    kind->interfaces[2] = vtable + 0x20;
+    kind->interfaces[3] = vtable + 0x2c;
+    kind->interfaces[4] = vtable + 0x38;
+}
+
+extern char D_8031b6b0[], D_80316c4c[];    /* class tables: NemesisKind, CharacterKind */
+extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
+extern void fn_8020da30(SkinMesh *);       /* frees a mesh */
+extern void fn_8020d9e8(SkinMesh *, int);  /* its destructor */
+extern void fn_80268d78(void *);           /* operator delete */
+extern void fn_8003ba70(void *, int);      /* ~Skeleton */
+extern void fn_8020e424(TextureFile *);
+extern void fn_80097ac0(TextureFile *, int);
+
+NemesisKind *NemesisKind_dtor(NemesisKind *kind, short release) {
+    SkinMesh *shadow, *second;
+    if (kind != 0) {
+        SetVtable(&kind->base, D_8031b6b0);
+        fn_8003ba70(kind->base.skeletons[0], 1);
+        fn_8020da30(&kind->standard);
+        fn_8020e424(&kind->textures);
+        fn_8020da30(&kind->shiney);
+        fn_8020da30(&kind->spear.standard);
+        fn_8020da30(&kind->spear.shiney);
+        fn_8020da30(&kind->spear.metallic);
+        fn_8020da30(shadow = &kind->spear.shadow);
+        fn_8020da30(second = &kind->spear.second);
+        if (&kind->item != 0) {
+            kind->item.vtable = D_80316cd0;
+            if (&kind->item != 0) kind->item.vtable = D_80316cc4;
+        }
+        if (&kind->spear != 0) {
+            if (shadow != 0) fn_8020d9e8(shadow, -1);
+            if (second != 0) fn_8020d9e8(second, -1);
+            fn_8020d9e8(&kind->spear.metallic, -1);
+            fn_8020d9e8(&kind->spear.shiney, -1);
+            fn_8020d9e8(&kind->spear.standard, -1);
+        }
+        if (&kind->x490 != 0) fn_8020d9e8(&kind->x490, -1);
+        fn_8020d9e8(&kind->shiney, -1);
+        fn_8020d9e8(&kind->standard, -1);
+        if (&kind->textures != 0) fn_8020e424(&kind->textures);
+        fn_80097ac0(&kind->textures, 0);
+        if (kind != 0) SetVtable(&kind->base, D_80316c4c);
+        if (release > 0) fn_80268d78(kind);
+    }
+    return kind;
+}
