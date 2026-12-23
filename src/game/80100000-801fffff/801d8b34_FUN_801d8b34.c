@@ -1,19 +1,37 @@
-/* FUN_801d8b34 @ 801d8b34  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d8b34 @ 801d8b34  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d87f4 selects the first or second station with +0x55. GC 801d8698 stores
+ * the target at +0x6c from the owner's combat manager (+0x548, character_generated.h).
+ * GC 801d8bb8 calls 800e786c on the same manager with 0, 1, 0. */
 #include "match/ctx.h"
-M2C_UNK fn_800e786c(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
-void fn_801d8b34(char *arg0, u32 arg1, u8 arg2) {
-    u8 var_r5;
+typedef struct Character {
+    char p0[0x548];
+    struct CombatManager *combat_mgr;
+} Character;
 
-    var_r5 = 0;
-    if (arg2 != 0) {
-        if (((u8) M2C_FIELD(arg0, u8 *, 0x55) != 0) && ((u32) M2C_FIELD(arg0, u32 *, 0x6C) == arg1)) {
-            var_r5 = 1;
+typedef struct Order {
+    char p0[0x20];
+    Character *owner;
+    char p24[0x55 - 0x24];
+    u8 atFirst;
+    char p56[0x6c - 0x56];
+    void *target;
+} Order;
+
+void fn_800e786c(struct CombatManager *, int, int, int);
+
+void fn_801d8b34(Order *order, void *target, u8 first)
+{
+    u8 match = 0;
+
+    if (first) {
+        if (order->atFirst && order->target == target) {
+            match = 1;
         }
-    } else if (((u8) M2C_FIELD(arg0, u8 *, 0x55) == 0) && ((u32) M2C_FIELD(arg0, u32 *, 0x6C) == arg1)) {
-        var_r5 = 1;
+    } else if (!order->atFirst && order->target == target) {
+        match = 1;
     }
-    if (var_r5 != 0) {
-        fn_800e786c(M2C_FIELD(M2C_FIELD(arg0, char **, 0x20), s32 *, 0x548), 0, 1, 0);
+    if (match) {
+        fn_800e786c(order->owner->combat_mgr, 0, 1, 0);
     }
 }

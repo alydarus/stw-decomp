@@ -1,14 +1,38 @@
-/* reset_stat_timer @ 801dfb10  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* reset_stat_timer @ 801dfb10  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 800df710 places glow at +0x1160. GC 800df784 and 800df8b0 pass it to
+ * 800e19e0 and 800e19fc, which set and clear active at +8.
+ * GC 800df8b0 clears the clock flag at +8 and resets scale at +0xc (used in 8005cc1c). */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-extern char D_8038D9E0[];
-extern char D_80360434[];
-void fn_801dfb10(f32 *p) {
-    f32 t;
-    if (*(u8 *)(D_8038D9E0 + 0x1168) == 0) {
-        *p = 0.16f;
-        t = *p;
-        *(u8 *)(D_80360434 + 8) = 1;
-        *(f32 *)(D_80360434 + 0xc) = t;
+
+typedef struct Glow {
+    f32 pos;
+    int done;
+    u8 active;
+} Glow;
+
+typedef struct SceneLighting {
+    char p0[0x1160];
+    Glow glow;
+} SceneLighting;
+
+extern SceneLighting D_8038D9E0;
+
+typedef struct Clock {
+    char p0[8];
+    u8 flag;
+    char p9[3];
+    f32 scale;
+} Clock;
+
+extern Clock D_80360434;
+
+void fn_801dfb10(f32 *scale)
+{
+    if (!D_8038D9E0.glow.active) {
+        f32 value;
+        *scale = 0.16f;
+        value = *scale;
+        D_80360434.flag = 1;
+        D_80360434.scale = value;
     }
 }

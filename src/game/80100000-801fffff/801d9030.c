@@ -1,19 +1,61 @@
-/* 801d9030 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d9030 */
+/* 801d9030 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d9030; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d90c4 and character_generated.h place owner at Order +0x20, health at Character
+ * +0x310 and combat_mgr at +0x548. See health_generated.h for stats and battlestats_generated.h
+ * for COMBAT_MODULE_SET and ARROW_BLOCK_SKILL. GC 801d908c and 801d90ac sign-extend the skill. */
 #include "match/ctx.h"
-typedef unsigned char u8; typedef signed char s8;
-typedef struct { char p[0x59]; u8 b59; char q[9]; s8 b63; } Q;
-typedef struct { char p[0x310]; Q *x310; char q[0x548 - 0x314]; void *x548; } P;
-typedef struct { char p[0x20]; P *x20; } O;
-int fn_801d9030(O *o, int a) {
-    P *p = o->x20;
-    Q *q;
-    if (!p->x548) return 2;
-    q = p->x310;
-    if (!q->b59) return 2;
-    switch (a) {
-    case 0: case 1: case 2: return 3;
-    case 3: case 4: if (q->b63 > 0) return 7; return 3;
-    case 5: if (q->b63 > 0) return 7; return 2;
+
+typedef struct BattleStats {
+    char p0[0x59];
+    u8 combat_module_set;
+    char p5a[0x63 - 0x5a];
+    s8 arrow_block_skill;
+} BattleStats;
+
+typedef struct Health {
+    BattleStats *stats;
+} Health;
+
+typedef struct Character {
+    char p0[0x310];
+    Health health;
+    char p314[0x548 - 0x314];
+    struct CombatManager *combat_mgr;
+} Character;
+
+typedef struct Order {
+    char p0[0x20];
+    Character *owner;
+} Order;
+
+int fn_801d9030(Order *order, int event)
+{
+    Character *owner = order->owner;
+    BattleStats *stats;
+
+    if (!owner->combat_mgr) {
+        return 2;
+    }
+    stats = owner->health.stats;
+    if (!stats->combat_module_set) {
+        return 2;
+    }
+
+    switch (event) {
+    case 0:
+    case 1:
+    case 2:
+        return 3;
+    case 3:
+    case 4:
+        if (stats->arrow_block_skill > 0) {
+            return 7;
+        }
+        return 3;
+    case 5:
+        if (stats->arrow_block_skill > 0) {
+            return 7;
+        }
+        return 2;
     }
     return 2;
 }

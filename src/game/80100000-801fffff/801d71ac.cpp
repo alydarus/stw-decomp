@@ -1,26 +1,30 @@
-/* 801d71ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d71ac */
-//CPP
+/* 801d71ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d71ac; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d75e4 walks the 12-byte ladder users at +0xa4. GC 801d71ac sets the second
+ * character and flag passed to 801d729c as 'up' by 801d7034. GC 801d67f8 sets the used bit.
+ * GC 801d7234..48 passes position in r5 and tests the low byte. See character_generated.h
+ * for pos (+0x14) and alliance_group (+0x232).
+ * GC 801d7228 shifts by the alliance group without a range check (22 groups, character_generated.h). */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef unsigned int u32;
+struct Vec4 { f32 x, y, z, w; };
 struct Unit {
     char p0[0x14];
-    char x14[0x21e];
-    u8 team;    /* 0x232: bit number in the table at 0x8038ca98 */
+    Vec4 pos;
+    char p24[0x232 - 0x24];
+    u8 alliance_group;    /* 0x232: bit number in the table at 0x8038ca98 */
 };
 struct Row {
     Unit *unit;
-    void *x4;
+    Unit *other;
     struct {
-        u8 b0 : 1;
+        u8 up : 1;
         u8 used : 1;
         u8 rest : 6;
     } f;
     char p9[3];
-    void Set(void *p, int flag) {
-        x4 = p;
-        f.b0 = flag;
+    void Set(Unit *p, int flag) {
+        other = p;
+        f.up = flag;
     }
 };
 struct Table {
@@ -38,12 +42,12 @@ extern "C" {
 extern u32 D_8038ca98[];
 u8 fn_80049ac4(Unit *, void *, void *, u8);
 }
-extern "C" int fn_801d71ac(Table *o, void *a, void *b, u8 c, u8 team, u32 skip) {
+extern "C" int fn_801d71ac(Table *o, Unit *other, void *point, u8 up, u8 team, u32 skip) {
     for (u32 i = 0; i < o->count; i++) {
         if (i == skip) continue;
         Unit *u;
-        if (o->Get(i, &u) && ((1 << u->team) & D_8038ca98[team]) && fn_80049ac4(u, b, u->x14, c)) {
-            o->rows[i].Set(a, c);
+        if (o->Get(i, &u) && ((1 << u->alliance_group) & D_8038ca98[team]) && fn_80049ac4(u, point, &u->pos, up)) {
+            o->rows[i].Set(other, up);
             return 1;
         }
     }

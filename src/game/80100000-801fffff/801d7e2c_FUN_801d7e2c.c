@@ -1,16 +1,31 @@
-/* FUN_801d7e2c @ 801d7e2c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d7e2c @ 801d7e2c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80075dd0 stores the A-to-B and B-to-A links at +0x9c and +0xa0, then copies
+ * 801d7df0's open results to the node flags. GC 80075fe4 looks up each 12-byte link
+ * by destination at +0. GC 801d7d60 writes the two open bytes at +8. */
 #include "match/ctx.h"
-s32 fn_801d7e2c(char *arg0) {
-    u8 var_r3;
-    char *temp_r4;
 
-    temp_r4 = M2C_FIELD(arg0, char **, 0x9C);
-    var_r3 = 0;
-    if ((temp_r4 != NULL) && ((u8) M2C_FIELD(temp_r4, u8 *, 8) != 0)) {
-        var_r3 = 1;
+typedef struct Link {
+    int destination;
+    int x4;
+    u8 open;
+} Link;
+
+typedef struct Ladder {
+    char p0[0x9c];
+    Link *there;
+    Link *back;
+} Ladder;
+
+s32 fn_801d7e2c(Ladder *ladder)
+{
+    Link *link = ladder->there;
+    u8 open = 0;
+
+    if (link && link->open) {
+        open = 1;
     }
-    if (var_r3 != 0) {
-        return M2C_FIELD(temp_r4, s32 *, 0);
+    if (open) {
+        return link->destination;
     }
     return -1;
 }

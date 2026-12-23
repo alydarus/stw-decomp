@@ -1,5 +1,29 @@
-/* find_idx_12 @ 801d81c8  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* find_idx_12 @ 801d81c8  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801d810c removes the key found here. GC 801d820c appends to the same table
+ * (data +0, capacity +4, count +8). GC 801d8044..58 constructs entries with stride 12. */
 #include "match/ctx.h"
-f32 sdata_zero(void);
-//@ 801d81c8 find_idx_12
-s32 fn_801d81c8(char *p, u32 v) { char *base = *(char **)p; u32 n = *(u32 *)(p + 8); u32 i; for (i = 0; i < n; i++) { u32 k = *(u32 *)(base + i * 12); if (k == v) return i; } return -1; }
+
+typedef struct Entry {
+    u32 key;
+    u32 x4, x8;
+} Entry;
+
+typedef struct Table {
+    Entry *data;
+    u32 cap, count;
+} Table;
+
+s32 fn_801d81c8(Table *table, u32 key)
+{
+    Entry *data = table->data;
+    u32 count = table->count;
+    u32 i;
+
+    for (i = 0; i < count; i++) {
+        u32 entry_key = data[i].key;
+        if (entry_key == key) {
+            return i;
+        }
+    }
+    return -1;
+}
