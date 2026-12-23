@@ -1,5 +1,23 @@
-/* slot_insert @ 801e7d64  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* slot_insert @ 801e7d64  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801efdc0 and 801efe40 forward object pointers. GC 801e7e00 scans +4 slots including holes, while 801e7d64 and 801e7db0 adjust +8. */
 #include "match/ctx.h"
-f32 sdata_zero(void);
-//@ 801e7d64 slot_insert
-s32 fn_801e7d64(char *p, s32 v) { u32 i; for (i = 0; i < *(u32 *)(p + 4); i++) { u32 *a = *(u32 **)p; if (a[i] == 0) { a[i] = v; *(s32 *)(p + 8) += 1; return 1; } } return 0; }
+
+typedef struct T_801e7d64 {
+    void **entries;
+    u32 capacity;
+    s32 count;
+} T_801e7d64;
+
+s32 fn_801e7d64(T_801e7d64 *slots, void *value) {
+    u32 i;
+
+    for (i = 0; i < slots->capacity; i++) {
+        void **entries = slots->entries;
+        if (entries[i] == NULL) {
+            entries[i] = value;
+            slots->count++;
+            return 1;
+        }
+    }
+    return 0;
+}

@@ -1,4 +1,20 @@
-/* stack_push_bounded @ 801e7be0  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* stack_push_bounded @ 801e7be0  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801d8580 and 801d8bd8 pass object pointers. GC 801d8cb8 tests the remaining count at +8. GC 801e7be0 bounds that count by +4. */
 #include "match/ctx.h"
-//@ 801e7be0 stack_push_bounded
-s32 fn_801e7be0(char *p, s32 v) { u32 n = *(u32 *)(p + 8); if (n == *(u32 *)(p + 4)) return 0; *(u32 *)(p + 8) = n + 1; (*(s32 **)p)[n] = v; return 1; }
+
+typedef struct T_801e7be0 {
+    void **entries;
+    u32 capacity;
+    u32 count;
+} T_801e7be0;
+
+s32 fn_801e7be0(T_801e7be0 *list, void *value) {
+    u32 index = list->count;
+
+    if (index == list->capacity) {
+        return 0;
+    }
+    list->count = index + 1;
+    list->entries[index] = value;
+    return 1;
+}

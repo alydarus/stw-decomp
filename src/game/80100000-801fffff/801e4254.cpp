@@ -1,24 +1,42 @@
-/* 801e4254 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFv */
+/* 801e4254 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801e47bc uses player and target at +0x2c/+0x3c. See character_hit_800468e0.h for Character.power, rage_mode and guard. */
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-struct C0 { char p[0x1c]; u8 b1c, b1d; };
-struct O { char p[0xc0]; C0 *xc0; };
-extern "C" bool fn_8003aee0(void *, O *, float);
-struct A { char p[0x2c]; O *x2c; char p30[0xc]; void *x3c; bool f(); };
+struct PowerState {
+    char p0[0x1c];
+    u8 rage_mode;
+    u8 guard;
+};
+
+struct Character {
+    char p0[0xc0];
+    PowerState *power;
+};
+
+extern "C" bool fn_8003aee0(Character *, Character *, float);
+
+struct A {
+    char p0[0x2c];
+    Character *player;
+    char p30[0xc];
+    Character *target;
+    bool f();
+};
+
 bool A::f() {
-    C0 *c;
-    u8 e;
-    u8 d;
-    bool r;
-    r = true;
-    c = x2c->xc0;
-    d = c->b1d;
-    e = c->b1c;
-    if (d == 0 && e == 0) r = false;
-    if (e != 0) return false;
-    if (!r) return true;
-    if (x3c == 0) return true;
-    return !fn_8003aee0(x3c, x2c, 0.95f);
+    PowerState *power;
+    u8 rage_mode;
+    u8 guard;
+    bool ready;
+
+    ready = true;
+    power = player->power;
+    guard = power->guard;
+    rage_mode = power->rage_mode;
+    if (guard == 0 && rage_mode == 0) ready = false;
+    if (rage_mode != 0) return false;
+    if (!ready) return true;
+    if (target == 0) return true;
+    return !fn_8003aee0(target, player, 0.95f);
 }

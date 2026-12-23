@@ -1,26 +1,25 @@
-/* FUN_801e8180 @ 801e8180  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801e8180 @ 801e8180  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80165030 passes two xyz vectors and uses their dot product as a cosine. GC 801e8198 includes the y times zero term. */
 #include "match/ctx.h"
-s32 fn_801e8180(char *arg0, char *arg1, f32 *arg2) {
-    f32 temp_f1;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-    f32 temp_f6;
-    f32 temp_f7;
-    s32 var_r0;
+#include "include/gc_types.h"
 
-    temp_f6 = M2C_FIELD(arg1, f32 *, 8);
-    var_r0 = 0;
-    temp_f3 = M2C_FIELD(arg0, f32 *, 4);
-    temp_f1 = (0.0f);
-    temp_f5 = M2C_FIELD(arg0, f32 *, 0);
-    temp_f4 = M2C_FIELD(arg1, f32 *, 0);
-    temp_f7 = M2C_FIELD(arg0, f32 *, 8);
-    if (((temp_f7 * temp_f4) + ((temp_f5 * -temp_f6) + (temp_f3 * temp_f1))) >= temp_f1) {
-        var_r0 = 1;
+s32 fn_801e8180(const Vec3 *a, const Vec3 *b, f32 *dot) {
+    f32 zero, ay, bx, ax, bz, az;
+    s32 nonnegative;
+
+    bz = b->z;
+    nonnegative = 0;
+    ay = a->y;
+    zero = 0.0f;
+    ax = a->x;
+    bx = b->x;
+    az = a->z;
+
+    if (az * bx + (ax * -bz + ay * zero) >= zero) {
+        nonnegative = 1;
     }
-    if (arg2 != NULL) {
-        *arg2 = (temp_f7 * temp_f6) + ((temp_f5 * temp_f4) + (temp_f3 * M2C_FIELD(arg1, f32 *, 4)));
+    if (dot) {
+        *dot = az * bz + (ax * bx + ay * b->y);
     }
-    return var_r0;
+    return nonnegative;
 }

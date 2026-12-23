@@ -1,25 +1,28 @@
-/* FUN_801e7c14 @ 801e7c14  EXACT GC/2.7 -O4,s (fixptr-s32) - worker B */
+/* FUN_801e7c14 @ 801e7c14  EXACT GC/2.7 -O4,s (fixptr-s32) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801d8bb8 passes both pointers and tests count at +8. The call at 801e7c28 forwards both to 801e7cb8. */
 #include "match/ctx.h"
-s32 fn_801e7cb8();
 
-s32 fn_801e7c14(char *arg0) {
-    s32 temp_r3;
-    s32 temp_r5;
-    u32 temp_r4;
+typedef struct T_801e7be0 {
+    void **entries;
+    u32 capacity;
+    u32 count;
+} T_801e7be0;
 
-    temp_r3 = fn_801e7cb8();
-    if (temp_r3 == -1) {
+s32 fn_801e7cb8(const T_801e7be0 *, void *);
+
+s32 fn_801e7c14(T_801e7be0 *list, void *value) {
+    s32 index = fn_801e7cb8(list, value);
+
+    if (index == -1) {
         return 0;
     }
-    temp_r4 = M2C_FIELD(arg0, u32 *, 8);
-    if ((u32) (temp_r3 + 1) == temp_r4) {
-        *(s32 *)((char *)(M2C_FIELD(arg0, s32 *, 0)) + ((temp_r3 * 4))) = 0;
-        M2C_FIELD(arg0, u32 *, 8) = (u32) (M2C_FIELD(arg0, u32 *, 8) - 1);
+    if ((u32)(index + 1) == list->count) {
+        list->entries[index] = NULL;
+        list->count--;
     } else {
-        M2C_FIELD(arg0, u32 *, 8) = (u32) (temp_r4 - 1);
-        temp_r5 = M2C_FIELD(arg0, s32 *, 0);
-        *(s32 *)((char *)(temp_r5) + ((temp_r3 * 4))) = *(s32 *)((char *)(temp_r5) + ((M2C_FIELD(arg0, u32 *, 8) * 4)));
-        *(s32 *)((char *)(M2C_FIELD(arg0, s32 *, 0)) + ((M2C_FIELD(arg0, u32 *, 8) * 4))) = 0;
+        list->count--;
+        list->entries[index] = list->entries[list->count];
+        list->entries[list->count] = NULL;
     }
     return 1;
 }

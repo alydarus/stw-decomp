@@ -1,7 +1,16 @@
-/* Rage_is_active @ 801ee234  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Rage_is_active @ 801ee234  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* PowerState.rage_mode in character_hit_800468e0.h. GC 801ee32c counts down left (+0x38) and clears the mode. */
 #include "match/ctx.h"
-s32 fn_801ee234(char *arg0) {
-    if (((0.0f) != M2C_FIELD(arg0, f32 *, 0x38)) && ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0)) {
+
+typedef struct PowerState {
+    char p0[0x1c];
+    u8 rage_mode;
+    char p1d[0x38 - 0x1d];
+    f32 left;
+} PowerState;
+
+s32 fn_801ee234(const PowerState *power) {
+    if (power->left != 0.0f && power->rage_mode) {
         return 1;
     }
     return 0;

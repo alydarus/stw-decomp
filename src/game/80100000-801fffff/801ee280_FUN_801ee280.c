@@ -1,15 +1,32 @@
-/* FUN_801ee280 @ 801ee280  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801ee280 @ 801ee280  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ee32c clears left and rage_mode and releases trail then glow via Effects.list (+0x134). See also character_hit_800468e0.h. */
 #include "match/ctx.h"
-extern s32 sda13_m69c0;
-M2C_UNK fn_80275488(s32, char *);
 
-void fn_801ee280(char *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x38) = (f32) (0.0f);
-    M2C_FIELD(arg0, s8 *, 0x1C) = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x6C) != -1) {
-        fn_80275488(sda13_m69c0 + 0x134, arg0 + 0x6C);
+typedef struct PowerState {
+    char p0[0x1c];
+    u8 rage_mode;
+    char p1d[0x38 - 0x1d];
+    f32 left;
+    char p3c[0x68 - 0x3c];
+    s32 glow;
+    s32 trail;
+} PowerState;
+
+typedef struct Effects {
+    char p0[0x134];
+    s32 list[3];
+} Effects;
+
+extern Effects *sda13_m69c0;
+void fn_80275488(void *, s32 *);
+
+void fn_801ee280(PowerState *power) {
+    power->left = 0.0f;
+    power->rage_mode = 0;
+    if (power->trail != -1) {
+        fn_80275488(sda13_m69c0->list, &power->trail);
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x68) != -1) {
-        fn_80275488(sda13_m69c0 + 0x134, arg0 + 0x68);
+    if (power->glow != -1) {
+        fn_80275488(sda13_m69c0->list, &power->glow);
     }
 }

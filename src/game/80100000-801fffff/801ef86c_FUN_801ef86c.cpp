@@ -1,4 +1,5 @@
-/* FUN_801ef86c @ 801ef86c  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* FUN_801ef86c @ 801ef86c  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ef694 stores the target and its Character.uid (+6) at +0x10/+0x14. GC 801ee68c supplies the resource index at +0x18. */
 /* GC 801ef920 stores unset f3 in pos.w; Xbox 1ad6f4..714 assigns 16 bytes and returns a copy by value. */
 /* Target update: while the target is attached (flag bit 0), validate the entity handle (+0x10 pointer, +0x14 id
  * against the entity's u16 id at +6); a dead handle clears flag bit 1 and the pointer. Unless the entity is in
@@ -44,28 +45,28 @@ struct Ent : Character {
 
 struct Tgt {
     V4 pos;
-    Ent *x10;
-    u32 x14;
-    u8 x18;
-    u8 b0 : 1;
+    Ent *target;
+    u32 uid;
+    u8 resource_index;
+    u8 attached : 1;
     u8 b1 : 1;
     u8 b2 : 6;
 };
 
 extern "C" void FUN_801ef86c(Tgt *t)
 {
-    if (!t->b0)
+    if (!t->attached)
         return;
-    if (t->x10 && t->x14 != t->x10->uid)
-        t->x10 = 0;
-    if (!t->x10) {
+    if (t->target && t->uid != t->target->uid)
+        t->target = 0;
+    if (!t->target) {
         t->b1 = 0;
-        t->x10 = 0;
+        t->target = 0;
         return;
     }
-    if (t->x10->activity.id == 0x47)
+    if (t->target->activity.id == 0x47)
         return;
-    t->pos = t->x10->bone().trans();
-    t->x10 = 0;
-    t->b0 = 0;
+    t->pos = t->target->bone().trans();
+    t->target = 0;
+    t->attached = 0;
 }

@@ -1,5 +1,12 @@
-/* FUN_801ed924 @ 801ed924  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801ed924 @ 801ed924  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80044474 passes a PowerState and its Character here. GC 801ee32c reads +0x20 as owner. */
 #include "match/ctx.h"
-void fn_801ed924(char *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+
+typedef struct PowerState {
+    char p0[0x20];
+    struct Character *owner;
+} PowerState;
+
+void fn_801ed924(PowerState *power, struct Character *owner) {
+    power->owner = owner;
 }

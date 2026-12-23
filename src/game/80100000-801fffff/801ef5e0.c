@@ -1,32 +1,62 @@
-/* 801ef5e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ef5e0 */
+/* 801ef5e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ef5e0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ef86c uses the same attached target and bone lookup (character_generated.h, skeleton_generated.h). GC 801ef640 stores incoming f3 as w. */
 #include "match/ctx.h"
-typedef struct { f32 x, y, z, w; } V4;
-typedef struct { char p[0xc]; f32 x; char p10[0xc]; f32 y; char p20[0xc]; f32 z; char p30[0x10]; } M;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[5]; u8 x62a; } C;
-typedef struct { char p[0x188]; C *x188; M *x18c; } B;
-typedef struct { f32 x0, x4, x8, xc; B *x10; char p14[5]; u8 x19 : 1; } A;
-extern M D_803CC888;
-static inline void set4(V4 *o, f32 x, f32 y, f32 z, f32 w) { o->x = x; o->y = y; o->z = z; o->w = w; }
-void fn_801ef5e0(A *a, V4 *out, f32 arg2, f32 arg3, f32 w)
-{
-    u8 k;
-    if (a->x19) {
-        B *b = a->x10;
-        C *c = b->x188;
-        M *m;
-        if (c == 0) {
-            b = (B *)&D_803CC888;
+#include "include/gc_types.h"
+
+typedef struct Slot {
+    Vec4 pos;
+    Character *target;
+    u32 uid;
+    u8 resource_index;
+    u8 attached : 1;
+    u8 b1 : 1;
+} Slot;
+
+#include "include/skeleton_generated.h"
+
+typedef struct Mtx {
+    f32 m[4][4];
+} Mtx;
+
+struct Character {
+    char p0[0x188];
+    struct Skeleton *skeleton;
+    Mtx *bone_matrices;
+};
+
+extern Mtx D_803CC888;
+
+/* GC 801ef600 and 801ef624 reuse the target register r3 for the selected matrix. GC 801ef628..30 loads z/y/x.
+   Callers 801ef50c and 801ef518 only pass pointers. The original f3 parameter models the untouched lane. */
+static inline void set4(Vec4 *out, f32 x, f32 y, f32 z, f32 w) {
+    out->x = x;
+    out->y = y;
+    out->z = z;
+    out->w = w;
+}
+
+void fn_801ef5e0(Slot *slot, Vec4 *out, f32 arg2, f32 arg3, f32 w) {
+    u8 bone;
+
+    if (slot->attached) {
+        Character *target = slot->target;
+        struct Skeleton *skeleton = target->skeleton;
+        Mtx *matrix;
+        if (!skeleton) {
+            target = (Character *)&D_803CC888;
         } else {
-            k = c->x62a;
-            if (k >= c->x4) k = c->x624;
-            b = (B *)&b->x18c[k];
+            bone = skeleton->bone_map[6];
+            if (bone >= skeleton->bone_count) {
+                bone = skeleton->bone_map[0];
+            }
+            target = (Character *)&target->bone_matrices[bone];
         }
-        m = (M *)b;
-        set4(out, m->x, m->y, m->z, w);
+        matrix = (Mtx *)target;
+        set4(out, matrix->m[0][3], matrix->m[1][3], matrix->m[2][3], w);
     } else {
-        out->x = a->x0;
-        out->y = a->x4;
-        out->z = a->x8;
-        out->w = a->xc;
+        out->x = slot->pos.x;
+        out->y = slot->pos.y;
+        out->z = slot->pos.z;
+        out->w = slot->pos.w;
     }
 }

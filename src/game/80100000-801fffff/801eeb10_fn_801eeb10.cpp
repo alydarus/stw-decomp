@@ -1,4 +1,5 @@
-/* fn_801eeb10 @ 801eeb10  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* fn_801eeb10 @ 801eeb10  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801e5bd8 uses TargetList.target at +0x570 and count at +0x580. GC 801eeb50 shifts by team without a range check. */
 /* The same int-to-byte alliance helper is recorded for 80035d04. GC 801eeb48..58 tests the target-team word against the owner-team bit; 801eeb78..a8 rejects the set flags, as in Xbox 101b49..7f. */
 /* Returns the first live, targetable entity of the owner's list that the alliance table lets `me` attack.
  * Xbox pair 0x101b20 (called from 0x102650, pair of fn_801ee918): count loaded once, result cleared first, s8 counter,
@@ -27,10 +28,10 @@ struct T {
 
 struct P {
     char x0[0x570];
-    T **x570;
+    T **target;
     char x574[0xc];
-    int x580;
-    T *get(int i) { return x570[i]; }
+    int count;
+    T *get(int i) { return target[i]; }
 };
 
 extern u32 D_8038ca98[];
@@ -55,7 +56,7 @@ static inline bool targetable(T *me, T *e)
 extern "C" T *fn_801eeb10(void *o, P *p, T *me)
 {
     T *r = 0;
-    for (s8 i = 0; i < p->x580; i++) {
+    for (s8 i = 0; i < p->count; i++) {
         if (p->get(i) && targetable(me, p->get(i))) {
             r = p->get(i);
             break;

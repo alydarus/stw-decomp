@@ -1,11 +1,23 @@
-/* FUN_801ef7b8 @ 801ef7b8  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
+/* FUN_801ef7b8 @ 801ef7b8  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ee68c supplies the resource index and position. GC 801ef694 stores target and uid, 801ef86c checks attachment at +0x19. */
+/* GC 801ef7b8..dc alternates loads and stores through f0, as in the original non-const signature. */
 #include "match/ctx.h"
-struct BF19 { char pad[25]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-void fn_801ef7b8(char *arg0, char *arg1) {
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg1, f32 *, 0xC);
-    ((struct BF19 *)arg0)->b1 = 1;
-    ((struct BF19 *)arg0)->b0 = 0;
+#include "include/gc_types.h"
+
+typedef struct Slot {
+    Vec4 pos;
+    Character *target;
+    u32 uid;
+    u8 resource_index;
+    u8 attached : 1;
+    u8 b1 : 1;
+} Slot;
+
+void fn_801ef7b8(Slot *slot, Vec4 *position) {
+    slot->pos.x = position->x;
+    slot->pos.y = position->y;
+    slot->pos.z = position->z;
+    slot->pos.w = position->w;
+    slot->b1 = 1;
+    slot->attached = 0;
 }

@@ -1,11 +1,20 @@
-/* init_fields @ 801ef66c  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* init_fields @ 801ef66c  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801ee68c supplies the resource index and position. GC 801ef694 stores target and uid, 801ef86c checks attachment at +0x19. */
 #include "match/ctx.h"
-struct BCx { char pad[8]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-struct BEx { char pad[0x352]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-extern s32 sda13_m68a8;
-extern char D_80448BC0[];
-extern char D_803A871C[];
-extern u8 sda13_m6cbd;
-//@ 801ef66c init_fields
-struct BDx { char pad[0x19]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
-void fn_801ef66c(char *p, s8 v) { *(s32 *)(p + 0x10) = 0; *(s8 *)(p + 0x18) = v; ((struct BDx *)p)->a = 0; ((struct BDx *)p)->b = 0; }
+#include "include/gc_types.h"
+
+typedef struct Slot {
+    Vec4 pos;
+    Character *target;
+    u32 uid;
+    u8 resource_index;
+    u8 attached : 1;
+    u8 b1 : 1;
+} Slot;
+
+void fn_801ef66c(Slot *slot, int resource_index) {
+    slot->target = NULL;
+    slot->resource_index = resource_index;
+    slot->attached = 0;
+    slot->b1 = 0;
+}
