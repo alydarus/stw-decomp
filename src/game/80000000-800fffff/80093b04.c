@@ -1,7 +1,6 @@
 /* 80093b04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80093b04 */
-#include "match/ctx.h"
+#include "match/character_kind.h"
 typedef unsigned char u8;
-typedef struct { void *x0; char p4[0x28]; void *x2c, *x30, *x34, *x38, *x3c; float x40, x44, x48; u8 x4c; char p4d[3]; void *x50; int x54, x58, x5c, x60; int x64; int x68; } O;
 typedef struct { char p[0x4c]; u8 cnt[0x55]; char pa1[3]; void *a[0x55]; void *b[0x55]; } G;
 typedef struct { int x0, x4; } Z;
 extern char D_8031b578[];
@@ -10,7 +9,7 @@ extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern u8 sda_m72f3;
-extern void fn_8008e79c(O *);
+extern void fn_8008e79c(CharacterKind *);
 extern void fn_8009799c(void *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
@@ -56,46 +55,41 @@ static u8 CNT[0x55];
 static void *ARA[0x55];
 static void *ARB[0x55];
 void *use_spad(int i) { if (i == 0) return spad; if (i == 1) return CNT; if (i == 2) return ARA; return ARB; }
-O *fn_80093b04(O *o, int k, int a) {
+Kind_8031B578 *fn_80093b04(Kind_8031B578 *o, int k, int a) {
     char buf[0x100];
     void *p;
-    fn_8008e79c(o);
+    fn_8008e79c(&o->base);
     fn_8009799c(&o->x54);
-    o->x50 = D_8031b578;
-    o->x2c = D_8031b578 + 8;
-    o->x30 = D_8031b578 + 0x14;
-    o->x34 = D_8031b578 + 0x20;
-    o->x38 = D_8031b578 + 0x2c;
-    o->x3c = D_8031b578 + 0x38;
+    SetVtable(&o->base, D_8031b578);
     o->x54 = 0;
-    o->x5c = 0;
-    o->x58 = 0;
-    o->x60 = 0;
+    o->list.last = 0;
+    o->list.first = 0;
+    o->list.count = 0;
     if (!sda_m72f3) {
         int i;
         for (i = 0; i < 0x55; i++) CNT[i] = 0;
         sda_m72f3 = 1;
     }
-    o->x64 = k;
+    o->type = k;
     if ((unsigned)(k - 0x2e) <= 1 || k == 0x30) {
-        o->x40 = 1.0f;
-        o->x44 = 3.3f;
-        o->x48 = 1.5f;
+        o->base.size[0] = 1.0f;
+        o->base.size[1] = 3.3f;
+        o->base.size[2] = 1.5f;
     }
-    o->x4c = 1;
+    o->base.x4c = 1;
     strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
     strcat(buf, "2.CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = fn_8003b85c(p, k, buf);
-    o->x0 = p;
-    if (!CNT[o->x64]) {
+    o->base.skeletons[0] = p;
+    if (!CNT[o->type]) {
         strcpy(buf, D_80318280[k]);
         strcat(buf, D_803197c0[k]);
         p = fn_80268b30(0xee4, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) p = idx_8020e104(p);
-        ARB[o->x64] = p;
-        fn_8020daf8(ARB[o->x64], buf, 0);
+        ARB[o->type] = p;
+        fn_8020daf8(ARB[o->type], buf, 0);
         strcpy(buf, D_80318280[k]);
         strcat(buf, D_803197c0[k]);
         p = fn_80268b30(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
@@ -103,10 +97,10 @@ O *fn_80093b04(O *o, int k, int a) {
             ((Z *)p)->x0 = 0;
             ((Z *)p)->x4 = 0;
         }
-        ARA[o->x64] = p;
-        fn_8020e388(ARA[o->x64], buf);
+        ARA[o->type] = p;
+        fn_8020e388(ARA[o->type], buf);
     }
-    CNT[o->x64]++;
-    o->x68 = a;
+    CNT[o->type]++;
+    o->group = a;
     return o;
 }

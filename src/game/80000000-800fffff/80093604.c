@@ -1,20 +1,17 @@
 /* 80093604 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80093604 */
-#include "match/ctx.h"
+#include "match/character_kind.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct M44 { f32 m[4][4]; } M44;
-typedef struct { u8 b0, b1, b2, b3; char name[0x100]; u8 b104; u8 b105; } R;
 typedef struct { int a, b; } P2;
-typedef struct S { char p[0x218]; } S;
 extern char D_80316cc4[], D_80316cd0[];
-extern M44 D_8034c0fc;
+extern Mtx44 D_8034c0fc;
 extern s8 sda_m7939;
 extern char D_80318280[];
 extern char D_80359ce0[];
-extern void idx_8020c7f8(void *);
-extern void fn_8020c844(void *, char *, int);
+extern void idx_8020c7f8(SkinMesh *);
+extern void fn_8020c844(SkinMesh *, char *, int);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void fn_8008ed04(void *, int, char *);
@@ -65,53 +62,24 @@ static const char *const pre_[] = {
 "shield\\variation_2\\",
 "sword\\variation_2\\"
 };
-typedef struct Q {
-    char p0[0x2c];
-    char *x2c, *x30, *x34, *x38, *x3c;
-    char p40[0x50 - 0x40];
-    char *x50;
-    char p54[0xf5c - 0x54];
-    u8 xf5c;
-    char pf5d[3];
-    char xf60[0x1178 - 0xf60];
-    char x1178[0x1390 - 0x1178];
-    char x1390[0x15a8 - 0x1390];
-    char x15a8[0x17c0 - 0x15a8];
-    char x17c0;
-    char p17c1[3];
-    char x17c4[0x19dc - 0x17c4];
-    int x19dc;
-    int x19e0;
-    char *x19e4;
-    u8 x19e8, x19e9, x19ea, x19eb;
-    u8 x19ec;
-    char p19ed[3];
-    M44 x19f0;
-    u8 x1a30;
-} Q;
 extern char D_8031b5e0[];
-extern R D_802f40e0;
-extern void __ct__13Kind_8031B168Fiii(Q *, int, int, int);
-Q *fn_80093604(Q *o) {
+extern ModelChoice D_802f40e0;
+extern void __ct__13Kind_8031B168Fiii(Kind_8031B168 *, int, int, int);
+BeowulfKind *fn_80093604(BeowulfKind *o) {
     struct { int w[0x46]; } tmp;
-    R L;
+    ModelChoice choice;
     char sbuf[0x80];
-    __ct__13Kind_8031B168Fiii(o, 0x35, 10, 0);
-    o->x50 = D_8031b5e0;
-    o->x2c = D_8031b5e0 + 8;
-    o->x30 = D_8031b5e0 + 0x14;
-    o->x34 = D_8031b5e0 + 0x20;
-    o->x38 = D_8031b5e0 + 0x2c;
-    o->x3c = D_8031b5e0 + 0x38;
-    o->xf5c = 0;
-    idx_8020c7f8(o->xf60);
-    idx_8020c7f8(o->x1178);
-    idx_8020c7f8(o->x1390);
-    idx_8020c7f8(o->x15a8);
-    idx_8020c7f8(o->x17c4);
-    o->x19e4 = D_80316cc4;
-    o->x19dc = 0;
-    o->x19e4 = D_80316cd0;
+    __ct__13Kind_8031B168Fiii(&o->single, 0x35, 10, 0);
+    SetVtable(&o->single.base, D_8031b5e0);
+    o->axe.on = 0;
+    idx_8020c7f8(&o->axe.standard);
+    idx_8020c7f8(&o->axe.shiney);
+    idx_8020c7f8(&o->axe.metallic);
+    idx_8020c7f8(&o->axe.second);
+    idx_8020c7f8(&o->axe.shadow);
+    o->item.vtable = D_80316cc4;
+    o->item.value = 0;
+    o->item.vtable = D_80316cd0;
     if (!sda_m7939) {
         D_8034c0fc.m[0][0] = 1.0f;
         D_8034c0fc.m[0][1] = 0.0f;
@@ -131,52 +99,52 @@ Q *fn_80093604(Q *o) {
         D_8034c0fc.m[3][3] = 1.0f;
         sda_m7939 = 1;
     }
-    o->x19f0 = D_8034c0fc;
-    o->x19ec = 0;
-    o->x19e8 = 0xff;
-    o->x19e9 = 0xff;
-    o->x19ea = 0xff;
-    o->x19eb = 0xff;
+    o->item.matrix = D_8034c0fc;
+    o->item.x10 = 0;
+    o->item.colour.r = 0xff;
+    o->item.colour.g = 0xff;
+    o->item.colour.b = 0xff;
+    o->item.colour.a = 0xff;
     fn_8008ed04(tmp.w, 0, D_80318280);
-    L = D_802f40e0;
-    strcpy(L.name, D_80318280);
-    strcat(L.name, "axe\\variation_1\\");
-    if (L.b1) {
-        strcpy(sbuf, L.name);
+    choice = D_802f40e0;
+    strcpy(choice.path, D_80318280);
+    strcat(choice.path, "axe\\variation_1\\");
+    if (choice.standard) {
+        strcpy(sbuf, choice.path);
         strcat(sbuf, "standard");
-        fn_8020c844(o->xf60, sbuf, 0);
-        o->xf5c = 1;
+        fn_8020c844(&o->axe.standard, sbuf, 0);
+        o->axe.on = 1;
     }
-    if (L.b105) {
-        strcpy(sbuf, L.name);
+    if (choice.second) {
+        strcpy(sbuf, choice.path);
         strcat(sbuf, "standard");
-        fn_8020c844(o->x15a8, sbuf, 0);
-        o->xf5c = 1;
+        fn_8020c844(&o->axe.second, sbuf, 0);
+        o->axe.on = 1;
     }
-    if (L.b2) {
-        o->x17c0 = L.b2;
-        strcpy(sbuf, L.name);
+    if (choice.shiney) {
+        o->axe.gloss = choice.shiney;
+        strcpy(sbuf, choice.path);
         strcat(sbuf, "shiney");
-        fn_8020c844(o->x1178, sbuf, 1);
-        o->xf5c = 1;
+        fn_8020c844(&o->axe.shiney, sbuf, 1);
+        o->axe.on = 1;
     }
-    if (L.b3) {
-        strcpy(sbuf, L.name);
+    if (choice.metallic) {
+        strcpy(sbuf, choice.path);
         strcat(sbuf, "metallic");
-        fn_8020c844(o->x1390, sbuf, 0);
-        o->xf5c = 1;
+        fn_8020c844(&o->axe.metallic, sbuf, 0);
+        o->axe.on = 1;
     }
-    if (L.b104 && o->xf5c) {
-        strcpy(sbuf, L.name);
+    if (choice.shadow && o->axe.on) {
+        strcpy(sbuf, choice.path);
         strcat(sbuf, "shadow");
-        fn_8020c844(o->x17c4, sbuf, 0);
+        fn_8020c844(&o->axe.shadow, sbuf, 0);
     }
     {
         P2 *r = fn_80062af0(D_80359ce0 + 0x18, 0x27);
-        o->x19dc = r->a;
-        o->x19e0 = r->b;
+        o->item.value = r->a;
+        o->item.list = r->b;
     }
-    o->x19ec = 1;
-    o->x1a30 = 0;
+    o->item.x10 = 1;
+    o->show_item = 0;
     return o;
 }
