@@ -1,4 +1,7 @@
-/* Ent_dtor_801d011c @ 801d011c  EXACT GC/2.7 -O4,s (dtor-fam) - worker B */
+/* __dt__19Ent_SPATIAL_TRIGGERFv @ 801d011c  EXACT GC/2.7 -O4,s (dtor-fam) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 59 to 8026bcc8, which builds this class (vtable 803300b0);
+   the Xbox build names type 59 ET_SPATIAL_TRIGGER.
+   Destructor: slot +0x7c of that vtable. */
 //CPP
 struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -11,5 +14,5 @@ struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by thei
     short a, b; int c, d; virtual ~B() { c = 0; d = 0; } };
 struct C2_801d011c : B { virtual ~C2_801d011c() {} };
 struct C1_801d011c : C2_801d011c { virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */ virtual void f30(); /* 0x801cfc4c */ virtual ~C1_801d011c() {} };
-struct C0_801d011c : C1_801d011c { virtual void f10(); /* 0x801cfcd4 */ virtual void Trigger(B *who); /* 0x801cfd40 */ virtual void f1C(); /* 0x801cfe68 */ virtual void f20(); /* 0x801cfeac */ virtual void OnEnable(); /* 0x801cfecc */ virtual void OnDisable(); /* 0x801cff10 */ virtual ~C0_801d011c(); };
-C0_801d011c::~C0_801d011c() {}
+struct Ent_SPATIAL_TRIGGER : C1_801d011c { virtual void f10(); /* 0x801cfcd4 */ virtual void Trigger(B *who); /* 0x801cfd40 */ virtual void f1C(); /* 0x801cfe68 */ virtual void f20(); /* 0x801cfeac */ virtual void OnEnable(); /* 0x801cfecc */ virtual void OnDisable(); /* 0x801cff10 */ virtual ~Ent_SPATIAL_TRIGGER(); };
+Ent_SPATIAL_TRIGGER::~Ent_SPATIAL_TRIGGER() {}

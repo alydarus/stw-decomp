@@ -1,10 +1,15 @@
-/* 801d9f38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d9f38 */
+/* fn_801d9f38 @ 801d9f38  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d9f38; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   80049d40 returns this at +0xb0. The order uses that Character and its uid for the shot target.
+   order: the ET_ACT_FIRE_ONE_ARROW object (called from its Think, 801d9ef4). owner: order +0x20. target: +0x58, the entity 801d9eb8 looks up from the id at +0x54.
+   Character: +6 uid, +0x24c activity with its id at +8, +0x310 health with hp at +0xa.
+   aim_target / aim_target_uid: +0x5c0 takes the Character of the target and +0x5c4 its uid. Slot +0xb0 of the target gives
+   its Character. */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct R { char p[6]; u16 h6; char q[0x31a - 8]; short h31a; char r[0x352 - 0x31c]; u8 a : 1, b : 1, c : 1, d : 5; };
+struct TargetCharacter { char p0[6]; u16 uid; char p8[0x31a - 8]; short hp; char p31c[0x352 - 0x31c]; u8 a : 1, b : 1, c : 1, d : 5; };
 struct V {
     virtual void s0();
     virtual void s1();
@@ -48,43 +53,43 @@ struct V {
     virtual void s39();
     virtual void s40();
     virtual void s41();
-    virtual R *f();
+    virtual TargetCharacter *f();
 };
-struct E { char p[8]; int x8; };
-struct P { char p[0x24c]; E e; char q[0x5c0 - 0x258]; R *x5c0; int x5c4; char r[0x5d0 - 0x5c8]; u8 z0 : 1, z1 : 7; };
-struct O { char p[0x20]; P *x20; char q[0x58 - 0x24]; V *x58; };
+struct Activity { char p0[8]; int id; };
+struct Character { char p[0x24c]; Activity activity; char q[0x5c0 - 0x258]; TargetCharacter *aim_target; int aim_target_uid; char r[0x5d0 - 0x5c8]; u8 z0 : 1, z1 : 7; };
+struct Ent_ACT_FIRE_ONE_ARROW { char p[0x20]; Character *owner; char q[0x58 - 0x24]; V *target; };
 extern "C" void fn_80022344(void *, V *, float);
 extern "C" void fn_80022284(void *);
-extern "C" void fn_8002ebcc(O *);
+extern "C" void fn_8002ebcc(Ent_ACT_FIRE_ONE_ARROW *);
 extern "C" void fn_800222e4(void *);
-static inline u8 chk(R *r) {
+static inline u8 chk(TargetCharacter *r) {
     u8 ok = 0;
     if (r->b && r->c) ok = 1;
     return ok;
 }
-extern "C" void fn_801d9f38(O *o) {
-    R *r = o->x58->f();
-    P *p = o->x20;
-    E *e;
+extern "C" void fn_801d9f38(Ent_ACT_FIRE_ONE_ARROW *order) {
+    TargetCharacter *r = order->target->f();
+    Character *p = order->owner;
+    Activity *activity;
     p->z0 = 1;
-    p->x5c0 = r;
-    if (r) p->x5c4 = r->h6;
-    p = o->x20;
-    e = &p->e;
-    switch (e->x8) {
+    p->aim_target = r;
+    if (r) p->aim_target_uid = r->uid;
+    p = order->owner;
+    activity = &p->activity;
+    switch (activity->id) {
     case 0x5e:
         if (r) {
-            if (r->h31a == 0) break;
+            if (r->hp == 0) break;
             if (!chk(r)) break;
         }
-        fn_80022344(e, o->x58, 0.0f);
+        fn_80022344(activity, order->target, 0.0f);
         break;
     case 0x5f:
-        fn_80022284(e);
-        fn_8002ebcc(o);
+        fn_80022284(activity);
+        fn_8002ebcc(order);
         break;
     default:
-        fn_800222e4(e);
+        fn_800222e4(activity);
         break;
     }
 }

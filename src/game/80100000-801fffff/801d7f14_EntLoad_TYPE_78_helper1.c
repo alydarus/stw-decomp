@@ -1,8 +1,18 @@
-/* EntLoad_TYPE_78_helper1 @ 801d7f14  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* EntLoad_TYPE_78_helper1 @ 801d7f14  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 78 to 8026c6d0, which builds this class (vtable 80330dfc);
+   8006901c holds "ET_LADDER_POSITION_MARKER" for the same number, and so does the Xbox build.
+   init: the loader calls it on the new object right after its constructor. 802276fc takes the first arguments;
+   801d7f48 looks +0x34 up as an entity id. */
 #include "match/ctx.h"
-M2C_UNK fn_802276fc();
 
-void fn_801d7f14(char *arg0, char *arg1, char *arg2, char *arg3, char *arg4, s32 arg5) {
-    fn_802276fc();
-    M2C_FIELD(arg0, s32 *, 0x34) = arg5;
+typedef struct {
+    char p0[0x34];
+    int entity_id;
+} Ent_LADDER_POSITION_MARKER;
+
+extern void fn_802276fc(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, int c, f32 angle);
+
+void fn_801d7f14(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, f32 angle, int c, int entity_id) {
+    fn_802276fc(marker, a, b, pos, c, angle);
+    marker->entity_id = entity_id;
 }

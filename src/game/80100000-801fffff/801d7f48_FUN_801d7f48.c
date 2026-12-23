@@ -1,10 +1,20 @@
-/* FUN_801d7f48 @ 801d7f48  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801d7f48 @ 801d7f48  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   8006901c calls this on the entities of type 78 and names them ET_LADDER_POSITION_MARKER (case 0x4e). 8006a218 looks an
+   entity up by its id. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-s32 fn_8006a218(M2C_UNK, s32);
-M2C_UNK fn_80227730();
 
-void fn_801d7f48(char *arg0) {
-    fn_80227730();
-    M2C_FIELD(arg0, s32 *, 0x38) = fn_8006a218(((s32)D_8035B330), M2C_FIELD(arg0, s32 *, 0x34));
+struct Entity;
+typedef struct {
+    char p0[0x34];
+    int entity_id;
+    struct Entity *entity;
+} Ent_LADDER_POSITION_MARKER;
+
+extern char D_8035B330[];
+extern struct Entity *fn_8006a218(void *manager, int id);
+extern void fn_80227730(Ent_LADDER_POSITION_MARKER *marker);
+
+void fn_801d7f48(Ent_LADDER_POSITION_MARKER *marker) {
+    fn_80227730(marker);
+    marker->entity = fn_8006a218(D_8035B330, marker->entity_id);
 }

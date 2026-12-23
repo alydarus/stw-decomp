@@ -1,0 +1,23 @@
+/* Ent_ARROW_TRAP_vm7 @ 801d5530  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 127 to 8026e47c, which builds this class (vtable 80330a50);
+   the Xbox build names type 127 ET_ARROW_TRAP.
+   Slot +0x1c of that vtable. wait: 801d512c counts +0x20 down once a frame and reloads it from the interval at +0x34. */
+#include "match/ctx.h"
+
+typedef struct {
+    char p0[0x20];
+    u32 wait;
+} Ent_ARROW_TRAP;
+
+extern u8 fn_80066434(Ent_ARROW_TRAP *trap);
+extern void fn_80066840(Ent_ARROW_TRAP *trap);
+extern void fn_800668a0(Ent_ARROW_TRAP *trap);
+
+void Ent_ARROW_TRAP_vm7(Ent_ARROW_TRAP *trap) {
+    if (fn_80066434(trap)) {
+        trap->wait = 0;
+        fn_80066840(trap);
+        return;
+    }
+    fn_800668a0(trap);
+}

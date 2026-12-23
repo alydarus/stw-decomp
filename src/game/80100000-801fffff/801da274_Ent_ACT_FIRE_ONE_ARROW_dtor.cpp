@@ -1,4 +1,7 @@
-/* Ent_dtor_801d7f8c @ 801d7f8c  EXACT GC/2.7 -O4,s (dtor-fam) - worker B */
+/* __dt__22Ent_ACT_FIRE_ONE_ARROWFv @ 801da274  EXACT GC/2.7 -O4,s (dtor-fam) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Class: the loader switch of 80067ad0 sends entity type 128 to 8026e5ac, which builds this class (vtable 80331348);
+   8006901c holds "ET_ACT_FIRE_ONE_ARROW" for the same number, and so does the Xbox build.
+   Destructor: slot +0x7c of that vtable. */
 //CPP
 struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -9,6 +12,7 @@ struct B {    /* vtable 0x80316CF0; unnamed virtual functions are called by thei
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
     short a, b; int c, d; virtual ~B() { c = 0; d = 0; } };
-struct C1_801d7f8c : B { virtual void f10(); /* 0x801d80f4 */ virtual void f14(); /* 0x801d80f8 */ virtual void Trigger(B *who); /* 0x801d80fc */ virtual void f1C(); /* 0x801d8104 */ virtual void f20(); /* 0x801d8108 */ virtual ~C1_801d7f8c() {} };
-struct C0_801d7f8c : C1_801d7f8c { virtual ~C0_801d7f8c(); };
-C0_801d7f8c::~C0_801d7f8c() {}
+struct C2_801da274 : B { virtual ~C2_801da274() {} };
+struct C1_801da274 : C2_801da274 { virtual void Trigger(B *who); /* 0x8002eb34 */ virtual ~C1_801da274() {} };
+struct Ent_ACT_FIRE_ONE_ARROW : C1_801da274 { virtual ~Ent_ACT_FIRE_ONE_ARROW(); };
+Ent_ACT_FIRE_ONE_ARROW::~Ent_ACT_FIRE_ONE_ARROW() {}
