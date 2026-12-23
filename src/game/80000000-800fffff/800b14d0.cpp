@@ -14,7 +14,7 @@ struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
 struct Own; extern "C" void fn_80040524(Own *);
-extern "C" void fn_800404ac(void);
+extern "C" void fn_800404ac(void *);
 struct Own {
     char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x18c - 0xe0];
     M18c *bone_matrices; char p190[0x194 - 0x190];
@@ -73,5 +73,5 @@ Der_8031c12c::Der_8031c12c(Own *o, Q *q) : Mid(o), x10(0) {
     o->n2 = 0;
     o->m1 = 1;
     if (o->char_type == 0) fn_80040524(o);
-    if (x10 && x10->xc4 == 0) fn_800404ac();
+    if (x10 && x10->xc4 == 0) fn_800404ac(x10);
 }

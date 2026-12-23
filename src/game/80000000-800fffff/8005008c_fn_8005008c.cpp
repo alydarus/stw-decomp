@@ -44,10 +44,10 @@ struct Fighter {
 };
 
 extern "C" {
-void fn_801e2a90(void *ai, int a);
+void fn_801e2a90(void *ai, void *blast);
 int fn_800468e0(Fighter *a, int health, Fighter *b, int k);
 void Activities_StartCower(Flinch *f);
-void fn_8005008c(Fighter *a);
+void fn_8005008c(Fighter *a, void *blast, float dist2, float range);    /* the callers load f1 and f2 (80099588, 80099db8); not read here */
 }
 
 static inline int kind_of(const Fighter *a) { return a->char_type; }
@@ -60,12 +60,12 @@ static inline u8 stunned_by(const Fighter *a, u8 fall)
     return r;
 }
 
-void fn_8005008c(Fighter *a, int b)
+void fn_8005008c(Fighter *a, void *blast, float, float)
 {
     if (a->dead)
         return;
     if (a->char_type == 0x10) {
-        fn_801e2a90(a->ai, b);
+        fn_801e2a90(a->ai, blast);
         return;
     }
     u8 fall = a->falling;

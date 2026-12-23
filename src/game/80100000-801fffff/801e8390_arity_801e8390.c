@@ -14,7 +14,7 @@ typedef struct LadonManager {
     f32 xba4;
     u32 messageArg;
 } LadonManager;
-void fn_80066840();
+void fn_80066840(void *);
 void fn_801e8390(LadonManager *manager) {
     manager->messageType = 0;
     manager->xb80 = 8;

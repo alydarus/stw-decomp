@@ -15,7 +15,7 @@ extern "C" R *EntityManager_get_entity_mapped(D *, int);
 extern "C" void fn_800468e0(E *, int, int, int);
 extern "C" void Light__5BurnsFP9Charactersfi(D *, E *, s16, int, float);
 extern "C" void fn_801be180(D *, E *, s16, int, float);
-extern "C" void fn_8004b000(E *, int);
+extern "C" void fn_8004b000(E *, E *);
 extern "C" void fn_80021b9c(F8 *);
 extern "C" void Activities_StartDeathStanding_v1(F8 *, E *, int);
 extern "C" void fn_800666e8(O *, int);

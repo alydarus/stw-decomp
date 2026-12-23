@@ -6,5 +6,5 @@ typedef struct { int *data; u32 count; } Vec;
 extern Vec sda13_m7590;
 extern u8 *sda13_m75a0;
 int fn_80066434(int);
-int fn_80064748(int x) { u8 *o; Vec *v; u32 i; for (i = 0, v = &sda13_m7590; i < v->count; i++) { o = sda13_m75a0; x = fn_80066434(sda13_m7590.data[i]); o[i] = x; } return x; }
+void fn_80064748(void) { u8 *o; Vec *v; u32 i; for (i = 0, v = &sda13_m7590; i < v->count; i++) { o = sda13_m75a0; o[i] = fn_80066434(sda13_m7590.data[i]); } }
 

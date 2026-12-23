@@ -32,7 +32,8 @@ struct Character {
 };
 
 // 8004d394  HitPrecheck: true = the hit is refused, *out_result is what the caller returns
-extern "C" bool hit_precheck_invulnerable(Character *v, int *out_result, Character *shooter, bool hostile, bool fixed)
+// 8004c654 is called with the damage in f1 (fmr f1, f30); not read here
+extern "C" bool hit_precheck_invulnerable(float, Character *v, int *out_result, Character *shooter, bool hostile, bool fixed)
 {
     if (v->state30c.b20) {
         *out_result = 3;

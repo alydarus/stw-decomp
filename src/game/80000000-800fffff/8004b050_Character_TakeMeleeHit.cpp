@@ -54,7 +54,7 @@ extern "C" bool fn_8004adf0(Character *c, int dmg, Character *by);
 extern "C" int fn_800468e0(Character *c, int dmg, Character *by, int force);
 extern "C" void fn_80022860(void *act, Character *by);
 extern "C" void Activities_StartExplosiveDeath(void *act, Character *by, int a, int b);
-extern "C" void fn_80050680(float dmg, Character *v, Character *a, bool killed);
+extern "C" void fn_80050680(Character *v, Character *a, bool killed, float dmg);
 extern "C" void fn_800525c0(Character *v, int impact, Character *a, float *p, int x);
 extern unsigned char D_803c1e58[];
 
@@ -289,7 +289,7 @@ after_react:
     if (impact == 0xe) impact = 1;
     if (dmg != 0 && impact != 0xb) {
         fn_800468e0(self, dmg, a, 0);
-        fn_80050680((float)dmg, self, a, killed);
+        fn_80050680(self, a, killed, (float)dmg);
     }
     if (impact != 9) {
         float p[4];

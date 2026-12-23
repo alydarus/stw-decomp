@@ -61,7 +61,7 @@ extern f32 D_804782E0[];
 extern K D_80360434;
 extern f32 sda_m7fbc;
 f32 SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
-void fn_800404ac(void);
+void fn_800404ac(void *);
 }
 static inline void sqrtInPlace(f32 &x)
 {
@@ -134,6 +134,6 @@ extern "C" void fn_8001d4ec(O *o)
         o->x3c->s0();
         o->f40.a0 = 1;
         o->x4->f23a.a5 = 1;
-        if (o->x4->char_type == 0) fn_800404ac();
+        if (o->x4->char_type == 0) fn_800404ac(o->x4);
     }
 }

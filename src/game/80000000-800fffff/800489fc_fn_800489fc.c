@@ -15,7 +15,7 @@ typedef struct O {
     s32 char_type;
 } O;
 
-u8 fn_800489fc(O *o, f32 *p) {
+u8 fn_800489fc(O *o, f32 *p, int mode, u8 hit, int *k) {    /* 801b1ee8 is called with r5 = 2, r6 and r7 = r1+0xc loaded; not read here */
     f32 dx, dy, dz;
     if (o->char_type == 31) {
         dz = o->pos_z - p[2];

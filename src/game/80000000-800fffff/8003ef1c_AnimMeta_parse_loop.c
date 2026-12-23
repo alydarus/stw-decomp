@@ -1577,7 +1577,7 @@ typedef struct Anim { char pad[0x30]; BF30 f30; u8 loop_start; u8 loop_end; u8 h
 char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
-void fn_8003ef1c(Anim *a, char *text) {
+void fn_8003ef1c(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int start, end;
     char *p;
     u8 ok;

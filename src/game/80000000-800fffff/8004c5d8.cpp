@@ -225,7 +225,7 @@ static inline int HitPoints(Obj *o, u16 dmg, int part, u8 crit, u8 raw, u32 &ret
     return hp;
 }
 static inline bool Held(Obj *o) { return o->b234.b7; }
-extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type, u8 p7, u8 p8, u8 p9, Bits *fl)
+extern "C" u32 fn_8004c5d8(Obj *o, void *dir, Obj *att, int p5, int type, u8 p7, u8 p8, u8 p9, Bits *fl, f32 f)
 {
     int res;
     V4 mv;

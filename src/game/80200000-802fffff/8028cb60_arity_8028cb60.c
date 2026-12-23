@@ -4,17 +4,17 @@
 extern char D_80360434[];
 extern char D_8038D3C8[];
 extern f32 sda13_m6070;
-int fn_80066434(void);
-int fn_80066840();
 void fn_800db0b0(int, int);
 void fn_800db25c(int, int);
 void Stop__15Entity_8033FC90Fv(int);
 /* field names are address names */
 struct Obj { char pad0[0x30]; u8 v30; u8 v31; char pad32[3]; u8 v35; };
+int fn_80066434(struct Obj *);
+void fn_80066840(struct Obj *);
 
 void fn_8028cb60(struct Obj *obj)
 {
-    if ((u8)fn_80066434() != 0) {
+    if ((u8)fn_80066434(obj) != 0) {
         fn_800db0b0((int)D_8038D3C8, (int)obj);
         if (obj->v30 == 0) {
             if (obj->v35 != 0) {

@@ -10,7 +10,7 @@ struct Character { char p0[0x233]; Bits flags233; char p234[0x310]; Order *order
 extern "C" void fn_80053c74(Character *);
 extern "C" void fn_8015e46c(Character *, int, int);
 extern "C" void fn_80206810(Order *);
-extern "C" void fn_8004b000(Character *c) {
+extern "C" void fn_8004b000(Character *c, Character *) {    /* the callers load r4: another character (800ae118) or 0; not read here */
     if (c->flags233.b2) {
         fn_8015e46c(c, 47, -1);
         fn_80053c74(c);

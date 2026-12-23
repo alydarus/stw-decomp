@@ -26,7 +26,7 @@ typedef struct {
 } Ent_TARGET_ACQUIRE_AREA;
 
 extern char D_8035B330[];
-extern void fn_80049c1c(CharacterList *list, int capacity, int);
+extern void fn_80049c1c(CharacterList *list, int capacity, const char *);
 extern FormationArea *EntityManager_get_entity_mapped(void *manager, int id);
 
 static inline void clear(Ent_TARGET_ACQUIRE_AREA *area, int zero) {

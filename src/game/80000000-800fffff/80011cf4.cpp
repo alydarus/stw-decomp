@@ -1,4 +1,4 @@
-/* 80011cf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5Leap2FP2ChP2Ch */
+/* 80011cf4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5Leap2FP2ChP2Chf */
 /* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -164,10 +164,10 @@ struct Leap2 : Activity {
     u8 x32;
     u8 x33;
     f32 x34;
-    Leap2(Ch *c, Ch *t);
+    Leap2(Ch *c, Ch *t, f32);    /* 8001ef88 restores f1 for this call (8001efc8); the constructor does not read it */
     virtual void v0();
 };
-Leap2::Leap2(Ch *c, Ch *t) : Activity(c, 30) {
+Leap2::Leap2(Ch *c, Ch *t, f32) : Activity(c, 30) {
     f32 ang = 3.1415927f;
     has = 0;
     c->state30c.b5 = 1;
@@ -235,4 +235,4 @@ Leap2::Leap2(Ch *c, Ch *t) : Activity(c, 30) {
     x32 = 0;
     x33 = 0;
 }
-void use_d(Ch *c, Ch *t) { new Leap2(c, t); }
+void use_d(Ch *c, Ch *t, f32 x) { new Leap2(c, t, x); }

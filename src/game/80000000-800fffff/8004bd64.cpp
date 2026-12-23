@@ -54,7 +54,7 @@ void fn_8015e46c(Ch *, int, int);
 void fn_801cee08(Ch *);
 void fn_801cef68(Ch *);
 void fn_801cf01c(Ch *);
-void fn_80050680(f32, Ch *, Ch *, bool);
+void fn_80050680(Ch *, Ch *, bool, f32);
 void fn_800525c0(Ch *, u16, Ch *, V3 *, int);
 }
 inline bool Downed(Ch *c)
@@ -117,7 +117,7 @@ extern "C" void fn_8004bd64(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
     if (type != 9) {
         if (!Dead(c) || killed) {
             if (fx) {
-                if (!Downed(c)) fn_80050680((f32)dmg, c, src, killed);
+                if (!Downed(c)) fn_80050680(c, src, killed, (f32)dmg);
             }
             V3 zero;
             zero.x = 0.0f;

@@ -25,7 +25,7 @@ inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0,
 /* constructor 80064100, destructor 800640a4 */
 struct Entry_800640a4 { int x0[21]; Entry_800640a4(); ~Entry_800640a4(); };
 struct Array { Entry_800640a4 *p; int n; };
-extern "C" void fn_80063b68(Array *a, int n) {
+extern "C" void fn_80063b68(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
     a->p = new Entry_800640a4[n];
     a->n = n;
 }

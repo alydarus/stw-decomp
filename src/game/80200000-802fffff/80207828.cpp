@@ -112,7 +112,7 @@ int fn_80053c74(Fighter *);
 void fn_80204340(char *, int, Fighter *);
 void fn_8027ff3c(char *, int, float, Fighter *);
 void fn_80206254(Knockdown *);
-void fn_8004b000(Fighter *, int);
+void fn_8004b000(Fighter *, Fighter *);
 void fn_80046410(Fighter *);
 void fn_800215c0(Activity *);
 void fn_80021560(Activity *);

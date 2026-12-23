@@ -62,7 +62,7 @@ struct VT {
     virtual unsigned v58();
 };
 extern char D_8035B330[];
-extern "C" int FUN_800669d8(void);
+extern "C" int FUN_800669d8(void *);
 extern "C" VT *EntityManager_get_entity_mapped(char *, unsigned);
 extern "C" void fn_800666e8(void *, int);
 extern "C" void Entity_set_enabled(void *, int);
@@ -70,7 +70,7 @@ extern "C" void Entity_set_enabled(void *, int);
  * fires and then by mode +0x20 switches off (0), restarts (1) or stays (2) */
 struct Counter { char x0[0x18]; unsigned x18; unsigned x1c; int x20; unsigned x24; };
 void fn_80175d24(Counter *p, int a) {
-    if ((unsigned char)FUN_800669d8() != 0) {
+    if ((unsigned char)FUN_800669d8(p) != 0) {
         unsigned n;
         unsigned cur;
         if (p->x24 != 0) n = EntityManager_get_entity_mapped(D_8035B330, p->x24)->v58();

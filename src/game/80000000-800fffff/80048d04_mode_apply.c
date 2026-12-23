@@ -4,8 +4,8 @@
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
 struct E { char pad[0x24c]; char blk[0x40]; char pad2[0x2e4 - 0x28c]; struct V4 vec; char pad3[0x304 - 0x2f4]; float f304; u8 b308a : 1, b308b : 1, b308c : 1, b : 5; };
-extern void fn_80020164(void *, const void *);
-extern void fn_8001ffb8(void *, const void *);
+extern void fn_80020164(void *, const void *, float);
+extern void fn_8001ffb8(void *, const void *, float);
 void fn_80048d04(struct E *e, int mode, const float *v4, u8 c, float f) {
     int v;
     switch (mode) {
@@ -20,8 +20,8 @@ void fn_80048d04(struct E *e, int mode, const float *v4, u8 c, float f) {
         break;
     }
     if ((u8)v) {
-        if (c) fn_80020164(e->blk, v4);
-        else fn_8001ffb8(e->blk, v4);
+        if (c) fn_80020164(e->blk, v4, f);
+        else fn_8001ffb8(e->blk, v4, f);
     } else {
         if (f > 0.1f) e->f304 = f * f;
         else e->f304 = 0.010000001f;

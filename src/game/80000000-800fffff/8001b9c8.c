@@ -39,7 +39,7 @@ static inline void play(A *a, int s, f32 t, f32 r, u8 loop)
     }
     FUN_800abb38(a->anim, a->anim);
 }
-void fn_8001b9c8(O *o, int st, int s, u8 c)
+void fn_8001b9c8(O *o, f32 t, int st, int s, u8 c)    /* t: 8001b440 loads f1 = 0.0f for this call; not read here */
 {
     A *a = o->x4;
     f32 r = 1.0f;

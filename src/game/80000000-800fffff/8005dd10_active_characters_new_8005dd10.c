@@ -27,7 +27,7 @@ static const char *const pre_802ec560[] = {
 extern char D_80316AF8[];
 typedef struct { void *data; int count; } Array;
 void *fn_80268b30(int, char *, const char *, int, int);
-void fn_8005dd10(Array *a, int count) {
+void fn_8005dd10(Array *a, int count, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
     void *data = fn_80268b30(count * 4, D_80316AF8, "GC_HW2_Release_Prefix.h", 56, 4);
     a->data = data;
     a->count = count;

@@ -21,7 +21,7 @@ extern "C" char *D_8031bc8c[];
 extern "C" G D_80358f58;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void fn_80063e28(P *, int, int);
+extern "C" void fn_80063e28(P *, int, const char *);
 extern "C" void fn_80063e80(P *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int sscanf(const char *, const char *, ...);

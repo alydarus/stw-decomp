@@ -18,7 +18,7 @@ void fn_801be180(void *, X *, float, int, int);
 void fn_800468e0(X *, int, int, int);
 void fn_801bde3c(void *, X *);
 void fn_800404ac(X *);
-void fn_8004b000(X *, int);
+void fn_8004b000(X *, X *);
 void fn_8015e46c(X *, int, int);
 void fn_80021b9c(B *);
 void Activities_StartDeathStanding_v1(B *, X *, int);

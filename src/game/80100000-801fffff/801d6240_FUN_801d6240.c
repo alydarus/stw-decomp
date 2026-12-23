@@ -3,11 +3,11 @@
 #include "include/ladder.h"
 void fn_800498c0(Climber *, Ladder *, char *);
 void fn_800498e8(Climber *);
-u8 FUN_800669d8();
+u8 FUN_800669d8(Ladder *);
 void fn_801d62c8(Ladder *, Climber *);
 
 void fn_801d6240(Ladder *ladder, Climber *c, u8 enter) {
-    if ((FUN_800669d8() != 0) && (c != NULL)) {
+    if ((FUN_800669d8(ladder) != 0) && (c != NULL)) {
         if (c->char_type == 0) {
             fn_800498e8(c);
             ladder->xcc = 0;

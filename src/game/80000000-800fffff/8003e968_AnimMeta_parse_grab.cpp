@@ -1620,7 +1620,7 @@ static inline bool Find(const char *text, const char *key, const char *fmt, void
     }
     return false;
 }
-extern "C" void AnimMeta_parse_grab(Anim *a, char *text) {
+extern "C" void AnimMeta_parse_grab(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int n, s, e;
     f32 v[4];
     f32 fx, fz;

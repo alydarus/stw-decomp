@@ -26,7 +26,7 @@ inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0,
 /* constructor 8006125c, destructor 80061268 */
 struct Owner_80061268 { int x0[4]; Owner_80061268(); ~Owner_80061268(); };
 struct Array { Owner_80061268 *p; int n; };
-extern "C" void RigidBodyEntryArray_Alloc(Array *a, int n) {
+extern "C" void RigidBodyEntryArray_Alloc(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
     a->p = new Owner_80061268[n];
     a->n = n;
 }

@@ -97,7 +97,7 @@ static inline u8 bits(A *o) {
     return r;
 }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-int fn_80041418(A *o, V3 *v, u8 flag, A *t) {
+int fn_80041418(A *o, f32 dt, V3 *v, u8 flag, A *t) {
     float l2;
     float dx, dy, dz;
     float w;

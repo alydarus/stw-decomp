@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 extern char D_8035B330[];
 typedef struct { char p[0x18]; unsigned n; int *tab; } O;
-extern int FUN_800669d8(void);
+extern int FUN_800669d8(O *);
 extern int EntityManager_get_entity_mapped(void *, int);
 extern void fn_80176080(void *, int, int);
 void fn_801763d8(O *o, int a) {
-    if (FUN_800669d8() & 0xff) {
+    if (FUN_800669d8(o) & 0xff) {
         unsigned i;
         for (i = 0; i < o->n; i++) fn_80176080(o, a, EntityManager_get_entity_mapped(D_8035B330, o->tab[i]));
     }

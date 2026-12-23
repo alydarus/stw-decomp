@@ -16,7 +16,7 @@ extern int Score_unscale(O *, int);
 extern u32 Rng_range(char *, int, int);
 extern void fn_801cf390(int);
 extern void fn_800bf40c(void *, int, int, int, u32, u32, int, int);
-void fn_800582dc(O *o, u8 nVictories) {
+void fn_800582dc(O *o, u8 nVictories, s16 score) {    /* score: both calls load r5 (800467a4, 800467e0); not read here */
     u32 lim;
     u32 n;
     int v;

@@ -7,7 +7,7 @@ struct Flags5d0 { u8 : 3; u8 b4 : 1; u8 : 4; };
 struct Owner { char pad0[0x236]; struct Flags236 v236; char pad237[0x399]; struct Flags5d0 v5d0; };
 struct Obj { char pad0[4]; struct Owner *owner; char pad8[4]; void *table; };
 extern char D_8033FA70[];
-void __dt__8ActivityFv();
+void *__dt__8ActivityFv(struct Obj *, int);
 
 struct Obj *fn_80286580(struct Obj *obj)
 {

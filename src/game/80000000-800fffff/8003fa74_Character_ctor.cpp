@@ -28,8 +28,8 @@ void Stop__4PathFv(void *);
 void fn_8001e67c(void *, void *);
 void fn_8009f1e0(void *, void *);
 void fn_800494a0(void *, void *);
-void fn_80049c1c(void *, int, int);
-void fn_80049b80(void *, int, int);
+void fn_80049c1c(void *, int, const char *);
+void fn_80049b80(void *, int, const char *);
 }
 
 struct F12 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; F12() : a0(1), a1(1) {} };

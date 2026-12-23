@@ -3,10 +3,10 @@
 typedef struct { char p0[0xa8]; s8 xa8; } Ent_TYPE_151;
 void fn_80066840(Ent_TYPE_151 *);
 void Entity_remove_from_update_list(Ent_TYPE_151 *);
-u8 FUN_800669d8();
+u8 FUN_800669d8(Ent_TYPE_151 *);
 
 void fn_801bf760(Ent_TYPE_151 *e, void *who, u8 enabled) {
-    if (FUN_800669d8() != 0) {
+    if (FUN_800669d8(e) != 0) {
         if (enabled != 0) {
             e->xa8 = 0;
             fn_80066840(e);

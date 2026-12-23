@@ -19,7 +19,7 @@ inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316af8,
 /* constructor 8003fa74, destructor 8004036c */
 struct Character { int x0[0x3a8]; Character(); ~Character(); };
 struct Array { Character *p; int n; };
-extern "C" void fn_8005ddac(Array *a, int n) {
+extern "C" void fn_8005ddac(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
     a->p = new Character[n];
     a->n = n;
 }

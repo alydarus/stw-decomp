@@ -38,7 +38,7 @@ struct Actor {
 extern PlatformList sda_m70d8;
 extern "C" {
 u8 FUN_8004279c(const Actor *, float *, Vec4 *, float, float);
-u8 fn_80042570(const Actor *a, const Vec4 *to, float height);
+u8 fn_80042570(const Actor *a, const Vec4 *to, int *, float height);    /* 800423a4 is called with r5 = r1+8, not read here */
 }
 static inline u8 IsHeld(const Actor *a) {
     u8 held = 0;
@@ -62,7 +62,7 @@ static inline u8 CanHold(int hang) {
     return can;
 }
 /* whether the actor may drop to a height: far enough below, or a ledge to hold on to */
-u8 fn_80042570(const Actor *a, const Vec4 *to, float height) {
+u8 fn_80042570(const Actor *a, const Vec4 *to, int *, float height) {
     int hang = a->hang;
     u8 ok = 1;
     const int &grip = a->hang;

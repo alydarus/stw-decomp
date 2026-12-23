@@ -15,7 +15,7 @@ static const char *const unitText[] = {
 typedef struct NameArray { char **data; int count; } NameArray;
 extern char D_80316CB0[];    /* memory name of the unit */
 extern void *fn_80268b30(u32 size, char *name, const char *file, int line, int align);
-void fn_80063e28(NameArray *array, int count) {
+void fn_80063e28(NameArray *array, int count, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
     char **data = (char **)fn_80268b30(count * sizeof(char *), D_80316CB0, "GC_HW2_Release_Prefix.h", 56, 4);
     array->data = data;
     array->count = count;

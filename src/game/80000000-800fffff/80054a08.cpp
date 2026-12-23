@@ -56,8 +56,8 @@ typedef struct
   char p594[4];
   int enemy_count;
 } O;
-extern "C" E *fn_80054a08(O *o, V3 *dir);
-E *fn_80054a08(O *o, V3 *dir)
+extern "C" E *fn_80054a08(O *o, V3 *dir, float range);    /* range: 8002d25c is called with f1 = 10.0f; not read here */
+E *fn_80054a08(O *o, V3 *dir, float)
 {
   int n;
   E *e;

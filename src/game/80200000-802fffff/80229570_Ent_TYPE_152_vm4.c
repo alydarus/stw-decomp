@@ -12,7 +12,7 @@ extern char sda13_m7c54;
 extern char sda13_m7c50;
 extern char D_8035B330[];
 
-s32 fn_80066840(s32, s32);
+void fn_80066840(void *);
 s32 fn_80180b20(s32, s32);
 s32 fn_80229b48(s32, s32);
 void fn_80229570(S80229570 *arg0) {
@@ -25,7 +25,7 @@ void fn_80229570(S80229570 *arg0) {
         }
         fn_80229b48((s32) arg0, ((s32)&sda13_m7c54));
         arg0->x100 = (f32) (*(f32 *)(D_8035B330 + 64));
-        fn_80066840((s32) arg0, ((s32)D_8035B330));
+        fn_80066840(arg0);
         return;
     }
     fn_80229b48((s32) arg0, ((s32)&sda13_m7c50));

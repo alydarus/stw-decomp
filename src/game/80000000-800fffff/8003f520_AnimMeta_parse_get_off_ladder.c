@@ -1600,7 +1600,7 @@ static const char *earlierText[79] = {
     "WEAPON_CHANGE_FRAME",
 };
 #define RD(ok, s, key, fmt, out) { char *p = fn_802cd05c(s, key); if (p) { sscanf(p + strlen(key), fmt, out); ok = 1; } else ok = 0; }
-void AnimMeta_parse_get_off_ladder(T *t, char *s) {
+void AnimMeta_parse_get_off_ladder(T *t, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     float f;
     int i;
     u8 ok;

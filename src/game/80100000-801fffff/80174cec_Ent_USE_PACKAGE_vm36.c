@@ -1,7 +1,7 @@
 /* Ent_TYPE_8_vm36 @ 80174cec  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
 #include "match/ctx.h"
 extern s32 sda13_m7010;
-s8 fn_800665a4();
+s8 fn_800665a4(char *);
 
 s8 *fn_80174cec(char *arg0, s8 *arg1, s32 *arg2) {
     s32 temp_r4;
@@ -11,7 +11,7 @@ s8 *fn_80174cec(char *arg0, s8 *arg1, s32 *arg2) {
     if ((s32) sda13_m7010 == 3) {
         temp_r4 = *arg2;
         *arg2 = temp_r4 - 1;
-        *var_r31 = fn_800665a4(arg0, temp_r4);
+        *var_r31 = fn_800665a4(arg0);
         var_r31 += 1;
     }
     return var_r31;

@@ -1570,7 +1570,7 @@ int sscanf(const char *, const char *, ...);
 }
 static char sPickup[] = "PICKUP ";
 static char sThrow[] = "THROW ";
-extern "C" void fn_8003e6c4(Anim *a, char *text) {
+extern "C" void fn_8003e6c4(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int v;
     a->f30.f7 = 1;
     a->f30.v = 1;
