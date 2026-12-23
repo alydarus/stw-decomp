@@ -9,7 +9,7 @@ typedef struct BlockModule {
 } BlockModule;
 extern char sda13_m6630;
 s32 fn_80206120(s32, s32);
-s32 fn_8012ec84(BlockModule *m, AIChar *attacker, s32 arg2) {
+s32 BlockModule_decide(BlockModule *m, AIChar *attacker, s32 arg2) {
     s32 skill;
     s8 sk;
     s32 r;

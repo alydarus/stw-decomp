@@ -18,7 +18,7 @@ struct Activity_800a835c : Activity {
     Activity_800a835c(Character *, void *, int);
     virtual ~Activity_800a835c();
 };
-extern "C" void fn_80022780(ActivitySlot *slot, void *a, int b) {
+extern "C" void Activities_StartNpcAttack(ActivitySlot *slot, void *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_800a835c(slot->owner, a, b);
     fn_80022bb8(slot->storage, 0);

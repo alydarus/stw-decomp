@@ -12,16 +12,16 @@
 typedef unsigned char u8;
 
 struct O;
-struct T;
+struct T_800430e8;
 extern "C" {
-void fn_800431b0(T *t);
-void fn(T *t);
+void fn_800431b0(T_800430e8 *t);
+void fn(T_800430e8 *t);
 void fn_8009fc08(void *p);
-void fn_80055648(T *t);
-void fn_8006d150(O *o, T *t);
-void fn_8006d39c(O *o, T *t);
-void fn_8006dbcc(O *o, T *t);
-void fn_8006de18(O *o, T *t);
+void fn_80055648(T_800430e8 *t);
+void fn_8006d150(O *o, T_800430e8 *t);
+void fn_8006d39c(O *o, T_800430e8 *t);
+void fn_8006dbcc(O *o, T_800430e8 *t);
+void fn_8006de18(O *o, T_800430e8 *t);
 }
 
 struct V4 {
@@ -37,7 +37,7 @@ struct V4 {
     }
 };
 
-struct T {
+struct T_800430e8 {
     char p0[0x14];
     V4 x14;
     char p24[0xc4 - 0x24];
@@ -59,7 +59,7 @@ struct T {
     void f();
 };
 
-void T::f()
+void T_800430e8::f()
 {
     fn_800431b0(this);
     if (!x234_80) {

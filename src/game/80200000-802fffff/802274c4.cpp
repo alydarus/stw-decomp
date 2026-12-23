@@ -49,7 +49,7 @@ extern "C" Entity *fn_8006a218(void *, int);
 extern "C" void fn_80066f40(void *, int, Entity_80339F80 *);
 extern "C" void fn_800668a0(Entity_80339F80 *);
 
-extern "C" void fn(Entity_80339F80 *entity) {
+extern "C" void fn_802274c4(Entity_80339F80 *entity) {
     if (FUN_800669d8(entity)) {
         Character *character = fn_8006a218(D_8035b330, entity->entityId)->v42();
         if (character && !character->flags233High) {

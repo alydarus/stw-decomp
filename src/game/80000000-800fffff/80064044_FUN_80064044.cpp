@@ -2,12 +2,12 @@
 //CPP
 #include "match/ctx.h"
 
-struct Array {
+struct Array_80064044 {
     int *p;
     int n;
-    ~Array();
+    ~Array_80064044();
 };
-Array::~Array() {
+Array_80064044::~Array_80064044() {
     if (p) delete[] p;
     p = 0;
     n = 0;

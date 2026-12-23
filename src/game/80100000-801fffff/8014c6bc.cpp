@@ -33,4 +33,4 @@ static inline O *body(O *o, int zi) {
     ((W *)o)->f();
     return o;
 }
-extern "C" O *fn(O *o) { return body(o, 0); }
+extern "C" O *fn_8014c6bc(O *o) { return body(o, 0); }

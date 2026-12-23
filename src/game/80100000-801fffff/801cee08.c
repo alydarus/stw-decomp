@@ -37,7 +37,7 @@ static inline void act(const E *e) {
     if (!(D_8038ca98[b] & (1 << sda_m7708->x232)) && !fn_8015b128(3) && !fn_8015b440(3)) fn_8015e46c(((E *)e), 10, -1);
     }
 }
-void fn(E *self) {
+void fn_801cee08(E *self) {
     E *c[6];
     int i;
     E *e;

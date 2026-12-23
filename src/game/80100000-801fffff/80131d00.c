@@ -25,7 +25,7 @@ static inline u8 near(T *t, E *e) {
     if (e->x340 >= n || e->x341 >= m) return 1;
     return 0;
 }
-void fn(O *o) {
+void fn_80131d00(O *o) {
     o->x50 -= o->control->frame_time;
     if (!o->f56.a) {
         R *r = o->control;

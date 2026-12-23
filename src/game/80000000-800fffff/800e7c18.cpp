@@ -5,11 +5,11 @@
 typedef signed char s8;
 typedef unsigned char u8;
 struct Y { virtual void s0(); virtual void s1(); };
-struct X {
+struct X_800e7c18 {
     char p0[0xe0]; Y *arr[7]; char pfc[8]; Y *x104; Y *x108; char p10c[0x134 - 0x10c]; int x134, x138;
     void f(int a, int b);
 };
-void X::f(int a, int b) {
+void X_800e7c18::f(int a, int b) {
     u8 same = 0;
     s8 i;
     if (x134 == a) {

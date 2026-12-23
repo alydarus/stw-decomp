@@ -6,4 +6,4 @@
 struct Base { char p[0x1c]; };
 struct T : Base { virtual void v0(); virtual void v1(int, int); virtual void v2(); virtual void v3(); };
 int conv(int);
-void fn_8010064c(T *t, int a, int b) { t->v1(conv(a), b); }
+extern "C" void fn_8010064c(T *t, int a, int b) { t->v1(conv(a), b); }

@@ -19,7 +19,7 @@ static inline void playS(Owner *o, int st, float sp) {
     o->f1b0.b0 = 0;
     FUN_800abb38(&o->tm, &o->tm);
 }
-struct A : Activity {
+struct A_80025674 : Activity {
     char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; B8 x70; char p71[3]; int x74;
     int pick(int b);
     void quit() {
@@ -35,7 +35,7 @@ struct A : Activity {
     }
     void f();
 };
-void A::f() {
+void A_80025674::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37: case 0x38:

@@ -22,7 +22,7 @@ struct Item {
     char storage[0xbb0];
 };
 
-struct Pool {
+struct Pool_801c2748 {
     char pad[4];
     u8 cap;
     u8 count;
@@ -36,7 +36,7 @@ struct Pool {
 
 extern "C" void fn_801c2a50(Item *);
 
-static inline void body(Pool *pool, int zero) {
+static inline void body(Pool_801c2748 *pool, int zero) {
     int i;
     u8 count = pool->count;
     int j, k;
@@ -56,6 +56,6 @@ static inline void body(Pool *pool, int zero) {
     pool->count = 0;
 }
 
-void Pool::clear() {
+void Pool_801c2748::clear() {
     body(this, 0);
 }

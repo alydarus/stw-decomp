@@ -9,7 +9,7 @@ int battle_damage_table_damage(void *table, int id);   // 8000f6xx
 int battle_damage_table_impact(void *table, int id);
 int battle_damage_table_deny(void *table, int id);
 // 8004c1e0  Character::GetAttackDamage(impact_out, deny_remap_out, victim)
-unsigned Character_GetAttackDamage(Character *self, unsigned short *impact_out, unsigned char *deny_remap_out, Character *victim)
+extern "C" unsigned Character_GetAttackDamage(Character *self, unsigned short *impact_out, unsigned char *deny_remap_out, Character *victim)
 {
     int id = self->anim_id;
     unsigned h;

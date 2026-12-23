@@ -3,12 +3,12 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct A : Activity {
+struct A_8008393c : Activity {
     char p10[0x18]; int x28;
     void f();
     void g();
 };
-void A::f() {
+void A_8008393c::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0xab:

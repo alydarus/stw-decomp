@@ -3,7 +3,7 @@
 typedef struct M44 { float m[4][4]; } M44;
 extern double cos(double);
 extern double sin(double);
-M44 *fn(M44 *m, float a, float b, float c) {
+M44 *fn_801bcda0(M44 *m, float a, float b, float c) {
     float sb, sa, ca, cb, sc, cc, s1, c1;
     sa = cos(a);
     ca = sin(a);

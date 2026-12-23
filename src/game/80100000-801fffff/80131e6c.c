@@ -39,7 +39,7 @@ static inline void set(O *o, int s) {
         }
     }
 }
-void fn(O *o, int s) {
+void fn_80131e6c(O *o, int s) {
     int old = o->x4c;
     if (old == 6 && o->x3c != 0 && o->x3c->xc4 == 0 && o->x3c->xbc->x10 > 0.0f) return;
     if (o->x3c == 0) s = 0;

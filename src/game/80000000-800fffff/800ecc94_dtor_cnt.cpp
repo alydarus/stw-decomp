@@ -4,5 +4,5 @@
 #include "match/A/ctx_A.h"
 
 struct M { char pad[0xcac - 0x28]; u32 cnt; ~M() { while (cnt) cnt--; } };
-struct T { char pad[0x28]; M m; ~T(); };
-T::~T() {}
+struct T_800ecc94 { char pad[0x28]; M m; ~T_800ecc94(); };
+T_800ecc94::~T_800ecc94() {}

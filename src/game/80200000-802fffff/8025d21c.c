@@ -38,5 +38,5 @@ static inline O *body(O *o, int z) {
     }
     return o;
 }
-O *fn(O *o) { return body(o, 0); }
+O *fn_8025d21c(O *o) { return body(o, 0); }
 

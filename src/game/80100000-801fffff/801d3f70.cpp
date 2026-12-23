@@ -9,7 +9,7 @@ struct E { W *w; int v; u8 r; u8 cnt; u8 z; u8 pad; };
 struct M { char p[0xb04]; E *tab; unsigned n; };
 struct WW : W { };
 struct X { void *vt; char p4[2]; u16 h6; };
-extern "C" void fn(M *m, W *w) {
+extern "C" void fn_801d3f70(M *m, W *w) {
     unsigned i;
     if (m->n != 0xaa) {
         int off = 0;

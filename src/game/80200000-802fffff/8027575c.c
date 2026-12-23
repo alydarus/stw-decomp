@@ -39,7 +39,7 @@ static inline int find(Pool *pool, void *owner) {
     }
     return -1;
 }
-int fn(Pool *pool, void *owner) {
+int fn_8027575c(Pool *pool, void *owner) {
     int index;
     int i;
     Item *item;

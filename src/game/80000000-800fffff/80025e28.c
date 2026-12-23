@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct E { char p[0xc4]; int char_type; char pc8[0x1ac - 0xc8]; int anim_id; } E;
 typedef struct O { int x0; E *owner; } O;
-int fn(O *o, u8 flag) {
+int fn_80025e28(O *o, u8 flag) {
     int r = 0x184;
     int c = o->owner->char_type;
     int s = o->owner->anim_id;

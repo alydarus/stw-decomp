@@ -45,7 +45,7 @@ struct WS {
     }
 };
 static inline void cpy(u16 *d, const u16 *s) { do { *d = *s++; } while (*d++ != 0); }
-WS cat(const WS &a, const WS &b) {
+extern "C" WS cat(const WS &a, const WS &b) {
     WS res(a.p->x0->len + b.p->x0->len);
     cpy(res.p->x0->s, a.p->x0->s);
     cpy(res.p->x0->s + a.p->x0->len, b.p->x0->s);

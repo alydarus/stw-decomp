@@ -116,7 +116,7 @@ static inline unsigned short ImpactFor(StatsX *stats, unsigned short impact) {
     return impact;
 }
 // 8004b050  Character::TakeMeleeHit(attacker, pt): 0 nothing/blocked, 1 hit, 2 killed
-int Character_TakeMeleeHit(Character *self, Character *a, void *pt)
+extern "C" int Character_TakeMeleeHit(Character *self, Character *a, void *pt)
 {
     self->last_hitter = a;
     self->last_attacker = a;

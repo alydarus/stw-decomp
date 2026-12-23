@@ -6,7 +6,7 @@
 struct Item { char p[0x20]; int id; };
 struct Effect { int type; int id; void *system; };
 extern "C" void fn_80242c2c(Item *, int, void *);
-struct Pool {
+struct Pool_80242a4c {
     char p0[4];
     u8 capacity, count;
     Item *items;
@@ -15,7 +15,7 @@ struct Pool {
     char sprite[0x1c];
     Effect alloc(int settings);
 };
-Effect Pool::alloc(int settings) {
+Effect Pool_80242a4c::alloc(int settings) {
     Effect effect;
     effect.type = -1;
     effect.id = 0;

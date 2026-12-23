@@ -7,7 +7,7 @@ struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 struct O { char p0[0x34]; unsigned x34; W *x38; char p3c[0xc]; unsigned x48; u8 x4c; u8 x4d; char p4e[0xa]; unsigned *x58; unsigned x5c; };
 struct P { char p[0x158]; unsigned arr[1]; };
 extern "C" void Entity_set_enabled(O *, int);
-extern "C" void fn(O *o) {
+extern "C" void fn_8022f794(O *o) {
     u8 i;
     unsigned j;
     o->x34 = o->x48;

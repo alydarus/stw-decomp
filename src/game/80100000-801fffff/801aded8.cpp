@@ -121,7 +121,7 @@ static inline void Take(Progress *to, const Progress *from) {
     *to = *from;
 }
 static inline s32 Result() { return fn_801addf0(CARDGetResultCode(0)); }
-int MemoryCardStep() {
+extern "C" int MemoryCardStep() {
     switch (sda_m696c) {
     case LOAD_PROBE:
         if (fn_801addf0(CARDProbeEx(0, &sda_m6984, &sda_m6980)) == CARD_RESULT_READY) {

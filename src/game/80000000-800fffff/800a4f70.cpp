@@ -11,11 +11,11 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-struct A : Activity {
+struct A_800a4f70 : Activity {
     int x10; int x14; unsigned int x18; unsigned int x1c; unsigned int x20; float x24; float x28; B8 x2c; B8 x2d;
     void f();
 };
-void A::f() {
+void A_800a4f70::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0x6a:

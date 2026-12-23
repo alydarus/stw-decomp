@@ -9,17 +9,17 @@ struct Item {
     int index;
 };
 
-struct Pool;
+struct Pool_801c06c4;
 struct Ret {
     int type;
     int index;
-    Pool *pool;
+    Pool_801c06c4 *pool;
 };
 
 struct Params;
 extern "C" void fn_801c0a20(Item *, const Params *, void *);
 
-struct Pool {
+struct Pool_801c06c4 {
     char pad[4];
     u8 cap;
     u8 count;
@@ -32,7 +32,7 @@ struct Pool {
     Ret alloc(int arg);
 };
 
-Ret Pool::alloc(int arg) {
+Ret Pool_801c06c4::alloc(int arg) {
     Ret result;
     result.type = -1;
     result.index = 0;

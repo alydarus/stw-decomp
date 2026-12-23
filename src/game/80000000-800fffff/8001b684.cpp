@@ -15,11 +15,11 @@ extern G4 gG;
 extern float gS;
 extern float fdt(float *);
 extern void fturn(Owner *, float, float);
-struct A : Activity {
+struct A_8001b684 : Activity {
     char p10[0x44 - 0x10]; unsigned char x44;
     void f(float dt);
 };
-void A::f(float dt) {
+void A_8001b684::f(float dt) {
     if (fdt(&dt) > 0.7853982f) {
         Owner *o;
         int st;

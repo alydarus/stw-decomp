@@ -44,7 +44,7 @@ static inline BOOL TRKTargetCheckStep(void) {
     }
     return D_8034b344.active;
 }
-int fn_802bfbfc(Ev *ev) {
+int TRKTargetInterrupt(Ev *ev) {
     int result = 0;
     switch (ev->eventType) {
     case 3:

@@ -3,7 +3,7 @@
 typedef struct P { f32 x, y, z, w; } P;
 typedef struct WV { P p[4]; } WV;
 extern WV D_80350A18[16];
-void fn_8005ab3c(int a0, int kind, P *out, const f32 *m) {
+void WeaponVolume_world_points(int a0, int kind, P *out, const f32 *m) {
     f32 saved_reg_f30;
     int i;
     for (i = 0; i < 3; i++) {

@@ -5,11 +5,11 @@
 #include "match/G3/act.h"
 struct EE { char p[8]; float f8; };
 extern "C" void fn_8004ab74(Owner *, Owner *);
-struct A : Activity {
+struct A_800ade4c : Activity {
     char p10[1]; B8 f11;
     void f();
 };
-void A::f() {
+void A_800ade4c::f() {
     if (!f11.b0) {
         Owner *o = owner;
         EE *e = ((EE **)(o->x188 + 0xc))[o->state];

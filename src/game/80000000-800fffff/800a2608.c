@@ -6,7 +6,7 @@ typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; }
 typedef struct Fighter { char p[0xc4]; int char_type; char pc8[0x43c - 0xc8]; struct Fighter *next; struct Fighter *prev; char p444; u8 slot; } Fighter;
 typedef struct Group { Fighter *leader; char p4[0xe]; u8 count; F8 flags13; } Group;
 extern void fn_800a2770(Group *, Fighter *);
-void fn(Group *l, Fighter *e, u8 slot) {
+void fn_800a2608(Group *l, Fighter *e, u8 slot) {
     Fighter *prev = 0;
     int mode;
     l->count++;

@@ -9,7 +9,7 @@
 struct Item { char p0[0x20]; int index; };
 struct Effect { int type; int id; void *system; };
 extern "C" void fn_8027adac(Item *, int, void *);
-struct Pool {
+struct Pool_8027abcc {
     int x0;
     u8 capacity;
     u8 count;
@@ -19,7 +19,7 @@ struct Pool {
     char x2c[4];
     Effect alloc(int arg);
 };
-Effect Pool::alloc(int arg) {
+Effect Pool_8027abcc::alloc(int arg) {
     Effect effect;
     effect.type = -1;
     effect.id = 0;

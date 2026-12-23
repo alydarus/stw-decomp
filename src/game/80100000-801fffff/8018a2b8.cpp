@@ -50,7 +50,7 @@ struct WeaponTrails {
     u8 used[5];
     u8 initialized;
 };
-extern "C" void fn(WeaponTrails *o) {
+extern "C" void fn_8018a2b8(WeaponTrails *o) {
     s8 i;
     for (i = 0; i < 5; i++) {
         o->used[i] = 0;

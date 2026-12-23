@@ -22,4 +22,4 @@ static inline void body(T *t, int a, u32 z) {
         }
     }
 }
-extern "C" void fn_801d09cc(T *t, int a) { body(t, a, 0); }
+extern "C" void fn_801d0a60(T *t, int a) { body(t, a, 0); }

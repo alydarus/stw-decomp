@@ -3,7 +3,7 @@
 #include "match/melee_module.h"
 /* +0x74 if set, else 2 when the point's +0x10 squared is beyond the host health +0x10, else 1 */
 typedef struct MeleePoint { u8 x0[0x10]; f32 x10; } MeleePoint;
-s32 fn_80144b90(MeleeModule *m, MeleePoint *p) {
+s32 MeleeModule_walk_ascending(MeleeModule *m, MeleePoint *p) {
     f32 d;
     s32 v;
 

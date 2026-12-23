@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef struct O { char p[0x233]; u8 f233; char p234[0x398]; int x5cc; } O;
 extern char D_803c76ec[];
 extern void fn_801b7344(char *, O *);
-void fn(O *o) {
+void fn_800433fc(O *o) {
     if ((o->f233 >> 2) & 1) {
         int f = o->x5cc;
         if (f != 0) {

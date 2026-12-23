@@ -9,7 +9,7 @@ typedef struct PowerState {
     f32 left;
 } PowerState;
 
-s32 fn_801ee234(const PowerState *power) {
+s32 Rage_is_active(const PowerState *power) {
     if (power->left != 0.0f && power->rage_mode) {
         return 1;
     }

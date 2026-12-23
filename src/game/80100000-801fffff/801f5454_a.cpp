@@ -8,4 +8,4 @@ struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void
 struct N { char p[0x14]; int v; N *next; };
 extern N *gHead;
 O *get(N *);
-int fn_801f5454(u32 key) { N *n; for (n = gHead; n; n = n->next) { O *o = get(n); u32 r = o->v42(); if (r == key) return n->v; } return 0; }
+extern "C" int fn_801f5454(u32 key) { N *n; for (n = gHead; n; n = n->next) { O *o = get(n); u32 r = o->v42(); if (r == key) return n->v; } return 0; }

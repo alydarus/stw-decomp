@@ -4,11 +4,11 @@
 
 // variant 0: unsigned char
 #include "match/G2/act3.h"
-struct A : Activity {
+struct A_80018c58 : Activity {
     int x10; int x14; int x18; int x1c; unsigned char x20; int x24;
     void upd();
 };
-void A::upd() {
+void A_80018c58::upd() {
     bf().b2 = 1;
     bf().b1 = 1;
     owner->f308.b3 = 1;

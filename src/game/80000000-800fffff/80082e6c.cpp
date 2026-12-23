@@ -11,10 +11,10 @@ struct Character : Owner {
     Character *last_attacker;
 };
 extern void g(Owner *);
-struct A : Activity {
+struct A_80082e6c : Activity {
     void f();
 };
-void A::f() {
+void A_80082e6c::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0x112:

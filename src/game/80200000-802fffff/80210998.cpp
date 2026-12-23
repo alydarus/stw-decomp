@@ -23,7 +23,7 @@ struct E_802111b0 {
     void setup(int i);
     ~E_802111b0();
 };
-struct S { int x0; int x4; E_802111b0 *x8; E_802111b0 **xc; void init(int n); };
+struct S_80210998 { int x0; int x4; E_802111b0 *x8; E_802111b0 **xc; void init(int n); };
 void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_80359ce0[];
 extern char D_80339728[];
@@ -64,7 +64,7 @@ inline void E_802111b0::setup(int i) {
         yc4.flag = 1;
         Entity_set_enabled(x14, 0);
 }
-void S::init(int n) {
+void S_80210998::init(int n) {
     int i, j;
     u32 m;
     x0 = n;

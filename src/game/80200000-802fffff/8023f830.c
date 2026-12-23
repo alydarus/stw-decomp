@@ -13,7 +13,7 @@ extern void fn_8023fa14(O *);
 extern void FUN_80240d68(O *);
 extern void fn_80240c34(O *);
 extern void fn_80241658(O *);
-void fn(O *o) {
+void fn_8023f830(O *o) {
     u8 again;
     if (o->x3c == 0) return;
     if (o->x11c == 0 || o->x11c > 4) {

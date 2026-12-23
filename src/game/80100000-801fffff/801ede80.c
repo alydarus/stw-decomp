@@ -6,7 +6,7 @@ typedef struct E { char p[0xbc]; R *xbc; char pc0[0x254 - 0xc0]; int x254; char 
 typedef struct O { char p[0x20]; E *x20; } O;
 extern unsigned __cvt_fp2unsigned(float);
 extern void fn_801edf44(O *, unsigned);
-void fn(O *o, unsigned a) {
+void fn_801ede80(O *o, unsigned a) {
     E *e = o->x20;
     int s = e->x254;
     if (s == 0x20 || s == 0x24 || s == 0x2b) {

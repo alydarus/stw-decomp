@@ -12,7 +12,7 @@ extern "C" char D_8035b330[];
 extern "C" A *fn_8006a218(char *, int);
 extern "C" void fn_801465ec(unsigned, Y *);
 extern "C" void fn_800666ac(O *);
-extern "C" void fn(O *o) {
+extern "C" void fn_80234098(O *o) {
     Y *a = fn_8006a218(D_8035b330, o->x14)->f();
     if (a != 0 && a->x520 != 0) {
         B *b = (B *)fn_8006a218(D_8035b330, o->x18);

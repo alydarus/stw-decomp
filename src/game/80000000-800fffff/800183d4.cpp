@@ -66,7 +66,7 @@ unsigned char x32;
 unsigned char x33;
 };
 #define OX(o, off, T) (*(T *)((char *)(o) + (off)))
-struct A : Activity {
+struct A_800183d4 : Activity {
     int x10;
 f32 x14;
 f32 x18;
@@ -89,7 +89,7 @@ unsigned char x3d;
 static inline void *target(Owner *o) { return *OX(o, 0x570, void **); }
 /* turnRate(): value-returning inline (DOL keeps the return copy fmr f30,f0 at 800183d4+0x214) */
 static inline f32 turnRate(Owner *o) { return o->x310->x10 * D_80360434[1]; }
-static inline f32 angto(A *a) {
+static inline f32 angto(A_800183d4 *a) {
     Owner *o = a->owner;
     f32 dz = o->v2e4.z - o->v.z;
     f32 dx = o->v2e4.x - o->v.x;
@@ -98,7 +98,7 @@ static inline f32 angto(A *a) {
     a->x28 = dx * dx + dz * dz;
     return r;
 }
-void A::upd() {
+void A_800183d4::upd() {
     unsigned char out;
     f32 dt;
     f32 lim;

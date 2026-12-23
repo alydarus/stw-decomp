@@ -56,7 +56,7 @@ static inline u8 Playing(Sound *s) {
     if (!s->active) return 0;
     return Valid(s);
 }
-extern "C" u8 fn(C_80324fbc *o) {
+extern "C" u8 fn_80156f64(C_80324fbc *o) {
     if (o->sound.def) {
         if (Playing(&o->sound)) return 1;
         if (o->next) return o->next->IsPlaying();

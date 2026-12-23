@@ -13,11 +13,11 @@ extern "C" void fn_801ee280(void *);
 extern "C" void fn_801ede70(void *);
 extern "C" void fn_8017fda0(void *, int, int);
 extern "C" void fn_801ee8cc(void *);
-struct T {
+struct T_801ed9a8 {
     char p0[0x18]; short x18; short x1a; u8 x1c; char p1d[7]; char x24[4]; char p28[0xc]; float x34; char p38[0x44]; B8 f7c; char p7d[3]; char x80[4];
     void f();
 };
-void T::f() {
+void T_801ed9a8::f() {
     x1c = 0;
     x1a = x18;
     x34 = sda2_K48d8;

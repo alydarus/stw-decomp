@@ -64,7 +64,7 @@ static inline f32 mag2(const V3 *v) {
     f32 zz = v->z * v->z;
     return xx + yy + zz;
 }
-void fn(O *o) {
+void fn_801cd37c(O *o) {
     T *t = o->x4->x188->xfc;
     V3 v;
     V3 *pv = &v;

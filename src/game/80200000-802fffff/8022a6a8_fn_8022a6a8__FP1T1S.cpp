@@ -79,7 +79,7 @@ inline void *operator new(unsigned long size, char *file, const char *name, int 
     return fn_80268b30(size, file, name, line, align);
 }
 
-void fn_8022a6a8(T *t, S s) {
+extern "C" void fn_8022a6a8(T *t, S s) {
     t->x40 = s;
     FUN_8022a3cc(t, &t->x40.x8, 1);
     t->x7c = t->x40.x8 + V4(0.0f, t->x40.x20 / 2.0f, 0.0f);

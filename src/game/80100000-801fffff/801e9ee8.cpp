@@ -88,7 +88,7 @@ extern "C" void fn_801ea590(char *);
 extern "C" void fn_801ea624(char *);
 extern "C" void fn_8020468c(char *, int, V4 *);
 extern "C" void fn_801ea19c(ActRideLadon *);
-extern "C" void fn(ActLadon *o, W *p) {
+extern "C" void fn_801e9ee8(ActLadon *o, W *p) {
     o->f68.d = sda_m7708->activityId != 0xbb;
     if (o->f68.d) return;
     if (o->f68.e) return;

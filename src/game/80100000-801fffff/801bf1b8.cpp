@@ -11,7 +11,7 @@ extern "C" void fn_801bf3a8(O *);
 extern "C" char D_8035b330[];
 extern "C" void *sda_m7538;
 extern "C" float sda2_m4f58;
-extern "C" void fn(O *o) {
+extern "C" void fn_801bf1b8(O *o) {
     W *w = fn_8006a218(D_8035b330, o->x2c);
     V4 *p = w->a();
     V4 v;

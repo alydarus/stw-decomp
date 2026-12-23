@@ -9,11 +9,11 @@ extern G4 gG;
 static inline float yawTo(Owner *a, Owner *b) { return (float)fn_802d1ea0(b->v.x - a->v.x, b->v.z - a->v.z); }
 struct Tgt { float x, y, z; };
 struct L1 { char p[8]; float x8; };
-struct A : Activity {
+struct A_800a76fc : Activity {
     Owner **x10; float *x14; float x18;
     void f();
 };
-void A::f() {
+void A_800a76fc::f() {
     Owner *t = *x10;
     if (!t) return;
     {

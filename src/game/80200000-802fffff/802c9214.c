@@ -45,7 +45,7 @@ static inline int fflush(F *file) {
     file->buffer_len = 0;
     return 0;
 }
-int fn_802c9214(F *file) {
+int fclose(F *file) {
     int flush_result, close_result;
     if (file == 0) return -1;
     if (file->mode.file_kind == 0) return 0;

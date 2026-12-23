@@ -27,7 +27,7 @@ extern Mgr_800db25c *sda_m7500;
 void fn_800d205c(int a, int b);
 }
 
-extern "C" void fn(IdList *l, u32 id)
+extern "C" void fn_800db25c(IdList *l, u32 id)
 {
     if (l->cur == id) {
         l->cur = 0;

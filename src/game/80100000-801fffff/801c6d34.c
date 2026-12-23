@@ -7,7 +7,7 @@ typedef struct O { char p[4]; P *x4; char p8[8]; P *x10; char p14[0x28 - 0x14]; 
 extern char sda_m6630;
 extern float fn_80206100(void *);
 extern double fn_802d1ea0(double, double);
-void fn(O *o) {
+void fn_801c6d34(O *o) {
     float dx, dz, a;
     P *t;
     if (o->f58.b && (t = o->x10) != 0) {

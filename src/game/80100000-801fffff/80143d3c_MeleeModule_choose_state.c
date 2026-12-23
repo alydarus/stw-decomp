@@ -51,7 +51,7 @@ static inline u8 IsBusy(Body80143d3c *body) {
     }
     return busy;
 }
-void fn_80143d3c(Melee80143d3c *m) {
+void MeleeModule_choose_state(Melee80143d3c *m) {
     Actor80143d3c *actor;
     if (m->x3c == 0 || (m->x64 & 1)) {
         fn_80142738(m, 1);

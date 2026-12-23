@@ -38,7 +38,7 @@ extern void fn_800d83e4(void *);
 extern void fn_80076634(void *);
 extern void fn_800a949c(void *);
 extern void fn_80063560(void *);
-void fn(void *o) {
+void fn_80124b18(void *o) {
     fn_80088c8c(&sda2_m62ac, 0);
     fn_801b93d4(D_803c76ec);
     fn_800da11c(D_8038d280);

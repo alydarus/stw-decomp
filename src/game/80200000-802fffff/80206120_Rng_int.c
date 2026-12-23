@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Random_up_to();
 
-void fn_80206120(void) {
+void Rng_int(void) {
     Random_up_to();
 }

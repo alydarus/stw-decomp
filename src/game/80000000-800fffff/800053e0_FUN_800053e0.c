@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK OSResetSystem(M2C_UNK, M2C_UNK, M2C_UNK);
 
-void fn_800053e0(void) {
+void __TRK_reset(void) {
     OSResetSystem(0, 0, 0);
 }

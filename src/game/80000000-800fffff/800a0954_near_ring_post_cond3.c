@@ -28,7 +28,7 @@ struct Health {
     u8 shield_broken : 1;
 };
 
-void fn_800a0954(struct Health *health)
+void Health_break_shield(struct Health *health)
 {
     struct CombatManager *m;
     s32 one = 1;

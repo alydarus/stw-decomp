@@ -18,7 +18,7 @@ struct Activity_800ad814 : Activity {
     Activity_800ad814(Character *, void *, int);
     virtual ~Activity_800ad814();
 };
-extern "C" void fn_80020f54(ActivitySlot *slot, void *a, int b) {
+extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *slot, void *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_800ad814(slot->owner, a, b);
     fn_80022bb8(slot->storage, 1);

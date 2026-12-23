@@ -15,7 +15,7 @@ struct EntityManager {
     Entity **entity;
     u32 count;
 };
-extern "C" void *fn_8006a218(EntityManager *m, int id) {
+extern "C" void *EntityManager_get_entity_mapped(EntityManager *m, int id) {
     Entity *e = m->entity[id];
     if (e) return e->f80();
     return 0;

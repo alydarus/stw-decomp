@@ -3,7 +3,7 @@
 #include "match/target_module.h"
 void fn_800a1a74(AIHealth *, int, f32);
 
-void fn_8012b900(TargetModule *m, s32 on) {
+void Navigator_set_flag3c(TargetModule *m, s32 on) {
     s32 state;
 
     m->x3c.b0 = 1;

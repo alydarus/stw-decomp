@@ -45,4 +45,4 @@ static inline void body(O *o, int s) {
     if (o->x3c == 0) s = 0;
     if (old != s) set(o, s);
 }
-static inline void w(O *o, int s) { o->x3c = (T *)s; body(o, s); } void fn(O *o) { w(o, 0); }
+static inline void w(O *o, int s) { o->x3c = (T *)s; body(o, s); } void fn_801324e8(O *o) { w(o, 0); }

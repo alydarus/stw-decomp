@@ -23,4 +23,4 @@ static inline void body(Pool *pl, H *h, int z) {
     pl->cnt++;
     if (pl->cnt > pl->max) pl->max = pl->cnt;
 }
-void fn(Pool *pl, H *h) { body(pl, h, 0); }
+void fn_800a92fc(Pool *pl, H *h) { body(pl, h, 0); }

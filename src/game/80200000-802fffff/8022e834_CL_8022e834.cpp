@@ -13,14 +13,14 @@ struct Entity_8033AA88 {    /* Entity, vtable 0x80316CF0: 29 functions (+8..+78)
 };
 struct M_8006b834 { int x, y; void Rel(); ~M_8006b834() { Rel(); } };
 struct Obj { virtual ~Obj() {} };
-struct D : Entity_8033AA88 { M_8006b834 m50; M_8006b834 m58; char pad[0x188 - 0x60]; Obj *m188; D *next;
-    virtual ~D(); virtual void f10(); /* 0x8022f794 */ virtual void f18(); /* 0x8022f99c */ };
-extern D *sda13_head;
-D::~D() {
+struct D_8022e834 : Entity_8033AA88 { M_8006b834 m50; M_8006b834 m58; char pad[0x188 - 0x60]; Obj *m188; D_8022e834 *next;
+    virtual ~D_8022e834(); virtual void f10(); /* 0x8022f794 */ virtual void f18(); /* 0x8022f99c */ };
+extern D_8022e834 *sda13_head;
+D_8022e834::~D_8022e834() {
     if (m188) { delete m188; m188 = 0; }
     if (sda13_head == this) sda13_head = next;
     else {
-        D *p = sda13_head;
+        D_8022e834 *p = sda13_head;
         while (p->next != this) p = p->next;
         p->next = next;
     }

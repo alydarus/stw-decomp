@@ -8,7 +8,7 @@ extern char D_80358f58[];
 extern float fn_80012ad0(float *);
 extern void fn_8005db14(char *, O *, E *, float *, float *, float *);
 extern float sda2_m5c68;
-void fn(int a, O *o) {
+void fn_80162004(int a, O *o) {
     float f;
     float d;
     int off;

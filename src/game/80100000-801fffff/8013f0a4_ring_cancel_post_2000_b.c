@@ -6,7 +6,7 @@
 extern char D_802FB8F8[];
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x11c - 0xe0]; s32 melee_flag; char p120[4]; f32 melee_flag_time; } Mgr;
 typedef struct Module { char p0[0x28]; Mgr *control; char p2c[0x48 - 0x2c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } Module;
-void fn_8013f0a4(Module *p) {
+void ring_cancel_post_2000_b(Module *p) {
     Mgr *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
     if (p->a6) {
         k_ = 0;

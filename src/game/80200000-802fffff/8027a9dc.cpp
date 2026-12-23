@@ -14,7 +14,7 @@ typedef unsigned short u16;
 
 struct Item { char p[0xbb4]; };
 
-struct Pool {
+struct Pool_8027a9dc {
 
     char p0[4]; u8 cap; u8 count; char p6[2]; Item *base; Item **items; BitPool blocks;    /* match/bitpool.h */
 
@@ -24,7 +24,7 @@ struct Pool {
 
 extern "C" void fn_8027ace4(Item *);
 
-static inline void body(Pool *p, int z) {
+static inline void body(Pool_8027a9dc *p, int z) {
 
     int i;
 
@@ -58,5 +58,5 @@ static inline void body(Pool *p, int z) {
 
 }
 
-void Pool::clear() { body(this, 0); }
+void Pool_8027a9dc::clear() { body(this, 0); }
 

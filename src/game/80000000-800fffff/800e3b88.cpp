@@ -4,12 +4,12 @@
 
 typedef unsigned char u8;
 struct V { float x, y, z; };
-struct O {
+struct O_800e3b88 {
     char p0[4]; int xm1; char p1[56 - 4 - 4]; u8 f; char p2[3]; int xa;
     char p3[24424 - 56 - 8]; int xb; float x5f6c, x5f70, x5f74, x5f78, x5f7c, x5f80, x5f84; float x5f88; V v; char p4[24492 - 24460 - 12]; int xc;
     void fn(int a, int b, int c);
 };
-void O::fn(int a, int b, int c) {
+void O_800e3b88::fn(int a, int b, int c) {
     V v;
     float u;
     f = 0;

@@ -25,7 +25,7 @@ typedef struct {
 u8 fn_80066434(Pickup *);
 void fn_801794b4(Pickup *);
 
-void fn(PickupManager *manager) {
+void fn_8017b13c(PickupManager *manager) {
     u32 i;
 
     for (i = 0; i < manager->placed.count; i++) {

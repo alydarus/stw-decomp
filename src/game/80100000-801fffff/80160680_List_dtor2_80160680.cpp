@@ -3,5 +3,5 @@
 void fn_80268d78(void *);
 struct N { char pad[8]; N *next; };
 struct Lb { N *head; N *cur; void clear() { while (head != 0) { cur = head->next; fn_80268d78(head); head = cur; } head = 0; cur = 0; } ~Lb() { clear(); } };
-struct T { char pad[8]; Lb l; ~T(); };
-T::~T() {}
+struct T_80160680 { char pad[8]; Lb l; ~T_80160680(); };
+T_80160680::~T_80160680() {}

@@ -33,8 +33,8 @@ extern "C" void fn_801a7cb8(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E { int a, b; };
 static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_801a81f8, (void *)fn_801a7cb8, 8, c); }
-struct V { int n; E *d; void push(const E &v); };
-void V::push(const E &v) {
+struct V_801a7980 { int n; E *d; void push(const E &v); };
+void V_801a7980::push(const E &v) {
     E *tmp = 0;
     int i;
     if (d) {

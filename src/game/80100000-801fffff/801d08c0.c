@@ -32,4 +32,4 @@ static inline void body(A *a, B *b, int f, int z) {
         }
     }
 }
-void fn(A *a, B *b, int f) { body(a, b, f, 0); }
+void fn_801d08c0(A *a, B *b, int f) { body(a, b, f, 0); }

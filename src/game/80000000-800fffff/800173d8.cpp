@@ -12,12 +12,12 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-struct A : Activity {
+struct A_800173d8 : Activity {
     float x10; char p14[4]; int x18; unsigned char x1c, x1d, x1e;
     int pick();
     void f();
 };
-void A::f() {
+void A_800173d8::f() {
     Owner *o2;
     int s;
     Owner *o;

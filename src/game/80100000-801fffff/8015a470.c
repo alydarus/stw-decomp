@@ -5,7 +5,7 @@ typedef struct O { char p[0xc4]; int char_type; } O;
 extern char D_803af484[];
 extern int fn_8015b00c(O *);
 extern void fn_80204340(void *, int, O *);
-void fn(O *o) {
+void fn_8015a470(O *o) {
     if (o->char_type != 0) return;
     switch (fn_8015b00c(o)) {
     case 1:

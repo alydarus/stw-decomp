@@ -43,11 +43,11 @@ struct Activity {
     virtual void d0();
     B8 &bf() { return *(B8 *)this; }
 };
-struct A : Activity {
+struct A_80083be0 : Activity {
     int x10;
     void f();
 };
-void A::f() {
+void A_80083be0::f() {
     Owner *o = owner;
     switch (o->anim_id) {
     case 0x11c:

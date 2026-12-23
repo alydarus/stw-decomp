@@ -20,7 +20,7 @@ static inline void body(P *p, u8 f) {
     if (f && !r) fn_80056694(p->x4->xbc, p->x4);
     else if (!f && r) fn_80056720(p->x4->xbc);
 }
-void fn(P *p) {
+void fn_800a3464(P *p) {
     if (p->x4 != 0 && p->x4->xc4 == 0) {
         body(p, 0);
     }

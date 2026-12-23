@@ -94,7 +94,7 @@ inline u8 OutsideHullHeight(f32 y, const Vec3 *d, const HullBounds *b, f32 r) {
 // 800b71bc: li r3, 0; blr
 extern "C" int fn_800b71bc(const void *hull);
 
-int fn_80085eb8(const HullSet *set, const Vec3 *p, const Vec3 *d, HullHit *hit, int list, f32 r)
+extern "C" int fn_80085eb8(const HullSet *set, const Vec3 *p, const Vec3 *d, HullHit *hit, int list, f32 r)
 {
   Vec4 pos;  // UNSET READ: w is never written, the DOL copies it to hit->pos.w all the same
   const Hull *hulls;

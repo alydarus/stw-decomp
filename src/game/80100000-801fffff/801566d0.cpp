@@ -11,11 +11,11 @@ extern N *sda_m6d34;
 extern char D_8035b330[];
 extern "C" void fn_80066f40(char *, int, int);
 extern "C" void fn_80067038(char *, int, int);
-struct X {
+struct X_801566d0 {
     int p0; Y *x4; unsigned x8; F xc;
     void f(int a, int b);
 };
-void X::f(int a, int b) {
+void X_801566d0::f(int a, int b) {
     if (x8 != 0xffff) {
         N *n;
         for (n = sda_m6d34; n != 0; n = n->next) {

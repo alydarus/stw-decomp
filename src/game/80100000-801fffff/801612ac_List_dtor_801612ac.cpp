@@ -2,5 +2,5 @@
 //CPP
 void fn_80268d78(void *);
 struct N { char pad[8]; N *next; };
-struct L { N *head; N *cur; ~L(); };
-L::~L() { while (head != 0) { cur = head->next; fn_80268d78(head); head = cur; } head = 0; cur = 0; }
+struct L_801612ac { N *head; N *cur; ~L_801612ac(); };
+L_801612ac::~L_801612ac() { while (head != 0) { cur = head->next; fn_80268d78(head); head = cur; } head = 0; cur = 0; }

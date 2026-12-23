@@ -4,10 +4,10 @@
 
 #include "match/G2/act3.h"
 struct H16 { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-struct A : Activity {
+struct A_80028af4 : Activity {
     void f();
 };
-void A::f() {
+void A_80028af4::f() {
     Owner *o = owner;
     int st = o->state;
     switch (((H16 *)this)->h6) {

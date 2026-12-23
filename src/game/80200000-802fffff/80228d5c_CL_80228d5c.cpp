@@ -31,7 +31,7 @@ void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033A788[];
 double fn_802d17a8(double); double fn_802d1d10(double);
 void *fn_800338d0(void *, float *, int, S1 *, float);
-void fn_80228d5c(D *self, const Src *s) {
+extern "C" void fn_80228d5c(D *self, const Src *s) {
     self->blk = *s;
     self->v24 = self->blk.a0; self->v28 = self->blk.a1; self->v2c = self->blk.a2; self->v30 = self->blk.a3;
     self->v84 = self->blk.a0; self->v88 = self->blk.a1; self->v8c = self->blk.a2; self->v90 = self->blk.a3;

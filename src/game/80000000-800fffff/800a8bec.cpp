@@ -4,11 +4,11 @@
 
 #include "match/G2/act3.h"
 extern void f2(Owner *, int);
-struct A : Activity {
+struct A_800a8bec : Activity {
     char p10[0xc]; int x1c;
     void f();
 };
-void A::f() {
+void A_800a8bec::f() {
     if (x1c == 0) {
         f2(owner, 0x40);
         x1c = 1;

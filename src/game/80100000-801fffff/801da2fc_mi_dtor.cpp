@@ -11,6 +11,6 @@ struct B_80311d24 : Entity { virtual ~B_80311d24() {} virtual void v34(); /* 0x8
 
 struct C_803145bc : B_80311d24 { char pad[0x44]; virtual void v4(); /* 0x8002eb34 */ virtual ~C_803145bc() {} virtual void v69() = 0; virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); };
 struct S { virtual void s0(); };
-struct D : C_803145bc, S { virtual ~D(); virtual void s0(); /* 0x801d9b6c, through the this-adjusting stub 0x801da26c */
+struct D_801da2fc : C_803145bc, S { virtual ~D_801da2fc(); virtual void s0(); /* 0x801d9b6c, through the this-adjusting stub 0x801da26c */
  virtual void v34(); /* 0x801da38c */ virtual void v69(); /* 0x801d9bc8 */ virtual void v70(); /* 0x801d9d20 */ virtual void v71(); /* 0x801d9e4c */ };
-D::~D() {}
+D_801da2fc::~D_801da2fc() {}

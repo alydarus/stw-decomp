@@ -4,11 +4,11 @@
 
 #include "match/G2/act3.h"
 extern void g(void *, Owner *);
-struct A : Activity {
+struct A_800a6200 : Activity {
     int x10;
     void f();
 };
-void A::f() {
+void A_800a6200::f() {
     Owner *o = owner;
     switch (o->state) {
     case 0xdd:

@@ -9,6 +9,6 @@ struct G : F { virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 
 struct M0 { char d[8]; };
 struct M1 : M0 { virtual ~M1() {} };
 struct M2 : M1 { virtual ~M2() {} };
-struct N : G { char pad[0x34]; M2 m; char pad2[0xb0 - 0x44 - sizeof(M2)]; N *next; virtual ~N(); };
-extern N *sda13_m6908;
-N::~N() { if (sda13_m6908 == this) sda13_m6908 = next; else { N *p = sda13_m6908; while (p->next != this) p = p->next; p->next = next; } }
+struct N_801bf5b4 : G { char pad[0x34]; M2 m; char pad2[0xb0 - 0x44 - sizeof(M2)]; N_801bf5b4 *next; virtual ~N_801bf5b4(); };
+extern N_801bf5b4 *sda13_m6908;
+N_801bf5b4::~N_801bf5b4() { if (sda13_m6908 == this) sda13_m6908 = next; else { N_801bf5b4 *p = sda13_m6908; while (p->next != this) p = p->next; p->next = next; } }

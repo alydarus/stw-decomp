@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 M2C_UNK TRK_fill_mem();
 
-s32 fn_80003458(s32 arg0) {
+s32 TRK_memset(s32 arg0) {
     TRK_fill_mem();
     return arg0;
 }

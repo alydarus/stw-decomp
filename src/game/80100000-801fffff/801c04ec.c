@@ -45,7 +45,7 @@ static inline void tail(Pool *pool, int zero) {
     }
 }
 
-void fn(Pool *pool) {
+void fn_801c04ec(Pool *pool) {
     u8 i, j;
 
     for (i = 0; i < pool->count; i++) {

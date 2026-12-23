@@ -14,7 +14,7 @@ extern int fn_80206140(void *, int, int);
 extern void fn_80197514(void *, V4 *);
 extern void fn_80197228(void *, V4 *);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
-void fn(O *o, float f) {
+void fn_800438e4(O *o, float f) {
     V4 a;
     V4 b;
     V4 c;

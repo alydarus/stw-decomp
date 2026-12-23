@@ -8,7 +8,7 @@ struct Q { char p[0xbc]; int xbc; char pc0[4]; int xc4; };
 struct O { char p[0x58]; int x58; char p5c[4]; int x60; char p64[0x7d - 0x64]; u8 b7d; char p7e[2]; unsigned int x80; char p84[4]; u8 b88; };
 extern "C" u8 fn_80066434(O *);
 extern "C" u8 fn_800570d0(int);
-extern "C" u8 fn(O *o, P *p) {
+extern "C" u8 fn_80231288(O *o, P *p) {
     if (!fn_80066434(o)) return 0;
     if (o->b7d) return 0;
     switch (o->x58) {

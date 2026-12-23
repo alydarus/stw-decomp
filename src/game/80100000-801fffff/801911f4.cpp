@@ -69,7 +69,7 @@ extern "C" void fn_800cd440(void *, int, int, int);
 extern "C" void fn_800cd3dc(void *, int, int, int, int, float);
 extern "C" void fn_800cc378(void *, O *);
 extern "C" void fn_800668a0(O *);
-extern "C" void fn(O *o, P *p) {
+extern "C" void fn_801911f4(O *o, P *p) {
     if (o->active) {
         if (o->detachTrigger) fn_80066f40(D_8035b330, o->detachTrigger, p);
         if (p->isPlayer()) {

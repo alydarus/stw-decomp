@@ -16,7 +16,7 @@ static inline s8 lvl(R *r) {
     if (r->x34c == 5) return 5;
     return r->stats->block_skill;
 }
-void fn(O *o) {
+void fn_8012f274(O *o) {
     if (o->x6c == 2 && o->f74.a && !o->x2c->f30c.d && !o->x2c->f30c.b) {
         o->f74.d = 0;
         o->x60 = -1.0f;

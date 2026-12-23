@@ -26,13 +26,13 @@ static inline M44 *bone(Owner *o, int id) {
     if (b >= sk->n) b = sk->map[0];
     return (M44 *)(o->x18c + b * 0x40);
 }
-struct A : Activity {
+struct A_80029ca0 : Activity {
     char p10[0x10]; Owner *x20; unsigned int x24; float x28; int x2c; signed char x30;
     void set(V4 *);
     void f();
     bool valid() { if (x20 == 0) return false; if (x24 != *(unsigned short *)((char *)x20 + 6)) { x20 = 0; return false; } return true; }
 };
-void A::f() {
+void A_80029ca0::f() {
     if (!valid() || *(int *)((char *)x20 + 0x254) != 0xb7) {
         bf().b2 = 1;
         bf().b1 = 1;

@@ -7,10 +7,10 @@ typedef unsigned long size_t;
 void *operator new(size_t, void *);
 void *operator new(size_t);
 struct FakeBool { FakeBool(); char d[16]; };
-struct Pool { FakeBool *base; Pool *next; Pool *owner; unsigned cap; unsigned cnt; Pool(int); FakeBool *alloc(); };
-Pool *initPool(Pool *, int);
-FakeBool *Pool::alloc() {
+struct Pool_800f6300 { FakeBool *base; Pool_800f6300 *next; Pool_800f6300 *owner; unsigned cap; unsigned cnt; Pool_800f6300(int); FakeBool *alloc(); };
+Pool_800f6300 *initPool(Pool_800f6300 *, int);
+FakeBool *Pool_800f6300::alloc() {
     if (cnt < cap) return new (&base[cnt++]) FakeBool;
-    if (next == 0) { Pool *p = (Pool *)operator new(0x14); if (p) p = initPool(p, cap * 2); next = p; next->owner = this; }
+    if (next == 0) { Pool_800f6300 *p = (Pool_800f6300 *)operator new(0x14); if (p) p = initPool(p, cap * 2); next = p; next->owner = this; }
     return next->alloc();
 }

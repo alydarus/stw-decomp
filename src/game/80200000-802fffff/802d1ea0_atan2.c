@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK __ieee754_atan2();
 
-void fn_802d1ea0(void) {
+void atan2(void) {
     __ieee754_atan2();
 }

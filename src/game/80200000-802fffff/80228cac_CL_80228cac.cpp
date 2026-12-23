@@ -6,7 +6,7 @@ struct S1 { virtual void p0(); virtual void p1(); virtual void p2(); virtual voi
 struct S2 { virtual void q0(); };
 struct Obj { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void o13(); virtual void o14(); virtual void o15(); virtual void o16(); virtual void o17(); virtual void o18(); virtual void o19(); virtual void o20(); virtual void o21(); virtual void o22(); virtual void o23(); virtual void o24(); virtual void o25(); virtual void o26(); virtual void o27(); virtual void o28(); virtual ~Obj() {} };
 void fn_80268d78(void *);
-struct D : Entity_8033AA88, S1, S2 { char pad[0xb4]; Obj *mf8; char pad2[8]; void *m104; virtual ~D();
+struct D_80228cac : Entity_8033AA88, S1, S2 { char pad[0xb4]; Obj *mf8; char pad2[8]; void *m104; virtual ~D_80228cac();
     virtual void v2(); /* 0x802295ec */ virtual void v3(); /* 0x8022969c */ virtual void v4(); /* 0x802296dc */
     virtual void v5(); /* 0x80229a0c */ virtual void v6(); /* 0x80229a2c */ virtual void v10(); /* 0x80229a60 */
     virtual void v31(); /* 0x802295e8 */ virtual void v32(); /* 0x80229af4 */ virtual void v33(); /* 0x80229b2c */
@@ -14,7 +14,7 @@ struct D : Entity_8033AA88, S1, S2 { char pad[0xb4]; Obj *mf8; char pad2[8]; voi
     virtual void v40(); /* 0x8022a038 */ virtual void v42(); /* 0x8022a060 */ virtual void v60(); /* 0x80072e3c */
     virtual void v62(); /* 0x80229a8c */ virtual void v63(); /* 0x80229ab8 */ virtual void v69(); /* 0x80229800 */
     virtual void v70(); /* 0x80229938 */ virtual void v71(); /* 0x802299c8 */ };
-D::~D() {
+D_80228cac::~D_80228cac() {
     if (mf8) { delete mf8; mf8 = 0; }
     if (m104) { fn_80268d78(m104); m104 = 0; }
 }

@@ -34,7 +34,7 @@ struct D_80316cd0 : B_80316cc4 {
     }
     virtual void f();
 };
-struct O {
+struct O_8012526c {
     D_80316cd0 a;
     char p54[8];
     D_80316cd0 b;
@@ -42,9 +42,9 @@ struct O {
     int xb4;
     F8 fb8;
     int xbc;
-    O();
+    O_8012526c();
 };
-O::O() {
+O_8012526c::O_8012526c() {
     xb0 = 0;
     xb4 = 0;
     fb8.a0 = 0;

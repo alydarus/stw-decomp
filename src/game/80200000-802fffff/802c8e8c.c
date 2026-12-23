@@ -81,7 +81,7 @@ static F *freopen(const char *name, const char *mode, F *file)
     return file;
 }
 
-F *fn_802c8e8c(const char *name, const char *mode)
+F *fopen(const char *name, const char *mode)
 {
     F *file;
     __begin_critical_region(2);

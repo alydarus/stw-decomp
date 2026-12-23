@@ -52,4 +52,4 @@ static inline void NotifyOfHit(Character *c, Character *from, int kind) {
         !IsDying(c) && !IsAttached(c) && !c->flags236.b0)
         fn_801d90c4(c->reaction_table, from, kind);
 }
-extern "C" void fn_80040824(Character *c, Character *from, int kind) { NotifyOfHit(c, from, kind); }
+extern "C" void Character_notify_ai_of_hit(Character *c, Character *from, int kind) { NotifyOfHit(c, from, kind); }

@@ -23,7 +23,7 @@ struct E_80219d00 {
     ~E_80219d00();
     void setup(int i);
 };
-struct S { int x0; int x4; E_80219d00 *x8; E_80219d00 **xc; void init(int n); };
+struct S_802194d8 { int x0; int x4; E_80219d00 *x8; E_80219d00 **xc; void init(int n); };
 void *operator new[](unsigned long, const char *, const char *, int, int);
 extern char D_80359ce0[];
 extern char D_80339930[];
@@ -70,7 +70,7 @@ inline void E_80219d00::setup(int i) {
         (*(I *)((char *)xd0 + (j) * (int)sizeof(I))).flag = 1;
     }
 }
-void S::init(int n) {
+void S_802194d8::init(int n) {
     int i;
     x0 = n;
     x4 = 0;

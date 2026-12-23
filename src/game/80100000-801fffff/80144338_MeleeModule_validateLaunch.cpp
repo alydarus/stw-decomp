@@ -39,7 +39,7 @@ static inline void ResetSel(Mod *m) {
         m->x7c = 0;
     }
 }
-extern "C" int fn_80144338(Mod *m, f32 now) {
+extern "C" int MeleeModule_validateLaunch(Mod *m, f32 now) {
     u32 cur = m->cur;
     f32 rangeSq;
     f32 o;

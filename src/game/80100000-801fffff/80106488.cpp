@@ -26,7 +26,7 @@ static inline bool parse(const Str *s, int *out) {
     }
     return false;
 }
-int fn_80106488(const Str *s) {
+extern "C" int fn_80106488(const Str *s) {
     int v = -1;
     if (s->len() >= 1 && s->len() <= 3 && isdig(s->at(0)) && (s->len() < 2 || isdig(s->at(1))) && (s->len() < 3 || isdig(s->at(2)))
         && parse(s, &v) && v >= 0 && v <= 0xff) return v;

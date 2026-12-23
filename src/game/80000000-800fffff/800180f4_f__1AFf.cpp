@@ -62,7 +62,7 @@ struct Activity {
     virtual void d0();
 };
 
-struct A : Activity {
+struct A_800180f4 : Activity {
     char p10[0xc];
     int want;
     char p20[4];
@@ -74,9 +74,9 @@ struct A : Activity {
 
 enum { TURN_FIRST = 7, TURN_LAST = 7 };
 
-static inline int wanted(const A *a) { return a->want; }
+static inline int wanted(const A_800180f4 *a) { return a->want; }
 
-void A::f(float dt)
+void A_800180f4::f(float dt)
 {
     if (fn_80012ad0(&dt) < 3.1415927f * sda_m7520) {
         Owner *o = owner;

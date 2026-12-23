@@ -27,7 +27,7 @@ extern void fn_80075dd0(void);
 extern void fn_80268d78(void *);
 static inline u32 Sw(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
 static inline u32 Sw2(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24); }
-void fn(void) {
+void fn_80075b58(void) {
     u32 *p;
     u32 n;
     u32 i;
