@@ -1,18 +1,18 @@
-/* 8012ef50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ef50 */
+/* 8012ef50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ef50; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* BattleStats +0x62 is BLOCK_UP_TIME (battlestats_generated.h), read signed as in GC 8012fac0.
+   GC 8012d4b4 subtracts manager.frame_time from the timer at +0x4c. GC 8012eaac sets flag 0x20 at +0x75. */
 //CPP
 #include "match/ctx.h"
 
-
-
-/* Sets x4c to a random value between half of and all of the limit stats->x62, but not below least.
-   X62() is a plain getter, accepted in this family by the ruling of 2026-12-19 (8013f270 shows such getters in its
+/* Sets timer to a random value between half of and all of the limit stats->block_up_time, but not below least.
+   BlockUpTime() is a plain getter, accepted in this family by the ruling of 2026-12-19 (8013f270 shows such getters in its
    instruction count). Here only the match supports it: it changes one word, the operand order of the fmuls at 0x8012efd0. */
 typedef unsigned char u8;
 typedef signed char s8;
 struct Stats {
     char p0[0x62];
-    s8 x62;
-    float X62() const { return x62; }
+    s8 block_up_time;
+    float BlockUpTime() const { return block_up_time; }
 };
 struct Unit {
     char p0[0x310];
@@ -22,11 +22,11 @@ extern "C" {
 extern int sda_m6630;    /* random number state */
 float fn_80206100(void *);
 }
-struct Obj {
+struct Block {
     char p0[0x2c];
     Unit *unit;
     char p30[0x1c];
-    float x4c;
+    float timer;
     char p50[0x25];
     struct {
         u8 b0 : 1;
@@ -35,16 +35,16 @@ struct Obj {
         u8 rest : 5;
     } f75;
 };
-extern "C" void fn_8012ef50(Obj *o, float least) {
-    if (o->f75.b2) {
-        o->x4c = 0.005f;
+extern "C" void fn_8012ef50(Block *block, float least) {
+    if (block->f75.b2) {
+        block->timer = 0.005f;
         return;
     }
-    s8 n = o->unit->stats->x62;
+    s8 n = block->unit->stats->block_up_time;
     if (n > 0) {
-        o->x4c = 0.5f * (fn_80206100(&sda_m6630) * o->unit->stats->X62()) + 0.5f * o->unit->stats->X62();
-        if (o->x4c < least) o->x4c = least;
+        block->timer = 0.5f * (fn_80206100(&sda_m6630) * block->unit->stats->BlockUpTime()) + 0.5f * block->unit->stats->BlockUpTime();
+        if (block->timer < least) block->timer = least;
     } else {
-        o->x4c = least;
+        block->timer = least;
     }
 }

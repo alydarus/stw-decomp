@@ -1,4 +1,6 @@
-/* fn_8012c1e8 @ 8012c1e8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
+/* fn_8012c1e8 @ 8012c1e8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8012cb54 gives Shooting.target, owner and shots. GC 8012bf78 tests the same timer at +0x10,
+   and GC 8012bebc sets the shot time at +0xc and the timer pointer together. */
 /* Shape from the Xbox method 0xb2a60 (GC fields +0/+4/+8/+0xc/+0x10/+0x15 are Xbox +4/+8/+0xc/+0x10/+0x14/+0x19):
  * - no target: the owner's activity starts the draw (8002214c, Xbox 0x8cfa0); otherwise the owner records the
  *   target and its uid (+0x5c0/+0x5c4, bit 0x80 of +0x5d0), inlined as on the Xbox; the DOL reuses the first null
@@ -87,71 +89,71 @@ void FUN_8002220c(Activity *a, Character *target, f32 t);
 }
 
 struct T_8012c1e8 {
-    Character *x0;
-    Character *x4;
-    int x8;
-    f32 xc;
-    f32 *x10;
+    Character *target;
+    Character *owner;
+    int shots;
+    f32 shotTime;
+    f32 *timer;
     u8 x14;
     u8 x15;
-    f32 update_xc()
+    f32 update_shot_time()
     {
         if (!x15) {
-            if (x0) {
-                f32 v = x0->health.x45;
+            if (target) {
+                f32 v = target->health.x45;
                 if (v > 9.0f)
                     v = 9.0f;
-                xc = v * v * Rng_float(&sda_m6630) / 25.0f;
+                shotTime = v * v * Rng_float(&sda_m6630) / 25.0f;
             } else {
-                xc = 0.0f;
+                shotTime = 0.0f;
             }
         }
-        return xc;
+        return shotTime;
     }
-    void update_x8()
+    void update_shots()
     {
-        f32 k = 0.1f * (s8)x4->health.stats->missile_rof;
+        f32 k = 0.1f * (s8)owner->health.stats->missile_rof;
         if (k > 0.0f)
-            x8 = Rng_int(&sda_m6630, sda_m8000 * k) + 1;
+            shots = Rng_int(&sda_m6630, sda_m8000 * k) + 1;
         else
-            x8 = 0;
+            shots = 0;
     }
 };
 
 
 extern "C" u8 fn_8012c1e8(T_8012c1e8 *t, u8 flag)
 {
-    if (t->x0 != 0) {
-        t->x4->set_x5c0(t->x0);
-        switch (t->x4->activity.state()) {
+    if (t->target != 0) {
+        t->owner->set_x5c0(t->target);
+        switch (t->owner->activity.state()) {
         case 0x5a:
-            if (t->x0->health.m40_and_m20() && (!flag || fn_8012bb0c(t->x4, t->x0))) {
-                Activities_StartArcherAim(&t->x4->activity);
+            if (t->target->health.m40_and_m20() && (!flag || fn_8012bb0c(t->owner, t->target))) {
+                Activities_StartArcherAim(&t->owner->activity);
                 break;
             }
             return 0;
         case 0x5b:
-            if (t->x4->m20_or_m40() && ((t->x10 != 0 && *t->x10 <= 1.0f) || (t->x10 == 0 && t->x8 == 0))) {
-                if (!t->x0->health.m40_and_m20()) {
-                    Activities_StartArcherDraw(&t->x4->activity);
-                } else if (fn_8012bb0c(t->x4, t->x0)) {
-                    FUN_8002220c(&t->x4->activity, t->x0, t->update_xc());
-                    t->update_x8();
+            if (t->owner->m20_or_m40() && ((t->timer != 0 && *t->timer <= 1.0f) || (t->timer == 0 && t->shots == 0))) {
+                if (!t->target->health.m40_and_m20()) {
+                    Activities_StartArcherDraw(&t->owner->activity);
+                } else if (fn_8012bb0c(t->owner, t->target)) {
+                    FUN_8002220c(&t->owner->activity, t->target, t->update_shot_time());
+                    t->update_shots();
                 } else {
-                    t->x8 = 10;
+                    t->shots = 10;
                     return 0;
                 }
             }
             break;
         case 0x5c:
-            Activities_StartArcherDraw(&t->x4->activity);
+            Activities_StartArcherDraw(&t->owner->activity);
             break;
         default:
-            Activities_StartArcherDraw(&t->x4->activity);
+            Activities_StartArcherDraw(&t->owner->activity);
             break;
         }
     } else {
-        Activities_StartArcherDraw(&t->x4->activity);
+        Activities_StartArcherDraw(&t->owner->activity);
     }
     return 1;
 }
