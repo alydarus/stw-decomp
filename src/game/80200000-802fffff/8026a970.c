@@ -1,33 +1,42 @@
-/* 8026a970 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026a970 */
+/* 8026a970 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026a970; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* GC 8026a9ec stores incoming f31 as w without assigning it. GC 8026aa24
+ * calls 8022bf20 even after the null branch at 8026a9b4.
+ * GC 8026aa00..08 writes three defaults before 8026aa10..20 replaces them. */
 #include "match/ctx.h"
-typedef struct { float x, y, z, w; } V4;
+typedef struct V4 { float x, y, z, w; } V4;
 typedef struct { int a, b, c; } T;
-typedef struct { V4 v; int i; float f; T t; } S;
+typedef struct Ent_EXPLOSION Ent_EXPLOSION;
+typedef struct Ent_EXPLOSION_InitData {
+    V4 v0;
+    int x10;
+    float x14;
+    int x18, x1c, x20;
+} Ent_EXPLOSION_InitData;
 typedef struct { char p[0xc]; float xc, x10, x14; char p18[0x38 - 0x18]; int x38; float x3c; T t; } Q;
 extern char D_8033e328[];
 extern char D_8030daf8[];
 extern void *fn_80268b30(int, void *, void *, int, int);
 extern void *fn_8022be5c(void *);
-extern void fn_8022bf20(void *, S *);
+extern void Ent_EXPLOSION_init(Ent_EXPLOSION *, const Ent_EXPLOSION_InitData *);
 static inline void set(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 void *fn_8026a970(void *unused, Q **pp) {
     void *m;
     Q *q = *pp;
     float u, yy, zz;
-    S s;
+    Ent_EXPLOSION_InitData s;
     m = fn_80268b30(0x38, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (m) m = fn_8022be5c(m);
     yy = q->x10;
     zz = q->x14;
-    set(&s.v, q->xc, yy, zz, u);
-    s.i = q->x38;
-    s.f = q->x3c;
-    s.t.a = 1;
-    s.t.b = 0;
-    s.t.c = 4;
-    s.t.a = q->t.a;
-    s.t.b = q->t.b;
-    s.t.c = q->t.c;
-    fn_8022bf20(m, &s);
+    set(&s.v0, q->xc, yy, zz, u);
+    s.x10 = q->x38;
+    s.x14 = q->x3c;
+    s.x18 = 1;
+    s.x1c = 0;
+    s.x20 = 4;
+    s.x18 = q->t.a;
+    s.x1c = q->t.b;
+    s.x20 = q->t.c;
+    Ent_EXPLOSION_init(m, &s);
     return m;
 }
