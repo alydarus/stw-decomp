@@ -1,19 +1,48 @@
-/* a @ 8018dec0  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* a @ 8018dec0  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018dda4 builds Rider with a sound handle. 8018def4/defc call 8018109c/8018ed10. Tables 8032e478 and 8032369c bracket removal from the FrameTask list. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-typedef struct B { struct B *next; } B;
-extern B *gHead_80478c08; extern char vtD[], vtB[];
-void cl(void *); void mid(void *);
-void *fn_8018dec0(char *t) {
-  if (t) {
-    B **pp;
-    *(void **)(t + 0xc) = vtD;
-    if (*(void **)(t + 0x24)) cl(t + 0x20);
-    mid(t);
-    if (t) {
-      *(void **)(t + 0xc) = vtB;
-      for (pp = &gHead_80478c08; *pp; pp = &(*pp)->next) { if (*pp == (B *)t) { *pp = ((B *)t)->next; break; } }
+
+typedef struct {
+    int sample;
+    void *sound;
+    u8 flags;
+    void *channel;
+} Handle;
+
+typedef struct Rider {
+    struct Rider *next;
+    void *owner;
+    void (*call)(struct Rider *);
+    void *vtable;
+    u8 pad10[0x10];
+    Handle handle;
+    u8 pad30[0xb4 - 0x30];
+} Rider;
+
+extern Rider *gHead_80478c08;
+extern char D_8032E478[], D_8032369C[];
+void fn_8018109c(Handle *);
+void f1__1TFv(Rider *);
+
+Rider *fn_8018dec0(Rider *rider) {
+    if (rider) {
+        Rider **link;
+
+        rider->vtable = D_8032E478;
+        if (rider->handle.sound) {
+            fn_8018109c(&rider->handle);
+        }
+        f1__1TFv(rider);
+        /* The inlined FrameTask destructor tests this again at 8018df00. */
+        if (rider) {
+            rider->vtable = D_8032369C;
+            for (link = &gHead_80478c08; *link; link = &(*link)->next) {
+                if (*link == rider) {
+                    *link = rider->next;
+                    break;
+                }
+            }
+        }
     }
-  }
-  return t;
+    return rider;
 }

@@ -1,4 +1,6 @@
-/* 8018af80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018af80 */
+/* 8018af80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018af80; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018b0d4 stores the incoming f31 to out->w on the interpolation path. */
+/* GC 8018ab58 advances next modulo count and sets dirty on edits. 8018af80 clamps time to the start and end keys. */
 //CPP
 #include "match/ctx.h"
 
@@ -14,11 +16,11 @@ struct V4 {
 struct C {
     V4 a;
     V4 b;
-    u8 x20; char p21[3];
-    f32 x24;
-    f32 x28;
-    V4 v2c;
-    V4 v3c;
+    u8 dirty; char p21[3];
+    f32 start;
+    f32 end;
+    V4 from;
+    V4 to;
     V4 c;
 };
 extern "C" void fn_8018b0fc(C *);
@@ -26,22 +28,22 @@ extern "C" void fn_8018af80(C *c, V4 *out, f32 *t);
 void fn_8018af80(C *c, V4 *out, f32 *t)
 {
     f32 w;
-    if (c->x20) {
+    if (c->dirty) {
         fn_8018b0fc(c);
     }
-    if (*t <= c->x24) {
-        out->x = c->v2c.x;
-        out->y = c->v2c.y;
-        out->z = c->v2c.z;
-        out->w = c->v2c.w;
-    } else if (*t >= c->x28) {
-        out->x = c->v3c.x;
-        out->y = c->v3c.y;
-        out->z = c->v3c.z;
-        out->w = c->v3c.w;
+    if (*t <= c->start) {
+        out->x = c->from.x;
+        out->y = c->from.y;
+        out->z = c->from.z;
+        out->w = c->from.w;
+    } else if (*t >= c->end) {
+        out->x = c->to.x;
+        out->y = c->to.y;
+        out->z = c->to.z;
+        out->w = c->to.w;
     } else {
-        f32 d = *t - c->x24;
-        V4 r = c->v2c + (c->c + (c->b + c->a * d) * d) * d;
+        f32 d = *t - c->start;
+        V4 r = c->from + (c->c + (c->b + c->a * d) * d) * d;
         out->x = r.x;
         out->y = r.y;
         out->z = r.z;

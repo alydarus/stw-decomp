@@ -1,4 +1,20 @@
-/* v3_copy_idx @ 801921fc  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* v3_copy_idx @ 801921fc  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80192254 computes bounds over the same V3 array and u16 index stream, truncating the index to u16. */
 #include "match/ctx.h"
-//@ 801921fc v3_copy_idx
-void fn_801921fc(f32 *dst, char *src, s32 i) { f32 *s = (f32 *)(*(char **)(src + 4) + *(u16 *)(*(char **)(src + 8) + ((i * 2) & 0x1FFFE)) * 12); dst[0] = s[0]; dst[1] = s[1]; dst[2] = s[2]; }
+
+typedef struct {
+    f32 x, y, z;
+} V3;
+
+typedef struct {
+    u8 pad[4];
+    V3 *vertices;
+    u16 *indices;
+} O801921fc;
+
+void fn_801921fc(V3 *dst, const O801921fc *src, s32 i) {
+    const V3 *v = &src->vertices[src->indices[(u16)i]];
+    dst->x = v->x;
+    dst->y = v->y;
+    dst->z = v->z;
+}

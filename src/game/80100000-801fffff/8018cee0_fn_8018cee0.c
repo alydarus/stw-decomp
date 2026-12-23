@@ -1,4 +1,5 @@
-/* fn_8018cee0 @ 8018cee0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_8018cee0 @ 8018cee0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8008a93c reads the owner from the controller at +0x450 (include/include/dismount_801d7644.h).
    AI-generated. Clean rewrite of the catalogued pseudo-C (gotos, raw offsets). Grab test: the character must
    exist, not be busy (bit 0x10 of +0x5d0, state 2 or 4, bit 0x80 of +0x233) and be ready (bits 0x40 and 0x20
    of +0x352), and must not be the last victim unless the player is in mode 9. The player's mode picks the grab
@@ -43,7 +44,7 @@ typedef struct Player {
     char pc8[0x1ac - 0xc8];
     int sub;
     char p1b0[0x450 - 0x1b0];
-    char x450[0xb4];
+    char controller[0xb4];
 } Player;
 typedef struct Grab {
     char p0[0x2c];
@@ -114,7 +115,7 @@ u8 fn_8018cee0(Grab *g, Chr *c)
         if (c->moves->anim[k]) {
             f32 dz = pl->z - c->z;
             f32 dx = pl->x - c->x;
-            if (dx * dx + dz * dz < g->range2 && !fn_8008a920(pl->x450, c)) {
+            if (dx * dx + dz * dz < g->range2 && !fn_8008a920(pl->controller, c)) {
                 set_victim(g, c);
                 if (g->victim->model) g->victim->model->gfx->f65.b02 = 1;
                 fn_8018d4f4(g, 1);

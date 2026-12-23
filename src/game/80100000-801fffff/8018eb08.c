@@ -1,13 +1,13 @@
-/* 8018eb08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018eb08 */
-#include "match/ctx.h"
+/* 8018eb08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018eb08; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8004dedc uses Character+0x188 and Skeleton+0x61c for the same 8005ad5c damage lookup. 8003b11c returns position at +0x14. */
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;
 typedef struct { float x, y, z; } V3;
-typedef struct { char p[0x14]; V3 x14; } E;
-typedef struct { char p[0x61c]; void *x61c; } C2;
-typedef struct { char p[0x188]; C2 *x188; } C1;
-typedef struct { char p[4]; C1 *x4; } O;
+typedef struct { char p[0x14]; V3 pos; } E;
+typedef struct { char p[0x61c]; void *damageTable; } C2;
+typedef struct { char p[0x188]; C2 *skeleton; } C1;
+typedef struct { char p[4]; C1 *attacker; } O;
 extern float sda_m8000;
 extern u8 fn_80048858(E *e, V3 *p, int k, int *out, int z);
 extern void fn_8005ad5c(void *t, int id);
@@ -72,18 +72,18 @@ u8 fn_8018eb08(O *o, E *e, V3 *p, V3 *dir) {
     float inv;
     float d;
     if (fn_80048858(e, p, 1, &tmp, 0)) {
-        dy = e->x14.y - p->y;
-        dx = e->x14.x - p->x;
-        dz = e->x14.z - p->z;
+        dy = e->pos.y - p->y;
+        dx = e->pos.x - p->x;
+        dz = e->pos.z - p->z;
         inv = 1.0f / My_sqrtf(dx * dx + dy * dy + dz * dz);
         dy *= inv; dx *= inv; { float iz = dz; iz *= inv; inv = iz; }
         d = dir->x * dx + dir->y * dy + dir->z * inv;
         d *= sda_m8000;
-        fn_8005ad5c(o->x4->x188->x61c, 0x31);
+        fn_8005ad5c(o->attacker->skeleton->damageTable, 0x31);
         if (d < 10.0f) {
             r = 0;
         } else {
-            fn_8004b050(e, o->x4, 0);
+            fn_8004b050(e, o->attacker, 0);
             r = 1;
         }
     } else {

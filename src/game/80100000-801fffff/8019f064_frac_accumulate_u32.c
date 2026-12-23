@@ -1,12 +1,22 @@
-/* frac_accumulate_u32 @ 8019f064  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* frac_accumulate_u32 @ 8019f064  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8019ee54 decrements life and adds these deltas to GXColor.a and the spin byte. 8019d990 sets the rates and zeroes both fractions. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-int fn_8019f064(char *p) {
-    if ((u32)*(s16 *)(p + 0x14) <= *(u32 *)(p + 0x2c)) {
-        f32 s = *(f32 *)(p + 0x1c) + *(f32 *)(p + 0x20);
-        s8 k = (s8)(int)s;
-        *(f32 *)(p + 0x20) = s - (f32)k;
-        return k;
+
+typedef struct {
+    u8 pad[0x14];
+    s16 life;
+    u8 pad16[6];
+    f32 alphaStep, alphaFraction;
+    f32 spin, spinFraction;
+    u32 fadeThreshold;
+} Particle;
+
+int fn_8019f064(Particle *particle) {
+    if ((u32)particle->life <= particle->fadeThreshold) {
+        f32 sum = particle->alphaStep + particle->alphaFraction;
+        s8 delta = (s8)(int)sum;
+        particle->alphaFraction = sum - (f32)delta;
+        return delta;
     }
     return 0;
 }

@@ -1,4 +1,6 @@
-/* 8018e504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018e504 */
+/* 8018e504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8018e504; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018e894 and 8018ea30 store the incoming f31 to d.w and q.w. */
+/* Character+0xc4 and +0x5f4 are char_type and weapon_kind (character_generated.h). GC 8018e504 skips both excluded entries in the sweep. */
 //CPP
 #include "match/ctx.h"
 
@@ -14,11 +16,11 @@ static inline f32 Dot(const V3 &a, const V3 &b) { return a.x * b.x + a.y * b.y +
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
 struct Sk { int x0; int n; char p[0x624 - 8]; u8 map[0x23]; };
 struct Obj {
-    char p0[0x14]; V3 pos; char p20[0x58 - 0x20]; V3 prev; char p64[0xc4 - 0x64]; int xc4;
+    char p0[0x14]; V3 pos; char p20[0x58 - 0x20]; V3 prev; char p64[0xc4 - 0x64]; int char_type;
     char pc8[0x188 - 0xc8]; Sk *sk; char *bones; char p190[0x30c - 0x190]; B8 f30c;
-    char p30d[0x570 - 0x30d]; Obj **list; char p574[0x580 - 0x574]; int nlist; char p584[0x5f4 - 0x584]; char x5f4[4];
+    char p30d[0x570 - 0x30d]; Obj **list; char p574[0x580 - 0x574]; int nlist; char p584[0x5f4 - 0x584]; int weapon_kind;
 };
-struct T { char p0[4]; Obj *obj; char p8[0x18 - 8]; Obj *x18; Obj *x1c; char p20[0x30 - 0x20]; M44 prev[2]; };
+struct T { char p0[4]; Obj *obj; char p8[0x18 - 8]; Obj *excluded[2]; char p20[0x30 - 0x20]; M44 prev[2]; };
 extern "C" {
 extern M44 D_803c6280;
 extern int D_80351b98[];
@@ -39,7 +41,7 @@ static inline M44 *bone(Obj *o, int id) {
     return (M44 *)(o->bones + bidx(o->sk, id) * 0x40);
 }
 static inline void ab(Obj *o, int k, M44 *m) {
-    fn_8005ab3c(o->x5f4, k, m, bone(o, D_80351b98[k]));
+    fn_8005ab3c(&o->weapon_kind, k, m, bone(o, D_80351b98[k]));
 }
 static inline void Sq(f32 &x) {
     const double _half = .5;
@@ -76,7 +78,7 @@ void fn_8018e504(T *t)
     M44 m[2];
     f32 pts[2][3];
     f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to d.w and q.w (DOL 8018e894, 8018ea30 stfs f31; f31 is only saved and restored) */
-    switch (t->obj->xc4) {
+    switch (t->obj->char_type) {
     case 0x2e:
     case 0x30:
         ab(t->obj, 0x13, &m[0]);
@@ -101,7 +103,7 @@ void fn_8018e504(T *t)
         }
         for (n = 0; n < t->obj->nlist; n ++) {
             Obj *o = t->obj->list[n];
-            if (o == t->x18 || o == t->x1c) {
+            if (o == t->excluded[0] || o == t->excluded[1]) {
                 continue;
             }
             if (o->f30c.b0) {
