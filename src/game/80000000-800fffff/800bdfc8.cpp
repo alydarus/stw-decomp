@@ -19,11 +19,17 @@ struct Rc { u8 x0, y0, x1, y1; };
 struct Ang8 { u8 a; };
 extern "C" const Rc D_802f60a8[];
 #define GLYPHS ((Rc *)D_802f60a8)
+/* 16 quads */
+struct Block { f32 vertex[16][4]; Rc uv[16]; C4 colour[16]; Ang8 angle[16]; };
 struct Slot {
-    u8 *d; u16 n; u16 first;
-    C4 &color(u32 j) { return (&((C4 *)(d + 0x140))[first])[j]; }
-    Ang8 &angle(u32 j) { return (&((Ang8 *)(d + 0x180))[first])[j]; }
-    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) { Rc *q = (&((Rc *)(d + 0x100))[first]) + j; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
+    Block *block; u16 n; u16 first;
+    /* array accessors as in hud_marker_block.h */
+    Rc *uvs() { return block->uv; }
+    C4 *colours() { return block->colour; }
+    Ang8 *angles() { return block->angle; }
+    C4 &color(u32 j) { return (&colours()[first])[j]; }
+    Ang8 &angle(u32 j) { return (&angles()[first])[j]; }
+    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) { Rc *q = (&uvs()[first]) + j; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
     void setGlyph(u32 j, int k) { setUv(j, GLYPHS[k].x0, GLYPHS[k].y0, GLYPHS[k].x1, GLYPHS[k].y1); }
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
