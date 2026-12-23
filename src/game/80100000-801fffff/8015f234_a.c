@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern unsigned char gA_80478fc3; extern signed char gB_80478eac; extern unsigned gC; extern int *gArr_80478ee0;
-int fn_8015f234(void) {
+int fn_8015f234(float unused) {
   if (gA_80478fc3) {
     unsigned n;
     if (!gB_80478eac) { gC = 0; gB_80478eac = 1; }

@@ -40,7 +40,7 @@ struct Stream_8017fb20 {    /* more fields follow, see 0x8017fb20 */
     u8 samples;
 };
 extern "C" int fn_8026549c(const char *file, int);    /* loads a sample */
-extern "C" void fn_8017fc88(Stream_8017fb20 *s, const char *file) {
+extern "C" void fn_8017fc88(Stream_8017fb20 *s, const char *file, int unused1, u8 unused2) {
     if (sda_m6cbd) {
         s->list.Add(fn_8026549c(file, 0));
         s->samples++;

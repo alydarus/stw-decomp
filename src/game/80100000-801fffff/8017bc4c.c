@@ -11,7 +11,7 @@ extern void fn_8017c050(O *, P *);
 extern void fn_8017c0e8(O *, P *);
 extern void fn_8017bed0(O *, P *);
 
-void fn_8017bc4c(O *o) {
+void fn_8017bc4c(O *o, float *unused) {
     P *p;
     u8 n;
     P *list[9];

@@ -12,7 +12,7 @@ static inline void Release(void *&p) {
         p = 0;
     }
 }
-extern "C" void fn_8007d21c(void) {
+extern "C" void fn_8007d21c(void *unused) {
     Release(sda_m7468);
     Release(sda_m7464);
 }

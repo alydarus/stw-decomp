@@ -101,7 +101,7 @@ inline static void setMode(int m)
   }
 }
 
-void fn_80080908(void)
+void fn_80080908(void *unused1, int unused2)
 {
   Nd *n;
   u8 j;

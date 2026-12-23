@@ -42,7 +42,7 @@ struct Sound_8017ef58 {    /* more fields follow, see 0x8017ef58 */
     SampleList list;
 };
 extern "C" int fn_80267de0(const char *file);    /* loads a sample */
-extern "C" void fn_8017f1a4(Sound_8017ef58 *s, const char *file) {
+extern "C" void fn_8017f1a4(Sound_8017ef58 *s, const char *file, u8 unused) {
     if (sda_m6cbd) {
         s->list.Add(fn_80267de0(file));
         s->samples++;

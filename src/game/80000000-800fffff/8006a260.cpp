@@ -39,7 +39,7 @@ struct Entity {
     virtual void *f30();
 };
 struct EntityManager { char p[0xc]; Entity **entities; unsigned count; };
-extern "C" void *fn_8006a260(EntityManager *o, s8 *nm);
+extern "C" void *fn_8006a260(EntityManager *o, s8 *nm, int unused);
 static inline int up(s8 c) {
     u8 r = 0;
     if (c >= 0x41 && c <= 0x5a) r = 1;
@@ -60,7 +60,7 @@ static inline int cmp(s8 *a, s8 *b) {
     }
     return *b - *a;
 }
-void *fn_8006a260(EntityManager *o, s8 *nm) {
+void *fn_8006a260(EntityManager *o, s8 *nm, int unused) {
     unsigned i;
     for (i = 0; i < o->count; i++) {
         if (o->entities[i] == 0) continue;

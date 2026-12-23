@@ -16,4 +16,4 @@ struct Mid : Activity {
         }
     }
 };
-extern "C" Mid *__dt__17Activity_8031BC48Fv(Mid *p) { p->Mid::~Mid(); return p; }
+extern "C" Mid *__dt__17Activity_8031BC48Fv(Mid *p, short unused) { p->Mid::~Mid(); return p; }

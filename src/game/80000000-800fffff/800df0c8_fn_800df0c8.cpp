@@ -11,7 +11,7 @@ extern "C" void *fn_8007d21c(void *);
 extern "C" void *fn_800de878(void *);
 extern "C" void *fn_800dee44(int, int);
 /* fn_80074d50 is tested on its low byte only, so it is waited on until it reports 0 */
-extern "C" int main(void) {
+extern "C" int main(int argc, char **argv) {
     fn_8007d00c(D_80365d8c, sda13_m70b0, sda13_m70ac);
     fn_800de878(fn_800dee44(sda13_m70b0, sda13_m70ac));
     fn_8007d1b4(D_80365d8c);

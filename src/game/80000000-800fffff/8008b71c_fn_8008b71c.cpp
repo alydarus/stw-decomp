@@ -38,7 +38,7 @@ static inline bool reachable(const V4 *a, const V4 *c) {
     return d.y * d.y <= d.x * d.x + d.z * d.z;
 }
 
-extern "C" u8 fn_8008b71c(Path *path, V4 *a, V4 *b, V4 *c, short *current_area, short *next_area, int *tests) {
+extern "C" u8 fn_8008b71c(Path *path, V4 *a, V4 *b, V4 *c, short *current_area, short *next_area, int *tests, float unused) {
     f32 len;
     f32 cs = fn_8008ba00(a, b, c, &len);
     if (cs <= -0.99f) return 1;

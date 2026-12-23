@@ -24,7 +24,7 @@ extern char D_8032E478[], D_8032369C[];
 void fn_8018109c(Handle *);
 void f1__1TFv(Rider *);
 
-Rider *__dt__5RiderFv(Rider *rider) {
+Rider *__dt__5RiderFv(Rider *rider, short unused) {
     if (rider) {
         Rider **link;
 

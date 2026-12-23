@@ -31,7 +31,7 @@ struct QueuedPickup {    /* a pickup that is still to be made, 0x38 bytes (0x801
     QueuedPickup();    /* 0x8017da90 */
 };
 struct QueuedPickups { QueuedPickup *item; u32 count; };
-extern "C" void fn_8017d75c(QueuedPickups *a, int n) {
+extern "C" void fn_8017d75c(QueuedPickups *a, int n, const char *name) {
     a->item = new QueuedPickup[n];
     a->count = n;
 }

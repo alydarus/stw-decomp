@@ -27,10 +27,10 @@ extern "C" {
 extern Camera D_803849c8;
 extern ViewMtx D_803848a8;
 extern ViewMtx D_80384868;
-void Camera_update_view_matrix(void);
+void Camera_update_view_matrix(void *unused);
 }
 
-extern "C" void Camera_update_view_matrix(void)
+extern "C" void Camera_update_view_matrix(void *unused)
 {
     const CamVec &cam_eye = D_803849c8.eye;
     const CamVec &cam_target = D_803849c8.target;
