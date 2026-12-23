@@ -1,5 +1,11 @@
-/* FUN_80030f30 @ 80030f30  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80030f30 @ 80030f30  EXACT GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Class: the only caller is the think of entity type 164 (800306d4, vtable 80313b5c), which switches on +0xb4
+   (state). */
 #include "match/ctx.h"
-void fn_80030f30(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xB4) = 2;
+typedef struct {
+    char p0[0xb4];
+    int state;
+} Ent_ACT_CIVILIAN_PATROL;
+void fn_80030f30(Ent_ACT_CIVILIAN_PATROL *o) {
+    o->state = 2;
 }

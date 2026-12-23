@@ -1,0 +1,326 @@
+/* Ent_ACT_CIVILIAN_PATROL_Think @ 800306d4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Class: the loader switch of 80067ad0 sends entity type 164 to 8026fea0, which builds this class (vtable
+   80313b5c); the Xbox build names type 164 ET_ACT_CIVILIAN_PATROL; its think tests the kind (+0x18) of its
+   neighbours for the panic activity, 0x1e. Think: slot +0x120, the only activity call of 80043dc8, whose text is
+   "CHARACTER::think.  Activity has no owning character". */
+#include "match/ctx.h"
+typedef struct F8
+{
+  u8 a0 : 1;
+  u8 a1 : 1;
+  u8 a2 : 1;
+  u8 a3 : 1;
+  u8 a4 : 1;
+  u8 a5 : 1;
+  u8 a6 : 1;
+  u8 a7 : 1;
+} F8;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} V3;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 w;
+} V4;
+typedef struct 
+{
+  F8 f0;
+  char p1[7];
+  int x8;
+} S;
+struct T;
+typedef struct A
+{
+  char p0[0x14];
+  V3 pos;
+  char p20[0x234 - 0x20];
+  F8 x234;
+  char p235;
+  F8 x236;
+  char p237[0x24c - 0x237];
+  S s;
+  char p258[0x2d8 - 0x258];
+  char x2d8[0x30c - 0x2d8];
+  F8 x30c;
+  char p30d[0x53c - 0x30d];
+  struct T *x53c;
+  char p540[0x570 - 0x540];
+  struct A **x570;
+  char p574[0x580 - 0x574];
+  int x580;
+} A;
+typedef struct T
+{
+  char p0[0x18];
+  int x18;
+  char p1c[4];
+  A *x20;
+  char p24[0x90 - 0x24];
+  unsigned x90;
+  f32 x94;
+  f32 x98;
+  u8 x9c;
+  char p9d[3];
+  char xa0[0x10];
+  f32 xb0;
+  int xb4;
+  char pb8[4];
+  u8 xbc;
+  char pbd[3];
+  void *xc0;
+} T;
+extern f32 D_80360434[];
+extern char D_8035b330[];
+extern A *sda_m7708;
+extern f32 sda_m77c0;
+extern int sda_m6630;
+extern u8 fn_801d3184(void *);
+extern u8 fn_801d29f4(void *, void *);
+extern u8 fn_801d2b98(void *, A *, A *);
+extern void fn_80066f40(char *, unsigned, A *);
+extern void fn_80030ecc(T *, A *);
+extern u8 fn_800edea0(char *, char *, f32, int);
+extern void fn_80030f30(T *);
+extern void fn_80030f3c(T *);
+extern void fn_80030f24(T *);
+extern void fn_8001fe58(S *, f32, int);
+extern int fn_80206140(int *, int, int);
+extern void fn_8001e9c0(S *, int, int);
+extern void fn_80030d28(T *);
+extern void fn_80030da4(T *, A *);
+extern void fn_8002ff3c(T *);
+extern void fn_80030d44(T *);
+inline static V4 *set3(V4 *d, f32 x, f32 y, f32 z)
+{
+  d->x = x;
+  d->y = y;
+  d->z = z;
+  return d;
+}
+
+inline static f32 mag2(const V4 *v)
+{
+  return v->x * v->x + v->y * v->y + v->z * v->z;
+}
+
+inline static V4 *sub3(V4 *d, const A *a, const A *b)
+{
+  return set3(d, a->pos.x - b->pos.x, a->pos.y - b->pos.y, a->pos.z - b->pos.z);
+}
+
+/* ORIGINAL READS UNSET VALUE: near() copies d.w (never written) into e.w through copy4() (DOL lfs f4 from the d.w slot, 3 inlined copies) (fix for PC port: set d.w). */
+inline static V4 *copy4(V4 *d, const V4 *s)
+{
+  d->x = s->x;
+  d->y = s->y;
+  d->z = s->z;
+  d->w = s->w;
+  return d;
+}
+
+inline static u8 near(T *t)
+{
+  V4 e;
+  V4 d;
+  return mag2(copy4(&e, sub3(&d, t->x20, sda_m7708))) < 255.0f;
+}
+
+inline static u8 busy(A *a)
+{
+  u8 r = 0;
+  if (a->s.f0.a2 || a->s.f0.a1)
+    r = 1;
+  return r;
+}
+
+inline static u8 gone(A *a)
+{
+  u8 r = 0;
+  if (a->x30c.a1 || a->x30c.a0)
+    r = 1;
+  return r;
+}
+
+inline static u8 tryo(T *o, T *t, A *a)
+{
+  u8 r;
+  if (((o->x98 != 0.0f) || (o->xb4 != 0)) || o->x20->x236.a3)
+  {
+    r = 0;
+  }
+  else
+  {
+    fn_80030da4(o, a);
+    if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(o))
+    {
+      t->xbc = (o->xbc = fn_801d2b98(o->xc0, o->x20, a));
+    }
+    r = 1;
+  }
+  return r;
+}
+
+
+static inline A *Member(A *a, int k) { return a->x570[k]; }
+static inline int count(A *a) { return a->x580; }
+static inline void say(T *t)
+{
+        if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(t))
+        {
+          t->xbc = fn_801d29f4(t->xc0, t->x20);
+          if (t->xbc)
+            sda_m77c0 = D_80360434[0];
+        }
+}
+static inline void check(T *t, A *b)
+{
+      if (b->x30c.a1 || b->x30c.a0)
+      {
+        fn_80066f40(D_8035b330, t->x90, t->x20);
+      }
+      else
+      {
+        T *c = b->x53c;
+        if ((c != 0) && (c->x18 == 0x1e))
+        {
+          if (near(t))
+            fn_80066f40(D_8035b330, t->x90, t->x20);
+          else
+            fn_80030ecc(t, b);
+        }
+      }
+}
+void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
+{
+  s8 i;
+  int k;
+  A *a;
+  S *s;
+  if (t->xbc)
+  {
+    t->xbc = fn_801d3184(t->xc0);
+  }
+  a = t->x20;
+  if (!busy(a))
+    return;
+  if (a->x234.a0)
+    return;
+  if (t->x90 != 0)
+  {
+    for (i = 0; i < count(t->x20); i++)
+    {
+      A *b = Member(t->x20, i);
+      check(t, b);
+    }
+  }
+  switch (t->xb4)
+  {
+    case 3:
+      if (fn_800edea0(t->x20->x2d8, t->xa0, 1.0f, 0xe))
+        fn_80030f30(t);
+      break;
+    case 2:
+      s = &t->x20->s;
+      if (s->x8 != 5)
+        fn_8001fe58(s, t->xb0, 0);
+      else if (s->f0.a2)
+        fn_80030f3c(t);
+      break;
+    case 5:
+      s = &t->x20->s;
+      if (s->x8 != 5)
+        fn_8001fe58(s, t->xb0, 0);
+      else if (s->f0.a2)
+        fn_80030f24(t);
+      break;
+    case 6:
+      a = t->x20;
+      if (a->s.x8 != 0x6d)
+        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0x7a, 0x7b), 1);
+      else if (a->s.f0.a2)
+        fn_80030d28(t);
+      break;
+    case 4:
+      a = t->x20;
+      if (!a->s.f0.a2 && (a->s.x8 == 0x6d))
+        break;
+      if (t->xbc || t->x9c)
+      {
+        if (t->x9c)
+          t->x9c--;
+        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0x106, 0x10b), 1);
+      }
+      else
+      {
+        fn_80030d28(t);
+      }
+      break;
+    case 1:
+      a = t->x20;
+      if (a->s.x8 != 0x6d)
+      {
+        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
+        say(t);
+      }
+      else if (a->s.f0.a2)
+      {
+        if (t->xbc)
+          fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
+        else
+          fn_80030d28(t);
+      }
+      break;
+    case 0:
+      if (t->x98 > D_80360434[1])
+      {
+        t->x98 -= D_80360434[1];
+      }
+      else
+      {
+        t->x98 = 0.0f;
+        if (!t->x20->x236.a3)
+        {
+          for (i = 0; i < count(t->x20); i++)
+          {
+            A *b = Member(t->x20, i);
+            T *o = b->x53c;
+            if ((o != 0) && (o->x18 == 0x1d))
+            {
+              if (tryo(o, t, t->x20))
+              {
+                fn_80030da4(t, b);
+                return;
+              }
+            }
+          }
+        }
+      }
+      if (t->x94 > D_80360434[1])
+      {
+        t->x94 -= D_80360434[1];
+        fn_8002ff3c(t);
+      }
+      else
+      {
+        t->x94 = 0.0f;
+        if (t->x20->x236.a3)
+          fn_8002ff3c(t);
+        else
+          fn_80030d44(t);
+      }
+      break;
+    case 7:
+      a = t->x20;
+      if (!a->s.f0.a2 && (a->s.x8 == 0xcc))
+        break;
+      t->x94 = 0.0f;
+      fn_80030d44(t);
+      break;
+  }
+}
