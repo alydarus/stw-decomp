@@ -1,4 +1,6 @@
-/* fn_8004765c @ 8004765c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile match)
+/* fn_8004765c @ 8004765c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile match); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The vector at +0x1d8 is Camera eye (803849c8 +0x1c, "eye" in 8007d114) minus position.
+   pos, bone_matrices, flags233: include/include/character_generated.h. anim_matrix is the matrix at +0x40 of the animation player (+0xe0).
  * Twin of 800471f0 (flags233 at +0x233, character_generated.h): unless 0x80 or 0x10, resets the matrix at +0x18c to
  * the shared identity D_8034c0fc (guard byte at r13-0x7939), puts the position (+0x14) in its translation column,
  * copies it into +0x120 and sets 0x04.
@@ -29,11 +31,11 @@ struct M44 {
     void set_translation(f32 tx, f32 ty, f32 tz) { m[3] = tx; m[7] = ty; m[11] = tz; }
 };
 struct O {
-    char p0[0x14]; V4 x14; char p24[0x120 - 0x24]; M44 x120;
-    char p160[0x18c - 0x160]; M44 *x18c;
-    char p190[0x1d8 - 0x190]; V4 x1d8; char p1e8[0x233 - 0x1e8]; F8 x233;
+    char p0[0x14]; V4 pos; char p24[0x120 - 0x24]; M44 anim_matrix;
+    char p160[0x18c - 0x160]; M44 *bone_matrices;
+    char p190[0x1d8 - 0x190]; V4 to_eye; char p1e8[0x233 - 0x1e8]; F8 flags233;
 };
-struct G { char p0[0x1c]; V4 x1c; };
+struct G { char p0[0x1c]; V4 eye; };
 
 extern "C" {
 extern G D_803849c8;
@@ -45,28 +47,28 @@ u8 fn_800477d0(O *o);
 
 static inline bool Flag233_80(const O *o)
 {
-    return o->x233.b7;
+    return o->flags233.b7;
 }
 
 extern "C" void fn_8004765c(O *o)
 {
     if (Flag233_80(o)) {
-        o->x233.b2 = 0;
+        o->flags233.b2 = 0;
         return;
     }
-    o->x1d8 = D_803849c8.x1c - o->x14;
+    o->to_eye = D_803849c8.eye - o->pos;
     sda_m74f0++;
-    if (o->x233.b4) {
+    if (o->flags233.b4) {
         fn_800477d0(o);
         return;
     }
-    M44 *mtx = o->x18c;
+    M44 *mtx = o->bone_matrices;
     if (!sda_m7939) {
         D_8034c0fc.set_identity();
         sda_m7939 = 1;
     }
     *mtx = D_8034c0fc;
-    mtx->set_translation(o->x14.x, o->x14.y, o->x14.z);
-    o->x120 = *mtx;
-    o->x233.b2 = 1;
+    mtx->set_translation(o->pos.x, o->pos.y, o->pos.z);
+    o->anim_matrix = *mtx;
+    o->flags233.b2 = 1;
 }

@@ -1,7 +1,8 @@
-/* 800479a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800479a0 */
+/* 800479a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800479a0; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   +0x1d8 is not a velocity: 800471f0, 800472fc and 800473c8 store Camera eye (803849c8 +0x1c, named in 8007d114) minus
+   position there. ground_normal / ground_y: 800461a8 stores the normal and height of the ground hit at +0x1c8 / +0x224. */
 #include "match/ctx.h"
-#include "match/ctx.h"
-/* Where the velocity of a unit (+0x1d8) meets the ground plane (normal +0x1c8, through the unit's position): hands the
+/* Where the line from a unit to the camera eye (+0x1d8) meets the ground plane (normal +0x1c8, through the unit's position): hands the
    plane, scaled so that its constant is 1, to fn_80065618. *out = the hit is near (below 1500) and bit b1 is clear.
    The w of the plane is read unset by the original too (stored at 80047bb4 from f31, which nothing in the function loads before). */
 typedef float f32;
@@ -64,21 +65,17 @@ typedef struct
 typedef struct T
 {
   char p0[0x14];
-  f32 x14;
+  f32 pos_x;
   char p18[4];
-  f32 x1c;
+  f32 pos_z;
   char p20[0x1c8 - 0x20];
-  f32 x1c8;
-  f32 x1cc;
-  f32 x1d0;
+  V3 ground_normal;
   char p1d4[4];
-  f32 x1d8;
-  f32 x1dc;
-  f32 x1e0;
+  V3 to_eye;
   char p1e4[0x224 - 0x1e4];
-  f32 x224;
+  f32 ground_y;
   char p228[0x233 - 0x228];
-  BF x233;
+  BF flags233;
 } T;
 extern char D_8035a138[];
 extern f32 fn_80012ad0(void *);
@@ -87,25 +84,25 @@ extern void fn_80065618(void *, void *, V4 *);
 int fn_800479a0(T *t, void *a, u8 *out) {
     f32 ow; /* never set: the original copies an unset f31 into o.w */
     f32 thr = 0.7f;
-    if (t->x233.b3) thr = 0.8f;
-    if (fn_80012ad0(&t->x1cc) < thr) return 0;
+    if (t->flags233.b3) thr = 0.8f;
+    if (fn_80012ad0(&t->ground_normal.y) < thr) return 0;
     {
         f32 a14; f32 w; f32 a1c; f32 x; f32 y; f32 z; f32 inv; f32 dot; f32 cy, cx, cz;
-        x = t->x1d8; y = t->x1dc; z = t->x1e0;
-        w = t->x224;
-        a14 = t->x14;
-        a1c = t->x1c;
+        x = t->to_eye.x; y = t->to_eye.y; z = t->to_eye.z;
+        w = t->ground_y;
+        a14 = t->pos_x;
+        a1c = t->pos_z;
         inv = 1.0f / My_sqrtf(x * x + y * y + z * z);
         x *= inv;
         y *= inv;
         z *= inv;
-        cy = t->x1cc; cx = t->x1c8; cz = t->x1d0;
+        cy = t->ground_normal.y; cx = t->ground_normal.x; cz = t->ground_normal.z;
         dot = (x * cx + y * cy + z * cz);
         if (dot > 0.0f) {
             f32 r;
-            f32 sx = t->x1d8 * t->x1d8;
-            f32 sy = t->x1dc * t->x1dc;
-            f32 sz = t->x1e0 * t->x1e0;
+            f32 sx = t->to_eye.x * t->to_eye.x;
+            f32 sy = t->to_eye.y * t->to_eye.y;
+            f32 sz = t->to_eye.z * t->to_eye.z;
             r = (sz + (sx + sy)) / dot;
             if (r < 5000.0f) {
                 f32 k;
@@ -115,11 +112,11 @@ int fn_800479a0(T *t, void *a, u8 *out) {
                 k = cx * a14 + cy * w + cz * a1c;
                 if (*(int *)&k == 0) k = 0.0001f;
                 ik = 1.0f / k;
-                { f32 pz = t->x1d0 * ik, py = t->x1cc * ik, px = t->x1c8 * ik;
+                { f32 pz = t->ground_normal.z * ik, py = t->ground_normal.y * ik, px = t->ground_normal.x * ik;
                 o.w = ow;
                 o.z = pz; o.x = px; o.y = py; }
                 fn_80065618(D_8035a138, a, &o);
-                if (r < 1500.0f && !t->x233.b1) {
+                if (r < 1500.0f && !t->flags233.b1) {
                     *out = 1;
                     return 1;
                 }

@@ -1,11 +1,12 @@
-/* 80043a44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80043a44 */
+/* 80043a44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80043a44; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   pos, yaw, steer: include/include/character_generated.h. bone_matrices too. eye: Camera 803849c8 +0x1c (8007d114). */
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float m[3][4]; } M34;
 typedef struct { char p[0xc0]; M34 a; char pf0[0x3c0 - 0xf0]; M34 b; } Q;
-typedef struct { char p[0x14]; float x14; float x18; float x1c; char p20[0x50 - 0x20]; float x50; char p54[0x18c - 0x54]; Q *x18c; char p190[0x2e4 - 0x190]; float x2e4; float x2e8; float x2ec; } O;
-typedef struct { char p[0x1c]; float x1c; float x20; float x24; } D;
+typedef struct { char p[0x14]; V3 pos; char p20[0x50 - 0x20]; float yaw; char p54[0x18c - 0x54]; Q *bone_matrices; char p190[0x2e4 - 0x190]; V3 steer; } O;
+typedef struct { char p[0x1c]; V3 eye; } D;
 extern D D_803849c8;
 extern O *sda_m7708;
 extern void *sda_m6a54;
@@ -23,12 +24,12 @@ void fn_80043a44(O *o) {
     V4 *p;
     float a;
     float w;
-    a = fn_802d1ea0(o->x2e4 - o->x14, o->x2ec - o->x1c);
-    if (o == sda_m7708 && a != o->x50) {
-    set3(pd, o->x14 - D_803849c8.x1c, o->x18 - D_803849c8.x20, o->x1c - D_803849c8.x24);
+    a = fn_802d1ea0(o->steer.x - o->pos.x, o->steer.z - o->pos.z);
+    if (o == sda_m7708 && a != o->yaw) {
+    set3(pd, o->pos.x - D_803849c8.eye.x, o->pos.y - D_803849c8.eye.y, o->pos.z - D_803849c8.eye.z);
     if (sq(pd->z) + (sq(pd->x) + sq(pd->y)) < 900.0f) {
-        set4(&m1, o->x18c->b.m[0][3], o->x18c->b.m[1][3], o->x18c->b.m[2][3], w);
-        set4(&m2, o->x18c->a.m[0][3], o->x18c->a.m[1][3], o->x18c->a.m[2][3], w);
+        set4(&m1, o->bone_matrices->b.m[0][3], o->bone_matrices->b.m[1][3], o->bone_matrices->b.m[2][3], w);
+        set4(&m2, o->bone_matrices->a.m[0][3], o->bone_matrices->a.m[1][3], o->bone_matrices->a.m[2][3], w);
         if (m1.y < m2.y) p = &m1;
         else p = &m2;
         t.x = p->x;
@@ -38,5 +39,5 @@ void fn_80043a44(O *o) {
         fn_80197514(sda_m6a54, &t);
     }
     }
-    o->x50 = a;
+    o->yaw = a;
 }

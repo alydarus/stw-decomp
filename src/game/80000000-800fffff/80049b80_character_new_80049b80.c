@@ -1,4 +1,5 @@
-/* character_new_80049b80 @ 80049b80 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* character_new_80049b80 @ 80049b80 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Array: pointer and count, as in its release function 80049bd8. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802ebbf0[] = {
@@ -25,9 +26,10 @@ static const char *const pre_802ebbf0[] = {
 };
 
 extern char D_80315FC8[];
-int fn_80268b30(int, int, int, int, int);
-void fn_80049b80(int a0, int a1) {
-    int c0 = fn_80268b30((a1 << 2), ((int)D_80315FC8), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
-    (*(int *)(a0)) = c0;
-    (*(int *)((char *)a0 + 0x4)) = a1;
+void *fn_80268b30(int, char *, const char *, int, int);
+struct Array { void *data; int n; };
+void fn_80049b80(struct Array *a, int n)
+{
+    a->data = fn_80268b30(n << 2, D_80315FC8, "GC_HW2_Release_Prefix.h", 56, 4);
+    a->n = n;
 }
