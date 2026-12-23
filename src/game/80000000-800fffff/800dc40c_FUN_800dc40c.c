@@ -1,8 +1,17 @@
-/* FUN_800dc40c @ 800dc40c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800dc40c @ 800dc40c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800db568 passes +0x78 in state 5 to 8006b310, which looks up that name with 80075044. 800dc268 identifies GameState.state. */
 #include "match/ctx.h"
-void fn_800dc40c(void *arg0, s32 arg1) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x7C) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x78) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x7C) = 5;
+
+typedef struct GameState {
+    char p0[0x78];
+    const char *name;
+    int state;
+    char *text;
+} GameState;
+
+void fn_800dc40c(GameState *game, const char *name) {
+    if (game->state == 0) {
+        game->name = name;
+        game->state = 5;
     }
 }

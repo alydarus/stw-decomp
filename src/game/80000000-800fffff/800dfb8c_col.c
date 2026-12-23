@@ -1,7 +1,21 @@
-/* col @ 800dfb8c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* col @ 800dfb8c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800e82c8 passes D_8038d9e0. 800df6a8 copies SceneLighting.base (+0x116c) to the same RGBA global. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct C4 { u8 r, g, b, a; };
-extern u8 sda13_m7ff0[4];
-void fn_8024fef8(struct C4 *);
-void fn_800dfb8c(char *p) { struct C4 c = { 0x96, 0x96, 0x96, 0x80 }; fn_8024fef8(&c); sda13_m7ff0[0] = *(u8 *)(p + 0x116c); sda13_m7ff0[1] = *(u8 *)(p + 0x116d); sda13_m7ff0[2] = *(u8 *)(p + 0x116e); sda13_m7ff0[3] = *(u8 *)(p + 0x116f); }
+
+typedef struct Color { u8 r, g, b, a; } Color;
+typedef struct SceneLighting {
+    char p0[0x116c];
+    Color base;
+} SceneLighting;
+
+extern Color sda13_m7ff0;
+void fn_8024fef8(Color *);
+
+void fn_800dfb8c(SceneLighting *scene) {
+    Color color = { 0x96, 0x96, 0x96, 0x80 };
+    fn_8024fef8(&color);
+    sda13_m7ff0.r = scene->base.r;
+    sda13_m7ff0.g = scene->base.g;
+    sda13_m7ff0.b = scene->base.b;
+    sda13_m7ff0.a = scene->base.a;
+}

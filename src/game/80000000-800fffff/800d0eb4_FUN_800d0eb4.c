@@ -1,7 +1,16 @@
-/* FUN_800d0eb4 @ 800d0eb4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800d0eb4 @ 800d0eb4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800d0ec8 tests the byte at +4, advances age by dt and passes text to 80077eb8. TextPair::Hide is at 800d12b4. */
 #include "match/ctx.h"
-void fn_800d0eb4(void *arg0, s32 arg1, s8 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, f32 *, 8) = (f32) (0.0f);
-    M2C_FIELD(arg0, s8 *, 4) = arg2;
+
+typedef struct TextPair {
+    char *text;
+    u8 x4;
+    f32 age;
+    int first, second;
+} TextPair;
+
+void fn_800d0eb4(TextPair *pair, char *text, u8 x4) {
+    pair->text = text;
+    pair->age = 0.0f;
+    pair->x4 = x4;
 }

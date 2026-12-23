@@ -1,11 +1,21 @@
-/* FUN_800d2134 @ 800d2134  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800d2134 @ 800d2134  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800d2064 tests text at +0x18 and stores the result of 80077eb8 at +0x1c. 800765fc takes that handle. */
 #include "match/ctx.h"
-extern char D_80361BF8[];
-M2C_UNK fn_800765fc(M2C_UNK, s32, M2C_UNK);
 
-void fn_800d2134(void *arg0) {
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x18) != 0U) {
-        fn_800765fc(((s32)D_80361BF8), M2C_FIELD(arg0, s32 *, 0x1C), 0);
-        M2C_FIELD(arg0, s32 *, 0x1C) = -1;
+typedef struct O_800d2064 {
+    char p0[0x14];
+    f32 scale;
+    char *text;
+    int handle;
+} O_800d2064;
+
+typedef struct Texts Texts;
+extern Texts D_80361BF8;
+void fn_800765fc(Texts *texts, int handle, u32 font);
+
+void fn_800d2134(O_800d2064 *o) {
+    if (o->text != NULL) {
+        fn_800765fc(&D_80361BF8, o->handle, 0);
+        o->handle = -1;
     }
 }
