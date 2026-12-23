@@ -27,7 +27,8 @@ struct Base { virtual ~Base(); char d0[0x20]; float v24, v28, v2c, v30; char d1[
 struct S1 { virtual void p0(); };
 struct Src { float a0, a1, a2, a3, a4, a5; int b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11; };
 struct D : Base, S1 { char pad[0x44]; float v84, v88, v8c, v90; int pad3; Src blk; char pad2[0x18]; void *mf8; };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033A788[];
 extern "C" double cos(double); extern "C" double sin(double);
 extern "C" void *__ct__10D_80313394FRC2V4fii(void *, float *, int, S1 *, float);

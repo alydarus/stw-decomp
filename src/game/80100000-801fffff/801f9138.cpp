@@ -12,7 +12,8 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
 extern "C" char D_80337530[];
-void *operator new(unsigned long, char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
+inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 
 struct V4 {
     f32 x, y, z, w;

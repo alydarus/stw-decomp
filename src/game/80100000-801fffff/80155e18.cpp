@@ -42,7 +42,8 @@ static const char *earlierText[24] = {
     "_MM_HYDRA_RAILCAM-MED",
 };
 extern char D_80323858[];
-void *operator new(size_t, char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
+inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(size_t, void *p) {
 return p;
 }

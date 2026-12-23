@@ -23,7 +23,8 @@ struct ListEntry {    /* Hide() is also out of line at 0x800cac5c */
     void Hide() { text.Release(); }
     ~ListEntry() { Hide(); }
 };
-void operator delete(void *);    /* 0x80268d78 */
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 /* Free = 0x800d89cc */
 struct Buffer {
     void *data;

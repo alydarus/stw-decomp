@@ -37,7 +37,8 @@ struct T_8017d384 { char pad0[0x4c]; T_8017d384(); };
 struct V { int v[12]; };
 extern u8 sda13_m6ffc;
 extern "C" u8 fn_80177ee4(int);
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void fn_8017d448(T_8017d384 *, V *);
 typedef struct S80271f6c {

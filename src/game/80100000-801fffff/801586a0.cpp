@@ -1,6 +1,8 @@
 /* 801586a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801586a0 */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* level shutdown: delete the managers, clear the 17 cell grids, the list pools and the global lists */
 typedef unsigned char u8;

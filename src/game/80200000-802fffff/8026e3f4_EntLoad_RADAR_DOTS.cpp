@@ -10,7 +10,8 @@ typedef unsigned long size_t;
 struct Q { char p[0x38]; int x38; char x3c[0xa4 - 0x3c]; int xa4; int xa8; int xac; };
 extern char D_8033e328[];
 extern char D_8030daf8[];
-void *operator new(size_t, void *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
+inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 struct T { T(void *, u8, u8, bool, int); char d[0x44]; };
 extern "C" T *fn_8026e3f4(void *unused, Q **pp) {
     Q *q = *pp;

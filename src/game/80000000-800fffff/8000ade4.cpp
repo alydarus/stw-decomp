@@ -1,6 +1,8 @@
 /* 8000ade4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000ade4 */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 typedef unsigned int u32;
 /* An opened pak file and the global list of them (r13-0x7844).  Same classes as 0x8000a760 and 0x8000da38. */

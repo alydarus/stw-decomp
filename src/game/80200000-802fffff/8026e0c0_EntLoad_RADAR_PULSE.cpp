@@ -54,7 +54,8 @@ struct L2_80331e68 : L1 {
     char padz[4];
     virtual ~L2_80331e68();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void fn_801f63b8(void *, char *, char *);

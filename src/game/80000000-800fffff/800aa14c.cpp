@@ -97,7 +97,7 @@ static inline char *cpy(char *d, const char *s) {
 static inline void mk(char *d, const char *path, const char *name, const char *ext, const char *sfx) {
     cpy(cpy(cpy(cpy(cpy(d, path), name), "\\"), ext), sfx);
 }
-void *operator new(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, (char *)pool, file, line, align); }
 inline void *operator new[](unsigned long s) { return operator new(s, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline char *fn_800aa14c::Convert(u16 *text, u32 n, int len, int language) {
     char *out;

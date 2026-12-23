@@ -57,7 +57,8 @@ struct S24c { char p[0x80]; void *x80; };
 struct Ow { char p[0x24c]; B8 f24c; B8 f24d; char p2[2]; };
 struct R { char p[6]; u16 x6; };
 extern "C" void fn_8001e6c4(void *);
-void *operator new(size_t, void *);
+extern "C" void *fn_8001e6fc(unsigned long, void *);
+inline void *operator new(unsigned long n, void *place) { return fn_8001e6fc(n, place); }
 struct NS { char p[0x28]; NS(void *, Owner *); };
 extern char D_8035b330[];
 extern "C" R *fn_8006a260(void *, const char *, int);

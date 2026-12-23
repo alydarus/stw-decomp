@@ -68,7 +68,8 @@ struct Rec { V3 p; f32 w; V4 q; };
 struct Anim { Key *keys; Pos *pos; f32 x8; u16 frames; u16 bodies; f32 x10; V3 x14; char p20[0x60 - 0x20]; int x60; };
 struct Mgr { char p0[8]; char **names; char pc[4]; Set *sets; char p14[4]; Anim *anims; char p1c[8]; u32 count; };
 struct Level { char p[0x24]; char name[1]; };
-void *operator new(size_t, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern "C" {
 Level *fn_80075154(void *);
 char *strrchr(const char *, int);

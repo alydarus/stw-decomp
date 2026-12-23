@@ -6,7 +6,8 @@
 typedef unsigned long size_t;
 struct E { char p[8]; int st; char q[0x74]; void *f80; };
 extern "C" void fn_8001e6c4(E *);
-void *operator new(size_t, void *);
+extern "C" void *fn_8001e6fc(unsigned long, void *);
+inline void *operator new(unsigned long n, void *place) { return fn_8001e6fc(n, place); }
 struct T { char p[0x2c]; T(void *); };
 extern "C" void fn_801eaea0(E *, int, int, int, float, float);
 extern "C" void fn_801ea478(void *p, int a, int b, float x, float y) {

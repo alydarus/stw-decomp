@@ -1,6 +1,8 @@
 /* 80219ba0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Effect_80219ba0Fv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 /* vtables 0x80316cc4 (base, destructor 0x800641cc) and 0x80316cd0; destructor 0x800640a4 */

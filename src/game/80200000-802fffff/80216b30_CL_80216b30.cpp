@@ -24,8 +24,9 @@ static const char *const pre_80306be8[] = {
 };
 struct E_80217a68 { char pad[0x900]; E_80217a68(); ~E_80217a68(); };
 struct Pool { char pad[16]; int cap; int cnt; E_80217a68 *arr; E_80217a68 **ptrs; };
-void *operator new(unsigned long, const char *, const char *, int, int);
-void *operator new[](unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_803398f8[];
 extern "C" void fn_80217090(E_80217a68 *, int);
 extern "C" void fn_80268d78(void *);

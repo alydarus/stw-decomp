@@ -3,7 +3,8 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-void operator delete(void *);    /* 0x80268d78 */
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 struct Texts { char p0[0x3c]; };    /* fonts and text databases, see 0x800765fc */
 extern "C" Texts D_80361BF8;
 extern "C" void fn_800765fc(Texts *, int handle, u32 font);    /* gives a text sprite back */

@@ -37,7 +37,8 @@ static const char *const pre_8030daf8[] = {
 };
 struct Base { Base(int, int); virtual ~Base(); };
 struct D_80331348 : Base { char pad[0x58]; D_80331348() : Base(0x36, 0) {} virtual ~D_80331348(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void EntityZone_add_entity(int, void *);
 extern "C" void fn_801d9eb0(void *, int);

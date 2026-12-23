@@ -1,6 +1,7 @@
 /* 800fe290 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Action_803232b0Fv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_800f43c4(void *);
 
 struct String {
     char *text;
@@ -16,7 +17,7 @@ struct Action {
     Action *next;
     virtual ~Action();                /* 0x800f5024 */
     virtual void Run(int a, int b);
-    void operator delete(void *);    /* 0x800f43c4 */
+    void operator delete(void *p) { fn_800f43c4(p); }
 };
 struct Action_803232b0 : Action {
     String name;

@@ -62,7 +62,8 @@ inline void TextIterator::Next() {
     }
 }
 struct Letter { u16 code; Letter(); };
-void *operator new[](unsigned long, char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
+inline void *operator new[](unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern "C" {
 extern u32 sda_m7fe8;
 extern u16 *sda_m786c;

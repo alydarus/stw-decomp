@@ -2,6 +2,8 @@
 /* Name (gama20000, PR 177): 80093d94 and 800943bc delete the per-type meshes with this. */
 //CPP
 extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void fn_80268d78(void *);
 struct Grid_8020d9e8 { char d[0x218]; ~Grid_8020d9e8(); };
 struct X {
     unsigned short cnt; char p0[0xc2]; void *arr[40]; void *p164; void *p168; unsigned short s16c; char p1[2];

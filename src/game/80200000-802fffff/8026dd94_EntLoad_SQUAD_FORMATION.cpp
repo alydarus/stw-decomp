@@ -41,7 +41,8 @@ struct L1_80311d24 : B { int m14, m18; unsigned char g1c_0:1, g1c_1:1, g1c_2:1, 
 struct L2_8032b2b8 : L1_80311d24 { int m20, m24; u8 m28; L2_8032b2b8() { m28 = 0; m24 = 0; } virtual ~L2_8032b2b8(); };
 struct L3_8033ef34 : L2_8032b2b8 { char pad[0x30]; int m5c, m60, m64, m68; float m6c; int m70, m74; float m78;
   L3_8033ef34(int a, int b, int c, int d, int e, float f, int g, float i, int h) { m20 = a; m5c = b; m60 = c; m64 = d; m68 = e; m6c = f; m70 = g; m78 = i; m74 = h; } virtual ~L3_8033ef34(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void EntLoad_UNKNOWN_116_helper1(void *, char *, char *);

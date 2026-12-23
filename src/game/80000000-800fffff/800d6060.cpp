@@ -6,7 +6,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long size_t;
-void *operator new(size_t, void *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
+inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char sda_m7e90;
 inline void *operator new(size_t s) { return operator new(s, &sda_m7e90, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* shared header string tables and the texts of the earlier functions of this file; the linker kept only the strings,

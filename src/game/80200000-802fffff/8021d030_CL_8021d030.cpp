@@ -25,8 +25,9 @@ static const char *const pre_80306be8[] = {
 /* E_8021d9f4: 0x40-byte entry with constructor and destructor; v24..v2c start as -1 (address names) */
 struct E_8021d9f4 { char pad0[0x20]; int id; int v24; int v28; int v2c; char pad30[0x10]; E_8021d9f4(); ~E_8021d9f4(); };
 struct Pool { int cap; int cnt; E_8021d9f4 *arr; E_8021d9f4 **ptrs; };
-void *operator new(unsigned long, const char *, const char *, int, int);
-void *operator new[](unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_803399b0[];
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_8021d030(Pool *t, int n) {

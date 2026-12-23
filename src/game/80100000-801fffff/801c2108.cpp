@@ -26,8 +26,9 @@ struct Handle { Block *block; u16 page; u16 slot; };
 struct QuadHandle : Handle { QuadHandle(); ~QuadHandle(); };
 struct Owner { char p0[0x14]; u16 texture; };
 struct Sprites { u8 ready; int x4; short x8; int count; QuadHandle *blocks; u8 *used; QuadHandle *quads; };
-void *operator new(unsigned long, const char *, const char *, int, int);
-void *operator new[](unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8032FE08[];
 extern char G_8038B774[];
 extern "C" void fn_8019a8f8(Owner *, int, u8 *);

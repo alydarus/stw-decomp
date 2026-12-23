@@ -38,7 +38,8 @@ static const char *const pre_8030daf8[] = {
 };
 struct Base { Base(int, int); virtual ~Base(); };
 struct C_803127e8 : Base { char pad[0x90]; C_803127e8() : Base(35, 0) {  } virtual ~C_803127e8(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void fn_80035c98(void *, int, int, float *);

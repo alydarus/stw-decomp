@@ -38,7 +38,8 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct T_80034310 { char pad0[0x50]; int m50; char pad1[8]; int m5c; char pad2[8]; int m68, m6c; T_80034310(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_ACT_ATTACK_init(T_80034310 *, int, int);
 extern "C" void fn_8002ecd4(T_80034310 *, char *, char *);

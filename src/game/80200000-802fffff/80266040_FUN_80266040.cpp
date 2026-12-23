@@ -3,7 +3,8 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-void operator delete(void *);    /* 0x80268d78 */
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 /* a growing list of pointers; a full block is followed by a bigger one. Five classes have the same code. */
 struct Blk_80266040 {
     void **data;

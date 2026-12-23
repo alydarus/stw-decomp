@@ -58,7 +58,8 @@ struct L2_8032d3a8 : L1 {
     L2_8032d3a8() { m20 = 0; m24 = 0; m28 = 0; m2c = 0; m30 = 0; m34 = 0; m38 = 0; m3c = 0; m40 = 0; m44 = 0; m48 = 0; }
     virtual ~L2_8032d3a8();
 };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void Init__5RelayFPii(void *, int, int);

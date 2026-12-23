@@ -1,6 +1,8 @@
 /* 802194d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func init__1SFi */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete[](void *p) { fn_80268d78(p); }
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -24,7 +26,8 @@ struct E_80219d00 {
     void setup(int i);
 };
 struct S_802194d8 { int x0; int x4; E_80219d00 *x8; E_80219d00 **xc; void init(int n); };
-void *operator new[](unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_80359ce0[];
 extern char D_80339930[];
 extern char D_80307400[];

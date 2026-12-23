@@ -11,7 +11,8 @@ extern "C" u16 *fn_80008ab0(const Str *);
 extern "C" u16 fn_80008d00(const Str *);
 extern "C" u8 fn_80008ac0(const Str *, const void *);
 bool operator!=(const Str &, const Str &);
-void *operator new(size_t, void *);
+extern "C" void *fn_8000a1c0(unsigned long, void *);
+inline void *operator new(unsigned long n, void *place) { return fn_8000a1c0(n, place); }
 inline void *operator new(size_t, void *p, int) { return p; }
 extern "C" void *fn_8000a184(u32);
 struct Ent { Str k; int v; };

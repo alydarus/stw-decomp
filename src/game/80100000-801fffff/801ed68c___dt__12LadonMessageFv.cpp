@@ -4,6 +4,8 @@
    the type at +0x14 and uses +0x18 as its argument.
    Entity layout as in 801e8314. */
 //CPP
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
     virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();

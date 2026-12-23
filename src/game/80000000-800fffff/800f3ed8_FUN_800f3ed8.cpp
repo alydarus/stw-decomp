@@ -1,6 +1,7 @@
 /* 800f3ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__7SectionFv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_800f43c4(void *);
 
 /* eleven kinds of list; each has its own destructor function (0x801008bc .. 0x80101054, 0x800f7768) */
 template <int N> struct List {
@@ -22,6 +23,6 @@ struct Section {
     List<10> xc8;
     List<11> xdc;
     ~Section();
-    void operator delete(void *);    /* 0x800f43c4 */
+    void operator delete(void *p) { fn_800f43c4(p); }
 };
 Section::~Section() {}

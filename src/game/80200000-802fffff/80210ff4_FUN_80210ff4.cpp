@@ -1,6 +1,8 @@
 /* 80210ff4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Effect_802111b0Fv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;

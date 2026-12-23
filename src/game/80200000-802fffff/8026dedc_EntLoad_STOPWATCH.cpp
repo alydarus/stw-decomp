@@ -7,7 +7,8 @@
 typedef unsigned long size_t;
 struct A { char p[0x38]; float x38; char v3c[0x68]; char va4[4]; char q[0x10c - 0xa8]; float x10c; int x110; };
 extern char D_8030daf8[], D_8033e328[];
-void *operator new(size_t, void *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
+inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 struct W { W(); void set(float, float, void *, void *, bool); char p[0x58]; };
 extern "C" W *fn_8026dedc(int u, A **pa) {
     A *a = *pa;

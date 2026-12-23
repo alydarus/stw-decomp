@@ -42,7 +42,8 @@ struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
 struct C_8032de10 : B { int x14; int x18; int x1c; bool b20; int x24; int x28;
     C_8032de10(int b, int a, int c, int d, int e) { x14 = a; x1c = b; x18 = c; b20 = d; x24 = e; x28 = 0; } virtual ~C_8032de10(); };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern u8 sda_m6ffc;

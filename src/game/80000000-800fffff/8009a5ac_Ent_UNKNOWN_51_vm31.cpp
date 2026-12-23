@@ -1,6 +1,8 @@
 /* 8009a5ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Entity_8031B72CFv */
 //CPP
 #include "match/ctx.h"
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 
 struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();

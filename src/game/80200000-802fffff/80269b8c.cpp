@@ -38,7 +38,8 @@ typedef unsigned int u32;
 struct S { char p0[0x18]; float x18; char p1c[0x1c]; int x38; int x3c; char p40[0x30]; u32 x70; int x74; };
 struct M { char p[0xc]; int *x0c; };
 struct O { O(float, float, int, bool); char p[0x50]; int x50; char q[0x78 - 0x54]; };
-void *operator new(unsigned long, const char *, const char *, int, int);
+extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void EntityZone_add_entity(int, O *);
 extern "C" void fn_8002ecd4(O *, void *, void *);
