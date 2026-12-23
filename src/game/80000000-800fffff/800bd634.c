@@ -24,7 +24,7 @@ extern u32 sda_m7e80;
 
 void fn_80078854(void *, u32, const char *);
 
-void fn(void *, SpriteSlot *, void *);
+void fn_800a93c0(void *, SpriteSlot *, void *);
 
 void fn_800d16a0(void *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f6288
@@ -95,17 +95,17 @@ void fn_800bd634(UserInterface *o, void *a, void *b, void *c) {
 
     fn_80078854(&o->sprites, sda_m7e80 + (sda_m7e88 + sda_m7e84), "UI spritelists");
 
-    for (i = 0; i < sda_m7e80; i++) {
+    for (i = 0; i < sda_m7e88; i++) {
 
-        fn(D_8038b774, &o->sprites[i], a);
+        fn_800a93c0(D_8038b774, &o->sprites[i], a);
 
         for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 
     }
 
-    for (; i < sda_m7e80 + sda_m7e88; i++) {
+    for (; i < sda_m7e88 + sda_m7e84; i++) {
 
-        fn(D_8038b774, &o->sprites[i], b);
+        fn_800a93c0(D_8038b774, &o->sprites[i], b);
 
         for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 
@@ -113,7 +113,7 @@ void fn_800bd634(UserInterface *o, void *a, void *b, void *c) {
 
     for (; i < sda_m7e80 + (sda_m7e88 + sda_m7e84); i++) {
 
-        fn(D_8038b774, &o->sprites[i], c);
+        fn_800a93c0(D_8038b774, &o->sprites[i], c);
 
         for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 

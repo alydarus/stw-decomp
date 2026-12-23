@@ -6,12 +6,12 @@ typedef float f32;
 typedef struct { int a, b, c, d; } S16;
 typedef struct { S16 *base; u16 p4; u16 h6; } Slot;
 typedef struct { f32 x; char pad[0x48]; } R;
-typedef struct { char p[0x550]; R r[0x130]; } Self;
+typedef struct { char p[0x68]; Slot *slots[0x130]; char p528[0x550 - 0x528]; R r[0x130]; } Self;
 extern int idx_800e3cd0(void *);
 int fn_800e3bf4(Self *self) {
     int i;
     for (i = 0; i < 0x130; i++) {
-        Slot *s = *(Slot **)((char *)self + 0x68 + i * 4);
+        Slot *s = self->slots[i];
         s->base[s->h6].d = -1;
     }
     for (i = 0; i < 0x130; i++) *(f32*)((char*)self->r + i*0x4c) = 0.0f;

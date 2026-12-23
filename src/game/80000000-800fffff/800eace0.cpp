@@ -110,8 +110,9 @@ struct DebugMenu {
 struct Game { char p0[0x234]; Bits x234; char p235[0x34c - 0x235]; int damage; };
 struct MenuText { char text[0x40]; };
 struct Spawner { virtual char *Name(); };
+struct Part5c { char p0[0x10]; char x10[4]; };
 /* camera controller at 803a871c, only what is used here */
-struct CameraControl { char p0[0x50]; char x50[8]; int x58; char *x5c; };
+struct CameraControl { char p0[0x50]; char x50[8]; int x58; Part5c *x5c; };
 struct Camera { char p0[0x1c]; Vec4 eye; char p2c[0x74 - 0x2c]; Vec4 x74; };    /* eye as in match/camera.h */
 struct World { char p0[8]; Game *player; };    /* 80358f58 */
 struct Replay { char p0[0x18]; int x18; };
@@ -280,7 +281,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) {
             c->activity.Release();
-            fn_80020ddc(&menu->target->activity, D_803a871c.x5c + 0x10);
+            fn_80020ddc(&menu->target->activity, D_803a871c.x5c->x10);
         }
     }
     if (item == BurnTarget && menu->on[BurnTarget]) {

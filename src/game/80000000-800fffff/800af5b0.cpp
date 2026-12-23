@@ -110,7 +110,7 @@ void fn_8004bd64(Striker *, u16, Actor *, int, int);
 void fn_8004965c(Actor *, int);
 u8 fn_80264810(Stream *);
 void fn_8018109c(Sound *);
-void fn(Actor *, Striker *);
+void fn_8004f7a8(Actor *, Striker *);
 void fn_8004f4b8(Actor *, float);
 u8 fn_800b0448(Knockdown *);
 void fn_800b0604(Knockdown *, int);
@@ -202,7 +202,7 @@ static inline void Land(Knockdown *k, u8 hurt) {
     if (!hurt || k->x29.b1) {
         if (DiesOnLanding(a)) {
             if (!k->striker) a->x23b.b2 = 0;
-            else fn(a, k->striker);
+            else fn_8004f7a8(a, k->striker);
         } else {
             fn_8004f4b8(a, 0.0f);
         }
