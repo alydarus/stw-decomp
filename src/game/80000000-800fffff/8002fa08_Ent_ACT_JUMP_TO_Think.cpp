@@ -1,4 +1,7 @@
 /* Ent_ACT_JUMP_TO_Think @ 8002fa08  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags239, order_cur, yaw (character_generated.h); squad_filter (8002eb34 compares both);
+   activity_flags, activity_id (8003fa74 +0x24c..0x2cc); order_default (80044474); end_activity (80048e18 takes it as
+   the activity to start at the end); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* class: the loader switch of 80067ad0 sends entity type 83 to 8026ca68, which builds the class of vtable 80313df4;
    Xbox switch 138791, case 136d3e, names type 83 ET_ACT_JUMP_TO.
    Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
@@ -91,32 +94,32 @@ struct A {
     char p0[0x14];
     V4 pos;
     char p24[0x50 - 0x24];
-    f32 x50;
+    f32 yaw;
     char p54[0x1c4 - 0x54];
-    u8 x1c4;
+    u8 yawChanged;
     char p1c5[0x239 - 0x1c5];
-    Bt x239;
+    Bt flags239;
     char p23a[0x24c - 0x23a];
-    Bt x24c;
+    Bt activity_flags;
     char p24d[0x254 - 0x24d];
-    int x254;
+    int activity_id;
     char p258[0x53c - 0x258];
-    S *x53c;
+    S *order_cur;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 struct S {
     char p0[0x1c];
-    Bt x1c;
+    Bt order_flags;
     char p1d[0x20 - 0x1d];
-    A *x20;
+    A *owner;
     char p24[0x50 - 0x24];
-    void *x50;
-    u8 x54;
+    void *squad_filter;
+    u8 jumped;
     char p55[0x5c - 0x55];
-    Cam *x5c;
+    Cam *entity;
     char p60[0x70 - 0x60];
-    int x70;
+    int end_activity;
 };
 extern "C" int sda_m7030;
 extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
@@ -128,43 +131,43 @@ extern "C" void fn_800440ec(A *, int, int);
 extern "C" double fn_802d1ea0(double, double);
 extern "C" void fn_80021bfc(Bt *, V3 *);
 extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
-    A *a = s->x20;
+    A *a = s->owner;
     u8 ok = 0;
-    if (a->x24c.c || a->x24c.b) ok = 1;
+    if (a->activity_flags.c || a->activity_flags.b) ok = 1;
     if (!ok) return;
-    if (s->x54) {
-        if (a->x254 == 5) {
-            s->x5c->fa8();
-            if (!fn_800ed2d4(&sda_m7030, s->x20)) return;
-            fn_80048e18(s->x20, s->x70);
-            s->x1c.b = 0;
-            a = s->x20;
-            if (s->x50) a->x239.d = 1;
+    if (s->jumped) {
+        if (a->activity_id == 5) {
+            s->entity->fa8();
+            if (!fn_800ed2d4(&sda_m7030, s->owner)) return;
+            fn_80048e18(s->owner, s->end_activity);
+            s->order_flags.b = 0;
+            a = s->owner;
+            if (s->squad_filter) a->flags239.d = 1;
             fn_800666ac(s);
-            if (s->x1c.b) return;
-            if (a->x53c != s) return;
-            fn_800440ec(a, a->x554, 1);
+            if (s->order_flags.b) return;
+            if (a->order_cur != s) return;
+            fn_800440ec(a, a->order_default, 1);
         } else {
-            s->x5c->fa8();
-            fn_800ed284(&sda_m7030, s->x20, 0);
+            s->entity->fa8();
+            fn_800ed284(&sda_m7030, s->owner, 0);
         }
         return;
     }
     {
-        V4 *p = s->x5c->pos();
+        V4 *p = s->entity->pos();
         V4 d = *p - a->pos;
         f32 dx = d.x, dz = d.z, dy = d.y;
         f32 ang = fn_802d1ea0(dx, dz);
         f32 k;
         V4 v;
-        A *b = s->x20;
-        if (b->x50 != ang) b->x1c4 = 1;
-        b->x50 = ang;
+        A *b = s->owner;
+        if (b->yaw != ang) b->yawChanged = 1;
+        b->yaw = ang;
         k = sda2_m7c6c * (sda2_m7c48 + My_sqrtf(sda2_m7c6c * (sda2_m7c68 - dy) / sda2_m7c64));
         v.y = sda2_m7c44;
         v.x = dx / k;
         v.z = dz / k;
-        fn_80021bfc(&s->x20->x24c, (V3 *)&v);
-        s->x54 = 1;
+        fn_80021bfc(&s->owner->activity_flags, (V3 *)&v);
+        s->jumped = 1;
     }
 }

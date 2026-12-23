@@ -1,4 +1,6 @@
 /* 8004090c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004090c */
+/* Field names: character_generated.h; neighbour_count, neighbours (8005d27c / 8005d87c: nearest first); ladder
+   (801d6424 stores the ladder). */
 #include "match/ctx.h"
 typedef struct 
 {
@@ -14,27 +16,27 @@ typedef struct
 typedef struct E
 {
   char p[0x14];
-  float x14;
-  float x18;
-  float x1c;
+  float pos_x;
+  float pos_y;
+  float pos_z;
   char p20[0x232 - 0x20];
-  u8 x232;
+  u8 alliance_group;
   F8 f233;
   char p234[2];
   F8 f236;
   char p237[0x31a - 0x237];
-  s16 x31a;
+  s16 health_hp;
   char p31c[0x548 - 0x31c];
-  void *x548;
+  void *combat_mgr;
   char p54c[0x560 - 0x54c];
-  void *x560;
-  void *x564;
+  void *reaction_table;
+  void *ladder;
   char p568[4];
   F8 f56c;
   char p56d[3];
-  struct E **x570;
+  struct E **neighbours;
   char p574[0x580 - 0x574];
-  int x580;
+  int neighbour_count;
 } E;
 extern u32 D_8038ca98[];
 extern void fn_801d90c4(void *, E *, int);
@@ -47,19 +49,19 @@ inline static int hostile(E *e, E *b)
 {
   if (e->f233.a1 || b->f233.a1)
     return 0;
-  return (tb(e->x232) & (1 << b->x232)) != 0;
+  return (tb(e->alliance_group) & (1 << b->alliance_group)) != 0;
 }
 
 inline static int idle(E *e)
 {
   u8 r = 0;
-  if (!e->f233.a1 && e->x31a == 0) r = 1;
+  if (!e->f233.a1 && e->health_hp == 0) r = 1;
   return r;
 }
 inline static int busy(E *e)
 {
   u8 r = 0;
-  if (e->x564 && !e->f56c.a2) r = 1;
+  if (e->ladder && !e->f56c.a2) r = 1;
   return r;
 }
 void fn_8004090c(E *a, E *b, int mode)
@@ -68,25 +70,25 @@ void fn_8004090c(E *a, E *b, int mode)
   if (mode == 3)
   {
     float dz, dx, dy, dz2, dx2, dy2;
-    dy = a->x18 - b->x18;
-    dx = a->x14 - b->x14;
-    dz = a->x1c - b->x1c;
+    dy = a->pos_y - b->pos_y;
+    dx = a->pos_x - b->pos_x;
+    dz = a->pos_z - b->pos_z;
     dy2 = dy * dy;
     dx2 = dx * dx;
     dz2 = dz * dz;
     if (dx2 + dy2 + dz2 > 900.0f) return;
     if (dx2 + dz2 <= dy2) return;
-    for (i = 0; (k = i) < a->x580; i++)
+    for (i = 0; (k = i) < a->neighbour_count; i++)
     {
-      E *e = a->x570[k];
-      if ((1 << e->x232) & tb(a->x232)) continue;
-      if (!e->x560) continue;
-      if (!e->x548) continue;
+      E *e = a->neighbours[k];
+      if ((1 << e->alliance_group) & tb(a->alliance_group)) continue;
+      if (!e->reaction_table) continue;
+      if (!e->combat_mgr) continue;
       if (!(u8)hostile(e, b)) continue;
       if (idle(e)) continue;
       if (busy(e)) continue;
       if (e->f236.a7) continue;
-      fn_801d90c4(e->x560, b, 4);
+      fn_801d90c4(e->reaction_table, b, 4);
     }
   }
 }

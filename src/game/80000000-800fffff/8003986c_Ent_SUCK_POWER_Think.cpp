@@ -10,6 +10,7 @@
    - 80021bb4/80021bd0 read React +0x0c/+0x80. The second argument to 800440ec is a pointer (lwz +0x18 at 80044140).
    - Xbox 934ea/93562/9356f call the same release routine at 90660.
    - 3.0f checked by hand in .sdata2 (r2-0x7c18); dt = D_80360434[1]. */
+/* Field names: power (character_generated.h); order_default (80044474). */
 /* Class: the loader switch of 80067ad0 sends entity type 216 to 80271e24, which builds this class (vtable
    80311fe0); the Xbox build names type 216 ET_SUCK_POWER; its think reads the power of the target (Character
    +0xc0). Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has
@@ -32,7 +33,7 @@ struct React {
 
 struct Stats {
     u8 p0[0x1a];
-    s16 x1a;
+    s16 power;
 };
 
 struct Grab;
@@ -49,7 +50,7 @@ struct Fighter {
     u8 p2d0[0x53c - 0x2d0];
     Grab *holder;
     u8 p540[0x554 - 0x540];
-    Action *x554;
+    Action *order_default;
     u8 engaged() {
         u8 r = 0;
         if (react.b0.m20 || react.b0.m40) r = 1;
@@ -83,7 +84,7 @@ struct Grab {
         Fighter *fi = f;
         if (x50) fi->f239.m10 = 1;
         fn_800666ac(this);
-        if (!flags.m40 && fi->holder == this) fn_800440ec(fi, fi->x554, 1);
+        if (!flags.m40 && fi->holder == this) fn_800440ec(fi, fi->order_default, 1);
     }
 };
 
@@ -92,7 +93,7 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
     if (g->x60) {
         g->release();
     } else if (g->f->engaged()) {
-        if (g->other->stats->x1a <= 0) {
+        if (g->other->stats->power <= 0) {
             g->timer += D_80360434[1];
             if (g->timer > 3.0f && g->f->f234.m80) {
                 Fighter *f = g->f;
@@ -110,7 +111,7 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
         }
     }
     Fighter *o = g->other;
-    if (o->stats->x1a > 0 && g->f->react.state == 0x65) {
+    if (o->stats->power > 0 && g->f->react.state == 0x65) {
         React *r = &o->react;
         if (r->state != 0x66 && o->engaged()) fn_80022718(r, g->f);
     }

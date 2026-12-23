@@ -1,4 +1,5 @@
 /* 8001b684 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFf */
+/* Field names: target_angular_velocity (battlestats_generated.h); skeleton, stats (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -6,10 +7,8 @@
 // variant 3: Owner *o;         int st; / *(void **)((char *)((void **)o
 #include "match/G2/act3.h"
 struct AE { char p[8]; float x8; char p2[0x30 - 0xc]; unsigned char x30hi : 1, x30lo : 7; unsigned char x31, x32, x33; };
-struct T2 { char p[0xc]; AE *e[400]; };
-struct T3E { AE *p; };
-struct T3 { char p[0xc]; T3E e[1]; };
-struct Tbl { char p[0xc]; AE *e[1]; };
+/* skeleton_generated.h: one word for each animation from +0xc on */
+struct Rig { char p0[0xc]; AE *anims[0x184]; };
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
 extern float gS;
@@ -28,7 +27,8 @@ void A::f(float dt) {
         else if (dt < -2.0734513f) st = 5;
         else st = 3;
         o = owner;
-        if (*(AE **)(0xc + (int)o->x188 + (st << 2))) {
+        AE **anims = ((Rig *)o->skeleton)->anims;
+        if (anims[st]) {
             if (st != o->state) loop(o, st);
             x44 = 1;
         } else if (o->state != 0x1a) {
@@ -41,7 +41,8 @@ void A::f(float dt) {
         if (x44) {
             AE *e;
             Owner *o = owner;
-            e = *(AE **)(0xc + (int)o->x188 + (o->state << 2));
+            AE **anims = ((Rig *)o->skeleton)->anims;
+            e = anims[o->state];
             if (e->x30lo == 1) {
                 float a = 0.05f * (float)e->x32;
                 if (o->t1 >= a) {
@@ -59,7 +60,7 @@ void A::f(float dt) {
                 s = 3.1415927f / (gS * e->x8);
             }
         } else {
-            s = owner->x310->x10 * gG.b;
+            s = owner->stats->target_angular_velocity * gG.b;
         }
         if (s > -1.0f) fturn(owner, dt, s);
     }

@@ -1,11 +1,13 @@
 /* 80047eac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80047eac */
+/* Field names: bone_matrices, skeleton (character_generated.h); bone_map, hitbox_cfg (skeleton_generated.h); scale
+   (800473c8 scales the matrix by it). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef struct { float m[4][4]; } M44;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24]; int x648[4]; float x658[4]; char p668[0x10]; s8 x678; char p679[7]; int x680; } T;
-typedef struct { char p[0x54]; float x54; char p58[0x188 - 0x58]; T *x188; M44 *x18c; char p190[0x234 - 0x190]; u8 b80 : 1; } Q;
+typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; int x648[4]; float hitbox_cfg[4]; char p668[0x10]; s8 x678; char p679[7]; int x680; } T;
+typedef struct { char p[0x54]; float scale; char p58[0x188 - 0x58]; T *skeleton; M44 *bone_matrices; char p190[0x234 - 0x190]; u8 b80 : 1; } Q;
 extern M44 D_8034fec0;
 extern float sda13_m7f74;
 extern f32 D_804782E0[];
@@ -14,18 +16,18 @@ extern double __frsqrte(double);
 static inline M44 *getm(Q *q, int v) {
     s8 c;
     u8 idx;
-    if (q->x188 == 0) return &D_8034fec0;
+    if (q->skeleton == 0) return &D_8034fec0;
     c = v;
     idx = c;
-    if (c < 0x23) idx = q->x188->x624[c];
-    if (idx >= q->x188->x4) idx = q->x188->x624[0];
-    return &q->x18c[idx];
+    if (c < 0x23) idx = q->skeleton->bone_map[c];
+    if (idx >= q->skeleton->x4) idx = q->skeleton->bone_map[0];
+    return &q->bone_matrices[idx];
 }
 static inline f32 posy(Q *q) { return getm(q, 0)->m[1][3]; }
 static inline M44 *get(Q *o) {
-    T *s = o->x188;
+    T *s = o->skeleton;
     if (s == 0) return &D_8034fec0;
-    { u8 k = s->x624[0]; u8 i = k < s->x4 ? k : k; return &o->x18c[i]; }
+    { u8 k = s->bone_map[0]; u8 i = k < s->x4 ? k : k; return &o->bone_matrices[i]; }
 }
 static inline void set3(V4 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
@@ -73,10 +75,10 @@ u8 fn_80047eac(Q *o, M44 *mt, int *out, Q *o2, float arg4, float arg5, float r)
     T *q;
     int j;
     int n;
-    for (i = 0; i < o->x188->x678; i++) {
-        M44 *m = getm(o, o->x188->x648[(s8)i]);
+    for (i = 0; i < o->skeleton->x678; i++) {
+        M44 *m = getm(o, o->skeleton->x648[(s8)i]);
         set4(&s[i], m->m[0][3], m->m[1][3], m->m[2][3], r);
-        d[i] = o->x188->x658[(s8)i] * o->x54;
+        d[i] = o->skeleton->hitbox_cfg[(s8)i] * o->scale;
     }
     t.x = mt->m[0][3];
     t.y = mt->m[1][3];
@@ -84,7 +86,7 @@ u8 fn_80047eac(Q *o, M44 *mt, int *out, Q *o2, float arg4, float arg5, float r)
     for (j = 0; j < 3; j++) {
         s8 cnt;
         int k;
-        q = o->x188;
+        q = o->skeleton;
         cnt = q->x678;
         for (k = 0; k < cnt; k++) {
             float dx, dy, dz, rr;
@@ -140,7 +142,7 @@ u8 fn_80047eac(Q *o, M44 *mt, int *out, Q *o2, float arg4, float arg5, float r)
             dz = mz - p->z;
             dx = mx - p->x;
             if (dx * dx + dy * dy + dz * dz < rad) {
-                *out = o->x188->x680;
+                *out = o->skeleton->x680;
                 return 1;
             }
         }

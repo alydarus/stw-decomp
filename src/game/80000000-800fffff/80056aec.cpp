@@ -1,4 +1,5 @@
 /* 80056aec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80056aec */
+/* Field names: max_health (battlestats_generated.h); max_power (8005697c, 80056aec: CHARACTER_PROGRESSION.TXT). */
 //CPP
 #include "match/ctx.h"
 
@@ -56,8 +57,8 @@ struct F {
     int x0, x4;
     char *x8;
     int xc;
-    char *x10;
-    char *x14;
+    char *eof;
+    char *next;
     int x18;
     virtual void v0();
     virtual void open(void *, int);
@@ -67,12 +68,12 @@ struct F {
     virtual void v5();
     virtual u8 fill();
     void Open(void *p) { open(p, 0); }
-    char Get() { if (x14 == x8 && !fill()) return -1; return *x14++; }
+    char Get() { if (next == x8 && !fill()) return -1; return *next++; }
 };
 typedef struct T { int a; } T;
 typedef struct O {
     int x0[6];
-    short x18, x1a;
+    short max_power, max_health;
     int x1c;
     u8 b20[6];
     u8 b26[6];
@@ -111,8 +112,8 @@ extern "C" void fn_80056aec(O *o) {
         o->b20[i] = 0;
         o->b26[i] = 0;
     }
-    o->x18 = 10;
-    o->x1a = 10;
+    o->max_power = 10;
+    o->max_health = 10;
     o->x1c = 5;
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
     else scpy(path, "");
@@ -121,7 +122,7 @@ extern "C" void fn_80056aec(O *o) {
     fn_80007d68(&tmp, path);
     f.Open(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);
-    while (f.x14 != f.x10) {
+    while (f.next != f.eof) {
         char line[128] = "";
         char *p = line;
         char ch;
@@ -182,8 +183,8 @@ extern "C" void fn_80056aec(O *o) {
             sscanf(s, " %d", &v);
         }
     }
-    o->x1a = v * 0x85;
-    o->x18 = v * 100;
+    o->max_health = v * 0x85;
+    o->max_power = v * 100;
     for (i = 0; i < 6; i++) {
         if (o->x0[i] != 3) {
             if (o->x0[i] > 0) o->b26[i] = 1;

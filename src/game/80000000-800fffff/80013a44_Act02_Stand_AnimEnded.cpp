@@ -1,5 +1,6 @@
 /* 80013a44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimEnded__11Act02_StandFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x803117a4 of the Act02_Stand destructor (80013aa8), id 2; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slot 0 is COMMON\STAND. */
+/* Field names: flags236 (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -18,7 +19,7 @@ struct Character {
     char p0[0xe0];
     AnimPlayer anim;
     char p19c[0x236 - 0x19c];
-    Bits x236;
+    Bits flags236;
     /* the animation runs again from its first frame */
     void RestartAnim() {
         anim.time = 0.0f;
@@ -45,5 +46,5 @@ struct Act02_Stand : Activity {
 extern "C" void fn_8001e704(Activity *, Vec4 *);
 void Act02_Stand::AnimEnded() {
     owner->RestartAnim();
-    if (owner->x236.b2) fn_8001e704(this, &goal);
+    if (owner->flags236.b2) fn_8001e704(this, &goal);
 }

@@ -6,6 +6,8 @@
    the value 0xac960 computes first and stores to the stack (0xac97b..0xac991) before both products.
    Field names pos/vel/grav/phys_enabled from include/include/character_generated.h; the rest are offsets.
    Callees: cos/sin are the MSL 802d17a8/802d1d10; fn_80041c88 is the C++ fn_80041c88__FP1Of, hence the struct name O. */
+/* Field names: activity, yaw (character_generated.h); yaw_cos, yaw_sin (80040bec: sine and cosine of the yaw);
+   moveGoal (80041ecc). */
 /* Review (GPT-6.2 Astra): 8003bcdc reads anim+0xcc; 800abe34 reads +0xd0. 8004105c writes owner+0xe85.
    ORIGINAL READS UNSET VALUE: 80040f04 stores f31 (no definition on entry) to pos.w after the xyz sum. */
 typedef unsigned char u8;
@@ -73,17 +75,17 @@ struct Animation {
 struct O {
     char p0[0x14];
     Phys ph;
-    float x48, x4c, x50;
+    float yaw_sin, yaw_cos, yaw;
     char p54[0xe0 - 0x54];
     Animation anim;
     char p1c0[0x208 - 0x1c0];
-    V4 x208;
+    V4 moveGoal;
     char p218[0x233 - 0x218];
     Bits f233;
     char p234[2];
     Bits f236;
     char p237[0x24c - 0x237];
-    Activity x24c;
+    Activity activity;
     char tail[0xea0 - 0x2cc];
 };
 extern "C" {
@@ -132,7 +134,7 @@ extern "C" void FUN_80040bec(O *o) {
                 fn_8003bccc(&o->anim, &d, o->anim.x188->k[o->anim.x1ac]->x8);
                 tot += d;
             }
-            o->x24c.v2();
+            o->activity.v2();
             if (o->f233.m02) {
                 fn_8003bccc(&o->anim, &d, k * o->anim.x19c + o->anim.x198);
                 tot += d;
@@ -148,17 +150,17 @@ extern "C" void FUN_80040bec(O *o) {
     if (!o->f233.m80) {
         float dt;
         if (o->f236.m40) {
-            o->ph.pos.x = o->x208.x;
-            o->ph.pos.y = o->x208.y;
-            o->ph.pos.z = o->x208.z;
-            o->ph.pos.w = o->x208.w;
+            o->ph.pos.x = o->moveGoal.x;
+            o->ph.pos.y = o->moveGoal.y;
+            o->ph.pos.z = o->moveGoal.z;
+            o->ph.pos.w = o->moveGoal.w;
         }
-        o->x4c = cos(o->x50);
-        o->x48 = sin(o->x50);
+        o->yaw_cos = cos(o->yaw);
+        o->yaw_sin = sin(o->yaw);
         if (o->f233.m02) {
             float t = tot.x;
-            tot.x = t * o->x4c + tot.z * o->x48;
-            tot.z = t * -o->x48 + tot.z * o->x4c;
+            tot.x = t * o->yaw_cos + tot.z * o->yaw_sin;
+            tot.z = t * -o->yaw_sin + tot.z * o->yaw_cos;
             o->ph.pos = o->ph.pos + tot;
         }
         dt = D_80360434.x4;

@@ -1,4 +1,5 @@
 /* 8000f9c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1OFP1AiUcf */
+/* Field names: character_generated.h; aim_target (801d9f38). */
 //CPP
 #include "match/ctx.h"
 
@@ -29,31 +30,31 @@ struct PT { char p[0xc]; P *xc[1]; };
 struct S { char p[0xc]; f32 xc; };
 struct A {
     char p0[0x24];
-    V4 x24;
+    V4 vel;
     char p34[0x44 - 0x34];
-    u8 x44;
+    u8 phys_enabled;
     char p45[0x50 - 0x45];
-    f32 x50;
+    f32 yaw;
     char p54[0xbc - 0x54];
-    F8 *xbc;
+    F8 *progress;
     char pc0[4];
-    int xc4;
+    int char_type;
     char pc8[0xe0 - 0xc8];
-    char xe0[0x188 - 0xe0];
-    PT *x188;
+    char anim[0x188 - 0xe0];
+    PT *skeleton;
     char p18c[0x194 - 0x18c];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
     F8 f1b0;
     char p1b1[0x233 - 0x1b1];
     F8 f233;
     char p234[0x30c - 0x234];
     F8 f30c;
     char p30d[0x310 - 0x30d];
-    S *x310;
+    S *stats;
     char p314[0x5c0 - 0x314];
-    unsigned int x5c0;
+    unsigned int aim_target;
     char p5c4[0x5d0 - 0x5c4];
     F8 f5d0;
 };
@@ -89,16 +90,16 @@ static inline int rndi(f32 q) {
 }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline void setState(A *p, int s, f32 k) {
-    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = 0.0f;
-    p->x19c = k;
-    p->x194 = (int)(p->x198 / 0.05f);
+    if (p->f1b0.a0) fn_8007b3ec(p->anim);
+    p->anim_id = s;
+    p->anim_time = 0.0f;
+    p->anim_rate = k;
+    p->anim_frame = (int)(p->anim_time / 0.05f);
     p->f1b0.a0 = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + 2;
-    { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    FUN_800abb38(p->xe0, p->xe0);
+    p->anim_time_prev = p->anim_time;
+    p->anim_frame_end = p->anim_frame + 2;
+    { f32 e = 0.05f * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
+    FUN_800abb38(p->anim, p->anim);
 }
 O_80311690::O_80311690(A *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
     int st;
@@ -114,14 +115,14 @@ O_80311690::O_80311690(A *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
     x14 = type;
     if (x14 == 1) {
         a->f5d0.a1 = 1;
-        if (a->xc4 == 0 && a->x5c0 == 0) fn_8001001c(this, ang);
+        if (a->char_type == 0 && a->aim_target == 0) fn_8001001c(this, ang);
     } else if (x14 == 2) {
         fn_80056324(a);
-        a->xbc->a1 = 1;
+        a->progress->a1 = 1;
     }
-    st = fn_800102f4(this, wrap(ang - a->x50, 6.2831855f));
-    d = V4(0.0f, 0.0f, a->x310->xc);
-    p = a->x188->xc[st];
+    st = fn_800102f4(this, wrap(ang - a->yaw, 6.2831855f));
+    d = V4(0.0f, 0.0f, a->stats->xc);
+    p = a->skeleton->xc[st];
     k = 1.0f;
     if (d.z > 0.0f) {
         k = d.z / (p->x10 / p->x8);
@@ -130,13 +131,13 @@ O_80311690::O_80311690(A *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
         o.x = p->x14;
         o.y = p->x18;
         o.z = p->x1c;
-        rotV(&o, a->x50);
+        rotV(&o, a->yaw);
         o *= k;
         o /= p->x8;
         a->f233.a7 = 1;
-        a->x44 = 0;
-        a->x24 = d - o;
+        a->phys_enabled = 0;
+        a->vel = d - o;
     }
-    if (st != a->x1ac) setState(a, st, k);
+    if (st != a->anim_id) setState(a, st, k);
 }
 void use_d(A *a, int t, u8 c, f32 f) { new O_80311690(a, t, c, f); }

@@ -1,4 +1,5 @@
 /* 80018c58 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func upd__1AFv */
+/* Field names: path_active (800ecdbc). */
 //CPP
 #include "match/ctx.h"
 
@@ -15,7 +16,7 @@ void A::upd() {
     owner->f308.b1 = 0;
     if (x20) {
         Owner *o = owner;
-        unsigned char ok = o->x4fb && !o->x4fc;
+        unsigned char ok = o->path_active && !o->x4fc;
 
         if (!ok && !o->f308.b5) {
             x24 = 7;

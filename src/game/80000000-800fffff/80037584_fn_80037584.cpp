@@ -1,4 +1,6 @@
 /* fn_80037584 @ 80037584  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review edits by Codex GPT-6.3 Astra) */
+/* Field names: progress (character_generated.h); order_default (80044474); input (8005686c); active (8005bf10 /
+   8005c168). */
 /* GC call shapes differing from signatures: 801919c4, 80191a50 and 80264810 return a byte here
  * (clrlwi. at 80037624, 80037734/800377d8/80037c44 and 80037884/80037bbc/80037ce0). 80037ae0..7b1c supplies r4-r7
  * through 801f71d0 to 801f8050..80. 80037b28 passes the fighter to 800404ac as at 8002617c..80,
@@ -42,14 +44,14 @@ struct PadInput {
 };
 struct FighterInput {
     char p0[0x2ec];
-    PadInput **x2ec;
+    PadInput **input;
 };
 struct GrabState;
 struct Fighter {
     u8 p0[0x14];
     V4 pos;
     u8 p24[0xbc - 0x24];
-    FighterInput *xbc;
+    FighterInput *progress;
     u8 pc0[0x234 - 0xc0];
     Flags8 f234;
     u8 p235[0x239 - 0x235];
@@ -57,7 +59,7 @@ struct Fighter {
     u8 p23a[0x53c - 0x23a];
     GrabState *current_order;
     u8 p540[0x554 - 0x540];
-    void *x554;
+    void *order_default;
 };
 struct Class_v8032e4c4 : Class_v80316cf0 {
     u8 p14[0x44 - 0x14];
@@ -73,10 +75,10 @@ struct Class_v8032e4c4 : Class_v80316cf0 {
 struct Stream {
     u32 x0;
     u8 gap4[0x74];
-    void *x78;
+    void *link;
     u8 gap7c[6];
-    u16 x82;
-    u32 x84;
+    u16 active;
+    u32 id;
 };
 struct Sound {
     u32 x0;
@@ -128,8 +130,8 @@ static inline u8 playing(Sound *h)
         Stream *s = *h->xc;
         u32 serial = h->x0;
         u8 yes = 0;
-        if (h == s->x78 && serial == s->x84) {
-            if (s->x82 != 0 || (s->x0 != 0 && fn_80264810(s)))
+        if (h == s->link && serial == s->id) {
+            if (s->active != 0 || (s->x0 != 0 && fn_80264810(s)))
                 yes = 1;
         }
         return yes;
@@ -194,7 +196,7 @@ struct GrabState {
         Fighter *actor = fighter;
         if (x50) actor->f239.f10 = 1;
         fn_800666ac(this);
-        if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->x554, 1);
+        if (!flags.f40 && actor->current_order == this) fn_800440ec(actor, actor->order_default, 1);
     }
 };
 
@@ -202,7 +204,7 @@ void fn_80037584(GrabState *g)
 {
     if (g->fighter->f234.f02) return;
     fn_80037ec8(g);
-    PadInput **pad = g->fighter->xbc->x2ec;
+    PadInput **pad = g->fighter->progress->input;
     if (pad_08_new(*pad) && fn_801919c4(g->victim)) fn_8019194c(g->victim);
     fn_80191a78(g->victim, pad_01_held(*pad));
     if (g->victim->x44 == 2) {

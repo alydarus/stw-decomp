@@ -10,6 +10,7 @@
  * (0x80076fa8/0x80076fb0); the other users of the same table address it the same way: 0x80077164 (+0x488),
  * 0x800772d8 (+0x494, +0x498), 0x80077338 and 0x800773e8 (+0x48c), 0x80078388 (+0x488). A native array folds the
  * displacement into the index (stwx). The clear is a member of the entry. */
+/* Field names: next_record, page, text_count (80077eb8). */
 /* Name (gama20000, PR 189): 800767ac and 80076858 call this on the fonts that stay loaded. */
 #include "match/ctx.h"
 
@@ -38,14 +39,14 @@ struct Rec_80076f84 {
 
 struct Mgr_80076f84 {
     u8 pad0[0x238];
-    s32 x238;
-    s32 x23c;
+    s32 next_record;
+    s32 text_count;
     Slot_80076f84 slots[0x48];
     Arr_80076f84<Entry_80076f84, 0x48> entries;
     Rec_80076f84 *recs;
     s32 x7624;
-    s32 x7628;
-    s32 x762c;
+    s32 sprite;
+    s32 page;
 };
 
 struct B_8038b774 {
@@ -64,10 +65,10 @@ extern "C" void Font_Reset(Mgr_80076f84 *m)
 
     for (i = 0; i < 0x48; i++)
         m->entries[i].reset();
-    m->x238 = 0;
-    m->x23c = 0;
-    m->x762c = 0;
-    m->x7628 = 0;
+    m->next_record = 0;
+    m->text_count = 0;
+    m->page = 0;
+    m->sprite = 0;
     Slot_80076f84 *e = &empty;
     e->b = -1;
     for (i = 0; i < 0x48; i++)

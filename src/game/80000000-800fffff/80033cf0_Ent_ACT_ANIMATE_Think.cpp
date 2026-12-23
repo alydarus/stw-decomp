@@ -1,4 +1,6 @@
 /* Ent_ACT_ANIMATE_Think @ 80033cf0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: anim, flags239 (character_generated.h); squad_filter (8002eb34 compares both); order_default
+   (80044474); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* Class: the loader switch of 80067ad0 sends entity type 12 to 80269c4c, which builds this class (vtable
    80313248); the Xbox build names type 12 ET_ACT_ANIMATE. Think: slot +0x120, the only activity call of 80043dc8,
    whose text is "CHARACTER::think.  Activity has no owning character". */
@@ -20,31 +22,31 @@ struct Activity {
 };
 struct Character {
     char p0[0x239 - 0x0];
-    Bits x239;
+    Bits flags239;
     char p23a[0x24c - 0x23a];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
     char p2cc[0x53c - 0x2cc];
     Ent_ACT_ANIMATE *order;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 /* vtable 80313248 */
 struct Ent_ACT_ANIMATE {
     char p0[0x1c - 0x0];
-    Bits x1c;
+    Bits order_flags;
     char p1d[0x20 - 0x1d];
     Character *owner;
     char p24[0x50 - 0x24];
-    u32 x50;
-    int x54;
+    u32 squad_filter;
+    int anim;
     u8 counted;
     char p59[0x5c - 0x59];
     u32 limit;
     u8 x60;
     u8 x61;
     char p62[0x63 - 0x62];
-    u8 x63;
+    u8 turn_first;
     char p64[0x68 - 0x64];
     int state;
     u32 count;
@@ -56,11 +58,11 @@ void fn_800666ac(Ent_ACT_ANIMATE *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Ent_ACT_ANIMATE *o) {
-    o->x1c.b6 = 0;
+    o->order_flags.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->x239.b4 = 1;
+    if (o->squad_filter) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
+    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 struct Clock { f32 now; f32 step; int x8; f32 xc; f32 x10; };
 extern Clock D_80360434;
@@ -92,12 +94,12 @@ extern "C" void Ent_ACT_ANIMATE_Think(Ent_ACT_ANIMATE *o) {
     switch (o->state) {
     case 0:
         if (!CanChange(o->owner)) break;
-        if (o->x63) fn_80033ed8(o);
+        if (o->turn_first) fn_80033ed8(o);
         o->state = 1;
     case 1: {
         Activity *a = &o->owner->activity;
         if (a->x0.b5) {
-            fn_8001eaa0(a, o->x54, o->counted, o->limit, o->x60, o->x61);
+            fn_8001eaa0(a, o->anim, o->counted, o->limit, o->x60, o->x61);
             o->state = 2;
         }
         break;

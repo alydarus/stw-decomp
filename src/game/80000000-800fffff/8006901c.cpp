@@ -1,4 +1,6 @@
 /* 8006901c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006901c */
+/* Field names: type_count (80067368 (texts "entities", "entity types")); ladder_handles, pf_linkers, scripted_masters
+   (80067ad0 (texts "ladder handles", "pf linkers", "scripted masters", "masters")); pickup_manager (8006aeb4). */
 //CPP
 #include "match/ctx.h"
 
@@ -32,21 +34,21 @@ struct O {
     int x4;
     int x8;
     int *xc;
-    int x10;
-    int x14;
-    u32 *x18;
-    u32 x1c;
-    u32 *x20;
+    int count;
+    int update_list;
+    u32 *types;
+    u32 type_count;
+    u32 *ladder_handles;
     int x24;
-    Ent **x28;
+    Ent **pf_linkers;
     char p2c[0x3ee4 - 0x2c];
-    int x3ee4;
+    int pickup_manager;
     char p3ee8[0x3f08 - 0x3ee8];
-    Sub x3f08;
+    Sub particle_parser;
     char p3f34[8];
-    Ent **x3f3c;
+    Ent **scripted_masters;
     int x3f40;
-    Ent **x3f44;
+    Ent **masters;
 };
 struct G2 { int x0, x4, x8; };
 extern "C" char D_80316e10[];
@@ -79,7 +81,7 @@ extern "C" void fn_80174dc4(Ent *);
 extern "C" void fn_8017791c(Ent *);
 extern "C" void fn_8017b2a0(Ent *);
 extern "C" void fn_801be988(Ent *);
-extern "C" void fn(Ent *);
+extern "C" void fn_801bf1b8(Ent *);
 extern "C" void fn_801d02e0(Ent *);
 extern "C" void fn_801d0348(Ent *);
 extern "C" void fn_801d0884(Ent *);
@@ -178,11 +180,11 @@ extern "C" void fn_8006901c(O *o) {
     Vec v;
     int nlad = 0, npf = 0, nchk = 0, nbal = 0, nm1 = 0, nm2 = 0, npick = 0;
     u32 i;
-    for (i = 0; i < o->x1c; i++) {
+    for (i = 0; i < o->type_count; i++) {
         const char *name = 0;
         Ent *e;
         Ent *f;
-        switch (o->x18[i]) {
+        switch (o->types[i]) {
         case 0x3:
             name = "ET_CAMERA";
             fn_80170d20(fn_8006a218(&D_8035b330, i));
@@ -191,7 +193,7 @@ extern "C" void fn_8006901c(O *o) {
             name = "ET_PICKUP";
             e = fn_8006a218(o, i);
             e->x54 = D_80358f58.x8;
-            fn_8017a878(o->x3ee4, npick++, e);
+            fn_8017a878(o->pickup_manager, npick++, e);
             break;
         case 0x5:
             name = "ET_POSITION_MARKER";
@@ -218,7 +220,7 @@ extern "C" void fn_8006901c(O *o) {
             break;
         case 0xb5:
             name = "ET_USE_PACKAGE";
-            fn(fn_8006a218(o, i));
+            fn_801bf1b8(fn_8006a218(o, i));
             break;
         case 0x15:
             name = "ET_SET_USE_TARGET";
@@ -232,16 +234,16 @@ extern "C" void fn_8006901c(O *o) {
             name = "ET_MASTER";
             e = fn_8006a218(o, i);
             fn_80176854(e);
-            if (e->x18) o->x3f3c[nm1++] = e;
-            o->x3f44[nm2++] = e;
+            if (e->x18) o->scripted_masters[nm1++] = e;
+            o->masters[nm2++] = e;
             break;
         case 0x29:
             name = "ET_LADDER";
-            o->x20[nlad++] = i;
+            o->ladder_handles[nlad++] = i;
             break;
         case 0x9e:
             name = "ET_PF_LINKER";
-            { Ent **a = &o->x28[npf++]; *a = fn_8006a218(o, i); }
+            { Ent **a = &o->pf_linkers[npf++]; *a = fn_8006a218(o, i); }
             break;
         case 0x2e:
             name = "ET_ACT_CHANGE_ALLIANCE";
@@ -266,7 +268,7 @@ extern "C" void fn_8006901c(O *o) {
             name = "ET_SAMPLED_EFFECT";
             e = fn_8006a218(o, i);
             push(&v, e);
-            fn_80234ac0(e, fn_8009cb94(&o->x3f08, e->x14));
+            fn_80234ac0(e, fn_8009cb94(&o->particle_parser, e->x14));
             break;
         case 0x3f:
             name = "ET_TORCH";
@@ -477,7 +479,7 @@ extern "C" void fn_8006901c(O *o) {
     for (i = 0; i < v.n; i++) fn_80234abc(v.data[i]);
     fn_800637a8(D_80359ce0);
     fn_801bf15c();
-    EntityTypes_free(&o->x18);
+    EntityTypes_free(&o->types);
     for (i = 0; i < D_8035b330.x4; i++) {
     }
 }

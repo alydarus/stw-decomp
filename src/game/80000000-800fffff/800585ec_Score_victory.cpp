@@ -16,18 +16,19 @@
  * GC 800586f4 calls fn_800bf40c at 800bf40c; the call supplies eight arguments.
  * GC 80058718 calls fn_800574e4 at 800574e4; the call passes the embedded +0x38 object with event 1.
  */
+/* Field names: counters, fast_kill_time, grade, total (800585ec). */
 /* Name (gama20000, PR 200): awards XP_VICTORY to XP_VICTORY_3 (0x2f..0x32) by the count that 800582dc passes on. */
 #include "match/ctx.h"
 
 struct O {
     u32 x0;
     char p4[0x20];
-    f32 x24;
+    f32 fast_kill_time;
     char p28[8];
-    int x30;
+    int total;
     char p34[4];
-    char x38[0x210 - 0x38];
-    u32 x210;
+    char counters[0x210 - 0x38];
+    u32 grade;
 };
 
 static const f32 D_8047aa54 = 2.0f;
@@ -50,19 +51,19 @@ extern "C" void Score_victory(O *o, u8 n)
         if (n >= 5) m = 0x31;
         if (n >= 10) m = 0x32;
         b = Score_scale(o, n * 100);
-        lim = o->x210 * 25;
+        lim = o->grade * 25;
         if (fn_80206140(&sda_m6630, 0, 100) < lim) fn_801cf390(m);
-        if (m == 0x25) m = o->x210 + 0x25;
-        if (m == 0x33) m = o->x210 + 0x33;
-        if (m == 0x29) m = o->x210 + 0x29;
-        if (m == 0x37) m = o->x210 + 0x37;
-        if (m == 0x1c) m = o->x210 + 0x1c;
-        if (m == 0x20) m = o->x210 + 0x20;
+        if (m == 0x25) m = o->grade + 0x25;
+        if (m == 0x33) m = o->grade + 0x33;
+        if (m == 0x29) m = o->grade + 0x29;
+        if (m == 0x37) m = o->grade + 0x37;
+        if (m == 0x1c) m = o->grade + 0x1c;
+        if (m == 0x20) m = o->grade + 0x20;
         fn_800bf40c(sda_m7504, 0, b, -1, m, 0, 0, 1);
-        o->x30 += b;
+        o->total += b;
     }
     o->x0++;
-    fn_800574e4(o->x38, 1);
+    fn_800574e4(o->counters, 1);
     static f32 s = D_8047aa54;
-    o->x24 += s;
+    o->fast_kill_time += s;
 }

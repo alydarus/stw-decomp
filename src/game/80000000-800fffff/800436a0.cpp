@@ -1,4 +1,5 @@
 /* 800436a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800436a0 */
+/* Field names: state30c (character_generated.h); steer_z (800436a0: heading to steer and the wrapped turn). */
 //CPP
 #include "match/ctx.h"
 
@@ -20,8 +21,8 @@ struct V4 {
     float YawTo(const V4 &b) const { return (b - *this).Yaw(); }
 };
 struct Owner {
-    char p0[0x14]; V4 pos; char p24[0x50 - 0x24]; float yaw; char p54[0xc4 - 0x54]; int xc4; char pc8[0x2e4 - 0xc8]; V4 x2e4;
-    char p2f4[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308;
+    char p0[0x14]; V4 pos; char p24[0x50 - 0x24]; float yaw; char p54[0xc4 - 0x54]; int xc4; char pc8[0x2e4 - 0xc8]; V4 steer_z;
+    char p2f4[0x2fc - 0x2f4]; float state30c, x300, health_owner; B8 f308;
 };
 struct G { char p[0x1c]; V4 pos; };
 extern "C" {
@@ -43,8 +44,8 @@ void fn_800436a0(Owner *o, u8 mode, float turn) {
     else k = 4.0f;
     switch (mode) {
     case 0:
-        o->x2fc = o->pos.YawTo(o->x2e4);
-        turn = wrap(o->x2fc - o->yaw, 6.2831855f);
+        o->state30c = o->pos.YawTo(o->steer_z);
+        turn = wrap(o->state30c - o->yaw, 6.2831855f);
         o->x300 = turn;
         break;
     }

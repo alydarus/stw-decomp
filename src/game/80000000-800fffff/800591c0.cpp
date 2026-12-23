@@ -363,9 +363,9 @@ extern "C" void fn_800591c0(void) {
         g_ib[7] = 4;
         for (i = 0; i < 0x55; i++) {
             short v = 0;
-            int d = i * 0x156 + 0x9c;
+            short *s = &g_rc[i].s;
             for (j = 0; j < 0x39; j++) v = 0x1388;
-            *(short *)((char *)g_rc + d) = v;
+            *s = v;
         }
         sda13_m760a = 1;
     }

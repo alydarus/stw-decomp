@@ -1,4 +1,6 @@
 /* 80018e78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFfPUc */
+/* Field names: steer_radius_sq (80017e34: squared arrival distance); prev_pos_x, prev_pos_y, prev_pos_z (80045e44
+   keeps the place before the move); path_active, path_last_point (800ecdbc). */
 //CPP
 #include "match/ctx.h"
 
@@ -20,7 +22,7 @@ struct A : Activity {
         owner->f308.b1 = 0;
         if (x20) {
             Owner *o = owner;
-            unsigned char ok = o->x4fb && !o->x4fc;
+            unsigned char ok = o->path_active && !o->x4fc;
             if (!ok && !o->f308.b5) {
                 x24 = 7;
                 return;
@@ -41,17 +43,17 @@ void A::f(float dt, unsigned char *out) {
     {
         Owner *o = owner;
         float dd[4]; V3 &d = *(V3 *)dd;
-        { float dy = o->x5c - o->v.y; float dx = o->x58 - o->v.x; float dz = o->x60 - o->v.z; d.x = dx; d.y = dy; d.z = dz; }
+        { float dy = o->prev_pos_y - o->v.y; float dx = o->prev_pos_x - o->v.x; float dz = o->prev_pos_z - o->v.z; d.x = dx; d.y = dy; d.z = dz; }
         float r = x28;
         float m = mag2(&d);
         if (r <= 0.010000001f || r <= m) {
             done = 1;
         } else {
-            unsigned char ok = (!o->x4fa && o->x4fb) || o->f308.b4;
+            unsigned char ok = (!o->path_last_point && o->path_active) || o->f308.b4;
             if (ok) fc(o);
             else *out = 1;
             if (x24 != 4 && x24 != 5) {
-                if (x28 <= owner->x304) {
+                if (x28 <= owner->steer_radius_sq) {
                     *out = 0;
                     done = 1;
                 }

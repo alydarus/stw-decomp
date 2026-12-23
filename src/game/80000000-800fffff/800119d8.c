@@ -1,18 +1,19 @@
 /* 800119d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800119d8 */
+/* Field names: pos_x, pos_z, yaw (character_generated.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct A {
     char p[0x14];
-    float x14;
+    float pos_x;
     char p18[4];
-    float x1c;
+    float pos_z;
     char p20[4];
-    V4 x24;
+    V4 vel;
     char p34[0x50 - 0x34];
-    float x50;
+    float yaw;
     char p54[0x1c4 - 0x54];
-    u8 x1c4;
+    u8 yawChanged;
 } A;
 typedef struct O {
     char p[4];
@@ -40,10 +41,10 @@ void fn_800119d8(O *o) {
     float r, w, s, t;
     A *a;
     if (!o->x30) return;
-    ang = fn_802d1ea0(o->x10 - o->x4->x14, o->x18 - o->x4->x1c);
+    ang = fn_802d1ea0(o->x10 - o->x4->pos_x, o->x18 - o->x4->pos_z);
     a = o->x4;
-    if (a->x50 != ang) a->x1c4 = 1;
-    a->x50 = ang;
+    if (a->yaw != ang) a->yawChanged = 1;
+    a->yaw = ang;
     r = o->x34;
     if (o->x31) {
         t = WRAP(ang - 1.5707964f);
@@ -54,8 +55,8 @@ void fn_800119d8(O *o) {
     c = sin(t);
     z0 = 0.0f;
     a = o->x4;
-    a->x24.x = z0 * s + r * c;
-    a->x24.y = z0;
-    a->x24.z = z0 * -c + r * s;
-    a->x24.w = w;
+    a->vel.x = z0 * s + r * c;
+    a->vel.y = z0;
+    a->vel.z = z0 * -c + r * s;
+    a->vel.w = w;
 }

@@ -1,4 +1,6 @@
 /* 8004f874 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004f874 */
+/* Field names: flags_77 (battlestats_generated.h); character_generated.h; spawner (80044474 stores the class 8032c0f4
+   object that made the character). */
 //CPP
 #include "match/ctx.h"
 
@@ -43,7 +45,7 @@ struct Stats {
     char p0[0x52];
     short maxHealth;
     char p54[0x77 - 0x54];
-    u8 x77;
+    u8 flags_77;
 };
 struct Character {
     virtual void v0();
@@ -97,15 +99,15 @@ struct Character {
     u16 id;
     char p8[0xc4 - 8];
     int type;
-    int xc8;
+    int spawner;
     char pcc[0x1ac - 0xcc];
     int motion;
     char p1b0[0x233 - 0x1b0];
-    Bits x233;
+    Bits flags233;
     char p234;
-    Bits x235;
+    Bits flags235;
     char p236[0x23a - 0x236];
-    Bits x23a;
+    Bits flags23a;
     char p23b[0x244 - 0x23b];
     int build;
     char p248[0x310 - 0x248];
@@ -115,9 +117,9 @@ struct Character {
     char p31c[0x34c - 0x31c];
     int mode;
     char p350[0x544 - 0x350];
-    void *x544;
+    void *order_next;
     char p548[0x5d0 - 0x548];
-    Bits x5d0;
+    Bits flags5d0;
     char p5d1[0x5e4 - 0x5d1];
     Character *lastAttacker;
     u32 lastAttackerId;
@@ -137,7 +139,7 @@ extern "C" {
 extern u8 D_803c1e58[];
 void fn_8015e46c(Character *, int, int);
 int fn_800468e0(Character *, int, Character *, int);
-void fn(Character *);
+void fn_801cee08(Character *);
 void fn_801cef68(Character *);
 void fn_801cf01c(Character *);
 int fn_80053c74(Character *);
@@ -181,10 +183,10 @@ static inline void CryOut(Character *c) {
 int fn_8004f874(Character *c, Vec3 *speed) {
     int damage;
     fn_8015e46c(c, 0x1c, -1);
-    if (!c->x235.b7) return 0;
-    bool immune = c->x5d0.b3 || c->mode == 2 || c->mode == 3;
+    if (!c->flags235.b7) return 0;
+    bool immune = c->flags5d0.b3 || c->mode == 2 || c->mode == 3;
     if (immune) damage = 0;
-    else if ((c->stats->x77 >> 4) & 3) damage = c->health;
+    else if ((c->stats->flags_77 >> 4) & 3) damage = c->health;
     else {
         float hardness = Sqrt(speed->x * speed->x + speed->y * speed->y + speed->z * speed->z);
         static float soft = 14.0f;
@@ -202,11 +204,11 @@ int fn_8004f874(Character *c, Vec3 *speed) {
             killed = 1;
         }
         fn_800468e0(c, damage, c->Attacker(), 1);
-        if (!c->x23a.b6) {
+        if (!c->flags23a.b6) {
             if (!killed) {
                 fn_8015e46c(c, 0xf, -1);
                 if (c) {
-                    if (c == sda_m7708) fn(c);
+                    if (c == sda_m7708) fn_801cee08(c);
                     else fn_801cef68(c);
                 }
             } else {
@@ -221,8 +223,8 @@ int fn_8004f874(Character *c, Vec3 *speed) {
             }
         }
         if (killed && c->type == 0x15) {
-            if (c->x233.b5) fn_80053c74(c);
-            fn_80206810(c->x544);
+            if (c->flags233.b5) fn_80053c74(c);
+            fn_80206810(c->order_next);
         }
         if (c->Attacker() == sda_m7708) {
             c->ShowHealth();
@@ -234,7 +236,7 @@ int fn_8004f874(Character *c, Vec3 *speed) {
                 fn_8016226c(D_803c1e58, buffer, c->type, c->id);
                 name = buffer;
             }
-            fn_800ccd04(sda_m7504->target, c->xc8, name, fn_80049518(c), c->stats->maxHealth, before, after);
+            fn_800ccd04(sda_m7504->target, c->spawner, name, fn_80049518(c), c->stats->maxHealth, before, after);
         }
         fn_800517f8(c, speed);
     }

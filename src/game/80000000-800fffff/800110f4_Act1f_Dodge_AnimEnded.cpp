@@ -1,5 +1,6 @@
 /* 800110f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func AnimEnded__11Act1f_DodgeFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x8031167c of the Act1f_Dodge destructor (80011350), id 0x1f; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slots 0x26..0x2f are the Dodge_Left / Dodge_Right / impact_dodge animations. */
+/* Field names: stats, yaw (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -32,12 +33,12 @@ void Act1f_Dodge::AnimEnded() {
     if (x15 != 4) {
         Owner *o = owner;
         if (o->state == 0xc9) {
-            float n = wrap(3.1415927f + o->x50, 6.2831855f);
-            if (o->x50 != n) o->x1c4 = 1;
-            o->x50 = n;
+            float n = wrap(3.1415927f + o->yaw, 6.2831855f);
+            if (o->yaw != n) o->yawChanged = 1;
+            o->yaw = n;
             {
                 Owner *p = owner;
-                playS(p, 0x14, p->x310->speed);
+                playS(p, 0x14, p->stats->speed);
             }
             x15 = 4;
         } else {

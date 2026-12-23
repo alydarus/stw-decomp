@@ -1,4 +1,6 @@
 /* 800547f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800547f4 */
+/* Field names: character_generated.h; cell (80044474, 80049390: cell of the 40 x 40 grid); enemies, enemy_count,
+   enemy_dist2 (8005d27c / 8005d87c: nearest first). */
 //CPP
 #include "match/ctx.h"
 
@@ -24,30 +26,30 @@ typedef struct
 typedef struct 
 {
   char p[0x14];
-  float x14;
-  float x18;
-  float x1c;
+  float pos_x;
+  float pos_y;
+  float pos_z;
   char p20[0xc4 - 0x20];
-  int xc4;
+  int char_type;
   char pc8[0x234 - 0xc8];
   F8 f234;
   char p235[0x310 - 0x235];
-  S *x310;
+  S *stats;
 } E;
 typedef struct 
 {
   char p[0x14];
-  float x14;
-  float x18;
-  float x1c;
+  float pos_x;
+  float pos_y;
+  float pos_z;
   char p20[0x588 - 0x20];
-  E **x588;
+  E **enemies;
   char p58c[4];
-  float *x590;
+  float *enemy_dist2;
   char p594[4];
-  int x598;
+  int enemy_count;
   char p59c[0x614 - 0x59c];
-  void *x614;
+  void *cell;
 } O;
 typedef struct 
 {
@@ -79,17 +81,17 @@ E *fn_800547f4(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
   r2 = r * r;
   res = 0;
   best = r2;
-  n = o->x598;
+  n = o->enemy_count;
   for (i = 0; i < n; i++)
   {
     off = i * 4;
-    e = *(E **)((char *)o->x588 + off);
+    e = *(E **)((char *)o->enemies + off);
     if (e == 0)
       break;
     if (chk && e->f234.a1)
       continue;
-    D3 d(e->x14 - o->x14, e->x18 - o->x18, e->x1c - o->x1c);
-    w = *(float *)((char *)o->x590 + off);
+    D3 d(e->pos_x - o->pos_x, e->pos_y - o->pos_y, e->pos_z - o->pos_z);
+    w = *(float *)((char *)o->enemy_dist2 + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;
@@ -142,7 +144,7 @@ E *fn_800547f4(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
       res = e;
     }
   }
-  *out = fn_8006ec9c(o->x614, o, dir, xa, &loc, best, r);
+  *out = fn_8006ec9c(o->cell, o, dir, xa, &loc, best, r);
   if (*out != 0)
     res = 0;
   return res;

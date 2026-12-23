@@ -1,4 +1,5 @@
 /* fn_8000f84c @ 8000f84c  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5) */
+/* Field names: anim_flags (character_generated.h). */
 /* Twin of 8000f6a4 (Xbox 0x75ab0) without the clamp against the previous value: the pitch towards v is
    -fn_802d1ea0(v.y, |v.xz|) - 0.011 * |v.xz| (Xbox: fpatan, fchs, len * k, fchs, faddp); the result goes to *out, then
    bit 0x40 of +0x1b0 is set and +0x1b4 takes *out again (8000f990 reloads it). Both terms are negated on
@@ -26,7 +27,7 @@ struct Flags_8000f84c {
 
 struct O_8000f84c {
     u8 pad0[0x1b0];
-    Flags_8000f84c x1b0;
+    Flags_8000f84c anim_flags;
     u8 pad1b1[3];
     f32 x1b4;
 };
@@ -37,6 +38,6 @@ extern "C" void fn_8000f84c(f32 *out, O_8000f84c *o, const V3_8000f84c *v) {
     f32 drop = -(0.011f * len);
     pitch += drop;
     *out = pitch;
-    o->x1b0.m40 = 1;
+    o->anim_flags.m40 = 1;
     o->x1b4 = *out;
 }

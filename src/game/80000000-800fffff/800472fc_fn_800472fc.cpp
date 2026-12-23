@@ -6,6 +6,7 @@
  * right after the test's load at 0x80047310, with no store in between (an earlier volatile-based match forced it).
  * Prototype: (O *, const M44 *). The only caller (GC 0x80095fac) sets r3 and r4 = a stack matrix for the call. The preceding matrix loop uses f1-f4 internally and does not prepare f5.
  * Unset read: x1d8.w gets f5, undefined here and not prepared as an argument (GC 0x80047368); the V4 difference leaves w undefined. */
+/* Field names: anim, flags233 (character_generated.h). */
 /* 8003be74 initialises the word at animation-player +0xdc. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 
@@ -19,8 +20,8 @@ struct V4 {
 struct M44 { f32 m[16]; };
 struct N { char p0[0x40]; M44 x40; char p80[0xe0 - 0x80]; };
 struct O {
-    char p0[0x14]; V4 x14; char p24[0xe0 - 0x24]; N xe0;
-    char p1c0[0x1d8 - 0x1c0]; V4 x1d8; char p1e8[0x233 - 0x1e8]; F8 x233;
+    char p0[0x14]; V4 pos; char p24[0xe0 - 0x24]; N anim;
+    char p1c0[0x1d8 - 0x1c0]; V4 to_eye; char p1e8[0x233 - 0x1e8]; F8 flags233;
 };
 struct G { char p0[0x1c]; V4 x1c; };
 
@@ -32,21 +33,21 @@ void fn_8007abfc(N *n);
 
 static inline bool Flag233_80(const O *o)
 {
-    return o->x233.b7;
+    return o->flags233.b7;
 }
 
 extern "C" void fn_800472fc(O *o, const M44 *m)
 {
     if (Flag233_80(o)) {
-        o->x233.b2 = 0;
+        o->flags233.b2 = 0;
         return;
     }
-    o->x1d8 = D_803849c8.x1c - o->x14;
-    if (o->x233.b4) {
+    o->to_eye = D_803849c8.x1c - o->pos;
+    if (o->flags233.b4) {
         fn_800477d0(o);
         return;
     }
-    o->xe0.x40 = *m;
-    fn_8007abfc(&o->xe0);
+    o->anim.x40 = *m;
+    fn_8007abfc(&o->anim);
     fn_800477d0(o);
 }

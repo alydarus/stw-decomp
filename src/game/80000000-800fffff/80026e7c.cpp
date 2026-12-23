@@ -1,4 +1,5 @@
 /* 80026e7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: phys_enabled (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -21,7 +22,7 @@ void A::f() {
         bf().b2 = 1;
         bf().b1 = 1;
         ((H16 *)this)->h6 = 8;
-        owner->x44 = 1;
+        owner->phys_enabled = 1;
         break;
     }
     case 0x1a:

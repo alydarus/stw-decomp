@@ -1,4 +1,5 @@
 /* 80023ccc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFv */
+/* Field names: combat_mgr (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -46,7 +47,7 @@ void A::f() {
     k_ = 0;
     X348(owner) = k_;
     {
-        char *m = (char *)owner->x548;
+        char *m = (char *)owner->combat_mgr;
         if (m && *(u8 *)m) {
             struct Slot *s;
             struct Ring *r_;

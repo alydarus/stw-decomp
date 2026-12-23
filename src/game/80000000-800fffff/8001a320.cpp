@@ -1,4 +1,5 @@
 /* __ct__1DFP5OwnerPC2V4 @ 8001a320  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Field names: stats (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -16,6 +17,6 @@ D_80311854::D_80311854(Owner *o, const V4 *p) : Activity(o, 0x32) {
     v.y = p->y;
     v.z = p->z;
     v.w = p->w;
-    if (o->state != 0x1f) loopS(o, 0x1f, o->x310->speed);
+    if (o->state != 0x1f) loopS(o, 0x1f, o->stats->speed);
 }
 void use_d(Owner *o, const V4 *p) { new D_80311854(o, p); }

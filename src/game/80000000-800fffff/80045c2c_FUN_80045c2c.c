@@ -11,6 +11,8 @@
      the parameters are s16: fn_801eda98's second one and the wanted amount of take(), whose compare with
      the u32 stock stays unsigned (cmplw at 80045c8c).
    80058f64 writes byte +0x214 of the +0xd0 subobject. 80056a10 copies six bytes from snapshot+0x66. Xbox 0xa7e0e calls the mode-0x3c path without a stack argument. */
+/* Field names: health_hp, power (character_generated.h); order_default (80044474); cell (80044474, 80049390: cell of
+   the 40 x 40 grid); score (800585ec). */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned int u32;
@@ -20,27 +22,27 @@ typedef struct {
     char p1[0x2c - 1];
     u32 stock;
     char p30[0xd0 - 0x30];
-    char xd0[0x215];
+    char score[0x215];
     char p2e5[3];
     u8 steps, drops;
 } Stats;
-typedef struct { char p0[0xc0]; u8 xc0; } Mount;
+typedef struct { char p0[0xc0]; u8 locked; } Mount;
 typedef struct {
     char p0[0xbc];
     Stats *stats;
-    void *xc0;
+    void *power;
     char pc4[0x234 - 0xc4];
     Bits f234;
     char p235[0x31a - 0x235];
-    s16 x31a;
+    s16 health_hp;
     char p31c[0x540 - 0x31c];
     int x540;
     char p544[0x54c - 0x544];
     Mount *mount;
     char p550[4];
-    int x554;
+    int order_default;
     char p558[0x614 - 0x558];
-    void *x614;
+    void *cell;
 } Unit;
 typedef struct {
     int x0;
@@ -78,9 +80,9 @@ void FUN_80045c2c(Unit *u, const Snapshot *s)
     u32 n;
     u8 k;
     fn_80055720(u, s->x44);
-    fn_80058ecc(u->stats->xd0, s->xc);
-    u->x31a = s->x0;
-    fn_801eda98(u->xc0, s->x4);
+    fn_80058ecc(u->stats->score, s->xc);
+    u->health_hp = s->x0;
+    fn_801eda98(u->power, s->x4);
     u->stats->stock -= take(sda_m7708->stats->stock, u->stats->stock);
     {
         Stats *st = u->stats;
@@ -98,7 +100,7 @@ void FUN_80045c2c(Unit *u, const Snapshot *s)
     n = s->steps;
     for (i = 0; i < n; i++) {
         if (!fn_800570d0(u->stats)) {
-            fn_8006cfc0(u->x614);
+            fn_8006cfc0(u->cell);
         }
         fn_800570b0(u->stats);
     }
@@ -107,10 +109,10 @@ void FUN_80045c2c(Unit *u, const Snapshot *s)
     }
     if (s->mounted) {
         u->f234.f02 = 1;
-        u->x554 = u->x540;
+        u->order_default = u->x540;
         if (u->mount) {
             u->stats->flags.f80 = 0;
-            u->mount->xc0 = 1;
+            u->mount->locked = 1;
         }
     }
 }

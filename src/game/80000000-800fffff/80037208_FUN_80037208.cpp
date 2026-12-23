@@ -1,4 +1,5 @@
 /* FUN_80037208 @ 80037208 EXACT GC/2.7 -O4,s -str pool (lift.py) */
+/* Field names: reaction_codes, reaction_params (8002ecd4: code 8 keeps the old one). */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
@@ -10,27 +11,43 @@ void fn_80038f24(int, int, int, int, int);
 void fn_800cd3dc(int, int, int, int, int, f32);
 int fn_80191bec(int);
 }
-/* copies six words (+0x2c) and six halfwords (+0x44) from the record, asks the object at +0x20 (virtual
-   slot 44) whether it takes it, and on success starts the effect. The two offsets of the copy loop stay live
-   into the call (r5/r6 in the DOL), so they are passed on as the lifter found them. */
-extern "C" void fn_80037208(int obj, int rec) {
+/* An order with a grab object (+0x5c); 80038f24 gets the same object (its owner is +0x20). The two offsets of the
+   copy loop stay live into the call of slot 44 (r5/r6 in the DOL), so they are passed on as the lifter found them. */
+struct Order {
+    char p0[0x20];
+    VT0 *owner;
+    char p24[0x2c - 0x24];
+    int reaction_codes[6];
+    u16 reaction_params[6];
+    char p50[0x58 - 0x50];
+    int x58;
+    int x5c;
+    u8 taken;               /* the owner's answer */
+    char p61[0x7c - 0x61];
+    Order *source;
+    u8 x80;
+    char p81[3];
+    f32 x84;
+    f32 x88;
+};
+extern "C" void fn_80037208(Order *o, Order *from) {
     int i;
     int offHalf;
     int offWord;
-    (*(int *)((char *)obj + 0x7c)) = rec;
+    o->source = from;
     for (i = 0; i < 6; i++) {
-        (*(int *)((char *)obj + ((0 + i * 4) + 44))) = (*(int *)((char *)rec + ((0 + i * 4) + 44)));
-        (*(s16 *)((char *)obj + ((0 + i * 2) + 68))) = (*(u16 *)((char *)rec + ((0 + i * 2) + 68)));
-        offHalf = ((0 + i * 2) + 68);
-        offWord = ((0 + i * 4) + 44);
+        o->reaction_codes[i] = from->reaction_codes[i];
+        o->reaction_params[i] = from->reaction_params[i];
+        offHalf = i * 2 + 68;
+        offWord = i * 4 + 44;
     }
-    (*(int *)((char *)obj + 0x58)) = 1;
-    (*(u8 *)((char *)obj + 0x60)) = ((VT0 *)(*(int *)((char *)obj + 0x20)))->v44(rec, offHalf, offWord);
-    if ((*(u8 *)((char *)obj + 0x60)) != 0) {
-        fn_80038f24(obj, (*(int *)((char *)obj + 0x20)), 0, 1, 0);
-        fn_800cd3dc(sda13_m7504 + 6856, fn_80191bec((*(int *)((char *)obj + 0x5c))), 0, 2, 0, 0.0f);
-        (*(f32 *)((char *)obj + 0x88)) = 0.0f;
+    o->x58 = 1;
+    o->taken = o->owner->v44((int)from, offHalf, offWord);
+    if (o->taken != 0) {
+        fn_80038f24((int)o, (int)o->owner, 0, 1, 0);
+        fn_800cd3dc(sda13_m7504 + 6856, fn_80191bec(o->x5c), 0, 2, 0, 0.0f);
+        o->x88 = 0.0f;
     }
-    (*(u8 *)((char *)obj + 0x80)) = 0;
-    (*(f32 *)((char *)obj + 0x84)) = 0.0f;
+    o->x80 = 0;
+    o->x84 = 0.0f;
 }

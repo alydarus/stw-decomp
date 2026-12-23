@@ -11,10 +11,13 @@
  * reg_char_add (80161df4) receives the list at 803c1b50 and the character.
  * GC 800e8c04 and 8003c254 read Tm+0xa8, the pointer at Character+0x188; 8005a940/44 write both words at +0x5f4. Tm::set stores its handle at +0xdc in 8003c278 and loads Anim+0x61c in 8003c298.
  * GC 8008e904..18 clears ten animation slots then sets the byte at +0x28; 80091310/1c stores 4 in that byte. */
+/* Field names: character_generated.h; battle_table (skeleton_generated.h); radius (80041ecc: twice this is kept from
+   the map edge; 80041c88 adds two of them); scale (800473c8 scales the matrix by it); height (800489fc takes half of
+   it); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 #include "include/game_enums.h"
 
-struct Anim { u8 prefix[0x61c]; int x61c; };
+struct Anim { u8 prefix[0x61c]; int battle_table; };
 struct Tm {
     u8 p0[0x40];
     f32 m40[16];
@@ -34,27 +37,27 @@ struct G { u8 p0[0x4b0]; f32 x4b0; };
 
 struct O {
     u8 p0[0x54];
-    f32 x54;
+    f32 scale;
     u8 p58[0xa8 - 0x58];
-    f32 xa8, xac, xb0;
+    f32 radius, height, xb0;
     u8 pb4[0xbc - 0xb4];
-    void *xbc;
+    void *progress;
     u8 pc0[4];
-    int xc4;
+    int char_type;
     u8 pc8[0xe0 - 0xc8];
-    Tm xe0;
+    Tm anim;
     Tb *x1c0;
     u8 p1c4[0x233 - 0x1c4];
     F8 f233;
     u8 p234[2];
     F8 f236;
     u8 p237[0x450 - 0x237];
-    u8 x450[0x5a0 - 0x450];
+    u8 path[0x5a0 - 0x450];
     f32 x5a0;
     u8 p5a4[0x5d1 - 0x5a4];
     F8 f5d1;
     u8 p5d2[0x5f4 - 0x5d2];
-    int x5f4[2];
+    int weapon_kind[2];
 };
 
 extern "C" {
@@ -79,33 +82,33 @@ void fn_8004423c(O *o, Tb *t, int st, const V3 *p, f32 s) {
     if (n > 1) {
         for (u8 i = 0; i <= n; i++) {
             if (o->x1c0->e[i]) {
-                o->xe0.set(o->x1c0->e[i]);
-                fn_800e8bf0(&D_803a314c[o->xe0.xa8->x61c], &o->xe0);
+                o->anim.set(o->x1c0->e[i]);
+                fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
             }
         }
     }
-    o->xe0.set(o->x1c0->e[0]);
-    o->xe0.setX(s);
-    o->x54 = s;
-    o->xc4 = st;
+    o->anim.set(o->x1c0->e[0]);
+    o->anim.setX(s);
+    o->scale = s;
+    o->char_type = st;
     if (st != 0) {
-        o->xbc = 0;
+        o->progress = 0;
     }
     o->f236.b2 = 1;
-    if (o->xc4 == CT_HYDRA || o->xc4 == CT_HYDRA_MOTHERHEAD ||
-        o->xc4 == CT_HYDRA_DECAPITATED_HEAD || o->xc4 == CT_HYDRA_HEADLESS_NECK ||
-        o->xc4 == CT_HYDRA_MOTHERHEAD_DECAPITATED_HEAD || o->xc4 == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) {
+    if (o->char_type == CT_HYDRA || o->char_type == CT_HYDRA_MOTHERHEAD ||
+        o->char_type == CT_HYDRA_DECAPITATED_HEAD || o->char_type == CT_HYDRA_HEADLESS_NECK ||
+        o->char_type == CT_HYDRA_MOTHERHEAD_DECAPITATED_HEAD || o->char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) {
         o->f236.b2 = 0;
     }
     o->f233.b6 = 0;
-    o->xa8 = p->x;
-    o->xac = s * p->y;
-    if (o->xc4 == CT_LADON) {
-        o->xa8 = 8.0f;
+    o->radius = p->x;
+    o->height = s * p->y;
+    if (o->char_type == CT_LADON) {
+        o->radius = 8.0f;
     }
-    o->xb0 = o->xa8 * o->xa8 + 0.35f * (p->y * p->y);
-    fn_8005a91c(o->x5f4, o->xc4);
+    o->xb0 = o->radius * o->radius + 0.35f * (p->y * p->y);
+    fn_8005a91c(o->weapon_kind, o->char_type);
     o->x5a0 = 0.35f + p->z;
-    fn_8008c868(o->x450, o);
-    fn_800e8bf0(&D_803a314c[o->xe0.xa8->x61c], &o->xe0);
+    fn_8008c868(o->path, o);
+    fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
 }

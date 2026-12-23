@@ -1,4 +1,5 @@
 /* 80041418 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80041418 */
+/* Field names: character_generated.h; ladder (801d6424 stores the ladder). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -9,11 +10,11 @@ typedef struct V3 { float x, y, z; } V3;
 typedef struct E { char p0[6]; u16 h6; } E;
 typedef struct A {
     char p0[0x14];
-    float x14, x18, x1c;
+    float pos_x, pos_y, pos_z;
     char p20[0x28 - 0x20];
-    float x28;
+    float vel_y;
     char p2c[0xc4 - 0x2c];
-    int xc4;
+    int char_type;
     char pc8[0x233 - 0xc8];
     F8 f233;
     F8 f234;
@@ -23,18 +24,18 @@ typedef struct A {
     F8 f24c;
     F8 f24d;
     char p24e[0x34c - 0x24e];
-    int x34c;
+    int health_mode;
     char p350[2];
     F8 f352;
     char p353[0x564 - 0x353];
-    unsigned int x564;
+    unsigned int ladder;
     char p568[4];
     F8 f56c;
     char p56d[0x5d0 - 0x56d];
     F8 f5d0;
     char p5d1[0x5e4 - 0x5d1];
-    E *x5e4;
-    unsigned int x5e8;
+    E *last_attacker;
+    unsigned int last_attacker_uid;
 } A;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -78,16 +79,16 @@ static inline f32 My_sqrtf(f32 x) {
 }
 static inline float len3(float x, float y, float z) { return My_sqrtf(x * x + y * y + z * z); }
 static inline void fix(A *t) {
-    if (t->x5e4 && t->x5e8 != t->x5e4->h6) t->x5e4 = 0;
+    if (t->last_attacker && t->last_attacker_uid != t->last_attacker->h6) t->last_attacker = 0;
 }
 static inline u8 busy(A *o) {
     u8 r = 0;
-    if (o->x564 != 0 && !o->f56c.a2) r = 1;
+    if (o->ladder != 0 && !o->f56c.a2) r = 1;
     return r;
 }
 static inline u8 stun(A *o) {
     u8 r = 0;
-    if (o->f5d0.a3 || o->x34c == 2 || o->x34c == 4 || o->f233.a0) r = 1;
+    if (o->f5d0.a3 || o->health_mode == 2 || o->health_mode == 4 || o->f233.a0) r = 1;
     return r;
 }
 static inline u8 bits(A *o) {
@@ -103,16 +104,16 @@ int fn_80041418(A *o, V3 *v, u8 flag, A *t) {
     if (busy(o) || stun(o)) return 0;
     if (o->f23a.a6) {
         fix(t);
-        fn_8004adf0(o, 0, t->x5e4);
+        fn_8004adf0(o, 0, t->last_attacker);
         return 0;
     }
     l2 = v->z * v->z + (v->x * v->x + v->y * v->y);
-    if (o->xc4 == 0 && (l2 < 100.0f || !bits(o))) return 0;
+    if (o->char_type == 0 && (l2 < 100.0f || !bits(o))) return 0;
     fix(t);
     {
-        E *e = t->x5e4;
-        o->x5e4 = e;
-        if (e) o->x5e8 = e->h6;
+        E *e = t->last_attacker;
+        o->last_attacker = e;
+        if (e) o->last_attacker_uid = e->h6;
     }
     if (l2 < 9.0f) return 0;
     {
@@ -138,7 +139,7 @@ int fn_80041418(A *o, V3 *v, u8 flag, A *t) {
             rx = dx * c + dz * s;
             rz = dx * -s + dz * c;
         }
-        set4(&tgt, t->x14 - rx, t->x18 - dy, t->x1c - rz, w);
+        set4(&tgt, t->pos_x - rx, t->pos_y - dy, t->pos_z - rz, w);
         f = &o->f24c;
         f->a1 = 1;
         f->a4 = 1;
@@ -147,14 +148,14 @@ int fn_80041418(A *o, V3 *v, u8 flag, A *t) {
             v->z = My_sqrtf(v->x * v->x + v->z * v->z);
             v->x = 0.0f;
             if (o->f234.a0) {
-                v->y = o->x28;
+                v->y = o->vel_y;
                 if (v->y < 4.0f) v->y = 4.0f;
             } else {
                 v->y = 4.0f;
             }
             fn_80020ed4(&o->f24c, &tgt, v, 1);
             fix(t);
-            fn_800468e0(o, 0x14, t->x5e4, 0);
+            fn_800468e0(o, 0x14, t->last_attacker, 0);
         } else if (l2 > 64.0f) {
             fn_80020bdc(f, &tgt, 3);
         } else {

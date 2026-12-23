@@ -27,7 +27,7 @@ struct Material {
     Layer *layer;
     Texture *texture;
     char name[8];
-    u8 x10;
+    u8 priority;
 };
 extern "C" {
 extern int sda_m7434;
@@ -36,6 +36,9 @@ extern int sda_m7edc;
 u32 strlen(const char *);
 char *strcpy(char *, const char *);
 int stricmp(const char *, const char *);
+/* follows the name of each material, each number with its bytes swapped */
+struct MaterialIndices { u16 layer, texture, priority; };
+
 void fn_8007f4f4(u8 **pp);
 }
 
@@ -62,6 +65,7 @@ static const char *earlierText[1] = {
 
 static inline void swap16(u8 *p) { *(u16 *)p = (*(u16 *)p & 0xff) << 8 | (*(u16 *)p >> 8 & 0xff); }
 
+
 void fn_8007f4f4(u8 **pp)
 {
     Material *m;
@@ -86,20 +90,20 @@ void fn_8007f4f4(u8 **pp)
         p += len;
         m = &D_803662e4[i];
         swap16(p);
-        m->layer = &D_80365f74[*(u16 *)p];
+        m->layer = &D_80365f74[((MaterialIndices *)p)->layer];
         if (stricmp(name, "cloud") == 0) sda_m7edc = i;
         swap16(p + 2);
-        if (*(u16 *)(p + 2) == 0xffff) m->texture = 0;
-        else m->texture = &D_803669c4[*(u16 *)(p + 2)];
-        u8 &priority = m->x10; /* its address is kept in r7 (8007f628) */
+        if (((MaterialIndices *)p)->texture == 0xffff) m->texture = 0;
+        else m->texture = &D_803669c4[((MaterialIndices *)p)->texture];
+        u8 &priority = m->priority; /* its address is kept in r7 (8007f628) */
         swap16(p + 4);
-        priority = *(u16 *)(p + 4);
+        priority = ((MaterialIndices *)p)->priority;
         p += 6;
         if (i >= 16 && m->layer->x4 == 1) {
             u32 count = sda_m7434;
             int at = 0;
             for (u32 j = 0; j < count; j++) {
-                if (D_803662e4[D_80366924[j]].x10 < priority) break;
+                if (D_803662e4[D_80366924[j]].priority < priority) break;
                 at++;
             }
             for (int k = count - 1; k >= at; k--) D_80366924[k + 1] = D_80366924[k];

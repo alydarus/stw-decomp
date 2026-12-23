@@ -5,14 +5,15 @@
  * GC 8002cae8 reads control+0xbc, 80056528 reads Character+0x5f0, and 8002c5e8..5f8 uses +0x5c0 as a pointer. GC 8002c514/18 tests the low signed half of a word.
  * GC 8002c83c/928 uses the returned entity for virtual dispatch; the sole caller of 8002c558 passes the controller at 8002c4c0 and discards the published integer result.
  */
+/* Field names: arrows (8017896c adds the ammunition of a pickup); aim_target (801d9f38). */
 #include "match/ctx.h"
 
-typedef struct Progress { char p0[0x2c]; int x2c; } Progress;
+typedef struct Progress { char p0[0x2c]; int arrows; } Progress;
 typedef struct Ent {
     char p0[0xbc];
     Progress *progress;
     char pc0[0x5c0 - 0xc0];
-    void *x5c0;
+    void *aim_target;
     char p5c4[0x5d0 - 0x5c4];
     u8 busy : 1;
     char p5d1[0xea0 - 0x5d1];
@@ -48,10 +49,10 @@ extern "C" void fn_8002c480(Ctl *c)
         e = c->ent;
         if (busy_of(e)) {
             e->busy = 0;
-            e->x5c0 = 0;
+            e->aim_target = 0;
         }
     }
-    if (FUN_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->x2c) {
+    if (FUN_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->arrows) {
         fn_8002c7e0(c);
     } else if (fn_8005650c(c->ent)) {
         fn_80056514(c->ent);

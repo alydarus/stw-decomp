@@ -1,4 +1,5 @@
 /* 8002e2a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002e2a8 */
+/* Field names: score (800585ec). */
 //CPP
 #include "match/ctx.h"
 
@@ -7,7 +8,7 @@
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 struct Progress {
     char p0[0xd0];
-    char xd0[4];
+    char score[4];
 };
 struct Character {
     char p0[0xbc];
@@ -23,5 +24,5 @@ struct Order_80311bd8 {
 extern "C" void fn_80058994(void *);
 extern "C" void fn_8002e2a8(Order_80311bd8 *o) {
     o->state = 4;
-    fn_80058994(o->owner->progress->xd0);
+    fn_80058994(o->owner->progress->score);
 }

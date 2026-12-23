@@ -1,4 +1,7 @@
 /* 80041050 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80041050 */
+/* Field names: can_jump, flags234 (character_generated.h); activity_id (8003fa74 +0x24c..0x2cc); slide_time, sliding
+   (80041050: slides down steep ground); surface_type (80042258: ground under the feet, its normal and surface, roof
+   above); prev_pos (80045e44 keeps the place before the move); flags56c, ladder (801d6424 stores the ladder). */
 //CPP
 #include "match/ctx.h"
 
@@ -56,87 +59,87 @@ struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
 struct O {
     char p0[0x14];
     V4 pos;
-    V4 x24;
-    char p34[0x58 - 0x34];
-    V4 x58;
-    char p68[0x1c8 - 0x68];
-    V4 stick;
-    char p1d8[0x234 - 0x1d8];
-    Bits x234;
-    char p235[0x244 - 0x235];
-    int x244;
-    char p248[0x254 - 0x248];
-    int x254;
-    char p258[0x564 - 0x258];
-    void *x564;
-    char p568[0x56c - 0x568];
-    Bits x56c;
-    char p56d[0xe6c - 0x56d];
-    u8 xe6c;
-    char pe6d[3];
     V4 vel;
-    f32 xe80;
-    u8 xe84;
+    char p34[0x58 - 0x34];
+    V4 prev_pos;
+    char p68[0x1c8 - 0x68];
+    V4 ground_normal;
+    char p1d8[0x234 - 0x1d8];
+    Bits flags234;
+    char p235[0x244 - 0x235];
+    int surface_type;
+    char p248[0x254 - 0x248];
+    int activity_id;
+    char p258[0x564 - 0x258];
+    void *ladder;
+    char p568[0x56c - 0x568];
+    Bits flags56c;
+    char p56d[0xe6c - 0x56d];
+    u8 sliding;
+    char pe6d[3];
+    V4 slide_vel;
+    f32 slide_time;
+    u8 can_jump;
     u8 xe85;
 };
 /* 0x80041094..0x800410c4 */
 static inline u8 IsFree(const O *o) {
     u8 is = 1;
     u8 held = 0;
-    if ((o->x564 && !o->x56c.b2) || o->x234.b7) held = 1;
-    if (!held && o->x254 != 0x3a) is = 0;
+    if ((o->ladder && !o->flags56c.b2) || o->flags234.b7) held = 1;
+    if (!held && o->activity_id != 0x3a) is = 0;
     return is;
 }
 /* 0x80041100..0x80041114 */
 static inline u8 IsPushing(const O *o) {
     u8 is = 0;
-    if (o->x244 >= 6 && o->x244 <= 11) is = 1;
+    if (o->surface_type >= 6 && o->surface_type <= 11) is = 1;
     return is;
 }
-/* push of a character: the stick or a throw sets it, it then dies down */
+/* push of a character: the slope of the ground sets it (+0x1c8 is the normal that 80042258 stores), it then dies down */
 extern "C" void fn_80041050(O *o) {
     o->xe85 = 0;
-    o->xe84 = 1;
-    if (o->x234.b0) {
-        o->vel = -o->x24;
-        o->vel.y = 0.0f;
-        o->xe84 = IsFree(o);
+    o->can_jump = 1;
+    if (o->flags234.b0) {
+        o->slide_vel = -o->vel;
+        o->slide_vel.y = 0.0f;
+        o->can_jump = IsFree(o);
         return;
     }
     V4 push(0.0f, 0.0f, 0.0f);
     u8 moving = 0;
-    if (o->x234.b2 || IsPushing(o)) {
-        f32 len = GroundSq(o->stick);
+    if (o->flags234.b2 || IsPushing(o)) {
+        f32 len = GroundSq(o->ground_normal);
         if (len > 0.5f) {
-            o->xe6c = 1;
+            o->sliding = 1;
             SqrtIn(len);
             f32 speed = 150.0f * len;
             moving = 1;
-            push.Set(speed * o->stick.x, 0.0f, speed * o->stick.z);
+            push.Set(speed * o->ground_normal.x, 0.0f, speed * o->ground_normal.z);
         }
     }
-    if (o->xe6c) {
+    if (o->sliding) {
         f32 k = 0.2459445f;
         if (moving) {
-            V4 moved = (o->pos - o->x58) / FrameTime();
+            V4 moved = (o->pos - o->prev_pos) / FrameTime();
             f32 sp = moved.LengthSq();
             k = 0.163963005f;
             if (sp > 100.0f) k = 0.0327926017f;
-            if (sp < 1.0f) o->xe6c = 0;
+            if (sp < 1.0f) o->sliding = 0;
             o->xe85 = 1;
         }
         push = push * FrameTime();
-        o->vel = o->vel * (1.0f - k) + push;
-        o->pos = o->pos + o->vel * FrameTime();
+        o->slide_vel = o->slide_vel * (1.0f - k) + push;
+        o->pos = o->pos + o->slide_vel * FrameTime();
         static f32 slow = 20.0f;
-        f32 sp = o->vel.LengthSq();
-        o->xe84 = sp < slow;
+        f32 sp = o->slide_vel.LengthSq();
+        o->can_jump = sp < slow;
         if (sp < 1.0f && !moving) {
-            o->vel.Set(0.0f, 0.0f, 0.0f);
-            o->xe6c = 0;
+            o->slide_vel.Set(0.0f, 0.0f, 0.0f);
+            o->sliding = 0;
         }
-        o->xe80 += FrameTime();
+        o->slide_time += FrameTime();
     } else {
-        o->xe80 = 0.0f;
+        o->slide_time = 0.0f;
     }
 }

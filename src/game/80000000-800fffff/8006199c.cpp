@@ -87,8 +87,8 @@ extern "C" void fn_8006199c(T *t) {
     u32 size, k;
     u8 ok;
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
-    else scpy(path, D_802ec9e0 + 0x1ab);
-    strcat(path, D_802ec9e0 + 0x1ac);
+    else scpy(path, &D_802ec9e0[0x1ab]);    /* "" */
+    strcat(path, &D_802ec9e0[0x1ac]);    /* "WORLD" */
     ext = D_802ec98c;
     strcpy(full, path);
     strcat(full, (char *)&ext);
@@ -101,7 +101,7 @@ extern "C" void fn_8006199c(T *t) {
     { u32 hdr; rd(&st, &hdr, 4); size = (hdr >> 24) | (((hdr >> 8) & 0xff00) | ((hdr << 24) | ((hdr << 8) & 0xff0000))); }
     st.pos = st.base;
     if (st.pos < st.lo || st.end <= st.pos) vrefill(&st);
-    mem = fn_80268b30(size + 0x10, D_80316cb0, D_802ec9e0 + 0x1b2, 0xe4, 0x20);
+    mem = fn_80268b30(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0xe4, 0x20);    /* "model_database.cpp" */
     {
         u32 r = (u32)mem % sda2_m7258;
         if (r == 0) p = (u32 *)mem;

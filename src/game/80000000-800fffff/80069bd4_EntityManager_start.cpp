@@ -15,6 +15,7 @@
      The globals passed by address are opaque here: 800dc374 reads +0x7c and 8020599c writes +0xa0.
  * Name: logs "Starting entity system" (0x802ee50c). Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager.
  * in_tick: set by 800670c0 around its call of 8005c81c. pickup_health: 8006a8f0 adds the health of the kinds 1 to 3, 80046b34 reads it. */
+/* Field names: flags233 (character_generated.h). */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 
@@ -28,7 +29,7 @@ template <class T, int N> struct Arr {
 struct Flags233 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Player {
     char p0[0x233];
-    Flags233 x233;
+    Flags233 flags233;
 };
 struct S_804575a0;
 struct S_803d837c;
@@ -83,7 +84,7 @@ struct EntityManager {
     }
     void send(u32 id, Class_v80316cf0 *arg) {
         if (id == 0) return;
-        if (D_80478578->x233.b1 || fn_800dc374(&D_8038d3c8)) return;
+        if (D_80478578->flags233.b1 || fn_800dc374(&D_8038d3c8)) return;
         if (!started) return;
         if (!enabled) return;
         if (deferring) {
@@ -104,7 +105,7 @@ struct EntityManager {
 };
 
 extern "C" void EntityManager_start(EntityManager *m) {
-    EntityManager_log(m, D_802edc2c + 0x8e0);
+    EntityManager_log(m, &D_802edc2c[0x8e0]);    /* "Starting entity system\n" */
     m->started = 1;
     fn_801d32e0();
     m->reset_queue();

@@ -1,4 +1,5 @@
 /* FUN_80077eb8 @ 80077eb8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review edits by GPT-6.3 Astra) */
+/* Field names: pages (80076bf0); base_colour, colour, next_record, page, text_count (80077eb8). */
 /* Xbox partner 0x186d60. The GC inlines four Xbox functions, written here as O methods named by their Xbox
    addresses: 0x1875e0 (text width: 0xa6 + 'A'..'N' adds scale, '|' is skipped, other glyphs add x32[c] scaled by
    x32[0]), 0x187700 (alignment: 0 centre, 2 right), 0x1876a0 (free record slot from x238, wrapping at 0x48) and
@@ -59,8 +60,8 @@ struct R {
 };
 struct P { int x0; int x4; };
 struct O {
-    char p0[0x24]; char x24; char p25[3]; C4 x28; C4 x2c; u16 x30; G x32[256]; char p232[0x238 - 0x232];
-    u32 x238; int x23c; Arr<P, 0x48> x240; Arr<R, 0x48> x480; Q *x7620; char p7624[0x762c - 0x7624]; u32 x762c;
+    char p0[0x24]; char x24; char p25[3]; C4 colour; C4 base_colour; u16 flags; G x32[256]; char p232[0x238 - 0x232];
+    u32 next_record; int text_count; Arr<P, 0x48> x240; Arr<R, 0x48> x480; Q *pages; char p7624[0x762c - 0x7624]; u32 page;
     bool m24(u8 c) const { return x24 != 0 && c == x24; }
     f32 x1875e0(const char *s, f32 scale) {
         f32 w = 0.0f;
@@ -85,12 +86,12 @@ struct O {
         }
     }
     u32 x1876a0() {
-        u32 i = x238;
+        u32 i = next_record;
         for (int k = 0; k < 0x48; k++) {
             if (i >= 0x48) i = 0;
             if (x480[i++].x8 == 0) {
-                x238 = i;
-                x23c++;
+                next_record = i;
+                text_count++;
                 return i - 1;
             }
         }
@@ -119,14 +120,14 @@ void FUN_800d1948(void *p, int id);
 extern "C" int FUN_80077eb8(O *o, char *s, const V4 *pos, const S2 *box, const C4 *col, int mode, u32 gap, f32 scale, f32 f2)
 {
     if (strlen(s) == 0) return -1;
-    R r(&o->x7620[o->x762c]);
+    R r(&o->pages[o->page]);
     char buf[256];
     f32 y = pos->y;
     f32 bottom = pos->y + box->x4;
     f32 step = scale + gap;
-    o->x28 = *col;
-    o->x2c = o->x28;
-    o->x30 = 0;
+    o->colour = *col;
+    o->base_colour = o->colour;
+    o->flags = 0;
     for (char *cur = s; *cur != 0 && y + scale <= bottom; y += step) {
         while (o->m24(*cur)) cur++;
         if (*cur == 0) return -1;

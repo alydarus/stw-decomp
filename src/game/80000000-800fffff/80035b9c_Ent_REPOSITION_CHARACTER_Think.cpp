@@ -1,4 +1,6 @@
 /* Ent_REPOSITION_CHARACTER_Think @ 80035b9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags239 (character_generated.h); squad_filter (8002eb34 compares both); order_default (80044474);
+   order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* Class: the loader switch of 80067ad0 sends entity type 68 to 8026c2e0, which builds this class (vtable
    80312934); the Xbox build names type 68 ET_REPOSITION_CHARACTER. Think: slot +0x120, the only activity call of
    80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
@@ -30,23 +32,23 @@ struct Activity {
 };
 struct Character {
     char p0[0x239 - 0x0];
-    Bits x239;
+    Bits flags239;
     char p23a[0x24c - 0x23a];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
     char p2cc[0x53c - 0x2cc];
     Ent_REPOSITION_CHARACTER *order;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 /* vtable 80312934 */
 struct Ent_REPOSITION_CHARACTER {
     char p0[0x1c - 0x0];
-    Bits x1c;
+    Bits order_flags;
     char p1d[0x20 - 0x1d];
     Character *owner;
     char p24[0x50 - 0x24];
-    u32 x50;
+    u32 squad_filter;
     int target;
     Actor *entity;
     f32 x5c;
@@ -57,11 +59,11 @@ void fn_800666ac(Ent_REPOSITION_CHARACTER *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Ent_REPOSITION_CHARACTER *o) {
-    o->x1c.b6 = 0;
+    o->order_flags.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->x239.b4 = 1;
+    if (o->squad_filter) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
+    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 extern char D_8035b330[];
 extern "C" {

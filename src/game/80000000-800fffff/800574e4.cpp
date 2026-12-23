@@ -1,10 +1,12 @@
 /* 800574e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800574e4 */
+/* Field names: progress (character_generated.h); score (800585ec). */
 //CPP
 #include "match/ctx.h"
 
 struct TF { float v; TF(float x) : v(x) {} };
 struct TI { int n; TI() : n(0) {} };
-struct Sub { char p0[0xbc]; char *xbc; };
+struct Progress { char p0[0xd0]; char score[4]; };     /* 800585ec */
+struct Sub { char p0[0xbc]; Progress *progress; };
 struct O { int x0; char p4[0x16c - 4]; float x16c; char p170[4]; float x174; char p178[0x188 - 0x178]; float x188; char p18c[0x19c - 0x18c]; float x19c;
     char p1a0[0x1b0 - 0x1a0]; float x1b0; char p1b4[0x1c0 - 0x1b4]; float x1c0; char p1c4[0x1cc - 0x1c4]; float x1cc; int x1d0; int x1d4; };
 extern "C" Sub *sda_m7708;
@@ -46,12 +48,12 @@ extern "C" void fn_800574e4(O *o, unsigned int e) {
     switch (e) {
     case 3:
         add(o, s2.v);
-        fn_800588c8(sda_m7708->xbc + 0xd0);
+        fn_800588c8(sda_m7708->progress->score);
         c0.n++;
         break;
     case 4:
         add(o, s3.v);
-        fn_800588c8(sda_m7708->xbc + 0xd0);
+        fn_800588c8(sda_m7708->progress->score);
         c2.n++;
         break;
     case 7:

@@ -1,4 +1,6 @@
 /* 8001782c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001782c */
+/* Field names: character_generated.h; steer_turn, steer_x, steer_y, steer_yaw, steer_z (800436a0: heading to steer
+   and the wrapped turn). */
 //CPP
 #include "match/ctx.h"
 
@@ -14,8 +16,8 @@ struct V4 {
 struct Q { char p[0xc]; int a[4]; int x1c; };
 struct QQ { char p[0xc]; unsigned a[16]; };
 struct Y {
-    char p0[0x14]; f32 x14, x18, x1c; char p20[0x50 - 0x20]; f32 x50; char p54[0x188 - 0x54]; QQ *x188;
-    char p18c[0x1ac - 0x18c]; int x1ac; char p1b0[0x2e4 - 0x1b0]; f32 x2e4, x2e8, x2ec; char p2f0[0x2fc - 0x2f0]; f32 x2fc; f32 x300;
+    char p0[0x14]; f32 pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; f32 yaw; char p54[0x188 - 0x54]; QQ *skeleton;
+    char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x2e4 - 0x1b0]; f32 steer_x, steer_y, steer_z; char p2f0[0x2fc - 0x2f0]; f32 steer_yaw; f32 steer_turn;
 };
 struct O { u8 f80 : 1, f40 : 1, f20 : 1; char p1[3]; Y *x4; char p8[0x10 - 8]; f32 x10; char p14[4]; int x18; u8 x1c; };
 extern "C" double fn_802d1ea0(double, double);
@@ -28,25 +30,25 @@ extern "C" int fn_8001782c(O *o) {
     Y *y;
     int st;
     int r;
-    st = r = o->x4->x1ac;
+    st = r = o->x4->anim_id;
     f32 d = 0.0f;
     if (o->x1c) {
-        d = wrap(o->x10 - o->x4->x50);
+        d = wrap(o->x10 - o->x4->yaw);
     } else {
         y = o->x4;
-        V4 t(y->x2e4 - y->x14, y->x2e8 - y->x18, y->x2ec - y->x1c);
+        V4 t(y->steer_x - y->pos_x, y->steer_y - y->pos_y, y->steer_z - y->pos_z);
         V4 *pt = &t;
         V4 c = t;
         V4 *pc = &c;
-        y->x2fc = fn_802d1ea0(c.x, c.z);
-        d = y->x300 = wrap(y->x2fc - y->x50);
+        y->steer_yaw = fn_802d1ea0(c.x, c.z);
+        d = y->steer_turn = wrap(y->steer_yaw - y->yaw);
     }
     if (fn_80012ad0(&d) < 0.08726646f) {
         o->f20 = 1;
         o->f40 = 1;
         r = o->x18;
     } else {
-        QQ *q = o->x4->x188;
+        QQ *q = o->x4->skeleton;
         if (q->a[3] == 0 || q->a[4] == 0) {
             r = o->x18;
         } else if (st < 3 || st > 10) {

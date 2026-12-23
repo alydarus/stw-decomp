@@ -1,4 +1,6 @@
 /* Ent_ACTIVITY_SPAWN_ZOMBIE_Think @ 80034250  EXACT GC/2.7 -O4,s -str pool (lift.py) - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags23a, order_cur (character_generated.h); squad_filter (8002eb34 compares both); activity_flags2
+   (8003fa74 +0x24c..0x2cc); order_default (80044474). */
 /* Class: the loader switch of 80067ad0 sends entity type 174 to 8027048c, which builds this class (vtable
    803130fc); the Xbox build names type 174 ET_ACTIVITY_SPAWN_ZOMBIE; 800227f0 (zombie rise) runs from here. Think:
    slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning
@@ -19,19 +21,19 @@ typedef struct Entity80034250 {
     u8 x1d[3];
     Character80034250 *owner;
     u8 x24[0x50 - 0x24];
-    unsigned int x50;
+    unsigned int squad_filter;
     u8 x54[4];
     u8 started;
 } Entity80034250;
 struct Character80034250 {
     u8 x0[0x239];
     u8 x239_hi : 3, x239_bit4 : 1, x239_lo : 4;
-    u8 x23a[0x24c - 0x23a];
+    u8 flags23a[0x24c - 0x23a];
     Activity80034250 rise;
-    u8 x24d[0x53c - 0x24d];
-    Entity80034250 *x53c;
+    u8 activity_flags2[0x53c - 0x24d];
+    Entity80034250 *order_cur;
     u8 x540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 void fn_800227f0(Activity80034250 *, int);
 void fn_800440ec(Character80034250 *, int, int);
@@ -49,11 +51,11 @@ void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Entity80034250 *ent, int arg) {
     }
     ent->bit6 = 0;
     chr = ent->owner;
-    if (ent->x50 != 0) {
+    if (ent->squad_filter != 0) {
         chr->x239_bit4 = 1;
     }
     fn_800666ac(ent, arg);
-    if (!ent->bit6 && chr->x53c == ent) {
-        fn_800440ec(chr, chr->x554, 1);
+    if (!ent->bit6 && chr->order_cur == ent) {
+        fn_800440ec(chr, chr->order_default, 1);
     }
 }

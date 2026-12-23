@@ -149,7 +149,7 @@ void fn_80005e04(void) {
         sda_m78f3 = 0;
         break;
     default:
-        OSPanic(D_802de600 + 0x189, 0x143, D_802de600 + 0x19b);
+        OSPanic(&D_802de600[0x189], 0x143, &D_802de600[0x19b]);    /* "gc_link_first.cpp", "demo_Init: invalid TV format\n" */
         break;
     }
     fn_8000583c();
@@ -166,7 +166,7 @@ void fn_80005e04(void) {
     initmem();
     VIConfigure(sda_m7ff8);
     fn_80268ac0();
-    sda_m7928 = fn_80268b30(0x80000, D_80311420, D_802de600 + 0x189, 0x1da, 0x20);
+    sda_m7928 = fn_80268b30(0x80000, D_80311420, &D_802de600[0x189], 0x1da, 0x20);    /* "gc_link_first.cpp" */
     sda_m7924 = GXInit(sda_m7928, 0x80000);
     GXSetViewport(0.0f, 0.0f, sda_m7ff8->fbWidth, sda_m7ff8->efbHeight, 0.0f, 1.0f);
     GXSetScissor(0, 0, sda_m7ff8->fbWidth, sda_m7ff8->efbHeight);

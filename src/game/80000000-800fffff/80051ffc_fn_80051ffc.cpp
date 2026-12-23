@@ -70,7 +70,7 @@ struct Body {
     u8 b5d0;
     char p5d1[0x5f4 - 0x5d1];
     int weapon_kind;
-    int x5f8;
+    int second_volume_index;
     Mtx34 *joint(int n);
 };
 
@@ -120,7 +120,7 @@ static inline void sample(Body *o, f32 *out)
     Anim *a = o->rig->anims[o->anim];
     int k = a->lo == 1 ? a->bone : 8;
     if (k == 8)
-        fn_8005ac38(&o->weapon_kind, out, o->joint(D_80351c88[o->x5f8]));
+        fn_8005ac38(&o->weapon_kind, out, o->joint(D_80351c88[o->second_volume_index]));
     else
         fn_8005ac68(&o->weapon_kind, k, out, o->joint(D_80351c88[k]));
 }

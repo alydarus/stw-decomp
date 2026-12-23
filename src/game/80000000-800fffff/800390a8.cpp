@@ -1,4 +1,6 @@
 /* 800390a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800390a8 */
+/* Field names: activity, order_cur, progress (character_generated.h); order_default (80044474); input (8005686c);
+   active (8005bf10 / 8005c168); id (80065bf4). */
 //CPP
 #include "match/ctx.h"
 
@@ -41,13 +43,13 @@ typedef struct Pl
 typedef struct Q
 {
   char p[0x2ec];
-  Pl **x2ec;
+  Pl **input;
 } Q;
 typedef struct O
 {
   char p0[0x14];
-  char x14[0xbc - 0x14];
-  Q *xbc;
+  char pos[0xbc - 0x14];
+  Q *progress;
   char pc0[0x239 - 0xc0];
   u8 b239_0 : 1;
   u8 b239_1 : 1;
@@ -55,20 +57,20 @@ typedef struct O
   u8 b239_3 : 1;
   u8 b239_4 : 4;
   char p23a[0x24c - 0x23a];
-  S24c x24c;
+  S24c activity;
   char p258[0x53c - 0x258];
-  A *x53c;
+  A *order_cur;
   char p540[0x554 - 0x540];
-  int x554;
+  int order_default;
 } O;
 typedef struct H
 {
   void *x0;
   char p4[0x78 - 4];
-  void *x78;
+  void *link;
   char p7c[6];
-  unsigned short x82;
-  unsigned int x84;
+  unsigned short active;
+  unsigned int id;
 } H;
 struct A
 {
@@ -105,15 +107,15 @@ inline static void inl(A *a)
   if (a->x50)
     o->b239_3 = 1;
   fn_800666ac(a);
-  if ((!a->b1c_1) && (o->x53c == a))
-    fn_800440ec(o, o->x554, 1);
+  if ((!a->b1c_1) && (o->order_cur == a))
+    fn_800440ec(o, o->order_default, 1);
 }
 
 static inline u8 hmatch(H *h, unsigned int *k)
 {
   u8 r = 0;
-  if (h->x78 == k && h->x84 == *k) {
-    if (h->x82) r = 1;
+  if (h->link == k && h->id == *k) {
+    if (h->active) r = 1;
     else if (h->x0 && fn_80264810(h)) r = 1;
     else r = 0;
   }
@@ -130,15 +132,15 @@ extern "C" void fn_800390a8(A *a)
       unsigned int *k = &a->x5c;
       unsigned int kv = a->x5c;
       ok = 0;
-      if (k == h->x78 && kv == h->x84) {
-        if (h->x82 || (h->x0 && fn_80264810(h))) ok = 1;
+      if (k == h->link && kv == h->id) {
+        if (h->active || (h->x0 && fn_80264810(h))) ok = 1;
       }
     } else ok = 0;
-    if (!ok) fn_80180b20(&a->x5c, a->x20->x14);
+    if (!ok) fn_80180b20(&a->x5c, a->x20->pos);
   }
   a->x58 -= D_80360434[1];
   {
-    Pl *p = *a->x20->xbc->x2ec;
+    Pl *p = *a->x20->progress->input;
     u8 r;
     if (p->x4 >= 0) {
       int i = *p->x0;
@@ -146,7 +148,7 @@ extern "C" void fn_800390a8(A *a)
       if (D_80385940[i].f0.b5 && D_80385970[i].f0.b5) r = 1;
     } else r = 0;
     if (!r || !fn_80233294(a->x54) || !a->x54->x108(a->x20)) {
-      S24c *s = &a->x20->x24c;
+      S24c *s = &a->x20->activity;
       if (s->x8 == 0x6b) fn_80021adc(s);
       inl(a);
     } else {
@@ -155,7 +157,7 @@ extern "C" void fn_800390a8(A *a)
         a->x58 = sda2_m7bc0;
       }
       {
-        S24c *s = &a->x20->x24c;
+        S24c *s = &a->x20->activity;
         if (s->x8 != 0x6b && s->b1) fn_80021a80(s, a->x54);
       }
     }

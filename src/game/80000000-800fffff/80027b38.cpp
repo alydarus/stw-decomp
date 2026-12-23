@@ -1,4 +1,6 @@
 /* 80027b38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: skeleton, uid (character_generated.h); prev_pos_x, prev_pos_z (80045e44 keeps the place before the
+   move). */
 //CPP
 #include "match/ctx.h"
 
@@ -14,6 +16,8 @@ struct X {
     virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52();
     virtual unsigned char alive();
 };
+struct Entity { char p0[6]; unsigned short uid; };
+struct Rig { char p0[0xc]; AE *anims[0x184]; };     /* skeleton_generated.h */
 static const float kS = 0.01f;
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
 struct A : Activity {
@@ -27,12 +31,13 @@ struct A : Activity {
     void f();
 };
 void A::f() {
-    if (x18 && x1c != *(unsigned short *)((char *)x18 + 6)) x18 = 0;
+    if (x18 && x1c != ((Entity *)x18)->uid) x18 = 0;
     if (x4c && x4c->alive() && x4c->get() == 0) x4c = 0;
     g0();
     {
         Owner *o = owner;
-        AE *e = *(AE **)(0xc + (int)o->x188 + (o->state << 2));
+        AE **anims = ((Rig *)o->skeleton)->anims;
+        AE *e = anims[o->state];
         if (!o->f233.b7 && !x48.b0) {
             H16 *hh = (H16 *)this;
             switch (hh->h6) {
@@ -80,7 +85,7 @@ void A::f() {
         }
     }
     if (x18) {
-        x50 = x18->x58;
-        x54 = x18->x60;
+        x50 = x18->prev_pos_x;
+        x54 = x18->prev_pos_z;
     }
 }

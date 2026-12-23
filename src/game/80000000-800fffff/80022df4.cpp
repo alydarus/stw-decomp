@@ -1,11 +1,13 @@
 /* 80022df4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwneriP1HPC2V4 */
+/* Field names: char_type, skeleton (character_generated.h); hitbox_radius0 (skeleton_generated.h); attack_target
+   (80022df4 sets it when an attack starts). */
 //CPP
 #include "match/ctx.h"
 
 #include "match/FP/act1t/act1.h"
 struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-struct HX { char p[0x658]; float x658; };
-struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *x188; };
+struct HX { char p[0x658]; float hitbox_radius0; };
+struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *skeleton; };
 struct D_80311bc0 : Activity {
     float x10; float x14; H *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; B8 x3a; unsigned char x3b;
     D_80311bc0(Owner *o, int id, H *h, const V4 *v); virtual void d0();
@@ -14,8 +16,8 @@ D_80311bc0::D_80311bc0(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x
     x3a.b0 = 1;
     x3a.b2 = 1;
     if (h) {
-        o->x5b4 = h;
-        x14 = h->x188->x658;
+        o->attack_target = h;
+        x14 = h->skeleton->hitbox_radius0;
         x14 = x14 - 0.4f;
         if (x14 < 0.0f) x14 = 0.0f;
     } else {
@@ -36,7 +38,7 @@ D_80311bc0::D_80311bc0(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x
         x3a.b4 = x18 != 0;
     }
     x3a.b0 = x3a.b4 | x3a.b1;
-    if (o->xc4 == 0) {
+    if (o->char_type == 0) {
         o->f236.b2 = 0;
     } else {
         o->f236.b2 = 1;

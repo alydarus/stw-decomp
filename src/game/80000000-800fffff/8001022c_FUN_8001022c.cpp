@@ -1,4 +1,5 @@
 /* 8001022c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311690Fv */
+/* Field names: phys_enabled (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -20,7 +21,7 @@ extern "C" void fn_8005633c(Character *);
 struct Character {
     char p0[0x14];
     Vec4 pos;
-    char p24[0x20]; u8 x44; char p45[0xb]; f32 yaw; char p54[0x68];
+    char p24[0x20]; u8 phys_enabled; char p45[0xb]; f32 yaw; char p54[0x68];
     Bits *progress; char pc0[4]; int char_type; char pc8[0x18];
     AnimPlayer anim; char p1b4[0x10];
     u8 yawChanged; char p1c5[0x43]; Vec4 moveGoal; char p218[0x1b];
@@ -52,7 +53,7 @@ struct Activity_80311690 : Activity_8031BC48 {    /* vtable 0x80311690 */
 };
 Activity_80311690::~Activity_80311690() {
     owner->EndLock();
-    owner->x44 = 1;
+    owner->phys_enabled = 1;
     owner->flags5d0.b6 = 0;
     owner->state30c.b0 = 0;
     if (x14 == 2) {

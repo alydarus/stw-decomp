@@ -15,7 +15,7 @@ void Act37_Jump::AnimEnded() {
     switch (o->state) {
     case 0x10f: {
         o->f234.b0 = 1;
-        o->x240 = 0;
+        o->hang_time = 0;
         Owner *q = owner;
         q->f233.b6 = 0;
         q->f233.b7 = 1;

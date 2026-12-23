@@ -1,12 +1,30 @@
 /* FUN_800657d4 @ 800657d4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Field names: position (8000b0e8); active (8005bf10 / 8005c168); id, range_sq (80065bf4); colour (80077eb8). */
 #include "match/ctx.h"
-extern s32 sda13_m7580;
-M2C_UNK FUN_8020c060(s32, s32);
+typedef struct Vec4 { f32 x, y, z, w; } Vec4;
+/* PointLights and the light behind it as in 80065bf4, 80065f54 and 80066364 (__dt__8LightingFv) */
+typedef struct PointLight {
+    Vec4 position;
+    f32 range_sq;
+    Vec4 colour;
+    u8 active;
+    char p25[3];
+    s32 id;                     /* number of the light in the light table, from 8020bb0c */
+} PointLight;
+typedef struct PointLights {
+    PointLight *lights;
+    u32 count;
+    u32 fixed_count, flaming_count;
+    u16 flaming_used;
+    u8 *flame_step;
+    u32 flame_step_count;
+    Vec4 flame_colours[256];
+    u16 fixed_used;
+} PointLights;
+extern s32 sda13_m7580;         /* how many lights are active */
+void FUN_8020c060(s32 id);
 
-void fn_800657d4(void *arg0) {
-    s32 temp_r4;
-
-    temp_r4 = sda13_m7580;
-    sda13_m7580 = (s32) (temp_r4 - 1);
-    FUN_8020c060(M2C_FIELD(arg0, s32 *, 0x28), temp_r4);
+void fn_800657d4(PointLight *light) {
+    sda13_m7580--;
+    FUN_8020c060(light->id);
 }

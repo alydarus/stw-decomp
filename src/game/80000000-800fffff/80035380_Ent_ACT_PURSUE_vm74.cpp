@@ -1,4 +1,5 @@
 /* Ent_ACT_PURSUE_vm74 @ 80035380  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: path_active, path_last_point (800ecdbc). */
 /* Class: the loader switch of 80067ad0 sends entity type 42 to 8026b3d8, which builds this class (vtable
    80312d18); the Xbox build names type 42 ET_ACT_PURSUE. vm74: slot +0x128 of that vtable. */
 //CPP
@@ -18,8 +19,8 @@ struct Character {
     char p0[0x450 - 0x0];
     CharacterBody body;
     char p4e4[0x4fa - 0x4e4];
-    u8 x4fa;
-    u8 x4fb;
+    u8 path_last_point;
+    u8 path_active;
 };
 /* vtable 80312d18 */
 struct Ent_ACT_PURSUE {
@@ -34,8 +35,8 @@ void fn_800e309c(void *, CharacterBody *);
 /* same block in exact 800456fc */
 static inline void RemoveBody(Character *c) {
     fn_800e309c(D_8038f4f4, &c->body);
-    c->x4fb = 0;
-    c->x4fa = 0;
+    c->path_active = 0;
+    c->path_last_point = 0;
     fn_8008ad54(&c->body, 0);
     c->body.x76.b4 = 0;
     c->body.x76.b1 = 0;

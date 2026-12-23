@@ -1,4 +1,6 @@
 /* 800372ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func upd__1AFi */
+/* Field names: flags23a, progress (character_generated.h); activity_flags, activity_flags2 (8003fa74 +0x24c..0x2cc);
+   active (8005bf10 / 8005c168). */
 //CPP
 #include "match/ctx.h"
 
@@ -8,9 +10,9 @@ typedef unsigned int u32;
 #define V8 virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
 struct VB { V8 };
 struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Q { u32 x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; };
+struct Q { u32 x0; char p4[0x78 - 4]; void *link; char p7c[0x82 - 0x7c]; u16 active; u32 id; };
 struct H { u32 x0; u32 x4; BF x8; char p9[3]; Q **xc; };
-struct Pl { char p0[0xbc]; BF *xbc; char pc0[0x23a - 0xc0]; BF x23a; char p23b[0x24c - 0x23b]; BF x24c; BF x24d; };
+struct Pl { char p0[0xbc]; BF *progress; char pc0[0x23a - 0xc0]; BF flags23a; char p23b[0x24c - 0x23b]; BF activity_flags; BF activity_flags2; };
 struct Ct { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7();
     virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15();
     virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23();
@@ -43,7 +45,7 @@ int fn_80191bec(Ct *);
 void fn_800cd440(void *, int, int, int);
 u8 fn_80264810(Q *);
 void fn_8018109c(H *);
-void fn(Ct *, int);
+void fn_801911f4(Ct *, int);
 }
 static inline u8 valid(H *h) {
     if (!h->x8.b0) return 0;
@@ -52,8 +54,8 @@ static inline u8 valid(H *h) {
         void *me = h;
         u32 id = h->x0;
         u8 ok = 0;
-        if (me == q->x78 && id == q->x84) {
-            if (q->x82 || (q->x0 && fn_80264810(q))) ok = 1;
+        if (me == q->link && id == q->id) {
+            if (q->active || (q->x0 && fn_80264810(q))) ok = 1;
         }
         return ok;
     }
@@ -69,22 +71,22 @@ void A::upd(int a) {
         x64 = 0;
     }
     p = x20;
-    if (p->x23a.b1) {
-        p->x24c.b1 = 1;
-        p->x24c.b4 = 1;
-        p->x24d.b3 = 1;
-        fn_80020ddc(&x20->x24c, x5c->w36());
+    if (p->flags23a.b1) {
+        p->activity_flags.b1 = 1;
+        p->activity_flags.b4 = 1;
+        p->activity_flags2.b3 = 1;
+        fn_80020ddc(&x20->activity_flags, x5c->w36());
     } else {
-        BF *b = &p->x24c;
+        BF *b = &p->activity_flags;
         if (b->b1) fn_800219b0(b, x5c);
     }
     if (x60) {
         fn_80147070(D_803a871c);
-        x20->xbc->b2 = 0;
+        x20->progress->b2 = 0;
         fn_800cd440(sda_m7504 + 0x1ac8, fn_80191bec(x5c), 0, 2);
     }
     if (xd0.x4 && valid(&xd0)) fn_8018109c(&xd0);
     if (xf0.x4 && valid(&xf0)) fn_8018109c(&xf0);
-    fn(x5c, a);
+    fn_801911f4(x5c, a);
     w35();
 }

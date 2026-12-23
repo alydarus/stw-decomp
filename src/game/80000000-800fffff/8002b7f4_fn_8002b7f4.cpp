@@ -13,6 +13,7 @@
    table types take the names of the published 8016a910 (S_80385940, S_bf1_80385940).
    8003fd30 and 8001e694 put the owner at slot+0x80; 80032fc4 reads the independent field at Character+0x2d0.
    Both weapon selectors also write one word at Character+0x5f8 (80056208 and 800562d0). */
+/* Field names: activity, power, weapon_kind (character_generated.h); pad (8002add4). */
 #include "match/ctx.h"
 
 /* pad bits b0 = 0x80 ... b7 = 0x01, written like B8 in include/match/G2/act3.h */
@@ -56,7 +57,7 @@ typedef struct Act_8002b7f4 {
 
 typedef struct C0_8002b7f4 {
     char p0[0x1c];
-    u8 x1c;
+    u8 rage_mode;
 } C0_8002b7f4;
 
 /* pos_x..pos_w as in include/include/character_generated.h: fn_80204340 reads +0x14..+0x20 of its third argument
@@ -65,19 +66,19 @@ struct Ch_8002b7f4 {
     char p0[0x14];
     f32 pos_x, pos_y, pos_z, pos_w;
     char p24[0xc0 - 0x24];
-    C0_8002b7f4 *xc0;
+    C0_8002b7f4 *power;
     char pc4[0x24c - 0xc4];
-    Act_8002b7f4 x24c;
+    Act_8002b7f4 activity;
     char p2d0[0x5f4 - 0x2d0];
-    int x5f4;
+    int weapon_kind;
     int x5f8;
 };
 
 typedef struct O_8002b7f4 {
     char p0[0x20];
-    Ch_8002b7f4 *x20;
+    Ch_8002b7f4 *owner;
     char p24[0x58 - 0x24];
-    In_8002b7f4 **x58;
+    In_8002b7f4 **pad;
 } O_8002b7f4;
 
 extern "C" {
@@ -117,44 +118,44 @@ static inline u8 fn_b6_80385970(In_8002b7f4 *in) {
 }
 
 extern "C" void fn_8002b7f4(O_8002b7f4 *o) {
-    Act_8002b7f4 *a = &o->x20->x24c;
+    Act_8002b7f4 *a = &o->owner->activity;
 
-    if (a->x0.b1 && (a->x8 == 10 || a->x8 == 0 || a->x8 == 0x1b || a->x8 == 3) && !o->x20->xc0->x1c) {
+    if (a->x0.b1 && (a->x8 == 10 || a->x8 == 0 || a->x8 == 0x1b || a->x8 == 3) && !o->owner->power->rage_mode) {
         u8 changed = 0;
-        int old = o->x20->x5f4;
+        int old = o->owner->weapon_kind;
 
-        if (fn_b7_80385970(*o->x58)) {
-            fn_80022afc(&o->x20->x24c);
-            a = &o->x20->x24c;
+        if (fn_b7_80385970(*o->pad)) {
+            fn_80022afc(&o->owner->activity);
+            a = &o->owner->activity;
             if (a->x8 == 0x1b) {
                 fn_8001ee28(a);
             }
-            fn_80056190(o->x20);
+            fn_80056190(o->owner);
             changed = 1;
         }
-        if (fn_b6_80385970(*o->x58)) {
-            fn_80022afc(&o->x20->x24c);
-            a = &o->x20->x24c;
+        if (fn_b6_80385970(*o->pad)) {
+            fn_80022afc(&o->owner->activity);
+            a = &o->owner->activity;
             if (a->x8 == 0x1b) {
                 fn_8001ee28(a);
             }
-            fn_8005625c(o->x20);
+            fn_8005625c(o->owner);
             changed = 1;
         }
-        if (changed && old != o->x20->x5f4) {
-            switch (o->x20->x5f4) {
+        if (changed && old != o->owner->weapon_kind) {
+            switch (o->owner->weapon_kind) {
             case 0:
-                fn_80204340(&D_803af484, 0x41, o->x20);
+                fn_80204340(&D_803af484, 0x41, o->owner);
                 break;
             case 3:
             case 5:
-                fn_80204340(&D_803af484, 0x42, o->x20);
+                fn_80204340(&D_803af484, 0x42, o->owner);
                 break;
             case 1:
-                fn_80204340(&D_803af484, 0x43, o->x20);
+                fn_80204340(&D_803af484, 0x43, o->owner);
                 break;
             case 2:
-                fn_80204340(&D_803af484, 0x44, o->x20);
+                fn_80204340(&D_803af484, 0x44, o->owner);
                 break;
             }
         }

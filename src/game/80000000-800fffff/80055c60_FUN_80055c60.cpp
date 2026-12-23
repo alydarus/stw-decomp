@@ -4,6 +4,7 @@
  * GC 80055c74/80055c78 pass the pointer at +0xbc; the callee writes the scale table through +0xa4 at 800567bc.
  * GC 80055c78 calls fn_80056778 at 80056778.
  */
+/* Field names: progress (character_generated.h); damage_boost_time (80055858 counts the timed power-ups down). */
 #include "match/ctx.h"
 
 extern "C" {
@@ -11,19 +12,19 @@ extern "C" {
 /* as far as fn_80056778 writes it (+0x60..+0xa4) */
 typedef struct {
     char p0[0x14];
-    f32 x14;
+    f32 damage_boost_time;
     char p18[0xa8 - 0x18];
 } P80055c60;
 
 typedef struct {
     char p0[0xbc];
-    P80055c60 *xbc;
+    P80055c60 *progress;
 } O80055c60;
 
 extern void fn_80056778(P80055c60 *);
 
 void FUN_80055c60(O80055c60 *o) {
-    fn_80056778(o->xbc);
-    o->xbc->x14 += 30.0f;
+    fn_80056778(o->progress);
+    o->progress->damage_boost_time += 30.0f;
 }
 }

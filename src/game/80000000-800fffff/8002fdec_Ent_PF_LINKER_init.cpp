@@ -1,4 +1,6 @@
 /* 8002fdec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002fdec */
+/* Field names: end_activity (80048e18 takes it as the activity to start at the end); waypoint_id (8006a218 finds the
+   entity by this number); move_style (800ed910). */
 //CPP
 #include "match/ctx.h"
 
@@ -7,17 +9,17 @@
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 struct Order {
     char p0[0x60];
-    int x60;
+    int waypoint_id;
     char p64[0x6c - 0x64];
-    int x6c;
-    int x70;
-    bool x74;
+    int move_style;
+    int end_activity;
+    bool fight_while_moving;
     bool x75;
 };
 extern "C" void fn_8002fdec(Order *o, int a, int b, int c, int d, int e) {
-    o->x6c = b;
-    o->x70 = c;
-    o->x60 = a;
-    o->x74 = d != 0;
+    o->move_style = b;
+    o->end_activity = c;
+    o->waypoint_id = a;
+    o->fight_while_moving = d != 0;
     o->x75 = e != 0;
 }

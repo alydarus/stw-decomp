@@ -1,4 +1,5 @@
 /* 80027518 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1XFP5OwnerP5OwnerP2Tg */
+/* Field names: character_generated.h; activity_flags, activity_flags2 (8003fa74 +0x24c..0x2cc). */
 //CPP
 #include "match/ctx.h"
 
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct T16 { u16 a : 6, st : 4, c : 6; };
 struct HX { char p[0x658]; float x658; };
-struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *x188; char p18c[0x24c - 0x18c]; B8 x24c; B8 x24d; char p24e[0x548 - 0x24e]; void *x548; };
+struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *skeleton; char p18c[0x24c - 0x18c]; B8 activity_flags; B8 activity_flags2; char p24e[0x548 - 0x24e]; void *combat_mgr; };
 struct Tg {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -59,9 +60,9 @@ X_80311b5c::X_80311b5c(Owner *o, Owner *h, Tg *t) : Mid_80311bac(o, h) {
     x->x48.b0 = 0;
     x->x14 = 0.0f;
     x->x44 = 0x42;
-    if (o->xc4 == 9 && h) {
+    if (o->char_type == 9 && h) {
         float ang = (float)fn_802d1ea0(h->v.x - x->owner->v.x, h->v.z - x->owner->v.z);
-        float a = wrap(ang - x->owner->x50, 6.2831855f);
+        float a = wrap(ang - x->owner->yaw, 6.2831855f);
         if (fn_80012ad0(&a) > 1.5707964f) x->x44 = 0x46;
     }
     loop(x->owner, x->x44);
@@ -69,14 +70,14 @@ X_80311b5c::X_80311b5c(Owner *o, Owner *h, Tg *t) : Mid_80311bac(o, h) {
     x->x58 = 0;
     x->owner->f5d0.b5 = 1;
     x->owner->f5d0.b6 = 1;
-    if (x->owner->xc4 == 0x2f || x->owner->xc4 == 9) x->owner->f5d0.b7 = 1;
+    if (x->owner->char_type == 0x2f || x->owner->char_type == 9) x->owner->f5d0.b7 = 1;
     {
         H *q = x->x18;
-        if (q->x548) {
-            q->x24c.b1 = 1;
-            q->x24c.b4 = 1;
-            q->x24d.b3 = 1;
-            fn_8001fc3c(&x->x18->x24c, x->owner, 0, 1);
+        if (q->combat_mgr) {
+            q->activity_flags.b1 = 1;
+            q->activity_flags.b4 = 1;
+            q->activity_flags2.b3 = 1;
+            fn_8001fc3c(&x->x18->activity_flags, x->owner, 0, 1);
         }
     }
 }

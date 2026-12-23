@@ -1,4 +1,6 @@
 /* 80055e64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80055e64 */
+/* Field names: character_generated.h; target_uid (match/target_module.h); neighbour_count, neighbour_dist2,
+   neighbours (8005d27c / 8005d87c: nearest first); navigator (combat manager as in 800e51bc). */
 //CPP
 #include "match/ctx.h"
 
@@ -13,9 +15,9 @@ struct G {
     virtual void e0(); virtual void e1();
     virtual T *get();
 };
-struct BB { char p[0x2c]; T *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 x98; };
-struct A { char p[0x104]; BB *x104; };
-struct E { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float x50; char p54[0x235 - 0x54]; F8 f235; char p236[0x24c - 0x236]; F8 f24c; char p24d[0x548 - 0x24d]; A *x548; char p54c[0x570 - 0x54c]; E **x570; char p574[4]; float *x578; char p57c[4]; u32 x580; };
+struct BB { char p[0x2c]; T *target; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 target_uid; };
+struct A { char p[0x104]; BB *navigator; };
+struct E { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x235 - 0x54]; F8 f235; char p236[0x24c - 0x236]; F8 f24c; char p24d[0x548 - 0x24d]; A *combat_mgr; char p54c[0x570 - 0x54c]; E **neighbours; char p574[4]; float *neighbour_dist2; char p57c[4]; u32 neighbour_count; };
 extern char D_8035b330[];
 extern "C" G *fn_8006a218(char *, u32);
 extern "C" {
@@ -37,28 +39,28 @@ extern "C" void fn_80055e64(E *o) {
     V4 *pv = &v;
     float *py = &v.y;
     float w;
-    for (u32 i = 0; i < o->x580; i++) {
-        if (o->x578[i] >= lim) break;
-        e = o->x570[i];
+    for (u32 i = 0; i < o->neighbour_count; i++) {
+        if (o->neighbour_dist2[i] >= lim) break;
+        e = o->neighbours[i];
         if (!e->f235.a1) continue;
         if (!e->f24c.a1) continue;
-        A *a = e->x548;
+        A *a = e->combat_mgr;
         if (!a) continue;
         T *t;
-        BB *b = a->x104;
+        BB *b = a->navigator;
         if (b->f3c.a4) {
-            if (b->x98) t = fn_8006a218(D_8035b330, b->x98)->get();
+            if (b->target_uid) t = fn_8006a218(D_8035b330, b->target_uid)->get();
             else t = 0;
         } else {
-            t = b->x2c;
+            t = b->target;
         }
         if (t) continue;
-        set3(pv, o->x14 - e->x14, o->x18 - e->x18, o->x1c - e->x1c);
+        set3(pv, o->pos_x - e->pos_x, o->pos_y - e->pos_y, o->pos_z - e->pos_z);
         pv->w = w;
         if (fn_80012ad0(py) <= 4.0f) {
-            float d = wrap((float)fn_802d1ea0(pv->x, pv->z) - e->x50, 6.2831855f);
+            float d = wrap((float)fn_802d1ea0(pv->x, pv->z) - e->yaw, 6.2831855f);
             if (fn_80012ad0(&d) < 1.5707964f) fn_80040824(e, o, 1);
-            else if (o->x578[i] < 16.0f && !fn_80040be4(o)) fn_80040824(e, o, 1);
+            else if (o->neighbour_dist2[i] < 16.0f && !fn_80040be4(o)) fn_80040824(e, o, 1);
         }
     }
 }

@@ -1,4 +1,6 @@
 /* 80033ab4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80033ab4 */
+/* Field names: flags239 (character_generated.h); squad_filter (8002eb34 compares both); order_default (80044474);
+   order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 //CPP
 #include "match/ctx.h"
 
@@ -17,23 +19,23 @@ struct Activity {
 };
 struct Character {
     char p0[0x239 - 0x0];
-    Bits x239;
+    Bits flags239;
     char p23a[0x24c - 0x23a];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
     char p2cc[0x53c - 0x2cc];
     Order_80313394 *order;
     char p540[0x554 - 0x540];
-    int x554;
+    int order_default;
 };
 /* vtable 80313394 */
 struct Order_80313394 {
     char p0[0x1c - 0x0];
-    Bits x1c;
+    Bits order_flags;
     char p1d[0x20 - 0x1d];
     Character *owner;
     char p24[0x50 - 0x24];
-    u32 x50;
+    u32 squad_filter;
     char x54[0x10];
     f32 x64;
     int x68;
@@ -46,11 +48,11 @@ void fn_800666ac(Order_80313394 *);
 }
 /* the order ends: its owner goes on to the next one */
 static inline void Finish(Order_80313394 *o) {
-    o->x1c.b6 = 0;
+    o->order_flags.b6 = 0;
     Character *c = o->owner;
-    if (o->x50) c->x239.b4 = 1;
+    if (o->squad_filter) c->flags239.b4 = 1;
     fn_800666ac(o);
-    if (!o->x1c.b6 && c->order == o) fn_800440ec(c, c->x554, 1);
+    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
 }
 extern "C" void fn_800216a8(Activity *, int, int, void *, f32);
 extern "C" void fn_80033ab4(Order_80313394 *o) {

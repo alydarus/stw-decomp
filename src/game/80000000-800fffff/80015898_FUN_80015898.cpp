@@ -1,4 +1,5 @@
 /* 80015898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4JumpFP5Actor2V4 */
+/* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -17,7 +18,7 @@ struct V4 {
 struct Target {
     Flags x0;
     char p1[0x198 - 1];
-    u8 x198;
+    u8 anim_time;
 };
 struct Skeleton {
     char p0[0x448];
@@ -37,35 +38,35 @@ struct Actor {
     char stream[0x188 - 0xe0];
     Skeleton *skeleton;
     char p18c[0x194 - 0x18c];
-    int x194;
-    f32 x198;
-    f32 x19c;
-    f32 x1a0;
-    f32 x1a4;
-    int x1a8;
+    int anim_frame;
+    f32 anim_time;
+    f32 anim_rate;
+    f32 anim_time_prev;
+    f32 anim_frame_err;
+    int anim_frame_end;
     int anim;
-    Flags x1b0;
+    Flags anim_flags;
     char p1b1[0x233 - 0x1b1];
-    Flags x233;
-    Flags x234;
+    Flags flags233;
+    Flags flags234;
     char p235[0x240 - 0x235];
-    u8 x240;
+    u8 hang_time;
     char p241[0x30c - 0x241];
-    Flags x30c;
+    Flags state30c;
     char p30d[3];
-    char x310[4];
+    char health[4];
     void SetAnim(int id, f32 start, f32 speed, u8 loop)
     {
-        if (x1b0.b7) fn_8007b3ec(stream);
+        if (anim_flags.b7) fn_8007b3ec(stream);
         anim = id;
-        x198 = start;
-        x19c = speed;
-        x194 = (int)(x198 / 0.05f);
-        x1b0.b7 = loop;
+        anim_time = start;
+        anim_rate = speed;
+        anim_frame = (int)(anim_time / 0.05f);
+        anim_flags.b7 = loop;
         if (loop) {
-            x1a0 = x198;
-            x1a8 = x194 + 2;
-            x1a4 = FrameTime(x1a8) - x1a0;
+            anim_time_prev = anim_time;
+            anim_frame_end = anim_frame + 2;
+            anim_frame_err = FrameTime(anim_frame_end) - anim_time_prev;
         }
         FUN_800abb38(stream, stream);
     }
@@ -96,7 +97,7 @@ Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
     x18 = 0;
     x1c.b7 = 0;
     x20 = 0;
-    a->x30c.b1 = 1;
+    a->state30c.b1 = 1;
     f2 = 0;
     f1 = 0;
     a->vel = V4(p.x * 2.0f, 9.5f, p.z * 2.0f); /* ORIGINAL READS UNSET VALUE: w */
@@ -105,14 +106,14 @@ Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
         a->SetAnim(0x10f, 0.0f, 1.0f, 1);
         x10 = 0;
     } else {
-        a->x234.b7 = 1;
-        a->x240 = 0;
-        a->x233.b1 = 0;
-        a->x233.b0 = 1;
+        a->flags234.b7 = 1;
+        a->hang_time = 0;
+        a->flags233.b1 = 0;
+        a->flags233.b0 = 1;
         a->SetAnim(0x110, 0.0f, 1.0f, 1);
         x10 = 1;
     }
-    if (a->target->x198) fn_800a0798(a->x310, 1, 1);
+    if (a->target->anim_time) fn_800a0798(a->health, 1, 1);
     a->target->x0.b3 = 1;
 }
 void use_d(Actor *a, V4 p) { new Jump(a, p); }

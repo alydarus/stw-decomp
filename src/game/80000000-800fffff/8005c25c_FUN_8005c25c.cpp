@@ -1,4 +1,6 @@
 /* 8005c25c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005c25c */
+/* Field names: flags239 (character_generated.h); spawner (80044474 stores the class 8032c0f4 object that made the
+   character); active, corpse_count, corpse_link, reserved (8005bf10 / 8005c168); corpse_time, next_corpse (8005c9d0). */
 //CPP
 #include "match/ctx.h"
 
@@ -8,23 +10,23 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character { char p0[0xc8]; int xc8; char pcc[0x160]; f32 x22c; char p230[0x9]; Bits x239; char p23a[0xe]; Character *x248; char p24c[0xc54]; };
-struct Pool { char p0[0x8]; Character *x8; char pc[0x498]; s16 x4a4; u16 x4a6; char p4a8[0x6]; u16 x4ae; char p4b0[0x18]; Character **x4c8; };
+struct Character { char p0[0xc8]; int spawner; char pcc[0x160]; f32 corpse_time; char p230[0x9]; Bits flags239; char p23a[0xe]; Character *next_corpse; char p24c[0xc54]; };
+struct Pool { char p0[0x8]; Character *x8; char pc[0x498]; s16 corpse_count; u16 reserved; char p4a8[0x6]; u16 active; char p4b0[0x18]; Character **corpse_link; };
 extern "C" void fn_80043f54(Character *);
 extern "C" void fn_8005cf30(Pool *);
 extern "C" void fn_8005c25c(Pool *o, Character *c) {
     fn_8005cf30(o);
-    if (o->x4a6 < 1) o->x4a6 = 1;
-    if ((u32)(c - o->x8) >= o->x4a6 && !c->x239.b5) {
-        o->x4a4++;
-        o->x4ae--;
-        c->x239.b5 = 1;
-        c->xc8 = 0;
+    if (o->reserved < 1) o->reserved = 1;
+    if ((u32)(c - o->x8) >= o->reserved && !c->flags239.b5) {
+        o->corpse_count++;
+        o->active--;
+        c->flags239.b5 = 1;
+        c->spawner = 0;
         fn_80043f54(c);
-        *o->x4c8 = c;
-        o->x4c8 = &c->x248;
-        c->x248 = 0;
-        c->x22c = 0.0f;
+        *o->corpse_link = c;
+        o->corpse_link = &c->next_corpse;
+        c->next_corpse = 0;
+        c->corpse_time = 0.0f;
     }
     fn_8005cf30(o);
 }

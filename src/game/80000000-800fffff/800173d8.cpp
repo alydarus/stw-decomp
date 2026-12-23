@@ -1,4 +1,5 @@
 /* 800173d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: yaw (character_generated.h); steer_turn, steer_yaw (800436a0: heading to steer and the wrapped turn). */
 //CPP
 #include "match/ctx.h"
 
@@ -32,15 +33,15 @@ void A::f() {
         float dd[4]; V4 &d = *(V4 *)dd;
         float ang = 0.0f;
         if (x1c) {
-            ang = wrap(x10 - owner->x50, 6.2831855f);
+            ang = wrap(x10 - owner->yaw, 6.2831855f);
         } else {
             o = owner;
             t.z = o->v2e4.z - o->v.z;
     t.y = o->v2e4.y - o->v.y;
     t.x = o->v2e4.x - o->v.x;
             d = t;
-            o->x2fc = (float)fn_802d1ea0(d.x, d.z);
-            ang = o->x300 = wrap(o->x2fc - o->x50, 6.2831855f);
+            o->steer_yaw = (float)fn_802d1ea0(d.x, d.z);
+            ang = o->steer_turn = wrap(o->steer_yaw - o->yaw, 6.2831855f);
         }
         if (fdt(&ang) < 0.08726646f) {
             bf().b2 = 1;

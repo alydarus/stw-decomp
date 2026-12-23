@@ -1,4 +1,5 @@
 /* 8004e974 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004e974 */
+/* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc). */
 //CPP
 #include "match/ctx.h"
 
@@ -107,14 +108,14 @@ struct Character {
     char pc8[0x1ac - 0xc8];
     int motion;
     char p1b0[0x233 - 0x1b0];
-    Bits x233;
-    Bits x234;
+    Bits flags233;
+    Bits flags234;
     char p235[0x23a - 0x235];
-    Bits x23a;
+    Bits flags23a;
     char p23b[0x24c - 0x23b];
     Activity activity;
     char p24e[0x254 - 0x24e];
-    int x254;
+    int activity_id;
     char p258[0x310 - 0x258];
     Stats *stats;
     char p314[0x31a - 0x314];
@@ -124,7 +125,7 @@ struct Character {
     char p350[0x53c - 0x350];
     Body *body;
     char p540[0x5d0 - 0x540];
-    Bits x5d0;
+    Bits flags5d0;
     char p5d1[0x5e4 - 0x5d1];
     Character *lastAttacker;
     int lastAttackerId;
@@ -140,7 +141,7 @@ extern "C" {
 void fn_8004adf0(Character *, int, Character *);
 void fn_80204340(void *, int, Character *);
 void fn_8015e46c(Character *, int, int);
-void fn(Character *);
+void fn_801cee08(Character *);
 void fn_801cef68(Character *);
 void fn_801cf01c(Character *);
 int fn_800468e0(Character *, int, Character *, int);
@@ -155,7 +156,7 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
 static inline int TypeOf(const Character *c) { return c->type; }
 static inline u8 CannotExplode(Character *c) {
     u8 is = 0;
-    if (c->x5d0.b3 || c->mode == 2 || c->mode == 3) is = 1;
+    if (c->flags5d0.b3 || c->mode == 2 || c->mode == 3) is = 1;
     return is;
 }
 static inline u8 IsDown(Character *c) {
@@ -170,13 +171,13 @@ static inline u8 CannotBePushed(Character *c) {
 }
 static inline u8 CannotReact(Character *c) {
     u8 is = 0;
-    if (c->x5d0.b3 || c->mode == 2 || c->mode == 4 || c->x233.b0) is = 1;
+    if (c->flags5d0.b3 || c->mode == 2 || c->mode == 4 || c->flags233.b0) is = 1;
     return is;
 }
 /* the mark on the screen */
 static inline void ShowHit(Character *c, Character *by) {
     if (by) {
-        if (by == sda_m7708) fn(c);
+        if (by == sda_m7708) fn_801cee08(c);
         else fn_801cef68(by);
     }
 }
@@ -204,11 +205,11 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
         if (c->type == 0) hurt = sda_m7704 * (full * D_803c2e54.damageToPlayer);
         else hurt = full;
     }
-    if (c->x23a.b6) {
+    if (c->flags23a.b6) {
         fn_8004adf0(c, (u32)hurt, by);
         return;
     }
-    if (c->x254 == 0x3f) return;
+    if (c->activity_id == 0x3f) return;
     if (TypeOf(c) == 0x39 || TypeOf(c) == 0x4c) return;
     if (c->type == 0x35) {
         fn_80204340(D_803af484, 0x8f, c);
@@ -216,7 +217,7 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
         hurt = blastDamage;
     }
     if (c->type == 0x3f || c->type == 0x48) {
-        if (!c->x23a.b6) {
+        if (!c->flags23a.b6) {
             fn_8015e46c(c, 0xf, -1);
             ShowHit(c, by);
         }
@@ -226,13 +227,13 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
     killed = fn_800468e0(c, (int)hurt, by, 1) <= 0;
     if ((killed || nearness > 0.5f) && c->stats->explodes) {
         if (!CannotExplode(c)) {
-            if (!c->x234.b0) Explode(c, by, 0);
+            if (!c->flags234.b0) Explode(c, by, 0);
             fn_801bda40(10.0f, D_803c8678, c, 0, by);
             killed = 1;
             hurt = c->health;
         }
     }
-    if (!c->x23a.b6) {
+    if (!c->flags23a.b6) {
         if (!killed) {
             fn_8015e46c(c, 0xf, -1);
             ShowHit(c, by);
@@ -250,7 +251,7 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
     if (IsDown(c)) return;
     push.Set(0.0f, 0.0f, 0.0f);
     impact = 9;
-    if (c->x234.b0) {
+    if (c->flags234.b0) {
         push.Set(0.0f, 8.0f, 10.0f);
         impact = 0x14;
     } else if (killed || !CannotReact(c)) {
@@ -280,7 +281,7 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
     if (c->stats->explodes) {
         if (!CannotExplode(c) && impact != 7) {
             u8 airborne = 0;
-            if (c->x234.b1 || c->x234.b0) airborne = 1;
+            if (c->flags234.b1 || c->flags234.b0) airborne = 1;
             Explode(c, 0, airborne);
             return;
         }

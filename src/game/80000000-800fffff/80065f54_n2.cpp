@@ -1,20 +1,22 @@
 /* n2 @ 80065f54 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
+/* Field names: active (8005bf10 / 8005c168); id, range_sq (80065bf4); cell_count, cells, priority, time_left
+   (80065f54: 80071c04 lists the cells in range). */
 //CPP
 struct V4 { float a, b, c, d; };
-struct S21 { V4 v; float x10; char p[0x24 - 0x14]; unsigned char x24; char q[3]; int x28; float x2c; char r[0x50 - 0x30]; int x50; float x54; unsigned char x58; };
+struct S21 { V4 v; float range_sq; char p[0x24 - 0x14]; unsigned char active; char q[3]; int id; float cells; char r[0x50 - 0x30]; int cell_count; float time_left; unsigned char priority; };
 extern "C" void *sda13_m7538;
 extern "C" void fn_80071c04(void *, float, const V4 *, float *, int, int *);
 extern "C" void fn_8020bc78(int, const V4 *);
 extern "C" void fn_8020c104(int, int, float);
 extern "C" void fn_80065f54(S21 *s, float f, const V4 &v, int a, unsigned char c, float g) {
-    if (s->x24 == 0 || c > s->x58) {
-        s->x58 = c;
-        s->x54 = g;
-        fn_80071c04(sda13_m7538, f, &v, &s->x2c, 9, &s->x50);
+    if (s->active == 0 || c > s->priority) {
+        s->priority = c;
+        s->time_left = g;
+        fn_80071c04(sda13_m7538, f, &v, &s->cells, 9, &s->cell_count);
         s->v = v;
-        s->x10 = f * f;
-        fn_8020bc78(s->x28, &v);
-        fn_8020c104(s->x28, a, s->x10);
-        s->x24 = 1;
+        s->range_sq = f * f;
+        fn_8020bc78(s->id, &v);
+        fn_8020c104(s->id, a, s->range_sq);
+        s->active = 1;
     }
 }

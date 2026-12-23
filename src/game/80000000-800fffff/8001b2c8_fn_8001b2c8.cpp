@@ -10,6 +10,8 @@
  * pointer (the catalogue says int r3; r3 is the object at all three calls, issue #14). fn_8001b9c8 gets a float before the integer arguments
  * (GC 8001b440 loads 0.0 into f1; Xbox 0x7ee18..0x7ee20 pushes 1, new state, old state, then 0). Slot 36 (+0x98) returns the
  * vector, cast from the VO char* slot. */
+/* Field names: anim_id, stats (character_generated.h); steer_x, steer_y, steer_z (800436a0: heading to steer and the
+   wrapped turn). */
 /* Review (GPT-6.2 Astra): 8001b9f8 reads Character+0x310. On the GC the caller sets f1, and the callee does not use its incoming value; Xbox 0x7e3d5 returns over four stack arguments. */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
@@ -21,13 +23,13 @@ struct V3 {
 
 struct Ent {
     char p0[0x1ac];
-    int x1ac;
+    int anim_id;
     char p1b0[0x2e4 - 0x1b0];
-    f32 x2e4;
-    f32 x2e8;
-    f32 x2ec;
+    f32 steer_x;
+    f32 steer_y;
+    f32 steer_z;
     char p2f0[0x310 - 0x2f0];
-    void *x310;
+    void *stats;
 };
 
 struct O {
@@ -69,7 +71,7 @@ extern "C" int fn_8001b2c8(O *o, u8 f) {
         if (!f) {
             Ent *e = o->x4;
             V3 *p = (V3 *)o->x20->s36();
-            o->x3c = wrap(atan2f(p->x - e->x2e4, p->z - e->x2ec) - o->x2c, 6.2831855f);
+            o->x3c = wrap(atan2f(p->x - e->steer_x, p->z - e->steer_z) - o->x2c, 6.2831855f);
         }
         if (o->x3c < 0.1f)
             anim = 0x1e;
@@ -78,8 +80,8 @@ extern "C" int fn_8001b2c8(O *o, u8 f) {
         else
             return FUN_8001bbc0(o);
     }
-    if (anim != o->x4->x1ac) {
-        fn_8001b9c8(o, 0.0f, o->x4->x1ac, anim, 1);
+    if (anim != o->x4->anim_id) {
+        fn_8001b9c8(o, 0.0f, o->x4->anim_id, anim, 1);
         return 1;
     }
     return 0;

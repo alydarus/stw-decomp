@@ -1,4 +1,5 @@
 /* 8002c2b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002c2b0 */
+/* Field names: power_armed (8002d300: a power attack is ready). */
 //CPP
 #include "match/ctx.h"
 
@@ -52,7 +53,7 @@ struct PlayerInput {
     int state;
     Pad **pad;
     char p5c[0x77 - 0x5c];
-    u8 x77;
+    u8 power_armed;
 };
 extern "C" {
 u8 fn_80040be4(Character *);
@@ -62,7 +63,7 @@ u8 fn_801ede04(void *);
 }
 enum { STATE_READY = 0, STATE_NO_PAD = 4 };
 extern "C" void fn_8002c2b0(PlayerInput *in) {
-    if (!fn_8007964c(*(*in->pad)->map) && !fn_80040be4(in->owner) && !in->x77) {
+    if (!fn_8007964c(*(*in->pad)->map) && !fn_80040be4(in->owner) && !in->power_armed) {
         Character *c = in->owner;
         if (c->activity.id == 32) {
             if (PressedB0(in->pad)) in->state = STATE_READY;

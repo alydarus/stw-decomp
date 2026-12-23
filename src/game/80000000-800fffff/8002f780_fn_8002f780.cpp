@@ -9,6 +9,7 @@
  * the current order (+0x53c) and 0x40 stayed clear.
  * The DOL reads the activity byte again for the second 0x20 test (0x8002f7f0): the guard reads it through a->owner
  * and the owner local is taken inside the guard (a local taken first gives one more mr and keeps the byte). */
+/* Field names: flags23a, pos_w (character_generated.h); order_default (80044474). */
 #include "match/ctx.h"
 struct Bits_8002f780 {
     u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
@@ -33,14 +34,14 @@ struct CurActivity_8002f780 {
 struct Character_8002f780 {
     u8 pad0[0x14];
     V3_8002f780 pos;
-    u8 pad20[0x239 - 0x20];
+    u8 pos_w[0x239 - 0x20];
     Bits_8002f780 flags239;
-    u8 pad23a[0x24c - 0x23a];
+    u8 flags23a[0x24c - 0x23a];
     CurActivity_8002f780 activity;
     u8 pad258[0x53c - 0x258];
     void *order_cur;
     u8 pad540[0x554 - 0x540];
-    void *x554;
+    void *order_default;
 };
 struct Act_8002f780;
 extern "C" void fn_80021730(CurActivity_8002f780 *a, void *p, s32 k);
@@ -65,7 +66,7 @@ struct Act_8002f780 {
             c->flags239.b10 = 1;
         fn_800666ac(this);
         if (!flags.b40 && c->order_cur == this)
-            fn_800440ec(c, c->x554, 1);
+            fn_800440ec(c, c->order_default, 1);
     }
 };
 

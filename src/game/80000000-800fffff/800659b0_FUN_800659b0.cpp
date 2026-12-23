@@ -3,13 +3,14 @@
  * GC 80065d34..70 fills 256 colours at +0x1c, stride 16. The light record has stride 0x2c; 80065a24..40 copies position.xyzw and 80065a48..64 copies colour.xyzw to record+0x14.
  * GC 80065a6c..7c preserves and returns the pre-call index. The radius in f1 reaches 80071c04 through 80065ba8, together with the position supplied in r5 at 80065a18.
  */
+/* Field names: active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 
 struct V4 {
     f32 x, y, z, w;
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
-struct Light { V4 pos; f32 range_sq; V4 colour; u8 x24; char p25[0x2c - 0x25]; };
+struct Light { V4 pos; f32 range_sq; V4 colour; u8 active; char p25[0x2c - 0x25]; };
 struct Lights {
     Light *lights;
     char p4[0x10 - 4];
@@ -39,7 +40,7 @@ extern "C" u16 FUN_800659b0(Lights *l, const V4 *pos, f32 r)
     e->pos = *pos;
     e->range_sq = r * r;
     e->colour = *colour;
-    e->x24 = 0;
+    e->active = 0;
     n = l->count;
     fn_80065b7c(l, n, pos, r);
     l->count++;

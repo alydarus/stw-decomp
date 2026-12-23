@@ -13,6 +13,7 @@
      fn_80020ed4 (80020ed4) reads +0x80 from its first argument, i.e. that owner word.
    - Callee shapes (#14): 80020ed4 receives two addresses (&v, b) where the catalogue lists ints; 80029318 matches. 
    Review evidence: ORIGINAL READS UNSET VALUE: 80029120 stores incoming f31 as v.w (sp+0x30); 80029238 passes &v to 80020ed4. The published caller 80027898 uses fn_80028d90. */
+/* Field names: activity, activity_owner, health_mode (character_generated.h). */
 #include "match/CH/sdk/tpshim/global.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 typedef float f32;
@@ -37,10 +38,10 @@ struct P {
     char p24[0x5c - 0x24];
     f32 x5c;
     char p60[0x24c - 0x60];
-    Activity x24c;
-    P *x2cc;
+    Activity activity;
+    P *activity_owner;
     char p2d0[0x34c - 0x2d0];
-    int x34c;
+    int health_mode;
 };
 #include "include/entity_iface_803145bc.h"
 struct A {
@@ -66,13 +67,13 @@ static inline u8 valid(A *a) {
 }
 extern "C" void fn_80028d90(A *a, B *b) {
     if (!valid(a)) return;
-    a->p->x34c = a->x5c;
-    if (a->p->x24c.x8 != 0xb8) return;
+    a->p->health_mode = a->x5c;
+    if (a->p->activity.x8 != 0xb8) return;
     {
         P *q = a->p;
-        q->x24c.f0.b6 = 1;
-        q->x24c.f0.b3 = 1;
-        q->x24c.f1.b4 = 1;
+        q->activity.f0.b6 = 1;
+        q->activity.f0.b3 = 1;
+        q->activity.f1.b4 = 1;
     }
     V4 v(a->x50, a->p->x5c, a->x54);
     if (a->obj != 0 && a->obj->vf0dc()) {
@@ -95,5 +96,5 @@ extern "C" void fn_80028d90(A *a, B *b) {
             if (k < 0.75f * b->x8) b->x4 = k;
         }
     }
-    fn_80020ed4(&a->p->x24c, &v, b, 0);
+    fn_80020ed4(&a->p->activity, &v, b, 0);
 }

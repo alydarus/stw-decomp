@@ -11,7 +11,7 @@ struct EntityManager;
 /* vtable 80313df4 */
 struct Order_80313df4 {
     char p0[0x54];
-    u8 x54;
+    u8 jumped;
     int entityId;
     Actor *entity;
 };
@@ -19,5 +19,5 @@ extern EntityManager D_8035b330;
 extern "C" Actor *fn_8006a218(EntityManager *, int);     /* finds an entity by its number */
 extern "C" void fn_8002f9c4(Order_80313df4 *o) {
     o->entity = fn_8006a218(&D_8035b330, o->entityId);
-    o->x54 = 0;
+    o->jumped = 0;
 }

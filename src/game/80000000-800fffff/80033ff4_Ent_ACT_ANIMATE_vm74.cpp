@@ -1,4 +1,5 @@
 /* Ent_ACT_ANIMATE_vm74 @ 80033ff4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags234 (character_generated.h). */
 /* Class: the loader switch of 80067ad0 sends entity type 12 to 80269c4c, which builds this class (vtable
    80313248); the Xbox build names type 12 ET_ACT_ANIMATE. vm74: slot +0x128 of that vtable. */
 //CPP
@@ -21,7 +22,7 @@ struct Activity {
 };
 struct Character {
     char p0[0x234 - 0x0];
-    Bits x234;
+    Bits flags234;
     char p235[0x24c - 0x235];
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
@@ -31,13 +32,13 @@ struct Ent_ACT_ANIMATE {
     char p0[0x20 - 0x0];
     Character *owner;
     char p24[0x62 - 0x24];
-    u8 x62;
+    u8 stop_on_leave;
 };
 extern "C" void fn_8001e79c(Activity *, int);
 extern "C" void Ent_ACT_ANIMATE_vm74(Ent_ACT_ANIMATE *o) {
-    if (o->x62) {
+    if (o->stop_on_leave) {
         Character *c = o->owner;
-        if (!c->x234.b7 && !c->x234.b6) {
+        if (!c->flags234.b7 && !c->flags234.b6) {
             c->activity.Restart();
             fn_8001e79c(&o->owner->activity, 0);
         }

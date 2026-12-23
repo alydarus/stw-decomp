@@ -13,19 +13,19 @@ struct Order_80312d18 {
     int x68;
     int x6c;
     int x70;
-    f32 x74;
+    f32 path_goal_x;
     char p78[0x84 - 0x78];
     f32 x84;
     char p88[0x94 - 0x88];
-    u8 x94;
+    u8 pursuing;
     u8 x95;
 };
 extern "C" void fn_80034f04(Order_80312d18 *o) {
-    o->x74 = 4000.0f;
+    o->path_goal_x = 4000.0f;
     o->x84 = 4000.0f;
     o->x68 = 0;
     o->x6c = 0;
     o->x70 = -2;
-    o->x94 = 0;
+    o->pursuing = 0;
     o->x95 = 0;
 }

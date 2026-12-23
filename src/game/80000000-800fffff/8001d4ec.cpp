@@ -1,4 +1,6 @@
 /* 8001d4ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001d4ec */
+/* Field names: target_angular_velocity (battlestats_generated.h); character_generated.h; frames_to_impact
+   (AnimMeta_parse 8003def8). */
 //CPP
 #include "match/ctx.h"
 
@@ -14,29 +16,29 @@ struct V3 {
 };
 struct V4 : V3 { f32 w; };
 inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
-struct C { char p[0x31]; u8 x31; };
+struct C { char p[0x31]; u8 frames_to_impact; };
 struct Tb { char p[0xc]; C *arr[0x100]; };
-struct S310 { char p[0x10]; f32 x10; };
+struct S310 { char p[0x10]; f32 target_angular_velocity; };
 struct K { char p[4]; f32 x4; char p8[8]; };
 struct A {
     char p0[0x14];
-    V3 x14;
+    V3 pos;
     char p20[0x50 - 0x20];
-    f32 x50;
+    f32 yaw;
     char p54[0xc4 - 0x54];
-    int xc4;
+    int char_type;
     char pc8[0x188 - 0xc8];
-    Tb *x188;
+    Tb *skeleton;
     char p18c[0x198 - 0x18c];
-    f32 x198;
+    f32 anim_time;
     char p19c[0x1ac - 0x19c];
-    int x1ac;
+    int anim_id;
     char p1b0[0x1c4 - 0x1b0];
-    u8 x1c4;
+    u8 yawChanged;
     char p1c5[0x23a - 0x1c5];
     F8 f23a;
     char p23b[0x310 - 0x23b];
-    S310 *x310;
+    S310 *stats;
     void setAngle(f32 v);
 };
 struct S {
@@ -96,21 +98,21 @@ static inline void normalize(V3 *v) { f32 l = v->z * v->z + (v->x * v->x + v->y 
 static inline f32 lenXZ(const V3 *v) { return v->x * v->x + v->z * v->z; }
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
-inline void A::setAngle(f32 v) { v = wrap(v); if (x50 != v) x1c4 = 1; x50 = v; }
+inline void A::setAngle(f32 v) { v = wrap(v); if (yaw != v) yawChanged = 1; yaw = v; }
 /* whole turns in an angle, rounded */
 static inline int turns(f32 a) { return rnd(a / 6.2831855f); }
 extern "C" void fn_8001d4ec(O *o)
 {
     if (o->f0.a2) return;
     A *a = o->x4;
-    f32 lim = 0.05f * (f32)a->x188->arr[a->x1ac]->x31;
+    f32 lim = 0.05f * (f32)a->skeleton->arr[a->anim_id]->frames_to_impact;
     if (!o->f40.a1) {
-        V3 d(o->x24.x - a->x14.x, o->x24.y - a->x14.y, o->x24.z - a->x14.z);
+        V3 d(o->x24.x - a->pos.x, o->x24.y - a->pos.y, o->x24.z - a->pos.z);
         if (lenXZ(&d) > 0.1f * 0.1f) {
             normalize(&d);
             V4 p;
             mul(&d, sda_m7fbc);
-            (V3 &)p = o->x4->x14 + d;
+            (V3 &)p = o->x4->pos + d;
             fn_8001e704(o, &p);
         } else {
             o->f40.a1 = 1;
@@ -118,20 +120,20 @@ extern "C" void fn_8001d4ec(O *o)
     }
     if (!o->f40.a2) {
         f32 to = o->x34;
-        f32 from = o->x4->x50;
+        f32 from = o->x4->yaw;
         int n = turns(to - from);
         f32 d = to - from - 6.2831855f * n;
-        f32 m = o->x4->x310->x10 * D_80360434.x4;
+        f32 m = o->x4->stats->target_angular_velocity * D_80360434.x4;
         f32 c = d;
         if (d < -m) c = -m;
         else if (d > m) c = m;
         else o->f40.a2 = 1;
-        o->x4->setAngle(c + o->x4->x50);
+        o->x4->setAngle(c + o->x4->yaw);
     }
-    if (!o->f40.a0 && o->x4->x198 > lim) {
+    if (!o->f40.a0 && o->x4->anim_time > lim) {
         o->x3c->s0();
         o->f40.a0 = 1;
         o->x4->f23a.a5 = 1;
-        if (o->x4->xc4 == 0) fn_800404ac();
+        if (o->x4->char_type == 0) fn_800404ac();
     }
 }

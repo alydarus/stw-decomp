@@ -9,11 +9,11 @@ struct Order_80030d44 {
     char p0[0x94 - 0x0];
     f32 x94;
     char p98[0xb4 - 0x98];
-    int xb4;
+    int state;
 };
 extern int sda13_m6630;       /* state of the random numbers */
 extern "C" int fn_80206120(int *state, int maximum);
 extern "C" void fn_80030d44(Order_80030d44 *o) {
-    o->xb4 = 1;
+    o->state = 1;
     o->x94 = fn_80206120(&sda13_m6630, 20) + 20;
 }

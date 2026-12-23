@@ -1,4 +1,5 @@
 /* 8006a9e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a9e4 */
+/* Field names: pickup_health, pickup_manager (8006aeb4). */
 //CPP
 #include "match/ctx.h"
 
@@ -82,7 +83,7 @@ static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y 
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 struct Ev { int type; V4 pos; V4 dir; int x34; u8 x38; int x3c; int x40; u8 x44; u8 x45; };
 struct Ob { char p0[0x14]; V4 pos; };
-struct Mgr { char p0[0x3ee4]; void *x3ee4; u16 x3ee8; };
+struct Mgr { char p0[0x3ee4]; void *pickup_manager; u16 pickup_health; };
 extern "C" {
 extern V4 D_8035b314;
 extern u8 D_803c2e54[];
@@ -104,7 +105,7 @@ static inline V4 rot(const V4 &d, f32 s, f32 c) { return V4(d.x * c + d.z * s, d
 static inline V4 rotY(const V4 &d, f32 an) { return rot(d, sin(an), cos(an)); }
 extern "C" int fn_8006a9e4(Mgr *m, int a, const V4 *p, int type, int x34, u8 x44, u8 x45) {
     Ev ev;
-    if (m->x3ee4 == 0) return 0;
+    if (m->pickup_manager == 0) return 0;
     ev.pos = *p + D_8035b314;
     ev.type = type;
     ev.x34 = x34;
@@ -128,7 +129,7 @@ extern "C" int fn_8006a9e4(Mgr *m, int a, const V4 *p, int type, int x34, u8 x44
         d.y *= inv;
         d.z *= inv;
         ev.dir = rotY(d, -(0.1f * fn_80206100(&sda_m6630) + 0.02f));
-        m->x3ee8 += D_803c2e54[type + 0x2cdc];
+        m->pickup_health += D_803c2e54[type + 0x2cdc];
     } else if (type >= 7 && type <= 9) {
         V4 d(ev.pos.x - sda_m7708->pos.x, 0.0f, ev.pos.z - sda_m7708->pos.z);
         norm(d);
@@ -138,5 +139,5 @@ extern "C" int fn_8006a9e4(Mgr *m, int a, const V4 *p, int type, int x34, u8 x44
         ev.dir.y = 0.75f;
         ev.dir.z = 0.0f;
     }
-    return fn_8017a888(m->x3ee4, &ev);
+    return fn_8017a888(m->pickup_manager, &ev);
 }

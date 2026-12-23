@@ -1,4 +1,5 @@
 /* 8003c168 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003c168 */
+/* Field names: frame, speed (anim_player.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -15,21 +16,21 @@ struct Reader {
     char pa4[0xa8 - 0xa4];
     AnimationSet *set;
     char pac[0xb4 - 0xac];
-    int xb4;
-    f32 xb8;
-    f32 xbc;
+    int frame;
+    f32 time;
+    f32 speed;
     char pc0[0xcc - 0xc0];
     int current;
-    Bits xd0;
+    Bits flags;
 };
 extern "C" void FUN_800abb38(Reader *, Reader *);
 extern "C" void fn_8003c168(Reader *r) {
     r->current = 0;
-    r->xb8 = 0.0f;
-    r->xbc = 1.0f;
-    r->xb4 = 0;
-    r->xd0.b7 = 0;
+    r->time = 0.0f;
+    r->speed = 1.0f;
+    r->frame = 0;
+    r->flags.b7 = 0;
     r->xa0 = r->set->list[r->current]->track->x4;
-    r->xd0.b5 = 1;
+    r->flags.b5 = 1;
     FUN_800abb38(r, r);
 }

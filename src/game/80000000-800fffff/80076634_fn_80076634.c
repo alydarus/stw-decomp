@@ -8,6 +8,7 @@
    (0x800a93c0), as a function of its own. Written
    as an inline here, its counter starts from a copy (li 0 then mr), as in the DOL; in the body of the outer loop the
    start is a plain li. The helper takes its name from its type and the member it walks (no symbol is known). */
+/* Field names: pages (80076bf0). */
 #include "match/ctx.h"
 
 typedef struct E_80076634 {
@@ -18,7 +19,7 @@ typedef struct E_80076634 {
 
 typedef struct P_80076634 {
     char p0[0x7620];
-    E_80076634 *x7620;
+    E_80076634 *pages;
 } P_80076634;
 
 typedef struct O_80076634 {
@@ -43,7 +44,7 @@ static inline void P_80076634_x7620(P_80076634 *p) {
     u32 j;
 
     for (j = 0; j < 0x39; j++) {
-        FUN_800a94a8(&D_8038b774, &p->x7620[j]);
+        FUN_800a94a8(&D_8038b774, &p->pages[j]);
     }
 }
 

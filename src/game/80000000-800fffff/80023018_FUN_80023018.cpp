@@ -1,4 +1,6 @@
 /* 80023018 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311bc0Fv */
+/* Field names: anim_flags, flags235, flags236 (character_generated.h); attack_target (80022df4 sets it when an attack
+   starts). */
 //CPP
 #include "match/ctx.h"
 
@@ -11,14 +13,14 @@ struct Character {
     char pc0[0xc4 - 0xc0];
     int character;
     char pc8[0x1b0 - 0xc8];
-    Bits x1b0;
+    Bits anim_flags;
     char p1b1[0x235 - 0x1b1];
-    Bits x235;
-    Bits x236;
+    Bits flags235;
+    Bits flags236;
     char p237[0x5b4 - 0x237];
-    int x5b4;
+    int attack_target;
     char p5b8[0x5d1 - 0x5b8];
-    Bits x5d1;
+    Bits flags5d1;
 };
 struct Activity {
     int x0;
@@ -38,19 +40,19 @@ struct Activity_80311bc0 : Activity {
 };
 Activity_80311bc0::~Activity_80311bc0() {
     Character *c = owner;
-    c->x5d1.b6 = 0;
-    if (c->x5d1.b7) {
+    c->flags5d1.b6 = 0;
+    if (c->flags5d1.b7) {
         if (c->character != 0) fn_8018a99c(D_803c6124, c);
         else fn_8018a870(D_803c6124, c);
     }
-    owner->x5b4 = 0;
-    owner->x235.b3 = 0;
-    owner->x1b0.b6 = 0;
+    owner->attack_target = 0;
+    owner->flags235.b3 = 0;
+    owner->anim_flags.b6 = 0;
     if (owner->character == 0) {
-        owner->x236.b5 = 1;
+        owner->flags236.b5 = 1;
         owner->flags->b3 = 0;
         owner->flags->b1 = 0;
     } else {
-        owner->x236.b2 = 0;
+        owner->flags236.b2 = 0;
     }
 }

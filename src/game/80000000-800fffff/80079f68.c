@@ -35,7 +35,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 typedef signed char s8;
 typedef struct P { int x0; int x4; } P;
-typedef struct O { P *x0; f32 x4, x8, xc, x10, x14, x18; } O;
+typedef struct O { P *x0; f32 x4, x8, xc, main_x, x14, x18; } O;
 extern struct { s8 x0, x1, x2, x3, x4, x5; char p6[6]; } D_80385970;
 static inline f32 dz(f32 len) {
     f32 s;
@@ -57,7 +57,7 @@ void fn_80079f68(O *o) {
     o->x8 = 0.022727273f * (f32)D_80385970.x4;
     o->x4 = 0.022727273f * (f32)D_80385970.x5;
     o->xc = 0.017857144f * (f32)D_80385970.x3;
-    o->x10 = 0.017857144f * (f32)D_80385970.x2;
+    o->main_x = 0.017857144f * (f32)D_80385970.x2;
     {
         f32 a = o->x8, b = o->x4;
         k = dz(My_sqrtf(b * b + a * a));
@@ -65,9 +65,9 @@ void fn_80079f68(O *o) {
     o->x4 *= k;
     o->x8 *= k;
     {
-        f32 a = o->x10, b = o->xc;
+        f32 a = o->main_x, b = o->xc;
         k = dz(My_sqrtf(b * b + a * a));
     }
     o->xc *= k;
-    o->x10 *= k;
+    o->main_x *= k;
 }

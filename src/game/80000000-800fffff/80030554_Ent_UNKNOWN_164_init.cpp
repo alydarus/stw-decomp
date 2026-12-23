@@ -1,4 +1,6 @@
 /* 80030554 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80030554 */
+/* Field names: end_activity (80048e18 takes it as the activity to start at the end); chat_manager_id, panic_order_id,
+   waypoint_id (8006a218 finds the entity by this number); move_style (800ed910). */
 //CPP
 #include "match/ctx.h"
 
@@ -7,23 +9,23 @@
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 struct Order {
     char p0[0x60];
-    int x60;
+    int waypoint_id;
     char p64[0x6c - 0x64];
-    int x6c;
-    int x70;
-    bool x74;
+    int move_style;
+    int end_activity;
+    bool fight_while_moving;
     bool x75;
     char p76[0x90 - 0x76];
-    int x90;
+    int panic_order_id;
     char p94[0xb8 - 0x94];
-    int xb8;
+    int chat_manager_id;
 };
 extern "C" void fn_80030554(Order *o, int a, int b, int c) {
-    o->x6c = 0;
-    o->x70 = 0;
-    o->x60 = a;
-    o->x74 = false;
+    o->move_style = 0;
+    o->end_activity = 0;
+    o->waypoint_id = a;
+    o->fight_while_moving = false;
     o->x75 = true;
-    o->x90 = c;
-    o->xb8 = b;
+    o->panic_order_id = c;
+    o->chat_manager_id = b;
 }

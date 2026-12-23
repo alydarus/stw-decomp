@@ -1,4 +1,6 @@
 /* 8007fc88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007fc88 */
+/* Field names: alpha_comp0, alpha_comp1, alpha_op, alpha_ref0, alpha_ref1, logic_op, z_before_tex, z_offset, z_test,
+   z_write (GX calls in 8007fc88). */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -7,7 +9,7 @@ typedef unsigned short u16;
 typedef struct { u32 v; } Col;
 typedef struct { float m[16]; } M44;
 typedef struct { float m[12]; } M34;
-typedef struct { int x0; int x4; int x8; int xc; int x10; int x14; int x18; int x1c; u8 x20, x21, x22, x23, x24; char p25[3]; float x28; } St;
+typedef struct { int x0; int x4; int x8; int xc; int logic_op; int alpha_comp0; int alpha_op; int alpha_comp1; u8 alpha_ref0, alpha_ref1, z_before_tex, z_test, z_write; char p25[3]; float z_offset; } St;
 typedef struct { St *x0; void *x4; char p8[0xc]; } Lay;
 typedef struct { Col c; u8 x4; char p5[3]; M44 m; } Obj;
 typedef struct { int x0; int x4; } Pr;
@@ -143,11 +145,11 @@ void fn_8007fc88(void) {
         if (st->x4 == 1) continue;
         if (sda_m7458 != st) {
             GXSetCullMode(st->x0);
-            GXSetBlendMode(st->x4, st->x8, st->xc, st->x10);
-            GXSetAlphaCompare(st->x14, st->x20, st->x18, st->x1c, st->x21);
-            GXSetZCompLoc(st->x22);
-            GXSetZMode(st->x23, 3, st->x24);
-            GXSetZScaleOffset(1.0f, st->x28);
+            GXSetBlendMode(st->x4, st->x8, st->xc, st->logic_op);
+            GXSetAlphaCompare(st->alpha_comp0, st->alpha_ref0, st->alpha_op, st->alpha_comp1, st->alpha_ref1);
+            GXSetZCompLoc(st->z_before_tex);
+            GXSetZMode(st->z_test, 3, st->z_write);
+            GXSetZScaleOffset(1.0f, st->z_offset);
             sda_m7458 = st;
         }
         if (*pv) GXLoadTexObj(*pv, 4);

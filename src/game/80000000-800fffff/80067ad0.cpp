@@ -1,4 +1,6 @@
 /* 80067ad0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80067ad0 */
+/* Field names: ladder_handles, pf_linkers, scripted_masters (80067ad0 (texts "ladder handles", "pf linkers",
+   "scripted masters", "masters")); pickup_manager (8006aeb4). */
 //CPP
 #include "match/ctx.h"
 
@@ -48,7 +50,7 @@ Ent *fn_80269904(O *, Ctx *);
 Ent *fn_80269a2c(O *, Ctx *);
 Ent *fn_80269acc(O *, Ctx *);
 Ent *fn_80269b8c(O *, Ctx *);
-Ent *fn(O *, Ctx *);
+Ent *fn_80269c4c(O *, Ctx *);
 Ent *fn_80269db4(O *, Ctx *);
 Ent *fn_80269e90(O *, Ctx *);
 Ent *fn_80269f30(O *, Ctx *);
@@ -174,7 +176,7 @@ Ent *fn_8026fea0(O *, Ctx *);
 Ent *fn_8026ff48(O *, Ctx *);
 Ent *fn_8026ffe8(O *, Ctx *);
 Ent *fn_8027007c(O *, Ctx *);
-Ent *fn(O *, Ctx *);
+Ent *fn_802701b8(O *, Ctx *);
 Ent *fn_80270280(O *, Ctx *);
 Ent *fn_80270310(O *, Ctx *);
 Ent *fn_8027039c(O *, Ctx *);
@@ -253,9 +255,9 @@ struct Cell { char p[0x110]; };
 extern Cell (*sda13_m7538)[40];
 struct BF { u8 a : 1, b : 1, c : 6; };
 struct Ent { char p0[4]; u16 x4; u16 x6; char p8[4]; u32 xc; u16 x10; BF f12; };
-struct Hdr { char p[0x14]; u32 n; char p18[4]; int x1c; };
+struct Hdr { char p[0x14]; u32 n; char p18[4]; int reserved_count; };
 struct Src { int *data; Hdr *hdr; };
-struct O { char p0[8]; u8 x8; char p9[3]; Ent **xc; char p10[8]; int *x18; char p1c[4]; char x20[8]; char x28[8]; char p30[0x3ee4 - 0x30]; int x3ee4; char p3ee8[0x3f3c - 0x3ee8]; char x3f3c[8]; char x3f44[8]; };
+struct O { char p0[8]; u8 x8; char p9[3]; Ent **xc; char p10[8]; int *types; char p1c[4]; char ladder_handles[8]; char pf_linkers[8]; char p30[0x3ee4 - 0x30]; int pickup_manager; char p3ee8[0x3f3c - 0x3ee8]; char scripted_masters[8]; char masters[8]; };
 struct Vec {
     int *data; u32 n;
     Vec() : data(0), n(0) {}
@@ -296,7 +298,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     ctx.m1 = -1;
     ctx.ladders = 0; ctx.linkers = 0; ctx.x250 = 0; ctx.checkpoints = 0; ctx.x258 = 0;
     ctx.squads = 0; ctx.smasters = 0; ctx.masters = 0; ctx.x268 = 0; ctx.x26c = 0;
-    ctx.x2a8 = s->hdr->x1c;
+    ctx.x2a8 = s->hdr->reserved_count;
     ctx.box.init(w);
     ctx.c[0] = 0xff; ctx.c[1] = 0; ctx.c[2] = 0xff; ctx.c[3] = 0xff; ctx.c[4] = 0;
     ctx.c[5] = 0xff; ctx.c[6] = 0; ctx.c[7] = 0; ctx.c[8] = 0; ctx.c[9] = 0;
@@ -305,7 +307,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     ctx.d[4] = 0xc0; ctx.d[5] = 0xc0; ctx.d[6] = 0xc0; ctx.d[7] = 0x80;
     for (u32 i = 0; i < s->hdr->n; i++) {
         int *e = ctx.cur;
-        p->x18[i] = e[1];
+        p->types[i] = e[1];
         ctx.idx = i;
         ctx.ent = e;
         switch (e[1]) {
@@ -319,7 +321,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         case 8: o = fn_80269a2c(p, &ctx); break;
         case 9: o = fn_80269acc(p, &ctx); break;
         case 10: o = fn_80269b8c(p, &ctx); break;
-        case 12: o = fn(p, &ctx); break;
+        case 12: o = fn_80269c4c(p, &ctx); break;
         case 13: o = fn_80269db4(p, &ctx); break;
         case 14: o = fn_80269e90(p, &ctx); break;
         case 15: o = fn_80269f30(p, &ctx); break;
@@ -445,7 +447,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         case 165: o = fn_8026ff48(p, &ctx); break;
         case 166: o = fn_8026ffe8(p, &ctx); break;
         case 167: o = fn_8027007c(p, &ctx); break;
-        case 168: o = fn(p, &ctx); break;
+        case 168: o = fn_802701b8(p, &ctx); break;
         case 170: o = fn_80270280(p, &ctx); break;
         case 171: o = fn_80270310(p, &ctx); break;
         case 172: o = fn_8027039c(p, &ctx); break;
@@ -515,8 +517,8 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     fn_80268d78(s->data);
     Checkpoints_alloc(p, ctx.checkpoints, "checkpoints");
     if (ctx.x258) fn_8018f250(&sda13_m6ac8, ctx.x258);
-    fn_80063d8c(p->x3f3c, ctx.smasters, "scripted masters");
-    fn_80063d8c(p->x3f44, ctx.masters, "masters");
+    fn_80063d8c(p->scripted_masters, ctx.smasters, "scripted masters");
+    fn_80063d8c(p->masters, ctx.masters, "masters");
     fn_802050f0(D_803d837c, &ctx.box.b0x);
     PointLights_alloc(D_8035a138 + 0x4c, ctx.x268, ctx.x26c);
     for (u32 i = 0; i < s->hdr->n; i++) {
@@ -532,7 +534,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
             if (d0[i] + d1[i] != 0) cnt++;
         }
         k = 0;
-        x = s->hdr->x1c;
+        x = s->hdr->reserved_count;
         for (u32 i = 0; i < 0x55; i++) {
             int n = ctx.v0.data[i] + ctx.v1.data[i];
             if (n != 0) {
@@ -548,7 +550,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         fn_8005af3c(D_80358f58, total, x);
     }
     fn_80205df0(D_803d843c, "after initialising ACTIVE_CHARACTERS");
-    fn_8017a848(p->x3ee4, ctx.x250);
+    fn_8017a848(p->pickup_manager, ctx.x250);
     fn_800ab43c(D_8038ca98);
     fn_800ab460(D_8038ca98);
     SquadList_alloc(D_803a8674, ctx.squads, "squad list");
@@ -563,8 +565,8 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     fn_80205df0(D_803d843c, "before initialising particle manager");
     fn_80066cd0(p);
     fn_80205df0(D_803d843c, "after initialising particle manager");
-    if (ctx.ladders) fn_8006b7dc(p->x20, ctx.ladders, "ladder handles");
-    if (ctx.linkers) PfLinkers_alloc(p->x28, ctx.linkers, "pf linkers");
+    if (ctx.ladders) fn_8006b7dc(p->ladder_handles, ctx.ladders, "ladder handles");
+    if (ctx.linkers) PfLinkers_alloc(p->pf_linkers, ctx.linkers, "pf linkers");
     if (sda13_m6030) fn_8028ecd4();
     else fn_8028ece4();
 }

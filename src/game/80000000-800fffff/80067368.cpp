@@ -1,4 +1,6 @@
 /* 80067368 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80067368 */
+/* Field names: deferring, in_tick, trigger_head, trigger_tail (80066f40 / 80066ff4: ring of waiting triggers);
+   first_free, loaded_count, type_count (80067368 (texts "entities", "entity types")); globals_name (8006af5c). */
 //CPP
 #include "match/ctx.h"
 
@@ -29,8 +31,8 @@ struct F {
 struct Str { Str(char *); ~Str(); char *c_str(); char *p; };
 struct H { int x0; int x4; int x8; int xc; int x10; int x14; };
 struct L { void *a; H *h; };
-struct O { char p0[8]; u8 x8; u8 x9; char pa[2]; int *xc; u32 x10; char p14[4]; int *x18; u32 x1c; char p20[0x30 - 0x20]; int x30; int x34; u32 *x38; void *x3c;
-    char p40[0x3ec8 - 0x40]; int x3ec8; int x3ecc; u8 x3ed0; u8 x3ed1; char p3ed2[0x3eec - 0x3ed2]; int x3eec; char p3ef0[0x3f38 - 0x3ef0]; void *x3f38; char p3f3c[0x3f4c - 0x3f3c]; int x3f4c; };
+struct O { char p0[8]; u8 x8; u8 x9; char pa[2]; int *xc; u32 count; char p14[4]; int *types; u32 type_count; char p20[0x30 - 0x20]; int loaded_count; int first_free; u32 *data; void *names;
+    char p40[0x3ec8 - 0x40]; int trigger_head; int trigger_tail; u8 deferring; u8 in_tick; char p3ed2[0x3eec - 0x3ed2]; int globals_name; char p3ef0[0x3f38 - 0x3ef0]; void *state; char p3f3c[0x3f4c - 0x3f3c]; int first_zone; };
 extern "C" {
 extern char D_802edc2c[];
 extern char D_80316e10[];
@@ -107,13 +109,13 @@ extern "C" void fn_80067368(O *o) {
     u8 *p1;
     u32 i;
     u32 *q;
-    o->x3ecc = 0;
-    o->x3ec8 = 0;
-    o->x3ed0 = 0;
-    o->x3ed1 = 0;
+    o->trigger_tail = 0;
+    o->trigger_head = 0;
+    o->deferring = 0;
+    o->in_tick = 0;
     o->x8 = 0;
-    o->x3f4c = 0;
-    o->x3eec = 0;
+    o->first_zone = 0;
+    o->globals_name = 0;
     fn_8006b3d8();
     F f;
     if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
@@ -138,23 +140,23 @@ extern "C" void fn_80067368(O *o) {
     seek(&f, h->x8);
     f.read(p1, n1);
     swap(p1, n1);
-    o->x38 = (u32 *)fn_80268b30(n2, D_80316e10, "entity_manager.cpp", 0xce7, 0x40);
+    o->data = (u32 *)fn_80268b30(n2, D_80316e10, "entity_manager.cpp", 0xce7, 0x40);
     seek(&f, h->xc);
-    f.read(o->x38, n2);
-    for (q = o->x38; q < (u32 *)((char *)o->x38 + n2); q++) *q = (*q >> 24) | ((*q >> 8) & 0xff00) | ((*q << 8) & 0xff0000) | (*q << 24);
-    o->x3c = fn_80268b30(n3, D_80316e10, "entity_manager.cpp", 0xcef, 0x40);
+    f.read(o->data, n2);
+    for (q = o->data; q < (u32 *)((char *)o->data + n2); q++) *q = (*q >> 24) | ((*q >> 8) & 0xff00) | ((*q << 8) & 0xff0000) | (*q << 24);
+    o->names = fn_80268b30(n3, D_80316e10, "entity_manager.cpp", 0xcef, 0x40);
     seek(&f, h->x10 + 4);
     n4 = n3 - 4;
-    f.read(o->x3c, n4);
+    f.read(o->names, n4);
     f.close();
     EntityArray_alloc(&o->xc, h->x14 + 200, "entities");
-    for (i = 0; i < o->x10; i++) o->xc[i] = 0;
-    o->x30 = o->x34 = h->x14;
+    for (i = 0; i < o->count; i++) o->xc[i] = 0;
+    o->loaded_count = o->first_free = h->x14;
     sda_m602c = 0;
     sda_m6030 = 0;
     sda_m6ffc = 0;
-    EntityTypes_alloc(&o->x18, h->x14, "entity types");
-    for (i = 0; i < o->x1c; i++) o->x18[i] = sda_m7f1c;
+    EntityTypes_alloc(&o->types, h->x14, "entity types");
+    for (i = 0; i < o->type_count; i++) o->types[i] = sda_m7f1c;
     l.a = p1;
     l.h = h;
     fn_80067ad0(o, &l);
@@ -167,5 +169,5 @@ extern "C" void fn_80067368(O *o) {
     o->x9 = 1;
     fn_800dae90(D_8038d3c8);
     fn_800daf24(D_8038d3c8);
-    o->x3f38 = fn_80268b30(0x640, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    o->state = fn_80268b30(0x640, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

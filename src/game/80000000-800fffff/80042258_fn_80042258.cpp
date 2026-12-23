@@ -9,6 +9,9 @@
    to 0.8f and not read here; it is written as a plain local static (TECHNIQUES CL24b) and named after its address.
    fn_80049390 reads 16 bytes of e+0x610 and fn_80089a94 reads up to +0x77 of e+0x450. pos (+0x14) as in include/include;
    other names are offsets. D_80478748 = r13 - 0x7538 (40 by 40 grid of 0x110-byte cells; fn_80071b28 in the merged sources), sda_m7708 = r13 - 0x7708. */
+/* Field names: activity_id (8003fa74 +0x24c..0x2cc); ceiling_y, ground_y, surface_type (80042258: ground under the
+   feet, its normal and surface, roof above); cell_link (80044474, 80049390: cell of the 40 x 40 grid); prev_pos
+   (80045e44 keeps the place before the move); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 
 struct F8_80042258 {
@@ -47,24 +50,24 @@ struct E_80042258 {
     char p0[0x14];
     V4_80042258 pos;
     char p24[0x58 - 0x24];
-    V4_80042258 x58;
+    V4_80042258 prev_pos;
     char p68[0x1c8 - 0x68];
     V4_80042258 v1c8;
     char p1d8[0x220 - 0x1d8];
     s16 x220;
     s16 x222;
-    f32 x224;
-    f32 x228;
+    f32 ground_y;
+    f32 ceiling_y;
     char p22c[0x234 - 0x22c];
     F8_80042258 f234;
     F8_80042258 f235;
     char p236[0x244 - 0x236];
-    int x244;
+    int surface_type;
     char p248[0x254 - 0x248];
-    int x254;
+    int activity_id;
     char p258[0x450 - 0x258];
-    char x450[0x610 - 0x450];
-    char x610[0x10];
+    char path[0x610 - 0x450];
+    char cell_link[0x10];
 };
 
 extern "C" {
@@ -105,11 +108,11 @@ extern "C" u8 fn_80042258(E_80042258 *e) {
     a.y += 0.5f;
     V4_80042258 d(0.0f, y - a.y, 0.0f);
     t = 6;
-    e->x228 = 3.4028235e38f;
-    if (e == sda_m7708 && e->f234.a0 && e->x254 == 0x24) {
+    e->ceiling_y = 3.4028235e38f;
+    if (e == sda_m7708 && e->f234.a0 && e->activity_id == 0x24) {
         V4_80042258 d2(0.0f, 1.0f, 0.0f);
         if (fn_80086d28(g, &a, &d2, &hit, 2, 0.0f)) {
-            e->x228 = hit.x0.y;
+            e->ceiling_y = hit.x0.y;
         }
     }
     r = fn_80086d28(g, &a, &d, &hit, 3, 0.0f);
@@ -120,8 +123,8 @@ extern "C" u8 fn_80042258(E_80042258 *e) {
     }
     if (fn_80042570(e, n, &t, y)) {
         e->f235.a3 = 1;
-        fn_80089a94(e->x450);
-        V4_80042258 q = e->x58;
+        fn_80089a94(e->path);
+        V4_80042258 q = e->prev_pos;
         q.y = e->pos.y;
         e->pos = q;
         return 1;
@@ -136,20 +139,20 @@ extern "C" u8 fn_80042258(E_80042258 *e) {
         e->pos = p;
     }
     if (r) {
-        e->x224 = y;
+        e->ground_y = y;
         e->v1c8 = *n;
         e->x220 = hit.x18;
         e->x222 = hit.x1a;
         e->f234.a2 = 0;
-        e->x244 = hit.x1c;
+        e->surface_type = hit.x1c;
     } else {
-        e->x224 = y;
+        e->ground_y = y;
         e->v1c8 = *n;
         e->x220 = -1;
         e->x222 = -1;
         e->f234.a2 = 1;
-        e->x244 = 3;
+        e->surface_type = 3;
     }
-    fn_80049390(e->x610, static_cast<char *>(g));
+    fn_80049390(e->cell_link, static_cast<char *>(g));
     return 0;
 }

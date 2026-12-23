@@ -1,4 +1,5 @@
 /* 8001c0b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__2MvFP3OwniRC2V4P3Objf */
+/* Field names: character_generated.h; impact_time, offset_z (AnimMeta_parse 8003def8). */
 //CPP
 #include "match/ctx.h"
 
@@ -19,7 +20,7 @@ struct V4 {
     void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
     void scale(f32 s) { x *= s; y *= s; z *= s; }
 };
-struct P { char p[0x28]; f32 x28; char p2c[0x38 - 0x2c]; f32 x38; };
+struct P { char p[0x28]; f32 offset_z; char p2c[0x38 - 0x2c]; f32 impact_time; };
 struct PT { char p[0xc]; P *xc[3]; void *x18; void *x1c; };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
@@ -75,44 +76,44 @@ struct Own {
     virtual void s43();
     virtual u8 vb8();
     char p4[0x50 - 4];
-    f32 x50;
+    f32 yaw;
     char p54[0xc4 - 0x54];
-    int xc4;
+    int char_type;
     char pc8[0xe0 - 0xc8];
-    char xe0[0x184 - 0xe0];
+    char anim[0x184 - 0xe0];
     f32 x184;
-    PT *x188;
+    PT *skeleton;
     char p18c[0x194 - 0x18c];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
     u8 k0 : 1, k1 : 1, k2 : 1, k3 : 1, k4 : 1, k5 : 1, k6 : 1, k7 : 1;
     char p1b1[0x1c4 - 0x1b1];
-    u8 x1c4;
+    u8 yawChanged;
     char p1c5[0x236 - 0x1c5];
     u8 n0 : 1, n1 : 1, n2 : 1, n3 : 1, n4 : 1, n5 : 1, n6 : 1, n7 : 1;
     char p237[3];
     u8 m0 : 1, m1 : 1, m2 : 1, m3 : 1, m4 : 1, m5 : 1, m6 : 1, m7 : 1;
     char p23b[0x2e4 - 0x23b];
-    V4 x2e4;
+    V4 steer;
     char p2f4[0x308 - 0x2f4];
     u8 r0 : 1, r1 : 1, r2 : 1, r3 : 1, r4 : 1, r5 : 1, r6 : 1, r7 : 1;
     char p309[3];
     u8 q0 : 1, q1 : 1, q2 : 1, q3 : 1, q4 : 1, q5 : 1, q6 : 1, q7 : 1;
     char p30d[0x34c - 0x30d];
-    int x34c;
+    int health_mode;
     void start(int id, f32 d) {
-        if (k0) fn_8007b3ec(xe0);
-        x1ac = id;
-        x198 = d;
-        x19c = 1.0f;
-        x194 = (int)(x198 / 0.05f);
+        if (k0) fn_8007b3ec(anim);
+        anim_id = id;
+        anim_time = d;
+        anim_rate = 1.0f;
+        anim_frame = (int)(anim_time / 0.05f);
         k0 = 1;
-        x1a0 = x198;
-        x1a8 = x194 + 2;
-        f32 tt = 0.05f * (f32)x1a8;
-        x1a4 = tt - x1a0;
-        FUN_800abb38(xe0, xe0);
+        anim_time_prev = anim_time;
+        anim_frame_end = anim_frame + 2;
+        f32 tt = 0.05f * (f32)anim_frame_end;
+        anim_frame_err = tt - anim_time_prev;
+        FUN_800abb38(anim, anim);
     }
 };
 struct Obj {
@@ -161,9 +162,9 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
     o->m5 = 0;
     {
         V4 t;
-        P *p = o->x188->xc[st];
-        fn_8003d900(p, &t, 0, (int)(p->x38 / 0.05f));
-        x24.set(0.0f, 0.0f, -(t.z + p->x28), w);
+        P *p = o->skeleton->xc[st];
+        fn_8003d900(p, &t, 0, (int)(p->impact_time / 0.05f));
+        x24.set(0.0f, 0.0f, -(t.z + p->offset_z), w);
     }
     x24.scale(o->x184);
     if (st == 0x145) x24.sub(0.0f, 0.0f, 0.5f);
@@ -177,11 +178,11 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
     x24.add(x14);
     x24.add(0.0f, 0.5f, 0.0f);
     fn_8005fe0c(sda_m7538, &x24);
-    o->x2e4 = x24;
+    o->steer = x24;
     o->r2 = 1;
     if (o->vb8()) {
-        if (o->x50 != ang) o->x1c4 = 1;
-        o->x50 = ang;
+        if (o->yaw != ang) o->yawChanged = 1;
+        o->yaw = ang;
         fn_8001e704(this, &x24);
         x40 = 1;
         x41 = 1;
@@ -189,12 +190,12 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
         o->start(st, 0.0f);
         x3c->kick();
     } else {
-        f32 d = wrap(x34 - o->x50, 6.2831855f);
+        f32 d = wrap(x34 - o->yaw, 6.2831855f);
         if (d < -0.7853982f) {
-            if (o->x188->x18 != 0) o->start(3, 0.0f);
+            if (o->skeleton->x18 != 0) o->start(3, 0.0f);
             else o->start(0, 0.0f);
         } else if (d > 0.7853982f) {
-            if (o->x188->x1c != 0) o->start(4, 0.0f);
+            if (o->skeleton->x1c != 0) o->start(4, 0.0f);
             else o->start(0, 0.0f);
         } else {
             o->start(0, 0.0f);
@@ -203,7 +204,7 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
         x43 = 0;
         x41 = 0;
     }
-    x38 = o->x34c;
-    if (x38 == 0) o->x34c = 4;
-    if (x38 == 3) o->x34c = 2;
+    x38 = o->health_mode;
+    if (x38 == 0) o->health_mode = 4;
+    if (x38 == 3) o->health_mode = 2;
 }

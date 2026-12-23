@@ -1,17 +1,19 @@
 /* 8005b090 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005b090 */
+/* Field names: kind_count, kinds, per_kind (8005b5ac); corpse_link, first_corpse, free_count, last_free, per_type
+   (8005bf10 / 8005c168); first_free (80067368 (texts "entities", "entity types")). */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8; typedef unsigned int u32;
 struct W { char p[0x50]; virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual ~W(); };
 struct G { int x0; u8 b4; };
-struct O { char p[8]; char x8[4]; u32 xc; int x10; char x14[0x24 - 0x14]; W *x24[0x20]; u32 xa4; int xa8[0x55]; int x1fc[0x55]; int x350[0x55];
-    short h4a4, h4a6, h4a8, h4aa, h4ac, h4ae; char p4b0[8]; int x4b8, x4bc, x4c0, x4c4; int *x4c8;
+struct O { char p[8]; char x8[4]; u32 xc; int x10; char order[0x24 - 0x14]; W *x24[0x20]; u32 kind_count; int kinds[0x55]; int per_kind[0x55]; int per_type[0x55];
+    short h4a4, h4a6, h4a8, h4aa, h4ac, h4ae; char p4b0[8]; int first_free, last_free, free_count, first_corpse; int *corpse_link;
     void clear() {
-        for (u32 i = 0; i < xa4; i++) {
+        for (u32 i = 0; i < kind_count; i++) {
             if (x24[i]) { delete x24[i]; x24[i] = 0; }
         }
-        xa4 = 0;
+        kind_count = 0;
         x10 = 0;
     }
 };
@@ -35,25 +37,25 @@ void fn_8005b090(O *o) {
     fn_80069f20(D_8035b330);
     if (o->xc != 0) {
         fn_8005de24(o->x8);
-        fn_8005dd68(o->x14);
+        fn_8005dd68(o->order);
     }
     o->clear();
     for (int k = 0; k < 0x55; k++) {
-        o->xa8[k] = 0;
-        o->x1fc[k] = 0;
-        o->x350[k] = 0;
+        o->kinds[k] = 0;
+        o->per_kind[k] = 0;
+        o->per_type[k] = 0;
     }
     fn_80049c74(o);
     fn_8005dccc(&sda_m6f78);
     fn_8003c5c4(D_8034df78);
     sda_m6c50.b4 = 1;
     sda_m6c50.x0 = 0;
-    o->x4c4 = 0;
-    o->x4c8 = &o->x4c4;
+    o->first_corpse = 0;
+    o->corpse_link = &o->first_corpse;
     o->h4a4 = 0;
-    o->x4bc = 0;
-    o->x4b8 = 0;
-    o->x4c0 = 0;
+    o->last_free = 0;
+    o->first_free = 0;
+    o->free_count = 0;
     sda_m7708 = 0;
     o->h4a6 = 0;
     o->h4a8 = 0;

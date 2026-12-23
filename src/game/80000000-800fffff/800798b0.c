@@ -1,4 +1,5 @@
 /* 800798b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800798b0 */
+/* Field names: heading (8002add4); magnitude (800798b0). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
@@ -7,7 +8,7 @@ typedef struct V3 { f32 x, y, z; } V3;
 typedef struct PadE { s8 b0, b1, x, y; char p4[8]; } PadE;
 typedef struct Pad { int *id; int st; } Pad;
 typedef struct Stk {
-    Pad *pad; u8 x4; u8 x5; char p6[2]; V3 dir; char p14[4]; V3 v; char p24[4]; f32 x28; f32 x2c; f32 x30;
+    Pad *pad; u8 x4; u8 x5; char p6[2]; V3 dir; char p14[4]; V3 v; char p24[4]; f32 magnitude; f32 heading; f32 x30;
     f32 x34; f32 x38; f32 x3c; int x40; int x44;
 } Stk;
 extern double __frsqrte(double);
@@ -88,7 +89,7 @@ void fn_800798b0(Stk *o)
     f32 x, y, m;
     if (p->st < 0) {
         o->x4 = 0;
-        o->x28 = 0.0f;
+        o->magnitude = 0.0f;
         return;
     }
     x = StickX(p);
@@ -96,40 +97,40 @@ void fn_800798b0(Stk *o)
     m = My_sqrtf(x * x + y * y);
     if (m > 1.0f) m = 1.0f;
     if (m > 0.35f) {
-        if (!o->x5) o->x2c = D_803849c8[0];
+        if (!o->x5) o->heading = D_803849c8[0];
         o->v.x = x;
         o->v.y = 0.0f;
         o->v.z = y;
-        RotY1(&o->v, &o->x2c);
+        RotY1(&o->v, &o->heading);
         Norm(&o->v);
         if (o->x5 && o->v.x * o->dir.x + o->v.y * o->dir.y + o->v.z * o->dir.z < o->x30) {
             o->x5 = 0;
-            o->x2c = D_803849c8[0];
+            o->heading = D_803849c8[0];
             o->v.x = x;
             o->v.y = 0.0f;
             o->v.z = y;
-            RotY(&o->v, o->x2c);
+            RotY(&o->v, o->heading);
             Norm(&o->v);
         }
         m -= 0.35f;
         m *= 1.53846157f;
     }
     if (sda13_m7ee8) {
-        if (m > o->x28) {
-            o->x28 = m;
-        } else if (m <= o->x28 - 0.08f) {
-            o->x28 = m;
+        if (m > o->magnitude) {
+            o->magnitude = m;
+        } else if (m <= o->magnitude - 0.08f) {
+            o->magnitude = m;
             sda13_m7ee8 = 0;
         }
     } else {
-        if (m < o->x28) {
-            o->x28 = m;
-        } else if (m >= 0.08f + o->x28) {
-            o->x28 = m;
+        if (m < o->magnitude) {
+            o->magnitude = m;
+        } else if (m >= 0.08f + o->magnitude) {
+            o->magnitude = m;
             sda13_m7ee8 = 1;
         }
     }
-    o->x4 = o->x28 >= 0.35f;
+    o->x4 = o->magnitude >= 0.35f;
     o->x5 = o->x4;
     if (!(o->x34 < 0.001f)) {
         if (o->x44 < 0) {

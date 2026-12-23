@@ -1,4 +1,7 @@
 /* 80042f34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80042f34 */
+/* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc); radius (80041ecc: twice this is kept from
+   the map edge; 80041c88 adds two of them); wall_time (80042f34 gets the normal of the wall that was hit); cell
+   (80044474, 80049390: cell of the 40 x 40 grid); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
@@ -6,10 +9,10 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { char p[0x14]; float x14, x18, x1c; float x24_[1]; } X;
 typedef struct {
-    char p[0x14]; float x14, x18, x1c; char p20[4]; float x24, x28, x2c; char p30[0xa8 - 0x30]; float xa8;
-    char pac[0xc4 - 0xac]; int xc4; char pc8[0x1e8 - 0xc8]; V4 v1e8; char p1f8[0x218 - 0x1f8]; float x218;
+    char p[0x14]; float pos_x, pos_y, pos_z; char p20[4]; float vel_x, vel_y, vel_z; char p30[0xa8 - 0x30]; float radius;
+    char pac[0xc4 - 0xac]; int char_type; char pc8[0x1e8 - 0xc8]; V4 v1e8; char p1f8[0x218 - 0x1f8]; float wall_time;
     char p21c[0x233 - 0x21c]; struct F8 f233; struct F8 f234; struct F8 f235; char p236[0x24c - 0x236]; struct F8 f24c; struct F8 f24d;
-    char p24e[0x254 - 0x24e]; int x254; char p258[0x30c - 0x258]; struct F8 f30c; char p30d[3]; char x310[0x450 - 0x310]; char x450[0x614 - 0x450]; void *x614;
+    char p24e[0x254 - 0x24e]; int activity_id; char p258[0x30c - 0x258]; struct F8 f30c; char p30d[3]; char health[0x450 - 0x310]; char path[0x614 - 0x450]; void *cell;
 } A;
 extern float D_80360434[];
 extern u8 fn_800b71c4(void *, V3 *, int, float);
@@ -22,16 +25,16 @@ static inline void set3(V3 *v, float x, float y, float z) {
     v->z = z;
 }
 static inline void off3(V3 *v, A *o, float a, float b) {
-    set3(v, o->x14 + a, o->x18 + b, o->x1c + a);
+    set3(v, o->pos_x + a, o->pos_y + b, o->pos_z + a);
 }
 void fn_80042f34(A *o, V4 *p) {
-    if (o->xc4 != 0) o->x218 = o->x218 + D_80360434[1];
+    if (o->char_type != 0) o->wall_time = o->wall_time + D_80360434[1];
     if (!o->f235.a2) {
-        if (o->f30c.a0 && o->xc4 != 0 && o->xc4 != 0x39 && o->xc4 != 0x34 && !o->f234.a1 && o->f233.a7 && (o->f234.a0 || o->x254 != 0x3e)
-            && -o->x24 * p->x + -o->x28 * p->y + -o->x2c * p->z >= 6.0f) {
+        if (o->f30c.a0 && o->char_type != 0 && o->char_type != 0x39 && o->char_type != 0x34 && !o->f234.a1 && o->f233.a7 && (o->f234.a0 || o->activity_id != 0x3e)
+            && -o->vel_x * p->x + -o->vel_y * p->y + -o->vel_z * p->z >= 6.0f) {
             V3 v;
             off3(&v, o, 0.0f, 1.5f);
-            if (fn_800b71c4(o->x614, &v, 2, o->xa8)) {
+            if (fn_800b71c4(o->cell, &v, 2, o->radius)) {
                 struct F8 *f = &o->f24c;
                 f->a1 = 1;
                 f->a4 = 1;
@@ -41,10 +44,10 @@ void fn_80042f34(A *o, V4 *p) {
         }
         o->f235.a2 = 1;
     }
-    fn_800a1898(o->x310, p);
+    fn_800a1898(o->health, p);
     o->v1e8.x = p->x;
     o->v1e8.y = p->y;
     o->v1e8.z = p->z;
     o->v1e8.w = p->w;
-    fn_80089a44(o->x450, p);
+    fn_80089a44(o->path, p);
 }

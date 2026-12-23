@@ -12,6 +12,7 @@
    - fn_80206120 takes a seed pointer and a bound and returns an int. GC 80046b7c..88 passes both and compares
      r3. The wrapper at 80206120 calls 8007c1dc, which updates *r3 and uses r4 to scale the result.
    - Player, Tuning and EntityManager globals follow 80252910, 8004f044 and 802052c0 respectively. */
+/* Field names: pickup_health (8006aeb4). */
 #include "match/ctx.h"
 
 struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
@@ -46,7 +47,7 @@ struct Character {
 };
 
 struct Tuning { char pad0[0x2d1c]; u16 x2d1c; };
-struct EntityManager { char pad0[0x3ee8]; u16 x3ee8; };
+struct EntityManager { char pad0[0x3ee8]; u16 pickup_health; };
 struct Rng { u32 seed; };
 
 extern "C" {
@@ -83,7 +84,7 @@ void death_drop_pickups(Character *c)
                 }
             }
             if (ok) {
-                u16 have = sda_m7708->health.hp + D_8035b330.x3ee8;
+                u16 have = sda_m7708->health.hp + D_8035b330.pickup_health;
                 u16 limit = (f32)D_803c2e54.x2d1c;
                 if (have < limit && (u16)fn_80206120(&sda_m6630, limit * 3 >> 1) > have)
                     fn_80046d04(c, 1, sda_m7708->health.drop_count());

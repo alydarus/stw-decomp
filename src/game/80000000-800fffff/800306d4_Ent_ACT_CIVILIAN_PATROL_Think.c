@@ -1,4 +1,8 @@
 /* Ent_ACT_CIVILIAN_PATROL_Think @ 800306d4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: character_generated.h; neighbour_count, neighbours (8005d27c / 8005d87c: nearest first);
+   panic_order_id (8006a218 finds the entity by this number); walk (800ed910 / 800edea0: walk to a place, last
+   activity id and step); chat_heading, chat_manager, chat_pos, chatting (801d29f4 / 801d3184:
+   ET_GENERIC_CHAT_MANAGER). */
 /* Class: the loader switch of 80067ad0 sends entity type 164 to 8026fea0, which builds this class (vtable
    80313b5c); the Xbox build names type 164 ET_ACT_CIVILIAN_PATROL; its think tests the kind (+0x18) of its
    neighbours for the panic activity, 0x1e. Think: slot +0x120, the only activity call of 80043dc8, whose text is
@@ -40,40 +44,40 @@ typedef struct A
   char p0[0x14];
   V3 pos;
   char p20[0x234 - 0x20];
-  F8 x234;
+  F8 flags234;
   char p235;
-  F8 x236;
+  F8 flags236;
   char p237[0x24c - 0x237];
   S s;
   char p258[0x2d8 - 0x258];
-  char x2d8[0x30c - 0x2d8];
-  F8 x30c;
+  char walk[0x30c - 0x2d8];
+  F8 state30c;
   char p30d[0x53c - 0x30d];
-  struct T *x53c;
+  struct T *order_cur;
   char p540[0x570 - 0x540];
-  struct A **x570;
+  struct A **neighbours;
   char p574[0x580 - 0x574];
-  int x580;
+  int neighbour_count;
 } A;
 typedef struct T
 {
   char p0[0x18];
-  int x18;
+  int type;
   char p1c[4];
-  A *x20;
+  A *owner;
   char p24[0x90 - 0x24];
-  unsigned x90;
+  unsigned panic_order_id;
   f32 x94;
   f32 x98;
   u8 x9c;
   char p9d[3];
-  char xa0[0x10];
-  f32 xb0;
-  int xb4;
+  char chat_pos[0x10];
+  f32 chat_heading;
+  int state;
   char pb8[4];
-  u8 xbc;
+  u8 chatting;
   char pbd[3];
-  void *xc0;
+  void *chat_manager;
 } T;
 extern f32 D_80360434[];
 extern char D_8035b330[];
@@ -128,7 +132,7 @@ inline static u8 near(T *t)
 {
   V4 e;
   V4 d;
-  return mag2(copy4(&e, sub3(&d, t->x20, sda_m7708))) < 255.0f;
+  return mag2(copy4(&e, sub3(&d, t->owner, sda_m7708))) < 255.0f;
 }
 
 inline static u8 busy(A *a)
@@ -142,7 +146,7 @@ inline static u8 busy(A *a)
 inline static u8 gone(A *a)
 {
   u8 r = 0;
-  if (a->x30c.a1 || a->x30c.a0)
+  if (a->state30c.a1 || a->state30c.a0)
     r = 1;
   return r;
 }
@@ -150,7 +154,7 @@ inline static u8 gone(A *a)
 inline static u8 tryo(T *o, T *t, A *a)
 {
   u8 r;
-  if (((o->x98 != 0.0f) || (o->xb4 != 0)) || o->x20->x236.a3)
+  if (((o->x98 != 0.0f) || (o->state != 0)) || o->owner->flags236.a3)
   {
     r = 0;
   }
@@ -159,7 +163,7 @@ inline static u8 tryo(T *o, T *t, A *a)
     fn_80030da4(o, a);
     if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(o))
     {
-      t->xbc = (o->xbc = fn_801d2b98(o->xc0, o->x20, a));
+      t->chatting = (o->chatting = fn_801d2b98(o->chat_manager, o->owner, a));
     }
     r = 1;
   }
@@ -167,30 +171,30 @@ inline static u8 tryo(T *o, T *t, A *a)
 }
 
 
-static inline A *Member(A *a, int k) { return a->x570[k]; }
-static inline int count(A *a) { return a->x580; }
+static inline A *Member(A *a, int k) { return a->neighbours[k]; }
+static inline int count(A *a) { return a->neighbour_count; }
 static inline void say(T *t)
 {
         if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(t))
         {
-          t->xbc = fn_801d29f4(t->xc0, t->x20);
-          if (t->xbc)
+          t->chatting = fn_801d29f4(t->chat_manager, t->owner);
+          if (t->chatting)
             sda_m77c0 = D_80360434[0];
         }
 }
 static inline void check(T *t, A *b)
 {
-      if (b->x30c.a1 || b->x30c.a0)
+      if (b->state30c.a1 || b->state30c.a0)
       {
-        fn_80066f40(D_8035b330, t->x90, t->x20);
+        fn_80066f40(D_8035b330, t->panic_order_id, t->owner);
       }
       else
       {
-        T *c = b->x53c;
-        if ((c != 0) && (c->x18 == 0x1e))
+        T *c = b->order_cur;
+        if ((c != 0) && (c->type == 0x1e))
         {
           if (near(t))
-            fn_80066f40(D_8035b330, t->x90, t->x20);
+            fn_80066f40(D_8035b330, t->panic_order_id, t->owner);
           else
             fn_80030ecc(t, b);
         }
@@ -202,59 +206,59 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
   int k;
   A *a;
   S *s;
-  if (t->xbc)
+  if (t->chatting)
   {
-    t->xbc = fn_801d3184(t->xc0);
+    t->chatting = fn_801d3184(t->chat_manager);
   }
-  a = t->x20;
+  a = t->owner;
   if (!busy(a))
     return;
-  if (a->x234.a0)
+  if (a->flags234.a0)
     return;
-  if (t->x90 != 0)
+  if (t->panic_order_id != 0)
   {
-    for (i = 0; i < count(t->x20); i++)
+    for (i = 0; i < count(t->owner); i++)
     {
-      A *b = Member(t->x20, i);
+      A *b = Member(t->owner, i);
       check(t, b);
     }
   }
-  switch (t->xb4)
+  switch (t->state)
   {
     case 3:
-      if (fn_800edea0(t->x20->x2d8, t->xa0, 1.0f, 0xe))
+      if (fn_800edea0(t->owner->walk, t->chat_pos, 1.0f, 0xe))
         fn_80030f30(t);
       break;
     case 2:
-      s = &t->x20->s;
+      s = &t->owner->s;
       if (s->x8 != 5)
-        fn_8001fe58(s, t->xb0, 0);
+        fn_8001fe58(s, t->chat_heading, 0);
       else if (s->f0.a2)
         FUN_80030f3c(t);
       break;
     case 5:
-      s = &t->x20->s;
+      s = &t->owner->s;
       if (s->x8 != 5)
-        fn_8001fe58(s, t->xb0, 0);
+        fn_8001fe58(s, t->chat_heading, 0);
       else if (s->f0.a2)
         fn_80030f24(t);
       break;
     case 6:
-      a = t->x20;
+      a = t->owner;
       if (a->s.x8 != 0x6d)
-        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0x7a, 0x7b), 1);
+        fn_8001e9c0(&t->owner->s, fn_80206140(&sda_m6630, 0x7a, 0x7b), 1);
       else if (a->s.f0.a2)
         fn_80030d28(t);
       break;
     case 4:
-      a = t->x20;
+      a = t->owner;
       if (!a->s.f0.a2 && (a->s.x8 == 0x6d))
         break;
-      if (t->xbc || t->x9c)
+      if (t->chatting || t->x9c)
       {
         if (t->x9c)
           t->x9c--;
-        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0x106, 0x10b), 1);
+        fn_8001e9c0(&t->owner->s, fn_80206140(&sda_m6630, 0x106, 0x10b), 1);
       }
       else
       {
@@ -262,16 +266,16 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       }
       break;
     case 1:
-      a = t->x20;
+      a = t->owner;
       if (a->s.x8 != 0x6d)
       {
-        fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
+        fn_8001e9c0(&t->owner->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
         say(t);
       }
       else if (a->s.f0.a2)
       {
-        if (t->xbc)
-          fn_8001e9c0(&t->x20->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
+        if (t->chatting)
+          fn_8001e9c0(&t->owner->s, fn_80206140(&sda_m6630, 0xe6, 0xed), 1);
         else
           fn_80030d28(t);
       }
@@ -284,15 +288,15 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       else
       {
         t->x98 = 0.0f;
-        if (!t->x20->x236.a3)
+        if (!t->owner->flags236.a3)
         {
-          for (i = 0; i < count(t->x20); i++)
+          for (i = 0; i < count(t->owner); i++)
           {
-            A *b = Member(t->x20, i);
-            T *o = b->x53c;
-            if ((o != 0) && (o->x18 == 0x1d))
+            A *b = Member(t->owner, i);
+            T *o = b->order_cur;
+            if ((o != 0) && (o->type == 0x1d))
             {
-              if (tryo(o, t, t->x20))
+              if (tryo(o, t, t->owner))
               {
                 fn_80030da4(t, b);
                 return;
@@ -309,14 +313,14 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       else
       {
         t->x94 = 0.0f;
-        if (t->x20->x236.a3)
+        if (t->owner->flags236.a3)
           fn_8002ff3c(t);
         else
           fn_80030d44(t);
       }
       break;
     case 7:
-      a = t->x20;
+      a = t->owner;
       if (!a->s.f0.a2 && (a->s.x8 == 0xcc))
         break;
       t->x94 = 0.0f;

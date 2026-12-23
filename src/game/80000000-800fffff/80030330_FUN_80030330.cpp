@@ -1,4 +1,5 @@
 /* 80030330 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80030330 */
+/* Field names: wait_time, waited (800ed910). */
 //CPP
 #include "match/ctx.h"
 
@@ -12,12 +13,12 @@ struct Actor {
 /* class not known: no vtable holds this function, so it is named after it */
 struct Order_80030330 {
     char p0[0x54 - 0x0];
-    f32 x54;
-    f32 x58;
+    f32 wait_time;
+    f32 waited;
     char p5c[0x64 - 0x5c];
     Actor *entity;
 };
 extern "C" void fn_80030330(Order_80030330 *o) {
-    o->x54 = o->entity->v39();
-    o->x58 = 0.0f;
+    o->wait_time = o->entity->v39();
+    o->waited = 0.0f;
 }

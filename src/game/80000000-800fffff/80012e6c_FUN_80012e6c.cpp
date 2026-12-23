@@ -1,4 +1,5 @@
 /* 80012e6c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80012e6c */
+/* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -24,28 +25,28 @@ struct Actor {
     V4 pos;
     char p24[0xe0 - 0x24];
     char stream[0x194 - 0xe0];
-    int x194;
-    f32 x198;
-    f32 x19c;
-    f32 x1a0;
-    f32 x1a4;
-    int x1a8;
+    int anim_frame;
+    f32 anim_time;
+    f32 anim_rate;
+    f32 anim_time_prev;
+    f32 anim_frame_err;
+    int anim_frame_end;
     int anim;
-    Flags x1b0;
+    Flags anim_flags;
     char p1b1[0x30c - 0x1b1];
-    Flags x30c;
+    Flags state30c;
     void SetAnim(int id, f32 start, f32 speed, u8 loop)
     {
-        if (x1b0.b7) fn_8007b3ec(stream);
+        if (anim_flags.b7) fn_8007b3ec(stream);
         anim = id;
-        x198 = start;
-        x19c = speed;
-        x194 = (int)(x198 / 0.05f);
-        x1b0.b7 = loop;
+        anim_time = start;
+        anim_rate = speed;
+        anim_frame = (int)(anim_time / 0.05f);
+        anim_flags.b7 = loop;
         if (loop) {
-            x1a0 = x198;
-            x1a8 = x194 + 2;
-            x1a4 = FrameTime(x1a8) - x1a0;
+            anim_time_prev = anim_time;
+            anim_frame_end = anim_frame + 2;
+            anim_frame_err = FrameTime(anim_frame_end) - anim_time_prev;
         }
         FUN_800abb38(stream, stream);
     }
@@ -78,7 +79,7 @@ void fn_80012e6c(O *o, int a, int k, u8 f)
     int lo;
     int hi;
     u8 in;
-    o->actor->x30c.b2 = 1;
+    o->actor->state30c.b2 = 1;
     o->x0.b5 = 1;
     o->x0.b6 = 1;
     o->x24 = 0;

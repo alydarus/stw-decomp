@@ -1,4 +1,5 @@
 /* Open__10PackedFileFPCUs @ 8000b0e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000b0e8__1FFPCUs */
+/* Field names: buffer, buffer_size, buffered, open_files, pack, pack_end, pack_start, position (8000b0e8). */
 /* Name (gama20000, PR 197): the slot +0xc of the PackedFile table 803115f0, between 8000ba74 and 8000bbc8. */
 //CPP
 #include "match/ctx.h"
@@ -30,7 +31,7 @@ static const char *earlierText[3] = {
 
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
-struct FR { char p0[0x34]; u32 x34; char p38[4]; int x3c; char *x40; u32 x44; int x48; struct PK *x4c; int x50; int x54; };
+struct FR { char p0[0x34]; u32 length; char p38[4]; int position; char *buffer; u32 buffer_size; int buffered; struct PK *pack; int pack_start; int pack_end; };
 struct PackedFile {
     FR *x0; char *beg; char *end; char *base; char *fend; char *cur; char p18[4];
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
@@ -38,9 +39,9 @@ struct PackedFile {
     u8 Open(const u16 *name);
     inline void setpk(struct PK *pk, int off, int end);
 };
-struct PK : PackedFile { int x20; char tab[0x1c]; PK *next; };
+struct PK : PackedFile { int open_files; char tab[0x1c]; PK *next; };
 struct E { int off; int end; };
-inline void PackedFile::setpk(PK *pk, int off, int end) { FR *f = x0; f->x4c = pk; f->x50 = off; f->x54 = end; }
+inline void PackedFile::setpk(PK *pk, int off, int end) { FR *f = x0; f->pack = pk; f->pack_start = off; f->pack_end = end; }
 struct K { char *s; };
 struct PV { FR **data; u32 cap; u32 n; };
 extern "C" PV D_8034da9c;
@@ -181,17 +182,17 @@ u8 PackedFile::Open(const u16 *wname) {
         E *e = fn_8000d31c(it.at->tab, &k);
         if (e) {
             setpk(it.at, e->off, e->end);
-            x0->x34 = x0->x54 - x0->x50;
-            x0->x48 = 0;
-            if (x0->x40 == 0 || x0->x44 < 0x800) {
-                if (x0->x40) {
-                    fn_80268d78(x0->x40);
+            x0->length = x0->pack_end - x0->pack_start;
+            x0->buffered = 0;
+            if (x0->buffer == 0 || x0->buffer_size < 0x800) {
+                if (x0->buffer) {
+                    fn_80268d78(x0->buffer);
                 }
-                x0->x44 = 0x800;
-                x0->x40 = (char *)Alloc(x0->x44);
+                x0->buffer_size = 0x800;
+                x0->buffer = (char *)Alloc(x0->buffer_size);
             }
             {
-                char *b = x0->x40;
+                char *b = x0->buffer;
                 cur = b;
                 beg = b;
                 base = b;
@@ -199,13 +200,13 @@ u8 PackedFile::Open(const u16 *wname) {
             {
                 char *b;
                 char *a;
-                a = beg + x0->x34;
-                b = beg + x0->x44;
+                a = beg + x0->length;
+                b = beg + x0->buffer_size;
                 end = fn_8000e8bc(&b, &a);
             }
-            fend = base + x0->x34;
-            PK *s = x0->x4c;
-            s->cur = s->base + x0->x50;
+            fend = base + x0->length;
+            PK *s = x0->pack;
+            s->cur = s->base + x0->pack_start;
             u8 ok;
             if (s->cur < s->beg || s->end <= s->cur) {
                 ok = s->seek();
@@ -214,13 +215,13 @@ u8 PackedFile::Open(const u16 *wname) {
             }
             char *ne;
             if (ok) {
-                ne = beg + rdx(x0->x4c, beg, end - beg);
+                ne = beg + rdx(x0->pack, beg, end - beg);
             } else {
                 ne = beg;
             }
             end = ne;
-            x0->x48 += end - beg;
-            x0->x4c->x20++;
+            x0->buffered += end - beg;
+            x0->pack->open_files++;
             return 1;
         }
     }
@@ -235,26 +236,26 @@ u8 PackedFile::Open(const u16 *wname) {
         push(this);
         return 0;
     }
-    if (x0->x34 == 0) {
+    if (x0->length == 0) {
         DVDClose(x0);
-        x0->x34 = 0;
+        x0->length = 0;
         push(this);
         return 0;
     }
-    x0->x48 = 0;
-    if (x0->x40 == 0 || x0->x44 < 0x800) {
-        if (x0->x40) {
-            fn_80268d78(x0->x40);
+    x0->buffered = 0;
+    if (x0->buffer == 0 || x0->buffer_size < 0x800) {
+        if (x0->buffer) {
+            fn_80268d78(x0->buffer);
         }
-        x0->x44 = 0x800;
+        x0->buffer_size = 0x800;
         int sv = sda_m61a0;
         sda_m61a0 = 0x20;
-        x0->x40 = (char *)Alloc(x0->x44);
+        x0->buffer = (char *)Alloc(x0->buffer_size);
         sda_m61a0 = sv;
     }
-    x0->x3c = 0;
+    x0->position = 0;
     {
-        char *b = x0->x40;
+        char *b = x0->buffer;
         cur = b;
         beg = b;
         base = b;
@@ -262,17 +263,17 @@ u8 PackedFile::Open(const u16 *wname) {
     {
         char *b;
         char *a;
-        a = beg + x0->x34;
-        b = beg + x0->x44;
+        a = beg + x0->length;
+        b = beg + x0->buffer_size;
         end = fn_8000e8bc(&b, &a);
     }
-    fend = base + x0->x34;
+    fend = base + x0->length;
     if (fn_8000a61c(beg, end - beg, x0) != end - beg) {
         DVDClose(x0);
-        x0->x34 = 0;
+        x0->length = 0;
         push(this);
         return 0;
     }
-    x0->x48 += end - beg;
+    x0->buffered += end - beg;
     return 1;
 }

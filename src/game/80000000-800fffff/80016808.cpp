@@ -1,4 +1,5 @@
 /* __ct__1DFP5OwnerPC2V4 @ 80016808  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Field names: stats (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -36,7 +37,7 @@ D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
             a = fn_80206120(&sda_m6630, 1) + 0x14;
             if (!HASANIM(o, a)) a = 0x184;
         }
-        loop4(o, a, o->x310->speed);
+        loop4(o, a, o->stats->speed);
         x10 = 0;
         x11 = 0;
     }

@@ -1,4 +1,5 @@
 /* 80025674 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: attack_speed (battlestats_generated.h); phys_enabled, stats, yaw (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -19,6 +20,7 @@ static inline void playS(Owner *o, int st, float sp) {
     o->f1b0.b0 = 0;
     FUN_800abb38(&o->tm, &o->tm);
 }
+struct BattleStats { char p0[0x2c]; float attack_speed; };     /* battlestats_generated.h ATTACK_SPEED */
 struct A : Activity {
     char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; B8 x70; char p71[3]; int x74;
     int pick(int b);
@@ -31,7 +33,7 @@ struct A : Activity {
             q->f5d0.b7 = q->f5d0.b5 = q->f5d0.b6 = 0;
         }
         x74 = 0;
-        owner->x44 = 1;
+        owner->phys_enabled = 1;
     }
     void f();
 };
@@ -47,7 +49,7 @@ void A::f() {
         int st = pick(x70.b0);
         if (st != 0x184) {
             Owner *p = owner;
-            playS(p, st, *(float *)((char *)p->x310 + 0x2c));
+            playS(p, st, ((BattleStats *)p->stats)->attack_speed);
             ((H16 *)this)->h6 = 2;
             x70.b0 = 0;
             x34 = 0;
@@ -60,9 +62,9 @@ void A::f() {
     }
     case 0x49:
         if (XC4(o) != 0) {
-            float n = wrap(3.1415927f + o->x50, 6.2831855f);
-            if (o->x50 != n) o->x1c4 = 1;
-            o->x50 = n;
+            float n = wrap(3.1415927f + o->yaw, 6.2831855f);
+            if (o->yaw != n) o->yawChanged = 1;
+            o->yaw = n;
             play(owner, 0x1a);
         }
         quit();
@@ -75,7 +77,7 @@ void A::f() {
         bf().b2 = 1;
         bf().b1 = 1;
         ((H16 *)this)->h6 = 8;
-        owner->x44 = 1;
+        owner->phys_enabled = 1;
         rewind(owner);
         break;
     }

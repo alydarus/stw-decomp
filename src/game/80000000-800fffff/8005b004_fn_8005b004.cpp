@@ -14,6 +14,7 @@
  * GC 8005b04c calls fn_80067368 at 80067368.
  * GC 8005b064 calls fn_8005c61c at 8005c61c.
  */
+/* Field names: active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 #include "include/s_80358f58.h"
 
@@ -21,9 +22,9 @@ extern "C" {
 
 typedef struct {
     char p0[0x4ae];
-    s16 x4ae;
+    s16 active;
     f32 x4b0;
-    f32 x4b4;
+    f32 max_dist2;
 } O8005b004;
 
 typedef struct {
@@ -46,8 +47,8 @@ static inline f32 sq(f32 x) {
 
 void fn_8005b004(O8005b004 *o) {
     o->x4b0 = 0.6f;
-    o->x4b4 = sq(2.0f * (0.55f + D_8047a900));
-    o->x4ae = 0;
+    o->max_dist2 = sq(2.0f * (0.55f + D_8047a900));
+    o->active = 0;
     fn_80067368(D_8035b330);
     D_80478578 = D_80358f58.x8;
     fn_8005c61c(o);

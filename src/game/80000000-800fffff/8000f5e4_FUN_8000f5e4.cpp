@@ -1,4 +1,5 @@
 /* 8000f5e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_803116A4Fv */
+/* Field names: phys_enabled (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -21,7 +22,7 @@ struct AnimHold { u8 x0; void Release(Character *c); };    /* Release = 0x8000f9
 struct Character {
     char p0[0x14];
     Vec4 pos;
-    char p24[0x20]; u8 x44; char p45[0xb]; f32 yaw; char p54[0x68];
+    char p24[0x20]; u8 phys_enabled; char p45[0xb]; f32 yaw; char p54[0x68];
     Bits *progress; char pc0[4]; int char_type; char pc8[0x18];
     AnimPlayer anim; char p1b4[0x10];
     u8 yawChanged; char p1c5[0x43]; Vec4 moveGoal; char p218[0x1b];

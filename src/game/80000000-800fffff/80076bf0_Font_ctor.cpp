@@ -1,4 +1,5 @@
 /* Font_ctor @ 80076bf0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Font_ctor */
+/* Field names: next_record, page, text_count (80077eb8). */
 /* Name (gama20000, PR 189): called at 80076b50 on the 0x7630 bytes that 80076970 (text_manager.cpp) allocates for a font. */
 //CPP
 #include "match/ctx.h"
@@ -52,18 +53,18 @@ typedef struct O {
     u32 cellWidth, cellHeight, size, columns, rows;
     int type;
     char ext[0xc];
-    short x30;
+    short flags;
     char widths[0x200];
     char p232[2];
     int textureId;
-    int x238;
-    int x23c;
+    int next_record;
+    int text_count;
     S slots[0x48];
     RTable records;
     char *pages;
     int x7624;
-    int x7628;
-    int x762c;
+    int sprite;
+    int page;
 } O;
 extern char D_802efb18[];
 extern char D_8038b774[];
@@ -78,9 +79,9 @@ extern "C" void fn_80007fb4(T *, int);
 extern "C" void fn_8000bbc8(F *);
 extern "C" void __construct_array(void *, char *, char *, int, int);
 extern "C" void fn_80078854(void *, int, int);
-extern "C" void fn(char *, char *, int);
+extern "C" void fn_800a93c0(char *, char *, int);
 /* loads the pages of the font */
-static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) fn(D_8038b774, p->pages + i * 8, p->textureId); }
+static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) fn_800a93c0(D_8038b774, p->pages + i * 8, p->textureId); }
 extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) {
     u32 i;
     o->id = a;
@@ -94,7 +95,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     o->type = type;
     switch (type) {
     case 5: o->ext[0] = 0; break;
-    default: strcpy(o->ext, D_802efb18 + 0x1b0); break;
+    default: strcpy(o->ext, &D_802efb18[0x1b0]); break;    /* " " */
     }
     __construct_array(o->slots, D_80078a04, fn_800789c8, 8, 0x48);
     __construct_array(o->records.s, D_80078964, fn_800788cc, 0x194, 0x48);
@@ -114,15 +115,15 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     fn_8000bbc8(&f);
     fn_80078854(&o->pages, 0x39, 0);
     LoadPages(o);
-    o->x30 = 0;
+    o->flags = 0;
     for (i = 0; i < 0x48; i++) {
         R &e = o->records.at(i);
         e.x8 = 0;
     }
-    o->x238 = 0;
-    o->x23c = 0;
-    o->x762c = 0;
-    o->x7628 = 0;
+    o->next_record = 0;
+    o->text_count = 0;
+    o->page = 0;
+    o->sprite = 0;
     pt->b = -1;
     for (i = 0; i < 0x48; i++) o->slots[i] = *pt;
     if (o->widths[0] == -0x33 || o->widths[0] == 0) o->widths[0] = 0x10;

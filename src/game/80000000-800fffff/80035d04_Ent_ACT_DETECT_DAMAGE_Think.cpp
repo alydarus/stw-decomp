@@ -78,14 +78,14 @@ struct Character : Class_v80316cf0 {
 };
 struct O {
     char p0[0x20];
-    Character *x20;
+    Character *owner;
     char p24[0x58 - 0x24];
-    void *x58;
-    Character *x5c;
-    void *x60;
+    void *entity;
+    Character *character;
+    void *object;
     u8 x64;
     char p65[3];
-    char x68[0x8c - 0x68];
+    char place[0x8c - 0x68];
     int x8c;
     u8 x90;
 };
@@ -109,51 +109,51 @@ static inline void copy_alliance(Character *dst, Character *src) {
 }
 
 extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
-    if (o->x58 == 0 && !fn_80036020(o)) {
+    if (o->entity == 0 && !fn_80036020(o)) {
         return;
     }
-    o->x20->f236.f02 = 1;
-    o->x20->health.reset_hp();
-    if (o->x5c) {
-        if (o->x5c->f236.f20) {
-            o->x20->f236.f20 = 1;
+    o->owner->f236.f02 = 1;
+    o->owner->health.reset_hp();
+    if (o->character) {
+        if (o->character->f236.f20) {
+            o->owner->f236.f20 = 1;
         } else {
-            o->x20->f236.f20 = 0;
+            o->owner->f236.f20 = 0;
         }
-        if (o->x5c->f233_20() != o->x20->f233_20()) {
-            o->x20->f233.f20 = o->x5c->f233_20();
+        if (o->character->f233_20() != o->owner->f233_20()) {
+            o->owner->f233.f20 = o->character->f233_20();
         }
-        copy_alliance(o->x20, o->x5c);
-        if (o->x5c->is_dead() || o->x5c->f233.f80) {
-            fn_80047150(o->x20);
-        } else if ((o->x5c->char_type == 1 || o->x5c->char_type == 0x43) && o->x20->activity.id == 0x47) {
-            o->x20->last_hitter = sda_m7708;
-            o->x5c->order_cur->vf138(sda_m7708, 0, 6, o->x20);
-            o->x20->health.hp = 1;
+        copy_alliance(o->owner, o->character);
+        if (o->character->is_dead() || o->character->f233.f80) {
+            fn_80047150(o->owner);
+        } else if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x47) {
+            o->owner->last_hitter = sda_m7708;
+            o->character->order_cur->vf138(sda_m7708, 0, 6, o->owner);
+            o->owner->health.hp = 1;
             o->x90 = 1;
         } else {
-            if ((o->x5c->char_type == 1 || o->x5c->char_type == 0x43) && o->x20->activity.id == 0x48) {
-                o->x20->last_hitter = sda_m7708;
-                o->x5c->order_cur->vf138(sda_m7708, 0, 5, o->x20);
+            if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x48) {
+                o->owner->last_hitter = sda_m7708;
+                o->character->order_cur->vf138(sda_m7708, 0, 5, o->owner);
                 o->x90 = 1;
             }
-            if (o->x20->activity.id != 0x8f) {
-                o->x20->activity.set_0812();
-                fn_8001eba0(&o->x20->activity, o->x5c, o->x64, o->x68);
+            if (o->owner->activity.id != 0x8f) {
+                o->owner->activity.set_0812();
+                fn_8001eba0(&o->owner->activity, o->character, o->x64, o->place);
             }
         }
-        if (fn_8005650c(sda_m7708) == o->x20) {
-            o->x5c->order_cur->vf144();
+        if (fn_8005650c(sda_m7708) == o->owner) {
+            o->character->order_cur->vf144();
         }
-        if (o->x20->f236.f10 && o->x5c->char_type != 1 && o->x5c->char_type != 1) {
-            o->x5c->order_cur->vf13c(o->x20, o->x64);
+        if (o->owner->f236.f10 && o->character->char_type != 1 && o->character->char_type != 1) {
+            o->character->order_cur->vf13c(o->owner, o->x64);
         }
-    } else if (o->x60) {
-        fn_80048ac4(o->x20, 9);
-        o->x8c = o->x20->health.x33;
-        if (o->x20->activity.id != 0x8f) {
-            o->x20->activity.set_0812();
-            fn_8001ec10(&o->x20->activity, o->x60, o->x68);
+    } else if (o->object) {
+        fn_80048ac4(o->owner, 9);
+        o->x8c = o->owner->health.x33;
+        if (o->owner->activity.id != 0x8f) {
+            o->owner->activity.set_0812();
+            fn_8001ec10(&o->owner->activity, o->object, o->place);
         }
     }
 }

@@ -3,7 +3,9 @@
    ORIGINAL READS UNSET VALUES: 80074570 stores f31 into target.w with no assignment to f31 in this function.
    8005c798..a4 sets the list tail to the address of the empty head at +0x4c4. fn_800e80c8 writes four single bytes.
    Xbox 0010e4f0/50e/51c/527 sets the eye, constructs a three-component offset, adds it and sets the target. */
+/* Field names: sticks (8005686c). */
 #include "match/ctx.h"
+#include "match/input_device.h"
 
 struct V4 {
     f32 x, y, z;
@@ -36,12 +38,14 @@ struct Sys; /* subsystem singletons: only their addresses are passed here */
 
 extern "C" {
 extern Sys D_8035b330;
-extern char D_80365d8c[];
+extern InputHolder D_80365d8c;
 extern u32 D_8038ca98[];
 extern Sys D_803a8674;
 extern Sys D_8038d280;
 extern Sys D_803c76ec;
-extern char D_803d6c24[];
+/* three objects of the same class (0x750 bytes): 802001dc takes each */
+struct Obj_803d6c24 { char p0[0x750]; };
+extern Obj_803d6c24 D_803d6c24[3];
 extern Sys D_80455eec;
 extern Players D_80358f58;
 extern Sys D_803c8678;
@@ -97,8 +101,8 @@ f32 fn_8007d20c(void *, int);
 
 extern "C" void fn_8007441c(void) {
     EntityManager_stop(&D_8035b330, 0);
-    fn_80079444(D_80365d8c + 0x20);
-    fn_80079448(D_80365d8c + 0x98);
+    fn_80079444(&D_80365d8c.device.move);
+    fn_80079448(&D_80365d8c.device.sticks.x28);
     fn_801aecb4();
     fn_801efbec();
     fn_800ab148(D_8038ca98);
@@ -108,9 +112,9 @@ extern "C" void fn_8007441c(void) {
     fn_800da3e8(&D_8038d280);
     EntityManager_reset(&D_8035b330);
     fn_801b9844(&D_803c76ec);
-    fn_802001dc(D_803d6c24);
-    fn_802001dc(D_803d6c24 + 0x750);
-    fn_802001dc(D_803d6c24 + 0xea0);
+    fn_802001dc(&D_803d6c24[0]);
+    fn_802001dc(&D_803d6c24[1]);
+    fn_802001dc(&D_803d6c24[2]);
     FUN_8028bbcc(&D_80455eec);
     fn_8005c690(&D_80358f58);
     fn_801bcf2c(&D_803c8678);
@@ -137,5 +141,5 @@ extern "C" void fn_8007441c(void) {
     fn_800ec0d4(&D_803a64dc);
     fn_800eab4c(&D_803a64dc);
     fn_80081f48();
-    fn_8007d20c(D_80365d8c, 1);
+    fn_8007d20c(&D_80365d8c, 1);
 }

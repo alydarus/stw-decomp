@@ -8,6 +8,7 @@
    this = +0x230); its address comes from a &member accessor, as in 801a1e6c/8022aa94. killed is a bool (srwi
    without mask). .sdata2 values 0.5 and 0.0 checked in the DOL.
    GC 80021140/5c reads +0xc/+0x80 of flinch; 8009fb24..34 uses +0x34/+4 of hit. The contact passed in r5 at 8017c9e4 reaches 800ae800/808 as an x/z position. On the killed/kind 10 path, b must be valid at 800505f4. */
+/* Field names: char_type (character_generated.h). */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 
@@ -48,7 +49,7 @@ struct Fighter {
     char p0[0xbc];
     Hud *hud;
     char pc0[0xc4 - 0xc0];
-    int xc4;
+    int char_type;
     char pc8[0x1ac - 0xc8];
     int anim_id;
     char p1b0[0x233 - 0x1b0];
@@ -125,14 +126,14 @@ extern "C" void fn_800501d0(Fighter *a, Fighter *b, const V3 *contact, u16 dmg, 
 {
     u16 v;
     int t;
-    if (!a->xc4)
+    if (!a->char_type)
         t = rndi(sda_m7704 * (f32)(int)(0.5f + (f32)(int)dmg * D_803c2e54.x2d28));
-    else if (b && b->xc4 == 0)
+    else if (b && b->char_type == 0)
         t = scaled(dmg);
     else
         t = dmg;
     v = t;
-    if (a->xc4 != 0x1f) {
+    if (a->char_type != 0x1f) {
         if (a->stunned() && a->busy())
             return;
     } else {
@@ -144,7 +145,7 @@ extern "C" void fn_800501d0(Fighter *a, Fighter *b, const V3 *contact, u16 dmg, 
         if (!a->busy()) {
             start_flinch(a->flinch_ctl(), contact, 1);
             fn_8009fb18(&a->hit, b);
-        } else if (a->xc4 == 0) {
+        } else if (a->char_type == 0) {
             fn_80040524(a);
         }
         return;
@@ -185,7 +186,7 @@ extern "C" void fn_800501d0(Fighter *a, Fighter *b, const V3 *contact, u16 dmg, 
             kind = 4;
         if (killed) {
             kind = fn_80052e80(kind);
-            if (kind == 10 && b->xc4 == 0)
+            if (kind == 10 && b->char_type == 0)
                 Score_fatality(b->hud->bar, a->hit.body->part, a->hit.body->bone);
         } else if (a->ai) {
             fn_800e7404(a->ai, b);

@@ -1,4 +1,5 @@
 /* 8001ad3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1OFP3EntiPC2V4ff */
+/* Field names: anim_id (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +12,7 @@ typedef struct { u8 a0 : 1; u8 a1 : 1; u8 a2 : 1; u8 a3 : 1; u8 a4 : 1; u8 a5 : 
 typedef struct { float x, y, z, w; } V4;
 typedef struct {
     char p[0x1ac];
-    int x1ac;
+    int anim_id;
     char p1b0[0x2e4 - 0x1b0];
     V4 v2e4;
     char p2f4[0x308 - 0x2f4];
@@ -44,7 +45,7 @@ struct O_80311818 : Root {
 extern char D_80311958[];
 extern char D_80311818[];
 extern float sda2_m7e40, sda2_m7eb8;
-static inline u8 isK(Ent *e) { return (unsigned)(e->x1ac - 3) <= 1; }
+static inline u8 isK(Ent *e) { return (unsigned)(e->anim_id - 3) <= 1; }
 static inline void s48(int *p) { p[0] = 0; ((float *)p)[1] = 0.0f; }
 static inline void setup(O_80311818 *o, Ent *e, int x, const V4 *v, float x24Value, float x28Value, int z, int one) {
     e->f30c.a4 = one;

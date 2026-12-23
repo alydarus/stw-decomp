@@ -18,6 +18,8 @@
  * clr_set: GC 0x800287a4 passes the activity; 0x800288f0 reads its target at +0x18.
  * GC 0x80028484..0x800284a8 holds one target pointer for three flag stores; Xbox 0x725d3/0x725da holds the owner across the flag and angle stores.
  */
+/* Field names: anim_player.h; character_generated.h; bone_map (skeleton_generated.h); offset_x, weapon
+   (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 #include "match/FP/study/fps.h"
 #define INL_NO_SQRT
@@ -26,20 +28,20 @@
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 static inline f32 magXZ2(const V3 &v) { return v.x * v.x + v.z * v.z; }
 struct M44 { f32 m[16]; };
-struct E { char p0[0x20]; f32 x20; char p24[0x3c - 0x24]; s8 x3c; };
-struct K { int x0; int x4; int x8; E *xc[0x186]; u8 x624[0x23]; };
+struct E { char p0[0x20]; f32 offset_x; char p24[0x3c - 0x24]; s8 weapon; };
+struct K { int x0; int x4; int x8; E *xc[0x186]; u8 bone_map[0x23]; };
 struct N {
-    char p0[0xa8]; K *xa8; M44 *xac; char pb0[4];
-    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[3];
+    char p0[0xa8]; K *skeleton; M44 *bone_matrices; char pb0[4];
+    int frame; f32 time; f32 speed; f32 loop_start; f32 loop_duration; int loop_end_frame; int clip_id; B8 flags; char pd1[3];
 };
 struct S24c { B8 x0; B8 x1; char p2[0x84 - 2]; };
 struct O {
-    char p0[0x14]; V3 x14; char p24[0x50 - 0x24]; f32 x50; char p54[0xc0 - 0x54];
-    char *xc0; int xc4; char pc8[0xe0 - 0xc8];
-    N xe0; char p1b4[0x1c4 - 0x1b4]; u8 x1c4; char p1c5[0x233 - 0x1c5];
-    B8 x233; char p234[0x24c - 0x234]; S24c x24c; char p2d0[0x30c - 0x2d0];
-    B8 x30c; char p30d[0x34c - 0x30d]; int x34c; char p350[0x5d0 - 0x350];
-    B8 x5d0; char p5d1[0x5f4 - 0x5d1]; s32 x5f4;
+    char p0[0x14]; V3 pos; char p24[0x50 - 0x24]; f32 yaw; char p54[0xc0 - 0x54];
+    char *power; int char_type; char pc8[0xe0 - 0xc8];
+    N anim; char p1b4[0x1c4 - 0x1b4]; u8 yawChanged; char p1c5[0x233 - 0x1c5];
+    B8 flags233; char p234[0x24c - 0x234]; S24c activity; char p2d0[0x30c - 0x2d0];
+    B8 state30c; char p30d[0x34c - 0x30d]; int health_mode; char p350[0x5d0 - 0x350];
+    B8 flags5d0; char p5d1[0x5f4 - 0x5d1]; s32 weapon_kind;
 };
 struct A {
     u16 x0_0 : 6, x0_6 : 4, x0_10 : 6;
@@ -71,36 +73,36 @@ void clr_set(A *p);
 }
 
 static inline M44 *fn_x22cf0(O *o, int id) {
-    K *sk = o->xe0.xa8;
+    K *sk = o->anim.skeleton;
     if (!sk) return &D_8034de30;
     s8 c = id;
     u8 b = c;
-    if (c < 0x23) b = sk->x624[c];
-    if (b >= sk->x4) b = sk->x624[0];
-    return &o->xe0.xac[b];
+    if (c < 0x23) b = sk->bone_map[c];
+    if (b >= sk->x4) b = sk->bone_map[0];
+    return &o->anim.bone_matrices[b];
 }
 static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
-    if (o->xe0.xd0.b0) fn_8007b3ec(&o->xe0);
-    o->xe0.xcc = st;
-    o->xe0.xb8 = t;
-    o->xe0.xbc = speed;
-    o->xe0.xb4 = (int)(o->xe0.xb8 / 0.05f);
+    if (o->anim.flags.b0) fn_8007b3ec(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = t;
+    o->anim.speed = speed;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
     if (k) {
-        o->xe0.xd0.b0 = 1;
-        o->xe0.xc0 = o->xe0.xb8;
-        o->xe0.xc8 = o->xe0.xb4 + k;
-        f32 end = 0.05f * o->xe0.xc8;
-        o->xe0.xc4 = end - o->xe0.xc0;
+        o->anim.flags.b0 = 1;
+        o->anim.loop_start = o->anim.time;
+        o->anim.loop_end_frame = o->anim.frame + k;
+        f32 end = 0.05f * o->anim.loop_end_frame;
+        o->anim.loop_duration = end - o->anim.loop_start;
     }
-    FUN_800abb38(&o->xe0, &o->xe0);
+    FUN_800abb38(&o->anim, &o->anim);
 }
 
 extern "C" void FUN_80027f74(A *s)
 {
-    E *e = s->x4->xe0.xa8->xc[s->x4->xe0.xcc];
+    E *e = s->x4->anim.skeleton->xc[s->x4->anim.clip_id];
     V3 v[4];
-    if (fn_80012ad0(&e->x20) > 0.1f) {
-        fn_80029604(s, e->x20 < 0.0f);
+    if (fn_80012ad0(&e->offset_x) > 0.1f) {
+        fn_80029604(s, e->offset_x < 0.0f);
     } else {
         fn_8002312c(s);
     }
@@ -108,19 +110,19 @@ extern "C" void FUN_80027f74(A *s)
         return;
     }
     {
-        int k = e->x3c;
-        fn_8005ab3c(&s->x4->x5f4, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
+        int k = e->weapon;
+        fn_8005ab3c(&s->x4->weapon_kind, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
     }
-    if (s->x18->xc0 && fn_801ee234(s->x18->xc0)) {
+    if (s->x18->power && fn_801ee234(s->x18->power)) {
         f32 a;
-        s->x4->x30c.b0 = 1;
-        s->x4->x30c.b1 = 0;
+        s->x4->state30c.b0 = 1;
+        s->x4->state30c.b1 = 0;
         {
-            V3 d = s->x18->x14 - s->x4->x14;
+            V3 d = s->x18->pos - s->x4->pos;
             a = fn_802d1ea0(d.x, d.z);
         }
         {
-            f32 d = wrap(s->x4->x50 - a, 6.2831855f);
+            f32 d = wrap(s->x4->yaw - a, 6.2831855f);
             if (fn_80012ad0(&d) > 1.5707964f) {
                 a = wrap(3.1415927f + a, 6.2831855f);
                 fn_x64980(s->x4, fn_80206120(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
@@ -130,39 +132,39 @@ extern "C" void FUN_80027f74(A *s)
         }
         {
             O *q = s->x4;
-            if (q->x50 != a) {
-                q->x1c4 = 1;
+            if (q->yaw != a) {
+                q->yawChanged = 1;
             }
-            q->x50 = a;
+            q->yaw = a;
         }
         s->x0_6 = 5;
         {
             O *o = s->x4;
-            o->x5d0.b7 = o->x5d0.b5 = o->x5d0.b6 = 0;
+            o->flags5d0.b7 = o->flags5d0.b5 = o->flags5d0.b6 = 0;
         }
         return;
     }
     {
-        if (!s->x18->x30c.b2) {
+        if (!s->x18->state30c.b2) {
             u8 f = 0;
-            if (s->x18->x5d0.b3 || s->x18->x34c == 2 || s->x18->x34c == 4 || s->x18->x233.b0) {
+            if (s->x18->flags5d0.b3 || s->x18->health_mode == 2 || s->x18->health_mode == 4 || s->x18->flags233.b0) {
                 f = 1;
             }
             if (!f) {
-                V3 a = s->x18->x14 - v[0];
-                V3 b = s->x18->x14 - s->x4->x14;
-                V3 c = v[0] - s->x4->x14;
+                V3 a = s->x18->pos - v[0];
+                V3 b = s->x18->pos - s->x4->pos;
+                V3 c = v[0] - s->x4->pos;
                 if (magXZ2(a) < 0.64000005f || magXZ2(b) <= 1.21f * magXZ2(c)) {
                     int u;
                     fn_8015e46c(s->x4, 0x2e, -1);
                     s->x0_6 = 2;
                     {
                         O *q = s->x18;
-                        q->x24c.x0.b1 = 1;
-                        q->x24c.x0.b4 = 1;
-                        q->x24c.x1.b3 = 1;
+                        q->activity.x0.b1 = 1;
+                        q->activity.x0.b4 = 1;
+                        q->activity.x1.b3 = 1;
                     }
-                    switch (s->x4->xc4) {
+                    switch (s->x4->char_type) {
                     case 0x2f:
                         u = 0xe0;
                         break;
@@ -171,9 +173,9 @@ extern "C" void FUN_80027f74(A *s)
                         u = 0xdf;
                         break;
                     case 9:
-                        if (s->x4->xe0.xcc == 0x45 || s->x4->xe0.xcc == 0x44) {
+                        if (s->x4->anim.clip_id == 0x45 || s->x4->anim.clip_id == 0x44) {
                             u = 0xe2;
-                        } else if (s->x4->xe0.xcc == 0x47 || s->x4->xe0.xcc == 0x46) {
+                        } else if (s->x4->anim.clip_id == 0x47 || s->x4->anim.clip_id == 0x46) {
                             u = 0xe3;
                         } else {
                             u = 0xe1;
@@ -186,13 +188,13 @@ extern "C" void FUN_80027f74(A *s)
                         u = 0;
                         break;
                     }
-                    fn_8001fc3c(&s->x18->x24c, s->x4, 1, u);
-                    s->x5c = s->x18->x34c;
+                    fn_8001fc3c(&s->x18->activity, s->x4, 1, u);
+                    s->x5c = s->x18->health_mode;
                     {
-                        if (s->x4->xe0.xcc == 0x44) {
+                        if (s->x4->anim.clip_id == 0x44) {
                             fn_x64980(s->x4, 0x45, 0.0f, 1.0f, 2);
                             s->x44 = 0x45;
-                        } else if (s->x4->xe0.xcc == 0x46) {
+                        } else if (s->x4->anim.clip_id == 0x46) {
                             fn_x64980(s->x4, 0x47, 0.0f, 1.0f, 2);
                             s->x44 = 0x47;
                         } else {
@@ -200,7 +202,7 @@ extern "C" void FUN_80027f74(A *s)
                             s->x44 = 0x43;
                         }
                     }
-                    if (s->x4->xc4 == 9) {
+                    if (s->x4->char_type == 9) {
                         clr_set(s);
                     }
                 }
