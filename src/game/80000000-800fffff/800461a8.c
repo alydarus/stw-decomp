@@ -11,7 +11,7 @@ typedef struct { char p[4]; float x40; char p44[8]; V4 *x4c; char p50[4]; s16 x5
 typedef struct { char p[0x1c8]; V4 v1c8; char p1d8[0x220 - 0x1d8]; s16 x220; s16 x222; float ground_y; char p228[0x234 - 0x228]; struct F8 f234; struct F8 f235; char p236[0x244 - 0x236]; int surface_type; char p248[0x610 - 0x248]; char cell_link[4]; } E;
 extern void *sda_m7538;
 extern void *fn_80071b28(void *, V4 *, V4 *, float *);
-extern u8 fn_80086d28(void *, V4 *, V4 *, Hit *, int);
+extern u8 fn_80086d28(void *, V4 *, V4 *, Hit *, int, float);
 extern void fn_80049390(void *, void *);
 void fn_800461a8(E *e, V4 *p, u8 f) {
     float y;
@@ -30,7 +30,7 @@ void fn_800461a8(E *e, V4 *p, u8 f) {
     d.x = 0.0f;
     d.y = y - a.y;
     d.z = 0.0f;
-    r = fn_80086d28(g, &a, &d, &hit, 3);
+    r = fn_80086d28(g, &a, &d, &hit, 3, 0.0f);
     if (r) {
         y = hit.x40;
         n = hit.x4c;

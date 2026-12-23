@@ -3,9 +3,9 @@
 typedef unsigned char u8;
 typedef struct { int p0; int v; int idx; char q[0x14]; } E;
 typedef struct { E *x0; unsigned x4; unsigned x8; } O;
-extern u8 fn_8014638c(O *);
+extern u8 fn_8014638c(O *, u32, int *);
 int fn_801462ec(O *o, int v, int *out) {
-    if (fn_8014638c(o)) return 0;
+    if (fn_8014638c(o, v, out)) return 0;
     if (o->x8 >= o->x4) return 0;
     *(int *)((char *)o->x0 + (o->x8 << 5) + 4) = v;
     o->x0[o->x8].idx = o->x8;

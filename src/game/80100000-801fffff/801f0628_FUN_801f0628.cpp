@@ -1,6 +1,7 @@
 /* FUN_801f0628 @ 801f0628  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
    named as in character_generated.h and health_generated.h; the formation as in 801efe60 (formation_area.h). */
+/* ORIGINAL READS UNSET VALUE: f28 at 801f07ac: nothing in the function sets it before the read (a fourth component left out). */
 /* GC 801e7e00 stores arr[idx] through r4 at 801e7e18; all four callers test the low byte and use the output as a record with position at +0x508. Xbox 0xdb7b0 calls 0xcc380 with the iterator and output slot and tests AL. */
 /* Xbox 0xdb868 rotates by value. The same angle is passed by address to 0xdb560 at 0xdb8ab. GC stores the undefined fourth component of the vector sum at +0x514. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"

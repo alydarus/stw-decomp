@@ -7,7 +7,7 @@ struct Sy {
     char p5[0x2cc - 0x2bc]; u8 c2cc[8]; u8 c2d4[8]; u8 f2dc[8]; char p6[0x2ec - 0x2e4]; s32 a2ec[8];
     s32 a30c[8]; s32 a32c[8]; s32 i34c; s32 i350; s32 i354;
 };
-void fn_80066840(void);
+void fn_80066840(void *);
 void fn_80149234(struct Sy *p) {
     s32 i;
     f32 z;
@@ -26,5 +26,5 @@ void fn_80149234(struct Sy *p) {
         p->a32c[i] = 0; p->a214[i] = 0; p->a230[i] = 0;
         p->b3c = 0;
     }
-    fn_80066840();
+    fn_80066840(p);
 }

@@ -6,11 +6,11 @@ typedef struct S8025cee0 {
     char p3d[0x3f1];
     s8 x42e;
 } S8025cee0;
-M2C_UNK Entity_remove_from_update_list();
+M2C_UNK Entity_remove_from_update_list(void *);
 
 void fn_8025cee0(S8025cee0 *arg0, u8 arg1) {
     if (arg1 != 0) {
-        Entity_remove_from_update_list();
+        Entity_remove_from_update_list(arg0);
         arg0->x42e = 0;
         return;
     }

@@ -8,6 +8,7 @@
    byte = a four-byte colour word; constants 32/100/0/255/20 and the {0, 100} pool word read from .sdata2.
    Before: a machine-tuned draft.
    At 800d1474 f31 is copied into at.w without a preceding definition. Big-endian alpha is the final byte (800d1590). */
+/* ORIGINAL READS UNSET VALUE: f31 at 800d1474: nothing in the function sets it before the read (a fourth component left out). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;

@@ -1,6 +1,7 @@
 /* 800e1370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e1370 */
 /* Light of the scene (17 in a row, 800df4d4). level and ratio: 800e147c. fade_time, fade_clock, brightness, owner and its uid:
  * 800e0b74. size, drawn_size, width_scale: 800e08f4 scales the sprite with them. kind 2 follows the camera (800e1370). */
+/* ORIGINAL READS UNSET VALUE: f5 at 800e13e4: nothing in the function sets it before the read (a fourth component left out). */
 //CPP
 #include "match/ctx.h"
 

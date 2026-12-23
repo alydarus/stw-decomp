@@ -1,4 +1,5 @@
 /* 80086818 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80086818 */
+/* ORIGINAL READS UNSET VALUE: f31 at 80086cc8: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 /* 80086818 tw3t draft: 80085a68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80085a68 */
 #include "match/ctx.h"

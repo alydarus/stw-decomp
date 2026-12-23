@@ -44,7 +44,7 @@ struct Fighter {
 };
 
 extern "C" {
-void fn_801e2a90(void *ai);
+void fn_801e2a90(void *ai, int a);
 int fn_800468e0(Fighter *a, int health, Fighter *b, int k);
 void Activities_StartCower(Flinch *f);
 void fn_8005008c(Fighter *a);
@@ -60,12 +60,12 @@ static inline u8 stunned_by(const Fighter *a, u8 fall)
     return r;
 }
 
-void fn_8005008c(Fighter *a)
+void fn_8005008c(Fighter *a, int b)
 {
     if (a->dead)
         return;
     if (a->char_type == 0x10) {
-        fn_801e2a90(a->ai);
+        fn_801e2a90(a->ai, b);
         return;
     }
     u8 fall = a->falling;

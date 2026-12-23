@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 #include "match/obj_80239138.h"
 s32 IsAny__13MotionCheckerFi(const Obj_80239138 *, s32);
-void fn_802391d8(const Obj_80239138 *self) {
-    IsAny__13MotionCheckerFi(self, self->character->anim_id);
+s32 fn_802391d8(const Obj_80239138 *self) {
+    return IsAny__13MotionCheckerFi(self, self->character->anim_id);
 }

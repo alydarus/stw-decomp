@@ -1,7 +1,7 @@
 /* Ent_TYPE_66_vm7 @ 8028ca80  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8028cb60();
+M2C_UNK fn_8028cb60(void *);
 
-void fn_8028ca80(void) {
-    fn_8028cb60();
+void fn_8028ca80(void *obj) {
+    fn_8028cb60(obj);
 }

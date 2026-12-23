@@ -1,4 +1,5 @@
 /* FUN_801ef86c @ 801ef86c  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* ORIGINAL READS UNSET VALUE: f3 at 801ef920: nothing in the function sets it before the read (a fourth component left out). */
 /* GC 801ef694 stores the target and its Character.uid (+6) at +0x10/+0x14. GC 801ee68c supplies the resource index at +0x18. */
 /* GC 801ef920 stores unset f3 in pos.w; Xbox 1ad6f4..714 assigns 16 bytes and returns a copy by value. */
 /* Target update: while the target is attached (flag bit 0), validate the entity handle (+0x10 pointer, +0x14 id

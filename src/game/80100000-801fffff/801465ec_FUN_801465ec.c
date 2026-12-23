@@ -16,7 +16,7 @@ typedef struct CharSlot {
     s32 x18;
     u8 x1c[4];
 } CharSlot;
-void fn_8016bbf8(u8 *);
+void fn_8016bbf8(u8 *, void *);
 
 void fn_801465ec(CharSlot *s, AIChar *c) {
     if (s->xc == 0) {
@@ -24,7 +24,7 @@ void fn_801465ec(CharSlot *s, AIChar *c) {
         c->crowd_key = 0;
         return;
     }
-    fn_8016bbf8(s->c->x524);
+    fn_8016bbf8(s->c->x524, c);
     c->crowd = 0;
     c->crowd_key = 0;
     s->xc = s->xc - 1;

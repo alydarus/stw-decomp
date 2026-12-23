@@ -99,18 +99,18 @@ inline static void scale(V4 *v, f32 s)
   v->z *= s;
 }
 
-void fn_801f15a0(O *o, f32 t, V3 *a, V3 b)
+void fn_801f15a0(O *o, f32 t, V3 *a, const V3 *b)
 {
   V4 v;  /* ORIGINAL READS UNSET VALUE: v.w never written, copied to v10.w (fix for PC port) */
   f32 c = (t < o->pivot_x) ? o->pivot_x : ((t > o->pivot_max_x) ? o->pivot_max_x : t);
   V4 d;
-  set3(&d, a->x - b.x, 0.0f, a->z - b.z);
+  set3(&d, a->x - b->x, 0.0f, a->z - b->z);
   scale(&d, 1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z));
   scale(&d, c);
-  set4(&v, b.x + d.x, b.y + d.y, b.z + d.z, v.w);
+  set4(&v, b->x + d.x, b->y + d.y, b->z + d.z, v.w);
   o->v10.x = v.x;
   o->v10.y = v.y;
   o->v10.z = v.z;
   o->v10.w = v.w;
-  o->v10.y = b.y + (o->slope * (c - o->pivot_x) + o->pivot_z);
+  o->v10.y = b->y + (o->slope * (c - o->pivot_x) + o->pivot_z);
 }

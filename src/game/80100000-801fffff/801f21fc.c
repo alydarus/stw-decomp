@@ -1,5 +1,6 @@
 /* 801f21fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f21fc; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the camera orbit as in 801f3bb0. */
+/* ORIGINAL READS UNSET VALUE: f31 at 801f23d8: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef float f32;

@@ -4,6 +4,7 @@
  * 80163650 receives a hidden result pointer and only writes xyz on both return paths. Its first result.w is read at 80163048
  * and its second at 80163130. On a hit, 801630dc also writes the locally unset f31 to out.w.
  * The plane test uses a three-component direction, and adds a scaled direction to the start point. */
+/* ORIGINAL READS UNSET VALUE: f31 at 801630dc: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 struct Direction {

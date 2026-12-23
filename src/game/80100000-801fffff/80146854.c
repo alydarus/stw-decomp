@@ -24,7 +24,7 @@ extern S1c D_803c2aa0;
 extern S38 D_803c2ac0;
 extern S20 D_803c2b00;
 extern S1c D_803c2b28;
-extern void fn_80146f80(void);
+extern void fn_80146f80(int);
 void fn_80146854(int v) {
     D_803c2410.x38 = v;
     D_803c24d8.x20 = v;
@@ -47,5 +47,5 @@ void fn_80146854(int v) {
     D_803c2ac0.x38 = v;
     D_803c2b00.x20 = v;
     D_803c2b28.x1c = v;
-    fn_80146f80();
+    fn_80146f80(v);
 }

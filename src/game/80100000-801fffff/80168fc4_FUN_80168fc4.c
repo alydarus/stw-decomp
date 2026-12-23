@@ -12,11 +12,11 @@ typedef struct Leash {
     u8 x3a[2];
     f32 x3c;
 } Leash;
-void fn_80169038(Leash *);
+void fn_80169038(Leash *, const void *, const void *, void *);
 void fn_801697fc(Leash *);
-void fn_80168fc4(Leash *l) {
+void fn_80168fc4(Leash *l, const void *arg1, const void *b, void *out) {
     f32 zero;
-    fn_80169038(l);
+    fn_80169038(l, arg1, b, out);
     fn_801697fc(l);
     if ((l->x2c != 0) && (l->x14 != 0)) {
         l->x0 = 0;

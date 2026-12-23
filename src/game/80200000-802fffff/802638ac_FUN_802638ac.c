@@ -5,12 +5,12 @@ typedef struct Item_802638ac {
     char p0[0x210];
     s32 id;    /* returned to the caller */
 } Item_802638ac;
-u8 fn_8026238c(void *, s32, s32);
+u8 fn_8026238c(void *, s32, s32, f32);
 /* takes the next item of the pool when 8026238c accepts it; returns its id, or -1 when the pool is full or 8026238c refuses */
-s32 fn_802638ac(PtrPool *pool, s32 arg1, s32 arg2) {
+s32 fn_802638ac(PtrPool *pool, s32 arg1, s32 arg2, f32 w0) {
     s32 n;
     n = pool->count;
-    if ((n < pool->cap) && (fn_8026238c(pool->items[n], arg1, arg2) != 0)) {
+    if ((n < pool->cap) && (fn_8026238c(pool->items[n], arg1, arg2, w0) != 0)) {
         n = pool->count;
         pool->count = n + 1;
         return ((Item_802638ac *)pool->items[n])->id;

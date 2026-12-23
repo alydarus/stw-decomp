@@ -41,7 +41,7 @@ struct Entity_8031B858 : Entity {
     virtual ~Entity_8031B858() {}
     virtual void Update() = 0;              /* +0x120, 0 in the table 0x8031b858 */
 
-    virtual void Added();                   /* +0x124 */
+    virtual void Added_80066a40();          /* +0x124, empty */
     virtual void Removed();                 /* +0x128 */
     Entity_8031B858 *prev, *next;
     u8 active;

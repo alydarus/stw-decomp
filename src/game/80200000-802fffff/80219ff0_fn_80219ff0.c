@@ -8,7 +8,7 @@
 
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 
-void fn_80219ff0(Vec3 *v) {
+Vec3 *fn_80219ff0(Vec3 *v) {
     f32 yy, xx, zz;
     f32 inv;
     xx = v->x;
@@ -21,4 +21,5 @@ void fn_80219ff0(Vec3 *v) {
     v->x *= inv;
     v->y *= inv;
     v->z *= inv;
+    return v;
 }

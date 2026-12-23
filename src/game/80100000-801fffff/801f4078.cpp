@@ -1,5 +1,6 @@
 /* 801f4078 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f4078__FPC1OPC2V3f; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the camera orbit as in 801f3bb0. */
+/* ORIGINAL READS UNSET VALUE: f24 at 801f413c: nothing in the function sets it before the read (a fourth component left out). */
 //CPP
 #include "match/ctx.h"
 

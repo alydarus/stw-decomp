@@ -7,6 +7,7 @@
  * named V3 through a pointer: its three stores to the stack (0x801f275c..0x801f2778) are never read back.
  * The sums are computed z, y, x before the assignment (x, y, z order gives 5 REG). */
 /* Names: the camera orbit as in 801f3bb0. */
+/* ORIGINAL READS UNSET VALUE: f31 at 801f277c: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 struct V3 {
     f32 x, y, z;

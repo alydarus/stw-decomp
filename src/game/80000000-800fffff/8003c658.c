@@ -4,9 +4,9 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { unsigned restCount, firstCount; char p[8]; u8 *flags; } O;
-extern u8 fn_8003c6f0(O *);
-int fn_8003c658(O *o) {
-    u8 f = fn_8003c6f0(o);
+extern u8 fn_8003c6f0(O *, int);
+int fn_8003c658(O *o, int id) {
+    u8 f = fn_8003c6f0(o, id);
     int i = f ? o->firstCount : 0;
     unsigned end = f ? o->restCount + o->firstCount : o->firstCount;
     for (; (unsigned)i < end; i++) {

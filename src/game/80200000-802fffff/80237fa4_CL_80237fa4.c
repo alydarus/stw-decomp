@@ -1,4 +1,5 @@
 /* CL_80237fa4 @ 80237fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* ORIGINAL READS UNSET VALUE: f3 at 80237fe0: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 /* field names are address names; vb8..vc4 is a plane (normal and distance) */
@@ -7,8 +8,9 @@ struct Owner { char pad0[0x568]; int v568; };
 struct Src { char pad0[0xb8]; struct Plane plane; };
 struct Obj { char pad0[4]; struct Owner *owner; char pad8[8]; struct Src *src; char pad14[0x2c]; int v40; };
 
-void fn_80237fa4(struct Obj *obj, struct Plane *out, f32 a, f32 b, f32 d)
+void fn_80237fa4(struct Obj *obj, struct Plane *out)
 {
+    float d;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     int side = obj->owner->v568;
     if (side == -1) {
         struct Src *src = obj->src;

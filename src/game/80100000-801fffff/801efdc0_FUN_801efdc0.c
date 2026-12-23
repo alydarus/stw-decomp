@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 #include "include/formation_area.h"
-s32 fn_801e7d64();
+s32 fn_801e7d64(void *, void *);
 
 void fn_801efdc0(Formation *formation, AIChar *c) {
     if (formation->mode == 3) {
@@ -20,5 +20,5 @@ void fn_801efdc0(Formation *formation, AIChar *c) {
         formation->xc = 0;
         formation->arranged = 0;
     }
-    fn_801e7d64();
+    fn_801e7d64(arg0, arg1);
 }

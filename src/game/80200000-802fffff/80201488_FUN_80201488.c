@@ -8,9 +8,9 @@ typedef struct Plasma {
     char p2b5[0x2d4 - 0x2b5];
     char pattern2[0x2c];
 } Plasma;
-void fn_802027f4(void *, s32, void *);
-void fn_80201488(Plasma *p, s32 from) {
-    fn_802027f4(p->pattern2, from, p->bolt);
+void fn_802027f4(void *, float, s32, void *);
+void fn_80201488(Plasma *p, s32 from, float sp) {
+    fn_802027f4(p->pattern2, sp, from, p->bolt);
     p->count = p->count + 1;
     if (p->count > 8U) {
         p->count = 8U;

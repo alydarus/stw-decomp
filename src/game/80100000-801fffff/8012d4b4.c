@@ -22,7 +22,7 @@ extern void fn_8012db84(O *, int);
 extern void Stop__5BlockFv(O *);
 extern void Reset__5BlockFv(O *);
 extern void Update__5BlockFv(O *);
-extern u8 attacker_in_front_of(Y *, f32);
+extern u8 attacker_in_front_of(Y *, Y *, f32);
 static inline void chk(O *o) {
     Y *h = o->attacker;
     if (h && o->attacker_uid != h->uid) o->attacker = 0;
@@ -76,7 +76,7 @@ void fn_8012d4b4(O *o) {
         pv->x = pt->x; pv->y = pt->y; pv->z = pt->z; pv->w = pt->w;
         if (sq(pv->x) + sq(pv->z) > 16.0f) ok = 0;
         else if (h->activity_id == 0x20) {
-            if (!attacker_in_front_of(h, 0.0f)) ok = 0;
+            if (!attacker_in_front_of(h, a, 0.0f)) ok = 0;
         }
     }
     if (!(o->last_guard_time > D_80360434[0] - 0.5f) && !ok) {

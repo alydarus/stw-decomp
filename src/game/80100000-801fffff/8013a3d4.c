@@ -1,4 +1,5 @@
 /* 8013a3d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a3d4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* ORIGINAL READS UNSET VALUE: f3 at 8013a470: nothing in the function sets it before the read (a fourth component left out). */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;

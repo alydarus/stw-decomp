@@ -5,10 +5,10 @@ typedef struct S8023f298 {
     char p1[0x207];
     s32 x208;
 } S8023f298;
-M2C_UNK fn_8023f36c();
+M2C_UNK fn_8023f36c(void *, const char *);
 
 void fn_8023f298(S8023f298 *arg0, char *arg1, s32 arg2) {
     arg0->x0 = 1;
     arg0->x208 = arg2;
-    fn_8023f36c();
+    fn_8023f36c(arg0, arg1);
 }

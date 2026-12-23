@@ -22,8 +22,8 @@ typedef struct PointLights {
     u16 fixed_used;
 } PointLights;
 typedef struct Lighting { char p0[0x4c]; PointLights point_lights; } Lighting;
-M2C_UNK FUN_800659b0(PointLights *);
+u16 FUN_800659b0(PointLights *, const Vec4 *position, f32 range);
 
-void fn_80065864(Lighting *l) {
-    FUN_800659b0(&l->point_lights);
+u16 fn_80065864(Lighting *l, const Vec4 *position, f32 range) {
+    return FUN_800659b0(&l->point_lights, position, range);
 }

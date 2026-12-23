@@ -156,7 +156,7 @@ void fn_802229f4(void *, Fighter *);
 void fn_80258c44(Activity *, int);
 void fn_8004adf0(Fighter *, int, Fighter *);
 u8 fn_8025f43c(FighterControl *);
-void fn_8025cf28();
+void fn_8025cf28(Scene *);
 float fn_8025f3dc(FighterControl *);
 float fn_8025f37c(FighterControl *);
 void fn_8025f860(FighterControl *);
@@ -285,7 +285,7 @@ void fn_8025e158(FighterControl *h) {
         int step = h->step;
         if (step != 4 && step != 16 && step != 17) {
             Scene *s = sda_m62a8->scene;
-            if (!s->x3c && s->x1c) fn_8025cf28();
+            if (!s->x3c && s->x1c) fn_8025cf28(s);
         }
     }
     switch (h->step) {

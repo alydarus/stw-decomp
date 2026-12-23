@@ -1,8 +1,8 @@
 /* FUN_80003458 @ 80003458  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK TRK_fill_mem();
+void TRK_fill_mem(void *dst, int val, unsigned long n);
 
-s32 TRK_memset(s32 arg0) {
-    TRK_fill_mem();
-    return arg0;
+void *TRK_memset(void *dst, int val, unsigned long n) {
+    TRK_fill_mem(dst, val, n);
+    return dst;
 }

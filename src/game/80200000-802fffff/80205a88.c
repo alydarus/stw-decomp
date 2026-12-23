@@ -10,13 +10,13 @@ typedef struct { char p[0x14]; Colour4 fog_colour; char q[0x3c - 0x18]; int x3c;
 typedef struct { char p[0x2c]; int fog; int fog_colour; } LightingParams;
 extern char D_8035a138[];
 extern FogState D_803849c8;
-extern void fn_8006521c(void *);
+extern void fn_8006521c(void *, const void *);
 struct SceneLightingState;
 void fn_80205a88(struct SceneLightingState *o, LightingParams *params) {
     Colour4Word t;
     int v;
     u8 r, g, b, a;
-    fn_8006521c(D_8035a138);
+    fn_8006521c(D_8035a138, params);
     v = params->fog;
     t.w = params->fog_colour;
     r = t.c.r; g = t.c.g; b = t.c.b; a = t.c.a;

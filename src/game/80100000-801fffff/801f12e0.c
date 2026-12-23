@@ -45,16 +45,16 @@ typedef struct O {
     int x58; f32 x5c, x60, x64; char p68[5]; u8 x6d; char p6e[0x91 - 0x6e]; u8 x91; char p92[6];
     u8 x98, x99; char p9a[2]; f32 x9c, xa0, xa4, xa8; char pac[0xec - 0xac]; char xec[4];
 } O;
-extern void fn_801f15a0(O *, void *, const P *);
+extern void fn_801f15a0(O *, f32, void *, const P *);
 extern double sin(double);
 extern double cos(double);
 extern void fn_80167e4c(u8 *, int);
 extern void Reset__5ProbeFv(void *);
 
 static inline void set4(V4 *d, f32 x, f32 y, f32 z, f32 w) { d->x = x; d->y = y; d->z = z; d->w = w; }
-void fn_801f12e0(O *o, void *a, const P *p) {
+void fn_801f12e0(O *o, void *a, const P *p, f32 t) {
     f32 len;
-    fn_801f15a0(o, a, p);
+    fn_801f15a0(o, t, a, p);
     {
         f32 w;
         set4(&o->d, o->x10 - p->x0, o->x14 - p->x4, o->x18 - p->x8, w);

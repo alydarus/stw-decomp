@@ -1,5 +1,5 @@
 /* fn_800dd26c @ 800dd26c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   AI-generated. Clean rewrite of the catalogued source (no float-array pun, no uninitialised local float).
+   AI-generated. Clean rewrite of the catalogued source (no float-array pun, every local float has a value).
    Initialises a pool-backed record: stores the pool and the id, allocates a handle (8019a390) and keeps its
    low half at +0x18 and the decoded element at +0x14 (table entry h >> 16, element h & 0xffff of the entry's
    array at +0x18, accessors as in 8020ec04), sets the range vector at +0x40 to (1, (20 + r)^2, r^2) with r the

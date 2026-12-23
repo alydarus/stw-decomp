@@ -7,6 +7,7 @@
    Evidence: bone lookup same shape as exact 800b2c10 (skeleton local, s8 id after the null test); constant id 6 folds to bone_map[6] at +0x62a.
    Evidence: target skeleton loaded into a named local before the lookup gives the DOL colours (q r5, skeleton r8).
    Evidence: 0.2f at r2-0x4340 checked with fconst. */
+/* ORIGINAL READS UNSET VALUE: f27 at 80203984: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"

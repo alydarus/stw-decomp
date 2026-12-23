@@ -8,6 +8,7 @@
    same code with 4 REG (radius f27 instead of f28). Its caller reads the same owner radius at 8008a978 and 8008aa84;
    8008b834..58 supplies it to the related sweep. 8008abe4 stores f27 in d.w without defining it. Constants .sdata2 checked: 1.0f r2-0x6d78, 0.5f r2-0x6d70,
    320.0f r2-0x6d74. */
+/* ORIGINAL READS UNSET VALUE: f27 at 8008abe4: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 struct Pt {

@@ -7,16 +7,16 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { char p0[0xa8]; V4 position; V4 direction; F8 flags; char pc9[3]; float size; char pd0[4]; float level; char pd8[4]; float width_scale; C3 colour; char pe3; float fade_time; float fade_clock; float brightness; int fading_out; char pf4[8]; int kind; } O;
 extern void FUN_800e122c(O *);
-void fn_800e0dec(O *o, V4 a, C3 c, float xdcValue, float xccValue, float xe4Value, int k, V4 *b) {
-    o->position.x = a.x;
-    o->position.y = a.y;
-    o->position.z = a.z;
-    o->position.w = a.w;
+void fn_800e0dec(O *o, const V4 *a, const C3 *c, float xdcValue, float xccValue, float xe4Value, int k, V4 *b) {
+    o->position.x = a->x;
+    o->position.y = a->y;
+    o->position.z = a->z;
+    o->position.w = a->w;
     o->size = xccValue;
     o->brightness = 0.0f;
-    o->colour.r = c.r;
-    o->colour.g = c.g;
-    o->colour.b = c.b;
+    o->colour.r = c->r;
+    o->colour.g = c->g;
+    o->colour.b = c->b;
     o->width_scale = xdcValue;
     o->fade_time = xe4Value;
     o->fade_clock = 0.0f;

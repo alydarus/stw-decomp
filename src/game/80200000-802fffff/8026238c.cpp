@@ -136,7 +136,7 @@ static inline void anim(E *e, M44 *m) {
     if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
     else WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }
-extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
+extern "C" u8 fn_8026238c(S *s, int mode, E *o, f32 w0) {
     u32 u;
     int i;
     s->x200 = o;
@@ -220,5 +220,5 @@ extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
 
     for (s->x214 = 0; neg_minus_one(sda_m6a54, ((int *)s->x218)[s->x214]); s->x214++) {
     }
-    neg_minus_one(sda_m6a54, s->x218[0]);
+    return neg_minus_one(sda_m6a54, s->x218[0]);
 }

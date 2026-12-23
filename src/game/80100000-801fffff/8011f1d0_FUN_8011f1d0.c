@@ -2,7 +2,8 @@
 #include "match/ctx.h"
 extern char D_8032328C[];
 extern char D_803232A4[];
-void fn_8011f1d0(s32 *arg0) {
+s32 *fn_8011f1d0(s32 *arg0) {
     *arg0 = ((s32)D_8032328C);
     *arg0 = ((s32)D_803232A4);
+    return arg0;
 }

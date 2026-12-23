@@ -6,10 +6,11 @@
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct SL { int id; f32 v[4]; } SL;
 
-void fn_802809b0(SL *self, int id, const V4 *v) {
+SL *fn_802809b0(SL *self, int id, const V4 *v) {
     self->id = id;
     self->v[0] = v->x;
     self->v[1] = v->y;
     self->v[2] = v->z;
     self->v[3] = v->w;
+    return self;
 }

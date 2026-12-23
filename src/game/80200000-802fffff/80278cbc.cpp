@@ -11,7 +11,7 @@ struct H { u16 v; H(u16 x) : v(x) {} };
 struct C5 { u16 r:5; u16 g:5; u16 b:5; u16 a:1; };
 inline int c5(int x) { return x >> 3; }
 struct GC { u8 r, g, b, a; };
-struct V3 { float x, y, z, w; V3(float a, float b, float c) : x(a), y(b), z(c) {} };   /* 16-byte offset temp; w is never set and never read (the Fx ctor reads x, y, z only) */
+struct V3 { float x, y, z, w; V3(float a, float b, float c) : x(a), y(b), z(c) {} };   /* 16-byte offset temp; w gets no value and nothing reads it (the Fx ctor reads x, y, z only) */
 struct Fx { u8 a, b; u16 c; GC col; float x8, xc, x10, x14, x18; };
 struct M44 { float m[16]; };
 extern "C" void fn_80278c6c(Fx *self, u8 a, u8 b, GC col, u16 c, float x18, float x8, const V3 &v);   /* Fx ctor (this TU) */

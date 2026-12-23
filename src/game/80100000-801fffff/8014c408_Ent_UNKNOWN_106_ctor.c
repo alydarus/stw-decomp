@@ -6,7 +6,7 @@ extern char D_80316CF0[];
 extern char D_8031B858[];
 extern char D_803301E8[];
 extern char D_80323E80[];
-void fn_8014c408(char *arg0, s32 arg1, char *arg2, s32 arg3) {
+char *fn_8014c408(char *arg0, s32 arg1, char *arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80314708);
     M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
     M2C_FIELD(arg0, s16 *, 4) = 0;
@@ -41,4 +41,5 @@ void fn_8014c408(char *arg0, s32 arg1, char *arg2, s32 arg3) {
     M2C_FIELD(arg0, f32 *, 0x54) = (f32) M2C_FIELD(arg2, f32 *, 0xC);
     M2C_FIELD(arg0, s32 *, 0x58) = arg3;
     M2C_FIELD(arg0, s8 *, 0x5C) = 0;
+    return arg0;
 }

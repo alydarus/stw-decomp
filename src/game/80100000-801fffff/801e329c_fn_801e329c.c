@@ -1,6 +1,6 @@
 /* fn_801e329c @ 801e329c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued machine-tuned source (no new_var chains; the old source also
-   stored a possibly uninitialised local into bit 0x80 of +0x3c, here the literal 0).
+   stored a local that some paths left without a value into bit 0x80 of +0x3c, here the literal 0).
    Rage meter: records whether the power can fire (bit 0x08), clears the ready bit (0x10) on blocking states;
    when ready and able it fires and flags the character's kind-5 order, otherwise it can cancel the power and
    reset that order; while the power is active it counts time up to the limit and then calls fn_801e3810.

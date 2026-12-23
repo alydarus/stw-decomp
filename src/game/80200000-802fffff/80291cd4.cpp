@@ -133,7 +133,8 @@ inline V4 &V4::RotY(float a) {
     z = x0 * -s + z * c;
     return *this;
 }
-extern "C" void fn_80291cd4(O *o, const Q *q, int idx, float a, float b, float w) {
+extern "C" void fn_80291cd4(O *o, const Q *q, int idx, float a) {
+    float w;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     float step;
     int cnt;
     V4 v;

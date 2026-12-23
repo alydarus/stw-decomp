@@ -12,6 +12,7 @@
      (1 OP); re-reading the field in the condition makes the test use the CSE temporary, as in the DOL.
    - The callee masks its fourth and fifth arguments to bytes (801b1ef0 and 801b1f54).
    - .sdata2 (checked by hand): 1.0f r2-0x504c; the divisor 2.0 is the .sdata float r13-0x7d68 (sda_m7d68). */
+/* ORIGINAL READS UNSET VALUE: f6 at 801b1df8: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 struct V4 {

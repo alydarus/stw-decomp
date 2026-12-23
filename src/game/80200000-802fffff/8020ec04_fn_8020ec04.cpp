@@ -11,6 +11,7 @@
      lwzx (8020ec54..8020ec58); a plain member read puts the 0x18 in the displacement.
    Extern as the binary shows (issue #14): 8019a390 (catalogue FUN_, not matched) gets the u16 key zero-extended;
      declared with an int key as in the context drafts (a u16 parameter reschedules the prologue). */
+/* ORIGINAL READS UNSET VALUE: f31 at 8020ec90: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 template <class T, int N> struct Arr {

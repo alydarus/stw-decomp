@@ -68,8 +68,8 @@ typedef struct
 extern int sda_m662c;
 extern int Random_range(int *, int, int);
 extern void fn_800ff4b8(V3 *, float, float, float);
-extern void fn_80100528(float);
-extern void fn_800ff4c8(V3 *);
+extern float fn_80100528(float);
+extern void fn_800ff4c8(V3 *, float angle);
 extern E4 *fn_800ffa9c(char *);
 extern void fn_80100134(E4 *, u8, u8, u8, u8);
 /* Emitter switch: on start resets every particle to wait; when running, a particle whose time ran out gets a new
@@ -106,8 +106,7 @@ void fn_800eff60(Em *s, u8 on)
           int r;
           r = Random_range(&sda_m662c, -s->speed_spread, s->speed_spread);
           fn_800ff4b8(&v, 0.0f, -((float) ((s->speed + r) << 16)), 0.0f);
-          fn_80100528((((float) ((s->angle >> 16) + Random_range(&sda_m662c, -s->angle_spread, s->angle_spread))) * 3.1415927f) / 180.0f);
-          fn_800ff4c8(&v);
+          fn_800ff4c8(&v, fn_80100528((((float) ((s->angle >> 16) + Random_range(&sda_m662c, -s->angle_spread, s->angle_spread))) * 3.1415927f) / 180.0f));
           s->vx[i] = v.x / ((float) (s->full_time + s->fade_time));
           s->vy[i] = v.y / ((float) (s->full_time + s->fade_time));
           s->vangle[i] = (((65536.0f * ((float) (s->spin + Random_range(&sda_m662c, -s->spin_spread, s->spin_spread)))) * 256.0f) / ((float) (s->full_time + s->fade_time))) / 360.0f;

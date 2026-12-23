@@ -15,11 +15,11 @@ struct LightList {
     Lights lights;
     Ambient ambient;
 };
-extern "C" void fn_800e073c(Lights *, void *, void *, void *, void *, u8 id);
+extern "C" void fn_800e073c(Lights *, void *, void *, void *, void *, u8 id, float, float);
 /* takes the next light */
-extern "C" int fn_800e0304(LightList *l, void *a, void *b, void *c, void *d) {
+extern "C" int fn_800e0304(LightList *l, void *a, void *b, void *c, void *d, float f1, float f2) {
     u8 id = l->id[l->next];
-    fn_800e073c(&l->lights, a, b, c, d, id);
+    fn_800e073c(&l->lights, a, b, c, d, id, f1, f2);
     l->next++;
     return id;
 }

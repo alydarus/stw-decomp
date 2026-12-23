@@ -6,6 +6,7 @@
  */
 /* Light of the scene (17 in a row, 800df4d4). level and ratio: 800e147c. fade_time, fade_clock, brightness, owner and its uid:
  * 800e0b74. size, drawn_size, width_scale: 800e08f4 scales the sprite with them. kind 2 follows the camera (800e1370). */
+/* ORIGINAL READS UNSET VALUE: f6 at 800e1284: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "match/FP/study/fps.h"
 

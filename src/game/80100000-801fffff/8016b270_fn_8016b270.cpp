@@ -7,6 +7,7 @@
    GC 8016b2b8/e8 dispatches +0x98 on two objects; both return xyz through r3, as at 8016b200..22c.
    At 8016b364 the fourth output word comes from unsupplied f31. The final destination is a vector:
    8016b144..150 writes all four components, and caller 8016b18c..1b8 adjusts xyz. */
+/* ORIGINAL READS UNSET VALUE: f31 at 8016b364: nothing in the function sets it before the read (a fourth component left out). */
 typedef unsigned char u8;
 typedef float f32;
 struct V4 {

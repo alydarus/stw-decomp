@@ -1,4 +1,5 @@
 /* 8020a9b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020a9b8 */
+/* ORIGINAL READS UNSET VALUE: f31 at 8020a9cc, f30 at 8020a9d8, f29 at 8020a9e4, f28 at 8020a9f0, f27 at 8020a9fc, f26 at 8020aa08, f25 at 8020aa14: nothing in the function sets them before the read. */
 //CPP
 #include "match/ctx.h"
 

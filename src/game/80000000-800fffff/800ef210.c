@@ -17,8 +17,8 @@ extern void fn_801aefe0(void);
 extern void fn_801ad828(void);
 extern void fn_800f25a4(O *);
 extern void fn_800f1e80(O *);
-extern void fn_800ff5f0(void *);
-extern void fn_800ff274(void);
+extern void *fn_800ff5f0(void *);
+extern void fn_800ff274(void *);
 extern void fn_800f62c8(It *, void *);
 extern void __ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
 extern Item *__rf__19SpriteBatchIteratorFv(It *);
@@ -72,8 +72,7 @@ void fn_800ef210(O *o) {
     fn_801ad828();
     fn_800f25a4(o);
     fn_800f1e80(o);
-    fn_800ff5f0(D_80365d8c.x8);
-    fn_800ff274();
+    fn_800ff274(fn_800ff5f0(D_80365d8c.x8));
     if (o->level) {
         fn_800f62c8(&b, o->level->items);
         for (__ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &b); fn_800f6154(&e, o->level->items), __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {

@@ -7,17 +7,17 @@
 typedef unsigned char u8;
 struct Pickup;
 struct Handle { int type; int id; void *pool; };
-extern "C" int fn_800dd374(Pickup *, int);
+extern "C" int fn_800dd374(Pickup *, const void *pos, f32 scale);
 struct Pool {
     char p0[4]; u8 cap; u8 count; char p6[6]; Pickup **items;
 };
-extern "C" Handle fn_800dd128(Pool *o, int at) {
+extern "C" Handle fn_800dd128(Pool *o, const void *pos, f32 scale) {
     Handle h;
     h.type = -1;
     h.id = 0;
     h.pool = 0;
     if (o->count < o->cap) {
-        h.id = fn_800dd374(o->items[o->count], at);
+        h.id = fn_800dd374(o->items[o->count], pos, scale);
         o->count++;
         h.pool = o;
         h.type = 6;

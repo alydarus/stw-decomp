@@ -1,4 +1,5 @@
 /* 80048334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80048334 */
+/* ORIGINAL READS UNSET VALUE: f3 at 800483f0: nothing in the function sets it before the read (a fourth component left out). */
 //CPP
 #include "match/ctx.h"
 
@@ -88,7 +89,7 @@ struct Fighter {
 struct Reach { float squared[4]; };
 extern Reach D_802ebbe0;
 extern Matrix D_8034fec0;
-extern "C" u8 fn_80048334(Fighter *f, const PointRow &points, int *hit, void *, float, float, float radius);
+extern "C" u8 fn_80048334(Fighter *f, const PointRow &points, int *hit);
 /* where joint id of the fighter is */
 static inline Matrix *JointOf(Fighter *f, int id) {
     u8 slot;
@@ -101,7 +102,8 @@ static inline Matrix *JointOf(Fighter *f, int id) {
     return &f->joint[slot];
 }
 /* does one of five points come near a hand, a foot or the weapon? */
-u8 fn_80048334(Fighter *f, const PointRow &points, int *hit, void *, float, float, float radius) {
+u8 fn_80048334(Fighter *f, const PointRow &points, int *hit) {
+    float radius;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     Reach reach = D_802ebbe0;
     int i;
     Vec4 limb[4];

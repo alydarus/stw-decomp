@@ -133,7 +133,7 @@ extern "C" {
 int fn_800eabb8(DebugMenu *, int, int);
 void Take__11CameraStateFP11ModeRequest(CameraControl *, char *);
 void fn_801470b0(CameraControl *);
-void fn_80043d1c(void);
+void fn_80043d1c(void *);
 void fn_80163904(int, Fighter *);
 double cos(double);
 void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
@@ -172,8 +172,8 @@ void fn_80048be4(Fighter *, int);
 void fn_80254ff8(char *);
 void fn_8023f360(char *);
 void fn_8023f298(char *, char *, int);
-void fn_8023f2c4(char *);
-void fn_8023f2f8(char *);
+void fn_8023f2c4(char *, char *);
+void fn_8023f2f8(char *, char *);
 void fn_8023f32c(char *, char *);
 u32 EntityManager_get_scripted_master_count(char *);
 Spawner *EntityManager_get_scripted_master(char *, u32);
@@ -227,7 +227,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(&D_803a871c);
-                if (GM->x234.b6) fn_80043d1c();
+                if (GM->x234.b6) fn_80043d1c(GM);
             }
         }
         menu->on[FreeCamera] = 0;
@@ -362,7 +362,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(&D_803a871c);
-                if (GM->x234.b6) fn_80043d1c();
+                if (GM->x234.b6) fn_80043d1c(GM);
             }
         }
     }
@@ -537,10 +537,10 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             fn_8023f298(D_80447ecc, m, sda13_m6030 ? sda13_m6030->x18 : -1);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayChecked) {
-            fn_8023f2c4(D_80447ecc);
+            fn_8023f2c4(D_80447ecc, m);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayUnchecked) {
-            fn_8023f2f8(D_80447ecc);
+            fn_8023f2f8(D_80447ecc, m);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayToMovie) {
             fn_8023f32c(D_80447ecc, m);

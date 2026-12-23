@@ -10,11 +10,11 @@ extern char D_8038d9e0[];
 extern const RGB sda2_m4fdc, sda2_m4fd8;
 extern float sda2_m4fd4;
 extern void *sda_m6a54;
-extern E *fn_801b7a48(void *);
+extern E *fn_801b7a48(void *, const void *pos, void *obj, void *target, u8 bit, const void *flags, float f);
 extern u8 FUN_800e0354(void *, E *, const RGB *, int, int, float, float);
 extern void *fn_80194e68(void *, E *, int);
-void fn_801b87d4(EmitterGroup *o) {
-    E *e = fn_801b7a48(o->emitter);
+void fn_801b87d4(EmitterGroup *o, const void *pos, void *obj, void *target, u8 bit, const void *flags, float f) {
+    E *e = fn_801b7a48(o->emitter, pos, obj, target, bit, flags, f);
     RGB c2;
     RGB c1;
     if (e) {

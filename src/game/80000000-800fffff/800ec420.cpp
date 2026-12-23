@@ -16,21 +16,22 @@ public:
     char *cur;
     char p18[4];
     PackedFile();     /* 0x8000ba54 */
-    ~PackedFile();    /* 0x8000ba74 */
-    virtual void v0();
-    virtual u8 Open(char *name, int mode);
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual u8 Fill();
-    void Close();    /* 0x8000bbc8 */
+    /* vtable 0x803115f0; f_<address> is the function the table holds in that slot */
+    virtual ~PackedFile();    /* 0x8000ba74 */
+    virtual u8 Open(char *name, int mode);    /* 0x8000b0e8 */
+    virtual u8 Close();    /* 0x8000bbc8 */
+    virtual u8 f_8000bc7c();
+    virtual void f_8000c120();
+    virtual void f_8000bcac();
+    virtual u8 Fill_8000bee4();
+    virtual void f_8000c0b8();
 };
 /* the text file the menu saves to (vtable 0x80311618) */
 class TextFile : public PackedFile {
 public:
     TextFile() {}
-    ~TextFile() {}
+    virtual ~TextFile() {}    /* 0x8000c280 */
+    virtual u8 Open(char *name, int mode);    /* 0x8000b0c8 */
     /* opens a file for reading */
     u8 OpenRead(char *name) { return Open(name, 0); }
 };
@@ -86,7 +87,7 @@ static const char *earlierText[20] = {
 };
 }
 static inline char ReadChar(PackedFile *f) {
-    if (f->cur == f->end && !f->Fill()) return -1;
+    if (f->cur == f->end && !f->Fill_8000bee4()) return -1;
     return *f->cur++;
 }
 static inline u8 IsNumberChar(char c) {

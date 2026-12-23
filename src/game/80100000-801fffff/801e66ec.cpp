@@ -83,7 +83,7 @@ extern "C" {
 float Rng_float(int *);
 void fn_801e6434(Hunter *);
 void fn_800225d4(Activity *, Fighter *, Vec4 *, Vec4 *, int);
-void fn_800226bc(Activity *);
+void fn_800226bc(Activity *, void *);
 void fn_80022718(Activity *, Fighter *);
 void fn_80022560(Activity *, Fighter *, Vec4 *, int);
 u8 fn_801e6ba0(Hunter *, u8);
@@ -135,7 +135,7 @@ void fn_801e66ec(Hunter *h) {
     } else if (IsBusy(h->world->character) && h->x84 >= h->x80) {
         Grip *grip = target->grip;
         if (grip != 0 && dx * dx + dy * dy + dz * dz < 400.0f && grip->rage > 0 && (target->activity.x0.b1 || target->activity.x0.b2)) {
-            fn_800226bc(&me->activity);
+            fn_800226bc(&me->activity, target);
             h->target->activity.Interrupt();
             fn_80022718(&h->target->activity, h->fighter);
             h->xa5.b1 = 1;

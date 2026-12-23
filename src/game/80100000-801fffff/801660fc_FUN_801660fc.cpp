@@ -1,4 +1,5 @@
 /* FUN_801660fc @ 801660fc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, revised by GPT-6.2 Astra; rewritten in the shape of the Xbox partner 0x2a940) */
+/* ORIGINAL READS UNSET VALUE: f4 at 8016630c, f31 at 80166460: nothing in the function sets them before the read (a fourth component left out). */
 /* Xbox 0x2a940 (thiscall, ret 0xc, pair) makes every vector step a call into the Xbox
    V4 library; here those are the inline V4 members: 3-float constructor 0x1ad190 (w left unset), operator= 0x1ad6f0 (a
    16-byte copy returning the vector by value through a hidden result pointer, hence V4 operator= by value: the chained

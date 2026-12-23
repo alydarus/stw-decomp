@@ -1,6 +1,7 @@
 /* 801c5334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c5334; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
    skeleton_generated.h; owner and id of the activity as in gc_types.h. */
+/* ORIGINAL READS UNSET VALUE: f3 at 801c53c4, f29 at 801c5410: nothing in the function sets them before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;

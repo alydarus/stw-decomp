@@ -4,9 +4,9 @@ typedef struct S8022a20c {
     char p0[0x15];
     s8 enabled;    /* passed to Entity_set_enabled (80066724) by 8022a138 */
 } S8022a20c;
-M2C_UNK fn_8022a284();
+M2C_UNK fn_8022a284(void *);
 
 void fn_8022a20c(S8022a20c *arg0) {
     arg0->enabled = 1;
-    fn_8022a284();
+    fn_8022a284(arg0);
 }

@@ -12,7 +12,7 @@ typedef struct { char p[0x2c]; E *host; char p30[0x4c - 0x30]; struct F8 f4c; s8
 typedef struct { char p[0x14]; V4 v; } P;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
-extern u8 attacker_in_front_of(E *, float);
+extern u8 attacker_in_front_of(E *, P *, float);
 extern int Rng_int(R *, int);
 static inline float sq(v) float v; { return v * v; }
 static inline float len2(V4 *v) {
@@ -28,7 +28,7 @@ u8 fn_80131018(O *o, P *t) {
     float dy;
     float dz;
     if (o->f4c.a0) return 1;
-    if (!attacker_in_front_of(o->host, 0.0f)) return 0;
+    if (!attacker_in_front_of(o->host, t, 0.0f)) return 0;
     if (o->host->f30c.a3) return 0;
     dy = o->host->v.y - t->v.y;
     dx = o->host->v.x - t->v.x;

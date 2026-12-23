@@ -18,7 +18,7 @@ typedef struct T {
     f32 radius;
 } T;
 
-void fn_801477f8(T *t, unsigned int k, V4 pos) {
+void fn_801477f8(T *t, unsigned int k, const V4 *pos) {
     switch (k) {
     case 0:
         t->duration = 5.0f;
@@ -120,9 +120,9 @@ void fn_801477f8(T *t, unsigned int k, V4 pos) {
         t->radius = 0.0f;
         break;
     }
-    t->pos.x = pos.x;
-    t->pos.y = pos.y;
-    t->pos.z = pos.z;
-    t->pos.w = pos.w;
+    t->pos.x = pos->x;
+    t->pos.y = pos->y;
+    t->pos.z = pos->z;
+    t->pos.w = pos->w;
     t->remaining = t->duration;
 }

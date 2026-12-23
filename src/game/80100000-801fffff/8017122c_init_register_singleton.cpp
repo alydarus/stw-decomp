@@ -83,7 +83,7 @@ struct Mgr20 { char x0[0x20]; O *x20; };
 extern Mgr3c D_803C2AC0;
 extern Mgr24 D_803C2B00;
 extern Mgr20 D_803C2B28;
-extern "C" void fn_80066840();
+extern "C" void fn_80066840(void *);
 extern "C" void fn_8017122c(Single *p) {
     p->x28 = 0.0f;
     p->x2c = 0;
@@ -92,6 +92,6 @@ extern "C" void fn_8017122c(Single *p) {
     D_803C2AC0.x3c = q;
     D_803C2B00.x24 = q;
     D_803C2B28.x20 = q;
-    fn_80066840();
+    fn_80066840(p);
     q->v70();
 }

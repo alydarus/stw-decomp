@@ -7,6 +7,7 @@
 // leaves w unset (as 8024cb14/8020ec04).
 // Evidence: bone_mtx(c, 9) folds the id < 0x23 test and reads bone_map[9] (+0x62d), as the catalogued source did.
 /* 80090dd8 stores undefined f31 as pos.w; 80065fd8 reads it. 80065f8c narrows r6 to a priority byte and 80065ff0 forwards r5 as the colour argument. */
+/* ORIGINAL READS UNSET VALUE: f31 at 80090dd8: nothing in the function sets it before the read (a fourth component left out). */
 /* 80090e28 multiplies the page index by 0xa80. Slot 5 starts at +0x34d4. The menu at +0x58a8 is reset through +0x2af (80091880). */
 #include "match/ctx.h"
 #include "include/gc_types.h"

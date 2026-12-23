@@ -23,9 +23,12 @@ static const char *const pre_aram[] = {
 };
 extern int sda13_p, sda13_l, sda13_m61c8;
 void OSPanic(const char *, int, const char *, ...);
-void fn_80268964(int n) {
+int fn_80268964(int n) {
+    int start;
     int sz = (n + 31) & ~31;
     sda13_m61c8 = sz;
     if (sda13_p + sda13_m61c8 >= sda13_l) OSPanic("gc_aram.cpp", 0x2f, "ARAM FULL");
-    sda13_p = sda13_p + sda13_m61c8;
+    start = sda13_p;
+    sda13_p = start + sda13_m61c8;
+    return start;
 }

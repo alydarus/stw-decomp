@@ -9,7 +9,7 @@
 typedef unsigned short u16; typedef unsigned char u8;
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct GC { u8 r, g, b, a; };
-struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };   /* 16-byte offset temp; w is never set and never read (the ctor reads x, y, z only) */
+struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };   /* 16-byte offset temp; w gets no value and nothing reads it (the ctor reads x, y, z only) */
 struct Fx { u8 e; u8 p1; u16 a, b; GC col; u16 d; float xc, x10, x14, x18, x1c; };
 extern "C" void fn_801fd258(Fx *self, u16 a, int n5, u16 b, GC col, u16 d, int n9, const V4 &v, float x1c, float f2, float xc, u8 e);   /* Fx ctor (this TU) */
 H g1(0x7fff);

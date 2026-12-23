@@ -25,6 +25,7 @@
  * GC 800d11e8 calls FUN_80077eb8 at 80077eb8.
  */
 /* 80077eb8 draws a text and returns the handle that 800765fc gives back. */
+/* ORIGINAL READS UNSET VALUE: f31 at 800d0ffc: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 struct V4 {

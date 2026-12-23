@@ -7,12 +7,12 @@ extern InputHolder D_80365D8C;
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { char p[8]; float f8, fc, f10, f14, f18, f1c, f20; u8 b24; char q[0x29]; short max_health; char r[0xd0 - 0x50]; char score[0x2ec - 0xd0]; MoveStick *input; Sticks *sticks; int x2f4; } O;
 typedef struct Character { char p0[0x310]; char health[4]; } Character;
-extern void fn_80056908(void);
+extern void fn_80056908(void *);
 extern void fn_8005697c(void *, void *);
 extern void fn_80057fbc(void *);
 extern void fn_800a22cc(void *, int);
 void fn_8005686c(O *o, Character *c) {
-    fn_80056908();
+    fn_80056908(o);
     o->input = &D_80365D8C.device.move;
     o->sticks = &D_80365D8C.device.sticks;
     fn_8005697c(o, c);

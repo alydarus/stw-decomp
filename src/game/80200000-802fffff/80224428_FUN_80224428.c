@@ -6,8 +6,8 @@ typedef struct EffectManager {
     char p0[0x188];
     Blasts blasts;
 } EffectManager;
-M2C_UNK fn_802233e4(Blasts *);
+M2C_UNK fn_802233e4(Blasts *, const void *pos, u8, f32);
 
-void fn_80224428(EffectManager *arg0) {
-    fn_802233e4(&arg0->blasts);
+void fn_80224428(EffectManager *arg0, const void *pos, u8 flag, f32 a) {
+    fn_802233e4(&arg0->blasts, pos, flag, a);
 }

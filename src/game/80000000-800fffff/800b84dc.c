@@ -14,7 +14,7 @@ struct HullSet;
 extern u8 fn_800b80f4(const struct HullSet *, const Vec3 *, HullHit *, int, float);
 extern float fabsf_ptr(float *);
 
-void fn_800b84dc(const struct HullSet *set, const Vec3 *p, HullHit *hit, int list, Vec3 *out, float radius)
+u8 fn_800b84dc(const struct HullSet *set, const Vec3 *p, HullHit *hit, int list, Vec3 *out, float radius)
 {
     if (fn_800b80f4(set, p, hit, list, radius)) {
         float distance = (hit->plane->x * p->x + hit->plane->y * p->y + hit->plane->z * p->z)
@@ -28,5 +28,5 @@ void fn_800b84dc(const struct HullSet *set, const Vec3 *p, HullHit *hit, int lis
         out->y += dy;
         out->z += dz;
     }
-    fn_800b80f4(set, p, hit, list, 0.0f);
+    return fn_800b80f4(set, p, hit, list, 0.0f);
 }

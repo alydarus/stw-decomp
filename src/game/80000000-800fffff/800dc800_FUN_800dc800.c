@@ -1,7 +1,7 @@
 /* FUN_800dc800 @ 800dc800  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_800dcadc();
+M2C_UNK fn_800dcadc(void *);
 
-void fn_800dc800(void) {
-    fn_800dcadc();
+void fn_800dc800(void *t) {
+    fn_800dcadc(t);
 }

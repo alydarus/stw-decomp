@@ -30,7 +30,7 @@ void fn_80029264(T *, void *, int);
 void fn_80028d90(T *, void *);
 void fn_80058058(void *, int, int, int, int, int, int);
 void fn_8018a99c(void *, int);
-void fn_8018a870(void *);
+void fn_8018a870(void *, int);
 void __dt__8ActivityFv(T *, int);
 }
 static inline u8 valid(T *t) {
@@ -71,7 +71,7 @@ extern "C" T *fn_80027898(T *t) {
                 w->flags5d1.b1 = 0;
                 if (w->flags5d1.b0) {
                     if (w->char_type != 0) fn_8018a99c(D_803c6124, (int)(w));
-                    else fn_8018a870(D_803c6124);
+                    else fn_8018a870(D_803c6124, (int)(w));
                 }
                 t->x4->attack_target = 0;
                 t->x4->flags235.b4 = 0;

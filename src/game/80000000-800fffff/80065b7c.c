@@ -3,12 +3,12 @@
 typedef unsigned char u8;
 typedef signed char s8;
 extern int *sda13_m7538;
-extern void fn_80071c04(int *, int, int *, int, u8 *);
+extern void fn_80071c04(int *, int, f32, int *, int, u8 *);
 extern void GridElement_add_light(int, int);
-void fn_80065b7c(int a, int b, int c) {
+void fn_80065b7c(int a, int b, int c, f32 r) {
     u8 cnt;
     int arr[9];
     s8 i;
-    fn_80071c04(sda13_m7538, c, arr, 9, &cnt);
+    fn_80071c04(sda13_m7538, c, r, arr, 9, &cnt);
     for (i = 0; i < cnt; i++) GridElement_add_light(arr[i], b);
 }

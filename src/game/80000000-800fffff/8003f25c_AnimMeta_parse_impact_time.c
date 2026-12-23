@@ -1,4 +1,5 @@
 /* AnimMeta_parse_impact_time @ 8003f25c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* ORIGINAL READS UNSET VALUE: f30 at 8003f3c8: nothing in the function sets it before the read (a fourth component left out). */
 /* The original stores f30 at 8003f3c8 without assigning it in this function (the fourth offset component). */
 /* 8003cc60 (anim_db.cpp) finds "ANIM_METADATA_IMPACT_TIME" in the metadata text of a .ANM file and calls this.
    Fields named by the keywords read into them ("FRAMES_TO_IMPACT " at 80315fb0, "Z_OFFSET_TO_IMPACT ");

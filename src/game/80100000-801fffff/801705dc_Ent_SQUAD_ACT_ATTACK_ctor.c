@@ -30,7 +30,7 @@ extern char D_80316CF0[];
 extern char D_80311D24[];
 extern char D_8032B2B8[];
 extern char D_8032B18C[];
-void fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+SquadAct *fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->vtbl = D_80314708;
     arg0->vtbl = D_80316CF0;
     arg0->x4 = 0;
@@ -54,4 +54,5 @@ void fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->x70 = arg4;
     arg0->x68 = 0;
     arg0->x6c = 0;
+    return arg0;
 }

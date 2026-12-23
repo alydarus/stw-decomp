@@ -23,7 +23,7 @@ extern struct { char p[0x61]; u8 x61; } D_803a64dc;
 typedef struct Cell { char b[0x110]; } Cell;
 typedef Cell Row[40];
 extern Row *sda_m7538;
-extern void fn_800461a8(O *, V4 *);
+extern void fn_800461a8(O *, V4 *, u8);
 extern void fn_8006d630(void *, O *, V4 *, const V4 *);
 extern void fn_8006e0ac(void *, O *, V4 *, const V4 *);
 extern void fn_8006d83c(void *, O *, V4 *, const V4 *);
@@ -88,7 +88,7 @@ void fn_80045e44(O *o, const V4 *p, u8 k) {
         t.y = p->y;
         t.z = p->z;
         t.w = p->w;
-        fn_800461a8(o, &t);
+        fn_800461a8(o, &t, k);
         o->pos.x = t.x;
         o->pos.y = t.y;
         o->pos.z = t.z;

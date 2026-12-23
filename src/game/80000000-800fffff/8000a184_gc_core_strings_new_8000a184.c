@@ -24,7 +24,7 @@ static const char *const pre_802df2c0[] = {
 };
 
 extern char D_80311570[];
-void fn_80268b30(int, int, int, int, int);
-void fn_8000a184(int a0) {
-    fn_80268b30(a0, ((int)D_80311570), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
+void *fn_80268b30(int, int, int, int, int);
+void *fn_8000a184(int a0) {
+    return fn_80268b30(a0, ((int)D_80311570), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
 }

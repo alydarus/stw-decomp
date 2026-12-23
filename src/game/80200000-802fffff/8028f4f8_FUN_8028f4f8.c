@@ -8,7 +8,7 @@ typedef struct World {
     void *player;
 } World;
 extern World D_80358F58;
-void fn_80056090(void *);
+void fn_80056090(void *, int);
 void fn_80056358(void *);
 
 void fn_8028f4f8(void *c, int mode) {
@@ -16,5 +16,5 @@ void fn_8028f4f8(void *c, int mode) {
         fn_80056358(D_80358F58.player);
         return;
     }
-    fn_80056090(D_80358F58.player);
+    fn_80056090(D_80358F58.player, mode);
 }

@@ -6,11 +6,11 @@ extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 
 struct Entity { virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14(); virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable(); virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38(); virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C(); virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60(); virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74(); virtual void f78(); virtual ~Entity() { a = 0; b = 0; } int p4, a, b; };
-struct F : Entity { virtual ~F() {} };
-struct G : F { virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */ virtual void f30(); /* 0x801cfc4c */ virtual ~G() {} };
+struct Entity_8031B858 : Entity { virtual ~Entity_8031B858() {} };
+struct Entity_803301E8 : Entity_8031B858 { virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */ virtual void f30(); /* 0x801cfc4c */ virtual ~Entity_803301E8() {} };
 struct M0 { char d[8]; };
 struct M1 : M0 { virtual ~M1() {} };
 struct M2 : M1 { virtual ~M2() {} };
-struct N_801bf5b4 : G { char pad[0x34]; M2 m; char pad2[0xb0 - 0x44 - sizeof(M2)]; N_801bf5b4 *next; virtual ~N_801bf5b4(); };
+struct N_801bf5b4 : Entity_803301E8 { char pad[0x34]; M2 m; char pad2[0xb0 - 0x44 - sizeof(M2)]; N_801bf5b4 *next; virtual ~N_801bf5b4(); };
 extern N_801bf5b4 *sda13_m6908;
 N_801bf5b4::~N_801bf5b4() { if (sda13_m6908 == this) sda13_m6908 = next; else { N_801bf5b4 *p = sda13_m6908; while (p->next != this) p = p->next; p->next = next; } }

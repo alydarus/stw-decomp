@@ -3,15 +3,15 @@
 extern char D_8033D0EC[];
 s32 __dt__8ActivityFv(s32, s32);
 s32 fn_800563b8(s32);
-s32 fn_80237278(s32);
+s32 fn_80237278(s32, float);
 s32 fn_80237780(s32, s32);
 u8 fn_80239188(s32);
-char *fn_80236638(char *arg0) {
+char *fn_80236638(char *arg0, float w) {
     char *temp_r3;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0xC) = ((s32)D_8033D0EC);
-        fn_80237278((s32) arg0);
+        fn_80237278((s32) arg0, w);
         if ((((u8) M2C_FIELD(arg0, u8 *, 0x3C) >> 7U) & 1) && (fn_80239188((s32) arg0) != 0)) {
             fn_80237780((s32) arg0, 0);
         }
