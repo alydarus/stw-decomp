@@ -16,7 +16,7 @@ typedef struct { char pad[0x14]; Colour4 fog_colour; char q[0x3c - 0x18]; int x3
 typedef struct { char pad[0x38]; LightingParams current; } SceneLightingState;
 extern FogState D_803849c8;
 extern char D_8035a138[];
-extern void fn_8006521c(void *);
+extern void fn_8006521c(void *, const LightingParams *);
 static inline void set_fog(Colour4 c, int fog) {
     D_803849c8.fog_colour.r = c.r;
     D_803849c8.fog_colour.g = c.g;
@@ -25,22 +25,22 @@ static inline void set_fog(Colour4 c, int fog) {
     D_803849c8.x3c = 16;
     D_803849c8.fog = fog;
 }
-void fn_80205b78(SceneLightingState *o, const LightingParams s) {
-    fn_8006521c(D_8035a138);
-    set_fog(s.fog_colour, s.fog);
-    o->current.sun_pos[0] = s.sun_pos[0];
-    o->current.sun_pos[1] = s.sun_pos[1];
-    o->current.sun_pos[2] = s.sun_pos[2];
-    o->current.sun_pos[3] = s.sun_pos[3];
-    o->current.sun_target[0] = s.sun_target[0];
-    o->current.sun_target[1] = s.sun_target[1];
-    o->current.sun_target[2] = s.sun_target[2];
-    o->current.sun_target[3] = s.sun_target[3];
-    o->current.colours.sun_rg = s.colours.sun_rg;
-    o->current.colours.sun_b = s.colours.sun_b;
-    o->current.colours.ambient_rg = s.colours.ambient_rg;
-    o->current.colours.ambient_b = s.colours.ambient_b;
-    o->current.colours.shadow = s.colours.shadow;
-    o->current.fog = s.fog;
-    *(u32 *)&o->current.fog_colour = *(u32 *)&s.fog_colour;
+void fn_80205b78(SceneLightingState *o, const LightingParams *s) {
+    fn_8006521c(D_8035a138, s);
+    set_fog(s->fog_colour, s->fog);
+    o->current.sun_pos[0] = s->sun_pos[0];
+    o->current.sun_pos[1] = s->sun_pos[1];
+    o->current.sun_pos[2] = s->sun_pos[2];
+    o->current.sun_pos[3] = s->sun_pos[3];
+    o->current.sun_target[0] = s->sun_target[0];
+    o->current.sun_target[1] = s->sun_target[1];
+    o->current.sun_target[2] = s->sun_target[2];
+    o->current.sun_target[3] = s->sun_target[3];
+    o->current.colours.sun_rg = s->colours.sun_rg;
+    o->current.colours.sun_b = s->colours.sun_b;
+    o->current.colours.ambient_rg = s->colours.ambient_rg;
+    o->current.colours.ambient_b = s->colours.ambient_b;
+    o->current.colours.shadow = s->colours.shadow;
+    o->current.fog = s->fog;
+    *(u32 *)&o->current.fog_colour = *(u32 *)&s->fog_colour;
 }
