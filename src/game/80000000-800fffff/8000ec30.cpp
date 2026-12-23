@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct Own;
+struct Character;
 struct M188 {
 char p[0x78];
 void *x78;
@@ -25,14 +25,14 @@ u8 x2a;
 };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
-extern "C" void *fn_8005650c(struct Own *);
-extern "C" void fn_80056324(struct Own *);
+extern "C" void *fn_8005650c(struct Character *);
+extern "C" void fn_80056324(struct Character *);
 extern "C" G8 *fn_8005cf7c(void *);
 extern "C" int Rng_int(int *, int);
 extern char D_80358f58[];
 extern Gd D_803a7ed0;
 extern int sda_m6630;
-struct Own {
+struct Character {
     char p0[0xbc];
 Bc *xbc;
 char pc0[0xe0 - 0xc0];
@@ -92,22 +92,22 @@ u8 s1 : 1;
 enum Id { ID_A = 0x1b, ID_B = 0x1c };
 struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Own *x4;
+    Character *x4;
     Id x8;
     virtual ~Base_80311958();
-    Base_80311958(Own *o, int m) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(m == 2 ? ID_B : ID_A) {}
+    Base_80311958(Character *o, int m) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(m == 2 ? ID_B : ID_A) {}
 };
 struct Mid_8031bc48 : Base_80311958 {
     virtual void v0();
-    Mid_8031bc48(Own *o, int m) : Base_80311958(o, m) {}
+    Mid_8031bc48(Character *o, int m) : Base_80311958(o, m) {}
 };
 struct Der_803116a4 : Mid_8031bc48 {
     int x10;
     f32 x14;
     virtual ~Der_803116a4();
-    Der_803116a4(Own *o, int m);
+    Der_803116a4(Character *o, int m);
 };
-Der_803116a4::Der_803116a4(Own *o, int m) : Mid_8031bc48(o, m) {
+Der_803116a4::Der_803116a4(Character *o, int m) : Mid_8031bc48(o, m) {
     int a, b2;
     x14 = 0.0f;
     if (m == 1) {

@@ -14,8 +14,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct E8 { int a, b; };
-struct V { int n; E8 *d; int push(const E8 &v); };
+struct E { int a, b; };
+struct V_801a7980 { int n; E *d; int push(const E &v); };
 struct Node { char p0[0xc]; short xc; int Index() const { return xc; } char p1[0xe4 - 0xe]; Node *next; Node *prev; };
 struct Rec { char p0[4]; float max_start_rel_rate; char p1[0x28 - 8]; int emissions; /* 2: synchronised */ char p2c[4]; u8 start_mid_flow; char p31[3]; int last_sample; char p2[0x44 - 0x38]; };
 struct Tab { char p0[0xc]; Rec *xc; Rec *get(u16 i) { return &xc[i]; } };
@@ -25,12 +25,12 @@ struct Xform { float f[8]; };
 template <class T> struct Table { T *item; T &operator[](int i) { return item[i]; } };
 struct O {
     char p0[4]; int x4; int x8; char pc[0x10 - 0xc]; Node *emitter; Table<Xform> box; Node **order; char p1c[0x38 - 0x1c];
-    Tab *library; char p3c[4]; V mid_flow;
+    Tab *library; char p3c[4]; V_801a7980 mid_flow;
 };
 extern float sda_m7528;
 extern "C" void fn_801a780c(Tmp *, Cnt *);
 extern "C" void fn_801a6be0(float, float, Node *, void *, int, short, short, u16, Rec *, Tmp *, struct Xform *, Node *);
-extern "C" void fn_801a5d50(Node *, Tab *, E8 *, struct Xform *);
+extern "C" void fn_801a5d50(Node *, Tab *, E *, struct Xform *);
 extern "C" void fn_801a7714(Node *);
 static inline short rnd(float f) {
     int r;
@@ -78,7 +78,7 @@ extern "C" int fn_801a54cc(O *o, void *p2, u16 p3, Cnt *c) {
     short off;
     short i;
     Node *e;
-    E8 acc;
+    E acc;
     Tmp t;
     float k;
     Rec *rec = o->library->get(p3);
@@ -113,7 +113,7 @@ extern "C" int fn_801a54cc(O *o, void *p2, u16 p3, Cnt *c) {
         }
         walk(o, first);
         {
-            E8 cp = acc;
+            E cp = acc;
             return o->mid_flow.push(cp);
         }
     }

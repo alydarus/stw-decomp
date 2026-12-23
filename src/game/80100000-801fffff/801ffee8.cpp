@@ -53,7 +53,7 @@ struct P {
 };
 struct B1 { u8 b; B1() : b(0) {} };
 struct BF { u8 b7 : 1; u8 r : 7; };
-struct O_801ffee8 {
+struct Plasma {
     P x0;
     int x10;
     E54 a[8];
@@ -68,11 +68,11 @@ struct O_801ffee8 {
     int x73c, x740;
     BF x744;
     int x748, x74c;
-    O_801ffee8();
+    Plasma();
     void f1();
     void f2();
 };
-O_801ffee8::O_801ffee8() {
+Plasma::Plasma() {
     x73c = 0;
     x740 = 0;
     x744.b7 = 0;

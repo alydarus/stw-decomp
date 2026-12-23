@@ -6,9 +6,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" void *CopyBytes(void *, const void *, u32);
-struct F {
-    F();
-    ~F();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *end;
     char *xc;
@@ -41,7 +41,7 @@ extern char D_8031bc78[];
 extern "C" void fn_80007d68(T *, char *);
 extern "C" char *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" void Close__10PackedFileFv(F *);
+extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *fn_80268b30(u32, char *, const char *, int, int);
@@ -81,7 +81,7 @@ extern "C" void fn_800a9b5c(O *o, char *name) {
     char *buf;
     o->xc = Alloc(strlen(name) + 1);
     strcpy(o->xc, name);
-    F f;
+    PackedFile f;
     fn_80007d68(&tmp, name);
     ok = f.Open(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);

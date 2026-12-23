@@ -27,13 +27,13 @@ struct NameMult { const char *name; int mult; };
 static NameMult sEffects[3] = { { "app_projectile", 8 }, { "app_torch", 8 }, { "app_smoke", 8 } };
 extern "C" int stricmp(const char *, const char *);
 struct E8 { u32 key; int val; E8(u32 k, int v) { key = k; val = v; } };
-struct Loc {
+struct ElementArray {
     int x0, x4;
-    Loc() { x4 = 0; x0 = 0; }
-    ~Loc();
+    ElementArray() { x4 = 0; x0 = 0; }
+    ~ElementArray();
     void add(const E8 &e);
 };
-struct Sub { void set(const Loc &l); char pad[0x1c - 0]; };
+struct Sub { void set(const ElementArray &l); char pad[0x1c - 0]; };
 struct Buf {
     V4 *data;
     int n;
@@ -80,7 +80,7 @@ void Self::Init(u16 count, const List *list)
         }
     }
     u16 c = count;
-    Loc loc;
+    ElementArray loc;
     int k;
     for (k = 0; k < 3; k++) {
         loc.add(E8(t[k].g, c * sEffects[k].mult));

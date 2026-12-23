@@ -7,7 +7,7 @@
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Tm { char d[0x10]; };
-struct Owner {
+struct Character {
     char p0[0xe0];
     Tm tm;
     char pf0[0x194 - 0xf0];
@@ -22,11 +22,11 @@ extern "C" void fn_8007b3ec(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0(); virtual ~Activity();
-    Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
-static inline void loop(Owner *o, int id) {
+static inline void loop(Character *o, int id) {
     if (o->anim_flags.b0) fn_8007b3ec(&o->tm);
     o->anim_id = id;
     o->anim_time = 0.0f;
@@ -39,9 +39,9 @@ static inline void loop(Owner *o, int id) {
     FUN_800abb38(&o->tm, &o->tm);
 }
 
-struct M1 : Activity { M1(Owner *o, int i) : Activity(o, i) {} virtual ~M1(); virtual void d1(); };
-struct M2_8031bc20 : M1 { M2_8031bc20(Owner *o); virtual ~M2_8031bc20(); virtual void d2(); };
-M2_8031bc20::M2_8031bc20(Owner *o) : M1(o, 0x52) {
+struct M1 : Activity { M1(Character *o, int i) : Activity(o, i) {} virtual ~M1(); virtual void d1(); };
+struct Activity_800a39c8 : M1 { Activity_800a39c8(Character *o); virtual ~Activity_800a39c8(); virtual void d2(); };
+Activity_800a39c8::Activity_800a39c8(Character *o) : M1(o, 0x52) {
     o->state30c.b5 = 1;
     f1 = 0;
     f2 = 0;

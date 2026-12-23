@@ -7,7 +7,7 @@ inline void operator delete(void *p) { fn_80268d78(p); }
 struct Character;
 struct Vec { int *p; int n; };
 struct AnimPlayer { char p0[0xa8]; ~AnimPlayer(); };
-struct Tail { char p0[0x60]; ~Tail(); };
+struct Highlights { char p0[0x60]; ~Highlights(); };
 struct Combo { char p0[0x1f0]; ~Combo(); };
 extern "C" void fn_80043e48(Character *);
 extern "C" void f__10T_80043f54Fv(Character *);
@@ -58,7 +58,7 @@ struct Character : Entity {
     VecC x588;
     VecD x590;
     char p598[0x8a8];
-    Tail xe40;
+    Highlights xe40;
     virtual void f10();    /* 0x80049d14 */
     virtual void f14();    /* 0x80049d18 */
     virtual void Trigger(Entity *who);    /* 0x80043c64 */

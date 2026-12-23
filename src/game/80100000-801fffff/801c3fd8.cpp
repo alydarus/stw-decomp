@@ -4,16 +4,16 @@
 
 #include "match/ctx.h"
 struct Tm { char d[0x10]; };
-struct Owner { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int n; float x198; float x19c; float x1a0; float x1a4; int n2; int state;
+struct Character { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int n; float x198; float x19c; float x1a0; float x1a4; int n2; int state;
     unsigned char b7 : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
 extern "C" void fn_8007b3ec(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity {
     unsigned short flags;
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0();
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -25,9 +25,9 @@ struct Activity {
 struct D_8032ff8c : Activity {
     int x10;
     virtual void d0();
-    D_8032ff8c(Owner *o, int x);
+    D_8032ff8c(Character *o, int x);
 };
-D_8032ff8c::D_8032ff8c(Owner *o, int x) : Activity(o, 0x61) {
+D_8032ff8c::D_8032ff8c(Character *o, int x) : Activity(o, 0x61) {
     o->c5 = 1;
     ((BF *)this)->f6 = 0;
     ((BF *)this)->f5 = 0;

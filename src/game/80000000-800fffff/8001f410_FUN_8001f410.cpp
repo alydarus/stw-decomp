@@ -17,9 +17,9 @@ struct Activity {
 struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Activity_80026788 : Activity { Activity_80026788(Character *, Hit *, const V4 *, int, u8); virtual ~Activity_80026788(); };    /* constructor 0x80026788 */
+struct HitReaction : Activity { HitReaction(Character *, Hit *, const V4 *, int, u8); virtual ~HitReaction(); };    /* constructor 0x80026788 */
 extern "C" void fn_8001f410(ActivitySlot *slot, const V4 *p1, int p2, u8 p3) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_80026788(slot->owner, 0, p1, p2, p3);
+    new (slot->storage) HitReaction(slot->owner, 0, p1, p2, p3);
     fn_80022bb8(slot->storage, 0);
 }

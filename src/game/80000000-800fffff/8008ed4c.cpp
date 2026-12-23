@@ -23,9 +23,9 @@ static const char *earlierText[9] = {
     "variation_%d\\",
     " %n", "%s%n", "mutiweighted", " %d", "standard", "shiney", "metallic",
 };
-struct F {
-    F();
-    ~F();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *x8;
     int xc;
@@ -72,7 +72,7 @@ extern "C" void fn_8008ed4c(FileName *fileName) {
     if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
     else scpy(path, "");
     strcat(path, "ENTITIES\\character_progression.txt");
-    F f;
+    PackedFile f;
     fn_80007d68(&tmp, path);
     f.Open(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);

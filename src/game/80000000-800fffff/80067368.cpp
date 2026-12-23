@@ -7,8 +7,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 extern "C" void CopyBytes(void *, u32, u32);
-struct F {
-    F(); ~F(); void close();
+struct PackedFile {
+    PackedFile(); ~PackedFile(); void close();
     char p0[4]; u32 start; u32 end; u32 base; char p10[4]; u32 cur; char p18[4];
     virtual void v0(); virtual u8 open(char *, int); virtual void v2(); virtual void v3(); virtual void v4(); virtual int fill(void *, u32); virtual void v6(); virtual void refill();
     int read(void *dst, u32 n) {
@@ -88,8 +88,8 @@ static const char *earlierText[14] = {
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
 }
-static inline u8 vopen(F *s, char *n) { return s->open(n, 0); }
-static inline void seek(F *s, u32 off) {
+static inline u8 vopen(PackedFile *s, char *n) { return s->open(n, 0); }
+static inline void seek(PackedFile *s, u32 off) {
     s->cur = s->base + off;
     if (s->cur < s->start || s->end <= s->cur) s->refill();
 }
@@ -99,7 +99,7 @@ static inline void swap(void *d, u32 n) {
     for (; p < e; p++) *p = (*p >> 24) | ((*p >> 8) & 0xff00) | ((*p << 8) & 0xff0000) | (*p << 24);
 }
 extern "C" void fn_80067368(O *o) {
-    F *pf;
+    PackedFile *pf;
     char name[0x100];
     L l;
     H *h;
@@ -115,7 +115,7 @@ extern "C" void fn_80067368(O *o) {
     o->x3f4c = 0;
     o->x3eec = 0;
     fn_8006b3d8();
-    F f;
+    PackedFile f;
     if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
     else scpy(name, "");
     strcat(name, "ENTITIES\\TEST.ENT");

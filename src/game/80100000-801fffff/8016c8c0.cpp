@@ -14,7 +14,7 @@ struct Buf {
 struct PackedFile : Buf {
     PackedFile();
     ~PackedFile();
-    void close();
+    void Close();
     virtual void v0(); virtual u8 open(char *, int); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual u8 fill();
 };
 struct FS : PackedFile {
@@ -143,5 +143,5 @@ extern "C" void fn_8016c8c0(void *self, char *name) {
             sda_m6ba8.x4 = 1;
         }
     }
-    f.close();
+    f.Close();
 }

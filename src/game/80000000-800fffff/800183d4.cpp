@@ -83,7 +83,7 @@ unsigned char x3d;
     void f(float dt);
     void f(float dt, unsigned char *out);
     void g(float dt);
-    void upd();
+    void Update();
 };
 /* target(): first entry of the owner target list x570 (DOL loads owner->x570[0] before g_player, 800183d4+0x71c) */
 static inline void *target(Owner *o) { return *OX(o, 0x570, void **); }
@@ -98,7 +98,7 @@ static inline f32 angto(A_800183d4 *a) {
     a->x28 = dx * dx + dz * dz;
     return r;
 }
-void A_800183d4::upd() {
+void A_800183d4::Update() {
     unsigned char out;
     f32 dt;
     f32 lim;

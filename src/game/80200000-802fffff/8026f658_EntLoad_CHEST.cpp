@@ -58,15 +58,15 @@ struct Record {
     int p74;
     int x78, x7c, x80;
 };
-class Object_80228be8 {
+class D_8033a7a4 {
 public:
     char p0[0x108];
-    Object_80228be8();    /* 0x80228be8 */
+    D_8033a7a4();    /* 0x80228be8 */
     void setup(const Setup &s);    /* 0x80228d5c */
 };
-extern "C" Object_80228be8 *fn_8026f658(Loader *loader, Record **record) {
+extern "C" D_8033a7a4 *fn_8026f658(Loader *loader, Record **record) {
     Record *r = *record;
-    Object_80228be8 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_80228be8;
+    D_8033a7a4 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8033a7a4;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x18;

@@ -15,7 +15,7 @@ struct M { char p[0xc]; f32 xc; char p10[0xc]; f32 x1c; char p20[0xc]; f32 x2c; 
 struct Q { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[0x62d - 0x625]; u8 x62d; };
 struct B { F8 b0; char p1[0x2c - 1]; unsigned int x2c; };
 struct V3 { f32 x, y, z; };
-struct A {
+struct Character {
     char p0[0x14];
     f32 x14, x18, x1c;
     char p20[0x50 - 0x20];
@@ -45,24 +45,24 @@ extern "C" {
 void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 void fn_80055d18(B *);
-void fn_80056324(A *);
-struct Ob2 *fn_8005650c(A *);
-void fn_8000f84c(f32 *, A *, V4 *);
+void fn_80056324(Character *);
+struct Ob2 *fn_8005650c(Character *);
+void fn_8000f84c(f32 *, Character *, V4 *);
 void fn_800dfe78(char *, V4 *, f32);
 void fn_800e0204(char *, V4 *, f32);
-void fn_800404ac(A *);
+void fn_800404ac(Character *);
 }
 struct Ob2 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual V3 *f98(); };
 struct Root {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *x4;
+    Character *x4;
     int x8;
     virtual ~Root();
-    Root(A *a, int t) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(t) {}
+    Root(Character *a, int t) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(t) {}
 };
 struct Mid_8031bc48 : Root {
     virtual void v1();
-    Mid_8031bc48(A *a, int t) : Root(a, t) {}
+    Mid_8031bc48(Character *a, int t) : Root(a, t) {}
 };
 struct Der_8031bc0c : Mid_8031bc48 {
     f32 x10;
@@ -75,7 +75,7 @@ struct Der_8031bc0c : Mid_8031bc48 {
     F8 f2c;
     F8 f2d;
     virtual void v1();
-    Der_8031bc0c(A *a, int x14, unsigned int x1c, unsigned int x20, int type);
+    Der_8031bc0c(Character *a, int x14, unsigned int x1c, unsigned int x20, int type);
     void clr2d() { f2d.a0 = 0; f2d.a1 = 0; f2d.a2 = 0; f2d.a3 = 0; }
     void f4300(unsigned int);
     void f461c();
@@ -85,7 +85,7 @@ struct Der_8031bc0c : Mid_8031bc48 {
         else { f461c(); f4498(); }
     }
 };
-static inline void setState(A *p, int s, int n) {
+static inline void setState(Character *p, int s, int n) {
     if (p->f1b0.a0) fn_8007b3ec(p->xe0);
     p->x1ac = s;
     p->x198 = 0.0f;
@@ -98,14 +98,14 @@ static inline void setState(A *p, int s, int n) {
     FUN_800abb38(p->xe0, p->xe0);
 }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-static inline M *getm(A *e) {
+static inline M *getm(Character *e) {
     int idx;
     if (e->x188 == 0) return &D_8038b718;
     idx = e->x188->x62d;
     if (idx >= e->x188->x4) idx = e->x188->x624;
     return &e->x18c[(u8)idx];
 }
-Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20, int type) : Mid_8031bc48(a, type) {
+Der_8031bc0c::Der_8031bc0c(Character *a, int px14, unsigned int px1c, unsigned int px20, int type) : Mid_8031bc48(a, type) {
     f32 w; /* ORIGINAL READS UNSET VALUE: never written, stored to d.w / q.w by set4 (fix for PC port) */
     V4 d;
     V4 q;

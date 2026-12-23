@@ -37,16 +37,16 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_8002f524 { char pad0[0x5c]; T_8002f524(); };
+struct D_80313f40 { char pad0[0x5c]; D_80313f40(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_8002f6f4(T_8002f524 *, char *);
-extern "C" void fn_8002ecd4(T_8002f524 *, char *, char *);
-extern "C" void EntityZone_add_entity(int, T_8002f524 *);
-extern "C" T_8002f524 *fn_802707a8(S802707a8 *self, char **argp) {
+extern "C" void fn_8002f6f4(D_80313f40 *, char *);
+extern "C" void fn_8002ecd4(D_80313f40 *, char *, char *);
+extern "C" void EntityZone_add_entity(int, D_80313f40 *);
+extern "C" D_80313f40 *fn_802707a8(S802707a8 *self, char **argp) {
     char *s = *argp;
-    T_8002f524 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8002f524;
+    D_80313f40 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80313f40;
     fn_8002f6f4(o, s + 0x70);
     EntityZone_add_entity(((int *)self->xc)[*(int *)(s + 0x38)], o);
     fn_8002ecd4(o, s + 0x40, s + 0x58);

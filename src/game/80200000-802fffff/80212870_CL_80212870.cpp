@@ -22,13 +22,13 @@ static const char *const pre_80306be8[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "GC_HW2_Release_Prefix.h"
 };
-struct E_80213584 { char pad[0x3a58]; E_80213584(); ~E_80213584(); };
-struct Pool { int cap; int cnt; E_80213584 *arr; E_80213584 **ptrs; };
+struct Effect_80213584 { char pad[0x3a58]; Effect_80213584(); ~Effect_80213584(); };
+struct Pool { int cap; int cnt; Effect_80213584 *arr; Effect_80213584 **ptrs; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_80339890[];
-extern "C" void fn_80212b28(E_80213584 *, int);
+extern "C" void fn_80212b28(Effect_80213584 *, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_80212870(Pool *t, int n) {
     unsigned c; int i;
@@ -36,10 +36,10 @@ extern "C" void fn_80212870(Pool *t, int n) {
     t->cnt = 0;
     c = t->cap;
     if (t->arr) { delete[] t->arr; t->arr = 0; }
-    if (c) t->arr = new (D_80339890, "GC_HW2_Release_Prefix.h", 0x38, 4) E_80213584[c];
+    if (c) t->arr = new (D_80339890, "GC_HW2_Release_Prefix.h", 0x38, 4) Effect_80213584[c];
     c = t->cap;
     if (t->ptrs) { fn_80268d78(t->ptrs); t->ptrs = 0; }
-    if (c) t->ptrs = (E_80213584 **)operator new(c << 2, D_80339890, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    if (c) t->ptrs = (Effect_80213584 **)operator new(c << 2, D_80339890, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < t->cap; i++) {
         fn_80212b28(&t->arr[i], i);
         t->ptrs[i] = &t->arr[i];

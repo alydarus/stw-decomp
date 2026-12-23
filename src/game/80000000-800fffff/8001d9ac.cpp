@@ -10,11 +10,11 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct V4 {
+struct Vec4 {
     f32 x, y, z, w;
     void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
     void add(f32 a, f32 b, f32 c) { x += a; y += b; z += c; }
-    void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
+    void add(const Vec4 &v) { x += v.x; y += v.y; z += v.z; }
 };
 struct LV { f32 x, y, z; };
 struct R { char p0[0x28]; f32 x28; char p2c[0xc]; f32 x38; };
@@ -25,9 +25,9 @@ extern "C" void fn_8003bccc(void *, LV *, f32);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" void fn_8005fe0c(int, V4 *);
+extern "C" void fn_8005fe0c(int, Vec4 *);
 extern int sda_m7538;
-struct Own {
+struct Character {
     char p0[0x14];
     f32 x14, x18, x1c;
     char p20[0x50 - 0x20];
@@ -48,7 +48,7 @@ struct Own {
     char p237[3];
     u8 m0 : 1, m1 : 1, m2 : 1, m3 : 1, m4 : 1, m5 : 1, m6 : 1, m7 : 1;
     char p23b[0x2e4 - 0x23b];
-    V4 x2e4;
+    Vec4 x2e4;
     char p2f4[0x308 - 0x2f4];
     u8 r0 : 1, r1 : 1, r2 : 1, r3 : 1, r4 : 1, r5 : 1, r6 : 1, r7 : 1;
     char p309[3];
@@ -69,15 +69,15 @@ struct Own {
 };
 struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Own *x4;
+    Character *x4;
     int x8;
     virtual ~Base_80311958();
-    Base_80311958(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+    Base_80311958(Character *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
 };
 struct Der_8031191c : Base_80311958 {
     int x10;
-    V4 x14;
-    V4 x24;
+    Vec4 x14;
+    Vec4 x24;
     int x34;
     u8 x38;
     int x3c;
@@ -85,10 +85,10 @@ struct Der_8031191c : Base_80311958 {
     u8 g0 : 1, g1 : 1, g2 : 1, g3 : 1, g4 : 1, g5 : 1, g6 : 1, g7 : 1;
     int x48;
     virtual ~Der_8031191c();
-    Der_8031191c(Own *o, int k, int m, const V4 *v);
+    Der_8031191c(Character *o, int k, int m, const Vec4 *v);
 };
-extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Der_8031191c *, V4 *);
-Der_8031191c::Der_8031191c(Own *o, int k, int m, const V4 *v) : Base_80311958(o, 0x6a), x3c(0), x40(0), g0(0), x48(0) {
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Der_8031191c *, Vec4 *);
+Der_8031191c::Der_8031191c(Character *o, int k, int m, const Vec4 *v) : Base_80311958(o, 0x6a), x3c(0), x40(0), g0(0), x48(0) {
     f32 ang;
     o->q5 = 1;
     f2 = 0;

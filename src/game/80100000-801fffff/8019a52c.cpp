@@ -47,8 +47,8 @@ struct AB {
         if (c) p = (char *)Alloc(c);
     }
 };
-struct L2 { AB x0; AE x4; int x8; int xc; void reserve(int n); };
-void L2::reserve(int n) {
+struct SpriteList { AB x0; AE x4; int x8; int xc; void reserve(int n); };
+void SpriteList::reserve(int n) {
     xc = 0;
     x4.set(n);
     x0.set(n);

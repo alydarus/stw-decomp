@@ -8,9 +8,9 @@ typedef unsigned short u16;
 typedef struct { u8 f80 : 1; u8 f40 : 1; u8 f20 : 1; u8 rest : 5; } BF;
 extern "C" u16 sda_m7ff4;
 struct H { u16 v; H(u16 x) : v(x) {} };
-struct Pan {
+struct Line {
     char p0[0x84]; int x84; float x88; u8 x8c, x8d, x8e, x8f; float x90; float x94; float x98; char p9c[4]; int xa0; int xa4; BF xa8; char pa9[3];
-    Pan(float b) {
+    Line(float b) {
         xa8.f80 = 0;
         x90 = 10.0f;
         x94 = 10.0f;
@@ -29,10 +29,10 @@ struct Pan {
         x94 = b;
         xa4 = 0x1e;
     }
-    ~Pan();
+    ~Line();
 };
 H g1(0x7fff);
 H g2(0x4000);
-Pan g_p0(400.0f);
-Pan g_p1(370.0f);
-Pan g_p2(340.0f);
+Line g_p0(400.0f);
+Line g_p1(370.0f);
+Line g_p2(340.0f);

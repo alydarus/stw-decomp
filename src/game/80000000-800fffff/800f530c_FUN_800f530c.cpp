@@ -11,16 +11,16 @@ struct MenuItemList {
     int x0[5];
     ~MenuItemList();    /* 0x800fff8c */
 };
-struct NameList {
+struct ActionList {
     int x0[5];
-    ~NameList();    /* 0x80100060 */
+    ~ActionList();    /* 0x80100060 */
 };
 /* vtable 0x80322dbc */
 struct MenuPage {
     String name;
     MenuItemList items;
-    NameList x18;
-    NameList x2c;
+    ActionList x18;
+    ActionList x2c;
     int x40[11];
     virtual ~MenuPage();
     void operator delete(void *p) { fn_800f43c4(p); }

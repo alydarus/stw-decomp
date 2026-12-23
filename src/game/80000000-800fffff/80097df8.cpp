@@ -23,9 +23,9 @@ struct T {
         }
     }
 };
-struct M54 { void f(); ~M54(); char d[0xee4]; };
+struct LodMeshes { void f(); ~LodMeshes(); char d[0xee4]; };
 struct X_8020e424 { void Release(); void c3(); ~X_8020e424() { c3(); } char d[0x14]; };    /* Release 8020e424 */
-struct Z { void g(); ~Z(); char d[0x10]; };
+struct Buffer_80273660 { void g(); ~Buffer_80273660(); char d[0x10]; };
 extern "C" void __dt__8SkeletonFv(void *, int);
-struct Dd_8031b168 : P, T { M54 m; X_8020e424 x; Z z; virtual void a(); virtual ~Dd_8031b168(); };
+struct Dd_8031b168 : P, T { LodMeshes m; X_8020e424 x; Buffer_80273660 z; virtual void a(); virtual ~Dd_8031b168(); };
 Dd_8031b168::~Dd_8031b168() { m.f(); x.Release(); __dt__8SkeletonFv(q, 1); z.g(); }

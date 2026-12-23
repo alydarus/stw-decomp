@@ -23,10 +23,10 @@ struct Segment {
     u32 count;
 };
 
-struct O {
+struct Menu {
     char p[4];
     Segment widgets;
-    void each();
+    void Update();
 };
 
 struct End {
@@ -70,7 +70,7 @@ struct Iterator {
     }
 };
 
-void O::each() {
+void Menu::Update() {
     for (Iterator it(&widgets); it.cur != End(&widgets).cur; it.advance()) {
         (*it.cur)->f();
     }

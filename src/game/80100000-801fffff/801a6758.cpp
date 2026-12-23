@@ -9,8 +9,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct E8 { int a, b; };
-struct V { int n; E8 *d; void push(const E8 &v); };
+struct E { int a, b; };
+struct V_801a7980 { int n; E *d; void push(const E &v); };
 struct Node { char p0[0xc]; short xc; char p1[0xe4 - 0xe]; Node *next; Node *prev; };
 struct Rec { char p0[4]; float max_start_rel_rate; char p1[0x34 - 8]; int last_sample; char p2[0x44 - 0x38]; };
 struct Tab { char p0[0xc]; Rec *xc; Rec *get(u16 i) { return &xc[i]; } };
@@ -19,12 +19,12 @@ struct Box { float corner[4]; float size[4]; };
 struct Tmp { int a[4]; };
 struct O {
     char p0[4]; int x4; int x8; char pc[0x10 - 0xc]; Node *emitter; Box *box; Node **order; char p1c[0x38 - 0x1c];
-    Tab *library; char p3c[4]; V mid_flow;
+    Tab *library; char p3c[4]; V_801a7980 mid_flow;
 };
 extern float sda_m7528;
 extern "C" void fn_801a780c(Tmp *, Cnt *);
 extern "C" void fn_801a6be0(float, float, Node *, void *, int, short, short, u16, Rec *, Tmp *, Box *, Node *);
-extern "C" void fn_801a5d50(Node *, Tab *, E8 *, Box *);
+extern "C" void fn_801a5d50(Node *, Tab *, E *, Box *);
 extern "C" void fn_801a7714(Node *);
 static inline int rnd(float f) {
     int r;
@@ -65,7 +65,7 @@ extern "C" void fn_801a6758(O *o, void *p2, u16 p3, Cnt *c) {
     u32 m;
     int first;
     Rec *rec;
-    E8 acc;
+    E acc;
     float s;
     u8 last;
     short per;
@@ -115,7 +115,7 @@ extern "C" void fn_801a6758(O *o, void *p2, u16 p3, Cnt *c) {
     }
     if (first != -1) walk(o, first);
     {
-        E8 cp = acc;
+        E cp = acc;
         o->mid_flow.push(cp);
     }
 }

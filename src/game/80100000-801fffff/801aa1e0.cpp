@@ -42,7 +42,7 @@ struct PackedFile {
 struct Name { int x0; };
 struct Ent { char p0[0x7c]; s16 samples; u16 texture; };
 struct Res { char p0[0x14]; u16 texture_slot; char p16[6]; };
-struct Part_801aae94 { char p0[0x32]; u16 texture_slot; char p34[0x10]; Part_801aae94(); ~Part_801aae94(); };
+struct Samples { char p0[0x32]; u16 texture_slot; char p34[0x10]; Samples(); ~Samples(); };
 struct User { char p0[0x20]; User(); ~User(); };
 extern "C" {
 extern char D_8032eab8[];
@@ -71,7 +71,7 @@ template <class E> struct Array {
 };
 struct X {
     u16 x0, x2, x4, x6, x8, xa;
-    Array<Part_801aae94> part;
+    Array<Samples> part;
     Array<u16> order;
     Array<User> user;
     Res *res;

@@ -37,13 +37,13 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_80039538 { char pad0[96]; T_80039538(); };
+struct D_8031212c { char pad0[96]; D_8031212c(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_80039614(T_80039538 *, int, int, int);
-extern "C" void fn_8002ecd4(T_80039538 *, char *, char *);
-extern "C" void EntityZone_add_entity(int, T_80039538 *);
+extern "C" void fn_80039614(D_8031212c *, int, int, int);
+extern "C" void fn_8002ecd4(D_8031212c *, char *, char *);
+extern "C" void EntityZone_add_entity(int, D_8031212c *);
 typedef struct S80271d80b {
     char p0[0x38];
     int  x38;
@@ -54,9 +54,9 @@ typedef struct S80271d80b {
     int  x74;
     int  x78;
 } S80271d80b;
-extern "C" T_80039538 *fn_80271d80(S80271d80 *self, S80271d80b **argp) {
+extern "C" D_8031212c *fn_80271d80(S80271d80 *self, S80271d80b **argp) {
     S80271d80b *s = *argp;
-    T_80039538 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80039538;
+    D_8031212c *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8031212c;
     fn_80039614(o, s->x70, s->x74, s->x78);
     int d = ((int *)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);

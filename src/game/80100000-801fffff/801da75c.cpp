@@ -6,12 +6,12 @@
 #include "match/G3/act.h"
 extern u32 D_803cc944[];
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(void *, V4 *);
-struct D : Activity {
+struct Activity_80331608 : Activity {
     u32 x10; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
     virtual void d0();
-    void f();
+    void Stop();
 };
-void D::f() {
+void Activity_80331608::Stop() {
     if (x10 != 0xffffffff) {
         D_803cc944[x10] = 0;
         x10 = 0xffffffff;

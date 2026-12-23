@@ -22,18 +22,18 @@ static const char *earlierText[4] = {
     "WORLD",
     "text\\",
 };
-struct Str { int p; Str(const char *); ~Str(); Str &operator=(const Str &); };
-struct Node { Str name; unsigned char v; int key; };
+struct WString { int p; WString(const char *); ~WString(); WString &operator=(const WString &); };
+struct Node { WString name; unsigned char v; int key; };
 struct It_800f6070 { int p[5]; It_800f6070(); It_800f6070(const It_800f6070 &); Node *get(); void next(); bool ne(const It_800f6070 &); };
-struct List_800f60cc { It_800f6070 begin() const; It_800f6070 end() const; Node *add(); };
-struct O { char pad[0x2c8]; List_800f60cc list; };
+struct Pool_800f5dcc { It_800f6070 begin() const; It_800f6070 end() const; Node *alloc(); };
+struct O { char pad[0x2c8]; Pool_800f5dcc list; };
 extern "C" void fn_800f44ec(O *o, int key, unsigned char val) {
     It_800f6070 c = o->list.begin();
     for (; c.ne(o->list.end()); c.next()) {
         if (c.get()->key == key) { c.get()->v = val; return; }
     }
-    Node *n = o->list.add();
-    n->name = Str("fake_int");
+    Node *n = o->list.alloc();
+    n->name = WString("fake_int");
     n->v = val;
     n->key = key;
 }

@@ -6,7 +6,7 @@
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 /* vtable 0x80317530 */
-struct Base {
-    virtual ~Base();
+struct GamePart {
+    virtual ~GamePart();
 };
-Base::~Base() {}
+GamePart::~GamePart() {}

@@ -2,5 +2,5 @@
 //CPP
 struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct C8022b910 : B { C8022b910(); virtual ~C8022b910(); };
-C8022b910::C8022b910() {}
+struct Object_8022b910 : B { Object_8022b910(); virtual ~Object_8022b910(); };
+Object_8022b910::Object_8022b910() {}

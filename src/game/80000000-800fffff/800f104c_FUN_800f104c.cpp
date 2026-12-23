@@ -11,7 +11,7 @@ struct Widget {
     virtual ~Widget();
 };
 /* a text in a box of the menu (800f124c), vtable 0x80323044 */
-struct Label_80323044 : Widget {
+struct Label : Widget {
     String *string[2];            /* plain */
     String *chosenString[2];      /* while this label is the chosen one */
     StringNumber *number[2];
@@ -22,10 +22,10 @@ struct Label_80323044 : Widget {
     f32 scrolled;
     int font;
     int printed;    /* -1: none */
-    Label_80323044();
-    virtual ~Label_80323044();
+    Label();
+    virtual ~Label();
 };
-Label_80323044::Label_80323044() {
+Label::Label() {
     scrolled = 0.0f;
     string[0] = 0;
     string[1] = 0;

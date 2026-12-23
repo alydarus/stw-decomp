@@ -13,14 +13,14 @@ extern "C" void fn_80078a88(void);
 extern "C" void __dt__13Page_80074914Fv(void);
 void *operator new[](unsigned long);
 static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(operator new[](c * 8 + 16), (void *)fn_80078a88, (void *)__dt__13Page_80074914Fv, 8, c); }
-struct It_800f626c {
+struct SpriteBatchIterator {
     char p[0x14];
-    It_800f626c(const It_800f626c &o);
+    SpriteBatchIterator(const SpriteBatchIterator &o);
     V *operator->();
-    It_800f626c &operator++();
-    bool operator!=(const It_800f626c &o);
+    SpriteBatchIterator &operator++();
+    bool operator!=(const SpriteBatchIterator &o);
 };
-struct Map { It_800f626c begin(); It_800f626c end(); };
+struct Map { SpriteBatchIterator begin(); SpriteBatchIterator end(); };
 struct H { char p[0x318]; Map m; };
 extern "C" char D_8038b774[];
 extern "C" void fn_800a93c0(void *, E8 *, int);
@@ -32,7 +32,7 @@ struct X {
     int Init();
 };
 int X::Init() {
-    for (It_800f626c it = x8->m.begin(); it != x8->m.end(); ++it) {
+    for (SpriteBatchIterator it = x8->m.begin(); it != x8->m.end(); ++it) {
         u32 n;
         it->xc = newarr(n = (u32)(it->x8 + 15) >> 4);
         for (u32 i = 0; i < n; i++) {

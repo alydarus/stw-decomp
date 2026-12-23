@@ -5,9 +5,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-struct St {
-    St();
-    ~St();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     void close();
     int x0; char *lo; char *end; char *base; int x10; char *pos; int x18;
     virtual void v8();
@@ -48,7 +48,7 @@ extern void RigidBodyEntry_Init(char *, R *, char *, u32, u32);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
 }
-static inline void rd(St *s, void *dst, u32 n) {
+static inline void rd(PackedFile *s, void *dst, u32 n) {
     if (s->pos + n >= s->end) {
         u32 k = s->end - s->pos;
         CopyBytes(dst, s->pos, k);
@@ -59,13 +59,13 @@ static inline void rd(St *s, void *dst, u32 n) {
         s->pos += n;
     }
 }
-static inline u8 vopen(St *s, char *n) { return s->open(n, 0); }
-static inline void vrefill(St *s) { s->refill(); }
+static inline u8 vopen(PackedFile *s, char *n) { return s->open(n, 0); }
+static inline void vrefill(PackedFile *s) { s->refill(); }
 static inline u32 Sw(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
 static inline u32 bswap(u32 x) {
     return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24);
 }
-static inline u32 rd32(St *s) {
+static inline u32 rd32(PackedFile *s) {
     u32 v;
     rd(s, &v, 4);
     return (v >> 24) | (((v >> 8) & 0xff00) | ((v << 24) | ((v << 8) & 0xff0000)));
@@ -92,7 +92,7 @@ extern "C" void fn_8006199c(T *t) {
     ext = D_802ec98c;
     strcpy(full, path);
     strcat(full, (char *)&ext);
-    St st;
+    PackedFile st;
     {
         Str nm(full);
         ok = vopen(&st, nm.c_str());

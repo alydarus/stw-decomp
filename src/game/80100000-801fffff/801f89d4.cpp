@@ -50,20 +50,20 @@ struct Node {
     }
 };
 struct Timer { u8 on; float t; Timer() : on(0), t(-1.0f) {} };
-struct Weapons {
+struct EffectSet {
     Range *range;
     Node *node;
     Timer *timer;
-    Weapons() {
+    EffectSet() {
         range = new Range;
         node = new Node;
         timer = new Timer;
     }
-    ~Weapons();   /* fn_801f6f2c */
+    ~EffectSet();   /* fn_801f6f2c */
 };
 /* shared header statics */
 Half g1(0x7fff);
 Half g2(0x4000);
 static Palette gc;
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
-static Weapons gobj;
+static EffectSet gobj;

@@ -28,23 +28,23 @@ struct Data {
 };
 struct Ref { Data *data; char p4[0x40 - 4]; int count; };
 struct Loader { char p0[0x38]; int x38, x3c; };
-struct Made {
+struct D_80330f20 {
     char p0[0xe8];
-    Made();
+    D_80330f20();
 };
 extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 int fn_8007675c(void *, int, int);
-void fn_801d5c54(Made *, const Vec4 &, const Vec4 &, float, const Vec4 &, const Vec4 &, int, int, int, int, float, float);
-void fn_801cfc58(Made *, int, int);
-Made *fn_8026b290(Loader *o, Ref *ref);
+void fn_801d5c54(D_80330f20 *, const Vec4 &, const Vec4 &, float, const Vec4 &, const Vec4 &, int, int, int, int, float, float);
+void fn_801cfc58(D_80330f20 *, int, int);
+D_80330f20 *fn_8026b290(Loader *o, Ref *ref);
 }
 inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
-Made *fn_8026b290(Loader *o, Ref *ref) {
+D_80330f20 *fn_8026b290(Loader *o, Ref *ref) {
     Data *d = ref->data;
-    Made *x = new Made;
+    D_80330f20 *x = new D_80330f20;
     Vec4 a(d->xc);
     Vec4 b(d->x48);
     Vec4 c(d->x54);

@@ -21,17 +21,17 @@ extern "C" void fn_800d8978(void *, int, int);
 
 static inline void ie(E *e) { e->x34 = 200; e->x38 = 16; e->x18 = 0.0f; e->x1c = 0.0f; e->x48 = 0; e->x14c = -1; }
 
-struct O_800caca8 : A {
+struct Partcd4 : A {
 
     int x78; int x7c; E e[6]; char p860[0x878 - 0x860]; u8 x878, x879;
 
-    O_800caca8();
+    Partcd4();
 
     
 
 };
 
-O_800caca8::O_800caca8() {
+Partcd4::Partcd4() {
 
     x78 = 0;
 

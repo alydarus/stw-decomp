@@ -11,7 +11,7 @@ typedef struct K { char p[8]; float x8; } K;
 typedef struct T { char p[0xc]; K *k[1]; } T;
 typedef struct Mx { char p[8]; float x8; char pc[0xc]; float x18; char p1c[0xc]; float x28; } Mx;
 struct Bm { char p[0x77]; u8 h : 2, f : 2, l : 4; };
-typedef struct A {
+typedef struct Character {
     char p[0x14];
     float x14;
     char p18[4];
@@ -43,29 +43,29 @@ typedef struct A {
     struct F8 f30c;
     char p30d[3];
     struct Bm *x310;
-} A;
-typedef struct O { u16 h; char p2[2]; A *x4; int x8; void *xc; } O;
+} Character;
+typedef struct O { u16 h; char p2[2]; Character *x4; int x8; void *xc; } O;
 typedef struct OB { struct F8 b; } OB;
 typedef struct V3 { float x, y, z; } V3;
 struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern char D_80311958[], D_8031c1b8[], D_8031c17c[];
 struct Root {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *x4; int x8;
+    Character *x4; int x8;
     virtual ~Root();
-    Root(A *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(id) {}
+    Root(Character *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(id) {}
 };
 struct Base_8031c1b8 : Root {
-    Base_8031c1b8(A *a) : Root(a, 0x40) {
+    Base_8031c1b8(Character *a) : Root(a, 0x40) {
         a->f30c.a0 = 1;
         a->f308.a2 = 0;
     }
     virtual ~Base_8031c1b8();
 };
-struct D_8031c17c : Base_8031c1b8 { D_8031c17c(A *a, A *other, u8 flag); virtual ~D_8031c17c(); };
+struct D_8031c17c : Base_8031c1b8 { D_8031c17c(Character *a, Character *other, u8 flag); virtual ~D_8031c17c(); };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
-static inline void play(A *a, int s, float t, float r, u8 loop) {
+static inline void play(Character *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0) fn_8007b3ec(a->xe0);
     a->x1ac = s;
     a->x198 = t;
@@ -82,14 +82,14 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
     }
     FUN_800abb38(a->xe0, a->xe0);
 }
-extern "C" void fn_8004b000(A *, A *);
+extern "C" void fn_8004b000(Character *, Character *);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(O *, V3 *);
-extern "C" void fn_800404ac(A *);
+extern "C" void fn_800404ac(Character *);
 extern "C" float Rng_float(void *);
 extern int sda_m6630;
 extern float sda_m7528;
 /* the original reads the byte again for the clear (second lbz 0x234 at 0x800ae1c0): const-pointer accessor */
-static inline u8 flag234(const A *a) { return a->f234.a0; }
+static inline u8 flag234(const Character *a) { return a->f234.a0; }
 static inline u8 up(Mx *m) {
     u8 c;
     float dd[4];
@@ -99,7 +99,7 @@ static inline u8 up(Mx *m) {
     else c = 0;
     return c;
 }
-D_8031c17c::D_8031c17c(A *a, A *other, u8 flag) : Base_8031c1b8(a) {
+D_8031c17c::D_8031c17c(Character *a, Character *other, u8 flag) : Base_8031c1b8(a) {
     u8 c;
     int s;
     if (a->xc4 == 0x15) fn_8004b000(a, other);

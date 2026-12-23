@@ -23,16 +23,16 @@ struct Palette {
     Colour green, blue, red, cyan, white;
     Palette() : green(0, 255, 0), blue(0, 0, 255), red(255, 0, 0), cyan(0, 255, 255), white(255, 255, 255) {}
 };
-struct Wave {
+struct Rings {
     char x0[0x24];
-    Wave(float a, float b, float c, float d, float e);   /* fn_80281e18 */
-    ~Wave();                                             /* fn_80281d9c */
+    Rings(float a, float b, float c, float d, float e);   /* fn_80281e18 */
+    ~Rings();                                             /* fn_80281d9c */
 };
 /* shared header statics */
 Half g1(0x7fff);
 Half g2(0x4000);
 static Palette gc;
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
-static Wave gw1(1.0f, 1.0f, 8.0f, 1.0f, 5.0f);
-static Wave gw2(0.5f, 0.5f, 4.0f, 0.5f, 2.5f);
-static Wave gw3(2.0f, 2.0f, 20.0f, 2.0f, 5.0f);
+static Rings gw1(1.0f, 1.0f, 8.0f, 1.0f, 5.0f);
+static Rings gw2(0.5f, 0.5f, 4.0f, 0.5f, 2.5f);
+static Rings gw3(2.0f, 2.0f, 20.0f, 2.0f, 5.0f);

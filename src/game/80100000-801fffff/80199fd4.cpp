@@ -29,7 +29,7 @@ inline void *operator new[](size_t size) { return fn_80268b30(size, D_8032e8f8, 
 inline void operator delete[](void *p) { fn_80268d78(p); }
 template <class T> struct Array {
     T *item;
-    void Make(u32 n) {
+    void reserve(u32 n) {
         if (item) {
             delete[] item;
             item = 0;
@@ -39,7 +39,7 @@ template <class T> struct Array {
 };
 /* sixteen of these lie in one picture */
 struct SpriteId { int picture; u16 page; u16 cell; };
-struct Sprite_80078a88 : SpriteId { Sprite_80078a88(); ~Sprite_80078a88(); };
+struct Page_80074914 : SpriteId { Page_80074914(); ~Page_80074914(); };
 struct Group {
     u32 key;
     int sprites;
@@ -47,7 +47,7 @@ struct Group {
     int used;
     int x10;
     Array<u32> pageNumber;
-    Array<Sprite_80078a88> sprite;
+    Array<Page_80074914> sprite;
     Array<u8> flags;
     Group();
     ~Group();
@@ -57,10 +57,10 @@ struct NeedList {
     int count;
     Need *need;
 };
-struct SpriteList { void Make(int n); void Add(Sprite_80078a88 *s); };
+struct SpriteList { void reserve(int n); void Add(Page_80074914 *s); };
 extern char pictures_8038b774[];
 extern "C" {
-void fn_800a92fc(void *, Sprite_80078a88 *);
+void fn_800a92fc(void *, Page_80074914 *);
 void Set__8ItemListFii(void *, u16, u32);
 }
 struct SpriteStore {
@@ -72,7 +72,7 @@ struct SpriteStore {
     void Fill(const NeedList &list);
 };
 inline void SpriteStore::LoadPage(int i, int j, u32 key, int &n, const NeedList &list) {
-    Sprite_80078a88 *s = &group.item[i].sprite.item[j * 16];
+    Page_80074914 *s = &group.item[i].sprite.item[j * 16];
     fn_800a92fc(pictures_8038b774, s);
     all.Add(s);
     group.item[i].pageNumber.item[j] = s->page;
@@ -94,18 +94,18 @@ inline void SpriteStore::LoadPage(int i, int j, u32 key, int &n, const NeedList 
 /* makes every group of sprites that is asked for and loads its pictures */
 void SpriteStore::Fill(const NeedList &list) {
     groups = const_cast<NeedList &>(list).count;
-    group.Make(list.count);
+    group.reserve(list.count);
     int total = 0;
     for (int i = 0; i < list.count; i++) {
         group.item[i].pages = (u32)(list.need[i].sprites + 15) >> 4;
-        group.item[i].sprite.Make(list.need[i].sprites);
+        group.item[i].sprite.reserve(list.need[i].sprites);
         total += group.item[i].pages;
     }
-    all.Make(total);
+    all.reserve(total);
     for (int i = 0; i < list.count; i++) {
         const u32 key = list.need[i].key;
-        group.item[i].pageNumber.Make(group.item[i].pages);
-        group.item[i].flags.Make((list.need[i].sprites + 7) >> 3);
+        group.item[i].pageNumber.reserve(group.item[i].pages);
+        group.item[i].flags.reserve((list.need[i].sprites + 7) >> 3);
         int n = 0;
         for (int j = 0; j < group.item[i].pages; j++) {
             LoadPage(i, j, key, n, list);

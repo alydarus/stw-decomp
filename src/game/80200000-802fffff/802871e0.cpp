@@ -36,7 +36,7 @@ struct Animation {
         FUN_800abb38(&blender, &blender);
     }
 };
-struct Actor {
+struct Character {
     char p0[0x14];
     float position[4];
     char p24[0xc0 - 0x24];
@@ -53,16 +53,16 @@ struct Actor {
 /* what an actor is doing; vtable 0x80311958 */
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, state : 4, f10 : 1, f11 : 1;
-    Actor *actor;
+    Character *actor;
     int kind;
     virtual ~Activity();
-    Activity(Actor *a, int kind) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), kind(kind) {}
+    Activity(Character *a, int kind) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), kind(kind) {}
 };
 struct Act802871e0 : Activity {
-    Act802871e0(Actor *a);
+    Act802871e0(Character *a);
     virtual ~Act802871e0();
 };
-Act802871e0::Act802871e0(Actor *a) : Activity(a, 0x29) {
+Act802871e0::Act802871e0(Character *a) : Activity(a, 0x29) {
     a->a5 = 1;
     a->b6 = 1;
     f4 = 0;

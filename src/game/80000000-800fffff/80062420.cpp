@@ -8,9 +8,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
-struct St {
-    St();
-    ~St();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     void close();
     int x0; char *lo; char *end; char *base; char *x10; char *pos; int x18;
     virtual void v8();
@@ -82,7 +82,7 @@ static const char *earlierText[11] = {
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
 }
-static inline void rd(St *s, void *dst, u32 n) {
+static inline void rd(PackedFile *s, void *dst, u32 n) {
     if (s->pos + n >= s->end) {
         u32 k = s->end - s->pos;
         CopyBytes(dst, s->pos, k);
@@ -106,7 +106,7 @@ static inline char *align(char *x, u32 a) {
     x += a - r;
     return x;
 }
-static inline u8 OpenFile(St *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
+static inline u8 OpenFile(PackedFile *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
 
 void fn_80062420(Models *m, int lang)
 {
@@ -122,13 +122,13 @@ void fn_80062420(Models *m, int lang)
     for (int i = 0; i < 0x52; i++) m->slot[i] = 0;
     char lanFile[] = "\\MODELS.LAN";
     sprintf(full, "%s%s", name, lanFile);
-    St names;
+    PackedFile names;
     if (!OpenFile(&names, full)) return;
     char *text = (char *)fn_80268b30(names.Size(), D_80316cb0, "model_database.cpp", 0x248, 0x20);
     rd(&names, text, names.Size());
     fn_8023dedc(text + 4);
     names.close();
-    St st;
+    PackedFile st;
     if (!OpenFile(&st, path)) return;
     char *headerMem = new char[sizeof(Header) + 0x40];
     Header *h = (Header *)align(headerMem, sda2_m7254);

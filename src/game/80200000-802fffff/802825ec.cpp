@@ -12,7 +12,7 @@ struct BattleStats {
     float attack_speed;
 };
 
-struct O {
+struct Character {
     char p0[0xc0];
     void *power;
     char pc4[0xe0 - 0xc4];
@@ -30,19 +30,19 @@ struct Base {
     virtual ~Base();
     char p10[8]; Q *victim; char p1c[0x3a - 0x1c]; F8 b3a; char p3b;
     float f3c; int victimSlot; int ownerSlot; char p48[4]; float f4c; u8 b50; u8 b51; u8 b52;
-    Base(O *o, int n, void *a, int z);
+    Base(Character *o, int n, void *a, int z);
 };
-struct Mid_8033fad4 : Base { Mid_8033fad4(O *o, void *a) : Base(o, 0x27, a, 0) {} virtual ~Mid_8033fad4(); };
-struct D_8033fac0 : Mid_8033fad4 { D_8033fac0(O *o, void *a); virtual ~D_8033fac0(); };
+struct Mid_8033fad4 : Base { Mid_8033fad4(Character *o, void *a) : Base(o, 0x27, a, 0) {} virtual ~Mid_8033fad4(); };
+struct D_8033fac0 : Mid_8033fad4 { D_8033fac0(Character *o, void *a); virtual ~D_8033fac0(); };
 extern "C" void fn_801edb58(void *);
 extern "C" void fn_802827e0(D_8033fac0 *);
 extern "C" void fn_80023b50(D_8033fac0 *);
-extern "C" void fn_8002a10c(void *, O *);
+extern "C" void fn_8002a10c(void *, Character *);
 extern "C" void fn_8007b3ec(ActorAnimView *);
 extern "C" void FUN_800abb38(ActorAnimView *, ActorAnimView *);
 #include "include/anim_play.h"
 
-D_8033fac0::D_8033fac0(O *o, void *a) : Mid_8033fad4(o, a) {
+D_8033fac0::D_8033fac0(Character *o, void *a) : Mid_8033fad4(o, a) {
     fn_801edb58(o->power);
     o->b30c.a1 = 1;
     o->b5d0.a3 = 1;

@@ -13,9 +13,9 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 extern "C" void *CopyBytes(void *, const void *, u32);
-struct F {
-    F();
-    ~F();
+struct PackedFile {
+    PackedFile();
+    ~PackedFile();
     int x0, x4;
     char *end;
     int xc;
@@ -75,7 +75,7 @@ extern "C" char *strcpy(char *, const char *);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" char *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" void Close__10PackedFileFv(F *);
+extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void __construct_array(void *, char *, char *, int, int);
 extern "C" void fn_80078854(void *, int, int);
 extern "C" void fn_800a93c0(char *, char *, int);
@@ -102,7 +102,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     o->x7624 = 0;
     o->textureId = a;
     char buf[0x100];
-    F f;
+    PackedFile f;
     S empty;
     S *pt = &empty;    /* an empty slot */
     T tmp;

@@ -28,14 +28,14 @@ struct Map {
     }
 };
 struct Names { char *text; Names *Clear(); };    /* 0x8000e85c */
-struct Stream {    /* destructor 0x8000ba74 */
+struct PackedFile {    /* destructor 0x8000ba74 */
     char x0[0x1c];
     virtual void v0();
     u32 users;
-    ~Stream();
+    ~PackedFile();
 };
 struct Pak {
-    Stream stream;
+    PackedFile stream;
     Map map;
     Names names;
     ~Pak() { names.Clear(); }

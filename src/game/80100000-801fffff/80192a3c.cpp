@@ -43,7 +43,7 @@ extern "C" char *strcat(char *, const char *);
 static inline void scpy(char *d, const char *s) { while ((*d++ = *s++) != 0) ; }
 
 struct Ent;
-struct Cfg { struct R *res; };
+struct Cfg { struct Res *res; };
 struct Prof { char p0[0x24]; char dir[1]; };
 extern "C" Prof *fn_80075154(void *);
 /* particle library (0x1c bytes) */
@@ -55,7 +55,7 @@ struct X {
     char p18[4];
     X() { xc = 0; x10 = 0; x14 = 0; x6 = 0; }
     ~X();
-    void Init(Ent **ents, R *res, const char *dir);
+    void Init(Ent **ents, Res *res, const char *dir);
 };
 extern "C" void fn_801aa160(X *);
 inline X::~X() { fn_801aa160(this); }
@@ -176,7 +176,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
         if (key == 0) continue;
         switch (k) {
         case 0: {
-            R *res = d->cfg.res;
+            Res *res = d->cfg.res;
             if (o->sampledData == 0) {
                 char dir[0x100];
                 if (fn_80075154(D_80361984)) scpy(dir, fn_80075154(D_80361984)->dir);

@@ -37,13 +37,13 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_80034310 { char pad0[0x50]; int m50; char pad1[8]; int m5c; char pad2[8]; int m68, m6c; T_80034310(); };
+struct Ent_ACT_ATTACK { char pad0[0x50]; int m50; char pad1[8]; int m5c; char pad2[8]; int m68, m6c; Ent_ACT_ATTACK(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void Ent_ACT_ATTACK_init(T_80034310 *, int, int);
-extern "C" void fn_8002ecd4(T_80034310 *, char *, char *);
-extern "C" void EntityZone_add_entity(int, T_80034310 *);
+extern "C" void Ent_ACT_ATTACK_init(Ent_ACT_ATTACK *, int, int);
+extern "C" void fn_8002ecd4(Ent_ACT_ATTACK *, char *, char *);
+extern "C" void EntityZone_add_entity(int, Ent_ACT_ATTACK *);
 typedef struct S80269accb {
     char p0[0x38];
     int  x38;
@@ -56,9 +56,9 @@ typedef struct S80269accb {
     int  x7c;
     int  x80;
 } S80269accb;
-extern "C" T_80034310 *fn_80269acc(S80269acc *self, S80269accb **argp) {
+extern "C" Ent_ACT_ATTACK *fn_80269acc(S80269acc *self, S80269accb **argp) {
     S80269accb *s = *argp;
-    T_80034310 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80034310;
+    Ent_ACT_ATTACK *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_ATTACK;
     Ent_ACT_ATTACK_init(o, s->x74, s->x78);
     o->m50 = s->x3c;
     o->m5c = s->x70;

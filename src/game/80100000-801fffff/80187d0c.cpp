@@ -87,10 +87,10 @@ static const char *const pre_[] = {
 };
 
 extern "C" void CopyBytes(void *, u32, u32);
-struct F {
+struct PackedFile {
     char p0[8]; u32 end; u32 base; u32 eof; u32 cur; char p18[4];
-    F();
-    ~F();
+    PackedFile();
+    ~PackedFile();
     virtual void v0();
     virtual u8 open(char *, int);
     virtual void v2(); virtual void v3(); virtual void v4();
@@ -155,7 +155,7 @@ void Load__13WeaponReverbsFv(void *);
 static inline u32 bsw(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
 
 static inline u8 loadbin(char *path, u8 *&out) {
-    F f;
+    PackedFile f;
     Str s;
     u8 r;
     out = 0;
@@ -176,7 +176,7 @@ extern "C" void fn_80187d0c(void) {
     char path[100];
     char path2[100];
     char buf[100];
-    F f2;
+    PackedFile f2;
     u32 v;
     Str s2;
     u8 *bin;

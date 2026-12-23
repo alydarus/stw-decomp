@@ -32,11 +32,11 @@ static inline void push(Vec *v, H **h) {
     p = &v->data[v->size++];
     if (p) *p = *h;
 }
-struct WS {
+struct UNI_STRING {
     H *p;
-    WS(u16 n);
-    WS(const WS &);
-    ~WS() {
+    UNI_STRING(u16 n);
+    UNI_STRING(const UNI_STRING &);
+    ~UNI_STRING() {
         if (p->x0->ref-- == 0) {
             if (p->x0 < sda_m7864) sda_m7864 = p->x0;
         }
@@ -45,8 +45,8 @@ struct WS {
     }
 };
 static inline void cpy(u16 *d, const u16 *s) { do { *d = *s++; } while (*d++ != 0); }
-extern "C" WS cat(const WS &a, const WS &b) {
-    WS res(a.p->x0->len + b.p->x0->len);
+extern "C" UNI_STRING cat(const UNI_STRING &a, const UNI_STRING &b) {
+    UNI_STRING res(a.p->x0->len + b.p->x0->len);
     cpy(res.p->x0->s, a.p->x0->s);
     cpy(res.p->x0->s + a.p->x0->len, b.p->x0->s);
     res.p->x0->len = res.p->x0->cap;

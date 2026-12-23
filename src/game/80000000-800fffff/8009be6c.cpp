@@ -26,15 +26,15 @@ struct FB {
     u8 x18;
     FB() : x0(0), x10(0), x18(0) {}
 };
-struct F : FB {
+struct PackedFile : FB {
     virtual void v0();
     virtual void open(void *, int);
     virtual void v2();
     virtual u8 ok();
     virtual void v4();
     virtual void refill(void *, int);
-    F() {}
-    ~F();
+    PackedFile() {}
+    ~PackedFile();
     void Open(void *p) {
 open(p, 0);
 }
@@ -84,13 +84,13 @@ extern "C" char *strcat(char *, const char *);
 extern "C" int stricmp(const char *, const char *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void CopyBytes(void *, const void *, u32);
-extern "C" void Close__10PackedFileFv(F *);
+extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void Allocate__12PointerArrayFUii(V *, int, int);
 extern "C" void Allocate__10EntryArrayFUi(E **, int, int);
 extern "C" u8 fn_8009bae8(O *, char *, T *);
 extern "C" void fn_8019a9bc(E *, T *);
 extern "C" u16 fn_80063714(void *, u8);
-static inline void rdn(F *f, char *dst, u32 len) {
+static inline void rdn(PackedFile *f, char *dst, u32 len) {
     if (f->cur + len >= f->end) {
         u32 rem = f->end - f->cur;
         CopyBytes(dst, f->cur, rem);
@@ -117,7 +117,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
     strcat(p1, "base_effect_materials.txt");
     V v1;
     n1 = 0;
-    F s1;
+    PackedFile s1;
     s1.Open(Str(p1).c());
     if (s1.Ok()) {
         char *end, *q;
@@ -157,7 +157,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
     }
     strcpy(p2, name);
     strcat(p2, "texture_requirements.txt");
-    F s2;
+    PackedFile s2;
     s2.Open(Str(p2).c());
     V v2;
     int n2 = 0;
@@ -215,7 +215,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
     strcat(p3, "additional_sample_materials.txt");
     V v3;
     int n3 = 0;
-    F s3;
+    PackedFile s3;
     s3.Open(Str(p3).c());
     if (s3.Ok()) {
         char *end;

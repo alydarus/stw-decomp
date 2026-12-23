@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 struct Str { Str(const char *); ~Str(); char *get(); };
-struct F {
+struct PackedFile {
     char p0[4]; char *beg; char *end; char *base; char *fend; char *cur; char p18[4];
-    F(); ~F(); void close();
+    PackedFile(); ~PackedFile(); void close();
     virtual void v0(); virtual u8 open(char *, int); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual u8 fill(); virtual void seek();
 };
@@ -30,23 +30,23 @@ typedef unsigned long size_t;
 static const char *const pre_[] = {"PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "%s %s", "Enemy"};
 inline void *operator new(size_t s) { return fn_80268b30(s, D_80325100, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80325100, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-static inline char get(F *f) {
+static inline char get(PackedFile *f) {
     if (f->cur == f->end && !f->fill()) return -1;
     return *f->cur++;
 }
-static inline void getline(F *f, char *&q) {
+static inline void getline(PackedFile *f, char *&q) {
     char c;
     do {
         c = get(f);
         *q++ = c;
     } while (c != '\n');
 }
-static inline int Tell(F *f) { return f->cur - f->base; }
-static inline void SeekTo(F *f, int p) {
+static inline int Tell(PackedFile *f) { return f->cur - f->base; }
+static inline void SeekTo(PackedFile *f, int p) {
     f->cur = f->base + p;
     if (f->cur < f->beg || f->end <= f->cur) f->seek();
 }
-static inline u8 op(F *f, char *n) { return f->open(n, 0); }
+static inline u8 op(PackedFile *f, char *n) { return f->open(n, 0); }
 extern "C" void fn_80162370(void *self) {
     char *sp;
     char path1[0x100];
@@ -60,7 +60,7 @@ extern "C" void fn_80162370(void *self) {
     u8 i;
     u32 n2;
     u8 ids[0x58];
-    F f;
+    PackedFile f;
     char tok2b[0x100];
     u32 len1;
     long len2;

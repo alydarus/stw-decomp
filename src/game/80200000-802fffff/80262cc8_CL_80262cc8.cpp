@@ -21,13 +21,13 @@ static const char *const pre_p[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5",
 "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
-struct E_80263e54 { char pad[0xbae0]; E_80263e54(); ~E_80263e54(); };
-struct Pool { int cap; int cnt; E_80263e54 *arr; E_80263e54 **ptrs; };
+struct SpriteEffect { char pad[0xbae0]; SpriteEffect(); ~SpriteEffect(); };
+struct Pool { int cap; int cnt; SpriteEffect *arr; SpriteEffect **ptrs; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E220[];
-extern "C" void fn_80262ea0(E_80263e54 *, int);
+extern "C" void fn_80262ea0(SpriteEffect *, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_80262cc8(Pool *t, int n) {
     unsigned c; int m; int i;
@@ -35,14 +35,14 @@ extern "C" void fn_80262cc8(Pool *t, int n) {
     t->cnt = 0;
     c = t->cap;
     if (t->arr) { delete[] t->arr; t->arr = 0; }
-    if (c) t->arr = new (D_8033E220, "GC_HW2_Release_Prefix.h", 0x38, 4) E_80263e54[c];
+    if (c) t->arr = new (D_8033E220, "GC_HW2_Release_Prefix.h", 0x38, 4) SpriteEffect[c];
     c = t->cap;
     if (t->ptrs) { fn_80268d78(t->ptrs); t->ptrs = 0; }
-    if (c) t->ptrs = (E_80263e54 **)operator new(c << 2, D_8033E220, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    if (c) t->ptrs = (SpriteEffect **)operator new(c << 2, D_8033E220, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < t->cap; i++) {
         m = i * 0xbae0;
-        E_80263e54 *e = (E_80263e54 *)((char *)t->arr + m);
+        SpriteEffect *e = (SpriteEffect *)((char *)t->arr + m);
         fn_80262ea0(e, i);
-        t->ptrs[i] = (E_80263e54 *)((char *)t->arr + m);
+        t->ptrs[i] = (SpriteEffect *)((char *)t->arr + m);
     }
 }

@@ -27,7 +27,7 @@ static inline void rotV(V4 *v, f32 a) { rot(&v->x, &v->z, a); }
 struct P { char p[8]; f32 x8; char pc[4]; f32 x10, x14, x18, x1c; };
 struct PT { char p[0xc]; P *xc[1]; };
 struct S { char p[0xc]; f32 xc; };
-struct A {
+struct Character {
     char p0[0x24];
     V4 x24;
     char p34[0x44 - 0x34];
@@ -60,26 +60,26 @@ struct A {
 enum Id { ID_A = 0x1c, ID_B = 0x1d };
 struct R {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *x4;
+    Character *x4;
     Id x8;
     virtual ~R();
-    R(A *a, int type) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(type == 2 ? ID_B : ID_A) {}
+    R(Character *a, int type) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(type == 2 ? ID_B : ID_A) {}
 };
 struct M_8031bc48 : R {
     virtual void v0();
-    M_8031bc48(A *a, int type) : R(a, type) {}
+    M_8031bc48(Character *a, int type) : R(a, type) {}
 };
 struct O_80311690 : M_8031bc48 {
     int x10;
     int x14;
     u8 x18;
-    O_80311690(A *a, int type, u8 c, f32 ang);
+    O_80311690(Character *a, int type, u8 c, f32 ang);
     virtual ~O_80311690();
 };
 extern "C" {
 u8 fn_8001001c(O_80311690 *, f32);
 int fn_800102f4(O_80311690 *, f32);
-void fn_80056324(A *);
+void fn_80056324(Character *);
 void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 }
@@ -88,7 +88,7 @@ static inline int rndi(f32 q) {
     return (int)(q - 0.5f);
 }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
-static inline void setState(A *p, int s, f32 k) {
+static inline void setState(Character *p, int s, f32 k) {
     if (p->f1b0.a0) fn_8007b3ec(p->xe0);
     p->x1ac = s;
     p->x198 = 0.0f;
@@ -100,7 +100,7 @@ static inline void setState(A *p, int s, f32 k) {
     { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
     FUN_800abb38(p->xe0, p->xe0);
 }
-O_80311690::O_80311690(A *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
+O_80311690::O_80311690(Character *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
     int st;
     P *p;
     V4 d, o;
@@ -139,4 +139,4 @@ O_80311690::O_80311690(A *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
     }
     if (st != a->x1ac) setState(a, st, k);
 }
-void use_d(A *a, int t, u8 c, f32 f) { new O_80311690(a, t, c, f); }
+void use_d(Character *a, int t, u8 c, f32 f) { new O_80311690(a, t, c, f); }

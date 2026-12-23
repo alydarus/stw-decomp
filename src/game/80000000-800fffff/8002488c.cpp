@@ -11,7 +11,7 @@ void FUN_800abb38(void *, void *);
 }
 struct Stats { char p0[0x2c]; float speed; };
 struct Mesh { char p0[0x108]; char effects[4]; };
-struct Soldier {
+struct Character {
     char p0[0xbc];
     Mesh *mesh;
     char pc0[4];
@@ -57,22 +57,22 @@ struct Activity {
     u16 p0b : 3;
     u16 phase : 4;
     u16 p0c : 6;
-    Soldier *owner;
+    Character *owner;
     int id;
     virtual ~Activity();
 };
 /* fighting with a weapon in the hand */
 struct Combat : Activity {
     char p10[8];
-    Soldier *target;
+    Character *target;
     char p1c[0x3a - 0x1c];
     Bits x3a;
     char p3b[0x44 - 0x3b];
     int first;
     Bits x48;
     char p49[0x70 - 0x49];
-    Combat(Soldier *o, int id, int a, int b);
-    Soldier *Target() const { return target; }
+    Combat(Character *o, int id, int a, int b);
+    Character *Target() const { return target; }
 };
 struct Attack : Combat {
     Bits x70;
@@ -80,7 +80,7 @@ struct Attack : Combat {
     u16 x78;
     virtual ~Attack();
     int Pick(int motion);
-    Attack(Soldier *o, int a, int b, int motion, int k, int c);
+    Attack(Character *o, int a, int b, int motion, int k, int c);
 };
 struct Score {
     char p0[0x750];
@@ -90,14 +90,14 @@ struct Score {
 };
 extern Score score_80448bc0;
 extern char noise_8038d9e0[];
-extern Soldier *sda_m7708;
+extern Character *sda_m7708;
 extern "C" {
-void fn_800dfe1c(void *, Soldier *);
+void fn_800dfe1c(void *, Character *);
 void fn_800574e4(void *, int);
-void fn_8002a10c(void *, Soldier *);
+void fn_8002a10c(void *, Character *);
 }
 /* starts an attack with this motion */
-Attack::Attack(Soldier *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
+Attack::Attack(Character *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
     o->x30c.b1 = 1;
     first = motion;
     x70.b0 = 0;

@@ -11,7 +11,7 @@ static inline float sq(float a) { return a * a; }
 static inline float mag2(const V3 *a) { return sq(a->x) + sq(a->y) + sq(a->z); }
 extern "C" float fabsf_ptr(float *);
 extern "C" void fn_80043a44(Owner *);
-struct A : Activity {
+struct A_800183d4 : Activity {
     int x10; int x14; int x18; int x1c; unsigned char x20; int x24; float x28;
     void upd() {
         bf().b2 = 1;
@@ -35,7 +35,7 @@ struct A : Activity {
     }
     void f(float dt, unsigned char *out);
 };
-void A::f(float dt, unsigned char *out) {
+void A_800183d4::f(float dt, unsigned char *out) {
     unsigned char done = 0;
     *out = 0;
     {

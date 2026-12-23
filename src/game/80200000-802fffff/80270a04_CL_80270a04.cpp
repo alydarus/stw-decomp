@@ -33,9 +33,9 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_801d1e00 { char pad0[0x20]; T_801d1e00(); };
+struct C_803306d8 { char pad0[0x20]; C_803306d8(); };
 struct V { int a, b; };
-extern "C" void fn_801d1ed0(T_801d1e00 *, V *);
+extern "C" void fn_801d1ed0(C_803306d8 *, V *);
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
@@ -44,9 +44,9 @@ typedef struct S80270a04 {
     int  x38;
     int  x3c;
 } S80270a04;
-extern "C" T_801d1e00 *fn_80270a04(char *self, S80270a04 **argp) {
+extern "C" C_803306d8 *fn_80270a04(char *self, S80270a04 **argp) {
     S80270a04 *s = *argp;
-    T_801d1e00 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_801d1e00;
+    C_803306d8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_803306d8;
     V v;
     v.a = s->x38;
     v.b = s->x3c;
