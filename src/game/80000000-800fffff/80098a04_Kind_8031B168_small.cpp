@@ -1,0 +1,22 @@
+/* Kind_8031B168, small virtual functions @ 80098a04 80098a08  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   Class table 0x8031b168. This file also gives the compiler-made entries of its interface tables (this - 0x2c .. 0x3c):
+   80098d70 80098d80 80098d88 80098d90 80098d98.
+   The table comes with the first function declared in the class, so the functions of this file are declared first. */
+#include "match/character_kind_classes.h"
+
+struct Kind_8031B168 : CharacterKind {
+    char p54[0xf04];
+    Character *character;    /* only one at a time */
+    virtual void vf5c();    /* +5c 0x80098a04 */
+    virtual void vf64();    /* +64 0x80098a08 */
+    virtual ~Kind_8031B168();    /* +44 0x80097df8 */
+    virtual void Add(Character *);    /* +48 0x80097f64 */
+    virtual void Remove(Character *);    /* +4c 0x80098028 */
+    virtual void vf50(Character *);    /* +50 0x80098088 */
+    virtual void Draw();    /* +54 0x8009809c */
+    virtual void DrawShadow();    /* +58 0x80098258 */
+    virtual void UpdateAll();    /* +60 0x800982c4 */
+};
+
+void Kind_8031B168::vf5c() {}    /* 0x80098a04 */
+void Kind_8031B168::vf64() {}    /* 0x80098a08 */
