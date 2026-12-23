@@ -1,9 +1,9 @@
-/* 801b744c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 801b744c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 801b2d58 passes the 10-sprite pool built by 801bc860 and a Projectile (801bb320).
+ * 801b782c sets yaw at +0x38 from atan2(x,z). The next index wraps at ten as in 801b75b4. */
 //CPP
 #include "match/ctx.h"
 
-#include "match/ctx.h"
-typedef unsigned int u32;
 struct M44 { float m[4][4]; };
 struct MI {
     M44 v;
@@ -14,30 +14,41 @@ struct MI {
         v.m[3][0] = 0.0f; v.m[3][1] = 0.0f; v.m[3][2] = 0.0f; v.m[3][3] = 1.0f;
     }
 };
-struct E { char p[8]; M44 m; };
-struct O { char p[8]; u32 x8; E *xc; u32 x10; };
-struct A { float x, y, z; char pc[0x38 - 0xc]; float x38, x3c; };
-extern "C" void fn_801bcda0(M44 *, float, float, float);
-extern "C" void fn(O *o, const A *a) {
+struct Sprite { char p0[8]; M44 m; };
+struct SpritePool {
+    u32 count;
+    int kind;
+    u32 used;
+    Sprite *sprites;
+    u32 next;
+};
+struct Projectile {
+    float x, y, z;
+    char pc[0x38 - 0xc];
+    float yaw, pitch;
+};
+
+extern "C" M44 *fn_801bcda0(M44 *, float, float, float);
+extern "C" void fn(SpritePool *pool, const Projectile *shot) {
     static MI I;
     M44 m;
     m = I.v;
-    fn_801bcda0(&m, a->x3c, a->x38, 0.0f);
+    fn_801bcda0(&m, shot->pitch, shot->yaw, 0.0f);
     {
         float x, y, z;
-        x = m.m[0][3] + a->x;
-        z = m.m[2][3] + a->z;
-        y = m.m[1][3] + a->y;
+        x = m.m[0][3] + shot->x;
+        z = m.m[2][3] + shot->z;
+        y = m.m[1][3] + shot->y;
         m.m[2][3] = z;
         m.m[0][3] = x;
         m.m[1][3] = y;
     }
-    o->xc[o->x10].m = m;
-    o->x10++;
-    if (o->x8 < 10) {
-        o->x8++;
+    pool->sprites[pool->next].m = m;
+    pool->next++;
+    if (pool->used < 10) {
+        pool->used++;
     }
-    if (o->x10 == 10) {
-        o->x10 = 0;
+    if (pool->next == 10) {
+        pool->next = 0;
     }
 }
