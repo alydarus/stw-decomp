@@ -74,13 +74,13 @@ struct Combat : Activity {
     Combat(Character *o, int id, int a, int b);
     Character *Target() const { return target; }
 };
-struct Attack : Combat {
+struct Activity_8002488c : Combat {
     Bits x70;
     int kind;
     u16 x78;
-    virtual ~Attack();
+    virtual ~Activity_8002488c();
     int Pick(int motion);
-    Attack(Character *o, int a, int b, int motion, int k, int c);
+    Activity_8002488c(Character *o, int a, int b, int motion, int k, int c);
 };
 struct Score {
     char p0[0x750];
@@ -97,7 +97,7 @@ void fn_800574e4(void *, int);
 void fn_8002a10c(void *, Character *);
 }
 /* starts an attack with this motion */
-Attack::Attack(Character *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
+Activity_8002488c::Activity_8002488c(Character *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
     o->x30c.b1 = 1;
     first = motion;
     x70.b0 = 0;

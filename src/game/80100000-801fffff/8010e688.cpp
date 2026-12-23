@@ -220,8 +220,7 @@ extern "C" int fn_80124540(const void *);
 extern "C" int fn_801246ac(const void *, int);
 extern "C" int mk_801246fc__FiRC3Str(const void *, int, int);
 extern "C" int fn_80124734(const void *, int);
-extern int FUN_80124758(int, int);
-extern int FUN_80124758(int, const void *);
+extern "C" int fn_80124758(int, const void *);
 extern "C" unsigned char fn_80124890(int, const char *);
 extern "C" int fn_80268b30(int, const void *, const char *, int, int);
 extern char D_80365d8c[];
@@ -412,16 +411,16 @@ extern "C" int FUN_8010e688(int param_1)
                             }
                             *(int *)(iv4 + 4) = *puVar10;
                             local_440 = 0;
-                            FUN_80124758(chunkidx(puVar13,3),&local_440);
+                            fn_80124758(chunkidx(puVar13,3),&local_440);
                             *(unsigned short *)(iv4 + 8) = (short)local_440;
                             local_444 = 0;
-                            FUN_80124758(chunkidx(puVar13,4),&local_444);
+                            fn_80124758(chunkidx(puVar13,4),&local_444);
                             *(unsigned short *)(iv4 + 10) = (short)local_444;
                             local_448 = 0;
-                            FUN_80124758(chunkidx(puVar13,5),&local_448);
+                            fn_80124758(chunkidx(puVar13,5),&local_448);
                             *(unsigned short *)(iv4 + 0xc) = (short)local_448;
                             local_44c = 0;
-                            FUN_80124758(chunkidx(puVar13,6),&local_44c);
+                            fn_80124758(chunkidx(puVar13,6),&local_44c);
                             *(unsigned short *)(iv4 + 0xe) = (short)local_44c;
                         } else {
                             fn_80007fb4(auStack_43c,0xffffffff);
@@ -444,24 +443,24 @@ extern "C" int FUN_8010e688(int param_1)
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xdc) = iVar7;
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xd8) = iVar7;
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xd4) = iVar7;
-                            FUN_80124758(chunkidx(puVar13,3),*(int *)(param_1 + 0xf0) + 8);
+                            fn_80124758(chunkidx(puVar13,3),(const void *)(*(int *)(param_1 + 0xf0) + 8));
                             *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
                             **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            FUN_80124758(chunkidx(puVar13,4),*(int *)(param_1 + 0xf0) + 0xc);
+                            fn_80124758(chunkidx(puVar13,4),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                             *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            FUN_80124758(chunkidx(puVar13,5),*(int *)(param_1 + 0xf0) + 0x2c);
+                            fn_80124758(chunkidx(puVar13,5),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,6),*(int *)(param_1 + 0xf0) + 0x30);
+                            fn_80124758(chunkidx(puVar13,6),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
                             if (!((!(fn_800f6cf4(puVar13) > 0x7)) || !fn_80106974(puVar13,7))) {
-                                FUN_80124758(chunkidx(puVar13,7),*(int *)(param_1 + 0xf0) + 0x34);
+                                fn_80124758(chunkidx(puVar13,7),(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
                             } else {
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = 0;
                             }
                             if (!((!(fn_800f6cf4(puVar13) > 0x8)) || !fn_80106974(puVar13,8))) {
-                                FUN_80124758(chunkidx(puVar13,8),*(int *)(param_1 + 0xf0) + 0x10);
+                                fn_80124758(chunkidx(puVar13,8),(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
                             } else {
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
                             }
@@ -484,20 +483,20 @@ extern "C" int FUN_8010e688(int param_1)
                         if (!((((!fn_801067fc(puVar13,8)) || !fn_80106974(puVar13,2)) || !fn_80106974(puVar13,3)) || ((!fn_80106974(puVar13,4) || !fn_80106974(puVar13,5))))) {
                             iVar7 = *(int *)(param_1 + 0xf0);
                             __as__7WStringFRC7WString(*(int *)(param_1 + 0xf0) + 0x80,chunkidx(puVar13,1));
-                            FUN_80124758(chunkidx(puVar13,2),*(int *)(param_1 + 0xf0) + 8);
+                            fn_80124758(chunkidx(puVar13,2),(const void *)(*(int *)(param_1 + 0xf0) + 8));
                             *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
                             **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            FUN_80124758(chunkidx(puVar13,3),*(int *)(param_1 + 0xf0) + 0xc);
+                            fn_80124758(chunkidx(puVar13,3),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                             *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            FUN_80124758(chunkidx(puVar13,4),*(int *)(param_1 + 0xf0) + 0x2c);
+                            fn_80124758(chunkidx(puVar13,4),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,5),*(int *)(param_1 + 0xf0) + 0x30);
+                            fn_80124758(chunkidx(puVar13,5),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
                             uVar19 = 6;
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
                             if (!((!(fn_800f6cf4(puVar13) > 0x6)) || !fn_80106974(puVar13,6))) {
                                 uVar8 = chunkidx(puVar13,6);
-                                FUN_80124758(uVar8,*(int *)(param_1 + 0xf0) + 0x34);
+                                fn_80124758(uVar8,(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
                                 uVar19 = 7;
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
                             } else {
@@ -505,7 +504,7 @@ extern "C" int FUN_8010e688(int param_1)
                             }
                             if (fn_800f6cf4(puVar13) > (unsigned short)uVar19 && fn_80106974(puVar13,(unsigned short)uVar19)) {
                                 uVar8 = chunkidx(puVar13,(unsigned short)uVar19);
-                                FUN_80124758(uVar8,*(int *)(param_1 + 0xf0) + 0x10);
+                                fn_80124758(uVar8,(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
                                 uVar19 = uVar19 + 1;
                             } else {
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
@@ -513,7 +512,7 @@ extern "C" int FUN_8010e688(int param_1)
                             while (fn_800f6cf4(puVar13) >= (unsigned short)uVar19 + 2 && fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,(unsigned short)uVar19)) != 0 && fn_80106974(puVar13,(unsigned short)uVar19 + 1)) {
                                 piVar9 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,(unsigned short)uVar19));
                                 local_450 = 0;
-                                FUN_80124758(chunkidx(puVar13,(unsigned short)uVar19 + 1),&local_450);
+                                fn_80124758(chunkidx(puVar13,(unsigned short)uVar19 + 1),&local_450);
                                 iVar12 = *piVar9;
                                 k450 = local_450;
                                 iVar17 = *(int *)(iVar12 + 4);
@@ -565,24 +564,24 @@ extern "C" int FUN_8010e688(int param_1)
                                 return 0;
                             }
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xe0) = *puVar10;
-                            FUN_80124758(chunkidx(puVar13,6),*(int *)(param_1 + 0xf0) + 8);
+                            fn_80124758(chunkidx(puVar13,6),(const void *)(*(int *)(param_1 + 0xf0) + 8));
                             *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
                             **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            FUN_80124758(chunkidx(puVar13,7),*(int *)(param_1 + 0xf0) + 0xc);
+                            fn_80124758(chunkidx(puVar13,7),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                             *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            FUN_80124758(chunkidx(puVar13,8),*(int *)(param_1 + 0xf0) + 0x2c);
+                            fn_80124758(chunkidx(puVar13,8),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,9),*(int *)(param_1 + 0xf0) + 0x30);
+                            fn_80124758(chunkidx(puVar13,9),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
                             if (!((!(fn_800f6cf4(puVar13) > 0xa)) || !fn_80106974(puVar13,10))) {
-                                FUN_80124758(chunkidx(puVar13,10),*(int *)(param_1 + 0xf0) + 0x34);
+                                fn_80124758(chunkidx(puVar13,10),(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
                             } else {
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = 0;
                             }
                             if (!((!(fn_800f6cf4(puVar13) > 0xb)) || !fn_80106974(puVar13,0xb))) {
-                                FUN_80124758(chunkidx(puVar13,0xb),*(int *)(param_1 + 0xf0) + 0x10);
+                                fn_80124758(chunkidx(puVar13,0xb),(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
                             } else {
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
                             }
@@ -646,29 +645,29 @@ extern "C" int FUN_8010e688(int param_1)
                                 return 0;
                             }
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xe0) = *puVar10;
-                            FUN_80124758(chunkidx(puVar13,6),*(int *)(param_1 + 0xf0) + 8);
+                            fn_80124758(chunkidx(puVar13,6),(const void *)(*(int *)(param_1 + 0xf0) + 8));
                             *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
                             **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            FUN_80124758(chunkidx(puVar13,7),*(int *)(param_1 + 0xf0) + 0xc);
+                            fn_80124758(chunkidx(puVar13,7),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                             *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            FUN_80124758(chunkidx(puVar13,8),*(int *)(param_1 + 0xf0) + 0x2c);
+                            fn_80124758(chunkidx(puVar13,8),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,9),*(int *)(param_1 + 0xf0) + 0x30);
+                            fn_80124758(chunkidx(puVar13,9),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
                             mk_80124508__FiRC3Str(auStack_408,param_1 + 100,chunkidx(puVar13,10));
                             *(int *)(iv5 + 0xf8) = fn_8012434c(auStack_408);
                             fn_801244b8(auStack_408,0xffffffff);
-                            FUN_80124758(chunkidx(puVar13,0xb),iv5 + 0xf0);
-                            FUN_80124758(chunkidx(puVar13,0xc),iv5 + 0xf4);
+                            fn_80124758(chunkidx(puVar13,0xb),(const void *)(iv5 + 0xf0));
+                            fn_80124758(chunkidx(puVar13,0xc),(const void *)(iv5 + 0xf4));
                             if (!((!(fn_800f6cf4(puVar13) > 0xc)) || !fn_80106974(puVar13,0xc))) {
-                                FUN_80124758(chunkidx(puVar13,0xc),*(int *)(param_1 + 0xf0) + 0x34);
+                                fn_80124758(chunkidx(puVar13,0xc),(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
                             } else {
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = 0;
                             }
                             if (!((!(fn_800f6cf4(puVar13) > 0xd)) || !fn_80106974(puVar13,0xd))) {
-                                FUN_80124758(chunkidx(puVar13,0xd),*(int *)(param_1 + 0xf0) + 0x10);
+                                fn_80124758(chunkidx(puVar13,0xd),(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
                             } else {
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
                             }
@@ -715,18 +714,18 @@ LAB_8010fe18:;
                                 return 0;
                             }
                             *(int *)(iv7 + 0xf0) = *puVar10;
-                            FUN_80124758(chunkidx(puVar13,3),iv7 + 8);
+                            fn_80124758(chunkidx(puVar13,3),(const void *)(iv7 + 8));
                             *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,4),iv7 + 0xc);
+                            fn_80124758(chunkidx(puVar13,4),(const void *)(iv7 + 0xc));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                             if (!(!(fn_800f6cf4(puVar13) > 0x8))) {
-                                FUN_80124758(chunkidx(puVar13,5),iv7 + 0x2c);
+                                fn_80124758(chunkidx(puVar13,5),(const void *)(iv7 + 0x2c));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                                FUN_80124758(chunkidx(puVar13,6),iv7 + 0x30);
+                                fn_80124758(chunkidx(puVar13,6),(const void *)(iv7 + 0x30));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                                FUN_80124758(chunkidx(puVar13,7),iv7 + 0xf4);
+                                fn_80124758(chunkidx(puVar13,7),(const void *)(iv7 + 0xf4));
                                 if (fn_80106974(puVar13,8)) {
-                                    FUN_80124758(chunkidx(puVar13,8),iv7 + 0x34);
+                                    fn_80124758(chunkidx(puVar13,8),(const void *)(iv7 + 0x34));
                                 } else {
                                     *(int *)(iv7 + 0x34) = 5;
                                 }
@@ -736,7 +735,7 @@ LAB_8010fe18:;
                             } else {
                                 *(int *)(iv7 + 0x2c) = 0x200000;
                                 *(int *)(iv7 + 0x30) = 0x200000;
-                                FUN_80124758(chunkidx(puVar13,5),iv7 + 0xf4);
+                                fn_80124758(chunkidx(puVar13,5),(const void *)(iv7 + 0xf4));
                                 *(int *)(iv7 + 0x34) = 7;
                             }
                             if (3 < *(int *)(iv7 + 0xf4)) {
@@ -817,36 +816,36 @@ LAB_8010fe18:;
                                     uVar8 = 0;
                                 }
                                 *(int *)(iv8 + 0x10c) = uVar8;
-                                FUN_80124758(chunkidx(puVar13,6),iv8 + 8);
+                                fn_80124758(chunkidx(puVar13,6),(const void *)(iv8 + 8));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
                                 **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                                FUN_80124758(chunkidx(puVar13,7),iv8 + 0xc);
+                                fn_80124758(chunkidx(puVar13,7),(const void *)(iv8 + 0xc));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                                 *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                                FUN_80124758(chunkidx(puVar13,8),iv8 + 0x2c);
+                                fn_80124758(chunkidx(puVar13,8),(const void *)(iv8 + 0x2c));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                                FUN_80124758(chunkidx(puVar13,9),iv8 + 0x30);
+                                fn_80124758(chunkidx(puVar13,9),(const void *)(iv8 + 0x30));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                                FUN_80124758(chunkidx(puVar13,10),iv8 + 0x120);
+                                fn_80124758(chunkidx(puVar13,10),(const void *)(iv8 + 0x120));
                                 if (!((!(fn_800f6cf4(puVar13) > 0xb)) || !fn_80106974(puVar13,0xb))) {
-                                    FUN_80124758(chunkidx(puVar13,0xb),iv8 + 0x34);
+                                    fn_80124758(chunkidx(puVar13,0xb),(const void *)(iv8 + 0x34));
                                 } else {
                                     *(int *)(iv8 + 0x34) = 5;
                                 }
                             } else {
-                                FUN_80124758(chunkidx(puVar13,3),iv8 + 8);
+                                fn_80124758(chunkidx(puVar13,3),(const void *)(iv8 + 8));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
                                 **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                                FUN_80124758(chunkidx(puVar13,4),iv8 + 0xc);
+                                fn_80124758(chunkidx(puVar13,4),(const void *)(iv8 + 0xc));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                                 *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                                FUN_80124758(chunkidx(puVar13,5),iv8 + 0x2c);
+                                fn_80124758(chunkidx(puVar13,5),(const void *)(iv8 + 0x2c));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                                FUN_80124758(chunkidx(puVar13,6),iv8 + 0x30);
+                                fn_80124758(chunkidx(puVar13,6),(const void *)(iv8 + 0x30));
                                 *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                                FUN_80124758(chunkidx(puVar13,7),iv8 + 0x120);
+                                fn_80124758(chunkidx(puVar13,7),(const void *)(iv8 + 0x120));
                                 if (!((!(fn_800f6cf4(puVar13) > 0x8)) || !fn_80106974(puVar13,8))) {
-                                    FUN_80124758(chunkidx(puVar13,8),iv8 + 0x34);
+                                    fn_80124758(chunkidx(puVar13,8),(const void *)(iv8 + 0x34));
                                 } else {
                                     *(int *)(iv8 + 0x34) = 5;
                                 }
@@ -878,15 +877,15 @@ LAB_8010fe18:;
                             *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe4) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4) + 8);
                             iVar12 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4);
                             *(unsigned short *)(iVar12 + 8) = *(unsigned short *)(iVar12 + 8) + 1;
-                            FUN_80124758(chunkidx(puVar13,3),iv9 + 8);
+                            fn_80124758(chunkidx(puVar13,3),(const void *)(iv9 + 8));
                             *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
                             **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            FUN_80124758(chunkidx(puVar13,4),iv9 + 0xc);
+                            fn_80124758(chunkidx(puVar13,4),(const void *)(iv9 + 0xc));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
                             *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            FUN_80124758(chunkidx(puVar13,5),iv9 + 0x2c);
+                            fn_80124758(chunkidx(puVar13,5),(const void *)(iv9 + 0x2c));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,6),iv9 + 0x30);
+                            fn_80124758(chunkidx(puVar13,6),(const void *)(iv9 + 0x30));
                             *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
                         } else {
                             fn_80007fb4(auStack_43c,0xffffffff);
@@ -905,39 +904,39 @@ LAB_8010fe18:;
                                 return 0;
                             }
                             *(int *)(iv10 + 0xd4) = *puVar10;
-                            FUN_80124758(chunkidx(puVar13,3),iv10 + 8);
+                            fn_80124758(chunkidx(puVar13,3),(const void *)(iv10 + 8));
                             *(int *)(iv10 + 8) = *(int *)(iv10 + 8) << 0x10;
                             **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            FUN_80124758(chunkidx(puVar13,4),iv10 + 0xc);
+                            fn_80124758(chunkidx(puVar13,4),(const void *)(iv10 + 0xc));
                             *(int *)(iv10 + 0xc) = *(int *)(iv10 + 0xc) << 0x10;
                             *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            FUN_80124758(chunkidx(puVar13,5),iv10 + 0x2c);
+                            fn_80124758(chunkidx(puVar13,5),(const void *)(iv10 + 0x2c));
                             *(int *)(iv10 + 0x2c) = *(int *)(iv10 + 0x2c) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,6),iv10 + 0x30);
+                            fn_80124758(chunkidx(puVar13,6),(const void *)(iv10 + 0x30));
                             *(int *)(iv10 + 0x30) = *(int *)(iv10 + 0x30) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,7),iv10 + 0x34);
+                            fn_80124758(chunkidx(puVar13,7),(const void *)(iv10 + 0x34));
                             *(int *)(iv10 + 0x34) = *(int *)(iv10 + 0x34) << 0x10;
-                            FUN_80124758(chunkidx(puVar13,8),iv10 + 0xf0);
+                            fn_80124758(chunkidx(puVar13,8),(const void *)(iv10 + 0xf0));
                             if (*(int *)(iv10 + 0xf0) < 0) {
                                 *(int *)(iv10 + 0xf0) = -*(int *)(iv10 + 0xf0);
                             }
-                            FUN_80124758(chunkidx(puVar13,9),iv10 + 0xf4);
-                            FUN_80124758(chunkidx(puVar13,10),iv10 + 0xf8);
+                            fn_80124758(chunkidx(puVar13,9),(const void *)(iv10 + 0xf4));
+                            fn_80124758(chunkidx(puVar13,10),(const void *)(iv10 + 0xf8));
                             if (*(int *)(iv10 + 0xf8) < 0) {
                                 *(int *)(iv10 + 0xf8) = -*(int *)(iv10 + 0xf8);
                             }
-                            FUN_80124758(chunkidx(puVar13,0xb),iv10 + 0xfc);
+                            fn_80124758(chunkidx(puVar13,0xb),(const void *)(iv10 + 0xfc));
                             *(int *)(iv10 + 0xfc) = *(int *)(iv10 + 0xfc) << 10;
-                            FUN_80124758(chunkidx(puVar13,0xc),iv10 + 0x100);
+                            fn_80124758(chunkidx(puVar13,0xc),(const void *)(iv10 + 0x100));
                             *(int *)(iv10 + 0x100) = *(int *)(iv10 + 0x100) << 10;
-                            FUN_80124758(chunkidx(puVar13,0xd),iv10 + 0x104);
-                            FUN_80124758(chunkidx(puVar13,0xe),iv10 + 0x108);
+                            fn_80124758(chunkidx(puVar13,0xd),(const void *)(iv10 + 0x104));
+                            fn_80124758(chunkidx(puVar13,0xe),(const void *)(iv10 + 0x108));
                             if (*(int *)(iv10 + 0x108) < 0) {
                                 *(int *)(iv10 + 0x108) = -*(int *)(iv10 + 0x108);
                             }
                             FUN_800081a0(chunkidx(puVar13,0xf),iv10 + 0x10c);
                             FUN_800081a0(chunkidx(puVar13,0x10),iv10 + 0x110);
-                            FUN_80124758(chunkidx(puVar13,0x11),iv10 + 0x114);
+                            fn_80124758(chunkidx(puVar13,0x11),(const void *)(iv10 + 0x114));
                             if (*(int *)(iv10 + 0x114) < 0) {
                                 *(int *)(iv10 + 0x114) = -*(int *)(iv10 + 0x114);
                             }
