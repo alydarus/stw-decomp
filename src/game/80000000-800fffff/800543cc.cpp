@@ -1,4 +1,6 @@
-/* 800543cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800543cc */
+/* 800543cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800543cc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   enemies, enemy_dist2, enemy_count: 8005d87c fills them, nearest first, with the neighbours whose alliance bit is set in the row of 8038ca98.
+   pos, flags234 (0x40 lying on the ground), char_type: character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -78,7 +80,7 @@ typedef struct E
   float y;
   float z;
   char p20[0x234 - 0x20];
-  struct F8 x234;
+  struct F8 flags234;
 } E;
 typedef struct O
 {
@@ -87,11 +89,11 @@ typedef struct O
   float y;
   float z;
   char p20[0x588 - 0x20];
-  E **x588;
+  E **enemies;
   char p58c[4];
-  float *x590;
+  float *enemy_dist2;
   char p594[4];
-  int x598;
+  int enemy_count;
 } O;
 extern "C" E *fn_800543cc(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, float range);
 E *fn_800543cc(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, float range)
@@ -116,14 +118,14 @@ E *fn_800543cc(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, float range)
   r2 = range * range;
   res = 0;
   best = r2;
-  n = o->x598;
+  n = o->enemy_count;
   for (i = 0; i < n; i++)
   {
     off = i * 4;
-    e = *(E **)((char *)o->x588 + off);
+    e = *(E **)((char *)o->enemies + off);
     if (e == 0)
       break;
-    if (skip && e->x234.a1)
+    if (skip && e->flags234.a1)
       continue;
     found = 0;
     for (j = 0; j < nexcl; j++)
@@ -137,7 +139,7 @@ E *fn_800543cc(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, float range)
     if (found)
       continue;
     D3 d(e->x - o->x, e->y - o->y, e->z - o->z);
-    w = *(float *)((char *)o->x590 + off);
+    w = *(float *)((char *)o->enemy_dist2 + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;

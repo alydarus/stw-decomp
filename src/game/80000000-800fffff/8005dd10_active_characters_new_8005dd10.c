@@ -1,4 +1,5 @@
-/* active_characters_new_8005dd10 @ 8005dd10 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* active_characters_new_8005dd10 @ 8005dd10 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   data, count: 8005dccc and 8005dd68 free the pair again; elements are 4 bytes. 8005af3c passes the number of characters. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802ec560[] = {
@@ -24,9 +25,10 @@ static const char *const pre_802ec560[] = {
 };
 
 extern char D_80316AF8[];
-int fn_80268b30(int, int, int, int, int);
-void fn_8005dd10(int a0, int a1) {
-    int c0 = fn_80268b30((a1 << 2), ((int)D_80316AF8), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
-    (*(int *)(a0)) = c0;
-    (*(int *)((char *)a0 + 0x4)) = a1;
+typedef struct { void *data; int count; } Array;
+void *fn_80268b30(int, char *, const char *, int, int);
+void fn_8005dd10(Array *a, int count) {
+    void *data = fn_80268b30(count * 4, D_80316AF8, "GC_HW2_Release_Prefix.h", 56, 4);
+    a->data = data;
+    a->count = count;
 }

@@ -1,5 +1,8 @@
-/* 8005130c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005130c */
-#include "match/ctx.h"
+/* 8005130c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005130c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   skeleton, bone_matrices, anim_id, char_type, pos: character_generated.h.
+   bone_count, anims and bone_map: skeleton_generated.h.
+   second_volume_index: 8005ac38 takes the address of weapon_kind as a record of two words and passes the second one as the index into the five-point table D_80351918 in 8005ac68.
+   volume: two ids in the animation entry (800519ac uses both) that replace weapon_kind and second_volume_index when the low bits of +0x30 are 1. */
 /* [FP-CL120a] 8005130c: direction a->b normalised, then sent with the bone matrix. ORIGINAL READS UNSET VALUE: tt.w is never
    written; d->w = t->w copies it and scl() passes it on to nn.w (DOL lfs f4, 0x28(r1) / stfs f4, 0x38(r1)) (fix for PC port: set w). */
 #include "match/ctx.h"
@@ -10,31 +13,31 @@ typedef struct { float m[4][4]; } M44;
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct {
     char p[0x30];
-    u8 hi : 1, x30 : 7;
-    char p31[0x3d - 0x31];
-    s8 x3d;
+    u8 hi : 1, format : 7;
+    char p31[0x3c - 0x31];
+    s8 volume[2];
 } En;
 typedef struct {
     char p[4];
-    int x4;
+    int bone_count;
     char p8[4];
-    En *arr[0x40];
-    char p10c[0x624 - 0x10c];
-    u8 x624[0x24];
+    En *anims[0x184];
+    char p61c[8];
+    u8 bone_map[0x23];
 } T;
 typedef struct {
     char p[0x14];
-    V4 x14;
+    V4 pos;
     char p24[0xc4 - 0x24];
-    int xc4;
+    int char_type;
     char pc8[0x188 - 0xc8];
-    T *x188;
-    M44 *x18c;
+    T *skeleton;
+    M44 *bone_matrices;
     char p190[0x1ac - 0x190];
-    int x1ac;
+    int anim_id;
     char p1b0[0x5f4 - 0x1b0];
-    int x5f4;
-    int x5f8;
+    int weapon_kind;
+    int second_volume_index;
 } A;
 double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -83,9 +86,9 @@ static inline M44 *getm(A *q, T *t, int c) {
     u8 idx;
     if (t == 0) return &D_80350938;
     idx = (s8)c;
-    if ((s8)c < 0x23) idx = t->x624[(s8)c];
-    if (idx >= t->x4) idx = t->x624[0];
-    return &q->x18c[idx];
+    if ((s8)c < 0x23) idx = t->bone_map[(s8)c];
+    if (idx >= t->bone_count) idx = t->bone_map[0];
+    return &q->bone_matrices[idx];
 }
 
 static inline void Sq(float *px) {
@@ -134,12 +137,12 @@ void fn_8005130c(A *a, A *b)
     int k;
     f32 inv;
     s = 0;
-    if (a->xc4 == 0) s = a;
-    else if (b->xc4 == 0) s = b;
+    if (a->char_type == 0) s = a;
+    else if (b->char_type == 0) s = b;
     if (s == 0) return;
     {
         f32 dx, dy, dz;
-        dy = a->x14.y - b->x14.y; dx = a->x14.x - b->x14.x; dz = a->x14.z - b->x14.z;
+        dy = a->pos.y - b->pos.y; dx = a->pos.x - b->pos.x; dz = a->pos.z - b->pos.z;
         t->x = dx; t->y = dy; t->z = dz;
     }
     d->x = t->x; d->y = t->y; d->z = t->z; d->w = t->w;   /* ORIGINAL READS UNSET VALUE: t->w never set (fix for PC port) */
@@ -149,11 +152,11 @@ void fn_8005130c(A *a, A *b)
         scl(n, d, inv, w);
     }
     d->x = n->x; d->y = n->y; d->z = n->z;
-    tb = b->x188;
-    e = tb->arr[b->x1ac];
-    if (e->x30 == 1) k = e->x3d;
+    tb = b->skeleton;
+    e = tb->anims[b->anim_id];
+    if (e->format == 1) k = e->volume[1];
     else k = 8;
-    if (k == 8) fn_8005ac38(&b->x5f4, v, getm(b, tb, D_80351c88[b->x5f8]));
-    else fn_8005ac68(&b->x5f4, k, v, getm(b, tb, D_80351c88[k]));
+    if (k == 8) fn_8005ac38(&b->weapon_kind, v, getm(b, tb, D_80351c88[b->second_volume_index]));
+    else fn_8005ac68(&b->weapon_kind, k, v, getm(b, tb, D_80351c88[k]));
     fn_80222b20(sda_m69c0, v, &nn);
 }

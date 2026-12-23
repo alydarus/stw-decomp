@@ -1,38 +1,42 @@
-/* 80051cc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80051cc4 */
+/* 80051cc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80051cc4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   skeleton, bone_matrices, anim_id, char_type, weapon_kind: character_generated.h. bone_count, anims and bone_map (35 entries): skeleton_generated.h.
+   second_volume_index: 8005ac38 takes the address of weapon_kind as a record of two words and passes the second one as the index into the five-point table D_80351918 in 8005ac68.
+   volume: two ids in the animation entry that replace weapon_kind and second_volume_index when the low bits of +0x30 are 1; 0x3c and 8 are none.
+   health_flags42: health_generated.h, +0x42 of the block at +0x310. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { float m[4][4]; } M44;
 typedef struct {
     char p[0x30];
-    u8 hi : 1, x30 : 7;
-    char p31[0x3d - 0x31];
-    s8 x3d;
+    u8 hi : 1, format : 7;
+    char p31[0x3c - 0x31];
+    s8 volume[2];
 } En;
 typedef struct {
     char p[4];
-    int x4;
+    int bone_count;
     char p8[4];
-    En *arr[0x40];
-    char p10c[0x624 - 0x10c];
-    u8 x624[0x24];
+    En *anims[0x184];
+    char p61c[8];
+    u8 bone_map[0x23];
 } T;
 typedef struct {
     u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
 } F8;
 typedef struct {
     char p[0xc4];
-    int xc4;
+    int char_type;
     char pc8[0x188 - 0xc8];
-    T *x188;
-    M44 *x18c;
+    T *skeleton;
+    M44 *bone_matrices;
     char p190[0x1ac - 0x190];
-    int x1ac;
+    int anim_id;
     char p1b0[0x352 - 0x1b0];
-    F8 x352;
+    F8 health_flags42;
     char p353[0x5f4 - 0x353];
-    int x5f4;
-    int x5f8;
+    int weapon_kind;
+    int second_volume_index;
 } A;
 typedef struct { u8 r, g, b; } C3;
 extern int D_80351c88[];
@@ -46,9 +50,9 @@ static inline M44 *getm(A *q, T *t, int c) {
     u8 idx;
     if (t == 0) return &D_80350938;
     idx = (s8)c;
-    if ((s8)c < 0x23) idx = t->x624[(s8)c];
-    if (idx >= t->x4) idx = t->x624[0];
-    return &q->x18c[idx];
+    if ((s8)c < 0x23) idx = t->bone_map[(s8)c];
+    if (idx >= t->bone_count) idx = t->bone_map[0];
+    return &q->bone_matrices[idx];
 }
 void fn_80051cc4(A *o, A *p) {
     C3 c;
@@ -56,18 +60,18 @@ void fn_80051cc4(A *o, A *p) {
     T *t;
     En *e;
     int k;
-    if (p->xc4 != 0) return;
-    t = o->x188;
-    e = t->arr[o->x1ac];
-    if (e->x30 == 1) k = e->x3d;
+    if (p->char_type != 0) return;
+    t = o->skeleton;
+    e = t->anims[o->anim_id];
+    if (e->format == 1) k = e->volume[1];
     else k = 8;
-    if (k == 8) fn_8005ac38(&o->x5f4, v, getm(o, t, D_80351c88[o->x5f8]));
-    else fn_8005ac68(&o->x5f4, k, v, getm(o, t, D_80351c88[k]));
-    if (o->xc4 == 6 || o->xc4 == 0x1c) {
+    if (k == 8) fn_8005ac38(&o->weapon_kind, v, getm(o, t, D_80351c88[o->second_volume_index]));
+    else fn_8005ac68(&o->weapon_kind, k, v, getm(o, t, D_80351c88[k]));
+    if (o->char_type == 6 || o->char_type == 0x1c) {
         c.r = 0x46;
         c.g = 0x40;
         c.b = 0x32;
-    } else if (o->xc4 == 0xd) {
+    } else if (o->char_type == 0xd) {
         c.r = 0x32;
         c.g = 0x32;
         c.b = 0x32;
@@ -76,6 +80,6 @@ void fn_80051cc4(A *o, A *p) {
         c.g = 0x2e;
         c.b = 0x22;
     }
-    if (!o->x352.b0) fn_80222590(sda_m69c0, v, &c);
+    if (!o->health_flags42.b0) fn_80222590(sda_m69c0, v, &c);
     else fn_802224fc(sda_m69c0, v, &c);
 }

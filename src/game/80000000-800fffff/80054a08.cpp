@@ -1,4 +1,6 @@
-/* 80054a08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054a08 */
+/* 80054a08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054a08; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   enemies, enemy_dist2, enemy_count: 8005d87c fills them, nearest first, with the neighbours whose alliance bit is set in the row of 8038ca98.
+   pos, flags234 (0x40 lying on the ground), char_type: character_generated.h. stats: battlestats_generated.h, Character +0x310. */
 //CPP
 #include "match/ctx.h"
 
@@ -33,26 +35,26 @@ typedef struct
 typedef struct 
 {
   char p[0x14];
-  f32 x14;
-  f32 x18;
-  f32 x1c;
+  f32 pos_x;
+  f32 pos_y;
+  f32 pos_z;
   char p20[0x234 - 0x20];
-  struct F8 f234;
+  struct F8 flags234;
   char p235[0x310 - 0x235];
-  S *x310;
+  S *stats;
 } E;
 typedef struct 
 {
   char p[0x14];
-  f32 x14;
-  f32 x18;
-  f32 x1c;
+  f32 pos_x;
+  f32 pos_y;
+  f32 pos_z;
   char p20[0x588 - 0x20];
-  E **x588;
+  E **enemies;
   char p58c[4];
-  f32 *x590;
+  f32 *enemy_dist2;
   char p594[4];
-  int x598;
+  int enemy_count;
 } O;
 extern "C" E *fn_80054a08(O *o, V3 *dir);
 E *fn_80054a08(O *o, V3 *dir)
@@ -66,18 +68,18 @@ E *fn_80054a08(O *o, V3 *dir)
   f32 bd;
   best = 0;
   bd = 12.25f;
-  n = o->x598;
+  n = o->enemy_count;
   for (i = 0; (j = i) < n; i++)
   {
     off = j * 4;
-    e = *(E **)((char *)o->x588 + off);
+    e = *(E **)((char *)o->enemies + off);
     f32 s, dx, dz, k, x;
     if (e == 0) break;
-    if (!e->f234.a1) continue;
-    if (!e->x310->f7b.a3) continue;
-    s = *(f32 *)((char *)o->x590 + off);
+    if (!e->flags234.a1) continue;
+    if (!e->stats->f7b.a3) continue;
+    s = *(f32 *)((char *)o->enemy_dist2 + off);
     if (s > 12.25f) continue;
-    D3 d(e->x14 - o->x14, e->x18 - o->x18, e->x1c - o->x1c);
+    D3 d(e->pos_x - o->pos_x, e->pos_y - o->pos_y, e->pos_z - o->pos_z);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     /* square root written out: SqrtIn(x) of inl_shared.h gives the same instructions, 85.5, registers only */
     {
