@@ -1,0 +1,21 @@
+/* Ent_ACT_ATTACK_INANIMATE_vm74 @ 80036d74  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Class: the loader switch of 80067ad0 sends entity type 99 to 8026d22c, which builds this class (vtable
+   8031269c); the Xbox build names type 99 ET_ACT_ATTACK_INANIMATE. vm74: slot +0x128 of that vtable. */
+//CPP
+#include "match/ctx.h"
+
+/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
+typedef unsigned char u8;
+/* vtable 8031269c */
+struct Ent_ACT_ATTACK_INANIMATE {
+    char p0[0x58 - 0x0];
+    void *user;
+    u8 x5c;
+};
+extern "C" void fn_8022f274(void *, int);
+extern "C" void Ent_ACT_ATTACK_INANIMATE_vm74(Ent_ACT_ATTACK_INANIMATE *o) {
+    if (o->x5c) {
+        fn_8022f274(o->user, o->x5c);
+        o->x5c = 0;
+    }
+}

@@ -1,7 +1,6 @@
-/* 8003c23c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func set__2TmFP4Anim */
+/* set__2TmFP4Anim @ 8003c23c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func set__2TmFP4Anim - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Fields of the argument: skeleton_generated.h (it is stored at Character +0x188). */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 struct M44 {
     f32 m[16];
@@ -15,7 +14,7 @@ struct M44 {
 };
 inline const M44 &ident() { static M44 id(1); return id; }
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Anim { char p0[4]; int n; char p8[0x61c - 8]; int x61c; };
+struct Anim { void *joints; int bone_count, file_count; void *anim_data[0x184]; int battle_table; };
 struct Res { int a[8]; };
 extern Res gRes;
 extern void rel(Res *, int);
@@ -37,14 +36,14 @@ void Tm::set(Anim *a) {
     xb0 = 0;
     xa8 = a;
     if (xa8) {
-        xdc = lookup(&gRes, a->x61c);
+        xdc = lookup(&gRes, a->battle_table);
         xac = (char *)getA(&gRes, xdc);
         xb0 = getB(&gRes, xdc);
         prep(this);
-        if (*(void **)(0xc + (int)xa8 + (state << 2)) == 0) state = 0;
+        if (xa8->anim_data[state] == 0) state = 0;
         {
             int i;
-            for (i = 0; i < a->n; i++) {
+            for (i = 0; i < a->bone_count; i++) {
                 M44 *d = &((M44 *)xac)[i];
                 *d = ident();
             }

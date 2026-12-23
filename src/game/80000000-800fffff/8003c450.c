@@ -1,8 +1,19 @@
-/* 8003c450 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003c450 */
+/* fn_8003c450 @ 8003c450  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* flags, types: the texts "SSSM flags" (here) and "SSSM character type list" (8005af3c). first/rest: the two rows
+   of blocks that 8003c758 and 8003c798 hand out, the first ones for the types 8003c6f0 does not list. 8003c5c4
+   frees +0x20 and +0x2c. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { u32 x0; u32 x4; u32 x8; u32 xc; u8 *x10; u32 x14; u8 *x18; int x1c; char *x20; char *x24; char *x28; char *x2c; char *x30; char *x34; } O;
+typedef struct {
+    u32 restCount, firstCount, restSize, firstSize;
+    u8 *flags;
+    u32 flagCount;
+    u8 *types;
+    int x1c;
+    char *matrices, *firstMatrices, *restMatrices;    /* 0x40 bytes each */
+    char *vectors, *firstVectors, *restVectors;       /* 0x10 bytes each */
+} O;
 extern u8 sda_m7f97;
 extern char D_80314788[];
 extern u8 fn_8003c6f0(O *, u32);
@@ -31,23 +42,23 @@ void fn_8003c450(O *o, u32 a) {
     u32 k;
     u32 sz;
     u32 sz2;   /* [FD2b] own local for the second size, declared last; n before k */
-    o->x4 = a;
-    o->x0 = 0;
+    o->firstCount = a;
+    o->restCount = 0;
     for (i = 0; i < 0x55; i++) {
-        if (o->x18[i] && fn_8003c6f0(o, i)) o->x0++;
+        if (o->types[i] && fn_8003c6f0(o, i)) o->restCount++;
     }
-    fn_8003c820(&o->x10, o->x0 + o->x4, "SSSM flags");
-    for (j = 0; j < o->x14; j++) o->x10[j] = sda_m7f97;
-    k = o->x4 * o->xc;
-    n = k + o->x0 * o->x8;
+    fn_8003c820(&o->flags, o->restCount + o->firstCount, "SSSM flags");
+    for (j = 0; j < o->flagCount; j++) o->flags[j] = sda_m7f97;
+    k = o->firstCount * o->firstSize;
+    n = k + o->restCount * o->restSize;
     sz = n << 6;
-    o->x20 = fn_80268b30(sz, D_80314788, "skeleton.cpp", 0x3a0, 0x40);
-    fn_8007c284(o->x20, sz);
-    o->x24 = o->x20;
-    o->x28 = o->x20 + (k << 6);
+    o->matrices = fn_80268b30(sz, D_80314788, "skeleton.cpp", 0x3a0, 0x40);
+    fn_8007c284(o->matrices, sz);
+    o->firstMatrices = o->matrices;
+    o->restMatrices = o->matrices + (k << 6);
     sz2 = n << 4;
-    o->x2c = fn_80268b30(sz2, D_80314788, "skeleton.cpp", 0x3a9, 0x40);
-    fn_8007c284(o->x2c, sz2);
-    o->x30 = o->x2c;
-    o->x34 = o->x2c + (k << 4);
+    o->vectors = fn_80268b30(sz2, D_80314788, "skeleton.cpp", 0x3a9, 0x40);
+    fn_8007c284(o->vectors, sz2);
+    o->firstVectors = o->vectors;
+    o->restVectors = o->vectors + (k << 4);
 }
