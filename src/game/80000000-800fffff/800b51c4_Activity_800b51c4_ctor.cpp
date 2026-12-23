@@ -12,7 +12,7 @@ struct O { u16 h; char p2[2]; A *owner; int id; void *xc; };
 struct OB { F8 b; };
 extern "C" char D_80311958[], D_8031c0a0[];
 extern "C" void fn_8007b3ec(void *);
-extern "C" void FUN_800abb38(void *, void *, int);
+extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_8015e46c(A *, int, int);
 extern "C" void fn_800404ac(A *);
 static inline void init(O *o, A *a, int z, int one, int n, char *vt) {
@@ -47,7 +47,7 @@ extern "C" O *__ct__17Activity_800b51c4FP9Character(O *o, A *a) {
         float d = 0.05f * (float)a->anim_loop_end_frame;
         a->anim_loop_duration = d - a->anim_loop_start;
     }
-    FUN_800abb38(a->anim, a->anim, k);
+    FUN_800abb38(a->anim, a->anim);
     fn_8015e46c(a, 0xf, -1);
     if (a->test()) fn_800404ac(a);
     return o;

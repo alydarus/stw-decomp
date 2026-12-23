@@ -9,12 +9,12 @@ struct Progress { u8 x0; Bits x1; char p2[0xa]; f32 xc; };
 struct Clock { f32 x0, x4; u8 x8; f32 xc; };
 extern Clock D_80360434;
 extern "C" char D_8038d9e0[];
-extern "C" void fn_800df73c(void *, Clock *);
+extern "C" void fn_800df73c(void *);
 extern "C" void fn_80055d8c(Progress *p) {
     if (p->xc <= 0.0f) {
         D_80360434.x8 = 0;
         D_80360434.xc = 1.0f;
-        fn_800df73c(D_8038d9e0, &D_80360434);
+        fn_800df73c(D_8038d9e0);
     }
     p->x1.b6 = 0;
 }

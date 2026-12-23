@@ -13,7 +13,7 @@ typedef struct S8022711cb {
     s32 x108;
 } S8022711cb;
 M2C_UNK Finish__4PathFv(char *);
-M2C_UNK fn_80134860(s32, s32);
+void fn_80134860(s32, s32);
 
 void fn_8022711c(s32 arg0, S8022711ca *arg1, u8 arg2) {
     S8022711cb *temp_r3;

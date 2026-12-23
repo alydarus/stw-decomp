@@ -4,7 +4,7 @@ extern s32 sda13_m7500;
 extern char D_8038D3C8[];
 extern char D_803A64DC[];
 M2C_UNK fn_800d8450(s32);
-M2C_UNK fn_800db564(M2C_UNK);
+void fn_800db564(M2C_UNK);
 M2C_UNK fn_800ec1a8(M2C_UNK);
 
 void fn_800e828c(void *unused) {

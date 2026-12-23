@@ -13,7 +13,7 @@ extern char D_8033E328[];
 
 u32 __ct__10D_8014904cFv(s32);
 M2C_UNK fn_80149234(u32);
-M2C_UNK fn_80149a50(u32, s32, s32, s32, s32);
+void fn_80149a50(u32, s32, s32, s32, s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_8027171c(char *arg0, S8027171c **arg1) {

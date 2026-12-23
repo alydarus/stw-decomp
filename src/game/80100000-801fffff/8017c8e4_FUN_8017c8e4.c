@@ -3,8 +3,8 @@
 struct BF30 { char pad[48]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 extern s32 sda13_m69c0;
 extern char D_803AF484[];
-M2C_UNK fn_801806ac();
-M2C_UNK fn_80180b20();
+void fn_801806ac(char *, u32);
+void fn_80180b20(char *, char *);
 u32 fn_802049ac();
 s32 fn_802197cc();
 

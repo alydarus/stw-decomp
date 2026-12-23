@@ -9,5 +9,5 @@ struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character
     B_8031ccf0(CombatManager *a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct IdleModule : B_8031ccf0 { int a44;
     IdleModule(CombatManager *a, Character *b, int c, int d); virtual ~IdleModule(); };
-extern "C" void fn_80131ab4(IdleModule *, CombatManager *, Character *, int, int);
-IdleModule::IdleModule(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) { a44 = 0; fn_80131ab4(this, a, b, c, d); }
+extern "C" void fn_80131ab4(IdleModule *);
+IdleModule::IdleModule(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) { a44 = 0; fn_80131ab4(this); }

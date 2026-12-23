@@ -5,9 +5,9 @@
 struct Cell;
 struct CellLink { struct Character *self; struct Cell *cell; struct Character *prev; struct Character *next; };
 struct Character { char p0[0x610]; struct CellLink link; };
-void fn_8006fad4(struct Cell *, struct Character *, int, int, struct Character *);
+void fn_8006fad4(struct Cell *, struct Character *, int, int);
 
 void fn_80045e0c(struct Character *c, int a, int b)
 {
-    fn_8006fad4(c->link.cell, c, a, b, c);
+    fn_8006fad4(c->link.cell, c, a, b);
 }

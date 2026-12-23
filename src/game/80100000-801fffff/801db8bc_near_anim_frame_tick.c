@@ -7,7 +7,7 @@ typedef struct SweepAct { AIBits x0; u8 x1[3]; AIChar *owner; u8 x8[0x70 - 8]; f
 typedef struct Clock { f32 now, step; } Clock;
 extern Clock D_80360434[];
 void fn_8007b3ec(u8 *);
-void FUN_800abb38(u8 *, u8 *, s32);
+void FUN_800abb38(u8 *, u8 *);
 void fn_801db9e8(SweepAct *);
 void fn_800a0af8(AIHealth *, AIChar *);
 void fn_80023b50(SweepAct *);
@@ -32,6 +32,6 @@ void fn_801db8bc(SweepAct *p) {
         base = q->anim_frame;
         q->anim_frame_end = base + 2;
         q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
-        FUN_800abb38(q->anim, q->anim, base);
+        FUN_800abb38(q->anim, q->anim);
     }
 }

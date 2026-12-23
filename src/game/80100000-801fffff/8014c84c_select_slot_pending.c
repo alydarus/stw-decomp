@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "match/ent_7slots.h"
-u8 fn_8014db4c(void);
+u8 fn_8014db4c(Ent7Child *);
 void fn_8014e9f8(AIActivity *, int, int);
 Ent7Slots *fn_80155e18(void);
 void fn_8014ccc4(Ent7Child *, int);
 int fn_8014c84c(Ent7Child *p, int b, s8 c) {
-    if (fn_8014db4c() != 0) {
+    if (fn_8014db4c(p) != 0) {
         AIChar *o = p->host;
         if (o->activity.flags.b1 || o->activity.flags.b2) {
             Ent7Slots *m;

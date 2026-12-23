@@ -281,7 +281,7 @@ extern "C" unsigned char FUN_8010c1ec(Script *, Action **, const StringList *, i
 extern "C" Action **fn_80111704__12Blk_80111a94Fv(ActionList *);
 extern void FUN_80111b1c(ActionList *, void *);
 extern "C" void fn_80112214(Menu *, Widget *);
-extern "C" Frame *fn_80112204(Frame *, Texture *, int);
+extern "C" Frame *fn_80112204(Frame *, Texture *, int, int);
 extern void FUN_8011f568(FrameList *, const Frame *);
 extern "C" unsigned int fn_800ff1b8(const FrameList *);
 extern "C" Frame *fn_800ff20c(FrameList *, int);
@@ -596,8 +596,7 @@ extern "C" int FUN_8010e688(Script *script)
                                 Texture *texture = *found;
                                 unsigned short ticks = time;
                                 Page *sheet = texture->page;
-                                sheet->slots = sheet->slots + 1;
-                                FUN_8011f568(&flipbook->frames, fn_80112204(&frame, texture, ticks));
+                                FUN_8011f568(&flipbook->frames, fn_80112204(&frame, texture, ticks, sheet->slots++));
                                 next = next + 2;
                             }
                             if (fn_800ff1b8(&flipbook->frames) == 0) {

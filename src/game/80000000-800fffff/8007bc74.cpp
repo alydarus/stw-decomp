@@ -33,7 +33,7 @@ inline static int find(signed char *s, signed char *sub)
   }
   return -1;
 }
-extern "C" int fn_8007bc74(int a, const char *fmt, ...)
+extern "C" int fn_8007bc74(bool a, const char *fmt, ...)
 {
   va_list ap;
   BUF buf;

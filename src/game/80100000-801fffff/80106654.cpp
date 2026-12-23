@@ -10,7 +10,7 @@ extern "C" char D_802fa548[];
 extern "C" WC fn_800088c0(Str *, u16);
 extern "C" u16 *fn_80008ab0(Str *);
 extern "C" u16 fn_80008d00(Str *);
-extern "C" void fn_8007bc74(int, char *, ...);
+extern "C" int fn_8007bc74(bool, const char *, ...);
 static inline u8 islow(WC w) {
     u8 r = 0;
     if (w.c >= 'a' && w.c <= 'z') r = 1;
@@ -34,7 +34,7 @@ extern "C" u8 fn_80106654(Str *s) {
     if (!islow(fn_800088c0(s, 0))) {
         char buf[0x100];
         narrow(buf, fn_80008ab0(s));
-        fn_8007bc74(1, D_802fa548 + 0x1a1, buf);
+        fn_8007bc74(true, D_802fa548 + 0x1a1, buf);
         return 0;
     }
     for (i = 0; i < fn_80008d00(s); i++) {
@@ -44,7 +44,7 @@ extern "C" u8 fn_80106654(Str *s) {
         {
             char buf[0x100];
             narrow(buf, fn_80008ab0(s));
-            fn_8007bc74(1, D_802fa548 + 0x1c1, buf);
+            fn_8007bc74(true, D_802fa548 + 0x1c1, buf);
             return 0;
         }
     }

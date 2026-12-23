@@ -39,9 +39,10 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-int fn_800729fc(void * __restrict unused, V3 * __restrict a, const V3 * __restrict b, f32 u1, f32 u2, f32 w) {
+int fn_800729fc(void * __restrict unused, V3 * __restrict a, const V3 * __restrict b) {
     V4 d;
     V4 *pd = &d;
+    f32 w; /* ORIGINAL READS UNSET VALUE: never written, the fourth component of the vector */
     f32 inv, nx, ny, nz, lim, t;
     f32 t1, t2, t3;
     f32 dy, dz, dx;

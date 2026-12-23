@@ -41,13 +41,14 @@ typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; float pos_w; Vec4 vel;
 typedef struct { unsigned short flags, pad2; Character *owner; } Activity;
 extern float sda_m8000;
 static inline void set4(Vec4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
-void fn_8008246c(Activity *act, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float w) {
+void fn_8008246c(Activity *act) {
     Character *e = act->owner;
     float k = sda_m8000;
     float dx = e->pos_x - e->prev_x;
     float dy = e->pos_y - e->prev_y;
     float dz = e->pos_z - e->prev_z;
     float len;
+    float w; /* ORIGINAL READS UNSET VALUE: never written, the fourth component of the vector */
     dx *= k;
     dy *= k;
     dz *= k;

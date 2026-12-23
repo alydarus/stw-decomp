@@ -1,10 +1,10 @@
 /* j3 @ 800797a8 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
 typedef struct R15 { int p0; int cnt; } R15;
 typedef struct S15 { char p[0x10]; void *x10; int x14; R15 *x18; char q[0x60 - 0x1c]; void *x60; int x64; R15 *x68; char r[0x88 - 0x6c]; void *x88; int x8c; R15 *x90; void *x94; int x98; R15 *x9c; } S15;
-extern void fn_8007d268(S15 *);
+extern void fn_8007d268(void);
 void fn_800797a8(S15 *s) {
     R15 *p;
-    fn_8007d268(s);
+    fn_8007d268();
     s->x10 = s;
     s->x14 = 0;
     s->x60 = s;
