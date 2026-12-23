@@ -1,17 +1,17 @@
 /* ring_push @ 800c0b98  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
-#include "match/ctx.h"
+/* Remembers a position the arrows of 800c080c point to (801b782c, 801b7a48). */
+#include "match/user_interface.h"
 
 typedef struct Vec4 { f32 x, y, z, w; } Vec4;
-typedef struct Ring { char p0[8]; u8 next; u8 x9[4]; char pd[3]; Vec4 entry[4]; } Ring;
 
-void fn_800c0b98(Ring *ring, const Vec4 *value) {
+void fn_800c0b98(WarningArrows *arrows, const Vec4 *position) {
     Vec4 *entry;
-    ring->x9[ring->next] = 0x40;
-    entry = &ring->entry[ring->next];
-    entry->x = value->x;
-    entry->y = value->y;
-    entry->z = value->z;
-    entry->w = value->w;
-    if (ring->next != 3) ring->next++;
-    else ring->next = 0;
+    arrows->alpha[arrows->next] = 0x40;
+    entry = (Vec4 *)&arrows->position[arrows->next];
+    entry->x = position->x;
+    entry->y = position->y;
+    entry->z = position->z;
+    entry->w = position->w;
+    if (arrows->next != 3) arrows->next++;
+    else arrows->next = 0;
 }

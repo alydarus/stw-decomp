@@ -1,5 +1,5 @@
 /* 800bd634 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800bd634 */
-#include "match/sprite_block.h"
+#include "match/user_interface.h"
 typedef unsigned char u8;
 
 typedef unsigned short u16;
@@ -9,7 +9,6 @@ typedef unsigned int u32;
 typedef struct { short x, y; } P2;
 
 
-typedef struct { char pad[0xcbc]; char xcbc[0x1c54 - 0xcbc]; SpriteSlot *sprites; } O;
 
 extern P2 D_8038d1b4[9];
 
@@ -52,7 +51,7 @@ static const char *earlierText[10] = {
     "/",
 };
 
-void fn_800bd634(O *o, void *a, void *b, void *c) {
+void fn_800bd634(UserInterface *o, void *a, void *b, void *c) {
 
     u8 i;
 
