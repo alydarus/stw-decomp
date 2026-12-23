@@ -1,4 +1,6 @@
-/* fn_80165204 @ 80165204  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* fn_80165204 @ 80165204  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80165204 treats +0x64 as the mode, resetting it on a hit and selecting 80165774 at 0x10.
+ * GC 80165388 increments it and 801654a8 handles mode 0xf separately. */
 /* GC 801652a4 stores the unset fourth lane from f31; 80164dc8..de4 repeats the same six reset stores as 801652a8..bc. */
 /* GC 80165784..8c/cc..e0 forwards the receiver and both vector addresses to the virtual bone query. */
 /* Probe: in mode 0x10 (+0x64) FUN_80165774 fills the hit point and the probe always succeeds (and clears *flag);
@@ -25,7 +27,7 @@ struct O {
     int x2c;
     int x30;
     char x34[0x64 - 0x34];
-    u32 x64;
+    u32 mode;
     void reset()
     {
         x20 = 1;
@@ -33,7 +35,7 @@ struct O {
         x28 = 0;
         x2c = 0;
         x30 = 0;
-        x64 = 0;
+        mode = 0;
     }
 };
 
@@ -45,7 +47,7 @@ extern "C" int fn_80165204(O *o, const V3 *a, V4 *out, u8 *flag)
     V4 hit;
     u8 ok;
     *flag = 1;
-    if (o->x64 == 0x10) {
+    if (o->mode == 0x10) {
         FUN_80165774(o, a, &hit);
         *flag = 0;
         ok = 1;
