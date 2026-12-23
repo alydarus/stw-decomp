@@ -1,8 +1,11 @@
-/* 8024b864 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024b864 */
+/* 8024b864 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024b864; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* The object is the module 800e55f4 calls SejanusSpecial (constructor 8024a940). manager is its CombatManager
+   (message ring at +8, w6_types.h). index: number of the module, its message bit is 1 << index. target: the payload
+   of a message of kind 2. need, level, level_max: names of 8024bbb4, which fires once level reaches need. */
 #include "match/ctx.h"
 
-/* Reads the message queue of x28 for this reader: kind 2 sets x3c, kind 4 moves the value x90 down to x8c or up to x94.
+/* Reads the message queue of manager for this reader: kind 2 sets target, kind 4 moves level down to need or up to level_max.
  * First / Next / Find walk the ring of 10 messages (the whole walk appears twice in the DOL, 8024b884 and 8024ba90).
  * Names are guesses. */
 struct Msg {
@@ -78,15 +81,15 @@ struct QueueOwner {
 };
 struct O {
     char p0[0x1c];
-    int x1c;
+    int index;
     char p20[8];
-    QueueOwner *x28;
+    QueueOwner *manager;
     char p2c[0x3c - 0x2c];
-    u32 x3c;
+    u32 target;
     char p40[0x8c - 0x40];
-    f32 x8c;
-    f32 x90;
-    f32 x94;
+    f32 need;
+    f32 level;
+    f32 level_max;
     char p98[0xa4 - 0x98];
     u8 xa4_7 : 1, xa4_6 : 1, xa4_5 : 1, xa4_4 : 1, xa4_3 : 1, xa4_2 : 1, xa4_1 : 1, xa4_0 : 1;
 };
@@ -98,17 +101,17 @@ static inline void StepDown(f32 &v, f32 step, const f32 &to)
 extern "C" void fn_8024b864(O *o);
 void fn_8024b864(O *o)
 {
-    for (Msg *m = o->x28->queue.First(1 << o->x1c); m; m = o->x28->queue.Next()) {
+    for (Msg *m = o->manager->queue.First(1 << o->index); m; m = o->manager->queue.Next()) {
         switch (m->kind) {
         case 2:
-            o->x3c = m->x0;
+            o->target = m->x0;
             break;
         case 4:
-            if (o->x90 >= o->x8c) {
-                StepDown(o->x90, 0.5f, o->x8c);
+            if (o->level >= o->need) {
+                StepDown(o->level, 0.5f, o->need);
             } else if (!o->xa4_2) {
-                o->x90 += 1.0f;
-                if (o->x90 > o->x94) o->x90 = o->x94;
+                o->level += 1.0f;
+                if (o->level > o->level_max) o->level = o->level_max;
             }
             break;
         case 8:

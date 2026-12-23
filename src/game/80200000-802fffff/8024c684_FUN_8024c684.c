@@ -1,23 +1,27 @@
-/* FUN_8024c684 @ 8024c684  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8024c684 @ 8024c684  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Frees the pool of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c). items and active are allocated by
+   the init 8024c3e8, which fills store with 80199fd4. */
 #include "match/ctx.h"
-extern char D_8024DCE0[];
-s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
-M2C_UNK fn_80199f24(char *);
-
-void fn_8024c684(char *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
-
-    temp_r3 = M2C_FIELD(arg0, u32 *, 8);
-    if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_8024DCE0));
-        M2C_FIELD(arg0, u32 *, 8) = 0U;
+typedef struct {
+    s32 x0;
+    u16 capacity;
+    u16 count;
+    void *items;
+    void **active;
+    char store[0x1c];
+} Pool;
+void fn_8024dce0(void);
+void fn_80268d78(void *);
+void fn_802c2f6c(void *, void (*)(void));
+void fn_80199f24(char *);
+void fn_8024c684(Pool *pool) {
+    if (pool->items != 0) {
+        fn_802c2f6c(pool->items, fn_8024dce0);
+        pool->items = 0;
     }
-    temp_r3_2 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
-        M2C_FIELD(arg0, u32 *, 0xC) = 0U;
+    if (pool->active != 0) {
+        fn_80268d78(pool->active);
+        pool->active = 0;
     }
-    fn_80199f24(arg0 + 0x10);
+    fn_80199f24(pool->store);
 }

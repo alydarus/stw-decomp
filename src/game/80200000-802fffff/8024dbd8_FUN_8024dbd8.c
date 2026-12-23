@@ -1,22 +1,32 @@
-/* FUN_8024dbd8 @ 8024dbd8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8024dbd8 @ 8024dbd8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Constructor of one item of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c). 8024d0d8 walks the two
+   arrays. 8030c388 lists 32 app_projectile and 2 app_smoke sprites (8024c3e8, 8024c8f8).
+   8024ca60 makes corner (the place minus 4) and extent (8), and 8024cb14 stores them here. */
 #include "match/ctx.h"
 extern char D_8024DCDC[];
 extern char D_8024DCA0[];
 extern char D_8024DC9C[];
 extern char D_8024DC60[];
-M2C_UNK fn_802c3060(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
-
-char *fn_8024dbd8(char *arg0) {
-    f32 temp_f0;
-
-    temp_f0 = (0.0f);
-    M2C_FIELD(arg0, f32 *, 0x1C) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x20) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x24) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x2C) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x34) = temp_f0;
-    fn_802c3060(arg0 + 0x3C, ((s32)D_8024DCDC), ((s32)D_8024DCA0), 0x10, 0x20);
-    fn_802c3060(arg0 + 0x23C, ((s32)D_8024DC9C), ((s32)D_8024DC60), 0x20, 2);
-    return arg0;
+void fn_802c3060(void *, char *, char *, s32, s32);
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct {
+    char p0[0x1c];
+    Vec3 corner;
+    f32 x28;
+    Vec3 extent;
+    s32 x38;
+    char projectiles[32][0x10];
+    char smoke[2][0x20];
+} Item;
+Item *fn_8024dbd8(Item *item) {
+    f32 zero = 0.0f;
+    item->corner.x = zero;
+    item->corner.y = zero;
+    item->corner.z = zero;
+    item->extent.x = zero;
+    item->extent.y = zero;
+    item->extent.z = zero;
+    fn_802c3060(item->projectiles, D_8024DCDC, D_8024DCA0, 0x10, 0x20);
+    fn_802c3060(item->smoke, D_8024DC9C, D_8024DC60, 0x20, 2);
+    return item;
 }

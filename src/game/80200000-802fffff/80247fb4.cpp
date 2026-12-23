@@ -1,5 +1,8 @@
-/* 80247fb4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80247fb4 */
+/* 80247fb4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80247fb4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* One item of the list the debug text of 801ab1ec calls m_hydra_gibs. E is a piece; 802474bc fills it and 80247fb4
+   moves it: life runs down to 0, pos and velocity move until landed is set, angle turns by spin, matrix is built from
+   scale, angle and pos. start_colour is the colour before the fade. model: what 80062af0 returns. */
 #include "match/ctx.h"
 
 struct V3 { float x, y, z; };
@@ -7,8 +10,8 @@ struct V4 { float x, y, z, w; };
 struct M44 { float m[4][4]; };
 struct C4 { u8 r, g, b, a; };
 struct N8 { u32 a, b; };
-struct E { N8 x0; char p8[4]; C4 xc; char p10[4]; M44 x14; u8 x54; C4 x55; char p59[3]; float x5c, x60, x64, x68, x6c; V4 x70; V4 x80; };
-struct O { char p0[8]; E *x8; };
+struct E { N8 model; char p8[4]; C4 colour; char p10[4]; M44 matrix; u8 landed; C4 start_colour; char p59[3]; float life, scale, spin, angle, drag; V4 pos; V4 velocity; };
+struct O { char p0[8]; E *pieces; };
 struct HT { V4 p; int x10; };
 struct MI {
     M44 m;
@@ -34,7 +37,7 @@ static inline float wrap(float a) {
     { float k = gk(); return a - k * n; }
 }
 static inline void setc(C4 *d, u32 v) { C4 *c = (C4 *)&v; d->r = c->r; d->g = c->g; d->b = c->b; d->a = c->a; }
-static inline void setxc(E *e, C4 c) { e->xc.r = c.r; e->xc.g = c.g; e->xc.b = c.b; e->xc.a = c.a; }
+static inline void setxc(E *e, C4 c) { e->colour.r = c.r; e->colour.g = c.g; e->colour.b = c.b; e->colour.a = c.a; }
 static inline void rotxcs(float *a, float *b, float c, float s) {
     int k;
     for (k = 0; k < 4; k++) {
@@ -83,66 +86,66 @@ extern "C" bool fn_80247fb4(O *o, float dt) {
     int budget = 0x10;
     int i;
     for (i = 0; i < 0x19; i++) {
-        E *e = &o->x8[i];
-        if (e->x5c > 0.0f) {
+        E *e = &o->pieces[i];
+        if (e->life > 0.0f) {
             float life;
-            e->x5c -= dt;
-            life = e->x5c;
+            e->life -= dt;
+            life = e->life;
             if (life > 0.0f) {
-                const E *p = &o->x8[i];
+                const E *p = &o->pieces[i];
                 alive++;
                 if (i < 15) {
-                    if (budget != 0 && p->x80.y < 0.0f && p->x54 == 0) {
+                    if (budget != 0 && p->velocity.y < 0.0f && p->landed == 0) {
                         char *r;
-                        pos.x = p->x70.x;
-                        pos.y = p->x70.y;
-                        pos.z = p->x70.z;
-                        pos.w = p->x70.w;
+                        pos.x = p->pos.x;
+                        pos.y = p->pos.y;
+                        pos.z = p->pos.z;
+                        pos.w = p->pos.w;
                         r = fn_80071b28(sda_m7538, &pos, &tmp, &h);
                         if (pos.y < h) {
                             hit.x = pos.x;
                             hit.y = h + 0.1f;
                             hit.z = pos.z;
-                            col = o->x8[i].x55;
+                            col = o->pieces[i].start_colour;
                             fn_8021fbc4(sda_m69c0 + 0x198, &hit, &tmp, &col);
-                            o->x8[i].x54 = 1;
+                            o->pieces[i].landed = 1;
                         } else {
-                            cp4(&pos, &o->x8[i].x70);
-                            { float vz = p->x80.z * dt, vy = p->x80.y * dt, vx = p->x80.x * dt; d.x = vx; d.y = vy; d.z = vz; }
+                            cp4(&pos, &o->pieces[i].pos);
+                            { float vz = p->velocity.z * dt, vy = p->velocity.y * dt, vx = p->velocity.x * dt; d.x = vx; d.y = vy; d.z = vz; }
                             if (fn_80085eb8(r, &pos, &d, (HT *)&out, 0, 0.0f)) {
-                                cw2 = *(u32 *)&o->x8[i].x55;
+                                cw2 = *(u32 *)&o->pieces[i].start_colour;
                                 fn_8021fbc4(sda_m69c0 + 0x198, &out, (void *)out.x10, (C4 *)&cw2);
-                                o->x8[i].x54 = 1;
+                                o->pieces[i].landed = 1;
                             }
                         }
                     }
                     budget--;
                 }
                 {
-                    E *q = &o->x8[i];
-                    if (q->x54 != 0) {
-                        pos.x = q->x70.x;
-                        pos.y = q->x70.y;
-                        pos.z = q->x70.z;
-                        pos.w = q->x70.w;
+                    E *q = &o->pieces[i];
+                    if (q->landed != 0) {
+                        pos.x = q->pos.x;
+                        pos.y = q->pos.y;
+                        pos.z = q->pos.z;
+                        pos.w = q->pos.w;
                     } else {
                         {
-                            float dx = q->x80.x * dt;
-                            float dz = q->x80.z * dt;
-                            float dy = q->x80.y * dt;
-                            q->x70.x += dx;
-                            q->x70.y += dy;
-                            q->x70.z += dz;
+                            float dx = q->velocity.x * dt;
+                            float dz = q->velocity.z * dt;
+                            float dy = q->velocity.y * dt;
+                            q->pos.x += dx;
+                            q->pos.y += dy;
+                            q->pos.z += dz;
                         }
-                        q->x80.x *= q->x6c;
-                        q->x80.z *= q->x6c;
-                        q->x80.y -= 9.82f * sda_m7528;
-                        pos.x = q->x70.x;
-                        pos.y = q->x70.y;
-                        pos.z = q->x70.z;
-                        pos.w = q->x70.w;
-                        o->x8[i].x68 += dt * o->x8[i].x64;
-                        o->x8[i].x64 *= 0.99f;
+                        q->velocity.x *= q->drag;
+                        q->velocity.z *= q->drag;
+                        q->velocity.y -= 9.82f * sda_m7528;
+                        pos.x = q->pos.x;
+                        pos.y = q->pos.y;
+                        pos.z = q->pos.z;
+                        pos.w = q->pos.w;
+                        o->pieces[i].angle += dt * o->pieces[i].spin;
+                        o->pieces[i].spin *= 0.99f;
                     }
                 }
                 {
@@ -156,21 +159,21 @@ extern "C" bool fn_80247fb4(O *o, float dt) {
                     row0 = m.m[0];
                     row1 = m.m[1];
                     row2 = m.m[2];
-                    scl(row0, row1, row2, o->x8[i].x60);
-                    a = wrap(o->x8[i].x68); c = fn_802d17a8(a); sn = fn_802d1d10(a);
+                    scl(row0, row1, row2, o->pieces[i].scale);
+                    a = wrap(o->pieces[i].angle); c = fn_802d17a8(a); sn = fn_802d1d10(a);
                     rotxcs(row1, row2, c, sn);
-                    roty(m.m[0], row2, wrap(o->x8[i].x68));
-                    rotx(m.m[0], row1, wrap(o->x8[i].x68));
+                    roty(m.m[0], row2, wrap(o->pieces[i].angle));
+                    rotx(m.m[0], row1, wrap(o->pieces[i].angle));
                     if (life < 0.2f) {
                         C4 *cc = (C4 *)&cw;
-                        cw = *(u32 *)&o->x8[i].x55;
+                        cw = *(u32 *)&o->pieces[i].start_colour;
                         cc->a = rnd((float)cc->a * (life / 0.2f));
-                        setxc(&o->x8[i], *cc);
+                        setxc(&o->pieces[i], *cc);
                     }
                     m.m[0][3] = pos.x;
                     m.m[1][3] = pos.y;
                     m.m[2][3] = pos.z;
-                    o->x8[i].x14 = m;
+                    o->pieces[i].matrix = m;
                 }
             }
         }

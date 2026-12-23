@@ -1,4 +1,4 @@
-/* fn_8024d0d8 @ 8024d0d8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build)
+/* fn_8024d0d8 @ 8024d0d8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    Externs as the binary shows (issue #14):
    Rng_range(int *, int, int): 0x80206140 passes r3..r5 untouched to 0x8007c218, which updates the seed word at 0(r3),
      reads r4/r5 as the range and returns r3; Xbox 0x107b70 takes the seed in ecx and two stack arguments.
@@ -15,6 +15,9 @@
    8017be18..8017be20 (exact with the same Arr template) and 801c52ac..801c52b0 (published with opt_propagation
    off). One array template explains all of them without pragmas. 
    Caller 8024c780 names fn_8024d0d8. The high half of the key is shifted as an unsigned word. */
+/* Item of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c).
+   time: stops at 0.2. alpha_scale: 8024d4c4 multiplies the speed by it for the alpha. end_size: size 8024d4c4 gives a
+   sprite as it slows down. sprites: the two Sprite records of the pool (8024c8f8). */
 #include "match/ctx.h"
 
 template <class T, int N> struct Arr { T m[N]; T &operator[](int i) { return m[i]; } };
@@ -28,11 +31,12 @@ struct Pt { V3 v; u32 xc;
 struct O { V3 p; u32 xc; V3 q; f32 x1c;
     Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); } };
 struct T0 { f32 x0; f32 x4; f32 x8; };
+struct Sprite { char p[0x1c]; };
 struct S {
     u8 x0;
-    char *x4;
+    Sprite *sprites;
     char *x8;
-    f32 xc, x10, x14;
+    f32 time, alpha_scale, end_size;
     char p18[0x3c - 0x18];
     Arr<Pt, 32> pts;
     Arr<O, 2> e2;
@@ -55,12 +59,12 @@ extern "C" u8 fn_8024d0d8(S *s, u8 flag, f32 dt) {
     int j;
     f32 t;
     int i;
-    s->xc += dt;
-    if (s->xc > 0.2f) s->xc = 0.2f;
+    s->time += dt;
+    if (s->time > 0.2f) s->time = 0.2f;
     r = 0;
-    t = 0.19999999f * (s->xc / 0.2f) + 0.7f;
+    t = 0.19999999f * (s->time / 0.2f) + 0.7f;
     for (i = 0; i < 32; i++) {
-        if (fn_8024d4c4(&s->pts[i], t, s->x14, s->x10, dt, flag, s->x8)) r = 1;
+        if (fn_8024d4c4(&s->pts[i], t, s->end_size, s->alpha_scale, dt, flag, s->x8)) r = 1;
     }
     if (s->x0) {
         if (!(s->pts[0].xc & 0x40000000) && s->pts[0].em()->buf->col[s->pts[0].em()->idx].a < 0x3c) {
@@ -73,7 +77,7 @@ extern "C" u8 fn_8024d0d8(S *s, u8 flag, f32 dt) {
                     Em *ke = s->pts[j].em();
                     Em *pe = p->em();
                     O *e = &s->e2[j];
-                    fn_8024d7a4(e, &pe->buf->pos[pe->idx].p, &p->v, key(ke), &c, s->x4 + 0x1c);
+                    fn_8024d7a4(e, &pe->buf->pos[pe->idx].p, &p->v, key(ke), &c, &s->sprites[1]);
                     inc_first(s->x8 + 0xc, e->em());
                 }
             }

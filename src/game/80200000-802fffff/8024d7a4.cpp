@@ -1,5 +1,7 @@
-/* 8024d7a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024d7a4__FP1OPC2V3PC2V3UiPC2C4Pv */
+/* 8024d7a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024d7a4__FP1OPC2V3PC2V3UiPC2C4Pv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* Smoke sprite of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c).
+   full_size: size 8024d964 moves the sprite towards. */
 #include "match/ctx.h"
 
 struct V3 {
@@ -10,15 +12,12 @@ struct V3 {
     V3 operator+(const V3 &b) const { return V3(x + b.x, y + b.y, z + b.z); }
     V3 operator*(float t) const { return V3(x * t, y * t, z * t); }
 };
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 r, g, b, a; } C4;
 typedef struct { V3 p; u32 k; } E;
 typedef struct { E v[16]; int w[16]; C4 c[16]; u8 b[16]; } X;
 typedef struct { X *x0; char p4[2]; u16 h6; } H;
-typedef struct { V3 p; u32 xc; V3 q; float x1c; } O;
+typedef struct { V3 p; u32 xc; V3 q; float full_size; } O;
 typedef struct { V3 a; float pad; } GA;
 extern "C" GA D_80448868;
 extern "C" V3 D_80448878;
@@ -39,7 +38,7 @@ void fn_8024d7a4(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q) {
     o->p.x = p->x;
     o->p.y = p->y;
     o->p.z = p->z;
-    o->x1c = 1.5f * (float)(u16)k;
+    o->full_size = 1.5f * (float)(u16)k;
     { int *w = h->x0->w; fn_8019a8f8(q, 0, w + h->h6); }
     h->x0->v[h->h6].p = V3(v->x, v->y, v->z);
     ((u32 *)h->x0->v)[h->h6 * 4 + 3] = k;
@@ -52,4 +51,3 @@ void fn_8024d7a4(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q) {
         d[0x143] = c->a;
     }
 }
-

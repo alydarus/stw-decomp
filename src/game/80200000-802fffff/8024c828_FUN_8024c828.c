@@ -1,7 +1,16 @@
-/* FUN_8024c828 @ 8024c828  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8024c828 @ 8024c828  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Pool of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c). store: the init 8024c3e8 fills it with
+   80199fd4; this hands it to 80199f00. */
 #include "match/ctx.h"
-M2C_UNK fn_80199f00(s32);
-
-void fn_8024c828(s32 arg0) {
-    fn_80199f00(arg0 + 0x10);
+typedef struct {
+    s32 x0;
+    u16 capacity;
+    u16 count;
+    void *items;
+    void **active;
+    char store[0x1c];
+} Pool;
+void fn_80199f00(char *);
+void fn_8024c828(Pool *pool) {
+    fn_80199f00(pool->store);
 }
