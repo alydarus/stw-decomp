@@ -1,5 +1,23 @@
-/* FUN_8005cf7c @ 8005cf7c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8005cf7c @ 8005cf7c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8005cf8c reads the entity array at Pool+8. Character+0xbc is progress (character_generated.h). GC 8005686c sets +0x2f0 and 8000f1ec reads Stick::x through the returned pointer. */
 #include "match/ctx.h"
-s32 fn_8005cf7c(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0xBC), s32 *, 0x2F0);
+
+typedef struct Stick Stick;
+typedef struct {
+    char p0[0x2f0];
+    Stick *stick;
+} PlayerProgress;
+
+typedef struct {
+    char p0[0xbc];
+    PlayerProgress *progress;
+} Character;
+
+typedef struct {
+    char p0[8];
+    Character *ents;
+} Pool;
+
+Stick *fn_8005cf7c(Pool *pool) {
+    return pool->ents->progress->stick;
 }

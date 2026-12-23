@@ -1,16 +1,16 @@
-/* 8000bee4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000bee4 */
+/* 8000bee4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000bee4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
+/* GC 8000b150 gets the FileRecord from 8000af3c. GC 8000b0e8 adds end - begin to +0x48, 8000bcac and 8000bee4 advance it by the read count and 8000c0b8 resets it to cur - base. PackedFile fields follow 8000c0b8. GC 8000b0e8 sets +0x50 from the pack entry offset. */
 #include "match/ctx.h"
 
-#include "match/ctx.h"
 typedef unsigned int u32;
-struct S {
+struct PackFile {
     char p0[4];
-    u32 x4;
-    u32 x8;
-    u32 xc;
+    u32 begin;
+    u32 end;
+    u32 base;
     char p10[4];
-    u32 x14;
+    u32 cur;
     char p18[4];
     virtual void v0();
     virtual void v1();
@@ -21,69 +21,69 @@ struct S {
     virtual void v5();
     virtual bool v6();
 };
-struct R {
+struct FileRecord {
     char p0[0x40];
-    char *x40;
+    char *buffer;
     char p44[4];
-    int x48;
-    S *x4c;
-    int x50;
+    int streamOffset;
+    PackFile *pack;
+    int packOffset;
 };
-struct O {
-    R *x0;
-    char *x4;
-    char *x8;
-    int xc;
-    int x10;
-    int x14;
+struct PackedFile {
+    FileRecord *record;
+    char *begin;
+    char *end;
+    int base;
+    int limit;
+    int cur;
 };
 extern "C" int fn_8000e8a0(const int *, const int *);
-extern "C" int fn_8000a61c(char *, int, R *);
+extern "C" int fn_8000a61c(char *, int, FileRecord *);
 extern "C" void CopyBytes(char *, u32, int);
 extern "C" int sda_m7fe0;
 extern "C" int sda_m7fdc;
-extern "C" bool fn_8000bee4(O *o);
-bool fn_8000bee4(O *o) {
-    u32 res;
-    S *s = o->x0->x4c;
-    if (s) {
+extern "C" bool fn_8000bee4(PackedFile *file);
+bool fn_8000bee4(PackedFile *file) {
+    u32 bytesRead;
+    PackFile *pack = file->record->pack;
+    if (pack) {
         bool ok;
-        s->x14 = o->x0->x50 + (o->x14 - o->xc) + s->xc;
-        if (s->x14 < s->x4 || s->x8 <= s->x14) ok = s->v6();
+        pack->cur = file->record->packOffset + (file->cur - file->base) + pack->base;
+        if (pack->cur < pack->begin || pack->end <= pack->cur) ok = pack->v6();
         else ok = true;
         if (!ok) return false;
         {
-            int m = o->x10 - o->x14;
+            int remaining = file->limit - file->cur;
             u32 n;
-            S *t;
+            PackFile *source;
             char *buf;
             u32 want;
-            want = fn_8000e8a0(&m, &sda_m7fe0);
-            t = o->x0->x4c;
-            buf = o->x0->x40;
-            if (t->x14 + want >= t->x8) {
-                n = t->x8 - t->x14;
-                CopyBytes(buf, t->x14, n);
-                t->x14 += n;
-                if (want != n) n += t->v4(buf + n, want - n);
+            want = fn_8000e8a0(&remaining, &sda_m7fe0);
+            source = file->record->pack;
+            buf = file->record->buffer;
+            if (source->cur + want >= source->end) {
+                n = source->end - source->cur;
+                CopyBytes(buf, source->cur, n);
+                source->cur += n;
+                if (want != n) n += source->v4(buf + n, want - n);
             } else {
-                CopyBytes(buf, t->x14, want);
-                t->x14 += want;
+                CopyBytes(buf, source->cur, want);
+                source->cur += want;
                 n = want;
             }
-            res = n;
+            bytesRead = n;
         }
     } else {
-        int m = o->x10 - o->x14;
-        res = fn_8000a61c(o->x0->x40, fn_8000e8a0(&m, &sda_m7fdc), o->x0);
+        int remaining = file->limit - file->cur;
+        bytesRead = fn_8000a61c(file->record->buffer, fn_8000e8a0(&remaining, &sda_m7fdc), file->record);
     }
-    o->x0->x48 += res;
+    file->record->streamOffset += bytesRead;
     {
-        int d = o->x14 - (int)o->x0->x40;
-        o->x10 -= d;
-        o->xc -= d;
+        int shift = file->cur - (int)file->record->buffer;
+        file->limit -= shift;
+        file->base -= shift;
     }
-    o->x4 = (char *)(o->x14 = (int)o->x0->x40);
-    o->x8 = o->x4 + res;
-    return res != 0;
+    file->begin = (char *)(file->cur = (int)file->record->buffer);
+    file->end = file->begin + bytesRead;
+    return bytesRead != 0;
 }

@@ -1,5 +1,6 @@
-/* 8000af3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000af3c */
+/* 8000af3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000af3c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
+/* GC 8000b150 gets the FileRecord from 8000af3c. GC 8000b0e8 adds end - begin to +0x48, 8000bcac and 8000bee4 advance it by the read count and 8000c0b8 resets it to cur - base. */
 #include "match/ctx.h"
 
 
@@ -49,42 +50,42 @@ struct Triple {
     int x, y, z;
     Triple() : x(0), y(0), z(0) {}
 };
-/* one thing that can be drawn */
+/* The pool constructs records with an empty buffer at +0x40. */
 struct Instance {
     Placement place;
-    void *block;
-    int x44, x48;
+    void *buffer;
+    int bufferSize, streamOffset;
     Triple last;
-    Instance() : block(0) { place.owner = 0; }
-    ~Instance() { if (block) fn_80268d78(block); }
+    Instance() : buffer(0) { place.owner = 0; }
+    ~Instance() { if (buffer) fn_80268d78(buffer); }
 };
-struct Item { char p0[0x48]; int x48; };
+struct FileRecord { char p0[0x48]; int streamOffset; };
 struct ItemPool {
-    Item *base;
+    FileRecord *base;
     ItemPool *next;
     ItemPool *owner;
     u32 room;
     u32 count;
-    Item *alloc(const Instance &model);
-    Item *last() const;
+    FileRecord *alloc(const Instance &model);
+    FileRecord *last() const;
 };
 extern "C" {
 u32 fn_8000dc38(ItemPool *);
 u32 fn_8000dd60(ItemPool *);
 extern ItemPool D_8034da7c;
-extern Array<Item *> D_8034da9c;
-Item *fn_8000af3c();
+extern Array<FileRecord *> D_8034da9c;
+FileRecord *fn_8000af3c();
 }
 /* takes a free item; when none is left it first makes a whole new block of them */
-Item *fn_8000af3c() {
+FileRecord *fn_8000af3c() {
     if (D_8034da9c.count == 0) {
         do {
             D_8034da7c.alloc(Instance());
             D_8034da9c.PushBack(D_8034da7c.last());
         } while (fn_8000dd60(&D_8034da7c) < fn_8000dc38(&D_8034da7c));
     }
-    Item *item = D_8034da9c.Back();
+    FileRecord *item = D_8034da9c.Back();
     D_8034da9c.PopBack();
-    item->x48 = 0;
+    item->streamOffset = 0;
     return item;
 }

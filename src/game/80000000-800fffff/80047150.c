@@ -1,16 +1,29 @@
-/* 80047150 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80047150 */
+/* 80047150 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80047150; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Character layout in include/character_generated.h identifies uid (+6), flags233 and hurt_timer (+0x580). */
 #include "match/ctx.h"
+
 typedef unsigned char u8;
-typedef struct { char p[6]; unsigned short h6; char q[0x233 - 8]; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; char r[0x580 - 0x234]; int x580; } O;
+typedef struct {
+    char p0[6];
+    unsigned short uid;
+    char p8[0x233 - 8];
+    struct {
+        u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1;
+    } flags233;
+    char p234[0x580 - 0x234];
+    int hurt_timer;
+} Character;
+
 extern char D_803c76ec[];
-extern void fn_801b77f0(void *, O *);
-void fn_80047150(O *o) {
-    o->a = 1;
-    o->d = 1;
-    o->h6 = 0;
-    o->x580 = 0;
-    fn_801b77f0(D_803c76ec + 0x6c, o);
-    fn_801b77f0(D_803c76ec + 0x3a8, o);
-    fn_801b77f0(D_803c76ec + 0x6e4, o);
-    fn_801b77f0(D_803c76ec + 0xb04, o);
+extern void fn_801b77f0(void *, Character *);
+
+void fn_80047150(Character *c) {
+    c->flags233.b7 = 1;
+    c->flags233.b4 = 1;
+    c->uid = 0;
+    c->hurt_timer = 0;
+    fn_801b77f0(D_803c76ec + 0x6c, c);
+    fn_801b77f0(D_803c76ec + 0x3a8, c);
+    fn_801b77f0(D_803c76ec + 0x6e4, c);
+    fn_801b77f0(D_803c76ec + 0xb04, c);
 }

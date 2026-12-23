@@ -1,5 +1,6 @@
-/* 80011c90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311668Fv */
+/* 80011c90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311668Fv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
+/* Character+0x44 is phys_enabled in include/character_generated.h. GC 80040bec tests it before integrating motion. */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -18,7 +19,7 @@ struct AnimPlayer {
 struct Character {
     char p0[0x14];
     Vec4 pos;
-    char p24[0x20]; u8 x44; char p45[0xb]; f32 yaw; char p54[0x68];
+    char p24[0x20]; u8 phys_enabled; char p45[0xb]; f32 yaw; char p54[0x68];
     Bits *progress; char pc0[4]; int char_type; char pc8[0x18];
     AnimPlayer anim; char p1b4[0x10];
     u8 yawChanged; char p1c5[0x43]; Vec4 moveGoal; char p218[0x1b];
@@ -42,5 +43,5 @@ struct Activity_80311668 : Activity {    /* vtable 0x80311668 */
 };
 Activity_80311668::~Activity_80311668() {
     owner->flags233.b0 = 0;
-    owner->x44 = 1;
+    owner->phys_enabled = 1;
 }
