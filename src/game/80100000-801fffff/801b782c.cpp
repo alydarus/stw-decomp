@@ -1,4 +1,5 @@
-/* 801b782c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b782c */
+/* 801b782c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b782c; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* X is the Projectile of 801bb320: pos, vel, yaw, owner (the one who shoots) and unit (the target). */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +12,7 @@ struct G {
     virtual void e0(); virtual void e1();
     virtual void *get();
 };
-struct X { V4 p; V4 d; char p20[0x38 - 0x20]; float x38, x3c; G *x40; void *x44; char p48[0x64 - 0x48]; F8 f64; };
+struct X { V4 pos; V4 vel; char p20[0x38 - 0x20]; float yaw, pitch; G *owner; void *unit; char p48[0x64 - 0x48]; F8 flags; };
 extern void *sda_m7708;
 extern char *sda_m7504;
 extern "C" {
@@ -29,33 +30,33 @@ extern "C" X *fn_801b782c(void *a, const V4 &p, G *obj, void *tgt, void *e, u8 b
     fn_801b80b8(a, tgt, e, &p, &loc, f);
     void *t = tgt;
     if (f >= 0.75f) t = 0;
-    x->p = p;
-    x->x40 = obj;
-    x->x44 = t;
-    x->d.x = loc.x;
-    x->d.y = loc.y;
-    x->d.z = loc.z;
-    x->d.w = loc.w;
-    x->x38 = (float)fn_802d1ea0(x->d.x, x->d.z);
-    x->x3c = 0.0f;
-    x->f64.a0 = bit;
+    x->pos = p;
+    x->owner = obj;
+    x->unit = t;
+    x->vel.x = loc.x;
+    x->vel.y = loc.y;
+    x->vel.z = loc.z;
+    x->vel.w = loc.w;
+    x->yaw = (float)fn_802d1ea0(x->vel.x, x->vel.z);
+    x->pitch = 0.0f;
+    x->flags.a0 = bit;
     if (fl) {
-        x->f64.a1 = fl->a0;
-        x->f64.a2 = fl->a1;
-        x->f64.a3 = fl->a2;
-        x->f64.a4 = fl->a3;
+        x->flags.a1 = fl->a0;
+        x->flags.a2 = fl->a1;
+        x->flags.a3 = fl->a2;
+        x->flags.a4 = fl->a3;
     } else {
-        x->f64.a1 = 0;
-        x->f64.a2 = 0;
-        x->f64.a3 = 0;
-        x->f64.a4 = 0;
+        x->flags.a1 = 0;
+        x->flags.a2 = 0;
+        x->flags.a3 = 0;
+        x->flags.a4 = 0;
     }
-    x->x44 = tgt;
+    x->unit = tgt;
     fn_801b7ddc(x);
-    if (x->x44) {
-        if (obj->get()) fn_80040aac(x->x44, obj->get(), x->x38);
-        else fn_80040aac(x->x44, 0, x->x38);
-        if (x->x44 == sda_m7708) fn_800c0b98(sda_m7504 + 0x104, &p);
+    if (x->unit) {
+        if (obj->get()) fn_80040aac(x->unit, obj->get(), x->yaw);
+        else fn_80040aac(x->unit, 0, x->yaw);
+        if (x->unit == sda_m7708) fn_800c0b98(sda_m7504 + 0x104, &p);
     }
     return x;
 }

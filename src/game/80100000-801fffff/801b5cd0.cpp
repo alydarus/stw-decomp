@@ -1,4 +1,6 @@
-/* 801b5cd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b5cd0 */
+/* 801b5cd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b5cd0; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Projectile (O), emitter (M), sound (H) and voice (R) named as in the constructor 801bb320 of the same file. incoming (+0x5fd) is
+   raised by 80040aac for the target of a new projectile; failed_count (+0x5fe) as in 801d3c24. */
 //CPP
 #include "match/ctx.h"
 
@@ -25,11 +27,11 @@ typedef struct { float x, y, z; } V3;
 
 typedef struct H H;
 
-typedef struct { void *x0; char p4[0x78 - 4]; H *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } R;
+typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
 
-struct H { u32 x0; void *x4; u8 b80 : 1; u8 r8 : 7; R **xc; };
+struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
 
-typedef struct { char p[0x14]; float x14; char p18[4]; float x1c; char p20[0x5fd-0x20]; u8 x5fd; u8 x5fe; } P44;
+typedef struct { char p[0x14]; float x; char p18[4]; float z; char p20[0x5fd-0x20]; u8 incoming; u8 failed_count; } P44;
 
 struct O;
 
@@ -181,17 +183,17 @@ typedef struct O O;
 
 struct O {
 
-    float x0; float x4; float x8; char p0[0x30-0xc]; O *x30; O *x34; char p38[0x40 - 0x38]; P40 *x40; P44 *x44; char p48[0x4c - 0x48];
+    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; P44 *unit; char p48[0x4c - 0x48];
 
-    H x4c; H *x5c; char p60[0x64 - 0x60];
+    H sound; H *sound2; char p60[0x64 - 0x60];
 
-    u8 b80 : 1; u8 r64 : 4; u8 b4 : 1; u8 r64b : 2;
+    u8 alt : 1; u8 r64 : 4; u8 landed : 1; u8 r64b : 2;
 
-    char p65[0x68 - 0x65]; int x68; char p6c[0x70 - 0x6c]; int x70; s8 x74;
+    char p65[0x68 - 0x65]; int state; char p6c[0x70 - 0x6c]; int effect; s8 slot;
 
 };
 
-typedef struct { char p0[0x14]; O *x14; O *x18; int x1c; } M;
+typedef struct { char p0[0x14]; O *free; O *list; int live; } M;
 
 extern char D_8038d9e0[];
 
@@ -227,21 +229,21 @@ static inline u8 Valid(H *h) {
 
     u8 ok;
 
-    if (!h->b80) {
+    if (!h->on) {
 
         ok = 0;
 
-    } else if (h->xc) {
+    } else if (h->voice) {
 
-        R *r = *h->xc;
+        R *r = *h->voice;
 
-        u32 id = h->x0;
+        u32 id = h->id;
 
         ok = 0;
 
-        if (h == r->x78 && id == r->x84) {
+        if (h == r->owner && id == r->handle) {
 
-            if (r->x82 != 0 || (r->x0 != 0 && fn_80264810(r))) ok = 1;
+            if (r->busy != 0 || (r->stream != 0 && fn_80264810(r))) ok = 1;
 
         }
 
@@ -269,55 +271,55 @@ static inline void Rel(M *m, O *o, void *pool) {
 
     P44 *q;
 
-    if (fn_80194268(sda13_m6a54, o->x70)) fn_80194014(sda13_m6a54, &o->x70, 1);
+    if (fn_80194268(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
 
-    if (o->x74 != -1) {
+    if (o->slot != -1) {
 
-        fn_800e0794(pool, o->x74);
+        fn_800e0794(pool, o->slot);
 
-        o->x74 = -1;
+        o->slot = -1;
 
     }
 
-    q = o->x44;
+    q = o->unit;
 
-    if (q && q->x5fd) q->x5fd--;
+    if (q && q->incoming) q->incoming--;
 
-    if (o->x34 == 0) {
+    if (o->previous == 0) {
 
-        if (o->x30) {
+        if (o->next) {
 
-            m->x18 = o->x30;
+            m->list = o->next;
 
-            m->x18->x34 = 0;
+            m->list->previous = 0;
 
         } else {
 
-            m->x18 = 0;
+            m->list = 0;
 
         }
 
     } else {
 
-        o->x34->x30 = o->x30;
+        o->previous->next = o->next;
 
-        if (o->x30) o->x30->x34 = o->x34;
+        if (o->next) o->next->previous = o->previous;
 
     }
 
-    if (o->x4c.x4 && Valid(&o->x4c)) fn_8018109c(&o->x4c);
+    if (o->sound.range && Valid(&o->sound)) fn_8018109c(&o->sound);
 
-    if (o->x5c && o->x5c->x4 && Valid(o->x5c)) fn_8018109c(o->x5c);
+    if (o->sound2 && o->sound2->range && Valid(o->sound2)) fn_8018109c(o->sound2);
 
-    o->b4 = 0;
+    o->landed = 0;
 
     sda13_m6948--;
 
-    o->x30 = m->x14;
+    o->next = m->free;
 
-    m->x14 = o;
+    m->free = o;
 
-    m->x1c--;
+    m->live--;
 
 }
 
@@ -331,7 +333,7 @@ extern "C" void fn_801b5cd0(M *m) {
 
     pool = D_8038d9e0 + 0x14;
 
-    next = m->x18;
+    next = m->list;
 
     while (next) {
 
@@ -339,9 +341,9 @@ extern "C" void fn_801b5cd0(M *m) {
 
         o = next;
 
-        next = o->x30;
+        next = o->next;
 
-        st = o->x68;
+        st = o->state;
 
         if (Is34(st) || (u32)(st - 5) <= 1 || st == 7) {
 
@@ -349,11 +351,11 @@ extern "C" void fn_801b5cd0(M *m) {
 
             Rel(m, o, pool);
 
-            if (o->b80) {
+            if (o->alt) {
 
                 fn_8015a14c(10, o, 0);
 
-                fn_80223a84(sda13_m69c0 + 0x188, o, (u8)(o->x68 == 3), 1);
+                fn_80223a84(sda13_m69c0 + 0x188, o, (u8)(o->state == 3), 1);
 
                 v.x = 2.0f;
 
@@ -361,31 +363,31 @@ extern "C" void fn_801b5cd0(M *m) {
 
                 v.z = 2.0f;
 
-                fn_800714f0(sda13_m7538, o, 500, &v, 10.0f, 1, o->x40->g(), 1);
+                fn_800714f0(sda13_m7538, o, 500, &v, 10.0f, 1, o->owner->g(), 1);
 
             }
 
         } else if (st == 8) {
 
-            if (o->x44) {
+            if (o->unit) {
 
-                if ((P44 *)o->x40->g()) {
+                if ((P44 *)o->owner->g()) {
 
-                    P44 *q = o->x44;
+                    P44 *q = o->unit;
 
-                    P44 *a = (P44 *)o->x40->g();
+                    P44 *a = (P44 *)o->owner->g();
 
                     float dx, dz, dx2, dz2;
 
-                    dz = a->x1c - q->x1c;
+                    dz = a->z - q->z;
 
-                    dx = a->x14 - q->x14;
+                    dx = a->x - q->x;
 
-                    dx2 = a->x14 - o->x0;
+                    dx2 = a->x - o->x;
 
-                    dz2 = a->x1c - o->x8;
+                    dz2 = a->z - o->z;
 
-                    if (dx * dx + dz * dz >= dx2 * dx2 + dz2 * dz2) a->x5fe++;
+                    if (dx * dx + dz * dz >= dx2 * dx2 + dz2 * dz2) a->failed_count++;
 
                 }
 

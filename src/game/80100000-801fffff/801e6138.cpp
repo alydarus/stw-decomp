@@ -21,9 +21,9 @@ C_803317c8::C_803317c8(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) {
     fc0.b0 = 0;
     mc4 = 0;
     void *p = fn_802049ac(D_803AF484, 8);
-    if (p) fn_801806ac((char *)this + 0xa8, p);
+    if (p) fn_801806ac(&ma8, p);
     p = fn_802049ac(D_803AF484, 0);
-    if (p) fn_801806ac((char *)this + 0xb8, p);
+    if (p) fn_801806ac(&mb8, p);
     CameraModule_init_801e62c8(this);
     s38 = 100;
 }

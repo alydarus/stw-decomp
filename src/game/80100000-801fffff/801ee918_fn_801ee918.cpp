@@ -1,4 +1,4 @@
-/* fn_801ee918 @ 801ee918  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* fn_801ee918 @ 801ee918  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* GC 801ef84c forwards the owner to 80053b24 (load +0xbc); 801ef6ac/b4 stores the target and reads its ID; 801eeaf0 takes the low byte of the index. */
 /* 801eeb10 reads owner+0x580; 801ef3cc/d4/e0 reads xyz; 801eea1c/88 passes two pointers to 801ef5e0, whose attached branch stores unset f3 at 801ef640. */
 /* Ring of eight targets (0x1c bytes each, same type as FUN_801ef86c). Every frame: timer -= frame time (clock
@@ -56,7 +56,8 @@ struct Swarm {
 
 struct Clock { float x0, x4; u8 x8; float xc, x10; };
 extern Clock D_80360434;
-extern char D_803d6c24[];
+struct Plasma { char data[0x750]; };    /* 801ee590 */
+extern Plasma D_803d6c24[];
 
 extern "C" {
 void FUN_801ef86c(Tgt *t);
@@ -69,7 +70,7 @@ Ent *fn_801ef2d4(Swarm *o, V3 *pos, Me *me);
 void fn_801ef694(Tgt *t, Ent *e, Me *me);
 void fn_801eebd0(Swarm *o);
 void fn_8015a14c(int a, V3 *p, int c);
-void fn_8020182c(char *t);
+void fn_8020182c(Plasma *t);
 void FUN_801ef498(Swarm *o);
 }
 
@@ -104,7 +105,7 @@ extern "C" void fn_801ee918(Swarm *o)
         fn_8015a14c(0x41, &p2, 0);
         o->xe8++;
         if ((o->xe8 > 100 || o->xec > 50) && o->xf4) {
-            fn_8020182c(D_803d6c24 + 0x750);
+            fn_8020182c(&D_803d6c24[1]);
             o->xf4 = 0;
         }
         o->xe4 = fn_801ef5c0(o, o->xe4);

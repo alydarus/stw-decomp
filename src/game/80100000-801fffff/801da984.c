@@ -1,4 +1,4 @@
-/* 801da984 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801da984 */
+/* 801da984 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801da984; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,6 +19,7 @@ typedef struct Obj {
 typedef struct Self { char p0[4]; Obj *obj; char p8[8]; int idx; char p14[4]; u8 *data; } Self;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
+enum { CUTSCENE_CLIP = 0x180 };    /* 801da5ec starts clip 0x180 + idx on the owner */
 extern Anim *D_803cc934[];
 extern char D_8003f81c[];
 extern Pth **sda13_m7790;
@@ -185,7 +186,7 @@ void fn_801da984(Self *self)
             }
         }
         {
-            short id = fn_8003b3a8(self->obj->xc4, self->idx + 0x180);
+            short id = fn_8003b3a8(self->obj->xc4, CUTSCENE_CLIP + self->idx);
             b = sda13_m7790[id];
         }
         b->xe = flag & 1;

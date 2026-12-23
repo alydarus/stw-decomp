@@ -1,4 +1,6 @@
-/* 801b1e84 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b1e84 */
+/* 801b1e84 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b1e84; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Projectile (O), sound (H) and voice (R) named as in the constructor 801bb320 of the same file, body / bone as in 801b75b4, the
+   unit's count of projectiles under way (+0x5fd) from 80040aac, which raises it for the target of a new one. */
 //CPP
 #include "match/ctx.h"
 
@@ -7,9 +9,9 @@
    nearer to o than to the old target at +0x44. */
 #include "match/ctx.h"
 typedef struct H H;
-typedef struct { void *x0; char p4[0x78 - 4]; H *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } R;
-struct H { u32 x0; void *x4; u8 b80 : 1; u8 r8 : 7; R **xc; };
-typedef struct { char p[0x14]; float x14; char p18[4]; float x1c; char p20[0x5fd-0x20]; u8 x5fd; u8 x5fe; } P44;
+typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
+struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
+typedef struct { char p[0x14]; float x; char p18[4]; float z; char p20[0x5fd-0x20]; u8 incoming; u8 failed_count; } P44;
 struct O;
 struct P40 {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
@@ -23,10 +25,10 @@ struct P40 {
 };
 typedef struct O O;
 struct O {
-    float x0; float x4; float x8; char p0[0x30-0xc]; O *x30; O *x34; float x38; float x3c; P40 *x40; P44 *x44; P40 *x48;
-    H x4c; H *x5c; int x60;
-    u8 b80 : 1; u8 s0 : 1; u8 s1 : 1; u8 s2 : 1; u8 s3 : 1; u8 b4 : 1; u8 r64b : 2;
-    char p65[0x68 - 0x65]; int x68; int x6c; int x70; s8 x74;
+    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; float yaw; float pitch; P40 *owner; P44 *unit; P40 *body;
+    H sound; H *sound2; int kind;
+    u8 alt : 1; u8 s0 : 1; u8 s1 : 1; u8 s2 : 1; u8 s3 : 1; u8 landed : 1; u8 r64b : 2;
+    char p65[0x68 - 0x65]; int state; int bone; int effect; s8 slot;
 };
 typedef struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
 typedef struct { float x, y, z, w; } V4;
@@ -48,14 +50,14 @@ void fn_80180b20(H *, O *);
 }
 static inline u8 Valid(H *h) {
     u8 ok;
-    if (!h->b80) {
+    if (!h->on) {
         ok = 0;
-    } else if (h->xc) {
-        R *r = *h->xc;
-        u32 id = h->x0;
+    } else if (h->voice) {
+        R *r = *h->voice;
+        u32 id = h->id;
         ok = 0;
-        if (h == r->x78 && id == r->x84) {
-            if (r->x82 != 0 || (r->x0 != 0 && fn_80264810(r))) ok = 1;
+        if (h == r->owner && id == r->handle) {
+            if (r->busy != 0 || (r->stream != 0 && fn_80264810(r))) ok = 1;
         }
     } else {
         ok = 0;
@@ -63,21 +65,21 @@ static inline u8 Valid(H *h) {
     return ok;
 }
 static inline void StopAll(O *o) {
-        if (o->x4c.x4 && Valid(&o->x4c)) fn_8018109c(&o->x4c);
-        if (o->x5c && o->x5c->x4 && Valid(o->x5c)) fn_8018109c(o->x5c);
+        if (o->sound.range && Valid(&o->sound)) fn_8018109c(&o->sound);
+        if (o->sound2 && o->sound2->range && Valid(o->sound2)) fn_8018109c(o->sound2);
 }
 static inline void rival(O *o, P40 *e) {
-    if (o->x44 && o->x44 != (P44 *)e && o->x40->g()) {
-        P44 *q = o->x44;
-        P44 *r = o->x40->g();
+    if (o->unit && o->unit != (P44 *)e && o->owner->g()) {
+        P44 *q = o->unit;
+        P44 *r = o->owner->g();
         float dx2, dx, dz, dz2, rz, rx;
-        rx = r->x14;
-        rz = r->x1c;
-        dz = rx - q->x14;
-        dz2 = rx - o->x0;
-        dx = rz - q->x1c;
-        dx2 = rz - o->x8;
-        if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->x5fe++;
+        rx = r->x;
+        rz = r->z;
+        dz = rx - q->x;
+        dz2 = rx - o->x;
+        dx = rz - q->z;
+        dx2 = rz - o->z;
+        if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
     }
 }
 extern "C" u8 fn_801b1e84(O *o, P40 *e, Sg *s, u8 first, u8 c) {
@@ -92,40 +94,40 @@ extern "C" u8 fn_801b1e84(O *o, P40 *e, Sg *s, u8 first, u8 c) {
     if (first & fn_800489fc(e, s, 2, hit, &k)) okv = 1;
     else okv = fn_80048858(e, s, 2, &k, hit, 0.0f);
     if (okv) {
-    if (o->x60 == 1 || (o->x60 == 2 || o->x60 == 3) || o->x60 == 4) fn_80159fc0(0, e);
+    if (o->kind == 1 || (o->kind == 2 || o->kind == 3) || o->kind == 4) fn_80159fc0(0, e);
     if (c) {
-        P44 *g = o->x40->g();
-        if (e == sda_m7708 && o->x60 == 1 && o->b80) fn_8015a14c(0x49, o, 0);
+        P44 *g = o->owner->g();
+        if (e == sda_m7708 && o->kind == 1 && o->alt) fn_8015a14c(0x49, o, 0);
         if (g) {
             F8 fl;
             /* the game clears the four bits twice: 0x801b1fb8..0x801b1ff0, then 0x801b1ff8..0x801b2020 */
             fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
             fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
             fl.a = o->s0; fl.b = o->s1; fl.c = o->s2; fl.d = o->s3;
-            res = fn_8004d500(e, g, k, o->b80, o->x60 == 4, &fl, o->x38);
+            res = fn_8004d500(e, g, k, o->alt, o->kind == 4, &fl, o->yaw);
         } else {
-            res = fn_8004d584(e, o->x38, o->x40, k, o->b80, o->x60 == 4);
+            res = fn_8004d584(e, o->yaw, o->owner, k, o->alt, o->kind == 4);
         }
     } else {
         res = 2;
     }
     if (res != 3) {
         StopAll(o);
-        o->b4 = 0;
+        o->landed = 0;
     }
     switch (res) {
     case 2:
-        if (hit) o->x68 = 6;
-        else o->x68 = 5;
-        o->x48 = e;
+        if (hit) o->state = 6;
+        else o->state = 5;
+        o->body = e;
         ret = 1;
         break;
     case 0:
-        if (hit) o->x68 = 6;
-        else o->x68 = 5;
-        o->x6c = k;
+        if (hit) o->state = 6;
+        else o->state = 5;
+        o->bone = k;
         ret = 1;
-        o->x48 = e;
+        o->body = e;
         rival(o, e);
         break;
     case 4:
@@ -133,28 +135,28 @@ extern "C" u8 fn_801b1e84(O *o, P40 *e, Sg *s, u8 first, u8 c) {
         P44 *g;
         P44 *q;
         ret = 1;
-        g = o->x40->g();
-        q = o->x44;
-        if (q && q->x5fd) q->x5fd--;
+        g = o->owner->g();
+        q = o->unit;
+        if (q && q->incoming) q->incoming--;
         if (g) {
-            if (e) o->x40 = e;
-            o->x44 = g;
-            o->x3c = 0.0f;
+            if (e) o->owner = e;
+            o->unit = g;
+            o->pitch = 0.0f;
             if (res == 5) {
-                o->x68 = 2;
-                fn_801806d4(&o->x4c, 0x2a, 0);
-                if (o->x4c.x4) fn_80180b20(&o->x4c, o);
+                o->state = 2;
+                fn_801806d4(&o->sound, 0x2a, 0);
+                if (o->sound.range) fn_80180b20(&o->sound, o);
                 fn_8015a14c(0x48, o, 0);
             } else {
-                o->x68 = 1;
-                fn_801806d4(&o->x4c, 0x26, 0);
-                if (o->x4c.x4) fn_80180b20(&o->x4c, o);
+                o->state = 1;
+                fn_801806d4(&o->sound, 0x26, 0);
+                if (o->sound.range) fn_80180b20(&o->sound, o);
             }
             break;
         }
     }
     case 1:
-        o->x68 = 7;
+        o->state = 7;
         ret = 1;
         rival(o, e);
         break;

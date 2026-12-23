@@ -1,4 +1,4 @@
-/* 801e0480 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e0480 */
+/* 801e0480 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e0480; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -230,7 +230,7 @@ extern "C" void fn_801e0480(P *p) {
                     p->de.a0 = 1;
                     s = SendM(p->x28, 0x4000);
                     *(int *)s = p->x3c;
-                    *(s32 *)((char *)s + 4) = 1;
+                    s->sender = 1;
                     s->flag = 1;
                 }
             } else if (p->de.a0) {
