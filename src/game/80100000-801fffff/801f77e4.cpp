@@ -1,4 +1,12 @@
-/* 801f77e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f77e4 */
+/* 801f77e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f77e4; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801f78c8..801f78dc checks only the upper bound of the signed bone index.
+   A negative index reads before bone_map. GC 801f797c, 801f7d14 and 801f7d2c store unset fourth components. */
+/* GC 801f7644 initializes both characters and the target bone. 801f7700 checks active,
+   subtracts the time step and caps the count. 801f77e4 reads the source and target matrices,
+   saves the aim point and increments the count after the call to 801b7c90.
+   character_generated.h and skeleton_generated.h identify position, skeleton, matrices and bone map.
+   8006d150 reads the previous xyz at +58 and current xyz at +14 for crossing tests.
+   801bb320 places Part_801bbbdc at +a80 in the projectiles.cpp object at 803c76ec. */
 //CPP
 #include "match/ctx.h"
 
@@ -63,18 +71,37 @@ struct M44 {
     f32 m[4][4];
     V4 Pos() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
-struct Skel { char p0[4]; int x4; char p8[0x624 - 8]; u8 x624[0x23]; };
+struct Skel { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
 struct Unit {
-    char p0[0x14]; V4 x14; char p24[0x58 - 0x24]; V4 x58; char p68[0x188 - 0x68]; Skel *x188; M44 *x18c;
+    char p0[0x14];
+    V4 pos;
+    char p24[0x58 - 0x24];
+    struct { f32 x, y, z; } previous;
+    char p64[0x188 - 0x64];
+    Skel *skeleton;
+    M44 *bone_matrices;
 };
 struct Attach { Unit *unit; int bone; };
-struct Throw { u8 x0[4]; u8 x4; u8 x5; char p6[2]; int x8; f32 xc; V4 x10; Unit *x20; Attach x24;
+struct Throw {
+    u8 x0[4];
+    u8 active;
+    u8 x5;
+    char p6[2];
+    int count;
+    f32 timer;
+    V4 aim;
+    Unit *source;
+    Attach target;
 };
 struct Tf { f32 v; Tf(f32 x) : v(x) {} };
 struct Tu { u32 v; Tu(u32 x) : v(x) {} };
 extern "C" {
 extern M44 D_803d593c;
-extern char D_803c76ec[];
+struct Projectiles {
+    char p0[0xa80];
+    char part_801bbbdc[0x44];
+};
+extern Projectiles D_803c76ec;
 extern f32 sda_m7528, sda_m8000, sda_m7cc8;
 extern int sda_m6630;
 f32 fn_80206100(int *);
@@ -84,13 +111,13 @@ void fn_801f77e4(Throw *o);
 /* bone lookup in two steps, as in exact 801f7644 */
 static inline u8 MapBone(const Skel *s, s8 bone) {
     u8 idx = bone;
-    if (bone < 0x23) idx = s->x624[bone];
-    if (idx >= s->x4) idx = s->x624[0];
+    if (bone < 0x23) idx = s->bone_map[bone];
+    if (idx >= s->bone_count) idx = s->bone_map[0];
     return idx;
 }
 static inline M44 *BoneMatrix(Unit *u, int bone) {
-    if (!u->x188) return &D_803d593c;
-    return &u->x18c[MapBone(u->x188, bone)];
+    if (!u->skeleton) return &D_803d593c;
+    return &u->bone_matrices[MapBone(u->skeleton, bone)];
 }
 /* the target and its bone are stored together (0x24, 0x28) and passed whole; 801f7644, which fills them, is exact with this too */
 static inline M44 *BoneMatrix(const Attach &a) { return BoneMatrix(a.unit, a.bone); }
@@ -102,16 +129,16 @@ void fn_801f77e4(Throw *o) {
     f32 hi = 15.0f * sda_m7528;
     f32 loSq = lo * lo;
     f32 hiSq = hi * hi;
-    o->xc = first.v;
-    M44 *m = BoneMatrix(o->x24);
+    o->timer = first.v;
+    M44 *m = BoneMatrix(o->target);
     V4 to(m->m[0][3], m->m[1][3], m->m[2][3]);
-    m = BoneMatrix(o->x20, 9);
+    m = BoneMatrix(o->source, 9);
     V4 from = m->Pos(); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores an unwritten f4 to from.w at 801f797c (fix for PC port) */
     V4 d(to.x - from.x, to.y - from.y, to.z - from.z);
     f32 dist = My_sqrtf(d.FlatLenSq());
     dist *= 0.5f + fn_80206100(&sda_m6630);
-    Unit *u = o->x24.unit;
-    V4 v(u->x14.x - u->x58.x, u->x14.y - u->x58.y, u->x14.z - u->x58.z);
+    Unit *u = o->target.unit;
+    V4 v(u->pos.x - u->previous.x, u->pos.y - u->previous.y, u->pos.z - u->previous.z);
     f32 vsq = v.x * v.x + v.z * v.z;
     if (vsq < hiSq && vsq > loSq) {
         static Tf limit(0.1f);
@@ -127,15 +154,15 @@ void fn_801f77e4(Throw *o) {
         to.x += d.z * j;
         to.z -= d.x * j;
     }
-    o->x10 = to; /* ORIGINAL READS UNSET VALUE: to.w is never set; the DOL stores the unwritten f29 at 801f7d14 (fix for PC port) */
+    o->aim = to; /* ORIGINAL READS UNSET VALUE: to.w is never set; the DOL stores the unwritten f29 at 801f7d14 (fix for PC port) */
     V4 dir = to - from; /* dir.w is unset too: the DOL stores the same unwritten f29 at 801f7d2c */
     if (o->x5) {
         static Tf drop(-10.0f);
         static Tu n(5);
-        if (o->x8 < n.v) dir.y += drop.v * (1.0f - (f32)o->x8 / (f32)n.v);
+        if (o->count < n.v) dir.y += drop.v * (1.0f - (f32)o->count / (f32)n.v);
     }
     dir.Normalize();
     dir *= sda_m7cc8;
-    fn_801b7c90(D_803c76ec + 0xa80, from, o->x20, dir, 1, 0);
-    o->x8++;
+    fn_801b7c90(D_803c76ec.part_801bbbdc, from, o->source, dir, 1, 0);
+    o->count++;
 }

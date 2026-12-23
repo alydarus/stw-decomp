@@ -1,4 +1,6 @@
-/* 801f6a88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Entity_80331F98Fv */
+/* 801f69d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Ent_RADAR_PULSEFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8006901c names type 119 ET_RADAR_PULSE. Factory 8026e0c0 installs 80331e68 (80331ee4 -> 801f69d8).
+   801f63b8 allocates +20/+28/+30 with labels at 803036ab/bd/d0: radar pulse times, timers and targets. */
 //CPP
 #include "match/ctx.h"
 
@@ -41,20 +43,18 @@ struct EntityArray {
     void Free();    /* 0x8006b834 */
     ~EntityArray() { Free(); }
 };
-struct Entity_80331F98 : Entity_8031B858 {    /* vtable 0x80331F98 */
-    int x20, x24;
-    EntityArray x28;
-    EntityArray x30;
-    FloatArray x38;
-    virtual void f10();    /* 0x801f62bc */
-    virtual void f14();    /* 0x801f62c8 */
-    virtual void Trigger(Entity *who);    /* 0x801f5f28 */
-    virtual void f1C();    /* 0x801f6308 */
-    virtual void f20();    /* 0x801f6334 */
-    virtual void OnEnable();    /* 0x801f6360 */
-    virtual void OnDisable();    /* 0x801f638c */
-    virtual void f34();    /* 0x801f5f68 */
-    virtual ~Entity_80331F98();
+struct Ent_RADAR_PULSE : Entity_8031B858 {    /* vtable 0x80331E68 */
+    FloatArray times;
+    FloatArray timers;
+    EntityArray targets;
+    virtual void f10();    /* 0x801f67a4 */
+    virtual void f14();    /* 0x801f67b0 */
+    virtual void Trigger(Entity *who);    /* 0x801f65d8 */
+    virtual void f1C();    /* 0x801f67f0 */
+    virtual void f20();    /* 0x801f681c */
+    virtual void OnEnable();    /* 0x801f6848 */
+    virtual void OnDisable();    /* 0x801f6874 */
+    virtual ~Ent_RADAR_PULSE();
 };
-Entity_80331F98::~Entity_80331F98() {
+Ent_RADAR_PULSE::~Ent_RADAR_PULSE() {
 }

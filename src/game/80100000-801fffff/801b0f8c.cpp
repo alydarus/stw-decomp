@@ -1,7 +1,9 @@
-/* 801b0f8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b0f8c */
+/* 801b0f8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b0f8c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801bb320 contains the same update (table 8032f9b0) and the Emitter, Projectile
+   and Sprite layouts. 801b7ddc identifies the sound handle. character_generated.h and skeleton_generated.h
+   give the bone fields. 801b100c..1020 compares the map entry with bone_count even for the fallback bone 0.
+   801b124c/58/60 store xyz at sp+14/18/1c via the same vector view as in 801bb320. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -17,11 +19,27 @@ struct M {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct X { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24]; };
-struct Q { char p[0x188]; X *x188; M *x18c; };
-struct P { float x0, x4, x8, xc, x10, x14, x18, x1c; float x20, x24, x28, x2c; P *x30; char p34[0x44 - 0x34]; Q *x44; char p48[4]; char x4c[4]; unsigned int x50; };
-struct E { char p[8]; M m; };
-struct O { char p[8]; int x8; E *xc; char p10[8]; P *x18; char p1c[0xc]; float x28; };
+struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
+struct Unit { char p[0x188]; Skeleton *skeleton; M *bone_matrices; };
+struct V4 { float x, y, z, w; };
+struct Projectile {
+    V4 pos, vel, prev;
+    Projectile *next;
+    char p34[0x44 - 0x34];
+    Unit *unit;
+    char p48[4];
+    struct { u32 id; u32 handle; char p8[8]; } sound;
+};
+struct Sprite { char p[8]; M m; };
+struct Emitter {
+    char p[8];
+    int used;
+    Sprite *sprites;
+    char p10[8];
+    Projectile *list;
+    char p1c[0xc];
+    float gravity;
+};
 struct DT { float x0, x4; char p8[8]; };
 extern DT D_80360434;
 extern "C" {
@@ -30,8 +48,8 @@ extern f32 D_804782E0[];
 extern M D_803c76ac;
 extern s8 sda_m6940;
 extern f32 sda_m6944;
-void fn_8018072c(char *, P *);
-void fn_801b1948(O *, int);
+void fn_8018072c(void *, Projectile *);
+void fn_801b1948(Emitter *, int);
 }
 static inline void SqrtIn(f32 &x)
 {
@@ -63,37 +81,29 @@ static inline void SqrtIn(f32 &x)
         if (cls == 1) x = D_804782E0[0];
     }
 }
-static inline M *getm(Q *q)
-{
-    u8 idx;
-    if (q->x188 == 0) return &D_803c76ac;
-    idx = q->x188->x624[0];
-    if (idx >= q->x188->x4) idx = q->x188->x624[0];
-    return &q->x18c[idx];
-}
-extern "C" void fn_801b0f8c(O *o) {
+extern "C" void fn_801b0f8c(Emitter *o) {
     float dt = D_80360434.x4;
-    P *p;
+    Projectile *p;
     if (!sda_m6940) {
         sda_m6944 = 0.1f;
         sda_m6940 = 1;
     }
-    p = o->x18;
-    o->x8 = 0;
-    for (; p; p = p->x30) {
-        if (p->x44) {
-            X *a = p->x44->x188;
-            M *tm = (a == 0) ? &D_803c76ac : &p->x44->x18c[(a->x624[0] < a->x4) ? a->x624[0] : a->x624[0]];
-            float dx = tm->m[0][3] - p->x0;
-            float dy = tm->m[1][3] - p->x4;
-            float dz = tm->m[2][3] - p->x8;
+    p = o->list;
+    o->used = 0;
+    for (; p; p = p->next) {
+        if (p->unit) {
+            Skeleton *a = p->unit->skeleton;
+            M *tm = (a == 0) ? &D_803c76ac : &p->unit->bone_matrices[(a->bone_map[0] < a->bone_count) ? a->bone_map[0] : a->bone_map[0]];
+            float dx = tm->m[0][3] - p->pos.x;
+            float dy = tm->m[1][3] - p->pos.y;
+            float dz = tm->m[2][3] - p->pos.z;
             float d = dx * dx + dy * dy + dz * dz;
             float sp;
             SqrtIn(d);
             {
-                float a2 = p->x10 * p->x10;
-                float b2 = p->x14 * p->x14;
-                float c2 = p->x18 * p->x18;
+                float a2 = p->vel.x * p->vel.x;
+                float b2 = p->vel.y * p->vel.y;
+                float c2 = p->vel.z * p->vel.z;
                 sp = c2 + (a2 + b2);
             }
             SqrtIn(sp);
@@ -101,55 +111,55 @@ extern "C" void fn_801b0f8c(O *o) {
                 float k, inv;
                 inv = 1.0f / d;
                 k = sda_m6944 * sp;
-                float dd[4];
-                struct V3 { float x, y, z; } *t = (struct V3 *)dd;
-                t->x = dx * k;
-                t->y = dy * k;
-                t->z = dz * k;
+                float components[4];
+                struct V3 { float x, y, z; } *acceleration = (struct V3 *)components;
+                acceleration->x = dx * k;
+                acceleration->y = dy * k;
+                acceleration->z = dz * k;
                 {
-                    float ux = t->x * inv;
-                    float uy = t->y * inv;
-                    float uz = t->z * inv;
-                    p->x10 += ux;
-                    p->x14 += uy;
-                    p->x18 += uz;
+                    float ux = acceleration->x * inv;
+                    float uy = acceleration->y * inv;
+                    float uz = acceleration->z * inv;
+                    p->vel.x += ux;
+                    p->vel.y += uy;
+                    p->vel.z += uz;
                 }
             }
             {
                 float len;
-                float a2 = p->x10 * p->x10;
-                float b2 = p->x14 * p->x14;
-                float c2 = p->x18 * p->x18;
+                float a2 = p->vel.x * p->vel.x;
+                float b2 = p->vel.y * p->vel.y;
+                float c2 = p->vel.z * p->vel.z;
                 len = c2 + (a2 + b2);
                 SqrtIn(len);
                 {
                     float s = sp / len;
-                    p->x10 *= s;
-                    p->x14 *= s;
-                    p->x18 *= s;
+                    p->vel.x *= s;
+                    p->vel.y *= s;
+                    p->vel.z *= s;
                 }
             }
-            p->x20 = p->x0;
-            p->x24 = p->x4;
-            p->x28 = p->x8;
-            p->x2c = p->xc;
+            p->prev.x = p->pos.x;
+            p->prev.y = p->pos.y;
+            p->prev.z = p->pos.z;
+            p->prev.w = p->pos.w;
             {
-                float dx = p->x10 * dt;
-                float dz = p->x18 * dt;
-                float dyy = p->x14 * dt;
-                p->x0 += dx;
-                p->x4 += dyy;
-                p->x8 += dz;
+                float dx = p->vel.x * dt;
+                float dz = p->vel.z * dt;
+                float dyy = p->vel.y * dt;
+                p->pos.x += dx;
+                p->pos.y += dyy;
+                p->pos.z += dz;
             }
         }
         static M ident(1.0f);
         M m = ident;
-        m.m[0][3] += p->x0;
-        m.m[1][3] += p->x4;
-        m.m[2][3] += p->x8;
-        o->xc[o->x8].m = m;
-        o->x8++;
-        if (p->x50) fn_8018072c(p->x4c, p);
+        m.m[0][3] += p->pos.x;
+        m.m[1][3] += p->pos.y;
+        m.m[2][3] += p->pos.z;
+        o->sprites[o->used].m = m;
+        o->used++;
+        if (p->sound.handle) fn_8018072c(&p->sound, p);
     }
     fn_801b1948(o, 1);
 }

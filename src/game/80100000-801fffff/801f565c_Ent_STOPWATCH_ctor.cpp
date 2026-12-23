@@ -1,4 +1,6 @@
-/* idx_801f565c @ 801f565c  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5) */
+/* Ent_STOPWATCH_ctor @ 801f565c  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8006901c names type 117 ET_STOPWATCH. Its factory calls this constructor (8026df30), then
+   801f57ec (8026df50), which allocates stopwatch times and targets (80303602/12) and loads COUNTDOWN_5..0. */
 /* Constructor with its three base constructors inlined: the vtable pointer goes 80314708, 80316cf0 (the entity
    base, as in Character's constructor), 8031b858, then 803320c8. Xbox 0x131800 (the pair) clears the same
    fields in the same order (+4 .. +0x10, the two flag bits of +0x12, then +0x1c, +0x18, +0x14, +0x44 .. +0x50,
@@ -15,7 +17,7 @@ struct Flags_801f565c {
 
 struct Child_801f565c;
 
-struct T_801f565c {
+struct Ent_STOPWATCH {
     void *vtbl;
     s16 x4;
     u16 x6;
@@ -27,11 +29,11 @@ struct T_801f565c {
     int x18;
     u8 x1c;
     u8 pad1d[0x2c - 0x1d];
-    Child_801f565c *x2c[6];
-    void *x44;
-    int x48;
-    void *x4c;
-    int x50;
+    Child_801f565c *countdown[6];
+    void *times;
+    int timeCount;
+    void *targets;
+    int targetCount;
     u8 pad54;
     u8 x55;
 };
@@ -43,11 +45,11 @@ extern u8 D_8031b858[];
 extern u8 D_803320c8[];
 }
 
-static inline void base0_ctor_801f565c(T_801f565c *t) {
+static inline void base0_ctor_801f565c(Ent_STOPWATCH *t) {
     t->vtbl = D_80314708;
 }
 
-static inline void entity_ctor_801f565c(T_801f565c *t) {
+static inline void entity_ctor_801f565c(Ent_STOPWATCH *t) {
     base0_ctor_801f565c(t);
     t->vtbl = D_80316cf0;
     t->x4 = 0;
@@ -59,7 +61,7 @@ static inline void entity_ctor_801f565c(T_801f565c *t) {
     t->x12.m40 = 1;
 }
 
-static inline void base2_ctor_801f565c(T_801f565c *t) {
+static inline void base2_ctor_801f565c(Ent_STOPWATCH *t) {
     entity_ctor_801f565c(t);
     t->vtbl = D_8031b858;
     t->x1c = 0;
@@ -67,15 +69,15 @@ static inline void base2_ctor_801f565c(T_801f565c *t) {
     t->x14 = 0;
 }
 
-extern "C" T_801f565c *idx_801f565c(T_801f565c *t) {
+extern "C" Ent_STOPWATCH *Ent_STOPWATCH_ctor(Ent_STOPWATCH *t) {
     base2_ctor_801f565c(t);
     t->vtbl = D_803320c8;
-    t->x44 = 0;
-    t->x48 = 0;
-    t->x4c = 0;
-    t->x50 = 0;
+    t->times = 0;
+    t->timeCount = 0;
+    t->targets = 0;
+    t->targetCount = 0;
     for (int i = 0; i < 6; i++) {
-        t->x2c[i] = 0;
+        t->countdown[i] = 0;
     }
     t->x55 = 0;
     return t;

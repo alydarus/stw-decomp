@@ -1,11 +1,21 @@
-/* Ent_SET_USE_TARGET_vm12 @ 801bf068  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_SET_USE_TARGET_vm12 @ 801bf068  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8006901c type 21 is ET_SET_USE_TARGET (factory 8026a3e8, table 8032fc7c).
+   801bea48 stores the character at +9c and sets +a0 to 1. 801bebd4 switches on this state and clears both. */
 #include "match/ctx.h"
-M2C_UNK fn_800668a0(char *);
-M2C_UNK fn_801cfc4c();
 
-void fn_801bf068(char *arg0) {
-    fn_801cfc4c();
-    M2C_FIELD(arg0, s32 *, 0xA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9C) = 0;
-    fn_800668a0(arg0);
+typedef struct Character Character;
+typedef struct Ent_SET_USE_TARGET {
+    char p0[0x9c];
+    Character *victim;
+    int state;
+} Ent_SET_USE_TARGET;
+
+void fn_800668a0(Ent_SET_USE_TARGET *);
+void fn_801cfc4c(Ent_SET_USE_TARGET *);
+
+void fn_801bf068(Ent_SET_USE_TARGET *target) {
+    fn_801cfc4c(target);
+    target->state = 0;
+    target->victim = 0;
+    fn_800668a0(target);
 }

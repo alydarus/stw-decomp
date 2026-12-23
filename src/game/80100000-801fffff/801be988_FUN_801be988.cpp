@@ -1,4 +1,6 @@
-/* 801be988 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801be988 */
+/* 801be988 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801be988; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8006901c case 0x15 (ET_SET_USE_TARGET) calls this function. 8006a218 maps the ID
+   at +88 to the marker stored at +a8 and checked by 801beff0. */
 //CPP
 #include "match/ctx.h"
 
@@ -19,9 +21,9 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on an
     Entity *prev, *next;    /* list of the active ones, 0x80066840 */
     u8 active;
 };
-struct Entity_8032FC7C : Entity_8031B858 {    /* vtable 0x8032FC7C */
+struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     char p20[0x68];
-    u32 x88;    /* number of an entity, or 0 */
+    u32 markerId;    /* number of an entity, or 0 */
     char p8c[0x14];
     u32 xa0;
     char pa4[4];
@@ -29,7 +31,7 @@ struct Entity_8032FC7C : Entity_8031B858 {    /* vtable 0x8032FC7C */
 };
 extern char D_8035b330[];    /* the entity manager */
 extern "C" Entity *fn_8006a218(void *manager, u32 id);
-extern "C" void fn_801be988(Entity_8032FC7C *e) {
+extern "C" void fn_801be988(Ent_SET_USE_TARGET *e) {
     e->marker = 0;
-    if (e->x88) e->marker = fn_8006a218(D_8035b330, e->x88);
+    if (e->markerId) e->marker = fn_8006a218(D_8035b330, e->markerId);
 }
