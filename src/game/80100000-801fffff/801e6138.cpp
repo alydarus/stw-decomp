@@ -1,29 +1,36 @@
+/* 801e6138 @ 801e6138  EXACT GC/2.7 -O4,s -str pool -relax_pointers - alydarus (AI-generated); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* constructor of the idle module of the priestess: 800e55f4 builds it for the module set PRIESTESS. The two effects are the
+   entries 8 and 0 of 803af484. */
+//CPP
+#include "match/ctx.h"
+#include "match/boss_modules.h"
+
 extern "C" { void fn_801e7668(); void fn_801e7688(); void fn_801e76a8(); void fn_801e76c8(); void fn_801e76e8();
 void *fn_802049ac(void *, int);
-void fn_801806ac(void *, void *);
+void fn_801806ac(H *, void *);
 void CameraModule_init_801e62c8(void *);
 extern char D_803AF484[]; extern char D_803317D8[]; }
 typedef void (*FP)();
-struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
-    A_8031cd00() { f0 = fn_801e76e8; z = fn_801e76c8; f1 = fn_801e76a8; f2 = fn_801e7688; f3 = fn_801e7668; n = 16; } };
-struct B_8031ccf0 : A_8031cd00 { int p20; int a24; int a28, a2c, a30, a34; short s38; unsigned char c3a; int a3c, a40;
-    B_8031ccf0(int a, int b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
-struct C_803317c8 : B_8031ccf0 { char pad44[0x2c]; char *m70; char pad74[0x20]; float m94; Bits f98; char pad99[3]; int m9c; unsigned char ma0; char pada1[7]; int ma8, mac; Bits fb0; char padb1[3]; int mb4, mb8, mbc; Bits fc0; char padc1[3]; int mc4;
-    C_803317c8(int a, int b, int c, int d); virtual ~C_803317c8(); };
-C_803317c8::C_803317c8(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) {
-    m70 = D_803317D8; m9c = b; ma0 = 0;
-    f98.b1 = 0; f98.b2 = 1; f98.b6 = 0;
-    m94 = -100.0f;
-    ma8 = 0; mac = 0;
-    fb0.b0 = 0;
-    mb4 = 0; mb8 = 0; mbc = 0;
-    fc0.b0 = 0;
-    mc4 = 0;
+/* Module base (vtable 8031cd00) and combat-module base (8031ccf0) as in match/combat_module.h, with their constructors */
+struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP update; FP xc; FP act; FP stop; FP x18; int id;
+    A_8031cd00() { update = fn_801e76e8; xc = fn_801e76c8; act = fn_801e76a8; stop = fn_801e7688; x18 = fn_801e7668; id = 16; } };
+struct B_8031ccf0 : A_8031cd00 { int alt_id; int a24; CombatManager *manager; AIChar *host; TargetModule *navigator; SteeringHelper *steering; short priority; unsigned char c3a; AIChar *target; int a40;
+    B_8031ccf0(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) { a24 = 0; manager = a; host = b; navigator = c; steering = d; c3a = 1; target = 0; a40 = 0; priority = 0; } virtual ~B_8031ccf0(); };
+struct C_803317c8 : B_8031ccf0 { float home_pos[4]; float hit_pos[4]; float grab_timer, attack_timer, grab_chance; Charge charge; signed char hit_count; AIBits flags; H h1; H h2;
+    C_803317c8(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d); virtual ~C_803317c8(); };
+C_803317c8::C_803317c8(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
+    charge.vtbl = D_803317D8; charge.owner = b; charge.sounded = 0;
+    charge.flags.b1 = 0; charge.flags.b2 = 1; charge.flags.b6 = 0;
+    charge.next_hit_time = -100.0f;
+    h1.id = 0; h1.obj = 0;
+    h1.f0 = 0;
+    h1.p = 0; h2.id = 0; h2.obj = 0;
+    h2.f0 = 0;
+    h2.p = 0;
     void *p = fn_802049ac(D_803AF484, 8);
-    if (p) fn_801806ac(&ma8, p);
+    if (p) fn_801806ac(&h1, p);
     p = fn_802049ac(D_803AF484, 0);
-    if (p) fn_801806ac(&mb8, p);
+    if (p) fn_801806ac(&h2, p);
     CameraModule_init_801e62c8(this);
-    s38 = 100;
+    priority = 100;
 }

@@ -31,7 +31,7 @@ typedef struct TargetModule {
     f32 x48;
     f32 x4c;
     s32 x50;
-    f32 x54[4];
+    f32 target_pos[4];     /* 0x54 the target's position at the height of the ground below it (8012ab24) */
     f32 x64[4];
     AIBits x74;
     AIBits x75;

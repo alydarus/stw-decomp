@@ -76,7 +76,9 @@ typedef struct AIChar {
     f32 vel_z;
     u8 x30[0x50 - 0x30];
     f32 yaw;                            /* 0x050 heading, snapped by 80043a44 */
-    u8 x54[0xa8 - 0x54];
+    u8 x54[4];
+    f32 prev_pos[4];                    /* 0x058 position of the frame before (80045e44, 801c5c08) */
+    u8 x68[0xa8 - 0x68];
     f32 xa8;
     u8 xac[0xbc - 0xac];
     void *progress;                     /* 0x0bc PlayerProgress, player only */
