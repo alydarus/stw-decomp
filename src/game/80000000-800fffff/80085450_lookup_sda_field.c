@@ -1,5 +1,14 @@
 /* lookup_sda_field @ 80085450  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* links of waypoint i, or of the one kept in the path. Waypoint as filled by 80075524, Edge as walked by 80084eb0. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-extern char *sda13_m733c;
-int fn_80085450(char *p, s16 i) { if (i != -1) return *(int *)(sda13_m733c + i * 32 + 0x10); return *(int *)(sda13_m733c + *(s16 *)(p + 0x64) * 32 + 0x10); }
+
+typedef struct Edge { int to; f32 cost; u8 open; } Edge;
+typedef struct LinkArray { Edge *data; u32 count; } LinkArray;
+typedef struct Waypoint { f32 pos[4]; LinkArray links; s16 x18; char p1a[2]; int x1c; } Waypoint;
+typedef struct Path { char p0[0x64]; s16 x64; } Path;
+extern Waypoint * sda13_m733c;
+static inline LinkArray *Links(int i) { return &sda13_m733c[i].links; }
+Edge *fn_80085450(Path *path, s16 i) {
+    if (i != -1) return Links(i)->data;
+    return Links(path->x64)->data;
+}

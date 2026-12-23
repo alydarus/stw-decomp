@@ -1,6 +1,30 @@
 /* FUN_800a22f0 @ 800a22f0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Names from health_generated.h and battlestats_generated.h (LOCOMOTION_SPEED). */
 #include "match/ctx.h"
-extern char D_803C2E54[];
-void fn_800a22f0(void *arg0, f32 farg0) {
-    M2C_FIELD(((M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0xC4) * 0x84) + ((s32)D_803C2E54)), f32 *, 0x28) = farg0;
+
+typedef struct Owner { char p0[0xc4]; int char_type; } Owner;
+typedef struct Health {
+    void *stats;
+    Owner *owner;
+    s16 x8;
+    s16 hp;
+    char pc[0x20 - 0xc];
+    f32 x20, x24;
+    char p28[0x35 - 0x28];
+    u8 x35, x36;
+} Health;
+/* tuning record of one character type; laid out like BattleStats */
+typedef struct TypeStats {
+    char p0[0x28];
+    f32 locomotion_speed;
+    char p2c[0x52 - 0x2c];
+    s16 max_health;
+    char p54[0x84 - 0x54];
+} TypeStats;
+typedef struct Tuning { TypeStats types[0x55]; } Tuning;
+extern Tuning D_803C2E54;
+static inline TypeStats *StatsOf(int type) { return &D_803C2E54.types[type]; }
+
+void fn_800a22f0(Health *health, f32 speed) {
+    (*StatsOf(health->owner->char_type)).locomotion_speed = speed;
 }

@@ -1,13 +1,23 @@
 /* fn800ddff0 @ 800ddff0  EXACT GC/2.7 -O4,s -str pool (worker H3) */
+/* Called once the assets are loaded (80124ff0). value and list: the pair 800808b8 takes to draw a model. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-extern char D_80359CE0[];
-char *fn_80062af0(char *p, s32 n);
-void fn_800ddff0(char *p) {
-    char *r = fn_80062af0(D_80359CE0 + 0x18, 0x31);
-    *(u32 *)(p + 0x40) = *(u32 *)r;
-    *(u32 *)(p + 0x44) = *(u32 *)(r + 4);
-    r = fn_80062af0(D_80359CE0 + 0x18, 0x32);
-    *(u32 *)(p + 0x94) = *(u32 *)r;
-    *(u32 *)(p + 0x98) = *(u32 *)(r + 4);
+
+typedef struct Asset { u32 value, list; } Asset;
+typedef struct Assets { char p0[0x18]; char list[8]; } Assets;
+extern Assets D_80359CE0;
+Asset *fn_80062af0(void *, s32 n);
+typedef struct Object_8038d6b8 {
+    char p0[0x40];
+    Asset x40;
+    char p48[0x94 - 0x48];
+    Asset x94;
+} Object_8038d6b8;
+
+void fn_800ddff0(Object_8038d6b8 *o) {
+    Asset *asset = fn_80062af0(D_80359CE0.list, 0x31);
+    o->x40.value = asset->value;
+    o->x40.list = asset->list;
+    asset = fn_80062af0(D_80359CE0.list, 0x32);
+    o->x94.value = asset->value;
+    o->x94.list = asset->list;
 }

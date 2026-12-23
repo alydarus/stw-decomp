@@ -1,9 +1,14 @@
 /* FUN_800c529c @ 800c529c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* bar at UserInterface +0xd0: 80055858 passes a timer number, the time left and the full time of the pickup;
+ * the bar shows the one that ends first. */
 #include "match/ctx.h"
-void fn_800c529c(void *arg0, s32 arg1, f32 farg0, f32 farg1) {
-    if (((s32) M2C_FIELD(arg0, s32 *, 0x20) == 6) || (farg0 < M2C_FIELD(arg0, f32 *, 0x18))) {
-        M2C_FIELD(arg0, f32 *, 0x18) = farg0;
-        M2C_FIELD(arg0, f32 *, 0x1C) = farg1;
-        M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+
+typedef struct Part0d0 { char p0[0x18]; f32 time, length; int type; } Part0d0;
+
+void fn_800c529c(Part0d0 *bar, int type, f32 time, f32 length) {
+    if (bar->type == 6 || time < bar->time) {
+        bar->time = time;
+        bar->length = length;
+        bar->type = type;
     }
 }

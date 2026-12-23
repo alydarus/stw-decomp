@@ -1,16 +1,25 @@
 /* FUN_800ee194 @ 800ee194  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Called once the assets are loaded (80124ff0). on and angle as in 800ee1ec, which turns and draws the model. */
 #include "match/ctx.h"
-extern char D_80359CE0[];
-void fn_800ee194(void *arg0) {
-    void *temp_r5;
 
-    temp_r5 = M2C_FIELD((void *)D_80359CE0, void **, 0x20);
-    if (temp_r5 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(temp_r5, s32 *, 0);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(temp_r5, s32 *, 4);
-        M2C_FIELD(arg0, s8 *, 0x54) = 1;
-        M2C_FIELD(arg0, f32 *, 0x58) = (f32) (0.0f);
+typedef struct Asset { int value, list; } Asset;
+typedef struct Assets { char p0[0x20]; Asset *assets; } Assets;
+extern Assets D_80359CE0;
+typedef struct Spin {
+    Asset asset;
+    char p8[0x54 - 8];
+    s8 on;
+    f32 angle;
+} Spin;
+
+void fn_800ee194(Spin *spin) {
+    Asset *asset = D_80359CE0.assets;
+    if (asset != 0) {
+        spin->asset.value = asset->value;
+        spin->asset.list = asset->list;
+        spin->on = 1;
+        spin->angle = 0.0f;
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0x54) = 0;
+    spin->on = 0;
 }

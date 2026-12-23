@@ -1,12 +1,23 @@
 /* FUN_80084cc8 @ 80084cc8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Path as in 80084c8c / 80084eb0: +0 is the heap of open links, whose first word is its count. */
 #include "match/ctx.h"
-extern s32 sda13_m7ec8;
-M2C_UNK fn_800856b8(s32);
 
-void fn_80084cc8(char *arg0) {
-    if ((s8) M2C_FIELD(M2C_FIELD(arg0, char **, 0x70), u8 *, 0x94) != -1) {
-        *M2C_FIELD(arg0, s32 **, 0) = 0;
+typedef struct Heap { u32 count; } Heap;
+typedef struct Ref { char p0[0x94]; s8 x94; } Ref;
+typedef struct Path {
+    Heap *heap;
+    char p4[0x60 - 4];
+    s16 x60;
+    char p62[0x70 - 0x62];
+    Ref *x70;
+} Path;
+extern s32 sda13_m7ec8;
+void fn_800856b8(s32);
+
+void fn_80084cc8(Path *path) {
+    if (path->x70->x94 != -1) {
+        path->heap->count = 0;
         fn_800856b8(sda13_m7ec8);
     }
-    M2C_FIELD(arg0, s16 *, 0x60) = 0;
+    path->x60 = 0;
 }

@@ -1,11 +1,24 @@
 /* FUN_8009f1e0 @ 8009f1e0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Health (health_generated.h): the character constructor 8003fa74 hands its Health to the owner here. */
 #include "match/ctx.h"
-M2C_UNK idx_8009f258();
 
-void fn_8009f1e0(void *arg0, void *arg1) {
-    if (arg1 != NULL) {
-        M2C_FIELD(arg0, void **, 4) = arg1;
-        idx_8009f258();
-        M2C_FIELD(arg0, s16 *, 8) = (s16) M2C_FIELD(M2C_FIELD(arg0, void **, 4), s32 *, 0xC4);
+typedef struct Owner { char p0[0xc4]; int char_type; } Owner;
+typedef struct Health {
+    void *stats;
+    Owner *owner;
+    s16 x8;
+    s16 hp;
+    char pc[0x20 - 0xc];
+    f32 x20, x24;
+    char p28[0x35 - 0x28];
+    u8 x35, x36;
+} Health;
+void idx_8009f258(Health *);
+
+void fn_8009f1e0(Health *health, Owner *owner) {
+    if (owner != 0) {
+        health->owner = owner;
+        idx_8009f258(health);
+        health->x8 = health->owner->char_type;
     }
 }

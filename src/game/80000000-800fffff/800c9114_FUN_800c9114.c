@@ -1,5 +1,9 @@
 /* FUN_800c9114 @ 800c9114  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* the clock of the screen; 801f5ba8 passes the Ent_STOPWATCH */
 #include "match/ctx.h"
-void fn_800c9114(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+
+typedef struct Clock { char p0[0x14]; void *stopwatch; } Clock;
+
+void fn_800c9114(Clock *clock, void *stopwatch) {
+    clock->stopwatch = stopwatch;
 }
