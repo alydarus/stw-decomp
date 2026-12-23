@@ -1,4 +1,4 @@
-/* 80125968 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80125968 */
+/* 80125968 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80125968; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -22,18 +22,18 @@ static const char *pixelFormatName[18] = {
 };
 typedef unsigned short u16;
 typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct R { char p0[0x73]; u8 x73; s8 x74; } R;
+typedef struct R { char p0[0x73]; u8 ideal_min_attackers; s8 effective_attacker_num; } R;
 typedef struct Qc { char p0[0x10]; u8 b10; char p11; u16 h12; } Qc;
 struct A;
-typedef struct X { char p0[0x2c]; struct A *x2c; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 x98; } X;
+typedef struct X { char p0[0x2c]; struct A *target; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 wantedId; } X;
 /* the combat manager: message ring at +8, navigator at +0x104, script override at +0x12c (AI modules spec) */
 typedef struct Mg { char p0[8]; struct Ring ring; char pe0[0x104 - 0xe0]; X *navigator; char p108[0x12c - 0x108]; int script_override; } Mg;
 struct S {
-    R *r; char p4[0x42 - 4]; F8 x42; char p43[0x120 - 0x43]; F8 x120; char p121[3]; u32 x124;
+    R *r; char p4[0x42 - 4]; F8 flags42; char p43[0x120 - 0x43]; F8 flags120; char p121[3]; u32 attacker_num_sum;
     void Gain(s8 d) {
-        x124 += d;
-        x120.a0 = x124 >= r->x73;
-        x120.a1 = x124 >= r->x73 * 2;
+        attacker_num_sum += d;
+        flags120.a0 = attacker_num_sum >= r->ideal_min_attackers;
+        flags120.a1 = attacker_num_sum >= r->ideal_min_attackers * 2;
     }
 };
 class A {
@@ -48,14 +48,14 @@ public:
     virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
     virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43();
     virtual void hit();
-    u16 x6p; u16 x6;
-    char p8[0x14 - 8]; float x14; char p18[4]; float x1c; char p20[0xc4 - 0x20]; int xc4; char pc8[0x224 - 0xc8]; float x224;
-    char p228[0x310 - 0x228]; struct S x310; A *x438; char p43c[0x520 - 0x43c]; Qc *x520; char p524[0x548 - 0x524]; Mg *x548;
+    u16 x6p; u16 uid;
+    char p8[0x14 - 8]; float pos_x; char p18[4]; float pos_z; char p20[0xc4 - 0x20]; int char_type; char pc8[0x224 - 0xc8]; float ground_y;
+    char p228[0x310 - 0x228]; struct S health; A *rival; char p43c[0x520 - 0x43c]; Qc *crowd; char p524[0x548 - 0x524]; Mg *combat_mgr;
 };
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct O {
-    char p0[0x24]; A *x24; Mg *x28; A *x2c; A *x30; char p34[0x40 - 0x34]; int x40; char p44[0x54 - 0x44];
-    V4 v54; V4 v64; F8 x74; F8 x75; char p76[0xb8 - 0x76]; int xb8; float xbc; float xc0;
+    char p0[0x24]; A *owner; Mg *control; A *target; A *prev_target; char p34[0x40 - 0x34]; int target_change; char p44[0x54 - 0x44];
+    V4 v54; V4 v64; F8 flags74; F8 flags75; char p76[0xb8 - 0x76]; int target_frames; float interest_timer; float acquire_time;
 } O;
 extern "C" f32 D_80360434[];
 extern "C" int sda_m6630;
@@ -133,10 +133,10 @@ static inline int dir(float x, float z) {
 }
 static inline bool owns(X *x, A *a) {
     if (x->f3c.a4) {
-        if (a) return a->x6 == x->x98;
-        return x->x98 == 0;
+        if (a) return a->uid == x->wantedId;
+        return x->wantedId == 0;
     }
-    if (x->x2c) return x->x2c == a;
+    if (x->target) return x->target == a;
     return 0;
 }
 
@@ -146,57 +146,57 @@ static inline f32 distSq(f32 x, f32 z) { f32 d = z * z; d += x * x; return d; }
 extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
     f32 dx, dz;
     V4 p;
-    if (o->x2c == t) return;
-    if (o->x2c) fn_80126404(o);
-    if (t->xc4 == 0) o->xc0 = 2.0f + D_80360434[0];
-    else o->xc0 = D_80360434[0];
-    o->xbc = 5.0f * fn_80206100(&sda_m6630) + 5.0f;
+    if (o->target == t) return;
+    if (o->target) fn_80126404(o);
+    if (t->char_type == 0) o->acquire_time = 2.0f + D_80360434[0];
+    else o->acquire_time = D_80360434[0];
+    o->interest_timer = 5.0f * fn_80206100(&sda_m6630) + 5.0f;
     {
-        o->xb8 = 0;
-        o->x74.a0 = 1;
-        o->x30 = o->x2c;
-        o->x40 = 2;
-        o->x2c = t;
-        o->x75.a1 = 0;
-        SetMode(o->x28, 0);
+        o->target_frames = 0;
+        o->flags74.a0 = 1;
+        o->prev_target = o->target;
+        o->target_change = 2;
+        o->target = t;
+        o->flags75.a1 = 0;
+        SetMode(o->control, 0);
     }
     {
-        A *a = o->x24;
-        dz = a->x1c - o->v54.z;
-        Mg *g = o->x2c->x548;
-        dx = a->x14 - o->v54.x;
+        A *a = o->owner;
+        dz = a->pos_z - o->v54.z;
+        Mg *g = o->target->combat_mgr;
+        dx = a->pos_x - o->v54.x;
         if (g && g->script_override == 0) {
             X *x = g->navigator;
             if (owns(x, a) && distSq(dx, dz) > 144.0f) {
                 int v = pickMode();
                 if (fn_80206120(&sda_m6630, 100) > 50) {
-                    SetMode(o->x28, v);
-                    SetMode(o->x2c->x548, 1);
+                    SetMode(o->control, v);
+                    SetMode(o->target->combat_mgr, 1);
                 } else {
-                    SetMode(o->x28, 1);
-                    SetMode(o->x2c->x548, v);
+                    SetMode(o->control, 1);
+                    SetMode(o->target->combat_mgr, v);
                 }
             }
         }
-        fn_800a13dc(&o->x2c->x310, dir(dx, dz), o->x24);
+        fn_800a13dc(&o->target->health, dir(dx, dz), o->owner);
     }
-    if (o->x2c->x520) {
-        if (o->x24->x520) o->x2c->x520->h12++;
-        else o->x2c->x520->b10++;
+    if (o->target->crowd) {
+        if (o->owner->crowd) o->target->crowd->h12++;
+        else o->target->crowd->b10++;
     }
-    o->x2c->hit();
+    o->target->hit();
     {
         u8 b = 0;
         f32 g;
-        if (flag && t->x310.x120.a1) b = 1;
-        g = fn_800a026c(&t->x310);
-        if (b && t->x438) fn_800e7694(t->x438->x548, t, 1);
-        o->x2c->x310.Gain(o->x24->x310.r->x74);
-        if (b && o->x24->x310.x42.a4 && (!t->x438 || f > g)) o->x2c->x438 = o->x24;
+        if (flag && t->health.flags120.a1) b = 1;
+        g = fn_800a026c(&t->health);
+        if (b && t->rival) fn_800e7694(t->rival->combat_mgr, t, 1);
+        o->target->health.Gain(o->owner->health.r->effective_attacker_num);
+        if (b && o->owner->health.flags42.a4 && (!t->rival || f > g)) o->target->rival = o->owner;
     }
     {
-        A *c = o->x2c;
-        set3(&p, c->x14, c->x224, c->x1c);
+        A *c = o->target;
+        set3(&p, c->pos_x, c->ground_y, c->pos_z);
         o->v54 = p; /* ORIGINAL READS UNSET VALUE: p.w never written (DOL stfs f31, 0x60(r29), f31 never written); fix for PC port */
         { f32 a1 = o->v54.y, a2 = o->v54.z, a3 = o->v54.w, a0 = o->v54.x;
           o->v64.x = a0; o->v64.y = a1; o->v64.z = a2; o->v64.w = a3; }

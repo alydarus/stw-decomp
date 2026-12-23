@@ -1,4 +1,4 @@
-/* fn_80138374 @ 80138374  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review and revisions by GPT-6.3 Astra)
+/* fn_80138374 @ 80138374  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review and revisions by GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Sets two flag bits of the owner (+0x44c) and its value at +0x23c from two squared distances: the owner's +0x320
  * (dist_sq in the published 80135ffc) and the target's +0x78. Called once per update by 801374a0 (GC 801375e4).
  * The old int(int) declaration is misleading. GC 801375e0..e8 passes the object and overwrites r3 on return.
@@ -30,24 +30,24 @@ struct Stats {
 
 struct Chr {
     char p0[0x18];
-    f32 x18;
+    f32 pos_y;
     char p1c[0x23c - 0x1c];
     f32 x23c;
     char p240[0x30c - 0x240];
-    Bits x30c;
+    Bits state30c;
     char p30d[0x310 - 0x30d];
     Stats *stats;
     char p314[0x320 - 0x314];
     f32 dist_sq;
     char p324[0x44c - 0x324];
-    Bits x44c;
+    Bits flags44c;
 };
 
 struct Target {
     char p0[0x58];
-    f32 x58;
+    f32 target_pos_y;
     char p5c[0x78 - 0x5c];
-    f32 x78;
+    f32 goal_dist_sq;
 };
 
 struct Brain {
@@ -57,7 +57,7 @@ struct Brain {
 
 struct Obj3c {
     char p0[0x42c];
-    u32 x42c;
+    u32 member_count;
 };
 
 struct O {
@@ -66,11 +66,11 @@ struct O {
     Chr *chr;
     Target *target;
     char p34[0x3c - 0x34];
-    Obj3c *x3c;
+    Obj3c *foe;
     char p40[0x6c - 0x40];
-    f32 x6c;
+    f32 leash_dist_sq;
     char p70[0x7c - 0x70];
-    Bits x7c;
+    Bits flags7c;
 
     bool decide(bool &flag80);
 };
@@ -82,7 +82,7 @@ inline bool O::decide(bool &flag80)
     Chr *c;
 
     if (!(chr->dist_sq < 225.0f)) {
-        if (!(target->x78 < 225.0f)) {
+        if (!(target->goal_dist_sq < 225.0f)) {
             close = false;
         }
     }
@@ -90,16 +90,16 @@ inline bool O::decide(bool &flag80)
     if (!close) {
         flag80 = false;
     } else {
-        if (x7c.b04 && !chr->x30c.b80) {
-            x7c.b04 = false;
+        if (flags7c.b04 && !chr->state30c.b80) {
+            flags7c.b04 = false;
         }
-        if (!x7c.b04) {
+        if (!flags7c.b04) {
             c = chr;
             stats = c->stats;
             if (stats->flags_78.b40) {
                 flag80 = true;
             } else {
-                flag80 = x3c->x42c == 1 || c->dist_sq < x6c || target->x78 < x6c;
+                flag80 = foe->member_count == 1 || c->dist_sq < leash_dist_sq || target->goal_dist_sq < leash_dist_sq;
                 if (brain->melee_flag != 1 && stats->preferred_pos_ref > 1 && stats->preferred_pos_ref > 5) {
                     flag80 = false;
                 }
@@ -116,11 +116,11 @@ extern "C" void fn_80138374(O *o)
     bool flag80;
     bool close = o->decide(flag80);
 
-    if (flag80 && o->chr->x18 < 0.5f + o->target->x58) {
+    if (flag80 && o->chr->pos_y < 0.5f + o->target->target_pos_y) {
         o->chr->x23c = -0.5f;
     } else {
         o->chr->x23c = -6.0f;
     }
-    o->chr->x44c.b80 = flag80;
-    o->chr->x44c.b40 = close;
+    o->chr->flags44c.b80 = flag80;
+    o->chr->flags44c.b40 = close;
 }

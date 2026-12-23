@@ -1,4 +1,4 @@
-/* TacticalModule_mode @ 80137688 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+/* TacticalModule_mode @ 80137688 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand) ; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/tactical_module.h"
 #include "match/steering_helper.h"
@@ -7,27 +7,27 @@
 void fn_80137688(TacticalModule *m) {
     SteeringHelper *steer;
 
-    if (m->base.target == 0 || !m->x7c.b0) {
-        m->x78 = 0;
+    if (m->base.target == 0 || !m->flags7c.b0) {
+        m->mode = 0;
         return;
     }
-    steer = m->base.x34;
-    if (steer->x65.b0) {
-        m->x78 = 4;
+    steer = m->base.steering;
+    if (steer->flags65.b0) {
+        m->mode = 4;
         return;
     }
     if (m->base.control->battle_mode_a == 1) {
-        m->x78 = 5;
+        m->mode = 5;
         return;
     }
     if (m->base.control->script_override != 0) {
-        if (m->x78 == 3) return;
-        m->x78 = 3;
-        m->x7c.b1 = 1;
+        if (m->mode == 3) return;
+        m->mode = 3;
+        m->flags7c.b1 = 1;
         return;
     }
-    if (m->x78 == 3) {
-        m->x7c.b1 = 1;
+    if (m->mode == 3) {
+        m->flags7c.b1 = 1;
     }
-    m->x78 = 1;
+    m->mode = 1;
 }

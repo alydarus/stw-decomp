@@ -1,68 +1,68 @@
-/* 8013a940 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a940 */
+/* 8013a940 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a940; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef struct S
 {
-  void *x0;
-  int x4;
-  u8 x8;
-  u8 x9;
+  void *sender;
+  int arg;
+  u8 is_free;
+  u8 flag;
   char pa[2];
-  int xc;
-  u32 x10;
+  int type;
+  u32 listeners;
 } S;
 typedef struct Q
 {
   S s[10];
-  u32 xc8;
-  u32 xcc;
-  u32 xd0;
-  s8 xd4;
-  u8 xd5;
-  s8 xd6;
+  u32 pending;
+  u32 pump_mask;
+  u32 pump_bit;
+  s8 cursor;
+  u8 live;
+  s8 write;
   char pd7;
 } Q;
 typedef struct L
 {
-  u8 x0;
+  u8 state;
   char p1[7];
   Q q;
   char pe0[0x11c - 0xe0];
-  int x11c;
+  int melee_flag;
 } L;
 typedef struct M
 {
   char p0[0x310];
-  f32 *x310;
+  f32 *stats;
 } M;
 typedef struct N
 {
   char p0[0x24];
-  M *x24;
+  M *owner;
   char p28[0x74 - 0x28];
-  f32 x74;
+  f32 near_dist;
 } N;
 typedef struct O
 {
   char p0[0x28];
-  L *x28;
+  L *control;
   char p2c[8];
-  N *x34;
+  N *steering;
   char p38[0x84 - 0x38];
-  f32 x84;
+  f32 time;
   char p88[4];
-  int x8c;
-  f32 x90;
+  int step;
+  f32 limit;
 } O;
 extern f32 sda2_m6008;
 inline static int has_(Q *q, int f)
 {
-  f = q->xcc & f;
+  f = q->pump_mask & f;
   return f;
 }
 
 inline static int Cur_(Q *q)
 {
-  return has_(q, q->s[q->xd4].xc);
+  return has_(q, q->s[q->cursor].type);
 }
 
 inline static S *Find_(Q *q)
@@ -71,55 +71,55 @@ inline static S *Find_(Q *q)
   do
   {
     again = 0;
-    while (q->s[q->xd4].x8)
+    while (q->s[q->cursor].is_free)
     {
-      if ((++q->xd4) == 10)
-        q->xd4 = 0;
-      if (q->xd4 == q->xd6)
+      if ((++q->cursor) == 10)
+        q->cursor = 0;
+      if (q->cursor == q->write)
         return 0;
     }
 
     {
-      S *e = &q->s[q->xd4];
-      if (e->x10 & q->xd0)
+      S *e = &q->s[q->cursor];
+      if (e->listeners & q->pump_bit)
       {
         again = 1;
-        e->x8 = 1;
-        e->xc = 1;
-        e->x9 = 0;
-        q->xd5--;
+        e->is_free = 1;
+        e->type = 1;
+        e->flag = 0;
+        q->live--;
       }
       else
       {
-        e->x10 |= q->xd0;
+        e->listeners |= q->pump_bit;
         if (!Cur_(q))
         {
           again = 1;
-          if ((++q->xd4) == 10)
-            q->xd4 = 0;
-          if (q->xd4 == q->xd6)
+          if ((++q->cursor) == 10)
+            q->cursor = 0;
+          if (q->cursor == q->write)
             return 0;
         }
       }
     }
   }
   while (again);
-  return &q->s[q->xd4];
+  return &q->s[q->cursor];
 }
 
 inline static S *First_(Q *q, int m)
 {
-  q->xd4 = q->xd6;
-  q->xd0 = m;
+  q->cursor = q->write;
+  q->pump_bit = m;
   return Find_(q);
 }
 
 inline static S *Next_(Q *q)
 {
   {
-    if ((++q->xd4) == 10)
-      q->xd4 = 0;
-    if (q->xd4 == q->xd6)
+    if ((++q->cursor) == 10)
+      q->cursor = 0;
+    if (q->cursor == q->write)
       return 0;
     return Find_(q);
   }
@@ -128,10 +128,10 @@ inline static S *Next_(Q *q)
 inline static void reset(O *o)
 {
   N *n;
-  o->x84 = o->x90 - sda2_m6008;
-  n = o->x34;
-  n->x74 = *n->x24->x310;
-  o->x8c = 0;
+  o->time = o->limit - sda2_m6008;
+  n = o->steering;
+  n->near_dist = *n->owner->stats;
+  o->step = 0;
 }
 
 void fn_8013a940(O *o)
@@ -140,25 +140,25 @@ void fn_8013a940(O *o)
   int new_var3;
   S *new_var2;
   O *new_var = o;
-  new_var2 = First_(&o->x28->q, 0);
-  for (e = new_var2; e; e = Next_(&o->x28->q))
+  new_var2 = First_(&o->control->q, 0);
+  for (e = new_var2; e; e = Next_(&o->control->q))
   {
-    switch (e->xc)
+    switch (e->type)
     {
       break;
       case 0x2000:
-        if ((o->x8c == 5) && (1 == o->x28->x11c))
+        if ((o->step == 5) && (1 == o->control->melee_flag))
       {
         reset(o);
       }
-        if (o->x8c > 5)
+        if (o->step > 5)
       {
         o = new_var;
       }
         break;
 
       case 4:
-        if ((e->x4 <= 2) && (o->x8c == 5))
+        if ((e->arg <= 2) && (o->step == 5))
       {
         reset(o);
       }

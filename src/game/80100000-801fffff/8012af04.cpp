@@ -1,4 +1,4 @@
-/* 8012af04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012af04 */
+/* 8012af04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012af04; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
@@ -18,11 +18,11 @@ typedef struct
 typedef struct 
 {
   char p[0x10];
-  u8 x10;
+  u8 lone_attackers;
   char p11;
-  u16 x12;
+  u16 crowd_attackers;
   char p14[4];
-  u32 x18;
+  u32 target_crowd;
 } Cnt;
 typedef struct 
 {
@@ -37,66 +37,66 @@ typedef struct Ch
   char p314[0x430 - 0x314];
   F8 f430;
   char p431[3];
-  u32 x434;
-  struct Pa *x438;
+  u32 attacker_num_sum;
+  struct Pa *rival;
   char p43c[0x520 - 0x43c];
-  Cnt *x520;
-  struct Pa *Rival() const { return x438; }
+  Cnt *crowd;
+  struct Pa *Rival() const { return rival; }
 } Ch;
 typedef struct Pa
 {
   char p[0x310];
   St *stats;
   char p314[0x520 - 0x314];
-  Cnt *x520;
+  Cnt *crowd;
 } Pa;
 typedef struct 
 {
   char p[0x24];
-  Pa *x24;
+  Pa *owner;
   char p28[4];
-  Ch *x2c;
-  Ch *x30;
+  Ch *target;
+  Ch *prev_target;
   char p34[4];
-  float x38;
+  float scan_timer;
   char p3c[4];
-  int x40;
+  int target_change;
   char p44[0x74 - 0x44];
   F8 f74;
   char p75[0xa0 - 0x75];
-  u32 xa0;
+  u32 target_crowd;
 } O;
 extern "C" void fn_800a1580(void *, Pa *);
 static inline void release(O *o)
 {
-    if (o->x2c && o->x2c->x520) {
-        if (o->x24->x520) o->x2c->x520->x12--;
-        else o->x2c->x520->x10--;
+    if (o->target && o->target->crowd) {
+        if (o->owner->crowd) o->target->crowd->crowd_attackers--;
+        else o->target->crowd->lone_attackers--;
     }
     if (o->f74.b2) {
         o->f74.b1 = 1;
         o->f74.b2 = 0;
     }
-    if (o->x2c) {
+    if (o->target) {
         Ch *h;
-        fn_800a1580(&o->x2c->stats, o->x24);
-        h = o->x2c;
-        if (h->x434 > o->x24->stats->effective_attacker_num) h->x434 -= o->x24->stats->effective_attacker_num;
-        else h->x434 = 0;
-        h->f430.b0 = h->x434 >= h->stats->ideal_min_attackers;
-        h->f430.b1 = h->x434 >= h->stats->ideal_min_attackers * 2;
+        fn_800a1580(&o->target->stats, o->owner);
+        h = o->target;
+        if (h->attacker_num_sum > o->owner->stats->effective_attacker_num) h->attacker_num_sum -= o->owner->stats->effective_attacker_num;
+        else h->attacker_num_sum = 0;
+        h->f430.b0 = h->attacker_num_sum >= h->stats->ideal_min_attackers;
+        h->f430.b1 = h->attacker_num_sum >= h->stats->ideal_min_attackers * 2;
         o->f74.b6 = 1;
-        o->x38 = 0.0f;
-        if (o->x2c->Rival() == o->x24) o->x2c->x438 = 0;
+        o->scan_timer = 0.0f;
+        if (o->target->Rival() == o->owner) o->target->rival = 0;
     }
     o->f74.b0 = 1;
-    o->x30 = o->x2c;
-    o->x40 = 1;
-    o->x2c = 0;
+    o->prev_target = o->target;
+    o->target_change = 1;
+    o->target = 0;
 }
 extern "C" void fn_8012af04(O *o, u32 v) {
-    if (v == o->x24->x520->x18) return;
-    if (v == o->xa0) return;
+    if (v == o->owner->crowd->target_crowd) return;
+    if (v == o->target_crowd) return;
     release(o);
-    o->x24->x520->x18 = v;
+    o->owner->crowd->target_crowd = v;
 }

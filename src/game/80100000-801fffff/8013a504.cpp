@@ -1,4 +1,4 @@
-/* 8013a504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a504 */
+/* 8013a504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a504; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -42,23 +42,23 @@ struct MessageRing {
         return (pending & kinds) ? live : 0;
     }
 };
-struct Mailbox { char p0[8]; MessageRing ring; char pe0[0x118 - 0xe0]; float x118; };
+struct Mailbox { char p0[8]; MessageRing ring; char pe0[0x118 - 0xe0]; float frame_time; };
 struct Stats { char p0[0x52]; short maxHealth; };
-struct Grip { char p0[0x18]; short most; short x1a; };
+struct PowerState { char p0[0x18]; short max_rage; short rage; }; /* 801eda98 */
 struct Fighter {
     char p0[0xc0];
-    Grip *grip;
+    PowerState *power;
     char pc4[0x30c - 0xc4];
-    Bits x30c;
+    Bits state30c;
     char p30d[0x310 - 0x30d];
     Stats *stats;
     char p314[0x31a - 0x314];
     short health;
     char p31c[0x320 - 0x31c];
-    float x320;
+    float dist_sq;
     int MaxHealth() const { return stats->maxHealth; }
 };
-struct Moves { char p0[0x74]; float x74; };
+struct Moves { char p0[0x74]; float near_dist; };
 struct Brain {
     char p0[0x28];
     Mailbox *mailbox;
@@ -77,7 +77,7 @@ struct Brain {
 extern "C" {
 void fn_8013a940(Brain *);
 void fn_80136abc(Brain *);
-void fn_801eda98(Grip *, short);
+void fn_801eda98(PowerState *, short);
 void fn_8013a504(Brain *b);
 }
 /* a message replaces an older one of its kind; written as a macro because the DOL keeps the locals of every use
@@ -120,14 +120,14 @@ void fn_8013a504(Brain *b);
     sent_##MESSAGE:
 /* one step of the brain */
 void fn_8013a504(Brain *b) {
-    Grip *grip;
+    PowerState *power;
     if (b->mailbox->ring.Waiting(0x2004)) fn_8013a940(b);
     b->limit = 10.0f * ((float)b->fighter->health / (float)b->fighter->MaxHealth()) + 10.0f;
-    grip = b->fighter->grip;
-    if (grip && b->step == 0) {
+    power = b->fighter->power;
+    if (power && b->step == 0) {
         int now = (int)(100.0f * b->time / (b->limit - 2.0f));
-        if (now > grip->most) now = grip->most;
-        if (grip->x1a < now) fn_801eda98(grip, now);
+        if (now > power->max_rage) now = power->max_rage;
+        if (power->rage < now) fn_801eda98(power, now);
     }
     if (b->mailbox->ring.Waiting(0x40ba23a)) fn_80136abc(b);
     if (b->target == 0) {
@@ -135,15 +135,15 @@ void fn_8013a504(Brain *b) {
         b->step = 0;
         return;
     }
-    b->time += b->mailbox->x118;
+    b->time += b->mailbox->frame_time;
     if (b->step > 7) {
         b->state = 0x43;
         return;
     }
     b->state = 3;
     if (b->step != 3) return;
-    if (b->fighter->x30c.b1) return;
-    if (!b->target->x30c.b0 && !(b->fighter->x320 > 16.0f)) return;
+    if (b->fighter->state30c.b1) return;
+    if (!b->target->state30c.b0 && !(b->fighter->dist_sq > 16.0f)) return;
     {
         MessageRing *ring;
         Message *hello;
@@ -155,7 +155,7 @@ void fn_8013a504(Brain *b) {
         hello->sender = 3;
         hello->flag = 1;
     }
-    b->moves->x74 = 1.5f;
+    b->moves->near_dist = 1.5f;
     b->step = 4;
     {
         MessageRing *ring;

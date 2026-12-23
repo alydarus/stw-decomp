@@ -18,51 +18,51 @@ static inline void CopyPosition(f32 *to, const f32 *from) {
 
 void fn_80134670(SteeringHelper *s, u8 *a, AIChar *owner, s32 b) {
     s->vtbl = D_8031CD00;
-    s->x8 = 0;
-    s->xc = 0;
-    s->x10 = fn_8013676c;
-    s->x14 = fn_8013674c;
-    s->x18 = fn_8013672c;
-    s->x1c = 0x1b;
+    s->update_cb = 0;
+    s->late_update_cb = 0;
+    s->run_cb = fn_8013676c;
+    s->release_cb = fn_8013674c;
+    s->reset_cb = fn_8013672c;
+    s->module_index = 0x1b;
     s->vtbl = D_8031CD10;
     s->owner = owner;
-    s->x28 = a;
-    s->x2c = b;
+    s->control = a;
+    s->navigator = b;
     s->x54 = 0xd3;
     s->x58 = 0;
-    s->x5c = 0;
-    s->x60 = 0;
-    s->x65.b0 = 0;
-    s->x66.b0 = 0;
-    s->x66.b1 = 0;
+    s->look_target = 0;
+    s->direction = 0;
+    s->flags65.b0 = 0;
+    s->flags66.b0 = 0;
+    s->flags66.b1 = 0;
     s->x78 = 1;
-    s->xb0 = 0;
-    CopyPosition(s->x30, &s->owner->pos_x);
-    CopyPosition(s->x40, &s->owner->pos_x);
-    s->x7c = 0.0f;
-    s->x70 = 0.5f;
-    s->x68 = 3.5f;
-    s->x6c = -1.0f;
-    s->x65.b5 = 0;
-    s->x65.b3 = 0;
-    s->x65.b6 = 1;
-    s->x80 = -1.0f;
+    s->state = 0;
+    CopyPosition(s->goal_pos, &s->owner->pos_x);
+    CopyPosition(s->path_goal, &s->owner->pos_x);
+    s->goal_dist_sq = 0.0f;
+    s->radius = 0.5f;
+    s->step_length = 3.5f;
+    s->last_length = -1.0f;
+    s->flags65.b5 = 0;
+    s->flags65.b3 = 0;
+    s->flags65.b6 = 1;
+    s->look_time = -1.0f;
     s->x84 = -1.0f;
     s->x88 = 0.0f;
     CopyPosition(s->x8c, &s->owner->pos_x);
     s->x9c = -10001.0f;
     s->xa0 = 0.0f;
     s->xa4 = 0.0f;
-    s->xac = 0x11;
-    s->x65.b7 = 0;
-    s->x50 = 0;
-    s->x74 = s->owner->health.stats->outer_melee_dist;
-    if (s->x74 > 3.0f) {
-        s->x74 = s->x74 - 1.0f;
-        if (s->x74 < 3.0f) {
-            s->x74 = 3.0f;
+    s->walk_anim = 0x11;
+    s->flags65.b7 = 0;
+    s->target = 0;
+    s->near_dist = s->owner->health.stats->outer_melee_dist;
+    if (s->near_dist > 3.0f) {
+        s->near_dist = s->near_dist - 1.0f;
+        if (s->near_dist < 3.0f) {
+            s->near_dist = 3.0f;
         }
     }
-    s->x66.b2 = 0;
-    s->x66.b3 = 0;
+    s->flags66.b2 = 0;
+    s->flags66.b3 = 0;
 }

@@ -1,4 +1,4 @@
-/* fn_8012e348 @ 8012e348  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_8012e348 @ 8012e348  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Block module of a character: starts the guard state (+0x70 = 5) against the given foe. Called by 8012d744 (GC
  * 8012d944) for events 5 and 6. If the guard bit 0x10 of +0x74 is already set it only refreshes the timers.
  * Character +0x310 is the embedded Health, whose first field is the stats pointer (published 80035d04 and
@@ -26,27 +26,27 @@ struct BattleStats {
 struct Health {
     BattleStats *stats;
     char p4[0x33 - 4];
-    s8 x33;
+    s8 mullerCount;
     char p34[0x42 - 0x34];
-    Bits x42;
+    Bits flags42;
     char p43;
 
-    int X33() const { return x33; }
+    int X33() const { return mullerCount; }
     int MaxMullerCount() const { return stats->max_muller_count; }
 };
 
 struct Character {
     char p0[6];
-    u16 x6;
+    u16 uid;
     char p8[0x235 - 8];
-    Bits x235;
+    Bits flags235;
     char p236[0x310 - 0x236];
     Health health;
 };
 
 /* 0x14-byte clock block, as in the published 8012d744 */
 struct Clock {
-    f32 x0, x4;
+    f32 now, step;
     u8 x8;
     f32 xc, x10;
 };
@@ -56,14 +56,14 @@ struct Block {
     Character *owner;
     char p30[0x44 - 0x30];
     Character *foe;
-    u32 x48;
-    f32 x4c;
+    u32 attacker_uid;
+    f32 block_time_left;
     char p50[0x60 - 0x50];
-    f32 x60;
-    f32 x64;
+    f32 until;
+    f32 last_guard_time;
     char p68[0x70 - 0x68];
-    int x70;
-    Bits x74;
+    int attack_kind;
+    Bits flags74;
 };
 
 extern "C" {
@@ -75,36 +75,36 @@ void fn_8012f01c(Block *b, Character *foe);
 
 extern "C" void fn_8012e348(Block *b, Character *foe)
 {
-    if (b->owner->health.x42.b80) {
+    if (b->owner->health.flags42.b80) {
         return;
     }
-    b->x70 = 5;
-    b->x64 = D_80360434.x0;
-    if (b->x74.b10) {
-        if (b->x4c < 1.0f) {
-            b->x4c += 1.0f;
+    b->attack_kind = 5;
+    b->last_guard_time = D_80360434.now;
+    if (b->flags74.b10) {
+        if (b->block_time_left < 1.0f) {
+            b->block_time_left += 1.0f;
         }
-        b->x74.b20 = 0;
+        b->flags74.b20 = 0;
         return;
     }
     if (b->owner->health.X33() >= b->owner->health.MaxMullerCount()) {
-        b->x60 = D_80360434.x0;
+        b->until = D_80360434.now;
     } else {
-        b->x60 = -1.0f;
+        b->until = -1.0f;
     }
-    b->x74.b04 = 1;
-    b->x74.b10 = 1;
+    b->flags74.b04 = 1;
+    b->flags74.b10 = 1;
     b->foe = foe;
     if (foe) {
-        b->x48 = foe->x6;
+        b->attacker_uid = foe->uid;
     }
-    b->x74.b20 = 0;
+    b->flags74.b20 = 0;
     fn_8012ef50(b, 0.005f);
-    if (b->x4c < 1.0f) {
-        b->x4c += 1.0f;
+    if (b->block_time_left < 1.0f) {
+        b->block_time_left += 1.0f;
     }
     fn_8012dc28(b);
-    if (b->owner->health.stats->flags_79.b04 && !b->owner->x235.b08) {
+    if (b->owner->health.stats->flags_79.b04 && !b->owner->flags235.b08) {
         fn_8012f01c(b, foe);
     }
 }

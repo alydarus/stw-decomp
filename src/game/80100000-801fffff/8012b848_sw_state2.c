@@ -5,7 +5,7 @@
 void fn_800a1a74(AIHealth *, int, f32);
 
 /* plain getter as accepted for this family (ruling 2026-12-19, 8013f270); the DOL reads the word again for xa8 (8012b884) */
-static inline u32 Mode(const TargetModule *m) { return m->xa4; }
+static inline u32 Mode(const TargetModule *m) { return m->mode; }
 
 void fn_8012b848(TargetModule *m) {
     switch (Mode(m)) {
@@ -23,10 +23,10 @@ void fn_8012b848(TargetModule *m) {
     case 1:
     case 2:
     case 6:
-        m->xa8 = m->xa4;
+        m->saved_mode = m->mode;
         fn_800a1a74(&m->owner->health, 1, 3.0f);
-        m->xa4 = 9;
-        m->x38 = 1.0f;
+        m->mode = 9;
+        m->scan_timer = 1.0f;
         break;
     }
 }

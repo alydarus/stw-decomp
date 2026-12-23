@@ -1,4 +1,4 @@
-/* 8013c778 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013c778; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 8013c778 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013c778; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* GC 8012f6c8 tests the ready bit at Character.activity +0 (mask 0x08). Character.state30c and Health.flags42
    follow character_generated.h and health_generated.h. GC 8013c780 reads target flags before the null test at 8013c7cc. */
 //CPP
@@ -16,22 +16,22 @@ struct Character {
     Bits flags42;
     bool Ready() const { return flags42.b1 && flags42.b2; }
 };
-struct TargetModule {
+struct Steering { /* steering_helper.h: +0x7c is set by 80135100 */
     char p0[0x7c];
-    f32 oldTargetTime;
+    f32 goal_dist_sq;
 };
 /* the module of 8013c19c */
 struct Module_8013c19c {
     char p0[0x2c];
     Character *owner;
     char p30[4];
-    TargetModule *targets;
+    Steering *steering;
     char p38[4];
     Character *target;
 };
 extern "C" bool fn_8013c778(Module_8013c19c *m) {
     if (!m->target->Ready() || m->owner->incoming_attack) return false;
     if (!m->owner->ready) return false;
-    if (!m->target || m->targets->oldTargetTime > 9.0f) return true;
+    if (!m->target || m->steering->goal_dist_sq > 9.0f) return true;
     return false;
 }

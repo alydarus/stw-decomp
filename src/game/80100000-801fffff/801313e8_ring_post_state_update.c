@@ -1,4 +1,4 @@
-/* ring_post_state_update @ 801313e8  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* ring_post_state_update @ 801313e8  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* a combat module: +0x28 control (the combat manager, message ring at +8, class id of its character at +0x100 per
  * the AI modules spec), +0x2c host (state30c of character_generated.h) */
 #include "match/ctx.h"
@@ -7,8 +7,8 @@ extern char D_802FB158[];
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x100 - 0xe0]; s32 class_id; } Mgr;
 typedef struct Host { char p0[0x30c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } Host;
 typedef struct Module {
-    char p0[0x28]; Mgr *control; Host *host; char p30[0x38 - 0x30]; s16 x38; char p3a[0x48 - 0x3a]; f32 x48;
-    u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; u8 x4d; u8 x4e;
+    char p0[0x28]; Mgr *control; Host *host; char p30[0x38 - 0x30]; s16 priority; char p3a[0x48 - 0x3a]; f32 cooldown;
+    u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; u8 saved_muller_count; u8 state;
 } Module;
 void fn_801313e8(Module *p, u8 flag) {
     Mgr *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
@@ -22,17 +22,17 @@ void fn_801313e8(Module *p, u8 flag) {
         s->sender = p->control->class_id;
         s->flag = 1;
     }
-    if (p->x48 > 0.0f) {
-        p->x38 = 0;
-        p->x4e = 3;
+    if (p->cooldown > 0.0f) {
+        p->priority = 0;
+        p->state = 3;
     } else if (!p->a0) {
-        p->x38 = 0;
-        p->x4e = 0;
+        p->priority = 0;
+        p->state = 0;
     } else if (p->host->a2) {
-        p->x38 = 0x1f;
-        p->x4e = 2;
+        p->priority = 0x1f;
+        p->state = 2;
     } else {
-        p->x38 = 0;
-        p->x4e = 1;
+        p->priority = 0;
+        p->state = 1;
     }
 }

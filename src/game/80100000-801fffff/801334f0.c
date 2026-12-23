@@ -1,4 +1,4 @@
-/* 801334f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801334f0 */
+/* 801334f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801334f0; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* battle stats fields named from include/include/battlestats_generated.h (record reached through health +0x310) */
 /* health fields (character +0x310) named from include/include/health_generated.h */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
@@ -8,14 +8,14 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct { char p0[0x10]; float x10; } Q;
+typedef struct { char p0[0x10]; float invisible_time; } Q;
 typedef struct { char p0[0xbc]; Q *progress; char pc0[4]; int char_type; } T;
-typedef struct { char p0[0xc]; void *xc[1]; } TB;
+typedef struct { char p0[0xc]; void *anim_data[1]; } TB;
 typedef struct { char p0[0x5f]; u8 taunt_interval; } U;
-typedef struct { char p0[0x188]; TB *skeleton; char p18c[0x24c - 0x18c]; BF x24c; char p24d[0x254 - 0x24d]; int x254; char p258[0x310 - 0x258]; U *stats; } P;
-typedef struct { char p0[0xfc]; P *xfc; } W;
-typedef struct { char p0[0x65]; BF x65; } S;
-typedef struct { char p0[0x28]; W *x28; P *x2c; char p30[4]; S *x34; u16 x38; char p3a[2]; T *x3c; char p40[4]; T *x44; char p48[4]; int x4c; float x50; u16 x54; BF x56; } O;
+typedef struct { char p0[0x188]; TB *skeleton; char p18c[0x24c - 0x18c]; BF flags24c; char p24d[0x254 - 0x24d]; int activity_id; char p258[0x310 - 0x258]; U *stats; } P;
+typedef struct { char p0[0xfc]; P *owner; } W;
+typedef struct { char p0[0x65]; BF flags65; } S;
+typedef struct { char p0[0x28]; W *control; P *host; char p30[4]; S *steering; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; char p48[4]; int state; float timer; u16 taunt_activity; BF flags56; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
 s8 fn_80206120(void *, int);
@@ -24,59 +24,59 @@ void fn_8001ed4c(BF *, T *, int, int);
 void fn_80131fc8(O *);
 void fn_80136654(S *);
 static inline void apply(O *o, int s) {
-    if (o->x4c == s) return;
-    o->x4c = s;
+    if (o->state == s) return;
+    o->state = s;
     switch (s) {
     case 1: {
-        int v = o->x2c->stats->taunt_interval;
+        int v = o->host->stats->taunt_interval;
         float r = fn_80206100(&sda_m6630);
-        o->x50 = r * (v >> 1) + ((u8)v >> 1);
+        o->timer = r * (v >> 1) + ((u8)v >> 1);
     }
     case 0:
-        o->x38 = 1;
-        o->x54 = 0;
-        if (!o->x56.b2) o->x4c = 8;
+        o->priority = 1;
+        o->taunt_activity = 0;
+        if (!o->flags56.b2) o->state = 8;
         break;
     case 2:
     case 3:
     case 4:
     case 5:
-        o->x38 = 0x14;
+        o->priority = 0x14;
         break;
     case 6:
-        o->x38 = 0x62;
+        o->priority = 0x62;
         break;
     case 7:
-        o->x38 = 1;
+        o->priority = 1;
         break;
     case 8:
-        o->x38 = 1;
+        o->priority = 1;
         break;
     }
 }
 static inline void setstate(O *o, int s) {
-    if (o->x4c == 6 && o->x3c && o->x3c->char_type == CT_THE_SPARTAN && o->x3c->progress->x10 > 0.0f) return;
-    if (!o->x3c) s = 0;
-    if (o->x4c == s) return;
+    if (o->state == 6 && o->target && o->target->char_type == CT_THE_SPARTAN && o->target->progress->invisible_time > 0.0f) return;
+    if (!o->target) s = 0;
+    if (o->state == s) return;
     apply(o, s);
 }
 static inline u8 ok(O *o) {
     u8 r = 1;
-    BF *b = &o->x28->xfc->x24c;
+    BF *b = &o->control->owner->flags24c;
     if (!b->b2 && !b->b1) r = 0;
     return r;
 }
 void fn_801334f0(O *o) {
     u8 hit = 0;
     if (ok(o)) {
-        switch (o->x4c) {
+        switch (o->state) {
         case 2:
-            if (o->x3c) {
+            if (o->target) {
                 int k;
                 hit = 1;
                 k = fn_80206120(&sda_m6630, 3) + 0xf5;
-                if (o->x2c->skeleton->xc[k]) {
-                    fn_8001ed4c(&o->x2c->x24c, o->x3c, k, 0);
+                if (o->host->skeleton->anim_data[k]) {
+                    fn_8001ed4c(&o->host->flags24c, o->target, k, 0);
                     setstate(o, 4);
                 } else {
                     setstate(o, 1);
@@ -86,26 +86,26 @@ void fn_801334f0(O *o) {
             }
             break;
         case 3:
-            if (o->x44) {
+            if (o->beaten_target) {
                 int k;
                 hit = 1;
                 k = fn_80206120(&sda_m6630, 4) + 0xfa;
-                if (o->x2c->skeleton->xc[k]) {
-                    fn_8001ed4c(&o->x2c->x24c, o->x44, k, 0);
+                if (o->host->skeleton->anim_data[k]) {
+                    fn_8001ed4c(&o->host->flags24c, o->beaten_target, k, 0);
                     setstate(o, 5);
                 } else {
                     setstate(o, 1);
                 }
-                o->x44 = 0;
+                o->beaten_target = 0;
             } else {
                 fn_80131fc8(o);
             }
             break;
         }
         if (hit) {
-            o->x54 = o->x2c->x254;
-            fn_80136654(o->x34);
-            o->x34->x65.b6 = 1;
+            o->taunt_activity = o->host->activity_id;
+            fn_80136654(o->steering);
+            o->steering->flags65.b6 = 1;
         }
     } else {
         setstate(o, 1);

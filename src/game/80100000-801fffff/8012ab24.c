@@ -1,5 +1,5 @@
-/* 8012ab24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ab24 */
-/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* 8012ab24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ab24; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* the navigator (include/match/target_module.h): +0x28 control (the combat manager), +0x2c the target */
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 /* Target change: drops the old target when t is 0, else copies the position of t and locks on when the distance test passes.
@@ -21,39 +21,39 @@ typedef struct P {
     char p8[0xc];
     V3 pos;
     char p20[0x224 - 0x20];
-    f32 x224;
+    f32 ground_y;
     char p228[0x30c - 0x228];
-    u8 x30c;
+    u8 state30c;
     char p30d[3];
-    R *x310;
+    R *stats;
     char p314[0x430 - 0x314];
     u8 g80 : 1, g40 : 1;
     char p431[3];
-    u32 x434;
-    struct P *x438; char p43c[0x520 - 0x43c]; Z *x520;
+    u32 attacker_num_sum;
+    struct P *rival; char p43c[0x520 - 0x43c]; Z *crowd;
 } P;
 typedef struct B { char p0[0x11c]; int melee_flag; } B;
 typedef struct O {
     char p0[0x24];
-    P *x24;
+    P *owner;
     B *control;
-    P *host;
-    P *x30;
+    P *target;
+    P *prev_target;
     char p34[4];
-    f32 x38;
+    f32 scan_timer;
     char p3c[4];
-    int x40;
+    int target_change;
     char p44[0x54 - 0x44];
-    f32 x54, x58, x5c, x60;
+    f32 target_pos_x, target_pos_y, target_pos_z, target_pos_w;
     char p64[0x74 - 0x64];
     u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1;
     char p75[0x7c - 0x75];
-    f32 x7c;
+    f32 oldTargetTime;
     char p80[8];
-    P *x88;
-    int x8c;
+    P *oldTarget;
+    int oldTargetId;
     char p90[0xb8 - 0x90];
-    int xb8;
+    int target_frames;
 } O;
 extern P *sda_m7708;
 extern f32 sda_m8000;
@@ -65,41 +65,41 @@ void fn_80125968(O *, P *, int, f32);
 static inline void set(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline void sub(V3 *d, const V3 *a, const V3 *b) { set(d, a->x - b->x, a->y - b->y, a->z - b->z); }
 static inline f32 flatSq(const V3 *v) { return v->x * v->x + v->z * v->z; }
-static inline P *getTarget(P *p) { return p->x438; }
+static inline P *getTarget(P *p) { return p->rival; }
 /* drop the old target's count of chasers; the DOL tests p again here after the early exit (second beq at 0x8012ab60) */
 static inline void Unlink(O *o, P *p) {
-    if (p != 0 && p->x520 != 0) {
-        Z *z = p->x520;
-        if (o->x24->x520) z->h12--;
+    if (p != 0 && p->crowd != 0) {
+        Z *z = p->crowd;
+        if (o->owner->crowd) z->h12--;
         else z->b10--;
     }
 }
 u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
     if (t == 0) {
         P *p;
-        p = o->host;
+        p = o->target;
         if (p == 0) goto fail;
         Unlink(o, p);
         if (o->f20) {
             o->f40 = 1;
             o->f20 = 0;
         }
-        if (o->host) {
+        if (o->target) {
             P *q;
-            fn_800a1580(&o->host->x310, o->x24);
-            q = o->host;
-            if (q->x434 > (u32)o->x24->x310->b74) q->x434 = q->x434 - o->x24->x310->b74;
-            else q->x434 = 0;
-            q->g80 = q->x434 >= q->x310->b73;
-            q->g40 = q->x434 >= q->x310->b73 * 2;
+            fn_800a1580(&o->target->stats, o->owner);
+            q = o->target;
+            if (q->attacker_num_sum > (u32)o->owner->stats->b74) q->attacker_num_sum = q->attacker_num_sum - o->owner->stats->b74;
+            else q->attacker_num_sum = 0;
+            q->g80 = q->attacker_num_sum >= q->stats->b73;
+            q->g40 = q->attacker_num_sum >= q->stats->b73 * 2;
             o->f02 = 1;
-            o->x38 = sda2_m6298;
-            if (getTarget(o->host) == o->x24) o->host->x438 = 0;
+            o->scan_timer = sda2_m6298;
+            if (getTarget(o->target) == o->owner) o->target->rival = 0;
         }
         o->f80 = 1;
-        o->x30 = o->host;
-        o->x40 = 1;
-        o->host = 0;
+        o->prev_target = o->target;
+        o->target_change = 1;
+        o->target = 0;
         goto fail;
     } else {
         f32 x;
@@ -107,40 +107,40 @@ u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
         f32 z;
         f32 w;
         z = t->pos.z;
-        y = t->x224;
+        y = t->ground_y;
         x = t->pos.x;
-        o->x54 = x;
-        o->x58 = y;
-        o->x5c = z;
-        o->x60 = w; /* ORIGINAL READS UNSET VALUE: w is never set, stfs f3 at 0x8012accc (fix for PC port) */
-        if (o->host == t) goto fail;
-        if (o->host && t == sda_m7708 && fn_8004a5fc(o->host, o->x24)) {
+        o->target_pos_x = x;
+        o->target_pos_y = y;
+        o->target_pos_z = z;
+        o->target_pos_w = w; /* ORIGINAL READS UNSET VALUE: w is never set, stfs f3 at 0x8012accc (fix for PC port) */
+        if (o->target == t) goto fail;
+        if (o->target && t == sda_m7708 && fn_8004a5fc(o->target, o->owner)) {
             P *p;
-            p = o->host;
-            o->x88 = p;
-            if (p) o->x8c = p->h6;
-            o->x7c = sda2_m6298;
+            p = o->target;
+            o->oldTarget = p;
+            if (p) o->oldTargetId = p->h6;
+            o->oldTargetTime = sda2_m6298;
         }
-        if (a6 || !o->host || t == sda_m7708) {
+        if (a6 || !o->target || t == sda_m7708) {
             V4 d;
             f32 dist;
-            sub((V3 *)&d, &o->x24->pos, &t->pos);
+            sub((V3 *)&d, &o->owner->pos, &t->pos);
             dist = flatSq((V3 *)&d);
-            if (t == o->host) goto fail;
+            if (t == o->target) goto fail;
             if (fn_8012b22c(o, t, a5, a7, dist)) {
                 fn_80125968(o, t, a5, dist);
-                o->xb8 = 0;
+                o->target_frames = 0;
                 return 1;
             }
-        } else if ((f32)o->xb8 > sda2_m6290 * sda_m8000 && o->control->melee_flag != 1 && !(o->x24->x30c >> 6 & 1)) {
+        } else if ((f32)o->target_frames > sda2_m6290 * sda_m8000 && o->control->melee_flag != 1 && !(o->owner->state30c >> 6 & 1)) {
             V4 d;
             f32 dist;
-            sub((V3 *)&d, &o->x24->pos, &t->pos);
+            sub((V3 *)&d, &o->owner->pos, &t->pos);
             dist = flatSq((V3 *)&d);
-            if (t == o->host) goto fail;
+            if (t == o->target) goto fail;
             if (fn_8012b22c(o, t, a5, a7, dist)) {
                 fn_80125968(o, t, a5, dist);
-                o->xb8 = 0;
+                o->target_frames = 0;
                 return 1;
             }
         }

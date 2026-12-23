@@ -1,4 +1,4 @@
-/* FUN_801465ec @ 801465ec  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801465ec @ 801465ec  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/ai_character.h"
 /* 0x20-byte slot of the table walked by 801463f0: a character, a use count at +0xc */
@@ -20,12 +20,12 @@ void fn_8016bbf8(u8 *);
 
 void fn_801465ec(CharSlot *s, AIChar *c) {
     if (s->xc == 0) {
-        c->x520 = 0;
-        c->x51c = 0;
+        c->crowd = 0;
+        c->crowd_key = 0;
         return;
     }
     fn_8016bbf8(s->c->x524);
-    c->x520 = 0;
-    c->x51c = 0;
+    c->crowd = 0;
+    c->crowd_key = 0;
     s->xc = s->xc - 1;
 }

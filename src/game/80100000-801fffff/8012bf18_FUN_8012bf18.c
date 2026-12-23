@@ -1,4 +1,4 @@
-/* FUN_8012bf18 @ 8012bf18  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8012bf18 @ 8012bf18  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/combat_module.h"
 /* Shooting: aim at another character and clear the shot parameters */
@@ -18,7 +18,7 @@ void fn_8012bf18(Shooting *s, AIChar *target) {
         }
         s->owner->shots_fired = 0;
     }
-    s->xc = 0.0f;
-    s->x10 = 0;
-    s->x15 = 0;
+    s->shotParam = 0.0f;
+    s->timer = 0;
+    s->useShotParam = 0;
 }

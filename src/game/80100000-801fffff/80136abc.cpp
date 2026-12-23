@@ -1,4 +1,4 @@
-/* 80136abc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80136abc */
+/* 80136abc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80136abc; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
@@ -51,7 +51,7 @@ struct Message {
     union { Target *target; int i; float f; } what;
     union { int i; u8 flag; } more;
     u8 used;
-    u8 x9;
+    u8 ready;
     int type;
     int readers;
 };
@@ -83,7 +83,7 @@ struct Queue {
                     again = 1;
                     m->used = 1;
                     m->type = 1;
-                    m->x9 = 0;
+                    m->ready = 0;
                     count--;
                 } else {
                     m->readers |= reader;
@@ -117,12 +117,12 @@ struct Fighter {
     char pac[0x23c - 0xac];
     float x23c;
     char p240[0x444 - 0x240];
-    u8 x444;
-    u8 x445;
+    u8 group;
+    u8 slot;
 };
-struct Place { char p0[0x54]; Vec4 position; char p64[0xc7 - 0x64]; u8 xc7; };
-struct Moves { char p0[0x65]; Bits x65; };
-struct Target { char p0[0x310]; char x310[0x348 - 0x310]; int x348; };
+struct Place { char p0[0x54]; Vec4 position; char p64[0xc7 - 0x64]; u8 octantDistance; };
+struct Moves { char p0[0x65]; Bits flags65; };
+struct Target { char p0[0x310]; char health[0x348 - 0x310]; int attack_state; };
 struct Brain {
     char p0[0x1c];
     int reader;
@@ -134,17 +134,17 @@ struct Brain {
     u16 state;
     Target *target;
     char p40[0x64 - 0x40];
-    int x64;
-    float x68;
+    int surrounding_countdown;
+    float group_dist;
     char p6c[4];
-    float x70;
-    float x74;
-    int x78;
-    Bits x7c;
-    u8 x7d;
+    float max_dist;
+    float move_timer;
+    int mode;
+    Bits flags7c;
+    u8 wanted_group;
     char p7e[2];
-    u8 x80;
-    u8 x81;
+    u8 flank_type;
+    u8 ally_octant;
 };
 extern "C" {
 void fn_80137374(Brain *);
@@ -198,86 +198,86 @@ void fn_80136abc(Brain *b) {
                 b->target = m->what.target;
                 if (m->what.target != 0) {
                     b->state = 3;
-                    b->x7d = b->fighter->x444;
-                    b->x64 = 0;
-                    b->x7c.b2 = 1;
-                    b->x7c.b3 = 1;
-                    b->x7c.b1 = 0;
-                    b->x74 = -1.0f;
+                    b->wanted_group = b->fighter->group;
+                    b->surrounding_countdown = 0;
+                    b->flags7c.b2 = 1;
+                    b->flags7c.b3 = 1;
+                    b->flags7c.b1 = 0;
+                    b->move_timer = -1.0f;
                 } else {
                     b->state = 0;
-                    b->x7c.b0 = 0;
+                    b->flags7c.b0 = 0;
                 }
             }
             break;
         case 0x8000:
-            b->x7c.b2 = 1;
+            b->flags7c.b2 = 1;
             break;
         case 0x10000:
-            b->x74 = -1.0f;
-            b->x7c.b2 = 1;
+            b->move_timer = -1.0f;
+            b->flags7c.b2 = 1;
             break;
         case 0x10:
-            b->x7c.b1 = 1;
-            b->x80 = m->what.i;
-            b->x7c.b0 = 1;
-            if (b->x78 == 0) fn_80137688(b);
+            b->flags7c.b1 = 1;
+            b->flank_type = m->what.i;
+            b->flags7c.b0 = 1;
+            if (b->mode == 0) fn_80137688(b);
             break;
         case 4:
             if (m->more.i == 4) {
-                b->x7c.b5 = 1;
-                b->x74 = -1.0f;
+                b->flags7c.b5 = 1;
+                b->move_timer = -1.0f;
             }
             break;
         case 0x20:
-            b->x7c.b4 = m->more.flag;
-            if (b->fighter->x445 == 1 && b->target) {
+            b->flags7c.b4 = m->more.flag;
+            if (b->fighter->slot == 1 && b->target) {
                 float f = m->what.f;
-                b->x68 = f;
-                fn_80138334(b, b->x7d, f);
-                b->x74 = -1.0f;
-                b->x7c.b2 = 1;
+                b->group_dist = f;
+                fn_80138334(b, b->wanted_group, f);
+                b->move_timer = -1.0f;
+                b->flags7c.b2 = 1;
             }
             break;
         case 8:
-            if (m->more.i <= 2 && b->fighter->x445 == 1 && b->target && b->target->x348 == 1 && b->place->xc7 <= 2) {
-                b->x68 = 5.0f;
-                fn_80138334(b, b->x7d, b->x68);
-                b->x74 = -1.0f;
-                b->x7c.b2 = 1;
+            if (m->more.i <= 2 && b->fighter->slot == 1 && b->target && b->target->attack_state == 1 && b->place->octantDistance <= 2) {
+                b->group_dist = 5.0f;
+                fn_80138334(b, b->wanted_group, b->group_dist);
+                b->move_timer = -1.0f;
+                b->flags7c.b2 = 1;
             }
             break;
         case 0x200:
-            if (b->target && b->moves->x65.b0) {
+            if (b->target && b->moves->flags65.b0) {
                 b->fighter->x23c = -6.0f;
-                b->x7c.b1 = 1;
-                b->x74 = -1.0f;
+                b->flags7c.b1 = 1;
+                b->move_timer = -1.0f;
                 Vec4 away;
                 away.SetStep(b->fighter->position, b->place->position);
                 float distance = away.Length() - 1.25f * b->fighter->radius;
-                fn_800a1eec(b->target->x310, EighthOf(away.x, away.z), distance);
-                b->x7c.b1 = 1;
+                fn_800a1eec(b->target->health, EighthOf(away.x, away.z), distance);
+                b->flags7c.b1 = 1;
             }
             fn_80137688(b);
             break;
         case 0x20000:
-            b->x74 = -1.0f;
-            b->x7c.b2 = 1;
+            b->move_timer = -1.0f;
+            b->flags7c.b2 = 1;
             fn_80137688(b);
             break;
         case 0x80000:
-            b->x81 = m->what.i;
+            b->ally_octant = m->what.i;
             break;
         case 0x2000:
             if (b->mailbox->melee_flag == 1) {
-                b->x74 = -1.0f;
-                b->x7c.b2 = 1;
+                b->move_timer = -1.0f;
+                b->flags7c.b2 = 1;
                 fn_80137688(b);
             }
             break;
         case 0x4000000:
-            if (m->more.flag) b->x70 = m->what.f;
-            else b->x70 = 1e30f;
+            if (m->more.flag) b->max_dist = m->what.f;
+            else b->max_dist = 1e30f;
             break;
         }
     }

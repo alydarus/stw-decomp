@@ -1,4 +1,4 @@
-/* 80128b64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80128b64__FP1A */
+/* 80128b64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80128b64__FP1A; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -8,15 +8,15 @@
 typedef struct 
 {
   char p0[0x5b];
-  u8 x5b;
+  u8 max_muller_count;
 } Cfg;
 typedef struct 
 {
   char p0[0x320];
-  float x320;
+  float dist_sq;
   char p324[0x1c];
-  s8 x340;
-  s8 x341;
+  s8 muller_count_a;
+  s8 muller_count_b;
   char p342[0x10];
   u8 f0 : 1;
   u8 f1 : 1;
@@ -30,46 +30,46 @@ typedef struct
 typedef struct 
 {
   char p0[0x310];
-  L x310;
+  L health;
   char p314[0x274];
-  Ch **x588;
+  Ch **enemies;
   char p58c[4];
-  float *x590;
+  float *enemy_dist2;
   char p594[4];
-  int x598;
+  int enemy_count;
 } W;
 typedef struct 
 {
   char p0[0x24];
-  W *x24;
+  W *owner;
   char p28[4];
-  Ch *x2c;
+  Ch *target;
 } A;
 Ch *fn_800a2594(L *l, u8 *st, Ch *c);
 u8 fn_8012b0ac(float r, A *a, Ch *c);
 void fn_80125968(A *a, Ch *c, int k, float f);
 inline static u8 full(A *a, Ch *c)
 {
-  u8 cap = a->x24->x310.p->x5b;
+  u8 cap = a->owner->health.p->max_muller_count;
   u8 lim = (cap * 5) >> 1;
   u8 r;
-  if ((c->x340 >= cap) || (c->x341 >= lim))
+  if ((c->muller_count_a >= cap) || (c->muller_count_b >= lim))
     r = 1;
   else
     r = 0;
   return r;
 }
 
-static inline Ch *who(A *a, int i) { return a->x24->x588[i]; }
-static inline float dst(A *a, int i) { return a->x24->x590[i]; }
+static inline Ch *who(A *a, int i) { return a->owner->enemies[i]; }
+static inline float dst(A *a, int i) { return a->owner->enemy_dist2[i]; }
 extern "C" int fn_80128b64(A *a)
 {
   Ch *p;
   u8 st;
-  if (a->x2c && a->x2c->x320 > 9.0f && a->x2c->x320 < 100.0f && !full(a, a->x2c))
+  if (a->target && a->target->dist_sq > 9.0f && a->target->dist_sq < 100.0f && !full(a, a->target))
   {
     u8 r = 0;
-    if (a->x2c->f1 && a->x2c->f2)
+    if (a->target->f1 && a->target->f2)
       r = 1;
     if (r)
       return 1;
@@ -78,12 +78,12 @@ extern "C" int fn_80128b64(A *a)
   p = 0;
   do
   {
-    p = fn_800a2594(&a->x24->x310, &st, p);
+    p = fn_800a2594(&a->owner->health, &st, p);
     if (!p)
       break;
-    if (p != a->x2c && fn_8012b0ac(144.0f, a, p) && p->x320 > 36.0f && p->x320 < 100.0f && !full(a, p))
+    if (p != a->target && fn_8012b0ac(144.0f, a, p) && p->dist_sq > 36.0f && p->dist_sq < 100.0f && !full(a, p))
     {
-      fn_80125968(a, p, 1, p->x320);
+      fn_80125968(a, p, 1, p->dist_sq);
       return 1;
     }
   }
@@ -92,20 +92,20 @@ extern "C" int fn_80128b64(A *a)
   p = 0;
   do
   {
-    p = fn_800a2594(&a->x24->x310, &st, p);
+    p = fn_800a2594(&a->owner->health, &st, p);
     if (!p)
       break;
-    if (p != a->x2c && fn_8012b0ac(144.0f, a, p) && p->x320 > 9.0f && p->x320 < 100.0f && !full(a, p))
+    if (p != a->target && fn_8012b0ac(144.0f, a, p) && p->dist_sq > 9.0f && p->dist_sq < 100.0f && !full(a, p))
     {
-      fn_80125968(a, p, 1, p->x320);
+      fn_80125968(a, p, 1, p->dist_sq);
       return 1;
     }
   }
   while (p);
 
-    for (int i = a->x24->x598 - 1; i >= 0; i--) {
+    for (int i = a->owner->enemy_count - 1; i >= 0; i--) {
         Ch *x = who(a, i);
-        if (x != a->x2c && fn_8012b0ac(144.0f, a, x) && dst(a, i) > 9.0f && !full(a, x)) {
+        if (x != a->target && fn_8012b0ac(144.0f, a, x) && dst(a, i) > 9.0f && !full(a, x)) {
             fn_80125968(a, x, 1, dst(a, i));
             return 1;
         }

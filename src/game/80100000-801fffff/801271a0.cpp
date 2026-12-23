@@ -1,6 +1,6 @@
-/* 801271a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801271a0 */
+/* 801271a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801271a0; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* the navigator (include/match/target_module.h): +0x28 control (the combat manager), +0x2c the target */
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
@@ -21,10 +21,10 @@ static const char *pixelFormatName[18] = {
 };
 typedef unsigned short u16;
 typedef struct Bits { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } Bits;
-typedef struct Stats { char p0[0x73]; u8 ideal_min_attackers; s8 effective_attacker_num; char p75[2]; u8 x77a : 4, x77 : 2, x77b : 2; } Stats;
+typedef struct Stats { char p0[0x73]; u8 ideal_min_attackers; s8 effective_attacker_num; char p75[2]; u8 x77a : 4, uninterruptible_attacks : 2, x77b : 2; } Stats;
 struct Fighter;
-typedef struct Engaged { char p0[0x10]; u8 b10; char p11; u16 h12; char p14[4]; struct Crowd *x18; } Engaged;
-typedef struct Crowd { struct Fighter *x0; char p4[8]; u16 xc; } Crowd;
+typedef struct Engaged { char p0[0x10]; u8 b10; char p11; u16 h12; char p14[4]; struct Crowd *target_crowd; } Engaged;
+typedef struct Crowd { struct Fighter *first; char p4[8]; u16 count; } Crowd;
 class Thing {
 public:
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
@@ -38,22 +38,22 @@ public:
     virtual void d40(); virtual void d41();
     virtual struct Fighter *owner();
 };
-typedef struct Weapon { char p0[0x2c]; struct Fighter *x2c; char p30[0x3c - 0x30]; Bits f3c; char p3d[0x98 - 0x3d]; void *x98; } Weapon;
+typedef struct Weapon { char p0[0x2c]; struct Fighter *target; char p30[0x3c - 0x30]; Bits f3c; char p3d[0x98 - 0x3d]; void *wantedId; } Weapon;
 typedef struct Hand { char p0[0x104]; Weapon *navigator; } Hand; /* combat manager: navigator at +0x104 (AI modules spec) */
 typedef struct Fighter {
-    char p0[0x14]; float x14; char p18[4]; float x1c; char p20[0x310 - 0x20];
-    Stats *x310; char p314[0x328 - 0x314]; float x328; char p32c[0x430 - 0x32c]; Bits x430; char p431[3]; u32 x434; struct Fighter *x438;
-    char p43c[0x445 - 0x43c]; u8 x445; char p446[0x520 - 0x446]; Engaged *x520; char p524[0x52c - 0x524]; struct Fighter *x52c;
-    char p530[0x548 - 0x530]; Hand *x548;
-    Fighter *Rival() const { return x438; }
+    char p0[0x14]; float pos_x; char p18[4]; float pos_z; char p20[0x310 - 0x20];
+    Stats *stats; char p314[0x328 - 0x314]; float impact_eta; char p32c[0x430 - 0x32c]; Bits flags430; char p431[3]; u32 attacker_num_sum; struct Fighter *rival;
+    char p43c[0x445 - 0x43c]; u8 slot; char p446[0x520 - 0x446]; Engaged *crowd; char p524[0x52c - 0x524]; struct Fighter *next_in_crowd;
+    char p530[0x548 - 0x530]; Hand *combat_mgr;
+    Fighter *Rival() const { return rival; }
 } Fighter;
-typedef struct Message { union { Fighter *p; int i; } a; union { int i; f32 f; } t; u8 used; u8 x9; u8 pa[2]; int type; u32 mask; } Message;
+typedef struct Message { union { Fighter *p; int i; } a; union { int i; f32 f; } t; u8 used; u8 flag; u8 pa[2]; int type; u32 mask; } Message;
 typedef struct Queue { Message e[10]; u32 pending; int cmask; int accum; s8 cur; u8 count; s8 start; } Queue;
 typedef struct Mailbox { char p0[8]; Queue q; char pe0[0x11c - 0xe0]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } Mailbox;
 typedef struct Brain {
-    char p0[0x1c]; int x1c; char p20[4]; Fighter *x24; Mailbox *control; Fighter *x2c; Fighter *x30; int x34; float x38; Bits b3c; char p3d[3]; int x40;
-    char p44[0x74 - 0x44]; Bits x74; char p75[0x7c - 0x75]; float x7c; char p80[0x88 - 0x80]; u32 x88; char p8c[0xa0 - 0x8c];
-    Crowd *xa0; int xa4; char pa8[0xc8 - 0xa8]; u8 xc8; u8 xc9;
+    char p0[0x1c]; int module_index; char p20[4]; Fighter *owner; Mailbox *control; Fighter *target; Fighter *prev_target; int announced_target; float scan_timer; Bits b3c; char p3d[3]; int target_change;
+    char p44[0x74 - 0x44]; Bits flags74; char p75[0x7c - 0x75]; float oldTargetTime; char p80[0x88 - 0x80]; u32 oldTarget; char p8c[0xa0 - 0x8c];
+    Crowd *target_crowd; int mode; char pa8[0xc8 - 0xa8]; u8 aim_mode; u8 default_aim_mode;
 } Brain;
 extern "C" char D_8035b330[];
 extern "C" void fn_800a1580(void *, Fighter *);
@@ -90,7 +90,7 @@ static inline Message *Find(Queue *q) {
                 again = 1;
                 e->used = 1;
                 e->type = 1;
-                e->x9 = 0;
+                e->flag = 0;
                 q->count--;
             } else {
                 e->mask |= q->accum;
@@ -117,63 +117,63 @@ static inline Message *Next(Queue *q) {
 
 static inline void DropTarget(Brain *o) {
     Fighter *t;
-    if (o->x2c && o->x2c->x520) {
-        if (o->x24->x520) o->x2c->x520->h12--;
-        else o->x2c->x520->b10--;
+    if (o->target && o->target->crowd) {
+        if (o->owner->crowd) o->target->crowd->h12--;
+        else o->target->crowd->b10--;
     }
-    if (o->x74.a2) {
-        o->x74.a1 = 1;
-        o->x74.a2 = 0;
+    if (o->flags74.a2) {
+        o->flags74.a1 = 1;
+        o->flags74.a2 = 0;
     }
-    if (o->x2c) {
-        fn_800a1580(&o->x2c->x310, o->x24);
-        t = o->x2c;
-        if (t->x434 > (u32)o->x24->x310->effective_attacker_num) t->x434 = t->x434 - o->x24->x310->effective_attacker_num;
-        else t->x434 = 0;
-        t->x430.a0 = t->x434 >= t->x310->ideal_min_attackers;
-        t->x430.a1 = t->x434 >= t->x310->ideal_min_attackers * 2;
-        o->x74.a6 = 1;
-        o->x38 = 0.0f;
-        if (o->x2c->Rival() == o->x24) o->x2c->x438 = 0;
+    if (o->target) {
+        fn_800a1580(&o->target->stats, o->owner);
+        t = o->target;
+        if (t->attacker_num_sum > (u32)o->owner->stats->effective_attacker_num) t->attacker_num_sum = t->attacker_num_sum - o->owner->stats->effective_attacker_num;
+        else t->attacker_num_sum = 0;
+        t->flags430.a0 = t->attacker_num_sum >= t->stats->ideal_min_attackers;
+        t->flags430.a1 = t->attacker_num_sum >= t->stats->ideal_min_attackers * 2;
+        o->flags74.a6 = 1;
+        o->scan_timer = 0.0f;
+        if (o->target->Rival() == o->owner) o->target->rival = 0;
     }
-    o->x74.a0 = 1;
-    o->x30 = o->x2c;
-    o->x40 = 1;
-    o->x2c = 0;
+    o->flags74.a0 = 1;
+    o->prev_target = o->target;
+    o->target_change = 1;
+    o->target = 0;
 }
 static inline u8 TargetInCrowd(Brain *o) {
     Fighter *a;
-    if (o->x24->x520) o->xa0 = o->x24->x520->x18;
-    if (o->xa0 && o->xa0->xc == 0) o->xa0 = 0;
-    if (o->xa0) {
-        for (a = o->xa0->x0; a; a = a->x52c) {
-            if (a == o->x2c) return 1;
+    if (o->owner->crowd) o->target_crowd = o->owner->crowd->target_crowd;
+    if (o->target_crowd && o->target_crowd->count == 0) o->target_crowd = 0;
+    if (o->target_crowd) {
+        for (a = o->target_crowd->first; a; a = a->next_in_crowd) {
+            if (a == o->target) return 1;
         }
     }
     return 0;
 }
 static inline u8 KeepTarget(Brain *o) {
-    if (!o->x2c) return 0;
-    if (!fn_8012b22c(o, o->x2c, 0, 0, -1.0f)) return 0;
-    if (o->xa4 == 4 || o->xa4 == 5) return TargetInCrowd(o);
+    if (!o->target) return 0;
+    if (!fn_8012b22c(o, o->target, 0, 0, -1.0f)) return 0;
+    if (o->mode == 4 || o->mode == 5) return TargetInCrowd(o);
     return 1;
 }
 static inline Fighter *owner(Weapon *x) {
     if (x->f3c.a4) {
-        if (x->x98) return fn_8006a218(D_8035b330, x->x98)->owner();
+        if (x->wantedId) return fn_8006a218(D_8035b330, x->wantedId)->owner();
         return 0;
     }
-    return x->x2c;
+    return x->target;
 }
 
 /* reads the messages for this soldier: targets that die, get near or leave, and its orders to wait or go on */
 extern "C" void fn_801271a0(Brain *o) {
     Message *e;
-    for (e = First(&o->control->q, 1 << o->x1c); e != 0; e = Next(&o->control->q)) {
+    for (e = First(&o->control->q, 1 << o->module_index); e != 0; e = Next(&o->control->q)) {
         switch (e->type) {
         case 0x800000:
             if (e->t.i == 1) {
-                if (e->a.p == o->x2c) DropTarget(o);
+                if (e->a.p == o->target) DropTarget(o);
             } else if (e->t.i == 2) {
                 if (!KeepTarget(o)) DropTarget(o);
             }
@@ -181,19 +181,19 @@ extern "C" void fn_801271a0(Brain *o) {
         case 0x8000000: {
             f32 r = e->t.f;
             Fighter *t = e->a.p;
-            if (o->xa4 == 1 && o->control->melee_flag != 1) {
-                if (o->x2c && o->x2c->x548 && owner(o->x2c->x548->navigator) == o->x24) break;
+            if (o->mode == 1 && o->control->melee_flag != 1) {
+                if (o->target && o->target->combat_mgr && owner(o->target->combat_mgr->navigator) == o->owner) break;
                 if (!o->b3c.a4) {
-                    Fighter *s = o->x24;
-                    f32 dz = t->x1c - s->x1c;
-                    f32 dx = t->x14 - s->x14;
+                    Fighter *s = o->owner;
+                    f32 dz = t->pos_z - s->pos_z;
+                    f32 dx = t->pos_x - s->pos_x;
                     f32 d = dx * dx + dz * dz;
                     if (d > r) break;
-                    if (d > 40.0f && t->x430.a0 && s->x445 == 1) break;
+                    if (d > 40.0f && t->flags430.a0 && s->slot == 1) break;
                     if (fn_8012b22c(o, t, 1, 1, d)) {
-                        if (o->x74.a1) {
-                            o->x74.a2 = 1;
-                            o->x74.a1 = 0;
+                        if (o->flags74.a1) {
+                            o->flags74.a2 = 1;
+                            o->flags74.a1 = 0;
                         }
                         fn_80125968(o, t, 1, d);
                     }
@@ -202,11 +202,11 @@ extern "C" void fn_801271a0(Brain *o) {
             break;
         }
         case 2:
-            o->x34 = e->a.i;
+            o->announced_target = e->a.i;
             break;
         case 4:
             if (e->t.i <= 2) {
-                if (!o->x24->x310->x77) {
+                if (!o->owner->stats->uninterruptible_attacks) {
                     struct Slot *s;
                     struct Ring *r_;
                     s8 i_;
@@ -217,7 +217,7 @@ extern "C" void fn_801271a0(Brain *o) {
                     o->b3c.a3 = k_;
                     o->b3c.a0 = k_;
                     o->b3c.a1 = k_;
-                    o->xc8 = k_;
+                    o->aim_mode = k_;
                     m = o->control;
                     if (m->script_override) {
                         r_ = (struct Ring *)&m->q;
@@ -227,18 +227,18 @@ extern "C" void fn_801271a0(Brain *o) {
                         m->script_override = 0;
                     }
                 }
-                if (fn_800a1a44(&o->x24->x310)) fn_8012b848(o);
-                if (o->x88 && o->x7c >= 3.0f) o->x7c -= 3.0f;
+                if (fn_800a1a44(&o->owner->stats)) fn_8012b848(o);
+                if (o->oldTarget && o->oldTargetTime >= 3.0f) o->oldTargetTime -= 3.0f;
             }
             break;
         case 0x10000:
             break;
         case 0x20000:
-            if (o->control->script_override) o->xc8 = 3;
-            else o->xc8 = o->xc9;
+            if (o->control->script_override) o->aim_mode = 3;
+            else o->aim_mode = o->default_aim_mode;
             break;
         case 0x400000:
-            if (o->x2c) o->x2c->x328 = -5.0f;
+            if (o->target) o->target->impact_eta = -5.0f;
             break;
         }
     }

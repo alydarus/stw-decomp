@@ -1,4 +1,4 @@
-/* fn_80128ea0 @ 80128ea0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
+/* fn_80128ea0 @ 80128ea0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* AI-generated. fn_80128ea0: AI target scan, exact with .sdata2 literals (1.0f, 144.0f, 1e30f) instead of extern sda2 names.
    Evidence: the DOL tests t twice on the same cr0 (beq 801291bc and 801291e4) = the original if (t && t != target) inside if (t).
    Evidence: mark_scan() stores happen twice in the DOL (before and inside the mode 6 branch). */
@@ -15,7 +15,7 @@ typedef struct Actor {
 } Actor;
 typedef struct Brain { char p0[0x118]; float dt; char p11c[0x128 - 0x11c]; ScanBits flags128; } Brain;
 typedef struct Scan {
-    char p0[0x24]; Actor *owner; Brain *brain; Target *target; char p30[8]; float timer; char p3c[0x74 - 0x3c]; ScanBits x74;
+    char p0[0x24]; Actor *owner; Brain *brain; Target *target; char p30[8]; float timer; char p3c[0x74 - 0x3c]; ScanBits flags74;
     char p75[0x90 - 0x75]; Target **candidates; u32 candidate_count; char p98[0xa4 - 0x98]; int mode;
 } Scan;
 extern char D_80358f58[];
@@ -45,7 +45,7 @@ void fn_80128ea0(Scan *o) {
         fn_80127bf0(o, 0);
         return;
     }
-    if (o->x74.a6 || o->brain->flags128.a3) {
+    if (o->flags74.a6 || o->brain->flags128.a3) {
         int n;
         Target *t;
         int i;
@@ -53,7 +53,7 @@ void fn_80128ea0(Scan *o) {
             o->timer = 0.0f;
         } else {
             o->timer = 1.0f;
-            o->x74.a6 = 0;
+            o->flags74.a6 = 0;
         }
         t = held_slot(&o->owner->health);
         if (t != o->target && fn_8012b22c(o, t, 1, 1, t->reach)) {
@@ -72,7 +72,7 @@ void fn_80128ea0(Scan *o) {
         o->timer -= o->brain->dt;
         if (o->timer <= 0.0f) {
             o->timer = 1.0f;
-            o->x74.a6 = 1;
+            o->flags74.a6 = 1;
         }
     }
     if (o->target != 0) return;

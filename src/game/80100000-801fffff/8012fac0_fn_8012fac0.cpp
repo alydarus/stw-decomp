@@ -1,4 +1,4 @@
-/* fn_8012fac0 @ 8012fac0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
+/* fn_8012fac0 @ 8012fac0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Block-module decision step. Reset on target bit 0x08 at +0x235 (8012fae8..ec), or on manager mode 4.
    Otherwise +0x5e selects the action (5 uses thresholds 0.4 and 0.8, +0x341 >= +0x61 forces 2).
    Mode 5 returns before dispatch. Action 0 resets and recomputes. Action 3 posts 0x40000, then falls
@@ -60,7 +60,7 @@ typedef struct Fighter {
     s8 muller_count_a;
     s8 muller_count_b;
     char pad342[0x344 - 0x342];
-    u8 x344;
+    u8 counterstrike_hits;
     char pad345[0x34c - 0x345];
     int mode;
 } Fighter;
@@ -70,26 +70,26 @@ typedef struct Swing {
     char pad0[0x3c];
     u16 bits;
     char pad3e[0x6c - 0x3e];
-    f32 x6c;
+    f32 counterstrike_range;
     char pad70[0x94 - 0x70];
-    f32 x94;
+    f32 counterstrike_impact_time;
 } Swing;
 
 typedef struct Mover {
     char pad0[0x24];
     void *table;
     char pad28[0x2c - 0x28];
-    Fighter *x2c;
+    Fighter *target;
     char pad30[0x3c - 0x30];
     Bits f3c;
     char pad3d[0x74 - 0x3d];
     Bits f74;
     char pad75[0xac - 0x75];
-    int xAC;
-    f32 xB0;
-    f32 xB4;
+    int attack;
+    f32 attack_impact_time;
+    f32 attack_range_sq;
     char padb8[0xc8 - 0xb8];
-    u8 xC8;
+    u8 aim_mode;
 } Mover;
 
 typedef struct Block {
@@ -100,13 +100,13 @@ typedef struct Block {
     char pad34[0x44 - 0x34];
     Fighter *foe;
     char pad48[0x4c - 0x48];
-    f32 x4c;
+    f32 block_time_left;
     f32 delay;
-    f32 x54;
-    f32 x58;
+    f32 next_bash_time;
+    f32 shield_time;
     char pad5c[0x60 - 0x5c];
-    f32 x60;
-    f32 x64;
+    f32 until;
+    f32 last_guard_time;
     char pad68[0x70 - 0x68];
     int next;
     Bits f74;
@@ -129,18 +129,18 @@ static inline void stand_down(Block *b)
     s8 skill;
     f32 base;
     b->f74.b10 = 0;
-    b->x60 = -1.0f;
+    b->until = -1.0f;
     b->f74.b04 = 0;
     b->f74.b80 = 0;
-    b->x64 = -1.0f;
+    b->last_guard_time = -1.0f;
     b->f75.b40 = 0;
-    b->x58 = 0.0f;
-    b->x4c = 0.0f;
+    b->shield_time = 0.0f;
+    b->block_time_left = 0.0f;
     b->f75.b20 = 0;
     b->f75.b80 = 0;
     b->f75.b10 = 0;
     b->next = 0xb;
-    b->x64 = -1.0f;
+    b->last_guard_time = -1.0f;
     if (b->self->mode == 5)
         skill = 5;
     else
@@ -203,12 +203,12 @@ extern "C" void fn_8012fac0(Block *b)
     case 0: {
         f32 base;
         s8 block_up_time;
-        b->self->x344 = 0;
+        b->self->counterstrike_hits = 0;
         self = b->self;
         self->muller_count_a = 0;
         self->muller_count_b = 0;
         self->x33c = 0.0f;
-        b->x4c = 0.0f;
+        b->block_time_left = 0.0f;
         block_up_time = b->self->style->block_up_time;
         base = D_80360434[0];
         {
@@ -246,23 +246,23 @@ extern "C" void fn_8012fac0(Block *b)
         self->flags24c.b40 = 1;
         self->flags24c.b08 = 1;
         self->flags24d.b10 = 1;
-        b->self->x344 = 0;
+        b->self->counterstrike_hits = 0;
         b->self->f235.b08 = 1;
         {
             Mover *m = b->mover;
             Swing *sw;
-            m->xAC = 0x3a;
+            m->attack = 0x3a;
             sw = AttackTable_get(m->table);
             {
-                f32 sp = sw->x94;
-                m->xB4 = sw->x6c * sw->x6c;
-                m->xB0 = sp;
+                f32 sp = sw->counterstrike_impact_time;
+                m->attack_range_sq = sw->counterstrike_range * sw->counterstrike_range;
+                m->attack_impact_time = sp;
             }
             m->f3c.b10 = 1;
-            m->xC8 = 1;
+            m->aim_mode = 1;
             m->f74.b01 = sw->bits >> 5 & 1;
         }
-        if (b->foe != b->mover->x2c)
+        if (b->foe != b->mover->target)
             fn_8012a804(b->mover, 3, b->foe);
         else
             fn_8012a564(b->mover, 3, 1);

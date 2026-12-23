@@ -4,7 +4,7 @@
 #include "match/target_module.h"
 
 /* plain getter as accepted for this family (ruling 2026-12-19, 8013f270); the DOL reads the word again for xa8 (8012b8ec) */
-static inline u32 Mode(const TargetModule *m) { return m->xa4; }
+static inline u32 Mode(const TargetModule *m) { return m->mode; }
 
 void fn_8012b8c4(TargetModule *m) {
     switch (Mode(m)) {
@@ -22,8 +22,8 @@ void fn_8012b8c4(TargetModule *m) {
     case 4:
     case 5:
     case 6:
-        m->xa8 = m->xa4;
-        m->xa4 = 11;
+        m->saved_mode = m->mode;
+        m->mode = 11;
         break;
     }
 }

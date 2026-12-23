@@ -1,4 +1,4 @@
-/* fn_8012e6ac @ 8012e6ac  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
+/* fn_8012e6ac @ 8012e6ac  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* battle stats field names from include/include/battlestats_generated.h */
 /* AI-generated. Clean, named rewrite of the machine-tuned catalogued source (named structs and fields).
    AI guard decision: resets the guard when the brain/foe states end it, otherwise checks guard, stun, range and
@@ -33,12 +33,12 @@ typedef struct Ch {
     B8 f352;
 } Ch;
 typedef struct Brain { char p0[0x12c]; int stance; char p130[0x138 - 0x130]; int state; } Brain;
-typedef struct Body { char p0[0x10]; f32 armour; } Body;
+typedef struct PlayerProgress { char p0[0x10]; f32 invisible_time; } PlayerProgress; /* timers[2] of 80055720, set by Character_Invisible 80055c1c */
 typedef struct PowerState { char p0[0x1d]; u8 guard; } PowerState;
 typedef struct Move { char p0[0x61c]; int id; } Move;
 typedef struct Foe {
     char p0[0xbc];
-    Body *body;
+    PlayerProgress *progress;
     PowerState *power;
     int char_type;
     char pc8[0x188 - 0xc8];
@@ -50,19 +50,19 @@ typedef struct Guard {
     char p0[0x28];
     Brain *brain;
     Ch *owner;
-    void *x30;
+    void *navigator;
     char p34[4];
     s16 timer;
     char p3a[0x44 - 0x3a];
-    Ch *x44;
+    Ch *attacker;
     char p48[4];
-    f32 x4c;
+    f32 block_time_left;
     f32 next_time;
-    f32 x54;
-    f32 x58;
+    f32 next_bash_time;
+    f32 shield_time;
     char p5c[4];
-    f32 x60;
-    f32 x64;
+    f32 until;
+    f32 last_guard_time;
     char p68[4];
     int state;
     int mode;
@@ -84,18 +84,18 @@ static inline void reset(Guard *g)
     s8 aggr;
     f32 now;
     g->f74.b3 = 0;
-    g->x60 = -1.0f;
+    g->until = -1.0f;
     g->f74.b5 = 0;
     g->f74.b0 = 0;
-    g->x64 = -1.0f;
+    g->last_guard_time = -1.0f;
     g->f75.b1 = 0;
-    g->x58 = 0.0f;
-    g->x4c = 0.0f;
+    g->shield_time = 0.0f;
+    g->block_time_left = 0.0f;
     g->f75.b2 = 0;
     g->f75.b0 = 0;
     g->f75.b3 = 0;
     g->mode = 0xb;
-    g->x64 = -1.0f;
+    g->last_guard_time = -1.0f;
     if (g->owner->mode == 5) aggr = 5;
     else aggr = g->owner->stats->block_skill;
     if (aggr >= 0x50) {
@@ -118,7 +118,7 @@ void fn_8012e6ac(Guard *g, Foe *f, int how)
     }
     g->mode = how;
     if (f->power && f->power->guard) {
-        g->x60 = -1.0f;
+        g->until = -1.0f;
         return;
     }
     if (how == 0) return;
@@ -141,7 +141,7 @@ void fn_8012e6ac(Guard *g, Foe *f, int how)
     if (g->next_time > D_80360434[0]) return;
     if (g->brain->stance == 1) return;
     if (f->char_type == CT_THE_SPARTAN) {
-        if (f->body->armour > 0.0f) return;
+        if (f->progress->invisible_time > 0.0f) return;
         if (g->owner->stats->f7b.b2 && f->move->id == 0x53) return;
     }
     o = g->owner;
