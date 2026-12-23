@@ -1,4 +1,4 @@
-/* 8009f058 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__10EntryArrayFUi */
+/* 8009f058 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__10EntryArrayFUiPCc */
 //CPP
 #include "match/ctx.h"
 
@@ -10,7 +10,7 @@ struct Entry { u8 x0; char *name; u16 x8, xa; f32 xc, x10; u16 x14, x16, x18; };
 struct EntryArray {
     Entry *data;
     u32 count;
-    void Allocate(u32 n);
+    void Allocate(u32 n, const char *name);
 };
 extern "C" char D_8031baa8[];    /* "particle_system_parser.cpp" */
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
@@ -24,7 +24,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_8031baa8, "GC_HW2_Release_Prefix.h", 56, 4); }
-void EntryArray::Allocate(u32 n) {
+void EntryArray::Allocate(u32 n, const char *name) {
     data = new Entry[n];
     count = n;
 }

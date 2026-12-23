@@ -7,12 +7,12 @@ struct List80146284 {
     Item80146284 *items;
     unsigned int x4;
 };
-extern "C" void *fn_801462ec(List80146284 *, int, int *, int);
-extern "C" void *fn_80146550(Item80146284 *, int, int);
+extern "C" int fn_801462ec(List80146284 *, int, int *);
+extern "C" void fn_80146550(Item80146284 *, int, int);
 extern "C" void fn_80146284(List80146284 *list, int arg1, int arg2, int key) {
     int index;
     if (list->x4 != 0) {
-        fn_801462ec(list, key, &index, key);
+        fn_801462ec(list, key, &index);
         Item80146284 *item = &list->items[index];
         if (item != 0) {
             fn_80146550(item, arg1, arg2);

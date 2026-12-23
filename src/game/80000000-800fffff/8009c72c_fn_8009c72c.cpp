@@ -34,7 +34,7 @@ struct Entry {
 };
 
 struct Array;
-extern "C" void Allocate__10EntryArrayFUi(Array *a, u32 count, int unused);
+extern "C" void Allocate__10EntryArrayFUiPCc(Array *a, u32 count, const char *name);
 extern "C" void Clear__10EntryArrayFv(Array *a);
 
 struct Array {
@@ -71,7 +71,7 @@ extern "C" char *fn_8009c72c(Parser *p, char *name) {
     char *copy = alloc_8009c72c(strlen(name) + 1);
     strcpy(copy, name);
     Array tmp;
-    Allocate__10EntryArrayFUi(&tmp, p->x14.count + 1, 0);
+    Allocate__10EntryArrayFUiPCc(&tmp, p->x14.count + 1, 0);
     for (i = 0; i < p->x14.count; i++) tmp.data[i] = p->x14.data[i];
     S rec;
     fn_8009bae8(p, copy, &rec);
@@ -79,7 +79,7 @@ extern "C" char *fn_8009c72c(Parser *p, char *name) {
     Entry *e = &tmp.data[i];
     e->name = copy;
     Clear__10EntryArrayFv(&p->x14);
-    Allocate__10EntryArrayFUi(&p->x14, tmp.count, 0);
+    Allocate__10EntryArrayFUiPCc(&p->x14, tmp.count, 0);
     for (u32 j = 0; j < tmp.count; j++) p->x14.data[j] = tmp.data[j];
     Clear__10EntryArrayFv(&tmp);
     // The GC repeats the release at scope exit, after the first call clears both words.

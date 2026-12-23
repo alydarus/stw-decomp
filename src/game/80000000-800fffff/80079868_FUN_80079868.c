@@ -7,7 +7,7 @@ void fn_800798b0(MoveStick *);
 void fn_80079f68(Sticks *);
 void Pad_poll_clamped();
 
-void fn_80079868(InputDevice *d) {
+void fn_80079868(InputDevice *d, int unused) {
     Pad_poll_clamped();
     fn_800798ac(d->x9c);
     fn_800798b0(&d->move);

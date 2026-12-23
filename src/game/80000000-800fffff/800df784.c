@@ -20,7 +20,7 @@ static inline void SetFade(const Colour *c) {
     sda_m7ff0.a = c->a;
 }
 /* stops the clock behind a quarter-strength tint */
-void fn_800df784(void) {
+void fn_800df784(void *unused) {
     D_8038d9e0.tint.a = 0x40;
     SetFade(&D_8038d9e0.tint);
     fn_800e19e0(D_8038d9e0.overlay);

@@ -23,7 +23,7 @@ extern "C" char sda_m7e90[8];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, sda_m7e90, "GC_HW2_Release_Prefix.h", 56, 4); }
 struct Array { char *p; int n; };
-extern "C" void fn_800d8978(Array *a, int n) {
+extern "C" void fn_800d8978(Array *a, int n, const char *name) {
     a->p = new char[n];
     a->n = n;
 }

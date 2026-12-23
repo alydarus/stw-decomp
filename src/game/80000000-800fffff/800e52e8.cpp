@@ -17,7 +17,7 @@ extern "C" int sda_m6c50;
 extern "C" void fn_80164538(void *, CombatManager *);
 extern "C" void fn_800e7584(CombatManager *);
 extern "C" void fn_800e5550(CombatManager *);
-extern "C" CombatManager *fn_800e52e8(CombatManager *o) {
+extern "C" CombatManager *fn_800e52e8(CombatManager *o, int unused) {
     if (o) {
         if (o->b0) fn_80164538(&sda_m6c50, o);
         if (!o->b) {

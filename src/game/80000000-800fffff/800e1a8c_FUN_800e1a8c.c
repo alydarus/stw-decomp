@@ -3,7 +3,7 @@
 extern s8 sda13_m62d9;
 M2C_UNK fn_8024ee4c();
 
-void fn_800e1a8c(void) {
+void fn_800e1a8c(void *unused) {
     fn_8024ee4c();
     sda13_m62d9 = 1;
 }

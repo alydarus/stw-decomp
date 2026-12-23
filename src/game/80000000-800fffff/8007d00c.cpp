@@ -17,7 +17,7 @@ extern "C" void fn_800797a8(void *);
 extern "C" void fn_80088fec();
 extern "C" void GXSetDispCopyGamma(int);
 extern "C" void fn_80088c2c();
-extern "C" void fn_8007d00c(O *o) {
+extern "C" void fn_8007d00c(O *o, int unused1, int unused2) {
     sda_m6ff8 = 8;
     if (OSGetFontEncode() == 1) {
         sda_m6ff8 = 5;

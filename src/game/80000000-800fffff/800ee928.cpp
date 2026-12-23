@@ -103,7 +103,7 @@ void fn_800ffb58(int red, int green, int blue);    /* colour of the time bar */
 void fn_80006b18();
 void Update_pads(Game *, int);
 void Camera_update_view_matrix(Game *);
-void fn_8007d20c(Game *, int);
+f32 fn_8007d20c(Game *, int);
 void fn_800f32c4();
 void fn_80076634(void *);
 u8 fn_801fdfec();

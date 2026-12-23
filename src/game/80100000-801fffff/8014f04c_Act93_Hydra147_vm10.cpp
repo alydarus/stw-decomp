@@ -29,13 +29,13 @@ struct Activity_80323A88 : Activity {    /* vtable 0x80323A88 */
     virtual void AnimEnded();
 };
 extern "C" u8 fn_8014f0a4(Activity_80323A88 *, int);    /* changes to the idle animation; 0 when it is the current one */
-extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *, Character *);    /* starts the animation */
+extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);    /* starts the animation */
 /* plays the idle animation again */
 void Activity_80323A88::AnimEnded() {
     if (!fn_8014f0a4(this, 0)) {
         Character *c = owner;
         c->anim.time = 0.0f;
         c->anim.frame = 0;
-        FUN_800abb38(&c->anim, &c->anim, c);
+        FUN_800abb38(&c->anim, &c->anim);
     }
 }

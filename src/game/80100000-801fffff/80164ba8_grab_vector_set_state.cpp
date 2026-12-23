@@ -10,7 +10,7 @@ extern "C" {
 int fn_80163540(Grabber *, f32 *, int);
 void fn_80164da8(Grabber *, int);
 }
-extern "C" void fn_80164ba8(Grabber *p, int a) {
+extern "C" void fn_80164ba8(Grabber *p, int a, const void *unused) {
     f32 v[4];
     f32 *c;
     

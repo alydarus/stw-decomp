@@ -5,7 +5,7 @@ typedef struct E { char p0[0x14]; char x14[4]; } E;
 typedef struct G { int x; char p[0x40]; } G;
 extern E *sda_m7708;
 extern G D_803af484;
-extern void FUN_8015b070(const E *, E *);
+extern int FUN_8015b070(const E *);
 extern int fn_8015b00c(const E *);
 extern void fn_8015a14c(u32, char *, u32);
 extern void fn_80204340(G *, int, E *);
@@ -15,7 +15,7 @@ void fn_8004ac08(const E *a, E *b)
         u32 j = 0xffffffff;
         u32 k = 0xffffffff;
         if (a != sda_m7708 && b != sda_m7708) {
-            FUN_8015b070(a, b);
+            FUN_8015b070(a);
             switch (fn_8015b00c(a)) {
             case 1:
             case 2: k = 6; break;

@@ -10,7 +10,7 @@ typedef struct Character {
     f32 anim_time;
 } Character;
 typedef struct Activity { u16 flags; Character *owner; int id; } Activity;
-void FUN_800abb38(void *, void *, void *);
+void FUN_800abb38(void *, void *);
 
 void fn_800a6b40(Activity *activity) {
     void *anim;
@@ -18,5 +18,5 @@ void fn_800a6b40(Activity *activity) {
     owner->anim_time = 0.0f;
     anim = owner->anim;
     owner->anim_frame = 0;
-    FUN_800abb38(anim, anim, owner);
+    FUN_800abb38(anim, anim);
 }

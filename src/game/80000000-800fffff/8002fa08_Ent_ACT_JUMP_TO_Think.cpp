@@ -87,7 +87,7 @@ struct Cam {
     virtual void w0();
     virtual void w1();
     virtual void w2();
-    virtual void fa8();
+    virtual f32 fa8();
 };
 struct S;
 struct A {
@@ -124,7 +124,7 @@ struct S {
 extern "C" int sda_m7030;
 extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
 extern "C" u8 fn_800ed2d4(int *, A *);
-extern "C" void Turn__4WalkFP5Actorif(int *, A *, int);
+extern "C" void Turn__4WalkFP5Actorif(int *, A *, int, f32);
 extern "C" void fn_80048e18(A *, int);
 extern "C" void Entity_trigger_self(S *);
 extern "C" void fn_800440ec(A *, int, int);
@@ -148,8 +148,7 @@ extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
             if (a->order_cur != s) return;
             fn_800440ec(a, a->order_default, 1);
         } else {
-            s->entity->fa8();
-            Turn__4WalkFP5Actorif(&sda_m7030, s->owner, 0);
+            Turn__4WalkFP5Actorif(&sda_m7030, s->owner, 0, s->entity->fa8());
         }
         return;
     }

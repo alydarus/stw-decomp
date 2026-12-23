@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK fn_80081f48();
 
-void fn_800ffa00(void) {
+void fn_800ffa00(void *unused) {
     fn_80081f48();
 }

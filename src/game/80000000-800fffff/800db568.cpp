@@ -82,7 +82,7 @@ extern SaveGame D_803a7b14;
 extern DebugMenu D_803a64dc;
 extern Clock D_80360434;
 extern u32 D_804575a0[];
-void fn_800dfb2c(void);
+void fn_800dfb2c(void *);
 void fn_800df364(Mission *);
 void fn_800dfc08(Mission *);
 void Stop__7DisplayFv(void *);
@@ -149,7 +149,7 @@ extern "C" void fn_800db568(GameState *game) {
         if (sda_m7508 != 0x1f) {
             if (D_8038d9e0.slow_down.active == 0) {
                 PadList *pads;
-                fn_800dfb2c();
+                fn_800dfb2c(&D_8038d9e0);
                 fn_800df364(&D_8038d9e0);
                 fn_800dfc08(&D_8038d9e0);
                 Stop__7DisplayFv(sda_m7504);

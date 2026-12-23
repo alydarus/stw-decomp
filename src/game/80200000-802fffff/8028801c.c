@@ -11,7 +11,7 @@ extern TM D_80360434;
 typedef struct { char pad0[0xe0]; f32 ve0; char pade4[0x1c]; } SE;
 extern SE D_8038d9e0[];
 extern World *g_world;
-void fn_800df73c(void *, int);
+void fn_800df73c(void *);
 void fn_800df710(void *, int);
 void FUN_80281a38(void *, void *, int, int);
 void fn_8028801c(T *t) {
@@ -26,7 +26,7 @@ void fn_8028801c(T *t) {
         break;
     case 2:
         t->v31 += 2;
-        if (t->v31 >= 0x80) fn_800df73c(D_8038d9e0, t->v31);
+        if (t->v31 >= 0x80) fn_800df73c(D_8038d9e0);
         else fn_800df710(D_8038d9e0, t->v31);
         if (t->v32 == 0) {
             t->timer = t->timer - D_80360434.dt;

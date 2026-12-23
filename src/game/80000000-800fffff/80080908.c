@@ -64,7 +64,7 @@ typedef union
 } PPCWGPipe;
 extern volatile PPCWGPipe GXWGFifo;
 void fn_80006d58(int);
-void fn_80081278(int);
+void fn_80081278(void *);
 void fn_8020b89c(void);
 void fn_80088c8c(const char *, int);
 void fn_8007d4b0(int);
@@ -101,7 +101,7 @@ inline static void setMode(int m)
   }
 }
 
-void fn_80080908(void)
+void fn_80080908(void *unused1, int unused2)
 {
   Nd *n;
   u8 j;
@@ -119,7 +119,7 @@ void fn_80080908(void)
     sda_m73ff = 0;
     fn_80006d58(2);
   }
-  fn_80081278((int) D_803849c8);
+  fn_80081278(D_803849c8);
   fn_8020b89c();
   if (!sda_m73f8)
   {

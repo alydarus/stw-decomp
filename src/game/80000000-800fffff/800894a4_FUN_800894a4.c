@@ -3,7 +3,7 @@
 extern s32 sda13_m7388;
 M2C_UNK PADControlMotor(M2C_UNK, M2C_UNK);
 
-void fn_800894a4(void) {
+void fn_800894a4(void *unused) {
     if ((s32) sda13_m7388 != 0) {
         PADControlMotor(0, 0);
     }

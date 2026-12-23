@@ -7,6 +7,6 @@ struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void
 extern "C" void fn_80163904(O *, int);
 extern "C" void fn_80163a2c(O *, f32 *);
 extern "C" void fn_80167e4c(u8 *, int);
-extern "C" void fn_80163be0(O *);
-extern "C" void fn_80148514(char *, f32 *);
-void fn_8016bae8(O *p, int x, const f32 *v, float t) { p->x24 = v[0]; p->x28 = v[1]; p->x2c = v[2]; p->x30 = v[3]; fn_80163904(p, x); fn_80163a2c(p, &p->a4); p->v3(t); p->b3c = 1; p->b3d = 0; p->x40 = p->a4; p->x44 = p->a8; p->x48 = p->ac; p->x4c = p->a10; fn_80167e4c(&p->b3c, 2); fn_80163be0(p); fn_80148514(p->x60, &p->a4); }
+extern "C" float fn_80163be0(O *);
+extern "C" void fn_80148514(char *, f32 *, float);
+void fn_8016bae8(O *p, int x, const f32 *v, float t) { p->x24 = v[0]; p->x28 = v[1]; p->x2c = v[2]; p->x30 = v[3]; fn_80163904(p, x); fn_80163a2c(p, &p->a4); p->v3(t); p->b3c = 1; p->b3d = 0; p->x40 = p->a4; p->x44 = p->a8; p->x48 = p->ac; p->x4c = p->a10; fn_80167e4c(&p->b3c, 2); fn_80148514(p->x60, &p->a4, fn_80163be0(p)); }

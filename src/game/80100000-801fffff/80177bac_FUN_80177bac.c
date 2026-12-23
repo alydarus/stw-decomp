@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 /* the 8-byte member of the squad entities (80176808, 80176b38): two words */
 typedef struct Pair8 { s32 a; s32 b; } Pair8;
-void fn_80177bac(Pair8 *p, s32 a, s32 b) {
+void fn_80177bac(Pair8 *p, s32 a, s32 b, const char *name) {
     p->a = a;
     p->b = b;
 }

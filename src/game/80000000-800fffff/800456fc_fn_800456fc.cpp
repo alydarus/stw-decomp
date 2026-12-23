@@ -111,7 +111,7 @@ void SetActive__4PathFb(S450 *o, u8 on);
 void fn_80048ac4(Character *c, int group);
 void fn_8004942c(char *o);
 void fn_80049b60(CharacterOrderState ***v);
-void fn_800e52e8(CombatManager *m, int flag);
+CombatManager *fn_800e52e8(CombatManager *m, int flag);
 void fn_8018a99c(void *o, Character *c);
 void fn_8018a870(void *o, Character *c);
 void f__10T_801ed9a8Fv(PowerState *p);

@@ -5,6 +5,6 @@
 
 extern void *sda_m740c;
 extern "C" void fn_80268d78(void *);
-extern "C" void fn_80080d58(void) {
+extern "C" void fn_80080d58(void *unused) {
     if (sda_m740c) fn_80268d78(sda_m740c);
 }

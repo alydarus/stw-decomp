@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK call_pool_init();
 
-void fn_800ffa20(void) {
+void fn_800ffa20(void *unused) {
     call_pool_init();
 }

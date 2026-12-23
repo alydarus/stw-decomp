@@ -41,7 +41,7 @@ extern "C" {
 f32 Rng_float(Rng *r);
 void fn_8007b3ec(AnimPlayer *a);
 void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
-int fn_8014f0a4(Act *a);
+int fn_8014f0a4(Act *a, int unused);
 }
 
 static inline f32 frames_to_time(int n) { return 0.05f * (f32)n; }
@@ -61,7 +61,7 @@ static inline void loop_clip(Character *c, AnimId id, int hold)
     FUN_800abb38(&c->anim, &c->anim);
 }
 
-int fn_8014f0a4(Act *a)
+int fn_8014f0a4(Act *a, int unused)
 {
     a->delay = 0.5f * Rng_float(&sda_m6630);
     Character *c = a->owner;

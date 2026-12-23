@@ -52,7 +52,7 @@ struct Pickup : Entity {    /* vtable 0x8032E05C, 0x13c bytes, constructor 0x801
     virtual ~Pickup();     /* 0x8017d9fc */
 };
 struct Pickups { Pickup *item; u32 count; };
-extern "C" void fn_8017d81c(Pickups *a, int n) {
+extern "C" void fn_8017d81c(Pickups *a, int n, const char *name) {
     a->item = new Pickup[n];
     a->count = n;
 }

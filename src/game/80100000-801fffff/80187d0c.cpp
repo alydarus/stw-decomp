@@ -147,7 +147,7 @@ void fn_801885f4(void);
 void fn_801885f8(u32);
 void fn_801887ec(void);
 void init_if_ready_a(A10 *, int, int);
-void Load__9RageMusicFv(void);
+void Load__9RageMusicFv(void *);
 void *fn_8015bf18(void *);
 void Load__13WeaponReverbsFv(void *);
 }
@@ -250,7 +250,7 @@ extern "C" void fn_80187d0c(void) {
             }
             sda_m6d88 = a;
         }
-        Load__9RageMusicFv();
+        Load__9RageMusicFv(sda_m6d88);
         {
             void *a = fn_80268b30(0x20, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) a = fn_8015bf18(a);
