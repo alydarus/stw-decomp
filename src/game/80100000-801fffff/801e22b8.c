@@ -1,85 +1,128 @@
-/* 801e22b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e22b8 */
+/* 801e22b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e22b8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* MsgSlot, CombatManager and BattleStats follow w6_types.h. The counters
+   match health_generated.h at Character +0x310. Retain the signed byte compares.
+   801e2230 sets state and timer. 801e2098 passes target to 80021868 and
+   801e1c5c subtracts frame time from delay. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct E { void *x0; int x4; u8 used; u8 x9; int type; int mask; } E;
-typedef struct Q { E e[10]; int pad; int cmask; int accum; s8 cur; u8 count; s8 start; } Q;
-typedef struct H { char p[8]; Q q; char pe0[0x134 - 0xe0]; int x134; } H;
-typedef struct T { char p0[0x5c]; s8 x5c; char p5d[4]; s8 x61; } T;
-typedef struct P { char p0[0x310]; T *x310; char p314[0x340 - 0x314]; s8 x340; s8 x341; } P;
-typedef struct O { char p0[0x1c]; int x1c; char p20[8]; H *x28; P *x2c; char p30[8]; short x38; char p3a[2]; void *x3c; char p40[4]; int x44; float x48; } O;
+typedef struct MsgSlot {
+    struct Character *sender;
+    int arg;
+    u8 is_free;
+    u8 flag;
+    int type;
+    int listeners;
+} MsgSlot;
+typedef struct Ring {
+    MsgSlot e[10];
+    int pad;
+    int pump_mask;
+    int pump_bit;
+    s8 ring_cursor;
+    u8 ring_live;
+    s8 ring_write;
+} Ring;
+typedef struct CombatManager { char p[8]; Ring q; char pe0[0x134 - 0xe0]; int battle_mode_a; } CombatManager;
+typedef struct BattleStats {
+    char p0[0x5c];
+    s8 mullered_block_count;
+    char p5d[4];
+    s8 totally_mullered_block_count;
+} BattleStats;
+typedef struct Health {
+    BattleStats *stats;
+    char p4[0x30 - 4];
+    s8 muller_count_a;
+    s8 muller_count_b;
+} Health;
+typedef struct Character { char p0[0x310]; Health health; } Character;
+typedef struct Machine {
+    char p0[0x1c];
+    int x1c;
+    char p20[8];
+    CombatManager *manager;
+    Character *fighter;
+    char p30[8];
+    short timer;
+    char p3a[2];
+    void *target;
+    char p40[4];
+    int state;
+    float delay;
+} Machine;
 extern float sda2_m4b38;
 void fn_800a0798(void *, int, int);
 
-static inline int has(Q *q, int f) { f = q->cmask & f; return f; }
-static inline int Cur(Q *q) { return has(q, q->e[q->cur].type); }
+static inline int has(Ring *q, int f) { f = q->pump_mask & f; return f; }
+static inline int Cur(Ring *q) { return has(q, q->e[q->ring_cursor].type); }
 
-static inline E *Find(Q *q) {
+static inline MsgSlot *Find(Ring *q) {
     u8 again;
     do {
         again = 0;
-        while (q->e[q->cur].used) {
-            if (++q->cur == 10) q->cur = 0;
-            if (q->cur == q->start) return 0;
+        while (q->e[q->ring_cursor].is_free) {
+            if (++q->ring_cursor == 10) q->ring_cursor = 0;
+            if (q->ring_cursor == q->ring_write) return 0;
         }
         {
-            E *e = &q->e[q->cur];
-            if (e->mask & q->accum) {
+            MsgSlot *e = &q->e[q->ring_cursor];
+            if (e->listeners & q->pump_bit) {
                 again = 1;
-                e->used = 1;
+                e->is_free = 1;
                 e->type = 1;
-                e->x9 = 0;
-                q->count--;
+                e->flag = 0;
+                q->ring_live--;
             } else {
-                e->mask |= q->accum;
+                e->listeners |= q->pump_bit;
                 if (!Cur(q)) {
                     again = 1;
-                    if (++q->cur == 10) q->cur = 0;
-                    if (q->cur == q->start) return 0;
+                    if (++q->ring_cursor == 10) q->ring_cursor = 0;
+                    if (q->ring_cursor == q->ring_write) return 0;
                 }
             }
         }
     } while (again);
-    return &q->e[q->cur];
+    return &q->e[q->ring_cursor];
 }
 
-static inline E *First(Q *q) {
-    q->cur = q->start;
-    q->accum = 0;
+static inline MsgSlot *First(Ring *q) {
+    q->ring_cursor = q->ring_write;
+    q->pump_bit = 0;
     return Find(q);
 }
 
-static inline E *Next(Q *q) {
-    if (++q->cur == 10) q->cur = 0;
-    if (q->cur == q->start) return 0;
+static inline MsgSlot *Next(Ring *q) {
+    if (++q->ring_cursor == 10) q->ring_cursor = 0;
+    if (q->ring_cursor == q->ring_write) return 0;
     return Find(q);
 }
 
-static inline u8 okf(P *p) {
-    if (p->x340 >= p->x310->x5c || p->x341 >= p->x310->x61) return 1;
+static inline u8 okf(Character *p) {
+    if (p->health.muller_count_a >= p->health.stats->mullered_block_count || p->health.muller_count_b >= p->health.stats->totally_mullered_block_count) return 1;
     return 0;
 }
-void fn_801e22b8(O *o) {
-    E *e;
-    for (e = First(&o->x28->q); e != 0; e = Next(&o->x28->q)) {
+void fn_801e22b8(Machine *o) {
+    MsgSlot *e;
+    for (e = First(&o->manager->q); e != 0; e = Next(&o->manager->q)) {
         switch (e->type) {
         case 4:
-            o->x48 = sda2_m4b38;
-            if (okf(o->x2c) && e->x0) fn_800a0798((char *)e->x0 + 0x310, 0, 1);
+            o->delay = sda2_m4b38;
+            if (okf(o->fighter) && e->sender) fn_800a0798(&e->sender->health, 0, 1);
             break;
         case 2:
-            o->x3c = e->x0;
-            if (o->x3c == 0) {
-                if (o->x44 != 0 && (o->x44 != 5 || o->x28->x134 != 7)) {
-                    o->x38 = 0;
-                    o->x44 = 0;
+            o->target = e->sender;
+            if (o->target == 0) {
+                if (o->state != 0 && (o->state != 5 || o->manager->battle_mode_a != 7)) {
+                    o->timer = 0;
+                    o->state = 0;
                 }
             } else {
-                if (o->x44 != 1 && (o->x44 != 5 || o->x28->x134 != 7)) {
-                    o->x38 = 0;
-                    o->x44 = 1;
+                if (o->state != 1 && (o->state != 5 || o->manager->battle_mode_a != 7)) {
+                    o->timer = 0;
+                    o->state = 1;
                 }
-                o->x48 = sda2_m4b38;
+                o->delay = sda2_m4b38;
             }
             break;
         }

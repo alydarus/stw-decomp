@@ -1,4 +1,6 @@
-/* fn_801ed3c0 @ 801ed3c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_801ed3c0 @ 801ed3c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 8018b0fc clears the dirty byte and computes coefficients a and b from the time
+   interval, endpoints p0/p1 and tangents m0/m1. 8018af80 evaluates the same cubic.
  * Structural twin: 8018af80 (clean): the same curve object (fn_8018b0fc refreshes it when the byte at +0x20 is set),
  * the same clamping of the time to [+0x24, +0x28] and the same per-field copies at the ends. The twin evaluates the
  * cubic a*d^3 + b*d^2 + c*d + p; this one its slope, c + (2b + 3a*d)*d, with the factors 3 and 2 read from the
@@ -6,11 +8,10 @@
  * +0x5c. The vector operators build their results with the three-float constructor, so the temporaries are written
  * to the stack as in the DOL.
  * ORIGINAL READS AN UNSET VALUE: inside the range the result's w is never written; the DOL stores a saved float
- * register (f31) nothing set. For a PC port, store 0 there.
+ * register (f31) nothing set at GC 801ed534. For a PC port, store 0 there.
  * GC 801ed480 lfs f3, -0x7cfc(r13) references sda_m7cfc.
  * GC 801ed494 lfs f4, -0x7d00(r13) references sda_m7d00.
- * GC 801ed410 calls fn_8018b0fc at 8018b0fc.
- */
+ * GC 801ed410 calls fn_8018b0fc at 8018b0fc. */
 #include "match/ctx.h"
 
 struct V4 {
@@ -22,15 +23,15 @@ struct V4 {
 };
 
 struct C_8018b0fc {
-    V4 x0;
-    V4 x10;
-    u8 x20;
-    f32 x24;
-    f32 x28;
-    V4 x2c;
-    V4 x3c;
-    V4 x4c;
-    V4 x5c;
+    V4 a;
+    V4 b;
+    u8 dirty;
+    f32 startTime;
+    f32 endTime;
+    V4 p0;
+    V4 p1;
+    V4 m0;
+    V4 m1;
 };
 
 extern f32 sda_m7cfc;
@@ -38,22 +39,22 @@ extern f32 sda_m7d00;
 extern "C" void fn_8018b0fc(C_8018b0fc *c);
 
 extern "C" void fn_801ed3c0(C_8018b0fc *c, V4 *out, f32 *t) {
-    if (c->x20) {
+    if (c->dirty) {
         fn_8018b0fc(c);
     }
-    if (*t <= c->x24) {
-        out->x = c->x4c.x;
-        out->y = c->x4c.y;
-        out->z = c->x4c.z;
-        out->w = c->x4c.w;
-    } else if (*t >= c->x28) {
-        out->x = c->x5c.x;
-        out->y = c->x5c.y;
-        out->z = c->x5c.z;
-        out->w = c->x5c.w;
+    if (*t <= c->startTime) {
+        out->x = c->m0.x;
+        out->y = c->m0.y;
+        out->z = c->m0.z;
+        out->w = c->m0.w;
+    } else if (*t >= c->endTime) {
+        out->x = c->m1.x;
+        out->y = c->m1.y;
+        out->z = c->m1.z;
+        out->w = c->m1.w;
     } else {
-        f32 d = *t - c->x24;
-        V4 r = c->x4c + (c->x10 * sda_m7d00 + c->x0 * sda_m7cfc * d) * d;
+        f32 d = *t - c->startTime;
+        V4 r = c->m0 + (c->b * sda_m7d00 + c->a * sda_m7cfc * d) * d;
         out->x = r.x;
         out->y = r.y;
         out->z = r.z;

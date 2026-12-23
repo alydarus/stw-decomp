@@ -1,4 +1,7 @@
-/* 801e8314 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__15Entity_80331C60Fv */
+/* 801e8314 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__12LadonManagerFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Xbox ET_LADON_MANAGER (183). GC 80067ad0 case 183 -> 80270a80 constructs the 0xbac-byte
+   singleton at r13-0x6800. Case 176 (ET_LADON_MARKER) adds records via 8027059c -> 801e9290.
+   801e81f4 installs 80331c60, with 801e8314 at +0x7c. */
 //CPP
 #include "match/ctx.h"
 
@@ -28,15 +31,15 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
     u8 x1c;
     virtual ~Entity_8031B858() {}    /* 0x8009a544 */
 };
-struct Entity_80331C60 : Entity_8031B858 {    /* vtable 0x80331C60, constructor 0x801e81f4 */
+struct LadonManager : Entity_8031B858 {    /* vtable 0x80331C60, constructor 0x801e81f4 */
     virtual void f10();    /* 0x801ed70c */
     virtual void f14();    /* 0x801ed710 */
     virtual void Trigger(Entity *who);    /* 0x801ed714 */
     virtual void f1C();    /* 0x801ed718 */
     virtual void f20();    /* 0x801ed71c */
-    virtual ~Entity_80331C60();
+    virtual ~LadonManager();
 };
-extern Entity_80331C60 *sda_m6800;    /* set by the constructor */
-Entity_80331C60::~Entity_80331C60() {
+extern LadonManager *sda_m6800;    /* set by the constructor */
+LadonManager::~LadonManager() {
     sda_m6800 = 0;
 }

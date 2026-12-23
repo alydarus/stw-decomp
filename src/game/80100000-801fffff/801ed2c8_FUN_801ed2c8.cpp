@@ -1,7 +1,9 @@
-/* FUN_801ed2c8 @ 801ed2c8  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon draft, Claude Sonnet 5.5)
-   Writes x10 * 2 + x0 * 6 * dt to *out, with dt = *t - x24 clamped to [0, x28 - x24].
+/* FUN_801ed2c8 @ 801ed2c8  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon draft, Claude Sonnet 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 8018b0fc clears the dirty byte and computes coefficients a and b from the time
+   interval, endpoints p0/p1 and tangents m0/m1. 8018af80 evaluates the same cubic.
+   Writes 2b + 6a * dt to *out, with dt = *t - startTime clamped to [0, endTime - startTime].
    V4's three-argument constructor leaves w unset and the original provably copies that unset value:
-   the saved register f31 is never written in the function and is stored to out->w (stfs f31,0xc(r30)).
+   the saved register f31 is never written in the function and is stored to out->w (GC 801ed3a0).
    6.0f and 2.0f are loaded from .sdata (r13-0x7d04, r13-0x7d08). */
 //CPP
 #include "match/ctx.h"
@@ -14,12 +16,12 @@ struct V4 {
 };
 
 struct S801ed2c8 {
-    V4 x0;
-    V4 x10;
-    u8 x20;
+    V4 a;
+    V4 b;
+    u8 dirty;
     u8 pad21[3];
-    f32 x24;
-    f32 x28;
+    f32 startTime;
+    f32 endTime;
 };
 
 extern "C" f32 sda13_m7d04; /* 6.0f */
@@ -28,15 +30,15 @@ extern "C" void fn_8018b0fc(S801ed2c8 *self);
 
 extern "C" void fn_801ed2c8(S801ed2c8 *self, V4 *out, const f32 *t) {
     f32 dt;
-    if (self->x20) {
+    if (self->dirty) {
         fn_8018b0fc(self);
     }
-    dt = *t - self->x24;
-    if (*t <= self->x24) {
+    dt = *t - self->startTime;
+    if (*t <= self->startTime) {
         dt = 0.0f;
     }
-    if (*t >= self->x28) {
-        dt = self->x28 - self->x24;
+    if (*t >= self->endTime) {
+        dt = self->endTime - self->startTime;
     }
-    *out = (self->x10 * sda13_m7d08) + ((self->x0 * sda13_m7d04) * dt);
+    *out = (self->b * sda13_m7d08) + ((self->a * sda13_m7d04) * dt);
 }

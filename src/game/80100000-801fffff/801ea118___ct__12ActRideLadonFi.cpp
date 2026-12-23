@@ -1,4 +1,6 @@
-/* 801ea118 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__14Order_803318A4Fi */
+/* 801ea118 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12ActRideLadonFi; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Xbox ET_ACT_RIDE_LADON (177). GC 80067ad0 case 177 -> 80270640 -> 801ea118
+   constructs order 61 with table 803318a4, whose destructor at +0x7c is 801ed57c. */
 //CPP
 #include "match/ctx.h"
 
@@ -30,14 +32,14 @@ struct Order_803145bc : Order {
     Order_803145bc(int kind, Character *owner);    /* 0x8002ea68 */
     virtual ~Order_803145bc();
 };
-struct Order_803318A4 : Order_803145bc {    /* vtable 0x803318A4 */
+struct ActRideLadon : Order_803145bc {    /* vtable 0x803318A4 */
     int x54;
     Character *x58;
     Bits x5c;
-    Order_803318A4(int x);
-    virtual ~Order_803318A4();
+    ActRideLadon(int x);
+    virtual ~ActRideLadon();
 };
-Order_803318A4::Order_803318A4(int x) : Order_803145bc(61, 0), x54(x) {
+ActRideLadon::ActRideLadon(int x) : Order_803145bc(61, 0), x54(x) {
     x5c.b7 = 0;
     x2c[0] = 2;
     x2c[1] = 2;

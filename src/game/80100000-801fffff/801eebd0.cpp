@@ -1,15 +1,15 @@
-/* 801eebd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eebd0 */
+/* 801eebd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eebd0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Original unset w stores at GC 801eec70, 801eee1c and 801ef1e4. */
+/* 801ee918 and 801ef498 give the Swarm index and target layout. 8004c5d8
+   supplies the owner (position in character_generated.h). 8005f108 supplies the
+   hit normal stored at +0xf8. 8021d4f4 indexes the impact pool at manager +0x1f8. */
 //CPP
-#include "match/ctx.h"
-
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 /* Chain/rope target picker, "no target found" fallback (called from the exact 801ee918 when neither
    the linked actor nor a nearby one is usable). Types from the exact same-TU 801ee918 / 801ef5e0.
    1) aim direction: far from the owner's target (> 40 units) -> straight at it; else keep the stored
-      surface normal (x108.a0 set, a1 clear) or continue the chain (cur - prev, optionally y-limited),
+      surface normal (contactFlags.a0 set, a1 clear) or continue the chain (cur - prev, optionally y-limited),
       flattened in y by 0.1 and normalised;
    2) build a frame from the aim (right = up x dir, up' = dir x right) and pick a random point
       2..12 ahead, +-1.5 sideways, +-0.25 up;
@@ -35,26 +35,26 @@ struct M {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct Tg { char p[0x14]; f32 x14, x18, x1c; };
-struct T { char p[6]; u16 x6; };
-struct S { char p[0x10]; T *x10; u32 x14; char p18; F8 x19; char p1a[2]; };
-struct O {
-    S s[8];
-    Tg *xe0;
-    u8 xe4;
+struct Tg { char p[0x14]; f32 pos_x, pos_y, pos_z; };
+struct T { char p[6]; u16 uid; };
+struct Tgt { char p[0x10]; T *unit; u32 serial; char p18; F8 flags; char p1a[2]; };
+struct Swarm {
+    Tgt s[8];
+    Tg *owner;
+    u8 index;
     char pe5[3];
-    u32 xe8, xec;
-    f32 xf0;
-    u8 xf4;
+    u32 steps, hits;
+    f32 timer;
+    u8 active;
     char pf5[3];
-    V4 xf8;
-    F8 x108;
+    V4 normal;
+    F8 contactFlags;
 };
 struct Hit { V4 pos; V4 *n; char p14[0xc]; };
 extern "C" {
-u8 fn_801ef5a8(O *, u8);
-void fn_801ef5e0(S *, V4 *);
-void fn_801ef7b8(S *, V4 *);
+u8 fn_801ef5a8(Swarm *, u8);
+void fn_801ef5e0(Tgt *, V4 *);
+void fn_801ef7b8(Tgt *, V4 *);
 f32 fn_80012ad0(f32 *);
 f32 fn_80206100(void *);
 u8 fn_8005f108(void *, f32, const V4 *, const V4 *, Hit *, int, int);
@@ -63,7 +63,9 @@ f32 fn_8007c188(char *);
 void fn_800e0028(char *, V4 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 extern void *sda_m7538;
-extern char *sda_m69c0;
+struct Pool { int capacity, count; char p8[4]; void **entries; };
+struct Groups { char p0[0x1f8]; Pool impacts; };
+extern Groups *sda_m69c0;
 extern char sda_m6630;
 extern char sda_m662c;
 extern char D_8038d9e0[];
@@ -86,7 +88,7 @@ static inline void Transform(const M &m, V4 *v) {
     v->z = m.m[2][3] + (x * m.m[2][0] + y * m.m[2][1] + z * m.m[2][2]);
 }
 
-extern "C" void fn_801eebd0(O *o)
+extern "C" void fn_801eebd0(Swarm *o)
 {
     M m;
     Hit hit;
@@ -100,26 +102,26 @@ extern "C" void fn_801eebd0(O *o)
     V4 z;
     f32 w; /* ORIGINAL READS UNSET VALUE: never set; the DOL stores the unwritten f31 to d.w, dir.w and res.w
               (0x801eec70, 0x801eee1c, 0x801ef1e4; fix for PC port) */
-    u8 cur = fn_801ef5a8(o, o->xe4);
+    u8 cur = fn_801ef5a8(o, o->index);
     u8 prev = fn_801ef5a8(o, cur);
     u8 far;
     fn_801ef5e0(&o->s[cur], &p);
-    Tg *tg = o->xe0;
+    Tg *tg = o->owner;
     far = 0;
     V4 *r = &dir;    /* aim direction */
-    set4(&d, tg->x14 - p.x, tg->x18 - p.y, tg->x1c - p.z, w);
+    set4(&d, tg->pos_x - p.x, tg->pos_y - p.y, tg->pos_z - p.z, w);
     if (LengthSq(&d) > 1600.0f) {
         Normalize(&d);
         far = 1;
         cp(r, &d);
     } else {
-        if (o->x108.a0 && !o->x108.a1) {
-            cp(r, &o->xf8);
+        if (o->contactFlags.a0 && !o->contactFlags.a1) {
+            cp(r, &o->normal);
         } else {
             fn_801ef5e0(&o->s[prev], &q);
             f32 &y = r->y;
             set4(r, p.x - q.x, p.y - q.y, p.z - q.z, w);
-            if (o->x108.a1) y = fn_80012ad0(&y);
+            if (o->contactFlags.a1) y = fn_80012ad0(&y);
         }
         r->y *= 0.1f;
         /* written out here: this square root uses stack slot 0xc (0x801eeecc), the one inside Normalize() slot 8 (0x801eece8) */
@@ -148,16 +150,16 @@ extern "C" void fn_801eebd0(O *o)
     v.x = 3.0f * fn_80206100(&sda_m6630) - 1.5f;
     v.y = 0.5f * fn_80206100(&sda_m6630) - 0.25f;
     Transform(m, &v);
-    o->x108.a0 = 0;
-    o->x108.a1 = 0;
+    o->contactFlags.a0 = 0;
+    o->contactFlags.a1 = 0;
     if (!far && fn_8005f108(sda_m7538, 0.0f, &p, &v, &hit, 1, 0)) {
         set4(&res, hit.pos.x, hit.pos.y, hit.pos.z, hit.pos.w);
         V4 *n = hit.n;
-        o->xf8.x = n->x;
-        o->xf8.y = n->y;
-        o->xf8.z = n->z;
-        o->xf8.w = n->w;
-        o->x108.a0 = 1;
+        o->normal.x = n->x;
+        o->normal.y = n->y;
+        o->normal.z = n->z;
+        o->normal.w = n->w;
+        o->contactFlags.a0 = 1;
     } else {
         res.z = p.z + v.z;
         res.y = p.y + v.y;
@@ -169,15 +171,15 @@ extern "C" void fn_801eebd0(O *o)
     f32 h = fn_8005fef4(sda_m7538, &t);
     if (h > res.y) {
         res.y = 0.5f + h;
-        o->x108.a0 = 1;
-        o->x108.a1 = 1;
+        o->contactFlags.a0 = 1;
+        o->contactFlags.a1 = 1;
     }
-    if (o->x108.a0) {
+    if (o->contactFlags.a0) {
         fn_800e0028(D_8038d9e0, &res, fn_8007c188(&sda_m662c));
         z.x = 0.0f;
         z.y = 0.0f;
         z.z = 0.0f;
-        fn_8021d4f4(sda_m69c0 + 0x1f8, &res, 0xd, 1, 0, &z);
+        fn_8021d4f4(&sda_m69c0->impacts, &res, 0xd, 1, 0, &z);
     }
-    fn_801ef7b8(&o->s[o->xe4], &res);
+    fn_801ef7b8(&o->s[o->index], &res);
 }
