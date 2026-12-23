@@ -1,4 +1,4 @@
-/* fn_8028d224 @ 8028d224  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised by GPT-6.3 Astra) */
+/* fn_8028d224 @ 8028d224  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised by GPT-6.3 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Per-frame update of a cutscene entity. A waiting start goes through when the cutscene is of kind 1, when the player's
    activity allows it and no cutscene is current, or when the current one is of kind 0. Then the start or end effect is
    played once, and a cutscene that can be skipped is ended by a new press of pad bit 0x01 after its skip time.
@@ -8,7 +8,9 @@
    - Fields: 8028d0e0 copies +0x24 and +0x34 from the level data and gives &+0x3c and &+0x40 to 8018383c, which looks
      effects up by name. 8028d190 sets +0x38 on activation. 8028d47c makes the cutscene current (8028f0ac), sets +0x39 and
      +0x3a, and +0x44 = time now + a constant. Here +0x39 chooses between the effects at +0x3c and +0x40.
-   - +0x34 is a signed kind code (0 and 1 tested here, 2 there): 8028f11c..8028f12c tests 2 with cmpwi.
+   - CutsceneKind is inferred from the switch on +0x34 at 8028f11c..8028f12c, reached via 8028d49c.
+     The matched source of 8028f0ac handles 2 and groups 0 and 1 together. Omitting both lower cases
+     loses the bge at 8028f128 (76 words vs 77). Here 8028d244..48 tests 1 and 8028d290..94 tests 0.
    - D_804575a0 +0 is the current cutscene: 8028f0ac stores its argument there, Xbox 0x115670 clears it.
    - pad tables D_80385970 (now) and D_80385940 (before), pad index behind an input object whose +4 is negative without a
      pad: as in the published 8002b7f4 and 8016a910. D_80360434[0] is the time now (published 80037584).
@@ -18,9 +20,8 @@
    - GC 8028d400..8028d414 consumes the returned entity via slot +0xe0 (Xbox 0x11cc00, +0xd8).
    - GC 8028d420..8028d434 forwards the second lookup result to 800dc268 without a null check.
    - GC 8028d438..8028d450 passes the same effect pointers as the virtual calls above to 8015a880.
-   - Grey area, `s32 kind`: the SDK s32 (signed long), as in the published 801dc768. MWCC keeps an s32 local that is compared
-     with a literal; with int the load is folded into the test and 5 register numbers differ (DOL 8028d27c..a0: flag r0,
-     kind r3). It is one ordinary load and one ordinary compare, no enum. */
+   - The labels are unknown. The local is inferred from 8028d27c..8028d2a0 (flag r0, kind r3).
+     With int, five instructions differ in register allocation. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
 #include "include/entity_iface_803145bc.h"
@@ -39,11 +40,13 @@ struct Effect {
 
 typedef Class_v80316cf0 Entity;
 
+enum CutsceneKind { CUTSCENE_KIND_0, CUTSCENE_KIND_1, CUTSCENE_KIND_2 };
+
 struct Cutscene {
     char p0[0x24];
     u8 can_skip;
     char p25[0x34 - 0x25];
-    s32 kind;
+    CutsceneKind kind;
     u8 start_waiting;
     u8 playing;
     u8 effect_waiting;
@@ -59,11 +62,11 @@ struct CurrentCutscene {
 
     bool is_kind_0() const
     {
-        s32 kind;
+        CutsceneKind kind;
         bool r = false;
         if (cutscene) {
             kind = cutscene->kind;
-            if (kind == 0)
+            if (kind == CUTSCENE_KIND_0)
                 r = true;
         }
         return r;
@@ -115,7 +118,7 @@ static inline u8 pressed_b7(Input *in)
 extern "C" void fn_8028d224(Cutscene *t)
 {
     if (t->start_waiting) {
-        if (t->kind == 1 || (D_80358f58.player->activity_flags.b1 && !D_804575a0.cutscene) || D_804575a0.is_kind_0()) {
+        if (t->kind == CUTSCENE_KIND_1 || (D_80358f58.player->activity_flags.b1 && !D_804575a0.cutscene) || D_804575a0.is_kind_0()) {
             if (D_804575a0.cutscene)
                 fn_8028f28c(&D_804575a0, t);
             fn_8028d47c(t);

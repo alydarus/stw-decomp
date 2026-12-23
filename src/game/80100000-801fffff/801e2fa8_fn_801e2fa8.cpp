@@ -1,4 +1,4 @@
-/* fn_801e2fa8 @ 801e2fa8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review edits by Codex GPT-6.3 Astra) */
+/* fn_801e2fa8 @ 801e2fa8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review edits by Codex GPT-6.3 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Post message 0x80000 with a value and an on byte. The byte is 0 when bit 0x80 of the owner's +0x352 is set.
    Xbox 0xb47d0 is this function as a manager method: cancel 0x6eb60 at 0xb47e0, then one of two calls to the
    send 0x6ebc0 (0xb4800, 0xb481b), both with manager+8. Owner +0xfc as in combat_note_ring.h.
@@ -7,8 +7,11 @@
    One ring cancel serves both the initial test (801e2fd4) and send (Xbox 0x6ebd4). Both branches use one ring send.
    The first names the ring directly (801e3038..801e303c). The second uses a manager method (801e3160..801e3164).
    These access paths are inferred from the different base registers. Manager methods follow combat_note_ring.h.
-   Signed dispatch at 80127304 and 80136c0c supports s32 for the slot type and its local (801e2fec).
-   The SDK spelling, int parameters and local declaration order are inferred.
+   NoteType is inferred from the switches on slot +0xc at 80136c0c..80136cac and 80127304..80127368.
+   The first handles 0x4000000 and 0x80000 (80136c94..80136cac). The second handles 0x8000000
+   (8012735c..80127364), posted to this ring at 801e29dc..801e29f0. Cancellation can read any live type.
+   A freed slot gets 1 (801e2ffc..801e3008 and 80226df4..80226e00). The original labels are unknown.
+   The local and declaration order are inferred. With int the test differs in register allocation.
    The diagnostic uses the external pool at 80302ac0 + 0x1a2 (801e312c..801e3134 and 801e3254..801e325c).
    The 0x172 format bytes and 0x30 unit bytes follow 801e2838. The diagnostic takes 93 bytes with its terminator.
    The initial slot index is unchecked at 801e30ac..801e30c0 and Xbox 0x6ebf0..0x6ebf6.
@@ -32,6 +35,14 @@ s32 fn_8007bb7c(void);
 namespace {
 struct Character;
 
+/* A live note carries one bit of the posted mask. */
+enum NoteType {
+    NOTE_1 = 1,
+    NOTE_80000 = 0x80000,
+    NOTE_4000000 = 0x4000000,
+    NOTE_8000000 = 0x8000000
+};
+
 struct Note {
     int value;
     u8 on;
@@ -39,8 +50,8 @@ struct Note {
     u8 is_free;
     u8 flag;
     u8 pa[2];
-    s32 type;
-    s32 listeners;
+    NoteType type;
+    int listeners;
 };
 
 struct NoteRing {
@@ -50,16 +61,16 @@ struct NoteRing {
     u8 live;
     s8 write;
 
-    void cancel(int wanted)
+    void cancel(NoteType wanted)
     {
-        s32 type;
+        NoteType type;
         int k;
         for (k = 0; k < 10; k++) {
             if (note[k].is_free == 0) {
                 type = note[k].type;
                 if (type == wanted) {
                     note[k].is_free = 1;
-                    note[k].type = 1;
+                    note[k].type = NOTE_1;
                     note[k].flag = 0;
                     live--;
                     break;
@@ -68,7 +79,7 @@ struct NoteRing {
         }
     }
 
-    Note *send(int type)
+    Note *send(NoteType type)
     {
         if (posted & type)
             cancel(type);
@@ -105,13 +116,13 @@ struct CombatManager {
     char pe0[0xfc - 0xe0];
     Character *owner;
 
-    void drop(int type)
+    void drop(NoteType type)
     {
         NoteRing *r = &ring;
         r->cancel(type);
     }
 
-    Note *send(int type)
+    Note *send(NoteType type)
     {
         NoteRing *r = &ring;
         return r->send(type);
@@ -129,15 +140,15 @@ struct Character {
 extern "C" void fn_801e2fa8(CombatManager *m, u8 value, u8 on)
 {
     if (m->x0 == 0)
-        m->drop(0x80000);
+        m->drop(NOTE_80000);
     if (!m->owner->flags.b80) {
         NoteRing *r = &m->ring;
-        Note *n = r->send(0x80000);
+        Note *n = r->send(NOTE_80000);
         n->value = value;
         n->on = on;
         n->flag = 1;
     } else {
-        Note *n = m->send(0x80000);
+        Note *n = m->send(NOTE_80000);
         n->value = value;
         n->on = 0;
         n->flag = 1;
