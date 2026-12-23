@@ -8,7 +8,8 @@ struct G4 { float a, b, c, d, e; };
 extern G4 gG;
 static inline float yawTo(Owner *a, Owner *b) { return (float)fn_802d1ea0(b->v.x - a->v.x, b->v.z - a->v.z); }
 struct Tgt { float x, y, z; };
-struct L1 { char p[8]; float x8; };
+struct Clip { char p[8]; float duration; };
+struct ClipTable { char p0[0xc]; Clip *clips[0x184]; };    /* Skeleton anim_data (skeleton_generated.h) */
 struct A : Activity {
     Owner **x10; float *x14; float x18;
     void f();
@@ -34,6 +35,6 @@ void A::f() {
     } else {
         Owner *o = owner;
         if (o->state != 0x1a) return;
-        if ((*(L1 **)(o->x188 + 0x1d0))->x8 >= *x14) loop(o, 0x71);
+        if (((ClipTable *)o->x188)->clips[0x71]->duration >= *x14) loop(o, 0x71);
     }
 }

@@ -70,6 +70,7 @@ struct Activity {
         x1.b3 = 1;
     }
 };
+struct Health { char p0[0xa]; short hp; char pc[0x44 - 0xc]; };    /* health_generated.h */
 struct Fighter {
     char p0[0xbc];
     Keys *keys;
@@ -81,9 +82,9 @@ struct Fighter {
     Bits flags236;
     char p237[0x24c - 0x237];
     Activity activity;
-    char p24e[0x31a - 0x24e];
-    short health;
-    char p31c[0x53c - 0x31c];
+    char p24e[0x310 - 0x24e];
+    Health health;
+    char p354[0x53c - 0x354];
     u32 brain;
     char p540[4];
     int loot;
@@ -109,21 +110,28 @@ struct DebugMenu {
 struct Game { char p0[0x234]; Bits x234; char p235[0x34c - 0x235]; int damage; };
 struct MenuText { char text[0x40]; };
 struct Spawner { virtual char *Name(); };
-extern char D_80358f58[], D_803a871c[], D_803a64dc[], D_803c8678[], D_803849c8[], D_803c2e54[];
+/* camera controller at 803a871c, only what is used here */
+struct CameraControl { char p0[0x50]; char x50[8]; int x58; char *x5c; };
+struct Camera { char p0[0x1c]; Vec4 eye; char p2c[0x74 - 0x2c]; Vec4 x74; };    /* eye as in match/camera.h */
+struct World { char p0[8]; Game *player; };    /* 80358f58 */
+struct Replay { char p0[0x18]; int x18; };
+extern char D_80358f58[], D_803a64dc[], D_803c8678[], D_803c2e54[];
+extern CameraControl D_803a871c;
+extern Camera D_803849c8;
 extern char D_80448bc0[], D_80447ecc[], D_8035b330[], D_803a7b14[];
 extern MenuText D_8031d160[];
 extern char D_8031cd20[][0x1f];
 extern u32 D_804575a0[];
 extern Fighter *sda13_m7708;
 extern int sda13_m69c0, sda13_m7538, sda13_m7504;
-extern u32 sda13_m6030;
+extern Replay *sda13_m6030;
 extern float sda13_m7e08;
 extern u8 sda13_m65fa;
 extern u8 sda13_m7068;
 extern "C" {
 int fn_800eabb8(DebugMenu *, int, int);
-void fn_801471d8(char *, char *);
-void fn_801470b0(char *);
+void fn_801471d8(CameraControl *, char *);
+void fn_801470b0(CameraControl *);
 void fn_80043d1c(void);
 void fn_80163904(int, Fighter *);
 double cos(double);
@@ -140,12 +148,12 @@ void fn_80206810(int);
 void fn_80223a84(float, int, Vec4 *, int);
 void fn_800714f0(int, Vec4 *, int, Vec4 *, int, int, int, float);
 void fn_801eda30(int, int);
-void fn_801480b8(char *, char *, Vec4 *);
-void fn_80147e50(char *);
-void fn_80147db8(char *);
+void fn_801480b8(CameraControl *, Vec4 *, Vec4 *);
+void fn_80147e50(CameraControl *);
+void fn_80147db8(CameraControl *);
 void fn_8016d204(char *);
 void fn_8005c908(char *);
-void fn_800a2310(int);
+void fn_800a2310(Health *);
 u8 fn_800570d0(Keys *);
 void fn_8006cfc0(int);
 void fn_800570b0(Keys *);
@@ -175,7 +183,7 @@ void Entity_set_enabled(Spawner *, int);
 }
 /* a getter of its own: the DOL reads the flag byte again for it (0x800eb078) */
 static inline u8 IsBlocked(const Fighter *f) { return f->flags233.b0; }
-#define GM (*(Game **)(D_80358f58 + 8))
+#define GM (((World *)D_80358f58)->player)
 /* fills the twenty places of the page with the names of the spawners */
 inline void ListSpawners(DebugMenu *menu) {
     u32 slot, i;
@@ -215,16 +223,16 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     }
     if (item == CameraFollow) {
         if (menu->on[FreeCamera]) {
-            fn_801471d8(D_803a871c, D_803a871c + 0x50);
+            fn_801471d8(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
-                fn_801470b0(D_803a871c);
+                fn_801470b0(&D_803a871c);
                 if (GM->x234.b6) fn_80043d1c();
             }
         }
         menu->on[FreeCamera] = 0;
         fn_800eabb8(menu, FreeCamera, 1);
-        if (menu->on[CameraFollow] && menu->target) fn_80163904(*(int *)(D_803a871c + 0x58), ((DebugMenu *)D_803a64dc)->target);
-        else fn_80163904(*(int *)(D_803a871c + 0x58), sda13_m7708);
+        if (menu->on[CameraFollow] && menu->target) fn_80163904(D_803a871c.x58, ((DebugMenu *)D_803a64dc)->target);
+        else fn_80163904(D_803a871c.x58, sda13_m7708);
     }
     if (item == KeepReset) {
         menu->on[KeepReset] = 0;
@@ -261,8 +269,8 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == KillTarget && menu->on[KillTarget]) {
         if (menu->target && menu->target->brain && !menu->target->flags233.b1) {
             menu->target->flags236.b0 = 1;
-            if (menu->target->flags234.b0) fn_8004bd64(menu->target, 4, sda13_m7708, menu->target->health, 0);
-            else fn_8004bd64(menu->target, 2, sda13_m7708, menu->target->health, 0);
+            if (menu->target->flags234.b0) fn_8004bd64(menu->target, 4, sda13_m7708, menu->target->health.hp, 0);
+            else fn_8004bd64(menu->target, 2, sda13_m7708, menu->target->health.hp, 0);
         }
         menu->wait = 10;
     }
@@ -272,7 +280,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) {
             c->activity.Release();
-            fn_80020ddc(&menu->target->activity, *(char **)(D_803a871c + 0x5c) + 0x10);
+            fn_80020ddc(&menu->target->activity, D_803a871c.x5c + 0x10);
         }
     }
     if (item == BurnTarget && menu->on[BurnTarget]) {
@@ -301,7 +309,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == GibTarget && menu->on[GibTarget]) {
         if (menu->target && menu->target->brain && !menu->target->flags233.b1) {
             menu->target->flags236.b0 = 1;
-            fn_800468e0(menu->target, menu->target->health, sda13_m7708, 0);
+            fn_800468e0(menu->target, menu->target->health.hp, sda13_m7708, 0);
             if (menu->target->flags233.b1) {
                 fn_800404ac(sda13_m7708);
                 fn_80053c74(menu->target);
@@ -333,14 +341,14 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         fn_800eabb8(menu, FreeCamera, 1);
         if (menu->on[FixedCamera]) {
             Vec4 t;
-            Vec4 *a = (Vec4 *)(D_803849c8 + 0x1c);
-            Vec4 *b = (Vec4 *)(D_803849c8 + 0x74);
+            Vec4 *a = &D_803849c8.eye;
+            Vec4 *b = &D_803849c8.x74;
             t.z = a->z + b->z;
             t.y = a->y + b->y;
             t.x = a->x + b->x;
-            fn_801480b8(D_803a871c, D_803849c8 + 0x1c, &t);
+            fn_801480b8(&D_803a871c, &D_803849c8.eye, &t);
         } else {
-            fn_80147e50(D_803a871c);
+            fn_80147e50(&D_803a871c);
         }
     }
     if (item == DebugLines) menu->x799 = menu->on[DebugLines];
@@ -348,18 +356,18 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         menu->on[CameraFollow] = 0;
         fn_800eabb8(menu, FreeCamera, 1);
         if (menu->on[FreeCamera]) {
-            fn_80147db8(D_803a871c);
+            fn_80147db8(&D_803a871c);
         } else {
-            fn_801471d8(D_803a871c, D_803a871c + 0x50);
+            fn_801471d8(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
-                fn_801470b0(D_803a871c);
+                fn_801470b0(&D_803a871c);
                 if (GM->x234.b6) fn_80043d1c();
             }
         }
     }
     if (item == OneHitKills) {
         if (menu->on[item]) {
-            fn_800a2310((int)sda13_m7708 + 0x310);
+            fn_800a2310(&sda13_m7708->health);
         } else {
             fn_8016d204(D_803c2e54);
             fn_8005c908(D_80358f58);
@@ -525,7 +533,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (!((u8 *)D_80447ecc)[0x20d]) {
         char *m = "MOVIE.LRF";
         if (item == StartRecording) {
-            fn_8023f298(D_80447ecc, m, sda13_m6030 ? *(int *)(sda13_m6030 + 0x18) : -1);
+            fn_8023f298(D_80447ecc, m, sda13_m6030 ? sda13_m6030->x18 : -1);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayChecked) {
             fn_8023f2c4(D_80447ecc);

@@ -86,7 +86,7 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
     off = 0;
     kp = &sda2_m6a28;
     for (; i < cnt; i++, off += 0x1c) {
-        if (stricmp(*(int *)((char *)recs + off + 4), kp->name) == 0) {
+        if (stricmp(((Rec *)((char *)recs + off))->a4, kp->name) == 0) {
             fn_800bc6a8(o->x2c, (Rec *)((char *)cfg->recs + off));
             break;
         }

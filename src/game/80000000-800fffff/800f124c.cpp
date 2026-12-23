@@ -110,7 +110,7 @@ void Label::Draw(Label *chosen) {
                     shownNumber = n->number;
                     text = found->text;
                 } else {
-                    sprintf(missing, D_802fa2b8 + 0x23f);
+                    sprintf(missing, &D_802fa2b8[0x23f]);
                     text = missing;    /* a local, and kept after the return: 0x800f13a8 */
                 }
                 Remove();

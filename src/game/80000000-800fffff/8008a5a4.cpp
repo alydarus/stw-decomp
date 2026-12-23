@@ -1,8 +1,6 @@
 /* 8008a5a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008a5a4 */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -17,7 +15,8 @@ struct V4 {
 struct Hit { V4 p; V4 *n; char p14[6]; short id; char p1c[8]; };
 struct S8c { char p[0xa8]; f32 xa8; };
 struct O { char p[0x78]; f32 x78; char p7c[0x8c - 0x7c]; S8c *x8c; };
-extern char D_8038f4f4[];
+struct Counters { char p0[0x13904]; u16 x13904, x13906; };
+extern Counters D_8038f4f4;
 extern "C" {
 extern int sda_m7538;
 u8 fn_8005f5f8(f32, int, V4 *, V4 *, Hit *, int *);
@@ -41,8 +40,8 @@ extern "C" u8 fn_8008a5a4(f32 k, const O *o, const V4 *from, const V4 *to, short
             break;
         }
         *cnt -= flag;
-        if (sel) *(u16 *)(D_8038f4f4 + 0x13906) += flag;
-        else *(u16 *)(D_8038f4f4 + 0x13904) += flag;
+        if (sel) D_8038f4f4.x13906 += flag;
+        else D_8038f4f4.x13904 += flag;
         if (!r) break;
         if (out.id != a && out.id != b) break;
         if (out.n->x * out.n->x + out.n->z * out.n->z < 0.5f) {} else break;
