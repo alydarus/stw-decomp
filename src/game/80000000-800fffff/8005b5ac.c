@@ -1,4 +1,4 @@
-/* 8005b5ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005b5ac */
+/* 8005b5ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005b5ac; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -19,10 +19,10 @@ extern void *fn_80095504(void *);
 extern void *fn_800959b4(void *);
 extern void *fn_80096084(void *, int);
 extern void *fn_80096528(void *);
-extern void *fn_80096ca4(void *);
-extern void *fn_80097504(void *, int, int);
-extern void *fn_80097b68(void *, int, int, int);
-extern void *fn_80098304(void *, int, int, int);
+extern void *__ct__8AresKindFv(void *);
+extern void *__ct__9TalosKindFii(void *, int, int);
+extern void *__ct__13Kind_8031B168Fiii(void *, int, int, int);
+extern void *__ct__10CastorKindFiii(void *, int, int, int);
 extern void fn_80060c50(void *);
 extern void fn_8003c3dc(char *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec560
@@ -86,7 +86,7 @@ void fn_8005b5ac(O *o, u32 type, int flag) {
         break;
     case 52:
         p = new_(0xb54);
-        if (p) p = fn_80096ca4(p);
+        if (p) p = __ct__8AresKindFv(p);
         o->arr[o->xa4] = p;
         break;
     case 16:
@@ -106,7 +106,7 @@ void fn_8005b5ac(O *o, u32 type, int flag) {
         break;
     case 76:
         p = new_(0x7c8);
-        if (p) p = fn_80097504(p, type, 0);
+        if (p) p = __ct__9TalosKindFii(p, type, 0);
         o->arr[o->xa4] = p;
         break;
     case 9:
@@ -126,27 +126,27 @@ void fn_8005b5ac(O *o, u32 type, int flag) {
         break;
     case 15: case 18: case 78:
         p = new_(0xf5c);
-        if (p) p = fn_80097b68(p, type, 0xb, 1);
+        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 0xb, 1);
         o->arr[o->xa4] = p;
         break;
     case 14:
         p = new_(0x15a4);
-        if (p) p = fn_80098304(p, type, 0xb, 1);
+        if (p) p = __ct__10CastorKindFiii(p, type, 0xb, 1);
         o->arr[o->xa4] = p;
         break;
     case 55:
         p = new_(0xf5c);
-        if (p) p = fn_80097b68(p, type, 5, 0);
+        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 5, 0);
         o->arr[o->xa4] = p;
         break;
     case 17: case 51:
         p = new_(0xf5c);
-        if (p) p = fn_80097b68(p, type, 4, 0);
+        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 4, 0);
         o->arr[o->xa4] = p;
         break;
     case 25: case 49: case 50:
         p = new_(0xf5c);
-        if (p) p = fn_80097b68(p, type, 0, 0);
+        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 0, 0);
         o->arr[o->xa4] = p;
         break;
     case 12: case 13: case 20: case 23: case 24: case 31: case 33: case 34: case 35: case 36: case 37: case 40: case 46: case 48: case 70: case 71: case 74: case 75:

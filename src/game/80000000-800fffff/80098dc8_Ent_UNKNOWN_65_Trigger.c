@@ -1,14 +1,28 @@
-/* Ent_UNKNOWN_65_Trigger @ 80098dc8 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
-typedef struct W2 { char p[0x74]; int x74; char q[0x8c - 0x78]; char *x8c; } W2;
-extern W2 *sda13_m69c0;
-extern int fn_80216f88(void *, int);
-extern void fn_80216cf4(void *, float *, float);
+/* Ent_UNKNOWN_65_Trigger @ 80098dc8 EXACT GC/2.7 -O4,s -str pool (hand, smA.py); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   GC 80098e1c passes sp+8 with only xyz written. At 80216dc8 the callee reads unset w from sp+0x14 in the caller and copies it at 80216dd8.
+   Vtable slot +0x18 of 0x8031B984. Takes the next object of the pool at +0x74 of the world object and starts it at a fixed
+   point, as the first part of 80099928. The pool fields are the ones 80216f88 uses. */
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef float f32;
+typedef struct Vec4 { f32 x, y, z, w; } Vec4;
+typedef struct Effect_80217a68 { char p0[0x900]; } Effect_80217a68;
+/* Effect_80217a68: constructor 80217a68, destructor 80217844, stride 0x900 at the call site.
+   0x80216f88 hands out the next unused one and returns its number, -1 when all are in use; 0x80217314 takes all back */
+typedef struct EffectPool { char p0[0x10]; int size, used; Effect_80217a68 *items; Effect_80217a68 **order; } EffectPool;
+typedef struct World { char p0[0x74]; EffectPool effects; } World;
+extern World *sda_m69c0;
+extern int fn_80216f88(EffectPool *, int);
+extern f32 fn_80216cf4(Effect_80217a68 *, const Vec4 *at, f32 time);
 void fn_80098dc8(void) {
-    float v[3];
-    W2 *w;
+    Vec4 at;
+    World *world;
     int i;
-    v[0] = 48.0f; v[1] = -120.0f; v[2] = 16.0f;
-    w = sda13_m69c0;
-    i = fn_80216f88((char *)w + 0x74, 0);
-    if (i != -1) fn_80216cf4(w->x8c + i * 0x900, v, 3.0f);
+    at.x = 48.0f;
+    at.y = -120.0f;
+    at.z = 16.0f;
+    world = sda_m69c0;
+    i = fn_80216f88(&world->effects, 0);
+    if (i != -1) fn_80216cf4(&world->effects.items[i], &at, 3.0f);
 }

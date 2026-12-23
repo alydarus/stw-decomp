@@ -1,7 +1,11 @@
-/* FUN_80098088 @ 80098088  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-void fn_80098088(void *arg0, u32 arg1) {
-    if ((u32) M2C_FIELD(arg0, u32 *, 0xF58) == 0U) {
-        M2C_FIELD(arg0, u32 *, 0xF58) = arg1;
-    }
+/* FUN_80098088 @ 80098088  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Vtable slot +0x50 of 0x8031B168: keeps a character that is already set up, if there is none yet (callers 8005c328 and
+   8005c524, when a character changes its kind). character: the field that 80098028 clears. */
+typedef struct Character Character;
+typedef struct Kind_8031B168 {
+    char p0[0xf58];
+    Character *character;    /* only one at a time */
+} Kind_8031B168;
+void fn_80098088(Kind_8031B168 *kind, Character *c) {
+    if (kind->character == 0) kind->character = c;
 }

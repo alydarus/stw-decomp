@@ -1,9 +1,9 @@
-/* 80098e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80098e34 */
-#include "match/ctx.h"
+/* 80098e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80098e34; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   target_id: 80099928 looks up the entity with the number stored here (8006a218). The layout is that of Entity_8031B72C. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct { char p[0x3c]; int x3c; char q[0x4c - 0x40]; B8 f; char r[3]; char sub[8]; } O;
+typedef struct { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } B8;
+typedef struct { char p[0x3c]; int target_id; char q[0x4c - 0x40]; B8 flags4c; char r[3]; char sound[8]; } Entity_8031B72C;
 extern void fn_8018383c(const char *, void *, int);
 extern void fn_8015f5c4(void *, const char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4638
@@ -15,9 +15,9 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-void fn_80098e34(O *o, int v, u8 fl) {
-    o->x3c = v;
-    o->f.b5 = fl;
-    fn_8018383c("MEDUSA_BEAM_SOUND", o->sub, 0);
-    fn_8015f5c4(o->sub, "MEDUSA_BEAM_SOUND");
+void fn_80098e34(Entity_8031B72C *e, int target_id, u8 fl) {
+    e->target_id = target_id;
+    e->flags4c.b2 = fl;
+    fn_8018383c("MEDUSA_BEAM_SOUND", e->sound, 0);
+    fn_8015f5c4(e->sound, "MEDUSA_BEAM_SOUND");
 }
