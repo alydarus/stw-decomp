@@ -1,13 +1,22 @@
-/* fn8018fe78 @ 8018fe78  EXACT GC/2.7 -O4,s -str pool (worker H2) */
+/* fn8018fe78 @ 8018fe78  EXACT GC/2.7 -O4,s -str pool (worker H2); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801912f0 skips hidden ballistas. 8018fce0 sets hidden and calls here. 8006a218 looks up the entity by index. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
+
+typedef struct {
+    u8 pad[0xfc];
+    s32 entityIndex;
+    u8 pad100[0x1b1 - 0x100];
+    u8 hidden;
+} Ballista3;
+
 extern char D_8035b330[];
-void *fn_8006a218(char *d, s32 v);
-void fn_80066724(void *a, s32 b);
-void fn_8018fe78(char *p) {
-    if (*(u8 *)(p + 0x1b1) != 0) {
-        fn_80066724(fn_8006a218(D_8035b330, *(s32 *)(p + 0xfc)), 0);
+void *fn_8006a218(char *, s32);
+void fn_80066724(void *, s32);
+
+void fn_8018fe78(Ballista3 *ballista) {
+    if (ballista->hidden) {
+        fn_80066724(fn_8006a218(D_8035b330, ballista->entityIndex), 0);
     } else {
-        fn_80066724(fn_8006a218(D_8035b330, *(s32 *)(p + 0xfc)), 1);
+        fn_80066724(fn_8006a218(D_8035b330, ballista->entityIndex), 1);
     }
 }

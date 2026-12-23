@@ -1,4 +1,5 @@
-/* 8026f994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026f994 */
+/* 8026f994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026f994; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8026f9e4 calls 8018f428 with the allocation in r3. Use the actual constructor symbol for the relocation. */
 //CPP
 #include "match/ctx.h"
 
@@ -22,7 +23,7 @@ extern "C" {
 extern char D_8033e328[];
 extern char D_8030daf8[];
 void *fn_80268b30(u32, char *, char *, int, int);
-O *fn_8018f428(void *);
+O *__ct__13Ent_BALLISTA3Fv(void *);
 int fn_802d2188(char *, u32);
 void fn_8018f648(O *, Desc *);
 void fn_801cfc58(O *, u32, u32);
@@ -31,7 +32,7 @@ extern "C" O *fn_8026f994(A *a, B *b) {
     O *o;
     R *r = b->x0;
     o = (O *)fn_80268b30(0x1bc, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (o) o = fn_8018f428(o);
+    if (o) o = __ct__13Ent_BALLISTA3Fv(o);
     {
         Desc d;
         d.x0 = r->x44;

@@ -1,7 +1,6 @@
-/* 8018f428 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFv */
+/* 8018f428 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__13Ent_BALLISTA3Fv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018f428 installs 8032e4c4 and uses "entity_classes_ballista.cpp" (8032e4a8). 8006901c names type 0x9c ET_BALLISTA3. 8026f994 constructs it before 8018f648. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -22,15 +21,15 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
 struct L2 : L1 { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; L2() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~L2(); };
 struct E { char p[0x10]; E(); };
-struct D_8032e4c4;
-struct X { char p[0x104]; X(D_8032e4c4 *); };
-struct D_8032e4c4 : L2 {
+struct Ent_BALLISTA3;
+struct X { char p[0x104]; X(Ent_BALLISTA3 *); };
+struct Ent_BALLISTA3 : L2 {
     char p44[0xcc - 0x44]; int xcc, xd0; int pd4; int xd8, xdc; int pe0; int xe4; char pe8[0xfc - 0xe8]; int xfc; char p100[0x174 - 0x100];
     E arr[2]; X *x194; int x198; char p19c[0x1b0 - 0x19c]; u8 b1b0, b1b1, b1b2;
-    D_8032e4c4();
-    virtual ~D_8032e4c4();
+    Ent_BALLISTA3();
+    virtual ~Ent_BALLISTA3();
 };
-D_8032e4c4::D_8032e4c4() : xcc(0), xd0(0), xd8(0), xdc(0), xe4(0), xfc(0) {
+Ent_BALLISTA3::Ent_BALLISTA3() : xcc(0), xd0(0), xd8(0), xdc(0), xe4(0), xfc(0) {
     m28 = 2;
     m2c = 2;
     m30 = 1;

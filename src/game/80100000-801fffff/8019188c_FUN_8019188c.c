@@ -1,12 +1,19 @@
-/* FUN_8019188c @ 8019188c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_8019188c @ 8019188c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800389f8 selects these inputs by yaw/pitch error. 801900dc consumes and clears them, 80190204 rotates X by pitch and Y by yaw. */
 #include "match/ctx.h"
-s32 fn_8019188c(char *arg0) {
-    s32 temp_r4;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x120);
-    if (temp_r4 < 0x32) {
-        M2C_FIELD(arg0, s32 *, 0x120) = (s32) (temp_r4 + 1);
+typedef struct {
+    u8 pad[0x10c];
+    f32 pitch, yaw;
+    u8 pad114[8];
+    s32 pitchDirection, yawDirection;
+    u8 pitchInput, yawInput;
+} Ballista3;
+
+s32 fn_8019188c(Ballista3 *ballista) {
+    if (ballista->yawDirection < 50) {
+        ballista->yawDirection++;
     }
-    M2C_FIELD(arg0, s8 *, 0x125) = 1;
+    ballista->yawInput = 1;
     return 1;
 }

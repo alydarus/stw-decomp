@@ -1,5 +1,12 @@
-/* FUN_80191a78 @ 80191a78  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80191a78 @ 80191a78  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80037584 passes pad_01_held at 80037688. 80190d94 tests that byte before incrementing the shot count. */
 #include "match/ctx.h"
-void fn_80191a78(char *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x1B2) = arg1;
+
+typedef struct {
+    u8 pad[0x1b2];
+    u8 pad01Held;
+} Ballista3;
+
+void fn_80191a78(Ballista3 *ballista, u8 held) {
+    ballista->pad01Held = held;
 }

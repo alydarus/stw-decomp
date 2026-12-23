@@ -1,8 +1,8 @@
-/* Ent_BALLISTA3_vm5 @ 8018fc90  EXACT GC/2.7 -O4,s (passthru [(0, 0), 'cppv2']) - worker B */
+/* Ent_BALLISTA3_vm5 @ 8018fc90  EXACT GC/2.7 -O4,s (passthru [(0, 0), 'cppv2']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8018f8c0 stores the attached player at +0x198. Character 803164dc+0xb8 calls 8001bd58 (char_type == 0). 801910e0 installs the occupant at child+0x20. */
 //CPP
 #include "match/ctx.h"
-struct B0 { char d[0]; };
-struct S0 : B0 {
+struct Slot {
     virtual int v0();
     virtual int v1();
     virtual int v2();
@@ -39,18 +39,21 @@ struct S0 : B0 {
     virtual int v33();
     virtual int v34();
     virtual int v35();
+    u8 pad4[0x20 - 4];
+    void *occupant;
 };
-extern "C" {
-M2C_UNK fn_801cf754();
 
-void fn_8018fc90(char *arg0) {
-    char *temp_r3;
+struct Ballista3 {
+    u8 pad[0x194];
+    Slot *child;
+    void *attachedPlayer;
+};
 
-    fn_801cf754();
-    temp_r3 = M2C_FIELD(arg0, char **, 0x194);
-    ((S0 *)temp_r3)->v35();
-    M2C_FIELD(M2C_FIELD(arg0, char **, 0x194), s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x198) = 0;
-}
+extern "C" void fn_801cf754(Ballista3 *);
 
+extern "C" void fn_8018fc90(Ballista3 *ballista) {
+    fn_801cf754(ballista);
+    ballista->child->v35();
+    ballista->child->occupant = 0;
+    ballista->attachedPlayer = 0;
 }
