@@ -1,7 +1,14 @@
-/* wrap_if_field_80197228 @ 80197228  EXACT GC/2.7 -O4,s (wrap-fam) - worker B */
+/* wrap_if_field_80197228 @ 80197228  EXACT GC/2.7 -O4,s (wrap-fam) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* dust (+0x1f54): 80192a3c builds it as effect type 1, which 80193aec names "dust"; the debug overlay
+   8019ad50 prints its counts as "Dust", and its loader 800b8704 is in "dust_effects.cpp".
+   Passes its other arguments on to 800b9f68, which forwards the position to 800bc058 (XYZ). */
 #include "match/ctx.h"
-void fn_800b9f68(void *);
-void fn_80197228(char *p) {
-    void *q = *(void **)(p + 0x1F54);
-    if (q != 0) fn_800b9f68(q);
+typedef struct {
+    char p0[0x1f54];
+    void *dust;
+} EffectTable;
+void fn_800b9f68(void *, const void *pos);
+void fn_80197228(EffectTable *table, const void *pos) {
+    void *pool = table->dust;
+    if (pool != 0) fn_800b9f68(pool, pos);
 }

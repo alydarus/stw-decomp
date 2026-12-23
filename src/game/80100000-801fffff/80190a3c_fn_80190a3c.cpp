@@ -1,4 +1,4 @@
-/* fn_80190a3c @ 80190a3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reworked and reviewed with GPT-6.2 Astra)
+/* fn_80190a3c @ 80190a3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reworked and reviewed with GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * No close twin; written from the binary and the Xbox pair 0x1170a0. Builds a matrix (identity with 2 at row 2,
  * column 3), turns rows 1 and 2 by the first angle, moves it by the object's point +0x88 plus the offset (0, 1.25, 0),
  * turns rows 0 and 2 by the second angle, moves it by the vector at +0x48 and returns the last column.
@@ -10,6 +10,8 @@
  * them in saved registers (without them the structure changes; the structure differs by 76 words).
  * ORIGINAL READS AN UNSET VALUE (for data/unset_reads.tsv): out->w is stored from the w of the three-float V4
  * temporary, which nothing writes (as in the clean twin shape of 8018af80); a PC port should store 0. */
+/* pos (+0x48) and pivot (+0x88): the names 801912f0 gives them in the same object, where they place the base node and are
+   the point the tilting node turns about. */
 #include "match/ctx.h"
 
 typedef struct M_80190a3c {
@@ -35,9 +37,9 @@ struct V3_80190a3c {
 
 typedef struct O_80190a3c {
     u8 x0[0x48];
-    V3_80190a3c x48;
+    V3_80190a3c pos;
     u8 x54[0x34];
-    V3_80190a3c x88;
+    V3_80190a3c pivot;
 } O_80190a3c;
 
 extern "C" double cos(double x);
@@ -90,8 +92,8 @@ extern "C" void fn_80190a3c(O_80190a3c *o, V4_80190a3c *out, f32 a, f32 b) {
     row2 = m.r[2];
     row3 = m.r[3];
     turn_80190a3c(row1, row2, a);
-    movev_80190a3c(m.r[0], row1, row2, row3, o->x88 + V3_80190a3c(0.0f, 1.25f, 0.0f));
+    movev_80190a3c(m.r[0], row1, row2, row3, o->pivot + V3_80190a3c(0.0f, 1.25f, 0.0f));
     turn2_80190a3c(m.r[0], row2, b);
-    movev_80190a3c(m.r[0], row1, row2, row3, o->x48);
+    movev_80190a3c(m.r[0], row1, row2, row3, o->pos);
     *out = V4_80190a3c(m.r[0][3], m.r[1][3], m.r[2][3]);
 }
