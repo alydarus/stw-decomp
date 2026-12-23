@@ -39,7 +39,16 @@ typedef struct O {
     int x44;
     float x48;
 } O;
-extern char D_80302ac0[];
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80302ac0 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions that come before this one in the file, in pool order from 0x80302c1a */
+static const char *earlierText[4] = { "%s_Trigger_Medusa", "%s_m%d", "%s_Medusa", "%s_Stopwatch" };
 extern int sda_m6630;
 extern float sda2_m4b38;
 extern float sda2_m4ad8;
@@ -90,7 +99,7 @@ static inline Ent *alloc(T *t, int m) {
         k++;
         if (k == 10) k = 0;
     } while (k != start);
-    fn_8007bad8(D_80302ac0 + 0x1a2);
+    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
@@ -120,7 +129,7 @@ void fn_801e1c5c(O *o) {
                 s8 st_;
                 s32 k_;
                 r_ = (struct Ring *)((char *)a + 8);
-                RING_POST((char *)a, 0x40, D_80302ac0 + 0x1a2, s_1)
+                RING_POST((char *)a, 0x40, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s_1)
                 e = (void *)s_1;
             }
             e->x0 = sda2_m4b24;

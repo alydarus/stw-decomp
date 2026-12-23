@@ -1,7 +1,19 @@
-/* near_vobj_or_clear_40 @ 801bad6c  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_vobj_or_clear_40 @ 801bad6c  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-struct B { char d[0x2c]; };
-struct S : B { virtual void v0(); };
-extern "C" void fn_801b6da8(void *);
+#include "include/projectile_emitter.h"
+struct EmitterGroup {
+    SpritePool pool;
+    ProjectileEmitter emitter;
+    char trail[1];              /* the Trail of 801badd0 */
+};
+extern "C" void fn_801b6da8(EmitterGroup *);
 extern "C" void fn_801badd0(void *);
-void fn_801bb098(char *p) { if (*(unsigned *)(p + 0x28) != 0) { ((S *)(p + 0x10))->v0(); fn_801b6da8(p); } else { *(int *)(p + 0x18) = 0; } fn_801badd0(p + 0x40); }
+void fn_801bb098(EmitterGroup *p) {
+    if (p->emitter.list != 0) {
+        p->emitter.Update();
+        fn_801b6da8(p);
+    } else {
+        p->emitter.used = 0;
+    }
+    fn_801badd0(p->trail);
+}

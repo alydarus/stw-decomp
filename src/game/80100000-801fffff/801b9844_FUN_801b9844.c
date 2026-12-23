@@ -1,23 +1,37 @@
-/* FUN_801b9844 @ 801b9844  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801b9844 @ 801b9844  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Clears the nine projectile pools of the object that 801b93d4 draws; 801b9b00 is the reset of the second one. */
 #include "match/ctx.h"
-M2C_UNK fn_801b98b0();
-M2C_UNK fn_801b9b00(s32);
-M2C_UNK fn_801b9d4c(s32);
-M2C_UNK fn_801b9f98(s32);
-M2C_UNK fn_801ba1d4(s32);
-M2C_UNK fn_801ba410(s32);
-M2C_UNK fn_801ba64c(s32);
-M2C_UNK fn_801ba880(s32);
-M2C_UNK fn_801baabc(s32);
 
-void fn_801b9844(s32 arg0) {
-    fn_801b98b0();
-    fn_801b9b00(arg0 + 0x350);
-    fn_801b9d4c(arg0 + 0x68C);
-    fn_801b9f98(arg0 + 0x9C8);
-    fn_801ba1d4(arg0 + 0xDE8);
-    fn_801ba410(arg0 + 0xA08);
-    fn_801ba64c(arg0 + 0xA50);
-    fn_801ba880(arg0 + 0xA80);
-    fn_801baabc(arg0 + 0xAC4);
+typedef struct ProjectileGroups {
+    char x0[0x350];
+    char x350[0x68c - 0x350];
+    char x68c[0x9c8 - 0x68c];
+    char x9c8[0xa08 - 0x9c8];
+    char xa08[0xa50 - 0xa08];
+    char xa50[0xa80 - 0xa50];
+    char xa80[0xac4 - 0xa80];
+    char xac4[0xde8 - 0xac4];
+    char xde8[1];
+} ProjectileGroups;
+
+void fn_801b98b0(char *);
+void fn_801b9b00(char *);
+void fn_801b9d4c(char *);
+void fn_801b9f98(char *);
+void fn_801ba1d4(char *);
+void fn_801ba410(char *);
+void fn_801ba64c(char *);
+void fn_801ba880(char *);
+void fn_801baabc(char *);
+
+void fn_801b9844(ProjectileGroups *groups) {
+    fn_801b98b0(groups->x0);
+    fn_801b9b00(groups->x350);
+    fn_801b9d4c(groups->x68c);
+    fn_801b9f98(groups->x9c8);
+    fn_801ba1d4(groups->xde8);
+    fn_801ba410(groups->xa08);
+    fn_801ba64c(groups->xa50);
+    fn_801ba880(groups->xa80);
+    fn_801baabc(groups->xac4);
 }

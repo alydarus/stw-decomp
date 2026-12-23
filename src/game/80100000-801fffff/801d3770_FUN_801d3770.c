@@ -1,16 +1,19 @@
-/* FUN_801d3770 @ 801d3770  EXACT GC/2.7 -O4,s (fixptr-s32) - worker B */
+/* FUN_801d3770 @ 801d3770  EXACT GC/2.7 -O4,s (fixptr-s32) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-extern char D_8038CA98[];
+/* names from 801d330c (Ent_KILLZONE.alliance_group) and character_generated.h; D_8038CA98 is the alliance table */
+typedef struct { char p0[0x54]; s32 alliance_group; } Ent_KILLZONE;
+typedef struct { char p0[0x232]; u8 alliance_group; } Character;
+extern s32 D_8038CA98[];
 u8 FUN_800669d8();
-M2C_UNK fn();
-M2C_UNK fn_801d4034();
+void fn(Ent_KILLZONE *, Character *);
+void fn_801d4034(Ent_KILLZONE *, Character *, s32);
 
-void fn_801d3770(char *arg0, char *arg1, u8 arg2) {
-    if ((FUN_800669d8() != 0) && ((1 << M2C_FIELD(arg1, u8 *, 0x232)) & *(s32 *)((char *)(((s32)D_8038CA98)) + (((M2C_FIELD(arg0, s32 *, 0x54) * 4) & 0x3FC))))) {
-        if (arg2 != 0) {
-            fn(arg0, arg1);
+void fn_801d3770(Ent_KILLZONE *killzone, Character *c, u8 enter) {
+    if ((FUN_800669d8() != 0) && ((1 << c->alliance_group) & D_8038CA98[(u8)killzone->alliance_group])) {
+        if (enter != 0) {
+            fn(killzone, c);
             return;
         }
-        fn_801d4034(arg0, arg1, 0);
+        fn_801d4034(killzone, c, 0);
     }
 }

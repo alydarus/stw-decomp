@@ -1,5 +1,15 @@
-/* clear_slots64 @ 801c0974  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* clear_slots64 @ 801c0974  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-f32 sdata_zero(void);
-//@ 801c0974 clear_slots64
-void fn_801c0974(char *p) { s32 i; for (i = 0; i < 64; i++) { char *e = ((char **)p)[i + 42]; (*(s32 **)e)[(*(u16 *)(e + 6)) * 4 + 3] = -1; } for (i = 0; i < 64; i++) { } }
+/* Item of the 64-particle emitter (801c0bc8): each handle names a block and one of its vectors; w = -1 marks it unused
+ * (801c0bc8 tests the same word against 0xffffffff). */
+typedef struct { f32 x, y, z; s32 w; } Particle;
+typedef struct { Particle *block; u16 page; u16 slot; } QuadHandle;
+typedef struct { char p0[0xa8]; QuadHandle *particles[64]; } Item;
+void fn_801c0974(Item *item) {
+    s32 i;
+    for (i = 0; i < 64; i++) {
+        QuadHandle *handle = item->particles[i];
+        handle->block[handle->slot].w = -1;
+    }
+    for (i = 0; i < 64; i++) { }
+}

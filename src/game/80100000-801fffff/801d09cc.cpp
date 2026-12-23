@@ -1,25 +1,24 @@
-/* 801d09cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d09cc */
+/* 801d09cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d09cc; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
-
-typedef unsigned int u32;
-struct Tgt { char p[0x18]; int x18; };
-struct Obj { char p[0x53c]; Tgt *x53c; };
-struct Lst { char p[0x44]; Obj **x44; int pad; u32 x4c; };
-struct T { char p[0x48]; Lst *x48; };
+/* Pursue area (type 167): the guards of its target acquire area (name from 801d0884); order type 0x1b = ACT_GUARD */
+struct Order { char p[0x18]; int type; };
+struct Guard { char p[0x53c]; Order *order_cur; };
+struct TargetAcquireArea { char p[0x44]; Guard **guards; int x48; u32 guard_count; char p50[0x70 - 0x50]; char targets[1]; };
+struct PursueArea { char p[0x48]; TargetAcquireArea *target_acquire_area; };
 extern "C" void fn_801e7c14(void *);
 extern "C" int FUN_801e7b08(void *, int);
-extern "C" void fn_801d8b34(Tgt *, int, int);
-static inline void body(T *t, int a, u32 z) {
+extern "C" void fn_801d8b34(Order *, int, int);
+static inline void body(PursueArea *area, int a, u32 z) {
     u32 i;
-    Lst *l;
-    fn_801e7c14((char *)t->x48 + 0x44);
-    l = t->x48;
-    if ((u8)FUN_801e7b08((char *)l + 0x70, a)) {
-        for (i = z; i < l->x4c; i++) {
-            Tgt *g = l->x44[i]->x53c;
-            if (g->x18 == 0x1b) fn_801d8b34(g, a, 0);
+    TargetAcquireArea *acquire;
+    fn_801e7c14(&area->target_acquire_area->guards);
+    acquire = area->target_acquire_area;
+    if ((u8)FUN_801e7b08(acquire->targets, a)) {
+        for (i = z; i < acquire->guard_count; i++) {
+            Order *order = acquire->guards[i]->order_cur;
+            if (order->type == 0x1b) fn_801d8b34(order, a, 0);
         }
     }
 }
-extern "C" void fn_801d09cc(T *t, int a) { body(t, a, 0); }
+extern "C" void fn_801d09cc(PursueArea *area, int a) { body(area, a, 0); }

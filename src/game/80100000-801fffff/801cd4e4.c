@@ -1,4 +1,4 @@
-/* 801cd4e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd4e4 */
+/* 801cd4e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd4e4; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef f32 Mtx[3][4];
 typedef struct 
@@ -41,7 +41,9 @@ typedef struct
 } Q;
 typedef struct 
 {
-  char pad[0xc4];
+  char pad[0x14];
+  V4 pos;
+  char p24[0xc4 - 0x24];
   int xc4;
   char p2[0x188 - 0xc8];
   Q *q;
@@ -98,7 +100,7 @@ void fn_801cd4e4(O *o)
   X *x;
   if (o->x2c)
   {
-    fn_8018072c(o->x28, ((char *) o->x4) + 0x14);
+    fn_8018072c(o->x28, (char *) &o->x4->pos);
   }
   if ((!chk(o)) && o->f80)
   {
@@ -207,7 +209,7 @@ void fn_801cd4e4(O *o)
             break;
 
           case 3:
-            fn_80247258(sda_m69c0 + 0x14, o->x4);
+            fn_80247258(&sda_m69c0[0x14], o->x4);
             fn_8015a31c(o->x4, 0);
             break;
 

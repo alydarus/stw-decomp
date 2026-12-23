@@ -1,26 +1,25 @@
-/* near_anim_start_cond2 @ 801c4abc  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_anim_start_cond2 @ 801c4abc  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-struct Qb { char pad[0x1b0]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct Pb { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_8007b3ec(char *);
-void FUN_800abb38(char *, char *, s32);
-void fn_801c4abc(char *p) {
-    char *q;
+#include "match/ai_character.h"
+void fn_8007b3ec(u8 *);
+void FUN_800abb38(u8 *, u8 *, s32);
+void fn_801c4abc(AIActivity *p) {
+    AIChar *q;
     s32 base;
-    if (*(s32 *)(*(char **)(p + 4) + 0x1AC) == 0xDD) {
-        ((struct Pb *)p)->a1 = 1;
-        ((struct Pb *)p)->a2 = 1;
+    if (p->owner->anim_id == 0xDD) {
+        p->x0.b1 = 1;
+        p->x0.b2 = 1;
     }
-    q = *(char **)(p + 4);
-    if (((struct Qb *)q)->a0 != 0) fn_8007b3ec(q + 0xE0);
-    *(s32 *)(q + 0x1AC) = 0x1A;
-    *(f32 *)(q + 0x198) = 0.0f;
-    *(f32 *)(q + 0x19C) = 1.0f;
-    *(s32 *)(q + 0x194) = (s32)(*(f32 *)(q + 0x198) / 0.05f);
-    ((struct Qb *)q)->a0 = 1;
-    *(f32 *)(q + 0x1A0) = *(f32 *)(q + 0x198);
-    base = *(s32 *)(q + 0x194);
-    *(s32 *)(q + 0x1A8) = base + 2;
-    *(f32 *)(q + 0x1A4) = (f32)(0.05f * (f32)*(s32 *)(q + 0x1A8)) - *(f32 *)(q + 0x1A0);
-    FUN_800abb38(q + 0xE0, q + 0xE0, base);
+    q = p->owner;
+    if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+    q->anim_id = 0x1A;
+    q->anim_time = 0.0f;
+    q->anim_rate = 1.0f;
+    q->anim_frame = (s32)(q->anim_time / 0.05f);
+    q->anim_flags.b0 = 1;
+    q->anim_time_prev = q->anim_time;
+    base = q->anim_frame;
+    q->anim_frame_end = base + 2;
+    q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
+    FUN_800abb38(q->anim, q->anim, base);
 }

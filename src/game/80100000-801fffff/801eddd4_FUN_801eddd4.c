@@ -1,10 +1,11 @@
-/* FUN_801eddd4 @ 801eddd4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801eddd4 @ 801eddd4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-void fn_801eddd4(char *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0x2710;
-    M2C_FIELD(arg0, s32 *, 4) = 0x1B58;
-    M2C_FIELD(arg0, s32 *, 8) = 8;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s8 *, 0x14) = 0;
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) (0.0f);
+#include "include/power_state.h"
+void fn_801eddd4(PowerState *power) {
+    power->max = 10000;
+    power->threshold = 7000;
+    power->decrement = 8;
+    power->current = 0;
+    power->filling_blocked = 0;
+    power->x10 = 0.0f;
 }

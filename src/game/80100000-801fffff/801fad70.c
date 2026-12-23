@@ -1,15 +1,15 @@
-/* 801fad70 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fad70 */
+/* 801fad70 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fad70; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0xc]; int xc; } T;
 typedef struct { T *x0; u16 h4; u16 h6; } It;
-typedef struct { It *p; char q[0x24]; } A;
-typedef struct { It *p; char q[0x28]; } B;
+typedef struct { u16 id; It *p; char q[0x20]; } A;
+typedef struct { u16 id; It *p; char q[0x24]; } B;
 typedef struct {
-    char p0[8]; int x8; int xc; V4 v10; int x20; int x24; u8 b28; char p29[7]; int x30; int x34; int x38; int x3c; char p40[8]; int x48; char p4c[8];
-    A a[8]; B b[8]; A c[8];
+    char p0[8]; int x8; int xc; V4 v10; int x20; int x24; u8 b28; char p29[7]; int x30; int x34; int x38; int x3c; char p40[8]; int x48; char p4c[4];    /* the emitter of 801fafcc */
+    A a[8]; B b[8]; A c[8]; int x430;
 } O;
 extern int D_80337544[];
 static inline void set(V4 *p, float x, float y, float z, float w) { p->x = x; p->y = y; p->z = z; p->w = w; }
@@ -35,7 +35,7 @@ void fn_801fad70(O *o, const V4 *v, int a, int idx, int b) {
     o->xc = 0;
     o->x8 = 0;
     o->x20 = b;
-    *(int *)((char *)o + 0x430) = D_80337544[idx];
+    o->x430 = D_80337544[idx];
     o->v10.x = x;
     o->v10.y = y;
     o->v10.z = z;

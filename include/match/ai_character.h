@@ -33,7 +33,8 @@ typedef struct AIHealth {
     f32 x10;                            /* 0x10 read by 8012cac8 as a squared distance */
     u8 x14[0x31 - 0x14];
     u8 muller_count_b;                  /* 0x31 */
-    u8 x32[0x3c - 0x32];
+    u8 x32[0x38 - 0x32];
+    int attack_state;                   /* 0x38 (health_generated.h) */
     int mode;                           /* 0x3c BattleMode */
     u8 x40[2];
     AIBits flags42;                     /* 0x42 b0 (0x80) = shield broken */
@@ -58,7 +59,14 @@ typedef struct AIChar {
     f32 pos_y;
     f32 pos_z;
     f32 pos_w;
-    u8 x24[0xc4 - 0x24];
+    f32 vel_x;                          /* 0x024 */
+    f32 vel_y;
+    f32 vel_z;
+    u8 x30[0x50 - 0x30];
+    f32 yaw;                            /* 0x050 heading, snapped by 80043a44 */
+    u8 x54[0xbc - 0x54];
+    void *progress;                     /* 0x0bc PlayerProgress, player only */
+    void *power;                        /* 0x0c0 PowerState (power bar and rage meter) */
     int char_type;                      /* 0x0c4 CharacterType */
     u8 xc8[0xe0 - 0xc8];
     u8 anim[0xa8];                      /* 0x0e0 animation player (start 800abb38, stop 8007b3ec) */
@@ -73,31 +81,44 @@ typedef struct AIChar {
     int anim_frame_end;                 /* 0x1a8 */
     int anim_id;                        /* 0x1ac */
     AIBits anim_flags;                  /* 0x1b0 b0 (0x80) animation active */
-    u8 x1b1[0x233 - 0x1b1];
+    u8 x1b1[0x232 - 0x1b1];
+    u8 alliance_group;                  /* 0x232 index into the alliance table 8038ca98 */
     AIBits flags233;                    /* 0x233 b1 (0x40) dead (character_generated.h) */
     AIBits flags234;                    /* 0x234 b0 (0x80) airborne, b1 (0x40) lying on the ground */
-    u8 x235;
+    AIBits flags235;                    /* 0x235 b4 (0x08) blocking (character_generated.h) */
     AIBits flags236;                    /* 0x236 */
     u8 x237[0x239 - 0x237];
     AIBits flags239;                    /* 0x239 */
     AIBits flags23a;                    /* 0x23a */
-    u8 x23b;
+    AIBits flags23b;                    /* 0x23b */
     f32 x23c;
     u8 x240[0x24c - 0x240];
     AIActivity activity;                /* 0x24c */
-    u8 x2cc[0x30c - 0x2cc];
+    u8 x2cc[0x2d8 - 0x2cc];
+    u8 walker[0xc];                     /* 0x2d8 WalkTo object (800ed4c0), its state at +4 */
+    u8 x2e4[0x30c - 0x2e4];
     AIBits state30c;                    /* 0x30c b2 (0x20) impact ... */
     u8 x30d[3];
     AIHealth health;                    /* 0x310 */
     u8 x354;
     u8 shooter_count;                   /* 0x355 characters shooting at this one (Shooting, 8012bdcc) */
-    u8 x356[0x51c - 0x356];
+    u8 x356[0x504 - 0x356];
+    u8 post_set;                        /* 0x504 the post below is valid (801d8994 walks there, 801efdc0 fills it) */
+    u8 x505[3];
+    f32 post_pos[4];                    /* 0x508 the place to stand in the formation area (801efdc0) */
+    f32 post_yaw;                       /* 0x518 heading to take there */
     s32 x51c;
     void *x520;
     u8 x524[8];                         /* object handed to 8016bbf8 / 8016bc70 */
     struct AIChar *next52c;             /* 0x52c next character of the chain walked by 801466c4 / 801466ec */
-    u8 x530[0x5c8 - 0x530];
+    u8 x530[0x53c - 0x530];
+    struct Order *order_cur;            /* 0x53c current order (character_generated.h) */
+    u8 x540[4];
+    struct Order *order_next;           /* 0x544 */
+    u8 x548[0x5c8 - 0x548];
     s8 shots_fired;                     /* 0x5c8 reset when the ranged module changes target (AI_MODULES.md) */
+    u8 x5c9[0x5d0 - 0x5c9];
+    AIBits flags5d0;                    /* 0x5d0 b1 (0x40) blocking, b3 (0x10) invulnerable (character_generated.h) */
 } AIChar;
 
 #endif

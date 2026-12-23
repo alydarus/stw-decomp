@@ -1,11 +1,14 @@
-/* FUN_801c1ed8 @ 801c1ed8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801c1ed8 @ 801c1ed8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-extern char D_801C1F68[];
-extern char fn_801c1f2c[];
-M2C_UNK __construct_array(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+/* Item of the 64-particle emitter (801c0bc8): params at +0x58, one motion record per particle at +0x1a8 */
+typedef struct { char p0[0x20]; } Motion;
+typedef struct { char p0[0x58]; struct Character *entity; char p5c[0x1a8 - 0x5c]; Motion motion[0x40]; } Item;
+void D_801C1F68(void);
+void fn_801c1f2c(void);
+void __construct_array(Motion *, void (*)(void), void (*)(void), s32, s32);
 
-char *fn_801c1ed8(char *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
-    __construct_array(arg0 + 0x1A8, ((s32)D_801C1F68), ((s32)fn_801c1f2c), 0x20, 0x40);
-    return arg0;
+Item *fn_801c1ed8(Item *item) {
+    item->entity = NULL;
+    __construct_array(item->motion, D_801C1F68, fn_801c1f2c, sizeof(Motion), 0x40);
+    return item;
 }

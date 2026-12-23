@@ -92,7 +92,16 @@ struct P {
     f32 xd4; f32 xd8; signed char xdc; char pdd; F8 de;
 };
 extern struct { char p[0x753]; F8 f; } D_80448bc0;
-extern char D_80302AC0[];
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80302ac0 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions that come before this one in the file, in pool order from 0x80302c1a */
+static const char *earlierText[4] = { "%s_Trigger_Medusa", "%s_m%d", "%s_Medusa", "%s_Stopwatch" };
 extern struct { char p[0x3c]; F8 f; } D_803cc540;
 extern char D_8035b330[];
 extern V4 D_8038b5dc;
@@ -126,7 +135,8 @@ static inline struct Slot *Post(struct Ring *r, int type) {
         }
         i += 1; if (i == 10) i = 0;
     } while (i != st);
-    { const char *msg = D_80302AC0 + 0x1a2; fn_8007bad8(msg); fn_8007bb7c(); }
+    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    fn_8007bb7c();
     return 0;
 }
 static inline struct Slot *Send(struct Ring *r, int type) {

@@ -1,14 +1,16 @@
-/* Actbf_ExplosiveDeath_vm10 @ 801c9b54  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Actbf_ExplosiveDeath_vm10 @ 801c9b54  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-M2C_UNK FUN_800abb38(char *, char *, char *);
+#include "match/ai_character.h"
+/* restarts the owner's animation from frame 0 */
+void FUN_800abb38(u8 *, u8 *, AIChar *);
 
-void fn_801c9b54(char *arg0) {
-    char *temp_r3;
-    char *temp_r5;
+void fn_801c9b54(AIActivity *a) {
+    u8 *anim;
+    AIChar *o;
 
-    temp_r5 = M2C_FIELD(arg0, char **, 4);
-    M2C_FIELD(temp_r5, f32 *, 0x198) = (f32) (0.0f);
-    temp_r3 = temp_r5 + 0xE0;
-    M2C_FIELD(temp_r5, s32 *, 0x194) = 0;
-    FUN_800abb38(temp_r3, temp_r3, temp_r5);
+    o = a->owner;
+    o->anim_time = 0.0f;
+    anim = o->anim;
+    o->anim_frame = 0;
+    FUN_800abb38(anim, anim, o);
 }

@@ -21,7 +21,14 @@ extern "C" {
 extern G D_80448bc0;
 extern Settings D_803cc540;
 extern f32 D_80360434[3];
-extern char D_80302cc0[];
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80302cc0 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern int sda_m6630;
 void fn_800a22a0(void *, s16);
 u8 fn_801ee234(Ctrl *);
@@ -62,7 +69,7 @@ static inline Msg *allocMsg(MsgQueue *q, int type) {
         i++;
         if (i == 10) i = 0;
     } while (i != start);
-    fn_8007bad8(D_80302cc0 + 0x172);
+    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }

@@ -1,22 +1,24 @@
-/* FUN_801efdc0 @ 801efdc0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801efdc0 @ 801efdc0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-M2C_UNK fn_801e7d64();
+#include "match/ai_character.h"
+#include "include/formation_area.h"
+s32 fn_801e7d64();
 
-void fn_801efdc0(char *arg0, char *arg1) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x84) == 3) {
-        if ((u8) M2C_FIELD(arg1, u8 *, 0x504) == 0) {
-            M2C_FIELD(arg1, f32 *, 0x508) = (f32) M2C_FIELD(arg1, f32 *, 0x14);
-            M2C_FIELD(arg1, f32 *, 0x50C) = (f32) M2C_FIELD(arg1, f32 *, 0x18);
-            M2C_FIELD(arg1, f32 *, 0x510) = (f32) M2C_FIELD(arg1, f32 *, 0x1C);
-            M2C_FIELD(arg1, f32 *, 0x514) = (f32) M2C_FIELD(arg1, f32 *, 0x20);
-            M2C_FIELD(arg1, f32 *, 0x518) = (f32) M2C_FIELD(arg1, f32 *, 0x50);
-            M2C_FIELD(arg1, u8 *, 0x504) = 1U;
+void fn_801efdc0(Formation *formation, AIChar *c) {
+    if (formation->mode == 3) {
+        if (c->post_set == 0) {
+            c->post_pos[0] = c->pos_x;
+            c->post_pos[1] = c->pos_y;
+            c->post_pos[2] = c->pos_z;
+            c->post_pos[3] = c->pos_w;
+            c->post_yaw = c->yaw;
+            c->post_set = 1;
         }
     } else {
-        M2C_FIELD(arg1, u8 *, 0x504) = 0U;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0;
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
-        M2C_FIELD(arg0, s8 *, 0x14) = 0;
+        c->post_set = 0;
+        formation->x10 = 0;
+        formation->xc = 0;
+        formation->x14 = 0;
     }
     fn_801e7d64();
 }

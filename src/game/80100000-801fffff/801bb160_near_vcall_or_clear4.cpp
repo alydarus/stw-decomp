@@ -1,16 +1,24 @@
-/* near_vcall_or_clear4 @ 801bb160  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_vcall_or_clear4 @ 801bb160  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-struct B { char d[0x2c]; };
-struct S : B { virtual void v0(); };
-extern "C" void fn_801b2d58(void *);
+#include "include/projectile_emitter.h"
+struct EmitterGroup {
+    SpritePool pool;
+    SpritePool pool2;
+    ProjectileEmitter emitter;
+    char p50[4];
+    SpritePool *extra;
+    char p58[0x6c - 0x58];
+    char trail[1];              /* the Trail of 801badd0 */
+};
+extern "C" void fn_801b2d58(EmitterGroup *);
 extern "C" void fn_801badd0(void *);
-extern "C" void fn_801bb160(char *p) {
-    if (*(unsigned *)(p + 0x38) != 0) {
-        ((S *)(p + 0x20))->v0();
+extern "C" void fn_801bb160(EmitterGroup *p) {
+    if (p->emitter.list != 0) {
+        p->emitter.Update();
         fn_801b2d58(p);
     } else {
-        *(int *)(p + 0x28) = 0;
-        *(int *)(*(char **)(p + 0x54) + 8) = 0;
+        p->emitter.used = 0;
+        p->extra->used = 0;
     }
-    fn_801badd0(p + 0x6c);
+    fn_801badd0(p->trail);
 }

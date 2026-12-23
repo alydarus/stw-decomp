@@ -1,4 +1,4 @@
-/* 801c8a80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Turn__1OFv */
+/* 801c8a80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Turn__1OFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -152,7 +152,7 @@ void O::Turn() {
     V3 *t;
     f32 dx, dz, d;
     if (h.p) {
-        if (valid(&h)) fn_8018072c(&h, (char *)x4 + 0x14);
+        if (valid(&h)) fn_8018072c(&h, (char *)&x4->x14);
     }
     y = x4;
     t = x2c->pos();

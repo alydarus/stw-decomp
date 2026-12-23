@@ -1,30 +1,43 @@
-/* FUN_801c1e24 @ 801c1e24  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
+/* FUN_801c1e24 @ 801c1e24  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-void fn_801c1e24(char *arg0, const char *arg1) {
-    char *temp_r6;
-
-    temp_r6 = M2C_FIELD(arg1, char **, 0);
-    M2C_FIELD(arg0, u16 *, 0xC) = (u16) M2C_FIELD(arg1, u16 *, 0xC);
-    M2C_FIELD(arg0, u16 *, 0xE) = (u16) M2C_FIELD(arg1, u16 *, 0xE);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) M2C_FIELD(arg1, f32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) M2C_FIELD(arg1, f32 *, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x28) = (f32) M2C_FIELD(arg1, f32 *, 0x28);
-    M2C_FIELD(arg0, u8 *, 0x2C) = (u8) M2C_FIELD(arg1, u8 *, 0x2C);
-    M2C_FIELD(arg0, u8 *, 0x2D) = (u8) M2C_FIELD(arg1, u8 *, 0x2D);
-    M2C_FIELD(arg0, u8 *, 0x2E) = (u8) M2C_FIELD(arg1, u8 *, 0x2E);
-    M2C_FIELD(arg0, u8 *, 0x2F) = (u8) M2C_FIELD(arg1, u8 *, 0x2F);
-    M2C_FIELD(arg0, u8 *, 0x30) = (u8) M2C_FIELD(arg1, u8 *, 0x30);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg1, s32 *, 0x34);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) M2C_FIELD(arg1, s32 *, 0x38);
-    M2C_FIELD(arg0, s32 *, 0x3C) = (s32) M2C_FIELD(arg1, s32 *, 0x3C);
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) M2C_FIELD(arg1, s32 *, 0x40);
-    M2C_FIELD(arg0, char **, 0) = temp_r6;
-    if (temp_r6 != NULL) {
-        M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(temp_r6, u16 *, 6);
+/* Params of the 64-particle emitter; names from 801c0a20 (entity, uid, bone, burst and repeat counts) and character_generated.h */
+typedef struct { char p0[6]; u16 uid; } Character;
+typedef struct {
+    Character *entity;
+    s32 uid;
+    s32 bone;
+    u16 xc, xe;
+    s32 x10;
+    f32 x14;
+    s32 burstLength;
+    f32 x1c, x20, x24, x28;
+    u8 x2c, x2d, x2e, x2f, x30;
+    s32 minRepeats, maxRepeats;
+    s32 x3c, x40;
+} Params;
+void fn_801c1e24(Params *dst, const Params *src) {
+    Character *entity = src->entity;
+    dst->xc = src->xc;
+    dst->xe = src->xe;
+    dst->x10 = src->x10;
+    dst->x14 = src->x14;
+    dst->burstLength = src->burstLength;
+    dst->bone = src->bone;
+    dst->x1c = src->x1c;
+    dst->x20 = src->x20;
+    dst->x24 = src->x24;
+    dst->x28 = src->x28;
+    dst->x2c = src->x2c;
+    dst->x2d = src->x2d;
+    dst->x2e = src->x2e;
+    dst->x2f = src->x2f;
+    dst->x30 = src->x30;
+    dst->minRepeats = src->minRepeats;
+    dst->maxRepeats = src->maxRepeats;
+    dst->x3c = src->x3c;
+    dst->x40 = src->x40;
+    dst->entity = entity;
+    if (entity != NULL) {
+        dst->uid = entity->uid;
     }
 }
