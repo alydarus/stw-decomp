@@ -99,7 +99,7 @@ extern void fn_80196d2c(void *, V4 *, f32, f32);
 extern void fn_8021d4f4(char *, V4 *, int, int, int, V3 *);
 extern void fn_80071118(void *, V4 *, V4 *);
 extern f32 fabsf_ptr(f32 *);
-extern void fn_80213198(char *, V4 *, f32, f32, int, int);
+extern int fn_80213198(char *, V4 *, int, int, f32, f32);
 inline static void Set3(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 inline static void AddS(V3 *d, const V3 *a, f32 bx, f32 by, f32 bz) { Set3(d, a->x + bx, a->y + by, a->z + bz); }
 void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
@@ -189,7 +189,7 @@ void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
             f = w.y - p->y;
             if (fabsf_ptr(&f) < 0.5f)
         {
-            fn_80213198(sda_m69c0 + 0x188, &w, 3.0f, 0.0f, 0, 0);
+            fn_80213198(sda_m69c0 + 0x188, &w, 0, 0, 3.0f, 0.0f);
         }
             break;
 

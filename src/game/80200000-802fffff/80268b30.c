@@ -9,7 +9,7 @@ extern u32 sda_m61a0;
 extern u32 sda_m619c;
 extern char sda_m6198;
 extern void OSReport(const char *, ...);
-extern void OSPanic(const char *, ...);
+extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_80268f30(void);
 extern void memset(void *, int, u32);
 inline static u32 rnd(u32 v, u32 a)

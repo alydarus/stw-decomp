@@ -67,7 +67,7 @@ extern double cos(double);
 extern double sin(double);
 }
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
-extern "C" void fn_8021ef84(O *o, u8 on) {
+extern "C" void fn_8021ef84(O *o, u8 on, f32 unused) {
     if (on) {
         if (o->x0) {
             o->x0--;

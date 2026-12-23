@@ -22,8 +22,8 @@ extern int sda_m6630;
 extern char *sda_m69c0;
 extern "C" int Rng_range(void *, int, int);
 extern "C" int fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
-extern "C" void fn_802799fc(O *o, u8 on);
-void fn_802799fc(O *o, u8 on)
+extern "C" void fn_802799fc(O *o, u8 on, f32 unused);
+void fn_802799fc(O *o, u8 on, f32 unused)
 {
     X *x;
     int i;

@@ -41,7 +41,7 @@ struct Script {
 };
 
 extern "C" void fn_8018383c(char *, Effect **, unsigned int *);
-extern "C" void fn_801aecac(char *);
+extern "C" int fn_801aecac(char *);
 extern "C" void fn_8015abc0();
 
 extern "C" int fn_800f335c(Script *script) {

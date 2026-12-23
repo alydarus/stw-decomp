@@ -18,7 +18,7 @@ typedef struct Str { char *p; } Str;
 typedef struct S { u8 x0; char p1[3]; s16 x4, x6, x8, xa; } S;
 extern char D_802f48f0[];
 extern char D_80311618[];
-extern "C" void strcpy(char *, const char *);
+extern "C" char *strcpy(char *, const char *);
 extern "C" void strcat(char *, const char *);
 extern "C" void __ct__10PackedFileFv(F *);
 extern "C" void Close__10PackedFileFv(F *);

@@ -100,7 +100,7 @@ static inline void Stop(O *o) {
         fn_80194014(sda13_m6a54, id, 1);
     }
 }
-extern "C" bool fn_80212bbc(O *o, f32 dt)
+extern "C" bool fn_80212bbc(O *o, int unused, f32 dt)
 {
     int i;
     int j;

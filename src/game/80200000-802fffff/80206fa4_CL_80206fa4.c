@@ -48,7 +48,7 @@ void fn_800e309c(void *, void *);
 void fn_800e7584(int);
 void fn_801465ec(int, void *);
 void fn_80204340(int, int, int);
-void fn_8027ff3c(int, int, f32, int);
+int fn_8027ff3c(int, int, f32, int);
 
 void fn_80206fa4(struct Obj *obj)
 {
@@ -87,5 +87,5 @@ void fn_80206fa4(struct Obj *obj)
     fn_80046ad0((int)obj->actor);
     obj->flags54.b2 = 1;
     obj->flags54.b3 = 0;
-    fn_8027ff3c(sda13_m69c0 + 212, 1, 1.0f, (int)obj->actor);
+    fn_8027ff3c(sda13_m69c0 + 212, 1, (int)obj->actor, 1.0f);
 }

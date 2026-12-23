@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 u32 DTKGetState();
 
-s32 fn_802669a0(void) {
+s32 fn_802669a0(void *unused) {
     s32 var_r31;
 
     var_r31 = 0;

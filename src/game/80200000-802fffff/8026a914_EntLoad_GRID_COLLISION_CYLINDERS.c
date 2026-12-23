@@ -3,9 +3,10 @@
  * at 0x138791) runs the partner 0x13d910 for 0x1a next to the text "ET_GRID_COLLISION_CYLINDERS"; the 69 types
  * named in both builds have the same numbers (GC names: 8006901c). */
 #include "match/ctx.h"
-extern int sda13_m7538;
+typedef struct { char p0[0x44]; int x44[2]; char p4c[0x110 - 0x4c]; } Tile;    /* laid out as in 8026ab34 */
+extern Tile (*sda_m7538)[40];
 typedef struct { char p[0x38]; int x38, x3c; char q[4]; int x44, x48; } E;
 typedef struct { char p[0x38]; int x38; } T;
-void fn_8027235c(int, int, int, int, int, int, int);
+void fn_8027235c(int *, int, int, int);
 
-int fn_8026a914(T *t, E **pe) { E *e = *pe; int a = e->x38 * 10880, b = e->x3c * 272; fn_8027235c(sda13_m7538 + a + b + 68, t->x38 + e->x44, e->x48, 0, b, a, sda13_m7538); return 0; }
+int fn_8026a914(T *t, E **pe) { E *e = *pe; fn_8027235c(sda_m7538[e->x38][e->x3c].x44, t->x38 + e->x44, e->x48, 0); return 0; }

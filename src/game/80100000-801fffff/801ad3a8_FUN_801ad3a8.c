@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK fn_801adc14();
 
-void fn_801ad3a8(void) {
+void fn_801ad3a8(const char *path) {
     fn_801adc14();
 }

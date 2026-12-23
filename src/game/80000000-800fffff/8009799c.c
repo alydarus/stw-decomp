@@ -9,7 +9,7 @@ extern P *sda_m72d4;
 extern Q *sda_m72d8;
 extern char D_802f4320[];
 extern char D_8031af98[];
-extern void strcpy(char *, char *);
+extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
 extern void fn_80084964(char *, R **);
 extern void *fn_80268b30(int, char *, char *, int, int);

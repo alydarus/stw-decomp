@@ -4,7 +4,7 @@
 extern char sda13_m6630;
 extern "C" int Rng_int(char *, int);
 struct T { char p[0x58]; int f58, f5c; };
-extern "C" void fn_8025fad0(T *t, int a, int b) {
+extern "C" void fn_8025fad0(T *t) {
     int i;
     for (i = 0; i < 2; i++) {
         int r = Rng_int(&sda13_m6630, 100);

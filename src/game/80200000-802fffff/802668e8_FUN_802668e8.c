@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 s32 DTKGetState();
 
-s32 fn_802668e8(void) {
+s32 fn_802668e8(void *unused, u32 id) {
     return DTKGetState() == 1;
 }

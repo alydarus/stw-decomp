@@ -7,7 +7,7 @@ extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern void fn_8008e79c(CharacterKind *);
 extern void idx_8020e104(LodMeshes *);
-extern void strcpy(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern void strcat(char *, const char *);
 extern void *fn_80268b30(int, void *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);

@@ -7,7 +7,7 @@ s32 __ct__10D_803305acFv(s32);
 M2C_UNK fn_801d2664(s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 fn_80271b20(void) {
+s32 fn_80271b20(void *loader, void *context) {
     s32 var_r31;
 
     var_r31 = fn_80268b30(0x70, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);

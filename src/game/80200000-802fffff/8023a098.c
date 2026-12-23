@@ -62,7 +62,7 @@ static inline void Cpy(V4 *d, const V4 *v)
   d->z = v->z;
   d->w = v->w;
 }
-u8 fn_8023a098(S *s, u8 en)
+u8 fn_8023a098(S *s, u8 en, f32 unused)
 {
   int a;
   u8 r = 0;

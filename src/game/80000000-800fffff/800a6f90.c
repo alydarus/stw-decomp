@@ -66,8 +66,8 @@ double atan2(double, double);
 double cos(double);
 double sin(double);
 float fabsf_ptr(const float *);
-void fn_801b782c(void *, Vec4 *, Actor *, Target *, int, float, int, int);
-void fn_801b7a48(void *, Vec4 *, Actor *, Target *, float, int, int);
+void *fn_801b782c(void *, Vec4 *, Actor *, Target *, int, int, int, float);
+void *fn_801b7a48(void *, Vec4 *, Actor *, Target *, int, int, float);
 void fn_801b7c90(void *, Vec4 *, Actor *, Vec4 *, int, int);
 static inline Matrix *Bone(Actor *a, int bone) {
     u8 i;
@@ -143,9 +143,10 @@ void fn_800a6f90(Shot *s) {
             from.w = w; /* never set in the game either: f30 at 0x800a7268 */
             if (s->enemy != 0) {
                 if (++sda_m729f == 5) sda_m729f = 0;
-                fn_801b782c(world_803c76ec + 0x360, &from, s->actor, s->enemy, arrowKind_802f56e8[sda_m729f], s->power, 0, 0);
+                fn_801b782c(world_803c76ec + 0x360, &from, s->actor, s->enemy, arrowKind_802f56e8[sda_m729f], 0, 0, s->power);
             } else if (s->place != 0) {
-                fn_801b7a48(world_803c76ec + 0x360, &from, s->actor, s->place, s->power, IsPoisoned(s->actor->poison), 0);
+                float power = s->power;
+                fn_801b7a48(world_803c76ec + 0x360, &from, s->actor, s->place, IsPoisoned(s->actor->poison), 0, power);
             } else {
                 float side, angle, c, sn;
                 side = way.x = 0.0f;

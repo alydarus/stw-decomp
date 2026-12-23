@@ -10,7 +10,7 @@ typedef struct Mixer { u8 x0[8]; MixChannel ch[4]; } Mixer;
 typedef struct MixEcho { u8 x0[4]; f32 x4; } MixEcho;
 extern Mixer D_8044AB24;
 extern char D_803A92A4[];
-M2C_UNK fn_80263f98(MixChannel *, M2C_UNK);
+M2C_UNK fn_80263f98(MixChannel *);
 
 void fn_8015a890(void) {
     f32 temp_f31;
@@ -19,7 +19,7 @@ void fn_8015a890(void) {
     temp_f31 = D_8044AB24.ch[3].volume;
     sda13_m6cf0 = D_8044AB24.ch[0].volume;
     D_8044AB24.ch[0].volume = temp_f31;
-    fn_80263f98(&D_8044AB24.ch[0], ((s32)&D_8044AB24));
+    fn_80263f98(&D_8044AB24.ch[0]);
     ((MixEcho *)D_803A92A4)->x4 = temp_f31;
     sda13_m6cec = D_8044AB24.ch[1].volume;
     sda13_m6ce8 = D_8044AB24.ch[2].volume;

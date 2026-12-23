@@ -108,7 +108,7 @@ static inline void SetC(Item *p, Col c) {
     p->c.a = c.a;
 }
 
-int ptcl_update(Obj *o, float dt) {
+int ptcl_update(Obj *o, int unused, float dt) {
     Mtx44 M;
     float *row1, *row2;
     float zero;

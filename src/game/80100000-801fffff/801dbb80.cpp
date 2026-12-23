@@ -106,7 +106,7 @@ float fabsf_ptr(float *);
 u8 fn_80048a60(Fighter *, Vec4 *, Vec4 *, float);
 void fn_80204340(void *, int, Fighter *);
 int Character_TakeMeleeHit(Fighter *, Fighter *, int);
-u8 fn_801dbb80(Swing *s);
+u8 fn_801dbb80(Swing *s, int unused);
 }
 /* where joint id of the fighter is */
 static inline Matrix *JointOf(Fighter *f, Skeleton *k, int id) {
@@ -120,7 +120,7 @@ static inline Matrix *JointOf(Fighter *f, Skeleton *k, int id) {
     return &f->joint[slot];
 }
 /* hits everybody around the owner that the swing reaches */
-u8 fn_801dbb80(Swing *s) {
+u8 fn_801dbb80(Swing *s, int unused) {
     u8 any = 0;
     Vec4 facing;
     Vec4 from;

@@ -7,7 +7,7 @@ typedef struct Item_8027ff3c {
 } Item_8027ff3c;
 void fn_8027f710(f32, void *, s32, s32);
 /* sets up the next item of the pool with 8027f710; returns its id or -1 when the pool is full */
-s32 fn_8027ff3c(PtrPool *pool, s32 arg1, s32 arg2, f32 f) {
+s32 fn_8027ff3c(PtrPool *pool, s32 arg1, f32 f, s32 arg2) {
     s32 n;
     n = pool->count;
     if (n < pool->cap) {

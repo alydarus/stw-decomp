@@ -3,9 +3,10 @@
 #include "include/ladder.h"
 extern f32 sda13_m7d1c;     /* climbing speed */
 void fn_80021b34(LadderBits *, Ladder *);
-void fn_801d7bdc(Ladder *ladder, Climber *c, f32 x, f32 vel_w) {
+void fn_801d7bdc(Ladder *ladder, Climber *c) {
     f32 speed;
     s32 zero;
+    f32 vel_w;    /* ORIGINAL READS UNSET VALUE: the only caller 801d7838 loads no float; the DOL stores a never-written f2 */
     if (c->mount.b80) speed = sda13_m7d1c; else speed = -sda13_m7d1c;
     if (c->char_type == 0) ladder->xcc = 0;
     c->vel_x = 0.0f;

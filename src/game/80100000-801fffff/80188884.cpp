@@ -227,7 +227,7 @@ struct G { Tbl t0; Tbl t1; GE e[(0x910 - 0x10) / 0x10]; int c910; int c914; };
 extern G D_803af484;
 extern int sda13_m6b18;
 extern "C" u8 fn_8017f290(B44 *, B44 *);
-extern "C" void strcpy(char *, char *);
+extern "C" char *strcpy(char *, char *);
 extern "C" u8 fn_80180580(void *, void *);
 extern "C" int strcmp(char *, char *);
 struct SN2 { char *name; u8 x4; SN2 *prev; SN2 *next; SN2(SN2 *p) : name(0), x4(0xff), prev(p), next(0) {} };

@@ -6,7 +6,8 @@ typedef struct { char p[0x24]; float x24, x28, x2c, x30; char p34[0x44 - 0x34]; 
 typedef struct { B8 f0; char p1[3]; P *x4; } O;
 static inline void f233(P *p) { p->f233.b6 = 1; p->f233.b7 = 0; }
 static inline void setv(P *p, float z, float w) { p->x24 = z; p->x28 = z; p->x2c = z; p->x30 = w; }
-void fn_80237278(O *o, float w) {
+void fn_80237278(O *o) {
+    float w;    /* ORIGINAL READS UNSET VALUE: neither caller (80236638, 80236728) loads a float; the DOL stores a never-written f1 */
     o->x4->f56d.b2 = o->f0.b2 != 0;
     o->f0.b1 = 1;
     o->f0.b2 = 1;

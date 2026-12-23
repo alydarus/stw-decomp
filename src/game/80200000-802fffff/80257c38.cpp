@@ -32,7 +32,7 @@ struct O {
     float x50, x54, x58, x5c;
 };
 extern "C" u8 fn_801632dc(void *, const V4 *, V4 *);
-extern "C" void fn_80257c38(O *o, const V4 *p) {
+extern "C" void fn_80257c38(O *o, const V4 *p, const V4 *unused) {
     if (!o->a0 || !o->a1) return;
     V4 s = o->x34 * o->x44 + *p;
     s.y = o->x48 + p->y;

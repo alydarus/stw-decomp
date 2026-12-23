@@ -5,14 +5,14 @@ typedef struct { char p[0x3c]; char x3c[0x13c - 0x3c]; u32 x13c; int x140; int x
 extern E D_8032ebc0[10];
 extern u32 sda_m6960;
 extern char D_80301820[];
-extern void strcpy(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern int stricmp(const char *, const char *);
 extern void *DVDConvertPathToEntrynum(const char *);
 extern void DVDFastOpen(void *, E *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void fn_801aecb8(int, void *);
 extern void DVDReadAsyncPrio(E *, int, int, int, void (*)(int, void *), int);
-int fn_801aed28(const char *path, int a, int b, int c, int d) {
+int fn_801aed28(const char *path, int a, int b, int c, int d, int unused, int unused2) {
     char buf[0x108];
     char *p;
     u32 i;

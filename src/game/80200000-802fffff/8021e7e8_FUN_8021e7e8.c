@@ -7,7 +7,7 @@ typedef struct S8021e7e8 {
     void *xc;
 } S8021e7e8;
 int fn_8021db20(int, f32);
-void fn_8021e7e8(S8021e7e8 *p, f32 f1) {
+void fn_8021e7e8(S8021e7e8 *p, int unused, f32 f1) {
     int i;
     for (i = 0; i < p->x4; i++) {
         if ((fn_8021db20(((int *)p->xc)[i], f1) & 0xff) == 0) {

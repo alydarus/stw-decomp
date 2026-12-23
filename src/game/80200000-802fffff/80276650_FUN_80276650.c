@@ -13,7 +13,7 @@ typedef struct Item {
 } Item;
 
 extern char D_8005AEC0[];
-M2C_UNK __construct_array();
+void __construct_array(void *, s32, s32, s32, s32);
 
 Item *__ct__10E_80276650Fv(Item *item) {
     __construct_array(item->points, (s32)D_8005AEC0, 0, sizeof(Vector4), 0x20);

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char D_8027C16C[];
 extern char fn_8027c130[];
-M2C_UNK __construct_array();
+void __construct_array(void *, s32, s32, s32, s32);
 
 char *fn_8027c0b8(char *arg0) {
     f32 temp_f1;

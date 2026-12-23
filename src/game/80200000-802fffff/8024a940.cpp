@@ -1,5 +1,5 @@
 extern "C" { void fn_8024c2dc(); void fn_8024c2fc(); void fn_8024c31c(); void fn_8024c33c(); void fn_8024c35c();
-void fn_8024aa4c(void *, int, int, int, int);
+void fn_8024aa4c(void *);
 extern char D_803317D8[]; }
 typedef void (*FP)();
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
@@ -13,5 +13,5 @@ C_8033d730::C_8033d730(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) {
     m7c = D_803317D8; ma8 = b; mac = 0;
     fa4.b1 = 0; fa4.b2 = 0; fa4.b6 = 0;
     ma0 = -100.0f;
-    fn_8024aa4c(this, a, b, c, d);
+    fn_8024aa4c(this);
 }

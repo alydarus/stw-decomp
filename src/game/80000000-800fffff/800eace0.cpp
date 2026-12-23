@@ -178,7 +178,7 @@ void fn_8023f32c(char *, char *);
 u32 EntityManager_get_scripted_master_count(char *);
 Spawner *EntityManager_get_scripted_master(char *, u32);
 void strncpy(char *, char *, int);
-void strcpy(char *, char *);
+char *strcpy(char *, char *);
 u8 fn_80066434(Spawner *);
 void Entity_set_enabled(Spawner *, int);
 }

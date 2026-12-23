@@ -14,7 +14,7 @@ struct Pattern { virtual void v08(); };
 struct Pattern_32c : Pattern { Character *owner; u8 delay; };
 extern "C" void fn_800e288c(Highlight *);
 extern "C" void fn_80203450(Pattern_32c *, s8 bone, s8 otherBone, Bolt *, u8 delay);
-extern "C" void fn_80203140(Pattern_32c *p, Character *owner, u8 delay, Bolt *bolt) {
+extern "C" void fn_80203140(Pattern_32c *p, Character *owner, u8 delay, Bolt *bolt, u8 unused) {
     p->owner = owner;
     p->delay = delay;
     fn_80203450(p, 12, 9, &bolt[0], p->delay);

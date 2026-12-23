@@ -1,5 +1,5 @@
 /* 801ef5e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ef5e0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 801ef86c uses the same attached target and bone lookup (character_generated.h, skeleton_generated.h). GC 801ef640 stores incoming f3 as w. */
+/* GC 801ef86c uses the same attached target and bone lookup (character_generated.h, skeleton_generated.h). GC 801ef640 stores the never-written f3 as w. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 
@@ -27,7 +27,7 @@ struct Character {
 extern Mtx D_803CC888;
 
 /* GC 801ef600 and 801ef624 reuse the target register r3 for the selected matrix. GC 801ef628..30 loads z/y/x.
-   Callers 801ef50c and 801ef518 only pass pointers. The original f3 parameter models the untouched lane. */
+   Callers 801ef50c and 801ef518 only pass pointers. The lane w stays unset. */
 static inline void set4(Vec4 *out, f32 x, f32 y, f32 z, f32 w) {
     out->x = x;
     out->y = y;
@@ -35,7 +35,8 @@ static inline void set4(Vec4 *out, f32 x, f32 y, f32 z, f32 w) {
     out->w = w;
 }
 
-void fn_801ef5e0(Slot *slot, Vec4 *out, f32 arg2, f32 arg3, f32 w) {
+void fn_801ef5e0(Slot *slot, Vec4 *out) {
+    f32 w;    /* ORIGINAL READS UNSET VALUE: no caller loads a float; the DOL stores a never-written f3 */
     u8 bone;
 
     if (slot->attached) {

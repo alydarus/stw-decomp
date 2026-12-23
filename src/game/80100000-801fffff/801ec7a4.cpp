@@ -1,4 +1,4 @@
-/* 801ec7a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__1DFP5Ownerff; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801ec7a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__10D_80331868FP5Owner; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -7,9 +7,10 @@
 struct OwX { char p[0x34]; float x34, x38, x3c; char p40[4]; u8 x44; };
 struct D_80331868 : Activity {
     virtual void d0();
-    D_80331868(Owner *o, float a, float w);
+    D_80331868(Owner *o);
 };
-D_80331868::D_80331868(Owner *o, float a, float w) : Activity(o, 0xaf) {
+D_80331868::D_80331868(Owner *o) : Activity(o, 0xaf) {
+    float w;    /* ORIGINAL READS UNSET VALUE: the only caller 801ea624 loads no float; the DOL stores a never-written f2 */
     o->f30c.b4 = 1;
     o->f236.b5 = 1;
     o->f234.b0 = 0;

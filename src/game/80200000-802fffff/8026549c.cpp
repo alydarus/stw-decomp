@@ -92,7 +92,7 @@ void ARQPostRequest(Request *, u32, u32, u32, void *, void *, u32, void (*)(u32)
 int fn_80265b3c(void *, SampleHeader *);
 void SPInitSoundTable(int, void *, int);
 void fn_80265488(u32);
-int fn_8026549c(const char *name);
+int fn_8026549c(const char *name, int unused);
 }
 extern char heap_8033e268[];
 extern Sample sample_8044acc0[];
@@ -118,7 +118,7 @@ static inline void UseBackslashes(char *p) {
     }
 }
 /* loads a sample (its .spt header and .spd sound) into sound memory once; returns its number, 0 if it fails */
-int fn_8026549c(const char *name) {
+int fn_8026549c(const char *name, int unused) {
     char headerName[0x80];
     char soundName[0x80];
     SampleHeader header;

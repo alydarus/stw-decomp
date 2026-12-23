@@ -127,7 +127,7 @@ static inline V3 rotY(const V4 &v, f32 a) {
     f32 s = sin(a);
     return V3(v.x * c + v.z * s, v.y, v.x * -s + v.z * c);
 }
-extern "C" bool fn_80262f28(S *s, f32 dt) {
+extern "C" bool fn_80262f28(S *s, int unused, f32 dt) {
     int *p;
     int i;
     f32 w;

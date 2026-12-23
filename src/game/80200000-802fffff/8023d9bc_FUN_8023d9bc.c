@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 u8 FUN_800669d8();
 u8 fn_8023da80(s32, s32);
-M2C_UNK fn_8023dbc4(s32, s32);
+void fn_8023dbc4(s32, s32);
 
 void fn_8023d9bc(s32 arg0, s32 arg1) {
     if ((FUN_800669d8() != 0) && (fn_8023da80(arg0, arg1) != 0)) {

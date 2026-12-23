@@ -12,7 +12,7 @@ struct G { char p[0x20]; H *x20; char p24[0x40 - 0x24]; float x40, x44, x48; };
 struct O { char p[0x30]; G *x30; };
 struct R1 { char p[0x28]; };
 struct R2 { char p[0x20]; };
-extern "C" u8 fn_802579cc(O *, void *, const V4 *);
+extern "C" u8 fn_802579cc(O *);
 extern "C" int fn_8016316c(void *, V4 *, V4 *, void *);
 extern "C" void fn_80257a54(O *, void *, const V4 *, int, R1 *, int, R2 *);
 /* ORIGINAL READS UNSET VALUE: w is never set, both probe points u receive it
@@ -30,7 +30,7 @@ void fn_80257858(O *o, void *a, const V4 *p) {
     float nx;
     int k;
     V4 *q;
-    if (fn_802579cc(o, a, p)) return;
+    if (fn_802579cc(o)) return;
     q = o->x30->x20->x58->v20();
     t = *q;
     nx = -o->x30->x40;

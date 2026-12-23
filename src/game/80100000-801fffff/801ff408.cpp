@@ -39,7 +39,7 @@ struct Trail {
 static inline void Move(Part &p, f32 x, f32 y, f32 z) { p.x += x; p.y += y; p.z += z; }
 static inline int Round(f32 v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 
-extern "C" u8 fn_801ff408(Trail *o, Pool *pool, f32 scale, f32 drag, f32 weight, f32 dt) {
+extern "C" u8 fn_801ff408(Trail *o, Pool *pool, f32 scale, f32 drag, f32 weight, f32 dt, f32 now) {
     if (o->Held()) {
         Block *b = o->Get();
         Move(b->Own(), o->vx * dt, o->vy * dt, o->vz * dt);

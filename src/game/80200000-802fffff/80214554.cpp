@@ -47,8 +47,8 @@ inline V4 &V4::RotX(f32 a) {
     return *this;
 }
 /* ORIGINAL READS UNSET VALUE: V4(x,y,z) leaves w unset and the copy into p copies it (DOL lfs f0 0x34(r1) / stfs f0 0x54(r1), same at 0x24 / 0x44) (fix for PC port: set w = 0 in the constructor). */
-extern "C" int fn_80214554(T *t, f32 dt);
-int fn_80214554(T *t, f32 dt)
+extern "C" int fn_80214554(T *t, int unused, f32 dt);
+int fn_80214554(T *t, int unused, f32 dt)
 {
     Rg *g;
     t->t -= dt;

@@ -4,7 +4,7 @@ extern char D_801A165C[];
 extern char fn_801a1620[];
 extern char D_801A161C[];
 extern char fn_801a15e0[];
-M2C_UNK __construct_array();
+void __construct_array(void *, s32, s32, s32, s32);
 
 char *fn_801a1548(char *arg0) {
     f32 temp_f1;

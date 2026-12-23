@@ -6,13 +6,13 @@ typedef struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8
 typedef struct { char p0[0xc4]; int char_type; } A;
 typedef struct { char p0[0xe0]; char xe0[0xb4]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id; F8 anim_flags; } E;
 typedef struct { char p0[4]; void *x4; } O;
-extern u8 fn_80239728(O *);
+extern u8 fn_80239728(O *, int);
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 void fn_80237644(O *o, int a, int b, float f) {
     float k = 1.0f;
     E *e;
-    if (fn_80239728(o)) {
+    if (fn_80239728(o, a)) {
         if (((A *)o->x4)->char_type == 0) k = 1.2f;
         else k = 0.8f;
     }

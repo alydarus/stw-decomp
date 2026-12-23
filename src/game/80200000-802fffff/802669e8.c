@@ -5,7 +5,7 @@ typedef struct { unsigned int x0; char p4[0xc]; unsigned int x10; } Q;
 extern S1 D_8033e298;
 extern Q D_8044e3b4;
 extern S1 D_8044e3c8;
-extern unsigned int DTKGetState(int);
+extern unsigned int DTKGetState(void);
 extern void DTKSetState(int);
 extern Q *CL_80267350(Q *, int);
 extern void fn_802674b4(Q *, void *);
@@ -17,7 +17,7 @@ static inline int eq(char *p, char *t) {
     return *t == *p;
 }
 void fn_802669e8(int a, char *s) {
-    if (DTKGetState(a) == 2) {
+    if (DTKGetState() == 2) {
         if (eq(D_8033e298.x8, s + 4)) {
             D_8044e3c8.x8 = s;
             DTKSetState(1);

@@ -5,7 +5,7 @@ extern int sda13_m6a54;
 void fn_80194014(int, int *, int);
 u8 neg_minus_one(int, int);
 u8 fn_80280d0c(int *, f32);
-void fn_80280c48(struct S *p, f32 x) {
+void fn_80280c48(struct S *p, int unused, f32 x) {
     int *e; int i;
     for (i = 0; i < p->n; i++) {
         if (!fn_80280d0c(p->arr[i], x)) {

@@ -95,7 +95,7 @@ static inline void drop(Ent **d, char *pool)
     }
 }
 
-extern "C" u8 fn_801fe8c4(Pack *p, int *cnt, f32 dt) {
+extern "C" u8 fn_801fe8c4(Pack *p, int *cnt, int unused, f32 dt) {
     u32 n;
     int i;
     n = *cnt = 0;

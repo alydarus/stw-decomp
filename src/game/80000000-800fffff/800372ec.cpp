@@ -35,7 +35,7 @@ extern char D_803a871c[];
 extern float sda2_m7c70;
 extern char *sda_m7504;
 void *fn_800df73c(void *);
-void fn_80191f9c(void *, float);
+void fn_80191f9c(float);
 void fn_801f71f4(void *);
 void fn_801d3dcc(void *, Pl *);
 void fn_80020ddc(BF *, int);
@@ -63,7 +63,10 @@ static inline u8 valid(H *h) {
 }
 void A::upd(int a) {
     Pl *p;
-    if (x60) fn_80191f9c(fn_800df73c(D_8038d9e0), sda2_m7c70);
+    if (x60) {
+        fn_800df73c(D_8038d9e0);
+        fn_80191f9c(sda2_m7c70);
+    }
     if (x5c->x44 == 2) fn_801f71f4(D_803d5988);
     if (x70) {
         fn_801d3dcc(x70, x20);

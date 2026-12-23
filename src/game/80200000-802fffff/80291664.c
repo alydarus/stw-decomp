@@ -6,7 +6,7 @@ extern void *sda13_m6a54;
 u8 fn_80291728(struct E *, f32);
 u8 neg_minus_one(void *, int);
 void fn_80194014(void *, void *, int);
-void fn_80291664(struct S *p, f32 x) {
+void fn_80291664(struct S *p, int unused, f32 x) {
     struct E *e;
     int i;
     for (i = 0; i < p->n; i++) {

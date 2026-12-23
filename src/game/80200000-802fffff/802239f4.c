@@ -15,7 +15,7 @@ static inline void add3(V4 *q, const V3 *p, f32 ox, f32 oy, f32 oz) {
     q->y = qy;
     q->z = qz;
 }
-void fn_802239f4(void *a, const V3 *p) {
+void fn_802239f4(void *a, const V3 *p, f32 unused, int unused2) {
     V4 q;
     V4 z;
     add3(&q, p, 0.0f, 0.0f, 0.0f);
