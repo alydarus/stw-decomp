@@ -22,7 +22,10 @@ How a symbol is resolved:
   address for all references = resolved; references that disagree with the majority are reported as "conflict".
 Results: ok / wrong (the name resolves to another address than the DOL uses; the DOL's function is suggested) /
 unresolved (no address can be given to the name, or the DOL field cannot be decoded alone) / conflict.
-Exit code 1 when anything is wrong.
+  duplicate: one global name stands for several DOL addresses - functions defined twice (weak copies too), data that
+  sources define or declare for different addresses, a vtable of two unrelated classes called `D1`. A real link keeps
+  one of them, so the others go wrong. Give each its own name, or `static` when every file has its own copy.
+Exit code 1 when anything is wrong or duplicate. --selftest checks the duplicate search itself (no disc, no compiler).
 
   --undef: also list every reference to a code address whose symbol NO compiled source defines as a global (it was
   resolved only through functions.csv or the address in its name). verify.py and the checks above accept these, but a
@@ -157,9 +160,52 @@ def scan(dol, idx, mwcc, wine, src, ver, flags, rows):
                     tgt = [x for x in fsyms if x[1] == shndx and x[2] <= (ad if styp == 'STT_SECTION' else s['st_value']) < x[2] + x[3]]
                     if styp == 'STT_SECTION' and tgt: name, ad = tgt[0][0], ad - tgt[0][2]
                     local = 'func' if tgt else 'data'
-                else: local = 'data'
+                else: local = 'gdata' if styp != 'STT_SECTION' and s['st_info']['bind'] != 'STB_LOCAL' else 'data'
             out.append((row['addr'], P - start, kind, name, ad, local, d, fld, n))
     return out
+
+
+def collect(refs):
+    """what the compiled objects define: (global function name -> DOL addresses, (source, name) -> address,
+    DOL address -> file-local function names, global or weak function name -> {(DOL address, source)})"""
+    gdef = collections.defaultdict(set); ldef = {}; sdef = collections.defaultdict(set); strong = collections.defaultdict(set)
+    for src, ra, off, kind, name, ad, how, bind, fld, fn in refs:
+        if how == 'def':
+            ldef[(src, name)] = ad
+            if bind != 'STB_LOCAL': gdef[name].add(ad); strong[name].add((ad, src))
+            else: sdef[ad].add(name)
+    return gdef, ldef, sdef, strong
+
+
+def duplicates(strong, recs):
+    """global names that stand for more than one DOL address: name -> sorted [(address, source)]. Functions count by
+    their definition, data by every reference (own definition or extern) whose address the DOL gives."""
+    at = collections.defaultdict(set)
+    for name, defs in strong.items(): at[name] |= defs
+    for src, ra, off, kind, name, ad, how, S, d, fld, fn in recs:
+        if d is not None and how in ('gdata', 'consensus'): at[name].add(((d - ad) & 0xFFFFFFFF, src))
+    return {n: sorted(v) for n, v in at.items() if len({x[0] for x in v}) > 1}
+
+
+def selftest():
+    refs = [('a.c', '80001000', 0, 'func', 'twice', 0x80001000, 'def', 'STB_GLOBAL', None, 'twice'),
+            ('b.c', '80002000', 0, 'func', 'twice', 0x80002000, 'def', 'STB_GLOBAL', None, 'twice'),
+            ('c.cpp', '80003000', 0, 'func', 'weak', 0x80003000, 'def', 'STB_WEAK', None, 'weak'),
+            ('d.cpp', '80004000', 0, 'func', 'weak', 0x80004000, 'def', 'STB_WEAK', None, 'weak'),
+            ('a.c', '80005000', 0, 'func', 'own', 0x80005000, 'def', 'STB_LOCAL', None, 'own'),
+            ('b.c', '80006000', 0, 'func', 'own', 0x80006000, 'def', 'STB_LOCAL', None, 'own'),
+            ('a.c', '80007000', 0, 'func', 'once', 0x80007000, 'def', 'STB_GLOBAL', None, 'once'),
+            ('b.c', '80007000', 0, 'func', 'once', 0x80007000, 'def', 'STB_GLOBAL', None, 'once')]
+    data = lambda src, name, ad, how, d: (src, '80001000', 0, 'lo', name, ad, how, None, d, 0, 'f')
+    recs = [data('a.c', 'g1', 0, 'gdata', 0x80400000), data('b.c', 'g1', 0, 'consensus', 0x80400010),     # defined / extern
+            data('a.cpp', '__vt__2D1', 0, 'consensus', 0x80300000), data('b.cpp', '__vt__2D1', 0, 'consensus', 0x80301000),
+            data('a.c', 'table', 0, 'gdata', 0x80400100), data('b.c', 'table', 8, 'consensus', 0x80400108),   # same place
+            data('a.c', 'copy', 0, 'data', 0x80400200), data('b.c', 'copy', 0, 'data', 0x80400300),           # file-local
+            data('a.c', 'half', 0, 'consensus', None), data('b.c', 'half', 0, 'consensus', 0x80400400)]
+    got = sorted(duplicates(collect(refs)[3], recs))
+    want = ['__vt__2D1', 'g1', 'twice', 'weak']
+    print('selftest %s: duplicates found %s' % ('PASS' if got == want else 'FAIL, expected %s' % want, got))
+    return 0 if got == want else 1
 
 
 def field_of(kind, a, P):
@@ -174,7 +220,9 @@ def main():
     ap.add_argument('addrs', nargs='*'); ap.add_argument('--file'); ap.add_argument('-j', type=int, default=3)
     ap.add_argument('--out'); ap.add_argument('--md')
     ap.add_argument('--undef', action='store_true', help='report references to code symbols that no compiled source defines')
+    ap.add_argument('--selftest', action='store_true', help='check the search for duplicate names on made-up input')
     a = ap.parse_args()
+    if a.selftest: sys.exit(selftest())
     allrows = [r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'functions.csv')))]
     idx = Index(allrows)
     rows = [r for r in allrows if r['status'] == 'exact']
@@ -196,13 +244,7 @@ def main():
             refs += res
             if (i + 1) % 500 == 0: print('  %d/%d sources' % (i + 1, len(groups)), flush=True)
 
-    # what the compiled objects define: a global function name -> DOL addresses; (source, name) -> address
-    gdef = collections.defaultdict(set); ldef = {}; sdef = collections.defaultdict(set); strong = collections.defaultdict(set)
-    for src, ra, off, kind, name, ad, how, bind, fld, fn in refs:
-        if how == 'def':
-            ldef[(src, name)] = ad
-            if bind != 'STB_LOCAL': gdef[name].add(ad)
-            else: sdef[ad].add(name)
+    gdef, ldef, sdef, strong = collect(refs)
     compiled = {r[0] for r in refs}
     defat = {}                                       # DOL address -> the name the compiled source gives it
     for (src, name), ad in ldef.items(): defat.setdefault(ad, set()).add(name)
@@ -220,7 +262,7 @@ def main():
 
     recs = []
     for src, ra, off, kind, name, ad, local, d, fld, fn in refs:
-        if local in ('def', 'failed') or local == 'data': recs.append((src, ra, off, kind, name, ad, local, None, d, fld, fn)); continue
+        if local in ('def', 'failed', 'data', 'gdata'): recs.append((src, ra, off, kind, name, ad, local, None, d, fld, fn)); continue
         how, S = resolve(src, kind, name, local, d, ad)
         recs.append((src, ra, off, kind, name, ad, how, S, d, fld, fn))
 
@@ -239,7 +281,7 @@ def main():
         if how == 'def': funcs_checked.add(ra); continue
         if how == 'failed':
             res['failed'] += 1; lines.append(('failed', ra, src, 0, kind, name, ad, '', '', fld, '')); continue
-        if how == 'data': res['local-data'] += 1; continue
+        if how in ('data', 'gdata'): res['local-data'] += 1; continue
         if how == 'consensus':
             if name not in agreed:
                 st = 'conflict' if name in votes else 'unresolved'
@@ -276,26 +318,23 @@ def main():
         res[st] += 1; bykind[st][kind] += 1
         dol_at = ('/'.join(sorted(defat[d])) if d in defat else idx.at(d)) if d is not None else 'field %x' % fld
         lines.append((st, ra, src, off, kind, name, ad, ' '.join('%08x' % x for x in sorted(cands)), '%08x' % d if d is not None else 'field %x' % fld, 'DOL: ' + dol_at, how))
-    total = sum(v for k, v in res.items() if k not in ('relocs', 'ok', 'failed', 'local-data', 'undefined')) + res['ok'] + res['local-data']
+    total = sum(v for k, v in res.items() if k not in ('relocs', 'ok', 'failed', 'local-data', 'undefined', 'duplicate')) + res['ok'] + res['local-data']
     summary = ['| item | count |', '|---|---|', '| functions checked | %d |' % len(funcs_checked),
                '| relocations checked (all, incl. same-object data) | %d |' % total,
                '| ok | %d |' % res['ok'], '| same-object data (left to constcheck) | %d |' % res['local-data'],
                '| wrong | %d |' % res['wrong'], '| conflict (data name, references disagree) | %d |' % res['conflict'],
                '| unresolved | %d |' % res['unresolved'], '| compile/placement failures | %d |' % res['failed']]
-    if a.undef:
-        # one global (not weak) name defined for different DOL addresses: a real link fails with a duplicate symbol
-        for name, defs in sorted(strong.items()):
-            if len({x[0] for x in defs}) > 1:
-                res['duplicate'] += 1
-                for ad, src in sorted(defs):
-                    lines.append(('duplicate', '%08x' % ad, src, 0, 'def', name, 0, '', '', 'defined for %d addresses' % len({x[0] for x in defs}), 'def'))
-        summary.append('| undefined code symbol (--undef; a real link fails) | %d |' % res['undefined'])
-        summary.append('| global name defined for several addresses (--undef) | %d |' % res['duplicate'])
+    for name, defs in sorted(duplicates(strong, recs).items()):
+        n = len({x[0] for x in defs}); res['duplicate'] += 1
+        for ad, src in defs: lines.append(('duplicate', '%08x' % ad, src, 0, 'def', name, 0, '', '', 'stands for %d addresses' % n, 'def'))
+    summary.append('| duplicate (one global name, several addresses) | %d |' % res['duplicate'])
+    if a.undef: summary.append('| undefined code symbol (--undef; a real link fails) | %d |' % res['undefined'])
     for st in ('wrong', 'conflict', 'unresolved', 'undefined'):
         if bykind[st]: summary.append('| %s by kind | %s |' % (st, ', '.join('%s %d' % kv for kv in sorted(bykind[st].items()))))
     print('\n'.join(summary))
     lines.sort(key=lambda x: (x[0], x[1], x[3]))
     for x in lines:
+        if x[0] == 'duplicate': print('DUPLICATE %s: %s [%s]' % (x[5], x[1], x[2]))
         if x[0] == 'undefined': print('UNDEF %s +%x %s %s -> %s, %s [%s]' % (x[1], x[3], x[4], x[5], x[7], x[9], x[2]))
         if x[0] == 'wrong': print('WRONG %s +%x %s %s%s: name -> %s (%s), DOL -> %s (%s) [%s]' % (x[1], x[3], x[4], x[5], '+%d' % x[6] if x[6] else '', x[7], x[10], x[8], x[9], x[2]))
     if a.out:
@@ -305,7 +344,7 @@ def main():
             for x in lines: w.writerow(x[:3] + ('%x' % x[3],) + x[4:])
     if a.md:
         with open(a.md, 'w') as fh: fh.write('\n'.join(summary) + '\n')
-    sys.exit(1 if res['wrong'] or (a.undef and (res['undefined'] or res['duplicate'])) else 0)
+    sys.exit(1 if res['wrong'] or res['duplicate'] or (a.undef and res['undefined']) else 0)
 
 
 if __name__ == '__main__': main()
