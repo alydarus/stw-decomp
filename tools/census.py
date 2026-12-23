@@ -8,7 +8,8 @@ r"""census.py - per-function "how authentic is this match" census for the exact 
 
 Flags (1 = present). "Hacked" = any of: game_asm, opt_pragma, volatile, steer_inline, flags_outlier, machine_tuned.
 sdk_asm (asm in Nintendo SDK / runtime / MSL / debugger code, where the real library used asm too) is reported but
-does not make a function hacked. steer_inline also covers padding strings that only shift string addresses. Readability flags (unnamed, raw_fields, pseudo_c, unset_read) are a separate class.
+does not make a function hacked. steer_inline also covers padding strings that only shift string addresses. Readability flags are a separate class: unnamed,
+raw_fields (pointer + offset arithmetic), neutral_fields (struct fields named only by position, ->x1c), pseudo_c, unset_read.
 Run from the repository root; all paths are relative to it."""
 import csv, os, re, sys, collections, json, glob
 
@@ -19,7 +20,7 @@ OUT = os.path.join(ROOT, 'data', 'census.csv')
 
 PADDING_RE = re.compile(r'"[^"\n]*?([A-Za-z])\1{19,}')
 HACK_FLAGS = ['game_asm', 'opt_pragma', 'volatile', 'steer_inline', 'flags_outlier', 'machine_tuned']
-READ_FLAGS = ['unnamed', 'raw_fields', 'pseudo_c', 'unset_read']
+READ_FLAGS = ['unnamed', 'raw_fields', 'neutral_fields', 'pseudo_c', 'unset_read']
 ALL_FLAGS = ['sdk_asm'] + HACK_FLAGS + READ_FLAGS
 
 # ---------------------------------------------------------------- SDK / runtime region
@@ -95,7 +96,9 @@ HW_RE = re.compile(r'0x[cC][cCdD]00[0-9a-fA-F]{4}|0x[cC][cCdD]0[0-9a-fA-F]{5}|__
 IDENT_INLINE = re.compile(r'(?:inline\b[^;{()]*?|static\s+inline\b[^;{()]*?)\b(\w+)\s*\(\s*(?:const\s+)?[\w\s\*]+?\b(\w+)\s*\)\s*\{\s*return\s*(?:\(\s*[\w\s\*]+\)\s*)?\(?\s*\2\s*\)?\s*;\s*\}')
 INLINE_DEF = re.compile(r'(?m)^[ \t]*(?:static\s+)?inline\b(?:\s+static)?[^;{(]*?\b(\w+)\s*\(([^)]*)\)\s*\{')
 UNSET_RE = re.compile(r'(?i)reads? (an? )?unset|never[- ]set|uninitiali[sz]ed local|\bunset value|read of an? unset|garbage (value|read)|\bun\(\)')
-RAW_RE = re.compile(r'\bM2C_FIELD\s*\(|\bM2C_\w*OFFSET|->\s*(?:x|_x|f_|field_|unk_?|pad_?|o_?|m_)[0-9a-fA-F]{2,4}\b|\(\s*\(?\s*(?:char|u8|s8|unsigned char)\s*\*\s*\)\s*[\w>.\-]+\s*\)?\s*\+\s*(?:0x[0-9a-fA-F]+|\d{2,})|\b\w+\s*\+\s*0x[0-9a-fA-F]+\s*\)\s*\)?\s*(?:=|;|\)|,|\[|->)|\*\s*\(\s*(?:volatile\s+)?(?:const\s+)?[\w ]+\*+\s*\)\s*\(\s*\(?\s*(?:char|u8|int|unsigned)?\s*\*?\s*\)?\s*\w+\s*\+')
+RAW_RE = re.compile(r'\bM2C_FIELD\s*\(|\bM2C_\w*OFFSET|\(\s*\(?\s*(?:char|u8|s8|unsigned char)\s*\*\s*\)\s*[\w>.\-]+\s*\)?\s*\+\s*(?:0x[0-9a-fA-F]+|\d{2,})|\b\w+\s*\+\s*0x[0-9a-fA-F]+\s*\)\s*\)?\s*(?:=|;|\)|,|\[|->)|\*\s*\(\s*(?:volatile\s+)?(?:const\s+)?[\w ]+\*+\s*\)\s*\(\s*\(?\s*(?:char|u8|int|unsigned)?\s*\*?\s*\)?\s*\w+\s*\+')
+# struct fields that only have a position as their name (->x1c): typed, but not named yet; counted apart from raw offsets
+NEUTRAL_RE = re.compile(r'->\s*(?:x|_x|f_|field_|unk_?|pad_?|o_?|m_)[0-9a-fA-F]{2,4}\b')
 REGVAR_RE = re.compile(r'\b(?:int|unsigned|u32|s32|float|f32|double|f64|char|short|long)\s+(?:\*\s*)?(?:r|f|t|sp_?|cr)\d{1,2}\s*[,;=]')
 GOTO_RE = re.compile(r'\bgoto\s+L_?\w*\d')
 UNNAMED_RE = re.compile(r'(?i)^(fun|fn|sub|func|lbl|zz|loc|unk|fnh\d*|arity|f|g)_?[0-9a-f]{0,8}(?:_\w{0,3})?$|(?=[0-9a-f]*\d)[0-9a-f]{5,8}|^__sinit_b_|^(g|f|fn|fn\d|upd|clr|size|init|reset|start|fill|spawn|layout)$')
@@ -194,6 +197,8 @@ def detect(r, code_full, sdk):
     rb = strip_strings(body)
     raw = RAW_RE.findall(rb)
     if raw: f['raw_fields'] = 1; why['raw_fields'] = ('%d sites' % len(raw))
+    neutral = NEUTRAL_RE.findall(rb)
+    if neutral: f['neutral_fields'] = 1; why['neutral_fields'] = ('%d sites' % len(neutral))
     regs = REGVAR_RE.findall(rb); gotos = GOTO_RE.findall(rb)
     if len(regs) >= 2 or (regs and gotos) or len(gotos) >= 3: f['pseudo_c'] = 1; why['pseudo_c'] = '%d reg-named vars, %d goto' % (len(regs), len(gotos))
     if UNSET_RE.search(body_raw if span else code_full):
@@ -363,6 +368,7 @@ def main():
         cls = 'hacked' if any(f[k] for k in HACK_FLAGS) else 'clean'
         rd = 'unnamed' if f['unnamed'] else 'named'
         if f['raw_fields'] or f['pseudo_c']: rd += '+raw'
+        elif f['neutral_fields']: rd += '+neutral'
         out.append(dict(addr=r['addr'], words=int(r['size_words']), **f, cls=cls, readability=rd,
                         why='; '.join('%s=%s' % kv for kv in why.items())[:300]))
     with open(OUT, 'w', newline='') as fh:
@@ -376,7 +382,7 @@ def report(out, md):
         return (lbl, n, 100.0 * n / N, 100.0 * w / W)
     L = [line('clean', [o for o in out if o['cls'] == 'clean']), line('hacked', [o for o in out if o['cls'] == 'hacked'])]
     L += [line(k, [o for o in out if o[k]]) for k in ALL_FLAGS]
-    L += [line('named, no raw offsets/pseudo-C', [o for o in out if o['readability'] == 'named'])]
+    L += [line('named, no raw/neutral/pseudo-C', [o for o in out if o['readability'] == 'named'])]
     if md:
         print('| | functions | % of exact functions | % of exact code |\n|---|---:|---:|---:|')
         for l in L: print('| %s | %d | %.1f%% | %.1f%% |' % l)
