@@ -24,13 +24,13 @@ void Act0d_Celebrate::AnimEnded() {
         else {
             unsigned char ok = 0;
             while (!ok) {
-                st = rnd(&gRnd, 3) + 0x101;
+                st = Rng_int(&gRnd, 3) + 0x101;
                 if (HASANIM(owner, st)) ok = 1;
             }
         }
         {
-            float a = 0.2f * frand(&gRnd);
-            float s = 0.2f * frand(&gRnd) - a;
+            float a = 0.2f * Rng_float(&gRnd);
+            float s = 0.2f * Rng_float(&gRnd) - a;
             loopS(owner, st, 1.0f + s);
         }
     }

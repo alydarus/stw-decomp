@@ -59,10 +59,10 @@ static inline void loopS(Owner *o, int st, float sp) {
 }
 struct Rnd { int a, b; };
 extern Rnd gRnd;
-extern int chance(Rnd *, int);
-extern int range(Rnd *, int, int);
-extern int rnd(Rnd *, int);
-extern float frand(Rnd *);
+extern "C" int Rng_int(Rnd *, int);
+extern "C" int Rng_range(Rnd *, int, int);
+extern "C" int Rng_int(Rnd *, int);
+extern "C" float Rng_float(Rnd *);
 /* anim table entry present */
 #define HASANIM(o, st) (*(void **)((o)->x188 + (st) * 4 + 0xc))
 static inline void loop(Owner *o, int st) {

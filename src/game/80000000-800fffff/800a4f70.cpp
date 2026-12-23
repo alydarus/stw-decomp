@@ -24,7 +24,7 @@ void A_800a4f70::f() {
             ((H16 *)this)->h6 = 1;
             if (x2d.b3 && !(x18 < x1c)) {
                 if (x18 != 0) {
-                    float v = x24 + (1.0471976f * frand(&gRnd) - 0.5235988f);
+                    float v = x24 + (1.0471976f * Rng_float(&gRnd) - 0.5235988f);
                     x28 = v - 6.2831855f * (float)rndi(v / 6.2831855f);
                 } else {
                     x28 = x24;

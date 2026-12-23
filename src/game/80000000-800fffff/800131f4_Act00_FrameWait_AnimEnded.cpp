@@ -12,14 +12,14 @@ extern "C" void fn_80012d64(Act00_FrameWait *, signed char k, int *a, int *b);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Activity *, void *);    /* 8001e704 */
 void Act00_FrameWait::AnimEnded() {
     int st = x34;
-    if (x38 || (x34 == owner->state && rnd(&gRnd, 4 - x30) == 0)) {
+    if (x38 || (x34 == owner->state && Rng_int(&gRnd, 4 - x30) == 0)) {
         int a, b;
         signed char n;
         signed char m;
         x30 = 0;
         if (x2c == 0) {
             unsigned char fl = 1;
-            if (x39 && frand(&gRnd) < 0.25f) {
+            if (x39 && Rng_float(&gRnd) < 0.25f) {
                 fn_80012d64(this, 0xc, &a, &b);
                 fl = 0;
             } else {
@@ -39,7 +39,7 @@ void Act00_FrameWait::AnimEnded() {
             m = n - 1;
         }
         {
-            int v = x28 + rnd(&gRnd, m - 1);
+            int v = x28 + Rng_int(&gRnd, m - 1);
             if (v > n) v -= n;
             if (v > n) v = 0;
             x28 = v;
@@ -50,7 +50,7 @@ void Act00_FrameWait::AnimEnded() {
         if (x30 > 3) x30 = 3;
     }
     {
-        float s = 0.1f - 0.2f * frand(&gRnd);
+        float s = 0.1f - 0.2f * Rng_float(&gRnd);
         loopS(owner, st, 1.0f + s);
     }
     if (owner->f236.b5) SetMoveGoal__8ActivityFRC4Vec4(this, p10);

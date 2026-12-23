@@ -26,9 +26,9 @@ struct D : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc _
         ((BF *)this)->f6 = 1;
         ((OwnerX *)owner)->x34c = 0;
         owner->f233.b2 = 0;
-        float s = 0.2f * frand(&gRnd);
-        s = 0.2f * frand(&gRnd) - s;
-        int st = rnd(&gRnd, 2) + 0x7a;
+        float s = 0.2f * Rng_float(&gRnd);
+        s = 0.2f * Rng_float(&gRnd) - s;
+        int st = Rng_int(&gRnd, 2) + 0x7a;
         Owner *o = owner;
         playS(o, st, s);
         fn_80048ac4(owner, 9);

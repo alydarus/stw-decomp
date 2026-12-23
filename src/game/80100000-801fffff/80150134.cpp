@@ -76,7 +76,7 @@ extern "C" void fn_80150134(A1 *a) {
     setx(a->x38);
     if (a->h.valid()) fn_8018109c(&a->h);
     {
-        int st = rnd(&gRnd, 2) + 0x3b;
+        int st = Rng_int(&gRnd, 2) + 0x3b;
         loopN(a->owner, st, 5);
     }
     {

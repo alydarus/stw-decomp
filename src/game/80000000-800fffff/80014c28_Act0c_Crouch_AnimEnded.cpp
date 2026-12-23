@@ -7,10 +7,10 @@
 struct Act { int x0; Owner *o; };
 extern "C" void Act0c_Crouch_AnimEnded(Act *a) {
     int st = a->o->state;
-    if (!chance(&gRnd, 3)) {
+    if (!Rng_int(&gRnd, 3)) {
         unsigned char ok = 0;
         while (!ok) {
-            st = rnd(&gRnd, 1) + 0x77;
+            st = Rng_int(&gRnd, 1) + 0x77;
             if (HASANIM(a->o, st)) ok = 1;
         }
     }

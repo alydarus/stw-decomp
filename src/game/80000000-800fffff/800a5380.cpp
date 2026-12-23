@@ -14,7 +14,7 @@ D_8031bbf8::D_8031bbf8(Owner *o) : Activity(o, 0x5a) {
     if (o->state < 0xd8 && o->state > 0xda) {
         int st;
         do {
-            st = rnd(&gRnd, 2) + 0xd8;
+            st = Rng_int(&gRnd, 2) + 0xd8;
         } while (!HASANIM(o, st));
         loop(o, st);
     }

@@ -27,7 +27,7 @@ void A_800a76fc::f() {
         if (o->state != 0x1a) return;
         if (x18 <= 0.0f) {
             loop(o, 0x71);
-            x18 = 10.0f * frand(&gRnd) + 2.0f;
+            x18 = 10.0f * Rng_float(&gRnd) + 2.0f;
         } else {
             x18 = x18 - gG.b;
         }
