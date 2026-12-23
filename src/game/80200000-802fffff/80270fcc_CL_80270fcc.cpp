@@ -37,8 +37,8 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct D_803145bc { D_803145bc(int, int); virtual ~D_803145bc(); };
-struct C_80312278 : D_803145bc { char pad[0x50]; int m54, m58, m5c, m60; float f64; C_80312278() : D_803145bc(68, 0) { m54 = 0; m58 = 0; f64 = 0.0f; m5c = 0; m60 = 0; } virtual ~C_80312278(); };
+struct Order_803145bc { Order_803145bc(int, int); virtual ~Order_803145bc(); };
+struct C_80312278 : Order_803145bc { char pad[0x50]; int m54, m58, m5c, m60; float f64; C_80312278() : Order_803145bc(68, 0) { m54 = 0; m58 = 0; f64 = 0.0f; m5c = 0; m60 = 0; } virtual ~C_80312278(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }

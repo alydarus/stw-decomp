@@ -11,12 +11,12 @@ struct C2 : C1 {
     virtual void f2();
     C2(int v) { x18 = v; b1c_a = 1; b1c_c = 0; }
 };
-struct D_803145bc : C2 {
+struct Order_803145bc : C2 {
     int x20, x24, x28; int a2c[6]; short b44[6]; int x50;
     virtual void f3();
-    D_803145bc(int a, int b);
+    Order_803145bc(int a, int b);
 };
-D_803145bc::D_803145bc(int a, int b) : C2(a) {
+Order_803145bc::Order_803145bc(int a, int b) : C2(a) {
     x20 = b; x24 = 0; x28 = 0; x14 = 0; x50 = 0;
     for (signed char i = 0; i < 6; i++) { a2c[i] = 1; b44[i] = 0; }
 }

@@ -27,7 +27,7 @@ struct Order_803145bc : Order {
     int x2c[6];
     s16 x44[6];
     int x50;
-    Order_803145bc(int kind, Character *owner);    /* 0x8002ea68 */
+    Order_803145bc(int kind, int owner);    /* 0x8002ea68 */
     virtual ~Order_803145bc();
 };
 struct Order_803380B8 : Order_803145bc {    /* vtable 0x803380B8 */

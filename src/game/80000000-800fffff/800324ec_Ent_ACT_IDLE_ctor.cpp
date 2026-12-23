@@ -29,21 +29,21 @@ struct C : B {
     C(int t) { x18 = t; c0 = 1; c2 = 0; }
     virtual ~C();
 };
-struct D_803145bc : C {
+struct Order_803145bc : C {
     int x20, x24, x28; int x2c[6]; short x44[6]; int x50;
-    D_803145bc(int t) : C(t) {
+    Order_803145bc(int t) : C(t) {
         s8 i;
         x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0;
         for (i = 0; i < 6; i++) { x2c[i] = 1; x44[i] = 0; }
     }
-    virtual ~D_803145bc();
+    virtual ~Order_803145bc();
 };
-struct Ent_ACT_IDLE : D_803145bc {
+struct Ent_ACT_IDLE : Order_803145bc {
     float x54; char p58[4]; int x5c; u8 x60; char p61[3]; float x64, x68, x6c; char p70[4]; u8 x74; u8 x75; u8 x76;
     Ent_ACT_IDLE(float r, float ang, int a, bool c);
     virtual ~Ent_ACT_IDLE();
 };
-Ent_ACT_IDLE::Ent_ACT_IDLE(float r, float ang, int a, bool c) : D_803145bc(0xc) {
+Ent_ACT_IDLE::Ent_ACT_IDLE(float r, float ang, int a, bool c) : Order_803145bc(0xc) {
     x54 = r;
     x74 = c;
     x76 = 0;

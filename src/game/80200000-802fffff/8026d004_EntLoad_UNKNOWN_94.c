@@ -15,7 +15,7 @@ extern u32 sda13_m6ee8;
 extern char D_8033E328[];
 
 extern char D_80323BE8[];
-s32 __ct__10D_803145bcFii(s32, s32, s32);
+s32 __ct__14Order_803145bcFii(s32, s32, s32);
 s32 __ct__10D_8014904cFv(s32);
 s32 fn_80149234(s32);
 s32 fn_8014c6bc(s32);
@@ -47,7 +47,7 @@ s32 fn_8026d004(S8026d004 *arg0, S8026d004b **arg1) {
     } else if ((u32) temp_r31->x40 != 0U) {
      var_r29 = fn_80268b30(0x6C, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
      if (var_r29 != 0) {
-     __ct__10D_803145bcFii(var_r29, 0x3A, 0);
+     __ct__14Order_803145bcFii(var_r29, 0x3A, 0);
             M2C_FIELD(var_r29, s32 *, 0) = ((s32)D_80323BE8);
             M2C_FIELD(var_r29, s8 *, 0x69) = 0;
         }
