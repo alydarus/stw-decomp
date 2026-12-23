@@ -1,0 +1,26 @@
+/* fn_80033a30 @ 80033a30  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   In the class table at 0x803134b8. */
+#include "match/ctx.h"
+
+typedef struct Character Character;
+typedef struct {
+    char p0[4];
+    u16 x4, x6;
+    char p8[0x18 - 8];
+    int type;
+    char p1c[4];
+    Character *owner;
+    char p24[8];
+    int x2c[6];
+    u16 x44[6];
+} Order;
+
+void fn_80033a30(Order *o, Order *from) {
+    int i;
+    for (i = 0; i < 6; i++) {
+        o->x2c[i] = from->x2c[i];
+        o->x44[i] = from->x44[i];
+    }
+    if (from->type == 0xe) o->x4 = from->x4;
+    else o->x4 = from->x6;
+}
