@@ -15,8 +15,8 @@ static inline void playS(Owner *o, int st, float sp) {
 }
 struct OwnerX { char p[0x34c]; int x34c; };
 extern "C" void fn_80048ac4(Owner *, int);
-struct D : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
-    virtual ~D() {
+struct Der_80323a10 : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
+    virtual ~Der_80323a10() {
         {
             Owner *o = owner;
             o->f233.b6 = 1;
@@ -34,5 +34,5 @@ struct D : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc _
         fn_80048ac4(owner, 9);
     }
 };
-extern "C" D *fn_801539fc(D *p) { p->D::~D(); return p; }
+extern "C" Der_80323a10 *fn_801539fc(Der_80323a10 *p) { p->Der_80323a10::~Der_80323a10(); return p; }
 

@@ -3,5 +3,5 @@
 #include "match/ctx.h"
 
 struct U16Value { u16 value; U16Value(u16 v) : value(v) {} };
-U16Value a(0x7fff);
-U16Value b(0x4000);
+static U16Value a(0x7fff);
+static U16Value b(0x4000);

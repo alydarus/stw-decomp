@@ -25,7 +25,7 @@ struct Pool {
     }
     ~Pool();
 };
-H g1(0x7fff);
-H g2(0x4000);
-Mtx gm;
+static H g1(0x7fff);
+static H g2(0x4000);
+static Mtx gm;
 Pool gp(8);

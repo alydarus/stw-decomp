@@ -35,7 +35,7 @@ struct E48 { char p[0x48]; E48(); };
 struct E54 { char p[0x54]; E54(); };
 struct E10 { char p[0x10]; E10(); };
 struct VB { virtual void f(); VB() {} };
-struct D1 : VB { char p[8]; virtual void f(); D1() {} };
+struct D1_8033774c : VB { char p[8]; virtual void f(); D1_8033774c() {} };
 struct D2_8033773c : VB { char p[12]; virtual void f(); D2_8033773c() {} };
 struct D3 : VB { char p[40]; virtual void f(); D3() {} };
 struct D4 : VB { char p[36]; virtual void f(); D4() {} };
@@ -59,7 +59,7 @@ struct Plasma {
     int x10;
     E54 a[8];
     B1 x2b4;
-    D1 d1; D2_8033773c d2; D3 d3; D4 d4; D5 d5; D6 d6; D7 d7; D8 d8; D9 d9;
+    D1_8033774c d1; D2_8033773c d2; D3 d3; D4 d4; D5 d5; D6 d6; D7 d7; D8 d8; D9 d9;
     E10 b[8];
     E10 c[8];
     E10 d[8];

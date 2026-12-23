@@ -9,8 +9,8 @@ struct Entity { virtual void f08(); virtual void f0C(); virtual void f10(); virt
 struct Entity_8031B858 : Entity { virtual ~Entity_8031B858() {} };
 struct Entity_803301E8 : Entity_8031B858 { virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */ virtual void f30(); /* 0x801cfc4c */ virtual ~Entity_803301E8() {} };
 struct M0 { char d[8]; };
-struct M1 : M0 { virtual ~M1() {} };
-struct M2 : M1 { virtual ~M2() {} };
+struct M1_80316cc4 : M0 { virtual ~M1_80316cc4() {} };
+struct M2 : M1_80316cc4 { virtual ~M2() {} };
 struct N_801bf5b4 : Entity_803301E8 { char pad[0x34]; M2 m; char pad2[0xb0 - 0x44 - sizeof(M2)]; N_801bf5b4 *next; virtual ~N_801bf5b4(); };
 extern N_801bf5b4 *sda13_m6908;
 N_801bf5b4::~N_801bf5b4() { if (sda13_m6908 == this) sda13_m6908 = next; else { N_801bf5b4 *p = sda13_m6908; while (p->next != this) p = p->next; p->next = next; } }

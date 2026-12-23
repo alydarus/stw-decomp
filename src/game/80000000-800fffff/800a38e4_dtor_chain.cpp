@@ -8,8 +8,8 @@ struct O { char pad[0xbc]; X *x; char pad2[0xc4 - 0xc0]; int busy; char pad3[0x5
 struct B0 { int a; O *o; int b; };
 extern "C" void fn_8005633c(O *); extern "C" bool fn_8005670c(X *); extern "C" void fn_80056720(X *);
 struct Activity : B0 { virtual ~Activity(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
-struct Mid : Activity {
-    ~Mid() {
+struct Mid_8031bc48 : Activity {
+    ~Mid_8031bc48() {
         if (o && o->busy == 0 && fn_8005670c(o->x)) {
             bool b = o->x->fl;
             o->x->fl = 0;
@@ -17,7 +17,7 @@ struct Mid : Activity {
         }
     }
 };
-struct Der_8031bc34 : Mid {
+struct Der_8031bc34 : Mid_8031bc48 {
     virtual void v1();    /* 0x800a36a0 */
     virtual void v2();    /* 0x800a3774 */
     ~Der_8031bc34() {

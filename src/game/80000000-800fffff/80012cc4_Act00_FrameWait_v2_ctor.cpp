@@ -13,10 +13,10 @@ struct Activity {
         flags = __rlwimi(flags, 0, 4, 27, 27);
         owner = o; id = i;
     }
-    void Init(int a0, int a1, int a2);
+    void Init(int a0, int a1, u8 a2);
 };
 struct D_803117cc : Activity {
     virtual void d0();
-    D_803117cc(Character *o, int a, int b);
+    D_803117cc(Character *o, int a, u8 b);
 };
-D_803117cc::D_803117cc(Character *o, int a, int b) : Activity(o, 0) { Init(a, 0, b); }
+D_803117cc::D_803117cc(Character *o, int a, u8 b) : Activity(o, 0) { Init(a, 0, b); }

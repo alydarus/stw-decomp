@@ -35,9 +35,21 @@ template <class T> struct Pool_8011342c {
         return next->alloc();
     }
 };
-struct P4 { int a; };
+struct Action;
+struct Widget;
+/* the two pointer lists: constructors 80111644 (first list) and 801115cc (the other two), called at 80113674, 8011367c, 80113684 */
+struct ActionList {
+    Action **data; ActionList *next; ActionList *prev; u32 room; u32 count;
+    Action **AllocArray(u32 n) { return (Action **)Alloc(al4w(n * sizeof(Action *))); }
+    ActionList() : next(0), prev(0) { room = 8; count = 0; data = AllocArray(room); }
+};
+struct WidgetList {
+    Widget **data; WidgetList *next; WidgetList *prev; u32 room; u32 count;
+    Widget **AllocArray(u32 n) { return (Widget **)Alloc(al4w(n * sizeof(Widget *))); }
+    WidgetList() : next(0), prev(0) { room = 8; count = 0; data = AllocArray(room); }
+};
 struct WString { int x; WString(); ~WString(); };
 
-struct E_80322dbc { WString m; Pool_8011342c<P4> a, b, c; int arr[10]; int x68; virtual void f(); E_80322dbc() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
+struct E_80322dbc { WString m; ActionList a; WidgetList b, c; int arr[10]; int x68; virtual void f(); E_80322dbc() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
 /* one caller, so that the compiler writes the member function out */
 E_80322dbc *Use(Pool_8011342c<E_80322dbc> *p) { return p->alloc(); }

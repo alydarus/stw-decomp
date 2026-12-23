@@ -1,11 +1,11 @@
 /* fn_80100764 @ 80100764  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
 struct Mat { float m[16]; };
 struct E { char b[0xc]; };
-Mat gm;
-unsigned short gc[5];
-char gpad[0x4c - 0x40 - 10];
-char go1[0x408 - 0x4c];
-char go2[0x40];
+static Mat gm;
+static unsigned short gc[5];
+static char gpad[0x4c - 0x40 - 10];
+static char go1[0x408 - 0x4c];
+static char go2[0x40];
 extern short g1_80478c68;
 extern short g2_80478c6c;
 extern "C" void fn_8010056c(short *, int);

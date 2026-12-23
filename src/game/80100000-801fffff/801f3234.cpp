@@ -31,8 +31,8 @@ struct Line {
     }
     ~Line();
 };
-H g1(0x7fff);
-H g2(0x4000);
+static H g1(0x7fff);
+static H g2(0x4000);
 Line g_p0(400.0f);
 Line g_p1(370.0f);
 Line g_p2(340.0f);

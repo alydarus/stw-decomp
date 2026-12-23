@@ -41,7 +41,7 @@ struct PackedFile {
     void F5() { f_8000bc7c(); }
     char Get() { if (x14 == x8 && !fill_8000bee4()) return -1; return *x14++; }
 };
-struct G : PackedFile { G() {} virtual ~G() {} /* 0x8000c280 */ virtual void open(void *, int); /* 0x8000b0c8 */ };    /* vtable 0x80311618 */
+struct TextFile : PackedFile { TextFile() {} virtual ~TextFile() {} /* 0x8000c280 */ virtual void open(void *, int); /* 0x8000b0c8 */ };    /* vtable 0x80311618 */
 typedef struct T { int a; } T;
 typedef struct DisplayAttributes {
     u8 mutiweighted, standard, shiney, metallic;
@@ -66,7 +66,7 @@ extern "C" void fn_8008ea34(void *self, DisplayAttributes *files) {
     char key[0x1000];
     strcpy(path, files->path);
     strcat(path, D_8031af40);
-    G f;
+    TextFile f;
     fn_80007d68(&tmp, path);
     f.Open(fn_80008ab0(&tmp));
     fn_80007fb4(&tmp, -1);

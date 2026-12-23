@@ -15,7 +15,7 @@ struct A {    /* the slots of vtable 0x80316CF0 before the destructor; unnamed o
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
     B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; }
     virtual ~B() { c = 0; d = 0; } };
-struct L1 : B { float x, y, z, w; L1() {} virtual ~L1() {} };
+struct L1_8032b650 : B { float x, y, z, w; L1_8032b650() {} virtual ~L1_8032b650() {} };
 struct P;
 inline void set3(float *d, float x, float y, float z) { d[0] = x; d[1] = y; d[2] = z; }
 struct P {
@@ -46,11 +46,11 @@ struct P {
     }
 };
 extern char D_8035b330[];
-extern "C" int fn_8006a3a8(void *, L1 *);
+extern "C" int fn_8006a3a8(void *, L1_8032b650 *);
 extern "C" void fn_80146978(void *, P *);
 extern "C" void fn_8006a43c(void *, int);
 extern "C" void fn_801480b8(void *o, const float *pos, const float *v) {
-    L1 a;
+    L1_8032b650 a;
     P p;
     int h;
     p.x0 = 0x8c;

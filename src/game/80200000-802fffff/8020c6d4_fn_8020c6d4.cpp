@@ -1,11 +1,11 @@
 /* fn_8020c6d4 @ 8020c6d4  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
 struct Mat { float m[16]; };
 struct E { char b[0x20]; };
-E ga[0x100];
-char gb[0x6000 - 0x2000];
+static E ga[0x100];
+static char gb[0x6000 - 0x2000];
 Mat gdst;
-char gpad[0x40];
-char gz[0x10];
+static char gpad[0x40];
+static char gz[0x10];
 extern short g1_80479670;
 extern short g2_80479674;
 extern Mat gsm;

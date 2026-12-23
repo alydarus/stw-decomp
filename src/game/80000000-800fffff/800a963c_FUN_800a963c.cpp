@@ -13,6 +13,6 @@ struct ItemList {
     ItemList() {}
     ~ItemList();
 };
-Half g1(0x7fff);
-Half g2(0x4000);
+static Half g1(0x7fff);
+static Half g2(0x4000);
 ItemList itemList_8038b774;
