@@ -1,13 +1,18 @@
-/* 8017a248 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017a248 */
+/* 8017a248 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017a248; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8017abe0 starts the free-slot search at +0x40. GC 8017ac68/8017b23c adjust the live count at +0x44.
+ * GC 8017a888/8017a974 add and remove queued pickups using the count at +0x48.
+ * GC 8017d81c/8017d75c allocate the two record sizes for the arrays named by the strings here. */
 //CPP
 #include "match/ctx.h"
 
-struct Obj {
-    char pad0[0x28];
-    char *p28; unsigned n2c;
-    char *p30; int x34;
-    int *p38; int x3c;
-    unsigned x40, x44, x48;
+struct Pickup { char pad[0x13c]; };
+struct QueuedPickup { char pad[0x38]; };
+struct PickupManager {
+    char pad[0x28];
+    struct { Pickup *item; u32 count; } dynamic;
+    struct { QueuedPickup *item; u32 count; } queued;
+    struct { QueuedPickup **item; u32 count; } queuedPtrs;
+    u32 searchStart, liveCount, queuedCount;
 };
 extern "C" void fn_8017d81c(void *, int, const char *);
 extern "C" void fn_8017d75c(void *, int, const char *);
@@ -28,18 +33,18 @@ static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoI
    follow the verse, from 0x802fea33 */
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-extern "C" void *fn_8017a248(Obj *o) {
+extern "C" void *fn_8017a248(PickupManager *manager) {
     unsigned i;
     int j;
-    o->x40 = 0;
-    o->x44 = 0;
-    o->x48 = 0;
-    fn_8017d81c(&o->p28, 0x14, "dynamic pickups");
-    fn_8017d75c(&o->p30, 0x14, "queued pickups");
-    fn_8017d6c0(&o->p38, 0x14, "queued pickup ptrs");
+    manager->searchStart = 0;
+    manager->liveCount = 0;
+    manager->queuedCount = 0;
+    fn_8017d81c(&manager->dynamic, 0x14, "dynamic pickups");
+    fn_8017d75c(&manager->queued, 0x14, "queued pickups");
+    fn_8017d6c0(&manager->queuedPtrs, 0x14, "queued pickup ptrs");
     for (j = 0; j < 20; j++)
-        o->p38[j] = (int)(o->p30 + j * 0x38);
-    for (i = o->x40; i < o->n2c; i++)
-        fn_80066724(o->p28 + i * 0x13c, 0);
-    return fn_80066840(o);
+        manager->queuedPtrs.item[j] = &manager->queued.item[j];
+    for (i = manager->searchStart; i < manager->dynamic.count; i++)
+        fn_80066724(&manager->dynamic.item[i], 0);
+    return fn_80066840(manager);
 }

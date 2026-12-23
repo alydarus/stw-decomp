@@ -1,4 +1,4 @@
-/* fn_8017ddbc @ 8017ddbc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_8017ddbc @ 8017ddbc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * Xbox pair 0x12fc90. With bit 0x20 of +0x24 set (Xbox bit 0x04): copy the base vector +0x2c to +0x3c
  * (V4::operator= 0x1ad6f0, component by component here) and, when the spread +0x28 is not zero, first draw
  * r = Rng_int(spread * 2) and lower x, y and z by the unsigned spread + r (Xbox 0x12fcb1..0x12fcfb); hand the vector
@@ -17,7 +17,9 @@
  * 80156b28, 80157bf8 return a bit).
  * The spread + r sum is repeated per component: the DOL reloads +0x28 and converts the sum three times (8017de28,
  * 8017de48, 8017de68). Entity_trigger_self is published with an int parameter; the call passes this (8017df5c).
- * The 0x4330 conversion has no xoris, so the sum is unsigned (Xbox 0x12fce0 adds 2^32 when negative). */
+ * The 0x4330 conversion has no xoris, so the sum is unsigned (Xbox 0x12fce0 adds 2^32 when negative).
+ * GC 8017dc94 passes +0x20 to the controller factory 8018383c. GC 8017ddbc uses its vector,
+ * spread and counter (+0x4c, incremented up to 20). GC 8032e180 links the state handlers. */
 //CPP
 #include "match/ctx.h"
 
@@ -41,13 +43,13 @@ struct Bits { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, 
 
 struct T8017ddbc {
     char p0[0x20];
-    Class_v803250d4 *x20;
-    Bits x24;
+    Class_v803250d4 *controller;
+    Bits flags;
     char p25[3];
-    u32 x28;
-    V4 x2c;
-    V4 x3c;
-    u32 x4c;
+    u32 spread;
+    V4 base;
+    V4 position;
+    u32 counter;
 };
 
 extern int sda_m6630;
@@ -56,29 +58,29 @@ extern "C" void Entity_set_enabled(T8017ddbc *e, int en);
 extern "C" void Entity_trigger_self(T8017ddbc *e);
 
 extern "C" void fn_8017ddbc(T8017ddbc *t) {
-    if (t->x24.f20) {
-        if (t->x28) {
-            int r = Rng_int(&sda_m6630, t->x28 * 2);
-            t->x3c = t->x2c;
-            t->x3c.x -= t->x28 + r;
-            t->x3c.y -= t->x28 + r;
-            t->x3c.z -= t->x28 + r;
+    if (t->flags.f20) {
+        if (t->spread) {
+            int r = Rng_int(&sda_m6630, t->spread * 2);
+            t->position = t->base;
+            t->position.x -= t->spread + r;
+            t->position.y -= t->spread + r;
+            t->position.z -= t->spread + r;
         } else {
-            t->x3c = t->x2c;
+            t->position = t->base;
         }
-        if (t->x20) t->x20->vf14(&t->x3c, 0);
-        t->x24.f20 = 0;
+        if (t->controller) t->controller->vf14(&t->position, 0);
+        t->flags.f20 = 0;
     }
-    if (t->x24.f40) {
-        if (t->x20) {
-            t->x20->vf18(&t->x3c);
-            if (t->x4c >= 20) {
-                if (!t->x20->vf20() && !t->x20->vf24()) {
+    if (t->flags.f40) {
+        if (t->controller) {
+            t->controller->vf18(&t->position);
+            if (t->counter >= 20) {
+                if (!t->controller->vf20() && !t->controller->vf24()) {
                     Entity_set_enabled(t, 0);
                     Entity_trigger_self(t);
                 }
             } else {
-                t->x4c++;
+                t->counter++;
             }
         } else {
             Entity_set_enabled(t, 0);

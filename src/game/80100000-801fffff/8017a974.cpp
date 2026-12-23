@@ -1,4 +1,6 @@
-/* 8017a974 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017a974 */
+/* 8017a974 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017a974; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8017a248 labels +0x38 as queued pickup ptrs. GC 8017a888 indexes those pointers with the count at +0x48.
+ * GC 8017ab60 stores the unset fourth component (f0). 8017ab50..8017ab6c index the grid without bounds checks. */
 //CPP
 #include "match/ctx.h"
 
@@ -46,20 +48,25 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct Vec3 { float x, y, z; };
 static inline void Sub(V4 *d, const Vec3 *a, const Vec3 *b) { Set(d, a->x - b->x, a->y - b->y, a->z - b->z); }
-typedef struct E { char p0[4]; Vec3 pos; } E;
+struct QueuedPickup { int type; Vec3 pos; char pad[0x38 - 0x10]; };
 typedef struct P { char p0[0x14]; Vec3 pos; } P;
-typedef struct O { char p0[0x38]; E **x38; char p3c[0xc]; u32 x48; } O;
+struct PickupManager {
+    char pad[0x38];
+    QueuedPickup **queuedPtrs;
+    char pad3c[0xc];
+    u32 queuedCount;
+};
 extern "C" {
 extern P *sda_m7708;
 extern float sda_m7de8;
 extern char *sda_m7538;
 extern u8 fn_800b77f4(void *, const V4 *, float, int);
-extern u8 fn_8017abe0(O *, E *, P *, u8);
+extern u8 fn_8017abe0(PickupManager *, QueuedPickup *, P *, u8);
 }
 static inline V4 Scale(const V4 &a, f32 k) { V4 r; r.x = a.x * k; r.y = a.y * k; r.z = a.z * k; r.w = a.w; return r; }
-extern "C" void fn_8017a974(O *o) {
-    if (o->x48 == 0) return;
-    E *e = o->x38[0];
+extern "C" void fn_8017a974(PickupManager *o) {
+    if (o->queuedCount == 0) return;
+    QueuedPickup *e = o->queuedPtrs[0];
     u8 ok = 1;
     V4 q;
     V4 d;
@@ -76,10 +83,10 @@ extern "C" void fn_8017a974(O *o) {
     int iz = q.z + 320.0f;
     if (fn_800b77f4(sda_m7538 + ((u32)ix >> 4) * 0x2a80 + ((u32)iz >> 4) * 0x110, &q, off.y, 1)) ok = 0;
     if (fn_8017abe0(o, e, sda_m7708, ok)) {
-        if (--o->x48) {
-            E *t = o->x38[o->x48];
-            o->x38[o->x48] = o->x38[0];
-            o->x38[0] = t;
+        if (--o->queuedCount) {
+            QueuedPickup *t = o->queuedPtrs[o->queuedCount];
+            o->queuedPtrs[o->queuedCount] = o->queuedPtrs[0];
+            o->queuedPtrs[0] = t;
         }
     }
 }

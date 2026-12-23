@@ -1,4 +1,4 @@
-/* fn_8017f3cc @ 8017f3cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_8017f3cc @ 8017f3cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
    AI-generated. Per-frame update of a tracked sound link: while sound is enabled (sda_m6cbd) and the tracker is
    on, a link whose entity still answers to the stored id gets distance = range - scale * |camera - p| (when scale
    is non-zero) and the entity's position copied from p; a stale link is dropped; without a link, flags 0x10000 and
@@ -9,7 +9,9 @@
    - Camera position and difference are written through pointers to stack locals: the DOL stores the camera
      V3 at sp+0x1c and the difference at sp+0xc and never reads them back, differences computed y, x, z.
    - Squared length with named products (no fmadds in the DOL); sqrtf is the MSL inline (0.5/3.0/0.0 at
-     r2-0x5758/-0x5750/-0x5748); 0.0f at r2-0x5760 checked in the DOL. SoundStream_is_active is 80264810. */
+     r2-0x5758/-0x5750/-0x5748); 0.0f at r2-0x5760 checked in the DOL. SoundStream_is_active is 80264810.
+ * GC 8017cd40 tests Stream::queued and Stream::data at +0x82 and +0 before SoundStream_is_active.
+ * GC 8017f610 receives the sound type from +0x14 and stores it in SoundTrigger::type. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
@@ -41,10 +43,10 @@ static inline f32 len2(const V4 *v)
     f32 zz = v->z * v->z;
     return xx + yy + zz;
 }
-struct Ent { void *x0; char p4[0x48 - 4]; V4 at; char p58[0x82 - 0x58]; u16 x82; char p84[4]; u32 id; };
+struct Ent { void *data; char p4[0x48 - 4]; V4 at; char p58[0x82 - 0x58]; u16 queued; char p84[4]; u32 id; };
 struct Link { Ent *ent; f32 dist; };
 struct Track {
-    Link *link; char p4; u8 b0 : 1, b1 : 1, b2 : 6; u8 on; char p7[0x10 - 7]; u32 id; int x14; f32 range;
+    Link *link; char p4; u8 b0 : 1, b1 : 1, b2 : 6; u8 on; char p7[0x10 - 7]; u32 id; int type; f32 range;
     char p1c[0x2c - 0x1c]; f32 scale; int flags;
     char p34[0xc]; f32 x40;
 };
@@ -64,7 +66,7 @@ void fn_8017f3cc(Track *t, const V4 *p)
     if (t->link) {
         Ent *e = t->link->ent;
         bool ok = false;
-        if (t->id == e->id && (e->x82 != 0 || (e->x0 && SoundStream_is_active(e))))
+        if (t->id == e->id && (e->queued != 0 || (e->data && SoundStream_is_active(e))))
             ok = true;
         if (ok) {
             if (t->scale != 0.0f) {
@@ -81,6 +83,6 @@ void fn_8017f3cc(Track *t, const V4 *p)
             t->link = 0;
         }
     } else if (t->b1 && (t->flags & 0x10000) && (t->flags & 0x100)) {
-        fn_8017f610(t, p, t->x14);
+        fn_8017f610(t, p, t->type);
     }
 }

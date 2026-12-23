@@ -1,4 +1,6 @@
-/* 8017a7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017a7d8 */
+/* 8017a7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017a7d8; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 8017abe0 starts the free-slot search at +0x40. GC 8017ac68/8017b23c adjust the live count at +0x44.
+ * GC 8017a888/8017a974 add and remove queued pickups using the count at +0x48. */
 //CPP
 #include "match/ctx.h"
 
@@ -63,12 +65,12 @@ struct PickupManager : Entity_8031B858 {    /* vtable 0x8032DF30 */
     Pickups dynamic;
     QueuedPickups queued;
     QueuedPickupPtrs queuedPtrs;
-    u32 x40, x44, x48;
+    u32 searchStart, liveCount, queuedCount;
     virtual ~PickupManager();
 };
 extern "C" void fn_8017a7d8(PickupManager *m) {
     for (u32 i = 0; i < m->dynamic.count; i++) m->dynamic.item[i].f14();
-    m->x40 = 0;
-    m->x44 = 0;
-    m->x48 = 0;
+    m->searchStart = 0;
+    m->liveCount = 0;
+    m->queuedCount = 0;
 }
