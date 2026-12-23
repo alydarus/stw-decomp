@@ -1,7 +1,6 @@
-/* 80016a0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__17Activity_803118f4Fv */
+/* 80016a0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__9Act06_RunFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: class table 0x803118f4 of Act06_Run_dtor (8001bebc), id 6; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slot 0x14, played by the constructor 80016808, is COMMON\RUN. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
@@ -23,16 +22,16 @@ struct Activity {
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
 /* vtable 803118f4 */
-struct Activity_803118f4 : Activity {
+struct Act06_Run : Activity {
     u8 early;       /* each is set once per run of the animation */
     u8 late;
-    virtual ~Activity_803118f4();
+    virtual ~Act06_Run();
     virtual void Update();
     virtual void AnimEnded();
 };
 extern "C" void fn_800436a0(Character *, u8, f32);
 extern "C" void fn_8015a31c(Character *, int);
-void Activity_803118f4::Update() {
+void Act06_Run::Update() {
     fn_800436a0(owner, 0, 0.0f);
     if (owner->character == 0) {
         u8 now = 0;
