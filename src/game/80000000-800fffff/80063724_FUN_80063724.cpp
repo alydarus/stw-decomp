@@ -1,4 +1,5 @@
-/* 80063724 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063724 */
+/* fn_80063724 @ 80063724  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063724; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Fields: the timer text "flipbook think()". */
 //CPP
 #include "match/ctx.h"
 
@@ -13,7 +14,7 @@
      start to the total (neg at 0x80063784, then add); Xbox 0x4a182 has total - start.
    Inferred: the member names, and that the clock is unsigned (with a signed one the compiler folds neg + add to subf). */
 typedef unsigned int u32;
-struct Part;
+struct Flipbook;
 static inline u32 Clock() { return 0; }
 struct Timer {
     int x0;
@@ -32,22 +33,22 @@ struct Timer {
 };
 extern "C" {
 extern Timer D_80359ea8;
-void fn_800610dc(Part *);
+void Flipbook_Think(Flipbook *);
 }
 struct Flipbooks {
     void *flipbooks;
     int flipbookCount;
-    Part **thinkers;
+    Flipbook **thinkers;
     u32 thinkerCount;
     void Think()
     {
         D_80359ea8.Start();
-        for (u32 i = 0; i < thinkerCount; i++) fn_800610dc(thinkers[i]);
+        for (u32 i = 0; i < thinkerCount; i++) Flipbook_Think(thinkers[i]);
         D_80359ea8.Stop();
     }
 };
 struct ModelDatabase {
     char p0[0x170];
-    Flipbooks x170;
+    Flipbooks flipbooks;
 };
-extern "C" void fn_80063724(ModelDatabase *db) { db->x170.Think(); }
+extern "C" void fn_80063724(ModelDatabase *db) { db->flipbooks.Think(); }

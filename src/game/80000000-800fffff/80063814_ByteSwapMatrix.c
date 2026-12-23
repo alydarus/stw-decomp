@@ -1,8 +1,9 @@
-/* 80063814 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063814 */
+/* ByteSwapMatrix @ 80063814  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063814; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: reverses the bytes of 16 words; callers 800614dc and 80061e04 pass the 4x4 matrix at the start of a file record and transpose it next. */
 #include "match/ctx.h"
 typedef unsigned int u32;
 static inline u32 Sw(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
-void fn_80063814(u32 *t) {
+void ByteSwapMatrix(u32 *t) {
     t[0] = Sw(t[0]);
     t[1] = Sw(t[1]);
     t[2] = Sw(t[2]);

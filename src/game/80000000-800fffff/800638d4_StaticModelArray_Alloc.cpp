@@ -1,4 +1,5 @@
-/* 80063cc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80063cc8 */
+/* StaticModelArray_Alloc @ 800638d4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800638d4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Name: the only caller, 80062420, passes the text "static models". */
 //CPP
 #include "match/ctx.h"
 
@@ -22,10 +23,10 @@ static const char *modelDatabaseText[] = {
 extern "C" char D_80316cb0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 56, 4); }
-/* constructor 80060f5c, destructor 80061038 */
-struct Item_80061038 { int x0[26]; Item_80061038(); ~Item_80061038(); };
-struct Array { Item_80061038 *p; int n; };
-extern "C" void fn_80063cc8(Array *a, int n) {
-    a->p = new Item_80061038[n];
+/* constructor 80064214, destructor 800641cc */
+struct Item_800641cc { int x0[3]; Item_800641cc(); ~Item_800641cc(); };
+struct Array { Item_800641cc *p; int n; };
+extern "C" void StaticModelArray_Alloc(Array *a, int n) {
+    a->p = new Item_800641cc[n];
     a->n = n;
 }
