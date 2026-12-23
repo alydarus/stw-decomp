@@ -1,4 +1,5 @@
-/* 8004d584 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004d584 */
+/* 8004d584 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004d584; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   char_type: include/include/character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -53,10 +54,10 @@ struct X {
     virtual void *f46();
 };
 struct F { u8 a : 1, b : 1, c : 1, d : 1, e : 4; };
-struct O { char p[0xc4]; int xc4; };
+struct O { char p[0xc4]; int char_type; };
 extern "C" void fn_8004c5d8(O *, void *, int, X *, int, void *, int, int, F *, float);
 extern "C" void fn_8004d584(O *o, X *x, int a, int b, int c, float f) {
-    void *r = o->xc4 == 0 ? x->f46() : 0;
+    void *r = o->char_type == 0 ? x->f46() : 0;
     F fl;
     fl.a = 0;
     fl.b = 0;

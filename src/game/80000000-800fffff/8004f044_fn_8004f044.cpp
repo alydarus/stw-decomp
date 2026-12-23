@@ -1,4 +1,5 @@
-/* fn_8004f044 @ 8004f044  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; Xbox partner 0xd1ba0)
+/* fn_8004f044 @ 8004f044  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; Xbox partner 0xd1ba0); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   power, char_type: include/include/character_generated.h.
    AI-generated. Starts a reaction against target t unless the fighter is stunned, busy, scripted or its +0xc0
    handler refuses (fn_801ee234). The delay is 20 * tuning (+0x2d28, scaled by sda_m7704 and rounded with the
    shared rndi) or 20 * tuning +0x2d2c when the target's +0xc4 is clear, else 20 frames.
@@ -16,7 +17,7 @@ struct Target {
     char p0[6];
     u16 id;
     char p8[0xc4 - 8];
-    int xc4;
+    int char_type;
 };
 
 struct Rig {
@@ -26,8 +27,8 @@ struct Rig {
 
 struct Fighter {
     char p0[0xc0];
-    void *xc0;
-    int xc4;
+    void *power;
+    int char_type;
     char pc8[0x233 - 0xc8];
     u8 dead : 1, stunned : 1, b233_2 : 1, held : 1, b233_4 : 4;
     u8 quiet : 1, alt : 1, b234_2 : 6;
@@ -73,13 +74,13 @@ extern "C" void fn_8004f044(Fighter *f, Target *t)
     u8 r;
     if (f->stunned || f->busy() || f->scripted)
         return;
-    if (f->xc0 && (u8)fn_801ee234(f->xc0))
+    if (f->power && (u8)fn_801ee234(f->power))
         return;
     if (!f->frozen && !f->rig->locked) {
         int n;
-        if (f->xc4 == 0)
+        if (f->char_type == 0)
             n = rndi(sda_m7704 * (f32)(int)(20.0f * D_803c2e54.x2d28 + 0.5f));
-        else if (t && t->xc4 == 0)
+        else if (t && t->char_type == 0)
             n = (int)(20.0f * D_803c2e54.x2d2c + 0.5f);
         else
             n = 20;

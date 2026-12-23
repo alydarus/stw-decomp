@@ -1,10 +1,12 @@
-/* 800491e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800491e8 */
+/* 800491e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800491e8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   skeleton, bone_matrices: include/include/character_generated.h; bone_count, bone_map: skeleton_generated.h. cell (+0x614): the cell
+   pointer of the link at +0x610 (80049390). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { float m[4][4]; } M44;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[6]; u8 x62a; } T;
-typedef struct { char p[0x188]; T *x188; M44 *x18c; char p190[0x614 - 0x190]; void *x614; } Q;
+typedef struct { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
+typedef struct { char p[0x188]; Skeleton *skeleton; M44 *bone_matrices; char p190[0x614 - 0x190]; void *cell; } Q;
 typedef struct { char p[0x13908]; int v; } GG;
 extern M44 D_8034fec0;
 extern GG D_8038f4f4;
@@ -15,10 +17,10 @@ extern u8 fn_800863cc(void *, V4 *, V4 *, float);
 extern u8 fn_80085a68(void *, V4 *, V4 *, int, float);
 static inline M44 *getm(const Q *q) {
     u8 idx;
-    if (q->x188 == 0) return &D_8034fec0;
-    idx = q->x188->x62a;
-    if (idx >= q->x188->x4) idx = q->x188->x624[0];
-    return &q->x18c[idx];
+    if (q->skeleton == 0) return &D_8034fec0;
+    idx = q->skeleton->bone_map[6];
+    if (idx >= q->skeleton->bone_count) idx = q->skeleton->bone_map[0];
+    return &q->bone_matrices[idx];
 }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 int fn_800491e8(const Q *o, const Q *t, u8 flag) {
@@ -38,8 +40,8 @@ int fn_800491e8(const Q *o, const Q *t, u8 flag) {
         if (flag) r = fn_80060904(sda_m7538, &a, &d, &n, 0.1f);
         else r = fn_8005ffbc(sda_m7538, &a, &d, 2, &n, 0.1f);
     } else {
-        if (flag) r = fn_800863cc(o->x614, &a, &d, 0.1f);
-        else r = fn_80085a68(o->x614, &a, &d, 2, 0.1f);
+        if (flag) r = fn_800863cc(o->cell, &a, &d, 0.1f);
+        else r = fn_80085a68(o->cell, &a, &d, 2, 0.1f);
     }
     D_8038f4f4.v += n;
     return r == 0;

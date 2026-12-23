@@ -1,7 +1,9 @@
-/* Character_GetAttackDamage @ 8004c1e0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand)  */
+/* Character_GetAttackDamage @ 8004c1e0 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   battle_table (+0x61c): include/include/skeleton_generated.h. */
 #include "match/N1/critical/ctx_crit.h"
 struct PlayerProgress { uchar pad0[0x60]; float weapon_scale[6][3]; /* +0x60 */ uchar pad1[0xb0 - 0x60 - 72]; unsigned weapon_tier[6]; /* +0xb0 */ };
 struct PowerState { uchar pad[0x1c]; uchar rage_mode; };
+struct SkeletonB { uchar pad[0x61c]; void *battle_table; };
 struct CombatManagerB { uchar pad[0x138]; int battle_mode_b; };
 int battle_damage_table_damage(void *table, int id);   // 8000f6xx
 int battle_damage_table_impact(void *table, int id);
@@ -17,9 +19,9 @@ unsigned Character_GetAttackDamage(Character *self, unsigned short *impact_out, 
         *impact_out = 10;
         *deny_remap_out = 1;
     } else {
-        h = battle_damage_table_damage(*(void **)((char *)self->skeleton + 0x61c), id) & 0xffff;
-        *impact_out = battle_damage_table_impact(*(void **)((char *)self->skeleton + 0x61c), id);
-        *deny_remap_out = battle_damage_table_deny(*(void **)((char *)self->skeleton + 0x61c), id);
+        h = battle_damage_table_damage(((SkeletonB *)self->skeleton)->battle_table, id) & 0xffff;
+        *impact_out = battle_damage_table_impact(((SkeletonB *)self->skeleton)->battle_table, id);
+        *deny_remap_out = battle_damage_table_deny(((SkeletonB *)self->skeleton)->battle_table, id);
         if (self->char_type == CT_THE_SPARTAN) {
             PlayerProgress *pr = (PlayerProgress *)self->progress;
             int w = self->weapon_kind; if (w >= 6) w = 0;
