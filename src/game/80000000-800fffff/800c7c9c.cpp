@@ -12,21 +12,21 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef short s16;
 struct C4 { u8 r, g, b, a; void alpha(u8 v) { a = v; } };
-struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Ent { f32 x, y, z; u32 size; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Hd {
-    Blk *tab; u16 pad; u16 h6;
-    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
-    C4 *x100() { return tab->x100; }
-    C4 *x140() { return tab->x140; }
-    u8 *x180() { return tab->x180; }
+    Blk *block; u16 pad; u16 first;
+    Ent *at(u32 i) { return &(&block->e[first])[i]; }
+    C4 *uvs() { return block->uv; }
+    C4 *colours() { return block->colour; }
+    u8 *angles() { return block->angle; }
     void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
-    void size(u32 i, u32 w, u32 h) { at(i)->xc = (w << 16) | h; }
-    void mtx(u32 i, u8 m) { (x180() + h6)[i] = m; }
-    C4 &col(u32 i) { return (x140() + h6)[i]; }
+    void size(u32 i, u32 w, u32 h) { at(i)->size = (w << 16) | h; }
+    void mtx(u32 i, u8 m) { (angles() + first)[i] = m; }
+    C4 &col(u32 i) { return (colours() + first)[i]; }
     void alpha(u32 i, u8 a) { col(i).alpha(a); }
-    void icon(u32 i, const C4 &c, u32 &w, u32 &hh) { u32 r = c.r, g = c.g, b = c.b, a = c.a; C4 *d = &(x100() + h6)[i]; d->r = r; d->g = g; d->b = b; d->a = a; w = b - r + 1; hh = a - g + 1; }
-    void hide(u32 i) { at(i)->xc = -1; }
+    void icon(u32 i, const C4 &c, u32 &w, u32 &hh) { u32 r = c.r, g = c.g, b = c.b, a = c.a; C4 *d = &(uvs() + first)[i]; d->r = r; d->g = g; d->b = b; d->a = a; w = b - r + 1; hh = a - g + 1; }
+    void hide(u32 i) { at(i)->size = -1; }
 };
 struct V3 { f32 x, y, z; };
 struct Vec { f32 x, y, z, w; Vec() {} Vec(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }

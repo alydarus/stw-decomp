@@ -13,19 +13,19 @@
    - locals are declared at function scope because i, k, h, c are shared by all the loops; the order of the list is inferred. */
 typedef float f32; typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16;
 struct C4 { u8 r, g, b, a; void set(int ar, int ag, int ab, int aa) { r = ar; g = ag; b = ab; a = aa; } };
-struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Ent { f32 x, y, z; u32 size; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Hd {
-    Blk *tab; u16 pad; u16 h6;
-    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
-    C4 *x100() { return tab->x100; }
-    u8 *x180() { return tab->x180; }
-    u8 &ang(u32 i) { u8 *p = x180() + h6; p += i; return *p; }
+    Blk *block; u16 pad; u16 first;
+    Ent *at(u32 i) { return &(&block->e[first])[i]; }
+    C4 *uvs() { return block->uv; }
+    u8 *angles() { return block->angle; }
+    u8 &ang(u32 i) { u8 *p = angles() + first; p += i; return *p; }
     void uv(u32 i, const C4 &c) { uv(i, c.r, c.g, c.b, c.a); }
-    void uv(u32 i, int r, int g, int b, int a) { C4 *q = &x100()[h6] + i; q->set(r, g, b, a); }
+    void uv(u32 i, int r, int g, int b, int a) { C4 *q = &uvs()[first] + i; q->set(r, g, b, a); }
     void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
-    void size(u32 i, u32 w, u32 h) { at(i)->xc = (h << 16) | w; }
-    void hide(u32 i) { at(i)->xc = -1; }
+    void size(u32 i, u32 w, u32 h) { at(i)->size = (h << 16) | w; }
+    void hide(u32 i) { at(i)->size = -1; }
 };
 extern "C" const C4 D_802f60a8[];
 extern "C" f32 D_80360434[];

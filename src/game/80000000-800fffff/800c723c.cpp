@@ -7,7 +7,7 @@
    Shape from the Xbox twin 0x190c20. Evidence for the grey-area forms:
    - c0 is a plain C4 pointer for the width / height reads: the DOL loads sprite 34 .r/.g/.b/.a at 800c7280..800c72a0 and
      loads them again for the first vertex at 800c72ac/800c72bc/800c733c/800c734c (same view as 800d2194, 800c0240).
-   - Hd::vert writes the corner bytes at 0x100..0x103 from a byte pointer stepped by h6 * 4, then k * 4 (800c7318..800c7358),
+   - Hd::vert writes the corner bytes at 0x100..0x103 from a byte pointer stepped by first * 4, then k * 4 (800c7318..800c7358),
      the whole-vertex helper of the neighbour 800c0240; sprites 29..33 have no position and use the C4 setter.
    - first() finds the block and posts the first vertex, returning the block for the next three. */
 typedef float f32;
@@ -16,18 +16,18 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef short s16;
 struct C4 { u8 r, g, b, a; void set(int ar, int ag, int ab, int aa) { r = ar; g = ag; b = ab; a = aa; } };
-struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; u8 *a180() { return x180; } };
+struct Ent { f32 x, y, z; u32 size; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; u8 *angles() { return angle; } };
 struct Hd {
-    Blk *tab; u16 pad; u16 h6;
-    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
-    C4 *x100() { return tab->x100; }
-    C4 *x140() { return tab->x140; }
-    void uv(u32 i, int r, int g, int b, int a) { C4 *d = &(x100() + h6)[i]; d->set(r, g, b, a); }
-    void vert(u32 k, int r, int g, int b, int a, f32 x, f32 y, u32 w, u32 h) { u8 *d = (u8 *)tab + h6 * 4; d = d + k * 4; d[0x100] = r; d[0x101] = g; d[0x102] = b; d[0x103] = a; pos(k, x, y); at(k)->xc = (w << 16) | h; mtx(k, 0); rgba(k, 0x80, 0x80, 0x80, 0x80); }
+    Blk *block; u16 pad; u16 first;
+    Ent *at(u32 i) { return &(&block->e[first])[i]; }
+    C4 *uvs() { return block->uv; }
+    C4 *colours() { return block->colour; }
+    void uv(u32 i, int r, int g, int b, int a) { C4 *d = &(uvs() + first)[i]; d->set(r, g, b, a); }
+    void vert(u32 k, int r, int g, int b, int a, f32 x, f32 y, u32 w, u32 h) { u8 *d = (u8 *)block + first * 4; d = d + k * 4; d[0x100] = r; d[0x101] = g; d[0x102] = b; d[0x103] = a; pos(k, x, y); at(k)->size = (w << 16) | h; mtx(k, 0); rgba(k, 0x80, 0x80, 0x80, 0x80); }
     void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
-    void mtx(u32 i, u8 m) { (tab->a180() + h6)[i] = m; }
-    void rgba(u32 i, int r, int g, int b, int a) { (x140() + h6)[i].set(r, g, b, a); }
+    void mtx(u32 i, u8 m) { (block->angles() + first)[i] = m; }
+    void rgba(u32 i, int r, int g, int b, int a) { (colours() + first)[i].set(r, g, b, a); }
 };
 extern "C" char D_80359ce0[];
 struct P2;
@@ -97,25 +97,25 @@ void fn_800c723c(Q *q, Hd **p, int idx, u32 n)
         w2 = cc->b - cc->r + 1;
         h2 = cc->a - cc->g + 1;
         hb->uv(k, cc->r, cc->g, cc->b, cc->a);
-        hb->at(k)->xc = (w2 << 16) | h2;
+        hb->at(k)->size = (w2 << 16) | h2;
         hb->rgba(k, 0x80, 0x80, 0x80, 0x80);
         cc = &D_802f60a8[b];
         w2 = cc->b - cc->r + 1;
         h2 = cc->a - cc->g + 1;
         nuv(hb, k, cc->r, cc->g, cc->b, cc->a);
-        hb->at(k)->xc = (w2 << 16) | h2;
+        hb->at(k)->size = (w2 << 16) | h2;
         hb->rgba(k, 0x80, 0x80, 0x80, 0x80);
         cc = &D_802f60a8[c];
         w2 = cc->b - cc->r + 1;
         h2 = cc->a - cc->g + 1;
         nuv(hb, k, cc->r, cc->g, cc->b, cc->a);
-        hb->at(k)->xc = (w2 << 16) | h2;
+        hb->at(k)->size = (w2 << 16) | h2;
         hb->rgba(k, 0x80, 0x80, 0x80, 0x80);
         cc = &D_802f60a8[d];
         w2 = cc->b - cc->r + 1;
         h2 = cc->a - cc->g + 1;
         nuv(hb, k, cc->r, cc->g, cc->b, cc->a);
-        hb->at(k)->xc = (w2 << 16) | h2;
+        hb->at(k)->size = (w2 << 16) | h2;
         hb->rgba(k, 0x80, 0x80, 0x80, 0x80);
         cc = &D_802f60a8[29];
         w2 = cc->b - cc->r + 1;
@@ -124,7 +124,7 @@ void fn_800c723c(Q *q, Hd **p, int idx, u32 n)
         y = (f32)q->xa9e;
         nuv(hb, k, cc->r, cc->g, cc->b, cc->a);
         hb->pos(k, x, y);
-        hb->at(k)->xc = (w2 << 16) | h2;
+        hb->at(k)->size = (w2 << 16) | h2;
         hb->rgba(k, 0x80, 0x80, 0x80, 0x40);
     }
     {

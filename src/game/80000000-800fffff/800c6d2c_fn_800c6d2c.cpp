@@ -27,11 +27,11 @@ struct Unit {
 };
 struct Anim { int lo, hi; };
 struct C4 { u8 r, g, b, a; void set(u8 ar, u8 ag, u8 ab, u8 aa) { r = ar; g = ag; b = ab; a = aa; } };
-struct Blk { char ents[0x140]; C4 x140[16]; };
+struct Blk { char ents[0x140]; C4 colour[16]; };
 struct Hd {
-    Blk *tab; u16 pad; u16 h6;
-    C4 *x140() { return tab->x140; }
-    void setc(u32 i, u8 r, u8 g, u8 b, u8 a) { (x140() + h6)[i].set(r, g, b, a); }
+    Blk *block; u16 pad; u16 first;
+    C4 *colours() { return block->colour; }
+    void setc(u32 i, u8 r, u8 g, u8 b, u8 a) { (colours() + first)[i].set(r, g, b, a); }
 };
 struct Owner {
     Unit *who;
@@ -53,7 +53,7 @@ struct Slot {
 static inline bool owns(const Slot *s, int i, Unit *u) { return s[i].owner.is(u); }
 extern "C" char D_80359ce0[];
 
-extern "C" Anim *fn_80062af0(char *tab, int id);
+extern "C" Anim *fn_80062af0(char *block, int id);
 extern "C" void fn_800c6d2c(Slot *s, Unit *who)
 {
     int i;

@@ -9,21 +9,21 @@
    - S2 x30 (u32 width/height): the DOL initialises the size from its {0, 0} template and then reloads +0x30/+0x34 as one
      two-word copy before storing the colour template (struct copy, as the size copy r = e->x20 in 800ce244); both
      halves are unsigned (srwi and unsigned int->float conversion, no xoris).
-   - Hd::x140() returns the block's colour array (+0x140); the DOL forms (tab + h6 * 4) + k * 4 with 0x140..0x143 as
-     store displacements, as the Xbox lea [tab + (h6 + k) * 4 + 0x140].
+   - Hd::colours() returns the block's colour array (+0x140); the DOL forms (block + first * 4) + k * 4 with 0x140..0x143 as
+     store displacements, as the Xbox lea [block + (first + k) * 4 + 0x140].
    ORIGINAL READS UNSET VALUE: 800cac40 passes t at sp+0x14 with w at sp+0x20 unset; 800780bc reads it. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 struct V4 { f32 x, y, z, w; };
 struct C4 { u8 r, g, b, a; void set(u8 ar, u8 ag, u8 ab, u8 aa) { r = ar; g = ag; b = ab; a = aa; } };
 struct S2 { u32 w, h; };
-struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Ent { f32 x, y, z; u32 size; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Hd {
-    Blk *tab; u16 pad; u16 h6;
-    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
-    C4 *x140() { return tab->x140; }
-    void setc(u32 i, u8 r, u8 g, u8 b) { (x140() + h6)[i].set(r, g, b, 0x80); }
+    Blk *block; u16 pad; u16 first;
+    Ent *at(u32 i) { return &(&block->e[first])[i]; }
+    C4 *colours() { return block->colour; }
+    void setc(u32 i, u8 r, u8 g, u8 b) { (colours() + first)[i].set(r, g, b, 0x80); }
 };
 struct O {
     Hd *x0; u32 x4; char p8[0x14 - 0x8]; f32 x14; f32 x18; u32 x1c; char p20[0x30 - 0x20]; S2 x30;
@@ -82,12 +82,12 @@ void fn_800ca670(O *o) {
     Hd *h = o->blk(q);
     Ent *e = h->at(i);
     e->x = t.x; e->y = t.y; e->z = t.z;
-    h->at(i)->xc = hi << 16 | o->x1c;
+    h->at(i)->size = hi << 16 | o->x1c;
     t.x = o->x38 - (lo >> 1);
     if (++i == 16) { i = 0; h++; }
     e = h->at(i);
     e->x = t.x; e->y = t.y; e->z = t.z;
-    h->at(i)->xc = lo << 16 | o->x1c;
+    h->at(i)->size = lo << 16 | o->x1c;
     if (o->x148 == -1) {
         t.x = D_8038d1b4.x4 - o->x30.w - 3;
         t.y = o->x3a + (o->x30.h >> 1) + 3;

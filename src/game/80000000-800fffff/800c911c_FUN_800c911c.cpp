@@ -34,9 +34,9 @@ struct V4 {
 };
 struct C4 { u8 r, g, b, a; void set(u8 ar, u8 ag, u8 ab, f32 k) { r = ar; g = ag; b = ab; a = 128.0f * k; } };
 struct S2 { int w, h; };
-struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
-struct Hd { Blk *tab; u16 pad; u16 h6; Ent *at(u32 i) { return &(&tab->e[h6])[i]; } };
+struct Ent { f32 x, y, z; u32 size; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
+struct Hd { Blk *block; u16 pad; u16 first; Ent *at(u32 i) { return &(&block->e[first])[i]; } };
 struct Tm { char p0[0x24]; f32 x24; f32 x28; char p2c[0x55 - 0x2c]; u8 x55; };
 struct Strip { Hd *x0; u32 x4; };
 static inline Hd *blk(Strip *s) { return &s->x0[s->x4 >> 4]; }
@@ -69,14 +69,14 @@ void FUN_800c911c(O *o) {
     V4 q = p + r;
     Ent *e = h->at(i);
     e->x = q.x; e->y = q.y; e->z = q.z;
-    h->at(i)->xc = o->x8 << 16 | o->xc;
-    (&h->tab->x180[h->h6])[i] = o->x10;
+    h->at(i)->size = o->x8 << 16 | o->xc;
+    (&h->block->angle[h->first])[i] = o->x10;
     if (++i == 16) { i = 0; h++; }
     q = p - r;
     e = h->at(i);
     e->x = q.x; e->y = q.y; e->z = q.z;
-    h->at(i)->xc = o->x8 << 16 | o->xc;
-    (&h->tab->x180[h->h6])[i] = o->x10 + 0x80;
+    h->at(i)->size = o->x8 << 16 | o->xc;
+    (&h->block->angle[h->first])[i] = o->x10 + 0x80;
     o->x10++;
     u32 t = o->x14->x24;
     u32 mn = t / 60;

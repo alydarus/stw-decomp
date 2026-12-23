@@ -33,12 +33,12 @@ void FUN_800d17bc(O *o, u8 k, V4 *pos, f32 f, u8 alpha)
             u32 q = t >> 4;
             t -= q * 16;
             Hd *h = o->blk(q);
-            (h->x100() + h->h6)[t].set(c->r, c->g, c->b, c->a);
+            (h->uvs() + h->first)[t].set(c->r, c->g, c->b, c->a);
             Ent *e = h->at(t);
             e->x = pos->x; e->y = pos->y; e->z = pos->z;
-            h->at(t)->xc = w;
-            (h->x180() + h->h6)[t] = 0;
-            (h->x140() + h->h6)[t].set(0x80, 0x80, 0x80, alpha);
+            h->at(t)->size = w;
+            (h->angles() + h->first)[t] = 0;
+            (h->colours() + h->first)[t].set(0x80, 0x80, 0x80, alpha);
             return;
         }
     }
