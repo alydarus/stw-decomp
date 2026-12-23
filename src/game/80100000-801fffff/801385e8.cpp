@@ -24,7 +24,7 @@ typedef struct {
 } O;
 extern "C" {
 float fn_800a174c(S *, u8, u8, C *);
-void fn_801377d8(O *);
+void fn_801377d8(O *, float stepLength);
 void fn_8013e40c(V3 *, u8, float, float);
 void fn_80136414(D *, const V3 *, const V3 *, int);
 }
@@ -51,8 +51,7 @@ static inline float spd(u8 k) {
 extern "C" void fn_801385e8(O *o) {
     S *s = &o->x3c->s;
     if ((s->b118 == 1 && (o->x7d == o->x30->bc5 || (int)o->f80.st == 1)) || (int)o->f80.st == 8) {
-        fn_800a174c(s, o->x7d, o->host->b445, o->host);
-        fn_801377d8(o);
+        fn_801377d8(o, fn_800a174c(s, o->x7d, o->host->b445, o->host));
     } else {
         unsigned int nv;
         u8 cur;

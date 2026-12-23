@@ -51,7 +51,7 @@ struct VO {
     virtual void a41();
     virtual TT *g();
 };
-extern "C" u8 fn_80066434(void);
+extern "C" u8 fn_80066434(void *);
 extern "C" u8 fn_800570d0(void *);
 extern "C" void fn_800570c0(void *);
 extern "C" void fn_80066f40(void *, int, void *);
@@ -61,7 +61,7 @@ struct O {
 };
 extern "C" void fn_801bea48(O *o, VO *a, u8 b) {
     TT *t;
-    if (o->xa0 != 0 || !fn_80066434()) return;
+    if (o->xa0 != 0 || !fn_80066434(o)) return;
     t = a->g();
     if (t->xc4 == 0) {
         int k = fn_800570d0(t->xbc) ? (o->x78 == 11) : (o->x78 == 10);

@@ -65,8 +65,8 @@ typedef struct
 extern int sda_m662c;
 extern int Random_range(int *, int, int);
 extern void fn_800ff4b8(V3 *, float, float, float);
-extern void fn_80100528(float);
-extern void fn_800ff4c8(V3 *);
+extern float fn_80100528(float);
+extern void fn_800ff4c8(V3 *, float angle);
 extern E4 *fn_800ffa9c(char *);
 extern void fn_80100134(E4 *, u8, u8, u8, u8);
 /* Emitter switch: on start resets every particle to wait; when running, a particle whose time ran out gets a new
@@ -103,8 +103,7 @@ void fn_800eff60(Em *s, u8 on)
           int r;
           r = Random_range(&sda_m662c, -s->xf8, s->xf8);
           fn_800ff4b8(&v, 0.0f, -((float) ((s->xf4 + r) << 16)), 0.0f);
-          fn_80100528((((float) ((s->x34 >> 16) + Random_range(&sda_m662c, -s->xf0, s->xf0))) * 3.1415927f) / 180.0f);
-          fn_800ff4c8(&v);
+          fn_800ff4c8(&v, fn_80100528((((float) ((s->x34 >> 16) + Random_range(&sda_m662c, -s->xf0, s->xf0))) * 3.1415927f) / 180.0f));
           s->a138[i] = v.x / ((float) (s->x10c + s->x110));
           s->a13c[i] = v.y / ((float) (s->x10c + s->x110));
           s->a140[i] = (((65536.0f * ((float) (s->x104 + Random_range(&sda_m662c, -s->x108, s->x108)))) * 256.0f) / ((float) (s->x10c + s->x110))) / 360.0f;

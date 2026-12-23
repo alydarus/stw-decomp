@@ -87,7 +87,7 @@ extern Grid D_803a92b8;
 int strcmp(const char *, const char *);
 int String_to_int(const char *);
 f32 String_to_float(const char *);
-void fn_80159668(int);
+void fn_80159668(int channel, float volume);
 f32 fn_80159650(int);
 void AXARTSet3DDopplerScale(f32);
 void AXARTSet3DDistanceScale(f32);
@@ -138,22 +138,18 @@ extern "C" void fn_80182ed8(void) {
                     if (strcmp(r.val(), "SET_GC_VOLUME_ROLLOFF") == 0) String_to_float(r.next());
                     sda_m6cbe = 0;
                     if (strcmp(r.val(), "GC_SFX_VOLUME") == 0) {
-                        String_to_float(r.next());
-                        fn_80159668(3);
+                        fn_80159668(3, String_to_float(r.next()));
                         sda_m6ce8 = fn_80159650(3);
                     }
                     if (strcmp(r.val(), "GC_CUTSCENE_VOLUME") == 0) {
-                        String_to_float(r.next());
-                        fn_80159668(4);
+                        fn_80159668(4, String_to_float(r.next()));
                     }
                     if (strcmp(r.val(), "GC_MUSIC_VOLUME") == 0) {
-                        String_to_float(r.next());
-                        fn_80159668(1);
+                        fn_80159668(1, String_to_float(r.next()));
                         sda_m6cf0 = fn_80159650(1);
                     }
                     if (strcmp(r.val(), "GC_SPEECH_VOLUME") == 0) {
-                        String_to_float(r.next());
-                        fn_80159668(2);
+                        fn_80159668(2, String_to_float(r.next()));
                         sda_m6cec = fn_80159650(2);
                     }
                     if (strcmp(r.val(), "GC_DOPPLER_SCALE") == 0) AXARTSet3DDopplerScale(String_to_float(r.next()));

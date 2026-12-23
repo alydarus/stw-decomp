@@ -3,12 +3,12 @@
 extern char D_80365D8C[];
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { char p[8]; float f8, fc, f10, f14, f18, f1c, f20; u8 b24; char q[0x29]; short x4e; char r[0x2ec - 0x50]; char *x2ec, *x2f0; int x2f4; } O;
-extern void fn_80056908(void);
+extern void fn_80056908(void *);
 extern void fn_8005697c(void *, void *);
 extern void fn_80057fbc(void *);
 extern void fn_800a22cc(void *, int);
 void fn_8005686c(O *o, char *r4) {
-    fn_80056908();
+    fn_80056908(o);
     o->x2ec = D_80365D8C + 0x20;
     o->x2f0 = D_80365D8C + 0x70;
     fn_8005697c(o, r4);

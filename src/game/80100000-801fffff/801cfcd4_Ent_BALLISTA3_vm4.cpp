@@ -76,7 +76,7 @@ struct S0 : B0 {
     virtual int v70();
 };
 extern "C" {
-M2C_UNK fn_80066840();
+M2C_UNK fn_80066840(void *);
 
 void fn_801cfcd4(char *arg0) {
     M2C_FIELD(arg0, s32 *, 0x20) = 0;
@@ -86,7 +86,7 @@ void fn_801cfcd4(char *arg0) {
     M2C_FIELD(arg0, s32 *, 0x24) = 0;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x54) == 0) {
         M2C_FIELD(arg0, char **, 0x64) = arg0;
-        fn_80066840();
+        fn_80066840(arg0);
         ((S0 *)arg0)->v70();
     }
 }

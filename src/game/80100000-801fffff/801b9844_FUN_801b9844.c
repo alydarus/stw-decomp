@@ -1,6 +1,6 @@
 /* FUN_801b9844 @ 801b9844  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_801b98b0();
+M2C_UNK fn_801b98b0(s32);
 M2C_UNK fn_801b9b00(s32);
 M2C_UNK fn_801b9d4c(s32);
 M2C_UNK fn_801b9f98(s32);
@@ -11,7 +11,7 @@ M2C_UNK fn_801ba880(s32);
 M2C_UNK fn_801baabc(s32);
 
 void fn_801b9844(s32 arg0) {
-    fn_801b98b0();
+    fn_801b98b0(arg0);
     fn_801b9b00(arg0 + 0x350);
     fn_801b9d4c(arg0 + 0x68C);
     fn_801b9f98(arg0 + 0x9C8);

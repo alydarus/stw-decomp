@@ -7,7 +7,7 @@ typedef struct { char p[0x28]; V3 x28; char p34[4]; float x38; float x3c; V3 x40
 extern double cos(double);
 extern double sin(double);
 extern float fn_80147d30(float x, float k);
-extern float fn_801f4078(O *o, const V3 *p);
+extern float fn_801f4078(O *o, const V3 *p, float f);
 static inline void rotY(V3 *v, float a) {
     float c, s, x;
     x = v->x;
@@ -26,8 +26,7 @@ void fn_801f3f10(float t, O *o, const V3 *p, V4 *out) {
     float a;
     float dd[3];
     V3 *d = (V3 *)dd;
-    fn_80147d30(t, 5.0f);
-    a = fn_801f4078(o, p);
+    a = fn_801f4078(o, p, fn_80147d30(t, 5.0f));
     x = o->x40.x;
     c = (float)cos(a);
     s = (float)sin(a);
