@@ -1,10 +1,10 @@
-/* 80264eb0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_80264eb0_cpp */
+/* 80264eb0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_80264eb0_cpp; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
 #pragma exceptions off
 typedef unsigned short u16;
-extern "C" double fn_802d1ec0(double);
+extern "C" double log(double);
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct Base {
     char p0[0x44]; float x44, x48, x4c, x50; int p54; int x58; float x5c, x60, x64, x68, x6c, x70, x74; int x78; float x7c; u16 x80, x82;
@@ -31,4 +31,4 @@ A g_aa[2];
 C1_80265264 g_c1[4];
 C2 g_c2[0x18];
 S_802651f8 g_s[5];
-static const float g_f = fn_802d1ec0(2.0);
+static const float g_f = log(2.0);

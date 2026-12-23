@@ -1,4 +1,4 @@
-/* 8020c104 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020c104 */
+/* 8020c104 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020c104; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
@@ -13,7 +13,7 @@ extern "C" float sda_m7ca8, sda_m7ca4;
 extern "C" float sda_m7ca0, sda_m7c9c, sda_m7c98, sda_m7c94, sda_m7c90, sda_m7c8c;
 extern "C" void fn_802b8f78(L *, int, float, float);
 extern "C" float fn_8020c698(float *, float *, float *);
-extern "C" void fn_802b9074(L *, C4);
+extern "C" void GXInitLightColor(L *, C4);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -30,7 +30,7 @@ static inline void docol(L *l, float *c, int i) {
     col.g = rndi(fn_8020c698(c + 1, &sda_m7c98, &sda_m7c94));
     col.b = rndi(fn_8020c698(c + 2, &sda_m7c90, &sda_m7c8c));
     D_803d8a28[i].x1c = !(col.b | (col.r | col.g));
-    fn_802b9074(l, col);
+    GXInitLightColor(l, col);
     }
 extern "C" void fn_8020c104(int i, float *c) {
     L *l = &D_803daa28[i];

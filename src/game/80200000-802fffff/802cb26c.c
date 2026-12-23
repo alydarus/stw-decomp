@@ -1,11 +1,11 @@
-/* 802cb26c EXACT GC/2.7 -O4,p -str reuse,pool,readonly -char signed -inline auto -use_lmw_stmw on -common off - worker FP func double2hex */
+/* 802cb26c EXACT GC/2.7 -O4,p -str reuse,pool,readonly -char signed -inline auto -use_lmw_stmw on -common off - worker FP func double2hex; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef struct { unsigned char justification_options; unsigned char sign_options; unsigned char precision_specified; unsigned char alternate_form; unsigned char argument_options; unsigned char conversion_char; int field_width; int precision; } print_format;
 typedef struct { char style; char unused; short digits; } decform;
 typedef struct { char sign; char unused; short exp; struct { unsigned char length; unsigned char text[36]; } sig; } decimal;
-extern void fn_802c5e70(const decform *, decimal *, double);
+extern void __num2dec(const decform *, double, decimal *);
 extern char *fn_802cd314(char *, const char *);
-extern char *fn_802cb8b8(long, char *, print_format);
+extern char *long2str(long, char *, print_format);
 const char *dummy_pool(void) { return ""; }
 char *double2hex(double num, char *buff, print_format format) {
     int offset, what_nibble = 0;
@@ -31,7 +31,7 @@ char *double2hex(double num, char *buff, print_format format) {
 
     form.style = (char)0;
     form.digits = 0x20;
-    fn_802c5e70(&form, &dec, num);
+    __num2dec(&form, num, &dec);
 
     if (*dec.sig.text == 'I') {
         if (*sptr & 0x8000) {
@@ -77,7 +77,7 @@ char *double2hex(double num, char *buff, print_format format) {
     snum = (*sptr & 0x7ff0) >> 4;
     exp = snum - 0x3FF;
 
-    p = fn_802cb8b8(exp, buff, exp_format);
+    p = long2str(exp, buff, exp_format);
     if (format.conversion_char == 'a')
         *--p = 'p';
     else

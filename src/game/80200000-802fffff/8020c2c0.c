@@ -1,4 +1,4 @@
-/* 8020c2c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020c2c0 */
+/* 8020c2c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020c2c0; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -12,8 +12,8 @@ extern LO D_803daa28[];
 extern u32 sda_m6604;
 extern float sda_m7ca8;
 extern float sda_m7ca4;
-extern void fn_802b9058(LO *, float, float, float);
-extern void fn_802b9048(LO *, float, float, float);
+extern void GXInitLightDir(LO *, float, float, float);
+extern void GXInitLightPos(LO *, float, float, float);
 extern void fn_802b8de8(LO *, float, int);
 extern void fn_802b8f78(LO *, float, float, int);
 extern void fn_802b9080(LO *, u32);
@@ -29,12 +29,12 @@ void fn_8020c2c0(void) {
             type = D_803d8a28[D_8033967c[i]].x18;
             sda_m6604 |= (bit = 1 << i);
             if (type == 1) {
-                fn_802b9058(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
+                GXInitLightDir(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
                 fn_802b8de8(&D_803daa28[D_8033967c[i]], 180.0f, 0);
                 fn_802b8f78(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 3);
             } else {
-                fn_802b9048(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 0.0f);
-                fn_802b9058(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
+                GXInitLightPos(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 0.0f);
+                GXInitLightDir(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
                 fn_802b8de8(&D_803daa28[D_8033967c[i]], 89.9f, 0);
                 fn_802b8f78(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 0);
             }

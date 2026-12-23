@@ -1,4 +1,5 @@
-/* worker CH: compiled with mwcc GC/2.7 -proc gekko -fp hard -O4,p -str reuse -inline auto -use_lmw_stmw on -sdata 8 -sdata2 8 ; byte-exact per function in match_db_CH.json */ 
+/* worker CH: compiled with mwcc GC/2.7 -proc gekko -fp hard -O4,p -str reuse -inline auto -use_lmw_stmw on -sdata 8 -sdata2 8 ; byte-exact per function in match_db_CH.json; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 802d07d8, 802d0948, 802d0c00 and 802d0ca0 call ldexp at 802d1a50, as does __dec2num at 802c52a4. */
 /* @(#)k_rem_pio2.c 1.3 95/01/18 */
 /*
  * ====================================================
@@ -36,7 +37,7 @@
  *
  *		Example of breaking a double positive z into x[0]+x[1]+x[2]:
  *			e0 = ilogb(z)-23
- *			z  = scalbn(z,-e0)
+ *			z  = ldexp(z,-e0)
  *		for i = 0,1,2
  *			x[i] = floor(z)
  *			z    = (z-x[i])*2**24
@@ -75,7 +76,7 @@
  *			ipio2[i] * 2^(-24(i+1)).
  *
  * External function:
- *	double scalbn(), floor();
+ *	double ldexp(), floor();
  *
  *
  * Here is the description of some local variables:
@@ -198,7 +199,7 @@ recompute:
 	}
 
     /* compute n */
-	z  = scalbn(z,q0);		/* actual value of z */
+	z  = ldexp(z,q0);		/* actual value of z */
 	z -= 8.0*floor(z*0.125);		/* trim off integer >= 8 */
 	n  = (int) z;
 	z -= (double)n;
@@ -231,7 +232,7 @@ recompute:
 	    }
 	    if(ih==2) {
 		z = one - z;
-		if(carry!=0) z -= scalbn(one,q0);
+		if(carry!=0) z -= ldexp(one,q0);
 	    }
 	}
 
@@ -257,7 +258,7 @@ recompute:
 	    jz -= 1; q0 -= 24;
 	    while(iq[jz]==0) { jz--; q0-=24;}
 	} else { /* break z into 24-bit if necessary */
-	    z = scalbn(z,-q0);
+	    z = ldexp(z,-q0);
 	    if(z>=two24) { 
 		fw = (double)((int)(twon24*z));
 		iq[jz] = (int)(z-two24*fw);
@@ -267,7 +268,7 @@ recompute:
 	}
 
     /* convert integer "bit" chunk to floating-point value */
-	fw = scalbn(one,q0);
+	fw = ldexp(one,q0);
 	for(i=jz;i>=0;i--) {
 	    q[i] = fw*(double)iq[i]; fw*=twon24;
 	}
