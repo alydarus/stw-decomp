@@ -2,24 +2,24 @@
 #include "match/ctx.h"
 typedef struct { char p[8]; float v[6]; } Q;
 typedef struct { char p[0xbc]; Q *xbc; } O;
-extern void fn_80055d08(O *);
-extern void fn_80055cd4(O *);
-extern void FUN_80055c1c(O *);
+extern void Character_FlamingArrows(O *);
+extern void Character_RagePickup(O *);
+extern void Character_Invisible(O *);
 extern void FUN_80055c60(O *);
 extern void fn_80055ca4(O *);
 extern void fn_80055cc4(O *);
 void fn_80055720(O *o, const float *v) {
     float z = 0.0f;
     if (v[0] != z) {
-        fn_80055d08(o);
+        Character_FlamingArrows(o);
         o->xbc->v[0] = v[0];
     }
     if (v[1] != z) {
-        fn_80055cd4(o);
+        Character_RagePickup(o);
         o->xbc->v[1] = v[1];
     }
     if (v[2] != z) {
-        FUN_80055c1c(o);
+        Character_Invisible(o);
         o->xbc->v[2] = v[2];
     }
     if (v[3] != z) {

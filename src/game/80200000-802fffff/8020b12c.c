@@ -29,7 +29,7 @@ extern char D_80338aa0[];
 extern u8 D_803a64dc[];
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
-extern void fn_8007d420(int);
+extern void RenderState_apply(int);
 extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetDstAlpha(int, int);
 extern void GXSetZMode(int, int, int);
@@ -70,7 +70,7 @@ void fn_8020b12c(S *s, char *mats, void *cam)
     fn_8007df54(0x16);
     sda_m744c = 0x16;
   }
-  fn_8007d420(sda_m7444);
+  RenderState_apply(sda_m7444);
   sda_m7458 = 0;
   GXSetBlendMode(1, 6, 7, 5);
   GXSetDstAlpha(1, 0);

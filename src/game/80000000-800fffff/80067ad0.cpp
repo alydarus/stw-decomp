@@ -37,7 +37,7 @@ struct Ctx;
 extern "C" {
 void fn_8006b7dc(void *, u32, const char *);
 void fn_8006b834(void *);
-void fn_8006b740(void *, u32, const char *);
+void PfLinkers_alloc(void *, u32, const char *);
 Ent *fn_80269470(O *, Ctx *);
 Ent *fn_80269478(O *, Ctx *);
 Ent *fn_802695ac(O *, Ctx *);
@@ -79,7 +79,7 @@ Ent *fn_8026b3d8(O *, Ctx *);
 Ent *fn_8026b46c(O *, Ctx *);
 Ent *fn_8026b4d8(O *, Ctx *);
 Ent *fn_8026b570(O *, Ctx *);
-Ent *FUN_8026b5ec(O *, Ctx *);
+Ent *fn_8026b5ec(O *, Ctx *);
 Ent *fn_8026b77c(O *, Ctx *);
 Ent *fn_8026b844(O *, Ctx *);
 Ent *fn_8026b99c(O *, Ctx *);
@@ -224,13 +224,13 @@ Ent *fn_80271ec0(O *, Ctx *);
 Ent *fn_802720f8(O *, Ctx *);
 Ent *fn_80272190(O *, Ctx *);
 void fn_8007bad8(const char *, ...);
-void fn_800665f8(Ent *, int);
+void Entity_set_name(Ent *, int);
 void fn_80268d78(int *);
-void fn_8006b9b0(O *, int, const char *);
+void Checkpoints_alloc(O *, int, const char *);
 void fn_8018f250(void *, int);
 void fn_80063d8c(void *, int, const char *);
 void fn_802050f0(char *, float *);
-void fn_80065c34(char *, int, int);
+void PointLights_alloc(char *, int, int);
 void fn_80205df0(char *, const char *);
 void fn_8005b5ac(char *, u32, int);
 int sprintf(char *, const char *, ...);
@@ -238,7 +238,7 @@ void fn_8005af3c(char *, int, int);
 void fn_8017a848(int, int);
 void fn_800ab43c(char *);
 void fn_800ab460(char *);
-void fn_8006b6cc(char *, int, const char *);
+void SquadList_alloc(char *, int, const char *);
 void fn_8006cc64(void *);
 void fn_80066cd0(O *);
 void fn_8028ecd4(void);
@@ -350,7 +350,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         case 43: o = fn_8026b46c(p, &ctx); break;
         case 45: o = fn_8026b4d8(p, &ctx); break;
         case 46: o = fn_8026b570(p, &ctx); break;
-        case 51: o = FUN_8026b5ec(p, &ctx); break;
+        case 51: o = fn_8026b5ec(p, &ctx); break;
         case 53: o = fn_8026b77c(p, &ctx); break;
         case 54: o = fn_8026b844(p, &ctx); break;
         case 55: o = fn_8026b99c(p, &ctx); break;
@@ -503,7 +503,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
             o->f12.b = e[7] == 1;
             o->f12.a = e[7] == 1;
             o->x4 = e[10];
-            fn_800665f8(o, e[9]);
+            Entity_set_name(o, e[9]);
             o->x6 = i;
             o->xc = e[11];
             o->x10 = e[12];
@@ -513,12 +513,12 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     }
     p->x8 = 1;
     fn_80268d78(s->data);
-    fn_8006b9b0(p, ctx.checkpoints, "checkpoints");
+    Checkpoints_alloc(p, ctx.checkpoints, "checkpoints");
     if (ctx.x258) fn_8018f250(&sda13_m6ac8, ctx.x258);
     fn_80063d8c(p->x3f3c, ctx.smasters, "scripted masters");
     fn_80063d8c(p->x3f44, ctx.masters, "masters");
     fn_802050f0(D_803d837c, &ctx.box.b0x);
-    fn_80065c34(D_8035a138 + 0x4c, ctx.x268, ctx.x26c);
+    PointLights_alloc(D_8035a138 + 0x4c, ctx.x268, ctx.x26c);
     for (u32 i = 0; i < s->hdr->n; i++) {
         Ent *t = p->xc[i];
         if (t && t->xc) t->xc = (int)p->xc[t->xc];
@@ -551,7 +551,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     fn_8017a848(p->x3ee4, ctx.x250);
     fn_800ab43c(D_8038ca98);
     fn_800ab460(D_8038ca98);
-    fn_8006b6cc(D_803a8674, ctx.squads, "squad list");
+    SquadList_alloc(D_803a8674, ctx.squads, "squad list");
     fn_80205df0(D_803d843c, "after creating squads");
     {
         u32 b; u32 a; Cell (*g)[40] = sda13_m7538;
@@ -564,7 +564,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
     fn_80066cd0(p);
     fn_80205df0(D_803d843c, "after initialising particle manager");
     if (ctx.ladders) fn_8006b7dc(p->x20, ctx.ladders, "ladder handles");
-    if (ctx.linkers) fn_8006b740(p->x28, ctx.linkers, "pf linkers");
+    if (ctx.linkers) PfLinkers_alloc(p->x28, ctx.linkers, "pf linkers");
     if (sda13_m6030) fn_8028ecd4();
     else fn_8028ece4();
 }

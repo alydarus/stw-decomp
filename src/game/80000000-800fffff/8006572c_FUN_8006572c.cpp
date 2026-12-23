@@ -13,11 +13,11 @@ struct Lighting {
     Lists lists;
 };
 extern "C" {
-void fn_80065ca0(Lists *);    /* empties the lists */
+void PointLights_free(Lists *);    /* empties the lists */
 void fn_8020c4e4(int id);
 }
 extern "C" void fn_8006572c(Lighting *l) {
-    fn_80065ca0(&l->lists);
+    PointLights_free(&l->lists);
     fn_8020c4e4(l->x28);
     fn_8020c4e4(l->x40);
 }

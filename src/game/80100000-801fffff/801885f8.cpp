@@ -136,7 +136,7 @@ extern void *sda_m6d84;
 extern "C" {
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
-void fn_8000540c(void *, int, int);
+void memset(void *, int, int);
 char *fn_8018c330(void);
 int fn_802c9f14(char *, const char *, ...);
 void fn_80007d68(Str *, char *);
@@ -169,7 +169,7 @@ static inline u8 loadbin(char *path, u8 *&out) {
     if (r) {
         int n = f.eof - f.base;
         out = (u8 *)fn_80268b30(n, D_8032e2c8, "game_sound_loading.cpp", 0x9c8, 4);
-        fn_8000540c(out, 0, n);
+        memset(out, 0, n);
         f.read(out, n);
         return 1;
     }

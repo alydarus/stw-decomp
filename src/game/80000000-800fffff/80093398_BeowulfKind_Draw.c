@@ -77,7 +77,7 @@ extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" of the Spartan */
 extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 extern int sda_m7010;
 extern Character *sda_m7708;      /* the player */
-void fn_8009809c(BeowulfKind *);
+void Draw__13Kind_8031B168Fv(BeowulfKind *);
 void fn_800845c0(void *, int);
 u8 fn_80056a38(PlayerProgress *, int);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
@@ -95,7 +95,7 @@ static inline void SetColour(Colour *to, Colour c) { to->r = c.r; to->g = c.g; t
 
 void BeowulfKind_Draw(BeowulfKind *kind) {
     if (!kind->single.character) return;
-    fn_8009809c(kind);
+    Draw__13Kind_8031B168Fv(kind);
     if (!kind->single.character->visible) return;
     if (!kind->single.base.stone) Bind(sda_m7310->ref);
     if (sda_m7010 == 3 || !fn_80056a38(sda_m7708->progress, 2)) {

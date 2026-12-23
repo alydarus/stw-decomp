@@ -17,7 +17,7 @@ typedef struct { Q *q; V3 *p; char p8[4]; u16 n; } K;
 typedef struct { float m[16]; } M;
 typedef struct { Sk *x0; K *x4; char p8[0xc]; M *x14; char p18[8]; int x20; float x24; char p28[0x30]; char x58[0x40]; u8 x98; } P;
 extern "C" void fn_8007b79c(float t, Q *out, Q *a, Q b);
-extern "C" void fn_8007b6d8(Q *q, M *m);
+extern "C" void ToMatrix__4QuatCFP3M44(Q *q, M *m);
 extern "C" void fn_800da588(M *m, void *x);
 static inline V3 Lerp(const V3 &a, const V3 &b, float t) { return a + (b - a) * t; }
 extern "C" void fn_800d906c(P *p) {
@@ -53,7 +53,7 @@ extern "C" void fn_800d906c(P *p) {
         q.y = o.y;
         q.z = o.z;
         q.w = o.w;
-        fn_8007b6d8(&q, &p->x14[i]);
+        ToMatrix__4QuatCFP3M44(&q, &p->x14[i]);
         b = &p->x0->b[i];
         V3 o2;
         if (b->f) {

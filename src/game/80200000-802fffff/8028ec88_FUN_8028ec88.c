@@ -13,10 +13,10 @@ extern void *sda13_m7708;
 extern Block D_80457414;
 extern char D_8035B330[];
 void fn_80045b0c(void *, Block *);
-void fn_8006a64c(void *, int);
+void EntityManager_save_state(void *, int);
 
 void fn_8028ec88(void) {
     fn_80045b0c(sda13_m7708, &D_80457414);
     D_80457414.x65 = 0;
-    fn_8006a64c(D_8035B330, 1);
+    EntityManager_save_state(D_8035B330, 1);
 }

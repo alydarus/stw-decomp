@@ -9,5 +9,5 @@ u32 fn_8001e6fc(s32, ActivitySlot *);
 
 void fn_8014ed78(ActivitySlot *p, s32 a1) {
     fn_8001e6c4(p, a1);
-    { u32 r = fn_8001e6fc(0x14, p); if (r != 0) fn_80155774(r, p->next, a1); }
+    { u32 r = fn_8001e6fc(0x14, p); if (r != 0) __ct__14Acta5_Hydra165FP5OwnerUc(r, p->next, a1); }
 }

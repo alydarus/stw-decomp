@@ -6,7 +6,7 @@ typedef struct { f32 x, y, z, w; } E;
 typedef struct { char p[0x1c]; E e[256]; } O;
 
 extern u32 sda_m662c;
-extern f32 fn_8007c188(u32 *seed);
+extern f32 Random_float(u32 *seed);
 
 void fn_80065ce0(O *o) {
     int i, j, k;
@@ -16,7 +16,7 @@ void fn_80065ce0(O *o) {
         o->e[i].y = 130.0f;
         o->e[i].z = 50.0f;
         o->e[i].w = 0.0f;
-        r = fn_8007c188(&sda_m662c) * 100.0f - 50.0f;
+        r = Random_float(&sda_m662c) * 100.0f - 50.0f;
         o->e[i].x += r;
         o->e[i].y += r;
     }

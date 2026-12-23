@@ -40,7 +40,7 @@ static const char *const pre_8030daf8[] = {
 struct T_80039710 { char pad0[0x64]; T_80039710(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_800397ec(T_80039710 *, int);
+void Ent_SUCK_POWER_init(T_80039710 *, int);
 void fn_8002ecd4(T_80039710 *, char *, char *);
 void fn_80172114(int, T_80039710 *);
 typedef struct S80271e24b {
@@ -54,7 +54,7 @@ typedef struct S80271e24b {
 extern "C" T_80039710 *fn_80271e24(S80271e24 *self, S80271e24b **argp) {
     S80271e24b *s = *argp;
     T_80039710 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80039710;
-    fn_800397ec(o, s->x70);
+    Ent_SUCK_POWER_init(o, s->x70);
     int d = ((int *)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
     fn_80172114(d, o);

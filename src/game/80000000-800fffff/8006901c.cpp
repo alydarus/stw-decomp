@@ -71,7 +71,7 @@ extern "C" void fn_8017d360(Ent *, Ent *);
 extern "C" void fn_80234abc(Ent *);
 extern "C" void fn_800637a8(void *);
 extern "C" void fn_801bf15c(void);
-extern "C" void fn_8006b8d0(u32 **);
+extern "C" void EntityTypes_free(u32 **);
 extern "C" void fn_80032e78(Ent *);
 extern "C" void fn_8017059c(Ent *);
 extern "C" void fn_80170d20(Ent *);
@@ -477,7 +477,7 @@ extern "C" void fn_8006901c(O *o) {
     for (i = 0; i < v.n; i++) fn_80234abc(v.data[i]);
     fn_800637a8(D_80359ce0);
     fn_801bf15c();
-    fn_8006b8d0(&o->x18);
+    EntityTypes_free(&o->x18);
     for (i = 0; i < D_8035b330.x4; i++) {
     }
 }

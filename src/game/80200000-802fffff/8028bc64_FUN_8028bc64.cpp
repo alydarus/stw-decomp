@@ -35,22 +35,22 @@ struct P {
 
 extern "C" {
 extern u32 sda_m662c;
-f32 FUN_8007c188(u32 *seed);
+f32 Random_float(u32 *seed);
 void FUN_8028bc64(P *p, int i);
 }
 
 void FUN_8028bc64(P *p, int i)
 {
     V4 v;
-    v.x = 2.0f * (50.0f * FUN_8007c188(&sda_m662c)) - 50.0f;
-    v.z = 2.0f * (50.0f * FUN_8007c188(&sda_m662c)) - 50.0f;
-    v.y = 50.0f * FUN_8007c188(&sda_m662c);
-    p->xca8[i] = 1.5f * FUN_8007c188(&sda_m662c) + 0.3f;
+    v.x = 2.0f * (50.0f * Random_float(&sda_m662c)) - 50.0f;
+    v.z = 2.0f * (50.0f * Random_float(&sda_m662c)) - 50.0f;
+    v.y = 50.0f * Random_float(&sda_m662c);
+    p->xca8[i] = 1.5f * Random_float(&sda_m662c) + 0.3f;
     p->x28[i] = v;
     p->xe38[i] = p->xca8[i];
     p->xfc8[i] = 1;
-    p->x668[i] = v.Normalize() * (8.0f * FUN_8007c188(&sda_m662c) + 4.0f);
-    f32 ang = 0.008f * (0.15707964f * FUN_8007c188(&sda_m662c) + 0.1f);
+    p->x668[i] = v.Normalize() * (8.0f * Random_float(&sda_m662c) + 4.0f);
+    f32 ang = 0.008f * (0.15707964f * Random_float(&sda_m662c) + 0.1f);
     p->x102c[i] = cosf(ang);
     p->x11bc[i] = sinf(ang);
 }

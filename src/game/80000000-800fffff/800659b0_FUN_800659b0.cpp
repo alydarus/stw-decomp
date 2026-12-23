@@ -21,7 +21,7 @@ struct Lights {
 };
 
 extern "C" u32 sda_m662c;
-extern "C" s32 fn_8007c1dc(u32 *pool, s32 n);
+extern "C" s32 Random_up_to(u32 *pool, s32 n);
 extern "C" void fn_80065b7c(Lights *l, u16 i, const V4 *pos, f32 r);
 
 extern "C" u16 FUN_800659b0(Lights *l, const V4 *pos, f32 r)
@@ -33,7 +33,7 @@ extern "C" u16 FUN_800659b0(Lights *l, const V4 *pos, f32 r)
     u16 n;
     slots = l->slot;
     i = l->count;
-    slots[i] = fn_8007c1dc(&sda_m662c, 0xff);
+    slots[i] = Random_up_to(&sda_m662c, 0xff);
     colour = &l->palette[l->slot[l->count]];
     e = &l->lights[l->count];
     e->pos = *pos;

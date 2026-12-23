@@ -40,7 +40,7 @@ static const char *const pre_8030daf8[] = {
 struct T_80039b18 { char pad0[152]; T_80039b18(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void fn_80039c50(T_80039b18 *, int, int, int, int, int);
+void Ent_COMPOSITE_HEALTH_init(T_80039b18 *, int, int, int, int, int);
 void fn_8002ecd4(T_80039b18 *, char *, char *);
 void fn_80172114(int, T_80039b18 *);
 typedef struct S80271ec0b {
@@ -58,7 +58,7 @@ typedef struct S80271ec0b {
 extern "C" T_80039b18 *fn_80271ec0(S80271ec0 *self, S80271ec0b **argp) {
     S80271ec0b *s = *argp;
     T_80039b18 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80039b18;
-    fn_80039c50(o, s->x70, s->x74, s->x78, s->x7c, s->x80);
+    Ent_COMPOSITE_HEALTH_init(o, s->x70, s->x74, s->x78, s->x7c, s->x80);
     int d = ((int *)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
     fn_80172114(d, o);

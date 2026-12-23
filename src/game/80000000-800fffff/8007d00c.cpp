@@ -10,7 +10,7 @@ extern "C" int sda_m7464;
 extern "C" char D_802f3608[];
 extern "C" u16 OSGetFontEncode();
 extern "C" u8 OSGetLanguage();
-extern "C" void fn_8007cab4();
+extern "C" void Open_sections_txt();
 struct Str { Str(const char *); ~Str(); char *get(); };
 extern "C" int fn_8000a760(char *, int);
 extern "C" void fn_800797a8(void *);
@@ -30,7 +30,7 @@ extern "C" void fn_8007d00c(O *o) {
         case 4: sda_m6ff8 = 3; break;
         }
     }
-    fn_8007cab4();
+    Open_sections_txt();
     {
         Str s(D_802f3608 + 0x1d4);
         sda_m7464 = fn_8000a760(s.get(), 0);

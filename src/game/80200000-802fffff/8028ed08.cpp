@@ -28,7 +28,7 @@ extern "C" {
 int fn_80076740(void *, int, int);
 void fn_800d1348(void *, int);
 void fn_8015f5c0(S30 *);
-void fn_8006a460(void *, int);
+void EntityManager_restore_state(void *, int);
 void fn_80045c2c(void *, void *);
 void fn_800666ac(T *);
 }
@@ -40,12 +40,12 @@ extern "C" void fn_8028ed08(T *t) {
         t->s30.p->v3(&v, 0);
     }
     if (D_80457414.w) {
-        fn_8006a460(D_8035b330, 1);
+        EntityManager_restore_state(D_8035b330, 1);
         fn_80045c2c(sda13_m7708, &D_80457414);
         sda13_m6c50.b = 1;
         sda13_m6c50.w = 0;
     } else if (D_803a7b14.x34c.w) {
-        fn_8006a460(D_8035b330, 0);
+        EntityManager_restore_state(D_8035b330, 0);
         fn_80045c2c(sda13_m7708, &D_803a7b14.x34c);
     }
     {

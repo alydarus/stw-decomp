@@ -7,7 +7,7 @@ typedef unsigned int u32;
 typedef struct Dir { char name[0x14]; } Dir;
 extern char D_803c6268[];
 extern u32 strlen(const char *);             /* strlen */
-extern void fn_8000540c(void *, int, u32);        /* memset */
+extern void memset(void *, int, u32);        /* memset */
 extern void fn_8018c370(void);
 static inline char Upper(char c) {
     u8 lower = 0;
@@ -26,7 +26,7 @@ void fn_8018c238(const u8 *path) {
     s -= 3;
     end = s;
     out = D_803c6268;
-    fn_8000540c(out, 0, 0x14);
+    memset(out, 0, 0x14);
     while ((char)(c = *--s) != '\\') {
     }
     *out = c;

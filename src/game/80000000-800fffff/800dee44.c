@@ -12,9 +12,9 @@ extern struct { char p[0x7ac]; u8 x7ac, x7ad; } D_803a64dc;
 extern int sda_m6ff8;
 extern int fn_80075044(void *, char *);
 extern void fn_80074d18(void *, int);
-extern int fn_8007c2a8(char *);
+extern int String_to_int(char *);
 extern void fn_800e8708(void *);
-extern void fn_8006b3e4(void *, int);
+extern void EntityManager_set_entity_log(void *, int);
 extern void fn_8023f298(void *, char *, int);
 extern void fn_8023f2c4(void *, char *);
 extern void fn_8023f32c(void *, char *);
@@ -65,15 +65,15 @@ void fn_800dee44(int argc, char **argv) {
             fn_80074d18(D_80361984, fn_80075044(D_80361984, argv[i + 1]));
             i++;
         } else if (strcmp(s, "-checkpoint") == 0) {
-            D_803a7b14.x1c = fn_8007c2a8(argv[i + 1]);
+            D_803a7b14.x1c = String_to_int(argv[i + 1]);
             i++;
         } else if (strcmp(s, "-lang") == 0) {
-            sda_m6ff8 = fn_8007c2a8(argv[i + 1]);
+            sda_m6ff8 = String_to_int(argv[i + 1]);
             i++;
         } else if (strcmp(s, "-qa") == 0) {
             fn_800e8708(D_803a3028);
         } else if (strcmp(s, "-entlog") == 0) {
-            fn_8006b3e4(D_8035b330, 1);
+            EntityManager_set_entity_log(D_8035b330, 1);
         } else if (strcmp(s, "-savereplay") == 0) {
             fn_8023f298(D_80447ecc, argv[i + 1], D_803a7b14.x1c);
             i++;

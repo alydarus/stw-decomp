@@ -29,7 +29,7 @@ struct G { char p0[0x74]; float x, y, z; };
 extern G D_803849c8;
 extern int sda_m662c;
 extern u8 sda_m70a1;
-extern "C" float fn_8007c188(int *);
+extern "C" float Random_float(int *);
 extern "C" void fn_800da588(M44 *, void *);
 extern "C" void fn_800808b8(E *, C4 *);
 
@@ -54,7 +54,7 @@ extern "C" void fn_800e08f4(O *o, void *p, float dt)
         if (t <= 0.0f) return;
     }
     if (o->xfc == 2) {
-        s = dt * (fn_8007c188(&sda_m662c) - 0.5f) + s;
+        s = dt * (Random_float(&sda_m662c) - 0.5f) + s;
         if (s > 1.0f) s = 1.0f;
         if (s < 0.9f) s = 0.9f;
     }

@@ -26,7 +26,7 @@ extern void PSMTXIdentity(Mtx);
 extern void C_MTXOrtho(Mtx44, float, float, float, float, float, float);
 extern void GXSetProjection(Mtx44, int);
 extern void GXSetScissor(int, int, u32, u32);
-extern void fn_8007d420(int);
+extern void RenderState_apply(int);
 extern void GXSetZCompLoc(int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetBlendMode(int, int, int, int);
@@ -63,7 +63,7 @@ void fn_80081ce0(u8 r, u8 g, u8 b, u8 a) {
         GXSetProjection(p, 1);
         GXSetScissor(0, 0, sda_m7ff4, sda_m7ff2);
     }
-    fn_8007d420(sda_m7444);
+    RenderState_apply(sda_m7444);
     GXSetZCompLoc(1);
     GXSetZMode(0, 3, 0);
     GXSetBlendMode(1, 4, 5, 5);

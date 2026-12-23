@@ -18,7 +18,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 s32 fn_8002ecd4(s32, s32, s32);
-s32 fn_80030434(s32);
+s32 __ct__23Ent_ACT_CIVILIAN_PATROLFv(s32);
 s32 fn_80030554(s32, s32, s32, s32);
 s32 fn_80172114(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
@@ -29,7 +29,7 @@ s32 fn_8026fea0(S8026fea0 *arg0, S8026fea0b **arg1) {
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0xC4, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-     var_r31 = fn_80030434(var_r31);
+     var_r31 = __ct__23Ent_ACT_CIVILIAN_PATROLFv(var_r31);
     }
     fn_80030554(var_r31, temp_r30->x70, temp_r30->x78, temp_r30->x74);
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) temp_r30->x3c;

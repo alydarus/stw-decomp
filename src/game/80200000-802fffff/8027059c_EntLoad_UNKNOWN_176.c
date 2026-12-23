@@ -16,7 +16,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern u32 sda13_m6800;
 extern char D_8033E328[];
 
-s32 fn_801e81f4(s32);
+s32 __ct__12LadonManagerFv(s32);
 s32 fn_801e9290(s32, s32, s32, s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 s32 fn_8027059c(char *arg0, S8027059ca *arg1) {
@@ -32,7 +32,7 @@ s32 fn_8027059c(char *arg0, S8027059ca *arg1) {
     }
     var_r31 = fn_80268b30(0xBAC, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-        var_r31 = fn_801e81f4(var_r31);
+        var_r31 = __ct__12LadonManagerFv(var_r31);
     }
     fn_801e9290(var_r31, arg1->x8, temp_r30->x28, temp_r30->x38, temp_r30->x3c);
     return var_r31;

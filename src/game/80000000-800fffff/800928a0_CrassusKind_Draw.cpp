@@ -50,7 +50,7 @@ extern "C" {
 extern u8 sda_m7eb0;
 extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" of the Spartan */
 extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
-void fn_8009809c(void *);
+void Draw__13Kind_8031B168Fv(void *);
 void fn_800845c0(void *, int);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
@@ -72,7 +72,7 @@ void CrassusKind::Draw() {
     u8 show;
     Mtx44 *bones;
     if (!character) return;
-    fn_8009809c(this);
+    Draw__13Kind_8031B168Fv(this);
     Character *c = character;
     if (!c->visible) return;
     if (!sda_m7eb0) return;

@@ -17,7 +17,7 @@ extern char D_8033E328[];
 
 s32 fn_8002ecd4(s32, s32, s32);
 s32 fn_80030fd4(s32);
-s32 fn_800310ec(s32, s32);
+s32 Ent_ACT_CIVILIAN_PANIC_init(s32, s32);
 s32 fn_80172114(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 s32 fn_8026ff48(S8026ff48 *arg0, S8026ff48b **arg1) {
@@ -29,7 +29,7 @@ s32 fn_8026ff48(S8026ff48 *arg0, S8026ff48b **arg1) {
     if (var_r31 != 0) {
      var_r31 = fn_80030fd4(var_r31);
     }
-    fn_800310ec(var_r31, temp_r30->x70);
+    Ent_ACT_CIVILIAN_PANIC_init(var_r31, temp_r30->x70);
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) temp_r30->x3c;
     fn_80172114((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
     fn_8002ecd4(var_r31, (s32) (temp_r30->x40), (s32) (temp_r30->x58));

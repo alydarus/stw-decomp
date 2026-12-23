@@ -25,7 +25,7 @@ int fn_80076740(void *, int, int);
 void fn_800d1348(void *, int);
 void fn_8015f5c0(S30 *);
 void fn_80045b0c(void *, void *);
-void fn_8006a64c(void *, int);
+void EntityManager_save_state(void *, int);
 }
 extern "C" void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t) {
     if (sda13_m6030 != t) {
@@ -40,7 +40,7 @@ extern "C" void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t) {
     }
     fn_80045b0c(sda13_m7708, D_803a7b14.x34c);
     D_803a7b14.x34c[0x65] = 0;
-    fn_8006a64c(D_8035b330, 0);
+    EntityManager_save_state(D_8035b330, 0);
     {
         u32 a = t->x1c;
         int b = t->x20;

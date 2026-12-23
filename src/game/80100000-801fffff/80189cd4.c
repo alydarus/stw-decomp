@@ -31,7 +31,7 @@ extern void fn_80081c08(void *, E *, int);
 extern void fn_800845c0(int, int);
 extern void GXLoadPosMtxImm(Mtx, int);
 extern void GXLoadNrmMtxImm(Mtx, int);
-extern void fn_8007d420(int);
+extern void RenderState_apply(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
 extern void GXClearVtxDesc(void);
@@ -147,7 +147,7 @@ void fn_80189cd4(O *o) {
     if (sda_m6afc) fn_800845c0(sda_m6afc->x0, sda_m6afc->x4);
     GXLoadPosMtxImm(D_803848a8, 0);
     GXLoadNrmMtxImm(D_803848a8, 0);
-    fn_8007d420(sda_m7440);
+    RenderState_apply(sda_m7440);
     if (sda_m744c != 0x13) {
         if (sda_m744c != 0) {
             fn_8007d4b0(sda_m744c);

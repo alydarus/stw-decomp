@@ -45,7 +45,7 @@ struct Fighter {
 extern "C" {
 void fn_801e2a90(void *ai);
 int fn_800468e0(Fighter *a, int health, Fighter *b, int k);
-void fn_80099e2c(Flinch *f);
+void Activities_StartCower(Flinch *f);
 void fn_8005008c(Fighter *a);
 }
 
@@ -83,6 +83,6 @@ void fn_8005008c(Fighter *a)
         f->on = 1;
         f->shake = 1;
         f->flash = 1;
-        fn_80099e2c(f);
+        Activities_StartCower(f);
     }
 }

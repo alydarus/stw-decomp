@@ -12,7 +12,7 @@ extern void *fn_800920dc(void *);
 extern void *fn_80092bc4(void *);
 extern void *fn_80093604(void *);
 extern void *fn_80093b04(void *, int, int);
-extern void *fn_800942a0(void *, int);
+extern void *__ct__9StoneKindFi(void *, int);
 extern void *fn_80094a38(void *, int);
 extern void *fn_80094f78(void *, int, int);
 extern void *fn_80095504(void *);
@@ -61,7 +61,7 @@ void fn_8005b5ac(O *o, u32 type, int flag) {
         break;
     case 22:
         p = new_(0x6c);
-        if (p) p = fn_800942a0(p, 0x16);
+        if (p) p = __ct__9StoneKindFi(p, 0x16);
         o->arr[o->xa4] = p;
         break;
     case 32:

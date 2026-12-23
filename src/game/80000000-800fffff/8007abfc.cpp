@@ -129,8 +129,8 @@ struct Pose {
     }
 };
 extern "C" {
-void fn_8007b6d8(const Quat *, Mtx *); // rotation to matrix
-void fn_8007b548(Mtx *, const Mtx *, const Mtx *); // product
+void ToMatrix__4QuatCFP3M44(const Quat *, Mtx *); // rotation to matrix
+void Matrix_multiply(Mtx *, const Mtx *, const Mtx *); // product
 }
 
 extern "C" void fn_8007abfc(Pose *o)
@@ -170,11 +170,11 @@ extern "C" void fn_8007abfc(Pose *o)
     o->root.m[1][3] += v * o->scale;
     o->Frame(q1, nf);
     out[0] = q0[0].Lerp(q1[0], t);
-    fn_8007b6d8(out, o->bones);
+    ToMatrix__4QuatCFP3M44(out, o->bones);
     {
         Mtx tmp;
         o->bones->Translate(o->anim->bones->pos);
-        fn_8007b548(&tmp, &o->root, o->bones);
+        Matrix_multiply(&tmp, &o->root, o->bones);
         *o->bones = tmp;
     }
     for (i = 1; i < o->anim->count; i++) {
@@ -188,9 +188,9 @@ extern "C" void fn_8007abfc(Pose *o)
             inv.Conjugate();
             if (!o->flags.blend) out[i] = out[i] * inv * e * root;
         }
-        fn_8007b6d8(&out[i], &o->bones[i]);
+        ToMatrix__4QuatCFP3M44(&out[i], &o->bones[i]);
         o->bones[i].Translate(o->anim->bones[i].pos);
-        fn_8007b548(&tmp, &o->bones[o->anim->bones[i].parent], &o->bones[i]);
+        Matrix_multiply(&tmp, &o->bones[o->anim->bones[i].parent], &o->bones[i]);
         o->bones[i] = tmp;
     }
     o->min.Set(1000.0f, 1000.0f, 1000.0f);

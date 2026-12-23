@@ -67,7 +67,7 @@ extern void fn_80061e04(void *);
 extern void fn_8003c820(void *, u32, char *);
 extern void fn_80063e28(void *, u32, char *);
 extern void fn_80063d8c(void *, u32, char *);
-extern void fn_80063398(M *, char *, char *);
+extern void StaticGeometryNode_Relocate(M *, char *, char *);
 extern void fn_80080d58(M *);
 }
 /* unit .rodata ahead of this function's own names: grey table (DOL 802ec908) and the file names of the sibling loaders (802ec980..802ec9bb) */
@@ -205,6 +205,6 @@ extern "C" void fn_80062b00(M *m) {
             q += strlen(q) + 1;
         }
     }
-    fn_80063398(m, m->x0, p);
+    StaticGeometryNode_Relocate(m, m->x0, p);
     fn_80080d58(m);
 }

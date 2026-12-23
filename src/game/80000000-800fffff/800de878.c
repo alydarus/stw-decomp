@@ -55,7 +55,7 @@ char *fn_800aafec(Parser *);
 char *fn_800aaff4(Parser *);
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
-int fn_8007c2a8(const char *);
+int String_to_int(const char *);
 u8 fn_800aadc8(Parser *);
 u8 fn_800aad0c(Parser *);
 Level *fn_80268b30(int, char *, const char *, int, int);
@@ -108,7 +108,7 @@ void fn_800de878(void) {
                     if (strcmp(fn_800aafec(&p), "start_section") == 0) {
                         strcpy(start, fn_800aaff4(&p));
                     } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
-                        game->checkpoint = fn_8007c2a8(fn_800aaff4(&p));
+                        game->checkpoint = String_to_int(fn_800aaff4(&p));
                     }
                 }
             } else {
@@ -136,9 +136,9 @@ void fn_800de878(void) {
                         if (level) SetPath(level, fn_800aaff4(&p));
                     } else if (strcmp(fn_800aafec(&p), "SPARTAN") == 0) {
                         char *value = fn_800aaff4(&p);
-                        if (current) current->spartan = fn_8007c2a8(value);
+                        if (current) current->spartan = String_to_int(value);
                     } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
-                        int value = fn_8007c2a8(fn_800aaff4(&p));
+                        int value = String_to_int(fn_800aaff4(&p));
                         if (current) game_803a7b14.checkpoint = value;
                     }
                 }

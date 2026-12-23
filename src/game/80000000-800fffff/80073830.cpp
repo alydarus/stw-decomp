@@ -47,7 +47,7 @@ void fn_800df410(void *);
 void fn_800df4d4(void *);
 void fn_800e1f7c(void);
 int fn_8023ebe4(void *);
-void fn_8007d1e4(void *, int);
+void Update_pads(void *, int);
 void fn_8023ea44(void *);
 void fn_80088c8c(GXColor *, int);
 void fn_80060d64(void);
@@ -82,7 +82,7 @@ void fn_8015ea40(void);
 void fn_8023ea84(void *);
 void fn_8023eae0(void *);
 void fn_8016598c(void *);
-void fn_8007d114(void *);
+void Camera_update_view_matrix(void *);
 void fn_8007d3f4(void);
 void fn(void *);
 void fn_80081f48(void);
@@ -134,7 +134,7 @@ extern "C" int fn_80073830(G *g) {
         fn_800df4d4(D_8038d9e0);
     }
     fn_800e1f7c();
-    fn_8007d1e4(&D_80365d8c, fn_8023ebe4(&D_80447ecc));
+    Update_pads(&D_80365d8c, fn_8023ebe4(&D_80447ecc));
     fn_8023ea44(&D_80447ecc);
     mark(255, 0, 0);
     fn_80060d64();
@@ -191,7 +191,7 @@ extern "C" int fn_80073830(G *g) {
     fn_8023ea84(&D_80447ecc);
     fn_8023eae0(&D_80447ecc);
     fn_8016598c(D_803a871c);
-    fn_8007d114(&D_80365d8c);
+    Camera_update_view_matrix(&D_80365d8c);
     fn_8007d3f4();
     fn(D_803a8210);
     mark(0, 0, 255);

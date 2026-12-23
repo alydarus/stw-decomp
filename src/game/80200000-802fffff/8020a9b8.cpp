@@ -31,7 +31,7 @@ extern int sda_m744c;
 extern int sda_m743c;
 extern void fn_801bcf08(void);
 extern int fn_802c3060(void *, void (*)(void), int, int, int);
-extern void fn_8007d420(int);
+extern void RenderState_apply(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
 extern void fn_8020c2c0(void);
@@ -61,7 +61,7 @@ static inline void settex(int t) {
 }
 static inline void setup(Mesh *o, u8 tex) {
     void *nrm, *pos;
-    fn_8007d420(sda_m743c);
+    RenderState_apply(sda_m743c);
     if (tex) settex(0x11);
     else settex(0x12);
     fn_8020c2c0();

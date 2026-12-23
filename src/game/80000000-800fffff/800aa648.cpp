@@ -16,7 +16,7 @@ typedef struct TextDatabase {
 } TextDatabase;
 extern char D_8031bc78[];
 extern void *fn_80268b30(int, char *, char *, int, int);
-extern void fn_8000540c(void *, int, int);              /* memset */
+extern void memset(void *, int, int);              /* memset */
 extern void memcpy(void *, const void *, int);     /* memcpy */
 extern int strncmp(const char *, const char *, int);      /* strncmp */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
@@ -71,7 +71,7 @@ void fn_800aa648(TextDatabase *d, char *file) {
         if (!counting) {
             d->text = (char *)Alloc(size);
             d->entry = (char **)Alloc(d->keys->count * 4);
-            fn_8000540c(d->entry, 0, d->keys->count * 4);
+            memset(d->entry, 0, d->keys->count * 4);
             d->count = d->keys->count;
         }
         while (*p) {

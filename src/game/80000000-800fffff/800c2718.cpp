@@ -35,7 +35,7 @@ struct Slot {
 struct Pos { s16 x, y; };
 extern "C" u32 sda_m662c;
 extern "C" f32 sda_m7528;
-extern "C" int fn_8007c1dc(u32 *seed, int n);
+extern "C" int Random_up_to(u32 *seed, int n);
 struct Row {
     char p0[8]; Slot *slot; u32 idx; char p10[0x10]; int w; Pos pos; char p28[4]; f32 step; f32 t;
     /* block and slot of vertex i of this row */
@@ -56,12 +56,12 @@ extern "C" void fn_800c2718(Row *o, Slot **tab, int first, u32 idx)
     o->w = D_802f60a8[88].x1 - D_802f60a8[88].x0 + 1;
     for (i = 0; i < 3; i++) {
         s->setGlyph(j, 88);
-        s->setAngle(j, fn_8007c1dc(&sda_m662c, 0xff));
+        s->setAngle(j, Random_up_to(&sda_m662c, 0xff));
         s->pos(j).set(x, y, z);
         s->setColor(j, 0x40, 0x40, 0x40, 0x40);
         if (++j == 16) { j = 0; s++; }
         s->setGlyph(j, 88);
-        s->setAngle(j, fn_8007c1dc(&sda_m662c, 0xff));
+        s->setAngle(j, Random_up_to(&sda_m662c, 0xff));
         s->pos(j).set(x, y, z);
         s->setColor(j, 0x40, 0x40, 0x40, 0x40);
         if (++j == 16) { j = 0; s++; }

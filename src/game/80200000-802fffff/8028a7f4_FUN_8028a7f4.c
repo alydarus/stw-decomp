@@ -31,10 +31,10 @@ typedef struct THPPlayer {
     int x158;
 } THPPlayer;
 extern THPPlayer D_80455800;
-s32 fn_802d6458(s32, s32, s32, s32, s32);
+s32 THPVideoDecode(s32, s32, s32, s32, s32);
 
 s32 fn_8028a7f4(s32 frame) {
-    if (fn_802d6458(frame, D_80455800.x14c, D_80455800.x150, D_80455800.x154, D_80455800.x9c) == 0) {
+    if (THPVideoDecode(frame, D_80455800.x14c, D_80455800.x150, D_80455800.x154, D_80455800.x9c) == 0) {
         D_80455800.x158 = D_80455800.e[D_80455800.xb4].x4;
         return 1;
     }

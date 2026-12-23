@@ -167,7 +167,7 @@ void fn_8015abc0();
 void fn_8015ac98();
 void fn_80146854(void *);
 void fn_800df2d4(void *);
-void fn_80069bd4(void *);
+void EntityManager_start(void *);
 void EntityManager_send_queued_triggers(void *, void *);
 void fn_800ebffc(void *);
 void fn_8024ebfc();
@@ -238,7 +238,7 @@ void Level::Load() {
     fn_8015ac98();
     fn_80146854(D_803a871c);
     fn_800df2d4(D_8038d9e0);
-    fn_80069bd4(D_8035b330);
+    EntityManager_start(D_8035b330);
     sda_m7504->Start();
     D_803d843c.Mark("After initialising UI");
     sda_m7500 = new InGameMenu(pages.Find("ui_page1"));

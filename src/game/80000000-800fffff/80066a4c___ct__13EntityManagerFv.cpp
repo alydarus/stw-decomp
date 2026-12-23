@@ -27,9 +27,9 @@ struct Vec {
     int *data; u32 cap; u32 n;
     Vec() : cap(8), n(0) { data = (int *)Alloc((cap * 4 + 3) & ~3); }
 };
-extern "C" void fn_8009a8b0(void *);
+extern "C" void __ct__6ParserFv(void *);
 /* GC 80066b68 calls 8009a8b0 on +0x3f08. Parser::~Parser at 8009a8e4 ends with the array at +0x24. */
-struct Parser { char p[0x2c]; Parser() { fn_8009a8b0(this); } };
+struct Parser { char p[0x2c]; Parser() { __ct__6ParserFv(this); } };
 struct EntityManager {
     int x0; int x4; u8 x8; u8 x9; u8 xa; int xc; int x10; int x14; int x18; int x1c; int x20; int x24; int x28; int x2c; int x30; int x34; int x38; int x3c;
     float x40; int x44; char big[0x3ec8 - 0x48]; int x3ec8; int x3ecc; u8 x3ed0; u8 x3ed1; u8 x3ed2; u8 x3ed3; int x3ed4; int x3ed8; int x3edc;

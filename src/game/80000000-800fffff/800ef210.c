@@ -29,7 +29,7 @@ extern void OSLink(It *, void *);
 extern u8 fn_800f6104(It *, It *);
 extern void fn_800f3fa0(L *, int);
 extern void fn_80076858(void *);
-extern void fn_8007fbc8(void *);
+extern void MaterialDatabase_free(void *);
 extern void fn_800a9138(void *);
 extern void fn_801586a0(void);
 extern void fn_801fdff4(void);
@@ -60,7 +60,7 @@ void fn_800ef210(O *o) {
         o->xa8 = 0;
     }
     fn_80076858(D_80361bf8);
-    fn_8007fbc8(D_80365d8c + 0xcc);
+    MaterialDatabase_free(D_80365d8c + 0xcc);
     fn_800a9138(D_8038b774);
     fn_801586a0();
     fn_801fdff4();

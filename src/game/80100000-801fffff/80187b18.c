@@ -79,7 +79,7 @@ extern float sda_m6ccc, sda_m6cc8, sda_m8000, sda_m6cd4, sda_m6cd0;
 extern int sda_m6ff8;
 extern u8 sda_m6cbc;
 extern char *strcpy(char *, const char *);
-extern void fn_8000540c(void *, int, int);
+extern void memset(void *, int, int);
 extern char *fn_8018c330(void);
 extern int stricmp(const char *, const char *);
 extern void fn_80188250(void);
@@ -89,8 +89,8 @@ void fn_80187b18(void) {
     strcpy(D_803af43c, "frontend");
     sda_m6cd4 = sda_m6ccc * sda_m8000;
     sda_m6cd0 = sda_m6cc8 * sda_m8000;
-    fn_8000540c(D_803afdf4, 0, 0x14);
-    fn_8000540c(D_803afe08, 0, 0x28);
+    memset(D_803afdf4, 0, 0x14);
+    memset(D_803afe08, 0, 0x28);
     strcpy(D_803afdf4, "DATA\\SOUND\\EW\\");
     switch (sda_m6ff8) {
     case 0:

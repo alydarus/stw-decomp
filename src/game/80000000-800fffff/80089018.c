@@ -41,7 +41,7 @@ extern void fn_80081620(void *);
 extern void GXLoadPosMtxImm(Mtx, int);
 extern void GXLoadNrmMtxImm(Mtx, int);
 extern void PSMTXIdentity(Mtx);
-extern void fn_8007d420(int);
+extern void RenderState_apply(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
 extern void GXClearVtxDesc(void);
@@ -88,7 +88,7 @@ void fn_80089018(void)
     fn_8007df54(0x18);
     sda_m744c = 0x18;
   }
-  fn_8007d420(sda_m7444);
+  RenderState_apply(sda_m7444);
   cnt = g_n;
   for (g = 0; g < 3; g++)
   {

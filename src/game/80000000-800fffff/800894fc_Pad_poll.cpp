@@ -30,7 +30,7 @@ extern u8 sda13_m698a;
 extern s32 sda13_m7010;
 extern s8 sda13_m738a;
 extern s8 sda13_m7384;
-void *fn_8000540c(void *, int, int);
+void *memset(void *, int, int);
 void *memcpy(void *, const void *, int);
 u8 fn_8007964c(s32, const PadSet *);
 void OSResetSystem(s32, s32, s32);
@@ -63,7 +63,7 @@ void fn_800894fc(u8 clamp) {
     if (local.s[0].err == 0) {
         memcpy(&D_80385970, &local, 0x30);
     } else {
-        fn_8000540c(&D_80385970, 0, 0x30);
+        memset(&D_80385970, 0, 0x30);
         D_80385970.s[0].err = local.s[0].err;
     }
     mask = 0;

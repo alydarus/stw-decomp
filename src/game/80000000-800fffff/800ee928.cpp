@@ -101,8 +101,8 @@ extern char D_80361bf8[];    /* the texts */
 extern struct Frontend *sda_m74e0;
 void fn_800ffb58(int red, int green, int blue);    /* colour of the time bar */
 void fn_80006b18();
-void fn_8007d1e4(Game *, int);
-void fn_8007d114(Game *);
+void Update_pads(Game *, int);
+void Camera_update_view_matrix(Game *);
 void fn_8007d20c(Game *, int);
 void fn_800f32c4();
 void fn_80076634(void *);
@@ -151,8 +151,8 @@ struct Frontend {
 bool Frontend::Update() {
     fn_800ffb58(0, 0xff, 0);
     fn_80006b18();
-    fn_8007d1e4(&D_80365d8c, 0);
-    fn_8007d114(&D_80365d8c);
+    Update_pads(&D_80365d8c, 0);
+    Camera_update_view_matrix(&D_80365d8c);
     fn_800f32c4();
     if (screen->menu) {
         PadReader *pad = D_80365d8c.input.Pad();

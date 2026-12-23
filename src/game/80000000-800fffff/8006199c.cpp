@@ -42,8 +42,8 @@ extern void CopyBytes(void *, void *, u32);
 extern char *fn_80268b30(u32, char *, char *, int, int);
 extern void fn_80268d78(void *);
 extern void fn_80063b68(T *, u32, char *);
-extern void fn_80063aa4(char **, u32, char *);
-extern void fn_800612c4(char *, R *, char *, u32, u32);
+extern void RigidBodyEntryArray_Alloc(char **, u32, char *);
+extern void RigidBodyEntry_Init(char *, R *, char *, u32, u32);
 }
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
@@ -124,13 +124,13 @@ extern "C" void fn_8006199c(T *t) {
         }
     }
     t->x14 = p[2];
-    fn_80063aa4(&t->xc, t->x14, 0);
+    RigidBodyEntryArray_Alloc(&t->xc, t->x14, 0);
     {
         R *r = (R *)adv((char *)p, sda_m7f3c, t->x8 * 8);
         for (u32 j = 0; j < t->x14; j++, r++) {
             r->x100 = Sw(r->x100);
             r->x104 = Sw(r->x104);
-            fn_800612c4(t->xc + j * 0x10, r, ent(r->x100), r->x100, r->x104);
+            RigidBodyEntry_Init(t->xc + j * 0x10, r, ent(r->x100), r->x100, r->x104);
         }
     }
     fn_80268d78(mem);

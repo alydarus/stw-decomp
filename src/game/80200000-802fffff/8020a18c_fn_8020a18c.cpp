@@ -107,7 +107,7 @@ extern Mtx34 D_803848a8;
 extern V3 D_80338aa0[];
 extern int sda_m744c;
 extern RenderState *sda_m743c;
-void fn_8007d420(RenderState *);
+void RenderState_apply(RenderState *);
 void fn_8007d4b0(u32);
 void fn_8007df54(u32);
 void fn_8020c2c0(void);
@@ -146,7 +146,7 @@ extern "C" void fn_8020a18c(Mesh *o, M44 *__restrict src, u8 tex) {
     Mtx34 id;
     Vtx *end;
     void *uv;
-    fn_8007d420(sda_m743c);
+    RenderState_apply(sda_m743c);
     if (tex) settex(0xf);
     else settex(0x10);
     fn_8020c2c0();

@@ -150,9 +150,9 @@ void fn_8006cfc0(int);
 void fn_800570b0(Keys *);
 void fn_8007d26c(int, int);
 int sprintf(char *, char *, ...);
-void fn_80055d08(Fighter *);
-void FUN_80055c1c(Fighter *);
-void fn_80055cd4(Fighter *);
+void Character_FlamingArrows(Fighter *);
+void Character_Invisible(Fighter *);
+void Character_RagePickup(Fighter *);
 void fn_800ec41c(DebugMenu *);
 void fn_800ec420(DebugMenu *);
 u8 fn_800ebe0c(DebugMenu *, int);
@@ -165,8 +165,8 @@ void fn_8023f298(char *, char *, int);
 void fn_8023f2c4(char *);
 void fn_8023f2f8(char *);
 void fn_8023f32c(char *, char *);
-u32 fn_8006b4e4(char *);
-Spawner *fn_8006b4ec(char *, u32);
+u32 EntityManager_get_scripted_master_count(char *);
+Spawner *EntityManager_get_scripted_master(char *, u32);
 void strncpy(char *, char *, int);
 void strcpy(char *, char *);
 u8 fn_80066434(Spawner *);
@@ -179,8 +179,8 @@ static inline u8 IsBlocked(const Fighter *f) { return f->x233.b0; }
 inline void ListSpawners(DebugMenu *menu) {
     u32 slot, i;
     slot = FirstSpawn;
-    for (i = menu->firstSpawn; slot < NextPage && i < fn_8006b4e4(D_8035b330);) {
-        Spawner *o = fn_8006b4ec(D_8035b330, i++);
+    for (i = menu->firstSpawn; slot < NextPage && i < EntityManager_get_scripted_master_count(D_8035b330);) {
+        Spawner *o = EntityManager_get_scripted_master(D_8035b330, i++);
         strncpy(D_8031d160[slot].text, o->Name(), 0x28);
         D_8031d160[slot].text[0x28] = 0;
         menu->on[slot] = fn_80066434(o);
@@ -446,15 +446,15 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         menu->wait = 10;
     }
     if (menu->on[FlamingArrows]) {
-        fn_80055d08(sda13_m7708);
+        Character_FlamingArrows(sda13_m7708);
         menu->wait = 10;
     }
     if (menu->on[Invisible]) {
-        FUN_80055c1c(sda13_m7708);
+        Character_Invisible(sda13_m7708);
         menu->wait = 10;
     }
     if (menu->on[RagePickup]) {
-        fn_80055cd4(sda13_m7708);
+        Character_RagePickup(sda13_m7708);
         menu->wait = 10;
     }
     if (item == Easy) {
@@ -540,8 +540,8 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == PrevPage) {
         menu->on[item] = 0;
         if (menu->firstSpawn == 0) {
-            u32 n = fn_8006b4e4(D_8035b330);
-            menu->firstSpawn = n - fn_8006b4e4(D_8035b330) % 20;
+            u32 n = EntityManager_get_scripted_master_count(D_8035b330);
+            menu->firstSpawn = n - EntityManager_get_scripted_master_count(D_8035b330) % 20;
         } else {
             menu->firstSpawn -= 20;
         }
@@ -550,11 +550,11 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     if (item == NextPage) {
         menu->on[item] = 0;
         menu->firstSpawn += 20;
-        if (menu->firstSpawn >= fn_8006b4e4(D_8035b330)) menu->firstSpawn = 0;
+        if (menu->firstSpawn >= EntityManager_get_scripted_master_count(D_8035b330)) menu->firstSpawn = 0;
         ListSpawners(menu);
     }
     if (item >= FirstSpawn && item < NextPage) {
-        Spawner *o = fn_8006b4ec(D_8035b330, menu->firstSpawn + item - FirstSpawn);
+        Spawner *o = EntityManager_get_scripted_master(D_8035b330, menu->firstSpawn + item - FirstSpawn);
         fn_80066724(o, fn_80066434(o) ? 0 : 1);
     }
     if (item == Star) menu->on[Star] = 0;

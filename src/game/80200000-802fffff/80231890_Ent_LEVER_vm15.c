@@ -5,11 +5,11 @@ typedef struct S80231890 {
     u16 light;    /* index into the light table: 800658ac turns it off, 800658d0 on (80065aa4/80065af8) */
 } S80231890;
 extern char D_8035A138[];
-M2C_UNK fn_800658d0(M2C_UNK, u16);
+M2C_UNK Lighting_turn_on_light(M2C_UNK, u16);
 u8 fn_80066434();
 
 void fn_80231890(S80231890 *arg0) {
     if (fn_80066434() != 0) {
-        fn_800658d0(((s32)D_8035A138), arg0->light);
+        Lighting_turn_on_light(((s32)D_8035A138), arg0->light);
     }
 }

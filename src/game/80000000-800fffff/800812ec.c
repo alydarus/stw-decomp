@@ -29,7 +29,7 @@ extern GXColor sda2_m2148;
 extern void fn_800817c0(S *);
 extern void fn_8008154c(S *);
 extern void fn_80081620(S *);
-extern void fn_8007d420(int);
+extern void RenderState_apply(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
 extern void GXClearVtxDesc(void);
@@ -69,7 +69,7 @@ void fn_800812ec(void) {
     GXSetVtxAttrFmt(0, 0xb, 1, 3, 0);
     GXSetVtxDesc(0xb, 1);
     mode(sda_m744c, 1);
-    fn_8007d420(sda_m7444);
+    RenderState_apply(sda_m7444);
     c = sda2_m2148;
     GXBegin(0x80, 0, 8);
     c0 = opaque(&c);

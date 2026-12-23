@@ -11,7 +11,7 @@ extern int sda_m744c;
 extern char D_80338aa0[];
 extern char D_803848a8[];
 extern void fn_80295c70(void *, u32);
-extern void fn_8007d420(int);
+extern void RenderState_apply(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
 extern void fn_8020c2c0(void);
@@ -47,7 +47,7 @@ void fn_802733ec(M **a, char *mt, float *w) {
         }
     }
     fn_80295c70(m->x4, m->x16 * 12);
-    fn_8007d420(sda_m743c);
+    RenderState_apply(sda_m743c);
     if (sda_m744c != 0x11) {
         if (sda_m744c != 0) {
             fn_8007d4b0(sda_m744c);

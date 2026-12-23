@@ -50,7 +50,7 @@ extern void CopyBytes(void *, void *, u32);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void fn_80268d78(void *);
 extern void fn_8023dedc(char *);
-extern void fn_800638d4(Models *, u32, const char *);
+extern void StaticModelArray_Alloc(Models *, u32, const char *);
 extern void fn_8023e3e8(Mesh *, char *, int, Record *);
 extern void fn_80205df0(char *, const char *);
 void fn_80062420(Models *m, int lang);
@@ -150,7 +150,7 @@ void fn_80062420(Models *m, int lang)
     rd(&st, data, size);
     st.close();
     sda_m7508 = h->x10;
-    fn_800638d4(m, h->count, "static models");
+    StaticModelArray_Alloc(m, h->count, "static models");
     u32 n = m->count;
     data -= start;
     Record *r = records;

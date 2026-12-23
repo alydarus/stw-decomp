@@ -23,7 +23,7 @@ extern Anim *D_803cc934[];
 extern char D_8003f81c[];
 extern Pth **sda13_m7790;
 extern const float sda2_m4bf0;
-void fn_8000540c(void *, int, int);
+void memset(void *, int, int);
 void fn_8001e704(Self *, V3 *);
 int fn_8003b3a8(u32, int);
 void fn_800461a8(Obj *, V3 *, int);
@@ -133,17 +133,17 @@ void fn_801da984(Self *self)
                 k = strlen("ANIM_METADATA_CUTSCENE");
                 do { k++; } while (*++p != 'X');
                 p++; k++;
-                fn_8000540c(buf, 0, 0x14);
+                memset(buf, 0, 0x14);
                 d = buf;
                 do { k++; *d++ = *p; } while (*++p != 'Y');
                 v.x = fn_802cd3e8(buf);
                 p++; k++;
-                fn_8000540c(buf, 0, 0x14);
+                memset(buf, 0, 0x14);
                 d = buf;
                 do { k++; *d++ = *p; } while (*++p != 'Z');
                 v.y = fn_802cd3e8(buf);
                 p++; k++;
-                fn_8000540c(buf, 0, 0x14);
+                memset(buf, 0, 0x14);
                 d = buf;
                 do { k++; *d++ = *p; } while (*++p != 'O');
                 v.z = fn_802cd3e8(buf);
@@ -193,7 +193,7 @@ void fn_801da984(Self *self)
         b->x14 = 0.0f;
         b->x18 = 0.0f;
         b->x1c = 0.0f;
-        fn_8000540c(cnt, 0, 0xc);
+        memset(cnt, 0, 0xc);
         {
             u32 i;
             for (i = 0; i < n; i++) a->trk[i].cnt = frames;

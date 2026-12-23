@@ -68,7 +68,7 @@ extern M44 D_80350938;
 extern char D_8038d9e0[];
 extern u16 fn_8005ad5c(int, int);
 extern void fn_8015e46c(O *, int, int);
-extern float fn_8007c188(void *);
+extern float Random_float(void *);
 extern void fn_800e0028(void *, V3 *, float);
 extern void fn_8004b050(O *, O *, int);
 extern void fn_800468e0(O *, int, O *, int);
@@ -136,7 +136,7 @@ void fn_80052efc(O *a, O *b)
     {
       M44 *m;
       float r;
-      r = fn_8007c188(&sda_m662c);
+      r = Random_float(&sda_m662c);
       m = bone(a);
       {
         V3 p;

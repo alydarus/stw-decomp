@@ -52,7 +52,7 @@ extern "C" {
 extern u32 sda_m662c;
 extern char D_8038d9e0[];
 extern M44 D_803cc888;
-f32 fn_8007c188(u32 *seed);
+f32 Random_float(u32 *seed);
 void fn_800e0028(void *, Vec4 *, float);
 void fn_80021464(S24c *, A *, float);
 }
@@ -87,7 +87,7 @@ extern "C" void fn_801ef694(O *o, A *a, A *p)
     o->x10->x24c.set_bits();
     fn_80021464(&o->x10->x24c, p, 1.0f);
     if (o->x10->x233.b5) {
-        f32 t = fn_8007c188(&sda_m662c);
+        f32 t = Random_float(&sda_m662c);
         Vec4 v;
         Pos(&v, bone(o->x10));
         fn_800e0028(D_8038d9e0, &v, t);

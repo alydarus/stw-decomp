@@ -52,7 +52,7 @@ extern E *fn_80075154(char *);
 extern void strcat(char *, const char *);
 extern int fn_8009be6c(void *, char *);
 extern void fn_8009aa14(void *, u16 *, char *);
-extern void fn_8009c940(void *, char *);
+extern void LoadEffectList__6ParserFPCc(void *, char *);
 extern u32 fn_8009cb7c(void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern int fn_8009cb84(void *, u32);
@@ -93,7 +93,7 @@ void fn_80066cd0(T *t) {
     if (r != 0xffff) sda_m7290 = r;
     fill(arr);
     fn_8009aa14(t->x3f08, arr, buf);
-    fn_8009c940(t->x3f08, buf);
+    LoadEffectList__6ParserFPCc(t->x3f08, buf);
     list = fn_80268b30((fn_8009cb7c(t->x3f08) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     cnt = 0;
     for (k = 0; k < fn_8009cb7c(t->x3f08); k++) {

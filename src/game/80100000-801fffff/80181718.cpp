@@ -44,7 +44,7 @@ extern u8 sda_m6cbd;
 extern World *sda_m7538;
 extern void *sda_m7708;
 extern char D_8035b330[];
-extern void fn_8000540c(void *, int, int);
+extern void memset(void *, int, int);
 extern f32 fn_80012ad0(f32 *);
 extern VObj *fn_8006a218(char *, void *);
 extern int fn_801596c4(int, int);
@@ -157,7 +157,7 @@ extern "C" void fn_80181718(W *w, f32 *pos) {
         z = w->x68 = w->x58 = pz - (w->x8 - w->x14);
         w->x5c = px + (w->x4 - w->x10);
         w->x60 = pz + (w->x8 - w->x14);
-        fn_8000540c(w->a, 0, 0x20d0);
+        memset(w->a, 0, 0x20d0);
         w->x6c = 0;
     } else {
         x = w->x64;
@@ -165,7 +165,7 @@ extern "C" void fn_80181718(W *w, f32 *pos) {
     }
     if (w->x6d) {
         w->x6c = 1;
-        fn_8000540c(sel, -1, 0x78);
+        memset(sel, -1, 0x78);
         {
         B *b;
         int r;

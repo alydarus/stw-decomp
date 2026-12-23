@@ -29,7 +29,7 @@ extern struct { char p0[0xcc]; char xcc[1]; } D_80365d8c;
 extern Array sda_m75a0;    /* static geometry master settings */
 extern Array sda_m7598;    /* static geometry master names */
 extern Array sda_m7590;    /* static geometry master entities */
-extern void fn_8007fbc8(void *);
+extern void MaterialDatabase_free(void *);
 extern void FlipbookArray_Free(Array *);
 extern void FlipbookPointerArray_Free(Array *);
 extern void fn_80063be0(Array *);
@@ -43,7 +43,7 @@ extern void InstancedGeometryArray_Free(Array *);
 extern void StaticModelArray_Free(Array *);
 extern void fn_8005dd68(Array *);
 void fn_800632a0(ModelDatabase *db) {
-    fn_8007fbc8(D_80365d8c.xcc);
+    MaterialDatabase_free(D_80365d8c.xcc);
     FlipbookArray_Free(&db->flipbooks);
     FlipbookPointerArray_Free(&db->thinkers);
     fn_80063be0(&db->entries);

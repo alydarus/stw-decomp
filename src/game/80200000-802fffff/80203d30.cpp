@@ -40,14 +40,14 @@ struct Parent { char p0[0x14]; V4 pos; };
 struct Swarm { int x0; Parent *parent; V4 offset[8]; };
 struct Member { char p0[0x28]; V4 pos; V4 target; f32 x48; int time; u8 f80 : 1; char p51[3]; };
 extern "C" {
-f32 fn_8007c188(void *);
+f32 Random_float(void *);
 extern char sda_m662c;    /* random number generator */
 void fn_80203d30(Swarm *o, Parent *parent, Member *e, u8 n);
 }
 /* a random upward pitch, -18 to -90 degrees */
-inline f32 RandomPitch() { return -0.31415927f - 1.2566371f * fn_8007c188(&sda_m662c); }
+inline f32 RandomPitch() { return -0.31415927f - 1.2566371f * Random_float(&sda_m662c); }
 /* a random number, -a to a */
-inline f32 Spread(f32 a) { return a * (2.0f * fn_8007c188(&sda_m662c)) - a; }
+inline f32 Spread(f32 a) { return a * (2.0f * Random_float(&sda_m662c)) - a; }
 void fn_80203d30(Swarm *o, Parent *parent, Member *e, u8 n) {
     u8 i;
     o->parent = parent;

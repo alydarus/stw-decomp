@@ -35,7 +35,7 @@ struct Entry {
 
 struct Array;
 extern "C" void particle_system_parser_new_8009f058(Array *a, u32 count, int unused);
-extern "C" void fn_8009f0b0(Array *a);
+extern "C" void Clear__10EntryArrayFv(Array *a);
 
 struct Array {
     Entry *data;
@@ -78,11 +78,11 @@ extern "C" char *fn_8009c72c(Parser *p, char *name) {
     fn_8019a9bc(&tmp.data[i], &rec);
     Entry *e = &tmp.data[i];
     e->name = copy;
-    fn_8009f0b0(&p->x14);
+    Clear__10EntryArrayFv(&p->x14);
     particle_system_parser_new_8009f058(&p->x14, tmp.count, 0);
     for (u32 j = 0; j < tmp.count; j++) p->x14.data[j] = tmp.data[j];
-    fn_8009f0b0(&tmp);
+    Clear__10EntryArrayFv(&tmp);
     // The GC repeats the release at scope exit, after the first call clears both words.
-    fn_8009f0b0(&tmp);
+    Clear__10EntryArrayFv(&tmp);
     return copy;
 }

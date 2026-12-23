@@ -19,7 +19,7 @@ typedef struct Trail {
 } Trail;
 
 extern Mtx44 D_803c8514;
-extern Mtx44 fn_8007b548(const Mtx44 *, const Mtx44 *);
+extern Mtx44 Matrix_multiply(const Mtx44 *, const Mtx44 *);
 
 void fn_801badd0(Trail *trail)
 {
@@ -27,7 +27,7 @@ void fn_801badd0(Trail *trail)
 
     for (i = 0; i < trail->used; i++) {
         if (trail->src[i]) {
-            Mtx44 m = fn_8007b548(trail->src[i], &trail->mtx[i]);
+            Mtx44 m = Matrix_multiply(trail->src[i], &trail->mtx[i]);
             trail->sprites[i].m = m;
         } else {
             trail->sprites[i].m = D_803c8514;

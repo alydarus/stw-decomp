@@ -37,7 +37,7 @@ struct C_801f5344 { char pad0[0x1c]; C_801f5344(int); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern char D_80361bf8[];
-int fn_8006af5c(char *, int);
+int EntityManager_find_text_database(char *, int);
 int fn_8007675c(char *, int, int);
 typedef struct S802720f8 {
     char p0[0x3c];
@@ -47,7 +47,7 @@ typedef struct S802720f8 {
 } S802720f8;
 extern "C" C_801f5344 *fn_802720f8(char *self, S802720f8 **argp) {
     S802720f8 *s = *argp;
-    int v = fn_8006af5c(self, s->x3c);
+    int v = EntityManager_find_text_database(self, s->x3c);
     C_801f5344 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_801f5344(fn_8007675c(D_80361bf8, *(int *)(self + 0x3c) + s->x44, v));
     return o;
 }

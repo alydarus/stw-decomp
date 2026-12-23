@@ -63,7 +63,7 @@ void fn_80203aec(State *);
 int fn_8020e020(Display *, void *bone_matrices, const Vec4 *, u8 morphed, int);
 f32 *fn_8003f468(const MorphTrack *, f32 time);
 int fn_8007c128(int *seed);
-f32 fn_8007c188(int *seed);
+f32 Random_float(int *seed);
 void fn_802733ec(MorphTargets *, void *bone_matrices, f32 *weight, int);
 }
 struct Kind_8031B168 : CharacterKind {    /* vtable 0x8031B168 */
@@ -105,7 +105,7 @@ void Kind_8031B168::Draw() {
                     if (i < tracks) {
                         D_8031b038[i] = from[i];
                     } else if (fn_8007c128(&sda_m662c) % 50 == 0) {
-                        D_8031b038[i] = fn_8007c188(&sda_m662c);
+                        D_8031b038[i] = Random_float(&sda_m662c);
                     }
                 }
                 fn_802733ec(&face, character->bone_matrices, D_8031b038, 0);

@@ -11,7 +11,7 @@ typedef struct S80231760 {
 } S80231760;
 extern char D_8035A138[];
 s16 fn_80065864(M2C_UNK, char *, f32);
-s16 fn_80065888(M2C_UNK, char *, char *, f32);
+s16 Lighting_add_fixed_light(M2C_UNK, char *, char *, f32);
 
 void fn_80231760(S80231760 *arg0) {
     s32 temp_r0;
@@ -25,7 +25,7 @@ void fn_80231760(S80231760 *arg0) {
         arg0->x48 = fn_80065864(((s32)D_8035A138), arg0->x14, arg0->x40);
         return;
     case 2:
-        arg0->x48 = fn_80065888(((s32)D_8035A138), arg0->x14, arg0->x30, arg0->x40);
+        arg0->x48 = Lighting_add_fixed_light(((s32)D_8035A138), arg0->x14, arg0->x30, arg0->x40);
         return;
     }
 }

@@ -133,8 +133,8 @@ extern int fn_802d2188(const char *, const char *);
 extern "C" void *fn_80268b30(int, char *, const char *, int, int);
 extern "C" int fn_80268d78(void *);
 extern "C" void fn_8007bad8(const char *, ...);
-extern "C" int fn_8009a848(C *);
-extern "C" void fn_8009d200(O *, char *, P *);
+extern "C" int CreateParticleSystem__FP19ParticleSystemParts(C *);
+extern "C" void ReadEmitter__6ParserFPcP7Emitter(O *, char *, P *);
 extern "C" void fn_8009d79c(O *, char *, Q *, void *);
 
 static inline char getc_(F *f) {
@@ -282,7 +282,7 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
             break;
         case 6:
             if (*q == '}') state = 4;
-            else fn_8009d200(o, q, smp);
+            else ReadEmitter__6ParserFPcP7Emitter(o, q, smp);
             break;
         case 7:
             if (*q == '{') {
@@ -308,7 +308,7 @@ extern "C" int fn_8009cc7c(O *o, char *name, void *arg) {
         smp->max_end = t;
         fn_8007bad8("** WARNING: %s sample min end release rate greater than its max please fix this!! Swapping them for now\012", name);
     }
-    ret = fn_8009a848(c);
+    ret = CreateParticleSystem__FP19ParticleSystemParts(c);
     if (c) {
         if (c->p) fn_80268d78(c->p);
         if (c->q) {

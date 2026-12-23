@@ -47,12 +47,12 @@ extern void CopyBytes(void *, void *, u32);
 extern char *fn_80268b30(u32, char *, char *, int, int);
 extern void fn_80268d78(void *);
 extern u32 strlen(const char *);
-extern void fn_80063ec4(O **, u32, char *);
-extern void fn_80063998(Q **, u32, char *);
+extern void InstancedGeometryArray_Alloc(O **, u32, char *);
+extern void BoxArray_Alloc(Q **, u32, char *);
 extern void fn_80063e28(char ***, u32, char *);
 extern void fn_80063d8c(char *, u32, char *);
 extern void fn_8003c820(char *, u32, char *);
-extern void fn_80063814(E *);
+extern void ByteSwapMatrix(E *);
 }
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
@@ -113,8 +113,8 @@ extern "C" void fn_80061e04(T *t) {
     p[4] = Sw(p[4]);
     p[5] = Sw(p[5]);
     t->x24 = p[1];
-    fn_80063ec4(&t->x1c, t->x24, 0);
-    fn_80063998(&t->x28, t->x24, 0);
+    InstancedGeometryArray_Alloc(&t->x1c, t->x24, 0);
+    BoxArray_Alloc(&t->x28, t->x24, 0);
     fn_80063e28(&t->x4, p[4], D_802ec9e0 + 0x1fe);
     fn_80063d8c(t->pc, p[4], D_802ec9e0 + 0x21e);
     fn_8003c820(t->p14, p[4], D_802ec9e0 + 0x241);
@@ -133,7 +133,7 @@ extern "C" void fn_80061e04(T *t) {
     {
         E *e = (E *)((char *)p + p[5]);
         for (u32 j = 0; j < t->x24; j++, e++) {
-            fn_80063814(e);
+            ByteSwapMatrix(e);
             *(u32 *)&e->a[0] = Sw(*(u32 *)&e->a[0]);
             *(u32 *)&e->a[1] = Sw(*(u32 *)&e->a[1]);
             *(u32 *)&e->a[2] = Sw(*(u32 *)&e->a[2]);

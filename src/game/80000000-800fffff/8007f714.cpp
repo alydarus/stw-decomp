@@ -64,7 +64,7 @@ extern "C" {
 void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
 void fn_80006ed4(int);
-void fn_8007f230(u8 **);
+void MaterialDatabase_load_layers(u8 **);
 void OSCheckActiveThreads(void);
 void fn_8007ec28(u8 **);
 void fn_8007f4f4(u8 **);
@@ -130,12 +130,12 @@ extern "C" int fn_8007f714(void *self, char *name) {
         f.Read(p, f.Size());
     }
     if (!buf) {
-        fn_8007f230(&buf);
+        MaterialDatabase_load_layers(&buf);
         return 0;
     }
     OSCheckActiveThreads();
     fn_8007ec28(&buf);
-    fn_8007f230(&buf);
+    MaterialDatabase_load_layers(&buf);
     {
         u8 *q;
         u16 n;

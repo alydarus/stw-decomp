@@ -27,7 +27,7 @@ extern M44 D_803d67d8;
 extern char D_8038d9e0[];
 extern int sda_m662c;
 void fn_80201de8(O *);
-float fn_8007c188(void *);
+float Random_float(void *);
 void fn_8005ab0c(int *, M44 *, M44 *);
 void fn_8005ab3c(int *, int, M44 *, M44 *);
 void fn_800dfe78(float, void *, M44 *);
@@ -54,7 +54,7 @@ u8 fn_80201a4c(O *o, Voice *v, u8 n) {
     }
     timer -= D_80360434[1];
     if (timer < 0.0f) {
-        float r = fn_8007c188(&sda_m662c);
+        float r = Random_float(&sda_m662c);
         Unit *u = o->unit;
         Skeleton *t = u->skel;
         int id = EntryBone(t->entry[u->anim_id]);

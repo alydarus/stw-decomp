@@ -91,7 +91,7 @@ extern const float sda2_m4978;
 void fn_8001e704(E *, void *);
 void fn_80047150(O *);
 int fn_800495f0(O *, int);
-void fn_8007b548(M44 *, M44 *, M44 *);
+void Matrix_multiply(M44 *, M44 *, M44 *);
 void fn_801b8fc8(void *, V4 *, O *, int);
 void fn_80204340(void *, int, O *);
 }
@@ -167,7 +167,7 @@ extern "C" void fn_801eccd4(E *e)
       a.m[1][3] += t.y;
       a.m[2][3] += t.z;
     }
-    fn_8007b548(&b, &c, &a);
+    Matrix_multiply(&b, &c, &a);
     a = b;
     Pos(&r, &a);
     Pos(pq, Bone(e->x14, 6));

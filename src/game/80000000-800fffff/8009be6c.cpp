@@ -49,13 +49,13 @@ struct Str {
     void *c();
 };
 struct V;
-extern "C" void fn_8009f014(V *);
+extern "C" void Clear__12PointerArrayFv(V *);
 struct V {
     char **d;
     int n;
     V() : d(0), n(0) {}
     ~V() {
-fn_8009f014(this);
+Clear__12PointerArrayFv(this);
 }
 };
 struct T {
@@ -85,7 +85,7 @@ extern "C" int stricmp(const char *, const char *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void CopyBytes(void *, const void *, u32);
 extern "C" void fn_8000bbc8(F *);
-extern "C" void fn_8009efbc(V *, int, int);
+extern "C" void Allocate__12PointerArrayFUii(V *, int, int);
 extern "C" void fn_8009f058(E **, int, int);
 extern "C" u8 fn_8009bae8(O *, char *, T *);
 extern "C" void fn_8019a9bc(E *, T *);
@@ -150,7 +150,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
                 }
             }
             if (first) {
-                fn_8009efbc(&v1, n1, 0);
+                Allocate__12PointerArrayFUii(&v1, n1, 0);
                 first = 0;
             }
         }
@@ -206,7 +206,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
                 }
             }
             if (first) {
-                fn_8009efbc(&v2, n2, 0);
+                Allocate__12PointerArrayFUii(&v2, n2, 0);
                 first = 0;
             }
         }
@@ -262,7 +262,7 @@ extern "C" int fn_8009be6c(O *o, char *name) {
                 }
             }
             if (first) {
-                fn_8009efbc(&v3, n3, 0);
+                Allocate__12PointerArrayFUii(&v3, n3, 0);
                 first = 0;
             }
         }

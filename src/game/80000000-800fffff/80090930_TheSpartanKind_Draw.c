@@ -76,7 +76,7 @@ void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, u32, int, int);
 f32 *fn_8003f468(FaceAnim *, f32);
 int fn_8007c128(int *);
-f32 fn_8007c188(int *);
+f32 Random_float(int *);
 void fn_802733ec(FaceSet *, Mtx44 *, f32 *, int);
 
 static inline Mtx44 *Bones(Character *c) { return c->bone_matrices; }
@@ -127,7 +127,7 @@ void TheSpartanKind_Draw(TheSpartanKind *kind) {
         lim = ((Skeleton *)kind->base.skeletons[(u8)weapon])->face_anim->count;
         for (i = 0; i < cnt; i++) {
             if (i < lim) D_8031b068[i] = src[i];
-            else if (fn_8007c128(&sda_m662c) % 50 == 0) D_8031b068[i] = fn_8007c188(&sda_m662c);
+            else if (fn_8007c128(&sda_m662c) % 50 == 0) D_8031b068[i] = Random_float(&sda_m662c);
         }
         fn_802733ec(&kind->faces, Bones(kind->character), D_8031b068, 0);
     }

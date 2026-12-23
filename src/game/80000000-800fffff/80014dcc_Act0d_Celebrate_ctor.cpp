@@ -6,7 +6,6 @@
 
 struct Act0d_Celebrate : Activity {
     float x10; unsigned int x14; unsigned int x18;
-    virtual void d0();
     virtual void Update();
     virtual void AnimEnded();
     Act0d_Celebrate(Owner *o, unsigned int v, unsigned int mode);

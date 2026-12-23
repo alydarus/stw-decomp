@@ -102,7 +102,7 @@ double fn_802d1d10(double);
 void fn_802b9b44(int obj, int map);
 void fn_8007d4b0(int);
 void fn_8007df54(int mode);
-void fn_8007d420(int pal);
+void RenderState_apply(int pal);
 void fn_802b806c(int);
 void fn_802bb050(int);
 void fn_802bb01c(int, int, int);
@@ -193,7 +193,7 @@ extern "C" void fn_80220e98(Pg *pg) {
     if ((u32)pg->tex < sda_m6548 || (u32)pg->tex > sda_m7c64) return;
     if (D_803671c4[(int)(sda_m6550 - (int)D_803669c4) / 32]) tevmode(4);
     else tevmode(3);
-    fn_8007d420(D_803662e4[pg->tex].pal);
+    RenderState_apply(D_803662e4[pg->tex].pal);
     sda_m7458 = 0;
     fn_802b806c(0);
     fn_802bb050(0);

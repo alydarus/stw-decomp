@@ -45,11 +45,11 @@ char *strcpy(char *, const char *);
 void CopyBytes(void *, void *, u32);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
-void fn_80063cc8(Set *, u32, char *);
-void fn_80063814(Mesh *);
+void FlipbookArray_Alloc(Set *, u32, char *);
+void ByteSwapMatrix(Mesh *);
 void fn_80061074(Obj *, Mesh *, char *);
 void fn_8007bad8(char *, ...);
-void fn_80063c2c(Obj ***, u32, char *);
+void FlipbookPointerArray_Alloc(Obj ***, u32, char *);
 }
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {}
@@ -119,11 +119,11 @@ extern "C" void fn_800614dc(Set *t) {
     p[0] = Sw(p[0]);
     p[1] = Sw(p[1]);
     n = p[1];
-    fn_80063cc8(t, n, D_802ec9e0 + 0x1c5);
+    FlipbookArray_Alloc(t, n, D_802ec9e0 + 0x1c5);
     cnt = 0;
     e = (Mesh *)((char *)p + roundup(sda_m7f48));
     for (u32 k = 0; k < n; k++, e++) {
-        fn_80063814(e);
+        ByteSwapMatrix(e);
         SWF(e->m[0][1], e->m[1][0])
         SWF(e->m[0][2], e->m[2][0])
         SWF(e->m[0][3], e->m[3][0])
@@ -138,7 +138,7 @@ extern "C" void fn_800614dc(Set *t) {
         if (e->big) cnt++;
     }
     fn_8007bad8(D_802ec9e0 + 0x1cf, n, cnt);
-    fn_80063c2c(&t->big, cnt, D_802ec9e0 + 0x1eb);
+    FlipbookPointerArray_Alloc(&t->big, cnt, D_802ec9e0 + 0x1eb);
     u32 j = 0;
     e = (Mesh *)((char *)p + roundup(sda_m7f44));
     for (u32 k = 0; k < n; k++, e++) {

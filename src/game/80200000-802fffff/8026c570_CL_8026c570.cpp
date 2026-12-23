@@ -37,7 +37,7 @@ struct T_8028d8f8 { char pad[24]; T_8028d8f8(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern char D_80361bf8[];
-int fn_8006af5c(char *, int);
+int EntityManager_find_text_database(char *, int);
 int fn_8007675c(char *, int, int);
 void fn_8028d9bc(T_8028d8f8 *, int, int);
 typedef struct S8026c570 {
@@ -49,7 +49,7 @@ typedef struct S8026c570 {
 extern "C" T_8028d8f8 *fn_8026c570(char *self, S8026c570 **argp) {
     S8026c570 *s = *argp;
     T_8028d8f8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_8028d8f8;
-    int a = fn_8006af5c(self, s->x3c);
+    int a = EntityManager_find_text_database(self, s->x3c);
     int off = *(int *)(self + 0x3c) + s->x44;
     fn_8028d9bc(o, fn_8007675c(D_80361bf8, off, a), off);
     return o;

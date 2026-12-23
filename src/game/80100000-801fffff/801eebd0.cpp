@@ -59,7 +59,7 @@ f32 fn_80012ad0(f32 *);
 f32 fn_80206100(void *);
 u8 fn_8005f108(void *, f32, const V4 *, const V4 *, Hit *, int, int);
 f32 fn_8005fef4(void *, V4 *);
-f32 fn_8007c188(char *);
+f32 Random_float(char *);
 void fn_800e0028(char *, V4 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 extern void *sda_m7538;
@@ -175,7 +175,7 @@ extern "C" void fn_801eebd0(Swarm *o)
         o->contactFlags.a1 = 1;
     }
     if (o->contactFlags.a0) {
-        fn_800e0028(D_8038d9e0, &res, fn_8007c188(&sda_m662c));
+        fn_800e0028(D_8038d9e0, &res, Random_float(&sda_m662c));
         z.x = 0.0f;
         z.y = 0.0f;
         z.z = 0.0f;
