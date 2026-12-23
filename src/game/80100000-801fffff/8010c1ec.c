@@ -190,7 +190,7 @@ typedef struct RunAction { Action base; ActionList *actions; } RunAction;
 typedef struct Pool { void *base; struct Pool *next, *owner; unsigned int capacity, count; } Pool;
 typedef struct ActionPools {
     char p0[0x3a4];
-    Pool ifs, boolConditions, compareConditions, x3e0, x3f4;
+    Pool ifs, boolConditions, compareConditions, emitters, lines;    /* the last two: 801081d4 */
     Pool setBool, setInt, inc, dec, hide, show, lock, unlock, focus, animate, colour, resize, rotate, sleep;
     Pool play, speak, stream, movie, stopSpeech, level, run;
     Pool readMemoryCard, formatCard, load, save, readMemoryCardQ, formatCardQ, loadQ, saveQ;
