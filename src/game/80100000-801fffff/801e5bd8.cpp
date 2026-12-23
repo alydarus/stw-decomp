@@ -13,9 +13,9 @@ struct Gauge {
     char p0[0x18];
     short steps;
 };
-struct Look {
+struct Skeleton {    /* hitbox: hitbox_cfg[4] of skeleton_generated.h */
     char p0[0x668];
-    float glow;
+    float hitbox;
 };
 struct Target;
 template <class T> struct Array {
@@ -35,7 +35,7 @@ struct Character {
     Gauge *gauge;
     int kind;
     char pc8[0x188 - 0xc8];
-    Look *look;
+    Skeleton *skeleton;
     char p18c[0x235 - 0x18c];
     u8 x235a : 5, hurt : 1, x235b : 2;
     u8 x236a : 4, free : 1, x236b : 3;
@@ -43,7 +43,7 @@ struct Character {
     u8 x239a : 4, hit : 1, x239b : 3;
     u8 x23aa : 6, dead : 1, x23ab : 1;
     char p23b[0x343 - 0x23b];
-    u8 x343;
+    u8 hit_count;    /* raised by every hit (8009f708) */
     char p344[0x570 - 0x344];
     TargetList near;
     char p584[4];
@@ -85,7 +85,7 @@ struct Charge {
     char p0[4];
     float time;
     char p8[4];
-    float glow;
+    float saved_hitbox;
     float full;
     float gauge;
     float gaugeTime;
@@ -148,9 +148,9 @@ u8 Charge::Update(int how) {
         time += D_80360434.step;
         if (time > delay) {
             if (!started) {
-                who->look->glow = 2.0f;
+                who->skeleton->hitbox = 2.0f;
                 who->charged = 1;
-                who->x343 = 0;
+                who->hit_count = 0;
                 who->free = 0;
                 started = 1;
             }
@@ -184,7 +184,7 @@ u8 Charge::Update(int how) {
             group = -1;
             break;
         }
-        if (who->kind != 0x11) who->look->glow = glow;
+        if (who->kind != 0x11) who->skeleton->hitbox = saved_hitbox;
         who->charged = 0;
         time = 0.0f;
         sounded = 0;
