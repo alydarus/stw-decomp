@@ -1,14 +1,11 @@
 /* 800be3e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800be3e4 */
 //CPP
-#include "match/ctx.h"
+#include "match/score_display.h"
+#include "match/user_interface.h"
 
-/* UI counter panel update: number label, combo digits, gain popup.
-   pd / pdt: the DOL keeps the popup offset (0x44..0x4c(r1), stores at 0x800bf110, 0x800bf120, 0x800bf128) and its scaled
+/* The score display of one frame (score_display.h): the award, the number of a combo, the total with the gain on its way to it.
+   offset / offset_now: the DOL keeps the popup offset (0x44..0x4c(r1), stores at 0x800bf110, 0x800bf120, 0x800bf128) and its scaled
    copy (0x54..(r1), 0x800bf12c, 0x800bf130) in memory although nothing reads them back, so both are reached through pointers. */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef float f32;
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 struct V4 {
     f32 x, y, z, w;
@@ -16,49 +13,39 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4 &operator=(const V3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
-typedef struct { int w, h; } S2;
-typedef struct { u8 r, g, b, a; } C4;
-typedef struct { f32 x, y, z; u32 xc; } Q;
-typedef struct { Q *x0; char p4[2]; u16 x6; } H;
-typedef struct { char p[0xa]; short ha; } D1;
-typedef struct { char p[0xc]; void *xc; } D2;
-typedef struct {
-    H *x0; u32 x4; H *x8; u32 xc; short x10; short x12; int x14; int x18; f32 x1c; f32 x20; f32 x24; f32 x28;
-    u8 x2c, x2d, x2e; char p2f; int x30; char *x34; int x38; int x3c; int x40; int x44; u32 x48; u32 x4c; u32 x50; u32 x54;
-    char p58[8]; u8 x60; char p61[3]; int x64, x68, x6c, x70; u32 x74; u32 x78; char x7c[0xc]; char x88[0xc]; f32 x94; f32 x98;
-    int x9c; int xa0; int xa4; char pa8[0xcc - 0xa8]; u8 xcc;
-} O;
-typedef struct { char p[0x1c60]; f32 x1c60; } G;
-extern "C" D1 D_8038d1b4;
-extern "C" D2 D_80361bf8;
-extern "C" G *sda_m7504;
-extern "C" const C4 sda2_m2130;
-extern "C" f32 sda_m8000;
-extern "C" void FUN_800bf6c4(O *, f32, f32);
-extern "C" char *fn_80076740(D2 *, int, int);
+typedef struct { int w, h; } TextBox;
+typedef struct { s16 x, y; } ScreenPlace;
+typedef struct { char p[0xc]; void *font; } Texts;    /* 800765fc */
+extern "C" ScreenPlace D_8038d1b4[];    /* places on the screen; 2: the total */
+extern "C" Texts D_80361bf8;
+extern "C" UserInterface *sda_m7504;
+extern "C" const SpriteColour sda2_m2130;
+extern "C" f32 sda_m8000;    /* frames in a second */
+extern "C" void FUN_800bf6c4(ScoreDisplay *, f32, f32);
+extern "C" char *fn_80076740(Texts *, int, int);
 extern "C" void sprintf(char *, char *, ...);
-extern "C" f32 fn_80076944(D2 *, char *, int, f32);
+extern "C" f32 fn_80076944(Texts *, char *, int, f32);
 extern "C" u32 strlen(char *);
-extern "C" void fn_800765fc(D2 *, int, int);
-extern "C" int FUN_80077eb8(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
-extern "C" void fn_800bf40c(O *, int, int, int, int, int, int, int);
-extern "C" void fn_800bf8cc(O *);
-extern "C" void fn_800c0044(char *);
-extern "C" void fn_800bfcec(char *, u32, C4 *, V4 *, int, int, f32);
+extern "C" void fn_800765fc(Texts *, int, int);
+extern "C" int FUN_80077eb8(void *, char *, V4 *, TextBox *, SpriteColour *, int, int, f32, f32);
+extern "C" void fn_800bf40c(ScoreDisplay *, int, int, int, int, int, int, int);
+extern "C" void fn_800bf8cc(ScoreDisplay *);
+extern "C" void fn_800c0044(DigitSprites *);
+extern "C" void fn_800bfcec(DigitSprites *, u32, SpriteColour *, V4 *, int, int, f32);
 extern "C" u32 fn_800bffb4(f32, int);
 extern "C" void fn_80159cc4(int);
 extern "C" u32 __cvt_fp2unsigned(f32);
 static inline void Set3(V4 *p, f32 x, f32 y, f32 z) { p->x = x; p->y = y; p->z = z; }
 static inline void Off(V4 *p, f32 x, f32 y) { f32 ny = p->y + y; f32 nx = p->x + x; p->y = ny; p->x = nx; }
-static inline H *slot(H *h, u32 &n) { u32 k = n >> 4; n -= k * 16; return &h[k]; }
-static inline Q *vert(H *h, u32 n) { return &(h->x0 + h->x6)[n]; }
+static inline SpriteSlot *slot(SpriteSlot *h, u32 &n) { u32 k = n >> 4; n -= k * 16; return &h[k]; }
+static inline SpriteVertex *vert(SpriteSlot *h, u32 n) { return &(h->block->vertex + h->first)[n]; }
 static inline void Add(V4 *o, const V4 *a, const V4 *b) { o->x = a->x + b->x; o->y = a->y + b->y; o->z = a->z + b->z; }
 static inline void Scale(V4 *o, const V4 *a, f32 t) { f32 x = a->x * t; f32 y = a->y * t; f32 z = a->z * t; o->x = x; o->y = y; o->z = z; }
 static inline int Round(f32 x) {
     if (x >= 0.0f) return (int)(0.5f + x);
     return (int)(x - 0.5f);
 }
-static inline void clr(H *h, u32 k, int n) {
+static inline void HideSprites(SpriteSlot *h, u32 k, int n) {
     u32 m = 0xffffffff;
     int i;
     for (i = 0; i < n; i++) {
@@ -66,11 +53,11 @@ static inline void clr(H *h, u32 k, int n) {
             k = 0;
             h++;
         }
-        vert(h, k)->xc = m;
+        vert(h, k)->size = m;
         k++;
     }
 }
-static inline void setColour(H *h, u32 n, u32 c) { u32 k = n; k >>= 4; n -= k * 16; H *e = &h[k]; vert(e, n)->xc = c; }
+static inline void SetSize(SpriteSlot *h, u32 n, u32 c) { u32 k = n; k >>= 4; n -= k * 16; SpriteSlot *e = &h[k]; vert(e, n)->size = c; }
 /* string pool entries of the TU's other functions before 0x802f6288+0x1d9 (DOL) */
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -106,224 +93,224 @@ static const char *const pre_[] = {
 "|%s",
 "%+d",
 };
-extern "C" void fn_800be3e4(O *o) {
-    char buf3[32];
-    char buf4a[32];
-    char buf4b[20];
+extern "C" void fn_800be3e4(ScoreDisplay *score) {
+    char award[32];
+    char award_line[32];
+    char points[20];
     V4 pos;
-    V4 p1;
-    V4 p2;
-    V4 p3;
-    char buf5[16];
-    V4 q, dt, d;
-    V4 *pdt = &dt, *pd = &d;
-    switch (o->x2c) {
+    V4 count_pos;
+    V4 closing_pos;
+    V4 old_pos;
+    char number[16];
+    V4 gain_pos, offset_now_mem, offset_mem;
+    V4 *offset_now = &offset_now_mem, *offset = &offset_mem;
+    switch (score->state) {
     case 1:
-        FUN_800bf6c4(o, o->x1c, 0.0f);
-        o->x1c = o->x1c + 800.0f / sda_m8000;
-        if (o->x1c >= 20.0f) o->x2c = 2;
+        FUN_800bf6c4(score, score->slide, 0.0f);
+        score->slide = score->slide + 800.0f / sda_m8000;
+        if (score->slide >= 20.0f) score->state = 2;
         break;
     case 2:
-        o->x1c = o->x1c - 800.0f / sda_m8000;
-        if (o->x1c <= 0.0f) {
-            o->x2c = 3;
-            o->x1c = 0.0f;
-            FUN_800bf6c4(o, 0.0f, 0.0f);
+        score->slide = score->slide - 800.0f / sda_m8000;
+        if (score->slide <= 0.0f) {
+            score->state = 3;
+            score->slide = 0.0f;
+            FUN_800bf6c4(score, 0.0f, 0.0f);
         } else {
-            FUN_800bf6c4(o, o->x1c, 0.0f);
+            FUN_800bf6c4(score, score->slide, 0.0f);
         }
         break;
     case 3: {
-        char *s;
-        int w;
-        s = fn_80076740(&D_80361bf8, o->x30, 0);
-        sprintf(buf3, "|%s", s);
-        w = (int)fn_80076944(&D_80361bf8, s, 0, 16.0f);
-        if (o->x1c <= 0.5f) {
-            buf3[(u8)Round(2.0f * (o->x1c * (f32)strlen(s)))] = 0;
+        char *text;
+        int width;
+        text = fn_80076740(&D_80361bf8, score->award, 0);
+        sprintf(award, "|%s", text);
+        width = (int)fn_80076944(&D_80361bf8, text, 0, 16.0f);
+        if (score->slide <= 0.5f) {
+            award[(u8)Round(2.0f * (score->slide * (f32)strlen(text)))] = 0;
         }
-        if (strlen(buf3) > 1) {
-            S2 sz3 = { 0, 20 };
-            sz3.w = w;
-            C4 col3 = { 0x80, 0x80, 0x80, 0 };
-            col3.a = 128.0f * sda_m7504->x1c60;
-            Set3(&pos, (f32)o->x10 + (f32)((int)(o->x50 - w) >> 1), (f32)o->x12 - 8.0f, 0.0f);
-            if (o->x14 != -1) fn_800765fc(&D_80361bf8, o->x14, 0);
-            o->x14 = FUN_80077eb8(D_80361bf8.xc, buf3, &pos, &sz3, &col3, 1, 2, 16.0f, 0.0f);
+        if (strlen(award) > 1) {
+            TextBox box = { 0, 20 };
+            box.w = width;
+            SpriteColour colour = { 0x80, 0x80, 0x80, 0 };
+            colour.a = 128.0f * sda_m7504->alpha;
+            Set3(&pos, (f32)score->x + (f32)((int)(score->width - width) >> 1), (f32)score->y - 8.0f, 0.0f);
+            if (score->award_text != -1) fn_800765fc(&D_80361bf8, score->award_text, 0);
+            score->award_text = FUN_80077eb8(D_80361bf8.font, award, &pos, &box, &colour, 1, 2, 16.0f, 0.0f);
         }
-        o->x1c = o->x1c + 1.0f / sda_m8000;
-        if (o->x1c >= 1.0f) {
-            FUN_800bf6c4(o, 0.0f, 1.0f);
-            o->x2c = 4;
+        score->slide = score->slide + 1.0f / sda_m8000;
+        if (score->slide >= 1.0f) {
+            FUN_800bf6c4(score, 0.0f, 1.0f);
+            score->state = 4;
         } else {
-            FUN_800bf6c4(o, 0.0f, o->x1c);
+            FUN_800bf6c4(score, 0.0f, score->slide);
         }
         break;
     }
     case 4: {
-        S2 sz4 = { 0, 20 };
-        sz4.w = o->x50;
-        C4 col4 = { 0x80, 0x80, 0x80, 0 };
-        col4.a = 128.0f * sda_m7504->x1c60;
-        if (o->x14 == -1) {
-            sprintf(buf4a, "|%s", fn_80076740(&D_80361bf8, o->x30, 0));
-            Set3(&pos, (f32)o->x10, (f32)o->x12 - 8.0f, 0.0f);
-            o->x14 = FUN_80077eb8(D_80361bf8.xc, buf4a, &pos, &sz4, &col4, 0, 2, 16.0f, 0.0f);
+        TextBox box = { 0, 20 };
+        box.w = score->width;
+        SpriteColour colour = { 0x80, 0x80, 0x80, 0 };
+        colour.a = 128.0f * sda_m7504->alpha;
+        if (score->award_text == -1) {
+            sprintf(award_line, "|%s", fn_80076740(&D_80361bf8, score->award, 0));
+            Set3(&pos, (f32)score->x, (f32)score->y - 8.0f, 0.0f);
+            score->award_text = FUN_80077eb8(D_80361bf8.font, award_line, &pos, &box, &colour, 0, 2, 16.0f, 0.0f);
         }
-        if (o->xcc && o->x9c == -1) {
-            sprintf(buf4b, "%+d", o->x38);
-            Set3(&pos, (f32)o->x10, 8.0f + (f32)o->x12, 0.0f);
-            o->x9c = FUN_80077eb8(D_80361bf8.xc, buf4b, &pos, &sz4, &col4, 2, 2, 16.0f, 0.0f);
+        if (score->show_total && score->points_text == -1) {
+            sprintf(points, "%+d", score->points);
+            Set3(&pos, (f32)score->x, 8.0f + (f32)score->y, 0.0f);
+            score->points_text = FUN_80077eb8(D_80361bf8.font, points, &pos, &box, &colour, 2, 2, 16.0f, 0.0f);
         }
         break;
     }
     case 10:
-        if (o->x44) o->x40 = o->x40 + o->x44;
-        o->x44 = o->x38;
-        o->x28 = 1.0f;
-        o->x2c = 0;
-        if (o->x60) {
-            o->x60 = 0;
-            fn_800bf40c(o, 0, o->x6c, 0, o->x64, o->x70, o->x68, 0);
+        if (score->gain) score->to_add = score->to_add + score->gain;
+        score->gain = score->points;
+        score->gain_offset = 1.0f;
+        score->state = 0;
+        if (score->pending) {
+            score->pending = 0;
+            fn_800bf40c(score, 0, score->next_points, 0, score->next_award, score->next_count, score->next_label, 0);
         } else {
-            fn_800bf8cc(o);
-            clr(o->x0, o->x4, 2);
-            clr(o->x8, o->xc, 0x15);
-            o->x2e = 0;
+            fn_800bf8cc(score);
+            HideSprites(score->panel.slot, score->panel.index, 2);
+            HideSprites(score->sweep.slot, score->sweep.index, 0x15);
+            score->may_close = 0;
         }
         break;
     }
-    switch (o->x2d) {
+    switch (score->count_state) {
     case 2:
         break;
     case 1:
-        o->x20 = o->x20 + 120.0f / sda_m8000;
-        if (o->x20 >= 33.0f) {
-            o->x20 = 33.0f;
-            o->x98 = o->x94;
-            fn_800c0044(o->x88);
-            o->x24 = 33.0f;
-            o->x78 = o->x74;
-            o->x2d = 2;
+        score->count_size = score->count_size + 120.0f / sda_m8000;
+        if (score->count_size >= 33.0f) {
+            score->count_size = 33.0f;
+            score->old_count_x = score->count_x;
+            fn_800c0044(&score->old_count_digits);
+            score->old_count_size = 33.0f;
+            score->old_count = score->count;
+            score->count_state = 2;
         } else {
-            C4 col1 = { 0x80, 0x80, 0x80, 0 };
-            col1.a = 128.0f * sda_m7504->x1c60;
-            Set3(&p1, (f32)o->x10 + o->x94, 17.0f + (f32)o->x12, 0.0f);
-            fn_800bfcec(o->x7c, o->x74, &col1, &p1, 0, 0, o->x20);
+            SpriteColour colour = { 0x80, 0x80, 0x80, 0 };
+            colour.a = 128.0f * sda_m7504->alpha;
+            Set3(&count_pos, (f32)score->x + score->count_x, 17.0f + (f32)score->y, 0.0f);
+            fn_800bfcec(&score->count_digits, score->count, &colour, &count_pos, 0, 0, score->count_size);
         }
         break;
     case 10:
-        o->x20 = o->x20 - 120.0f / sda_m8000;
-        if (o->x20 <= 3.0f) {
-            o->x20 = 3.0f;
-            fn_800c0044(o->x7c);
-            o->x2d = 0;
-            o->x2c = 10;
+        score->count_size = score->count_size - 120.0f / sda_m8000;
+        if (score->count_size <= 3.0f) {
+            score->count_size = 3.0f;
+            fn_800c0044(&score->count_digits);
+            score->count_state = 0;
+            score->state = 10;
         } else {
-            C4 col10 = { 0x80, 0x80, 0x80, 0 };
-            col10.a = 128.0f * sda_m7504->x1c60;
-            Set3(&p2, (f32)o->x10 + o->x94, 17.0f + (f32)o->x12, 0.0f);
-            fn_800bfcec(o->x7c, o->x74, &col10, &p2, 0, 0, o->x20);
+            SpriteColour colour = { 0x80, 0x80, 0x80, 0 };
+            colour.a = 128.0f * sda_m7504->alpha;
+            Set3(&closing_pos, (f32)score->x + score->count_x, 17.0f + (f32)score->y, 0.0f);
+            fn_800bfcec(&score->count_digits, score->count, &colour, &closing_pos, 0, 0, score->count_size);
         }
         break;
     }
-    if (o->x2d && o->x34 && o->x18 == -1) {
-        if (o->x74 < 10) {
-            Set3(&pos, 2.0f + (f32)(o->x10 + fn_800bffb4(33.0f, 8)), 8.0f + (f32)o->x12, 0.0f);
-        } else if (o->x74 < 100) {
-            Set3(&pos, 2.0f + (f32)(o->x10 + fn_800bffb4(33.0f, 0x58)), 8.0f + (f32)o->x12, 0.0f);
+    if (score->count_state && score->label && score->label_text == -1) {
+        if (score->count < 10) {
+            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(33.0f, 8)), 8.0f + (f32)score->y, 0.0f);
+        } else if (score->count < 100) {
+            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(33.0f, 0x58)), 8.0f + (f32)score->y, 0.0f);
         } else {
-            Set3(&pos, 2.0f + (f32)(o->x10 + fn_800bffb4(33.0f, 0x378)), 8.0f + (f32)o->x12, 0.0f);
+            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(33.0f, 0x378)), 8.0f + (f32)score->y, 0.0f);
         }
         {
-            C4 colb = { 0x80, 0x80, 0x80, 0 };
-            colb.a = 128.0f * sda_m7504->x1c60;
-            S2 szb = { 0, 16 };
-            szb.w = o->x50;
-            o->x18 = FUN_80077eb8(D_80361bf8.xc, o->x34, &pos, &szb, &colb, 1, 2, 16.0f, 0.0f);
+            SpriteColour colour = { 0x80, 0x80, 0x80, 0 };
+            colour.a = 128.0f * sda_m7504->alpha;
+            TextBox box = { 0, 16 };
+            box.w = score->width;
+            score->label_text = FUN_80077eb8(D_80361bf8.font, score->label, &pos, &box, &colour, 1, 2, 16.0f, 0.0f);
         }
     }
-    if (o->x78) {
-        o->x24 = o->x24 + 240.0f / sda_m8000;
-        if (o->x24 >= 64.0f) {
-            o->x78 = 0;
-            fn_800c0044(o->x88);
+    if (score->old_count) {
+        score->old_count_size = score->old_count_size + 240.0f / sda_m8000;
+        if (score->old_count_size >= 64.0f) {
+            score->old_count = 0;
+            fn_800c0044(&score->old_count_digits);
         } else {
-            u8 v = 128.0f * ((o->x24 - 33.0f) / 31.0f);
-            C4 col78 = sda2_m2130; /* all zero: 0x804801d0 in .sbss2 */
-            col78.r = v;
-            col78.g = v;
-            col78.b = v;
-            col78.a = 64.0f * sda_m7504->x1c60;
-            Set3(&p3, (f32)o->x10 + o->x98, 17.0f + (f32)o->x12, 0.0f);
-            fn_800bfcec(o->x88, o->x78, &col78, &p3, 0, 0, o->x24);
+            u8 light = 128.0f * ((score->old_count_size - 33.0f) / 31.0f);
+            SpriteColour colour = sda2_m2130; /* all zero: 0x804801d0 in .sbss2 */
+            colour.r = light;
+            colour.g = light;
+            colour.b = light;
+            colour.a = 64.0f * sda_m7504->alpha;
+            Set3(&old_pos, (f32)score->x + score->old_count_x, 17.0f + (f32)score->y, 0.0f);
+            fn_800bfcec(&score->old_count_digits, score->old_count, &colour, &old_pos, 0, 0, score->old_count_size);
         }
     }
-    if (o->xcc) {
-        f32 tw;
-        sprintf(buf5, "%d", o->x3c);
-        tw = fn_80076944(&D_80361bf8, buf5, 0, 16.0f);
-        Set3(&pos, tw + ((f32)o->x10 - (f32)o->x50), (f32)D_8038d1b4.ha - 45.0f, 0.0f);
-        S2 sz5 = { 0, 20 };
-        sz5.w = o->x50;
-        C4 col5 = { 0x80, 0x80, 0x80, 0 };
-        col5.a = 128.0f * sda_m7504->x1c60;
-        if (o->x44) {
-            if (o->xa4 != -1) fn_800765fc(&D_80361bf8, o->xa4, 0);
-            if (o->x28 < 0.1f) {
-                o->x40 = o->x40 + o->x44;
-                o->x44 = 0;
-                o->xa4 = -1;
+    if (score->show_total) {
+        f32 total_width;
+        sprintf(number, "%d", score->total_shown);
+        total_width = fn_80076944(&D_80361bf8, number, 0, 16.0f);
+        Set3(&pos, total_width + ((f32)score->x - (f32)score->width), (f32)D_8038d1b4[2].y - 45.0f, 0.0f);
+        TextBox box = { 0, 20 };
+        box.w = score->width;
+        SpriteColour colour = { 0x80, 0x80, 0x80, 0 };
+        colour.a = 128.0f * sda_m7504->alpha;
+        if (score->gain) {
+            if (score->gain_text != -1) fn_800765fc(&D_80361bf8, score->gain_text, 0);
+            if (score->gain_offset < 0.1f) {
+                score->to_add = score->to_add + score->gain;
+                score->gain = 0;
+                score->gain_text = -1;
             } else {
-                sprintf(buf5, "%+d", o->x44);
-                Set3(pd, (f32)o->x50 - tw, 45.0f + ((8.0f + (f32)o->x12) - (f32)D_8038d1b4.ha), 0.0f);
-                Scale(pdt, pd, o->x28);
-                Add(&q, &pos, pdt);
-                o->xa4 = FUN_80077eb8(D_80361bf8.xc, buf5, &q, &sz5, &col5, 2, 2, 16.0f, 0.0f);
-                o->x28 = o->x28 - 0.05f;
+                sprintf(number, "%+d", score->gain);
+                Set3(offset, (f32)score->width - total_width, 45.0f + ((8.0f + (f32)score->y) - (f32)D_8038d1b4[2].y), 0.0f);
+                Scale(offset_now, offset, score->gain_offset);
+                Add(&gain_pos, &pos, offset_now);
+                score->gain_text = FUN_80077eb8(D_80361bf8.font, number, &gain_pos, &box, &colour, 2, 2, 16.0f, 0.0f);
+                score->gain_offset = score->gain_offset - 0.05f;
             }
         }
-        if (o->x40 != 0) {
-            int s;
+        if (score->to_add != 0) {
+            int step;
             fn_80159cc4(0x50);
-            s = o->x40 / 10;
-            if (s == 0) {
-                if (o->x40 > 0) s = 1;
-                else s = -1;
+            step = score->to_add / 10;
+            if (step == 0) {
+                if (score->to_add > 0) step = 1;
+                else step = -1;
             }
-            o->x3c = o->x3c + s;
-            o->x40 = o->x40 - s;
-            sprintf(buf5, "%d", o->x3c);
-            if (o->xa0 != -1) fn_800765fc(&D_80361bf8, o->xa0, 0);
-            o->xa0 = FUN_80077eb8(D_80361bf8.xc, buf5, &pos, &sz5, &col5, 2, 2, 16.0f, 0.0f);
-            o->x4c = __cvt_fp2unsigned(5.0f * sda_m8000);
-            Off(&pos, (f32)(o->x50 >> 1), 8.0f);
+            score->total_shown = score->total_shown + step;
+            score->to_add = score->to_add - step;
+            sprintf(number, "%d", score->total_shown);
+            if (score->total_text != -1) fn_800765fc(&D_80361bf8, score->total_text, 0);
+            score->total_text = FUN_80077eb8(D_80361bf8.font, number, &pos, &box, &colour, 2, 2, 16.0f, 0.0f);
+            score->total_frames_left = __cvt_fp2unsigned(5.0f * sda_m8000);
+            Off(&pos, (f32)(score->width >> 1), 8.0f);
             {
-                u32 n = o->x4 + 1;
-                H *h = slot(o->x0, n);
-                Q *e = vert(h, n);
-                e->x = pos.x;
-                e->y = pos.y;
-                e->z = pos.z;
-                vert(h, n)->xc = o->x50 << 16 | o->x54;
+                u32 index = score->panel.index + 1;
+                SpriteSlot *block = slot(score->panel.slot, index);
+                SpriteVertex *vertex = vert(block, index);
+                vertex->x = pos.x;
+                vertex->y = pos.y;
+                vertex->z = pos.z;
+                vert(block, index)->size = score->width << 16 | score->height;
             }
-        } else if (o->x4c) {
-            o->x4c = o->x4c - 1;
-            if (o->xa0 == -1) {
-                sprintf(buf5, "%d", o->x3c);
-                o->xa0 = FUN_80077eb8(D_80361bf8.xc, buf5, &pos, &sz5, &col5, 2, 2, 16.0f, 0.0f);
+        } else if (score->total_frames_left) {
+            score->total_frames_left = score->total_frames_left - 1;
+            if (score->total_text == -1) {
+                sprintf(number, "%d", score->total_shown);
+                score->total_text = FUN_80077eb8(D_80361bf8.font, number, &pos, &box, &colour, 2, 2, 16.0f, 0.0f);
             }
         } else {
-            setColour(o->x0, o->x4 + 1, 0xffffffff);
-            if (o->xa0 != -1) {
-                fn_800765fc(&D_80361bf8, o->xa0, 0);
-                o->xa0 = -1;
+            SetSize(score->panel.slot, score->panel.index + 1, 0xffffffff);
+            if (score->total_text != -1) {
+                fn_800765fc(&D_80361bf8, score->total_text, 0);
+                score->total_text = -1;
             }
         }
     }
-    if (o->x48) o->x48 = o->x48 - 1;
-    else if (o->x2e) {
-        if (o->x2d) o->x2d = 10;
-        else o->x2c = 10;
+    if (score->frames_left) score->frames_left = score->frames_left - 1;
+    else if (score->may_close) {
+        if (score->count_state) score->count_state = 10;
+        else score->state = 10;
     }
 }

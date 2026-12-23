@@ -38,7 +38,7 @@ void fn_800bd888(UserInterface *ui)
     u32 c;
     Pt p;
     ui->x1c5c = 1;
-    ui->x1c60 = 0.0f;
+    ui->alpha = 0.0f;
     r = 0;
     fn_800c0240(ui->xf4, &ui->sprites, 0, 0);
     c = 0;

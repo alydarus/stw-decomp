@@ -6,7 +6,7 @@ void fn_800d1360(void *);
 
 void fn_800bdd98(UserInterface *ui) {
     ui->x1c5c = 1;
-    ui->x1c60 = 0.0f;
+    ui->alpha = 0.0f;
     fn_800ce994(ui->x1ac8);
     fn_800d1360(ui->x1c34);
 }

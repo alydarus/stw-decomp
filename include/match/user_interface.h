@@ -39,7 +39,7 @@ typedef struct UserInterface {
     SpriteSlot *sprites;        /* 0x1c54 */
     u32 sprite_count;
     u8 x1c5c;
-    f32 x1c60;
+    f32 alpha;                  /* 0x1c60 1: solid; every text is drawn with 128 times it (800be3e4) */
 } UserInterface;
 
 #endif
