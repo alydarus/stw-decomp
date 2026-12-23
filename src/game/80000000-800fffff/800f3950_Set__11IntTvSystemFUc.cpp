@@ -1,4 +1,5 @@
-/* 800f3950 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Set__16FakeInt_80322e80FUc */
+/* Set__11IntTvSystemFUc @ 800f3950  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Set__16FakeInt_80322e80FUc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC "int_tv_system" (802fa831) selects MenuScreen +0x108 at 801094a4. 800f3ac8 constructs it with 800fee98, which sets vtable 80322e80. FakeInt::Set is 800f501c. */
 //CPP
 #include "match/ctx.h"
 
@@ -26,10 +27,10 @@ extern Clock D_80360434;
 void fn_80005d34(Game *, int mode);     /* sets the video mode, 1 is 60 Hz */
 void fn_80072fc8(Clock *, int mode);    /* sets the frame rate */
 }
-struct FakeInt_80322e80 : FakeInt {
+struct IntTvSystem : FakeInt {
     virtual void Set(u8 v);
 };
-void FakeInt_80322e80::Set(u8 v) {
+void IntTvSystem::Set(u8 v) {
     switch (v) {
     case 1:
         sda_m74e0->scaleY = 1.0f;

@@ -1,17 +1,33 @@
-/* 800f21b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f21b8 */
+/* 800f21b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f21b8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 80109238-801095e8 maps the nine int_* script names to +0xb8..+0x138. 800f1e80 saves the same volume and offset fields. Frontend::screen is at +0xa8 (800ee928) and scaleY at +0xb4 (800f3950). */
 //CPP
 #include "match/ctx.h"
 
-/* Writes the global controller table back into profile o: option bytes by id, then the 7 button rows (sent through a helper
-   with an unsigned row: the DOL keeps the option number apart from the row, mr r25, r26 at 0x800f23f4) and the three byte lists. */
+/* 800f23f4 keeps the unsigned row index separate from the option number. */
 typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
-struct W { int a, b, c; virtual void set(u8); };
-struct P { char p0[0xb8]; W wb8; W wc8; W wd8; W we8; char pf8[0x10c - 0xf8]; u8 x10c; char p10d[0x11c - 0x10d]; u8 x11c; char p11d[0x128 - 0x11d]; W w128; W w138; };
-struct S { char p0[0xa8]; P *xa8; char pac[0xb4 - 0xac]; f32 xb4; };
+
+struct FakeInt {
+    char *name;
+    u8 value;
+    int key;
+    virtual void Set(u8);
+};
+struct MenuScreen {
+    char p0[0xb8];
+    FakeInt sfxVolume, speechVolume, musicVolume, cutsceneVolume;
+    FakeInt soundSystem, tvSystem, progressive;
+    FakeInt xOffset, yOffset;
+};
+struct Frontend {
+    char p0[0xa8];
+    MenuScreen *screen;
+    char pac[0xb4 - 0xac];
+    f32 scaleY;
+};
 struct G {
-    char p0[0x18]; u8 x18; char p19[0x20 - 0x19]; u8 x20, x21, x22, x23; s16 x24, x26; u8 x28, x29, x2a, x2b, x2c;
+    char p0[0x18]; u8 x18; char p19[0x20 - 0x19]; u8 sfxVolume, musicVolume, speechVolume, cutsceneVolume; s16 xOffset, yOffset; u8 x28, x29, x2a, x2b, x2c;
     char p2d[0x30 - 0x2d]; char x30[0x4c - 0x30]; char x4c[0x53 - 0x4c]; char x53[0x68 - 0x53]; u8 x68; char x69[0x82 - 0x69];
     char x82[0xac - 0x82]; char xac[0x10];
 };
@@ -23,9 +39,9 @@ extern int sda_m6ff8;
 extern int sda_m700c;
 extern u8 sda_m7008;
 extern u8 sda_m6ff3;
-void fn_800f4414(S *, int, u8);
-void fn_800f4438(S *, int, u8);
-void fn_800f44a4(S *, u8, char *);
+void fn_800f4414(Frontend *, int, u8);
+void fn_800f4438(Frontend *, int, u8);
+void fn_800f44a4(Frontend *, u8, char *);
 int *fn_800f6f54(void *, int);
 u8 *fn_800f6f48(void *, int);
 u8 *fn_800f6f40(void *, int);
@@ -49,23 +65,23 @@ static const char *earlierText[11] = {
     "FRONT_END::open_section()\n", "WORLD\\fe.mtl", "WORLD", "text\\", "fake_int", "GC_HW2_Release_Prefix.h", "",
     "Loading level %s\n", "EXIT", "fake_bool", "UI",
 };
-static inline void sendRow(S *o, int base, unsigned int row, u8 v) { fn_800f4414(o, row + base, v); }
+static inline void sendRow(Frontend *o, int base, unsigned int row, u8 v) { fn_800f4414(o, row + base, v); }
 static inline u8 *pad(int row) { return fn_800f6f48(D_803a7ed0.x53, row); }
 static inline u8 *pad4(int row) { return fn_800f6f40(D_803a7ed0.x4c, row); }
-extern "C" void fn_800f21b8(S *o) {
+extern "C" void fn_800f21b8(Frontend *o) {
     u8 i;
     char buf[0x20];
     fn_800f4414(o, 0x15, D_803a7ed0.x18);
     fn_800f4414(o, 0x16, D_803a7ed0.x68);
-    o->xa8->wb8.set(D_803a7ed0.x20);
-    o->xa8->wd8.set(D_803a7ed0.x21);
-    o->xa8->wc8.set(D_803a7ed0.x22);
-    o->xa8->we8.set(D_803a7ed0.x23);
-    o->xa8->w128.set(10 - D_803a7ed0.x24);
-    o->xa8->w138.set(10 - D_803a7ed0.x26);
-    o->xa8->x10c = sda_m78f4;
-    o->xb4 = 1.0f;
-    o->xa8->x11c = sda_m78f3;
+    o->screen->sfxVolume.Set(D_803a7ed0.sfxVolume);
+    o->screen->musicVolume.Set(D_803a7ed0.musicVolume);
+    o->screen->speechVolume.Set(D_803a7ed0.speechVolume);
+    o->screen->cutsceneVolume.Set(D_803a7ed0.cutsceneVolume);
+    o->screen->xOffset.Set(10 - D_803a7ed0.xOffset);
+    o->screen->yOffset.Set(10 - D_803a7ed0.yOffset);
+    o->screen->tvSystem.value = sda_m78f4;
+    o->scaleY = 1.0f;
+    o->screen->progressive.value = sda_m78f3;
     fn_800f4414(o, 0x50, sda_m6ff8);
     fn_800f4414(o, 0x52, D_803a7ed0.x28);
     fn_800f4414(o, 0x53, D_803a7ed0.x29);
@@ -88,5 +104,3 @@ extern "C" void fn_800f21b8(S *o) {
     for (u8 j = 0; j < 0x2a; j++) fn_800f4414(o, j + 0x58, *fn_800f6f68(D_803a7ed0.x82, (u8)j));
     for (u8 j = 0; j < 0xe; j++) fn_800f4414(o, j + 0x82, *fn_800f6f60(D_803a7ed0.xac, (u8)j));
 }
-
-
