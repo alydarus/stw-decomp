@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 /* Charge of 801e5bd8 (time, glow, group, owner, sounded; the owner's look holds the glow at +0x668) */
 typedef struct Look { char p0[0x668]; f32 glow; } Look;
-typedef struct Character { char p0[0xa8]; f32 xa8; char pac[0x188 - 0xac]; Look *look; char p18c[0x343 - 0x18c]; s8 x343; } Character;
+typedef struct Character { char p0[0xa8]; f32 xa8; char pac[0x188 - 0xac]; Look *look; char p18c[0x343 - 0x18c]; s8 ch343; } Character;
 typedef struct Charge {
     char p0[4];
     f32 time;
@@ -26,7 +26,7 @@ void fn_801e579c(Charge *charge) {
     two = 2.0f;
     charge->x8 = charge->owner->xa8;
     charge->glow = charge->owner->look->glow;
-    charge->owner->x343 = 0;
+    charge->owner->ch343 = 0;
     charge->time = 0.0f;
     charge->b1 = 1;
     charge->sounded = 0;

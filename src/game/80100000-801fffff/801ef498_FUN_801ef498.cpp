@@ -27,9 +27,9 @@ struct Me;
 
 struct Tgt {
     V4 pos;
-    Ent *x10;
-    u32 x14;
-    u8 x18;
+    Ent *entity;
+    u32 entity_uid;
+    u8 plasma_index;
     u8 b0 : 1;
     u8 b1 : 1;
     u8 b2 : 6;
@@ -38,12 +38,12 @@ struct Tgt {
 
 struct Swarm {
     Tgt t[8];
-    Me *xe0;
-    u8 xe4;
-    u32 xe8;
-    u32 xec;
-    float xf0;
-    u8 xf4;
+    Me *leader;
+    u8 index;
+    u32 steps;
+    u32 hits;
+    float timer;
+    u8 active;
     char xf5[0x108 - 0xf5];
     u8 b108 : 1;
     u8 b108_1 : 7;
@@ -62,16 +62,16 @@ void fn_802019c8(Plasma *p, u8 idx);
 extern "C" void FUN_801ef498(Swarm *o)
 {
     u8 i, cur;
-    for (i = 0, cur = o->xe4; i < 7; i++) {
+    for (i = 0, cur = o->index; i < 7; i++) {
         u8 next = fn_801ef5c0(o, cur);
         if (o->t[cur].b1 && o->t[next].b1) {
             V4 a, b;
             fn_801ef5e0(&o->t[cur], &a);
             fn_801ef5e0(&o->t[next], &b);
             if (a != b)
-                fn_80201988(&D_803d6c24[1], o->t[cur].x18, &a, &b);
+                fn_80201988(&D_803d6c24[1], o->t[cur].plasma_index, &a, &b);
         } else {
-            fn_802019c8(&D_803d6c24[1], o->t[cur].x18);
+            fn_802019c8(&D_803d6c24[1], o->t[cur].plasma_index);
         }
         cur = next;
     }

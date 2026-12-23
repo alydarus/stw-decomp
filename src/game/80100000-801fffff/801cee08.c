@@ -1,9 +1,9 @@
-/* 801cee08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 801cee08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct E { char p[0xc4]; int xc4; char pc8[0x232 - 0xc8]; u8 x232; } E;
-typedef struct P { char p[0x232]; u8 x232; char p233[0x570 - 0x233]; E **x570; char p574[0xc]; int x580; } P;
+typedef struct E { char p[0xc4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group; } E;
+typedef struct P { char p[0x232]; u8 alliance_group; char p233[0x570 - 0x233]; E **x570; char p574[0xc]; int hurt_timer; } P;
 extern u32 sda_m68a8;
 extern P *sda_m7708;
 extern float sda_m8000;
@@ -32,9 +32,9 @@ static inline E *pick(E **c) {
 static inline void act(const E *e) {
     u8 b;
     if (e) {
-    b = e->x232;
+    b = e->alliance_group;
     sda_m68a8 = __cvt_fp2unsigned(sda_m8000);
-    if (!(D_8038ca98[b] & (1 << sda_m7708->x232)) && !fn_8015b128(3) && !fn_8015b440(3)) fn_8015e46c(((E *)e), 10, -1);
+    if (!(D_8038ca98[b] & (1 << sda_m7708->alliance_group)) && !fn_8015b128(3) && !fn_8015b440(3)) fn_8015e46c(((E *)e), 10, -1);
     }
 }
 void fn(E *self) {
@@ -43,10 +43,10 @@ void fn(E *self) {
     E *e;
     if (sda_m68a8 != 0) return;
     clr(c, 0);
-    for (i = 0; i < sda_m7708->x580; i++) {
+    for (i = 0; i < sda_m7708->hurt_timer; i++) {
         E *x;
         x = sda_m7708->x570[i];
-        if (x != self) c[D_803caaec[x->xc4]] = x;
+        if (x != self) c[D_803caaec[x->char_type]] = x;
     }
     act(pick(c));
 }

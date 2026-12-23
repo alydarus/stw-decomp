@@ -1,4 +1,4 @@
-/* fn_801ec04c @ 801ec04c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_801ec04c @ 801ec04c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Activity check on its owner (+0x4): length of the owner vector at +0x24 (MSL_C sqrtf inline), state test 0x14/0x15
  * and 0xb, then restarts the owner animation: state 0x19 when the flag argument and bit 0x10 of +0x28 are set in
  * state 0x14/0x15, state 0x13 when the length passes the first constant in state 0xb with +0x18 above the second,
@@ -31,11 +31,11 @@ struct N {
     int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[3];
 };
 struct O {
-    char p0[0x24]; V4 x24; char p34[0xe0 - 0x34];
-    N xe0;
+    char p0[0x24]; V4 vel; char p34[0xe0 - 0x34];
+    N anim;
 };
 struct A {
-    u16 x0; O *x4; int x8; void *xc; char p10[0x18 - 0x10];
+    u16 x0; O *owner; int id; void *vtbl; char p10[0x18 - 0x10];
     f32 x18; char p1c[0x28 - 0x1c];
     B8 x28;
 };
@@ -50,34 +50,34 @@ const f32 c_20 = 20.0f;
 const f32 c_40 = 40.0f;
 
 static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
-    if (o->xe0.xd0.b0) fn_8007b3ec(&o->xe0);
-    o->xe0.xcc = st;
-    o->xe0.xb8 = t;
-    o->xe0.xbc = speed;
-    o->xe0.xb4 = (int)(o->xe0.xb8 / 0.05f);
+    if (o->anim.xd0.b0) fn_8007b3ec(&o->anim);
+    o->anim.xcc = st;
+    o->anim.xb8 = t;
+    o->anim.xbc = speed;
+    o->anim.xb4 = (int)(o->anim.xb8 / 0.05f);
     if (k) {
-        o->xe0.xd0.b0 = 1;
-        o->xe0.xc0 = o->xe0.xb8;
-        o->xe0.xc8 = o->xe0.xb4 + k;
-        { f32 e = 0.05f * (f32)o->xe0.xc8; o->xe0.xc4 = e - o->xe0.xc0; }
+        o->anim.xd0.b0 = 1;
+        o->anim.xc0 = o->anim.xb8;
+        o->anim.xc8 = o->anim.xb4 + k;
+        { f32 e = 0.05f * (f32)o->anim.xc8; o->anim.xc4 = e - o->anim.xc0; }
     }
-    FUN_800abb38(&o->xe0, &o->xe0);
+    FUN_800abb38(&o->anim, &o->anim);
 }
 
 void fn_801ec04c(A *a, u8 f) {
-    O *o = a->x4;
-    int st = o->xe0.xcc;
-    f32 len = sqrtf(o->x24.x * o->x24.x + o->x24.y * o->x24.y + o->x24.z * o->x24.z);
+    O *o = a->owner;
+    int st = o->anim.xcc;
+    f32 len = sqrtf(o->vel.x * o->vel.x + o->vel.y * o->vel.y + o->vel.z * o->vel.z);
     bool st14 = st == 0x14 || st == 0x15;
     bool st0b = st == 0xb;
     static f32 s6750 = c_20;
     static f32 s6748 = c_40;
 
     if (f && a->x28.b3 && st14) {
-        fn_x64980(a->x4, 0x19, 0.0f, 1.0f, 10);
+        fn_x64980(a->owner, 0x19, 0.0f, 1.0f, 10);
     } else if (len > s6750 && st0b && a->x18 > s6748) {
-        fn_x64980(a->x4, 0x13, 0.0f, 1.0f, 10);
+        fn_x64980(a->owner, 0x13, 0.0f, 1.0f, 10);
     } else if (len < s6750 && st14) {
-        fn_x64980(a->x4, 0x19, 0.0f, 1.0f, 10);
+        fn_x64980(a->owner, 0x19, 0.0f, 1.0f, 10);
     }
 }

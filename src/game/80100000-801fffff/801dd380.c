@@ -1,4 +1,4 @@
-/* 801dd380 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dd380 */
+/* 801dd380 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dd380; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef float f32;
 typedef struct { float x, y, z, w; } V4;
@@ -34,14 +34,14 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef struct { char p[0x18]; float x18; char p1c[0x24 - 0x1c]; V4 v; } E;
-typedef struct { int x0; E *x4; char p8[0x70 - 8]; float x70; float x74; } O;
+typedef struct { char p[0x18]; float pos_y; char p1c[0x24 - 0x1c]; V4 v; } E;
+typedef struct { int x0; E *owner; char p8[0x70 - 8]; float x70; float x74; } O;
 extern void fn_8004f4b8(E *, float);
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
 void fn_801dd380(O *o, float a, float b, float c, float w) {
     float v = o->x70;
-    float s = My_sqrtf(v * v - -60.0f * (o->x74 - o->x4->x18));
+    float s = My_sqrtf(v * v - -60.0f * (o->x74 - o->owner->pos_y));
     float t = (-v - s) / -30.0f;
-    set4(&o->x4->v, 0.0f, -30.0f * t + o->x70, 0.0f, w);
-    fn_8004f4b8(o->x4, 0.0f);
+    set4(&o->owner->v, 0.0f, -30.0f * t + o->x70, 0.0f, w);
+    fn_8004f4b8(o->owner, 0.0f);
 }

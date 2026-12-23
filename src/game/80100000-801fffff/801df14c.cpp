@@ -1,4 +1,4 @@
-/* 801df14c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801df14c */
+/* 801df14c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801df14c; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -8,21 +8,21 @@ typedef unsigned char u8; typedef unsigned short u16;
 struct B5d0 { u8 p0 : 3, f4 : 1, p3 : 1, f2 : 1, f1 : 1, f0 : 1; };
 struct B352 { u8 p0 : 1, f6 : 1, p2 : 6; };
 struct B233 { u8 p0 : 6, f1 : 1, f0 : 1; };
-struct A { char p[0xc0]; void *xc0; char pc4[0x348 - 0xc4]; int x348; char p34c[6]; B352 b352; char p353[0x5d0 - 0x353]; B5d0 b5d0; void clear() { b5d0.f0 = b5d0.f2 = b5d0.f1 = 0; } };
+struct A { char p[0xc0]; void *power; char pc4[0x348 - 0xc4]; int attack_state; char p34c[6]; B352 b352; char p353[0x5d0 - 0x353]; B5d0 b5d0; void clear() { b5d0.f0 = b5d0.f2 = b5d0.f1 = 0; } };
 struct T { char p[6]; u16 h6; char p8[0x233 - 8]; B233 b233; char p234[0x5d0 - 0x234]; B5d0 b5d0; };
 struct Ref { T *t; u32 id; bool valid() { if (!t) return false; if (id != t->h6) { t = 0; return false; } return true; } };
 extern "C" char D_803316e8[];
 extern "C" void fn_801edfc8(void *);
 extern "C" void fn_801dfb48(void *, int);
-struct O { u16 p0 : 6, k : 4, p1 : 6; char p2[2]; A *x4; char p8[4]; void *vt; char p10[8]; Ref x18; char p20[0x1c]; char x3c[4]; };
+struct O { u16 p0 : 6, k : 4, p1 : 6; char p2[2]; A *owner; char p8[4]; void *vt; char p10[8]; Ref x18; char p20[0x1c]; char x3c[4]; };
 extern "C" void fn_80023018(O *, int);
 extern "C" O *fn_801df14c(O *o) {
     if (o) {
         o->vt = D_803316e8;
-        o->x4->x348 = 0;
-        o->x4->b5d0.f4 = 0;
-        o->x4->b352.f6 = 1;
-        o->x4->clear();
+        o->owner->attack_state = 0;
+        o->owner->b5d0.f4 = 0;
+        o->owner->b352.f6 = 1;
+        o->owner->clear();
         if (o->x18.valid()) {
             o->x18.t->b5d0.f4 = 0;
             if (o->k == 7) {
@@ -30,7 +30,7 @@ extern "C" O *fn_801df14c(O *o) {
                 o->x18.t->b233.f1 = 1;
             }
         }
-        fn_801edfc8(o->x4->xc0);
+        fn_801edfc8(o->owner->power);
         fn_801dfb48(o->x3c, 0);
         fn_80023018(o, 0);
     }

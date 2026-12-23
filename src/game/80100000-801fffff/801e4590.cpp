@@ -1,4 +1,4 @@
-/* 801e4590 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFiP4Unitii */
+/* 801e4590 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFiP4Unitii; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -28,7 +28,7 @@ struct Xc0 { char p[0x1d]; u8 b1d; };
 struct X1a4 { char p[0x32]; u8 level; };
 struct X188 { char p[0x1a4]; X1a4 *x1a4; };
 struct X310 { char p[0x52]; short h52; };
-struct Unit { char p0[0xc0]; Xc0 *xc0; char pc4[0xc4]; X188 *x188; char p18c[0x184]; X310 *x310; };
+struct Unit { char p0[0xc0]; Xc0 *power; char pc4[0xc4]; X188 *skeleton; char p18c[0x184]; X310 *stats; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { Handler x8; int xc; Handler x10, x14, x18; int x1c; M() { x8 = fn_801e54f0; xc = 0; x10 = fn_801e54d0; x14 = fn_801e54b0; x18 = fn_801e5490; x1c = 0x13; } };
 struct B_8031ccf0 : A_8031cd00, M {
@@ -55,7 +55,7 @@ struct D_80331780 : B_8031ccf0 {
 };
 D_80331780::D_80331780(int a, Unit *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     x38 = 0;
-    x2c->xc0->b1d = 0;
+    x2c->power->b1d = 0;
     c3 = 0;
     c5 = 0;
     c4 = 0;
@@ -65,8 +65,8 @@ D_80331780::D_80331780(int a, Unit *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     c1 = 0;
     x50 = 1;
     x44 = -10.0f;
-    x4c = x2c->x310->h52;
-    D_803cc540.hi = 0.15f + (D_803cc540.lo = 0.05f * x2c->x188->x1a4->level);
+    x4c = x2c->stats->h52;
+    D_803cc540.hi = 0.15f + (D_803cc540.lo = 0.05f * x2c->skeleton->x1a4->level);
     D_803cc540.Pick();
     D_803cc540.x2c = 0.75f;
     D_80448bc0.c1 = 1;

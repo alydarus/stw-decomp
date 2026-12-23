@@ -1,4 +1,4 @@
-/* 801cd37c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 801cd37c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -55,8 +55,8 @@ typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; }
 typedef struct V3 { f32 x, y, z, w; } V3;
 typedef struct T { char p[8]; f32 x8; u16 xc; } T;
 typedef struct Q { char p[0xfc]; T *xfc; } Q;
-typedef struct R { char p[0x188]; Q *x188; } R;
-typedef struct O { char p[4]; R *x4; char p8[0x40 - 8]; f32 x40; char p44[4]; F8 f48; } O;
+typedef struct R { char p[0x188]; Q *skeleton; } R;
+typedef struct O { char p[4]; R *owner; char p8[0x40 - 8]; f32 x40; char p44[4]; F8 f48; } O;
 extern void fn_8003d900(T *, V3 *, int, int);
 static inline f32 mag2(const V3 *v) {
     f32 xx = v->x * v->x;
@@ -65,7 +65,7 @@ static inline f32 mag2(const V3 *v) {
     return xx + yy + zz;
 }
 void fn(O *o) {
-    T *t = o->x4->x188->xfc;
+    T *t = o->owner->skeleton->xfc;
     V3 v;
     V3 *pv = &v;
     f32 len;

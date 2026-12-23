@@ -8,14 +8,14 @@ extern u32 D_803cc944[];
 extern "C" void fn_8001e704(void *, V4 *);
 struct Skel { char p0[0x620]; int x620; };    /* 801da984 keeps the cutscene track table there */
 struct D : Activity {
-    u32 x10; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
+    u32 slot; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
     virtual void d0();
     void f();
 };
 void D::f() {
-    if (x10 != 0xffffffff) {
-        D_803cc944[x10] = 0;
-        x10 = 0xffffffff;
+    if (slot != 0xffffffff) {
+        D_803cc944[slot] = 0;
+        slot = 0xffffffff;
         if (x27 == 0) owner->f5d0.b3 = 0;
     }
     x23 = 1;

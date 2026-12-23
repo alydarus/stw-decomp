@@ -68,7 +68,7 @@ struct T {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual V4 *f98();
 };
-struct TT { char p[0x1c]; u8 x1c; };
+struct TT { char p[0x1c]; u8 rage_mode; };
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct D310 { char p[0x52]; short x52; char p54[0x61 - 0x54]; signed char x61;
     int MaxHealth() const { return x52; }
@@ -76,19 +76,19 @@ struct D310 { char p[0x52]; short x52; char p54[0x61 - 0x54]; signed char x61;
 };
 struct C {
     char p0[0x14]; V4 pos;
-    char p24[0xc0 - 0x24]; TT *xc0;
-    char pc4[0x310 - 0xc4]; D310 *x310; char p314[0x31a - 0x314]; short x31a;
-    char p31c[0x320 - 0x31c]; f32 x320;
-    char p324[0x341 - 0x324]; signed char x341; signed char x342;
+    char p24[0xc0 - 0x24]; TT *power;
+    char pc4[0x310 - 0xc4]; D310 *stats; char p314[0x31a - 0x314]; short hp;
+    char p31c[0x320 - 0x31c]; f32 dist2;
+    char p324[0x341 - 0x324]; signed char muller_count_b; signed char muller_count_c;
 };
 struct Q { char p[0x1c]; u8 x1c; char p1d[3]; f32 x20; f32 x24; };
-struct M { char p[0xd0]; u32 xd0; u32 xd4; char pd8[5]; signed char xdd; char pde[0x118 - 0xde]; f32 x118; };
+struct M { char p[0xd0]; u32 pending; u32 pump_mask; char pd8[5]; signed char ring_live; char pde[0x118 - 0xde]; f32 frame_time; };
 struct Snd { char p[6]; unsigned short x6; };
 struct P {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual int v3();
-    char p4[0x28 - 4]; M *x28; C *x2c; char p30[0x38 - 0x30]; short x38; char p3a[2]; int x3c;
-    char p40[0x98 - 0x40]; f32 x98, x9c, xa0, xa4; int xa8; char pac[4]; int xb0;
-    char pb4[0xbc - 0xb4]; short xbc; char pbe[2]; T *xc0; Snd *xc4; T *xc8; Q *xcc; C *xd0;
+    char p4[0x28 - 4]; M *manager; C *leader; char p30[0x38 - 0x30]; short x38; char p3a[2]; int target;
+    char p40[0x98 - 0x40]; f32 x98, x9c, xa0, xa4; int state; char pac[4]; int order;
+    char pb4[0xbc - 0xb4]; short xbc; char pbe[2]; T *pickup; Snd *xc4; T *xc8; Q *xcc; C *xd0;
     f32 xd4; f32 xd8; signed char xdc; char pdd; F8 de;
 };
 extern struct { char p[0x753]; F8 f; } D_80448bc0;
@@ -148,34 +148,34 @@ static inline f32 LenSq(const V4 *v) { return LenSqV(*v); }
 static inline f32 DistSq(const V4 *a, const V4 *b) { V4 d; V4 *pd = &d; set3(pd, a->x - b->x, a->y - b->y, a->z - b->z); return LenSq(pd); }
 static inline int MaxH(const D310 *d) { return d->x52; }
 extern "C" void fn_801e0480(P *p) {
-    M *m = p->x28;
+    M *m = p->manager;
     signed char t;
-    m->xd4 = 0x108080c;
-    if (m->xd0 & 0x108080c) t = m->xdd; else t = 0;
+    m->pump_mask = 0x108080c;
+    if (m->pending & 0x108080c) t = m->ring_live; else t = 0;
     if (t) fn_801e0da8(p);
-    if (D_80448bc0.f.a2 && !p->x2c->xc0->x1c) fn_802556a0(&D_80448bc0, 0);
+    if (D_80448bc0.f.a2 && !p->leader->power->rage_mode) fn_802556a0(&D_80448bc0, 0);
     {
         Q *q = p->xcc;
         if (q && q->x1c) {
             C *ch = p->xd0;
-            int n = (int)((f32)ch->x310->x52 * (q->x24 / q->x20));
-            int d = ch->x31a - n;
+            int n = (int)((f32)ch->stats->x52 * (q->x24 / q->x20));
+            int d = ch->hp - n;
             if (d >= 1) fn_800468e0(ch, d, 0, 0);
-            else if (d < 0) ch->x31a = n;
+            else if (d < 0) ch->hp = n;
         }
     }
     {
-        T *e = p->xc0;
+        T *e = p->pickup;
         if (e) {
-            if (!((TT *)e)->x1c) {
+            if (!((TT *)e)->rage_mode) {
                 p->xc8 = 0;
-                p->xc0 = 0;
+                p->pickup = 0;
                 p->de.a1 = 0;
                 p->de.a2 = 0;
             } else {
                 V4 *v;
-                p->xb0 = (int)e;
-                v = p->xc0->f98();
+                p->order = (int)e;
+                v = p->pickup->f98();
                 p->x98 = v->x;
                 p->x9c = v->y;
                 p->xa0 = v->z;
@@ -184,9 +184,9 @@ extern "C" void fn_801e0480(P *p) {
         }
     }
     {
-        C *c = p->x2c;
-        if (c->x320 < 25.0f) {
-            if (c->x342 > c->x310->x61 || c->x341 >= p->x2c->x310->x61) p->xd4 = 1.0f;
+        C *c = p->leader;
+        if (c->dist2 < 25.0f) {
+            if (c->muller_count_c > c->stats->x61 || c->muller_count_b >= p->leader->stats->x61) p->xd4 = 1.0f;
             if (p->xd4 >= 1.0f || D_803cc540.f.a2) {
                 D_803cc540.f.a3 = 1;
                 if (p->xd4 < 0.25f) p->xd4 = 0.25f;
@@ -196,58 +196,58 @@ extern "C" void fn_801e0480(P *p) {
         }
     }
     {
-        C *c = p->x2c;
-        if (c->x341 >= c->x310->x61) p->de.a2 = 1;
+        C *c = p->leader;
+        if (c->muller_count_b >= c->stats->x61) p->de.a2 = 1;
     }
     if (p->xc4) {
-        p->xd8 += p->x28->x118;
+        p->xd8 += p->manager->frame_time;
         if (p->xc4 && !p->de.a1) {
-            f32 f = 15.0f * ((f32)p->x2c->x31a / (f32)p->x2c->x310->MaxHealth()) + 5.0f;
+            f32 f = 15.0f * ((f32)p->leader->hp / (f32)p->leader->stats->MaxHealth()) + 5.0f;
             if (p->de.a2) f *= 0.5f;
-            if (p->xd8 > f && !p->xc0) {
+            if (p->xd8 > f && !p->pickup) {
                 p->xd8 = 0.0f;
                 p->de.a1 = 1;
             }
-        } else if (!p->xc0) {
-            C *c = p->x2c;
-            f32 f = 4.0f * ((f32)c->x31a / (f32)c->x310->MaxHealth()) + 2.0f;
-            if (c->x341 >= c->x310->x61) f *= 0.5f;
+        } else if (!p->pickup) {
+            C *c = p->leader;
+            f32 f = 4.0f * ((f32)c->hp / (f32)c->stats->MaxHealth()) + 2.0f;
+            if (c->muller_count_b >= c->stats->x61) f *= 0.5f;
             if (p->xd8 > f) {
                 fn_80066f40(D_8035b330, p->xc4->x6, c);
-                if (!p->xc8) p->xb0 = (int)(p->xc8 = (T *)p->v3());
+                if (!p->xc8) p->order = (int)(p->xc8 = (T *)p->v3());
                 p->xd8 = -10.0f;
             }
         }
     }
-    if (!p->xc0 && p->x2c->xc0 && fn_801edb18(p->x2c->xc0)) p->xd4 += p->x28->x118;
+    if (!p->pickup && p->leader->power && fn_801edb18(p->leader->power)) p->xd4 += p->manager->frame_time;
     if (p->xdc) {
         fn_8013c8f0(p);
-        if (p->xa8 >= 5) {
-            if (p->x2c->x320 < 16.0f) {
+        if (p->state >= 5) {
+            if (p->leader->dist2 < 16.0f) {
                 if (!p->de.a0) {
                     struct Slot *s;
-                    fn_801e2fa8(p->x28, 8, 1);
+                    fn_801e2fa8(p->manager, 8, 1);
                     p->de.a0 = 1;
-                    s = SendM(p->x28, 0x4000);
-                    *(int *)s = p->x3c;
+                    s = SendM(p->manager, 0x4000);
+                    *(int *)s = p->target;
                     s->sender = 1;
                     s->flag = 1;
                 }
             } else if (p->de.a0) {
-                fn_801e2fa8(p->x28, 8, 0);
+                fn_801e2fa8(p->manager, 8, 0);
             }
         }
     } else {
         fn_8013c8f0(p);
     }
     {
-        C *c = p->x2c;
-        if (c->x341 >= c->x310->x61) {
+        C *c = p->leader;
+        if (c->muller_count_b >= c->stats->x61) {
             p->x38 = p->xbc;
-        } else if (p->xc0) {
-            if (DistSq(&p->x2c->pos, p->xc0->f98()) < 25.0f) p->x38 = 0x60;
+        } else if (p->pickup) {
+            if (DistSq(&p->leader->pos, p->pickup->f98()) < 25.0f) p->x38 = 0x60;
             else p->x38 = p->xbc;
-        } else if (p->xd4 >= 1.0f && !D_803cc540.f.a2 && fn_801edb18(c->xc0)) {
+        } else if (p->xd4 >= 1.0f && !D_803cc540.f.a2 && fn_801edb18(c->power)) {
             p->x38 = 0x60;
         } else {
             p->x38 = p->xbc;
@@ -255,13 +255,13 @@ extern "C" void fn_801e0480(P *p) {
     }
     if (p->xc8) {
         if (p->de.a2) {
-            C *c = p->x2c;
+            C *c = p->leader;
             D_8038b5dc.x = c->pos.x;
             D_8038b5dc.y = c->pos.y;
             D_8038b5dc.z = c->pos.z;
             D_8038b5dc.w = c->pos.w;
         } else {
-            C *c = p->x2c;
+            C *c = p->leader;
             V4 *v = p->xc8->f98();
             V4 d;
             f32 len;
@@ -276,7 +276,7 @@ extern "C" void fn_801e0480(P *p) {
                 D_8038b5dc.w = w->w;
             } else {
                 d = d * sda_m7d10 / len;
-                D_8038b5dc = p->x2c->pos + d;
+                D_8038b5dc = p->leader->pos + d;
             }
         }
     }

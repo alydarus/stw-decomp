@@ -19,7 +19,7 @@ struct V4 : V3 { float w; };
 
 struct Ent {
     char x0[6];
-    u16 x6;
+    u16 uid;
     char x8[0x584 - 8];
 };
 
@@ -28,14 +28,14 @@ struct Me;
 struct Tgt {
     V4 pos;
     Ent *x10;
-    u32 x14;
-    u8 x18;
+    u32 entity_uid;
+    u8 plasma_index;
     u8 b0 : 1;
     u8 b1 : 1;
     u8 b2 : 6;
     Ent *get()
     {
-        if (x10 && x14 != x10->x6)
+        if (x10 && entity_uid != x10->uid)
             x10 = 0;
         return x10;
     }
@@ -43,18 +43,18 @@ struct Tgt {
 
 struct Swarm {
     Tgt t[8];
-    Me *xe0;
-    u8 xe4;
-    u32 xe8;
-    u32 xec;
-    float xf0;
-    u8 xf4;
+    Me *leader;
+    u8 index;
+    u32 steps;
+    u32 hits;
+    float timer;
+    u8 active;
     char xf5[0x108 - 0xf5];
     u8 b108 : 1;
     u8 b108_1 : 7;
 };
 
-struct Clock { float x0, x4; u8 x8; float xc, x10; };
+struct Clock { float now, step; u8 x8; float scale, real; };
 extern Clock D_80360434;
 struct Plasma { char data[0x750]; };    /* 801ee590 */
 extern Plasma D_803d6c24[];
@@ -76,39 +76,39 @@ void FUN_801ef498(Swarm *o);
 
 extern "C" void fn_801ee918(Swarm *o)
 {
-    o->xf0 -= D_80360434.x4;
+    o->timer -= D_80360434.step;
     for (u8 i = 0; i < 8; i++)
         FUN_801ef86c(&o->t[i]);
-    if (o->xf0 <= 0.0f) {
-        o->xf0 = 0.04f;
-        fn_801ef7fc(&o->t[o->xe4], o->xe0);
-        u8 prev = fn_801ef5a8(o, o->xe4);
+    if (o->timer <= 0.0f) {
+        o->timer = 0.04f;
+        fn_801ef7fc(&o->t[o->index], o->leader);
+        u8 prev = fn_801ef5a8(o, o->index);
         if (!o->t[prev].get())
             o->t[prev].b0 = 0;
         Ent *r;
         if (o->t[prev].x10) {
-            r = fn_801eeb10(o, o->t[prev].x10, o->xe0);
+            r = fn_801eeb10(o, o->t[prev].x10, o->leader);
         } else {
             V4 p;
             fn_801ef5e0(&o->t[prev], &p);
-            r = fn_801ef2d4(o, &p, o->xe0);
+            r = fn_801ef2d4(o, &p, o->leader);
         }
         if (r) {
-            fn_801ef694(&o->t[o->xe4], r, o->xe0);
+            fn_801ef694(&o->t[o->index], r, o->leader);
             o->b108 = 0;
-            o->xec++;
+            o->hits++;
         } else {
             fn_801eebd0(o);
         }
         V4 p2;
-        fn_801ef5e0(&o->t[o->xe4], &p2);
+        fn_801ef5e0(&o->t[o->index], &p2);
         fn_8015a14c(0x41, &p2, 0);
-        o->xe8++;
-        if ((o->xe8 > 100 || o->xec > 50) && o->xf4) {
+        o->steps++;
+        if ((o->steps > 100 || o->hits > 50) && o->active) {
             fn_8020182c(&D_803d6c24[1]);
-            o->xf4 = 0;
+            o->active = 0;
         }
-        o->xe4 = fn_801ef5c0(o, o->xe4);
+        o->index = fn_801ef5c0(o, o->index);
     }
     FUN_801ef498(o);
 }

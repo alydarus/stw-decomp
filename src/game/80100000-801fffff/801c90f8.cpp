@@ -1,4 +1,4 @@
-/* 801c90f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c90f8 */
+/* 801c90f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c90f8; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -205,8 +205,8 @@ struct Z {
     virtual void e80();
     virtual void v81(X *);
 };
-struct P { char p[0x450]; char x450[0xf4]; Z *x544; };
-struct O { int x0; P *x4; char p8[0x10 - 8]; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *x2c; int x30; };
+struct P { char p[0x450]; char path[0xf4]; Z *order_next; };
+struct O { int x0; P *owner; char p8[0x10 - 8]; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *x2c; int x30; };
 extern char D_803c8678[];
 extern "C" void fn_801c87d0(O *);
 extern "C" void fn_801bda40(void *, P *, int, float, int);
@@ -218,11 +218,11 @@ extern "C" void fn_801c90f8(O *o) {
         return;
     }
     o->b28 = 0;
-    o->x4->x544->v81(x);
+    o->owner->order_next->v81(x);
     o->x2c = (Y *)x;
     if (o->x30 != 2) fn_801c87d0(o);
-    fn_801bda40(D_803c8678, o->x4, 0, 30.0f, o->x10);
+    fn_801bda40(D_803c8678, o->owner, 0, 30.0f, o->x10);
     fn_801c87d0(o);
-    fn_8008cbc8(o->x4->x450, o->x2c->v36(), 0);
+    fn_8008cbc8(o->owner->path, o->x2c->v36(), 0);
     o->x30 = 2;
 }

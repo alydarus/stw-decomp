@@ -12,8 +12,8 @@ typedef struct Pth { V4 *keys; V3 *pos; f32 x8; u16 xc; u16 xe; f32 x10, x14, x1
 typedef struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Bits;
 typedef struct Sub { char pad[0x620]; u32 *x620; } Sub;
 typedef struct Obj {
-    char p0[0x24]; V4 x24; char p34[0x50 - 0x34]; f32 x50; char p54[0xc4 - 0x54]; u32 xc4;
-    char pc8[0x188 - 0xc8]; Sub *x188; char p18c[0x1c4 - 0x18c]; u8 x1c4; char p1c5[0x233 - 0x1c5];
+    char p0[0x24]; V4 vel; char p34[0x50 - 0x34]; f32 yaw; char p54[0xc4 - 0x54]; u32 char_type;
+    char pc8[0x188 - 0xc8]; Sub *skeleton; char p18c[0x1c4 - 0x18c]; u8 yaw_changed; char p1c5[0x233 - 0x1c5];
     Bits b233; Bits b234; char p235; Bits b236; char p237[0x240 - 0x237]; u8 x240; char p241[0x30c - 0x241]; Bits b30c;
 } Obj;
 typedef struct Self { char p0[4]; Obj *obj; char p8[8]; int idx; char p14[4]; u8 *data; } Self;
@@ -123,9 +123,9 @@ void fn_801da984(Self *self)
         p += 0x18;
         if (n != 0) {
             Obj *o = self->obj;
-            u32 *q = self->obj->x188->x620;
+            u32 *q = self->obj->skeleton->x620;
             u32 c = q ? *q : 0;
-            if (c == 0) o->x188->x620 = (u32 *)a;
+            if (c == 0) o->skeleton->x620 = (u32 *)a;
         }
         if (len != 0) {
             if (strncmp("ANIM_METADATA_CUTSCENE", p, strlen("ANIM_METADATA_CUTSCENE")) == 0) {
@@ -161,7 +161,7 @@ void fn_801da984(Self *self)
                 self->obj->b233.b1 = 0;
                 o = self->obj;
                 /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores an unwritten FPR to x24.w (fix for PC port) */
-                o->x24.x = 0.0f; o->x24.y = 0.0f; o->x24.z = 0.0f; o->x24.w = w;
+                o->vel.x = 0.0f; o->vel.y = 0.0f; o->vel.z = 0.0f; o->vel.w = w;
                 self->obj->b30c.b1 = 1;
             }
             fn_8001e704(self, (V3 *)&v);
@@ -169,8 +169,8 @@ void fn_801da984(Self *self)
             {
                 Obj *o = self->obj;
                 f32 still = 0.0f;
-                if (o->x50 != still) o->x1c4 = 1;
-                o->x50 = still;
+                if (o->yaw != still) o->yaw_changed = 1;
+                o->yaw = still;
             }
         }
         a->n = n;
@@ -186,7 +186,7 @@ void fn_801da984(Self *self)
             }
         }
         {
-            short id = fn_8003b3a8(self->obj->xc4, CUTSCENE_CLIP + self->idx);
+            short id = fn_8003b3a8(self->obj->char_type, CUTSCENE_CLIP + self->idx);
             b = sda13_m7790[id];
         }
         b->xe = flag & 1;

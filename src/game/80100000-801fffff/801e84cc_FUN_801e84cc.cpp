@@ -1,4 +1,4 @@
-/* FUN_801e84cc @ 801e84cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
+/* FUN_801e84cc @ 801e84cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Xbox partner 0xf1d80: the player position is copied to a local first (4 dwords, pos plus its 4th lane), then
    d = target pos - that copy (V4 operator- by value, 0x1ad760) and its length; ok is a byte on the Xbox (shr 6 / not / and 1),
    here a bool: assigned from (b6 == 0) and from b6 && !b3, which gives the DOL's unmasked word stores and its low-byte tests.
@@ -39,10 +39,10 @@ struct Health { BattleStats *stats; Character *owner; char p8[2]; s16 hp; };
 struct Character {
     char p[0x14]; V4 pos; char p24[0x239 - 0x24]; B8 flags239; char p23a[0x310 - 0x23a]; Health health;
 };
-struct Gun : VO { char p4[2]; u16 x6; char p8[0x1c - 8]; u8 x1c; };
-struct Tgt : VO { char p4[0x20 - 4]; Character *x20; };
-struct O { char p[0x28]; Tgt *x28; void *x2c; Gun *x30; B8 x34; char p35[0xb98 - 0x35]; int xb98; f32 xb9c; f32 xba0; };
-struct T0 { f32 x0; f32 x4; f32 x8; };
+struct Gun : VO { char p4[2]; u16 uid; char p8[0x1c - 8]; u8 x1c; };
+struct Tgt : VO { char p4[0x20 - 4]; Character *owner; };
+struct O { char p[0x28]; Tgt *x28; void *x2c; Gun *x30; B8 flags; char p35[0xb98 - 0x35]; int xb98; f32 xb9c; f32 xba0; };
+struct T0 { f32 now; f32 step; f32 x8; };
 struct EntityManager;
 extern "C" T0 D_80360434;
 extern "C" Character *sda_m7708;
@@ -61,14 +61,14 @@ void FUN_801e84cc(O *o) {
     static f32 l20 = 20.0f;
     static f32 l30 = 30.0f;
     static f32 l12 = 12.0f;
-    if (o->x34.b5 && o->x28) {
+    if (o->flags.b5 && o->x28) {
         Character *t;
         bool ok = false;
         int k = 1;
         f32 len;
-        o->xb9c += D_80360434.x4;
-        o->xba0 += D_80360434.x4;
-        t = o->x28->x20;
+        o->xb9c += D_80360434.step;
+        o->xba0 += D_80360434.step;
+        t = o->x28->owner;
         V4 pp = sda_m7708->pos;
         V4 d = t->pos - pp;
         len = My_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
@@ -79,17 +79,17 @@ void FUN_801e84cc(O *o) {
                 k = 4 - (t->health.hp * 4) / t->health.stats->max_health;
                 if (k == 0) k++;
             }
-            if (ok && !o->x34.b4 && o->x2c) {
+            if (ok && !o->flags.b4 && o->x2c) {
                 fn_801ea25c(o->x2c, 0, k);
                 o->xba0 = 0.0f;
             }
             if (o->xb9c > l20) {
-                o->x34.b6 = 0;
-                o->x34.b3 = 1;
+                o->flags.b6 = 0;
+                o->flags.b3 = 1;
                 if (!o->x30) o->x30 = fn_8006a260(&D_8035b330, D_80302e90 + 0x172, 0);
                 if (o->x30) {
                     o->x30->s35();
-                    if (!o->x30->x1c) fn_80066f40(&D_8035b330, o->x30->x6, o);
+                    if (!o->x30->x1c) fn_80066f40(&D_8035b330, o->x30->uid, o);
                 }
                 o->x28->s35();
                 o->xb98 = 1;
@@ -100,20 +100,20 @@ void FUN_801e84cc(O *o) {
                 ok = t->flags239.b6 == 0;
                 if (d.y < 0.0f || fn_80012ad0(&d.y) > 0.5f * len || len < 40.0f) ok = false;
             }
-            if (ok && !o->x34.b4 && o->x2c) o->xba0 = 0.0f;
+            if (ok && !o->flags.b4 && o->x2c) o->xba0 = 0.0f;
             if (o->xb9c > l30) {
-                o->x34.b6 = 0;
-                o->x34.b3 = 0;
+                o->flags.b6 = 0;
+                o->flags.b3 = 0;
                 o->x28->s35();
                 o->xb98 = 2;
                 o->xb9c = 0.0f;
             }
         } else if (o->xb98 == 2) {
             if (o->xba0 > l15) {
-                ok = o->x34.b6 && !o->x34.b3;
+                ok = o->flags.b6 && !o->flags.b3;
                 if (d.y < 0.0f || fn_80012ad0(&d.y) > 0.5f * len || len < 40.0f) ok = false;
             }
-            if (ok && !o->x34.b4 && o->x2c) {
+            if (ok && !o->flags.b4 && o->x2c) {
                 fn_801ea25c(o->x2c, 0, 1);
                 o->xba0 = 0.0f;
             }

@@ -1,4 +1,4 @@
-/* 801f36a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Attack__1OFP1Pi */
+/* 801f36a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Attack__1OFP1Pi; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -28,11 +28,11 @@ struct O {
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void go(V4 *, P *, int, int); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void aim(V4 *, P *, V4 *);
-    char p4[0x20 - 4]; A *x20; char p24; u8 x25;
+    char p4[0x20 - 4]; A *camera; char p24; u8 x25;
     u8 near(P *p, int c);
     bool tryhit(P *p, V4 *t) {
         u8 h = 1;
-        if (!x20->x60->hit(p, t, 2.7f)) h = 0;
+        if (!camera->x60->hit(p, t, 2.7f)) h = 0;
         if (h) { go(t, p, 2, 1); return true; }
         return false;
     }
@@ -56,7 +56,7 @@ struct O {
 };
 u8 O::Attack(P *p, int c) {
     u8 res = 0;
-    if (x20->x60->busy()) return 0;
+    if (camera->x60->busy()) return 0;
     if (gbusy(&D_8038d3c8)) return 0;
     if (near(p, c)) res = 1;
     if (turn(p)) res = 1;

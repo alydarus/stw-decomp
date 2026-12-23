@@ -1,4 +1,4 @@
-/* 801f279c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f279c */
+/* 801f279c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f279c; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -61,8 +61,8 @@ struct Obj {
 };
 typedef struct { char p[0x5c]; Obj *x5c; Obj *x60; } Sub;
 typedef struct {
-    char p[0x20]; Sub *x20; char p24[0x28 - 0x24]; f32 x28, x2c, x30; char p34[4]; f32 x38, x3c; f32 x40, x44, x48; char p4c[4];
-    f32 x50, x54; char p58[0xbc - 0x58]; f32 xbc;
+    char p[0x20]; Sub *camera; char p24[0x28 - 0x24]; f32 x28, x2c, x30; char p34[4]; f32 x38, x3c; f32 x40, x44, x48; char p4c[4];
+    f32 x50, x54; char p58[0xbc - 0x58]; f32 pivot_x;
 } O;
 extern "C" Fl D_803a64dc;
 /* each panel follows the 0xc bytes of its destructor record; 801f3258 sets up the first three (803cc9b4, 803cca6c, 803ccb24), init() the last */
@@ -112,8 +112,8 @@ static inline bool Held5(int pad) { return D_80385970[pad].f1.b5 && D_80385940[p
 extern "C" void fn_801f279c(O *o);
 void fn_801f279c(O *o) {
     if (D_803a64dc.x66) {
-        int trans = o->x20->x5c->f34() ? 1 : 0;
-        u8 clip = o->x20->x60->f14();
+        int trans = o->camera->x5c->f34() ? 1 : 0;
+        u8 clip = o->camera->x60->f14();
         fn_800ec86c(&clipPanel, "clip:%d  trans:%d", clip ? 1 : 0, trans);
         {
             f32 y = o->x3c, x = o->x38;
@@ -145,7 +145,7 @@ void fn_801f279c(O *o) {
         }
         sda_m7ce0 = clamp(sda_m7ce0, -2.0f, 2.0f);
         fn_800ec86c(&valuePanel, "%1.2f", sda_m7ce0);
-        fn_801f48d4(&o->xbc, 6.05f, sda_m7ce0, 14.0f);
+        fn_801f48d4(&o->pivot_x, 6.05f, sda_m7ce0, 14.0f);
     }
 }
 

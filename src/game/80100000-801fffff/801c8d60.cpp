@@ -1,4 +1,4 @@
-/* 801c8d60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c8d60 */
+/* 801c8d60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c8d60; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -22,11 +22,11 @@ struct Stats {
     float TurnStep() const { return 4.0f * (turnRate * D_80360434[1]); }
 };
 typedef struct { float x, y, z, w; } V4;
-typedef struct E { char p[0x14]; float x14[3]; char p20[0x50 - 0x20]; float x50; char p54[0x1c4 - 0x54]; u8 x1c4;
-    char p1c5[0x310 - 0x1c5]; Stats *stats; char p314[0x450 - 0x314]; char x450[0x4c6 - 0x450]; F8 f4c6; F8 f4c7; char p4c8[0x4e0 - 0x4c8]; int x4e0; char p4e4[0x4fa - 0x4e4]; u8 x4fa; u8 x4fb; } E;
-typedef struct Q { unsigned int x0; char p4[0x78 - 4]; unsigned int *x78; char p7c[0x82 - 0x7c]; u16 x82; unsigned int x84; } Q;
+typedef struct E { char p[0x14]; float pos[3]; char p20[0x50 - 0x20]; float yaw; char p54[0x1c4 - 0x54]; u8 yaw_changed;
+    char p1c5[0x310 - 0x1c5]; Stats *stats; char p314[0x450 - 0x314]; char path[0x4c6 - 0x450]; F8 f4c6; F8 f4c7; char p4c8[0x4e0 - 0x4c8]; int x4e0; char p4e4[0x4fa - 0x4e4]; u8 x4fa; u8 x4fb; } E;
+typedef struct Q { unsigned int stream; char p4[0x78 - 4]; unsigned int *owner; char p7c[0x82 - 0x7c]; u16 busy; unsigned int handle; } Q;
 struct Y { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *pos(); };
-typedef struct S { char p[4]; E *x4; char p8[0x28 - 8]; u8 x28; char p29[3]; Y *x2c; int x30;
+typedef struct S { char p[4]; E *owner; char p8[0x28 - 8]; u8 x28; char p29[3]; Y *x2c; int x30;
     unsigned int x34; unsigned int x38; F8 f3c; char p3d[3]; Q **x40; } S;
 extern "C" char D_8038f4f4[];
 extern "C" u8 fn_80264810(Q *);
@@ -40,17 +40,17 @@ static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
 }
 static inline float wrap(float n) { return n - 6.2831855f * (float)rnd(n / 6.2831855f); }
-static inline float get_yaw(const E *e) { return e->x50; }
+static inline float get_yaw(const E *e) { return e->yaw; }
 static inline void set_yaw(E *e, float v) {
     float old = get_yaw(e);
-    if (old != v) e->x1c4 = 1;
-    e->x50 = v;
+    if (old != v) e->yaw_changed = 1;
+    e->yaw = v;
 }
 static inline u8 qplay(Q *q, unsigned int *id) {
     unsigned int v = *id;
     u8 r = 0;
-    if (id == q->x78 && v == q->x84) {
-        if (q->x82 != 0 || (q->x0 != 0 && fn_80264810(q))) r = 1;
+    if (id == q->owner && v == q->handle) {
+        if (q->busy != 0 || (q->stream != 0 && fn_80264810(q))) r = 1;
     }
     return r;
 }
@@ -64,19 +64,19 @@ static inline u8 playing(S *s) {
 extern "C" void fn_801c8d60(S *s) {
     float dx, dz;
     if (s->x38 != 0 && playing(s)) {
-        fn_8018072c(&s->x34, s->x4->x14);
+        fn_8018072c(&s->x34, s->owner->pos);
     }
     {
-        E *e = s->x4;
+        E *e = s->owner;
         V4 *p = s->x2c->pos();
-        dz = p->z - e->x14[2];
-        dx = p->x - e->x14[0];
+        dz = p->z - e->pos[2];
+        dx = p->x - e->pos[0];
         if (dx * dx + dz * dz < 9.0f) {
-            e = s->x4;
-            fn_800e309c(D_8038f4f4, e->x450);
+            e = s->owner;
+            fn_800e309c(D_8038f4f4, e->path);
             e->x4fb = 0;
             e->x4fa = 0;
-            fn_8008ad54(e->x450, 0);
+            fn_8008ad54(e->path, 0);
             e->f4c6.a3 = 0;
             e->f4c6.a6 = 0;
             e->f4c6.a5 = 1;
@@ -96,10 +96,10 @@ extern "C" void fn_801c8d60(S *s) {
         q.y = p->y;
         q.z = p->z;
         q.w = p->w;
-        fn_8008cd7c(s->x4->x450, &q, 0.1f);
-        e = s->x4;
-        dz = q.z - e->x14[2];
-        dx = q.x - e->x14[0];
+        fn_8008cd7c(s->owner->path, &q, 0.1f);
+        e = s->owner;
+        dz = q.z - e->pos[2];
+        dx = q.x - e->pos[0];
         if (e->x4fb == 0) {
             s->x30 = 1;
         } else {
@@ -117,8 +117,8 @@ extern "C" void fn_801c8d60(S *s) {
     }
     {
         float t = (float)fn_802d1ea0(dx, dz);
-        E *e = s->x4;
-        float cur = e->x50;
+        E *e = s->owner;
+        float cur = e->yaw;
         float d = wrap(t - cur);
         if (d < -e->stats->TurnStep()) d = -e->stats->TurnStep();
         else if (d > e->stats->TurnStep()) d = e->stats->TurnStep();

@@ -1,4 +1,4 @@
-/* FUN_801ce1e4 @ 801ce1e4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, from a Kimi k3.1-pro draft) */
+/* FUN_801ce1e4 @ 801ce1e4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, from a Kimi k3.1-pro draft); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Xbox pair 0x6bb70: case 0 is operator- 0x1ad760, y = 0, normalize 0x1ad8b0, operator*= 0x1ad2e0, operator+ 0x1ad720, operator- again, len 0x1ad980, then operator* / operator/ 0x1ad7a0/0x1ad7e0. */
 /* sqrt is MSL <cmath> std::sqrt(float) -> ::sqrtf, one inline level more than ::sqrtf alone: Xbox normalize 0x1ad8b0 and len 0x1ad980 each take the root themselves, and in GC the fpclassify words of the two roots sit at 0xc then 8 (801ce320, 801ce458), which needs both roots at the same inline depth. */
 /* ORIGINAL READS UNSET VALUE: V4(x, y, z) leaves w unset (Xbox 0x1ad190 writes three floats) and q / pos + e carry it to 8001e704, which copies four floats. */
@@ -45,7 +45,7 @@ struct Owner {
     char p19c[0x1ac - 0x19c];
     int anim_id;
     char p1b0[0x1c4 - 0x1b0];
-    u8 x1c4;
+    u8 yaw_changed;
     char p1c5[0x310 - 0x1c5];
     Health health;
     char p354[0x5d0 - 0x354];
@@ -54,7 +54,7 @@ struct Owner {
     /* Xbox 0x6be4b..0x6be60: marks +0x194 only when the heading changes */
     void setYaw(f32 a) {
         if (yaw != a) {
-            x1c4 = 1;
+            yaw_changed = 1;
         }
         yaw = a;
     }
@@ -62,7 +62,7 @@ struct Owner {
 };
 struct D {
     B8 x0;
-    Owner *x4;
+    Owner *owner;
     char p8[0x14 - 8];
     VO *x14;
     int x18;
@@ -87,18 +87,18 @@ void FUN_8009f538(Health *h);
 }
 
 extern "C" void FUN_801ce1e4(D *a) {
-    Owner *o = a->x4;
+    Owner *o = a->owner;
     Anim *an = o->anim();
     u8 turn = 0;
     switch (a->x20) {
     case 0: {
         V4 p = *reinterpret_cast<V4 *>(a->x14->s36());
-        V4 d = a->x4->pos - p;
+        V4 d = a->owner->pos - p;
         d.y = 0.0f;
         d.normalize();
         d *= fabsf_ptr(&an->x28);
         V4 q = p + d;
-        V4 e = q - a->x4->pos;
+        V4 e = q - a->owner->pos;
         e.y = 0.0f;
         f32 l = e.len();
         if (l < 0.05f) {
@@ -106,20 +106,20 @@ extern "C" void FUN_801ce1e4(D *a) {
             a->x20 = 1;
         } else {
             e = e * sda_m7d40 / l;
-            Character_set_move_goal(a, a->x4->pos + e);
+            Character_set_move_goal(a, a->owner->pos + e);
         }
     }
     case 1:
-        o = a->x4;
+        o = a->owner;
         an = o->anim();
         if (o->anim_time >= 0.05f * (f32)an->x31) {
             a->x20 = 2;
             turn = 0;
-            EntityManager_trigger(D_8035b330, a->x18, a->x4);
-            FUN_800494d0(a->x4, a->x1c, 1);
-            near_ring_post_cond3(&a->x4->health, 1);
-            FUN_8009f538(&a->x4->health);
-            a->x4->flags5d0.b3 = 0;
+            EntityManager_trigger(D_8035b330, a->x18, a->owner);
+            FUN_800494d0(a->owner, a->x1c, 1);
+            near_ring_post_cond3(&a->owner->health, 1);
+            FUN_8009f538(&a->owner->health);
+            a->owner->flags5d0.b3 = 0;
         } else {
             turn = 1;
         }
@@ -133,8 +133,8 @@ extern "C" void FUN_801ce1e4(D *a) {
     }
     if (turn) {
         V4 *p = reinterpret_cast<V4 *>(a->x14->s36());
-        f32 ang = atan2(p->x - a->x4->pos.x, p->z - a->x4->pos.z);
-        Owner *e = a->x4;
+        f32 ang = atan2(p->x - a->owner->pos.x, p->z - a->owner->pos.z);
+        Owner *e = a->owner;
         f32 d = wrap(ang - e->yaw, 6.2831855f);
         f32 lim = e->health.stats->target_angular_velocity * D_80360434[1];
         if (d > lim) {
@@ -142,6 +142,6 @@ extern "C" void FUN_801ce1e4(D *a) {
         } else if (d < -lim) {
             d = -lim;
         }
-        a->x4->setYaw(wrap(d + e->yaw, 6.2831855f));
+        a->owner->setYaw(wrap(d + e->yaw, 6.2831855f));
     }
 }

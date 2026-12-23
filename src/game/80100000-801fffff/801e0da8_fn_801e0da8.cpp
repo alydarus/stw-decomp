@@ -1,4 +1,4 @@
-/* fn_801e0da8 @ 801e0da8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_801e0da8 @ 801e0da8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Reads the events of all kinds: 0x1000000 hands the payload to fn_801e1190 or fn_801e1128,
  * 0x80000 copies the byte to bit 0x80 of +0xde, 8/5 clears +0xb0, 4 counts +0xd4 while +0xc0 is null.
  * Xbox 0x000b5200 has the same switch.
@@ -108,11 +108,11 @@ typedef struct {
 
 typedef struct {
     char p0[0x28];
-    EvH *x28;
+    EvH *manager;
     char p2c[0xb0 - 0x2c];
-    void *xb0;
+    void *order;
     char pb4[0xc0 - 0xb4];
-    void *xc0;
+    void *pickup;
     char pc4[0xd4 - 0xc4];
     f32 xd4;
     char pd8[0xde - 0xd8];
@@ -125,7 +125,7 @@ extern void fn_801e1128(O801e0da8 *, void *);
 void fn_801e0da8(O801e0da8 *o) {
     Ev *e;
 
-    for (e = evq_first(&o->x28->x8, 0); e != 0; e = evq_next(&o->x28->x8)) {
+    for (e = evq_first(&o->manager->x8, 0); e != 0; e = evq_next(&o->manager->x8)) {
         switch (e->xc) {
         case 0x1000000:
             if (e->x4.b) {
@@ -139,11 +139,11 @@ void fn_801e0da8(O801e0da8 *o) {
             break;
         case 8:
             if (e->x4.i == 5) {
-                o->xb0 = 0;
+                o->order = 0;
             }
             break;
         case 4:
-            if (o->xc0 == 0) {
+            if (o->pickup == 0) {
                 o->xd4 += 1.0f;
             }
             break;

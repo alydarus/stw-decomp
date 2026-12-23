@@ -1,4 +1,4 @@
-/* 801e1c5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e1c5c */
+/* 801e1c5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e1c5c; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -22,19 +22,19 @@ typedef struct T {
 } T;
 typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
 typedef struct X { char p[0x24c]; BF x24c; } X;
-typedef struct A { char p[8]; T t; char pe0[0xfc - 0xe0]; X *xfc; char p100[0x118 - 0x100]; float x118; } A;
-typedef struct P { char p[0x50]; float x50; char p54[0x254 - 0x54]; int x254; char p258[0x320 - 0x258]; float x320; char p324[0x350 - 0x324]; u8 x350; char p351[0x444 - 0x351]; u8 x444; } P;
-typedef struct C { char p[0x234]; BF x234; char p235[0x23a - 0x235]; BF x23a; char p23b[0x310 - 0x23b]; char x310[0x564 - 0x310]; void *x564; char p568[4]; BF x56c; char p56d[0x5d1 - 0x56d]; BF x5d1; } C;
+typedef struct A { char p[8]; T t; char pe0[0xfc - 0xe0]; X *character; char p100[0x118 - 0x100]; float frame_time; } A;
+typedef struct P { char p[0x50]; float yaw; char p54[0x254 - 0x54]; int activity_id; char p258[0x320 - 0x258]; float dist2; char p324[0x350 - 0x324]; u8 retaliate_level; char p351[0x444 - 0x351]; u8 x444; } P;
+typedef struct C { char p[0x234]; BF flags234; char p235[0x23a - 0x235]; BF flags23a; char p23b[0x310 - 0x23b]; char x310[0x564 - 0x310]; void *ladder; char p568[4]; BF mount; char p56d[0x5d1 - 0x56d]; BF flags5d1; } C;
 typedef struct D { char p[0x450]; char x450[0x4fb - 0x450]; u8 x4fb; } D;
-typedef struct S { char p[0x24]; D *x24; char p28[4]; void *x2c; char p30[0x40 - 0x30]; char x40[0x50 - 0x40]; C *x50; char p54[0x65 - 0x54]; BF x65; BF x66; } S;
+typedef struct S { char p[0x24]; D *character; char p28[4]; void *target; char p30[0x40 - 0x30]; char x40[0x50 - 0x40]; C *x50; char p54[0x65 - 0x54]; BF x65; BF x66; } S;
 typedef struct O {
     char p[0x28];
-    A *x28;
-    P *x2c;
+    A *manager;
+    P *leader;
     char p30[4];
-    S *x34;
+    S *steering;
     char p38[4];
-    C *x3c;
+    C *target;
     char p40[4];
     int x44;
     float x48;
@@ -106,20 +106,20 @@ static inline Ent *alloc(T *t, int m) {
 static inline u8 on(D *d) { return d->x4fb; }
 static inline u8 busy(C *c) {
     u8 r = 0;
-    if (c->x564 != 0 && !c->x56c.b2) r = 1;
+    if (c->ladder != 0 && !c->mount.b2) r = 1;
     return r;
 }
 void fn_801e1c5c(O *o) {
-    if (chk(o->x28, 6)) fn_801e22b8(o);
-    if (o->x3c != 0 && o->x44 != 0) {
-        int k = o->x2c->x444;
-        if (k < 8) fn_800a1d80(o->x3c->x310, k);
+    if (chk(o->manager, 6)) fn_801e22b8(o);
+    if (o->target != 0 && o->x44 != 0) {
+        int k = o->leader->x444;
+        if (k < 8) fn_800a1d80(o->target->x310, k);
     }
     switch (o->x44) {
     case 1:
-        o->x48 -= o->x28->x118;
-        if (o->x48 <= 0.0f && o->x2c->x320 < sda2_m4ad8) {
-            A *a = o->x28;
+        o->x48 -= o->manager->frame_time;
+        if (o->x48 <= 0.0f && o->leader->dist2 < sda2_m4ad8) {
+            A *a = o->manager;
             T *t = &a->t;
             Ent *e;
             {
@@ -139,18 +139,18 @@ void fn_801e1c5c(O *o) {
         break;
     case 2: {
         float d = sda2_m4ad4;
-        if (o->x2c->x320 < sda2_m4ad8 && FUN_801ca6f4(o->x2c, sda2_m4ad0, o->x2c->x50, o->x3c, &d)) {
+        if (o->leader->dist2 < sda2_m4ad8 && FUN_801ca6f4(o->leader, sda2_m4ad0, o->leader->yaw, o->target, &d)) {
             fn_801e2230(o, 3);
             o->x48 = sda2_m4b38;
         } else {
             fn_801e2230(o, 1);
             if (d > sda2_m4b38) {
-                S *s = o->x34;
+                S *s = o->steering;
                 s->x65.b0 = 1;
                 s->x65.b1 = 1;
                 {
                     u8 v;
-                    if (s->x66.b3) v = 1; else v = on(s->x24);
+                    if (s->x66.b3) v = 1; else v = on(s->character);
                     if (v) return;
                 }
                 {
@@ -160,13 +160,13 @@ void fn_801e1c5c(O *o) {
                     q = s->x40;
                     s->x66.b2 = 0;
                     c = s->x50;
-                    if (c && c->x23a.b3) {
+                    if (c && c->flags23a.b3) {
                         s->x66.b2 = 1;
-                        fn_80127174(s->x2c);
-                    } else if (c && c->x234.b0 && !busy(c) && !c->x5d1.b2) {
+                        fn_80127174(s->target);
+                    } else if (c && c->flags234.b0 && !busy(c) && !c->flags5d1.b2) {
                         s->x66.b3 = 1;
                     } else if (c) {
-                        fn_8008c880(s->x24->x450, q, c);
+                        fn_8008c880(s->character->x450, q, c);
                     }
                 }
             }
@@ -177,12 +177,12 @@ void fn_801e1c5c(O *o) {
         break;
     case 4: {
         u8 ok = 1;
-        BF *b = &o->x28->xfc->x24c;
+        BF *b = &o->manager->character->x24c;
         if (!b->b2 && !b->b1) ok = 0;
-        if (ok || o->x2c->x254 != 0xc0) {
+        if (ok || o->leader->activity_id != 0xc0) {
             float a, r;
             fn_801e2230(o, 1);
-            a = sda2_m4acc * (float)o->x2c->x350;
+            a = sda2_m4acc * (float)o->leader->retaliate_level;
             r = fn_80206100(&sda_m6630);
             r *= a;
             o->x48 = sda2_m4b1c * a + sda2_m4b1c * r;

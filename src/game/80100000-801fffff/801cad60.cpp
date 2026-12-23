@@ -1,4 +1,4 @@
-/* 801cad60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cad60 */
+/* 801cad60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cad60; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -20,18 +20,18 @@ struct V4 {
     f32 len2() const { return x * x + y * y + z * z; }
 };
 struct N { char p[0xc]; f32 xc; char p10[0xc]; f32 x1c; char p20[0xc]; f32 x2c; char p30[0x10]; };
-struct Y { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[8]; u8 x62d; };
+struct Y { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map; char p625[8]; u8 x62d; };
 struct B65 { u8 a : 6, f : 1, g : 1; };
 struct S108 { char p[0x65]; B65 x65; };
 struct S { char p[0xc0]; void *xc0; };
 struct C { u8 x0; char p1[0xfc - 1]; S *xfc; char p100[4]; void *x104; S108 *x108; };
 struct F233 { u8 a : 1, f : 1, r : 6; };
 struct E {
-    char p0[0x14]; f32 x, y, z; char p20[0x50 - 0x20]; f32 x50; char p54[0x100 - 0x54]; E *x100; char p104[0x188 - 0x104];
-    Y *x188; N *x18c; char p190[0x232 - 0x190]; u8 team; int Team() const { return team; } F233 x233; char p234[0x548 - 0x234]; C *x548;
+    char p0[0x14]; f32 x, y, z; char p20[0x50 - 0x20]; f32 yaw; char p54[0x100 - 0x54]; E *x100; char p104[0x188 - 0x104];
+    Y *skeleton; N *bone_matrices; char p190[0x232 - 0x190]; u8 team; int Team() const { return team; } F233 flags233; char p234[0x548 - 0x234]; C *combat_mgr;
     char p54c[0x61c - 0x54c]; E *x61c;
 };
-struct O { char p[4]; E *x4; char p8[8]; E *x10; char p14[0x28 - 0x14]; f32 x28; };
+struct O { char p[4]; E *owner; char p8[8]; E *target; char p14[0x28 - 0x14]; f32 x28; };
 extern "C" {
 extern f32 D_804782E0[];
 
@@ -75,13 +75,13 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 static inline N *curn(E *e) {
-    Y *y = e->x188;
-    N *b = e->x18c;
+    Y *y = e->skeleton;
+    N *b = e->bone_matrices;
     u8 i;
     if (!y) i = 0;
     else {
         i = y->x62d;
-        if (i >= y->x4) i = y->x624;
+        if (i >= y->bone_count) i = y->bone_map;
     }
     return &b[(signed char)i];
 }
@@ -95,7 +95,7 @@ static inline void Muzzle(E *me, V4 &p) {
     p.z = n->x2c;
     static f32 off = -0.25f;
     V4 o1(0.0f, 0.0f, off);
-    V4 o2 = RotV(o1, me->x50);
+    V4 o2 = RotV(o1, me->yaw);
     p.x += o2.x;
     p.y += o2.y;
     p.z += o2.z;
@@ -105,9 +105,9 @@ typedef unsigned int u32;
 static inline u32 hostile(int team, int other) { return (1 << team) & D_8038ca98[(u8)other]; }
 static inline void Nrm(V4 &v, f32 l) { f32 s = 1.0f / l; v.x *= s; v.y *= s; v.z *= s; }
 void fn_801cad60(O *o) {
-    E *t = o->x10;
+    E *t = o->target;
     if (t) {
-        V4 d(t->x - o->x4->x, t->y - o->x4->y, t->z - o->x4->z);
+        V4 d(t->x - o->owner->x, t->y - o->owner->y, t->z - o->owner->z);
         f32 len = My_sqrtf(d.len2());
         Nrm(d, len);
         V4 q;
@@ -115,7 +115,7 @@ void fn_801cad60(O *o) {
         C *cc;
         u8 i, cnt;
         V4 p;
-        Muzzle(o->x4, p);
+        Muzzle(o->owner, p);
         {
             f32 dist = 4.5f;
             f32 mx = d.x * dist;
@@ -129,22 +129,22 @@ void fn_801cad60(O *o) {
         for (i = 0; i < cnt; i++) {
             E *e;
             for (e = list[i]->x100; e != 0; e = e->x61c) {
-                if (e != o->x4 && !e->x233.f) {
+                if (e != o->owner && !e->flags233.f) {
                     V4 v(e->x - p.x, e->y - p.y, e->z - p.z);
                     f32 r = o->x28;
                     f32 d2 = v.len2();
                     if ((!(r > 0.0f) || !(d2 > r * r)) && d2 < 81.0f) {
                         f32 l = My_sqrtf(d2);
-                        cc = e->x548;
+                        cc = e->combat_mgr;
                         Nrm(v, l);
                         f32 dot = v.x * d.x + v.z * d.z;
-                        if (cc && !hostile(e->team, o->x4->Team())) {
+                        if (cc && !hostile(e->team, o->owner->Team())) {
                             if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
                                 if (cc->x0 && cc->xfc->xc0 == 0) {
                                     u8 b = 0;
                                     if (sda_m7068[1] || sda_m7068[0]) b = 1;
                                     if (!b) {
-                                        fn_80134e9c(cc->x108, o->x4, 0.2f);
+                                        fn_80134e9c(cc->x108, o->owner, 0.2f);
                                         fn_80127128(cc->x104);
                                     }
                                 }

@@ -1,12 +1,13 @@
-/* 801bbe20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bbe20 */
+/* 801bbe20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bbe20; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Emitter of projectiles.cpp: sprite pool, projectiles (E) and launch constants, then a second pool, named as in 801bb320. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct E { char p[0x60]; int x60; char p64[0xc]; int x70; signed char x74; char p75[3]; } E;
+typedef struct E { char p[0x60]; int kind; char p64[0xc]; int effect; signed char slot; char p75[3]; } E;
 typedef struct H { void *x0; } H;
 typedef struct T {
-    u32 x0; int x4; int x8; void *xc; E *x10; int x14; int x18; int x1c; int x20; float x24; float x28;
-    char *x2c; H *x30; u32 x34; int x38; int x3c; void *x40; int x44;
+    u32 count; int kind; int used; void *sprites; E *items; int free; int list; int live; int size; float life; float gravity;
+    char *vtbl; H *vectors; u32 count2; int kind2; int used2; void *sprites2; int next2;
 } T;
 extern char D_8032f950[];
 static const char *const pre_[] = {
@@ -43,49 +44,49 @@ T *fn_801bbe20(T *t) {
     u32 i;
     u32 n;
     H *h;
-    t->x0 = 0x28;
-    t->x4 = 0x1b;
-    t->x8 = 0;
-    t->xc = 0;
-    n = t->x0;
-    t->xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
-    for (i = 0; i < t->x0; i++) {
+    t->count = 0x28;
+    t->kind = 0x1b;
+    t->used = 0;
+    t->sprites = 0;
+    n = t->count;
+    t->sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    for (i = 0; i < t->count; i++) {
     }
-    t->x2c = D_8032f998;
+    t->vtbl = D_8032f998;
     {
     float a = (3e+01f);
     float b = (0.0f);
-    t->x10 = 0;
-    t->x14 = 0;
-    t->x18 = 0;
-    t->x1c = 0;
-    t->x20 = 0x28;
-    t->x24 = a;
-    t->x28 = b;
+    t->items = 0;
+    t->free = 0;
+    t->list = 0;
+    t->live = 0;
+    t->size = 0x28;
+    t->life = a;
+    t->gravity = b;
     }
-    t->x10 = __construct_new_array(fn_80268b30(0x12d0, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
+    t->items = __construct_new_array(fn_80268b30(0x12d0, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
     for (i = 0; i < 0x28; i++) {
-        t->x10[i].x60 = 0;
-        t->x10[i].x70 = -1;
-        t->x10[i].x74 = -1;
+        t->items[i].kind = 0;
+        t->items[i].effect = -1;
+        t->items[i].slot = -1;
     }
-    t->x2c = D_8032f9d8;
+    t->vtbl = D_8032f9d8;
     for (i = 0; i < 0x28; i++) {
-        t->x10[i].x60 = 4;
+        t->items[i].kind = 4;
     }
     h = fn_80268b30(4, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (h) {
         h->x0 = __construct_new_array(fn_80268b30(0x1910, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bc09c, 0, 0x10, 0x190);
     }
-    t->x30 = h;
-    t->x34 = 10;
-    t->x38 = 0x1b;
-    t->x3c = 0;
-    t->x40 = 0;
-    n = t->x34;
-    t->x40 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
-    for (i = 0; i < t->x34; i++) {
+    t->vectors = h;
+    t->count2 = 10;
+    t->kind2 = 0x1b;
+    t->used2 = 0;
+    t->sprites2 = 0;
+    n = t->count2;
+    t->sprites2 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    for (i = 0; i < t->count2; i++) {
     }
-    t->x44 = 0;
+    t->next2 = 0;
     return t;
 }

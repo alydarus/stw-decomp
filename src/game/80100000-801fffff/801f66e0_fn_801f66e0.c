@@ -1,4 +1,4 @@
-/* fn_801f66e0 @ 801f66e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
+/* fn_801f66e0 @ 801f66e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Xbox pair 0x131780 (virtual): for each of the +0x24 entries with a non-zero +0x20 value, once the
    D_80360434 time passes the +0x28 time the entity with the +0x30 id (EntityManager 0x343c90 -> 0x133390) is passed
    with the global object's table (+0x1f8 here, +0x210 off 0x335c74 there) to 800c8f38; an entry not yet due keeps
@@ -9,8 +9,8 @@
 #include "match/ctx.h"
 
 typedef struct T0 {
-    f32 x0;
-    f32 x4;
+    f32 now;
+    f32 step;
     f32 x8;
 } T0;
 
@@ -53,7 +53,7 @@ void fn_801f66e0(O_801f66e0 *o) {
 
     for (i = 0; i < o->x24; i++) {
         if (o->x20[i]) {
-            if (o->x28[i] < D_80360434.x0) {
+            if (o->x28[i] < D_80360434.now) {
                 fn_800c8f38(sda_m7504->tab, fn_8006a218(&D_8035b330, o->x30[i]));
             } else {
                 done = 0;

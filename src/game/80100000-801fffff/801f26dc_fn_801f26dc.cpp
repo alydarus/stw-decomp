@@ -1,4 +1,4 @@
-/* fn_801f26dc @ 801f26dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801f26dc @ 801f26dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Places the object around its anchor: dist (+0x50) and height (+0x54) grow linearly with t from +0xbc/+0xc4 at
  * rates +0xd8/+0xd4; the anchor comes from fn_80163bd8 (returns its argument + 4) on the owner's +0x58; the
  * position (+0x10) is anchor + dir * dist across, anchor.y + height up.
@@ -38,21 +38,21 @@ struct Obj_801f26dc {
     f32 dist;
     f32 height;
     u8 pad58[0xbc - 0x58];
-    f32 xbc;
+    f32 pivot_x;
     u8 padc0[4];
-    f32 xc4;
+    f32 pivot_z;
     u8 padc8[0xd4 - 0xc8];
-    f32 xd4;
-    f32 xd8;
+    f32 dir_z;
+    f32 dir_x;
 };
 extern "C" V3 *fn_80163bd8(void *);
 
 extern "C" void fn_801f26dc(Obj_801f26dc *o, f32 t)
 {
-    f32 d = t * o->xd8;
-    f32 h = t * o->xd4;
-    d += o->xbc;
-    h += o->xc4;
+    f32 d = t * o->dir_x;
+    f32 h = t * o->dir_z;
+    d += o->pivot_x;
+    h += o->pivot_z;
     o->dist = d;
     o->height = h;
     V3 *base = fn_80163bd8(o->owner->x58);

@@ -1,4 +1,4 @@
-/* 801eb17c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eb17c */
+/* 801eb17c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eb17c; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;
@@ -6,10 +6,10 @@ typedef struct P {
     char p0[0x34];
     f32 x34, x38, x3c, x40;
     char p44[0xe0 - 0x44];
-    char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
+    char anim[0x194 - 0xe0];
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
     u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1;
     char p1b1[0x233 - 0x1b1];
     u8 a233 : 1, b233 : 1, c233 : 1, d233 : 1, e233 : 1, f233 : 1, g233 : 1, h233 : 1;
@@ -18,7 +18,7 @@ typedef struct P {
 } P;
 typedef struct O {
     u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1;
-    P *x4;
+    P *owner;
 } O;
 extern const f32 sda2_m4978, sda2_m4928, sda2_m4908;
 extern int sda_m6630;
@@ -26,43 +26,43 @@ void fn_8007b3ec(void *);
 void FUN_800abb38(void *, void *);
 int fn_80206120(int *, int);
 static inline void setState(P *p, int s) {
-    if (p->a) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = sda2_m4978;
-    p->x19c = sda2_m4928;
-    p->x194 = (int)(p->x198 / sda2_m4908);
+    if (p->a) fn_8007b3ec(p->anim);
+    p->anim_id = s;
+    p->anim_time = sda2_m4978;
+    p->anim_rate = sda2_m4928;
+    p->anim_frame = (int)(p->anim_time / sda2_m4908);
     p->a = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + 2;
-    { f32 e = sda2_m4908 * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    FUN_800abb38(p->xe0, p->xe0);
+    p->anim_time_prev = p->anim_time;
+    p->anim_frame_end = p->anim_frame + 2;
+    { f32 e = sda2_m4908 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
+    FUN_800abb38(p->anim, p->anim);
 }
 static inline void _blk0(O * o) {
 
-        setState(o->x4, 0xb);
+        setState(o->owner, 0xb);
 }
 void fn_801eb17c(O *o, f32 v) {
-    P *p = o->x4;
-    if (p->x1ac == 0x80) {
+    P *p = o->owner;
+    if (p->anim_id == 0x80) {
         p->x34 = sda2_m4978;
         p->x38 = sda2_m4978;
         p->x3c = sda2_m4978;
         p->x40 = v;
-        o->x4->g233 = 1;
-        o->x4->h233 = 0;
+        o->owner->g233 = 1;
+        o->owner->h233 = 0;
         _blk0(o);
-        o->x4->g239 = 0;
+        o->owner->g239 = 0;
         o->c = 1;
         o->b = 1;
-    } else if (p->x1ac == 0x19) {
+    } else if (p->anim_id == 0x19) {
         setState(p, 0xb);
-    } else if (p->x1ac == 0xb) {
-        p->x198 = sda2_m4978;
-        p->x194 = 0;
-        FUN_800abb38(p->xe0, p->xe0);
+    } else if (p->anim_id == 0xb) {
+        p->anim_time = sda2_m4978;
+        p->anim_frame = 0;
+        FUN_800abb38(p->anim, p->anim);
     } else {
         int r = fn_80206120(&sda_m6630, 4); int s = 0x15;
         if (r == 1) s = 0x14;
-        setState(o->x4, s);
+        setState(o->owner, s);
     }
 }

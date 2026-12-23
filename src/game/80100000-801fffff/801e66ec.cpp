@@ -1,4 +1,4 @@
-/* 801e66ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e66ec */
+/* 801e66ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e66ec; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -18,7 +18,7 @@ struct Activity {
         x1.b3 = 1;
     }
 };
-struct Grip { char p0[0x1a]; short x1a; };
+struct Grip { char p0[0x1a]; short rage; };
 struct Fighter {
     char p0[0x14];
     Vec4 position;
@@ -27,23 +27,23 @@ struct Fighter {
     char pc4[0x1fc - 0xc4];
     float floor;
     char p200[0x224 - 0x200];
-    float x224;
+    float ground;
     char p228[0x236 - 0x228];
-    Bits x236;
+    Bits flags236;
     char p237[0x23a - 0x237];
-    Bits x23a;
+    Bits flags23a;
     char p23b[0x24c - 0x23b];
     Activity activity;
     char p258[0x30c - 0x258];
-    Bits x30c;
+    Bits state30c;
     char p30d[0x328 - 0x30d];
     float x328;
     char p32c[0x350 - 0x32c];
-    u8 x350;
+    u8 retaliate_level;
     char p351;
-    Bits x352;
+    Bits health_flags;
 };
-struct World { char p0[0xfc]; Fighter *xfc; };
+struct World { char p0[0xfc]; Fighter *character; };
 struct Place { char p0[0x54]; Vec4 position; };
 struct Moves {
     char p0[0x65];
@@ -104,7 +104,7 @@ static inline float IsTimeUp(Hunter *h) {
 }
 static inline u8 IsOpen(Fighter *f) {
     u8 is = 0;
-    if (f->x352.b1 && f->x352.b2) is = 1;
+    if (f->health_flags.b1 && f->health_flags.b2) is = 1;
     return is;
 }
 /* one step of the fight against the target */
@@ -116,7 +116,7 @@ void fn_801e66ec(Hunter *h) {
         return;
     }
     me = h->fighter;
-    if (me->x23a.b6) return;
+    if (me->flags23a.b6) return;
     float dx, dy, dz;
     dz = me->position.z;
     dz -= h->place->position.z;
@@ -130,9 +130,9 @@ void fn_801e66ec(Hunter *h) {
             h->x84 += 100.0f;
             if (h->x84 > h->x88) h->x84 = h->x88;
         }
-    } else if (IsBusy(h->world->xfc) && h->x84 >= h->x80) {
+    } else if (IsBusy(h->world->character) && h->x84 >= h->x80) {
         Grip *grip = target->grip;
-        if (grip != 0 && dx * dx + dy * dy + dz * dz < 400.0f && grip->x1a > 0 && (target->activity.x0.b1 || target->activity.x0.b2)) {
+        if (grip != 0 && dx * dx + dy * dy + dz * dz < 400.0f && grip->rage > 0 && (target->activity.x0.b1 || target->activity.x0.b2)) {
             fn_800226bc(&me->activity);
             h->target->activity.Interrupt();
             fn_80022718(&h->target->activity, h->fighter);
@@ -154,10 +154,10 @@ void fn_801e66ec(Hunter *h) {
                     grab = 0;
                 } else {
                     grab = 0;
-                    if (me->position.y > 3.1f + me->x224 || (dx * dx + dz * dz < 144.0f && fn_80206100(&sda_m6630) < h->chance)) grab = 1;
+                    if (me->position.y > 3.1f + me->ground || (dx * dx + dz * dz < 144.0f && fn_80206100(&sda_m6630) < h->chance)) grab = 1;
                 }
                 if (fn_801e6ba0(h, grab)) {
-                    h->x64 = 0.5f * (0.1f * (float)h->fighter->x350);
+                    h->x64 = 0.5f * (0.1f * (float)h->fighter->retaliate_level);
                     {
                         float more = fn_80206100(&sda_m6630);
                         h->x64 = h->x64 * more + h->x64;
@@ -167,7 +167,7 @@ void fn_801e66ec(Hunter *h) {
                         h->chance = 0.333f;
                         h->xa5.b1 = 1;
                     } else {
-                        h->x68 = 3.0f * (0.1f * (float)h->fighter->x350);
+                        h->x68 = 3.0f * (0.1f * (float)h->fighter->retaliate_level);
                         fn_800224fc(&h->fighter->activity, h->target, 3);
                         h->chance += 0.1f;
                         h->xa5.b1 = 0;
@@ -180,11 +180,11 @@ void fn_801e66ec(Hunter *h) {
                 h->xa5.b1 = 1;
             }
         }
-    } else if (!me->x30c.b1) {
+    } else if (!me->state30c.b1) {
         h->xa5.b1 = 1;
     }
     fn_80136414(h->moves, &h->fighter->position, &h->fighter->position, 0);
     h->moves->x65.b6 = 1;
     h->moves->x70 = 2.0f;
-    h->fighter->x236.b5 = 1;
+    h->fighter->flags236.b5 = 1;
 }

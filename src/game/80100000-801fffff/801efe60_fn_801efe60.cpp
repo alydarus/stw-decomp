@@ -1,4 +1,4 @@
-/* fn_801efe60 @ 801efe60  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801efe60 @ 801efe60  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    AI-generated. Clean rewrite of the catalogued source (no 36 padding virtuals). Resets an orbit: stores
    the armed flag, span = min(reach_b, reach_a) - radius, then by mode: 0 puts the offset at (0, 0, span)
    rotated by the heading (cos/sin), sets the step count to 2*pi*span / (2*radius + 0.1) and clears the

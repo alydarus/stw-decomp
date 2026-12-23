@@ -1,4 +1,4 @@
-/* 801c4698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c4698 */
+/* 801c4698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c4698; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -14,19 +14,19 @@ struct V3 { f32 x, y, z; };
 struct V4 { f32 x, y, z, w; };
 struct M4 { f32 m[16]; };
 struct TT;
-struct K { char p0[4]; int x4; char p8[4]; TT *xc[(0x624 - 0xc) / 4]; u8 x624; char p625[8]; u8 x62d; };
-struct Q { char p0[0x10]; f32 x10; };
+struct K { char p0[4]; int bone_count; char p8[4]; TT *anim_data[(0x624 - 0xc) / 4]; u8 bone_map; char p625[8]; u8 x62d; };
+struct Q { char p0[0x10]; f32 target_angular_velocity; };
 struct BB { char p0[8]; f32 x8; };
 struct TT { char p0[0x31]; u8 x31; };
 struct TE { char p0[0xc]; TT *xc; };
 struct O {
-    char p0[0x14]; f32 x14; f32 x18; f32 x1c;
-    char p20[0x50 - 0x20]; f32 x50;
-    char p54[0xbc - 0x54]; BB *xbc;
-    char pc0[0x188 - 0xc0]; K *x188; M4 *x18c; char p190[8]; f32 x198;
-    char p19c[0x1ac - 0x19c]; int x1ac;
-    char p1b0[0x1c4 - 0x1b0]; u8 x1c4;
-    char p1c5[0x310 - 0x1c5]; Q *x310;
+    char p0[0x14]; f32 pos_x; f32 pos_y; f32 pos_z;
+    char p20[0x50 - 0x20]; f32 yaw;
+    char p54[0xbc - 0x54]; BB *progress;
+    char pc0[0x188 - 0xc0]; K *skeleton; M4 *bone_matrices; char p190[8]; f32 anim_time;
+    char p19c[0x1ac - 0x19c]; int anim_id;
+    char p1b0[0x1c4 - 0x1b0]; u8 yaw_changed;
+    char p1c5[0x310 - 0x1c5]; Q *stats;
     char p314[0x5cc - 0x314]; int x5cc;
 };
 struct Obj;
@@ -41,7 +41,7 @@ struct VO {
     virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41();
     virtual Obj *tgt();
 };
-struct S { char p0[4]; O *x4; char p8[8]; VO *x10; };
+struct S { char p0[4]; O *owner; char p8[8]; VO *target; };
 extern "C" {
 extern f32 D_80360434[];
 extern M4 D_803ca968;
@@ -59,30 +59,30 @@ extern void fn_801b8dbc(void *, V4 *, O *, V4 *, int);
 static inline M4 *getm(O *o)
 {
     u8 i;
-    if (o->x188 == 0) return &D_803ca968;
-    i = o->x188->x62d;
-    if (i >= o->x188->x4) i = o->x188->x624;
-    return &o->x18c[i];
+    if (o->skeleton == 0) return &D_803ca968;
+    i = o->skeleton->x62d;
+    if (i >= o->skeleton->bone_count) i = o->skeleton->bone_map;
+    return &o->bone_matrices[i];
 }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline int bflag(O *o, f32 z)
 {
     int f = 0;
-    if (o->xbc && o->xbc->x8 != z) f = 1;
+    if (o->progress && o->progress->x8 != z) f = 1;
     return f;
 }
 
 extern "C" void fn_801c4698(S *s)
 {
     static u8 cnt = 0;
-    O *o = s->x4;
-    if (o->x1ac == 0xdd && o->x5cc != 0) {
-    if (s->x10) {
-        V3 *p = s->x10->pos();
-        f32 yaw = (f32)fn_802d1ea0(p->x - o->x14, p->z - o->x1c);
-        f32 cur = s->x4->x50;
+    O *o = s->owner;
+    if (o->anim_id == 0xdd && o->x5cc != 0) {
+    if (s->target) {
+        V3 *p = s->target->pos();
+        f32 yaw = (f32)fn_802d1ea0(p->x - o->pos_x, p->z - o->pos_z);
+        f32 cur = s->owner->yaw;
         f32 t = wrap(yaw - cur, 6.2831855f);
-        f32 lim = s->x4->x310->x10 * D_80360434[1];
+        f32 lim = s->owner->stats->target_angular_velocity * D_80360434[1];
         f32 r;
         if (fn_80012ad0(&t) > lim) {
             if (t > lim) r = cur + lim;
@@ -92,39 +92,39 @@ extern "C" void fn_801c4698(S *s)
         }
         r = wrap(r, 6.2831855f);
         {
-            O *q = s->x4;
-            if (q->x50 != r) q->x1c4 = 1;
-            q->x50 = r;
+            O *q = s->owner;
+            if (q->yaw != r) q->yaw_changed = 1;
+            q->yaw = r;
         }
     }
-    if (s->x4->x198 >= sda2_m4e28 * (f32)s->x4->x188->xc[s->x4->x1ac]->x31) {
+    if (s->owner->anim_time >= sda2_m4e28 * (f32)s->owner->skeleton->anim_data[s->owner->anim_id]->x31) {
         f32 w;
         V4 d;
         V4 ps;
         M4 *m;
         Obj *g;
-        s->x4->x5cc = 0;
-        m = getm(s->x4);
+        s->owner->x5cc = 0;
+        m = getm(s->owner);
         set4(&ps, m->m[3], m->m[7], m->m[11], w);
-        g = s->x10->tgt();
+        g = s->target->tgt();
         if (g) {
             if (++cnt == 5) cnt = 0;
-            fn_801b8c98(D_803c76ec + 0x9c8, &ps, s->x4, g, D_80301e80[cnt], 0.0f, 0);
-        } else if (s->x10) {
+            fn_801b8c98(D_803c76ec + 0x9c8, &ps, s->owner, g, D_80301e80[cnt], 0.0f, 0);
+        } else if (s->target) {
             f32 z = sda2_m4e30;
-            fn_801b8d20(D_803c76ec + 0x9c8, &ps, s->x4, s->x10, bflag(s->x4, z), z);
+            fn_801b8d20(D_803c76ec + 0x9c8, &ps, s->owner, s->target, bflag(s->owner, z), z);
         } else {
             f32 x, a, c, sn;
             d.x = 0.0f;
             d.y = sda2_m4e00;
             d.z = sda2_m4dfc;
             x = d.x;
-            a = s->x4->x50;
+            a = s->owner->yaw;
             c = (f32)cos(a);
             sn = (f32)sin(a);
             d.x = d.x * c + d.z * sn;
             d.z = x * -sn + d.z * c;
-            fn_801b8dbc(D_803c76ec + 0x9c8, &ps, s->x4, &d, bflag(s->x4, 0.0f));
+            fn_801b8dbc(D_803c76ec + 0x9c8, &ps, s->owner, &d, bflag(s->owner, 0.0f));
         }
     }
     }

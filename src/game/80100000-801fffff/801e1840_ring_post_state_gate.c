@@ -12,7 +12,7 @@ typedef struct Module {
     u8 x30[0x3c - 0x30];
     AIChar *target;
     u8 x40[0xc0 - 0x40];
-    u32 xc0;
+    u32 pickup;
     u8 xc4[0xdc - 0xc4];
     s8 xdc;
     u8 xdd;
@@ -26,8 +26,8 @@ s32 fn_801e1840(Module *m) {
     f32 dist2;
     if (target == 0) return 0;
     if (m->xdc == 0) return 0;
-    if (m->xc0 != 0) return 1;
-    if (m->xc0 == 0 && !m->xde.b1) return 0;
+    if (m->pickup != 0) return 1;
+    if (m->pickup == 0 && !m->xde.b1) return 0;
     if (target->activity.id == 0x3E) return 1;
     leader = m->leader;
     dist2 = leader->health.x10;

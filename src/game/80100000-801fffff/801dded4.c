@@ -1,4 +1,4 @@
-/* 801dded4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dded4 */
+/* 801dded4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801dded4; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -14,7 +14,7 @@ typedef struct L { u8 x0; char p1[7]; Q q; } L;
 typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3; } BF;
 typedef struct E { char p0[0x232]; u8 x232; char p233[0x548 - 0x233]; L *x548; char p54c[0xea0 - 0x54c]; } E;
 typedef struct G { char p0[8]; E *x8; char pc[0x4aa - 0xc]; u16 x4aa; } G;
-typedef struct O { char p0[4]; E *x4; char p8[8]; u32 x10; f32 x14; } O;
+typedef struct O { char p0[4]; E *owner; char p8[8]; u32 x10; f32 x14; } O;
 extern G D_80358f58;
 extern u32 D_8038ca98[];
 extern s8 sda_m6830;

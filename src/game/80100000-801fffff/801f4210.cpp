@@ -1,4 +1,4 @@
-/* 801f4210 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f4210 */
+/* 801f4210 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f4210; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -67,7 +67,7 @@ struct Arm {
     void At(const V4 &p, V4 &r) const { r = dir * len + p; r.y = up + p.y; }
 };
 struct O {
-    char p0[0x10]; V4 eye; C *x20; char p24[4];
+    char p0[0x10]; V4 eye; C *camera; char p24[4];
     Arm x28, x40;
 };
 extern "C" u8 fn_80162fb4(W *, const V4 *, const V4 *, const V4 *, V4 *);
@@ -85,14 +85,14 @@ extern "C" f32 fn_801f4210(const O *o, const V4 *p, const V4 *q, f32 angle) {
     V4 pb;
     o->x40.At(*p, pb);
     f32 dist = (pb - pa).Mag();
-    if (o->x20->x60->Trace(p, q, &hit, &plane)) {
+    if (o->camera->x60->Trace(p, q, &hit, &plane)) {
         f32 khit = dist / (o->eye - hit).Mag();
         angle *= Clamp(khit, 0.001f, 20.0f);
         Arm b = o->x28;
         b.dir.RotY(angle);
         V4 pc, hit2;
         b.At(*p, pc);   /* ORIGINAL READS UNSET VALUE: pc.w, copied from the V4(x,y,z) result (0x801f45dc stfs f29,0x90(r1); f29 never written) */
-        if (fn_80162fb4(o->x20->x60, p, &pc, &plane, &hit2)) {
+        if (fn_80162fb4(o->camera->x60, p, &pc, &plane, &hit2)) {
             f32 khit2 = dist / (o->eye - hit2).Mag();
             angle *= Clamp(khit2, 0.001f, 20.0f);
         }

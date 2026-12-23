@@ -1,4 +1,4 @@
-/* fn_801e8e50 @ 801e8e50  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair) */
+/* fn_801e8e50 @ 801e8e50  EXACT GC/2.7 -O4,s -str pool - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Xbox pair 0xf20d0: after the base test (0x115980, GC 80066998) and unless flag 0x80 of +0x34 is set: flag 0x04 of +0x34 */
 /* = (sda_m7708 +0x254 == 0xbb), copied to bit 0x40 of D_80448bc0 +0x753 (Xbox 0xf2128 writes bit 9 of the halfword at 0x2d2eaa); */
 /* 801e84cc (Xbox 0xf1d80); flag 0x08 = !(bits 0x40 and 0x20 of sda_m7708 +0x352), the getter's byte materialised first (Xbox */
@@ -12,7 +12,7 @@
 
 struct Bits { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
 struct Flags { bool f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
-struct Chr { char p0[0xc4]; int xc4; char pc8[0x233 - 0xc8]; Bits x233; char p234[0xea0 - 0x234]; };
+struct Chr { char p0[0xc4]; int char_type; char pc8[0x233 - 0xc8]; Bits flags233; char p234[0xea0 - 0x234]; };
 struct Tab { char p0[8]; Chr *x8; char pc[4]; u32 x10; };
 struct Game {
     char p0[0x254]; int x254;
@@ -22,7 +22,7 @@ struct Game {
 struct G_80448bc0 { char p0[0x753]; Bits x753; };
 struct Snd { char p0[0x10]; };
 struct Mgr { char p0[0x168]; Snd x168; };
-struct Obj { char p0[0x24]; int x24; char p28[0x34 - 0x28]; Flags x34; char p35[0xb98-0x35]; int xb98; f32 xb9c, xba0; };
+struct Obj { char p0[0x24]; int x24; char p28[0x34 - 0x28]; Flags flags; char p35[0xb98-0x35]; int xb98; f32 xb9c, xba0; };
 
 extern Tab D_80358f58;
 extern G_80448bc0 D_80448bc0;
@@ -33,15 +33,15 @@ extern "C" void FUN_801e84cc(Obj *o);
 extern "C" int fn_8027f0b0(Snd *s, f32 vol, int n, Chr *c);
 
 extern "C" void fn_801e8e50(Obj *o) {
-    if (fn_80066998(o) && !o->x34.f80) {
-        o->x34.f04 = sda_m7708->x254 == 0xbb;
-        D_80448bc0.x753.f40 = o->x34.f04;
+    if (fn_80066998(o) && !o->flags.f80) {
+        o->flags.f04 = sda_m7708->x254 == 0xbb;
+        D_80448bc0.x753.f40 = o->flags.f04;
         FUN_801e84cc(o);
         u8 both = sda_m7708->x352_both();
-        o->x34.f08 = !both;
+        o->flags.f08 = !both;
         Chr *c = 0;
         for (u32 i = 0; i < D_80358f58.x10; i++) {
-            if (&D_80358f58.x8[i] && D_80358f58.x8[i].xc4 == 0x39 && !D_80358f58.x8[i].x233.f80) {
+            if (&D_80358f58.x8[i] && D_80358f58.x8[i].char_type == 0x39 && !D_80358f58.x8[i].flags233.f80) {
                 c = &D_80358f58.x8[i];
                 break;
             }

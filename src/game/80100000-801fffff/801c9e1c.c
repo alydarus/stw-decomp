@@ -1,15 +1,15 @@
-/* 801c9e1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c9e1c */
+/* 801c9e1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c9e1c; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct { u32 x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } Q;
-typedef struct { u32 x0; u32 x4; BF x8; char p9[3]; Q **xc; } H;
+typedef struct { u32 stream; char p4[0x78 - 4]; void *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } Q;
+typedef struct { u32 id; u32 range; BF flags; char p9[3]; Q **voice; } H;
 typedef struct { char p0[0x32]; u8 x32, x33; } R;
 typedef struct { char p0[0xc]; R *xc[1]; } E;
-typedef struct { char p0[0x14]; V3 x14; char p20[0x50 - 0x20]; float x50; char p54[0x188 - 0x54]; E *x188; char p18c[0x198 - 0x18c]; float x198; char p19c[0x1ac - 0x19c]; int x1ac; char p1b0[0x1c4 - 0x1b0]; u8 x1c4; } P;
-typedef struct { char p0[6]; u16 h6; char p8[0x14 - 8]; float x14; float x18; float x1c; } Tg;
-typedef struct { char p0[4]; P *x4; char p8[0x10 - 8]; Tg *x10; u32 x14; int x18; int x1c; int x20; float x24; char x28[4]; int x2c; H x30; } O;
-typedef struct { float x0, x4, x8, xc, x10; } DT;
+typedef struct { char p0[0x14]; V3 pos; char p20[0x50 - 0x20]; float yaw; char p54[0x188 - 0x54]; E *skeleton; char p18c[0x198 - 0x18c]; float anim_time; char p19c[0x1ac - 0x19c]; int anim_id; char p1b0[0x1c4 - 0x1b0]; u8 yaw_changed; } P;
+typedef struct { char p0[6]; u16 h6; char p8[0x14 - 8]; float pos_x; float pos_y; float pos_z; } Tg;
+typedef struct { char p0[4]; P *owner; char p8[0x10 - 8]; Tg *target; u32 target_uid; int x18; int x1c; int x20; float x24; char x28[4]; int x2c; H x30; } O;
+typedef struct { float now, step, x8, scale, real; } DT;
 extern DT D_80360434;
 extern char D_803af484[];
 extern char *sda_m69c0;
@@ -35,20 +35,20 @@ static inline float wrap(float a) {
     int n = rnd(a / 6.2831855f);
     { float k = gk(); return a - k * n; }
 }
-static inline float ang(Tg *g, P *p) { return fn_802d1ea0(g->x14 - p->x14.x, g->x1c - p->x14.z); }
+static inline float ang(Tg *g, P *p) { return fn_802d1ea0(g->pos_x - p->pos.x, g->pos_z - p->pos.z); }
 static inline void setang(P *p, float a) {
-    if (p->x50 != a) p->x1c4 = 1;
-    p->x50 = a;
+    if (p->yaw != a) p->yaw_changed = 1;
+    p->yaw = a;
 }
 static inline u8 valid(H *h) {
-    if (!h->x8.b0) return 0;
-    if (h->xc) {
-        Q *q = *h->xc;
+    if (!h->flags.b0) return 0;
+    if (h->voice) {
+        Q *q = *h->voice;
         void *me = h;
-        u32 id = h->x0;
+        u32 id = h->id;
         u8 ok = 0;
-        if (me == q->x78 && id == q->x84) {
-            if (q->x82 || (q->x0 && fn_80264810(q))) ok = 1;
+        if (me == q->owner && id == q->handle) {
+            if (q->busy || (q->stream && fn_80264810(q))) ok = 1;
         }
         return ok;
     }
@@ -64,57 +64,57 @@ void fn_801c9e1c(O *o) {
     float tgt;
     float t;
     float delta;
-    if (o->x10 && o->x14 != o->x10->h6) o->x10 = 0;
-    k = 1.5707964f * D_80360434.x4;
-    r = o->x4->x188->xc[o->x4->x1ac];
-    if (o->x10) tgt = ang(o->x10, o->x4);
-    else tgt = o->x4->x50;
-    t = wrap(tgt - o->x4->x50);
+    if (o->target && o->target_uid != o->target->h6) o->target = 0;
+    k = 1.5707964f * D_80360434.step;
+    r = o->owner->skeleton->xc[o->owner->anim_id];
+    if (o->target) tgt = ang(o->target, o->owner);
+    else tgt = o->owner->yaw;
+    t = wrap(tgt - o->owner->yaw);
     if (t > k) t = k;
     else if (t < -k) t = -k;
-    k = wrap(t + o->x4->x50);
+    k = wrap(t + o->owner->yaw);
     fn_801cad60(o);
     switch (o->x2c) {
     case 0:
-        setang(o->x4, k);
-        if (!(o->x4->x198 >= 0.05f * r->x32)) break;
+        setang(o->owner, k);
+        if (!(o->owner->anim_time >= 0.05f * r->x32)) break;
         o->x24 = 1.0f;
         o->x2c = 1;
     case 1:
-        setang(o->x4, k);
-        if (o->x4->x198 >= 0.05f * r->x33) {
+        setang(o->owner, k);
+        if (o->owner->anim_time >= 0.05f * r->x33) {
             o->x2c = 3;
             break;
         }
-        o->x24 += D_80360434.x4;
-        if (o->x24 > 0.333f && fn_80012ad0(&t) < 0.7853982f && FUN_801ca6f4(o->x4, 0.925f, o->x10, o->x28, tgt)) {
-            if (o->x30.x4 == 0) {
+        o->x24 += D_80360434.step;
+        if (o->x24 > 0.333f && fn_80012ad0(&t) < 0.7853982f && FUN_801ca6f4(o->owner, 0.925f, o->real, o->x28, tgt)) {
+            if (o->x30.step == 0) {
                 void *s = fn_802049ac(D_803af484, 0x11);
                 if (s) fn_801806ac(&o->x30, s);
             }
-            if (o->x30.x4 && !valid(&o->x30)) fn_80180b20(&o->x30, &o->x4->x14);
-            o->x18 = fn_8027a074(sda_m69c0 + 0x148, o->x4);
+            if (o->x30.range && !valid(&o->x30)) fn_80180b20(&o->x30, &o->owner->pos);
+            o->x18 = fn_8027a074(sda_m69c0 + 0x148, o->owner);
             {
                 V3 v;
-                P *pp = o->x4;
+                P *pp = o->owner;
                 v.x = 0.0f; v.y = 0.0f; v.z = 0.0f;
-                o->x1c = fn_80280efc(sda_m69c0 + 0x208, &pp->x14, 0, pp, &v, -1.0f);
+                o->x1c = fn_80280efc(sda_m69c0 + 0x208, &pp->pos, 0, pp, &v, -1.0f);
             }
             o->x24 = 0.0f;
             if (o->x18 != -1) o->x2c = 2;
         }
         break;
     case 2:
-        if (o->x4->x198 >= 0.05f * r->x33) {
+        if (o->step->anim_time >= 0.05f * r->x33) {
             stop(o);
             o->x2c = 3;
             break;
         }
-        o->x24 += D_80360434.x4;
-        if (FUN_801ca6f4(o->x4, 0.9f, o->x10, o->x28, tgt)) {
-            setang(o->x4, k);
+        o->x24 += D_80360434.step;
+        if (FUN_801ca6f4(o->step, 0.9f, o->real, o->x28, tgt)) {
+            setang(o->step, k);
         } else if (o->x24 > 0.5f) {
-            delta = wrap(tgt - o->x4->x50);
+            delta = wrap(tgt - o->step->yaw);
             if (fn_80012ad0(&delta) > 0.7853982f) {
                 stop(o);
                 o->x24 = 0.0f;
@@ -130,8 +130,8 @@ void fn_801c9e1c(O *o) {
     case 3:
         if (o->x20 != -1) fn_8021d764(sda_m69c0 + 0x1f8, &o->x20);
     case 4:
-        setang(o->x4, k);
-        if (o->x30.x4 && valid(&o->x30)) fn_8018109c(&o->x30);
+        setang(o->step, k);
+        if (o->x30.step && valid(&o->x30)) fn_8018109c(&o->x30);
         break;
     }
 }

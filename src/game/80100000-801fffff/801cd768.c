@@ -1,11 +1,11 @@
-/* 801cd768 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd768 */
+/* 801cd768 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd768; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p0[0x14]; float x14, x18, x1c; char p20[0x30c - 0x20]; F8 x30c; } T;
-typedef struct { char p0[0x50]; float x50; } A;
-typedef struct { char p0[4]; A *x4; char p8[8]; V4 x10; T *x20; char p24[0x18]; float x3c; char p40[8]; F8 x48; } O;
+typedef struct { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x30c - 0x20]; F8 state30c; } T;
+typedef struct { char p0[0x50]; float yaw; } A;
+typedef struct { char p0[4]; A *owner; char p8[8]; V4 x10; T *x20; char p24[0x18]; float x3c; char p40[8]; F8 x48; } O;
 extern double cos(double);
 extern double sin(double);
 static inline void set4(V4 *d, float x, float y, float z, float w) {
@@ -15,7 +15,7 @@ static inline void set4(V4 *d, float x, float y, float z, float w) {
     d->w = w;
 }
 static inline void calc(O *o, T *t, float r, float k, float s, float c, float w) {
-    set4(&o->x10, t->x14 + (r * s + k * c), t->x18 + k, t->x1c + (r * -c + k * s), w);
+    set4(&o->x10, t->pos_x + (r * s + k * c), t->pos_y + k, t->pos_z + (r * -c + k * s), w);
 }
 static inline void cp(V4 *d, O *o) {
     d->x = o->x10.x;
@@ -26,9 +26,9 @@ static inline void cp(V4 *d, O *o) {
 void fn_801cd768(O *o, V4 *out) {
     if (o->x48.a) {
         T *t = o->x20;
-        if (t != 0 && !t->x30c.c) {
+        if (t != 0 && !t->state30c.c) {
             float r = o->x3c;
-            float a = o->x4->x50;
+            float a = o->owner->yaw;
             float s = cos(a);
             float c = sin(a);
             float w;

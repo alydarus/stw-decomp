@@ -1,4 +1,4 @@
-/* fn_801d0af4 @ 801d0af4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair) */
+/* fn_801d0af4 @ 801d0af4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Xbox pair 0x11f710 (vtable slot, ret 0xc): returns when the alliance bit of +0x38 is set in the row of the last argument, else removes the entity from the list at +0x70 (0xcc0e0) and, if it was there, calls 0x11f4e0 with (entity, 0). */
 /* 0x11f4e0 is out of line on Xbox and inline in GC here and in the sibling 801d0a60: it walks the characters at +0x44 (count +0x4c) and calls 0x97ca0 (GC 801d8b34) on each whose order at +0x53c has type 0x1b. */
 /* Callees as the binary shows (issue #14): 801e7b08 returns a bool (Xbox 0xcc0e0 returns al, GC tests the low byte); 801d8b34 compares its second argument with the pointer at +0x6c of the order (Xbox 0x97ca0). */
@@ -7,8 +7,8 @@
 #include "match/ctx.h"
 
 struct Ent;
-struct Order { char p0[0x18]; int x18; char p1c[0x70 - 0x1c]; };
-struct Chr { char p0[0x53c]; Order *x53c; char p540[0x548 - 0x540]; void *x548; };
+struct Order { char p0[0x18]; int type; char p1c[0x70 - 0x1c]; };
+struct Chr { char p0[0x53c]; Order *order_cur; char p540[0x548 - 0x540]; void *combat_mgr; };
 struct List { void **x0; char p4[0x10 - 4]; u32 x10; };
 extern "C" u8 FUN_801e7b08(List *l, Ent *e);
 extern "C" void fn_801d8b34(Order *o, Ent *e, u8 f);
@@ -21,8 +21,8 @@ struct Ctl {
     List x70;
     void x11f4e0(Ent *e, u8 f) {
         for (u32 i = 0; i < x4c; i++) {
-            Order *o = x44[i]->x53c;
-            if (o->x18 == 0x1b) fn_801d8b34(o, e, f);
+            Order *o = x44[i]->order_cur;
+            if (o->type == 0x1b) fn_801d8b34(o, e, f);
         }
     }
     /* inline in both Xbox 0x11f6d0 and 0x11f710 */

@@ -1,4 +1,4 @@
-/* 801f4078 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f4078__FPC1OPC2V3f */
+/* 801f4078 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f4078__FPC1OPC2V3f; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -7,7 +7,7 @@ struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
 struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual u8 v3(); };
 struct C { char p[0x60]; W *x60; };
-struct O { char p[0x20]; C *x20; char p24[4]; float x28, x2c, x30, x34, x38, x3c; };
+struct O { char p[0x20]; C *camera; char p24[4]; float x28, x2c, x30, x34, x38, x3c; };
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" float fn_801f4210(O *, V3 *, V4 *, float);
@@ -36,7 +36,7 @@ float fn_801f4078(const O *o, const V3 *p, float f) {
     set3(pa, x * c, y * c, z * c);
     set4(&b, pa->x + p->x, pa->y + p->y, pa->z + p->z, w);
     b.y = k3c + p->y;
-    if (o->x20->x60->v3()) {
+    if (o->camera->x60->v3()) {
         t = fn_801f4210(((O *)o), ((V3 *)p), &b, t);
     }
     return t;

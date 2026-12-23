@@ -1,4 +1,4 @@
-/* 801cb7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__1DFP5Owneriif */
+/* 801cb7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__1DFP5Owneriif; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -6,13 +6,13 @@
 extern char D_803af484[];
 extern "C" void fn_80204340(void *, int, Owner *);
 struct D_8032fed8 : Activity {
-    int x10; int x14; float x18; u8 x1c; int x20;
+    int target; int target_uid; float x18; u8 x1c; int x20;
     virtual void d0();
     D_8032fed8(Owner *o, int a, int b, float f);
 };
 D_8032fed8::D_8032fed8(Owner *o, int a, int b, float f) : Activity(o, 0xc1) {
-    x10 = a;
-    x14 = b;
+    target = a;
+    target_uid = b;
     x18 = f;
     ((BF *)this)->f5 = 0;
     ((BF *)this)->f6 = 0;

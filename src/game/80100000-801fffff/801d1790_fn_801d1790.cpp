@@ -1,4 +1,4 @@
-/* fn_801d1790 @ 801d1790  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
+/* fn_801d1790 @ 801d1790  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Slot 6 of the Ent_TYPE_173 vtable (entry 80330810, between Ent_VOICEOVER_vm5 and _vm7). Xbox pair 0x121820:
  * when the base test (fn_80066998, Xbox 0x115980) passes and the linked entity at +0x4c is set and enabled (all_flag,
  * Xbox 0x1156d0), slot 42 (+0xb0, VO::s42 from include/match/N1/vt.h; Xbox +0xa8) gives its character; unless that
@@ -15,7 +15,7 @@
 #include "match/N1/vt.h"
 
 struct Bits { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
-struct Chr { char p0[0x233]; Bits x233; char p234[0x23a - 0x234]; Bits x23a; };
+struct Chr { char p0[0x233]; Bits flags233; char p234[0x23a - 0x234]; Bits flags23a; };
 struct Entity : VO { char p4[0x12 - 4]; u8 x12; };
 struct Sub { char p0[4]; };
 struct Ent_TYPE_173 {
@@ -34,7 +34,7 @@ extern "C" void Entity_set_enabled(Ent_TYPE_173 *e, int en);
 extern "C" void fn_801d1790(Ent_TYPE_173 *self) {
     if (fn_80066998(self) && self->x4c && fn_80066434(self->x4c)) {
         Chr *c = (Chr *)self->x4c->s42();
-        if ((c && !c->x233.f40 && !c->x23a.f02) || c == 0) {
+        if ((c && !c->flags233.f40 && !c->flags23a.f02) || c == 0) {
             fn_8015f5b4(&self->x48);
             self->x58 = 1;
             Entity_set_enabled(self, 1);

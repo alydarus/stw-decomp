@@ -1,4 +1,4 @@
-/* 801c64e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c64e0__FP1O */
+/* 801c64e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c64e0__FP1O; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -30,26 +30,26 @@ typedef struct V4
 typedef struct P
 {
   char p0[6];
-  u16 x6;
+  u16 uid;
   char p8[0x14 - 8];
   V4 pos;
   char p24[0x1ac - 0x24];
-  int x1ac;
+  int anim_id;
   char p1b0[0x1fc - 0x1b0];
   f32 x1fc;
   char p200[0x224 - 0x200];
-  f32 x224;
+  f32 ground;
   char p228[0x30c - 0x228];
-  BF x30c;
+  BF state30c;
 } P;
 typedef struct O
 {
   BF x0;
   char p1[3];
-  P *x4;
+  P *owner;
   char p8[8];
-  P *x10;
-  u32 x14;
+  P *target;
+  u32 target_uid;
   f32 x18;
   f32 x1c;
   char p20[0x34 - 0x20];
@@ -169,18 +169,18 @@ inline static int rndi(float q)
 
 inline static u8 valid(O *o)
 {
-  if (o->x10 == 0)
+  if (o->target == 0)
     return 0;
-  if (o->x14 != o->x10->x6)
+  if (o->target_uid != o->target->uid)
   {
-    o->x10 = 0;
+    o->target = 0;
     return 0;
   }
   return 1;
 }
 
 /* true for the three swimming animations */
-inline static bool isSwim(P *e) { int id = e->x1ac; return (id == 0x1a || id == 0x35 || id == 0xf5); }
+inline static bool isSwim(P *e) { int id = e->anim_id; return (id == 0x1a || id == 0x35 || id == 0xf5); }
 void fn_801c64e0(O *o)
 {
   V4 pos;
@@ -193,17 +193,17 @@ void fn_801c64e0(O *o)
     o->x58.b = 0;
     o->x50 = -1.0f;
   }
-  pos.x = o->x4->pos.x;
-  pos.y = o->x4->pos.y;
-  pos.z = o->x4->pos.z;
-  pos.w = o->x4->pos.w;
-  if (pos.y >= o->x4->x1fc - 1.0f && pos.y > o->x4->x224 &&
-      (pos.y < 2.5f + o->x4->x224 || (o->x10 != 0 && pos.y < 2.5f + o->x10->x224)))
+  pos.x = o->owner->pos.x;
+  pos.y = o->owner->pos.y;
+  pos.z = o->owner->pos.z;
+  pos.w = o->owner->pos.w;
+  if (pos.y >= o->owner->x1fc - 1.0f && pos.y > o->owner->ground &&
+      (pos.y < 2.5f + o->owner->ground || (o->target != 0 && pos.y < 2.5f + o->target->ground)))
   {
     o->x18 = 0.4f;
     if (0.4f < o->x1c)
       o->x1c = 0.4f;
-    o->x58.a = isSwim(o->x4);
+    o->x58.a = isSwim(o->owner);
   }
   else
   {
@@ -229,8 +229,8 @@ void fn_801c64e0(O *o)
       if (o->x58.b)
       {
         o->x58.b = 0;
-        o->x4->x30c.b = 0;
-        o->x4->x30c.h = 1;
+        o->owner->state30c.b = 0;
+        o->owner->state30c.h = 1;
       }
     }
     t = o->x48 * D_80360434[1];
@@ -315,7 +315,7 @@ void fn_801c64e0(O *o)
     pos.z += mz;
     if (!o->x58.b)
       fn_801c62b8(o, &pos);
-    e = o->x4;
+    e = o->owner;
     inv = D_80360434[1];
     inv = 1.0f / inv;
     {

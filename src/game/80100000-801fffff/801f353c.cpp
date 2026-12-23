@@ -1,4 +1,4 @@
-/* 801f353c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn__1OFfPvUc */
+/* 801f353c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn__1OFfPvUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -16,7 +16,7 @@ struct O {
     virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
     virtual void dir(V4 *, void *, V4 *);
     char p4[0x1c];
-    R *x20;
+    R *camera;
     u8 fn(float a, void *t, u8 f);
 };
 static inline int rndi(float q) {
@@ -36,7 +36,7 @@ u8 O::fn(float a, void *t, u8 f) {
     dir(&v, t, &out);
     ok = 1;
     if (f) {
-        if (!x20->x60->chk(t, &out, 2.7f)) ok = 0;
+        if (!camera->x60->chk(t, &out, 2.7f)) ok = 0;
     }
     if (ok) {
         go(&out, t, 2, 1);

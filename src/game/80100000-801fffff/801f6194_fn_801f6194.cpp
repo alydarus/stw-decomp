@@ -1,4 +1,4 @@
-/* fn_801f6194 @ 801f6194  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
+/* fn_801f6194 @ 801f6194  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Xbox pair 0x131440: when the byte +0x40 is set, walk the x21 handles at +0x28 (u8 index: the DOL masks it at
  * 801f61c8/801f629c, Xbox keeps it in a byte at [esp+0x13]); for each entity that fn_8006a218
  * finds and fn_80066434 (all_flag) accepts, compare its slot 61 value (+0xfc, VO::s61 from include/match/N1/vt.h;
@@ -19,10 +19,10 @@
 
 struct EntityManager;
 struct Entity : VO { char p4[0x12 - 4]; u8 x12; };
-struct T0 { f32 x0; f32 x4; f32 x8; };
+struct T0 { f32 now; f32 step; f32 x8; };
 struct ScoreEntry { char p0[8]; f32 x8; char pc[4]; VO *x10; char p14[0x68 - 0x14]; };
 struct Score { ScoreEntry entries[26]; };
-struct Hud { char p0[0x1f8]; Score x1f8; };
+struct Hud { char p0[0x1f8]; Score score; };
 
 struct T801f6194 {
     char p0[0x21];
@@ -51,12 +51,12 @@ extern "C" void fn_801f6194(T801f6194 *t) {
             Entity *e = fn_8006a218(&D_8035b330, t->x28[i]);
             if (fn_80066434(e)) {
                 if ((u32)e->s61() < t->x30[i]) {
-                    fn_800c8edc(&sda_m7504->x1f8, e);
+                    fn_800c8edc(&sda_m7504->score, e);
                     u32 &value = t->x30[i];
                     value = (u32)e->s61();
-                    t->x38[i] = 3.0f + D_80360434.x0;
-                } else if (t->x38[i] != 0.0f && t->x38[i] < D_80360434.x0) {
-                    fn_800c8f38(&sda_m7504->x1f8, e);
+                    t->x38[i] = 3.0f + D_80360434.now;
+                } else if (t->x38[i] != 0.0f && t->x38[i] < D_80360434.now) {
+                    fn_800c8f38(&sda_m7504->score, e);
                     t->x38[i] = 0.0f;
                 }
             }

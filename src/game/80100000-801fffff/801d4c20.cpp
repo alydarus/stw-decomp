@@ -1,10 +1,10 @@
-/* 801d4c20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d4c20 */
+/* 801d4c20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d4c20; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct E { char p[0xc4]; int xc4; char pc8[0x254 - 0xc8]; int x254; char p258[0x352 - 0x258]; F8 f352; } E;
+typedef struct E { char p[0xc4]; int char_type; char pc8[0x254 - 0xc8]; int activity_id; char p258[0x352 - 0x258]; F8 f352; } E;
 typedef struct S { char p[0x20]; unsigned int x20; char x24[0x40 - 0x24]; E *x40; char p44[4]; float x48; float *x4c;
     u8 x50; char p51[3]; float x54; u8 x58; u8 x59; } S;
 extern "C" {
@@ -49,8 +49,8 @@ extern "C" void fn_801d4c20(S *s) {
     if (go) {
         if (++sda_m6874 == 5) sda_m6874 = 0;
         e = s->x40;
-        if (e->xc4 == 0) {
-            if (e->x254 == 7 || e->x254 == 6) {
+        if (e->char_type == 0) {
+            if (e->activity_id == 7 || e->activity_id == 6) {
                 c = 1;
             } else {
                 c = s->x50 >= 3; s->x50++;
