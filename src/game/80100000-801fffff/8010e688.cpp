@@ -687,19 +687,10 @@ extern "C" int FUN_8010e688(Script *script)
                         script->widget = slider;
                         FUN_80123b80(&sliderKey, -1);
                         script->buttons = &script->widget->actions;
-                        if (FUN_801067fc(words, 13) && FUN_80106974(words, 6) && FUN_80106974(words, 7) && FUN_80106974(words, 8) && FUN_80106974(words, 9)) {
-                            if (FUN_80122ef8(&script->ints, FUN_80112284(words, 10)) == 0) {
-                                goto badSlider;
-                            }
-                            FUN_800088c0(first, FUN_80112284(words, 10), 0);
-                            int c = first[0];
-                            unsigned char small = 0;
-                            if (c >= 'a' && c <= 'z') {
-                                small = 1;
-                            }
-                            if (((!small) || !FUN_80106974(words, 11)) || !FUN_80106974(words, 12)) {
-                                goto badSlider;
-                            }
+                        if (FUN_801067fc(words, 13) && FUN_80106974(words, 6) && FUN_80106974(words, 7) && FUN_80106974(words, 8) && FUN_80106974(words, 9) &&
+                            FUN_80122ef8(&script->ints, FUN_80112284(words, 10)) != 0 &&
+                            (FUN_800088c0(first, FUN_80112284(words, 10), 0), first[0] >= 'a' && first[0] <= 'z') &&
+                            FUN_80106974(words, 11) && FUN_80106974(words, 12)) {
                             FUN_80007e84(&script->widget->name, FUN_80112284(words, 1));
                             Texture **texture = FUN_801238ac(&script->textures, FUN_80112284(words, 2));
                             if (texture == 0) {
@@ -764,7 +755,6 @@ extern "C" int FUN_8010e688(Script *script)
                             sheet = script->widget->textures[3]->page;
                             sheet->slots = sheet->slots + 1;
                         } else {
-badSlider:
                             FUN_80007fb4(&text, -1);
                             return 0;
                         }
