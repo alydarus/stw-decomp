@@ -2,7 +2,7 @@
    AI-generated. Clean rewrite of the catalogued source (no 36 padding virtuals). Resets an orbit: stores
    the armed flag, span = min(reach_b, reach_a) - radius, then by mode: 0 puts the offset at (0, 0, span)
    rotated by the heading (cos/sin), sets the step count to 2*pi*span / (2*radius + 0.1) and clears the
-   counters and the drift; 1 and 2 disarm and rebuild through fn_801f002c with radius or 1.5 * radius.
+   counters and the file_step; 1 and 2 disarm and rebuild through fn_801f002c with radius or 1.5 * radius.
    With aim mode 2 the heading becomes fn_802d1ea0 of the focus position (slot +0x98) minus the orbit's x/z.
    - The focus is an entity: slot +0x98 of the interface 80316cf0 (include/entity_iface_803145bc.h, as in PR #103), as in 801e441c.
    - offset.x is read back after the stores (801efef0) and kept across the calls; the two counters are
@@ -25,7 +25,7 @@ struct Orbit {
     Class_v80316cf0 *focus;
     u8 armed;
     char p39[0x3c - 0x39];
-    Vec4 offset, drift, rank_step;
+    Vec4 offset, file_step, rank_step;
     int steps, ranks, per_rank;
     f32 span;
     f32 radius;
@@ -60,9 +60,9 @@ void fn_801efe60(Orbit *o, u8 armed)
         o->offset.z = x0 * -s + o->offset.z * c;
         o->steps = 6.2831855f * o->span / (2.0f * o->radius + 0.1f);
         o->ranks = o->per_rank = 0;
-        o->drift.x = 0.0f;
-        o->drift.y = 0.0f;
-        o->drift.z = 0.0f;
+        o->file_step.x = 0.0f;
+        o->file_step.y = 0.0f;
+        o->file_step.z = 0.0f;
         break;
     }
     case 1:

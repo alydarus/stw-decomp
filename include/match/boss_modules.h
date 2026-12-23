@@ -35,7 +35,7 @@ struct BlastEntity : Class_v80316cf0 {
 #else
 typedef struct Class_v80316cf0 Class_v80316cf0;
 typedef struct BlastEntity BlastEntity;
-typedef struct H { u32 id; void *obj; AIBits x8; void *p; } H;    /* effect handle of match/G3/hnd.h */
+typedef struct H { u32 id; void *obj; AIBits x8; void *p; } H;    /* looping sound of 8018072c, 801806ac and match/G3/hnd.h */
 #endif
 
 typedef struct TacticalModule_80323664 {
@@ -152,8 +152,8 @@ typedef struct PriestessIdleModule {
     Charge charge;              /* 0x70 */
     s8 hit_count;               /* 0xa4 */
     AIBits flags;               /* 0xa5 b1 charge wanted (801e7098) */
-    H h1;                       /* 0xa8 */
-    H h2;                       /* 0xb8 */
+    H sound;                    /* 0xa8 looping sound 8 of 803af484, on while the character is in state30c.b0 (801e6eec) */
+    H charge_sound;             /* 0xb8 looping sound 0, on once the charge runs (801e7098) */
 } PriestessIdleModule;
 
 /* 803cc540: 801e3868 puts it on the list of tasks at r13-0x7078 that 80164588 runs every frame, and hangs it on the

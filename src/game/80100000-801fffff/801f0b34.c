@@ -26,7 +26,7 @@ typedef struct O {
     char pad3[0x3c - 0x34];
     float offset_x, offset_y, offset_z;
     char pad4[0x4c - 0x48];
-    float drift_x, drift_y, drift_z;
+    float file_step_x, file_step_y, file_step_z;
     char pad5[0x5c - 0x58];
     float rank_step_x, rank_step_y, rank_step_z;
     char pad6[0x74 - 0x68];
@@ -64,9 +64,9 @@ int fn_801f0b34(O *o) {
             x = x + mx;
             y = y + my;
             z = z + mz;
-            ax = o->drift_x;
-            ay = o->drift_y;
-            az = o->drift_z;
+            ax = o->file_step_x;
+            ay = o->file_step_y;
+            az = o->file_step_z;
             if ((r & 1) == 1) {
                 ax *= sda_m7ce8;
                 ay *= sda_m7ce8;

@@ -1,5 +1,5 @@
 /* 801e6138 @ 801e6138  EXACT GC/2.7 -O4,s -str pool -relax_pointers - alydarus (AI-generated); polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* constructor of the idle module of the priestess: 800e55f4 builds it for the module set PRIESTESS. The two effects are the
+/* constructor of the idle module of the priestess: 800e55f4 builds it for the module set PRIESTESS. The two looping sounds are the
    entries 8 and 0 of 803af484. */
 //CPP
 #include "match/ctx.h"
@@ -16,21 +16,21 @@ struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP update; FP xc; FP act; FP 
     A_8031cd00() { update = fn_801e76e8; xc = fn_801e76c8; act = fn_801e76a8; stop = fn_801e7688; x18 = fn_801e7668; id = 16; } };
 struct B_8031ccf0 : A_8031cd00 { int alt_id; int a24; CombatManager *manager; AIChar *host; TargetModule *navigator; SteeringHelper *steering; short priority; unsigned char c3a; AIChar *target; int a40;
     B_8031ccf0(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) { a24 = 0; manager = a; host = b; navigator = c; steering = d; c3a = 1; target = 0; a40 = 0; priority = 0; } virtual ~B_8031ccf0(); };
-struct C_803317c8 : B_8031ccf0 { float home_pos[4]; float hit_pos[4]; float grab_timer, attack_timer, grab_chance; Charge charge; signed char hit_count; AIBits flags; H h1; H h2;
+struct C_803317c8 : B_8031ccf0 { float home_pos[4]; float hit_pos[4]; float grab_timer, attack_timer, grab_chance; Charge charge; signed char hit_count; AIBits flags; H sound; H charge_sound;
     C_803317c8(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d); virtual ~C_803317c8(); };
 C_803317c8::C_803317c8(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
     charge.vtbl = D_803317D8; charge.owner = b; charge.sounded = 0;
     charge.flags.b1 = 0; charge.flags.b2 = 1; charge.flags.b6 = 0;
     charge.next_hit_time = -100.0f;
-    h1.id = 0; h1.obj = 0;
-    h1.f0 = 0;
-    h1.p = 0; h2.id = 0; h2.obj = 0;
-    h2.f0 = 0;
-    h2.p = 0;
+    sound.id = 0; sound.obj = 0;
+    sound.f0 = 0;
+    sound.p = 0; charge_sound.id = 0; charge_sound.obj = 0;
+    charge_sound.f0 = 0;
+    charge_sound.p = 0;
     void *p = fn_802049ac(D_803AF484, 8);
-    if (p) fn_801806ac(&h1, p);
+    if (p) fn_801806ac(&sound, p);
     p = fn_802049ac(D_803AF484, 0);
-    if (p) fn_801806ac(&h2, p);
+    if (p) fn_801806ac(&charge_sound, p);
     CameraModule_init_801e62c8(this);
     priority = 100;
 }

@@ -1,5 +1,5 @@
 /* 801e6434 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801e6434; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* +0x18 handler of the idle module of the priestess (801e7668): lets both effects go, ends the
+/* +0x18 handler of the idle module of the priestess (801e7668): stops both looping sounds, ends the
    charge with the steps of 801e58d0 and stands still. GC 801e6434 uses strides 0x8b0 and 0x40c. */
 //CPP
 #include "match/ctx.h"
@@ -12,8 +12,8 @@ struct Groups { char p[0xac]; Squad *squad; char p2[0x11c - 0xb0]; Flock *flock;
 extern Groups *sda13_m69c0;
 extern "C" void fn_80136414(SteeringHelper *, float *, float *, int);
 extern "C" void fn_801e6434(PriestessIdleModule *m) {
-    rel(&m->h1);
-    rel(&m->h2);
+    rel(&m->sound);
+    rel(&m->charge_sound);
     m->flags.b1 = 0;
     if (m->charge.group != -1) {
         switch (m->charge.owner->char_type) {

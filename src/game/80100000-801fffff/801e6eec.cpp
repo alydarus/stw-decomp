@@ -14,18 +14,18 @@ extern char D_8035b330[];
 extern "C" void fn_801e6eec(PriestessIdleModule *m) {
     if (MsgRing_Pump(m->base.manager, 6)) fn_801e72d8(m);
     fn_801e72cc(m);
-    if (m->h1.obj) fn_8018072c(&m->h1, &m->base.host->pos_x);
+    if (m->sound.obj) fn_8018072c(&m->sound, &m->base.host->pos_x);
     AIChar *host = m->base.host;
     if (host->state30c.b0 || host->activity.id == 0x39) {
         if (!m->flags.b0) {
             m->grab_chance = 0.3333f;
             m->flags.b0 = 1;
-            if (m->h1.obj) fn_80180b20(&m->h1, &m->base.host->pos_x);
+            if (m->sound.obj) fn_80180b20(&m->sound, &m->base.host->pos_x);
         } else if (m->hit_count >= host->health.stats->mullered_block_count) {
             m->charge.gauge = m->charge.full;
         }
     } else if (m->charge.gauge >= m->charge.full) {
-        if (m->h1.obj) fn_8018109c(&m->h1);
+        if (m->sound.obj) fn_8018109c(&m->sound);
         m->flags.b0 = 0;
         m->hit_count = 0;
     }

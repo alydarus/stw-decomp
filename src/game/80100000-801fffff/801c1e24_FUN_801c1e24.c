@@ -12,7 +12,7 @@ typedef struct {
     f32 drag;
     s32 burstLength;
     f32 vel_x, vel_y, vel_z, vel_w;
-    u8 red, green, blue, collides, follows;
+    u8 red, green, blue, collides, alongMotion;
     s32 minRepeats, maxRepeats;
     s32 minDelay, maxDelay;
 } Params;
@@ -32,7 +32,7 @@ void fn_801c1e24(Params *dst, const Params *src) {
     dst->green = src->green;
     dst->blue = src->blue;
     dst->collides = src->collides;
-    dst->follows = src->follows;
+    dst->alongMotion = src->alongMotion;
     dst->minRepeats = src->minRepeats;
     dst->maxRepeats = src->maxRepeats;
     dst->minDelay = src->minDelay;

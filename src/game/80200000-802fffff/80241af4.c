@@ -1,5 +1,5 @@
 /* 80241af4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80241af4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
-/* The object is the module 800e55f4 calls GigantesHeadSpecial (constructor 8023f624). manager is its CombatManager
+/* The object is the module 800e55f4 calls MinotaurSpecialModule (constructor 8023f624). manager is its CombatManager
    (w6_types.h: posted_types, pump_mask, ring_live), owner its Character (pos and the Health at +0x310,
    character_generated.h). mode: 8018d4f4 stores it. navigator: 800e55f4 passes the manager's (+0x104). ref and
    ref_id: the pair 8018c7e4 checks against the id at +6. priority: 80164588 selects the largest signed +0x38 among seven modules. */

@@ -1,7 +1,7 @@
 /* 801c0bc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c0bc8__FP1OUcf; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Item of the pool at 801c06c4; names from 801c0a20 (Params and counters), 801c09b8 (particles, sprites) and from the use below:
    life counts down in frames, drag scales the speed, the size grows from startSize to endSize, collides turns the ground and world
-   tests on, follows makes the particles fly along the movement; s: alpha and size steps with their fractions (801c1b38, 801c1acc). */
+   tests on, alongMotion makes them fly the way the bone moved; s: alpha and size steps with their fractions (801c1b38, 801c1acc). */
 //CPP
 #include "match/ctx.h"
 
@@ -34,7 +34,7 @@ struct E { char p[6]; u16 uid; char p8[0x14 - 8]; V4 position; char p24[0x18c - 
 struct Q;
 struct O {
     Blk matrix; V4 position; int index; int lastParticle; E *entity; u32 uid; int bone; u16 startSize; u16 endSize; int life; f32 drag; int paramBurstLength;
-    f32 vel_x, vel_y, vel_z; char p80[4]; C3 colour; u8 collides; u8 follows; char p89[0x94 - 0x89]; int minDelay; int maxDelay; u8 emissionStopped; char p9d[0xa8 - 0x9d];
+    f32 vel_x, vel_y, vel_z; char p80[4]; C3 colour; u8 collides; u8 alongMotion; char p89[0x94 - 0x89]; int minDelay; int maxDelay; u8 emissionStopped; char p9d[0xa8 - 0x9d];
     H *particles[0x40]; Sl s[0x40]; void *sprites; int liveCount; u32 nextParticle; int repeatsLeft; int repeats; int delay; int burstLeft; int burstLength; u8 emitted; char p9c9[3]; Q *config;
 };
 extern "C" double __frsqrte(double);
@@ -228,7 +228,7 @@ extern "C" int fn_801c0bc8(O *o, u8 flag, float dt) {
                     H *ph = o->particles[o->lastParticle];
                     float spc = 0.01f * (float)o->startSize;
                     V4 *pp = pos(ph);
-                    if (o->follows != 0) spc *= 0.5f;
+                    if (o->alongMotion != 0) spc *= 0.5f;
                     u8 r2 = 0;
                     if (cx == pp->x && cy == pp->y && cz == pp->z) r2 = 1;
                     if (!r2) {
@@ -261,7 +261,7 @@ extern "C" int fn_801c0bc8(O *o, u8 flag, float dt) {
                 fr = 1.0f - k1;
                 sc = 1.0f;
                 life = (s16)o->life;
-                if (o->follows != 0) {
+                if (o->alongMotion != 0) {
                     if (o->repeats != 0) sc = 0.75f / (float)o->repeats * (float)o->repeatsLeft + 0.25f;
                 } else {
                     if (fr <= 0.2f) sc = 5.0f * fr;
@@ -274,7 +274,7 @@ extern "C" int fn_801c0bc8(O *o, u8 flag, float dt) {
                 c14.r = 0; c14.g = 0; c14.b = 0xff; c14.a = 0xff;
                 {
                 Q *q = o->config;
-                fn_8019a8f8(q, o->follows ? true : false, &c14);
+                fn_8019a8f8(q, o->alongMotion ? true : false, &c14);
                 k3 = 3.0f * k2;
                 k4 = 1.5f * k2;
                 {
@@ -306,7 +306,7 @@ extern "C" int fn_801c0bc8(O *o, u8 flag, float dt) {
                         fade = -(float)ca / (float)life;
                         if (*(u32 *)&np->w == 0xffffffff) o->liveCount++;
                         { Sl *sa = o->s; s = &sa[o->nextParticle]; }
-                        if (o->follows != 0) {
+                        if (o->alongMotion != 0) {
                             sp.scaled(dir, o->vel_y); V4 *ps = &sp; s->sv(ps->x * sc, ps->y * sc, ps->z * sc);
                         } else {
                             s->sv(o->vel_x * sc, o->vel_y * sc, o->vel_z * sc);

@@ -20,7 +20,7 @@ struct V4 {
 };
 struct A {
     char p0[0x24];
-    V4 pos;
+    V4 vel;
     V4 grav;
     char p44[0xe0 - 0x44];
     char anim[0x194 - 0xe0];
@@ -74,9 +74,9 @@ extern "C" void fn_801eafac(O *o) {
     o->owner->f239.a6 = 1;
     {
         static f32 s = 0.0f;
-        V4 p = o->owner->pos;
+        V4 p = o->owner->vel;
         p.y = s;
-        o->owner->pos = p;
+        o->owner->vel = p;
         o->owner->grav = V4(0.0f, -30.0f, 0.0f);
         o->owner->f233.a6 = 0;
         o->owner->f233.a7 = 1;

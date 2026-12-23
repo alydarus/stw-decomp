@@ -21,9 +21,9 @@ extern "C" void fn_801e7098(PriestessIdleModule *m) {
         fn_80022560(&m->base.host->activity, m->base.target, m->home_pos, 0);
     }
     if (m->charge.time > m->charge.delay) {
-        if (m->h2.obj && !m->h2.valid()) fn_80180b20(&m->h2, &m->base.host->pos_x);
-        fn_8018072c(&m->h2, &m->base.host->pos_x);
+        if (m->charge_sound.obj && !m->charge_sound.valid()) fn_80180b20(&m->charge_sound, &m->base.host->pos_x);
+        fn_8018072c(&m->charge_sound, &m->base.host->pos_x);
     } else {
-        rel(&m->h2);
+        rel(&m->charge_sound);
     }
 }
