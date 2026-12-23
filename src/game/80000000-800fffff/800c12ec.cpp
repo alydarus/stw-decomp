@@ -1,11 +1,15 @@
-/* 800c12ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c12ec */
+/* 800c12ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c12ec; polished by CosmicDaddy420 (AI-generated: Claude Opus 5.5) */
 //CPP
 #include "match/ctx.h"
 
 /* Life-bar update: starts a 0x78-step colour fade when the value changed, keeps it blinking while the value is at or below a fifth of
    the full value, moves the shown value towards the target and writes the two bar quads (positions and packed sizes).
    Same flow in the Xbox twin 0x188120..; the colour's blue is made from the byte without sign extension in the DOL
-   (800c13d8/800c14f4 use the lbz result, red and green the extsb copy), hence the unsigned read there. */
+   (800c13d8/800c14f4 use the lbz result, red and green the extsb copy), hence the unsigned read there.
+   - Page (polish): the sprite page behind Slot::d, laid out as its accessors already read it: 16 vertices of 16 bytes, uv rects at
+     +0x100, colours at +0x140, angle bytes at +0x180. Field names are those of the accessors (pos, setUv, color, angle).
+     Each accessor takes the array first (C4 *p = d->color;) and indexes from it: the DOL adds the page pointer before the index and
+     keeps 0x100 / 0x140 / 0x180 in the store; indexing d->color[first] directly computes the index first (+4 words, measured on 800c8fe0). */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -13,10 +17,11 @@ typedef unsigned int u32;
 typedef float f32;
 struct Vtx { f32 x, y, z; u32 size; void set(f32 X, f32 Y, f32 Z) { x = X; y = Y; z = Z; } };
 struct C4 { u8 r, g, b, a; };
+struct Page { Vtx pos[16]; u8 uv[16][4]; C4 color[16]; u8 angle[16]; };
 struct Slot {
-    u8 *d; u16 n; u16 first;
-    Vtx &pos(u32 j) { return (&((Vtx *)d)[first])[j]; }
-    C4 &color(u32 j) { return (&((C4 *)(d + 0x140))[first])[j]; }
+    Page *d; u16 n; u16 first;
+    Vtx &pos(u32 j) { Vtx *p = d->pos; return (&p[first])[j]; }
+    C4 &color(u32 j) { C4 *p = d->color; return (&p[first])[j]; }
     void setSize(u32 j, u32 w, u32 h) { pos(j).size = w << 16 | h; }
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };

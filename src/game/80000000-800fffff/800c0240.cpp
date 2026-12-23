@@ -1,4 +1,4 @@
-/* 800c0240 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c0240 */
+/* 800c0240 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c0240; polished by CosmicDaddy420 (AI-generated: Claude Opus 5.5) */
 //CPP
 #include "match/ctx.h"
 
@@ -15,14 +15,17 @@ struct Cursor {
     float Y(int dy) const { return y + dy; }
 };
 extern Cursor D_8038d1b4;
-/* vertices lie in blocks of 16: places, then uv bytes at 0x100, colours at 0x140 and angles at 0x180 (as in 0x800c0bfc) */
+/* vertices lie in blocks of 16: places, then uv bytes at 0x100, colours at 0x140 and angles at 0x180 (as in 0x800c0bfc)
+   Polish: Page names that layout after this file's accessors (Place, Tint, Turn) and the uv bytes Put writes; each accessor takes the
+   array first and indexes from it, as in 800c8fe0 (indexing block->tint[first] directly computes the index first and adds words). */
+struct Page { Vec4 place[16]; Color uv[16]; Color tint[16]; Angle turn[16]; };
 struct Slot {
-    u8 *block;
+    Page *block;
     u16 count;
     u16 first;
-    Vec4 &Place(u32 i) { return (&((Vec4 *)block)[first])[i]; }
-    Color &Tint(u32 i) { return (&((Color *)(block + 0x140))[first])[i]; }
-    Angle &Turn(u32 i) { return (&((Angle *)(block + 0x180))[first])[i]; }
+    Vec4 &Place(u32 i) { Vec4 *p = block->place; return (&p[first])[i]; }
+    Color &Tint(u32 i) { Color *p = block->tint; return (&p[first])[i]; }
+    Angle &Turn(u32 i) { Angle *p = block->turn; return (&p[first])[i]; }
     void SetTint(u32 i, u8 r, u8 g, u8 b, u8 a) {
         Color *c = &Tint(i);
         c->r = r;
@@ -41,7 +44,8 @@ struct Slot {
     }
     void Put(u32 i, u8 u0, u8 v0, u8 u1, u8 v1, int dx, int dy, u8 angle) {
         {
-            Color *c = &(&((Color *)(block + 0x100))[first])[i];
+            Color *uv = block->uv;
+            Color *c = &(&uv[first])[i];
             c->r = u0;
             c->g = v0;
             c->b = u1;
