@@ -7,7 +7,7 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 typedef struct { char p[0x54]; struct F8 f54; } Q;
 typedef struct { char p[0x30c]; Q *x30c[8]; } R;
 typedef struct { char p[0x30c]; Q *q; } RQ;
-typedef struct { char p[0x233]; struct F8 f233; struct F8 f234; char p235; struct F8 f236; char p237[0x240 - 0x237]; u8 x240; char p241[0x30c - 0x241]; struct F8 f30c; char p30d[0x34c - 0x30d]; int x34c; } A;
+typedef struct { char p[0x233]; struct F8 f233; struct F8 f234; char p235; struct F8 f236; char p237[0x240 - 0x237]; u8 hang_time; char p241[0x30c - 0x241]; struct F8 f30c; char p30d[0x34c - 0x30d]; int x34c; } A;
 typedef struct { u16 h; char p2[2]; A *x4; int x8; void *xc; char p10; s8 x11; } O;
 typedef struct { struct F8 b; } OB;
 extern char D_80311958[], D_80323a88[];
@@ -25,7 +25,7 @@ static inline void init(O *o, A *a, int z, int one) {
     o->xc = D_80323a88;
     a->f30c.a5 = one;
     a->f234.a0 = one;
-    a->x240 = z;
+    a->hang_time = z;
     a->f236.a6 = one;
     a->f233.a7 = one;
     ((OB *)o)->b.a2 = z;

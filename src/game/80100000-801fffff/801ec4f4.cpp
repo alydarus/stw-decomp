@@ -12,7 +12,7 @@ D_8033187c::D_8033187c(Owner *o, float yaw, void *arg) : Activity(o, 0xaf) {
     o->f30c.b4 = 1;
     o->f236.b5 = 1;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     o->f233.b7 = 1;
     o->v24.x = 0.0f;

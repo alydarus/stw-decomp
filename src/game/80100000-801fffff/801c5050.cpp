@@ -39,5 +39,5 @@ D_8032ff50::D_8032ff50(Owner *o, unsigned short *k, int n) : Base_8032ff64(o, 0x
     x38 = 0;
     x2c = -1;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
 }

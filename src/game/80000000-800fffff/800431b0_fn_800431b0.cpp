@@ -1,6 +1,7 @@
 /* fn_800431b0 @ 800431b0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
-   AI-generated. Ledge/fall reaction (not for kinds 0x3f/0x48): while hanging, drops to the airborne stand when the
-   grip is lost below -10000, or counts the hang time down; otherwise looks for a ledge (FUN_8004279c with the
+   AI-generated. Ledge/fall reaction (not for kinds 0x3f/0x48): while airborne, one who cannot be hurt (battle mode 2 or 3) and has fallen
+   below -10000 is put back into the airborne stand; else hang_time counts down and ends the state (2 is stored by the
+   destructor of the power attack, 80083fc4). On the ground: looks for a ledge (FUN_8004279c with the
    static reach and 0.25) and starts the power attack on a hit, or the shield action when the fall exceeds 0.5
    (1.0 when cautious). Every start first sets the busy/lock/held move bits.
    Evidence: the reach is a static with a dynamic initialiser, fn_80012ad0(&sda_m7f78), behind an r13 guard. The three bit sets load the constant 1 before the byte each time, which a local-pointer block
@@ -30,7 +31,7 @@ struct Fighter {
     f32 ground;
     char p228[0x233 - 0x228];
     u8 s0 : 1, grabbed : 1, s2 : 6;
-    u8 hanging : 1, s9 : 7;
+    u8 airborne : 1, s9 : 7;
     u8 seek : 1, s17 : 7;
     char p236[0x23b - 0x236];
     u8 t0 : 1, t1 : 1, t2 : 1, cautious : 1, t4 : 4;
@@ -39,7 +40,7 @@ struct Fighter {
     char p241[0x24c - 0x241];
     MoveBits move;
     char p2d0[0x34c - 0x2d0];
-    int grip;
+    int battle_mode;    /* Health.mode, +0x310 + 0x3c (health_generated.h) */
 };
 
 extern "C" {
@@ -52,10 +53,10 @@ void fn_80021b9c(MoveBits *m);
 void fn_800431b0(Fighter *o);
 }
 
-static inline bool gripping(Fighter *o)
+static inline bool is_invulnerable(Fighter *o)
 {
     bool r = false;
-    if (o->grip == 2 || o->grip == 3)
+    if (o->battle_mode == 2 || o->battle_mode == 3)
         r = true;
     return r;
 }
@@ -72,8 +73,8 @@ void fn_800431b0(Fighter *o)
     if (o->kind == 0x3f || o->kind == 0x48)
         return;
     static f32 reach = fn_80012ad0(&sda_m7f78);
-    if (o->hanging) {
-        bool g = gripping(o);
+    if (o->airborne) {
+        bool g = is_invulnerable(o);
         if (g && o->pos.y < -10000.0f) {
             ENGAGE(o);
             fn_80022b5c(&o->move, &o->pos);
@@ -82,7 +83,7 @@ void fn_800431b0(Fighter *o)
         if (o->hang_time > 0) {
             o->hang_time = o->hang_time - 1;
             if (o->hang_time == 0) {
-                o->hanging = 0;
+                o->airborne = 0;
                 o->seek = 0;
             } else {
                 return;

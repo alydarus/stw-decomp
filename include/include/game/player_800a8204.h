@@ -43,6 +43,6 @@ struct Actor_800a8204 {
     u8 p235;
     Bits_800a8204 flags236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
 };
 #endif

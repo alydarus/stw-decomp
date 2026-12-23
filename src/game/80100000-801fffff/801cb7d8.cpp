@@ -20,7 +20,7 @@ D_8032fed8::D_8032fed8(Owner *o, int a, int b, float f) : Activity(o, 0xc1) {
     o->f233.b7 = 0;
     o->f233.b6 = 0;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     loopN(o, 0xcf, 2);
     o->f5d0.b3 = 1;
     x20 = 0;

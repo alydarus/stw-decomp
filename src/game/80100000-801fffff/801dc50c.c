@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct P { char p0[0x18]; float pos_y; char p1c[0x8]; float vel_x; float vel_y; float vel_z; float vel_w; char p34[0xac]; char anim[4]; char pe4[0xb0]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id; struct F8 anim_flags; char p1b1[0x82]; struct F8 flags233; struct F8 flags234; char p235[0xb]; u8 x240; char p241[0xcb]; struct F8 state30c; char p30d[0x2e7]; int weapon_kind; } P;
+typedef struct P { char p0[0x18]; float pos_y; char p1c[0x8]; float vel_x; float vel_y; float vel_z; float vel_w; char p34[0xac]; char anim[4]; char pe4[0xb0]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id; struct F8 anim_flags; char p1b1[0x82]; struct F8 flags233; struct F8 flags234; char p235[0xb]; u8 hang_time; char p241[0xcb]; struct F8 state30c; char p30d[0x2e7]; int weapon_kind; } P;
 typedef struct Q { char p0[0x548]; void *x548; } Q;
 typedef struct O { struct F8 x0; char p1[0xb]; void *xc; char p10[0x8]; Q *x18; char p1c[0x54]; float x70; float x74; } O;
 extern char D_80331710[];
@@ -37,7 +37,7 @@ O *fn_801dc50c(O *o, P *p, int a, int b, int c) {
     o->x74 = p->pos_y;
     o->x0.a4 = 0;
     p->flags234.a0 = 1;
-    p->x240 = 0;
+    p->hang_time = 0;
     p->vel_x = 0.0f;
     p->vel_y = 16.0f;
     p->vel_z = 0.0f;

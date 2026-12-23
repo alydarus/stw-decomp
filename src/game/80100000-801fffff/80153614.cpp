@@ -37,7 +37,7 @@ struct Own {
     char p235;
     F8 flags236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
     char p241[0x308 - 0x241];
     F8 flags308;
     char p309[3];
@@ -76,7 +76,7 @@ Der_80323a10::Der_80323a10(Own *o, u8 c, u8 fast) : Base_80311958(o) {
     f2 = 0;
     f1 = 0;
     o->flags234.a0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->flags236.a6 = 1;
     o->flags233.a6 = 1;
     o->flags233.a7 = 0;

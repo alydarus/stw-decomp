@@ -37,7 +37,7 @@ typedef struct {
     char p235;
     struct F8 f236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
     char p241[0x30c - 0x241];
     struct F8 f30c;
     char p30d[0x348 - 0x30d];
@@ -118,7 +118,7 @@ O *fn_8014f238(O *o, A *a, s8 c, V4 v) {
     }
     o->x38 = c;
     a->f234.a0 = 1;
-    a->x240 = 0;
+    a->hang_time = 0;
     a->f236.a6 = 1;
     a->f233.a7 = 0;
     i = o->x38;

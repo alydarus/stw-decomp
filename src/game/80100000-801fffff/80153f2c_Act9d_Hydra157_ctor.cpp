@@ -17,7 +17,7 @@ Act9d_Hydra157::Act9d_Hydra157(Owner *o) : Activity(o, 0x9d) {
     ((BF *)this)->f5 = 0;
     ((BF *)this)->f6 = 0;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     o->f233.b7 = 1;
     if (o->state != 0xb6) loopN(o, 0xb6, 2);

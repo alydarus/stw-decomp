@@ -8,7 +8,7 @@ typedef struct BF { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; }
 typedef struct A {
     char p0[0xe0]; int anim;
     char pe4[0x194 - 0xe4]; int anim_frame; f32 anim_time, anim_rate, anim_time_prev, anim_frame_err; int anim_frame_end, anim_id; BF anim_flags;
-    char p1b1[0x234 - 0x1b1]; BF flags234; char p235[0x240 - 0x235]; u8 x240;
+    char p1b1[0x234 - 0x1b1]; BF flags234; char p235[0x240 - 0x235]; u8 hang_time;
 } A;
 typedef struct S { char p0[4]; A *owner; char p8[0x58 - 8]; BF x58; } S;
 extern const f32 sda2_m4e30, sda2_m4e2c, sda2_m4e28, sda2_m4dc4;
@@ -49,7 +49,7 @@ void fn_801c6e94(S *s) {
         a = s->owner;
         if (a->anim_id != 0x35) {
             a->flags234.a = 1;
-            a->x240 = 0;
+            a->hang_time = 0;
             Play(s->owner, 0x35);
         } else {
             Hold(a);
@@ -58,7 +58,7 @@ void fn_801c6e94(S *s) {
         a = s->owner;
         if (a->anim_id != 0x1a) {
             a->flags234.a = 1;
-            a->x240 = 0;
+            a->hang_time = 0;
             Play(s->owner, 0x1a);
         } else if (!TryF5(s)) {
             Hold(s->owner);

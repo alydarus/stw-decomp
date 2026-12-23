@@ -27,7 +27,7 @@ Acta3_HydraHeadHitReact::Acta3_HydraHeadHitReact(Owner *o) : Activity(o, 0xa3) {
         v.w = p->v.w;
     }
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     x14 = 0;
     if (o->state != 0x32) loopN(o, 0x32, 2);

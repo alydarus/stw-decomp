@@ -15,7 +15,7 @@ struct Acta7_Hydra167 : Activity {
 Acta7_Hydra167::Acta7_Hydra167(Owner *o, u8 x) : Activity(o, 0xa7) {
     o->f30c.b5 = 1;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     o->f236.b6 = 1;
     ((BF *)this)->f5 = 0;
     ((BF *)this)->f6 = 0;

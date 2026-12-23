@@ -112,7 +112,8 @@ typedef struct AIChar {
     AIBits flags23a;                    /* 0x23a */
     AIBits flags23b;                    /* 0x23b */
     f32 x23c;
-    u8 x240[0x24c - 0x240];
+    u8 hang_time;                       /* 0x240 frames the airborne state (flags234 b0) still lasts, 0 no limit (800431b0) */
+    u8 x241[0x24c - 0x241];
     AIActivity activity;                /* 0x24c */
     u8 x2cc[0x2d8 - 0x2cc];
     u8 walker[0xc];                     /* 0x2d8 WalkTo object (800ed4c0), its state at +4 */

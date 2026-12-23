@@ -37,7 +37,7 @@ extern "C" void FUN_800abb38(Player_800a8204 *, Player_800a8204 *);
 static inline void launch(Actor_800a8204 *e)
 {
     e->flags234.b80 = 1;
-    e->x240 = 0;
+    e->hang_time = 0;
 }
 
 static inline void face(Actor_800a8204 *e, f32 yaw)

@@ -43,7 +43,7 @@ void D::f() {
     } else {
         Owner *p = owner;
         p->f234.b0 = 1;
-        p->x240 = 0;
+        p->hang_time = 0;
     }
     if (x25 == 0) owner->f236.b6 = 0; else owner->f236.b6 = 1;
     if (x26 == 0) owner->f236.b5 = 0; else owner->f236.b5 = 1;
