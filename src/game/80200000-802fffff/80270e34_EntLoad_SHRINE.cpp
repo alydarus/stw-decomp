@@ -1,10 +1,12 @@
-/* 80270efc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80270efc */
+/* EntLoad_SHRINE @ 80270e34  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80270e34; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 191, calls this loader at 0x80068978. Xbox 0x136277, case 191 (0x137cb2),
+ * calls 0x140fa0 and records ET_SHRINE (0x2a4cb0). GC 8006901c also names this type.
+ * Keep the fn_80270e34 linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 
-/* Makes the object of a placement record: constructor 0x8027c30c, then its setup function 0x8027c3d0.
-   The position is copied from three floats, so its w is never set: the DOL stores f31, which nothing sets, at 0x80270f70.
-   x1c is not filled here either, the setup function copies it as it is (0x8027c3d0). */
+/* Makes the object of a placement record: constructor 0x80232a6c, then its setup function 0x80232c10.
+   The position is copied from three floats, so its w is never set: the DOL stores f31, which nothing sets, at 0x80270ea4. */
 typedef unsigned char u8;
 extern "C" char D_8033e328[];
 void *operator new(unsigned long size, const char *pool, const char *file, int line, int align);    /* 0x80268b30 */
@@ -26,42 +28,35 @@ struct Vector4 {
     Vector4() {}
     Vector4(const Vector3 &v) : x(v.x), y(v.y), z(v.z) {}
 };
-struct Rgb {
-    u8 r, g, b;
-    void set(u8 red, u8 green, u8 blue) { r = red; g = green; b = blue; }
-};
 struct Setup {
     Vector4 pos;
-    float x10, x14;
-    Rgb x18;
-    bool x1b;
-    Vector4 x1c;
-    int x2c;
+    int x10, x14, x18, x1c, x20, x24;
 };
 struct Record {
     char p0[0xc];
     Vector3 pos;
-    char p18[0x3c - 0x18];
-    float x3c, x40;
-    int red, green, blue;
-    int x50;
+    char p18[0x38 - 0x18];
+    int x38;
+    int p3c;
+    int x40, x44, x48, x4c, x50;
 };
-class Object_8027c30c {
+class Object_80232a6c {
 public:
-    char p0[0x48];
-    Object_8027c30c();    /* 0x8027c30c */
-    void setup(const Setup &s);    /* 0x8027c3d0 */
+    char p0[0x68];
+    Object_80232a6c();    /* 0x80232a6c */
+    void setup(const Setup &s);    /* 0x80232c10 */
 };
-extern "C" Object_8027c30c *fn_80270efc(void *, Record **record) {
+extern "C" Object_80232a6c *fn_80270e34(void *, Record **record) {
     Record *r = *record;
-    Object_8027c30c *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_8027c30c;
+    Object_80232a6c *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_80232a6c;
     Setup s;
     s.pos = r->pos;
-    s.x10 = r->x40;
-    s.x14 = r->x3c;
-    s.x18.set(r->red, r->green, r->blue);
-    s.x1b = true;
-    s.x2c = r->x50;
+    s.x10 = r->x38;
+    s.x14 = r->x40;
+    s.x18 = r->x44;
+    s.x1c = r->x48;
+    s.x20 = r->x4c;
+    s.x24 = r->x50;
     o->setup(s);
     return o;
 }

@@ -1,4 +1,7 @@
-/* 80271a20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80271a20 */
+/* EntLoad_SPAWN_AT_POSITION @ 80271a20  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80271a20; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 206, calls this loader at 0x80068aa4. Xbox 0x136277, case 206 (0x137f37),
+ * calls 0x1417d0 and records ET_SPAWN_AT_POSITION (0x2a53d4).
+ * Keep the fn_80271a20 linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 

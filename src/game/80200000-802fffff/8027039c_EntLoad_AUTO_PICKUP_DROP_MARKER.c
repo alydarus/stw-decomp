@@ -1,4 +1,7 @@
-/* FUN_8027039c @ 8027039c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) stack vec3 local struct */
+/* EntLoad_AUTO_PICKUP_DROP_MARKER @ 8027039c  EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) stack vec3 local struct; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 172, calls this loader at 0x80068824. Xbox 0x136277, case 172 (0x1379d7),
+ * calls 0x13bdc0 and records ET_AUTO_PICKUP_DROP_MARKER (0x2a4ccc). GC 8006901c also names this type.
+ * Keep the fn_8027039c linkage used by 80067ad0. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_8030daf8[] = {

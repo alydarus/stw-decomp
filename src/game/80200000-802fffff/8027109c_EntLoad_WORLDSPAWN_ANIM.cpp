@@ -1,4 +1,7 @@
-/* 8027109c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027109c */
+/* EntLoad_WORLDSPAWN_ANIM @ 8027109c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8027109c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * GC 80067ad0, case 194, calls this loader at 0x800689b4. Xbox 0x136277, case 194 (0x137d33),
+ * calls 0x1422f0 and records ET_WORLDSPAWN_ANIM (0x2a4c9c). GC 8006901c also names this type.
+ * Keep the fn_8027109c linkage used by 80067ad0. */
 //CPP
 #include "match/ctx.h"
 
