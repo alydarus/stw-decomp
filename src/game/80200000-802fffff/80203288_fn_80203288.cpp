@@ -30,7 +30,7 @@ static inline Mtx44 *bone_mtx(Character *c, int v) {
     return &c->bone_matrices[k];
 }
 struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; u8 flags; u8 bone, otherBone; char p53; };
-/* class table 803376fc: bolts between the bones of one character (80203140); the two ends meet in the middle over 30 frames */
+/* class table 803376fc: bolts between the bones of one character (80203140); for the first 30 frames the two ends move along the line through the bones, by a share that grows with the frame count */
 struct Pattern_32c { int x0; Character *owner; u8 delay; };
 extern "C" int D_8033768c[];
 extern "C" f32 sda_m7cb8;

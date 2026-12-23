@@ -1,7 +1,7 @@
 /* fn_802259c4 @ 802259c4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
 /* Virtual function: +0x2c of the class table 80339b90. */
 #include "match/ctx.h"
-/* a texture sequence: entries of 0x10 bytes; +0xc of the current one holds a frame count in the upper half */
+/* a texture sequence: entries of 0x10 bytes; the upper half of +0xc of the current one is copied to +0x14 */
 struct TexEntry { char p0[0xc]; u32 xc; };
 struct TexSequence {
     TexEntry *entries;

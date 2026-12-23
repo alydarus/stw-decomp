@@ -2,7 +2,7 @@
 /* Virtual function: +0x108 of the class table 80330f20 (Ent_LADDER). */
 #include "match/ctx.h"
 #include "include/ladder.h"
-/* May this character get on the ladder now, and which way (xcc)? state (+0x98) 0 is free, 2 and 3 are in use in one direction.
+/* May this character get on the ladder now, and which way (xcc)? state (+0x98) 0 allows both ways, 3 only the upper end and 2 only the lower end.
    The first height test is a helper with const arguments: the DOL loads the height again in the loops (801d618c, 801d61e8). */
 typedef struct { char p0[0xac]; f32 height; } ClimberSize;
 typedef struct { char p0[0x98]; int state; } LadderState;
