@@ -34,7 +34,7 @@ python tools/verify_all.py --sample 300
 `--save` writes your paths to `tools/config.ini`, which git ignores. Every line of `setup_check.py` must say `OK` and
 its last line must be `setup_check: OK - ready to verify matches`. A SHA-1 mismatch means a different game version or a
 bad dump. The last command re-verifies 300 random functions from the sources in your clone; it must end in a `PASS`
-line. `python tools/verify_all.py` without `--sample` checks all 9,879 (a few minutes with parallel compiles).
+line. `python tools/verify_all.py` without `--sample` checks all 11,052 (a few minutes with parallel compiles).
 
 ## Check an edit
 

@@ -6,7 +6,7 @@ struct EmitterGroup {
     ProjectileEmitter emitter;
 };
 extern "C" void fn_801b5140(EmitterGroup *);
-void fn_801bb03c(EmitterGroup *p) {
+extern "C" void fn_801bafe0(EmitterGroup *p) {
     if (p->emitter.list != 0) {
         p->emitter.Update();
         fn_801b5140(p);

@@ -18,7 +18,7 @@ void fn_801bad6c__FPc(char *);
 void fn_801baed8__FP1S(char *);
 void fn_801baf30(char *);
 void fn_801baf88__FP1S(char *);
-void fn_801bb03c__FPc(char *);
+void fn_801bafe0(char *);
 void fn_801bb03c(char *);
 void fn_801bb098(char *);
 void fn_801bb0fc__FPc(char *);
@@ -29,7 +29,7 @@ void fn_801bad00(ProjectileGroups *groups) {
     fn_801bb0fc__FPc(groups->x350);
     fn_801bb098(groups->x68c);
     fn_801bb03c(groups->x9c8);
-    fn_801bb03c__FPc(groups->xde8);
+    fn_801bafe0(groups->xde8);
     fn_801baf88__FP1S(groups->xa08);
     fn_801baf30(groups->xa50);
     fn_801baed8__FP1S(groups->xa80);

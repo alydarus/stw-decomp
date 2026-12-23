@@ -4,7 +4,7 @@ Read [`START_HERE.md`](START_HERE.md) to get set up, [`TASKS.md`](TASKS.md) for 
 [`AGENTS.md`](AGENTS.md) for how the work is done. This file covers claims, pull requests, what counts, names, credit,
 AI disclosure, rulings and review.
 
-Matching is complete (9,879 of 9,879 functions byte-exact) and all matched sources are public in `src/`. The work now
+Matching is complete (11,052 of 11,052 functions byte-exact) and all matched sources are public in `src/`. The work now
 is **polish**, done by several people and their AI agents at the same time. Claims keep them out of each other's way.
 
 ## Claims

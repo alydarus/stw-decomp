@@ -7,9 +7,10 @@ and options the game used, produces machine code identical to the function in th
 
 The project is **AI-generated**: most matches were made by the maintainer working with AI tools.
 
-**Status (2026-12-20): matching is complete.** All 9,879 functions are byte-exact, 9,874 of them clean, and the full
-check (`tools/verify_all.py`) passes from a clean checkout. All matched sources are public in [`src/`](src/README.md)
-(MIT, credited per function). The work now is **polish** - real names, readable code, the last 5 non-clean functions,
+**Status (2026-12-23): matching is complete.** All 11,052 functions are byte-exact, 11,048 of them clean, and the full
+check (`tools/verify_all.py`) passes. Correction: until 2026-12-23 the list had only 9,879 functions. It missed 1,173 mostly
+tiny ones (about 1.5% of the code) that are reached only through tables; they are listed and matched now. All matched sources are public in [`src/`](src/README.md)
+(MIT, credited per function). The work now is **polish** - real names, readable code, the last 4 non-clean functions,
 correct links - done by several people and their AI agents in parallel. A **PC port** is being planned; no port code
 here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 
@@ -17,9 +18,9 @@ here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 
 | | functions | share of functions | share of code |
 |---|---|---|---|
-| **Matched (byte-identical)** | 9,879 of 9,879 | 100.0% | 100.0% |
-| **Clean matches** (no tricks, see below) | 9,853 | 99.7% | 99.6% |
-| Matched, but using tricks | 26 | 0.3% | 0.4% |
+| **Matched (byte-identical)** | 11,052 of 11,052 | 100.0% | 100.0% |
+| **Clean matches** (no tricks, see below) | 11,048 | 100.0% | 100.0% |
+| Matched, but using tricks | 4 | 0.0% | 0.0% |
 | Not matched yet | 0 | 0.0% | 0.0% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -46,28 +47,28 @@ Per-function results are in `data/census.csv`.
 
 #### Census details
 
-Shares below are of the 9,879 matched functions and of their code. A function can carry several flags.
+Shares below are of the 11,052 matched functions and of their code. A function can carry several flags.
 
 | flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
 | `machine_tuned` | match came from an automated permutation / mutation / annealing pass | 0 | 0.0% | 0.0% |
 | `opt_pragma` | a `#pragma` that switches optimisation, scheduling or inlining in force for the function | 1 | 0.0% | 0.0% |
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 0 | 0.0% | 0.0% |
-| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 4 | 0.0% | 0.1% |
-| `game_asm` | assembly in game code | 21 | 0.2% | 0.4% |
-| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 0 | 0.0% | 0.0% |
-| `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 112 | 1.1% | 1.2% |
+| `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 1 | 0.0% | 0.0% |
+| `game_asm` | assembly in game code | 0 | 0.0% | 0.0% |
+| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 2 | 0.0% | 0.0% |
+| `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 153 | 1.4% | 1.2% |
 
 Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,032 | 71.2% | 80.3% |
-| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 1,210 | 12.2% | 10.8% |
-| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 2,896 | 29.3% | 49.5% |
-| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 5 | 0.1% | 0.4% |
-| `unset_read` | reproduces the original reading a variable that is never set | 289 | 2.9% | 10.6% |
-| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 2,179 | 22.1% | 15.5% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 7,461 | 67.5% | 74.2% |
+| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 234 | 2.1% | 3.1% |
+| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 1,811 | 16.4% | 29.2% |
+| `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 0 | 0.0% | 0.0% |
+| `unset_read` | reproduces the original reading a variable that is never set | 378 | 3.4% | 11.7% |
+| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 3,207 | 29.0% | 21.7% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 

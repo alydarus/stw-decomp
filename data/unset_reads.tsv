@@ -189,6 +189,7 @@
 80168ce8	183	register	f6 read at 80168d70, no parameter of the function; 2 of 2 direct callers leave the register alone	src/game/80100000-801fffff/80168ce8.cpp
 8016906c	263	register	f30 read at 801693e4, saved register, never written in the function	src/game/80100000-801fffff/8016906c.cpp
 80169488	221	register	f30 read at 801697d0, saved register, never written in the function	src/game/80100000-801fffff/80169488.cpp
+80169898	43	register	f6 stored as the w of a vector at 801698d8; the three-argument constructor leaves w out	src/game/80100000-801fffff/80169898_fn_80169898.cpp
 80169cb4	148	register	f30 read at 80169d80, saved register, never written in the function	src/game/80100000-801fffff/80169cb4.cpp
 80169f04	213	register	f30 read at 8016a210, saved register, never written in the function	src/game/80100000-801fffff/80169f04.cpp
 8016a394	273	register	f24 read at 8016a768, saved register, never written in the function	src/game/80100000-801fffff/8016a394.c
@@ -313,6 +314,8 @@
 801f1c34	116	register	f0 read at 801f1c78, not a parameter register, never written before the read	src/game/80100000-801fffff/801f1c34.cpp
 801f21fc	127	register	f31 read at 801f23d8, saved register, never written in the function	src/game/80100000-801fffff/801f21fc.c
 801f26dc	48	register	f31 read at 801f277c, saved register, never written in the function	src/game/80100000-801fffff/801f26dc_fn_801f26dc.cpp
+801f30b4	26	register	f8 stored as the w of a vector at 801f3104; the three-argument constructor leaves w out	src/game/80100000-801fffff/801f30b4_fn_801f30b4.cpp
+801f311c	26	register	f8 stored as the w of a vector at 801f316c; the three-argument constructor leaves w out	src/game/80100000-801fffff/801f311c_fn_801f311c.cpp
 801f3f10	90	register	f31 read at 801f4030, saved register, never written in the function	src/game/80100000-801fffff/801f3f10.c
 801f4078	102	register	f24 read at 801f413c, saved register, never written in the function	src/game/80100000-801fffff/801f4078.cpp
 801f4210	396	register	f29 read at 801f45dc, saved register, never written in the function	src/game/80100000-801fffff/801f4210.cpp
@@ -328,7 +331,10 @@
 802025b8	139	register	f31 read at 802027b8, saved register, never written in the function	src/game/80200000-802fffff/802025b8_fn_802025b8.cpp
 802027f4	364	register	f29 read at 80202964, saved register, never written in the function	src/game/80200000-802fffff/802027f4.c
 80202dd4	105	register	f31 read at 80202f14, saved register, never written in the function	src/game/80200000-802fffff/80202dd4_fn_80202dd4.cpp
+80203288	114	register	f13 stored as the w of a vector at 80203428; the three-argument constructor leaves w out	src/game/80200000-802fffff/80203288_fn_80203288.cpp
 802035cc	257	register	f27 read at 80203984, saved register, never written in the function	src/game/80200000-802fffff/802035cc_fn_802035cc.cpp
+80203af8	83	register	f0 stored as the w of a vector at 80203be0; the three-argument constructor leaves w out	src/game/80200000-802fffff/80203af8_fn_80203af8.cpp
+80203c44	59	register	f8 stored as the w of a vector at 80203d1c; the three-argument constructor leaves w out	src/game/80200000-802fffff/80203c44_fn_80203c44.cpp
 80203d30	154	register	f31 read at 80203e58, saved register, never written in the function	src/game/80200000-802fffff/80203d30.cpp
 802052c0	439	register	f31 read at 80205378, saved register, never written in the function	src/game/80200000-802fffff/802052c0_fn_802052c0.cpp
 80208d98	89	register	f31 read at 80208ec4, saved register, never written in the function	src/game/80200000-802fffff/80208d98_fn_80208d98.cpp

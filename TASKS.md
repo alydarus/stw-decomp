@@ -1,7 +1,7 @@
 # Tasks - the polish phase
 
-Matching is done: all 9,879 functions in `main.dol` are byte-exact, 9,877 of them clean, and the full check
-(`tools/verify_all.py`) passes from a clean checkout. The work now is **polish**: make the source readable and
+Matching is done: all 11,052 functions in `main.dol` are byte-exact, 11,048 of them clean, and the full check
+(`tools/verify_all.py`) passes. The work now is **polish**: make the source readable and
 correct, without losing a single byte. A **PC port** is being planned; see task 6.
 
 Every task below has the same checks. Rules for the work are in [`AGENTS.md`](AGENTS.md), claims and pull requests
@@ -34,9 +34,9 @@ Claim a range or a task before you start (`CONTRIBUTING.md`).
 
 ## 1. Names
 
-About **6,500** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`.
-About **500** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
-About **2,000** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
+About **7,500** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`.
+About **230** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
+About **1,800** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
 
 - Give a real name only with evidence: a string or assert text in the DOL, an existing header (including the notes
   from the Xbox build), what the callers and callees do, `include/include/game_enums.h`. Cite it in the header comment or
@@ -45,7 +45,7 @@ About **2,000** use struct fields that only have a position as their name (`->x1
   That alone clears `raw_fields`; the function moves to `neutral_fields` until the fields get real names, which counts as progress.
 - A shared struct changes many functions at once. Run the full `verify_all.py` after a header change.
 
-## 2. The 2 functions that are not clean
+## 2. The 4 functions that are not clean
 
 `data/census.csv` lists them with `cls` = `hacked`; the `why` column says what is wrong.
 
@@ -53,12 +53,13 @@ About **2,000** use struct fields that only have a position as their name (`->x1
 |---|---|
 | 8014d7ec | an `s32` type with no evidence outside the match; the best plain `int` forms are 5-6 words off |
 | 802bc280 | uses an optimisation `#pragma` (scheduling off) |
+| 80003424, 80298a28 | compiler options differ from most neighbours; needs evidence in `data/flag_evidence.csv` or the right options |
 
 A clean rewrite, or real evidence for the `s32` (a caller, a sibling, the Xbox build), moves a function to clean.
 (The 21 Activity constructors that used inline asm are solved: ordinary bit-fields set in the constructor's initialiser list, see
 `include/match/FP/bitf1t/act1a.h`.)
 
-## 3. Stored values that cannot be decided (66 functions)
+## 3. Stored values that cannot be decided (9 functions)
 
 `python tools/verify_all.py --notes` lists them. Most are local class tables whose class has a placeholder name, so
 the tool cannot tell whether the table is the right one. Find the real class (or show that the table is the one the
@@ -66,9 +67,8 @@ DOL uses) and declare it so the note goes away. Data you do not know stays `exte
 
 ## 4. Hard-to-read functions
 
-Functions still flagged `pseudo_c` (register-style locals like `r3`, `goto` labels from the lifter), for example
-the 2,343-word script parser 8010c1ec, and 80240688, 8025accc, 80293720. Rewrite them as ordinary C/C++ with loops and
-named locals. They are large: claim one, and send the rewrite in parts if that helps review.
+No function is flagged `pseudo_c` (register-style locals, lifter `goto` labels) any more. Large functions can still be hard to
+follow, for example the script parser 8010c1ec: named locals and small steps help. Claim one, and send the rewrite in parts if that helps review.
 
 ## 5. Link correctness
 
