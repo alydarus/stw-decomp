@@ -1,20 +1,50 @@
-/* FUN_8023c82c @ 8023c82c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) locals decl order: char *e first; z=0 shared */
+/* FUN_8023c82c @ 8023c82c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) locals decl order: char *e first; z=0 shared; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8023c93c allocates the two arrays and sets the slot indices (stride 0x14).
+ * Layout from 8023ca94, which searches by key and passes the handle at +4 to 8019420c.
+ * As in 8023ca94, bytes +8..+0xb have no known type.
+ * GC 80193e28 removes the effect via that same handle.
+ * GC 802c2f6c is the runtime __destroy_new_array. GC 80268d78 frees the pointer list. */
 #include "match/ctx.h"
-extern int sda13_m6a54;
-void fn_80193e28(int, int);
-void fn_80268d78(int);
-void fn_802c2f6c(int, int);
-void fn_8023cccc(void);
-#define TAIL \
-    *(int *)(p + 4) = 0; \
-    if (*(u32 *)(p + 8) != 0) { fn_802c2f6c(*(u32 *)(p + 8), (int)fn_8023cccc); *(int *)(p + 8) = 0; } \
-    if (*(u32 *)(p + 0xc) != 0) { fn_80268d78(*(u32 *)(p + 0xc)); *(int *)(p + 0xc) = 0; }
-void fn_8023c82c(char *p) {
-    char *e; int z = 0; int i;
-    for (i = z; i < *(int *)(p + 4); i++) {
-        e = ((char **)*(char **)(p + 0xc))[i];
-        fn_80193e28(sda13_m6a54, (int)(e + 4));
-        *(int *)(e + 0xc) = z;
+
+typedef struct Slot {
+    s32 index;
+    s32 handle;
+    u8 pad8[4];
+    u32 key;
+    s32 value;
+} Slot;
+
+typedef struct Table {
+    s32 capacity;
+    s32 count;
+    Slot *slots;
+    Slot **active;
+} Table;
+
+struct EffectTable;
+extern struct EffectTable *sda13_m6a54;
+void fn_80193e28(struct EffectTable *effects, s32 *handle);
+void fn_80268d78(void *ptr);
+Slot *fn_8023cccc(Slot *slot, s16 flags);
+void fn_802c2f6c(void *block, Slot *(*destructor)(Slot *, s16));
+
+void fn_8023c82c(Table *table)
+{
+    Slot *slot;
+    s32 i;
+
+    for (i = 0; i < table->count; i++) {
+        slot = table->active[i];
+        fn_80193e28(sda13_m6a54, &slot->handle);
+        slot->key = 0;
     }
-    TAIL
+    table->count = 0;
+    if (table->slots != NULL) {
+        fn_802c2f6c(table->slots, fn_8023cccc);
+        table->slots = NULL;
+    }
+    if (table->active != NULL) {
+        fn_80268d78(table->active);
+        table->active = NULL;
+    }
 }
