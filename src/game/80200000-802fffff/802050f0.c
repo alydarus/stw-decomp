@@ -1,38 +1,40 @@
-/* 802050f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802050f0 */
+/* 802050f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802050f0; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* LightingParams fields (sun_pos, sun_target, sun_colour, ambient, shadow, fog, fog_colour) proven by DebugMenu strings
+   in main.dol D_8031d160[0x77..0x8b] @ 0x8031ef20..0x8031f420 (800e9d48); +0x34 Color base forwarded to 800df6a8 via 80205a4c. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 #pragma pack(1)
-typedef struct { u16 x20; u8 x22; u16 x23; u8 x25; u32 x26; } P;
+typedef struct { u16 sun_rg; u8 sun_b; u16 ambient_rg; u8 ambient_b; u32 shadow; } LightColours;
 #pragma pack()
-typedef struct { float f[8]; P p; u32 x2c; u32 x30; } B;
-typedef struct { B b; u32 x34; } S;
-typedef struct { S s; B x38; } O;
+typedef struct { float sun_pos[4]; float sun_target[4]; LightColours colours; u32 fog; u32 fog_colour; } LightingParams;
+typedef struct { LightingParams params; u32 base; } LightingSetup;
+typedef struct { LightingSetup initial; LightingParams current; } SceneLightingState;
 extern char D_8035a138[];
-extern void fn_8006559c(void *, O *);
-extern void fn_80205a4c(O *, O *);
-static inline void cpB(B *d, B *s) {
-    d->f[0] = s->f[0];
-    d->f[1] = s->f[1];
-    d->f[2] = s->f[2];
-    d->f[3] = s->f[3];
-    d->f[4] = s->f[4];
-    d->f[5] = s->f[5];
-    d->f[6] = s->f[6];
-    d->f[7] = s->f[7];
-    d->p.x20 = s->p.x20;
-    d->p.x22 = s->p.x22;
-    d->p.x23 = s->p.x23;
-    d->p.x25 = s->p.x25;
-    d->p.x26 = s->p.x26;
-    d->x2c = s->x2c;
-    d->x30 = s->x30;
+extern void fn_8006559c(void *, SceneLightingState *);
+extern void fn_80205a4c(SceneLightingState *, LightingParams *);
+static inline void copy_params(LightingParams *d, LightingParams *s) {
+    d->sun_pos[0] = s->sun_pos[0];
+    d->sun_pos[1] = s->sun_pos[1];
+    d->sun_pos[2] = s->sun_pos[2];
+    d->sun_pos[3] = s->sun_pos[3];
+    d->sun_target[0] = s->sun_target[0];
+    d->sun_target[1] = s->sun_target[1];
+    d->sun_target[2] = s->sun_target[2];
+    d->sun_target[3] = s->sun_target[3];
+    d->colours.sun_rg = s->colours.sun_rg;
+    d->colours.sun_b = s->colours.sun_b;
+    d->colours.ambient_rg = s->colours.ambient_rg;
+    d->colours.ambient_b = s->colours.ambient_b;
+    d->colours.shadow = s->colours.shadow;
+    d->fog = s->fog;
+    d->fog_colour = s->fog_colour;
 }
-void fn_802050f0(O *o, S a) {
-    cpB(&o->s.b, &a.b);
-    o->s.x34 = a.x34;
+void fn_802050f0(SceneLightingState *o, LightingSetup a) {
+    copy_params(&o->initial.params, &a.params);
+    o->initial.base = a.base;
     fn_8006559c(D_8035a138, o);
-    fn_80205a4c(o, o);
-    cpB(&o->x38, &o->s.b);
+    fn_80205a4c(o, &o->initial.params);
+    copy_params(&o->current, &o->initial.params);
 }

@@ -1,4 +1,8 @@
-/* 8020b12c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020b12c */
+/* 8020b12c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8020b12c; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
+/* gc_character_display.cpp: Dolphin SDK calls from data/functions.csv (GXSetBlendMode @ 802baf70, GXSetDstAlpha @ 802bb184,
+   GXSetZMode @ 802bb01c, PSMTXConcat @ 8029cff0, GXClearVtxDesc @ 802b6c48, GXSetVtxDesc @ 802b67fc, GXSetVtxAttrFmt @ 802b6c80,
+   GXSetArray @ 802b71e4, GXFlush @ 802b7588, GXLoadPosMtxImm @ 802bb5a0, GXLoadNrmMtxImm @ 802bb5f0).
+   GXSetArray(9 [GX_VA_POS], s->positions, 6) and GXSetArray(0xd [GX_VA_TEX0], s->texcoords, 4) prove +0x164 and +0x168. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -14,8 +18,8 @@ typedef struct {
   u32 a[16];
   u32 b[16];
   char p144[0x164 - 0x144];
-  void *x164;
-  void *x168;
+  void *positions;
+  void *texcoords;
 } S;
 extern int sda_m744c;
 extern int sda_m7444;
@@ -26,31 +30,31 @@ extern u8 D_803a64dc[];
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
 extern void fn_8007d420(int);
-extern void fn_802baf70(int, int, int, int);
-extern void fn_802bb184(int, int);
-extern void fn_802bb01c(int, int, int);
-extern void fn_8029cff0(f32 (*)[4], void *, f32 (*)[4]);
-extern void fn_802b6c48(void);
-extern void fn_802b67fc(int, int);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b71e4(int, void *, int);
-extern void fn_802b7588(void);
-extern void fn_802bb5a0(f32 (*)[4], int);
-extern void fn_802bb5f0(f32 (*)[4], int);
-static inline void tev(void *t0, void *t1)
+extern void GXSetBlendMode(int, int, int, int);
+extern void GXSetDstAlpha(int, int);
+extern void GXSetZMode(int, int, int);
+extern void PSMTXConcat(f32 (*)[4], void *, f32 (*)[4]);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetArray(int, void *, int);
+extern void GXFlush(void);
+extern void GXLoadPosMtxImm(f32 (*)[4], int);
+extern void GXLoadNrmMtxImm(f32 (*)[4], int);
+static inline void setup_vtx_arrays(void *positions, void *texcoords)
 {
-  fn_802b6c48();
-  fn_802b67fc(0, 1);
-  fn_802b67fc(9, t0 ? 3 : 1);
-  fn_802b6c80(0, 9, 1, 3, 10);
-  if (t0) fn_802b71e4(9, t0, 6);
-  fn_802b67fc(10, 2);
-  fn_802b6c80(0, 10, 0, 4, 0);
-  fn_802b71e4(10, D_80338aa0, 0xc);
-  fn_802b67fc(0xd, t1 ? 3 : 1);
-  fn_802b6c80(0, 0xd, 1, 3, 0);
-  if (t1) fn_802b71e4(0xd, t1, 4);
-  fn_802b7588();
+  GXClearVtxDesc();
+  GXSetVtxDesc(0, 1);
+  GXSetVtxDesc(9, positions ? 3 : 1);
+  GXSetVtxAttrFmt(0, 9, 1, 3, 10);
+  if (positions) GXSetArray(9, positions, 6);
+  GXSetVtxDesc(10, 2);
+  GXSetVtxAttrFmt(0, 10, 0, 4, 0);
+  GXSetArray(10, D_80338aa0, 0xc);
+  GXSetVtxDesc(0xd, texcoords ? 3 : 1);
+  GXSetVtxAttrFmt(0, 0xd, 1, 3, 0);
+  if (texcoords) GXSetArray(0xd, texcoords, 4);
+  GXFlush();
 }
 void fn_8020b12c(S *s, char *mats, void *cam)
 {
@@ -68,18 +72,18 @@ void fn_8020b12c(S *s, char *mats, void *cam)
   }
   fn_8007d420(sda_m7444);
   sda_m7458 = 0;
-  fn_802baf70(1, 6, 7, 5);
-  fn_802bb184(1, 0);
-  fn_802bb01c(1, 3, 0);
-  fn_8029cff0(D_803848a8, cam, m);
+  GXSetBlendMode(1, 6, 7, 5);
+  GXSetDstAlpha(1, 0);
+  GXSetZMode(1, 3, 0);
+  PSMTXConcat(D_803848a8, cam, m);
   m[1][3] += 0.1f;
-  tev(s->x164, s->x168);
+  setup_vtx_arrays(s->positions, s->texcoords);
   if (!D_803a64dc[0x115]) {
     for (i = 0; i < s->n; i++) {
       for (j = 0; j < s->cnt[i]; j++) {
-        fn_8029cff0(m, mats + s->idx[i][j] * 0x40, tmp);
-        fn_802bb5a0(tmp, j * 3);
-        fn_802bb5f0(tmp, j * 3);
+        PSMTXConcat(m, mats + s->idx[i][j] * 0x40, tmp);
+        GXLoadPosMtxImm(tmp, j * 3);
+        GXLoadNrmMtxImm(tmp, j * 3);
       }
       {
         u32 b = s->b[i], a = s->a[i];
