@@ -81,7 +81,7 @@ struct Actor {
     char body[0x548 - 0x310];
     Brain *brain;
     char p54c[0x5e4 - 0x54c];
-    int x5e4;
+    int last_attacker;
     static float FrameTime(int f) { return 0.05f * (float)f; }
     void Play(int m, float from, float r, u8 loop) {
         if (anim_flags.b0) fn_8007b3ec(timer);
@@ -212,7 +212,7 @@ void fn_800afd10(Knockdown *k) {
     case 0xa8:
     case 0xaa:
         k->sound.Stop();
-        k->owner->x5e4 = 0;
+        k->owner->last_attacker = 0;
         k->x0.b2 = 1;
         k->x0.b1 = 1;
         fn_8009fbf0(k->owner->body);

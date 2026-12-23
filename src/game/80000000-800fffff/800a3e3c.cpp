@@ -1,4 +1,6 @@
 /* 800a3e3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP1AiUiUii */
+/* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
+ * within 30 degrees of base_yaw (800a461c, 800a4498). pitch: 8000f84c. */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
  * is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); arrows is spent per shot by
  * 800a46e4. */
@@ -68,23 +70,23 @@ struct Mid_8031bc48 : Root {
     Mid_8031bc48(A *a, int t) : Root(a, t) {}
 };
 struct Der_8031bc0c : Mid_8031bc48 {
-    f32 x10;
-    int x14;
-    unsigned int x18;
-    unsigned int x1c;
-    unsigned int x20;
-    f32 x24;
+    f32 pitch;
+    int targets;
+    unsigned int shots_done;
+    unsigned int target_count;
+    unsigned int shot_count;
+    f32 base_yaw;
     char p28[4];
     F8 f2c;
     F8 f2d;
     virtual void v1();
-    Der_8031bc0c(A *a, int x14, unsigned int x1c, unsigned int x20, int type);
+    Der_8031bc0c(A *a, int targets, unsigned int target_count, unsigned int shot_count, int type);
     void clr2d() { f2d.a0 = 0; f2d.a1 = 0; f2d.a2 = 0; f2d.a3 = 0; }
     void f4300(unsigned int);
     void f461c();
     void f4498();
     void step() {
-        if (x18 < x1c) f4300(x18);
+        if (shots_done < target_count) f4300(shots_done);
         else { f461c(); f4498(); }
     }
 };
@@ -113,16 +115,16 @@ Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20,
     V4 d;
     V4 q;
     unsigned int i;
-    x10 = 0.0f;
+    pitch = 0.0f;
     clr2d();
     f2c.a0 = 0;
     f2c.a1 = 0;
     f2c.a2 = 0;
-    x14 = px14;
-    x18 = 0;
-    x1c = px1c;
-    x20 = px20;
-    x24 = a->yaw;
+    targets = px14;
+    shots_done = 0;
+    target_count = px1c;
+    shot_count = px20;
+    base_yaw = a->yaw;
     clr2d();
     switch (type) {
     case 0x54: case 0x53:
@@ -158,7 +160,7 @@ Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20,
         if (r) {
             V3 *v = r->f98();
             set4(&d, v->x - a->pos_x, v->y - a->pos_y, v->z - a->pos_z, w);
-            fn_8000f84c(&x10, a, &d);
+            fn_8000f84c(&pitch, a, &d);
         }
     }
     {
@@ -172,19 +174,19 @@ Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20,
     }
     f6 = 0;
     if (!f2c.a2) {
-        for (i = 0; i < x20; i++) {
+        for (i = 0; i < shot_count; i++) {
             step();
         }
     } else {
-        if (x1c) {
-            f4300(x18);
+        if (target_count) {
+            f4300(shots_done);
         } else {
             f461c();
             f4498();
         }
     }
     if (D_803a64dc[0x57] == 0) {
-        unsigned int n = x18;
+        unsigned int n = shots_done;
         B *b = a->progress;
         if (n > b->arrows) {
             n = b->arrows;

@@ -1,4 +1,6 @@
 /* 800e08f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e08f4 */
+/* Light of the scene (17 in a row, 800df4d4). level and ratio: 800e147c. fade_time, fade_clock, brightness, owner and its uid:
+ * 800e0b74. size, drawn_size, width_scale: 800e08f4 scales the sprite with them. kind 2 follows the camera (800e1370). */
 //CPP
 #include "match/ctx.h"
 
@@ -10,20 +12,20 @@ struct E { char p0[0xc]; C4 col; char p10[4]; M44 m; void setCol(C4 v) { col.r =
 struct F { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 b4 : 1; u8 b3 : 1; u8 b2 : 1; u8 b1 : 1; u8 b0 : 1; };
 struct O {
     E e[2];
-    float xa8, xac, xb0;
+    float pos_x, pos_y, pos_z;
     char pb4[4];
-    float xb8, xbc, xc0;
+    float dir_x, dir_y, dir_z;
     char pc4[4];
-    F xc8;
+    F flags;
     char pc9[3];
-    float xcc, xd0;
+    float size, drawn_size;
     char pd4[4];
-    float xd8, xdc;
-    u8 xe0, xe1, xe2;
+    float ratio, width_scale;
+    u8 red, green, blue;
     char pe3[0xec - 0xe3];
-    float xec;
+    float brightness;
     char pf0[0xfc - 0xf0];
-    int xfc;
+    int kind;
 };
 struct G { char p0[0x74]; float x, y, z; };
 extern G D_803849c8;
@@ -46,25 +48,25 @@ extern "C" void fn_800e08f4(O *o, void *p, float dt)
     M44 m;
     float d = 1.0f;
     u8 a;
-    if (!o->xc8.b7) return;
-    if (!o->xc8.b2) return;
-    if (o->xfc == 1) {
-        float t = o->xb8 * -D_803849c8.x + o->xbc * -D_803849c8.y + o->xc0 * -D_803849c8.z;
+    if (!o->flags.b7) return;
+    if (!o->flags.b2) return;
+    if (o->kind == 1) {
+        float t = o->dir_x * -D_803849c8.x + o->dir_y * -D_803849c8.y + o->dir_z * -D_803849c8.z;
         d = t;
         if (t <= 0.0f) return;
     }
-    if (o->xfc == 2) {
+    if (o->kind == 2) {
         s = dt * (Random_float(&sda_m662c) - 0.5f) + s;
         if (s > 1.0f) s = 1.0f;
         if (s < 0.9f) s = 0.9f;
     }
-    o->xd0 = d * (s * (o->xcc * (o->xd8 * o->xec)));
-    a = s * (128.0f * o->xd8 * o->xec);
-    scale(&m, o->xd0 * o->xdc, o->xd0, 1.0f);
+    o->drawn_size = d * (s * (o->size * (o->ratio * o->brightness)));
+    a = s * (128.0f * o->ratio * o->brightness);
+    scale(&m, o->drawn_size * o->width_scale, o->drawn_size, 1.0f);
     fn_800da588(&m, p);
-    setT(&m, o->xa8, o->xac, o->xb0);
+    setT(&m, o->pos_x, o->pos_y, o->pos_z);
     {
-        C4 c(o->xe0, o->xe1, o->xe2, a);
+        C4 c(o->red, o->green, o->blue, a);
         o->e[sda_m70a1].setCol(c);
     }
     o->e[sda_m70a1].m = m;

@@ -7,7 +7,7 @@ typedef struct {
     char p0[0x50]; float ang; char p54[0xe0 - 0x54]; Sub anim; char pe1[0x194 - 0xe1];
     int frames; float t; float speed; float t2; float len; int end; int id;
     u8 playing : 1; u8 r1b0 : 7; char p1b1[0x1c4 - 0x1b1]; u8 dirty; char p1c5[0x236 - 0x1c5];
-    u8 q0 : 5; u8 f236 : 1; u8 q1 : 2; char p237[0x310 - 0x237]; char x310[0x5e4 - 0x310]; int x5e4;
+    u8 q0 : 5; u8 f236 : 1; u8 q1 : 2; char p237[0x310 - 0x237]; char x310[0x5e4 - 0x310]; int last_attacker;
 } A;
 typedef struct { u8 z0 : 1; u8 b40 : 1; u8 b20 : 1; u8 z1 : 5; char p1[3]; A *a; char p8[0x2c - 8]; u8 b2c; } P;
 extern void fn_8007b3ec(Sub *);
@@ -65,7 +65,7 @@ void fn_800ad180(P *p) {
     } else {
         setanim(a, 0x1a, 1);
     }
-    p->a->x5e4 = 0;
+    p->a->last_attacker = 0;
     fn_8009fbf0(p->a->x310);
     p->b20 = 1;
     p->b40 = 1;

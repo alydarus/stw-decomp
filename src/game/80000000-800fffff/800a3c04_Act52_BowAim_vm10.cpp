@@ -20,7 +20,7 @@ struct Character {
     char pc0[0x20];
     AnimPlayer anim;
     char p1b4[0x418];
-    int x5cc;
+    int loaded_missile;
     void Play(int id, f32 speed, bool loop) {
         if (anim.flags.b7) fn_8007b3ec(&anim);
         anim.id = id;
@@ -60,7 +60,7 @@ void Act52_BowAim::AnimEnded() {
     case 110:
         c->Play(0, 1.0f, true);
         fn_8005633c(owner);
-        owner->x5cc = 0;
+        owner->loaded_missile = 0;
         owner->progress->b6 = 0;
         flags.b6 = 1;
         flags.b5 = 1;

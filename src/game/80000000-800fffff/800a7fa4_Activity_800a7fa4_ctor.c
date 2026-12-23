@@ -1,4 +1,5 @@
 /* __ct__17Activity_800a7fa4FP9Characteri @ 800a7fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800a7fa4FP9Characteri */
+/* The health mode is kept in the activity while it runs. */
 /* Character fields from character_generated.h. */
 /* Constructor of the activity that 80021a18 builds in the slot of a character; the class name keeps the address. */
 #include "match/ctx.h"
@@ -7,7 +8,7 @@ typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0x79]; struct F8 flags_79; } S;
 typedef struct { char p[0xc4]; int char_type; char pc8[0x233 - 0xc8]; struct F8 flags233; char p234; struct F8 flags235; struct F8 flags236; char p237[0x30c - 0x237]; struct F8 state30c; char p30d[0x310 - 0x30d]; S *stats; char p314[0x34c - 0x314]; int health_mode; char p350[0x5d1 - 0x350]; struct F8 f5d1; } A;
-typedef struct { u16 h; char p2[2]; A *owner; int id; void *xc; int x10; int x14; } O;
+typedef struct { u16 h; char p2[2]; A *owner; int id; void *xc; int x10; int saved_health_mode; } O;
 typedef struct { struct F8 b; } OB;
 extern char D_80311958[], D_8031bb44[];
 extern void fn_800a0ac4(S **);
@@ -36,8 +37,8 @@ O *__ct__17Activity_800a7fa4FP9Characteri(O *o, A *a, int v) {
     a->f5d1.a2 = 1;
     if (a->stats->flags_79.a4) fn_800a0ac4(&a->stats);
     if (a->char_type == 0) fn_80056358(a);
-    o->x14 = a->health_mode;
-    if (o->x14 == 0) a->health_mode = 4;
-    if (o->x14 == 3) a->health_mode = 2;
+    o->saved_health_mode = a->health_mode;
+    if (o->saved_health_mode == 0) a->health_mode = 4;
+    if (o->saved_health_mode == 3) a->health_mode = 2;
     return o;
 }

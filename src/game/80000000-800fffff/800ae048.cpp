@@ -11,7 +11,7 @@ typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct K { char p[8]; float duration; } K;
 typedef struct T { char p[0xc]; K *k[1]; } T;
-typedef struct Mx { char p[8]; float x8; char pc[0xc]; float x18; char p1c[0xc]; float x28; } Mx;
+typedef struct Mx { char p[8]; float zx; char pc[0xc]; float zy; char p1c[0xc]; float zz; } Mx;
 struct Bm { char p[0x77]; u8 h : 2, f : 2, l : 4; };
 typedef struct A {
     char p[0x14];
@@ -96,7 +96,7 @@ static inline u8 up(Mx *m) {
     u8 c;
     float dd[4];
     V3c *v = (V3c *)dd;
-    *v = V3c(m->x8, m->x18, m->x28);
+    *v = V3c(m->zx, m->zy, m->zz);
     if (v->y > 0.0f) c = 1;
     else c = 0;
     return c;

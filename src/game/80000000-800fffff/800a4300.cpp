@@ -1,4 +1,6 @@
 /* 800a4300 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a4300 */
+/* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
+ * within 30 degrees of base_yaw (800a461c, 800a4498). */
 /* Character fields from character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -31,7 +33,7 @@ struct E {
     }
 };
 struct O {
-    char p0[4]; E *owner; char p8[0x14 - 8]; W **x14; int x18; char p1c[0x2d - 0x1c]; u8 x2d;
+    char p0[4]; E *owner; char p8[0x14 - 8]; W **targets; int shots_done; char p1c[0x2d - 0x1c]; u8 x2d;
     M *bone() {
         int idx;
         E *e = owner;
@@ -59,7 +61,7 @@ void fn_800a4300(O *o, int i) {
         sda_m72a9 = 1;
     }
     if (++sda_m72aa == 5) sda_m72aa = 0;
-    void *r = o->x14[i]->v42();
+    void *r = o->targets[i]->v42();
     M *m = o->bone();
     q.set(m->m[0][3], m->m[1][3], m->m[2][3], w);
     if (r) {
@@ -67,7 +69,7 @@ void fn_800a4300(O *o, int i) {
         fn_801b86f8(&D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], o->owner->moving(k), &o->x2d, k);
     } else {
         float k = sda2_m6b80;
-        fn_801b87d4(&D_803c76ec, &q, o->owner, o->x14[i], o->owner->moving(k), &o->x2d, k);
+        fn_801b87d4(&D_803c76ec, &q, o->owner, o->targets[i], o->owner->moving(k), &o->x2d, k);
     }
-    o->x18++;
+    o->shots_done++;
 }

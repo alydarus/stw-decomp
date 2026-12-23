@@ -1,4 +1,6 @@
 /* 800a46e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a46e4__FP1O */
+/* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
+ * within 30 degrees of base_yaw (800a461c, 800a4498). pitch: 8000f84c. */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
  * is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); arrows is spent per shot by
  * 800a46e4; yaw_changed as in 80017ab8 (set when yaw is written with a new value). */
@@ -51,12 +53,12 @@ typedef struct {
     E *owner;
     int id;
     char pc[4];
-    char x10[4];
-    IT **x14;
-    u32 x18;
-    u32 x1c;
+    char pitch[4];
+    IT **targets;
+    u32 shots_done;
+    u32 target_count;
     char p20[0x28 - 0x20];
-    float x28;
+    float shot_yaw;
     char x2c;
     F8 f2d;
 } O;
@@ -171,27 +173,27 @@ static inline void say(O *o, u32 i) {
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
     V4 q;
     tick();
-    r = o->x14[i]->talk();
+    r = o->targets[i]->talk();
     {
         M *m = getm__w1(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (r) fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner), &o->f2d);
-    else fn_801b87d4(D_803c76ec, &q, o->owner, o->x14[i], moving2(o->owner), &o->f2d);
-    o->x18++;
+    else fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner), &o->f2d);
+    o->shots_done++;
 }
 static inline void say_w(O *o, u32 i, float w) {
     void *r;
     V4 q;
     tick();
-    r = o->x14[i]->talk();
+    r = o->targets[i]->talk();
     {
         M *m = getm__w1(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (r) fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner), &o->f2d);
-    else fn_801b87d4(D_803c76ec, &q, o->owner, o->x14[i], moving2(o->owner), &o->f2d);
-    o->x18++;
+    else fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner), &o->f2d);
+    o->shots_done++;
 }
 static inline void fire(O *o) {
     float base;
@@ -201,9 +203,9 @@ static inline void fire(O *o) {
     float s, c;
     V3 v;
     V4 q;
-    ang = o->x28;
+    ang = o->shot_yaw;
     base = 4.0f;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->shots_done != 0) base += fn_80206100(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;
@@ -217,7 +219,7 @@ static inline void fire(O *o) {
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
-    o->x18++;
+    o->shots_done++;
 }
 static inline void fire_w(O *o) {
     float ang;
@@ -228,9 +230,9 @@ static inline void fire_w(O *o) {
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
     V3 v;
     V4 q;
-    ang = o->x28;
+    ang = o->shot_yaw;
     base = 4.0f;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->shots_done != 0) base += fn_80206100(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;
@@ -244,7 +246,7 @@ static inline void fire_w(O *o) {
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
-    o->x18++;
+    o->shots_done++;
 }
 
 
@@ -258,7 +260,7 @@ void fn_800a46e4(O *o)
         if (o->f2d.a3) {
             IT *it = 0;
             float ang;
-            if (o->x18 < o->x1c) it = o->x14[o->x18];
+            if (o->shots_done < o->target_count) it = o->targets[o->shots_done];
             if (it) {
                 float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
                 V4 d;
@@ -267,9 +269,9 @@ void fn_800a46e4(O *o)
                 p = it->pos();
                 set4(&d, p[0] - e->pos_x, p[1] - e->pos_y, p[2] - e->pos_z, w);
                 ang = yaw(&d);
-                fn_8000f84c(o->x10, o->owner, &d);
+                fn_8000f84c(o->pitch, o->owner, &d);
             } else {
-                ang = o->x28;
+                ang = o->shot_yaw;
             }
             e = o->owner;
             if (e->yaw != ang) e->yaw_changed = 1;
@@ -278,10 +280,10 @@ void fn_800a46e4(O *o)
         break;
     case 2:
         if (o->id == 0x57) {
-            if (o->x1c != 0) { float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */ say_w(o, 0, w); }
+            if (o->target_count != 0) { float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */ say_w(o, 0, w); }
             else fire_w(o);
         } else if (o->id == 0x58) {
-            if (o->x18 < o->x1c) say(o, o->x18);
+            if (o->shots_done < o->target_count) say(o, o->shots_done);
             else fire(o);
         }
         e = o->owner;

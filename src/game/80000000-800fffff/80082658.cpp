@@ -75,7 +75,7 @@ struct Actor {
     char p350[0x544 - 0x350];
     void *order_next;
     char p548[0x5e4 - 0x548];
-    int x5e4;
+    int last_attacker;
 };
 /* an actor that was thrown through the air */
 struct Thrown {
@@ -216,7 +216,7 @@ void fn_80082658(Thrown *t) {
                 t->x0.b1 = 1;
                 if (t->owner->body->flags_7a.b5) t->x0.b2 = 1;
             }
-            t->owner->x5e4 = 0;
+            t->owner->last_attacker = 0;
             Play(t->owner, 0x113, 1);
         }
         t->owner->flags234.b7 = 0;

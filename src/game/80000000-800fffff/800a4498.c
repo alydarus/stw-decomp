@@ -1,4 +1,6 @@
 /* 800a4498 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a4498 */
+/* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
+ * within 30 degrees of base_yaw (800a461c, 800a4498). */
 /* Character fields from character_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -8,7 +10,7 @@ typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; 
 typedef struct { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Q;
 typedef struct { char p[8]; float flaming_arrows; } B;
 typedef struct { char p[0xbc]; B *progress; char pc0[0x188 - 0xc0]; Q *skeleton; M *bone_matrices; } E;
-typedef struct { char p[4]; E *owner; char p8[0x18 - 8]; unsigned x18; char p1c[0x28 - 0x1c]; float x28; char x2c; char x2d[3]; } O;
+typedef struct { char p[4]; E *owner; char p8[0x18 - 8]; unsigned shots_done; char p1c[0x28 - 0x1c]; float shot_yaw; char x2c; char x2d[3]; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
 extern const float sda2_m6b80;
@@ -44,8 +46,8 @@ void fn_800a4498(O *o) {
     V3 v;
     V4 q;
     base = 4.0f;
-    ang = o->x28;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    ang = o->shot_yaw;
+    if (o->shots_done != 0) base += fn_80206100(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;
@@ -59,5 +61,5 @@ void fn_800a4498(O *o) {
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), o->x2d);
-    o->x18++;
+    o->shots_done++;
 }

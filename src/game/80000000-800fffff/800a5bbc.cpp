@@ -1,4 +1,5 @@
 /* 800a5bbc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP1Tf */
+/* pitch: written by 8000f84c. target: the character the target object stands for (its slot returns it). */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h,
  * battlestats_generated.h; loaded_missile is the mask 801b7344 reads to draw the missile in hand (cleared after the
  * shot); shots_fired as in ai_character.h; prev_pos: 800419a4 divides (pos - +0x58) by the frame time. */
@@ -56,7 +57,7 @@ typedef struct Owner {
     char p5c9[0x5cc - 0x5c9];
     int loaded_missile;
 } Owner;
-typedef struct T6 { char p[6]; u16 x6; } T6;
+typedef struct T6 { char p[6]; u16 uid; } T6;
 extern "C" char D_803c76ec[];
 extern "C" int D_802f56d4[];
 extern "C" M44 D_8038b718;
@@ -163,10 +164,10 @@ struct Activity {
     Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 struct D_8031bbd0 : Activity {
-    f32 x10;
+    f32 pitch;
     f32 x14;
-    Owner *x18;
-    int x1c;
+    Owner *target;
+    int target_uid;
     D_8031bbd0(Owner *o, T *t, f32 f);
     virtual void v0();
 };
@@ -174,8 +175,8 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
     f32 w;
     f32 add;
     V4 d, dir, pos;
-    x10 = 0.0f;
-    x18 = 0;
+    pitch = 0.0f;
+    target = 0;
     o->state30c.a1 = 1;
     x14 = f;
     if (!sda_m72a7) {
@@ -184,15 +185,15 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
     }
     {
         Owner *q = t->target();
-        x18 = q;
+        target = q;
         if (q)
-            x1c = ((T6 *)q)->x6;
+            target_uid = ((T6 *)q)->uid;
     }
     add = 0.0f;
-    if (x18) {
+    if (target) {
         if (++sda_m72a8 == 5)
             sda_m72a8 = 0;
-        if (x18->char_type == 0) {
+        if (target->char_type == 0) {
             int n = o->shots_fired;
             int lim = o->stats->missile_skill;
             if (n < lim) {
@@ -200,7 +201,7 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
                 o->shots_fired++;
             }
             {
-                Owner *q = x18;
+                Owner *q = target;
                 f32 dx, dy, dz, k;
                 dy = q->pos_y - q->prev_pos_y;
                 dx = q->pos_x - q->prev_pos_x;
@@ -222,19 +223,19 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
         V3 *p = t->pos();
         set(&d, p->x - o->pos_x, p->y - o->pos_y, p->z - o->pos_z);
         d.w = w;
-        fn_8000f84c(&x10, o, &d);
+        fn_8000f84c(&pitch, o, &d);
     }
     {
         M44 *m = bone(o, 9);
         set(&pos, m->m[3], m->m[7], m->m[11]);
         pos.w = w;
     }
-    if (x18) {
+    if (target) {
         {
             char *tb = D_803c76ec;
             int *kp = &D_802f56d4[sda_m72a8];
             f32 sp = add + x14;
-            fn_801b86f8(tb, &pos, o, x18, *kp, moving(o), 0, sp);
+            fn_801b86f8(tb, &pos, o, target, *kp, moving(o), 0, sp);
         }
     } else if (t && fn_80066434(t)) {
         {

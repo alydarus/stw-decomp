@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct { char p[0x10]; float target_angular_velocity; } S;
 typedef struct { char p[0x14]; float x14, x18, x1c; } T;
-typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x1c4 - 0x54]; u8 yaw_changed; char p1c5[0x236 - 0x1c5]; F8 flags236; char p237[0x310 - 0x237]; S *stats; char p314[0x5c0 - 0x314]; T *x5c0; } A;
+typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x1c4 - 0x54]; u8 yaw_changed; char p1c5[0x236 - 0x1c5]; F8 flags236; char p237[0x310 - 0x237]; S *stats; char p314[0x5c0 - 0x314]; T *foe; } A;
 typedef struct { F8 f0; char p1[3]; A *owner; char p8[8]; char x10[4]; } O;
 typedef struct { float x, y, z, w; } V4;
 extern float D_80360434[];
@@ -21,7 +21,7 @@ static inline int rndi(float q) {
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 void fn_800a580c(O *o) {
     A *a = o->owner;
-    T *tg = a->x5c0;
+    T *tg = a->foe;
     if (!a->flags236.a5 && !a->flags236.a3) a->flags236.a5 = 1;
     if (tg) {
         V4 v;
