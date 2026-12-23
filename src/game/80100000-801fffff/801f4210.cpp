@@ -68,8 +68,8 @@ struct Arm {
     void At(const V4 &p, V4 &r) const { r = dir * len + p; r.y = up + p.y; }
 };
 struct O {
-    char p0[0x10]; V4 eye; C *camera; char p24[4];
-    Arm x28, x40;
+    char p0[0x10]; V4 pos; C *camera; char p24[4];
+    Arm arm, pos_arm;    /* match/camera_orbit.h */
 };
 extern "C" u8 fn_80162fb4(W *, const V4 *, const V4 *, const V4 *, V4 *);
 static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
@@ -79,22 +79,22 @@ static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
 }
 extern "C" f32 fn_801f4210(const O *o, const V4 *p, const V4 *q, f32 angle) {
     V4 hit, plane;
-    Arm a = o->x40;
+    Arm a = o->pos_arm;
     a.dir.RotY(angle);
     V4 pa;
     a.At(*p, pa);
     V4 pb;
-    o->x40.At(*p, pb);
+    o->pos_arm.At(*p, pb);
     f32 dist = (pb - pa).Mag();
     if (o->camera->x60->Trace(p, q, &hit, &plane)) {
-        f32 khit = dist / (o->eye - hit).Mag();
+        f32 khit = dist / (o->pos - hit).Mag();
         angle *= Clamp(khit, 0.001f, 20.0f);
-        Arm b = o->x28;
+        Arm b = o->arm;
         b.dir.RotY(angle);
         V4 pc, hit2;
         b.At(*p, pc);   /* ORIGINAL READS UNSET VALUE: pc.w, copied from the V4(x,y,z) result (0x801f45dc stfs f29,0x90(r1); f29 never written) */
         if (fn_80162fb4(o->camera->x60, p, &pc, &plane, &hit2)) {
-            f32 khit2 = dist / (o->eye - hit2).Mag();
+            f32 khit2 = dist / (o->pos - hit2).Mag();
             angle *= Clamp(khit2, 0.001f, 20.0f);
         }
     }
