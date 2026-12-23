@@ -1,4 +1,5 @@
-/* 8008ea34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008ea34 */
+/* fn_8008ea34 @ 8008ea34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008ea34; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 8031af40 names display_attributes.txt. The comparisons below give the key spellings. 8008e95c supplies the path. */
 //CPP
 #include "match/ctx.h"
 
@@ -41,11 +42,11 @@ struct F {
 };
 struct G : F { G() {} ~G() {} };
 typedef struct T { int a; } T;
-typedef struct O {
-    u8 x0, x1, x2, x3;
-    char name[0x101];
-    u8 x105;
-} O;
+typedef struct DisplayAttributes {
+    u8 mutiweighted, standard, shiney, metallic;
+    char path[0x100];
+    u8 x104, standard2;
+} DisplayAttributes;
 extern char D_8031af40[];
 char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
@@ -54,7 +55,7 @@ extern "C" int sscanf(const char *, const char *, ...);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" void fn_8008ea34(void *self, O *o) {
+extern "C" void fn_8008ea34(void *self, DisplayAttributes *files) {
     int v;
     int n;
     int n2;
@@ -62,7 +63,7 @@ extern "C" void fn_8008ea34(void *self, O *o) {
     char path[0x100];
     char line[0x1000];
     char key[0x1000];
-    strcpy(path, o->name);
+    strcpy(path, files->path);
     strcat(path, D_8031af40);
     G f;
     fn_80007d68(&tmp, path);
@@ -87,22 +88,22 @@ extern "C" void fn_8008ea34(void *self, O *o) {
         s += n2;
         if (stricmp(key, "mutiweighted") == 0) {
             sscanf(s, " %d", &v);
-            o->x0 = v != 0;
+            files->mutiweighted = v != 0;
         }
         if (stricmp(key, "standard") == 0) {
             sscanf(s, " %d", &v);
-            o->x1 = 0;
-            o->x105 = 0;
-            if (v == 1) o->x1 = 1;
-            else if (v == 2) o->x105 = 1;
+            files->standard = 0;
+            files->standard2 = 0;
+            if (v == 1) files->standard = 1;
+            else if (v == 2) files->standard2 = 1;
         }
         if (stricmp(key, "shiney") == 0) {
             sscanf(s, " %d", &v);
-            o->x2 = v;
+            files->shiney = v;
         }
         if (stricmp(key, "metallic") == 0) {
             sscanf(s, " %d", &v);
-            o->x3 = v != 0;
+            files->metallic = v != 0;
         }
     }
 }

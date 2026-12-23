@@ -1,34 +1,40 @@
-/* 8008e79c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008e79c */
+/* fn_8008e79c @ 8008e79c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008e79c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 80091bb4 gives CharacterKind, its five interfaces, size and vtable. 80090930 tests +0x4d for the stone texture loaded by 8009799c. */
 //CPP
 #include "match/ctx.h"
 
 extern "C" char D_8031af88[], D_8031af7c[], D_8031af70[], D_8031af64[], D_8031af58[], D_80316c4c[];
 extern "C" void fn_8008e8ec(void *);
 
-struct O {
-    char p0[0x2c]; char *a[5]; float f40, f44, f48; unsigned char b4c, b4d; char p4e[2]; char *x50;
+struct CharacterKind {
+    char p0[0x2c];
+    char *interfaces[5];
+    f32 size[3];
+    u8 b4c, stone;
+    char p4e[2];
+    char *vtable;
 };
-extern "C" O *fn_8008e79c(O *o) {
-    float a;
-    float b;
-    fn_8008e8ec(o);
-    o->a[0] = D_8031af88;
-    o->a[1] = D_8031af7c;
-    o->a[2] = D_8031af70;
-    o->a[3] = D_8031af64;
-    o->a[4] = D_8031af58;
-    o->x50 = D_80316c4c;
-    o->a[0] = D_80316c4c + 8;
-    o->a[1] = D_80316c4c + 0x14;
-    o->a[2] = D_80316c4c + 0x20;
-    o->a[3] = D_80316c4c + 0x2c;
-    o->a[4] = D_80316c4c + 0x38;
-    a = (0.5f);
-    b = (1.86f);
-    o->f40 = a;
-    o->f44 = b;
-    o->f48 = a;
-    o->b4c = 0;
-    o->b4d = 0;
-    return o;
+extern "C" CharacterKind *fn_8008e79c(CharacterKind *kind) {
+    f32 width;
+    f32 height;
+    fn_8008e8ec(kind);
+    kind->interfaces[0] = D_8031af88;
+    kind->interfaces[1] = D_8031af7c;
+    kind->interfaces[2] = D_8031af70;
+    kind->interfaces[3] = D_8031af64;
+    kind->interfaces[4] = D_8031af58;
+    kind->vtable = D_80316c4c;
+    kind->interfaces[0] = D_80316c4c + 8;
+    kind->interfaces[1] = D_80316c4c + 0x14;
+    kind->interfaces[2] = D_80316c4c + 0x20;
+    kind->interfaces[3] = D_80316c4c + 0x2c;
+    kind->interfaces[4] = D_80316c4c + 0x38;
+    width = 0.5f;
+    height = 1.86f;
+    kind->size[0] = width;
+    kind->size[1] = height;
+    kind->size[2] = width;
+    kind->b4c = 0;
+    kind->stone = 0;
+    return kind;
 }

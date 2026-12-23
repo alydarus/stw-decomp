@@ -1,4 +1,5 @@
-/* fn_8008b71c @ 8008b71c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
+/* fn_8008b71c @ 8008b71c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 8008ab1c reads the same Character::radius via Path+0x8c. 8008b4f4 passes the two waypoint IDs and test counter.
  * Xbox pair 0xfe600, same tests: fn_8008ba00 (Xbox 0x100400) gives a cosine and a length; return 1 when the
  * cosine is at most -0.99, or at most -0.966 with the length at most 2; when it is at most -0.866, the end a can reach
  * c (Xbox 0x1004e0, inline here: same height within 0.5, or a rise no steeper than the run) and fn_8008a5a4 (Xbox
@@ -6,7 +7,7 @@
  * than 0.8 to it (My_sqrtf from inl_shared.h), else 0.
  * Grey decisions: the height test is an inline taking value, centre and tolerance (with the fields read inline the
  * constant is loaded before c->y and the add swaps its operands); fn_8008a5a4 keeps its catalogue prototype, and the
- * last parameter here is the pointer passed through to it (the catalogue lists it as int). */
+ * last parameter here is the pointer passed through to it (the catalogue lists it as int).  */
 /* Review (GPT-6.2 Astra): 8008b5d0 passes sp+0xc as the count. Xbox 0x1004ec..0x100514 tests the height window. Unset read through the caller: 8008b570..578 set only xyz at sp+0x18. When 8008b858 forwards that vector, 8008a60c/640 copy its unset w. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
@@ -19,12 +20,12 @@ struct V4 {
     V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
 };
 
-struct Params { char p0[0xa8]; f32 xa8; };
-struct O { char p0[0x8c]; Params *x8c; };
+struct Character { char p0[0xa8]; f32 radius; };
+struct Path { char p0[0x8c]; Character *owner; };
 
 extern "C" {
 f32 fn_8008ba00(const V4 *a, const V4 *b, const V4 *c, f32 *len);
-u8 fn_8008a5a4(f32 k, const O *o, const V4 *from, const V4 *to, short a, short b, int *cnt, u8 sel);
+u8 fn_8008a5a4(f32 k, const Path *path, const V4 *from, const V4 *to, short a, short b, int *cnt, u8 sel);
 }
 
 static inline bool near_value(f32 v, f32 centre, f32 tol) {
@@ -37,12 +38,12 @@ static inline bool reachable(const V4 *a, const V4 *c) {
     return d.y * d.y <= d.x * d.x + d.z * d.z;
 }
 
-extern "C" u8 fn_8008b71c(O *o, V4 *a, V4 *b, V4 *c, short *p, short *q, int *w) {
+extern "C" u8 fn_8008b71c(Path *path, V4 *a, V4 *b, V4 *c, short *current_area, short *next_area, int *tests) {
     f32 len;
     f32 cs = fn_8008ba00(a, b, c, &len);
     if (cs <= -0.99f) return 1;
     if (cs <= -0.966f && len <= 2.0f) return 1;
-    if (cs <= -0.866f && reachable(a, c) && !fn_8008a5a4(o->x8c->xa8, o, a, c, *p, *q, w, 0)) return 1;
+    if (cs <= -0.866f && reachable(a, c) && !fn_8008a5a4(path->owner->radius, path, a, c, *current_area, *next_area, tests, 0)) return 1;
     V4 ab = *a - *b;
     V4 cb = *c - *b;
     f32 t = ab.dot(cb) / cb.dot(cb);

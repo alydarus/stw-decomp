@@ -1,4 +1,5 @@
-/* fn_8008a36c @ 8008a36c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
+/* fn_8008a36c @ 8008a36c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * 8008c868 binds the owner and height. 80042258 stores hit+0x1a at +0x222, used like the area in 8008bf9c.
  * Builds the two end points of a test and hands them to fn_8008a494: the start is a copy of a (or, without a, of
  * the vector at +0x14 of the object at +0x8c) raised by +0x78, with its sector from fn_8008c704 (or the halfword
  * at +0x222 of that object); the end is b raised by +0x78, whose sector is looked up only when s is -2. An int 0
@@ -13,7 +14,7 @@
  * 8008a494 up to 8008a5a0). fn_8008a494 is declared with `int *` for its sixth argument (published as int), the
  * address the DOL passes (issue #14).
  * The final input supplies xyz only (GC 8008a410/20/28); the caller interface uses a three-float prefix.
- * GC 8008c70c/14/2c reads xyz only; 8008a618/28/38 read xyz of the second endpoint. Its w is left unused. */
+ * GC 8008c70c/14/2c reads xyz only; 8008a618/28/38 read xyz of the second endpoint. Its w is left unused.  */
 //CPP
 #include "match/ctx.h"
 
@@ -26,39 +27,39 @@ struct V4 {
 
 struct EndPoint { f32 x, y, z; };
 
-struct E8008a36c {
+struct Character {
     char p0[0x14];
-    V4 x14;
+    V4 pos;
     char p24[0x1fe];
-    s16 x222;
+    s16 area;
 };
 
-struct O8008a36c {
+struct Path {
     char p0[0x78];
-    f32 x78;
+    f32 height;
     char p7c[0x10];
-    E8008a36c *x8c;
+    Character *owner;
 };
 
-extern "C" s16 fn_8008c704(const O8008a36c *o, const V4 *p);
-extern "C" u8 fn_8008a494(const O8008a36c *o, V4 *from, V4 *to, s16 s1, s16 s2, int *x, int y, f32 f);
+extern "C" s16 fn_8008c704(const Path *path, const V4 *p);
+extern "C" u8 fn_8008a494(const Path *path, V4 *from, V4 *to, s16 s1, s16 s2, int *x, int y, f32 f);
 
-extern "C" u8 fn_8008a36c(const O8008a36c *o, const V4 *a, const EndPoint *b, s16 s, int y, f32 f) {
+extern "C" u8 fn_8008a36c(const Path *path, const V4 *a, const EndPoint *b, s16 s, int y, f32 f) {
     V4 from;
     s16 fs;
     if (a) {
         from = *a;
-        from.y += o->x78;
-        fs = fn_8008c704(o, &from);
+        from.y += path->height;
+        fs = fn_8008c704(path, &from);
     } else {
-        from = o->x8c->x14;
-        from.y += o->x78;
-        fs = o->x8c->x222;
+        from = path->owner->pos;
+        from.y += path->height;
+        fs = path->owner->area;
     }
-    V4 to(b->x, b->y + o->x78, b->z);
+    V4 to(b->x, b->y + path->height, b->z);
     if (s == -2) {
-        s = fn_8008c704(o, &to);
+        s = fn_8008c704(path, &to);
     }
     int x = 0;
-    return fn_8008a494(o, &from, &to, fs, s, &x, y, f);
+    return fn_8008a494(path, &from, &to, fs, s, &x, y, f);
 }
