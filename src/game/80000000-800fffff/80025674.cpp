@@ -11,13 +11,13 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 static inline void playS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = sp;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 struct A : Activity {
     char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; B8 x70; char p71[3]; int x74;

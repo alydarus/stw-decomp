@@ -5,13 +5,13 @@
 #include "match/G2/act3.h"
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 static inline void playS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f + sp;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 struct OwnerX { char p[0x34c]; int x34c; };
 extern "C" void fn_80048ac4(Owner *, int);

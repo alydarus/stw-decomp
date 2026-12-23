@@ -22,13 +22,13 @@ void D::f() {
     *(int *)(owner->x188 + 0x620) = 0;
     {
         Owner *o = owner;
-        if (o->f1b0.b0) stop(&o->tm);
+        if (o->f1b0.b0) fn_8007b3ec(&o->tm);
         o->state = 0;
         o->t1 = 0.0f;
         o->t2 = 1.0f;
         o->n = (int)(o->t1 / 0.05f);
         o->f1b0.b0 = 0;
-        start(&o->tm, &o->tm);
+        FUN_800abb38(&o->tm, &o->tm);
     }
     {
         V4 v;

@@ -39,7 +39,7 @@ static const char *earlierText[20] = {
     "_MM_HYDRA_MOTHERHEAD_APPEARS",
 };
 static inline void loopN(Owner *o, int st, int k) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;
@@ -48,7 +48,7 @@ static inline void loopN(Owner *o, int st, int k) {
     o->t3 = o->t1;
     o->n2 = o->n + k;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 struct X { char p[0x54]; B8 f54; };
 struct G { char p[0x20]; B8 f20; char p1[0x30c - 0x21]; X *x30c[1]; char p2[0x354 - 0x310]; int x354; };

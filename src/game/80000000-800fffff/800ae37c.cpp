@@ -8,13 +8,13 @@ struct Tab { int p[3]; Anim *a[1]; };
 struct A1 : Activity { A1(); };
 extern "C" void fn_80046ad0(Owner *);
 static inline void playAt(Owner *o, int st, float t) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = t;
     o->t2 = 0.0f;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 extern "C" void fn_800ae37c(A1 *a) {
     Owner *o = a->owner;
