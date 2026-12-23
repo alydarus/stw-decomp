@@ -1,14 +1,14 @@
-/* 8024634c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024634c */
+/* 8024634c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024634c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* Item of the effect 80193aec calls "character breath" (type 0x1a). live: quads in use (80245d98). size: fourth word of a
+   quad, both halves the same, -1 when unused. Returns whether p is within r of a live quad. */
 #include "match/ctx.h"
 
-//CPP
-#include "match/ctx.h"
 #include "match/FP/study/fps.h"
-struct Q { f32 x, y, z; u32 xc; };
-struct P { Q *x0; char p4[2]; u16 x6; };
+struct Q { f32 x, y, z; u32 size; };
+struct P { Q *block; u16 page; u16 slot; };
 struct V { f32 x, y, z; };
-struct O { char p[0x360]; int x360; };
+struct O { char p0[0x2c]; P *quads[16]; char p6c[0x360 - 0x6c]; int live; };
 extern "C" const f32 sda2_m35b8;
 extern "C" const f32 sda2_m3560;
 extern "C" u8 fn_8024634c(O *o, V *p, f32 r);
@@ -16,12 +16,12 @@ u8 fn_8024634c(O *o, V *p, f32 r) {
     P *e;
     Q *q;
     int bits;
-    int n = o->x360;
+    int n = o->live;
     u32 i;
     for (i = 0; i < 16 && n != 0; i ++) {
-        e = *(P * *)((char *)o + i * 4 + 0x2c);
-        q = &e->x0[e->x6];
-        if (q->xc != 0xffffffff) {
+        e = o->quads[i];
+        q = &e->block[e->slot];
+        if (q->size != 0xffffffff) {
             f32 dd[4];
             V *d = (V *)dd;
             f32 len;
@@ -66,7 +66,7 @@ u8 fn_8024634c(O *o, V *p, f32 r) {
             }
             len = x;
             {
-                f32 k = sda2_m3560 * (f32)(e->x0[e->x6].xc >> 16);
+                f32 k = sda2_m3560 * (f32)(e->block[e->slot].size >> 16);
                 if (len < r + k) {
                     return 1;
                 }

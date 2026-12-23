@@ -1,5 +1,10 @@
-/* 80245ac4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80245ac4 */
+/* 80245ac4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80245ac4; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* Item of the effect 80193aec calls "character breath" (type 0x1a). Settings: 80195414 fills them and 80245d98 uses them:
+   start_size and end_size of a quad, speed of a new particle, life in frames, drag. Character: pos as in
+   character_generated.h. Pool: the block pool 80245050 sets up (live, next, size, blocks, used, quads). Box is the
+   record of 80081c08. sprite: the record of 8009f058, texture its field at +0x14 (8009be6c). run: 80245d98 counts
+   the live quads and the next one to use. colour: of a new quad. */
 #include "match/ctx.h"
 
 /* Sets up a one-block tile holder at a place: copies the description d, centres the box 4 units below the place position,
@@ -8,87 +13,82 @@
    (li/mtctr/bdnz to itself at 80245d3c..80245d44). */
 /* ORIGINAL READS UNSET VALUE: the V4 made from the position never sets w; stfs f5,0x33c(r27) at 80245b6c stores whatever
    f5 held on entry (fix for PC port) */
-#include "match/ctx.h"
 typedef struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c) { x = a; y = b; z = c; } } V4;
-struct Quad { int x0, x4, x8, xc; };
-struct Sheet { Quad quad[16]; int x100[16]; int *at(int i) { int *p = (int *)this + i; return p + 0x40; } };
-struct E {
-    Sheet *x0; u16 x4; u16 x6;
-    int *clut() { return &x0->x100[x6]; }
-    int *clut2() { int *p = (int *)x0 + x6; return p + 0x40; }
-};
+struct Quad { int xyz[3]; int size; };
+template <class T, int N> struct Arr { T m[N]; T &operator[](int i) { return m[i]; } };
+struct Sheet { Quad quad[16]; Arr<int, 16> uv; };
+struct E { Sheet *block; u16 page; u16 slot; };
+struct Run { int live, next, x8; };
+struct Box { V4 corner; float extent[3]; int view; };
 struct Bits {   /* bitmap of used blocks */
     u8 *p;
     u8 &operator[](int i) { return p[i >> 3]; }
 };
-typedef struct { int x0; int x4; u16 x8; int xc; E *x10; Bits x14; E *x18; } Pool;
-typedef struct { char p0[0x14]; float x14, x18, x1c; } Place;
-struct D { Place *x0; u16 x4; u16 x6; float x8; u32 xc; float x10; u32 x14; };
-typedef struct { char p0[0x14]; u16 x14; } Q;
+typedef struct { int ready; int live; u16 next; int size; E *blocks; Bits used; E *quads; } Pool;
+typedef struct { char p0[0x14]; V4 pos; } Character;
+struct Settings { Character *owner; u16 start_size; u16 end_size; float speed; u32 life; float drag; u32 colour; };
+typedef struct { char p0[0x14]; u16 texture; } Sprite;
 typedef struct T {
-    float x0; int x4; D x8; u8 x20; char p21[7]; u16 x28[1]; char p2a[2];
-    E *x2c[16]; char p6c[0x32c - 0x6c]; Pool *x32c; V4 x330; float x340, x344, x348; char p34c[0x360 - 0x34c]; int x360, x364, x368; Q *x36c;
+    float timer; int x4; Settings settings; u8 stop; char p21[7]; u16 blocks[1]; char p2a[2];
+    E *quads[16]; char particles[16][0x2c]; Pool *pool; Box box; char p350[0x360 - 0x350]; Run run; Sprite *sprite;
 } T;
 extern "C" char D_8038b774[];
 extern "C" void fn_800a94d8(void *, int, int);
-extern "C" void fn_8019a8f8(Q *, int, void *);
+extern "C" void fn_8019a8f8(Sprite *, int, void *);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
-    if (pl->x8 != 0xffff) {
-        u16 h = pl->x8;
-        pl->x14[h] |= 1 << (h & 7);
+    if (pl->next != 0xffff) {
+        u16 h = pl->next;
+        pl->used[h] |= 1 << (h & 7);
         found = h;
-        pl->x4++;
+        pl->live++;
     } else {
-        for (int i = 0; i < pl->xc; i++) {
-            if (!(pl->x14[i] & (1 << (i & 7)))) {
-                pl->x14[i] |= 1 << (i & 7);
+        for (int i = 0; i < pl->size; i++) {
+            if (!(pl->used[i] & (1 << (i & 7)))) {
+                pl->used[i] |= 1 << (i & 7);
                 found = i;
-                pl->x4++;
+                pl->live++;
                 break;
             }
         }
     }
-    if (++pl->x8 >= pl->xc) pl->x8 = 0;
-    if (pl->x14[pl->x8] & (1 << (pl->x8 & 7))) pl->x8 = 0xffff;
+    if (++pl->next >= pl->size) pl->next = 0;
+    if (pl->used[pl->next] & (1 << (pl->next & 7))) pl->next = 0xffff;
     return found;
 }
-extern "C" void fn_80245ac4(T *t, const D &d, Q *q0) {
+extern "C" void fn_80245ac4(T *t, const Settings &d, Sprite *q0) {
     u32 n;
-    Q *q;
+    Sprite *q;
     int qx;
     u32 m;
     u32 j;
     u16 h;
-    t->x8 = d;
-    t->x36c = q0;
-    t->x20 = 0;
-    t->x0 = 0.0f;
-    t->x330 = V4(d.x0->x14 - 4.0f, d.x0->x18 - 4.0f, d.x0->x1c - 4.0f);
-    t->x340 = 8.0f;
-    t->x344 = 8.0f;
-    t->x348 = 8.0f;
-    t->x360 = 0;
-    t->x368 = 0;
-    t->x364 = 0;
+    t->settings = d;
+    t->sprite = q0;
+    t->stop = 0;
+    t->timer = 0.0f;
+    t->box.corner = V4(d.owner->pos.x - 4.0f, d.owner->pos.y - 4.0f, d.owner->pos.z - 4.0f);
+    t->box.extent[0] = 8.0f;
+    t->box.extent[1] = 8.0f;
+    t->box.extent[2] = 8.0f;
+    t->run.live = 0;
+    t->run.x8 = 0;
+    t->run.next = 0;
     t->x4 = -1;
-    q = t->x36c;
-    qx = q->x14;
+    q = t->sprite;
+    qx = q->texture;
     n = 0;
     for (m = 0; m < 1; m++) {
-        h = palloc(t->x32c);
-        t->x28[m] = h;
-        fn_800a94d8(D_8038b774, t->x32c->x10[h].x4, qx);
+        h = palloc(t->pool);
+        t->blocks[m] = h;
+        fn_800a94d8(D_8038b774, t->pool->blocks[h].page, qx);
         for (j = 0; j < 16 && n < 16; j++) {
-            t->x2c[n] = &t->x32c->x18[(u16)(h * 16 + j)];
-            int *page = (int *)t->x2c[n]->x0;
-            page += t->x2c[n]->x6;
-            fn_8019a8f8(q, 0, page + 0x40);
+            t->quads[n] = &t->pool->quads[(u16)(h * 16 + j)];
+            fn_8019a8f8(q, 0, &t->quads[n]->block->uv[t->quads[n]->slot]);
             n++;
         }
     }
-    for (int i = 0; i < 16; i++) t->x2c[i]->x0->quad[t->x2c[i]->x6].xc = -1;
+    for (int i = 0; i < 16; i++) t->quads[i]->block->quad[t->quads[i]->slot].size = -1;
     for (int k = 0; k < 16; k++) {
     }
 }
-

@@ -1,7 +1,12 @@
-/* 80243b78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80243b78 */
+/* 80243b78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80243b78; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
+/* Sets up the pool of the "dirt plume" effect (type 0x18 in 80193aec). capacity, count, items and active: this function
+   and the walks 80244250 and 802442e4. startups: the fifteen dirt_plume_*_startup*.dat files, startup points at them.
+   falloff: the record of 80199c64, here 1, 2500 squared and 2000 squared. directions: see 80244830.
+   Ent is the 0x1c-byte sprite record of particle_system_parser.cpp (8009f058). 8019a9bc fills it from the material:
+   cell_width and cell_height are the cell in pixels, columns and rows how many of them the texture holds, cell_u and
+   cell_v the cell over the texture size times 256. texture: set by 8009be6c. */
 #include "match/ctx.h"
-
 
 /* Loads the 15 particle effect files (name list at sda_m7c0c..) and byte-swaps their records. PackedFile is the reader class of the
    exact siblings 8006bd90, 80075524 and 8007f714; Ok() is a plain member over the virtual IsOpen(), as in 8007f714
@@ -9,10 +14,6 @@
    Array is the array class of 80194014 (exact); its operator[] works out each record's address again for every field, as the
    DOL does (0x80244028 to 0x80244084). */
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef float f32;
 extern "C" void *CopyBytes(void *, const void *, u32);
 /* buffered file reader (vtable 0x803115f0, destructor 0x8000ba74); same class as in 8006bd90 and 80075524 */
 struct FileBase {
@@ -51,14 +52,14 @@ struct PackedFile : FileBase {
     u8 Ok() { return IsOpen(); }
 };
 typedef struct Str { char *p; } Str;
-struct V3 { f32 x, y, z; V3 &Set(f32 a, f32 b, f32 c) { z = c; y = b; x = a; return *this; } };
 struct R { u16 a; u16 b; u32 c; u32 d; u32 e; u32 f; };
 template <class T, int N> struct Array { T item[N]; T &operator[](int i) { T *first = item; return first[i]; } };
 struct Blk { int n; Array<R, 8> r; };
-struct Ent { u8 x0; char p1[3]; char *name; u16 x8; u16 xa; f32 xc; f32 x10; u16 x14; u16 x16; u16 x18; char p1a[2]; };
+struct Ent { u8 x0; char p1[3]; char *name; u16 columns; u16 rows; f32 cell_u; f32 cell_v; u16 texture; u16 cell_width; u16 cell_height; char p1a[2]; };
+struct Falloff { f32 strength, farSq, nearSq; Falloff &Set(f32 a, f32 b, f32 c) { nearSq = c; farSq = b; strength = a; return *this; } };
 struct L { Ent *ents; u32 cnt; };
-struct E { char p[0x1a4]; V3 x1a4; char x1b0[0x240 - 0x1b0]; char x240[0x2c0 - 0x240]; };
-struct O { char p0[4]; u8 x4; char p5[3]; int x8; int xc; E *x10; E **x14; char x18[0x34 - 0x18]; Blk x34[15]; Blk *x9d0[15]; Ent xa0c; };
+struct E { char p[0x1a4]; Falloff falloff; char vectors[0x240 - 0x1b0]; char directions[0x2c0 - 0x240]; };
+struct O { char p0[4]; u8 x4; char p5[3]; int capacity; int count; E *items; E **active; char blocks[0x34 - 0x18]; Blk startups[15]; Blk *startup[15]; Ent sprite; };
 extern "C" {
 void fn_8000bbc8(PackedFile *);
 void fn_80007d68(Str *, const char *);
@@ -96,44 +97,44 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
     for (i = 0, pp = &sda_m7bd0; i < n; i++) {
         if (fn_802d2188(e[i].name, *pp) == 0) {
             Ent *s = &l->ents[i];
-            o->xa0c.x0 = s->x0;
-            o->xa0c.name = s->name;
-            o->xa0c.x8 = s->x8;
-            o->xa0c.xa = s->xa;
-            o->xa0c.xc = s->xc;
-            o->xa0c.x10 = s->x10;
-            o->xa0c.x14 = s->x14;
-            o->xa0c.x16 = s->x16;
-            o->xa0c.x18 = s->x18;
+            o->sprite.x0 = s->x0;
+            o->sprite.name = s->name;
+            o->sprite.columns = s->columns;
+            o->sprite.rows = s->rows;
+            o->sprite.cell_u = s->cell_u;
+            o->sprite.cell_v = s->cell_v;
+            o->sprite.texture = s->texture;
+            o->sprite.cell_width = s->cell_width;
+            o->sprite.cell_height = s->cell_height;
             break;
         }
     }
-    fn_80243918(o->x18, cnt);
-    o->xc = 0;
+    fn_80243918(o->blocks, cnt);
+    o->count = 0;
     o->x4 = 0;
-    o->x8 = (u16)cnt;
+    o->capacity = (u16)cnt;
     {
-        u32 c = o->x8;
-        if (o->x10) { fn_802c2f6c(o->x10, fn_80244fe8); o->x10 = 0; }
-        if (c) o->x10 = (E *)fn_802c3214(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), fn_80244ef0, fn_80244fe8, 0x2c0, c);
+        u32 c = o->capacity;
+        if (o->items) { fn_802c2f6c(o->items, fn_80244fe8); o->items = 0; }
+        if (c) o->items = (E *)fn_802c3214(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), fn_80244ef0, fn_80244fe8, 0x2c0, c);
     }
     {
-        u32 c = o->x8;
-        if (o->x14) { fn_80268d78(o->x14); o->x14 = 0; }
-        if (c) o->x14 = (E **)fn_80268b30(c << 2, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4);
+        u32 c = o->capacity;
+        if (o->active) { fn_80268d78(o->active); o->active = 0; }
+        if (c) o->active = (E **)fn_80268b30(c << 2, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4);
     }
     {
         char *names[15] = { sda_m7c0c, sda_m7c08, sda_m7c04, sda_m7c00, sda_m7bfc, sda_m7bf8, sda_m7bf4, sda_m7bf0, sda_m7bec, sda_m7be8,
             sda_m7be4, sda_m7be0, sda_m7bdc, sda_m7bd8, sda_m7bd4 };
-        Blk *ptrs[15] = { &o->x34[0], &o->x34[1], &o->x34[2], &o->x34[3], &o->x34[4], &o->x34[5], &o->x34[6], &o->x34[7],
-            &o->x34[8], &o->x34[9], &o->x34[10], &o->x34[11], &o->x34[12], &o->x34[13], &o->x34[14] };
+        Blk *ptrs[15] = { &o->startups[0], &o->startups[1], &o->startups[2], &o->startups[3], &o->startups[4], &o->startups[5], &o->startups[6], &o->startups[7],
+            &o->startups[8], &o->startups[9], &o->startups[10], &o->startups[11], &o->startups[12], &o->startups[13], &o->startups[14] };
         int k;
-        for (k = 0; k < o->x8; k++) {
-            E *t = &o->x10[k];
-            V3 v;
-            t->x1a4 = v.Set(1.0f, 6250000.0f, 4000000.0f);
-            fn_80244524(t, o->x18, &o->xa0c, t->x1b0, t->x240);
-            o->x14[k] = &o->x10[k];
+        for (k = 0; k < o->capacity; k++) {
+            E *t = &o->items[k];
+            Falloff v;
+            t->falloff = v.Set(1.0f, 6250000.0f, 4000000.0f);
+            fn_80244524(t, o->blocks, &o->sprite, t->vectors, t->directions);
+            o->active[k] = &o->items[k];
         }
         for (k = 0; k < 15; k++) {
             Str tmp;
@@ -161,19 +162,19 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
             }
         }
     }
-    o->x9d0[0] = &o->x34[0];
-    o->x9d0[1] = &o->x34[1];
-    o->x9d0[2] = &o->x34[2];
-    o->x9d0[3] = &o->x34[3];
-    o->x9d0[4] = &o->x34[4];
-    o->x9d0[5] = &o->x34[5];
-    o->x9d0[6] = &o->x34[6];
-    o->x9d0[7] = &o->x34[7];
-    o->x9d0[8] = &o->x34[8];
-    o->x9d0[9] = &o->x34[9];
-    o->x9d0[10] = &o->x34[10];
-    o->x9d0[11] = &o->x34[11];
-    o->x9d0[12] = &o->x34[12];
-    o->x9d0[13] = &o->x34[13];
-    o->x9d0[14] = &o->x34[14];
+    o->startup[0] = &o->startups[0];
+    o->startup[1] = &o->startups[1];
+    o->startup[2] = &o->startups[2];
+    o->startup[3] = &o->startups[3];
+    o->startup[4] = &o->startups[4];
+    o->startup[5] = &o->startups[5];
+    o->startup[6] = &o->startups[6];
+    o->startup[7] = &o->startups[7];
+    o->startup[8] = &o->startups[8];
+    o->startup[9] = &o->startups[9];
+    o->startup[10] = &o->startups[10];
+    o->startup[11] = &o->startups[11];
+    o->startup[12] = &o->startups[12];
+    o->startup[13] = &o->startups[13];
+    o->startup[14] = &o->startups[14];
 }
