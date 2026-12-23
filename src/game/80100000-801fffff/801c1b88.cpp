@@ -1,4 +1,6 @@
-/* 801c1b88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c1b88 */
+/* 801c1b88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c1b88; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801c0bc8 counts live particles at +0x9ac and marks unused slots with -1. This test adds the upper size halfword times 0.01 to the radius.
+ * GC 801c1cb8/801c1cc0 store the float and read its bits as an integer for classification. */
 //CPP
 #include "match/ctx.h"
 
@@ -50,33 +52,33 @@ struct V3 {
     float x, y, z;
     V4 operator-(const V3 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
 };
-struct En { V3 v; u32 xc; };
+struct En { V3 v; u32 packedSize; };
 struct Buf { En p[16]; };
-struct H { Buf *b; char p4[2]; unsigned short i; };
-static inline En *pos(H *h) { En *p; p = &h->b->p[h->i]; return p; }
-struct O { char p[0xa8]; H *arr[64]; char p1a8[0x9ac - 0x1a8]; int x9ac; };
+struct H { Buf *block; u16 page; u16 slot; };
+static inline En *pos(H *h) { En *p; p = &h->block->p[h->slot]; return p; }
+struct O { char p[0xa8]; H *quads[64]; char p1a8[0x9ac - 0x1a8]; int liveCount; };
 static inline u8 eq3(const En *a, V3 *b) {
     u8 r = 0;
     if (a->v.x == b->x && a->v.y == b->y && a->v.z == b->z) r = 1;
     return r;
 }
 
-extern "C" u8 fn_801c1b88(O *o, V3 *p, float rad);
-u8 fn_801c1b88(O *o, V3 *p, float rad) {
+extern "C" u8 fn_801c1b88(O *o, V3 *p, float radius);
+u8 fn_801c1b88(O *o, V3 *p, float radius) {
     En *e;
-    int n = o->x9ac;
+    int n = o->liveCount;
     u32 i = 0;
     while (i < 0x40 && n != 0) {
-        e = pos(o->arr[i]);
-        if (e->xc != 0xffffffff) {
+        e = pos(o->quads[i]);
+        if (e->packedSize != 0xffffffff) {
             float d = 0.0f;
             n--;
             if (!eq3(e, p)) {
                 d = (e->v - *p).len();
             }
             {
-                float t = 0.01f * (float)(e->xc >> 16);
-                if (d < rad + t) return 1;
+                float t = 0.01f * (float)(e->packedSize >> 16);
+                if (d < radius + t) return 1;
             }
         }
         i++;

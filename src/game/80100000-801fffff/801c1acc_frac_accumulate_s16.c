@@ -1,12 +1,21 @@
-/* frac_accumulate_s16 @ 801c1acc  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* frac_accumulate_s16 @ 801c1acc  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801c0bc8 decrements life at +0xc and adds the result to both halves of the size word. 801c1b88 scales its upper half by 0.01 for the radius. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-int fn_801c1acc(char *p, s16 n) {
-    if (*(s16 *)(p + 0xc) >= (n >> 1)) {
-        f32 s = *(f32 *)(p + 0x18) + *(f32 *)(p + 0x1c);
-        s16 k = (s16)(int)s;
-        *(f32 *)(p + 0x1c) = s - (f32)k;
-        return k;
+
+typedef struct {
+    f32 vx, vy, vz;
+    s16 life;
+    char gap[0x18 - 0xe];
+    f32 sizeStep;
+    f32 sizeRemainder;
+} Particle;
+
+int fn_801c1acc(Particle *particle, s16 lifetime) {
+    if (particle->life >= (lifetime >> 1)) {
+        f32 size = particle->sizeStep + particle->sizeRemainder;
+        s16 whole = (s16)(int)size;
+        particle->sizeRemainder = size - (f32)whole;
+        return whole;
     }
     return 0;
 }

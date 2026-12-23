@@ -1,19 +1,40 @@
-/* FUN_801cffbc @ 801cffbc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801cffbc @ 801cffbc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 80066840 sets active at +0x1c. 801cfd90 uses both delays and the saved clock. The call at 801cfffc forwards r5 to 80066f40 unchanged. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-M2C_UNK fn_80066840(char *);
-M2C_UNK fn_80066f40(M2C_UNK, u16);
 
-void fn_801cffbc(char *arg0, char *arg1, s32 arg2) {
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x1C) == 0) {
-        if ((u32) M2C_FIELD(arg0, u32 *, 0x48) != 0U) {
-            M2C_FIELD(arg0, s32 *, 0x64) = arg2;
+typedef struct {
+    char pad[4];
+    u16 id;
+    char gap[0x1c - 6];
+    u8 active;
+    char pad1d[0x48 - 0x1d];
+    u32 triggerDelay;
+    u32 removeDelay;
+    char pad50[0x64 - 0x50];
+    u32 pendingArg;
+    f32 startTime;
+} Trigger;
+
+typedef struct {
+    char pad[0x40];
+    f32 clock;
+    s32 frames;
+} Scheduler;
+
+extern Scheduler D_8035B330;
+void fn_80066f40(Scheduler *, int, u32);
+void fn_80066840(Trigger *);
+
+void fn_801cffbc(Trigger *trigger, void *unused, u32 arg) {
+    if (!trigger->active) {
+        if (trigger->triggerDelay != 0) {
+            trigger->pendingArg = arg;
         } else {
-            fn_80066f40(((s32)D_8035B330), M2C_FIELD(arg0, u16 *, 4));
+            fn_80066f40(&D_8035B330, trigger->id, arg);
         }
-        if (((u32) M2C_FIELD(arg0, u32 *, 0x48) != 0U) || ((u32) M2C_FIELD(arg0, u32 *, 0x4C) != 0U)) {
-            fn_80066840(arg0);
-            M2C_FIELD(arg0, f32 *, 0x68) = (f32) (*(f32 *)(D_8035B330 + 64));
+        if (trigger->triggerDelay != 0 || trigger->removeDelay != 0) {
+            fn_80066840(trigger);
+            trigger->startTime = D_8035B330.clock;
         }
     }
 }

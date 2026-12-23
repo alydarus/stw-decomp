@@ -1,31 +1,61 @@
-/* 801c2748 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func clear__4PoolFv */
-//CPP
+/* 801c2748 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func clear__4PoolFv; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801c2464 fills items from base in strides of 0xbb0. 801c2108 sets the block count and bitmap. 801c2b18 uses the free index. */
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct Item { char p[0xbb0]; };
+typedef struct {
+    void *block;
+    u16 page;
+    u16 slot;
+} QuadHandle;
+
+typedef struct {
+    u8 ready;
+    int inUse;
+    u16 nextFree;
+    int count;
+    QuadHandle *blocks;
+    u8 *used;
+    QuadHandle *quads;
+} Sprites;
+
+struct Item {
+    char storage[0xbb0];
+};
+
 struct Pool {
-    char p0[4]; u8 cap; u8 count; char p6[2]; Item *base; Item **items; int x10; int x14; u16 x18; char p1a[2]; int x1c; char p20[4]; u8 *x24;
+    char pad[4];
+    u8 cap;
+    u8 count;
+    char pad6[2];
+    Item *base;
+    Item **items;
+    Sprites sprites;
+
     void clear();
 };
-extern "C" void fn_801c2a50(Item *);
-static inline void body(Pool *p, int z) {
-    int i;
-    u8 n = p->count;
-    int j;
-    int k;
-    for (i = 0; (u8)i < n; i++) {
-        fn_801c2a50(p->items[(u8)i]);
-        p->count = p->count - 1;
-    }
-    for (j = 0; (u8)j < p->cap; j++) {
-        p->items[(u8)j] = (Item *)((char *)p->base + (u8)j * 0xbb0);
-    }
-    p->x14 = z;
-    p->x18 = z;
-    for (k = z; k < (p->x1c + 7) >> 3; k++) p->x24[k] = z;
-    p->count = 0;
-}
-void Pool::clear() { body(this, 0); }
 
+extern "C" void fn_801c2a50(Item *);
+
+static inline void body(Pool *pool, int zero) {
+    int i;
+    u8 count = pool->count;
+    int j, k;
+
+    for (i = 0; (u8)i < count; i++) {
+        fn_801c2a50(pool->items[(u8)i]);
+        pool->count--;
+    }
+    for (j = 0; (u8)j < pool->cap; j++) {
+        pool->items[(u8)j] = &pool->base[(u8)j];
+    }
+    pool->sprites.inUse = zero;
+    pool->sprites.nextFree = zero;
+    for (k = zero; k < (pool->sprites.count + 7) >> 3; k++) {
+        pool->sprites.used[k] = zero;
+    }
+    pool->count = 0;
+}
+
+void Pool::clear() {
+    body(this, 0);
+}

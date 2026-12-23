@@ -1,21 +1,59 @@
-/* 801c04ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 801c04ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801c0208 fills items from base in strides of 0x9d0. 801bfeb4 sets the block count and bitmap. 801c0770 uses the free index. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct P { char p0[4]; u8 n4; u8 n5; char p6[2]; char *x8; char **xc; char p10[4]; int x14; u16 x18; char p1a[2]; int x1c; char p20[4]; char *x24; } P;
-extern void fn_801c0974(char *);
-static inline void tail(P *p, int z) {
+
+typedef struct {
+    void *block;
+    u16 page;
+    u16 slot;
+} QuadHandle;
+
+typedef struct {
+    u8 ready;
+    int inUse;
+    u16 nextFree;
+    int count;
+    QuadHandle *blocks;
+    u8 *used;
+    QuadHandle *quads;
+} Sprites;
+
+typedef struct {
+    char storage[0x9d0];
+} Item;
+
+typedef struct {
+    char pad[4];
+    u8 cap;
+    u8 count;
+    char pad6[2];
+    Item *base;
+    Item **items;
+    Sprites sprites;
+} Pool;
+
+void fn_801c0974(Item *);
+
+static inline void tail(Pool *pool, int zero) {
     int k;
-    p->x14 = z;
-    k = z;
-    p->x18 = z;
-    for (; k < (p->x1c + 7) >> 3; k++) p->x24[k] = z;
+
+    pool->sprites.inUse = zero;
+    k = zero;
+    pool->sprites.nextFree = zero;
+    for (; k < (pool->sprites.count + 7) >> 3; k++) {
+        pool->sprites.used[k] = zero;
+    }
 }
-void fn(P *p) {
-    u8 i;
-    u8 j;
-    for (i = 0; i < p->n5; i++) fn_801c0974(p->xc[i]);
-    for (j = 0; j < p->n4; j++) p->xc[j] = p->x8 + j * 0x9d0;
-    tail(p, 0);
-    p->n5 = 0;
+
+void fn(Pool *pool) {
+    u8 i, j;
+
+    for (i = 0; i < pool->count; i++) {
+        fn_801c0974(pool->items[i]);
+    }
+    for (j = 0; j < pool->cap; j++) {
+        pool->items[j] = &pool->base[j];
+    }
+    tail(pool, 0);
+    pool->count = 0;
 }

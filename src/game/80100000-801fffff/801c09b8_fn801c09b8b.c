@@ -1,12 +1,33 @@
-/* fn801c09b8b @ 801c09b8  EXACT GC/2.7 -O4,s -str pool (worker H2) */
+/* fn801c09b8b @ 801c09b8  EXACT GC/2.7 -O4,s -str pool (worker H2); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801bfeb4 builds Sprites::blocks at +0x10. 801c0770 saves 4 block indices at +0x9e and uses each to select a page. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
+
+typedef struct {
+    void *block;
+    u16 page;
+    u16 slot;
+} QuadHandle;
+
+typedef struct {
+    char pad[0x10];
+    QuadHandle *blocks;
+} Sprites;
+
+typedef struct {
+    char pad[0x9e];
+    u16 blockIndices[4];
+    char gap[0x9a8 - 0x9e - 4 * sizeof(u16)];
+    Sprites *sprites;
+} Item;
+
 extern char D_8038b774[];
-void fn_800a94a8(char *d, char *v);
-void fn_801c09b8(char *p) {
+void fn_800a94a8(void *, QuadHandle *);
+
+void fn_801c09b8(Item *item) {
     u32 i;
+
     for (i = 0; i < 4; i++) {
-        char *b = *(char **)(p + 0x9a8);
-        fn_800a94a8(D_8038b774, *(char **)(b + 0x10) + (*(u16 *)(p + 0x9e + i * 2) << 3));
+        Sprites *sprites = item->sprites;
+        fn_800a94a8(D_8038b774, &sprites->blocks[item->blockIndices[i]]);
     }
 }

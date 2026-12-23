@@ -1,23 +1,47 @@
-/* timed_trigger_check @ 801cfd90  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* timed_trigger_check @ 801cfd90  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 800670c0 advances clock. 801cffbc saves the argument and start time. Here the two deadlines gate dispatch (80066f40) and removal (800668a0). */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-extern char D_8035B330[];
-void fn_800668a0(int);
-int fn_80066998(void);
-void fn_80066f40(int, int, int);
-void fn_801cfd90(char *p) {
-    char *g;
-    if ((fn_80066998() & 0xff) != 0) {
-        g = D_8035B330;
-        if (*(f32 *)(g + 0x40) >= *(f32 *)(p + 0x68) + (f32)*(u32 *)(p + 0x48)) {
-            u32 t = *(u32 *)(p + 0x64);
-            if (t != 0) {
-                fn_80066f40((int)g, *(u16 *)(p + 4), t);
-                *(u32 *)(p + 0x64) = 0;
+
+typedef struct {
+    char pad[4];
+    u16 id;
+    char gap[0x1c - 6];
+    u8 active;
+    char pad1d[0x48 - 0x1d];
+    u32 triggerDelay;
+    u32 removeDelay;
+    char pad50[0x64 - 0x50];
+    u32 pendingArg;
+    f32 startTime;
+} Trigger;
+
+typedef struct {
+    char pad[0x40];
+    f32 clock;
+    s32 frames;
+} Scheduler;
+
+extern Scheduler D_8035B330;
+void fn_80066f40(Scheduler *, int, u32);
+u8 fn_80066998(Trigger *);
+void fn_800668a0(Trigger *);
+
+void fn_801cfd90(Trigger *trigger) {
+    Scheduler *scheduler;
+
+    if (fn_80066998(trigger)) {
+        scheduler = &D_8035B330;
+        if (scheduler->clock >= trigger->startTime + (f32)trigger->triggerDelay) {
+            u32 arg = trigger->pendingArg;
+            if (arg != 0) {
+                fn_80066f40(scheduler, trigger->id, arg);
+                trigger->pendingArg = 0;
             }
         }
-        if (*(f32 *)(g + 0x40) >= *(f32 *)(p + 0x68) + (f32)*(u32 *)(p + 0x4c)) {
-            if (*(u32 *)(p + 0x64) == 0) fn_800668a0((int)p);
+        if (scheduler->clock >= trigger->startTime + (f32)trigger->removeDelay) {
+            if (trigger->pendingArg == 0) {
+                fn_800668a0(trigger);
+            }
         }
     }
 }
