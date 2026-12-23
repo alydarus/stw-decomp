@@ -5,7 +5,7 @@ void ResetAttackInterval__7TacticsFv(AIHealth *);
 void fn_80142738(MeleeModule *, int);
 
 void fn_80141e30(MeleeModule *m) {
-    m->x64.b5 = 0;
+    m->flags64.b5 = 0;
     if (m->select_state != 0) {
         m->walk_pos = 0;
         m->chosen_attack = 0;

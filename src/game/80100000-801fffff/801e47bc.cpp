@@ -21,8 +21,8 @@ void fn_802556a0(void *, int);
 #include "match/message_ring.h"
 static inline u8 IsEnding(AIChar *c) {
     u8 r = 1;
-    if (!c->activity.x0.b2) {
-        if (!c->activity.x0.b1) r = 0;
+    if (!c->activity.flags.b2) {
+        if (!c->activity.flags.b1) r = 0;
     }
     return r;
 }

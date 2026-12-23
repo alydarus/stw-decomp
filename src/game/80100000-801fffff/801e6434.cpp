@@ -42,5 +42,5 @@ extern "C" void fn_801e6434(PriestessIdleModule *m) {
     }
     m->charge.flags.b3 = 0;
     fn_80136414(m->base.steering, &m->base.host->pos_x, &m->base.host->pos_x, 0);
-    m->base.steering->x65.b6 = 1;
+    m->base.steering->flags65.b6 = 1;
 }

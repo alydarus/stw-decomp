@@ -61,25 +61,25 @@ void fn_801e1c5c(InfernusMeleeModule *m) {
             fn_801e2230(m, 1);
             if (d > sda2_m4b38) {
                 SteeringHelper *s = m->base.steering;
-                s->x65.b0 = 1;
-                s->x65.b1 = 1;
+                s->flags65.b0 = 1;
+                s->flags65.b1 = 1;
                 {
                     u8 v;
-                    if (s->x66.b3) v = 1; else v = HasArrived((Walker *)s->owner);
+                    if (s->flags66.b3) v = 1; else v = HasArrived((Walker *)s->owner);
                     if (v) return;
                 }
                 {
                     AIChar *c;
                     f32 *goal;
-                    s->x66.b3 = 0;
+                    s->flags66.b3 = 0;
                     goal = s->goal;
-                    s->x66.b2 = 0;
+                    s->flags66.b2 = 0;
                     c = s->foe;
                     if (c && c->flags23a.b3) {
-                        s->x66.b2 = 1;
+                        s->flags66.b2 = 1;
                         fn_80127174(s->navigator);
                     } else if (c && c->flags234.b0 && !IsOnLadder(c) && !c->flags5d1.b2) {
-                        s->x66.b3 = 1;
+                        s->flags66.b3 = 1;
                     } else if (c) {
                         fn_8008c880(((Walker *)s->owner)->path, goal, c);
                     }
@@ -93,7 +93,7 @@ void fn_801e1c5c(InfernusMeleeModule *m) {
     case 4: {
         u8 ok = 1;
         AIActivity *a = &m->base.manager->owner->activity;
-        if (!a->x0.b2 && !a->x0.b1) ok = 0;
+        if (!a->flags.b2 && !a->flags.b1) ok = 0;
         if (ok || m->base.host->activity.id != 0xc0) {
             float a, r;
             fn_801e2230(m, 1);

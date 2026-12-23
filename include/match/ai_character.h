@@ -54,8 +54,8 @@ typedef struct AIHealth {
 
 /* the activity slot at +0x24c (0x80 bytes; Activity of 8001e6c4: flags, owner, id, then the vtable) */
 typedef struct AIActivity {
-    AIBits x0;                          /* b1 (0x40) / b2 (0x20) tested by 8014c84c */
-    AIBits x1;                          /* b3 set with b1 and b4 above to end an activity (801e1190, 801e66ec) */
+    AIBits flags;                       /* b1 (0x40) / b2 (0x20) tested by 8014c84c */
+    AIBits flags2;                      /* b3 set with b1 and b4 above to end an activity (801e1190, 801e66ec) */
     u8 x2[2];
     struct AIChar *owner;               /* 0x4 */
     int id;

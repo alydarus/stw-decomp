@@ -33,14 +33,14 @@ typedef struct SteeringHelper {
     u32 x5c;
     s32 x60;
     u8 x64;
-    SHBits x65;
-    SHBits x66;
+    SHBits flags65;
+    SHBits flags66;
     u8 x67;
     f32 x68;
     f32 x6c;
     f32 x70;
     f32 x74;
-    s32 x78;
+    s32 move_mode;              /* 0x78 80135100 passes "is it 1" to 800ecdbc */
     f32 x7c;
     f32 x80;
     f32 x84;

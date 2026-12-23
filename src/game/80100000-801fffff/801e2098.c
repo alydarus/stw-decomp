@@ -9,8 +9,8 @@ extern void fn_801e2230(InfernusMeleeModule *, int);
 extern float fn_80206100(char *);
 static inline u8 IsEnding(AIChar *c) {
     u8 r = 1;
-    if (!c->activity.x0.b2) {
-        if (!c->activity.x0.b1) r = 0;
+    if (!c->activity.flags.b2) {
+        if (!c->activity.flags.b1) r = 0;
     }
     return r;
 }

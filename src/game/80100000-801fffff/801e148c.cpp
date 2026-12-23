@@ -26,13 +26,13 @@ extern void fn_8013ce10(CrassusTacticalModule *);
 extern void fn_801e2fa8(CombatManager *, int, int);
 
 void fn_801e148c(CrassusTacticalModule *m) {
-    m->base.tactical.base.steering->x65.b5 = 0;
+    m->base.tactical.base.steering->flags65.b5 = 0;
     if (!m->base.tactical.base.target) return;
     if (m->blast) {
         float left;
         bool ok;
         bool hit;
-        m->base.tactical.base.steering->x78 = 1;
+        m->base.tactical.base.steering->move_mode = 1;
         left = fn_80099900(m->blast);
         ok = 0;
         if (left < sda2_m4b34 || (m->base.tactical.base.host->health.dist2 > sda2_m4ae8 && left < sda2_m4ae4)) ok = 1;
@@ -47,34 +47,34 @@ void fn_801e148c(CrassusTacticalModule *m) {
         }
         if (hit) {
             AIChar *p;
-            m->base.tactical.base.steering->x65.b6 = 1;
+            m->base.tactical.base.steering->flags65.b6 = 1;
             p = m->base.tactical.base.host;
             if (p->activity.id == 0xc3) return;
             if (p->state30c.b0) return;
-            p->activity.x0.b1 = 1;
-            p->activity.x0.b4 = 1;
-            p->activity.x1.b3 = 1;
+            p->activity.flags.b1 = 1;
+            p->activity.flags.b4 = 1;
+            p->activity.flags2.b3 = 1;
             fn_80022a8c(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 1);
         } else {
             AIChar *p = m->base.tactical.base.host;
             if (p->activity.id == 0xc3 && p->health.dist2 < sda2_m4ae8 && fn_80099900(m->blast) > sda2_m4b2c) {
                 AIChar *q = m->base.tactical.base.host;
-                q->activity.x0.b1 = 1;
-                q->activity.x0.b4 = 1;
-                q->activity.x1.b3 = 1;
+                q->activity.flags.b1 = 1;
+                q->activity.flags.b4 = 1;
+                q->activity.flags2.b3 = 1;
             }
             m->base.xb8 = sda2_m4b2c;
             fn_80136414(m->base.tactical.base.steering, m->blast->vf098(), m->blast->vf098(), 0);
         }
     } else {
         AIChar *p;
-        if (m->flags.b1) m->base.tactical.base.steering->x78 = 1;
-        else m->base.tactical.base.steering->x78 = 0;
+        if (m->flags.b1) m->base.tactical.base.steering->move_mode = 1;
+        else m->base.tactical.base.steering->move_mode = 0;
         p = m->base.tactical.base.host;
         if (p->health.dist2 < sda2_m4b30 && m->power_wait >= sda2_m4b2c && !D_803cc540.flags.b2 && D_803cc540.flags.b0) {
             u8 ok = 1;
             AIActivity *a = &m->base.tactical.base.manager->owner->activity;
-            if (!a->x0.b2 && !a->x0.b1) ok = 0;
+            if (!a->flags.b2 && !a->flags.b1) ok = 0;
             if (ok) {
                 fn_8001f5ec(&p->activity, m->base.tactical.base.target);
                 fn_802556a0(D_80448bc0, 0);

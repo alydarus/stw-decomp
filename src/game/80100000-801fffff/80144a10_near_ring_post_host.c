@@ -15,7 +15,7 @@ s32 fn_80144a10(MeleeModule *host) {
     s->flag = 1;
     host->select_state = 4;
     host->x90 = (u8)host->chosen_attack + 0x31;
-    host->x64.b3 = 0;
+    host->flags64.b3 = 0;
     host->x6f = host->chosen_attack;
     host->aggression_timer = 0.0f;
     return 1;

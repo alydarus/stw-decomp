@@ -20,14 +20,14 @@ void fn_801e66ec(PriestessIdleModule *m);
 }
 /* ends the running activity */
 static inline void Interrupt(AIActivity *a) {
-    a->x0.b1 = 1;
-    a->x0.b4 = 1;
-    a->x1.b3 = 1;
+    a->flags.b1 = 1;
+    a->flags.b4 = 1;
+    a->flags2.b3 = 1;
 }
 static inline u8 IsEnding(AIChar *c) {
     u8 is = 1;
     AIActivity *a = &c->activity;
-    if (!a->x0.b2 && !a->x0.b1) is = 0;
+    if (!a->flags.b2 && !a->flags.b1) is = 0;
     return is;
 }
 /* the DOL turns the answer into a float and compares that with 0.0f (0x801e6930) */
@@ -65,7 +65,7 @@ void fn_801e66ec(PriestessIdleModule *m) {
         }
     } else if (IsEnding(m->base.manager->owner) && m->charge.gauge >= m->charge.full) {
         PowerState *power = target->power;
-        if (power != 0 && dx * dx + dy * dy + dz * dz < 400.0f && power->rage > 0 && (target->activity.x0.b1 || target->activity.x0.b2)) {
+        if (power != 0 && dx * dx + dy * dy + dz * dz < 400.0f && power->rage > 0 && (target->activity.flags.b1 || target->activity.flags.b2)) {
             fn_800226bc(&me->activity);
             Interrupt(&m->base.target->activity);
             fn_80022718(&m->base.target->activity, m->base.host);
@@ -117,7 +117,7 @@ void fn_801e66ec(PriestessIdleModule *m) {
         m->flags.b1 = 1;
     }
     fn_80136414(m->base.steering, &m->base.host->pos_x, &m->base.host->pos_x, 0);
-    m->base.steering->x65.b6 = 1;
+    m->base.steering->flags65.b6 = 1;
     m->base.steering->x70 = 2.0f;
     m->base.host->flags236.b5 = 1;
 }

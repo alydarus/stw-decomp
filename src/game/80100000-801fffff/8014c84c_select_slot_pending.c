@@ -9,7 +9,7 @@ void fn_8014ccc4(Ent7Child *, int);
 int fn_8014c84c(Ent7Child *p, int b, s8 c) {
     if (fn_8014db4c() != 0) {
         AIChar *o = p->host;
-        if (o->activity.x0.b1 || o->activity.x0.b2) {
+        if (o->activity.flags.b1 || o->activity.flags.b2) {
             Ent7Slots *m;
             u8 k;
             p->x54.bits.b6 = 0;

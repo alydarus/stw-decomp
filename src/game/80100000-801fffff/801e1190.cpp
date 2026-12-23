@@ -39,9 +39,9 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
     m->base.goal = 0;
     host = m->base.tactical.base.host;
     if (host->activity.id == 0xc3) {
-        host->activity.x0.b1 = 1;
-        host->activity.x0.b4 = 1;
-        host->activity.x1.b3 = 1;
+        host->activity.flags.b1 = 1;
+        host->activity.flags.b4 = 1;
+        host->activity.flags2.b3 = 1;
     }
     {
         V *q = blast->vf098();
@@ -76,16 +76,16 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         if (d < 4.0f) {
             if (host->power) fn_801eda30(host->power, 0x32);
             host = m->base.tactical.base.host;
-            host->activity.x0.b1 = 1;
-            host->activity.x0.b4 = 1;
-            host->activity.x1.b3 = 1;
+            host->activity.flags.b1 = 1;
+            host->activity.flags.b4 = 1;
+            host->activity.flags2.b3 = 1;
             fn_80201118(&D_803d6c24[1], m->base.tactical.base.host, 0xb4);
             fn_80022a8c(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 0);
         }
     } else {
-        host->activity.x0.b1 = 1;
-        host->activity.x0.b4 = 1;
-        host->activity.x1.b3 = 1;
+        host->activity.flags.b1 = 1;
+        host->activity.flags.b4 = 1;
+        host->activity.flags2.b3 = 1;
         fn_800468e0(m->base.tactical.base.host, 0x32, 0, 1);
         if (goal) fn_80020ddc(&m->base.tactical.base.host->activity, goal->vf098());
         else fn_80020d5c(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 0xf, 0);

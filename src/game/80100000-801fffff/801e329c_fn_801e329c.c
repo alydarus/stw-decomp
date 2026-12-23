@@ -43,7 +43,7 @@ void fn_801e329c(PowerTask *task)
             manager = task->owner->combat_mgr;
             if (MeleeOf(task->owner->combat_mgr)) {
                 MeleeModule *m = MeleeOf(manager);
-                m->x64.b7 = 1;
+                m->flags64.b7 = 1;
                 if (m->state != 1) fn_80143d3c(m);
             }
         }
@@ -53,7 +53,7 @@ void fn_801e329c(PowerTask *task)
             CombatManager *manager = task->owner->combat_mgr;
             if (MeleeOf(task->owner->combat_mgr)) {
                 MeleeModule *m = MeleeOf(manager);
-                if (m->x64.b7) m->x64.b7 = 0;
+                if (m->flags64.b7) m->flags64.b7 = 0;
                 if (m->state <= 1) fn_80143d3c(m);
             }
         }

@@ -8,6 +8,7 @@
 //CPP
 #include "match/ctx.h"
 #include "match/boss_modules.h"
+#include "include/game_enums.h"
 
 typedef void (*Handler)();
 extern "C" void fn_801e5490(), fn_801e54b0(), fn_801e54d0(), fn_801e54f0();    /* the four handlers stored below */
@@ -20,8 +21,8 @@ static inline void PickGuardLimit(PowerTask *task) {
 }
 struct Flags { char p[0x753]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
 extern Flags D_80448bc0;
-struct BattleTable { char p[0x32]; u8 level; };
-struct SkeletonData { char p[0x1a4]; BattleTable *x1a4; };
+/* the frame marks of an animation, 0.05 s each (801cc26c) */
+struct AnimData { char p0[0x31]; u8 hold; u8 full; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { Handler update; int xc; Handler act, stop, x18; int id; M() { update = fn_801e54f0; xc = 0; act = fn_801e54d0; stop = fn_801e54b0; x18 = fn_801e5490; id = 0x13; } };
 struct B_8031ccf0 : A_8031cd00, M {
@@ -61,7 +62,7 @@ D_80331780::D_80331780(CombatManager *a, AIChar *b, TargetModule *c, SteeringHel
     uses_left = 1;
     last_use_time = -10.0f;
     last_hp = host->health.stats->max_health;
-    D_803cc540.guard_max = 0.15f + (D_803cc540.guard_min = 0.05f * ((SkeletonData *)host->skeleton)->x1a4->level);
+    D_803cc540.guard_max = 0.15f + (D_803cc540.guard_min = 0.05f * ((AnimData *)host->skeleton->anim_data[ANIM_POWER_ATTACK_CENTERED_GENERIC])->full);
     PickGuardLimit(&D_803cc540);
     D_803cc540.chance = 0.75f;
     D_80448bc0.c1 = 1;

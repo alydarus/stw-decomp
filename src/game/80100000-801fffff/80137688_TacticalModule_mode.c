@@ -12,7 +12,7 @@ void fn_80137688(TacticalModule *m) {
         return;
     }
     steer = m->base.steering;
-    if (steer->x65.b0) {
+    if (steer->flags65.b0) {
         m->x78 = 4;
         return;
     }

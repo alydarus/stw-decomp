@@ -15,9 +15,9 @@ extern "C" void fn_801e7098(PriestessIdleModule *m) {
     m->charge.flags.b0 = m->flags.b1 && m->charge.gauge >= m->charge.full;
     if (fn_801e5bd8(&m->charge, m->base.target) && m->base.host->activity.id == 0x64) {
         AIChar *o = m->base.host;
-        o->activity.x0.b1 = 1;
-        o->activity.x0.b4 = 1;
-        o->activity.x1.b3 = 1;
+        o->activity.flags.b1 = 1;
+        o->activity.flags.b4 = 1;
+        o->activity.flags2.b3 = 1;
         fn_80022560(&m->base.host->activity, m->base.target, m->home_pos, 0);
     }
     if (m->charge.time > m->charge.delay) {
