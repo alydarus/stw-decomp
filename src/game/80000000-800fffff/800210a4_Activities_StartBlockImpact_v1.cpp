@@ -1,11 +1,25 @@
-/* Activities_StartBlockImpact_v1 @ 800210a4  EXACT GC/2.7 -O4,s -str pool (gen:start) */
+/* Activities_StartBlockImpact_v1 @ 800210a4  EXACT GC/2.7 -O4,s -str pool (gen:start); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* slot and owner: Character.activity (+0x24c, 0x80 bytes) and Character.activity_owner (+0x2cc) in include/include/w6_types.h;
+   the old activity is destroyed through its table, the new one is built in place by the constructor 0x800ae540 */
 #include "match/ctx.h"
-struct B { int a, b, c; };
-struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; int x80; };
-extern "C" void fn_800ae540(T *, int, int, int, int, int);
-extern "C" void fn_80022bb8(T *, int);
-extern "C" void fn_800210a4(T *t, int p1, int p2, int p3) {
-    if (t) t->d0(1);
-    if (t) fn_800ae540(t, t->x80, p1, 0, p2, p3);
-    fn_80022bb8(t, 0);
+struct Character;
+struct Activity {
+    u16 flags;
+    u16 pad2;
+    Character *owner;
+    int id;
+    virtual ~Activity();
+    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
+};
+struct ActivitySlot { char storage[0x80]; Character *owner; };
+inline void *operator new(unsigned long, void *place) { return place; }
+extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
+struct Activity_800ae540 : Activity {
+    Activity_800ae540(Character *, void *, int, int, int);
+    virtual ~Activity_800ae540();
+};
+extern "C" void fn_800210a4(ActivitySlot *slot, void *a, int b, int c) {
+    delete reinterpret_cast<Activity *>(slot->storage);
+    new (slot->storage) Activity_800ae540(slot->owner, a, 0, b, c);
+    fn_80022bb8(slot->storage, 0);
 }
