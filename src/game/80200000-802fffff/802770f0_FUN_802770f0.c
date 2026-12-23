@@ -1,23 +1,38 @@
-/* FUN_802770f0 @ 802770f0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_802770f0 @ 802770f0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Pool layout from its set-up function 80276e3c: capacity +4, count +8, an array of 0xa0-byte items at +0xc and an
+ * array of item pointers at +0x10. The object at +0x14 is set up by 80199fd4 and named Host, with its bank at
+ * +0xc, in the reviewed 80277158. Frees both arrays, then releases the host. */
 #include "match/ctx.h"
-extern char D_80278C28[];
-s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
-M2C_UNK fn_80199f24(char *);
 
-void fn_802770f0(char *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
+typedef struct Item {
+    char p0[0xa0];
+} Item;
+typedef struct Host {
+    char p0[0xc];
+    char bank[0x10];
+} Host;
+typedef struct Pool {
+    int x0;
+    int capacity;
+    int count;
+    Item *items;
+    Item **active;
+    Host host;
+} Pool;
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_80278C28));
-        M2C_FIELD(arg0, u32 *, 0xC) = 0U;
+void fn_80278c28(void);
+void fn_80268d78(void *ptr);
+void fn_802c2f6c(void *array, void (*dtor)(void));
+void fn_80199f24(Host *host);
+
+void fn_802770f0(Pool *pool) {
+    if (pool->items != NULL) {
+        fn_802c2f6c(pool->items, fn_80278c28);
+        pool->items = NULL;
     }
-    temp_r3_2 = M2C_FIELD(arg0, u32 *, 0x10);
-    if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
-        M2C_FIELD(arg0, u32 *, 0x10) = 0U;
+    if (pool->active != NULL) {
+        fn_80268d78(pool->active);
+        pool->active = NULL;
     }
-    fn_80199f24(arg0 + 0x14);
+    fn_80199f24(&pool->host);
 }

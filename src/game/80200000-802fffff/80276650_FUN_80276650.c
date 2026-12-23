@@ -1,10 +1,22 @@
-/* FUN_80276650 @ 80276650  EXACT with GC/2.7 -O4,s (variant noproto) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80276650 @ 80276650  EXACT with GC/2.7 -O4,s (variant noproto) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Constructor of the 0x2c0-byte item that 80274510 builds an array of: 32 vectors of 16 bytes at +4, then the
+ * owner at +0x204 (802738f0 stores the owner entity there and 802746f4 reads it). */
 #include "match/ctx.h"
+
+typedef struct Vector4 {
+    f32 x, y, z, w;
+} Vector4;
+typedef struct Item {
+    int x0;
+    Vector4 points[0x20];
+    void *owner;
+} Item;
+
 extern char D_8005AEC0[];
 M2C_UNK fn_802c3060();
 
-char *fn_80276650(char *arg0) {
-    fn_802c3060(arg0 + 4, ((s32)D_8005AEC0), 0, 0x10, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x204) = 0;
-    return arg0;
+Item *fn_80276650(Item *item) {
+    fn_802c3060(item->points, (s32)D_8005AEC0, 0, sizeof(Vector4), 0x20);
+    item->owner = NULL;
+    return item;
 }
