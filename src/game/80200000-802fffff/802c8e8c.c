@@ -1,4 +1,4 @@
-/* 802c8e8c EXACT GC/2.7 -O4,p -inline auto -str pool - worker FP func fn_802c8e8c */
+/* 802c8e8c EXACT GC/2.7 -O4,p -inline auto -str pool - worker FP func fn_802c8e8c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { unsigned open_mode : 2, io_mode : 3, buffer_mode : 2, file_kind : 3, file_orientation : 2, binary_io : 1, rest : 19; } Modes;
@@ -23,13 +23,13 @@ extern long fn_802c96ac(F *);
 extern int fn_802c8530(F *, unsigned *);
 extern void fn_802c3c94(void *);
 extern F *fn_802c4d60(void);
-extern void fn_802c9ef4(void);
+extern void __stdio_atexit(void);
 extern void fn_802c9f04(F *);
 extern void fn_802c88b8(int);
 extern void fn_802c88b4(int);
 extern int fn_802c8d10(const char *, Modes *);
 extern void fn_802c4c84(F *, Modes, char *, unsigned);
-extern int fn_802c1f4c(const char *, Modes, unsigned *);
+extern int __open_file(const char *, Modes, unsigned *);
 extern int fn_802c93d0(F *, long, int);
 
 static int fflush(F *file)
@@ -66,13 +66,13 @@ static int fclose(F *file)
 static F *freopen(const char *name, const char *mode, F *file)
 {
     Modes modes;
-    fn_802c9ef4();
+    __stdio_atexit();
     if (!file) return 0;
     fclose(file);
     fn_802c9f04(file);
     if (!fn_802c8d10(mode, &modes)) return 0;
     fn_802c4c84(file, modes, 0, 0x400);
-    if (fn_802c1f4c(name, modes, &file->handle)) {
+    if (__open_file(name, modes, &file->handle)) {
         file->mode.file_kind = 0;
         if (file->state.free_buffer) fn_802c3c94(file->buffer);
         return 0;
