@@ -1,3 +1,15 @@
-/* t1 @ 800e309c EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
-typedef struct O { char p[0x94]; signed char x94; } O;
-void fn_800e309c(char *t, O *o) { signed char i = o->x94; if (i == -1) return; t[i] = -1; o->x94 = -1; }
+/* t1 @ 800e309c EXACT GC/2.7 -O4,s -str pool (hand, smA.py); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80089b40 checks Walker.slot and passes the same pool to 800e3000, which writes the same index to both slot bytes. GC 800e30a4..800e30b0 excludes only -1 before indexing. */
+typedef signed char s8;
+typedef struct { s8 slot[10]; } Pool;
+typedef struct { char p0[0x94]; s8 slot; } Walker;
+
+void fn_800e309c(Pool *pool, Walker *walker)
+{
+    s8 i = walker->slot;
+    if (i == -1)
+        return;
+
+    pool->slot[i] = -1;
+    walker->slot = -1;
+}

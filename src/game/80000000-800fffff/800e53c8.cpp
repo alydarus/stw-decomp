@@ -1,36 +1,47 @@
-/* 800e53c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e53c8 */
+/* 800e53c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e53c8; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* CombatManager in w6_types.h and Character in character_generated.h name the owner, class, ring and module fields. GC 800e55f4 uses the pool at +0x620. */
 //CPP
 #include "match/ctx.h"
 
-/* E::x620 is a bump allocator: 0x81c bytes followed by the number of bytes in use (0xe3c = 0x620 + 0x81c); the limit
+/* Character::pool is a bump allocator: 0x81c bytes followed by the number of bytes in use (0xe3c = 0x620 + 0x81c); the limit
    check compares with 0x81c (0x800e5428). */
 typedef unsigned char u8; typedef signed char s8;
-struct W { virtual ~W(); };
+struct Module { virtual ~Module(); };
 extern "C" void fn_8007bad8(const char *, ...);
 extern "C" char D_802f9958[];
 struct Arena {
-    char x0[0x81c];
-    int x81c;
+    char data[0x81c];
+    int used;
     void *alloc(int size) {
-        int at = x81c;
-        x81c = at + size;
-        if (x81c >= (int)sizeof(x0)) {
-            fn_8007bad8(D_802f9958 + 0x172, x81c);
+        int at = used;
+        used = at + size;
+        if (used >= (int)sizeof(data)) {
+            fn_8007bad8(D_802f9958 + 0x172, used);
             return 0;
         }
-        return x0 + at;
+        return data + at;
     }
 };
-struct E { char p0[0xc4]; int xc4; char pc8[0x620 - 0xc8]; Arena x620; Arena *arena() { return &x620; } };
+struct Character {
+    char p0[0xc4];
+    int char_type;
+    char pc8[0x620 - 0xc8];
+    Arena pool;
+    Arena *arena() { return &pool; }
+};
 struct S { u8 x0, x1, x2; char p3; int x4; char p8[0x14 - 8]; };
 struct STab { S s[10]; S &at(int i) { return s[i]; } };
-struct O {
-    char p0[0x10]; STab x10; char pd8[0xdc - 0xd8]; u8 xdc, xdd, xde; char pdf[0xfc - 0xdf];
-    E *xfc; int x100; W *x104; W *x108;
+struct CombatManager {
+    char p0[0x10];
+    STab x10;
+    char pd8[0xdc - 0xd8];
+    u8 ring_cursor, ring_live, ring_write;
+    char pdf[0xfc - 0xdf];
+    Character *owner; int char_class; Module *navigator; Module *steering;
     void reset() {
-        xdc = 0;
-        xdd = 0;
-        xde = 0;
+        ring_cursor = 0;
+        ring_live = 0;
+        ring_write = 0;
         for (s8 i = 0; i < 10; i++) {
             S &s = x10.at(i);
             s.x4 = 1;
@@ -41,24 +52,24 @@ struct O {
     }
 };
 extern "C" {
-W *fn_80125414(void *, O *, E *);
-W *fn_80134670(void *, O *, E *, W *);
-void fn_800e5550(O *);
-void fn_800e55f4(O *);
-void fn_800e53c8(O *o, E *e);
+Module *fn_80125414(void *, CombatManager *, Character *);
+Module *fn_80134670(void *, CombatManager *, Character *, Module *);
+void fn_800e5550(CombatManager *);
+void fn_800e55f4(CombatManager *);
+void fn_800e53c8(CombatManager *o, Character *e);
 }
-void fn_800e53c8(O *o, E *e) {
+void fn_800e53c8(CombatManager *o, Character *e) {
     void *p;
-    o->xfc = e;
-    o->x100 = o->xfc->xc4;
-    if (o->x104) delete o->x104;
+    o->owner = e;
+    o->char_class = o->owner->char_type;
+    if (o->navigator) delete o->navigator;
     p = e->arena()->alloc(0xd0);
-    if (p) p = fn_80125414(p, o, o->xfc);
-    o->x104 = (W *)p;
-    if (o->x108) delete o->x108;
+    if (p) p = fn_80125414(p, o, o->owner);
+    o->navigator = (Module *)p;
+    if (o->steering) delete o->steering;
     p = e->arena()->alloc(0xc0);
-    if (p) p = fn_80134670(p, o, o->xfc, o->x104);
-    o->x108 = (W *)p;
+    if (p) p = fn_80134670(p, o, o->owner, o->navigator);
+    o->steering = (Module *)p;
     fn_800e5550(o);
     fn_800e55f4(o);
     o->reset();

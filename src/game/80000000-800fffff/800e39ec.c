@@ -1,21 +1,47 @@
-/* 800e39ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 800e39ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800e3704 sizes both arrays from +4 and passes +0x10 to 800e3310, which clears the used bitmap. 800e3b34 iterates track up to count. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct P { char p0[4]; u8 n4; u8 n5; char p6[2]; char *x8; char **xc; char p10[4]; int x14; u16 x18; char p1a[2]; int x1c; char p20[4]; char *x24; } P;
-extern void fn_800e3bf4(char *);
-static inline void tail(P *p, int z) {
+
+typedef struct { char p0[0x5fb0]; } Emitter;
+typedef struct {
+    u8 ready;
+    int pos;
+    s16 cursor;
+    int count;
+    void *entries;
+    u8 *used;
+    void *subs;
+} Pool;
+typedef struct {
+    char p0[4];
+    u8 capacity, count;
+    char p6[2];
+    Emitter *emitters;
+    Emitter **track;
+    Pool pool;
+} TrackSet;
+
+extern void fn_800e3bf4(Emitter *);
+
+static inline void tail(TrackSet *set, int zero)
+{
     int k;
-    p->x14 = z;
-    k = z;
-    p->x18 = z;
-    for (; k < (p->x1c + 7) >> 3; k++) p->x24[k] = z;
+    set->pool.pos = zero;
+    k = zero;
+    set->pool.cursor = zero;
+    for (; k < (set->pool.count + 7) >> 3; k++)
+        set->pool.used[k] = zero;
 }
-void fn(P *p) {
+
+void fn(TrackSet *set)
+{
     u8 i;
-    u8 j;
-    for (i = 0; i < p->n5; i++) fn_800e3bf4(p->xc[i]);
-    for (j = 0; j < p->n4; j++) p->xc[j] = p->x8 + j * 0x5fb0;
-    tail(p, 0);
-    p->n5 = 0;
+
+    for (i = 0; i < set->count; i++)
+        fn_800e3bf4(set->track[i]);
+    for (i = 0; i < set->capacity; i++)
+        set->track[i] = &set->emitters[i];
+
+    tail(set, 0);
+    set->count = 0;
 }

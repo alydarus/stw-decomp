@@ -1,16 +1,23 @@
-/* fn800e4b74 @ 800e4b74  EXACT GC/2.7 -O4,s -str pool (worker H3) */
+/* fn800e4b74 @ 800e4b74  EXACT GC/2.7 -O4,s -str pool (worker H3); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800e3d24 and 800e4390 set life and frames left, initialise alpha decay at +0x34 and add this step to sprite alpha. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-s32 fn_800e4b74(char *p) {
-    s16 h = *(s16 *)(p + 0x48);
-    s16 n = *(s16 *)(p + 0x4a);
-    f32 f;
-    s32 r;
-    if (n <= (h >> 1)) {
-        f = *(f32 *)(p + 0x34) + *(f32 *)(p + 0x38);
-        r = (s8)(s32)f;
-        *(f32 *)(p + 0x38) = f - (f32)r;
-        return r;
+
+typedef struct {
+    char p0[0x34];
+    f32 alphaStep;
+    f32 alphaRemainder;
+    char p3c[0x48 - 0x3c];
+    s16 life;
+    s16 framesLeft;
+} EL;
+
+s32 fn_800e4b74(EL *particle)
+{
+    if (particle->framesLeft <= (particle->life >> 1)) {
+        f32 alpha = particle->alphaStep + particle->alphaRemainder;
+        s32 step = (s8)(s32)alpha;
+        particle->alphaRemainder = alpha - (f32)step;
+        return step;
     }
     return 0;
 }

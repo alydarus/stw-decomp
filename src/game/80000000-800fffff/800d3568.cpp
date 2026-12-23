@@ -1,4 +1,5 @@
-/* 800d3568 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d3568 */
+/* 800d3568 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d3568; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800d2e10, 800d3568 and 800d50e8 index 16 vertices, UV rectangles, colours and angles at +0, +0x100, +0x140 and +0x180. Array accessors follow Hd in hud_marker_block.h (800d17bc). */
 //CPP
 #include "match/ctx.h"
 
@@ -16,12 +17,29 @@ struct C4 { u8 r, g, b, a; };
 struct Rc { u8 x0, y0, x1, y1; };
 struct Ang8 { u8 a; };
 struct Size { u32 w; int h; };
+struct Blk {
+    Vtx vertices[16];
+    Rc uv[16];
+    C4 colors[16];
+    Ang8 angles[16];
+};
 struct Slot {
-    u8 *d; u16 n; u16 first;
-    Vtx &pos(u32 j) { return (&((Vtx *)d)[first])[j]; }
-    C4 &color(u32 j) { return (&((C4 *)(d + 0x140))[first])[j]; }
-    Ang8 &angle(u32 j) { return (&((Ang8 *)(d + 0x180))[first])[j]; }
-    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) { Rc *q = (&((Rc *)(d + 0x100))[first]) + j; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
+    Blk *d;
+    u16 n, first;
+
+    Rc *rectangles() { return d->uv; }
+    C4 *colors() { return d->colors; }
+    Ang8 *angles() { return d->angles; }
+    Vtx &pos(u32 j) { return (&d->vertices[first])[j]; }
+    C4 &color(u32 j) { return (&colors()[first])[j]; }
+    Ang8 &angle(u32 j) { return (&angles()[first])[j]; }
+    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) {
+        Rc *q = (&rectangles()[first]) + j;
+        q->x0 = x0;
+        q->y0 = y0;
+        q->x1 = x1;
+        q->y1 = y1;
+    }
     void setSize(u32 j, u32 w, u32 h) { pos(j).size = w << 16 | h; }
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };

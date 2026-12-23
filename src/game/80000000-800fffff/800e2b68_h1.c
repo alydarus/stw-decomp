@@ -1,17 +1,32 @@
-/* h1 @ 800e2b68 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
-typedef struct S9 { float x0, x4, x8, xc, x10; unsigned char b7 : 1, b6 : 1, b0 : 6; char pad[3]; int x18; } S9;
-typedef struct D9 { char p[0x2c]; float v[4]; } D9;
-extern D9 D_8035A138;
-void fn_800e2b68(S9 *s) {
-    s->b7 = 1;
-    s->x18 = 2;
-    s->b6 = 1;
-    s->x0 = D_8035A138.v[0];
-    s->x4 = D_8035A138.v[1];
-    s->x8 = D_8035A138.v[2];
-    s->xc = D_8035A138.v[3];
-    s->x0 += 80.0f;
-    s->x8 += 200.0f;
-    s->x4 += 80.0f;
-    s->x10 = 0.0f;
+/* h1 @ 800e2b68 EXACT GC/2.7 -O4,s -str pool (hand, smA.py); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800e2610 dispatches active Highlight by kind. 800e29b8 blends ambient into colour using time and the fade-in bit at +0x14. */
+typedef struct { float x, y, z, w; } V4;
+typedef struct {
+    V4 colour;
+    float time;
+    struct {
+        unsigned char active : 1;
+        unsigned char fadingIn : 1;
+    } flags;
+    int kind;
+} Highlight;
+
+typedef struct {
+    char p0[0x2c];
+    V4 ambient;
+} Light;
+extern Light D_8035A138;
+
+void fn_800e2b68(Highlight *s) {
+    s->flags.active = 1;
+    s->kind = 2;
+    s->flags.fadingIn = 1;
+    s->colour.x = D_8035A138.ambient.x;
+    s->colour.y = D_8035A138.ambient.y;
+    s->colour.z = D_8035A138.ambient.z;
+    s->colour.w = D_8035A138.ambient.w;
+    s->colour.x += 80.0f;
+    s->colour.z += 200.0f;
+    s->colour.y += 80.0f;
+    s->time = 0.0f;
 }

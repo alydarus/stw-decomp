@@ -1,13 +1,23 @@
-/* fn800d83e4 @ 800d83e4  EXACT GC/2.7 -O4,s -str pool (worker H3) */
+/* fn800d83e4 @ 800d83e4  EXACT GC/2.7 -O4,s -str pool (worker H3); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a94a8 reads the slot at +4. 800e3c68 passes it eight-byte handles from 800e3310. Here +0xfc bounds the walk through +0xf8. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
+
+typedef struct { void *buf; u16 slot; u16 idx; } Handle;
+typedef struct {
+    u32 x0;
+    char p4[0xf8 - 4];
+    Handle *entries;
+    u32 count;
+} O;
+
 extern char D_8038B774[];
-void fn_800a94a8(char *a, char *b);
-void fn_800d83e4(char *p) {
+void fn_800a94a8(char *, Handle *);
+
+void fn_800d83e4(O *o)
+{
     u8 i;
-    if (*(u32 *)p != 0) {
-        for (i = 0; i < *(u32 *)(p + 0xfc); i++) {
-            fn_800a94a8(D_8038B774, *(char **)(p + 0xf8) + (u8)i * 8);
-        }
+    if (o->x0 != 0) {
+        for (i = 0; i < o->count; i++)
+            fn_800a94a8(D_8038B774, &o->entries[i]);
     }
 }
