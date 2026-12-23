@@ -1,43 +1,37 @@
-/* TacticalModule_init @ 801368c4  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
+/* TacticalModule_init @ 801368c4  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Start values of a TacticalModule (tactical_module.h), called by its constructor 800e7f14. The battle stats record comes
+   from the table D_803a314c by character type (ai_character.h); x6c is kept as a square. */
 #include "match/ctx.h"
-struct BF114 { char pad[276]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct BF7c { char pad[124]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-extern char D_803A314C[];
-void fn_801368c4(char *arg0) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f4;
-    char *temp_r7;
+#include "match/tactical_module.h"
+extern AIBattleStats D_803A314C[];
 
-    temp_r7 = M2C_FIELD(arg0, char **, 0x28);
-    temp_f4 = (-1.0f);
-    ((struct BF114 *)temp_r7)->b0 = 1;
-    temp_f1 = (0.0f);
-    ((struct BF7c *)arg0)->b5 = 0;
-    M2C_FIELD(arg0, s8 *, 0x7D) = 0;
-    temp_f0 = (4.0f);
-    M2C_FIELD(arg0, s8 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, f32 *, 0x74) = temp_f4;
-    ((struct BF7c *)arg0)->b0 = 0;
-    ((struct BF7c *)arg0)->b1 = 1;
-    ((struct BF7c *)arg0)->b3 = 0;
-    ((struct BF7c *)arg0)->b6 = 0;
-    ((struct BF7c *)arg0)->b7 = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s16 *, 0x38) = 0;
-    ((struct BF7c *)arg0)->b2 = 1;
-    M2C_FIELD(arg0, s8 *, 0x7E) = 0;
-    M2C_FIELD(arg0, f32 *, 0x68) = temp_f4;
-    M2C_FIELD(arg0, f32 *, 0x70) = (f32) (1.00000002e+30f);
-    M2C_FIELD(arg0, f32 *, 0x54) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x58) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x5C) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x6C) = (f32) ((1.20000005f) * M2C_FIELD(((M2C_FIELD(M2C_FIELD(arg0, char **, 0x2C), s32 *, 0xC4) * 0x98) + ((s32)D_803A314C)), f32 *, 0x18));
-    if (M2C_FIELD(arg0, f32 *, 0x6C) < temp_f0) {
-        M2C_FIELD(arg0, f32 *, 0x6C) = temp_f0;
+void fn_801368c4(TacticalModule *m) {
+    AIBattleStats *stats;
+
+    m->base.control->x114.b0 = 1;
+    m->x7c.b5 = 0;
+    m->x7d = 0;
+    m->x80 = 0;
+    m->x64 = 0;
+    m->x74 = -1.0f;
+    m->x7c.b0 = 0;
+    m->x7c.b1 = 1;
+    m->x7c.b3 = 0;
+    m->x7c.b6 = 0;
+    m->x7c.b7 = 0;
+    m->x78 = 0;
+    m->base.x38 = 0;
+    m->x7c.b2 = 1;
+    m->x7e = 0;
+    m->x68 = -1.0f;
+    m->x70 = 1.00000002e+30f;
+    m->x54[0] = 0.0f;
+    m->x54[1] = 0.0f;
+    m->x54[2] = 0.0f;
+    stats = &D_803A314C[m->base.host->char_type];
+    m->x6c = 1.2f * stats->min_impact_time_diff;
+    if (m->x6c < 4.0f) {
+        m->x6c = 4.0f;
     }
-    temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x6C);
-    M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (temp_f0_2 * temp_f0_2);
+    m->x6c = m->x6c * m->x6c;
 }
