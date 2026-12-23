@@ -20,5 +20,5 @@ void fn_801efdc0(Formation *formation, AIChar *c) {
         formation->xc = 0;
         formation->arranged = 0;
     }
-    fn_801e7d64(arg0, arg1);
+    fn_801e7d64(formation, c);
 }

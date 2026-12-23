@@ -5,7 +5,7 @@ void fn_801f21fc(void *);
 void fn_801f23f8(CameraOrbit *);
 
 void fn_801f21bc(CameraOrbit *orbit) {
-    fn_801f21fc(arg0);
+    fn_801f21fc(orbit);
     if (orbit->x184 != 0) {
         fn_801f23f8(orbit);
     }

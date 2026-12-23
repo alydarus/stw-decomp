@@ -10,7 +10,7 @@ void state_cleanup_by_type(void *);
 
 void fn_801e5888(Charge *charge) {
     if (charge->group != -1) {
-        state_cleanup_by_type(arg0);
+        state_cleanup_by_type(charge);
     }
     charge->b3 = 0;
 }
