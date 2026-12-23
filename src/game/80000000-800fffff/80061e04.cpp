@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 /* Same loader as the exact sibling 8006199c. Sw masks before it shifts: the DOL keeps clean stwbrx in the entry loop (0x80062274..),
-   which this compiler makes for that spelling; shift-first gives 96.7. p is always set from mem (aligned block), nothing is read unset. */
+   which this compiler makes for that spelling; shift-first gives 96.7. p is always set from mem (aligned block) before it is read. */
 #include "match/ctx.h"
 
 typedef unsigned char u8;

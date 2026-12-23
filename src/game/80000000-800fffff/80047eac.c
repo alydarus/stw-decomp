@@ -60,8 +60,9 @@ static inline void SqrtIn(f32 *px)
     }
 }
 
-u8 fn_80047eac(Q *o, M44 *mt, int *out, Q *o2, float arg4, float arg5, float r)
+u8 fn_80047eac(Q *o, M44 *mt, int *out, Q *o2)
 {
+    float r;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     float d[4];
     V3 t;
     V4 *pc;

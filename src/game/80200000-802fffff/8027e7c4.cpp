@@ -7,7 +7,7 @@
    step s = (p1 - p0) / sda_m7b18, emit 4 (first segment) or 3 points into o->pts. Mtx*point and V3 / float are the M44/V3 operators of
    the clean sibling 802746f4 (ctor args evaluated z, y, x = the DOL order). p1 - p0 is an object in
    memory in the DOL: its x y z are stored at 8(r1) 0xc(r1) 0x10(r1) (8027e9a4 8027e9a8 8027e998) and never read again.
-   pts[].w is the 7th parameter w (passed in f4). */
+   pts[].w is not a parameter: 8027f0b0, the only caller, leaves f4 alone. */
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} };
 typedef struct { float x, y, z, w; } V4;
 struct M { float m[4][4]; };
@@ -40,9 +40,10 @@ static inline M *bone(Sk *sk, M *base, int idx) {
     }
     return &base[(signed char)b];
 }
-extern "C" void fn_8027e7c4(O *o, int k, A *a, float f, float unused2, float unused3, float w);
+extern "C" void fn_8027e7c4(O *o, int k, A *a, float f);
 extern "C" void fn_80194278(int, int *);
-void fn_8027e7c4(O *o, int k, A *a, float f, float unused2, float unused3, float w) {
+void fn_8027e7c4(O *o, int k, A *a, float f) {
+    float w;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     Sk *sk;
     R *e;
     M *base;

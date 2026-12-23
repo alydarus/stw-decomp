@@ -7,8 +7,9 @@ struct Owner { char pad0[0x568]; int v568; };
 struct Src { char pad0[0xb8]; struct Plane plane; };
 struct Obj { char pad0[4]; struct Owner *owner; char pad8[8]; struct Src *src; char pad14[0x2c]; int v40; };
 
-void fn_80237fa4(struct Obj *obj, struct Plane *out, f32 a, f32 b, f32 d)
+void fn_80237fa4(struct Obj *obj, struct Plane *out)
 {
+    float d;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     int side = obj->owner->v568;
     if (side == -1) {
         struct Src *src = obj->src;

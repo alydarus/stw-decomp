@@ -4,7 +4,7 @@
 
 #include "match/ctx.h"
 // Corrects the point *v with fn_80166f58 while the object is dirty (+0x6f) or fn_80166e64 asks for it. The block under
-// the static flag draws the point for debugging; the flag starts at 0 and is never set here.
+// the static flag draws the point for debugging; the flag starts at 0 and nothing here sets it to another value.
 
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };

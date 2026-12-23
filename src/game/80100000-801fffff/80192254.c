@@ -4,7 +4,8 @@ typedef unsigned short u16;
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { int x0; V3 *v; u16 *idx; } O;
-void fn_80192254(const O *o, V4 *out, int s, int e, float a, float b, float w) {
+void fn_80192254(const O *o, V4 *out, int s, int e) {
+    float w;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     float minx, maxx, miny, maxy, minz, maxz;
     V3 *vs;
     u16 *ix;
