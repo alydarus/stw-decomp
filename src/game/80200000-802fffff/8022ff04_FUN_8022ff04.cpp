@@ -1,4 +1,5 @@
-/* 8022ff04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Trigger__15InanimateObjectFP6Entity */
+/* 8022ff04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Trigger__15InanimateObjectFP6Entity; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Character::carried_object at +0x2d0 follows character_generated.h. GC 800498e8 clears this pointer before the new order. */
 //CPP
 #include "match/ctx.h"
 
@@ -52,7 +53,7 @@ struct EntityManager {
 };
 struct Character : Entity_8031B858 {
     char p20[0x2d0 - 0x20];
-    Entity *x2d0;
+    Entity *carried_object;
 };
 extern "C" {
 extern EntityManager D_8035b330;
@@ -60,7 +61,7 @@ u8 fn_800669d8(Entity *);       /* it and its parents are enabled */
 void fn_80066840(Entity *);     /* adds it to the list of active ones */
 void fn_80066f40(EntityManager *, int id, Entity *by);     /* triggers an entity */
 void fn_800440ec(Character *, Order *, u8);     /* gives it the order */
-void fn_800498e8(Character *);      /* clears x2d0 */
+void fn_800498e8(Character *);      /* clears carried_object */
 }
 /* vtable 0x8033ba5c */
 struct InanimateObject : Entity_8031B858 {
@@ -83,7 +84,7 @@ void InanimateObject::Trigger(Entity *by) {
         Character *c;
         fn_80066840(this);
         fn_80066f40(&D_8035b330, x5c, this);
-        if (by && (c = by->AsCharacter()) != 0 && c->x2d0) {
+        if (by && (c = by->AsCharacter()) != 0 && c->carried_object) {
             fn_800498e8(c);
             order->Reset();
             order->owner = c;

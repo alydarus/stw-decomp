@@ -1,23 +1,30 @@
-/* FUN_802201dc @ 802201dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_802201dc @ 802201dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8021ff90 (twinkle_effect.cpp at 80339a20) allocates 0x6c-byte entries at +8 and a pointer table at +0xc. It passes +0x10 to SpriteStore::Fill (80199fd4). GC 802c2f6c is __destroy_new_array (NMWException.cp). */
 #include "match/ctx.h"
-extern char D_80220A8C[];
-s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
-M2C_UNK fn_80199f24(char *);
 
-void fn_802201dc(char *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
+typedef struct { u8 bytes[0x6c]; } Puff;
+typedef struct { u8 bytes[0x1c]; } SpriteStore;
+typedef struct {
+    u8 pad[4];
+    u8 capacity, count;
+    Puff *base;
+    Puff **items;
+    SpriteStore store;
+} TwinkleEffect;
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 8);
-    if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_80220A8C));
-        M2C_FIELD(arg0, u32 *, 8) = 0U;
+s32 fn_80220a8c(s32, s16);
+void __destroy_new_array(void *block, s32 (*dtor)(s32, s16));
+void fn_80268d78(void *ptr);
+void fn_80199f24(SpriteStore *store);
+
+void fn_802201dc(TwinkleEffect *list) {
+    if (list->base != NULL) {
+        __destroy_new_array(list->base, fn_80220a8c);
+        list->base = NULL;
     }
-    temp_r3_2 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
-        M2C_FIELD(arg0, u32 *, 0xC) = 0U;
+    if (list->items != NULL) {
+        fn_80268d78(list->items);
+        list->items = NULL;
     }
-    fn_80199f24(arg0 + 0x10);
+    fn_80199f24(&list->store);
 }
