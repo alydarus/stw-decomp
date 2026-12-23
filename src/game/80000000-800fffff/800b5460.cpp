@@ -5,7 +5,6 @@
 #include "match/FP/bitf1t/act1a.h"
 extern "C" int sda_m6630;
 extern "C" char D_803c8678[], D_80358f58[];
-extern "C" float Rng_float(void *);
 extern "C" void fn_801bd950(void *, Owner *);
 extern "C" void fn_8005c4a4(void *, Owner *);
 struct D_8031c08c : Activity {
@@ -22,7 +21,7 @@ D_8031c08c::D_8031c08c(Owner *o, int u, float f, int a, void *b, void *c) : Acti
     o->f30c.b0 = 1;
     x14 = f;
     x1c = a;
-    x18 = Rng_float(&sda_m6630);
+    x18 = Rng_float((Rnd *)&sda_m6630);
     x20 = o->x31a;
     go(b, c);
     if (o->f239.b7 || o->f239.b6) {

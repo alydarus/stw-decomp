@@ -5,9 +5,8 @@
 #include "match/FP/bitf1t/act1a.h"
 extern "C" void fn_80043a44(Owner *);
 extern "C" int sda_m6630;
-extern "C" int Rng_int(void *, int);
 static inline void loop4(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = sp;
@@ -16,7 +15,7 @@ static inline void loop4(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 4;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 struct D_803118f4 : Activity { unsigned char x10, x11; D_803118f4(Owner *o, const V4 *p); virtual void d0(); };
 D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
@@ -33,7 +32,7 @@ D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
         fn_80043a44(o);
         a = 0x184;
         while (a == 0x184) {
-            a = Rng_int(&sda_m6630, 1) + 0x14;
+            a = Rng_int((Rnd *)&sda_m6630, 1) + 0x14;
             if (!HASANIM(o, a)) a = 0x184;
         }
         loop4(o, a, o->x310->speed);

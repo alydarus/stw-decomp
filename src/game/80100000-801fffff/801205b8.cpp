@@ -10,13 +10,13 @@ struct Str { int p; Str(const Str &); ~Str(); Str &operator=(const Str &); };
 extern "C" u16 *fn_80008ab0(const Str *);
 extern "C" u16 fn_80008d00(const Str *);
 extern "C" u8 fn_80008ac0(const Str *, const void *);
-bool operator!=(const Str &, const Str &);
+extern "C" bool fn_8010112c(const Str &, const Str &);    /* a != b */
 extern "C" void *fn_8000a1c0(unsigned long, void *);
 inline void *operator new(unsigned long n, void *place) { return fn_8000a1c0(n, place); }
 inline void *operator new(size_t, void *p, int) { return p; }
 extern "C" void *fn_8000a184(u32);
 struct Ent { Str k; int v; };
-template <class T> void SafeDelete(T *&p);
+extern "C" void fn_8000e818(Ent **);
 struct HT_80100dbc {
     u32 size; Ent *ents; int pad; Str empty; Str deleted;
     Ent *at(u32 i);
@@ -30,10 +30,10 @@ struct HT_80100dbc {
     ents = (Ent *)fn_8000a184((size * sizeof(Ent) + 3) & ~3);
     for (u32 k = 0; k < size; k++) new (at(k)) Str(empty);
     for (; b != e; b++) {
-        if (b->k != empty && b->k != deleted) insert(b->k, b->v);
+        if (fn_8010112c(b->k, empty) && fn_8010112c(b->k, deleted)) insert(b->k, b->v);
         b->k.~Str();
     }
-    SafeDelete(old);
+    fn_8000e818(&old);
     }
     int &val_(u32 i) { return ents[i].v; }
     void put(u32 i, const Str &key, const int &val) { ents[i].k = key; new (&ents[i].v, 0) int(val); }

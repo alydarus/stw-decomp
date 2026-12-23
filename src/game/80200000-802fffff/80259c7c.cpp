@@ -11,13 +11,13 @@ static inline void resume(Owner *o) {
     t2 = o->t2;
     t1 = o->t1;
     int st = o->state;
-    if (o->f1b0.b0) stop(&o->tm);
+    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
     o->state = st;
     o->t1 = t1;
     o->t2 = t2;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    start(&o->tm, &o->tm);
+    FUN_800abb38(&o->tm, &o->tm);
 }
 D_8033dfa4::D_8033dfa4(Owner *o, unsigned char f) : Activity(o, 0xc6) {
     o->f30c.b6 = 1;

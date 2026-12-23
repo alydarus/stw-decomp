@@ -4,8 +4,14 @@
 extern char D_802FFAC8[];
 struct Slot { f32 arg; s32 sender; u8 isfree; u8 flag; u8 p[2]; s32 type; s32 listeners; };
 struct Ring { struct Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; };
+#ifdef __cplusplus
+extern "C" {
+#endif
 int fn_8007bad8(const char *, ...);
 void fn_8007bb7c(void);
+#ifdef __cplusplus
+}
+#endif
 #define RING_POST(MGR, TYPE, MSG, SLOT) \
     if ((*(u32 *)((MGR) + 0xD0)) & (TYPE)) { \
         for (k_ = 0; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_]; \
