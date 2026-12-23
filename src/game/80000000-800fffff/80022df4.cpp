@@ -1,4 +1,6 @@
 /* 80022df4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwneriP1HPC2V4 */
+/* Field names: char_type, skeleton (character_generated.h); hitbox_radius0 (skeleton_generated.h); attack_target
+   (80022df4 sets it when an attack starts). */
 //CPP
 #include "match/ctx.h"
 

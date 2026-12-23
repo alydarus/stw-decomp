@@ -9,6 +9,7 @@
  * the current order (+0x53c) and 0x40 stayed clear.
  * The DOL reads the activity byte again for the second 0x20 test (0x8002f7f0): the guard reads it through a->owner
  * and the owner local is taken inside the guard (a local taken first gives one more mr and keeps the byte). */
+/* Field names: flags23a, pos_w (character_generated.h); order_default (80044474). */
 #include "match/ctx.h"
 struct Bits_8002f780 {
     u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;

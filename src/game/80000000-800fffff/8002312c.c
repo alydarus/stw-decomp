@@ -1,4 +1,5 @@
 /* 8002312c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002312c */
+/* Field names: flags233 (character_generated.h); flags3e (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 /* Follows a target by walking: works out the way from the unit to the target (o->target, or the point at +0x2e4), takes the

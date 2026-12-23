@@ -1,4 +1,5 @@
 /* 800525c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800525c0 */
+/* Field names: activity, char_type, flags5d0 (character_generated.h); aim_target (801d9f38). */
 #include "match/ctx.h"
 /* Hit reaction of one fighter class; same switch as the exact sibling 800529e0. */
 typedef unsigned char u8;

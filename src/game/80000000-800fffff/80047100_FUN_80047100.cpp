@@ -1,4 +1,5 @@
 /* 80047100 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80047100 */
+/* Field names: default_battle_mode (battlestats_generated.h); character_generated.h. */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,5 @@
 /* __dt__4FontFv @ 80076ee8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Field names: pages, records, slots (80076bf0). */
 /* Name (gama20000, PR 189): the deleting destructor called at 80076890 and 80076ae8; its arrays and strides are those of 80076bf0. */
 #include "match/ctx.h"
 /* the parts of the font that own memory; layout of 80076bf0 */

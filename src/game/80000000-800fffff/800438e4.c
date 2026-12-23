@@ -1,4 +1,5 @@
 /* 800438e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* Field names: bone_matrices, progress (character_generated.h); fear_time (80055858 counts the timed power-ups down). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct V4 { float x, y, z, w; } V4;

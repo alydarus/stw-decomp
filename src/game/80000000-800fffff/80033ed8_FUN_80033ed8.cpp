@@ -1,4 +1,6 @@
 /* 80033ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80033ed8 */
+/* Field names: activity (character_generated.h); heading (8002add4); facing_entity_id (8006a218 finds the entity by
+   this number). */
 //CPP
 #include "match/ctx.h"
 

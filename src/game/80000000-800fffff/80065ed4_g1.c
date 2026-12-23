@@ -1,4 +1,5 @@
 /* g1 @ 80065ed4 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
+/* Field names: active (8005bf10 / 8005c168); id (80065bf4). */
 typedef struct S7 { char p[0x24]; unsigned char active; char q[3]; int id; int a[9]; } S7;
 extern int fn_8020bb0c(void);
 extern void FUN_8020bba0(int, int);

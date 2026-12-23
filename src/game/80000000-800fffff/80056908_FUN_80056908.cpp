@@ -1,4 +1,5 @@
 /* 80056908 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80056908 */
+/* Field names: arrows (8017896c adds the ammunition of a pickup); keys (8017896c: the key pickup). */
 //CPP
 #include "match/ctx.h"
 

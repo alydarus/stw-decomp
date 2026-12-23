@@ -1,4 +1,5 @@
 /* 8001443c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001443c */
+/* Field names: bone_matrices, skeleton (character_generated.h); bone_map (skeleton_generated.h). */
 //CPP
 #include "match/ctx.h"
 

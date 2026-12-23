@@ -1,4 +1,5 @@
 /* 8000664c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000664c */
+/* Field names: aa, sample_pattern, vfilter (GXSetCopyFilter). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct {

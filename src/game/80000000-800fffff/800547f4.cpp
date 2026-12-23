@@ -1,4 +1,6 @@
 /* 800547f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800547f4 */
+/* Field names: character_generated.h; cell (80044474, 80049390: cell of the 40 x 40 grid); enemies, enemy_count,
+   enemy_dist2 (8005d27c / 8005d87c: nearest first). */
 //CPP
 #include "match/ctx.h"
 

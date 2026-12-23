@@ -17,6 +17,7 @@
  * GC 80051fd8 calls fn_8005ab3c at 8005ab3c.
  * GC 80051fe8 calls fn_800e0268 at 800e0268; the second point is passed in r4.
  */
+/* Field names: character_generated.h; bone_map (skeleton_generated.h); weapon (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 
 extern "C" {

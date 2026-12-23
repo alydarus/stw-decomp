@@ -1,4 +1,6 @@
 /* 8004a1ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004a1ac__FP1AUc */
+/* Field names: character_generated.h; flags3c, old_target, target_uid (match/target_module.h); score (800585ec);
+   navigator (combat manager as in 800e51bc). */
 //CPP
 #include "match/ctx.h"
 

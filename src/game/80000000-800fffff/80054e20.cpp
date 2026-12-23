@@ -1,4 +1,5 @@
 /* 80054e20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054e20__FP3EntP3Entif */
+/* Field names: character_generated.h; flags3c, target_uid (match/target_module.h). */
 //CPP
 #include "match/ctx.h"
 

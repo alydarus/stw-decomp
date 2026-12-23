@@ -13,6 +13,7 @@
      fn_80020ed4 (80020ed4) reads +0x80 from its first argument, i.e. that owner word.
    - Callee shapes (#14): 80020ed4 receives two addresses (&v, b) where the catalogue lists ints; 80029318 matches. 
    Review evidence: ORIGINAL READS UNSET VALUE: 80029120 stores incoming f31 as v.w (sp+0x30); 80029238 passes &v to 80020ed4. The published caller 80027898 uses fn_80028d90. */
+/* Field names: activity, activity_owner, health_mode (character_generated.h). */
 #include "match/CH/sdk/tpshim/global.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 typedef float f32;

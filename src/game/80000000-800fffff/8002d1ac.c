@@ -1,4 +1,6 @@
 /* 8002d1ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002d1ac */
+/* Field names: char_type (character_generated.h); pad (8002add4); attack_buffer (8002c2b0: a press kept for the next
+   attack); dir (800798b0). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };

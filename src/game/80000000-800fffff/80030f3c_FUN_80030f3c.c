@@ -1,4 +1,5 @@
 /* FUN_80030f3c @ 80030f3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
+/* Field names: chat_manager, chatting (801d29f4 / 801d3184: ET_GENERIC_CHAT_MANAGER). */
 /* Xbox pair 0x91110 (thiscall): the same fields sit 0x10 higher there (+0xc4, +0xcc, +0xd0, +0xac, +0xa8).
  * fn_80206120(Rnd *, int): GC 80206120 forwards r3/r4 to 8007c1dc, which advances the seed word at +0 and
  * returns an int in [0, max]; Xbox 0x107b60 takes the generator in ecx and 0x3c on the stack, result in eax.

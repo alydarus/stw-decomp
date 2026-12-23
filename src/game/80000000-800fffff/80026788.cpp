@@ -1,4 +1,5 @@
 /* 80026788 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11HitReactionFP5ActorP3HitPC2V4iUc */
+/* Field names: attack_state, combat_mgr, power (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

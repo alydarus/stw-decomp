@@ -1,4 +1,5 @@
 /* 8000a61c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000a61c */
+/* Field names: position (8000b0e8). */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { char p0[0x3c]; int position; } F;

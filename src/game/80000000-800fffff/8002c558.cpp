@@ -1,4 +1,5 @@
 /* 8002c558 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002c558 */
+/* Field names: character_generated.h; retarget_timer, target_lost (8002c558). */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,5 @@
 /* 8005390c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005390c */
+/* Field names: character_generated.h; activity_flags, activity_flags2 (8003fa74 +0x24c..0x2cc). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;

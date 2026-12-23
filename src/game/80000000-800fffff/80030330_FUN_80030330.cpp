@@ -1,4 +1,5 @@
 /* 80030330 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80030330 */
+/* Field names: wait_time, waited (800ed910). */
 //CPP
 #include "match/ctx.h"
 

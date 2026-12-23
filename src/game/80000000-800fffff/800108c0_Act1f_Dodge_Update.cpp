@@ -11,6 +11,8 @@
  * ORIGINAL READS UNSET VALUE. At 800109c4, f31 supplies probe.w without an earlier
  * definition. On switch paths that leave next unset, 80010bcc or 80010ca8 stores r29.
  */
+/* Field names: anim_player.h; character_generated.h; radius (80041ecc: twice this is kept from the map edge; 80041c88
+   adds two of them); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 

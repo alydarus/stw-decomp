@@ -1,4 +1,5 @@
 /* 8003af04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003af04 */
+/* Field names: character_generated.h. */
 #include "match/ctx.h"
 #include "match/ctx.h"
 static inline void s3p_(float *x, float *y, float *z, float a, float b, float c) { *x = a; *y = b; *z = c; }

@@ -1,4 +1,5 @@
 /* 80025334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80025334 */
+/* Field names: attack_speed (battlestats_generated.h); character_generated.h; blocked, hit_count, landed (80026250). */
 //CPP
 #include "match/ctx.h"
 

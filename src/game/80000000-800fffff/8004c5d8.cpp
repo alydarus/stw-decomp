@@ -1,4 +1,6 @@
 /* 8004c5d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004c5d8 */
+/* Field names: battlestats_generated.h; character_generated.h; bone_map (skeleton_generated.h); activity_id (8003fa74
+   +0x24c..0x2cc); spawner (80044474 stores the class 8032c0f4 object that made the character). */
 //CPP
 #include "match/ctx.h"
 

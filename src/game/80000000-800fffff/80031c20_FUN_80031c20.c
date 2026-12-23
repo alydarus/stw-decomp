@@ -7,6 +7,7 @@
    the first compare (lwz r5 at 80031cac), so it is a local.
    8018109c takes the entire 16-byte link, compares its identifier with node+0x84, clears link+0xc and changes its flag at +8.
    80206120 forwards the seed and upper bound to 8007c1dc, which overwrites r5 before reading it. */
+/* Field names: active (8005bf10 / 8005c168); sound_link (8018109c stops the sound of the link). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;

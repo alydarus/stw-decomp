@@ -15,6 +15,7 @@
      The globals passed by address are opaque here: 800dc374 reads +0x7c and 8020599c writes +0xa0.
  * Name: logs "Starting entity system" (0x802ee50c). Unit: "entity_manager.cpp" (file name at 0x80316e10); D_8035b330 is its one EntityManager.
  * in_tick: set by 800670c0 around its call of 8005c81c. pickup_health: 8006a8f0 adds the health of the kinds 1 to 3, 80046b34 reads it. */
+/* Field names: flags233 (character_generated.h). */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 

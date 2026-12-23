@@ -1,4 +1,5 @@
 /* 80027518 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1XFP5OwnerP5OwnerP2Tg */
+/* Field names: character_generated.h; activity_flags, activity_flags2 (8003fa74 +0x24c..0x2cc). */
 //CPP
 #include "match/ctx.h"
 

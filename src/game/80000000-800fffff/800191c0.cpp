@@ -1,4 +1,5 @@
 /* 800191c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: steer_radius_sq (80017e34: squared arrival distance). */
 //CPP
 #include "match/ctx.h"
 

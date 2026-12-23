@@ -1,4 +1,5 @@
 /* 8002c2b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002c2b0 */
+/* Field names: power_armed (8002d300: a power attack is ready). */
 //CPP
 #include "match/ctx.h"
 

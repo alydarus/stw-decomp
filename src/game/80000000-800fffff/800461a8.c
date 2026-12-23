@@ -1,4 +1,6 @@
 /* 800461a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800461a8 */
+/* Field names: ground_y, surface_type (80042258: ground under the feet, its normal and surface, roof above);
+   cell_link (80044474, 80049390: cell of the 40 x 40 grid). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef short s16;

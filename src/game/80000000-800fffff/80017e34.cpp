@@ -1,4 +1,6 @@
 /* 80017e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwneriiUcUcff */
+/* Field names: walk_start_delay (battlestats_generated.h); skeleton, stats (character_generated.h); steer_radius_sq
+   (80017e34: squared arrival distance). */
 //CPP
 #include "match/ctx.h"
 

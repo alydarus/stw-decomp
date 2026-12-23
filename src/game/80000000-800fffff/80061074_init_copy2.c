@@ -1,4 +1,5 @@
 /* init_copy2 @ 80061074  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Field names: frame (anim_player.h); active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct Matrix { int w[16]; } Matrix;

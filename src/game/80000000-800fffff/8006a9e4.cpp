@@ -1,4 +1,5 @@
 /* 8006a9e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8006a9e4 */
+/* Field names: pickup_health, pickup_manager (8006aeb4). */
 //CPP
 #include "match/ctx.h"
 

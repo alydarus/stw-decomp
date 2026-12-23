@@ -1,4 +1,6 @@
 /* fn_800337f8 @ 800337f8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair) */
+/* Field names: activity, flags239, order_cur (character_generated.h); squad_filter (8002eb34 compares both);
+   order_default (80044474); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* Xbox pair 0x91a60 (vtable 0x295014, same slot as GC vtable 80313600): first pass starts the owner's animation object */
 /* (0x8cbf0 = GC 800218d0) and sets the started byte; later, when its flag b2 or b1 is set, it tail-calls 0x90660 (GC ent_kill 8002ebcc), inline here. */
 /* Callees as the binary shows (issue #14): 800218d0's last argument is the address of +0x54 (Xbox 0x91a7d passes this+0x60); */

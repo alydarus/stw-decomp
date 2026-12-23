@@ -1,4 +1,6 @@
 /* 800390a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800390a8 */
+/* Field names: activity, order_cur, progress (character_generated.h); order_default (80044474); input (8005686c);
+   active (8005bf10 / 8005c168); id (80065bf4). */
 //CPP
 #include "match/ctx.h"
 

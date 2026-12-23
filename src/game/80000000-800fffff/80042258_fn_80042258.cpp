@@ -9,6 +9,9 @@
    to 0.8f and not read here; it is written as a plain local static (TECHNIQUES CL24b) and named after its address.
    fn_80049390 reads 16 bytes of e+0x610 and fn_80089a94 reads up to +0x77 of e+0x450. pos (+0x14) as in include/include;
    other names are offsets. D_80478748 = r13 - 0x7538 (40 by 40 grid of 0x110-byte cells; fn_80071b28 in the merged sources), sda_m7708 = r13 - 0x7708. */
+/* Field names: activity_id (8003fa74 +0x24c..0x2cc); ceiling_y, ground_y, surface_type (80042258: ground under the
+   feet, its normal and surface, roof above); cell_link (80044474, 80049390: cell of the 40 x 40 grid); prev_pos
+   (80045e44 keeps the place before the move); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 
 struct F8_80042258 {

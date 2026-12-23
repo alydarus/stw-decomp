@@ -4,6 +4,7 @@
  * GC 80316598/80316dac resolve slot +0xbc to 80040bb0/8002e4c0, which return 0/1. GC 8005b420/424 tests the low byte, as does Xbox 0x8e154/15a.
  * GC 8005b4bc/dc clears the player flag at +0x352 and writes 3 at +0x34c after the callbacks.
  */
+/* Field names: flags233, flags352, health_mode (character_generated.h). */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
 

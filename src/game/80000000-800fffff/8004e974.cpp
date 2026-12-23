@@ -1,4 +1,5 @@
 /* 8004e974 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004e974 */
+/* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc). */
 //CPP
 #include "match/ctx.h"
 

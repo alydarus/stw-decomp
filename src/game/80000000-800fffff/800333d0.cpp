@@ -1,4 +1,7 @@
 /* 800333d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800333d0 */
+/* Field names: activity, char_type, order_cur (character_generated.h); squad_filter (8002eb34 compares both);
+   activity_id (8003fa74 +0x24c..0x2cc); order_default (80044474); walk_activity, walk_state (800ed910 / 800edea0:
+   walk to a place, last activity id and step). */
 //CPP
 #include "match/ctx.h"
 

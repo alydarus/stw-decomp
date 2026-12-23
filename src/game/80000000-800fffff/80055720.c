@@ -1,4 +1,5 @@
 /* 80055720 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80055720 */
+/* Field names: progress (character_generated.h). */
 #include "match/ctx.h"
 typedef struct { char p[8]; float v[6]; } Q;
 typedef struct { char p[0xbc]; Q *progress; } O;

@@ -1,4 +1,5 @@
 /* __ct__1DFP5OwnerPC2V4 @ 8001a320  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Field names: stats (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

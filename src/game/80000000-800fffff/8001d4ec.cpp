@@ -1,4 +1,6 @@
 /* 8001d4ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001d4ec */
+/* Field names: target_angular_velocity (battlestats_generated.h); character_generated.h; frames_to_impact
+   (AnimMeta_parse 8003def8). */
 //CPP
 #include "match/ctx.h"
 

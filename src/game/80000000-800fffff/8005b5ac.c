@@ -1,4 +1,5 @@
 /* 8005b5ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005b5ac; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: kind_count, kinds, per_kind (8005b5ac). */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef unsigned char u8;

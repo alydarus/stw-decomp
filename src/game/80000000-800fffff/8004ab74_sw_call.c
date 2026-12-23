@@ -1,4 +1,5 @@
 /* sw_call @ 8004ab74  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Field names: surface_type (80042258: ground under the feet, its normal and surface, roof above). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 /* surface_type: 80042258 stores the surface of the ground hit there */

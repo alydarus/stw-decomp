@@ -1,4 +1,7 @@
 /* 80042f34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80042f34 */
+/* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc); radius (80041ecc: twice this is kept from
+   the map edge; 80041c88 adds two of them); wall_time (80042f34 gets the normal of the wall that was hit); cell
+   (80044474, 80049390: cell of the 40 x 40 grid); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };

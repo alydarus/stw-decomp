@@ -1,4 +1,6 @@
 /* FUN_8006559c @ 8006559c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Field names: position (8000b0e8); active (8005bf10 / 8005c168); id, range_sq (80065bf4); priority, time_left
+   (80065f54: 80071c04 lists the cells in range); colour (80077eb8). */
 #include "match/ctx.h"
 typedef struct Vec4 { f32 x, y, z, w; } Vec4;
 /* PointLights and the light behind it as in 80065bf4, 80065f54 and 80066364 (__dt__8LightingFv) */

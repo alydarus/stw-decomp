@@ -1,4 +1,5 @@
 /* 8000ec30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3Owni */
+/* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,6 @@
 /* 8004f874 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004f874 */
+/* Field names: flags_77 (battlestats_generated.h); character_generated.h; spawner (80044474 stores the class 8032c0f4
+   object that made the character). */
 //CPP
 #include "match/ctx.h"
 

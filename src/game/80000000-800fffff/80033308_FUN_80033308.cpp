@@ -1,4 +1,5 @@
 /* 80033308 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80033308 */
+/* Field names: order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 //CPP
 #include "match/ctx.h"
 

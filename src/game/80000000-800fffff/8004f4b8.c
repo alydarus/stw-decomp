@@ -1,4 +1,6 @@
 /* 8004f4b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004f4b8 */
+/* Field names: max_health (battlestats_generated.h); character_generated.h; surface_type (80042258: ground under the
+   feet, its normal and surface, roof above). */
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;

@@ -1,4 +1,6 @@
 /* 8000eef8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000eef8 */
+/* Field names: target_angular_velocity (battlestats_generated.h); char_type, flags236, stats (character_generated.h);
+   aim_target (801d9f38). */
 //CPP
 #include "match/ctx.h"
 

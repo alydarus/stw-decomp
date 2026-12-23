@@ -1,4 +1,7 @@
 /* Ent_ACT_JUMP_TO_Think @ 8002fa08  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags239, order_cur, yaw (character_generated.h); squad_filter (8002eb34 compares both);
+   activity_flags, activity_id (8003fa74 +0x24c..0x2cc); order_default (80044474); end_activity (80048e18 takes it as
+   the activity to start at the end); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* class: the loader switch of 80067ad0 sends entity type 83 to 8026ca68, which builds the class of vtable 80313df4;
    Xbox switch 138791, case 136d3e, names type 83 ET_ACT_JUMP_TO.
    Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */

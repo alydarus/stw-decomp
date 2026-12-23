@@ -1,5 +1,8 @@
 /* 80016d34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Act0a_IdleLocomotionFP5Owner; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x803118cc of Act0a_IdleLocomotion (80017038, 8001715c), id 0xa. */
+/* Field names: character_generated.h; steer_radius_sq (80017e34: squared arrival distance); steer_turn, steer_yaw
+   (800436a0: heading to steer and the wrapped turn); player_input (80044474); prev_pos_x (80045e44 keeps the place
+   before the move); scale (800473c8 scales the matrix by it); path_active, path_last_point (800ecdbc). */
 //CPP
 #include "match/ctx.h"
 

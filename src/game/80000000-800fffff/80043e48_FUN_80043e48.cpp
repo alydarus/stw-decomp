@@ -1,4 +1,5 @@
 /* 80043e48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80043e48 */
+/* Field names: order_cur, order_next, reaction_table (character_generated.h); player_input (80044474). */
 //CPP
 #include "match/ctx.h"
 

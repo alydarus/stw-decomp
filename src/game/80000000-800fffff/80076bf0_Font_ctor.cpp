@@ -1,4 +1,5 @@
 /* Font_ctor @ 80076bf0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Font_ctor */
+/* Field names: next_record, page, text_count (80077eb8). */
 /* Name (gama20000, PR 189): called at 80076b50 on the 0x7630 bytes that 80076970 (text_manager.cpp) allocates for a font. */
 //CPP
 #include "match/ctx.h"

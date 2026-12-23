@@ -1,4 +1,5 @@
 /* 800119d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800119d8 */
+/* Field names: pos_x, pos_z, yaw (character_generated.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct V4 { float x, y, z, w; } V4;

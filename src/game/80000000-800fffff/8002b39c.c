@@ -1,4 +1,6 @@
 /* 8002b39c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002b39c */
+/* Field names: power, progress, weapon_kind (character_generated.h); flags_b8, pad (8002add4); power_armed (8002d300:
+   a power attack is ready); activity_flags, activity_id (8003fa74 +0x24c..0x2cc); active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -12,6 +12,7 @@
    - fn_80206120 takes a seed pointer and a bound and returns an int. GC 80046b7c..88 passes both and compares
      r3. The wrapper at 80206120 calls 8007c1dc, which updates *r3 and uses r4 to scale the result.
    - Player, Tuning and EntityManager globals follow 80252910, 8004f044 and 802052c0 respectively. */
+/* Field names: pickup_health (8006aeb4). */
 #include "match/ctx.h"
 
 struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };

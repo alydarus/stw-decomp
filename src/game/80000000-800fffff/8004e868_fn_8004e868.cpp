@@ -6,6 +6,7 @@
  * test after the DEAD test's load at 0x8004e880, with only loads in between; a plain bit read reuses the byte.
  * Prototypes: the second argument is passed on as the source character of 800468e0 (Ch *src in signatures_800.csv),
  * so it is a pointer here; 800468e0 gets the damage as s16 (no extsh: the local is s16, loaded with lha). */
+/* Field names: character_generated.h. */
 /* 80050c88 reads the word at source character +0x5f4. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 

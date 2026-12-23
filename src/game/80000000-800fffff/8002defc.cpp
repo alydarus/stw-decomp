@@ -1,4 +1,5 @@
 /* 8002defc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002defc */
+/* Field names: can_jump, flags234 (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

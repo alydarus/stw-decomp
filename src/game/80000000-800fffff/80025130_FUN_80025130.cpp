@@ -1,4 +1,5 @@
 /* 80025130 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80025130 */
+/* Field names: flags308, state30c, steer (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

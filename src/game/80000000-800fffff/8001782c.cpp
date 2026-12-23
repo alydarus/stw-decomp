@@ -1,4 +1,6 @@
 /* 8001782c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001782c */
+/* Field names: character_generated.h; steer_turn, steer_x, steer_y, steer_yaw, steer_z (800436a0: heading to steer
+   and the wrapped turn). */
 //CPP
 #include "match/ctx.h"
 

@@ -3,6 +3,7 @@
  * (+0x14), with the height raised by half of +0xac. The caller 801b1e84 tests the low byte of the result, so the
  * function returns u8. The three differences are written in the order dz, dx, dy; the DOL register assignment
  * follows that order. */
+/* Field names: character_generated.h; height (800489fc takes half of it). */
 #include "match/ctx.h"
 
 typedef struct O {

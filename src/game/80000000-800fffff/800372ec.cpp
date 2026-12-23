@@ -1,4 +1,6 @@
 /* 800372ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func upd__1AFi */
+/* Field names: flags23a, progress (character_generated.h); activity_flags, activity_flags2 (8003fa74 +0x24c..0x2cc);
+   active (8005bf10 / 8005c168). */
 //CPP
 #include "match/ctx.h"
 

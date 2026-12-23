@@ -1,5 +1,6 @@
 /* 8001254c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act1e_Roll_Update; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x80311654 of the Act1e_Roll destructor (80012874), id 0x1e; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slots 0x26 / 0x27 are GREEK\SPARTAN\roll_left / roll_right. */
+/* Field names: character_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { float x, y, z, w; } V4;

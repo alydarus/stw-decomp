@@ -1,4 +1,5 @@
 /* FUN_8002e2dc @ 8002e2dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Field names: progress (character_generated.h); score (800585ec). */
 #include "match/ctx.h"
 typedef struct Progress { char p0[0xd0]; char score[4]; } Progress;     /* score +0xd0: 800585ec */
 typedef struct Character { char p0[0xbc]; Progress *progress; } Character;

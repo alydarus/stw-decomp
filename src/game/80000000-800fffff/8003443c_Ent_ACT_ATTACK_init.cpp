@@ -1,4 +1,5 @@
 /* Ent_ACT_ATTACK_init @ 8003443c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: reaction_codes (8002ecd4: code 8 keeps the old one). */
 /* GC 8006901c names type 21 ET_SET_USE_TARGET. Case 9 at 80067ad0 matches Xbox 1363d6 (inputs +0x74/+0x78). */
 /* Class: the loader switch of 80067ad0 sends entity type 9 to 80269acc, which builds this class (vtable 80312fb0);
    the Xbox build names type 9 ET_ACT_ATTACK. init: called by the loader right after the constructor. */

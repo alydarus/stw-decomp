@@ -1,4 +1,6 @@
 /* 8005686c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005686c */
+/* Field names: max_health (battlestats_generated.h); health (character_generated.h); input, sticks (8005686c); score
+   (800585ec). */
 #include "match/ctx.h"
 #include "match/input_device.h"
 extern InputHolder D_80365D8C;

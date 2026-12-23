@@ -1,5 +1,6 @@
 /* 800197dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__15Act16_RunScaredFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x80311890, id 0x16; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slot 0x16, played by the constructor 800195c0, is COMMON\RUN_SCARED. */
+/* Field names: target_angular_velocity (battlestats_generated.h); stats, yaw (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 #include "match/G2/act3.h"

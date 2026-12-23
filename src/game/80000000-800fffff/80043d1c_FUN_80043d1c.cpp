@@ -1,4 +1,5 @@
 /* 80043d1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80043d1c */
+/* Field names: flags234 (character_generated.h); order_default, player_input (80044474). */
 //CPP
 #include "match/ctx.h"
 

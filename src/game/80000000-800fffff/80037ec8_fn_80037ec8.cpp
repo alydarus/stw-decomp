@@ -6,6 +6,7 @@
  * without an earlier definition. The caller copies four floats between separate stack
  * slots at 80038560..80038588 before the call to 80190c80.
  */
+/* Field names: active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 

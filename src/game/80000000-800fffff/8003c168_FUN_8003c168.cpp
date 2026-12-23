@@ -1,4 +1,5 @@
 /* 8003c168 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003c168 */
+/* Field names: frame, speed (anim_player.h). */
 //CPP
 #include "match/ctx.h"
 

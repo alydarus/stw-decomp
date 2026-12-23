@@ -1,4 +1,5 @@
 /* FUN_8006cb8c @ 8006cb8c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Field names: cell (80044474, 80049390: cell of the 40 x 40 grid). */
 #include "match/ctx.h"
 /* one of the 0x110-byte cells of the 40 x 40 grid (80042258, 80070cd8) */
 typedef struct Cell {

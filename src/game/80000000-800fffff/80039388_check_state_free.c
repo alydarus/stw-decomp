@@ -1,4 +1,6 @@
 /* check_state_free @ 80039388  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Field names: activity (character_generated.h); id (80065bf4); sound, sound_link (8018109c stops the sound of the
+   link). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct Activity { char p0[8]; s32 id; } Activity;       /* the slot at +0x24c of a character */

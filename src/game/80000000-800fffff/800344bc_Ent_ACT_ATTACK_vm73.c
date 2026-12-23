@@ -1,4 +1,7 @@
 /* Ent_ACT_ATTACK_vm73 @ 800344bc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: char_type, combat_mgr, flags352 (character_generated.h); named_target_uid (match/target_module.h);
+   battle_mode_a, battle_mode_b (800e7c18 (combat manager +0x134 / +0x138)); navigator, steering (combat manager as in
+   800e51bc). */
 /* Class: the loader switch of 80067ad0 sends entity type 9 to 80269acc, which builds this class (vtable 80312fb0);
    the Xbox build names type 9 ET_ACT_ATTACK. vm73: slot +0x124 of that vtable. */
 #include "match/ctx.h"

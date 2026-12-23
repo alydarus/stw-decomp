@@ -1,4 +1,5 @@
 /* 8002e118 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002e118 */
+/* Field names: character_generated.h; pad (8002add4); dir_x, dir_y, dir_z, magnitude (800798b0). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;

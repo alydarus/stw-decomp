@@ -1,4 +1,6 @@
 /* 80054bc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80054bc0 */
+/* Field names: combat_mgr (character_generated.h); target_uid (match/target_module.h); enemies, enemy_count,
+   enemy_dist2 (8005d27c / 8005d87c: nearest first); navigator (combat manager as in 800e51bc). */
 //CPP
 #include "match/ctx.h"
 

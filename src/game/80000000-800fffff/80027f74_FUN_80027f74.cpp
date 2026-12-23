@@ -18,6 +18,8 @@
  * clr_set: GC 0x800287a4 passes the activity; 0x800288f0 reads its target at +0x18.
  * GC 0x80028484..0x800284a8 holds one target pointer for three flag stores; Xbox 0x725d3/0x725da holds the owner across the flag and angle stores.
  */
+/* Field names: anim_player.h; character_generated.h; bone_map (skeleton_generated.h); offset_x, weapon
+   (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 #include "match/FP/study/fps.h"
 #define INL_NO_SQRT

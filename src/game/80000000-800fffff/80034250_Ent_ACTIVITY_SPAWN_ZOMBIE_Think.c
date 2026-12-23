@@ -1,4 +1,6 @@
 /* Ent_ACTIVITY_SPAWN_ZOMBIE_Think @ 80034250  EXACT GC/2.7 -O4,s -str pool (lift.py) - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags23a, order_cur (character_generated.h); squad_filter (8002eb34 compares both); activity_flags2
+   (8003fa74 +0x24c..0x2cc); order_default (80044474). */
 /* Class: the loader switch of 80067ad0 sends entity type 174 to 8027048c, which builds this class (vtable
    803130fc); the Xbox build names type 174 ET_ACTIVITY_SPAWN_ZOMBIE; 800227f0 (zombie rise) runs from here. Think:
    slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning

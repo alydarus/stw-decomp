@@ -1,4 +1,6 @@
 /* Ent_ACT_CHANGE_CHARACTER_Think @ 8002f450  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: character_generated.h; squad_filter (8002eb34 compares both); order_default (80044474); order_flags
+   (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* class: the loader switch of 80067ad0 sends entity type 205 to 80271990, which builds the class of vtable 8031408c;
    Xbox switch 138791, case 137f0c, names type 205 ET_ACT_CHANGE_CHARACTER.
    Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */

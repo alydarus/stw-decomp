@@ -1,4 +1,5 @@
 /* FUN_80079868 @ 80079868  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Field names: sticks (8005686c). */
 #include "match/ctx.h"
 #include "match/input_device.h"
 void fn_800798ac(void *);

@@ -1,4 +1,5 @@
 /* 800173d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: yaw (character_generated.h); steer_turn, steer_yaw (800436a0: heading to steer and the wrapped turn). */
 //CPP
 #include "match/ctx.h"
 

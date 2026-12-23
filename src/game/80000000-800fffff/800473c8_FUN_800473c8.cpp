@@ -7,6 +7,7 @@
  * right after the test's load at 0x800473dc, with no store in between (same reload in 800471f0, 800472fc).
  * Review fix: the matrix is a flat f32[16], so the row pointers r1 = r0 + 4 and r2 = r0 + 8 stay inside the array.
  * Unset read: v1d8.w is left undefined by the 3-float V4 constructor, as in 800472fc. */
+/* Field names: anim, char_type, yaw (character_generated.h); scale (800473c8 scales the matrix by it). */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
 struct V3 { f32 x, y, z; };

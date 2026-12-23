@@ -1,4 +1,6 @@
 /* 80045b0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80045b0c */
+/* Field names: character_generated.h; weapon_owned (8005697c, 80056aec: CHARACTER_PROGRESSION.TXT); score (800585ec);
+   arrows (8017896c adds the ammunition of a pickup). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef short s16;

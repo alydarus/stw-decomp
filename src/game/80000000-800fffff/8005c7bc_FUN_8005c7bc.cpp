@@ -1,4 +1,6 @@
 /* 8005c7bc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005c7bc */
+/* Field names: flags233, order_next (character_generated.h); first_corpse (8005bf10 / 8005c168); next_corpse
+   (8005c9d0). */
 //CPP
 #include "match/ctx.h"
 

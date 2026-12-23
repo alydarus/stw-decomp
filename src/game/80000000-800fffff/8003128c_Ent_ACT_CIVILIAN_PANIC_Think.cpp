@@ -1,4 +1,6 @@
 /* Ent_ACT_CIVILIAN_PANIC_Think @ 8003128c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: activity, flags235 (character_generated.h); walk_activity, walk_state (800ed910 / 800edea0: walk to a
+   place, last activity id and step); sound, sound_link (8018109c stops the sound of the link). */
 /* Class: the loader switch of 80067ad0 sends entity type 165 to 8026ff48, which builds this class (vtable
    80313a10); the Xbox build names type 165 ET_ACT_CIVILIAN_PANIC. Think: slot +0x120, the only activity call of
    80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */

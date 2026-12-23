@@ -1,4 +1,6 @@
 /* Ent_ACT_KILLZONE_BALLISTA3_ctor @ 80035754  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: squad_filter (8002eb34 compares both); reaction_codes (8002ecd4: code 8 keeps the old one); marker
+   (80174414 list of the marker). */
 /* Class: the loader switch of 80067ad0 sends entity type 160 to 8026fd00, which builds this class (vtable
    80312a80); the Xbox build names type 160 ET_ACT_KILLZONE_BALLISTA3. */
 #include "match/ctx.h"

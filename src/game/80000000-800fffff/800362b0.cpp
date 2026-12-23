@@ -1,4 +1,7 @@
 /* 800362b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800362b0 */
+/* Field names: skeleton (character_generated.h); walk_activity, walk_state (800ed910 / 800edea0: walk to a place,
+   last activity id and step); slot, slot_pos, slot_yaw, stand_pos (8022f000 fills them, 8022f274 gives the slot
+   back); offset_z, travel (AnimMeta_parse 8003def8); attack1_anim (animation 0x31 = ATTACK1 (game_enums.h)). */
 //CPP
 #include "match/ctx.h"
 

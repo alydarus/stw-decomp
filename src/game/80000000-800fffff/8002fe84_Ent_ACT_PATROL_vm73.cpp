@@ -1,4 +1,6 @@
 /* Ent_ACT_PATROL_vm73 @ 8002fe84  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: path_active, path_last_point (800ecdbc); walk_activity, walk_state (800ed910 / 800edea0: walk to a
+   place, last activity id and step). */
 /* class: the loader switch of 80067ad0 sends entity type 13 to 80269db4, which builds the class of vtable 80313ca8;
    Xbox switch 138791, case 136457, names type 13 ET_ACT_PATROL.
    vm73: slot +0x124 of that table. */

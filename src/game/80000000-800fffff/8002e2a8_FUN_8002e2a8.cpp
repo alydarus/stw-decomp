@@ -1,4 +1,5 @@
 /* 8002e2a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002e2a8 */
+/* Field names: score (800585ec). */
 //CPP
 #include "match/ctx.h"
 

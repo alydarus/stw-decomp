@@ -1,4 +1,5 @@
 /* 80025f8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80025f8c */
+/* Field names: character_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;

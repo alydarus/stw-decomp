@@ -1,4 +1,6 @@
 /* 80027b38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: skeleton, uid (character_generated.h); prev_pos_x, prev_pos_z (80045e44 keeps the place before the
+   move). */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,5 @@
 /* 80041418 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80041418 */
+/* Field names: character_generated.h; ladder (801d6424 stores the ladder). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;

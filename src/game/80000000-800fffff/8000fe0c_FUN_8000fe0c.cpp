@@ -13,6 +13,7 @@
    this + 0x14, the position, read here as a V3. fn_800495f0 receives the Character pointer (published as int, int).
    80049600 writes Character+0x5cc and 8005650c reads the entity at +0x5f0.
    80147f44/80147f48 write +0xa8/+0xac in the 0xb0-byte global defined by 80148350. */
+/* Field names: character_generated.h; aim_target (801d9f38). */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
 

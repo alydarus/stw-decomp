@@ -1,4 +1,6 @@
 /* 8002d918 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002d918 */
+/* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc); dir_x, dir_y, dir_z (800798b0);
+   aim_target (801d9f38). */
 #include "match/ctx.h"
 /* clean rewrite: a queued attack press (A or C) starts the matching move */
 #include "match/ctx.h"

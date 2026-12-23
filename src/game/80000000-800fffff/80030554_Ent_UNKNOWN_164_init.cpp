@@ -1,4 +1,6 @@
 /* 80030554 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80030554 */
+/* Field names: end_activity (80048e18 takes it as the activity to start at the end); chat_manager_id, panic_order_id,
+   waypoint_id (8006a218 finds the entity by this number); move_style (800ed910). */
 //CPP
 #include "match/ctx.h"
 

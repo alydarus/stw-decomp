@@ -1,4 +1,8 @@
 /* 80046410 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80046410 */
+/* Field names: max_health (battlestats_generated.h); character_generated.h; slope_time (80041ecc); wall_time
+   (80042f34 gets the normal of the wall that was hit); cell (80044474, 80049390: cell of the 40 x 40 grid); per_type
+   (8005bf10 / 8005c168); enemy_count, neighbour_count (8005d27c / 8005d87c: nearest first); flags56c, flags56d,
+   ladder (801d6424 stores the ladder); aim_target (801d9f38). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };

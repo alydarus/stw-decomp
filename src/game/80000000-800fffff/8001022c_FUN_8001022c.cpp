@@ -1,4 +1,5 @@
 /* 8001022c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311690Fv */
+/* Field names: phys_enabled (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,6 @@
 /* 8005c25c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005c25c */
+/* Field names: flags239 (character_generated.h); spawner (80044474 stores the class 8032c0f4 object that made the
+   character); active, corpse_count, corpse_link, reserved (8005bf10 / 8005c168); corpse_time, next_corpse (8005c9d0). */
 //CPP
 #include "match/ctx.h"
 

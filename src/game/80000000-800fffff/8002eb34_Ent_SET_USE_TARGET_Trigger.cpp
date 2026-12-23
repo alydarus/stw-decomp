@@ -1,4 +1,6 @@
 /* 8002eb34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002eb34 */
+/* Field names: flags233 (character_generated.h); squad_filter, squad_id (8002eb34 compares both); order_flags
+   (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 //CPP
 #include "match/ctx.h"
 

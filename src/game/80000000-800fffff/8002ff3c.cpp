@@ -1,4 +1,9 @@
 /* 8002ff3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002ff3c */
+/* Field names: order_cur (character_generated.h); squad_filter (8002eb34 compares both); order_default (80044474);
+   end_activity (80048e18 takes it as the activity to start at the end); enemies, enemy_count, enemy_dist2 (8005d27c /
+   8005d87c: nearest first); waypoint_id (8006a218 finds the entity by this number); move_style, next_waypoint,
+   wait_time, waited, waypoint, waypoint_heading, waypoint_pos (800ed910); walk_activity, walk_state (800ed910 /
+   800edea0: walk to a place, last activity id and step). */
 //CPP
 #include "match/ctx.h"
 

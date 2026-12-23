@@ -1,4 +1,6 @@
 /* 8001aa1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001aa1c */
+/* Field names: target_angular_velocity (battlestats_generated.h); character_generated.h; steer_turn, steer_x,
+   steer_y, steer_yaw, steer_z (800436a0: heading to steer and the wrapped turn). */
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x10]; float target_angular_velocity; } R;

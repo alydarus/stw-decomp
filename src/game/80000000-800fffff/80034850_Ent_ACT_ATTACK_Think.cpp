@@ -1,4 +1,6 @@
 /* Ent_ACT_ATTACK_Think @ 80034850  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: combat_mgr, health_hp, order_cur (character_generated.h); target_uid (match/target_module.h);
+   squad_filter (8002eb34 compares both); order_default (80044474); navigator (combat manager as in 800e51bc). */
 /* Class: the loader switch of 80067ad0 sends entity type 9 to 80269acc, which builds this class (vtable 80312fb0);
    the Xbox build names type 9 ET_ACT_ATTACK. Think: slot +0x120, the only activity call of 80043dc8, whose text is
    "CHARACTER::think.  Activity has no owning character". */

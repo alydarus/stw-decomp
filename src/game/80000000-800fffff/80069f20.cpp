@@ -1,4 +1,7 @@
 /* 80069f20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80069f20 */
+/* Field names: first_free, loaded_count (80067368 (texts "entities", "entity types")); ladder_handles, masters,
+   pf_linkers, scripted_masters (80067ad0 (texts "ladder handles", "pf linkers", "scripted masters", "masters"));
+   pickup_manager (8006aeb4); text_index_count, text_name_count (8006af5c). */
 //CPP
 #include "match/ctx.h"
 

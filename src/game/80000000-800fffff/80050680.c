@@ -1,4 +1,6 @@
 /* 80050680 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80050680 */
+/* Field names: flags_7a, gore_colour (battlestats_generated.h); character_generated.h; battle_table, bone_map
+   (skeleton_generated.h). */
 #include "match/ctx.h"
 /* 80050680: reaction of a hit object (a) to its attacker (b): knock-back direction, then dust and blood effects.
    The two random vectors are helpers because the DOL repeats the same eight-call block at 0x80050da8 and 0x80051074 (and the first

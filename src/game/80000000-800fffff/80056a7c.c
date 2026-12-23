@@ -1,4 +1,5 @@
 /* 80056a7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80056a7c */
+/* Field names: power_flags, weapon_owned, weapon_tier (8005697c, 80056aec: CHARACTER_PROGRESSION.TXT). */
 #include "match/ctx.h"
 /* names as in 8005697c (weapon tiers of CHARACTER_PROGRESSION.TXT): +0xa8 weapon has a power attack, +0xb0 its tier,
    +0xc8 weapon owned */

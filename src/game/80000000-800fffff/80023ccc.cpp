@@ -1,4 +1,5 @@
 /* 80023ccc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFv */
+/* Field names: combat_mgr (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

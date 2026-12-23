@@ -1,4 +1,5 @@
 /* 80030d28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80030d28 */
+/* Field names: walk_activity, walk_state (800ed910 / 800edea0: walk to a place, last activity id and step). */
 //CPP
 #include "match/ctx.h"
 

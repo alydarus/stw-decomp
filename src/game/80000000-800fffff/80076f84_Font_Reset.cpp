@@ -10,6 +10,7 @@
  * (0x80076fa8/0x80076fb0); the other users of the same table address it the same way: 0x80077164 (+0x488),
  * 0x800772d8 (+0x494, +0x498), 0x80077338 and 0x800773e8 (+0x48c), 0x80078388 (+0x488). A native array folds the
  * displacement into the index (stwx). The clear is a member of the entry. */
+/* Field names: next_record, page, text_count (80077eb8). */
 /* Name (gama20000, PR 189): 800767ac and 80076858 call this on the fonts that stay loaded. */
 #include "match/ctx.h"
 

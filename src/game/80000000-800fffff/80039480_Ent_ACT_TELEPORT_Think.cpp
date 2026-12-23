@@ -1,4 +1,6 @@
 /* Ent_ACT_TELEPORT_Think @ 80039480  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: activity, flags239, order_cur (character_generated.h); squad_filter (8002eb34 compares both);
+   order_default (80044474); order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 /* Class: the loader switch of 80067ad0 sends entity type 193 to 80270fcc, which builds this class (vtable
    80312278); the Xbox build names type 193 ET_ACT_TELEPORT. Think: slot +0x120, the only activity call of
    80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */

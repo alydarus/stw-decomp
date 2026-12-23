@@ -11,6 +11,8 @@
      the parameters are s16: fn_801eda98's second one and the wanted amount of take(), whose compare with
      the u32 stock stays unsigned (cmplw at 80045c8c).
    80058f64 writes byte +0x214 of the +0xd0 subobject. 80056a10 copies six bytes from snapshot+0x66. Xbox 0xa7e0e calls the mode-0x3c path without a stack argument. */
+/* Field names: health_hp, power (character_generated.h); order_default (80044474); cell (80044474, 80049390: cell of
+   the 40 x 40 grid); score (800585ec). */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned int u32;

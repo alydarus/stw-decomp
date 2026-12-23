@@ -1,4 +1,6 @@
 /* Ent_ACT_PATHFIND_TO_POINT_vm73 @ 80035510  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: path_active, path_last_point (800ecdbc); walk_activity, walk_state (800ed910 / 800edea0: walk to a
+   place, last activity id and step). */
 /* Class: the loader switch of 80067ad0 sends entity type 103 to 8026d540, which builds this class (vtable
    80312bcc); the Xbox build names type 103 ET_ACT_PATHFIND_TO_POINT. vm73: slot +0x124 of that vtable. */
 //CPP

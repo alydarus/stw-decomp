@@ -1,4 +1,8 @@
 /* Ent_ACT_CIVILIAN_PATROL_Think @ 800306d4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: character_generated.h; neighbour_count, neighbours (8005d27c / 8005d87c: nearest first);
+   panic_order_id (8006a218 finds the entity by this number); walk (800ed910 / 800edea0: walk to a place, last
+   activity id and step); chat_heading, chat_manager, chat_pos, chatting (801d29f4 / 801d3184:
+   ET_GENERIC_CHAT_MANAGER). */
 /* Class: the loader switch of 80067ad0 sends entity type 164 to 8026fea0, which builds this class (vtable
    80313b5c); the Xbox build names type 164 ET_ACT_CIVILIAN_PATROL; its think tests the kind (+0x18) of its
    neighbours for the panic activity, 0x1e. Think: slot +0x120, the only activity call of 80043dc8, whose text is

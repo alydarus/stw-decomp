@@ -1,4 +1,6 @@
 /* 80047eac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80047eac */
+/* Field names: bone_matrices, skeleton (character_generated.h); bone_map, hitbox_cfg (skeleton_generated.h); scale
+   (800473c8 scales the matrix by it). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef struct { float m[4][4]; } M44;

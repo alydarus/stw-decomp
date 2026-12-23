@@ -1,4 +1,5 @@
 /* 8004dedc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004dedc */
+/* Field names: flags_77, flags_79 (battlestats_generated.h); character_generated.h. */
 //CPP
 #include "match/ctx.h"
 

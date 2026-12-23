@@ -1,4 +1,6 @@
 /* 80067368 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80067368 */
+/* Field names: deferring, in_tick, trigger_head, trigger_tail (80066f40 / 80066ff4: ring of waiting triggers);
+   first_free, loaded_count, type_count (80067368 (texts "entities", "entity types")); globals_name (8006af5c). */
 //CPP
 #include "match/ctx.h"
 

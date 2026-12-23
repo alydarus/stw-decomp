@@ -16,6 +16,7 @@
  * GC 800586f4 calls fn_800bf40c at 800bf40c; the call supplies eight arguments.
  * GC 80058718 calls fn_800574e4 at 800574e4; the call passes the embedded +0x38 object with event 1.
  */
+/* Field names: counters, fast_kill_time, grade, total (800585ec). */
 /* Name (gama20000, PR 200): awards XP_VICTORY to XP_VICTORY_3 (0x2f..0x32) by the count that 800582dc passes on. */
 #include "match/ctx.h"
 

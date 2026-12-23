@@ -1,4 +1,6 @@
 /* Ent_ACT_KILLZONE_BALLISTA3_Think @ 80035850  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: carried_object (character_generated.h); activity_flags (8003fa74 +0x24c..0x2cc); walk (800ed910 /
+   800edea0: walk to a place, last activity id and step). */
 /* Class: the loader switch of 80067ad0 sends entity type 160 to 8026fd00, which builds this class (vtable
    80312a80); the Xbox build names type 160 ET_ACT_KILLZONE_BALLISTA3. Think: slot +0x120, the only activity call
    of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */

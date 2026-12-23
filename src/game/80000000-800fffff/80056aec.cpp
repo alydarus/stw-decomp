@@ -1,4 +1,5 @@
 /* 80056aec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80056aec */
+/* Field names: max_health (battlestats_generated.h); max_power (8005697c, 80056aec: CHARACTER_PROGRESSION.TXT). */
 //CPP
 #include "match/ctx.h"
 

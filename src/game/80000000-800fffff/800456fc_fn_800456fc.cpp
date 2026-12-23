@@ -21,6 +21,8 @@
    Call name: 80045a88 and 80045ab4 call 801ed9a8, whose catalogue symbol f__1TFv is a file-local type name shared
    by seven rows, so it is called by its address name, like every other caller of those seven (e.g. 801ed858,
    the function just before it, declares fn_801ed9a8). */
+/* Field names: player_input (80044474); cell_link, prev_cell (80044474, 80049390: cell of the 40 x 40 grid);
+   path_active, path_last_point (800ecdbc); path (Path::SetActive 8008ad54). */
 #include "include/character_hit_800468e0.h"
 
 struct Anim;

@@ -8,6 +8,7 @@
      0x80023874, before the owner load), which a non-const k places after it.
    - fn_8003bccc is declared as published in the context of 80040bec: (void *, V4 *, float).
    - Literals -0.1f and 0.1f at r2-0x7d6c and r2-0x7d68. */
+/* Field names: anim (character_generated.h); flags3e, impact_time (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 
 typedef struct V4 { f32 x, y, z, w; } V4;

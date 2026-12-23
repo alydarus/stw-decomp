@@ -1,4 +1,6 @@
 /* 8004090c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004090c */
+/* Field names: character_generated.h; neighbour_count, neighbours (8005d27c / 8005d87c: nearest first); ladder
+   (801d6424 stores the ladder). */
 #include "match/ctx.h"
 typedef struct 
 {

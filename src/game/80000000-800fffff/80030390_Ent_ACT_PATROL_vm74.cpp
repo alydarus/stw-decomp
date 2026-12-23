@@ -1,4 +1,5 @@
 /* Ent_ACT_PATROL_vm74 @ 80030390  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: path_active, path_last_point (800ecdbc). */
 /* Class: the loader switch of 80067ad0 sends entity type 13 to 80269db4, which builds this class (vtable
    80313ca8); the Xbox build names type 13 ET_ACT_PATROL. vm74: slot +0x128 of that vtable. */
 //CPP

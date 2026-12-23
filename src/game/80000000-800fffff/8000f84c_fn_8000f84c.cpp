@@ -1,4 +1,5 @@
 /* fn_8000f84c @ 8000f84c  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5) */
+/* Field names: anim_flags (character_generated.h). */
 /* Twin of 8000f6a4 (Xbox 0x75ab0) without the clamp against the previous value: the pitch towards v is
    -fn_802d1ea0(v.y, |v.xz|) - 0.011 * |v.xz| (Xbox: fpatan, fchs, len * k, fchs, faddp); the result goes to *out, then
    bit 0x40 of +0x1b0 is set and +0x1b4 takes *out again (8000f990 reloads it). Both terms are negated on

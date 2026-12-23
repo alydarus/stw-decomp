@@ -1,4 +1,6 @@
 /* Ent_ACT_MURDER_Think @ 80034b54  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: health_hp (character_generated.h); death_on_ground (80021034 = Activities_StartDeathOnGround);
+   activity_id (8003fa74 +0x24c..0x2cc). */
 /* Class: the loader switch of 80067ad0 sends entity type 38 to 8026b098, which builds this class (vtable
    80312e64); the Xbox build names type 38 ET_ACT_MURDER; its think takes all health of the owner through 800468e0.
    Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning

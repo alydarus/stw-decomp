@@ -1,4 +1,5 @@
 /* 80029ca0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc). */
 //CPP
 #include "match/ctx.h"
 

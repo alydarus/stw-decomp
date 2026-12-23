@@ -1,4 +1,6 @@
 /* 80055e64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80055e64 */
+/* Field names: character_generated.h; target_uid (match/target_module.h); neighbour_count, neighbour_dist2,
+   neighbours (8005d27c / 8005d87c: nearest first); navigator (combat manager as in 800e51bc). */
 //CPP
 #include "match/ctx.h"
 

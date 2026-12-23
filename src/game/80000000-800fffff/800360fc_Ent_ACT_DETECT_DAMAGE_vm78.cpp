@@ -1,4 +1,6 @@
 /* Ent_ACT_DETECT_DAMAGE_vm78 @ 800360fc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: max_health (battlestats_generated.h); health_hp, order_cur, stats (character_generated.h);
+   activity_flags, activity_flags2 (8003fa74 +0x24c..0x2cc). */
 /* Class: the loader switch of 80067ad0 sends entity type 95 to 8026d174, which builds this class (vtable
    803127e8); the Xbox build names type 95 ET_ACT_DETECT_DAMAGE; its think refills the health and reads the last
    hitter. vm78: slot +0x138 of that vtable. */

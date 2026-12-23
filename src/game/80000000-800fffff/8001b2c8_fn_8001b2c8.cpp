@@ -10,6 +10,8 @@
  * pointer (the catalogue says int r3; r3 is the object at all three calls, issue #14). fn_8001b9c8 gets a float before the integer arguments
  * (GC 8001b440 loads 0.0 into f1; Xbox 0x7ee18..0x7ee20 pushes 1, new state, old state, then 0). Slot 36 (+0x98) returns the
  * vector, cast from the VO char* slot. */
+/* Field names: anim_id, stats (character_generated.h); steer_x, steer_y, steer_z (800436a0: heading to steer and the
+   wrapped turn). */
 /* Review (GPT-6.2 Astra): 8001b9f8 reads Character+0x310. On the GC the caller sets f1, and the callee does not use its incoming value; Xbox 0x7e3d5 returns over four stack arguments. */
 #include "match/ctx.h"
 #include "match/N1/vt.h"

@@ -6,6 +6,7 @@
    side then scores (fn_80058058) and the function returns 1.
    Evidence (grey): the DOL reads +0x77 again for the 0xc0 field; a const BattleStats reader for that field
    gives the second lbz (a plain field read or a getter for both fields does not: 154 / differ). */
+/* Field names: attack_state (character_generated.h). */
 /* 8003b870..8a0 clears 0x184 animation pointers from Skeleton+0xc; 80047cd4/ce0 read the same flags byte for distinct masks. */
 #include "match/ctx.h"
 #include "include/gc_types.h"

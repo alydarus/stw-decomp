@@ -1,4 +1,8 @@
 /* Ent_ACT_ATTACK_INANIMATE_Think @ 800367e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: order_cur, skeleton (character_generated.h); squad_filter (8002eb34 compares both); order_default
+   (80044474); walk (800ed910 / 800edea0: walk to a place, last activity id and step); slot_pos, slot_yaw, stand_pos
+   (8022f000 fills them, 8022f274 gives the slot back); offset_z, travel (AnimMeta_parse 8003def8); attack1_anim
+   (animation 0x31 = ATTACK1 (game_enums.h)). */
 /* Class: the loader switch of 80067ad0 sends entity type 99 to 8026d22c, which builds this class (vtable
    8031269c); the Xbox build names type 99 ET_ACT_ATTACK_INANIMATE. Think: slot +0x120, the only activity call of
    80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */

@@ -1,4 +1,5 @@
 /* Ent_ACT_ANIMATE_vm74 @ 80033ff4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags234 (character_generated.h). */
 /* Class: the loader switch of 80067ad0 sends entity type 12 to 80269c4c, which builds this class (vtable
    80313248); the Xbox build names type 12 ET_ACT_ANIMATE. vm74: slot +0x128 of that vtable. */
 //CPP

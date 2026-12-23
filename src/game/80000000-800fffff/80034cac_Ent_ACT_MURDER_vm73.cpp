@@ -1,4 +1,5 @@
 /* Ent_ACT_MURDER_vm73 @ 80034cac  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: flags234 (character_generated.h); death_on_ground (80021034 = Activities_StartDeathOnGround). */
 /* Class: the loader switch of 80067ad0 sends entity type 38 to 8026b098, which builds this class (vtable
    80312e64); the Xbox build names type 38 ET_ACT_MURDER; its think takes all health of the owner through 800468e0.
    vm73: slot +0x124 of that vtable. */

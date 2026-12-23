@@ -1,4 +1,6 @@
 /* fn_80037584 @ 80037584  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review edits by Codex GPT-6.3 Astra) */
+/* Field names: progress (character_generated.h); order_default (80044474); input (8005686c); active (8005bf10 /
+   8005c168). */
 /* GC call shapes differing from signatures: 801919c4, 80191a50 and 80264810 return a byte here
  * (clrlwi. at 80037624, 80037734/800377d8/80037c44 and 80037884/80037bbc/80037ce0). 80037ae0..7b1c supplies r4-r7
  * through 801f71d0 to 801f8050..80. 80037b28 passes the fighter to 800404ac as at 8002617c..80,

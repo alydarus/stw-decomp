@@ -1,4 +1,5 @@
 /* 80031944 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80031944 */
+/* Field names: sound_link (8018109c stops the sound of the link). */
 //CPP
 #include "match/ctx.h"
 

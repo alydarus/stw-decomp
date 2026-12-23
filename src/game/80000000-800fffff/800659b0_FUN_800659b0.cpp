@@ -3,6 +3,7 @@
  * GC 80065d34..70 fills 256 colours at +0x1c, stride 16. The light record has stride 0x2c; 80065a24..40 copies position.xyzw and 80065a48..64 copies colour.xyzw to record+0x14.
  * GC 80065a6c..7c preserves and returns the pre-call index. The radius in f1 reaches 80071c04 through 80065ba8, together with the position supplied in r5 at 80065a18.
  */
+/* Field names: active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 
 struct V4 {

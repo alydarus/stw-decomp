@@ -3,6 +3,7 @@
  * GC 8005b2f0/fc and 8005b358/364 load the activity and death bits separately; IsDead tests the death bit in both loops.
  * GC 80316598/80316dac resolve slot +0xbc to 80040bb0/8002e4c0, which return 0/1. GC 8005b31c tests the low byte of the shared VO::s45 return.
  */
+/* Field names: flags233, flags352, health_mode (character_generated.h). */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
 

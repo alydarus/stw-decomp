@@ -1,4 +1,6 @@
 /* 80018e78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFfPUc */
+/* Field names: steer_radius_sq (80017e34: squared arrival distance); prev_pos_x, prev_pos_y, prev_pos_z (80045e44
+   keeps the place before the move); path_active, path_last_point (800ecdbc). */
 //CPP
 #include "match/ctx.h"
 

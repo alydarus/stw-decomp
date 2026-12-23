@@ -1,4 +1,5 @@
 /* Font_CreateSpriteLists @ 80076b94  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Field names: pages (80076bf0). */
 /* Name (gama20000, PR 189): makes the 57 sprite lists of a font with 800a93c0; the reload path calls it at 80073430. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

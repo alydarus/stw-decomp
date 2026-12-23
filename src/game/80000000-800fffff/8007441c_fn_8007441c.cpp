@@ -3,6 +3,7 @@
    ORIGINAL READS UNSET VALUES: 80074570 stores f31 into target.w with no assignment to f31 in this function.
    8005c798..a4 sets the list tail to the address of the empty head at +0x4c4. fn_800e80c8 writes four single bytes.
    Xbox 0010e4f0/50e/51c/527 sets the eye, constructs a three-component offset, adds it and sets the target. */
+/* Field names: sticks (8005686c). */
 #include "match/ctx.h"
 #include "match/input_device.h"
 

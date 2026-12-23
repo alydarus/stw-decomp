@@ -1,4 +1,5 @@
 /* 80023fc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_80311bacFv */
+/* Field names: character_generated.h; attack_target (80022df4 sets it when an attack starts). */
 //CPP
 #include "match/ctx.h"
 

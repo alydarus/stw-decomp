@@ -1,4 +1,5 @@
 /* 8003b85c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8003b85c */
+/* Field names: battle_table, bone_map, hitbox_cfg (skeleton_generated.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { int x0, x4, x8; int xc[0x184]; int battle_table; int x620; u8 bone_map[0x23]; char p647; int x648, x64c, x650, x654; float hitbox_cfg[8]; u8 x678; } O;

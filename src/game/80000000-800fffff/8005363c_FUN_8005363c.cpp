@@ -16,6 +16,8 @@
    The never-set w lanes of a, d and v are stored from f3/f5/f31 (800537a8, 80053820, 800538c4).
    s.w at stack+0x44 is left unwritten. The call at 800538d4 forwards s through 80020ed4 and 800aecc4;
    800aee1c saves the pointer and 800af358 reads its fourth component on that path. */
+/* Field names: flags_7a (battlestats_generated.h); flags233, flags234 (character_generated.h); ground_y (80042258:
+   ground under the feet, its normal and surface, roof above). */
 #include "match/ctx.h"
 extern "C" double cos(double);
 extern "C" double sin(double);

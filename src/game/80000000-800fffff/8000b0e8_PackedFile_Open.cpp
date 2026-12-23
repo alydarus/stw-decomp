@@ -1,4 +1,5 @@
 /* Open__10PackedFileFPCUs @ 8000b0e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000b0e8__1FFPCUs */
+/* Field names: buffer, buffer_size, buffered, open_files, pack, pack_end, pack_start, position (8000b0e8). */
 /* Name (gama20000, PR 197): the slot +0xc of the PackedFile table 803115f0, between 8000ba74 and 8000bbc8. */
 //CPP
 #include "match/ctx.h"

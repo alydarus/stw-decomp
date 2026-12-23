@@ -1,4 +1,5 @@
 /* 8001c0b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__2MvFP3OwniRC2V4P3Objf */
+/* Field names: character_generated.h; impact_time, offset_z (AnimMeta_parse 8003def8). */
 //CPP
 #include "match/ctx.h"
 

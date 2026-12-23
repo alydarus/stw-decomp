@@ -1,4 +1,5 @@
 /* 800517f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800517f8 */
+/* Field names: gore_colour (battlestats_generated.h); character_generated.h; bone_map (skeleton_generated.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;

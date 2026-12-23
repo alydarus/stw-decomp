@@ -1,4 +1,6 @@
 /* 80024138 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80024138 */
+/* Field names: attack_speed (battlestats_generated.h); character_generated.h; resume_anim, resume_flags, resume_time,
+   resume_wait (80024138). */
 //CPP
 #include "match/ctx.h"
 

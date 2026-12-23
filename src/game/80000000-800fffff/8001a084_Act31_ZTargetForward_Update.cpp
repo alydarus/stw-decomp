@@ -1,5 +1,7 @@
 /* 8001a084 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func Update__20Act31_ZTargetForwardFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x80311868, id 0x31; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slot 0x1d, played by the constructor 80019ed0, is COMMON\z_target_forward. */
+/* Field names: target_angular_velocity (battlestats_generated.h); stats, yaw (character_generated.h); steer_turn,
+   steer_yaw (800436a0: heading to steer and the wrapped turn). */
 //CPP
 #include "match/ctx.h"
 

@@ -6,6 +6,7 @@
  * Grey-area call: the 0x80 test goes through a const predicate. Evidence: GC 0x80047210 reloads +0x233 for the clear
  * right after the test's load at 0x80047204, with no store in between; a mutable predicate loses one instruction.
  * Unset read: x1d8.w gets a float register never set here (the V4 difference leaves w undefined), as in 800472fc. */
+/* Field names: anim, flags233 (character_generated.h); yaw_cos, yaw_sin (80040bec: sine and cosine of the yaw). */
 /* 8003be74 initialises the word at animation-player +0xdc. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 

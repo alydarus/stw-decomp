@@ -1,4 +1,10 @@
 /* 80041ecc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80041ecc__FP1O */
+/* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc); sliding (80041050: slides down steep
+   ground); slope_time (80041ecc); radius (80041ecc: twice this is kept from the map edge; 80041c88 adds two of them);
+   ceiling_y, ground_normal_x, ground_normal_y, ground_normal_z, ground_y (80042258: ground under the feet, its normal
+   and surface, roof above); wall_normal_x, wall_normal_y, wall_normal_z, wall_time (80042f34 gets the normal of the
+   wall that was hit); cell, prev_cell (80044474, 80049390: cell of the 40 x 40 grid); prev_pos (80045e44 keeps the
+   place before the move); path (Path::SetActive 8008ad54). */
 //CPP
 #include "match/ctx.h"
 

@@ -6,6 +6,7 @@
  * right after the test's load at 0x80047310, with no store in between (an earlier volatile-based match forced it).
  * Prototype: (O *, const M44 *). The only caller (GC 0x80095fac) sets r3 and r4 = a stack matrix for the call. The preceding matrix loop uses f1-f4 internally and does not prepare f5.
  * Unset read: x1d8.w gets f5, undefined here and not prepared as an argument (GC 0x80047368); the V4 difference leaves w undefined. */
+/* Field names: anim, flags233 (character_generated.h). */
 /* 8003be74 initialises the word at animation-player +0xdc. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 

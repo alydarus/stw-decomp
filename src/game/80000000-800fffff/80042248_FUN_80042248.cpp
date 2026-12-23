@@ -1,4 +1,5 @@
 /* 80042248 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80042248 */
+/* Field names: slope_time (80041ecc); wall_time (80042f34 gets the normal of the wall that was hit). */
 //CPP
 #include "match/ctx.h"
 

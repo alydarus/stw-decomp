@@ -1,4 +1,10 @@
 /* 80045e44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80045e44 */
+/* Field names: char_type (character_generated.h); attack_target (80022df4 sets it when an attack starts);
+   slide_vel_x, slide_vel_y, slide_vel_z, sliding (80041050: slides down steep ground); push_x, push_y, push_z
+   (80041c88 moves by it once and clears it); slope_time (80041ecc); wall_time (80042f34 gets the normal of the wall
+   that was hit); cell_link, prev_cell (80044474, 80049390: cell of the 40 x 40 grid); prev_pos (80045e44 keeps the
+   place before the move); enemy_count, neighbour_count (8005d27c / 8005d87c: nearest first); ladder (801d6424 stores
+   the ladder). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef float f32;

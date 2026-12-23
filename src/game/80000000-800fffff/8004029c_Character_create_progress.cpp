@@ -1,4 +1,6 @@
 /* 8004029c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8004029c */
+/* Field names: progress (character_generated.h); enemies, enemy_dist2, enemy_max, neighbour_dist2, neighbour_max,
+   neighbours (8005d27c / 8005d87c: nearest first). */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,7 @@
 /* 80041c88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80041c88__FP1Of */
+/* Field names: character_generated.h; attack_target (80022df4 sets it when an attack starts); push_x, push_y, push_z
+   (80041c88 moves by it once and clears it); radius (80041ecc: twice this is kept from the map edge; 80041c88 adds
+   two of them); neighbour_count, neighbour_dist2, neighbours (8005d27c / 8005d87c: nearest first). */
 //CPP
 #include "match/ctx.h"
 

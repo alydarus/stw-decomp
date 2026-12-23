@@ -1,4 +1,6 @@
 /* 8002ba30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002ba30 */
+/* Field names: power, weapon_kind (character_generated.h); direction, pad (8002add4); activity_id (8003fa74
+   +0x24c..0x2cc). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;

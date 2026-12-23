@@ -1,4 +1,5 @@
 /* FUN_80037208 @ 80037208 EXACT GC/2.7 -O4,s -str pool (lift.py) */
+/* Field names: reaction_codes, reaction_params (8002ecd4: code 8 keeps the old one). */
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

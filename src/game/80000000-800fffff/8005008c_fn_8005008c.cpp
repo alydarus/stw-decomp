@@ -7,6 +7,7 @@
    stunned test. The kind at +0xc4 is loaded again inside the stunned branch (800500f4): that read goes through a
    const inline; read directly it merges with the earlier load (80 words).
    The activity receiver includes an owner pointer at +0x80, passed to the constructor at 80099e58..5c. */
+/* Field names: char_type (character_generated.h). */
 typedef unsigned char u8;
 
 struct Fighter;

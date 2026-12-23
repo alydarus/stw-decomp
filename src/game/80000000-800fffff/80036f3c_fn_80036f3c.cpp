@@ -11,6 +11,7 @@
    - fn_80191a08 is declared u8: its result is tested with clrlwi. at 80037140 (#14 ruling).
    - 80021980 reads the activity owner at +0x80. 80167e50 writes shout+0x20. 8047a740/44 hold 0.15f and 0.25f.
    - 80146d5c and 80037584 keep address names: their catalogue labels (a, f__1AFv) are shared by several functions. */
+/* Field names: progress (character_generated.h); order_default (80044474). */
 #include "include/character_hit_800468e0.h"
 
 struct V4 {

@@ -1,4 +1,5 @@
 /* 80025674 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFv */
+/* Field names: attack_speed (battlestats_generated.h); phys_enabled, stats, yaw (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

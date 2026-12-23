@@ -1,4 +1,6 @@
 /* 8005697c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005697c */
+/* Field names: level_power_flags, level_weapon_owned, level_weapon_tier, power_flags, weapon_owned, weapon_tier
+   (8005697c, 80056aec: CHARACTER_PROGRESSION.TXT). */
 //CPP
 #include "match/ctx.h"
 

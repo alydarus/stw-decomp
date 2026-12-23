@@ -1,4 +1,6 @@
 /* 800183d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func upd__1AFv */
+/* Field names: target_angular_velocity (battlestats_generated.h); skeleton, stats, yaw (character_generated.h);
+   steer_radius_sq (80017e34: squared arrival distance). */
 //CPP
 #include "match/ctx.h"
 

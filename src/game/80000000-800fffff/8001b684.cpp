@@ -1,4 +1,5 @@
 /* 8001b684 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func f__1AFf */
+/* Field names: target_angular_velocity (battlestats_generated.h); skeleton, stats (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

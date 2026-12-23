@@ -1,4 +1,7 @@
 /* FUN_8004279c @ 8004279c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review edits by GPT-6.3 Astra) */
+/* Field names: health_mode (character_generated.h); slide_vel (80041050: slides down steep ground); ground_normal,
+   surface_type (80042258: ground under the feet, its normal and surface, roof above); prev_pos (80045e44 keeps the
+   place before the move). */
 /* Xbox partner 0xa72c0 (thiscall, ret 0x10) only reads the object, so it is const here:
    GC 80042b90 loads x14.y into f28 and 80042ca4 reuses it across both calls. Every vector step is a call into
    the Xbox V4 library, inline members here: near 0x1ad360, magXZ2 0x1ad550, 3-float constructor 0x1ad190 (w left unset),

@@ -13,6 +13,7 @@
    table types take the names of the published 8016a910 (S_80385940, S_bf1_80385940).
    8003fd30 and 8001e694 put the owner at slot+0x80; 80032fc4 reads the independent field at Character+0x2d0.
    Both weapon selectors also write one word at Character+0x5f8 (80056208 and 800562d0). */
+/* Field names: activity, power, weapon_kind (character_generated.h); pad (8002add4). */
 #include "match/ctx.h"
 
 /* pad bits b0 = 0x80 ... b7 = 0x01, written like B8 in include/match/G2/act3.h */

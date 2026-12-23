@@ -1,4 +1,7 @@
 /* 8002d300 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002d300 */
+/* Field names: character_generated.h; flags_b8, pad (8002add4); power_armed (8002d300: a power attack is ready);
+   activity_flags, activity_flags2, activity_id (8003fa74 +0x24c..0x2cc); neighbour_count, neighbours (8005d27c /
+   8005d87c: nearest first); dir (800798b0); navigator, steering (combat manager as in 800e51bc). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef signed char s8;

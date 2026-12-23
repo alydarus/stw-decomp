@@ -1,4 +1,5 @@
 /* __ct__1DFP5OwnerP5OwnerUci @ 8002985c  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Field names: character_generated.h; weapon (AnimMeta_parse 8003def8). */
 //CPP
 #include "match/ctx.h"
 

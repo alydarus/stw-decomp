@@ -1,5 +1,8 @@
 /* fn_8002ccf4 @ 8002ccf4  EXACT GC/2.7 - gama20000 (AI-assisted: Kimi k3.1-pro; predicates and header: Claude Opus 5.5)
  * Position and yaw use Character offsets +0x14 and +0x50. The two predicates inspect masks 1 and 2 in the first byte of the tables also declared in fn_8016a910. The three-component vector operations leave w unset. */
+/* Field names: progress, yaw (character_generated.h); flags_b8, pad (8002add4); attack_buffer (8002c2b0: a press kept
+   for the next attack); power_armed (8002d300: a power attack is ready); activity_flags (8003fa74 +0x24c..0x2cc); dir
+   (800798b0). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef float f32;

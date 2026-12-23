@@ -8,6 +8,7 @@
    this = +0x230); its address comes from a &member accessor, as in 801a1e6c/8022aa94. killed is a bool (srwi
    without mask). .sdata2 values 0.5 and 0.0 checked in the DOL.
    GC 80021140/5c reads +0xc/+0x80 of flinch; 8009fb24..34 uses +0x34/+4 of hit. The contact passed in r5 at 8017c9e4 reaches 800ae800/808 as an x/z position. On the killed/kind 10 path, b must be valid at 800505f4. */
+/* Field names: char_type (character_generated.h). */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 

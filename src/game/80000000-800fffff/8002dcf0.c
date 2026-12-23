@@ -1,4 +1,5 @@
 /* 8002dcf0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002dcf0 */
+/* Field names: activity, power (character_generated.h); heading, pad (8002add4); aim_target (801d9f38). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;

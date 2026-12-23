@@ -1,4 +1,5 @@
 /* 80040aac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80040aac */
+/* Field names: character_generated.h; flags56c, ladder (801d6424 stores the ladder). */
 //CPP
 #include "match/ctx.h"
 

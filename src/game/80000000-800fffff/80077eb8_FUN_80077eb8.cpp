@@ -1,4 +1,5 @@
 /* FUN_80077eb8 @ 80077eb8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review edits by GPT-6.3 Astra) */
+/* Field names: pages (80076bf0); base_colour, colour, next_record, page, text_count (80077eb8). */
 /* Xbox partner 0x186d60. The GC inlines four Xbox functions, written here as O methods named by their Xbox
    addresses: 0x1875e0 (text width: 0xa6 + 'A'..'N' adds scale, '|' is skipped, other glyphs add x32[c] scaled by
    x32[0]), 0x187700 (alignment: 0 centre, 2 right), 0x1876a0 (free record slot from x238, wrapping at 0x48) and

@@ -10,6 +10,7 @@
    - 80021bb4/80021bd0 read React +0x0c/+0x80. The second argument to 800440ec is a pointer (lwz +0x18 at 80044140).
    - Xbox 934ea/93562/9356f call the same release routine at 90660.
    - 3.0f checked by hand in .sdata2 (r2-0x7c18); dt = D_80360434[1]. */
+/* Field names: power (character_generated.h); order_default (80044474). */
 /* Class: the loader switch of 80067ad0 sends entity type 216 to 80271e24, which builds this class (vtable
    80311fe0); the Xbox build names type 216 ET_SUCK_POWER; its think reads the power of the target (Character
    +0xc0). Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has

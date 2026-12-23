@@ -1,4 +1,6 @@
 /* Score_update @ 80058a28  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5) */
+/* Field names: combo_hits, combo_score, combo_shown, combo_time, fast_kill_time, fatality_score, grade, total
+   (800585ec); enemy_count (8005d27c / 8005d87c: nearest first). */
 /* Name (gama20000, PR 200): the frame routine 80055648 calls this at 800556c0 on progress +0xd0; it advances the timers by the frame step. */
 /* Four 0x14-byte records start at member +0x170. The ranking uses animation and activity IDs. */
 typedef unsigned char u8;

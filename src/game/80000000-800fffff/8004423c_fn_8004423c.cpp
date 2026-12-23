@@ -11,6 +11,9 @@
  * reg_char_add (80161df4) receives the list at 803c1b50 and the character.
  * GC 800e8c04 and 8003c254 read Tm+0xa8, the pointer at Character+0x188; 8005a940/44 write both words at +0x5f4. Tm::set stores its handle at +0xdc in 8003c278 and loads Anim+0x61c in 8003c298.
  * GC 8008e904..18 clears ten animation slots then sets the byte at +0x28; 80091310/1c stores 4 in that byte. */
+/* Field names: character_generated.h; battle_table (skeleton_generated.h); radius (80041ecc: twice this is kept from
+   the map edge; 80041c88 adds two of them); scale (800473c8 scales the matrix by it); height (800489fc takes half of
+   it); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 #include "include/game_enums.h"
 

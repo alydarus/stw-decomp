@@ -1,5 +1,6 @@
 /* 80015b7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func Update__10Act37_JumpFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x803117e0 of the Act37_Jump destructor (80016620), id 0x37; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slots 0x110 / 0x111 / 0x112 are jump_up / jump_down / Fall_Loop. */
+/* Field names: order_next, progress, yaw (character_generated.h). */
 //CPP
 #include "match/ctx.h"
 

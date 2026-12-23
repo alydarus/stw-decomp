@@ -6,6 +6,8 @@
    the value 0xac960 computes first and stores to the stack (0xac97b..0xac991) before both products.
    Field names pos/vel/grav/phys_enabled from include/include/character_generated.h; the rest are offsets.
    Callees: cos/sin are the MSL 802d17a8/802d1d10; fn_80041c88 is the C++ fn_80041c88__FP1Of, hence the struct name O. */
+/* Field names: activity, yaw (character_generated.h); yaw_cos, yaw_sin (80040bec: sine and cosine of the yaw);
+   moveGoal (80041ecc). */
 /* Review (GPT-6.2 Astra): 8003bcdc reads anim+0xcc; 800abe34 reads +0xd0. 8004105c writes owner+0xe85.
    ORIGINAL READS UNSET VALUE: 80040f04 stores f31 (no definition on entry) to pos.w after the xyz sum. */
 typedef unsigned char u8;

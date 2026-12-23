@@ -1,4 +1,5 @@
 /* 80053c74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80053c74 */
+/* Field names: order_cur, order_next (character_generated.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 extern int sda13_m69c0;

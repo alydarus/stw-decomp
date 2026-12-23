@@ -1,4 +1,6 @@
 /* n2 @ 80065f54 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
+/* Field names: active (8005bf10 / 8005c168); id, range_sq (80065bf4); cell_count, cells, priority, time_left
+   (80065f54: 80071c04 lists the cells in range). */
 //CPP
 struct V4 { float a, b, c, d; };
 struct S21 { V4 v; float range_sq; char p[0x24 - 0x14]; unsigned char active; char q[3]; int id; float cells; char r[0x50 - 0x30]; int cell_count; float time_left; unsigned char priority; };

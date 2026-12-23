@@ -1,4 +1,6 @@
 /* 8005b090 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8005b090 */
+/* Field names: kind_count, kinds, per_kind (8005b5ac); corpse_link, first_corpse, free_count, last_free, per_type
+   (8005bf10 / 8005c168); first_free (80067368 (texts "entities", "entity types")). */
 //CPP
 #include "match/ctx.h"
 

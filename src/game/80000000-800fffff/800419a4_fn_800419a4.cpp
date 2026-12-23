@@ -9,6 +9,8 @@
      calls (80041bf4, 80041c40). Declared with that float and a V4 pointer.
    - Caller 80041c88 (C++) declares this function as (O *, float, float), so it keeps C++ linkage. 
    The DOL stores incoming f0 as unset u.w at 80041c10 (the caller last sets f0 at 80041d08). The second call at 80041c68 passes c with only xyz written. */
+/* Field names: character_generated.h; bone_map (skeleton_generated.h); prev_pos (80045e44 keeps the place before the
+   move); height (800489fc takes half of it); neighbours (8005d27c / 8005d87c: nearest first). */
 #include "match/ctx.h"
 
 struct V4 {

@@ -1,4 +1,5 @@
 /* Ent_ACT_PURSUE_vm74 @ 80035380  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: path_active, path_last_point (800ecdbc). */
 /* Class: the loader switch of 80067ad0 sends entity type 42 to 8026b3d8, which builds this class (vtable
    80312d18); the Xbox build names type 42 ET_ACT_PURSUE. vm74: slot +0x128 of that vtable. */
 //CPP

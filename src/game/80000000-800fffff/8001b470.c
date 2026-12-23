@@ -1,4 +1,5 @@
 /* 8001b470 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8001b470 */
+/* Field names: target_angular_velocity (battlestats_generated.h); stats, yaw (character_generated.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;

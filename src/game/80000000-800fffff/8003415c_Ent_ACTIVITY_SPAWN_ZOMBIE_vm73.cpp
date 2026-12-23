@@ -1,4 +1,5 @@
 /* Ent_ACTIVITY_SPAWN_ZOMBIE_vm73 @ 8003415c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: activity (character_generated.h). */
 /* Class: the loader switch of 80067ad0 sends entity type 174 to 8027048c, which builds this class (vtable
    803130fc); the Xbox build names type 174 ET_ACTIVITY_SPAWN_ZOMBIE; 800227f0 (zombie rise) runs from here. vm73:
    slot +0x124 of that vtable. */

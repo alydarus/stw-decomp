@@ -1,4 +1,6 @@
 /* 8007fc88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007fc88 */
+/* Field names: alpha_comp0, alpha_comp1, alpha_op, alpha_ref0, alpha_ref1, logic_op, z_before_tex, z_offset, z_test,
+   z_write (GX calls in 8007fc88). */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef unsigned char u8;

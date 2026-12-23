@@ -14,6 +14,7 @@
  * GC 8005b04c calls fn_80067368 at 80067368.
  * GC 8005b064 calls fn_8005c61c at 8005c61c.
  */
+/* Field names: active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 #include "include/s_80358f58.h"
 
