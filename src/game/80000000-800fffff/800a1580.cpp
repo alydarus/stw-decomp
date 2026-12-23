@@ -1,4 +1,6 @@
-/* 800a1580 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a1580 */
+/* 800a1580 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a1580; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a159c..15b4 uses the group byte directly. GC 800a1618..1628 only tests place < 16 before shifting by place - 1, so a zero place would give a negative shift. */
+/* GC 800a13dc copies the manager owner to Fighter +0x448 on joining a group. GC 800a1580 clears it on removal. */
 //CPP
 #include "match/ctx.h"
 
@@ -13,7 +15,7 @@ struct Fighter {
     u8 group;    /* 8: none */
     u8 place;    /* 1 to 16, 16: none */
     char p446[2];
-    int x448;
+    Fighter *group_owner;
 };
 extern "C" {
 void fn_800a276c(struct Group *, int);    /* empty */
@@ -44,7 +46,7 @@ extern "C" void fn_800a1580(Crowd *crowd, Fighter *fighter) {
     Group *group = all + number;
     fn_800a276c(group, number);
     fighter->group = 8;
-    fighter->x448 = 0;
+    fighter->group_owner = 0;
     if (group->leader == fighter) {
         fn_800a2548(crowd, number);
         group->x4 = -1.0f;

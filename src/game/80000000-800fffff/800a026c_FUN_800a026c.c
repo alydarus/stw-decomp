@@ -1,11 +1,22 @@
-/* FUN_800a026c @ 800a026c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800a026c @ 800a026c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a0130 selects the highest Character score at +0x320 from eight groups and stores the best Character at Health +0x128. */
 #include "match/ctx.h"
-f32 fn_800a026c(void *arg0) {
-    void *temp_r3;
 
-    temp_r3 = M2C_FIELD(arg0, void **, 0x128);
-    if (temp_r3 != NULL) {
-        return M2C_FIELD(temp_r3, f32 *, 0x320);
+struct Character {
+    char p0[0x320];
+    f32 score;
+};
+
+struct Health {
+    char p0[0x128];
+    struct Character *best;
+};
+
+f32 fn_800a026c(struct Health *health)
+{
+    struct Character *best = health->best;
+    if (best) {
+        return best->score;
     }
-    return (0.0f);
+    return 0.0f;
 }

@@ -1,9 +1,9 @@
-/* 800a27dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a27dc */
-#include "match/ctx.h"
+/* 800a27dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a27dc; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a2a14..2a28 accepts preferred_pos_ref without an upper limit. GC 800a2b80..2b88 shifts 1 by slot - 1 without a range check. */
+/* Full ring: if 8007bb7c returns, GC 800a297c..88 and 800a2b68..70 store through a null slot. */
+/* GC 800a0130 compares score at +0x320. 800a13dc/800a2774 identify leader, next, slot, used mask and preferred_pos_ref. character_generated.h and health_generated.h give combat_mgr and stats. */
 #include "match/ctx.h"
 /* from Ghidra + RING_POST macro ([FP-CODDOG2] rule 1) */
-#include "match/ctx.h"
-#include "match/ctx.h"
 #include "match/B/ringm.h"
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -27,72 +27,94 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
     fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL; \
     done_##SLOT:
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct M { char p0[0x71]; u8 x71; } M;
-typedef struct E { char p0[0x310]; M *x310; char p314[0x320 - 0x314]; float x320; char p324[0x352 - 0x324]; B8 b352; char p353[0x43c - 0x353]; struct E *x43c; char p440[0x445 - 0x440]; u8 x445; char p446[0x44c - 0x446]; B8 b44c; char p44d[0x548 - 0x44d]; char *x548; } E;
-typedef struct O { E *x0; int x4; float x8; int xc; u16 x10; } O;
-extern void fn_800a2bc8(O *, E *, E *);
-E *fn_800a27dc(O *o, int unused, u8 sel) {
-    E *e = o->x0;
-    u8 lvl;
-    E *res;
+typedef struct BattleStats { char p0[0x71]; u8 preferred_pos_ref; } BattleStats;
+/* w6_types.h places the message ring at CombatManager +8. */
+struct CombatManager {
+    u8 x0;
+    char p1[7];
+    struct Ring ring;
+};
+
+typedef struct Fighter {
+    char p0[0x310];
+    BattleStats *stats;
+    char p314[0x320 - 0x314];
+    float score;
+    char p324[0x352 - 0x324];
+    B8 b352;
+    char p353[0x43c - 0x353];
+    struct Fighter *next;
+    char p440[0x445 - 0x440];
+    u8 slot;
+    char p446[0x44c - 0x446];
+    B8 b44c;
+    char p44d[0x548 - 0x44d];
+    struct CombatManager *combat_mgr;
+} Fighter;
+typedef struct Group { Fighter *leader; int x4; float x8; int xc; u16 used; } Group;
+extern void fn_800a2bc8(Group *, Fighter *, Fighter *);
+Fighter *fn_800a27dc(Group *o, int unused, u8 sel) {
+    Fighter *e = o->leader;
+    u8 slot;
+    Fighter *res;
     if (!e) return 0;
-    lvl = 1;
-    if (!e->b44c.b0) lvl = 2;
-    o->x10 = 0;
+    slot = 1;
+    if (!e->b44c.b0) slot = 2;
+    o->used = 0;
     res = 0;
     while (e) {
-        E *nx;
+        Fighter *next;
         u32 v;
         if (sel && e->b352.b4) res = e;
-        nx = e->x43c;
-        if ((e->x320 > o->x8 || o->x8 < 1.5f) && *(u8 *)e->x548) {
-            char *m = e->x548;
+        next = e->next;
+        if ((e->score > o->x8 || o->x8 < 1.5f) && e->combat_mgr->x0) {
+            struct CombatManager *m = e->combat_mgr;
             struct Ring *r_;
             struct Slot *s;
             s8 i_;
             s8 st_;
             s32 k_;
-            r_ = (struct Ring *)(m + 8);
+            r_ = &m->ring;
             RING_POSTP(m, 0x10, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
             *(int *)s = 0x20;
             s->flag = 1;
         }
-        if (nx) {
-            if (nx->x320 < e->x320) {
-                if (nx->x310->x71 <= e->x310->x71) {
-                    fn_800a2bc8(o, e, nx);
-                    e = nx;
-                    nx = nx->x43c;
+        if (next) {
+            if (next->score < e->score) {
+                if (next->stats->preferred_pos_ref <= e->stats->preferred_pos_ref) {
+                    fn_800a2bc8(o, e, next);
+                    e = next;
+                    next = next->next;
                 }
-            } else if (nx->x310->x71 < e->x310->x71) {
-                fn_800a2bc8(o, e, nx);
-                e = nx;
-                nx = nx->x43c;
+            } else if (next->stats->preferred_pos_ref < e->stats->preferred_pos_ref) {
+                fn_800a2bc8(o, e, next);
+                e = next;
+                next = next->next;
             }
         }
-        v = e->x310->x71;
-        if (lvl < v && lvl != 1) lvl = v;
-        if (!e->b44c.b1) lvl = 0x10;
-        if (lvl != e->x445) {
-            char *m = e->x548;
-            if (*(u8 *)m) {
+        v = e->stats->preferred_pos_ref;
+        if (slot < v && slot != 1) slot = v;
+        if (!e->b44c.b1) slot = 0x10;
+        if (slot != e->slot) {
+            struct CombatManager *m = e->combat_mgr;
+            if (m->x0) {
                 struct Ring *r_;
                 struct Slot *s2;
                 s8 i_;
                 s8 st_;
                 s32 k_;
-                r_ = (struct Ring *)(m + 8);
+                r_ = &m->ring;
                 RING_POSTP(m, 0x10000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s2)
                 s2->flag = 1;
             }
-            e->x445 = lvl;
+            e->slot = slot;
         }
         {
-            int t = lvl;
-            o->x10 |= 1 << (t - 1);
-            if (t < 0x10) lvl = t + 1;
+            int t = slot;
+            o->used |= 1 << (t - 1);
+            if (t < 0x10) slot = t + 1;
         }
-        e = nx;
+        e = next;
     }
     return res;
 }

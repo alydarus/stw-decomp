@@ -1,4 +1,5 @@
-/* fn_800b3a04 @ 800b3a04  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_800b3a04 @ 800b3a04  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 800b3a04 passes the tracker at Activity +0x14 and the owner position to 8018072c, which accesses tracker fields at +4, +8 and +0xc.
    AI-generated. Clean rewrite of the catalogued activity step (no casts to padding views, no act3.h).
    Updates the activity's tracker at +0x14 from the owner's position (fn_8018072c). If the owner's
    bit 0x40 of +0x233 is set, the activity sets its own flags 0x20 and 0x40 and, unless bit 0x10 of +0x233
@@ -43,7 +44,7 @@ struct Act {
     char p1[3];
     Unit *owner;
     char p8[0x14 - 8];
-    Tracker x14;
+    Tracker tracker;
 };
 
 extern "C" {
@@ -68,7 +69,7 @@ static inline M44 *bone_mtx(const Skeleton *sk, const Unit *u, int n)
 
 void fn_800b3a04(Act *a)
 {
-    fn_8018072c(&a->x14, a->owner->pos);
+    fn_8018072c(&a->tracker, a->owner->pos);
     Unit *u = a->owner;
     if (u->f233.m40) {
         a->flags.m20 = 1;

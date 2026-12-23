@@ -1,16 +1,14 @@
-/* 800a2d3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a2d3c */
+/* 800a2d3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a2d3c; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 800a2dc8..2dec passes a handle to 8006a218 (index scaled at 8006a224) and calls slot +0xb0 without checking the result. GC 800a2e1c..2e30 uses unchecked alliance bytes for the shift and index. */
+/* GC 800a2f84 uses the same slot sender/arg and navigator target (handle at +0x98, checked by 80125ba4). w6_types.h gives ring, owner, char_class, navigator, uid and alliance_group. */
 //CPP
 #include "match/ctx.h"
+#define RING17_STRUCTS
+#include "match/FP/n17t/ring17.h"
 
-
-#include "match/ctx.h"
-
-/* ring cancel + RING_POST macro form (as exact 800a040c, [FP-CODDOG2] rule 1) */
-extern "C" {
-#include "match/ctx.h"
-#include "match/ctx.h"
-#include "match/B/ringm.h"
-}
+/* GC 800a2f58..5c keeps the null slot store if 8007bb7c returns on a full ring. */
+extern "C" int fn_8007bad8(const char *, ...);
+extern "C" void fn_8007bb7c(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -22,48 +20,74 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-typedef struct R { char p0[0x2c]; void *x2c; char p30[0x3c - 0x30]; u8 b3c_0 : 1, b3c_1 : 1, b3c_2 : 1, b3c_3 : 1, b3c_4 : 1, b3c_5 : 3; char p3d[0x98 - 0x3d]; void *x98; } R;
-typedef struct P { char p0[6]; u16 x6; char p8[0x232 - 8]; u8 x232; } P;
+typedef struct Navigator { char p0[0x2c]; void *target; char p30[0x3c - 0x30]; u8 b3c_0 : 1, b3c_1 : 1, b3c_2 : 1, b3c_3 : 1, b3c_4 : 1, b3c_5 : 3; char p3d[0x98 - 0x3d]; u32 target_handle; } Navigator;
+typedef struct Character { char p0[6]; u16 uid; char p8[0x232 - 8]; u8 alliance_group; } Character;
+
+struct Slot {
+    Character *sender;
+    int arg;
+    u8 isfree, flag;
+    char pa[2];
+    int type, listeners;
+};
+
+struct Ring {
+    Slot slot[10];
+    u32 pending;
+    char pcc[9];
+    u8 live;
+    s8 write;
+};
+
+struct CombatManager {
+    u8 x0;
+    char p1[7];
+    Ring ring;
+    char pad[0xfc - 8 - sizeof(Ring)];
+    Character *owner;
+    int char_class;
+    Navigator *navigator;
+};
+
 #define V(n) virtual void v##n();
 #define V10(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7) V(n##8) V(n##9)
 struct K { V10(0) V10(1) V10(2) V10(3) V(40) V(41) virtual void *get(); };
 extern "C" char D_8035b330[];
 extern "C" unsigned int D_8038ca98[];
-extern "C" K *fn_8006a218(char *, void *);
-extern "C" void fn_800e786c(char *, u16, int, int);
-extern "C" void fn_800a2d3c(char *o, P *p) {
-    R *r;
+extern "C" K *fn_8006a218(char *, u32);
+extern "C" void fn_800e786c(CombatManager *, u16, int, int);
+extern "C" void fn_800a2d3c(CombatManager *o, Character *p) {
+    Navigator *r;
     void *x;
-    if (!*(u8 *)o) {
+    if (!o->x0) {
         struct Ring *r_;
         s32 k_;
-        r_ = (struct Ring *)(o + 8);
-        for (k_ = 0; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_];
-            if (t_->isfree == 0 && t_->type == 4) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } }
+        r_ = &o->ring;
+        RING_REL(4)
     }
-    r = *(R **)(o + 0x104);
+    r = o->navigator;
     if (r->b3c_4) {
-        if (r->x98) {
+        if (r->target_handle) {
             K *k;
-            k = fn_8006a218(D_8035b330, r->x98);
+            k = fn_8006a218(D_8035b330, r->target_handle);
             x = k->get();
         } else {
             x = 0;
         }
     } else {
-        x = r->x2c;
+        x = r->target;
     }
-    if (!x && p && ((1 << p->x232) & D_8038ca98[(*(P **)(o + 0xfc))->x232])) fn_800e786c(o, p->x6, 1, 0);
+    if (!x && p && ((1 << p->alliance_group) & D_8038ca98[o->owner->alliance_group])) fn_800e786c(o, p->uid, 1, 0);
     {
         struct Ring *r_;
         struct Slot *s;
         s8 i_;
         s8 st_;
         s32 k_;
-        r_ = (struct Ring *)(o + 8);
-        RING_POST(o, 4, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
-        *(void **)s = p;
-        s->sender = 5;
+        r_ = &o->ring;
+        RING_POSTR(4, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
+        s->sender = p;
+        s->arg = 5;
         s->flag = 1;
     }
 }
