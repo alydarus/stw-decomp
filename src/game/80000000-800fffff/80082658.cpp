@@ -31,11 +31,11 @@ struct Sound {
 };
 /* a joint of the figure as it stands now: three rows of four */
 struct Joint { float m[3][4]; float x30[4]; };
-struct Body { char p0[0x7a]; Bits x7a; };
+struct Body { char p0[0x7a]; Bits flags_7a; };
 struct Actor {
     char p0[0x14];
     Vec3 pos;
-    float x20;
+    float pos_w;
     Vec3 speed;
     char p30[0x50 - 0x30];
     float facing;
@@ -52,26 +52,26 @@ struct Actor {
     float loopTime;
     int loopEnd;
     int motion;
-    Bits x1b0;
+    Bits anim_flags;
     char p1b1[0x224 - 0x1b1];
     float ground;
     char p228[0x233 - 0x228];
-    Bits x233;
-    Bits x234;
+    Bits flags233;
+    Bits flags234;
     char p235[0x23a - 0x235];
-    Bits x23a;
+    Bits flags23a;
     char p23b[0x244 - 0x23b];
     u32 blow;
     char p248[0x30c - 0x248];
-    Bits x30c;
+    Bits state30c;
     char p30d[3];
     Body *body;
     char p314[0x31a - 0x314];
-    short x31a;
+    short hp;
     char p31c[0x34c - 0x31c];
-    int x34c;
+    int health_mode;
     char p350[0x544 - 0x350];
-    void *x544;
+    void *order_next;
     char p548[0x5e4 - 0x548];
     int x5e4;
 };
@@ -116,12 +116,12 @@ static inline int RoundToInt(float q) {
 static inline float WrapAngle(float v, float period) { return v - period * (float)RoundToInt(v / period); }
 static inline float FrameTime(int frame) { return 0.05f * (float)frame; }
 static inline void Play(Actor *a, int motion, int loop) {
-    if (a->x1b0.b0) fn_8007b3ec(a->timer);
+    if (a->anim_flags.b0) fn_8007b3ec(a->timer);
     a->motion = motion;
     a->time = 0.0f;
     a->rate = 1.0f;
     a->frame = a->time / 0.05f;
-    a->x1b0.b0 = loop;
+    a->anim_flags.b0 = loop;
     if (loop) {
         a->loopFrom = a->time;
         a->loopEnd = a->frame + 2;
@@ -147,12 +147,12 @@ static inline float SidewaysSpeed(const Actor *a) { return a->speed.x * a->speed
 static inline bool ShieldOver(const Thrown *t) { return t->shieldTime < 0.0f; }
 static inline u8 IsHeld(const Actor *a) {
     u8 held = 0;
-    if (a->x34c == 2 || a->x34c == 3) held = 1;
+    if (a->health_mode == 2 || a->health_mode == 3) held = 1;
     return held;
 }
 static inline void StopFlying(Actor *a) {
-    a->x233.b6 = 1;
-    a->x233.b7 = 0;
+    a->flags233.b6 = 1;
+    a->flags233.b7 = 0;
 }
 /* one step of the flight: lands when the ground is reached, else keeps the scream going */
 void fn_80082658(Thrown *t) {
@@ -177,7 +177,7 @@ void fn_80082658(Thrown *t) {
             }
         }
         r = 0;
-        if (t->owner->x233.b1 && !t->owner->x233.b3) r = 1;
+        if (t->owner->flags233.b1 && !t->owner->flags233.b3) r = 1;
         if (!r) fn_8004f4b8(t->owner, 0.0f);
         scream = 0x27;
         if (t->cause != 0x46) {
@@ -199,7 +199,7 @@ void fn_80082658(Thrown *t) {
         if (t->sound.started) fn_8018109c(&t->sound);
         a = t->owner;
         r = 0;
-        if (a->x23a.b1 && !a->x233.b3) r = 1;
+        if (a->flags23a.b1 && !a->flags233.b3) r = 1;
         if (r) {
             float flat = SidewaysSpeed(a);
             if (flat != 0.0f) {
@@ -210,18 +210,18 @@ void fn_80082658(Thrown *t) {
                 Play(a, 0x115, 1);
             }
         } else {
-            if (a->team == 0 || a->body->x7a.b5) {
+            if (a->team == 0 || a->body->flags_7a.b5) {
                 t->x0.b1 = 1;
-                if (t->owner->body->x7a.b5) t->x0.b2 = 1;
+                if (t->owner->body->flags_7a.b5) t->x0.b2 = 1;
             }
             t->owner->x5e4 = 0;
             Play(t->owner, 0x113, 1);
         }
-        t->owner->x234.b7 = 0;
-        t->owner->x233.b6 = 1;
+        t->owner->flags234.b7 = 0;
+        t->owner->flags233.b6 = 1;
         StopFlying(t->owner);
         t->landed = 1;
-        t->owner->x234.b0 = 0;
+        t->owner->flags234.b0 = 0;
     } else if (a->speed.y < sda_m6dec) {
         if (!Playing(&t->sound)) {
             if (t->sound.started) fn_80180b20(&t->sound, &t->owner->pos);
@@ -231,12 +231,12 @@ void fn_80082658(Thrown *t) {
         if (t->owner->speed.y < 2.0f * sda_m7778) {
             a = t->owner;
             if (!IsHeld(a)) {
-                if (!a->x233.b1) fn_800468e0(a, a->x31a, 0, 1);
-                fn_80206810(t->owner->x544);
+                if (!a->flags233.b1) fn_800468e0(a, a->hp, 0, 1);
+                fn_80206810(t->owner->order_next);
             }
         }
-        t->owner->x30c.b0 = 1;
+        t->owner->state30c.b0 = 1;
     }
     t->shieldTime -= D_80360434.step;
-    if (ShieldOver(t)) t->owner->x234.b7 = 0;
+    if (ShieldOver(t)) t->owner->flags234.b7 = 0;
 }

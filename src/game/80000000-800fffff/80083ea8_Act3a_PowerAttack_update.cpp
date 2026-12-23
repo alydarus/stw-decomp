@@ -7,20 +7,20 @@ typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Actor {
     char p0[0xbc];
-    Bits *xbc;
+    Bits *progress;
     char pc0[0xe0 - 0xc0];
     char timer[0x194 - 0xe0];
     int frame;
     f32 time, rate, loopFrom, loopTime;
     int loopEnd;
     int motion;
-    Bits x1b0;
+    Bits anim_flags;
     char p1b1[0x233 - 0x1b1];
-    Bits x233, x234, x235, x236;
+    Bits flags233, flags234, flags235, flags236;
     char p237[0x240 - 0x237];
-    u8 x240;
+    u8 hang_time;
     char p241[0x30c - 0x241];
-    Bits x30c;
+    Bits state30c;
 };
 struct Activity {
     Bits flags;
@@ -39,12 +39,12 @@ void FUN_800abb38(void *, void *);
 /* same inline as in 80082658 */
 static inline f32 FrameTime(int frame) { return 0.05f * (f32)frame; }
 static inline void Play(Actor *a, int motion, int loop) {
-    if (a->x1b0.b7) fn_8007b3ec(a->timer);
+    if (a->anim_flags.b7) fn_8007b3ec(a->timer);
     a->motion = motion;
     a->time = 0.0f;
     a->rate = 1.0f;
     a->frame = a->time / 0.05f;
-    a->x1b0.b7 = loop;
+    a->anim_flags.b7 = loop;
     if (loop) {
         a->loopFrom = a->time;
         a->loopEnd = a->frame + 2;
@@ -55,7 +55,7 @@ static inline void Play(Actor *a, int motion, int loop) {
 extern "C" void fn_80083ea8(Act3a_PowerAttack *p) {
     if (p->x10 == 0) {
         Actor *a = p->owner;
-        if (a->time > 0.3f && a->xbc->b7) {
+        if (a->time > 0.3f && a->progress->b7) {
             Play(a, 0, 1);
             p->flags.b5 = 1;
             p->flags.b6 = 1;

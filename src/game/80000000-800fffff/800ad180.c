@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { char p[1]; } Sub;
 typedef struct {
-    char p0[0x50]; float ang; char p54[0xe0 - 0x54]; Sub xe0; char pe1[0x194 - 0xe1];
+    char p0[0x50]; float ang; char p54[0xe0 - 0x54]; Sub anim; char pe1[0x194 - 0xe1];
     int frames; float t; float speed; float t2; float len; int end; int id;
     u8 playing : 1; u8 r1b0 : 7; char p1b1[0x1c4 - 0x1b1]; u8 dirty; char p1c5[0x236 - 0x1c5];
     u8 q0 : 5; u8 f236 : 1; u8 q1 : 2; char p237[0x310 - 0x237]; char x310[0x5e4 - 0x310]; int x5e4;
@@ -17,7 +17,7 @@ static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); 
 static inline float f2t(int f) { return 0.05f * (float)f; }
 static inline void setanim(
 A *a, int id, int loop) {
-    if (a->playing) fn_8007b3ec(&a->xe0);
+    if (a->playing) fn_8007b3ec(&a->anim);
     a->id = id;
     a->t = 0.0f;
     a->speed = 1.0f;
@@ -28,12 +28,12 @@ A *a, int id, int loop) {
         a->end = a->frames + 2;
         a->len = f2t(a->end) - a->t2;
     }
-    FUN_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->anim, &a->anim);
 }
 static inline void stopanim(A *a) {
     a->t = 0.0f;
     a->frames = 0;
-    FUN_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->anim, &a->anim);
 }
 void fn_800ad180(P *p) {
     A *a;

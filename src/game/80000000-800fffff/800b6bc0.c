@@ -2,35 +2,35 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct E { char p[0x50]; float x50; char p54[0xc4 - 0x54]; int xc4; char pc8[0xe0 - 0xc8]; char xe0[0x194 - 0xe0];
-    int x194; float x198; float x19c; float x1a0; float x1a4; int x1a8; int x1ac; F8 f1b0; char p1b1[0x1c4 - 0x1b1]; u8 x1c4;
-    char p1c5[0x236 - 0x1c5]; F8 f236; } E;
+typedef struct E { char p[0x50]; float yaw; char p54[0xc4 - 0x54]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x194 - 0xe0];
+    int anim_frame; float anim_time; float anim_rate; float anim_loop_start; float anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags; char p1b1[0x1c4 - 0x1b1]; u8 yaw_changed;
+    char p1c5[0x236 - 0x1c5]; F8 flags236; } E;
 typedef struct { F8 f0; char p1[3]; E *x4; char p8[0x38 - 8]; int x38; char p3c[0x44 - 0x3c]; int x44; F8 f48; } S;
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, u8 loop) {
-    if (e->f1b0.a0) fn_8007b3ec(e->xe0);
-    e->x1ac = id;
-    e->x198 = 0.0f;
-    e->x19c = 1.0f;
-    e->x194 = (int)(e->x198 / 0.05f);
-    e->f1b0.a0 = loop;
+    if (e->anim_flags.a0) fn_8007b3ec(e->anim);
+    e->anim_id = id;
+    e->anim_time = 0.0f;
+    e->anim_rate = 1.0f;
+    e->anim_frame = (int)(e->anim_time / 0.05f);
+    e->anim_flags.a0 = loop;
     if (loop) {
-        e->x1a0 = e->x198;
-        e->x1a8 = e->x194 + 2;
-        e->x1a4 = f2t(e->x1a8) - e->x1a0;
+        e->anim_loop_start = e->anim_time;
+        e->anim_loop_end_frame = e->anim_frame + 2;
+        e->anim_loop_duration = f2t(e->anim_loop_end_frame) - e->anim_loop_start;
     }
-    FUN_800abb38(e->xe0, e->xe0);
+    FUN_800abb38(e->anim, e->anim);
 }
 static inline void restart(E *e) {
-    e->x198 = 0.0f;
-    e->x194 = 0;
-    FUN_800abb38(e->xe0, e->xe0);
+    e->anim_time = 0.0f;
+    e->anim_frame = 0;
+    FUN_800abb38(e->anim, e->anim);
 }
 void fn_800b6bc0(S *s) {
     E *e = s->x4;
-    switch (e->x1ac) {
+    switch (e->anim_id) {
     case 0xa9: case 0xa6: case 0xa7:
         setanim(e, 0xa8, 1);
         break;

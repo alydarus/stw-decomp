@@ -17,15 +17,15 @@ struct W {
 };
 struct V4 { float x, y, z, w; void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 struct M { float m[4][4]; };
-struct Q { char p0[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24]; };
+struct Q { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
 struct B { char p0[8]; float x8; };
 extern "C" M D_8038b718;
 extern "C" const float sda2_m6b80; /* 0.0f */
 struct E {
-    char p0[0xbc]; B *xbc; char pc0[0x188 - 0xc0]; Q *x188; M *x18c;
+    char p0[0xbc]; B *progress; char pc0[0x188 - 0xc0]; Q *skeleton; M *bone_matrices;
     u8 moving(float k) const {
         u8 r = 0;
-        if (xbc && xbc->x8 != k) r = 1;
+        if (progress && progress->x8 != k) r = 1;
         return r;
     }
 };
@@ -34,10 +34,10 @@ struct O {
     M *bone() {
         int idx;
         E *e = x4;
-        if (e->x188 == 0) return &D_8038b718;
-        idx = e->x188->x624[9];
-        if (idx >= e->x188->x4) idx = e->x188->x624[0];
-        return &e->x18c[(u8)idx];
+        if (e->skeleton == 0) return &D_8038b718;
+        idx = e->skeleton->bone_map[9];
+        if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
+        return &e->bone_matrices[(u8)idx];
     }
 };
 struct G { int x; char p[0x40]; };

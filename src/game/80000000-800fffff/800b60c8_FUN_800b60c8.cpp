@@ -27,7 +27,7 @@ struct Unit {
     char gap0[0x54];
     f32 x54;
     char gap58[0xc4 - 0x58];
-    int xc4;
+    int char_type;
     char gapc8[0x188 - 0xc8];
     Skeleton *skeleton;
     Mtx44 *bone_matrices;
@@ -79,7 +79,7 @@ bool FUN_800b60c8(Step *s)
 {
     f32 limit = s->owner->x54;
     limit = 0.3f * limit;
-    if (s->owner->xc4 == 0x2e || s->owner->xc4 == 0x2f || s->owner->xc4 == 0x30 || s->owner->xc4 == 9)
+    if (s->owner->char_type == 0x2e || s->owner->char_type == 0x2f || s->owner->char_type == 0x30 || s->owner->char_type == 9)
         limit = 0.45f;
     limit += s->owner->ground;
     if (bone_mtx(s->owner, 15)->m[1][3] <= limit)

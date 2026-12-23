@@ -74,10 +74,10 @@ struct Fighter {
     Keys *keys;
     u32 power;
     char pc4[0x233 - 0xc4];
-    Bits x233;
-    Bits x234;
+    Bits flags233;
+    Bits flags234;
     char p235;
-    Bits x236;
+    Bits flags236;
     char p237[0x24c - 0x237];
     Activity activity;
     char p24e[0x31a - 0x24e];
@@ -173,7 +173,7 @@ u8 fn_80066434(Spawner *);
 void Entity_set_enabled(Spawner *, int);
 }
 /* a getter of its own: the DOL reads the flag byte again for it (0x800eb078) */
-static inline u8 IsBlocked(const Fighter *f) { return f->x233.b0; }
+static inline u8 IsBlocked(const Fighter *f) { return f->flags233.b0; }
 #define GM (*(Game **)(D_80358f58 + 8))
 /* fills the twenty places of the page with the names of the spawners */
 inline void ListSpawners(DebugMenu *menu) {
@@ -254,13 +254,13 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         menu->on[LevelReset] = 1;
     }
     if (item == SeePlayer && menu->on[SeePlayer]) {
-        if (menu->target && menu->target->brain && !menu->target->x233.b1) fn_80040824(menu->target, sda13_m7708, 1);
+        if (menu->target && menu->target->brain && !menu->target->flags233.b1) fn_80040824(menu->target, sda13_m7708, 1);
         menu->wait = 10;
     }
     if (item == KillTarget && menu->on[KillTarget]) {
-        if (menu->target && menu->target->brain && !menu->target->x233.b1) {
-            menu->target->x236.b0 = 1;
-            if (menu->target->x234.b0) fn_8004bd64(menu->target, 4, sda13_m7708, menu->target->health, 0);
+        if (menu->target && menu->target->brain && !menu->target->flags233.b1) {
+            menu->target->flags236.b0 = 1;
+            if (menu->target->flags234.b0) fn_8004bd64(menu->target, 4, sda13_m7708, menu->target->health, 0);
             else fn_8004bd64(menu->target, 2, sda13_m7708, menu->target->health, 0);
         }
         menu->wait = 10;
@@ -269,7 +269,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->x233.b1 && !IsBlocked(c)) {
+        if (c && !c->flags233.b1 && !IsBlocked(c)) {
             c->activity.Release();
             fn_80020ddc(&menu->target->activity, *(char **)(D_803a871c + 0x5c) + 0x10);
         }
@@ -278,30 +278,30 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->x233.b1 && !IsBlocked(c)) fn_801bda40(10.0f, D_803c8678, c, 0, 0);
+        if (c && !c->flags233.b1 && !IsBlocked(c)) fn_801bda40(10.0f, D_803c8678, c, 0, 0);
     }
     if (item == GasTarget && menu->on[GasTarget]) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->x233.b1 && !IsBlocked(c)) fn_801be180(10.0f, D_803c8678, c, 0, 0);
+        if (c && !c->flags233.b1 && !IsBlocked(c)) fn_801be180(10.0f, D_803c8678, c, 0, 0);
     }
     if (item == StoneTarget && menu->on[StoneTarget]) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->x233.b1 && !IsBlocked(c)) {
-            u8 hi = c->x234.b0 != 0;
-            u8 lo = c->x233.b7 != 0;
+        if (c && !c->flags233.b1 && !IsBlocked(c)) {
+            u8 hi = c->flags234.b0 != 0;
+            u8 lo = c->flags233.b7 != 0;
             c->activity.Release();
             fn_800214dc(5.0f, &menu->target->activity, 0, 3, hi, lo);
         }
     }
     if (item == GibTarget && menu->on[GibTarget]) {
-        if (menu->target && menu->target->brain && !menu->target->x233.b1) {
-            menu->target->x236.b0 = 1;
+        if (menu->target && menu->target->brain && !menu->target->flags233.b1) {
+            menu->target->flags236.b0 = 1;
             fn_800468e0(menu->target, menu->target->health, sda13_m7708, 0);
-            if (menu->target->x233.b1) {
+            if (menu->target->flags233.b1) {
                 fn_800404ac(sda13_m7708);
                 fn_80053c74(menu->target);
                 fn_80206810(menu->target->loot);
@@ -325,7 +325,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     }
     if (item == RefillNpcPower && menu->on[RefillNpcPower]) {
         menu->wait = 10;
-        if (menu->target && menu->target->brain && !menu->target->x233.b1 && menu->target->power) fn_801eda30(menu->target->power, 1000);
+        if (menu->target && menu->target->brain && !menu->target->flags233.b1 && menu->target->power) fn_801eda30(menu->target->power, 1000);
     }
     if (item == FixedCamera) {
         menu->on[FreeCamera] = 0;

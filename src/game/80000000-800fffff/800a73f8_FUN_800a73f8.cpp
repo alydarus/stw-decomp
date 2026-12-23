@@ -5,28 +5,28 @@
 typedef unsigned char u8;
 typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Unit { char p0[0xe0]; char xe0[0xb4]; int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac; Bits x1b0; };
+struct Unit { char p0[0xe0]; char anim[0xb4]; int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_loop_start; f32 anim_loop_duration; int anim_loop_end_frame; int anim_id; Bits anim_flags; };
 struct O { Bits x0; char p1[3]; Unit *x4; };
 extern "C" void fn_800495f0(Unit *, int);
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
-    if (u->x1b0.b7) fn_8007b3ec(u->xe0);
-    u->x1ac = anim;
-    u->x198 = 0.0f;
-    u->x19c = speed;
-    u->x194 = (int)(u->x198 / 0.05f);
-    u->x1b0.b7 = loop;
+    if (u->anim_flags.b7) fn_8007b3ec(u->anim);
+    u->anim_id = anim;
+    u->anim_time = 0.0f;
+    u->anim_rate = speed;
+    u->anim_frame = (int)(u->anim_time / 0.05f);
+    u->anim_flags.b7 = loop;
     if (loop) {
-        u->x1a0 = u->x198;
-        u->x1a8 = u->x194 + 2;
-        u->x1a4 = FrameTime(u->x1a8) - u->x1a0;
+        u->anim_loop_start = u->anim_time;
+        u->anim_loop_end_frame = u->anim_frame + 2;
+        u->anim_loop_duration = FrameTime(u->anim_loop_end_frame) - u->anim_loop_start;
     }
-    FUN_800abb38(u->xe0, u->xe0);
+    FUN_800abb38(u->anim, u->anim);
 }
 extern "C" void fn_800a73f8(O *o) {
-    if (o->x4->x1ac == 221) {
+    if (o->x4->anim_id == 221) {
         fn_800495f0(o->x4, 2);
         o->x0.b6 = 1;
         o->x0.b5 = 1;

@@ -62,13 +62,13 @@ extern "C" f32 fn_80206100(int *);
 struct Character {
     char p0[0x14];
     Vec4 pos;
-    char p24[0x20]; u8 x44; char p45[0xb]; f32 yaw; char p54[0x68];
+    char p24[0x20]; u8 phys_enabled; char p45[0xb]; f32 yaw; char p54[0x68];
     Bits *progress; char pc0[4]; int char_type; char pc8[0x18];
     AnimPlayer anim; char p1b4[0x10];
     u8 yawChanged; char p1c5[0x43]; Vec4 moveGoal; char p218[0x1b];
     Bits flags233, flags234, flags235, flags236; char p237[2]; Bits flags239, flags23a; char p23b[0xcd];
     Bits flags308; char p309[3]; Bits state30c; char p30d[0xd]; s16 health_hp; char p31c[0x30];
-    int health_mode; char p350[0x27c]; int x5cc; Bits flags5d0;
+    int health_mode; char p350[0x27c]; int loaded_missile; Bits flags5d0;
     char p5d1[0x87f]; int xe50;
     void Play(int id, f32 speed, bool loop) {
         if (anim.flags.b7) fn_8007b3ec(&anim);

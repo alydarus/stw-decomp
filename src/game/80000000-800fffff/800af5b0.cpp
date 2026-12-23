@@ -51,7 +51,7 @@ struct Skeleton {
 struct Actor {
     char p0[0x14];
     Vec3 pos;
-    float x20;
+    float pos_w;
     Vec4 speed;
     char p34[0xe0 - 0x34];
     char timer[0x188 - 0xe0];
@@ -65,20 +65,20 @@ struct Actor {
     float loopTime;
     int loopEnd;
     int motion;
-    Bits x1b0;
+    Bits anim_flags;
     char p1b1[0x224 - 0x1b1];
     float ground;
     char p228[0x233 - 0x228];
-    Bits x233;
-    Bits x234;
+    Bits flags233;
+    Bits flags234;
     char p235[0x23b - 0x235];
     Bits x23b;
     char p23c[0x31a - 0x23c];
-    short x31a;
+    short hp;
     char p31c[0x34c - 0x31c];
-    int x34c;
+    int health_mode;
     char p350[0x544 - 0x350];
-    void *x544;
+    void *order_next;
 };
 /* what knocked the actor down */
 struct Striker { char p0[6]; u16 id; };
@@ -165,7 +165,7 @@ static inline u8 Playing(Sound *sound) {
 }
 static inline u8 IsHeld(const Actor *a) {
     u8 held = 0;
-    if (a->x34c == 2 || a->x34c == 3) held = 1;
+    if (a->health_mode == 2 || a->health_mode == 3) held = 1;
     return held;
 }
 /* more up or down than sideways */
@@ -177,12 +177,12 @@ static inline int MostlyUpright(Vec4 *v) {
 }
 static inline float FrameTime(int frame) { return 0.05f * (float)frame; }
 static inline void Play(Actor *a, int motion, float from, float rate, u8 loop) {
-    if (a->x1b0.b0) fn_8007b3ec(a->timer);
+    if (a->anim_flags.b0) fn_8007b3ec(a->timer);
     a->motion = motion;
     a->time = from;
     a->rate = rate;
     a->frame = (int)(a->time / 0.05f);
-    a->x1b0.b0 = loop;
+    a->anim_flags.b0 = loop;
     if (loop) {
         a->loopFrom = a->time;
         a->loopEnd = a->frame + 2;
@@ -194,10 +194,10 @@ static inline bool DiesOnLanding(const Actor *a) { return a->x23b.b2; }
 /* the actor touches the ground */
 static inline void Land(Knockdown *k, u8 hurt) {
     Actor *a;
-    k->owner->x233.b6 = 1;
-    k->owner->x234.b0 = hurt;
+    k->owner->flags233.b6 = 1;
+    k->owner->flags234.b0 = hurt;
     a = k->owner;
-    hurt = (a->x233.b1 && !a->x233.b3) ? 1 : hurt;
+    hurt = (a->flags233.b1 && !a->flags233.b3) ? 1 : hurt;
     if (!hurt || k->x29.b1) {
         if (DiesOnLanding(a)) {
             if (!k->striker) a->x23b.b2 = 0;
@@ -233,19 +233,19 @@ void fn_800af5b0(Knockdown *k) {
                 int lying = k->firstMotion + 2;
                 Play(k->owner, lying, 0.0f, 1.0f, 1);
                 k->stage = 2;
-                k->owner->x234.b1 = 1;
+                k->owner->flags234.b1 = 1;
             }
             fn_8004ab74(k->owner, k->owner);
         } else if (k->owner->speed.y < sda_m6dec) {
-            if (!k->owner->x233.b1 && !Playing(&k->sound) && !k->sound.started) {
+            if (!k->owner->flags233.b1 && !Playing(&k->sound) && !k->sound.started) {
                 fn_801806ac(&k->sound, fn_8015e8dc(k->owner, 0x12));
                 if (k->sound.started) fn_80180b20(&k->sound, &k->owner->pos);
             }
             if (k->owner->speed.y < 2.0f * sda_m7778) {
                 Actor *a = k->owner;
                 if (!IsHeld(a)) {
-                    if (!a->x233.b1) fn_800468e0(a, a->x31a, 0, 1);
-                    fn_80206810(k->owner->x544);
+                    if (!a->flags233.b1) fn_800468e0(a, a->hp, 0, 1);
+                    fn_80206810(k->owner->order_next);
                 }
             }
         }
@@ -261,7 +261,7 @@ void fn_800af5b0(Knockdown *k) {
         }
         {
             Actor *a = k->owner;
-            if (a->x233.b7) {
+            if (a->flags233.b7) {
                 float x, y, z, w;
                 x = a->speed.x;
                 y = a->speed.y;
@@ -271,8 +271,8 @@ void fn_800af5b0(Knockdown *k) {
                 y *= sda2_m6ab4;
                 z *= 0.9f;
                 if (x * x + z * z < 0.25f) {
-                    a->x233.b6 = 1;
-                    a->x233.b7 = 0;
+                    a->flags233.b6 = 1;
+                    a->flags233.b7 = 0;
                     z = y = x = sda2_m6ab4;
                 }
                 k->owner->speed.Set(x, y, z, w);
@@ -284,7 +284,7 @@ void fn_800af5b0(Knockdown *k) {
         Motion *motion = a->skeleton->motion[a->motion];
         if (motion->kind == 2) {
             if (a->time > 0.05f * motion->landFrame) {
-                a->x234.b1 = 0;
+                a->flags234.b1 = 0;
                 k->stage = 4;
             }
         } else {
@@ -296,10 +296,10 @@ void fn_800af5b0(Knockdown *k) {
                 u8 upright = MostlyUpright(axis);
                 if (!upright) {
                     k->stage = 4;
-                    k->owner->x234.b1 = 0;
+                    k->owner->flags234.b1 = 0;
                 }
             }
         }
     }
-    if (!k->owner->x234.b0 && k->sound.started && Playing(&k->sound)) fn_8018109c(&k->sound);
+    if (!k->owner->flags234.b0 && k->sound.started && Playing(&k->sound)) fn_8018109c(&k->sound);
 }

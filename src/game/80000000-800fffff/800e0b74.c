@@ -6,8 +6,8 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct M44 { float m[4][4]; } M44;
 typedef struct C { char p[0x30]; u8 h : 1; u8 lo : 7; char p31[0xb]; s8 x3c; } C;
-typedef struct L { char p[4]; int x4; char p8[4]; C *arr[1]; char p10[0x614]; u8 b[0x30]; } L;
-typedef struct O { char p[6]; u16 x6; char p8[0x180]; L *x188; M44 *x18c; char p190[0x1c]; int x1ac; char p1b0[0x444]; int x5f4; } O;
+typedef struct L { char p[4]; int bone_count; char p8[4]; C *arr[1]; char p10[0x614]; u8 b[0x30]; } L;
+typedef struct O { char p[6]; u16 uid; char p8[0x180]; L *skeleton; M44 *bone_matrices; char p190[0x1c]; int anim_id; char p1b0[0x444]; int weapon_kind; } O;
 typedef struct R { char p[0x10]; float v[4]; char p20[0x20]; } R;
 typedef struct T {
     char p[0xa8]; float xa8[4]; char pb8[0x10];
@@ -23,12 +23,12 @@ extern void fn_8005ab3c(int *, int, R *, M44 *);
 static inline M44 *bone(O *o, int idx) {
     s8 i;
     u8 b;
-    if (o->x188 == 0) return &D_8038d994;
+    if (o->skeleton == 0) return &D_8038d994;
     i = idx;
     b = i;
-    if (i < 0x23) b = o->x188->b[i];
-    if (b >= o->x188->x4) b = o->x188->b[0];
-    return &o->x18c[b];
+    if (i < 0x23) b = o->skeleton->b[i];
+    if (b >= o->skeleton->bone_count) b = o->skeleton->b[0];
+    return &o->bone_matrices[b];
 }
 void fn_800e0b74(T *t) {
     if (t->b7) {
@@ -48,16 +48,16 @@ void fn_800e0b74(T *t) {
         t->xec = (1.0f);
     }
     if (t->b5) {
-        if (t->xf4 && t->xf8 != t->xf4->x6) t->xf4 = 0;
+        if (t->xf4 && t->xf8 != t->xf4->uid) t->xf4 = 0;
         if (t->xf4) {
             O *o = t->xf4;
             R r;
-            C *c = o->x188->arr[o->x1ac];
+            C *c = o->skeleton->arr[o->anim_id];
             int v = c->lo == 1 ? c->x3c : 0x3c;
             if (v == 0x3c) {
-                fn_8005ab0c(&o->x5f4, &r, bone(o, D_80351b98[o->x5f4]));
+                fn_8005ab0c(&o->weapon_kind, &r, bone(o, D_80351b98[o->weapon_kind]));
             } else {
-                fn_8005ab3c(&o->x5f4, v, &r, bone(o, D_80351b98[v]));
+                fn_8005ab3c(&o->weapon_kind, v, &r, bone(o, D_80351b98[v]));
             }
             t->xa8[0] = r.v[0];
             t->xa8[1] = r.v[1];
