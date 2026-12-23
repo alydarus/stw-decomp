@@ -1,17 +1,43 @@
-/* 8009f404 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8009f404 */
+/* fn_8009f404 @ 8009f404 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8009f404; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Takes the starting values from the stats of the owner's character type. The stats fields are named after the keywords
+   that fill them (include/include/battlestats_generated.h, texts such as MAX_HEALTH and DEFAULT_BATTLE_MODE in the
+   DOL's keyword table); hp, shield_strength, attack_state and mode as in include/include/health_generated.h. */
 #include "match/ctx.h"
-typedef unsigned char u8; typedef short s16; typedef signed char s8;
-typedef struct { char p[0xc4]; unsigned xc4; } P;
-typedef struct { char p[0x82]; u8 b0 : 1, b1 : 1, b2 : 6; char q; } R;
-typedef struct { char p[0x52]; s16 s52; s16 s54; char q[0x65 - 0x56]; s8 b65; } S;
-typedef struct { S *x0; P *x4; char r0[2]; s16 xa; s16 xc; char r1[0x38 - 0xe]; int x38; int x3c; char r2[2]; u8 f0 : 1, f1 : 7; } O;
-extern R D_803c2e54[];
-extern void fn_8009f4a0(O *, unsigned);
-void fn_8009f404(O *o) {
-    fn_8009f4a0(o, (unsigned short)o->x4->xc4);
-    o->f0 = D_803c2e54[o->x4->xc4].b1 != 0;
-    o->xa = o->x0->s52;
-    o->xc = o->x0->s54;
-    o->x38 = 0;
-    o->x3c = o->x0->b65;
+
+struct BattleStats {    /* one for each of the 85 character types */
+    char p0[0x52];
+    s16 max_health;
+    s16 max_shield_strength;
+    char p56[0x65 - 0x56];
+    s8 default_battle_mode;
+    char p66[0x82 - 0x66];
+    u8 character_scale_given : 1;
+    u8 shield_removed : 1;    /* SHIELD_REMOVED */
+    char p83;
+};
+struct Character {
+    char p0[0xc4];
+    u32 type;
+};
+struct Tactics {
+    struct BattleStats *stats;
+    struct Character *owner;
+    u16 type;
+    s16 hp;
+    s16 shield_strength;
+    char pe[0x38 - 0xe];
+    s32 attack_state;
+    s32 mode;
+    char p40[2];
+    u8 shield_broken : 1;    /* bit 7 of +0x42, also set by 800a0ac4 and 800a0954 */
+};
+extern struct BattleStats D_803c2e54[];
+extern void fn_8009f4a0(struct Tactics *, u16);
+void fn_8009f404(struct Tactics *t) {
+    fn_8009f4a0(t, t->owner->type);
+    t->shield_broken = D_803c2e54[t->owner->type].shield_removed != 0;
+    t->hp = t->stats->max_health;
+    t->shield_strength = t->stats->max_shield_strength;
+    t->attack_state = 0;
+    t->mode = t->stats->default_battle_mode;
 }
