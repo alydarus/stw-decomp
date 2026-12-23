@@ -87,7 +87,7 @@ extern f32 D_80360434[];
 extern M44 D_803c5e9c;
 extern f32 fn_80012ad0(f32 *);
 extern void fn_80179114(O *);
-extern void fn_80066724(O *, int);
+extern void Entity_set_enabled(O *, int);
 extern void fn_80193e28(void *, int *);
 extern void fn_8019415c(void *, int);
 extern void fn_801941b4(void *, int);
@@ -111,7 +111,7 @@ static inline bool StopAll(O *o, bool keep) {
         u32 b = 1 << i;
         if ((o->x14 & b) && (!keep || !(o->xb2 & b))) Stop(o, i);
     }
-    if (!o->x14) fn_80066724(o, 0);
+    if (!o->x14) Entity_set_enabled(o, 0);
     return o->x14 == 0;
 }
 extern "C" void fn_801797d8(O *o) {
@@ -159,7 +159,7 @@ extern "C" void fn_801797d8(O *o) {
                     o->hit(o->x54);
                     Stop(o, i);
                     if (!o->x14) {
-                        fn_80066724(o, 0);
+                        Entity_set_enabled(o, 0);
                         break;
                     }
                 }

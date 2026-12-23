@@ -4,12 +4,12 @@
 extern int sda13_m6a54;
 void fn_80193e28(int, s32 *);
 void fn_8018109c(void *);
-void fn_80066724(Effect_80234d68 *, int);    /* Entity_set_enabled */
+void Entity_set_enabled(Effect_80234d68 *, int);    /* Entity_set_enabled */
 void fn_80234eb4(Effect_80234d68 *t) {
     if (t->handle != -1) {
         fn_80193e28(sda13_m6a54, &t->handle);
         t->handle = -1;
     }
     if (t->sound) fn_8018109c(t->sound);
-    fn_80066724(t, 0);
+    Entity_set_enabled(t, 0);
 }

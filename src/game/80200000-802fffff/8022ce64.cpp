@@ -12,7 +12,7 @@ extern "C" void fn_80180b20(H *, void *);
 extern "C" void fn_801806d4(H *, int, int);
 extern "C" void fn_800668a0(void *);
 extern "C" void fn_800666ac(void *);
-extern "C" void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 extern "C" void *fn_8006a218(void *, int);
 extern "C" int fn_80213198(void *, void *, float, int, float, int);
 extern "C" void fn_80213304(void *, int);
@@ -36,14 +36,14 @@ extern "C" void fn_8022ce64(T *t) {
         }
     } else if (t->x70 >= (float)t->x54) {
         fn_8018109c(&t->h);
-        fn_80066724(fn_8006a218(D_8035b330, t->x58), 0);
-        fn_80066724(fn_8006a218(D_8035b330, t->x5c), 0);
-        fn_80066724(fn_8006a218(D_8035b330, t->x60), 0);
+        Entity_set_enabled(fn_8006a218(D_8035b330, t->x58), 0);
+        Entity_set_enabled(fn_8006a218(D_8035b330, t->x5c), 0);
+        Entity_set_enabled(fn_8006a218(D_8035b330, t->x60), 0);
         if (t->x74 != -1) {
             fn_80213304(sda13_m69c0 + 0x188, t->x74);
             t->x74 = -1;
         }
         fn_800668a0(t);
-        fn_80066724(t, 0);
+        Entity_set_enabled(t, 0);
     }
 }

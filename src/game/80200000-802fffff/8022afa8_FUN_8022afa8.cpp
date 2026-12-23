@@ -4,7 +4,7 @@ extern char *sda13_m64a0;
 void fn_80061198(int, int);
 void fn_800611d4(int);
 unsigned char fn_80066434(char *);
-void fn_80066724(char *, int);
+extern "C" void Entity_set_enabled(char *, int);
 void fn_8022b634(char *);
 void fn_8022b664(char *);
 void fn_8022afa8(char *arg0) {
@@ -18,7 +18,7 @@ void fn_8022afa8(char *arg0) {
     *(int *)(arg0 + 0x9C) = 0;
     VO *t3 = *(VO **)(arg0 + 0x38);
     if (t3 != 0) t3->s5();
-    fn_80066724(arg0, 1);
+    Entity_set_enabled(arg0, 1);
     *(float *)(arg0 + 0x90) = 0.0f;
     if (fn_80066434(arg0) != 0) { fn_8022b634(arg0); return; }
     fn_8022b664(arg0);

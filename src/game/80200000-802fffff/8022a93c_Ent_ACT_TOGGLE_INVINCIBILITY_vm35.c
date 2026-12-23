@@ -11,7 +11,7 @@ typedef struct S8022a93c {
     s8 x99;
 } S8022a93c;
 M2C_UNK fn_800611e0(s32, u8);
-M2C_UNK fn_80066724(S8022a93c *, M2C_UNK);    /* Entity_set_enabled */
+M2C_UNK Entity_set_enabled(S8022a93c *, M2C_UNK);    /* Entity_set_enabled */
 M2C_UNK fn_8022b664(S8022a93c *);
 /* reads a little-endian word from the stream; returns the stream after it */
 u8 *fn_8022a93c(S8022a93c *self, u8 *in) {
@@ -21,7 +21,7 @@ u8 *fn_8022a93c(S8022a93c *self, u8 *in) {
     self->x34 = self->x34 | (in[3] << 0x18);
     if (self->x34 == 0) {
         fn_800611e0(self->x8c, self->x68);
-        fn_80066724(self, 0);
+        Entity_set_enabled(self, 0);
         fn_8022b664(self);
         self->x99 = 1;
     }

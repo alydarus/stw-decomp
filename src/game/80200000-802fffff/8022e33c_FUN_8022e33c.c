@@ -4,11 +4,11 @@ typedef struct S8022e33c {
     char p0[0x34];
     u8 disabled;    /* read from the level data; when set the entity is disabled (Entity_set_enabled 80066724) */
 } S8022e33c;
-s32 fn_80066724(M2C_UNK, s32);
+s32 Entity_set_enabled(M2C_UNK, s32);
 u8 *fn_8022e33c(S8022e33c *arg0, u8 *arg1) {
     arg0->disabled = (u8) (*arg1 != 0);
     if ((u8) arg0->disabled != 0) {
-        fn_80066724((s32) arg0, 0);
+        Entity_set_enabled((s32) arg0, 0);
     }
     return arg1 + 1;
 }

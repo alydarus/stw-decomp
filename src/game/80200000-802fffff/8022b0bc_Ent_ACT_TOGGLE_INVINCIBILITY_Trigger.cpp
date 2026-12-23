@@ -49,7 +49,7 @@ struct EntityManager {
 extern "C" {
 extern EntityManager D_8035b330;
 u8 fn_800669d8(Entity *);       /* it and its parents are enabled */
-void fn_80066724(Entity *, u8 on);      /* Entity_set_enabled */
+void Entity_set_enabled(Entity *, u8 on);      /* Entity_set_enabled */
 void fn_80066f40(EntityManager *, int id, Entity *by);     /* triggers an entity */
 void fn_80066840(Entity *);     /* adds it to the list of active ones */
 }
@@ -70,7 +70,7 @@ struct Entity_8033ACB8 : Entity_8031B858 {
 inline void Entity_8033ACB8::Take(Character *by) {
     x34 = 0;
     timer = 0.0f;
-    fn_80066724(this, 0);
+    Entity_set_enabled(this, 0);
     if (delay != 0.0f) fn_80066f40(&D_8035b330, x6c, this);
     if (!by) delay = 0.2f;
     fn_80066840(this);

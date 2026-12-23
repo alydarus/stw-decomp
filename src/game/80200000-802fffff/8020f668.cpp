@@ -69,7 +69,7 @@ extern int sda_m7538;
 extern Random sda_m6630;
 extern f32 sda_m7c88;
 u8 fn_80066434(Thrower *);
-void fn_80066724(Thrower *, int);
+void Entity_set_enabled(Thrower *, int);
 void fn_80071d2c(f32, int, void *, int *, u8 *, int);
 void fn_801b8b74(void *, void *, Thrower *, int, f32, int, int);
 void fn_801b8bfc(void *, void *, Thrower *, V4 *, int);
@@ -112,7 +112,7 @@ u8 fn_8020f668(Thrower *p, f32 dt) {
             }
             p->wait = p->every;
         }
-        if ((p->left -= dt) <= 0.0f) fn_80066724(p, 0);
+        if ((p->left -= dt) <= 0.0f) Entity_set_enabled(p, 0);
     }
     return fn_80066434(p);
 }

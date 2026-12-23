@@ -36,7 +36,7 @@ struct Ent_KILLZONE {
     u32 target_count;
     KillzoneTarget &target_at(u32 i) { return targets[i]; }
 };
-extern "C" void fn_801d4bcc(Ent_SHOOTER *shooter, Character *target, f32 *time, f32 weight);
+extern "C" void FUN_801d4bcc(Ent_SHOOTER *shooter, Character *target, f32 *time, f32 weight);
 
 static inline void assign(KillzoneLink *link, KillzoneTarget *entry, u8 base, f32 *time) {
     u8 users_at_assignment = entry->users;
@@ -54,9 +54,9 @@ static inline void assign(KillzoneLink *link, KillzoneTarget *entry, u8 base, f3
             link->listener->notify(0, time, weight);
         }
     } else if (target) {
-        fn_801d4bcc(link->shooter, target, time, weight);
+        FUN_801d4bcc(link->shooter, target, time, weight);
     } else {
-        fn_801d4bcc(link->shooter, 0, time, weight);
+        FUN_801d4bcc(link->shooter, 0, time, weight);
     }
 }
 

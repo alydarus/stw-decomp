@@ -11,12 +11,12 @@ struct G { char p0[0x20]; void *x20; };
 struct L { E *x0; E **x4; u32 x8; };
 extern "C" {
 extern G *sda_m7500;
-void fn_80066724(E *, int);
+void Entity_set_enabled(E *, int);
 void fn_800d205c(void *, int);
 }
 extern "C" void fn_800db0b0(L *l, E *e) {
     if (e->x34 == 2) {
-        if (l->x0 && l->x0 != e) fn_80066724(l->x0, 0);
+        if (l->x0 && l->x0 != e) Entity_set_enabled(l->x0, 0);
         l->x0 = e;
         fn_800d205c(sda_m7500->x20, e->x24);
         return;

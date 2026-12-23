@@ -50,7 +50,7 @@ extern Globals D_80358f58;
 extern u8 fn_80066434(Ent_SHOOTER *shooter);
 extern Ent_KILLZONE *fn_8006a218(EntityManager *manager, int id);
 extern void fn_801d3ea8(Ent_KILLZONE *killzone, Ent_SHOOTER *shooter);
-extern void fn_801d4bf8(Ent_SHOOTER *shooter);
+extern void FUN_801d4bf8(Ent_SHOOTER *shooter);
 
 static inline KillzoneLink *alloc_link(void) {
     KillzoneLink *link;
@@ -96,6 +96,6 @@ void fn_801d4a80(Ent_SHOOTER *shooter) {
         shooter->shot_count = 0;
     } else {
         if (shooter->killzone) fn_801d3ea8(shooter->killzone, shooter);
-        fn_801d4bf8(shooter);
+        FUN_801d4bf8(shooter);
     }
 }

@@ -27,13 +27,13 @@ extern char D_8035B330[];
 void fn_80044034(SpawnChar *, int, O **);
 void fn_80044474(SpawnChar *, Spawner *, char *, int);
 SpawnChar *fn_8005bf10(char *, int, char *);
-void fn_80066724(Spawner *, int);
+void Entity_set_enabled(Spawner *, int);
 void fn_80066f40(char *, u32, Spawner *);
 int fn_802cd17c(int, char *);
 }
 extern "C" void fn_80172160(Spawner *p, int a, int b) {
 char *name; O *found; u32 i; O *obj;
-    fn_80066724(p, 1);
+    Entity_set_enabled(p, 1);
     p->x7c = a;
     p->x84 = fn_8005bf10(D_80358F58, p->x80->x1c, p->x14);
     name = D_802FE2B0;

@@ -33,7 +33,7 @@ extern char D_8035b330[];
 void fn_80066f40(char *, void *, Stopwatch *);
 void fn_800666ac(Stopwatch *);
 void fn_800668a0(Stopwatch *);
-void fn_80066724(Stopwatch *, int);
+void Entity_set_enabled(Stopwatch *, int);
 }
 extern "C" void fn_801f59a4(Stopwatch *o) {
     float previous = o->time;
@@ -55,7 +55,7 @@ extern "C" void fn_801f59a4(Stopwatch *o) {
         if (o->time <= 0.0f) {
             fn_800666ac(o);
             fn_800668a0(o);
-            fn_80066724(o, 0);
+            Entity_set_enabled(o, 0);
         }
     } else {
         o->time = previous + D_80360434.x4;

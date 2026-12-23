@@ -28,7 +28,7 @@ struct Ent_INFOTEXT_LABELLED : Class_v80316cf0 {
     u8 start_sound;
 };
 extern "C" {
-void fn_80066724(Ent_INFOTEXT_LABELLED *infotext, int enabled);
+void Entity_set_enabled(Ent_INFOTEXT_LABELLED *infotext, int enabled);
 void fn_800666ac(Ent_INFOTEXT_LABELLED *infotext);
 void Ent_INFOTEXT_LABELLED_vm72(Ent_INFOTEXT_LABELLED *infotext);
 }
@@ -37,7 +37,7 @@ void Ent_INFOTEXT_LABELLED_vm72(Ent_INFOTEXT_LABELLED *infotext) {
     f32 pos[3];
     infotext->frame = infotext->frame + 1;
     if (infotext->frame >= infotext->frames) {
-        fn_80066724(infotext, 0);
+        Entity_set_enabled(infotext, 0);
         infotext->vf094();
         fn_800666ac(infotext);
     } else if (infotext->start_sound != 0) {

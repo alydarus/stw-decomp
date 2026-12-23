@@ -53,7 +53,7 @@ extern f32 sda_m8000;       /* frames a second */
 u8 fn_80066998(Ent_ARROW_TRAP *);        /* it hangs on nothing, or fn_80066434 holds for what it hangs on (0xc) */
 Thing *fn_80066610(Ent_ARROW_TRAP *);    /* what it fires at */
 u8 fn_80066434(void *);     /* bit 0x80 of byte 0x12 is set in the object and in all it hangs on (the chain through 0xc) */
-void fn_80066724(Ent_ARROW_TRAP *, int);
+void Entity_set_enabled(Ent_ARROW_TRAP *, int);
 }
 struct Ent_ARROW_TRAP {
     char p0[0x20];
@@ -121,5 +121,5 @@ void Ent_ARROW_TRAP::vm72() {
         }
     }
     if (interval) wait = (unsigned)(interval * sda_m8000);
-    else fn_80066724(this, 0);
+    else Entity_set_enabled(this, 0);
 }

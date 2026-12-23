@@ -20,11 +20,11 @@ struct Entity {
 };
 extern char D_8035b330[];      /* the entity manager */
 extern "C" {
-void fn_800672d8(void *manager, Entity *);    /* puts it into the list */
+void list_insert_sorted(void *manager, Entity *);    /* puts it into the list */
 }
 extern "C" void fn_80066840(Entity *e) {
     if (!e->active) {
-        fn_800672d8(D_8035b330, e);
+        list_insert_sorted(D_8035b330, e);
         e->active = 1;
         e->Added();
     }

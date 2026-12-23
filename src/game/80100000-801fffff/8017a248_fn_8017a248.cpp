@@ -17,7 +17,7 @@ struct PickupManager {
 extern "C" void fn_8017d81c(void *, int, const char *);
 extern "C" void fn_8017d75c(void *, int, const char *);
 extern "C" void fn_8017d6c0(void *, int, const char *);
-extern "C" void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 extern "C" void *fn_80066840(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fe888
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -45,6 +45,6 @@ extern "C" void *fn_8017a248(PickupManager *manager) {
     for (j = 0; j < 20; j++)
         manager->queuedPtrs.item[j] = &manager->queued.item[j];
     for (i = manager->searchStart; i < manager->dynamic.count; i++)
-        fn_80066724(&manager->dynamic.item[i], 0);
+        Entity_set_enabled(&manager->dynamic.item[i], 0);
     return fn_80066840(manager);
 }

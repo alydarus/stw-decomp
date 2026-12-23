@@ -19,12 +19,12 @@ void *fn_80076740(void *, int, int);
 void fn_80159cc4(int);
 void fn_8015f5b8(VO **);
 int fn_8006a218(void *, void *);
-void fn_80066724(int, int);
+void Entity_set_enabled(int, int);
 void fn_800cdef4(void *, void *, int);
 void fn_800668a0(T *);
 }
 static inline void snd(void *h) {
-    if (h) fn_80066724(fn_8006a218(D_8035b330, h), 1);
+    if (h) Entity_set_enabled(fn_8006a218(D_8035b330, h), 1);
 }
 extern "C" void fn_8028c45c(T *t) {
     switch (t->st) {
@@ -52,7 +52,7 @@ extern "C" void fn_8028c45c(T *t) {
     case 1:
         if (D_80360434.a > sda13_m6070) {
             if (t->x3c) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x3c), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x3c), 1);
                 sda13_m6070 = 1.0f + D_80360434.a;
             }
             t->st = 2;
@@ -61,7 +61,7 @@ extern "C" void fn_8028c45c(T *t) {
     case 2:
         if (D_80360434.a > sda13_m6070) {
             if (t->x40) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x40), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x40), 1);
                 sda13_m6070 = 1.0f + D_80360434.a;
             }
             t->st = 3;
@@ -70,11 +70,11 @@ extern "C" void fn_8028c45c(T *t) {
     case 3:
         if (D_80360434.a > sda13_m6070) {
             if (t->x44) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x44), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x44), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             if (t->x50) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x50), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x50), 1);
                 if (!t->x44) sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 4;
@@ -83,11 +83,11 @@ extern "C" void fn_8028c45c(T *t) {
     case 4:
         if (D_80360434.a > sda13_m6070) {
             if (t->x48) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x48), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x48), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             if (t->x54) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x54), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x54), 1);
                 if (!t->x48) sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 5;
@@ -96,11 +96,11 @@ extern "C" void fn_8028c45c(T *t) {
     case 5:
         if (D_80360434.a > sda13_m6070) {
             if (t->x4c) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x4c), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x4c), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             if (t->x58) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x58), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x58), 1);
                 if (!t->x4c) sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 6;
@@ -109,7 +109,7 @@ extern "C" void fn_8028c45c(T *t) {
     case 6:
         if (D_80360434.a > sda13_m6070) {
             if (t->x5c) {
-                fn_80066724(fn_8006a218(D_8035b330, t->x5c), 1);
+                Entity_set_enabled(fn_8006a218(D_8035b330, t->x5c), 1);
                 sda13_m6070 = 0.5f + D_80360434.a;
             }
             t->st = 7;
@@ -117,7 +117,7 @@ extern "C" void fn_8028c45c(T *t) {
         break;
     case 7:
         if (D_80360434.a > sda13_m6070) {
-            if (t->x60) fn_80066724(fn_8006a218(D_8035b330, t->x60), 1);
+            if (t->x60) Entity_set_enabled(fn_8006a218(D_8035b330, t->x60), 1);
             {
                 f32 one = 1.0f, half = 0.5f;
                 sda13_m6070 = D_80360434.a;

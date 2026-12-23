@@ -53,7 +53,7 @@ typedef struct Ent_KILLZONE
   unsigned int target_count;
 } Ent_KILLZONE;
 extern "C" void fn_801d388c(Ent_KILLZONE *, KillzoneLink *, int);
-extern "C" void fn_801d4bcc(Ent_SHOOTER *, U, void *, float);
+extern "C" void FUN_801d4bcc(Ent_SHOOTER *, U, void *, float);
 inline static void assign(Ent_KILLZONE *killzone, KillzoneLink *link, unsigned int bi, void *arg)
 {
   float f = 0.0f;
@@ -80,9 +80,9 @@ inline static void assign(Ent_KILLZONE *killzone, KillzoneLink *link, unsigned i
   }
   else
     if (k)
-    fn_801d4bcc(link->shooter, k, arg, f);
+    FUN_801d4bcc(link->shooter, k, arg, f);
   else
-    fn_801d4bcc(link->shooter, 0, arg, f);
+    FUN_801d4bcc(link->shooter, 0, arg, f);
 }
 
 extern "C" void fn_801d45fc(Ent_KILLZONE *killzone, KillzoneLink *link)

@@ -25,7 +25,7 @@ typedef struct Ctl { char p0[0x20]; Ent *ent; char p24[0x58 - 0x24]; ModeState *
 extern "C" {
 u8 fn_80040be4(Ent *e);
 u8 fn_8007964c(int m);
-u8 fn_8007971c(int m);
+u8 FUN_8007971c(int m);
 int fn_8002c558(Ctl *c);
 void fn_8002c7e0(Ctl *c);
 void *fn_8005650c(Ent *e);
@@ -51,7 +51,7 @@ extern "C" void fn_8002c480(Ctl *c)
             e->x5c0 = 0;
         }
     }
-    if (fn_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->x2c) {
+    if (FUN_8007971c(c->mode->list->first->id) && (s16)c->ent->progress->x2c) {
         fn_8002c7e0(c);
     } else if (fn_8005650c(c->ent)) {
         fn_80056514(c->ent);

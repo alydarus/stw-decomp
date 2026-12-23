@@ -5,7 +5,7 @@ typedef struct { char p[0x3c]; unsigned x3c; char p40[0x10]; unsigned x50; char 
 extern float sda_m8000;
 extern void fn_80179114(O *);
 extern void fn_801797d8(O *);
-extern void fn_80066724(O *, int);
+extern void Entity_set_enabled(O *, int);
 static inline u8 any(O *o) {
     int i;
     for (i = 0; i < 3; i++) {
@@ -20,6 +20,6 @@ void fn_80178f40(O *o) {
     if (o->bb0) {
         fn_801797d8(o);
     } else if (o->x3c) {
-        if ((float)o->x50 > (float)o->x3c * sda_m8000) fn_80066724(o, 0);
+        if ((float)o->x50 > (float)o->x3c * sda_m8000) Entity_set_enabled(o, 0);
     }
 }

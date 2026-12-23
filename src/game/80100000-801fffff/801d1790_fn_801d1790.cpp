@@ -3,7 +3,7 @@
  * when the base test (fn_80066998, Xbox 0x115980) passes and the linked entity at +0x4c is set and enabled (all_flag,
  * Xbox 0x1156d0), slot 42 (+0xb0, VO::s42 from include/match/N1/vt.h; Xbox +0xa8) gives its character; unless that
  * character is dead (+0x233 bit 0x40, Xbox +0x20b bit 0x02) or flagged at +0x23a bit 0x02 (Xbox +0x212 bit 0x40), the
- * object calls 8015f5b4 on its +0x48 member, sets the byte +0x58 and enables itself (fn_80066724(this, 1)).
+ * object calls 8015f5b4 on its +0x48 member, sets the byte +0x58 and enables itself (Entity_set_enabled(this, 1)).
  * Callees as the binary shows (issue #14): fn_80066998 returns a byte (801d17a8 tests the low byte, as in 801e8e50);
  * 8015f5b4 (a bare blr) receives this+0x48 (801d1804; Xbox 0x12185d pushes it and pops 4 bytes after 0x1fb50).
  * s42 returns the character: Character's override 80049d40 returns this; the base 80012ac8 returns 0.
@@ -29,7 +29,7 @@ struct Ent_TYPE_173 {
 extern "C" u8 fn_80066998(Ent_TYPE_173 *e);
 extern "C" u8 fn_80066434(Entity *e); /* all_flag; the catalogue name is shared with 801466ec */
 extern "C" void fn_8015f5b4(Sub *s);
-extern "C" void fn_80066724(Ent_TYPE_173 *e, int en);
+extern "C" void Entity_set_enabled(Ent_TYPE_173 *e, int en);
 
 extern "C" void fn_801d1790(Ent_TYPE_173 *self) {
     if (fn_80066998(self) && self->x4c && fn_80066434(self->x4c)) {
@@ -37,7 +37,7 @@ extern "C" void fn_801d1790(Ent_TYPE_173 *self) {
         if ((c && !c->x233.f40 && !c->x23a.f02) || c == 0) {
             fn_8015f5b4(&self->x48);
             self->x58 = 1;
-            fn_80066724(self, 1);
+            Entity_set_enabled(self, 1);
         }
     }
 }

@@ -83,7 +83,7 @@ void fn_8023ea84(void *);
 void fn_8023eae0(void *);
 void fn_8016598c(void *);
 void Camera_update_view_matrix(void *);
-void fn_8007d3f4(void);
+void call_pool_init(void);
 void fn(void *);
 void fn_80081f48(void);
 float fn_8007d20c(void *, int);
@@ -192,7 +192,7 @@ extern "C" int fn_80073830(G *g) {
     fn_8023eae0(&D_80447ecc);
     fn_8016598c(D_803a871c);
     Camera_update_view_matrix(&D_80365d8c);
-    fn_8007d3f4();
+    call_pool_init();
     fn(D_803a8210);
     mark(0, 0, 255);
     fn_80081f48();

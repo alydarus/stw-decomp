@@ -14,7 +14,7 @@ typedef struct Entity_8033A968 {
 extern char sda13_m70d8;
 void fn_800dc8c0(void *, int);
 void fn_800dc984(void *, int);
-void fn_80066724(Entity_8033A968 *, int);
+void Entity_set_enabled(Entity_8033A968 *, int);
 
 void fn_8022a284(Entity_8033A968 *entity) {
     if (entity->enabled) {
@@ -22,5 +22,5 @@ void fn_8022a284(Entity_8033A968 *entity) {
     } else {
         fn_800dc8c0(&sda13_m70d8, entity->tableIndex);
     }
-    fn_80066724(entity, entity->enabled);
+    Entity_set_enabled(entity, entity->enabled);
 }

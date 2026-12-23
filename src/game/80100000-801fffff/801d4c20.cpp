@@ -9,7 +9,7 @@ typedef struct S { char p[0x20]; unsigned int x20; char x24[0x40 - 0x24]; E *x40
     u8 x50; char p51[3]; float x54; u8 x58; u8 x59; } S;
 extern "C" {
 extern u8 fn_80066998(S *);
-extern void fn_80066724(S *, int);
+extern void Entity_set_enabled(S *, int);
 extern int __cvt_fp2unsigned(float);
 extern void fn_801b86f8(void *, void *, S *, E *, int, int, int, float);
 extern void fn_801b782c(void *, void *, S *, E *, int, int, int, float);
@@ -84,6 +84,6 @@ extern "C" void fn_801d4c20(S *s) {
     if (s->x54 != sda2_m4cb8) {
         s->x20 = __cvt_fp2unsigned(s->x54 * sda_m8000);
     } else {
-        fn_80066724(s, 0);
+        Entity_set_enabled(s, 0);
     }
 }

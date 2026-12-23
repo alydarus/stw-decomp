@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef struct { char p[0x14]; int x14; void **x18; u32 x1c; u8 b20; } O;
 extern char D_8035b330[];
 extern void *fn_8006a218(void *, void *);
-extern void fn_80066724(void *, u8);
+extern void Entity_set_enabled(void *, u8);
 void fn_80176b80(O *o, void *x, u8 flag) {
     u32 i;
     if (o->b20 == 0) {
@@ -14,12 +14,12 @@ void fn_80176b80(O *o, void *x, u8 flag) {
             if (flag) {
                 for (i = 0; i < o->x1c; i++) {
                     void *r = fn_8006a218(D_8035b330, o->x18[i]);
-                    if (r != x) fn_80066724(r, 0);
+                    if (r != x) Entity_set_enabled(r, 0);
                 }
             }
         } else {
             for (i = 0; i < o->x1c; i++) {
-                fn_80066724(fn_8006a218(D_8035b330, o->x18[i]), flag);
+                Entity_set_enabled(fn_8006a218(D_8035b330, o->x18[i]), flag);
             }
         }
         o->b20 = 0;

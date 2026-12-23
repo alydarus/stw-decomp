@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 f32 sdata_zero(void);
 //@ 801bf0d8 read_bool
-void fn_80066724(char *, u8);
-char *fn_801bf0d8(char *unused, u8 *p) { fn_80066724(unused, (u8)(*p++ != 0)); return (char *)p; }
+void Entity_set_enabled(char *, u8);
+char *fn_801bf0d8(char *unused, u8 *p) { Entity_set_enabled(unused, (u8)(*p++ != 0)); return (char *)p; }

@@ -17,13 +17,13 @@ typedef struct {
 
 extern char D_8035b330[];
 void *fn_8006a218(void *manager, u32 id);
-void fn_80066724(void *entity, int enabled);
+void Entity_set_enabled(void *entity, int enabled);
 void fn_80066814(void *entity);
 
 void fn_801768e4(Entity_8032CDFC *self) {
     u32 i;
     if (self->id) {
-        fn_80066724(fn_8006a218(D_8035b330, self->id), 0);
+        Entity_set_enabled(fn_8006a218(D_8035b330, self->id), 0);
     }
     for (i = 0; i < self->handles.count; i++) {
         void *entity = fn_8006a218(D_8035b330, self->handles.data[i]);

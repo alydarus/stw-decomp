@@ -15,12 +15,12 @@ typedef struct {
 
 extern u8 fn_80066998(Ent_INFOTEXT_LABELLED *infotext);
 extern void fn_8015f5b4(Sound **sound);
-extern void fn_80066724(Ent_INFOTEXT_LABELLED *infotext, int enabled);
+extern void Entity_set_enabled(Ent_INFOTEXT_LABELLED *infotext, int enabled);
 
 void Ent_INFOTEXT_LABELLED_Trigger(Ent_INFOTEXT_LABELLED *infotext) {
     if (fn_80066998(infotext) != 0) {
         infotext->start_sound = 1;
         fn_8015f5b4(&infotext->sound);
-        fn_80066724(infotext, 1);
+        Entity_set_enabled(infotext, 1);
     }
 }

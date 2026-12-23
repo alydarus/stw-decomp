@@ -25,7 +25,7 @@ extern "C" float sda_m7528;
 extern "C" float sda_m7df0;
 extern "C" char D_80359ce0[];
 extern "C" int *fn_80062af0(void *, int);
-extern "C" void fn_80066724(O *, int);
+extern "C" void Entity_set_enabled(O *, int);
 extern "C" void fn_8017940c(O *, u32, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 extern "C" void fn_80178448(O *o, Def d, void *a, u8 flag) {
@@ -87,7 +87,7 @@ extern "C" void fn_80178448(O *o, Def d, void *a, u8 flag) {
         o->x60 = r[1];
     }
     o->init();
-    fn_80066724(o, 1);
+    Entity_set_enabled(o, 1);
     if (o->xb0) {
         if (!o->x4c) o->f[1] += 1.5f;
         if (flag) {

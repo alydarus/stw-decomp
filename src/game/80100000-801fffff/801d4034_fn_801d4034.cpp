@@ -3,7 +3,7 @@
    copy). Drops one hold on target t: finds t in the hold list at +0xb04/+0xb08 and, unless force is set,
    decrements the hold count (+9) and keeps the entry while it is not zero. Otherwise every binding of
    the table at +0x304/+0x308 that points at t (or all of them when t is 0) is notified (virtual call
-   through vtable+8, the first slot, with 0, 0, 0.0f) or handed to fn_801d4bf8, and cleared; the hold
+   through vtable+8, the first slot, with 0, 0, 0.0f) or handed to FUN_801d4bf8, and cleared; the hold
    entry is then removed by shifting the rest down one place.
    - The binding element is read twice (once for the test, once for the release): the test goes through
      a small reader inline over the table (801d40a0 vs 801d40bc).
@@ -38,7 +38,7 @@ struct Owner {
     u32 nholds;
 };
 
-extern "C" void fn_801d4bf8(void *cookie);
+extern "C" void FUN_801d4bf8(void *cookie);
 
 static inline Target *target_at(Binding *const *v, u32 i) { return v[i]->target; }
 
@@ -49,7 +49,7 @@ static inline void unbind(Owner *o, Target *t) {
         if ((cur != 0 && cur == t) || t == 0) {
             b = o->bindings[i];
             if (b->listener) b->listener->notify(0, 0, 0.0f);
-            else fn_801d4bf8(b->cookie);
+            else FUN_801d4bf8(b->cookie);
             b->target = 0;
         }
     }

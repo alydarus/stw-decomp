@@ -34,8 +34,8 @@ struct Entity_8032E180 : Entity_8031B858 {    /* vtable 0x8032E180 */
     virtual ~Entity_8032E180();
     virtual void f34(Entity *who);
 };
-extern "C" void fn_80066724(Entity *, int on);    /* enables or disables */
+extern "C" void Entity_set_enabled(Entity *, int on);    /* enables or disables */
 void Entity_8032E180::f34(Entity *who) {
-    fn_80066724(this, 0);
+    Entity_set_enabled(this, 0);
     x24c = 0;
 }

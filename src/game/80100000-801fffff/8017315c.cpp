@@ -19,7 +19,7 @@ extern char D_8038ca98[];
 extern char D_802fe2b0[];
 u8 fn_8005c600(void *, int);
 u8 fn_800ab524(void *, u8);
-void fn_80066724(P *, int);
+void Entity_set_enabled(P *, int);
 C *fn_8005bf10(void *, void *, void *);
 int fn_802cd17c(const char *, const char *);
 void fn_80044034(C *, s8, Q **);
@@ -65,7 +65,7 @@ static inline u8 spawn(A *a) {
     i = firstFree(a);
     p = a->x44[i];
     if (!fn_800ab524(D_8038ca98, p->x70)) {
-    fn_80066724(p, 1);
+    Entity_set_enabled(p, 1);
     p->x7c = a;
     p->x84 = fn_8005bf10(D_80358f58, p->x80->x1c, p->x14);
     found = 0;

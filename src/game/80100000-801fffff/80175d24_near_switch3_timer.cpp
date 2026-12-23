@@ -65,7 +65,7 @@ extern char D_8035B330[];
 int fn_800669d8(void);
 VT *fn_8006a218(char *, unsigned);
 void fn_800666e8(void *, int);
-void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 /* counter: counts activations (+0x1c) up to the count of the object +0x24 (its virtual 58) or +0x18; at the end
  * fires and then by mode +0x20 switches off (0), restarts (1) or stays (2) */
 struct Counter { char x0[0x18]; unsigned x18; unsigned x1c; int x20; unsigned x24; };
@@ -81,7 +81,7 @@ void fn_80175d24(Counter *p, int a) {
             if (cur + 1 == n) {
                 fn_800666e8(p, a);
                 switch (p->x20) {
-                case 0: fn_80066724(p, 0); break;
+                case 0: Entity_set_enabled(p, 0); break;
                 case 1: p->x1c = 0; break;
                 case 2: break;
                 }

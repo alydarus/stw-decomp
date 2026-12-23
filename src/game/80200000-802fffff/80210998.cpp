@@ -29,7 +29,7 @@ extern char D_80359ce0[];
 extern char D_80339728[];
 extern char D_80306988[];
 extern "C" P8 *fn_80062af0(char *, int);
-extern "C" void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 static inline void setp(P8 *d, char *base, int id) {
     P8 *r;
     r = fn_80062af0(base, id);
@@ -62,7 +62,7 @@ inline void E_802111b0::setup(int i) {
         y64.flag = 1;
         setp(&yc4.p, D_80359ce0 + 0x18, 0x1d);
         yc4.flag = 1;
-        fn_80066724(x14, 0);
+        Entity_set_enabled(x14, 0);
 }
 void S::init(int n) {
     int i, j;

@@ -48,14 +48,14 @@ struct O {
 };
 extern char D_8035B330[];
 extern "C" E *fn_8006a218(void *, int);
-extern "C" void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 extern "C" void fn_800668a0(void *);
 extern "C" void fn_80174bd0(O *o) {
     E *e;
     unsigned i;
     for (i = 0; i < o->n; i++) {
         e = fn_8006a218(D_8035B330, o->tab[i]);
-        if (e) { fn_80066724(e, 0); e->h(); }
+        if (e) { Entity_set_enabled(e, 0); e->h(); }
     }
     o->k();
     fn_800668a0(o);

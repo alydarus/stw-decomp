@@ -75,7 +75,7 @@ void fn_8005c690(Players *);
 void fn_801bcf2c(Sys *);
 void fn_801ab724(void *);
 void fn_80194844(void *);
-void fn_8006a174(Sys *);
+void each_flag_copy(Sys *);
 void fn_80146f80(Sys *);
 void fn_800e80c8(ModeBytes *);
 void fn_800d8450(void *);
@@ -120,7 +120,7 @@ extern "C" void fn_8007441c(void) {
     D_803849c8.set_eye(p->pos);
     f32 one = 1.0f;
     D_803849c8.target = V4(p->pos.x + one, p->pos.y + one, p->pos.z + one);
-    fn_8006a174(&D_8035b330);
+    each_flag_copy(&D_8035b330);
     fn_80146f80(&D_803a871c);
     fn_800e80c8(&sda_m7068);
     fn_800d8450(sda_m7500);

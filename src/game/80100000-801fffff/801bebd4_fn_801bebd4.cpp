@@ -73,7 +73,7 @@ void fn_801bf2bc(Gush *g);
 u8 fn_801bf310(Gush *g);
 void arr_801bf348(Gush *g, Ch *c);
 void fn_80147070(void *a);
-void fn_80066724(BloodGush *o, int a);
+void Entity_set_enabled(BloodGush *o, int a);
 void fn_800668a0(BloodGush *o);
 u8 fn_80066434(BloodGush *o);
 }
@@ -157,7 +157,7 @@ extern "C" void fn_801bebd4(BloodGush *o)
                 o->vf12c(o->victim, 0);
                 o->state = 0;
                 o->victim = NULL;
-                fn_80066724(o, 0);
+                Entity_set_enabled(o, 0);
                 fn_800668a0(o);
             } else {
                 o->state = 0;

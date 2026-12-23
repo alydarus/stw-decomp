@@ -25,7 +25,7 @@ void fn_800cc378(void *, void *);
 void fn_80061198(Q2 *);
 void fn_800611d4(Q2 *);
 void *fn_8006a218(void *, int);
-void fn_80066724(void *, u8);
+void Entity_set_enabled(void *, u8);
 }
 static inline void B(unsigned int i) {
     Q *q = &(*(Q **)D_8038d280)[i];
@@ -105,8 +105,8 @@ void O::Reset() {
         fn_80061198(q);
         fn_800611d4(q);
     }
-    fn_80066724(this, 1);
+    Entity_set_enabled(this, 1);
     x1b1 = 0;
-    fn_80066724(fn_8006a218(D_8035b330, xe4), 0);
+    Entity_set_enabled(fn_8006a218(D_8035b330, xe4), 0);
     fn_8018fe78();
 }

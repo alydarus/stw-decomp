@@ -40,11 +40,11 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-M2C_UNK fn_80066724(char **, M2C_UNK);
+M2C_UNK Entity_set_enabled(char **, M2C_UNK);
 
 void fn_801788fc(char **arg0) {
     ((VT *)arg0)->v35();
-    fn_80066724(arg0, 0);
+    Entity_set_enabled(arg0, 0);
 }
 
 }

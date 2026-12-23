@@ -25,13 +25,13 @@ struct Entity_8032C0F4 {    /* a place where characters come into the world; con
     void Reset(Actor *, u8 atOnce);    /* the actor is passed (0x80206500) and not read */
 };
 extern char D_80358f58[];    /* the character manager */
-extern "C" void fn_80066724(Entity_8032C0F4 *, int on);    /* switches the entity on or off */
+extern "C" void Entity_set_enabled(Entity_8032C0F4 *, int on);    /* switches the entity on or off */
 extern "C" void fn_80172764(Spawner *, Actor *);           /* the spawner forgets the actor */
 extern "C" void fn_8005c168(void *, Actor *, int type, int);
 extern "C" void fn_8005c25c(void *, Actor *, int type);
 inline void Entity_8032C0F4::RemoveActor(u8 atOnce) {
     if (actor) {
-        fn_80066724(this, 0);
+        Entity_set_enabled(this, 0);
         if (spawner) fn_80172764(spawner, actor);
         if (atOnce) fn_8005c168(D_80358f58, actor, actor->char_type, 1);
         else fn_8005c25c(D_80358f58, actor, info->type);
@@ -39,6 +39,6 @@ inline void Entity_8032C0F4::RemoveActor(u8 atOnce) {
     }
 }
 void Entity_8032C0F4::Reset(Actor *, u8 atOnce) {
-    fn_80066724(this, 0);
+    Entity_set_enabled(this, 0);
     if (spawner) RemoveActor(atOnce);
 }

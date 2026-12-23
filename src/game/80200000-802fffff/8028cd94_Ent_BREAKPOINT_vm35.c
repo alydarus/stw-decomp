@@ -22,13 +22,13 @@ typedef struct Entity_8033FC90 {
     Script *script;
     u32 targets[10];
 } Entity_8033FC90;
-void fn_80066724(Entity_8033FC90 *, u8);
+void Entity_set_enabled(Entity_8033FC90 *, u8);
 
 u8 *fn_8028cd94(Entity_8033FC90 *e, u8 *from) {
     e->state = from[0];
     e->triggers = from[1];
     e->x35 = 0;
-    fn_80066724(e, from[2] != 0);
+    Entity_set_enabled(e, from[2] != 0);
     e->x35 = 1;
     return from + 3;
 }

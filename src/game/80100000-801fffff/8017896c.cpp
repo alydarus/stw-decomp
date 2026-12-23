@@ -104,7 +104,7 @@ extern "C" void fn_80055cc4(O *);
 extern "C" void fn_80058058(char *, int, int, int, int, int, int);
 extern "C" void fn_800570d8(XB *);
 extern "C" void fn_80066f40(char *, u16, Ent *);
-extern "C" void fn_80066724(S *, int);
+extern "C" void Entity_set_enabled(S *, int);
 extern "C" void fn_80214f50(char *, V4 *, int, float, float);
 extern "C" void fn_8017896c(S *s, Ent *e) {
     O *o;
@@ -238,7 +238,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
     }
     if (s->x4) fn_80066f40(D_8035b330, s->x4, e);
     if (!s->xb0) {
-        fn_80066724(s, 0);
+        Entity_set_enabled(s, 0);
         set3__((float *)&v.x, s->xb4 + sda2_m5814, s->xb8 + sda2_m5810, s->xbc + sda2_m5814);
         fn_80214f50(sda_m69c0 + 0x1c8, &v, 0, sda2_m5814, sda2_m5814);
     }

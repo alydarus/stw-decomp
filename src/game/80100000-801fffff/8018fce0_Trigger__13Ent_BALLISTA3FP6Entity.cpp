@@ -38,7 +38,7 @@ extern "C" void fn_80224024(char *, V3 *, float);
 extern "C" void fn_800714f0(void *, V3 *, int, V3 *, int, int, int, float);
 extern "C" void fn_800668a0(Ent_BALLISTA3 *);
 extern "C" void *fn_8006a218(D *, int);
-extern "C" void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 extern "C" void fn_8018fe78(Ent_BALLISTA3 *);
 void Ent_BALLISTA3::Trigger(Entity *) {
     V3 t;
@@ -51,7 +51,7 @@ void Ent_BALLISTA3::Trigger(Entity *) {
     fn_800714f0(sda_m7538, &pos, 0x64, &t, 1, 0, 0, 5.0f);
     hidden = 1;
     fn_800668a0(this);
-    fn_80066724(fn_8006a218(&D_8035b330, xe4), 1);
+    Entity_set_enabled(fn_8006a218(&D_8035b330, xe4), 1);
     if (xe8) {
         E *e = &D_8038d280[0][x1b4];
         e->x54 = 0;

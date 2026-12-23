@@ -40,7 +40,7 @@ extern char *sda_m7504;
 extern float sda_m7528;
 extern "C" {
 u8 fn_80066434(Ent_VOICEOVER *);
-void fn_80066724(Ent_VOICEOVER *, int);
+void Entity_set_enabled(Ent_VOICEOVER *, int);
 void fn_80066840(Ent_VOICEOVER *);
 void fn_800668a0(Ent_VOICEOVER *);
 void fn_800cd48c(char *, int, int, u32, float);
@@ -52,7 +52,7 @@ extern "C" void fn_801d1bf0(Ent_VOICEOVER *voiceover) {
     if (fn_80066434(voiceover) && !voiceover->active) {
         if (sda_m6888 == 0) sda_m6888 = voiceover;
         if (sda_m6888 != voiceover && sda_m6888->priority < voiceover->priority) {
-            fn_80066724(sda_m6888, 0);
+            Entity_set_enabled(sda_m6888, 0);
             sda_m6888 = voiceover;
         }
         voiceover->frame = 0;

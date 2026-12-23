@@ -170,7 +170,7 @@ Spawner *EntityManager_get_scripted_master(char *, u32);
 void strncpy(char *, char *, int);
 void strcpy(char *, char *);
 u8 fn_80066434(Spawner *);
-void fn_80066724(Spawner *, int);
+void Entity_set_enabled(Spawner *, int);
 }
 /* a getter of its own: the DOL reads the flag byte again for it (0x800eb078) */
 static inline u8 IsBlocked(const Fighter *f) { return f->x233.b0; }
@@ -555,7 +555,7 @@ extern "C" int fn_800eace0(DebugMenu *menu, int id) {
     }
     if (item >= FirstSpawn && item < NextPage) {
         Spawner *o = EntityManager_get_scripted_master(D_8035b330, menu->firstSpawn + item - FirstSpawn);
-        fn_80066724(o, fn_80066434(o) ? 0 : 1);
+        Entity_set_enabled(o, fn_80066434(o) ? 0 : 1);
     }
     if (item == Star) menu->on[Star] = 0;
     return 1;

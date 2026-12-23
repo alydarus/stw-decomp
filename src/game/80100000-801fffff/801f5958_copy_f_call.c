@@ -10,9 +10,9 @@ typedef struct Stopwatch {
     f32 time;
 } Stopwatch;
 
-void fn_80066724(Stopwatch *, s32);
+void Entity_set_enabled(Stopwatch *, s32);
 
 void fn_801f5958(Stopwatch *watch) {
     watch->time = watch->initialTime;
-    fn_80066724(watch, 1);
+    Entity_set_enabled(watch, 1);
 }

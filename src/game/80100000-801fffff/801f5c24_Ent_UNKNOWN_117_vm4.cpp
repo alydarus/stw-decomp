@@ -4,9 +4,9 @@
 
 typedef float f32;
 struct StopWatch { char p0[0x20]; f32 length, left; };
-extern "C" void fn_80066724(StopWatch *, int on);    /* switches an entity on or off */
+extern "C" void Entity_set_enabled(StopWatch *, int on);    /* switches an entity on or off */
 /* vtable 0x803320C8, slot +0x10 */
 extern "C" void fn_801f5c24(StopWatch *w) {
     w->left = w->length;
-    fn_80066724(w, 0);
+    Entity_set_enabled(w, 0);
 }

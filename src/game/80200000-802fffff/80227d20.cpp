@@ -17,7 +17,7 @@ extern "C" {
 extern char D_8038d280[];
 extern char D_8035b330[];
 void *fn_8006a218(void *, void *);
-void fn_80066724(void *, u8);
+void Entity_set_enabled(void *, u8);
 void fn_800d8e54(Q *, int);
 void fn_800d906c(Q *);
 void fn_800d9660(Q *);
@@ -52,7 +52,7 @@ struct O {
     u8 *Msg(u8 *m);
 };
 u8 *O::Msg(u8 *m) {
-    if (x38) fn_80066724(fn_8006a218(D_8035b330, x38), m[0] != 0);
+    if (x38) Entity_set_enabled(fn_8006a218(D_8035b330, x38), m[0] != 0);
     switch (m[1]) {
     case 0: break;
     case 1: A(); break;

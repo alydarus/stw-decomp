@@ -51,7 +51,7 @@ struct O {
 extern "C" Vec D_8038d280;
 extern "C" char D_8035b330[];
 extern "C" void *fn_8006a218(void *, int);
-extern "C" void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 extern "C" u8 fn_80066434(O *);
 extern "C" void fn_800d9660(E *);
 extern "C" void fn_8015f5b0(H **);
@@ -67,9 +67,9 @@ void fn_8022c9f0(O *o) {
     float w;
     o->x78 = -1;
     o->x74 = -1;
-    fn_80066724(fn_8006a218(D_8035b330, o->x58), 0);
-    fn_80066724(fn_8006a218(D_8035b330, o->x5c), 0);
-    fn_80066724(fn_8006a218(D_8035b330, o->x60), 0);
+    Entity_set_enabled(fn_8006a218(D_8035b330, o->x58), 0);
+    Entity_set_enabled(fn_8006a218(D_8035b330, o->x5c), 0);
+    Entity_set_enabled(fn_8006a218(D_8035b330, o->x60), 0);
     o->x7c = 1;
     if (o->x84) {
         if (fn_80066434(o)) {

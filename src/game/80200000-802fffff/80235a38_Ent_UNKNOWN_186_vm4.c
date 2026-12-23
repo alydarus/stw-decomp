@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char D_8035B330[];
 extern char D_803C2E54[];
-M2C_UNK fn_80066724(char *, M2C_UNK);
+M2C_UNK Entity_set_enabled(char *, M2C_UNK);
 char *fn_8006a38c(M2C_UNK, s32);
 
 void fn_80235a38(char *arg0) {
@@ -14,5 +14,5 @@ void fn_80235a38(char *arg0) {
     if (((u8) M2C_FIELD(((M2C_FIELD(M2C_FIELD(temp_r3, char **, 0x80), s32 *, 0x1C) * 0x84) + ((s32)D_803C2E54)), u8 *, 0x65) != 8) && ((s32) M2C_FIELD(temp_r3, s32 *, 0x74) != 1)) {
         var_r4 = 0;
     }
-    fn_80066724(arg0, var_r4);
+    Entity_set_enabled(arg0, var_r4);
 }

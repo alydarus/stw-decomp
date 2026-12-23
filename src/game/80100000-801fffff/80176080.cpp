@@ -35,16 +35,16 @@ struct B {
 };
 struct A { char p[0x14]; unsigned int x14; };
 extern "C" {
-void fn_80066724(B *, int);
+void Entity_set_enabled(B *, int);
 unsigned char fn_80066434(B *);
 }
 extern "C" void fn_80176080(A *a, int u, B *b) {
     switch (a->x14) {
-    case 0: fn_80066724(b, 1); break;
-    case 1: fn_80066724(b, 0); break;
+    case 0: Entity_set_enabled(b, 1); break;
+    case 1: Entity_set_enabled(b, 0); break;
     case 2:
-        if (fn_80066434(b)) fn_80066724(b, 0);
-        else fn_80066724(b, 1);
+        if (fn_80066434(b)) Entity_set_enabled(b, 0);
+        else Entity_set_enabled(b, 1);
         break;
     case 3: b->v10(); break;
     case 4: b->v11(); break;

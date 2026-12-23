@@ -58,7 +58,7 @@ extern char D_8035b330[];
 void fn_80045b0c(Actor *, ActorState *);
 void fn_80172440(Entity *, int);
 void fn_8005fe0c(int, Vec4 *);
-void fn_80066724(Entity *, int);
+void Entity_set_enabled(Entity *, int);
 Actor *fn_8005bf10(char *, int, Vec4 *);
 int fn_802cd17c(const char *, const char *);
 void fn_80044034(Actor *, s8, Item **);
@@ -110,7 +110,7 @@ void fn_80172270(Entity *e, const Vec4 *p, f32 angle)
     v.y += 0.25f;
     fn_8005fe0c(sda_m7538, &v);
     e->pos = v;
-    fn_80066724(e, 1);
+    Entity_set_enabled(e, 1);
     e->x7c = 0;
     e->actor = fn_8005bf10(D_80358f58, e->info->type, &e->pos);
     Item *item = FindUnnamed(e);

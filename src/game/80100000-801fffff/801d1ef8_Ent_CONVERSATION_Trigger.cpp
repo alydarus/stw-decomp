@@ -45,21 +45,21 @@ struct Ent_CONVERSATION : Entity {
 struct EntityManager;
 extern "C" EntityManager D_8035b330;
 extern "C" u8 fn_80066434(Entity *);              /* is it switched on */
-extern "C" void fn_80066724(Entity *, int on);    /* switches it on or off */
+extern "C" void Entity_set_enabled(Entity *, int on);    /* switches it on or off */
 extern "C" void fn_80066f40(EntityManager *, int id, Entity *by);    /* triggers the entity with that id */
 void Ent_CONVERSATION::Trigger(Entity *by) {
     if (by && by->IsVoiceOver()) {
         VoiceOver *voice = (VoiceOver *)by;
         if (voice->next == voice->id && voice->next == x6) {
-            fn_80066724(this, 0);
+            Entity_set_enabled(this, 0);
             if (last != 0xffffffff) fn_80066f40(&D_8035b330, last, this);
         } else if (current != voice->next) {
             if (voice->next != 0) {
                 current = voice->next;
                 fn_80066f40(&D_8035b330, voice->next, this);
-                fn_80066724(this, 1);
+                Entity_set_enabled(this, 1);
             } else {
-                fn_80066724(this, 0);
+                Entity_set_enabled(this, 0);
             }
         } else {
             current = 0xffffffff;
@@ -67,8 +67,8 @@ void Ent_CONVERSATION::Trigger(Entity *by) {
     } else if (!fn_80066434(this)) {
         current = first;
         fn_80066f40(&D_8035b330, first, this);
-        fn_80066724(this, 1);
+        Entity_set_enabled(this, 1);
     } else {
-        fn_80066724(this, 0);
+        Entity_set_enabled(this, 0);
     }
 }

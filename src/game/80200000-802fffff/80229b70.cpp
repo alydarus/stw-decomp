@@ -48,7 +48,7 @@ extern "C" int sda_m70d8;
 extern "C" void fn_80061198(E0 *);
 extern "C" void fn_800611d4(E0 *);
 extern "C" void fn_8006120c(E0 *, int);
-extern "C" void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 extern "C" void fn_800d9660(O *);
 extern "C" void fn_8015f5b0(Obj **);
 extern "C" u8 fn_80066434(A *);
@@ -75,18 +75,18 @@ extern "C" void fn_80229b70(A *a) {
         a->xe0->x65 = 1;
         fn_80061198(a->xe0);
         fn_800611d4(a->xe0);
-        fn_80066724(a->xec, 0);
-        if (a->xb0 == 8) fn_80066724(a->xf0, 0);
+        Entity_set_enabled(a->xec, 0);
+        if (a->xb0 == 8) Entity_set_enabled(a->xf0, 0);
         break;
     case 2:
         a->xe0->x65 = 0;
-        fn_80066724(a->xec, 1);
+        Entity_set_enabled(a->xec, 1);
         kick(&D_8038d280.arr[a->xe4]);
-        if (a->xb0 == 8) fn_80066724(a->xf0, 0);
+        if (a->xb0 == 8) Entity_set_enabled(a->xf0, 0);
         break;
     case 3:
-        fn_80066724(a->xec, 0);
-        if (a->xb0 == 8) fn_80066724(a->xf0, 0);
+        Entity_set_enabled(a->xec, 0);
+        if (a->xb0 == 8) Entity_set_enabled(a->xf0, 0);
         a->xe0->x65 = 1;
         fn_80061198(a->xe0);
         fn_800611d4(a->xe0);
@@ -94,14 +94,14 @@ extern "C" void fn_80229b70(A *a) {
         break;
     case 4:
         a->xe0->x65 = 0;
-        fn_80066724(a->xec, 0);
-        fn_80066724(a->xf0, 1);
+        Entity_set_enabled(a->xec, 0);
+        Entity_set_enabled(a->xf0, 1);
         kick(&D_8038d280.arr[a->xe8]);
         break;
     case 6:
         a->xe0->x65 = 0;
-        fn_80066724(a->xec, 0);
-        if (a->xb0 == 8) fn_80066724(a->xf0, 0);
+        Entity_set_enabled(a->xec, 0);
+        if (a->xb0 == 8) Entity_set_enabled(a->xf0, 0);
         break;
     }
     if (a->xfc == 6 || !fn_80066434(a)) fn_800dc820(&sda_m70d8, a->xd8, a->xdc);

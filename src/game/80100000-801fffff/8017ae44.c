@@ -8,7 +8,7 @@ typedef struct { char p[0x28]; F *x28; u32 x2c; } O;
 extern void *sda_m6a54;
 extern u8 fn_8017b204(O *, u32);
 extern void fn_80193e28(void *, int *);
-extern void fn_80066724(F *, int);
+extern void Entity_set_enabled(F *, int);
 /* [FD2g] the bit mask lives in a function-level local (mm, declared after e) reached through a pointer parameter, and the j loop is its own inline: colour order j, k, e, mask (DOL r25, r24, r23, r22) */
 static inline void clr(F *e, u32 k, int *pm) {
     for (; k < 3; k++) {
@@ -24,7 +24,7 @@ static inline void chk(F *e, int *pm) {
                 for (j = 0; j < 3; j++) {
                     if (e->b14 & (1 << j)) {
                         clr(e, 0, pm);
-                        if (e->b14 == 0) fn_80066724(e, 0);
+                        if (e->b14 == 0) Entity_set_enabled(e, 0);
                     }
                 }
 }

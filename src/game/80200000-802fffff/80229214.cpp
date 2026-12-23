@@ -26,7 +26,7 @@ extern char sda_m6630[4];
 extern int sda_m64c0;
 void fn_80229b48(Item *, char *);
 void fn_801780bc(void *, char *);
-void fn_80066724(void *, int);
+void Entity_set_enabled(void *, int);
 int fn_80206140(char *, int, int);
 void fn_8006a8f0(World *, Item *, char *, int, int, int, int, u16, int);
 void fn_800666e8(Item *, Item *);
@@ -41,7 +41,7 @@ void fn_80229214(Item *o) {
         fn_80229b48(o, sda_m7c60);
         if (o->model) {
             fn_801780bc(o->model, o->position);
-            fn_80066724(o->model, 1);
+            Entity_set_enabled(o->model, 1);
         } else if (HasEffect24(o)) {
             u8 done = 0;
             if (sda_m64c0 > 0) {

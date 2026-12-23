@@ -10,7 +10,7 @@ struct Ent_SHOOTER;
 struct Listener { virtual void notify(Character *target, f32 *time, f32 weight); };
 struct KillzoneLink { Character *owner; Character *target; Listener *listener; Ent_SHOOTER *shooter; };
 struct Ent_KILLZONE { char p0[0x304]; KillzoneLink **links; u32 link_count; };
-extern "C" void fn_801d4bf8(Ent_SHOOTER *shooter);
+extern "C" void FUN_801d4bf8(Ent_SHOOTER *shooter);
 
 extern "C" void fn_801d3b78(Ent_KILLZONE *killzone, Character *target) {
     KillzoneLink *link;
@@ -22,7 +22,7 @@ extern "C" void fn_801d3b78(Ent_KILLZONE *killzone, Character *target) {
             if (listener) {
                 listener->notify(0, 0, 0.0f);
             } else {
-                fn_801d4bf8(link->shooter);
+                FUN_801d4bf8(link->shooter);
             }
             link->target = 0;
         }

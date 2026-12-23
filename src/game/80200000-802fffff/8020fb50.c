@@ -12,7 +12,7 @@ typedef struct R8 { char p[8]; } R8;
 extern R8 sda_m6630;
 extern void fn_80210020(O *, float, float);
 extern void fn_8020fed8(O *, float);
-extern void fn_80066724(void *, int);
+extern void Entity_set_enabled(void *, int);
 extern u8 fn_8020f668(void *, float);
 extern u8 fn_80194268(void *, int);
 extern void fn_80194014(void *, int *, int);
@@ -55,7 +55,7 @@ int fn_8020fb50(O *o, float dt) {
             o->x5c = 6.0f;
             o->x4c = 0.25f;
             o->x48 = 0.25f;
-            fn_80066724(o->x14, 1);
+            Entity_set_enabled(o->x14, 1);
             o->x4 = 3;
         }
         break;

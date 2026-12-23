@@ -15,7 +15,7 @@ extern TB tbl;
 u8 fn_800669d8(S *);
 void fn_80066840(S *);
 void *fn_8006a218(char *, int);
-void fn_80066724(void *, int);
+extern "C" void Entity_set_enabled(void *, int);
 void fn_8015a14c(int, float *, int);
 void fn_801806d4(int *, int, int);
 void fn_80180b20(int *, float *);
@@ -28,9 +28,9 @@ void fn_8022cca8(S *s) {
                 s->v70 = 0.0f;
                 fn_80066840(s);
             } else {
-                fn_80066724(fn_8006a218(D_8035B330, s->m58), 1);
-                fn_80066724(fn_8006a218(D_8035B330, s->m5c), 1);
-                fn_80066724(fn_8006a218(D_8035B330, s->m60), 1);
+                Entity_set_enabled(fn_8006a218(D_8035B330, s->m58), 1);
+                Entity_set_enabled(fn_8006a218(D_8035B330, s->m5c), 1);
+                Entity_set_enabled(fn_8006a218(D_8035B330, s->m60), 1);
                 fn_8015a14c(0x3c, &s->pos44, 0);
                 if (!s->cc) fn_801806d4(&s->c8, 0x3d, 0);
                 if (s->cc) fn_80180b20(&s->c8, &s->pos44);

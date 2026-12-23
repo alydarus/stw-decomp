@@ -33,7 +33,7 @@ struct O_801d0418 {
 extern EntityManager D_8035b330;
 
 extern "C" {
-void fn_801d0594(O_801d0418 *o, K_801d0418 *k);
+void FUN_801d0594(O_801d0418 *o, K_801d0418 *k);
 void fn_801d05b8(O_801d0418 *o, K_801d0418 *k);
 void fn_80066f40(EntityManager *m, int idx, void *arg);
 }
@@ -42,7 +42,7 @@ extern "C" void fn_801d0418(O_801d0418 *o, K_801d0418 *k, u8 flag)
 {
     if (includes_group(k->alliance_group, o->group)) {
         if (flag) {
-            fn_801d0594(o, k);
+            FUN_801d0594(o, k);
             if (!o->x90) {
                 fn_80066f40(&D_8035b330, o->x94, o);
                 o->x90 = 1;

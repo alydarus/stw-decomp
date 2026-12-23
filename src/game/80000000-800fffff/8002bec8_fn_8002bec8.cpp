@@ -50,7 +50,7 @@ extern E8 D_80385940[];
 extern E8 D_80385970[];
 extern void *sda_m7538;
 u8 fn_801ee234(PowerState *power);
-u8 fn_8007971c(int button);
+u8 FUN_8007971c(int button);
 u8 fn_80079538(int button);
 u8 fn_801ede04(PowerState *power);
 void fn_80021cc4(Activity *a);
@@ -98,7 +98,7 @@ static inline u8 pressed_c(Pad **p)
 extern "C" u8 fn_8002bec8(Ctl *s)
 {
     if (fn_801ee234(s->owner->power)) return 0;
-    if (fn_8007971c(*s->input->pad->x0) && (s16)s->owner->progress->arrows) {
+    if (FUN_8007971c(*s->input->pad->x0) && (s16)s->owner->progress->arrows) {
         Ch *e = s->owner;
         u8 rage;
         u8 found;
