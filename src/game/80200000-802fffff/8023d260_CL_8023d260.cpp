@@ -1,26 +1,70 @@
-/* CL_8023d260 @ 8023d260  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* CL_8023d260 @ 8023d260  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC door table 8033d2b8 has 8023d604 and 8023d648 at +0x1c/+0x20.
+   8023d09c halts the same 0xa4-byte rigid bodies and resets the flags.
+   8023d350 tests +0xa2 to force closing. 8023d6a4/8023d6f4 count
+   occupants at +0xa8. */
 //CPP
 #include "match/ctx.h"
-struct VT0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual u8 v6(); char pad[0xa0]; u8 b0, b1, b2; char p[5]; int f8; };
-struct E { char p0[8]; VT0 *obj; char pc[0x48]; u8 b54, b55; char p56[0x4e]; };
+
+struct Sound {
+    virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18();
+    virtual void v1c();
+    virtual u8 v20();
+};
+
+struct RigidBody {
+    char pad0[8];
+    Sound *sound;
+    char padC[0x54 - 0xc];
+    u8 active, moving;
+    char pad56[0xa4 - 0x56];
+};
+
+struct RigidBodies {
+    RigidBody *body;
+    int count;
+    int x8[8];
+};
+
+struct Door {
+    virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18();
+    virtual void v1c();
+    virtual void v20();
+
+    char pad4[0x98 - 4];
+    int openBody, closeBody;
+    u8 open, moving, forceClose;
+    char padA3[0xa8 - 0xa3];
+    u32 inside;
+};
+
 extern "C" {
-extern char D_8038D280[];
-u8 fn_80066434(void *);
-void fn_800d9660(E *);
+extern RigidBodies D_8038D280;
+u8 fn_80066434(Door *);
+void fn_800d9660(RigidBody *);
 }
-extern "C" void fn_8023d260(char *t) {
-    E *e;
-    *(u8 *)(t + 0xa0) = 0;
-    *(u8 *)(t + 0xa1) = 0;
-    *(u8 *)(t + 0xa2) = 0;
-    *(int *)(t + 0xa8) = 0;
-    fn_800d9660(&(*(E **)D_8038D280)[*(int *)(t + 0x98)]);
-    e = &(*(E **)D_8038D280)[*(int *)(t + 0x9c)];
-    e->b54 = 0;
-    e->b55 = 0;
-    if (e->obj) {
-        if (e->obj->v6()) e->obj->v5();
+
+extern "C" void fn_8023d260(Door *door)
+{
+    RigidBody *close;
+
+    door->open = 0;
+    door->moving = 0;
+    door->forceClose = 0;
+    door->inside = 0;
+    fn_800d9660(&D_8038D280.body[door->openBody]);
+
+    close = &D_8038D280.body[door->closeBody];
+    close->active = 0;
+    close->moving = 0;
+    if (close->sound) {
+        if (close->sound->v20())
+            close->sound->v1c();
     }
-    if (fn_80066434(t)) ((VT0 *)t)->v5();
-    else ((VT0 *)t)->v6();
+    if (fn_80066434(door))
+        door->v1c();
+    else
+        door->v20();
 }

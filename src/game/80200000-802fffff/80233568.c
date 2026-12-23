@@ -1,23 +1,41 @@
-/* 80233568 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80233568 */
+/* 80233568 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80233568; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8033bf90 names entity_classes_shrine.cpp. 80232d0c initializes
+   +0x54 from the duration at +0x56. 802332a4 decrements this timer
+   and collects when it reaches zero.
+   800dc820 and 800dc870 iterate count groups from first. 802336ac
+   selects the same two ranges according to whether the timer has expired. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef struct { char p[0x38]; void *x38; void *x3c; void *x40; void *x44; char p48[0x54 - 0x48]; u16 h54; } O;
+
+typedef struct {
+    int first;
+    u32 count;
+} GroupRange;
+
+typedef struct {
+    char pad0[0x38];
+    GroupRange timerRunning;
+    GroupRange timerExpired;
+    char pad48[0x54 - 0x48];
+    u16 timer;
+} Shrine;
+
 extern int sda_m70d8;
-extern u8 fn_800665b0(O *);
-extern void fn_800dc870(void *, void *, void *);
-extern void fn_800dc820(void *, void *, void *);
-void fn_80233568(O *o) {
-    if (fn_800665b0(o)) {
-        if (o->h54 != 0) {
-            fn_800dc870(&sda_m70d8, o->x38, o->x3c);
-            fn_800dc820(&sda_m70d8, o->x40, o->x44);
+extern u8 fn_800665b0(Shrine *);
+extern void fn_800dc870(void *, int, u32);
+extern void fn_800dc820(void *, int, u32);
+
+void fn_80233568(Shrine *shrine)
+{
+    if (fn_800665b0(shrine)) {
+        if (shrine->timer != 0) {
+            fn_800dc870(&sda_m70d8, shrine->timerRunning.first, shrine->timerRunning.count);
+            fn_800dc820(&sda_m70d8, shrine->timerExpired.first, shrine->timerExpired.count);
         } else {
-            fn_800dc820(&sda_m70d8, o->x38, o->x3c);
-            fn_800dc870(&sda_m70d8, o->x40, o->x44);
+            fn_800dc820(&sda_m70d8, shrine->timerRunning.first, shrine->timerRunning.count);
+            fn_800dc870(&sda_m70d8, shrine->timerExpired.first, shrine->timerExpired.count);
         }
     } else {
-        fn_800dc820(&sda_m70d8, o->x38, o->x3c);
-        fn_800dc820(&sda_m70d8, o->x40, o->x44);
+        fn_800dc820(&sda_m70d8, shrine->timerRunning.first, shrine->timerRunning.count);
+        fn_800dc820(&sda_m70d8, shrine->timerExpired.first, shrine->timerExpired.count);
     }
 }
