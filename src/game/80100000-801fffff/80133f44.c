@@ -1,26 +1,31 @@
-/* 80133f44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80133f44 */
+/* 80133f44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80133f44; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 801340a8 saves the type 2 payload at +0x3c (checked by 80133144).
+ * GC 801265e4 validates the uid at Navigator +0x84 against +0x80. GC
+ * 8012b608 restores its state at +0xa4. Message layout follows MsgSlot
+ * and CombatManager in w6_types.h. GC 801341dc..801341fc reports a full
+ * ring (802fb328 + 0x172) then writes through a null slot, as in 80133d48. */
 #include "match/ctx.h"
-#include "match/ctx.h"
-#include "match/ctx.h"
-#include "match/ctx.h"
-#include "match/B/ringm.h"
-#define RING_POSTP(MGR, TYPE, MSG, SLOT) \
-    if (r_->pending & (TYPE)) { \
-        for (k_ = 0; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_]; \
-            if (t_->isfree == 0 && t_->type == (TYPE)) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } } } \
-    r_->pending |= (TYPE); i_ = r_->write; st_ = i_; \
-    do { (SLOT) = &r_->slot[i_]; \
-        if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; } \
-        i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
-    fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL; \
-    done_##SLOT:
-typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct E { int x0; int x4; u8 used; u8 x9; int type; int mask; } E;
-typedef struct Q { E e[10]; int pad; int cmask; int accum; s8 cur; u8 count; s8 start; } Q;
-typedef struct H { char p[8]; Q q; } H;
-typedef struct U { char p0[0x352]; BF x352; } U;
-typedef struct S { char p0[0x24]; U *x24; char *x28; void *x2c; char p30[0x80 - 0x30]; int x80; char p84[0xa4 - 0x84]; int xa4; } S;
-typedef struct O { char p0[0x1c]; int x1c; char p20[8]; H *x28; char p2c[4]; S *x30; char p34[8]; void *x3c; } O;
+
+typedef struct {
+    struct Character *sender;
+    int arg;
+    u8 is_free;
+    u8 flag;
+    char pa[2];
+    int type;
+    int listeners;
+} MsgSlot;
+
+typedef struct {
+    MsgSlot slot[10];
+    u32 posted;
+    int pump_mask;
+    int pump_bit;
+    s8 cursor;
+    u8 live;
+    s8 write;
+} MsgRing;
+
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fb328
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -30,74 +35,143 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
+extern void fn_8007bad8(const char *, ...);
+extern s32 debug_flush_stub(void);
 
-static inline int has(Q *q, int f) { f = q->cmask & f; return f; }
-static inline int Cur(Q *q) { return has(q, q->e[q->cur].type); }
+typedef struct {
+    char p0[8];
+    MsgRing ring;
+} CombatManager;
 
-static inline E *Find(Q *q) {
+typedef struct Character {
+    char p0[0x352];
+    u8 : 4, b08 : 1;
+} Character;
+
+typedef struct {
+    char pad[0x24];
+    Character *owner;
+    CombatManager *manager;
+    Character *target;
+    char pad30[0x80 - 0x30];
+    Character *handle_ptr;
+    u32 handle_uid;
+    char pad88[0xa4 - 0x88];
+    int state;
+} Navigator;
+
+typedef struct {
+    char p0[0x1c];
+    int moduleId;
+    char p20[8];
+    CombatManager *manager;
+    char p2c[4];
+    Navigator *navigator;
+    char p34[8];
+    Character *target;
+} Module;
+
+static inline int has(MsgRing *q, int f) { f = q->pump_mask & f; return f; }
+static inline int Cur(MsgRing *q) { return has(q, q->slot[q->cursor].type); }
+
+static inline MsgSlot *Find(MsgRing *q) {
     u8 again;
     do {
         again = 0;
-        while (q->e[q->cur].used) {
-            if (++q->cur == 10) q->cur = 0;
-            if (q->cur == q->start) return 0;
+        while (q->slot[q->cursor].is_free) {
+            if (++q->cursor == 10) q->cursor = 0;
+            if (q->cursor == q->write) return 0;
         }
         {
-            E *e = &q->e[q->cur];
-            if (e->mask & q->accum) {
+            MsgSlot *e = &q->slot[q->cursor];
+            if (e->listeners & q->pump_bit) {
                 again = 1;
-                e->used = 1;
+                e->is_free = 1;
                 e->type = 1;
-                e->x9 = 0;
-                q->count--;
+                e->flag = 0;
+                q->live--;
             } else {
-                e->mask |= q->accum;
+                e->listeners |= q->pump_bit;
                 if (!Cur(q)) {
                     again = 1;
-                    if (++q->cur == 10) q->cur = 0;
-                    if (q->cur == q->start) return 0;
+                    if (++q->cursor == 10) q->cursor = 0;
+                    if (q->cursor == q->write) return 0;
                 }
             }
         }
     } while (again);
-    return &q->e[q->cur];
+    return &q->slot[q->cursor];
 }
 
-static inline E *First(Q *q, int m) {
-    q->cur = q->start;
-    q->accum = m;
+static inline MsgSlot *First(MsgRing *q, int m) {
+    q->cursor = q->write;
+    q->pump_bit = m;
     return Find(q);
 }
 
-static inline E *Next(Q *q) {
-    if (++q->cur == 10) q->cur = 0;
-    if (q->cur == q->start) return 0;
+static inline MsgSlot *Next(MsgRing *q) {
+    if (++q->cursor == 10) q->cursor = 0;
+    if (q->cursor == q->write) return 0;
     return Find(q);
 }
 
-void fn_80133f44(O *o) {
-    E *ev;
-    for (ev = First(&o->x28->q, 1 << o->x1c); ev != 0; ev = Next(&o->x28->q)) {
+void fn_80133f44(Module *module) {
+    MsgSlot *ev;
+    for (ev = First(&module->manager->ring, 1 << module->moduleId);
+         ev != 0; ev = Next(&module->manager->ring)) {
         switch (ev->type) {
         case 2:
-            o->x3c = (void *)ev->x0;
-            if (o->x3c) {
-                S *x = o->x30;
-                if (x->x2c && x->xa4 != 8) {
-                    struct Ring *r_;
-                    struct Slot *s;
-                    s8 i_;
-                    s8 st_;
-                    s32 k_;
-                    r_ = (struct Ring *)(x->x28 + 8);
-                    RING_POSTP(x->x28, 0x800000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
-                    *(void **)s = x->x2c;
-                    s->sender = 2;
-                    s->flag = 1;
+            module->target = ev->sender;
+            if (module->target) {
+                Navigator *nav = module->navigator;
+                if (nav->target && nav->state != 8) {
+                    MsgRing *ring;
+                    MsgSlot *slot;
+                    s8 at, first;
+                    int k;
+                    ring = &nav->manager->ring;
+
+                    if (ring->posted & 0x800000) {
+                        for (k = 0; k < 10; k++) {
+                            MsgSlot *old = &ring->slot[k];
+                            if (!old->is_free && old->type == 0x800000) {
+                                old->is_free = 1;
+                                old->type = 1;
+                                old->flag = 0;
+                                ring->live--;
+                                break;
+                            }
+                        }
+                    }
+                    ring->posted |= 0x800000;
+                    at = ring->write;
+                    first = at;
+                    do {
+                        slot = &ring->slot[at];
+                        if (slot->is_free) {
+                            slot->is_free = 0;
+                            slot->flag = 0;
+                            slot->listeners = 0;
+                            slot->type = 0x800000;
+                            ring->live++;
+                            ring->write = at + 1;
+                            if (ring->write == 10) ring->write = 0;
+                            goto found;
+                        }
+                        at++;
+                        if (at == 10) at = 0;
+                    } while (at != first);
+                    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+                    debug_flush_stub();
+                    slot = NULL;
+                found:
+                    slot->sender = nav->target;
+                    slot->arg = 2;
+                    slot->flag = 1;
                 }
-                x->xa4 = 8;
-                x->x80 = 0;
-                x->x24->x352.b4 = 1;
+                nav->state = 8;
+                nav->handle_ptr = 0;
+                nav->owner->b08 = 1;
             }
         }
     }

@@ -1,55 +1,64 @@
-/* 801380ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801380ac */
-#include "match/ctx.h"
+/* 801380ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801380ac; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80137a28 checks both directions from the current slot using rangeSq.
+ * GC 80138374 writes the proximity bit at +0x44c. GC 800a1eec updates the
+ * distance at Tactics +0x6c + 0x14*i. GC 800a174c tests bit 0 of the same
+ * slot at +0x74 and returns the limited distance. GC 800a13dc reserves
+ * that bit for slot 1. See 80137a28 and 801384cc for the group weight. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { float x0; char p4[4]; u16 x8; char pa[0x14 - 0xa]; } Ent;
 typedef struct {
-    char p0[0x310];
-    char x310[0x37c - 0x310];
-    Ent e[8];
-} N;
-typedef struct { char p0[0x44c]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; } C;
+    char pad[8];
+    float distance;
+    char padc[4];
+    u16 taken;
+    char pad12[2];
+} Place;
+typedef struct { char pad[0x64]; Place place[8]; } Tactics;
+typedef struct { char pad[0x310]; Tactics tactics; } Body;
+typedef struct { char p0[0x44c]; u8 b0 : 1; u8 close : 1; u8 b2 : 1; } Character;
 typedef struct {
     char p0[0x2c];
-    C *x2c;
+    Character *owner;
     char p30[0x3c - 0x30];
-    N *x3c;
+    Body *body;
     char p40[0x68 - 0x40];
-    float x68;
-} O;
-extern float fn_800a174c(void *, u8, int, C *);
+    float weight;
+} TacticalModule;
+extern float fn_800a174c(Tactics *, u8, u8, Character *);
 extern float fn_80012ad0(float *);
 static inline u8 step(u8 cur, u8 tgt) {
-    u8 d = (tgt - cur) & 7;
-    if (d > 4) return (cur + 7) & 7;
-    if (d) return (cur + 1) & 7;
+    u8 delta = (tgt - cur) & 7;
+    if (delta > 4) return (cur + 7) & 7;
+    if (delta) return (cur + 1) & 7;
     return tgt;
 }
-u8 fn_801380ac(O *o, u8 cur, u8 tgt, float d) {
+u8 fn_801380ac(TacticalModule *o, u8 cur, u8 tgt, float rangeSq) {
     u8 i;
-    if (!o->x2c->b1 || o->x3c->e[cur].x0 <= 2.5f) return 1;
+    if (!o->owner->close || o->body->tactics.place[cur].distance <= 2.5f) return 1;
     i = cur;
-    if (d < 16.0f) {
+    if (rangeSq < 16.0f) {
         while (i != tgt) {
             float r;
             i = step(i, tgt);
-            if (o->x3c->e[i].x0 * o->x3c->e[i].x0 <= d) return 0;
-            r = fn_800a174c(o->x3c->x310, i, 1, o->x2c);
-            if (o->x3c->e[i].x8 & 1) {
-                float t = o->x68 - r;
+            if (o->body->tactics.place[i].distance * o->body->tactics.place[i].distance <= rangeSq) return 0;
+            r = fn_800a174c(&o->body->tactics, i, 1, o->owner);
+            if (o->body->tactics.place[i].taken & 1) {
+                float t = o->weight - r;
                 if (fn_80012ad0(&t) < 1.5f) return 0;
             }
         }
-    } else goto e2;
-    goto done;
-b2:
-            i = step(i, tgt);
-            if (o->x3c->e[i].x0 * o->x3c->e[i].x0 <= d) return 0;
-t2:
-    if (i != tgt) goto b2;
-done:
+    } else goto distant;
+    goto clear;
+
+nextPlace:
+    i = step(i, tgt);
+    if (o->body->tactics.place[i].distance * o->body->tactics.place[i].distance <= rangeSq)
+        return 0;
+checkTarget:
+    if (i != tgt) goto nextPlace;
+clear:
     return 1;
-e2:
-    goto t2;
+distant:
+    goto checkTarget;
 }
