@@ -8,6 +8,8 @@
 typedef unsigned char u8;
 typedef float f32;
 extern "C" void fn_80268d78(void *);
+extern "C" void fn_8020e424(void *);
+extern "C" void fn_8020da30(void *);
 extern "C" void fn_80258328(void);    /* frees the band that 802582cc makes */
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct Character;
@@ -26,21 +28,22 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 struct Skeleton { ~Skeleton(); };    /* 0x8003ba70 */
 struct Texture {
     int x0, x4, x8;
-    void Release();    /* 0x8020e424 */
+    void Release() { fn_8020e424(this); }
     ~Texture() { Release(); }
 };
-struct Mesh {
+struct Grid_8020d9e8 {
     char p0[0x218];
-    void Free();    /* 0x8020da30 */
-    ~Mesh();    /* 0x8020d9e8 */
+    void Free() { fn_8020da30(this); }
+    ~Grid_8020d9e8();
 };
+typedef Grid_8020d9e8 Mesh;    /* the class name is the one 8020d9e8 is defined with */
 struct ShadowMesh {    /* a class of its own: 0x80097164 tests its address before the inlined destructor */
     Mesh mesh;
     ~ShadowMesh() {}
 };
 /* empty base: its constructor 0x8009799c loads the shared textures ENV.TM2 and STONE once, its destructor 0x80097ac0 frees them */
-struct Base_8009799c {
-    ~Base_8009799c();
+struct SharedTextures {
+    ~SharedTextures();
 };
 struct Node_80316cc4 {
     int value, list;
@@ -50,7 +53,7 @@ struct Glow : Node_80316cc4 {    /* vtable 0x80316cd0 */
     char xc[0x48];
     virtual ~Glow() {}
 };
-struct AresKind : CharacterKind, Base_8009799c {    /* vtable 0x8031B238 */
+struct AresKind : CharacterKind, SharedTextures {    /* vtable 0x8031B238 */
     Texture body, extras;
     Mesh body_standard, extras_standard, body_shiney, extras_shiney;
     ShadowMesh shadow;

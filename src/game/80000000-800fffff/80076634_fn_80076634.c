@@ -4,7 +4,7 @@
    FUN_800a94a8 reads the u16 at entry+0x4 and calls through the table at batch+0xc with that index; the table length
    is not known, so it is a flexible array here.
    Xbox partner 0x185f10 has the same two loops with the inner one written in line. The inner loop is a helper on the
-   object: the sibling each_entry8 (0x80076b94) walks the same 57 entries of +0x7620, with another callee
+   object: the sibling Font_CreateSpriteLists (0x80076b94) walks the same 57 entries of +0x7620, with another callee
    (0x800a93c0), as a function of its own. Written
    as an inline here, its counter starts from a copy (li 0 then mr), as in the DOL; in the body of the outer loop the
    start is a plain li. The helper takes its name from its type and the member it walks (no symbol is known). */

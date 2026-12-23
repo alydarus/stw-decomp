@@ -1,6 +1,6 @@
 /* FUN_801dd9dc @ 801dd9dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * GC 801dd4cc gives link +0x18 and state +0x3a, aim_pose.h gives aim and yaw.
- * GC 801dda2c passes the x/z differences to atan2 (802d1ea0, double result rounded
+ * GC 801dda2c passes the x/z differences to fn_802d1ea0 (802d1ea0, double result rounded
  * by frsp) before 80023978 turns the owner. See character_generated.h for the positions. */
 #include "match/ctx.h"
 
@@ -27,7 +27,7 @@ typedef struct Activity {
 } Activity;
 
 void fn_80023978(Activity *, f32);
-double atan2(double, double);
+double fn_802d1ea0(double, double);
 
 void fn_801dd9dc(Activity *activity)
 {
@@ -39,7 +39,7 @@ void fn_801dd9dc(Activity *activity)
         if (link && ((state >> 3) & 1)) {
             Character *owner = activity->owner;
             f32 x = link->pos_x;
-            fn_80023978(activity, (f32)atan2(x - owner->pos_x, link->pos_z - owner->pos_z));
+            fn_80023978(activity, (f32)fn_802d1ea0(x - owner->pos_x, link->pos_z - owner->pos_z));
             return;
         }
     }

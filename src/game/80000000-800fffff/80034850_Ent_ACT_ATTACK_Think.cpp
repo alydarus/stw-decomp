@@ -22,7 +22,7 @@ struct O { char p[0x1c]; F8 f1c; char p1d[3]; C *x20; char p24[0x50 - 0x24]; uns
 extern A *sda_m6c50;
 extern T *sda_m7708;
 extern char D_8035b330[];
-extern G *fn_8006a218(char *, unsigned int);
+extern "C" G *fn_8006a218(char *, unsigned int);
 extern "C" {
 void fn_800e786c(A *, int, int, int);
 void fn_8001edc4(F8 *);

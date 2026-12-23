@@ -8,8 +8,8 @@
 typedef unsigned char u8;
 typedef signed char s8;
 static inline int rnd(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 #define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct A {
     D4(v0) D4(v1) D4(v2) D4(v3) D4(v4) D4(v5) D4(v6) D4(v7)
@@ -59,8 +59,8 @@ Ent_ACT_IDLE::Ent_ACT_IDLE(float r, float ang, int a, bool c) : D_803145bc(0xc) 
         n = rnd(ang / 6.2831855f);
         t = ang - 6.2831855f * (float)n;
         x = x64;
-        s = fn_802d17a8(t);
-        cs = fn_802d1d10(t);
+        s = cos(t);
+        cs = sin(t);
         x64 = x64 * s + x6c * cs;
         x6c = x * -cs + x6c * s;
     }

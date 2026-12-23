@@ -36,7 +36,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern void fn_8007bad8(const char *, ...);
-extern s32 debug_flush_stub(void);
+extern s32 fn_8007bb7c(void);
 
 typedef struct {
     char p0[8];
@@ -162,7 +162,7 @@ void fn_80133f44(Module *module) {
                         if (at == 10) at = 0;
                     } while (at != first);
                     fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-                    debug_flush_stub();
+                    fn_8007bb7c();
                     slot = NULL;
                 found:
                     slot->sender = nav->target;

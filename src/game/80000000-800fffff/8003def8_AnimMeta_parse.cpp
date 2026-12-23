@@ -1585,7 +1585,7 @@ struct BF30 { u8 f7 : 1; u8 v : 7; };
 struct BF3e { u8 f7 : 1; u8 pad : 7; };
 struct Anim { char pad0[4]; Vec3 *delta; char pad8[6]; u16 stride; char pad10[0x20 - 0x10]; f32 offset_x, offset_y, offset_z, offset_w; BF30 meta; u8 frames_to_impact, start_pain, end_pain; f32 len34; f32 impact_time; s8 weapon; s8 a3d; BF3e flags3e; };
 extern "C" {
-char *strstr(const char *, const char *);
+char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
 int fn_8003d9d0(Anim *, char *);
@@ -1629,7 +1629,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 static inline bool Find(const char *text, const char *key, const char *fmt, void *v) {
-    char *q = strstr(text, key);
+    char *q = fn_802cd05c(text, key);
     if (q != 0) {
         sscanf(q + strlen(key), fmt, v);
         return true;
@@ -1642,7 +1642,7 @@ extern "C" void AnimMeta_parse(Anim *a, char *text) {
     a->meta.f7 = 1;
     a->meta.v = 1;
     a->flags3e.f7 = 0;
-    bool uo = strstr(text, "USE_OFFSET_ONLY") != 0;
+    bool uo = fn_802cd05c(text, "USE_OFFSET_ONLY") != 0;
     if (uo) {
         f32 v[4];
         int fr, st, en;
@@ -1728,15 +1728,15 @@ extern "C" void AnimMeta_parse(Anim *a, char *text) {
         }
         a->impact_time = 0.05f * (f32)(u32)a->frames_to_impact;
         w = fn_8003d9d0(a, text);
-        if (strstr(text, "SHIELD_SPARTAN") != 0) {
+        if (fn_802cd05c(text, "SHIELD_SPARTAN") != 0) {
             sh = 0;
-        } else if (strstr(text, "SHIELD_GRUNT") != 0) {
+        } else if (fn_802cd05c(text, "SHIELD_GRUNT") != 0) {
             sh = 4;
-        } else if (strstr(text, "WEAPON_CRASSUS_RIGHT_FOOT") != 0) {
+        } else if (fn_802cd05c(text, "WEAPON_CRASSUS_RIGHT_FOOT") != 0) {
             sh = 5;
-        } else if (strstr(text, "WEAPON_LEGIONARY_RIGHT_FOOT") != 0) {
+        } else if (fn_802cd05c(text, "WEAPON_LEGIONARY_RIGHT_FOOT") != 0) {
             sh = 5;
-        } else if (strstr(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
+        } else if (fn_802cd05c(text, "WEAPON_ASSASSIN_RIGHT_FOOT") != 0) {
             sh = 5;
         } else {
             sh = 8;

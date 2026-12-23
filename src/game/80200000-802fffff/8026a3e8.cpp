@@ -54,7 +54,7 @@ struct V3 { float x, y, z; };
 struct S { int x0, x4, x8; V3 pos; float x18; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int x70; int x74; int x78; float x7c, x80; V3 v84; int x90; };
 struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j, k, l, m, n, o, q; };
 extern char D_80361bf8[];
-int EntityManager_find_text_database(char *, int);
+extern "C" int EntityManager_find_text_database(char *, int);
 int fn_8007675c(char *, int, int);
 void fn_801cfc58(void *, int, int);
 struct T { char p[0x38]; int x38; int x3c; };

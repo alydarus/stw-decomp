@@ -29,8 +29,8 @@ extern void fn_800440ec(E *, int, int);
 extern u8 fn_8022f76c(Q *);
 extern void fn_8001e9c0(S24 *, int, int);
 extern u8 fn_8022f000(Q *, V3 *, float *, void *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern u8 fn_800edea0(P2 *, V4 *, int, float);
 extern void fn_8001f218(S24 *, V3 *, int, int);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
@@ -46,12 +46,12 @@ static inline void fin(S *s) {
     fn_800440ec(e, e->x554, 1);
 }
 static inline void mk(v, x, y, z) V3 *v; float x, y, z; { v->x = x; v->y = y; v->z = z; }
-static inline float fs(float a) { return fn_802d17a8(a); }
-static inline float fc(float a) { return fn_802d1d10(a); }
+static inline float fs(float a) { return cos(a); }
+static inline float fc(float a) { return sin(a); }
 static inline void rot(V3 *v, float a) {
     float x = v->x;
     float sn = fs(a);
-    float cs = fn_802d1d10(a);
+    float cs = sin(a);
     v->x = v->x * sn + v->z * cs;
     v->z = x * -cs + v->z * sn;
 }

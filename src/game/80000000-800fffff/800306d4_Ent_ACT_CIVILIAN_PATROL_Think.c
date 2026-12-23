@@ -87,7 +87,7 @@ extern void fn_80066f40(char *, unsigned, A *);
 extern void fn_80030ecc(T *, A *);
 extern u8 fn_800edea0(char *, char *, f32, int);
 extern void fn_80030f30(T *);
-extern void fn_80030f3c(T *);
+extern void FUN_80030f3c(T *);
 extern void fn_80030f24(T *);
 extern void fn_8001fe58(S *, f32, int);
 extern int fn_80206140(int *, int, int);
@@ -230,7 +230,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       if (s->x8 != 5)
         fn_8001fe58(s, t->xb0, 0);
       else if (s->f0.a2)
-        fn_80030f3c(t);
+        FUN_80030f3c(t);
       break;
     case 5:
       s = &t->x20->s;

@@ -37,7 +37,7 @@ struct C_801f5344 { char pad0[0x1c]; C_801f5344(int); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
 extern char D_80361bf8[];
-int EntityManager_find_text_database(char *, int);
+extern "C" int EntityManager_find_text_database(char *, int);
 int fn_8007675c(char *, int, int);
 typedef struct S802720f8 {
     char p0[0x3c];

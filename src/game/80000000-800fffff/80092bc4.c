@@ -24,7 +24,7 @@ extern s8 sda_m7939;
 extern u8 *sda_m730c;
 extern u8 *sda_m7308;
 extern u8 sda_m7eb0;
-extern void fn_80097b68(T *, int, int, int);
+extern void __ct__13Kind_8031B168Fiii(T *, int, int, int);
 extern void idx_8020c7f8(Snd *);
 extern void fn_8008ed04(void *, int, char *);
 extern char *strcpy(char *, char *);
@@ -36,7 +36,7 @@ T *fn_80092bc4(T *p) {
     Cfg cfg;
     char a[0x80];
     char b[0x80];
-    fn_80097b68(p, 0x10, 1, 0);
+    __ct__13Kind_8031B168Fiii(p, 0x10, 1, 0);
     p->x50 = D_8031b648;
     p->x2c = D_8031b648 + 8;
     p->x30 = D_8031b648 + 0x14;

@@ -40,7 +40,7 @@ static const char *const pre_8030daf8[] = {
 struct T_80039b18 { char pad0[152]; T_80039b18(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void Ent_COMPOSITE_HEALTH_init(T_80039b18 *, int, int, int, int, int);
+extern "C" void Ent_COMPOSITE_HEALTH_init(T_80039b18 *, int, int, int, int, int);
 void fn_8002ecd4(T_80039b18 *, char *, char *);
 void fn_80172114(int, T_80039b18 *);
 typedef struct S80271ec0b {

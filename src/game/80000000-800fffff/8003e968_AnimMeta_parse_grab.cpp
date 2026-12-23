@@ -1575,7 +1575,7 @@ struct BF30 { u8 f7 : 1; u8 v : 7; };
 struct BF3e { u8 f7 : 1; u8 pad : 7; };
 struct Anim { char pad0[4]; Vec3 *delta; char pad8[6]; u16 stride; char pad10[0x20 - 0x10]; f32 offset_x, offset_y, offset_z, offset_w; BF30 meta; u8 frames_to_grab, start_grab, end_grab; f32 len34; f32 impact_time; u8 weapon; char pad3d; BF3e flags3e; };
 extern "C" {
-char *strstr(const char *, const char *);
+char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
 unsigned char fn_8003d9d0(Anim *, char *);
@@ -1613,7 +1613,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 static inline bool Find(const char *text, const char *key, const char *fmt, void *v) {
-    char *q = strstr(text, key);
+    char *q = fn_802cd05c(text, key);
     if (q != 0) {
         sscanf(q + strlen(key), fmt, v);
         return true;

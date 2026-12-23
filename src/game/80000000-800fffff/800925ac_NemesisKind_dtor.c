@@ -71,7 +71,7 @@ extern void fn_8020d9e8(SkinMesh *, int);  /* its destructor */
 extern void fn_80268d78(void *);           /* operator delete */
 extern void fn_8003ba70(void *, int);      /* ~Skeleton */
 extern void fn_8020e424(TextureFile *);
-extern void fn_80097ac0(TextureFile *, int);
+extern void __dt__14SharedTexturesFv(TextureFile *, int);
 
 NemesisKind *NemesisKind_dtor(NemesisKind *kind, short release) {
     SkinMesh *shadow, *second;
@@ -101,7 +101,7 @@ NemesisKind *NemesisKind_dtor(NemesisKind *kind, short release) {
         fn_8020d9e8(&kind->shiney, -1);
         fn_8020d9e8(&kind->standard, -1);
         if (&kind->textures != 0) fn_8020e424(&kind->textures);
-        fn_80097ac0(&kind->textures, 0);
+        __dt__14SharedTexturesFv(&kind->textures, 0);
         if (kind != 0) SetVtable(&kind->base, D_80316c4c);
         if (release > 0) fn_80268d78(kind);
     }

@@ -8,8 +8,8 @@ struct B30 { u8 a0 : 1, n : 7; };
 typedef struct { char p[0x30]; struct B30 f30; u8 frames_to_release; u8 pain_count; u8 pain_frame[4]; u8 weapon; } O;
 extern u8 fn_8003d9d0(O *, char *);
 extern char *fn_802cd05c(const char *, const char *);
-extern int fn_802cd3cc(const char *);
-extern int fn_802cc014(const char *, const char *, ...);
+extern int strlen(const char *);
+extern int sscanf(const char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802e04f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -1585,8 +1585,8 @@ static const char *earlierText[62] = {
 static inline u8 get(char **ps, const char *key, int *v) {
     *ps = fn_802cd05c(*ps, key);
     if (*ps) {
-        *ps = *ps + fn_802cd3cc(key);
-        fn_802cc014(*ps, "%d", v);
+        *ps = *ps + strlen(key);
+        sscanf(*ps, "%d", v);
         return 1;
     }
     return 0;
@@ -1594,7 +1594,7 @@ static inline u8 get(char **ps, const char *key, int *v) {
 static inline u8 get1(char *s, const char *key, int *v) {
     char *p = fn_802cd05c(s, key);
     if (p) {
-        fn_802cc014(p + fn_802cd3cc(key), "%d", v);
+        sscanf(p + strlen(key), "%d", v);
         return 1;
     }
     return 0;

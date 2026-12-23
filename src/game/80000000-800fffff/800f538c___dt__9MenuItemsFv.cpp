@@ -3,6 +3,7 @@
 //CPP
 #include "match/ctx.h"
 
+extern "C" void fn_800f43c4(void *);
 struct String {
     char *text;
     ~String();    /* 0x80007fb4 */
@@ -15,6 +16,6 @@ struct MenuItems {
     String name;
     MenuItemList items;
     virtual ~MenuItems();
-    void operator delete(void *);    /* 0x800f43c4 */
+    void operator delete(void *p) { fn_800f43c4(p); }
 };
 MenuItems::~MenuItems() {}

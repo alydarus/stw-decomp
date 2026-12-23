@@ -156,7 +156,7 @@ struct V0 { char p0[0xc]; virtual void f0(unsigned char); };
 struct V1 { char p0[8]; virtual void g0(); virtual int f1(void *); };
 extern int FUN_80007d68(const void *, const char *);
 extern int FUN_80007e84(int, int);
-extern int __ct__10UNI_STRINGFRC10UNI_STRING(const void *, int);
+extern "C" int __ct__10UNI_STRINGFRC10UNI_STRING(const void *, int);
 extern int FUN_80007fb4(const void *, int);
 extern int FUN_800081a0(int, int);
 extern int FUN_800081f0(const void *, const void *);

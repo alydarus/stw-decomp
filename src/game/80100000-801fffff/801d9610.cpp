@@ -4,7 +4,7 @@
  * queues the combat manager. See character_generated.h for combat_mgr at +0x548.
  * GC 801d974c loads slot +0xb0. GC 801d90c4 sets the reaction mode, target and timer.
  * GC 801d9654 and 801d9664 branch on the same bit. DOL 8047d6e4 = 0.0, 8047d6e0 = 2.5.
- * GC 801d9688/9718/97a8/9838 call T::f (801d9850). GC 801d9818 calls Rng_float.
+ * GC 801d9688/9718/97a8/9838 call T::f (801d9850). GC 801d9818 calls fn_80206100.
  * GC 801d9748..54 dispatch through the lookup result without a null check. */
 #include "match/ctx.h"
 
@@ -71,7 +71,7 @@ extern CombatManager *sda_m6c50;
 extern int D_80479650;
 void fn_800e786c(CombatManager *, int, int, int);
 void fn_8001edc4(Bits *);
-f32 Rng_float(int *);
+f32 fn_80206100(int *);
 void f__1TFv(Reaction *);
 }
 
@@ -127,7 +127,7 @@ extern "C" void fn_801d9610(Reaction *reaction)
             reaction->timer -= D_80360434[1];
             if (reaction->owner->state30c.b80 || reaction->owner->state30c.b20 ||
                 reaction->owner->state30c.b10) {
-                f32 r = Rng_float(&D_80479650);
+                f32 r = fn_80206100(&D_80479650);
                 reaction->timer = 2.5f * r + 2.5f;
             }
         }

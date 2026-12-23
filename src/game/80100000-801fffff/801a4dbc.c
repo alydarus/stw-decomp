@@ -22,7 +22,7 @@ extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
-void fn_801a5be0(void);
+void __dt__16Emitter_801a5b70Fv(void);
 void fn_80074914(void);
 void fn_801a7cf4(void);
 void fn_801a7cb8(void);
@@ -34,7 +34,7 @@ inline static void body(O *o, int z)
   int i;
   if (o->x10)
   {
-    __destroy_new_array(o->x10, fn_801a5be0);
+    __destroy_new_array(o->x10, __dt__16Emitter_801a5b70Fv);
     o->x10 = 0;
   }
   if (o->x14)

@@ -8,8 +8,8 @@ typedef struct T { char p0[0x30]; u8 type; char p31[3]; float clear_ladder_time,
 extern char D_802e04f0[];
 extern float sda2_m7b28;
 extern char *fn_802cd05c(char *, char *);
-extern int fn_802cd3cc(char *);
-extern int fn_802cc014(char *, char *, ...);
+extern int strlen(char *);
+extern int sscanf(char *, char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802e04f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -1599,7 +1599,7 @@ static const char *earlierText[79] = {
     "OFFSET_TO_GET_ON",
     "WEAPON_CHANGE_FRAME",
 };
-#define RD(ok, s, key, fmt, out) { char *p = fn_802cd05c(s, key); if (p) { fn_802cc014(p + fn_802cd3cc(key), fmt, out); ok = 1; } else ok = 0; }
+#define RD(ok, s, key, fmt, out) { char *p = fn_802cd05c(s, key); if (p) { sscanf(p + strlen(key), fmt, out); ok = 1; } else ok = 0; }
 void AnimMeta_parse_get_off_ladder(T *t, char *s) {
     float f;
     int i;

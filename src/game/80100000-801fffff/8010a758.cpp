@@ -152,7 +152,7 @@ typedef struct { unsigned int size; Ent *ents; int pad; Str empty; int pad2; } H
 typedef struct { char p0[0xc]; int xc; int x10; HT t[10]; Ch ch; } O;
 extern unsigned short sda_m78b8;
 extern void FUN_80007d68(Str *, const char *);
-extern void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, void *);
+extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, void *);
 extern void FUN_80007fb4(Str *, int);
 extern void FUN_800081f0(Str *, Str *);
 extern void FUN_800086bc(Str *, void *, Str *);

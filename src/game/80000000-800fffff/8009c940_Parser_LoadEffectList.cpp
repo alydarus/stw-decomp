@@ -108,11 +108,15 @@ struct PackedFile : FileState {
         }
     }
 };
+struct Str;
+extern "C" void fn_80007d68(Str *, const char *);
+extern "C" void fn_80007fb4(Str *, int);
+extern "C" char *fn_80008ab0(Str *);
 struct Str {
     char *p;
-    Str(const char *);
-    ~Str();
-    char *get();
+    Str(const char *text) { fn_80007d68(this, text); }
+    ~Str() { fn_80007fb4(this, -1); }
+    char *get() { return fn_80008ab0(this); }
 };
 extern "C" {
 char *fn_80268b30(u32, char *, const char *, int, int);

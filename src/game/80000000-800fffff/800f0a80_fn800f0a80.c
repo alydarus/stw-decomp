@@ -5,12 +5,12 @@ extern char D_80361bf8[];
 extern char D_802fa2b8[];
 char *__nw__FUl(s32 n);
 char *fn_800ff2d8(char *s);
-char *fn_800a9760(char *o, char *a, char *b, s32 c);
+char *__ct__12TextDatabaseFPvPci(char *o, char *a, char *b, s32 c);
 char *fn_800f0a80(void) {
     char *r = __nw__FUl(0x28);
     if (r != 0) {
         char *s = fn_800ff2d8(D_80361bf8);
-        r = fn_800a9760(r, s, D_802fa2b8 + 0x239, 1);
+        r = __ct__12TextDatabaseFPvPci(r, s, D_802fa2b8 + 0x239, 1);
     }
     return r;
 }

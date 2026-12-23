@@ -51,9 +51,9 @@ struct E_8006cb18 { char p[0x110]; E_8006cb18(); ~E_8006cb18(); void load(F *f);
 struct Environment {
     E_8006cb18 arr[40][40];
     Environment();
-    void post();
     void all(F &f) { int j, i; for (i = 0; i < 40; i++) for (j = 0; j < 40; j++) arr[i][j].load(&f); }
 };
+extern "C" void fn_8006c0a8(Environment *);    /* loads the collision planes, finds the highest cell */
 Environment::Environment() {
     char ext[] = "\\LAND.HMP";
     char full[0x100];
@@ -74,6 +74,6 @@ Environment::Environment() {
     fn_8000bbc8(&f);
     }
     fn_80205df0(D_803d843c, "after loading terrain patches");
-    post();
+    fn_8006c0a8(this);
     fn_80205df0(D_803d843c, "after loading 3D collision data");
 }

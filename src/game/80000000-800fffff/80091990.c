@@ -13,7 +13,7 @@ extern void fn_8003ba70(void *, int);
 extern void fn_8020da30(void *);
 extern void fn_8020e424(void *);
 extern void fn_8020d9e8(void *, int);
-extern void fn_80097ac0(void *, int);
+extern void __dt__14SharedTexturesFv(void *, int);
 extern void fn_80268d78(void *);
 extern void fn_8027339c(void *);
 extern void fn_80273660(void *, int);
@@ -68,7 +68,7 @@ O *fn_80091990(O *o, short f) {
         }
         if (o->x5458 != 0) fn_8020e424(o->x5458);
         __destroy_arr(o->x54, fn_80098908, 0xa80, 8);
-        fn_80097ac0(o->x54, 0);
+        __dt__14SharedTexturesFv(o->x54, 0);
         if (o != 0) {
             o->x50 = D_80316c4c;
             o->x2c = D_80316c4c + 8;

@@ -10,11 +10,11 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" char D_80316e10[];
 extern "C" void *D_80361bf8[4];
-extern "C" void *fn_800a9760(void *, void *, char *, int);
+extern "C" void *__ct__12TextDatabaseFPvPci(void *, void *, char *, int);
 extern "C" int sda_m7f08;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" int fn_802d2188(const char *, const char *);
+extern "C" int stricmp(const char *, const char *);
 extern "C" int fn_800766cc(void **, void *);
 extern "C" char D_802edc2c[];    /* "globals" at +0x929 */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
@@ -62,7 +62,7 @@ struct EntityManager {
 };
 extern "C" int EntityManager_find_text_database(EntityManager *m, u32 id) {
     u32 i;
-    if (m->globals_name == 0 && fn_802d2188(m->names + id, D_802edc2c + 0x929) == 0) {
+    if (m->globals_name == 0 && stricmp(m->names + id, D_802edc2c + 0x929) == 0) {
         m->text_names.push(id);
         m->text_database_indices.push(sda_m7f08);
         m->globals_name = id;

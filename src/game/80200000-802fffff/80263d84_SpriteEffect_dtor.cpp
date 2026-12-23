@@ -6,6 +6,8 @@
 #include "match/ctx.h"
 
 /* table 0x8033e244 */
+extern "C" void fn_80268d78(void *);
+inline void operator delete(void *p) { fn_80268d78(p); }
 struct Sprite_80263eb8 {
     char p0[0x5c];
     ~Sprite_80263eb8();    /* 0x80263de8 */

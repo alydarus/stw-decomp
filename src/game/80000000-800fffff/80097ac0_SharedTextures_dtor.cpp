@@ -1,0 +1,21 @@
+/* __dt__14SharedTexturesFv @ 80097ac0  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Name (gama20000, PR 177): frees the textures ENV.TM2 and STONE that all character kinds share; 8009799c loads them. */
+//CPP
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+
+struct Ref { int n; };
+struct A { Ref *ref; ~A() { if (ref) ref->n--; } };
+struct B { void fin(); ~B() { fin(); } };
+extern unsigned char gf; extern A *ga; extern B *gb;
+struct SharedTextures { int x; ~SharedTextures(); };
+SharedTextures::~SharedTextures() {
+    if (gf) {
+        if (ga) {
+            delete ga;
+            ga = 0;
+        }
+        delete gb;
+        gf = 0;
+    }
+}

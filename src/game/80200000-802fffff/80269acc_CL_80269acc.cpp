@@ -40,7 +40,7 @@ static const char *const pre_8030daf8[] = {
 struct T_80034310 { char pad0[0x50]; int m50; char pad1[8]; int m5c; char pad2[8]; int m68, m6c; T_80034310(); };
 void *operator new(unsigned long, const char *, const char *, int, int);
 extern char D_8033E328[];
-void Ent_ACT_ATTACK_init(T_80034310 *, int, int);
+extern "C" void Ent_ACT_ATTACK_init(T_80034310 *, int, int);
 void fn_8002ecd4(T_80034310 *, char *, char *);
 void fn_80172114(int, T_80034310 *);
 typedef struct S80269accb {

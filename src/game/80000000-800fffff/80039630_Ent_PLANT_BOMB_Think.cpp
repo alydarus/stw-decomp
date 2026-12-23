@@ -8,7 +8,7 @@
      and passes that r6 at 80039694. Direct reads reverse the loads. Xbox 0x93420 likewise loads edx at
      0x93448, compares it with the owner's +0xdc at 0x9344b and pushes it at 0x93453. CSE could explain reuse.
    - finish() follows 8002f780 and the inlined ent_kill (8002ebcc) in 800337f8. Xbox 0x9346a jumps to 0x90660.
-     Entity_trigger_self takes a pointer (800396cc..d0 passes this, 800666b8 reads 4(r3)). */
+     fn_800666ac takes a pointer (800396cc..d0 passes this, 800666b8 reads 4(r3)). */
 /* Class: the loader switch of 80067ad0 sends entity type 212 to 80271d80, which builds this class (vtable
    8031212c); the Xbox build names type 212 ET_PLANT_BOMB. Think: slot +0x120, the only activity call of 80043dc8,
    whose text is "CHARACTER::think.  Activity has no owning character". */
@@ -37,8 +37,8 @@ struct Character {
     void *x554;
 };
 
-extern "C" void Activities_StartImpactInAirBackOnGround(CurActivity *a, int p1, int p2, int p3);
-extern "C" void Entity_trigger_self(Ent_PLANT_BOMB *a);
+extern "C" void fn_80022930(CurActivity *a, int p1, int p2, int p3);
+extern "C" void fn_800666ac(Ent_PLANT_BOMB *a);
 extern "C" void fn_800440ec(Character *c, void *p, u8 k);
 
 struct Ent_PLANT_BOMB {
@@ -56,7 +56,7 @@ struct Ent_PLANT_BOMB {
         Character *c = owner;
         if (x50 != 0)
             c->flags239.b10 = 1;
-        Entity_trigger_self(this);
+        fn_800666ac(this);
         if (!flags.b40 && c->order_cur == this)
             fn_800440ec(c, c->x554, 1);
     }
@@ -71,7 +71,7 @@ void Ent_PLANT_BOMB::Think()
         if (cur->id != 0xd2) {
             s32 kind = x5c;
             if (c->char_type != kind) {
-                Activities_StartImpactInAirBackOnGround(cur, x54, x58, kind);
+                fn_80022930(cur, x54, x58, kind);
                 return;
             }
         }
