@@ -27,7 +27,15 @@ typedef struct T {
     char x68[0x74 - 0x68]; f32 x74; char p78[0x84 - 0x78]; f32 x84; f32 x88; f32 x8c; f32 x90; F8 x94; F8 x95; u8 x96;
 } T;
 extern char D_803af484[];
-extern char D_802fb6c8[];
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fb6c8
+   (a pointer table of the same 18 names survived, at 0x80325728) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern int sda_m6630;
 extern void fn_801374a0(T *);
 extern f32 fn_80206100(int *);
@@ -68,7 +76,7 @@ static inline E *push2(S *s, int st) {
         h++;
         if (h == 10) h = 0;
     } while (h != h0);
-    fn_8007bad8(D_802fb6c8 + 0x172);
+    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
