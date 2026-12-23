@@ -1,4 +1,7 @@
-/* 801a855c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a855c */
+/* 801a855c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a855c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   One row of picks for a particle; 0x801a89a8 uses each one to choose a value between the min_ and max_ keyword of the same name
+   (air_resist, density, rgb, alpha, x_size, y_size, rotation, velocity: the PARTICLE keywords that 0x8009d79c reads).
+   x_size and y_size of the particle system: +0xac and +0xc0 of its PARTICLE block at +0x78. */
 #include "match/ctx.h"
 /* fn_801a855c: build n random-pair entries (arr[i] avoids repeating arr[i-1]).
    Evidence: the else-branch retry loop is written out at function level because its counter k
@@ -15,22 +18,22 @@ extern char D_8032eab8[];
 extern char D_80301058[];
 typedef struct E
 {
-  int x0;
-  int x4;
-  int x8;
-  int xc;
-  int x10;
-  int x14;
-  int x18;
-  int x1c;
-  int x20;
-  int x24;
-  int x28;
-  int x2c;
-  int x30;
-  int x34;
-  int x38;
-  int x3c;
+  int start_air_resist;
+  int end_air_resist;
+  int start_density;
+  int end_density;
+  int start_rgb;
+  int end_rgb;
+  int start_alpha;
+  int end_alpha;
+  int start_x_size;
+  int end_x_size;
+  int start_y_size;
+  int end_y_size;
+  int start_rotation_speed;
+  int end_rotation_speed;
+  int rotation;
+  int velocity;
 } E;
 typedef struct Q
 {
@@ -42,9 +45,9 @@ typedef struct Q
 typedef struct X
 {
   char p[0x124];
-  Q x124;
+  Q x_size;
   char p12c[0xc];
-  Q x138;
+  Q y_size;
 } X;
 inline static void pick2(int *d, int *pd, int i, int max)
 {
@@ -94,34 +97,34 @@ void fn_801a855c(E **out, int unused, X *x, u16 n)
   int k;
   u8 same;
   E *arr = newE(n);
-  same = eq4(&x->x124, &x->x138);
+  same = eq4(&x->x_size, &x->y_size);
   for (i = 0; i < n; i++)
   {
     e = &arr[i];
     p = &arr[i - 1];
-    pick2(&e->x0, &p->x0, i, n - 1);
-    pick2(&e->x8, &p->x8, i, n - 1);
-    pick2(&e->x10, &p->x10, i, n - 1);
-    pick2(&e->x18, &p->x18, i, n - 1);
-    pick2(&e->x20, &p->x20, i, n - 1);
+    pick2(&e->start_air_resist, &p->start_air_resist, i, n - 1);
+    pick2(&e->start_density, &p->start_density, i, n - 1);
+    pick2(&e->start_rgb, &p->start_rgb, i, n - 1);
+    pick2(&e->start_alpha, &p->start_alpha, i, n - 1);
+    pick2(&e->start_x_size, &p->start_x_size, i, n - 1);
     if (same)
     {
-      e->x28 = e->x20;
-      e->x2c = e->x24;
+      e->start_y_size = e->start_x_size;
+      e->end_y_size = e->end_x_size;
     }
     else
     {
       k = 0;
       do
       {
-        e->x28 = fn_80206140(&sda_m6630, 0, n - 1);
-        e->x2c = fn_80206140(&sda_m6630, 0, n - 1);
+        e->start_y_size = fn_80206140(&sda_m6630, 0, n - 1);
+        e->end_y_size = fn_80206140(&sda_m6630, 0, n - 1);
       }
-      while (i != 0 && e->x28 == p->x28 && e->x2c == p->x2c && ++k < 4);
+      while (i != 0 && e->start_y_size == p->start_y_size && e->end_y_size == p->end_y_size && ++k < 4);
     }
-    pick2(&e->x30, &p->x30, i, n - 1);
-    pick1(&e->x3c, &p->x3c, i, n - 1);
-    pick1(&e->x38, &p->x38, i, n - 1);
+    pick2(&e->start_rotation_speed, &p->start_rotation_speed, i, n - 1);
+    pick1(&e->velocity, &p->velocity, i, n - 1);
+    pick1(&e->rotation, &p->rotation, i, n - 1);
   }
   *out = arr;
 }

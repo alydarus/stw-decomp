@@ -1,4 +1,6 @@
-/* 801a4b94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a4b94 */
+/* 801a4b94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a4b94; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   +0x38 is the particle library of 0x801aa1e0, +0x3c the configuration whose first pointer supplies texture records (0x80192a3c), +0x40 the number of started states (0x801a54cc adds them).
+   The 0xec-byte objects are the particle emitters that 0x801a5d50 and 0x801a6fe8 run. */
 //CPP
 #include "match/ctx.h"
 
@@ -29,11 +31,11 @@ struct Vec4 {
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 };
 struct NameList { char p0[0x1c]; };
-/* one thread of the rope */
-struct Strand {
+/* one particle emitter */
+struct Emitter_801a5b70 {
     char p0[0xec];
-    Strand();
-    ~Strand();
+    Emitter_801a5b70();
+    ~Emitter_801a5b70();
 };
 struct Knot {
     Vec4 place;
@@ -49,26 +51,26 @@ struct Rope {
     int count;
     int used;
     char pc[4];
-    Strand *strand;
+    Emitter_801a5b70 *emitter;
     Knot *knot;
-    Strand **order;
+    Emitter_801a5b70 **order;
     NameList names;
-    int x38;
-    int x3c;
-    int x40;
+    int library;
+    int resource_config;
+    int mid_flow_count;
     void MakeStrands(u32 n) {
-        if (strand) {
-            delete[] strand;
-            strand = 0;
+        if (emitter) {
+            delete[] emitter;
+            emitter = 0;
         }
-        if (n) strand = new Strand[n];
+        if (n) emitter = new Emitter_801a5b70[n];
     }
     void MakeOrder(u32 n) {
         if (order) {
             delete[] order;
             order = 0;
         }
-        if (n) order = new Strand *[n];
+        if (n) order = new Emitter_801a5b70 *[n];
     }
     void MakeKnots(u32 n) {
         if (knot) {
@@ -80,24 +82,24 @@ struct Rope {
 };
 extern "C" {
 void fn_801a4938(NameList *, int);
-void fn_801a6a88(Strand *, int, NameList *);
-void fn_801a4b94(Rope *rope, u16 count, int a, int b);
+void fn_801a6a88(Emitter_801a5b70 *, int, NameList *);
+void fn_801a4b94(Rope *rope, u16 count, int library, int level);
 }
-/* makes room for this many strands and puts every knot at rest */
-void fn_801a4b94(Rope *rope, u16 count, int a, int b) {
+/* makes room for this many emitters and puts every knot at rest */
+void fn_801a4b94(Rope *rope, u16 count, int library, int level) {
     int i;
-    rope->x3c = b + 0x14;
-    rope->x38 = a;
+    rope->resource_config = level + 0x14;
+    rope->library = library;
     rope->used = 0;
     rope->count = count;
     fn_801a4938(&rope->names, rope->count);
     rope->MakeStrands(rope->count);
     rope->MakeOrder(rope->count);
     for (i = 0; i < rope->count; i++) {
-        fn_801a6a88(&rope->strand[i], i, &rope->names);
-        rope->order[i] = &rope->strand[i];
+        fn_801a6a88(&rope->emitter[i], i, &rope->names);
+        rope->order[i] = &rope->emitter[i];
     }
     rope->MakeKnots(rope->count);
     for (i = 0; i < rope->count; i++) rope->knot[i].Rest();
-    rope->x40 = 0;
+    rope->mid_flow_count = 0;
 }

@@ -1,15 +1,18 @@
-/* 801a6b5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a6b5c */
+/* 801a6b5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a6b5c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   +0x24 slots of the emitter, +0x26 slots alive (0x801a5d50); +0x50 its blocks in the pool at +0xd4 (0x801a7714).
+   0x801a5b70 starts the 16 slots at +0x52, leaving one block index at +0x50.
+   The pool has one 8-byte sprite page record for each block, made by the sprite manager (0x801a4938, 0x800a92fc). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 extern char D_8038B774[];
 typedef short s16; typedef unsigned short u16;
 extern void fn_800a94a8(void *, int);
-typedef struct { char p[0x10]; int x10; } T;
-typedef struct { char p[0x24]; s16 x24, x26; char q[0x28]; u16 w[24]; char r[0xd4 - 0x50 - 48]; T *xd4; } P;
+typedef struct { char p[0x10]; int page; } Pool;
+typedef struct { char p[0x24]; s16 slots, live; char q[0x28]; u16 block[1]; char r[0xd4 - 0x52]; Pool *pool; } P;
 void fn_801a6b5c(P *o) {
-    if (o->x26 != 0) {
-        int n = (unsigned)(o->x24 + 15) >> 4;
+    if (o->live != 0) {
+        int n = (unsigned)(o->slots + 15) >> 4;
         int i = 0;
-        for (; i < n; i++) fn_800a94a8(D_8038B774, o->xd4->x10 + (o->w[i] << 3));
+        for (; i < n; i++) fn_800a94a8(D_8038B774, o->pool->page + (o->block[i] << 3));
     }
 }

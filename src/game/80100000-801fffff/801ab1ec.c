@@ -1,4 +1,8 @@
-/* 801ab1ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ab1ec */
+/* 801ab1ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ab1ec; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Member names are the ones this function prints after setting up each member.
+   The text after +0x30 repeats "m_characters_gassed"; its count is the word standardgibs, and +0xc0 takes gassedents,
+   so +0x30 is standardgibs.
+   Count names are the words of effect_requirements.txt, which 0x8009ab7c adds into the same table of halfwords. */
 #include "match/ctx.h"
 typedef unsigned short u16;
 extern float sda2_m5084;
@@ -26,7 +30,60 @@ extern void fn_8027fd60(void *, u16);
 extern void fn_80281874(void *, u16);
 extern void fn_802908c0(void *, u16);
 extern void fn_80292b3c(void *, u16);
-typedef struct A { char p0[0x12]; u16 x12; char p14[4]; u16 x18, x1a, x1c, x1e, x20, x22, x24, x26, x28, x2a, x2c, x2e, x30, x32, x34, x36; char p38[0x4c - 0x38]; u16 x4c, x4e, x50, x52, x54, x56; } A;
+typedef struct EffectCounts {
+    char p0[0x12];
+    u16 flamethrowers;
+    char p14[0x4];
+    u16 burningents;
+    u16 gassedents;
+    u16 vaporisedents;
+    u16 fireballs;
+    u16 sejanusfireballs;
+    u16 medusabeams;
+    u16 priestessdefend;
+    u16 priestessattack;
+    u16 standardgibs;
+    u16 hydragibs;
+    u16 gigantesgibs;
+    u16 infernusgibs;
+    u16 skeletalgibs;
+    u16 deathfog;
+    u16 sejanusshields;
+    u16 sejanusteleport;
+    char p38[0x14];
+    u16 characterbreath;
+    u16 minataursnort;
+    u16 aresfires;
+    u16 hydrafires;
+    u16 ladonbits;
+    u16 powerdust;
+} EffectCounts;
+typedef struct Effects {
+    char m_character_breaths[0x10];
+    char m_minataur_snorts[0x10];
+    char m_skeletal_gibs[0x10];
+    char standardgibs[0x10];
+    char m_hydra_gibs[0x10];
+    char m_giganties_gibs[0x10];
+    char m_infernus_gibs[0x10];
+    char m_medusa_beams[0x10];
+    char p80[0x10];
+    char m_deathfogs[0x10];
+    char m_sejanus_shields[0x10];
+    char m_sejanus_teleports[0x10];
+    char m_characters_gassed[0x10];
+    char m_characters_vaporised[0x10];
+    char m_sejanus_fireballs[0x10];
+    char m_characters_fireballing[0x10];
+    char m_priestesses_attacking[0x10];
+    char m_priestesses_defending[0x10];
+    char m_ares_fires[0x10];
+    char m_character_fires[0x14];
+    char m_flamethrowers[0x10];
+    char m_hydrafires[0x10];
+    char m_ladon_decays[0x10];
+    char m_power_dusts[0x10];
+} Effects;
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -47,54 +104,54 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5",
 "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
-void fn_801ab1ec(char *o, const A *a) {
+void fn_801ab1ec(Effects *o, const EffectCounts *a) {
     {
-        u16 v = a->x1a;
-        fn_8024a3e8(o + 0xc0, v);
+        u16 v = a->gassedents;
+        fn_8024a3e8(o->m_characters_gassed, v);
     }
     fn_8007bad8("\012m_characters_gassed %fK\012", sda2_m5084);
-    fn_8027fd60(o + 0xd0, a->x1c);
+    fn_8027fd60(o->m_characters_vaporised, a->vaporisedents);
     fn_8007bad8("\012m_characters_vaporised %fK\012", sda2_m5084);
-    fn_8020f114(o + 0xf0, a->x1e);
+    fn_8020f114(o->m_characters_fireballing, a->fireballs);
     fn_8007bad8("\012m_characters_fireballing %fK\012", sda2_m5084);
-    fn_8023c93c(o + 0xe0, a->x20);
+    fn_8023c93c(o->m_sejanus_fireballs, a->sejanusfireballs);
     fn_8007bad8("\012m_sejanus_fireballs %fK\012", sda2_m5084);
-    fn_8021bc34(o + 0x110, a->x24);
+    fn_8021bc34(o->m_priestesses_defending, a->priestessdefend);
     fn_8007bad8("\012m_priestesses_defending %fK\012", sda2_m5084);
-    fn_802194d8(o + 0x100, a->x26);
+    fn_802194d8(o->m_priestesses_attacking, a->priestessattack);
     fn_8007bad8("\012m_priestesses_attacking %fK\012", sda2_m5084);
-    fn_80216b30(o + 0x70, a->x22);
+    fn_80216b30(o->m_medusa_beams, a->medusabeams);
     fn_8007bad8("\012m_medusa_beams %fK\012", sda2_m5084);
-    fn_80210998(o + 0x90, a->x32);
+    fn_80210998(o->m_deathfogs, a->deathfog);
     fn_8007bad8("\012m_deathfogs %fK\012", sda2_m5084);
-    fn_8023b6e0(o + 0xa0, a->x34);
+    fn_8023b6e0(o->m_sejanus_shields, a->sejanusshields);
     fn_8007bad8("\012m_sejanus_shields %fK\012", sda2_m5084);
-    fn_8023c2a8(o + 0xb0, a->x36);
+    fn_8023c2a8(o->m_sejanus_teleports, a->sejanusteleport);
     fn_8007bad8("\012m_sejanus_teleports %fK\012", sda2_m5084);
-    fn_8021e6ac(o + 0x30, a->x28);
+    fn_8021e6ac(o->standardgibs, a->standardgibs);
     fn_8007bad8("\012m_characters_gassed %fK\012", sda2_m5084);
-    fn_802488dc(o + 0x40, a->x2a);
+    fn_802488dc(o->m_hydra_gibs, a->hydragibs);
     fn_8007bad8("\012m_hydra_gibs %fK\012", sda2_m5084);
-    fn_802908c0(o + 0x50, a->x2c);
+    fn_802908c0(o->m_giganties_gibs, a->gigantesgibs);
     fn_8007bad8("\012m_giganties_gibs %fK\012", sda2_m5084);
-    fn_80292b3c(o + 0x60, a->x2e);
+    fn_80292b3c(o->m_infernus_gibs, a->infernusgibs);
     fn_8007bad8("\012m_infernus_gibs %fK\012", sda2_m5084);
-    fn_80224d88(o + 0x20, a->x30);
+    fn_80224d88(o->m_skeletal_gibs, a->skeletalgibs);
     fn_8007bad8("\012m_skeletal_gibs %fK\012", sda2_m5084);
-    fn_802468ac(o, a->x4c);
+    fn_802468ac(o->m_character_breaths, a->characterbreath);
     fn_8007bad8("\012m_character_breaths %fK\012", sda2_m5084);
-    fn_80246fac(o + 0x10, a->x4e);
+    fn_80246fac(o->m_minataur_snorts, a->minataursnort);
     fn_8007bad8("\012m_minataur_snorts %fK\012", sda2_m5084);
-    fn_80262cc8(o + 0x120, a->x50);
+    fn_80262cc8(o->m_ares_fires, a->aresfires);
     fn_8007bad8("\012m_ares_fires %fK\012", sda2_m5084);
-    fn_80274510(o + 0x130, a->x18);
+    fn_80274510(o->m_character_fires, a->burningents);
     fn_8007bad8("\012m_character_fires %fK\012", sda2_m5084);
-    fn_80279f1c(o + 0x144, a->x12);
+    fn_80279f1c(o->m_flamethrowers, a->flamethrowers);
     fn_8007bad8("\012m_flamethrowers %fK\012", sda2_m5084);
-    fn_802798bc(o + 0x154, a->x52);
+    fn_802798bc(o->m_hydrafires, a->hydrafires);
     fn_8007bad8("\012m_hydrafires %fK\012", sda2_m5084);
-    fn_8027ea7c(o + 0x164, a->x54);
+    fn_8027ea7c(o->m_ladon_decays, a->ladonbits);
     fn_8007bad8("\012m_ladon_decays %fK\012", sda2_m5084);
-    fn_80281874(o + 0x174, a->x56);
+    fn_80281874(o->m_power_dusts, a->powerdust);
     fn_8007bad8("\012m_power_dusts %fK\012", sda2_m5084);
 }

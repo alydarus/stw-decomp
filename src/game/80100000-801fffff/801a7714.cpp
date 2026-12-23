@@ -1,4 +1,5 @@
-/* 801a7714 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a7714 */
+/* 801a7714 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a7714; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   +0x24 is the number of slots; the pairs from +0x52 are the slots (time, end), as in 0x801a5d50. 0x801a5b70 constructs 16, followed by sprite handles at +0x94 (0x801a6aa8). */
 //CPP
 #include "match/ctx.h"
 
@@ -38,26 +39,27 @@ struct Pool {
     }
 };
 
-struct Pair { u16 a, b; };
+struct Slot { u16 time, end; };
 struct Node {
     char x0[8];
     s16 x8;
     char xa[0x24 - 0xa];
-    s16 x24;
+    s16 slots;
     char x26[0x50 - 0x26];
     u16 block[1];
-    Pair x52[32];
+    Slot slot[16];
+    char p92[0xd4 - 0x92];
     Pool *pool;
 };
 
 extern "C" void fn_801a7714(Node *o)
 {
     u32 i;
-    int blocks = (u32)(o->x24 + 15) >> 4;
+    int blocks = (u32)(o->slots + 15) >> 4;
 
     for (i = 0; i < blocks; i++)
         o->pool->FreeBlock(o->block[i]);
-    for (i = 0; i < o->x24; i++)
-        o->x52[i].a = o->x52[i].b = 0xffff;
+    for (i = 0; i < o->slots; i++)
+        o->slot[i].time = o->slot[i].end = 0xffff;
     o->x8 = 0;
 }

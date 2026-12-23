@@ -1,4 +1,5 @@
-/* 801aded8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MemoryCardStep__Fv */
+/* 801aded8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MemoryCardStep__Fv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   hour .. year: 0x801ad710. */
 //CPP
 #include "match/ctx.h"
 
@@ -70,7 +71,7 @@ void fn_8007c284(void *, u32 size);    /* clears memory */
 /* the progress record of one part of the game */
 struct Progress {
     int x0, x4, x8, xc;
-    u8 x10, x11, x12, x13, x14, x15, x16, x17, x18;
+    u8 x10, x11, x12, hour, min, day, month, year, x18;
     int x1c;
 };
 struct Chapter {
@@ -117,20 +118,7 @@ static inline void Close() {
     sda_m696c = CLOSE;
 }
 static inline void Take(Progress *to, const Progress *from) {
-    to->x0 = from->x0;
-    to->x4 = from->x4;
-    to->x8 = from->x8;
-    to->xc = from->xc;
-    to->x10 = from->x10;
-    to->x11 = from->x11;
-    to->x12 = from->x12;
-    to->x13 = from->x13;
-    to->x14 = from->x14;
-    to->x15 = from->x15;
-    to->x16 = from->x16;
-    to->x17 = from->x17;
-    to->x18 = from->x18;
-    to->x1c = from->x1c;
+    *to = *from;
 }
 static inline s32 Result() { return fn_801addf0(CARDGetResultCode(0)); }
 int MemoryCardStep() {

@@ -1,51 +1,82 @@
-/* FUN_801abbb4 @ 801abbb4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801abbb4 @ 801abbb4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Member names are the ones the DOL prints after setting up each member (0x801ab1ec, "\nm_characters_vaporised %fK\n" ...).
+   The text after +0x30 repeats "m_characters_gassed"; its count (+0x28 of the table, read at 0x801ab36c) is the word
+   "standardgibs" of effect_requirements.txt (0x8009ab7c), and +0xc0 takes "gassedents" (+0x1a), so +0x30 is standardgibs. */
 #include "match/ctx.h"
-M2C_UNK fn_8020f0a8(s32);
-M2C_UNK fn_8020fa80(s32);
-M2C_UNK fn_802168d4(s32);
-M2C_UNK fn_802180c0(s32);
-M2C_UNK fn_8021a568(s32);
-M2C_UNK fn_8021daac(s32);
-M2C_UNK fn_80224680(s32);
-M2C_UNK fn_8023a024(s32);
-M2C_UNK fn_8023bf04(s32);
-M2C_UNK fn_8023c8d0(s32);
-M2C_UNK fn_80246828(s32);
-M2C_UNK fn_80246f40(s32);
-M2C_UNK fn_802487f8(s32);
-M2C_UNK fn_8024a37c(s32);
-M2C_UNK fn_802622f8(s32);
-M2C_UNK fn_8027384c(s32);
-M2C_UNK fn_80279820(s32);
-M2C_UNK fn_80279ec0(s32);
-M2C_UNK fn_8027e730(s32);
-M2C_UNK fn_8027f674(s32);
-M2C_UNK fn_8028180c(s32);
-M2C_UNK fn_802907dc(s32);
-M2C_UNK fn_80292a58(s32);
 
-void fn_801abbb4(s32 arg0) {
-    fn_8024a37c(arg0 + 0xC0);
-    fn_8027f674(arg0 + 0xD0);
-    fn_8020f0a8(arg0 + 0xF0);
-    fn_8023c8d0(arg0 + 0xE0);
-    fn_802180c0(arg0 + 0x100);
-    fn_8021a568(arg0 + 0x110);
-    fn_802168d4(arg0 + 0x70);
-    fn_8020fa80(arg0 + 0x90);
-    fn_8023a024(arg0 + 0xA0);
-    fn_8023bf04(arg0 + 0xB0);
-    fn_8021daac(arg0 + 0x30);
-    fn_802487f8(arg0 + 0x40);
-    fn_802907dc(arg0 + 0x50);
-    fn_80292a58(arg0 + 0x60);
-    fn_80224680(arg0 + 0x20);
-    fn_80246828(arg0);
-    fn_80246f40(arg0 + 0x10);
-    fn_802622f8(arg0 + 0x120);
-    fn_8027384c(arg0 + 0x130);
-    fn_80279ec0(arg0 + 0x144);
-    fn_80279820(arg0 + 0x154);
-    fn_8027e730(arg0 + 0x164);
-    fn_8028180c(arg0 + 0x174);
+typedef struct Effects {
+    char m_character_breaths[0x10];
+    char m_minataur_snorts[0x10];
+    char m_skeletal_gibs[0x10];
+    char standardgibs[0x10];
+    char m_hydra_gibs[0x10];
+    char m_giganties_gibs[0x10];
+    char m_infernus_gibs[0x10];
+    char m_medusa_beams[0x10];
+    char p80[0x10];
+    char m_deathfogs[0x10];
+    char m_sejanus_shields[0x10];
+    char m_sejanus_teleports[0x10];
+    char m_characters_gassed[0x10];
+    char m_characters_vaporised[0x10];
+    char m_sejanus_fireballs[0x10];
+    char m_characters_fireballing[0x10];
+    char m_priestesses_attacking[0x10];
+    char m_priestesses_defending[0x10];
+    char m_ares_fires[0x10];
+    char m_character_fires[0x14];
+    char m_flamethrowers[0x10];
+    char m_hydrafires[0x10];
+    char m_ladon_decays[0x10];
+    char m_power_dusts[0x10];
+} Effects;
+
+void CL_8020f0a8(void *);
+void FUN_8020fa80(void *);
+void FUN_802168d4(void *);
+void CL_802180c0(void *);
+void CL_8021a568(void *);
+void CL_8021daac(void *);
+void CL_80224680(void *);
+void CL_8023a024(void *);
+void CL_8023bf04(void *);
+void CL_8023c8d0(void *);
+void FUN_80246828(void *);
+void CL_80246f40(void *);
+void CL_802487f8(void *);
+void CL_8024a37c(void *);
+void fn_802622f8(void *);
+void fn_8027384c(void *);
+void CL_80279820(void *);
+void FUN_80279ec0(void *);
+void fn_8027e730(void *);
+void fn_8027f674(void *);
+void FUN_8028180c(void *);
+void fn_802907dc(void *);
+void fn_80292a58(void *);
+
+void fn_801abbb4(Effects *o) {
+    CL_8024a37c(o->m_characters_gassed);
+    fn_8027f674(o->m_characters_vaporised);
+    CL_8020f0a8(o->m_characters_fireballing);
+    CL_8023c8d0(o->m_sejanus_fireballs);
+    CL_802180c0(o->m_priestesses_attacking);
+    CL_8021a568(o->m_priestesses_defending);
+    FUN_802168d4(o->m_medusa_beams);
+    FUN_8020fa80(o->m_deathfogs);
+    CL_8023a024(o->m_sejanus_shields);
+    CL_8023bf04(o->m_sejanus_teleports);
+    CL_8021daac(o->standardgibs);
+    CL_802487f8(o->m_hydra_gibs);
+    fn_802907dc(o->m_giganties_gibs);
+    fn_80292a58(o->m_infernus_gibs);
+    CL_80224680(o->m_skeletal_gibs);
+    FUN_80246828(o->m_character_breaths);
+    CL_80246f40(o->m_minataur_snorts);
+    fn_802622f8(o->m_ares_fires);
+    fn_8027384c(o->m_character_fires);
+    FUN_80279ec0(o->m_flamethrowers);
+    CL_80279820(o->m_hydrafires);
+    fn_8027e730(o->m_ladon_decays);
+    FUN_8028180c(o->m_power_dusts);
 }

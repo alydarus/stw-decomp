@@ -1,10 +1,36 @@
-/* 801ab554 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ab554 */
+/* 801ab554 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ab554; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Member names are the ones this function prints after setting up each member.
+   Count names are the words of effect_requirements.txt, which 0x8009ab7c adds into the same table of halfwords. */
 #include "match/ctx.h"
 typedef unsigned short u16;
-typedef struct { char p[0x38]; u16 x38, x3a, x3c, x3e, x40, x42, x44, x46; char p48[0x58 - 0x48]; u16 x58, x5a; } A;
-typedef struct { char x0[0x10]; char x10[0x10]; char x20[0x10]; char x30[0x10]; char x40[0x10]; char x50[0x10]; char x60[0x10]; char x70[0x10]; char x80[0x10]; char x90[0x10]; } O;
+typedef struct EffectCounts {
+    char p0[0x38];
+    u16 explosionrings;
+    u16 zombierise;
+    u16 magicdust;
+    u16 bloodpools;
+    u16 groundfires;
+    u16 shrines;
+    u16 objhighlights;
+    u16 sparks;
+    char p48[0x10];
+    u16 steam;
+    u16 priestesssteam;
+} EffectCounts;
+typedef struct Effects {
+    char m_fires[0x10];
+    char m_blood_pools[0x10];
+    char m_zombies_rising[0x10];
+    char m_explosion_rings[0x10];
+    char m_magic_dusts[0x10];
+    char m_highlights[0x10];
+    char m_shrines[0x10];
+    char m_sparks[0x10];
+    char m_steams[0x10];
+    char m_priestess_steams[0x10];
+} Effects;
 extern void fn_8007bad8(const char *, ...);
-extern void fn_80212870(O *, u16);
+extern void fn_80212870(char *, u16);
 extern void fn_8021ede0(char *, u16);
 extern void fn_8021f974(char *, u16);
 extern void fn_80211d54(char *, u16);
@@ -49,26 +75,26 @@ static const char *earlierText[22] = {
     "\nm_ladon_decays %fK\n",
     "\nm_power_dusts %fK\n",
 };
-static inline void body(A *a, O *o) {
-    fn_80212870(o, a->x40);
+static inline void body(EffectCounts *a, Effects *o) {
+    fn_80212870(o->m_fires, a->groundfires);
     fn_8007bad8("\nm_fires %fK\n", sda2_m5084);
-    fn_8021ede0(o->x20, a->x3a);
+    fn_8021ede0(o->m_zombies_rising, a->zombierise);
     fn_8007bad8("\nm_zombies_rising %fK\n", sda2_m5084);
-    fn_8021f974(o->x10, a->x3e);
+    fn_8021f974(o->m_blood_pools, a->bloodpools);
     fn_8007bad8("\nm_blood_pools %fK\n", sda2_m5084);
-    fn_80211d54(o->x30, a->x38);
+    fn_80211d54(o->m_explosion_rings, a->explosionrings);
     fn_8007bad8("\nm_explosion_rings %fK\n", sda2_m5084);
-    fn_80214aa4(o->x40, a->x3c);
+    fn_80214aa4(o->m_magic_dusts, a->magicdust);
     fn_8007bad8("\nm_magic_dusts %fK\n", sda2_m5084);
-    fn_80213d60(o->x50, a->x44);
+    fn_80213d60(o->m_highlights, a->objhighlights);
     fn_8007bad8("\nm_highlights %fK\n", sda2_m5084);
-    fn_8021c4c0(o->x60, a->x42);
+    fn_8021c4c0(o->m_shrines, a->shrines);
     fn_8007bad8("\nm_shrines %fK\n", sda2_m5084);
-    fn_8021d030(o->x70, a->x46);
+    fn_8021d030(o->m_sparks, a->sparks);
     fn_8007bad8("\nm_sparks %fK\n", sda2_m5084);
-    fn_80280b08(o->x80, a->x58);
+    fn_80280b08(o->m_steams, a->steam);
     fn_8007bad8("\nm_steams %fK\n", sda2_m5084);
-    fn_80291524(o->x90, a->x5a);
+    fn_80291524(o->m_priestess_steams, a->priestesssteam);
     fn_8007bad8("\nm_priestess_steams %fK\n", sda2_m5084);
 }
-void fn_801ab554(O *o, const A *a) { body((A *)a, o); }
+void fn_801ab554(Effects *o, const EffectCounts *a) { body((EffectCounts *)a, o); }

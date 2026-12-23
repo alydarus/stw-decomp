@@ -1,7 +1,8 @@
-/* 801a5400 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a5400 */
+/* 801a5400 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a5400; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Emitters are linked in a chain by +0xe4 / +0xe8 (0x801a5040 takes one out of it); order holds the running ones first. */
 #include "match/ctx.h"
-typedef struct E { char p[0xe4]; struct E *xe4; struct E *xe8; } E;
-typedef struct { char p[8]; int x8; char pc[4]; E *x10; char p14[4]; E **x18; } O;
+typedef struct E { char p[0xe4]; struct E *next; struct E *prev; } E;
+typedef struct { char p[8]; int x8; char pc[4]; E *emitter; char p14[4]; E **order; } O;
 extern void fn_801a7714(E *);
 static inline void scan(O *l, E *e) {
     E **a;
@@ -11,18 +12,18 @@ static inline void scan(O *l, E *e) {
     int i;
     n = l->x8;
     for (i = 0; j = i, j < n; i++) {
-        if (l->x18[j] == e) {
+        if (l->order[j] == e) {
             l->x8--;
-            if (j != l->x8) { a = l->x18; t = a[l->x8]; a[l->x8] = a[j]; l->x18[j] = t; }
+            if (j != l->x8) { a = l->order; t = a[l->x8]; a[l->x8] = a[j]; l->order[j] = t; }
             break;
         }
     }
 }
 void fn_801a5400(O *o, int k) {
-    E *e = &o->x10[k];
-    while (e->xe8) e = e->xe8;
+    E *e = &o->emitter[k];
+    while (e->prev) e = e->prev;
     while (e) {
-        E *nx = e->xe4;
+        E *nx = e->next;
         fn_801a7714(e);
         scan(o, e);
         e = nx;
