@@ -1,4 +1,4 @@
-/* fn_80135ffc @ 80135ffc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra).
+/* fn_80135ffc @ 80135ffc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra).; polished by alydarus (AI-generated: Claude Opus 5.6)
    Xbox 0xbbe9c/0xbbf8b assign 1/0 to the same word; 0xbc036 returns setne al. GC 0x80135c14/18 tests the low byte.
    GC 0x8013620c..18 canonicalises the local to bool. 0x80020aac reads activity+0x80, and 0x8001ad58..80
    reads all four components of brain+0x54; the same constructor stores the clip ID at activity+0x20.
@@ -31,9 +31,9 @@ struct Body {
     f32 dist_sq;
     char p324[0x4fa - 0x324];
     u8 x4fa;
-    u8 x4fb;
+    u8 has_goal;
 };
-struct Brain { char p0[0x54]; V4 x54; };
+struct Brain { char p0[0x54]; V4 target_pos; };
 struct Seek {
     char p0[0x24];
     Body *body;
@@ -81,7 +81,7 @@ static inline u8 locked(Seek *o)
 {
     if (o->b66.b3)
         return 1;
-    return o->body->x4fb;
+    return o->body->has_goal;
 }
 
 static inline u8 released(Seek *o)
@@ -111,7 +111,7 @@ bool fn_80135ffc(Seek *o, u8 quiet)
             fire = 0;
             if (st != 0x4f || o->last != o->speed) {
                 if (o->busy == 0) {
-                    fn_80020a5c(&o->body->activity, o->clip, &o->brain->x54, o->speed, 0.5f * o->radius);
+                    fn_80020a5c(&o->body->activity, o->clip, &o->brain->target_pos, o->speed, 0.5f * o->radius);
                     o->last = o->speed;
                     o->b66.b1 = 1;
                 } else {

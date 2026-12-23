@@ -1,4 +1,4 @@
-/* 8013f270 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013f270 */
+/* 8013f270 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013f270; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
@@ -73,10 +73,10 @@ struct P {
     char p0[8];
     Ring ring;
     char pe0[0x118 - 0xe0];
-    f32 x118;
-    int x11c;
+    f32 frame_time;
+    int melee_flag;
     char p120[4];
-    f32 x124;
+    f32 time_in_flag;
     s8 Held(int m) {
         ring.mask = m;
         return (ring.pending & m) ? ring.live : 0;
@@ -89,11 +89,11 @@ struct P {
         Ring *r = &ring;
         return r->Send(type);
     }
-    int Mode() const { return x11c; }
+    int Mode() const { return melee_flag; }
     void SetMode(int m) {
-        if (x11c != m) {
-            x11c = m;
-            x124 = 0.0f;
+        if (melee_flag != m) {
+            melee_flag = m;
+            time_in_flag = 0.0f;
             Release(0x2000);
             Slot *s = Post(0x2000);
             s->down = 0;
@@ -102,34 +102,34 @@ struct P {
     }
 };
 struct Q { char p0[0x71]; u8 preferred_pos_ref; };
-struct C2 { char p0[0x310]; Q *stats; char p314[0x44c - 0x314]; BF x44c; };
-struct C3 { char p0[0xc7]; u8 xc7; };
+struct C2 { char p0[0x310]; Q *stats; char p314[0x44c - 0x314]; BF flags44c; };
+struct C3 { char p0[0xc7]; u8 octantDistance; };
 struct C4 {
     char p0[0x30c];
-    BF x30c;
+    BF state30c;
     char p30d[0x334 - 0x30d];
     f32 x334;
     char p338[0x350 - 0x338];
-    u8 x350;
+    u8 retaliate_level;
     char p351[2];
-    s8 x353;
+    s8 melee_limit;
     char p354[0x428 - 0x354];
-    u8 x428;
+    u8 token_count;
     char p429[3];
-    u32 x42c;
+    u32 member_count;
 };
 struct T {
     char p0[0x28];
-    P *x28;
-    C2 *x2c;
-    C3 *x30;
+    P *control;
+    C2 *host;
+    C3 *navigator;
     char p34[8];
-    C4 *x3c;
+    C4 *target;
     char p40[4];
-    int x44;
-    BF x48;
+    int state;
+    BF flags48;
     char p49[0x54 - 0x49];
-    f32 x54, x58, x5c;
+    f32 melee_time, think_timer, flank_timer;
 };
 extern "C" {
 void fn_8013f990(T *);
@@ -139,47 +139,47 @@ void fn_801413c0(T *);
 void fn_80140b84(T *);
 }
 extern "C" void fn_8013f270(T *t) {
-    if (t->x28->Held(0x1f20e6)) fn_8013f990(t);
-    t->x58 -= t->x28->x118;
-    switch (t->x44) {
+    if (t->control->Held(0x1f20e6)) fn_8013f990(t);
+    t->think_timer -= t->control->frame_time;
+    switch (t->state) {
     case 0:
         return;
     case 1:
         return;
     case 7:
-        if (!t->x3c->x30c.b4 || t->x30->xc7 >= 2) FUN_8013ee14(t);
+        if (!t->target->state30c.b4 || t->navigator->octantDistance >= 2) FUN_8013ee14(t);
     case 3:
-        if (!(t->x3c->x334 >= 0.1f * t->x3c->x350)) {
-            if (t->x48.b1) {
-                t->x48.b1 = 0;
-                if (!t->x48.b0) t->x28->SetMode(0);
+        if (!(t->target->x334 >= 0.1f * t->target->retaliate_level)) {
+            if (t->flags48.b1) {
+                t->flags48.b1 = 0;
+                if (!t->flags48.b0) t->control->SetMode(0);
             }
             FUN_8013ee14(t);
-        } else if (!t->x48.b0 && !t->x2c->x44c.b6 && t->x28->Mode() == 1) {
-            t->x28->SetMode(0);
-        } else if (t->x2c->x44c.b6 && t->x28->Mode() != 1) {
-            t->x28->SetMode(1);
+        } else if (!t->flags48.b0 && !t->host->flags44c.b6 && t->control->Mode() == 1) {
+            t->control->SetMode(0);
+        } else if (t->host->flags44c.b6 && t->control->Mode() != 1) {
+            t->control->SetMode(1);
         }
         break;
     case 5: {
         C4 *c;
         s8 n;
-        c = t->x3c;
-        if (c->x428 > (n = c->x353)) {
+        c = t->target;
+        if (c->token_count > (n = c->melee_limit)) {
             fn_80140e48(t, 1, 0);
-        } else if (t->x28->x124 > t->x54) {
-            if (c->x42c >= n || t->x2c->stats->preferred_pos_ref > 10)
-                fn_80140e48(t, t->x2c->stats->preferred_pos_ref > 10, 0);
+        } else if (t->control->time_in_flag > t->melee_time) {
+            if (c->member_count >= n || t->host->stats->preferred_pos_ref > 10)
+                fn_80140e48(t, t->host->stats->preferred_pos_ref > 10, 0);
         }
         break;
     }
     case 4:
-        if (t->x48.b6 || t->x58 <= 0.0f) fn_801413c0(t);
+        if (t->flags48.b6 || t->think_timer <= 0.0f) fn_801413c0(t);
         break;
     }
-    t->x5c -= t->x28->x118;
-    if (t->x58 <= 0.0f) {
-        if (t->x3c) fn_80140b84(t);
-        t->x58 = 1.0f;
+    t->flank_timer -= t->control->frame_time;
+    if (t->think_timer <= 0.0f) {
+        if (t->target) fn_80140b84(t);
+        t->think_timer = 1.0f;
     }
 }

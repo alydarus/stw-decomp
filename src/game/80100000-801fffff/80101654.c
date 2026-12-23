@@ -1,10 +1,11 @@
-/* 80101654 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80101654 */
+/* 80101654 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80101654; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/ctx.h"
-typedef struct { int *p; int n; int m; int cap; int x14; } Arr;
-typedef struct { int x0; Arr a[3]; int x40[10]; int x68; char *x6c; } O;
+typedef struct { int *data; int next; int prev; int room; int count; } Arr;    /* blocklist.h */
+/* struct Menu of 8010e688: name, the lists of its widgets and actions and a third list, one action per button, the pools */
+typedef struct { int name; Arr lists[3]; int buttons[10]; int pools; char *vtbl; } Menu;
 extern char D_80322dbc[], D_80323258[], D_802fa548[];
-extern void __ct__7WStringFv(O *);
+extern void __ct__7WStringFv(Menu *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -18,23 +19,23 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static inline void ini(Arr *a) {
-    a->n = 0;
-    a->m = 0;
-    a->cap = 8;
-    a->x14 = 0;
-    a->p = fn_80268b30((a->cap * 4 + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    a->next = 0;
+    a->prev = 0;
+    a->room = 8;
+    a->count = 0;
+    a->data = fn_80268b30((a->room * 4 + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }
-static inline void tail(O *o, int z) {
+static inline void tail(Menu *o, int z) {
     int i;
-    o->x68 = z;
-    for (i = z; i < 10; i++) o->x40[i] = z;
+    o->pools = z;
+    for (i = z; i < 10; i++) o->buttons[i] = z;
 }
-O *fn_80101654(O *o) {
-    o->x6c = D_80322dbc;
+Menu *fn_80101654(Menu *o) {
+    o->vtbl = D_80322dbc;
     __ct__7WStringFv(o);
-    ini(&o->a[0]);
-    ini(&o->a[1]);
-    ini(&o->a[2]);
+    ini(&o->lists[0]);
+    ini(&o->lists[1]);
+    ini(&o->lists[2]);
     tail(o, 0);
     return o;
 }

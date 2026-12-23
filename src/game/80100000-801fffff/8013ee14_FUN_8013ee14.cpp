@@ -1,4 +1,4 @@
-/* FUN_8013ee14 @ 8013ee14  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
+/* FUN_8013ee14 @ 8013ee14  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 /* AI module state selection (module: combat manager +0x28, own character +0x2c, target +0x3c, state +0x44):
    no target = 0; with +0x4c set, state 6 (calling ring_cancel_post_2000_b first when entering 6 with bit 0x02 of +0x48 set) and
@@ -28,14 +28,14 @@ struct X { u8 pad0[0x310]; Y *stats; };
 struct P {
     u8 pad0[0x28];
     CombatManager *mgr;
-    X *x2c;
+    X *host;
     u8 pad30[0x3c - 0x30];
-    void *x3c;
+    void *target;
     u8 pad40[4];
-    s32 x44;
-    Bits x48;
+    s32 state;
+    Bits flags48;
     u8 pad49[3];
-    s32 x4c;
+    s32 order;
 };
 
 } // namespace
@@ -45,25 +45,25 @@ extern "C" void fn_80140e48(P *p, int a, int b);
 
 extern "C" void FUN_8013ee14(P *p)
 {
-    if (p->x3c == 0) {
-        p->x44 = 0;
-    } else if (p->x4c != 0) {
-        if (p->x44 != 6) {
-            if (p->x48.m02)
+    if (p->target == 0) {
+        p->state = 0;
+    } else if (p->order != 0) {
+        if (p->state != 6) {
+            if (p->flags48.m02)
                 ring_cancel_post_2000_b(p);
-            p->x44 = 6;
+            p->state = 6;
         }
         if (p->mgr->flag() != 2)
             fn_80140e48(p, 1, 2);
-    } else if (p->x2c->stats->flags_78.m40) {
+    } else if (p->host->stats->flags_78.m40) {
         if (p->mgr->flag() != 1)
             p->mgr->set_melee_flag(1, 0);
-        p->x44 = 2;
-    } else if (p->x48.m02) {
-        p->x44 = 3;
+        p->state = 2;
+    } else if (p->flags48.m02) {
+        p->state = 3;
     } else if (p->mgr->flag() == 1) {
-        p->x44 = 5;
+        p->state = 5;
     } else {
-        p->x44 = 4;
+        p->state = 4;
     }
 }

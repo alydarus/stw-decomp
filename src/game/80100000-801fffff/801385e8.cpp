@@ -1,4 +1,4 @@
-/* 801385e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801385e8 */
+/* 801385e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801385e8; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
@@ -12,15 +12,15 @@ static inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y 
 typedef struct { char a[8]; float f; char b[8]; } E;
 typedef struct { char p[0x64]; union { E e[8]; float t[8][5]; }; char p104[0x118 - 0x104]; u8 b118; } S;
 typedef struct { char p[0x310]; S s; } T;
-typedef struct { char p[0x71]; u8 b71; } Y;
-typedef struct { char p[0x310]; Y *x310; char p314[0x445 - 0x314]; u8 b445; } C;
+typedef struct { char p[0x71]; u8 preferred_pos_ref; } Y;
+typedef struct { char p[0x310]; Y *stats; char p314[0x445 - 0x314]; u8 slot; } C;
 typedef struct { char p[0x11c]; int melee_flag; } W;
-typedef struct { char p[0x54]; V3 x54; char p60[0xc5 - 0x60]; u8 bc5; } X;
-typedef struct { char p[0x60]; int x60; char p64[4]; float x68; char p6c[4]; float x70; } D;
+typedef struct { char p[0x54]; V3 target_pos; char p60[0xc5 - 0x60]; u8 directionOctant; } X;
+typedef struct { char p[0x60]; int direction; char p64[4]; float step_length; char p6c[4]; float radius; } D;
 typedef struct { u8 a : 1, st : 7; } F8;
 typedef struct {
-    char p[0x28]; W *control; C *host; X *x30; D *x34; char p38[4]; T *x3c; char p40[0x54 - 0x40]; V3 x54; char p60[4]; int x64;
-    char p68[8]; float x70; char p74[0x7d - 0x74]; u8 x7d; u8 x7e; u8 x7f; F8 f80;
+    char p[0x28]; W *control; C *host; X *navigator; D *steering; char p38[4]; T *target; char p40[0x54 - 0x40]; V3 goal_offset; char p60[4]; int surrounding_countdown;
+    char p68[8]; float max_dist; char p74[0x7d - 0x74]; u8 wanted_group; u8 next_group; u8 ring_slot; F8 f80;
 } O;
 extern "C" {
 float fn_800a174c(S *, u8, u8, C *);
@@ -49,18 +49,18 @@ static inline float spd(u8 k) {
     }
 }
 extern "C" void fn_801385e8(O *o) {
-    S *s = &o->x3c->s;
-    if ((s->b118 == 1 && (o->x7d == o->x30->bc5 || (int)o->f80.st == 1)) || (int)o->f80.st == 8) {
-        fn_800a174c(s, o->x7d, o->host->b445, o->host);
+    S *s = &o->target->s;
+    if ((s->b118 == 1 && (o->wanted_group == o->navigator->directionOctant || (int)o->f80.st == 1)) || (int)o->f80.st == 8) {
+        fn_800a174c(s, o->wanted_group, o->host->slot, o->host);
         fn_801377d8(o);
     } else {
         unsigned int nv;
         u8 cur;
         bool chg;
         u8 d;
-        cur = o->x30->bc5;
-        nv = o->x7d;
-        chg = o->x64 <= 1;
+        cur = o->navigator->directionOctant;
+        nv = o->wanted_group;
+        chg = o->surrounding_countdown <= 1;
         d = (nv - cur) & 7;
         u8 b;
         u8 k;
@@ -69,26 +69,26 @@ extern "C" void fn_801385e8(O *o) {
         int i0, i1;
         if (d > 4) nv = (cur + 7) & 7;
         else if (d != 0) nv = (cur + 1) & 7;
-        if ((u8)nv < cur || ((u8)nv == 7 && cur == 0)) o->x34->x60 = 2;
-        else if ((u8)nv == cur) o->x34->x60 = 3;
-        else o->x34->x60 = 1;
-        if (!chg && o->x7e != (u8)nv && o->x7e != o->x30->bc5) { chg = 1; nv = o->x30->bc5; }
-        if (chg) o->x7e = nv;
-        b = o->host->b445;
-        if (o->x7e != o->x7d) {
-            if (o->control->melee_flag == 1) o->x7f = b;
+        if ((u8)nv < cur || ((u8)nv == 7 && cur == 0)) o->steering->direction = 2;
+        else if ((u8)nv == cur) o->steering->direction = 3;
+        else o->steering->direction = 1;
+        if (!chg && o->next_group != (u8)nv && o->next_group != o->navigator->directionOctant) { chg = 1; nv = o->navigator->directionOctant; }
+        if (chg) o->next_group = nv;
+        b = o->host->slot;
+        if (o->next_group != o->wanted_group) {
+            if (o->control->melee_flag == 1) o->ring_slot = b;
             else if (b > 1) {
-                o->x7f = b + 3;
-                if ((int)o->x7f > 16) o->x7f = 16;
+                o->ring_slot = b + 3;
+                if ((int)o->ring_slot > 16) o->ring_slot = 16;
             } else {
-                o->x7f = b + 1;
-                if ((int)o->x7f > 16) o->x7f = 16;
-                o->x7f = b;
+                o->ring_slot = b + 1;
+                if ((int)o->ring_slot > 16) o->ring_slot = 16;
+                o->ring_slot = b;
             }
-        } else o->x7f = b;
-        i0 = o->x7e;
-        i1 = o->x30->bc5;
-        s = &o->x3c->s;
+        } else o->ring_slot = b;
+        i0 = o->next_group;
+        i1 = o->navigator->directionOctant;
+        s = &o->target->s;
         float (*tt)[5] = s->t;
         {
             int j = 2; /* column 2 of each 5-float row */
@@ -98,44 +98,44 @@ extern "C" void fn_801385e8(O *o) {
             m = a;
             if (a > c) m = c;
         }
-        if (o->x7f == 1) r = fn_800a174c(s, o->x7d, o->x7f, o->host);
-        else r = fn_800a174c(s, o->x7e, o->x7f, o->host);
-        k = o->x7f;
+        if (o->ring_slot == 1) r = fn_800a174c(s, o->wanted_group, o->ring_slot, o->host);
+        else r = fn_800a174c(s, o->next_group, o->ring_slot, o->host);
+        k = o->ring_slot;
         f = spd(k);
         lim = 0;
-        if (f > 0.0f) t = o->x3c->s.e[(o->x7e + 1) & 7].f;
-        else if (f < 0.0f) t = o->x3c->s.e[(o->x7e - 1) & 7].f;
+        if (f > 0.0f) t = o->target->s.e[(o->next_group + 1) & 7].f;
+        else if (f < 0.0f) t = o->target->s.e[(o->next_group - 1) & 7].f;
         else t = m;
-        if (r > o->x70) r = o->x70;
+        if (r > o->max_dist) r = o->max_dist;
         if (m < r) r = m;
         if (t < r) { f = 0.0f; lim = 1; }
         if (b == 1) {
             if (o->control->melee_flag != 1) {
                 float k7 = 0.7f;
-                o->x34->x70 = 2.0f;
+                o->steering->radius = 2.0f;
                 r = r + k7;
             } else {
                 float v;
                 if (!lim) {
-                    s8 dd = (o->x7d - o->x7e) & 7;
+                    s8 dd = (o->wanted_group - o->next_group) & 7;
                     if (dd > 4) dd -= 8;
                     f = 0.125f * dd + f;
                 }
                 v = 0.25f * r;
                 if (v < 0.15f) v = 0.15f;
-                o->x34->x70 = v;
+                o->steering->radius = v;
             }
-        } else if (lim && (int)k < 16) o->x34->x70 = 5.0f;
-        else if (o->host->x310->b71 > 10) o->x34->x70 = 3.0f;
-        else if (k < 3) o->x34->x70 = 2.0f;
-        else if (k < 6) o->x34->x70 = 3.0f;
-        else if ((int)k < 16) o->x34->x70 = 4.0f;
-        else o->x34->x70 = 6.0f;
-        o->x34->x68 = r;
-        fn_8013e40c(&o->x54, o->x7e, r, f);
+        } else if (lim && (int)k < 16) o->steering->radius = 5.0f;
+        else if (o->host->stats->preferred_pos_ref > 10) o->steering->radius = 3.0f;
+        else if (k < 3) o->steering->radius = 2.0f;
+        else if (k < 6) o->steering->radius = 3.0f;
+        else if ((int)k < 16) o->steering->radius = 4.0f;
+        else o->steering->radius = 6.0f;
+        o->steering->step_length = r;
+        fn_8013e40c(&o->goal_offset, o->next_group, r, f);
         {
-            V3 p = o->x54 + o->x30->x54;
-            fn_80136414(o->x34, &p, &o->x30->x54, 0);
+            V3 p = o->goal_offset + o->navigator->target_pos;
+            fn_80136414(o->steering, &p, &o->navigator->target_pos, 0);
         }
     }
 }

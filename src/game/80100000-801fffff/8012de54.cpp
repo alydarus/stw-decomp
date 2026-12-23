@@ -1,4 +1,4 @@
-/* 8012de54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__5BlockFv */
+/* 8012de54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__5BlockFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* health fields (character +0x310) named from include/include/health_generated.h */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
@@ -10,14 +10,14 @@ typedef signed char s8;
 typedef short s16;
 struct Skills {
     char p0[0x5e];
-    u8 x5e;
+    u8 counterstrike_action;
     char p5f;
-    s8 x60;
-    s8 x61;
-    s8 x62;
+    s8 block_skill;
+    s8 totally_mullered_block_count;
+    s8 block_up_time;
     char p63[0x79 - 0x63];
     u8 x79a : 5, canBlock : 1, x79b : 2;
-    u8 x7a;
+    u8 flags_7a;
 };
 struct Character {
     char p0[0x234];
@@ -25,7 +25,7 @@ struct Character {
     u8 x235a : 4, stunned : 1, x235b : 3;
     char p236[0x24c - 0x236];
     u8 x24ca : 1, attacking : 1, striking : 1, x24cb : 5;
-    u8 x24d;
+    u8 flags24d;
     char p24e[0x30c - 0x24e];
     u8 blocking : 1, x30ca : 1, hit : 1, dead : 1, x30cb : 4;
     char p30d[3];
@@ -35,17 +35,17 @@ struct Character {
     s8 muller_count_a;
     s8 muller_count_b;
     char p342[2];
-    u8 x344;
+    u8 counterstrike_hits;
     char p345[3];
     int attackers;
     int mode;
 };
 struct Body {
-    u8 x0;
+    u8 state;
     char p1[0xfc - 1];
     Character *character;
     char p100[0x138 - 0x100];
-    int x138;
+    int battle_mode_b;
 };
 struct Clock { float now; float step; float x8; };
 struct Random { int state; };
@@ -58,21 +58,21 @@ struct Block {
     char p0[0x28];
     Body *body;
     Character *owner;
-    void *x30;
+    void *navigator;
     char p34[4];
     s16 hold;
     char p3a[0xa];
     Character *target;
     char p48[4];
-    float x4c;
+    float block_time_left;
     float wait;
-    float x54;
-    float x58;
+    float next_bash_time;
+    float shield_time;
     char p5c[4];
     float until;
-    float x64;
+    float last_guard_time;
     char p68[8];
-    int x70;
+    int attack_kind;
     u8 x74a : 1, x74b : 2, x74c : 1, x74d : 1, held : 1, x74e : 1, following : 1;
     u8 x75a : 1, x75b : 1, x75c : 1, x75d : 1, x75e : 4;
     void Reset() {
@@ -80,18 +80,18 @@ struct Block {
         until = -1.0f;
         held = 0;
         x74a = 0;
-        x64 = -1.0f;
+        last_guard_time = -1.0f;
         x75b = 0;
-        x58 = 0.0f;
-        x4c = 0.0f;
+        shield_time = 0.0f;
+        block_time_left = 0.0f;
         x75c = 0;
         x75a = 0;
         x75d = 0;
-        x70 = 0xb;
-        x64 = -1.0f;
+        attack_kind = 0xb;
+        last_guard_time = -1.0f;
         s8 skill;
         if (owner->mode == 5) skill = 5;
-        else skill = owner->skills->x60;
+        else skill = owner->skills->block_skill;
         if (skill >= 80) {
             float now = D_80360434.now;
             wait = 0.15f + (0.25f * Rng_float(&sda_m6630) + now);

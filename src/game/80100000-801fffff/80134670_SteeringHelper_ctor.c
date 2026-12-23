@@ -1,83 +1,68 @@
-/* SteeringHelper_ctor @ 80134670  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
+/* SteeringHelper_ctor @ 80134670  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Constructor of the SteeringHelper (steering_helper.h): the Module base with its handlers, then its own vtable. The position
+   of the owner is copied three times. x74 is the first word of the battle stats, OUTER_MELEE_DIST, shortened by 1 down to 3. */
 #include "match/ctx.h"
-struct BF65 { char pad[101]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct BF66 { char pad[102]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-extern char D_8031CD00[];
-extern char fn_8013676c[];
-extern char fn_8013674c[];
-extern char fn_8013672c[];
-extern char D_8031CD10[];
-void fn_80134670(char *arg0, s32 arg1, char *arg2, s32 arg3) {
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f3;
-    char *temp_r4;
-    char *temp_r4_2;
-    char *temp_r4_3;
+#include "match/steering_helper.h"
+extern const void *const D_8031CD00[];    /* vtable of the Module base */
+extern const void *const D_8031CD10[];
+void fn_8013676c(void);
+void fn_8013674c(void);
+void fn_8013672c(void);
 
-    M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8031CD00);
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    temp_f3 = (0.0f);
-    M2C_FIELD(arg0, s32 *, 0x10) = ((s32)fn_8013676c);
-    M2C_FIELD(arg0, s32 *, 0x14) = ((s32)fn_8013674c);
-    M2C_FIELD(arg0, s32 *, 0x18) = ((s32)fn_8013672c);
-    temp_f0 = (-1.0f);
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0x1B;
-    M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8031CD10);
-    M2C_FIELD(arg0, char **, 0x24) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x2C) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0xD3;
-    M2C_FIELD(arg0, s8 *, 0x58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x60) = 0;
-    ((struct BF65 *)arg0)->b0 = 0;
-    ((struct BF66 *)arg0)->b0 = 0;
-    ((struct BF66 *)arg0)->b1 = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 1;
-    M2C_FIELD(arg0, s32 *, 0xB0) = 0;
-    temp_r4 = M2C_FIELD(arg0, char **, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x30) = (f32) M2C_FIELD(temp_r4, f32 *, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x34) = (f32) M2C_FIELD(temp_r4, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(temp_r4, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0x3C) = (f32) M2C_FIELD(temp_r4, f32 *, 0x20);
-    temp_r4_2 = M2C_FIELD(arg0, char **, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x40) = (f32) M2C_FIELD(temp_r4_2, f32 *, 0x14);
-    M2C_FIELD(arg0, f32 *, 0x44) = (f32) M2C_FIELD(temp_r4_2, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0x48) = (f32) M2C_FIELD(temp_r4_2, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0x4C) = (f32) M2C_FIELD(temp_r4_2, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x7C) = temp_f3;
-    M2C_FIELD(arg0, f32 *, 0x70) = (f32) (0.5f);
-    M2C_FIELD(arg0, f32 *, 0x68) = (f32) (3.5f);
-    M2C_FIELD(arg0, f32 *, 0x6C) = temp_f0;
-    ((struct BF65 *)arg0)->b5 = 0;
-    ((struct BF65 *)arg0)->b3 = 0;
-    ((struct BF65 *)arg0)->b6 = 1;
-    M2C_FIELD(arg0, f32 *, 0x80) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x84) = temp_f0;
-    M2C_FIELD(arg0, f32 *, 0x88) = temp_f3;
-    temp_r4_3 = M2C_FIELD(arg0, char **, 0x24);
-    M2C_FIELD(arg0, f32 *, 0x8C) = (f32) M2C_FIELD(temp_r4_3, f32 *, 0x14);
-    temp_f1 = (3.0f);
-    M2C_FIELD(arg0, f32 *, 0x90) = (f32) M2C_FIELD(temp_r4_3, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0x94) = (f32) M2C_FIELD(temp_r4_3, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0x98) = (f32) M2C_FIELD(temp_r4_3, f32 *, 0x20);
-    M2C_FIELD(arg0, f32 *, 0x9C) = (f32) (-10001.0f);
-    M2C_FIELD(arg0, f32 *, 0xA0) = temp_f3;
-    M2C_FIELD(arg0, f32 *, 0xA4) = temp_f3;
-    M2C_FIELD(arg0, s32 *, 0xAC) = 0x11;
-    ((struct BF65 *)arg0)->b7 = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, f32 *, 0x74) = (f32) *M2C_FIELD(M2C_FIELD(arg0, char **, 0x24), f32 **, 0x310);
-    temp_f2 = M2C_FIELD(arg0, f32 *, 0x74);
-    if (temp_f2 > temp_f1) {
-        M2C_FIELD(arg0, f32 *, 0x74) = (f32) (temp_f2 - (1.0f));
-        if (M2C_FIELD(arg0, f32 *, 0x74) < temp_f1) {
-            M2C_FIELD(arg0, f32 *, 0x74) = temp_f1;
+static inline void CopyPosition(f32 *to, const f32 *from) {
+    to[0] = from[0];
+    to[1] = from[1];
+    to[2] = from[2];
+    to[3] = from[3];
+}
+
+void fn_80134670(SteeringHelper *s, u8 *a, AIChar *owner, s32 b) {
+    s->vtbl = D_8031CD00;
+    s->update_cb = 0;
+    s->late_update_cb = 0;
+    s->run_cb = fn_8013676c;
+    s->release_cb = fn_8013674c;
+    s->reset_cb = fn_8013672c;
+    s->module_index = 0x1b;
+    s->vtbl = D_8031CD10;
+    s->owner = owner;
+    s->control = a;
+    s->navigator = b;
+    s->x54 = 0xd3;
+    s->x58 = 0;
+    s->look_target = 0;
+    s->direction = 0;
+    s->flags65.b0 = 0;
+    s->flags66.b0 = 0;
+    s->flags66.b1 = 0;
+    s->x78 = 1;
+    s->state = 0;
+    CopyPosition(s->goal_pos, &s->owner->pos_x);
+    CopyPosition(s->path_goal, &s->owner->pos_x);
+    s->goal_dist_sq = 0.0f;
+    s->radius = 0.5f;
+    s->step_length = 3.5f;
+    s->last_length = -1.0f;
+    s->flags65.b5 = 0;
+    s->flags65.b3 = 0;
+    s->flags65.b6 = 1;
+    s->look_time = -1.0f;
+    s->x84 = -1.0f;
+    s->x88 = 0.0f;
+    CopyPosition(s->x8c, &s->owner->pos_x);
+    s->x9c = -10001.0f;
+    s->xa0 = 0.0f;
+    s->xa4 = 0.0f;
+    s->walk_anim = 0x11;
+    s->flags65.b7 = 0;
+    s->target = 0;
+    s->near_dist = s->owner->health.stats->outer_melee_dist;
+    if (s->near_dist > 3.0f) {
+        s->near_dist = s->near_dist - 1.0f;
+        if (s->near_dist < 3.0f) {
+            s->near_dist = 3.0f;
         }
     }
-    ((struct BF66 *)arg0)->b2 = 0;
-    ((struct BF66 *)arg0)->b3 = 0;
+    s->flags66.b2 = 0;
+    s->flags66.b3 = 0;
 }

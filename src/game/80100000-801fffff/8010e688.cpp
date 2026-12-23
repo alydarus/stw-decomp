@@ -1,4 +1,10 @@
-/* 8010e688 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010e688; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 8010e688 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010e688; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); alydarus (AI-generated: Claude Opus 5.6) */
+/* Second pass over a menu script (after 801081d4 has made the objects): each line fills in the object it names, and the lines
+   UP .. START and the action lines after a MENU, a widget or ACTIONS add actions (8010c1ec) to it.
+   Evidence: Script, its tables and pools: 80106b3c, 801081d4. Classes by their constructors and by the code that uses them:
+   Widget 80102478, 80105cb8, 800ef4bc; Flipbook 800f5c9c; Slider 800efa34; Number 800f0cec; Emitter 800f0458; Menu 8011342c;
+   Page 8011200c; Texture 80111fd4 and 800ef4bc; FakeBool 800f4728; FakeInt 800f5424. TextTable is
+   known only by the call here. In a class xNN is an offset. */
 /* 8010ec04 calls the same TextManager method as 80073328, with the localised flag set. */
 //CPP
 #include "match/ctx.h"
@@ -142,921 +148,943 @@ void strpad_fn(void) {
     sink("$"); /* 0x62c */
     sink("SPEAK"); /* 0x62e */
 }
-extern char D_80323258[];
-struct Font;
+extern const char D_80323258[];    /* "fe_menu.cpp" */
+
+struct Text;
+struct String { Text *text; };    /* counted wide string (80007f3c, 80007d68, 80007e84, 80007fb4) */
+struct StringList { String *data; StringList *next, *prev; unsigned int room, count; };    /* 800f6cf4 */
+struct Line { int number; StringList words; };
+struct LineList { int x0[5]; };
+struct LineIterator { Line *line; int x4[4]; };    /* 80115240, 801123e8, 80112424 */
+
+struct Action;
+struct ActionList { Action **data; ActionList *next, *prev; unsigned int room, count; };    /* 80111704 */
+/* one action for each pad button, in the order UP, DOWN, LEFT, RIGHT, TRIANGLE, CROSS, SQUARE, CIRCLE, START */
+struct ButtonActions { Action *up, *down, *left, *right, *triangle, *cross, *square, *circle, *start, *x24; };
+
+/* sheet of textures; every sprite drawn from it takes the next slot (800ef4bc finds a sprite by slot / 16 and slot % 16) */
+struct Page { String name, file; unsigned short slots; signed char id; int xc; };
+struct Texture { String name; Page *page; unsigned short x, y, width, height; };
+struct Label { String name; const char *text; };
+struct FakeBool { String name; unsigned char value; int key; virtual void Set(unsigned char); };
+struct FakeInt { String name; unsigned char value; int key; virtual void Set(unsigned char); };    /* 800f5424 */
+struct Pools;
+
+struct Frame { Texture *texture; unsigned short time, slot; };    /* 800f5c9c, 80112204 */
+struct FrameList { Frame *data; FrameList *next, *prev; unsigned int room, count; };
+
+/* something on a menu page; positions, sizes, angle and colour are 16.16 fixed point (80102478, 800ef4bc) */
+struct Widget {
+    int homeX, homeY;    /* 80105cb8 resets a widget to them */
+    int x, y, x10;
+    char p14[0x2c - 0x14];
+    int width, height;
+    union {
+        int angle;
+        int align;    /* NUM and TEXT: 1..9 (800f0cec) */
+    };
+    char p38[0x80 - 0x38];
+    String name;
+    char p84[4];
+    ButtonActions actions;
+    char pb0[0xd4 - 0xb0];
+    Texture *textures[4];    /* plain and selected, two of each (800ef4bc) */
+    unsigned short slots[4];
+    void *vtable;
+};
+struct Flipbook : Widget { FrameList frames; int frame, ticks; };    /* 800f5c9c */
+struct Slider : Widget { int stepX, stepY; FakeInt *value; };    /* 800efa34 */
+struct Number : Widget { FakeInt *counter; int font; };    /* 800f0cec */
+struct TextWidget : Widget {
+    Label *labels[4];
+    FakeInt *counters[4];
+    Pools *pools;
+    char p114[0x120 - 0x114];
+    int font;
+};
+/* a fountain of sprites, names after the use in 800f0458 */
+struct Emitter : Widget {
+    int angleSpread, speed, speedSpread, accelX, accelY, spin, spinSpread;
+    unsigned int lifeTime, fadeTime;
+    int timeSpread;
+    unsigned int count;
+    unsigned int burst;
+    unsigned short *life, *fade;
+    int *spriteX, *spriteY, *spriteAngle, *alpha, *speedX, *speedY, *spriteSpin, *alphaStep;
+};
+
+struct WidgetList { Widget **data; WidgetList *next, *prev; unsigned int room, count; };
+struct WidgetIterator { Widget **widget; int x4[4]; };    /* 800fff54, 800ffef8, 800ffde0, 800ffe68 */
+struct Items { String name; WidgetList widgets; };
+struct Actions { char p0[0x10]; String name; ActionList list; };
+struct Menu { String name; WidgetList widgets; ActionList actions; char p2c[0x40 - 0x2c]; ButtonActions buttons; Pools *pools; };
+
+struct TextTable { char p0[8]; virtual void g0(); virtual int IndexOf(const char *name); char pc[0x20 - 0xc]; const char **texts; };
+struct Pools { char p0[0x288]; TextTable *texts; };    /* see 801081d4 */
+struct NameTable { unsigned int size; void *entry; int functors; String freeKey, removedKey; };
+struct Found { NameTable *table; String key; };    /* a table with the name to look up in it (801246fc, 80124540) */
+/* 80106b3c, 801081d4 */
+struct Script {
+    Menu *mainMenu, *titles;
+    Pools *pools;
+    int lineBefore, line;
+    NameTable widgets, items, actions, bools, ints, menus, pages, textures, labels, names;
+    LineList lines;
+    /* what the lines read last belong to */
+    Widget *widget;
+    ActionList *actionList;
+    ButtonActions *buttons;
+    int fonts;
+};
+
 struct TextManager {
     int language;
     char p4[4];
     int fontCount;
-    Font *fonts[4];
+    void *fonts[4];
     int LoadFont(const char *name, unsigned int idx, bool localised);
 };
 extern TextManager D_80361bf8;
-struct V0 { char p0[0xc]; virtual void f0(unsigned char); };
-struct V1 { char p0[8]; virtual void g0(); virtual int f1(void *); };
-extern "C" int fn_80007d68(const void *, const char *);
-extern "C" int __as__7WStringFRC7WString(int, int);
-extern "C" int __ct__10UNI_STRINGFRC10UNI_STRING(const void *, int);
-extern "C" int fn_80007fb4(const void *, int);
-extern "C" int FUN_800081a0(int, int);
-extern "C" int fn_800081f0(const void *, const void *);
-extern "C" int cat(const void *, int, const void *);
-extern "C" int fn_800088c0(const void *, int, int);
-extern int FUN_80008ab0();
-extern int FUN_80008ab0(int);
-extern "C" int Find__7PageSetFPCc(const void *, const void *);
-extern "C" unsigned int fn_800f6cf4(const void *);
-extern "C" unsigned int fn_800ff1b8(int);
-extern "C" int fn_800ff20c(int, int);
-extern "C" int fn_800ffde0(const void *, int);
-extern "C" int __pp__14ActionIteratorFv(const void *);
-extern "C" int fn_800ffef8(const void *, const void *);
-extern "C" int begin__4ListCFv(const void *, int);
-extern "C" int fn_80106488(const void *);
-extern "C" unsigned char fn_801067fc(const void *, int);
-extern "C" unsigned char fn_80106834(const void *, int);
-extern "C" unsigned char fn_8010691c(const void *, int);
-extern "C" unsigned char fn_80106974(const void *, int);
-extern "C" unsigned char FUN_8010c1ec(int, int, const void *, int);
-extern "C" int fn_80111704__12Blk_80111a94Fv(int);
-extern int FUN_80111b1c(int, int);
-extern "C" int fn_80112204(const void *, int, int);
-extern "C" int fn_80112214(int, int);
-extern "C" int chunkidx(const void *, int);
-extern "C" int fn_801123e8(const void *, int);
-extern "C" int fn_80112424(const void *);
-extern "C" int fn_80115240(const void *, int);
-extern int FUN_8011f568(int, int);
-extern "C" int fn_8011f94c(int, int);
-extern "C" int fn_8011fab4(int, int);
-extern "C" int fn_80120450(int, int);
-extern "C" unsigned int fn_80122ef8(int, int);
-extern "C" int fn_80123060(const void *, const void *);
-extern "C" unsigned int fn_8012335c(int, int);
-extern "C" int fn_801234c4(const void *);
-extern "C" int fn_80123630(const void *, int);
-extern "C" int mk_80123680__FiRC3Str(const void *, int, int);
-extern "C" int fn_801236b8(const void *);
-extern "C" int fn_80123824(const void *, int);
-extern "C" int mk_80123874__FiRC3Str(const void *, int, int);
-extern "C" unsigned int fn_801238ac(int, int);
-extern "C" int fn_80123a14(const void *);
-extern "C" int fn_80123b80(const void *, int);
-extern "C" int mk_80123bd0__FiRC3Str(const void *, int, int);
-extern "C" int fn_80123c08(int, int);
-extern "C" int fn_80123d70(const void *);
-extern "C" int fn_80123edc(const void *, int);
-extern "C" int mk_80123f2c__FiRC3Str(const void *, int, int);
-extern "C" int fn_80123f64(const void *);
-extern "C" int fn_801240d0(const void *, int);
-extern "C" int mk_80124120__FiRC3Str(const void *, int, int);
-extern "C" int fn_80124158(const void *);
-extern "C" int fn_801242c4(const void *, int);
-extern "C" int mk_80124314__FiRC3Str(const void *, int, int);
-extern "C" int fn_8012434c(const void *);
-extern "C" int fn_801244b8(const void *, int);
-extern "C" int mk_80124508__FiRC3Str(const void *, int, int);
-extern "C" int fn_80124540(const void *);
-extern "C" int fn_801246ac(const void *, int);
-extern "C" int mk_801246fc__FiRC3Str(const void *, int, int);
-extern "C" int fn_80124734(const void *, int);
-extern "C" int fn_80124758(int, const void *);
-extern "C" unsigned char fn_80124890(int, const char *);
-extern "C" int fn_80268b30(int, const void *, const char *, int, int);
 extern char D_80365d8c[];
-extern "C" int FUN_8010e688(int param_1)
+
+extern "C" void fn_80007d68(String *, const char *);
+extern "C" void __as__7WStringFRC7WString(String *, const String *);
+extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(String *, const String *);
+extern "C" void fn_80007fb4(String *, int);
+extern "C" void FUN_800081a0(const String *, unsigned int *);    /* reads a number without sign */
+extern "C" void fn_800081f0(String *, const String *);
+extern "C" void cat(String *, const String *, const String *);
+extern "C" void fn_800088c0(unsigned short *, const String *, int);    /* one character */
+extern const unsigned short *FUN_80008ab0(const String *);
+extern "C" unsigned int fn_800f6cf4(const StringList *);    /* number of words */
+extern "C" unsigned char fn_801067fc(const StringList *, int);    /* at least so many words? */
+extern "C" unsigned char fn_80106834(const StringList *, int);
+extern "C" unsigned char fn_8010691c(const StringList *, int);
+extern "C" unsigned char fn_80106974(const StringList *, int);
+extern "C" const String *chunkidx(const StringList *, int);    /* one word */
+extern "C" int fn_80106488(const String *);    /* the number a word stands for, or -1 */
+extern "C" void fn_80124734(char *, const unsigned short *);
+extern "C" void fn_80124758(const String *, int *);    /* reads a number */
+extern "C" unsigned char fn_80124890(const String *, const char *);    /* equal? */
+extern "C" void *fn_80268b30(int, const char *, const char *, int, int);
+
+extern "C" void fn_80115240(LineIterator *, LineList *);
+extern "C" void fn_80123060(LineIterator *, const LineIterator *);
+extern "C" void fn_801123e8(LineIterator *, LineList *);
+extern "C" void fn_80112424(LineIterator *);
+extern "C" void begin__4ListCFv(WidgetIterator *, WidgetList *);
+extern "C" void fn_800ffef8(WidgetIterator *, const WidgetIterator *);
+extern "C" void fn_800ffde0(WidgetIterator *, WidgetList *);
+extern "C" void __pp__14ActionIteratorFv(WidgetIterator *);
+
+extern "C" unsigned char FUN_8010c1ec(Script *, Action **, const StringList *, int);
+extern "C" Action **fn_80111704__12Blk_80111a94Fv(ActionList *);
+extern void FUN_80111b1c(ActionList *, void *);
+extern "C" void fn_80112214(Menu *, Widget *);
+extern "C" Frame *fn_80112204(Frame *, Texture *, int);
+extern void FUN_8011f568(FrameList *, const Frame *);
+extern "C" unsigned int fn_800ff1b8(const FrameList *);
+extern "C" Frame *fn_800ff20c(FrameList *, int);
+extern "C" int Find__7PageSetFPCc(const void *, const char *);
+
+extern "C" Widget **fn_8011fab4(NameTable *, const String *);
+extern "C" Items **fn_8011f94c(NameTable *, const String *);
+extern "C" FakeInt **fn_80122ef8(NameTable *, const String *);
+extern "C" Label **fn_80120450(NameTable *, const String *);
+extern "C" Page **fn_80123c08(NameTable *, const String *);
+extern "C" Texture **fn_801238ac(NameTable *, const String *);
+extern "C" void *fn_8012335c(NameTable *, const String *);
+/* table[name]: make the pair, look it up, give the name back; one set for each table */
+extern "C" void mk_801246fc__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" FakeBool *fn_80124540(Found *);
+extern "C" void fn_801246ac(Found *, int);
+extern "C" void mk_80124508__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" FakeInt *fn_8012434c(Found *);
+extern "C" void fn_801244b8(Found *, int);
+extern "C" void mk_80124314__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" Menu *fn_80124158(Found *);
+extern "C" void fn_801242c4(Found *, int);
+extern "C" void mk_80124120__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" Page *fn_80123f64(Found *);
+extern "C" void fn_801240d0(Found *, int);
+extern "C" void mk_80123f2c__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" Texture *fn_80123d70(Found *);
+extern "C" void fn_80123edc(Found *, int);
+extern "C" void mk_80123bd0__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" Widget *fn_80123a14(Found *);
+extern "C" void fn_80123b80(Found *, int);
+extern "C" void mk_80123874__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" Label *fn_801236b8(Found *);
+extern "C" void fn_80123824(Found *, int);
+extern "C" void mk_80123680__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" Actions *fn_801234c4(Found *);
+extern "C" void fn_80123630(Found *, int);
+
+extern "C" int FUN_8010e688(Script *script)
 {
-    unsigned short uVar3;
-    unsigned char bVar4;
-    unsigned int uVar6;
-    int iVar7;
-    int iv11;
-    int iv10;
-    int iv9;
-    int iv8;
-    int iv7;
-    int iv6;
-    int iv5;
-    int iv4;
-    int iv3;
-    int iv2;
-    int iv1;
-    int iv0;
-    int uVar8;
-    unsigned char cVar15;
-    int *piVar9;
-    int *puVar10;
-    unsigned int uVar11;
-    int iVar12;
-    int *puVar13;
-    int *puVar14;
-    int iVar17;
-    unsigned int uVar18;
-    unsigned short k450;
-    unsigned short k18;
-    unsigned int uVar19;
-    char auStack_138 [256];
-    char auStack_238 [256];
-    char auStack_338 [256];
-    int *local_34c [5];
-    int *local_360 [5];
-    char auStack_374 [20];
-    char auStack_388 [20];
-    int *local_39c [5];
-    int *local_3b0 [5];
-    char auStack_3b8 [8];
-    char auStack_3c0 [8];
-    char auStack_3c8 [8];
-    char auStack_3d0 [8];
-    char auStack_3d8 [8];
-    char auStack_3e0 [8];
-    char auStack_3e8 [8];
-    char auStack_3f0 [8];
-    char auStack_3f8 [8];
-    char auStack_400 [8];
-    char auStack_408 [8];
-    char auStack_410 [8];
-    char auStack_418 [8];
-    char auStack_420 [8];
-    char auStack_428 [8];
-    char auStack_430 [8];
-    char auStack_438 [8];
-    char auStack_43c [4];
-    unsigned int local_440;
-    unsigned int local_444;
-    unsigned int local_448;
-    unsigned int local_44c;
-    unsigned int local_450;
-    char auStack_454 [4];
-    char auStack_458 [4];
-    char auStack_45c [4];
-    char auStack_460 [4];
-    char auStack_464 [4];
-    unsigned short local_468 [2];
-    *(int *)(param_1 + 0xc) = 0;
-    *(int *)(param_1 + 0x10) = 0;
-    fn_80115240(auStack_374,param_1 + 0xdc);
-    fn_80123060(local_34c,auStack_374);
-    while (fn_801123e8(local_3b0,param_1 + 0xdc), local_34c[0] != local_3b0[0]) {
-        *(int *)(param_1 + 0xc) = *(int *)(param_1 + 0x10);
-        *(int *)(param_1 + 0x10) = *local_34c[0];
-        puVar13 = local_34c[0] + 1;
-        fn_80007d68(auStack_43c,"\r\n");
-        for (uVar18 = 0; uVar6 = fn_800f6cf4(puVar13), (unsigned short)uVar18 < uVar6; uVar18 = uVar18 + 1) {
-            fn_80007d68(auStack_454," ");
-            cat(auStack_458,chunkidx(puVar13,uVar18 & 0xffff),auStack_454);
-            fn_800081f0(auStack_43c,auStack_458);
-            fn_80007fb4(auStack_458,0xffffffff);
-            fn_80007fb4(auStack_454,0xffffffff);
+    unsigned int count;
+    Actions *actions;
+    Emitter *emitter;
+    Widget *lineWidget;
+    TextWidget *textWidget;
+    Number *num;
+    Label *label;
+    Slider *slider;
+    Texture *texture;
+    Page *page;
+    Menu *menu;
+    FakeInt *number;
+    FakeBool *flag;
+    unsigned int i;
+    StringList *words;
+    unsigned int word;
+    char fontName[256];
+    char pageFile[256];
+    char textName[256];
+    LineIterator it;
+    WidgetIterator member;
+    LineIterator begin;
+    WidgetIterator firstMember;
+    WidgetIterator endMember;
+    LineIterator end;
+    Found boolKey;
+    Found intKey;
+    Found menuKey;
+    Found tpageKey;
+    Found textureKey;
+    Found spriteKey;
+    Found flipbookKey;
+    Frame frame;
+    Found buttonKey;
+    Found sliderKey;
+    Found sliderValueKey;
+    Found labelKey;
+    Found numKey;
+    Found textKey;
+    Found lineKey;
+    Found emitterKey;
+    Found actionsKey;
+    String text;
+    int x;
+    int y;
+    int width;
+    int height;
+    int time;
+    String space;
+    String spaced;
+    String boolNumber;
+    String intValue;
+    String intNumber;
+    unsigned short first[2];
+    script->lineBefore = 0;
+    script->line = 0;
+    fn_80115240(&begin, &script->lines);
+    fn_80123060(&it, &begin);
+    while (fn_801123e8(&end, &script->lines), it.line != end.line) {
+        script->lineBefore = script->line;
+        script->line = it.line->number;
+        words = &it.line->words;
+        fn_80007d68(&text, "\r\n");
+        for (word = 0; count = fn_800f6cf4(words), (unsigned short)word < count; word = word + 1) {
+            fn_80007d68(&space, " ");
+            cat(&spaced, chunkidx(words, word & 0xffff), &space);
+            fn_800081f0(&text, &spaced);
+            fn_80007fb4(&spaced, -1);
+            fn_80007fb4(&space, -1);
         }
-        if (fn_800f6cf4(puVar13) != 0) {
-            if (fn_80124890(chunkidx(puVar13,0),"/" "/") == 0) {
-                if (fn_80124890(chunkidx(puVar13,0),"ITEMS") == 0) {
-                    if (fn_80124890(chunkidx(puVar13,0),"BOOL")) {
-                        mk_801246fc__FiRC3Str(auStack_3b8,param_1 + 0x50,chunkidx(puVar13,1));
-                        iv0 = fn_80124540(auStack_3b8);
-                        fn_801246ac(auStack_3b8,0xffffffff);
-                        if (!((!fn_801067fc(puVar13,3)) || !fn_80106834(puVar13,2))) {
-                            __as__7WStringFRC7WString(iv0,chunkidx(puVar13,1));
-                            ((V0 *)iv0)->f0(fn_80124890(chunkidx(puVar13,2),"true"));
-                            if (3 < fn_800f6cf4(puVar13)) {
-                                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_45c,chunkidx(puVar13,3));
-                                *(int *)(iv0 + 8) = fn_80106488(auStack_45c);
-                                fn_80007fb4(auStack_45c,0xffffffff);
+        if (fn_800f6cf4(words) != 0) {
+            if (fn_80124890(chunkidx(words, 0), "/" "/") == 0) {
+                if (fn_80124890(chunkidx(words, 0), "ITEMS") == 0) {
+                    if (fn_80124890(chunkidx(words, 0), "BOOL")) {
+                        mk_801246fc__FiRC3Str(&boolKey, &script->bools, chunkidx(words, 1));
+                        flag = fn_80124540(&boolKey);
+                        fn_801246ac(&boolKey, -1);
+                        if (fn_801067fc(words, 3) && fn_80106834(words, 2)) {
+                            __as__7WStringFRC7WString(&flag->name, chunkidx(words, 1));
+                            flag->Set(fn_80124890(chunkidx(words, 2), "true"));
+                            if (3 < fn_800f6cf4(words)) {
+                                __ct__10UNI_STRINGFRC10UNI_STRING(&boolNumber, chunkidx(words, 3));
+                                flag->key = fn_80106488(&boolNumber);
+                                fn_80007fb4(&boolNumber, -1);
                             }
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"INT")) {
-                        mk_80124508__FiRC3Str(auStack_3c0,param_1 + 100,chunkidx(puVar13,1));
-                        iv1 = fn_8012434c(auStack_3c0);
-                        fn_801244b8(auStack_3c0,0xffffffff);
-                        if (!((!fn_801067fc(puVar13,3)) || !fn_8010691c(puVar13,2))) {
-                            __as__7WStringFRC7WString(iv1,chunkidx(puVar13,1));
-                            __ct__10UNI_STRINGFRC10UNI_STRING(auStack_460,chunkidx(puVar13,2));
-                            *(char *)(iv1 + 4) = fn_80106488(auStack_460);
-                            fn_80007fb4(auStack_460,0xffffffff);
-                            if (3 < fn_800f6cf4(puVar13)) {
-                                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_464,chunkidx(puVar13,3));
-                                *(int *)(iv1 + 8) = fn_80106488(auStack_464);
-                                fn_80007fb4(auStack_464,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "INT")) {
+                        mk_80124508__FiRC3Str(&intKey, &script->ints, chunkidx(words, 1));
+                        number = fn_8012434c(&intKey);
+                        fn_801244b8(&intKey, -1);
+                        if (fn_801067fc(words, 3) && fn_8010691c(words, 2)) {
+                            __as__7WStringFRC7WString(&number->name, chunkidx(words, 1));
+                            __ct__10UNI_STRINGFRC10UNI_STRING(&intValue, chunkidx(words, 2));
+                            number->value = fn_80106488(&intValue);
+                            fn_80007fb4(&intValue, -1);
+                            if (3 < fn_800f6cf4(words)) {
+                                __ct__10UNI_STRINGFRC10UNI_STRING(&intNumber, chunkidx(words, 3));
+                                number->key = fn_80106488(&intNumber);
+                                fn_80007fb4(&intNumber, -1);
                             }
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"MENU")) {
-                        mk_80124314__FiRC3Str(auStack_3c8,param_1 + 0x78,chunkidx(puVar13,1));
-                        iv2 = fn_80124158(auStack_3c8);
-                        fn_801242c4(auStack_3c8,0xffffffff);
-                        *(int *)(iv2 + 0x68) = *(int *)(param_1 + 8);
-                        *(int *)(param_1 + 0xf4) = iv2 + 0x18;
-                        *(int *)(param_1 + 0xf8) = iv2 + 0x40;
-                        if (fn_801067fc(puVar13,2)) {
-                            __as__7WStringFRC7WString(iv2,chunkidx(puVar13,1));
-                            for (uVar18 = 2; uVar6 = fn_800f6cf4(puVar13), (uVar18 & 0xffff) < uVar6; uVar18 = uVar18 + 1) {
-                                k18 = uVar18;
-                                piVar9 = (int *)fn_8011f94c(param_1 + 0x28,chunkidx(puVar13,k18));
-                                if (piVar9) {
-                                    begin__4ListCFv(auStack_388,*piVar9 + 4);
-                                    fn_800ffef8(local_360,auStack_388);
-                                    while (fn_800ffde0(local_39c,*piVar9 + 4), local_360[0] != local_39c[0]) {
-                                        fn_80112214(iv2,*local_360[0]);
-                                        __pp__14ActionIteratorFv(local_360);
+                    } else if (fn_80124890(chunkidx(words, 0), "MENU")) {
+                        mk_80124314__FiRC3Str(&menuKey, &script->menus, chunkidx(words, 1));
+                        menu = fn_80124158(&menuKey);
+                        fn_801242c4(&menuKey, -1);
+                        menu->pools = script->pools;
+                        script->actionList = &menu->actions;
+                        script->buttons = &menu->buttons;
+                        if (fn_801067fc(words, 2)) {
+                            __as__7WStringFRC7WString(&menu->name, chunkidx(words, 1));
+                            for (word = 2; count = fn_800f6cf4(words), (word & 0xffff) < count; word = word + 1) {
+                                unsigned short k = word;
+                                Items **items = fn_8011f94c(&script->items, chunkidx(words, k));
+                                if (items) {
+                                    begin__4ListCFv(&firstMember, &(*items)->widgets);
+                                    fn_800ffef8(&member, &firstMember);
+                                    while (fn_800ffde0(&endMember, &(*items)->widgets), member.widget != endMember.widget) {
+                                        fn_80112214(menu, *member.widget);
+                                        __pp__14ActionIteratorFv(&member);
                                     }
                                 } else {
-                                    puVar10 = (int *)fn_8011fab4(param_1 + 0x14,chunkidx(puVar13,k18));
-                                    if (puVar10) {
-                                        fn_80112214(iv2,*puVar10);
+                                    Widget **widget = fn_8011fab4(&script->widgets, chunkidx(words, k));
+                                    if (widget) {
+                                        fn_80112214(menu, *widget);
                                     } else {
-                                        fn_80007fb4(auStack_43c,0xffffffff);
+                                        fn_80007fb4(&text, -1);
                                         return 0;
                                     }
                                 }
                             }
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"FONT")) {
-                        chunkidx(puVar13,1);
-                        fn_80124734(auStack_138,FUN_80008ab0());
-                        iVar7 = *(int *)(param_1 + 0xfc);
-                        *(int *)(param_1 + 0xfc) = iVar7 + 1;
-                        D_80361bf8.LoadFont(auStack_138, iVar7, true);
-                    } else if (fn_80124890(chunkidx(puVar13,0),"TPAGE")) {
-                        mk_80124120__FiRC3Str(auStack_3d0,param_1 + 0x8c,chunkidx(puVar13,1));
-                        iv3 = fn_80123f64(auStack_3d0);
-                        fn_801240d0(auStack_3d0,0xffffffff);
-                        if (fn_801067fc(puVar13,3)) {
-                            __as__7WStringFRC7WString(iv3,chunkidx(puVar13,1));
-                            __as__7WStringFRC7WString(iv3 + 4,chunkidx(puVar13,2));
-                            fn_80124734(auStack_238,FUN_80008ab0(iv3));
-                            *(char *)(iv3 + 10) = Find__7PageSetFPCc(D_80365d8c + 0xcc,auStack_238);
+                    } else if (fn_80124890(chunkidx(words, 0), "FONT")) {
+                        fn_80124734(fontName, FUN_80008ab0(chunkidx(words, 1)));
+                        int font = script->fonts;
+                        script->fonts = font + 1;
+                        D_80361bf8.LoadFont(fontName, font, true);
+                    } else if (fn_80124890(chunkidx(words, 0), "TPAGE")) {
+                        mk_80124120__FiRC3Str(&tpageKey, &script->pages, chunkidx(words, 1));
+                        page = fn_80123f64(&tpageKey);
+                        fn_801240d0(&tpageKey, -1);
+                        if (fn_801067fc(words, 3)) {
+                            __as__7WStringFRC7WString(&page->name, chunkidx(words, 1));
+                            __as__7WStringFRC7WString(&page->file, chunkidx(words, 2));
+                            fn_80124734(pageFile, FUN_80008ab0(&page->name));
+                            page->id = Find__7PageSetFPCc(D_80365d8c + 0xcc, pageFile);
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"TEXTURE")) {
-                        mk_80123f2c__FiRC3Str(auStack_3d8,param_1 + 0xa0,chunkidx(puVar13,1));
-                        iv4 = fn_80123d70(auStack_3d8);
-                        fn_80123edc(auStack_3d8,0xffffffff);
-                        if (!((((!fn_801067fc(puVar13,7)) || !fn_80106974(puVar13,3)) || !fn_80106974(puVar13,4)) || ((!fn_80106974(puVar13,5) || !fn_80106974(puVar13,6))))) {
-                            __as__7WStringFRC7WString(iv4,chunkidx(puVar13,1));
-                            puVar10 = (int *)fn_80123c08(param_1 + 0x8c,chunkidx(puVar13,2));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "TEXTURE")) {
+                        mk_80123f2c__FiRC3Str(&textureKey, &script->textures, chunkidx(words, 1));
+                        texture = fn_80123d70(&textureKey);
+                        fn_80123edc(&textureKey, -1);
+                        if (fn_801067fc(words, 7) && fn_80106974(words, 3) && fn_80106974(words, 4) && fn_80106974(words, 5) && fn_80106974(words, 6)) {
+                            __as__7WStringFRC7WString(&texture->name, chunkidx(words, 1));
+                            Page **sheet = fn_80123c08(&script->pages, chunkidx(words, 2));
+                            if (sheet == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(iv4 + 4) = *puVar10;
-                            local_440 = 0;
-                            fn_80124758(chunkidx(puVar13,3),&local_440);
-                            *(unsigned short *)(iv4 + 8) = (short)local_440;
-                            local_444 = 0;
-                            fn_80124758(chunkidx(puVar13,4),&local_444);
-                            *(unsigned short *)(iv4 + 10) = (short)local_444;
-                            local_448 = 0;
-                            fn_80124758(chunkidx(puVar13,5),&local_448);
-                            *(unsigned short *)(iv4 + 0xc) = (short)local_448;
-                            local_44c = 0;
-                            fn_80124758(chunkidx(puVar13,6),&local_44c);
-                            *(unsigned short *)(iv4 + 0xe) = (short)local_44c;
+                            texture->page = *sheet;
+                            x = 0;
+                            fn_80124758(chunkidx(words, 3), &x);
+                            texture->x = (short)x;
+                            y = 0;
+                            fn_80124758(chunkidx(words, 4), &y);
+                            texture->y = (short)y;
+                            width = 0;
+                            fn_80124758(chunkidx(words, 5), &width);
+                            texture->width = (short)width;
+                            height = 0;
+                            fn_80124758(chunkidx(words, 6), &height);
+                            texture->height = (short)height;
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"SPRITE")) {
-                        mk_80123bd0__FiRC3Str(auStack_3e0,param_1 + 0x14,chunkidx(puVar13,1));
-                        *(int *)(param_1 + 0xf0) = fn_80123a14(auStack_3e0);
-                        fn_80123b80(auStack_3e0,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        if (!(((!fn_801067fc(puVar13,7)) || !fn_80106974(puVar13,3)) || ((!fn_80106974(puVar13,4) || ((!fn_80106974(puVar13,5) || !fn_80106974(puVar13,6))))))) {
-                            __as__7WStringFRC7WString(*(int *)(param_1 + 0xf0) + 0x80,chunkidx(puVar13,1));
-                            piVar9 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,2));
-                            if (piVar9 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "SPRITE")) {
+                        mk_80123bd0__FiRC3Str(&spriteKey, &script->widgets, chunkidx(words, 1));
+                        script->widget = fn_80123a14(&spriteKey);
+                        fn_80123b80(&spriteKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 7) && fn_80106974(words, 3) && fn_80106974(words, 4) && fn_80106974(words, 5) && fn_80106974(words, 6)) {
+                            __as__7WStringFRC7WString(&script->widget->name, chunkidx(words, 1));
+                            Texture **found = fn_801238ac(&script->textures, chunkidx(words, 2));
+                            if (found == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            iVar7 = *piVar9;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xe0) = iVar7;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xdc) = iVar7;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd8) = iVar7;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd4) = iVar7;
-                            fn_80124758(chunkidx(puVar13,3),(const void *)(*(int *)(param_1 + 0xf0) + 8));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                            **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            fn_80124758(chunkidx(puVar13,4),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            fn_80124758(chunkidx(puVar13,5),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            fn_80124758(chunkidx(puVar13,6),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                            if (!((!(fn_800f6cf4(puVar13) > 0x7)) || !fn_80106974(puVar13,7))) {
-                                fn_80124758(chunkidx(puVar13,7),(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
+                            Texture *texture = *found;
+                            script->widget->textures[3] = texture;
+                            script->widget->textures[2] = texture;
+                            script->widget->textures[1] = texture;
+                            script->widget->textures[0] = texture;
+                            fn_80124758(chunkidx(words, 3), &script->widget->x);
+                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->homeX = script->widget->x;
+                            fn_80124758(chunkidx(words, 4), &script->widget->y);
+                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->homeY = script->widget->y;
+                            fn_80124758(chunkidx(words, 5), &script->widget->width);
+                            script->widget->width = script->widget->width << 0x10;
+                            fn_80124758(chunkidx(words, 6), &script->widget->height);
+                            script->widget->height = script->widget->height << 0x10;
+                            if (fn_800f6cf4(words) > 7 && fn_80106974(words, 7)) {
+                                fn_80124758(chunkidx(words, 7), &script->widget->angle);
+                                script->widget->angle = script->widget->angle << 0x10;
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = 0;
+                                script->widget->angle = 0;
                             }
-                            if (!((!(fn_800f6cf4(puVar13) > 0x8)) || !fn_80106974(puVar13,8))) {
-                                fn_80124758(chunkidx(puVar13,8),(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
+                            if (fn_800f6cf4(words) > 8 && fn_80106974(words, 8)) {
+                                fn_80124758(chunkidx(words, 8), &script->widget->x10);
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
+                                script->widget->x10 = 0;
                             }
-                            uVar3 = *(unsigned short *)(*(int *)(*piVar9 + 4) + 8);
-                            *(unsigned short *)(*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xe0) + 4) + 8) = uVar3;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xea) = uVar3;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe8) = uVar3;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe6) = uVar3;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe4) = uVar3;
-                            *(unsigned short *)(*(int *)(*piVar9 + 4) + 8) = *(unsigned short *)(*(int *)(*piVar9 + 4) + 8) + 1;
+                            unsigned short slot = (*found)->page->slots;
+                            script->widget->textures[3]->page->slots = slot;
+                            script->widget->slots[3] = slot;
+                            script->widget->slots[2] = slot;
+                            script->widget->slots[1] = slot;
+                            script->widget->slots[0] = slot;
+                            (*found)->page->slots = (*found)->page->slots + 1;
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"FLIPBOOK")) {
-                        mk_80123bd0__FiRC3Str(auStack_3e8,param_1 + 0x14,chunkidx(puVar13,1));
-                        *(int *)(param_1 + 0xf0) = fn_80123a14(auStack_3e8);
-                        fn_80123b80(auStack_3e8,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        if (!((((!fn_801067fc(puVar13,8)) || !fn_80106974(puVar13,2)) || !fn_80106974(puVar13,3)) || ((!fn_80106974(puVar13,4) || !fn_80106974(puVar13,5))))) {
-                            iVar7 = *(int *)(param_1 + 0xf0);
-                            __as__7WStringFRC7WString(*(int *)(param_1 + 0xf0) + 0x80,chunkidx(puVar13,1));
-                            fn_80124758(chunkidx(puVar13,2),(const void *)(*(int *)(param_1 + 0xf0) + 8));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                            **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            fn_80124758(chunkidx(puVar13,3),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            fn_80124758(chunkidx(puVar13,4),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            fn_80124758(chunkidx(puVar13,5),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
-                            uVar19 = 6;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                            if (!((!(fn_800f6cf4(puVar13) > 0x6)) || !fn_80106974(puVar13,6))) {
-                                uVar8 = chunkidx(puVar13,6);
-                                fn_80124758(uVar8,(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
-                                uVar19 = 7;
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
+                    } else if (fn_80124890(chunkidx(words, 0), "FLIPBOOK")) {
+                        mk_80123bd0__FiRC3Str(&flipbookKey, &script->widgets, chunkidx(words, 1));
+                        script->widget = fn_80123a14(&flipbookKey);
+                        fn_80123b80(&flipbookKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 8) && fn_80106974(words, 2) && fn_80106974(words, 3) && fn_80106974(words, 4) && fn_80106974(words, 5)) {
+                            Flipbook *flipbook = (Flipbook *)script->widget;
+                            __as__7WStringFRC7WString(&script->widget->name, chunkidx(words, 1));
+                            fn_80124758(chunkidx(words, 2), &script->widget->x);
+                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->homeX = script->widget->x;
+                            fn_80124758(chunkidx(words, 3), &script->widget->y);
+                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->homeY = script->widget->y;
+                            fn_80124758(chunkidx(words, 4), &script->widget->width);
+                            script->widget->width = script->widget->width << 0x10;
+                            fn_80124758(chunkidx(words, 5), &script->widget->height);
+                            unsigned int next = 6;
+                            script->widget->height = script->widget->height << 0x10;
+                            if (fn_800f6cf4(words) > 6 && fn_80106974(words, 6)) {
+                                fn_80124758(chunkidx(words, 6), &script->widget->angle);
+                                next = 7;
+                                script->widget->angle = script->widget->angle << 0x10;
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = 0;
+                                script->widget->angle = 0;
                             }
-                            if (fn_800f6cf4(puVar13) > (unsigned short)uVar19 && fn_80106974(puVar13,(unsigned short)uVar19)) {
-                                uVar8 = chunkidx(puVar13,(unsigned short)uVar19);
-                                fn_80124758(uVar8,(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
-                                uVar19 = uVar19 + 1;
+                            if (fn_800f6cf4(words) > (unsigned short)next && fn_80106974(words, (unsigned short)next)) {
+                                fn_80124758(chunkidx(words, (unsigned short)next), &script->widget->x10);
+                                next = next + 1;
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
+                                script->widget->x10 = 0;
                             }
-                            while (fn_800f6cf4(puVar13) >= (unsigned short)uVar19 + 2 && fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,(unsigned short)uVar19)) != 0 && fn_80106974(puVar13,(unsigned short)uVar19 + 1)) {
-                                piVar9 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,(unsigned short)uVar19));
-                                local_450 = 0;
-                                fn_80124758(chunkidx(puVar13,(unsigned short)uVar19 + 1),&local_450);
-                                iVar12 = *piVar9;
-                                k450 = local_450;
-                                iVar17 = *(int *)(iVar12 + 4);
-                                *(unsigned short *)(iVar17 + 8) = *(unsigned short *)(iVar17 + 8) + 1;
-                                FUN_8011f568(iVar7 + 0xf0,fn_80112204(auStack_3f0,iVar12,k450));
-                                uVar19 = uVar19 + 2;
+                            while (fn_800f6cf4(words) >= (unsigned short)next + 2 && fn_801238ac(&script->textures, chunkidx(words, (unsigned short)next)) != 0 && fn_80106974(words, (unsigned short)next + 1)) {
+                                Texture **found = fn_801238ac(&script->textures, chunkidx(words, (unsigned short)next));
+                                time = 0;
+                                fn_80124758(chunkidx(words, (unsigned short)next + 1), &time);
+                                Texture *texture = *found;
+                                unsigned short ticks = time;
+                                Page *sheet = texture->page;
+                                sheet->slots = sheet->slots + 1;
+                                FUN_8011f568(&flipbook->frames, fn_80112204(&frame, texture, ticks));
+                                next = next + 2;
                             }
-                            if (fn_800ff1b8(iVar7 + 0xf0) == 0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            if (fn_800ff1b8(&flipbook->frames) == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            uVar8 = *(int *)fn_800ff20c(iVar7 + 0xf0,0);
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xe0) = uVar8;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xdc) = uVar8;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd8) = uVar8;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd4) = uVar8;
+                            Texture *firstTexture = fn_800ff20c(&flipbook->frames, 0)->texture;
+                            script->widget->textures[3] = firstTexture;
+                            script->widget->textures[2] = firstTexture;
+                            script->widget->textures[1] = firstTexture;
+                            script->widget->textures[0] = firstTexture;
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"BUTTON")) {
-                        mk_80123bd0__FiRC3Str(auStack_3f8,param_1 + 0x14,chunkidx(puVar13,1));
-                        *(int *)(param_1 + 0xf0) = fn_80123a14(auStack_3f8);
-                        fn_80123b80(auStack_3f8,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        if (!((((!fn_801067fc(puVar13,10)) || !fn_80106974(puVar13,6)) || !fn_80106974(puVar13,7)) || ((!fn_80106974(puVar13,8) || !fn_80106974(puVar13,9))))) {
-                            __as__7WStringFRC7WString(*(int *)(param_1 + 0xf0) + 0x80,chunkidx(puVar13,1));
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,2));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "BUTTON")) {
+                        mk_80123bd0__FiRC3Str(&buttonKey, &script->widgets, chunkidx(words, 1));
+                        script->widget = fn_80123a14(&buttonKey);
+                        fn_80123b80(&buttonKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 10) && fn_80106974(words, 6) && fn_80106974(words, 7) && fn_80106974(words, 8) && fn_80106974(words, 9)) {
+                            __as__7WStringFRC7WString(&script->widget->name, chunkidx(words, 1));
+                            Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd4) = *puVar10;
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,3));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            script->widget->textures[0] = *texture;
+                            texture = fn_801238ac(&script->textures, chunkidx(words, 3));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd8) = *puVar10;
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,4));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            script->widget->textures[1] = *texture;
+                            texture = fn_801238ac(&script->textures, chunkidx(words, 4));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xdc) = *puVar10;
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,5));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            script->widget->textures[2] = *texture;
+                            texture = fn_801238ac(&script->textures, chunkidx(words, 5));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xe0) = *puVar10;
-                            fn_80124758(chunkidx(puVar13,6),(const void *)(*(int *)(param_1 + 0xf0) + 8));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                            **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            fn_80124758(chunkidx(puVar13,7),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            fn_80124758(chunkidx(puVar13,8),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            fn_80124758(chunkidx(puVar13,9),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                            if (!((!(fn_800f6cf4(puVar13) > 0xa)) || !fn_80106974(puVar13,10))) {
-                                fn_80124758(chunkidx(puVar13,10),(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
+                            script->widget->textures[3] = *texture;
+                            fn_80124758(chunkidx(words, 6), &script->widget->x);
+                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->homeX = script->widget->x;
+                            fn_80124758(chunkidx(words, 7), &script->widget->y);
+                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->homeY = script->widget->y;
+                            fn_80124758(chunkidx(words, 8), &script->widget->width);
+                            script->widget->width = script->widget->width << 0x10;
+                            fn_80124758(chunkidx(words, 9), &script->widget->height);
+                            script->widget->height = script->widget->height << 0x10;
+                            if (fn_800f6cf4(words) > 10 && fn_80106974(words, 10)) {
+                                fn_80124758(chunkidx(words, 10), &script->widget->angle);
+                                script->widget->angle = script->widget->angle << 0x10;
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = 0;
+                                script->widget->angle = 0;
                             }
-                            if (!((!(fn_800f6cf4(puVar13) > 0xb)) || !fn_80106974(puVar13,0xb))) {
-                                fn_80124758(chunkidx(puVar13,0xb),(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
+                            if (fn_800f6cf4(words) > 11 && fn_80106974(words, 11)) {
+                                fn_80124758(chunkidx(words, 11), &script->widget->x10);
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
+                                script->widget->x10 = 0;
                             }
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe4) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4) + 8);
-                            iVar7 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4);
-                            *(unsigned short *)(iVar7 + 8) = *(unsigned short *)(iVar7 + 8) + 1;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe6) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd8) + 4) + 8);
-                            iVar7 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd8) + 4);
-                            *(unsigned short *)(iVar7 + 8) = *(unsigned short *)(iVar7 + 8) + 1;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe8) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xdc) + 4) + 8);
-                            iVar7 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xdc) + 4);
-                            *(unsigned short *)(iVar7 + 8) = *(unsigned short *)(iVar7 + 8) + 1;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xea) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xe0) + 4) + 8);
-                            iVar7 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xe0) + 4);
-                            *(unsigned short *)(iVar7 + 8) = *(unsigned short *)(iVar7 + 8) + 1;
+                            script->widget->slots[0] = script->widget->textures[0]->page->slots;
+                            Page *sheet = script->widget->textures[0]->page;
+                            sheet->slots = sheet->slots + 1;
+                            script->widget->slots[1] = script->widget->textures[1]->page->slots;
+                            sheet = script->widget->textures[1]->page;
+                            sheet->slots = sheet->slots + 1;
+                            script->widget->slots[2] = script->widget->textures[2]->page->slots;
+                            sheet = script->widget->textures[2]->page;
+                            sheet->slots = sheet->slots + 1;
+                            script->widget->slots[3] = script->widget->textures[3]->page->slots;
+                            sheet = script->widget->textures[3]->page;
+                            sheet->slots = sheet->slots + 1;
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"SLIDER")) {
-                        mk_80123bd0__FiRC3Str(auStack_400,param_1 + 0x14,chunkidx(puVar13,1));
-                        iv5 = fn_80123a14(auStack_400);
-                        *(int *)(param_1 + 0xf0) = iv5;
-                        fn_80123b80(auStack_400,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        if (!((((!fn_801067fc(puVar13,0xd)) || !fn_80106974(puVar13,6)) || !fn_80106974(puVar13,7)) || ((!fn_80106974(puVar13,8) || !fn_80106974(puVar13,9))))) {
-                            if (fn_80122ef8(param_1 + 100,chunkidx(puVar13,10)) == 0) {
-                                goto LAB_8010fe18;
-                            }
-                            fn_800088c0(local_468,chunkidx(puVar13,10),0);
-                            iVar17 = local_468[0];
-                            bVar4 = 0;
-                            if (iVar17 >= 'a' && iVar17 <= 'z') {
-                                bVar4 = 1;
-                            }
-                            if (((!bVar4) || !fn_80106974(puVar13,0xb)) || !fn_80106974(puVar13,0xc)) {
-                                goto LAB_8010fe18;
-                            }
-                            __as__7WStringFRC7WString(*(int *)(param_1 + 0xf0) + 0x80,chunkidx(puVar13,1));
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,2));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "SLIDER")) {
+                        mk_80123bd0__FiRC3Str(&sliderKey, &script->widgets, chunkidx(words, 1));
+                        slider = (Slider *)fn_80123a14(&sliderKey);
+                        script->widget = slider;
+                        fn_80123b80(&sliderKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 13) && fn_80106974(words, 6) && fn_80106974(words, 7) && fn_80106974(words, 8) && fn_80106974(words, 9) &&
+                            fn_80122ef8(&script->ints, chunkidx(words, 10)) != 0 &&
+                            (fn_800088c0(first, chunkidx(words, 10), 0), first[0] >= 'a' && first[0] <= 'z') &&
+                            fn_80106974(words, 11) && fn_80106974(words, 12)) {
+                            __as__7WStringFRC7WString(&script->widget->name, chunkidx(words, 1));
+                            Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd4) = *puVar10;
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,3));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            script->widget->textures[0] = *texture;
+                            texture = fn_801238ac(&script->textures, chunkidx(words, 3));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd8) = *puVar10;
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,4));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            script->widget->textures[1] = *texture;
+                            texture = fn_801238ac(&script->textures, chunkidx(words, 4));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xdc) = *puVar10;
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,5));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            script->widget->textures[2] = *texture;
+                            texture = fn_801238ac(&script->textures, chunkidx(words, 5));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xe0) = *puVar10;
-                            fn_80124758(chunkidx(puVar13,6),(const void *)(*(int *)(param_1 + 0xf0) + 8));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                            **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            fn_80124758(chunkidx(puVar13,7),(const void *)(*(int *)(param_1 + 0xf0) + 0xc));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            fn_80124758(chunkidx(puVar13,8),(const void *)(*(int *)(param_1 + 0xf0) + 0x2c));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            fn_80124758(chunkidx(puVar13,9),(const void *)(*(int *)(param_1 + 0xf0) + 0x30));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                            mk_80124508__FiRC3Str(auStack_408,param_1 + 100,chunkidx(puVar13,10));
-                            *(int *)(iv5 + 0xf8) = fn_8012434c(auStack_408);
-                            fn_801244b8(auStack_408,0xffffffff);
-                            fn_80124758(chunkidx(puVar13,0xb),(const void *)(iv5 + 0xf0));
-                            fn_80124758(chunkidx(puVar13,0xc),(const void *)(iv5 + 0xf4));
-                            if (!((!(fn_800f6cf4(puVar13) > 0xc)) || !fn_80106974(puVar13,0xc))) {
-                                fn_80124758(chunkidx(puVar13,0xc),(const void *)(*(int *)(param_1 + 0xf0) + 0x34));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = *(int *)(*(int *)(param_1 + 0xf0) + 0x34) << 0x10;
+                            script->widget->textures[3] = *texture;
+                            fn_80124758(chunkidx(words, 6), &script->widget->x);
+                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->homeX = script->widget->x;
+                            fn_80124758(chunkidx(words, 7), &script->widget->y);
+                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->homeY = script->widget->y;
+                            fn_80124758(chunkidx(words, 8), &script->widget->width);
+                            script->widget->width = script->widget->width << 0x10;
+                            fn_80124758(chunkidx(words, 9), &script->widget->height);
+                            script->widget->height = script->widget->height << 0x10;
+                            mk_80124508__FiRC3Str(&sliderValueKey, &script->ints, chunkidx(words, 10));
+                            slider->value = fn_8012434c(&sliderValueKey);
+                            fn_801244b8(&sliderValueKey, -1);
+                            fn_80124758(chunkidx(words, 11), &slider->stepX);
+                            fn_80124758(chunkidx(words, 12), &slider->stepY);
+                            if (fn_800f6cf4(words) > 12 && fn_80106974(words, 12)) {
+                                fn_80124758(chunkidx(words, 12), &script->widget->angle);
+                                script->widget->angle = script->widget->angle << 0x10;
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x34) = 0;
+                                script->widget->angle = 0;
                             }
-                            if (!((!(fn_800f6cf4(puVar13) > 0xd)) || !fn_80106974(puVar13,0xd))) {
-                                fn_80124758(chunkidx(puVar13,0xd),(const void *)(*(int *)(param_1 + 0xf0) + 0x10));
+                            if (fn_800f6cf4(words) > 13 && fn_80106974(words, 13)) {
+                                fn_80124758(chunkidx(words, 13), &script->widget->x10);
                             } else {
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x10) = 0;
+                                script->widget->x10 = 0;
                             }
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe4) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4) + 8);
-                            iv5 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4);
-                            *(unsigned short *)(iv5 + 8) = *(unsigned short *)(iv5 + 8) + 1;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe6) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd8) + 4) + 8);
-                            iv5 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd8) + 4);
-                            *(unsigned short *)(iv5 + 8) = *(unsigned short *)(iv5 + 8) + 1;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe8) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xdc) + 4) + 8);
-                            iv5 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xdc) + 4);
-                            *(unsigned short *)(iv5 + 8) = *(unsigned short *)(iv5 + 8) + 1;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xea) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xe0) + 4) + 8);
-                            iv5 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xe0) + 4);
-                            *(unsigned short *)(iv5 + 8) = *(unsigned short *)(iv5 + 8) + 1;
+                            script->widget->slots[0] = script->widget->textures[0]->page->slots;
+                            Page *sheet = script->widget->textures[0]->page;
+                            sheet->slots = sheet->slots + 1;
+                            script->widget->slots[1] = script->widget->textures[1]->page->slots;
+                            sheet = script->widget->textures[1]->page;
+                            sheet->slots = sheet->slots + 1;
+                            script->widget->slots[2] = script->widget->textures[2]->page->slots;
+                            sheet = script->widget->textures[2]->page;
+                            sheet->slots = sheet->slots + 1;
+                            script->widget->slots[3] = script->widget->textures[3]->page->slots;
+                            sheet = script->widget->textures[3]->page;
+                            sheet->slots = sheet->slots + 1;
                         } else {
-LAB_8010fe18:;
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"LABEL")) {
-                        mk_80123874__FiRC3Str(auStack_410,param_1 + 0xb4,chunkidx(puVar13,1));
-                        iv6 = fn_801236b8(auStack_410);
-                        fn_80123824(auStack_410,0xffffffff);
-                        if (fn_801067fc(puVar13,3)) {
-                            chunkidx(puVar13,2);
-                            fn_80124734(auStack_338,FUN_80008ab0());
-                            iVar12 = *(int *)(*(int *)(param_1 + 8) + 0x288);
-                            *(int *)(iv6 + 4) = *(int *) (*(int *)(*(int *)(*(int *)(param_1 + 8) + 0x288) + 0x20) + ((V1 *)iVar12)->f1(auStack_338) * 4);
+                    } else if (fn_80124890(chunkidx(words, 0), "LABEL")) {
+                        mk_80123874__FiRC3Str(&labelKey, &script->labels, chunkidx(words, 1));
+                        label = fn_801236b8(&labelKey);
+                        fn_80123824(&labelKey, -1);
+                        if (fn_801067fc(words, 3)) {
+                            fn_80124734(textName, FUN_80008ab0(chunkidx(words, 2)));
+                            int line = script->pools->texts->IndexOf(textName);
+                            label->text = script->pools->texts->texts[line];
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"NUM")) {
-                        mk_80123bd0__FiRC3Str(auStack_418,param_1 + 0x14,chunkidx(puVar13,1));
-                        iv7 = fn_80123a14(auStack_418);
-                        *(int *)(param_1 + 0xf0) = iv7;
-                        fn_80123b80(auStack_418,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        if (fn_801067fc(puVar13,6)) {
-                            puVar10 = (int *)fn_80122ef8(param_1 + 100,chunkidx(puVar13,2));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "NUM")) {
+                        mk_80123bd0__FiRC3Str(&numKey, &script->widgets, chunkidx(words, 1));
+                        num = (Number *)fn_80123a14(&numKey);
+                        script->widget = num;
+                        fn_80123b80(&numKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 6)) {
+                            FakeInt **counter = fn_80122ef8(&script->ints, chunkidx(words, 2));
+                            if (counter == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(iv7 + 0xf0) = *puVar10;
-                            fn_80124758(chunkidx(puVar13,3),(const void *)(iv7 + 8));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                            fn_80124758(chunkidx(puVar13,4),(const void *)(iv7 + 0xc));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                            if (!(!(fn_800f6cf4(puVar13) > 0x8))) {
-                                fn_80124758(chunkidx(puVar13,5),(const void *)(iv7 + 0x2c));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                                fn_80124758(chunkidx(puVar13,6),(const void *)(iv7 + 0x30));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                                fn_80124758(chunkidx(puVar13,7),(const void *)(iv7 + 0xf4));
-                                if (fn_80106974(puVar13,8)) {
-                                    fn_80124758(chunkidx(puVar13,8),(const void *)(iv7 + 0x34));
+                            num->counter = *counter;
+                            fn_80124758(chunkidx(words, 3), &num->x);
+                            script->widget->x = script->widget->x << 0x10;
+                            fn_80124758(chunkidx(words, 4), &num->y);
+                            script->widget->y = script->widget->y << 0x10;
+                            if (fn_800f6cf4(words) > 8) {
+                                fn_80124758(chunkidx(words, 5), &num->width);
+                                script->widget->width = script->widget->width << 0x10;
+                                fn_80124758(chunkidx(words, 6), &num->height);
+                                script->widget->height = script->widget->height << 0x10;
+                                fn_80124758(chunkidx(words, 7), &num->font);
+                                if (fn_80106974(words, 8)) {
+                                    fn_80124758(chunkidx(words, 8), &num->align);
                                 } else {
-                                    *(int *)(iv7 + 0x34) = 5;
+                                    num->align = 5;
                                 }
-                                if ((*(int *)(iv7 + 0x34) < 1) || (9 < *(int *)(iv7 + 0x34))) {
-                                    *(int *)(iv7 + 0x34) = 5;
+                                if ((num->align < 1) || (9 < num->align)) {
+                                    num->align = 5;
                                 }
                             } else {
-                                *(int *)(iv7 + 0x2c) = 0x200000;
-                                *(int *)(iv7 + 0x30) = 0x200000;
-                                fn_80124758(chunkidx(puVar13,5),(const void *)(iv7 + 0xf4));
-                                *(int *)(iv7 + 0x34) = 7;
+                                num->width = 0x200000;
+                                num->height = 0x200000;
+                                fn_80124758(chunkidx(words, 5), &num->font);
+                                num->align = 7;
                             }
-                            if (3 < *(int *)(iv7 + 0xf4)) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            if (3 < num->font) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"TEXT")) {
-                        mk_80123bd0__FiRC3Str(auStack_420,param_1 + 0x14,chunkidx(puVar13,1));
-                        iv8 = fn_80123a14(auStack_420);
-                        *(int *)(param_1 + 0xf0) = iv8;
-                        fn_80123b80(auStack_420,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        cVar15 = fn_801067fc(puVar13,8);
-                        if (cVar15) {
-                            *(int *)(iv8 + 0x110) = *(int *)(param_1 + 8);
-                            puVar10 = (int *)fn_80120450(param_1 + 0xb4,chunkidx(puVar13,2));
-                            puVar14 = (int *)fn_80122ef8(param_1 + 100,chunkidx(puVar13,2));
-                            if ((puVar10 == (int *)0x0) && (puVar14 == (int *)0x0)) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "TEXT")) {
+                        mk_80123bd0__FiRC3Str(&textKey, &script->widgets, chunkidx(words, 1));
+                        textWidget = (TextWidget *)fn_80123a14(&textKey);
+                        script->widget = textWidget;
+                        fn_80123b80(&textKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 8)) {
+                            textWidget->pools = script->pools;
+                            Label **label = fn_80120450(&script->labels, chunkidx(words, 2));
+                            FakeInt **counter = fn_80122ef8(&script->ints, chunkidx(words, 2));
+                            if ((label == 0) && (counter == 0)) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            if (puVar10) {
-                                uVar8 = *puVar10;
-                            } else {
-                                uVar8 = 0;
-                            }
-                            *(int *)(iv8 + 0xf0) = uVar8;
-                            if (puVar14) {
-                                uVar8 = *puVar14;
-                            } else {
-                                uVar8 = 0;
-                            }
-                            *(int *)(iv8 + 0x100) = uVar8;
-                            if (!(!(fn_800f6cf4(puVar13) > 0xa))) {
-                                puVar10 = (int *)fn_80120450(param_1 + 0xb4,chunkidx(puVar13,3));
-                                puVar14 = (int *)fn_80122ef8(param_1 + 100,chunkidx(puVar13,3));
-                                if (puVar10) {
-                                    uVar8 = *puVar10;
+                            textWidget->labels[0] = label ? *label : 0;
+                            textWidget->counters[0] = counter ? *counter : 0;
+                            if (fn_800f6cf4(words) > 10) {
+                                label = fn_80120450(&script->labels, chunkidx(words, 3));
+                                counter = fn_80122ef8(&script->ints, chunkidx(words, 3));
+                                textWidget->labels[1] = label ? *label : 0;
+                                textWidget->counters[1] = counter ? *counter : 0;
+                                label = fn_80120450(&script->labels, chunkidx(words, 4));
+                                counter = fn_80122ef8(&script->ints, chunkidx(words, 4));
+                                textWidget->labels[2] = label ? *label : 0;
+                                textWidget->counters[2] = counter ? *counter : 0;
+                                label = fn_80120450(&script->labels, chunkidx(words, 5));
+                                counter = fn_80122ef8(&script->ints, chunkidx(words, 5));
+                                textWidget->labels[3] = label ? *label : 0;
+                                textWidget->counters[3] = counter ? *counter : 0;
+                                fn_80124758(chunkidx(words, 6), &textWidget->x);
+                                script->widget->x = script->widget->x << 0x10;
+                                script->widget->homeX = script->widget->x;
+                                fn_80124758(chunkidx(words, 7), &textWidget->y);
+                                script->widget->y = script->widget->y << 0x10;
+                                script->widget->homeY = script->widget->y;
+                                fn_80124758(chunkidx(words, 8), &textWidget->width);
+                                script->widget->width = script->widget->width << 0x10;
+                                fn_80124758(chunkidx(words, 9), &textWidget->height);
+                                script->widget->height = script->widget->height << 0x10;
+                                fn_80124758(chunkidx(words, 10), &textWidget->font);
+                                if (fn_800f6cf4(words) > 11 && fn_80106974(words, 11)) {
+                                    fn_80124758(chunkidx(words, 11), &textWidget->align);
                                 } else {
-                                    uVar8 = 0;
-                                }
-                                *(int *)(iv8 + 0xf4) = uVar8;
-                                if (puVar14) {
-                                    uVar8 = *puVar14;
-                                } else {
-                                    uVar8 = 0;
-                                }
-                                *(int *)(iv8 + 0x104) = uVar8;
-                                puVar10 = (int *)fn_80120450(param_1 + 0xb4,chunkidx(puVar13,4));
-                                puVar14 = (int *)fn_80122ef8(param_1 + 100,chunkidx(puVar13,4));
-                                if (puVar10) {
-                                    uVar8 = *puVar10;
-                                } else {
-                                    uVar8 = 0;
-                                }
-                                *(int *)(iv8 + 0xf8) = uVar8;
-                                if (puVar14) {
-                                    uVar8 = *puVar14;
-                                } else {
-                                    uVar8 = 0;
-                                }
-                                *(int *)(iv8 + 0x108) = uVar8;
-                                puVar10 = (int *)fn_80120450(param_1 + 0xb4,chunkidx(puVar13,5));
-                                puVar14 = (int *)fn_80122ef8(param_1 + 100,chunkidx(puVar13,5));
-                                if (puVar10) {
-                                    uVar8 = *puVar10;
-                                } else {
-                                    uVar8 = 0;
-                                }
-                                *(int *)(iv8 + 0xfc) = uVar8;
-                                if (puVar14) {
-                                    uVar8 = *puVar14;
-                                } else {
-                                    uVar8 = 0;
-                                }
-                                *(int *)(iv8 + 0x10c) = uVar8;
-                                fn_80124758(chunkidx(puVar13,6),(const void *)(iv8 + 8));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                                **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                                fn_80124758(chunkidx(puVar13,7),(const void *)(iv8 + 0xc));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                                *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                                fn_80124758(chunkidx(puVar13,8),(const void *)(iv8 + 0x2c));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                                fn_80124758(chunkidx(puVar13,9),(const void *)(iv8 + 0x30));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                                fn_80124758(chunkidx(puVar13,10),(const void *)(iv8 + 0x120));
-                                if (!((!(fn_800f6cf4(puVar13) > 0xb)) || !fn_80106974(puVar13,0xb))) {
-                                    fn_80124758(chunkidx(puVar13,0xb),(const void *)(iv8 + 0x34));
-                                } else {
-                                    *(int *)(iv8 + 0x34) = 5;
+                                    textWidget->align = 5;
                                 }
                             } else {
-                                fn_80124758(chunkidx(puVar13,3),(const void *)(iv8 + 8));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                                **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                                fn_80124758(chunkidx(puVar13,4),(const void *)(iv8 + 0xc));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                                *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                                fn_80124758(chunkidx(puVar13,5),(const void *)(iv8 + 0x2c));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                                fn_80124758(chunkidx(puVar13,6),(const void *)(iv8 + 0x30));
-                                *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
-                                fn_80124758(chunkidx(puVar13,7),(const void *)(iv8 + 0x120));
-                                if (!((!(fn_800f6cf4(puVar13) > 0x8)) || !fn_80106974(puVar13,8))) {
-                                    fn_80124758(chunkidx(puVar13,8),(const void *)(iv8 + 0x34));
+                                fn_80124758(chunkidx(words, 3), &textWidget->x);
+                                script->widget->x = script->widget->x << 0x10;
+                                script->widget->homeX = script->widget->x;
+                                fn_80124758(chunkidx(words, 4), &textWidget->y);
+                                script->widget->y = script->widget->y << 0x10;
+                                script->widget->homeY = script->widget->y;
+                                fn_80124758(chunkidx(words, 5), &textWidget->width);
+                                script->widget->width = script->widget->width << 0x10;
+                                fn_80124758(chunkidx(words, 6), &textWidget->height);
+                                script->widget->height = script->widget->height << 0x10;
+                                fn_80124758(chunkidx(words, 7), &textWidget->font);
+                                if (fn_800f6cf4(words) > 8 && fn_80106974(words, 8)) {
+                                    fn_80124758(chunkidx(words, 8), &textWidget->align);
                                 } else {
-                                    *(int *)(iv8 + 0x34) = 5;
+                                    textWidget->align = 5;
                                 }
                             }
-                            if ((*(int *)(iv8 + 0x34) < 1) || (9 < *(int *)(iv8 + 0x34))) {
-                                *(int *)(iv8 + 0x34) = 5;
+                            if ((textWidget->align < 1) || (9 < textWidget->align)) {
+                                textWidget->align = 5;
                             }
-                            if (3 < *(int *)(iv8 + 0x120)) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            if (3 < textWidget->font) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"LINE")) {
-                        mk_80123bd0__FiRC3Str(auStack_428,param_1 + 0x14,chunkidx(puVar13,1));
-                        iv9 = fn_80123a14(auStack_428);
-                        *(int *)(param_1 + 0xf0) = iv9;
-                        fn_80123b80(auStack_428,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        if (fn_801067fc(puVar13,7)) {
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,2));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "LINE")) {
+                        mk_80123bd0__FiRC3Str(&lineKey, &script->widgets, chunkidx(words, 1));
+                        lineWidget = fn_80123a14(&lineKey);
+                        script->widget = lineWidget;
+                        fn_80123b80(&lineKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 7)) {
+                            Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xd4) = *puVar10;
-                            *(unsigned short *)(*(int *)(param_1 + 0xf0) + 0xe4) = *(unsigned short *) (*(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4) + 8);
-                            iVar12 = *(int *)(*(int *)(*(int *)(param_1 + 0xf0) + 0xd4) + 4);
-                            *(unsigned short *)(iVar12 + 8) = *(unsigned short *)(iVar12 + 8) + 1;
-                            fn_80124758(chunkidx(puVar13,3),(const void *)(iv9 + 8));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 8) = *(int *)(*(int *)(param_1 + 0xf0) + 8) << 0x10;
-                            **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            fn_80124758(chunkidx(puVar13,4),(const void *)(iv9 + 0xc));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0xc) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc) << 0x10;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            fn_80124758(chunkidx(puVar13,5),(const void *)(iv9 + 0x2c));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) = *(int *)(*(int *)(param_1 + 0xf0) + 0x2c) << 0x10;
-                            fn_80124758(chunkidx(puVar13,6),(const void *)(iv9 + 0x30));
-                            *(int *)(*(int *)(param_1 + 0xf0) + 0x30) = *(int *)(*(int *)(param_1 + 0xf0) + 0x30) << 0x10;
+                            script->widget->textures[0] = *texture;
+                            script->widget->slots[0] = script->widget->textures[0]->page->slots;
+                            Page *sheet = script->widget->textures[0]->page;
+                            sheet->slots = sheet->slots + 1;
+                            fn_80124758(chunkidx(words, 3), &lineWidget->x);
+                            script->widget->x = script->widget->x << 0x10;
+                            script->widget->homeX = script->widget->x;
+                            fn_80124758(chunkidx(words, 4), &lineWidget->y);
+                            script->widget->y = script->widget->y << 0x10;
+                            script->widget->homeY = script->widget->y;
+                            fn_80124758(chunkidx(words, 5), &lineWidget->width);
+                            script->widget->width = script->widget->width << 0x10;
+                            fn_80124758(chunkidx(words, 6), &lineWidget->height);
+                            script->widget->height = script->widget->height << 0x10;
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"EMITTER")) {
-                        mk_80123bd0__FiRC3Str(auStack_430,param_1 + 0x14,chunkidx(puVar13,1));
-                        iv10 = fn_80123a14(auStack_430);
-                        *(int *)(param_1 + 0xf0) = iv10;
-                        fn_80123b80(auStack_430,0xffffffff);
-                        *(int *)(param_1 + 0xf8) = *(int *)(param_1 + 0xf0) + 0x88;
-                        if (fn_801067fc(puVar13,0x14)) {
-                            puVar10 = (int *)fn_801238ac(param_1 + 0xa0,chunkidx(puVar13,2));
-                            if (puVar10 == (int *)0x0) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "EMITTER")) {
+                        mk_80123bd0__FiRC3Str(&emitterKey, &script->widgets, chunkidx(words, 1));
+                        emitter = (Emitter *)fn_80123a14(&emitterKey);
+                        script->widget = emitter;
+                        fn_80123b80(&emitterKey, -1);
+                        script->buttons = &script->widget->actions;
+                        if (fn_801067fc(words, 0x14)) {
+                            Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
+                            if (texture == 0) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            *(int *)(iv10 + 0xd4) = *puVar10;
-                            fn_80124758(chunkidx(puVar13,3),(const void *)(iv10 + 8));
-                            *(int *)(iv10 + 8) = *(int *)(iv10 + 8) << 0x10;
-                            **(int **)(param_1 + 0xf0) = (*(int **)(param_1 + 0xf0))[2];
-                            fn_80124758(chunkidx(puVar13,4),(const void *)(iv10 + 0xc));
-                            *(int *)(iv10 + 0xc) = *(int *)(iv10 + 0xc) << 0x10;
-                            *(int *)(*(int *)(param_1 + 0xf0) + 4) = *(int *)(*(int *)(param_1 + 0xf0) + 0xc);
-                            fn_80124758(chunkidx(puVar13,5),(const void *)(iv10 + 0x2c));
-                            *(int *)(iv10 + 0x2c) = *(int *)(iv10 + 0x2c) << 0x10;
-                            fn_80124758(chunkidx(puVar13,6),(const void *)(iv10 + 0x30));
-                            *(int *)(iv10 + 0x30) = *(int *)(iv10 + 0x30) << 0x10;
-                            fn_80124758(chunkidx(puVar13,7),(const void *)(iv10 + 0x34));
-                            *(int *)(iv10 + 0x34) = *(int *)(iv10 + 0x34) << 0x10;
-                            fn_80124758(chunkidx(puVar13,8),(const void *)(iv10 + 0xf0));
-                            if (*(int *)(iv10 + 0xf0) < 0) {
-                                *(int *)(iv10 + 0xf0) = -*(int *)(iv10 + 0xf0);
+                            emitter->textures[0] = *texture;
+                            fn_80124758(chunkidx(words, 3), &emitter->x);
+                            emitter->x = emitter->x << 0x10;
+                            script->widget->homeX = script->widget->x;
+                            fn_80124758(chunkidx(words, 4), &emitter->y);
+                            emitter->y = emitter->y << 0x10;
+                            script->widget->homeY = script->widget->y;
+                            fn_80124758(chunkidx(words, 5), &emitter->width);
+                            emitter->width = emitter->width << 0x10;
+                            fn_80124758(chunkidx(words, 6), &emitter->height);
+                            emitter->height = emitter->height << 0x10;
+                            fn_80124758(chunkidx(words, 7), &emitter->angle);
+                            emitter->angle = emitter->angle << 0x10;
+                            fn_80124758(chunkidx(words, 8), &emitter->angleSpread);
+                            if (emitter->angleSpread < 0) {
+                                emitter->angleSpread = -emitter->angleSpread;
                             }
-                            fn_80124758(chunkidx(puVar13,9),(const void *)(iv10 + 0xf4));
-                            fn_80124758(chunkidx(puVar13,10),(const void *)(iv10 + 0xf8));
-                            if (*(int *)(iv10 + 0xf8) < 0) {
-                                *(int *)(iv10 + 0xf8) = -*(int *)(iv10 + 0xf8);
+                            fn_80124758(chunkidx(words, 9), &emitter->speed);
+                            fn_80124758(chunkidx(words, 10), &emitter->speedSpread);
+                            if (emitter->speedSpread < 0) {
+                                emitter->speedSpread = -emitter->speedSpread;
                             }
-                            fn_80124758(chunkidx(puVar13,0xb),(const void *)(iv10 + 0xfc));
-                            *(int *)(iv10 + 0xfc) = *(int *)(iv10 + 0xfc) << 10;
-                            fn_80124758(chunkidx(puVar13,0xc),(const void *)(iv10 + 0x100));
-                            *(int *)(iv10 + 0x100) = *(int *)(iv10 + 0x100) << 10;
-                            fn_80124758(chunkidx(puVar13,0xd),(const void *)(iv10 + 0x104));
-                            fn_80124758(chunkidx(puVar13,0xe),(const void *)(iv10 + 0x108));
-                            if (*(int *)(iv10 + 0x108) < 0) {
-                                *(int *)(iv10 + 0x108) = -*(int *)(iv10 + 0x108);
+                            fn_80124758(chunkidx(words, 11), &emitter->accelX);
+                            emitter->accelX = emitter->accelX << 10;
+                            fn_80124758(chunkidx(words, 12), &emitter->accelY);
+                            emitter->accelY = emitter->accelY << 10;
+                            fn_80124758(chunkidx(words, 13), &emitter->spin);
+                            fn_80124758(chunkidx(words, 14), &emitter->spinSpread);
+                            if (emitter->spinSpread < 0) {
+                                emitter->spinSpread = -emitter->spinSpread;
                             }
-                            FUN_800081a0(chunkidx(puVar13,0xf),iv10 + 0x10c);
-                            FUN_800081a0(chunkidx(puVar13,0x10),iv10 + 0x110);
-                            fn_80124758(chunkidx(puVar13,0x11),(const void *)(iv10 + 0x114));
-                            if (*(int *)(iv10 + 0x114) < 0) {
-                                *(int *)(iv10 + 0x114) = -*(int *)(iv10 + 0x114);
+                            FUN_800081a0(chunkidx(words, 15), &emitter->lifeTime);
+                            FUN_800081a0(chunkidx(words, 0x10), &emitter->fadeTime);
+                            fn_80124758(chunkidx(words, 0x11), &emitter->timeSpread);
+                            if (emitter->timeSpread < 0) {
+                                emitter->timeSpread = -emitter->timeSpread;
                             }
-                            if ((*(unsigned int *)(iv10 + 0x10c) < *(unsigned int *)(iv10 + 0x114)) || (*(unsigned int *)(iv10 + 0x110) < *(unsigned int *)(iv10 + 0x114))) {
-                                fn_80007fb4(auStack_43c,0xffffffff);
+                            if ((emitter->lifeTime < emitter->timeSpread) || (emitter->fadeTime < emitter->timeSpread)) {
+                                fn_80007fb4(&text, -1);
                                 return 0;
                             }
-                            FUN_800081a0(chunkidx(puVar13,0x12),iv10 + 0x118);
-                            if (*(unsigned int *)(iv10 + 0x118) == 0) {
-                                *(int *)(iv10 + 0x118) = 1;
+                            FUN_800081a0(chunkidx(words, 0x12), &emitter->count);
+                            if (emitter->count == 0) {
+                                emitter->count = 1;
                             }
-                            FUN_800081a0(chunkidx(puVar13,0x13),iv10 + 0x11c);
-                            if (*(unsigned int *)(iv10 + 0x11c) == 0) {
-                                *(int *)(iv10 + 0x11c) = 1;
+                            FUN_800081a0(chunkidx(words, 0x13), &emitter->burst);
+                            if (emitter->burst == 0) {
+                                emitter->burst = 1;
                             }
-                            *(unsigned short *)(iv10 + 0xe4) = *(unsigned short *) (*(int *)(*(int *)(iv10 + 0xd4) + 4) + 8);
-                            iVar12 = *(int *)(*(int *)(iv10 + 0xd4) + 4);
-                            *(unsigned short *)(iVar12 + 8) = *(unsigned short *)(iVar12 + 8) + *(int *)(iv10 + 0x118);
-                            *(int *)(iv10 + 0x120) = fn_80268b30(*(int *)(iv10 + 0x118) << 1, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x124) = fn_80268b30(*(int *)(iv10 + 0x118) << 1, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x128) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 300) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x130) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x134) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x138) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x13c) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x140) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
-                            *(int *)(iv10 + 0x144) = fn_80268b30(*(int *)(iv10 + 0x118) << 2, D_80323258, "GC_HW2_Release_Prefix.h",0x38 ,4);
+                            emitter->slots[0] = emitter->textures[0]->page->slots;
+                            Page *sheet = emitter->textures[0]->page;
+                            sheet->slots = sheet->slots + emitter->count;
+                            emitter->life = (unsigned short *)fn_80268b30(emitter->count << 1, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->fade = (unsigned short *)fn_80268b30(emitter->count << 1, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->spriteX = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->spriteY = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->spriteAngle = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->alpha = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->speedX = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->speedY = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->spriteSpin = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
+                            emitter->alphaStep = (int *)fn_80268b30(emitter->count << 2, D_80323258, "GC_HW2_Release_Prefix.h", 0x38 ,4);
                             {
-                            float step = (float)(unsigned int)(*(int *)(iv10 + 0x10c) + *(int *)(iv10 + 0x110)) / (float)*(unsigned int *)(iv10 + 0x118);
-                            for (uVar11 = 0; uVar11 < *(unsigned int *)(iv10 + 0x118); uVar11++) {
-                                ((unsigned short *)*(int *)(iv10 + 0x120))[uVar11] = 0;
-                                ((unsigned short *)*(int *)(iv10 + 0x124))[uVar11] = (short)(step * (float)(*(unsigned int *)(iv10 + 0x11c) * (uVar11 / *(unsigned int *)(iv10 + 0x11c))));
-                                ((int *)*(int *)(iv10 + 0x128))[uVar11] = 0;
-                                ((int *)*(int *)(iv10 + 300))[uVar11] = 0;
-                                ((int *)*(int *)(iv10 + 0x130))[uVar11] = 0;
-                                ((int *)*(int *)(iv10 + 0x134))[uVar11] = -1;
-                                ((int *)*(int *)(iv10 + 0x138))[uVar11] = 0;
-                                ((int *)*(int *)(iv10 + 0x13c))[uVar11] = 0;
-                                ((int *)*(int *)(iv10 + 0x140))[uVar11] = 0;
-                                ((int *)*(int *)(iv10 + 0x144))[uVar11] = 0;
+                            float step = (float)(unsigned int)(emitter->lifeTime + emitter->fadeTime) / (float)emitter->count;
+                            for (i = 0; i < emitter->count; i++) {
+                                emitter->life[i] = 0;
+                                emitter->fade[i] = (short)(step * (float)(emitter->burst * (i / emitter->burst)));
+                                emitter->spriteX[i] = 0;
+                                emitter->spriteY[i] = 0;
+                                emitter->spriteAngle[i] = 0;
+                                emitter->alpha[i] = -1;
+                                emitter->speedX[i] = 0;
+                                emitter->speedY[i] = 0;
+                                emitter->spriteSpin[i] = 0;
+                                emitter->alphaStep[i] = 0;
                             }
                             }
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"UP")) {
-                        if (FUN_8010c1ec(param_1,*(int *) (param_1 + 0xf8),puVar13,1)  == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "UP")) {
+                        if (FUN_8010c1ec(script, &script->buttons->up, words, 1)  == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"DOWN")) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 4,puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "DOWN")) {
+                        if (FUN_8010c1ec(script, &script->buttons->down, words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"LEFT")) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 8,puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "LEFT")) {
+                        if (FUN_8010c1ec(script, &script->buttons->left, words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"RIGHT")) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 0xc, puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "RIGHT")) {
+                        if (FUN_8010c1ec(script, &script->buttons->right, words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"TRIANGLE")) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 0x10 ,puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "TRIANGLE")) {
+                        if (FUN_8010c1ec(script, &script->buttons->triangle ,words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"CROSS")) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 0x14,puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "CROSS")) {
+                        if (FUN_8010c1ec(script, &script->buttons->cross, words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"SQUARE")) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 0x18,puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "SQUARE")) {
+                        if (FUN_8010c1ec(script, &script->buttons->square, words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"CIRCLE") ) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 0x1c,puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "CIRCLE") ) {
+                        if (FUN_8010c1ec(script, &script->buttons->circle, words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0),"START" )) {
-                        if (FUN_8010c1ec(param_1,*(int *)(param_1 + 0xf8) + 0x20,puVar13,1) == 0) {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "START" )) {
+                        if (FUN_8010c1ec(script, &script->buttons->start, words, 1) == 0) {
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (fn_80124890(chunkidx(puVar13,0), "ACTIONS")) {
-                        mk_80123680__FiRC3Str(auStack_438,param_1 + 0x3c,chunkidx(puVar13,1));
-                        iv11 = fn_801234c4(auStack_438);
-                        fn_80123630(auStack_438,0xffffffff);
-                        *(int *)(param_1 + 0xf4) = iv11 + 0x14;
-                        if (fn_801067fc(puVar13,2)) {
-                            __as__7WStringFRC7WString(iv11 + 0x10,chunkidx(puVar13,1));
-                            for (uVar18 = 2; uVar6 = fn_800f6cf4(puVar13), (unsigned short)uVar18 < uVar6; uVar18 = uVar18 + 1) {
-                                iVar12 = fn_8012335c(param_1 + 200,chunkidx(puVar13,uVar18 & 0xffff));
-                                if ((unsigned int)iVar12 == 0) {
-                                    fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (fn_80124890(chunkidx(words, 0), "ACTIONS")) {
+                        mk_80123680__FiRC3Str(&actionsKey, &script->actions, chunkidx(words, 1));
+                        actions = fn_801234c4(&actionsKey);
+                        fn_80123630(&actionsKey, -1);
+                        script->actionList = &actions->list;
+                        if (fn_801067fc(words, 2)) {
+                            __as__7WStringFRC7WString(&actions->name, chunkidx(words, 1));
+                            for (word = 2; count = fn_800f6cf4(words), (unsigned short)word < count; word = word + 1) {
+                                void *action = fn_8012335c(&script->names, chunkidx(words, word & 0xffff));
+                                if (action == 0) {
+                                    fn_80007fb4(&text, -1);
                                     return 0;
                                 }
-                                FUN_80111b1c(iv11 + 0x14,iVar12);
+                                FUN_80111b1c(&actions->list, action);
                             }
                         } else {
-                            fn_80007fb4(auStack_43c,0xffffffff);
+                            fn_80007fb4(&text, -1);
                             return 0;
                         }
-                    } else if (FUN_8010c1ec(param_1,fn_80111704__12Blk_80111a94Fv(*(int *) (param_1 + 0xf4)),puVar13,0) == 0) {
-                        fn_80007fb4(auStack_43c,0xffffffff);
+                    } else if (FUN_8010c1ec(script, fn_80111704__12Blk_80111a94Fv(script->actionList), words, 0) == 0) {
+                        fn_80007fb4(&text, -1);
                         return 0;
                     }
                 }
             }
         }
-        fn_80007fb4(auStack_43c,0xffffffff);
-        fn_80112424(local_34c);
+        fn_80007fb4(&text, -1);
+        fn_80112424(&it);
     }
     return 1;
 }

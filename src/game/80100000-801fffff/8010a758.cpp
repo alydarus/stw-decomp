@@ -1,4 +1,4 @@
-/* 8010a758 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010a758; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 8010a758 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010a758; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -144,12 +144,12 @@ void strpad_fn(void) {
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef struct { int p; } Str;
-typedef struct { int x0; int t[5]; } El;
-typedef struct Ch { El *data; struct Ch *next; int x8; int xc; unsigned int cnt; } Ch;
-typedef struct { El *p; El *lo; El *hi; int x; Ch *next; } It;
+typedef struct { int number; int words[5]; } El;    /* struct Line of 801081d4 */
+typedef struct Ch { El *data; struct Ch *next; int prev; int room; unsigned int cnt; } Ch;    /* blocklist.h */
+typedef struct { El *p; El *lo; El *hi; int prev; Ch *next; } It;
 typedef struct { int k; int v; } Ent;
 typedef struct { unsigned int size; Ent *ents; int pad; Str empty; int pad2; } HT;
-typedef struct { char p0[0xc]; int xc; int x10; HT t[10]; Ch ch; } O;
+typedef struct { char p0[0xc]; int lineBefore; int line; HT t[10]; Ch ch; } O;    /* struct Script of 801081d4 */
 extern unsigned short sda_m78b8;
 extern "C" void fn_80007d68(Str *, const char *);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, void *);
@@ -197,7 +197,7 @@ static inline El *endp(It *e, O *o) {
     e->p = 0;
     e->lo = o->ch.data - 1;
     e->hi = o->ch.data + o->ch.cnt;
-    e->x = o->ch.x8;
+    e->prev = o->ch.prev;
     e->next = o->ch.next;
     return e->p;
 }
@@ -205,12 +205,12 @@ static inline void begin(It *it, O *o) {
     it->p = o->ch.cnt ? o->ch.data : 0;
     it->lo = o->ch.data - 1;
     it->hi = o->ch.data + o->ch.cnt;
-    it->x = o->ch.x8;
+    it->prev = o->ch.prev;
     it->next = o->ch.next;
 }
 static inline void begin3(It *it, O *o) {
     it->lo = o->ch.data - 1;
-    it->x = o->ch.x8;
+    it->prev = o->ch.prev;
     {
     El *f = o->ch.cnt ? o->ch.data : 0;
     it->hi = o->ch.data + o->ch.cnt;
@@ -227,7 +227,7 @@ static inline void inc(It *it) {
             it->p = nx->data;
             it->lo = nx->data - 1;
             it->hi = it->p + nx->cnt;
-            it->x = nx->x8;
+            it->prev = nx->prev;
         } else it->p = 0;
     }
 }
@@ -243,13 +243,13 @@ extern "C" int FUN_8010a758(O *o) {
     unsigned int i;
     const signed char *s;
     unsigned short *p;
-    o->xc = 0;
-    o->x10 = 0;
+    o->lineBefore = 0;
+    o->line = 0;
     begin(&it, o);
     while (it.p != endp(pe, o)) {
-        tk = &it.p->t;
-        o->xc = o->x10;
-        o->x10 = it.p->x0;
+        tk = &it.p->words;
+        o->lineBefore = o->line;
+        o->line = it.p->number;
         fn_80007d68(&line, "\r\n");
         for (i = 0; (u16)i < fn_800f6cf4(tk); i++) {
             fn_80007d68(&sp, " ");

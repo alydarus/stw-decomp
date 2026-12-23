@@ -1,6 +1,25 @@
 /* ai_character.h - the part of a Character that the AI modules (801254a0 .. 80145xxx) read, for C and C++ files.
  * Names and offsets from include/include/character_generated.h, health_generated.h and battlestats_generated.h
  * (embedded Health at +0x310 whose first word is the BattleStats record). Offsets without a name keep them. */
+/* Character fields used by the AI files that keep a local struct, with the code the names rest on (others: character_generated.h,
+ * health_generated.h, battlestats_generated.h; Health starts at +0x310):
+ * +0xbc progress, its +0x10 invisible_time (timers[2] of 80055720, 30 s set by Character_Invisible 80055c1c); +0x1a / +0x18 of power:
+ *   rage / max_rage (801eda98); +0xa8 radius (8013e23c); +0x1e8 wall_normal (point of contact handed over by 80042f34, flags235.b2)
+ * +0x224 ground_y (800431b0, 8009a1b8: height used for the y of a target); +0x24c / +0x24d flags24c / flags24d and +0x254 activity_id:
+ *   the activity slot, its flags and its id (AIActivity below)
+ * +0x320 dist_sq: to its own target (80129ac0); +0x328 impact_eta: time to the latest announced blow (8012a564)
+ * +0x343 mullerCount, +0x344 counterstrike_hits: compared with MAX_MULLER_COUNT / COUNTERSTRIKE_HIT_COUNT (8012e49c, 8012f3d0)
+ * +0x34c health_mode (Health.mode); +0x353 melee_limit: how many may attack it hand to hand, from member_count (800a1650, 80140e48);
+ *   +0x355 shooter_count (8012bdcc); +0x428 token_count: attackers entered in the six melee places (80140e48)
+ * +0x42c member_count: characters placed in its eight groups (800a13dc); +0x430 flags430 / +0x434 attacker_num_sum: sum of their
+ *   EFFECTIVE_ATTACKER_NUM, b0 = at least IDEAL_MIN_ATTACKERS, b1 = twice that (80125968); +0x438 rival: farthest of them (800a026c)
+ * +0x43c next, +0x444 group, +0x445 slot: place in the target's groups (800a13dc, 800a2594); +0x44c flags44c (80138374)
+ * +0x450 path (Path of 8008ad54), +0x4fb has_goal (800ed4c0; Path +0xab, set by 8008cd7c)
+ * +0x520 crowd, +0x52c next_in_crowd: group of characters, 0x20 bytes {first, key, index, count, max_count, attackers from
+ *   characters without / with a crowd at +0x10 / +0x12, target_crowd at +0x18} (80146550, 80129238, 80126404)
+ * +0x564 ladder, +0x56c flags56c (80049a7c, 801d6424); +0x570 nearby / +0x580 nearby_count (801448c0);
+ * +0x588 enemies / +0x590 enemy_dist2 / +0x598 enemy_count: nearest first (800543cc); +0x5c0 aim_target / +0x5c4 its uid (801d9f38)
+ * +0x5cc loaded: an arrow is on the bow (800a6f90) */
 #ifndef MATCH_AI_CHARACTER_H
 #define MATCH_AI_CHARACTER_H
 
@@ -22,7 +41,20 @@ typedef struct AIBattleStats {
     u16 keyword_count;                  /* 0x80 */
     u8 flags_82;                        /* 0x82 0x40 SHIELD_REMOVED, 0x80 CHARACTER_SCALE given */
     u8 x83[0x98 - 0x83];
-} AIBattleStats;                        /* 0x98 bytes; D_803a314c is the table of them by character type */
+} AIBattleStats;                        /* 0x98 bytes; reached through Health.stats */
+
+/* one record of the attack table D_803a314c, 0x98 bytes, by battle table index (800e9124); filled by 800e8bf0, which sorts the ten
+ * attacks by range and keeps the shortest and the longest */
+typedef struct AIAttackTable {
+    u8 x0[0x14];
+    f32 min_range;                      /* 0x14 */
+    f32 max_range;                      /* 0x18 */
+    u8 x1c[0x2a - 0x1c];
+    u16 flags[10];                      /* 0x2a by animation id - ANIM_ATTACK1 (8012a564) */
+    u8 x3e[0x48 - 0x3e];
+    f32 range[10];                      /* 0x48 */
+    f32 impact_time[10];                /* 0x70 seconds from the start to the hit */
+} AIAttackTable;
 
 typedef struct AIHealth {
     AIBattleStats *stats;               /* 0x00 */
@@ -30,7 +62,7 @@ typedef struct AIHealth {
     u8 x8[2];
     s16 hp;                             /* 0x0a compared with the maximum health (801e0480, 8013ad08) */
     u8 xc[4];
-    f32 x10;                            /* 0x10 read by 8012cac8 as a squared distance */
+    f32 dist_sq;                            /* 0x10 squared distance to its target (80129ac0) */
     u8 x14[0x31 - 0x14];
     u8 muller_count_b;                  /* 0x31 */
     u8 x32[0x38 - 0x32];
@@ -38,7 +70,7 @@ typedef struct AIHealth {
     int mode;                           /* 0x3c BattleMode */
     u8 x40[2];
     AIBits flags42;                     /* 0x42 b0 (0x80) = shield broken */
-    u8 x43;
+    u8 melee_limit;
 } AIHealth;
 
 /* the activity slot at +0x24c (0x80 bytes; Activity of 8001e6c4: flags, owner, id, then the vtable) */
@@ -107,8 +139,8 @@ typedef struct AIChar {
     u8 x505[3];
     f32 post_pos[4];                    /* 0x508 the place to stand in the formation area (801efdc0) */
     f32 post_yaw;                       /* 0x518 heading to take there */
-    s32 x51c;
-    void *x520;
+    s32 crowd_key;                      /* 0x51c, crowd: the group it belongs to and that group's key (80146550) */
+    void *crowd;
     u8 x524[8];                         /* object handed to 8016bbf8 / 8016bc70 */
     struct AIChar *next52c;             /* 0x52c next character of the chain walked by 801466c4 / 801466ec */
     u8 x530[0x53c - 0x530];

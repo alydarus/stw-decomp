@@ -1,4 +1,4 @@
-/* fn_80134b18 @ 80134b18  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_80134b18 @ 80134b18  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Reads the events for bit 1 << +0x1c; kind 2 with a new payload stores it and resets the block at
  * +0x450 of the object at +0x24 (fn_800e309c, named t1 in functions.csv like 800ff494, on table 0x8038f4f4; FUN_8008ad54; flag bits).
  * Structural twin 8013081c in e42a817 (same First/Next/Find queue inlines over the ring at +0x8 of the
@@ -14,47 +14,47 @@ extern "C" {
 
 /* 0x14-byte queued event */
 typedef struct {
-    union { void *p; int i; } x0;   /* payload */
-    union { int i; u8 b; } x4;      /* value */
-    u8 x8;                          /* 1 once used */
-    u8 x9;
+    union { void *p; int i; } payload;   /* payload */
+    union { int i; u8 b; } value;      /* value */
+    u8 is_free;                          /* 1 once used */
+    u8 flag;
     char pa[2];
-    int xc;                         /* kind (one bit) */
-    u32 x10;                        /* bits of the readers that have had it */
+    int type;                         /* kind (one bit) */
+    u32 listeners;                        /* bits of the readers that have had it */
 } Ev;
 
 /* ring of ten events */
 typedef struct {
-    Ev x0[10];
-    int xc8;
-    u32 xcc;                        /* kinds accepted */
-    u32 xd0;                        /* bit of the current reader */
-    s8 xd4;                         /* read position */
-    u8 xd5;                         /* count */
-    s8 xd6;                         /* write position */
+    Ev slot[10];
+    int pending;
+    u32 pump_mask;                        /* kinds accepted */
+    u32 pump_bit;                        /* bit of the current reader */
+    s8 cursor;                         /* read position */
+    u8 live;                         /* count */
+    s8 write;                         /* write position */
 } EvQ;
 
-typedef struct { char p0[8]; EvQ x8; } EvH;
+typedef struct { char p0[8]; EvQ queue; } EvH;
 
 static inline u32 evq_accepts(EvQ *q, u32 kind) {
-    kind = q->xcc & kind;
+    kind = q->pump_mask & kind;
     return kind;
 }
 
 /* advance the read position; 0 once it meets the write position */
 static inline u8 evq_step(EvQ *q) {
-    if (++q->xd4 == 10) {
-        q->xd4 = 0;
+    if (++q->cursor == 10) {
+        q->cursor = 0;
     }
-    return q->xd4 != q->xd6;
+    return q->cursor != q->write;
 }
 
 /* this reader has had the event already: mark it used (kind 1) and drop it from the count */
 static inline void evq_retire(EvQ *q, Ev *ev) {
-    ev->x8 = 1;
-    ev->xc = 1;
-    ev->x9 = 0;
-    q->xd5--;
+    ev->is_free = 1;
+    ev->type = 1;
+    ev->flag = 0;
+    q->live--;
 }
 
 /* from the read position, the next unused event this reader has not had and whose kind is accepted */
@@ -65,18 +65,18 @@ static inline Ev *evq_find(EvQ *q) {
         Ev *ev;
 
         again = 0;
-        while (q->x0[q->xd4].x8) {
+        while (q->slot[q->cursor].is_free) {
             if (!evq_step(q)) {
                 return 0;
             }
         }
-        ev = &q->x0[q->xd4];
-        if (ev->x10 & q->xd0) {
+        ev = &q->slot[q->cursor];
+        if (ev->listeners & q->pump_bit) {
             again = 1;
             evq_retire(q, ev);
         } else {
-            ev->x10 |= q->xd0;
-            if (!evq_accepts(q, q->x0[q->xd4].xc)) {
+            ev->listeners |= q->pump_bit;
+            if (!evq_accepts(q, q->slot[q->cursor].type)) {
                 again = 1;
                 if (!evq_step(q)) {
                     return 0;
@@ -84,12 +84,12 @@ static inline Ev *evq_find(EvQ *q) {
             }
         }
     } while (again);
-    return &q->x0[q->xd4];
+    return &q->slot[q->cursor];
 }
 
 static inline Ev *evq_first(EvQ *q, u32 bit) {
-    q->xd4 = q->xd6;
-    q->xd0 = bit;
+    q->cursor = q->write;
+    q->pump_bit = bit;
     return evq_find(q);
 }
 
@@ -109,34 +109,34 @@ typedef struct {
 /* block at +0x450 of the object at o->x24 (fn_800e309c reads +0x94, FUN_8008ad54 +0x76 and +0x8c) */
 typedef struct {
     char p0[0x76];
-    F8 x76;
-    F8 x77;
+    F8 flags76;
+    F8 flags77;
     char p78[0x8c - 0x78];
-    void *x8c;
-    int x90;
+    void *owner;
+    int target;
     s8 x94;
     char p95[0xaa - 0x95];
     u8 xaa;
-    u8 xab;
+    u8 has_goal;
 } A80134b18;
 
 typedef struct {
     char p0[0x450];
-    A80134b18 x450;
+    A80134b18 path;
 } C80134b18;
 
 typedef struct {
     char p0[0x1c];
-    int x1c;
+    int module_index;
     char p20[4];
-    C80134b18 *x24;
-    EvH *x28;
+    C80134b18 *owner;
+    EvH *control;
     char p2c[0x50 - 0x2c];
-    void *x50;
+    void *target;
     char p54[0x60 - 0x54];
-    int x60;
+    int direction;
     char p64[2];
-    F8 x66;
+    F8 flags66;
 } O80134b18;
 
 extern s8 D_8038f4f4[];
@@ -144,30 +144,30 @@ extern void fn_800e309c(s8 *, A80134b18 *);
 extern void SetActive__4PathFb(A80134b18 *, u8);
 
 static inline void c_clear(C80134b18 *c) {
-    fn_800e309c(D_8038f4f4, &c->x450);
-    c->x450.xab = 0;
-    c->x450.xaa = 0;
-    SetActive__4PathFb(&c->x450, 0);
-    c->x450.x76.b4 = 0;
-    c->x450.x76.b1 = 0;
-    c->x450.x76.b2 = 1;
-    c->x450.x77.b7 = 0;
-    c->x450.x76.b0 = 1;
-    c->x450.x77.b6 = 0;
-    c->x450.x90 = 0;
+    fn_800e309c(D_8038f4f4, &c->path);
+    c->path.has_goal = 0;
+    c->path.xaa = 0;
+    SetActive__4PathFb(&c->path, 0);
+    c->path.flags76.b4 = 0;
+    c->path.flags76.b1 = 0;
+    c->path.flags76.b2 = 1;
+    c->path.flags77.b7 = 0;
+    c->path.flags76.b0 = 1;
+    c->path.flags77.b6 = 0;
+    c->path.target = 0;
 }
 
 void fn_80134b18(O80134b18 *o) {
     Ev *e;
 
-    for (e = evq_first(&o->x28->x8, 1 << o->x1c); e != 0; e = evq_next(&o->x28->x8)) {
-        switch (e->xc) {
+    for (e = evq_first(&o->control->queue, 1 << o->module_index); e != 0; e = evq_next(&o->control->queue)) {
+        switch (e->type) {
         case 2:
-            if (o->x50 != e->x0.p) {
-                o->x50 = e->x0.p;
-                o->x66.b5 = 0;
-                c_clear(o->x24);
-                o->x60 = 0;
+            if (o->target != e->payload.p) {
+                o->target = e->payload.p;
+                o->flags66.b5 = 0;
+                c_clear(o->owner);
+                o->direction = 0;
             }
             break;
         }

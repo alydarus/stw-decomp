@@ -1,4 +1,15 @@
-/* 8010c1ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010c1ec */
+/* 8010c1ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FUN_8010c1ec; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Reads the actions of a menu script line from word pos on: takes an action of the kind the keyword names from its pool,
+   fills it in, hangs it at *link and goes on with the rest of the line behind it. 0 when a word is missing or unknown.
+   Evidence:
+   - Script (80106b3c) holds the name tables; 801081d4 fills them: SPRITE, BUTTON, SLIDER, FLIPBOOK -> +0x14, ITEMS -> +0x28,
+     ACTIONS -> +0x3c, FakeBool -> +0x50 and FakeInt -> +0x64 (800f5424), MENU -> +0x78. A search gives the place of the value, or 0.
+   - The pools hand out one class each (alloc in 8011f1ec .. 80115290, size and fields from there); all derive from the
+     action {widget, items, next, vtable} whose Run (800f4614) goes on through next.
+   - Field names are those of the Run functions: 80102478 ANIMATE, 801035a8 TRANSLATE, 80103cd8 RESIZE, 80104de8 ROTATE,
+     80105370 COLOUR, 800f5424 SET, 800f3234 movies, 800f3690 PLAY, 800f2874 LEVEL, 800f5bf8 TRANSITION, 80105f60 IF.
+   - operatorName is the second part of the table at 0x80323264 ("+", "-", "*", "/"). "$" stands for the widget that
+     runs the action. Numbers are 16.16 fixed point. */
 #include "match/ctx.h"
 extern void sink(const char *);
 void strpad_fn(void) {
@@ -139,937 +150,971 @@ void strpad_fn(void) {
     sink("$"); /* 0x62c */
     sink("SPEAK"); /* 0x62e */
 }
-extern char D_8032327c[];
-extern char D_80323280[];
-extern char D_80323284[];
-extern char D_80323288[];
-extern int __ct__10UNI_STRINGFRC10UNI_STRING();
-extern int fn_80007fb4();
-extern int fn_800088c0();
-extern int fn_80008ab0();
-extern int fn_800f6cf4();
-extern unsigned char fn_801067fc();
-extern int fn_80112164();
-extern int chunkidx();
-extern int FUN_80115290();
-extern int FUN_8011560c();
-extern int FUN_80115988();
-extern int FUN_80115d04();
-extern int FUN_80116080();
-extern int FUN_801163fc();
-extern int FUN_8011674c();
-extern int FUN_80116ac8();
-extern int FUN_80116e28();
-extern int FUN_80117188();
-extern int FUN_801174e8();
-extern int FUN_80117864();
-extern int FUN_80117be0();
-extern int FUN_80117f5c();
-extern int FUN_801182d8();
-extern int FUN_80118654();
-extern int FUN_801189d0();
-extern int FUN_80118d4c();
-extern int FUN_801190c8();
-extern int FUN_80119444();
-extern int FUN_801197c0();
-extern int FUN_80119b3c();
-extern int FUN_80119eb8();
-extern int FUN_8011a234();
-extern int FUN_8011a5b0();
-extern int FUN_8011a92c();
-extern int FUN_8011aca8();
-extern int FUN_8011b024();
-extern int FUN_8011b3a0();
-extern int FUN_8011b71c();
-extern int FUN_8011ba98();
-extern int FUN_8011be14();
-extern int FUN_8011c190();
-extern int FUN_8011c50c();
-extern int FUN_8011c888();
-extern int FUN_8011cc04();
-extern int FUN_8011cf80();
-extern int FUN_8011d2fc();
-extern int FUN_8011d678();
-extern int FUN_8011d9f4();
-extern int FUN_8011dd70();
-extern int FUN_8011e0ec();
-extern int FUN_8011e468();
-extern int FUN_8011e7c8();
-extern int FUN_8011eb44();
-extern int FUN_8011eea0();
-extern int FUN_8011f1ec();
-extern int fn_8011f94c();
-extern int fn_8011fab4();
-extern int fn_8011fdc0();
-extern int fn_80122ef8();
-extern int fn_8012308c();
-extern int fn_801231f4();
-extern int fn_80124734();
-extern int fn_80124758();
-extern unsigned char fn_80124820();
-extern unsigned char fn_80124890();
+
+typedef struct String String;    /* 80007f3c, 80007d68 */
+typedef struct StringList StringList;    /* 800f6cf4 */
+typedef struct Widget Widget;
+typedef struct WidgetList WidgetList;
+typedef struct ActionList ActionList;
+typedef struct MenuPage MenuPage;
+typedef struct FakeBool FakeBool;
+typedef struct FakeInt FakeInt;
+
+typedef struct Action Action;
+struct Action {
+    Widget *widget;
+    WidgetList *items;
+    Action *next;
+    void *vtable;
+};
+typedef struct Condition { void *vtable; } Condition;
+typedef struct BoolCondition { Condition base; FakeBool *value; } BoolCondition;
+typedef struct CompareCondition { Condition base; FakeInt *left; int comparison; FakeInt *right; } CompareCondition;
+typedef struct IfAction { Action base; Condition *condition; } IfAction;
+typedef struct SetBoolAction { Action base; FakeBool *dst, *src; } SetBoolAction;
+typedef struct SetIntAction { Action base; FakeInt *dst, *left, *right; int op; } SetIntAction;
+typedef struct IntAction { Action base; FakeInt *value; } IntAction;    /* INC, DEC, LOAD, SAVE, LOAD_Q, SAVE_Q */
+typedef struct FocusAction { Action base; struct ActionPools *pools; } FocusAction;
+typedef struct AnimateAction { Action base; int x, y, width, height, angle, steps; } AnimateAction;
+typedef struct TranslateAction { Action base; int steps, x, y; } TranslateAction;
+typedef struct ResizeAction { Action base; int width, height, steps; } ResizeAction;
+typedef struct RotateAction { Action base; int angle, steps; } RotateAction;
+typedef struct ColourAction { Action base; int colour[4], steps; } ColourAction;
+typedef struct SleepAction { Action base; int steps; } SleepAction;
+typedef struct SoundAction { Action base; char name[0x80]; void *effects; } SoundAction;    /* PLAY, SPEAK, STREAM */
+typedef struct MovieAction { Action base; char name[0x80]; char stay, wait, stop; } MovieAction;
+typedef struct LevelAction { Action base; char name[0x20]; } LevelAction;
+typedef struct TransitionAction { Action base; MenuPage *menu; } TransitionAction;
+typedef struct RunAction { Action base; ActionList *actions; } RunAction;
+
+typedef struct Pool { void *base; struct Pool *next, *owner; unsigned int capacity, count; } Pool;
+typedef struct ActionPools {
+    char p0[0x3a4];
+    Pool ifs, boolConditions, compareConditions, emitters, lines;    /* the last two: 801081d4 */
+    Pool setBool, setInt, inc, dec, hide, show, lock, unlock, focus, animate, colour, resize, rotate, sleep;
+    Pool play, speak, stream, movie, stopSpeech, level, run;
+    Pool readMemoryCard, formatCard, load, save, readMemoryCardQ, formatCardQ, loadQ, saveQ;
+    Pool loadConfig, saveConfig, loadConfigQ, saveConfigQ;
+    Pool translate, transition, resetSpartan, animateFrom, resizeSimple, translateSimple, resetPos;
+    Pool rebootToOs, deleteSave, checkRemoval, endCheck;
+} ActionPools;
+typedef struct NameTable { unsigned int size; void *entry; int functors; String *freeKey, *removedKey; } NameTable;
+typedef struct Script {
+    int x0, x4;
+    ActionPools *pools;
+    char pc[8];
+    NameTable widgets, items, actions, bools, ints, menus;
+} Script;
+
+extern const char *D_8032327c[4];    /* operatorName */
+
+String *chunkidx(const StringList *words, unsigned int index);
+unsigned int fn_800f6cf4(const StringList *words);    /* number of words */
+unsigned char fn_801067fc(const StringList *words, unsigned int count);    /* has at least count words */
+unsigned char fn_80124890(const String *word, const char *text);    /* equal */
+unsigned char fn_80124820(const String *word, const char *text);    /* different */
+int fn_80124758(const String *word, int *number);
+void fn_80124734(char *dst, const unsigned short *src);
+const unsigned short *fn_80008ab0(const String *word);
+void fn_800088c0(unsigned short *out, const String *word, int index);    /* one character */
+void *__ct__10UNI_STRINGFRC10UNI_STRING(void *copy, const String *word);
+void fn_80007fb4(void *string, int freeIt);
+int fn_80112164(const void *string);    /* number of the comparison sign */
+
+Widget **fn_8011fab4(NameTable *table, const String *name);
+WidgetList **fn_8011f94c(NameTable *table, const String *name);
+ActionList **fn_8012308c(NameTable *table, const String *name);
+FakeBool **fn_8011fdc0(NameTable *table, const String *name);
+FakeInt **fn_80122ef8(NameTable *table, const String *name);
+MenuPage **fn_801231f4(NameTable *table, const String *name);
+IfAction *FUN_8011f1ec(Pool *);
+BoolCondition *FUN_8011eea0(Pool *);
+CompareCondition *FUN_8011eb44(Pool *);
+SetBoolAction *FUN_8011e7c8(Pool *);
+SetIntAction *FUN_8011e468(Pool *);
+IntAction *FUN_8011e0ec(Pool *);
+IntAction *FUN_8011dd70(Pool *);
+IntAction *FUN_8011d2fc(Pool *);
+IntAction *FUN_8011cf80(Pool *);
+IntAction *FUN_8011be14(Pool *);
+IntAction *FUN_8011ba98(Pool *);
+Action *FUN_8011d9f4(Pool *);
+Action *FUN_8011d678(Pool *);
+Action *FUN_8011cc04(Pool *);
+Action *FUN_8011c888(Pool *);
+Action *FUN_8011c50c(Pool *);
+Action *FUN_8011c190(Pool *);
+Action *FUN_8011b71c(Pool *);
+Action *FUN_8011b3a0(Pool *);
+Action *FUN_8011b024(Pool *);
+Action *FUN_8011aca8(Pool *);
+Action *FUN_8011a92c(Pool *);
+Action *FUN_8011a5b0(Pool *);
+Action *FUN_8011a234(Pool *);
+Action *FUN_80119eb8(Pool *);
+Action *FUN_80119b3c(Pool *);
+Action *FUN_801174e8(Pool *);
+Action *FUN_801163fc(Pool *);
+Action *FUN_80115988(Pool *);
+Action *FUN_8011560c(Pool *);
+FocusAction *FUN_801197c0(Pool *);
+AnimateAction *FUN_80119444(Pool *);
+AnimateAction *FUN_801190c8(Pool *);
+TranslateAction *FUN_80118d4c(Pool *);
+TranslateAction *FUN_801189d0(Pool *);
+ResizeAction *FUN_80118654(Pool *);
+ResizeAction *FUN_801182d8(Pool *);
+RotateAction *FUN_80117f5c(Pool *);
+ColourAction *FUN_80117be0(Pool *);
+SleepAction *FUN_80117864(Pool *);
+SoundAction *FUN_80117188(Pool *);
+SoundAction *FUN_80116e28(Pool *);
+SoundAction *FUN_80116ac8(Pool *);
+MovieAction *FUN_8011674c(Pool *);
+TransitionAction *FUN_80116080(Pool *);
+LevelAction *FUN_80115d04(Pool *);
+RunAction *FUN_80115290(Pool *);
+
 static inline unsigned char islow(int c) {
     unsigned char r = 0;
     if (c >= 'a' && c <= 'z') r = 1;
     return r;
 }
-/* the object at +8 keeps 49 pools of 0x14 bytes from +0x3a4, one per entity kind (8011f1ec, 8011eea0, 8011eb44 ...
- * take one from its pool); +0x14 .. +0x78 are six 0x14-byte lookup tables (8011fab4, 8011f94c, 8012308c, 8011fdc0,
- * 80122ef8, 801231f4) */
-typedef struct Pool14 { char x0[0x14]; } Pool14;
-typedef struct PoolSet { char x0[0x3a4]; Pool14 pool[49]; } PoolSet;
-typedef struct Table14 { char x0[0x14]; } Table14;
-typedef struct Loader { char x0[8]; PoolSet *x8; char xc[8]; Table14 x14; Table14 x28; Table14 x3c; Table14 x50; Table14 x64; Table14 x78; } Loader;
-int FUN_8010c1ec(Loader *param_1,int *param_2,int param_3,unsigned int param_4)
+
+/* the widget named by a word; none for "$", the widget that runs the action */
+static inline Widget **FindWidget(Script *script, const StringList *words, unsigned int pos) {
+    if (fn_80124890(chunkidx(words, pos), "$")) {
+        return 0;
+    }
+    return fn_8011fab4(&script->widgets, chunkidx(words, pos));
+}
+
+unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *words, unsigned int pos)
 {
-    int uVar2;
-    int iVar3;
-    int *puVar4;
-    int iVar5;
-    int *puVar6;
-    int *puVar9;
-    unsigned short local_30 [2];
-    unsigned short local_34 [2];
-    unsigned short local_38 [2];
-    char auStack_2c [12];
-    if (fn_80124890(chunkidx(param_3,param_4),"IF")) {
-        if (fn_801067fc(param_3,param_4 + 3)) {
-            iVar3 = FUN_8011f1ec(&param_1->x8->pool[0]);
-            *param_2 = iVar3;
-            param_2 = (int *)(iVar3 + 8);
-            puVar4 = (int *)fn_8011fdc0(&param_1->x50,chunkidx(param_3,param_4 + 1));
-            if (puVar4) {
-                iVar5 = FUN_8011eea0(&param_1->x8->pool[1]);
-                param_4 = param_4 + 2;
-                *(int *)(iVar5 + 4) = *puVar4;
-                *(int *)(iVar3 + 0x10) = iVar5;
-            } else if (fn_801067fc(param_3,param_4 + 5) != 0) {
-                iVar5 = FUN_8011eb44(&param_1->x8->pool[2]);
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == (int *)0x0) {
+    if (fn_80124890(chunkidx(words, pos), "IF")) {
+        if (fn_801067fc(words, pos + 3)) {
+            FakeBool **flag;
+            IfAction *action = FUN_8011f1ec(&script->pools->ifs);
+            *link = &action->base;
+            link = &action->base.next;
+            flag = fn_8011fdc0(&script->bools, chunkidx(words, pos + 1));
+            if (flag) {
+                BoolCondition *condition = FUN_8011eea0(&script->pools->boolConditions);
+                pos = pos + 2;
+                condition->value = *flag;
+                action->condition = &condition->base;
+            } else if (fn_801067fc(words, pos + 5)) {
+                char sign[12];
+                FakeInt **left;
+                FakeInt **right;
+                CompareCondition *condition = FUN_8011eb44(&script->pools->compareConditions);
+                left = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+                if (left == 0) {
                     return 0;
                 }
-                puVar6 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 3));
-                if (puVar6 == (int *)0x0) {
+                right = fn_80122ef8(&script->ints, chunkidx(words, pos + 3));
+                if (right == 0) {
                     return 0;
                 }
-                *(int *)(iVar5 + 4) = *puVar4;
-                __ct__10UNI_STRINGFRC10UNI_STRING(auStack_2c,chunkidx(param_3,param_4 + 2));
-                *(int *)(iVar5 + 8) = fn_80112164(auStack_2c);
-                fn_80007fb4(auStack_2c,0xffffffff);
-                if (*(void **)(iVar5 + 4) == 0) {
+                condition->left = *left;
+                __ct__10UNI_STRINGFRC10UNI_STRING(sign, chunkidx(words, pos + 2));
+                condition->comparison = fn_80112164(sign);
+                fn_80007fb4(sign, -1);
+                if (condition->left == 0) {
                     return 0;
                 }
-                param_4 = param_4 + 4;
-                *(int *)(iVar5 + 0xc) = *puVar6;
-                *(int *)(iVar3 + 0x10) = iVar5;
+                pos = pos + 4;
+                condition->right = *right;
+                action->condition = &condition->base;
             }
         } else {
             return 0;
         }
-    } else if (fn_80124890(chunkidx(param_3,param_4),"SET")) {
-        if (fn_801067fc(param_3,param_4 + 3)) {
-            puVar4 = (int *)fn_8011fdc0(&param_1->x50,chunkidx(param_3,param_4 + 1));
-            if (puVar4) {
-                iVar3 = FUN_8011e7c8(&param_1->x8->pool[5]);
-                *param_2 = iVar3;
-                *(int *)(iVar3 + 0x10) = *puVar4;
-                puVar4 = (int *)fn_8011fdc0(&param_1->x50,chunkidx(param_3,param_4 + 2));
-                param_2 = (int *)(iVar3 + 8);
-                param_4 = param_4 + 3;
-                *(int *)(iVar3 + 0x14) = *puVar4;
+    } else if (fn_80124890(chunkidx(words, pos), "SET")) {
+        if (fn_801067fc(words, pos + 3)) {
+            FakeBool **flag = fn_8011fdc0(&script->bools, chunkidx(words, pos + 1));
+            if (flag) {
+                SetBoolAction *action = FUN_8011e7c8(&script->pools->setBool);
+                *link = &action->base;
+                action->dst = *flag;
+                flag = fn_8011fdc0(&script->bools, chunkidx(words, pos + 2));
+                link = &action->base.next;
+                pos = pos + 3;
+                action->src = *flag;
             } else {
-                iVar3 = FUN_8011e468(&param_1->x8->pool[6]);
-                *param_2 = iVar3;
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == 0 || (fn_800088c0(local_30,chunkidx(param_3,param_4 + 1),0), !islow(local_30[0]))) {
- return 0;
-}
-
-                        puVar9 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 2));
-                        if (puVar9 == (int *)0x0) {
+                unsigned short first[2];
+                FakeInt **dst;
+                FakeInt **left;
+                FakeInt **right;
+                SetIntAction *action = FUN_8011e468(&script->pools->setInt);
+                *link = &action->base;
+                dst = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+                if (dst == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
+                    return 0;
+                }
+                left = fn_80122ef8(&script->ints, chunkidx(words, pos + 2));
+                if (left == 0) {
+                    return 0;
+                }
+                pos = pos + 3;
+                action->dst = *dst;
+                action->left = *left;
+                if (fn_800f6cf4(words) - pos >= 2) {
+                    if (fn_80124890(chunkidx(words, pos), D_8032327c[0])) {
+                        right = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+                        if (right == 0) {
                             return 0;
                         }
-                        param_4 = param_4 + 3;
-                        *(int *)(iVar3 + 0x10) = *puVar4;
-                        *(int *)(iVar3 + 0x14) = *puVar9;
-                        if (fn_800f6cf4(param_3) - param_4 >= 2) {
-                            if (fn_80124890(chunkidx(param_3,param_4),((char **)D_8032327c)[0])) {
-                                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                                if (puVar4 == (int *)0x0) {
-                                    return 0;
-                                }
-                                *(int *)(iVar3 + 0x18) = *puVar4;
-                                *(int *)(iVar3 + 0x1c) = 0;
-                                param_4 = param_4 + 2;
-                            } else if (fn_80124890(chunkidx(param_3,param_4),((char **)D_8032327c)[1])) {
-                                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                                if (puVar4 == (int *)0x0) {
-                                    return 0;
-                                }
-                                *(int *)(iVar3 + 0x18) = *puVar4;
-                                *(int *)(iVar3 + 0x1c) = 1;
-                                param_4 = param_4 + 2;
-                            } else if (fn_80124890(chunkidx(param_3,param_4),((char **)D_8032327c)[2])) {
-                                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                                if (puVar4 == (int *)0x0) {
-                                    return 0;
-                                }
-                                *(int *)(iVar3 + 0x18) = *puVar4;
-                                *(int *)(iVar3 + 0x1c) = 2;
-                                param_4 = param_4 + 2;
-                            } else if (fn_80124890(chunkidx(param_3,param_4),((char **)D_8032327c)[3]) != 0) {
-                                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                                if (puVar4 == (int *)0x0) {
-                                    return 0;
-                                }
-                                *(int *)(iVar3 + 0x18) = *puVar4;
-                                *(int *)(iVar3 + 0x1c) = 3;
-                                param_4 = param_4 + 2;
-                            }
+                        action->right = *right;
+                        action->op = 0;
+                        pos = pos + 2;
+                    } else if (fn_80124890(chunkidx(words, pos), D_8032327c[1])) {
+                        right = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+                        if (right == 0) {
+                            return 0;
                         }
-                        param_2 = (int *)(iVar3 + 8);
-                        goto LAB_8010e648;
-                    
+                        action->right = *right;
+                        action->op = 1;
+                        pos = pos + 2;
+                    } else if (fn_80124890(chunkidx(words, pos), D_8032327c[2])) {
+                        right = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+                        if (right == 0) {
+                            return 0;
+                        }
+                        action->right = *right;
+                        action->op = 2;
+                        pos = pos + 2;
+                    } else if (fn_80124890(chunkidx(words, pos), D_8032327c[3])) {
+                        right = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+                        if (right == 0) {
+                            return 0;
+                        }
+                        action->right = *right;
+                        action->op = 3;
+                        pos = pos + 2;
+                    }
+                }
+                link = &action->base.next;
             }
         } else {
             return 0;
         }
-    } else {
-        if (fn_80124890(chunkidx(param_3,param_4),"INC") != 0) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011e0ec(&param_1->x8->pool[7]);
-                *param_2 = iVar3;
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == 0 || (fn_800088c0(local_34,chunkidx(param_3,param_4 + 1),0), !islow(local_34[0]))) {
- return 0;
-}
-
-                        param_2 = (int *)(iVar3 + 8);
-                        param_4 = param_4 + 2;
-                        *(int *)(iVar3 + 0x10) = *puVar4;
-                        goto LAB_8010e648;
-                    
-            } else {
+    } else if (fn_80124890(chunkidx(words, pos), "INC")) {
+        if (fn_801067fc(words, pos + 2)) {
+            unsigned short first[2];
+            FakeInt **value;
+            IntAction *action = FUN_8011e0ec(&script->pools->inc);
+            *link = &action->base;
+            value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+            if (value == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
                 return 0;
             }
-        }
-        if (fn_80124890(chunkidx(param_3,param_4),"DEC") != 0) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011dd70(&param_1->x8->pool[8]);
-                *param_2 = iVar3;
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == 0 || (fn_800088c0(local_38,chunkidx(param_3,param_4 + 1),0), !islow(local_38[0]))) {
- return 0;
-}
-
-                        param_2 = (int *)(iVar3 + 8);
-                        param_4 = param_4 + 2;
-                        *(int *)(iVar3 + 0x10) = *puVar4;
-                        goto LAB_8010e648;
-                    
-            } else {
-                return 0;
-            }
-        }
-        if (fn_80124890(chunkidx(param_3,param_4),"READ_MEMORY_CARD")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011d9f4(&param_1->x8->pool[26]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"FORMAT_CARD")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011d678(&param_1->x8->pool[27]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"LOAD")) {
-            if (fn_801067fc(param_3,param_4 + 3)) {
-                iVar3 = FUN_8011d2fc(&param_1->x8->pool[28]);
-                *param_2 = iVar3;
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == (int *)0x0) {
-                    return 0;
-                }
-                param_2 = (int *)(iVar3 + 8);
-                param_4 = param_4 + 2;
-                *(int *)(iVar3 + 0x10) = *puVar4;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"SAVE")) {
-            if (fn_801067fc(param_3,param_4 + 3)) {
-                iVar3 = FUN_8011cf80(&param_1->x8->pool[29]);
-                *param_2 = iVar3;
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == (int *)0x0) {
-                    return 0;
-                }
-                param_2 = (int *)(iVar3 + 8);
-                param_4 = param_4 + 2;
-                *(int *)(iVar3 + 0x10) = *puVar4;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"LOAD_CONFIG")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011cc04(&param_1->x8->pool[34]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"SAVE_CONFIG")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011c888(&param_1->x8->pool[35]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"READ_MEMORY_CARD_Q")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011c50c(&param_1->x8->pool[30]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"FORMAT_CARD_Q")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011c190(&param_1->x8->pool[31]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"LOAD_Q")) {
-            if (fn_801067fc(param_3,param_4 + 3)) {
-                iVar3 = FUN_8011be14(&param_1->x8->pool[32]);
-                *param_2 = iVar3;
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == (int *)0x0) {
-                    return 0;
-                }
-                param_2 = (int *)(iVar3 + 8);
-                param_4 = param_4 + 2;
-                *(int *)(iVar3 + 0x10) = *puVar4;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"SAVE_Q")) {
-            if (fn_801067fc(param_3,param_4 + 3)) {
-                iVar3 = FUN_8011ba98(&param_1->x8->pool[33]);
-                *param_2 = iVar3;
-                puVar4 = (int *)fn_80122ef8(&param_1->x64,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == (int *)0x0) {
-                    return 0;
-                }
-                param_2 = (int *)(iVar3 + 8);
-                param_4 = param_4 + 2;
-                *(int *)(iVar3 + 0x10) = *puVar4;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"LOAD_CONFIG_Q")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011b71c(&param_1->x8->pool[36]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"SAVE_CONFIG_Q")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011b3a0(&param_1->x8->pool[37]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"CHECK_REMOVAL")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011b024(&param_1->x8->pool[47]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"END_CHECK")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011aca8(&param_1->x8->pool[48]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"RESET_SPARTAN")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_8011a92c(&param_1->x8->pool[40]);
-                *param_2 = iVar3;
-                param_4 = param_4 + 1;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"HIDE")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar9 = (int *) FUN_8011a5b0(&param_1->x8->pool[9]);
-                puVar4 = (int *)fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar4) {
-                    puVar9[1] = *puVar4;
-                } else {
-                    puVar4 = (int *)fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar4) {
-                        *puVar9 = *puVar4;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                *param_2 = (int)puVar9;
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"SHOW")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar9 = (int *) FUN_8011a234(&param_1->x8->pool[10]);
-                puVar4 = (int *)fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar4) {
-                    puVar9[1] = *puVar4;
-                } else {
-                    puVar4 = (int *)fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar4) {
-                        *puVar9 = *puVar4;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                *param_2 = (int)puVar9;
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"LOCK")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                if (fn_80124890(chunkidx(param_3,param_4 + 1),"$")) {
-                    puVar4 = (int *)0x0;
-                } else {
-                    puVar4 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                }
-                if ((fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) && (puVar4 == (int *)0x0)) {
-                    return 0;
-                }
-                puVar9 = (int *) FUN_80119eb8(&param_1->x8->pool[11]);
-                *param_2 = (int)puVar9;
-                if (puVar4) {
-                    uVar2 = *puVar4;
-                } else {
-                    uVar2 = 0;
-                }
-                *puVar9 = uVar2;
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"UNLOCK")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                if (fn_80124890(chunkidx(param_3,param_4 + 1),"$")) {
-                    puVar4 = (int *)0x0;
-                } else {
-                    puVar4 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                }
-                if ((fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) && (puVar4 == (int *)0x0)) {
-                    return 0;
-                }
-                puVar9 = (int *) FUN_80119b3c(&param_1->x8->pool[12]);
-                *param_2 = (int)puVar9;
-                if (puVar4) {
-                    uVar2 = *puVar4;
-                } else {
-                    uVar2 = 0;
-                }
-                *puVar9 = uVar2;
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"FOCUS")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                if (fn_80124890(chunkidx(param_3,param_4 + 1),"$")) {
-                    puVar4 = (int *)0x0;
-                } else {
-                    puVar4 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                }
-                if (fn_80124890(chunkidx(param_3,param_4 + 1),"$")) {
-                    puVar6 = (int *)0x0;
-                } else {
-                    puVar6 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                }
-                if (((fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) && (puVar4 == (int *)0x0)) && (puVar6 == (int *)0x0)) {
-                    return 0;
-                }
-                puVar9 = (int *) FUN_801197c0(&param_1->x8->pool[13]);
-                *param_2 = (int)puVar9;
-                puVar9[4] = (int)param_1->x8;
-                if (puVar4) {
-                    uVar2 = *puVar4;
-                } else {
-                    uVar2 = 0;
-                }
-                *puVar9 = uVar2;
-                if (puVar6) {
-                    uVar2 = *puVar6;
-                } else {
-                    uVar2 = 0;
-                }
-                puVar9[1] = uVar2;
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"ANIMATE_FROM")) {
-            if (fn_801067fc(param_3,param_4 + 8)) {
-                puVar4 = (int *) FUN_80119444(&param_1->x8->pool[41]) ;
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 9);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 4);
-                puVar4[4] = puVar4[4] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 4),puVar4 + 5);
-                puVar4[5] = puVar4[5] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 5),puVar4 + 6);
-                puVar4[6] = puVar4[6] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 6),puVar4 + 7);
-                puVar4[7] = puVar4[7] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 7),puVar4 + 8);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 8;
-                puVar4[8] = puVar4[8] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"ANIMATE")) {
-            if (fn_801067fc(param_3,param_4 + 8)) {
-                puVar4 = (int *) FUN_801190c8(&param_1->x8->pool[14]);
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 9);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 4);
-                puVar4[4] = puVar4[4] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 4),puVar4 + 5);
-                puVar4[5] = puVar4[5] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 5),puVar4 + 6);
-                puVar4[6] = puVar4[6] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 6),puVar4 + 7);
-                puVar4[7] = puVar4[7] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 7),puVar4 + 8);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 8;
-                puVar4[8] = puVar4[8] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"TRANSLATE")) {
-            if (fn_801067fc(param_3,param_4 + 5)) {
-                puVar4 = (int *) FUN_80118d4c(&param_1->x8->pool[38]);
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 4);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 5);
-                puVar4[5] = puVar4[5] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 4),puVar4 + 6);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 5;
-                puVar4[6] = puVar4[6] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4), "TRANSLATE_SIMPLE")) {
-            if (fn_801067fc(param_3,param_4 + 5)) {
-                puVar4 = (int *) FUN_801189d0(&param_1->x8->pool[43]);
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 4);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 5);
-                puVar4[5] = puVar4[5] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 4),puVar4 + 6);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 5;
-                puVar4[6] = puVar4[6] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"RESIZE")) {
-            if (fn_801067fc(param_3,param_4 + 5)) {
-                puVar4 = (int *) FUN_80118654(&param_1->x8->pool[16]);
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 6);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 4);
-                puVar4[4] = puVar4[4] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 4),puVar4 + 5);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 5;
-                puVar4[5] = puVar4[5] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4), "RESIZE_SIMPLE")) {
-            if (fn_801067fc(param_3,param_4 + 5)) {
-                puVar4 = (int *) FUN_801182d8(&param_1->x8->pool[42]);
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 6);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 4);
-                puVar4[4] = puVar4[4] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 4),puVar4 + 5);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 5;
-                puVar4[5] = puVar4[5] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"ROTATE")) {
-            if (fn_801067fc(param_3,param_4 + 4)) {
-                puVar4 = (int *) FUN_80117f5c(&param_1->x8->pool[17]);
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 5);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 4);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 4;
-                puVar4[4] = puVar4[4] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"COLOUR")) {
-            if (fn_801067fc(param_3,param_4 + 7)) {
-                puVar4 = (int *) FUN_80117be0(&param_1->x8->pool[15]);
-                *param_2 = (int)puVar4;
-                puVar9 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar9) {
-                    puVar4[1] = *puVar9;
-                } else {
-                    puVar9 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar9) {
-                        *puVar4 = *puVar9;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar4 + 8);
-                fn_80124758(chunkidx(param_3,param_4 + 3),puVar4 + 4);
-                puVar4[4] = puVar4[4] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 4),puVar4 + 5);
-                puVar4[5] = puVar4[5] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 5),puVar4 + 6);
-                puVar4[6] = puVar4[6] << 0x10;
-                fn_80124758(chunkidx(param_3,param_4 + 6),puVar4 + 7);
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 7;
-                puVar4[7] = puVar4[7] << 0x10;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"SLEEP")) {
-            if (fn_801067fc(param_3,param_4 + 3)) {
-                if (fn_80124890(chunkidx(param_3,param_4 + 1),"$")) {
-                    puVar4 = (int *)0x0;
-                } else {
-                    puVar4 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                }
-                if ((fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) && (puVar4 == (int *)0x0)) {
-                    return 0;
-                }
-                puVar9 = (int *) FUN_80117864(&param_1->x8->pool[18]);
-                *param_2 = (int)puVar9;
-                if (puVar4) {
-                    uVar2 = *puVar4;
-                } else {
-                    uVar2 = 0;
-                }
-                *puVar9 = uVar2;
-                fn_80124758(chunkidx(param_3,param_4 + 2),puVar9 + 4);
-                param_4 = param_4 + 3;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4), "RESET_POS")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar9 = (int *) FUN_801174e8(&param_1->x8->pool[44]);
-                *param_2 = (int)puVar9;
-                puVar4 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                if (puVar4) {
-                    puVar9[1] = *puVar4;
-                } else {
-                    puVar4 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                    if (puVar4) {
-                        *puVar9 = *puVar4;
-                    } else if (fn_80124820(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                        return 0;
-                    }
-                }
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"PLAY")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar9 = (int *) FUN_80117188(&param_1->x8->pool[19]);
-                *param_2 = (int)puVar9;
-                *puVar9 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar9 + 4,fn_80008ab0());
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"SPEAK")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar9 = (int *) FUN_80116e28(&param_1->x8->pool[20]);
-                *param_2 = (int)puVar9;
-                *puVar9 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar9 + 4,fn_80008ab0());
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"STREAM" )) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar9 = (int *) FUN_80116ac8(&param_1->x8->pool[21]);
-                *param_2 = (int)puVar9;
-                *puVar9 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar9 + 4,fn_80008ab0());
-                param_4 = param_4 + 2;
-                param_2 = puVar9 + 2;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4), "PLAY_MPEG")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar4 = (int *) FUN_8011674c(&param_1->x8->pool[22]);
-                *param_2 = (int)puVar4;
-                *puVar4 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar4 + 4,fn_80008ab0());
-                param_2 = puVar4 + 2;
-                *(char *)(puVar4 + 0x24) = 0;
-                param_4 = param_4 + 2;
-                *(char *)((int)puVar4 + 0x91) = 0;
-                *(char *)((int)puVar4 + 0x92) = 0;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4), "PLAY_LOOPED_MPEG")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar4 = (int *) FUN_8011674c(&param_1->x8->pool[22]);
-                *param_2 = (int)puVar4;
-                *puVar4 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar4 + 4,fn_80008ab0());
-                *(char *)(puVar4 + 0x24) = 1;
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 2;
-                *(char *)((int)puVar4 + 0x91) = 0;
-                *(char *)((int)puVar4 + 0x92) = 0;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4), "PLAY_FULLSCREEN_MPEG")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar4 = (int *) FUN_8011674c(&param_1->x8->pool[22]);
-                *param_2 = (int)puVar4;
-                *puVar4 = 0;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(puVar4 + 4,fn_80008ab0());
-                *(char *)(puVar4 + 0x24) = 0;
-                param_2 = puVar4 + 2;
-                param_4 = param_4 + 2;
-                *(char *)((int)puVar4 + 0x91) = 1;
-                *(char *)((int)puVar4 + 0x92) = 0;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"STOP_MPEG") ) {
-            puVar4 = (int *) FUN_8011674c(&param_1->x8->pool[22]);
-            *param_2 = (int)puVar4;
-            param_2 = puVar4 + 2;
-            *puVar4 = 0;
-            param_4 = param_4 + 1;
-            *(char *)(puVar4 + 0x24) = 0;
-            *(char *)((int)puVar4 + 0x91) = 0;
-            *(char *)((int)puVar4 + 0x92) = 1;
-        } else if (fn_80124890(chunkidx(param_3,param_4), "STOP_SPEECH")) {
-            puVar4 = (int *) FUN_801163fc(&param_1->x8->pool[23]);
-            *param_2 = (int)puVar4;
-            param_2 = puVar4 + 2;
-            param_4 = param_4 + 1;
-            *puVar4 = 0;
-        } else if (fn_80124890(chunkidx(param_3,param_4),"TRANSITION" )) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                puVar4 = (int *) fn_801231f4(&param_1->x78,chunkidx(param_3,param_4 + 1));
-                if (puVar4 == (int *)0x0) {
-                    return 0;
-                }
-                iVar3 = FUN_80116080(&param_1->x8->pool[39]);
-                *param_2 = iVar3;
-                param_2 = (int *)(iVar3 + 8);
-                param_4 = param_4 + 2;
-                *(int *)(iVar3 + 0x10) = *puVar4;
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4),"LEVEL")) {
-            if (fn_801067fc(param_3,param_4 + 2)) {
-                iVar3 = FUN_80115d04(&param_1->x8->pool[24]);
-                *param_2 = iVar3;
-                chunkidx(param_3,param_4 + 1);
-                fn_80124734(iVar3 + 0x10,fn_80008ab0());
-                param_4 = param_4 + 2;
-                param_2 = (int *)(iVar3 + 8);
-            } else {
-                return 0;
-            }
-        } else if (fn_80124890(chunkidx(param_3,param_4), "REBOOT_TO_OS")) {
-            iVar3 = FUN_80115988(&param_1->x8->pool[45]);
-            *param_2 = iVar3;
-            param_4 = param_4 + 1;
-            param_2 = (int *)(iVar3 + 8);
-        } else if (fn_80124890(chunkidx(param_3,param_4), "DELETE_SAVE")) {
-            iVar3 = FUN_8011560c(&param_1->x8->pool[46]);
-            *param_2 = iVar3;
-            param_4 = param_4 + 1;
-            param_2 = (int *)(iVar3 + 8);
+            link = &action->base.next;
+            pos = pos + 2;
+            action->value = *value;
         } else {
-            puVar4 = (int *) fn_8012308c(&param_1->x3c,chunkidx(param_3,param_4));
-            if (puVar4) {
-                puVar9 = (int *) FUN_80115290(&param_1->x8->pool[25]);
-                *param_2 = (int)puVar9;
-                puVar9[4] = *puVar4;
-                if (fn_800f6cf4(param_3) > param_4 + 1) {
-                    puVar4 = (int *) fn_8011f94c(&param_1->x28,chunkidx(param_3,param_4 + 1));
-                    if (puVar4) {
-                        param_4 = param_4 + 1;
-                        puVar9[1] = *puVar4;
-                    } else {
-                        puVar4 = (int *) fn_8011fab4(&param_1->x14,chunkidx(param_3,param_4 + 1));
-                        if (puVar4) {
-                            param_4 = param_4 + 1;
-                            *puVar9 = *puVar4;
-                        } else if (fn_80124890(chunkidx(param_3,param_4 + 1),"$") != 0) {
-                            param_4 = param_4 + 1;
-                        }
-                    }
-                }
-                param_4 = param_4 + 1;
-                param_2 = puVar9 + 2;
-            } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "DEC")) {
+        if (fn_801067fc(words, pos + 2)) {
+            unsigned short first[2];
+            FakeInt **value;
+            IntAction *action = FUN_8011dd70(&script->pools->dec);
+            *link = &action->base;
+            value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+            if (value == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
                 return 0;
             }
+            link = &action->base.next;
+            pos = pos + 2;
+            action->value = *value;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "READ_MEMORY_CARD")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011d9f4(&script->pools->readMemoryCard);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "FORMAT_CARD")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011d678(&script->pools->formatCard);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "LOAD")) {
+        if (fn_801067fc(words, pos + 3)) {
+            FakeInt **value;
+            IntAction *action = FUN_8011d2fc(&script->pools->load);
+            *link = &action->base;
+            value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+            if (value == 0) {
+                return 0;
+            }
+            link = &action->base.next;
+            pos = pos + 2;
+            action->value = *value;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "SAVE")) {
+        if (fn_801067fc(words, pos + 3)) {
+            FakeInt **value;
+            IntAction *action = FUN_8011cf80(&script->pools->save);
+            *link = &action->base;
+            value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+            if (value == 0) {
+                return 0;
+            }
+            link = &action->base.next;
+            pos = pos + 2;
+            action->value = *value;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "LOAD_CONFIG")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011cc04(&script->pools->loadConfig);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "SAVE_CONFIG")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011c888(&script->pools->saveConfig);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "READ_MEMORY_CARD_Q")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011c50c(&script->pools->readMemoryCardQ);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "FORMAT_CARD_Q")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011c190(&script->pools->formatCardQ);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "LOAD_Q")) {
+        if (fn_801067fc(words, pos + 3)) {
+            FakeInt **value;
+            IntAction *action = FUN_8011be14(&script->pools->loadQ);
+            *link = &action->base;
+            value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+            if (value == 0) {
+                return 0;
+            }
+            link = &action->base.next;
+            pos = pos + 2;
+            action->value = *value;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "SAVE_Q")) {
+        if (fn_801067fc(words, pos + 3)) {
+            FakeInt **value;
+            IntAction *action = FUN_8011ba98(&script->pools->saveQ);
+            *link = &action->base;
+            value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
+            if (value == 0) {
+                return 0;
+            }
+            link = &action->base.next;
+            pos = pos + 2;
+            action->value = *value;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "LOAD_CONFIG_Q")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011b71c(&script->pools->loadConfigQ);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "SAVE_CONFIG_Q")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011b3a0(&script->pools->saveConfigQ);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "CHECK_REMOVAL")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011b024(&script->pools->checkRemoval);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "END_CHECK")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011aca8(&script->pools->endCheck);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "RESET_SPARTAN")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action = FUN_8011a92c(&script->pools->resetSpartan);
+            *link = action;
+            pos = pos + 1;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "HIDE")) {
+        if (fn_801067fc(words, pos + 2)) {
+            WidgetList **items;
+            Widget **widget;
+            Action *action = FUN_8011a5b0(&script->pools->hide);
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            *link = action;
+            pos = pos + 2;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "SHOW")) {
+        if (fn_801067fc(words, pos + 2)) {
+            WidgetList **items;
+            Widget **widget;
+            Action *action = FUN_8011a234(&script->pools->show);
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            *link = action;
+            pos = pos + 2;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "LOCK")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action;
+            Widget **widget;
+            widget = FindWidget(script, words, pos + 1);
+            if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0) {
+                return 0;
+            }
+            action = FUN_80119eb8(&script->pools->lock);
+            *link = action;
+            action->widget = widget ? *widget : 0;
+            pos = pos + 2;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "UNLOCK")) {
+        if (fn_801067fc(words, pos + 2)) {
+            Action *action;
+            Widget **widget;
+            widget = FindWidget(script, words, pos + 1);
+            if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0) {
+                return 0;
+            }
+            action = FUN_80119b3c(&script->pools->unlock);
+            *link = action;
+            action->widget = widget ? *widget : 0;
+            pos = pos + 2;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "FOCUS")) {
+        if (fn_801067fc(words, pos + 2)) {
+            FocusAction *action;
+            Widget **widget;
+            WidgetList **items;
+            widget = FindWidget(script, words, pos + 1);
+            if (fn_80124890(chunkidx(words, pos + 1), "$")) {
+                items = 0;
+            } else {
+                items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            }
+            if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0 && items == 0) {
+                return 0;
+            }
+            action = FUN_801197c0(&script->pools->focus);
+            *link = &action->base;
+            action->pools = script->pools;
+            action->base.widget = widget ? *widget : 0;
+            action->base.items = items ? *items : 0;
+            pos = pos + 2;
+            link = &action->base.next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "ANIMATE_FROM")) {
+        if (fn_801067fc(words, pos + 8)) {
+            WidgetList **items;
+            Widget **widget;
+            AnimateAction *action = FUN_80119444(&script->pools->animateFrom);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->x);
+            action->x = action->x << 16;
+            fn_80124758(chunkidx(words, pos + 4), &action->y);
+            action->y = action->y << 16;
+            fn_80124758(chunkidx(words, pos + 5), &action->width);
+            action->width = action->width << 16;
+            fn_80124758(chunkidx(words, pos + 6), &action->height);
+            action->height = action->height << 16;
+            fn_80124758(chunkidx(words, pos + 7), &action->angle);
+            link = &action->base.next;
+            pos = pos + 8;
+            action->angle = action->angle << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "ANIMATE")) {
+        if (fn_801067fc(words, pos + 8)) {
+            WidgetList **items;
+            Widget **widget;
+            AnimateAction *action = FUN_801190c8(&script->pools->animate);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->x);
+            action->x = action->x << 16;
+            fn_80124758(chunkidx(words, pos + 4), &action->y);
+            action->y = action->y << 16;
+            fn_80124758(chunkidx(words, pos + 5), &action->width);
+            action->width = action->width << 16;
+            fn_80124758(chunkidx(words, pos + 6), &action->height);
+            action->height = action->height << 16;
+            fn_80124758(chunkidx(words, pos + 7), &action->angle);
+            link = &action->base.next;
+            pos = pos + 8;
+            action->angle = action->angle << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "TRANSLATE")) {
+        if (fn_801067fc(words, pos + 5)) {
+            WidgetList **items;
+            Widget **widget;
+            TranslateAction *action = FUN_80118d4c(&script->pools->translate);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->x);
+            action->x = action->x << 16;
+            fn_80124758(chunkidx(words, pos + 4), &action->y);
+            link = &action->base.next;
+            pos = pos + 5;
+            action->y = action->y << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "TRANSLATE_SIMPLE")) {
+        if (fn_801067fc(words, pos + 5)) {
+            WidgetList **items;
+            Widget **widget;
+            TranslateAction *action = FUN_801189d0(&script->pools->translateSimple);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->x);
+            action->x = action->x << 16;
+            fn_80124758(chunkidx(words, pos + 4), &action->y);
+            link = &action->base.next;
+            pos = pos + 5;
+            action->y = action->y << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "RESIZE")) {
+        if (fn_801067fc(words, pos + 5)) {
+            WidgetList **items;
+            Widget **widget;
+            ResizeAction *action = FUN_80118654(&script->pools->resize);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->width);
+            action->width = action->width << 16;
+            fn_80124758(chunkidx(words, pos + 4), &action->height);
+            link = &action->base.next;
+            pos = pos + 5;
+            action->height = action->height << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "RESIZE_SIMPLE")) {
+        if (fn_801067fc(words, pos + 5)) {
+            WidgetList **items;
+            Widget **widget;
+            ResizeAction *action = FUN_801182d8(&script->pools->resizeSimple);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->width);
+            action->width = action->width << 16;
+            fn_80124758(chunkidx(words, pos + 4), &action->height);
+            link = &action->base.next;
+            pos = pos + 5;
+            action->height = action->height << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "ROTATE")) {
+        if (fn_801067fc(words, pos + 4)) {
+            WidgetList **items;
+            Widget **widget;
+            RotateAction *action = FUN_80117f5c(&script->pools->rotate);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->angle);
+            link = &action->base.next;
+            pos = pos + 4;
+            action->angle = action->angle << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "COLOUR")) {
+        if (fn_801067fc(words, pos + 7)) {
+            WidgetList **items;
+            Widget **widget;
+            ColourAction *action = FUN_80117be0(&script->pools->colour);
+            *link = &action->base;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->base.items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->base.widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            fn_80124758(chunkidx(words, pos + 3), &action->colour[0]);
+            action->colour[0] = action->colour[0] << 16;
+            fn_80124758(chunkidx(words, pos + 4), &action->colour[1]);
+            action->colour[1] = action->colour[1] << 16;
+            fn_80124758(chunkidx(words, pos + 5), &action->colour[2]);
+            action->colour[2] = action->colour[2] << 16;
+            fn_80124758(chunkidx(words, pos + 6), &action->colour[3]);
+            link = &action->base.next;
+            pos = pos + 7;
+            action->colour[3] = action->colour[3] << 16;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "SLEEP")) {
+        if (fn_801067fc(words, pos + 3)) {
+            SleepAction *action;
+            Widget **widget;
+            widget = FindWidget(script, words, pos + 1);
+            if (fn_80124820(chunkidx(words, pos + 1), "$") && widget == 0) {
+                return 0;
+            }
+            action = FUN_80117864(&script->pools->sleep);
+            *link = &action->base;
+            action->base.widget = widget ? *widget : 0;
+            fn_80124758(chunkidx(words, pos + 2), &action->steps);
+            pos = pos + 3;
+            link = &action->base.next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "RESET_POS")) {
+        if (fn_801067fc(words, pos + 2)) {
+            WidgetList **items;
+            Widget **widget;
+            Action *action = FUN_801174e8(&script->pools->resetPos);
+            *link = action;
+            items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+            if (items) {
+                action->items = *items;
+            } else {
+                widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                if (widget) {
+                    action->widget = *widget;
+                } else if (fn_80124820(chunkidx(words, pos + 1), "$")) {
+                    return 0;
+                }
+            }
+            pos = pos + 2;
+            link = &action->next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "PLAY")) {
+        if (fn_801067fc(words, pos + 2)) {
+            SoundAction *action = FUN_80117188(&script->pools->play);
+            *link = &action->base;
+            action->base.widget = 0;
+            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            pos = pos + 2;
+            link = &action->base.next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "SPEAK")) {
+        if (fn_801067fc(words, pos + 2)) {
+            SoundAction *action = FUN_80116e28(&script->pools->speak);
+            *link = &action->base;
+            action->base.widget = 0;
+            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            pos = pos + 2;
+            link = &action->base.next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "STREAM")) {
+        if (fn_801067fc(words, pos + 2)) {
+            SoundAction *action = FUN_80116ac8(&script->pools->stream);
+            *link = &action->base;
+            action->base.widget = 0;
+            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            pos = pos + 2;
+            link = &action->base.next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "PLAY_MPEG")) {
+        if (fn_801067fc(words, pos + 2)) {
+            MovieAction *action = FUN_8011674c(&script->pools->movie);
+            *link = &action->base;
+            action->base.widget = 0;
+            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            link = &action->base.next;
+            action->stay = 0;
+            pos = pos + 2;
+            action->wait = 0;
+            action->stop = 0;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "PLAY_LOOPED_MPEG")) {
+        if (fn_801067fc(words, pos + 2)) {
+            MovieAction *action = FUN_8011674c(&script->pools->movie);
+            *link = &action->base;
+            action->base.widget = 0;
+            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            action->stay = 1;
+            link = &action->base.next;
+            pos = pos + 2;
+            action->wait = 0;
+            action->stop = 0;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "PLAY_FULLSCREEN_MPEG")) {
+        if (fn_801067fc(words, pos + 2)) {
+            MovieAction *action = FUN_8011674c(&script->pools->movie);
+            *link = &action->base;
+            action->base.widget = 0;
+            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            action->stay = 0;
+            link = &action->base.next;
+            pos = pos + 2;
+            action->wait = 1;
+            action->stop = 0;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "STOP_MPEG")) {
+        MovieAction *action = FUN_8011674c(&script->pools->movie);
+        *link = &action->base;
+        link = &action->base.next;
+        action->base.widget = 0;
+        pos = pos + 1;
+        action->stay = 0;
+        action->wait = 0;
+        action->stop = 1;
+    } else if (fn_80124890(chunkidx(words, pos), "STOP_SPEECH")) {
+        Action *action = FUN_801163fc(&script->pools->stopSpeech);
+        *link = action;
+        link = &action->next;
+        pos = pos + 1;
+        action->widget = 0;
+    } else if (fn_80124890(chunkidx(words, pos), "TRANSITION")) {
+        if (fn_801067fc(words, pos + 2)) {
+            TransitionAction *action;
+            MenuPage **menu = fn_801231f4(&script->menus, chunkidx(words, pos + 1));
+            if (menu == 0) {
+                return 0;
+            }
+            action = FUN_80116080(&script->pools->transition);
+            *link = &action->base;
+            link = &action->base.next;
+            pos = pos + 2;
+            action->menu = *menu;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "LEVEL")) {
+        if (fn_801067fc(words, pos + 2)) {
+            LevelAction *action = FUN_80115d04(&script->pools->level);
+            *link = &action->base;
+            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            pos = pos + 2;
+            link = &action->base.next;
+        } else {
+            return 0;
+        }
+    } else if (fn_80124890(chunkidx(words, pos), "REBOOT_TO_OS")) {
+        Action *action = FUN_80115988(&script->pools->rebootToOs);
+        *link = action;
+        pos = pos + 1;
+        link = &action->next;
+    } else if (fn_80124890(chunkidx(words, pos), "DELETE_SAVE")) {
+        Action *action = FUN_8011560c(&script->pools->deleteSave);
+        *link = action;
+        pos = pos + 1;
+        link = &action->next;
+    } else {
+        ActionList **actions = fn_8012308c(&script->actions, chunkidx(words, pos));
+        if (actions) {
+            WidgetList **items;
+            Widget **widget;
+            RunAction *action = FUN_80115290(&script->pools->run);
+            *link = &action->base;
+            action->actions = *actions;
+            if (fn_800f6cf4(words) > pos + 1) {
+                items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
+                if (items) {
+                    pos = pos + 1;
+                    action->base.items = *items;
+                } else {
+                    widget = fn_8011fab4(&script->widgets, chunkidx(words, pos + 1));
+                    if (widget) {
+                        pos = pos + 1;
+                        action->base.widget = *widget;
+                    } else if (fn_80124890(chunkidx(words, pos + 1), "$")) {
+                        pos = pos + 1;
+                    }
+                }
+            }
+            pos = pos + 1;
+            link = &action->base.next;
+        } else {
+            return 0;
         }
     }
-LAB_8010e648:;
-    if (!(param_4 < fn_800f6cf4(param_3))) {
-        uVar2 = 1;
-    } else {
-        uVar2 = FUN_8010c1ec(param_1,param_2,param_3,param_4);
+    if (pos < fn_800f6cf4(words)) {
+        return FUN_8010c1ec(script, link, words, pos);
     }
-    return uVar2;
+    return 1;
 }

@@ -1,4 +1,4 @@
-/* 80125638 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80125638 */
+/* 80125638 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80125638; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -16,7 +16,7 @@ static const char *pixelFormatName[18] = {
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 /* the combat manager: message ring at +8 (ringm.h), script override at +0x12c (AI modules spec) */
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x12c - 0xe0]; int script_override; } Mgr;
-typedef struct O { char p0[0x28]; Mgr *control; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 xc8; } O;
+typedef struct O { char p0[0x28]; Mgr *control; char p2c[0x3c - 0x2c]; B8 b3c; char p3d[0xc8 - 0x3d]; u8 aim_mode; } O;
 extern void fn_80126404(O *);
 #define RING_POSTN(MGR, TYPE, MSG, SLOT) \
     r_->pending |= (TYPE); i_ = r_->write; st_ = i_; \
@@ -37,14 +37,14 @@ void fn_80125638(O *o) {
     s32 k_;
 
     Mgr *m;
-    o->xc8 = 1;
+    o->aim_mode = 1;
     fn_80126404(o);
     k_ = 0;
     o->b3c.b2 = k_;
     o->b3c.b3 = k_;
     o->b3c.b0 = k_;
     o->b3c.b1 = k_;
-    o->xc8 = k_;
+    o->aim_mode = k_;
 
     m = o->control;
     if (m->script_override) {

@@ -1,4 +1,4 @@
-/* FUN_80134e9c @ 80134e9c  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
+/* FUN_80134e9c @ 80134e9c  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/steering_helper.h"
 void fn_80134e9c(SteeringHelper *s, u32 v, f32 f) {
@@ -6,8 +6,8 @@ void fn_80134e9c(SteeringHelper *s, u32 v, f32 f) {
 
     owner = s->owner;
     owner->health.flags42.b2 = 0;
-    if (s->x5c != v) {
-        s->x5c = v;
+    if (s->look_target != v) {
+        s->look_target = v;
     }
-    s->x80 = f;
+    s->look_time = f;
 }

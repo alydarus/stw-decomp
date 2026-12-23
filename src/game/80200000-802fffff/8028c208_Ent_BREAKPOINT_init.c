@@ -1,4 +1,4 @@
-/* Ent_BREAKPOINT_init @ 8028c208  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Ent_BREAKPOINT_init @ 8028c208  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 /* Entity type 66 (vtable 8033fc90): field names as in its Trigger 8028c3ac and Save 8028cdf8 (state, triggersNeeded,
@@ -29,8 +29,9 @@ void *fn_80268b30(int size, const char *pool, const char *file, int line, int al
 
 /* Set-up of entity type 66 from its level record; with x34 == 1 it adds its trigger count (at least 1) to the byte
    sda13_m6ffc. 6 bytes are allocated for x20 when triggers are counted. */
-void fn_8028c208(Entity_8033FC90 *e, int a1, int a2, const char *name, u32 a4, u8 a5, u8 needed, u32 t0, u32 t1, u32 t2,
-                 u32 t3, u32 t4, u32 t5, u32 t6, u32 t7, u32 t8, u32 t9) {
+void fn_8028c208(Entity_8033FC90 *e, int a1, int a2, const char *name, u32 a4, u8 a5, u8 needed, u32 target0,
+                 u32 target1, u32 target2, u32 target3, u32 target4, u32 target5, u32 target6, u32 target7, u32 target8,
+                 u32 target9) {
     e->x2c = a1;
     e->x24 = a2;
     e->x28 = a4;
@@ -47,16 +48,16 @@ void fn_8028c208(Entity_8033FC90 *e, int a1, int a2, const char *name, u32 a4, u
         }
         e->triggersNeeded = 0;
     }
-    e->targets[0] = t0;
-    e->targets[1] = t1;
-    e->targets[2] = t2;
-    e->targets[3] = t3;
-    e->targets[4] = t4;
-    e->targets[5] = t5;
-    e->targets[6] = t6;
-    e->targets[7] = t7;
-    e->targets[8] = t8;
-    e->targets[9] = t9;
+    e->targets[0] = target0;
+    e->targets[1] = target1;
+    e->targets[2] = target2;
+    e->targets[3] = target3;
+    e->targets[4] = target4;
+    e->targets[5] = target5;
+    e->targets[6] = target6;
+    e->targets[7] = target7;
+    e->targets[8] = target8;
+    e->targets[9] = target9;
     fn_8018383c(name, &e->script, 0);
     fn_8015f5c4(&e->script, name);
 }

@@ -1,13 +1,13 @@
-/* 8013a3d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a3d4 */
+/* 8013a3d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a3d4; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct { float m[4][4]; } M44;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[16]; } Mo;
-typedef struct { char p[0x188]; Mo *skeleton; M44 *bone_matrices; char p190[0x23c - 0x190]; float x23c; char p240[0x5cc - 0x240]; int x5cc; } E;
-typedef struct { char p[0x2c]; E *x2c; char p30[8]; short h38; char p3a[2]; int x3c; char p40[0x70 - 0x40]; float x70; float x74; char p78[4]; F8 x7c; } O;
-typedef struct { char p[0x753]; F8 x753; } G;
+typedef struct { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[16]; } Mo;
+typedef struct { char p[0x188]; Mo *skeleton; M44 *bone_matrices; char p190[0x23c - 0x190]; float x23c; char p240[0x5cc - 0x240]; int loaded; } E;
+typedef struct { char p[0x2c]; E *host; char p30[8]; short h38; char p3a[2]; int target; char p40[0x70 - 0x40]; float max_dist; float move_timer; char p78[4]; F8 flags7c; } O;
+typedef struct { char p[0x753]; F8 flags753; } G;
 extern G D_80448bc0;
 extern M44 D_803a8578;
 extern char D_803c76ec[];
@@ -15,30 +15,30 @@ extern void fn_801b8e58(char *, V4 *, E *);
 static inline M44 *getm(E *q, int c) {
     u8 idx;
     if (q->skeleton == 0) return &D_803a8578;
-    idx = q->skeleton->x624[c];
-    if (idx >= q->skeleton->x4) idx = q->skeleton->x624[0];
+    idx = q->skeleton->bone_map[c];
+    if (idx >= q->skeleton->bone_count) idx = q->skeleton->bone_map[0];
     return &q->bone_matrices[idx];
 }
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 void fn_8013a3d4(O *o) {
-    D_80448bc0.x753.a1 = 0;
-    if (o->x2c->x5cc != 0) {
+    D_80448bc0.flags753.a1 = 0;
+    if (o->host->loaded != 0) {
         M44 *x;
         V4 t;
         float w;
-        x = getm(o->x2c, 9);
+        x = getm(o->host, 9);
         set4(&t, x->m[0][3], x->m[1][3], x->m[2][3], w);
-        fn_801b8e58(D_803c76ec + 0x9c8, &t, o->x2c);
-        o->x2c->x5cc = 0;
+        fn_801b8e58(D_803c76ec + 0x9c8, &t, o->host);
+        o->host->loaded = 0;
     }
-    o->x2c->x23c = -6.0f;
-    o->x7c.a3 = 0;
-    o->x7c.a6 = 0;
-    o->x7c.a0 = 0;
-    o->x7c.a1 = 1;
-    o->x7c.a2 = 1;
+    o->host->x23c = -6.0f;
+    o->flags7c.a3 = 0;
+    o->flags7c.a6 = 0;
+    o->flags7c.a0 = 0;
+    o->flags7c.a1 = 1;
+    o->flags7c.a2 = 1;
     o->h38 = 0;
-    o->x74 = -1.0f;
-    o->x3c = 0;
-    o->x70 = 1e30f;
+    o->move_timer = -1.0f;
+    o->target = 0;
+    o->max_dist = 1e30f;
 }

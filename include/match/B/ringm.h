@@ -3,7 +3,8 @@
  * MGR is an expression for the manager pointer (char *), SLOT receives the slot (NULL when the ring is full). */
 extern char D_802FFAC8[];
 struct Slot { f32 arg; s32 sender; u8 isfree; u8 flag; u8 p[2]; s32 type; s32 listeners; };
-struct Ring { struct Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; };
+/* pump_mask: the types a module listens to, pump_bit: its own bit in listeners, cursor: where it reads (8013081c, w6_types.h) */
+struct Ring { struct Slot slot[10]; u32 pending; u32 pump_mask, pump_bit; s8 cursor; u8 live; s8 write; };
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -1,4 +1,4 @@
-/* ring_post_state_check @ 801450b4  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* ring_post_state_check @ 801450b4  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #include "match/melee_module.h"
@@ -18,12 +18,12 @@ s32 fn_801450b4(MeleeModule *p) {
             RING_POST((char *)c, 0x40, D_802FBAC8 + 0x172, s)
             s->arg = 1.8f;
             s->flag = 1;
-            if (p->base.host->health.x10 < 4.0f) fn_80142738(p, 0x11);
+            if (p->base.host->health.dist_sq < 4.0f) fn_80142738(p, 0x11);
         } else if (p->replan_timer <= 0.0f) {
             fn_80143e74(p, 0);
         }
     } else {
-        if (!((MeleeRing *)p->base.x30)->x74.b4) {
+        if (!((MeleeRing *)p->base.navigator)->x74.b4) {
             if (p->replan_timer <= 0.0f) fn_80143e74(p, 0);
         } else {
             fn_80142738(p, 7);

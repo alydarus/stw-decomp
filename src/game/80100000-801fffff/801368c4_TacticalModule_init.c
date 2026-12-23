@@ -1,43 +1,37 @@
-/* TacticalModule_init @ 801368c4  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B */
+/* TacticalModule_init @ 801368c4  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Start values of a TacticalModule (tactical_module.h), called by its constructor 800e7f14. The leash is 1.2 times
+   the longest range in the attack table D_803a314c (AIAttackTable, ai_character.h), at least 4, kept as a square. */
 #include "match/ctx.h"
-struct BF114 { char pad[276]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct BF7c { char pad[124]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-extern char D_803A314C[];
-void fn_801368c4(char *arg0) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f4;
-    char *temp_r7;
+#include "match/tactical_module.h"
+extern AIAttackTable D_803A314C[];
 
-    temp_r7 = M2C_FIELD(arg0, char **, 0x28);
-    temp_f4 = (-1.0f);
-    ((struct BF114 *)temp_r7)->b0 = 1;
-    temp_f1 = (0.0f);
-    ((struct BF7c *)arg0)->b5 = 0;
-    M2C_FIELD(arg0, s8 *, 0x7D) = 0;
-    temp_f0 = (4.0f);
-    M2C_FIELD(arg0, s8 *, 0x80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    M2C_FIELD(arg0, f32 *, 0x74) = temp_f4;
-    ((struct BF7c *)arg0)->b0 = 0;
-    ((struct BF7c *)arg0)->b1 = 1;
-    ((struct BF7c *)arg0)->b3 = 0;
-    ((struct BF7c *)arg0)->b6 = 0;
-    ((struct BF7c *)arg0)->b7 = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s16 *, 0x38) = 0;
-    ((struct BF7c *)arg0)->b2 = 1;
-    M2C_FIELD(arg0, s8 *, 0x7E) = 0;
-    M2C_FIELD(arg0, f32 *, 0x68) = temp_f4;
-    M2C_FIELD(arg0, f32 *, 0x70) = (f32) (1.00000002e+30f);
-    M2C_FIELD(arg0, f32 *, 0x54) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x58) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x5C) = temp_f1;
-    M2C_FIELD(arg0, f32 *, 0x6C) = (f32) ((1.20000005f) * M2C_FIELD(((M2C_FIELD(M2C_FIELD(arg0, char **, 0x2C), s32 *, 0xC4) * 0x98) + ((s32)D_803A314C)), f32 *, 0x18));
-    if (M2C_FIELD(arg0, f32 *, 0x6C) < temp_f0) {
-        M2C_FIELD(arg0, f32 *, 0x6C) = temp_f0;
+void fn_801368c4(TacticalModule *m) {
+    AIAttackTable *attacks;
+
+    m->base.control->flags114.b0 = 1;
+    m->flags7c.b5 = 0;
+    m->wanted_group = 0;
+    m->flank_type = 0;
+    m->surrounding_countdown = 0;
+    m->move_timer = -1.0f;
+    m->flags7c.b0 = 0;
+    m->flags7c.b1 = 1;
+    m->flags7c.b3 = 0;
+    m->flags7c.b6 = 0;
+    m->flags7c.b7 = 0;
+    m->mode = 0;
+    m->base.priority = 0;
+    m->flags7c.b2 = 1;
+    m->next_group = 0;
+    m->group_dist = -1.0f;
+    m->max_dist = 1.00000002e+30f;
+    m->goal_offset[0] = 0.0f;
+    m->goal_offset[1] = 0.0f;
+    m->goal_offset[2] = 0.0f;
+    attacks = &D_803A314C[m->base.host->char_type];
+    m->leash_dist_sq = 1.2f * attacks->max_range;
+    if (m->leash_dist_sq < 4.0f) {
+        m->leash_dist_sq = 4.0f;
     }
-    temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x6C);
-    M2C_FIELD(arg0, f32 *, 0x6C) = (f32) (temp_f0_2 * temp_f0_2);
+    m->leash_dist_sq = m->leash_dist_sq * m->leash_dist_sq;
 }

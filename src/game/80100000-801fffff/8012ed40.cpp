@@ -1,4 +1,4 @@
-/* 8012ed40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ed40 */
+/* 8012ed40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012ed40; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 /* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
@@ -16,55 +16,55 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Move { char p[0x61]; s8 cost; char p62[0x79 - 0x62]; F8 f79; F8 f7a; bool Guarded() const { return f7a.b0; } };
+struct BattleStats { char p[0x61]; s8 totally_mullered_block_count; char p62[0x79 - 0x62]; F8 f79; F8 f7a; bool Guarded() const { return f7a.b0; } };
 struct Man {
-    char p[0x310]; Move *move; char p314[0x320 - 0x314]; float x320; char p324[0x352 - 0x324]; F8 f352;
-    bool Free() const { return f352.b0 || !move->f79.b7; }
-    bool Can() const { return move->f79.b7 || move->f7a.b0; }
+    char p[0x310]; BattleStats *stats; char p314[0x320 - 0x314]; float dist_sq; char p324[0x352 - 0x324]; F8 f352;
+    bool Free() const { return f352.b0 || !stats->f79.b7; }
+    bool Can() const { return stats->f79.b7 || stats->f7a.b0; }
 };
-struct Hit { char p[6]; u16 time; };
-struct Lock { char p[0x2c]; Hit *hit; };
+struct Character { char p[6]; u16 uid; };
+struct Navigator { char p[0x2c]; Character *target; };
 struct Mode { char p[0x11c]; int melee_flag; };
 struct Attack {
-    char p[0x28]; Mode *control; Man *man; Lock *x30; char p34[0x44 - 0x34]; Hit *hit; int time; char p4c[0x60 - 0x4c]; float start;
-    char p64[0x70 - 0x64]; int x70; F8 f74; F8 f75;
+    char p[0x28]; Mode *control; Man *man; Navigator *navigator; char p34[0x44 - 0x34]; Character *attacker; int attacker_uid; char p4c[0x60 - 0x4c]; float until;
+    char p64[0x70 - 0x64]; int attack_kind; F8 f74; F8 f75;
 };
 extern "C" {
-void BlockModule_retarget(Attack *, Hit *, int);
-u8 attacker_in_front_of(Man *, Hit *, float);
+void BlockModule_retarget(Attack *, Character *, int);
+u8 attacker_in_front_of(Man *, Character *, float);
 void fn_8012ef50(Attack *, float);
 void Stop__5BlockFv(Attack *);
-void fn_8012ed40(Attack *o, Hit *hit, int force);
+void fn_8012ed40(Attack *o, Character *hit, int force);
 }
-static inline bool Special(const Man *m) { return m->move->Guarded() && m->Free(); }
-static inline void Start(Attack *o, Hit *hit, int force) {
+static inline bool Special(const Man *m) { return m->stats->Guarded() && m->Free(); }
+static inline void Start(Attack *o, Character *hit, int force) {
     Man *man = o->man;
     if (!man->Can()) return;
     if (!force) {
-        if (!(man->x320 < 20.25f)) return;
+        if (!(man->dist_sq < 20.25f)) return;
         if (o->control->melee_flag != 1) return;
     }
     o->f75.b0 = Special(man);
     o->f74.b3 = 1;
-    o->start = -1.0f;
+    o->until = -1.0f;
     o->f74.b2 = 0;
     o->f74.b5 = 1;
-    o->hit = hit;
-    if (hit) o->time = hit->time;
+    o->attacker = hit;
+    if (hit) o->attacker_uid = hit->uid;
     o->f75.b2 = o->f75.b0 && o->man->f352.b0;
     o->f74.b7 = 1;
     fn_8012ef50(o, 2.0f);
     Stop__5BlockFv(o);
 }
-void fn_8012ed40(Attack *o, Hit *hit, int force) {
-    if (o->man->f352.b0 && !o->man->move->f7a.b0) return;
-    if (!hit) hit = o->x30->hit;
+void fn_8012ed40(Attack *o, Character *hit, int force) {
+    if (o->man->f352.b0 && !o->man->stats->f7a.b0) return;
+    if (!hit) hit = o->navigator->target;
     if (!hit) return;
     if (o->f74.b3) {
-        BlockModule_retarget(o, hit, o->x70);
+        BlockModule_retarget(o, hit, o->attack_kind);
         o->f74.b7 = 1;
         return;
     }
-    if (!force && hit != o->x30->hit && !attacker_in_front_of(o->man, hit, 0.0f)) return;
+    if (!force && hit != o->navigator->target && !attacker_in_front_of(o->man, hit, 0.0f)) return;
     Start(o, hit, force);
 }

@@ -1,6 +1,6 @@
-/* 801296a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801296a8__FP1TUc */
+/* 801296a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801296a8__FP1TUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
-/* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
+/* the navigator (include/match/target_module.h): +0x28 control (the combat manager), +0x2c the target */
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 
@@ -13,44 +13,44 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } BA;
-typedef struct { char p0[0x73]; u8 x73; } AI;
+typedef struct { char p0[0x73]; u8 ideal_min_attackers; } AI;
 typedef struct { E *act; char p4[0xf]; BA f; } Slot;
-typedef struct Mem { AI *ai; char p4[0xc]; f32 x320; char p14[0x64 - 0x14]; Slot s[8]; char p104[0x119 - 0x104]; u8 x119;
+typedef struct Mem { AI *ai; char p4[0xc]; f32 dist_sq; char p14[0x64 - 0x14]; Slot s[8]; char p104[0x119 - 0x104]; u8 nslots;
     const Slot &at(u32 i) const { return s[i]; }
 } Mem;
 struct E {
     char p0[0x50];
-    f32 x50;
+    f32 yaw;
     char p54[0x310 - 0x54];
     Mem m;
     char p42c[0x430 - 0x42c];
-    BA x430;
+    BA flags430;
     char p431[3];
-    u32 x434;
+    u32 attacker_num_sum;
     char p438b[0x520 - 0x438];
-    void *x520;
+    void *crowd;
     char p524[0x588 - 0x524];
-    E **x588;
+    E **enemies;
     char p58c[4];
-    f32 *x590;
+    f32 *enemy_dist2;
     char p594[4];
-    int x598;
+    int enemy_count;
 };
 typedef struct { char p0[0x66]; BA b66; } Q2;
-typedef struct { char p0[0x108]; Q2 *x108; char p10c[0x118 - 0x10c]; f32 frame_time; int melee_flag; } Q;
+typedef struct { char p0[0x108]; Q2 *steering; char p10c[0x118 - 0x10c]; f32 frame_time; int melee_flag; } Q;
 typedef struct {
     char p0[0x24];
-    E *x24;
+    E *owner;
     Q *control;
-    E *host;
+    E *target;
     char p30[0x74 - 0x30];
-    BA x74;
+    BA flags74;
     char p75[0xa0 - 0x75];
-    void *xa0;
+    void *target_crowd;
     char pa4[0xbc - 0xa4];
-    f32 xbc;
+    f32 interest_timer;
     char pc0[6];
-    u8 xc6;
+    u8 ownerOctant;
 } T;
 extern "C" void fn_80125968(T *, E *, int, f32);
 extern "C" u8 fn_8012b0ac(T *, E *, f32);
@@ -71,16 +71,16 @@ static inline E *Pick(u8 s, const Mem *m) {
     E *b;
     E *best;
     int k;
-    if (m->x119 == 0) return 0;
+    if (m->nslots == 0) return 0;
     max = -1;
     j = (s + 7) & 7;
     best = 0;
     i = s;
     for (k = 0; k < 2; k++) {
         a = m->s[i].act;
-        if (a && m->s[i].f.b0 && a->x434 > max) { best = a; max = a->x434; }
+        if (a && m->s[i].f.b0 && a->attacker_num_sum > max) { best = a; max = a->attacker_num_sum; }
         b = m->s[j].act;
-        if (b && m->s[j].f.b0 && b->x434 > max) { best = b; max = m->at(i).act->x434; }
+        if (b && m->s[j].f.b0 && b->attacker_num_sum > max) { best = b; max = m->at(i).act->attacker_num_sum; }
         i = (i + 1) & 7;
         j = (j + 7) & 7;
     }
@@ -88,20 +88,20 @@ static inline E *Pick(u8 s, const Mem *m) {
 }
 extern "C" void fn_801296a8(T *t, u8 flag) {
     E *best;
-    if (t->x24->x598 != 0) {
+    if (t->owner->enemy_count != 0) {
         E *a;
-        a = t->x24->x588[0];
-        if (a != t->host && a->x520 == t->xa0 && fn_8012b0ac(t, a, 144.0f)) {
-            if (t->host == 0) {
-                fn_80125968(t, a, 1, *t->x24->x590);
+        a = t->owner->enemies[0];
+        if (a != t->target && a->crowd == t->target_crowd && fn_8012b0ac(t, a, 144.0f)) {
+            if (t->target == 0) {
+                fn_80125968(t, a, 1, *t->owner->enemy_dist2);
             } else {
                 E *p;
                 f32 r;
-                p = t->x24;
-                r = *p->x590;
-                if (r < p->m.x320) {
+                p = t->owner;
+                r = *p->enemy_dist2;
+                if (r < p->m.dist_sq) {
                     f32 diff;
-                    diff = p->x50 - a->x50;
+                    diff = p->yaw - a->yaw;
                     diff = diff - 6.2831854820251465f * (f32)rnd(diff / 6.2831854820251465f);
                     if (diff < 0.75f && diff > -0.75f) {
                         fn_80125968(t, a, 1, r);
@@ -111,21 +111,21 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
             }
         }
     }
-    t->xbc -= t->control->frame_time;
-    if (!flag && !t->x74.b1) return;
-    if (t->host != 0 && !(t->xbc < 0.0f) && !t->control->x108->b66.b0) return;
-    t->xbc = 5.0f * Rng_float(&sda_m6630) + 5.0f;
+    t->interest_timer -= t->control->frame_time;
+    if (!flag && !t->flags74.b1) return;
+    if (t->target != 0 && !(t->interest_timer < 0.0f) && !t->control->steering->b66.b0) return;
+    t->interest_timer = 5.0f * Rng_float(&sda_m6630) + 5.0f;
     if (!flag && t->control->melee_flag == 1) return;
     if (!flag) {
         E *c;
-        c = t->host;
+        c = t->target;
         if (!c) return;
-        if (!c->x430.b0) return;
-        if (fn_800a1884(&t->x24->m, (int)(t->host))) return;
+        if (!c->flags430.b0) return;
+        if (fn_800a1884(&t->owner->m, (int)(t->target))) return;
     }
-    best = Pick(t->xc6, &t->x24->m);
-    if (best && best != t->host && best->x520 == t->xa0 && fn_8012b22c(t, best, 1, 1, best->m.x320)) {
-        fn_80125968(t, best, 1, best->m.x320);
+    best = Pick(t->ownerOctant, &t->owner->m);
+    if (best && best != t->target && best->crowd == t->target_crowd && fn_8012b22c(t, best, 1, 1, best->m.dist_sq)) {
+        fn_80125968(t, best, 1, best->m.dist_sq);
         return;
     }
     {
@@ -137,12 +137,12 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
         int bi;
         bb = 0;
         bd = 0;
-        n = t->x24->x598;
+        n = t->owner->enemy_count;
         for (i = 0; i < n; i++) {
-            c = t->x24->x588[i];
-            if (c != t->host && c->x520 == t->xa0 && fn_8012b0ac(t, c, 144.0f)) {
+            c = t->owner->enemies[i];
+            if (c != t->target && c->crowd == t->target_crowd && fn_8012b0ac(t, c, 144.0f)) {
                 int d;
-                d = c->m.ai->x73 - c->x434;
+                d = c->m.ai->ideal_min_attackers - c->attacker_num_sum;
                 if (d > bd) {
                     bb = c;
                     bi = i;
@@ -150,6 +150,6 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
                 }
             }
         }
-        if (bb) fn_80125968(t, bb, 1, t->x24->x590[bi]);
+        if (bb) fn_80125968(t, bb, 1, t->owner->enemy_dist2[bi]);
     }
 }
