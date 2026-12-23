@@ -10,11 +10,11 @@ typedef struct Obj801eaefc {
     u8 bit4 : 1;
     u8 x28_lo : 4;
 } Obj801eaefc;
-void fn_801ea860(Obj801eaefc *, int, int, int);
-void fn_801eaefc(Obj801eaefc *obj, int arg1, int arg2, int arg3) {
+void fn_801ea860(Obj801eaefc *, int, int, int, f32 unused, f32 speed);
+void fn_801eaefc(Obj801eaefc *obj, int arg1, int arg2, int arg3, f32 unused, f32 speed) {
     obj->bit7 = 1;
     obj->bit6 = 1;
     obj->bit4 = 1;
     obj->bit5 = 0;
-    fn_801ea860(obj, arg1, arg2, arg3);
+    fn_801ea860(obj, arg1, arg2, arg3, unused, speed);
 }

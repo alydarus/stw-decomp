@@ -111,13 +111,13 @@ extern BP *D_8033e234[];
 extern void *sda_m6a54;
 extern R sda_m6630;
 extern f32 sda_m7b60;
-void fn_8005ab0c(int *, M44 *, M44 *);
-void fn_8005ab3c(int *, int, M44 *, M44 *);
+void WeaponVolume_world_points_single(int *, M44 *, M44 *);
+void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 void fn_80194278(void *, int *);
 int fn_80196474(void *, int, V4 *);
-u8 fn_80194268(void *, int);
-f32 fn_80206100(R *);
-int fn_80206140(R *, int, int);
+u8 neg_minus_one(void *, int);
+f32 Rng_float(R *);
+int Rng_range(R *, int, int);
 }
 static inline M44 *getm(E *q, int v) {
     u8 idx;
@@ -133,10 +133,10 @@ static inline void anim(E *e, M44 *m) {
     int v;
     T *t = e->skeleton->arr[e->anim_id];
     if (t->lo == 1) v = t->x3c; else v = 0x3c;
-    if (v == 0x3c) fn_8005ab0c(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
-    else fn_8005ab3c(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
+    if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
+    else WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }
-extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
+extern "C" u8 fn_8026238c(S *s, int mode, E *o, f32 w0) {
     u32 u;
     int i;
     s->x200 = o;
@@ -169,8 +169,8 @@ extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
             }
             s->xba9c = 0.0f;
             for (u = 0; u < 0x10; u++) {
-                f32 r = 0.5f * fn_80206100(&sda_m6630);
-                if (fn_80206140(&sda_m6630, 0, 1)) r = -r;
+                f32 r = 0.5f * Rng_float(&sda_m6630);
+                if (Rng_range(&sda_m6630, 0, 1)) r = -r;
                 s->xbaa0[u] = r;
             }
             break;
@@ -218,7 +218,7 @@ extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
     }
 
 
-    for (s->x214 = 0; fn_80194268(sda_m6a54, ((int *)s->x218)[s->x214]); s->x214++) {
+    for (s->x214 = 0; neg_minus_one(sda_m6a54, ((int *)s->x218)[s->x214]); s->x214++) {
     }
-    fn_80194268(sda_m6a54, s->x218[0]);
+    return neg_minus_one(sda_m6a54, s->x218[0]);
 }

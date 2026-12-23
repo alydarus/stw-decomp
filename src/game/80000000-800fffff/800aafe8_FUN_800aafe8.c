@@ -1,5 +1,7 @@
 /* FUN_800aafe8 @ 800aafe8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-void fn_800aafe8(void) {
+/* an empty constructor: 800de950 passes a stack object and goes on with the pointer it returns */
+void *fn_800aafe8(void *o) {
+    return o;
 
 }

@@ -9,7 +9,7 @@ extern char D_80316CF0[];
 extern char D_8033F500[];
 char *fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-void fn_80269e90(void) {
+char *fn_80269e90(void) {
     char *temp_r3;
 
     temp_r3 = fn_80268b30(0x14, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);

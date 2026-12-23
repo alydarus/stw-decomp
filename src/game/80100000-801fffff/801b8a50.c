@@ -7,11 +7,11 @@ extern char D_8038d9e0[];
 extern const RGB sda2_m4fdc, sda2_m4fd8;
 extern float sda2_m4fd4;
 extern void *sda_m6a54;
-extern E *fn_801b7c90(void *);
+extern E *fn_801b7c90(void *, const void *pos, void *obj, const void *dir, u8 bit, const void *flags);
 extern u8 FUN_800e0354(void *, E *, const RGB *, int, int, float, float);
 extern void *fn_80194e68(void *, E *, int);
-void fn_801b8a50(char *o) {
-    E *e = fn_801b7c90(o + 0x20);
+void fn_801b8a50(char *o, const void *pos, void *obj, const void *dir, u8 bit, const void *flags) {
+    E *e = fn_801b7c90(o + 0x20, pos, obj, dir, bit, flags);
     RGB c2;
     RGB c1;
     if (e) {

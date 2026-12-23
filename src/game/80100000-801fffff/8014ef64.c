@@ -7,11 +7,11 @@ typedef struct P { char p[0x236]; B8 f; } P;
 typedef struct O { B8 f; char p1[3]; P *x4; char p8[0xc]; float x14; } O;
 extern char D_80360434[];
 
-extern u8 fn_8014f02c(O *);
+extern u8 fn_8014f02c(O *, f32);
 extern void fn_8014f0a4(O *, int);
-void fn(O *o) {
+void fn_8014ef64(O *o, f32 v) {
     float c;
-    if (fn_8014f02c(o)) {
+    if (fn_8014f02c(o, v)) {
         o->f.b2 = 1;
         o->f.b1 = 1;
     } else {
