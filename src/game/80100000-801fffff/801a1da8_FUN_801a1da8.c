@@ -1,7 +1,11 @@
-/* FUN_801a1da8 @ 801a1da8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801a1da8 @ 801a1da8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Effect of the material "app_glowballs" (0x801a181c): glows of 0x5c bytes with three sprites, and partners of 0x1e0 bytes with 64 sprites.
+   The orders list the ones in use first.
+   +0x24 is the sprite pool that 0x801a181c sets up. */
 #include "match/ctx.h"
-M2C_UNK fn_80199f00(s32);
+typedef struct Glows { char p0[0x24]; char sprites[4]; } Glows;
+void fn_80199f00(char *);
 
-void fn_801a1da8(s32 arg0) {
-    fn_80199f00(arg0 + 0x24);
+void fn_801a1da8(Glows *o) {
+    fn_80199f00(o->sprites);
 }

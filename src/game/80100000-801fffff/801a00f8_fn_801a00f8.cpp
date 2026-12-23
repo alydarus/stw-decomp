@@ -1,4 +1,5 @@
-/* fn_801a00f8 @ 801a00f8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_801a00f8 @ 801a00f8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   settings: 0x8019fe6c stores the same pointer there; its first vector is the position.
  * Returns a position by value: the vector +0x10 points to when it is set, else the translation (column 3) of the
  * 0x40-byte bone matrix +0x18 of the character at +0x14 (its +0x18c, bone_matrices in
  * include/include/character_generated.h). The w of the second result is not written.
@@ -22,19 +23,19 @@ struct M801a00f8 {
 
 struct C801a00f8 {
     char p0[0x18c];
-    M801a00f8 *x18c;
+    M801a00f8 *bone_matrices;
 };
 
 struct O801a00f8 {
     char p0[0x10];
-    V4 *x10;
-    C801a00f8 *x14;
-    int x18;
+    V4 *settings;
+    C801a00f8 *character;
+    int bone;
 };
 
 extern "C" V4 fn_801a00f8(O801a00f8 *o) {
-    if (o->x10) {
-        return *o->x10;
+    if (o->settings) {
+        return *o->settings;
     }
-    return o->x14->x18c[o->x18].trans();
+    return o->character->bone_matrices[o->bone].trans();
 }

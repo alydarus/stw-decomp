@@ -1,4 +1,6 @@
-/* 801a0c4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a0c4c */
+/* 801a0c4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801a0c4c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The material names of this effect are app_fire with 32 sprites and app_smoke with 64 (table 0x80300978, read by 0x8019f480).
+   settings and bone_matrices: 0x801a00f8. angle: 0x80220e98 turns the sprite by it. strength is the result of 0x80199c64 on +0x344. */
 //CPP
 #include "match/ctx.h"
 
@@ -49,15 +51,15 @@ static inline int rnd(f32 x) { return x >= 0.0f ? (int)(0.5f + x) : (int)(x - 0.
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 typedef struct { f32 m[4][4]; } Mtx;
 typedef struct { f32 x, y, z; u32 xc; } T;
-typedef struct { T ent[16]; u32 x100[16]; u8 col[16][4]; u8 cnt[16]; } B;
+typedef struct { T ent[16]; u32 uv[16]; u8 col[16][4]; u8 angle[16]; } B;
 typedef struct { B *x0; u16 h4; u16 h6; } E;
 typedef struct { s8 life; s8 max; char p2[2]; E *e; } SL;
 typedef struct { u8 r, g, b, a; } C4;
 typedef struct { u8 x0; u8 x1; char p2[2]; u16 x4; u16 x6; char p8[4]; f32 xc; } TB;
-typedef struct { char p[0x18c]; Mtx *m; } H;
+typedef struct { char p[0x18c]; Mtx *bone_matrices; } H;
 typedef struct {
-    u8 x0; char p1[3]; char *x4; int x8; char pc[4]; V4 *x10; H *x14; int x18; char p1c[4]; u32 x20; char p24[0x124 - 0x24];
-    SL sl[0x40]; char p324[0x344 - 0x324]; f32 x344; char p348[0x360 - 0x348]; f32 px, py, pz; u32 x36c;
+    u8 x0; char p1[3]; char *x4; int x8; char pc[4]; V4 *settings; H *character; int bone; char p1c[4]; u32 smokes; char p24[0x124 - 0x24];
+    SL sl[0x40]; char p324[0x344 - 0x324]; f32 strength; char p348[0x360 - 0x348]; f32 px, py, pz; u32 next_smoke;
 } O;
 typedef struct { char p[0x124]; SL s; } OS;
 extern TB D_80300988[];
@@ -93,8 +95,8 @@ extern "C" bool fn_801a0c4c(O *o) {
     V4 *pv;
     TB *tb;
     int n;
-    if (o->x10) {
-        V4 *s = o->x10;
+    if (o->settings) {
+        V4 *s = o->settings;
         pv = &v;
         pv->x = s->x;
         pv->y = s->y;
@@ -102,7 +104,7 @@ extern "C" bool fn_801a0c4c(O *o) {
         pv->w = s->w;
     } else {
         pv = &v;
-        Mtx *m = &o->x14->m[o->x18];
+        Mtx *m = &o->character->bone_matrices[o->bone];
         set3(pv, m->m[0][3], m->m[1][3], m->m[2][3]);
     }
     D3 v4d0(pv->x - o->px, pv->y - o->py, pv->z - o->pz);
@@ -165,7 +167,7 @@ extern "C" bool fn_801a0c4c(O *o) {
             col.r = g;
             col.g = g;
             col.b = g;
-            ring = o->x36c;
+            ring = o->next_smoke;
             life = tb->x1 + rnd(2.0f * a1 * fn_80206100(&sda_m6630) + -a1);
             {
                 u32 c = tb->x4 + rnd(2.0f * a2 * fn_80206100(&sda_m6630) + -a2);
@@ -191,13 +193,13 @@ extern "C" bool fn_801a0c4c(O *o) {
                 t->y = py;
                 t->z = pz;
                 t->xc = pk;
-                *(u8 *)((char *)e->x0->cnt + e->h6 * (int)sizeof(u8)) = b;
+                *(u8 *)((char *)e->x0->angle + e->h6 * (int)sizeof(u8)) = b;
                 {
                     C4 *c = (C4 *)((char *)e->x0->col + e->h6 * (int)sizeof(C4));
                     *c = col;
                 }
                 if (!used) {
-                    o->x20++;
+                    o->smokes++;
                     fn_8019a710(o->x4 + 0xc, s->s.e);
                 }
                 if (++ring >= 0x40) {
@@ -208,13 +210,13 @@ extern "C" bool fn_801a0c4c(O *o) {
         o->px = px;
         o->py = py;
         o->pz = pz;
-        o->x36c = ring;
+        o->next_smoke = ring;
     }
     {
         base = (f32)tb->x4;
         span = (f32)tb->x6;
-        fade = o->x344;
-        u32 cnt = o->x20;
+        fade = o->strength;
+        u32 cnt = o->smokes;
         u32 j;
         for (j = 0; j < 0x40 && cnt != 0; j ++) {
             E *e;
@@ -243,12 +245,12 @@ extern "C" bool fn_801a0c4c(O *o) {
                 }
                 {
                     if (!used) {
-                        o->x20--;
+                        o->smokes--;
                         fn_8019a768(o->x4 + 0xc, s->s.e);
                     }
                 }
             }
         }
     }
-    return o->x20 != 0;
+    return o->smokes != 0;
 }

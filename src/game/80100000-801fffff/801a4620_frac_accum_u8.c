@@ -1,4 +1,23 @@
-/* frac_accum_u8 @ 801a4620  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* frac_accum_u8 @ 801a4620  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   One sprite of the "app_priestess" effect. 0x801a3ce0 adds the result to the alpha of the sprite page (0x80220e98).
+   The step for each frame and the part below one that is kept for the next. */
 #include "match/ctx.h"
-//@ 801a4620 frac_accum_u8
-u8 fn_801a4620(char *p) { f32 t = *(f32 *)(p + 0x14) + *(f32 *)(p + 0x18); s32 i = (s32)t; s8 r = i; *(f32 *)(p + 0x18) = t - (f32)r; *(u8 *)(p + 0x10) += r; return *(u8 *)(p + 0x10); }
+typedef struct SpriteState {
+    char p0[4];
+    s32 frames_left;
+    s32 frames;
+    f32 xc;
+    u8 alpha;
+    char p11[3];
+    f32 alpha_step, alpha_rest;
+    f32 size_step, size_rest;
+    f32 angle_step, angle_rest;
+} SpriteState;
+u8 fn_801a4620(SpriteState *s) {
+    f32 t = s->alpha_step + s->alpha_rest;
+    s32 i = (s32)t;
+    s8 r = i;
+    s->alpha_rest = t - (f32)r;
+    s->alpha += r;
+    return s->alpha;
+}
