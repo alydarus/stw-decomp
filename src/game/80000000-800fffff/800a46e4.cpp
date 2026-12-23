@@ -16,7 +16,7 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct { char p[8]; float duration; } AN;
 typedef struct { char p[4]; int bone_count; char p8[4]; AN *anim[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Q;
-typedef struct { F8 f0; char p1[7]; float x8; char pc[0x2c - 0xc]; u32 arrows; } B;
+typedef struct { F8 f0; char p1[7]; float flaming_arrows; char pc[0x2c - 0xc]; u32 arrows; } B;
 typedef struct {
     char p0[0x14];
     float pos_x, pos_y, pos_z;
@@ -143,7 +143,7 @@ static inline M * getm__w1(E *e) { return getm(e); }
 static inline float yaw(V4 *d) { return (float)fn_802d1ea0(d->x, d->z); }
 static inline u8 moving(E *e) {
     u8 r = 0;
-    if (e->progress && e->progress->x8 != sda2_m6b80) r = 1;
+    if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
     return r;
 }
 static inline u8 run8(E *e) {
@@ -156,7 +156,7 @@ static inline u8 run8(E *e) {
 static inline u8 moving2(E *e) {
     float k = sda2_m6b80;
     u8 r = 0;
-    if (e->progress && e->progress->x8 != k) r = 1;
+    if (e->progress && e->progress->flaming_arrows != k) r = 1;
     return r;
 }
 static inline void tick(void) {

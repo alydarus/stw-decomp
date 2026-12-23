@@ -3,27 +3,27 @@
  * hand (cleared after the shot). */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[8]; float f8; } Q;
+typedef struct { char p[8]; float flaming_arrows; } Q;
 typedef struct { char p[0xbc]; Q *progress; char pc0[4]; int char_type; char pc8[0x5cc - 0xc8]; int loaded_missile; } O;
-typedef struct { int a; O *x4; } T;
+typedef struct { int a; O *owner; } T;
 void fn_80056694(Q *, O *);
 u8 fn_8005670c(Q *);
 void fn_80056720(Q *);
 static inline void body(T *p, u8 f) {
     u8 r;
-    if (p->x4->loaded_missile == 8) {
+    if (p->owner->loaded_missile == 8) {
         u8 t = f;
-        if (p->x4->progress != 0) {
-            { float z = 0.0f; if (p->x4->progress->f8 != z) t = 1; }
+        if (p->owner->progress != 0) {
+            { float z = 0.0f; if (p->owner->progress->flaming_arrows != z) t = 1; }
         }
         if (t) f = 1;
     }
-    r = fn_8005670c(p->x4->progress);
-    if (f && !r) fn_80056694(p->x4->progress, p->x4);
-    else if (!f && r) fn_80056720(p->x4->progress);
+    r = fn_8005670c(p->owner->progress);
+    if (f && !r) fn_80056694(p->owner->progress, p->owner);
+    else if (!f && r) fn_80056720(p->owner->progress);
 }
 void fn_800a3b40(T *p) {
-    if (p->x4 != 0 && p->x4->char_type == 0) {
+    if (p->owner != 0 && p->owner->char_type == 0) {
         body(p, 0);
     }
 }

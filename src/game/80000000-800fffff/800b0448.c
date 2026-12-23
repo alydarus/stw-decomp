@@ -10,7 +10,7 @@ typedef struct {
     char p18c[0x233 - 0x18c]; u8 flags233; char p234[0x23a - 0x234]; u8 flags23a; char p23b[0x31a - 0x23b]; short hp;
     char p31c[0x5f4 - 0x31c]; int weapon_kind;
 } E;
-typedef struct { char p[4]; E *x4; char p8[8]; int x10; char p14[4]; E *x18; } O;
+typedef struct { char p[4]; E *owner; char p8[8]; int x10; char p14[4]; E *x18; } O;
 extern int sda_m6630;
 extern u8 FUN_800b07f4(O *);
 extern float fn_80206100(int *);
@@ -28,9 +28,9 @@ int fn_800b0448(O *o) {
     u8 j;
     int k;
     u16 v;
-    if (Busy(o->x4)) return 0;
-    if (FUN_800b07f4(o) && o->x4->char_type != 0 && o->x4->char_type != 0x38) return 0;
-    if (o->x4->char_type == 7) {
+    if (Busy(o->owner)) return 0;
+    if (FUN_800b07f4(o) && o->owner->char_type != 0 && o->owner->char_type != 0x38) return 0;
+    if (o->owner->char_type == 7) {
         if (o->x10 != 0x9d || fn_80206100(&sda_m6630) < 0.75f) return fn_800b09cc(o);
         return 0;
     }
@@ -47,7 +47,7 @@ int fn_800b0448(O *o) {
             v = (float)v * tb->f[k][j];
         }
     }
-    if (o->x4->hp > v) return 1;
-    if (o->x4->char_type == 0 || o->x4->char_type == 0x38) return 1;
+    if (o->owner->hp > v) return 1;
+    if (o->owner->char_type == 0 || o->owner->char_type == 0x38) return 1;
     return 0;
 }

@@ -10,7 +10,7 @@ typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 :
 typedef struct { char p[0x10]; float target_angular_velocity; } S;
 typedef struct { char p[0x14]; float pos_x; char p18[4]; float pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x1c4 - 0x54]; u8 yaw_changed; char p1c5[0x236 - 0x1c5]; F8 flags236; char p237[0x310 - 0x237]; S *stats; char p314[0x5c0 - 0x314]; struct T *x5c0; } A;
 typedef struct T { char p[6]; u16 x6; char p8[0xc]; float x14; char p18[4]; float x1c; } T;
-typedef struct { char p[4]; A *x4; char p8[8]; T *x10; unsigned int x14; } O;
+typedef struct { char p[4]; A *owner; char p8[8]; T *x10; unsigned int x14; } O;
 extern float D_80360434[];
 extern float fn_80012ad0(float *);
 extern double fn_802d1ea0(double, double);
@@ -23,14 +23,14 @@ static inline float ang(A *me, T *tg) { return (float)fn_802d1ea0(tg->x14 - me->
 void fn_800a6958(O *o) {
     T *tg;
     A *a;
-    a = o->x4;
+    a = o->owner;
     tg = a->x5c0;
     if (!a->flags236.a5 && !a->flags236.a3) a->flags236.a5 = 1;
     if (tg) {
-        float t = ang(o->x4, tg);
-        float cur = o->x4->yaw;
-        float d = wrap(t - o->x4->yaw, 6.2831855f);
-        float step = o->x4->stats->target_angular_velocity * D_80360434[1];
+        float t = ang(o->owner, tg);
+        float cur = o->owner->yaw;
+        float d = wrap(t - o->owner->yaw, 6.2831855f);
+        float step = o->owner->stats->target_angular_velocity * D_80360434[1];
         if (fn_80012ad0(&d) > step) {
             if (d > step) cur += step;
             else cur -= step;
@@ -39,7 +39,7 @@ void fn_800a6958(O *o) {
         }
         cur = wrap(cur, 6.2831855f);
         {
-            A *b = o->x4;
+            A *b = o->owner;
             if (b->yaw != cur) b->yaw_changed = 1;
             b->yaw = cur;
         }

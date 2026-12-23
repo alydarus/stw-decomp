@@ -9,7 +9,7 @@ typedef struct A {
     int anim_frame; float anim_time, anim_rate, anim_loop_start, anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags;
 } A;
 typedef struct X { void *x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; int x84; } X;
-typedef struct T { F8 x0; char p1[3]; A *x4; char p8[0x24 - 8]; int x24; void *x28; F8 x2c; char p2d[3]; X **x30; } T;
+typedef struct T { F8 x0; char p1[3]; A *owner; char p8[0x24 - 8]; int x24; void *x28; F8 x2c; char p2d[3]; X **x30; } T;
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38();
 extern u8 fn_80264810(X *);
@@ -47,7 +47,7 @@ static inline u8 valid(T *t) {
     return r;
 }
 void fn_800b4e24(T *t) {
-    A *a = t->x4;
+    A *a = t->owner;
     switch (a->anim_id) {
     case 0xc4:
         a->anim_time = 0.0f;

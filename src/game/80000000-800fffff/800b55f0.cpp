@@ -50,7 +50,7 @@ u8 hang_time;
 struct S {
 BF x0;
 char p1[3];
-B *x4;
+B *owner;
 char p8[8];
 int x10;
 };
@@ -81,52 +81,52 @@ static inline void SetAnim(B *b, int id, f32 speed, int loop, f32 start) {
 }
 extern "C" void fn_800b55f0(S *s, u8 a, u8 c) {
     f32 yaw, cs, speed;
-    B *b = s->x4;
+    B *b = s->owner;
     if (b->anim_id >= 0xdf && b->anim_id <= 0xe5) {
         b->flags234.a = 1;
         b->hang_time = 0;
-        b = s->x4;
+        b = s->owner;
         if (b->bone_matrices->Column(2).y > 0.0f) {
             SetAnim(b, 0x9e, sda2_m6ab4, 1, sda2_m6ac0);
         } else {
             SetAnim(b, 0xa5, sda2_m6ab4, 1, sda2_m6ac0);
         }
         s->x10 = 0;
-        s->x4->flags233.h = 1;
-        s->x4->phys_enabled = 1;
-        s->x4->vel = V4(0.0f, 0.0f, 0.0f);   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f31 0x30(r3)) */
-        s->x4->flags236.f = 0;
-        s->x4->flags236.c = 1;
+        s->owner->flags233.h = 1;
+        s->owner->phys_enabled = 1;
+        s->owner->vel = V4(0.0f, 0.0f, 0.0f);   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f31 0x30(r3)) */
+        s->owner->flags236.f = 0;
+        s->owner->flags236.c = 1;
     } else {
         b->flags236.c = 1;
-        s->x4->flags236.f = 1;
+        s->owner->flags236.f = 1;
         if (a) {
-            b = s->x4;
+            b = s->owner;
             b->flags234.a = 1;
             b->hang_time = 0;
             s->x10 = 0;
-            b = s->x4;
+            b = s->owner;
             SetAnim(b, b->anim_id, b->anim_time, 0, sda2_m6ab4);
             if (!c) {
-                yaw = s->x4->yaw;
+                yaw = s->owner->yaw;
                 cs = cos(yaw);
                 f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to x24.w (DOL stfs f29 0x30(r3)) */
                 f32 sn = sin(yaw);
                 V4 off(0.0f, 0.0f, -5.0f);
-                s->x4->vel = V4(off.x * cs + off.z * sn, off.y, off.x * -sn + off.z * cs, w);
+                s->owner->vel = V4(off.x * cs + off.z * sn, off.y, off.x * -sn + off.z * cs, w);
             }
-            s->x4->flags233.h = 1;
-            s->x4->phys_enabled = 1;
+            s->owner->flags233.h = 1;
+            s->owner->phys_enabled = 1;
         } else if (FUN_800b60c8(s)) {
             s->x10 = 1;
-            b = s->x4;
+            b = s->owner;
             b->flags233.g = 1;
             b->flags233.h = 0;
         } else {
-            B *p = s->x4;
+            B *p = s->owner;
             speed = p->anim_time;
             SetAnim(p, p->anim_id, speed, 0, sda2_m6ab4);
-            b = s->x4;
+            b = s->owner;
             b->flags233.g = 1;
             b->flags233.h = 0;
             s->x10 = 2;

@@ -23,7 +23,7 @@ typedef struct A {
     char p1b1[0x236 - 0x1b1];
     struct F8 flags236;
 } A;
-typedef struct O { char p[4]; A *x4; char p8[8]; int x10; int x14; } O;
+typedef struct O { char p[4]; A *owner; char p8[8]; int x10; int x14; } O;
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
@@ -44,15 +44,15 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
     FUN_800abb38(a->anim, a->anim);
 }
 void fn_800b0604(O *o, u8 c) {
-    o->x4->flags236.a2 = 1;
-    o->x4->flags236.a5 = 0;
-    if (o->x14 == 1 && o->x4->char_type == 7) {
-        A *a = o->x4;
+    o->owner->flags236.a2 = 1;
+    o->owner->flags236.a5 = 0;
+    if (o->x14 == 1 && o->owner->char_type == 7) {
+        A *a = o->owner;
         play(a, o->x10 + 6, 0.0f, 1.0f, 1);
     } else {
         float r = 1.0f;
         if (c) r = 2.0f;
-        play(o->x4, o->x10 + 4, 0.0f, r, 1);
+        play(o->owner, o->x10 + 4, 0.0f, r, 1);
     }
     o->x14 = 3;
 }

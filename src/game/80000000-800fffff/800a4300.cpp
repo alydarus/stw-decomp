@@ -19,22 +19,22 @@ struct W {
 struct V4 { float x, y, z, w; void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 struct M { float m[4][4]; };
 struct Q { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
-struct B { char p0[8]; float x8; };
+struct B { char p0[8]; float flaming_arrows; };
 extern "C" M D_8038b718;
 extern "C" const float sda2_m6b80; /* 0.0f */
 struct E {
     char p0[0xbc]; B *progress; char pc0[0x188 - 0xc0]; Q *skeleton; M *bone_matrices;
     u8 moving(float k) const {
         u8 r = 0;
-        if (progress && progress->x8 != k) r = 1;
+        if (progress && progress->flaming_arrows != k) r = 1;
         return r;
     }
 };
 struct O {
-    char p0[4]; E *x4; char p8[0x14 - 8]; W **x14; int x18; char p1c[0x2d - 0x1c]; u8 x2d;
+    char p0[4]; E *owner; char p8[0x14 - 8]; W **x14; int x18; char p1c[0x2d - 0x1c]; u8 x2d;
     M *bone() {
         int idx;
-        E *e = x4;
+        E *e = owner;
         if (e->skeleton == 0) return &D_8038b718;
         idx = e->skeleton->bone_map[9];
         if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
@@ -64,10 +64,10 @@ void fn_800a4300(O *o, int i) {
     q.set(m->m[0][3], m->m[1][3], m->m[2][3], w);
     if (r) {
         float k = sda2_m6b80;
-        fn_801b86f8(&D_803c76ec, &q, o->x4, r, D_802f56c0[sda_m72aa], o->x4->moving(k), &o->x2d, k);
+        fn_801b86f8(&D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], o->owner->moving(k), &o->x2d, k);
     } else {
         float k = sda2_m6b80;
-        fn_801b87d4(&D_803c76ec, &q, o->x4, o->x14[i], o->x4->moving(k), &o->x2d, k);
+        fn_801b87d4(&D_803c76ec, &q, o->owner, o->x14[i], o->owner->moving(k), &o->x2d, k);
     }
     o->x18++;
 }

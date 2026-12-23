@@ -16,7 +16,7 @@ typedef struct E { char p[0x14]; float pos_x; float pos_y; float pos_z; char p20
     struct E **x588; char p58c[0x598 - 0x58c]; int x598; } E;
 typedef struct T2 { char p[0xc4]; int xc4; } T2;
 typedef struct Q { unsigned int x0; char p4[0x78 - 4]; unsigned int *x78; char p7c[0x82 - 0x7c]; u16 x82; unsigned int x84; } Q;
-typedef struct S { F8 f0; char p1[3]; E *x4; char p8[0x10 - 8]; int x10; unsigned int x14; unsigned int x18; F8 f1c; char p1d[3];
+typedef struct S { F8 f0; char p1[3]; E *owner; char p8[0x10 - 8]; int x10; unsigned int x14; unsigned int x18; F8 f1c; char p1d[3];
     Q **x20; } S;
 extern char *sda_m69c0;
 extern E *sda_m7708;
@@ -77,37 +77,37 @@ void fn_800b34b8(S *s, T2 *t, u8 flag) {
     float a;
     s->f0.a1 = 0;
     if (flag) {
-        s->x4->state30c.a0 = 1;
+        s->owner->state30c.a0 = 1;
         if (t && t->xc4 == 0) fn_80040524(t);
-        e = s->x4;
+        e = s->owner;
         if (e->flags233.a1) {
             setanim(e, 0xc9, 0.0f, 0.0f, 0);
-            s->x4->flags236.a0 = 1;
-            fn_80206810(s->x4->x544);
+            s->owner->flags236.a0 = 1;
+            fn_80206810(s->owner->x544);
             return;
         }
         s->x10 = fn_8021f290(sda_m69c0 + 0x1a8, &e->pos_x);
-        e = s->x4;
+        e = s->owner;
         v = e->anim_time - 2.0f;
         if (v < 0.0f) v = 0.0f;
         e->hp = e->stats->max_health;
-        setanim(s->x4, 0xc9, v, 1.0f, 1);
-        e = s->x4;
+        setanim(s->owner, 0xc9, v, 1.0f, 1);
+        e = s->owner;
         if (v < f2t(e->skeleton->a[e->anim_id]->x31 + 0x14)) e->flags234.a1 = 1;
         return;
     }
-    s->x10 = fn_8021f290(sda_m69c0 + 0x1a8, &s->x4->pos_x);
+    s->x10 = fn_8021f290(sda_m69c0 + 0x1a8, &s->owner->pos_x);
     if (s->x18 == 0) {
         fn_801806ac(&s->x14, fn_801596c4(0x45, 0));
         if (s->x18 != 0) {
-            if (!playing(s)) fn_80180b20(&s->x14, &s->x4->pos_x);
+            if (!playing(s)) fn_80180b20(&s->x14, &s->owner->pos_x);
         }
     }
-    s->x4->state30c.a5 = 1;
-    setanim(s->x4, 0xc9, 0.0f, 1.0f, 0);
-    s->x4->flags234.a1 = 1;
-    e = s->x4;
+    s->owner->state30c.a5 = 1;
+    setanim(s->owner, 0xc9, 0.0f, 1.0f, 0);
+    s->owner->flags234.a1 = 1;
+    e = s->owner;
     g = e->x598 ? *e->x588 : sda_m7708;
     a = fn_802d1ea0(g->pos_x - e->pos_x, g->pos_z - e->pos_z);
-    setang(s->x4, wrap(a + 3.1415927f * (0.25f - 0.5f * fn_80206100(&sda_m6630))));
+    setang(s->owner, wrap(a + 3.1415927f * (0.25f - 0.5f * fn_80206100(&sda_m6630))));
 }

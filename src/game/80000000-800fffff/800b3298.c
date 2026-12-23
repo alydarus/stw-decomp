@@ -6,7 +6,7 @@ typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 :
 typedef struct { char p[8]; float x8; } P28;
 typedef struct { char p[0x28c]; P28 *x28c; } P;
 typedef struct { char p[0xe0]; char anim[0x188 - 0xe0]; P *skeleton; char p18c[0x194 - 0x18c]; int anim_frame; float anim_time, anim_rate, anim_loop_start, anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags; char p1b1[0x234 - 0x1b1]; F8 flags234; char p235[0x30c - 0x235]; F8 state30c; } A;
-typedef struct { F8 f0; char p1[3]; A *x4; } O;
+typedef struct { F8 f0; char p1[3]; A *owner; } O;
 extern void fn_8007b3ec(char *);
 extern void FUN_800abb38(char *, char *);
 static inline void setA(A *a, int id, float len, float sp, u8 loop) {
@@ -27,9 +27,9 @@ static inline void setA(A *a, int id, float len, float sp, u8 loop) {
 }
 void fn_800b3298(O *o, u8 flag) {
     A *a;
-    o->x4->state30c.a5 = 1;
+    o->owner->state30c.a5 = 1;
     if (flag) {
-        a = o->x4;
+        a = o->owner;
         if (a->anim_id == 0xa0) {
             setA(a, 0xa1, 0.0f, 1.0f, 1);
         } else {
@@ -39,9 +39,9 @@ void fn_800b3298(O *o, u8 flag) {
     } else {
         float len;
         o->f0.a1 = 1;
-        a = o->x4;
+        a = o->owner;
         len = a->skeleton->x28c->x8 - 0.1f;
         setA(a, 0xa0, len, 0.0f, 0);
-        o->x4->flags234.a1 = 1;
+        o->owner->flags234.a1 = 1;
     }
 }

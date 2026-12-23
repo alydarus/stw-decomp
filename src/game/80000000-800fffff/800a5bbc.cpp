@@ -25,7 +25,7 @@ struct T {
 typedef struct M44 { f32 m[16]; } M44;
 typedef struct Sk { int x0; int n; char p[0x624 - 8]; u8 map[0x23]; } Sk;
 typedef struct Sp { char p[0x67]; signed char missile_skill; } Sp;
-typedef struct Bc { char p[8]; f32 x8; } Bc;
+typedef struct Bc { char p[8]; f32 flaming_arrows; } Bc;
 typedef struct Owner {
     char p0[0x14];
     f32 pos_x, pos_y, pos_z;
@@ -139,7 +139,7 @@ static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop) {
 }
 static inline int moving(Owner *o) {
     int r = 0;
-    if (o->progress && o->progress->x8)
+    if (o->progress && o->progress->flaming_arrows)
         r = 1;
     return r;
 }

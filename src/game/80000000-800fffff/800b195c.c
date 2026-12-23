@@ -11,7 +11,7 @@ typedef struct A {
     int anim_frame; float anim_time, anim_rate, anim_loop_start, anim_loop_duration; int anim_loop_end_frame; int anim_id; BF anim_flags;
     char p1b1[0x233 - 0x1b1]; BF flags233; BF flags234; char p235[0x23a - 0x235]; BF flags23a;
 } A;
-typedef struct O { BF x0; char p1[3]; A *x4; char p8[0x18 - 8]; BF x18; } O;
+typedef struct O { BF x0; char p1[3]; A *owner; char p8[0x18 - 8]; BF x18; } O;
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 extern void fn_80046ad0(A *);
@@ -32,7 +32,7 @@ static inline void setState(A *a, int s, float d, float e, int loop) {
     FUN_800abb38(a->anim, a->anim);
 }
 void fn_800b195c(O *o) {
-    A *a = o->x4;
+    A *a = o->owner;
     u8 ok = 0;
     if (a->flags23a.b1 && !a->flags233.b3) ok = 1;
     if (ok) {
@@ -44,7 +44,7 @@ void fn_800b195c(O *o) {
             setState(a, 0xb4, a->skeleton->anim_data[a->anim_id]->duration - 0.001f, 0.0f, 0);
             break;
         }
-        fn_80046ad0(o->x4);
+        fn_80046ad0(o->owner);
     } else {
         switch (a->anim_id) {
         case 0xb5:
@@ -68,5 +68,5 @@ void fn_800b195c(O *o) {
             break;
         }
     }
-    o->x4->flags234.b0 = 0;
+    o->owner->flags234.b0 = 0;
 }

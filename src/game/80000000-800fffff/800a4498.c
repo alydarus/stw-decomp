@@ -6,9 +6,9 @@ typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Q;
-typedef struct { char p[8]; float x8; } B;
+typedef struct { char p[8]; float flaming_arrows; } B;
 typedef struct { char p[0xbc]; B *progress; char pc0[0x188 - 0xc0]; Q *skeleton; M *bone_matrices; } E;
-typedef struct { char p[4]; E *x4; char p8[0x18 - 8]; unsigned x18; char p1c[0x28 - 0x1c]; float x28; char x2c; char x2d[3]; } O;
+typedef struct { char p[4]; E *owner; char p8[0x18 - 8]; unsigned x18; char p1c[0x28 - 0x1c]; float x28; char x2c; char x2d[3]; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
 extern const float sda2_m6b80;
@@ -32,7 +32,7 @@ static inline V4 *pos(V4 *q, M *m, float w) {
 }
 static inline u8 moving(E *e) {
     u8 r = 0;
-    if (e->progress && e->progress->x8 != sda2_m6b80) r = 1;
+    if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
     return r;
 }
 void fn_800a4498(O *o) {
@@ -55,9 +55,9 @@ void fn_800a4498(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->x4);
+        M *m = getm(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    fn_801b8a50(D_803c76ec, &q, o->x4, &v, moving(o->x4), o->x2d);
+    fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), o->x2d);
     o->x18++;
 }
