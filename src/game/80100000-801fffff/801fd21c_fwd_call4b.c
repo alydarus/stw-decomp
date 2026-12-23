@@ -1,13 +1,20 @@
-/* fwd_call4b @ 801fd21c  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* fwd_call4b @ 801fd21c  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 801fafcc passes a G28, vector, flag and two floats, then tests the returned byte.
+ * 801fb98c calls 801fb6a0 with the same descriptor at +8, halfword at +0 and handle at +4.
+ * 801f8c24 returns the initial counter, used as a divisor in 801fb6a0. */
 #include "match/ctx.h"
-extern char D_8035B330[];
-extern char D_80360000[];
-extern s32 sda13_m69a4;
-extern s32 sda13_m6998;
-extern f32 sda13_m7528;
-extern char D_80448BC0[];
-extern char D_803236C8[];
-struct GB { char pad[0x753]; u8 a:1,b:1,c:1,d:1,e:1,f:1,g:1,h:1; };
-//@ 801fd21c fwd_call4b
-void fn_801fb6a0(char *, char *, s16, s32, s32);
-void fn_801fd21c(char *p, char *q, s32 a) { fn_801fb6a0(p + 8, q, *(u16 *)p, *(s32 *)(p + 4), a); }
+
+typedef struct V3 { f32 x, y, z; } V3;
+typedef struct H H;
+typedef struct S { char x0[0x20]; } S;
+typedef struct G28 {
+    u16 x0;
+    H *h;
+    S d;
+} G28;
+
+u8 fn_801fb6a0(S *, const V3 *, s16, H *, u8, f32, f32);
+
+u8 fn_801fd21c(G28 *g, const V3 *v, u8 active, f32 a, f32 b) {
+    return fn_801fb6a0(&g->d, v, g->x0, g->h, active, a, b);
+}

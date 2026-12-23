@@ -1,4 +1,6 @@
-/* fn_801f4e48 @ 801f4e48  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
+/* fn_801f4e48 @ 801f4e48  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801f3bb0 passes Orbit.pivot (+0xbc) and its x/z coordinates to 801f4e48.
+ * 801f1e04 passes the same bounds to 801f4df4.
  * Moves two values by the float passed times their rates and keeps them in range: the first (second parameter) by
  * +0x1c, clamped to +0x0..+0x4; the second (third parameter) by +0x18, clamped to +0x8..+0xc.
  * Written from the binary (no twin with this shape). The limits object is read through a const pointer and both
@@ -10,31 +12,27 @@
 
 extern "C" {
 
-typedef struct {
-    f32 x0;
-    f32 x4;
-    f32 x8;
-    f32 xc;
+typedef struct Pivot {
+    f32 x, max_x, z, max_z;
     char p10[8];
-    f32 x18;
-    f32 x1c;
-} O801f4e48;
+    f32 dir_z, dir_x;
+} Pivot;
 
-void fn_801f4e48(const O801f4e48 *o, f32 *a, f32 *b, f32 t) {
-    f32 da = t * o->x1c;
-    f32 db = t * o->x18;
+void fn_801f4e48(const Pivot *pivot, f32 *x, f32 *z, f32 step) {
+    f32 dx = step * pivot->dir_x;
+    f32 dz = step * pivot->dir_z;
 
-    *a += da;
-    if (*a < o->x0) {
-        *a = o->x0;
-    } else if (*a > o->x4) {
-        *a = o->x4;
+    *x += dx;
+    if (*x < pivot->x) {
+        *x = pivot->x;
+    } else if (*x > pivot->max_x) {
+        *x = pivot->max_x;
     }
-    *b += db;
-    if (*b < o->x8) {
-        *b = o->x8;
-    } else if (*b > o->xc) {
-        *b = o->xc;
+    *z += dz;
+    if (*z < pivot->z) {
+        *z = pivot->z;
+    } else if (*z > pivot->max_z) {
+        *z = pivot->max_z;
     }
 }
 }

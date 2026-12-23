@@ -1,8 +1,22 @@
-/* FUN_801f6fc4 @ 801f6fc4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801f6fc4 @ 801f6fc4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* EffectSet layout from 801f6f2c, 801f7104, 801f77e4 and 801f84f8.
+ * 801f7254 resets the first handle and 801f84f8 clears Beam.on. */
 #include "match/ctx.h"
-M2C_UNK fn_801f7254(s32);
 
-void fn_801f6fc4(char *arg0) {
-    fn_801f7254(M2C_FIELD(arg0, s32 *, 0));
-    *M2C_FIELD(arg0, s8 **, 8) = 0;
+typedef struct Effect_801F7218 Effect_801F7218;
+typedef struct Throw Throw;
+typedef struct Beam Beam;
+typedef struct EffectSet {
+    Effect_801F7218 *x0;
+    Throw *x4;
+    Beam *x8;
+} EffectSet;
+
+struct Beam { u8 on; f32 x4; };
+
+void fn_801f7254(Effect_801F7218 *);
+
+void fn_801f6fc4(EffectSet *set) {
+    fn_801f7254(set->x0);
+    set->x8->on = 0;
 }

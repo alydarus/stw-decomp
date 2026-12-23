@@ -1,6 +1,8 @@
-/* FUN_801fa784 @ 801fa784  EXACT GC/2.7 (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5)
+/* FUN_801fa784 @ 801fa784  EXACT GC/2.7 (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * 801fd120 constructs three arrays, with the first handle of each at +4 (801fafcc).
+ * List.n and List.e follow the live emitter loop at 801fae70.
  * For each of the +0x8 entries of the pointer list at +0x10, hands the handles at +0x54, +0x194 and +0x2f4 to
- * FUN_800a94a8 on the table at 0x8038b774 (FUN_800a94a8 reads the id at +0x4 of the handle).
+ * FUN_800a94a8 on the table at 0x8038b774 (FUN_800a94a8 reads the slot at +0x4 of the handle).
  * Written from the binary (no twin with this shape); the table is declared as in 800e38f8. The entry
  * pointer is declared before the counter: that order gives the DOL's registers (entry r28, counter r27).
  * GC 800a94b4 reads the halfword at +4 of the handle passed in r4 and indexes the table in r3 at 800a94bc.
@@ -11,40 +13,34 @@
 
 extern "C" {
 
-/* handle: id at +0x4 */
-typedef struct {
-    char p0[4];
-    u16 x4;
-} H801fa784;
-
-typedef struct {
-    char p0[0x54];
-    H801fa784 *x54;
-    char p58[0x194 - 0x58];
-    H801fa784 *x194;
-    char p198[0x2f4 - 0x198];
-    H801fa784 *x2f4;
-} E801fa784;
-
-typedef struct {
+struct Handle { char p0[4]; u16 slot; };
+struct Part28 { char p0[4]; Handle *h; char p8[0x20]; };
+struct Part2c { char p0[4]; Handle *h; char p8[0x24]; };
+struct Emitter {
+    char p0[0x50];
+    Part28 a50[8];
+    Part2c a190[8];
+    Part28 a2f0[8];
+};
+struct List {
     char p0[8];
-    int x8;
+    int n;
     char pc[4];
-    E801fa784 **x10;
-} O801fa784;
+    Emitter **e;
+};
 
 extern char D_8038b774[];
-extern void FUN_800a94a8(char *, H801fa784 *);
+extern void FUN_800a94a8(char *, Handle *);
 
-void FUN_801fa784(O801fa784 *o) {
-    E801fa784 *e;
+void FUN_801fa784(List *list) {
+    Emitter *emitter;
     int i;
 
-    for (i = 0; i < o->x8; i++) {
-        e = o->x10[i];
-        FUN_800a94a8(D_8038b774, e->x54);
-        FUN_800a94a8(D_8038b774, e->x194);
-        FUN_800a94a8(D_8038b774, e->x2f4);
+    for (i = 0; i < list->n; i++) {
+        emitter = list->e[i];
+        FUN_800a94a8(D_8038b774, emitter->a50[0].h);
+        FUN_800a94a8(D_8038b774, emitter->a190[0].h);
+        FUN_800a94a8(D_8038b774, emitter->a2f0[0].h);
     }
 }
 }
