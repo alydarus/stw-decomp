@@ -1,7 +1,9 @@
-/* fn_8019420c @ 8019420c  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5)
+/* fn_8019420c @ 8019420c  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Rewritten from its structural twin 80194284 (src/game/80100000-801fffff/80194284_call_slot_method.cpp),
  * in the earlier public revision e42a817. Calls slot 8 (vtable offset 0x28) of the pool that owns the handle;
  * the wrapper passes its trailing arguments on unchanged (no register moved before the bctrl). */
+/* Names: count, slot[500] and effect[500] with type, id and system as in 80194014; the debug overlay 8019ad50 prints
+   count as "Total handles in use : %d of %d" with 500. */
 //CPP
 #include "match/ctx.h"
 
@@ -28,26 +30,26 @@ struct V800bc6f4 {
 };
 
 /* Table entry, filled by the add functions (80194d78 ...): pool type, index inside the pool, pool. */
-struct R80194d78 {
-    int x0;
-    int x4;
-    V800bc6f4 *x8;
+struct Effect {
+    int type;
+    int id;
+    V800bc6f4 *system;
 };
 
-/* x8 = live entries; xc maps a handle to its entry (-1 = free); the pool pointers follow at 0x1f4c. */
-struct S80194d78 {
+/* count = live entries; slot maps a handle to its entry (-1 = free); the pool pointers follow at 0x1f4c. */
+struct EffectTable {
     char pad0[8];
-    int x8;
-    int xc[500];
-    R80194d78 x7dc[500];
+    int count;
+    int slot[500];
+    Effect effect[500];
 };
 
-extern "C" void fn_8019420c(S80194d78 *t, const int *ph, int a) {
+extern "C" void fn_8019420c(EffectTable *t, const int *ph, int a) {
     int h = *ph;
     if (h != -1) {
-        int e = t->xc[h];
+        int e = t->slot[h];
         if (e != -1) {
-            t->x7dc[e].x8->f_800bc714(t->x7dc[e].x4, a);
+            t->effect[e].system->f_800bc714(t->effect[e].id, a);
         }
     }
 }

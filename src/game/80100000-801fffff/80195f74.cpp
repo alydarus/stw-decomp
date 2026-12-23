@@ -1,16 +1,23 @@
-/* 80195f74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80195f74 */
+/* 80195f74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80195f74; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
+/* fire (+0x1f78): 80192a3c builds it as effect type 12, which 80193aec names "fire"; the debug overlay
+   8019ad50 prints its counts as "Fire", and its loader 801f9138 is in "fire_effects2.cpp".
+   FireSystem::paths (+0x88): the loader 801f9138 fills entries 0 to 9, each with an object built from a count and an
+   array of V4 positions (23, 23, 13, 13, 13, then quarters of one grid, then a single point).
+   801fa804/801fa8b8 pass one to 801fad70/801fac44 at +0x48. 801fafcc calls it Path and uses
+   801921fc to fetch an indexed XYZ offset from it, then adds the offset to the fire position. */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value: fn_801fa804 builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
    Array has operator[]: the original adds the index to the table first and keeps 0xc and 0x7dc apart, as in 80194014.
    name has the size used in 801956f0, which ends the same way. */
 struct Vec4 { float x, y, z, w; };
+struct Path;
 struct FireSystem {
     char p0[0x88];
-    int x88[9];
+    Path *paths[10];
 };
 struct Effect { int type; int id; void *system; };
 struct Slot { int index; };
@@ -27,11 +34,11 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1f78 - 0x1f4c];
-    FireSystem *x1f78;
+    FireSystem *fire;
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect fn_801fa804(FireSystem *, const Vec4 *, int, int, int);
+extern "C" Effect fn_801fa804(FireSystem *, const Vec4 *, Path *, int, int);
 /* writes the name of the effect type into the buffer */
 extern "C" void fn_80193aec(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -55,8 +62,8 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 extern "C" int fn_80195f74(EffectTable *o, const Vec4 *at, int a) {
-    if (o->x1f78 && 500 - o->count >= 1) {
-        const Effect &e = fn_801fa804(o->x1f78, at, o->x1f78->x88[7], 8, a);
+    if (o->fire && 500 - o->count >= 1) {
+        const Effect &e = fn_801fa804(o->fire, at, o->fire->paths[7], 8, a);
         if (e.system) return o->Add(&e);
     }
     return -1;

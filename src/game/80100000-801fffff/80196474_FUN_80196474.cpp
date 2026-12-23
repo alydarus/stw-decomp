@@ -1,7 +1,9 @@
-/* 80196474 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80196474 */
+/* 80196474 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80196474; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
+/* aresFire (+0x1fb0): 80192a3c builds it as effect type 29, which 80193aec names "ares fire"; the debug overlay
+   8019ad50 prints its counts as "Ares fire", and its loader 80260b20 is in "ares_fire_effect.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value: fn_80260f34 builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
@@ -26,7 +28,7 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1fb0 - 0x1f4c];
-    void *x1fb0;
+    void *aresFire;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -54,8 +56,8 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 extern "C" int fn_80196474(EffectTable *o, int kind, const Vec4 *target) {
-    if (o->x1fb0 && 500 - o->count >= 1) {
-        const Effect &e = fn_80260f34(o->x1fb0, Vec4(0.0f, 0.0f, 0.0f), kind, target);
+    if (o->aresFire && 500 - o->count >= 1) {
+        const Effect &e = fn_80260f34(o->aresFire, Vec4(0.0f, 0.0f, 0.0f), kind, target);
         if (e.system) return o->Add(&e);
     }
     return -1;

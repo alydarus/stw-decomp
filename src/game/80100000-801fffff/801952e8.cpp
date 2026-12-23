@@ -1,9 +1,13 @@
-/* 801952e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801952e8 */
+/* 801952e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801952e8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 
 #include "match/ctx.h"
 
+/* characterBreath (+0x1fa4): 80192a3c builds it as effect type 26, which 80193aec names "character breath"; the debug overlay
+   8019ad50 prints its counts as "Character breaths", and its loader 80245448 is in "character_breath.cpp".
+   minataurSnort (+0x1fa8): 80192a3c builds it as effect type 27, which 80193aec names "minataur snort"; the debug overlay
+   8019ad50 prints its counts as "Minataur snorts", and its loader 80242578 is in "minataur_snort.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The effect comes back by value (80242a4c is a pool that returns the 12-byte struct).
    Add() is one function of the table: the same code ends the starters between 80194d78 and 80197dfc, for example 80196074.
@@ -24,8 +28,8 @@ struct EffectTable {
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
     char p1f4c[0x1fa4 - 0x1f4c];
-    void *x1fa4;
-    void *x1fa8;
+    void *characterBreath;
+    void *minataurSnort;
     int FreeSlot();
     int Add(const Effect *e);
 };
@@ -54,10 +58,10 @@ inline int EffectTable::Add(const Effect *e) {
 }
 static const Settings defaults = { 0, 10, 100, 15.0f, 40, 0.9f };
 extern "C" int fn_801952e8(EffectTable *o, int owner) {
-    if (o->x1fa4 && 500 - o->count >= 1) {
+    if (o->characterBreath && 500 - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;
-        const Effect &e = fn_80242a4c(o->x1fa8, &s);
+        const Effect &e = fn_80242a4c(o->minataurSnort, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;
