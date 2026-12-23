@@ -1,32 +1,64 @@
-/* 80156a70 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80156a70 */
+/* fn_80156a70 @ 80156a70  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Vtable 0x80324fe4 holds this function at +0x1c, the slot of Stop__8EffectE7Fv (0x80156e78) in the sister table 0x80324fbc.
+ */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Handle;
-struct Owner { void *x0; char p4[0x74]; Handle *x78; char p7c[6]; u16 x82; u32 x84; };
-struct Handle { u32 x0; int x4; int x8; Owner **xc; };
-struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
-struct O { int x0; Obj *x4; Handle x8; };
-extern "C" void fn_80180180(Handle *);
-extern "C" u8 fn_80264810(Owner *);
-static inline bool Valid(Handle *h) {
+struct Vec4;
+/* one effect of a named sound; the effects of a sound are chained (see 0x8018383c) */
+struct Effect {    /* vtable 0x803250D4 */
+    virtual ~Effect();
+    virtual void *vc();
+    virtual void v10();
+    virtual void v14(const Vec4 &pos, void *owner);
+    virtual void v18(const Vec4 &pos);
+    virtual void Stop();
+    virtual u8 v20();
+    virtual u8 IsPlaying();
+    Effect *next;
+};
+typedef struct _AXVPB AXVPB;
+struct Sound;
+/* field names as in 0x80180b20; +0 is what AXAcquireVoice returns at 0x8026488c */
+struct Voice {
+    AXVPB *axVoice;
+    char p4[0x78 - 4];
+    Sound *owner;
+    char p7c[0x82 - 0x7c];
+    u16 priority;
+    u32 sample;
+};
+struct Channel { Voice *voice; };
+struct Sound {
+    u32 sample;
+    struct SoundDef *def;
+    u8 active : 1;
+    Channel *channel;
+};
+extern "C" u8 fn_80264810(Voice *);    /* SoundStream_is_active */
+extern "C" void fn_80180180(Sound *);
+struct C_80324fe4 : Effect {    /* vtable 0x80324FE4 */
+    Sound sound;
+    int row;    /* 801568d8 and 80156d30 multiply this by the column count */
+};
+static inline bool Valid(Sound *s) {
     bool ok;
-    if (h->xc) {
-        Owner *r = *h->xc;
-        u32 id = h->x0;
+    if (s->channel) {
+        Voice *v = s->channel->voice;
+        u32 sample = s->sample;
         ok = false;
-        if (h == r->x78 && id == r->x84) {
-            if (r->x82 != 0 || (r->x0 != 0 && fn_80264810(r))) ok = true;
+        if (s == v->owner && sample == v->sample) {
+            if (v->priority != 0 || (v->axVoice != 0 && fn_80264810(v))) ok = true;
         }
     } else {
         ok = false;
     }
     return ok;
 }
-extern "C" void fn_80156a70(O *o) {
-    if (Valid(&o->x8)) fn_80180180(&o->x8);
-    if (o->x4) o->x4->v5();
+extern "C" void fn_80156a70(C_80324fe4 *o) {
+    if (Valid(&o->sound)) fn_80180180(&o->sound);
+    if (o->next) o->next->Stop();
 }

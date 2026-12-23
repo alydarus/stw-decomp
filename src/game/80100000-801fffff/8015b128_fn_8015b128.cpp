@@ -1,6 +1,7 @@
-/* fn_8015b128 @ 8015b128  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra)
+/* fn_8015b128 @ 8015b128  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * The stream fields are those of 0x80159da8 (id at +0x88, playing at +0x82).
  * Externs as the call sites prove them (issue #14):
- * FUN_802668e8: all 13 direct calls load r3 = the stream (*h->x0) and r4 = the handle's id word (+0x10 here, e.g.
+ * FUN_802668e8: all 13 direct calls load r3 = the stream (*h->stream) and r4 = the handle's id word (+0x10 here, e.g.
  * 8015b184/8015b188, 8015b1bc/8015b1c0); the body ignores both (802668f4 calls 802ae160, which replaces r3 with a
  * global) - the published source is s32(void). Its result is returned from this u8 function with no clrlwi after the
  * bl (8015b190 branches straight to the epilogue), so the caller's declaration returns a byte; the body gives 0/1.
@@ -9,23 +10,23 @@
 #include "match/ctx.h"
 
 typedef struct {
-    void *x0;
+    void *open;
     char p4[0x82 - 0x4];
-    u16 x82;
-    int x84;
-    u32 x88;
+    u16 playing;
+    int state;
+    u32 id;
 } R;
 
 typedef struct {
-    R **x0;
+    R **stream;
     char p4[0x10 - 0x4];
-    u32 x10;
+    u32 id;
 } H4;
 
 typedef struct {
-    R **x0;
+    R **stream;
     char p4[0xc - 0x4];
-    u32 xc;
+    u32 id;
 } H8;
 
 extern u8 sda_m6cbd;
@@ -39,10 +40,10 @@ extern "C" u8 FUN_802668e8(R *, u32);
 
 static inline u8 play4(H4 *h) {
     u8 on;
-    if (h->x0 != 0) {
-        R *s = *h->x0;
+    if (h->stream != 0) {
+        R *s = *h->stream;
         on = 0;
-        if (h->x10 == s->x88 && (s->x82 || (s->x0 && SoundStream_is_active(s))))
+        if (h->id == s->id && (s->playing || (s->open && SoundStream_is_active(s))))
             on = 1;
     } else {
         on = 0;
@@ -52,10 +53,10 @@ static inline u8 play4(H4 *h) {
 
 static inline u8 play8(H8 *h) {
     u8 on;
-    if (h->x0 != 0) {
-        R *s = *h->x0;
+    if (h->stream != 0) {
+        R *s = *h->stream;
         on = 0;
-        if (h->xc == s->x88 && (s->x82 || (s->x0 && SoundStream_is_active(s))))
+        if (h->id == s->id && (s->playing || (s->open && SoundStream_is_active(s))))
             on = 1;
     } else {
         on = 0;
@@ -64,7 +65,7 @@ static inline u8 play8(H8 *h) {
 }
 
 static inline u8 ask4(H4 *h) {
-    if (h->x0) return FUN_802668e8(*h->x0, h->x10);
+    if (h->stream) return FUN_802668e8(*h->stream, h->id);
     return 0;
 }
 

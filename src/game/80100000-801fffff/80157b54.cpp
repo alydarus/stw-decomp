@@ -1,26 +1,52 @@
-/* 80157b54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn__1OFv */
+/* fn__1OFv @ 80157b54  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Vtable 0x8032500c holds this function at +0x1c, the slot of Stop__8EffectE7Fv (0x80156e78) in the sister table 0x80324fbc.
+ */
 //CPP
 #include "match/ctx.h"
 
-/* 801572ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn__1OFv */
-#include "match/ctx.h"
-
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef unsigned int u32;
-struct X { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void tgt(); };
-struct H { u32 x0; char p[0xc]; u32 x10; };
-struct O { char p[4]; X *x4; H *x8; unsigned char xc; void fn(); };
-extern u32 D_tbl_803a9240[0x40];
-extern "C" u8 fn_8015b128(u32);
-extern "C" u8 fn_8015b440(u32);
-extern "C" void fn_8015b354(u32);
-static inline u32 ent(u32 i) { return D_tbl_803a9240[i]; }
+struct Vec4;
+/* one effect of a named sound; the effects of a sound are chained (see 0x8018383c) */
+struct Effect {    /* vtable 0x803250D4 */
+    virtual ~Effect();
+    virtual void *vc();
+    virtual void v10();
+    virtual void v14(const Vec4 &pos, void *owner);
+    virtual void v18(const Vec4 &pos);
+    virtual void Stop();
+    virtual u8 v20();
+    virtual u8 IsPlaying();
+    Effect *next;
+};
+/* script entry of the effect (ListF of 0x8018383c); field names as in 0x80157420 */
+struct Entry {
+    u32 index;    /* row of the stream table, used at 0x801577fc */
+    u8 b0 : 1, always : 1;
+    char p5[0x10 - 5];
+    u32 group;
+    char p14[0x1c - 0x14];
+    f32 volume, fade, rangeSq;
+};
+extern "C" {
+extern u32 D_803a9240[];    /* for each sound group: the index of the stream it plays */
+u8 fn_8015b128(u32 group);
+u8 fn_8015b440(u32 group);
+void fn_8015b354(u32 group);
+}
+static inline u32 PlayingIndex(u32 group) { return D_803a9240[group]; }
+struct O : Effect {    /* vtable 0x8032500C */
+    Entry *entry;
+    u8 requested;    /* set at 0x80157420 */
+    void fn();
+};
 void O::fn() {
-    xc = 0;
-    if (x8) {
-        if (fn_8015b128(x8->x10) || fn_8015b440(x8->x10)) {
-            if (x8->x0 == ent(x8->x10)) fn_8015b354(x8->x10);
+    requested = 0;
+    if (entry) {
+        if (fn_8015b128(entry->group) || fn_8015b440(entry->group)) {
+            if (entry->index == PlayingIndex(entry->group)) fn_8015b354(entry->group);
         }
     }
-    if (x4) x4->tgt();
+    if (next) next->Stop();
 }

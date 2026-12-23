@@ -1,25 +1,54 @@
-/* 80157174 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80157174 */
+/* fn_80157174 @ 80157174  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+ * Vtable 0x80324f94 holds this function at +0x14. */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct St { int x0; F8 x4; char p5[0xb]; int x10; char p14[8]; float x1c; };
-struct H { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(void *a, void *b); };
-struct O { int x0; H *x4; St *x8; };
-extern "C" u8 fn_8015b128(int i);
-extern "C" float D_803a9268[];
-extern "C" O *D_803a910c[];
-extern "C" u8 sda_m6cf8[8];
-static inline float lim(int i) { return D_803a9268[i]; }
-extern "C" void fn_80157174(O *o, void *a, void *b) {
-    if (!o->x8) goto tail;
-    if (fn_8015b128(o->x8->x10)) {
-        if (!fn_8015b128(o->x8->x10) || !(o->x8->x1c >= lim(o->x8->x10))) { if (!o->x8->x4.b1) goto tail; }
+typedef unsigned short u16;
+typedef unsigned int u32;
+struct Vec4;
+/* one effect of a named sound; the effects of a sound are chained (see 0x8018383c) */
+struct Effect {    /* vtable 0x803250D4 */
+    virtual ~Effect();
+    virtual void *vc();
+    virtual void v10();
+    virtual void v14(const Vec4 &pos, void *owner);
+    virtual void v18(const Vec4 &pos);
+    virtual void Stop();
+    virtual u8 v20();
+    virtual u8 IsPlaying();
+    Effect *next;
+};
+/* script entry of the effect (ListF of 0x8018383c); field names as in 0x80157420 */
+struct Entry {
+    u32 index;    /* row of the stream table, used at 0x801577fc */
+    u8 b0 : 1, always : 1;
+    char p5[0x10 - 5];
+    u32 group;
+    char p14[0x1c - 0x14];
+    f32 volume, fade, rangeSq;
+};
+struct Vec4 { f32 x, y, z, w; };
+extern "C" {
+extern f32 D_803a9268[];    /* for each sound group: the least volume */
+extern f32 D_803a9290[];    /* the loudest sound so far */
+extern Effect *D_803a910c[];    /* its effect */
+extern Vec4 D_803a90bc[];    /* its place */
+extern u8 sda_m6cf8[5];
+u8 fn_8015b128(u32 group);
+u8 fn_8015b440(u32 group);
+}
+static inline f32 LeastVolume(u32 group) { return D_803a9268[group]; }
+struct C_80324f94 : Effect {    /* vtable 0x80324F94 */
+    Entry *entry;
+};
+extern "C" void fn_80157174(C_80324f94 *o, const Vec4 &pos, void *owner) {
+    if (o->entry) {
+        if (!fn_8015b128(o->entry->group) || (fn_8015b128(o->entry->group) && o->entry->volume >= LeastVolume(o->entry->group)) ||
+            o->entry->always) {
+            D_803a910c[o->entry->group] = o;
+            sda_m6cf8[o->entry->group] = 0;
+        }
     }
-store:
-    D_803a910c[o->x8->x10] = o;
-    sda_m6cf8[o->x8->x10] = 0;
-tail:
-    if (o->x4) o->x4->v3(a, b);
+    if (o->next) o->next->v14(pos, owner);
 }
