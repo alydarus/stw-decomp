@@ -7,8 +7,8 @@ void fn_801c4abc(AIActivity *p) {
     AIChar *q;
     s32 base;
     if (p->owner->anim_id == 0xDD) {
-        p->x0.b1 = 1;
-        p->x0.b2 = 1;
+        p->flags.b1 = 1;
+        p->flags.b2 = 1;
     }
     q = p->owner;
     if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);

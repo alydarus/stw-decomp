@@ -10,8 +10,8 @@ void fn_801df990(AIActivity *p) {
     switch (p->owner->anim_id) {
     case 0x49:
     case 0x4A:
-        p->x0.b2 = 1;
-        p->x0.b1 = 1;
+        p->flags.b2 = 1;
+        p->flags.b1 = 1;
         fn_80023f44(p);
         q = p->owner;
         if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);

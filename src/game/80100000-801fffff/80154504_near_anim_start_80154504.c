@@ -17,6 +17,6 @@ void fn_80154504(AIActivity *p) {
     q->anim_frame_end = base + 2;
     q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
     fn_800abb38(q->anim, q->anim, base);
-    p->x0.b2 = 1;
-    p->x0.b1 = 1;
+    p->flags.b2 = 1;
+    p->flags.b1 = 1;
 }
