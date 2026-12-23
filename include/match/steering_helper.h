@@ -1,11 +1,13 @@
 /* steering_helper.h - SteeringHelper (constructor 80134670: Module base 8031cd00 with the handlers 8013676c,
  * 8013674c, 8013672c and count 0x1b, then vtable 8031cd10). +0x24 is the character it steers (its position is
- * copied at +0x30, +0x40 and +0x8c by the constructor), +0x28 and +0x2c the other two constructor words.
+ * copied at +0x30, +0x40 and +0x8c by the constructor), +0x28 the combat manager (80134860 asks its active byte; 80134ec8 reads its owner) and +0x2c the navigator (80127174
+ * and 8012b900 take it).
  * 80134890 is reached from the handler 8013672c; 80134860 / 80134e9c use the same fields. */
 #ifndef MATCH_STEERING_HELPER_H
 #define MATCH_STEERING_HELPER_H
 
 #include "match/ai_character.h"
+#include "match/combat_manager.h"
 
 typedef struct SHBits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } SHBits;
 
@@ -20,11 +22,11 @@ typedef struct SteeringHelper {
     s32 x1c;
     s32 x20;
     AIChar *owner;              /* 0x24 */
-    u8 *x28;
-    s32 x2c;
-    f32 x30[4];
-    f32 x40[4];
-    s32 x50;
+    struct CombatManager *manager;  /* 0x28 */
+    struct TargetModule *navigator; /* 0x2c */
+    f32 aim[4];                 /* 0x30 (80136414 stores its two points here) */
+    f32 goal[4];                /* 0x40 */
+    AIChar *foe;                /* 0x50 80136414 looks at its state before it walks */
     s32 x54;
     s8 x58;
     u8 x59[3];

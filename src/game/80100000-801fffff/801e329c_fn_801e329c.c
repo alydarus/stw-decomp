@@ -1,102 +1,73 @@
-/* fn_801e329c @ 801e329c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   AI-generated. Clean rewrite of the catalogued machine-tuned source (no new_var chains; the old source also
-   stored a possibly uninitialised local into bit 0x80 of +0x3c, here the literal 0).
-   Rage meter: records whether the power can fire (bit 0x08), clears the ready bit (0x10) on blocking states;
-   when ready and able it fires and flags the character's kind-5 order, otherwise it can cancel the power and
-   reset that order; while the power is active it counts time up to the limit and then calls fn_801e3810.
-   Evidence: both order blocks read `ai` into a local and test kind5_order(r->ch->ai) (two different address
-   expressions, so the DOL loads ai->order twice); passing the same local twice merges the loads (5 OP). */
-/* 801edb2c reads the meter at +0x1a; 801edb50 sets +0x1d, and 801ee238 reads the float at +0x38. */
+/* fn_801e329c @ 801e329c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Whether the power of the task's owner can be used, and its guard: when the use is wanted (flags.b3) and possible (b4),
+   801edb4c raises the guard and the melee module of the owner is set going; while the guard is up the time is counted to
+   guard_limit, then the guard is dropped (b0) and a new limit drawn. 0x5 is the id of the melee module (80141be4).
+   Evidence: both blocks read the manager into a local and test MeleeOf(task->owner->combat_mgr) (two different address
+   expressions, so the DOL loads mod_melee twice); passing the same local twice merges the loads (5 OP).
+   801edb2c reads the bar at +0x1a; 801edb50 sets +0x1d, and 801ee238 reads the float at +0x38. */
 #include "match/ctx.h"
+#include "match/boss_modules.h"
+#include "match/melee_module.h"
 
-typedef struct Flags8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Flags8;
-typedef struct Order {
-    char p0[0x1c];
-    int kind;
-    int alt_kind;
-    char p24[0x44 - 0x24];
-    int state;
-    char p48[0x64 - 0x48];
-    Flags8 f64;
-} Order;
-typedef struct Ai { char p0[0xf4]; Order *order; } Ai;
-typedef struct PowerState { char p0[0x1a]; s16 meter; u8 x1c, active; char p1e[0x38 - 0x1e]; f32 x38; } PowerState;
-typedef struct Ch {
-    char p0[0xc0];
-    PowerState *power;
-    char pc4[0x30c - 0xc4];
-    Flags8 f30c;
-    char p30d[0x548 - 0x30d];
-    Ai *ai;
-} Ch;
-typedef struct Rage {
-    char p0[4];
-    Ch *ch;
-    char p8[0x1c - 8];
-    f32 limit;
-    f32 time;
-    char p24[0x3c - 0x24];
-    Flags8 f3c;
-} Rage;
 typedef struct FrameTime { f32 a, dt; char p8[8]; } FrameTime;
 
 extern FrameTime D_80360434;
 u8 fn_801edb18(PowerState *p);
 u8 fn_801ee234(PowerState *p);
 void fn_801edb4c(PowerState *p);
-void fn_80143d3c(Order *o);
-void fn_801e3810(Rage *r);
+void fn_80143d3c(MeleeModule *m);
+void fn_801e3810(PowerTask *task);
 
-static inline Order *kind5_order(Ai *ai)
+static inline MeleeModule *MeleeOf(CombatManager *manager)
 {
-    Order *o = ai->order;
-    if (o) {
+    CombatModule *m = manager->mod_melee;
+    if (m) {
         u8 b = 0;
-        if (o->kind == 5 || o->alt_kind == 5) b = 1;
-        if (b) return o;
+        if (m->id == 5 || m->alt_id == 5) b = 1;
+        if (b) return (MeleeModule *)m;
     }
     return 0;
 }
 
-void fn_801e329c(Rage *r)
+void fn_801e329c(PowerTask *task)
 {
-    r->f3c.b08 = fn_801edb18(r->ch->power);
-    if (r->ch->f30c.b80 || r->ch->f30c.b20 || fn_801ee234(r->ch->power))
-        r->f3c.b10 = 0;
-    else if (r->ch->f30c.b40 && !r->ch->f30c.b10)
-        r->f3c.b10 = 0;
-    if (r->f3c.b10) {
-        if (r->f3c.b08) {
-            Ai *ai;
-            fn_801edb4c(r->ch->power);
-            ai = r->ch->ai;
-            if (kind5_order(r->ch->ai)) {
-                Order *o = kind5_order(ai);
-                o->f64.b01 = 1;
-                if (o->state != 1) fn_80143d3c(o);
+    task->flags.b4 = fn_801edb18(task->owner->power);
+    if (task->owner->state30c.b0 || task->owner->state30c.b2 || fn_801ee234(task->owner->power))
+        task->flags.b3 = 0;
+    else if (task->owner->state30c.b1 && !task->owner->state30c.b3)
+        task->flags.b3 = 0;
+    if (task->flags.b3) {
+        if (task->flags.b4) {
+            CombatManager *manager;
+            fn_801edb4c(task->owner->power);
+            manager = task->owner->combat_mgr;
+            if (MeleeOf(task->owner->combat_mgr)) {
+                MeleeModule *m = MeleeOf(manager);
+                m->x64.b7 = 1;
+                if (m->state != 1) fn_80143d3c(m);
             }
         }
     } else {
-        if (r->f3c.b80) r->ch->power->active = 0;
-        if (!r->ch->power->active) {
-            Ai *ai = r->ch->ai;
-            if (kind5_order(r->ch->ai)) {
-                Order *o = kind5_order(ai);
-                if (o->f64.b01) o->f64.b01 = 0;
-                if (o->state <= 1) fn_80143d3c(o);
+        if (task->flags.b0) task->owner->power->guard = 0;
+        if (!task->owner->power->guard) {
+            CombatManager *manager = task->owner->combat_mgr;
+            if (MeleeOf(task->owner->combat_mgr)) {
+                MeleeModule *m = MeleeOf(manager);
+                if (m->x64.b7) m->x64.b7 = 0;
+                if (m->state <= 1) fn_80143d3c(m);
             }
         }
     }
-    if (r->ch->power->active) {
-        if (!r->f3c.b80) {
-            r->time = r->time + D_80360434.dt;
-            if (r->time > r->limit) {
-                r->f3c.b80 = 1;
-                fn_801e3810(r);
+    if (task->owner->power->guard) {
+        if (!task->flags.b0) {
+            task->guard_time = task->guard_time + D_80360434.dt;
+            if (task->guard_time > task->guard_limit) {
+                task->flags.b0 = 1;
+                fn_801e3810(task);
             }
         }
     } else {
-        r->time = 0.0f;
-        r->f3c.b80 = 0;
+        task->guard_time = 0.0f;
+        task->flags.b0 = 0;
     }
 }

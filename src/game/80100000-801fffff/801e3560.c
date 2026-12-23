@@ -1,68 +1,61 @@
 /* 801e3560 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e3560; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* Names: the power state as in power_state.h; the character fields are named as in character_generated.h and
-   health_generated.h; the combat manager by its use in 801e3e8c (message ring, frame time, modules); owner, id and
-   target of the activity as in gc_types.h and 801c9b90; the clock as in 801ede30. dist2 is compared with squares
-   (801e1840). incoming is raised by 80040aac. */
+/* The answer to the power of the target: when it starts (rage_mode, or its meter is blocked by 801edfd4) one draw against
+   chance decides whether this character will do something about it (b1); b2 then says that the player is within 5.
+   dist2 is squared (80144b90). incoming is raised by 80040aac. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { char p[0x14]; u8 filling_blocked; char p15[7]; u8 rage_mode; } C;
-typedef struct { char p[0xc0]; C *power; } B;
-typedef struct { char p[0x2c]; B *target; } X104;
-typedef struct { char p[0x104]; X104 *navigator; } X548;
-typedef struct { char p[0xc0]; void *power; char pc4[0x320 - 0xc4]; float dist2; char p324[0x548 - 0x324]; X548 *combat_mgr; char p54c[0x5fd - 0x54c]; u8 incoming; } A;
-typedef struct { char p[4]; A *owner; char p8[8]; B *target; char p14[0x2c - 0x14]; float x2c; char p30[4]; float x34; char p38[4]; F8 f3c; } O;
+#include "match/boss_modules.h"
+
 typedef struct { float now; float step; char p8[8]; } DT;
 extern DT D_80360434;
 extern char D_803c76ec[];
 extern char sda_m6630;
-extern u8 fn_801ee234(void *);
-extern void fn_801b88b0(void *, int, A *, u8 *);
+extern u8 fn_801ee234(PowerState *);
+extern void fn_801b88b0(void *, int, AIChar *, u8 *);
 extern float fn_80206100(char *);
-extern void fn_801e37b8(O *);
-void fn_801e3560(O *o) {
-    o->target = o->owner->combat_mgr->navigator->target;
-    if (!o->target) return;
-    if (fn_801ee234(o->owner->power)) {
-        o->x34 = 0.0f;
-        o->f3c.a1 = 0;
-        o->f3c.a2 = 0;
-        o->f3c.a5 = 0;
-        o->f3c.a6 = 0;
+extern void fn_801e37b8(PowerTask *);
+void fn_801e3560(PowerTask *task) {
+    task->target = task->owner->combat_mgr->navigator->target;
+    if (!task->target) return;
+    if (fn_801ee234(task->owner->power)) {
+        task->timer = 0.0f;
+        task->flags.b1 = 0;
+        task->flags.b2 = 0;
+        task->flags.b5 = 0;
+        task->flags.b6 = 0;
         return;
     }
-    if (o->target->power) {
+    if (task->target->power) {
         u8 tmp;
-        o->f3c.a5 = 0;
+        task->flags.b5 = 0;
         tmp = 0;
-        if (o->owner->incoming) {
-            fn_801b88b0(D_803c76ec, 0, o->owner, &tmp);
+        if (task->owner->incoming) {
+            fn_801b88b0(D_803c76ec, 0, task->owner, &tmp);
             return;
         }
-        if (o->target->power->rage_mode || o->target->power->filling_blocked) {
-            if (!o->f3c.a6) {
-                o->f3c.a6 = 1;
-                if (fn_80206100(&sda_m6630) < o->x2c) {
-                    o->f3c.a1 = 1;
-                    o->x34 = 0.0f;
-                    fn_801e37b8(o);
+        if (task->target->power->rage_mode || task->target->power->filling_blocked) {
+            if (!task->flags.b6) {
+                task->flags.b6 = 1;
+                if (fn_80206100(&sda_m6630) < task->chance) {
+                    task->flags.b1 = 1;
+                    task->timer = 0.0f;
+                    fn_801e37b8(task);
                 }
             }
-            if (o->f3c.a1) o->f3c.a2 = o->owner->dist2 < 25.0f;
+            if (task->flags.b1) task->flags.b2 = task->owner->health.dist2 < 25.0f;
         } else {
-            o->x34 = o->x34 - D_80360434.step;
-            if (o->x34 <= 0.0f) {
-                o->x34 = 0.0f;
-                o->f3c.a1 = 0;
-                o->f3c.a2 = 0;
-                o->f3c.a6 = 0;
+            task->timer = task->timer - D_80360434.step;
+            if (task->timer <= 0.0f) {
+                task->timer = 0.0f;
+                task->flags.b1 = 0;
+                task->flags.b2 = 0;
+                task->flags.b6 = 0;
             }
         }
     } else {
-        o->x34 = 0.0f;
-        o->f3c.a1 = 0;
-        o->f3c.a2 = 0;
-        o->f3c.a5 = 0;
-        o->f3c.a6 = 0;
+        task->timer = 0.0f;
+        task->flags.b1 = 0;
+        task->flags.b2 = 0;
+        task->flags.b5 = 0;
+        task->flags.b6 = 0;
     }
 }

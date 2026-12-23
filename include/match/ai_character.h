@@ -42,7 +42,8 @@ typedef struct AIHealth {
     s8 muller_count_a;                  /* 0x30 consecutive hits (health_generated.h) */
     s8 muller_count_b;                  /* 0x31 */
     s8 muller_count_c;                  /* 0x32 */
-    u8 x33[0x38 - 0x33];
+    s8 hit_count;                       /* 0x33 raised by every hit (CountHit 8009f708), cleared by a block, a dodge or a charge */
+    u8 x34[0x38 - 0x34];
     int attack_state;                   /* 0x38 (health_generated.h) */
     int mode;                           /* 0x3c BattleMode */
     u8 retaliate_level;                 /* 0x40 */
@@ -75,7 +76,9 @@ typedef struct AIChar {
     f32 vel_z;
     u8 x30[0x50 - 0x30];
     f32 yaw;                            /* 0x050 heading, snapped by 80043a44 */
-    u8 x54[0xbc - 0x54];
+    u8 x54[0xa8 - 0x54];
+    f32 xa8;
+    u8 xac[0xbc - 0xac];
     void *progress;                     /* 0x0bc PlayerProgress, player only */
     struct PowerState *power;           /* 0x0c0 PowerState (power bar and rage meter) */
     int char_type;                      /* 0x0c4 CharacterType */

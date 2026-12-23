@@ -14,7 +14,7 @@
 #include "match/ai_character.h"
 
 typedef struct MsgSlot {
-    union { struct AIChar *sender; f32 range; f32 time; s32 value; u8 on; } arg;  /* what it carries depends on type */
+    union { struct AIChar *sender; struct BlastEntity *blast; f32 range; f32 time; s32 value; u8 on; } arg;  /* what it carries depends on type */
     union { s32 kind; f32 range2; u8 on; } arg2;
     u8 is_free;
     u8 flag;
@@ -62,6 +62,7 @@ typedef struct CombatManager {
     u8 x130[4];
     s32 battle_mode_a;                      /* 0x134 */
     s32 battle_mode_b;
+    u8 x13c[4];
 } CombatManager;
 
 #endif

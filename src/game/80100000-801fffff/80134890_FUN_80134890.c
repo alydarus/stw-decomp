@@ -8,5 +8,5 @@ void fn_80134890(SteeringHelper *s) {
     owner->health.flags42.b2 = 1;
     s->x80 = 0.0f;
     s->x5c = 0;
-    s->x50 = 0;
+    s->foe = 0;
 }

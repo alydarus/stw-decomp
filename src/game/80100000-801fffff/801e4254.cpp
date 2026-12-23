@@ -1,26 +1,12 @@
-/* 801e4254 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFv; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 801e47bc uses player and target at +0x2c/+0x3c. See character_hit_800468e0.h for Character.power, rage_mode and guard. */
+/* 801e4254 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFv; polished by gama20000 (AI-generated: GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* virtual "ready" of the tactical module of POWER: the guard of the power task must not be up (801e329c). */
 //CPP
 #include "match/ctx.h"
+#include "match/boss_modules.h"
 
-struct PowerState {
-    char p0[0x1c];
-    u8 rage_mode;
-    u8 guard;
-};
+extern "C" bool fn_8003aee0(AIChar *, AIChar *, float);
 
-struct Character {
-    char p0[0xc0];
-    PowerState *power;
-};
-
-extern "C" bool fn_8003aee0(Character *, Character *, float);
-
-struct A {
-    char p0[0x2c];
-    Character *player;
-    char p30[0xc];
-    Character *target;
+struct A : PowerTacticalModule {
     bool f();
 };
 
@@ -31,12 +17,12 @@ bool A::f() {
     bool ready;
 
     ready = true;
-    power = player->power;
+    power = base.tactical.base.host->power;
     guard = power->guard;
     rage_mode = power->rage_mode;
     if (guard == 0 && rage_mode == 0) ready = false;
     if (rage_mode != 0) return false;
     if (!ready) return true;
-    if (target == 0) return true;
-    return !fn_8003aee0(target, player, 0.95f);
+    if (base.tactical.base.target == 0) return true;
+    return !fn_8003aee0(base.tactical.base.target, base.tactical.base.host, 0.95f);
 }

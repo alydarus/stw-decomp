@@ -1,42 +1,44 @@
+/* 801e3868 @ 801e3868  EXACT GC/2.7 -O4,s -str pool -relax_pointers - alydarus (AI-generated); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* constructor of the block module of POWER, CRASSUS and an ARES who is the player (800e55f4), over that of the block
+   module (8012d234); it also fills the power task and puts it on the list of 80164588. */
+//CPP
+#include "match/ctx.h"
+#include "match/boss_modules.h"
+
 extern "C" {
 typedef void (*FP)();
 void fn_801e53d0(); void fn_801e53b0(); void fn_801e5390(); void fn_801e5370();
 extern char D_803317AC[];
-void fn_8012d234(void *, int, int, int, int, int, FP, FP, FP, FP, FP);
+void fn_8012d234(PowerBlockModule *, CombatManager *, AIChar *, TargetModule *, SteeringHelper *, int, FP, FP, FP, FP, FP);
 float fn_80206100(char *);
 extern char sda13_m6630;
-struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Sub { char pad[0x110]; void *m110; };
-struct Owner { char pad[0x548]; Sub *s; };
-struct G { struct G *next; Owner *owner; char pad8[8]; int x10; float x14, x18, x1c, x20, x24, x28, x2c, x30, x34, x38; Bits x3c; };
-extern G D_803CC540;
-extern G *sda13_m7078;
-struct T { char pad[0x20]; int m20; char pad24[8]; Owner *m2c; };
-void *fn_801e3868(T *t, int a, int b, int c, int d) {
-    fn_8012d234(t, a, b, c, d, 17, fn_801e53d0, fn_801e53b0, fn_801e5390, 0, fn_801e5370);
-    *(char **)t = D_803317AC;
-    Owner *o = t->m2c;
+extern PowerTask D_803CC540;
+extern PowerTask *sda13_m7078;
+PowerBlockModule *fn_801e3868(PowerBlockModule *m, CombatManager *manager, AIChar *host, TargetModule *navigator, SteeringHelper *steering) {
+    fn_8012d234(m, manager, host, navigator, steering, 17, fn_801e53d0, fn_801e53b0, fn_801e5390, 0, fn_801e5370);
+    m->block.base.vtbl = D_803317AC;
+    AIChar *o = m->block.base.host;
     D_803CC540.owner = o;
     D_803CC540.next = sda13_m7078;
     sda13_m7078 = &D_803CC540;
-    o->s->m110 = &D_803CC540;
-    D_803CC540.x14 = 0.1f;
-    D_803CC540.x3c.b0 = 0; D_803CC540.x3c.b1 = 0; D_803CC540.x3c.b2 = 0; D_803CC540.x3c.b3 = 0; D_803CC540.x3c.b5 = 0; D_803CC540.x3c.b6 = 0;
-    D_803CC540.x18 = 0.3f;
-    D_803CC540.x24 = 0.2f;
-    D_803CC540.x28 = 0.35f;
+    o->combat_mgr->power_task = &D_803CC540;
+    D_803CC540.guard_min = 0.1f;
+    D_803CC540.flags.b0 = 0; D_803CC540.flags.b1 = 0; D_803CC540.flags.b2 = 0; D_803CC540.flags.b3 = 0; D_803CC540.flags.b5 = 0; D_803CC540.flags.b6 = 0;
+    D_803CC540.guard_max = 0.3f;
+    D_803CC540.lo = 0.2f;
+    D_803CC540.hi = 0.35f;
     D_803CC540.x38 = 0.333f;
-    D_803CC540.x2c = 0.5f;
-    D_803CC540.x10 = 0;
-    float d1 = D_803CC540.x28 - D_803CC540.x24;
-    float rand1 = fn_80206100(&sda13_m6630);
-    D_803CC540.x30 = d1 * rand1 + D_803CC540.x24;
-    D_803CC540.x34 = 0.0f;
-    float d2 = D_803CC540.x18 - D_803CC540.x14;
-    float rand2 = fn_80206100(&sda13_m6630);
-    D_803CC540.x1c = d2 * rand2 + D_803CC540.x14;
-    D_803CC540.x20 = 0.0f;
-    t->m20 = 3;
-    return t;
+    D_803CC540.chance = 0.5f;
+    D_803CC540.target = 0;
+    float range = D_803CC540.hi - D_803CC540.lo;
+    float fraction = fn_80206100(&sda13_m6630);
+    D_803CC540.value = range * fraction + D_803CC540.lo;
+    D_803CC540.timer = 0.0f;
+    float guard_range = D_803CC540.guard_max - D_803CC540.guard_min;
+    float guard_fraction = fn_80206100(&sda13_m6630);
+    D_803CC540.guard_limit = guard_range * guard_fraction + D_803CC540.guard_min;
+    D_803CC540.guard_time = 0.0f;
+    m->block.base.alt_id = 3;
+    return m;
 }
 }
