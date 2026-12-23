@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 /* the two halfwords every unit gets from a shared header (compare 80293d74), then times in frames */
 struct Half { u16 v; Half(u16 x) : v(x) {} };
-extern f32 sda_m7528;    /* 30: frames per second */
+extern f32 sda_m7528;
 static Half sda_m6528(0x7fff);
 static Half sda_m6524(0x4000);
 f32 D_80339b84[3] = { 0.0f, 5.0f * sda_m7528, 15.0f * sda_m7528 };
