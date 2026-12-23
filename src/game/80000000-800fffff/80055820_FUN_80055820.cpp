@@ -1,27 +1,18 @@
-/* 80055820 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80055820 */
+/* 80055820 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80055820; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   timers: 80055720 restores and 80055820 saves the six floats at progress +0x08..0x1c, 80055858 counts them down.
+   Names of the first three: the debug menu (800eace0, texts at 8031d160 + 0x40 * item) starts them with
+   "Flaming arrows" (80055d08), "Rage pickup" (80055cd4) and "Invisible" (80055c1c). progress: character_generated.h. */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
-
-/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
-typedef float f32;
-struct Bars { f32 x0, x4, x8, xc, x10, x14; };
-struct Progress {
-    char p0[8];
-    Bars bars;
-};
-struct Character {
-    char p0[0xbc];
-    Progress *progress;
-};
-/* copies six values out of the player's progress; caller 80045b0c */
-extern "C" void fn_80055820(Character *c, Bars *out) {
-    Progress *p = c->progress;
-    out->x0 = p->bars.x0;
-    out->x4 = p->bars.x4;
-    out->x8 = p->bars.x8;
-    out->xc = p->bars.xc;
-    out->x10 = p->bars.x10;
-    out->x14 = p->bars.x14;
+typedef struct PlayerProgress { char p0[8]; f32 timers[6]; } PlayerProgress;
+typedef struct Character { char p0[0xbc]; PlayerProgress *progress; } Character;
+/* the other way round: 80055720 */
+extern "C" void fn_80055820(Character *c, f32 *saved) {
+    PlayerProgress *p = c->progress;
+    saved[0] = p->timers[0];
+    saved[1] = p->timers[1];
+    saved[2] = p->timers[2];
+    saved[3] = p->timers[3];
+    saved[4] = p->timers[4];
+    saved[5] = p->timers[5];
 }

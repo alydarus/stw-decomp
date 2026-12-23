@@ -1,4 +1,5 @@
-/* fn_800501d0 @ 800501d0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; Xbox partner 0xd2060)
+/* fn_800501d0 @ 800501d0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; Xbox partner 0xd2060); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   The DOL calls 8005847c, formerly defined as fn rather than the referenced fn_8005847c.
    AI-generated. Applies a hit of dmg from b to a: scales the damage (rounded with the shared rndi when a's +0xc4 is
    clear, by tuning +0x2d2c below 4000 when b's is), triples it for kind 0x1f, flinches a guarded/heavy hit, else
    takes the health from fn_800468e0, plays the hurt/death sounds and the reaction kind.
@@ -101,7 +102,7 @@ extern "C" void fn_801cee08(Fighter *);
 extern "C" void fn_801cef68(Fighter *);
 extern "C" void fn_801cf01c(Fighter *);
 extern "C" u16 fn_80052e80(u16);
-extern "C" void fn_8005847c(void *, int, int);
+extern "C" void Score_fatality(void *, int, int);
 extern "C" void fn_800e7404(void *, Fighter *);
 extern "C" void fn_800525c0(Fighter *, u16, Fighter *, V3 *, int);
 
@@ -185,7 +186,7 @@ extern "C" void fn_800501d0(Fighter *a, Fighter *b, const V3 *contact, u16 dmg, 
         if (killed) {
             kind = fn_80052e80(kind);
             if (kind == 10 && b->xc4 == 0)
-                fn_8005847c(b->hud->bar, a->hit.body->part, a->hit.body->bone);
+                Score_fatality(b->hud->bar, a->hit.body->part, a->hit.body->bone);
         } else if (a->ai) {
             fn_800e7404(a->ai, b);
         }

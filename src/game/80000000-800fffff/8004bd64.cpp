@@ -49,7 +49,7 @@ extern "C" {
 u16 fn_80052e80(u16);
 int fn_800468e0(Ch *, u32, Ch *, int);
 u8 fn_8004adf0(Ch *, u32, Ch *);
-void fn_8005847c(char *, u8, int);
+void Score_fatality(char *, u8, int);
 void fn_8015e46c(Ch *, int, int);
 void fn_801cee08(Ch *);
 void fn_801cef68(Ch *);
@@ -90,7 +90,7 @@ extern "C" void fn_8004bd64(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
     if (c->hp == 0) {
         killed = true;
         type = fn_80052e80(type);
-        if (type == 10 && src->char_type == 0) fn_8005847c(src->progress->score, c->stats->experience, c->stats->max_health);
+        if (type == 10 && src->char_type == 0) Score_fatality(src->progress->score, c->stats->experience, c->stats->max_health);
     }
     if (!c->simple_damage) {
         if (!killed) {

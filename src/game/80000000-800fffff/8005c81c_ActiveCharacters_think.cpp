@@ -1,5 +1,8 @@
-/* 8005c81c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__3MgrFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   80043dc8 takes just the Character pointer. The array base and count are used for indexing here. */
+/* 8005c81c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func think__16ActiveCharactersFv; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   ActiveCharacters: name in 800456fc for 80358f58; 80067ad0 logs "after initialising ACTIVE_CHARACTERS" once 8005af3c has set it up.
+   char_type, flags233, flags234, flags239, flags23a, progress, activity, health: character_generated.h.
+   800670c0 calls this on 80358f58 each tick. The loop invokes Character::think for every eligible character.
+   80043dc8 takes just the Character pointer. think: 80043dc8 prints "CHARACTER::think.  Activity has no owning character: %d" when the order has no owner. */
 //CPP
 #include "match/ctx.h"
 
@@ -11,11 +14,11 @@ struct RGBA { u8 r, g, b, a; };
 extern signed char sda13_m75f4;
 extern u32 sda13_m75f8;
 extern RGBA sda2_m7340;
-struct Mgr { char p[8]; Character *characters; char pc[4]; u32 count; void f(); };
+struct ActiveCharacters { char p[8]; Character *characters; char pc[4]; u32 count; void think(); };
 extern "C" void Character_think(Character *);
 extern "C" void fn_80088c8c(RGBA *, int);
 extern "C" void fn_80164564(void);
-void Mgr::f() {
+void ActiveCharacters::think() {
     u32 i;
     if (sda13_m75f4 == 0) {
         sda13_m75f8 = 0;
