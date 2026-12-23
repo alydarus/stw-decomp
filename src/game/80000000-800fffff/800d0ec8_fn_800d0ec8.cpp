@@ -24,6 +24,7 @@
  * GC 800d0efc calls fn_800765fc at 800765fc.
  * GC 800d11e8 calls FUN_80077eb8 at 80077eb8.
  */
+/* ORIGINAL READS UNSET VALUE: f31 at 800d0ffc: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 struct V4 {

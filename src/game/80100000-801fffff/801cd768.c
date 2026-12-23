@@ -1,4 +1,5 @@
 /* 801cd768 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd768 */
+/* ORIGINAL READS UNSET VALUE: f28 at 801cd828: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;

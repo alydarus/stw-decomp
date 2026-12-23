@@ -1,4 +1,5 @@
 /* __strtoull @ 802ce540 EXACT GC/2.7 -O4,p -str pool - worker FP func __strtoull; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* ORIGINAL READS UNSET VALUE: r21 at 802ce848: nothing in the function sets it before the read (a fourth component left out). */
 /* MSL strtoul.c and strtoul.h: __sformatter calls the 64-bit conversion at 802cc3e8 and 802cc524. */
 
 #include "match/ctx.h"

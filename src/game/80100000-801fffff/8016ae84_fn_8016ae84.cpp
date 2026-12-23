@@ -1,4 +1,5 @@
 /* fn_8016ae84 @ 8016ae84  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra) */
+/* ORIGINAL READS UNSET VALUE: f6 at 8016aeec: nothing in the function sets it before the read (a fourth component left out). */
 /* GC reads vectors through r3-r5 and writes all four output components through r6; Xbox 0x257f0 takes four pointers, subtracts at 0x1ad760, divides at 0x1ad7e0, dots at 0x1ad4d0, normalises at 0x1ad8b0 and copies at 0x1ad6f0. GC writes the uninitialised w from an untouched FPR. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"

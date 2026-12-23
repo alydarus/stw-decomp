@@ -9,6 +9,7 @@
    - Grey, switch: dist is 6 and 5 for stances 0..3. The DOL loads 5.0 in four separate case bodies
      (801dba58..70); grouped labels give one load. The Xbox jump table sends the four to one target.
    - .sdata2 (checked by hand): 6.0f r2-0x4b8c, 5.0f r2-0x4b88, 0.0f r2-0x4bb8. */
+/* ORIGINAL READS UNSET VALUE: f29 at 801dbaf4: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 #include "include/aim_pose.h"

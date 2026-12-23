@@ -1,4 +1,5 @@
 /* 80129c44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80129c44 */
+/* ORIGINAL READS UNSET VALUE: f3 at 80129cc8, f5 at 80129d9c: nothing in the function sets them before the read (a fourth component left out). */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 typedef unsigned char u8;

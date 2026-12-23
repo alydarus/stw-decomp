@@ -1,4 +1,5 @@
 /* fn_801f7644 @ 801f7644  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* ORIGINAL READS UNSET VALUE: f3 at 801f76d8: nothing in the function sets it before the read (a fourth component left out). */
 /* GC 801f7688..801f769c checks only the upper bound of the signed bone index.
    A negative index reads before bone_map. */
 /* GC 801f7644 initializes both characters and the target bone. 801f7700 checks active,

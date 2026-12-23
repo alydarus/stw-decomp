@@ -1,4 +1,5 @@
 /* fn_80167280 @ 80167280  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, from a GPT-6.2 Astra draft) */
+/* ORIGINAL READS UNSET VALUE: f1 at 801672c4, f2 at 80167524, f31 at 80167548: nothing in the function sets them before the read (a fourth component left out). */
 /* Xbox pair 0x282e0 clamps h in its own slot (0x28373..0x2839b), then halves it (0x283a1..0x283b5) and passes the halved h to 0x280e0 and to the constructor 0x1ad190. */
 /* V4 as in Xbox: three-component constructor 0x1ad190 and difference 0x1ad760 leave w unset; operator= 0x1ad6f0 copies four words and returns by value; magXZ2 0x1ad550. */
 /* Unset read as in the original: v20.w is copied from the unset w of the temporary (GC 80167524 stores f2, never written in this function). */

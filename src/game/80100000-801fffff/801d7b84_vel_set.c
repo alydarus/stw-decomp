@@ -1,4 +1,5 @@
 /* vel_set @ 801d7b84  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* ORIGINAL READS UNSET VALUE: f2 at 801d7bd0: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern float gv;

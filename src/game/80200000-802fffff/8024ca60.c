@@ -1,4 +1,5 @@
 /* 8024ca60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8024ca60 */
+/* ORIGINAL READS UNSET VALUE: f6 at 8024cabc: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 /* box = position (x, y, z, w) and size; field names are address names */
 typedef struct { float x, y, z, w; } V4;

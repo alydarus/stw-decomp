@@ -6,6 +6,7 @@
    input and output handles. GC 0x80244b10/0x80244b34/0x80244b3c apply the +0x143 displacement.
    GC 0x80243cc8 sets the object stride to 0x2c0. 0x80244f20..0x80244f28 constructs eight particles of
    0x20 bytes, and 0x802446ac..0x802446bc fills the sixteen handles. Arguments follow Xbox 0x391b0. */
+/* ORIGINAL READS UNSET VALUE: f28 at 80244a38: nothing in the function sets it before the read (a fourth component left out). */
 /* Item of the "dirt plume" effect (type 0x18 in 80193aec; the files are dirt_plume_*.dat, 80243b78).
    count and live: set when the plume starts; live drops with each particle that ends. tab: the quad handles of 80244524.
    directions: each is scaled by the growth of the quad and added to its position. */

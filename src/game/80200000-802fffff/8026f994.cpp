@@ -1,4 +1,5 @@
 /* 8026f994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026f994; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* ORIGINAL READS UNSET VALUE: f31 at 8026fa3c: nothing in the function sets it before the read (a fourth component left out). */
 /* GC 8026f9e4 calls 8018f428 with the allocation in r3. Use the actual constructor symbol for the relocation. */
 //CPP
 #include "match/ctx.h"

@@ -11,6 +11,7 @@
  * GC .ctors entry 0x802de27c points to 0x8021bfbc; the catalogue supplies the unit initialiser name.
  * GC 8021c164 stfs f28, 0xc(r6) stores the unset fourth component of the three-float constructor.
  */
+/* ORIGINAL READS UNSET VALUE: f28 at 8021c164: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 struct H16 {
     u16 v;

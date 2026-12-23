@@ -1,4 +1,5 @@
 /* FUN_8028bc64 @ 8028bc64  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra) */
+/* ORIGINAL READS UNSET VALUE: f31 at 8028be84: nothing in the function sets it before the read (a fourth component left out). */
 /* GC 8007c188 reads and updates the word addressed by its argument and returns a float. Xbox 0x11270 uses the generator in ECX and returns in ST0, as used by 0x149800. */
 /* Xbox 0x149800 draws six values, normalises the vector and scales it by value. The caller limits the index to 100 slots. GC copies the unset w of the stack vector and stores an untouched FPR in the product slot. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"

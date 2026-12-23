@@ -1,4 +1,5 @@
 /* 80236b1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80236b1c */
+/* ORIGINAL READS UNSET VALUE: f31 at 80236c38: nothing in the function sets it before the read (a fourth component left out). */
 /* character fields named as in include/include/w6_types.h (Character: +0xc4 char_type, +0x188 skeleton, +0x194.. animation state, +0x1ac anim_id) */
 //CPP
 #include "match/ctx.h"

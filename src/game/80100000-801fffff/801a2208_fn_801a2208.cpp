@@ -14,6 +14,7 @@
      colours f3/f4 at 801a233c..801a2348); unset w copied by `x30 = V4(0, 0, 0)` (f31 at 801a2364).
    - .sdata2 (checked by hand): 0.0f r2-0x51b0, 1.0f r2-0x51ac, 20.0f r2-0x51a8.
    8019a8f8 divides the tile number by the column count and writes UV bounds. 80276ab4 uses the distinct colour block at +0x140. */
+/* ORIGINAL READS UNSET VALUE: f31 at 801a2364: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 template <class T, int N> struct Arr {

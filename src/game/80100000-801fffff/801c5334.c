@@ -1,4 +1,5 @@
 /* 801c5334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c5334 */
+/* ORIGINAL READS UNSET VALUE: f3 at 801c53c4, f29 at 801c5410: nothing in the function sets them before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;

@@ -1,4 +1,5 @@
 /* 8017e9e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017e9e0 */
+/* ORIGINAL READS UNSET VALUE: f2 at 8017ea00, f3 at 8017ea08, f4 at 8017ea10, f5 at 8017ea14: nothing in the function sets them before the read. */
 #include "match/ctx.h"
 typedef struct N N;
 struct N { int x0; N *x4; N *x8; };

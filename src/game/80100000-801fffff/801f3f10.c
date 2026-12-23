@@ -1,4 +1,5 @@
 /* 801f3f10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f3f10 */
+/* ORIGINAL READS UNSET VALUE: f31 at 801f4030: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;

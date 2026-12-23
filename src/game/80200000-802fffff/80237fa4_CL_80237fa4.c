@@ -1,4 +1,5 @@
 /* CL_80237fa4 @ 80237fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* ORIGINAL READS UNSET VALUE: f3 at 80237fe0: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 /* field names are address names; vb8..vc4 is a plane (normal and distance) */

@@ -1,4 +1,5 @@
 /* 80048334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80048334 */
+/* ORIGINAL READS UNSET VALUE: f3 at 800483f0: nothing in the function sets it before the read (a fourth component left out). */
 //CPP
 #include "match/ctx.h"
 

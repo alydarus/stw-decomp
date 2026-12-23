@@ -4,6 +4,7 @@
  * Xbox 0x578b5, 0x578cc and 0x57919 call the scale, add and subtract operators; 0x1ad7ae takes the scale by value.
  * Xbox 0x1a58f0 returns the global vector address; GC 0x800e1284 and 0x800e130c store an undefined fourth lane.
  */
+/* ORIGINAL READS UNSET VALUE: f6 at 800e1284: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "match/FP/study/fps.h"
 

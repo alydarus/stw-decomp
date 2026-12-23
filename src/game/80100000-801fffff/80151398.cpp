@@ -1,4 +1,5 @@
 /* __ct__1DFP5OwnerP2Pp @ 80151398  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* ORIGINAL READS UNSET VALUE: f31 at 80151590: nothing in the function sets it before the read (a fourth component left out). */
 //CPP
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"

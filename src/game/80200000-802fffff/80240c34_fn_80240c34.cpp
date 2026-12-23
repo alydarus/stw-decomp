@@ -10,6 +10,7 @@
      into out->w.
    Externs as the binary shows (issue #14): fn_8023fe4c gets the box in r4 (80240d48) and Xbox 0xba850 takes it
      as its stack argument; the GC body does not read it. */
+/* ORIGINAL READS UNSET VALUE: f4 at 80240d30: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 struct V3 { f32 x, y, z; };

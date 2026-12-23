@@ -1,4 +1,5 @@
 /* 802022dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802022dc */
+/* ORIGINAL READS UNSET VALUE: f31 at 802024e0: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef f32 Mtx[3][4];
 typedef struct 

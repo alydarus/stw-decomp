@@ -6,6 +6,7 @@
  * outside the far range, else 4/8 by |d.y| (fabsf_ptr as in its own source; Xbox inlines fabs at 0xb0240).
  * The far factor is 1.4f * 1.4f: the sda2 constant at 8047c404 is that product (one ulp below the literal 1.96f).
  * Unset read: d.w is the unset w lane of the operator- result, stored at 801447f8 from f7, which nothing sets. */
+/* ORIGINAL READS UNSET VALUE: f7 at 801447f8: nothing in the function sets it before the read (a fourth component left out). */
 /* The sole direct caller loads r3 at 80144530. At 801447f8 w receives incoming f7 with no preceding definition. Reviewed by GPT-6.2 Astra. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/gc_types.h"

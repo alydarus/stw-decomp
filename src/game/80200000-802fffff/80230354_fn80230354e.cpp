@@ -1,5 +1,6 @@
 /* fn80230354e @ 80230354  EXACT GC/2.7 -O4,s -str pool (worker H2)
    the callers 8022fe8c and 8022ffdc pass the object alone, so f3 is not a parameter */
+/* ORIGINAL READS UNSET VALUE: f3 at 80230388: nothing in the function sets it before the read (a fourth component left out). */
 //CPP
 #include "match/ctx.h"
 struct V4 { f32 x, y, z, w; V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };

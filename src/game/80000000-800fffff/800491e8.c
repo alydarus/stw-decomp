@@ -1,6 +1,7 @@
 /* 800491e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800491e8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    skeleton, bone_matrices: include/include/character_generated.h; bone_count, bone_map: skeleton_generated.h. cell (+0x614): the cell
    pointer of the link at +0x610 (80049390). */
+/* ORIGINAL READS UNSET VALUE: f3 at 8004924c, f7 at 800492c8: nothing in the function sets them before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { float m[4][4]; } M44;

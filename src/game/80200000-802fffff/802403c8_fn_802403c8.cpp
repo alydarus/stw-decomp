@@ -3,6 +3,7 @@
  * by value. The three-coordinate constructor at 0x1ad190 leaves w unwritten; the assignment
  * at 0x1ad6f0 returns a vector by value. GC also stores the unwritten fourth coordinate.
  * Interface from the clean caller 8023fbc0 in context/8023fa7c.md. */
+/* ORIGINAL READS UNSET VALUE: f4 at 802404a8: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 

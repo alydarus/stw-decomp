@@ -9,6 +9,7 @@
      (80208e04, 80208e78) and Arr<int, 16> gives the +0x100 after (buf + idx*4) (80208e24, 80208e98).
    Extern as the binary shows (issue #14): 8019a390 (catalogue FUN_, not matched) takes the u16 key; int as in
      8020ec04. */
+/* ORIGINAL READS UNSET VALUE: f31 at 80208ec4: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
 template <class T, int N> struct Arr {

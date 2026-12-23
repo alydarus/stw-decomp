@@ -1,6 +1,7 @@
 /* fn_8017bed0 @ 8017bed0  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * GC 8017bd2c and 8017ba2c advance pos by vel times frame time. GC 8017bc4c passes the same object here.
  * GC 8017bf44 and 8017bf7c store f9 to the two fourth components without first assigning it. */
+/* ORIGINAL READS UNSET VALUE: f9 at 8017bf44: nothing in the function sets it before the read (a fourth component left out). */
 /* V4(x, y, z) leaves w unset, so the copies of a and b store an uninitialised w (f9 -> 0x38/0x28);
    the Xbox partner builds the same vectors with its 3-float V4 constructor, so the original did the same.
    Hit layout (0x20 bytes, x1c = surface kind) follows H in stw-decomp 80085eb8.c. */
