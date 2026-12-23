@@ -3,93 +3,96 @@
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
-typedef struct P {
+/* A particle of an effect file: the PARTICLE block read by 8009cc7c, one keyword a line. Every field has the name of the
+   keyword that sets it ("start_density" sets the lowest and the highest one). Names of ours: samples .. texture index,
+   anim_* and frame_* (keywords animnormal / animrandom / animpingpong and frame / randomframe). */
+typedef struct ParticleDef {
     char p0[4];
-    s16 x4;
-    u16 x6;
-    float x8;
-    int xc;
-    int x10;
-    int x14;
-    int x18;
-    int x1c;
-    int x20;
-    int x24;
-    float x28;
-    float x2c;
-    u8 x30;
-    u8 x31;
+    s16 samples;
+    u16 texture;
+    float anim_speed;
+    int anim_first;
+    int anim_last;
+    int anim_mode;
+    int frame_min;
+    int frame_max;
+    int flip_horizontal;
+    int flip_vertical;
+    float min_lifetime;
+    float max_lifetime;
+    u8 min_start_rotation;
+    u8 max_start_rotation;
     char p32[2];
-    float x34;
-    float x38;
-    float x3c;
-    float x40;
-    float x44;
-    float x48;
-    u8 x4c;
+    float min_start_rotation_speed;
+    float max_start_rotation_speed;
+    float min_end_rotation_speed;
+    float max_end_rotation_speed;
+    float rotation_begin;
+    float rotation_finish;
+    u8 rotation_both_signs;
     char p4d[3];
-    float x50;
-    float x54;
-    float x58;
+    float min_velocity_x;
+    float min_velocity_y;
+    float min_velocity_z;
     char p5c[4];
-    float x60;
-    float x64;
-    float x68;
+    float max_velocity_x;
+    float max_velocity_y;
+    float max_velocity_z;
     char p6c[4];
-    float x70;
-    float x74;
-    float x78;
-    float x7c;
-    float x80;
-    float x84;
-    u8 x88;
-    u8 x89;
-    u8 x8a;
-    u8 x8b;
-    u8 x8c;
-    u8 x8d;
-    u8 x8e;
-    u8 x8f;
-    u8 x90;
-    u8 x91;
-    u8 x92;
-    u8 x93;
-    float x94;
-    float x98;
-    u8 x9c;
-    u8 x9d;
-    u8 x9e;
-    u8 x9f;
-    float xa0;
-    float xa4;
-    float xa8;
-    s16 xac;
-    s16 xae;
-    s16 xb0;
-    s16 xb2;
-    float xb4;
-    float xb8;
-    int xbc;
-    s16 xc0;
-    s16 xc2;
-    s16 xc4;
-    s16 xc6;
-    float xc8;
-    float xcc;
-    int xd0;
-    u8 xd4;
-    u8 xd5;
-    u8 xd6;
-    u8 xd7;
-    float xd8;
-    float xdc;
-    float xe0;
-} P;
-typedef struct E { char p0[4]; char *name; char p8[0x14]; } E;
-typedef struct O { char p0[0x14]; E *x14; unsigned x18; } O;
+    float min_start_density;
+    float max_start_density;
+    float min_end_density;
+    float max_end_density;
+    float density_begin;
+    float density_finish;
+    u8 min_start_red;
+    u8 min_start_green;
+    u8 min_start_blue;
+    u8 max_start_red;
+    u8 max_start_green;
+    u8 max_start_blue;
+    u8 min_end_red;
+    u8 min_end_green;
+    u8 min_end_blue;
+    u8 max_end_red;
+    u8 max_end_green;
+    u8 max_end_blue;
+    float rgb_begin;
+    float rgb_finish;
+    u8 min_start_alpha;
+    u8 max_start_alpha;
+    u8 min_end_alpha;
+    u8 max_end_alpha;
+    float alpha_begin;
+    float alpha_finish;
+    float alpha_fadein_time;
+    s16 min_start_x_size;
+    s16 max_start_x_size;
+    s16 min_end_x_size;
+    s16 max_end_x_size;
+    float x_size_begin;
+    float x_size_finish;
+    int xscale_justification;
+    s16 min_start_y_size;
+    s16 max_start_y_size;
+    s16 min_end_y_size;
+    s16 max_end_y_size;
+    float y_size_begin;
+    float y_size_finish;
+    int yscale_justification;
+    u8 min_start_air_resist;
+    u8 max_start_air_resist;
+    u8 min_end_air_resist;
+    u8 max_end_air_resist;
+    float airresist_begin;
+    float airresist_finish;
+    float turbulence;
+} ParticleDef;
+typedef struct TextureEntry { char p0[4]; char *name; char p8[0x14]; } TextureEntry;
+typedef struct EffectLoader { char p0[0x14]; TextureEntry *textures; unsigned texture_count; } EffectLoader;
 extern int sscanf(const char *, const char *, ...);
 extern int stricmp(const char *, const char *);
-extern int fn_8009c72c(O *, char *);
+extern int fn_8009c72c(EffectLoader *, char *);
 extern void sink(const char *);
 void strpad_fn(void) {
     sink("PIXEL_FORMAT_555 "); /* 0x0 */
@@ -200,287 +203,287 @@ void strpad_fn(void) {
     sink("random_emissions"); /* 0x6f5 */
     sink("synchronised_emissions"); /* 0x706 */
 }
-void fn_8009d79c(O *o, char *s, P *p, int *out) {
+void fn_8009d79c(EffectLoader *loader, char *line, ParticleDef *particle, int *out) {
     char name[256];
     char key[4096];
-    int n;
+    int length;
     u16 i;
-    n = 0;
-    if (sscanf(s, "%s%n", key, &n) == 1) {
-        s += n;
+    length = 0;
+    if (sscanf(line, "%s%n", key, &length) == 1) {
+        line += length;
         if (stricmp(key, "min_lifetime") == 0) {
-            sscanf(s, " %f", &p->x28);
+            sscanf(line, " %f", &particle->min_lifetime);
         } else if (stricmp(key, "max_lifetime") == 0) {
-            sscanf(s, " %f", &p->x2c);
+            sscanf(line, " %f", &particle->max_lifetime);
         } else if (stricmp(key, "min_velocity") == 0) {
-            sscanf(s, " %f %f %f", &p->x50, &p->x54, &p->x58);
+            sscanf(line, " %f %f %f", &particle->min_velocity_x, &particle->min_velocity_y, &particle->min_velocity_z);
         } else if (stricmp(key, "max_velocity") == 0) {
-            sscanf(s, " %f %f %f", &p->x60, &p->x64, &p->x68);
+            sscanf(line, " %f %f %f", &particle->max_velocity_x, &particle->max_velocity_y, &particle->max_velocity_z);
         } else if (stricmp(key, "min_start_density") == 0) {
-            sscanf(s, " %f", &p->x70);
+            sscanf(line, " %f", &particle->min_start_density);
         } else if (stricmp(key, "max_start_density") == 0) {
-            sscanf(s, " %f", &p->x74);
+            sscanf(line, " %f", &particle->max_start_density);
         } else if (stricmp(key, "start_density") == 0) {
-            sscanf(s, " %f", &p->x70);
-            p->x74 = p->x70;
+            sscanf(line, " %f", &particle->min_start_density);
+            particle->max_start_density = particle->min_start_density;
         } else if (stricmp(key, "min_end_density") == 0) {
-            sscanf(s, " %f", &p->x78);
+            sscanf(line, " %f", &particle->min_end_density);
         } else if (stricmp(key, "max_end_density") == 0) {
-            sscanf(s, " %f", &p->x7c);
+            sscanf(line, " %f", &particle->max_end_density);
         } else if (stricmp(key, "end_density") == 0) {
-            sscanf(s, " %f", &p->x78);
-            p->x7c = p->x78;
+            sscanf(line, " %f", &particle->min_end_density);
+            particle->max_end_density = particle->min_end_density;
         } else if (stricmp(key, "min_start_x_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xac = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_x_size = value;
         } else if (stricmp(key, "max_start_x_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xae = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_start_x_size = value;
         } else if (stricmp(key, "start_x_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xac = p->xae = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_x_size = particle->max_start_x_size = value;
         } else if (stricmp(key, "min_end_x_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xb0 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_x_size = value;
         } else if (stricmp(key, "max_end_x_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xb2 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_end_x_size = value;
         } else if (stricmp(key, "end_x_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xb0 = p->xb2 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_x_size = particle->max_end_x_size = value;
         } else if (stricmp(key, "min_start_y_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xc0 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_y_size = value;
         } else if (stricmp(key, "max_start_y_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xc2 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_start_y_size = value;
         } else if (stricmp(key, "start_y_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xc0 = p->xc2 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_y_size = particle->max_start_y_size = value;
         } else if (stricmp(key, "min_end_y_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xc4 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_y_size = value;
         } else if (stricmp(key, "max_end_y_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xc6 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_end_y_size = value;
         } else if (stricmp(key, "end_y_size") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xc4 = p->xc6 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_y_size = particle->max_end_y_size = value;
         } else if (stricmp(key, "min_start_rgb") == 0) {
-            int v0;
-            int v1;
-            int v2;
-            sscanf(s, " %d %d %d", &v0, &v1, &v2);
-            p->x88 = v0;
-            p->x89 = v1;
-            p->x8a = v2;
+            int red;
+            int green;
+            int blue;
+            sscanf(line, " %d %d %d", &red, &green, &blue);
+            particle->min_start_red = red;
+            particle->min_start_green = green;
+            particle->min_start_blue = blue;
         } else if (stricmp(key, "max_start_rgb") == 0) {
-            int v0;
-            int v1;
-            int v2;
-            sscanf(s, " %d %d %d", &v0, &v1, &v2);
-            p->x8b = v0;
-            p->x8c = v1;
-            p->x8d = v2;
+            int red;
+            int green;
+            int blue;
+            sscanf(line, " %d %d %d", &red, &green, &blue);
+            particle->max_start_red = red;
+            particle->max_start_green = green;
+            particle->max_start_blue = blue;
         } else if (stricmp(key, "start_rgb") == 0) {
-            int v0;
-            int v1;
-            int v2;
-            sscanf(s, " %d %d %d", &v0, &v1, &v2);
-            p->x88 = v0;
-            p->x89 = v1;
-            p->x8a = v2;
-            p->x8b = p->x88;
-            p->x8c = p->x89;
-            p->x8d = p->x8a;
+            int red;
+            int green;
+            int blue;
+            sscanf(line, " %d %d %d", &red, &green, &blue);
+            particle->min_start_red = red;
+            particle->min_start_green = green;
+            particle->min_start_blue = blue;
+            particle->max_start_red = particle->min_start_red;
+            particle->max_start_green = particle->min_start_green;
+            particle->max_start_blue = particle->min_start_blue;
         } else if (stricmp(key, "min_end_rgb") == 0) {
-            int v0;
-            int v1;
-            int v2;
-            sscanf(s, " %d %d %d", &v0, &v1, &v2);
-            p->x8e = v0;
-            p->x8f = v1;
-            p->x90 = v2;
+            int red;
+            int green;
+            int blue;
+            sscanf(line, " %d %d %d", &red, &green, &blue);
+            particle->min_end_red = red;
+            particle->min_end_green = green;
+            particle->min_end_blue = blue;
         } else if (stricmp(key, "max_end_rgb") == 0) {
-            int v0;
-            int v1;
-            int v2;
-            sscanf(s, " %d %d %d", &v0, &v1, &v2);
-            p->x91 = v0;
-            p->x92 = v1;
-            p->x93 = v2;
+            int red;
+            int green;
+            int blue;
+            sscanf(line, " %d %d %d", &red, &green, &blue);
+            particle->max_end_red = red;
+            particle->max_end_green = green;
+            particle->max_end_blue = blue;
         } else if (stricmp(key, "end_rgb") == 0) {
-            int v0;
-            int v1;
-            int v2;
-            sscanf(s, " %d %d %d", &v0, &v1, &v2);
-            p->x8e = v0;
-            p->x8f = v1;
-            p->x90 = v2;
-            p->x91 = p->x8e;
-            p->x92 = p->x8f;
-            p->x93 = p->x90;
+            int red;
+            int green;
+            int blue;
+            sscanf(line, " %d %d %d", &red, &green, &blue);
+            particle->min_end_red = red;
+            particle->min_end_green = green;
+            particle->min_end_blue = blue;
+            particle->max_end_red = particle->min_end_red;
+            particle->max_end_green = particle->min_end_green;
+            particle->max_end_blue = particle->min_end_blue;
         } else if (stricmp(key, "min_start_alpha") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x9c = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_alpha = value;
         } else if (stricmp(key, "max_start_alpha") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x9d = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_start_alpha = value;
         } else if (stricmp(key, "start_alpha") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x9c = p->x9d = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_alpha = particle->max_start_alpha = value;
         } else if (stricmp(key, "min_end_alpha") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x9e = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_alpha = value;
         } else if (stricmp(key, "max_end_alpha") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x9f = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_end_alpha = value;
         } else if (stricmp(key, "end_alpha") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x9e = p->x9f = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_alpha = particle->max_end_alpha = value;
         } else if (stricmp(key, "min_start_air_resist") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xd4 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_air_resist = value;
         } else if (stricmp(key, "max_start_air_resist") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xd5 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_start_air_resist = value;
         } else if (stricmp(key, "start_air_resist") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xd4 = p->xd5 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_air_resist = particle->max_start_air_resist = value;
         } else if (stricmp(key, "min_end_air_resist") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xd6 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_air_resist = value;
         } else if (stricmp(key, "max_end_air_resist") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xd7 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_end_air_resist = value;
         } else if (stricmp(key, "end_air_resist") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->xd6 = p->xd7 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_end_air_resist = particle->max_end_air_resist = value;
         } else if (stricmp(key, "min_start_rotation") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x30 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_rotation = value;
         } else if (stricmp(key, "max_start_rotation") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x31 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->max_start_rotation = value;
         } else if (stricmp(key, "start_rotation") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x30 = p->x31 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->min_start_rotation = particle->max_start_rotation = value;
         } else if (stricmp(key, "min_start_rotation_speed") == 0) {
-            sscanf(s, " %f", &p->x34);
+            sscanf(line, " %f", &particle->min_start_rotation_speed);
         } else if (stricmp(key, "max_start_rotation_speed") == 0) {
-            sscanf(s, " %f", &p->x38);
+            sscanf(line, " %f", &particle->max_start_rotation_speed);
         } else if (stricmp(key, "start_rotation_speed") == 0) {
-            sscanf(s, " %f", &p->x34);
-            p->x38 = p->x34;
+            sscanf(line, " %f", &particle->min_start_rotation_speed);
+            particle->max_start_rotation_speed = particle->min_start_rotation_speed;
         } else if (stricmp(key, "min_end_rotation_speed") == 0) {
-            sscanf(s, " %f", &p->x3c);
+            sscanf(line, " %f", &particle->min_end_rotation_speed);
         } else if (stricmp(key, "max_end_rotation_speed") == 0) {
-            sscanf(s, " %f", &p->x40);
+            sscanf(line, " %f", &particle->max_end_rotation_speed);
         } else if (stricmp(key, "end_rotation_speed") == 0) {
-            sscanf(s, " %f", &p->x3c);
-            p->x40 = p->x3c;
+            sscanf(line, " %f", &particle->min_end_rotation_speed);
+            particle->max_end_rotation_speed = particle->min_end_rotation_speed;
         } else if (stricmp(key, "turbulence") == 0) {
-            sscanf(s, " %f", &p->xe0);
+            sscanf(line, " %f", &particle->turbulence);
         } else if (stricmp(key, "density_begin") == 0) {
-            sscanf(s, " %f", &p->x80);
+            sscanf(line, " %f", &particle->density_begin);
         } else if (stricmp(key, "density_finish") == 0) {
-            sscanf(s, " %f", &p->x84);
+            sscanf(line, " %f", &particle->density_finish);
         } else if (stricmp(key, "x_size_begin") == 0) {
-            sscanf(s, " %f", &p->xb4);
+            sscanf(line, " %f", &particle->x_size_begin);
         } else if (stricmp(key, "x_size_finish") == 0) {
-            sscanf(s, " %f", &p->xb8);
+            sscanf(line, " %f", &particle->x_size_finish);
         } else if (stricmp(key, "y_size_begin") == 0) {
-            sscanf(s, " %f", &p->xc8);
+            sscanf(line, " %f", &particle->y_size_begin);
         } else if (stricmp(key, "y_size_finish") == 0) {
-            sscanf(s, " %f", &p->xcc);
+            sscanf(line, " %f", &particle->y_size_finish);
         } else if (stricmp(key, "alpha_begin") == 0) {
-            sscanf(s, " %f", &p->xa0);
+            sscanf(line, " %f", &particle->alpha_begin);
         } else if (stricmp(key, "alpha_finish") == 0) {
-            sscanf(s, " %f", &p->xa4);
+            sscanf(line, " %f", &particle->alpha_finish);
         } else if (stricmp(key, "rgb_begin") == 0) {
-            sscanf(s, " %f", &p->x94);
+            sscanf(line, " %f", &particle->rgb_begin);
         } else if (stricmp(key, "rgb_finish") == 0) {
-            sscanf(s, " %f", &p->x98);
+            sscanf(line, " %f", &particle->rgb_finish);
         } else if (stricmp(key, "airresist_begin") == 0) {
-            sscanf(s, " %f", &p->xd8);
+            sscanf(line, " %f", &particle->airresist_begin);
         } else if (stricmp(key, "airresist_finish") == 0) {
-            sscanf(s, " %f", &p->xdc);
+            sscanf(line, " %f", &particle->airresist_finish);
         } else if (stricmp(key, "rotation_begin") == 0) {
-            sscanf(s, " %f", &p->x44);
+            sscanf(line, " %f", &particle->rotation_begin);
         } else if (stricmp(key, "rotation_finish") == 0) {
-            sscanf(s, " %f", &p->x48);
+            sscanf(line, " %f", &particle->rotation_finish);
         } else if (stricmp(key, "rotation_both_signs") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x4c = v0 != 0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->rotation_both_signs = value != 0;
         } else if (stricmp(key, "flip_horizontal") == 0) {
-            p->x20 = 1;
+            particle->flip_horizontal = 1;
         } else if (stricmp(key, "random_flip_horizontal") == 0) {
-            p->x20 = 2;
+            particle->flip_horizontal = 2;
         } else if (stricmp(key, "flip_vertical") == 0) {
-            p->x24 = 1;
+            particle->flip_vertical = 1;
         } else if (stricmp(key, "random_flip_vertical") == 0) {
-            p->x24 = 2;
+            particle->flip_vertical = 2;
         } else if (stricmp(key, "xscale_justification") == 0) {
-            sscanf(s, " %d", &p->xbc);
+            sscanf(line, " %d", &particle->xscale_justification);
         } else if (stricmp(key, "yscale_justification") == 0) {
-            sscanf(s, " %d", &p->xd0);
+            sscanf(line, " %d", &particle->yscale_justification);
         } else if (stricmp(key, "alpha_fadein_time") == 0) {
-            sscanf(s, " %f", &p->xa8);
+            sscanf(line, " %f", &particle->alpha_fadein_time);
         } else if (stricmp(key, "samples") == 0) {
-            int v0;
-            sscanf(s, " %d", &v0);
-            p->x4 = v0;
+            int value;
+            sscanf(line, " %d", &value);
+            particle->samples = value;
         } else if (stricmp(key, "texture") == 0) {
-            sscanf(s, " %s", name);
-            *out = fn_8009c72c(o, name);
-            for (i = 0; i < (u16)o->x18; i++) {
-                if (stricmp(o->x14[i].name, name) == 0) {
-                    p->x6 = i;
+            sscanf(line, " %s", name);
+            *out = fn_8009c72c(loader, name);
+            for (i = 0; i < (u16)loader->texture_count; i++) {
+                if (stricmp(loader->textures[i].name, name) == 0) {
+                    particle->texture = i;
                     return;
                 }
             }
         } else if (stricmp(key, "frame") == 0) {
-            sscanf(s, " %d", &p->x18);
-            p->x1c = p->x18;
+            sscanf(line, " %d", &particle->frame_min);
+            particle->frame_max = particle->frame_min;
         } else if (stricmp(key, "randomframe") == 0) {
-            sscanf(s, " %d %d", &p->x18, &p->x1c);
+            sscanf(line, " %d %d", &particle->frame_min, &particle->frame_max);
         } else if (stricmp(key, "animnormal") == 0) {
-            sscanf(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
-            p->x14 = 1;
+            sscanf(line, " %f %d %d", &particle->anim_speed, &particle->anim_first, &particle->anim_last);
+            particle->anim_mode = 1;
         } else if (stricmp(key, "animrandom") == 0) {
-            sscanf(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
-            p->x14 = 2;
+            sscanf(line, " %f %d %d", &particle->anim_speed, &particle->anim_first, &particle->anim_last);
+            particle->anim_mode = 2;
         } else if (stricmp(key, "animpingpong") == 0) {
-            sscanf(s, " %f %d %d", &p->x8, &p->xc, &p->x10);
-            p->x14 = 3;
+            sscanf(line, " %f %d %d", &particle->anim_speed, &particle->anim_first, &particle->anim_last);
+            particle->anim_mode = 3;
         }
     }
 }

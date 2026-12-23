@@ -1,6 +1,7 @@
 /* 800db568 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800db568 */
 //CPP
 #include "match/ctx.h"
+#include "include/text_ids.h"
 
 
 typedef unsigned char u8;
@@ -170,26 +171,26 @@ extern "C" void fn_800db568(O *o) {
             case 1:
                 fn_8015ab28();
                 if (sda_m74e0) {
-                    sprintf(b1, fn_80076740(&D_80361bf8, 0xc, 0));
+                    sprintf(b1, fn_80076740(&D_80361bf8, MISSION_SUCCESS, 0));
                     o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
                     if (sda_m7010 == 3) {
                         PS *ps = sda_m7708->xbc;
                         u8 c = fn_800f1cf8(ps->x100 + ps->x104);
                         sda_m70e3 = c;
-                        if (c) sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
-                        else sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                        if (c) sprintf(b2, fn_80076740(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
+                        else sprintf(b2, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                     } else {
                         u8 tmp;
                         u8 *sv = &D_803a7ed0.x18;
                         tmp = sda_m7508;
                         *sv = fn_800dc514(&tmp, sv);
-                        sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
+                        sprintf(b2, fn_80076740(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
                     }
                     D_803a7b14.x1c = 999;
                 } else {
                     sprintf(b1, "To be continued...");
                     o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
-                    sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    sprintf(b2, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 }
                 pos.y = 179.0f;
                 o->x8c = FUN_80077eb8(D_80361bf8.xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
@@ -198,10 +199,10 @@ extern "C" void fn_800db568(O *o) {
             case 2: {
                 TX *tx;
                 fn_8015ab28();
-                sprintf(b1, fn_80076740(&D_80361bf8, 0xd, 0));
+                sprintf(b1, fn_80076740(&D_80361bf8, MISSION_FAILED, 0));
                 tx = &D_80361bf8;
                 o->x88 = FUN_80077eb8(tx->xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
-                sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                sprintf(b2, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 pos.y = 179.0f;
                 o->x8c = FUN_80077eb8(tx->xc, o->x80, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
                 pos.y = 268.0f;
@@ -210,18 +211,18 @@ extern "C" void fn_800db568(O *o) {
             }
             case 3:
                 if (sda_m7508 != 0xe || sda_m6030 == 0 || sda_m6030->x18 < 0x50)
-                    sprintf(b1, fn_80076740(&D_80361bf8, 9, 0));
+                    sprintf(b1, fn_80076740(&D_80361bf8, PLAYER_KILLED, 0));
                 else
-                    sprintf(b1, fn_80076740(&D_80361bf8, 0xa, 0));
+                    sprintf(b1, fn_80076740(&D_80361bf8, PLAYER_KILLED_ARES, 0));
                 o->x88 = FUN_80077eb8(D_80361bf8.xc, b1, &pos, &sz, &col, 0, 2, 24.0f, 0.0f);
                 if (sda_m7010 == 3) {
                     PS *ps = sda_m7708->xbc;
                     u8 c = fn_800f1cf8(ps->x100 + ps->x104);
                     sda_m70e3 = c;
-                    if (c) sprintf(b2, fn_80076740(&D_80361bf8, 0x12, 0));
-                    else sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    if (c) sprintf(b2, fn_80076740(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
+                    else sprintf(b2, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 } else {
-                    sprintf(b2, fn_80076740(&D_80361bf8, 0x13, 0));
+                    sprintf(b2, fn_80076740(&D_80361bf8, MISSION_RETRY_NGC, 0));
                 }
                 pos.y = 224.0f;
                 break;
@@ -241,7 +242,7 @@ extern "C" void fn_800db568(O *o) {
                 if (sda_m6ffc) pos.y -= 40.0f;
                 else pos.y -= 30.0f;
                 ps = sda_m7708->xbc;
-                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5f, 0), ps->x100 + ps->x104);
+                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, OPTION_SCORE, 0), ps->x100 + ps->x104);
                 if (sda_m70e3) {
                     C4 c2;
                     C4 t;
@@ -263,7 +264,7 @@ extern "C" void fn_800db568(O *o) {
                 int n = sda_m7708->xbc->xd0;
                 f32 t;
                 u32 m, s;
-                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, 0x5e, 0), n);
+                sprintf(b3, "%s: %d", fn_80076740(&D_80361bf8, OPTION_KILLS, 0), n);
                 tx = &D_80361bf8;
                 o->x94 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
                 t = fn_800589e4(&sda_m7708->xbc->xd0);
@@ -271,13 +272,13 @@ extern "C" void fn_800db568(O *o) {
                 s = (u32)(t - (f32)(m * 60));
                 if (m > 99) m = 99;
                 pos.y += 20.0f;
-                sprintf(b3, "%s: %.2d:%.2d", fn_80076740(&D_80361bf8, 0x60, 0), m, s);
+                sprintf(b3, "%s: %.2d:%.2d", fn_80076740(&D_80361bf8, OPTION_TIME, 0), m, s);
                 o->x98 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
                 if (sda_m6ffc) {
                     u8 k;
                     pos.y += 20.0f;
                     k = fn_800570e8(sda_m7708->xbc);
-                    sprintf(b3, "%s: %d/%d", fn_80076740(&D_80361bf8, 0x61, 0), k, sda_m6ffc);
+                    sprintf(b3, "%s: %d/%d", fn_80076740(&D_80361bf8, OPTION_SECRETS, 0), k, sda_m6ffc);
                     o->xa0 = FUN_80077eb8(tx->xc, b3, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
                 }
                 pos.x = 16.0f;
