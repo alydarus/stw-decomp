@@ -4,9 +4,8 @@
    The same cancel search runs under the manager byte and the posted bit (type loads 800a1194, 800a11fc).
    Xbox 0xa1300 expands the first search. The call at 0xa134d enters 0x6ebc0, which tests posted
    and calls 0x6eb60 at 0x6ebd4. The method boundaries follow combat_note_ring.h (drop, send, cancel, take).
-   GC 80127304 and 80136c0c dispatch the slot word at +0xc with signed comparisons, hence int.
-   Grey area: the slot type is read through a plain const getter of the ring. With the field read directly 5 register
-   words of the first search differ (the slot offset and the type). The getter is inferred from the match, nothing else shows it.
+   GC 80127304 and 80136c0c dispatch the slot word at +0xc with signed comparisons: it is a kind code, hence the enum
+   (docs/notes/REGISTERS.md). NoteType and the form of cancel are those of 801e2fa8. A cancelled slot gets 1.
    DOL 802f54d8..802f5660 holds the format and operator names in order before the diagnostic at 802f5661.
    The pointer lists are inferred from other units (80311588, 80323264). Only the pool is known here.
    ORIGINAL UNDEFINED BEHAVIOUR at 800a12dc..800a12f0. After 8007bad8 and the returning stub 8007bb7c,
@@ -30,13 +29,19 @@ static const char *const operator_names[] = { "<", ">", "=", "<=", ">=", "!=", "
 namespace {
 struct Character;
 
+/* A live note carries one bit of the posted mask. */
+enum NoteType {
+    NOTE_1 = 1,
+    NOTE_800000 = 0x800000
+};
+
 struct Note {
     Character *from;
     int value;
     u8 is_free;
     u8 flag;
     u8 pa[2];
-    int type;
+    NoteType type;
     int listeners;
 };
 
@@ -47,22 +52,25 @@ struct NoteRing {
     u8 live;
     s8 write;
 
-    int type_of(int k) const { return note[k].type; }
-
-    void cancel(int type)
+    void cancel(NoteType wanted)
     {
-        for (int k = 0; k < 10; k++) {
-            if (note[k].is_free == 0 && type_of(k) == type) {
-                note[k].is_free = 1;
-                note[k].type = 1;
-                note[k].flag = 0;
-                live--;
-                break;
+        NoteType type;
+        int k;
+        for (k = 0; k < 10; k++) {
+            if (note[k].is_free == 0) {
+                type = note[k].type;
+                if (type == wanted) {
+                    note[k].is_free = 1;
+                    note[k].type = NOTE_1;
+                    note[k].flag = 0;
+                    live--;
+                    break;
+                }
             }
         }
     }
 
-    Note *take(int type)
+    Note *take(NoteType type)
     {
         posted |= type;
         s8 at = write;
@@ -95,13 +103,13 @@ struct CombatManager {
     char p1[7];
     NoteRing ring;
 
-    void drop(int type)
+    void drop(NoteType type)
     {
         NoteRing *r = &ring;
         r->cancel(type);
     }
 
-    Note *send(int type)
+    Note *send(NoteType type)
     {
         NoteRing *r = &ring;
         if (r->posted & type)
@@ -112,8 +120,8 @@ struct CombatManager {
     void post(Character *from, int value)
     {
         if (x0 == 0)
-            drop(0x800000);
-        Note *n = send(0x800000);
+            drop(NOTE_800000);
+        Note *n = send(NOTE_800000);
         n->from = from;
         n->value = value;
         n->flag = 1;
