@@ -1,7 +1,8 @@
-/* 80212b28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80212b28 */
-//CPP
+/* 80212b28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80212b28; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+ * GC 80212870 passes the array index as the second argument. 80213198 returns
+ * the word at +0xa8 and 802129ac passes it to 8021320c to select the same array entry.
+ */
 #include "match/ctx.h"
-
 
 // Starts an effect with 160 sprites: clears their life and gives each texture 0x35 of the bank.
 // Effect, Array, Sprite and Life() are those of 80212bbc (same effect, Life() is used five times there).
@@ -32,7 +33,7 @@ template <class T, int N> struct Array {
 };
 struct Effect {
     char p[0xa8];
-    int xa8;
+    int index;
     char pac[0xd8 - 0xac];
     Array<Sprite, 160> sprites;
     f32 &Life(unsigned int i) { return sprites.item[i].life; }
@@ -40,11 +41,11 @@ struct Effect {
 extern "C" Assets D_80359ce0;
 extern "C" Tex *fn_80062af0(void *bank, int id);
 
-extern "C" void fn_80212b28(Effect *o, int a)
+extern "C" void fn_80212b28(Effect *effect, int index)
 {
-    o->xa8 = a;
+    effect->index = index;
     for (int i = 0; i < 160; i++) {
-        o->Life(i) = 0.0f;
-        o->sprites[i].SetTex(*fn_80062af0(D_80359ce0.textures, 0x35));
+        effect->Life(i) = 0.0f;
+        effect->sprites[i].SetTex(*fn_80062af0(D_80359ce0.textures, 0x35));
     }
 }
