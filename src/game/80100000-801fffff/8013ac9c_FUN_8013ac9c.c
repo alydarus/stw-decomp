@@ -9,7 +9,7 @@ void fn_8013ac9c(TacticalModule *m) {
     m->x7c.b0 = 0;
     m->x7c.b1 = 1;
     m->x7c.b2 = 1;
-    m->base.x38 = 0;
+    m->base.priority = 0;
     m->x74 = -1.0f;
     m->base.target = 0;
     m->x70 = 1e+30f;

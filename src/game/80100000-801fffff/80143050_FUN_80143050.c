@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 #include "match/melee_module.h"
 s32 fn_80143050(MeleeModule *m) {
-    return ((MeleeRing *)m->base.x30)->x74.b4;
+    return ((MeleeRing *)m->base.navigator)->x74.b4;
 }

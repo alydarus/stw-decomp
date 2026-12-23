@@ -6,12 +6,12 @@ void fn_801327b0(CombatModule *);
 
 void fn_80131ba8(CombatModule *m) {
     u8 answer;
-    CMControl *c;
+    CombatManager *c;
 
-    c = m->control;
-    c->sub_mask = 0x9260CE;
-    if (c->pending & 0x9260CE) {
-        answer = c->live;
+    c = m->manager;
+    c->ring.pump_mask = 0x9260CE;
+    if (c->ring.posted_types & 0x9260CE) {
+        answer = c->ring.live;
     } else {
         answer = 0;
     }

@@ -10,12 +10,12 @@ void fn_8012cac8(RangedModule *);
 
 void fn_8012c6f4(RangedModule *m) {
     u8 fire;
-    CMControl *c;
+    CombatManager *c;
 
-    c = m->base.control;
-    c->sub_mask = 6;
-    if (c->pending & 6) {
-        fire = c->live;
+    c = m->base.manager;
+    c->ring.pump_mask = 6;
+    if (c->ring.posted_types & 6) {
+        fire = c->ring.live;
     } else {
         fire = 0;
     }
@@ -23,7 +23,7 @@ void fn_8012c6f4(RangedModule *m) {
         fn_8012c770(m);
     }
     if (m->base.target == 0) {
-        m->base.x38 = 0;
+        m->base.priority = 0;
         return;
     }
     fn_8012cac8(m);

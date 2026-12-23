@@ -23,7 +23,7 @@ s32 fn_8012ec84(BlockModule *m, AIChar *attacker, s32 arg2) {
     sk = (s8)b;
     skill = sk;
     r = fn_80206120((s32)&sda13_m6630, 0x64);
-    if (((attacker->health.stats->flags_77 >> 6) & 3) || (m->base.control->battle_mode_b == 4)) {
+    if (((attacker->health.stats->flags_77 >> 6) & 3) || (m->base.manager->battle_mode_b == 4)) {
         r *= 2;
     } else {
         if (m->x74.b6) {

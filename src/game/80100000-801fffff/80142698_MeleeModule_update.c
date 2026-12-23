@@ -7,20 +7,20 @@ void fn_80143060(MeleeModule *);
 void fn_80142698(MeleeModule *m) {
     f32 t;
     u8 answer;
-    CMControl *c2;
-    CMControl *c;
+    CombatManager *c2;
+    CombatManager *c;
 
-    c = m->base.control;
-    c->sub_mask = 0x020E290E;
-    if (c->pending & 0x020E290E) {
-        answer = c->live;
+    c = m->base.manager;
+    c->ring.pump_mask = 0x020E290E;
+    if (c->ring.posted_types & 0x020E290E) {
+        answer = c->ring.live;
     } else {
         answer = 0;
     }
     if ((s8)answer != 0) {
         fn_80143060(m);
     }
-    c2 = m->base.control;
+    c2 = m->base.manager;
     if (c2->melee_flag == 1) {
         t = m->attack_timer;
         if (t > 0.0f) {

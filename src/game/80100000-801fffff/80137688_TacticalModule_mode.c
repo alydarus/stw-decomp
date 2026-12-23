@@ -11,16 +11,16 @@ void fn_80137688(TacticalModule *m) {
         m->x78 = 0;
         return;
     }
-    steer = m->base.x34;
+    steer = m->base.steering;
     if (steer->x65.b0) {
         m->x78 = 4;
         return;
     }
-    if (m->base.control->battle_mode_a == 1) {
+    if (m->base.manager->battle_mode_a == 1) {
         m->x78 = 5;
         return;
     }
-    if (m->base.control->script_override != 0) {
+    if (m->base.manager->script_override != 0) {
         if (m->x78 == 3) return;
         m->x78 = 3;
         m->x7c.b1 = 1;

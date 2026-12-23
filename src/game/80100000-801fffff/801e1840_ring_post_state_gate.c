@@ -30,7 +30,7 @@ s32 fn_801e1840(Module *m) {
     if (m->pickup == 0 && !m->xde.b1) return 0;
     if (target->activity.id == 0x3E) return 1;
     leader = m->leader;
-    dist2 = leader->health.x10;
+    dist2 = leader->health.dist2;
     if (dist2 > 9.0f && leader->x356[0x445 - 0x356] != 1) return 1;
     if (dist2 > 16.0f) return 1;
     if (!m->xde.b0) {

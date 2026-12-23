@@ -17,7 +17,7 @@ void fn_80141ecc(MeleeModule *m) {
     m->x90 = 0;
     m->base.target = 0;
     fn_80142738(m, 1);
-    if (m->base.control->battle_mode_b == 0) {
+    if (m->base.manager->battle_mode_b == 0) {
         ResetAttackInterval__7TacticsFv(&m->base.host->health);
     }
 }

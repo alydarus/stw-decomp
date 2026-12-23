@@ -12,7 +12,7 @@ s32 fn_80144b90(MeleeModule *m, MeleePoint *p) {
         return v;
     }
     d = p->x10;
-    if ((d * d) > m->base.host->health.x10) {
+    if ((d * d) > m->base.host->health.dist2) {
         return 2;
     }
     return 1;

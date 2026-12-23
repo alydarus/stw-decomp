@@ -7,7 +7,7 @@ void fn_801369f4(TacticalModule *m) {
     AIChar *host;
 
     fn_80137688(m);
-    if (m->base.control->battle_mode_a == 1) {
+    if (m->base.manager->battle_mode_a == 1) {
         host = m->base.host;
         m->x54[0] = host->pos_x;
         m->x54[1] = host->pos_y;

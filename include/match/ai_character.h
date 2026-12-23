@@ -10,10 +10,15 @@ typedef struct AIBattleStats {
     f32 outer_melee_dist;               /* 0x00 OUTER_MELEE_DIST */
     u8 x4[0x18 - 0x4];
     f32 min_impact_time_diff;           /* 0x18 MIN_IMPACT_TIME_DIFF */
-    u8 x1c[0x60 - 0x1c];
+    u8 x1c[0x52 - 0x1c];
+    s16 max_health;                     /* 0x52 MAX_HEALTH */
+    u8 x54[0x5c - 0x54];
+    s8 mullered_block_count;            /* 0x5c MULLERED_BLOCK_COUNT */
+    u8 x5d[3];
     u8 block_skill;                     /* 0x60 BLOCK_SKILL */
-    u8 totally_mullered_block_count;    /* 0x61 TOTALLY_MULLERED_BLOCK_COUNT */
-    u8 x62[0x77 - 0x62];
+    s8 totally_mullered_block_count;    /* 0x61 TOTALLY_MULLERED_BLOCK_COUNT */
+    s8 block_up_time;                   /* 0x62 BLOCK_UP_TIME */
+    u8 x63[0x77 - 0x63];
     u8 flags_77;                        /* 0x77 bit-field byte */
     u8 flags_78;                        /* 0x78 bit-field byte */
     AIBits flags_79;                    /* 0x79 bit-field byte */
@@ -30,13 +35,18 @@ typedef struct AIHealth {
     u8 x8[2];
     s16 hp;                             /* 0x0a compared with the maximum health (801e0480, 8013ad08) */
     u8 xc[4];
-    f32 x10;                            /* 0x10 read by 8012cac8 as a squared distance */
-    u8 x14[0x31 - 0x14];
-    u8 muller_count_b;                  /* 0x31 */
-    u8 x32[0x38 - 0x32];
+    f32 dist2;                          /* 0x10 squared distance: 80144b90 compares it with a range times itself */
+    u8 x14[4];
+    f32 x18;
+    u8 x1c[0x30 - 0x1c];
+    s8 muller_count_a;                  /* 0x30 consecutive hits (health_generated.h) */
+    s8 muller_count_b;                  /* 0x31 */
+    s8 muller_count_c;                  /* 0x32 */
+    u8 x33[0x38 - 0x33];
     int attack_state;                   /* 0x38 (health_generated.h) */
     int mode;                           /* 0x3c BattleMode */
-    u8 x40[2];
+    u8 retaliate_level;                 /* 0x40 */
+    u8 x41;
     AIBits flags42;                     /* 0x42 b0 (0x80) = shield broken */
     u8 x43;
 } AIHealth;
@@ -44,7 +54,8 @@ typedef struct AIHealth {
 /* the activity slot at +0x24c (0x80 bytes; Activity of 8001e6c4: flags, owner, id, then the vtable) */
 typedef struct AIActivity {
     AIBits x0;                          /* b1 (0x40) / b2 (0x20) tested by 8014c84c */
-    u8 x1[3];
+    AIBits x1;                          /* b3 set with b1 and b4 above to end an activity (801e1190, 801e66ec) */
+    u8 x2[2];
     struct AIChar *owner;               /* 0x4 */
     int id;
     u8 xc[0x80 - 0xc];
@@ -66,11 +77,11 @@ typedef struct AIChar {
     f32 yaw;                            /* 0x050 heading, snapped by 80043a44 */
     u8 x54[0xbc - 0x54];
     void *progress;                     /* 0x0bc PlayerProgress, player only */
-    void *power;                        /* 0x0c0 PowerState (power bar and rage meter) */
+    struct PowerState *power;           /* 0x0c0 PowerState (power bar and rage meter) */
     int char_type;                      /* 0x0c4 CharacterType */
     u8 xc8[0xe0 - 0xc8];
     u8 anim[0xa8];                      /* 0x0e0 animation player (start 800abb38, stop 8007b3ec) */
-    void *skeleton;                     /* 0x188 */
+    struct Skeleton *skeleton;          /* 0x188 */
     void *bone_matrices;                /* 0x18c */
     u8 x190[4];
     int anim_frame;                     /* 0x194 anim_time / 0.05 (names from character_generated.h) */
@@ -81,7 +92,11 @@ typedef struct AIChar {
     int anim_frame_end;                 /* 0x1a8 */
     int anim_id;                        /* 0x1ac */
     AIBits anim_flags;                  /* 0x1b0 b0 (0x80) animation active */
-    u8 x1b1[0x232 - 0x1b1];
+    u8 x1b1[0x1f8 - 0x1b1];
+    f32 spawn_pos[4];                   /* 0x1f8 set by the constructor 80044474 from the placement data */
+    u8 x208[0x224 - 0x208];
+    f32 ground_y;                       /* 0x224 height of the ground below (800461a8) */
+    u8 x228[0x232 - 0x228];
     u8 alliance_group;                  /* 0x232 index into the alliance table 8038ca98 */
     AIBits flags233;                    /* 0x233 b1 (0x40) dead (character_generated.h) */
     AIBits flags234;                    /* 0x234 b0 (0x80) airborne, b1 (0x40) lying on the ground */
@@ -102,7 +117,10 @@ typedef struct AIChar {
     AIHealth health;                    /* 0x310 */
     u8 x354;
     u8 shooter_count;                   /* 0x355 characters shooting at this one (Shooting, 8012bdcc) */
-    u8 x356[0x504 - 0x356];
+    u8 x356[0x444 - 0x356];
+    u8 group;                           /* 0x444 attack group and place in it (800a13dc assigns, 800a1580 frees) */
+    u8 slot;                            /* 0x445 */
+    u8 x446[0x504 - 0x446];
     u8 post_set;                        /* 0x504 the post below is valid (801d8994 walks there, 801efdc0 fills it) */
     u8 x505[3];
     f32 post_pos[4];                    /* 0x508 the place to stand in the formation area (801efdc0) */
@@ -115,10 +133,18 @@ typedef struct AIChar {
     struct Order *order_cur;            /* 0x53c current order (character_generated.h) */
     u8 x540[4];
     struct Order *order_next;           /* 0x544 */
-    u8 x548[0x5c8 - 0x548];
+    struct CombatManager *combat_mgr;   /* 0x548 */
+    u8 x54c[0x564 - 0x54c];
+    void *ladder;                       /* 0x564 (801d6424 stores the ladder) */
+    u8 x568[4];
+    AIBits flags56c;                    /* 0x56c */
+    u8 x56d[0x5c8 - 0x56d];
     s8 shots_fired;                     /* 0x5c8 reset when the ranged module changes target (AI_MODULES.md) */
     u8 x5c9[0x5d0 - 0x5c9];
     AIBits flags5d0;                    /* 0x5d0 b1 (0x40) blocking, b3 (0x10) invulnerable (character_generated.h) */
+    AIBits flags5d1;                    /* 0x5d1 */
+    u8 x5d2[0x5fd - 0x5d2];
+    u8 incoming;                        /* 0x5fd projectiles under way to this character (80040aac raises it) */
 } AIChar;
 
 #endif

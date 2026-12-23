@@ -16,26 +16,26 @@ void fn_8012db84(BlockModule *m, s32 mode) {
     m->x6c = mode;
     switch (mode) {
     case 0:
-        m->base.x38 = 0;
+        m->base.priority = 0;
         return;
     case 1:
-        m->base.x38 = 0;
+        m->base.priority = 0;
         m->x74.b7 = 0;
         m->x75.b1 = 0;
         return;
     case 2:
         if (m->x75.b3) {
-            m->base.x38 = 0x50;
+            m->base.priority = 0x50;
             return;
         }
         if (m->x74.b5) {
-            m->base.x38 = 0x41;
+            m->base.priority = 0x41;
             return;
         }
-        m->base.x38 = 0x1E;
+        m->base.priority = 0x1E;
         return;
     case 3:
-        m->base.x38 = 0;
+        m->base.priority = 0;
         return;
     }
 }

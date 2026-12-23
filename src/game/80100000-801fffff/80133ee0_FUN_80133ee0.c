@@ -5,17 +5,17 @@ void fn_80133f44(CombatModule *);
 
 void fn_80133ee0(CombatModule *m) {
     u8 answer;
-    CMControl *c;
+    CombatManager *c;
 
-    c = m->control;
-    c->sub_mask = 2;
-    if (c->pending & 2) {
-        answer = c->live;
+    c = m->manager;
+    c->ring.pump_mask = 2;
+    if (c->ring.posted_types & 2) {
+        answer = c->ring.live;
     } else {
         answer = 0;
     }
     if ((s8)answer != 0) {
         fn_80133f44(m);
     }
-    m->x38 = 1;
+    m->priority = 1;
 }

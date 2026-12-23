@@ -12,22 +12,22 @@ void fn_8012cac8(RangedModule *m) {
     f32 d;
     f32 t;
 
-    d = m->base.host->health.x10;
+    d = m->base.host->health.dist2;
     if (d < 6.25f) {
         m->x48 = 1U;
-        m->base.x38 = 0;
+        m->base.priority = 0;
         return;
     }
     if ((m->x48 != 0) && (d < 25.0f)) {
-        m->base.x38 = 0;
+        m->base.priority = 0;
         return;
     }
     t = m->x44;
     if (t > 0.0f) {
-        m->x44 = t - m->base.control->frame_time;
-        m->base.x38 = 0;
+        m->x44 = t - m->base.manager->frame_time;
+        m->base.priority = 0;
         return;
     }
     m->x48 = 0U;
-    m->base.x38 = 0x3C;
+    m->base.priority = 0x3C;
 }

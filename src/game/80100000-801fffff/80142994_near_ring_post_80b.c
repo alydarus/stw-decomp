@@ -5,12 +5,12 @@
 extern char D_802FBAC8[];
 /* posts message 0x80 (argument -1) on the control ring and sets mode 1 */
 void fn_80142994(MeleeModule *host) {
-    struct Ring *r_ = (struct Ring *)((char *)host->base.control + 8);
+    struct Ring *r_ = (struct Ring *)((char *)host->base.manager + 8);
     struct Slot *s;
     s8 i_;
     s8 st_;
     s32 k_;
-    RING_POST((char *)host->base.control, 0x80, D_802FBAC8 + 0x172, s)
+    RING_POST((char *)host->base.manager, 0x80, D_802FBAC8 + 0x172, s)
     s->arg = -1.0f;
     s->flag = 1;
     host->state = 1;

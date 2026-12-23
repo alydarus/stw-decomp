@@ -10,8 +10,8 @@ void fn_80142d04(MeleeModule *m) {
 
     r = fn_800e9124(m->base.host);
     m->state = 6;
-    ((MeleeRing *)m->base.x30)->xb0 = r->x4;
-    ring = m->base.x30;
+    ((MeleeRing *)m->base.navigator)->xb0 = r->x4;
+    ring = (MeleeRing *)m->base.navigator;
     if (ring->xc8 != 3) {
         ring->xc8 = 2U;
     }

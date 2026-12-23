@@ -15,20 +15,20 @@ void fn_801315d0(CombatModule4e *m) {
     m->x4c.b0 = 0;
     m->x4c.b2 = 0;
     if (m->x48 > 0.0f) {
-        m->base.x38 = 0;
+        m->base.priority = 0;
         m->x4e = 3;
         return;
     }
     if (!m->x4c.b0) {
-        m->base.x38 = 0;
+        m->base.priority = 0;
         m->x4e = 0;
         return;
     }
     if (m->base.host->state30c.b2) {
-        m->base.x38 = 0x1F;
+        m->base.priority = 0x1F;
         m->x4e = 2;
         return;
     }
-    m->base.x38 = 0;
+    m->base.priority = 0;
     m->x4e = 1;
 }

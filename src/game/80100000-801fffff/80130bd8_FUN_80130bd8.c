@@ -12,20 +12,20 @@ typedef struct CombatModule4e {
 } CombatModule4e;
 void fn_80130bd8(CombatModule4e *m) {
     if (m->x48 > 0.0f) {
-        m->base.x38 = 0;
+        m->base.priority = 0;
         m->x4e = 3;
         return;
     }
     if (!m->x4c.b0) {
-        m->base.x38 = 0;
+        m->base.priority = 0;
         m->x4e = 0;
         return;
     }
     if (m->base.host->state30c.b2) {
-        m->base.x38 = 0x1F;
+        m->base.priority = 0x1F;
         m->x4e = 2;
         return;
     }
-    m->base.x38 = 0;
+    m->base.priority = 0;
     m->x4e = 1;
 }
