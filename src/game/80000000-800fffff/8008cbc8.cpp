@@ -1,4 +1,6 @@
 /* 8008cbc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008cbc8 */
+/* Navigator (character +0x450): goal, goal_region and busy as in 800350ec; owner is the character; height is added to y before the
+ * floor search; last_point ends the walk (800ecdbc). */
 //CPP
 #include "match/ctx.h"
 
@@ -58,19 +60,19 @@ struct O {
     s16 x62;
     char p64[0x6a - 0x64];
     s16 x6a;
-    u8 x6c;
+    u8 busy;
     char p6d[0x76 - 0x6d];
     F8 f76;
     F8 f77;
-    f32 x78;
+    f32 height;
     char p7c[0x8c - 0x7c];
-    Ob *x8c;
+    Ob *owner;
     int x90;
     char p94[0x98 - 0x94];
-    V4 x98;
-    s16 xa8;
-    bool xaa;
-    u8 xab;
+    V4 goal;
+    s16 goal_region;
+    bool last_point;
+    u8 active;
     bool xac;
     char pad[3];
     f32 xb0;
@@ -92,7 +94,7 @@ static inline void x19080(f32 x, f32 z, u32 *ix, u32 *iz) {
 
 static inline s16 xfeb50(O *o, const V4 &p) {
     D_8038f4f4.x13904++;
-    V4 v(p.x, p.y - (o->x78 + 0.5f), p.z);
+    V4 v(p.x, p.y - (o->height + 0.5f), p.z);
     u32 ix;
     u32 iz;
     x19080(v.x, v.z, &ix, &iz);
@@ -104,17 +106,17 @@ static inline s16 xfeb50(O *o, const V4 &p) {
 }
 
 extern "C" void fn_8008cbc8(O *o, const V4 *p, u8 f) {
-    o->xab = 1;
-    o->x98 = *p;
-    o->xaa = 0;
-    o->xa8 = xfeb50(o, Above((V4 *)p, o->x78));
+    o->active = 1;
+    o->goal = *p;
+    o->last_point = 0;
+    o->goal_region = xfeb50(o, Above((V4 *)p, o->height));
     o->xb0 = 0.0f;
     o->xac = !f;
-    o->x6c = 0;
+    o->busy = 0;
     o->f76.b6 = 0;
     o->f77.b0 = 0;
-    o->f76.b5 = o->x8c->f236.b7 != 0;
+    o->f76.b5 = o->owner->f236.b7 != 0;
     o->f76.b7 = 0;
-    fn_80049a7c(o->x8c);
+    fn_80049a7c(o->owner);
 }
 

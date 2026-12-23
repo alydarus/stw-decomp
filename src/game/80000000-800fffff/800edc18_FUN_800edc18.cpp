@@ -1,4 +1,5 @@
 /* 800edc18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800edc18__4WalkFP2V3biif */
+/* goal +0x4e8 and walking +0x4fb: the navigator at +0x450 as set by 8008cbc8; activity and activity_id: character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -27,15 +28,15 @@ struct Anim {
 };
 struct Actor {
     char p0[0x234];
-    u8 x234_80 : 1;
+    u8 airborne : 1;
     char p235[0x24c - 0x235];
-    Anim x24c;
+    Anim activity;
     char p24d[0x254 - 0x24d];
-    ActivityId x254;
+    ActivityId activity_id;
     char p258[0x4e8 - 0x258];
-    V3 x4e8;
+    V3 goal;
     char p4f4[0x4fb - 0x4f4];
-    u8 x4fb;
+    u8 walking;
 };
 extern "C" {
 extern int sda_m7030;
@@ -60,14 +61,14 @@ struct Walk {
 };
 u8 Walk::fn_800edc18(V3 *pos, bool stop, int kind, int arg, f32 f)
 {
-    if (actor->x234_80) return 0;
-    if (Changed(actor->x254)) {
+    if (actor->airborne) return 0;
+    if (Changed(actor->activity_id)) {
         if (state == 1) state = 0;
         else if (state == 3) state = 2;
     }
     if (state == 0) {
         Actor *a = actor;
-        if (a->x4fb && !a->x4e8.InBox(*pos, 0.1f)) a->x4fb = 0;
+        if (a->walking && !a->goal.InBox(*pos, 0.1f)) a->walking = 0;
         fn_80049058(a, kind, pos, 0.1f);
         state = 1;
     }
@@ -81,17 +82,17 @@ u8 Walk::fn_800edc18(V3 *pos, bool stop, int kind, int arg, f32 f)
             state = 4;
         } else {
             Actor *a = actor;
-            if (f > 9999.0f) fn_8001e79c(&a->x24c, -1);
-            else if (a->x24c.x0_20) fn_8001fe58(&a->x24c, f, 0);
+            if (f > 9999.0f) fn_8001e79c(&a->activity, -1);
+            else if (a->activity.x0_20) fn_8001fe58(&a->activity, f, 0);
             state = 3;
         }
     }
     if (state == 3) {
-        if (actor->x24c.x0_20) {
+        if (actor->activity.x0_20) {
             fn_80048e18(actor, arg);
             state = 4;
         }
     }
-    x0 = actor->x254;
+    x0 = actor->activity_id;
     return state == 4;
 }

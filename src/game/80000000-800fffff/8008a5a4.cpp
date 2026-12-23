@@ -14,8 +14,8 @@ struct V4 {
 };
 struct Hit { V4 p; V4 *n; char p14[6]; short id; char p1c[8]; };
 struct S8c { char p[0xa8]; f32 xa8; };
-struct O { char p[0x78]; f32 x78; char p7c[0x8c - 0x7c]; S8c *x8c; };
-struct Counters { char p0[0x13904]; u16 x13904, x13906; };
+struct O { char p[0x78]; f32 height; char p7c[0x8c - 0x7c]; S8c *x8c; };
+struct Counters { char p0[0x13904]; u16 tests, x13906; };
 extern Counters D_8038f4f4;
 extern "C" {
 extern int sda_m7538;
@@ -41,12 +41,12 @@ extern "C" u8 fn_8008a5a4(f32 k, const O *o, const V4 *from, const V4 *to, short
         }
         *cnt -= flag;
         if (sel) D_8038f4f4.x13906 += flag;
-        else D_8038f4f4.x13904 += flag;
+        else D_8038f4f4.tests += flag;
         if (!r) break;
         if (out.id != a && out.id != b) break;
         if (out.n->x * out.n->x + out.n->z * out.n->z < 0.5f) {} else break;
         c = out.p;
-        c.y += o->x78;
+        c.y += o->height;
         a = out.id;
     }
     return r;

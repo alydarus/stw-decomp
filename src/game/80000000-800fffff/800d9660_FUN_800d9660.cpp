@@ -1,22 +1,24 @@
 /* 800d9660 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d9660 */
+/* Rigid body of rigid_body.cpp (constructor 800d92b8, 0xa4 bytes). 800d906c blends the bone matrices of frame and frame + 1 at time;
+ * 800da11c draws the visible ones through models and skips those whose owner is off; 800d9660 starts mode 1, 2 (playing) and 4. */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef float f32;
 struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual u8 v6(); };
-struct O { char p0[8]; Obj *x8; char pc[0x14]; int x20; f32 x24; char p28[8]; int x30; char p34[0x20]; u8 x54; u8 x55; char p56[0x43]; u8 x99; };
+struct O { char p0[8]; Obj *body; char pc[0x14]; int frame; f32 time; char p28[8]; int mode; char p34[0x20]; u8 visible; u8 playing; char p56[0x43]; u8 x99; };
 extern "C" void fn_800d906c(O *);
 extern "C" void fn_800d9660(O *o) {
-    o->x20 = 0;
-    o->x24 = 0.0f;
-    o->x55 = 0;
-    o->x54 = 0;
+    o->frame = 0;
+    o->time = 0.0f;
+    o->playing = 0;
+    o->visible = 0;
     o->x99 = 1;
-    if (o->x8 && o->x8->v6()) o->x8->v5();
-    if (o->x30 == 1 || o->x30 == 2 || o->x30 == 4) {
-        o->x54 = 1;
-        if (o->x30 == 1 || o->x30 == 2) o->x55 = 1;
+    if (o->body && o->body->v6()) o->body->v5();
+    if (o->mode == 1 || o->mode == 2 || o->mode == 4) {
+        o->visible = 1;
+        if (o->mode == 1 || o->mode == 2) o->playing = 1;
     }
     fn_800d906c(o);
 }

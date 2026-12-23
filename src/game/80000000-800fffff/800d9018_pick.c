@@ -7,7 +7,7 @@ typedef struct RigidBody {    /* 0xa4 bytes, 800d92b8 */
     char p0[0x20];
     int frame;
     char p24[0x54 - 0x24];
-    u8 x54, x55;
+    u8 visible, playing;
     char p56[2];
     Matrix matrix;
     u8 has_matrix;
@@ -17,8 +17,8 @@ typedef struct RigidBody {    /* 0xa4 bytes, 800d92b8 */
 
 u8 fn_800d9018(RigidBody *body) {
     int both = 0;
-    if (body->x54) {
-        if (body->x55) both = 1;
+    if (body->visible) {
+        if (body->playing) both = 1;
     }
     if ((u8)both == 0) return body->frame != 0;
     return body->x99 ? 2 : 3;
