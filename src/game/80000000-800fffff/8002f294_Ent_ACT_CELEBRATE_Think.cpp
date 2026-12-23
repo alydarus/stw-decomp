@@ -1,4 +1,7 @@
-/* 8002f294 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002f294 */
+/* Ent_ACT_CELEBRATE_Think @ 8002f294  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 84 to 8026cafc, which builds the class of vtable 803141d8;
+   Xbox switch 138791, case 136d69, names type 84 ET_ACT_CELEBRATE.
+   Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 //CPP
 #include "match/ctx.h"
 
@@ -19,7 +22,7 @@ static inline void Finish(O *o) {
     fn_800666ac(o);
     if (!o->x1c.b6 && u->x53c == o) fn_800440ec(u, u->x554, 1);
 }
-extern "C" void fn_8002f294(O *o) {
+extern "C" void Ent_ACT_CELEBRATE_Think(O *o) {
     Anim *anim = &o->x20->x24c;
     if (anim->x0.b5 || anim->x0.b6) {
         if (!o->x5c) {

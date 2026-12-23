@@ -1,4 +1,5 @@
-/* 8002cc38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002cc38 */
+/* 8002cc38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002cc38; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Character.carried_object (+0x2d0) */
 //CPP
 #include "match/ctx.h"
 
@@ -34,7 +35,7 @@ struct Character {
     Activity activity;      /* the running one, in a slot of 0x80 bytes */
     char p25c[0x2cc - 0x25c];
     char p2cc[0x2d0 - 0x2cc];
-    u32 x2d0;
+    u32 carried_object;
 };
 struct PlayerInput {
     char p0[0x20 - 0x0];
@@ -47,6 +48,6 @@ extern Battle D_804575a0;
 extern "C" int fn_80049924(Character *, int);
 extern "C" int fn_8002cc38(PlayerInput *in) {
     Character *c = in->owner;
-    if (c->activity.x0.b6 && PressedB2(in->pad) && c->x2d0 && !D_804575a0.x0) return fn_80049924(c, 0);
+    if (c->activity.x0.b6 && PressedB2(in->pad) && c->carried_object && !D_804575a0.x0) return fn_80049924(c, 0);
     return 0;
 }

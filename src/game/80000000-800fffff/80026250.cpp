@@ -1,4 +1,5 @@
-/* 80026250 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Test__4BlowFUc */
+/* 80026250 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Test__4BlowFUc; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Character.flags234 */
 //CPP
 #include "match/ctx.h"
 
@@ -49,7 +50,7 @@ struct Fighter {
     char p190[0x1ac - 0x190];
     int move;
     char p1b0[0x234 - 0x1b0];
-    Bits x234;
+    Bits flags234;
     char p235[0x24c - 0x235];
     Activity activity;
     char p24e[0x570 - 0x24e];
@@ -155,7 +156,7 @@ u8 Blow::Test(u8 flags) {
         else other = 0;
         if (!other) break;
         if (HasHit(other)) continue;
-        if (other->x234.b1 && fighter->move != 0x40 && fighter->move != 0x4b) continue;
+        if (other->flags234.b1 && fighter->move != 0x40 && fighter->move != 0x4b) continue;
         int where;
         if (other->model && hitCount < MOST && fn_80047eac(other, &points, &where, fighter)) {
             touched = 1;
@@ -166,7 +167,7 @@ u8 Blow::Test(u8 flags) {
                 fn_8004ac08(fighter, other);
                 Activity *activity = &other->activity;
                 activity->End();
-                if (other->x234.b0) fn_80020d5c(activity, fighter, 0xf, 0);
+                if (other->flags234.b0) fn_80020d5c(activity, fighter, 0xf, 0);
                 else fn_80021268(activity);
                 if (fighter->type == 0 || other->type == 0) fn_80051ea0(other, fighter);
             } else {

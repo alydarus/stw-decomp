@@ -1,9 +1,11 @@
-/* 80028954 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80028954 */
+/* 80028954 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80028954; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names: Activity.owner (w6_types.h); char_type of include/include/character_generated.h; target: the second character of the activity, +0x18
+   as in 8002488c and 80026788; +0x1c4 is set only when the yaw changes, yawChanged as in 8001e0f4 */
 //CPP
 #include "match/ctx.h"
 
 
-/* Turns x4 towards the direction from x18 to the point returned by 80029318, at most TurnStep() per call, and sets x1c4 when
+/* Turns the owner towards the direction from target to the point returned by 80029318, at most TurnStep() per call, and sets yawChanged when
  * the angle changed. Xbox twin: 0x71960, same statement order.
  * TurnStep(): the member of the same name and the same four uses as in the exact 801c8d60 (0x10 of the object at 0x310 of the
  * actor, times the frame time, times 4). The limit is not kept in a variable: the Xbox build multiplies the rate by -4 for the
@@ -30,17 +32,17 @@ struct E {
     char p20[0x50 - 0x20];
     f32 yaw;
     char p54[0xc4 - 0x54];
-    int xc4;
+    int char_type;
     char pc8[0x1c4 - 0xc8];
-    u8 x1c4;
+    u8 yawChanged;
     char p1c5[0x310 - 0x1c5];
     Turn *turn;
 };
 struct O {
     char p0[4];
-    E *x4;
+    E *owner;
     char p8[0x18 - 8];
-    E *x18;
+    E *target;
 };
 extern "C" {
 void fn_80029318(O *, V3 *, int);
@@ -53,14 +55,14 @@ void fn_80028954(O *o, int k)
 {
     V3 v;
     fn_80029318(o, &v, k);
-    f32 a = fn_802d1ea0(v.x - o->x18->pos.x, v.z - o->x18->pos.z);
-    E *e = o->x4;
-    if (e->xc4 == 0x2f) a -= 2.3561945f;
+    f32 a = fn_802d1ea0(v.x - o->target->pos.x, v.z - o->target->pos.z);
+    E *e = o->owner;
+    if (e->char_type == 0x2f) a -= 2.3561945f;
     f32 c = e->yaw;
     f32 d = Wrap(a - c);
     if (d < -e->turn->TurnStep()) d = -e->turn->TurnStep();
     else if (d > e->turn->TurnStep()) d = e->turn->TurnStep();
     f32 r = Wrap(d + c);
-    if (c != r) e->x1c4 = 1;
+    if (c != r) e->yawChanged = 1;
     e->yaw = r;
 }

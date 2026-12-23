@@ -1,4 +1,5 @@
-/* 80025c0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Reaction_80311b84FP9CharacteriP3HitPC5Place */
+/* 80025c0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Reaction_80311b84FP9CharacteriP3HitPC5Place; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* field names from include/include/character_generated.h and health_generated.h: Character.flags235, Character.flags239 */
 //CPP
 #include "match/ctx.h"
 
@@ -7,9 +8,9 @@ typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Character {
     char p0[0x235 - 0x0];
-    Bits x235;
+    Bits flags235;
     char p236[0x239 - 0x236];
-    Bits x239;
+    Bits flags239;
 };
 struct Hit;
 struct Place;
@@ -28,7 +29,7 @@ struct Reaction_80311bac : HitBase {
     char p49[0x6c - 0x49];
     Reaction_80311bac(Character *c, int id, Hit *hit, const Place *place) : HitBase(c, id, hit, place) {
         x48.b7 = 0;
-        c->x235.b2 = 0;
+        c->flags235.b2 = 0;
     }
     virtual void v0();
 };
@@ -40,5 +41,5 @@ struct Reaction_80311b84 : Reaction_80311bac {
 };
 Reaction_80311b84::Reaction_80311b84(Character *c, int id, Hit *hit, const Place *place)
     : Reaction_80311bac(c, id, hit, place), x6c(0) {
-    c->x239.b3 = 0;
+    c->flags239.b3 = 0;
 }

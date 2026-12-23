@@ -1,8 +1,11 @@
-/* 8002fe84 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002fe84 */
+/* Ent_ACT_PATROL_vm73 @ 8002fe84  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 13 to 80269db4, which builds the class of vtable 80313ca8;
+   Xbox switch 138791, case 136457, names type 13 ET_ACT_PATROL.
+   vm73: slot +0x124 of that table. */
 //CPP
 #include "match/ctx.h"
 
-/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
+/* other class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct CharacterBody {
@@ -23,7 +26,7 @@ struct Character {
     u8 x4fb;
 };
 /* vtable 80313ca8 */
-struct Order_80313ca8 {
+struct Ent_ACT_PATROL {
     char p0[0x20 - 0x0];
     Character *owner;
 };
@@ -50,7 +53,7 @@ static inline void SetIdle(Character *c) {
     c->x2d8 = 211;
     c->x2dc = 0;
 }
-extern "C" void fn_8002fe84(Order_80313ca8 *o) {
+extern "C" void Ent_ACT_PATROL_vm73(Ent_ACT_PATROL *o) {
     RemoveBody(o->owner);
     SetIdle(o->owner);
 }

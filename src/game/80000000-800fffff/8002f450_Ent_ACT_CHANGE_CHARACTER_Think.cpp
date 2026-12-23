@@ -1,4 +1,7 @@
-/* 8002f450 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002f450 */
+/* Ent_ACT_CHANGE_CHARACTER_Think @ 8002f450  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 205 to 80271990, which builds the class of vtable 8031408c;
+   Xbox switch 138791, case 137f0c, names type 205 ET_ACT_CHANGE_CHARACTER.
+   Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 //CPP
 #include "match/ctx.h"
 
@@ -20,7 +23,7 @@ static inline void Finish(O *o) {
     fn_800666ac(o);
     if (!o->x1c.b6 && u->x53c == o) fn_800440ec(u, u->x554, 1);
 }
-extern "C" void fn_8002f450(O *o) {
+extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(O *o) {
     Unit *u = o->x20;
     Anim *anim = &u->x24c;
     if (u->x24c.x0.b5) {

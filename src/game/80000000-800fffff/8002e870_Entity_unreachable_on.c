@@ -1,4 +1,6 @@
-/* fn_8002e840 @ 8002e840 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* Entity_unreachable_on @ 8002e870 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* default of slot +0x06c of the entity class table 80314708 (include/include/entity_iface_803145bc.h). The name is the
+   event text ".unreachable_on" it hands to 80066a28, which is empty in this build. The preceding strings are in DOL pool order from 802df928. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802df928[] = {
@@ -47,10 +49,11 @@ static const char *const pre_802df928[] = {
 ".limit_down",
 ".limiter_limit_up",
 ".limiter_limit_down",
-".remove"
+".remove",
+".unreachable_on"
 };
 
-void fn_80066a28(int, int, int);
-void fn_8002e840(int a0, int a1) {
-    fn_80066a28(a0, ((int)".remove"), a1);
+void fn_80066a28(void *, const char *, int);
+void Entity_unreachable_on(void *entity, int arg) {
+    fn_80066a28(entity, ".unreachable_on", arg);
 }

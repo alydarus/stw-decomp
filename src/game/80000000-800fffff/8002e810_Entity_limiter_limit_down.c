@@ -1,4 +1,6 @@
-/* fn_8002e7b0 @ 8002e7b0 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* Entity_limiter_limit_down @ 8002e810 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* default of slot +0x064 of the entity class table 80314708 (include/include/entity_iface_803145bc.h). The name is the
+   event text ".limiter_limit_down" it hands to 80066a28, which is empty in this build. The preceding strings are in DOL pool order from 802df928. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802df928[] = {
@@ -44,10 +46,12 @@ static const char *const pre_802df928[] = {
 ".ladder_up",
 ".ladder_down",
 ".limit_up",
-".limit_down"
+".limit_down",
+".limiter_limit_up",
+".limiter_limit_down"
 };
 
-void fn_80066a28(int, int, int);
-void fn_8002e7b0(int a0, int a1) {
-    fn_80066a28(a0, ((int)".limit_down"), a1);
+void fn_80066a28(void *, const char *, int);
+void Entity_limiter_limit_down(void *entity, int arg) {
+    fn_80066a28(entity, ".limiter_limit_down", arg);
 }

@@ -1,22 +1,25 @@
-/* 8002f0a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8002f0a4 */
+/* Ent_ACT_WAIT_FOR_INTERACTION_vm65 @ 8002f0a4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* class: the loader switch of 80067ad0 sends entity type 196 to 802712c4, which builds the class of vtable 80314324;
+   Xbox switch 138791, case 137d89, names type 196 ET_ACT_WAIT_FOR_INTERACTION.
+   vm65: slot +0x104 of that table. */
 //CPP
 #include "match/ctx.h"
 
-/* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
+/* other class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Order_80314324;
+struct Ent_ACT_WAIT_FOR_INTERACTION;
 struct Character {
     char p0[0x239 - 0x0];
     Bits x239;
     char p23a[0x53c - 0x23a];
-    Order_80314324 *order;
+    Ent_ACT_WAIT_FOR_INTERACTION *order;
     char p540[0x554 - 0x540];
     int x554;
 };
 /* vtable 80314324 */
-struct Order_80314324 {
+struct Ent_ACT_WAIT_FOR_INTERACTION {
     char p0[0x1c - 0x0];
     Bits x1c;
     char p1d[0x20 - 0x1d];
@@ -26,10 +29,10 @@ struct Order_80314324 {
 };
 extern "C" {
 void fn_800440ec(Character *, int, int);
-void fn_800666ac(Order_80314324 *);
+void fn_800666ac(Ent_ACT_WAIT_FOR_INTERACTION *);
 }
 /* the order ends: its owner goes on to the next one. Finish() in exact 8002f450 is the same code inlined */
-extern "C" void fn_8002f0a4(Order_80314324 *o) {
+extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm65(Ent_ACT_WAIT_FOR_INTERACTION *o) {
     o->x1c.b6 = 0;
     Character *c = o->owner;
     if (o->x50) c->x239.b4 = 1;
