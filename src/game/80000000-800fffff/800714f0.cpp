@@ -1,4 +1,5 @@
-/* 800714f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800714f0 */
+/* 800714f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800714f0; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Character::flags233 (+0x233) and Character::activity (+0x24c) from include/include/character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -57,7 +58,7 @@ struct V4 {
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct State { Bits x0, x1; };
 struct Character {
-    char p0[0x14]; V4 pos; char p24[0x233 - 0x24]; Bits x233; char p234[0x24c - 0x234]; State x24c;
+    char p0[0x14]; V4 pos; char p24[0x233 - 0x24]; Bits flags233; char p234[0x24c - 0x234]; State activity;
     char p24e[0x61c - 0x24e]; Character *next;
 };
 struct Cell { char p0[0x100]; Character *first; char p104[0x110 - 0x104]; };
@@ -88,11 +89,11 @@ void fn_800714f0(Grid *g, const V4 *p, u32 damage, const V4 *way, u8 loud, Chara
             for (Character *e = g->cells[i][j].first; e; e = e->next) {
                 if (spare && e == by) continue;
                 f32 dist = (e->pos - *p).Length();
-                if (!e->x233.b3 && dist < r) {
+                if (!e->flags233.b3 && dist < r) {
                     if (damage) {
                         fn_8004e974(e, p, way, loud, by, 1, r, dist, damage);
                     } else {
-                        State &s = e->x24c;
+                        State &s = e->activity;
                         s.x0.b1 = 1;
                         s.x0.b4 = 1;
                         s.x1.b3 = 1;

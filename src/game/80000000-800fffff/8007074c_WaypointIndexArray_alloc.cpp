@@ -1,4 +1,6 @@
-/* 8007074c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8007074c */
+/* 8007074c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WaypointIndexArray_alloc; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Allocator for "waypoint indices" array (DOL 0x802eeaca in grid_element_load.cpp, DOL 0x803174e8), called by 80070064.cpp;
+   sibling of PlaneArray_alloc (80070680) and U16Array_alloc (800706f4). */
 //CPP
 #include "match/ctx.h"
 
@@ -39,4 +41,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_8007074c(Array<Element_800707c0> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void WaypointIndexArray_alloc(Array<Element_800707c0> *a, u32 n, const char *name) { a->Allocate(n, name); }

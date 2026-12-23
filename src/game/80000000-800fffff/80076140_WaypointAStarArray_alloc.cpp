@@ -1,4 +1,5 @@
-/* 800760cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800760cc */
+/* 80076140 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WaypointAStarArray_alloc; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Allocator for "waypoint A* info" array (DOL 0x802efa6d in a_star_load.cpp, DOL 0x80317550), called by 80075524.cpp. */
 //CPP
 #include "match/ctx.h"
 
@@ -30,10 +31,7 @@ static const char *earlierText[9] = {
     "ladder indices",
 };
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_80317550, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Element_80076478 {
-    char p0[0xc];
-    Element_80076478();    /* 0x80076478 */
-};
+struct Element { char p0[0x2c]; };
 /* owned array: pointer and element count */
 template <class T> struct Array {
     T *data;
@@ -44,4 +42,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void fn_800760cc(Array<Element_80076478> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void WaypointAStarArray_alloc(Array<Element> *a, u32 n, const char *name) { a->Allocate(n, name); }

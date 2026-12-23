@@ -1,9 +1,10 @@
-/* 80074d50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80074d50 */
+/* 80074d50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80074d50; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Sections ring-buffer state machine at D_80361984: state (+0x4c) from sibling ctor 80075334.cpp,
+   current section (+0x40) returned by 80075154, readIdx (+0x44) paired with writeIdx (+0x48) in 80074d18_ring_push_int.c. */
 //CPP
 #include "match/ctx.h"
 
-#include "match/ctx.h"
-struct V {
+struct Section {
     virtual void d0();
     virtual void vC();
     virtual bool v10();
@@ -11,16 +12,16 @@ struct V {
     virtual void v18();
     virtual int v1c();
 };
-struct O {
+struct Sections {
     char p0[0x40];
-    V *x40;
-    int x44;
-    char p48[4];
-    int x4c;
+    Section *current;
+    int readIdx;
+    int writeIdx;
+    int state;
 };
-extern "C" V *fn_80074f28(O *, int);
-extern "C" void fn_8007515c(O *, int);
-extern "C" void fn_80075218(O *, int);
+extern "C" Section *fn_80074f28(Sections *, int);
+extern "C" void fn_8007515c(Sections *, int);
+extern "C" void fn_80075218(Sections *, int);
 extern "C" void fn_800894e0(void);
 extern "C" void fn_800894ec(void);
 extern "C" void fn_8007d1b8(void *);
@@ -28,40 +29,40 @@ extern "C" void fn_8007d1b4(void *);
 extern "C" void fn_80008d10(int);
 extern "C" void fn_80007678(int);
 extern "C" char D_80365d8c[];
-extern "C" int fn_80074d50(O *o);
-int fn_80074d50(O *o) {
+extern "C" int fn_80074d50(Sections *o);
+int fn_80074d50(Sections *o) {
     int last = -1;
-    while (o->x4c != last) {
-        last = o->x4c;
+    while (o->state != last) {
+        last = o->state;
         switch (last) {
         case 0:
-            o->x44++;
-            o->x44 %= 16;
-            o->x40 = fn_80074f28(o, o->x44 % 16);
-            if (!o->x40) return 0;
-            o->x4c = 1;
+            o->readIdx++;
+            o->readIdx %= 16;
+            o->current = fn_80074f28(o, o->readIdx % 16);
+            if (!o->current) return 0;
+            o->state = 1;
             break;
         case 1:
-            fn_8007515c(o, o->x40->v1c());
+            fn_8007515c(o, o->current->v1c());
             fn_800894e0();
-            o->x40->vC();
+            o->current->vC();
             fn_8007d1b8(D_80365d8c);
             fn_800894ec();
-            o->x4c = 2;
+            o->state = 2;
             break;
         case 2:
-            if (!o->x40->v10()) o->x4c = 3;
+            if (!o->current->v10()) o->state = 3;
             break;
         case 3:
-            if (!o->x40->v14()) o->x4c = 4;
+            if (!o->current->v14()) o->state = 4;
             break;
         case 4:
             fn_8007d1b4(D_80365d8c);
-            o->x40->v18();
+            o->current->v18();
             fn_80008d10(1);
             fn_80007678(0x4000);
-            fn_80075218(o, o->x40->v1c());
-            o->x4c = 0;
+            fn_80075218(o, o->current->v1c());
+            o->state = 0;
             break;
         }
     }

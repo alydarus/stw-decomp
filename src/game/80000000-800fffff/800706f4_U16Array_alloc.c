@@ -1,4 +1,6 @@
-/* U16Array_alloc @ 800706f4 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* U16Array_alloc @ 800706f4 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* U16Array { data, count } layout matches sibling 80070680_PlaneArray_alloc.cpp (Array<T>) and caller 800701d4.cpp
+   in the same grid_element_load.cpp unit (DOL string 0x803174e8). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_802ee958[] = {
@@ -27,10 +29,15 @@ static const char *const pre_802ee958[] = {
 "GC_HW2_Release_Prefix.h"
 };
 
+typedef struct U16Array {
+    u16 *data;
+    u32 count;
+} U16Array;
+
 extern char D_803174E8[];
-int fn_80268b30(int, int, int, int, int);
-void fn_800706f4(int a0, int a1) {
-    int c0 = fn_80268b30((a1 << 1), ((int)D_803174E8), ((int)"GC_HW2_Release_Prefix.h"), 56, 4);
-    (*(int *)(a0)) = c0;
-    (*(int *)((char *)a0 + 0x4)) = a1;
+u16 *fn_80268b30(u32, const char *, const char *, int, int);
+void fn_800706f4(U16Array *a0, u32 a1, const char *name) {
+    u16 *c0 = fn_80268b30((a1 << 1), D_803174E8, "GC_HW2_Release_Prefix.h", 56, 4);
+    a0->data = c0;
+    a0->count = a1;
 }

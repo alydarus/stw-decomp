@@ -1,4 +1,5 @@
-/* fn_80071b28 @ 80071b28  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon) */
+/* fn_80071b28 @ 80071b28  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon); polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Cell::heights at +0x98 from sibling 80071118.cpp. */
 #include "match/ctx.h"
 
 typedef struct {
@@ -9,14 +10,15 @@ typedef struct {
 
 typedef struct {
     char p[0x98];
-    char x98[0x110 - 0x98];
+    f32 heights[26]; /* leading word and 25 samples, see 80070934 */
+    char p100[0x10];
 } Cell;
 
 typedef struct {
     Cell cells[40][40];
 } Grid;
 
-extern f32 fn_80070ae8(void *, int, int, void *, f32, f32);
+extern f32 fn_80070ae8(f32 *, int, int, void *, f32, f32);
 
 static inline void grid_coords(const V3 *p, u32 *cx, u32 *cz, u32 *sx, u32 *sz, f32 *tx, f32 *tz) {
     f32 gx = 320.0f + p->x;
@@ -39,6 +41,6 @@ Cell *fn_80071b28(Grid *g, const V3 *p, void *a2, f32 *out) {
     Cell *c;
     grid_coords(p, &cx, &cz, &sx, &sz, &tx, &tz);
     c = &g->cells[cx][cz];
-    *out = fn_80070ae8(c->x98, sx, sz, a2, tx, tz);
+    *out = fn_80070ae8(c->heights, sx, sz, a2, tx, tz);
     return c;
 }

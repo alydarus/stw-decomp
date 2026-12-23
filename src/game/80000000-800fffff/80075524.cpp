@@ -1,7 +1,5 @@
-/* 80075524 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80075524 */
+/* 80075524 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80075524; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 #pragma exceptions off
 typedef unsigned char u8;
@@ -61,11 +59,15 @@ void fn_80007fb4(WStr *, int);
 }
 struct Level { char p0[0x24]; char name[1]; };
 struct Link { int to; f32 cost; int c; };
-extern "C" void fn_800760cc(Link **, int, int);
+/* 800760cc, 8007627c and 80076140 store both the pointer and the count.
+   At 80075a38 r5 is the null name. The other two calls pass string labels. */
+template <class T> struct Array { T *data; u32 count; };
+struct Element;
+extern "C" void WaypointLinkArray_alloc(Array<Link> *, u32, const char *);
 struct V4 { f32 x, y, z, w; };
-struct Waypoint { V4 pos; Link *links; int x14; short x18; char p1a[2]; int x1c;
-    void Set(u32 j, int to, f32 cost) { links[j].to = to; links[j].cost = cost; }
-    void Alloc(int n) { fn_800760cc(&links, n, 0); }
+struct Waypoint { V4 pos; Array<Link> links; short x18; char p1a[2]; int x1c;
+    void Set(u32 j, int to, f32 cost) { links.data[j].to = to; links.data[j].cost = cost; }
+    void Alloc(int n) { WaypointLinkArray_alloc(&links, n, 0); }
 };
 extern "C" {
 Level *fn_80075154(char *);
@@ -74,8 +76,8 @@ void *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void *memcpy(void *, const void *, u32);
 void fn_8007bad8(const char *, ...);
-void fn_8007627c(Waypoint **, int, char *);
-void fn_80076140(void *, int, char *);
+void WaypointArray_alloc(Array<Waypoint> *, u32, const char *);
+void WaypointAStarArray_alloc(Array<Element> *, u32, const char *);
 void fn_800dca48(void *);
 void fn_8008d3a4(void);
 }
@@ -83,8 +85,8 @@ extern char D_80361984[];
 extern char D_80317550[];
 extern void *sda_m7340;
 extern int sda_m74c8;
-extern Waypoint *sda_m733c;
-extern char sda_m73c0[8];
+extern Array<Waypoint> sda_m733c;
+extern Array<Element> sda_m73c0;
 extern char sda_m70d8[8];
 static const char *const pre_802ef8b8[] = {
 "PIXEL_FORMAT_555 ",
@@ -125,7 +127,7 @@ static inline void OpenFile(PackedFile *f, const char *path) {
     f->Open(fn_80008ab0(&s), 0);
     fn_80007fb4(&s, -1);
 }
-static inline Waypoint *GetWaypoint(int i) { return &sda_m733c[i]; }
+static inline Waypoint *GetWaypoint(int i) { return &sda_m733c.data[i]; }
 static inline u32 Sw(u32 x) { return ((x & 0xff) << 24) | ((x & 0xff00) << 8) | ((x & 0xff0000) >> 8) | ((x & 0xff000000) >> 24); }
 static inline void Swap(void *p) { *(u32 *)p = Sw(*(u32 *)p); }
 extern "C" void fn_80075524(void) {
@@ -168,8 +170,8 @@ extern "C" void fn_80075524(void) {
         Swap(&sda_m74c8);
         Swap(&count);
         p += 5;
-        fn_8007627c(&sda_m733c, count, "waypoints");
-        fn_80076140(sda_m73c0, count, "waypoint A* info");
+        WaypointArray_alloc(&sda_m733c, count, "waypoints");
+        WaypointAStarArray_alloc(&sda_m73c0, count, "waypoint A* info");
         for (int i = 0; i < count; i++) {
             V4 v;
             v.x = ((f32 *)p)[0];
@@ -180,13 +182,13 @@ extern "C" void fn_80075524(void) {
             Swap(&v.y);
             Swap(&v.z);
             Swap(&v.w);
-            sda_m733c[i].pos = v;
+            sda_m733c.data[i].pos = v;
             flags = p[4];
             Swap(&flags);
-            sda_m733c[i].x18 = flags;
+            sda_m733c.data[i].x18 = flags;
             zone = p[5];
             Swap(&zone);
-            sda_m733c[i].x1c = zone;
+            sda_m733c.data[i].x1c = zone;
             p += 6;
         }
         total = 0;
@@ -194,7 +196,7 @@ extern "C" void fn_80075524(void) {
             int j;
             n = *p++;
             Swap(&n);
-            if (n == 0) fn_8007bad8("Waypoint:%d is unable to see any other waypoints\012%3.3f %3.3f %3.3f\012\012", i, sda_m733c[i].pos.x, sda_m733c[i].pos.y, sda_m733c[i].pos.z);
+            if (n == 0) fn_8007bad8("Waypoint:%d is unable to see any other waypoints\012%3.3f %3.3f %3.3f\012\012", i, sda_m733c.data[i].pos.x, sda_m733c.data[i].pos.y, sda_m733c.data[i].pos.z);
             total += n;
             GetWaypoint(i)->Alloc(n + 1);
             for (j = 0; j < n; j++) {
@@ -205,9 +207,9 @@ extern "C" void fn_80075524(void) {
                 Swap(&to);
                 Swap(&cost);
                 Swap(&c);
-                sda_m733c[i].Set(j, to, cost);
+                sda_m733c.data[i].Set(j, to, cost);
             }
-            sda_m733c[i].Set(n, -1, 0.0f);
+            sda_m733c.data[i].Set(n, -1, 0.0f);
         }
         file.Close();
         fn_80268d78(buf);

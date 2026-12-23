@@ -1,8 +1,41 @@
-/* 80073fb8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80073fb8 */
-#include "match/ctx.h"
+/* 80073fb8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80073fb8; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
 #include "match/ctx.h"
 /* clearing loop is a small inline: the DOL keeps one zero for the stores and copies it into the index (0x800740ac) */
-/* call order confirmed by the Xbox twin FUN_0010f3e0 ("Memory usage after freeing level") */
+/* call order confirmed by the Xbox twin FUN_0010f3e0 ("Memory usage after freeing level"); string at DOL 0x802ef12c
+   (0x802eece8 + 0x444) in std_level.cpp's string pool (same pool as 800731bc.cpp). */
+static const char *const pre_802eece8[] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+    "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
+    "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/",
+    "Start of level loading",
+    "Hard reload checkpoint",
+    "After sprite manager init",
+    "After loading level display data",
+    "After battle data init",
+    "GC_HW2_Release_Prefix.h",
+    "After loading environment",
+    "APP_ps2font",
+    "After installing font",
+    "After loading UI",
+    "ui_page1", "ui_page2", "ui_page3",
+    "After loading level SFX",
+    "After setting up weapon trails",
+    "After initialising big anims",
+    "Globals",
+    "After installing global text database",
+    "After initialising waypoint indices",
+    "After initialising waypoints",
+    "After active characters initialised",
+    "After initialising entity-related waypoints",
+    "After loading tutorial manager",
+    "After initialising UI",
+    "After initialising in-game menu",
+    "After entire level loaded",
+};
 typedef unsigned char u8;
 typedef struct Pool { char p0[0x100]; int used, reserved; } Pool;
 typedef struct World { char p0[0xbc]; Pool *pool; } World;
@@ -27,11 +60,13 @@ extern char D_803d5988[];
 extern char D_803c1e58[];
 extern Entry D_803a314c[];
 extern int sda_m7790;
-extern void *sda_m7538;
+typedef struct Environment Environment;
+extern Environment *sda_m7538;
 extern char D_803c6124[];
 extern char D_803c1b50[];
 extern char D_803a871c[];
-extern void *sda_m7504;
+typedef struct UserInterface UserInterface;
+extern UserInterface *sda_m7504;
 extern char D_803a8210[];
 extern char D_80361bf8[];
 extern void *sda_m69c0;
@@ -42,7 +77,6 @@ extern char D_80448bc0[];
 extern float D_80360434[];
 extern char D_80447ecc[];
 extern char D_803d843c[];
-extern char D_802eece8[];
 extern void fn_8007d1bc(char *);
 extern void fn_801aefe0(MemStat *);
 extern void fn_801efbec(void);
@@ -68,10 +102,10 @@ extern void fn_800718a0(void *);
 extern void fn_800754f0(void);
 extern void fn_80146f80(char *);
 extern void fn_800bdc94(void *);
-extern void fn_80070fac(void *, int);
+extern Environment *Environment_dtor(Environment *, s16);
 extern void fn_80125050(char *);
 extern void fn_80076858(char *);
-extern void fn_8007475c(void *, int);
+extern UserInterface *UserInterface_dtor(UserInterface *, s16);
 extern void fn_8007190c(void *);
 extern void fn_800767ac(char *);
 extern void fn_801ab6e4(void *);
@@ -131,10 +165,10 @@ void fn_80073fb8(Level *level)
   fn_800bdc94(sda_m7504);
   if (!level->keep)
   {
-    fn_80070fac(sda_m7538, 1);
+    Environment_dtor(sda_m7538, 1);
     fn_80125050(D_803a8210);
     fn_80076858(D_80361bf8);
-    fn_8007475c(sda_m7504, 1);
+    UserInterface_dtor(sda_m7504, 1);
     sda_m7504 = 0;
   }
   else
@@ -156,7 +190,7 @@ void fn_80073fb8(Level *level)
   fn_801586a0();
   fn_8023ea40(D_80447ecc);
   fn_80205f58(D_803d843c);
-  fn_8007bad8(D_802eece8 + 0x444);
+  fn_8007bad8("Memory usage after freeing level:\n");
   fn_80268f30();
 }
 
