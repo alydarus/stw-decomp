@@ -1,4 +1,4 @@
-/* fn_8027e3a0 @ 8027e3a0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_8027e3a0 @ 8027e3a0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
    AI-generated. Steps one particle whose handle is live (bit 0x40000000 of +0x18): position += velocity * dt in
    its buffer slot; with spin, the angle advances (wrapping above 255) and is rounded into the slot's byte at
    +0x180, the velocity is damped in x/z by 0.9 and pulled down by 9.82 * g; when the life runs out the slot word
@@ -9,6 +9,8 @@
    - The handle keeps the entry address with flag 0x40000000 (rlwinm ..,0,2,0 clears it before each use).
    Constants checked in the DOL: 255.0f r2-0x2c70, 0.0f r2-0x2c90, 0.5f r2-0x2c80, 0.9f r2-0x2c6c, 9.82f r2-0x2c68;
    g is the sdata float at r13-0x7524. */
+/* GC 8027e3a0 wraps the particle angle by 255, rounds it and stores the result in the
+   indexed byte at buffer +0x180. 8027b080 confirms the array follows the 16 colours. */
 #include "match/ctx.h"
 
 struct V3 {
@@ -35,7 +37,7 @@ struct Buffer {
     Slot slot[16];
     int x100[16];
     u8 x140[16][4];
-    u8 x180[16];
+    u8 angle[16];
 };
 
 struct Entry {
@@ -75,7 +77,7 @@ extern "C" int fn_8027e3a0(Particle *p, u8 spin, System *s, f32 dt)
             if (n > 255.0f)
                 p->ang -= 255.0f;
             f32 a = p->ang;
-            e->buf->x180[e->idx] = a >= 0.0f ? (int)(0.5f + a) : (int)(a - 0.5f);
+            e->buf->angle[e->idx] = a >= 0.0f ? (int)(0.5f + a) : (int)(a - 0.5f);
             V3 v = p->vel;
             v.x *= 0.9f;
             v.z *= 0.9f;

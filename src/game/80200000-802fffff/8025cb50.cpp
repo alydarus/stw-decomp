@@ -1,7 +1,7 @@
-/* 8025cb50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8025cb50 */
+/* 8025cb50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8025cb50; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 8025cd3c stores the owner at Trail +0x38 and the position at +0x20. 8025c7a8 passes
+   the trail here for the goal calculation. GC 8025cd04 stores the incoming f31 as out->w without setting it. */
 //CPP
-#include "match/ctx.h"
-
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;
@@ -51,15 +51,20 @@ struct A { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
     virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
     virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual V4 *s36();
     char p4[0x14 - 4]; V4 pos; char p24[0x58 - 0x24]; V4 old; };
-struct O { char p[0x20]; V4 pos; char p2c[0x38 - 0x30]; A *x38; };
+struct Trail {
+    char p0[0x20];
+    V4 pos;
+    char p30[8];
+    A *owner;
+};
 extern "C" f32 sda13_m8000;
-extern "C" void fn_8025cb50(O *o, V4 *out, f32 t);
-void fn_8025cb50(O *o, V4 *out, f32 t)
+extern "C" void fn_8025cb50(Trail *trail, V4 *out, f32 t);
+void fn_8025cb50(Trail *trail, V4 *out, f32 t)
 {
     f32 w;
-    V4 pp = *o->x38->s36();
-    V4 d = o->pos - pp;
-    V4 s = (o->x38->pos - o->x38->old) * sda13_m8000;
+    V4 pp = *trail->owner->s36();
+    V4 d = trail->pos - pp;
+    V4 s = (trail->owner->pos - trail->owner->old) * sda13_m8000;
     d.z = d.x * d.x + d.y * d.y + d.z * d.z;
     f32 len = My_sqrtf(d.z) / t;
     s.x *= len;

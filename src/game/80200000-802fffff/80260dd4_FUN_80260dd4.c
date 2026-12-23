@@ -1,23 +1,30 @@
-/* FUN_80260dd4 @ 80260dd4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80260dd4 @ 80260dd4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80260b20 allocates ents and live (see 802610f4), pairs 80261bf4 with the array and passes
+   the host to 80260fe4. 802c2f6c is __destroy_new_array. */
 #include "match/ctx.h"
-extern char D_80261BF4[];
-s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
-M2C_UNK fn_80199f24(char *);
 
-void fn_80260dd4(char *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
+typedef struct Ent Ent;
+typedef struct {
+    char p0[0xc];
+    Ent *ents;
+    Ent **live;
+    char host[0x1c];
+} Pool;
 
-    temp_r3 = M2C_FIELD(arg0, u32 *, 0xC);
-    if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_80261BF4));
-        M2C_FIELD(arg0, u32 *, 0xC) = 0U;
+void *fn_80261bf4(void *, s16);
+void __destroy_new_array(void *, void *(*)(void *, s16));
+void fn_80268d78(void *);
+void fn_80199f24(void *);
+
+void fn_80260dd4(Pool *pool)
+{
+    if (pool->ents != NULL) {
+        __destroy_new_array(pool->ents, fn_80261bf4);
+        pool->ents = NULL;
     }
-    temp_r3_2 = M2C_FIELD(arg0, u32 *, 0x10);
-    if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
-        M2C_FIELD(arg0, u32 *, 0x10) = 0U;
+    if (pool->live != NULL) {
+        fn_80268d78(pool->live);
+        pool->live = NULL;
     }
-    fn_80199f24(arg0 + 0x14);
+    fn_80199f24(pool->host);
 }

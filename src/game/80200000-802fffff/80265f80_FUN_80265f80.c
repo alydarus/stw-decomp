@@ -1,4 +1,6 @@
-/* FUN_80265f80 @ 80265f80 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container ctor/reset: shared z=0 var */
+/* FUN_80265f80 @ 80265f80 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container ctor/reset: shared z=0 var; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 802660a4 clears used and follows next. 80266040 deletes next and frees items.
+   The allocation here scales capacity at +0xc by 80 bytes per entry. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 static const char *const pre_8030d168[] = {
@@ -28,23 +30,34 @@ static const char *const pre_8030d168[] = {
 };
 
 extern char D_8033E268[];
-void fn_80266040(int, int);
-void fn_802660a4(void);
-int fn_80268b30(int, int, int, int, int);
-void fn_80265f80(char *r3, unsigned r4) {
-    if (r4 == *(unsigned *)(r3 + 0xc)) {
-        fn_802660a4();
-        fn_80266040(*(int *)(r3 + 4), 1);
-        *(int *)(r3 + 4) = 0;
+
+typedef struct Block_802660a4 {
+    void *items;
+    struct Block_802660a4 *next;
+    struct Block_802660a4 *previous;
+    u32 capacity;
+    u32 used;
+} Block;
+
+Block *fn_80266040(Block *, int);
+void fn_802660a4(Block *);
+void *fn_80268b30(u32, char *, const char *, int, u32);
+
+void fn_80265f80(Block *block, u32 capacity)
+{
+    if (capacity == block->capacity) {
+        fn_802660a4(block);
+        fn_80266040(block->next, 1);
+        block->next = NULL;
     } else {
-        fn_80266040((int)r3, -1);
-        if (r3 != 0) {
-            int z = 0;
-            *(int *)(r3 + 4) = z;
-            *(int *)(r3 + 8) = z;
-            *(int *)(r3 + 0xc) = r4 ? r4 : 8;
-            *(int *)(r3 + 0x10) = z;
-            *(int *)r3 = fn_80268b30(((*(int *)(r3 + 0xc) *80) + 3) & 0xfffffffc, (int)D_8033E268, (int)"GC_HW2_Release_Prefix.h", 56, 4);
+        fn_80266040(block, -1);
+        if (block != NULL) {
+            block->next = NULL;
+            block->previous = NULL;
+            block->capacity = capacity ? capacity : 8;
+            block->used = 0;
+            block->items = fn_80268b30((block->capacity * 80 + 3) & ~3u,
+                                       D_8033E268, "GC_HW2_Release_Prefix.h", 56, 4);
         }
     }
 }

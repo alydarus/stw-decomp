@@ -1,7 +1,16 @@
-/* FUN_80260f10 @ 80260f10  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_80260f10 @ 80260f10  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* GC 80260b20 passes +0x14 to 80260fe4, which saves it as the entry's host at +0xc8
+   (particle_entry_802610f4.h). 80199f00 accesses the bank at host +0xc. */
 #include "match/ctx.h"
-M2C_UNK fn_80199f00(s32);
 
-void fn_80260f10(s32 arg0) {
-    fn_80199f00(arg0 + 0x14);
+typedef struct {
+    char p0[0x14];
+    char host[0x1c];
+} S80260b20;
+
+void fn_80199f00(void *host);
+
+void fn_80260f10(S80260b20 *system)
+{
+    fn_80199f00(system->host);
 }
