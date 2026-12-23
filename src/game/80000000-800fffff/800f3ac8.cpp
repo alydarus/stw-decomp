@@ -156,13 +156,45 @@ struct O {
     M71 m764;
     O(char *name);
 };
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+/* text of the functions that come before this one in the file, in pool order from 0x802fa47a */
+static const char *earlierText[16] = {
+    "FRONT_END::open_section()\n",
+    "WORLD\\fe.mtl",
+    "WORLD",
+    "text\\",
+    "fake_int",
+    "GC_HW2_Release_Prefix.h",
+    "",
+    "Loading level %s\n",
+    "EXIT",
+    "fake_bool",
+    "UI",
+    "%d",
+    "\2462No \2461such \2466label",
+    "%.2d:%.2d",
+    "%d:%02d %d/%d/2%.3d",
+    "..:.. ../../....",
+};
+
 O::O(char *name) : x0(0), x8(0), xc(0), x10(0), x14(0), mb8(), mc8(), md8(), me8(), mf8(), m108(), m118(), m128(), m138(), m28c(1), m2a0(0), m2b4(27), m2c8(295), m2dc(55), m2f0(446), m304(55), m318(42), m32c(182), m340(337), m354(352), m368(242), m37c(5), m390(0), m3a4(769), m3b8(6), m3cc(763), m3e0(3), m3f4(25), m408(0), m41c(598), m430(19), m444(8), m458(170), m46c(261), m480(20), m494(12), m4a8(116), m4bc(223), m4d0(64), m4e4(14), m4f8(22), m50c(4), m520(6), m534(0), m548(1), m55c(0), m570(0), m584(20), m598(1009), m5ac(4), m5c0(3), m5d4(5), m5e8(5), m5fc(4), m610(3), m624(5), m638(5), m64c(0), m660(0), m674(0), m688(0), m69c(31), m6b0(297), m6c4(0), m6d8(1), m6ec(25), m700(4), m714(2), m728(1), m73c(1), m750(3), m764(3) {
     char buf[0x100];
     x288 = fn_800f0a80(this);
     fn_800f4354(D_80361984, buf);
-    fn_800ff300(buf, D_802fa2b8 + 0x282);
+    fn_800ff300(buf, "world\\");
     fn_800ff300(buf, name);
-    fn_800ff300(buf, D_802fa2b8 + 0x289);
+    fn_800ff300(buf, ".txt");
     Section t(this, buf);
     x0 = t.x0;
     x4 = t.x4;

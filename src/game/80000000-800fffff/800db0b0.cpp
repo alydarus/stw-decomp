@@ -1,4 +1,5 @@
 /* 800db0b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800db0b0 */
+/* key sorts the list; text goes to 800d205c, which stores it as the text of a line. */
 //CPP
 #include "match/ctx.h"
 
@@ -6,60 +7,60 @@
    at +0x2c; an entry of kind 0 also goes before entries of kind 1. An equal key is not added twice. The array is filled
    up to its size x8: the first empty slot ends the search, and an insertion drops the last entry. */
 #include "match/ctx.h"
-struct E { char p0[0x24]; int x24; char p28[4]; u32 x2c; char p30[4]; u8 x34; };
+struct E { char p0[0x24]; int text; char p28[4]; u32 key; char p30[4]; u8 kind; };
 struct G { char p0[0x20]; void *x20; };
-struct L { E *x0; E **x4; u32 x8; };
+struct L { E *front; E **entries; u32 size; };
 extern "C" {
 extern G *sda_m7500;
 void Entity_set_enabled(E *, int);
 void fn_800d205c(void *, int);
 }
 extern "C" void fn_800db0b0(L *l, E *e) {
-    if (e->x34 == 2) {
-        if (l->x0 && l->x0 != e) Entity_set_enabled(l->x0, 0);
-        l->x0 = e;
-        fn_800d205c(sda_m7500->x20, e->x24);
+    if (e->kind == 2) {
+        if (l->front && l->front != e) Entity_set_enabled(l->front, 0);
+        l->front = e;
+        fn_800d205c(sda_m7500->x20, e->text);
         return;
     }
-    if (e->x34 == 0) {
+    if (e->kind == 0) {
         E *cur;
         u32 n, i, prev;
-        for (n = l->x8, i = 0; i < n; i++) {
-            cur = l->x4[i];
+        for (n = l->size, i = 0; i < n; i++) {
+            cur = l->entries[i];
             if (!cur) {
-                l->x4[i] = e;
+                l->entries[i] = e;
                 return;
             }
-            u32 curKey = cur->x2c;
-            u32 newKey = e->x2c;
+            u32 curKey = cur->key;
+            u32 newKey = e->key;
             if (curKey == newKey) return;
-            if (curKey > newKey || cur->x34 == 1) {
+            if (curKey > newKey || cur->kind == 1) {
                 for (n--; n > i; n--) {
                     prev = n - 1;
-                    l->x4[n] = l->x4[prev];
+                    l->entries[n] = l->entries[prev];
                 }
-                l->x4[i] = e;
+                l->entries[i] = e;
                 return;
             }
         }
     } else {
         E *cur;
         u32 n, i, prev;
-        for (n = l->x8, i = 0; i < n; i++) {
-            cur = l->x4[i];
+        for (n = l->size, i = 0; i < n; i++) {
+            cur = l->entries[i];
             if (!cur) {
-                l->x4[i] = e;
+                l->entries[i] = e;
                 return;
             }
-            u32 curKey = cur->x2c;
-            u32 newKey = e->x2c;
+            u32 curKey = cur->key;
+            u32 newKey = e->key;
             if (curKey == newKey) return;
             if (curKey > newKey) {
                 for (n--; n > i; n--) {
                     prev = n - 1;
-                    l->x4[n] = l->x4[prev];
+                    l->entries[n] = l->entries[prev];
                 }
-                l->x4[i] = e;
+                l->entries[i] = e;
                 return;
             }
         }

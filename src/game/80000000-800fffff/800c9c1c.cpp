@@ -7,13 +7,13 @@
 #include "match/ctx.h"
 typedef float f32; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16;
 struct C4 { u8 r, g, b, a; };
-struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Ent { f32 x, y, z; u32 size; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Hd {
-    Blk *tab; u16 pad; u16 h6;
-    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
+    Blk *block; u16 pad; u16 first;
+    Ent *at(u32 i) { return &(&block->e[first])[i]; }
     void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
-    void size(u32 i, u32 w, u32 h) { at(i)->xc = (w << 16) | h; }
+    void size(u32 i, u32 w, u32 h) { at(i)->size = (w << 16) | h; }
 };
 static inline int rnd(f32 x) { if (x >= 0.0f) return (int)(0.5f + x); return (int)(x - 0.5f); }
 #define NEXT if (++k == 16) { k = 0; h++; }

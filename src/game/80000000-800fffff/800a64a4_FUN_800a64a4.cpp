@@ -8,7 +8,7 @@ struct Character;
 struct AnimHold { u8 x0; void Release(Character *c); };    /* Release = 0x8000f9b4, names are guesses */
 struct Character {
     char p0[0x5cc];
-    int x5cc;
+    int loaded_missile;
 };
 struct Activity {
     Bits flags; u8 x1[3];
@@ -26,6 +26,6 @@ struct Activity_8031BBD0 : Activity {    /* vtable 0x8031BBD0 */
     virtual ~Activity_8031BBD0();
 };
 Activity_8031BBD0::~Activity_8031BBD0() {
-    owner->x5cc = 0;
+    owner->loaded_missile = 0;
     hold.Release(owner);
 }

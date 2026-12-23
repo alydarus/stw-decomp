@@ -1,4 +1,9 @@
 /* 800a3e3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP1AiUiUii */
+/* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
+ * within 30 degrees of base_yaw (800a461c, 800a4498). pitch: 8000f84c. */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
+ * is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); arrows is spent per shot by
+ * 800a46e4. */
 //CPP
 #include "match/ctx.h"
 
@@ -11,32 +16,32 @@ typedef unsigned short u16;
 typedef float f32;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct V4 { f32 x, y, z, w; };
-struct M { char p[0xc]; f32 xc; char p10[0xc]; f32 x1c; char p20[0xc]; f32 x2c; char p30[0x10]; };
-struct Q { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[0x62d - 0x625]; u8 x62d; };
-struct B { F8 b0; char p1[0x2c - 1]; unsigned int x2c; };
+struct M { char p[0xc]; f32 tx; char p10[0xc]; f32 ty; char p20[0xc]; f32 tz; char p30[0x10]; };
+struct Q { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
+struct B { F8 b0; char p1[0x2c - 1]; unsigned int arrows; };
 struct V3 { f32 x, y, z; };
 struct A {
     char p0[0x14];
-    f32 x14, x18, x1c;
+    f32 pos_x, pos_y, pos_z;
     char p20[0x50 - 0x20];
-    f32 x50;
+    f32 yaw;
     char p54[0xbc - 0x54];
-    B *xbc;
+    B *progress;
     char pc0[4];
-    int xc4;
+    int char_type;
     char pc8[0xe0 - 0xc8];
-    char xe0[0x188 - 0xe0];
-    Q *x188;
-    M *x18c;
+    char anim[0x188 - 0xe0];
+    Q *skeleton;
+    M *bone_matrices;
     char p190[4];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
-    F8 f1b0;
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_loop_start, anim_loop_duration;
+    int anim_loop_end_frame, anim_id;
+    F8 anim_flags;
     char p1b1[0x30c - 0x1b1];
-    F8 f30c;
+    F8 state30c;
     char p30d[0x5cc - 0x30d];
-    int x5cc;
+    int loaded_missile;
 };
 extern M D_8038b718;
 extern char D_8038d9e0[];
@@ -55,71 +60,71 @@ void fn_800404ac(A *);
 struct Ob2 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual V3 *f98(); };
 struct Root {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *x4;
-    int x8;
+    A *owner;
+    int id;
     virtual ~Root();
-    Root(A *a, int t) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(t) {}
+    Root(A *a, int t) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(t) {}
 };
 struct Mid_8031bc48 : Root {
     virtual void v1();
     Mid_8031bc48(A *a, int t) : Root(a, t) {}
 };
 struct Der_8031bc0c : Mid_8031bc48 {
-    f32 x10;
-    int x14;
-    unsigned int x18;
-    unsigned int x1c;
-    unsigned int x20;
-    f32 x24;
+    f32 pitch;
+    int targets;
+    unsigned int shots_done;
+    unsigned int target_count;
+    unsigned int shot_count;
+    f32 base_yaw;
     char p28[4];
     F8 f2c;
     F8 f2d;
     virtual void v1();
-    Der_8031bc0c(A *a, int x14, unsigned int x1c, unsigned int x20, int type);
+    Der_8031bc0c(A *a, int targets, unsigned int target_count, unsigned int shot_count, int type);
     void clr2d() { f2d.a0 = 0; f2d.a1 = 0; f2d.a2 = 0; f2d.a3 = 0; }
     void f4300(unsigned int);
     void f461c();
     void f4498();
     void step() {
-        if (x18 < x1c) f4300(x18);
+        if (shots_done < target_count) f4300(shots_done);
         else { f461c(); f4498(); }
     }
 };
 static inline void setState(A *p, int s, int n) {
-    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = 0.0f;
-    p->x19c = 1.5f;
-    p->x194 = (int)(p->x198 / 0.05f);
-    p->f1b0.a0 = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + n;
-    { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    FUN_800abb38(p->xe0, p->xe0);
+    if (p->anim_flags.a0) fn_8007b3ec(p->anim);
+    p->anim_id = s;
+    p->anim_time = 0.0f;
+    p->anim_rate = 1.5f;
+    p->anim_frame = (int)(p->anim_time / 0.05f);
+    p->anim_flags.a0 = 1;
+    p->anim_loop_start = p->anim_time;
+    p->anim_loop_end_frame = p->anim_frame + n;
+    { f32 e = 0.05f * (f32)p->anim_loop_end_frame; p->anim_loop_duration = e - p->anim_loop_start; }
+    FUN_800abb38(p->anim, p->anim);
 }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(A *e) {
     int idx;
-    if (e->x188 == 0) return &D_8038b718;
-    idx = e->x188->x62d;
-    if (idx >= e->x188->x4) idx = e->x188->x624;
-    return &e->x18c[(u8)idx];
+    if (e->skeleton == 0) return &D_8038b718;
+    idx = e->skeleton->bone_map[9];
+    if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
+    return &e->bone_matrices[(u8)idx];
 }
 Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20, int type) : Mid_8031bc48(a, type) {
     f32 w; /* ORIGINAL READS UNSET VALUE: never written, stored to d.w / q.w by set4 (fix for PC port) */
     V4 d;
     V4 q;
     unsigned int i;
-    x10 = 0.0f;
+    pitch = 0.0f;
     clr2d();
     f2c.a0 = 0;
     f2c.a1 = 0;
     f2c.a2 = 0;
-    x14 = px14;
-    x18 = 0;
-    x1c = px1c;
-    x20 = px20;
-    x24 = a->x50;
+    targets = px14;
+    shots_done = 0;
+    target_count = px1c;
+    shot_count = px20;
+    base_yaw = a->yaw;
     clr2d();
     switch (type) {
     case 0x54: case 0x53:
@@ -127,12 +132,12 @@ Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20,
     case 0x57:
         f2c.a2 = 1;
         f2d.a2 = 1;
-        fn_80055d18(a->xbc);
+        fn_80055d18(a->progress);
         break;
     case 0x58:
         f2c.a2 = 1;
         f2d.a3 = 1;
-        fn_80055d18(a->xbc);
+        fn_80055d18(a->progress);
         break;
     case 0x55:
         f2c.a1 = 1;
@@ -143,24 +148,24 @@ Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20,
         f2d.a0 = 1;
         break;
     }
-    a->f30c.a1 = 1;
+    a->state30c.a1 = 1;
     f1 = 0;
     f2 = 0;
     setState(a, 0x6a, 2);
     fn_80056324(a);
-    a->x5cc = 0;
-    a->xbc->b0.a1 = 0;
+    a->loaded_missile = 0;
+    a->progress->b0.a1 = 0;
     {
         Ob2 *r = fn_8005650c(a);
         if (r) {
             V3 *v = r->f98();
-            set4(&d, v->x - a->x14, v->y - a->x18, v->z - a->x1c, w);
-            fn_8000f84c(&x10, a, &d);
+            set4(&d, v->x - a->pos_x, v->y - a->pos_y, v->z - a->pos_z, w);
+            fn_8000f84c(&pitch, a, &d);
         }
     }
     {
         M *m = getm(a);
-        set4(&q, m->xc, m->x1c, m->x2c, w);
+        set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (f2c.a0) {
         fn_800dfe78(D_8038d9e0, &q, 0.7f);
@@ -169,26 +174,26 @@ Der_8031bc0c::Der_8031bc0c(A *a, int px14, unsigned int px1c, unsigned int px20,
     }
     f6 = 0;
     if (!f2c.a2) {
-        for (i = 0; i < x20; i++) {
+        for (i = 0; i < shot_count; i++) {
             step();
         }
     } else {
-        if (x1c) {
-            f4300(x18);
+        if (target_count) {
+            f4300(shots_done);
         } else {
             f461c();
             f4498();
         }
     }
     if (D_803a64dc[0x57] == 0) {
-        unsigned int n = x18;
-        B *b = a->xbc;
-        if (n > b->x2c) {
-            n = b->x2c;
+        unsigned int n = shots_done;
+        B *b = a->progress;
+        if (n > b->arrows) {
+            n = b->arrows;
         }
-        b->x2c -= n;
+        b->arrows -= n;
     }
-    if (a->xc4 == 0) {
+    if (a->char_type == 0) {
         fn_800404ac(a);
     }
 }

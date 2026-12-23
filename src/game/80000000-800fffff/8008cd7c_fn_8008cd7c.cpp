@@ -1,5 +1,7 @@
 /* fn_8008cd7c @ 8008cd7c  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; starting draft: upstream context best clean draft)
  * World coordinates select one of 40 by 40 cells. The collision output is 0x20 bytes, with a signed halfword at +0x1a. The two nested helpers also appear as calls on Xbox. The low byte of fn_8008a274 is tested. */
+/* Navigator (character +0x450): goal, goal_region and busy as in 800350ec; owner is the character; height: added to y before the floor
+ * search. 8008cbc8 starts a walk (active set); last_point ends it (800ecdbc). tests: calls counted by 8008ae50. */
 #include "match/ctx.h"
 
 struct F8_8008cd7c {
@@ -26,15 +28,15 @@ struct Hit_800b74b4 {
 
 struct G_8038f4f4 {
     char p[0x13904];
-    u16 x13904;
+    u16 tests;
     char p13906[0x1390c - 0x13906];
-    u16 x1390c;
+    u16 max_tests;
 };
 
 struct Ob_8008cd7c {
     char p0[0x218];
-    f32 x218;
-    f32 x21c;
+    f32 push_x;
+    f32 push_z;
     char p220[0x234 - 0x220];
     F8_8008cd7c f234;
     F8_8008cd7c f235;
@@ -50,19 +52,19 @@ struct O_8008cd7c {
     s16 x62;
     char p64[0x6a - 0x64];
     s16 x6a;
-    u8 x6c;
+    u8 busy;
     char p6d[0x76 - 0x6d];
     F8_8008cd7c f76;
     F8_8008cd7c f77;
-    f32 x78;
+    f32 height;
     char p7c[0x8c - 0x7c];
-    Ob_8008cd7c *x8c;
+    Ob_8008cd7c *owner;
     int x90;
     char p94[0x98 - 0x94];
-    V4_800b74b4 x98;
-    s16 xa8;
-    bool xaa;
-    u8 xab;
+    V4_800b74b4 goal;
+    s16 goal_region;
+    bool last_point;
+    u8 active;
     bool xac;
     char pad[3];
     f32 xb0;
@@ -91,8 +93,8 @@ static inline void x19080(f32 x, f32 z, u32 *ix, u32 *iz) {
 }
 
 static inline s16 xfeb50(O_8008cd7c *o, const V4_800b74b4 &p) {
-    D_8038f4f4.x13904++;
-    V4_800b74b4 v(p.x, p.y - (o->x78 + 0.5f), p.z);
+    D_8038f4f4.tests++;
+    V4_800b74b4 v(p.x, p.y - (o->height + 0.5f), p.z);
     u32 ix;
     u32 iz;
     x19080(v.x, v.z, &ix, &iz);
@@ -104,46 +106,46 @@ static inline s16 xfeb50(O_8008cd7c *o, const V4_800b74b4 &p) {
 }
 
 static inline void xff5e0(O_8008cd7c *o, V4_800b74b4 *p, u8 f) {
-    o->xab = 1;
-    o->x98 = *p;
-    o->xaa = 0;
-    o->xa8 = xfeb50(o, V4_800b74b4(p->x, p->y + o->x78, p->z));
+    o->active = 1;
+    o->goal = *p;
+    o->last_point = 0;
+    o->goal_region = xfeb50(o, V4_800b74b4(p->x, p->y + o->height, p->z));
     o->xb0 = 0.0f;
     o->xac = !f;
-    o->x6c = 0;
+    o->busy = 0;
     o->f76.b6 = 0;
     o->f77.b0 = 0;
-    o->f76.b5 = o->x8c->f236.b7 != 0;
+    o->f76.b5 = o->owner->f236.b7 != 0;
     o->f76.b7 = 0;
-    fn_80049a7c(o->x8c);
+    fn_80049a7c(o->owner);
 }
 
 extern "C" u8 fn_8008cd7c(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {
-    if (!o->x6c) {
-        Ob_8008cd7c *e = o->x8c;
+    if (!o->busy) {
+        Ob_8008cd7c *e = o->owner;
         if (e->f234.b0 || busy(e)) {
             return 0;
         }
-        if (D_8038f4f4.x13904 >= D_8038f4f4.x1390c) {
+        if (D_8038f4f4.tests >= D_8038f4f4.max_tests) {
             return 0;
         }
-        FUN_80089b40(o, 5, &o->x98, o->xa8, o->x90, 0);
-        if (!o->x6c) {
+        FUN_80089b40(o, 5, &o->goal, o->goal_region, o->x90, 0);
+        if (!o->busy) {
             return 0;
         }
     } else {
-        Ob_8008cd7c *e = o->x8c;
-        if (e->f235.b3 || e->x218 > 0.5f || e->x21c > 0.5f) {
+        Ob_8008cd7c *e = o->owner;
+        if (e->f235.b3 || e->push_x > 0.5f || e->push_z > 0.5f) {
             fn_80042248(e);
-            xff5e0(o, &o->x98, 1);
+            xff5e0(o, &o->goal, 1);
             return 0;
         }
     }
-    if (D_8038f4f4.x13904 < D_8038f4f4.x1390c) {
+    if (D_8038f4f4.tests < D_8038f4f4.max_tests) {
         fn_8008b4f4(o, 0);
     }
     if ((u8)fn_8008a274(o, x, f)) {
-        o->xaa = o->x6a == o->x62;
+        o->last_point = o->x6a == o->x62;
     }
     return 1;
 }

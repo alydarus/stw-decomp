@@ -1,33 +1,33 @@
 /* 80097238 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80097238 */
-#include "match/ctx.h"
+/* AresKind::Add. Band: the bodies that act together, as in 80097310; the leader gets a fixed scale. */
+#include "match/character_kind.h"
 typedef unsigned char u8;
-typedef struct { char p[0xc8]; void *xc8; } G;
-typedef struct { char p[0x40]; char x40[0xae4 - 0x40]; void *slots[5]; void *xaf8; u8 bafc; } O;
-extern G *sda_m62a8;
+typedef struct { char p[0xc8]; void *leader; } Band;
+extern Band *sda_m62a8;
 extern float sda2_m6c88;
 extern char D_803c6124[];
-extern void FUN_8008e874(O *, void *, float *);
-extern void fn_80258354(G *);
-extern void fn_8004423c(void *, O *, void *, void *, float);
+extern void FUN_8008e874(AresKind *, int, float *);
+extern void fn_80258354(Band *);
+extern void fn_8004423c(void *, AresKind *, int, f32 *, float);
 extern void fn_8018a4c8(void *, void *, int);
-void fn_80097238(O *o, void *x) {
+void fn_80097238(AresKind *o, void *character) {
     int i;
-    float t;
-    G *g;
+    float scale;
+    Band *band;
     for (i = 0; i < 5; i++) {
-        if (o->slots[i] == 0) {
-            o->slots[i] = x;
-            o->bafc++;
+        if (o->characters[i] == 0) {
+            o->characters[i] = character;
+            o->count++;
             break;
         }
     }
-    FUN_8008e874(o, o->xaf8, &t);
-    g = sda_m62a8;
-    if (g->xc8 == 0) {
-        fn_80258354(g);
-        g->xc8 = x;
+    FUN_8008e874(o, o->type, &scale);
+    band = sda_m62a8;
+    if (band->leader == 0) {
+        fn_80258354(band);
+        band->leader = character;
     }
-    if (x == sda_m62a8->xc8) t = sda2_m6c88;
-    fn_8004423c(x, o, o->xaf8, o->x40, t);
-    fn_8018a4c8(D_803c6124, x, 2);
+    if (character == sda_m62a8->leader) scale = sda2_m6c88;
+    fn_8004423c(character, o, o->type, o->base.size, scale);
+    fn_8018a4c8(D_803c6124, character, 2);
 }

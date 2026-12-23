@@ -3,7 +3,8 @@
 #include "match/ctx.h"
 
 #include "match/G3/act.h"
-struct EE { char p[8]; float f8; };
+struct Clip { char p[8]; float duration; };
+struct ClipTable { int p0[3]; Clip *clips[1]; };    /* Skeleton anim_data (skeleton_generated.h) */
 extern "C" void fn_8004ab74(Owner *, Owner *);
 struct A : Activity {
     char p10[1]; B8 f11;
@@ -12,8 +13,10 @@ struct A : Activity {
 void A::f() {
     if (!f11.b0) {
         Owner *o = owner;
-        EE *e = ((EE **)(o->x188 + 0xc))[o->state];
-        float t = (e->f8 - o->t1) / o->t2;
+        int state = o->state;
+        ClipTable *table = (ClipTable *)o->x188;
+        Clip *clip = table->clips[state];
+        float t = (clip->duration - o->t1) / o->t2;
         if (t <= 1.0f) {
             f11.b0 = 1;
             fn_8004ab74(owner, owner);

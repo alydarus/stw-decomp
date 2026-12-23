@@ -1,10 +1,12 @@
 /* 800a5284 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a5284 */
+/* Character fields from character_generated.h; loaded_missile is the mask 801b7344 reads to draw the missile in
+ * hand (cleared after the shot). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 5; } B;
 typedef struct { B b0; B b1; } Q;
-typedef struct { char p[0xbc]; Q *xbc; char pc0[4]; int xc4; char pc8[0x5cc - 0xc8]; int x5cc; } P;
-typedef struct { char p[4]; P *x4; char p8[4]; void *xc; char x10[4]; } O;
+typedef struct { char p[0xbc]; Q *progress; char pc0[4]; int char_type; char pc8[0x5cc - 0xc8]; int loaded_missile; } P;
+typedef struct { char p[4]; P *owner; char p8[4]; void *xc; char x10[4]; } O;
 extern char D_8031bc0c[], D_8031bc48[];
 extern void fn_8005633c(P *);
 extern void fn_8000f9b4(void *, P *);
@@ -20,8 +22,8 @@ static inline u8 take(Q *q) {
 static inline void base(O *o) {
     if (o) {
         o->xc = D_8031bc48;
-        if (o->x4 && o->x4->xc4 == 0 && fn_8005670c(o->x4->xbc)) {
-            if (!take(o->x4->xbc)) fn_80056720(o->x4->xbc);
+        if (o->owner && o->owner->char_type == 0 && fn_8005670c(o->owner->progress)) {
+            if (!take(o->owner->progress)) fn_80056720(o->owner->progress);
         }
         fn_80022bbc(o, 0);
     }
@@ -29,11 +31,11 @@ static inline void base(O *o) {
 O *fn_800a5284(O *o) {
     if (o) {
         o->xc = D_8031bc0c;
-        fn_8005633c(o->x4);
-        o->x4->x5cc = 0;
-        o->x4->xbc->b0.b = 0;
-        fn_8000f9b4(o->x10, o->x4);
-        fn_80055d8c(o->x4->xbc);
+        fn_8005633c(o->owner);
+        o->owner->loaded_missile = 0;
+        o->owner->progress->b0.b = 0;
+        fn_8000f9b4(o->x10, o->owner);
+        fn_80055d8c(o->owner->progress);
         base(o);
     }
     return o;

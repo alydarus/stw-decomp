@@ -1,4 +1,5 @@
 /* 800b14d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3OwnP1Q */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -8,16 +9,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
-struct M18c { char p[8]; f32 x8; char pc[0xc]; f32 x18; char p1c[0xc]; f32 x28; };
+struct M18c { char p[8]; f32 zx; char pc[0xc]; f32 zy; char p1c[0xc]; f32 zz; };
 struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
 struct Own; extern "C" void fn_80040524(Own *);
 extern "C" void fn_800404ac(void);
 struct Own {
-    char p0[0xc4]; int xc4; char pc8[0xe0 - 0xc8]; char xe0[0x18c - 0xe0];
-    M18c *x18c; char p190[0x194 - 0x190];
-    int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac;
+    char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x18c - 0xe0];
+    M18c *bone_matrices; char p190[0x194 - 0x190];
+    int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_loop_start; f32 anim_loop_duration; int anim_loop_end_frame; int anim_id;
     u8 k0 : 1; u8 k1 : 1; u8 k2 : 1; u8 k3 : 1; u8 k4 : 1; u8 k5 : 1; u8 k6 : 1; u8 k7 : 1;
     char p1b1[0x234 - 0x1b1];
     u8 m0 : 1; u8 m1 : 1; u8 m2 : 1; u8 m3 : 1; u8 m4 : 1; u8 m5 : 1; u8 m6 : 1; u8 m7 : 1;
@@ -28,24 +29,24 @@ struct Own {
     char p309[3];
     u8 q0 : 1; u8 q1 : 1; u8 q2 : 1; u8 q3 : 1; u8 q4 : 1; u8 q5 : 1; u8 q6 : 1; u8 q7 : 1;
     void start(int id, f32 d) {
-        if (k0) fn_8007b3ec(xe0);
-        x1ac = id;
-        x198 = d;
-        x19c = 1.0f;
-        x194 = (int)(x198 / 0.05f);
+        if (k0) fn_8007b3ec(anim);
+        anim_id = id;
+        anim_time = d;
+        anim_rate = 1.0f;
+        anim_frame = (int)(anim_time / 0.05f);
         k0 = 1;
-        x1a0 = x198;
-        x1a8 = x194 + 2;
-        f32 tt = 0.05f * (f32)x1a8;
-        x1a4 = tt - x1a0;
-        FUN_800abb38(xe0, xe0);
+        anim_loop_start = anim_time;
+        anim_loop_end_frame = anim_frame + 2;
+        f32 tt = 0.05f * (f32)anim_loop_end_frame;
+        anim_loop_duration = tt - anim_loop_start;
+        FUN_800abb38(anim, anim);
     }
 };
 struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Own *x4; int x8;
+    Own *owner; int id;
     virtual ~Base_80311958(); virtual void v0();
-    Base_80311958(Own *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(k) {}
+    Base_80311958(Own *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(k) {}
 };
 struct Mid : Base_80311958 { virtual ~Mid();
     virtual void v0();
@@ -62,8 +63,8 @@ Der_8031c12c::Der_8031c12c(Own *o, Q *q) : Mid(o), x10(0) {
     if (q) x14 = q->x6;
     f1 = 0;
     c0 = 0;
-    M18c *m = o->x18c;
-    V3 vv(m->x8, m->x18, m->x28); V3 *v = &vv;
+    M18c *m = o->bone_matrices;
+    V3 vv(m->zx, m->zy, m->zz); V3 *v = &vv;
     if (v->y > 0.0f) {
         o->start(0xb4, 0.0f);
     } else {
@@ -71,6 +72,6 @@ Der_8031c12c::Der_8031c12c(Own *o, Q *q) : Mid(o), x10(0) {
     }
     o->n2 = 0;
     o->m1 = 1;
-    if (o->xc4 == 0) fn_80040524(o);
+    if (o->char_type == 0) fn_80040524(o);
     if (x10 && x10->xc4 == 0) fn_800404ac();
 }

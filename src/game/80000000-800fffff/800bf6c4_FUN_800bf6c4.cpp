@@ -5,7 +5,7 @@
    xc = -1 at t == 1.0f, matching clr in 0x800be3e4).
    Both vertex pairs are Strip s[2]; the u32 index in blk_first/blk is needed (int changes 17 register lines).
    The pointer/slot pairs and the split in blocks of 16 repeat at 0x800bf6d4-720 and 0x800bf774-7ac. The DOL assumes
-   h6 + k < 16 and does not saturate the alpha.
+   first + k < 16 and does not saturate the alpha.
    .sdata2 literals verified: 0.4f (-0x6890), 2.5f (-0x688c), 0.6f (-0x6888), 320.0f (-0x6884),
    plus unit-shared 0.0f (-0x6928), 128.0f (-0x68c4), 1.0f (-0x6938). */
 #include "match/ctx.h"
@@ -34,7 +34,7 @@ static inline void vpos(Hd *e, u32 k, f32 x, f32 y, f32 z) {
 }
 
 static inline void va(Hd *e, u32 k, int a) {
-    (e->x140() + e->h6)[k].a = a;
+    (e->colours() + e->first)[k].a = a;
 }
 
 extern "C" void FUN_800bf6c4(Widget_800bf6c4 *o, f32 x, f32 t) {
@@ -51,6 +51,6 @@ extern "C" void FUN_800bf6c4(Widget_800bf6c4 *o, f32 x, f32 t) {
     } else if (t != 1.0f) {
         va(e, k, 320.0f * (1.0f - t));
     } else {
-        e->at(k)->xc = -1;
+        e->at(k)->size = -1;
     }
 }

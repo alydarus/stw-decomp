@@ -1,32 +1,33 @@
 /* 800b4e24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800b4e24 */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct A {
-    char p0[0xc4]; int xc4; char pc8[0xe0 - 0xc8]; char xe0[0x194 - 0xe0];
-    int x194; float x198, x19c, x1a0, x1a4; int x1a8; int x1ac; F8 x1b0;
+    char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x194 - 0xe0];
+    int anim_frame; float anim_time, anim_rate, anim_loop_start, anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags;
 } A;
 typedef struct X { void *x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; int x84; } X;
-typedef struct T { F8 x0; char p1[3]; A *x4; char p8[0x24 - 8]; int x24; void *x28; F8 x2c; char p2d[3]; X **x30; } T;
+typedef struct T { F8 x0; char p1[3]; A *owner; char p8[0x24 - 8]; int x24; void *x28; F8 x2c; char p2d[3]; X **x30; } T;
 extern void fn_8007b3ec(void *);
 extern void FUN_800abb38();
 extern u8 fn_80264810(X *);
 extern void fn_8018109c(void *);
 static inline void setState(A *a, int s) {
-    if (a->x1b0.a0) fn_8007b3ec(a->xe0);
-    a->x1ac = s;
-    a->x198 = 0.0f;
-    a->x19c = 1.0f;
-    a->x194 = (int)(a->x198 / 0.05f);
-    a->x1b0.a0 = 1;
-    a->x1a0 = a->x198;
-    a->x1a8 = a->x194 + 2;
+    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    a->anim_id = s;
+    a->anim_time = 0.0f;
+    a->anim_rate = 1.0f;
+    a->anim_frame = (int)(a->anim_time / 0.05f);
+    a->anim_flags.a0 = 1;
+    a->anim_loop_start = a->anim_time;
+    a->anim_loop_end_frame = a->anim_frame + 2;
     {
-        float e = 0.05f * (float)a->x1a8;
-        a->x1a4 = e - a->x1a0;
+        float e = 0.05f * (float)a->anim_loop_end_frame;
+        a->anim_loop_duration = e - a->anim_loop_start;
     }
-    FUN_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->anim, a->anim);
 }
 static inline u8 valid(T *t) {
     u8 r;
@@ -46,18 +47,18 @@ static inline u8 valid(T *t) {
     return r;
 }
 void fn_800b4e24(T *t) {
-    A *a = t->x4;
-    switch (a->x1ac) {
+    A *a = t->owner;
+    switch (a->anim_id) {
     case 0xc4:
-        a->x198 = 0.0f;
-        a->x194 = 0;
-        FUN_800abb38(a->xe0, a->xe0);
+        a->anim_time = 0.0f;
+        a->anim_frame = 0;
+        FUN_800abb38(a->anim, a->anim);
         break;
     case 0xc5:
     case 0xc6:
     case 0xc7:
     case 0xc8:
-        if (a->xc4 != 0x19) setState(a, 0x1a);
+        if (a->char_type != 0x19) setState(a, 0x1a);
         else setState(a, 0xe6);
         if (t->x28) {
             if (valid(t)) fn_8018109c(&t->x24);
@@ -67,9 +68,9 @@ void fn_800b4e24(T *t) {
         break;
     case 0x1a:
     case 0xe6:
-        a->x198 = 0.0f;
-        a->x194 = 0;
-        FUN_800abb38(a->xe0, a->xe0);
+        a->anim_time = 0.0f;
+        a->anim_frame = 0;
+        FUN_800abb38(a->anim, a->anim);
         break;
     }
 }

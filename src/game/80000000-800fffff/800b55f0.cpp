@@ -1,4 +1,5 @@
 /* 800b55f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800b55f0 */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h; hang_time as in 800431b0. */
 //CPP
 #include "match/ctx.h"
 
@@ -24,32 +25,32 @@ struct M {
 };
 struct B {
     char p0[0x24];
-V4 x24;
+V4 vel;
 char p34[0x44 - 0x34];
-u8 x44;
+u8 phys_enabled;
 char p45[0x50 - 0x45];
-f32 x50;
+f32 yaw;
     char p54[0xe0 - 0x54];
-int xe0;
+int anim;
     char pe4[0x18c - 0xe4];
-M *x18c;
+M *bone_matrices;
 char p190[4];
-int x194;
-f32 x198, x19c, x1a0, x1a4;
-int x1a8, x1ac;
-BF x1b0;
+int anim_frame;
+f32 anim_time, anim_rate, anim_loop_start, anim_loop_duration;
+int anim_loop_end_frame, anim_id;
+BF anim_flags;
     char p1b1[0x233 - 0x1b1];
-BF x233;
-BF x234;
+BF flags233;
+BF flags234;
 char p235;
-BF x236;
+BF flags236;
 char p237[0x240 - 0x237];
-u8 x240;
+u8 hang_time;
 };
 struct S {
 BF x0;
 char p1[3];
-B *x4;
+B *owner;
 char p8[8];
 int x10;
 };
@@ -65,69 +66,69 @@ static inline f32 FrameT(int n) {
     return sda2_m6aa4 * (f32)n;
 }
 static inline void SetAnim(B *b, int id, f32 speed, int loop, f32 start) {
-    if (b->x1b0.a) fn_8007b3ec(&b->xe0);
-    b->x1ac = id;
-    b->x198 = speed;
-    b->x19c = start;
-    b->x194 = (int)(b->x198 / sda2_m6aa4);
-    b->x1b0.a = loop;
+    if (b->anim_flags.a) fn_8007b3ec(&b->anim);
+    b->anim_id = id;
+    b->anim_time = speed;
+    b->anim_rate = start;
+    b->anim_frame = (int)(b->anim_time / sda2_m6aa4);
+    b->anim_flags.a = loop;
     if (loop) {
-        b->x1a0 = b->x198;
-        b->x1a8 = b->x194 + 2;
-        b->x1a4 = FrameT(b->x1a8) - b->x1a0;
+        b->anim_loop_start = b->anim_time;
+        b->anim_loop_end_frame = b->anim_frame + 2;
+        b->anim_loop_duration = FrameT(b->anim_loop_end_frame) - b->anim_loop_start;
     }
-    FUN_800abb38(&b->xe0, &b->xe0);
+    FUN_800abb38(&b->anim, &b->anim);
 }
 extern "C" void fn_800b55f0(S *s, u8 a, u8 c) {
     f32 yaw, cs, speed;
-    B *b = s->x4;
-    if (b->x1ac >= 0xdf && b->x1ac <= 0xe5) {
-        b->x234.a = 1;
-        b->x240 = 0;
-        b = s->x4;
-        if (b->x18c->Column(2).y > 0.0f) {
+    B *b = s->owner;
+    if (b->anim_id >= 0xdf && b->anim_id <= 0xe5) {
+        b->flags234.a = 1;
+        b->hang_time = 0;
+        b = s->owner;
+        if (b->bone_matrices->Column(2).y > 0.0f) {
             SetAnim(b, 0x9e, sda2_m6ab4, 1, sda2_m6ac0);
         } else {
             SetAnim(b, 0xa5, sda2_m6ab4, 1, sda2_m6ac0);
         }
         s->x10 = 0;
-        s->x4->x233.h = 1;
-        s->x4->x44 = 1;
-        s->x4->x24 = V4(0.0f, 0.0f, 0.0f);   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f31 0x30(r3)) */
-        s->x4->x236.f = 0;
-        s->x4->x236.c = 1;
+        s->owner->flags233.h = 1;
+        s->owner->phys_enabled = 1;
+        s->owner->vel = V4(0.0f, 0.0f, 0.0f);   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f31 0x30(r3)) */
+        s->owner->flags236.f = 0;
+        s->owner->flags236.c = 1;
     } else {
-        b->x236.c = 1;
-        s->x4->x236.f = 1;
+        b->flags236.c = 1;
+        s->owner->flags236.f = 1;
         if (a) {
-            b = s->x4;
-            b->x234.a = 1;
-            b->x240 = 0;
+            b = s->owner;
+            b->flags234.a = 1;
+            b->hang_time = 0;
             s->x10 = 0;
-            b = s->x4;
-            SetAnim(b, b->x1ac, b->x198, 0, sda2_m6ab4);
+            b = s->owner;
+            SetAnim(b, b->anim_id, b->anim_time, 0, sda2_m6ab4);
             if (!c) {
-                yaw = s->x4->x50;
+                yaw = s->owner->yaw;
                 cs = cos(yaw);
                 f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to x24.w (DOL stfs f29 0x30(r3)) */
                 f32 sn = sin(yaw);
                 V4 off(0.0f, 0.0f, -5.0f);
-                s->x4->x24 = V4(off.x * cs + off.z * sn, off.y, off.x * -sn + off.z * cs, w);
+                s->owner->vel = V4(off.x * cs + off.z * sn, off.y, off.x * -sn + off.z * cs, w);
             }
-            s->x4->x233.h = 1;
-            s->x4->x44 = 1;
+            s->owner->flags233.h = 1;
+            s->owner->phys_enabled = 1;
         } else if (FUN_800b60c8(s)) {
             s->x10 = 1;
-            b = s->x4;
-            b->x233.g = 1;
-            b->x233.h = 0;
+            b = s->owner;
+            b->flags233.g = 1;
+            b->flags233.h = 0;
         } else {
-            B *p = s->x4;
-            speed = p->x198;
-            SetAnim(p, p->x1ac, speed, 0, sda2_m6ab4);
-            b = s->x4;
-            b->x233.g = 1;
-            b->x233.h = 0;
+            B *p = s->owner;
+            speed = p->anim_time;
+            SetAnim(p, p->anim_id, speed, 0, sda2_m6ab4);
+            b = s->owner;
+            b->flags233.g = 1;
+            b->flags233.h = 0;
             s->x10 = 2;
         }
     }

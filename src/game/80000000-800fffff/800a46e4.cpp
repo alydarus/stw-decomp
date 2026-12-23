@@ -1,4 +1,9 @@
 /* 800a46e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a46e4__FP1O */
+/* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
+ * within 30 degrees of base_yaw (800a461c, 800a4498). pitch: 8000f84c. */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
+ * is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); arrows is spent per shot by
+ * 800a46e4; yaw_changed as in 80017ab8 (set when yaw is written with a new value). */
 //CPP
 #include "match/ctx.h"
 
@@ -10,50 +15,50 @@ struct IT;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct { float x, y, z, pad; } V3;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0xc]; float xc; char p10[0xc]; float x1c; char p20[0xc]; float x2c; char p30[0x10]; } M;
-typedef struct { char p[8]; float x8; } AN;
-typedef struct { char p[4]; int x4; char p8[4]; AN *anim[0x6e]; char p1c4[0x624 - 0x1c4]; u8 x624; char p625[0x62d - 0x625]; u8 x62d; } Q;
-typedef struct { F8 f0; char p1[7]; float x8; char pc[0x2c - 0xc]; u32 x2c; } B;
+typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
+typedef struct { char p[8]; float duration; } AN;
+typedef struct { char p[4]; int bone_count; char p8[4]; AN *anim[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Q;
+typedef struct { F8 f0; char p1[7]; float flaming_arrows; char pc[0x2c - 0xc]; u32 arrows; } B;
 typedef struct {
     char p0[0x14];
-    float x14, x18, x1c;
+    float pos_x, pos_y, pos_z;
     char p20[0x50 - 0x20];
-    float x50;
+    float yaw;
     char p54[0xbc - 0x54];
-    B *xbc;
+    B *progress;
     char pc0[0xc4 - 0xc0];
-    int xc4;
+    int char_type;
     char pc8[0xe0 - 0xc8];
-    char xe0[0x188 - 0xe0];
-    Q *x188;
-    M *x18c;
+    char anim[0x188 - 0xe0];
+    Q *skeleton;
+    M *bone_matrices;
     char p190[4];
-    int x194;
-    float x198;
-    float x19c;
-    float x1a0;
-    float x1a4;
-    int x1a8;
-    int x1ac;
-    F8 f1b0;
+    int anim_frame;
+    float anim_time;
+    float anim_rate;
+    float anim_loop_start;
+    float anim_loop_duration;
+    int anim_loop_end_frame;
+    int anim_id;
+    F8 anim_flags;
     char p1b1[0x1c4 - 0x1b1];
-    u8 x1c4;
+    u8 yaw_changed;
     char p1c5[0x5cc - 0x1c5];
-    int x5cc;
+    int loaded_missile;
 } E;
 typedef struct { u16 hi : 6, st : 4, lo : 6; } ST;
 typedef struct {
-    ST x0;
+    ST flags;
     char p2[2];
-    E *x4;
-    int x8;
+    E *owner;
+    int id;
     char pc[4];
-    char x10[4];
-    IT **x14;
-    u32 x18;
-    u32 x1c;
+    char pitch[4];
+    IT **targets;
+    u32 shots_done;
+    u32 target_count;
     char p20[0x28 - 0x20];
-    float x28;
+    float shot_yaw;
     char x2c;
     F8 f2d;
 } O;
@@ -130,22 +135,22 @@ struct IT {
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(E *e) {
     int idx;
-    if (e->x188 == 0) return &D_8038b718;
-    idx = e->x188->x62d;
-    if (idx >= e->x188->x4) idx = e->x188->x624;
-    return &e->x18c[(u8)idx];
+    if (e->skeleton == 0) return &D_8038b718;
+    idx = e->skeleton->bone_map[9];
+    if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
+    return &e->bone_matrices[(u8)idx];
 }
 static inline M * getm__w1(E *e) { return getm(e); }
 
 static inline float yaw(V4 *d) { return (float)fn_802d1ea0(d->x, d->z); }
 static inline u8 moving(E *e) {
     u8 r = 0;
-    if (e->xbc && e->xbc->x8 != sda2_m6b80) r = 1;
+    if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
     return r;
 }
 static inline u8 run8(E *e) {
     u8 m = 0;
-    if (e->x5cc == 8) {
+    if (e->loaded_missile == 8) {
         if (moving(e)) m = 1;
     }
     return m;
@@ -153,7 +158,7 @@ static inline u8 run8(E *e) {
 static inline u8 moving2(E *e) {
     float k = sda2_m6b80;
     u8 r = 0;
-    if (e->xbc && e->xbc->x8 != k) r = 1;
+    if (e->progress && e->progress->flaming_arrows != k) r = 1;
     return r;
 }
 static inline void tick(void) {
@@ -168,27 +173,27 @@ static inline void say(O *o, u32 i) {
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
     V4 q;
     tick();
-    r = o->x14[i]->talk();
+    r = o->targets[i]->talk();
     {
-        M *m = getm__w1(o->x4);
-        set4(&q, m->xc, m->x1c, m->x2c, w);
+        M *m = getm__w1(o->owner);
+        set4(&q, m->tx, m->ty, m->tz, w);
     }
-    if (r) fn_801b86f8(D_803c76ec, &q, o->x4, r, D_802f56c0[sda_m72aa], moving2(o->x4), &o->f2d);
-    else fn_801b87d4(D_803c76ec, &q, o->x4, o->x14[i], moving2(o->x4), &o->f2d);
-    o->x18++;
+    if (r) fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner), &o->f2d);
+    else fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner), &o->f2d);
+    o->shots_done++;
 }
 static inline void say_w(O *o, u32 i, float w) {
     void *r;
     V4 q;
     tick();
-    r = o->x14[i]->talk();
+    r = o->targets[i]->talk();
     {
-        M *m = getm__w1(o->x4);
-        set4(&q, m->xc, m->x1c, m->x2c, w);
+        M *m = getm__w1(o->owner);
+        set4(&q, m->tx, m->ty, m->tz, w);
     }
-    if (r) fn_801b86f8(D_803c76ec, &q, o->x4, r, D_802f56c0[sda_m72aa], moving2(o->x4), &o->f2d);
-    else fn_801b87d4(D_803c76ec, &q, o->x4, o->x14[i], moving2(o->x4), &o->f2d);
-    o->x18++;
+    if (r) fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner), &o->f2d);
+    else fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner), &o->f2d);
+    o->shots_done++;
 }
 static inline void fire(O *o) {
     float base;
@@ -198,9 +203,9 @@ static inline void fire(O *o) {
     float s, c;
     V3 v;
     V4 q;
-    ang = o->x28;
+    ang = o->shot_yaw;
     base = 4.0f;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->shots_done != 0) base += fn_80206100(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;
@@ -210,11 +215,11 @@ static inline void fire(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->x4);
-        set4(&q, m->xc, m->x1c, m->x2c, w);
+        M *m = getm(o->owner);
+        set4(&q, m->tx, m->ty, m->tz, w);
     }
-    fn_801b8a50(D_803c76ec, &q, o->x4, &v, moving(o->x4), &o->f2d);
-    o->x18++;
+    fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
+    o->shots_done++;
 }
 static inline void fire_w(O *o) {
     float ang;
@@ -225,9 +230,9 @@ static inline void fire_w(O *o) {
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
     V3 v;
     V4 q;
-    ang = o->x28;
+    ang = o->shot_yaw;
     base = 4.0f;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    if (o->shots_done != 0) base += fn_80206100(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;
@@ -237,90 +242,90 @@ static inline void fire_w(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->x4);
-        set4(&q, m->xc, m->x1c, m->x2c, w);
+        M *m = getm(o->owner);
+        set4(&q, m->tx, m->ty, m->tz, w);
     }
-    fn_801b8a50(D_803c76ec, &q, o->x4, &v, moving(o->x4), &o->f2d);
-    o->x18++;
+    fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
+    o->shots_done++;
 }
 
 
 void fn_800a46e4(O *o)
 {
     E *e;
-    switch (o->x0.st) {
+    switch (o->flags.st) {
     case 0:
         break;
     case 1:
         if (o->f2d.a3) {
             IT *it = 0;
             float ang;
-            if (o->x18 < o->x1c) it = o->x14[o->x18];
+            if (o->shots_done < o->target_count) it = o->targets[o->shots_done];
             if (it) {
                 float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
                 V4 d;
                 float *p;
-                e = o->x4;
+                e = o->owner;
                 p = it->pos();
-                set4(&d, p[0] - e->x14, p[1] - e->x18, p[2] - e->x1c, w);
+                set4(&d, p[0] - e->pos_x, p[1] - e->pos_y, p[2] - e->pos_z, w);
                 ang = yaw(&d);
-                fn_8000f84c(o->x10, o->x4, &d);
+                fn_8000f84c(o->pitch, o->owner, &d);
             } else {
-                ang = o->x28;
+                ang = o->shot_yaw;
             }
-            e = o->x4;
-            if (e->x50 != ang) e->x1c4 = 1;
-            e->x50 = ang;
+            e = o->owner;
+            if (e->yaw != ang) e->yaw_changed = 1;
+            e->yaw = ang;
         }
         break;
     case 2:
-        if (o->x8 == 0x57) {
-            if (o->x1c != 0) { float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */ say_w(o, 0, w); }
+        if (o->id == 0x57) {
+            if (o->target_count != 0) { float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */ say_w(o, 0, w); }
             else fire_w(o);
-        } else if (o->x8 == 0x58) {
-            if (o->x18 < o->x1c) say(o, o->x18);
+        } else if (o->id == 0x58) {
+            if (o->shots_done < o->target_count) say(o, o->shots_done);
             else fire(o);
         }
-        e = o->x4;
-        if (e->f1b0.a0) fn_8007b3ec(e->xe0);
-        e->x1ac = 0x6a;
-        e->x198 = sda2_m6b80;
-        e->x19c = 1.5f;
-        e->x194 = (int)(e->x198 / 0.05f);
-        e->f1b0.a0 = 1;
-        e->x1a0 = e->x198;
-        e->x1a8 = e->x194 + 2;
+        e = o->owner;
+        if (e->anim_flags.a0) fn_8007b3ec(e->anim);
+        e->anim_id = 0x6a;
+        e->anim_time = sda2_m6b80;
+        e->anim_rate = 1.5f;
+        e->anim_frame = (int)(e->anim_time / 0.05f);
+        e->anim_flags.a0 = 1;
+        e->anim_loop_start = e->anim_time;
+        e->anim_loop_end_frame = e->anim_frame + 2;
         {
-            float t = 0.05f * (float)e->x1a8;
-            e->x1a4 = t - e->x1a0;
+            float t = 0.05f * (float)e->anim_loop_end_frame;
+            e->anim_loop_duration = t - e->anim_loop_start;
         }
-        FUN_800abb38(e->xe0, e->xe0);
-        o->x4->xbc->f0.a1 = 0;
+        FUN_800abb38(e->anim, e->anim);
+        o->owner->progress->f0.a1 = 0;
         {
-            B *b = o->x4->xbc;
+            B *b = o->owner->progress;
             u32 n = 1;
-            if (b->x2c < n) n = b->x2c;
-            b->x2c -= n;
+            if (b->arrows < n) n = b->arrows;
+            b->arrows -= n;
         }
-        o->x0.st = 0;
+        o->flags.st = 0;
         break;
     case 3:
         break;
     }
-    e = o->x4;
-    if (e->x1ac == 0x6d) {
-        AN *a = e->x188->anim[e->x1ac];
-        if (e->x198 > 0.02f) fn_800495f0(e, 8);
-        if (o->x4->x198 > a->x8 - 0.15f) o->x4->xbc->f0.a1 = 1;
+    e = o->owner;
+    if (e->anim_id == 0x6d) {
+        AN *a = e->skeleton->anim[e->anim_id];
+        if (e->anim_time > 0.02f) fn_800495f0(e, 8);
+        if (o->owner->anim_time > a->duration - 0.15f) o->owner->progress->f0.a1 = 1;
     }
     D_803a871c.xa9 = 1;
-    if (o->x4 && o->x4->xc4 == 0) {
+    if (o->owner && o->owner->char_type == 0) {
         u8 f;
         u8 r;
-        e = o->x4;
+        e = o->owner;
         f = run8(e);
-        r = fn_8005670c(e->xbc);
-        if (f && !r) fn_80056694(o->x4->xbc, o->x4);
-        else if (!f && r) fn_80056720(o->x4->xbc);
+        r = fn_8005670c(e->progress);
+        if (f && !r) fn_80056694(o->owner->progress, o->owner);
+        else if (!f && r) fn_80056720(o->owner->progress);
     }
 }

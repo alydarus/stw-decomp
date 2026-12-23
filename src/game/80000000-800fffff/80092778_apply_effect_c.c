@@ -1,8 +1,16 @@
 /* apply_effect_c @ 80092778  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
-#include "match/ctx.h"
-#include "match/A/ctx_A.h"
+/* NemesisKind::Add: 8008e874 gives the character scale of the type, 8004423c starts the character. */
+#include "match/character_kind.h"
+
 extern char D_803c6124[];
-void FUN_8008e874(char *, int, f32 *);
-void fn_8004423c(char *, char *, int, char *, f32);
-void fn_8018a4c8(char *, char *, int);
-void fn_80092778(char *p, char *a) { f32 buf; *(char **)(p + 0x6a8) = a; FUN_8008e874(p, *(int *)(p + 0x6ac), &buf); fn_8004423c(*(char **)(p + 0x6a8), p, *(int *)(p + 0x6ac), p + 0x40, buf); fn_8018a4c8(D_803c6124, *(char **)(p + 0x6a8), 1); }
+void FUN_8008e874(NemesisKind *, int, f32 *);
+void fn_8004423c(void *, NemesisKind *, int, f32 *, f32);
+void fn_8018a4c8(char *, void *, int);
+
+void fn_80092778(NemesisKind *kind, void *character) {
+    f32 scale;
+    kind->character = character;
+    FUN_8008e874(kind, kind->type, &scale);
+    fn_8004423c(kind->character, kind, kind->type, kind->base.size, scale);
+    fn_8018a4c8(D_803c6124, kind->character, 1);
+}

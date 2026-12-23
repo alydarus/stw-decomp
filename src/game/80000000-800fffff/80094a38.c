@@ -1,22 +1,20 @@
 /* 80094a38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80094a38 */
-#include "match/ctx.h"
+#include "match/character_kind.h"
 typedef unsigned int u32;
-typedef struct { char p[0x54]; int x54; int x58; int x5c; char x60[0x278 - 0x60]; int x278; } O;
-typedef struct { void *x0; char p4[0x28]; void *x2c, *x30, *x34, *x38, *x3c; float x40, x44, x48; char p4c[4]; void *x50; } OV;
 extern char D_8031b4a8[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern char *sda_m72f0;
-extern void fn_8008e79c(O *);
+extern void fn_8008e79c(CharacterKind *);
 extern void fn_8009799c(void *);
-extern void idx_8020c7f8(char *);
+extern void idx_8020c7f8(SkinMesh *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
-extern void fn_8020c844(char *, char *, int);
-extern void fn_8020e388(char *, char *);
+extern void fn_8020c844(SkinMesh *, char *, int);
+extern void fn_8020e388(void *, char *);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80098998(void);
 extern void fn_800988c0(void);
@@ -54,35 +52,30 @@ static const char *earlierText[19] = {
     ".CAS",
     "%sTYPE%d",
 };
-O *fn_80094a38(O *o, int k) {
+HydraKind *fn_80094a38(HydraKind *o, int k) {
     char buf[0x100];
     void *p;
     int i;
-    fn_8008e79c(o);
-    fn_8009799c(&o->x54);
-    ((OV *)o)->x50 = D_8031b4a8;
-    ((OV *)o)->x2c = D_8031b4a8 + 8;
-    ((OV *)o)->x30 = D_8031b4a8 + 0x14;
-    ((OV *)o)->x34 = D_8031b4a8 + 0x20;
-    ((OV *)o)->x38 = D_8031b4a8 + 0x2c;
-    ((OV *)o)->x3c = D_8031b4a8 + 0x38;
-    o->x58 = 0;
-    o->x54 = 0;
-    o->x5c = 0;
-    idx_8020c7f8(o->x60);
-    o->x278 = k;
-    ((OV *)o)->x40 = 0.01f;
-    ((OV *)o)->x44 = 0.01f;
-    ((OV *)o)->x48 = 0.01f;
-    strcpy(buf, D_80318280[o->x278]);
-    strcat(buf, D_803197c0[o->x278]);
+    fn_8008e79c(&o->base);
+    fn_8009799c(&o->list.first);
+    SetVtable(&o->base, D_8031b4a8);
+    o->list.last = 0;
+    o->list.first = 0;
+    o->list.count = 0;
+    idx_8020c7f8(&o->mesh);
+    o->type = k;
+    o->base.size[0] = 0.01f;
+    o->base.size[1] = 0.01f;
+    o->base.size[2] = 0.01f;
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = fn_8003b85c(p, o->x278, buf);
-    ((OV *)o)->x0 = p;
-    strcpy(buf, D_80318280[o->x278]);
-    strcat(buf, D_803197c0[o->x278]);
-    fn_8020c844(o->x60, buf, 0);
+    if (p) p = fn_8003b85c(p, o->type, buf);
+    o->base.skeletons[0] = p;
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
+    fn_8020c844(&o->mesh, buf, 0);
     if (sda_m72f0 == 0) {
         sda_m72f0 = __construct_new_array(fn_80268b30(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)fn_80098998, fn_800988c0, 0xc, 5);
         for (i = 0; i < 4; i++) {

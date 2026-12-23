@@ -1,4 +1,5 @@
 /* 800bb2e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800bb2e4 */
+/* Character fields from character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -68,7 +69,7 @@ struct V4 : V3 {
 struct M4 { f32 m[4][4]; V4 trans() const { return V4(m[0][3], m[1][3], m[2][3]); } };
 struct H { int n; V3 *p; V3 &operator[](int i) { return p[i]; } };
 struct Cnt { char p0[4]; int n; };
-struct O { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Cnt *x188; M4 *x18c; };
+struct O { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Cnt *skeleton; M4 *bone_matrices; };
 struct E { char p0[4]; u16 max; u16 cnt; void *pad8; void **xc; char x10[4]; inline void emit(const V4 &base, const struct Src &s); };
 extern "C" H sda_m71c0;
 extern "C" H sda_m71b8;
@@ -88,10 +89,10 @@ inline void E::emit(const V4 &base, const Src &s) {
 }
 extern "C" void fn_800bb2e4(E *e, const O *o);
 void fn_800bb2e4(E *e, const O *o) {
-    sda_m71b8.n = o->x188->n;
-    sda_m71c0.n = o->x188->n;
-    for (int i = 0; i < o->x188->n; i++) {
-        V4 d = o->x18c[i].trans() - o->pos;
+    sda_m71b8.n = o->skeleton->n;
+    sda_m71c0.n = o->skeleton->n;
+    for (int i = 0; i < o->skeleton->n; i++) {
+        V4 d = o->bone_matrices[i].trans() - o->pos;
         sda_m71c0.p[i] = d;
         sda_m71b8.p[i] = d.norm() * sda_m7e98;
     }

@@ -11,6 +11,7 @@
    the pointers to 8005ab3c, which reads the matrix at 8005ab74 and writes three points at 8005abac..ac0c.
    Xbox 0x89ea4..b2 constructs four 16-byte slots. GC 800b62d4 assumes a valid skeleton and animation index,
    and 800b6314/6380 and 800b6338..3c/63a4..a8 retain the original table and signed bone-map indexing. */
+/* Character fields from character_generated.h; ground as in 800431b0. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
@@ -27,7 +28,7 @@ struct Unit {
     char gap0[0x54];
     f32 x54;
     char gap58[0xc4 - 0x58];
-    int xc4;
+    int char_type;
     char gapc8[0x188 - 0xc8];
     Skeleton *skeleton;
     Mtx44 *bone_matrices;
@@ -79,7 +80,7 @@ bool FUN_800b60c8(Step *s)
 {
     f32 limit = s->owner->x54;
     limit = 0.3f * limit;
-    if (s->owner->xc4 == 0x2e || s->owner->xc4 == 0x2f || s->owner->xc4 == 0x30 || s->owner->xc4 == 9)
+    if (s->owner->char_type == 0x2e || s->owner->char_type == 0x2f || s->owner->char_type == 0x30 || s->owner->char_type == 9)
         limit = 0.45f;
     limit += s->owner->ground;
     if (bone_mtx(s->owner, 15)->m[1][3] <= limit)

@@ -1,16 +1,19 @@
 /* FUN_80089440 @ 80089440  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Rumble for a fixed time. vibration: the option byte that gates PADControlMotor. */
 #include "match/ctx.h"
-extern s32 sda13_m7388;
-extern f32 sda13_m8000;
-extern char D_803A7ED0[];
-M2C_UNK PADControlMotor(M2C_UNK, M2C_UNK);
+
+typedef struct Options { char p0[0x2c]; u8 vibration; } Options;
+extern int sda13_m7388;    /* frames the motor still runs */
+extern f32 sda13_m8000;    /* frames per second */
+extern Options D_803A7ED0;
+void PADControlMotor(int, int);
 
 void fn_80089440(void) {
-    f32 t, k;
-    if (((u8) (*(u8 *)(D_803A7ED0 + 44)) != 0) && ((s32) sda13_m7388 == 0)) {
+    f32 rate, seconds;
+    if (D_803A7ED0.vibration != 0 && sda13_m7388 == 0) {
         PADControlMotor(0, 1);
     }
-    t = sda13_m8000;   /* global first, then the pooled constant (DOL order: r13 load before r2 load) */
-    k = 0.25f;
-    sda13_m7388 = (s32) (t * k);
+    rate = sda13_m8000;    /* read before the constant, as in the DOL */
+    seconds = 0.25f;
+    sda13_m7388 = (int)(rate * seconds);
 }

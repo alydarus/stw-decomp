@@ -1,26 +1,27 @@
 /* 800d9fe0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d9fe0 */
+/* List of the rigid bodies (8038d280): finds a loaded file by name and adds a body made from it. */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef struct { char p[0xa4]; } A;
 typedef struct { char p[8]; } B;
 typedef struct { char p[0x64]; } C;
-typedef struct { A *x0; char p4[4]; char **x8; char pc[4]; B *x10; char p14[4]; C *x18; char p1c[4]; int x20; unsigned x24; } O;
+typedef struct { A *bodies; char p4[4]; char **names; char pc[4]; B *skeletons; char p14[4]; C *clips; char p1c[4]; int body_count; unsigned file_count; } O;
 extern int stricmp(const char *, const char *);
 extern void fn_800d92b8(A *, int, const char *, B *, C *, int, int, int, int);
 static inline int body(O *o, int a, const char *name, int c, int d, int e, int f, unsigned z) {
     C *cc;
     B *b;
     unsigned i;
-    for (i = z; i < o->x24; i++) {
-        if (stricmp(name, o->x8[i]) == 0) {
-            b = &o->x10[i];
-            cc = &o->x18[i];
+    for (i = z; i < o->file_count; i++) {
+        if (stricmp(name, o->names[i]) == 0) {
+            b = &o->skeletons[i];
+            cc = &o->clips[i];
             break;
         }
     }
-    fn_800d92b8(&o->x0[o->x20], a, name, b, cc, c, d, e, f);
-    o->x20++;
-    return o->x20 - 1;
+    fn_800d92b8(&o->bodies[o->body_count], a, name, b, cc, c, d, e, f);
+    o->body_count++;
+    return o->body_count - 1;
 }
 int fn_800d9fe0(O *o, int a, const char *name, int c, int d, int e, int f) {
     return body(o, a, name, c, d, e, f, 0);

@@ -15,7 +15,6 @@ typedef struct Fe {
 extern u8 sda_m6ff4;
 extern Fe *sda_m74e0;
 extern int sda_m6ff8;
-extern char D_802fa2b8[];
 extern Gfx D_80365d8c;
 extern char D_8038b774[], D_80361984[], D_80361bf8[], D_8038d9e0[];
 extern void fn_8007bad8(const char *, ...);
@@ -51,6 +50,19 @@ extern void fn_800f2654(Fe *), fn_800f21b8(Fe *);
 extern void fn_800f4414(Fe *, int, int);
 extern void fn_800ef38c(void *, int);
 extern void fn_80268f30(void), fn_801aefdc(void), fn_8018c32c(void);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+
 void fn_800ee640(Fe *fe) {
     char b1[0x100];
     char b2[0x100];
@@ -60,7 +72,7 @@ void fn_800ee640(Fe *fe) {
     Col c;
     void *p;
     sda_m6ff4 = 1;
-    fn_8007bad8(D_802fa2b8 + 0x1c2);
+    fn_8007bad8("FRONT_END::open_section()\n");
     fn_80006e64();
     fn_80007678(0x100000);
     fn_80008d10(0xc800);
@@ -88,12 +100,12 @@ void fn_800ee640(Fe *fe) {
     idx_800a90cc(D_8038b774);
     fn_800ff334(fn_80080d4c(D_80365d8c.xcc));
     fn_800f4354(D_80361984, b1);
-    strcat(b1, D_802fa2b8 + 0x1dd);
+    strcat(b1, "WORLD\\fe.mtl");
     fn_800f4354(D_80361984, b2);
-    strcat(b2, D_802fa2b8 + 0x1ea);
+    strcat(b2, "WORLD");
     TextManager_Init(D_80361bf8, sda_m6ff8);
     fn_800f4354(D_80361984, b3);
-    strcat(strcat(b3, D_802fa2b8 + 0x1f0), fn_800ff2c0(D_80361bf8));
+    strcat(strcat(b3, "text\\"), fn_800ff2c0(D_80361bf8));
     fe->xac = fn_8007fba0(&D_80365d8c, b1, b2, b3, 1);
     fn_8007fc34(D_80365d8c.xcc);
     fn_800dfb4c(D_8038d9e0);

@@ -4,13 +4,15 @@
  * Xbox 0x578b5, 0x578cc and 0x57919 call the scale, add and subtract operators; 0x1ad7ae takes the scale by value.
  * Xbox 0x1a58f0 returns the global vector address; GC 0x800e1284 and 0x800e130c store an undefined fourth lane.
  */
+/* Light of the scene (17 in a row, 800df4d4). level and ratio: 800e147c. fade_time, fade_clock, brightness, owner and its uid:
+ * 800e0b74. size, drawn_size, width_scale: 800e08f4 scales the sprite with them. kind 2 follows the camera (800e1370). */
 #include "match/ctx.h"
 #include "match/FP/study/fps.h"
 
 struct F8 { u8 :4, a4:1, :3; };
 
-struct O { char p00[0xa8]; V3 xa8; V3 xb8; F8 xc8; char pc9[0xfc - 0xc9]; int xfc; };
-struct G { char p00[0x1c]; V3 x1c; };
+struct O { char p00[0xa8]; V3 position; V3 direction; F8 flags; char pc9[0xfc - 0xc9]; int kind; };
+struct G { char p00[0x1c]; V3 eye; };
 
 extern "C" {
 extern G D_803849c8;
@@ -20,22 +22,22 @@ u8 fn_800729fc(void *, const V3 *, const V3 *);
 u8 fn_800601dc(void *, const V3 *, const V3 *, int, int, f32);
 }
 
-static inline V3 *fn_x1a58f0() { return &D_803849c8.x1c; }
+static inline V3 *fn_x1a58f0() { return &D_803849c8.eye; }
 
 extern "C" void FUN_800e122c(O *o) {
-    if (o->xfc == 2) {
-        V3 end = *fn_x1a58f0() + o->xb8 * D_80477e08;
+    if (o->kind == 2) {
+        V3 end = *fn_x1a58f0() + o->direction * D_80477e08;
         if (fn_800729fc(D_80478748, fn_x1a58f0(), &end)) {
-            o->xc8.a4 = 0;
+            o->flags.a4 = 0;
         } else {
-            o->xc8.a4 = 1;
+            o->flags.a4 = 1;
         }
     } else {
-        V3 d = o->xa8 - *fn_x1a58f0();
+        V3 d = o->position - *fn_x1a58f0();
         if (fn_800601dc(D_80478748, fn_x1a58f0(), &d, 1, 0, 0.0f)) {
-            o->xc8.a4 = 1;
+            o->flags.a4 = 1;
         } else {
-            o->xc8.a4 = 0;
+            o->flags.a4 = 0;
         }
     }
 }

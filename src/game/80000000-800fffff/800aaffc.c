@@ -1,8 +1,9 @@
 /* 800aaffc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800aaffc */
+/* Text file parser of 800de878. line goes up at every line end. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x10]; unsigned x10; unsigned x14; } St;
-typedef struct { char p[0x184]; int x184; char p188[8]; St s; } O;
+typedef struct { char p[0x10]; unsigned size; unsigned position; } St;
+typedef struct { char p[0x184]; int line; char p188[8]; St s; } O;
 extern void fn_8000a1c8(St *, char *);
 void fn_800aaffc(O *o, char *buf, int n) {
     char *end;
@@ -11,18 +12,18 @@ void fn_800aaffc(O *o, char *buf, int n) {
     got = 0;
     end = buf + n;
     c = 0;
-    while (o->s.x14 != o->s.x10) {
+    while (o->s.position != o->s.size) {
         fn_8000a1c8(&o->s, &c);
         if (c == 0x3b) {
-            o->x184++;
+            o->line++;
             *buf = 0;
-            while (o->s.x14 != o->s.x10) {
+            while (o->s.position != o->s.size) {
                 fn_8000a1c8(&o->s, &c);
                 if (c == 0xd || c == 0xa) break;
             }
         } else if (c == 0xd) {
-            o->x184++;
-            if (o->s.x14 == o->s.x10) {
+            o->line++;
+            if (o->s.position == o->s.size) {
                 *buf = 0;
                 return;
             }

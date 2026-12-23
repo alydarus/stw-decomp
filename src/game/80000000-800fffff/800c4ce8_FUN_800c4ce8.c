@@ -1,5 +1,9 @@
 /* FUN_800c4ce8 @ 800c4ce8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* constructor of the bar at UserInterface +0xd0 (800731bc) */
 #include "match/ctx.h"
-void fn_800c4ce8(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = 6;
+
+typedef struct Part0d0 { char p0[0x20]; int type; char p24[0x44 - 0x24]; } Part0d0;
+
+void fn_800c4ce8(Part0d0 *bar) {
+    bar->type = 6;    /* none: 80055858 uses 0 to 3 */
 }

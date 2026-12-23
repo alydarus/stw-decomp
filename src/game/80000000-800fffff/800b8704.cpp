@@ -20,7 +20,6 @@ struct O { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char x10[0x1c]; char
 extern "C" {
 extern const K sda2_m6a28;
 extern char D_8031c1d0[];
-extern char D_802f5f10[];
 extern int sda13_m6630;
 extern T8 sda13_m7198, sda13_m71a0, sda13_m71b8, sda13_m71c0, sda13_m71c8, sda13_m71d0, sda13_m71d8, sda13_m71e0,
     sda13_m71e8, sda13_m71f0, sda13_m71f8, sda13_m7200, sda13_m7208, sda13_m7210, sda13_m7218, sda13_m7220, sda13_m7228, sda13_m7230;
@@ -43,6 +42,20 @@ V4c *fn_800bc448(const V4c &, f32);
 V4c FUN_800bc4e4(V4c *, const V4c &);
 void FUN_80192334(T8 *, int, void *);
 }
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f5f10
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* text of the functions that come before this one in the file, in pool order from 0x802f6082 */
+static const char *earlierText[1] = {
+    "app_smoke",
+};
+
 static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
 extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
     int off;
@@ -73,7 +86,7 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
     off = 0;
     kp = &sda2_m6a28;
     for (; i < cnt; i++, off += 0x1c) {
-        if (stricmp(*(int *)((char *)recs + off + 4), kp->name) == 0) {
+        if (stricmp(((Rec *)((char *)recs + off))->a4, kp->name) == 0) {
             fn_800bc6a8(o->x2c, (Rec *)((char *)cfg->recs + off));
             break;
         }
@@ -93,7 +106,7 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = (char *)__construct_new_array(fn_80268b30(n * 0x20 + 0x10, D_8031c1d0, D_802f5f10 + 0x17c, 0x38, 4), fn_800bc5c8, fn_800bc5cc, 0x20, n);
+        o->x8 = (char *)__construct_new_array(fn_80268b30(n * 0x20 + 0x10, D_8031c1d0, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800bc5c8, fn_800bc5cc, 0x20, n);
     }
     n2 = o->x4;
     if (o->xc) {
@@ -101,7 +114,7 @@ extern "C" void fn_800b8704(O *o, u16 key, const Cfg *cfg) {
         o->xc = 0;
     }
     if (n2) {
-        o->xc = (void **)fn_80268b30(n2 * 4, D_8031c1d0, D_802f5f10 + 0x17c, 0x38, 4);
+        o->xc = (void **)fn_80268b30(n2 * 4, D_8031c1d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->x4; k++) {
         j = k;

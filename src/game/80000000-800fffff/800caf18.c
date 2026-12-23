@@ -1,4 +1,5 @@
 /* 800caf18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800caf18 */
+/* The queued gauge (the last of six) and its queue, as in 800cb5f0. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -7,17 +8,17 @@ typedef struct { char p[0xc]; u32 xc; } Q;
 typedef struct { char *x0; char p4[2]; u16 x6; } H;
 typedef struct {
     char p[0x714];
-    H *x714;
-    u32 x718;
-    H *x71c;
-    u32 x720;
+    H *slot;
+    u32 index;
+    H *icon_slot;
+    u32 icon_index;
     char p724[0x758 - 0x724];
-    u8 b758;
+    u8 active;
     char p759[0x85c - 0x759];
-    int x85c;
+    int text_handle;
     char p860[0x18];
-    u8 b878;
-    u8 b879;
+    u8 first;
+    u8 count;
 } O;
 extern char D_80361bf8[];
 extern void fn_800765fc(char *, int, int);
@@ -44,10 +45,10 @@ static inline void clr1(H *h, u32 k) {
     (&((Q *)h->x0)[h->x6])[k].xc = m;
 }
 void fn_800caf18(O *o) {
-    o->b879 = 0;
-    o->b878 = 0;
-    o->b758 = 0;
-    clr(o->x714, o->x718, 6);
-    clr1(o->x71c, o->x720);
-    freeh(&o->x85c);
+    o->count = 0;
+    o->first = 0;
+    o->active = 0;
+    clr(o->slot, o->index, 6);
+    clr1(o->icon_slot, o->icon_index);
+    freeh(&o->text_handle);
 }

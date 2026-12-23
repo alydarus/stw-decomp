@@ -1,4 +1,6 @@
 /* 800a8520 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a8520 */
+/* Character fields from character_generated.h, skeleton_generated.h, battlestats_generated.h; loaded_missile is the
+ * mask 801b7344 reads to draw the missile in hand (cleared after the shot); shots_fired as in ai_character.h. */
 #include "match/ctx.h"
 typedef float f32;
 typedef unsigned char u8;
@@ -37,12 +39,12 @@ static inline f32 My_sqrtf(f32 x) {
 }
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0xc]; float xc; char p10[0xc]; float x1c; char p20[0xc]; float x2c; char p30[0x10]; } M;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[0x630 - 0x625]; u8 x630; } Q;
-typedef struct { char p[0x67]; s8 x67; } AI;
-typedef struct { char p[0x50]; float x50; char p54[0x188 - 0x54]; Q *x188; M *x18c; char p190[0x310 - 0x190]; AI *x310; char p314[0x5c8 - 0x314]; u8 x5c8; char p5c9[3]; int x5cc; } E;
+typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
+typedef struct { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Q;
+typedef struct { char p[0x67]; s8 missile_skill; } AI;
+typedef struct { char p[0x50]; float yaw; char p54[0x188 - 0x54]; Q *skeleton; M *bone_matrices; char p190[0x310 - 0x190]; AI *stats; char p314[0x5c8 - 0x314]; u8 shots_fired; char p5c9[3]; int loaded_missile; } E;
 typedef struct { char p[0x14]; float x14, x18, x1c; char p20[0x58 - 0x20]; float x58, x5c, x60; char p64[0xc4 - 0x64]; int xc4; } X;
-typedef struct { char p[4]; E *x4; char p8[0x10 - 8]; void *x10; X *x14; char p18[4]; int x1c; } O;
+typedef struct { char p[4]; E *owner; char p8[0x10 - 8]; void *x10; X *x14; char p18[4]; int x1c; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
 extern const float sda2_m6b80;
@@ -61,10 +63,10 @@ extern void fn_801b7c90(void *, V4 *, E *, V3 *, int, int);
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(E *e) {
     int idx;
-    if (e->x188 == 0) return &D_8038b718;
-    idx = e->x188->x630;
-    if (idx >= e->x188->x4) idx = e->x188->x624;
-    return &e->x18c[(u8)idx];
+    if (e->skeleton == 0) return &D_8038b718;
+    idx = e->skeleton->bone_map[12];
+    if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
+    return &e->bone_matrices[(u8)idx];
 }
 void fn_800a8520(O *o) {
     float add;
@@ -78,21 +80,21 @@ void fn_800a8520(O *o) {
         sda_m729c = 1;
     }
     o->x1c = 3;
-    o->x4->x5cc = 0;
+    o->owner->loaded_missile = 0;
     {
-        M *m = getm(o->x4);
-        set4(&q, m->xc, m->x1c, m->x2c, w);
+        M *m = getm(o->owner);
+        set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (o->x14 != 0) {
         if (++sda_m729d == 5) sda_m729d = 0;
         add = sda2_m6b80;
         if (o->x14->xc4 == 0) {
-            E *e = o->x4;
-            int s = e->x5c8;
-            int n = e->x310->x67;
+            E *e = o->owner;
+            int s = e->shots_fired;
+            int n = e->stats->missile_skill;
             if (s < n) {
                 add = 2.0f * (1.0f - (f32)(s / n));
-                e->x5c8++;
+                e->shots_fired++;
             }
             {
                 X *x = o->x14;
@@ -105,22 +107,22 @@ void fn_800a8520(O *o) {
             if (r > 10.0f) r = 10.0f;
             add += 0.02500000037252903f * r + 0.05000000074505806f * (r * fn_80206100(&sda_m6630));
         } else {
-            o->x4->x5c8 = 0;
+            o->owner->shots_fired = 0;
         }
-        fn_801b782c(D_803c76ec + 0x69c, &q, o->x4, o->x14, D_802f56fc[sda_m729d], 0, 0, sda2_m6b80 + add);
+        fn_801b782c(D_803c76ec + 0x69c, &q, o->owner, o->x14, D_802f56fc[sda_m729d], 0, 0, sda2_m6b80 + add);
     } else if (o->x10 != 0) {
-        fn_801b7a48(D_803c76ec + 0x69c, &q, o->x4, o->x10, 0, 0, sda2_m6b80);
+        fn_801b7a48(D_803c76ec + 0x69c, &q, o->owner, o->x10, 0, 0, sda2_m6b80);
     } else {
         float c;
         add = sda2_m6b80;
         v.x = add;
         v.y = 4.0f;
         v.z = 30.0f;
-        r = o->x4->x50;
+        r = o->owner->yaw;
         ang = (float)cos(r);
         c = (float)sin(r);
         v.x = v.x * ang + v.z * c;
         v.z = add * -c + v.z * ang;
-        fn_801b7c90(D_803c76ec + 0x69c, &q, o->x4, (V3 *)&v, 0, 0);
+        fn_801b7c90(D_803c76ec + 0x69c, &q, o->owner, (V3 *)&v, 0, 0);
     }
 }

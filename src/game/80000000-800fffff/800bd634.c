@@ -1,5 +1,5 @@
 /* 800bd634 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800bd634 */
-#include "match/ctx.h"
+#include "match/user_interface.h"
 typedef unsigned char u8;
 
 typedef unsigned short u16;
@@ -8,9 +8,7 @@ typedef unsigned int u32;
 
 typedef struct { short x, y; } P2;
 
-typedef struct { char *x0; u16 x4; u16 x6; } E;
 
-typedef struct { char pad[0xcbc]; char xcbc[0x1c54 - 0xcbc]; E *x1c54; } O;
 
 extern P2 D_8038d1b4[9];
 
@@ -26,7 +24,7 @@ extern u32 sda_m7e80;
 
 void fn_80078854(void *, u32, const char *);
 
-void fn(void *, E *, void *);
+void fn_800a93c0(void *, SpriteSlot *, void *);
 
 void fn_800d16a0(void *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f6288
@@ -53,7 +51,7 @@ static const char *earlierText[10] = {
     "/",
 };
 
-void fn_800bd634(O *o, void *a, void *b, void *c) {
+void fn_800bd634(UserInterface *o, void *a, void *b, void *c) {
 
     u8 i;
 
@@ -95,29 +93,29 @@ void fn_800bd634(O *o, void *a, void *b, void *c) {
 
     D_8038d1b4[8].y = 0xe0;
 
-    fn_80078854(&o->x1c54, sda_m7e80 + (sda_m7e88 + sda_m7e84), "UI spritelists");
+    fn_80078854(&o->sprites, sda_m7e80 + (sda_m7e88 + sda_m7e84), "UI spritelists");
 
-    for (i = 0; i < sda_m7e80; i++) {
+    for (i = 0; i < sda_m7e88; i++) {
 
-        fn(D_8038b774, &o->x1c54[i], a);
+        fn_800a93c0(D_8038b774, &o->sprites[i], a);
 
-        for (j = 0; j < 16; j++) { E *e = &o->x1c54[i]; *(int *)(e->x0 + e->x6 * 16 + j * 16 + 0xc) = -1; }
+        for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 
     }
 
-    for (; i < sda_m7e80 + sda_m7e88; i++) {
+    for (; i < sda_m7e88 + sda_m7e84; i++) {
 
-        fn(D_8038b774, &o->x1c54[i], b);
+        fn_800a93c0(D_8038b774, &o->sprites[i], b);
 
-        for (j = 0; j < 16; j++) { E *e = &o->x1c54[i]; *(int *)(e->x0 + e->x6 * 16 + j * 16 + 0xc) = -1; }
+        for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 
     }
 
     for (; i < sda_m7e80 + (sda_m7e88 + sda_m7e84); i++) {
 
-        fn(D_8038b774, &o->x1c54[i], c);
+        fn_800a93c0(D_8038b774, &o->sprites[i], c);
 
-        for (j = 0; j < 16; j++) { E *e = &o->x1c54[i]; *(int *)(e->x0 + e->x6 * 16 + j * 16 + 0xc) = -1; }
+        for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 
     }
 

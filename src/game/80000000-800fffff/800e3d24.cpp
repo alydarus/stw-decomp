@@ -29,11 +29,12 @@ struct C4 { u8 r, g, b, a; };
 struct VX { float x, y, z; u32 c; };
 struct BUF {
     VX v[0x10];
-    u32 n[0x10];
+    u32 uv[0x10];
     C4 col[0x10];
     u8 sz[0x10];
 };
 struct H2 { BUF *x0; u16 x4; u16 x6; };          /* handle: buffer + vertex index */
+static inline u32 *Uvs(H2 *h) { return h->x0->uv; }    /* array accessor as in hud_marker_block.h */
 struct EL {                                       /* one particle (0x4c bytes) */
     V4 x0;          /* origin */
     V4 x10;         /* direction */
@@ -226,7 +227,7 @@ u8 fn_800e3d24(O *o, u8 flag, float dt) {
             v->z = newPart->x0.z;
         }
         { int rv = fn_80206140(&sda_m6630, 0, 0xff); u8 *b = (u8 *)newSlot->x0; b += newSlot->x6; b[0x180] = rv; }
-        { u8 *nb = (u8 *)newSlot->x0; nb += newSlot->x6 * 4; fn_8019a8f8(p22, 0, (u32 *)(nb + 0x100)); }
+        fn_8019a8f8(p22, 0, &Uvs(newSlot)[newSlot->x6]);
         {
             u8 *cb = (u8 *)newSlot->x0;
             cb += newSlot->x6 * 4;

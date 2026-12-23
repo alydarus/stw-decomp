@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { int a, b, c, d, e; } It;
-typedef struct { char p[0xc]; void *xc; } Item;
-typedef struct { char p[0x318]; char x318[4]; } L;
-typedef struct { char p[0xa4]; char *xa4; L *xa8; } O;
-extern char D_80365d8c[];
-extern char D_802fa2b8[];
+typedef struct { char p[0xc]; void *data; } Item;
+typedef struct { char p[0x318]; char items[4]; } L;
+typedef struct { char p[0xa4]; char *name; L *level; } O;
+typedef struct { char p0[8]; char x8[0xc4]; char materials[4]; } Game;
+extern Game D_80365d8c;
 extern char D_80361bf8[];
 extern char D_8038b774[];
 extern char D_80361984[];
@@ -37,33 +37,56 @@ extern void fn_8018c33c(void);
 extern int strcmp(const char *, const char *);
 extern int fn_80075044(void *, char *);
 extern void fn_80074d18(void *, int);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+/* text of the functions that come before this one in the file, in pool order from 0x802fa47a */
+static const char *earlierText[7] = {
+    "FRONT_END::open_section()\n",
+    "WORLD\\fe.mtl",
+    "WORLD",
+    "text\\",
+    "fake_int",
+    "GC_HW2_Release_Prefix.h",
+    "",
+};
+
 void fn_800ef210(O *o) {
     It it;
     It b;
     It e;
     char name[0x100];
-    fn_8007d1bc(D_80365d8c);
-    strncpy(name, o->xa4, 0x100);
-    fn_8007bad8(D_802fa2b8 + 0x218, name);
+    fn_8007d1bc(&D_80365d8c);
+    strncpy(name, o->name, 0x100);
+    fn_8007bad8("Loading level %s\n", name);
     fn_801aefe0();
     fn_801ad828();
     fn_800f25a4(o);
     fn_800f1e80(o);
-    fn_800ff5f0(D_80365d8c + 8);
+    fn_800ff5f0(D_80365d8c.x8);
     fn_800ff274();
-    if (o->xa8) {
-        fn_800f62c8(&b, o->xa8->x318);
-        for (fn_800f626c(&it, &b); OSLink(&e, o->xa8->x318), fn_800f6104(&it, &e); fn_800f61dc(&it)) {
-            __destroy_new_array(fn_800f6264(&it)->xc, fn_80074914);
+    if (o->level) {
+        fn_800f62c8(&b, o->level->items);
+        for (fn_800f626c(&it, &b); OSLink(&e, o->level->items), fn_800f6104(&it, &e); fn_800f61dc(&it)) {
+            __destroy_new_array(fn_800f6264(&it)->data, fn_80074914);
         }
-        fn_800f3fa0(o->xa8, 1);
-        o->xa8 = 0;
+        fn_800f3fa0(o->level, 1);
+        o->level = 0;
     }
     fn_80076858(D_80361bf8);
-    MaterialDatabase_free(D_80365d8c + 0xcc);
+    MaterialDatabase_free(D_80365d8c.materials);
     fn_800a9138(D_8038b774);
     fn_801586a0();
     fn_801fdff4();
     fn_8018c33c();
-    if (strcmp(name, D_802fa2b8 + 0x22a) != 0) fn_80074d18(D_80361984, fn_80075044(D_80361984, name));
+    if (strcmp(name, "EXIT") != 0) fn_80074d18(D_80361984, fn_80075044(D_80361984, name));
 }

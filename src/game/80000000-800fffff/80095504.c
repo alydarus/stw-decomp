@@ -1,22 +1,20 @@
 /* 80095504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80095504 */
-#include "match/ctx.h"
-typedef struct { char p[0x54]; int x54; int x58; char p5c[4]; char x60[0x278 - 0x60]; char x278[0x490 - 0x278]; char x490[0x6a8 - 0x490]; int x6a8; int x6ac; } O;
-typedef struct { void *x0; char p4[0x28]; void *x2c, *x30, *x34, *x38, *x3c; float x40, x44, x48; char p4c[4]; void *x50; } OV;
+#include "match/character_kind.h"
 extern char D_8031b3d8[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern float sda2_m6c94;
 extern float sda2_m6c90;
-extern void fn_8008e79c(O *);
+extern void fn_8008e79c(CharacterKind *);
 extern void fn_8009799c(void *);
-extern void idx_8020c7f8(char *);
+extern void idx_8020c7f8(SkinMesh *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
-extern void fn_8020c844(char *, char *, int);
-extern void fn_8020e388(int *, char *);
+extern void fn_8020c844(SkinMesh *, char *, int);
+extern void fn_8020e388(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -49,44 +47,39 @@ static const char *earlierText[18] = {
     "2.CAS",
     ".CAS",
 };
-O *fn_80095504(O *o) {
+MinotaurKind *fn_80095504(MinotaurKind *o) {
     char buf[0x100];
     void *p;
-    fn_8008e79c(o);
-    fn_8009799c(&o->x54);
-    ((OV *)o)->x50 = D_8031b3d8;
-    ((OV *)o)->x2c = D_8031b3d8 + 8;
-    ((OV *)o)->x30 = D_8031b3d8 + 0x14;
-    ((OV *)o)->x34 = D_8031b3d8 + 0x20;
-    ((OV *)o)->x38 = D_8031b3d8 + 0x2c;
-    ((OV *)o)->x3c = D_8031b3d8 + 0x38;
-    o->x54 = 0;
-    o->x58 = 0;
-    idx_8020c7f8(o->x60);
-    idx_8020c7f8(o->x278);
-    idx_8020c7f8(o->x490);
-    o->x6a8 = 0;
-    o->x6ac = 9;
-    ((OV *)o)->x40 = 0.5f;
-    ((OV *)o)->x44 = 4.0f;
-    ((OV *)o)->x48 = 0.5f;
-    strcpy(buf, D_80318280[o->x6ac]);
-    strcat(buf, D_803197c0[o->x6ac]);
+    fn_8008e79c(&o->base);
+    fn_8009799c(&o->textures);
+    SetVtable(&o->base, D_8031b3d8);
+    o->textures.file = 0;
+    o->textures.buffer = 0;
+    idx_8020c7f8(&o->standard);
+    idx_8020c7f8(&o->shiney);
+    idx_8020c7f8(&o->shadow);
+    o->character = 0;
+    o->type = 9;
+    o->base.size[0] = 0.5f;
+    o->base.size[1] = 4.0f;
+    o->base.size[2] = 0.5f;
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = fn_8003b85c(p, o->x6ac, buf);
-    ((OV *)o)->x0 = p;
-    strcpy(buf, D_80318280[o->x6ac]);
-    strcat(buf, D_803197c0[o->x6ac]);
-    fn_8020c844(o->x60, buf, 0);
-    strcpy(buf, D_80318280[o->x6ac]);
-    strcat(buf, D_803197c0[o->x6ac]);
-    fn_8020e388(&o->x54, buf);
-    strcpy(buf, D_80318280[o->x6ac]);
+    if (p) p = fn_8003b85c(p, o->type, buf);
+    o->base.skeletons[0] = p;
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
+    fn_8020c844(&o->standard, buf, 0);
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
+    fn_8020e388(&o->textures, buf);
+    strcpy(buf, D_80318280[o->type]);
     strcat(buf, "shiney");
-    fn_8020c844(o->x278, buf, 1);
-    strcpy(buf, D_80318280[o->x6ac]);
+    fn_8020c844(&o->shiney, buf, 1);
+    strcpy(buf, D_80318280[o->type]);
     strcat(buf, "shadow");
-    fn_8020c844(o->x490, buf, 0);
+    fn_8020c844(&o->shadow, buf, 0);
     return o;
 }

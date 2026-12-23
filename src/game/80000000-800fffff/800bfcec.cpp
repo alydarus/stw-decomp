@@ -21,13 +21,19 @@ struct V4 { f32 x, y, z; u32 w; void set(f32 X, f32 Y, f32 Z) { x = X; y = Y; z 
 struct C4 { u8 r, g, b, a; };
 struct Rc { u8 x0, y0, x1, y1; void set(u8 a, u8 b, u8 c, u8 d) { x0 = a; y0 = b; x1 = c; y1 = d; } int width() const { return x1 - x0 + 1; } int height() const { return y1 - y0 + 1; } };
 struct Ang8 { u8 a; };
+/* 16 quads */
+struct Block { V4 vertex[16]; Rc uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Slot {
-    u8 *d; u16 n; u16 first;
-    V4 &pos(u32 j) { return (&((V4 *)d)[first])[j]; }
-    Rc &uv(u32 j) { return (&((Rc *)(d + 0x100))[first])[j]; }
-    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) { Rc *q = &(&((Rc *)(d + 0x100))[first])[j]; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
-    C4 &color(u32 j) { return (&((C4 *)(d + 0x140))[first])[j]; }
-    Ang8 &angle(u32 j) { return (&((Ang8 *)(d + 0x180))[first])[j]; }
+    Block *block; u16 n; u16 first;
+    /* array accessors as in hud_marker_block.h */
+    V4 *vertices() { return block->vertex; }
+    Rc *uvs() { return block->uv; }
+    C4 *colours() { return block->colour; }
+    V4 &pos(u32 j) { return (&vertices()[first])[j]; }
+    Rc &uv(u32 j) { return (&uvs()[first])[j]; }
+    void setUv(u32 j, u8 x0, u8 y0, u8 x1, u8 y1) { Rc *q = &(&uvs()[first])[j]; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
+    C4 &color(u32 j) { return (&colours()[first])[j]; }
+    Ang8 &angle(u32 j) { return (&((Ang8 *)block->angle)[first])[j]; }
 };
 struct Text { Slot *slot; u32 idx; };
 extern "C" {

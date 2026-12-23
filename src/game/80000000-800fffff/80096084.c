@@ -1,50 +1,75 @@
 /* 80096084 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80096084 */
-#include "match/ctx.h"
-struct O { void *x0; char p4[0x2c - 4]; char *x2c, *x30, *x34, *x38, *x3c; float x40, x44, x48; int x4c; char *x50; int x54; int x58; int x5c; char x60[0xf44 - 0x60]; int xf44, xf48, xf4c, xf50; };
+#include "match/character_kind.h"
+#include "include/game_enums.h"
 extern char D_8031b308[];
-extern char D_80318280[];
-extern char D_803197c0[];
-extern char D_802f4320[];
+extern char D_80318280[][64];
+extern char D_803197c0[][64];
 extern char D_8031af98[];
-extern void fn_8008e79c(struct O *);
-extern void idx_8020e104(void *);
+extern void fn_8008e79c(CharacterKind *);
+extern void idx_8020e104(LodMeshes *);
 extern void strcpy(char *, const char *);
 extern void strcat(char *, const char *);
 extern void *fn_80268b30(int, void *, const char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
-extern void fn_8020daf8(void *, char *, int);
+extern void fn_8020daf8(LodMeshes *, char *, int);
 extern void fn_8020e388(void *, char *);
-struct O *fn_80096084(struct O *o, int a) {
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+/* text of the functions that come before this one in the file, in pool order from 0x802f44a9 */
+static const char *earlierText[16] = {
+    "standard",
+    "shiney",
+    "metallic",
+    "shadow",
+    "body\\",
+    "BONES.CAS",
+    "GC_HW2_Release_Prefix.h",
+    "TEXTURE",
+    "TEXTURE_EXTRAS",
+    "face",
+    "SHA",
+    ".cas",
+    "spear\\variation_2\\",
+    "shield\\variation_2\\",
+    "sword\\variation_2\\",
+    "axe\\variation_1\\",
+};
+
+MedusaSnakesKind *fn_80096084(MedusaSnakesKind *o, int a) {
     char buf[0x108];
     void *p;
-    fn_8008e79c(o);
-    o->x50 = D_8031b308;
-    o->x2c = D_8031b308 + 8;
-    o->x30 = D_8031b308 + 0x14;
-    o->x34 = D_8031b308 + 0x20;
-    o->x38 = D_8031b308 + 0x2c;
-    o->x3c = D_8031b308 + 0x38;
-    o->x54 = 0;
-    o->x58 = 0;
-    idx_8020e104(o->x60);
-    o->xf44 = a;
-    o->xf4c = 0;
-    o->xf48 = 0;
-    o->xf50 = 0;
-    strcpy(buf, D_80318280 + 0x680);
-    strcat(buf, D_803197c0 + 0x680);
-    strcat(buf, D_802f4320 + 0x241);
-    p = fn_80268b30(0x67c, D_8031af98, D_802f4320 + 0x1b9, 0x33, 4);
-    if (p) p = fn_8003b85c(p, 0x1a, buf);
-    o->x0 = p;
-    strcpy(buf, D_80318280 + 0x680);
-    strcat(buf, D_803197c0 + 0x680);
-    fn_8020daf8(o->x60, buf, 0);
-    strcpy(buf, D_80318280 + 0x680);
-    strcat(buf, D_803197c0 + 0x680);
-    fn_8020e388(&o->x54, buf);
-    o->x40 = 0.01f;
-    o->x44 = 0.01f;
-    o->x48 = 0.01f;
+    fn_8008e79c(&o->base);
+    SetVtable(&o->base, D_8031b308);
+    o->textures.file = 0;
+    o->textures.buffer = 0;
+    idx_8020e104(&o->meshes);
+    o->type = a;
+    o->list.last = 0;
+    o->list.first = 0;
+    o->list.count = 0;
+    strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);
+    strcat(buf, D_803197c0[CT_MEDUSA_SNAKES]);
+    strcat(buf, "2.CAS");
+    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (p) p = fn_8003b85c(p, CT_MEDUSA_SNAKES, buf);
+    o->base.skeletons[0] = p;
+    strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);
+    strcat(buf, D_803197c0[CT_MEDUSA_SNAKES]);
+    fn_8020daf8(&o->meshes, buf, 0);
+    strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);
+    strcat(buf, D_803197c0[CT_MEDUSA_SNAKES]);
+    fn_8020e388(&o->textures, buf);
+    o->base.size[0] = 0.01f;
+    o->base.size[1] = 0.01f;
+    o->base.size[2] = 0.01f;
     return o;
 }

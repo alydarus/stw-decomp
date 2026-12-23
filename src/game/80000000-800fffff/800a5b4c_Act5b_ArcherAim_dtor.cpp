@@ -10,7 +10,7 @@ struct Character {
     char p0[0x236];
     Bits flags236;
     char p237[0x395];
-    int x5cc;
+    int loaded_missile;
 };
 struct Activity {
     Bits flags; u8 x1[3];
@@ -28,7 +28,7 @@ struct Act5b_ArcherAim : Activity {    /* vtable 0x8031BBE4 */
     virtual ~Act5b_ArcherAim();
 };
 Act5b_ArcherAim::~Act5b_ArcherAim() {
-    owner->x5cc = 0;
+    owner->loaded_missile = 0;
     owner->flags236.b2 = 0;
     hold.Release(owner);
 }

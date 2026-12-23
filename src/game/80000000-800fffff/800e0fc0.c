@@ -1,4 +1,6 @@
 /* 800e0fc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e0fc0 */
+/* Light of the scene (17 in a row, 800df4d4). level and ratio: 800e147c. fade_time, fade_clock, brightness, owner and its uid:
+ * 800e0b74. size, drawn_size, width_scale: 800e08f4 scales the sprite with them. kind 2 follows the camera (800e1370). */
 #include "match/ctx.h"
 extern f32 D_804782E0[16];
 static inline f32 My_sqrtf(f32 x) {
@@ -36,55 +38,55 @@ typedef struct V4 { float x, y, z, w; } V4;
 typedef struct C3 { u8 r, g, b; } C3;
 typedef struct O {
     char p[0xa8];
-    V4 xa8;
-    V4 xb8;
-    struct F8 xc8;
+    V4 position;
+    V4 direction;
+    struct F8 flags;
     char pc9[3];
-    float xcc, xd0, xd4, xd8, xdc;
-    u8 xe0, xe1, xe2;
+    float size, drawn_size, level, ratio, width_scale;
+    u8 red, green, blue;
     char pe3[5];
-    float xe8;
+    float fade_clock;
     char pec[4];
-    int xf0;
+    int fading_out;
     char pf4[8];
-    int xfc;
+    int kind;
 } O;
 void fn_800e0fc0(O *o, const V4 *v, const C3 *c, int unused, int mode, float f1, float f2) {
-    o->xa8.x = v->x;
-    o->xa8.y = v->y;
-    o->xa8.z = v->z;
-    o->xa8.w = v->w;
+    o->position.x = v->x;
+    o->position.y = v->y;
+    o->position.z = v->z;
+    o->position.w = v->w;
     if (mode == 2) {
         float yy, xx, zz, inv;
-        o->xb8.x = o->xa8.x;
-        o->xb8.y = o->xa8.y;
-        o->xb8.z = o->xa8.z;
-        o->xb8.w = o->xa8.w;
-        xx = o->xb8.x;
-        yy = o->xb8.y;
-        zz = o->xb8.z;
+        o->direction.x = o->position.x;
+        o->direction.y = o->position.y;
+        o->direction.z = o->position.z;
+        o->direction.w = o->position.w;
+        xx = o->direction.x;
+        yy = o->direction.y;
+        zz = o->direction.z;
         xx *= xx;
         yy *= yy;
         zz *= zz;
         inv = 1.0f / My_sqrtf(zz + (xx + yy));
-        o->xb8.x *= inv;
-        o->xb8.y *= inv;
-        o->xb8.z *= inv;
+        o->direction.x *= inv;
+        o->direction.y *= inv;
+        o->direction.z *= inv;
     }
-    o->xcc = f2;
-    o->xd0 = 0.0f;
-    o->xe0 = c->r;
-    o->xe1 = c->g;
-    o->xe2 = c->b;
-    o->xdc = f1;
-    o->xe8 = 0.0f;
-    o->xc8.a0 = 0;
-    o->xc8.a6 = 1;
-    o->xc8.a1 = 0;
-    o->xf0 = 0;
-    o->xc8.a2 = 0;
-    o->xc8.a4 = 0;
-    o->xc8.a5 = 0;
-    o->xfc = mode;
-    o->xd4 = 0.0f;
+    o->size = f2;
+    o->drawn_size = 0.0f;
+    o->red = c->r;
+    o->green = c->g;
+    o->blue = c->b;
+    o->width_scale = f1;
+    o->fade_clock = 0.0f;
+    o->flags.a0 = 0;
+    o->flags.a6 = 1;
+    o->flags.a1 = 0;
+    o->fading_out = 0;
+    o->flags.a2 = 0;
+    o->flags.a4 = 0;
+    o->flags.a5 = 0;
+    o->kind = mode;
+    o->level = 0.0f;
 }

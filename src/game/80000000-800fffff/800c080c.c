@@ -1,5 +1,5 @@
 /* 800c080c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c080c */
-#include "match/ctx.h"
+#include "match/user_interface.h"
 /* 800c080c: the 4 hit-direction markers round the cursor. x9[k] = fade count of marker k, x10[k] = where the hit came from.
    Xbox twin: default.xbe 0x187bd0 (same walk over 4 bytes at +9 and 4 vectors at +0x10, uv word -1 when the marker is off).
    It stores the angle as one byte at base + first + j + 0x180 (0x187cef..0x187d02: fpatan * 128/pi), then one 4-byte
@@ -64,26 +64,10 @@ typedef struct V3
   float y;
   float z;
 } V3;
-typedef struct P
-{
-  float x;
-  float y;
-  float z;
-  u32 xc;
-} P;
-typedef struct C4 { u8 r, g, b, a; } C4;       /* vertex colour */
-typedef struct Ang8 { u8 a; } Ang8;            /* binary angle: 256 = full turn */
-/* one quad block: 16 positions, uv rects at +0x100, colours at +0x140, angles at +0x180; first = first quad in use */
-typedef struct T
-{
-  u8 *d;
-  u16 n;
-  u16 first;
-} T;
-static inline P *quad(T *t, u32 j) { return &((P *)t->d + t->first)[j]; }
-static inline C4 *color(T *t, u32 j) { return &(&((C4 *)(t->d + 0x140))[t->first])[j]; }
-static inline Ang8 *angle(T *t, u32 j) { return &(&((Ang8 *)(t->d + 0x180))[t->first])[j]; }
-static inline void setColor(C4 *c, u8 r, u8 g, u8 b, u8 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
+typedef SpriteSlot T;
+static inline void setColor(SpriteColour *c, u8 r, u8 g, u8 b, u8 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
+typedef struct Ang8 { u8 a; } Ang8;
+static inline Ang8 *angle(T *t, u32 j) { return &(&((Ang8 *)t->block->angle)[t->first])[j]; }
 typedef struct V4
 {
   float x;
@@ -91,86 +75,75 @@ typedef struct V4
   float z;
   float w;
 } V4;
-typedef struct O
-{
-  T *x0;
-  u32 x4;
-  char p8;
-  u8 x9[4];
-  char pd[3];
-  V4 x10[4];
-  int x50;
-  int x54;
-} O;
-typedef struct Pl
+typedef struct Player
 {
   char p0[0x14];
-  V3 x14;
-} Pl;
-typedef struct M
+  V3 pos;
+} Player;
+typedef struct ScreenAnchors
 {
   char p0[0x10];
-  s16 x10;
-  s16 x12;
-} M;
-typedef struct Cm
+  s16 centre_x;    /* anchor 4 of the table filled by 800bd634 */
+  s16 centre_y;
+} ScreenAnchors;
+typedef struct Camera
 {
-  float x0;
+  float yaw;
   char p4[0x40];
-} Cm;
-extern Pl *sda_m7708;
+} Camera;
+extern Player *sda_m7708;
 extern float sda_m7e7c;
-extern M D_8038d1b4;
-extern Cm D_803849c8;
+extern ScreenAnchors D_8038d1b4;
+extern Camera D_803849c8;
 extern double cos(double);
 extern double sin(double);
 extern double fn_802d1ea0(double, double);
 static inline void scale(V4 *v, float k) { v->x *= k; v->y *= k; v->z *= k; }
-void fn_800c080c(O *o)
+void fn_800c080c(WarningArrows *o)
 {
   u32 j;
   T *t;
   u8 i;
-  M *m = &D_8038d1b4;
-  j = o->x4 - (o->x4 / 16) * 16;
-  t = &o->x0[o->x4 / 16];
+  ScreenAnchors *m = &D_8038d1b4;
+  j = o->index - (o->index / 16) * 16;
+  t = &o->slot[o->index / 16];
   for (i = 0; i < 4; i++)
   {
-    if (o->x9[i])
+    if (o->alpha[i])
     {
       V4 dv;
       V4 *d = &dv;
       float a, u, v, c, len, inv, s, rx, ry;
       float X, Y;
-      P *e;
-      Pl *pl = sda_m7708;
-      d->y = o->x10[i].y - pl->x14.y;
-      d->z = o->x10[i].z - pl->x14.z;
-      d->x = o->x10[i].x - pl->x14.x;
+      SpriteVertex *e;
+      Player *pl = sda_m7708;
+      d->y = o->position[i].y - pl->pos.y;
+      d->z = o->position[i].z - pl->pos.z;
+      d->x = o->position[i].x - pl->pos.x;
       len = My_sqrtf(d->z * d->z + (d->x * d->x + d->y * d->y));
       scale(d, 1.0f / len);
       v = d->z * sda_m7e7c;
       u = d->x * sda_m7e7c;
-      a = -D_803849c8.x0;
+      a = -D_803849c8.yaw;
       c = cos(a);
       s = sin(a);
       rx = (u * c) + (v * s);
       ry = (u * (-s)) + (v * c);
-      X = m->x10 + rx;
-      Y = m->x12 - ry;
-      e = quad(t, j);
+      X = m->centre_x + rx;
+      Y = m->centre_y - ry;
+      e = SpriteVertexAt(t, j);
       e->x = X;
       e->y = Y;
       e->z = 0.0f;
-      quad(t, j)->xc = (o->x50 << 16) | o->x54;
+      SpriteVertexAt(t, j)->size = (o->width << 16) | o->height;
       inv = fn_802d1ea0(rx, ry);
       angle(t, j)->a = (128.0f * inv) / 3.1415927f;
-      setColor(color(t, j), 0x80, 0, 0, o->x9[i]);
-      o->x9[i]--;
+      setColor(SpriteColourAt(t, j), 0x80, 0, 0, o->alpha[i]);
+      o->alpha[i]--;
     }
     else
     {
-      quad(t, j)->xc = -1;
+      SpriteVertexAt(t, j)->size = -1;
     }
     if (++j == 16)
     {

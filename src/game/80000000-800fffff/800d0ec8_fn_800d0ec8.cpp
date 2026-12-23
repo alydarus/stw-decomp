@@ -24,6 +24,7 @@
  * GC 800d0efc calls fn_800765fc at 800765fc.
  * GC 800d11e8 calls FUN_80077eb8 at 80077eb8.
  */
+/* 80077eb8 draws a text and returns the handle that 800765fc gives back. */
 #include "match/ctx.h"
 
 struct V4 {
@@ -33,7 +34,7 @@ struct V4 {
 };
 struct S2 { u32 a; int b; };
 struct C4 { u8 r, g, b, a; };
-struct O { char *x0; u8 x4; f32 x8; int xc; int x10; };
+struct O { char *text; u8 x4; f32 x8; int xc; int text_handle; };
 struct G_8035b330 { char p0[0x3ee0]; C4 x3ee0; };
 struct L_80361bf8 { char p0[0xc]; void *xc; };
 struct M_8038d3c8 { char p0[0x7c]; int x7c; };
@@ -66,14 +67,14 @@ void fn_800d0ec8(O *o) {
         fn_800765fc(&D_80361bf8, o->xc, 0);
         o->xc = -1;
     }
-    if (o->x10 != -1) {
-        fn_800765fc(&D_80361bf8, o->x10, 0);
-        o->x10 = -1;
+    if (o->text_handle != -1) {
+        fn_800765fc(&D_80361bf8, o->text_handle, 0);
+        o->text_handle = -1;
     }
 
     bool t4 = o->x4 != 0 || D_804575a0[0] == 0;
 
-    if (o->x0 != 0 && t4) {
+    if (o->text != 0 && t4) {
         bool t7068 = sda_m7068[1] != 0 || sda_m7068[0] != 0;
 
         if (t7068)
@@ -110,7 +111,7 @@ void fn_800d0ec8(O *o) {
         if (alpha < 0.0f) alpha = 0.0f;
         if (alpha > 255.0f) alpha = 255.0f;
         col.a = (int)alpha;
-        o->x10 = FUN_80077eb8(D_80361bf8.xc, o->x0, &pos, &sz, &col, 0, 2, k, 0.0f);
+        o->text_handle = FUN_80077eb8(D_80361bf8.xc, o->text, &pos, &sz, &col, 0, 2, k, 0.0f);
 
         k = s7148 + t * s7140 / s7188;
         alpha = s7150 - t * s7158 / s7188;
@@ -118,9 +119,9 @@ void fn_800d0ec8(O *o) {
         if (alpha < 0.0f) alpha = 0.0f;
         if (alpha > 255.0f) alpha = 255.0f;
         col.a = (int)alpha;
-        o->xc = FUN_80077eb8(D_80361bf8.xc, o->x0, &pos, &sz, &col, 0, 2, k, 0.0f);
+        o->xc = FUN_80077eb8(D_80361bf8.xc, o->text, &pos, &sz, &col, 0, 2, k, 0.0f);
 
         if (t > s7188)
-            o->x0 = 0;
+            o->text = 0;
     }
 }

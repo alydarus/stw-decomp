@@ -1,13 +1,16 @@
 /* 800a4498 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a4498 */
+/* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
+ * within 30 degrees of base_yaw (800a461c, 800a4498). */
+/* Character fields from character_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0xc]; float xc; char p10[0xc]; float x1c; char p20[0xc]; float x2c; char p30[0x10]; } M;
-typedef struct { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[0x62d - 0x625]; u8 x62d; } Q;
-typedef struct { char p[8]; float x8; } B;
-typedef struct { char p[0xbc]; B *xbc; char pc0[0x188 - 0xc0]; Q *x188; M *x18c; } E;
-typedef struct { char p[4]; E *x4; char p8[0x18 - 8]; unsigned x18; char p1c[0x28 - 0x1c]; float x28; char x2c; char x2d[3]; } O;
+typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
+typedef struct { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Q;
+typedef struct { char p[8]; float flaming_arrows; } B;
+typedef struct { char p[0xbc]; B *progress; char pc0[0x188 - 0xc0]; Q *skeleton; M *bone_matrices; } E;
+typedef struct { char p[4]; E *owner; char p8[0x18 - 8]; unsigned shots_done; char p1c[0x28 - 0x1c]; float shot_yaw; char x2c; char x2d[3]; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
 extern const float sda2_m6b80;
@@ -20,18 +23,18 @@ extern void fn_801b8a50(void *, V4 *, E *, V3 *, u8, char *);
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(E *e) {
     int idx;
-    if (e->x188 == 0) return &D_8038b718;
-    idx = e->x188->x62d;
-    if (idx >= e->x188->x4) idx = e->x188->x624;
-    return &e->x18c[(u8)idx];
+    if (e->skeleton == 0) return &D_8038b718;
+    idx = e->skeleton->bone_map[9];
+    if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
+    return &e->bone_matrices[(u8)idx];
 }
 static inline V4 *pos(V4 *q, M *m, float w) {
-    set4(q, m->xc, m->x1c, m->x2c, w);
+    set4(q, m->tx, m->ty, m->tz, w);
     return q;
 }
 static inline u8 moving(E *e) {
     u8 r = 0;
-    if (e->xbc && e->xbc->x8 != sda2_m6b80) r = 1;
+    if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
     return r;
 }
 void fn_800a4498(O *o) {
@@ -43,8 +46,8 @@ void fn_800a4498(O *o) {
     V3 v;
     V4 q;
     base = 4.0f;
-    ang = o->x28;
-    if (o->x18 != 0) base += fn_80206100(&sda_m6630) - 0.5f;
+    ang = o->shot_yaw;
+    if (o->shots_done != 0) base += fn_80206100(&sda_m6630) - 0.5f;
     k = sda2_m6b80;
     v.x = k;
     v.y = base;
@@ -54,9 +57,9 @@ void fn_800a4498(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->x4);
-        set4(&q, m->xc, m->x1c, m->x2c, w);
+        M *m = getm(o->owner);
+        set4(&q, m->tx, m->ty, m->tz, w);
     }
-    fn_801b8a50(D_803c76ec, &q, o->x4, &v, moving(o->x4), o->x2d);
-    o->x18++;
+    fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), o->x2d);
+    o->shots_done++;
 }

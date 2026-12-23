@@ -1,4 +1,6 @@
 /* 80082114 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__9C80082114FP1A */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h; prev_pos: 800419a4 divides (pos -
+ * +0x58) by the frame time. */
 //CPP
 #include "match/ctx.h"
 
@@ -47,15 +49,15 @@ typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 :
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct B { F8 b; char p1[3]; f32 x4; } B;
 typedef struct A {
-    char p0[0x14]; f32 x14, x18, x1c; char p20[4]; V4 x24; char p34[0x58 - 0x34]; f32 x58, x5c, x60;
-    char p64[0xbc - 0x64]; B *xbc; char pc0[4]; int xc4; char pc8[0xe0 - 0xc8]; char xe0[0x194 - 0xe0];
-    int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac; F8 f1b0;
+    char p0[0x14]; f32 pos_x, pos_y, pos_z; char p20[4]; V4 vel; char p34[0x58 - 0x34]; f32 prev_pos_x, prev_pos_y, prev_pos_z;
+    char p64[0xbc - 0x64]; B *progress; char pc0[4]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x194 - 0xe0];
+    int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_loop_start; f32 anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags;
 } A;
 struct C80082114;
 typedef C80082114 O;
-struct Bs { u16 b0:1, b1:1, f2:1, f3:1, f4:1, f5:1, b6:5, f11:1, b12:4; A *x4; int x8;
+struct Bs { u16 b0:1, b1:1, f2:1, f3:1, f4:1, f5:1, b6:5, f11:1, b12:4; A *owner; int id;
   virtual void v0();
-  Bs(A *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(id) {}
+  Bs(A *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
 };
 struct C80082114 : Bs { int x10; f32 x14; int x18; int x1c; F8 f20; char p21[3]; int x24;
   C80082114(A *a);
@@ -80,13 +82,13 @@ C80082114::C80082114(A *a) : Bs(a, 0x39) {
     this->x1c = 0;
     this->f20.a0 = 0;
     this->x24 = 0;
-    if (a->xc4 == 0) {
-        B *b = a->xbc;
+    if (a->char_type == 0) {
+        B *b = a->progress;
         f32 dx, dy, dz;
         n = 4;
-        dz = a->x1c - a->x60;
-        dy = a->x18 - a->x5c;
-        dx = a->x14 - a->x58;
+        dz = a->pos_z - a->prev_pos_z;
+        dy = a->pos_y - a->prev_pos_y;
+        dx = a->pos_x - a->prev_pos_x;
         if (b->b.a0) {
             f32 s, c;
             f32 d;
@@ -97,32 +99,32 @@ C80082114::C80082114(A *a) : Bs(a, 0x39) {
             s = cos(ang);
             c = sin(ang);
             zero = 0.0f;
-            a->x24.x = zero * s + d * c;
-            a->x24.y = zero;
-            a->x24.z = zero * -c + d * s;
-            a->x24.w = w;
+            a->vel.x = zero * s + d * c;
+            a->vel.y = zero;
+            a->vel.z = zero * -c + d * s;
+            a->vel.w = w;
         } else {
             fn_8008246c(this);
         }
     } else {
         fn_8008246c(this);
     }
-    if (a->f1b0.a0) fn_8007b3ec(a->xe0);
-    a->x1ac = 0x112;
-    a->x198 = 0.0f;
-    a->x19c = 1.0f;
-    a->x194 = (int)(a->x198 / 0.05f);
+    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    a->anim_id = 0x112;
+    a->anim_time = 0.0f;
+    a->anim_rate = 1.0f;
+    a->anim_frame = (int)(a->anim_time / 0.05f);
     if (n) {
-        a->f1b0.a0 = 1;
-        a->x1a0 = a->x198;
-        a->x1a8 = a->x194 + n;
+        a->anim_flags.a0 = 1;
+        a->anim_loop_start = a->anim_time;
+        a->anim_loop_end_frame = a->anim_frame + n;
         {
-            f32 t = 0.05f * (f32)a->x1a8;
-            a->x1a4 = t - a->x1a0;
+            f32 t = 0.05f * (f32)a->anim_loop_end_frame;
+            a->anim_loop_duration = t - a->anim_loop_start;
         }
     } else {
-        a->f1b0.a0 = 0;
+        a->anim_flags.a0 = 0;
     }
-    FUN_800abb38(a->xe0, a->xe0);
+    FUN_800abb38(a->anim, a->anim);
     fn_800825c4(this);
 }

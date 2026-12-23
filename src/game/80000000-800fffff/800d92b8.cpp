@@ -1,4 +1,6 @@
 /* 800d92b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d92b8 */
+/* Rigid body of rigid_body.cpp (constructor 800d92b8, 0xa4 bytes). 800d906c blends the bone matrices of frame and frame + 1 at time;
+ * 800da11c draws the visible ones through models and skips those whose owner is off; 800d9660 starts mode 1, 2 (playing) and 4. */
 //CPP
 #include "match/ctx.h"
 
@@ -23,22 +25,22 @@ struct Body_800da704 {
     Body_800da704();
 };
 struct RigidBody {
-    Desc *x0;
-    int x4;
-    char x8[8];
+    Desc *skeleton;
+    int clip;
+    char body[8];
     char *x10;
-    M44 *x14;
-    Body_800da704 *x18;
+    M44 *matrices;
+    Body_800da704 *models;
     char *x1c;
     char p20[0x2c - 0x20];
     int x2c;
-    int x30;
+    int mode;
     char p34[0x58 - 0x34];
-    M44 x58;
-    u8 x98;
+    M44 matrix;
+    u8 has_matrix;
     char p99[3];
     int x9c;
-    int xa0;
+    int owner;
 };
 struct World {
     char p0[0x18c];
@@ -92,35 +94,35 @@ void fn_800d92b8(RigidBody *o, int idx, char *name, Desc *d, int x4, int x30, in
     char path[0x100];
     char dir[0x104]; /* size from the DOL frame, 800d92b8 */
     int i;
-    o->x0 = d;
-    o->x4 = x4;
+    o->skeleton = d;
+    o->clip = x4;
     o->x2c = idx;
     o->x1c = D_80359ce0.x18c + o->x2c * 16;
-    o->x30 = x30;
+    o->mode = x30;
     o->x9c = x9c;
-    o->xa0 = xa0;
-    o->x98 = 0;
+    o->owner = xa0;
+    o->has_matrix = 0;
     if (fn_80075154(D_80361984)) Copy(dir, fn_80075154(D_80361984)->name);
     else Copy(dir, "");
     sprintf(path, "%sWORLD\\%s", dir, name);
-    fn_8018383c(path, o->x8, 0);
-    fn_8015f5c4(o->x8, name);
+    fn_8018383c(path, o->body, 0);
+    fn_8015f5c4(o->body, name);
     if (mat) {
-        o->x58 = *mat;
-        o->x98 = 1;
+        o->matrix = *mat;
+        o->has_matrix = 1;
     } else {
-        o->x58 = Identity();
+        o->matrix = Identity();
     }
-    int size = o->x0->count * sizeof(M44) + 0x3f;
+    int size = o->skeleton->count * sizeof(M44) + 0x3f;
     o->x10 = (char *)Alloc(size, "rigid_body.cpp", 0x16f);
-    o->x14 = (M44 *)(((u32)o->x10 + 0x3f) & ~0x3f);
+    o->matrices = (M44 *)(((u32)o->x10 + 0x3f) & ~0x3f);
     sda_m7100 += size;
-    for (int i = 0; i < o->x0->count; i++) {
-        M44 &m = o->x14[i];
+    for (int i = 0; i < o->skeleton->count; i++) {
+        M44 &m = o->matrices[i];
         m = Identity();
     }
-    o->x18 = new Body_800da704[o->x0->count];
-    for (int j = 0; j < o->x0->count; j++) { /* empty in the DOL, 800d95d4-800d95e0 */
+    o->models = new Body_800da704[o->skeleton->count];
+    for (int j = 0; j < o->skeleton->count; j++) { /* empty in the DOL, 800d95d4-800d95e0 */
     }
     fn_800d9660(o);
 }

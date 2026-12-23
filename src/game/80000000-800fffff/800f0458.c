@@ -1,67 +1,70 @@
 /* 800f0458 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f0458 */
+/* Front-end element, 16.16 fixed point; names from what each value is passed to: 800ffb3c centre, 800ffb1c width, 800ffafc height,
+ * 800ffad0 texel rectangle, 800ffab4 angle, 80100134 colour. The selected element (second argument) has its own images. Its particles: each runs full_time
+ * frames, then fades out in fade_time; new ones start in a random direction around angle (800f0458). */
 #include "match/ctx.h"
 typedef struct 
 {
   char p[0xc];
-  char *xc;
+  char *slots;
 } T4;
 typedef struct 
 {
   char p[4];
-  T4 *x4;
-  short x8;
-  short xa;
-  short xc;
-  short xe;
+  T4 *sheet;
+  short u;
+  short v;
+  short width;
+  short height;
 } TD4;
 typedef struct 
 {
   char p[8];
-  int x8;
-  int xc;
+  int x;
+  int y;
   char q[0x2c - 0x10];
-  int x2c;
-  int x30;
-  int x34;
+  int width;
+  int height;
+  int angle;
   char r[0x50 - 0x38];
-  int x50;
-  int x54;
-  int x58;
-  int x5c;
+  int red;
+  int green;
+  int blue;
+  int alpha;
   char s[0x84 - 0x60];
-  u8 x84;
+  u8 hidden;
   char t[0xd4 - 0x85];
-  TD4 *xd4;
+  TD4 *image;
   char u[0xe4 - 0xd8];
-  u16 xe4;
+  u16 sprite;
   char v[0xf0 - 0xe6];
-  int xf0;
-  int xf4;
-  int xf8;
-  int xfc;
-  int x100;
-  int x104;
-  int x108;
-  int x10c;
-  int x110;
-  int x114;
-  u32 x118;
-  int x11c;
-  u16 *x120;
-  u16 *x124;
-  int *x128;
-  int *x12c;
-  int *x130;
-  int *x134;
-  int *x138;
-  int *x13c;
-  int *x140;
-  int *x144;
+  int angle_spread;
+  int speed;
+  int speed_spread;
+  int accel_x;
+  int accel_y;
+  int spin;
+  int spin_spread;
+  int full_time;
+  int fade_time;
+  int time_spread;
+  u32 count;
+  int burst;
+  u16 *full_left;
+  u16 *fade_left;
+  int *px;
+  int *py;
+  int *pangle;
+  int *palpha;
+  int *vx;
+  int *vy;
+  int *vangle;
+  int *fade_step;
 } O;
 typedef struct 
 {
   char p[0xb4];
-  float xb4;
+  float y_scale;
 } G;
 typedef struct 
 {
@@ -95,67 +98,67 @@ void fn_800f0458(O *o)
   float v[4];
   float w[4];
   u32 i;
-  for (i = 0; i < o->x118; i++)
+  for (i = 0; i < o->count; i++)
   {
-    if (o->x120[i])
+    if (o->full_left[i])
     {
-      o->x120[i]--;
-      o->x128[i] += o->x138[i];
-      o->x138[i] += o->xfc;
-      o->x12c[i] += o->x13c[i];
-      o->x13c[i] += o->x100;
-      o->x130[i] += o->x140[i];
+      o->full_left[i]--;
+      o->px[i] += o->vx[i];
+      o->vx[i] += o->accel_x;
+      o->py[i] += o->vy[i];
+      o->vy[i] += o->accel_y;
+      o->pangle[i] += o->vangle[i];
     }
     else
-      if (o->x124[i])
+      if (o->fade_left[i])
     {
-      o->x124[i]--;
-      o->x128[i] += o->x138[i];
-      o->x138[i] += o->xfc;
-      o->x12c[i] += o->x13c[i];
-      o->x13c[i] += o->x100;
-      o->x130[i] += o->x140[i];
-      o->x134[i] -= o->x144[i];
+      o->fade_left[i]--;
+      o->px[i] += o->vx[i];
+      o->vx[i] += o->accel_x;
+      o->py[i] += o->vy[i];
+      o->vy[i] += o->accel_y;
+      o->pangle[i] += o->vangle[i];
+      o->palpha[i] -= o->fade_step[i];
     }
     else
     {
       short r;
-      r = Random_range(&sda_m662c, -o->x114, o->x114);
-      o->x120[i] = o->x10c + r;
-      o->x124[i] = o->x110 - r;
-      o->x128[i] = o->x8;
-      o->x12c[i] = o->xc;
-      o->x130[i] = 0;
-      fn_800ff4b8(v, sda2_m635c, -((float) ((o->xf4 + Random_range(&sda_m662c, -o->xf8, o->xf8)) << 16)), sda2_m635c);
-      fn_80100528((sda2_m6314 * ((float) ((o->x34 >> 16) + Random_range(&sda_m662c, -o->xf0, o->xf0)))) / sda2_m62f8);
+      r = Random_range(&sda_m662c, -o->time_spread, o->time_spread);
+      o->full_left[i] = o->full_time + r;
+      o->fade_left[i] = o->fade_time - r;
+      o->px[i] = o->x;
+      o->py[i] = o->y;
+      o->pangle[i] = 0;
+      fn_800ff4b8(v, sda2_m635c, -((float) ((o->speed + Random_range(&sda_m662c, -o->speed_spread, o->speed_spread)) << 16)), sda2_m635c);
+      fn_80100528((sda2_m6314 * ((float) ((o->angle >> 16) + Random_range(&sda_m662c, -o->angle_spread, o->angle_spread)))) / sda2_m62f8);
       fn_800ff4c8(v);
-      o->x138[i] = v[0] / ((float) ((u32) (o->x10c + o->x110)));
-      o->x13c[i] = v[1] / ((float) ((u32) (o->x10c + o->x110)));
-      o->x140[i] = ((sda2_m632c * (sda2_m6330 * ((float) (o->x104 + Random_range(&sda_m662c, -o->x108, o->x108))))) / ((float) ((u32) (o->x10c + o->x110)))) / sda2_m6328;
-      if (o->x120[i])
+      o->vx[i] = v[0] / ((float) ((u32) (o->full_time + o->fade_time)));
+      o->vy[i] = v[1] / ((float) ((u32) (o->full_time + o->fade_time)));
+      o->vangle[i] = ((sda2_m632c * (sda2_m6330 * ((float) (o->spin + Random_range(&sda_m662c, -o->spin_spread, o->spin_spread))))) / ((float) ((u32) (o->full_time + o->fade_time)))) / sda2_m6328;
+      if (o->full_left[i])
       {
-        o->x120[i]--;
+        o->full_left[i]--;
       }
       else
-        if (o->x124[i])
+        if (o->fade_left[i])
       {
-        o->x124[i]--;
+        o->fade_left[i]--;
       }
-      if (o->x124[i])
+      if (o->fade_left[i])
       {
-        o->x144[i] = o->x5c / o->x124[i];
+        o->fade_step[i] = o->alpha / o->fade_left[i];
       }
-      if (o->x84 == 0)
+      if (o->hidden == 0)
       {
-        o->x134[i] = o->x5c;
-        fn_80100134(fn_800ffa9c(o->xd4->x4->xc + (((o->xe4 + i) >> 4) * 8)) + ((o->xe4 + i) & 0xf), o->x50 / 0xffff, o->x54 / 0xffff, o->x58 / 0xffff, 0);
+        o->palpha[i] = o->alpha;
+        fn_80100134(fn_800ffa9c(o->image->sheet->slots + (((o->sprite + i) >> 4) * 8)) + ((o->sprite + i) & 0xf), o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, 0);
       }
       else
       {
-        o->x134[i] = 0;
+        o->palpha[i] = 0;
       }
     }
-    if (o->x134[i] > 0)
+    if (o->palpha[i] > 0)
     {
       char *m;
       u32 n;
@@ -165,20 +168,20 @@ void fn_800f0458(O *o)
       TD4 *t;
       short sa;
       short s8;
-      a = o->x2c / 2;
-      b = o->x30 / 2;
-      n = o->xe4 + i;
-      m = o->xd4->x4->xc + ((n >> 4) * 8);
+      a = o->width / 2;
+      b = o->height / 2;
+      n = o->sprite + i;
+      m = o->image->sheet->slots + ((n >> 4) * 8);
       k = n & 0xf;
-      fn_800ffb3c(fn_800ffa88(m) + k, fn_800ff4b8(w, ((float) (a + o->x128[i])) / 65536.0f, sda_m74e0->xb4 * (((float) (b + o->x12c[i])) / 65536.0f), sda2_m635c));
-      fn_800ffb1c(fn_800ffa88(m) + k, o->x2c / 0x10000);
-      fn_800ffafc(fn_800ffa88(m) + k, ((float) (o->x30 / 0x10000)) * sda_m74e0->xb4);
-      t = o->xd4;
-      sa = t->xa;
-      s8 = t->x8;
-      fn_800ffad0(fn_800ffae4(m) + k, s8, sa, (s8 + t->xc) - 1, (sa + t->xe) - 1);
-      fn_800ffab4(fn_800ffabc(m) + k, o->x130[i] / 0x10000);
-      fn_80100148(fn_800ffa9c(m) + k, o->x134[i] / 0xffff);
+      fn_800ffb3c(fn_800ffa88(m) + k, fn_800ff4b8(w, ((float) (a + o->px[i])) / 65536.0f, sda_m74e0->y_scale * (((float) (b + o->py[i])) / 65536.0f), sda2_m635c));
+      fn_800ffb1c(fn_800ffa88(m) + k, o->width / 0x10000);
+      fn_800ffafc(fn_800ffa88(m) + k, ((float) (o->height / 0x10000)) * sda_m74e0->y_scale);
+      t = o->image;
+      sa = t->v;
+      s8 = t->u;
+      fn_800ffad0(fn_800ffae4(m) + k, s8, sa, (s8 + t->width) - 1, (sa + t->height) - 1);
+      fn_800ffab4(fn_800ffabc(m) + k, o->pangle[i] / 0x10000);
+      fn_80100148(fn_800ffa9c(m) + k, o->palpha[i] / 0xffff);
     }
   }
 

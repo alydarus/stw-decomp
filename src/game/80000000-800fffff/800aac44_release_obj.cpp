@@ -1,8 +1,22 @@
 /* release_obj @ 800aac44  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Closes the parser. Parser as in 800de878. */
 //CPP
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
 
-struct B1c { char d[0x1c]; };
-struct O : B1c { virtual int v0(); virtual int v1(); virtual int v2(); };
-extern "C" void fn_800aac44(char *p) { if (*(u8 *)(p + 0x18c) != 0) { ((O *)(p + 0x190))->v2(); } *(u8 *)(p + 0x18c) = 0; }
+struct Stream {    /* the vtable follows the 0x1c bytes of data */
+    char p0[0x1c];
+    virtual int v0();
+    virtual int v1();
+    virtual int v2();
+};
+struct Parser {
+    char p0[0x18c];
+    u8 open;
+    Stream stream;
+};
+extern "C" void fn_800aac44(Parser *parser) {
+    if (parser->open != 0) {
+        parser->stream.v2();
+    }
+    parser->open = 0;
+}

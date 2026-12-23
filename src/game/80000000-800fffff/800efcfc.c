@@ -1,4 +1,6 @@
 /* 800efcfc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800efcfc */
+/* Front-end element, 16.16 fixed point; names from what each value is passed to: 800ffb3c centre, 800ffb1c width, 800ffafc height,
+ * 800ffad0 texel rectangle, 800ffab4 angle, 80100134 colour. The selected element (second argument) has its own images. */
 #include "match/ctx.h"
 typedef struct 
 {
@@ -11,36 +13,36 @@ typedef struct
 typedef struct 
 {
   char p[0xc];
-  int xc;
+  int slots;
 } L2;
 typedef struct 
 {
   char p[4];
-  L2 *x4;
-  short x8;
-  short xa;
-  short xc;
-  short xe;
+  L2 *sheet;
+  short u;
+  short v;
+  short width;
+  short height;
 } L;
 typedef struct O
 {
   char p0[8];
-  int x8;
-  int xc;
+  int x;
+  int y;
   char p10[0x2c - 0x10];
-  int x2c;
-  int x30;
+  int width;
+  int height;
   char p34[0x50 - 0x34];
-  int x50;
-  int x54;
-  int x58;
-  int x5c;
+  int red;
+  int green;
+  int blue;
+  int alpha;
   char p60[0x84 - 0x60];
-  u8 x84;
+  u8 hidden;
   char p85[0xd4 - 0x85];
-  L *xd4;
+  L *image;
   char pd8[0xe4 - 0xd8];
-  u16 xe4;
+  u16 sprite;
 } O;
 typedef struct 
 {
@@ -51,7 +53,7 @@ typedef struct
 typedef struct 
 {
   char p[0xb4];
-  float xb4;
+  float y_scale;
 } G;
 extern G *sda_m74e0;
 extern float fn_801001dc(float);
@@ -82,23 +84,23 @@ void fn_800efcfc(O *o)
   short a;
   L *l;
   short b;
-  if (o->x84 != 0)
+  if (o->hidden != 0)
     return;
-  x = (float) o->x2c;
-  y = ((float) (-o->x30)) * sda_m74e0->xb4;
+  x = (float) o->width;
+  y = ((float) (-o->height)) * sda_m74e0->y_scale;
   len = fn_801001dc((x * x) + (y * y)) / 65536.0f;
   ang = fn_80100150((128.0f * fn_801001bc(x, y)) / 3.1415927f);
-  e = (*o).xe4;
+  e = (*o).sprite;
   idx = e & 0xf;
-  base = ((char *) (*o->xd4).x4->xc) + ((e >> 4) * 8);
-  fn_800ffb3c(fn_800ffa88(base) + idx, fn_800ff4b8(&v, ((float) (o->x8 + (o->x2c / 2))) / 65536.0f, sda_m74e0->xb4 * (((float) ((*o).xc + (o->x30 / 2))) / 65536.0f), 0.0f));
-  fn_800ffb1c(fn_800ffa88(base) + idx, (*o->xd4).xc);
+  base = ((char *) (*o->image).sheet->slots) + ((e >> 4) * 8);
+  fn_800ffb3c(fn_800ffa88(base) + idx, fn_800ff4b8(&v, ((float) (o->x + (o->width / 2))) / 65536.0f, sda_m74e0->y_scale * (((float) ((*o).y + (o->height / 2))) / 65536.0f), 0.0f));
+  fn_800ffb1c(fn_800ffa88(base) + idx, (*o->image).width);
   fn_800ffafc(fn_800ffa88(base) + idx, len);
-  l = o->xd4;
-  a = l->xa;
-  b = l->x8;
-  fn_800ffad0(fn_800ffae4(base) + idx, b, a, (l->x8 + (*(*o).xd4).xc) - 1, (l->xa + o->xd4->xe) - 1);
+  l = o->image;
+  a = l->v;
+  b = l->u;
+  fn_800ffad0(fn_800ffae4(base) + idx, b, a, (l->u + (*(*o).image).width) - 1, (l->v + o->image->height) - 1);
   fn_800ffab4(idx + fn_800ffabc(base), ang);
-  fn_80100134(fn_800ffa9c(base) + idx, o->x50 / 0xffff, o->x54 / 0xffff, o->x58 / 0xffff, o->x5c / 0xffff);
+  fn_80100134(fn_800ffa9c(base) + idx, o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
 }
 

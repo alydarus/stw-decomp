@@ -1,10 +1,11 @@
 /* 800816d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800816d8 */
+/* The camera at 803849c8 (80081620). Fog names from the parameters of GXSetFog. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 typedef struct { u8 r, g, b, a; } C;
-typedef struct { char p[0x40]; int x40; char q[0x88 - 0x44]; float x88; float x8c; float x90; u8 c94, c95, c96, c97; void *x98; } O;
+typedef struct { char p[0x40]; int x40; char q[0x88 - 0x44]; float near_z; float far_z; float aspect; u8 fog_r, fog_g, fog_b, fog_a; void *fog_type; } O;
 extern C sda2_m2144;
 extern float sda_m7ed0;
 extern float fn_8001bf60(float *, float *);
@@ -14,15 +15,15 @@ void fn_800816d8(O *o, u8 flag) {
     f32 f;
     f32 r;
     *(u32 *)&col = *(const u32 *)&sda2_m2144;
-    col.r = o->c94;
-    col.g = o->c95;
-    col.b = o->c96;
-    col.a = o->c97;
+    col.r = o->fog_r;
+    col.g = o->fog_g;
+    col.b = o->fog_b;
+    col.a = o->fog_a;
     f = 45.254833f + (f32)o->x40;
-    r = fn_8001bf60(&o->x8c, &f) - 45.254833f;
+    r = fn_8001bf60(&o->far_z, &f) - 45.254833f;
     if (flag) {
-        GXSetFog(o->x98, col, 0.0f, r * sda_m7ed0, o->x88, o->x8c);
+        GXSetFog(o->fog_type, col, 0.0f, r * sda_m7ed0, o->near_z, o->far_z);
     } else {
-        GXSetFog(o->x98, col, 0.0f, r, o->x88, o->x8c);
+        GXSetFog(o->fog_type, col, 0.0f, r, o->near_z, o->far_z);
     }
 }

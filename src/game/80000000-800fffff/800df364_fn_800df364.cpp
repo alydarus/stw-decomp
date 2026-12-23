@@ -4,6 +4,7 @@
  * hence r,g,b,a), calls 8024ee4c (Xbox 0x1988c0) and fn_800dfd78 with this (Xbox 0x5962f, ecx = esi), resets the
  * subobjects at +0x112c and +0x114c (inline on the Xbox), clears +0x1168 and calls fn_8024ff04.
  * The colour is copied byte by byte, as the DOL does (lbz/stb per channel): a field-wise operator=. */
+/* slowDown, zoom and glow as in SceneLighting of 800df4d4. */
 #include "match/ctx.h"
 
 struct Rgba {
@@ -18,9 +19,9 @@ struct Rgba {
     }
 };
 struct O {
-    char p0[0x112c]; char x112c[0x114c - 0x112c];
-    char x114c[0x1168 - 0x114c]; u8 x1168;
-    char p1169[0x116c - 0x1169]; Rgba x116c; Rgba x1170;
+    char p0[0x112c]; char slowDown[0x114c - 0x112c];
+    char zoom[0x1168 - 0x114c]; u8 glow_active;
+    char p1169[0x116c - 0x1169]; Rgba base_colour; Rgba colour;
     u8 x1174; u8 x1175;
     char p1176[0x1185 - 0x1176]; u8 x1185; u8 x1186; u8 x1187;
 };
@@ -34,17 +35,17 @@ extern "C" void fn_8024ff04(void);
 
 extern "C" void fn_800df364(O *o)
 {
-    o->x1170 = o->x116c;
+    o->colour = o->base_colour;
     o->x1174 = 0;
     o->x1175 = 0;
     o->x1185 = 0;
     o->x1186 = 0;
     o->x1187 = 0;
-    sda_m7ff0 = o->x1170;
+    sda_m7ff0 = o->colour;
     fn_8024ee4c();
     fn_800dfd78(o);
-    fn_800e1884(o->x112c);
-    fn_800e1780(o->x114c);
-    o->x1168 = 0;
+    fn_800e1884(o->slowDown);
+    fn_800e1780(o->zoom);
+    o->glow_active = 0;
     fn_8024ff04();
 }

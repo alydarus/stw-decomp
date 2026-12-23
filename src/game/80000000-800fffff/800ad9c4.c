@@ -1,12 +1,13 @@
 /* 800ad9c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ad9c4 */
+/* Character fields from character_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p[1]; } Sub;
 typedef struct {
-    char p0[0x14]; float x14; char p18[4]; float x1c; char p20[0x50 - 0x20]; float ang; char p54[0xc4 - 0x54]; int xc4; char pc8[0xe0 - 0xc8]; Sub xe0; char pe1[0x194 - 0xe1];
+    char p0[0x14]; float pos_x; char p18[4]; float pos_z; char p20[0x50 - 0x20]; float ang; char p54[0xc4 - 0x54]; int char_type; char pc8[0xe0 - 0xc8]; Sub anim; char pe1[0x194 - 0xe1];
     int frames; float t; float speed; float t2; float len; int end; int id;
     u8 playing : 1; u8 r1b0 : 7; char p1b1[0x1c4 - 0x1b1]; u8 dirty; char p1c5[0x233 - 0x1c5]; u8 r233 : 4; u8 b233 : 1; u8 q233 : 3; char p234[2];
-    u8 q0 : 2; u8 f236 : 1; u8 q1 : 5; char p237[0x239 - 0x237]; u8 r239 : 6; u8 b239 : 1; u8 q239 : 1; char p23a[0x310 - 0x23a]; struct { char p[0x7a]; u8 r7a : 7; u8 b7a : 1; } *x310;
+    u8 q0 : 2; u8 f236 : 1; u8 q1 : 5; char p237[0x239 - 0x237]; u8 r239 : 6; u8 b239 : 1; u8 q239 : 1; char p23a[0x310 - 0x23a]; struct { char p[0x7a]; u8 r7a : 7; u8 b7a : 1; } *stats;
 } A;
 typedef struct { u8 b80 : 1; u8 r : 7; } B1;
 typedef struct { u8 x0; B1 x1; } Q;
@@ -18,7 +19,7 @@ static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); 
 static inline float f2t(int f) { return 0.05f * (float)f; }
 static inline void setanim(
 A *a, int id, int loop) {
-    if (a->playing) fn_8007b3ec(&a->xe0);
+    if (a->playing) fn_8007b3ec(&a->anim);
     a->id = id;
     a->t = 0.0f;
     a->speed = 1.0f;
@@ -29,12 +30,12 @@ A *a, int id, int loop) {
         a->end = a->frames + 2;
         a->len = f2t(a->end) - a->t2;
     }
-    FUN_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->anim, &a->anim);
 }
 static inline void stopanim(A *a) {
     a->t = 0.0f;
     a->frames = 0;
-    FUN_800abb38(&a->xe0, &a->xe0);
+    FUN_800abb38(&a->anim, &a->anim);
 }
 typedef struct { float x, y, z; } V3;
 typedef struct { char p[0xc4]; int xc4; } T;
@@ -57,7 +58,7 @@ void fn_800ad9c4(P *p, V3 *pos, T *other, int *idp) {
     a = p->a;
     f = (u8)isb(a);
     if (a->b239) {
-        if (a->x310->b7a) f = 1;
+        if (a->stats->b7a) f = 1;
     }
     if (idp) {
         id = *idp;
@@ -70,7 +71,7 @@ void fn_800ad9c4(P *p, V3 *pos, T *other, int *idp) {
             go = 1;
         } else {
             float d;
-            float t = fn_802d1ea0(pos->x - a->x14, pos->z - a->x1c);
+            float t = fn_802d1ea0(pos->x - a->pos_x, pos->z - a->pos_z);
             ang = t;
             d = wrap(t -= p->a->ang, 6.2831855f);
             if (fn_80012ad0(&d) < 1.5707964f) go = 1; else go = 0;
@@ -97,7 +98,7 @@ void fn_800ad9c4(P *p, V3 *pos, T *other, int *idp) {
         a->ang = n;
     }
     setanim(p->a, id, 1);
-    if (p->a->xc4 == 0) fn_80040524(p->a);
+    if (p->a->char_type == 0) fn_80040524(p->a);
     if (other && other->xc4 == 0 && id != 0x73) fn_80040524(other);
     p->a->f236 = 0;
 }

@@ -20,11 +20,16 @@ struct Ang8 { u8 a; };
 struct Slot;
 extern "C" void fn_8019a710(void *, Slot *);
 struct Bank { char p0[0xc]; int xc; };
+/* 16 quads */
+struct Block { V4 vertex[16]; u32 uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Slot {
-    u8 *d; u16 n; u16 first;
-    V4 &pos(u32 j) { return (&((V4 *)d)[first])[j]; }
-    C4 &color(u32 j) { return (&((C4 *)(d + 0x140))[first])[j]; }
-    Ang8 &angle(u32 j) { return (&((Ang8 *)(d + 0x180))[first])[j]; }
+    Block *block; u16 n; u16 first;
+    /* array accessors as in hud_marker_block.h */
+    V4 *vertices() { return block->vertex; }
+    C4 *colours() { return block->colour; }
+    V4 &pos(u32 j) { return (&vertices()[first])[j]; }
+    C4 &color(u32 j) { return (&colours()[first])[j]; }
+    Ang8 &angle(u32 j) { return (&((Ang8 *)block->angle)[first])[j]; }
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
 struct Vol { char p0[0x40]; };

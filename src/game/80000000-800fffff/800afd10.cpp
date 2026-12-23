@@ -1,4 +1,5 @@
 /* 800afd10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800afd10 */
+/* Character fields from character_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -69,26 +70,26 @@ struct Actor {
     float loopTime;
     int loopEnd;
     int motion;
-    Bits x1b0;
+    Bits anim_flags;
     char p1b1[0x233 - 0x1b1];
-    Bits x233;
+    Bits flags233;
     char p234[0x236 - 0x234];
-    Bits x236;
+    Bits flags236;
     char p237[0x23a - 0x237];
-    Bits x23a;
+    Bits flags23a;
     char p23b[0x310 - 0x23b];
     char body[0x548 - 0x310];
     Brain *brain;
     char p54c[0x5e4 - 0x54c];
-    int x5e4;
+    int last_attacker;
     static float FrameTime(int f) { return 0.05f * (float)f; }
     void Play(int m, float from, float r, u8 loop) {
-        if (x1b0.b0) fn_8007b3ec(timer);
+        if (anim_flags.b0) fn_8007b3ec(timer);
         motion = m;
         time = from;
         rate = r;
         frame = (int)(time / 0.05f);
-        x1b0.b0 = loop;
+        anim_flags.b0 = loop;
         if (loop) {
             loopFrom = time;
             loopEnd = frame + 2;
@@ -103,7 +104,7 @@ struct Actor {
     }
     u8 LiesStill() const {
         u8 still = 0;
-        if (x23a.b1 && !x233.b3) still = 1;
+        if (flags23a.b1 && !flags233.b3) still = 1;
         return still;
     }
 };
@@ -189,7 +190,7 @@ void fn_800afd10(Knockdown *k) {
         break;
     case 0x9f:
     case 0xa6:
-        a->x236.b2 = 0;
+        a->flags236.b2 = 0;
         k->sound.Stop();
         a = k->owner;
         if (a->LiesStill()) {
@@ -211,7 +212,7 @@ void fn_800afd10(Knockdown *k) {
     case 0xa8:
     case 0xaa:
         k->sound.Stop();
-        k->owner->x5e4 = 0;
+        k->owner->last_attacker = 0;
         k->x0.b2 = 1;
         k->x0.b1 = 1;
         fn_8009fbf0(k->owner->body);

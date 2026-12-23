@@ -24,24 +24,24 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef short s16;
 struct C4 { u8 r, g, b, a; void set(int ar, int ag, int ab, int aa) { r = ar; g = ag; b = ab; a = aa; } };
-struct Ent { f32 x, y, z; u32 xc; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
+struct Ent { f32 x, y, z; u32 size; };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Hd {
-    Blk *tab; u16 pad; u16 h6;
-    Ent *at(u32 i) { return &(&tab->e[h6])[i]; }
-    C4 *x100() { return tab->x100; }
-    C4 *x140() { return tab->x140; }
-    u8 *x180() { return tab->x180; }
-    void uv(u32 i, const C4 &c) { (x100() + h6)[i].set(c.r, c.g, c.b, c.a); }
+    Blk *block; u16 pad; u16 first;
+    Ent *at(u32 i) { return &(&block->e[first])[i]; }
+    C4 *uvs() { return block->uv; }
+    C4 *colours() { return block->colour; }
+    u8 *angles() { return block->angle; }
+    void uv(u32 i, const C4 &c) { (uvs() + first)[i].set(c.r, c.g, c.b, c.a); }
     void pos(u32 i, f32 x, f32 y) { Ent *e = at(i); e->x = x; e->y = y; e->z = 0.0f; }
-    void size(u32 i, u32 w, u32 h) { at(i)->xc = w | (h << 16); }
-    void mtx(u32 i, u8 m) { (x180() + h6)[i] = m; }
-    void rgba(u32 i, int r, int g, int b, int a) { (x140() + h6)[i].set(r, g, b, a); }
-    void rgba(u32 i, const C4 &c) { (x140() + h6)[i].set(c.r, c.g, c.b, c.a); }
-    void copy(u32 i, const C4 &c) { (x140() + h6)[i] = c; }
-    void add(u32 i, int d) { u8 *p = x180() + h6; p += i; *p += d; }
-    void raw(u32 i, u32 v) { at(i)->xc = v; }
-    void hide(u32 i) { at(i)->xc = -1; }
+    void size(u32 i, u32 w, u32 h) { at(i)->size = w | (h << 16); }
+    void mtx(u32 i, u8 m) { (angles() + first)[i] = m; }
+    void rgba(u32 i, int r, int g, int b, int a) { (colours() + first)[i].set(r, g, b, a); }
+    void rgba(u32 i, const C4 &c) { (colours() + first)[i].set(c.r, c.g, c.b, c.a); }
+    void copy(u32 i, const C4 &c) { (colours() + first)[i] = c; }
+    void add(u32 i, int d) { u8 *p = angles() + first; p += i; *p += d; }
+    void raw(u32 i, u32 v) { at(i)->size = v; }
+    void hide(u32 i) { at(i)->size = -1; }
 };
 struct PL { char p[0xbc]; void *xbc; char p2[0x5f4 - 0xc0]; int x5f4; };
 extern "C" PL *sda_m7708;

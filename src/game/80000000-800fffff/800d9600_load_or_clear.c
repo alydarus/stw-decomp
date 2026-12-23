@@ -1,6 +1,27 @@
 /* load_or_clear @ 800d9600  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Sets or removes the matrix that 800d906c applies to every part of a rigid body. */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct H { int a[16]; };
-void fn_800d906c(char *);
-void fn_800d9600(char *p, struct H *s) { if (s != 0) { *(struct H *)(p + 0x58) = *s; *(u8 *)(p + 0x98) = 1; fn_800d906c(p); } else { *(u8 *)(p + 0x98) = 0; } }
+
+typedef struct Matrix { f32 m[4][4]; } Matrix;
+typedef struct RigidBody {    /* 0xa4 bytes, 800d92b8 */
+    char p0[0x20];
+    int frame;
+    char p24[0x54 - 0x24];
+    u8 x54, x55;
+    char p56[2];
+    Matrix matrix;
+    u8 has_matrix;
+    u8 x99;
+    char p9a[0xa4 - 0x9a];
+} RigidBody;
+void fn_800d906c(RigidBody *);
+
+void fn_800d9600(RigidBody *body, Matrix *matrix) {
+    if (matrix != 0) {
+        body->matrix = *matrix;
+        body->has_matrix = 1;
+        fn_800d906c(body);
+    } else {
+        body->has_matrix = 0;
+    }
+}

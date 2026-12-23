@@ -1,4 +1,5 @@
 /* 800d9728 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d9728 */
+/* travel: the way from the first to the last position. */
 //CPP
 #include "match/ctx.h"
 
@@ -65,7 +66,7 @@ struct Key { f32 x, y, z, w; Key(); };
 struct Body_8003b7d4 { f32 x, y, z, w; int x10; u8 x14; Body_8003b7d4(); };
 struct Set { Body_8003b7d4 *bodies; int count; };
 struct Rec { V3 p; f32 w; V4 q; };
-struct Anim { Key *keys; Pos *pos; f32 x8; u16 frames; u16 bodies; f32 x10; V3 x14; char p20[0x60 - 0x20]; int x60; };
+struct Anim { Key *keys; Pos *pos; f32 x8; u16 frames; u16 bodies; f32 travel_length; V3 travel; char p20[0x60 - 0x20]; int x60; };
 struct Mgr { char p0[8]; char **names; char pc[4]; Set *sets; char p14[4]; Anim *anims; char p1c[8]; u32 count; };
 struct Level { char p[0x24]; char name[1]; };
 void *operator new(size_t, const char *, const char *, int, int);
@@ -240,8 +241,8 @@ extern "C" void fn_800d9728(Mgr *o, char *path) {
             }
         }
         b->x8 = 0.1f * (f32)(b->frames - 1);
-        Sub(&b->x14, b->pos[b->frames - 1], b->pos[0]);
-        b->x10 = LengthXZ(b->x14);
+        Sub(&b->travel, b->pos[b->frames - 1], b->pos[0]);
+        b->travel_length = LengthXZ(b->travel);
         o->count++;
     }
 }

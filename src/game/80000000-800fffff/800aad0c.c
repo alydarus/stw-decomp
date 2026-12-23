@@ -1,12 +1,13 @@
 /* 800aad0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800aad0c */
+/* Text file parser of 800de878; the file ends where position reaches size (800aaffc). */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char name[0x180]; u8 b180; char p[0x1a0 - 0x181]; unsigned x1a0, x1a4; } O;
+typedef struct { char name[0x180]; u8 b180; char p[0x1a0 - 0x181]; unsigned size, position; } O;
 extern void fn_800aaffc(O *, char *, int);
 int fn_800aad0c(O *o) {
     char buf[0x400];
     o->b180 = 0;
-    while (o->x1a4 != o->x1a0) {
+    while (o->position != o->size) {
         fn_800aaffc(o, buf, 0x400);
         if (buf[0] == '[') {
             char c;

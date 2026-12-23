@@ -1,19 +1,17 @@
 /* 800959b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800959b4 */
-#include "match/ctx.h"
-typedef struct { char p[0x10]; } S58;
-typedef struct { void *x0; char p4[0x2c - 4]; char *x2c, *x30, *x34, *x38, *x3c; char p40[0x10]; char *x50; int x54; S58 x58; char p68[0x270 - 0x68]; char x270[4]; int x274; char p278[4]; int x27c; } O;
+#include "match/character_kind.h"
 extern char D_8031b370[];
 extern char D_80318280[];
 extern char D_803197c0[];
 extern char D_8031af98[];
-extern void fn_8008e79c(O *);
-extern void idx_8020c7f8(S58 *);
+extern void fn_8008e79c(CharacterKind *);
+extern void idx_8020c7f8(SkinMesh *);
 extern void strcpy(char *, char *);
 extern void strcat(char *, char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);
-extern void fn_8020c844(S58 *, char *, int);
-extern void fn_8020e388(char *, char *);
+extern void fn_8020c844(SkinMesh *, char *, int);
+extern void fn_8020e388(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -46,32 +44,27 @@ static const char *earlierText[18] = {
     "2.CAS",
     ".CAS",
 };
-O *fn_800959b4(O *o) {
+CyclopsKind *fn_800959b4(CyclopsKind *o) {
     char buf[0xf8];
     void *p;
-    fn_8008e79c(o);
-    o->x50 = D_8031b370;
-    o->x2c = D_8031b370 + 8;
-    o->x30 = D_8031b370 + 0x14;
-    o->x34 = D_8031b370 + 0x20;
-    o->x38 = D_8031b370 + 0x2c;
-    o->x3c = D_8031b370 + 0x38;
-    idx_8020c7f8(&o->x58);
-    *(int *)o->x270 = 0;
-    o->x274 = 0;
-    o->x54 = 0;
-    o->x27c = 10;
-    strcpy(buf, D_80318280 + o->x27c * 64);
-    strcat(buf, D_803197c0 + o->x27c * 64);
+    fn_8008e79c(&o->base);
+    SetVtable(&o->base, D_8031b370);
+    idx_8020c7f8(&o->mesh);
+    o->textures.file = 0;
+    o->textures.buffer = 0;
+    o->character = 0;
+    o->type = 10;
+    strcpy(buf, D_80318280 + o->type * 64);
+    strcat(buf, D_803197c0 + o->type * 64);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = fn_8003b85c(p, o->x27c, buf);
-    o->x0 = p;
-    strcpy(buf, D_80318280 + o->x27c * 64);
-    strcat(buf, D_803197c0 + o->x27c * 64);
-    fn_8020c844(&o->x58, buf, 0);
-    strcpy(buf, D_80318280 + o->x27c * 64);
-    strcat(buf, D_803197c0 + o->x27c * 64);
-    fn_8020e388(o->x270, buf);
+    if (p) p = fn_8003b85c(p, o->type, buf);
+    o->base.skeletons[0] = p;
+    strcpy(buf, D_80318280 + o->type * 64);
+    strcat(buf, D_803197c0 + o->type * 64);
+    fn_8020c844(&o->mesh, buf, 0);
+    strcpy(buf, D_80318280 + o->type * 64);
+    strcat(buf, D_803197c0 + o->type * 64);
+    fn_8020e388(&o->textures, buf);
     return o;
 }

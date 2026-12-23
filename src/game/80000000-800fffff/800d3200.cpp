@@ -7,8 +7,8 @@
 typedef float f32; typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 struct C4 { u8 r, g, b, a; };
 struct Ent { f32 x, y, z; C4 c; };
-struct Blk { Ent e[16]; C4 x100[16]; C4 x140[16]; u8 x180[16]; };
-struct Hd { Blk *tab; u16 pad; u16 h6; void hide(u32 i) { *(u32 *)&(tab->e + h6)[i].c = 0xffffffff; } };
+struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
+struct Hd { Blk *block; u16 pad; u16 first; void hide(u32 i) { *(u32 *)&(block->e + first)[i].c = 0xffffffff; } };
 extern "C" char D_80361bf8[];
 extern "C" int fn_800765fc(void *, int, int);
 struct O {
