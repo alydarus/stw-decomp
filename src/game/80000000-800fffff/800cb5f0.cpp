@@ -1,4 +1,7 @@
 /* 800cb5f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800cb5f0__FP1T */
+/* Energy gauge of the screen: 800ca01c sets it up (full, shown and target length, step so that shown reaches target in 60 frames),
+ * 800ca670 moves shown and dims flash, 800ca440 takes a new value. Sizes: 800c98a4 from the texel rectangles.
+ * The queue: 800ccd04 adds entries from first on, count of them. */
 //CPP
 #include "match/ctx.h"
 
@@ -80,41 +83,41 @@ struct X {
     Y *xc0;
 };
 struct Sl {
-    Blk *b0;
-    int i4;
-    Blk *b8;
-    int ic;
+    Blk *slot;
+    int index;
+    Blk *icon_slot;
+    int icon_index;
     char p10[4];
-    f32 x14;
-    f32 x18;
+    f32 shown;
+    f32 target;
     char p1c[0x38 - 0x1c];
-    S2 x38;
+    S2 pos;
     char p3c[0x44 - 0x3c];
-    u8 x44;
+    u8 active;
     char p45[0x148 - 0x45];
-    int x148;
+    int text_handle;
     char p14c[4];
 };
 struct XC { char c[0x100]; };
 struct E { int x0, x4, x8; XC xc; int x10c; u8 x110; char p111[0x118 - 0x111]; };
 struct T {
-    CBlk *x0;
-    int x4;
+    CBlk *slot;
+    int index;
     char p8[0x14 - 8];
-    f32 x14;
-    f32 x18;
+    f32 shown;
+    f32 target;
     char p1c[0x38 - 0x1c];
-    f32 x38;
-    f32 x3c;
-    u8 x40;
-    u8 x41;
+    f32 step;
+    f32 scale;
+    u8 active;
+    u8 flash;
     char p42[2];
     char x44[0x80 - 0x44];
-    X *x80;
+    X *target_object;
     Sl sl[6];
     X *obj[5];
-    u8 x878;
-    u8 x879;
+    u8 first;
+    u8 count;
     char p87a[6];
     E e[4];
 };
@@ -136,48 +139,48 @@ void fn_800c2b40(char *, short);
 static inline void clr(Blk *b, unsigned i) { (&b->el[b->base])[i].d = -1; }
 static inline void clr2(Blk *b, unsigned i) { char *e = (char *)b->el; *(int *)(e + b->base * 16 + i * 16 + 0xc) = -1; }
 static inline void setp(Sl *s, U2 p) {
-    s->x38.a = p.s.a;
-    s->x38.b = p.s.b;
+    s->pos.a = p.s.a;
+    s->pos.b = p.s.b;
 }
 #define upd(t, i) \
-    if (t->sl[i].x44) { \
+    if (t->sl[i].active) { \
         if (fn_80066434(t->obj[i])) { \
             unsigned r = t->obj[i]->cnt(); \
             fn_800ca440(&t->sl[i], r); \
-            if (r == 0 && t->sl[i].x18 == t->sl[i].x14) fn_800cc378(t, t->obj[i]); \
+            if (r == 0 && t->sl[i].target == t->sl[i].shown) fn_800cc378(t, t->obj[i]); \
             else fn_800ca670(&t->sl[i]); \
         } else { \
-            if (t->sl[i].x18 == t->sl[i].x14) fn_800cc378(t, t->obj[i]); \
+            if (t->sl[i].target == t->sl[i].shown) fn_800cc378(t, t->obj[i]); \
             else fn_800ca670(&t->sl[i]); \
         } \
     }
 static inline RGBA *at(CBlk *b, unsigned j) { return &(&((RGBA *)(b->data + 0x140))[b->base])[j]; }
-static inline RGBA *col(T *t, unsigned k) { return at(&t->x0[k / 16], k - (k / 16) * 16); }
+static inline RGBA *col(T *t, unsigned k) { return at(&t->slot[k / 16], k - (k / 16) * 16); }
 static inline void bf4o_12(T * t) {
-        if (fn_80066434(t->x80)) {
+        if (fn_80066434(t->target_object)) {
             X *x;
-            x = t->x80->get();
+            x = t->target_object->get();
             if (x != 0) {
                 unsigned n = x->cnt();
                 f32 v;
-                v = (f32)n * t->x3c;
-                if (v != t->x18) {
+                v = (f32)n * t->scale;
+                if (v != t->target) {
                     unsigned k;
                     RGBA *c;
                     CBlk *cb;
                     CBlk *e;
-                    t->x18 = v;
-                    t->x38 = (t->x18 - t->x14) / 60.0f;
-                    t->x41 = 0x78;
-                    k = t->x4 + 3;
-                    { CBlk *pp = t->x0; unsigned qq = k >> 4; k -= k & ~15; e = &pp[qq]; } c = at(e, k);
+                    t->target = v;
+                    t->step = (t->target - t->shown) / 60.0f;
+                    t->flash = 0x78;
+                    k = t->index + 3;
+                    { CBlk *pp = t->slot; unsigned qq = k >> 4; k -= k & ~15; e = &pp[qq]; } c = at(e, k);
                     c->r = 0xf8;
                     c->g = 0xf0;
                     c->b = 0xf0;
                     c->a = 0x80;
                 }
-                if (n == 0 && t->x18 == t->x14) {
-                    fn_800ccbec(t, t->x80);
+                if (n == 0 && t->target == t->shown) {
+                    fn_800ccbec(t, t->target_object);
                 } else {
                     fn_800c2154(t);
                     if (x->xc0) {
@@ -185,11 +188,11 @@ static inline void bf4o_12(T * t) {
                     }
                 }
             } else {
-                fn_800ccbec(t, t->x80);
+                fn_800ccbec(t, t->target_object);
             }
         } else {
-            if (t->x18 == t->x14) {
-                fn_800ccbec(t, t->x80);
+            if (t->target == t->shown) {
+                fn_800ccbec(t, t->target_object);
             } else {
                 fn_800c2154(t);
             }
@@ -197,39 +200,39 @@ static inline void bf4o_12(T * t) {
     }
 extern "C" void fn_800cb5f0(T *t) {
     int i;
-    if (t->sl[5].x44 && t->sl[5].x18 == t->sl[5].x14) {
-        t->x879--;
-        if (t->x879 != 0) {
+    if (t->sl[5].active && t->sl[5].target == t->sl[5].shown) {
+        t->count--;
+        if (t->count != 0) {
             U2 p;
-            t->x878++;
+            t->first++;
             p.w = D_8038d1b4.x4;
             p.s.b += 7;
-            if (t->sl[0].x44) {
+            if (t->sl[0].active) {
                 p.s.b += 0x1a;
             }
-            if (t->sl[1].x44) {
+            if (t->sl[1].active) {
                 p.s.b += 0x1a;
             }
-            if (t->sl[2].x44) {
+            if (t->sl[2].active) {
                 p.s.b += 0x1a;
             }
-            if (t->sl[3].x44) {
+            if (t->sl[3].active) {
                 p.s.b += 0x1a;
             }
-            if (t->sl[4].x44) {
+            if (t->sl[4].active) {
                 p.s.b += 0x1a;
             }
-            { char *e = (char *)t + t->x878 * 0x118; fn_800ca01c(&t->sl[5], (XC *)(e + 0x88c), *(int *)(e + 0x98c), *(u8 *)(e + 0x990), *(int *)(e + 0x880), *(int *)(e + 0x884), *(int *)(e + 0x888)); }
+            { char *e = (char *)t + t->first * 0x118; fn_800ca01c(&t->sl[5], (XC *)(e + 0x88c), *(int *)(e + 0x98c), *(u8 *)(e + 0x990), *(int *)(e + 0x880), *(int *)(e + 0x884), *(int *)(e + 0x888)); }
             setp(&t->sl[5], p);
             fn_800c9c1c(&t->sl[5]);
         } else {
             Sl *s;
             Blk *b;
             unsigned idx;
-            t->sl[5].x44 = 0;
+            t->sl[5].active = 0;
             s = &t->sl[5];
-            idx = s->i4;
-            b = s->b0;
+            idx = s->index;
+            b = s->slot;
             for (i = 0; i < 6; i ++) {
                 if (idx == 16) {
                     idx = 0;
@@ -238,10 +241,10 @@ extern "C" void fn_800cb5f0(T *t) {
                 clr(b, idx);
                 idx++;
             }
-            clr2(s->b8, s->ic);
-            if (s->x148 != -1) {
-                fn_800765fc(D_80361bf8, s->x148, 0);
-                s->x148 = -1;
+            clr2(s->icon_slot, s->icon_index);
+            if (s->text_handle != -1) {
+                fn_800765fc(D_80361bf8, s->text_handle, 0);
+                s->text_handle = -1;
             }
         }
     }
@@ -250,8 +253,8 @@ extern "C" void fn_800cb5f0(T *t) {
     upd(t, 2);
     upd(t, 3);
     upd(t, 4);
-    if (t->sl[5].x44) {
+    if (t->sl[5].active) {
         fn_800ca670(&t->sl[5]);
     }
-    if (t->x40) { bf4o_12(t); }
+    if (t->active) { bf4o_12(t); }
 }

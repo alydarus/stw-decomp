@@ -1,4 +1,6 @@
 /* 800ef78c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ef78c */
+/* Front-end element, 16.16 fixed point; names from what each value is passed to: 800ffb3c centre, 800ffb1c width, 800ffafc height,
+ * 800ffad0 texel rectangle, 800ffab4 angle, 80100134 colour. The selected element (second argument) has its own images. */
 #include "match/ctx.h"
 typedef struct E8
 {
@@ -15,48 +17,48 @@ typedef struct E4
 typedef struct Q
 {
   char p0[0xc];
-  E8 *xc;
+  E8 *slots;
 } Q;
 typedef struct P
 {
   int p0;
-  Q *x4;
-  short x8;
-  short xa;
-  short xc;
-  short xe;
+  Q *sheet;
+  short u;
+  short v;
+  short width;
+  short height;
 } P;
 typedef struct G
 {
   char p0[0xb4];
-  f32 xb4;
+  f32 y_scale;
 } G;
 typedef struct O
 {
   char p0[8];
-  int x8;
-  int xc;
+  int x;
+  int y;
   char p10[0x2c - 0x10];
-  int x2c;
-  int x30;
-  int x34;
+  int width;
+  int height;
+  int angle;
   char p38[0x50 - 0x38];
-  int x50;
-  int x54;
-  int x58;
-  int x5c;
+  int red;
+  int green;
+  int blue;
+  int alpha;
   char p60[0x84 - 0x60];
-  u8 x84;
-  u8 x85;
+  u8 hidden;
+  u8 alternate;
   char p86[0xd4 - 0x86];
-  P *xd4;
-  P *xd8;
-  P *xdc;
-  P *xe0;
-  u16 xe4;
-  u16 xe6;
-  u16 xe8;
-  u16 xea;
+  P *image;
+  P *alternate_image;
+  P *selected_image;
+  P *selected_alternate_image;
+  u16 sprite;
+  u16 alternate_sprite;
+  u16 selected_sprite;
+  u16 selected_alternate_sprite;
   char pec[4];
   unsigned int xf0;
   unsigned int xf4;
@@ -92,17 +94,17 @@ void fn_800ef78c(O *o, O *other)
   L loc;
   short y;
   short x;
-  if (o->x84)
+  if (o->hidden)
     return;
-  p = (o == other) ? (o->x85 ? o->xe0 : o->xdc) : (o->x85 ? o->xd8 : o->xd4);
-  s = (o == other) ? (o->x85 ? o->xea : o->xe8) : (o->x85 ? o->xe6 : o->xe4);
-  fn_800ffb3c(&fn_800ffa88(&p->x4->xc[s >> 4])[s & 0xf], fn_800ff4b8(&loc, (f32) (o->x8 + o->x2c / 2) / 65536.0f,
-                  sda_m74e0->xb4 * ((f32) (o->xc + o->x30 / 2) / 65536.0f), sda2_m635c));
-  fn_800ffb1c(&fn_800ffa88(&p->x4->xc[s >> 4])[s & 0xf], o->x2c / 0x10000);
-  fn_800ffafc(&fn_800ffa88(&p->x4->xc[s >> 4])[s & 0xf], ((f32) (o->x30 / 0x10000)) * sda_m74e0->xb4);
-  y = p->xa;
-  x = p->x8;
-  fn_800ffad0(&fn_800ffae4(&p->x4->xc[s >> 4])[s & 0xf], x, y, x + p->xc - 1, y + p->xe - 1);
-  fn_800ffab4(&fn_800ffabc(&p->x4->xc[s >> 4])[s & 0xf], ((o->x34 / 360) << 8) / 0x10000);
-  fn_80100134(&fn_800ffa9c(&p->x4->xc[s >> 4])[s & 0xf], o->x50 / 0xffff, o->x54 / 0xffff, o->x58 / 0xffff, o->x5c / 0xffff);
+  p = (o == other) ? (o->alternate ? o->selected_alternate_image : o->selected_image) : (o->alternate ? o->alternate_image : o->image);
+  s = (o == other) ? (o->alternate ? o->selected_alternate_sprite : o->selected_sprite) : (o->alternate ? o->alternate_sprite : o->sprite);
+  fn_800ffb3c(&fn_800ffa88(&p->sheet->slots[s >> 4])[s & 0xf], fn_800ff4b8(&loc, (f32) (o->x + o->width / 2) / 65536.0f,
+                  sda_m74e0->y_scale * ((f32) (o->y + o->height / 2) / 65536.0f), sda2_m635c));
+  fn_800ffb1c(&fn_800ffa88(&p->sheet->slots[s >> 4])[s & 0xf], o->width / 0x10000);
+  fn_800ffafc(&fn_800ffa88(&p->sheet->slots[s >> 4])[s & 0xf], ((f32) (o->height / 0x10000)) * sda_m74e0->y_scale);
+  y = p->v;
+  x = p->u;
+  fn_800ffad0(&fn_800ffae4(&p->sheet->slots[s >> 4])[s & 0xf], x, y, x + p->width - 1, y + p->height - 1);
+  fn_800ffab4(&fn_800ffabc(&p->sheet->slots[s >> 4])[s & 0xf], ((o->angle / 360) << 8) / 0x10000);
+  fn_80100134(&fn_800ffa9c(&p->sheet->slots[s >> 4])[s & 0xf], o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
 }

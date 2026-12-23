@@ -1,4 +1,6 @@
 /* 800c1f08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800c1f08 */
+/* Small gauge of the screen, same work as the one of 800ca01c: shown moves by step to target (800c2154), flash fades; 800c17d0 sets
+ * the sizes from the texel rectangles. */
 //CPP
 #include "match/ctx.h"
 
@@ -35,7 +37,7 @@ struct Sprite {
 };
 struct Gauge {
     Slot *slot; u32 idx; Sprite label;
-    f32 x10, x14, x18; char p1c[0x1a]; s16 y; f32 step; f32 scale; u8 x40; u8 x41;
+    f32 full, shown, target; char p1c[0x1a]; s16 y; f32 step; f32 scale; u8 active; u8 flash;
     Slot *block(u32 row) { return &slot[row]; }
     Slot *locate(u32 n, u32 &j) { j = n - (n / 16) * 16; return &slot[n / 16]; }
 };
@@ -50,18 +52,18 @@ void fn_800c1f08(Gauge *o, u8 kind, u32 full, u32 b, u32 d)
 {
     Slot *s;
     u32 j, row;
-    o->x40 = 1;
-    o->x41 = 0x78;
+    o->active = 1;
+    o->flash = 0x78;
     j = o->idx + 3;
     row = j / 16;
     j -= row * 16;
     s = o->block(row);
     s->setColor(j, 0xf8, 0xf0, 0xf0, 0x80);
     o->scale = (f32)sda_m7ff4 / 2.0f / (f32)full;
-    o->x10 = (f32)full * o->scale;
-    o->x14 = (f32)b * o->scale;
-    o->x18 = (f32)d * o->scale;
-    o->step = (o->x18 - o->x14) / 60.0f;
+    o->full = (f32)full * o->scale;
+    o->shown = (f32)b * o->scale;
+    o->target = (f32)d * o->scale;
+    o->step = (o->target - o->shown) / 60.0f;
     fn_800c1c0c(o);
     const Rc &r = D_802f60a8[kind + 0x4c];
     u32 cw = r.x1 - r.x0 + 1;

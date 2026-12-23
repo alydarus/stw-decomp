@@ -1,39 +1,41 @@
 /* 800ca440 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ca440 */
+/* Energy gauge of the screen: 800ca01c sets it up (full, shown and target length, step so that shown reaches target in 60 frames),
+ * 800ca670 moves shown and dims flash, 800ca440 takes a new value. Sizes: 800c98a4 from the texel rectangles. */
 #include "match/sprite_block.h"
 typedef struct S
 {
-  SpriteSlot *p0;
-  int x4;
+  SpriteSlot *slot;
+  int index;
   char p8[0x14 - 8];
-  float x14;
-  float x18;
+  float shown;
+  float target;
   char p1c[0x3c - 0x1c];
-  float x3c;
-  float x40;
+  float step;
+  float scale;
   char p44[0x14c - 0x44];
-  u8 x14c;
-  u8 x14d;
+  u8 flash;
+  u8 colour;
 } S;
 extern const float sda2_m6860;
 
 void fn_800ca440(S *s, u32 n)
 {
-  float f = ((float) n) * s->x40;
-  if (f != s->x18)
+  float f = ((float) n) * s->scale;
+  if (f != s->target)
   {
     u32 k, r;
     SpriteSlot *e;
-    s->x18 = f;
-    s->x3c = (s->x18 - s->x14) / sda2_m6860;
-    s->x14c = 0x78;
-    k = s->x4 + 3;
+    s->target = f;
+    s->step = (s->target - s->shown) / sda2_m6860;
+    s->flash = 0x78;
+    k = s->index + 3;
     {
-      SpriteSlot *p = s->p0;
+      SpriteSlot *p = s->slot;
       u32 q = k >> 4;
       k -= k & ~0xf;
       e = &p[q];
     }
-    switch (s->x14d)
+    switch (s->colour)
     {
       case 1: SpriteSetColour(e, k, 0xf0, 0xf8, 0xf0, 0x80); break;
       case 2: SpriteSetColour(e, k, 0x80, 0xf0, 0xf0, 0x80); break;
