@@ -1,12 +1,14 @@
-/* fn_80095cc8 @ 80095cc8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
-   AI-generated. Places the 13 debris pieces: for each piece, an identity matrix scaled by 3.5 on the first
-   three rows, turned by the piece's three fixed angles (x, y, z) and moved by its fixed offset, is passed to
-   fn_800472fc.
+/* UpdateAll__16MedusaSnakesKindFv @ 80095cc8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   MedusaSnakesKind: 8005b5ac makes this class (vtable 0x8031b308) for type 26, CT_MEDUSA_SNAKES (game_enums.h).
+   UpdateAll: vtable slot +0x60, as UpdateAll of 80096444. Places the 13 snakes: for each, an identity matrix scaled by
+   3.5 on the first three rows, turned by the snake's three fixed angles (x, y, z) and moved by its fixed offset, is
+   passed to fn_800472fc.
    Evidence: the two 13 x V3 tables are copied from static tables to the stack on every call (word-copy loop, 0x13
    pairs + 1) = local arrays with initialisers (values read from the DOL at 802f41e8 / 802f4284); the identity
    behind guard r13-0x7939 is the shared identity static (one matrix and guard used by multiple functions); cos/sin at
    802d17a8/802d1d10 with the angle kept in x30 = values passed to the turn inlines; declaration order
    c, a, x, s; row 0 used as m.m[0] directly (a row-0 pointer local swaps r25/r26). */
+//CPP
 #include "match/ctx.h"
 struct V3 { f32 x, y, z; };
 struct Matrix44 { f32 m[4][4]; };
@@ -25,12 +27,31 @@ static inline const Matrix44 &identity() {
     }
     return D_8034c0fc;
 }
-struct Piece { unsigned char pad0[0x608]; Piece *next; };
-struct Debris { unsigned char pad0[0xf48]; Piece *first; int pad; int count; };
+struct Character {    /* include/include/character_generated.h */
+    char p0[0x608];
+    Character *next;
+};
+struct CharacterList {
+    Character *first, *last;
+    int count;
+};
+struct ModelTable { void *model[10]; u8 modelCount; };
+struct Interface1 { virtual void a(); };
+struct Interface2 { virtual void a(); };
+struct Interface3 { virtual void a(); };
+struct Interface4 { virtual void a(); };
+struct Interface5 { virtual void a(); };
+/* constructor 0x8008e79c: the model table, five interface tables at +0x2c .. +0x3c, its own table at +0x50 */
+struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface4, Interface5 {
+    f32 size[3];
+    u8 x4c;
+    u8 drawAsStone;    /* +0x4d: the draw functions then bind the stone texture */
+    virtual ~CharacterKind();
+};
 extern "C" {
 double cos(double);
 double sin(double);
-void fn_800472fc(Piece *, Matrix44 *);
+void fn_800472fc(Character *, Matrix44 *);
 }
 static inline void turn_a(f32 *p, f32 *q, f32 c, f32 s) {
     int k;
@@ -50,7 +71,12 @@ static inline void turn_b(f32 *p, f32 *q, f32 c, f32 s) {
         q[k] = c * q[k] - x * s;
     }
 }
-extern "C" void fn_80095cc8(Debris *d) {
+struct MedusaSnakesKind : CharacterKind {
+    char p54[0xef4];
+    CharacterList list;
+    void UpdateAll();    /* vtable slot +0x60 */
+};
+void MedusaSnakesKind::UpdateAll() {
     Matrix44 m;
     V3 where[13] = {
         { 0.181f, 0.175f, -0.425f },
@@ -83,14 +109,14 @@ extern "C" void fn_80095cc8(Debris *d) {
         { -2.654f, 0.183f, 0.578f },
     };
     f32 *row1, *row2, *row3;
-    Piece *p;
+    Character *snake;
     int n;
     int k;
     f32 c, a, x, s, y, z;
-    if (d->count) {
-        p = d->first;
+    if (list.count) {
+        snake = list.first;
         n = 0;
-        for (; p; p = p->next) {
+        for (; snake; snake = snake->next) {
             m = identity();
             row1 = m.m[1];
             row2 = m.m[2];
@@ -120,7 +146,7 @@ extern "C" void fn_80095cc8(Debris *d) {
                 row1[k] += y * row3[k];
                 row2[k] += z * row3[k];
             }
-            fn_800472fc(p, &m);
+            fn_800472fc(snake, &m);
             n++;
         }
     }
