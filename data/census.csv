@@ -3523,7 +3523,7 @@ addr,words,sdk_asm,game_asm,opt_pragma,volatile,steer_inline,flags_outlier,machi
 801081d4,2401,0,0,0,0,0,0,0,1,0,0,0,0,clean,unnamed,
 8010a758,1701,0,0,0,0,0,0,0,1,0,1,0,0,clean,unnamed+neutral,neutral_fields=3 sites
 8010c1ec,2343,0,0,0,0,0,0,0,1,0,0,0,0,clean,unnamed,
-8010e688,2780,0,0,0,0,0,0,0,1,1,0,0,0,clean,unnamed+raw,raw_fields=415 sites
+8010e688,2780,0,0,0,0,0,0,0,1,0,1,0,0,clean,unnamed+neutral,neutral_fields=8 sites
 801111f8,193,0,0,0,0,0,0,0,0,0,0,0,0,clean,named,
 801114fc,34,0,0,0,0,0,0,0,1,0,0,0,0,clean,unnamed,
 80111584,18,0,0,0,0,0,0,0,1,0,0,0,0,clean,unnamed,
