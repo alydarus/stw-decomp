@@ -79,9 +79,9 @@ extern "C" void fn_80007fb4(T *, int);
 extern "C" void fn_8000bbc8(F *);
 extern "C" void __construct_array(void *, char *, char *, int, int);
 extern "C" void fn_80078854(void *, int, int);
-extern "C" void fn(char *, char *, int);
+extern "C" void fn_800a93c0(char *, char *, int);
 /* loads the pages of the font */
-static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) fn(D_8038b774, p->pages + i * 8, p->textureId); }
+static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) fn_800a93c0(D_8038b774, p->pages + i * 8, p->textureId); }
 extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) {
     u32 i;
     o->id = a;

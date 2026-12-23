@@ -141,7 +141,7 @@ extern "C" {
 void fn_8004adf0(Character *, int, Character *);
 void fn_80204340(void *, int, Character *);
 void fn_8015e46c(Character *, int, int);
-void fn(Character *);
+void fn_801cee08(Character *);
 void fn_801cef68(Character *);
 void fn_801cf01c(Character *);
 int fn_800468e0(Character *, int, Character *, int);
@@ -177,7 +177,7 @@ static inline u8 CannotReact(Character *c) {
 /* the mark on the screen */
 static inline void ShowHit(Character *c, Character *by) {
     if (by) {
-        if (by == sda_m7708) fn(c);
+        if (by == sda_m7708) fn_801cee08(c);
         else fn_801cef68(by);
     }
 }

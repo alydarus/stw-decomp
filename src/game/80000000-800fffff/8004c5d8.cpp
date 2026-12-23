@@ -70,7 +70,7 @@ void fn_8004adf0(Obj *, int, Obj *);
 void fn_8009f708(Cfg **, Obj *);
 void fn_80022860(Bits *, Obj *);
 void fn_8015e46c(Obj *, int, int);
-void fn(Obj *);
+void fn_801cee08(Obj *);
 void fn_801cef68(Obj *);
 void fn_801cf01c(Obj *);
 void fn_8004a1ac(Obj *, bool);
@@ -139,7 +139,7 @@ static inline int Round(f32 x) {
 }
 
 static inline void Credit(Obj *o, Obj *by) {
-    if (by == sda13_m7708) fn(o);
+    if (by == sda13_m7708) fn_801cee08(o);
     else fn_801cef68(by);
 }
 static inline Bits *Mark(Obj *o) {

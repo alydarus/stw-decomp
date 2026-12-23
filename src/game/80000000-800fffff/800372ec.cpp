@@ -45,7 +45,7 @@ int fn_80191bec(Ct *);
 void fn_800cd440(void *, int, int, int);
 u8 fn_80264810(Q *);
 void fn_8018109c(H *);
-void fn(Ct *, int);
+void fn_801911f4(Ct *, int);
 }
 static inline u8 valid(H *h) {
     if (!h->x8.b0) return 0;
@@ -87,6 +87,6 @@ void A::upd(int a) {
     }
     if (xd0.x4 && valid(&xd0)) fn_8018109c(&xd0);
     if (xf0.x4 && valid(&xf0)) fn_8018109c(&xf0);
-    fn(x5c, a);
+    fn_801911f4(x5c, a);
     w35();
 }

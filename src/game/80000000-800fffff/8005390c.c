@@ -31,7 +31,7 @@ typedef struct A {
 extern B *sda_m7708;
 extern void fn_8015a234(B *, A *);
 extern void fn_8015e46c(A *, int, int);
-extern void fn(A *);
+extern void fn_801cee08(A *);
 extern void fn_801cef68(B *);
 extern void fn_8009f650(void *, B *);
 extern void fn_80040824(A *, B *, int);
@@ -50,7 +50,7 @@ void fn_8005390c(A *a, B *b, C *c, u8 f6, u8 f7) {
     if (!a->flags23a.a6) {
         fn_8015e46c(a, 0xf, -1);
         if (b) {
-            if (b == sda_m7708) fn(a);
+            if (b == sda_m7708) fn_801cee08(a);
             else fn_801cef68(b);
         }
     }

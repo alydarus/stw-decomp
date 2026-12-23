@@ -11,8 +11,8 @@ typedef struct Font {           /* layout of 80076bf0 */
     SpriteList *pages;
 } Font;
 extern char D_8038b774[];
-void fn(char *, SpriteList *, int);
+void fn_800a93c0(char *, SpriteList *, int);
 void Font_CreateSpriteLists(Font *f) {
     u32 i;
-    for (i = 0; i < 0x39; i++) fn(D_8038b774, &f->pages[i], f->textureId);
+    for (i = 0; i < 0x39; i++) fn_800a93c0(D_8038b774, &f->pages[i], f->textureId);
 }

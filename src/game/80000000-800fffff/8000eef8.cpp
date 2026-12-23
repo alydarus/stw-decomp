@@ -39,7 +39,7 @@ extern "C" void fn_8000f1ec(S *, V4 *, u8 *);
 extern "C" double fn_802d1ea0(double, double);
 extern "C" f32 fn_80012ad0(f32 *);
 extern "C" void fn_80147f40(M *, f32);
-extern "C" void fn(S *);
+extern "C" void fn_800a3464(S *);
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(0.5f + t) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
 static inline f32 adiff(f32 a, f32 b) { return wrap(a - b); }
@@ -91,5 +91,5 @@ extern "C" void fn_8000eef8(S *s) {
         }
         D_803a871c.xa9 = 1;
     }
-    fn(s);
+    fn_800a3464(s);
 }

@@ -10,13 +10,13 @@ struct EntityManager {
 };
 extern char sda_m6ac8[8];    /* pointer and count */
 extern "C" {
-void fn(void *);
+void fn_8017b13c(void *);
 void fn_801bf928(void);
 void fn_801f73cc(void);
 void fn_8018f2e4(void *);
 }
 extern "C" void fn_8006af20(EntityManager *m) {
-    if (m->pickup_manager) fn(m->pickup_manager);
+    if (m->pickup_manager) fn_8017b13c(m->pickup_manager);
     fn_801bf928();
     fn_801f73cc();
     fn_8018f2e4(sda_m6ac8);
