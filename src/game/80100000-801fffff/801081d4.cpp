@@ -168,7 +168,7 @@ struct FakeBool { String name; unsigned char value; };
 struct FakeInt { String name; unsigned char value; int key; virtual void Set(unsigned char); };    /* 800f5424 */
 
 struct NameTable { unsigned int size; void *entry; int functors; String freeKey, removedKey; };
-struct Found { void *entry; String name; };    /* result of a search, 8011fd88 and 8011fc1c */
+struct Found { NameTable *table; String key; };    /* a table with the name to look up in it (8011fd88, 8011fc1c) */
 struct Pool { void *base; Pool *next, *owner; unsigned int capacity, count; };
 /* what a menu script fills: values and texts the game reads, then one pool per class */
 struct Pools {
@@ -596,49 +596,42 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                 FUN_80007e84(&newInt->name, FUN_80112284(words, 1));
                 FUN_801229d0(&script->ints, FUN_80112284(words, 1), &newInt);
             } else {
-                if (eq(FUN_80112284(words, 0), (const signed char *)"IF") && (count = FUN_800f6cf4(words), count >= 4)) {
-                    __ct__10UNI_STRINGFRC10UNI_STRING(&ifWord2, FUN_80112284(words, 2));
-                    valid = FUN_8010622c(&ifWord2);
-                    FUN_80007fb4(&ifWord2, -1);
-                    if (valid != 0) {
-                        goto nextLine;
-                    }
-                }
-                if (eq(FUN_80112284(words, 0), (const signed char *)"SET") && (count = FUN_800f6cf4(words), count >= 3)) {
-                    if (FUN_800f6cf4(words) >= 5) {
-                        if (!eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[0])) {
-                            if (!eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[1])) {
-                                if (!eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[2])) {
-                                    eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[3]);
-                                }
+                if (!(eq(FUN_80112284(words, 0), (const signed char *)"IF") && (count = FUN_800f6cf4(words), count >= 4) &&
+                      (__ct__10UNI_STRINGFRC10UNI_STRING(&ifWord2, FUN_80112284(words, 2)), valid = FUN_8010622c(&ifWord2),
+                       FUN_80007fb4(&ifWord2, -1), valid != 0))) {
+                    if (eq(FUN_80112284(words, 0), (const signed char *)"SET") && (count = FUN_800f6cf4(words), count >= 3)) {
+                        if (FUN_800f6cf4(words) >= 5) {
+                            if (!eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[0]) &&
+                                !eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[1]) &&
+                                !eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[2])) {
+                                eq(FUN_80112284(words, 3), (const signed char *)D_8032327c[3]);
                             }
                         }
+                    } else if (eq(FUN_80112284(words, 0), (const signed char *)"EMITTER")) {
+                        __ct__10UNI_STRINGFRC10UNI_STRING(&emitterName, FUN_80112284(words, 1));
+                        valid = FUN_80106a5c(script, &emitterName);
+                        FUN_80007fb4(&emitterName, -1);
+                        if (valid == 0) {
+                            FUN_80007fb4(&text, -1);
+                            return 0;
+                        }
+                        newEmitter = FUN_801127d8(&script->pools->emitters);
+                        FUN_80007e84(&newEmitter->name, FUN_80112284(words, 1));
+                        FUN_80120ae0(&script->widgets, FUN_80112284(words, 1), &newEmitter);
+                    } else if (eq(FUN_80112284(words, 0), (const signed char *)"LINE")) {
+                        __ct__10UNI_STRINGFRC10UNI_STRING(&lineName, FUN_80112284(words, 1));
+                        valid = FUN_80106a5c(script, &lineName);
+                        FUN_80007fb4(&lineName, -1);
+                        if (valid == 0) {
+                            FUN_80007fb4(&text, -1);
+                            return 0;
+                        }
+                        newLine = FUN_801124ac(&script->pools->lines);
+                        FUN_80007e84(&newLine->name, FUN_80112284(words, 1));
+                        FUN_80120ae0(&script->widgets, FUN_80112284(words, 1), &newLine);
                     }
-                } else if (eq(FUN_80112284(words, 0), (const signed char *)"EMITTER")) {
-                    __ct__10UNI_STRINGFRC10UNI_STRING(&emitterName, FUN_80112284(words, 1));
-                    valid = FUN_80106a5c(script, &emitterName);
-                    FUN_80007fb4(&emitterName, -1);
-                    if (valid == 0) {
-                        FUN_80007fb4(&text, -1);
-                        return 0;
-                    }
-                    newEmitter = FUN_801127d8(&script->pools->emitters);
-                    FUN_80007e84(&newEmitter->name, FUN_80112284(words, 1));
-                    FUN_80120ae0(&script->widgets, FUN_80112284(words, 1), &newEmitter);
-                } else if (eq(FUN_80112284(words, 0), (const signed char *)"LINE")) {
-                    __ct__10UNI_STRINGFRC10UNI_STRING(&lineName, FUN_80112284(words, 1));
-                    valid = FUN_80106a5c(script, &lineName);
-                    FUN_80007fb4(&lineName, -1);
-                    if (valid == 0) {
-                        FUN_80007fb4(&text, -1);
-                        return 0;
-                    }
-                    newLine = FUN_801124ac(&script->pools->lines);
-                    FUN_80007e84(&newLine->name, FUN_80112284(words, 1));
-                    FUN_80120ae0(&script->widgets, FUN_80112284(words, 1), &newLine);
                 }
             }
-        nextLine:
             FUN_80007fb4(&text, -1);
         }
         FUN_80112424(&it);
@@ -834,13 +827,9 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                 if (eq(FUN_80112284(words, 0), (const signed char *)"ITEMS")) {
                     FUN_8011fd88(&found, &script->items, FUN_80112284(words, 1));
                     items = FUN_8011fc1c(&found);
-                    FUN_80007fb4(&found.name, -1);
-                    if (FUN_801067fc(words, 3)) {
-                        if (FUN_8011fab4(&script->widgets, FUN_80112284(words, 2)) == 0) {
-                            if (FUN_8011f94c(&script->items, FUN_80112284(words, 2)) == 0) {
-                                goto fail;
-                            }
-                        }
+                    FUN_80007fb4(&found.key, -1);
+                    if (FUN_801067fc(words, 3) && (FUN_8011fab4(&script->widgets, FUN_80112284(words, 2)) != 0 ||
+                                                   FUN_8011f94c(&script->items, FUN_80112284(words, 2)) != 0)) {
                         FUN_80007e84(&items->name, FUN_80112284(words, 1));
                         for (j = 2; count = FUN_800f6cf4(words), (unsigned short)j < count; j = j + 1) {
                             Items **list = 0;
@@ -864,7 +853,6 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                             }
                         }
                     } else {
-                    fail:
                         FUN_80007fb4(&text2, -1);
                         return 0;
                     }
