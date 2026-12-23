@@ -1,4 +1,7 @@
 /* 800a5bbc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP1Tf */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h,
+ * battlestats_generated.h; loaded_missile is the mask 801b7344 reads to draw the missile in hand (cleared after the
+ * shot); shots_fired as in ai_character.h; prev_pos: 800419a4 divides (pos - +0x58) by the frame time. */
 //CPP
 #include "match/ctx.h"
 

@@ -1,4 +1,5 @@
 /* __ct__17Activity_800a7fa4FP9Characteri @ 800a7fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800a7fa4FP9Characteri */
+/* Character fields from character_generated.h. */
 /* Constructor of the activity that 80021a18 builds in the slot of a character; the class name keeps the address. */
 #include "match/ctx.h"
 typedef unsigned char u8;

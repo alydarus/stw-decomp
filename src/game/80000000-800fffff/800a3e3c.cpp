@@ -1,4 +1,7 @@
 /* 800a3e3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP1AiUiUii */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
+ * is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); arrows is spent per shot by
+ * 800a46e4. */
 //CPP
 #include "match/ctx.h"
 

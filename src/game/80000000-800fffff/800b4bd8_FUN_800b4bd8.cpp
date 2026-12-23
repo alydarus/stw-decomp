@@ -1,4 +1,6 @@
 /* 800b4bd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__17Activity_8031C0B4Fv */
+/* Character fields from character_generated.h; loaded_missile is the mask 801b7344 reads to draw the missile in
+ * hand (cleared after the shot). */
 //CPP
 #include "match/ctx.h"
 

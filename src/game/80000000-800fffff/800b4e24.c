@@ -1,4 +1,5 @@
 /* 800b4e24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800b4e24 */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;

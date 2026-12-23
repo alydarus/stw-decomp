@@ -1,4 +1,5 @@
 /* __ct__17Activity_800b51c4FP9Character @ 800b51c4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800b51c4FP9Character */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 /* Constructor of the activity that 800228d0 builds in the slot of a character; the class name keeps the address. */
 //CPP
 #include "match/ctx.h"

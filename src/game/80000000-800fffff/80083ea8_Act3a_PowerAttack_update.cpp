@@ -1,4 +1,5 @@
 /* 80083ea8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80083ea8 */
+/* Character fields from character_generated.h; hang_time as in 800431b0. */
 //CPP
 #include "match/ctx.h"
 

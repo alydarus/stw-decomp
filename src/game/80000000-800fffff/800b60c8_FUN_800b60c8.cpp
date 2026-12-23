@@ -11,6 +11,7 @@
    the pointers to 8005ab3c, which reads the matrix at 8005ab74 and writes three points at 8005abac..ac0c.
    Xbox 0x89ea4..b2 constructs four 16-byte slots. GC 800b62d4 assumes a valid skeleton and animation index,
    and 800b6314/6380 and 800b6338..3c/63a4..a8 retain the original table and signed bone-map indexing. */
+/* Character fields from character_generated.h; ground as in 800431b0. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"

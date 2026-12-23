@@ -1,4 +1,7 @@
 /* __ct__17Activity_800a6bd4FP9CharacterPvf @ 800a6bd4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800a6bd4FP9CharacterPvf */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, battlestats_generated.h;
+ * loaded_missile is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); shots_fired as in
+ * ai_character.h. */
 /* Constructor of the activity that 80022344 builds in the slot of a character; the class name keeps the address. */
 //CPP
 #include "match/ctx.h"

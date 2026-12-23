@@ -1,4 +1,6 @@
 /* 80082114 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__9C80082114FP1A */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h; prev_pos: 800419a4 divides (pos -
+ * +0x58) by the frame time. */
 //CPP
 #include "match/ctx.h"
 

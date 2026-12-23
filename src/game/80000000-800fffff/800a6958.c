@@ -1,4 +1,6 @@
 /* 800a6958 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a6958 */
+/* Character fields from character_generated.h, battlestats_generated.h; yaw_changed as in 80017ab8 (set when yaw is
+ * written with a new value). */
 #include "match/ctx.h"
 /* 800153f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a6958 */
 #include "match/ctx.h"

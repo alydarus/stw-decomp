@@ -1,4 +1,6 @@
 /* __ct__17Activity_800b2828FP9CharacterP9Character @ 800b2828  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800b2828FP9CharacterP9Character */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h; hang_time as in 800431b0;
+ * yaw_changed as in 80017ab8 (set when yaw is written with a new value). */
 /* Constructor of the activity that 80021408 builds in the slot of a character; the class name keeps the address. */
 #include "match/ctx.h"
 typedef unsigned char u8;

@@ -1,4 +1,6 @@
 /* 800b6bc0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800b6bc0 */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h; yaw_changed as in 80017ab8 (set when
+ * yaw is written with a new value). */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;

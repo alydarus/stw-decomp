@@ -1,4 +1,5 @@
 /* __ct__11Act90_CowerFP9Character @ 80099e80  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1OFP1P */
+/* Character fields from character_generated.h, skeleton_generated.h; ground as in 800431b0. */
 /* Name (gama20000, PR 180): stores the id 0x90 and installs the class table 8031b718 of Act90_Cower (destructor 8009a0e4). */
 //CPP
 #include "match/ctx.h"

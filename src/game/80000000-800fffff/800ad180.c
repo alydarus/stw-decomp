@@ -1,4 +1,5 @@
 /* 800ad180 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ad180 */
+/* Character fields from character_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p[1]; } Sub;

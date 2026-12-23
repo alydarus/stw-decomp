@@ -1,4 +1,6 @@
 /* 800a36a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a36a0 */
+/* Character fields from character_generated.h; loaded_missile is the mask 801b7344 reads to draw the missile in
+ * hand (cleared after the shot). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;

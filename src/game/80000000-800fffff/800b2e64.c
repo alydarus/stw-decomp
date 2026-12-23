@@ -1,4 +1,5 @@
 /* 800b2e64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800b2e64 */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 #include "match/ctx.h"
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 typedef struct { char d[0x10]; } Tm;

@@ -1,4 +1,5 @@
 /* 800af5b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800af5b0 */
+/* Character fields from character_generated.h, skeleton_generated.h; ground as in 800431b0; held as in 8005650c. */
 //CPP
 #include "match/ctx.h"
 

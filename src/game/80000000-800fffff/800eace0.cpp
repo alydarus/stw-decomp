@@ -1,4 +1,5 @@
 /* 800eace0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800eace0 */
+/* Character fields from character_generated.h, character_hit_800468e0.h; arrows is spent per shot by 800a46e4. */
 //CPP
 #include "match/ctx.h"
 

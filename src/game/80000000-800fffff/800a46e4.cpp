@@ -1,4 +1,7 @@
 /* 800a46e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a46e4__FP1O */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
+ * is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); arrows is spent per shot by
+ * 800a46e4; yaw_changed as in 80017ab8 (set when yaw is written with a new value). */
 //CPP
 #include "match/ctx.h"
 

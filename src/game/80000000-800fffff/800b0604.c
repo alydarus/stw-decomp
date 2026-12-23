@@ -1,4 +1,5 @@
 /* 800b0604 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800b0604 */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };

@@ -1,4 +1,5 @@
 /* 800b14d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__3DerFP3OwnP1Q */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 //CPP
 #include "match/ctx.h"
 

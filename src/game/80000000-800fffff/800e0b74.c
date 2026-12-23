@@ -1,4 +1,5 @@
 /* 800e0b74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e0b74 */
+/* Character fields from character_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;

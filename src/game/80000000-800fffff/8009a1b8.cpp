@@ -1,4 +1,6 @@
 /* 8009a1b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8009a1b8 */
+/* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h; ground as in
+ * 800431b0. */
 //CPP
 #include "match/ctx.h"
 
