@@ -1,4 +1,5 @@
-/* fn_801ee918 @ 801ee918  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra) */
+/* fn_801ee918 @ 801ee918  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated: Claude Opus 5.5, reviewed and revised with GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the swarm slot as in 801ee68c; the swarm as in 801ee590; the clock as in 801ede30. */
 /* GC 801ef84c forwards the owner to 80053b24 (load +0xbc); 801ef6ac/b4 stores the target and reads its ID; 801eeaf0 takes the low byte of the index. */
 /* 801eeb10 reads owner+0x580; 801ef3cc/d4/e0 reads xyz; 801eea1c/88 passes two pointers to 801ef5e0, whose attached branch stores unset f3 at 801ef640. */
 /* Ring of eight targets (0x1c bytes each, same type as FUN_801ef86c). Every frame: timer -= frame time (clock
@@ -19,7 +20,7 @@ struct V4 : V3 { float w; };
 
 struct Ent {
     char x0[6];
-    u16 x6;
+    u16 uid;
     char x8[0x584 - 8];
 };
 
@@ -28,14 +29,14 @@ struct Me;
 struct Tgt {
     V4 pos;
     Ent *x10;
-    u32 x14;
-    u8 x18;
+    u32 entity_uid;
+    u8 plasma_index;
     u8 b0 : 1;
     u8 b1 : 1;
     u8 b2 : 6;
     Ent *get()
     {
-        if (x10 && x14 != x10->x6)
+        if (x10 && entity_uid != x10->uid)
             x10 = 0;
         return x10;
     }
@@ -43,20 +44,21 @@ struct Tgt {
 
 struct Swarm {
     Tgt t[8];
-    Me *xe0;
-    u8 xe4;
-    u32 xe8;
-    u32 xec;
-    float xf0;
-    u8 xf4;
+    Me *leader;
+    u8 index;
+    u32 steps;
+    u32 hits;
+    float timer;
+    u8 active;
     char xf5[0x108 - 0xf5];
     u8 b108 : 1;
     u8 b108_1 : 7;
 };
 
-struct Clock { float x0, x4; u8 x8; float xc, x10; };
+struct Clock { float now, step; u8 x8; float scale, real; };
 extern Clock D_80360434;
-extern char D_803d6c24[];
+struct Plasma { char data[0x750]; };    /* 801ee590 */
+extern Plasma D_803d6c24[];
 
 extern "C" {
 void FUN_801ef86c(Tgt *t);
@@ -69,45 +71,45 @@ Ent *fn_801ef2d4(Swarm *o, V3 *pos, Me *me);
 void fn_801ef694(Tgt *t, Ent *e, Me *me);
 void fn_801eebd0(Swarm *o);
 void fn_8015a14c(int a, V3 *p, int c);
-void fn_8020182c(char *t);
+void fn_8020182c(Plasma *t);
 void FUN_801ef498(Swarm *o);
 }
 
 extern "C" void fn_801ee918(Swarm *o)
 {
-    o->xf0 -= D_80360434.x4;
+    o->timer -= D_80360434.step;
     for (u8 i = 0; i < 8; i++)
         FUN_801ef86c(&o->t[i]);
-    if (o->xf0 <= 0.0f) {
-        o->xf0 = 0.04f;
-        fn_801ef7fc(&o->t[o->xe4], o->xe0);
-        u8 prev = fn_801ef5a8(o, o->xe4);
+    if (o->timer <= 0.0f) {
+        o->timer = 0.04f;
+        fn_801ef7fc(&o->t[o->index], o->leader);
+        u8 prev = fn_801ef5a8(o, o->index);
         if (!o->t[prev].get())
             o->t[prev].b0 = 0;
         Ent *r;
         if (o->t[prev].x10) {
-            r = fn_801eeb10(o, o->t[prev].x10, o->xe0);
+            r = fn_801eeb10(o, o->t[prev].x10, o->leader);
         } else {
             V4 p;
             fn_801ef5e0(&o->t[prev], &p);
-            r = fn_801ef2d4(o, &p, o->xe0);
+            r = fn_801ef2d4(o, &p, o->leader);
         }
         if (r) {
-            fn_801ef694(&o->t[o->xe4], r, o->xe0);
+            fn_801ef694(&o->t[o->index], r, o->leader);
             o->b108 = 0;
-            o->xec++;
+            o->hits++;
         } else {
             fn_801eebd0(o);
         }
         V4 p2;
-        fn_801ef5e0(&o->t[o->xe4], &p2);
+        fn_801ef5e0(&o->t[o->index], &p2);
         fn_8015a14c(0x41, &p2, 0);
-        o->xe8++;
-        if ((o->xe8 > 100 || o->xec > 50) && o->xf4) {
-            fn_8020182c(D_803d6c24 + 0x750);
-            o->xf4 = 0;
+        o->steps++;
+        if ((o->steps > 100 || o->hits > 50) && o->active) {
+            fn_8020182c(&D_803d6c24[1]);
+            o->active = 0;
         }
-        o->xe4 = fn_801ef5c0(o, o->xe4);
+        o->index = fn_801ef5c0(o, o->index);
     }
     FUN_801ef498(o);
 }

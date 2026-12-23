@@ -1,4 +1,7 @@
-/* 801eccd4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eccd4 */
+/* 801eccd4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eccd4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. yaw_changed is set with every new yaw (8001001c). */
+/* held_projectile (+0x5cc): 800433fc draws the projectile it names in the character's hand; 800495f0 sets it. */
 //CPP
 #include "match/ctx.h"
 
@@ -43,29 +46,29 @@ typedef struct
 typedef struct 
 {
   char p0[0x14];
-  float x14;
-  float x18;
-  float x1c;
+  float pos_x;
+  float pos_y;
+  float pos_z;
   char p20[0x50 - 0x20];
-  float x50;
+  float yaw;
   char p54[0x68 - 0x54];
   M44 x68;
   char pa8[0x188 - 0xa8];
-  P *x188;
-  M44 *x18c;
+  P *skeleton;
+  M44 *bone_matrices;
   char p190[0x1c4 - 0x190];
-  u8 x1c4;
+  u8 yaw_changed;
   char p1c5[0x233 - 0x1c5];
-  BA x233;
+  BA flags233;
   char p234[0x239 - 0x234];
-  BA x239;
+  BA flags239;
   char p23a[0x5cc - 0x23a];
-  int x5cc;
+  int held_projectile;
 } O;
 typedef struct 
 {
   int x0;
-  O *x4;
+  O *owner;
   char p8[0x14 - 8];
   O *x14;
   char p18[4];
@@ -98,12 +101,12 @@ void fn_80204340(void *, int, O *);
 inline static M44 *Bone(O *o, int k)
 {
   u8 i;
-  if (o->x188 == 0)
+  if (o->skeleton == 0)
     return &D_803cc7d0;
-  i = o->x188->b[k];
-  if (i >= o->x188->x4)
-    i = o->x188->b[0];
-  return &o->x18c[i];
+  i = o->skeleton->b[k];
+  if (i >= o->skeleton->x4)
+    i = o->skeleton->b[0];
+  return &o->bone_matrices[i];
 }
 
 inline static void Pos(V4 *v, M44 *m)
@@ -138,31 +141,31 @@ extern "C" void fn_801eccd4(E *e)
   float uw;   /* ORIGINAL READS UNSET VALUE: never written, stored to e->x2c.w and v.w below (fix for PC port) */
   V4 *pp = &p;   /* p and q are accessed only through these pointers */
   V4 *pq = &q;
-  if (e->x14->x233.b1) {
-    fn_80047150(e->x4);
+  if (e->x14->flags233.b1) {
+    fn_80047150(e->owner);
     return;
   }
-  if (e->x14->x239.b5) {
+  if (e->x14->flags239.b5) {
     V4 r;
     O *o;
-    e->x4->x239.b5 = 1;
+    e->owner->flags239.b5 = 1;
     c = *Bone(e->x14, 6);
     c.m[0][3] = sda2_m4978;
     c.m[1][3] = sda2_m4978;
     c.m[2][3] = sda2_m4978;
-    e->x4->x68 = c;
+    e->owner->x68 = c;
     if (!sda13_m7939) {
       Ident(&D_8034c0fc);
       sda13_m7939 = 1;
     }
     a = D_8034c0fc;
-    o = e->x4;
+    o = e->owner;
     Pos(pp, Bone(o, 0));
     {
       V3 t;
-      t.z = (pp->z - o->x1c) + sda2_m4928;
-      t.y = sda2_m4920 + (pp->y - o->x18);
-      t.x = sda2_m4978 + (pp->x - o->x14);
+      t.z = (pp->z - o->pos_z) + sda2_m4928;
+      t.y = sda2_m4920 + (pp->y - o->pos_y);
+      t.x = sda2_m4978 + (pp->x - o->pos_x);
       a.m[0][3] += t.x;
       a.m[1][3] += t.y;
       a.m[2][3] += t.z;
@@ -176,11 +179,11 @@ extern "C" void fn_801eccd4(E *e)
   } else {
     O *o;
     float f;
-    e->x4->x239.b5 = 0;
-    f = e->x14->x50;
-    o = e->x4;
-    if (o->x50 != f) o->x1c4 = 1;
-    o->x50 = f;
+    e->owner->flags239.b5 = 0;
+    f = e->x14->yaw;
+    o = e->owner;
+    if (o->yaw != f) o->yaw_changed = 1;
+    o->yaw = f;
     Pos(&s, Bone(e->x14, 6));
     fn_8001e704(e, &s);
   }
@@ -191,17 +194,17 @@ extern "C" void fn_801eccd4(E *e)
       sda13_m6740 = 10;
       sda13_m673c = 1;
     }
-    Pos(&v, Bone(e->x4, 9));
+    Pos(&v, Bone(e->owner, 9));
     v.w = uw;
     if (e->x20) return;
-    if (fn_800495f0(e->x4, 0x20) != -1) {
-      fn_80204340(D_803af484, 0x8b, e->x4);
-      fn_801b8fc8(D_803c76ec + 0xac4, &v, e->x4, sda13_m7708);
+    if (fn_800495f0(e->owner, 0x20) != -1) {
+      fn_80204340(D_803af484, 0x8b, e->owner);
+      fn_801b8fc8(D_803c76ec + 0xac4, &v, e->owner, sda13_m7708);
       e->x24--;
     }
     e->x1c = e->x24 != 0;
     e->x28 = sda13_m6740;
-    e->x4->x5cc = 0;
+    e->owner->held_projectile = 0;
   } else {
     e->x28--;
   }

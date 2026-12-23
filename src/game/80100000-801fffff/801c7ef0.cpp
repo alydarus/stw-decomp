@@ -1,4 +1,6 @@
-/* 801c7ef0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Act801c7ef0FP1AP1GUcUc */
+/* 801c7ef0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Act801c7ef0FP1AP1GUcUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the entity uid as in
+   character_generated.h; owner, id and target of the activity as in gc_types.h and 801c9b90. */
 //CPP
 #include "match/ctx.h"
 
@@ -10,10 +12,10 @@ typedef struct { char p[0x77]; u8 b0 : 2, m : 2, b4 : 4; } Q310b;
 typedef struct {
     char p[0x14];
     char x14[0xe0 - 0x14];
-    char xe0[0x194 - 0xe0];
-    int x194;
-    f32 x198, x19c, x1a0, x1a4;
-    int x1a8, x1ac;
+    char anim[0x194 - 0xe0];
+    int anim_frame;
+    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
+    int anim_frame_end, anim_id;
     struct F8 f1b0;
     char p1b1[0x22c - 0x1b1];
     f32 x22c;
@@ -25,14 +27,14 @@ typedef struct {
     char p309[0x30c - 0x309];
     struct F8 f30c;
     char p30d[0x310 - 0x30d];
-    Q310b *x310;
+    Q310b *stats;
     char p314[0x31a - 0x314];
-    short x31a;
+    short hp;
     char p31c[0x450 - 0x31c];
-    char x450[0x544 - 0x450];
-    Q544 *x544;
+    char path[0x544 - 0x450];
+    Q544 *order_next;
 } A;
-typedef struct { char p0[6]; u16 x6; } G;
+typedef struct { char p0[6]; u16 uid; } G;
 struct VO {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
@@ -49,8 +51,8 @@ struct Activity {
 };
 /* vtable 0x8032ff00 */
 struct Act801c7ef0 : Activity {
-    G *x10;
-    int x14;
+    G *target;
+    int target_uid;
     f32 x18;
     char p1c[0x28 - 0x1c];
     u8 x28;
@@ -83,18 +85,18 @@ void fn_8008cbc8(void *, int, int);
 void fn_801c87d0(O *);
 }
 static inline void setState(A *p, int s) {
-    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
-    p->x1ac = s;
-    p->x198 = 0.0f;
-    p->x19c = 1.0f;
-    p->x194 = (int)(p->x198 / 0.05f);
+    if (p->f1b0.a0) fn_8007b3ec(p->anim);
+    p->anim_id = s;
+    p->anim_time = 0.0f;
+    p->anim_rate = 1.0f;
+    p->anim_frame = (int)(p->anim_time / 0.05f);
     p->f1b0.a0 = 1;
-    p->x1a0 = p->x198;
-    p->x1a8 = p->x194 + 2;
-    { f32 e = 0.05f * (f32)p->x1a8; p->x1a4 = e - p->x1a0; }
-    FUN_800abb38(p->xe0, p->xe0);
+    p->anim_time_prev = p->anim_time;
+    p->anim_frame_end = p->anim_frame + 2;
+    { f32 e = 0.05f * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
+    FUN_800abb38(p->anim, p->anim);
 }
-Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x34(0), x38(0) {
+Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0), x34(0), x38(0) {
     f3c.a0 = 0;
     x40 = 0;
     a->f30c.a0 = 1;
@@ -102,15 +104,15 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x3
     x28 = 0;
     f2 = 0;
     f1 = 0;
-    x10 = g;
-    if (g) x14 = g->x6;
+    target = g;
+    if (g) target_uid = g->uid;
     if (a->f233.a3) {
         x30 = 10;
     } else {
         fn_801c8300(this);
         u8 hurt = 0;
         if (a->f233.a1 && !a->f233.a3) hurt = 1;
-        if (!hurt) fn_800468e0(a, a->x31a, 0, 0);
+        if (!hurt) fn_800468e0(a, a->hp, 0, 0);
         fn_801c8784(this);
         if (x2c) {
             f3 = 0;
@@ -124,13 +126,13 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x3
         } else {
             fn_801bda40(D_803c8678, a, 0, g, 30.0f);
             if (f && a->f233.a1) {
-                if (a->x1ac == 1 || a->x1ac == 2) x18 = 0.1f * fn_80206100(&sda_m6630) + 0.05f;
+                if (a->anim_id == 1 || a->anim_id == 2) x18 = 0.1f * fn_80206100(&sda_m6630) + 0.05f;
                 else x18 = 0.25f * fn_80206100(&sda_m6630) + 0.2f;
                 x30 = 4;
             } else {
                 fn_801806ac(&x34, fn_8015e8dc(a, 0x1e));
                 if (x38) fn_80180b20(&x34, a->x14);
-                if (f || a->x310->m == 2) {
+                if (f || a->stats->m == 2) {
                     x18 = 0.5f + fn_80206100(&sda_m6630);
                 } else {
                     f32 r = fn_80206100(&sda_m6630);
@@ -140,13 +142,13 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), x10(0), x3
                 if (x18 > 0.0f) {
                     setState(a, 0x17);
                     if (x2c) {
-                        fn_8008cbc8(a->x450, x2c->f98(), 0);
+                        fn_8008cbc8(a->path, x2c->f98(), 0);
                         x30 = 2;
                     } else {
                         x30 = 0;
                     }
                     fn_801c87d0(this);
-                    a->x544->f54.a3 = 1;
+                    a->order_next->f54.a3 = 1;
                 } else {
                     x18 = 0.25f * fn_80206100(&sda_m6630);
                     x30 = 4;

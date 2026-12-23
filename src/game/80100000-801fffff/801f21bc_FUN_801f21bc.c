@@ -1,11 +1,12 @@
-/* FUN_801f21bc @ 801f21bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_801f21bc @ 801f21bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-M2C_UNK fn_801f21fc();
-M2C_UNK fn_801f23f8(char *);
+typedef struct CameraOrbit { char p0[0x184]; u8 x184; } CameraOrbit;    /* set and cleared by 801f21fc */
+void fn_801f21fc();
+void fn_801f23f8(CameraOrbit *);
 
-void fn_801f21bc(char *arg0) {
+void fn_801f21bc(CameraOrbit *orbit) {
     fn_801f21fc();
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x184) != 0) {
-        fn_801f23f8(arg0);
+    if (orbit->x184 != 0) {
+        fn_801f23f8(orbit);
     }
 }

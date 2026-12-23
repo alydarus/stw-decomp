@@ -1,12 +1,13 @@
-/* 801d7448 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d7448 */
+/* 801d7448 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d7448; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p[4]; int n; char p8[0x624 - 8]; u8 b624; } C;
-typedef struct { char p[0x188]; C *x188; char *x18c; } E;
+typedef struct { char p[0x188]; C *skeleton; char *bone_matrices; } E;
 extern float D_803cc298[];
 static inline float *mtx(E *e) {
-    if (e->x188 == 0) return D_803cc298;{ __typeof__(e->x188) vc10; 
-    return (float *)(e->x18c + (((vc10 = e->x188)->b624 < vc10->n ? e->x188->b624 : e->x188->b624) << 6));
+    if (e->skeleton == 0) return D_803cc298;{ __typeof__(e->skeleton) vc10; 
+    return (float *)(e->bone_matrices + (((vc10 = e->skeleton)->b624 < vc10->n ? e->skeleton->b624 : e->skeleton->b624) << 6));
 }}
 int fn_801d7448(void *unused, E *a, E *b, float r) {
     float *m;

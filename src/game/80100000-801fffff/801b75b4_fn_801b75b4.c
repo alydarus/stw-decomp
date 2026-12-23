@@ -1,4 +1,4 @@
-/* fn_801b75b4 @ 801b75b4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801b75b4 @ 801b75b4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    AI-generated. Clean rewrite of the catalogued source (repeated typedef blocks, chained zero stores). Records
    one frame of a 10-entry matrix trail: takes the shot's bone matrix (bone map at +0x188/+0x624, 0x40-byte
    matrices at +0x18c, D_803c76ac when there is no map), the offset of the shot from the bone (zero when `still`),
@@ -15,8 +15,8 @@ typedef struct Mtx44 { f32 m[4][4]; } Mtx44;
 typedef struct Rig {
     char p0[4];
     int count;
-    char p8[0x5a4 - 8];
-    u8 lookup[0x80 + 0x23];
+    char p8[0x624 - 8];
+    u8 bone_map[0x23];      /* skeleton_generated.h */
 } Rig;
 typedef struct Body {
     char p0[0x188];
@@ -44,7 +44,7 @@ typedef struct Trail {
 
 extern Mtx44 D_803c76ac[];
 Mtx44 *FUN_800e1d28(Mtx44 *m);
-Mtx44 *fn(Mtx44 *m, f32 a, f32 b, f32 c);
+Mtx44 *fn_801bcda0(Mtx44 *m, f32 a, f32 b, f32 c);
 void Matrix_multiply(Mtx44 *out, const Mtx44 *a, const Mtx44 *b);
 
 static inline Mtx44 *bone_of(Body *b, int j)
@@ -53,8 +53,8 @@ static inline Mtx44 *bone_of(Body *b, int j)
     u8 k;
     if (!r) return D_803c76ac;
     k = (s8)j;
-    if ((s8)j < 0x23) k = (r->lookup + 0x80)[(s8)j];
-    if (k >= r->count) k = r->lookup[0x80];
+    if ((s8)j < 0x23) k = r->bone_map[(s8)j];
+    if (k >= r->count) k = r->bone_map[0];
     return &b->bones[k];
 }
 
@@ -84,7 +84,7 @@ void fn_801b75b4(Trail *t, const Shot *s, u8 still)
     rot.m[1][3] = 0.0f;
     rot.m[2][3] = 0.0f;
     FUN_800e1d28(&rot);
-    fn(&turn, s->yaw, s->pitch, 0.0f);
+    fn_801bcda0(&turn, s->yaw, s->pitch, 0.0f);
     turn.m[0][3] += dx;
     turn.m[1][3] += dy;
     turn.m[2][3] += dz;

@@ -1,13 +1,15 @@
-/* fn801f3184 @ 801f3184  EXACT GC/2.7 -O4,s -str pool (worker H2) */
+/* fn801f3184 @ 801f3184  EXACT GC/2.7 -O4,s -str pool (worker H2); polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-void fn_80167e4c(char *a, s32 b);
-void fn_801f3184(char *p, const char *s) {
-    *(u8 *)(p + 0x98) = 1;
-    *(u8 *)(p + 0x99) = 0;
-    *(f32 *)(p + 0x9c) = *(const f32 *)(s + 0);
-    *(f32 *)(p + 0xa0) = *(const f32 *)(s + 4);
-    *(f32 *)(p + 0xa4) = *(const f32 *)(s + 8);
-    *(f32 *)(p + 0xa8) = *(const f32 *)(s + 0xc);
-    fn_80167e4c(p + 0x98, 2);
+#include "match/s90_block.h"
+typedef struct { f32 x, y, z, w; } V4;
+typedef struct { char p0[0x98]; S90 block; } Camera;
+void fn_80167e4c(S90 *, s32);
+void fn_801f3184(Camera *camera, const V4 *pos) {
+    camera->block.x0 = 1;
+    camera->block.x1 = 0;
+    camera->block.x4[0] = pos->x;
+    camera->block.x4[1] = pos->y;
+    camera->block.x4[2] = pos->z;
+    camera->block.x4[3] = pos->w;
+    fn_80167e4c(&camera->block, 2);
 }

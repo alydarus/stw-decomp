@@ -1,11 +1,14 @@
-/* 801bea48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bea48 */
+/* 801bea48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bea48; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
+   named as in character_generated.h and health_generated.h. */
+/* user, state and start as in 801bebd4, which waits delay seconds from start. */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 extern struct { char p[0x40]; float x40; } D_8035b330;
-struct T { char p[0xc4]; int xc4; };
-struct TT { char p[0xbc]; void *xbc; char q[0xc4 - 0xc0]; int xc4; };
+struct T { char p[0xc4]; int char_type; };
+struct TT { char p[0xbc]; void *progress; char q[0xc4 - 0xc0]; int char_type; };
 struct VO {
     virtual void a0();
     virtual void a1();
@@ -57,20 +60,20 @@ extern "C" void fn_800570c0(void *);
 extern "C" void fn_80066f40(void *, int, void *);
 extern "C" void fn_80066840(void *);
 struct O {
-    char p[0x78]; int x78; char q[4]; int x80; char r[0x9c - 0x84]; TT *x9c; unsigned xa0; float xa4; char s[4]; u8 xac; 
+    char p[0x78]; int x78; char q[4]; int x80; char r[0x9c - 0x84]; TT *user; unsigned state; float start; char s[4]; u8 xac; 
 };
 extern "C" void fn_801bea48(O *o, VO *a, u8 b) {
     TT *t;
-    if (o->xa0 != 0 || !fn_80066434()) return;
+    if (o->state != 0 || !fn_80066434()) return;
     t = a->g();
-    if (t->xc4 == 0) {
-        int k = fn_800570d0(t->xbc) ? (o->x78 == 11) : (o->x78 == 10);
+    if (t->char_type == 0) {
+        int k = fn_800570d0(t->progress) ? (o->x78 == 11) : (o->x78 == 10);
         if (k) { fn_80066f40(&D_8035b330, o->x80, t); return; }
     }
-    if (o->x78 == 10) fn_800570c0(t->xbc);
-    o->x9c = t;
+    if (o->x78 == 10) fn_800570c0(t->progress);
+    o->user = t;
     o->xac = b;
-    o->xa4 = D_8035b330.x40;
-    o->xa0 = 1;
+    o->start = D_8035b330.x40;
+    o->state = 1;
     fn_80066840(o);
 }

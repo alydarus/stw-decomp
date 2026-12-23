@@ -1,11 +1,16 @@
-/* FUN_801e5888 @ 801e5888  EXACT GC/2.7 -O4,s (passthru [(0, 0), 'bitf']) - worker B */
+/* FUN_801e5888 @ 801e5888  EXACT GC/2.7 -O4,s (passthru [(0, 0), 'bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-struct BF28 { char pad[40]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-M2C_UNK state_cleanup_by_type();
+typedef struct Charge {     /* 801e5bd8, 801e58d0 */
+    char p0[0x1c];
+    s32 group;              /* -1: none */
+    char p20[8];
+    u8 on : 1, b1 : 1, nearList : 1, b3 : 1, started : 1, grows : 1, shows : 1, b7 : 1;
+} Charge;
+void state_cleanup_by_type();
 
-void fn_801e5888(char *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x1C) != -1) {
+void fn_801e5888(Charge *charge) {
+    if (charge->group != -1) {
         state_cleanup_by_type();
     }
-    ((struct BF28 *)arg0)->b3 = 0;
+    charge->b3 = 0;
 }

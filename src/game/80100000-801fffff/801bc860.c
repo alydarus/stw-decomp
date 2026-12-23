@@ -1,9 +1,10 @@
-/* 801bc860 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bc860 */
+/* 801bc860 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801bc860; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Group of projectiles.cpp: sprite pools named as in 801bb320, the trail behind them as in 801badd0; next is a ring index there. */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned int u32;
-typedef struct { u32 x0; int x4; int x8; void *xc; } P;
-typedef struct { P x0; P x10; char x20[0x58 - 0x20]; P x58; int x68; u32 x6c; int x70; int x74; void *x78; int x7c; char x80[0x40 * 10]; } O;
+typedef struct { u32 count; int kind; int used; void *sprites; } P;
+typedef struct { P pool; P pool2; char x20[0x58 - 0x20]; P pool3; int next3; u32 trail_count; int trail_kind; int trail_used; void *trail_sprites; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void fn_800da704(void);
@@ -24,42 +25,42 @@ static const char *pixelFormatName[18] = {
 O *fn_801bc860(O *o) {
     u32 i;
     u32 n;
-    o->x0.x0 = 0x28;
-    o->x0.x4 = 1;
-    o->x0.x8 = 0;
-    o->x0.xc = 0;
-    n = o->x0.x0;
-    o->x0.xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
-    for (i = 0; i < o->x0.x0; i++) {
+    o->pool.count = 0x28;
+    o->pool.kind = 1;
+    o->pool.used = 0;
+    o->pool.sprites = 0;
+    n = o->pool.count;
+    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    for (i = 0; i < o->pool.count; i++) {
     }
-    o->x10.x0 = 2;
-    o->x10.x4 = 3;
-    o->x10.x8 = 0;
-    o->x10.xc = 0;
-    n = o->x10.x0;
-    o->x10.xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
-    for (i = 0; i < o->x10.x0; i++) {
+    o->pool2.count = 2;
+    o->pool2.kind = 3;
+    o->pool2.used = 0;
+    o->pool2.sprites = 0;
+    n = o->pool2.count;
+    o->pool2.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    for (i = 0; i < o->pool2.count; i++) {
     }
     fn_801bcaf0(o->x20, 0, 0x28);
-    o->x58.x0 = 10;
-    o->x58.x4 = 0;
-    o->x58.x8 = 0;
-    o->x58.xc = 0;
-    n = o->x58.x0;
-    o->x58.xc = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
-    for (i = 0; i < o->x58.x0; i++) {
+    o->pool3.count = 10;
+    o->pool3.kind = 0;
+    o->pool3.used = 0;
+    o->pool3.sprites = 0;
+    n = o->pool3.count;
+    o->pool3.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    for (i = 0; i < o->pool3.count; i++) {
     }
-    o->x68 = 0;
-    o->x6c = 10;
-    o->x70 = 0;
-    o->x74 = 0;
-    o->x78 = 0;
-    n = o->x6c;
-    o->x78 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
-    for (i = 0; i < o->x6c; i++) {
+    o->next3 = 0;
+    o->trail_count = 10;
+    o->trail_kind = 0;
+    o->trail_used = 0;
+    o->trail_sprites = 0;
+    n = o->trail_count;
+    o->trail_sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    for (i = 0; i < o->trail_count; i++) {
     }
-    o->x7c = 0;
-    __construct_array(o->x80, fn_801bcf08, 0, 0x40, 10);
+    o->trail_next = 0;
+    __construct_array(o->trail_mtx, fn_801bcf08, 0, 0x40, 10);
     D_803c8514[15] = 1.0f;
     D_803c8514[10] = 1.0f;
     D_803c8514[5] = 1.0f;

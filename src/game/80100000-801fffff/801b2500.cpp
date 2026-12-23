@@ -1,4 +1,6 @@
-/* 801b2500 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b2500 */
+/* 801b2500 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b2500; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Projectile (O), emitter (M), sound (H) and voice (R) named as in the constructor 801bb320 of the same file. incoming (+0x5fd) is
+   raised by 80040aac for the target of a new projectile; failed_count (+0x5fe) as in 801d3c24. GX is the PowerState (power_state.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -10,9 +12,9 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { float x, y, z; } V3;
 typedef struct H H;
-typedef struct { void *x0; char p4[0x78 - 4]; H *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } R;
-struct H { u32 x0; void *x4; u8 b80 : 1; u8 r8 : 7; R **xc; };
-typedef struct { char p[0x14]; float x14; char p18[4]; float x1c; char p20[0xc0-0x20]; struct GX *xc0; char pc4[0x5fd-0xc4]; u8 x5fd; u8 x5fe; } P44;
+typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
+struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
+typedef struct { char p[0x14]; float x; char p18[4]; float z; char p20[0xc0-0x20]; struct GX *power; char pc4[0x5fd-0xc4]; u8 incoming; u8 failed_count; } P44;
 struct O;
 struct P40 {
     virtual void d0();
@@ -89,12 +91,12 @@ struct P40 {
 struct V4;
 typedef struct O O;
 struct O {
-    float x0; float x4; float x8; float xc; float x10; float x14; float x18; char p1c[4]; float x20; float x24; float x28; float x2c; O *x30; O *x34; char p38[0x40 - 0x38]; P40 *x40; P44 *x44; char p48[0x4c - 0x48];
-    H x4c; H *x5c; int x60;
-    u8 b80 : 1; u8 b40 : 1; u8 r64 : 3; u8 b4 : 1; u8 r64b : 2;
-    char p65[0x68 - 0x65]; int x68; char p6c[0x70 - 0x6c]; int x70; s8 x74;
+    float x; float y; float z; float w; float vel_x; float vel_y; float vel_z; char p1c[4]; float prev_x; float prev_y; float prev_z; float prev_w; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; P44 *unit; char p48[0x4c - 0x48];
+    H sound; H *sound2; int kind;
+    u8 alt : 1; u8 b40 : 1; u8 r64 : 3; u8 landed : 1; u8 r64b : 2;
+    char p65[0x68 - 0x65]; int state; char p6c[0x70 - 0x6c]; int effect; s8 slot;
 };
-typedef struct { char p0[0x34]; O *x14; O *x18; int x1c; char p40[0x58 - 0x40]; char x58[0x14]; char x6c[4]; } M;
+typedef struct { char p0[0x34]; O *free; O *list; int live; char p40[0x58 - 0x40]; char x58[0x14]; char x6c[4]; } M;
 extern char D_8038d9e0[];
 extern int sda13_m6a54;
 extern int sda13_m6948;
@@ -112,14 +114,14 @@ void fn_800714f0(int, O *, int, V3 *, float, int, int, int);
 }
 static inline u8 Valid(H *h) {
     u8 ok;
-    if (!h->b80) {
+    if (!h->on) {
         ok = 0;
-    } else if (h->xc) {
-        R *r = *h->xc;
-        u32 id = h->x0;
+    } else if (h->voice) {
+        R *r = *h->voice;
+        u32 id = h->id;
         ok = 0;
-        if (h == r->x78 && id == r->x84) {
-            if (r->x82 != 0 || (r->x0 != 0 && fn_80264810(r))) ok = 1;
+        if (h == r->owner && id == r->handle) {
+            if (r->busy != 0 || (r->stream != 0 && fn_80264810(r))) ok = 1;
         }
     } else {
         ok = 0;
@@ -137,7 +139,7 @@ struct V4 {
     V4(float X, float Y, float Z) { x = X; y = Y; z = Z; }
     V4 operator+(const V4 &b) const { return V4(x + b.x, y + b.y, z + b.z); }
 };
-struct GX { char p0[0x1a]; s16 x1a; char p1c[4]; int x20; char p24[0x80 - 0x24]; char x80[4]; };
+struct GX { char p0[0x1a]; s16 rage; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
 typedef struct { V4 pos; char p10[8]; s16 x18; char p1a[2]; u32 x1c; } Out;
 typedef struct { char p0[0x10]; u8 x10; char p11[0x20 - 0x11]; } Ent;
 typedef struct { Ent *p; u32 n; } Arr;
@@ -173,48 +175,35 @@ static inline u8 Get(Arr *a, int i) {
     else r = ((u8 *)a->p)[i * 0x20 + 0x10];
     return r;
 }
-#define SCORE(o) if (o->x44 && o->x40->g()) { P44 *q = o->x44; P44 *r = o->x40->g(); float dx, dz, dx2, dz2; dz = r->x14 - q->x14; dz2 = r->x14 - o->x0; dx = r->x1c - q->x1c; dx2 = r->x1c - o->x8; if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->x5fe++; }
-static inline void Score(O *o) {
-    if (o->x44 && o->x40->g()) {
-        P44 *q = o->x44;
-        P44 *r = o->x40->g();
-        float dx, dz, dx2, dz2;
-        dz = r->x14 - q->x14;
-        dz2 = r->x14 - o->x0;
-        dx = r->x1c - q->x1c;
-        dx2 = r->x1c - o->x8;
-        if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->x5fe++;
-    }
-}
 static inline void Drop(O *o) {
-    if (o->x4c.x4 && Valid(&o->x4c)) fn_8018109c(&o->x4c);
-    if (o->x5c && o->x5c->x4 && Valid(o->x5c)) fn_8018109c(o->x5c);
-    o->b4 = 0;
+    if (o->sound.range && Valid(&o->sound)) fn_8018109c(&o->sound);
+    if (o->sound2 && o->sound2->range && Valid(o->sound2)) fn_8018109c(o->sound2);
+    o->landed = 0;
 }
 extern "C" void fn_801b2500(O *o, int w) {
     float f;
     V4 d;
     V4 t;
     Out out;
-    d = V4(o->x0 - o->x20, o->x4 - o->x24, o->x8 - o->x28);
-    if (fn_800876a8(w, &o->x20, &d, &out, 1, 0.0f)) {
+    d = V4(o->x - o->prev_x, o->y - o->prev_y, o->z - o->prev_z);
+    if (fn_800876a8(w, &o->prev_x, &d, &out, 1, 0.0f)) {
         Drop(o);
-        o->x68 = 4;
-        if (o->b80) {
-            if (fn_80194268(sda13_m6a54, o->x70)) fn_80194014(sda13_m6a54, &o->x70, 1);
+        o->state = 4;
+        if (o->alt) {
+            if (fn_80194268(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
             fn_80221e24(sda13_m69c0, o);
         }
-        o->x0 = out.pos.x;
-        o->x4 = out.pos.y;
-        o->x8 = out.pos.z;
-        o->xc = out.pos.w;
-        if (o->x60 == 1) {
+        o->x = out.pos.x;
+        o->y = out.pos.y;
+        o->z = out.pos.z;
+        o->w = out.pos.w;
+        if (o->kind == 1) {
             switch (out.x1c) {
             case 0:
             case 6:
                 fn_80221bcc(sda13_m69c0, o);
                 fn_8015a14c(0, o, 3);
-                o->x68 = 7;
+                o->state = 7;
                 break;
             case 1:
             case 7:
@@ -225,7 +214,7 @@ extern "C" void fn_801b2500(O *o, int w) {
             case 8:
                 fn_80221cac(sda13_m69c0, o);
                 fn_8015a14c(0, o, 2);
-                o->x68 = 7;
+                o->state = 7;
                 break;
             case 3:
             case 4:
@@ -236,59 +225,77 @@ extern "C" void fn_801b2500(O *o, int w) {
             case 10:
                 fn_80221bcc(sda13_m69c0, o);
                 fn_8015a14c(0, o, 5);
-                o->x68 = 7;
+                o->state = 7;
                 break;
             case 12:
-                o->x68 = 0;
-                *(V4 *)&o->x0 = *(V4 *)&o->x20 + d;
-                o->b80 = 1;
-                if (o->x70 == -1) o->x70 = fn_80194e68(sda13_m6a54, o, 2);
+                o->state = 0;
+                *(V4 *)&o->x = *(V4 *)&o->prev_x + d;
+                o->alt = 1;
+                if (o->effect == -1) o->effect = fn_80194e68(sda13_m6a54, o, 2);
                 break;
             case 13:
-                o->x68 = 0;
-                *(V4 *)&o->x0 = *(V4 *)&o->x20 + d;
-                o->x18 = 0.0f;
-                o->x14 = 0.0f;
-                o->x10 = 0.0f;
+                o->state = 0;
+                *(V4 *)&o->x = *(V4 *)&o->prev_x + d;
+                o->vel_z = 0.0f;
+                o->vel_y = 0.0f;
+                o->vel_x = 0.0f;
                 break;
             }
         }
-        if (Get(&sda13_m70d8, out.x18)) o->x68 = 7;
-        if (o->x44 && Is34(o->x68) && o->x40->g()) {
-            P44 *q = o->x44;
-            P44 *r = o->x40->g();
+        if (Get(&sda13_m70d8, out.x18)) o->state = 7;
+        if (o->unit && Is34(o->state) && o->owner->g()) {
+            P44 *q = o->unit;
+            P44 *r = o->owner->g();
             float dx, dz, dx2, dz2;
-            dz = r->x14 - q->x14;
-            dz2 = r->x14 - o->x0;
-            dx = r->x1c - q->x1c;
-            dx2 = r->x1c - o->x8;
-            if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->x5fe++;
+            dz = r->x - q->x;
+            dz2 = r->x - o->x;
+            dx = r->z - q->z;
+            dx2 = r->z - o->z;
+            if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
         }
     }
-    if (o->x68 == 0) {
+    if (o->state == 0) {
         fn_80071978(sda13_m7538, o, &f);
-        if (o->x4 < f) {
-            o->x68 = 3;
-            o->x4 = f;
-            SCORE(o);
+        if (o->y < f) {
+            o->state = 3;
+            o->y = f;
+            if (o->unit && o->owner->g()) {
+                P44 *q = o->unit;
+                P44 *r = o->owner->g();
+                float dx, dz, dx2, dz2;
+                dz = r->x - q->x;
+                dz2 = r->x - o->x;
+                dx = r->z - q->z;
+                dx2 = r->z - o->z;
+                if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
+            }
         }
     }
-    if (o->x68 == 0) {
-        Q *p = fn_8006ea44(w, o, o->b80);
+    if (o->state == 0) {
+        Q *p = fn_8006ea44(w, o, o->alt);
         if (p) {
-            if (p->h(o->x40, 1, o->b80, o)) o->x68 = 7;
-            SCORE(o);
+            if (p->h(o->owner, 1, o->alt, o)) o->state = 7;
+            if (o->unit && o->owner->g()) {
+                P44 *q = o->unit;
+                P44 *r = o->owner->g();
+                float dx, dz, dx2, dz2;
+                dz = r->x - q->x;
+                dz2 = r->x - o->x;
+                dx = r->z - q->z;
+                dx2 = r->z - o->z;
+                if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
+            }
         }
     } else {
         Drop(o);
     }
-    if (o->x68 != 0 && o->b40) {
+    if (o->state != 0 && o->b40) {
         GX *g;
-        P44 *pp = o->x40->g();
-        t = V4(o->x20 - o->x0, o->x24 - o->x4, o->x28 - o->x8);
-        g = pp->xc0;
-        if (g->x1a >= 100) {
-            fn_801ee68c(g->x80, &o->x20, g->x20, &t);
+        P44 *pp = o->owner->g();
+        t = V4(o->prev_x - o->x, o->prev_y - o->y, o->prev_z - o->z);
+        g = pp->power;
+        if (g->rage >= 100) {
+            fn_801ee68c(g->swarm, &o->prev_x, g->owner, &t);
             fn_801edaac(g, 100);
         }
     }

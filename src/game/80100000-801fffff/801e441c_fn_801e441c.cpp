@@ -1,4 +1,4 @@
-/* fn_801e441c @ 801e441c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* fn_801e441c @ 801e441c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    AI-generated. Clean rewrite of the catalogued target pick (no 36 padding virtuals). Walks the entity
    manager at 8035b330 (first / get / next: 8006aeb4, 8006aefc, 8006aed8) and keeps the pickup of kind 1..3
    or 7..9 whose age (+0x50, unsigned) reaches the minimum and whose position is nearest to the leader;
@@ -12,6 +12,7 @@
      dz in f2 (801e4514, 801e451c); computed in the caller, or x, y, z, they land in f3/f1 or f5/f1.
    - .sdata2 (checked by hand): 1e30f r2-0x4a68, 0.75f r2-0x4a64, 0.1f r2-0x4ab0, 0.5f r2-0x4a9c.
    80177f3c installs the entity base and 80177f74 the pickup vtable 8032e05c. 8017af88 and 8017afdc tag integer handles; 8017b100 resolves the two tags. */
+/* Names: the power state as in power_state.h. */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 
@@ -32,7 +33,7 @@ struct Pickup : Class_v80316cf0 {
     char p2c[0x50 - 0x2c];
     u32 age;
 };
-struct Wave { char p0[0x18]; s16 x18, x1a; };
+struct Wave { char p0[0x18]; s16 max_rage, rage; };
 struct Leader { char p0[0x14]; V pos; char p24[0xc0 - 0x24]; Wave *wave; };
 struct Aim {
     char p0[0x2c];
@@ -60,7 +61,7 @@ Pickup *fn_801e441c(Aim *a)
     u32 it;
     Pickup *found = 0;
     u32 min_age;
-    if (w->x1a == w->x18) {
+    if (w->rage == w->max_rage) {
         min_age = (u32)(0.75f * sda_m8000);
     } else {
         min_age = (u32)(0.1f * sda_m8000);

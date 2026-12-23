@@ -1,4 +1,6 @@
-/* 801ccf10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP5OwnerPC2V4 */
+/* 801ccf10 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP5OwnerP5OwnerPC2V4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. yaw_changed is set with
+   every new yaw (8001001c). */
 //CPP
 #include "match/ctx.h"
 
@@ -8,15 +10,15 @@ struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1
 struct Tm { char d[0x10]; };
 struct V4 { float x, y, z, w; };
 struct Owner {
-    char p0[6]; unsigned short h6; char p8[0x14 - 8]; V4 v; V4 v24; char pad[0x44 - 0x34]; unsigned char x44; char pad45[0x50 - 0x45]; float x50; char pad54[0x58 - 0x54]; float x58, x5c, x60; char pad64[0xbc - 0x64];
-    B8 *xbc; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; int xc4; char padc8[0xe0 - 0xc8];
-    Tm tm; char pad2[0x188 - 0xf0]; char *x188; char *x18c; char pad2b[0x194 - 0x190];
-    int n; float x198; float x19c; float x1a0; float x1a4; int n2; int state; B8 f1b0;
-    char pad3[0x1c4 - 0x1b1]; unsigned char x1c4; char pad3b[0x232 - 0x1c5]; unsigned char x232;
-    B8 f233; B8 f234; B8 f235; B8 f236; char x237, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
+    char p0[6]; unsigned short h6; char p8[0x14 - 8]; V4 v; V4 v24; char pad[0x44 - 0x34]; unsigned char phys_enabled; char pad45[0x50 - 0x45]; float yaw; char pad54[0x58 - 0x54]; float x58, x5c, x60; char pad64[0xbc - 0x64];
+    B8 *progress; struct C0 { char p[0x1d]; unsigned char b1d; } *power; int char_type; char padc8[0xe0 - 0xc8];
+    Tm tm; char pad2[0x188 - 0xf0]; char *skeleton; char *bone_matrices; char pad2b[0x194 - 0x190];
+    int n; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int n2; int state; B8 f1b0;
+    char pad3[0x1c4 - 0x1b1]; unsigned char yaw_changed; char pad3b[0x232 - 0x1c5]; unsigned char alliance_group;
+    B8 f233; B8 f234; B8 f235; B8 f236; char kill_flag, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
     unsigned char x240; char pad5[0x2e4 - 0x241]; V4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
-    struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; char p2c[0x77 - 0x2c]; unsigned char hi : 2, mid : 2, rank : 2, lo : 2; B8 x78; } *x310; char p314[0x31a - 0x314]; short x31a; char pad7[0x4fa - 0x31c]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
-    void *x544; void *x548; char pad7c[0x5b4 - 0x54c]; void *x5b4; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
+    struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; char p2c[0x77 - 0x2c]; unsigned char hi : 2, mid : 2, rank : 2, lo : 2; B8 x78; } *stats; char p314[0x31a - 0x314]; short hp; char pad7[0x4fa - 0x31c]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
+    void *order_next; void *combat_mgr; char pad7c[0x5b4 - 0x54c]; void *x5b4; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
 extern void stop(Tm *);
 extern void start(Tm *, Tm *);
@@ -29,14 +31,14 @@ struct Activity {
 static inline void Play(Owner *o, int anim, float start_t, int ahead) {
     if (o->f1b0.b0) stop(&o->tm);
     o->state = anim;
-    o->x198 = start_t;
-    o->x19c = 1.0f;
-    o->n = (int)(o->x198 / 0.05f);
+    o->anim_time = start_t;
+    o->anim_rate = 1.0f;
+    o->n = (int)(o->anim_time / 0.05f);
     o->f1b0.b0 = 1;
-    o->x1a0 = o->x198;
+    o->anim_time_prev = o->anim_time;
     o->n2 = o->n + ahead;
     float end = 0.05f * (float)o->n2;
-    o->x1a4 = end - o->x1a0;
+    o->anim_frame_err = end - o->anim_time_prev;
     start(&o->tm, &o->tm);
 }
 struct B8i { bool b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
@@ -67,7 +69,7 @@ D_8032fe9c::D_8032fe9c(Owner *o, Owner *t, const V4 *v) : Activity(o, 0x1a) {
     if (t) {
         x24 = t->h6;
     }
-    if (o->xc4 == 9) {
+    if (o->char_type == 9) {
         fn_80204340(D_803af484, 0x7e, o);
     }
     {
@@ -91,7 +93,7 @@ D_8032fe9c::D_8032fe9c(Owner *o, Owner *t, const V4 *v) : Activity(o, 0x1a) {
     o->f30c.b1 = 1;
     o->f236.b2 = 0;
     o->f236.b5 = 1;
-    switch (o->x310->rank) {
+    switch (o->stats->rank) {
     case 3:
         o->f5d0.b7 = 1;
     case 2:
@@ -119,7 +121,7 @@ D_8032fe9c::D_8032fe9c(Owner *o, Owner *t, const V4 *v) : Activity(o, 0x1a) {
     }
     if (k) {
         go();
-    } else if (o->xc4 == 9) {
+    } else if (o->char_type == 9) {
         x40 = 25.132742f;
     } else {
         x40 = 6.2831855f;

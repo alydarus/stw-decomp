@@ -1,4 +1,7 @@
-/* FUN_801cb2bc @ 801cb2bc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra, from the public context draft) */
+/* FUN_801cb2bc @ 801cb2bc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra, from the public context draft); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the skeleton as in
+   skeleton_generated.h; owner and id of the activity as in gc_types.h; the combat manager by its use in 801e3e8c
+   (message ring, frame time, modules). */
 /* Xbox pair 0x6c9e0: d = e->pos - p (0x1ad760), d2 = d.mag2() (0x1ad530), thresholds, d.normalize() (0x1ad8b0), then the XZ dot, as in the exact twin 801ca6f4. */
 /* The cell query takes the radius immediately after the position (Xbox 0x6ca8b stores it between the list and the position), as declared in 801ca6f4. */
 /* Callees declared as the binary shows (issue #14): 80127128 reads its argument at +0x24/+0x3c; 80134e9c reads r3 at +0x24/+0x5c, stores r4 at +0x5c and f1 at +0x80. */
@@ -22,22 +25,22 @@ typedef struct K { char p0[0xc0]; void *xc0; } K;
 struct E;
 struct Control { char p0[0x5c]; E *x5c; char p60[5]; F8 x65; char p66[0x80 - 0x66]; f32 x80; };
 struct State;
-typedef struct R { u8 x0; char p1[0xfc - 1]; K *xfc; char p100[4]; State *x104; Control *x108; } R;
-typedef struct Ai { char p0[4]; int x4; char p8[0x624 - 8]; s8 x624; char p625[0x62d - 0x625]; u8 x62d; } Ai;
+typedef struct R { u8 x0; char p1[0xfc - 1]; K *character; char p100[4]; State *navigator; Control *steering; } R;
+typedef struct Ai { char p0[4]; int bone_count; char p8[0x624 - 8]; s8 bone_map; char p625[0x62d - 0x625]; u8 x62d; } Ai;
 typedef struct Mx { f32 m[4][4]; } Mx;
 typedef struct E {
     char p0[0x14]; V3 pos;
-    char p20[0x50 - 0x20]; f32 x50;
-    char p54[0xc4 - 0x54]; int xc4;
-    char pc8[0x188 - 0xc8]; Ai *x188; Mx *x18c;
-    char p190[0x232 - 0x190]; u8 x232; F8 x233;
-    char p234[0x30c - 0x234]; F8 x30c;
-    char p30d[0x31a - 0x30d]; short x31a;
-    char p31c[0x548 - 0x31c]; R *x548;
+    char p20[0x50 - 0x20]; f32 yaw;
+    char p54[0xc4 - 0x54]; int char_type;
+    char pc8[0x188 - 0xc8]; Ai *skeleton; Mx *bone_matrices;
+    char p190[0x232 - 0x190]; u8 alliance_group; F8 flags233;
+    char p234[0x30c - 0x234]; F8 state30c;
+    char p30d[0x31a - 0x30d]; short hp;
+    char p31c[0x548 - 0x31c]; R *combat_mgr;
     char p54c[0x61c - 0x54c]; struct E *x61c;
 } E;
 typedef struct Cell { char p0[0x100]; E *x100; } Cell;
-typedef struct O { char p0[4]; E *x4; char p8[0x28 - 8]; f32 x28; } O;
+typedef struct O { char p0[4]; E *owner; char p8[0x28 - 8]; f32 x28; } O;
 extern u32 D_8038ca98[];
 static inline unsigned ally(int a, int b) { return (1u << a) & D_8038ca98[(u8)b]; }
 extern s8 sda_m68d4;
@@ -58,14 +61,14 @@ static inline s8 cur(Ai *ai) {
         k = 0;
     } else {
         k = ai->x62d;
-        if (k >= ai->x4) k = ai->x624;
+        if (k >= ai->bone_count) k = ai->bone_map;
     }
     return k;
 }
 static inline u8 friendly(E *e, E *me) {
-    if (!ally(e->x232, me->x232)) {
-        if (e->xc4 == 0x2a) return 0;
-        if (!e->x30c.a0 && e->x31a > 100) return 0;
+    if (!ally(e->alliance_group, me->alliance_group)) {
+        if (e->char_type == 0x2a) return 0;
+        if (!e->state30c.a0 && e->hp > 100) return 0;
     }
     return 1;
 }
@@ -86,17 +89,17 @@ extern "C" u8 FUN_801cb2bc(O *o) {
     int n;
     u8 i;
     n = 0;
-    a = o->x4;
-    if (a->x31a < 100) n = 3;
-    ang = a->x50;
+    a = o->owner;
+    if (a->hp < 100) n = 3;
+    ang = a->yaw;
     s = cos(ang);
     c = sin(ang);
     fx = rx(0.0f, 1.0f, s, c);
     fz = rz(0.0f, 1.0f, s, c);
-    a = o->x4;
+    a = o->owner;
     {
-        Mx *m0 = a->x18c;
-        Ai *ai = a->x188;
+        Mx *m0 = a->bone_matrices;
+        Ai *ai = a->skeleton;
         mx = &m0[cur(ai)];
     }
     px = mx->m[0][3];
@@ -108,7 +111,7 @@ extern "C" u8 FUN_801cb2bc(O *o) {
     }
     ang = sda_m68d8;
     {
-        f32 a50 = a->x50;
+        f32 a50 = a->yaw;
         f32 s2 = cos(a50);
         f32 c2 = sin(a50);
         f32 z = 0.0f;
@@ -127,8 +130,8 @@ extern "C" u8 FUN_801cb2bc(O *o) {
         E *e;
         for (e = list[i]->x100; e != 0; e = e->x61c) {
             f32 lim, dot;
-            if (e == o->x4) continue;
-            if (e->x233.a1) continue;
+            if (e == o->owner) continue;
+            if (e->flags233.a1) continue;
             V3 dd = e->pos - V3(px, py, pz);
             f32 d2 = dd.mag2();
             if (o->x28 > 0.0f && d2 > o->x28 * o->x28) continue;
@@ -143,27 +146,27 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                 dd.normalize();
                 dot = dd.x * fx + dd.z * fz;
                 if (d2 < 81.0f && dot > lim) {
-                    fn_8004f044(e, o->x4);
-                    if (!friendly(e, o->x4)) {
-                        if (e->xc4 == 0x2a) n = -1;
+                    fn_8004f044(e, o->owner);
+                    if (!friendly(e, o->owner)) {
+                        if (e->char_type == 0x2a) n = -1;
                         else n--;
                     }
                 } else {
-                    R *r = e->x548;
+                    R *r = e->combat_mgr;
                     if (r) {
                         E *w;
                         if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
-                            w = o->x4;
-                            if (r->x0 != 0 && r->xfc->xc0 == 0) {
+                            w = o->owner;
+                            if (r->x0 != 0 && r->character->xc0 == 0) {
                                 u8 t = 0;
                                 if (sda_m7068[1] || sda_m7068[0]) t = 1;
                                 if (!t) {
-                                    fn_80134e9c(r->x108, w, 0.2f);
-                                    fn_80127128(r->x104);
+                                    fn_80134e9c(r->steering, w, 0.2f);
+                                    fn_80127128(r->navigator);
                                 }
                             }
                         } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {
-                            r->x108->x65.a6 = 1;
+                            r->steering->x65.a6 = 1;
                         }
                     }
                 }

@@ -1,4 +1,5 @@
-/* 801cf764 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func check__1AFP1BUc */
+/* 801cf764 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func check__1AFP1BUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -9,8 +10,8 @@ struct Nm { virtual char *name(); };
 struct X520 { char p[0x1c]; Nm *x1c; };
 struct B {
     virtual char *name();
-    char p4[0xbc - 4]; void *xbc; char pc0[4]; int xc4; char pc8[0x232 - 0xc8]; u8 x232; char p233[0x31a - 0x233]; short x31a;
-    char p31c[0x520 - 0x31c]; X520 *x520;
+    char p4[0xbc - 4]; void *progress; char pc0[4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group; char p233[0x31a - 0x233]; short hp;
+    char p31c[0x520 - 0x31c]; X520 *squad;
 };
 extern "C" {
 u8 fn_80066998(void *);
@@ -50,7 +51,7 @@ void A::check(B *b, u8 f) {
     if (!fn_80066998(this)) {
         return;
     }
-    if (b->x31a == 0) {
+    if (b->hp == 0) {
         return;
     }
     switch (x30) {
@@ -60,12 +61,12 @@ void A::check(B *b, u8 f) {
         }
         break;
     case 10:
-        if (!fn_800570d0(b->xbc)) {
+        if (!fn_800570d0(b->progress)) {
             return;
         }
         break;
     case 11:
-        if (fn_800570d0(b->xbc)) {
+        if (fn_800570d0(b->progress)) {
             return;
         }
         break;
@@ -75,7 +76,7 @@ void A::check(B *b, u8 f) {
         }
         break;
     case 16:
-        if (b->xc4 == 0) {
+        if (b->char_type == 0) {
             return;
         }
         if (!fn_80040bb0(b)) {
@@ -93,18 +94,18 @@ void A::check(B *b, u8 f) {
         }
         break;
     case 17:
-        if (!b->x520) {
+        if (!b->squad) {
             return;
         }
-        if (!b->x520->x1c) {
+        if (!b->squad->x1c) {
             return;
         }
-        if (sicmp(x34, b->x520->x1c->name()) != 0) {
+        if (sicmp(x34, b->squad->x1c->name()) != 0) {
             return;
         }
         break;
     case 14:
-        if (x38 != b->x232) {
+        if (x38 != b->alliance_group) {
             return;
         }
         break;
@@ -122,7 +123,7 @@ void A::check(B *b, u8 f) {
         return;
     }
     if ((int)x30 == 10) {
-        fn_800570c0(b->xbc);
+        fn_800570c0(b->progress);
     }
     if (x2c == 1 && x20 != 0) {
         return;

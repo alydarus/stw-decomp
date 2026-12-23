@@ -1,4 +1,4 @@
-/* FUN_801ca6f4 @ 801ca6f4  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; context draft finished from the Xbox build)
+/* FUN_801ca6f4 @ 801ca6f4  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; context draft finished from the Xbox build); polished by alydarus (AI-generated: Claude Opus 5.6)
    Xbox partner 0x6c480 (tier C in correspondence/final.csv). The last two differences were fixed with the Xbox shape of the
    inner loop: dd = e->pos - p (operator- 0x1ad760), d2 = dd.mag2() (0x1ad530), thresholds, dd.normalize() (0x1ad8b0:
    one 1/len then three products), then the XZ dot. The GC keeps x*dir.x + z*dir.z (the Xbox adds them the other way round).
@@ -9,6 +9,8 @@
    The hit result spans 0x20 bytes. Both fn_8005f108 and its callee fn_80085eb8 access the final word at +0x1c.
    ORIGINAL READS UNSET VALUE: constructing xyz and copying four lanes stores the unset w in p and d.
    The predicate combines a team mask and three further conditions. Its labels preserve the retail block order. */
+/* Names: the skeleton as in skeleton_generated.h; the character fields are named as in character_generated.h and
+   health_generated.h. */
 #include "include/game/inl_shared.h"
 
 
@@ -51,9 +53,9 @@ f32 m[16];
 };
 struct P_801ca6f4 {
 char p0[4];
-int x4;
+int bone_count;
 char p8[0x624 - 8];
-s8 x624;
+s8 bone_map;
 char p625[8];
 u8 x62d;
 };
@@ -68,19 +70,19 @@ struct E_801ca6f4 {
     char p0[0x14];
     V3_801ca6f4 pos;          /* 0x14 */
     char p20[0x30];
-    f32 x50;         /* facing angle */
+    f32 yaw;         /* facing angle */
     char p54[0x70];
-    int xc4;         /* kind (0x2a tested twice) */
+    int char_type;         /* kind (0x2a tested twice) */
     char pc8[0xc0];
-    P_801ca6f4 *x188;
-    M_801ca6f4 *x18c;         /* bone matrices */
+    P_801ca6f4 *skeleton;
+    M_801ca6f4 *bone_matrices;         /* bone matrices */
     char p190[0xa2];
-    u8 x232;         /* team index */
+    u8 alliance_group;         /* team index */
     F8_801ca6f4 f233;
     char p234[0xd8];
     F8_801ca6f4 f30c;
     char p30d[0xd];
-    s16 x31a;
+    s16 hp;
     char p31c[0x36];
     F8_801ca6f4 f352;
     char p353[0x2c9];
@@ -116,17 +118,17 @@ static inline int curIdx(P_801ca6f4 *p) {
     if (!p) i = 0;
     else {
         i = p->x62d;
-        if (i >= p->x4) i = p->x624;
+        if (i >= p->bone_count) i = p->bone_map;
     }
     return (s8)i;
 }
 static inline u32 mask(int k) { return D_8038ca98[(u8)k]; }
 static inline u8 test_801ca6f4(E_801ca6f4 *a, E_801ca6f4 *b) {
     u8 r;
-    if ((1u << b->x232) & mask(a->x232)) goto yes;
-    if (b->xc4 == 0x2a) { r = 0; goto out; }
+    if ((1u << b->alliance_group) & mask(a->alliance_group)) goto yes;
+    if (b->char_type == 0x2a) { r = 0; goto out; }
     if (b->f30c.b0) goto yes;
-    if (b->x31a <= 100) goto yes;
+    if (b->hp <= 100) goto yes;
     r = 0; goto out;
 yes:
     r = 1;
@@ -151,7 +153,7 @@ extern "C" u8 FUN_801ca6f4(E_801ca6f4 *self, f32 th, f32 ang, E_801ca6f4 *target
         }
     }
     n = 0;
-    if (100 > self->x31a) {
+    if (100 > self->hp) {
         n = 3;
     }
     {
@@ -162,8 +164,8 @@ extern "C" u8 FUN_801ca6f4(E_801ca6f4 *self, f32 th, f32 ang, E_801ca6f4 *target
         rotY(&dir, &b, ang);
     }
     {
-        M_801ca6f4 *mats = self->x18c;
-        P_801ca6f4 *pp = self->x188;
+        M_801ca6f4 *mats = self->bone_matrices;
+        P_801ca6f4 *pp = self->skeleton;
         m = &mats[curIdx(pp)];
     }
     p = V4_801ca6f4(m->m[3], m->m[7], m->m[11]);
@@ -174,7 +176,7 @@ extern "C" u8 FUN_801ca6f4(E_801ca6f4 *self, f32 th, f32 ang, E_801ca6f4 *target
         o.x = 0.0f;
         o.y = 0.0f;
         o.z = sOff;
-        f32 a = self->x50;
+        f32 a = self->yaw;
         f32 cs = (f32)cos(a);
         f32 sn = (f32)sin(a);
         rotYsc(&r, &o, cs, sn);
@@ -227,7 +229,7 @@ extern "C" u8 FUN_801ca6f4(E_801ca6f4 *self, f32 th, f32 ang, E_801ca6f4 *target
                 }
                 dd.normalize();
                 if (dd.x * dir.x + dd.z * dir.z > t) {
-                    if (e->xc4 == 0x2a) {
+                    if (e->char_type == 0x2a) {
                         n = -1;
                     } else {
                         n--;

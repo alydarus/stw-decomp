@@ -13,7 +13,7 @@
      the cast to Order when saving the previous one.
    - Ring and slot layout as the published combat-manager post 801dfcc8 (ring at CombatManager +8, navigator +0x104
      with the target at +0x2c, w6_types.h); release and post written as inlines; the diagnostic string is the
-     unit's pool entry D_803024a8 + 0x172, as in 80085800.
+     unit's pool entry "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", as in 80085800.
    - fn_800e78bc takes bool (cntlzw/srwi of t == 9 at 801d92d4..e4); fn_801d9530 takes the u16 table entry as is.
    - The navigator pointer is reloaded after the store through its +0x24 object (801d94f4), and dz is squared into
      its own register (fmuls f2,f1,f1) while dx and dy are squared in place.
@@ -82,7 +82,14 @@ struct Reaction : Order {
 };
 struct Rnd { u32 seed; };
 extern Rnd D_80479650;
-extern char D_803024a8[];
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803024a8 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
 extern "C" {
 void fn_801d9530(Reaction *r, u16 arg);
 void fn_801d9564(Reaction *r);
@@ -112,7 +119,7 @@ static inline Slot *ring_alloc(Ring *r, int type) {
         if (++i == 10)
             i = 0;
     } while (i != start);
-    fn_8007bad8(D_803024a8 + 0x172);
+    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }

@@ -1,4 +1,5 @@
-/* 801cb7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__1DFP5Owneriif */
+/* 801cb7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__1DFP5Owneriif; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: owner of the activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
 

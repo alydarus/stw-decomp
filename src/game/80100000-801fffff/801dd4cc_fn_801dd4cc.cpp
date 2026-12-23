@@ -1,4 +1,4 @@
-/* fn_801dd4cc @ 801dd4cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801dd4cc @ 801dd4cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    AI-generated. Clean rewrite of the catalogued source (no optimization_level / opt_propagation / opt_lifetimes
    pragmas, no extern .sdata2 zero). Activity constructor, Xbox 0x739b0: base 0x6ff50 (GC 80025c0c) with 0x2c,
    vtable, fighter flags, 0x1011d0 (GC 801edfd4) on +0xc0, then V4 v(0, 0, 7) (0x1ad190), v.rot_y(aim yaw or heading)
@@ -10,6 +10,7 @@
    - .sdata2 (checked by hand): 0.0f r2-0x4bb8, 7.0f r2-0x4b4c, 1.0f r2-0x4bb4, 0.05f r2-0x4bb0,
      0x4330000080000000 r2-0x4ba8.
    801dd548 fetches the +0xc0 pointer; 801edfdc/e0 writes its +0x14 and +0x0c. 801dfb34 writes the timer as float. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 
 #include "include/aim_pose.h"
@@ -31,17 +32,17 @@ struct Fighter : AimOwner {
     char pc4[0xe0 - 0xc4];
     AnimPlayer anim;
     char p1c0[0x235 - 0x1c0];
-    Bits x235;
+    Bits flags235;
     char p236[0x23b - 0x236];
-    Bits x23b;
+    Bits flags23b;
     char p23c[0x2e4 - 0x23c];
     V4 target;
     char p2f4[0x308 - 0x2f4];
-    Bits x308;
+    Bits flags308;
     char p309[0x30c - 0x309];
-    Bits x30c;
+    Bits state30c;
     char p30d[0x5d0 - 0x30d];
-    Bits x5d0;
+    Bits flags5d0;
 };
 struct Link { char p0[0x548]; void *rider; };
 struct Act {
@@ -70,11 +71,11 @@ extern "C" Act *fn_801dd4cc(Act *o, Fighter *e)
     FUN_80025c0c(o, e, 0x2c, 0, 0);
     fn_801dfb10(&o->timer);
     o->vtbl = D_803316fc;
-    e->x30c.b1 = 1;
-    e->x235.b5 = 0;
+    e->state30c.b1 = 1;
+    e->flags235.b5 = 0;
     fn_801edfd4(e->control);
-    e->x5d0.b3 = 1;
-    e->x23b.b3 = 1;
+    e->flags5d0.b3 = 1;
+    e->flags23b.b3 = 1;
     V4 v(0.0f, 0.0f, 7.0f);
     Aim *aim = e->aim;
     f32 ang;
@@ -85,7 +86,7 @@ extern "C" Act *fn_801dd4cc(Act *o, Fighter *e)
     v.rot_y(ang);
     v += e->pos;
     e->target = v;
-    e->x308.b2 = 1;
+    e->flags308.b2 = 1;
     o->state.b1 = 1;
     o->link = 0;
     o->state.b4 = 0;

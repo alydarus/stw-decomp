@@ -1,4 +1,6 @@
-/* 801bb320 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__23Projectiles_fn_801bb320Fv */
+/* 801bb320 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__23Projectiles_fn_801bb320Fv; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the power state as in
+   power_state.h. incoming is raised by 80040aac. */
 //CPP
 #include "match/ctx.h"
 
@@ -71,11 +73,11 @@ inline u8 Voice::plays(Sound *e, u32 h) {
     }
     return r;
 }
-struct GX { char p0[0x1a]; s16 x1a; char p1c[4]; int x20; char p24[0x80 - 0x24]; char x80[4]; };
-struct Anim { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24]; };
+struct GX { char p0[0x1a]; s16 rage; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
+struct Anim { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
 struct Unit {
-    char p0[0x14]; f32 x14; char p18[4]; f32 x1c; char p20[0xc0 - 0x20]; GX *xc0; char pc4[0x188 - 0xc4];
-    Anim *x188; M44 *x18c; char p190[0x5fd - 0x190]; u8 x5fd; u8 x5fe;
+    char p0[0x14]; f32 pos_x; char p18[4]; f32 pos_z; char p20[0xc0 - 0x20]; GX *power; char pc4[0x188 - 0xc4];
+    Anim *skeleton; M44 *bone_matrices; char p190[0x5fd - 0x190]; u8 incoming; u8 failed_count;
 };
 struct Projectile;
 struct Owner {
@@ -166,7 +168,7 @@ struct Projectile {
     char p65[3];
     int state;
     char p6c[4];
-    int x70; s8 x74;
+    int effect; s8 slot;
     Projectile();                                                            /* 801bb8b4 */
 };
 struct Sprite { char p0[8]; M44 m; Sprite(); };                               /* 800da704 */
@@ -179,11 +181,11 @@ struct SpritePool {
 };
 /* sprites and projectiles of one kind; each kind has its own Update. The base class table 0x8032f998 is empty */
 struct Emitter : SpritePool {
-    Projectile *items; int x14; Projectile *list; int x1c; int size; f32 life; f32 gravity;
+    Projectile *items; int free; Projectile *list; int live; int size; f32 life; f32 gravity;
     Emitter(int n, int k, int size_, f32 life_, f32 gravity_)
-        : SpritePool(n, k), items(0), x14(0), list(0), x1c(0), size(size_), life(life_), gravity(gravity_) {
+        : SpritePool(n, k), items(0), free(0), list(0), live(0), size(size_), life(life_), gravity(gravity_) {
         items = new Projectile[size_];
-        for (u32 i = 0; i < size_; i++) { items[i].kind = 0; items[i].x70 = -1; items[i].x74 = -1; }
+        for (u32 i = 0; i < size_; i++) { items[i].kind = 0; items[i].effect = -1; items[i].slot = -1; }
     }
     virtual void Update() = 0;
 };
@@ -520,8 +522,8 @@ void Emitter_801b0f8c::Update() {
     used = 0;
     for (; p; p = p->next) {
         if (p->unit) {
-            Anim *a = p->unit->x188;
-            M44 *tm = (a == 0) ? &D_803c76ac : &p->unit->x18c[(a->x624[0] < a->x4) ? a->x624[0] : a->x624[0]];
+            Anim *a = p->unit->skeleton;
+            M44 *tm = (a == 0) ? &D_803c76ac : &p->unit->bone_matrices[(a->bone_map[0] < a->bone_count) ? a->bone_map[0] : a->bone_map[0]];
             float dx = tm->m[0][3] - p->pos.x;
             float dy = tm->m[1][3] - p->pos.y;
             float dz = tm->m[2][3] - p->pos.z;
@@ -716,7 +718,6 @@ static inline u8 Get(Arr *a, int i) {
     else r = ((u8 *)a->p)[i * 0x20 + 0x10];
     return r;
 }
-#define SCORE(o) if (o->unit && o->owner->g()) { Unit *q = o->unit; Unit *r = o->owner->g(); float dx, dz, dx2, dz2; dz = r->x14 - q->x14; dz2 = r->x14 - o->pos.x; dx = r->x1c - q->x1c; dx2 = r->x1c - o->pos.z; if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->x5fe++; }
 static inline void Drop(Projectile *o) {
     if (o->sound.range && o->sound.playing()) fn_8018109c(&o->sound);
     if (o->sound2 && o->sound2->range && o->sound2->playing()) fn_8018109c(o->sound2);
@@ -732,7 +733,7 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
         Drop(o);
         o->state = 4;
         if (o->alt) {
-            if (fn_80194268(sda13_m6a54, o->x70)) fn_80194014(sda13_m6a54, &o->x70, 1);
+            if (fn_80194268(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
             fn_80221e24(sda13_m69c0, o);
         }
         o->pos.x = out.pos.x;
@@ -773,7 +774,7 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
                 o->state = 0;
                 o->pos = o->prev + d;
                 o->alt = 1;
-                if (o->x70 == -1) o->x70 = fn_80194e68(sda13_m6a54, o, 2);
+                if (o->effect == -1) o->effect = fn_80194e68(sda13_m6a54, o, 2);
                 break;
             case 13:
                 o->state = 0;
@@ -789,11 +790,11 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
             Unit *q = o->unit;
             Unit *r = o->owner->g();
             float dx, dz, dx2, dz2;
-            dz = r->x14 - q->x14;
-            dz2 = r->x14 - o->pos.x;
-            dx = r->x1c - q->x1c;
-            dx2 = r->x1c - o->pos.z;
-            if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->x5fe++;
+            dz = r->pos_x - q->pos_x;
+            dz2 = r->pos_x - o->pos.x;
+            dx = r->pos_z - q->pos_z;
+            dx2 = r->pos_z - o->pos.z;
+            if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
         }
     }
     if (o->state == 0) {
@@ -801,14 +802,32 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
         if (o->pos.y < f) {
             o->state = 3;
             o->pos.y = f;
-            SCORE(o);
+            if (o->unit && o->owner->g()) {
+                Unit *q = o->unit;
+                Unit *r = o->owner->g();
+                float dx, dz, dx2, dz2;
+                dz = r->pos_x - q->pos_x;
+                dz2 = r->pos_x - o->pos.x;
+                dx = r->pos_z - q->pos_z;
+                dx2 = r->pos_z - o->pos.z;
+                if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
+            }
         }
     }
     if (o->state == 0) {
         Target *p = fn_8006ea44(w, o, o->alt);
         if (p) {
             if (p->h(o->owner, 1, o->alt, o)) o->state = 7;
-            SCORE(o);
+            if (o->unit && o->owner->g()) {
+                Unit *q = o->unit;
+                Unit *r = o->owner->g();
+                float dx, dz, dx2, dz2;
+                dz = r->pos_x - q->pos_x;
+                dz2 = r->pos_x - o->pos.x;
+                dx = r->pos_z - q->pos_z;
+                dx2 = r->pos_z - o->pos.z;
+                if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
+            }
         }
     } else {
         Drop(o);
@@ -817,9 +836,9 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
         GX *g;
         Unit *pp = o->owner->g();
         t = V4(o->prev.x - o->pos.x, o->prev.y - o->pos.y, o->prev.z - o->pos.z);
-        g = pp->xc0;
-        if (g->x1a >= 100) {
-            fn_801ee68c(g->x80, &o->prev, g->x20, &t);
+        g = pp->power;
+        if (g->rage >= 100) {
+            fn_801ee68c(g->swarm, &o->prev, g->owner, &t);
             fn_801edaac(g, 100);
         }
     }

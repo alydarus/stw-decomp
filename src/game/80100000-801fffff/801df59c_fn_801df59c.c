@@ -1,4 +1,4 @@
-/* fn_801df59c @ 801df59c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801df59c @ 801df59c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    AI-generated. Clean rewrite of the catalogued source (the entry table is a typed array, no char * view).
    Below five hits, takes the owner's current entry (+0x188 table, index +0x1ac); an entry of kind 1 names
    its bone, any other uses 0x3c. Computes the weapon points from that bone (fn_8005ab3c) or from the default one
@@ -9,6 +9,7 @@
    - The bone-map lookup is an inline taking the bone as int; the DOL sign-extends the table word once
      (extsb, 801df630) for the < 0x23 test and the map index, hence the (s8) casts. No .sdata2 constants.
    Xbox 74d82..90 passes owner, an output word and the point array to the hit test; GC 80047eac returns its bone index through r5. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
@@ -17,7 +18,7 @@ typedef struct { f32 x, y, z, w; } Point;
 typedef struct { f32 m[4][4]; } M44;
 typedef struct { char p0[0x30]; u8 hi : 1, kind : 7; char p31[0x3c - 0x31]; s8 bone; } En;
 
-typedef struct { char p0[0x188]; struct Skeleton *x188; M44 *mats; char p190[0x1ac - 0x190]; int cur; char p1b0[0x5f4 - 0x1b0]; int x5f4; } A;
+typedef struct { char p0[0x188]; struct Skeleton *skeleton; M44 *mats; char p190[0x1ac - 0x190]; int cur; char p1b0[0x5f4 - 0x1b0]; int weapon_kind; } A;
 typedef struct { char p0[4]; A *owner; char p8[0x18 - 8]; A *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
 extern int D_80351b98[];
 extern M44 D_803cc428;
@@ -53,16 +54,16 @@ u8 fn_801df59c(O *o)
     if (o->fx.hits >= 5)
         return 0;
     own = o->owner;
-    tab = own->x188;
+    tab = own->skeleton;
     ent = tab->anim_data[own->cur];
     if (ent->kind == 1)
         bone = ent->bone;
     else
         bone = 0x3c;
     if (bone == 0x3c)
-        fn_8005ab0c(&own->x5f4, points, bone_mtx(own, tab, D_80351b98[own->x5f4]));
+        fn_8005ab0c(&own->weapon_kind, points, bone_mtx(own, tab, D_80351b98[own->weapon_kind]));
     else
-        fn_8005ab3c(&own->x5f4, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
+        fn_8005ab3c(&own->weapon_kind, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
     if (o->target && fn_80047eac(o->target, points, &hit_bone, o->owner)) {
         int res;
         fn_80023fa4(&o->fx, o->target);

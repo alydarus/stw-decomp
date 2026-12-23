@@ -1,4 +1,5 @@
-/* 801f1ee0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Push__1OFP2V3 */
+/* 801f1ee0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Push__1OFP2V3; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the camera orbit as in 801f3bb0. */
 //CPP
 #include "match/ctx.h"
 
@@ -58,15 +59,15 @@ static inline void PushOut(V3 *p, const V3 *q, f32 r) {
         p->z += n.z;
     }
 }
-struct O { char p0[0x20]; A *x20; void Push(V3 *p); };
+struct O { char p0[0x20]; A *camera; void Push(V3 *p); };
 void O::Push(V3 *p) {
-    if (x20->x60->busy()) {
+    if (camera->x60->busy()) {
         return;
     }
-    switch (x20->x58->busy(0.01f)) {
+    switch (camera->x58->busy(0.01f)) {
     case 0:
         {
-            A *a = x20;
+            A *a = camera;
             f32 d0;
             {
                 f32 dz = a->x70 - a->x80;
@@ -74,7 +75,7 @@ void O::Push(V3 *p) {
                 d0 = My_sqrtf(dx * dx + dz * dz);
             }
             if (d0 >= 6.04f) {
-                V3 *q = fn_80163bd8(x20->x58);
+                V3 *q = fn_80163bd8(camera->x58);
                 PushOut(p, q, 6.05f);
             }
         }

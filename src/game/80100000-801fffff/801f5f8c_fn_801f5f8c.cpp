@@ -1,4 +1,4 @@
-/* fn_801f5f8c @ 801f5f8c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* fn_801f5f8c @ 801f5f8c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    AI-generated. Clean rewrite of the catalogued source (padding virtuals and copy chains removed).
    Team group switch, the neighbour of 801f6194 (same block: count +0x21, handles +0x28, words +0x30, timers +0x38).
    When all_flag (fn_80066434, catalogue name shared with 801466ec) accepts the group: if it has a team (+0x24), it
@@ -29,7 +29,7 @@ struct Chr {
 struct ChrList { char p0[8]; Chr *chr; char pc[4]; u32 count; };
 struct EntityManager;
 struct Score { char p0[4]; };
-struct Hud { char p0[0x1f8]; Score x1f8; };
+struct Hud { char p0[0x1f8]; Score score; };
 
 struct Group {
     char p0[0x20];
@@ -74,7 +74,7 @@ extern "C" void fn_801f5f8c(Group *g)
             if (fn_80066434(e)) {
                 Chr *c = (Chr *)e->vf0b0();
                 if (!c || c->health != 0) {
-                    fn_800c6618(&sda_m7504->x1f8, e, g->kind);
+                    fn_800c6618(&sda_m7504->score, e, g->kind);
                     if (g->track) {
                         if (fn_80066434(e)) {
                             int &value = g->values[i];
@@ -89,7 +89,7 @@ extern "C" void fn_801f5f8c(Group *g)
         fn_80066840(g);
     } else {
         for (u8 i = 0; i < g->count; i++)
-            fn_800c691c(&sda_m7504->x1f8, fn_8006a218(&D_8035b330, g->ids[i]));
+            fn_800c691c(&sda_m7504->score, fn_8006a218(&D_8035b330, g->ids[i]));
         g->count = g->saved;
         fn_800668a0(g);
     }

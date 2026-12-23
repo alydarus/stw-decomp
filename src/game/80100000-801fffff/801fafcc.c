@@ -1,4 +1,4 @@
-/* 801fafcc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fafcc */
+/* 801fafcc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fafcc; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 static inline void s3p_(float *x, float *y, float *z, float a, float b, float c) { *x = a; *y = b; *z = c; }
 typedef unsigned char u8;
@@ -7,7 +7,10 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct { f32 x, y, z; } V3;
 typedef struct { f32 x, y, z, w; } V4;
-typedef struct { char *arr; short h4; u16 idx; } T;
+/* 16 vertices and their first colour, then (+0x140) the second one, as in 801c0bc8; w is written as a float and tested as a word */
+typedef struct { f32 x, y, z; union { f32 f; s32 i; u32 u; } w; } Vertex;
+typedef struct { Vertex v[16]; u32 colour[16]; } Block;
+typedef struct { Block *arr; short h4; u16 idx; } T;
 typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; } G28;
 typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; f32 x28; } G2c;
 typedef struct { u16 n; } Path;
@@ -27,18 +30,19 @@ extern void fn_80191fe4(Path *);
 extern void fn_801921fc(V4 *, Path *, u16);
 extern u16 fn_801f8c24(int, int, void *);
 extern void fn_8019a8f8(void *, int, void *);
-static inline u32 wof(T *t) { return *(u32 *)(t->arr + t->idx * 16 + 0xc); }
-static inline void inv(T *t) { *(int *)(t->arr + t->idx * 16 + 0xc) = -1; }
+static inline u32 wof(T *t) { return t->arr->v[t->idx].w.u; }
+static inline void inv(T *t) { t->arr->v[t->idx].w.i = -1; }
+static inline f32 *w_of(T *t) { return &t->arr->v[t->idx].w.f; }
 static inline void place(T **ph, f32 x, f32 y, f32 z) {
-    V4 *v = (V4 *)((*ph)->arr + (*ph)->idx * 16);
+    Vertex *v = &(*ph)->arr->v[(*ph)->idx];
     v->x = x;
     v->y = y;
     v->z = z;
-    *(f32 *)((*ph)->arr + (*ph)->idx * 16 + 0xc) = 0.0f;
+    *w_of(*ph) = 0.0f;
 }
 static inline char *o_emitter(O *o, int n) { return o->x40 + n * 0x38; }
 static inline T *g_h(G28 *g) { return g->h; }
-static inline void emit(char *em, int ix, T *h) { char *c = h->arr; c += h->idx << 2; fn_8019a8f8(em, ix, c + 0x100); }
+static inline void emit(char *em, int ix, T *h) { char *c = (char *)h->arr; c += h->idx << 2; fn_8019a8f8(em, ix, c + 0x100); }
 u8 fn_801fafcc(O *o, void *arg, f32 f) {
     V4 d;
     V4 p;
@@ -97,7 +101,7 @@ u8 fn_801fafcc(O *o, void *arg, f32 f) {
             G2c *g2 = &a[i];
             if (wof(a[i].h) != 0xffffffff) {
                 left--;
-                if (!fn_801fb98c(g2, &d, o->x40 + 0x1c, arg, k, f)) {
+                if (!fn_801fb98c(g2, &d, &o->x40[0x1c], arg, k, f)) {
                     inv(g2->h);
                     o->x38--;
                 }

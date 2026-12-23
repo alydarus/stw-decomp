@@ -1,4 +1,6 @@
-/* 801c62b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c62b8 */
+/* 801c62b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801c62b8; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. near_targets is the list
+   of 801e5bd8. */
 //CPP
 #include "match/ctx.h"
 
@@ -51,8 +53,8 @@ struct V3 {
     V3 &operator+=(const V3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 struct Unit {
-    char p0[0x14]; V3 pos; char p20[0x232 - 0x20]; u8 team; char p233[0x570 - 0x233];
-    Unit **x570; char p574[0x580 - 0x574]; int x580;
+    char p0[0x14]; V3 pos; char p20[0x232 - 0x20]; u8 alliance_group; char p233[0x570 - 0x233];
+    Unit **near_targets; char p574[0x580 - 0x574]; int hurt_timer;
 };
 struct Walker { char p0[4]; Unit *unit; char p8[0x54 - 8]; float x54; };
 extern "C" {
@@ -64,10 +66,10 @@ inline u32 hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 void fn_801c62b8(Walker *o, V3 *out) {
     static float strength = 0.25f;
     V3 sum(0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < o->unit->x580; i++) {
+    for (int i = 0; i < o->unit->hurt_timer; i++) {
         Unit *me = o->unit;
-        if (hostile(me->x570[i]->team, me->team)) continue;
-        V3 d = me->pos - me->x570[i]->pos;
+        if (hostile(me->near_targets[i]->alliance_group, me->alliance_group)) continue;
+        V3 d = me->pos - me->near_targets[i]->pos;
         float len = d.LenSq();
         sqrtInPlace(len);
         if (len < 4.5f) {

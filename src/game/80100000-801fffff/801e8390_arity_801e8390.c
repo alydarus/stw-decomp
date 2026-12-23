@@ -1,28 +1,30 @@
-/* arity_801e8390 @ 801e8390  EXACT GC/2.7 -O4,s -relax_pointers -str pool (arity_trim:trim24:1) - worker B */
+/* arity_801e8390 @ 801e8390  EXACT GC/2.7 -O4,s -relax_pointers -str pool (arity_trim:trim24:1) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct BF34 { u8 f7_1 : 1; u8 f6_1 : 1; u8 :1; u8 f4_1 : 1; u8 f3_1 : 1; u8 :3; };
-#define BFP_34(p) ((struct BF34 *)((p) + 0x34))
+/* LadonManager reset; the message fields are the ones 801e8f80 writes and 801e93f8 reads */
+typedef struct LadonManager {
+    char p0[0x20];
+    s32 x20, x24;
+    char p28[0x34 - 0x28];
+    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, : 3;
+    char p35[0xb78 - 0x35];
+    u32 markerCount;
+    s32 messageType;
+    s32 xb80;
+    char pb84[0xba4 - 0xb84];
+    f32 xba4;
+    u32 messageArg;
+} LadonManager;
 void fn_80066840();
-void fn_801e8390(int r3) {
-    u8 t1;
-    u8 t2;
-    u8 t3;
-    u8 t4;
-    (*(int *)((char *)r3 + 0xb7c)) = 0;
-    (*(int *)((char *)r3 + 0xb80)) = 8;
-    t1 = (*(u8 *)((char *)r3 + 0x34));
-    BFP_34((char *)r3)->f6_1 = 0;
-    (*(f32 *)((char *)r3 + 0xba4)) = (0.0f);
-    (*(int *)((char *)r3 + 0xba8)) = 0;
-    t2 = (*(u8 *)((char *)r3 + 0x34));
-    BFP_34((char *)r3)->f7_1 = 0;
-    t3 = (*(u8 *)((char *)r3 + 0x34));
-    BFP_34((char *)r3)->f4_1 = 0;
-    t4 = (*(u8 *)((char *)r3 + 0x34));
-    BFP_34((char *)r3)->f3_1 = 0;
-    (*(int *)((char *)r3 + 0x24)) = -1;
-    (*(int *)((char *)r3 + 0x20)) = -1;
-    fn_80066840(r3);
-    return;
+void fn_801e8390(LadonManager *manager) {
+    manager->messageType = 0;
+    manager->xb80 = 8;
+    manager->b1 = 0;
+    manager->xba4 = 0.0f;
+    manager->messageArg = 0;
+    manager->b0 = 0;
+    manager->b3 = 0;
+    manager->b4 = 0;
+    manager->x24 = -1;
+    manager->x20 = -1;
+    fn_80066840(manager);
 }

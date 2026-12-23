@@ -1,11 +1,12 @@
-/* 801f23f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f23f8 */
+/* 801f23f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f23f8; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the camera orbit as in 801f3bb0. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F8;
 typedef struct { u8 x0; F8 f1; char p2[10]; } Pad;
 typedef struct { char p[0xa4]; int **xa4; } Cfg;
 typedef struct { char p[0x58]; void *x58; } S;
-typedef struct { char p[0x20]; S *x20; char p24[0xbc - 0x24]; float xbc; char pc0[4]; float xc4; char pc8[0xe4 - 0xc8]; float xe4, xe8; } O;
+typedef struct { char p[0x20]; S *camera; char p24[0xbc - 0x24]; float pivot_x; char pc0[4]; float pivot_z; char pc8[0xe4 - 0xc8]; float xe4, xe8; } O;
 extern Cfg D_80365d8c;
 extern Pad D_80385970[];
 extern Pad D_80385940[];
@@ -43,10 +44,10 @@ void fn_801f23f8(O *o) {
         v = clamp(v, sda2_m477c, sda2_m4778);
         d = v - old;
     }
-    fn_80163bd8(o->x20->x58);
+    fn_80163bd8(o->camera->x58);
     if (sda2_m47d8 != d) {
-        fn_801f4858(&o->xbc, v);
-        fn_801f4bdc(&o->xbc, o->xbc, o->xc4, o->xe8);
+        fn_801f4858(&o->pivot_x, v);
+        fn_801f4bdc(&o->pivot_x, o->pivot_x, o->pivot_z, o->xe8);
         fn_801f25c4(o);
     }
 }

@@ -1,4 +1,4 @@
-/* 801e8a48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e8a48 */
+/* 801e8a48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e8a48; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +11,7 @@ f32 x, y, z;
 };
 struct Q {
 char p[0x20];
-P *x20;
+P *owner;
 };
 struct BF {
 u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
@@ -50,7 +50,7 @@ extern "C" int fn_801e8a48(O *o, W4 *out) {
     f32 px, py, pz, dx, dy, dz, len;
     if (!o->f34.b5) return 0xd;
     p = sda_m7708;
-    q = o->x28->x20;
+    q = o->x28->owner;
     py = p->y;
     dy = q->y - py;
     px = p->x;

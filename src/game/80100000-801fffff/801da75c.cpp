@@ -1,4 +1,4 @@
-/* 801da75c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func f__1DFv */
+/* 801da75c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func f__1DFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -6,20 +6,21 @@
 #include "match/G3/act.h"
 extern u32 D_803cc944[];
 extern "C" void fn_8001e704(void *, V4 *);
+struct Skel { char p0[0x620]; int x620; };    /* 801da984 keeps the cutscene track table there */
 struct D : Activity {
-    u32 x10; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
+    u32 slot; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
     virtual void d0();
     void f();
 };
 void D::f() {
-    if (x10 != 0xffffffff) {
-        D_803cc944[x10] = 0;
-        x10 = 0xffffffff;
+    if (slot != 0xffffffff) {
+        D_803cc944[slot] = 0;
+        slot = 0xffffffff;
         if (x27 == 0) owner->f5d0.b3 = 0;
     }
     x23 = 1;
     ((BF *)this)->f6 = 1;
-    *(int *)(owner->x188 + 0x620) = 0;
+    ((Skel *)owner->x188)->x620 = 0;
     {
         Owner *o = owner;
         if (o->f1b0.b0) fn_8007b3ec(&o->tm);
@@ -33,7 +34,7 @@ void D::f() {
     {
         V4 v;
         v.x = owner->v.x; v.y = owner->v.y; v.z = owner->v.z; v.w = owner->v.w;
-        v.y = *(float *)((char *)owner + 0x224);
+        v.y = owner->ground;
         v.y += 0.1f;
         fn_8001e704(this, &v);
     }

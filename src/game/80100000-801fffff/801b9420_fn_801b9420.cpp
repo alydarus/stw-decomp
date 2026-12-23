@@ -1,19 +1,21 @@
-/* fn_801b9420 @ 801b9420  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile-steered match)
+/* fn_801b9420 @ 801b9420  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile-steered match); polished by alydarus (AI-generated: Claude Opus 5.6)
  * GC 801b9434 tests the first count; 801b9458 reloads it after the table lookup.
  * 80062af8 returns the indexed word. 8023de38/44 walks the second argument in 0x48-byte steps.
  * The caller at 801b93d4 dispatches to five address-named members in order. Reviewed by GPT-6.2 Astra. */
+/* Burst is the SpritePool of 801bb320 (count tested before drawing is used there); the pools lie as in the constructor 801bc860,
+   the emitter (its own pool first) after the first two, then the third pool and the trail; extra points to one more pool. */
 #include "match/ctx.h"
 
-typedef struct Burst { int x0; int kind; u32 count; char *entries; } Burst;
+typedef struct Burst { int capacity; int kind; u32 count; char *entries; } Burst;
 typedef struct Salvo {
-    Burst x0;
-    Burst x10;
-    Burst x20;
+    Burst pool;
+    Burst pool2;
+    Burst emitter;
     char p30[0x54 - 0x30];
-    Burst *x54;
-    Burst x58;
+    Burst *extra;
+    Burst pool3;
     char p68[0x6c - 0x68];
-    Burst x6c;
+    Burst trail;
 } Salvo;
 
 extern char D_80359ce0[];
@@ -31,11 +33,11 @@ static inline void burst_play(Burst *b)
 
 extern "C" void fn_801b9420(Salvo *s)
 {
-    burst_play(&s->x0);
-    burst_play(&s->x10);
-    burst_play(&s->x20);
-    burst_play(s->x54);
-    burst_play(&s->x58);
-    burst_play(&s->x6c);
+    burst_play(&s->pool);
+    burst_play(&s->pool2);
+    burst_play(&s->emitter);
+    burst_play(s->extra);
+    burst_play(&s->pool3);
+    burst_play(&s->trail);
     fn_801b955c(s);
 }

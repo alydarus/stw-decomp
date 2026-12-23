@@ -1,4 +1,6 @@
-/* 801cd4e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd4e4 */
+/* 801cd4e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801cd4e4; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the entity uid as in
+   character_generated.h; owner and id of the activity as in gc_types.h. */
 #include "match/ctx.h"
 typedef f32 Mtx[3][4];
 typedef struct 
@@ -41,25 +43,27 @@ typedef struct
 } Q;
 typedef struct 
 {
-  char pad[0xc4];
-  int xc4;
+  char pad[0x14];
+  V4 pos;
+  char p24[0xc4 - 0x24];
+  int char_type;
   char p2[0x188 - 0xc8];
   Q *q;
   M64 *mats;
   char p3[0x198 - 0x190];
-  f32 x198;
+  f32 anim_time;
   char p4[0x1ac - 0x19c];
-  int x1ac;
+  int anim_id;
 } X;
 typedef struct 
 {
   u16 p[3];
-  u16 x6;
+  u16 uid;
 } H;
 typedef struct 
 {
   int x0;
-  X *x4;
+  X *owner;
   char p8[0x20 - 8];
   H *x20;
   u32 x24;
@@ -84,7 +88,7 @@ inline static u8 chk(O *o)
   H *h = o->x20;
   if (h == 0)
     return 0;
-  if (o->x24 != h->x6)
+  if (o->x24 != h->uid)
   {
     o->x20 = 0;
     return 0;
@@ -98,7 +102,7 @@ void fn_801cd4e4(O *o)
   X *x;
   if (o->x2c)
   {
-    fn_8018072c(o->x28, ((char *) o->x4) + 0x14);
+    fn_8018072c(o->x28, (char *) &o->owner->pos);
   }
   if ((!chk(o)) && o->f80)
   {
@@ -119,19 +123,19 @@ void fn_801cd4e4(O *o)
 
   }
 
-  x = o->x4;
-  if (x->xc4 == 9)
+  x = o->owner;
+  if (x->char_type == 9)
   {
     K *k;
     E *e;
     Q *q;
     q = x->q;
-    e = q->a[x->x1ac];
+    e = q->a[x->anim_id];
     k = &e->k;
     if ((k->lo == 5) && (o->x44 < k->n))
     {
       u32 i = o->x44;
-      if (x->x198 >= (0.05f * k->ent[i].t))
+      if (x->anim_time >= (0.05f * k->ent[i].t))
       {
         switch (k->ent[i].type)
         {
@@ -165,7 +169,7 @@ void fn_801cd4e4(O *o)
             v.z = dz;
             v.w = w;
             fn_801974e8(sda_m6a54, &v);
-            fn_8015a31c(o->x4, 0);
+            fn_8015a31c(o->owner, 0);
             break;
           }
 
@@ -199,7 +203,7 @@ void fn_801cd4e4(O *o)
             v.z = dz;
             v.w = w;
             fn_801974e8(sda_m6a54, &v);
-            fn_8015a31c(o->x4, 0);
+            fn_8015a31c(o->owner, 0);
             break;
           }
 
@@ -207,8 +211,8 @@ void fn_801cd4e4(O *o)
             break;
 
           case 3:
-            fn_80247258(sda_m69c0 + 0x14, o->x4);
-            fn_8015a31c(o->x4, 0);
+            fn_80247258(&sda_m69c0[0x14], o->owner);
+            fn_8015a31c(o->owner, 0);
             break;
 
         }

@@ -1,44 +1,55 @@
-/* 801f3ab0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f3ab0 */
+/* 801f3ab0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f3ab0; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-int fn_801f3f10(char *, int, int);
-int fn_801f4ffc(char *, int, int);
+/* The camera orbit of 801f3bb0. moved[] and stopped[] hold one byte per direction: 0 / 1 turning, 2 / 3 distance (801f39c0). */
+typedef struct Camera { char p0[0xa8]; u8 xa8; } Camera;
+typedef struct CameraOrbit {
+    char p0[8];
+    s8 moved[4];
+    u8 stopped[4];
+    char p10[0x20 - 0x10];
+    Camera *camera;
+    char p24[0x110 - 0x24];
+    f32 x110;
+    char p114[0x138 - 0x114];
+    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
+} CameraOrbit;
+void fn_801f3f10(f32 amount, CameraOrbit *, const void *, void *);
+void fn_801f4ffc(s8 flags[4], s32 index, s8 value);
 
-s32 fn_801f3ab0(char *arg0, int p1, int p2, f32 farg0, f32 farg1) {
-    char *t;
-    f32 temp_f3;
-    f32 var_f1;
-    s32 var_r3;
-    u8 var_r0;
-    u8 var_r31;
+s32 fn_801f3ab0(CameraOrbit *orbit, const void *target, void *out, f32 input, f32 dead_zone) {
+    f32 zero;
+    f32 amount;
+    s32 result;
+    u8 centred;
+    u8 by_hand;
 
-    var_f1 = farg0;
-    temp_f3 = (0.0f);
-    var_r0 = 0;
-    var_r3 = 0;
-    var_r31 = 1;
-    if ((var_f1 <= (temp_f3 + farg1)) && ((temp_f3 - farg1) <= var_f1)) {
-        var_r0 = 1;
+    amount = input;
+    zero = 0.0f;
+    centred = 0;
+    result = 0;
+    by_hand = 1;
+    if ((amount <= (zero + dead_zone)) && ((zero - dead_zone) <= amount)) {
+        centred = 1;
     }
-    if ((var_r0 != 0) && (((u8) (*(u8 *)((char *)(arg0) + 0x138)) >> 3U) & 1)) {
-        var_f1 = (*(f32 *)((char *)(arg0) + 0x110));
-        var_r31 = 0;
+    if ((centred != 0) && orbit->b4) {
+        amount = orbit->x110;
+        by_hand = 0;
     }
-    t = *(char **)(arg0 + 0x20);
-    if (*(u8 *)(t + 0xA8) == 0) {
-    if ((var_f1 > farg1) && ((u8) (*(u8 *)((char *)(arg0) + 0xC)) == 0)) {
-        fn_801f3f10(arg0, p1, p2);
-        if (var_r31 != 0) {
-            fn_801f4ffc(arg0 + 8, 0, 1);
+    if (orbit->camera->xa8 == 0) {
+        if ((amount > dead_zone) && (orbit->stopped[0] == 0)) {
+            fn_801f3f10(amount, orbit, target, out);
+            if (by_hand != 0) {
+                fn_801f4ffc(orbit->moved, 0, 1);
+            }
+            return 1;
         }
-        return 1;
-    }
-    if ((var_f1 < -farg1) && ((u8) (*(u8 *)((char *)(arg0) + 0xD)) == 0)) {
-        fn_801f3f10(arg0, p1, p2);
-        if (var_r31 != 0) {
-            fn_801f4ffc(arg0 + 8, 1, 1);
+        if ((amount < -dead_zone) && (orbit->stopped[1] == 0)) {
+            fn_801f3f10(amount, orbit, target, out);
+            if (by_hand != 0) {
+                fn_801f4ffc(orbit->moved, 1, 1);
+            }
+            result = 1;
         }
-        var_r3 = 1;
     }
-    }
-    return var_r3;
+    return result;
 }

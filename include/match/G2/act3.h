@@ -13,7 +13,9 @@ struct Owner {
     union { B8 *xbc, *progress; }; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; char padc4[0xe0 - 0xc4];
     Tm tm; char pad2[0x188 - 0xf0]; union { char *x188, *skeleton; }; union { char *x18c, *bone_matrices; }; char pad2b[0x194 - 0x190];
     int n; float t1; float t2; float t3; float t4; int n2; int state; B8 f1b0;
-    char pad3[0x1c4 - 0x1b1]; union { unsigned char x1c4, yawChanged; }; char pad3b[0x233 - 0x1c5];
+    char pad3[0x1c4 - 0x1b1]; union { unsigned char x1c4, yawChanged; }; char pad3b[0x224 - 0x1c5];
+    float ground;    /* height of the ground under the owner: 800430e8 and 801da75c put the owner just above it */
+    char pad3c[0x233 - 0x228];
     B8 f233; B8 f234; B8 f235; B8 f236; char x237, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
     union { unsigned char x240, hang_time; }; char pad5[0x24c - 0x241]; B8 f24c; B8 f24d; char pad5b[0x2e4 - 0x24e]; V4 v2e4; char pad6[0x2fc - 0x2f4]; union { float x2fc, steer_yaw; }; union { float x300, steer_turn; }; union { float x304, steer_radius_sq; }; B8 f308; char x309[3]; B8 f30c; char x30d[3];
     union { Sp *x310, *stats; }; char pad7[0x4fa - 0x314]; union { unsigned char x4fa, path_last_point; }; union { unsigned char x4fb, path_active; }; unsigned char x4fc; char pad7b[0x544 - 0x4fd];

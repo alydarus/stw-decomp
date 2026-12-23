@@ -1,6 +1,11 @@
-/* a @ 801d7598  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* a @ 801d7598  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-typedef struct O { unsigned char a0:1,a1:1,a2:1,a3:1,a4:1,a5:1,a6:1,a7:1; unsigned char b0:1,b1:1,b2:1,b3:1,b4:1,b5:1,b6:1,b7:1; } O;
+#include "include/ladder.h"
 void fn_80021b9c(void *);
-void fn_801d7598(void *t, char *o) { O *p = (O *)(o + 0x24c); p->a1 = 1; p->a4 = 1; p->b3 = 1; fn_80021b9c(p); }
+void fn_801d7598(void *t, Climber *c) {
+    LadderBits *flags = c->activity;
+    flags[0].b40 = 1;
+    flags[0].b08 = 1;
+    flags[1].b10 = 1;
+    fn_80021b9c(flags);
+}

@@ -1,4 +1,6 @@
-/* 801eb470 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eb470 */
+/* 801eb470 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801eb470; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
+   the activity as in gc_types.h and 801c9b90. yaw_changed is set with every new yaw (8001001c). */
 //CPP
 #include "match/ctx.h"
 
@@ -55,15 +57,15 @@ struct T {
     virtual V4 *f98();
 };
 struct O {
-    char p0[0x24]; V4 x24; char p34[0x50 - 0x34]; f32 x50; char p54[0x68 - 0x54]; M x68;
-    char pa8[0x1c4 - 0xa8]; u8 x1c4;
+    char p0[0x24]; V4 vel; char p34[0x50 - 0x34]; f32 yaw; char p54[0x68 - 0x54]; M x68;
+    char pa8[0x1c4 - 0xa8]; u8 yaw_changed;
     void setyaw(f32 y) {
-        if (x50 != y) x1c4 = 1;
-        x50 = y;
+        if (yaw != y) yaw_changed = 1;
+        yaw = y;
     }
 };
 struct S {
-    F8 f0; char p1[3]; O *x4; char p8[8]; T *x10; f32 x14; char p18[4]; f32 x1c; f32 x20; f32 x24; F8 f28;
+    F8 f0; char p1[3]; O *owner; char p8[8]; T *target; f32 time; char p18[4]; f32 x1c; f32 x20; f32 x24; F8 f28;
 };
 struct D { char p[0x28]; f32 x28; };
 extern "C" {
@@ -120,16 +122,16 @@ extern "C" void fn_801eb470(S *s) {
     if (s->f28.b2) {
         return;
     }
-    s->x14 = s->x14 + D_80360434[1];
-    near = s->x14 >= D_803cc81c.x28;
-    fn_8018af80(&D_803cc81c, &a, &s->x14);
-    fn_801ed3c0(&D_803cc81c, &b, &s->x14);
+    s->time = s->time + D_80360434[1];
+    near = s->time >= D_803cc81c.x28;
+    fn_8018af80(&D_803cc81c, &a, &s->time);
+    fn_801ed3c0(&D_803cc81c, &b, &s->time);
     pitch = 0.0f;
-    yaw = s->x4->x50;
-    if (s->x10 != 0 && (s->f28.b0 || (near && s->f28.b1))) {
+    yaw = s->owner->yaw;
+    if (s->target != 0 && (s->f28.b0 || (near && s->f28.b1))) {
         V4 *t;
         f32 dy, dz, dx;
-        t = s->x10->f98();
+        t = s->target->f98();
         dz = t->z - a.z;
         dy = t->y - a.y;
         dx = t->x - a.x;
@@ -166,7 +168,7 @@ extern "C" void fn_801eb470(S *s) {
         s->x1c = wrap(s->x1c + dp, 6.2831855f);
     }
     if (!near) {
-        fn_801ed2c8(&D_803cc81c, &c, &s->x14);
+        fn_801ed2c8(&D_803cc81c, &c, &s->time);
     }
     {
         static f32 up = 30.0f;
@@ -233,9 +235,9 @@ extern "C" void fn_801eb470(S *s) {
     sda_m6794 = sda_m6794 + D_80360434[1];
     a.y += (f32)sin(wrap(2.0943952f * sda_m6794, 6.2831855f)) * 3.0f;
     fn_8001e704(s, &a);
-    s->x4->x68 = m;
-    s->x4->x24 = b;
-    s->x4->setyaw(s->x24);
+    s->owner->x68 = m;
+    s->owner->vel = b;
+    s->owner->setyaw(s->x24);
     fn_801ec04c(s, near);
     if (near && s->f28.b1) {
         if (0.0f == d) {

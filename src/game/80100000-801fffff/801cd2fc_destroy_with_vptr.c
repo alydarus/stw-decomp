@@ -1,16 +1,18 @@
-/* destroy_with_vptr @ 801cd2fc  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+/* destroy_with_vptr @ 801cd2fc  EXACT GC/2.7 -O4,s -str pool (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
-struct B236 { char pad[0x236]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
+#include "match/ai_character.h"
+/* sound handle at +0x28: id, playing range, as in 801c91f0 */
+typedef struct Sound { u32 id; void *range; } Sound;
+typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; s32 id; const void *vtbl; u8 x10[0x28 - 0x10]; Sound sound; } Act;
 extern char D_8032FE9C[];
-void fn_8018109c(char *);
-void fn_80022bbc(char *, int);
-char *fn_801cd2fc(char *p) {
+void fn_8018109c(Sound *);
+void fn_80022bbc(Act *, int);
+Act *fn_801cd2fc(Act *p) {
     if (p != 0) {
-        *(char **)(p + 0xc) = D_8032FE9C;
-        if (*(u32 *)(p + 0x2c) != 0) fn_8018109c(p + 0x28);
-        ((struct B236 *)*(char **)(p + 4))->a2 = 1;
-        ((struct B236 *)*(char **)(p + 4))->a5 = 1;
+        p->vtbl = D_8032FE9C;
+        if (p->sound.range != 0) fn_8018109c(&p->sound);
+        p->owner->flags236.b2 = 1;
+        p->owner->flags236.b5 = 1;
         fn_80022bbc(p, 0);
     }
     return p;

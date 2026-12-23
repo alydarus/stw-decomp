@@ -1,4 +1,4 @@
-/* FUN_801bcfd4 @ 801bcfd4  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.2 Sol draft, rewritten by Claude Opus 5.5; reviewed by GPT-6.2 Astra)
+/* FUN_801bcfd4 @ 801bcfd4  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.2 Sol draft, rewritten by Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    Names are offsets. Evidence for the others:
    - the stats object behind C+0x310: +0x77 mask 0x30 is BS_EXPLOSIVE in include/include/battle_stats_bits.h;
    - the only virtual call loads the vtable into r12 and calls the word at +0xb8 (DOL 801bd178..801bd184); the Xbox
@@ -6,6 +6,7 @@
      8002e4b8 returns 0, Xbox xor al; the Character vtable 0x803164dc overrides it with 8001bd58, which returns the
      word at +0xc4 == 0 as 0/1) of the shared entity interface in include/include/entity_iface_803145bc.h, so C
      derives from Class_v80316cf0 instead of declaring its own slot list. */
+/* E is the Burn and T the Burns of 801bda40 / 801bde3c (170 entries, then count). */
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/entity_iface_803145bc.h"
@@ -44,23 +45,23 @@ struct S_24c {
 };
 
 struct C : Class_v80316cf0 {
-    Vec4 x14;
+    Vec4 pos;
     char x24[0x233 - 0x24];
-    Bits x233, x234;
+    Bits flags233, flags234;
     char x235[4];
     unsigned char : 6;
     unsigned char x239b6 : 1;
     unsigned char : 1;
     char x23a[0x24c - 0x23a];
-    S_24c x24c;
+    S_24c activity;
     char x2f4[0x30c - 0x2f4];
-    Bits x30c;
+    Bits state30c;
     char x30d[3];
-    S_310 *x310;
+    S_310 *stats;
     char x314[0x34c - 0x314];
-    int x34c;
+    int battle_mode;
     char x350[0x5d0 - 0x350];
-    Bits x5d0;
+    Bits flags5d0;
 };
 
 /* E+0x20, read by 8018072c at +0, +4, +8, +0xc */
@@ -74,20 +75,20 @@ struct H {
 struct E {
     C *a;
     T_801bcfd4_4 *b;
-    float x8, xc, x10;
-    int x14;
-    unsigned short x18;
-    Bits1a x1a;
-    int x1c;
-    H x20;
+    float start, end, lit;
+    int sound;
+    unsigned short screamIn;
+    Bits1a flags;
+    int over;
+    H flame;
 };
 
 /* 170 entries fill 0x1fe0; 801bd728 reads the signed count at +0x1fe0 */
 struct T {
     E x0[170];
-    signed char x1fe0;
+    signed char count;
     char x1fe1[3];
-    int x1fe4;
+    int silent;
 };
 
 /* sda -0x69c0 points at an object whose +0x134 is passed to 80275374, which reads +0, +4, +8, +9, +0x10 */
@@ -119,13 +120,13 @@ void fn_8018072c(H *, const Vec4 *);
 
 extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
 {
-    if (e->xc < D_80360434.x0 || !e->a->x239b6) {
+    if (e->end < D_80360434.x0 || !e->a->x239b6) {
         fn_801bd380(t, e);
         fn_801bd728(t, &idx);
         return 0;
     }
 
-    if (e->x14 == -1) {
+    if (e->sound == -1) {
         unsigned char buf[8];
         buf[0] = 0;
         buf[1] = 0;
@@ -135,56 +136,56 @@ extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
         buf[5] = 0;
         buf[6] = 0;
         buf[7] = 0;
-        e->x14 = fn_80275374(&sda_m69c0->x134, 0, e->a, buf, -1.0f);
-        if (e->x14 == -1) {
-            if (e->x8 < D_80360434.x0 - 0.5f) {
+        e->sound = fn_80275374(&sda_m69c0->x134, 0, e->a, buf, -1.0f);
+        if (e->sound == -1) {
+            if (e->start < D_80360434.x0 - 0.5f) {
                 fn_801bd380(t, e);
                 fn_801bd728(t, &idx);
                 return 0;
             }
             return 1;
         }
-        --t->x1fe4;
+        --t->silent;
     }
 
     C *a;
-    if (e->x1a.b5 && !(a = e->a)->x233.b1) {
-        if (e->x1a.b4 && a->x310->x7a.b2
-            && !a->x30c.b0 && !a->x234.b0 && !a->x30c.b2) {
-            a->x24c.b1 = 1;
-            a->x24c.b4 = 1;
-            a->x24c.b11 = 1;
-            fn_8001f000(&e->a->x24c, 2, 0, 0, 1);
+    if (e->flags.b5 && !(a = e->a)->flags233.b1) {
+        if (e->flags.b4 && a->stats->x7a.b2
+            && !a->state30c.b0 && !a->flags234.b0 && !a->state30c.b2) {
+            a->activity.b1 = 1;
+            a->activity.b4 = 1;
+            a->activity.b11 = 1;
+            fn_8001f000(&e->a->activity, 2, 0, 0, 1);
         } else {
             if (!a->vf0b8()) {
                 a = e->a;
-                const bool skip = a->x5d0.b3 || a->x34c == 2 || a->x34c == 3;
-                if (!skip && !a->x310->x7a.b2 && !a->x30c.b0 && !a->x234.b0) {
-                    if (a->x310->explosive) {
-                        if (a->x24c.x8 != 0xbf) {
-                            a->x24c.b1 = 1;
-                            a->x24c.b4 = 1;
-                            a->x24c.b11 = 1;
-                            fn_800217fc(&e->a->x24c, 0, 0, 0);
+                const bool skip = a->flags5d0.b3 || a->battle_mode == 2 || a->battle_mode == 3;
+                if (!skip && !a->stats->x7a.b2 && !a->state30c.b0 && !a->flags234.b0) {
+                    if (a->stats->explosive) {
+                        if (a->activity.x8 != 0xbf) {
+                            a->activity.b1 = 1;
+                            a->activity.b4 = 1;
+                            a->activity.b11 = 1;
+                            fn_800217fc(&e->a->activity, 0, 0, 0);
                         }
-                    } else if (e->x1a.b4 && a->x24c.x8 != 0xbe) {
-                        a->x24c.b1 = 1;
-                        a->x24c.b4 = 1;
-                        a->x24c.b11 = 1;
-                        fn_80021794(&e->a->x24c, 0);
+                    } else if (e->flags.b4 && a->activity.x8 != 0xbe) {
+                        a->activity.b1 = 1;
+                        a->activity.b4 = 1;
+                        a->activity.b11 = 1;
+                        fn_80021794(&e->a->activity, 0);
                     }
                 }
             }
 
-            if (e->x1a.b4 && e->x10 <= D_80360434.x0) {
-                e->x10 = D_80360434.x0 + 0.33333f;
-                short v18 = e->x18;
+            if (e->flags.b4 && e->lit <= D_80360434.x0) {
+                e->lit = D_80360434.x0 + 0.33333f;
+                short v18 = e->screamIn;
                 bool call = true;
-                if (e->x18 > 6.99993f) {
-                    e->x18 = 6;
-                } else if (e->x1a.count) {
-                    e->xc += 0.33333f;
-                    --e->x1a.count;
+                if (e->screamIn > 6.99993f) {
+                    e->screamIn = 6;
+                } else if (e->flags.count) {
+                    e->end += 0.33333f;
+                    --e->flags.count;
                     call = false;
                 }
                 if (call) {
@@ -194,8 +195,8 @@ extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
         }
     }
 
-    if (e->x20.x4) {
-        fn_8018072c(&e->x20, &e->a->x14);
+    if (e->flame.x4) {
+        fn_8018072c(&e->flame, &e->a->pos);
     }
     return 1;
 }

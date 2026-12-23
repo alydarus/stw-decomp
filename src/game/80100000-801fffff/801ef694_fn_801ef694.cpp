@@ -1,4 +1,6 @@
-/* fn_801ef694 @ 801ef694  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra) */
+/* fn_801ef694 @ 801ef694  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the skeleton as in skeleton_generated.h; the character fields are named as in character_generated.h and
+   health_generated.h; the swarm slot as in 801ee68c. */
 /* GC 800214a8 reads this+0x80 and 800214b0 forwards the target to 800b4990, which reads target+6 at 800b4a44; Xbox 0x8ca90 and 0x8786d confirm the chain. */
 /* GC 8007c198/8007c1b4 read and update the seed through r3, and 8007c1d0 returns f1; Xbox 0x101dd2 calls 0x11270. */
 /* GC 801ef760..801ef770 reads z/y/x, then 801ef778..801ef780 writes x/y/z only; 800e0028 forwards r4 to 800e06e0 and 80065f54, with reads of the unset w at 800e0e20 and 80065fd8. Xbox 0x101e30..0x101e42 supplies four lanes. */
@@ -12,9 +14,9 @@ struct BA {
 struct M44 { f32 m[4][4]; };
 struct P {
     int x0;
-    int x4;
+    int bone_count;
     char p8[0x624 - 0x8];
-    u8 x624;
+    u8 bone_map;
     char p625[0x62a - 0x625];
     u8 x62a;
 };
@@ -29,23 +31,23 @@ struct S24c {
 };
 struct A {
     char p0[0x6];
-    u16 x6;
+    u16 uid;
     char p8[0x188 - 0x8];
-    P *x188;
-    M44 *x18c;
+    P *skeleton;
+    M44 *bone_matrices;
     char p190[0x233 - 0x190];
-    BA x233;
+    BA flags233;
     char p234[0x23b - 0x234];
-    BA x23b;
+    BA flags23b;
     char p23c[0x24c - 0x23c];
-    S24c x24c;
+    S24c activity;
 };
 struct O {
     char p0[0x10];
-    A *x10;
-    u32 x14;
+    A *entity;
+    u32 entity_uid;
     char p18;
-    BA x19;
+    BA flags;
 };
 
 extern "C" {
@@ -60,12 +62,12 @@ void fn_80021464(S24c *, A *, float);
 inline static M44 *bone(A *a)
 {
     u8 k;
-    if (!a->x188)
+    if (!a->skeleton)
         return &D_803cc888;
-    k = a->x188->x62a;
-    if (k >= a->x188->x4)
-        k = a->x188->x624;
-    return a->x18c + k;
+    k = a->skeleton->x62a;
+    if (k >= a->skeleton->bone_count)
+        k = a->skeleton->bone_map;
+    return a->bone_matrices + k;
 }
 
 inline static void Pos(Vec4 *out, const M44 *mat)
@@ -80,18 +82,18 @@ inline static void Pos(Vec4 *out, const M44 *mat)
 
 extern "C" void fn_801ef694(O *o, A *a, A *p)
 {
-    o->x10 = a;
+    o->entity = a;
     if (a)
-        o->x14 = a->x6;
-    o->x10->x23b.b4 = 1;
-    o->x10->x24c.set_bits();
-    fn_80021464(&o->x10->x24c, p, 1.0f);
-    if (o->x10->x233.b5) {
+        o->entity_uid = a->uid;
+    o->entity->flags23b.b4 = 1;
+    o->entity->activity.set_bits();
+    fn_80021464(&o->entity->activity, p, 1.0f);
+    if (o->entity->flags233.b5) {
         f32 t = Random_float(&sda_m662c);
         Vec4 v;
-        Pos(&v, bone(o->x10));
+        Pos(&v, bone(o->entity));
         fn_800e0028(D_8038d9e0, &v, t);
     }
-    o->x19.b1 = 1;
-    o->x19.b0 = 1;
+    o->flags.b1 = 1;
+    o->flags.b0 = 1;
 }

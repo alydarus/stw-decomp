@@ -1,4 +1,6 @@
-/* FUN_801f0870 @ 801f0870  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra) */
+/* FUN_801f0870 @ 801f0870  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; the character fields are
+   named as in character_generated.h and health_generated.h; the formation as in 801efe60 (formation_area.h). */
 /* GC 801e7e00 stores arr[idx] through r4 at 801e7e18; all four callers test the low byte and use the output as a record with position at +0x508. Xbox 0xdb8e0 passes the iterator and the output slot to 0xcc380 and tests AL. */
 /* Xbox 0xdb8e0 rotates the offset, assigns the sum and applies the angle. GC stores the unset fourth component of that sum at +0x514; the FPR used there has no definition in the function. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
@@ -40,50 +42,50 @@ struct S2 {
 
 struct P {
     char p0[0x2d8];
-    S2 x2d8;
+    S2 walker;
     char p2e0[0x504 - 0x2e0];
-    u8 x504;
+    u8 post_set;
     char p505[0x508 - 0x505];
-    V4 x508;
-    f32 x518;
+    V4 post_pos;
+    f32 post_yaw;
 };
 
 struct PIter2 { P **arr; unsigned int x4, x8, idx; int cnt; unsigned char done; };
 struct O : PIter2 {
-    V4 x18;
+    V4 center;
     char p28[0x30 - 0x28];
-    f32 x30;
+    f32 heading;
     char p34[0x3c - 0x34];
-    V4 x3c;
+    V4 offset;
     char p4c[0x6c - 0x4c];
-    u32 x6c;
+    u32 steps;
     char p70[0x80 - 0x70];
-    int x80;
+    int aim_mode;
     void xdb560(P *p, const f32 *a);
 };
 
 inline void O::xdb560(P *p, const f32 *a)
 {
-    switch (x80) {
+    switch (aim_mode) {
     case 0:
         if (a) {
-            p->x518 = *a;
+            p->post_yaw = *a;
         } else {
-            V4 d = p->x508 - x18;
-            p->x518 = atan2(d.x, d.z);
+            V4 d = p->post_pos - center;
+            p->post_yaw = atan2(d.x, d.z);
         }
         break;
     case 3:
         if (a) {
-            p->x518 = 3.1415927f + *a;
+            p->post_yaw = 3.1415927f + *a;
         } else {
-            V4 d = x18 - p->x508;
-            p->x518 = atan2(d.x, d.z);
+            V4 d = center - p->post_pos;
+            p->post_yaw = atan2(d.x, d.z);
         }
         break;
     case 1:
     case 2:
-        p->x518 = x30;
+        p->post_yaw = heading;
         break;
     }
 }
@@ -95,7 +97,7 @@ int FUN_801f0870(O *o);
 
 int FUN_801f0870(O *o)
 {
-    f32 step = 6.28318548f / o->x6c;
+    f32 step = 6.28318548f / o->steps;
     u8 done = 0;
     while (!done) {
         u32 n = o->cnt;
@@ -103,15 +105,15 @@ int FUN_801f0870(O *o)
         if (fn_801e7e00(o, &p)) {
             done = 1;
         } else {
-            V4 v = o->x3c;
+            V4 v = o->offset;
             int sign = (n & 1) == 1 ? -1 : 1;
             int k = (n + 1) >> 1;
             f32 a = step * (sign * k);
             v.RotateY(wrap(a, 6.28318548f));
-            p->x508 = o->x18 + v;
-            p->x504 = 1;
+            p->post_pos = o->center + v;
+            p->post_set = 1;
             o->xdb560(p, &a);
-            p->x2d8 = S2(0xd3, 0);
+            p->walker = S2(0xd3, 0);
         }
     }
     return 1;

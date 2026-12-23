@@ -1,48 +1,63 @@
-/* near_anim_state_step @ 801da5ec  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* near_anim_state_step @ 801da5ec  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-struct Qb { char pad[0x1b0]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct Pb { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-void fn_8007b3ec(char *);
-void FUN_800abb38(char *, char *, s32);
-extern char fn_801da584[];
+#include "match/ai_character.h"
+/* Actbc_EffectLoadWait: waits until the cutscene animation file is loaded (loaded is set by the callback 801da584), hands it
+ * to 801da984 and starts clip 0x180 + slot;
+ * the callback also sets load_done after the last part, and finish then sends the next update to 801da75c. */
+typedef struct Actbc {
+    AIBits x0;
+    u8 x1[3];
+    AIChar *owner;
+    u8 x8[8];
+    s32 slot;
+    s32 x14;
+    u8 *data;
+    s32 file;
+    u8 load_done;
+    u8 finish;
+    u8 loaded;
+} Actbc;
+void fn_8007b3ec(u8 *);
+void FUN_800abb38(u8 *, u8 *, s32);
+void fn_801da584(void);
 void fn_801aeeac(void);
 void fn_8015ea40(void);
-void fn_801da984(char *);
-void fn_801da75c(char *);
-void fn_801aed28(s32, s32, s32, char *, char *, s32, s32);
-void fn_801da5ec(char *p) {
-    char *q;
+void fn_801da984(Actbc *);
+void fn_801da75c(Actbc *);
+void fn_801aed28(s32, u8 *, s32, void (*)(void), Actbc *, s32, s32);
+void fn_801da5ec(Actbc *p) {
+    AIChar *q;
     s32 base;
-    s32 k;
-    if (*(u8 *)(p + 0x21) == 0) {
-        if (*(u8 *)(p + 0x22) == 0) {
+    s32 clip;
+    if (p->finish == 0) {
+        if (p->loaded == 0) {
             do {
                 fn_801aeeac();
                 fn_8015ea40();
-            } while (*(u8 *)(p + 0x22) == 0);
+            } while (p->loaded == 0);
         }
-        if (*(u8 *)(p + 0x22) != 0) {
-            *(u8 *)(p + 0x22) = 0;
+        if (p->loaded != 0) {
+            p->loaded = 0;
             fn_801da984(p);
-            q = *(char **)(p + 4);
-            k = *(s32 *)(p + 0x10) + 0x180;
-    if (((struct Qb *)q)->a0 != 0) fn_8007b3ec(q + 0xE0);
-    *(s32 *)(q + 0x1AC) = k;
-    *(f32 *)(q + 0x198) = 0.0f;
-    *(f32 *)(q + 0x19C) = 1.0f;
-    *(s32 *)(q + 0x194) = (s32)(*(f32 *)(q + 0x198) / 0.05f);
-    ((struct Qb *)q)->a0 = 1;
-    *(f32 *)(q + 0x1A0) = *(f32 *)(q + 0x198);
-    base = *(s32 *)(q + 0x194);
-    *(s32 *)(q + 0x1A8) = base + 2;
-    *(f32 *)(q + 0x1A4) = (f32)(0.05f * (f32)*(s32 *)(q + 0x1A8)) - *(f32 *)(q + 0x1A0);
-    FUN_800abb38(q + 0xE0, q + 0xE0, base);
-            if (*(u8 *)(p + 0x20) == 0) {
-                fn_801aed28(*(s32 *)(p + 0x1C), *(s32 *)(p + 0x18), 0x8000, fn_801da584, p, 0, *(s32 *)(p + 0x14));
+            q = p->owner;
+            clip = p->slot + 0x180;
+            if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+            q->anim_id = clip;
+            q->anim_time = 0.0f;
+            q->anim_rate = 1.0f;
+            q->anim_frame = (s32)(q->anim_time / 0.05f);
+            q->anim_flags.b0 = 1;
+            q->anim_time_prev = q->anim_time;
+            base = q->anim_frame;
+            q->anim_frame_end = base + 2;
+            q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
+            FUN_800abb38(q->anim, q->anim, base);
+            if (p->load_done == 0) {
+                fn_801aed28(p->file, p->data, 0x8000, fn_801da584, p, 0, p->x14);
             } else {
-                *(u8 *)(p + 0x21) = 1;
+                p->finish = 1;
             }
-            *(s32 *)(p + 0x14) = 0;
+            p->x14 = 0;
         }
     } else {
         fn_801da75c(p);

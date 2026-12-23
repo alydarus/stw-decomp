@@ -1,18 +1,19 @@
-/* 801ede80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn */
+/* 801ede80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct R { char p[0x60]; float t[6][3]; char pad[8]; int a[6]; } R;
-typedef struct E { char p[0xbc]; R *xbc; char pc0[0x254 - 0xc0]; int x254; char p258[0x5f4 - 0x258]; int x5f4; } E;
-typedef struct O { char p[0x20]; E *x20; } O;
+typedef struct E { char p[0xbc]; R *progress; char pc0[0x254 - 0xc0]; int activity_id; char p258[0x5f4 - 0x258]; int weapon_kind; } E;
+typedef struct O { char p[0x20]; E *owner; } O;
 extern unsigned __cvt_fp2unsigned(float);
 extern void fn_801edf44(O *, unsigned);
 void fn(O *o, unsigned a) {
-    E *e = o->x20;
-    int s = e->x254;
+    E *e = o->owner;
+    int s = e->activity_id;
     if (s == 0x20 || s == 0x24 || s == 0x2b) {
-        R *b = e->xbc;
+        R *b = e->progress;
         u8 k;
-        int i = e->x5f4;
+        int i = e->weapon_kind;
         unsigned n;
         if (i >= 6) i = 0;
         k = b->a[i];

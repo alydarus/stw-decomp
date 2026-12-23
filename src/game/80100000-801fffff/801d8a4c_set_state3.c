@@ -1,6 +1,11 @@
-/* set_state3 @ 801d8a4c  EXACT GC/2.7 -O4,s (hand) - worker B */
+/* set_state3 @ 801d8a4c  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-extern u8 sda13_m7df6;
-//@ 801d8a4c set_state3
-void fn_8001e874(char *, s32, s32);
-void fn_801d8a4c(char *p) { char *q; char *r; *(s32 *)(p + 0x78) = 3; q = *(char **)(p + 0x20); r = q + 0x24C; if (*(s32 *)(r + 8) != 0 && (((*(u8 *)r >> 5) & 1))) fn_8001e874(r, -1, *(s32 *)(p + 0x7C)); }
+#include "match/ai_character.h"
+typedef struct Ent_ACT_GUARD { char p0[0x20]; AIChar *owner; char p24[0x78 - 0x24]; s32 state; s32 x7c; } Ent_ACT_GUARD;
+void fn_8001e874(AIActivity *, s32, s32);
+void fn_801d8a4c(Ent_ACT_GUARD *guard) {
+    AIActivity *activity;
+    guard->state = 3;
+    activity = &guard->owner->activity;
+    if (activity->id != 0 && activity->x0.b2) fn_8001e874(activity, -1, guard->x7c);
+}

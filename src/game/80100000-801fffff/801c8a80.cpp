@@ -1,4 +1,7 @@
-/* 801c8a80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Turn__1OFv */
+/* 801c8a80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Turn__1OFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h; the voice as in 801bb320. yaw_changed is set with every new yaw (8001001c). */
+/* Whirl of 801c91f0: speed, state and trail are named there; target is the entity it turns to next. */
 //CPP
 #include "match/ctx.h"
 
@@ -10,12 +13,12 @@ struct F8 {
 u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
 };
 struct X {
-void *x0;
+void *stream;
 char p4[0x78 - 4];
-void *x78;
+void *owner;
 char p7c[0x82 - 0x7c];
-u16 x82;
-unsigned int x84;
+u16 busy;
+unsigned int handle;
 };
 struct Hd {
 unsigned int id;
@@ -29,15 +32,15 @@ f32 x, y, z;
 };
 struct Y {
 char p0[0x14];
-f32 x14, x18, x1c;
+f32 pos_x, pos_y, pos_z;
 char p20[0x50 - 0x20];
-f32 x50;
+f32 yaw;
 char p54[0x1c4 - 0x54];
-u8 x1c4;
+u8 yaw_changed;
     char p1c5[0x235 - 0x1c5];
-F8 x235;
+F8 flags235;
 char p236[0x450 - 0x236];
-char x450[4];
+char path[4];
 };
 struct Ctl {
 virtual void c0();
@@ -100,7 +103,7 @@ virtual void stop();
 };
 struct K {
 char p[4];
-f32 x4;
+f32 step;
 char p8[8];
 };
 extern "C" {
@@ -121,8 +124,8 @@ static inline u8 valid(Hd *t) {
         p = &t->id;
         unsigned v = t->id;
         r = 0;
-        if (p == x->x78 && v == x->x84) {
-            if (x->x82 != 0 || (x->x0 && fn_80264810(x))) r = 1;
+        if (p == x->owner && v == x->handle) {
+            if (x->busy != 0 || (x->stream && fn_80264810(x))) r = 1;
         }
     } else {
         r = 0;
@@ -137,13 +140,13 @@ return a - 6.2831855f * rnd(a / 6.2831855f);
 }
 struct O {
     char p0[4];
-    Y *x4;
+    Y *owner;
     char p8[0x1c - 8];
-    f32 x1c;
+    f32 speed;
     char p20[0x2c - 0x20];
-    Ctl *x2c;
-    int x30;
-    Hd h;
+    Ctl *target;
+    int state;
+    Hd trail;
     void fn_801c90f8();
     void Turn();
 };
@@ -151,35 +154,35 @@ void O::Turn() {
     Y *y;
     V3 *t;
     f32 dx, dz, d;
-    if (h.p) {
-        if (valid(&h)) fn_8018072c(&h, (char *)x4 + 0x14);
+    if (trail.p) {
+        if (valid(&trail)) fn_8018072c(&trail, (char *)&owner->pos_x);
     }
-    y = x4;
-    t = x2c->pos();
-    dz = t->z - y->x1c;
-    dx = t->x - y->x14;
+    y = owner;
+    t = target->pos();
+    dz = t->z - y->pos_z;
+    dx = t->x - y->pos_x;
     {
         f32 ang;
         f32 cur;
         ang = fn_802d1ea0(dx, dz);
-        cur = x4->x50;
+        cur = owner->yaw;
         d = wrap(ang - cur);
-    if (d < -x1c * D_80360434.x4) d = -x1c * D_80360434.x4;
-    else if (d > x1c * D_80360434.x4) d = x1c * D_80360434.x4;
+    if (d < -speed * D_80360434.step) d = -speed * D_80360434.step;
+    else if (d > speed * D_80360434.step) d = speed * D_80360434.step;
         d = wrap(d + cur);
     }
-    { Y *a = x4; if (a->x50 != d) a->x1c4 = 1;
-    a->x50 = d; }
+    { Y *a = owner; if (a->yaw != d) a->yaw_changed = 1;
+    a->yaw = d; }
     if (dx * dx + dz * dz < 9.0f) {
-        x2c->stop();
+        target->stop();
         fn_801c90f8();
     } else {
         u8 b;
         b = 0;
-        if (x4->x235.a2 || x4->x235.a3) b = 1;
+        if (owner->flags235.a2 || owner->flags235.a3) b = 1;
         if (b) {
-            fn_8008cbc8(x4->x450, x2c->pos(), 0);
-            x30 = 2;
+            fn_8008cbc8(owner->path, target->pos(), 0);
+            state = 2;
         }
     }
 }

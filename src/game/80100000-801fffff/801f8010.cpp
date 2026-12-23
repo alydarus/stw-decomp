@@ -1,4 +1,4 @@
-/* 801f8010 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f8010 */
+/* 801f8010 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801f8010; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -39,8 +39,15 @@ struct S {
     float x4;
 };
 struct Tm { char p0[4]; float x4; char p8[8]; };
+/* projectiles.cpp manager (constructor 801bb320): the emitter 801b0f8c of the group at +0xac4, whose slot +0x0c is Hit */
+struct Projectiles {
+    char p0[0xad4];
+    VO xad4;
+    VO *Emitter() { return &xad4; }
+    void Hit(V4 *from, V4 *to) { Emitter()->f1(from, to); }
+};
 extern "C" {
-extern char D_803c76ec[];
+extern Projectiles D_803c76ec;
 extern char D_803d6c24[];
 extern Tm D_80360434;
 extern Grid *sda_m7538;
@@ -92,7 +99,7 @@ void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to) {
 
     Unit *unit = 0;
     V4 end(*to);
-    ((VO *)(D_803c76ec + 0xad4))->f1(eye, &end);
+    D_803c76ec.Hit(eye, &end);
     d = *to - *eye;
     if (fn_8005f108(sda_m7538, 0.0f, eye, &d, &hit, 1, 0)) end = hit.pos;
     V4 stop;

@@ -1,4 +1,5 @@
-/* 801ea860 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ea860 */
+/* 801ea860 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801ea860; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: owner and id of the activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -56,7 +57,7 @@ struct Actor {
     char p0[0x14];
     V4 pos;
     V4 vel;
-    V4 x34;
+    V4 grav;
     char p44[0x233 - 0x44];
     F8 f233;
 };
@@ -75,9 +76,9 @@ struct Path {
 };
 struct O {
     F8 f0;
-    Actor *x4;
-    int x8;
-    int xc;
+    Actor *owner;
+    int id;
+    int vtbl;
     void *x10;
     f32 x14, x18, x1c, x20, x24;
     F8 f28;
@@ -89,14 +90,14 @@ extern "C" f32 sda_m6794;
 extern "C" void fn_801ea860(O *o, int kind, const V4 *target, void *look, f32 unused, f32 speed) {
     o->f0.a1 = 1;
     o->f0.a2 = 0;
-    o->x8 = kind;
+    o->id = kind;
     o->x10 = look;
     o->x14 = 0.0f;
-    o->x4->x34 = V4(0.0f, 0.0f, 0.0f);
+    o->owner->grav = V4(0.0f, 0.0f, 0.0f);
     V4 vel(0.0f, 0.0f, 0.0f);
-    o->x4->f233.a6 = 0;
-    o->x4->f233.a7 = 0;
-    V4 d(target->x - o->x4->pos.x, target->y - o->x4->pos.y, target->z - o->x4->pos.z);
+    o->owner->f233.a6 = 0;
+    o->owner->f233.a7 = 0;
+    V4 d(target->x - o->owner->pos.x, target->y - o->owner->pos.y, target->z - o->owner->pos.z);
     f32 dist = My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
     V4 dir(0.0f, 0.0f, 0.0f);
     if (dist > 0.0f) {
@@ -108,7 +109,7 @@ extern "C" void fn_801ea860(O *o, int kind, const V4 *target, void *look, f32 un
     if (time < minTime) time = minTime;
     f32 rate = dist / time;
     if (!o->f28.a3) {
-        V4 cur = o->x4->vel;
+        V4 cur = o->owner->vel;
         vel = dir * rate;
         if (LenSq(cur) > 0.0f) {
             f32 curLen = My_sqrtf(LenSq(cur));
@@ -137,10 +138,10 @@ extern "C" void fn_801ea860(O *o, int kind, const V4 *target, void *look, f32 un
     }
     sda_m6794 = 0.0f;
     D_803cc81c.SetX24(sda_m7cf4);
-    D_803cc81c.SetStart(o->x4->pos);
-    D_803cc81c.SetStartVel(o->x4->vel);
+    D_803cc81c.SetStart(o->owner->pos);
+    D_803cc81c.SetStartVel(o->owner->vel);
     D_803cc81c.SetEnd(*target);
     D_803cc81c.SetEndVel(vel);
     D_803cc81c.SetTime(time);
-    o->x18 = Distance(*target, o->x4->pos);
+    o->x18 = Distance(*target, o->owner->pos);
 }

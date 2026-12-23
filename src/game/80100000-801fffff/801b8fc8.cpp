@@ -1,4 +1,5 @@
-/* 801b8fc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b8fc8 */
+/* 801b8fc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801b8fc8; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Out is the Projectile of 801bb320; effect is stopped by 801b2d58. */
 //CPP
 #include "match/ctx.h"
 
@@ -48,7 +49,7 @@ struct V4 {
     f32 len() const { return My_sqrtf(x * x + y * y + z * z); }
     V4 withLen(f32 l) const { V4 r; f32 s = l / len(); r.x = x * s; r.y = y * s; r.z = z * s; return r; }
 };
-struct R { char p[0x14]; V4 x14; };
+struct R { char p[0x14]; V4 pos; };
 struct Q {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
@@ -56,7 +57,7 @@ struct Q {
     virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
     virtual void s40(); virtual void s41(); virtual int vb0();
 };
-struct Out { char p[0x10]; V4 x10; char p20[0x70 - 0x20]; int x70; };
+struct Out { char p[0x10]; V4 vel; char p20[0x70 - 0x20]; int effect; };
 extern "C" {
 Out *fn_801b7a48(void *, V4 *, Q *, R *, int, int, f32);
 extern char sda_m6630;
@@ -72,7 +73,7 @@ extern "C" void fn_801b8fc8(char *self, V4 *p, Q *q, R *r)
 {
     f32 w;
     Out *o = fn_801b7a48(self + 0x10, p, q, r, 0, 0, 0.0f);
-    V4 d = *p - r->x14;
+    V4 d = *p - r->pos;
     V4 c = V4(0.0f, 1.0f, 0.0f) ^ d;
     V4 e = d ^ c;
     static f32 k1 = 20.0f;
@@ -83,12 +84,12 @@ extern "C" void fn_801b8fc8(char *self, V4 *p, Q *q, R *r)
     f32 sn = sinf(ang);
     f32 cs = cosf(ang);
     V4 t = a * cs + b * sn;
-    o->x10.x = t.x;
-    o->x10.y = t.y;
-    o->x10.z = t.z;
+    o->vel.x = t.x;
+    o->vel.y = t.y;
+    o->vel.z = t.z;
     /* ORIGINAL READS UNSET VALUE: w is never set, o->x10.w stored from saved f27 (fix for PC port) */
-    o->x10.w = w;
+    o->vel.w = w;
     if (o) {
-        o->x70 = fn_8020f3f0(sda_m69c0 + 0xf4, q->vb0(), o);
+        o->effect = fn_8020f3f0(sda_m69c0 + 0xf4, q->vb0(), o);
     }
 }

@@ -1,4 +1,4 @@
-/* fn_801c8300 @ 801c8300  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): GPT-6 Astra (draft); by-value V operator-, Xbox-shaped vector methods and class interfaces: Claude Opus 5.5)
+/* fn_801c8300 @ 801c8300  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): GPT-6 Astra (draft); by-value V operator-, Xbox-shaped vector methods and class interfaces: Claude Opus 5.5); polished by alydarus (AI-generated: Claude Opus 5.6)
    Xbox partner 0x67bd0 (found through the caller pair 801c7ef0 = Xbox 0x69ea0, which calls it first). Its vtable offsets are
    the GC ones minus 8 (0x90/0xd0/0xe0 and 0x144/0x148/0x14c here); same control flow.
    Vector code there: 0x1ad760 = operator- returning a new vector (this - arg into the return buffer), 0x1ad8b0 = in-place
@@ -18,6 +18,8 @@
    Grey-area call (CONTRIBUTING "Rulings"): the slots between those used are declared from the DOL vtables with the
    body each one installs (same practice as V800bc6f4 in the published 80193f64); +0x98 returns a pointer to the
    xyz prefix of the position (Character override 8003b11c: this + 0x14). Fields are named by offset. */
+/* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
+   activity as in gc_types.h. */
 #include "match/CH/sdk/tpshim/global.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 typedef unsigned char u8;
@@ -48,25 +50,25 @@ struct Order : Class_v803145bc {
     virtual u8 vf158();                             /* +158 801ce950: returns 1; Xbox mov al,1 */
     virtual f32 vf15c();                            /* +15c 802083cc: returns a float constant (lfs f1 / Xbox fld) */
 };
-struct P {char p0[0x14];V x14;char p20[0x544-0x20];Order *x544;};
-struct O {int x0;P *x4;char p8[0x2c-8];Class_v80316cf0 *x2c;};
+struct P {char p0[0x14];V pos;char p20[0x544-0x20];Order *order_next;};
+struct O {int x0;P *owner;char p8[0x2c-8];Class_v80316cf0 *target;};
 
 static inline V operator-(const V &a, const V &b) { return V(a.x - b.x, a.y - b.y, a.z - b.z); }
 
 extern "C" void fn_801c8300(O *o) {
-    if (o->x4->x544->vf150()) {
-        o->x2c = o->x4->x544->vf150();
+    if (o->owner->order_next->vf150()) {
+        o->target = o->owner->order_next->vf150();
         return;
     }
-    Class_v80316cf0 *s = o->x4->x544->vf154();
+    Class_v80316cf0 *s = o->owner->order_next->vf154();
     if (!s) {
-        o->x2c = 0;
+        o->target = 0;
         return;
     }
     Class_v80316cf0 *it = s->vf0e8();
     if (!it || it->vf0d8()) {
-        o->x2c = s;
-        o->x4->x544->vf14c(s);
+        o->target = s;
+        o->owner->order_next->vf14c(s);
         return;
     }
     Class_v80316cf0 *p;
@@ -74,19 +76,19 @@ extern "C" void fn_801c8300(O *o) {
         p = it;
         it = it->vf0e8();
     } while (it && !it->vf0d8());
-    V u = *p->vf098() - o->x4->x14;
+    V u = *p->vf098() - o->owner->pos;
     u.normalize();
-    V t = *p->vf098() - o->x4->x14;
+    V t = *p->vf098() - o->owner->pos;
     float best = t.mag2();
     Class_v80316cf0 *pick = p;
     for (Class_v80316cf0 *n = s; n != p && n; n = n->vf0e8()) {
-        t = *n->vf098() - o->x4->x14;
+        t = *n->vf098() - o->owner->pos;
         float k = t.mag2();
         if (k <= best && t.dot(u) >= 0.0f) {
             best = k;
             pick = n;
         }
     }
-    o->x4->x544->vf14c(pick);
-    o->x2c = pick;
+    o->owner->order_next->vf14c(pick);
+    o->target = pick;
 }

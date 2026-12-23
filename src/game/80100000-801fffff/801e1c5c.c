@@ -1,4 +1,8 @@
-/* 801e1c5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e1c5c */
+/* 801e1c5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801e1c5c; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the combat manager by its use in 801e3e8c (message ring, frame time, modules); the character fields are
+   named as in character_generated.h and health_generated.h; the character fields are named as in
+   character_generated.h and health_generated.h; the module as in 801e3e8c and 801e441c. dist2 is compared with
+   squares (801e1840). */
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -22,24 +26,33 @@ typedef struct T {
 } T;
 typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
 typedef struct X { char p[0x24c]; BF x24c; } X;
-typedef struct A { char p[8]; T t; char pe0[0xfc - 0xe0]; X *xfc; char p100[0x118 - 0x100]; float x118; } A;
-typedef struct P { char p[0x50]; float x50; char p54[0x254 - 0x54]; int x254; char p258[0x320 - 0x258]; float x320; char p324[0x350 - 0x324]; u8 x350; char p351[0x444 - 0x351]; u8 x444; } P;
-typedef struct C { char p[0x234]; BF x234; char p235[0x23a - 0x235]; BF x23a; char p23b[0x310 - 0x23b]; char x310[0x564 - 0x310]; void *x564; char p568[4]; BF x56c; char p56d[0x5d1 - 0x56d]; BF x5d1; } C;
+typedef struct A { char p[8]; T t; char pe0[0xfc - 0xe0]; X *character; char p100[0x118 - 0x100]; float frame_time; } A;
+typedef struct P { char p[0x50]; float yaw; char p54[0x254 - 0x54]; int activity_id; char p258[0x320 - 0x258]; float dist2; char p324[0x350 - 0x324]; u8 retaliate_level; char p351[0x444 - 0x351]; u8 x444; } P;
+typedef struct C { char p[0x234]; BF flags234; char p235[0x23a - 0x235]; BF flags23a; char p23b[0x310 - 0x23b]; char x310[0x564 - 0x310]; void *ladder; char p568[4]; BF mount; char p56d[0x5d1 - 0x56d]; BF flags5d1; } C;
 typedef struct D { char p[0x450]; char x450[0x4fb - 0x450]; u8 x4fb; } D;
-typedef struct S { char p[0x24]; D *x24; char p28[4]; void *x2c; char p30[0x40 - 0x30]; char x40[0x50 - 0x40]; C *x50; char p54[0x65 - 0x54]; BF x65; BF x66; } S;
+typedef struct S { char p[0x24]; D *character; char p28[4]; void *target; char p30[0x40 - 0x30]; char x40[0x50 - 0x40]; C *x50; char p54[0x65 - 0x54]; BF x65; BF x66; } S;
 typedef struct O {
     char p[0x28];
-    A *x28;
-    P *x2c;
+    A *manager;
+    P *leader;
     char p30[4];
-    S *x34;
+    S *steering;
     char p38[4];
-    C *x3c;
+    C *target;
     char p40[4];
     int x44;
     float x48;
 } O;
-extern char D_80302ac0[];
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80302ac0 */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+/* texts of the functions that come before this one in the file, in pool order from 0x80302c1a */
+static const char *earlierText[4] = { "%s_Trigger_Medusa", "%s_m%d", "%s_Medusa", "%s_Stopwatch" };
 extern int sda_m6630;
 extern float sda2_m4b38;
 extern float sda2_m4ad8;
@@ -90,27 +103,27 @@ static inline Ent *alloc(T *t, int m) {
         k++;
         if (k == 10) k = 0;
     } while (k != start);
-    fn_8007bad8(D_80302ac0 + 0x1a2);
+    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
 static inline u8 on(D *d) { return d->x4fb; }
 static inline u8 busy(C *c) {
     u8 r = 0;
-    if (c->x564 != 0 && !c->x56c.b2) r = 1;
+    if (c->ladder != 0 && !c->mount.b2) r = 1;
     return r;
 }
 void fn_801e1c5c(O *o) {
-    if (chk(o->x28, 6)) fn_801e22b8(o);
-    if (o->x3c != 0 && o->x44 != 0) {
-        int k = o->x2c->x444;
-        if (k < 8) fn_800a1d80(o->x3c->x310, k);
+    if (chk(o->manager, 6)) fn_801e22b8(o);
+    if (o->target != 0 && o->x44 != 0) {
+        int k = o->leader->x444;
+        if (k < 8) fn_800a1d80(o->target->x310, k);
     }
     switch (o->x44) {
     case 1:
-        o->x48 -= o->x28->x118;
-        if (o->x48 <= 0.0f && o->x2c->x320 < sda2_m4ad8) {
-            A *a = o->x28;
+        o->x48 -= o->manager->frame_time;
+        if (o->x48 <= 0.0f && o->leader->dist2 < sda2_m4ad8) {
+            A *a = o->manager;
             T *t = &a->t;
             Ent *e;
             {
@@ -120,7 +133,7 @@ void fn_801e1c5c(O *o) {
                 s8 st_;
                 s32 k_;
                 r_ = (struct Ring *)((char *)a + 8);
-                RING_POST((char *)a, 0x40, D_80302ac0 + 0x1a2, s_1)
+                RING_POST((char *)a, 0x40, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s_1)
                 e = (void *)s_1;
             }
             e->x0 = sda2_m4b24;
@@ -130,18 +143,18 @@ void fn_801e1c5c(O *o) {
         break;
     case 2: {
         float d = sda2_m4ad4;
-        if (o->x2c->x320 < sda2_m4ad8 && FUN_801ca6f4(o->x2c, sda2_m4ad0, o->x2c->x50, o->x3c, &d)) {
+        if (o->leader->dist2 < sda2_m4ad8 && FUN_801ca6f4(o->leader, sda2_m4ad0, o->leader->yaw, o->target, &d)) {
             fn_801e2230(o, 3);
             o->x48 = sda2_m4b38;
         } else {
             fn_801e2230(o, 1);
             if (d > sda2_m4b38) {
-                S *s = o->x34;
+                S *s = o->steering;
                 s->x65.b0 = 1;
                 s->x65.b1 = 1;
                 {
                     u8 v;
-                    if (s->x66.b3) v = 1; else v = on(s->x24);
+                    if (s->x66.b3) v = 1; else v = on(s->character);
                     if (v) return;
                 }
                 {
@@ -151,13 +164,13 @@ void fn_801e1c5c(O *o) {
                     q = s->x40;
                     s->x66.b2 = 0;
                     c = s->x50;
-                    if (c && c->x23a.b3) {
+                    if (c && c->flags23a.b3) {
                         s->x66.b2 = 1;
-                        fn_80127174(s->x2c);
-                    } else if (c && c->x234.b0 && !busy(c) && !c->x5d1.b2) {
+                        fn_80127174(s->target);
+                    } else if (c && c->flags234.b0 && !busy(c) && !c->flags5d1.b2) {
                         s->x66.b3 = 1;
                     } else if (c) {
-                        fn_8008c880(s->x24->x450, q, c);
+                        fn_8008c880(s->character->x450, q, c);
                     }
                 }
             }
@@ -168,12 +181,12 @@ void fn_801e1c5c(O *o) {
         break;
     case 4: {
         u8 ok = 1;
-        BF *b = &o->x28->xfc->x24c;
+        BF *b = &o->manager->character->x24c;
         if (!b->b2 && !b->b1) ok = 0;
-        if (ok || o->x2c->x254 != 0xc0) {
+        if (ok || o->leader->activity_id != 0xc0) {
             float a, r;
             fn_801e2230(o, 1);
-            a = sda2_m4acc * (float)o->x2c->x350;
+            a = sda2_m4acc * (float)o->leader->retaliate_level;
             r = fn_80206100(&sda_m6630);
             r *= a;
             o->x48 = sda2_m4b1c * a + sda2_m4b1c * r;

@@ -1,4 +1,5 @@
-/* 801d7310 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d7310 */
+/* 801d7310 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801d7310; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
 
@@ -14,19 +15,19 @@ struct T {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
     virtual u8 v46();
-    char p4[0xc4 - 4]; int xc4; char pc8[0x164 - 0xc8]; float x164;
+    char p4[0xc4 - 4]; int char_type; char pc8[0x164 - 0xc8]; float x164;
 };
 struct E { T *t; int x4; F8 f; u8 get(T **out) const { if (!f.b1) return 0; *out = t; return 1; } };
-struct O { char p0[0xa4]; E *xa4; char pa8[4]; u32 xac; char pb0[0xc8 - 0xb0]; int xc8; };
+struct O { char p0[0xa4]; E *users; char pa8[4]; u32 user_count; char pb0[0xc8 - 0xb0]; int xc8; };
 extern "C" T *sda_m7708;
 extern "C" float fn_80012ad0(float *);
 extern "C" void fn_801d7310(O *o) {
     float mine = 0.5f * (sda_m7708->x164 + sda_m7708->x164);
     o->xc8 = 0;
     float best = 1000.0f;
-    for (u32 i = 0; i < o->xac; i++) {
+    for (u32 i = 0; i < o->user_count; i++) {
         T *t;
-        if (o->xa4[i].get(&t) && t->xc4 != 0 && t->v46()) {
+        if (o->users[i].get(&t) && t->char_type != 0 && t->v46()) {
             float d = 0.5f * (t->x164 + t->x164) - mine;
             if (fn_80012ad0(&best) > fn_80012ad0(&d)) best = d;
         }
