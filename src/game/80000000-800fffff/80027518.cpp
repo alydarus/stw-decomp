@@ -59,9 +59,9 @@ X_80311b5c::X_80311b5c(Owner *o, Owner *h, Tg *t) : Mid_80311bac(o, h) {
     x->x48.b0 = 0;
     x->x14 = 0.0f;
     x->x44 = 0x42;
-    if (o->xc4 == 9 && h) {
+    if (o->char_type == 9 && h) {
         float ang = (float)fn_802d1ea0(h->v.x - x->owner->v.x, h->v.z - x->owner->v.z);
-        float a = wrap(ang - x->owner->x50, 6.2831855f);
+        float a = wrap(ang - x->owner->yaw, 6.2831855f);
         if (fn_80012ad0(&a) > 1.5707964f) x->x44 = 0x46;
     }
     loop(x->owner, x->x44);
@@ -69,7 +69,7 @@ X_80311b5c::X_80311b5c(Owner *o, Owner *h, Tg *t) : Mid_80311bac(o, h) {
     x->x58 = 0;
     x->owner->f5d0.b5 = 1;
     x->owner->f5d0.b6 = 1;
-    if (x->owner->xc4 == 0x2f || x->owner->xc4 == 9) x->owner->f5d0.b7 = 1;
+    if (x->owner->char_type == 0x2f || x->owner->char_type == 9) x->owner->f5d0.b7 = 1;
     {
         H *q = x->x18;
         if (q->combat_mgr) {

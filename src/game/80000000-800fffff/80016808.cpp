@@ -36,7 +36,7 @@ D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
             a = fn_80206120(&sda_m6630, 1) + 0x14;
             if (!HASANIM(o, a)) a = 0x184;
         }
-        loop4(o, a, o->x310->speed);
+        loop4(o, a, o->stats->speed);
         x10 = 0;
         x11 = 0;
     }

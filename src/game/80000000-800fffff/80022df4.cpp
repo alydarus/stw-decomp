@@ -14,7 +14,7 @@ D_80311bc0::D_80311bc0(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x
     x3a.b0 = 1;
     x3a.b2 = 1;
     if (h) {
-        o->x5b4 = h;
+        o->attack_target = h;
         x14 = h->skeleton->x658;
         x14 = x14 - 0.4f;
         if (x14 < 0.0f) x14 = 0.0f;
@@ -36,7 +36,7 @@ D_80311bc0::D_80311bc0(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x
         x3a.b4 = x18 != 0;
     }
     x3a.b0 = x3a.b4 | x3a.b1;
-    if (o->xc4 == 0) {
+    if (o->char_type == 0) {
         o->f236.b2 = 0;
     } else {
         o->f236.b2 = 1;

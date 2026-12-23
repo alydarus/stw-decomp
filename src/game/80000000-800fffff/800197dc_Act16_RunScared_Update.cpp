@@ -13,8 +13,8 @@ static inline int rndi(float q) {
 static inline float wrap(float v) { return v - 6.2831855f * rndi(v / 6.2831855f); }
 static inline float sq(double a) { return (float)a * (float)a; }
 static inline void seta(Owner *e, float a) {
-    if (e->x50 != a) e->x1c4 = 1;
-    e->x50 = a;
+    if (e->yaw != a) e->yawChanged = 1;
+    e->yaw = a;
 }
 struct Act16_RunScared : Activity {
     int x10; float x14, x18, x1c, x20; float x24; float x28;
@@ -38,11 +38,11 @@ void Act16_RunScared::Update() {
                 {
                     float a = (float)fn_802d1ea0(o->v.x - x14, o->v.z - x1c);
                     Owner *p = owner;
-                    float d = wrap(a - p->x50);
-                    float rate = 4.0f * (p->x310->x10 * gG.b);
+                    float d = wrap(a - p->yaw);
+                    float rate = 4.0f * (p->stats->target_angular_velocity * gG.b);
                     if (d > rate) d = rate;
                     else if (d < -rate) d = -rate;
-                    seta(owner, wrap(d + p->x50));
+                    seta(owner, wrap(d + p->yaw));
                 }
                 {
                     V4 tv;
@@ -72,11 +72,11 @@ void Act16_RunScared::Update() {
             Owner *o = owner;
             float a = (float)fn_802d1ea0(x14 - o->v.x, x1c - o->v.z);
             Owner *p = owner;
-            float d = wrap(a - p->x50);
-            float rate = 4.0f * (p->x310->x10 * gG.b);
+            float d = wrap(a - p->yaw);
+            float rate = 4.0f * (p->stats->target_angular_velocity * gG.b);
             if (d > rate) d = rate;
             else if (d < -rate) d = -rate;
-            seta(owner, wrap(d + p->x50));
+            seta(owner, wrap(d + p->yaw));
             break;
         }
     case 3:

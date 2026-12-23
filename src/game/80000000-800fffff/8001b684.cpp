@@ -28,7 +28,7 @@ void A::f(float dt) {
         else if (dt < -2.0734513f) st = 5;
         else st = 3;
         o = owner;
-        if (*(AE **)(0xc + (int)o->x188 + (st << 2))) {
+        if (*(AE **)(0xc + (int)o->skeleton + (st << 2))) {
             if (st != o->state) loop(o, st);
             x44 = 1;
         } else if (o->state != 0x1a) {
@@ -41,7 +41,7 @@ void A::f(float dt) {
         if (x44) {
             AE *e;
             Owner *o = owner;
-            e = *(AE **)(0xc + (int)o->x188 + (o->state << 2));
+            e = *(AE **)(0xc + (int)o->skeleton + (o->state << 2));
             if (e->x30lo == 1) {
                 float a = 0.05f * (float)e->x32;
                 if (o->t1 >= a) {
@@ -59,7 +59,7 @@ void A::f(float dt) {
                 s = 3.1415927f / (gS * e->x8);
             }
         } else {
-            s = owner->x310->x10 * gG.b;
+            s = owner->stats->target_angular_velocity * gG.b;
         }
         if (s > -1.0f) fturn(owner, dt, s);
     }

@@ -32,7 +32,7 @@ void A::f() {
     g0();
     {
         Owner *o = owner;
-        AE *e = *(AE **)(0xc + (int)o->x188 + (o->state << 2));
+        AE *e = *(AE **)(0xc + (int)o->skeleton + (o->state << 2));
         if (!o->f233.b7 && !x48.b0) {
             H16 *hh = (H16 *)this;
             switch (hh->h6) {
@@ -80,7 +80,7 @@ void A::f() {
         }
     }
     if (x18) {
-        x50 = x18->x58;
-        x54 = x18->x60;
+        x50 = x18->prev_pos_x;
+        x54 = x18->prev_pos_z;
     }
 }

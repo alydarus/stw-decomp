@@ -88,12 +88,12 @@ unsigned char x3d;
 /* target(): first entry of the owner target list x570 (DOL loads owner->x570[0] before g_player, 800183d4+0x71c) */
 static inline void *target(Owner *o) { return *OX(o, 0x570, void **); }
 /* turnRate(): value-returning inline (DOL keeps the return copy fmr f30,f0 at 800183d4+0x214) */
-static inline f32 turnRate(Owner *o) { return o->x310->x10 * D_80360434[1]; }
+static inline f32 turnRate(Owner *o) { return o->stats->target_angular_velocity * D_80360434[1]; }
 static inline f32 angto(A *a) {
     Owner *o = a->owner;
     f32 dz = o->v2e4.z - o->v.z;
     f32 dx = o->v2e4.x - o->v.x;
-    f32 v = (f32)fn_802d1ea0(dx, dz) - a->owner->x50;
+    f32 v = (f32)fn_802d1ea0(dx, dz) - a->owner->yaw;
     f32 r = wrap(v, 6.2831855f);
     a->x28 = dx * dx + dz * dz;
     return r;
@@ -123,9 +123,9 @@ void A::upd() {
         case 6:
         case 7: {
             unsigned char r;
-            if ((owner->f308.b2 && x28 > owner->x304) || x28 > 100.0f * owner->x304) {
+            if ((owner->f308.b2 && x28 > owner->steer_radius_sq) || x28 > 100.0f * owner->steer_radius_sq) {
                 if (x24 == 7) {
-                    if (*( int *)&x1c != owner->state || owner->t2 != owner->x310->speed) loopS(owner, x1c, owner->x310->speed);
+                    if (*( int *)&x1c != owner->state || owner->t2 != owner->stats->speed) loopS(owner, x1c, owner->stats->speed);
                     x24 = 4;
                 } else {
                     x24 = 1;
@@ -145,7 +145,7 @@ void A::upd() {
             out = 0;
             {
                 Owner *o = owner;
-                Ent *e = *(Ent **)(o->x188 + o->state * 4 + 0xc);
+                Ent *e = *(Ent **)(o->skeleton + o->state * 4 + 0xc);
                 if (e->t == 1) {
                     f32 a = 0.05f * (f32)e->x32;
                     lim = -1.0f;
@@ -163,13 +163,13 @@ void A::upd() {
             if (lim > 0.0f) {
                 Owner *o = owner;
                 f32 h;
-                f32 c = o->x50;
+                f32 c = o->yaw;
                 if (dt > lim) h = c + lim;
                 else if (dt < -lim) h = c - lim;
                 else h = c + dt;
                 h = wrap(h, 6.2831855f);
-                if (*( f32 *)&o->x50 != h) o->x1c4 = 1;
-                o->x50 = h;
+                if (*( f32 *)&o->yaw != h) o->yawChanged = 1;
+                o->yaw = h;
             }
         }
         case 3: {
@@ -178,7 +178,7 @@ void A::upd() {
             if (x24 == 3 || x3d) lim = sda_m7520;
             if (x3d && x28 > 0.010000001f && fdt(&t) < lim) {
                 Owner *o = owner;
-                if (*( int *)&x1c != o->state || o->t2 != o->x310->speed) loopS(o, x1c, o->x310->speed);
+                if (*( int *)&x1c != o->state || o->t2 != o->stats->speed) loopS(o, x1c, o->stats->speed);
                 done = 0;
                 x24 = 4;
             } else {

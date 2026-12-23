@@ -91,7 +91,7 @@ void Act37_Jump::Update() {
             }
             x10 = 3;
             owner->f234.b0 = 0;
-            if (XC4(owner) == 0) owner->xbc->b4 = 0;
+            if (XC4(owner) == 0) owner->progress->b4 = 0;
         } else if (o->v24.y < gSd) {
             if (!h.valid()) {
                 if (h.obj) h2(&h, &owner->v);
@@ -104,22 +104,22 @@ void Act37_Jump::Update() {
                     unsigned char c = X34C(q) == 2 || X34C(q) == 3;
                     if (!c) {
                         if (!q->f233.b1) fC(q, X31A(q), 0, 1);
-                        fD(owner->x544);
+                        fD(owner->order_next);
                     }
                 }
             }
         }
         {
             Owner *q = owner;
-            if (XC4(q) == 0 && q->v24.y < -3.0f) q->xbc->b4 = 0;
+            if (XC4(q) == 0 && q->v24.y < -3.0f) q->progress->b4 = 0;
         }
     }
     if (owner->f234.b0) {
         Owner *q = owner;
         float a = (float)fn_802d1ea0(q->v24.x, q->v24.z);
         Owner *r = owner;
-        if (r->x50 != a) r->x1c4 = 1;
-        r->x50 = a;
+        if (r->yaw != a) r->yawChanged = 1;
+        r->yaw = a;
     }
 }
 

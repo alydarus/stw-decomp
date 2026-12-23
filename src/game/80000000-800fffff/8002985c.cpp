@@ -26,21 +26,21 @@ D_80311b48::D_80311b48(Owner *o, Owner *t, unsigned char f, int st) : Activity(o
     x20 = t;
     if (t) x24 = *(unsigned short *)((char *)t + 6);
     x31 = f;
-    if (t->xc4 == 0x34) x28 = 3.1415927f;
+    if (t->char_type == 0x34) x28 = 3.1415927f;
     else x28 = 0.0f;
     if (f) {
-        x30 = ((RA **)(x20->x188 + 0xc))[x20->state]->x3c;
+        x30 = ((RA **)(x20->skeleton + 0xc))[x20->state]->x3c;
         owner->f233.b6 = 0;
         owner->f233.b7 = 0;
         f4 = 0;
-        { Owner *w = owner; w->f234.b0 = 1; w->x240 = 0; }
+        { Owner *w = owner; w->f234.b0 = 1; w->hang_time = 0; }
         loopS(owner, st, 1.0f);
         x2c = 1;
         {
-            float a = wrap(x28 + x20->x50, 6.2831855f);
+            float a = wrap(x28 + x20->yaw, 6.2831855f);
             Owner *w = owner;
-            if (w->x50 != a) w->x1c4 = 1;
-            w->x50 = a;
+            if (w->yaw != a) w->yawChanged = 1;
+            w->yaw = a;
         }
         owner->f5d0.b3 = 1;
     } else {

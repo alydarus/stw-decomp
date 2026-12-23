@@ -23,6 +23,6 @@ D_80311768::D_80311768(Owner *o, int aa, X *p, int bb, V4 *pv) : Activity(o, 0x8
     o->f233.b7 = 0;
     o->f233.b6 = 0;
     o->f234.b0 = 1;
-    o->x240 = 0;
+    o->hang_time = 0;
     if (o->state != 0) loop(o, 0);
 }

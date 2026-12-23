@@ -15,7 +15,7 @@ void A::upd() {
     owner->f308.b1 = 0;
     if (x20) {
         Owner *o = owner;
-        unsigned char ok = o->x4fb && !o->x4fc;
+        unsigned char ok = o->path_active && !o->x4fc;
 
         if (!ok && !o->f308.b5) {
             x24 = 7;

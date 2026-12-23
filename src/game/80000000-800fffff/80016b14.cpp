@@ -16,7 +16,7 @@ D_803118e0::D_803118e0(Owner *o, const V4 *p) : Activity(o, 7) {
     o->f308.b2 = 1;
     if (o->state != 0xb) {
         fn_80043a44(o);
-        loopS(o, 0xb, o->x310->speed);
+        loopS(o, 0xb, o->stats->speed);
     }
 }
 void use_d(Owner *o, const V4 *p) { new D_803118e0(o, p); }

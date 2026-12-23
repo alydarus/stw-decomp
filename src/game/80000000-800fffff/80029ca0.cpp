@@ -16,7 +16,7 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 static inline M44 *bone(Owner *o, int id) {
-    Sk *sk = (Sk *)o->x188;
+    Sk *sk = (Sk *)o->skeleton;
     unsigned char b;
     signed char c;
     if (!sk) return &gIdent;
@@ -24,7 +24,7 @@ static inline M44 *bone(Owner *o, int id) {
     b = c;
     if (c < 0x23) b = sk->map[c];
     if (b >= sk->n) b = sk->map[0];
-    return (M44 *)(o->x18c + b * 0x40);
+    return (M44 *)(o->bone_matrices + b * 0x40);
 }
 struct A : Activity {
     char p10[0x10]; Owner *x20; unsigned int x24; float x28; int x2c; signed char x30;
@@ -76,10 +76,10 @@ void A::f() {
         }
         set(&d);
         {
-            float a = wrap(x28 + x20->x50, 6.2831855f);
+            float a = wrap(x28 + x20->yaw, 6.2831855f);
             Owner *q = owner;
-            if (q->x50 != a) q->x1c4 = 1;
-            q->x50 = a;
+            if (q->yaw != a) q->yawChanged = 1;
+            q->yaw = a;
         }
         break;
     }

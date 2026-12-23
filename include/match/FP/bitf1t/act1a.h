@@ -5,16 +5,20 @@
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Tm { char d[0x10]; };
 struct V4 { float x, y, z, w; };
+/* Names beside the xNN ones: include/include/character_generated.h; steer_yaw / steer_turn / steer_radius_sq 800436a0 and 80017e34
+   (heading to v2e4, wrapped turn, squared arrival radius); path_* 800ecdbc; prev_pos 80045e44; attack_target 80022df4.
+   The xNN spelling stays for the files that still use it. */
+struct Sp { char p[0x10]; union { float x10, target_angular_velocity; }; char p14[0x28 - 0x14]; float speed; char p2c[0x78 - 0x2c]; B8 x78; };
 struct Owner {
-    char p0[0x14]; V4 v; V4 v24; char pad[0x44 - 0x34]; unsigned char x44; char pad45[0x50 - 0x45]; float x50; char pad54[0x58 - 0x54]; float x58, x5c, x60; char pad64[0xbc - 0x64];
-    B8 *xbc; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; int xc4; char padc8[0xe0 - 0xc8];
-    Tm tm; char pad2[0x188 - 0xf0]; char *x188; char *x18c; char pad2b[0x194 - 0x190];
+    char p0[0x14]; V4 v; V4 v24; char pad[0x44 - 0x34]; union { unsigned char x44, phys_enabled; }; char pad45[0x50 - 0x45]; union { float x50, yaw; }; char pad54[0x58 - 0x54]; union { float x58, prev_pos_x; }; union { float x5c, prev_pos_y; }; union { float x60, prev_pos_z; }; char pad64[0xbc - 0x64];
+    union { B8 *xbc, *progress; }; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; union { int xc4, char_type; }; char padc8[0xe0 - 0xc8];
+    Tm tm; char pad2[0x188 - 0xf0]; union { char *x188, *skeleton; }; union { char *x18c, *bone_matrices; }; char pad2b[0x194 - 0x190];
     int n; float t1; float t2; float t3; float t4; int n2; int state; B8 f1b0;
-    char pad3[0x1c4 - 0x1b1]; unsigned char x1c4; char pad3b[0x224 - 0x1c5]; float x224; char pad3c[0x232 - 0x228]; unsigned char x232;
+    char pad3[0x1c4 - 0x1b1]; union { unsigned char x1c4, yawChanged; }; char pad3b[0x224 - 0x1c5]; union { float x224, ground_y; }; char pad3c[0x232 - 0x228]; union { unsigned char x232, alliance_group; };
     B8 f233; B8 f234; B8 f235; B8 f236; char x237, x238; B8 f239; B8 f23a; char pad4[0x240 - 0x23b];
-    unsigned char x240; char pad5[0x2e4 - 0x241]; V4 v2e4; char pad6[0x2fc - 0x2f4]; float x2fc, x300, x304; B8 f308; char x309[3]; B8 f30c; char x30d[3];
-    struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; char p2c[0x78 - 0x2c]; B8 x78; } *x310; char p314[0x31a - 0x314]; short x31a; char pad7[0x34c - 0x31c]; int x34c; char pad7z[0x4fa - 0x350]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
-    void *x544; void *x548; char pad7c[0x5b4 - 0x54c]; void *x5b4; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
+    union { unsigned char x240, hang_time; }; char pad5[0x2e4 - 0x241]; V4 v2e4; char pad6[0x2fc - 0x2f4]; union { float x2fc, steer_yaw; }; union { float x300, steer_turn; }; union { float x304, steer_radius_sq; }; B8 f308; char x309[3]; B8 f30c; char x30d[3];
+    union { Sp *x310, *stats; }; char p314[0x31a - 0x314]; union { short x31a, health_hp; }; char pad7[0x34c - 0x31c]; union { int x34c, health_mode; }; char pad7z[0x4fa - 0x350]; union { unsigned char x4fa, path_last_point; }; union { unsigned char x4fb, path_active; }; unsigned char x4fc; char pad7b[0x544 - 0x4fd];
+    union { void *x544, *order_next; }; union { void *x548, *combat_mgr; }; char pad7c[0x5b4 - 0x54c]; union { void *x5b4, *attack_target; }; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
 extern void stop(Tm *);
 extern void start(Tm *, Tm *);

@@ -28,16 +28,16 @@ void Act31_ZTargetForward::Update() {
     float dx;
     float dy;
     float dz;
-        rate = o->x310->x10 * gG.b;
+        rate = o->stats->target_angular_velocity * gG.b;
         dz = o->v2e4.z - o->v.z;
         dx = o->v2e4.x - o->v.x;
         dy = o->v2e4.y - o->v.y;
         t.x = dx; t.y = dy; t.z = dz;
         d = t;
-        o->x2fc = (float)fn_802d1ea0(d.x, d.z);
+        o->steer_yaw = (float)fn_802d1ea0(d.x, d.z);
         {
-            float v = wrap(o->x2fc - o->x50, 6.2831855f);
-            o->x300 = v;
+            float v = wrap(o->steer_yaw - o->yaw, 6.2831855f);
+            o->steer_turn = v;
             fturn(owner, v, rate);
         }
     }

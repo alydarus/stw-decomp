@@ -32,12 +32,12 @@ void Act1f_Dodge::AnimEnded() {
     if (x15 != 4) {
         Owner *o = owner;
         if (o->state == 0xc9) {
-            float n = wrap(3.1415927f + o->x50, 6.2831855f);
-            if (o->x50 != n) o->x1c4 = 1;
-            o->x50 = n;
+            float n = wrap(3.1415927f + o->yaw, 6.2831855f);
+            if (o->yaw != n) o->yawChanged = 1;
+            o->yaw = n;
             {
                 Owner *p = owner;
-                playS(p, 0x14, p->x310->speed);
+                playS(p, 0x14, p->stats->speed);
             }
             x15 = 4;
         } else {

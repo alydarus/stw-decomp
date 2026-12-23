@@ -20,7 +20,7 @@ void A::f() {
         rw = 0;
         owner->f233.b6 = 1;
     }
-    if (x24 != 0 && x28 <= owner->x304) {
+    if (x24 != 0 && x28 <= owner->steer_radius_sq) {
         bf().b2 = 1;
         bf().b1 = 1;
         owner->f308.b3 = 1;
