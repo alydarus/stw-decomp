@@ -41,8 +41,8 @@ else cls = 3;
     }
 }
 extern "C" double fn_802d1ea0(double, double);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct V3 { f32 x, y, z; };
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
 static inline void Add(V4 *d, V4 *p, const V3 *v) { d->x = p->x + v->x; d->y = p->y + v->y; d->z = p->z + v->z; }
@@ -81,8 +81,8 @@ void O::fn_80169cb4(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir)
         ang = -x60;
         dx = dir->x;
         dz = dir->z;
-        s = fn_802d17a8(ang);
-        f32 co = fn_802d1d10(ang);
+        s = cos(ang);
+        f32 co = sin(ang);
         f32 rx = dx * s + dz * co;
         f32 rz = dx * -co + dz * s;
         x5c = fn_802d1ea0(rx, My_sqrtf(rx * rx + rz * rz));

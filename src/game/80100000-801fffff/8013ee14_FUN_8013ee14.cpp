@@ -41,7 +41,7 @@ struct P {
 } // namespace
 
 extern "C" void ring_cancel_post_2000_b(P *p);
-extern "C" void FUN_80140e48(P *p, int a, int b);
+extern "C" void fn_80140e48(P *p, int a, int b);
 
 extern "C" void FUN_8013ee14(P *p)
 {
@@ -54,7 +54,7 @@ extern "C" void FUN_8013ee14(P *p)
             p->x44 = 6;
         }
         if (p->mgr->flag() != 2)
-            FUN_80140e48(p, 1, 2);
+            fn_80140e48(p, 1, 2);
     } else if (p->x2c->stats->flags_78.m40) {
         if (p->mgr->flag() != 1)
             p->mgr->set_melee_flag(1, 0);

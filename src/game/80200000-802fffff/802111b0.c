@@ -14,7 +14,7 @@ extern M D_8034c0fc;
 extern signed char sda_m7939;
 extern void fn_80211430(void);
 extern void fn_80211144(void);
-extern void fn_802c3060(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 static inline void initSub(Sub *s) {
     s->x8 = D_80316cc4;
     s->x0 = 0;
@@ -48,8 +48,8 @@ T *fn_802111b0(T *t) {
     t->x14 = D_80339744;
     initSub(&t->s1);
     initSub(&t->s2);
-    fn_802c3060(t->a1, fn_80211430, fn_80211144, 0x98, 4);
-    fn_802c3060(t->a2, fn_80211430, fn_80211144, 0x98, 0x14);
-    fn_802c3060(t->a3, fn_80211430, fn_80211144, 0x98, 0x14);
+    __construct_array(t->a1, fn_80211430, fn_80211144, 0x98, 4);
+    __construct_array(t->a2, fn_80211430, fn_80211144, 0x98, 0x14);
+    __construct_array(t->a3, fn_80211430, fn_80211144, 0x98, 0x14);
     return t;
 }

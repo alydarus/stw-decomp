@@ -22,12 +22,12 @@ typedef struct Pool {
 
 void fn_80278c28(void);
 void fn_80268d78(void *ptr);
-void fn_802c2f6c(void *array, void (*dtor)(void));
+void __destroy_new_array(void *array, void (*dtor)(void));
 void fn_80199f24(Host *host);
 
 void fn_802770f0(Pool *pool) {
     if (pool->items != NULL) {
-        fn_802c2f6c(pool->items, fn_80278c28);
+        __destroy_new_array(pool->items, fn_80278c28);
         pool->items = NULL;
     }
     if (pool->active != NULL) {

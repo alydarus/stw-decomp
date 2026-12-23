@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { char p[0x18]; int k; char q[0xb0 - 0x1c]; u8 b0; char r[0x120 - 0xb1]; int s[3]; } O;
 extern char *sda_m69c0, *sda_m6a54;
-extern void fn_80214174(char *, int *);
+extern void CL_80214174(char *, int *);
 extern void fn_80193e28(char *, int *);
 void fn_80179060(O *o) {
     int i;
@@ -56,7 +56,7 @@ void fn_80179060(O *o) {
     case 57:
     case 58:
     case 59:
-        if (o->s[0] != -1) fn_80214174(sda_m69c0 + 0x1d8, &o->s[0]);
+        if (o->s[0] != -1) CL_80214174(sda_m69c0 + 0x1d8, &o->s[0]);
         break;
     case 0x21:
     case 0x22:

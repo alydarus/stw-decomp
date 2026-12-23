@@ -6,7 +6,7 @@ typedef struct S80216840 {
     PtrPool pool;
 } S80216840;
 void fn_80216a70(void *);
-void fn_802c2f6c(void *, void *);   /* __destroy_new_array */
+void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_80268d78(void *);           /* heap free */
 void fn_80217844(void);
 void fn_80216840(S80216840 *p) {
@@ -16,7 +16,7 @@ void fn_80216840(S80216840 *p) {
     }
     p->pool.count = 0;
     if (p->pool.blocks != NULL) {
-        fn_802c2f6c(p->pool.blocks, fn_80217844);
+        __destroy_new_array(p->pool.blocks, fn_80217844);
         p->pool.blocks = NULL;
     }
     if (p->pool.items != NULL) {

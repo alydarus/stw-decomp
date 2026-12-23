@@ -11,9 +11,9 @@ extern unsigned sda_m7c68;
 extern float sda_m654c;
 extern float sda2_m3cc0;
 extern float sda2_m3cbc;
-extern void fn_802b6c48(void);
-extern void fn_802b67fc(int, int);
-extern void fn_802b6c80(int, int, int, int, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void fn_80220e98(O *);
 extern void fn_8024ff10(void);
 extern void fn_80081ce0(int, int, int, int);
@@ -32,13 +32,13 @@ static inline void walk(int f) {
 void fn_80220c58(void) {
     unsigned i;
     unsigned k;
-    fn_802b6c48();
-    fn_802b67fc(9, 1);
-    fn_802b6c80(0, 9, 1, 4, 0);
-    fn_802b67fc(11, 1);
-    fn_802b6c80(0, 11, 1, 5, 0);
-    fn_802b67fc(13, 1);
-    fn_802b6c80(0, 13, 1, 2, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxDesc(11, 1);
+    GXSetVtxAttrFmt(0, 11, 1, 5, 0);
+    GXSetVtxDesc(13, 1);
+    GXSetVtxAttrFmt(0, 13, 1, 2, 0);
     for (i = 0; i < sda_m7438; i++) {
         for (k = lbl_803e2500[i]; k != 0xffffffffu; k = lbl_803e1560[k]) {
             if (lbl_803e05c0[k]->x194 == 0) fn_80220e98(lbl_803e05c0[k]);
@@ -49,13 +49,13 @@ void fn_80220c58(void) {
         fn_80081ce0(0, 0, 0, (int)(sda2_m3cbc * sda_m654c));
     }
     fn_8008154c(D_803849c8);
-    fn_802b6c48();
-    fn_802b67fc(9, 1);
-    fn_802b6c80(0, 9, 1, 4, 0);
-    fn_802b67fc(11, 1);
-    fn_802b6c80(0, 11, 1, 5, 0);
-    fn_802b67fc(13, 1);
-    fn_802b6c80(0, 13, 1, 2, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxDesc(11, 1);
+    GXSetVtxAttrFmt(0, 11, 1, 5, 0);
+    GXSetVtxDesc(13, 1);
+    GXSetVtxAttrFmt(0, 13, 1, 2, 0);
     for (i = 0; i < sda_m7438; i++) {
         for (k = lbl_803e2500[i]; k != 0xffffffffu; k = lbl_803e1560[k]) {
             if (lbl_803e05c0[k]->x194 != 0) fn_80220e98(lbl_803e05c0[k]);

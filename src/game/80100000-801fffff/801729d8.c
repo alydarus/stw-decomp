@@ -9,7 +9,7 @@ typedef struct { char p[0x4aa]; u16 x4aa; u16 x4ac; u16 x4ae; } G;
 typedef struct { char p[0x1c]; u8 x1c; char p1d[3]; u32 x20; u32 x24; u32 x28; u32 x2c; char p30[0x44 - 0x30]; KP *x44; char p48[0x54 - 0x48]; u32 x54; u32 x58; u32 x5c; u8 x60; u8 x61; } O;
 extern G D_80358f58;
 extern char D_8038ca98[];
-extern u8 fn_800669d8(O *);
+extern u8 FUN_800669d8(O *);
 extern u8 fn_80066434(O *);
 extern void fn_80172c74(O *);
 extern u8 fn_800ab4e8(void *, int);
@@ -30,7 +30,7 @@ static inline u8 fits(u32 n, u8 k) {
 }
 void fn_801729d8(O *o) {
     u32 n;
-    if (!fn_800669d8(o)) return;
+    if (!FUN_800669d8(o)) return;
     if (!fn_80066434(o)) return;
     if (o->x60) {
         fn_80172c74(o);

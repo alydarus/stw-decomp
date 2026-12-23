@@ -26,11 +26,11 @@ extern char D_8030ad88[];
 extern void *D_80443e80[64][64];
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void memset(void *, int, int);
-extern void fn_80295c70(void *, int);
-extern void fn_802bb270(void *, int);
-extern void fn_802b75e4(void);
-extern void fn_802b7e4c(int, int, int);
-extern u32 fn_802bb33c(void);
+extern void DCFlushRange(void *, int);
+extern void GXBeginDisplayList(void *, int);
+extern void GXResetWriteGatherPipe(void);
+extern void GXBegin(int, int, int);
+extern u32 GXEndDisplayList(void);
 inline static void col(u8 r, u8 g, u8 bb, u8 aa)
 {
   (*((volatile WGPipe *) 0xCC008000)).u8 = r;
@@ -53,13 +53,13 @@ void fn_8023e1f0(u32 a, u32 b)
   }
   D_80443e80[b][a] = fn_80268b30(0x120, D_8033d530, D_8030ad88 + 0x172, 0xa1, 0x20);
   memset(D_80443e80[b][a], 0, 0x120);
-  fn_80295c70(D_80443e80[b][a], 0x120);
+  DCFlushRange(D_80443e80[b][a], 0x120);
   k = (a * 4) + (b * 0x400);
-  fn_802bb270(D_80443e80[b][a], 0x120);
-  fn_802b75e4();
+  GXBeginDisplayList(D_80443e80[b][a], 0x120);
+  GXResetWriteGatherPipe();
   for (i = 0; i < 4; i++)
   {
-    fn_802b7e4c(0x98, 0, 10);
+    GXBegin(0x98, 0, 10);
     ki = k + i;
     c = (u8 *) (&sda_m63a0[b].c[a]);
     q0 = (i + 1) * 8;
@@ -93,9 +93,9 @@ void fn_8023e1f0(u32 a, u32 b)
 
   }
 
-  if (fn_802bb33c())
+  if (GXEndDisplayList())
   {
-    fn_80295c70(D_80443e80[b][a], 0x120);
+    DCFlushRange(D_80443e80[b][a], 0x120);
   }
 }
 

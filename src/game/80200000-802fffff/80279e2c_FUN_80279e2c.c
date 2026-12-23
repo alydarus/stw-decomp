@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ptrpool.h"
 void fn_8027a0fc(void *);
-void fn_802c2f6c(void *, void *);    /* __destroy_new_array */
+void __destroy_new_array(void *, void *);    /* __destroy_new_array */
 void fn_80268d78(void *);            /* heap free */
 void fn_8027a35c(void);              /* item destructor */
 void fn_80279e2c(PtrPool *p) {
@@ -12,7 +12,7 @@ void fn_80279e2c(PtrPool *p) {
     }
     p->count = 0;
     if (p->blocks != 0) {
-        fn_802c2f6c(p->blocks, (void *)fn_8027a35c);
+        __destroy_new_array(p->blocks, (void *)fn_8027a35c);
         p->blocks = 0;
     }
     if (p->items != 0) {

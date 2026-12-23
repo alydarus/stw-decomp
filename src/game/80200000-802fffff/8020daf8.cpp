@@ -76,8 +76,8 @@ extern char *D_803396a4[];
 extern u8 sda_m74fc;
 extern int sda_m65f8;
 extern Model D_803debd8;
-char *fn_802cd314(char *, const char *);
-char *fn_802cd2a4(char *, const char *);
+char *strcpy(char *, const char *);
+char *strcat(char *, const char *);
 void fn_8020c844(Model *, const char *, int);
 void fn_80084964(char *, TexturePack **);
 void fn_8020daf8(Character *c, char *name, int few);
@@ -104,13 +104,13 @@ void fn_8020daf8(Character *c, char *name, int few) {
         c->farSq[4] = 100000.0f;
     }
     for (int i = 0; i < c->models; i++) {
-        fn_802cd314(modelName, name);
-        if (sda_m74fc) fn_802cd2a4(modelName, D_803396a4[c->models - 1]);
-        else fn_802cd2a4(modelName, D_803396a4[i]);
+        strcpy(modelName, name);
+        if (sda_m74fc) strcat(modelName, D_803396a4[c->models - 1]);
+        else strcat(modelName, D_803396a4[i]);
         fn_8020c844(&c->model[i], modelName, 0);
     }
-    fn_802cd314(textureName, name);
-    fn_802cd2a4(textureName, ".tpl");
+    strcpy(textureName, name);
+    strcat(textureName, ".tpl");
     pack = 0;
     fn_80084964(textureName, &pack);
     c->texture = *pack->entry;

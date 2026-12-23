@@ -39,12 +39,12 @@ struct Data_803C76EC {
 
 extern "C" char D_8035b330[];
 extern "C" Data_803C76EC D_803c76ec;
-extern "C" u8 fn_800669d8(Entity_8033A428 *);
+extern "C" u8 FUN_800669d8(Entity_8033A428 *);
 extern "C" Entity *fn_8006a218(void *, int);
 extern "C" void fn_801b8b2c(MissilePool *, const Vec4 *, Entity_8033A428 *, Entity *, u8, float);
 
 extern "C" void fn_80228548(Entity_8033A428 *entity) {
-    if (!fn_800669d8(entity)) return;
+    if (!FUN_800669d8(entity)) return;
     if (!entity->ready) {
         entity->ready = 1;
         return;

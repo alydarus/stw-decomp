@@ -8,8 +8,8 @@ struct Obj {  int a4; char mid[12]; El *arr; };
 extern char D_803399c0[];
 struct G { char pad[0x18]; char f18[0x40]; };
 extern G g_x;
-extern "C" void fn_802c2f6c(void *, void *);
-extern "C" void *fn_802c3214(void *, void *, void *, int, int);
+extern "C" void __destroy_new_array(void *, void *);
+extern "C" void *__construct_new_array(void *, void *, void *, int, int);
 extern "C" void *fn_80268b30(int, const char *, const char *, int, int);
 extern "C" V8 *fn_80062af0(void *, int);
 extern "C" void fn_8021e9d4(void);
@@ -27,10 +27,10 @@ extern "C" void fn_8021e8ec(Obj *o, int a) {
     int i;
     o->a4 = a;
     if (o->arr) {
-        fn_802c2f6c(o->arr, (void *)fn_8021eccc);
+        __destroy_new_array(o->arr, (void *)fn_8021eccc);
         o->arr = 0;
     }
-    o->arr = (El *)fn_802c3214(fn_80268b30(0x12f4, D_803399c0, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)fn_8021e9d4, (void *)fn_8021eccc, 0x7c, 0x27);
+    o->arr = (El *)__construct_new_array(fn_80268b30(0x12f4, D_803399c0, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)fn_8021e9d4, (void *)fn_8021eccc, 0x7c, 0x27);
     for (i = 0; i < 0x27; i++) {
         V8 *v = fn_80062af0(g_x.f18, 0x41);
         o->arr[i].v = *v;

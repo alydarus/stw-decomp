@@ -44,13 +44,13 @@ struct Entity_80339F80 {
 };
 
 extern "C" char D_8035b330[];
-extern "C" u8 fn_800669d8(Entity_80339F80 *);
+extern "C" u8 FUN_800669d8(Entity_80339F80 *);
 extern "C" Entity *fn_8006a218(void *, int);
 extern "C" void fn_80066f40(void *, int, Entity_80339F80 *);
 extern "C" void fn_800668a0(Entity_80339F80 *);
 
 extern "C" void fn(Entity_80339F80 *entity) {
-    if (fn_800669d8(entity)) {
+    if (FUN_800669d8(entity)) {
         Character *character = fn_8006a218(D_8035b330, entity->entityId)->v42();
         if (character && !character->flags233High) {
             int hp = character->hp;

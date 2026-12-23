@@ -7,7 +7,7 @@ typedef struct { char p[0x38]; int x38; int x3c; } O;
 extern char D_8033e328[], D_8030daf8[];
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *fn_8022c49c(void *);
-extern int fn_802c3318(float);
+extern int __cvt_fp2unsigned(float);
 extern void fn_8022c6c4(void *, S *);
 extern void fn_801cfc58(void *, void *, int);
 void *fn_8026f83c(O *o, const P **pp) {
@@ -24,7 +24,7 @@ void *fn_8026f83c(O *o, const P **pp) {
         s.pos.z = z;
     }
     s.pos.w = w;
-    s.t = fn_802c3318(p->f44);
+    s.t = __cvt_fp2unsigned(p->f44);
     s.a = p->x54;
     s.b = p->x5c;
     s.c = p->x58;

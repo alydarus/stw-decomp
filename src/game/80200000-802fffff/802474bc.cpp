@@ -38,8 +38,8 @@ extern "C" int fn_80206140(int *, int, int);
 extern "C" N8 *fn_80062af0(void *, int);
 extern "C" u8 fn_801ab124(char *, V4 *);
 extern "C" void fn_80195818(char *, A *, int, V4 *, short, C3);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;
@@ -77,8 +77,8 @@ static inline float wrap(float a) {
     f32 q = a / 6.2831855f;
     return a - 6.2831855f * rndi(q);
 }
-static inline f32 Cos(f32 a) { return fn_802d17a8(a); }
-static inline f32 Sin(f32 a) { return fn_802d1d10(a); }
+static inline f32 Cos(f32 a) { return cos(a); }
+static inline f32 Sin(f32 a) { return sin(a); }
 static inline void roty(V4 *v, f32 a) {
     float ox = v->x;
     float c = Cos(a);

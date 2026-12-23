@@ -1,12 +1,12 @@
 /* 80288c1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH (g) func fn_80288c1c from v1.c */
 #include "match/ctx.h"
 struct S { u8 pad[6]; u16 n; int pad2; int *arr; u8 q[1]; };
-u8 fn_802892f8(int, int, void *, f32);
+u8 FUN_802892f8(int, int, void *, f32);
 void fn_80288e44(int, void *);
 void fn_80288c1c(struct S *p, int a, f32 x) {
     int i;
     for (i = 0; i < p->n; i++) {
-        if (!fn_802892f8(p->arr[i], a, (void *)&p->q, x)) {
+        if (!FUN_802892f8(p->arr[i], a, (void *)&p->q, x)) {
             u16 t;
             p->n = p->n - 1;
             fn_80288e44(p->arr[i], (void *)&p->q);

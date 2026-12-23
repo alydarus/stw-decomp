@@ -8,13 +8,13 @@ typedef struct {
     E12 e1[10]; int w154; int w158; int w15c; int w160; E12 e2[3]; int w188;
 } G;
 extern G D_80455800;
-void fn_802a1340(G *);
+void DVDCancel(G *);
 int fn_8028a3f8(void) {
     if (D_80455800.wa0 != 0 && D_80455800.ba5 == 0) {
         int i;
         D_80455800.ba4 = 0;
         if (D_80455800.wb0 != 0) {
-            fn_802a1340(&D_80455800);
+            DVDCancel(&D_80455800);
             D_80455800.wb0 = 0;
         }
         for (i = 0; i < 10; i++) D_80455800.e1[i].a = 0;

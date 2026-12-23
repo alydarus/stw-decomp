@@ -45,7 +45,7 @@ struct Order : Entity {
     Character *owner;
 };
 extern "C" {
-u8 fn_800669d8(Entity *);       /* it and its parents are enabled */
+u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
 void fn_800440ec(Character *, Order *, u8);     /* gives it the order */
 void fn_800498e8(Character *);
 }
@@ -64,7 +64,7 @@ struct Chest : Entity_8031B858 {
 extern "C" u8 fn_80229ae0(Chest *);     /* xb0 == 8 */
 extern "C" void fn_802297c8(Chest *);
 void Chest::Trigger(Entity *by) {
-    if (!fn_800669d8(this)) return;
+    if (!FUN_800669d8(this)) return;
     if (state == 1) {
         Character *c;
         if (by && (c = by->AsCharacter()) != 0) {

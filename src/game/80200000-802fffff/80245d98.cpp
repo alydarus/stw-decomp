@@ -37,8 +37,8 @@ extern "C" int fn_80206140(Rng *, int, int);
 extern "C" int fn_8024627c(Part *);
 extern "C" int fn_802462c8(Part *);
 extern "C" void fn_80246318(Part *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline V3 operator*(const V4 &a, f32 s) { return V3(a.x * s, a.y * s, a.z * s); }
 static inline Part *Parts(E *e) { return e->part; }
 static inline u32 Key(Buf *b) { return *(u32 *)&b->d->pos[b->idx].w; }
@@ -118,8 +118,8 @@ int fn_80245d98(E *e, u8 full, f32 dt)
                 q = Parts(e) + e->next;
                 r = fn_80206100(&sda13_m6630);
                 ang = sda2_m3590 * r + sda2_m3594;
-                c = fn_802d17a8(ang);
-                s = fn_802d1d10(ang);
+                c = cos(ang);
+                s = sin(ang);
                 w.x = ax * c + az * s;
                 ay += sda2_m358c * sda13_m7528;
                 w.y = ay;

@@ -42,8 +42,8 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -54,8 +54,8 @@ struct V4 {
     void Set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
     void RotY(f32 a) {
         f32 old = x;
-        f32 s = fn_802d17a8(a);
-        f32 c = fn_802d1d10(a);
+        f32 s = cos(a);
+        f32 c = sin(a);
         x = x * s + z * c;
         z = old * -c + z * s;
     }

@@ -39,10 +39,10 @@ extern char D_8033e310[];
 extern u32 D_8044e550[];
 extern u32 D_80450c60[];
 extern u32 sda_m61ac;
-extern int fn_802985d4(void);
+extern int OSGetConsoleSimulatedMemSize(void);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void fn_80268d78(void *);
-extern void fn_80296a30(const char *, ...);
+extern void OSReport(const char *, ...);
 extern int fn_80268934(void);
 extern int fn_80268944(void);
 extern int fn_80268954(void);
@@ -60,22 +60,22 @@ static inline u32 used(void) {
 void fn_8026918c(void) {
     int mb = 0xf;
     void *p;
-    if (fn_802985d4() == 0x3000000) mb = 0x27;
+    if (OSGetConsoleSimulatedMemSize() == 0x3000000) mb = 0x27;
     p = fn_80268b30(mb << 20, D_8033e310, "gc_memory_manager.cpp", 0x263, 4);
     if (p == 0) {
         u32 total, max, i, d;
-        fn_80296a30("\012\012");
-        fn_80296a30(" Audio in ARAM  is using: %dK\012", fn_80268934() / 1024);
-        fn_80296a30(" Anims in ARAM are using: %dK\012", fn_80268944() / 1024);
-        fn_80296a30("\012");
+        OSReport("\012\012");
+        OSReport(" Audio in ARAM  is using: %dK\012", fn_80268934() / 1024);
+        OSReport(" Anims in ARAM are using: %dK\012", fn_80268944() / 1024);
+        OSReport("\012");
         total = used();
-        fn_80296a30("  >> FREE MAIN MEMORY: %dK <<\012", total / 1024);
-        if (fn_802985d4() == 0x3000000) {
+        OSReport("  >> FREE MAIN MEMORY: %dK <<\012", total / 1024);
+        if (OSGetConsoleSimulatedMemSize() == 0x3000000) {
             total = used();
-            fn_80296a30("  >> FREE MAIN MEMORY: %dK (in 24 meg mode) <<\012", (int)total / 1024 - 0x6000);
+            OSReport("  >> FREE MAIN MEMORY: %dK (in 24 meg mode) <<\012", (int)total / 1024 - 0x6000);
         }
-        fn_80296a30("  >> FREE ARAM MEMORY: %dK <<\012\012", fn_80268954() / 1024);
-        fn_80296a30("Memory fragmented");
+        OSReport("  >> FREE ARAM MEMORY: %dK <<\012\012", fn_80268954() / 1024);
+        OSReport("Memory fragmented");
     } else {
         fn_80268d78(p);
     }

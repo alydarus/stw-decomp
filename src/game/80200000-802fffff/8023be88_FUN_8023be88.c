@@ -8,7 +8,7 @@ typedef struct S8023be88 {
 } S8023be88;
 extern char D_8023C6F8[];
 s32 fn_80268d78(s32);
-s32 fn_802c2f6c(s32, s32);
+s32 __destroy_new_array(s32, s32);
 void fn_8023be88(S8023be88 *arg0) {
     u32 temp_r3;
     u32 temp_r3_2;
@@ -22,7 +22,7 @@ void fn_8023be88(S8023be88 *arg0) {
     arg0->x4 = 0;
     temp_r3 = arg0->x8;
     if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_8023C6F8));
+        __destroy_new_array((s32) temp_r3, ((s32)D_8023C6F8));
         arg0->x8 = 0U;
     }
     temp_r3_2 = arg0->xc;

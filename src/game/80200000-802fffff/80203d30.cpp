@@ -11,8 +11,8 @@
 typedef unsigned char u8;
 typedef float f32;
 extern "C" {
-double fn_802d1d10(double);    /* sin */
-double fn_802d17a8(double);    /* cos */
+double sin(double);    /* sin */
+double cos(double);    /* cos */
 }
 struct V4 {
     f32 x, y, z, w;
@@ -21,16 +21,16 @@ struct V4 {
     void RotateX(f32 a) {
         f32 oldY = y;
         f32 s, c;
-        c = fn_802d17a8(a);
-        s = fn_802d1d10(a);
+        c = cos(a);
+        s = sin(a);
         y = y * c - z * s;
         z = oldY * s + z * c;
     }
     void RotateY(f32 a) {
         f32 oldX = x;
         f32 s, c;
-        c = fn_802d17a8(a);
-        s = fn_802d1d10(a);
+        c = cos(a);
+        s = sin(a);
         x = x * c + z * s;
         z = oldX * -s + z * c;
     }

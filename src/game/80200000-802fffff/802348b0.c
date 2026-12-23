@@ -33,10 +33,10 @@ static const char *const pre_[] = {
 };
 
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_8003f838(void);
 extern void fn_80192058(V4 *, M *, int, int);
-extern int fn_802d2188(const char *, const char *);
+extern int stricmp(const char *, const char *);
 extern void *fn_801596c4(int, int);
 extern void fn_801806ac(T *, void *);
 static inline void setv(V3 *d, float x, float y, float z) {
@@ -47,7 +47,7 @@ static inline void setv(V3 *d, float x, float y, float z) {
 static inline M *mctor(M *m, V4 *pts, u16 n) {
     u16 i;
     m->n = n;
-    m->x4 = fn_802c3214(fn_80268b30(m->n * 0xc + 0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f838, 0, 0xc, m->n);
+    m->x4 = __construct_new_array(fn_80268b30(m->n * 0xc + 0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f838, 0, 0xc, m->n);
     m->x8 = fn_80268b30(m->n * 2, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < m->n; i++) {
         V3 *d = &m->x4[i];
@@ -74,7 +74,7 @@ void fn_802348b0(O *o, char *name, V4 *pts, u16 n) {
     }
     o->x14 = name;
     o->x30 = -1;
-    if (fn_802d2188(o->x14, "MAINFIRE_POINTLIST") == 0) {
+    if (stricmp(o->x14, "MAINFIRE_POINTLIST") == 0) {
         T *t = fn_80268b30(0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (t) {
             t->x0 = 0;

@@ -2,10 +2,10 @@
 //CPP
 #include "match/ctx.h"
 
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
-inline f32 cosf(f32 x) { return fn_802d17a8(x); }
-inline f32 sinf(f32 x) { return fn_802d1d10(x); }
+extern "C" double cos(double);
+extern "C" double sin(double);
+inline f32 cosf(f32 x) { return cos(x); }
+inline f32 sinf(f32 x) { return sin(x); }
 struct V4 {
     f32 x, y, z, w;
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}

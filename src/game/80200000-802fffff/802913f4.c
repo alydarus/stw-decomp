@@ -5,7 +5,7 @@ extern int sda13_m6a54;
 void fn_80194014(int, int *, int);
 u8 fn_80194268(int, int);
 void fn_80268d78(void *);
-void fn_802c2f6c(void *, void (*)());
+void __destroy_new_array(void *, void (*)());
 void fn_80291c24();
 void fn_802913f4(struct S *p) {
     int *e; int i;
@@ -14,6 +14,6 @@ void fn_802913f4(struct S *p) {
         if (fn_80194268(sda13_m6a54, e[9])) fn_80194014(sda13_m6a54, &e[9], 1);
     }
     p->n = 0;
-    if (p->f8) { fn_802c2f6c(p->f8, fn_80291c24); p->f8 = 0; }
+    if (p->f8) { __destroy_new_array(p->f8, fn_80291c24); p->f8 = 0; }
     if (p->arr) { fn_80268d78(p->arr); p->arr = 0; }
 }

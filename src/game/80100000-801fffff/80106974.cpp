@@ -13,7 +13,7 @@ struct Str {
     int len() const;
     bool toInt(int *v) const;
 };
-extern "C" Str *fn_80112284(void);
+extern "C" Str *chunkidx(void);
 static inline u8 parse(Str *s, int *v) {
     int t;
     int t2;
@@ -37,6 +37,6 @@ static inline u8 parse(Str *s, int *v) {
 }
 extern "C" u8 fn_80106974(void) {
     int v = -1;
-    if (!parse(fn_80112284(), &v) || v < -0x8000 || v > 0x7fff) return 0;
+    if (!parse(chunkidx(), &v) || v < -0x8000 || v > 0x7fff) return 0;
     return 1;
 }

@@ -18,16 +18,16 @@ typedef struct F {
     char p2c[0x44 - 0x2c];
     int (*close_proc)(unsigned);
 } F;
-extern int fn_802c4b6c(void);
+extern int __flush_all(void);
 extern long fn_802c96ac(F *);
-extern int fn_802c8530(F *, unsigned *);
-extern void fn_802c3c94(void *);
+extern int __flush_buffer(F *, unsigned *);
+extern void free(void *);
 extern F *fn_802c4d60(void);
 extern void __stdio_atexit(void);
-extern void fn_802c9f04(F *);
-extern void fn_802c88b8(int);
-extern void fn_802c88b4(int);
-extern int fn_802c8d10(const char *, Modes *);
+extern void clearerr(F *);
+extern void __begin_critical_region(int);
+extern void __end_critical_region(int);
+extern int __get_file_modes(const char *, Modes *);
 extern void fn_802c4c84(F *, Modes, char *, unsigned);
 extern int __open_file(const char *, Modes, unsigned *);
 extern int fn_802c93d0(F *, long, int);
@@ -35,7 +35,7 @@ extern int fn_802c93d0(F *, long, int);
 static int fflush(F *file)
 {
     long position;
-    if (!file) return fn_802c4b6c();
+    if (!file) return __flush_all();
     if (file->state.error || file->mode.file_kind == 0) return -1;
     if (file->mode.io_mode == 1) return 0;
     if (file->state.io_state >= 3) file->state.io_state = 2;
@@ -43,7 +43,7 @@ static int fflush(F *file)
     if (file->state.io_state != 1) { file->state.io_state = 0; return 0; }
     if (file->mode.file_kind != 1) position = 0;
     else position = fn_802c96ac(file);
-    if (fn_802c8530(file, 0)) { file->state.error = 1; file->buffer_len = 0; return -1; }
+    if (__flush_buffer(file, 0)) { file->state.error = 1; file->buffer_len = 0; return -1; }
     file->state.io_state = 0;
     file->position = position;
     file->buffer_len = 0;
@@ -59,7 +59,7 @@ static int fclose(F *file)
     close_result = (*file->close_proc)(file->handle);
     file->mode.file_kind = 0;
     file->handle = 0;
-    if (file->state.free_buffer) fn_802c3c94(file->buffer);
+    if (file->state.free_buffer) free(file->buffer);
     return (flush_result || close_result) ? -1 : 0;
 }
 
@@ -69,12 +69,12 @@ static F *freopen(const char *name, const char *mode, F *file)
     __stdio_atexit();
     if (!file) return 0;
     fclose(file);
-    fn_802c9f04(file);
-    if (!fn_802c8d10(mode, &modes)) return 0;
+    clearerr(file);
+    if (!__get_file_modes(mode, &modes)) return 0;
     fn_802c4c84(file, modes, 0, 0x400);
     if (__open_file(name, modes, &file->handle)) {
         file->mode.file_kind = 0;
-        if (file->state.free_buffer) fn_802c3c94(file->buffer);
+        if (file->state.free_buffer) free(file->buffer);
         return 0;
     }
     if (modes.io_mode & 4) fn_802c93d0(file, 0, 2);
@@ -84,8 +84,8 @@ static F *freopen(const char *name, const char *mode, F *file)
 F *fn_802c8e8c(const char *name, const char *mode)
 {
     F *file;
-    fn_802c88b8(2);
+    __begin_critical_region(2);
     file = freopen(name, mode, fn_802c4d60());
-    fn_802c88b4(2);
+    __end_critical_region(2);
     return file;
 }

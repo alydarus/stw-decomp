@@ -11,7 +11,7 @@ typedef struct { char p[0x20]; P *x20; char q[0x54 - 0x24]; u8 f0 : 1, f1 : 1, f
 typedef struct { float x0, x4; } K;
 extern float D_80360434[];
 extern void fn_80206594(O *);
-extern void fn_80046b34(P *);
+extern void death_drop_pickups(P *);
 extern void fn_802064a0(O *);
 extern void fn_80206340(O *);
 void fn_80206254(O *o) {
@@ -22,7 +22,7 @@ void fn_80206254(O *o) {
     o->x20->f22c += D_80360434[1];
     if (!o->f2 && !o->f3 && o->x20->b238 == 0 && !o->x20->g7) {
         o->f2 = 1;
-        fn_80046b34(o->x20);
+        death_drop_pickups(o->x20);
     }
     if (o->x20->g3) {
         fn_802064a0(o);

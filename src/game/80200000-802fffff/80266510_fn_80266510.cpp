@@ -29,7 +29,7 @@ extern DTKTrack D_8033e298;
 extern f32 D_8033e250[];
 extern f32 sda_m61f4;
 extern f32 sda_m61f8;
-extern int FUN_802ae160(void);
+extern int DTKGetState(void);
 extern unsigned int *CL_80267350(Playlist *, unsigned int);
 extern unsigned int DTKQueueTrack(char *, DTKTrack *, unsigned int, DTKCallback);
 extern int DTKSetState(unsigned int);
@@ -49,7 +49,7 @@ static inline int round_f(f32 x)
 extern "C" void fn_80266510(void)
 {
     u8 v;
-    switch (FUN_802ae160()) {
+    switch (DTKGetState()) {
     case 3:
     case 4:
         break;

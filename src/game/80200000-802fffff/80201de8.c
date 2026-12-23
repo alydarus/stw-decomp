@@ -122,8 +122,8 @@ extern void *sda_m7538;
 extern char *sda_m69c0;
 extern float fn_80206100(int *);
 extern int fn_802060c0(int *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern u8 fn_8005f108(float r, void *g, V4 *p, V4 *d, Hit *h, void *k, int *out);
 extern int fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 void fn_80201de8(O *o, A *a)
@@ -160,11 +160,11 @@ void fn_80201de8(O *o, A *a)
   rnd = fn_80206100(&sda_m6630);
   sp = 4.0f + (rnd * sda2_m4358);
   a->x4c = fn_802060c0(&sda_m6630) % 16;
-  s1 = (float) fn_802d17a8(a1);
-  c1 = (float) fn_802d1d10(a1);
+  s1 = (float) cos(a1);
+  c1 = (float) sin(a1);
   h = (sda2_m43ac * c1) + (sp * s1);
-  s2 = (float) fn_802d17a8(a2);
-  c2 = (float) fn_802d1d10(a2);
+  s2 = (float) cos(a2);
+  c2 = (float) sin(a2);
   {
     nx = (sda2_m43ac * s2) + (h * c2);
     a->x28 = px;

@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 extern u8 sda13_m61ef;
 extern u8 sda13_m61f0;
-M2C_UNK fn_802addd4();
+M2C_UNK DTKInit();
 M2C_UNK DTKSetRepeatMode(M2C_UNK);
-M2C_UNK fn_802ae168(M2C_UNK, M2C_UNK);
+M2C_UNK DTKSetVolume(M2C_UNK, M2C_UNK);
 
 void fn_802666d4(void) {
     if ((s8) sda13_m61ef == 0) {
@@ -13,8 +13,8 @@ void fn_802666d4(void) {
     }
     if ((u8) sda13_m61f0 == 0) {
         sda13_m61f0 = 1U;
-        fn_802addd4();
+        DTKInit();
     }
     DTKSetRepeatMode(0);
-    fn_802ae168(0, 0);
+    DTKSetVolume(0, 0);
 }

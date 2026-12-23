@@ -85,12 +85,12 @@ void fn_80268d78(void *);
 void *fn_80268964(u32);
 int fn_80080d84(const int *, const int *);
 int fn_802d2168(const char *, const char *, int);
-char *fn_802cd2d0(char *, const char *, u32);
-void fn_80295c70(void *, u32);
+char *strncpy(char *, const char *, u32);
+void DCFlushRange(void *, u32);
 void fn_80088d7c();
-void fn_802a7e44(Request *, u32, u32, u32, void *, void *, u32, void (*)(u32));
+void ARQPostRequest(Request *, u32, u32, u32, void *, void *, u32, void (*)(u32));
 int fn_80265b3c(void *, SampleHeader *);
-void fn_8029bc00(int, void *, int);
+void SPInitSoundTable(int, void *, int);
 void fn_80265488(u32);
 int fn_8026549c(const char *name);
 }
@@ -147,19 +147,19 @@ int fn_8026549c(const char *name) {
     if (!sound) return 0;
     u32 length = soundFile.Length();
     int read = soundFile.Read(sound, length);
-    fn_80295c70(sound, soundFile.Length());
+    DCFlushRange(sound, soundFile.Length());
     void *place = fn_80268964(size);
     sda_m620c = 0;
     fn_80088d7c();
     Request request;
-    fn_802a7e44(&request, 0, 0, 1, sound, place, size, fn_80265488);
+    ARQPostRequest(&request, 0, 0, 1, sound, place, size, fn_80265488);
     while (!sda_m620c) {
     }
     fn_80268d78(sound);
     if (read < 0) return 0;
     int id = fn_80265b3c(sampleBanks_8044acac, &header);
-    fn_8029bc00(id, place, sda_m6210);
-    fn_802cd2d0(sample_8044acc0[sda_m6208].name, shortName, 8);
+    SPInitSoundTable(id, place, sda_m6210);
+    strncpy(sample_8044acc0[sda_m6208].name, shortName, 8);
     sample_8044acc0[sda_m6208].id = id;
     sda_m6208++;
     return id;

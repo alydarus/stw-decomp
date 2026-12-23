@@ -7,14 +7,14 @@ typedef struct WordBlock {
     struct WordBlock *prev;
     u32 capacity, used;
 } WordBlock;
-u32 *fn_80112284(WordBlock *blk, u32 index);
+u32 *chunkidx(WordBlock *blk, u32 index);
 
 u32 *fn_80112240(WordBlock *blk, u32 index) {
     u32 capacity;
 
     capacity = blk->capacity;
     if (index >= capacity) {
-        return fn_80112284(blk->next, index - capacity);
+        return chunkidx(blk->next, index - capacity);
     }
     return blk->words + index;
 }

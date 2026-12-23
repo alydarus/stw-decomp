@@ -52,8 +52,8 @@ typedef struct
 } C;
 extern Mtx D_803e0364;
 extern int D_80351b98[];
-extern double fn_802d1d10(double);
-extern double fn_802d17a8(double);
+extern double sin(double);
+extern double cos(double);
 void fn_8005ab0c(int *, f32 *, Mtx *);
 void fn_8005ab3c(int *, int, f32 *, Mtx *);
 inline static void set3(V4 *d, f32 x, f32 y, f32 z)
@@ -117,8 +117,8 @@ int fn_8021d28c(C *c, u8 f)
       x0 = sda2_m3de0;
       set3(v, x0, x0, 1.0f);
       an = c->x38->x50;
-      s = fn_802d17a8(an);
-      co = fn_802d1d10(an);
+      s = cos(an);
+      co = sin(an);
       roty(v, s, co, x0);
       c->b.x = v->x;
       c->b.y = v->y;

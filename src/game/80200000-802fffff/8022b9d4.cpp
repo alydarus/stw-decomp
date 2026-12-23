@@ -20,10 +20,10 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
-static inline f32 cosf(f32 a) { return fn_802d17a8(a); }
-static inline f32 sinf(f32 a) { return fn_802d1d10(a); }
+extern "C" double cos(double);
+extern "C" double sin(double);
+static inline f32 cosf(f32 a) { return cos(a); }
+static inline f32 sinf(f32 a) { return sin(a); }
 struct Vec4 {
     f32 x, y, z, w;
     Vec4() {}

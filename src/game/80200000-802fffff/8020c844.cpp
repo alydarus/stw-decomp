@@ -88,7 +88,7 @@ void fn_8020e678(s16 *);
 Rd *fn_8020e69c(Rd *, u16 *);
 void *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
-void fn_80295c70(void *, u32);
+void DCFlushRange(void *, u32);
 void fn_8020c844(Mesh *o, char *file);
 }
 static inline Rd &operator>>(Rd &r, u16 &v) { return *fn_8020e69c(&r, &v); }
@@ -212,7 +212,7 @@ void fn_8020c844(Mesh *o, char *file) {
                 for (int q = 0; q < ntri * 3; q++) VERT(vi2, ti2)
             }
             while ((u32)dl & 0x1f) *dl++ = 0;
-            fn_80295c70(o->xc4[o->n], o->x104[o->n]);
+            DCFlushRange(o->xc4[o->n], o->x104[o->n]);
             o->n++;
         }
     }
@@ -272,12 +272,12 @@ void fn_8020c844(Mesh *o, char *file) {
         fn_80268d78(o->x164);
         o->x164 = 0;
     } else {
-        fn_80295c70(o->x164, nv * 6);
+        DCFlushRange(o->x164, nv * 6);
     }
     if (tfmt == 0) {
         fn_80268d78(o->x168);
         o->x168 = 0;
     } else {
-        fn_80295c70(o->x168, nt * 4);
+        DCFlushRange(o->x168, nt * 4);
     }
 }

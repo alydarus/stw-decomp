@@ -22,7 +22,7 @@ struct O_8014c31c {
 };
 
 /* issue #14: only the low byte of the result is tested (GC 0x8014c334 clrlwi.; Xbox 0xe8748 test al, al after 0x115980) */
-extern "C" u8 FUN_80066998(O_8014c31c *o);
+extern "C" u8 fn_80066998(O_8014c31c *o);
 void *fn_80155e18(); /* shape as data/signatures_801.csv; the result is unused here */
 
 static inline bool IsDead(const Character_8014c31c *c)
@@ -32,7 +32,7 @@ static inline bool IsDead(const Character_8014c31c *c)
 
 extern "C" void fn_8014c31c(O_8014c31c *o)
 {
-    if (FUN_80066998(o) && o->x48 != NULL && (IsDead(o->x48) || o->x48->x233.x80)) {
+    if (fn_80066998(o) && o->x48 != NULL && (IsDead(o->x48) || o->x48->x233.x80)) {
         fn_80155e18();
         o->x48 = NULL;
     }

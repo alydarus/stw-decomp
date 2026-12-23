@@ -51,7 +51,7 @@ void fn_80289f74(void *);
 void fn_8000664c(void);
 int fn_8028a250(int);
 u32 OSGetTick(void);
-u32 fn_802a3658(void);
+u32 VIGetRetraceCount(void);
 u32 fn_8028acd8(void);
 void fn_800894fc(int);
 void fn_80006b18(void);
@@ -146,7 +146,7 @@ void fn_801fdac0(const char *name) {
     if (!fn_8028a250(0)) OSPanic("gc_internal_movie_interface.cpp", 0x1a5, "THPSimplePreLoad fail");
     frame = OSGetTick() % inf.d;
     first = 1;
-    tick = fn_802a3658();
+    tick = VIGetRetraceCount();
     ctl = &D_80365d8c;
     n = fn_8028acd8();
     cur = D_80385970;
@@ -158,9 +158,9 @@ void fn_801fdac0(const char *name) {
         if (fn_8028a504(frame) == 1) OSPanic("gc_internal_movie_interface.cpp", 0x1c1, "Something wrong with video.");
         fn_8028a85c(sda13_m7ff8, x, y, sz.w, sz.h);
         tick++;
-        while (fn_802a3658() < tick) VIWaitForRetrace();
+        while (VIGetRetraceCount() < tick) VIWaitForRetrace();
         fn_8000664c();
-        tick = fn_802a3658();
+        tick = VIGetRetraceCount();
         if (first) {
             fn_8028a3d0();
             first = 0;

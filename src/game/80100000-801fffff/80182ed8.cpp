@@ -89,8 +89,8 @@ int String_to_int(const char *);
 f32 String_to_float(const char *);
 void fn_80159668(int);
 f32 fn_80159650(int);
-void fn_8029cda8(f32);
-void fn_8029cdb0(f32);
+void AXARTSet3DDopplerScale(f32);
+void AXARTSet3DDistanceScale(f32);
 void fn_80263f90(f32);
 void fn_80181454(Grid *, int, int);
 }
@@ -156,8 +156,8 @@ extern "C" void fn_80182ed8(void) {
                         fn_80159668(2);
                         sda_m6cec = fn_80159650(2);
                     }
-                    if (strcmp(r.val(), "GC_DOPPLER_SCALE") == 0) fn_8029cda8(String_to_float(r.next()));
-                    if (strcmp(r.val(), "GC_DISTANCE_SCALE") == 0) fn_8029cdb0(String_to_float(r.next()));
+                    if (strcmp(r.val(), "GC_DOPPLER_SCALE") == 0) AXARTSet3DDopplerScale(String_to_float(r.next()));
+                    if (strcmp(r.val(), "GC_DISTANCE_SCALE") == 0) AXARTSet3DDistanceScale(String_to_float(r.next()));
                     if (strcmp(r.val(), "GC_PITCH_SCALE") == 0) fn_80263f90(String_to_float(r.next()));
                 }
                 if (strcmp(buf, "SPEECH") == 0) {

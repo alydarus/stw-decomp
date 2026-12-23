@@ -3,12 +3,12 @@
 typedef unsigned char u8;
 typedef struct { char p[0xc4]; int xc4; char q[0x233 - 0xc8]; u8 b0 : 1, b1 : 1, b2 : 1, b3 : 5; } T;
 typedef struct { char p[0x5c]; void *x5c; } O;
-extern u8 fn_800669d8(void);
+extern u8 FUN_800669d8(void);
 extern void fn_80066840(O *);
 extern void fn_800668a0(O *);
 extern void fn_8022dbd8(O *, T *);
 void fn_8022d948(O *o, T *t) {
-    if (!fn_800669d8() || !t || t->b1 || t->xc4 == 72 || t->xc4 == 63) return;
+    if (!FUN_800669d8() || !t || t->b1 || t->xc4 == 72 || t->xc4 == 63) return;
     if (t->xc4 == 72 || t->xc4 == 63) return;
     fn_8022dbd8(o, t);
     if (o->x5c) fn_80066840(o); else fn_800668a0(o);

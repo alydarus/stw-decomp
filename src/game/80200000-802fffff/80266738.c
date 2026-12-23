@@ -6,8 +6,8 @@ extern char D_8044e3b4[], D_8044e394[];
 extern void fn_80267c58(void *);
 extern void fn_802674b4(void *, int *);
 extern void fn_80006b18(void);
-extern unsigned fn_802ae160(void);
-extern void fn_802adf70(int);
+extern unsigned DTKGetState(void);
+extern void DTKSetState(int);
 extern void fn_80266510(void);
 extern void fn_802679ac(void *, int);
 extern void fn_80267888(void *, int);
@@ -18,9 +18,9 @@ void fn_80266738(void) {
     z = 0;
     fn_802674b4(D_8044e3b4, &z);
     q = (Playlist *)D_8044e3b4;
-    while (q->count != 0 && fn_802ae160() != 0) {
+    while (q->count != 0 && DTKGetState() != 0) {
         fn_80006b18();
-        if (fn_802ae160() == 2) fn_802adf70(0);
+        if (DTKGetState() == 2) DTKSetState(0);
         fn_80266510();
     }
     fn_802679ac(D_8044e394, 8);

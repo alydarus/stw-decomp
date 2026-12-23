@@ -7,7 +7,7 @@ extern char D_8024DCDC[];
 extern char D_8024DCA0[];
 extern char D_8024DC9C[];
 extern char D_8024DC60[];
-void fn_802c3060(void *, char *, char *, s32, s32);
+void __construct_array(void *, char *, char *, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
     char p0[0x1c];
@@ -26,7 +26,7 @@ Item *fn_8024dbd8(Item *item) {
     item->extent.x = zero;
     item->extent.y = zero;
     item->extent.z = zero;
-    fn_802c3060(item->projectiles, D_8024DCDC, D_8024DCA0, 0x10, 0x20);
-    fn_802c3060(item->smoke, D_8024DC9C, D_8024DC60, 0x20, 2);
+    __construct_array(item->projectiles, D_8024DCDC, D_8024DCA0, 0x10, 0x20);
+    __construct_array(item->smoke, D_8024DC9C, D_8024DC60, 0x20, 2);
     return item;
 }

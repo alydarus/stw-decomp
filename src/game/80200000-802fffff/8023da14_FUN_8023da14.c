@@ -6,13 +6,13 @@
 
 #include "include/w6_types.h"
 
-u8 fn_800669d8(void *entity);
+u8 FUN_800669d8(void *entity);
 u8 fn_8023da80(void *entity, Character *character);
 void fn_8023dbc4(void *entity, Character *character);
 
 void fn_8023da14(void *entity, Character *character)
 {
-    if (fn_800669d8(entity) && !((character->flags233 >> 4) & 1) && fn_8023da80(entity, character)) {
+    if (FUN_800669d8(entity) && !((character->flags233 >> 4) & 1) && fn_8023da80(entity, character)) {
         fn_8023dbc4(entity, character);
     }
 }

@@ -12,12 +12,12 @@ struct Entity_80339BF0 {
     u8 bufferIndex[4];
 };
 
-int fn_802d2188(const char *, const char *);
+int stricmp(const char *, const char *);
 
 int fn_80226548(struct Entity_80339BF0 *entity, const char *path) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        if (fn_802d2188(entity->path[i], path) == 0) {
+        if (stricmp(entity->path[i], path) == 0) {
             return entity->bufferIndex[i];
         }
     }

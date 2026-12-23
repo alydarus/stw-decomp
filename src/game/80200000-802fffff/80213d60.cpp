@@ -27,8 +27,8 @@ static const char *const pre_[] = {
 extern "C" char D_803398c8[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
-extern "C" void fn_802c2f6c(void *, void *);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
+extern "C" void __destroy_new_array(void *, void *);
 extern "C" void fn_802143e8(void);
 extern "C" void fn_80214384(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_803398c8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
@@ -40,7 +40,7 @@ struct M4 { float m[16]; M4() {
     m[12] = 0.0f; m[13] = 0.0f; m[14] = 0.0f; m[15] = 1.0f; } };
 extern M4 D_803dfa6c;
 extern float sda_m65c0;
-struct A1 { E *p; void set(u32 n) { if (p) { fn_802c2f6c(p, (void *)fn_80214384); p = 0; } if (n) p = (E *)fn_802c3214(Alloc(n * 0x1cc + 0x10), (void *)fn_802143e8, (void *)fn_80214384, 0x1cc, n); } };
+struct A1 { E *p; void set(u32 n) { if (p) { __destroy_new_array(p, (void *)fn_80214384); p = 0; } if (n) p = (E *)__construct_new_array(Alloc(n * 0x1cc + 0x10), (void *)fn_802143e8, (void *)fn_80214384, 0x1cc, n); } };
 struct A2 { E **p; void set(u32 n) { if (p) { fn_80268d78(p); p = 0; } if (n) p = (E **)Alloc(n * 4); } };
 struct O { int x0; int x4; A1 x8; A2 xc; void Init(int n); };
 void O::Init(int n) {

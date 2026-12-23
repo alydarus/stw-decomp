@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 typedef struct Src { float a, b, c, d, e; int f, g, h, i, j, k, l, m, n, o, p; u8 r; char pad[3]; int s; int t; } Src;
 typedef struct Dst { char p0[0x18]; float a, b, c, d, e; int f, g, h, i, j, k, l, m, n, o, p; u8 r; char pad[3]; int s; int t; char p1[0x48]; union { char name[0x20]; char name2[0x20]; }; } Dst;
-int fn_802cd3cc(const char *);
-void fn_802cd314(char *, const char *);
+int strlen(const char *);
+void strcpy(char *, const char *);
 void fn_8018383c(char *, char *, int);
 void fn_8015f5c4(char *, char *);
 void fn_802319e8(Dst *d, const Src *s, const char *nm) {
@@ -13,9 +13,9 @@ void fn_802319e8(Dst *d, const Src *s, const char *nm) {
     d->f = s->f; d->g = s->g; d->h = s->h; d->i = s->i; d->j = s->j; d->k = s->k; d->l = s->l; d->m = s->m; d->n = s->n; d->o = s->o; d->p = s->p;
     d->r = s->r; d->s = s->s; d->t = s->t;
     if (nm) {
-        n = fn_802cd3cc(nm);
+        n = strlen(nm);
         if ((unsigned)n < 100) {
-            fn_802cd314(buf, nm);
+            strcpy(buf, nm);
             for (i = 0; i < n; i++) {
                 if (buf[i] == '[') buf[i] = '(';
                 if (buf[i] == ']') buf[i] = ')';

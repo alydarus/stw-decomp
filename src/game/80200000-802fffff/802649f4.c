@@ -9,18 +9,18 @@ static B c[4];
 static B d[0x18];
 static P e[8];
 void p45_order(void *q[]) { q[0] = a; q[1] = b; q[2] = c; q[3] = d; q[4] = e; }
-extern int fn_80297d50(void);
-extern void fn_80297d78(int);
-extern void fn_8029c75c(void *);
-extern void fn_802a8338(void *);
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+extern void AXARTRemoveSound(void *);
+extern void AXFreeVoice(void *);
 static inline void rel(void **x, int z) {
-    int lk = fn_80297d50();
+    int lk = OSDisableInterrupts();
     if (*x) {
-        fn_8029c75c(x + 1);
-        fn_802a8338(*x);
+        AXARTRemoveSound(x + 1);
+        AXFreeVoice(*x);
         *x = 0;
     }
-    fn_80297d78(lk);
+    OSRestoreInterrupts(lk);
 }
 void fn_802649f4(void) {
     unsigned i, j, k, m;

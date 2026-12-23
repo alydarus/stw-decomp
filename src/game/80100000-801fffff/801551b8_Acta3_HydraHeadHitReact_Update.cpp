@@ -98,7 +98,7 @@ struct Follower;
 extern "C" {
 f32 fn_80012ad0(f32 *);
 f32 fn_8001e704(Follower *, V4 *);
-s32 FUN_80279ae4(EffectPool *, Chr *, s8);
+s32 fn_80279ae4(EffectPool *, Chr *, s8);
 void fn_80279bf4(EffectPool *, s32 *);
 void fn_80204340(void *, s32, Chr *);
 u8 fn_8027988c(EffectEntry *, V4 *, f32); /* result tested and 0.5f passed in f1 here; the catalogue signature lists two arguments */
@@ -160,7 +160,7 @@ extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
         f32 t = c->anim_t;
         s32 h = o->handle;
         if (h == -1 && t >= lo) {
-            o->handle = FUN_80279ae4(&sda_m69c0->pool, c, bone_index(c->skel, 0x10));
+            o->handle = fn_80279ae4(&sda_m69c0->pool, c, bone_index(c->skel, 0x10));
             fn_80204340(D_803af484, 0x75, o->chr);
         } else if (h != -1 && t >= hi) {
             fn_80279bf4(&sda_m69c0->pool, &o->handle);

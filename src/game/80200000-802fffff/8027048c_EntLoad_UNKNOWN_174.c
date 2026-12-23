@@ -9,7 +9,7 @@ extern char D_8033E328[];
 
 s32 fn_8002ecd4(s32, s32, s32);
 s32 fn_8003406c(s32);
-s32 fn_80172114(s32, s32);
+s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 char *fn_8027048c(S8027048c *arg0, char **arg1) {
     s32 var_r31;
@@ -21,7 +21,7 @@ char *fn_8027048c(S8027048c *arg0, char **arg1) {
         var_r31 = fn_8003406c(var_r31);
     }
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) M2C_FIELD(temp_r30, s32 *, 0x3C);
-    fn_80172114((*(s32 *)((arg0->xc + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);
+    EntityZone_add_entity((*(s32 *)((arg0->xc + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);
     fn_8002ecd4(var_r31, (s32) (temp_r30 + 0x40), (s32) (temp_r30 + 0x58));
     return (char *) var_r31;
 }

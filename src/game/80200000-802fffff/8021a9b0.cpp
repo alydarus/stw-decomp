@@ -99,7 +99,7 @@ extern "C" {
 extern Settings D_803dff94;
 extern Clock D_80360434;
 extern const Colour sda2_m20c8;
-double fn_802d1d10(double);
+double sin(double);
 int fn_8021b880(Column *, int, Colour, f32);
 int fn_8021a9b0(Column *column);
 }
@@ -169,10 +169,10 @@ int fn_8021a9b0(Column *column) {
                 fn_8021b880(column, i, grey, width);
             } else {
                 f32 up = D_803dff94.spacing * (f32)i + column->phase;
-                f32 wave = (f32)fn_802d1d10(3.1415927f * (up / D_803dff94.waveLength));
+                f32 wave = (f32)sin(3.1415927f * (up / D_803dff94.waveLength));
                 f32 w = D_803dff94.width;
                 w = w * wave - w;
-                f32 beat = (f32)fn_802d1d10(1.5707964f * (f32)(i & 1) + 1.5707964f * (column->phase / D_803dff94.spacing));
+                f32 beat = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (column->phase / D_803dff94.spacing));
                 f32 height = D_803dff94.height;
                 height = beat * (D_803dff94.bigHeight - height) + height;
                 f32 base = MulAdd(w, 0.0f, D_803dff94.width);

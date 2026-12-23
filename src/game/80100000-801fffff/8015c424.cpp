@@ -111,7 +111,7 @@ extern f32 D_804782E0[16];      /* sqrt fallback */
 
 extern bool fn_80264810(Snd *s);
 extern void fn_8017f3cc(S *s, Pos *p);
-extern u32 fn_802c3318(f32 x);
+extern u32 __cvt_fp2unsigned(f32 x);
 extern void fn_80263f98(Mix *m);
 extern bool fn_802669a0(Snd *s);
 extern bool fn_802668e8(Snd *s, u32 id);
@@ -421,7 +421,7 @@ void fn_8015c424(void)
         listen = 0;
     }
     if (listen && sda_m6cc0 == 0) {
-        u32 n = fn_802c3318(sda_m6cd4);
+        u32 n = __cvt_fp2unsigned(sda_m6cd4);
         if (D_803a92a4.w != D_803afe30[0].target) {
             D_803afe30[0].on = 1;
             D_803afe30[0].ch = 3;

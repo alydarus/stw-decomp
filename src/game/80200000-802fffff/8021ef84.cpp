@@ -63,8 +63,8 @@ extern void *sda13_m6a54;
 extern int fn_80206140(Rnd *, int, int);
 extern f32 fn_80206100(Rnd *);
 extern void fn_801976f8(void *, V4 *, V4 *);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 }
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 extern "C" void fn_8021ef84(O *o, u8 on) {
@@ -83,8 +83,8 @@ extern "C" void fn_8021ef84(O *o, u8 on) {
                 ang = a - 6.2831855f * (float)rndi(a / 6.2831855f);
                 vx = 0.0f;
                 vz = 0.5f;
-                c = fn_802d17a8(ang);
-                s = fn_802d1d10(ang);
+                c = cos(ang);
+                s = sin(ang);
                 V4 r(vx * c + vz * s, 0.0f, vx * -s + vz * c);
                 V4 pos(o->x8 + r.x, o->xc + r.y, o->x10 + r.z, rw); /* ORIGINAL READS UNSET VALUE: rw is never set; the DOL stores the never-written saved f31 to pos.w (fix for PC port) */
                 V4 n = (V4(0.0f, 0.5f, 0.0f) + r).norm(); /* ORIGINAL READS UNSET VALUE: the sum temp's w is never set (3-arg ctor); the DOL loads it from the stack and stores it to n.w (fix for PC port) */

@@ -5,7 +5,7 @@
 typedef struct { unsigned char justification_options; unsigned char sign_options; unsigned char precision_specified; unsigned char alternate_form; unsigned char argument_options; unsigned char conversion_char; int field_width; int precision; } print_format;
 extern unsigned char D_8034b668[];
 #define isdigit(c) (D_8034b668[(unsigned char)(c)] & 0x10)
-extern void *fn_802c2e14(void *, int);
+extern void *__va_arg(void *, int);
 const char *parse_format(const char *format_string, void *arg, print_format *format) {
     print_format f;
     const char *s = format_string;
@@ -49,7 +49,7 @@ const char *parse_format(const char *format_string, void *arg, print_format *for
         else break;
     }
     if (c == '*') {
-        if ((f.field_width = *(int *)fn_802c2e14(arg, 1)) < 0) {
+        if ((f.field_width = *(int *)__va_arg(arg, 1)) < 0) {
             f.justification_options = 0;
             f.field_width = -f.field_width;
         }
@@ -67,7 +67,7 @@ const char *parse_format(const char *format_string, void *arg, print_format *for
     if (c == '.') {
         f.precision_specified = 1;
         if ((c = *++s) == '*') {
-            if ((f.precision = *(int *)fn_802c2e14(arg, 1)) < 0) f.precision_specified = 0;
+            if ((f.precision = *(int *)__va_arg(arg, 1)) < 0) f.precision_specified = 0;
             c = *++s;
         } else
             while (isdigit(c)) {

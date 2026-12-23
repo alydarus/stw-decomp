@@ -37,7 +37,7 @@ extern void *D_80478748;
 extern float D_80477ea8;
 u8 fn_80085eb8(void *, const V4 *, const V4 *, Hit *, int, float);
 void fn_8020468c(void *, int, O *);
-void fn_8017cd40(O *);
+void near2_8017cd40(O *);
 void fn_80071978(void *, O *, float *);
 }
 
@@ -68,10 +68,10 @@ extern "C" void fn_8017bed0(O *o, void *p) {
             fn_8020468c(D_803af484, 0xe, o);
             break;
         }
-        fn_8017cd40(o);
+        near2_8017cd40(o);
     }
     fn_80071978(D_80478748, o, &y);
     if (o->pos.y < y) {
-        fn_8017cd40(o);
+        near2_8017cd40(o);
     }
 }

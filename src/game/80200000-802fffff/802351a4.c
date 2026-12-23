@@ -8,7 +8,7 @@ typedef struct { X *p; int n; } AX;
 typedef struct { char p[0x20]; E *x20; A4 x24; AX x2c; char x34[8]; char x3c[8]; } O;
 extern char D_8030a650[];
 extern void fn_801fce3c(A4 *, unsigned, int);
-extern void fn_80235768(AX *, unsigned, int);
+extern void entity_classes_torch_new_80235768(AX *, unsigned, int);
 extern void fn_801806d4(X *, int, int);
 extern void fn_800706f4(void *, int, char *);
 extern void fn_8005dd10(void *, unsigned, char *);
@@ -18,7 +18,7 @@ void fn_802351a4(O *o, const V4 *src, E *x, unsigned n) {
     int k;
     o->x20 = x;
     fn_801fce3c(&o->x24, n, 0);
-    fn_80235768(&o->x2c, n, 0);
+    entity_classes_torch_new_80235768(&o->x2c, n, 0);
     for (i = 0; i < n; i++) {
         { V4 *d = &o->x24.p[i]; const V4 *s = &src[i]; d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
         fn_801806d4(&o->x2c.p[i], 0x3e, 0);

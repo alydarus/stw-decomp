@@ -40,12 +40,12 @@ u32 OSGetProgressiveMode(void);
 u32 OSGetEuRgb60Mode(void);
 void OSPanic(const char *, int, const char *, ...);
 void fn_8000583c(void);
-u32 fn_80295958(void);
-u32 fn_80295950(void);
-void fn_80295968(u32);
+u32 OSGetArenaLo(void);
+u32 OSGetArenaHi(void);
+void OSSetArenaLo(u32);
 u32 OSInitAlloc(u32, u32, int);
 int OSCreateHeap(u32, u32);
-void fn_80295504(int);
+void OSSetCurrentHeap(int);
 void VIConfigure(RM *);
 void fn_80268ac0(void);
 void *fn_80268b30(u32, char *, const char *, int, int);
@@ -77,14 +77,14 @@ static inline void initmem(void)
 {
     u32 arenaLo;
     u32 arenaHi;
-    arenaLo = fn_80295958();
-    arenaHi = fn_80295950();
+    arenaLo = OSGetArenaLo();
+    arenaHi = OSGetArenaHi();
     arenaLo = OSInitAlloc(arenaLo, arenaHi, 1);
-    fn_80295968(arenaLo);
+    OSSetArenaLo(arenaLo);
     arenaLo = (arenaLo + 31) & ~31;
     arenaHi = arenaHi & ~31;
-    fn_80295504(OSCreateHeap(arenaLo, arenaHi));
-    fn_80295968(arenaLo = arenaHi);
+    OSSetCurrentHeap(OSCreateHeap(arenaLo, arenaHi));
+    OSSetArenaLo(arenaLo = arenaHi);
 }
 
 static inline u8 pr0(P4 *pads)
@@ -153,8 +153,8 @@ void fn_80005e04(void) {
         break;
     }
     fn_8000583c();
-    arenaLo = fn_80295958();
-    arenaHi = fn_80295950();
+    arenaLo = OSGetArenaLo();
+    arenaHi = OSGetArenaHi();
     fbSize = (u16)(((u16)sda_m7ff8->fbWidth + 15) & ~15) * 0x200 * 2;
     sda_m7934 = (arenaLo + 31) & ~31;
     sda_m7930 = (sda_m7934 + fbSize + 31) & ~31;
@@ -162,7 +162,7 @@ void fn_80005e04(void) {
     sda_m7ff4 = sda_m7ff8->fbWidth;
     sda_m7ff2 = sda_m7ff8->efbHeight;
     arenaLo = (sda_m7930 + fbSize + 31) & ~31;
-    fn_80295968(arenaLo);
+    OSSetArenaLo(arenaLo);
     initmem();
     VIConfigure(sda_m7ff8);
     fn_80268ac0();

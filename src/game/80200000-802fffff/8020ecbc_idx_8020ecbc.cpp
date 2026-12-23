@@ -12,7 +12,7 @@ typedef struct Entry { char p0[0xc]; int id; } Entry;
 typedef struct Pool { Entry *entries; u16 x4; u16 cur; } Pool;
 typedef struct Obj { char p0[0x24]; Pool *pool; } Obj;
 
-extern "C" void FUN_8020ecf8(Obj *o);
+extern "C" void fn_8020ecf8(Obj *o);
 
 static inline int *id_of(Entry *e) { return &e->id; }
 
@@ -20,5 +20,5 @@ extern "C" void idx_8020ecbc(Obj *o)
 {
     Pool *p = o->pool;
     *id_of(&p->entries[p->cur]) = -1;
-    FUN_8020ecf8(o);
+    fn_8020ecf8(o);
 }

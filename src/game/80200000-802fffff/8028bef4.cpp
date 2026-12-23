@@ -26,7 +26,7 @@ static C5 gc[5] = {
 };
 typedef unsigned char u8;
 extern "C" void *fn_80268b30(unsigned long n, void *heap, const char *file, int line, int align);
-extern "C" void *fn_802c3214(void *block, void *ctor, void *dtor, unsigned long sz, unsigned long n);   /* __construct_new_array */
+extern "C" void *__construct_new_array(void *block, void *ctor, void *dtor, unsigned long sz, unsigned long n);   /* __construct_new_array */
 extern "C" void *__construct_array(void *a, void *ctor, void *dtor, unsigned long sz, unsigned long n);
 extern "C" void fn_800da704(void);   /* element constructors */
 extern "C" void fn_8005aec0(void);
@@ -37,7 +37,7 @@ struct PL { unsigned int n; int x4, x8; void *xc; char p10[0x14]; BF b24; char p
 static PL gpool;
 struct Reg { Reg() {
     gpool.n = 0x64; gpool.x4 = 0x3f; gpool.x8 = 0; gpool.xc = 0;
-    gpool.xc = fn_802c3214(fn_80268b30(gpool.n * 0x48 + 0x10, D_8033fc30, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)fn_800da704, 0, 0x48, 0x64);
+    gpool.xc = __construct_new_array(fn_80268b30(gpool.n * 0x48 + 0x10, D_8033fc30, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)fn_800da704, 0, 0x48, 0x64);
     for (unsigned int i = 0; i < gpool.n; i++) {}
     __construct_array(gpool.a28, (void *)fn_8005aec0, 0, 0x10, 0x64);
     __construct_array(gpool.a668, (void *)fn_8005aec0, 0, 0x10, 0x64);

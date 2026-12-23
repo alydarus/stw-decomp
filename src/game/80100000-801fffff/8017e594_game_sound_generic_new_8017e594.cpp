@@ -41,11 +41,11 @@ struct Sound_8017e3d4 {    /* more fields follow, see 0x8017e3d4 */
     SampleList list;
 };
 extern "C" {
-u32 fn_802cd3cc(const char *);         /* strlen */
+u32 strlen(const char *);         /* strlen */
 int fn_80266318(const char *file);     /* loads a sample */
 }
 extern "C" void fn_8017e594(Sound_8017e3d4 *s, const char *file) {
-    if (fn_802cd3cc(file) >= 1 && sda_m6cbd) {
+    if (strlen(file) >= 1 && sda_m6cbd) {
         s->list.Add(fn_80266318(file));
         s->samples++;
     }

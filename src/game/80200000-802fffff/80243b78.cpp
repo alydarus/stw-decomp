@@ -67,13 +67,13 @@ char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
-void fn_802c2f6c(void *, void *);
-void *fn_802c3214(void *, void *, void *, int, u32);
+void __destroy_new_array(void *, void *);
+void *__construct_new_array(void *, void *, void *, int, u32);
 void fn_80244ef0(void);
 void fn_80244fe8(void);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
-int fn_802d2188(char *, char *);
+int stricmp(char *, char *);
 void fn_80243918(void *, int);
 void fn_80244524(E *, void *, Ent *, void *, void *);
 }
@@ -95,7 +95,7 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
     e = l->ents;
     n = l->cnt;
     for (i = 0, pp = &sda_m7bd0; i < n; i++) {
-        if (fn_802d2188(e[i].name, *pp) == 0) {
+        if (stricmp(e[i].name, *pp) == 0) {
             Ent *s = &l->ents[i];
             o->sprite.x0 = s->x0;
             o->sprite.name = s->name;
@@ -115,8 +115,8 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
     o->capacity = (u16)cnt;
     {
         u32 c = o->capacity;
-        if (o->items) { fn_802c2f6c(o->items, fn_80244fe8); o->items = 0; }
-        if (c) o->items = (E *)fn_802c3214(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), fn_80244ef0, fn_80244fe8, 0x2c0, c);
+        if (o->items) { __destroy_new_array(o->items, fn_80244fe8); o->items = 0; }
+        if (c) o->items = (E *)__construct_new_array(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), fn_80244ef0, fn_80244fe8, 0x2c0, c);
     }
     {
         u32 c = o->capacity;

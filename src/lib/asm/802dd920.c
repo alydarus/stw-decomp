@@ -1,5 +1,5 @@
 /* 802dd920 EXACT GC/1.2.5n -O4,p -proc gekko - worker CH (g) func fn_802dd920 from t802dd920.c */
-extern void fn_80294b58(void);
+extern void OSRegisterVersion(void);
 asm void fn_802dd920(void) {
     nofralloc
     mflr r0
@@ -9,7 +9,7 @@ asm void fn_802dd920(void) {
     stw r31, 0xc(r1)
     addi r31, r4, 0x7b40
     lwz r3, -0x7958(r13)
-    bl fn_80294b58
+    bl OSRegisterVersion
     lis r4, -0x2000
     stw r4, 0x100(r31)
     addi r4, r4, 0x2000

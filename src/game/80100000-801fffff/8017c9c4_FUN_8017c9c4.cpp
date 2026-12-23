@@ -18,9 +18,9 @@ struct Shot {    /* 0x4c bytes; moved by 0x8017ba2c */
 };
 extern "C" {
 void fn_800501d0(struct Character *, int, Shot *, int, int);    /* hits a character */
-void fn_8017cd40(Shot *);                                      /* ends the shot */
+void near2_8017cd40(Shot *);                                      /* ends the shot */
 }
 extern "C" void fn_8017c9c4(Shot *s, int a, struct Character *who) {
     fn_800501d0(who, a, s, 20, 0);
-    fn_8017cd40(s);
+    near2_8017cd40(s);
 }

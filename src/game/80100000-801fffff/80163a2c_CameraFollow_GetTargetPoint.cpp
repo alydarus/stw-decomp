@@ -13,8 +13,8 @@ struct Out { V4 p; f32 yaw; };
 extern Npc *sda13_m7708;
 extern s8 sda13_m6c5c;
 extern f32 sda13_m6c60;
-extern "C" double fn_802d17a8(f32);
-extern "C" double fn_802d1d10(f32);
+extern "C" double cos(f32);
+extern "C" double sin(f32);
 extern "C" void fn_80163a2c(const Cam *t, Out *o) {
     u8 ok;
     Npc *n;
@@ -61,9 +61,9 @@ extern "C" void fn_80163a2c(const Cam *t, Out *o) {
                 sda13_m6c5c = 1;
                 sda13_m6c60 = 0.5f;
             }
-            s = (f32)fn_802d1d10(o->yaw);
+            s = (f32)sin(o->yaw);
             o->p.x = o->p.x - sda13_m6c60 * s;
-            o->p.z = o->p.z - sda13_m6c60 * (f32)fn_802d17a8(o->yaw);
+            o->p.z = o->p.z - sda13_m6c60 * (f32)cos(o->yaw);
         }
     }
     o->p.x = o->p.x + t->ox;

@@ -16,13 +16,13 @@ extern void *sda13_m6a54;
 extern Rng sda13_m6630;
 extern Tab D_803dfbf4;
 extern Tab D_803dfc54;
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 f32 fn_80206100(Rng *);
 void fn_80197908(void *, void *, V4 *, Tab *, F8 *);
 }
-static inline f32 cosf_(f32 a) { return fn_802d17a8(a); }
-static inline f32 sinf_(f32 a) { return fn_802d1d10(a); }
+static inline f32 cosf_(f32 a) { return cos(a); }
+static inline f32 sinf_(f32 a) { return sin(a); }
 static inline int rndi(f32 q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);

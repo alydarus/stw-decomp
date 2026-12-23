@@ -10,10 +10,10 @@ typedef struct {
 } G;
 extern G D_80455800;
 int fn_8028a7f4(u8 *);
-void *fn_802dd9c0(void *, u8 *, int);
-int fn_80297d50(void);
-void fn_80297d78(int);
-int fn_8029e9d8(G *, u8 *, int, int, void (*)(int), int);
+void *THPAudioDecode(void *, u8 *, int);
+int OSDisableInterrupts(void);
+void OSRestoreInterrupts(int);
+int DVDReadAsyncPrio(G *, u8 *, int, int, void (*)(int), int);
 void fn_8028a0d4(int);
 static inline void kick(void) {
     if (D_80455800.e1[D_80455800.wb8].c == 0 && D_80455800.wb0 == 0 && D_80455800.wac == 0 && D_80455800.ba4 == 1) {
@@ -24,13 +24,13 @@ static inline void kick(void) {
             D_80455800.wbc = D_80455800.w54;
         }
         D_80455800.wb0 = 1;
-        if (fn_8029e9d8(&D_80455800, D_80455800.e1[D_80455800.wb8].a, D_80455800.wbc, D_80455800.wa8, fn_8028a0d4, 2) != 1) {
+        if (DVDReadAsyncPrio(&D_80455800, D_80455800.e1[D_80455800.wb8].a, D_80455800.wbc, D_80455800.wa8, fn_8028a0d4, 2) != 1) {
             D_80455800.wb0 = 0;
             D_80455800.wac = 1;
         }
     }
 }
-static inline void kick2(void) { int l = fn_80297d50(); kick(); fn_80297d78(l); }
+static inline void kick2(void) { int l = OSDisableInterrupts(); kick(); OSRestoreInterrupts(l); }
 int fn_8028a504(int idx) {
     int lvl;
     u32 i;
@@ -51,11 +51,11 @@ int fn_8028a504(int idx) {
                 if (fn_8028a7f4(data) == 0) return 1;
                 break;
             case 1: {
-                void *r = fn_802dd9c0(D_80455800.e2[D_80455800.w180].a, data + sizes[0] * idx, 0);
-                int l = fn_80297d50();
+                void *r = THPAudioDecode(D_80455800.e2[D_80455800.w180].a, data + sizes[0] * idx, 0);
+                int l = OSDisableInterrupts();
                 D_80455800.e2[D_80455800.w180].c = r;
                 D_80455800.e2[D_80455800.w180].b = D_80455800.e2[D_80455800.w180].a;
-                fn_80297d78(l);
+                OSRestoreInterrupts(l);
                 if (++D_80455800.w180 >= 3) D_80455800.w180 = 0;
                 break;
             }

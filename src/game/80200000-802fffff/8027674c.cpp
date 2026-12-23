@@ -38,7 +38,7 @@ struct Q {
 extern "C" {
 extern int sda_m6630;
 f32 fn_80206100(int *);
-void fn_8019aa64(C4Pair *, void *);
+void FUN_8019aa64(C4Pair *, void *);
 void fn_8027674c(const P *a, const P *b, Q *q, void *out, const C4Pair *fixed);
 }
 void fn_8027674c(const P *a, const P *b, Q *q, void *out, const C4Pair *fixed)
@@ -58,7 +58,7 @@ void fn_8027674c(const P *a, const P *b, Q *q, void *out, const C4Pair *fixed)
         if (c.from.a > 0x7f) c.from.a = 0x7f;
         c.from.a |= 0x80;
     }
-    fn_8019aa64(&c, out);
+    FUN_8019aa64(&c, out);
     q->x4 = a->x2 + (s16)Round(t * (b->x2 - a->x2));
     q->at = V3(a->at.x + t * (b->at.x - a->at.x), a->at.y + s * (b->at.y - a->at.y), a->at.z + s * (b->at.z - a->at.z));
     q->x18 = a->x18 + t * (b->x18 - a->x18);

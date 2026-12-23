@@ -27,7 +27,7 @@ typedef struct Pair { const Source *a, *b; } Pair;
 
 extern "C" {
 extern int sda13_m6630;
-void FUN_80260574(const Source *a, const Source *b, Generated *generated, Rgba *out);
+void fn_80260574(const Source *a, const Source *b, Generated *generated, Rgba *out);
 int Rng_range(void *rng, int lo, int hi);
 void fn_8019a8f8(const Atlas *t, int n, Rect *out);
 
@@ -42,7 +42,7 @@ extern "C" void fn_80260870(Emitter *o, const V3 *p, const Atlas *t, const Pair 
     Rgba *d;
     V4 *v;
 
-    FUN_80260574(r->a, r->b, &o->at004, &c);
+    fn_80260574(r->a, r->b, &o->at004, &c);
     s = o->sel;
     fn_8019a8f8(t, Rng_range(&sda13_m6630, 0, 2),
         reinterpret_cast<Rect *>(reinterpret_cast<char *>(&s->block->rect) + s->cur * sizeof(Rect)));

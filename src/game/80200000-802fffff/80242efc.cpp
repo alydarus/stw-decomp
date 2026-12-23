@@ -56,8 +56,8 @@ int fn_802435e4(Part *);
 int fn_80243598(Part *);
 f32 fn_80206100(int *);
 int fn_80206140(int *, int, int);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 }
 static inline int bone(Own *a) {
     Sk *k = a->sk;
@@ -179,14 +179,14 @@ u8 O::update(f32 dt, u8 spawn)
                 y0 = m->m[1][2];
                 x0 = m->m[0][2];
                 if (j & 1) {
-                    f32 c = (f32)fn_802d17a8(-0.18849556f);
-                    f32 s = (f32)fn_802d1d10(-0.18849556f);
+                    f32 c = (f32)cos(-0.18849556f);
+                    f32 s = (f32)sin(-0.18849556f);
                     rx = x0 * c + z0 * s;
                     rz = x0 * -s + z0 * c;
                 }
                 else {
-                    f32 c = (f32)fn_802d17a8(0.18849556f);
-                    f32 s = (f32)fn_802d1d10(0.18849556f);
+                    f32 c = (f32)cos(0.18849556f);
+                    f32 s = (f32)sin(0.18849556f);
                     rx = x0 * c + z0 * s;
                     rz = x0 * -s + z0 * c;
                 }
@@ -198,8 +198,8 @@ u8 O::update(f32 dt, u8 spawn)
                 }
                 ang = 0.18849556f * fn_80206100(&sda_m6630) + -0.09424778f;
                 {
-                    f32 c = (f32)fn_802d17a8(ang);
-                    f32 s = (f32)fn_802d1d10(ang);
+                    f32 c = (f32)cos(ang);
+                    f32 s = (f32)sin(ang);
                     rx = x * c + z * s;
                     rz = x * -s + z * c;
                 }

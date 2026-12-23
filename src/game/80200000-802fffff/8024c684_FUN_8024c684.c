@@ -12,11 +12,11 @@ typedef struct {
 } Pool;
 void fn_8024dce0(void);
 void fn_80268d78(void *);
-void fn_802c2f6c(void *, void (*)(void));
+void __destroy_new_array(void *, void (*)(void));
 void fn_80199f24(char *);
 void fn_8024c684(Pool *pool) {
     if (pool->items != 0) {
-        fn_802c2f6c(pool->items, fn_8024dce0);
+        __destroy_new_array(pool->items, fn_8024dce0);
         pool->items = 0;
     }
     if (pool->active != 0) {

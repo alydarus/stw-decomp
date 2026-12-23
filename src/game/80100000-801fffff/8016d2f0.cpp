@@ -14,7 +14,7 @@ extern "C" bool sda_m6b88;
 extern "C" KT sda_m6ba8;
 extern "C" KT sda_m6b98;
 extern "C" int fn_802ce480(char *);
-extern "C" void fn_80296ab0(const char *, int, const char *, ...);
+extern "C" void OSPanic(const char *, int, const char *, ...);
 extern "C" u16 fn_800e8a78(KT *, char *);
 static inline char get(S *s) {
     if (s->x14 == s->x8 && !s->fill()) return -1;
@@ -183,7 +183,7 @@ extern "C" void fn_8016d2f0(O *o, S *s) {
         }
         if (s->x14 == s->x10) {
             if (ver != 7) {
-                fn_80296ab0("battle_consts.cpp", 0x820, "Morv or Ric - you're loading the wrong battle.txt - make sure you get the latest from Andy");
+                OSPanic("battle_consts.cpp", 0x820, "Morv or Ric - you're loading the wrong battle.txt - make sure you get the latest from Andy");
             }
             return;
         }

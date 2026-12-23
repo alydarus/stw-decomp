@@ -6,7 +6,7 @@ void fn_80130304();
 void fn_80130324();
 void fn_80130344();
 extern char D_80320000[]; extern char D_8031CCF0[];
-void fn_8012d3b4(void *, int, int, int, int);}
+void near2_8012d3b4(void *, int, int, int, int);}
 typedef void (*FP)();
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = fn_80130344; z = fn_80130324; f1 = fn_80130304; f2 = fn_801302e4; f3 = fn_801302c4; n = 3; } };
@@ -14,4 +14,4 @@ struct B_8031ccf0 : A_8031cd00 { int p20; int a24; int a28, a2c, a30, a34; short
     B_8031ccf0(int a, int b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct C_803234b8 : B_8031ccf0 { int a44;
     C_803234b8(int a, int b, int c, int d); virtual ~C_803234b8(); };
-C_803234b8::C_803234b8(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) { a44 = 0; fn_8012d3b4(this, a, b, c, d); }
+C_803234b8::C_803234b8(int a, int b, int c, int d) : B_8031ccf0(a, b, c, d) { a44 = 0; near2_8012d3b4(this, a, b, c, d); }

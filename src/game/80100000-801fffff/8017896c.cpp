@@ -98,7 +98,7 @@ extern "C" u8 fn_800570d0(XB *);
 extern "C" void fn_8006cfc0(void *);
 extern "C" void fn_800570b0(XB *);
 extern "C" void Character_Invisible(O *);
-extern "C" void fn_80055c60(O *);
+extern "C" void FUN_80055c60(O *);
 extern "C" void fn_80055ca4(O *);
 extern "C" void fn_80055cc4(O *);
 extern "C" void fn_80058058(char *, int, int, int, int, int, int);
@@ -180,7 +180,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             break;
         case 26:
             fn_80159b1c(0x70, &o->x14);
-            fn_80055c60(o);
+            FUN_80055c60(o);
             break;
         case 27:
             fn_80159b1c(0x6e, &o->x14);

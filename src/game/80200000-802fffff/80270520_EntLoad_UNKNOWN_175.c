@@ -12,7 +12,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 s32 fn_801e9324(s32);
-M2C_UNK fn_80172114(s32, s32);
+M2C_UNK EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_80270520(S80270520 *arg0, S80270520b **arg1) {
@@ -24,6 +24,6 @@ s32 fn_80270520(S80270520 *arg0, S80270520b **arg1) {
     if (var_r31 != 0) {
      var_r31 = fn_801e9324(var_r31);
     }
-    fn_80172114((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
+    EntityZone_add_entity((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
     return var_r31;
 }

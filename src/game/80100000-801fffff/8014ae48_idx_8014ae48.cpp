@@ -32,15 +32,15 @@ struct O {
     Part *x34c;
 };
 
-extern "C" void FUN_8014c924(Part *p, int b);
+extern "C" void fn_8014c924(Part *p, int b);
 
 extern "C" void idx_8014ae48(O *o, Ent *a, int b)
 {
     o->x24 = a;
     for (u32 i = 0; i < o->x20e; i++) {
         if (o->x2dc[i] && !o->x2ec[i]->excludedType())
-            FUN_8014c924(o->x30c[i], b);
+            fn_8014c924(o->x30c[i], b);
     }
     if (o->x2dc[7])
-        FUN_8014c924(o->x34c, b);
+        fn_8014c924(o->x34c, b);
 }

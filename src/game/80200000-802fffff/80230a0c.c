@@ -49,8 +49,8 @@ typedef struct
   char p[0x14];
   O *x14;
 } N;
-extern double fn_802d1d10(double);
-extern double fn_802d17a8(double);
+extern double sin(double);
+extern double cos(double);
 extern void fn_8018383c(int, char *, int);
 extern void fn_8015f5c4(char *, int);
 extern int fn_800d9fe0(char *, int, int, int, void *, int, M44 *);
@@ -68,8 +68,8 @@ void fn_80230a0c(O *o)
   int i;
 
   a = o->x54;
-  s = fn_802d17a8(a);
-  c = fn_802d1d10(a);
+  s = cos(a);
+  c = sin(a);
   m.a[0] = s;
   m.a[2] = c;
   m.c[2] = s;
@@ -114,8 +114,8 @@ void fn_80230a0c(O *o)
     f32 z = o->x50;
     f32 nc, qy, qz, qx;
     a = o->x54;
-    s = fn_802d17a8(a);
-    c = fn_802d1d10(a);
+    s = cos(a);
+    c = sin(a);
     qx = x * s + z * c;
     qy = y;
     nc = -c;

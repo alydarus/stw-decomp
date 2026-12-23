@@ -4,7 +4,7 @@ typedef unsigned long mem_size;
 typedef struct Block { struct Block *prev_; struct Block *next_; mem_size max_size_; } Block;
 typedef struct SubBlock SubBlock;
 typedef struct { Block *start_; } __mem_pool_obj;
-extern SubBlock *fn_802c4750(Block *, mem_size);
+extern SubBlock *Block_subBlock(Block *, mem_size);
 extern Block *fn_802c469c(__mem_pool_obj *, mem_size);
 void *fn_802c45c0(__mem_pool_obj *pool_obj, mem_size size) {
     Block *bp;
@@ -15,7 +15,7 @@ void *fn_802c45c0(__mem_pool_obj *pool_obj, mem_size size) {
     if (bp == 0) return 0;
     do {
         if (size <= bp->max_size_) {
-            ptr = fn_802c4750(bp, size);
+            ptr = Block_subBlock(bp, size);
             if (ptr != 0) {
                 pool_obj->start_ = bp;
                 break;
@@ -25,7 +25,7 @@ void *fn_802c45c0(__mem_pool_obj *pool_obj, mem_size size) {
         if (bp == pool_obj->start_) {
             bp = fn_802c469c(pool_obj, size);
             if (bp == 0) return 0;
-            ptr = fn_802c4750(bp, size);
+            ptr = Block_subBlock(bp, size);
             break;
         }
     } while (1);

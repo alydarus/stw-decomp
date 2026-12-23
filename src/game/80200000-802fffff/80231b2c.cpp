@@ -47,9 +47,9 @@ extern "C" {
 extern char D_8038d280[];
 extern char D_8035b330[];
 extern R *sda_m70d8;
-double fn_802d17a8(double);
-double fn_802d1d10(double);
-int fn_802cd17c(const char *, const char *);
+double cos(double);
+double sin(double);
+int strcmp(const char *, const char *);
 int fn_8006a218(void *, int);
 int fn_800d9fe0(void *, int, char *, int, SB *, int, M44 *);
 void fn_8003c820(u8 **, u32, const char *);
@@ -69,8 +69,8 @@ extern "C" void fn_80231b2c(S *o) {
     o->x90 = o->x58;
     o->x94 = o->x5c;
     a = o->x28;
-    s = (f32)fn_802d17a8(a);
-    c = (f32)fn_802d1d10(a);
+    s = (f32)cos(a);
+    c = (f32)sin(a);
     m.m[0][0] = s;
     m.m[0][2] = c;
     m.m[2][2] = s;
@@ -88,13 +88,13 @@ extern "C" void fn_80231b2c(S *o) {
     m.m[1][3] = 0.0f;
     m.m[0][3] = 0.0f;
     tr(o, &m);
-    if (fn_802cd17c(o->x30, "") != 0) {
+    if (strcmp(o->x30, "") != 0) {
         o->x68 = fn_800d9fe0(D_8038d280, o->x2c, o->x30, 4, o, fn_8006a218(D_8035b330, o->x4c), o->x58 ? &m : 0);
         o->x64 = 1;
     } else {
         o->x64 = 0;
     }
-    if (fn_802cd17c(o->x38, "") != 0) {
+    if (strcmp(o->x38, "") != 0) {
         o->x70 = fn_800d9fe0(D_8038d280, o->x34, o->x38, 4, o, fn_8006a218(D_8035b330, o->x50), o->x58 ? &m : 0);
         o->x6c = 1;
     } else {

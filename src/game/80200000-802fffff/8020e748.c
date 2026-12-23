@@ -14,10 +14,10 @@ extern const K sda2_m4150;
 extern char D_803396b8[];
 extern void fn_8020ef94(void);
 extern void fn_8020efb4(void);
-extern int fn_802d2188(int, char *);
-extern void fn_802c2f6c(void *, void *);
+extern int stricmp(int, char *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_80199d18(M *, L *);
 extern void fn_80199fd4(void *, M *);
@@ -51,7 +51,7 @@ void fn_8020e748(O *o, u16 key, const Cfg *cfg) {
     i = 0;
     kp = &sda2_m4150;
     for (; i < cnt; i++) {
-        if (fn_802d2188(recs[i].a4, kp->name) == 0) {
+        if (stricmp(recs[i].a4, kp->name) == 0) {
             Rec *r = &cfg->recs[i];
             o->x2c = r->a0;
             o->x30 = r->a4;
@@ -76,11 +76,11 @@ void fn_8020e748(O *o, u16 key, const Cfg *cfg) {
     o->x48 = (u32)(o->x4 + 15) >> 4;
     n = o->x4;
     if (o->x8) {
-        fn_802c2f6c(o->x8, fn_8020efb4);
+        __destroy_new_array(o->x8, fn_8020efb4);
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = fn_802c3214(fn_80268b30(n * 0x48 + 0x10, D_803396b8, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8020ef94, fn_8020efb4, 0x48, n);
+        o->x8 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_803396b8, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8020ef94, fn_8020efb4, 0x48, n);
     }
     n2 = o->x4;
     if (o->xc) {

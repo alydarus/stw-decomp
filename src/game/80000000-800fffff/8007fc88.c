@@ -46,7 +46,7 @@ extern void GXSetZMode(u8, int, u8);
 extern void GXSetZScaleOffset(float, float);
 extern void GXLoadTexObj(void *, int);
 extern void fn_800816d8(char *, int);
-extern int fn_802b99a8(void *);
+extern int GXGetTexObjFmt(void *);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXSetVtxDesc(int, int);
@@ -156,7 +156,7 @@ void fn_8007fc88(void) {
             sda_m7458 = 0;
             fn_800816d8(D_803849c8, 1);
         }
-        if (*pv && fn_802b99a8(*pv) == 1) {
+        if (*pv && GXGetTexObjFmt(*pv) == 1) {
             GXSetAlphaCompare(7, 0, 0, 7, 0);
             sda_m7458 = 0;
         }

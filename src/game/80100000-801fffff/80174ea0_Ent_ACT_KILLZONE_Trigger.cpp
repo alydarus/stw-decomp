@@ -56,12 +56,12 @@ struct Entity_8032D3A8 : Entity_8031B858 {    /* vtable 0x8032D3A8 */
 extern "C" {
 void fn_80066840(Entity *);    /* switches an entity on */
 void fn_800668a0(Entity *);    /* switches it off */
-u8 fn_800669d8(Entity *);      /* enabled, with its parents */
+u8 FUN_800669d8(Entity *);      /* enabled, with its parents */
 void fn_80175be4(Entity_8032D3A8 *);
 void fn_80175c84(Entity_8032D3A8 *);
 }
 void Entity_8032D3A8::Trigger(Entity *by) {
-    if (fn_800669d8(this)) {
+    if (FUN_800669d8(this)) {
         if (active) fn_80175c84(this);
         fn_800668a0(this);
         fn_80175be4(this);

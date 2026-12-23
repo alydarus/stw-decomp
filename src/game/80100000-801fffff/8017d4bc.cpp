@@ -29,7 +29,7 @@ struct O {
     u32 x44;
     u32 x48;
 };
-extern "C" u8 fn_800669d8(O *);
+extern "C" u8 FUN_800669d8(O *);
 extern "C" void fn_80066f40(void *, int, O *);
 extern "C" u32 fn_802060e0(void *);
 extern "C" void fn_8006a8f0(void *, A *, V4 *, int, int, int, int, int, int);
@@ -37,7 +37,7 @@ extern "C" char D_8035b330[];
 extern "C" char sda_m6630;
 extern "C" void fn_8017d4bc(O *o, A *a);
 void fn_8017d4bc(O *o, A *a) {
-    if (fn_800669d8(o) && o->x44 < o->x1c) {
+    if (FUN_800669d8(o) && o->x44 < o->x1c) {
         o->x44++;
         if (o->x44 <= o->x18) {
             fn_80066f40(D_8035b330, o->x2c, o);

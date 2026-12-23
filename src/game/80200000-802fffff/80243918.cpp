@@ -41,9 +41,9 @@ extern "C" char D_8033d618[];
 extern "C" char D_8038b774[];
 extern "C" void fn_80078a88(void);
 extern "C" void fn_80074914(void);
-extern "C" void fn_802c2f6c(void *, void *);
+extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void fn_80268d78(void *);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_8033d618, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E {
@@ -54,8 +54,8 @@ extern "C" void fn_800a92fc(void *, E *);
 struct AE {
     E *p;
     void set(u32 c) {
-        if (p) { fn_802c2f6c(p, (void *)fn_80074914); p = 0; }
-        if (c) p = (E *)fn_802c3214(Alloc(c * 8 + 0x10), (void *)fn_80078a88, (void *)fn_80074914, 8, c);
+        if (p) { __destroy_new_array(p, (void *)fn_80074914); p = 0; }
+        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_80078a88, (void *)fn_80074914, 8, c);
     }
 };
 struct AB {

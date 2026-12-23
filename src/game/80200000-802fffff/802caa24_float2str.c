@@ -8,9 +8,9 @@ typedef struct { char sign; char unused; short exp; struct { unsigned char lengt
 extern unsigned char D_8034b668[];
 #define isupper(c) (D_8034b668[(unsigned char)(c)] & 0x80)
 extern void __num2dec(const decform *, double, decimal *);
-extern char *fn_802cd314(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern void fn_802cb140(decimal *, int);
-void dummy_pool(char *p) { fn_802cd314(p, ""); }
+void dummy_pool(char *p) { strcpy(p, ""); }
 char *float2str(double num, char *buff, print_format format) {
     decimal dec;
     decform form;
@@ -34,23 +34,23 @@ char *float2str(double num, char *buff, print_format format) {
     case 'I':
         if (num < 0.0) {
             buff -= 5;
-            if (isupper(format.conversion_char)) fn_802cd314(buff, "-INF");
-            else fn_802cd314(buff, "-inf");
+            if (isupper(format.conversion_char)) strcpy(buff, "-INF");
+            else strcpy(buff, "-inf");
         } else {
             buff -= 4;
-            if (isupper(format.conversion_char)) fn_802cd314(buff, "INF");
-            else fn_802cd314(buff, "inf");
+            if (isupper(format.conversion_char)) strcpy(buff, "INF");
+            else strcpy(buff, "inf");
         }
         return buff;
     case 'N':
         if (dec.sign) {
             buff -= 5;
-            if (isupper(format.conversion_char)) fn_802cd314(buff, "-NAN");
-            else fn_802cd314(buff, "-nan");
+            if (isupper(format.conversion_char)) strcpy(buff, "-NAN");
+            else strcpy(buff, "-nan");
         } else {
             buff -= 4;
-            if (isupper(format.conversion_char)) fn_802cd314(buff, "NAN");
-            else fn_802cd314(buff, "nan");
+            if (isupper(format.conversion_char)) strcpy(buff, "NAN");
+            else strcpy(buff, "nan");
         }
         return buff;
     }

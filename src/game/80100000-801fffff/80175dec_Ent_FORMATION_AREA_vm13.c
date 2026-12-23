@@ -3,10 +3,10 @@
 #include "match/entity_base.h"
 /* counts +0x1c down when the entity fires */
 typedef struct FormationArea { EntBase base; s32 x14; s32 x18; u32 x1c; s32 x20; s32 x24; } FormationArea;
-u8 fn_800669d8(FormationArea *);
+u8 FUN_800669d8(FormationArea *);
 void fn_80175dec(FormationArea *e) {
     u32 n;
-    if (fn_800669d8(e) != 0) {
+    if (FUN_800669d8(e) != 0) {
         n = e->x1c;
         if (n != 0U) {
             e->x1c = n - 1;

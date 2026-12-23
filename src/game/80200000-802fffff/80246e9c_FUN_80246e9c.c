@@ -19,7 +19,7 @@ typedef struct List {
 extern void *sda13_m6a54; /* effect table */
 void fn_80193e28(void *, int *);
 void fn_80268d78(void *);
-void fn_802c2f6c(void *, void (*)(void));
+void __destroy_new_array(void *, void (*)(void));
 void fn_80247410(void);
 void fn_80246e9c(List *list) {
     Entry *e;
@@ -32,7 +32,7 @@ void fn_80246e9c(List *list) {
     }
     list->count = 0;
     if (list->items != 0) {
-        fn_802c2f6c(list->items, fn_80247410);
+        __destroy_new_array(list->items, fn_80247410);
         list->items = 0;
     }
     if (list->active != 0) {

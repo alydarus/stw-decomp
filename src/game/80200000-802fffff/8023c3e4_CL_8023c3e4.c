@@ -21,7 +21,7 @@ struct Entry_8023c4e0 {
 };
 
 u8 fn_8023bf78(Entry_8023c4e0 *entry, int arg, f32 dt);
-void fn_8023c538(Pool *pool, s32 *index);
+void CL_8023c538(Pool *pool, s32 *index);
 
 void fn_8023c3e4(Pool *pool, int arg, f32 dt)
 {
@@ -31,7 +31,7 @@ void fn_8023c3e4(Pool *pool, int arg, f32 dt)
         if (!fn_8023bf78(pool->active[i], arg, dt)) {
             Entry_8023c4e0 *entry = pool->active[i];
             s32 index = entry->index;
-            fn_8023c538(pool, &index);
+            CL_8023c538(pool, &index);
         }
     }
 }

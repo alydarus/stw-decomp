@@ -19,11 +19,11 @@ typedef struct F {
     unsigned buffer_len;
 } F;
 extern int fn_802cecc4(F *, int);
-extern void fn_802c9ef4(void);
+extern void __stdio_atexit(void);
 extern int fn_802c93d0(F *, long, int);
-extern void fn_802c85f4(F *);
-extern int fn_802c8530(F *, size_t *);
-extern void *fn_802c9b00(const void *, int, size_t);
+extern void __prep_buffer(F *);
+extern int __flush_buffer(F *, size_t *);
+extern void *__memrchr(const void *, int, size_t);
 extern void *memcpy(void *, const void *, size_t);
 size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
     int always_buffer;
@@ -35,14 +35,14 @@ size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
     if (fn_802cecc4(file, 0) == 0) fn_802cecc4(file, -1);
     bytes_to_go = memb_size * num_memb;
     if (!bytes_to_go || file->state.error || file->mode.file_kind == 0) return 0;
-    if (file->mode.file_kind == 2) fn_802c9ef4();
+    if (file->mode.file_kind == 2) __stdio_atexit();
     always_buffer = !file->mode.binary_io || file->mode.buffer_mode == 2 || file->mode.buffer_mode == 1;
     if (file->state.io_state == 0) {
         if (file->mode.io_mode & 2) {
             if (file->mode.io_mode & 4)
                 if (fn_802c93d0(file, 0, 2)) return 0;
             file->state.io_state = 1;
-            fn_802c85f4(file);
+            __prep_buffer(file);
         }
     }
     if (file->state.io_state != 1) {
@@ -59,7 +59,7 @@ size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
             num_bytes = file->buffer_len;
             if (num_bytes > bytes_to_go) num_bytes = bytes_to_go;
             if (file->mode.buffer_mode == 1 && num_bytes)
-                if ((newline = (u8 *)fn_802c9b00(write_ptr, '\n', num_bytes)) != 0) num_bytes = newline + 1 - write_ptr;
+                if ((newline = (u8 *)__memrchr(write_ptr, '\n', num_bytes)) != 0) num_bytes = newline + 1 - write_ptr;
             if (num_bytes) {
                 memcpy(file->buffer_ptr, write_ptr, num_bytes);
                 write_ptr += num_bytes;
@@ -69,7 +69,7 @@ size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
                 file->buffer_len -= num_bytes;
             }
             if (!file->buffer_len || newline != 0 || file->mode.buffer_mode == 0) {
-                ioresult = fn_802c8530(file, 0);
+                ioresult = __flush_buffer(file, 0);
                 if (ioresult) {
                     file->state.error = 1;
                     file->buffer_len = 0;
@@ -85,14 +85,14 @@ size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file) {
         file->buffer = write_ptr;
         file->buffer_size = bytes_to_go;
         file->buffer_ptr = write_ptr + bytes_to_go;
-        if (fn_802c8530(file, &num_bytes) != 0) {
+        if (__flush_buffer(file, &num_bytes) != 0) {
             file->state.error = 1;
             file->buffer_len = 0;
         }
         bytes_written += num_bytes;
         file->buffer = save_buffer;
         file->buffer_size = save_size;
-        fn_802c85f4(file);
+        __prep_buffer(file);
         file->buffer_len = 0;
     }
     if (file->mode.buffer_mode != 2) file->buffer_len = 0;

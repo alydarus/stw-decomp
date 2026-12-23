@@ -115,7 +115,7 @@ void fn_801aed28(int, int, int, void (*)(), T *, int, int);
 void fn_8028e7d4();
 void fn_801aeeac(void);
 void fn_8015ea40(void);
-void fn_802d2188(int, int);
+void stricmp(int, int);
 unsigned char fn_8015b440(int);
 A *fn_8006a218(char *, unsigned);
 void fn_80021730(F *, int, unsigned);
@@ -144,7 +144,7 @@ extern "C" void fn_8028e3c0(T *t) {
         } while (sda_m6044 != sda_m6048);
     } else {
         for (i = 0; i < 4; i++) {
-            if (t->x24[i]) fn_802d2188(t->x34[i], b->x14[i]);
+            if (t->x24[i]) stricmp(t->x34[i], b->x14[i]);
         }
     }
     if (t->x44) {

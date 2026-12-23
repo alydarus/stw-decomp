@@ -12,10 +12,10 @@ extern unsigned char D_8034b668[];
 #define unfetch(c) (*ReadProc)(ReadProcArg, c, 1)
 static inline int isspace_i(int c) { return D_8034b668[(unsigned char)c] & 6; }
 extern const char *fn_802ccb14(const char *, scan_format *);
-extern void *fn_802c2e14(void *, int);
+extern void *__va_arg(void *, int);
 extern unsigned long long __strtoull(int, int, int (*)(void *, int, int), void *, int *, int *, int *);
 extern unsigned long __strtoul(int, int, int (*)(void *, int, int), void *, int *, int *, int *);
-extern long double fn_802cd474(int, int (*)(void *, int, int), void *, int *, int *);
+extern long double __strtold(int, int (*)(void *, int, int), void *, int *, int *);
 extern int fn_802c98a8(wchar_t *, const char *, int);
 int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, void *arg) {
     int num_chars, chars_read, items_assigned, conversions;
@@ -54,7 +54,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
         }
         format_ptr = fn_802ccb14(format_ptr, &format);
         if (!format.suppress_assignment && format.conversion_char != '%')
-            arg_ptr = *(char **)fn_802c2e14(arg, 1);
+            arg_ptr = *(char **)__va_arg(arg, 1);
         else
             arg_ptr = 0;
         if ((format.conversion_char != 'n') && (*ReadProc)(ReadProcArg, 0, 2)) goto exit;
@@ -145,7 +145,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
         case 'E':
         case 'g':
         case 'G':
-            long_double_num = fn_802cd474(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
+            long_double_num = __strtold(format.field_width, ReadProc, ReadProcArg, &num_chars, &overflow);
             if (!num_chars) goto exit;
             chars_read += num_chars;
             if (arg_ptr) {

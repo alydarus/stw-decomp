@@ -9,7 +9,7 @@ extern char D_80316cc4[], D_80316cd0[], D_80339918[], D_80339924[];
 extern char D_80217fcc[], D_80217ef4[], D_80217990[], D_80217e1c[], D_802179fc[];
 extern signed char sda_m7939;
 extern Mat D_8034c0fc;
-extern void fn_802c3060(void *, void *, void *, int, int);
+extern void __construct_array(void *, void *, void *, int, int);
 static inline void initM(M *p) {
     p->vt = D_80316cc4;
     p->x0 = 0;
@@ -35,8 +35,8 @@ O *fn_80217a68(O *o) {
     o->c.m.vt = D_80339918;
     initM(&o->d.m);
     o->d.m.vt = D_80339924;
-    fn_802c3060(o->x1b0, D_80217fcc, 0, 8, 4);
-    fn_802c3060(o->x1d0, D_80217ef4, D_80217990, 0x5c, 10);
-    fn_802c3060(o->x568, D_80217e1c, D_802179fc, 0x5c, 10);
+    __construct_array(o->x1b0, D_80217fcc, 0, 8, 4);
+    __construct_array(o->x1d0, D_80217ef4, D_80217990, 0x5c, 10);
+    __construct_array(o->x568, D_80217e1c, D_802179fc, 0x5c, 10);
     return o;
 }

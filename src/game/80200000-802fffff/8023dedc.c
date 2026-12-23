@@ -12,7 +12,7 @@ extern Cell (*sda_m63a0)[64];
 extern S3 D_803e3e80[64][4][64][4];
 extern char D_80443e80[];
 extern void memset(void *, int, int);
-extern void fn_80295c70(void *, int);
+extern void DCFlushRange(void *, int);
 static inline int rnd(float f) {
     int r;
     if (f >= 0.0f) r = (int)(0.5f + f); else r = (int)(f - 0.5f);
@@ -64,6 +64,6 @@ int fn_8023dedc(Cell (*in)[64]) {
             }
         }
     }
-    fn_80295c70(D_803e3e80, 0x60000);
+    DCFlushRange(D_803e3e80, 0x60000);
     return 1;
 }

@@ -38,7 +38,7 @@ struct Sound {
     Channel *channel;
 };
 extern "C" u8 fn_80264810(Voice *);    /* SoundStream_is_active */
-extern "C" void fn_8017fdf8(Sound *);
+extern "C" void near2_8017fdf8(Sound *);
 struct C_80324fe4 : Effect {    /* vtable 0x80324FE4 */
     Sound sound;
     int row;    /* 801568d8 and 80156d30 multiply this by the column count */
@@ -58,6 +58,6 @@ static inline bool Valid(Sound *s) {
     return ok;
 }
 extern "C" void fn_801569b0(C_80324fe4 *o, const Vec4 &pos) {
-    if (Valid(&o->sound)) fn_8017fdf8(&o->sound);
+    if (Valid(&o->sound)) near2_8017fdf8(&o->sound);
     if (o->next) o->next->v18(pos);
 }

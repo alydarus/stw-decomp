@@ -185,8 +185,8 @@ int fn_800e8a78(NameTable *, char *);
 Character *fn_80170074(Character *, const Character *);
 void fn_8005adbc(int, int, u16, int, int);
 u16 fn_8005ad5c(int, int);
-int fn_8005ad7c(int, int);
-int fn_8005ad9c(int, int);
+int battle_damage_table_impact(int, int);
+int battle_damage_table_deny(int, int);
 void fn_8016e894(Character *c, short kind, File *file);
 }
 static inline float ReadFloat(File *file) { return fn_8016bdd8(D_803c2e54, file, 1, 0); }
@@ -213,8 +213,8 @@ void fn_8016e894(Character *c, short kind, File *file) {
                 for (i = 0; i < AttackCount; i++) {
                     int attack = i + FirstAttack;
                     u16 damage = fn_8005ad5c(other, attack);
-                    int impact = fn_8005ad7c(other, attack);
-                    int denied = fn_8005ad9c(other, attack);
+                    int impact = battle_damage_table_impact(other, attack);
+                    int denied = battle_damage_table_deny(other, attack);
                     fn_8005adbc(kind, attack, damage, impact, denied);
                 }
                 Attacks *from = AttacksOf(other);

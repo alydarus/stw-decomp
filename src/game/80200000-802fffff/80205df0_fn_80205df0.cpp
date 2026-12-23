@@ -38,7 +38,7 @@ struct T80205df0 {
 };
 
 extern char D_80305e70[];
-extern "C" void fn_80205f98(A80205df0 *a, int n, char *name);
+extern "C" void memory_log_new_80205f98(A80205df0 *a, int n, char *name);
 extern "C" int fn_80269130(void);
 extern "C" int sprintf(char *s, const char *format, ...);
 
@@ -53,7 +53,7 @@ extern "C" void fn_80205df0(T80205df0 *o, char *name) {
     }
     if (o->x0 == 0) {
         o->x0 = 1;
-        fn_80205f98(&o->x8, 50, D_80305e70 + 0x18c);
+        memory_log_new_80205f98(&o->x8, 50, D_80305e70 + 0x18c);
         o->x4 = fn_80269130();
         o->x8[0].x4 = 0;
         o->x8[0].x0 = D_80305e70 + 0x1a3;

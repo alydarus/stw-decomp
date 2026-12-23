@@ -1,18 +1,18 @@
 /* FUN_8020f9ec @ 8020f9ec EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) container dtor: foreach + frees */
 #include "match/ctx.h"
 #include "match/ptrpool.h"
-void fn_8020fadc(void *);
-void fn_802c2f6c(void *, void *);   /* __destroy_new_array */
+void idx_8020fadc(void *);
+void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_80268d78(void *);           /* heap free */
 void fn_80210ff4(void);
 void fn_8020f9ec(PtrPool *p) {
     int i;
     for (i = 0; i < p->count; i++) {
-        fn_8020fadc(p->items[i]);
+        idx_8020fadc(p->items[i]);
     }
     p->count = 0;
     if (p->blocks != NULL) {
-        fn_802c2f6c(p->blocks, fn_80210ff4);
+        __destroy_new_array(p->blocks, fn_80210ff4);
         p->blocks = NULL;
     }
     if (p->items != NULL) {

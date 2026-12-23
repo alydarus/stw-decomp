@@ -121,8 +121,8 @@ u8 fn_80085eb8(char *cell, V4 *from, V4 *delta, Hit *hit, int mode, f32 r);
 void fn_80213198(f32 a, f32 b, char *w, V4 *pos, int n, int f);
 f32 fn_80206100(char *rng);       /* random 0..1 */
 u32 fn_80206140(char *rng, int lo, int hi);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 void fn_8019a8f8(int fx, u32 f, u8 *uv);
 }
 void fn_8027bea0(f32 *v);
@@ -155,7 +155,7 @@ static inline V3 operator*(const V3 &v, f32 k) { return V3(v.x * k, v.y * k, v.z
 static inline V3 neg(const V3 &v) { return V3(-v.x, -v.y, -v.z); }
 static inline void moveBy(Vt *v, const V3 &d) { v->x += d.x; v->y += d.y; v->z += d.z; }
 /* cosine and sine of one random turn */
-static inline void cosSin(f32 a, f32 *c, f32 *s) { *c = fn_802d17a8(a); *s = fn_802d1d10(a); }
+static inline void cosSin(f32 a, f32 *c, f32 *s) { *c = cos(a); *s = sin(a); }
 static inline void kill(E *e, Vt *v) {
     v->w = 0xffffffff;
     e->live--;

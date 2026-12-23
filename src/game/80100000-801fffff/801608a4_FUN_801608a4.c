@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern char D_803B55F4[];
 extern char D_801608DC[];
-M2C_UNK fn_802c2fe8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK __destroy_arr(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 void fn_801608a4(void) {
-    fn_802c2fe8(((s32)D_803B55F4), ((s32)D_801608DC), 0x2C, 0x32);
+    __destroy_arr(((s32)D_803B55F4), ((s32)D_801608DC), 0x2C, 0x32);
 }

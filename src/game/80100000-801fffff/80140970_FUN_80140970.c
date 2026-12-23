@@ -8,7 +8,7 @@ typedef struct CombatModule5c {
     f32 x58;
     f32 x5c;
 } CombatModule5c;
-void fn_8013ee14(CombatModule5c *);
+void FUN_8013ee14(CombatModule5c *);
 void fn_801409d8(CombatModule5c *);
 void fn_8014172c(CombatModule5c *);
 
@@ -24,6 +24,6 @@ void fn_80140970(CombatModule5c *m, AIChar *c) {
             m->x58 = zero;
             m->x5c = zero;
         }
-        fn_8013ee14(m);
+        FUN_8013ee14(m);
     }
 }

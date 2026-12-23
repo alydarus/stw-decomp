@@ -111,15 +111,15 @@ void RenderState_apply(RenderState *);
 void fn_8007d4b0(u32);
 void fn_8007df54(u32);
 void fn_8020c2c0(void);
-void fn_802b6c48(void);
-void fn_802b67fc(int, int);
-void fn_802b6c80(int, int, int, int, u8);
-void fn_802b71e4(int, void *, u8);
-void fn_8029cfc4(Mtx34);
-void fn_8029cff0(const Mtx34, const Mtx34, Mtx34);
-void fn_802bb5a0(Mtx34, u32);
-void fn_802bb5f0(Mtx34, u32);
-void fn_802b7e4c(int, int, u16);
+void GXClearVtxDesc(void);
+void GXSetVtxDesc(int, int);
+void GXSetVtxAttrFmt(int, int, int, int, u8);
+void GXSetArray(int, void *, u8);
+void PSMTXIdentity(Mtx34);
+void PSMTXConcat(const Mtx34, const Mtx34, Mtx34);
+void GXLoadPosMtxImm(Mtx34, u32);
+void GXLoadNrmMtxImm(Mtx34, u32);
+void GXBegin(int, int, u16);
 }
 
 static inline void settex(int t) {
@@ -137,9 +137,9 @@ static inline void settex(int t) {
 
 static inline void loadmtx(Mtx34 m, int n) {
     Mtx34 t;
-    fn_8029cff0(D_803848a8, m, t);
-    fn_802bb5a0(t, n);
-    fn_802bb5f0(t, n);
+    PSMTXConcat(D_803848a8, m, t);
+    GXLoadPosMtxImm(t, n);
+    GXLoadNrmMtxImm(t, n);
 }
 
 extern "C" void fn_8020a18c(Mesh *o, M44 *__restrict src, u8 tex) {
@@ -151,15 +151,15 @@ extern "C" void fn_8020a18c(Mesh *o, M44 *__restrict src, u8 tex) {
     else settex(0x10);
     fn_8020c2c0();
     uv = o->texCoords;
-    fn_802b6c48();
-    fn_802b67fc(9, 1);
-    fn_802b6c80(0, 9, 1, 4, 0);
-    fn_802b67fc(10, 1);
-    fn_802b6c80(0, 10, 0, 4, 0);
-    fn_802b67fc(13, 3);
-    fn_802b6c80(0, 13, 1, 3, 0);
-    fn_802b71e4(13, uv, 4);
-    fn_8029cfc4(id);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxDesc(10, 1);
+    GXSetVtxAttrFmt(0, 10, 0, 4, 0);
+    GXSetVtxDesc(13, 3);
+    GXSetVtxAttrFmt(0, 13, 1, 3, 0);
+    GXSetArray(13, uv, 4);
+    PSMTXIdentity(id);
     for (int k = 0; k < 10; k++) {
         loadmtx(id, k * 3);
     }
@@ -170,7 +170,7 @@ extern "C" void fn_8020a18c(Mesh *o, M44 *__restrict src, u8 tex) {
         for (j = 0; j < o->stripCounts[i]; j++) {
             u16 n = o->stripLengths[i][j];
             end = v + n;
-            fn_802b7e4c(0x98, 0, n);
+            GXBegin(0x98, 0, n);
             do {
                 M44 &a = MatrixAt(src, v->m0);
                 M44 &b = MatrixAt(src, v->m1);

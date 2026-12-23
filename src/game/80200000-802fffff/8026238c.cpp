@@ -47,11 +47,11 @@ static inline f32 My_sqrtf(f32 x) {
 
 static inline f32 sq(f32 a) { return a * a; }
 extern "C" {
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 }
-static inline f32 cosf(f32 x) { return fn_802d17a8(x); }
-static inline f32 sinf(f32 x) { return fn_802d1d10(x); }
+static inline f32 cosf(f32 x) { return cos(x); }
+static inline f32 sinf(f32 x) { return sin(x); }
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -183,7 +183,7 @@ extern "C" void fn_8026238c(S *s, int mode, E *o, f32 w0) {
             v.y = 0.0f;
             v.z = 0.0f;
             f32 ang = -3.1415927f + 0.39269909f * (f32)(int)u;
-            v.y = D_8044989c[1] * (f32)fn_802d17a8(ang);
+            v.y = D_8044989c[1] * (f32)cos(ang);
             v.RotY(ang);
             s->pt[u] = s->x200->bone_matrices[12] * v;
             s->x218[u] = fn_80196474(sda_m6a54, 1, &s->pt[u]);

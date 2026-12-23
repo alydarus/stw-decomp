@@ -18,7 +18,7 @@ struct O { int x0; E *x4; char p8[0x14 - 8]; u8 x14; u8 x15; u8 x16; };
 extern "C" G *sda_m62a8;
 extern "C" D D_8035b330;
 extern "C" char D_8030c8d0[];
-extern "C" int fn_802c9f14(char *, const char *, ...);
+extern "C" int sprintf(char *, const char *, ...);
 extern "C" C *fn_8006a260(D *, char *, int);
 extern "C" void fn_80066f40(D *, u16, E *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030c8d0
@@ -56,7 +56,7 @@ void fn_8025ab54(O *o) {
                 G *g = sda_m62a8;
                 if (g->xcc == 0) {
                     char buf[0x48];
-                    fn_802c9f14(buf, "_Spawner_%s_Cloners", g->xc8->v8());
+                    sprintf(buf, "_Spawner_%s_Cloners", g->xc8->v8());
                     g->xcc = fn_8006a260(&D_8035b330, buf, 1);
                 }
                 fn_80066f40(&D_8035b330, g->xcc->x6, o->x4);

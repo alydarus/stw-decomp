@@ -38,7 +38,7 @@ extern char D_8005aec0[];
 extern char D_80361d40[];
 extern G D_80359ce0;
 extern f32 D_803d6824[];
-void fn_802c3060(void *, void *, int, int, int);
+void __construct_array(void *, void *, int, int, int);
 f32 fn_80200560(Bolt *, M44 *);
 void fn_80200894(Plasma *, V4 *, void *, M44 *, f32);
 void fn_80203f98(void *, void *, u32);
@@ -56,7 +56,7 @@ void fn_80200268(Plasma *o) {
         f32 startT;
         u32 i;
         o->entryCount = 0;
-        fn_802c3060(buf, D_8005aec0, 0, 0x10, 0x15);
+        __construct_array(buf, D_8005aec0, 0, 0x10, 0x15);
         t = 1.0f;
         g = D_80361d40;
         o->pattern->f1(&t, o->bolt, o->count);

@@ -10,10 +10,10 @@ typedef struct S80209f8c {
 } S80209f8c;
 extern char D_8020A030[];
 extern char D_80209FF4[];
-M2C_UNK fn_802c3060();
+M2C_UNK __construct_array();
 S80209f8c *fn_80209f8c(S80209f8c *self) {
     f32 zero;
-    fn_802c3060(self->x204, ((s32)D_8020A030), ((s32)D_80209FF4), 0x20, 0x78);
+    __construct_array(self->x204, ((s32)D_8020A030), ((s32)D_80209FF4), 0x20, 0x78);
     zero = 0.0f;
     self->x12e4[0] = zero;
     self->x12e4[1] = zero;

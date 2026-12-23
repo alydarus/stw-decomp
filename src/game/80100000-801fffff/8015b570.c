@@ -41,7 +41,7 @@ void fn_80266898(X2 *, float);
 void fn_8017e784(S *);
 void fn_802647ec(X2 *);
 void fn_8017ec84(S *);
-int fn_802c3318(float);
+int __cvt_fp2unsigned(float);
 void fn_8015c400(void *, int, int, float);
 void fn_8017f610(S *, int, int);
 
@@ -59,8 +59,8 @@ static inline S *Pick(Tbl *t, int row, int col) {
 
 static inline void Vol(void) {
     if (!sda13_m6cc0 && D_8044ab24.x14 > 0.0f) {
-        fn_8015c400(D_803afe30, 3, fn_802c3318(sda13_m6cd0), D_803a92a4.xc * sda13_m6cd8);
-        fn_8015c400(D_803afe30 + 0x10, 1, fn_802c3318(sda13_m6cd0), D_803a92a4.x4 * sda13_m6cd8);
+        fn_8015c400(D_803afe30, 3, __cvt_fp2unsigned(sda13_m6cd0), D_803a92a4.xc * sda13_m6cd8);
+        fn_8015c400(D_803afe30 + 0x10, 1, __cvt_fp2unsigned(sda13_m6cd0), D_803a92a4.x4 * sda13_m6cd8);
     }
 }
 

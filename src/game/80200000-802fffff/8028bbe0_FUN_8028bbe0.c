@@ -14,7 +14,7 @@ typedef struct Particles {
     u8 active : 1;
     u8 spawning : 1;
 } Particles;
-void fn_8028bc64(Particles *, u32);
+void FUN_8028bc64(Particles *, u32);
 
 void fn_8028bbe0(Particles *p, const V4 *v, f32 f) {
     u32 i;
@@ -27,6 +27,6 @@ void fn_8028bbe0(Particles *p, const V4 *v, f32 f) {
     p->active = 1;
     p->spawning = 1;
     for (i = 0; i < 100; i++) {
-        fn_8028bc64(p, i);
+        FUN_8028bc64(p, i);
     }
 }

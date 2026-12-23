@@ -40,7 +40,7 @@ struct Entity_8031B858 : Entity {
     u8 active;
 };
 extern "C" {
-u8 fn_800669d8(Entity *);       /* it and its parents are enabled */
+u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
 }
 /* vtable 0x8033b640 */
 struct Stopwatch : Entity_8031B858 {
@@ -48,7 +48,7 @@ struct Stopwatch : Entity_8031B858 {
     virtual void Trigger(Entity *by);
 };
 void Stopwatch::Trigger(Entity *by) {
-    if (fn_800669d8(this) && by) {
+    if (FUN_800669d8(this) && by) {
         Character *c = by->AsCharacter();
         v12c(c, 1);
     }

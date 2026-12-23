@@ -195,7 +195,7 @@ void fn_80265338(void);
 void fn_80265314(void);
 u8 fn_80147320(void *);
 void fn_8017fec0(Link *);
-void fn_8017fdf8(Link *);
+void near2_8017fdf8(Link *);
 void fn_80180180(Link *);
 void fn_802647ec(Voice *);
 void fn_8017fd78(Link *, void *);
@@ -251,7 +251,7 @@ extern "C" void fn_8015ea40(void) {
                 if (fn_80147320(D_803a871c)) {
                     if (sda_m6c94->x4) {
                         if (!sda_m6c94->playing()) fn_8017fec0(sda_m6c94);
-                        fn_8017fdf8(sda_m6c94);
+                        near2_8017fdf8(sda_m6c94);
                     }
                 } else if (sda_m6c94->playing()) {
                     Voice *v = sda_m6c94->ref->voice;

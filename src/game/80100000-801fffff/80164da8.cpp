@@ -42,8 +42,8 @@ struct P { char p[0x58]; VO *x58; PO *x5c; };
 struct O {
     char p0[0x1c]; P *x1c; int x20, x24, x28, x2c, x30; V4 x34; V4 x44; V4 x54; int x64;
 };
-extern "C" double fn_802d1d10(double);
-extern "C" double fn_802d17a8(double);
+extern "C" double sin(double);
+extern "C" double cos(double);
 extern "C" void fn_80165030(O *);
 extern "C" void fn_80164da8(O *o, int a) {
     f32 w;
@@ -69,9 +69,9 @@ extern "C" void fn_80164da8(O *o, int a) {
     }
     if (o->x54.x == 0.0f && o->x54.z == 0.0f) {
         f32 an = 3.1415927f + o->x1c->x58->x14;
-        o->x54.x = fn_802d1d10(an);
+        o->x54.x = sin(an);
         o->x54.y = 0.0f;
-        o->x54.z = fn_802d17a8(an);
+        o->x54.z = cos(an);
     } else {
         o->x54.y = 0.0f;
         {

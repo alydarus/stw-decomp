@@ -79,14 +79,14 @@ struct Lever : Entity_8031B858 {
 };
 extern "C" {
 extern EntityManager D_8035b330;
-u8 fn_800669d8(Entity *);       /* it and its parents are enabled */
+u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
 void fn_80066f40(EntityManager *, int id, Entity *by);     /* triggers an entity */
 void fn_800440ec(Character *, Order *, u8);     /* gives it the order */
 void fn_8015f5b0(Sound **);
 void fn_80230ec4(Lever *);
 }
 void Lever::Trigger(Entity *by) {
-    if (fn_800669d8(this) && !busy && !(once == 1 && uses)) {
+    if (FUN_800669d8(this) && !busy && !(once == 1 && uses)) {
         if (by) {
             fn_8015f5b0(&sound);
             if (sound) sound->v14(&position, 0);

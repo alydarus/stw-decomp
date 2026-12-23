@@ -10,15 +10,15 @@ extern short g1_80479670;
 extern short g2_80479674;
 extern Mat gsm;
 extern char sda13_m793a;
-extern "C" void fn_802c3060(void *, void *, void *, int, int);
+extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void fn_8020c7ec(void);
-extern "C" void fn_802b91e4(int, int *);
-extern "C" void fn_802b71e4(int, void *, int);
+extern "C" void GXSetChanMatColor(int, int *);
+extern "C" void GXSetArray(int, void *, int);
 extern "C" void *memset(void *, int, unsigned);
 extern "C" void fn_8020c6d4(void) {
     g1_80479670 = 0x7fff;
     g2_80479674 = 0x4000;
-    fn_802c3060(ga, (void *)fn_8020c7ec, 0, 0x20, 0x100);
+    __construct_array(ga, (void *)fn_8020c7ec, 0, 0x20, 0x100);
     if (sda13_m793a == 0) {
         gsm.m[0] = 1.0f; gsm.m[1] = 0.0f; gsm.m[2] = 0.0f; gsm.m[3] = 0.0f;
         gsm.m[4] = 0.0f; gsm.m[5] = 1.0f; gsm.m[6] = 0.0f; gsm.m[7] = 0.0f;
@@ -29,8 +29,8 @@ extern "C" void fn_8020c6d4(void) {
     gdst = gsm;
     {
         unsigned char x[4] = {255, 255, 255, 255};
-        fn_802b91e4(0, (int *)x);
+        GXSetChanMatColor(0, (int *)x);
     }
-    fn_802b71e4(0x18, gb, 0x40);
+    GXSetArray(0x18, gb, 0x40);
     memset(gz, 0, 0x10);
 }

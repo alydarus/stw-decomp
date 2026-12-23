@@ -28,8 +28,8 @@ extern "C" float sda_m7528;
 extern "C" char *fn_80071b28(char *, V4 *, V4 *, float *);
 extern "C" u8 fn_80085eb8(char *, V4 *, V4 *, HT *, int, float);
 extern "C" void fn_8021fbc4(char *, void *, void *, C4 *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline int rnd(float n) { return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f); }
 static inline float gk(void) { return 6.2831855f; }
 static inline float wrap(float a) {
@@ -47,8 +47,8 @@ static inline void rotxcs(float *a, float *b, float c, float s) {
     }
 }
 static inline void rotx(float *a, float *b, float ang) {
-    float c = fn_802d17a8(ang);
-    float s = fn_802d1d10(ang);
+    float c = cos(ang);
+    float s = sin(ang);
     int k;
     for (k = 0; k < 4; k++) {
         float t = a[k];
@@ -57,8 +57,8 @@ static inline void rotx(float *a, float *b, float ang) {
     }
 }
 static inline void roty(float *a, float *b, float ang) {
-    float c = fn_802d17a8(ang);
-    float s = fn_802d1d10(ang);
+    float c = cos(ang);
+    float s = sin(ang);
     int k;
     for (k = 0; k < 4; k++) {
         float t = a[k];
@@ -160,7 +160,7 @@ extern "C" bool fn_80247fb4(O *o, float dt) {
                     row1 = m.m[1];
                     row2 = m.m[2];
                     scl(row0, row1, row2, o->pieces[i].scale);
-                    a = wrap(o->pieces[i].angle); c = fn_802d17a8(a); sn = fn_802d1d10(a);
+                    a = wrap(o->pieces[i].angle); c = cos(a); sn = sin(a);
                     rotxcs(row1, row2, c, sn);
                     roty(m.m[0], row2, wrap(o->pieces[i].angle));
                     rotx(m.m[0], row1, wrap(o->pieces[i].angle));

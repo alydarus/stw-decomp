@@ -306,7 +306,7 @@ f32 Rng_float(int *seed);
 void FUN_8013ee14(Module *m);
 void FUN_80140970(Module *m, u32 arg);
 void fn_801413c0(Module *m);
-void FUN_80140e48(Module *m, u8 always, int flag);
+void fn_80140e48(Module *m, u8 always, int flag);
 void fn_8013f990(Module *m);
 }
 
@@ -322,7 +322,7 @@ extern "C" void fn_8013f990(Module *m)
                 if (m->self->health.byte_135 == 1) {
                     if (m->mgr->flag() == 0) fn_801413c0(m);
                 } else if (!m->self->health.stats->flags_78.b40 && m->state == 5 && m->mgr->script_override != 1) {
-                    FUN_80140e48(m, 1, 0);
+                    fn_80140e48(m, 1, 0);
                 }
                 FUN_8013ee14(m);
             }

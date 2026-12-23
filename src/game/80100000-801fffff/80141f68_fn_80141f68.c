@@ -60,8 +60,8 @@ typedef struct Melee {
 
 extern int sda_m6630;
 void MeleeModule_choose_state(Melee *m);
-u8 FUN_8008a920(char *moves, Fighter *target);
-int FUN_80049138(Fighter *self, Fighter *target);
+u8 fn_8008a920(char *moves, Fighter *target);
+int fn_80049138(Fighter *self, Fighter *target);
 void fn_8014218c(Melee *m);
 void sw_state(void *sm);
 void set_mode(Melee *m, int mode);
@@ -106,9 +106,9 @@ void fn_80141f68(Melee *m)
         Fighter *self = m->self;
         Fighter *target = m->target;
         if (self->stats->f77.instant_collision)
-            res = FUN_8008a920(self->moves, target);
+            res = fn_8008a920(self->moves, target);
         else
-            res = FUN_80049138(self, target);
+            res = fn_80049138(self, target);
     }
     if (res == 2) return;
     if (res == 0)

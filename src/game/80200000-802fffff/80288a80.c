@@ -6,7 +6,7 @@ extern Arr sda13_m60c0;
 extern Arr sda13_m60b8;
 extern Arr sda13_m60b0;
 extern int sda13_m6a98;
-void fn_802c2f6c(void *, void *);
+void __destroy_new_array(void *, void *);
 void fn_80289694(void);
 void fn_80268d78(void *);
 void fn_80199f24(void *);
@@ -22,7 +22,7 @@ static inline void clr(Arr *a) {
 }
 void fn_80288a80(S *s) {
     if (s->p8) {
-        fn_802c2f6c(s->p8, fn_80289694);
+        __destroy_new_array(s->p8, fn_80289694);
         s->p8 = 0;
     }
     if (s->pc) {

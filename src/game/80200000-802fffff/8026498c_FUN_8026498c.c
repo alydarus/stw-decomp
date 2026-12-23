@@ -6,21 +6,21 @@ typedef struct S8026498c {
     s16 x80;
     s16 x82;
 } S8026498c;
-s32 fn_80297d50();
-M2C_UNK fn_80297d78(s32);
-M2C_UNK fn_8029c75c(char *);
-M2C_UNK fn_802a8338(u32);
+s32 OSDisableInterrupts();
+M2C_UNK OSRestoreInterrupts(s32);
+M2C_UNK AXARTRemoveSound(char *);
+M2C_UNK AXFreeVoice(u32);
 
 void fn_8026498c(S8026498c *arg0) {
     s32 temp_r31;
 
     arg0->x82 = 0;
     arg0->x80 = 0;
-    temp_r31 = fn_80297d50();
+    temp_r31 = OSDisableInterrupts();
     if ((u32) arg0->x0 != 0U) {
-        fn_8029c75c(arg0->x4);
-        fn_802a8338(arg0->x0);
+        AXARTRemoveSound(arg0->x4);
+        AXFreeVoice(arg0->x0);
         arg0->x0 = 0U;
     }
-    fn_80297d78(temp_r31);
+    OSRestoreInterrupts(temp_r31);
 }

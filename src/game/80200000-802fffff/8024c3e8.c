@@ -16,10 +16,10 @@ extern const Kind D_8030c388[2];
 extern char D_8033d740[];
 extern void fn_8024dbd8(void);
 extern void fn_8024dce0(void);
-extern int fn_802d2188(char *, char *);
-extern void fn_802c2f6c(void *, void *);
+extern int stricmp(char *, char *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_80199d18(NeedList *, Need *);
 extern void fn_80199fd4(void *, NeedList *);
@@ -46,7 +46,7 @@ void fn_8024c3e8(O *o, u16 key, const SpriteArray *sprites) {
     Need need;
     for (j = 0; j < 2; j++) {
         for (i = 0; i < sprites->count; i++) {
-            if (fn_802d2188(((Sprite *)((char *)sprites->entries + i * 0x1c))->name, D_8030c388[j].name) == 0) {
+            if (stricmp(((Sprite *)((char *)sprites->entries + i * 0x1c))->name, D_8030c388[j].name) == 0) {
                 Sprite *r = (Sprite *)((char *)sprites->entries + i * 0x1c);
                 Sprite *t = (Sprite *)((char *)o->sprite + j * sizeof(Sprite));
                 t->x0 = r->x0;
@@ -76,11 +76,11 @@ void fn_8024c3e8(O *o, u16 key, const SpriteArray *sprites) {
     o->pages = o->capacity * 3;
     n = o->capacity;
     if (o->items) {
-        fn_802c2f6c(o->items, fn_8024dce0);
+        __destroy_new_array(o->items, fn_8024dce0);
         o->items = 0;
     }
     if (n) {
-        o->items = fn_802c3214(fn_80268b30(n * 0x27c + 0x10, D_8033d740, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8024dbd8, fn_8024dce0, 0x27c, n);
+        o->items = __construct_new_array(fn_80268b30(n * 0x27c + 0x10, D_8033d740, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8024dbd8, fn_8024dce0, 0x27c, n);
     }
     n2 = o->capacity;
     if (o->active) {

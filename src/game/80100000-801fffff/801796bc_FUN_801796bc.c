@@ -3,7 +3,7 @@
 extern f32 sda13_m8000;
 /* blink pattern: off when no time is set (+0x3c), then faster as the time left (+0x3c scaled, minus +0x50) shrinks */
 typedef struct Blink { u8 x0[0x3c]; u32 x3c; u8 x40[0x50 - 0x40]; u32 x50; } Blink;
-u32 fn_802c3318(f32);
+u32 __cvt_fp2unsigned(f32);
 s32 fn_801796bc(Blink *b) {
     f32 unit;
     u32 left;
@@ -13,7 +13,7 @@ s32 fn_801796bc(Blink *b) {
         return 0;
     }
     unit = sda13_m8000;
-    left = fn_802c3318(((f32)t * unit) - (f32)b->x50);
+    left = __cvt_fp2unsigned(((f32)t * unit) - (f32)b->x50);
     if ((f32)left > (4.0f * unit)) {
         return 0;
     }

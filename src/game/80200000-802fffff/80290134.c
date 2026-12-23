@@ -25,8 +25,8 @@ typedef struct Obj { u8 pad0[8]; Item *items; } Obj;
 extern float sda_m7528;
 extern s8 sda_m7939;
 extern Mtx44 D_8034c0fc;
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 
 static inline int Round(float t) {
     if (t >= 0.0f) return (int)(0.5f + t);
@@ -50,8 +50,8 @@ static inline void RotX(float *p, float *q, float ang) {
     float a, c, s;
     int j;
     a = Wrap(ang);
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    c = cos(a);
+    s = sin(a);
     for (j = 0; j < 4; j++) {
         float t;
         t = p[j];
@@ -66,8 +66,8 @@ static inline void RotA(float *p, float *q, float ang) {
     float s;
     int j;
     a = Wrap(ang);
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    c = cos(a);
+    s = sin(a);
     for (j = 0; j < 4; j++) {
         float t;
         t = p[j];
@@ -82,8 +82,8 @@ static inline void RotB(float *p, float *q, float ang) {
     float s;
     int j;
     a = Wrap(ang);
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    c = cos(a);
+    s = sin(a);
     for (j = 0; j < 4; j++) {
         float t;
         t = p[j];
@@ -179,8 +179,8 @@ int ptcl_update(Obj *o, float dt) {
                 sc = o->items[i].scale;
                 { float *row0 = M.r0; Scale3(row0, row1, row2, sc); }
                 a1 = Wrap(o->items[i].angle);
-                c1 = fn_802d17a8(a1);
-                s1 = fn_802d1d10(a1);
+                c1 = cos(a1);
+                s1 = sin(a1);
                 rotcs(row1, row2, c1, s1);
                 RotB(M.r0, row2, o->items[i].angle);
                 RotA(M.r0, row1, o->items[i].angle);

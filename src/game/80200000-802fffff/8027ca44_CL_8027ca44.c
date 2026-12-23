@@ -7,10 +7,10 @@ typedef struct S8027ca44 {
     char *x8;
     char *xc;
 } S8027ca44;
-void fn_8027cce8(int);
+void idx_8027cce8(int);
 void fn_8027ca44(S8027ca44 *p) {
     u16 i; u16 j;
-    for (i = 0; i < p->x6; i++) fn_8027cce8(((int *)p->xc)[i]);
+    for (i = 0; i < p->x6; i++) idx_8027cce8(((int *)p->xc)[i]);
     for (j = 0; j < p->x4; j++) ((char **)p->xc)[j] = p->x8 + j * 0x3c;
     p->x6 = 0;
 }

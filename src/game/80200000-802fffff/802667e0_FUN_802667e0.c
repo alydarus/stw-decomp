@@ -2,16 +2,16 @@
 #include "match/ctx.h"
 extern s32 sda13_m61ec;
 extern u8 sda13_m61e8;
-M2C_UNK fn_802adf70(M2C_UNK);
-u32 fn_802ae160();
+M2C_UNK DTKSetState(M2C_UNK);
+u32 DTKGetState();
 
 void fn_802667e0(void) {
     sda13_m61ec = (s32) (sda13_m61ec + 1);
-    if (((u8) sda13_m61e8 == 0) && (fn_802ae160() == 1U)) {
+    if (((u8) sda13_m61e8 == 0) && (DTKGetState() == 1U)) {
         sda13_m61e8 = 1U;
-        fn_802adf70(2);
+        DTKSetState(2);
         do {
 
-        } while (fn_802ae160() == 3U);
+        } while (DTKGetState() == 3U);
     }
 }

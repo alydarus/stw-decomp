@@ -17,7 +17,7 @@ extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 int fn_8007675c(void *, int, int);
-void fn_80172114(Group *, Made *);
+void EntityZone_add_entity(Group *, Made *);
 void fn_8002ecd4(Made *, void *, void *);
 Made *fn_802712c4(Loader *o, Spec **pp);
 }
@@ -28,7 +28,7 @@ Made *fn_802712c4(Loader *o, Spec **pp) {
     int sound = fn_8007675c(D_80361bf8, o->x3c + s->x80, id);
     Made *x = new Made(s->x70, sound);
     Group *g = o->x0c[s->x38];
-    fn_80172114(g, x);
+    EntityZone_add_entity(g, x);
     fn_8002ecd4(x, s->x40, s->x58);
     return x;
 }

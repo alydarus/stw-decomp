@@ -9,8 +9,8 @@ typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct E { char p[0x14]; float x14, x18, x1c; char p20[0x50 - 0x20]; float x50; char p54[0x232 - 0x54]; u8 x232; char p233[0x570 - 0x233]; struct E **x570; char p574[0x580 - 0x574]; int x580; } E;
 extern unsigned D_8038ca98[];
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern float fn_80012ad0(float *);
 static inline unsigned ally(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 static inline float xz2(const V4 *v) {
@@ -28,8 +28,8 @@ u8 fn_8012bb0c(E *o, const E *t) {
     float dx, dz;
     s8 i;
     s8 j;
-    sn = fn_802d17a8(-o->x50);
-    cs = fn_802d1d10(-o->x50);
+    sn = cos(-o->x50);
+    cs = sin(-o->x50);
     dz = o->x1c - t->x1c;
     dx = o->x14 - t->x14;
     ncs = -cs;

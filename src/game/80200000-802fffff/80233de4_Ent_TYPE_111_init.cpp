@@ -15,11 +15,11 @@ struct ActivityArray {
     void **activity;
     int count;
 };
-extern "C" void fn_802341ec(ActivityArray *, int count, const char *name);
+extern "C" void entity_classes_squads_new_802341ec(ActivityArray *, int count, const char *name);
 /* vtable 0x8033c7c4 */
 struct SquadManager {
     char p0[0x34];
     ActivityArray activities;
     void Init(int count);
 };
-void SquadManager::Init(int count) { fn_802341ec(&activities, count, "squad activities"); }
+void SquadManager::Init(int count) { entity_classes_squads_new_802341ec(&activities, count, "squad activities"); }

@@ -8,7 +8,7 @@ struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 struct O { char p[0x20]; float x20, x24; int x28, x2c, x30, x34; float x38; };
 struct G { int x; char p[0x40]; };
 extern "C" G D_8035b330;
-extern "C" u8 fn_800669d8(O *);
+extern "C" u8 FUN_800669d8(O *);
 extern "C" W *fn_8006a218(G *, int);
 extern "C" u8 fn_80066434(W *);
 extern "C" void fn_80066f40(G *, int, O *);
@@ -17,7 +17,7 @@ void fn_80233a48(O *o) {
     W *a, *b;
     V3 *pa, *pb;
     float d2;
-    if (!fn_800669d8(o)) return;
+    if (!FUN_800669d8(o)) return;
     a = fn_8006a218(&D_8035b330, o->x28);
     b = fn_8006a218(&D_8035b330, o->x2c);
     if (a->v52() || b->v52()) return;

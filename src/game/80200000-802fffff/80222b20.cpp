@@ -17,11 +17,11 @@ extern char sda_m6630;
 extern void *sda_m6a54;
 extern "C" u8 fn_801ab124(void *, void *);
 extern "C" float fn_80206100(void *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" void fn_801974bc(void *, void *, void *);
-static inline float cosf_(float a) { return fn_802d17a8(a); }
-static inline float sinf_(float a) { return fn_802d1d10(a); }
+static inline float cosf_(float a) { return cos(a); }
+static inline float sinf_(float a) { return sin(a); }
 inline V3 &V3::RotX(float a) {
     float y0 = y;
     float c = cosf_(a);

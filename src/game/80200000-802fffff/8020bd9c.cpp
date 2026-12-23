@@ -14,7 +14,7 @@ static float D_803dea28[3][4];
 extern "C" {
 extern int D_80339670[3];
 void GXInitLightPos(M4 *, float, float, float);
-void fn_80295c70(void *, int);
+void DCFlushRange(void *, int);
 }
 static inline float xf(const float *r, const V3 &v) { return r[3] + (v.x * r[0] + v.y * r[1] + v.z * r[2]); }
 static inline void clr(int i) {
@@ -33,7 +33,7 @@ extern "C" void fn_8020bd9c(int i, const V3 *p) {
         float y = xf(D_803dea28[1], D_803d8a28[i].pos);
         t = &D_803daa28[i];
         GXInitLightPos(t, x, y, z);
-        fn_80295c70(t, 0x40);
+        DCFlushRange(t, 0x40);
         clr(i);
     }
 }

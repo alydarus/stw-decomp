@@ -32,7 +32,7 @@ extern void fn_8014e474(void *, int, int, int);
 extern void fn_8005cf34(void *);
 extern void fn_8005cf58(void *);
 extern void fn_801472a8(void *, int);
-extern void fn_8014ae48(M *, O *, int);
+extern void idx_8014ae48(M *, O *, int);
 extern char D_80358f58[];
 extern char D_803a871c[];
 inline static u8 isx(O *o)
@@ -90,7 +90,7 @@ void fn_8014df00(A *a, int unused, int x, int k, Q *q)
         break;
       case 5:
       case 6:
-        fn_8014ae48(fn_80155e18(), o, k);
+        idx_8014ae48(fn_80155e18(), o, k);
         break;
       case 7:
         break;

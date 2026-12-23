@@ -11,10 +11,10 @@
 // never read (0xbe66a here; 0x7624f, 0x85e48, 0x9538b, 0xbd394), while 0xa6760 passes its own parameter straight on. 8008ab1c
 // (exact) reads the same field through a getter too. With the field read directly 13 of 94 words have other registers.
 // ORIGINAL READS UNSET VALUE: the w of the sum is never set (0x8013e314 stores f27, never written before); fix for PC port: w = 0.
-extern "C" double fn_802d17a8(double);  /* cos */
-extern "C" double fn_802d1d10(double);  /* sin */
-static inline f32 cosf(f32 x) { return fn_802d17a8(x); }
-static inline f32 sinf(f32 x) { return fn_802d1d10(x); }
+extern "C" double cos(double);  /* cos */
+extern "C" double sin(double);  /* sin */
+static inline f32 cosf(f32 x) { return cos(x); }
+static inline f32 sinf(f32 x) { return sin(x); }
 struct V4 {
     f32 x, y, z, w;
     V4() {}

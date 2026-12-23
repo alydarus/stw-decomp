@@ -10,7 +10,7 @@ extern void fn_8023f990(O *);
 extern void fn_8018d94c(O *);
 extern void fn_8023f9cc(O *);
 extern void fn_8023fa14(O *);
-extern void fn_80240d68(O *);
+extern void FUN_80240d68(O *);
 extern void fn_80240c34(O *);
 extern void fn_80241658(O *);
 void fn(O *o) {
@@ -42,7 +42,7 @@ void fn(O *o) {
             again = 1;
             break;
         case 6:
-            fn_80240d68(o);
+            FUN_80240d68(o);
             if ((int)o->x128 == 6) fn_8018d94c(o);
             break;
         case 7:

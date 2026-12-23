@@ -17,8 +17,8 @@ extern "C" {
 extern char D_8033f9f0[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 }
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_8033f9f0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline void operator delete[](void *p) { fn_80268d78(p); }
@@ -87,8 +87,8 @@ struct Rings {
             if (counts) counts[i] = m;
             for (q = 0; q < m; q++) {
                 if (to) {
-                    float s = fn_802d17a8(angle);
-                    float c = fn_802d1d10(angle);
+                    float s = cos(angle);
+                    float c = sin(angle);
                     to[n].x = r * c;
                     to[n].angle = angle;
                     to[n].z = r * s;

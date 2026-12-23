@@ -65,7 +65,7 @@ struct Watch {
 
 } // namespace
 
-extern "C" void FUN_80140e48(Watch *, int, int);
+extern "C" void fn_80140e48(Watch *, int, int);
 extern "C" int sda_m6630;
 extern "C" f32 Rng_float(int *);
 
@@ -73,7 +73,7 @@ extern "C" void fn_8014172c(Watch *w)
 {
     if (w->foe) {
         if (w->mgr->melee_flag == 1) {
-            FUN_80140e48(w, 1, 0);
+            fn_80140e48(w, 1, 0);
             w->foe->health.remove(w->self);
         }
         w->x5c = 3.0f * Rng_float(&sda_m6630) + 2.0f;

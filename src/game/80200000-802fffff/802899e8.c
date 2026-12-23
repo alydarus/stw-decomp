@@ -9,21 +9,21 @@ extern int sda13_m6090;
 extern void *sda13_m6098;
 extern int sda13_m60a0;
 void memset(void *, int, int);
-void fn_80295e4c(void);
+void LCEnable(void);
 int fn_802dd920(void);
-int fn_80297d50(void);
-void fn_80297d78(int);
+int OSDisableInterrupts(void);
+void OSRestoreInterrupts(int);
 void *fn_802a5754(void *);
-void fn_80295c70(void *, int);
-void fn_802a5798(void *, int);
-void fn_802a5820(void);
+void DCFlushRange(void *, int);
+void AIInitDMA(void *, int);
+void AIStartDMA(void);
 void fn_8028acfc(void);
 int fn_802899e8(int a) {
     int lvl;
     memset(D_80455800, 0, 0x188);
-    fn_80295e4c();
+    LCEnable();
     if (fn_802dd920() == 0) return 0;
-    lvl = fn_80297d50();
+    lvl = OSDisableInterrupts();
     sda13_m608c = a;
     sda13_m609c = 0;
     sda13_m6094 = 0;
@@ -31,15 +31,15 @@ int fn_802899e8(int a) {
     sda13_m6098 = fn_802a5754(fn_8028acfc);
     if (sda13_m6098 == 0 && sda13_m608c != 0) {
         fn_802a5754(0);
-        fn_80297d78(lvl);
+        OSRestoreInterrupts(lvl);
         return 0;
     }
-    fn_80297d78(lvl);
+    OSRestoreInterrupts(lvl);
     if (sda13_m608c == 0) {
         memset(D_804559e0, 0, 0x500);
-        fn_80295c70(D_804559e0, 0x500);
-        fn_802a5798(D_804559e0 + sda13_m609c * 0x280, 0x280);
-        fn_802a5820();
+        DCFlushRange(D_804559e0, 0x500);
+        AIInitDMA(D_804559e0 + sda13_m609c * 0x280, 0x280);
+        AIStartDMA();
     }
     sda13_m60a0 = 1;
     return 1;

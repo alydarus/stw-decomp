@@ -47,7 +47,7 @@ struct Guard {
 extern "C" {
 void fn_80129dd4(Guard *);
 void fn_80129c44(Guard *);
-void fn_8012a0bc(Guard *, Vec4 *);
+void FUN_8012a0bc(Guard *, Vec4 *);
 float fn_800a026c(void *);
 void fn_80129ac0(Guard *g);
 }
@@ -57,7 +57,7 @@ void fn_80129ac0(Guard *g) {
         fn_80129c44(g);
         Vec4 offset = g->actor->position - g->home;
         float distance = offset.Flat();
-        fn_8012a0bc(g, &offset);
+        FUN_8012a0bc(g, &offset);
         Actor *a = g->actor;
         const Vec4 &goal = g->goal;
         float z = a->position.z - g->goal.z;

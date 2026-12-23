@@ -9,19 +9,19 @@ static B c[4];
 static B d[0x18];
 static P e[8];
 void p44_order(void *q[]) { q[0] = a; q[1] = b; q[2] = c; q[3] = d; q[4] = e; }
-extern int fn_80297d50(void);
-extern void fn_80297d78(int);
-extern void fn_8029c75c(void *);
-extern void fn_802a8338(void *);
+extern int OSDisableInterrupts(void);
+extern void OSRestoreInterrupts(int);
+extern void AXARTRemoveSound(void *);
+extern void AXFreeVoice(void *);
 static inline void rel(void **x, int z) {
     if (*x) {
-        int lk = fn_80297d50();
+        int lk = OSDisableInterrupts();
         if (*x) {
-            fn_8029c75c(x + 1);
-            fn_802a8338(*x);
+            AXARTRemoveSound(x + 1);
+            AXFreeVoice(*x);
             *x = 0;
         }
-        fn_80297d78(lk);
+        OSRestoreInterrupts(lk);
     }
 }
 extern unsigned char sda_m6227;
@@ -30,10 +30,10 @@ void fn_80264b54(void) {
     int lk;
     if (sda_m6227 != 0) return;
     sda_m6227 = 1;
-    lk = fn_80297d50();
+    lk = OSDisableInterrupts();
     for (i = 0; i < 1; i++) rel(&a[i].x0, 0);
     for (j = 0; j < 2; j++) rel(&b[j].x0, 0);
     for (k = 0; k < 4; k++) rel(&c[k].x0, 0);
     for (m = 0; m < 0x18; m++) rel(&d[m].x0, 0);
-    fn_80297d78(lk);
+    OSRestoreInterrupts(lk);
 }

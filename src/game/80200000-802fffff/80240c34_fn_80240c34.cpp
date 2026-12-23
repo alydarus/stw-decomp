@@ -48,7 +48,7 @@ struct O {
 
 extern "C" {
 void fn_802413b4(O *o, V4 *box, V4 *pos);
-void FUN_8023ffd0(O *o, V4 *box);
+void fn_8023ffd0(O *o, V4 *box);
 void fn_8023fe4c(O *o, V4 *box);
 }
 
@@ -57,6 +57,6 @@ extern "C" void fn_80240c34(O *o) {
     V4 box[2];
     o->snap(&pos, &o->target->pos);
     fn_802413b4(o, box, &pos);
-    FUN_8023ffd0(o, box);
+    fn_8023ffd0(o, box);
     fn_8023fe4c(o, box);
 }

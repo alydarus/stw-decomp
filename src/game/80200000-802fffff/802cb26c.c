@@ -4,7 +4,7 @@ typedef struct { unsigned char justification_options; unsigned char sign_options
 typedef struct { char style; char unused; short digits; } decform;
 typedef struct { char sign; char unused; short exp; struct { unsigned char length; unsigned char text[36]; } sig; } decimal;
 extern void __num2dec(const decform *, double, decimal *);
-extern char *fn_802cd314(char *, const char *);
+extern char *strcpy(char *, const char *);
 extern char *long2str(long, char *, print_format);
 const char *dummy_pool(void) { return ""; }
 char *double2hex(double num, char *buff, print_format format) {
@@ -37,30 +37,30 @@ char *double2hex(double num, char *buff, print_format format) {
         if (*sptr & 0x8000) {
             p = buff - 5;
             if (format.conversion_char == 'A')
-                fn_802cd314(p, "-INF");
+                strcpy(p, "-INF");
             else
-                fn_802cd314(p, "-inf");
+                strcpy(p, "-inf");
         } else {
             p = buff - 4;
             if (format.conversion_char == 'A')
-                fn_802cd314(p, "INF");
+                strcpy(p, "INF");
             else
-                fn_802cd314(p, "inf");
+                strcpy(p, "inf");
         }
         return p;
     } else if (*dec.sig.text == 'N') {
         if (*(char *)&num & 0x80) {
             p = buff - 5;
             if (format.conversion_char == 'A')
-                fn_802cd314(p, "-NAN");
+                strcpy(p, "-NAN");
             else
-                fn_802cd314(p, "-nan");
+                strcpy(p, "-nan");
         } else {
             p = buff - 4;
             if (format.conversion_char == 'A')
-                fn_802cd314(p, "NAN");
+                strcpy(p, "NAN");
             else
-                fn_802cd314(p, "nan");
+                strcpy(p, "nan");
         }
         return p;
     }

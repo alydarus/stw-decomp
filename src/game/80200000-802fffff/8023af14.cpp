@@ -17,7 +17,7 @@ struct E { char p0[0xc]; Col c; int x10; M m; f32 x54, x58, x5c, x60; int x64, s
 struct O { E e[20]; f32 x3cc; char p3d0[0x88c - 0x874]; f32 x3e8, x3ec, x3f0, x3f4, t, dt; int x400, n; };
 struct Kt { f32 v0, v4, v8, vc, v10; int x14, x18; u8 b1c, b1d; char p1e[2]; f32 v20, v24, v28, v2c, v30, v34, v38, v3c, v40, v44, v48, v4c, v50, v54, v58, v5c, v60; };
 extern "C" Kt D_803e3be4;
-extern "C" double fn_802d1d10(double);
+extern "C" double sin(double);
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 static inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
 static inline void TransV(M *m, const V3 &t) {
@@ -55,8 +55,8 @@ void fn_8023af14(O *o, Col *cin, f32 f)
             static MI id;
             m = id;
         }
-        f32 w = f * (f32)fn_802d1d10(a) - D_803e3be4.v20;
-        f32 b = (f32)fn_802d1d10(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->x3cc / D_803e3be4.v58));
+        f32 w = f * (f32)sin(a) - D_803e3be4.v20;
+        f32 b = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->x3cc / D_803e3be4.v58));
         f32 lo = D_803e3be4.v28;
         f32 sy = b * (D_803e3be4.v2c - lo) + lo;
         f32 sx = (w * r + D_803e3be4.v20) * (1.0f - D_803e3be4.v30 * b);

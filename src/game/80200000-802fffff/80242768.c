@@ -14,7 +14,7 @@ typedef struct
   void *v28;
 } O;
 extern char D_8038b774[];
-void fn_802c2f6c(void *, void *);
+void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_800a9508(void *, int);
 void fn_dtor1_8024377c(void);
@@ -24,7 +24,7 @@ inline static void fn_80242768_h(O *o, int z)
   int i;
   if (o->v8)
   {
-    fn_802c2f6c(o->v8, fn_dtor1_8024377c);
+    __destroy_new_array(o->v8, fn_dtor1_8024377c);
     o->v8 = 0;
   }
   if (o->vc)
@@ -37,12 +37,12 @@ inline static void fn_80242768_h(O *o, int z)
 
   if (o->v20)
   {
-    fn_802c2f6c(o->v20, fn_dtor2);
+    __destroy_new_array(o->v20, fn_dtor2);
     o->v20 = 0;
   }
   if (o->v28)
   {
-    fn_802c2f6c(o->v28, fn_dtor2);
+    __destroy_new_array(o->v28, fn_dtor2);
     o->v28 = 0;
   }
   if (o->v24)

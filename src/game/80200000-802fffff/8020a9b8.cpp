@@ -35,15 +35,15 @@ extern void RenderState_apply(int);
 extern void fn_8007d4b0(int);
 extern void fn_8007df54(int);
 extern void fn_8020c2c0(void);
-extern void fn_802b6c48(void);
-extern void fn_802b67fc(int, int);
-extern void fn_802b6c80(int, int, int, int, int);
-extern void fn_802b71e4(int, void *, int);
-extern void fn_802ba694(int, int, int, int, int, int);
-extern void fn_802b7588(void);
-extern void fn_8029cff0(void *, void *, void *);
-extern void fn_802bb5a0(void *, int);
-extern void fn_802bb5f0(void *, int);
+extern void GXClearVtxDesc(void);
+extern void GXSetVtxDesc(int, int);
+extern void GXSetVtxAttrFmt(int, int, int, int, int);
+extern void GXSetArray(int, void *, int);
+extern void GXSetTevAlphaOp(int, int, int, int, int, int);
+extern void GXFlush(void);
+extern void PSMTXConcat(void *, void *, void *);
+extern void GXLoadPosMtxImm(void *, int);
+extern void GXLoadNrmMtxImm(void *, int);
 extern void fn_8020a18c(Mesh *, M_801bcf08 *, u8);
 }
 
@@ -67,19 +67,19 @@ static inline void setup(Mesh *o, u8 tex) {
     fn_8020c2c0();
     nrm = o->nrm;
     pos = o->pos;
-    fn_802b6c48();
-    fn_802b67fc(0, 1);
-    fn_802b67fc(9, pos ? 3 : 1);
-    fn_802b6c80(0, 9, 1, 3, 10);
-    if (pos) fn_802b71e4(9, pos, 6);
-    fn_802b67fc(10, 2);
-    fn_802b6c80(0, 10, 0, 4, 0);
-    fn_802b71e4(10, D_80338aa0, 0xc);
-    fn_802b67fc(13, nrm ? 3 : 1);
-    fn_802b6c80(0, 13, 1, 3, 0);
-    if (nrm) fn_802b71e4(13, nrm, 4);
-    fn_802ba694(0, 0, 0, 0, 1, 0);
-    fn_802b7588();
+    GXClearVtxDesc();
+    GXSetVtxDesc(0, 1);
+    GXSetVtxDesc(9, pos ? 3 : 1);
+    GXSetVtxAttrFmt(0, 9, 1, 3, 10);
+    if (pos) GXSetArray(9, pos, 6);
+    GXSetVtxDesc(10, 2);
+    GXSetVtxAttrFmt(0, 10, 0, 4, 0);
+    GXSetArray(10, D_80338aa0, 0xc);
+    GXSetVtxDesc(13, nrm ? 3 : 1);
+    GXSetVtxAttrFmt(0, 13, 1, 3, 0);
+    if (nrm) GXSetArray(13, nrm, 4);
+    GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+    GXFlush();
 }
 static inline void calldl(u32 a, u32 s) { W.u8 = 0x40; W.u32 = a; W.u32 = s; }
 static inline void draw(Mesh *o, M_801bcf08 *m, u8 sel, M3 *buf) {
@@ -89,9 +89,9 @@ static inline void draw(Mesh *o, M_801bcf08 *m, u8 sel, M3 *buf) {
         for (i = 0; i < n; i++) {
             int j;
             for (j = 0; j < o->cnt[i]; j++) {
-                fn_8029cff0(&D_803848a8, &m[o->idx[i][j]], buf);
-                fn_802bb5a0(buf, j * 3);
-                fn_802bb5f0(buf, j * 3);
+                PSMTXConcat(&D_803848a8, &m[o->idx[i][j]], buf);
+                GXLoadPosMtxImm(buf, j * 3);
+                GXLoadNrmMtxImm(buf, j * 3);
             }
             calldl(o->dl[i], o->dlsz[i]);
         }

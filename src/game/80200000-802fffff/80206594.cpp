@@ -25,7 +25,7 @@ extern "C" {
 extern char D_80358f58[];
 void fn_80049794(Actor *);
 void fn_80046ad0(Actor *);
-void fn_80046b34(Actor *);
+void death_drop_pickups(Actor *);
 void fn_801724d8(void *, Actor *, int);
 void fn_8005bd60(void *, Actor *);
 void fn_80206594(Brain *b);
@@ -45,7 +45,7 @@ void fn_80206594(Brain *b) {
     }
     if (!b->started) {
         b->started = 1;
-        fn_80046b34(b->actor);
+        death_drop_pickups(b->actor);
     }
     b->b5 = 0;
     if (!b->joined) {

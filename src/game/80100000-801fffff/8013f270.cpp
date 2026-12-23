@@ -133,7 +133,7 @@ struct T {
 };
 extern "C" {
 void fn_8013f990(T *);
-void fn_8013ee14(T *);
+void FUN_8013ee14(T *);
 void fn_80140e48(T *, int, int);
 void fn_801413c0(T *);
 void fn_80140b84(T *);
@@ -147,14 +147,14 @@ extern "C" void fn_8013f270(T *t) {
     case 1:
         return;
     case 7:
-        if (!t->x3c->x30c.b4 || t->x30->xc7 >= 2) fn_8013ee14(t);
+        if (!t->x3c->x30c.b4 || t->x30->xc7 >= 2) FUN_8013ee14(t);
     case 3:
         if (!(t->x3c->x334 >= 0.1f * t->x3c->x350)) {
             if (t->x48.b1) {
                 t->x48.b1 = 0;
                 if (!t->x48.b0) t->x28->SetMode(0);
             }
-            fn_8013ee14(t);
+            FUN_8013ee14(t);
         } else if (!t->x48.b0 && !t->x2c->x44c.b6 && t->x28->Mode() == 1) {
             t->x28->SetMode(0);
         } else if (t->x2c->x44c.b6 && t->x28->Mode() != 1) {

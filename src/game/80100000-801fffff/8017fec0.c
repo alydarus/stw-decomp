@@ -19,8 +19,8 @@ extern f32 fn_80206100(int *);
 extern EH *fn_8015f490(f32);
 extern void fn_802647ec(E *);
 extern void fn_8026488c(E *, unsigned int);
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 static inline u8 chance(u8 v) {
     if (v == 100) return 1;
     if (v >= fn_802060e0(&sda_m6630)) return 1;
@@ -85,8 +85,8 @@ void fn_8017fec0(O *o) {
                 }
                 e->x58 = o->x4->x10;
                 fn_802647ec(e);
-                s = fn_802d17a8(0.0);
-                c = fn_802d1d10(0.0);
+                s = cos(0.0);
+                c = sin(0.0);
                 e->x48 = c;
                 e->x4c = 0.0f;
                 e->x50 = s;

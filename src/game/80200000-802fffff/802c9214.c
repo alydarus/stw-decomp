@@ -18,13 +18,13 @@ typedef struct F {
     char p2c[0x44 - 0x2c];
     int (*close_fn)(unsigned);
 } F;
-extern int fn_802c4b6c(void);
+extern int __flush_all(void);
 extern long fn_802c96ac(F *);
-extern int fn_802c8530(F *, void *);
-extern void fn_802c3c94(void *);
+extern int __flush_buffer(F *, void *);
+extern void free(void *);
 static inline int fflush(F *file) {
     long position;
-    if (!file) return fn_802c4b6c();
+    if (!file) return __flush_all();
     if (file->state.error || file->mode.file_kind == 0) return -1;
     if (file->mode.io_mode == 1) return 0;
     if (file->state.io_state >= 3) file->state.io_state = 2;
@@ -35,7 +35,7 @@ static inline int fflush(F *file) {
     }
     if (file->mode.file_kind != 1) position = 0;
     else position = fn_802c96ac(file);
-    if (fn_802c8530(file, 0)) {
+    if (__flush_buffer(file, 0)) {
         file->state.error = 1;
         file->buffer_len = 0;
         return -1;
@@ -53,6 +53,6 @@ int fn_802c9214(F *file) {
     close_result = (*file->close_fn)(file->handle);
     file->mode.file_kind = 0;
     file->handle = 0;
-    if (file->state.free_buffer) fn_802c3c94(file->buffer);
+    if (file->state.free_buffer) free(file->buffer);
     return (flush_result || close_result) ? -1 : 0;
 }

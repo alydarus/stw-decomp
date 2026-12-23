@@ -4,7 +4,7 @@ typedef struct { int n; char *p; } Arr;
 extern Arr sda13_m613c;
 extern Arr sda13_m6134;
 extern int sda13_m6a98;
-void fn_802c2f6c(void *, void *);
+void __destroy_new_array(void *, void *);
 void fn_8027d5d8(void);
 void fn_80268d78(void *);
 void fn_80199f24(void *);
@@ -20,7 +20,7 @@ static inline void clr(Arr *a) {
 }
 void fn_8027c974(S *s) {
     if (s->p8) {
-        fn_802c2f6c(s->p8, fn_8027d5d8);
+        __destroy_new_array(s->p8, fn_8027d5d8);
         s->p8 = 0;
     }
     if (s->pc) {

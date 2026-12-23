@@ -86,7 +86,7 @@ struct O { char p[0x38]; int x38; };
 extern "C" {
 extern float sda_m8000;
 extern char D_8033e328[];
-int fn_802c3318(float);
+int __cvt_fp2unsigned(float);
 void *fn_80268b30(int, char *, const char *, int, int);
 Q *fn_801727c8(void *);
 Q *fn_80172f54(void *);
@@ -112,7 +112,7 @@ extern "C" Q *fn_80269904(O *o, P **pp) {
     s.a = p->x38;
     s.b = p->x3c;
     s.c = p->x40;
-    s.d = fn_802c3318(p->x58 * sda_m8000);
+    s.d = __cvt_fp2unsigned(p->x58 * sda_m8000);
     s.e = p->x44;
     s.f = o->x38 + p->x50;
     s.g = p->x48;

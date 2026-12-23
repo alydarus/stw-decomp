@@ -39,7 +39,7 @@ extern "C" {
 void fn_802413b4(O *, V4 *, V4 *);
 void CL_80241944(O *, V4 *, V4 *, const V4 *, u8, const V4 *);
 u8 fn_80241714(O *, V4 *, V4 *, u8);
-void FUN_8023fa7c(O *, V4 *, V4 *, u8);
+void fn_8023fa7c(O *, V4 *, V4 *, u8);
 void mode_set(O *, u32);
 void fn_80136414(O34 *, V4 *, V4 *, u8);
 }
@@ -109,7 +109,7 @@ void FUN_80240d68(O *o)
     f = 0;
     if (k && s) f = 1;
     if (f && fn_80241714(o, &b, &o->x2c->x14, d)) {
-        FUN_8023fa7c(o, &v, &b, d);
+        fn_8023fa7c(o, &v, &b, d);
         if ((o->x12f >> 5) & 1) o->x128 = 9;
         else o->x128 = 7;
     } else {

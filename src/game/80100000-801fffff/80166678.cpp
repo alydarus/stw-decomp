@@ -45,10 +45,10 @@ extern "C" u8 sda_m7ffc;
 extern "C" u16 sda_m7ff4;
 extern "C" f32 sda_m7e08;
 extern "C" void fn_800ec86c(Pan *, const char *, ...);
-extern "C" void fn_802c2f24(Pan *, void *, char *);
+extern "C" void __register_global_object(Pan *, void *, char *);
 extern "C" void fn_80074884(void);
 extern "C" double fn_802d1e60(double);
-extern "C" double fn_802d17a8(double);
+extern "C" double cos(double);
 static inline void init(Pan *p, char *chain) {
     p->xa8.f80 = 0;
     p->x90 = 10.0f;
@@ -67,7 +67,7 @@ static inline void init(Pan *p, char *chain) {
     p->x90 = 10.0f;
     p->x94 = 430.0f;
     p->xa4 = 0x1e;
-    fn_802c2f24(p, fn_80074884, chain);
+    __register_global_object(p, fn_80074884, chain);
 }
 static inline float clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 extern "C" void fn_80166678(void);
@@ -123,7 +123,7 @@ void fn_80166678(void) {
             }
             v = clamp(v, 1.0f, 90.0f);
             fn_800ec86c(&t4_, "%2.1f", v);
-            sda_m7e08 = fn_802d17a8(0.017453292f * v);
+            sda_m7e08 = cos(0.017453292f * v);
         }
     }
 }

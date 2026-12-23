@@ -5,10 +5,10 @@
 /* Places the model of a prop: identity, rotation about y by +0x4c, then the translation to the position at +0x3c, and loads
    the model with that matrix. Same steps as the exact 80228f28. The shared identity is the guarded static at 8034c0fc. */
 #include "match/ctx.h"
-extern "C" f64 fn_802d17a8(f64);
-extern "C" f64 fn_802d1d10(f64);
-static inline f32 cosf(f32 a) { return fn_802d17a8(a); }
-static inline f32 sinf(f32 a) { return fn_802d1d10(a); }
+extern "C" f64 cos(f64);
+extern "C" f64 sin(f64);
+static inline f32 cosf(f32 a) { return cos(a); }
+static inline f32 sinf(f32 a) { return sin(a); }
 struct V3 { f32 x, y, z; };
 struct Row {
     f32 v[4];

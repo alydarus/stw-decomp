@@ -6,13 +6,13 @@ typedef unsigned char u8;
 
 extern u8 fn_80066998();
 
-extern u8 fn_800669d8(int);
+extern u8 FUN_800669d8(int);
 
 void fn_80233ea8(int a) {
 
     if (fn_80066998()) {
 
-        if (fn_800669d8(a)) return;
+        if (FUN_800669d8(a)) return;
 
     }
 

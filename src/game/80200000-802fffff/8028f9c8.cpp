@@ -79,8 +79,8 @@ extern C3 sda2_m2990;
 extern C4 sda2_m298c;
 extern C4 sda2_m2988;
 extern "C" float fn_80206100(int *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" void fn_801973b4(int, V4 *);
 extern "C" u8 fn_801ab124(int, const char *);
 extern "C" void fn_80195818(int, const Q *, int, V4 *, short, C3);
@@ -115,8 +115,8 @@ static inline float Rand(float hi) { return fn_80206100(&sda_m6630) * hi; }
 static inline u8 boneq(const Q *q, int v) { u8 idx; s8 c; if (q->x188 == 0) return 0; c = v; idx = c; if (c < 0x23) idx = q->x188->x624[c]; if (idx >= q->x188->x4) idx = q->x188->x624[0]; return idx; }
 static inline M44 *boneMtx(const Q *q, int v) { M44 *m = q->x18c; return &m[(s8)boneq(q, v)]; }
 static inline E *ent(O *o, int i) { return &o->x8[i]; }
-static inline float cosf_(float a) { return fn_802d17a8(a); }
-static inline float sinf_(float a) { return fn_802d1d10(a); }
+static inline float cosf_(float a) { return cos(a); }
+static inline float sinf_(float a) { return sin(a); }
 inline V4 &V4::RotX(float a) {
     float y0 = y;
     float c = cosf_(a);

@@ -15,7 +15,7 @@ extern u8 fn_801ee234(void *);
 extern void fn_8005ab3c(void *, int, M44 *, M44 *);
 extern u8 fn_80047eac(A *, M44 *, void *, P *);
 extern void *fn_80155e18(void);
-extern void fn_8014b008(void *, u8, int);
+extern void arr_8014b008(void *, u8, int);
 extern void fn_801503fc(T *);
 extern void fn_80150134(T *);
 static inline M44 *bone(P *p, int v) {
@@ -61,7 +61,7 @@ void fn_8014fe38(T *t) {
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
         if (fn_80047eac(t->x20, &m, tmp, t->x4)) {
             if (t->x20->xc0 && fn_801ee234(t->x20->xc0)) {
-                fn_8014b008(fn_80155e18(), t->x38, 200);
+                arr_8014b008(fn_80155e18(), t->x38, 200);
                 return;
             }
             if (t->x20->x5d0.b1) fn_801503fc(((T *)t));
@@ -78,7 +78,7 @@ void fn_8014fe38(T *t) {
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
         if (fn_80047eac(t->x20, &m, tmp, t->x4)) {
             if (t->x20->xc0 && fn_801ee234(t->x20->xc0)) {
-                fn_8014b008(fn_80155e18(), t->x38, 200);
+                arr_8014b008(fn_80155e18(), t->x38, 200);
                 return;
             }
             fn_801503fc(((T *)t));

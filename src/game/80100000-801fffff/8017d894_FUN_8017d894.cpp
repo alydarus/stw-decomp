@@ -4,9 +4,9 @@
 
 struct Array { void *data; int size; };
 extern "C" void fn_8017d9fc();
-extern "C" void fn_802c2f6c(void *, void (*)());
+extern "C" void __destroy_new_array(void *, void (*)());
 extern "C" void fn_8017d894(Array *a) {
-    if (a->data) fn_802c2f6c(a->data, fn_8017d9fc);
+    if (a->data) __destroy_new_array(a->data, fn_8017d9fc);
     a->data = 0;
     a->size = 0;
 }

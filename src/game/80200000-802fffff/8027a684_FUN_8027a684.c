@@ -4,8 +4,8 @@ typedef struct S8027a684 {
     char p0[0x8];
     s32 x8;
 } S8027a684;
-M2C_UNK fn_8027b02c(s32);
+M2C_UNK idx_8027b02c(s32);
 
 void fn_8027a684(S8027a684 *arg0, s32 arg1) {
-    fn_8027b02c(arg0->x8 + (arg1 * 0xBB4));
+    idx_8027b02c(arg0->x8 + (arg1 * 0xBB4));
 }

@@ -33,7 +33,7 @@ extern "C" {
 extern float D_803848a8[3][4];
 extern int sda_m6608;
 void GXInitLightPos(LightObj *, float, float, float);
-void fn_80295c70(void *, int);
+void DCFlushRange(void *, int);
 }
 static inline float xf(const float *r, float x, float y, float z) { return r[3] + (x * r[0] + y * r[1] + z * r[2]); }
 extern "C" void fn_8020b89c(void) {
@@ -60,5 +60,5 @@ extern "C" void fn_8020b89c(void) {
         }
         GXInitLightPos(&D_803daa28[i], x, y, z);
     }
-    fn_80295c70(D_803daa28, sda_m6608 * sizeof(LightObj));
+    DCFlushRange(D_803daa28, sda_m6608 * sizeof(LightObj));
 }

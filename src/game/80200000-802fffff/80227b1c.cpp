@@ -9,8 +9,8 @@ struct B1 { char p0[4]; f32 x18, x1c, x20; char p0c[0x28 - 0x24]; f32 x28; void 
 struct O : B0, B1 {};
 extern "C" char D_8038d280[];
 extern "C" char D_8035b330[];
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" int fn_8006a218(char *, int);
 extern "C" int fn_800d9fe0(char *, void *, void *, int, B1 *, int, M44 *);
 static inline void trans(f32 *row0, f32 *row1, f32 *row2, f32 *row3, f32 x, f32 y, f32 z) {
@@ -36,8 +36,8 @@ void fn_80227b1c(O *o) {
     f32 a, c, s;
     int i;
     a = o->x28;
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    c = cos(a);
+    s = sin(a);
     m.m[0][0] = c;
     m.m[0][2] = s;
     m.m[2][0] = -s;

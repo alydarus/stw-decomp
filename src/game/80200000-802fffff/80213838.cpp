@@ -11,8 +11,8 @@ struct Color {
     void Set(Color c) { r = c.r; g = c.g; b = c.b; a = c.a; }
 };
 extern "C" {
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 }
 static inline int Round(float v) {
     if (v >= 0.0f) return (int)(v + 0.5f);
@@ -36,8 +36,8 @@ struct Matrix {
     }
     void RotateY(float angle) {
         float a = Wrap(angle);
-        float c = fn_802d17a8(a);
-        float s = fn_802d1d10(a);
+        float c = cos(a);
+        float s = sin(a);
         for (int i = 0; i < 4; i++) {
             float x = m[0][i];
             m[0][i] = x * c + s * m[2][i];
@@ -46,8 +46,8 @@ struct Matrix {
     }
     void RotateZ(float angle) {
         float a = Wrap(angle);
-        float c = fn_802d17a8(a);
-        float s = fn_802d1d10(a);
+        float c = cos(a);
+        float s = sin(a);
         for (int i = 0; i < 4; i++) {
             float x = m[0][i];
             m[0][i] = x * c - s * m[1][i];
@@ -107,8 +107,8 @@ void fn_80213838(Blades *b, const Vec3 *pos, int kind) {
         Matrix *m = b->MatrixAt(i);
         *m = Identity();
         float a = Wrap(bladeAngle_803dfaac[i].x);
-        float c = fn_802d17a8(a);
-        float s = fn_802d1d10(a);
+        float c = cos(a);
+        float s = sin(a);
         m->RotateX(c, s);
         m->RotateY(bladeAngle_803dfaac[i].y);
         m->RotateZ(bladeAngle_803dfaac[i].z);

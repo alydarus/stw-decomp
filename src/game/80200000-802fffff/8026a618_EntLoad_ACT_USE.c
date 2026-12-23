@@ -18,7 +18,7 @@ extern char D_8033E328[];
 s32 fn_80032d88(s32);
 M2C_UNK fn_8002ecd4(s32, char *, char *);
 M2C_UNK Ent_ACT_USE_init(s32, s32);
-M2C_UNK fn_80172114(s32, s32);
+M2C_UNK EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_8026a618(S8026a618 *arg0, S8026a618b **arg1) {
@@ -31,7 +31,7 @@ s32 fn_8026a618(S8026a618 *arg0, S8026a618b **arg1) {
      var_r31 = fn_80032d88(var_r31);
     }
     Ent_ACT_USE_init(var_r31, temp_r30->x70);
-    fn_80172114((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
+    EntityZone_add_entity((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
     fn_8002ecd4(var_r31, temp_r30->x40, temp_r30->x58);
     return var_r31;
 }

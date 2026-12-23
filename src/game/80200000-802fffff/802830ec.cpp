@@ -123,7 +123,7 @@ void fn_8005ab3c(int *, int, f32 *, Mtx *);
 void fn_800dff4c(void *, f32 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 void fn_80200ee4(void *, O *);
-u8 fn_800e0354(void *, V4 *, C3 *, int, int, f32, f32);
+u8 FUN_800e0354(void *, V4 *, C3 *, int, int, f32, f32);
 u8 fn_801ab124(char *, V4 *);
 void fn_801958f0(void *, O *, int, V4 *, int, C3, int, int);
 }
@@ -175,7 +175,7 @@ extern "C" void fn_802830ec(T *t) {
             {
                 static const C3 kc = {0x80, 0x80, 0xff};
                 C3 c = kc;
-                t->b48 = fn_800e0354(D_8038d9e0, &a, &c, 0, 0, 6.0f, 0.0f);
+                t->b48 = FUN_800e0354(D_8038d9e0, &a, &c, 0, 0, 6.0f, 0.0f);
             }
             {
                 V4 c(200.0f, 200.0f, 250.0f, 128.0f);

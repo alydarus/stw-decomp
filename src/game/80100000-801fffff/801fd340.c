@@ -11,7 +11,7 @@ extern GXRenderModeObj *sda_m7ff8;
 void GXSetTexCoordGen2(int, int, int, int, int, int);
 void GXSetNumTexGens(int);
 void GXClearVtxDesc(void);
-void fn_802b7228(void);
+void GXInvalidateVtxCache(void);
 void GXSetLineWidth(int, int);
 void GXSetPointSize(int, int);
 void GXEnableTexOffsets(int, int, int);
@@ -85,7 +85,7 @@ void fn_801fd340(void) {
     GXSetTexCoordGen2(7, 1, 11, 0x3c, 0, 0x7d);
     GXSetNumTexGens(1);
     GXClearVtxDesc();
-    fn_802b7228();
+    GXInvalidateVtxCache();
     GXSetLineWidth(6, 0);
     GXSetPointSize(6, 0);
     GXEnableTexOffsets(0, 0, 0);

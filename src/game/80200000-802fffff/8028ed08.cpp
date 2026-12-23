@@ -29,7 +29,7 @@ int fn_80076740(void *, int, int);
 void fn_800d1348(void *, int);
 void fn_8015f5c0(S30 *);
 void EntityManager_restore_state(void *, int);
-void fn_80045c2c(void *, void *);
+void FUN_80045c2c(void *, void *);
 void fn_800666ac(T *);
 }
 extern "C" void fn_8028ed08(T *t) {
@@ -41,12 +41,12 @@ extern "C" void fn_8028ed08(T *t) {
     }
     if (D_80457414.w) {
         EntityManager_restore_state(D_8035b330, 1);
-        fn_80045c2c(sda13_m7708, &D_80457414);
+        FUN_80045c2c(sda13_m7708, &D_80457414);
         sda13_m6c50.b = 1;
         sda13_m6c50.w = 0;
     } else if (D_803a7b14.x34c.w) {
         EntityManager_restore_state(D_8035b330, 0);
-        fn_80045c2c(sda13_m7708, &D_803a7b14.x34c);
+        FUN_80045c2c(sda13_m7708, &D_803a7b14.x34c);
     }
     {
         u32 a = t->x1c;

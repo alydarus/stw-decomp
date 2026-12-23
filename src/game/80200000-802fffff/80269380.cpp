@@ -4,7 +4,7 @@
 
 extern "C" char D_80453370[16][16];
 extern "C" char D_8030d848[];
-extern "C" void fn_802cd314(char *, const char *);
+extern "C" void strcpy(char *, const char *);
 static inline unsigned fn_idx0() { return 0; }
 extern "C" char *fn_80269380(unsigned v) {
     static unsigned idx = fn_idx0();
@@ -14,7 +14,7 @@ extern "C" char *fn_80269380(unsigned v) {
     int ten;
     idx = (idx + 1) & 0xf;
     buf = D_80453370[idx];
-    fn_802cd314(buf, D_8030d848 + 0x29d);
+    strcpy(buf, D_8030d848 + 0x29d);
     buf = D_80453370[idx];
     div = 10;
     ten = 10;

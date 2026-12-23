@@ -38,8 +38,8 @@ static inline f32 My_sqrtf(f32 x) {
 }
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct V3 { f32 x, y, z; };
 struct V4 { f32 x, y, z, w; };
 struct Q {
@@ -90,9 +90,9 @@ extern "C" void fn_8016906c(O *o, const V3 *a, const V3 *b, V4 *out) {
     o->xc = (f32)o->x0 * o->x4 + o->xc;
     o->x8 = o->x8 - o->x4;
     if (o->xc >= 6.2831855f) o->x14 = 1;
-    v.x = fn_802d1d10(wrap(o->x10, 6.2831855f));
+    v.x = sin(wrap(o->x10, 6.2831855f));
     v.y = 0.0f;
-    v.z = fn_802d17a8(wrap(o->x10, 6.2831855f));
+    v.z = cos(wrap(o->x10, 6.2831855f));
     o->x34->f88(&v);
     o->x34->f90(&v);
     v.x *= len;

@@ -20,7 +20,7 @@ s32 fn_8014904c(s32);
 s32 fn_80149234(s32);
 s32 fn_8014c6bc(s32);
 s32 fn_8014e704(s32);
-s32 fn_80172114(s32, s32);
+s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 s32 fn_8026d004(S8026d004 *arg0, S8026d004b **arg1) {
     s32 var_r0;
@@ -58,6 +58,6 @@ s32 fn_8026d004(S8026d004 *arg0, S8026d004b **arg1) {
         }
      var_r29 = var_r0_3;
     }
-    fn_80172114((*(s32 *)((arg0->xc + (temp_r31->x38 * 4)))), var_r29);
+    EntityZone_add_entity((*(s32 *)((arg0->xc + (temp_r31->x38 * 4)))), var_r29);
     return var_r29;
 }

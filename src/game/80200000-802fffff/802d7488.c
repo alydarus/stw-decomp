@@ -5,7 +5,7 @@ typedef unsigned int u32;
 typedef struct { char p[0x692]; u16 h692; u16 h694; char p696[2]; u16 h698; char p69a[0x6b0 - 0x69a]; u32 x6b0, x6b4, x6b8; } G;
 extern G *sda_m5990;
 extern u32 sda_m599c, sda_m5998;
-extern void fn_802d723c(void);
+extern void __THPPrepBitStream(void);
 extern void fn_802d7594(void);
 extern void fn_802d901c(void);
 extern void fn_802daaa8(void);
@@ -31,7 +31,7 @@ void fn_802d7488(u32 a, u32 b, u32 c) {
         oris r3, r3, 0x3d04
         mtspr 0x396, r3
     }
-    fn_802d723c();
+    __THPPrepBitStream();
     if (sda_m5990->h692 == 0x200 && h == 0x1c0) {
         for (; y < h; y += 16) fn_802d7594();
     } else if (sda_m5990->h692 == 0x280 && h == 0x1e0) {

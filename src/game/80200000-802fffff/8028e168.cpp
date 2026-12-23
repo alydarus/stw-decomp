@@ -35,10 +35,10 @@ void fn_8018383c(char *, Str *, int);
 void fn_8015f5c4(Str *, char *);
 void memset(void *, int, u32);
 char *fn_8018c330(void);
-int fn_802c9f14(char *, const char *, ...);
-u32 fn_802cd3cc(const char *);
+int sprintf(char *, const char *, ...);
+u32 strlen(const char *);
 void *fn_80268b30(int, const char *, const char *, int, int);
-char *fn_802cd314(char *, const char *);
+char *strcpy(char *, const char *);
 void fn_801aecac(char *);
 }
 static inline void run(char *s) { PackedFile o; o.load(WStr(s).get()); o.Close(); fn_801aecac(s); }
@@ -57,11 +57,11 @@ void M::load(P *p) {
             char buf[200];
             int n;
             memset(buf, 0, 200);
-            fn_802c9f14(buf, "DATA\\ENV\\%s\\CUTSCENE\\%s", fn_8018c330(), p->names[i]);
-            n = fn_802cd3cc(buf);
+            sprintf(buf, "DATA\\ENV\\%s\\CUTSCENE\\%s", fn_8018c330(), p->names[i]);
+            n = strlen(buf);
             x34[i] = (char *)fn_80268b30(n + 1, D_803403c0, "entity_classes_mocap.cpp", 0x49, 4);
             memset(x34[i], 0, n + 1);
-            fn_802cd314(x34[i], buf);
+            strcpy(x34[i], buf);
             {
                 char *s = x34[i];
                 PackedFile o;

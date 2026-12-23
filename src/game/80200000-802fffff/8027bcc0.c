@@ -9,7 +9,7 @@ typedef struct {
     s16 life0, life;
 } Particle;
 
-extern double fn_802d1d10(double);
+extern double sin(double);
 
 u32 fn_8027bcc0(Particle *particle, u32 flags)
 {
@@ -19,7 +19,7 @@ u32 fn_8027bcc0(Particle *particle, u32 flags)
 
     high = particle->s0;
     if (particle->life <= limit) {
-        f32 scale = (f32)fn_802d1d10(1.5707963705062866f * (1.0f - (f32)particle->life / limit));
+        f32 scale = (f32)sin(1.5707963705062866f * (1.0f - (f32)particle->life / limit));
         f32 difference = particle->s1 - particle->s0;
         high = particle->s0 + (int)(difference * scale);
     }

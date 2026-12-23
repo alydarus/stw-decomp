@@ -14,10 +14,10 @@ extern float sda_m7ca8;
 extern float sda_m7ca4;
 extern void GXInitLightDir(LO *, float, float, float);
 extern void GXInitLightPos(LO *, float, float, float);
-extern void fn_802b8de8(LO *, float, int);
-extern void fn_802b8f78(LO *, float, float, int);
-extern void fn_802b9080(LO *, u32);
-extern void fn_802b9308(int, int, int, int, u32, int, int);
+extern void GXInitLightSpot(LO *, float, int);
+extern void GXInitLightDistAttn(LO *, float, float, int);
+extern void GXLoadLightObjImm(LO *, u32);
+extern void GXSetChanCtrl(int, int, int, int, u32, int, int);
 void fn_8020c2c0(void) {
     u32 bit;
     int i;
@@ -30,17 +30,17 @@ void fn_8020c2c0(void) {
             sda_m6604 |= (bit = 1 << i);
             if (type == 1) {
                 GXInitLightDir(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
-                fn_802b8de8(&D_803daa28[D_8033967c[i]], 180.0f, 0);
-                fn_802b8f78(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 3);
+                GXInitLightSpot(&D_803daa28[D_8033967c[i]], 180.0f, 0);
+                GXInitLightDistAttn(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 3);
             } else {
                 GXInitLightPos(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 0.0f);
                 GXInitLightDir(&D_803daa28[D_8033967c[i]], 0.0f, 0.0f, 1.0f);
-                fn_802b8de8(&D_803daa28[D_8033967c[i]], 89.9f, 0);
-                fn_802b8f78(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 0);
+                GXInitLightSpot(&D_803daa28[D_8033967c[i]], 89.9f, 0);
+                GXInitLightDistAttn(&D_803daa28[D_8033967c[i]], sda_m7ca8, sda_m7ca4, 0);
             }
-            fn_802b9080(&D_803daa28[D_8033967c[i]], bit);
+            GXLoadLightObjImm(&D_803daa28[D_8033967c[i]], bit);
         }
         D_80339670[i] = D_8033967c[i];
     }
-    fn_802b9308(0, 1, 0, 0, sda_m6604, 2, 1);
+    GXSetChanCtrl(0, 1, 0, 0, sda_m6604, 2, 1);
 }

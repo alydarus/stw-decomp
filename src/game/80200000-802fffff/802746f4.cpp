@@ -97,8 +97,8 @@ void fn_8005ab3c(int *, int, M44 *, M44 *);
 u8 fn_80194268(void *, int);
 f32 fn_80206100(R *);
 int fn_80206140(R *, int, int);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 }
 static inline u8 bone(X *x, int v) {
     u8 idx;
@@ -121,8 +121,8 @@ static inline M44 *bonem(X *x, E *e, int v) {
     return &e->bone_matrices[idx];
 }
 static inline V3 rotY(const V4 &v, f32 a) {
-    f32 c = fn_802d17a8(a);
-    f32 s = fn_802d1d10(a);
+    f32 c = cos(a);
+    f32 s = sin(a);
     return V3(v.x * c + v.z * s, v.y, v.x * -s + v.z * c);
 }
 static inline V4 trans(const M44 *m) { return V4(m->m[0][3], m->m[1][3], m->m[2][3]); }
@@ -214,7 +214,7 @@ extern "C" int fn_802746f4(S *s, f32 dt) {
             p.x = -s_dd[0];
             f32 ang = 0.39269909f * (f32)(int)u + s->x298;
             if (ang > 6.2831855f) ang -= 6.2831855f;
-            p.y = s_dd[1] * (f32)fn_802d17a8(ang);
+            p.y = s_dd[1] * (f32)cos(ang);
             p.z = 0.0f;
             s->pt[u] = s->x204.e->bone_matrices[12] * rotY(p, ang);
             s->pt[u].w = p.w;   /* ORIGINAL READS UNSET VALUE: w never set (fix for PC port) */

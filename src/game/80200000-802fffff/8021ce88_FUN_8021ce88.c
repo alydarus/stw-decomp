@@ -9,7 +9,7 @@ extern int sda13_m6a54;
 u8 fn_80194268(int, int);
 void fn_80193e28(int, int *);
 void fn_80268d78(void *);           /* heap free */
-void fn_802c2f6c(void *, void *);   /* __destroy_new_array */
+void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_8021d9b8(void);
 void fn_8021ce88(PtrPool *p) {
     Item_8021ce88 *e; int i;
@@ -20,6 +20,6 @@ void fn_8021ce88(PtrPool *p) {
         if (fn_80194268(sda13_m6a54, e->handle[2]) != 0) fn_80193e28(sda13_m6a54, &e->handle[2]);
     }
     p->count = 0;
-    if (p->blocks != NULL) { fn_802c2f6c(p->blocks, fn_8021d9b8); p->blocks = NULL; }
+    if (p->blocks != NULL) { __destroy_new_array(p->blocks, fn_8021d9b8); p->blocks = NULL; }
     if (p->items != NULL) { fn_80268d78(p->items); p->items = NULL; }
 }

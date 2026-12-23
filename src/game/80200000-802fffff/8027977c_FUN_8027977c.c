@@ -21,7 +21,7 @@ typedef struct Pool {
 extern s32 sda13_m6a54;
 void fn_80193e28(s32 table, s32 *handle);
 void fn_80268d78(void *ptr);
-void fn_802c2f6c(void *array, void (*dtor)(void));
+void __destroy_new_array(void *array, void (*dtor)(void));
 void fn_80279dec(void);
 
 void fn_8027977c(Pool *pool) {
@@ -35,7 +35,7 @@ void fn_8027977c(Pool *pool) {
     }
     pool->count = 0;
     if (pool->items != NULL) {
-        fn_802c2f6c(pool->items, fn_80279dec);
+        __destroy_new_array(pool->items, fn_80279dec);
         pool->items = NULL;
     }
     if (pool->active != NULL) {

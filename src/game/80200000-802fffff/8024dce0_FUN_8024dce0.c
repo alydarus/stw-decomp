@@ -3,15 +3,15 @@
 extern char D_8024DC60[];
 extern char D_8024DCA0[];
 M2C_UNK fn_80268d78(s32);
-M2C_UNK fn_802c2fe8(s32, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK __destroy_arr(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_8024dce0(s32 arg0, s16 arg1) {
     if (arg0 != 0) {
         if ((arg0 + 0x23C) != 0) {
-            fn_802c2fe8(arg0 + 0x23C, ((s32)D_8024DC60), 0x20, 2);
+            __destroy_arr(arg0 + 0x23C, ((s32)D_8024DC60), 0x20, 2);
         }
         if ((arg0 + 0x3C) != 0) {
-            fn_802c2fe8(arg0 + 0x3C, ((s32)D_8024DCA0), 0x10, 0x20);
+            __destroy_arr(arg0 + 0x3C, ((s32)D_8024DCA0), 0x10, 0x20);
         }
         if (arg1 > 0) {
             fn_80268d78(arg0);

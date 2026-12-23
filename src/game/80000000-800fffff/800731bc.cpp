@@ -141,7 +141,7 @@ void fn_8023e9d4(void *);
 int fn_8023ebc4(void *);
 void fn_80206090(Random *, int seed);
 void fn_8018c238(void *);
-void fn_800a90cc(void *);
+void idx_800a90cc(void *);
 void fn_80124ff0(void *);
 void fn_8016d204(void *);
 void fn_8006c0a8(Environment *);
@@ -169,7 +169,7 @@ void fn_80146854(void *);
 void fn_800df2d4(void *);
 void EntityManager_start(void *);
 void EntityManager_send_queued_triggers(void *, void *);
-void fn_800ebffc(void *);
+void idx_800ebffc(void *);
 void fn_8024ebfc();
 void fn_80268f30();
 void fn_8018c32c();
@@ -184,7 +184,7 @@ void Level::Load() {
     D_803d843c.Mark("Start of level loading");
     D_803d843c.Mark("Hard reload checkpoint");
     fn_8018c238(x24);
-    fn_800a90cc(D_8038b774);
+    idx_800a90cc(D_8038b774);
     D_803d843c.Mark("After sprite manager init");
     if (!reloaded) {
         fn_80124ff0(D_803a8210);
@@ -245,7 +245,7 @@ void Level::Load() {
     D_803d843c.Mark("After initialising in-game menu");
     if (sda_m602c) EntityManager_send_queued_triggers(D_8035b330, sda_m602c);
     D_80365d8c.counter->loads++;
-    fn_800ebffc(D_803a64dc);
+    idx_800ebffc(D_803a64dc);
     fn_8024ebfc();
     fn_80268f30();
     D_803d843c.Mark("After entire level loaded");

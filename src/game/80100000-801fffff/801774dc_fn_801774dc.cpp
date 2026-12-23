@@ -46,9 +46,9 @@ struct T8032c850 {
 extern EntityManager D_8035b330;
 extern char D_802fe560[];
 extern "C" int stricmp(char *str1, char *str2);
-extern "C" void FUN_80048be4(Chr *c, int flag);
-extern "C" void FUN_8006707c(EntityManager *m, int uid, T8032c850 *o);
-extern "C" Entity *FUN_800440c0(Chr *c, s8 i);
+extern "C" void fn_80048be4(Chr *c, int flag);
+extern "C" void fn_8006707c(EntityManager *m, int uid, T8032c850 *o);
+extern "C" Entity *fn_800440c0(Chr *c, s8 i);
 extern "C" void EntityManager_trigger(EntityManager *m, int idx, Entity *e);
 
 extern "C" void fn_801774dc(T8032c850 *self, Entity *e) {
@@ -59,14 +59,14 @@ extern "C" void fn_801774dc(T8032c850 *self, Entity *e) {
     if (c == 0) return;
     name = D_8035b330.names + self->name;
     if (stricmp(name, D_802fe560 + 0x2e3) == 0) {
-        FUN_80048be4(c, 1);
+        fn_80048be4(c, 1);
     } else if (stricmp(name, D_802fe560 + 0x2f2) == 0) {
-        FUN_80048be4(c, 0);
+        fn_80048be4(c, 0);
     } else if (stricmp(name, D_802fe560 + 0x302) == 0) {
-        FUN_8006707c(&D_8035b330, e->uid, self);
+        fn_8006707c(&D_8035b330, e->uid, self);
     } else {
         for (u32 i = 0; i < c->count; i++) {
-            Entity *sub = FUN_800440c0(c, i);
+            Entity *sub = fn_800440c0(c, i);
             if (sub->s0() == name) EntityManager_trigger(&D_8035b330, sub->uid, e);
         }
     }

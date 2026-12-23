@@ -7,8 +7,8 @@ struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
 extern "C" {
 extern float sda_m751c;
 double fn_802d1ea0(double, double);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 float fn_80012ad0(float *);
 void fn_8007b3ec(void *);
 void fn_800abb38(void *, void *);
@@ -23,8 +23,8 @@ static inline float SquareLength(float x, float z) {
     return square;
 }
 static inline float AngleOf(float x, float z) { return (float)fn_802d1ea0(x, z); }
-static inline float Sin(float a) { return (float)fn_802d1d10(a); }
-static inline float Cos(float a) { return (float)fn_802d17a8(a); }
+static inline float Sin(float a) { return (float)sin(a); }
+static inline float Cos(float a) { return (float)cos(a); }
 static inline u8 IsBetween(float x, float low, float high) {
     u8 between = 0;
     if (x > low && x < high) between = 1;
@@ -220,8 +220,8 @@ extern "C" u8 fn_8023824c(Approach *a) {
         heading = a->fighter->heading;
         y = m->y;
         z = m->z;
-        c2 = (float)fn_802d17a8(heading);
-        s2 = (float)fn_802d1d10(heading);
+        c2 = (float)cos(heading);
+        s2 = (float)sin(heading);
         perSecond = m->PerSecond();
         a->fighter->flags233.b7 = 1;
         a->fighter->x44 = 0;

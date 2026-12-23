@@ -20,7 +20,7 @@ extern void *sda13_m6a54; /* effect table */
 u8 fn_80194268(void *, int);
 void fn_80194014(void *, int *, int);
 void fn_80268d78(void *);
-void fn_802c2f6c(void *, void (*)(void));
+void __destroy_new_array(void *, void (*)(void));
 void fn_80246d20(void);
 void fn_8024676c(List *list) {
     Entry *e;
@@ -35,7 +35,7 @@ void fn_8024676c(List *list) {
     }
     list->count = 0;
     if (list->items != 0) {
-        fn_802c2f6c(list->items, fn_80246d20);
+        __destroy_new_array(list->items, fn_80246d20);
         list->items = 0;
     }
     if (list->active != 0) {

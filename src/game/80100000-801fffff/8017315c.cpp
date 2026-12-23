@@ -21,11 +21,11 @@ u8 fn_8005c600(void *, int);
 u8 fn_800ab524(void *, u8);
 void Entity_set_enabled(P *, int);
 C *fn_8005bf10(void *, void *, void *);
-int fn_802cd17c(const char *, const char *);
+int strcmp(const char *, const char *);
 void fn_80044034(C *, s8, Q **);
 void fn_80044474(C *, P *, void *, int);
 void fn_80066f40(void *, void *, void *);
-u8 fn_800669d8(A *);
+u8 FUN_800669d8(A *);
 u8 fn_80066434(A *);
 void fn_800668a0(A *);
 }
@@ -71,7 +71,7 @@ static inline u8 spawn(A *a) {
     found = 0;
     for (j = 0; j < p->x90; j++) {
         Q *q = p->x88[j];
-        if (fn_802cd17c(q->name(), "") == 0) found = q;
+        if (strcmp(q->name(), "") == 0) found = q;
     }
     if (p->x90) fn_80044034(p->x84, p->x90, p->x88);
     p->x84->x558 = found;
@@ -86,7 +86,7 @@ static inline u8 spawn(A *a) {
     return 0;
 }
 extern "C" void fn_8017315c(A *a) {
-    if (!fn_800669d8(a)) return;
+    if (!FUN_800669d8(a)) return;
     if (!fn_80066434(a)) return;
     if (a->x60) a->x60--;
     while (a->x60 == 0) {

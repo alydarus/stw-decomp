@@ -30,16 +30,16 @@ struct Dust { int n; int x4; P *x8; P **xc; };
 extern "C" char D_803398e0[];
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void *fn_802c3214(void *, void *, void *, u32, u32);
-extern "C" void fn_802c2f6c(void *, void *);
-extern "C" void fn_802c3060(void *, void *, void *, u32, u32);
+extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
+extern "C" void __destroy_new_array(void *, void *);
+extern "C" void __construct_array(void *, void *, void *, u32, u32);
 extern "C" void fn_802152c0(void);
 extern "C" void fn_802152fc(void);
 extern "C" void fn_8005aec0(void);
 extern "C" void fn_80215054(P *, int);
-extern "C" void fn_80192334(void *, int, V4 *);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" void FUN_80192334(void *, int, V4 *);
+extern "C" double cos(double);
+extern "C" double sin(double);
 struct S8 { int a, b; };
 extern S8 sda_m65b0;
 extern S8 sda_m65a8;
@@ -55,10 +55,10 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
     d->x4 = 0;
     k = d->n;
     if (d->x8) {
-        fn_802c2f6c(d->x8, (void *)fn_802152c0);
+        __destroy_new_array(d->x8, (void *)fn_802152c0);
         d->x8 = 0;
     }
-    if (k) d->x8 = (P *)fn_802c3214(Alloc(k * 0x34 + 0x10), (void *)fn_802152fc, (void *)fn_802152c0, 0x34, k);
+    if (k) d->x8 = (P *)__construct_new_array(Alloc(k * 0x34 + 0x10), (void *)fn_802152fc, (void *)fn_802152c0, 0x34, k);
     k = d->n;
     if (d->xc) {
         fn_80268d78(d->xc);
@@ -74,7 +74,7 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
         V4 *t = &tv;
         V4 r[16];
         float a;
-        fn_802c3060(r, (void *)fn_8005aec0, 0, 16, 16);
+        __construct_array(r, (void *)fn_8005aec0, 0, 16, 16);
         for (j = 0; j < 16; j++) {
             a = 0.3926991f * (float)j;
             a = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
@@ -83,21 +83,21 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
             t->z = 0.5f;
             {
                 float x = t->x;
-                float sn = fn_802d17a8(a);
-                float cs = fn_802d1d10(a);
+                float sn = cos(a);
+                float cs = sin(a);
                 t->x = t->x * sn + t->z * cs;
                 t->z = x * -cs + t->z * sn;
             }
             r[j] = *t;
         }
-        fn_80192334(&sda_m65b0, 16, r);
+        FUN_80192334(&sda_m65b0, 16, r);
     }
     {
         V4 tv;
         V4 *t = &tv;
         V4 r[16];
         float a;
-        fn_802c3060(r, (void *)fn_8005aec0, 0, 16, 16);
+        __construct_array(r, (void *)fn_8005aec0, 0, 16, 16);
         for (m = 0; m < 16; m++) {
             a = 0.3926991f * (float)m;
             a = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
@@ -106,13 +106,13 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
             t->z = 0.5f;
             {
                 float x = t->x;
-                float sn = fn_802d17a8(a);
-                float cs = fn_802d1d10(a);
+                float sn = cos(a);
+                float cs = sin(a);
                 t->x = t->x * sn + t->z * cs;
                 t->z = x * -cs + t->z * sn;
             }
             r[m] = *t;
         }
-        fn_80192334(&sda_m65a8, 16, r);
+        FUN_80192334(&sda_m65a8, 16, r);
     }
 }

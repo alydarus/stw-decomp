@@ -18,7 +18,7 @@ extern char D_8033E328[];
 s32 fn_8002ecd4(s32, s32, s32);
 s32 fn_800361c4(s32);
 s32 Ent_ACT_ATTACK_INANIMATE_init(s32, s32);
-s32 fn_80172114(s32, s32);
+s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 s32 fn_8026d22c(S8026d22c *arg0, S8026d22cb **arg1) {
     s32 var_r31;
@@ -31,7 +31,7 @@ s32 fn_8026d22c(S8026d22c *arg0, S8026d22cb **arg1) {
     }
     Ent_ACT_ATTACK_INANIMATE_init(var_r31, temp_r30->x70);
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) temp_r30->x3c;
-    fn_80172114((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
+    EntityZone_add_entity((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
     fn_8002ecd4(var_r31, (s32) (temp_r30->x40), (s32) (temp_r30->x58));
     return var_r31;
 }

@@ -61,8 +61,8 @@ extern void *sda13_m7538;
 extern void *sda13_m6a54;
 extern const Col sda2_m20d8;
 extern Clock D_80360434[];
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 f32 fn_80206100(Rng *);
 int fn_80206140(Rng *, int, int);
 void fn_80071118(void *, V4 *, V4 *);
@@ -78,8 +78,8 @@ static inline void Translate(M *m, const V4 &t) {
     f32 *a = m->m[0], *b = m->m[1], *c = m->m[2], *d = m->m[3];
     for (int j = 0; j < 4; j++) { a[j] += t.x * d[j]; b[j] += t.y * d[j]; c[j] += t.z * d[j]; }
 }
-static inline f32 Cosf(f32 x) { return (f32)fn_802d17a8(x); }
-static inline f32 Sinf(f32 x) { return (f32)fn_802d1d10(x); }
+static inline f32 Cosf(f32 x) { return (f32)cos(x); }
+static inline f32 Sinf(f32 x) { return (f32)sin(x); }
 static inline void RotY(M *m, f32 a) {
     f32 c = Cosf(a);
     f32 s = Sinf(a);

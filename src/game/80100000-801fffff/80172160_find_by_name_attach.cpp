@@ -29,7 +29,7 @@ void fn_80044474(SpawnChar *, Spawner *, char *, int);
 SpawnChar *fn_8005bf10(char *, int, char *);
 void Entity_set_enabled(Spawner *, int);
 void fn_80066f40(char *, u32, Spawner *);
-int fn_802cd17c(int, char *);
+int strcmp(int, char *);
 }
 extern "C" void fn_80172160(Spawner *p, int a, int b) {
 char *name; O *found; u32 i; O *obj;
@@ -40,7 +40,7 @@ char *name; O *found; u32 i; O *obj;
     found = 0;
     for (i = 0; i < (u32)p->x90; i++) {
         obj = p->x88[i];
-        if (fn_802cd17c(obj->v0(), name + 0x172) == 0) found = obj;
+        if (strcmp(obj->v0(), name + 0x172) == 0) found = obj;
     }
     if (p->x90 != 0) fn_80044034(p->x84, (u8)p->x90, p->x88);
     p->x84->x558 = found;

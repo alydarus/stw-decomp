@@ -23,7 +23,7 @@ extern R D_80307250[4];
 extern int sda_m6630;
 extern f32 sda2_m3f80;
 extern f32 fn_80206100(void *);
-extern void fn_8021754c(Em *, V3 *, f32);
+extern void FUN_8021754c(Em *, V3 *, f32);
 extern void fn_802175c4(Em *);
 extern void fn_802176a8(Em *, V3 *, f32);
 static inline Em *emitters(T *t) { return t->em; }
@@ -52,7 +52,7 @@ void fn_802159dc(T *t, V4 b) {
                     p.y = y;
                     p.z = z;
                     p.x = px;
-                    fn_8021754c(e, (V3 *)&p, 1.5f);
+                    FUN_8021754c(e, (V3 *)&p, 1.5f);
                 }
             } else if (hi > y) {
                 fn_802175c4(e);
@@ -84,7 +84,7 @@ void fn_802159dc(T *t, V4 b) {
                 if (*pf != sda2_m3f80) {
                     V4 p;
                     set3(&p, t->x40, *pf, t->x48);
-                    fn_8021754c(e2, (V3 *)&p, 1.5f);
+                    FUN_8021754c(e2, (V3 *)&p, 1.5f);
                 }
             } else if (x < *pf) {
                 fn_802175c4(e2);

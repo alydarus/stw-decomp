@@ -22,7 +22,7 @@ struct Entry_8023b950 {
 };
 
 u8 fn_8023a098(Entry_8023b950 *entry, int enabled, f32 dt);
-void fn_8023b9e8(Pool *pool, s32 *index);
+void CL_8023b9e8(Pool *pool, s32 *index);
 
 void fn_8023b81c(Pool *pool, int enabled, f32 dt)
 {
@@ -31,7 +31,7 @@ void fn_8023b81c(Pool *pool, int enabled, f32 dt)
     for (i = 0; i < pool->count; i++) {
         if (fn_8023a098(pool->active[i], enabled, dt)) {
             s32 index = pool->active[i]->index;
-            fn_8023b9e8(pool, &index);
+            CL_8023b9e8(pool, &index);
             if (i != pool->count - 1) {
                 i--;
             }

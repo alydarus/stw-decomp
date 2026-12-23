@@ -25,11 +25,11 @@ typedef struct {
 extern char *sda13_m7c18;
 extern char D_8033d5c8[0x40];
 extern char D_8030b2e8[0x200];
-extern int fn_802d2188(char *, char *);
+extern int stricmp(char *, char *);
 extern void fn_80242250(char *, int, Sprite *);
-extern void fn_802c2f6c(void *, void *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
-extern void *fn_802c3214(void *, char *, void *, int, u32);
+extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_80242af8(void *, int, char *, Sprite *);
 extern void fn_802436c4(void);
@@ -47,7 +47,7 @@ void fn_80242578(Pool *pool, int amount, const SpriteArray *sprites) {
     i = 0;
     name = &sda13_m7c18;
     for (; i < spriteCount; i++) {
-        if (fn_802d2188(entries[i].name, *name) == 0) {
+        if (stricmp(entries[i].name, *name) == 0) {
             Sprite *from = &sprites->entries[i];
             pool->sprite.x0 = from->x0;
             pool->sprite.name = from->name;
@@ -66,12 +66,12 @@ void fn_80242578(Pool *pool, int amount, const SpriteArray *sprites) {
     pool->capacity = amount;
     itemCount = pool->capacity;
     if (pool->items) {
-        fn_802c2f6c(pool->items, fn_8024377c);
+        __destroy_new_array(pool->items, fn_8024377c);
         pool->items = 0;
     }
     if (itemCount) {
         void *memory = fn_80268b30(itemCount * 0x1a78 + 0x10, D_8033d5c8, D_8030b2e8 + 0x17c, 0x38, 4);
-        pool->items = fn_802c3214(memory, (char *)fn_802436c4, fn_8024377c, 0x1a78, itemCount);
+        pool->items = __construct_new_array(memory, (char *)fn_802436c4, fn_8024377c, 0x1a78, itemCount);
     }
     pointerCount = pool->capacity;
     if (pool->active) {

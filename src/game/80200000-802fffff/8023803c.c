@@ -9,8 +9,8 @@ typedef struct { char p[0xc]; L *xc[1]; } T;
 typedef struct { char p[0x188]; T *skeleton; } C;
 typedef struct { char p[0x54]; V4 x54; V4 x64; char p74[0x88 - 0x74]; float x88; float x8c; } S;
 typedef struct { char p[4]; C *x4; char p8[8]; S *x10; char p14[0x28 - 0x14]; V4 x28; int x38; } O;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -42,7 +42,7 @@ void fn_8023803c(O *o) {
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = o->x4->skeleton->xc[o->x38]->x40;
-    c = (float)fn_802d17a8(a);
-    s = (float)fn_802d1d10(a);
+    c = (float)cos(a);
+    s = (float)sin(a);
     addrot(&o->x28, &v, c, s);
 }

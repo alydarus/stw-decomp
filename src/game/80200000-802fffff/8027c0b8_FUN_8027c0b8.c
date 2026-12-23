@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 extern char D_8027C16C[];
 extern char D_8027C130[];
-M2C_UNK fn_802c3060();
+M2C_UNK __construct_array();
 
 char *fn_8027c0b8(char *arg0) {
     f32 temp_f1;
 
-    fn_802c3060(arg0 + 0x170, ((s32)D_8027C16C), ((s32)D_8027C130), 0x20, 0x50);
+    __construct_array(arg0 + 0x170, ((s32)D_8027C16C), ((s32)D_8027C130), 0x20, 0x50);
     temp_f1 = (0.0f);
     M2C_FIELD(arg0, f32 *, 0xB74) = temp_f1;
     M2C_FIELD(arg0, f32 *, 0xB78) = temp_f1;

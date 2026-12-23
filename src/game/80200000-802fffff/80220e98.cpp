@@ -97,19 +97,19 @@ extern int sda_m744c;           /* current TEV mode */
 extern int sda_m7458;
 extern f32 sda_m7c70, sda_m7c6c; /* fade start / end, in sprite sizes */
 extern "C" {
-double fn_802d17a8(double);
-double fn_802d1d10(double);
-void fn_802b9b44(int obj, int map);
+double cos(double);
+double sin(double);
+void GXLoadTexObj(int obj, int map);
 void fn_8007d4b0(int);
 void fn_8007df54(int mode);
 void RenderState_apply(int pal);
-void fn_802b806c(int);
-void fn_802bb050(int);
-void fn_802bb01c(int, int, int);
-void fn_802ba9a4(int, int, int, int, int);
-void fn_802bb5a0(M44 *m, int id);
-void fn_802bb5f0(M44 *m, int id);
-void fn_802b7e4c(int prim, int fmt, int n);
+void GXSetCullMode(int);
+void GXSetZCompLoc(int);
+void GXSetZMode(int, int, int);
+void GXSetAlphaCompare(int, int, int, int, int);
+void GXLoadPosMtxImm(M44 *m, int id);
+void GXLoadNrmMtxImm(M44 *m, int id);
+void GXBegin(int prim, int fmt, int n);
 }
 void fn_80221a14(f32 *a, f32 *b);   /* swap */
 static inline M44 Inverse(const M44 &o) {
@@ -174,8 +174,8 @@ extern "C" void fn_80220e98(Pg *pg) {
         tabok.done = 1;
         for (i = 0; i < 256; i++) {
             f32 t = (2.0f * (f32)i * 3.1415927f) / 256.0f;
-            D_803e2640[i] = (f32)fn_802d1d10(t);
-            D_803e2a40[i] = (f32)fn_802d17a8(t);
+            D_803e2640[i] = (f32)sin(t);
+            D_803e2a40[i] = (f32)cos(t);
         }
     }
     n = 0;
@@ -187,7 +187,7 @@ extern "C" void fn_80220e98(Pg *pg) {
         u32 obj = D_803662e4[pg->tex].obj;
         if (obj != sda_m6550) {
             sda_m6550 = obj;
-            fn_802b9b44(obj, 6);
+            GXLoadTexObj(obj, 6);
         }
     }
     if ((u32)pg->tex < sda_m6548 || (u32)pg->tex > sda_m7c64) return;
@@ -195,10 +195,10 @@ extern "C" void fn_80220e98(Pg *pg) {
     else tevmode(3);
     RenderState_apply(D_803662e4[pg->tex].pal);
     sda_m7458 = 0;
-    fn_802b806c(0);
-    fn_802bb050(0);
-    fn_802bb01c(1, 3, 0);
-    fn_802ba9a4(6, 1, 0, 7, 0);
+    GXSetCullMode(0);
+    GXSetZCompLoc(0);
+    GXSetZMode(1, 3, 0);
+    GXSetAlphaCompare(6, 1, 0, 7, 0);
     if (pg->screen) {
         static Ident ident;
         c = ident;
@@ -208,12 +208,12 @@ extern "C" void fn_80220e98(Pg *pg) {
         /* billboard: inverse camera rotation, no translation */
         c = Inverse(D_803848a8);
         c.ClearTrans();
-        fn_802bb5a0(&D_803848a8, 0);
-        fn_802bb5f0(&D_803848a8, 0);
+        GXLoadPosMtxImm(&D_803848a8, 0);
+        GXLoadNrmMtxImm(&D_803848a8, 0);
     }
     if (D_803a64dc.off) return;
     Cam *cam = &D_803849c8;
-    fn_802b7e4c(0x80, 0, (n & 0x3fff) << 2);
+    GXBegin(0x80, 0, (n & 0x3fff) << 2);
     for (i = 0, k = 0; k < n; i++) {
         if (!(pg->v[i].Height() & 0x8000)) {
             u8 r = pg->rot[i];

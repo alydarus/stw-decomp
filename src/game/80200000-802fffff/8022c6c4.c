@@ -21,7 +21,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_8003f838(void);
 extern void fn_80192058(V4 *, Hl *, int, int);
 void fn_8022c6c4(O *o, const In *s) {
@@ -34,7 +34,7 @@ void fn_8022c6c4(O *o, const In *s) {
         h->n = 1;
         {
             u16 n = h->n;
-            h->x4 = fn_802c3214(fn_80268b30(n * 0xc + 0x10, D_8033b2a0, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f838, 0, 0xc, n);
+            h->x4 = __construct_new_array(fn_80268b30(n * 0xc + 0x10, D_8033b2a0, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f838, 0, 0xc, n);
         }
         h->x8 = fn_80268b30(h->n * 2, D_8033b2a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (i = 0; i < h->n; i++) {

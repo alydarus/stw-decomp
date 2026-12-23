@@ -31,7 +31,7 @@ typedef struct {
     ReadBuffer readBuffer[10];
 } MoviePlayer;
 extern MoviePlayer D_80455800;
-extern int fn_8029e9d8(void *file, void *addr, long length, long offset, void (*callback)(long, void *), int prio);
+extern int DVDReadAsyncPrio(void *file, void *addr, long length, long offset, void (*callback)(long, void *), int prio);
 
 void fn_8028a0d4(long result, void *file)
 {
@@ -55,7 +55,7 @@ void fn_8028a0d4(long result, void *file)
             D_80455800.readSize = D_80455800.firstFrameSize;
         }
         D_80455800.reading = 1;
-        if (fn_8029e9d8(D_80455800.file, D_80455800.readBuffer[D_80455800.readIndex].ptr, D_80455800.readSize, D_80455800.readOffset, fn_8028a0d4, 2) != 1) {
+        if (DVDReadAsyncPrio(D_80455800.file, D_80455800.readBuffer[D_80455800.readIndex].ptr, D_80455800.readSize, D_80455800.readOffset, fn_8028a0d4, 2) != 1) {
             D_80455800.reading = 0;
             D_80455800.dvdError = 1;
         }

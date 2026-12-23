@@ -32,10 +32,10 @@ extern u8 D_804559a0[];
 extern int sda13_m60a0;
 void memset(void *, int, u32);
 void memcpy(void *, void *, u32);
-int fn_8029e6c8(void *, G *);
+int DVDOpen(void *, G *);
 int fn_80006b84(G *, void *, int, int);
-void fn_8029e790(G *);
-int fn_802cd17c(const char *, const char *);
+void DVDClose(G *);
+int strcmp(const char *, const char *);
 int fn_80289b50(void *file) {
     int off;
     u32 i;
@@ -43,23 +43,23 @@ int fn_80289b50(void *file) {
     if (D_80455800.wa0 != 0) return 0;
     memset(D_80455800.x80, 0, 0xc);
     memset(D_80455800.x8c, 0, 0x10);
-    if (fn_8029e6c8(file, &D_80455800) == 0) return 0;
+    if (DVDOpen(file, &D_80455800) == 0) return 0;
     if (fn_80006b84(&D_80455800, D_804559a0, 0x40, 0) < 0) {
-        fn_8029e790(&D_80455800);
+        DVDClose(&D_80455800);
         return 0;
     }
     memcpy(D_80455800.x3c, D_804559a0, 0x30);
-    if (fn_802cd17c(D_80455800.x3c, "THP") != 0) {
-        fn_8029e790(&D_80455800);
+    if (strcmp(D_80455800.x3c, "THP") != 0) {
+        DVDClose(&D_80455800);
         return 0;
     }
     if (D_80455800.x40 != 0x11000) {
-        fn_8029e790(&D_80455800);
+        DVDClose(&D_80455800);
         return 0;
     }
     off = D_80455800.x5c;
     if (fn_80006b84(&D_80455800, D_804559a0, 0x20, off) < 0) {
-        fn_8029e790(&D_80455800);
+        DVDClose(&D_80455800);
         return 0;
     }
     memcpy(&D_80455800.h6c, D_804559a0, 0x14);
@@ -69,7 +69,7 @@ int fn_80289b50(void *file) {
         switch (D_80455800.h6c.kind[i]) {
         case 0:
             if (fn_80006b84(&D_80455800, D_804559a0, 0x20, off) < 0) {
-                fn_8029e790(&D_80455800);
+                DVDClose(&D_80455800);
                 return 0;
             }
             memcpy(D_80455800.x80, D_804559a0, 0xc);
@@ -77,7 +77,7 @@ int fn_80289b50(void *file) {
             break;
         case 1:
             if (fn_80006b84(&D_80455800, D_804559a0, 0x20, off) < 0) {
-                fn_8029e790(&D_80455800);
+                DVDClose(&D_80455800);
                 return 0;
             }
             memcpy(D_80455800.x8c, D_804559a0, 0x10);

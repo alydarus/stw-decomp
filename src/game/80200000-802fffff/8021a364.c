@@ -1,12 +1,12 @@
 /* 8021a364 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8021a364 */
 #include "match/ctx.h"
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 float *fn_8021a364(float *m, float a) {
     float c, s;
     int i;
-    c = fn_802d17a8(a);
-    s = fn_802d1d10(a);
+    c = cos(a);
+    s = sin(a);
     for (i = 0; i < 4; i++) {
         float x = m[i];
         m[i] = x * c + s * *(float *)((char *)m + i * 4 + 0x20);

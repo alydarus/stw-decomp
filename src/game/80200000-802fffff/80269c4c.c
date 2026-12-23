@@ -17,7 +17,7 @@ extern void fn_8007bad8(const char *, ...);
 extern int fn_8003b7d8(int, short);
 extern void *fn_80268b30(u32, void *, char *, int, int);
 extern N *__ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(void *, int, int, int, int, int, int, float, int, int);
-extern void fn_80172114(X *, N *);
+extern void EntityZone_add_entity(X *, N *);
 extern void fn_8002ecd4(N *, char *, char *);
 N *fn(M *m, D **pd) {
     D *d = *pd;
@@ -35,7 +35,7 @@ N *fn(M *m, D **pd) {
     n = (N *)fn_80268b30(0x78, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->x74 != 0), d->x78, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->x84 != 0), d->x18, d->x8c, a88);
     n->x50 = d->x3c;
-    fn_80172114(x, n);
+    EntityZone_add_entity(x, n);
     fn_8002ecd4(n, d->x40, d->x58);
     return n;
 }

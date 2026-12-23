@@ -12,12 +12,12 @@ struct Band {
 };
 extern char D_8030c8d0[];
 extern char D_8035b330[];
-extern "C" int fn_802c9f14(char *, const char *, ...);
+extern "C" int sprintf(char *, const char *, ...);
 extern "C" void *fn_8006a260(void *, char *, int);
 extern "C" void *fn_802583b4(Band *band) {
     char buf[0x40];
     if (band->clonerSpawner == 0) {
-        fn_802c9f14(buf, D_8030c8d0 + 0x18a, band->leader->v0());
+        sprintf(buf, D_8030c8d0 + 0x18a, band->leader->v0());
         band->clonerSpawner = fn_8006a260(D_8035b330, buf, 1);
     }
     return band->clonerSpawner;

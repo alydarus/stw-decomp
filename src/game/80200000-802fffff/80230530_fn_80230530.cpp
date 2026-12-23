@@ -49,31 +49,31 @@ extern Ranges sda_m70d8;
 extern Mgr *D_804792c0;
 extern Table D_8038d280;
 extern "C" u8 fn_800665b0(const O *o);
-extern "C" void FUN_800dc870(Ranges *r, int first, int n);
-extern "C" void FUN_800dc820(Ranges *r, int first, int n);
+extern "C" void fn_800dc870(Ranges *r, int first, int n);
+extern "C" void fn_800dc820(Ranges *r, int first, int n);
 extern "C" void fn_80213304(Handles *h, int idx);
-extern "C" void FUN_800d8e54(Entry *e, int arg);
-extern "C" void FUN_800d906c(Entry *e);
+extern "C" void fn_800d8e54(Entry *e, int arg);
+extern "C" void fn_800d906c(Entry *e);
 
 inline void Table::start(int i, int arg) {
     Entry *e = &x0[i];
-    FUN_800d8e54(e, arg);
+    fn_800d8e54(e, arg);
     e->x20 = (int)(e->x24 / 0.1f);
-    FUN_800d906c(e);
+    fn_800d906c(e);
 }
 
 inline void O::update_ranges() {
     if (fn_800665b0(this)) {
         if (xb8 == 0) {
-            FUN_800dc870(&sda_m70d8, x60, x64);
-            FUN_800dc820(&sda_m70d8, x68, x6c);
+            fn_800dc870(&sda_m70d8, x60, x64);
+            fn_800dc820(&sda_m70d8, x68, x6c);
         } else {
-            FUN_800dc820(&sda_m70d8, x60, x64);
-            FUN_800dc870(&sda_m70d8, x68, x6c);
+            fn_800dc820(&sda_m70d8, x60, x64);
+            fn_800dc870(&sda_m70d8, x68, x6c);
         }
     } else {
-        FUN_800dc820(&sda_m70d8, x68, x6c);
-        FUN_800dc820(&sda_m70d8, x60, x64);
+        fn_800dc820(&sda_m70d8, x68, x6c);
+        fn_800dc820(&sda_m70d8, x60, x64);
     }
 }
 

@@ -4,8 +4,8 @@ typedef struct { int w[3]; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
 extern char D_a_80340790[], D_b_8030ffc0[];
 void *fn_80268b30(int, char *, char *, int, int);
-void *fn_802c3214(void *, void *, void *, int, int);
-void fn_802c2f6c(void *, void *);
+void *__construct_new_array(void *, void *, void *, int, int);
+void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_80290e40(void);
 void fn_80290ee8(void);
@@ -17,12 +17,12 @@ void fn_802908c0(S *p, int cap) {
     p->n = 0;
     c = p->cap;
     if (p->items) {
-        fn_802c2f6c(p->items, fn_80290e40);
+        __destroy_new_array(p->items, fn_80290e40);
         p->items = 0;
     }
     if (c) {
         void *m = fn_80268b30(c * 0xc + 0x10, D_a_80340790, D_b_8030ffc0 + 0x172, 0x38, 4);
-        p->items = fn_802c3214(m, fn_80290ee8, fn_80290e40, 0xc, c);
+        p->items = __construct_new_array(m, fn_80290ee8, fn_80290e40, 0xc, c);
     }
     c = p->cap;
     if (p->arr) {

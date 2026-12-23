@@ -13,8 +13,8 @@ typedef struct {
     M44 x70;
     u8 xb0;
 } O;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern u8 fn_801796bc(O *);
 extern void fn_800808b8(void *, void *);
 static inline int rnd(float x) {
@@ -34,8 +34,8 @@ void fn_801794b4(O *o) {
     if (o->xb0 == 0) switch (fn_801796bc(o)) { case 0: {
         f32 a = 3.1415927f * ((f32)(o->x50 % 360) / 180.0f);
         f32 t = WRAP(a);
-        f32 s = fn_802d17a8(t);
-        f32 c = fn_802d1d10(t);
+        f32 s = cos(t);
+        f32 c = sin(t);
         M44 m;
         f32 x, y, z;
         f32 k0 = 0.0f, k1 = 1.0f;

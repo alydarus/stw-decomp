@@ -13,17 +13,17 @@ extern const K D_80306288[2];
 extern char D_80338a48[];
 extern void fn_80209f8c(void);
 extern void fn_8020a034(void);
-extern int fn_802d2188(int, char *);
-extern void fn_802c2f6c(void *, void *);
+extern int stricmp(int, char *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void *fn_802c3214(void *, void *, void *, int, u32);
+extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_80199d18(M *, L *);
 extern void fn_80199fd4(void *, M *);
 extern void fn_80208d98(void *, u8, void *, Rec *, float *);
 extern float D_803d84a0[256];
 extern const float sda2_m4294, sda2_m4290;
-extern double fn_802d1d10(double);
+extern double sin(double);
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
 "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4",
@@ -48,7 +48,7 @@ void fn_802086cc(O *o, u16 key, const Cfg *cfg) {
     L l;
     for (j = 0; j < 2; j++) {
         for (i = 0; i < cfg->n; i++) {
-            if (fn_802d2188(*(int *)((char *)cfg->recs + i * 0x1c + 4), D_80306288[j].name) == 0) {
+            if (stricmp(*(int *)((char *)cfg->recs + i * 0x1c + 4), D_80306288[j].name) == 0) {
                 Rec *r = (Rec *)((char *)cfg->recs + i * 0x1c);
                 Rec *t = (Rec *)((char *)o->slot + j * sizeof(Rec));
                 t->a0 = r->a0;
@@ -86,11 +86,11 @@ void fn_802086cc(O *o, u16 key, const Cfg *cfg) {
     }
     n = o->x4;
     if (o->x8) {
-        fn_802c2f6c(o->x8, fn_8020a034);
+        __destroy_new_array(o->x8, fn_8020a034);
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = fn_802c3214(fn_80268b30(n * 0x1308 + 0x10, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_80209f8c, fn_8020a034, 0x1308, n);
+        o->x8 = __construct_new_array(fn_80268b30(n * 0x1308 + 0x10, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_80209f8c, fn_8020a034, 0x1308, n);
     }
     n2 = o->x4;
     if (o->xc) {
@@ -115,7 +115,7 @@ void fn_802086cc(O *o, u16 key, const Cfg *cfg) {
         a = t / 6.2831855f;
         r = a >= 0.0f ? (int)(a + 0.5f) : (int)(a - 0.5f);
         a = t - 6.2831855f * (float)r;
-        D_803d84a0[q] = fn_802d1d10(a);
+        D_803d84a0[q] = sin(a);
     }
     if (m.q) {
         del(m.q);

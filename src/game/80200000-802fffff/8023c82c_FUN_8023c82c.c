@@ -26,7 +26,7 @@ extern struct EffectTable *sda13_m6a54;
 void fn_80193e28(struct EffectTable *effects, s32 *handle);
 void fn_80268d78(void *ptr);
 Slot *fn_8023cccc(Slot *slot, s16 flags);
-void fn_802c2f6c(void *block, Slot *(*destructor)(Slot *, s16));
+void __destroy_new_array(void *block, Slot *(*destructor)(Slot *, s16));
 
 void fn_8023c82c(Table *table)
 {
@@ -40,7 +40,7 @@ void fn_8023c82c(Table *table)
     }
     table->count = 0;
     if (table->slots != NULL) {
-        fn_802c2f6c(table->slots, fn_8023cccc);
+        __destroy_new_array(table->slots, fn_8023cccc);
         table->slots = NULL;
     }
     if (table->active != NULL) {

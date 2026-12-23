@@ -25,7 +25,7 @@ extern char *sda13_m69c0;
 extern void *sda13_m6a54;
 void fn_80197438(void *, void *);
 void fn_80197c34(void *, void *);
-int fn_80281a38(void *, const V4 *, int, u8);
+int FUN_80281a38(void *, const V4 *, int, u8);
 void fn_80215534(Fader *);
 u8 fn_80215548(Fader *, f32);
 u8 fn_802157e0(Fader *, f32, u8);
@@ -74,7 +74,7 @@ u8 fn_80215300(Fader *f, u8 arg, f32 dt)
             fn_80197438(sda13_m6a54, &f->x40);
             for (i = 0; i < 2; i++)
                 fn_80197c34(sda13_m6a54, &f->x40);
-            fn_80281a38(sys + 0x178, &f->x40, 2, 1);
+            FUN_80281a38(sys + 0x178, &f->x40, 2, 1);
             fn_80215534(f);
             f->state = 5;
         }

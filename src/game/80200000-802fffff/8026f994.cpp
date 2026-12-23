@@ -24,7 +24,7 @@ extern char D_8033e328[];
 extern char D_8030daf8[];
 void *fn_80268b30(u32, char *, char *, int, int);
 O *__ct__13Ent_BALLISTA3Fv(void *);
-int fn_802d2188(char *, u32);
+int stricmp(char *, u32);
 void fn_8018f648(O *, Desc *);
 void fn_801cfc58(O *, u32, u32);
 }
@@ -63,7 +63,7 @@ extern "C" O *fn_8026f994(A *a, B *b) {
         d.xa0 = r->xd0;
         d.xa4 = 0;
         d.xb0 = 0;
-        if (fn_802d2188(D_8030daf8 + 0x22d, a->x3c + r->x60)) {
+        if (stricmp(D_8030daf8 + 0x22d, a->x3c + r->x60)) {
             d.xa4 = 1;
             d.xa8 = a->x3c + r->x60;
             d.xac = r->x64;

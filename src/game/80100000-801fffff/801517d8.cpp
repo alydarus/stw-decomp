@@ -109,9 +109,9 @@ void fn_8005ab3c(int *, int, M44 *, M44 *);
 f32 fn_80012ad0(f32 *);
 f32 fn_80206100(int *);
 u16 fn_80206120(int *, int);
-double fn_802d17a8(double);
+double cos(double);
 
-double fn_802d1d10(double);
+double sin(double);
 void fn_8006a8f0(DB3 *, A *, V4 *, int, int, int, int, int, V4 *);
 void fn_80247450(f32, void *, A *, int);
 }
@@ -134,8 +134,8 @@ static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
 }
 static inline float wrap(float n) { return n - 6.2831855f * (float)rnd(n / 6.2831855f); }
-static inline float Cos(float a) { return (float)fn_802d17a8(a); }
-static inline float Sin(float a) { return (float)fn_802d1d10(a); }
+static inline float Cos(float a) { return (float)cos(a); }
+static inline float Sin(float a) { return (float)sin(a); }
 static inline void rotY(V4 *v, float ang) {
     float x = v->x;
     float c = Cos(ang);

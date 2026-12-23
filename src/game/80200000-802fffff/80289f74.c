@@ -9,7 +9,7 @@ typedef struct {
 } G;
 extern G D_80455800;
 #define AL(x) (((x) + 0x1f) & ~0x1f)
-void fn_80295c44(void *, u32);
+void DCInvalidateRange(void *, u32);
 int fn_80289f74(u8 *buf) {
     if (D_80455800.wa0 != 0 && D_80455800.ba4 == 0) {
         u32 n, a, b;
@@ -20,13 +20,13 @@ int fn_80289f74(u8 *buf) {
         n = D_80455800.w80 * D_80455800.w84;
         a = AL(n);
         b = AL(n >> 2);
-        fn_80295c44(buf, a);
+        DCInvalidateRange(buf, a);
         p = buf + a;
         D_80455800.w150 = p;
-        fn_80295c44(p, b);
+        DCInvalidateRange(p, b);
         p += b;
         D_80455800.w154 = p;
-        fn_80295c44(p, b);
+        DCInvalidateRange(p, b);
         p += b;
         for (i = 0; i < 10; i++) {
             D_80455800.e1[i].a = p;

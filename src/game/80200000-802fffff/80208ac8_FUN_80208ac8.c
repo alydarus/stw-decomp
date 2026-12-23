@@ -9,7 +9,7 @@ typedef struct S80208ac8 {
 } S80208ac8;
 extern char D_8020A034[];
 s32 fn_80268d78(s32);
-s32 fn_802c2f6c(M2C_UNK, s32);
+s32 __destroy_new_array(M2C_UNK, s32);
 M2C_UNK fn_80199f24(char *);
 
 void fn_80208ac8(S80208ac8 *arg0) {
@@ -19,7 +19,7 @@ void fn_80208ac8(S80208ac8 *arg0) {
 
     temp_r3 = arg0->x8;
     if (temp_r3 != 0U) {
-        fn_802c2f6c((s32) temp_r3, ((s32)D_8020A034));
+        __destroy_new_array((s32) temp_r3, ((s32)D_8020A034));
         arg0->x8 = 0U;
     }
     temp_r3_2 = arg0->xc;

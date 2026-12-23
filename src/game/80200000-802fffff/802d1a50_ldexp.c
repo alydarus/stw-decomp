@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 #define __HI(x) *(int *)&x
 #define __LO(x) *(1 + (int *)&x)
-extern double fn_802d1780(double, double);
+extern double copysign(double, double);
 static const double two54 = 1.80143985094819840000e+16, twom54 = 5.55111512312578270212e-17, huge = 1.0e+300, tiny = 1.0e-300;
 static inline int __fpclassifyd(double x) {
     switch (__HI(x) & 0x7ff00000) {
@@ -33,14 +33,14 @@ double ldexp(double x, int n) {
     }
     if (k == 0x7ff) return x + x;
     k = k + n;
-    if (k > 0x7fe) return huge * fn_802d1780(huge, x);
+    if (k > 0x7fe) return huge * copysign(huge, x);
     if (k > 0) {
         __HI(x) = (hx & 0x800fffff) | (k << 20);
         return x;
     }
     if (k <= -54)
-        if (n > 50000) return huge * fn_802d1780(huge, x);
-        else return tiny * fn_802d1780(tiny, x);
+        if (n > 50000) return huge * copysign(huge, x);
+        else return tiny * copysign(tiny, x);
     k += 54;
     __HI(x) = (hx & 0x800fffff) | (k << 20);
     return x * twom54;

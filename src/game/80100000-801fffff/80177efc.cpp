@@ -22,7 +22,7 @@ struct O {
 };
 extern "C" char D_80314708[], D_80316cf0[], D_8032e05c[], D_80316cc4[], D_80316cd0[];
 extern "C" void fn_8005aec0(void *);
-extern "C" void fn_802c3060(void *, void (*)(void *), int, int, int);
+extern "C" void __construct_array(void *, void (*)(void *), int, int, int);
 extern "C" O *fn_80177efc(O *o) {
     int i;
     o->vt = D_80314708;
@@ -47,8 +47,8 @@ extern "C" O *fn_80177efc(O *o) {
     o->d.c[1] = 0xff;
     o->d.c[2] = 0xff;
     o->d.c[3] = 0xff;
-    fn_802c3060(o->xb4, fn_8005aec0, 0, 0x10, 3);
-    fn_802c3060(o->xe4, fn_8005aec0, 0, 0x10, 3);
+    __construct_array(o->xb4, fn_8005aec0, 0, 0x10, 3);
+    __construct_array(o->xe4, fn_8005aec0, 0, 0x10, 3);
     o->x12c = 0;
     o->x130 = 0;
     o->f134.a0 = 0;

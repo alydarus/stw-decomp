@@ -34,10 +34,10 @@ void fn_80267e38(Stream *, int, int);
 void fn_8026488c(Voice *, int);
 void fn_802647ec(Voice *);
 void fn_80264100(Voice *);
-int fn_80297d50(void);          /* OSDisableInterrupts */
-void fn_80297d78(int);          /* OSRestoreInterrupts */
-void fn_8029c75c(void *);       /* AXARTRemoveSound */
-void fn_802a8338(AxVoice *);    /* AXFreeVoice */
+int OSDisableInterrupts(void);          /* OSDisableInterrupts */
+void OSRestoreInterrupts(int);          /* OSRestoreInterrupts */
+void AXARTRemoveSound(void *);       /* AXARTRemoveSound */
+void AXFreeVoice(AxVoice *);    /* AXFreeVoice */
 void fn_802643a0(void);
 }
 Stream D_80449aa0[1];
@@ -47,13 +47,13 @@ Voice D_80449e64[0x18];
 static inline float Abs(float f) { return (float)__fabs(f); }
 /* the same block is in 8026488c */
 static inline void stop(Voice *v) {
-    int lock = fn_80297d50();
+    int lock = OSDisableInterrupts();
     if (v->ax) {
-        fn_8029c75c(v->sound);
-        fn_802a8338(v->ax);
+        AXARTRemoveSound(v->sound);
+        AXFreeVoice(v->ax);
         v->ax = 0;
     }
-    fn_80297d78(lock);
+    OSRestoreInterrupts(lock);
 }
 static inline void countdown(Stream *s, int positional) {
     if (s->delay) {
@@ -98,30 +98,30 @@ void fn_802643a0(void) {
         countdown(&D_80449aa0[i], 0);
         if (D_80449aa0[i].delay == 0) {
             fade(&D_80449aa0[i]);
-            int lock = fn_80297d50();
+            int lock = OSDisableInterrupts();
             refresh2d(&D_80449aa0[i], scale);
-            fn_80297d78(lock);
+            OSRestoreInterrupts(lock);
         }
     }
     for (unsigned int i = 0; i < 2; i++) {
         countdown(&D_80449b2c[i], 1);
         if (D_80449b2c[i].delay == 0) {
             fade(&D_80449b2c[i]);
-            int lock = fn_80297d50();
+            int lock = OSDisableInterrupts();
             refresh3d(&D_80449b2c[i]);
-            fn_80297d78(lock);
+            OSRestoreInterrupts(lock);
         }
     }
     for (unsigned int i = 0; i < 4; i++) {
         countdown(&D_80449c44[i]);
-        int lock = fn_80297d50();
+        int lock = OSDisableInterrupts();
         refresh2d(&D_80449c44[i], scale);
-        fn_80297d78(lock);
+        OSRestoreInterrupts(lock);
     }
     for (unsigned int i = 0; i < 0x18; i++) {
         countdown(&D_80449e64[i]);
-        int lock = fn_80297d50();
+        int lock = OSDisableInterrupts();
         refresh3d(&D_80449e64[i]);
-        fn_80297d78(lock);
+        OSRestoreInterrupts(lock);
     }
 }

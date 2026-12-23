@@ -8,8 +8,8 @@ extern u32 sda_m61ac;
 extern u32 sda_m61a0;
 extern u32 sda_m619c;
 extern char sda_m6198;
-extern void fn_80296a30(const char *, ...);
-extern void fn_80296ab0(const char *, ...);
+extern void OSReport(const char *, ...);
+extern void OSPanic(const char *, ...);
 extern void fn_80268f30(void);
 extern void memset(void *, int, u32);
 inline static u32 rnd(u32 v, u32 a)
@@ -38,7 +38,7 @@ void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align)
     sda_m6198 = 1;
   }
   if (sda_m619c == 0x147)
-    fn_80296a30("Hello!");
+    OSReport("Hello!");
   for (i = 0; i < sda_m61ac; i++)
   {
     int r = rnd(D_8044e550[i] + 4, align);
@@ -59,8 +59,8 @@ void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align)
   if (i == 0xffffffff)
   {
     fn_80268f30();
-    fn_80296a30("Out of memory.");
-    fn_80296ab0("gc_memory_manager.cpp", 0xa9, "owihaweohfawe");
+    OSReport("Out of memory.");
+    OSPanic("gc_memory_manager.cpp", 0xa9, "owihaweohfawe");
     return 0;
   }
   {

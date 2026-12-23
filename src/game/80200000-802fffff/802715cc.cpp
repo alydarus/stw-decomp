@@ -11,12 +11,12 @@ extern "C" {
 extern char D_8033e328[], D_8030daf8[];
 void memset(void *, int, u32);
 void *fn_80268b30(u32, char *, const char *, int, int);
-char *fn_802cd314(char *, const char *);
+char *strcpy(char *, const char *);
 }
 struct Name {
     char text[0x32];
     void Clear() { memset(text, 0, 0x32); }
-    void Set(const char *s) { fn_802cd314(text, s); }
+    void Set(const char *s) { strcpy(text, s); }
 };
 struct Request {
     int x0;

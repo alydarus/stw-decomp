@@ -60,7 +60,7 @@ void fn_80172440(Entity *, int);
 void fn_8005fe0c(int, Vec4 *);
 void Entity_set_enabled(Entity *, int);
 Actor *fn_8005bf10(char *, int, Vec4 *);
-int fn_802cd17c(const char *, const char *);
+int strcmp(const char *, const char *);
 void fn_80044034(Actor *, s8, Item **);
 void fn_80044474(Actor *, Entity *, Vec4 *, ActorState *);
 void fn_80066f40(char *, int, Entity *);
@@ -85,7 +85,7 @@ static inline Item *FindUnnamed(Entity *e)
     found = 0;
     for (i = 0; i < e->itemCount; i++) {
         Item *item = e->items[i];
-        if (fn_802cd17c(item->name(), "") == 0) found = item;
+        if (strcmp(item->name(), "") == 0) found = item;
     }
     return found;
 }

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char D_803D837C[];
-int fn_800669d8(void);
+int FUN_800669d8(void);
 void fn_8020522c();
 /* field names are address names */
 struct Obj {
@@ -15,6 +15,6 @@ struct Obj {
 
 void fn_80234714(struct Obj *obj)
 {
-    if ((u8)fn_800669d8() != 0)
+    if ((u8)FUN_800669d8() != 0)
         fn_8020522c((int)D_803D837C, obj->v14, obj->v48, obj->v4);
 }

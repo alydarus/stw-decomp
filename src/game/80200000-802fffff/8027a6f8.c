@@ -11,11 +11,11 @@ extern char *sda13_m7b30;
 extern char D_8033f7a0[0x40];
 extern char D_8030e608[0x200];
 extern char D_dtor[0x40];
-extern int fn_802d2188(int, char *);
+extern int stricmp(int, char *);
 extern void fn_8027a39c(char *, int, u8 *);
-extern void fn_802c2f6c(void *, void *);
+extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
-extern void *fn_802c3214(void *, char *, void *, int, u32);
+extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
 extern void fn_8027ac78(void *, int, char *, u8 *);
 extern void fn_8027c0b8(void);
@@ -33,7 +33,7 @@ void fn_8027a6f8(O *o, int key, const Cfg *cfg) {
     i = 0;
     pn = &sda13_m7b30;
     for (; i < cnt; i++) {
-        if (fn_802d2188(recs[i].a4, *pn) == 0) {
+        if (stricmp(recs[i].a4, *pn) == 0) {
             Rec *r = &cfg->recs[i];
             o->x2c = r->a0;
             o->x30 = r->a4;
@@ -52,12 +52,12 @@ void fn_8027a6f8(O *o, int key, const Cfg *cfg) {
     o->x4 = key;
     n = o->x4;
     if (o->x8) {
-        fn_802c2f6c(o->x8, fn_8027c170);
+        __destroy_new_array(o->x8, fn_8027c170);
         o->x8 = 0;
     }
     if (n) {
         void *m = fn_80268b30(n * 0xbb4 + 0x10, D_8033f7a0, D_8030e608 + 0x181, 0x38, 4);
-        o->x8 = fn_802c3214(m, (char *)fn_8027c0b8, fn_8027c170, 0xbb4, n);
+        o->x8 = __construct_new_array(m, (char *)fn_8027c0b8, fn_8027c170, 0xbb4, n);
     }
     n2 = o->x4;
     if (o->xc) {

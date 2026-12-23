@@ -59,8 +59,8 @@ struct S { int dir; f32 step, left, turned, angle; unsigned char done; char p15[
 extern "C" float D_80360434[];
 extern "C" char D_803c2c18[];
 extern "C" float fn_80168450(void *, float, float);
-extern "C" double fn_802d17a8(double);
-extern "C" double fn_802d1d10(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -101,9 +101,9 @@ extern "C" void fn_80169488(S *o, const V3 *a, const V3 *b, V4 *out) {
         o->angle = wrap(o->angle, 6.2831855f);
         o->turned = (f32)o->dir * o->step + o->turned;
         o->left = o->left - o->step;
-        r.x = (f32)fn_802d1d10(o->angle);
+        r.x = (f32)sin(o->angle);
         r.y = 0.0f;
-        r.z = (f32)fn_802d17a8(o->angle);
+        r.z = (f32)cos(o->angle);
         o->x34->g(&r);
         o->x34->h(&r);
         {

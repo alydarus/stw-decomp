@@ -3,13 +3,13 @@
 typedef struct Sl { char p[0x18]; int st; char q[4]; } Sl;
 extern Sl tab_803d8a28[];
 extern int cnt;
-void fn_8020bba0(int, int);
+void FUN_8020bba0(int, int);
 int fn_8020bb0c(void) {
     int i;
     for (i = 0; i < cnt; i++) {
         if (tab_803d8a28[i].st == 3) {
             tab_803d8a28[i].st = 0;
-            fn_8020bba0(i, tab_803d8a28[i].st);
+            FUN_8020bba0(i, tab_803d8a28[i].st);
             return i;
         }
     }

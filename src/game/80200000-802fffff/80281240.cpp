@@ -19,8 +19,8 @@ void fn_80071118(void *, V4 *, V4 *);
 void fn_80197280(void *, V4 *, V4 *);
 void fn_801972ac(void *, V4 *, V4 *);
 void fn_801972d8(void *, V4 *, V4 *);
-double fn_802d17a8(double);
-double fn_802d1d10(double);
+double cos(double);
+double sin(double);
 u8 fn_80281240(Ring *p, int id, f32 dt);
 }
 struct V3 { f32 x, y, z; };
@@ -64,8 +64,8 @@ u8 fn_80281240(Ring *p, int id, f32 dt) {
                 vel.y = 30.0f * (vel.y * (vel.y * (vel.y * (vel.y * vel.y))));
                 vel.z = 0.06f * (f32)p->idx * (f32)p->idx;
                 f32 x = vel.x;
-                f32 c = fn_802d17a8(ang);
-                f32 s = fn_802d1d10(ang);
+                f32 c = cos(ang);
+                f32 s = sin(ang);
                 vel.x = vel.x * c + vel.z * s;
                 vel.z = x * -s + vel.z * c;
                 V3 *q = &p->def->pts[first + i];

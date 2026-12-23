@@ -6,16 +6,16 @@
 typedef struct EntCount { EntBase base; u8 x14[0x28 - 0x14]; s32 x28; s32 x2c; } EntCount;
 void fn_800666ac(EntCount *);
 void fn_800668a0(EntCount *);
-u8 fn_800669d8(EntCount *);
-void fn_801766c4(EntCount *);
+u8 FUN_800669d8(EntCount *);
+void FUN_801766c4(EntCount *);
 void fn_801765f0(EntCount *e) {
     s32 n;
-    if ((fn_800669d8(e) != 0) && (n = e->x2c - 1, e->x2c = n, ((n == 0) != 0))) {
+    if ((FUN_800669d8(e) != 0) && (n = e->x2c - 1, e->x2c = n, ((n == 0) != 0))) {
         fn_800666ac(e);
         if (e->x28 == 1) {
             fn_800668a0(e);
             return;
         }
-        fn_801766c4(e);
+        FUN_801766c4(e);
     }
 }

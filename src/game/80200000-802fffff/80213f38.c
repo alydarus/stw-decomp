@@ -4,8 +4,8 @@ typedef struct { float m[4][4]; } M44;
 typedef struct { int x0; int x4; int x8; void **xc; } O;
 extern float sda_m65c0;
 extern M44 D_803dfa6c;
-extern double fn_802d17a8(double);
-extern double fn_802d1d10(double);
+extern double cos(double);
+extern double sin(double);
 extern void fn_802137b0(void *, M44 *);
 static inline int rndi(float f) {
     if (f >= 0.0f) return 0.5f + f;
@@ -18,8 +18,8 @@ void fn_80213f38(O *o, float d) {
     a = sda_m65c0 - 6.2831855f * d;
     a = a - 6.2831855f * rndi(a / 6.2831855f);
     sda_m65c0 = a;
-    s = fn_802d17a8(a);
-    c = fn_802d1d10(a);
+    s = cos(a);
+    c = sin(a);
     D_803dfa6c.m[0][0] = s;
     D_803dfa6c.m[1][0] = c;
     D_803dfa6c.m[0][1] = -c;

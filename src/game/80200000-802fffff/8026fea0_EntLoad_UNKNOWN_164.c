@@ -20,7 +20,7 @@ extern char D_8033E328[];
 s32 fn_8002ecd4(s32, s32, s32);
 s32 __ct__23Ent_ACT_CIVILIAN_PATROLFv(s32);
 s32 fn_80030554(s32, s32, s32, s32);
-s32 fn_80172114(s32, s32);
+s32 EntityZone_add_entity(s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 s32 fn_8026fea0(S8026fea0 *arg0, S8026fea0b **arg1) {
     s32 var_r31;
@@ -33,7 +33,7 @@ s32 fn_8026fea0(S8026fea0 *arg0, S8026fea0b **arg1) {
     }
     fn_80030554(var_r31, temp_r30->x70, temp_r30->x78, temp_r30->x74);
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) temp_r30->x3c;
-    fn_80172114((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
+    EntityZone_add_entity((*(s32 *)((arg0->xc + (temp_r30->x38 * 4)))), var_r31);
     fn_8002ecd4(var_r31, (s32) (temp_r30->x40), (s32) (temp_r30->x58));
     return var_r31;
 }

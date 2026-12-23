@@ -8,10 +8,10 @@ typedef struct S8020e9fc {
     char *x8;
     char *xc;
 } S8020e9fc;
-void fn_8020ecbc(int);
+void idx_8020ecbc(int);
 void fn_8020e9fc(S8020e9fc *p) {
     u8 i; u8 j;
-    for (i = 0; i < p->x5; i++) fn_8020ecbc(((int *)p->xc)[i]);
+    for (i = 0; i < p->x5; i++) idx_8020ecbc(((int *)p->xc)[i]);
     for (j = 0; j < p->x4; j++) ((char **)p->xc)[j] = p->x8 + j * 0x48;
     p->x5 = 0;
 }
