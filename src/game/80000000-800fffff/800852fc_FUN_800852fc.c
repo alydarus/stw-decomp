@@ -1,5 +1,12 @@
-/* FUN_800852fc @ 800852fc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* FUN_800852fc @ 800852fc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
+/* 80084eb0 ends the search on this test. 80085488 appends +0x66 last. */
 #include "match/ctx.h"
-s32 fn_800852fc(void *arg0, s16 arg1) {
-    return M2C_FIELD(arg0, s16 *, 0x66) == arg1;
+
+typedef struct Path {
+    char p0[0x66];
+    s16 goal_node;
+} Path;
+
+s32 fn_800852fc(Path *path, s16 node) {
+    return path->goal_node == node;
 }

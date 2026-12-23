@@ -1,40 +1,41 @@
-/* 800863cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800863cc */
+/* fn_800863cc @ 800863cc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800863cc; polished by gama20000 (AI-generated: Gemini Carbon, GPT-6.3 Astra) */
+/* 8005e4bc tests the same unsigned count at +0x3c before 8005eb14 calls 80085eb8. 80070500 walks +0x30 and +0x38. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct V3 { float x, y, z; } V3;
 typedef struct P4 { float x, y, z, w; } P4;
-typedef struct Obj {
+typedef struct HullSet {
     char p0[8];
-    V3 mn;
+    V3 max;
     char p14[4];
-    V3 mx;
+    V3 min;
     char p24[4];
-    u16 *x28;
+    u16 *lists;
     char p2c[4];
-    u16 *x30;
+    u16 *hulls;
     char p34[4];
-    P4 *x38;
-    u32 x3c;
-} Obj;
-void fn_800b71bc(P4 *);
+    P4 *planes;
+    u32 count;
+} HullSet;
+int fn_800b71bc(const void *);
 
-static inline u8 boxhit(const Obj *o, const V3 *p, const V3 *d, float t) {
+static inline u8 boxhit(const HullSet *o, const V3 *p, const V3 *d, float t) {
     if (0.0f == t) {
-        if (p->y > o->mn.y && p->y + d->y > o->mn.y) return 0;
-        if (p->z > o->mn.z && p->z + d->z > o->mn.z) return 0;
-        if (p->x > o->mn.x && p->x + d->x > o->mn.x) return 0;
-        if (p->z < o->mx.z && p->z + d->z < o->mx.z) return 0;
-        if (p->x < o->mx.x && p->x + d->x < o->mx.x) return 0;
-        if (p->y < o->mx.y && p->y + d->y < o->mx.y) return 0;
+        if (p->y > o->max.y && p->y + d->y > o->max.y) return 0;
+        if (p->z > o->max.z && p->z + d->z > o->max.z) return 0;
+        if (p->x > o->max.x && p->x + d->x > o->max.x) return 0;
+        if (p->z < o->min.z && p->z + d->z < o->min.z) return 0;
+        if (p->x < o->min.x && p->x + d->x < o->min.x) return 0;
+        if (p->y < o->min.y && p->y + d->y < o->min.y) return 0;
     } else {
-        if (p->y > o->mn.y + t && p->y + d->y > o->mn.y + t) return 0;
-        if (p->z > o->mn.z + t && p->z + d->z > o->mn.z + t) return 0;
-        if (p->x > o->mn.x + t && p->x + d->x > o->mn.x + t) return 0;
-        if (p->z < o->mx.z - t && p->z + d->z < o->mx.z - t) return 0;
-        if (p->x < o->mx.x - t && p->x + d->x < o->mx.x - t) return 0;
-        if (p->y < o->mx.y - t && p->y + d->y < o->mx.y - t) return 0;
+        if (p->y > o->max.y + t && p->y + d->y > o->max.y + t) return 0;
+        if (p->z > o->max.z + t && p->z + d->z > o->max.z + t) return 0;
+        if (p->x > o->max.x + t && p->x + d->x > o->max.x + t) return 0;
+        if (p->z < o->min.z - t && p->z + d->z < o->min.z - t) return 0;
+        if (p->x < o->min.x - t && p->x + d->x < o->min.x - t) return 0;
+        if (p->y < o->min.y - t && p->y + d->y < o->min.y - t) return 0;
     }
     return 1;
 }
@@ -51,19 +52,19 @@ static inline u8 outside(float a, const V3 *d, P4 *q, float t) {
     return 0;
 }
 
-int fn_800863cc(Obj *o, const V3 *p, const V3 *d, float t) {
+int fn_800863cc(HullSet *o, const V3 *p, const V3 *d, float t) {
     u16 *idx;
     P4 *q;
     P4 *v;
     u32 k, i, e, m;
     float py;
-    if (o->x3c == 0) return 0;
+    if (o->count == 0) return 0;
     if (!boxhit(o, p, d, t)) return 0;
-    v = o->x38;
-    i = o->x28[2];
-    e = o->x28[5];
-    m = o->x28[4];
-    idx = o->x30;
+    v = o->planes;
+    i = o->lists[2];
+    e = o->lists[5];
+    m = o->lists[4];
+    idx = o->hulls;
     py = p->y;
     for (; i < e; i++) {
         k = idx[i];
@@ -76,7 +77,7 @@ int fn_800863cc(Obj *o, const V3 *p, const V3 *d, float t) {
             P4 *n;
             u32 j;
             u32 i1 = i + 1;
-            u16 *b = &o->x30[i1];
+            u16 *b = &o->hulls[i1];
             for (j = k + 2; j < *b; j++) {
                 float den, num, s;
                 n = &v[j];

@@ -1,7 +1,10 @@
-/* 8008246c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8008246c */
+/* fn_8008246c @ 8008246c  EXACT GC/2.7 - alydarus (AI-generated, worker FP); polished by gama20000 (AI-generated: Gemini Hydrogen, GPT-6.3 Astra)
+ * Evidence: called from 80082114; Activity::owner and Character pos_x/pos_y/pos_z/vel
+ * from include/include/w6_types.h; prev_x/prev_y/prev_z saved from pos in 80045e44.
+ */
 #include "match/ctx.h"
 typedef float f32;
-typedef struct { float x, y, z, w; } V4;
+typedef struct { float x, y, z, w; } Vec4;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 static inline f32 My_sqrtf(f32 x) {
@@ -34,16 +37,16 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef struct { char p[0x14]; float x14, x18, x1c; float x20; V4 x24; char p34[0x58 - 0x34]; float x58, x5c, x60; } E;
-typedef struct { int x0; E *x4; } O;
+typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; float pos_w; Vec4 vel; char p34[0x58 - 0x34]; float prev_x, prev_y, prev_z; } Character;
+typedef struct { unsigned short flags, pad2; Character *owner; } Activity;
 extern float sda_m8000;
-static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
-void fn_8008246c(O *o, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float w) {
-    E *e = o->x4;
+static inline void set4(Vec4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
+void fn_8008246c(Activity *act, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float w) {
+    Character *e = act->owner;
     float k = sda_m8000;
-    float dx = e->x14 - e->x58;
-    float dy = e->x18 - e->x5c;
-    float dz = e->x1c - e->x60;
+    float dx = e->pos_x - e->prev_x;
+    float dy = e->pos_y - e->prev_y;
+    float dz = e->pos_z - e->prev_z;
     float len;
     dx *= k;
     dy *= k;
@@ -55,5 +58,5 @@ void fn_8008246c(O *o, float a1, float a2, float a3, float a4, float a5, float a
         dy *= r;
         dz *= r;
     }
-    set4(&o->x4->x24, dx, dy, dz, w);
+    set4(&act->owner->vel, dx, dy, dz, w);
 }
