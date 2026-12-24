@@ -94,3 +94,13 @@ Der_80323a10::Der_80323a10(Own *o, u8 c, u8 fast) : Base_80311958(o) {
     x10 = c;
     Character_SetAllianceGroup(o, 0x12);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Own, AT(Own, xe0, Shared_Character, anim) && AT(Own, skeleton, Shared_Character, anim.skeleton) && AT(Own, anim_frame, Shared_Character, anim.frame) &&
+    AT(Own, anim_time, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) && AT(Own, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(Own, anim_frame_err, Shared_Character, anim.loop_length) && AT(Own, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Own, anim_id, Shared_Character, anim.clip_id) &&
+    AT(Own, k, Shared_Character, anim.flags) && AT(Own, flags233, Shared_Character, flags233) && AT(Own, flags234, Shared_Character, flags234) &&
+    AT(Own, p235, Shared_Character, flags235) && AT(Own, flags236, Shared_Character, flags236) && AT(Own, hang_time, Shared_Character, hang_time) &&
+    AT(Own, flags308, Shared_Character, flags308) && AT(Own, state30c, Shared_Character, state30c));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, x4, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));

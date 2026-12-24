@@ -123,3 +123,8 @@ void ProjectileEmitter_AimAtBone(f32 sp, Thrower *a, Character *b, s8 bone, V3 *
         out->z = uz * v;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, previous, Shared_Character, prev_pos) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Character, bone_matrices, Shared_Character, anim.bone_matrices));

@@ -94,3 +94,11 @@ SAME_LAYOUT(P, AT(P, basis_zz, Shared_Character, scale) && AT(P, skeleton, Share
 SAME_LAYOUT(A, AT(A, xc0, Shared_Character, power) && AT(A, x30c, Shared_Character, state30c) && AT(A, x34c, Shared_Character, health.mode) &&
     AT(A, x5d0, Shared_Character, flags5d0));
 SAME_LAYOUT(T, AT(T, x4, Shared_ActivityData, owner));
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(P, AT(P, basis_zz, Shared_Character, scale) && AT(P, skeleton, Shared_Character, anim.skeleton) && AT(P, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(P, weapon_kind, Shared_Character, weapon_kind));
+SAME_LAYOUT(A, AT(A, xc0, Shared_Character, power) && AT(A, x30c, Shared_Character, state30c) && AT(A, x34c, Shared_Character, health.mode) &&
+    AT(A, x5d0, Shared_Character, flags5d0));
+SAME_LAYOUT(T, AT(T, x4, Shared_ActivityData, owner));

@@ -71,3 +71,8 @@ extern "C" void fn_801774dc(T8032c850 *self, Entity *e) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, uid, Shared_Entity, uid));
+SAME_LAYOUT(Chr, AT(Chr, count, Shared_Character, queue_count) && AT(Chr, subs, Shared_Character, queue) && sizeof(Chr) == sizeof(Shared_Character));

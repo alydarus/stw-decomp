@@ -1,16 +1,14 @@
 /* 8017315c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017315c */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Q { virtual char *name(); };
-struct C { char p0[4]; u16 x4; char p6[0x558 - 6]; Q *x558; };
-struct P { char p0[4]; u16 x4; char p6[0x14 - 6]; char x14[0x70 - 0x14]; u8 x70; char p71[7]; void *x78; void *x7c; struct { char p[0x1c]; void *x1c; } *x80; C *x84; Q **x88; char p8c[4]; s8 x90; };
+struct Order { virtual char *name(); };
+struct P { char p0[4]; u16 x4; char p6[0x14 - 6]; char x14[0x70 - 0x14]; u8 x70; char p71[7]; void *x78; void *x7c; struct { char p[0x1c]; void *x1c; } *x80; Character *x84; Order **x88; char p8c[4]; s8 x90; };
 struct A { char p0[0x1c]; u8 x1c; char p1d[3]; u32 x20; u32 x24; u32 x28; u32 x2c; char p30[0x38 - 0x30]; void *x38; char p3c[0x44 - 0x3c]; P **x44; char p48[4]; u8 *x4c; u32 x50; u32 x54; u32 x58; u32 x5c; u32 x60; };
 extern "C" {
 extern char D_80358f58[];
@@ -20,10 +18,10 @@ extern char D_802fe2b0[];
 u8 ActiveCharacters_HasFree(void *, int);
 u8 AllianceGroups_IsLimitReached(void *, u8);
 void Entity_set_enabled(P *, int);
-C *ActiveCharacters_Activate(void *, void *, void *);
+Character *ActiveCharacters_Activate(void *, void *, void *);
 int strcmp(const char *, const char *);
-void Character_SetOrderQueue(C *, s8, Q **);
-void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(C *, P *, void *, int);
+void Character_SetOrderQueue(Character *, s8, Order **);
+void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, P *, void *, int);
 void EntityManager_trigger(void *, void *, void *);
 u8 Entity_is_enabled(A *);
 u8 fn_80066434(A *);
@@ -55,7 +53,7 @@ static inline u32 firstFree(A *a) {
 static inline u8 spawn(A *a) {
     u32 i;
     P *p;
-    Q *found;
+    Order *found;
     u32 j;
     if (!a->x1c) return 0;
     if (a->x54 == a->x20) return 0;
@@ -70,7 +68,7 @@ static inline u8 spawn(A *a) {
     p->x84 = ActiveCharacters_Activate(D_80358f58, p->x80->x1c, p->x14);
     found = 0;
     for (j = 0; j < p->x90; j++) {
-        Q *q = p->x88[j];
+        Order *q = p->x88[j];
         if (strcmp(q->name(), "") == 0) found = q;
     }
     if (p->x90) Character_SetOrderQueue(p->x84, p->x90, p->x88);

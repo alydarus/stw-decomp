@@ -2,11 +2,11 @@
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-struct O { virtual int v0(); };
+#include "include/shared/character.h"
+struct Order { virtual int v0(); };
 /* spawner: makes its character (8005bf10 from the definition at +0x80, placed by +0x14), hands it the attached
  * objects (+0x88, count +0x90) and the one named by the pool string 802fe2b0+0x172 (+0x558), copies id +4 */
 struct SpawnDef { char x0[0x1c]; int x1c; };
-struct SpawnChar { char x0[4]; s16 x4; char x6[0x558 - 6]; O *x558; };
 struct Spawner {
     const void *vtbl;
     u16 x4;
@@ -15,8 +15,8 @@ struct Spawner {
     u32 x78;
     int x7c;
     SpawnDef *x80;
-    SpawnChar *x84;
-    O **x88;
+    Character *x84;
+    Order **x88;
     char x8c[4];
     s8 x90;
 };
@@ -24,15 +24,15 @@ extern "C" {
 extern char D_802FE2B0[];
 extern char D_80358F58[];
 extern char D_8035B330[];
-void Character_SetOrderQueue(SpawnChar *, int, O **);
-void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(SpawnChar *, Spawner *, char *, int);
-SpawnChar *ActiveCharacters_Activate(char *, int, char *);
+void Character_SetOrderQueue(Character *, int, Order **);
+void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, Spawner *, char *, int);
+Character *ActiveCharacters_Activate(char *, int, char *);
 void Entity_set_enabled(Spawner *, int);
 void EntityManager_trigger(char *, u32, Spawner *);
 int strcmp(int, char *);
 }
 extern "C" void fn_80172160(Spawner *p, int a, int b) {
-char *name; O *found; u32 i; O *obj;
+char *name; Order *found; u32 i; Order *obj;
     Entity_set_enabled(p, 1);
     p->x7c = a;
     p->x84 = ActiveCharacters_Activate(D_80358F58, p->x80->x1c, p->x14);

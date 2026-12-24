@@ -28,10 +28,9 @@ struct V4 {
     V4 operator+(const V4 &r) const { return V4(x + r.x, y + r.y, z + r.z); }
     V4 operator*(const float &f) const { return V4(x * f, y * f, z * f); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct M44 {
-    f32 m[4][4];
-};
 
 struct AnimData {
     u8 pad0[0x30];
@@ -51,22 +50,9 @@ struct Skeleton {
     u8 bone_map[0x23];
 };
 
-struct Character {
-    u8 pad0[0x14];
-    V4 pos;
-    u8 pad24[0x188 - 0x24];
-    Skeleton *skeleton;
-    M44 *bone_matrices;
-    u8 pad190[0x1ac - 0x190];
-    s32 anim_id;
-    u8 pad1b0[0x5f4 - 0x1b0];
-    s32 weapon_kind;
-};
 
 struct T_801530ec {
-    u32 x0;
-    Character *x4;
-    u8 pad8[0x14 - 0x8];
+    ActivityData base; char p10[0x14 - 0x10];
     s32 x14;
 };
 
@@ -87,25 +73,25 @@ extern "C" f32 SetMoveGoal__8ActivityFRC4Vec4(T_801530ec *t, const V4 &goal);
 static inline M44 *bone_matrix(Character *c, s32 bone) {
     u8 b;
     s8 i;
-    if (c->skeleton == 0)
+    if (c->anim.skeleton == 0)
         return &D_803a89d0;
     i = bone;
     b = i;
     if (i < 0x23)
-        b = c->skeleton->bone_map[i];
-    if (b >= c->skeleton->bone_count)
-        b = c->skeleton->bone_map[0];
-    return &c->bone_matrices[b];
+        b = c->anim.skeleton->bone_map[i];
+    if (b >= c->anim.skeleton->bone_count)
+        b = c->anim.skeleton->bone_map[0];
+    return &c->anim.bone_matrices[b];
 }
 
 extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
     if (t->x14 != 6)
         return;
     S_80155e18 *g = fn_80155e18();
-    if (t->x4 != g->x24)
+    if (t->base.owner != g->x24)
         return;
     Character *c = D_80478578;
-    AnimData *ah = c->skeleton->anim_data[c->anim_id];
+    AnimData *ah = c->anim.skeleton->anim_data[c->anim.clip_id];
     s32 key;
     if (ah->format == 1)
         key = ah->weapon_bone;
@@ -116,12 +102,12 @@ extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
         WeaponVolume_world_points_single(&c->weapon_kind, pts, bone_matrix(c, D_80351b98[c->weapon_kind]));
     else
         WeaponVolume_world_points(&c->weapon_kind, key, pts, bone_matrix(c, D_80351b98[key]));
-    M44 *m = bone_matrix(t->x4, 6);
+    M44 *m = bone_matrix(t->base.owner, 6);
     V4 d = pts[0] - V4(m->m[0][3], m->m[1][3], m->m[2][3]);
     f32 len = d.x * d.x + d.y * d.y + d.z * d.z;
     SqrtIn(len);
     if (len > 2.0f) {
         V4 dir = d * (len - 2.0f) * (1.0f / len);
-        SetMoveGoal__8ActivityFRC4Vec4(t, t->x4->pos + V4(0.0f, 0.0f, dir.z));
+        SetMoveGoal__8ActivityFRC4Vec4(t, t->base.owner->pos + V4(0.0f, 0.0f, dir.z));
     }
 }

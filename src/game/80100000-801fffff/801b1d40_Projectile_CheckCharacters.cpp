@@ -24,27 +24,27 @@ struct V4 {
     V4 operator-(const V4 &b) { return V4(x - b.x, y - b.y, z - b.z); }
     V4 operator/(f32 s) const { f32 r = 1.0f / s; return V4(x * r, y * r, z * r); }
 };
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, off : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct E { char p0[0x233]; Bits state; char p234[0x61c - 0x234]; E *next; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Sg { V4 p0; V4 p1; };
-struct A { V4 pos; char p10[0x10]; V4 prev; char p30[0x10]; E *self; E *probe; };
-struct B { char p0[0x100]; E *list; };
+struct A { V4 pos; char p10[0x10]; V4 prev; char p30[0x10]; Character *self; Character *probe; };
+struct B { char p0[0x100]; Character *list; };
 extern "C" f32 sda_m7d68;
-extern "C" u8 Projectile_HitCharacter(A *, E *, Sg *, u8, u8);
+extern "C" u8 Projectile_HitCharacter(A *, Character *, Sg *, u8, u8);
 extern "C" u8 Projectile_CheckCharacters(A *a, B *b, u8 c);
 u8 Projectile_CheckCharacters(A *a, B *b, u8 c)
 {
     u8 hit = 0;
-    E *n = b->list;
+    Character *n = b->list;
     Sg seg;
     if (b->list != 0 || a->probe != 0) {
         seg.p0 = a->pos;
         seg.p1 = a->prev + (a->pos - a->prev) / sda_m7d68;
     }
-    if (a->probe && !a->probe->state.off)
+    if (a->probe && !a->probe->flags233.b3)
         hit = Projectile_HitCharacter(a, a->probe, &seg, 1, c);
-    for (; n && !hit; n = n->next) {
-        if (n != a->self && !n->state.off)
+    for (; n && !hit; n = n->link.next) {
+        if (n != a->self && !n->flags233.b3)
             hit = Projectile_HitCharacter(a, n, &seg, 0, c);
     }
     return hit;

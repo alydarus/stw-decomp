@@ -12,32 +12,31 @@
 /* Update: slot +0xc of the activity vtable 0x803239ac. The constructor 0x80154c74 installs that vtable and stores the activity id 0xa0 at +8;
    Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 typedef float f32;
-struct Direction4 {
+struct V4 {
     f32 x, y, z, w;
-    Direction4() {}
-    Direction4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
+    V4() {}
+    V4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 typedef unsigned char u8;
-struct B8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
-struct E { char p0[0x14]; f32 x, y, z; char p20[4]; Direction4 v24; char p34[0x236 - 0x34]; B8 f236; };
-struct R { char p0[0x1bc]; Direction4 v; };
-struct O { char p0[4]; E *e; };
+struct R { char p0[0x1bc]; V4 v; };
 extern "C" R *fn_80155e18();
-extern "C" void Acta0_Hydra160_Update(O *o);
-void Acta0_Hydra160_Update(O *o)
+extern "C" void Acta0_Hydra160_Update(ActivityData *o);
+void Acta0_Hydra160_Update(ActivityData *o)
 {
-    E *e = o->e;
+    Character *e = o->owner;
     R *r = fn_80155e18();
-    Direction4 tgt;
-    Direction4 *t = &tgt;
+    V4 tgt;
+    V4 *t = &tgt;
     *t = r->v;
-    f32 dx = t->x - e->x;
-    f32 dy = t->y - e->y;
-    f32 dz = t->z - e->z;
+    f32 dx = t->x - e->pos.x;
+    f32 dy = t->y - e->pos.y;
+    f32 dz = t->z - e->pos.z;
     if (dx * dx + dy * dy + dz * dz < 4.0f) {
-        o->e->v24 = Direction4(0.0f, 0.0f, 0.0f);
+        o->owner->vel = V4(0.0f, 0.0f, 0.0f);
     } else {
-        o->e->v24 = Direction4(dx, dy, dz);
+        o->owner->vel = V4(dx, dy, dz);
     }
-    o->e->f236.b04 = 1;
+    o->owner->flags236.b5 = 1;
 }

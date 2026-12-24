@@ -15,18 +15,16 @@
 /* health fields (character +0x310) named from include/include/health_generated.h */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 template <class T, int N> struct Arr {
     T m[N];
     T &operator[](int i) { return m[i]; }
 };
-struct Bits8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct V4 { f32 x, y, z, w; };
-struct Owner { char p0[0x233]; Bits8 flags233; char p234[0x34c - 0x234]; int health_mode; };
 struct Q { char p0[0x54]; Bits8 x54; };
 struct Arena {
     char p0[0x24];
-    Owner *x24;
+    Character *x24;
     char p28[0xcc - 0x28];
     V4 pos[16];
     f32 a[8];
@@ -42,33 +40,26 @@ extern "C" V4 D_803a8a1c;
 extern "C" f32 sda_m7e24;
 extern "C" f32 sda_m7e28;
 extern "C" Arena *fn_80155e18();
-extern "C" void Character_SetAllianceGroup(Owner *, int);
+extern "C" void Character_SetAllianceGroup(Character *, int);
 extern "C" void fn_8014aef8(Arena *);
 
-struct B {
-    Bits8 f0;
-    char p1[3];
-    Owner *x4;
-    int x8;
-    void *vtable;
-};
 extern "C" char D_80323a24[];
-extern "C" B *__dt__8ActivityFv(B *, int);
-struct O : B {
+extern "C" ActivityData *__dt__8ActivityFv(ActivityData *, int);
+struct O : ActivityData {
     char p10[0x18 - 0x10];
     s8 x18;
     void finish() {
         s8 i;
         Q *q;
         Arena *p;
-        vtable = D_80323a24;
-        x4->flags233.b6 = 1;
-        x4->flags233.b7 = 1;
-        f0.b2 = 1;
-        f0.b1 = 1;
-        x4->health_mode = 0;
-        x4->flags233.b2 = 0;
-        Character_SetAllianceGroup(x4, 9);
+        vtbl = D_80323a24;
+        owner->flags233.b6 = 1;
+        owner->flags233.b7 = 1;
+        flags.half.f2 = 1;
+        flags.half.f1 = 1;
+        owner->health.mode = 0;
+        owner->flags233.b2 = 0;
+        Character_SetAllianceGroup(owner, 9);
         i = x18;
         q = fn_80155e18()->slot(i);
         q->x54.b2 = 1;
@@ -97,7 +88,7 @@ struct O : B {
             p->b[i] = 100.0f;
         }
         p = fn_80155e18();
-        if (x4 == p->x24)
+        if (owner == p->x24)
             fn_8014aef8(fn_80155e18());
     }
 };

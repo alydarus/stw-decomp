@@ -190,3 +190,15 @@ extern "C" void GrabModule_Evaluate(AI *a)
         GrabModule_ChooseVictim(a, true);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Def, AT(Def, x5c, Shared_BattleStats, mullered_block_count) && AT(Def, x61, Shared_BattleStats, totally_mullered_block_count));
+SAME_LAYOUT(Stats, AT(Stats, def, Shared_Health, stats) && AT(Stats, dist, Shared_Health, dist_sq) && AT(Stats, a, Shared_Health, muller_count_a) &&
+    AT(Stats, b, Shared_Health, muller_count_b));
+SAME_LAYOUT(Foe, AT(Foe, xc4, Shared_Character, char_type) && AT(Foe, f234, Shared_Character, flags234) && AT(Foe, f30c, Shared_Character, state30c) &&
+    AT(Foe, st, Shared_Character, health));
+SAME_LAYOUT(Anim, AT(Anim, f24c, Shared_Character, activity));
+SAME_LAYOUT(Owner, AT(Owner, xd0, Shared_CombatManager, ring.posted_types) && AT(Owner, xd4, Shared_CombatManager, ring.pump_mask) && AT(Owner, xdd, Shared_CombatManager, ring.live) &&
+    AT(Owner, xfc, Shared_CombatManager, owner) && AT(Owner, x118, Shared_CombatManager, frame_time));
+SAME_LAYOUT(Ref, AT(Ref, x6, Shared_Character, uid));

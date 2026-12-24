@@ -12,17 +12,18 @@ struct V4 {
     V4 operator*(f32 k) const { return V4(x*k, y*k, z*k); }
     V4 operator+(const V4 &p) const { return V4(x+p.x, y+p.y, z+p.z); }
 };
-struct M44 {
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct OwnM44 {
     f32 m[4][4];
     V4 column(int i) const { return V4(m[0][i], m[1][i], m[2][i]); }
 };
 struct Bones { char p[4]; int x4; char p8[0x624-8]; u8 x624[35]; };
-struct Entity { char p0[0x188]; Bones *skeleton; M44 *bone_matrices; };
-struct Owner { char p0[0x208]; V4 x208; char p218[0x236-0x218]; u8 flags236; };
-struct O { char p0[4]; Owner *x4; char p8[8]; Entity *x10; };
+struct OwnEntity { char p0[0x188]; Bones *skeleton; OwnM44 *bone_matrices; };
+struct O { ActivityData base; OwnEntity *x10; };
 
 extern "C" {
-extern M44 D_803a89d0;
+extern OwnM44 D_803a89d0;
 extern s8 sda_m6e9c, sda_m6e94;
 extern int sda_m6ea0;
 extern f32 sda_m6e98;
@@ -36,7 +37,7 @@ static inline u8 bone_index(const Bones *table, int value) {
     if (idx >= table->x4) idx = table->x624[0];
     return idx;
 }
-static inline const M44 &matrix(const Entity *q, int value) {
+static inline const OwnM44 &matrix(const OwnEntity *q, int value) {
     if (!q->skeleton) return D_803a89d0;
     return q->bone_matrices[bone_index(q->skeleton, value)];
 }
@@ -46,7 +47,7 @@ extern "C" void FUN_80151644(O *o) {
         sda_m6ea0 = 16;
         sda_m6e9c = 1;
     }
-    M44 m = matrix(o->x10, sda_m6ea0);
+    OwnM44 m = matrix(o->x10, sda_m6ea0);
     V4 pos = m.column(3);
     if (!sda_m6e94) {
         sda_m6e94 = 1;

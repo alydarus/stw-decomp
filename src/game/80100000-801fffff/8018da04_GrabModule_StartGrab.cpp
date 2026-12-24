@@ -4,51 +4,16 @@
    Activities_StartThrow reads the owner at +0x80 and forwards the last argument to 80027518, which calls its slot +0xb0 at 800275b4..c0.
    Rider_RequestThrowCamera changes cue+0xb0. 8018db40 loads 0.15f from 8047cd30. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct Bits8 {
-    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1;
-    u8 b4 : 1, b5 : 1, b6 : 1, b7 : 1;
-};
-
-struct BattleStats {
-    u8 x0[0x5c];
-    s8 x5c;
-    u8 x5d[4];
-    s8 x61;
-};
 
 struct Character;
-struct Target;
-struct Activity {
-    Bits8 x0;
-    Bits8 x1;
-    u8 x2[0x7e];
-    Character *owner;
-};
+struct SpawnDef;
 
-struct Character {
-    u8 x0[0xc4];
-    int xc4;
-    Target *xc8;
-    u8 xcc[0x232 - 0xcc];
-    u8 x232;
-    u8 x233;
-    Bits8 x234;
-    u8 x235[0x24c - 0x235];
-    Activity activity;
-    u8 x2d0[0x30c - 0x2d0];
-    Bits8 x30c;
-    u8 x30d[3];
-    BattleStats *stats;
-    u8 x314[0x340 - 0x314];
-    s8 x340;
-    s8 x341;
-    u8 x342[0x588 - 0x342];
-    Character **x588;
-    u8 x58c[0x598 - 0x58c];
-    int x598;
-
-    Character *member(u32 i) { return x588[i]; }
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
+    Character *member(u32 i) { return enemies.items[i]; }
 };
 
 struct Squad {
@@ -91,7 +56,7 @@ extern u32 D_8038ca98[];
 extern int sda_m6630;
 extern Character *sda_m7708;
 f32 Rng_float(int *rng);
-void Activities_StartThrow(Activity *a, Character *target, Target *other);
+void Activities_StartThrow(ActivitySlot *a, Character *target, SpawnDef *other);
 void Rider_RequestThrowCamera(Cue *q);
 }
 
@@ -103,7 +68,7 @@ static inline bool allied(int a, int b)
 static inline u8 busy(Character *c)
 {
     u8 r = 1;
-    Bits8 *f = &c->activity.x0;
+    Bits8 *f = &c->activity.data.flags.byte.hi;
     if (!f->b2 && !f->b1)
         r = 0;
     return r;
@@ -112,7 +77,7 @@ static inline u8 busy(Character *c)
 static inline u8 ready(Character *c)
 {
     u8 r;
-    if (c->x340 >= c->stats->x5c || c->x341 >= c->stats->x61)
+    if (c->health.muller_count_a >= c->health.stats->mullered_block_count || c->health.muller_count_b >= c->health.stats->totally_mullered_block_count)
         r = 1;
     else
         r = 0;
@@ -124,10 +89,10 @@ static inline void arm(Ctl *c)
     if (busy(c->x28->xfc))
         return;
     Character *me = c->x2c;
-    if (me->xc4 == 9 && ready(me) && me->x30c.b0 && !me->x234.b0) {
-        me->activity.x0.b1 = 1;
-        me->activity.x0.b4 = 1;
-        me->activity.x1.b3 = 1;
+    if (me->char_type == 9 && ready(me) && me->state30c.b0 && !me->flags234.b0) {
+        me->activity.data.flags.half.f1 = 1;
+        me->activity.data.flags.half.f4 = 1;
+        me->activity.data.flags.half.f11 = 1;
     }
 }
 
@@ -136,15 +101,15 @@ extern "C" void GrabModule_StartGrab(Ctl *c)
     arm(c);
     if (busy(c->x28->xfc)) {
         Character *pl = sda_m7708;
-        if (allied(c->x2c->x232, pl->x232) || Rng_float(&sda_m6630) < 0.15f)
-            Activities_StartThrow(&c->x2c->activity, c->xf8, sda_m7708->xc8);
-        else if (sda_m7708->x598)
-            Activities_StartThrow(&c->x2c->activity, c->xf8, sda_m7708->member(sda_m7708->x598 - 1)->xc8);
+        if (allied(c->x2c->alliance_group, pl->alliance_group) || Rng_float(&sda_m6630) < 0.15f)
+            Activities_StartThrow(&c->x2c->activity, c->xf8, sda_m7708->spawner);
+        else if (sda_m7708->enemy_count)
+            Activities_StartThrow(&c->x2c->activity, c->xf8, ((CharacterFns *)sda_m7708)->member(sda_m7708->enemy_count - 1)->spawner);
         else
             Activities_StartThrow(&c->x2c->activity, c->xf8, 0);
         c->x119 = 0;
         c->x11a = 0;
-        if (c->x2c->xc4 == 9 && c->xf8 == sda_m7708)
+        if (c->x2c->char_type == 9 && c->xf8 == sda_m7708)
             Rider_RequestThrowCamera(&c->x44);
         c->x100 = c->xf8;
         c->x44.x18 = c->xf8;

@@ -116,3 +116,8 @@ extern "C" void fn_8015e46c(const Character *c, u32 snd0, int type)
         if (s) fn_8015a5d4(s, &pos, c);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Character, bone, Shared_Character, anim.bone_matrices) && AFTER(Character, p190, Shared_Character, flags233));

@@ -5,21 +5,18 @@
  * and for the state predicate; written straight in the function the two flags get two separate li. The predicate's
  * bool is materialised (clrlwi.) and the state is read again for the idle test, so it is an inline of its own. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Model_8014db4c {
-    u8 pad0[0x254];
-    s32 state;
-};
 
 struct Hydra_8014db4c {
     u8 pad0[0x20];
-    Model_8014db4c *model;
+    Character *model;
 };
 
-static inline bool inSpecialState(const Model_8014db4c *m)
+static inline bool inSpecialState(const Character *m)
 {
     bool yes = true;
-    if (m->state != 0x93 && m->state != 0xa0)
+    if (m->activity.data.id != 0x93 && m->activity.data.id != 0xa0)
         yes = false;
     return yes;
 }
@@ -27,9 +24,9 @@ static inline bool inSpecialState(const Model_8014db4c *m)
 static inline bool canAct(Hydra_8014db4c *h)
 {
     bool ok = true;
-    Model_8014db4c *m = h->model;
+    Character *m = h->model;
     if (!inSpecialState(m)) {
-        if (m->state != 0)
+        if (m->activity.data.id != 0)
             ok = false;
     }
     return ok;

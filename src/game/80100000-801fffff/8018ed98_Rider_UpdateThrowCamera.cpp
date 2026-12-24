@@ -1,10 +1,10 @@
 /* 8018ed98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Rider_UpdateThrowCamera */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Y { char p0[0x14]; f32 x14[3]; char p20[0x50 - 0x20]; f32 x50; char p54[0x234 - 0x54]; u8 f80 : 1; char p235[0x254 - 0x235]; int x254; };
 struct W {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual u8 busy();
@@ -16,25 +16,25 @@ struct W {
     virtual u8 go(f32 *, f32);
 };
 struct G { char p[0x3d]; u8 x3d; char p3e[0x58 - 0x3e]; void *x58; W *x5c; };
-struct O { char p0[4]; Y *x4; char p8[0xb0 - 8]; u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1; };
+struct O { char p0[4]; Character *x4; char p8[0xb0 - 8]; u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1; };
 extern "C" char D_803a871c[];
-extern "C" Y *sda_m7708;
-extern "C" void fn_80163904(void *, Y *);
+extern "C" Character *sda_m7708;
+extern "C" void fn_80163904(void *, Character *);
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { a = 3.1415927f + a; return a - 6.2831855f * rnd(a / 6.2831855f); }
-static inline bool isx(Y *m) { bool r = 0; if (m->x254 == 0x3e && m->f80) r = 1; return r; }
+static inline bool isx(Character *m) { bool r = 0; if (m->activity.data.id == 0x3e && m->flags234.b0) r = 1; return r; }
 extern "C" void Rider_UpdateThrowCamera(O *o) {
     if (o->f20) {
-        if (o->x4->x254 != 0xb7) {
+        if (o->x4->activity.data.id != 0xb7) {
             o->f20 = 0;
-        } else if (sda_m7708->x254 == 0xb8) {
-            Y *y;
+        } else if (sda_m7708->activity.data.id == 0xb8) {
+            Character *y;
             o->f10 = 1;
             o->f20 = 0;
             o->f04 = 1;
             fn_80163904(((G *)D_803a871c)->x58, o->x4);
             y = o->x4;
-            o->f08 = ((G *)D_803a871c)->x5c->go(y->x14, wrap(y->x50));
+            o->f08 = ((G *)D_803a871c)->x5c->go((&y->pos.x), wrap(y->yaw));
             if (!o->f08) ((G *)D_803a871c)->x3d = 1;
         }
     }
@@ -53,7 +53,7 @@ extern "C" void Rider_UpdateThrowCamera(O *o) {
                     o->f04 = 0;
                 }
             } else {
-                bool c = sda_m7708->x254 == 0xb8;
+                bool c = sda_m7708->activity.data.id == 0xb8;
                 if (!c) {
                     if (o->f04) {
                         fn_80163904(g->x58, sda_m7708);

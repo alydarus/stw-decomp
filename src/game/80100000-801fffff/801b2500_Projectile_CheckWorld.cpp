@@ -300,3 +300,8 @@ extern "C" void Projectile_CheckWorld(O *o, int w) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(P44, AT(P44, x, Shared_Character, pos.x) && AT(P44, z, Shared_Character, pos.z) && AT(P44, power, Shared_Character, power) &&
+    AT(P44, incoming, Shared_Character, incoming) && AT(P44, failed_count, Shared_Character, failed_count));

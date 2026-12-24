@@ -44,20 +44,9 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {
     V4 operator+(const V4 &o) const { return V4(x + o.x, y + o.y, z + o.z); }
     V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
     V4 Scale(f32 k) const { V4 r; r.x = x * k; r.y = y * k; r.z = z * k; return r; } };
-struct Character {
-    char p0[6];
-    u16 id;
-    char p8[0x14 - 8];
-    V4 pos;
-    char p24[0x50 - 0x24];
-    f32 yaw;
-    char p54[0x320 - 0x54];
-    f32 distance;
-    char p324[0x450 - 0x324];
-    char controller[4];
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Navigator { char p0[0x2c]; Character *target; };
-struct CombatManager { char p0[0x100]; int charClass; };
 struct Grab {
     char p0[0x28];
     CombatManager *manager;
@@ -81,7 +70,7 @@ static inline int rndi(f32 q) {
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 extern "C" void GrabModule_TryFarTarget(Grab *a) {
     Character *me = a->character;
-    if (me->distance > 225.0f && me->distance < a->maxDistance) {
+    if (me->health.dist_sq > 225.0f && me->health.dist_sq < a->maxDistance) {
         V4 df = a->navigator->target->pos - me->pos;
         f32 v = wrap((f32)atan2(df.x, df.z) - a->character->yaw, 6.2831855f);
         if (fabsf_ptr(&v) < 0.07853982f) {
@@ -92,16 +81,16 @@ extern "C" void GrabModule_TryFarTarget(Grab *a) {
             df *= inv;
             V4 e = a->navigator->target->pos + df; /* ORIGINAL READS UNSET VALUE: e.w is never set; the DOL stores a never-written register (0x8018d338 stfs f28, 0x2c(r1)) */
             V4 out;
-            if (Path_ClipMove(a->character->controller, &s, &e, &out)) {
+            if (Path_ClipMove((char *)&a->character->path, &s, &e, &out)) {
                 return;
             }
             Character *t = a->navigator->target;
             a->victim = t;
             if (t) {
-                a->victimId = t->id;
+                a->victimId = t->uid;
             }
             GrabModule_SetState(a, 2);
-            switch (a->manager->charClass) {
+            switch (a->manager->char_class) {
             case 0x2f: /* same value as the next case, but its own code in the DOL (0x8018d3a8 and 0x8018d3b4) */
                 a->cooldown = 0.0f;
                 break;

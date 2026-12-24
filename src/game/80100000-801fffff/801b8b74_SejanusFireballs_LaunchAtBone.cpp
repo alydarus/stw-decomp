@@ -53,3 +53,8 @@ extern "C" void SejanusFireballs_LaunchAtBone(MissileSystem *s, const Vec4 *at, 
         else m->effect = SpriteEffectsManager_StartFireball(sda_m6a54, m, 5);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Character, x4) && AT(Entity, x6, Shared_Character, uid) && AT(Entity, x8, Shared_Character, x8) &&
+    AT(Entity, parent, Shared_Character, parent) && AT(Entity, x10, Shared_Character, set_control_id) && AFTER(Entity, x10, Shared_Character, ent_flags));

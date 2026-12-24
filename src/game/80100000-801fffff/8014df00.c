@@ -1,6 +1,6 @@
 /* 8014df00 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014df00 */
 #include "match/ctx.h"
-#include "match/ctx.h"
+#include "include/shared/character.h"
 typedef struct M
 {
   char pad0[0x34];
@@ -8,17 +8,10 @@ typedef struct M
   char pad1[0x30c - 0x38];
   void *x30c[8];
 } M;
-typedef struct O
-{
-  char pad0[0xc4];
-  int xc4;
-  char pad1[0x34c - 0xc8];
-  int x34c;
-} O;
 typedef struct A
 {
   char pad0[0x20];
-  O *x20;
+  Character *x20;
   char pad1[0x5c - 0x24];
   s8 x5c;
 } A;
@@ -32,13 +25,13 @@ extern void fn_8014e474(void *, int, int, int);
 extern void ActiveCharacters_RumbleShort(void *);
 extern void ActiveCharacters_RumbleLong(void *);
 extern void fn_801472a8(void *, int);
-extern void idx_8014ae48(M *, O *, int);
+extern void idx_8014ae48(M *, Character *, int);
 extern char D_80358f58[];
 extern char D_803a871c[];
-inline static u8 isx(O *o)
+inline static u8 isx(Character *o)
 {
   u8 t = 0;
-  if ((o->xc4 == 0x44) || (o->xc4 == 0x27))
+  if ((o->char_type == 0x44) || (o->char_type == 0x27))
     t = 1;
   return t;
 }
@@ -54,11 +47,11 @@ inline static void act(A *a, int u, int v, int x)
   ActiveCharacters_RumbleLong(D_80358f58);
 }
 
-inline static O *geto(A *a) { O *o = a->x20; return o; }
+inline static Character *geto(A *a) { Character *o = a->x20; return o; }
 void fn_8014df00(A *a, int unused, int x, int k, Q *q)
 {
-  O *o = geto(a);
-  if (o->x34c == 2)
+  Character *o = geto(a);
+  if (o->health.mode == 2)
     return;
   if (isx(o))
   {

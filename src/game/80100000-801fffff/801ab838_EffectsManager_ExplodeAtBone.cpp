@@ -14,21 +14,11 @@
      its second argument is q itself (mr r4,r30). */
 /* Xbox 0x165f58 copies 16 words and 0x165f99..0x165fa3 passes 4.0, idx and q; the cast preserves fn_80222f54__FiPC2V3lif. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct V3 {
-    f32 x, y, z;
-};
 
 struct Position801ab838 : V3 { f32 w; };
 
-struct M801ab838 {
-    f32 m[4][4];
-};
-
-struct Q801ab838 {
-    char pad0[0x18c];
-    M801ab838 *x18c;
-};
 
 struct O801ab838 {
     char pad0[0x44];
@@ -37,10 +27,10 @@ struct O801ab838 {
 };
 
 extern "C" void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f);
-extern "C" s32 fn_80247450(char *list, const Q801ab838 *q, s32 idx, f32 f);
+extern "C" s32 fn_80247450(char *list, const Character *q, s32 idx, f32 f);
 
-extern "C" void EffectsManager_ExplodeAtBone(O801ab838 *o, const Q801ab838 *q, int idx) {
-    M801ab838 m = q->x18c[idx];
+extern "C" void EffectsManager_ExplodeAtBone(O801ab838 *o, const Character *q, int idx) {
+    M44 m = q->anim.bone_matrices[idx];
     Position801ab838 pos;
     pos.x = m.m[0][3];
     pos.y = m.m[1][3];

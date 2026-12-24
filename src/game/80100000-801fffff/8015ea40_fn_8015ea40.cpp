@@ -25,16 +25,18 @@ struct V4 {
     void set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-struct Vec {
+struct V3 {
     f32 x, y, z;
-    Vec() {}
-    Vec(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
-    Vec &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    Vec &operator-=(const Vec &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-    Vec &operator+=(const Vec &o) { x += o.x; y += o.y; z += o.z; return *this; }
-    Vec &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
+    V3() {}
+    V3(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
+    V3 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; return *this; }
+    V3 &operator-=(const V3 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
+    V3 &operator+=(const V3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
+    V3 &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
 };
-struct M44 { f32 m[4][4]; };
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct Voice {
     void *x0;
@@ -85,8 +87,7 @@ struct Link {
         return r;
     }
 };
-struct Owner { char p0[0x14]; V4 pos; };
-struct Mark { V4 pos; Link link; Owner *owner; };
+struct Mark { V4 pos; Link link; Character *owner; };
 
 struct Stream4 {
     Ref *ref;
@@ -128,7 +129,6 @@ struct Flags7068 {
     u8 any() const { u8 r = 0; if (x1 || x0) r = 1; return r; }
 };
 struct Slot { void *x0; };
-struct Actor { char p0[0x14]; V4 pos; };
 struct Obj1c { char p0[0x1c]; };
 struct Opts { char p0[0x61]; u8 x61; };
 struct State { char p0[0xd0]; u32 xd0; };
@@ -176,7 +176,7 @@ extern Stream8 *sda_m6d98;
 extern Slot **sda_m6db4;
 extern Slot **sda_m6dac;
 extern f32 sda_m8000;
-extern Actor *sda_m7708;
+extern Character *sda_m7708;
 extern Table sda_m6e50;
 extern Table sda_m6e40;
 extern char D_803a871c[];
@@ -241,7 +241,7 @@ extern "C" void fn_8015ea40(void) {
         if (!sda_m7068.any() || sda_m6cc0 == 1) {
             V4 eye;
             M44 mm;
-            Vec tr;
+            V3 tr;
             if (sda_m6cbf) {
                 fn_80265338();
                 sda_m6cbf = 0;
@@ -273,7 +273,7 @@ extern "C" void fn_8015ea40(void) {
             }
             mm = fn_80160700(D_80384868);
             M44 *g = &D_8044ac18;
-            tr = Vec(mm.m[0][3], mm.m[1][3], mm.m[2][3]);
+            tr = V3(mm.m[0][3], mm.m[1][3], mm.m[2][3]);
             if (D_803a64dc.x61) {
                 sda_m6c88 = 1;
                 sda_m7e10 = 0;
@@ -282,7 +282,7 @@ extern "C" void fn_8015ea40(void) {
                 sda_m7e10 = 1;
             }
             if (sda_m7e10) {
-                Vec c;
+                V3 c;
                 c = sda_m7708->pos;
                 tr -= c;
                 tr *= sda_m6ce4;
@@ -311,7 +311,7 @@ extern "C" void fn_8015ea40(void) {
                         FxHandle_stop(&D_803a8c10[i].link);
                         D_803a8c10[i].owner = 0;
                     } else {
-                        Owner *o = D_803a8c10[i].owner;
+                        Character *o = D_803a8c10[i].owner;
                         if (o) D_803a8c10[i].pos = o->pos;
                         FxHandle_update(&D_803a8c10[i].link, &D_803a8c10[i].pos);
                     }

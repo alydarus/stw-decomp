@@ -7,6 +7,7 @@
  * the node along +8. The method is inline here; its cell access is the reference accessor (the count is read as
  * (index * 12 + 8) with lbzx at 8015e92c/8015e930, the head with lwzx). Returns the item or 0. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 struct Node_8015e8dc {
     void *item;
@@ -45,15 +46,11 @@ struct Table_8015e8dc {
     }
 };
 
-struct O_8015e8dc {
-    u8 p0[0xc4];
-    u32 char_type;
-};
 
 extern u8 sda_m6cbd;
 extern Table_8015e8dc sda_m6e28;
 
-extern "C" void *fn_8015e8dc(O_8015e8dc *o, u32 idx)
+extern "C" void *fn_8015e8dc(Character *o, u32 idx)
 {
     if (sda_m6cbd) {
         if (idx < 0xf) {

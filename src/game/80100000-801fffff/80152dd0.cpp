@@ -2,37 +2,14 @@
 //CPP
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { float x, y, z, w; } V4;
-typedef struct {
-    char p0[0x24];
-    V4 x24;
-    char p34[0xe0 - 0x34];
-    char xe0[0x194 - 0xe0];
-    int anim_frame;
-    float anim_time, anim_rate, anim_time_prev, anim_frame_err;
-    int anim_frame_end;
-    int anim_id;
-    F8 anim_flags;
-    char p1b1[0x233 - 0x1b1];
-    F8 flags233;
-    F8 flags234;
-    char p235;
-    F8 flags236;
-    char p237[0x240 - 0x237];
-    u8 hang_time;
-    char p241[0x308 - 0x241];
-    F8 flags308;
-    char p309[3];
-    F8 x30c;
-} A;
-typedef struct { char p[0x54]; F8 x54; } C;
-typedef struct { char p[0x24]; A *x24; char p28[0x2cc - 0x28]; u8 x2cc[8]; u8 x2d4[8]; char p2dc[0x30c - 0x2dc]; C *x30c[8]; } G;
+typedef struct { char p[0x54]; Bits8 x54; } C;
+typedef struct { char p[0x24]; Character *x24; char p28[0x2cc - 0x28]; u8 x2cc[8]; u8 x2d4[8]; char p2dc[0x30c - 0x2dc]; C *x30c[8]; } G;
 extern "C" int sda_m6630;
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
@@ -40,65 +17,58 @@ extern "C" G *fn_80155e18(void);
 extern "C" int Rng_int(int *, int);
 static inline C *getC(signed char i) { G *g = fn_80155e18(); int k = i; return g->x30c[k]; }
 static inline void clr(signed char i) { G *g = fn_80155e18(); g->x2cc[i] = 0; g->x2d4[i] = 0; }
-static inline void setState(A *a, int s, int k) {
-    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->xe0);
-    a->anim_id = s;
-    a->anim_time = 0.0f;
-    a->anim_rate = 1.0f;
-    a->anim_frame = (int)(a->anim_time / 0.05f);
-    a->anim_flags.a0 = 1;
-    a->anim_time_prev = a->anim_time;
-    a->anim_frame_end = a->anim_frame + k;
+static inline void setState(Character *a, int s, int k) {
+    if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
+    a->anim.clip_id = s;
+    a->anim.time = 0.0f;
+    a->anim.speed = 1.0f;
+    a->anim.frame = (int)(a->anim.time / 0.05f);
+    a->anim.flags.b0 = 1;
+    a->anim.loop_start = a->anim.time;
+    a->anim.loop_end_frame = a->anim.frame + k;
     {
         float e;
-        e = 0.05f * (float)a->anim_frame_end;
-        a->anim_frame_err = e - a->anim_time_prev;
+        e = 0.05f * (float)a->anim.loop_end_frame;
+        a->anim.loop_length = e - a->anim.loop_start;
     }
-    MatrixBlock_StartClip(a->xe0, a->xe0);
+    MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-struct Activity {
-    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    A *x4;
-    int x8;
-    virtual void v0();
-    Activity(A *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(i) {}
-};
 struct D_80323a24 : Activity {
     float x10; int x14; signed char x18;
-    D_80323a24(A *a, u8 b, unsigned m);
+    D_80323a24(Character *a, u8 b, unsigned m);
     virtual void v0();
 };
-D_80323a24::D_80323a24(A *a, u8 b, unsigned m) : Activity(a, 0x99) {
+D_80323a24::D_80323a24(Character *a, u8 b, unsigned m) : Activity(a, 0x99) {
     float w;
-    a->x30c.a0 = 1;
-    a->flags308.a2 = 0;
+    a->state30c.b0 = 1;
+    a->flags308.b2 = 0;
     f2 = 0;
     f1 = 1;
-    a->flags234.a0 = 1;
+    a->flags234.b0 = 1;
     a->hang_time = 0;
-    a->flags236.a6 = 1;
-    a->flags236.a2 = 0;
-    a->flags233.a6 = 0;
-    a->flags233.a2 = 1;
-    x10 = a->anim_time;
+    a->flags236.b6 = 1;
+    a->flags236.b2 = 0;
+    a->flags233.b6 = 0;
+    a->flags233.b2 = 1;
+    x10 = a->anim.time;
     x18 = b;
     x14 = m;
-    a->x24.x = 0.0f;
-    a->x24.y = 0.0f;
-    a->x24.z = 0.0f;
-    a->x24.w = w;
-    a->flags233.a7 = 0;
+    a->vel.x = 0.0f;
+    a->vel.y = 0.0f;
+    a->vel.z = 0.0f;
+    a->vel.w = w;
+    a->flags233.b7 = 0;
     if (m == 6 && a == fn_80155e18()->x24) {
         C *c;
         setState(a, 0xc4, 2);
         c = getC(x18);
-        c->x54.a2 = 1;
-        c->x54.a3 = 1;
-        c->x54.a4 = 0;
-        c->x54.a5 = 1;
+        c->x54.b2 = 1;
+        c->x54.b3 = 1;
+        c->x54.b4 = 0;
+        c->x54.b5 = 1;
         clr(x18);
     } else {
         setState(a, Rng_int(&sda_m6630, 2) + 0xc5, 5);
     }
 }
-void use_d(A *a, u8 b, unsigned m) { new D_80323a24(a, b, m); }
+void use_d(Character *a, u8 b, unsigned m) { new D_80323a24(a, b, m); }

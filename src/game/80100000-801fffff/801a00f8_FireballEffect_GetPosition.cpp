@@ -14,6 +14,8 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 /* 0x40-byte bone matrix, rows of four; the translation is column 3 */
 struct M801a00f8 {
@@ -21,15 +23,11 @@ struct M801a00f8 {
     V4 trans() const { return V4(x0[0][3], x0[1][3], x0[2][3]); }
 };
 
-struct C801a00f8 {
-    char p0[0x18c];
-    M801a00f8 *bone_matrices;
-};
 
 struct O801a00f8 {
     char p0[0x10];
     V4 *settings;
-    C801a00f8 *character;
+    Character *character;
     int bone;
 };
 
@@ -37,5 +35,5 @@ extern "C" V4 FireballEffect_GetPosition(O801a00f8 *o) {
     if (o->settings) {
         return *o->settings;
     }
-    return o->character->bone_matrices[o->bone].trans();
+    return ((M801a00f8 *)o->character->anim.bone_matrices)[o->bone].trans();
 }

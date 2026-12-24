@@ -2,10 +2,10 @@
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+#include "include/shared/character.h"
 
 struct C4 { unsigned char r, g, b, a; };
-struct O { char p[0x5d1]; unsigned char f0:1,f1:1,f2:1,f3:1,f4:1,f5:1,f6:1,f7:1; char q[0x1a]; C4 col; };
-extern "C" void WeaponTrails_SetCharacterColour(void *t, O *o, unsigned k) {
+extern "C" void WeaponTrails_SetCharacterColour(void *t, Character *o, unsigned k) {
   unsigned char c[4]; c[0] = 0; c[1] = 0; c[2] = 0; c[3] = 0;
   switch (k) {
   case 11: c[0] = 0x9e; c[1] = 0x9e; c[2] = 0xff; c[3] = 0; break;
@@ -21,5 +21,5 @@ extern "C" void WeaponTrails_SetCharacterColour(void *t, O *o, unsigned k) {
   case 4: c[0] = 0xc8; c[1] = 0x64; c[2] = 0xff; c[3] = 0; break;
   case 0: return;
   }
-  { C4 t = *(C4 *)c; o->f0 = 1; o->col = t; }
+  { C4 t = *(C4 *)c; o->flags5d1.b0 = 1; (*(C4 *)&o->x5ec) = t; }
 }

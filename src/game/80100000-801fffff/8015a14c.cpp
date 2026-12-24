@@ -35,38 +35,38 @@ static inline float sqrtf(float x) {
         return x;
     }
 }
-struct Vec3 { float x, y, z; };
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
-    Vec4() {}
-    Vec4(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec4(const Vec4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    V4() {}
+    V4(float a, float b, float c) : x(a), y(b), z(c) {}
+    V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
     float SquareLength() const { return x * x + y * y + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 /* works on a copy: the original writes the difference to the stack twice, 0x8015a1b8-0x8015a1e8 */
-static inline float SquareLength(const Vec4 &v) {
-    Vec4 e(v);
+static inline float SquareLength(const V4 &v) {
+    V4 e(v);
     return e.SquareLength();
 }
-static inline float SquareDistance(const Vec3 &a, const Vec3 &b) {
-    Vec4 d(a.x - b.x, a.y - b.y, a.z - b.z);
+static inline float SquareDistance(const V3 &a, const V3 &b) {
+    V4 d(a.x - b.x, a.y - b.y, a.z - b.z);
     return SquareLength(d);
 }
-struct Player { char p0[0x14]; Vec3 position; };
 extern "C" {
 extern u8 sda_m6cbd;
-extern Player *sda_m7708;
+extern Character *sda_m7708;
 extern char D_803a871c[];
 void fn_801472a8(void *, int);
 void *fn_801596c4(int, int);
-void fn_8015a5d4(void *, const Vec3 *, int);
-void fn_8015a14c(int kind, const Vec3 *at, int variant);
+void fn_8015a5d4(void *, const V3 *, int);
+void fn_8015a14c(int kind, const V3 *at, int variant);
 }
 /* starts an effect; kind 11 also shakes the pad when the player is within 40 */
-void fn_8015a14c(int kind, const Vec3 *at, int variant) {
+void fn_8015a14c(int kind, const V3 *at, int variant) {
     if (sda_m6cbd) {
         if (kind == 11) {
-            float square = SquareDistance(sda_m7708->position, *at);
+            float square = SquareDistance((*(V3 *)&sda_m7708->pos), *at);
             if (square < 1600.0f) {
                 sqrtf(square);
                 fn_801472a8(D_803a871c, 3);

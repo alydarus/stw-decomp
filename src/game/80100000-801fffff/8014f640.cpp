@@ -3,18 +3,14 @@
 /* health fields (character +0x310) named from include/include/health_generated.h */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
-
-#include "match/ctx.h"
-#include "match/ctx.h"
 #include "include/game_enums.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed char s8;
 typedef float f32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct V4 { f32 x, y, z, w; };
-struct Q { char p[0x54]; F8 f54; };
+struct Q { char p[0x54]; Bits8 f54; };
 struct R {
     char p[0xcc];
     V4 xcc[8];
@@ -28,42 +24,20 @@ struct R {
 };
 struct T { char p[0x28]; f32 x28; char p2c[0x31 - 0x2c]; u8 x31; u8 x32; };
 struct H { char p[0x24]; f32 x24; };
-struct TB { char p[0xc]; T *a[(0xd0 - 0xc) / 4]; H *xd0; };
-struct A {
-    char p[0x14];
-    f32 pos_x, pos_y, x1c;
-    char p20[0x54 - 0x20];
-    f32 basis_zz;
-    char p58[0xc4 - 0x58];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    TB *skeleton;
-    char p18c[0x198 - 0x18c];
-    f32 anim_time;
-    char p19c[0x1ac - 0x19c];
-    int anim_id;
-    char p1b0[0x348 - 0x1b0];
-    int attack_state;
-};
-struct G { char p0[6]; u16 x6; char p8[0x1c - 8]; f32 x1c; };
+struct Skeleton { char p[0xc]; T *a[(0xd0 - 0xc) / 4]; H *xd0; };
 struct O {
-    F8 b;
-    char p1[3];
-    A *x4;
-    int x8;
-    void *xc;
+    ActivityData base;
     V4 v;
-    G *x20;
+    Character *x20;
     u32 x24;
     int x28;
     f32 x2c, x30;
     int x34;
     s8 x38;
 };
-struct D3 { f32 x, y, z; };
 extern "C" {
 extern char D_803af484[];
-extern D3 D_803a8a1c;
+extern V3 D_803a8a1c;
 extern f32 D_80360434[];
 extern f32 sda_m7e24;
 R *fn_80155e18(void);
@@ -76,12 +50,12 @@ void fn_8014fe38(O *);
 void fn_8014fd08(O *);
 void SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 }
-static inline f32 ht(A *b) { return b->skeleton->xd0->x24 * b->basis_zz; }
+static inline f32 ht(Character *b) { return b->anim.skeleton->xd0->x24 * b->scale; }
 static inline void set3(V4 *r, f32 x, f32 y, f32 z) { r->x = x; r->y = y; r->z = z; }
 static inline u8 valid(O *o) {
-    G *g = o->x20;
+    Character *g = o->x20;
     if (g == 0) return 0;
-    if (o->x24 != g->x6) { o->x20 = 0; return 0; }
+    if (o->x24 != g->uid) { o->x20 = 0; return 0; }
     return 1;
 }
 static inline int tick(O *o) {
@@ -107,14 +81,14 @@ extern "C" void fn_8014f640(O *o) {
     f32 dd2[4];
     V4 *pd;
     if (valid(o)) {
-        A *a = o->x4;
+        Character *a = o->base.owner;
         u8 ok = 0;
         f32 h;
         f32 s;
         T *t;
         s = 1.0f;
-        h = a->anim_time;
-        t = a->skeleton->a[a->anim_id];
+        h = a->anim.time;
+        t = a->anim.skeleton->a[a->anim.clip_id];
         switch (o->x28) {
         case 0:
             ok = 1;
@@ -135,21 +109,21 @@ extern "C" void fn_8014f640(O *o) {
         case 9:
             {
                 s8 i;
-                A *me;
+                Character *me;
                 R *r;
                 int j;
-                a->attack_state = 0;
+                a->health.attack_state = 0;
                 i = o->x38;
                 {
                     Q *q;
                     R *rq = fn_80155e18();
                     q = rq->x30c[i];
-                    q->f54.a2 = 1;
-                    q->f54.a3 = 1;
-                    q->f54.a4 = 0;
-                    q->f54.a5 = 0;
+                    q->f54.b2 = 1;
+                    q->f54.b3 = 1;
+                    q->f54.b4 = 0;
+                    q->f54.b5 = 0;
                 }
-                me = o->x4;
+                me = o->base.owner;
                 r = fn_80155e18();
                 for (j = 0; j < 7; j ++) {
                     if (r->x214[j] == me) {
@@ -158,7 +132,7 @@ extern "C" void fn_8014f640(O *o) {
                     }
                 }
                 {
-                    A *m = o->x4;
+                    Character *m = o->base.owner;
                     u8 b = (u8)(m->char_type == CT_HYDRA_MOTHERHEAD || m->char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK);
                     if (b) {
                         fn_8014abe8(fn_80155e18());
@@ -170,9 +144,9 @@ extern "C" void fn_8014f640(O *o) {
             s = 0.5f;
             o->v.z = D_803a8a1c.z - s * sda_m7e24;
             ok = 1;
-            if (o->x4->anim_id == 0xe6 && h > 1.5f) {
-                o->b.a2 = 1;
-                o->b.a1 = 1;
+            if (o->base.owner->anim.clip_id == 0xe6 && h > 1.5f) {
+                o->base.flags.byte.hi.b2 = 1;
+                o->base.flags.byte.hi.b1 = 1;
             }
             break;
         case 6:
@@ -192,50 +166,50 @@ extern "C" void fn_8014f640(O *o) {
         case 2:
             {
                 f32 f;
-                o->x2c = t->x28 * a->basis_zz;
+                o->x2c = t->x28 * a->scale;
                 f = 0.05f * (f32)t->x32;
                 if (h >= f) {
-                    o->x4->attack_state = 3;
+                    o->base.owner->health.attack_state = 3;
                     o->x28 = 3;
-                    fn_8020468c(D_803af484, 0x6f, &o->x4->pos_x);
+                    fn_8020468c(D_803af484, 0x6f, &o->base.owner->pos.x);
                 } else {
                     s = s / ((0.0166f + f) - h);
                 }
                 fn_8014fe38(o);
                 ok = 1;
-                o->v.z = o->x2c + o->x20->x1c;
+                o->v.z = o->x2c + o->x20->pos.z;
                 break;
             }
         case 3:
             {
                 static int n3 = 3; /* unused static: the DOL keeps its guarded init (stores 3, never read) */
                 if (h > 0.05f * (f32)t->x32) {
-                    o->x4->attack_state = 2;
+                    o->base.owner->health.attack_state = 2;
                     o->x28 = 4;
                 }
                 fn_8014fe38(o);
                 ok = 1;
                 s = 3.0f;
-                o->v.z = o->x2c + o->x20->x1c;
+                o->v.z = o->x2c + o->x20->pos.z;
                 break;
             }
         case 4:
             fn_8014fe38(o);
             ok = 1;
             s = 3.0f;
-            o->v.z = o->x2c + o->x20->x1c;
+            o->v.z = o->x2c + o->x20->pos.z;
             break;
         case 5:
             {
                 static int n5 = 3;
                 if (h > 0.05f * (f32)t->x32) {
-                    o->x4->attack_state = 3;
+                    o->base.owner->health.attack_state = 3;
                     o->x28 = 3;
                 }
                 fn_8014fe38(o);
                 ok = 1;
                 s = 3.0f;
-                o->v.z = o->x2c + o->x20->x1c;
+                o->v.z = o->x2c + o->x20->pos.z;
                 break;
             }
         }
@@ -250,13 +224,13 @@ extern "C" void fn_8014f640(O *o) {
             r->x1ec[k] = 1000.0f;
         }
         if (ok) {
-            A *b = o->x4;
+            Character *b = o->base.owner;
             f32 dx;
             f32 dy;
             f32 dz;
             f32 dt;
-            dz = o->v.z - b->x1c;
-            dx = o->v.x - b->pos_x;
+            dz = o->v.z - b->pos.z;
+            dx = o->v.x - b->pos.x;
             dy = 0.0f;
             if (dx * dx + dy * dy + dz * dz < 0.09f) {
                 dx = 0.0f;
@@ -266,25 +240,25 @@ extern "C" void fn_8014f640(O *o) {
             dz *= s;
             dt = D_80360434[1];
             pd = (V4 *)dd;
-            dy = ((16.5288f - ht(b)) - b->pos_y) / (10.0f * dt);
+            dy = ((16.5288f - ht(b)) - b->pos.y) / (10.0f * dt);
             set3(pd, dx * dt, dy * dt, dz * dt);
-            set3(&p, b->pos_x + pd->x, b->pos_y + pd->y, b->x1c + pd->z);
+            set3(&p, b->pos.x + pd->x, b->pos.y + pd->y, b->pos.z + pd->z);
             SetMoveGoal__8ActivityFRC4Vec4(o, &p);
         } else {
-            A *b = o->x4;
+            Character *b = o->base.owner;
             f32 dx = 0.0f;
-            f32 dy = 3.0f * -b->pos_y;
+            f32 dy = 3.0f * -b->pos.y;
             f32 dz = 0.0f;
             f32 dt;
             if (o->x28 == 6) {
-                f32 x = b->pos_x, v;
+                f32 x = b->pos.x, v;
                 if (x < 35.1f) { v = 35.1f - x; v *= s; dx = v; }
                 else if (x > 42.1f) { v = 42.1f - x; v *= s; dx = v; }
             }
             dt = D_80360434[1];
             pd = (V4 *)dd2;
             set3(pd, dx * dt, dy * dt, dz * dt);
-            set3(&p2, b->pos_x + pd->x, b->pos_y + pd->y, b->x1c + pd->z);
+            set3(&p2, b->pos.x + pd->x, b->pos.y + pd->y, b->pos.z + pd->z);
             SetMoveGoal__8ActivityFRC4Vec4(o, &p2);
         }
     }

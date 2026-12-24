@@ -11,6 +11,8 @@ struct V4 {
     float x, y, z, w;
     void scale(float k) { x *= k; y *= k; z *= k; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 static inline void Set(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 extern "C" {
 extern double __frsqrte(double);
@@ -46,10 +48,8 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct Vec3 { float x, y, z; };
-static inline void Sub(V4 *d, const Vec3 *a, const Vec3 *b) { Set(d, a->x - b->x, a->y - b->y, a->z - b->z); }
-struct QueuedPickup { int type; Vec3 pos; char pad[0x38 - 0x10]; };
-typedef struct P { char p0[0x14]; Vec3 pos; } P;
+static inline void Sub(V4 *d, const V3 *a, const V3 *b) { Set(d, a->x - b->x, a->y - b->y, a->z - b->z); }
+struct QueuedPickup { int type; V3 pos; char pad[0x38 - 0x10]; };
 struct PickupManager {
     char pad[0x38];
     QueuedPickup **queuedPtrs;
@@ -57,11 +57,11 @@ struct PickupManager {
     u32 queuedCount;
 };
 extern "C" {
-extern P *sda_m7708;
+extern Character *sda_m7708;
 extern float sda_m7de8;
 extern char *sda_m7538;
 extern u8 HullSet_ContainsPointSkip2000(void *, const V4 *, float, int);
-extern u8 fn_8017abe0(PickupManager *, QueuedPickup *, P *, u8);
+extern u8 fn_8017abe0(PickupManager *, QueuedPickup *, Character *, u8);
 }
 static inline V4 Scale(const V4 &a, f32 k) { V4 r; r.x = a.x * k; r.y = a.y * k; r.z = a.z * k; r.w = a.w; return r; }
 extern "C" void fn_8017a974(PickupManager *o) {
@@ -71,7 +71,7 @@ extern "C" void fn_8017a974(PickupManager *o) {
     V4 q;
     V4 d;
     V4 *pd = &d;
-    Sub(pd, &e->pos, &sda_m7708->pos);
+    Sub(pd, &e->pos, &(*(V3 *)&sda_m7708->pos));
     d.scale(1.0f / My_sqrtf(pd->x * pd->x + pd->y * pd->y + pd->z * pd->z));
     V4 off;
     off.x = d.x; off.y = 0.0f; off.z = d.z;

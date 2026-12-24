@@ -243,3 +243,13 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
         fn_80214f50(sda_m69c0 + 0x1c8, &v, 0, sda2_m5814, sda2_m5814);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(X310, AT(X310, max_health, Shared_BattleStats, max_health));
+SAME_LAYOUT(O, AT(O, x14, Shared_Character, pos) && AT(O, xbc, Shared_Character, progress) && AT(O, power, Shared_Character, power) &&
+    AT(O, char_type, Shared_Character, char_type) && AT(O, flags233, Shared_Character, flags233) && AT(O, s, Shared_Character, flags234) &&
+    AT(O, flags23a, Shared_Character, flags23a) && AT(O, t, Shared_Character, flags23b) && AT(O, x24c, Shared_Character, activity) &&
+    AT(O, u, Shared_Character, activity.data.owner) && AT(O, stats, Shared_Character, health.stats) && AT(O, v, Shared_Character, health.owner) &&
+    AT(O, hp, Shared_Character, health.hp) && AT(O, w, Shared_Character, health.shield_strength) && AT(O, x614, Shared_Character, link.cell) &&
+    AT(O, x_, Shared_Character, link.prev));

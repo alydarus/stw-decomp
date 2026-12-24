@@ -1,12 +1,9 @@
 /* 8017ba2c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017ba2c */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0x14]; float x14, x18, x1c; } T;
-typedef struct { float x0, x4, x8, xc, x10, x14, x18; char p1c[8]; T *x24; float x28, x2c; F8 f30; char p31[0xb]; char x3c[4]; } O;
+typedef struct { float x0, x4, x8, xc, x10, x14, x18; char p1c[8]; Character *x24; float x28, x2c; Bits8 f30; char p31[0xb]; char x3c[4]; } O;
 typedef struct { float x0, x4; char p8[8]; } DT;
-typedef struct { float x, y, z; } U3;
 extern DT D_80360434;
 extern float sda2_m5814;
 extern float sda2_m57a8;
@@ -30,17 +27,17 @@ static inline void step(O *o, float dt) {
 void fn_8017ba2c(O *o) {
     V4 v;
     float ang;
-    if (!o->f30.a0) return;
+    if (!o->f30.b0) return;
     {
-        T *t = o->x24;
+        Character *t = o->x24;
         float w;
-        U3 off;
+        V3 off;
         float tz, tx, ty;
         float vz, vx, vy;
         off.x = 0.0f; off.y = 1.1f; off.z = 0.0f;
-        tz = t->x1c + off.z;
-        tx = t->x14 + off.x;
-        ty = t->x18 + off.y;
+        tz = t->pos.z + off.z;
+        tx = t->pos.x + off.x;
+        ty = t->pos.y + off.y;
         vz = tz - o->x8;
         vx = tx - o->x0;
         vy = ty - o->x4;
@@ -65,7 +62,7 @@ void fn_8017ba2c(O *o) {
         float zz = v.z * v.z;
         if (zz + (xx + yy) < 3.0625f) fn_8017c1a8(o, &v);
     }
-    if (!o->f30.a1) return;
+    if (!o->f30.b1) return;
     o->x28 = o->x28 + D_80360434.x4;
     if (!sda_m6b48) {
         sda_m6b48 = 1;
@@ -73,7 +70,7 @@ void fn_8017ba2c(O *o) {
     }
     ang = (float)atan2(o->x10, o->x18);
     step(o, D_80360434.x4);
-    if (!o->f30.a1) return;
+    if (!o->f30.b1) return;
     fn_8017bc4c(o, &ang);
     fn_8017bdf8(o);
     step(o, D_80360434.x4);

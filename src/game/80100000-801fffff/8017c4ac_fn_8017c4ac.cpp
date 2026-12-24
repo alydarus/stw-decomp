@@ -15,27 +15,28 @@ extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 cosf(f32 x) { return cos(x); }
 static inline f32 sinf(f32 x) { return sin(x); }
-struct V4_8017c4ac {
+struct V4 {
     f32 x, y, z, w;
-    V4_8017c4ac() {}
-    V4_8017c4ac(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
-    V4_8017c4ac &operator=(const V4_8017c4ac &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
-    V4_8017c4ac operator-(const V4_8017c4ac &b) const { return V4_8017c4ac(x - b.x, y - b.y, z - b.z); }
-    V4_8017c4ac operator*(f32 k) const { return V4_8017c4ac(x * k, y * k, z * k); }
-    V4_8017c4ac &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
+    V4() {}
+    V4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
+    V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
+    V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
+    V4 &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
     f32 len() const { return My_sqrtf(z * z + (x * x + y * y)); }
     void normalize() { *this *= 1.0f / len(); }
-    f32 dot(const V4_8017c4ac &b) const { return x * b.x + y * b.y + z * b.z; }
+    f32 dot(const V4 &b) const { return x * b.x + y * b.y + z * b.z; }
     void rotY(f32 a) { f32 ox = x; f32 c = cosf(a); f32 s = sinf(a); x = x * c + z * s; z = ox * -s + z * c; }
 };
-struct Ob_8017c4ac { char p0[0x14]; V4_8017c4ac x14; char p24[0x50 - 0x24]; f32 x50; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct BF_8017c4ac { u8 b0_3 : 4; u8 b4 : 1; u8 b5_7 : 3; };
-struct O_8017c4ac { V4_8017c4ac x0; V4_8017c4ac x10; Ob_8017c4ac *x20; Ob_8017c4ac *x24; char p28[4]; f32 x2c; BF_8017c4ac x30; };
+struct O_8017c4ac { V4 x0; V4 x10; Character *x20; Character *x24; char p28[4]; f32 x2c; BF_8017c4ac x30; };
 extern "C" f32 sda_m7de4;
 extern "C" void *sda_m69c0;
-extern "C" Ob_8017c4ac *sda_m7708;
-extern "C" void fn_8017bd2c(O_8017c4ac *, V4_8017c4ac *);
-extern "C" void fn_80222464(void *, const V4_8017c4ac *, f32);
+extern "C" Character *sda_m7708;
+extern "C" void fn_8017bd2c(O_8017c4ac *, V4 *);
+extern "C" void fn_80222464(void *, const V4 *, f32);
 extern "C" void Character_RumbleShort(void *);
 extern "C" void fn_8017c4ac(O_8017c4ac *o, u8 flag) {
     f32 th;
@@ -43,12 +44,12 @@ extern "C" void fn_8017c4ac(O_8017c4ac *o, u8 flag) {
     o->x30.b4 = 1;
     th = flag ? 0.2f : 0.707f;
     o->x10.len();
-    V4_8017c4ac d = o->x20->x14 - o->x24->x14;
+    V4 d = o->x20->pos - o->x24->pos;
     f32 k = sda_m7de4;
     d.normalize();
     o->x10.normalize();
-    V4_8017c4ac t(0.0f, 0.0f, 1.0f);
-    t.rotY(o->x24->x50);
+    V4 t(0.0f, 0.0f, 1.0f);
+    t.rotY(o->x24->yaw);
     if (d.dot(t) > th) {
         o->x10 = d * k;
     } else {

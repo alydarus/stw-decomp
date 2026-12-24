@@ -5,6 +5,7 @@
    801b124c/58/60 store xyz at sp+14/18/1c via the same vector view as in 801bb320. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -20,13 +21,11 @@ struct M {
     }
 };
 struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
-struct Unit { char p[0x188]; Skeleton *skeleton; M *bone_matrices; };
-struct V4 { float x, y, z, w; };
 struct Projectile {
     V4 pos, vel, prev;
     Projectile *next;
     char p34[0x44 - 0x34];
-    Unit *unit;
+    Character *unit;
     char p48[4];
     struct { u32 id; u32 handle; char p8[8]; } sound;
 };
@@ -92,8 +91,8 @@ extern "C" void HomingFireballs_Move(Emitter *o) {
     o->used = 0;
     for (; p; p = p->next) {
         if (p->unit) {
-            Skeleton *a = p->unit->skeleton;
-            M *tm = (a == 0) ? &D_803c76ac : &p->unit->bone_matrices[(a->bone_map[0] < a->bone_count) ? a->bone_map[0] : a->bone_map[0]];
+            Skeleton *a = p->unit->anim.skeleton;
+            M *tm = (a == 0) ? &D_803c76ac : &((M *)p->unit->anim.bone_matrices)[(a->bone_map[0] < a->bone_count) ? a->bone_map[0] : a->bone_map[0]];
             float dx = tm->m[0][3] - p->pos.x;
             float dy = tm->m[1][3] - p->pos.y;
             float dz = tm->m[2][3] - p->pos.z;

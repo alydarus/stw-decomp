@@ -19,7 +19,6 @@
    Review evidence: 8018e264 stores f31 at sp+0x14 with no definition in this routine. Caller 8018f0a0 names Rider_Update. */
 #include "match/ctx.h"
 
-struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -28,10 +27,12 @@ struct V4 {
     V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
     f32 magXZ2() const { return x * x + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Q { char *x0; char p4[0x74]; void *x78; char p7c[6]; u16 x82; u32 x84; };
 struct P { Q *x0; f32 x4, x8; };
-struct H { u32 x0; void *x4; B8 f8; char p9[3]; P *xc; };
-struct E;
+struct H { u32 x0; void *x4; Bits8 f8; char p9[3]; P *xc; };
+struct Character;
 #include "include/entity_iface_803145bc.h"
 struct Class_v8033aa88 : Class_v80316cf0 {
     virtual void vf120();                           /* +120 8022a514: empty; Xbox ret */
@@ -44,21 +45,15 @@ struct Class_v8033aa88 : Class_v80316cf0 {
     virtual void vf13c();                           /* +13c 8022a058: empty; Xbox ret */
     virtual void vf140();                           /* +140 8022a05c: empty; Xbox ret */
     virtual f32 vf144(const V4 *, V4 *);            /* +144 8022a440: Xbox ret 8; reads x,y,z of the first, stores four words to the second, returns the squared distance in f1 */
-    virtual void vf148(u32, E *);                   /* +148 8006fdb0: empty; Xbox ret 8; override 8022f29c compares the first unsigned and reads +0xc4 of the second */
-    virtual u8 vf14c(E *, u8, u8, V4 *) = 0;        /* +14c 00000000: pure; Xbox overrides ret 0x10 returning al; override 802294cc tests the 2nd/3rd as bytes */
+    virtual void vf148(u32, Character *);                   /* +148 8006fdb0: empty; Xbox ret 8; override 8022f29c compares the first unsigned and reads +0xc4 of the second */
+    virtual u8 vf14c(Character *, u8, u8, V4 *) = 0;        /* +14c 00000000: pure; Xbox overrides ret 0x10 returning al; override 802294cc tests the 2nd/3rd as bytes */
 };
-struct E {
-    char p0[0x14]; V4 x14; char p24[0x34]; V4 x58; char p68[0x5c]; int xc4;
-    char pc8[0xd0]; f32 x198; char p19c[0x10]; int x1ac; char p1b0[0x38];
-    V4 x1e8; char p1f8[0x235 - 0x1f8]; B8 f235, f236; char p237[0x1d];
-    int x254; char p258[0xb4]; B8 f30c;
-};
-struct O { char p0[4]; E *x4; char p8[8]; f32 x10; char p14[0xc]; H x20; char p30[0x80]; B8 fb0; };
+struct O { char p0[4]; Character *x4; char p8[8]; f32 x10; char p14[0xc]; H x20; char p30[0x80]; Bits8 fb0; };
 extern f32 sda_m7528;
 extern f32 sda_m7da0;
 extern char *sda_m7538;
 extern "C" {
-void fn_8015a31c(E *, u8);
+void fn_8015a31c(Character *, u8);
 s32 fn_80264810(char **);
 void FxHandle_play(H *, const V4 *);
 void FxHandle_stop(H *);
@@ -66,7 +61,7 @@ void Rider_SweepHands(O *);
 void FxHandle_update(H *, const V4 *);
 void Rider_UpdateThrowCamera(O *);
 Class_v8033aa88 *Grid_FindThingNear(char *, const V4 *, u32, f32);
-void Character_TakeChargeWallDamage(E *);
+void Character_TakeChargeWallDamage(Character *);
 void Rider_HitCharactersInFront(O *);
 }
 static inline u8 t0(Q *q, H *h, u32 id) {
@@ -83,39 +78,39 @@ static inline u8 t1(H *h) {
 }
 extern "C" void Rider_Update(O *o) {
     f32 a, b;
-    if (o->x4->x198 < 0.05f) {
+    if (o->x4->anim.time < 0.05f) {
         o->fb0.b0 = 0;
         o->fb0.b1 = 0;
     }
-    if (o->x4->xc4 == 9) {
+    if (o->x4->char_type == 9) {
         a = 0.75f;
         b = 1.35f;
     } else {
         a = 0.05f;
         b = 0.55f;
     }
-    if (o->x4->x1ac >= 11 && o->x4->x1ac <= 16) {
+    if (o->x4->anim.clip_id >= 11 && o->x4->anim.clip_id <= 16) {
         u8 changed = 0;
-        if (!o->fb0.b0 && o->x4->x198 >= a) {
+        if (!o->fb0.b0 && o->x4->anim.time >= a) {
             o->fb0.b0 = 1;
             changed = 1;
         }
-        if (!o->fb0.b1 && o->x4->x198 >= b) {
+        if (!o->fb0.b1 && o->x4->anim.time >= b) {
             o->fb0.b1 = 1;
             changed = 1;
         }
         if (changed) fn_8015a31c(o->x4, 0);
     }
-    if (o->x4->xc4 != 9) {
-        if (o->x4->x1ac >= 19 && o->x4->x1ac <= 24) {
-            if (o->x20.x4 && !t1(&o->x20)) FxHandle_play(&o->x20, &o->x4->x14);
+    if (o->x4->char_type != 9) {
+        if (o->x4->anim.clip_id >= 19 && o->x4->anim.clip_id <= 24) {
+            if (o->x20.x4 && !t1(&o->x20)) FxHandle_play(&o->x20, &o->x4->pos);
             {
                 u8 changed = 0;
-                if (!o->fb0.b0 && o->x4->x198 > 0.1f) {
+                if (!o->fb0.b0 && o->x4->anim.time > 0.1f) {
                     o->fb0.b0 = 1;
                     changed = 1;
                 }
-                if (!o->fb0.b1 && o->x4->x198 > 0.6f) {
+                if (!o->fb0.b1 && o->x4->anim.time > 0.6f) {
                     o->fb0.b1 = 1;
                     changed = 1;
                 }
@@ -126,15 +121,15 @@ extern "C" void Rider_Update(O *o) {
         }
         Rider_SweepHands(o);
     }
-    if (o->x20.x4) FxHandle_update(&o->x20, &o->x4->x14);
+    if (o->x20.x4) FxHandle_update(&o->x20, &o->x4->pos);
     Rider_UpdateThrowCamera(o);
-    o->x4->f236.b4 = 0;
-    if (!o->x4->f30c.b0) {
-        V4 d = o->x4->x14 - o->x4->x58;
+    o->x4->flags236.b4 = 0;
+    if (!o->x4->state30c.b0) {
+        V4 d = o->x4->pos - o->x4->prev_pos;
         f32 r = 10.0f * sda_m7528;
         f32 r2 = r * r;
-        if (o->x4->x1ac == 60 && o->x4->f235.b2) {
-            V4 p = o->x4->x14 - o->x4->x1e8 * sda_m7da0;
+        if (o->x4->anim.clip_id == 60 && o->x4->flags235.b2) {
+            V4 p = o->x4->pos - o->x4->wall_normal * sda_m7da0;
             p.y += 0.5f;
             Class_v8033aa88 *x = Grid_FindThingNear(sda_m7538, &p, 10, 1.0f);
             if (x) x->vf14c(o->x4, 0, 0, &p);
@@ -143,14 +138,14 @@ extern "C" void Rider_Update(O *o) {
             f32 m = d.magXZ2();
             o->x10 = m;
             if (m < r2) {
-                if (!o->x4->f30c.b1) {
-                    o->x4->f236.b2 = 1;
-                    o->x4->f236.b5 = 1;
+                if (!o->x4->state30c.b1) {
+                    o->x4->flags236.b2 = 1;
+                    o->x4->flags236.b5 = 1;
                 }
             } else {
-                o->x4->f236.b2 = 0;
-                o->x4->f236.b5 = 1;
-                if (o->x4->x254 == 26) Rider_HitCharactersInFront(o);
+                o->x4->flags236.b2 = 0;
+                o->x4->flags236.b5 = 1;
+                if (o->x4->activity.data.id == 26) Rider_HitCharactersInFront(o);
             }
         }
     }

@@ -6,15 +6,14 @@
 //CPP
 #include "match/ctx.h"
 
-struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct D2 { float x, y; D2(float a, float b) : x(a), y(b) {} };
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0xc4]; int char_type; char pc8[0x233 - 0xc8]; F8 flags233; char p234[0x34c - 0x234]; int health_mode; } Character;
 typedef struct { char p[0xcc]; V4 v[7]; char p13c[0x1bc - 0x13c]; V4 v1bc; float f1cc[8]; float f1ec[8]; } T;
-typedef struct { F8 flags; char p1[3]; Character *owner; int id; char *vtable; s8 head; } Activity;
+typedef struct { ActivityData base; s8 head; } OwnActivity;
 typedef struct { int x; char p[0x40]; } G;
 extern "C" char D_803239c0[];
 extern "C" G D_80448bc0;
@@ -24,28 +23,28 @@ extern "C" void fn_802556a0(G *, int);
 extern "C" void Character_ChangeType(Character *, int, int);
 extern "C" void Character_SetAllianceGroup(Character *, int);
 extern "C" T *fn_80155e18(void);
-extern "C" void __dt__8ActivityFv(Activity *, int);
+extern "C" void __dt__8ActivityFv(OwnActivity *, int);
 static inline u8 chk(int k) {
     return k == 0x44 || k == 0x27;
 }
-extern "C" Activity *Act9f_Hydra159_dtor(Activity *o);
-Activity *Act9f_Hydra159_dtor(Activity *o) {
+extern "C" OwnActivity *Act9f_Hydra159_dtor(OwnActivity *o);
+OwnActivity *Act9f_Hydra159_dtor(OwnActivity *o) {
     if (o) {
         Character *e;
         s8 i;
         T *t;
-        o->vtable = D_803239c0;
-        o->owner->flags233.a6 = 1;
-        o->flags.a2 = 1;
-        o->flags.a1 = 1;
-        o->owner->health_mode = 0;
-        e = o->owner;
+        o->base.vtbl = D_803239c0;
+        o->base.owner->flags233.b6 = 1;
+        o->base.flags.byte.hi.b2 = 1;
+        o->base.flags.byte.hi.b1 = 1;
+        o->base.owner->health.mode = 0;
+        e = o->base.owner;
         if (chk(e->char_type)) {
             fn_802556a0(&D_80448bc0, 0);
             if (e->char_type == 0x44) Character_ChangeType(e, 1, 0);
             else if (e->char_type == 0x27) Character_ChangeType(e, 0x43, 0);
         }
-        Character_SetAllianceGroup(o->owner, 9);
+        Character_SetAllianceGroup(o->base.owner, 9);
         i = o->head;
         t = fn_80155e18();
         if (i < 7) {

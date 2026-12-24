@@ -5,8 +5,9 @@
 typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
-struct Vec4_8005aebc { f32 x, y, z, w; Vec4_8005aebc(); };    /* empty constructor 0x8005aebc */
-struct Character { char p0[0xc4]; int type; };
+struct V4 { f32 x, y, z, w; V4(); };    /* empty constructor 0x8005aebc */
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct FrameTask {    /* vtable 0x8032369C; all of them hang in one list */
     FrameTask *next;
     void *owner;
@@ -35,7 +36,7 @@ struct Rider : FrameTask {    /* vtable 0x8032E478 */
     s16 x14;
     char p16[10];
     Handle handle;
-    Vec4_8005aebc point[8];
+    V4 point[8];
     u8 xb0a : 1, xb0b : 1, xb0c : 1, xb0d : 1, xb0e : 4;
     Rider(Character *c);
     virtual ~Rider();    /* 0x8018dec0 */
@@ -45,7 +46,7 @@ Rider::Rider(Character *c) : FrameTask(c, Rider_Update_callback), x10(0.0f) {
     xb0b = 0;
     xb0c = 0;
     xb0d = 0;
-    if (((Character *)owner)->type == 9) {
+    if (((Character *)owner)->char_type == 9) {
         x14 = 36;
     } else {
         void *sound = fn_8015e8dc(c, 48);

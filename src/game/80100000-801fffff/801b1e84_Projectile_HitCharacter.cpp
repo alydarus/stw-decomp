@@ -8,10 +8,10 @@
    from the result of Character_TakeMissileHitFrom / Character_TakeMissileHitObject. rival() raises the counter +0x5fe of the holder of +0x40 when it is
    nearer to o than to the old target at +0x44. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef struct H H;
 typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
 struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
-typedef struct { char p[0x14]; float x; char p18[4]; float z; char p20[0x5fd-0x20]; u8 incoming; u8 failed_count; } P44;
 struct O;
 struct P40 {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
@@ -21,17 +21,15 @@ struct P40 {
     virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29();
     virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
     virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41();
-    virtual P44 *g();
+    virtual Character *g();
 };
 typedef struct O O;
 struct O {
-    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; float yaw; float pitch; P40 *owner; P44 *unit; P40 *body;
+    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; float yaw; float pitch; P40 *owner; Character *unit; P40 *body;
     H sound; H *sound2; int kind;
     u8 alt : 1; u8 s0 : 1; u8 s1 : 1; u8 s2 : 1; u8 s3 : 1; u8 landed : 1; u8 r64b : 2;
     char p65[0x68 - 0x65]; int state; int bone; int effect; s8 slot;
 };
-typedef struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
-typedef struct { float x, y, z, w; } V4;
 typedef struct { V4 p0; V4 p1; } Sg;
 extern P40 *sda_m7708;
 extern "C" {
@@ -43,7 +41,7 @@ u8 fn_801b24c0(O *, P40 *);
 u8 Character_IsPointNearRomanPriest(P40 *, Sg *, int, u8, int *);
 u8 Character_HitTestPoints(P40 *, Sg *, int, int *, u8, float);
 void fn_80159fc0(int, P40 *);
-int Character_TakeMissileHitFrom(P40 *, P44 *, int, u8, bool, float, F8 *);
+int Character_TakeMissileHitFrom(P40 *, Character *, int, u8, bool, float, Bits8 *);
 int Character_TakeMissileHitObject(P40 *, float, P40 *, int, u8, bool);
 void FxHandle_attach_by_id(H *, int, int);
 void FxHandle_play(H *, O *);
@@ -69,15 +67,15 @@ static inline void StopAll(O *o) {
         if (o->sound2 && o->sound2->range && Valid(o->sound2)) FxHandle_stop(o->sound2);
 }
 static inline void rival(O *o, P40 *e) {
-    if (o->unit && o->unit != (P44 *)e && o->owner->g()) {
-        P44 *q = o->unit;
-        P44 *r = o->owner->g();
+    if (o->unit && o->unit != (Character *)e && o->owner->g()) {
+        Character *q = o->unit;
+        Character *r = o->owner->g();
         float dx2, dx, dz, dz2, rz, rx;
-        rx = r->x;
-        rz = r->z;
-        dz = rx - q->x;
+        rx = r->pos.x;
+        rz = r->pos.z;
+        dz = rx - q->pos.x;
         dz2 = rx - o->x;
-        dx = rz - q->z;
+        dx = rz - q->pos.z;
         dx2 = rz - o->z;
         if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
     }
@@ -96,14 +94,14 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
     if (okv) {
     if (o->kind == 1 || (o->kind == 2 || o->kind == 3) || o->kind == 4) fn_80159fc0(0, e);
     if (c) {
-        P44 *g = o->owner->g();
+        Character *g = o->owner->g();
         if (e == sda_m7708 && o->kind == 1 && o->alt) fn_8015a14c(0x49, o, 0);
         if (g) {
-            F8 fl;
+            Bits8 fl;
             /* the game clears the four bits twice: 0x801b1fb8..0x801b1ff0, then 0x801b1ff8..0x801b2020 */
-            fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
-            fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
-            fl.a = o->s0; fl.b = o->s1; fl.c = o->s2; fl.d = o->s3;
+            fl.b0 = 0; fl.b1 = 0; fl.b2 = 0; fl.b3 = 0;
+            fl.b0 = 0; fl.b1 = 0; fl.b2 = 0; fl.b3 = 0;
+            fl.b0 = o->s0; fl.b1 = o->s1; fl.b2 = o->s2; fl.b3 = o->s3;
             res = Character_TakeMissileHitFrom(e, g, k, o->alt, o->kind == 4, o->yaw, &fl);
         } else {
             res = Character_TakeMissileHitObject(e, o->yaw, o->owner, k, o->alt, o->kind == 4);
@@ -132,8 +130,8 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
         break;
     case 4:
     case 5: {
-        P44 *g;
-        P44 *q;
+        Character *g;
+        Character *q;
         ret = 1;
         g = o->owner->g();
         q = o->unit;
@@ -165,6 +163,5 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
     }
     return ret;
 }
-
 
 

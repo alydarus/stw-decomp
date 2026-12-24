@@ -1,15 +1,13 @@
 /* 8017a408 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017a408 */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 /* stop(): the DOL forms each handle address as object + 4*i first, then loads with lwzu 0x120 (add r4, r25, r27 at 0x8017a5a8,
    lwzu at 0x8017a5ac), which is the int-pointer walk kept below. The object handed to stop() sits in its own register
    (lwzx r25 at 0x8017a53c; add r24, r0, r27 at 0x8017a704), hence the local e at both call sites. */
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-struct V3 { f32 x, y, z; };
 struct E {
     virtual void v00();
     virtual void v01();
@@ -85,7 +83,6 @@ struct E {
     char p4[0x14 - 4]; u8 x14; char p15[3]; int x18; char p1c[0xb0 - 0x1c]; u8 xb0; char pb1[0x120 - 0xb1]; int x120[3];
     char p12c[0x13c - 0x12c];
 };
-struct PL { char p[0x14]; f32 x14, x18, x1c; };
 struct O { char p[0x20]; E **x20; u32 x24; E *x28; u32 x2c; char p30[0x44 - 0x30]; u32 x44; };
 extern "C" {
 extern E *sda_m7708;
@@ -124,9 +121,9 @@ extern "C" void fn_8017a408(O *o) {
     f32 px, py, pz;
     u32 i;
     E *pl = sda_m7708;
-    px = ((PL *)pl)->x14;
-    py = ((PL *)pl)->x18;
-    pz = ((PL *)pl)->x1c;
+    px = ((Character *)pl)->pos.x;
+    py = ((Character *)pl)->pos.y;
+    pz = ((Character *)pl)->pos.z;
     /* first list: touch the player when within 1.3 on x and z and 3.0 on y */
     for (i = 0; i < o->x24; i++) {
         if (o->x20[i]) {

@@ -25,9 +25,8 @@
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 #undef MSL_INLINE
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
 
-struct V4 { f32 x, y, z, w; };
-struct M44 { f32 m[4][4]; };
 
 struct Skeleton {
     void *joints;
@@ -38,33 +37,22 @@ struct Skeleton {
 
 extern "C" M44 D_803a89d0;
 
-struct Health {
-    char p0[0x38];
-    int attack_state;
-};
 
-struct Character {
-    char p0[0x50];
-    f32 yaw;
-    char p54[0x188 - 0x54];
-    Skeleton *skeleton;
-    M44 *bone_matrices;
-    char p190[0x310 - 0x190];
-    Health health;
-
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
     const M44 *bone_mtx(int id) const
     {
         u8 k;
-        if (!skeleton)
+        if (!anim.skeleton)
             return &D_803a89d0;
-        k = skeleton->bone_map[id];
-        if (k >= skeleton->bone_count)
-            k = skeleton->bone_map[0];
-        return &bone_matrices[k];
+        k = anim.skeleton->bone_map[id];
+        if (k >= anim.skeleton->bone_count)
+            k = anim.skeleton->bone_map[0];
+        return &anim.bone_matrices[k];
     }
     u8 bone_index(int id) const
     {
-        const Skeleton *s = skeleton;
+        const Skeleton *s = anim.skeleton;
         u8 k;
         if (!s)
             return 0;
@@ -99,7 +87,7 @@ extern "C" void fn_8014d7ec(LookAt *o, const V4 *target)
         o->yaw_step = 0.0f;
         o->lower_yaw_step = 0.0f;
     } else if (o->track) {
-        const M44 *head = o->owner->bone_mtx(6);
+        const M44 *head = ((const CharacterFns *)o->owner)->bone_mtx(6);
         f32 angle = atan2f(target->x - head->m[0][3], target->z - head->m[2][3]);
         f32 body_yaw = o->owner->yaw;
         yaw = -wrap(angle - body_yaw, 6.2831855f);
@@ -120,7 +108,7 @@ extern "C" void fn_8014d7ec(LookAt *o, const V4 *target)
     fn_8014daa0(o, &o->yaw, &o->yaw_step, yaw);
     fn_8014daa0(o, &o->lower_yaw, &o->lower_yaw_step, lower_yaw);
 
-    int k = (s8)o->owner->bone_index(6);
+    int k = (s8)((const CharacterFns *)o->owner)->bone_index(6);
     o->joint_used[k] = 1;
     o->joint_turn[k].x = 0.0f;
     o->joint_turn[k].y = 0.0f;

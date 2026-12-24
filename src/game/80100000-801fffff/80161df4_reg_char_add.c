@@ -4,16 +4,16 @@
  * The adjacent removal routine clears that same bit at 80161e30..80161e40 and moves the byte at +4
  * at 80161e8c..90. The original does not check the 60-entry capacity before indexing at 80161e1c. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Ch { char p0[0x23b]; u8 registered : 1; } Ch;
-typedef struct Entry { Ch *ch; u8 x4; } Entry;
+typedef struct Entry { Character *ch; u8 x4; } Entry;
 typedef struct Registry { Entry entries[60]; u8 count; } Registry;
 
-void reg_char_add(Registry *r, Ch *c)
+void reg_char_add(Registry *r, Character *c)
 {
     int i;
     for (i = r->count; i > 0; i--) {
     }
     r->entries[r->count++].ch = c;
-    c->registered = 1;
+    c->flags23b.b0 = 1;
 }

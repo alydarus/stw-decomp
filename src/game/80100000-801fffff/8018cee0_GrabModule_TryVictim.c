@@ -9,86 +9,53 @@
    GrabModule_SetState(g, 1) starts the grab. The two u8 predicates are inlines (li 0 / li 1 + clrlwi.). Skeleton animation pointers fill +0x0c..+0x61b.
    8008a93c reads the owner pointer at +0x8c of the player subobject; 8018d4f4 sets grab+0x11c. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Bits;
-typedef struct Moves { char p0[0xc]; void *anim[0x184]; } Moves;
-typedef struct Gfx { char p0[0x65]; Bits f65; } Gfx;
-typedef struct Model { char p0[0x108]; Gfx *gfx; } Model;
-typedef struct Chr {
-    char p0[6];
-    u16 id;
-    char p8[0x14 - 8];
-    f32 x;
-    char p18[4];
-    f32 z;
-    char p20[0x188 - 0x20];
-    Moves *moves;
-    char p18c[0x233 - 0x18c];
-    Bits f233;
-    char p234[0x34c - 0x234];
-    int state;
-    char p350[2];
-    Bits f352;
-    char p353[0x548 - 0x353];
-    Model *model;
-    char p54c[0x5d0 - 0x54c];
-    Bits f5d0;
-} Chr;
-typedef struct Player {
-    char p0[0x14];
-    f32 x;
-    char p18[4];
-    f32 z;
-    char p20[0xc4 - 0x20];
-    int mode;
-    char pc8[0x1ac - 0xc8];
-    int sub;
-    char p1b0[0x450 - 0x1b0];
-    char controller[0xb4];
-} Player;
+typedef struct Skeleton { char p0[0xc]; void *anim[0x184]; } Skeleton;
+typedef struct SteeringHelper { char p0[0x65]; Bits8 f65; } SteeringHelper;
 typedef struct Grab {
     char p0[0x2c];
-    Player *pl;
+    Character *pl;
     char p30[0xf8 - 0x30];
-    Chr *victim;
+    Character *victim;
     int victim_id;
-    Chr *last;
+    Character *last;
     char p104[0x10c - 0x104];
     f32 range2;
     char p110[0x11c - 0x110];
     u32 mode;
 } Grab;
 
-u8 Path_IsCharacterBlocked(void *a, Chr *c);
+u8 Path_IsCharacterBlocked(void *a, Character *c);
 void GrabModule_SetState(Grab *g, u32 mode);
 
-static inline u8 is_busy(Chr *c)
+static inline u8 is_busy(Character *c)
 {
     u8 r = 0;
-    if (c->f5d0.b10 || c->state == 2 || c->state == 4 || c->f233.b80) r = 1;
+    if (c->flags5d0.b3 || c->health.mode == 2 || c->health.mode == 4 || c->flags233.b0) r = 1;
     return r;
 }
 
-static inline u8 is_ready(Chr *c)
+static inline u8 is_ready(Character *c)
 {
     u8 r = 0;
-    if (c->f352.b40 && c->f352.b20) r = 1;
+    if (c->health.flags42.b1 && c->health.flags42.b2) r = 1;
     return r;
 }
 
-static inline void set_victim(Grab *g, Chr *c)
+static inline void set_victim(Grab *g, Character *c)
 {
     g->victim = c;
-    if (c) g->victim_id = c->id;
+    if (c) g->victim_id = c->uid;
 }
 
-u8 GrabModule_TryVictim(Grab *g, Chr *c)
+u8 GrabModule_TryVictim(Grab *g, Character *c)
 {
-    Player *pl;
+    Character *pl;
     int k;
-    if (c && !is_busy(c) && is_ready(c) && (c != g->last || g->pl->mode == 9)) {
+    if (c && !is_busy(c) && is_ready(c) && (c != g->last || g->pl->char_type == 9)) {
         pl = g->pl;
-        switch (pl->mode) {
+        switch (pl->char_type) {
         case 0x2f:
             k = 0xe0;
             break;
@@ -97,9 +64,9 @@ u8 GrabModule_TryVictim(Grab *g, Chr *c)
             k = 0xdf;
             break;
         case 9:
-            if (pl->sub == 0x45 || pl->sub == 0x44) {
+            if (pl->anim.clip_id == 0x45 || pl->anim.clip_id == 0x44) {
                 k = 0xe2;
-            } else if (pl->sub == 0x47 || pl->sub == 0x46) {
+            } else if (pl->anim.clip_id == 0x47 || pl->anim.clip_id == 0x46) {
                 k = 0xe3;
             } else {
                 k = 0xe1;
@@ -112,12 +79,12 @@ u8 GrabModule_TryVictim(Grab *g, Chr *c)
             k = 0;
             break;
         }
-        if (c->moves->anim[k]) {
-            f32 dz = pl->z - c->z;
-            f32 dx = pl->x - c->x;
-            if (dx * dx + dz * dz < g->range2 && !Path_IsCharacterBlocked(pl->controller, c)) {
+        if (c->anim.skeleton->anim[k]) {
+            f32 dz = pl->pos.z - c->pos.z;
+            f32 dx = pl->pos.x - c->pos.x;
+            if (dx * dx + dz * dz < g->range2 && !Path_IsCharacterBlocked(&pl->path, c)) {
                 set_victim(g, c);
-                if (g->victim->model) g->victim->model->gfx->f65.b02 = 1;
+                if (g->victim->combat_mgr) g->victim->combat_mgr->steering->f65.b6 = 1;
                 GrabModule_SetState(g, 1);
                 return 1;
             }

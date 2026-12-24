@@ -1,30 +1,15 @@
 /* 80150a2c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80150a2c */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef float f32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct {
-    char p[0x14];
-    char x14[0xe0 - 0x14];
-    char xe0[0x194 - 0xe0];
-    int anim_frame;
-    f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
-    int anim_frame_end, anim_id;
-    struct F8 f1b0;
-} A;
-typedef struct { char p0[6]; u16 x6; char p8[0x30c - 8]; struct F8 f30c; } G;
-typedef struct {
-    u16 h;
-    char p2[2];
-    A *x4;
-    int x8;
-    void *xc;
+    ActivityData base;
     V4 v;
-    G *x20;
+    Character *x20;
     unsigned int x24;
     int x28;
     f32 x2c, x30;
@@ -33,7 +18,7 @@ typedef struct {
     char p39[3];
     int x3c; void *x40;
 } O;
-typedef struct { struct F8 b; } OB;
+typedef struct { struct Bits8 b; } OB;
 extern char D_803af484[];
 extern int sda_m6630;
 extern const f32 sda2_m5dc0, sda2_m5db8, sda2_m5d38;
@@ -46,60 +31,60 @@ void fn_8020468c(char *, int, void *);
 void FxHandle_stop(int *);
 void FxHandle_play(int *, void *);
 int Rng_int(int *, int);
-static inline void setState(A *p, int s, int n) {
-    if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->xe0);
-    p->anim_id = s;
-    p->anim_time = sda2_m5dc0;
-    p->anim_rate = sda2_m5db8;
-    p->anim_frame = (int)(p->anim_time / sda2_m5d38);
-    p->f1b0.a0 = 1;
-    p->anim_time_prev = p->anim_time;
-    p->anim_frame_end = p->anim_frame + n;
-    { f32 e = sda2_m5d38 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    MatrixBlock_StartClip(p->xe0, p->xe0);
+static inline void setState(Character *p, int s, int n) {
+    if (p->anim.flags.b0) ActorAnimView_CaptureBlendPose(&p->anim);
+    p->anim.clip_id = s;
+    p->anim.time = sda2_m5dc0;
+    p->anim.speed = sda2_m5db8;
+    p->anim.frame = (int)(p->anim.time / sda2_m5d38);
+    p->anim.flags.b0 = 1;
+    p->anim.loop_start = p->anim.time;
+    p->anim.loop_end_frame = p->anim.frame + n;
+    { f32 e = sda2_m5d38 * (f32)p->anim.loop_end_frame; p->anim.loop_length = e - p->anim.loop_start; }
+    MatrixBlock_StartClip(&p->anim, &p->anim);
 }
-static inline void stop(A *p) {
-    p->anim_time = sda2_m5dc0;
-    p->anim_frame = 0;
-    MatrixBlock_StartClip(p->xe0, p->xe0);
+static inline void stop(Character *p) {
+    p->anim.time = sda2_m5dc0;
+    p->anim.frame = 0;
+    MatrixBlock_StartClip(&p->anim, &p->anim);
 }
 static inline void attach(O *o) {
     if (o->x40) {
         FxHandle_stop(&o->x3c);
-        FxHandle_play(&o->x3c, o->x4->x14);
+        FxHandle_play(&o->x3c, &o->base.owner->pos);
     }
 }
 void fn_80150a2c(O *o) {
-    A *a;
+    Character *a;
     {
-        G *g = o->x20;
-        if (g && o->x24 != g->x6) o->x20 = 0;
+        Character *g = o->x20;
+        if (g && o->x24 != g->uid) o->x20 = 0;
     }
-    a = o->x4;
-    switch (a->anim_id) {
+    a = o->base.owner;
+    switch (a->anim.clip_id) {
     case 0x1a:
-        if (!fn_8014f584(o)) stop(o->x4);
+        if (!fn_8014f584(o)) stop(o->base.owner);
         break;
     case 0x1d:
         setState(a, 0x1a, 2);
         o->x28 = 1;
-        fn_8020468c(D_803af484, 0x6e, o->x4->x14);
+        fn_8020468c(D_803af484, 0x6e, &o->base.owner->pos);
         break;
     case 0x31:
     case 0x4c:
         o->x34++;
         if (o->x20 == 0) {
             fn_80150518(o);
-        } else if (o->x20->f30c.a1 && o->x34 <= 1) {
+        } else if (o->x20->state30c.b1 && o->x34 <= 1) {
             attach(o);
-            setState(o->x4, 0x4c, 2);
+            setState(o->base.owner, 0x4c, 2);
             o->x28 = 5;
         } else if (fn_80150f00(o)) {
             if (Rng_int(&sda_m6630, 2) + 1 < o->x34) {
                 fn_80150518(o);
             } else {
                 attach(o);
-                setState(o->x4, 0x4c, 2);
+                setState(o->base.owner, 0x4c, 2);
             }
         } else {
             fn_80150518(o);
@@ -110,12 +95,12 @@ void fn_80150a2c(O *o) {
     case 0x3c:
     case 0x3d:
         o->x28 = 9;
-        setState(o->x4, 0xe6, 5);
+        setState(o->base.owner, 0xe6, 5);
         break;
     case 0xe6:
-        ((OB *)o)->b.a2 = 1;
-        ((OB *)o)->b.a1 = 1;
-        stop(o->x4);
+        ((OB *)o)->b.b2 = 1;
+        ((OB *)o)->b.b1 = 1;
+        stop(o->base.owner);
         break;
     }
 }

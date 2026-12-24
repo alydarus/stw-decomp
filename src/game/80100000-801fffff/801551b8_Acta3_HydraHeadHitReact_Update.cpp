@@ -15,16 +15,15 @@
 /* Update: slot +0xc of the activity vtable 0x80323998. The constructor 0x80154fa8 installs that vtable and stores the activity id 0xa3 at +8;
    Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct V4 { f32 x, y, z, w; };
-struct M44 { f32 m[4][4]; };
 
 struct Phase {
     u8 pad0[0x32];
     u8 lo, hi;
 };
 
-struct Skel {
+struct Skeleton {
     u8 pad0[4];
     s32 n_bones;
     u8 pad8[4];
@@ -32,7 +31,7 @@ struct Skel {
     u8 bone_of[0x20];
 };
 
-static inline s32 bone_index(const Skel *s, s32 c)
+static inline s32 bone_index(const Skeleton *s, s32 c)
 {
     s32 k;
     if (s == 0) k = 0;
@@ -43,31 +42,18 @@ static inline s32 bone_index(const Skel *s, s32 c)
     return (s8)k;
 }
 
-struct Chr {
-    u8 pad0[0x14];
-    V4 pos;
-    u8 pad24[0x164];
-    Skel *skel;
-    M44 *mats;
-    u8 pad190[8];
-    f32 anim_t;
-    u8 pad19c[0x10];
-    s32 anim;
-    u8 pad1b0[0x19c];
-    s32 x34c;
-    u8 pad350[0x280];
-    u8 b5d0;
-
+/* functions of this file on the shared Character */
+struct Chr : Character {
     M44 *mat(s32 c)
     {
-        Skel *s = skel;
-        M44 *b = mats;
+        Skeleton *s = anim.skeleton;
+        M44 *b = anim.bone_matrices;
         return &b[bone_index(s, c)];
     }
     u8 busy() const
     {
         u8 r = 0;
-        if ((b5d0 >> 4) & 1 || x34c == 2 || x34c == 3) r = 1;
+        if ((WHOLE_BYTE(flags5d0) >> 4) & 1 || health.mode == 2 || health.mode == 3) r = 1;
         return r;
     }
 };
@@ -89,7 +75,7 @@ struct Mgr {
 
 struct Clock { f32 now, dt, x8; };
 
-extern Chr *sda_m7708;
+extern Character *sda_m7708;
 extern Mgr *sda_m69c0;
 extern Clock D_80360434;
 extern char D_803af484[];
@@ -98,17 +84,15 @@ struct Follower;
 extern "C" {
 f32 fabsf_ptr(f32 *);
 f32 SetMoveGoal__8ActivityFRC4Vec4(Follower *, V4 *);
-s32 fn_80279ae4(EffectPool *, Chr *, s8);
+s32 fn_80279ae4(EffectPool *, Character *, s8);
 void fn_80279bf4(EffectPool *, s32 *);
-void fn_80204340(void *, s32, Chr *);
+void fn_80204340(void *, s32, Character *);
 u8 fn_8027988c(EffectEntry *, V4 *, f32); /* result tested and 0.5f passed in f1 here; the catalogue signature lists two arguments */
-void Light__5BurnsFP9Charactersfi(void *, Chr *, s16, f32, Chr *);
+void Light__5BurnsFP9Charactersfi(void *, Character *, s16, f32, Character *);
 }
 
 struct Follower {
-    u8 pad0[4];
-    Chr *chr;
-    u8 pad8[8];
+    ActivityData base;
     f32 delay;
     u8 pad14[4];
     s32 handle;
@@ -120,7 +104,7 @@ struct Follower {
     u8 near_bone(s32 c)
     {
         V4 v;
-        M44 *m = sda_m7708->mat(c);
+        M44 *m = ((Chr *)sda_m7708)->mat(c);
         f32 z = m->m[2][3];
         f32 y = m->m[1][3];
         f32 x = m->m[0][3];
@@ -138,7 +122,7 @@ extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
         static u8 follow = 1;
         if (follow) {
             V4 v;
-            Chr *c = o->chr;
+            Character *c = o->base.owner;
             v = c->pos;
             static f32 base_y = -2.0f;
             dy = v.y - base_y;
@@ -147,21 +131,21 @@ extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
                 v.y += step * D_80360434.dt;
             }
             static f32 dist = 28.0f;
-            dz = dist + sda_m7708->pos.z - o->chr->pos.z;
+            dz = dist + sda_m7708->pos.z - o->base.owner->pos.z;
             if (fabsf_ptr(&dz) > 0.5f) v.z = 3.0f * dz * D_80360434.dt + v.z;
-            dx = o->x20 - o->chr->pos.x;
+            dx = o->x20 - o->base.owner->pos.x;
             if (fabsf_ptr(&dx) > 0.5f) v.x = 3.0f * dx * D_80360434.dt + v.x;
             SetMoveGoal__8ActivityFRC4Vec4(o, &v);
         }
-        Chr *c = o->chr;
-        Phase *ph = c->skel->phase[c->anim];
+        Character *c = o->base.owner;
+        Phase *ph = c->anim.skeleton->phase[c->anim.clip_id];
         f32 lo = 0.05f * ph->lo;
         f32 hi = 0.05f * ph->hi;
-        f32 t = c->anim_t;
+        f32 t = c->anim.time;
         s32 h = o->handle;
         if (h == -1 && t >= lo) {
-            o->handle = fn_80279ae4(&sda_m69c0->pool, c, bone_index(c->skel, 0x10));
-            fn_80204340(D_803af484, 0x75, o->chr);
+            o->handle = fn_80279ae4(&sda_m69c0->pool, c, bone_index(c->anim.skeleton, 0x10));
+            fn_80204340(D_803af484, 0x75, o->base.owner);
         } else if (h != -1 && t >= hi) {
             fn_80279bf4(&sda_m69c0->pool, &o->handle);
             o->done = 1;
@@ -170,7 +154,7 @@ extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
     }
     if (o->delay >= 0.0f) {
         o->delay -= D_80360434.dt;
-    } else if (!sda_m7708->busy() && o->handle != -1) {
-        if (o->near_bone(5) || o->near_bone(6)) Light__5BurnsFP9Charactersfi(D_803c8678, sda_m7708, 0x14, 10.0f, o->chr);
+    } else if (!((const Chr *)sda_m7708)->busy() && o->handle != -1) {
+        if (o->near_bone(5) || o->near_bone(6)) Light__5BurnsFP9Charactersfi(D_803c8678, sda_m7708, 0x14, 10.0f, o->base.owner);
     }
 }

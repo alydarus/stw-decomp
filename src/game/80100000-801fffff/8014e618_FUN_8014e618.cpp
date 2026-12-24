@@ -5,17 +5,8 @@
    See Ending and Ended in 8014cdb8, which tests the same activity id before 8014ed78. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Activity {
-    u8 b0:1, ending:1, ended:1, rest:5;
-    char p1[7];
-    int id;
-};
-
-struct Character {
-    char p0[0x24c];
-    Activity activity;
-};
 
 struct Guide {
     char p0[0x20];
@@ -27,13 +18,13 @@ struct Guide {
 
 struct HydraHeads;
 extern "C" void fn_8014accc(HydraHeads *, u8);
-extern "C" void fn_8014ed78(Activity *, u8);
+extern "C" void fn_8014ed78(ActivityData *, u8);
 extern "C" HydraHeads *fn_80155e18();
 
 extern "C" void fn_8014e618(Guide *guide)
 {
-    Activity *activity = &guide->actor->activity;
-    if (activity->ending || activity->ended) {
+    ActivityData *activity = &guide->actor->activity.data;
+    if (activity->flags.half.f1 || activity->flags.half.f2) {
         if (guide->pending) {
             fn_8014accc(fn_80155e18(), guide->slot);
             guide->pending = 0;

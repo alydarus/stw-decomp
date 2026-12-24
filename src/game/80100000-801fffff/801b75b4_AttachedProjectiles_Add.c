@@ -10,25 +10,20 @@
    r2-0x5050, 0.7f r2-0x4fec.
    801b7604..18 uses a signed byte relative to rig+0x624. M44_InvertAffine and 801bcda0 return the matrix pointer. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Mtx44 { f32 m[4][4]; } Mtx44;
-typedef struct Rig {
+typedef struct Skeleton {
     char p0[4];
     int count;
     char p8[0x624 - 8];
     u8 bone_map[0x23];      /* skeleton_generated.h */
-} Rig;
-typedef struct Body {
-    char p0[0x188];
-    Rig *rig;
-    Mtx44 *bones;
-} Body;
+} Skeleton;
 typedef struct Shot {
     f32 x, y, z;
     char pc[0x38 - 0xc];
     f32 pitch, yaw;
     char p40[8];
-    Body *body;
+    Character *body;
     char p4c[0x6c - 0x4c];
     int bone;
 } Shot;
@@ -37,39 +32,39 @@ typedef struct Trail {
     u32 used;
     char pc[4];
     u32 next;
-    Mtx44 mtx[10];
-    Mtx44 *src[10];
-    Body *owner[10];
+    M44 mtx[10];
+    M44 *src[10];
+    Character *owner[10];
 } Trail;
 
-extern Mtx44 D_803c76ac[];
-Mtx44 *M44_InvertAffine(Mtx44 *m);
-Mtx44 *Matrix_from_euler(Mtx44 *m, f32 a, f32 b, f32 c);
-void Matrix_multiply(Mtx44 *out, const Mtx44 *a, const Mtx44 *b);
+extern M44 D_803c76ac[];
+M44 *M44_InvertAffine(M44 *m);
+M44 *Matrix_from_euler(M44 *m, f32 a, f32 b, f32 c);
+void Matrix_multiply(M44 *out, const M44 *a, const M44 *b);
 
-static inline Mtx44 *bone_of(Body *b, int j)
+static inline M44 *bone_of(Character *b, int j)
 {
-    Rig *r = b->rig;
+    Skeleton *r = b->anim.skeleton;
     u8 k;
     if (!r) return D_803c76ac;
     k = (s8)j;
     if ((s8)j < 0x23) k = r->bone_map[(s8)j];
     if (k >= r->count) k = r->bone_map[0];
-    return &b->bones[k];
+    return &b->anim.bone_matrices[k];
 }
 
-static inline Mtx44 *shot_bone(const Shot *s)
+static inline M44 *shot_bone(const Shot *s)
 {
-    Body *b = s->body;
+    Character *b = s->body;
     int j = s->bone;
     return bone_of(b, j);
 }
 
 void AttachedProjectiles_Add(Trail *t, const Shot *s, u8 still)
 {
-    Mtx44 *bm;
+    M44 *bm;
     f32 dx, dy, dz;
-    Mtx44 rot, turn, out;
+    M44 rot, turn, out;
     bm = shot_bone(s);
     dx = s->x - bm->m[0][3];
     dy = s->y - bm->m[1][3];
@@ -93,7 +88,7 @@ void AttachedProjectiles_Add(Trail *t, const Shot *s, u8 still)
     turn.m[0][3] *= 0.7f;
     turn.m[2][3] *= 0.7f;
     {
-        Mtx44 *slot = &t->mtx[t->next];
+        M44 *slot = &t->mtx[t->next];
         *slot = turn;
     }
     t->src[t->next] = bm;

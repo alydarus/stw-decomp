@@ -13,22 +13,13 @@
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
 struct V {
     f32 x, y, z, w;
     V &operator=(const V &s) { x = s.x; y = s.y; z = s.z; w = s.w; return *this; }
 };
 
-struct Bits_8017b2dc { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-
-struct Char_8017b2dc {
-    char pad0[0x14];
-    V pos;
-    char pad24[0x233 - 0x24];
-    Bits_8017b2dc flags233;
-    char pad234[3];
-    u8 kill_flag;
-};
 
 struct Ent_8017b2dc : Class_v80316cf0 {
     char pad14[0x1c - 0x14];
@@ -61,7 +52,7 @@ extern char D_8035b330[];
 extern "C" {
 u32 Rng_int(int *rng, int n);
 void Entity_set_enabled(Class_v80316cf0 *e, int en);
-void Character_AddDeathDrop(Char_8017b2dc *c, int a, int b);
+void Character_AddDeathDrop(Character *c, int a, int b);
 int EntityManager_spawn_pickup(char *mgr, Class_v80316cf0 *e, const V *v, int k, int c, int f, u8 d, int g, const V *w);
 void Entity_trigger_target(Class_v80316cf0 *self, Class_v80316cf0 *other);
 }
@@ -69,7 +60,7 @@ void Entity_trigger_target(Class_v80316cf0 *self, Class_v80316cf0 *other);
 extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
 {
     if (e != 0 && e->vf0b0() != 0) {
-    Char_8017b2dc *c = (Char_8017b2dc *)e->vf0b0();
+    Character *c = (Character *)e->vf0b0();
     if (Rng_int(&sda_m6630, 100) <= t->x14) {
         if (t->x28 != 0 && !t->x28->vf0d8()) {
             t->x28->place_at(e->vf098());
@@ -78,8 +69,8 @@ extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
             u8 go = 1;
             V at;
             if (c != 0) {
-                at = c->pos;
-                if (c->flags233.b6 && (t->x20 == 0 || c->kill_flag != 0)) {
+                at = (*(V *)&c->pos);
+                if (c->flags233.b1 && (t->x20 == 0 || c->kill_flag != 0)) {
                     Character_AddDeathDrop(c, t->x1c, t->x18);
                     go = 0;
                 }

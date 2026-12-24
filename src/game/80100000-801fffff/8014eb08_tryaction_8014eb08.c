@@ -8,5 +8,5 @@ u32 Activities_placement_new(s32, ActivitySlot *);
 
 void fn_8014eb08(ActivitySlot *p, s32 a1, s32 a2) {
     Activities_Destroy(p);
-    { u32 r = Activities_placement_new(0x1C, p); if (r != 0) __ct__10D_80323a24FP1AUcUi(r, (int)p->character, a1, a2); }
+    { u32 r = Activities_placement_new(0x1C, p); if (r != 0) __ct__10D_80323a24FP9CharacterUcUi(r, (int)p->character, a1, a2); }
 }

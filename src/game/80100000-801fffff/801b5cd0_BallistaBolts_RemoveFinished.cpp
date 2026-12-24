@@ -5,14 +5,10 @@
 #include "match/ctx.h"
 
 
-#include "match/ctx.h"
-
-
-
 /* 801b67ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func BallistaBolts_RemoveFinished */
 
 #include "match/ctx.h"
-
+#include "include/shared/character.h"
 
 
 typedef unsigned char u8;
@@ -23,7 +19,6 @@ typedef unsigned short u16;
 
 typedef unsigned int u32;
 
-typedef struct { float x, y, z; } V3;
 
 typedef struct H H;
 
@@ -31,7 +26,6 @@ typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c
 
 struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
 
-typedef struct { char p[0x14]; float x; char p18[4]; float z; char p20[0x5fd-0x20]; u8 incoming; u8 failed_count; } P44;
 
 struct O;
 
@@ -183,7 +177,7 @@ typedef struct O O;
 
 struct O {
 
-    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; P44 *unit; char p48[0x4c - 0x48];
+    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; Character *unit; char p48[0x4c - 0x48];
 
     H sound; H *sound2; char p60[0x64 - 0x60];
 
@@ -269,7 +263,7 @@ static inline u8 Is34(int s) {
 
 static inline void Rel(M *m, O *o, void *pool) {
 
-    P44 *q;
+    Character *q;
 
     if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &o->effect, 1);
 
@@ -371,21 +365,21 @@ extern "C" void BallistaBolts_RemoveFinished(M *m) {
 
             if (o->unit) {
 
-                if ((P44 *)o->owner->g()) {
+                if ((Character *)o->owner->g()) {
 
-                    P44 *q = o->unit;
+                    Character *q = o->unit;
 
-                    P44 *a = (P44 *)o->owner->g();
+                    Character *a = (Character *)o->owner->g();
 
                     float dx, dz, dx2, dz2;
 
-                    dz = a->z - q->z;
+                    dz = a->pos.z - q->pos.z;
 
-                    dx = a->x - q->x;
+                    dx = a->pos.x - q->pos.x;
 
-                    dx2 = a->x - o->x;
+                    dx2 = a->pos.x - o->x;
 
-                    dz2 = a->z - o->z;
+                    dz2 = a->pos.z - o->z;
 
                     if (dx * dx + dz * dz >= dx2 * dx2 + dz2 * dz2) a->failed_count++;
 

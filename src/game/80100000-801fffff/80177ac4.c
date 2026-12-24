@@ -1,14 +1,14 @@
 /* 80177ac4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80177ac4 */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { char p[0xbc]; void *xbc; } X;
-typedef struct { char p[8]; X *x8; } G;
+typedef struct { char p[8]; Character *x8; } G;
 typedef struct { char p[0x14]; unsigned x14; u8 b18; } O;
 extern G D_80358f58;
 extern u8 sda_m7304, sda_m7eb0;
 extern void PlayerProgress_EnableWeapon(void *, int);
 u8 *fn_80177ac4(O *o, u8 *p) {
-    X *x;
+    Character *x;
     o->b18 = *p != 0;
     if (o->b18) {
         o->b18 = 1;
@@ -19,16 +19,16 @@ u8 *fn_80177ac4(O *o, u8 *p) {
             sda_m7eb0 = 0;
             break;
         case 3:
-            PlayerProgress_EnableWeapon(x->xbc, 1);
+            PlayerProgress_EnableWeapon(((void *)x->progress), 1);
             break;
         case 4:
-            PlayerProgress_EnableWeapon(x->xbc, 2);
+            PlayerProgress_EnableWeapon(((void *)x->progress), 2);
             break;
         case 5:
-            PlayerProgress_EnableWeapon(x->xbc, 4);
+            PlayerProgress_EnableWeapon(((void *)x->progress), 4);
             break;
         case 6:
-            PlayerProgress_EnableWeapon(x->xbc, 3);
+            PlayerProgress_EnableWeapon(((void *)x->progress), 3);
             break;
         case 0:
             break;

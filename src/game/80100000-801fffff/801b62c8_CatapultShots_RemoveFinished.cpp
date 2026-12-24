@@ -3,16 +3,15 @@
    raised by 80040aac for the target of a new projectile. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { float x, y, z; } V3;
 typedef struct H H;
 typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
 struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
-typedef struct { char p[0x5fd]; u8 incoming; } P44;
 struct O;
 struct P40 {
     virtual void d0();
@@ -88,7 +87,7 @@ struct P40 {
 };
 typedef struct O O;
 struct O {
-    char p0[0x30]; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; P44 *unit; char p48[0x4c - 0x48];
+    char p0[0x30]; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; Character *unit; char p48[0x4c - 0x48];
     H sound; H *sound2; char p60[0x64 - 0x60];
     u8 r64 : 5; u8 landed : 1; u8 r64b : 2;
     char p65[0x68 - 0x65]; int state; char p6c[0x70 - 0x6c]; int effect; s8 slot;
@@ -129,7 +128,7 @@ static inline u8 Is34(int s) {
     return r;
 }
 static inline void Rel(M *m, O *o, void *pool) {
-    P44 *q;
+    Character *q;
     if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &o->effect, 1);
     if (o->slot != -1) {
         Lights_TurnOff(pool, o->slot);

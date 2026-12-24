@@ -72,3 +72,11 @@ int fn_8014f0a4(Act *a, int unused)
     }
     return 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, frame, Shared_AnimPlayer, frame) && AT(AnimPlayer, time, Shared_AnimPlayer, time) && AT(AnimPlayer, speed, Shared_AnimPlayer, speed) &&
+    AT(AnimPlayer, loop_start, Shared_AnimPlayer, loop_start) && AT(AnimPlayer, loop_duration, Shared_AnimPlayer, loop_length) && AT(AnimPlayer, loop_end_frame, Shared_AnimPlayer, loop_end_frame) &&
+    AT(AnimPlayer, clip_id, Shared_AnimPlayer, clip_id) && AFTER(AnimPlayer, clip_id, Shared_AnimPlayer, flags) && sizeof(AnimPlayer) == sizeof(Shared_AnimPlayer));
+SAME_LAYOUT(Character, AT(Character, anim, Shared_Character, anim));
+SAME_LAYOUT(Act, AT(Act, owner, Shared_ActivityData, owner));

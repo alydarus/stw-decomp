@@ -3,18 +3,15 @@
    raised by 80040aac for the target of a new projectile; failed_count (+0x5fe) as in 801d3c24. */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { float x, y, z; } V3;
 typedef struct H H;
 typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
 struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
-typedef struct { char p[0x14]; float x; char p18[4]; float z; char p20[0x5fd-0x20]; u8 incoming; u8 failed_count; } P44;
 struct O;
 struct P40 {
     virtual void d0();
@@ -59,7 +56,7 @@ struct P40 {
     virtual void d39();
     virtual void d40();
     virtual void d41();
-    virtual P44 *g();
+    virtual Character *g();
     virtual void d43();
     virtual void d44();
     virtual void d45();
@@ -90,7 +87,7 @@ struct P40 {
 };
 typedef struct O O;
 struct O {
-    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; char p38[4]; float pitch; P40 *owner; P44 *unit; char p48[0x4c - 0x48];
+    float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; char p38[4]; float pitch; P40 *owner; Character *unit; char p48[0x4c - 0x48];
     H sound; H *sound2; char p60[0x64 - 0x60];
     u8 alt : 1; u8 r64 : 4; u8 landed : 1; u8 r64b : 2;
     char p65[0x68 - 0x65]; int state; char p6c[0x70 - 0x6c]; int effect; s8 slot;
@@ -134,7 +131,7 @@ static inline u8 Is34(int s) {
 }
 static inline void Rel(M *m, O *o) {
     void *pp = D_8038d9e0 + 0x14;
-    P44 *q;
+    Character *q;
     if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &o->effect, 1);
     if (o->slot != -1) {
         Lights_TurnOff(pp, o->slot);
@@ -192,13 +189,13 @@ extern "C" void Knives_RemoveFinished(M *m) {
             Rel(m, o);
         } else if (st == 8) {
             if (o->unit && o->owner->g()) {
-                P44 *q = o->unit;
-                P44 *r = o->owner->g();
+                Character *q = o->unit;
+                Character *r = o->owner->g();
                 float dx, dz, dx2, dz2;
-                dz = r->x - q->x;
-                dz2 = r->x - o->x;
-                dx = r->z - q->z;
-                dx2 = r->z - o->z;
+                dz = r->pos.x - q->pos.x;
+                dz2 = r->pos.x - o->x;
+                dx = r->pos.z - q->pos.z;
+                dx2 = r->pos.z - o->z;
                 if (dz * dz + dx * dx >= dz2 * dz2 + dx2 * dx2) r->failed_count++;
             }
             Rel(m, o);
