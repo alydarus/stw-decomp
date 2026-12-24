@@ -19,7 +19,7 @@ struct Order {
 };
 /* what the killzone calls: table 803315e0 */
 struct Listener {
-    virtual void fn_801d9b6c(Character *target, f32 *time, f32 weight) = 0;
+    virtual void notify(Character *target, f32 *time, f32 weight) = 0;
     virtual int fn_801da398() = 0;
     virtual int fn_801da390() = 0;
     virtual bool fn_801d9cf8() = 0;
@@ -27,7 +27,7 @@ struct Listener {
 struct Ent_ACT_KILLZONE : Order, Listener {
     int x58, x5c, x60;
     virtual bool fn_801d9cf8();
-    virtual void fn_801d9b6c(Character *target, f32 *time, f32 weight);
+    virtual void notify(Character *target, f32 *time, f32 weight);
     virtual int fn_801da398();
     virtual int fn_801da390();
 };

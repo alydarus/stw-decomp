@@ -25,7 +25,7 @@ extern Item *__rf__19SpriteBatchIteratorFv(It *);
 extern void __destroy_new_array(void *, void *);
 extern void __dt__13Page_80074914Fv(void);
 extern void __pp__19SpriteBatchIteratorFv(It *);
-extern void fn_800f6154(It *, void *);
+extern void SpriteBatchList_End(It *, void *);
 extern u8 __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
 extern void MenuScreen_dtor(L *, int);
 extern void TextManager_Free(void *);
@@ -75,7 +75,7 @@ void Frontend_Close(O *o) {
     fn_800ff274(fn_800ff5f0(D_80365d8c.x8));
     if (o->level) {
         SpriteBatchList_Begin(&b, o->level->items);
-        for (__ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &b); fn_800f6154(&e, o->level->items), __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {
+        for (__ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &b); SpriteBatchList_End(&e, o->level->items), __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {
             __destroy_new_array(__rf__19SpriteBatchIteratorFv(&it)->data, __dt__13Page_80074914Fv);
         }
         MenuScreen_dtor(o->level, 1);

@@ -274,7 +274,7 @@ extern "C" void fn_801123e8(LineIterator *, LineList *);
 extern "C" void fn_80112424(LineIterator *);
 extern "C" void begin__4ListCFv(WidgetIterator *, WidgetList *);
 extern "C" void ActionIterator_Copy(WidgetIterator *, const WidgetIterator *);
-extern "C" void fn_800ffde0(WidgetIterator *, WidgetList *);
+extern "C" void ActionList_End(WidgetIterator *, WidgetList *);
 extern "C" void __pp__14ActionIteratorFv(WidgetIterator *);
 
 extern "C" unsigned char FUN_8010c1ec(Script *, Action **, const StringList *, int);
@@ -445,7 +445,7 @@ extern "C" int FUN_8010e688(Script *script)
                                 if (items) {
                                     begin__4ListCFv(&firstMember, &(*items)->widgets);
                                     ActionIterator_Copy(&member, &firstMember);
-                                    while (fn_800ffde0(&endMember, &(*items)->widgets), member.widget != endMember.widget) {
+                                    while (ActionList_End(&endMember, &(*items)->widgets), member.widget != endMember.widget) {
                                         fn_80112214(menu, *member.widget);
                                         __pp__14ActionIteratorFv(&member);
                                     }
