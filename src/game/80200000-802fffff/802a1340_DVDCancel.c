@@ -1,13 +1,13 @@
 /* DVDCancel @ 802a1340  EXACT GC/1.2.5n (catalogue flags) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Rewrite of a tricked match. The parameter is volatile because the SDK prototype is (dvd.h in the tp reference,
  * line 173: s32 DVDCancel(volatile DVDCommandBlock* block)); the DVD interrupt updates block->state while this waits.
- * The callback address passed at this site resolves to cbForReadSync (802a13ec) in the catalogue. */
+ * The callback passed at this site is cbForCancelSync (802a13ec), static in dvd.c. */
 #include "refs/tp/libs/dolphin/include/dolphin/dolphin.h"
 #include "refs/tp/libs/dolphin/include/dolphin/os.h"
 #include "refs/tp/libs/dolphin/include/dolphin/dvd.h"
 #include "refs/tp/libs/dolphin/src/dvd/__dvd.h"
 
-extern void cbForReadSync(s32 result, DVDCommandBlock *block);
+extern void cbForCancelSync(s32 result, DVDCommandBlock *block);
 
 s32 DVDCancel(volatile DVDCommandBlock *block) // VOLATILE-OK: DVD interrupt callback cbForStateBusy at 0x802a01cc writes block->state at 0x802a0290.
 {
@@ -15,7 +15,7 @@ s32 DVDCancel(volatile DVDCommandBlock *block) // VOLATILE-OK: DVD interrupt cal
     s32 st;
     u32 cmd;
 
-    if (!DVDCancelAsync((DVDCommandBlock *)block, cbForReadSync)) {
+    if (!DVDCancelAsync((DVDCommandBlock *)block, cbForCancelSync)) {
         return -1;
     }
     level = OSDisableInterrupts();

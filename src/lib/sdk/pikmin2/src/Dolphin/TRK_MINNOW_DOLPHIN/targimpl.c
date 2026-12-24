@@ -67,7 +67,7 @@ u128 TRKvalue128_temp;
 
 void __TRK_set_MSR(register u32 msr);
 u32 __TRK_get_MSR();
-void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 param_4, register u32 param_5);
+static void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 param_4, register u32 param_5);
 
 /**
  * @note Address: 0x800BF790

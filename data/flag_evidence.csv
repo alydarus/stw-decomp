@@ -1,6 +1,5 @@
 addr,option,evidence
 8007c2a8,-inline auto,"recursive atoi expanded into itself: nine tests for '-' (8007c2b8 8007c2c8 8007c2d4 ...) and nine negations with one self-call at 8007c328; the plain source is 29 words without the option and 182 of 182 with it (PR 139)"
-80294244,-opt nopeephole,"clrlwi r0,r0,0x18 kept before stb at 80294308 and 80294314 (peephole removes it); lis/addi of r31 and r30 kept ahead of the first branch at 80294260-80294270; without the option 305 of 312 words (census: clears the row)"
 802c69d0,-str pool,"string addresses are pool base + offset: 802c6a14 lis r3,0x8031 / 802c6a20 addi r3,r3,0xf08 / 802c6a28 addi r5,r3,0x25 (pool at 80310f08); with -str reuse,readonly 1461 of 1505 words (census: needs census_strpool.diff)"
 802caa24,-str pool,"pool base + offset: 802cab24 addi r4,r4,0xff0 then 802cab28 +1, 802cab40 +6, 802cab74 +0xb, 802cab8c +0xf (pool at 80310ff0); with -str reuse,readonly 439 of 455 words (census: needs census_strpool.diff)"
 802cb26c,"-str reuse,pool,readonly","pool base + offset: 802cb2e8 lis r4,0x8031 / 802cb2f0 addi r4,r4,0xff0 / 802cb2f4 addi r4,r4,1 (pool at 80310ff0); with -str reuse,readonly 190 of 206 words (census: needs census_strpool.diff)"

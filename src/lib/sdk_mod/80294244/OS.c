@@ -1,4 +1,7 @@
-/* 80294244 EXACT GC/1.2.5n -align powerpc -enum int -Cpp_exceptions off -w off -nosyspath -RTTI off -fp_contract on -multibyte -DVERSION_GPVE01 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off -opt nopeephole -i rebuild/src/match/FP/gx1t/sdkinc -i refs/tp/libs/dolphin/include -i refs/tp/libs/dolphin/include/dolphin -i refs/tp/libs/dolphin/src/os -i refs/tp/libs/dolphin/src -i refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include -i refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/PPC_EABI/Include -i refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc -i refs/tp/libs/PowerPC_EABI_Support -i refs/dolsdk2001/include -i rebuild/src/sdk/_stubs - worker FP func OSInit */
+/* 80294244 EXACT GC/1.2.5n -align powerpc -enum int -Cpp_exceptions off -w off -nosyspath -RTTI off -fp_contract on -multibyte -DVERSION_GPVE01 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off -i rebuild/src/match/FP/gx1t/sdkinc -i refs/tp/libs/dolphin/include -i refs/tp/libs/dolphin/include/dolphin -i refs/tp/libs/dolphin/src/os -i refs/tp/libs/dolphin/src -i refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include -i refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/PPC_EABI/Include -i refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc -i refs/tp/libs/PowerPC_EABI_Support -i refs/dolsdk2001/include -i rebuild/src/sdk/_stubs - worker FP func OSInit */
+/* OS.c of the Dolphin SDK (Nov 10 2004) as one file: 802940b8 __OSFPRInit .. 80294b58 OSRegisterVersion, 14 functions.
+   The bodies in assembly are those of the pikmin2 copy. They belong here: this compiler leaves its peephole pass off
+   after the first of them, which is why OSInit alone needed an option for that. */
 #include "match/FP/gx1t/sdkinc/ctx.h"
 #define SDK_REVISION 2
 #include "refs/tp/libs/dolphin/include/dolphin/dolphin.h"
@@ -85,10 +88,91 @@ u32 __OSIsDebuggerPresent(void) {
 }
 
 /* clang-format off */
-#ifdef __GEKKO__
-void __OSFPRInit(void);
+asm void __OSFPRInit(void)
+{
+	nofralloc
 
-#endif
+	mfmsr   r3
+	ori     r3, r3, 0x2000
+	mtmsr   r3
+
+	mfspr   r3, 0x398
+	rlwinm. r3, r3, 3, 31, 31
+	beq     SkipPairedSingles
+
+	lis     r3, ZeroPS@ha
+	addi    r3, r3, ZeroPS@l
+	psq_l   fp0, 0(r3), 0, 0
+	ps_mr   fp1, fp0
+	ps_mr   fp2, fp0
+	ps_mr   fp3, fp0
+	ps_mr   fp4, fp0
+	ps_mr   fp5, fp0
+	ps_mr   fp6, fp0
+	ps_mr   fp7, fp0
+	ps_mr   fp8, fp0
+	ps_mr   fp9, fp0
+	ps_mr   fp10, fp0
+	ps_mr   fp11, fp0
+	ps_mr   fp12, fp0
+	ps_mr   fp13, fp0
+	ps_mr   fp14, fp0
+	ps_mr   fp15, fp0
+	ps_mr   fp16, fp0
+	ps_mr   fp17, fp0
+	ps_mr   fp18, fp0
+	ps_mr   fp19, fp0
+	ps_mr   fp20, fp0
+	ps_mr   fp21, fp0
+	ps_mr   fp22, fp0
+	ps_mr   fp23, fp0
+	ps_mr   fp24, fp0
+	ps_mr   fp25, fp0
+	ps_mr   fp26, fp0
+	ps_mr   fp27, fp0
+	ps_mr   fp28, fp0
+	ps_mr   fp29, fp0
+	ps_mr   fp30, fp0
+	ps_mr   fp31, fp0
+
+SkipPairedSingles:
+	lfd     fp0, ZeroF
+	fmr     fp1, fp0
+	fmr     fp2, fp0
+	fmr     fp3, fp0
+	fmr     fp4, fp0
+	fmr     fp5, fp0
+	fmr     fp6, fp0
+	fmr     fp7, fp0
+	fmr     fp8, fp0
+	fmr     fp9, fp0
+	fmr     fp10, fp0
+	fmr     fp11, fp0
+	fmr     fp12, fp0
+	fmr     fp13, fp0
+	fmr     fp14, fp0
+	fmr     fp15, fp0
+	fmr     fp16, fp0
+	fmr     fp17, fp0
+	fmr     fp18, fp0
+	fmr     fp19, fp0
+	fmr     fp20, fp0
+	fmr     fp21, fp0
+	fmr     fp22, fp0
+	fmr     fp23, fp0
+	fmr     fp24, fp0
+	fmr     fp25, fp0
+	fmr     fp26, fp0
+	fmr     fp27, fp0
+	fmr     fp28, fp0
+	fmr     fp29, fp0
+	fmr     fp30, fp0
+	fmr     fp31, fp0
+
+	mtfsf   0xFF, fp0
+
+	blr
+}
 
 static void DisableWriteGatherPipe(void) {
     u32 hid2;
@@ -382,15 +466,27 @@ static void OSExceptionInit(void) {
     DBPrintf("Exceptions initialized...\n");
 }
 
-#ifdef __GEKKO__
-static void __OSDBIntegrator(void);
+asm static void __OSDBIntegrator(void) {
+	nofralloc
+entry __OSDBINTSTART
+	li      r5, OS_DBINTERFACE_ADDR
+	mflr    r3
+	stw     r3, DB_EXCEPTIONRET_OFFSET(r5)
+	lwz     r3, DB_EXCEPTIONDEST_OFFSET(r5)
+	oris    r3, r3, OS_CACHED_REGION_PREFIX
+	mtlr    r3
+	li      r3, 0x30 // MSR_IR | MSR_DR     // turn on memory addressing
+	mtmsr   r3
+	blr
+entry __OSDBINTEND
+}
 
-#endif
-
-#ifdef __GEKKO__
-static void __OSDBJump(void);
-
-#endif
+asm static void __OSDBJump(void) {
+	nofralloc
+entry __OSDBJUMPSTART
+	bla     OS_DBJUMPPOINT_ADDR
+entry __OSDBJUMPEND
+}
 
 __OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler) {
     __OSExceptionHandler oldHandler;
@@ -407,22 +503,126 @@ __OSExceptionHandler __OSGetExceptionHandler(__OSException exception) {
     return OSExceptionTable[exception];
 }
 
-#ifdef __GEKKO__
-static void OSExceptionVector(void);
+asm static void OSExceptionVector(void)
+{
+	nofralloc
 
-#endif
+entry __OSEVStart
+	// Save r4 into SPRG0
+	mtsprg  0, r4
+
+	// Load current context physical address into r4
+	lwz     r4, OS_CURRENTCONTEXT_PADDR
+
+	// Save r3 - r5 into the current context
+	stw     r3, OS_CONTEXT_R3(r4)
+	mfsprg  r3, 0
+	stw     r3, OS_CONTEXT_R4(r4)
+	stw     r5, OS_CONTEXT_R5(r4)
+
+	lhz     r3, OS_CONTEXT_STATE(r4)
+	ori     r3, r3, OS_CONTEXT_STATE_EXC
+	sth     r3, OS_CONTEXT_STATE(r4)
+
+	// Save misc registers
+	mfcr    r3
+	stw     r3, OS_CONTEXT_CR(r4)
+	mflr    r3
+	stw     r3, OS_CONTEXT_LR(r4)
+	mfctr   r3
+	stw     r3, OS_CONTEXT_CTR(r4)
+	mfxer   r3
+	stw     r3, OS_CONTEXT_XER(r4)
+	mfsrr0  r3
+	stw     r3, OS_CONTEXT_SRR0(r4)
+	mfsrr1  r3
+	stw     r3, OS_CONTEXT_SRR1(r4)
+	mr      r5, r3
+
+entry __DBVECTOR
+	nop
+
+	// Set SRR1[IR|DR] to turn on address
+	// translation at the next RFI
+	mfmsr   r3
+	ori     r3, r3, 0x30
+	mtsrr1  r3
+
+	// This lets us change the exception number based on the
+	// exception we're installing.
+entry __OSEVSetNumber
+	addi    r3, 0, 0x0000
+
+	// Load current context virtual address into r4
+	lwz     r4, 0xD4
+
+	// Check non-recoverable interrupt
+	rlwinm. r5, r5, 0, MSR_RI_BIT, MSR_RI_BIT
+	bne     recoverable
+	addis   r5, 0,  OSDefaultExceptionHandler@ha
+	addi    r5, r5, OSDefaultExceptionHandler@l
+	mtsrr0  r5
+	rfi
+	// NOT REACHED HERE
+
+recoverable:
+	// Locate exception handler.
+	rlwinm  r5, r3, 2, 22, 29               // r5 contains exception*4
+	lwz     r5, OS_EXCEPTIONTABLE_ADDR(r5)
+	mtsrr0  r5
+
+	// Final state
+	// r3 - exception number
+	// r4 - pointer to context
+	// r5 - garbage
+	// srr0 - exception handler
+	// srr1 - address translation enabled, not yet recoverable
+
+	rfi
+	// NOT REACHED HERE
+	// The handler will restore state
+
+entry __OSEVEnd
+	nop
+}
 
 void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar);
 
-#ifdef __GEKKO__
-void OSDefaultExceptionHandler(__REGISTER __OSException exception, __REGISTER OSContext* context);
+asm void OSDefaultExceptionHandler(register __OSException exception, register OSContext* context)
+{
+	nofralloc
+	OS_EXCEPTION_SAVE_GPRS(context)
+	// Load DSISR and DAR
+	mfdsisr r5
+	mfdar   r6
 
-#endif
+	stwu    r1,-8(r1)
+	b       __OSUnhandledException
+	// NOT REACHED HERE
+}
 
 #ifdef __GEKKO__
 void __OSPSInit(void);
 
 #endif
+
+void __OSPSInit(void)
+{
+	PPCMthid2(PPCMfhid2() | 0xA0000000);
+	ICFlashInvalidate();
+	__sync();
+	asm {
+		li      r3, 0
+		mtspr   GQR0, r3
+		mtspr   GQR1, r3
+		mtspr   GQR2, r3
+		mtspr   GQR3, r3
+		mtspr   GQR4, r3
+		mtspr   GQR5, r3
+		mtspr   GQR6, r3
+		mtspr   GQR7, r3
+	}
+}
 
 u32 __OSGetDIConfig(void) {
     return (__DIRegs[9] & 0xFF);

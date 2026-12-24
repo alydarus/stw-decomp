@@ -9,7 +9,7 @@ extern unsigned char D_8034b668[];
 #define isupper(c) (D_8034b668[(unsigned char)(c)] & 0x80)
 extern void __num2dec(const decform *, double, decimal *);
 extern char *strcpy(char *, const char *);
-extern void round_decimal(decimal *, int);
+static void round_decimal(decimal *, int);
 void dummy_pool(char *p) { strcpy(p, ""); }
 char *float2str(double num, char *buff, print_format format) {
     decimal dec;
@@ -123,4 +123,58 @@ char *float2str(double num, char *buff, print_format format) {
         break;
     }
     return p;
+}
+
+/* 802cb140, static in printf.c: cuts the digits to new_length and rounds */
+static void round_decimal(decimal* dec, int new_length) {
+    char c;
+    char* p;
+    int carry;
+
+    if (new_length < 0) {
+    return_zero:
+        dec->exp = 0;
+        dec->sig.length = 1;
+        *dec->sig.text = '0';
+        return;
+    }
+
+    if (new_length >= dec->sig.length) {
+        return;
+    }
+
+    p = (char*)dec->sig.text + new_length + 1;
+    c = *--p - '0';
+
+    if (c == 5) {
+        char* q = &((char*)dec->sig.text)[dec->sig.length];
+
+        while (--q > p && *q == '0')
+            ;
+        carry = (q == p) ? p[-1] & 1 : 1;
+    } else {
+        carry = (c > 5);
+    }
+
+    while (new_length != 0) {
+        c = *--p - '0' + carry;
+
+        if ((carry = (c > 9)) != 0 || c == 0) {
+            --new_length;
+        } else {
+            *p = c + '0';
+            break;
+        }
+    }
+
+    if (carry != 0) {
+        dec->exp += 1;
+        dec->sig.length = 1;
+        *dec->sig.text = '1';
+        return;
+    } else if (new_length == 0) {
+        goto return_zero;
+    }
+
+    dec->sig.length = new_length;
 }
