@@ -37,7 +37,10 @@ extern "C" void fn_801787a8(O *o) {
     for (i = 0; i < 3; i ++) {
         o->x114[i] = sda2_m5814;
         o->c[i] = *(V4 *)o->f;
-        V3 p = V3(rnd(), rnd(), rnd()).m();
+        float z = rnd();
+        float y = rnd();
+        float x = rnd();
+        V3 p = V3(x, y, z).m();
         set4((V4 *)((char *)o->e + i * 16), p.x, p.y, p.z, w); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written saved f28 to e[i].w (fix for PC port) */
     }
 }

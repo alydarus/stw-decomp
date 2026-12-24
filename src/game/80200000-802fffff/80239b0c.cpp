@@ -80,7 +80,10 @@ extern "C" void fn_80239b0c(T *t) {
             fn_80223d24(sda_m69c0 + 0x188, o, 10.0f);
             break;
         case 3: {
-            V3 v(rs(3.0f), rnd(), rs(3.0f));
+            float z = rs(3.0f);
+            float y = rnd();
+            float x = rs(3.0f);
+            V3 v(x, y, z);
             C3 c = col(o);
             emit(o, (s8)bone(o), &v, c);
             break;

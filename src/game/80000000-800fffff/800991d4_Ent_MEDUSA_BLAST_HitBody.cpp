@@ -126,7 +126,7 @@ static inline void tell(Hit *h, Character *b) {
         fn_8007bb7c();
         m = 0; /* ring full: the original stores through the null slot below (see header) */
     post:
-        m->arg.sender = (struct Character *)(h);
+        m->arg.blast = (struct BlastEntity *)(h);
         m->arg2.on = 0;
         m->flag = 1;
     } else {

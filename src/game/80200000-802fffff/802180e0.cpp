@@ -55,7 +55,15 @@ extern "C" void fn_802180e0(E *o, V3 *pos) {
         o->xcb0[i].a[0] = wrap(6.2831855f * Rng_float(&sda_m6630));
         o->xcb0[i].a[1] = wrap(6.2831855f * Rng_float(&sda_m6630));
         o->xcb0[i].a[2] = wrap(6.2831855f * Rng_float(&sda_m6630));
-        o->xcb0[i].p0 = V4(0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f);
-        o->xcb0[i].p1 = V4(0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f);
+        f32 x0, y0, z0;
+        z0 = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+        y0 = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+        x0 = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+        o->xcb0[i].p0 = V4(x0, y0, z0);
+        f32 x1, y1, z1;
+        z1 = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+        y1 = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+        x1 = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+        o->xcb0[i].p1 = V4(x1, y1, z1);
     }
 }

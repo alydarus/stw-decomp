@@ -114,7 +114,7 @@ struct Viewer {
     char p54[0x232 - 0x54];
     u8 team;
     char p233[0x5f0 - 0x233];
-    Unit *focus;
+    EntityPositionInterface *focus;
 };
 
 extern "C" {
@@ -122,10 +122,10 @@ extern u32 D_8038ca98[];
 void Grid_GetCellsInRadius(void *, V3 *, f32, Cell **, int, u8 *);
 void HitList170_Init(HitList *, u8);
 u8 HitList170_Insert(HitList *, Unit *, f32);
-Unit *Character_GetAimTarget(Viewer *);
+EntityPositionInterface *Character_GetAimTarget(Viewer *);    /* any entity, not only a character (80054e20) */
 }
 
-extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, Unit **out, u8 *count, int max, Viewer *vw, f32 range) {
+extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInterface **out, u8 *count, int max, Viewer *vw, f32 range) {
     u8 ncells;
     Cell *cells[0x19];
     HitList hits;
@@ -137,7 +137,7 @@ extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, Unit **out, u8 *cou
     ncells = 0;
     Grid_GetCellsInRadius(grid, from, radius, cells, 0x19, &ncells);
     HitList170_Init(&hits, (u8)max);
-    Unit *focus = Character_GetAimTarget(vw);
+    EntityPositionInterface *focus = Character_GetAimTarget(vw);
     if (focus) {
         const V3 *p = focus->slot_0a0();
         V3 d(p->x - from->x, p->y - from->y, p->z - from->z);

@@ -6,10 +6,6 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct OwnCharacter : Character {
-    char pad[0x5e4 - sizeof(Character)];
-    OwnCharacter *last_attacker;
-};
 extern "C" void fn_80046ad0(Character *);
 struct Act39_FallLoop : Activity {
     virtual ~Act39_FallLoop();
@@ -23,7 +19,7 @@ void Act39_FallLoop::AnimEnded() {
         break;
     case 0x113:
         loop(o, 0);
-        ((OwnCharacter *)owner)->last_attacker = 0;
+        owner->last_attacker = 0;
         byte().hi.b2 = 1;
         byte().hi.b1 = 1;
         break;

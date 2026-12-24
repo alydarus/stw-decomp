@@ -22,9 +22,9 @@ void CrassusTacticalModule_read_notes(CrassusTacticalModule *m) {
         switch (msg->type) {
         case 0x1000000:
             if (msg->arg2.on) {
-                fn_801e1190(m, ((struct BlastEntity *)msg->arg.sender));
+                fn_801e1190(m, msg->arg.blast);
             } else {
-                fn_801e1128(m, ((struct BlastEntity *)msg->arg.sender));
+                fn_801e1128(m, msg->arg.blast);
             }
             break;
         case 0x80000:

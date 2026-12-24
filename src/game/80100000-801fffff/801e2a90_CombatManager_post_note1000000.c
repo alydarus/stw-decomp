@@ -6,7 +6,7 @@
 #include "match/B/ringm.h"
 
 extern char D_80302AC0[];
-void CombatManager_post_note1000000(CombatManager *manager, struct Character *blast) {
+void CombatManager_post_note1000000(CombatManager *manager, struct BlastEntity *blast) {
     if (manager->active != 0) {
         struct Ring *r_ = (struct Ring *)&manager->ring;
         struct Slot *s;
@@ -14,7 +14,7 @@ void CombatManager_post_note1000000(CombatManager *manager, struct Character *bl
         s8 st_;
         s32 k_;
         RING_POST_R(0x1000000, &D_80302AC0[0x1a2], s)    /* "+++...Failed to find a message??????" */
-        ((MsgSlot *)s)->arg.sender = blast;
+        ((MsgSlot *)s)->arg.blast = blast;
         ((MsgSlot *)s)->arg2.on = 1;
         s->flag = 1;
     }

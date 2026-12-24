@@ -78,11 +78,14 @@ extern "C" void fn_80224024(void *receiver, const V4 *p, f32 speed) {
         SpriteEffectsManager_StartBang(sda_m6a54, p, 2);
     case 0:
         SpriteEffectsManager_StartDust_80197598(sda_m6a54, p);
-    case 1:
+    case 1: {
         fn_800e0124(D_8038d9e0, *p + V4(0.0f, 1.0f / 3.0f, 0.0f), 1.0f / 3.0f);
         fn_80211f30(sda_m69c0 + 0x1b8, *p + V4(0.0f, 1.0f, 0.0f), speed);
-        SpriteEffectsManager_StartImpact_80196b90(sda_m6a54, p, Rng_float(&sda_m6630) + 1.0f, Rng_float(&sda_m6630) * 0.2f + 0.4f);
+        f32 second = Rng_float(&sda_m6630) * 0.2f + 0.4f;
+        f32 first = Rng_float(&sda_m6630) + 1.0f;
+        SpriteEffectsManager_StartImpact_80196b90(sda_m6a54, p, first, second);
         emit_burst(p, 2);
         break;
+    }
     }
 }

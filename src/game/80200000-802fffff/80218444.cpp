@@ -114,7 +114,11 @@ extern "C" void fn_80218444(E *o, u8 flag, float dt) {
         set4(&d, o->xcb0[j].p1.x - o->xcb0[j].p0.x, o->xcb0[j].p1.y - o->xcb0[j].p0.y, o->xcb0[j].p1.z - o->xcb0[j].p0.z, w);
         if (fn_8021a120(&d) <= lim) {
             cp4(&o->xcb0[j].p0, &o->xcb0[j].p1);
-            set4(&o->xcb0[j].p1, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, 0.2f * Rng_float(&sda_m6630) + -0.1f, w);
+            f32 x, y, z;
+            z = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+            y = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+            x = 0.2f * Rng_float(&sda_m6630) + -0.1f;
+            set4(&o->xcb0[j].p1, x, y, z, w);
         } else {
             V3 *n = fn_80219ff0(&d);
             float kx = n->x * lim;

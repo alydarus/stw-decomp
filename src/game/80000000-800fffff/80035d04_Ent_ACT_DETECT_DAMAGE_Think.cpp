@@ -97,7 +97,7 @@ void Character_SetAllianceGroup(Character *c, int t);
 void Character_MarkInactive(Character *c);
 void Activities_StartFollowHostBone(Activity *t, Character *p1, int p2, char *p3);
 void Activities_StartFollowEntity(Activity *t, void *p1, char *p2);
-Character *Character_GetAimTarget(Character *c);
+void *Character_GetAimTarget(Character *c);    /* any entity, not only a character (80054e20) */
 }
 
 static inline void copy_alliance(Character *dst, Character *src) {

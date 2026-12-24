@@ -20,9 +20,9 @@ static inline M44 *getm(Character *actor, int v) {
     if (idx >= actor->anim.skeleton->bone_count) idx = actor->anim.skeleton->bone_map[0];
     return &actor->anim.bone_matrices[idx];
 }
-void fn_802856d4(ActivitySlot *activity, Vec4 *out)
+void fn_802856d4(ActivityData *activity, Vec4 *out)
 {
-    M44 *m = getm(activity->data.owner, 0xc);
+    M44 *m = getm(activity->owner, 0xc);
     float x, y, z, w;
     x = m->m[0][3] + (0.027f * m->m[0][0] + 0.165f * m->m[0][1] + 0.007f * m->m[0][2]);
     z = m->m[2][3] + (0.027f * m->m[2][0] + 0.165f * m->m[2][1] + 0.007f * m->m[2][2]);

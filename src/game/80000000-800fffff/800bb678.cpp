@@ -12,7 +12,10 @@ extern "C" float Rng_float(void *);
 extern "C" void DustParticle_Init(void *, const void *, V3 *, void *, void *);
 static inline float rnd() { return Rng_float(&sda_m6630); }
 extern "C" void fn_800bb678(O *o, const void *a0) {
-    V3 v(rnd(), rnd(), rnd());
+    float z = rnd();
+    float y = rnd();
+    float x = rnd();
+    V3 v(x, y, z);
     v *= sda_m7e94;
     if (o->h6 < o->h4) {
         DustParticle_Init(o->tab[o->h6], a0, &v, D_8038d03c, o->x10);

@@ -28,7 +28,7 @@ extern int Rng_range(int *, int, int);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 short FireParticle_roll(const P *a, const P *b, P *out)
 {
-  float r;
+  float r, x, y, z;
   float ax, bx, az, ay, by, bz;
   { int d; r = Rng_float(&sda_m6630); d = b->x2 - a->x2; out->x2 = a->x2 + (short)((float)d * r); }
   r = Rng_float(&sda_m6630);
@@ -48,7 +48,10 @@ short FireParticle_roll(const P *a, const P *b, P *out)
   ax = a->v10.x; ay = a->v10.y; az = a->v10.z;
   bx = b->v10.x; by = b->v10.y; bz = b->v10.z;
   { int d = b->xa - a->xa; out->xa = a->xa + (short)((float)d * r); }
-  set3(&out->v10, (bx - ax) * Rng_float(&sda_m6630) + ax, (by - ay) * Rng_float(&sda_m6630) + ay, (bz - az) * Rng_float(&sda_m6630) + az);
+  z = (bz - az) * Rng_float(&sda_m6630) + az;
+  y = (by - ay) * Rng_float(&sda_m6630) + ay;
+  x = (bx - ax) * Rng_float(&sda_m6630) + ax;
+  set3(&out->v10, x, y, z);
   { float t = a->x1c; r = Rng_float(&sda_m6630); out->x1c = r * (b->x1c - t) + t; }
   { float t = a->xc; r = Rng_float(&sda_m6630); out->xc = r * (b->xc - t) + t; }
   if (a->x0 && b->x0) out->x0 = 1;

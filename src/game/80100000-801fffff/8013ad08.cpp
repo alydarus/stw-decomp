@@ -69,7 +69,9 @@ static inline void Score(float &d, Character *e, V4 *p, float dx, float dy, floa
 }
 static inline V4 *Cur(O *o) { return o->x94[o->xbd]->get(); }
 static inline void Steer(O *o) {
-    fn_80136414(o->x34, Cur(o), Cur(o), 0);
+    V4 *goal = Cur(o);
+    V4 *aim = Cur(o);
+    fn_80136414(o->x34, aim, goal, 0);
     o->x34->x70 = 0.15f;
 }
 static inline void Hold(O *o) {

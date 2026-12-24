@@ -133,7 +133,9 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     }
     PointCloud_Init(&sda13_m7210, 0x10, a2);
     for (int a = 0; a < 8; a++) {
-        __as__4Vec4FRC4Vec4((V4c *)&a3[a], *V3_RotateY(V4c(0.0f, 1.0f + Rng_float(&sda13_m6630), 1.0f + Rng_float(&sda13_m6630)), 0.78539819f * (f32)a + -3.1415927f));
+        f32 z = 1.0f + Rng_float(&sda13_m6630);
+        f32 y = 1.0f + Rng_float(&sda13_m6630);
+        __as__4Vec4FRC4Vec4((V4c *)&a3[a], *V3_RotateY(V4c(0.0f, y, z), 0.78539819f * (f32)a + -3.1415927f));
     }
     PointCloud_Init(&sda13_m7208, 8, a3);
     V4c s1(0.0f, 0.25f, 0.0f);
@@ -158,19 +160,27 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     V4 a20[20];
     __construct_array(a20, __ct__4Vec4Fv, 0, 0x10, 0x14);
     for (int a = 0; a < 0x14; a++) {
-        __as__4Vec4FRC4Vec4((V4c *)&a20[a], *V3_RotateY(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630), 5.0f * Rng_float(&sda13_m6630)), 0.31415927f * (f32)a + -3.1415927f));
+        f32 z = 5.0f * Rng_float(&sda13_m6630);
+        f32 y = 5.0f * Rng_float(&sda13_m6630);
+        __as__4Vec4FRC4Vec4((V4c *)&a20[a], *V3_RotateY(V4c(0.0f, y, z), 0.31415927f * (f32)a + -3.1415927f));
     }
     PointCloud_Init(&sda13_m71f8, 0x14, a20);
     for (int a = 0; a < 8; a++) {
-        __as__4Vec4FRC4Vec4((V4c *)&a4[a], *V3_RotateY(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f), 0.78539819f * (f32)a + -3.1415927f));
+        f32 z = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
+        f32 y = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
+        __as__4Vec4FRC4Vec4((V4c *)&a4[a], *V3_RotateY(V4c(0.0f, y, z), 0.78539819f * (f32)a + -3.1415927f));
     }
     PointCloud_Init(&sda13_m71f0, 8, a4);
     for (int a = 0; a < 8; a++) {
-        __as__4Vec4FRC4Vec4((V4c *)&a5[a], *V3_RotateY(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f, 5.0f * Rng_float(&sda13_m6630) + 1.0f), 0.78539819f * (f32)a + -3.1415927f));
+        f32 z = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
+        f32 y = 5.0f * Rng_float(&sda13_m6630) + 1.0f;
+        __as__4Vec4FRC4Vec4((V4c *)&a5[a], *V3_RotateY(V4c(0.0f, y, z), 0.78539819f * (f32)a + -3.1415927f));
     }
     PointCloud_Init(&sda13_m71e8, 8, a5);
     for (int a = 0; a < 4; a++) {
-        __as__4Vec4FRC4Vec4((V4c *)&a6[a], *V3_RotateY(V4c(0.0f, 5.0f * Rng_float(&sda13_m6630), 5.0f * Rng_float(&sda13_m6630)), 1.5707964f * (f32)a + -3.1415927f));
+        f32 z = 5.0f * Rng_float(&sda13_m6630);
+        f32 y = 5.0f * Rng_float(&sda13_m6630);
+        __as__4Vec4FRC4Vec4((V4c *)&a6[a], *V3_RotateY(V4c(0.0f, y, z), 1.5707964f * (f32)a + -3.1415927f));
     }
     PointCloud_Init(&sda13_m7218, 4, a6);
     V4c s3(0.0f, -0.25f, 0.0f);

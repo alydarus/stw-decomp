@@ -7,20 +7,16 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 
-struct SlotOwner;
-typedef struct Slot { SlotOwner *who; char p4[0x13 - 4]; Bits8 flags13; } Slot;
-typedef struct HealthSlots { Health prefix; char p44[0x64 - sizeof(Health)]; Slot groups[8]; char p104[0x119 - 0x104]; u8 flagged_groups; char p11a[0x140 - 0x11a]; } HealthSlots;
-
-static inline Slot &slot_at(HealthSlots *h, s8 i)
+static inline AttackGroup &slot_at(Health *h, s8 i)
 {
     char *base = reinterpret_cast<char *>(&h->groups);
-    return *reinterpret_cast<Slot *>(base + i * (int)sizeof(Slot));
+    return *reinterpret_cast<AttackGroup *>(base + i * (int)sizeof(AttackGroup));
 }
 
-extern "C" int Tactics_FlagGroup(HealthSlots *h, s8 i, SlotOwner *who)
+extern "C" int Tactics_FlagGroup(Health *h, s8 i, Character *who)
 {
-    if (slot_at(h, i).who == who && !slot_at(h, i).flags13.b0) {
-        slot_at(h, i).flags13.b0 = 1;
+    if (slot_at(h, i).leader == who && !slot_at(h, i).flags.b0) {
+        slot_at(h, i).flags.b0 = 1;
         h->flagged_groups++;
         return 1;
     }

@@ -53,4 +53,3 @@ SAME_LAYOUT(Pool, AT(Pool, buf, Shared_ModulePool, data) && AT(Pool, used, Share
 SAME_LAYOUT(T6, AT(T6, missile_rof, Shared_BattleStats, missile_rof));
 SAME_LAYOUT(Character, AT(Character, stats, Shared_Character, health.stats) && AT(Character, pool, Shared_Character, pool));
 SAME_LAYOUT(CombatManager, AT(CombatManager, shooting, Shared_CombatManager, ranged_helper) && AFTER(CombatManager, q, Shared_CombatManager, flags128));
-SAME_LAYOUT(Q, AT(Q, target, Shared_ActivityData, flags.all) && AT(Q, owner, Shared_ActivityData, owner) && AT(Q, shotCountdown, Shared_ActivityData, id));
