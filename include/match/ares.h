@@ -5,6 +5,7 @@
  * choice: 8025f860. phase 0..4 follows his health (8025f860): 25, 30, 0, 20, 15 seconds between attacks (8025f3dc).
  * Group: the fighters he has called up (80258a8c, 802587c0) and the fires that burn on him: effect0, effect1 and effect2 are started by
  * 8025866c, 8025a6e0 and 8025ba00 with the shapes 1, 0 and 2 of AresFire.
+ * The event frames of the jump clip (8025b008): 0 landing, 1 take-off, 2 end of the flight.
  * A source with its own V3 / V4 defines SHARED_OWN_V3 / SHARED_OWN_V4 first (shared/types.h). */
 #ifndef MATCH_ARES_H
 #define MATCH_ARES_H
@@ -140,6 +141,13 @@ typedef struct Actc6_ReviveBody {
     u8 loops;                       /* 0x14 the clip starts again when it is over (8025a3a8) */
     u8 burning;                     /* 0x15 8025a3a8 puts the fire out with Burns_Extinguish */
 } Actc6_ReviveBody;
+typedef struct Actc7_AresPowerJump {    /* table 8033df7c, constructor 8025adfc */
+    ActivityData base;
+    V4 goal;                        /* 0x10 */
+    f32 jump_speed;                 /* 0x20 */
+    int state;                      /* 0x24 */
+    u8 moving;                      /* 0x28 */
+} Actc7_AresPowerJump;
 typedef struct Actc8_FireTrail {    /* table 8033df68 */
     ActivityData base;
     Character *target;              /* 0x10 */
