@@ -1,4 +1,5 @@
 /* 80033ab4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_Kick_Think */
+/* Field names: heading, target: 8001d064 keeps them as the direction of the kick and the object that is kicked */
 /* Field names: flags239 (character_generated.h); squad_filter (8002eb34 compares both); order_default (80044474);
    order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
 //CPP
@@ -19,9 +20,9 @@ struct Order {
     char p24[0x50 - 0x24];
     u32 squad_filter;
     char position[0x10];
-    f32 x64;
+    f32 heading;
     int x68;
-    void *x6c;
+    void *target;
     u8 started;
 };
 extern "C" {
@@ -39,7 +40,7 @@ static inline void Finish(Order *o) {
 extern "C" void Activities_StartKick(ActivityData *, int, void *, void *, f32);
 extern "C" void Order_Kick_Think(Order *o) {
     if (!o->started) {
-        Activities_StartKick(&o->owner->activity.data, o->x68, o->x6c, o->position, o->x64);
+        Activities_StartKick(&o->owner->activity.data, o->x68, o->target, o->position, o->heading);
         o->started = 1;
     } else if (o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1) {
         Finish(o);

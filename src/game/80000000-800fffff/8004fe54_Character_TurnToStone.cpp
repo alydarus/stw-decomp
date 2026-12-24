@@ -57,7 +57,7 @@ extern "C" void Character_TurnToStone(Ch *c, Ch *from, u8 heavy) {
         }
     }
     down = 0;
-    if (c->f234.f80 || (c->x564 != 0 && !c->f56c.f20))
+    if (c->f234.f80 || (c->ladder != 0 && !c->f56c.f20))
         down = 1;
     bool flag = c->f233.f01;
     HitActivity *act = &c->activity;

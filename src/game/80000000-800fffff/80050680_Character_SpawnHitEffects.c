@@ -16,13 +16,13 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Bt;
 typedef struct { f32 m[16]; } Mtx;
-typedef struct { char p[4]; int x4; char p8[0x61c - 8]; int battle_table; char p620[4]; u8 bone_map[6]; u8 x62a; } T;
+typedef struct { char p[4]; int bone_count; char p8[0x61c - 8]; int battle_table; char p620[4]; u8 bone_map[0x23]; } T;
 typedef struct { char p[0x3c]; C3 gore_colour; char p3f[0x7a - 0x3f]; Bt flags_7a; } S;
 typedef struct {
     char p[0x14]; float pos_x, pos_y, pos_z; char p20[0xb4 - 0x20]; int kind_flags; char pb8[0xc4 - 0xb8]; int char_type;
     char pc8[0x188 - 0xc8]; T *skeleton; Mtx *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x233 - 0x1b0]; Bt flags233;
     char p234[0x310 - 0x234]; S *stats; char p314[0x544 - 0x314]; void *order_next; char p548[0x5f4 - 0x548]; int weapon_kind;
-    char p5f8[0xe50 - 0x5f8]; char xe50[4];
+    char p5f8[0xe50 - 0x5f8]; char highlight[4];
 } O;
 double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -151,16 +151,16 @@ static inline void roty(V4 *v, f32 a) {
 static inline u8 idx(O *o) {
     u8 i;
     if (o->skeleton == 0) return 0;
-    i = o->skeleton->x62a;
-    if (i >= o->skeleton->x4) i = o->skeleton->bone_map[0];
+    i = o->skeleton->bone_map[6];
+    if (i >= o->skeleton->bone_count) i = o->skeleton->bone_map[0];
     return i;
 }
 static inline int idx2(O *o) { return (s8)idx(o); }
 static inline Mtx *bone(O *o) {
     u8 i;
     if (o->skeleton == 0) return &D_80350938;
-    i = o->skeleton->x62a;
-    if (i >= o->skeleton->x4) i = o->skeleton->bone_map[0];
+    i = o->skeleton->bone_map[6];
+    if (i >= o->skeleton->bone_count) i = o->skeleton->bone_map[0];
     return &o->bone_matrices[i];
 }
 static inline C3 col(O *o) { return o->stats->gore_colour; }
@@ -187,8 +187,8 @@ void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five
     int n;
 
     if (a->char_type == 0 || b->char_type == 0) {
-        if (flag) Highlight_StartSlowFlash(a->xe50);
-        else Highlight_StartFlash(a->xe50);
+        if (flag) Highlight_StartSlowFlash(a->highlight);
+        else Highlight_StartFlash(a->highlight);
     }
     spec = 0;
     kind = 0;
