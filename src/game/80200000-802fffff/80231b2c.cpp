@@ -51,7 +51,7 @@ double cos(double);
 double sin(double);
 int strcmp(const char *, const char *);
 int EntityManager_get_entity_mapped(void *, int);
-int fn_800d9fe0(void *, int, char *, int, SB *, int, M44 *);
+int RigidBodies_Create(void *, int, char *, int, SB *, int, M44 *);
 void fn_8003c820(u8 **, u32, const char *);
 }
 static inline void tr(S *o, M44 *m) {
@@ -89,13 +89,13 @@ extern "C" void fn_80231b2c(S *o) {
     m.m[0][3] = 0.0f;
     tr(o, &m);
     if (strcmp(o->x30, "") != 0) {
-        o->x68 = fn_800d9fe0(D_8038d280, o->x2c, o->x30, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x4c), o->x58 ? &m : 0);
+        o->x68 = RigidBodies_Create(D_8038d280, o->x2c, o->x30, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x4c), o->x58 ? &m : 0);
         o->x64 = 1;
     } else {
         o->x64 = 0;
     }
     if (strcmp(o->x38, "") != 0) {
-        o->x70 = fn_800d9fe0(D_8038d280, o->x34, o->x38, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x50), o->x58 ? &m : 0);
+        o->x70 = RigidBodies_Create(D_8038d280, o->x34, o->x38, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x50), o->x58 ? &m : 0);
         o->x6c = 1;
     } else {
         o->x6c = 0;

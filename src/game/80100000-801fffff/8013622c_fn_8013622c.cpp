@@ -30,10 +30,10 @@ struct Mover {
     Chr *owner;
 };
 extern "C" {
-void fn_8001fdd8(Mover *m, V *to, int how, f32 t);
+void Activities_StartSteerBase_v1(Mover *m, V *to, int how, f32 t);
 void fn_800209f4(Mover *m, V *to);
-void fn_80020a5c(Mover *m, Chr *other, FollowPoint *at, f32 a, f32 b);
-void fn_8001edc4(Mover *m);
+void Activities_StartCircleTarget(Mover *m, Chr *other, FollowPoint *at, f32 a, f32 b);
+void Activities_StartCombatReady(Mover *m);
 }
 
 enum {
@@ -96,7 +96,7 @@ extern "C" void fn_8013622c(Follow *f) {
     f->manager->f128.b80 = 0;
     if (f->chr->moving()) {
         if (f->face) {
-            fn_8001fdd8(&f->chr->mover, f->target->vf098(), 0x1a, 0.0f);
+            Activities_StartSteerBase_v1(&f->chr->mover, f->target->vf098(), 0x1a, 0.0f);
         } else {
             Skel *s = f->chr->skel;
             if (!s->anim_data[ANIM_FIGHT_READY_DEFENSIVE_BCK] &&
@@ -119,10 +119,10 @@ extern "C" void fn_8013622c(Follow *f) {
             c->mover.f0.b08 = 1;
             c->mover.f1.b10 = 1;
             if (f->other) {
-                fn_80020a5c(&f->chr->mover, f->other, &f->navigator->targetPos, f->stepLength, f->radius);
+                Activities_StartCircleTarget(&f->chr->mover, f->other, &f->navigator->targetPos, f->stepLength, f->radius);
                 f->lastLength = f->stepLength;
             } else {
-                fn_8001edc4(&f->chr->mover);
+                Activities_StartCombatReady(&f->chr->mover);
             }
         }
     }

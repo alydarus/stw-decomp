@@ -38,7 +38,7 @@ static const char *pixelFormatName[18] = {
 extern char D_80338068[];
 extern const char *D_8031c408[];
 extern int sprintf(char *, const char *, ...);
-extern void fn_8018383c(char *, struct Sound **, u32 *);
+extern void Sound_BuildEffectList(char *, struct Sound **, u32 *);
 extern void *fn_80268b30(int, void *, const char *, int, int);
 
 static inline void init_sound_node(SoundNode *n, SoundNode *prev) {
@@ -61,7 +61,7 @@ void fn_80204c28(AnimSounds *o, char *name) {
     char buf[0x58];
     for (i = 0; i < 0x184; i++) {
         sprintf(buf, "%s_%s", name, D_8031c408[i]);
-        fn_8018383c(buf, &h, 0);
+        Sound_BuildEffectList(buf, &h, 0);
         if (h) {
             if (o->sounds.last) {
                 SoundNode *n; ALLOC_NODE(o->sounds.last)

@@ -64,7 +64,7 @@ extern "C" {
 void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
-void fn_80007fb4(Str *, int);
+void WString_dtor(Str *, int);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void *);
@@ -144,7 +144,7 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
             PackedFile file;
             fn_80007d68(&tmp, path);
             file.OpenRead(fn_80008ab0(&tmp));
-            fn_80007fb4(&tmp, -1);
+            WString_dtor(&tmp, -1);
             if (file.Ok()) {
                 Blk *b;
                 int j;

@@ -39,9 +39,9 @@ struct Character {
     void *order_default;
 };
 
-extern "C" void fn_80022930(CurActivity *a, int p1, int p2, int p3);
+extern "C" void Activities_StartPlantBomb(CurActivity *a, int p1, int p2, int p3);
 extern "C" void Entity_trigger_self(Ent_PLANT_BOMB *a);
-extern "C" void fn_800440ec(Character *c, void *p, u8 k);
+extern "C" void Character_SetOrder(Character *c, void *p, u8 k);
 
 struct Ent_PLANT_BOMB {
     char pad0[0x1c];
@@ -60,7 +60,7 @@ struct Ent_PLANT_BOMB {
             c->flags239.b10 = 1;
         Entity_trigger_self(this);
         if (!flags.b40 && c->order_cur == this)
-            fn_800440ec(c, c->order_default, 1);
+            Character_SetOrder(c, c->order_default, 1);
     }
     void Think();
 };
@@ -73,7 +73,7 @@ void Ent_PLANT_BOMB::Think()
         if (cur->id != 0xd2) {
             s32 kind = x5c;
             if (c->char_type != kind) {
-                fn_80022930(cur, x54, x58, kind);
+                Activities_StartPlantBomb(cur, x54, x58, kind);
                 return;
             }
         }

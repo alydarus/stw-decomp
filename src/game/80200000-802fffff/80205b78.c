@@ -16,7 +16,7 @@ typedef struct { char pad[0x14]; Colour4 fog_colour; char q[0x3c - 0x18]; int x3
 typedef struct { char pad[0x38]; LightingParams current; } SceneLightingState;
 extern FogState D_803849c8;
 extern char D_8035a138[];
-extern void fn_8006521c(void *, const LightingParams *);
+extern void Lighting_SetSceneLights(void *, const LightingParams *);
 static inline void set_fog(Colour4 c, int fog) {
     D_803849c8.fog_colour.r = c.r;
     D_803849c8.fog_colour.g = c.g;
@@ -26,7 +26,7 @@ static inline void set_fog(Colour4 c, int fog) {
     D_803849c8.fog = fog;
 }
 void fn_80205b78(SceneLightingState *o, const LightingParams *s) {
-    fn_8006521c(D_8035a138, s);
+    Lighting_SetSceneLights(D_8035a138, s);
     set_fog(s->fog_colour, s->fog);
     o->current.sun_pos[0] = s->sun_pos[0];
     o->current.sun_pos[1] = s->sun_pos[1];

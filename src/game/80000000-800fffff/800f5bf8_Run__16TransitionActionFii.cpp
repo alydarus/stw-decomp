@@ -10,7 +10,7 @@ struct Action {
 };
 
 struct MenuPage;
-extern "C" void fn_800ef38c(MenuPage *, int);
+extern "C" void MenuPage_Enter(MenuPage *, int);
 
 struct TransitionAction : Action {
     virtual ~TransitionAction();
@@ -19,6 +19,6 @@ struct TransitionAction : Action {
 };
 
 void TransitionAction::Run(int a, int b) {
-    fn_800ef38c(menu, a);
+    MenuPage_Enter(menu, a);
     Action::Run(a, b);
 }

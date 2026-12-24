@@ -12,7 +12,7 @@ extern int sda_m6630;
 extern float sda_m7528;
 extern int Rng_range(int *, int, int);
 extern float Rng_float(int *);
-extern void fn_8019a768(void *, M *);
+extern void PageTable_RemoveUse(void *, M *);
 void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag) {
     if (flag) {
         GXColor c = {0xff, 0xff, 0xff, 0};
@@ -26,7 +26,7 @@ void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag) {
         e = (E *)(m->x0 + m->x6 * 16);
         if (e->xc != 0xffffffff) {
             e->xc = -1;
-            fn_8019a768(o->x20 + 0xc, m);
+            PageTable_RemoveUse(o->x20 + 0xc, m);
         }
         q->x18 = c.r;
         q->x19 = c.g;
@@ -51,7 +51,7 @@ void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag) {
         e = (E *)(m->x0 + m->x6 * 16);
         if (e->xc != 0xffffffff) {
             e->xc = -1;
-            fn_8019a768(o->x20 + 0xc, m);
+            PageTable_RemoveUse(o->x20 + 0xc, m);
         }
         q->x18 = c.r;
         q->x19 = g;

@@ -6,7 +6,7 @@
  *   y-dominant (y*y > x*x + z*z).
  * Evidence:
  * - The bone-matrix pick (skeleton null -> global matrix; bone_map[0] with the dead bound compare) is the same inline
- *   as fn_800487dc. Its Chr parameter is not const, so the skeleton pointer is shared with the anim_data read.
+ *   as Character_IsPointInSphere. Its Chr parameter is not const, so the skeleton pointer is shared with the anim_data read.
  * - The +0x234 test goes through a const reader, so both clears re-read the byte as in the DOL.
  * - The column is bound to a const reference (stores to the stack, no fmadds), and the predicate result is a named
  *   bool (mfcr).

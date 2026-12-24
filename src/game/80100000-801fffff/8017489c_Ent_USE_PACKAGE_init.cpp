@@ -26,11 +26,11 @@ struct MultiManager {    /* vtable 0x8032D4D4 */
     ByteArray flags;
     void Alloc(int n);
 };
-extern "C" void fn_80049b80(FloatArray *, int n, const char *name);
+extern "C" void PtrArray_Alloc_character(FloatArray *, int n, const char *name);
 extern "C" void fn_8006b7dc(IntArray *, int n, const char *name);
 extern "C" void fn_8003c820(ByteArray *, int n, const char *name);
 void MultiManager::Alloc(int n) {
-    fn_80049b80(&times, n, "multimanager times");
+    PtrArray_Alloc_character(&times, n, "multimanager times");
     fn_8006b7dc(&targets, n, "multimanager targets");
     fn_8003c820(&flags, n, "multimanager flags");
 }

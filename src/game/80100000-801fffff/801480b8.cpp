@@ -46,16 +46,16 @@ struct P {
     }
 };
 extern char D_8035b330[];
-extern "C" int fn_8006a3a8(void *, L1_8032b650 *);
+extern "C" int EntityManager_add_dynamic(void *, L1_8032b650 *);
 extern "C" void fn_80146978(void *, P *);
-extern "C" void fn_8006a43c(void *, int);
+extern "C" void EntityManager_remove_dynamic(void *, int);
 extern "C" void fn_801480b8(void *o, const float *pos, const float *v) {
     L1_8032b650 a;
     P p;
     int h;
     p.x0 = 0x8c;
     p.x4 = 3;
-    h = fn_8006a3a8(D_8035b330, &a);
+    h = EntityManager_add_dynamic(D_8035b330, &a);
     p.x44 = 5;
     p.x3c = 0.0f;
     p.x40 = 0;
@@ -77,5 +77,5 @@ extern "C" void fn_801480b8(void *o, const float *pos, const float *v) {
     a.z = v[2];
     a.w = v[3];
     fn_80146978(o, &p);
-    fn_8006a43c(D_8035b330, h);
+    EntityManager_remove_dynamic(D_8035b330, h);
 }

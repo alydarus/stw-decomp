@@ -1,0 +1,65 @@
+/* Activity_80331608_AnimEnded @ 801da5ec  EXACT GC/2.7 -O4,s (hand) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
+#include "match/ctx.h"
+#include "match/ai_character.h"
+/* Actbc_EffectLoadWait: waits until the cutscene animation file is loaded (loaded is set by the callback 801da584), hands it
+ * to 801da984 and starts clip 0x180 + slot;
+ * the callback also sets load_done after the last part, and finish then sends the next update to 801da75c. */
+typedef struct Actbc {
+    AIBits x0;
+    u8 x1[3];
+    AIChar *owner;
+    u8 x8[8];
+    s32 slot;
+    s32 x14;
+    u8 *data;
+    s32 file;
+    u8 load_done;
+    u8 finish;
+    u8 loaded;
+} Actbc;
+void ActorAnimView_CaptureBlendPose(u8 *);
+void MatrixBlock_StartClip(u8 *, u8 *);
+void Activity_80331608_on_read_done(void);
+void FileStream_RetryFailed(void);
+void fn_8015ea40(void);
+void Activity_80331608_start_chunk(Actbc *);
+void Stop__17Activity_80331608Fv(Actbc *);
+int FileStream_ReadNext(s32, u8 *, s32, void (*)(void), Actbc *, s32, s32);
+void Activity_80331608_AnimEnded(Actbc *p) {
+    AIChar *q;
+    s32 base;
+    s32 clip;
+    if (p->finish == 0) {
+        if (p->loaded == 0) {
+            do {
+                FileStream_RetryFailed();
+                fn_8015ea40();
+            } while (p->loaded == 0);
+        }
+        if (p->loaded != 0) {
+            p->loaded = 0;
+            Activity_80331608_start_chunk(p);
+            q = p->owner;
+            clip = p->slot + 0x180;
+            if (q->anim_flags.b0 != 0) ActorAnimView_CaptureBlendPose(q->anim);
+            q->anim_id = clip;
+            q->anim_time = 0.0f;
+            q->anim_rate = 1.0f;
+            q->anim_frame = (s32)(q->anim_time / 0.05f);
+            q->anim_flags.b0 = 1;
+            q->anim_time_prev = q->anim_time;
+            base = q->anim_frame;
+            q->anim_frame_end = base + 2;
+            q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
+            MatrixBlock_StartClip(q->anim, q->anim);
+            if (p->load_done == 0) {
+                FileStream_ReadNext(p->file, p->data, 0x8000, Activity_80331608_on_read_done, p, 0, p->x14);
+            } else {
+                p->finish = 1;
+            }
+            p->x14 = 0;
+        }
+    } else {
+        Stop__17Activity_80331608Fv(p);
+    }
+}

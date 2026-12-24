@@ -24,9 +24,9 @@ extern A *sda_m7708;
 extern u32 D_8038ca98[];
 extern char D_8035b330[];
 extern "C" Ob *EntityManager_get_entity_mapped(void *, int);
-extern "C" u8 fn_8004a5fc(A *, A *);
+extern "C" u8 Character_IsBystanderNear(A *, A *);
 extern "C" u8 attacker_in_front_of(A *, A *, float);
-extern "C" void fn_80058058(void *, int, int, int, int, int, int);
+extern "C" void Score_AddXp(void *, int, int, int, int, int, int);
 static inline A *getT(T *t) {
     if (t->flags3c.b4) {
         if (t->target_uid) {
@@ -64,8 +64,8 @@ static inline A *slot(A *e, A *self) {
     return 0;
 }
 static inline void play(int x) {
-    if (x) fn_80058058(sda_m7708->progress->score, 0, 0x96, 0x17, 0, 0, -1);
-    else fn_80058058(sda_m7708->progress->score, 0, 0xfa, 0x18, 0, 0, -1);
+    if (x) Score_AddXp(sda_m7708->progress->score, 0, 0x96, 0x17, 0, 0, -1);
+    else Score_AddXp(sda_m7708->progress->score, 0, 0xfa, 0x18, 0, 0, -1);
 }
 extern "C" void fn_8004a1ac(A *self, u8 flag) {
     A *t;
@@ -74,7 +74,7 @@ extern "C" void fn_8004a1ac(A *self, u8 flag) {
     if (flag) {
         A *e;
         if (t == 0 || t == sda_m7708) e = self->combat_mgr->navigator->old_target;
-        else if (fn_8004a5fc(t, self)) e = t;
+        else if (Character_IsBystanderNear(t, self)) e = t;
         else e = 0;
         if (!e) return;
         if (!isX(e->char_type)) {

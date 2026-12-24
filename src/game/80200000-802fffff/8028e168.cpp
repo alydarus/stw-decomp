@@ -31,10 +31,10 @@ struct Str { char d[0x10]; };
 struct T { char pad[0x20]; int x20; void *x24[4]; char *x34[4]; Str x44; };
 extern char D_803403c0[];
 extern "C" {
-void fn_8018383c(char *, Str *, int);
+void Sound_BuildEffectList(char *, Str *, int);
 void fn_8015f5c4(Str *, char *);
 void memset(void *, int, u32);
-char *fn_8018c330(void);
+char *LevelPak_GetName(void);
 int sprintf(char *, const char *, ...);
 u32 strlen(const char *);
 void *fn_80268b30(int, const char *, const char *, int, int);
@@ -49,7 +49,7 @@ struct M {
 void M::load(P *p) {
     u32 i;
     x20 = p->x0;
-    fn_8018383c(p->xdc, &x44, 0);
+    Sound_BuildEffectList(p->xdc, &x44, 0);
     fn_8015f5c4(&x44, p->xdc);
     for (i = 0; i < 4; i++) {
         x24[i] = p->x4[i];
@@ -57,7 +57,7 @@ void M::load(P *p) {
             char buf[200];
             int n;
             memset(buf, 0, 200);
-            sprintf(buf, "DATA\\ENV\\%s\\CUTSCENE\\%s", fn_8018c330(), p->names[i]);
+            sprintf(buf, "DATA\\ENV\\%s\\CUTSCENE\\%s", LevelPak_GetName(), p->names[i]);
             n = strlen(buf);
             x34[i] = (char *)fn_80268b30(n + 1, D_803403c0, "entity_classes_mocap.cpp", 0x49, 4);
             memset(x34[i], 0, n + 1);

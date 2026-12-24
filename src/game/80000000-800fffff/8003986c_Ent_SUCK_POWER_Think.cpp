@@ -3,7 +3,7 @@
    transliteration (no pragmas): update of a grab between two fighters.
    Evidence:
    - release() is the same block three times in the DOL (clear flag 0x40 at +0x1c; x50 -> holder flag 0x10 at
-     +0x239; fn_800666ac(this); fn_800440ec(f, f->x554, 1) when still held by this): one inline member.
+     +0x239; fn_800666ac(this); Character_SetOrder(f, f->x554, 1) when still held by this): one inline member.
    - engaged() (react flags 0x20 || 0x40 into a u8, li/li/clrlwi.) always reads the byte relative to the fighter
      (lbz 0x24c(f)), so it is a Fighter member; the state reads go through `React *r = &f->react` (addi first,
      load folded to 0x254 by the peephole) and r is the call argument.
@@ -61,10 +61,10 @@ struct Fighter {
 extern "C" {
 extern f32 D_80360434[];
 void Entity_trigger_self(Grab *g);
-void fn_800440ec(Fighter *f, Action *a, int b);
-void fn_80021b9c(React *r);
-void fn_800226bc(React *r, Fighter *by);
-void fn_80022718(React *r, Fighter *by);
+void Character_SetOrder(Fighter *f, Action *a, int b);
+void Activities_StartFallLoop(React *r);
+void Activities_StartPowerDrain(React *r, Fighter *by);
+void Activities_StartSuckPower(React *r, Fighter *by);
 }
 
 struct Grab {
@@ -84,7 +84,7 @@ struct Grab {
         Fighter *fi = f;
         if (x50) fi->f239.m10 = 1;
         Entity_trigger_self(this);
-        if (!flags.m40 && fi->holder == this) fn_800440ec(fi, fi->order_default, 1);
+        if (!flags.m40 && fi->holder == this) Character_SetOrder(fi, fi->order_default, 1);
     }
 };
 
@@ -100,19 +100,19 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
                 f->react.b0.m40 = 1;
                 f->react.b0.m08 = 1;
                 f->react.b1.m10 = 1;
-                fn_80021b9c(&g->f->react);
+                Activities_StartFallLoop(&g->f->react);
                 g->release();
             } else if (!g->f->f234.m80) {
                 g->release();
             }
         } else {
             React *r = &g->f->react;
-            if (r->state != 0x65 && g->f->engaged()) fn_800226bc(r, g->other);
+            if (r->state != 0x65 && g->f->engaged()) Activities_StartPowerDrain(r, g->other);
         }
     }
     Fighter *o = g->other;
     if (o->stats->power > 0 && g->f->react.state == 0x65) {
         React *r = &o->react;
-        if (r->state != 0x66 && o->engaged()) fn_80022718(r, g->f);
+        if (r->state != 0x66 && o->engaged()) Activities_StartSuckPower(r, g->f);
     }
 }

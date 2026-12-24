@@ -14,7 +14,7 @@
  * GC 80273d4c/80273e3c convert signed indices despite unsigned loop tests at 80273dac/80273f34.
  * Xbox 0x14cd39 calls 0x43460 for weapon points. See GC 80051ea0 for that lookup and 8028bc64 for Normalize.
  * GC 80273a58..80273a64 and 80273ac0..80273acc pass output and matrix pointers (8005ab14..8005ab28, 8005ab74).
- * GC 80273dd4..80273df0 uses Rng_float in f1 and Rng_range in r3. GC 80274178/8027449c test neg_minus_one as u8.
+ * GC 80273dd4..80273df0 uses Rng_float in f1 and Rng_range in r3. GC 80274178/8027449c test SpriteEffectsManager_IsValidHandle as u8.
  * As in GC, no added checks for the animation or mode indices (802739d4, 802741b8), signed map offsets
  * (80273a24..80273a38, 80274308..8027431c), signed matrix indices (80274340, 802743b0) or case 10 output (802740dc).
  * Normalization and interpolation divide without zero checks at 80273bf4, 80273fd0 and 802743bc.
@@ -150,11 +150,11 @@ extern LS *D_8033f6dc[];
 extern SL *sda_m7b38[2];
 extern void *sda_m6a54;
 extern R sda_m6630;
-void fn_80194278(void *, int *);
-int fn_80196374(void *, int, const void *, const void *);
+void SpriteEffectsManager_ClearHandle(void *, int *);
+int SpriteEffectsManager_StartCharacterFire(void *, int, const void *, const void *);
 void WeaponVolume_world_points_single(const int *, V4 *, const M44 *);
 void WeaponVolume_world_points(const int *, int, V4 *, const M44 *);
-u8 neg_minus_one(void *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
 f32 Rng_float(R *);
 int Rng_range(R *, int, int);
 }
@@ -222,7 +222,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
     s->owner = o;
     s->x0 = b0;
     s->x1 = b1;
-    for (i = 0; i < 0x20; i++) fn_80194278(sda_m6a54, &s->h[i]);
+    for (i = 0; i < 0x20; i++) SpriteEffectsManager_ClearHandle(sda_m6a54, &s->h[i]);
     switch (s->mode) {
     case 7:
     case 9: {
@@ -234,7 +234,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
         for (u32 u = 0; u < 8; u++) {
             f32 dist = step * (f32)(int)u;
             s->pt[u] = base + dir * dist;
-            s->h[u] = fn_80196374(sda_m6a54, s->mode, &s->pt[u], at);
+            s->h[u] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[u], at);
         }
         s->x29c = 0.0f;
         for (u32 u = 0; u < 8; u++) {
@@ -254,7 +254,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
             r.z = 0.0f;
             r.RotY(a);
             s->pt[u] = xform(&s->owner->bone_matrices[12], r);
-            s->h[u] = fn_80196374(sda_m6a54, s->mode, &s->pt[u], at);
+            s->h[u] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[u], at);
         }
         s->x298 = -3.1415927f;
         break;
@@ -289,8 +289,8 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
             }
         }
         for (i = 0; i < np; i++) {
-            s->h[i] = fn_80196374(sda_m6a54, s->mode, &s->pt[i], at);
-            if (!neg_minus_one(sda_m6a54, s->h[i])) {
+            s->h[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[i], at);
+            if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, s->h[i])) {
                 if (i == 0) s->state = 1;
                 break;
             }
@@ -315,7 +315,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
                     l = tb->lists[++li];
                     seg = 0;
                     s->pt[i] = c;
-                    s->h[i] = fn_80196374(sda_m6a54, s->mode, &s->pt[i], at);
+                    s->h[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[i], at);
                     continue;
                 }
                 E *e = s->owner;
@@ -325,7 +325,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
                 prev = seg;
             }
             s->pt[i] = c;
-            s->h[i] = fn_80196374(sda_m6a54, s->mode, &s->pt[i], at);
+            s->h[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[i], at);
             if (++sub >= n) {
                 sub = 0;
                 seg++;
@@ -337,7 +337,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
     }
     }
     s->n = 0;
-    while (s->n < 0x20 && neg_minus_one(sda_m6a54, s->h[s->n]))
+    while (s->n < 0x20 && SpriteEffectsManager_IsValidHandle(sda_m6a54, s->h[s->n]))
         s->n++;
     return s->n != 0;
 }

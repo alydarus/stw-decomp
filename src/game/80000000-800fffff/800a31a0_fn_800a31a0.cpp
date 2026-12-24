@@ -54,8 +54,8 @@ struct CombatManager {
 extern EntityManager D_8035b330;
 extern char D_802f54d8[];
 extern "C" VO *EntityManager_get_entity_mapped(EntityManager *, u32);
-extern "C" void fn_800e786c(CombatManager *, int, int, int);
-extern "C" int fn_8007bad8(const char *, ...);
+extern "C" void CombatManager_SetTarget(CombatManager *, int, int, int);
+extern "C" int Debug_Printf(const char *, ...);
 extern "C" void fn_8007bb7c(void);
 
 /* The release half of RING_REL, as an inline function: with the slot pointer declared inside the loop
@@ -96,7 +96,7 @@ extern "C" void fn_800a31a0(CombatManager *m, Character *c) {
         ring_rel(m, 8);
     }
     if (m->navigator->x2c_x98() == 0 && c != 0) {
-        fn_800e786c(m, c->uid, 1, 0);
+        CombatManager_SetTarget(m, c->uid, 1, 0);
     }
     r_ = &m->ring;
     RING_POSTR(8, D_802f54d8 + 0x189, s)

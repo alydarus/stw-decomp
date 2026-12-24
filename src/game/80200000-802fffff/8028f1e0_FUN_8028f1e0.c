@@ -18,22 +18,22 @@ typedef struct World {
 extern void *sda13_m7504;
 extern World D_80358F58;
 extern char D_8038D9E0[];
-void fn_80043d1c(void *);
-void fn_8005b39c(World *, u32);
-void fn_800bdd98(void *);
+void Character_Unfreeze(void *);
+void ActiveCharacters_ClearVipMode(World *, u32);
+void Display_Show(void *);
 void fn_800dfb2c(void *);
-void fn_801efc14(void);
+void AnimStream_stop_all(void);
 u8 fn_8028f268(CurrentCutscene *, Cutscene *);
 void fn_8028f3f0(CurrentCutscene *);
 
 void fn_8028f1e0(CurrentCutscene *c, Cutscene *t) {
-    fn_801efc14();
+    AnimStream_stop_all();
     c->cutscene = NULL;
-    fn_8005b39c(&D_80358F58, t->x20);
-    fn_80043d1c(D_80358F58.player);
+    ActiveCharacters_ClearVipMode(&D_80358F58, t->x20);
+    Character_Unfreeze(D_80358F58.player);
     if (fn_8028f268(c, t) != 0) {
         fn_8028f3f0(c);
     }
     fn_800dfb2c(D_8038D9E0);
-    fn_800bdd98(sda13_m7504);
+    Display_Show(sda13_m7504);
 }

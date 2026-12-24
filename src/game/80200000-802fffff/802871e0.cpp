@@ -1,5 +1,5 @@
 /* 802871e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Act802871e0FP5Actor; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * character_generated.h gives power at +0xc0 and invulnerable at +0x5d0 mask 0x10. The player start is FUN_800abb38 (gc_types.h). */
+ * character_generated.h gives power at +0xc0 and invulnerable at +0x5d0 mask 0x10. The player start is MatrixBlock_StartClip (gc_types.h). */
 //CPP
 #include "match/ctx.h"
 
@@ -8,10 +8,10 @@ typedef unsigned short u16;
 typedef signed char s8;
 struct Blender { char p0[16]; };
 extern "C" {
-void fn_8007b3ec(Blender *);
-void FUN_800abb38(Blender *, Blender *);
+void ActorAnimView_CaptureBlendPose(Blender *);
+void MatrixBlock_StartClip(Blender *, Blender *);
 u8 Rage_is_active(void *);
-void fn_801ee260(void *);
+void PowerState_end_rage(void *);
 }
 /* animation player of an actor */
 struct Animation {
@@ -23,7 +23,7 @@ struct Animation {
     int id;
     u8 looping : 1;
     void Loop(int animation) {
-        if (looping) fn_8007b3ec(&blender);
+        if (looping) ActorAnimView_CaptureBlendPose(&blender);
         id = animation;
         time = 0.0f;
         speed = 1.0f;
@@ -33,7 +33,7 @@ struct Animation {
         loopFrame = frame + 2;
         float end = 0.05f * (float)loopFrame;
         loopLength = end - loopStart;
-        FUN_800abb38(&blender, &blender);
+        MatrixBlock_StartClip(&blender, &blender);
     }
 };
 struct Character {
@@ -70,5 +70,5 @@ Act802871e0::Act802871e0(Character *a) : Activity(a, 0x29) {
     f1 = 0;
     f2 = 0;
     a->animation.Loop(0);
-    if (a->power && Rage_is_active(a->power)) fn_801ee260(a->power);
+    if (a->power && Rage_is_active(a->power)) PowerState_end_rage(a->power);
 }

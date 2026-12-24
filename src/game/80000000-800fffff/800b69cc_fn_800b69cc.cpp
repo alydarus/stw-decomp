@@ -27,8 +27,8 @@ struct Character {
 };
 struct Activity { u32 flags; Character *owner; char p8[8]; int x10; };
 
-extern "C" void fn_8007b3ec(Playback *);
-extern "C" void FUN_800abb38(Playback *, Playback *);
+extern "C" void ActorAnimView_CaptureBlendPose(Playback *);
+extern "C" void MatrixBlock_StartClip(Playback *, Playback *);
 
 static inline int current_state(const Character *owner)
 {
@@ -44,7 +44,7 @@ static inline float clip_end(const Character *owner, int index)
 static inline void play(Character *owner, int state, float time, float speed, int extra)
 {
     if (owner->animation.looping)
-        fn_8007b3ec(&owner->animation);
+        ActorAnimView_CaptureBlendPose(&owner->animation);
     owner->animation.state = state;
     owner->animation.time = time;
     owner->animation.speed = speed;
@@ -58,7 +58,7 @@ static inline void play(Character *owner, int state, float time, float speed, in
     } else {
         owner->animation.looping = 0;
     }
-    FUN_800abb38(&owner->animation, &owner->animation);
+    MatrixBlock_StartClip(&owner->animation, &owner->animation);
 }
 
 extern "C" void HoldEnded__17Activity_8031C08CFv(Activity *a)

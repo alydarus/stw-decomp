@@ -5,7 +5,7 @@
 /* prints texts that stay until they are taken away */
 struct Texts;
 extern "C" Texts D_80361bf8;
-extern "C" void fn_800765fc(Texts *, int text, int font);    /* takes a text away */
+extern "C" void TextManager_RemoveText(Texts *, int text, int font);    /* takes a text away */
 /* a text in a box of the menu (800f124c), vtable 0x80323044 */
 struct Label {
     char p0[0xf0];
@@ -16,7 +16,7 @@ struct Label {
 };
 void Label::Remove() {
     if (printed != -1) {
-        fn_800765fc(&D_80361bf8, printed, font);
+        TextManager_RemoveText(&D_80361bf8, printed, font);
         printed = -1;
     }
 }

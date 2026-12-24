@@ -3,7 +3,7 @@
  * (0x80293d74, clean): two small-data halfwords (sda_m7798, sda_m7794), an identity 4x4 matrix with m[3][1] = -2000 at
  * 0x8034e078 and five RGB5A1 colours at 0x8034e0b8 (+0x40). It then sets sda_m7788 (read by FUN_8003cc60 and 0x80269c4c)
  * to the string-pointer table D_803147ec and initialises the two-pointer animation database table sda_m7790 (passed by
- * fn_8003b2c8 to FUN_8003cc60) to the 0x5d6-entry pointer and byte arrays at +0x4c and +0x17a4, clearing both arrays.
+ * Skeleton_Load to FUN_8003cc60) to the 0x5d6-entry pointer and byte arrays at +0x4c and +0x17a4, clearing both arrays.
  * Xbox pair 0x0005c080 (tier C) is the static initialiser of the same animation database module. */
 #include "match/ctx.h"
 

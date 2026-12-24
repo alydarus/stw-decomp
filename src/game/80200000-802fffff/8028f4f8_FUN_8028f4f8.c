@@ -8,13 +8,13 @@ typedef struct World {
     void *player;
 } World;
 extern World D_80358F58;
-void fn_80056090(void *, int);
-void fn_80056358(void *);
+void Character_SetWeapon(void *, int);
+void Character_HideWeapon(void *);
 
 void fn_8028f4f8(void *c, int mode) {
     if (mode == 0x3C) {
-        fn_80056358(D_80358F58.player);
+        Character_HideWeapon(D_80358F58.player);
         return;
     }
-    fn_80056090(D_80358F58.player, mode);
+    Character_SetWeapon(D_80358F58.player, mode);
 }

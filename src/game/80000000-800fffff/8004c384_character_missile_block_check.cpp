@@ -45,14 +45,14 @@ struct Ch {
 extern "C" {
 extern void *sda_m62a8;
 void fn_80021120(Activity *a, f32 *at, int mode);
-void fn_801edaac(PowerState *p, int cost);
+void PowerState_spend_rage(PowerState *p, int cost);
 void fn_802585cc(void *fx, int id);
 void Health_break_shield(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
-void fn_80051cc4(Ch *c, Ch *by);
+void Character_SpawnShieldDebris(Ch *c, Ch *by);
 void CountHit__7TacticsFP9Character(Health *h, Ch *by);
 void Character_notify_ai_of_hit(Ch *c, Ch *by, int how);
-void fn_8004090c(Ch *c, Ch *by, int how);
+void Character_AlertNeighboursOfHit(Ch *c, Ch *by, int how);
 }
 
 static inline void set_0812(Activity *a)
@@ -87,7 +87,7 @@ extern "C" bool character_missile_block_check(Ch *c, f32 *at, Ch *shooter, bool 
     if (c->power && c->power->guard && c->char_type == 0x34) {
         set_0812(&c->activity);
         fn_80021120(&c->activity, at, 1);
-        if (shooter && heavy) fn_801edaac(shooter->power, 100);
+        if (shooter && heavy) PowerState_spend_rage(shooter->power, 100);
         if (sda_m62a8) fn_802585cc(sda_m62a8, 0x28);
         return true;
     }
@@ -101,12 +101,12 @@ extern "C" bool character_missile_block_check(Ch *c, f32 *at, Ch *shooter, bool 
         breakable = c->health.stats->f79.b08;
         if (breakable && proj->b20) {
             hit_shield(c, breakable, 30);
-            if (shooter) fn_80051cc4(c, shooter);
+            if (shooter) Character_SpawnShieldDebris(c, shooter);
         }
         if (hostile && shooter) {
             CountHit__7TacticsFP9Character(&c->health, shooter);
             Character_notify_ai_of_hit(c, shooter, 3);
-            fn_8004090c(c, shooter, 3);
+            Character_AlertNeighboursOfHit(c, shooter, 3);
         }
         return true;
     }

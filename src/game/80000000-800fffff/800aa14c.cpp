@@ -55,14 +55,14 @@ extern char D_8031bc78[];
 extern char *D_8031bc8c[];
 extern "C" void fn_80007d68(T *, char *);
 extern "C" char *fn_80008ab0(T *);
-extern "C" void fn_80007fb4(T *, int);
+extern "C" void WString_dtor(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" char *strcpy(char *, const char *);
-extern "C" void fn_8007bad8(const void *, ...);
+extern "C" void Debug_Printf(const void *, ...);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" void fn_800aa648(fn_800aa14c *, char *);
+extern "C" void TextDatabase_LoadKeyedFile(fn_800aa14c *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -135,7 +135,7 @@ inline char *fn_800aa14c::Convert(u16 *text, u32 n, int len, int language) {
 fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
     char full[0x100];
     char *buf;
-    fn_8007bad8("Loading text database %s\n", ext);
+    Debug_Printf("Loading text database %s\n", ext);
     u8 i;
     this->xc = 0;
     this->x10 = 0;
@@ -156,7 +156,7 @@ fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
                 PackedFile f;
                 fn_80007d68(&tmp, full);
                 ok = f.Open(fn_80008ab0(&tmp));
-                fn_80007fb4(&tmp, -1);
+                WString_dtor(&tmp, -1);
                 if (ok) {
                     Close__10PackedFileFv(&f);
                 }
@@ -170,7 +170,7 @@ fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
             PackedFile f;
             fn_80007d68(&tmp, full);
             f.Open(fn_80008ab0(&tmp));
-            fn_80007fb4(&tmp, -1);
+            WString_dtor(&tmp, -1);
             u32 n = f.x10 - f.xc;
             n2 = 2 + n;
             buf = new char[n2];
@@ -180,7 +180,7 @@ fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
             Close__10PackedFileFv(&f);
             this->x18 = Convert((u16 *)buf, n, n2, this->x0);
             fn_80268d78(buf);
-            fn_800aa648(this, this->x18);
+            TextDatabase_LoadKeyedFile(this, this->x18);
         }
     }
 }

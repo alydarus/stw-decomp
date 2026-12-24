@@ -277,5 +277,5 @@ struct RageMusic {    /* sda_m6d88 */
     int x4;
     void Load();
 };
-extern "C" void fn_8018383c(const char *name, Effect **effects, u32 *on);    /* builds the effects of a named sound */
-void RageMusic::Load() { fn_8018383c("RAGE_MUSIC", &effects, 0); }
+extern "C" void Sound_BuildEffectList(const char *name, Effect **effects, u32 *on);    /* builds the effects of a named sound */
+void RageMusic::Load() { Sound_BuildEffectList("RAGE_MUSIC", &effects, 0); }

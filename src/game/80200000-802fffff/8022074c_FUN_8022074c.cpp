@@ -14,7 +14,7 @@ struct Block {
     Part *Current() { return data + slot; }
 };
 struct FreeList { int x0, x4, x8; int blocks; };
-extern "C" void fn_8019a768(int *, Block *);
+extern "C" void PageTable_RemoveUse(int *, Block *);
 struct BlockUser {
     int x0;
     Block *block;
@@ -25,6 +25,6 @@ struct BlockUser {
 void BlockUser::Free() {
     if (block->Current()->state != 0xffffffff) {
         block->Current()->state = 0xffffffff;
-        fn_8019a768(&list->blocks, block);
+        PageTable_RemoveUse(&list->blocks, block);
     }
 }

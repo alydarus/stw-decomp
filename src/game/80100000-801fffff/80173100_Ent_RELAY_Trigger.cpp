@@ -16,10 +16,10 @@ struct Entity_8032BD58 {    /* vtable 0x8032BD58 */
     int x5c, x60;
     void Trigger();
 };
-extern "C" u8 FUN_800669d8(Entity_8032BD58 *);    /* may the entity be triggered */
+extern "C" u8 Entity_is_enabled(Entity_8032BD58 *);    /* may the entity be triggered */
 extern "C" void fn_80066840(Entity_8032BD58 *);    /* puts the entity into the list of active ones */
 void Entity_8032BD58::Trigger() {
-    if (FUN_800669d8(this)) {
+    if (Entity_is_enabled(this)) {
         x5c = 0;
         x60 = 0;
         fn_80066840(this);

@@ -44,7 +44,7 @@ extern "C" {
 u8 fn_80138284(T *, u8 start, u8 n);
 u8 fn_801380ac(T *, u8 cur, u8 tgt, f32 rangeSq);
 void fn_80127174(void *);
-void fn_8008c880(void *, V4 *, E *);
+void Path_MoveTo(void *, V4 *, E *);
 int Rng_int(int *, int);
 void fn_80137a28(T *t, s8 side);
 }
@@ -75,7 +75,7 @@ static inline void Retarget(O *o) {
                 return;
             }
         }
-        if (t) fn_8008c880(o->owner->path, p, t);
+        if (t) Path_MoveTo(o->owner->path, p, t);
     }
 }
 static inline u8 MinCost(T *t) {

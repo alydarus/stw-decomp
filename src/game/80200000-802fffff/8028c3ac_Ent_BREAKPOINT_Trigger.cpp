@@ -12,7 +12,7 @@ struct Entity {
 struct Player { char p0[0x2e9]; u8 x2e9; };
 struct Character { char p0[0xbc]; Player *player; };
 extern Character *sda_m7708;
-extern "C" void fn_800570d8(Player *);    /* counts x2e9 up */
+extern "C" void PlayerProgress_AddSecret(Player *);    /* counts x2e9 up */
 extern "C" void fn_80159cc4(int sound);
 struct Entity_8033FC90 : Entity {    /* vtable 0x8033FC90, entity type 66 */
     char p14[0x1c];
@@ -28,7 +28,7 @@ void Entity_8033FC90::Trigger() {
     if (!IsEnabled()) {
         SetEnabled(1);
     } else if (state == 0) {
-        if (x34 == 1) fn_800570d8(sda_m7708->player);
+        if (x34 == 1) PlayerProgress_AddSecret(sda_m7708->player);
         if (triggersNeeded && ++triggers != triggersNeeded) return;
         fn_80159cc4(0x5e);
         state = 1;

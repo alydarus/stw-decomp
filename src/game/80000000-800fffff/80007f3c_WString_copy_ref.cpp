@@ -7,11 +7,11 @@ struct StringData { u16 refs; };
 struct StringNode { StringData *data; };
 struct WString { StringNode *node; WString(); };
 extern "C" WString *sda13_m7860;    /* the shared empty string */
-extern "C" StringNode *fn_8000795c();
-extern "C" void fn_800088dc(WString *);
+extern "C" StringNode *WString_AllocHandle();
+extern "C" void WString_MakeUnique(WString *);
 WString::WString() {
-    node = fn_8000795c();
+    node = WString_AllocHandle();
     node->data = sda13_m7860->node->data;
     node->data->refs++;
-    if (node->data->refs == 0xffff) fn_800088dc(sda13_m7860);
+    if (node->data->refs == 0xffff) WString_MakeUnique(sda13_m7860);
 }

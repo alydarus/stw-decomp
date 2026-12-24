@@ -4,11 +4,11 @@ typedef struct S8021dc20 {
     char p0[0x10];
     char *x10;
 } S8021dc20;
-void fn_800808b8(int, int);
+void DrawList_AddTransformed(int, int);
 void fn_8021dc20(S8021dc20 *arg0) {
     int i;
     for (i = 0; i < 0x27; i++) {
         char *t = arg0->x10 + i * 0x7C;
-        fn_800808b8((int)t, (int)(t + 0xC));
+        DrawList_AddTransformed((int)t, (int)(t + 0xC));
     }
 }

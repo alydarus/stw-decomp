@@ -105,8 +105,8 @@ extern "C" {
 double atan2(double y, double x);
 f32 fabsf_ptr(f32 *v);
 f32 Rng_float(Rnd *r);
-void fn_8001fdd8(Activity_80135e3c *a, const V4 *pos, s32 n, f32 f);
-void fn_8001edc4(Activity_80135e3c *a);
+void Activities_StartSteerBase_v1(Activity_80135e3c *a, const V4 *pos, s32 n, f32 f);
+void Activities_StartCombatReady(Activity_80135e3c *a);
 void Stop__10MoveModuleFv(O_80135e3c *o);
 void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other);
 }
@@ -121,7 +121,7 @@ void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other) {
                 f32 d = wrap(a - o->owner->yaw, 6.2831855f);
                 if (fabsf_ptr(&d) > 1.0461504f) {
                     const V4 *pos = &o->navigator->point;
-                    fn_8001fdd8(&o->owner->activity, pos, 0x1a, 0.1f * Rng_float(&sda_m6630));
+                    Activities_StartSteerBase_v1(&o->owner->activity, pos, 0x1a, 0.1f * Rng_float(&sda_m6630));
                 }
             }
             break;
@@ -134,7 +134,7 @@ void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other) {
         {
             Activity_80135e3c *act = &o->owner->activity;
             if (act->type != 0x1b || o->owner->state30c.m10) {
-                fn_8001edc4(act);
+                Activities_StartCombatReady(act);
             }
         }
         o->f65.m10 = 1;

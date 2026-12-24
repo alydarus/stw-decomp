@@ -53,7 +53,7 @@ extern "C" char D_8035b330[];
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" u8 fn_80066434(O *);
-extern "C" void fn_800d9660(E *);
+extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(H **);
 static inline E *ent(Vec *v, int i) { return &v->arr[i]; }
 static inline void set4(V4 *v, float x, float y, float z, float w) {
@@ -74,7 +74,7 @@ void fn_8022c9f0(O *o) {
     if (o->x84) {
         if (fn_80066434(o)) {
             E *e = ent(&D_8038d280, o->x80);
-            fn_800d9660(e);
+            RigidBody_Reset(e);
             e->x54 = 1;
             e->x55 = 1;
             fn_8015f5b0(&e->x8);
@@ -85,7 +85,7 @@ void fn_8022c9f0(O *o) {
                 else set4(&v, e->x64, e->x74, e->x84, w);
                 e->x8->v14(&v, 0);
             }
-            fn_800d9660(ent(&D_8038d280, o->x80));
+            RigidBody_Reset(ent(&D_8038d280, o->x80));
         } else {
             E *e = ent(&D_8038d280, o->x80);
             e->x54 = 0;

@@ -6,7 +6,7 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x10]; V4 *n; char p14[4]; short x18; char p1a[6]; } H;
 typedef struct { char p[0x18]; float x18; char p1c[0x6d - 0x1c]; u8 x6d; char p6e[2]; V4 v70; char p80[0xb4 - 0x80]; short xb4; } O;
 extern char *sda_m7538;
-extern u8 fn_800b7dc8(void *, V4 *, H *, float);
+extern u8 HullSet_FindContainingSkip8000(void *, V4 *, H *, float);
 extern float fabsf_ptr(float *);
 static inline char *cell(V4 *p) {
     return sda_m7538 + ((u32)(int)(320.0f + p->x) >> 4) * 0x2a80 + ((u32)(int)(320.0f + p->z) >> 4) * 0x110;
@@ -20,7 +20,7 @@ u8 fn_80166b50(O *o, V4 *p) {
     float d;
     H h;
     float a;
-    if (fn_800b7dc8(cell(p), p, &h, o->x18)) {
+    if (HullSet_FindContainingSkip8000(cell(p), p, &h, o->x18)) {
     d = (h.n->z * p->z + (h.n->x * p->x + h.n->y * p->y)) - (h.n->w + (0.001f + o->x18));
     a = fabsf_ptr(&d);
     add3(p, h.n->x * a, h.n->y * a, h.n->z * a);
@@ -32,7 +32,7 @@ u8 fn_80166b50(O *o, V4 *p) {
         o->v70.w = n->w;
     }
     o->xb4 = h.x18;
-    if (fn_800b7dc8(cell(p), p, &h, o->x18)) o->x6d = 1;
+    if (HullSet_FindContainingSkip8000(cell(p), p, &h, o->x18)) o->x6d = 1;
     return 1;
     }
     return 0;

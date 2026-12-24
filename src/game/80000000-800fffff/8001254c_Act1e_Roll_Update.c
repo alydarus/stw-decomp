@@ -10,8 +10,8 @@ typedef struct S { char p0[4]; P *x4; char p8[8]; float x10; char p14[4]; float 
 extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
-extern void fn_800a0798(void *, int, int);
-extern void fn_800a0040(void *);
+extern void Tactics_PostNote40000(void *, int, int);
+extern void Tactics_AdvanceTimers(void *);
 extern void fn_800a040c(void *, void *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -22,11 +22,11 @@ void Act1e_Roll_Update(S *s) {
     if (!s->x33) s->x33 = s->x4->progress->x180;
     if (s->x33) {
         if (!s->x32) {
-            fn_800a0798(s->x4->health, 1, 1);
+            Tactics_PostNote40000(s->x4->health, 1, 1);
             s->x32 = 1;
         }
     } else {
-        fn_800a0040(s->x4->health);
+        Tactics_AdvanceTimers(s->x4->health);
     }
     fn_800a040c(s->x4->health, s->x20);
     if (s->x30) {

@@ -1,6 +1,6 @@
 /* fn_8026125c @ 8026125c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, reviewed and corrected by GPT-6.2 Astra; from the DOL)
    AI-generated. Restarts an entry (called from 80260f88): releases its active channels (same stop() block as
-   802610f4: 0..3, then 4, each through fn_8019a768, flag cleared, slot word -1), clears the counters, stores x,
+   802610f4: 0..3, then 4, each through PageTable_RemoveUse, flag cleared, slot word -1), clears the counters, stores x,
    the table word D_8033e1d8[k] and the position.
    Grey call, inline with a constant start: li r24,0; mr r27,r24; mr r25,r24 (8026126c..80261284), as in 802610f4.
    The position is read before the entry is written: the three lfs from the parameter (8026132c, 80261334,

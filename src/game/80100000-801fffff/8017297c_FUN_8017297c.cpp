@@ -14,11 +14,11 @@ struct Entity_8032BE8C {    /* vtable 0x8032BE8C */
     u8 active;
     void Trigger();
 };
-extern "C" u8 FUN_800669d8(Entity_8032BE8C *);    /* may the entity be triggered */
-extern "C" void fn_80066900(Entity_8032BE8C *);    /* active: out of the list of active entities, else into it */
+extern "C" u8 Entity_is_enabled(Entity_8032BE8C *);    /* may the entity be triggered */
+extern "C" void Entity_toggle_active(Entity_8032BE8C *);    /* active: out of the list of active entities, else into it */
 void Entity_8032BE8C::Trigger() {
-    if (FUN_800669d8(this)) {
-        fn_80066900(this);
+    if (Entity_is_enabled(this)) {
+        Entity_toggle_active(this);
         if (active) Update();
     }
 }

@@ -28,8 +28,8 @@ extern u8 sda_m7304;
 extern int sda_m730c;
 extern int sda_m7308;
 extern TextureFile *sda_m7310;
-void fn_8008e79c(void *);
-void fn_8009799c(void *);
+void CharacterKind_ctor(void *);
+void SharedTextures_ctor(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 void *fn_80268b30(int, char *, const char *, int, int);
@@ -37,7 +37,7 @@ void fn_8020c844(Texture *, char *, int);
 void fn_8020e388(void *, char *);
 void __ct__8FileNameFiPCc(Outfit *, int, char *);
 u8 fn_8008e920(Outfit *, int, int, Choice *);
-void fn_80091658(void *, Outfit *);
+void ItemList_Init(void *, Outfit *);
 void fn_802731e8(void *, char *);
 void fn_8009196c(void *, char *);
 }
@@ -136,8 +136,8 @@ struct BodyBase {
     char p4c[4];
     char *x50;
     BodyBase() {
-        fn_8008e79c(this);
-        fn_8009799c(this + 1);
+        CharacterKind_ctor(this);
+        SharedTextures_ctor(this + 1);
         x50 = D_8031b098;
         x2c = D_8031b098 + 8;
         x30 = D_8031b098 + 0x14;
@@ -199,5 +199,5 @@ Body::Body() {
     for (u32 i = 0; i < 8; i++) {
         if (fn_8008e920(&outfit, 0, i, &choice)) part[i].Load(choice);
     }
-    fn_80091658(&items, &outfit);
+    ItemList_Init(&items, &outfit);
 }

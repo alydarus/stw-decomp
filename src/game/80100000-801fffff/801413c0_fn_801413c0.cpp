@@ -5,7 +5,7 @@
    the active entries in eight links whose owners have managers and battle priority no higher than self.
    When ready, notify the selected manager if any, request melee flag 1 and enlist self in the target list.
    Evidence and grey choices:
-   - FUN_800a1884 returns 0/1 from self+0x445 (800a1884..94), tested as a byte at 80141400.
+   - Tactics_IsInFirstPlace returns 0/1 from self+0x445 (800a1884..94), tested as a byte at 80141400.
      80141518..24 passes the target pointer in r4 and zero in r5. 800e76a0 tests the low byte of r5.
    - +0x310 is Health (character_generated.h). BattleStats +0x6e is battle_priority, used as signed
      (battlestats_generated.h, 801414a8..b8).
@@ -98,14 +98,14 @@ struct Watch {
 
 } // namespace
 
-extern "C" u8 fn_800a1884(HealthView *g, Fighter *f);
+extern "C" u8 Tactics_IsInFirstPlace(HealthView *g, Fighter *f);
 extern "C" void fn_800e7694(CombatManager *m, Fighter *f, u8 n);
 
 extern "C" void fn_801413c0(Watch *w)
 {
     Fighter *pick = 0;
     w->ready = 0;
-    if (w->foe && (fn_800a1884(&w->foe->health, w->self) || w->mgr->script_override == 1)) {
+    if (w->foe && (Tactics_IsInFirstPlace(&w->foe->health, w->self) || w->mgr->script_override == 1)) {
         Fighter *f = w->foe;
         if (f->health.count < f->health.x43) {
             w->ready = 1;

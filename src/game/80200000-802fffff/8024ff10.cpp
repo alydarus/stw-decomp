@@ -45,11 +45,11 @@ struct Textures {
 };
 extern Textures D_804489a0;
 extern char D_803849c8[];
-void fn_80088c8c(const void *, int);
+void Profiler_Mark(const void *, int);
 void GXSetFog(int, f32, f32, f32, f32, u32 *);    /* GXSetFog */
 void GXSetCopyClear(u32 *, u32);    /* GXSetCopyClear */
-void fn_8007d4b0(int);
-void fn_8007df54(int);
+void RenderState_SetTevMode(int);
+void RenderState_SetTextureStages(int);
 void fn_8008154c(void *);
 void PSMTXIdentity(Mtx *);    /* PSMTXIdentity */
 void GXLoadPosMtxImm(Mtx *, int);    /* GXLoadPosMtxImm */
@@ -85,10 +85,10 @@ void fn_8024f46c(f32, f32);
 void fn_8024f210(f32, f32);
 void fn_8024f8c0(f32, f32);
 void fn_8024fbdc(f32, f32);
-void fn_800056c0();
-void fn_800816cc(void *);
-void fn_80081620(void *);
-void fn_80081b58(void *);
+void Video_SetViewportForTile();
+void Camera_ForceProjection(void *);
+void Camera_RestorePerspective(void *);
+void Camera_SetClearColour(void *);
 }
 static inline bool HasBorder() { return sda_m73e8 != 0; }
 /* the height of the screen at 1/2, 1/4 and 1/8 */
@@ -167,7 +167,7 @@ extern "C" void fn_8024ff10() {
     sda_m7ba0.r = (s16)((f32)(sda_m7ff0.r - 0x80) * sda_m62d4 + (f32)sda_m7ba0.r);
     sda_m7ba0.g = (s16)((f32)(sda_m7ff0.g - 0x80) * sda_m62d4 + (f32)sda_m7ba0.g);
     sda_m7ba0.b = (s16)((f32)(sda_m7ff0.b - 0x80) * sda_m62d4 + (f32)sda_m7ba0.b);
-    fn_80088c8c(&sda2_m32d8, 0);
+    Profiler_Mark(&sda2_m32d8, 0);
     {
         u32 color = sda2_m20b8;
         GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, &color);
@@ -179,10 +179,10 @@ extern "C" void fn_8024ff10() {
     }
     if (sda_m744c != 0x17) {
         if (sda_m744c != 0) {
-            fn_8007d4b0(sda_m744c);
+            RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
-        fn_8007df54(0x17);
+        RenderState_SetTextureStages(0x17);
         sda_m744c = 0x17;
     }
     fn_8008154c(D_803849c8);
@@ -314,14 +314,14 @@ extern "C" void fn_8024ff10() {
     GXSetScissor(0x100, sda_m73e8, 0x100, sda_m7bb8 - sda_m73e8 * 2);
     if (sda_m62d8 && sda_m791c == 0) fn_8024f8c0(0.5f, 1.0f);
     else fn_8024fbdc(0.5f, 1.0f);
-    fn_800056c0();
+    Video_SetViewportForTile();
     GXSetScissor(0, 0, 0x200, sda_m7bb8);
-    fn_800816cc(D_803849c8);
-    fn_80081620(D_803849c8);
+    Camera_ForceProjection(D_803849c8);
+    Camera_RestorePerspective(D_803849c8);
     sda_m7458 = 0;
     GXFlush();
     sda_m62d9 = 0;
-    if (border) fn_80081b58(D_803849c8);
+    if (border) Camera_SetClearColour(D_803849c8);
     sda_m62da = 0;
     sda_m62db = 0;
     sda_m62dc = 0;
@@ -336,5 +336,5 @@ extern "C" void fn_8024ff10() {
     sda_m7ba0.g = sda2_m32cc.g;
     sda_m7ba0.b = sda2_m32cc.b;
     sda_m7ba0.a = sda2_m32cc.a;
-    fn_80088c8c(&sda2_m32d4, 0);
+    Profiler_Mark(&sda2_m32d4, 0);
 }

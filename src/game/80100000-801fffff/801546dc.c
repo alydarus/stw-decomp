@@ -78,13 +78,13 @@ extern f32 sda_m7e24;
 extern G *sda_m7708;
 extern const f32 sda2_m5dc0, sda2_m5db8, sda2_m5d38, sda2_m5d24, sda2_m5cf4, sda2_m5d08;
 R *fn_80155e18(void);
-void fn_8007b3ec(void *);
-void FUN_800abb38(void *, void *);
+void ActorAnimView_CaptureBlendPose(void *);
+void MatrixBlock_StartClip(void *, void *);
 void *fn_802049ac(char *, int);
 void fn_802556a0(char *, int);
 void fn_8020468c(char *, int, f32 *);
-void fn_800494d0(A *, int, int);
-void fn_80048ac4(A *, int);
+void Character_ChangeType(A *, int, int);
+void Character_SetAllianceGroup(A *, int);
 static inline void init(O *o, A *a, int z, int one) {
     o->xc = D_80311958;
     o->h = __rlwimi(o->h, z, 13, 18, 18);
@@ -107,7 +107,7 @@ static inline void init(O *o, A *a, int z, int one) {
     a->health_mode = 2;
 }
 static inline void setState(A *p, int s) {
-    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
+    if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->xe0);
     p->anim_id = s;
     p->anim_time = sda2_m5dc0;
     p->anim_rate = sda2_m5db8;
@@ -116,7 +116,7 @@ static inline void setState(A *p, int s) {
     p->anim_time_prev = p->anim_time;
     p->anim_frame_end = p->anim_frame + 10;
     { f32 e = sda2_m5d38 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    FUN_800abb38(p->xe0, p->xe0);
+    MatrixBlock_StartClip(p->xe0, p->xe0);
 }
 typedef struct { char p[0x2e4]; s8 x2e4; } RB;
 static inline u8 isA(A *a) { int x = a->char_type; u8 t = 0; if (x == 0x44 || x == 0x27) t = 1; return t; }
@@ -129,13 +129,13 @@ O *fn_801546dc(O *o, A *a, s8 c) {
         fn_802556a0(D_80448bc0, 1);
         if (a->char_type == CT_HYDRA) {
             fn_8020468c(D_803af484, 0x6b, &a->pos_x);
-            fn_800494d0(a, 0x44, 0);
+            Character_ChangeType(a, 0x44, 0);
         } else if (a->char_type == CT_HYDRA_MOTHERHEAD) {
-            fn_800494d0(a, 0x27, 0);
+            Character_ChangeType(a, 0x27, 0);
             fn_8020468c(D_803af484, 0x6c, &a->pos_x);
         }
     }
-    fn_80048ac4(a, 0x12);
+    Character_SetAllianceGroup(a, 0x12);
     if (!isB(a)) {
         s8 k = o->x10;
         R *r2 = fn_80155e18();

@@ -2,7 +2,7 @@
  * Static initialiser (.ctors entry at 0x802de04c, catalogued as fn_800e310c). Structural twin: __sinit_b_80293d74_cpp
  * (0x80293d74, clean): two small-data halfwords (sda_m7090, sda_m708c), the 4x4 matrix with m[3][1] = -2000 at
  * 0x8038f4a8 and five RGB5A1 colours at 0x8038f4e8. It then constructs the 0x1391c-byte global queue D_8038f4f4 (Xbox
- * constructor 0x001009b0; sibling FUN_800e30bc / Xbox 0x001008e0): 10 0x15ec-byte entries at +0xc (built by
+ * constructor 0x001009b0; sibling PathSlots_StartFrame / Xbox 0x001008e0): 10 0x15ec-byte entries at +0xc (built by
  * __construct_array with constructor at 0x800e3304, no destructor), 10 0x960-byte entries at +0xdb44, the counters at
  * +0x13904..+0x13918 (x13910 = x13912 = 5 in both GC and Xbox), the 10 slot bytes at +0x0 filled from sda_m7e60 (-1),
  * and each entry's +0x4 record assigned from S8_800e310c(-FLT_MAX).

@@ -2,7 +2,7 @@
  * Xbox pair 0x286b0: when slot +0x28 of the object at x1c->x58 accepts the tolerance 0.01 (GC vtable +0x28 with
  * f1 = 0.01 at 8016504c, Xbox +0x20 after push 0x3c23d70a; the result is tested as a byte, clrlwi. at 80165068 and
  * test al), set +0x24 to 3; otherwise build the direction (sin a, 0, cos a) of the heading a = wrap(pi + x58->x14, 2pi)
- * (inl_shared.h wrap; Xbox 0x286ec..0x2871e), compare it with the vector at +0x54 through FUN_801e8180, which returns a
+ * (inl_shared.h wrap; Xbox 0x286ec..0x2871e), compare it with the vector at +0x54 through Vec3_is_left_of_xz, which returns a
  * byte and writes a cosine (Xbox 0xdc9e0); set +0x24 to 0 or 2 from that cosine against -sqrt(1/2), the test reversed
  * by the returned byte; and set +0x30 to 1 + the quarter-turns of |acos| (fabsf_ptr, as in 80144774), clamped to 1..8.
  * The three components are stored one by one, x and y before the cosine call (8016510c/80165110, Xbox 0x28734..0x2875f).
@@ -62,7 +62,7 @@ f64 sin(f64);
 f64 cos(f64);
 f64 acos(f64 x);
 f32 fabsf_ptr(f32 *x);
-u8 fn_801e8180(V3 *a, V3 *b, f32 *out);
+u8 Vec3_is_left_of_xz(V3 *a, V3 *b, f32 *out);
 }
 static inline f32 sinf(f32 x) { return sin(x); }
 static inline f32 cosf(f32 x) { return cos(x); }
@@ -78,7 +78,7 @@ extern "C" void fn_80165030(T80165030 *t) {
     dir.y = 0.0f;
     dir.z = cosf(a);
     f32 c;
-    if (fn_801e8180(&dir, &t->x54, &c)) {
+    if (Vec3_is_left_of_xz(&dir, &t->x54, &c)) {
         if (c >= -0.70710677f) t->x24 = 0;
         else t->x24 = 2;
     } else {

@@ -3,7 +3,7 @@
    fn_8013622c: unless the foe at +0x50 is missing, flagged (bit 0x10 of +0x23a) or stunned (bit 0x80 of +0x234,
    not held - the u8 inline over +0x564/+0x56c, li 0/li 1 + clrlwi. - and bit 0x20 of +0x5d1 clear), it re-aims
    once the goal moved more than 2 units on x/z (squared distance > 4.0f, .sdata2 r2-0x60d8): it calls
-   fn_80127174, marks the stun, or steers the mover (fn_8008c880), then stores the new goal. The aim is
+   fn_80127174, marks the stun, or steers the mover (Path_MoveTo), then stores the new goal. The aim is
    always copied; the two V4 copies are pipelined over two FPRs, so both sources are `const V4 *`. The
    embedded mover is read at +0xab by 8008c8a0 and written at +0xb0 by 8008ccd4. The two
    ready tests (bit 0x10 of +0x66 or a byte of the character) are inline members returning u8. */
@@ -46,7 +46,7 @@ struct Chr {
 };
 extern "C" {
 void fn_80127174(void *cam);
-void fn_8008c880(Mover *mover, const V4 *to, Foe *f);
+void Path_MoveTo(Mover *mover, const V4 *to, Foe *f);
 }
 struct Follow {
     char p0[0x24];
@@ -82,7 +82,7 @@ extern "C" void fn_80136414(Follow *f, const V4 *aim, const V4 *goal, u8 on)
                 } else if (e && e->f234.b80 && !e->held() && !e->f5d1.b20) {
                     f->f66.b10 = 1;
                 } else if (e) {
-                    fn_8008c880(&f->chr->mover, goal, e);
+                    Path_MoveTo(&f->chr->mover, goal, e);
                 }
                 f->goal = *goal;
             }

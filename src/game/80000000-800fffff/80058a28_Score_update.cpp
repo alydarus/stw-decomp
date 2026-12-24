@@ -32,11 +32,11 @@ extern T0 D_80360434;
 extern void *sda_m7708;
 extern void *sda_m7504;
 extern int sda_m6630;
-void fn_80057c50(M_80058a28 *, int);
+void ScoreCounters_SetAction(M_80058a28 *, int);
 void Advance__5ScoreFv(void *);
 u32 Rng_range(int *, int, int);
-int fn_801cf390(int);
-void fn_800bf40c(void *, int, int, int, int, int, int, int);
+int Announcer_play_for_score(int);
+void ScoreDisplay_Show(void *, int, int, int, int, int, int, int);
 }
 static inline int rankof(Character_80058a28 *p) {
     int a = p->anim_id;
@@ -105,7 +105,7 @@ void Score_update(S_80058a28 *s) {
         s->m.x1c0 += dt;
         s->m.x1c8 += dt;
         s->m.x1cc += dt;
-        if (r != s->m.x0) fn_80057c50(&s->m, r);
+        if (r != s->m.x0) ScoreCounters_SetAction(&s->m, r);
         pick(s, dt);
     }
     v = s->m.x1c4;
@@ -134,8 +134,8 @@ void Score_update(S_80058a28 *s) {
         if (n == 0) amt >>= 1;
         if (n == 2) amt <<= 1;
         if (n == 3) amt <<= 2;
-        if (Rng_range(&sda_m6630, 0, 100) < n * 25) fn_801cf390(0x20);
-        fn_800bf40c(sda_m7504, 1, amt, -1, s->grade + 0x20, 0, 0, 1);
+        if (Rng_range(&sda_m6630, 0, 100) < n * 25) Announcer_play_for_score(0x20);
+        ScoreDisplay_Show(sda_m7504, 1, amt, -1, s->grade + 0x20, 0, 0, 1);
         s->total += amt;
         s->fast_kill_time = 0.0f;
     }

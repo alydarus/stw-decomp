@@ -7,7 +7,7 @@ inline void *operator new(unsigned long, void *place) { return place; }
 class TextTable;
 extern "C" {
 extern TextTable D_80361bf8;
-const char *fn_80076740(TextTable *, int id, int);    /* the text with this number */
+const char *TextManager_GetText(TextTable *, int id, int);    /* the text with this number */
 }
 /* one entry of a list on the screen; its table of virtual functions is 0x8031c3d0 */
 class Item {
@@ -43,7 +43,7 @@ private:
 struct TextScreen {
     char p0[0xf8];
     FixedList<TextItem, 50> lines;
-    void AddText(int id) { lines.Add(TextItem(fn_80076740(&D_80361bf8, id, 0), 20.0f)); }
+    void AddText(int id) { lines.Add(TextItem(TextManager_GetText(&D_80361bf8, id, 0), 20.0f)); }
 };
 extern "C" void fn_8025316c(TextScreen *list, u32 n) {
     list->AddText(0x106);

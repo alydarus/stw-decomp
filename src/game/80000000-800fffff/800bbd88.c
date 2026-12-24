@@ -10,7 +10,7 @@ extern struct Params gP_8038cd6c;
 extern struct Arr gA_80478ae0; extern struct Arr2 gB_80478ae8;
 struct Sub { int w[4]; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };
-extern void fn_800bc058(void *, struct V4 *, struct V4 *, struct Params *, struct Sub *);
+extern void DustParticle_Init(void *, struct V4 *, struct V4 *, struct Params *, struct Sub *);
 void fn_800bbd88(struct Obj *o, const struct V4 *pos) {
     struct Params prm;
     struct V4 b;
@@ -27,7 +27,7 @@ void fn_800bbd88(struct Obj *o, const struct V4 *pos) {
         a.x = px; a.y = py; a.z = pz; a.w = pw;
         if (prm.h) { struct V3 *e; float ex, ey, ez; e = &prm.h->v[i]; ey = e->y; ez = e->z; ex = e->x; a.x = px + ex; a.y = py + ey; a.z = pz + ez; }
         { struct V3 *e; e = &prm.i->v[i]; b.x = e->x; b.y = e->y; b.z = e->z; }
-        fn_800bc058(o->objs[o->idx], &a, &b, &prm, &o->sub);
+        DustParticle_Init(o->objs[o->idx], &a, &b, &prm, &o->sub);
         o->idx++;
         n--;
         i++;

@@ -21,9 +21,9 @@ struct EffectManager {
 
 extern struct EffectManager *sda13_m69c0;
 void fn_8022430c(void *, const struct Vec4 *, int, f32);
-void fn_800666e8(void *, void *);
+void Entity_trigger_target(void *, void *);
 
 void fn_80228620(struct Entity_8033A428 *entity, const struct Vec4 *at) {
     fn_8022430c(&sda13_m69c0->blasts, at, entity->blastType, 10.0f);
-    fn_800666e8(entity, entity);
+    Entity_trigger_target(entity, entity);
 }

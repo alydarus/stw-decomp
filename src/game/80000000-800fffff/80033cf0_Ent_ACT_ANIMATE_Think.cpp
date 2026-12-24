@@ -53,7 +53,7 @@ struct Ent_ACT_ANIMATE {
     f32 time;
 };
 extern "C" {
-void fn_800440ec(Character *, int, int);
+void Character_SetOrder(Character *, int, int);
 void Entity_trigger_self(Ent_ACT_ANIMATE *);
 }
 /* the order ends: its owner goes on to the next one */
@@ -62,13 +62,13 @@ static inline void Finish(Ent_ACT_ANIMATE *o) {
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b4 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
+    if (!o->order_flags.b6 && c->order == o) Character_SetOrder(c, c->order_default, 1);
 }
 struct Clock { f32 now; f32 step; int x8; f32 xc; f32 x10; };
 extern Clock D_80360434;
 extern "C" {
-void fn_8001eaa0(Activity *, int, int, int, int, int);
-void fn_80033ed8(Ent_ACT_ANIMATE *);
+void Activities_StartAnimate(Activity *, int, int, int, int, int);
+void Ent_ACT_ANIMATE_SteerToTarget(Ent_ACT_ANIMATE *);
 }
 /* played often enough, or long enough */
 static inline u8 IsOver(Ent_ACT_ANIMATE *o) {
@@ -94,12 +94,12 @@ extern "C" void Ent_ACT_ANIMATE_Think(Ent_ACT_ANIMATE *o) {
     switch (o->state) {
     case 0:
         if (!CanChange(o->owner)) break;
-        if (o->turn_first) fn_80033ed8(o);
+        if (o->turn_first) Ent_ACT_ANIMATE_SteerToTarget(o);
         o->state = 1;
     case 1: {
         Activity *a = &o->owner->activity;
         if (a->x0.b5) {
-            fn_8001eaa0(a, o->anim, o->counted, o->limit, o->x60, o->x61);
+            Activities_StartAnimate(a, o->anim, o->counted, o->limit, o->x60, o->x61);
             o->state = 2;
         }
         break;

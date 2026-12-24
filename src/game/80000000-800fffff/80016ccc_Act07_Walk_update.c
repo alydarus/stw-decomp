@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 struct Character;
 struct Activity { int flags; struct Character *owner; };
-void fn_800436a0(struct Character *, u8, f32);    /* prototype as in the matched 80018c14 */
+void Character_TurnStepSmooth(struct Character *, u8, f32);    /* prototype as in the matched 80018c14 */
 
 void Act07_Walk_update(struct Activity *activity) {
-    fn_800436a0(activity->owner, 0, 0.0f);
+    Character_TurnStepSmooth(activity->owner, 0, 0.0f);
 }

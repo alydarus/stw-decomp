@@ -11,13 +11,13 @@ typedef struct {
     u32 target_count;
 } Ent_KILLZONE;
 
-extern void fn_801d3b78(Ent_KILLZONE *killzone, Character *target);
+extern void Ent_KILLZONE_clear_link_targets(Ent_KILLZONE *killzone, Character *target);
 extern void Entity_remove_from_update_list(Ent_KILLZONE *killzone);
 
 void Ent_KILLZONE_OnDisable(Ent_KILLZONE *killzone) {
     while (killzone->target_count != 0) {
         killzone->target_count--;
     }
-    fn_801d3b78(killzone, 0);
+    Ent_KILLZONE_clear_link_targets(killzone, 0);
     Entity_remove_from_update_list(killzone);
 }

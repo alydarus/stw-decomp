@@ -77,7 +77,7 @@ u8 FUN_801081d4(Script *);
 u8 FUN_8010a758(Script *);
 u8 FUN_8010e688(Script *);
 u8 Init__1XFv(Script *);
-u8 fn_800f335c(Script *);
+u8 MenuScreen_PreloadMedia(Script *);
 }
 /* a menu script: a table of names for each kind of thing in it */
 struct Script {
@@ -97,6 +97,6 @@ Script::Script(int a, void *file)
       name6(7, UNI_STRING(), UNI_STRING(" ")), name7(31, UNI_STRING(), UNI_STRING(" ")), name8(1000, UNI_STRING(), UNI_STRING(" ")),
       name9(127, UNI_STRING(), UNI_STRING(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
     if (!load__1XFPCc(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
-        !Init__1XFv(this) || !fn_800f335c(this))
+        !Init__1XFv(this) || !MenuScreen_PreloadMedia(this))
         x0 = 0;
 }

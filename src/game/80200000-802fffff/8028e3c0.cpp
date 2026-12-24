@@ -111,14 +111,14 @@ void fn_8015b354(int);
 B *fn_802264b8(void);
 unsigned char fn_802264c0(B *);
 void fn_801aecb4(void);
-int fn_801aed28(int, int, int, void (*)(), T *, int, int);
+int FileStream_ReadNext(int, int, int, void (*)(), T *, int, int);
 void fn_8028e7d4();
-void fn_801aeeac(void);
+void FileStream_RetryFailed(void);
 void fn_8015ea40(void);
 void stricmp(int, int);
 unsigned char fn_8015b440(int);
 A *EntityManager_get_entity_mapped(char *, unsigned);
-void fn_80021730(F *, int, unsigned);
+void Activities_StartStreamedAnim(F *, int, unsigned);
 void fn_8017e784(S *);
 }
 extern "C" void fn_8028e3c0(T *t) {
@@ -134,12 +134,12 @@ extern "C" void fn_8028e3c0(T *t) {
         sda_m6044 = 0;
         for (i = 0; i < 4; i++) {
             if (t->x24[i]) {
-                fn_801aed28(t->x34[i], D_803cc924[i], 0x8000, fn_8028e7d4, t, 0, 0);
+                FileStream_ReadNext(t->x34[i], D_803cc924[i], 0x8000, fn_8028e7d4, t, 0, 0);
                 sda_m6048++;
             }
         }
         do {
-            fn_801aeeac();
+            FileStream_RetryFailed();
             fn_8015ea40();
         } while (sda_m6044 != sda_m6048);
     } else {
@@ -150,7 +150,7 @@ extern "C" void fn_8028e3c0(T *t) {
     if (t->x44) {
         t->x44->f10();
         do {
-            fn_801aeeac();
+            FileStream_RetryFailed();
             fn_8015ea40();
         } while (fn_8015b440(1));
     }
@@ -162,7 +162,7 @@ extern "C" void fn_8028e3c0(T *t) {
                 f->a6 = 1;
                 f->a3 = 1;
                 f->b4 = 1;
-                fn_80021730(f, t->x34[i], i);
+                Activities_StartStreamedAnim(f, t->x34[i], i);
             }
         }
     }

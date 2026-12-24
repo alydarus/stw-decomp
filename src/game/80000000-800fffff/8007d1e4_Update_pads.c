@@ -6,8 +6,8 @@ typedef struct {
     char pads[0xa0];
 } O_80365d8c;
 /* 8007d1ec sets r4 to zero before the call at 8007d1f8. */
-void fn_80079868(char *, int);
+void PadInputs_Update(char *, int);
 
 void Update_pads(O_80365d8c *o, int unused) {
-    fn_80079868(o->pads, 0);
+    PadInputs_Update(o->pads, 0);
 }

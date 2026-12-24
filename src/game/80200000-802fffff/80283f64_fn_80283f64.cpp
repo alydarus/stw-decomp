@@ -9,7 +9,7 @@ struct Gx { char pad[0x14]; char f14[0x40]; };
 extern Gx g_x_8038d9e0;
 extern W *sda13_m69c0;
 extern "C" void Stop__9ParticlesFv(void *);
-extern "C" void fn_800e0794(void *, int);
+extern "C" void Lights_TurnOff(void *, int);
 extern "C" void fn_802755d0(void *, void *);
 extern "C" void fn_80200fe8(void *);
 extern "C" void fn_80283f64(O *o) {
@@ -18,7 +18,7 @@ extern "C" void fn_80283f64(O *o) {
     case 0x19:
         Stop__9ParticlesFv(D_80455eec);
         if ((signed char)o->b48 != -1) {
-            fn_800e0794(g_x_8038d9e0.f14, o->b48);
+            Lights_TurnOff(g_x_8038d9e0.f14, o->b48);
             *(signed char *)&o->b48 = -1;
         }
         break;

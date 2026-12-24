@@ -26,13 +26,13 @@ struct G { char p[0x350]; int x350[1]; };
 extern G D_80358f58;
 extern Character *sda_m7708;    /* the player */
 extern "C" {
-void fn_8006f624(void *, Character *);
+void GridElement_character_killed(void *, Character *);
 void fn_8016419c(void *);
-void fn_80048ac4(Character *, int);
-void fn_800498e8(Character *);
-void fn_800e2d24(void *);
-void fn_80058058(void *, int, int, int, int, int, int);
-void fn_800582dc(void *, u8, short);
+void Character_SetAllianceGroup(Character *, int);
+void Character_ClearUseObject(Character *);
+void Highlight_StartDarken(void *);
+void Score_AddXp(void *, int, int, int, int, int, int);
+void Score_Kill(void *, u8, short);
 }
 static inline Character *Target(Character *c) { if (c->target && c->targetId != ((Handle *)c->target)->id) c->target = 0; return c->target; }
 void Character::Kill(Character *killer) {
@@ -40,25 +40,25 @@ void Character::Kill(Character *killer) {
     f233.b1 = 1;
     f23a.b1 = 1;
     health = 0;
-    fn_8006f624(body, this);
+    GridElement_character_killed(body, this);
     if (f23a.b0) {
         if (effect) fn_8016419c(effect);
         return;
     }
     if (!killer && f239.b1 && Target(this) == sda_m7708) {
-        fn_80058058(sda_m7708->player->scoreBoard, 1, 100, 0x1a, 0, 0, -1);
-        fn_800582dc(sda_m7708->player->scoreBoard, kind->scoreType, kind->score);
+        Score_AddXp(sda_m7708->player->scoreBoard, 1, 100, 0x1a, 0, 0, -1);
+        Score_Kill(sda_m7708->player->scoreBoard, kind->scoreType, kind->score);
     } else if (killer && f239.b1 && killer == sda_m7708) {
-        fn_800582dc(sda_m7708->player->scoreBoard, kind->scoreType, kind->score);
+        Score_Kill(sda_m7708->player->scoreBoard, kind->scoreType, kind->score);
     }
     if (state < 0x13) {
         D_80358f58.x350[team]--;
         lastState = state;
-        fn_80048ac4(this, 0x13);
+        Character_SetAllianceGroup(this, 0x13);
     }
     killed = 1;
-    fn_800498e8(this);
+    Character_ClearUseObject(this);
     if (killer && killer->team == 0) byTeamZero = 1;
     else if (Target(this) && Target(this)->team == 0) byTeamZero = 1;
-    if (f239.b6) fn_800e2d24(sound);
+    if (f239.b6) Highlight_StartDarken(sound);
 }

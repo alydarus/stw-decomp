@@ -11,7 +11,7 @@ typedef short s16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0x233]; struct F8 f233; struct F8 f234; char p235; struct F8 f236; char p237[0x24c - 0x237]; struct F8 f24c; struct F8 f24d; char p24e[0x254 - 0x24e]; int activity_id; char p258[0x31a - 0x258]; s16 health_hp; } E;
 typedef struct { char p[0x20]; E *owner; char p24[0x54 - 0x24]; u8 death_on_ground; } O;
-extern void fn_800468e0(E *, int, int, int);
+extern void Character_ApplyDamage(E *, int, int, int);
 extern void fn_80021034(struct F8 *, int, int);
 extern void fn_80020d5c(struct F8 *, int, int, int);
 extern void Activities_StartDeathStanding_v1(struct F8 *, int, int *);
@@ -24,7 +24,7 @@ void Ent_ACT_MURDER_Think(O *o) {
     E *e;
     o->owner->f236.a0 = 1;
     if (o->owner->f233.a1) return;
-    fn_800468e0(o->owner, o->owner->health_hp, 0, 1);
+    Character_ApplyDamage(o->owner, o->owner->health_hp, 0, 1);
     e = o->owner;
     if (e->f234.a0) return;
     if (o->death_on_ground) {

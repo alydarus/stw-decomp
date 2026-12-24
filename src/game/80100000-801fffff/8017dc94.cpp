@@ -16,7 +16,7 @@ struct Entity_8032E180 {
     V4 base;
 };
 
-extern "C" void fn_8018383c(char *, Class_v803250d4 **, u32 *);
+extern "C" void Sound_BuildEffectList(char *, Class_v803250d4 **, u32 *);
 
 extern "C" void fn_8017dc94(Entity_8032E180 *entity, const V4 *v, char *name, u32 spread) {
     u32 enabled = 0;
@@ -25,6 +25,6 @@ extern "C" void fn_8017dc94(Entity_8032E180 *entity, const V4 *v, char *name, u3
     entity->base.z = v->z;
     entity->base.w = v->w;
     entity->spread = spread;
-    fn_8018383c(name, &entity->controller, &enabled);
+    Sound_BuildEffectList(name, &entity->controller, &enabled);
     entity->initiallyEnabled = enabled != 0;
 }

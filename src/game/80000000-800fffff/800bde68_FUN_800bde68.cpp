@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef float f32;
 /* the parts of the display; the number of a class is the address of its Hide() */
 struct Score { int x0[0x328]; void Hide(); void Start(); };
-struct Part_800c97a4 { int x0[7]; void Hide(); };
+struct StopwatchDisplay { int x0[7]; void HideZero(); };
 struct Part_800d1a58 { int x0[6]; void Start(); };    /* Start = 0x800d1a58 */
 struct TextList { int x0[0x37d]; void Clear(); void Hide(); };    /* Clear = 0x800caf18, Hide = 0x800cd1f8 */
 struct Messages { int x0[0x56]; void Reset(); void Start(); void ClearAll(); };    /* Reset = 0x800ce244, Start = 0x800ce994, ClearAll = 0x800d0d64 */
@@ -15,7 +15,7 @@ struct TextLine_800d15d8 { int x0[4]; void Hide(); void Start(); };
 struct TextLine_800c6568 { int x0[6]; void Hide(); };
 struct Display {
     Score score;
-    Part_800c97a4 xca0;
+    StopwatchDisplay xca0;
     Part_800d1a58 xcbc;
     TextList list;
     Messages messages;
@@ -29,7 +29,7 @@ struct Display {
         list.Clear();
         list.Hide();
         score.Hide();
-        xca0.Hide();
+        xca0.HideZero();
         line2.Hide();
         messages.Reset();
         pair.Hide();

@@ -24,9 +24,9 @@ struct H {
         return false;
     }
 };
-extern "C" void fn_8018109c(H *);
+extern "C" void FxHandle_stop(H *);
 static inline void loopN(Owner *o, int st, int k) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;
@@ -35,11 +35,11 @@ static inline void loopN(Owner *o, int st, int k) {
     o->t3 = o->t1;
     o->n2 = o->n + k;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct A1 : Activity { char p10[0x28 - 0x10]; int phase; char p2c[0x3c - 0x2c]; H h; A1(); };
 extern "C" void fn_8015076c(A1 *a) {
-    if (a->h.valid()) fn_8018109c(&a->h);
+    if (a->h.valid()) FxHandle_stop(&a->h);
     loopN(a->owner, 0xe6, 5);
     a->phase = 9;
 }

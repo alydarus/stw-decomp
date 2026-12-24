@@ -39,7 +39,7 @@ struct Sound {
     Channel *channel;
 };
 extern "C" u8 fn_80264810(Voice *);    /* SoundStream_is_active */
-extern "C" void fn_80180180(Sound *);
+extern "C" void FxHandle2D_stop(Sound *);
 struct C_80324fe4 : Effect {    /* vtable 0x80324FE4 */
     Sound sound;
     int row;    /* 801568d8 and 80156d30 multiply this by the column count */
@@ -59,6 +59,6 @@ static inline bool Valid(Sound *s) {
     return ok;
 }
 extern "C" void fn_80156a70(C_80324fe4 *o) {
-    if (Valid(&o->sound)) fn_80180180(&o->sound);
+    if (Valid(&o->sound)) FxHandle2D_stop(&o->sound);
     if (o->next) o->next->Stop();
 }

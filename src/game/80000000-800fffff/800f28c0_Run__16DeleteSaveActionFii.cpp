@@ -8,7 +8,7 @@ struct Action {
     void operator delete(void *);
 };
 
-extern "C" void fn_801aebb4();
+extern "C" void GcMemoryCard_DeleteSave();
 
 struct DeleteSaveAction : Action {
     virtual ~DeleteSaveAction();
@@ -16,6 +16,6 @@ struct DeleteSaveAction : Action {
 };
 
 void DeleteSaveAction::Run(int a, int b) {
-    fn_801aebb4();
+    GcMemoryCard_DeleteSave();
     Action::Run(a, b);
 }

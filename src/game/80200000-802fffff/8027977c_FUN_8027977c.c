@@ -19,7 +19,7 @@ typedef struct Pool {
 } Pool;
 
 extern s32 sda13_m6a54;
-void fn_80193e28(s32 table, s32 *handle);
+void SpriteEffectsManager_RemoveEffect(s32 table, s32 *handle);
 void fn_80268d78(void *ptr);
 void __destroy_new_array(void *array, void (*dtor)(void));
 void fn_80279dec(void);
@@ -30,7 +30,7 @@ void fn_8027977c(Pool *pool) {
     int i;
     for (i = zero; i < pool->count; i++) {
         item = pool->active[i];
-        fn_80193e28(sda13_m6a54, &item->handle);
+        SpriteEffectsManager_RemoveEffect(sda13_m6a54, &item->handle);
         item->xc = zero;
     }
     pool->count = 0;

@@ -23,11 +23,11 @@ struct Brain {
 };
 extern "C" {
 extern char D_80358f58[];
-void fn_80049794(Actor *);
+void Character_SetDeadAllianceGroup(Actor *);
 void fn_80046ad0(Actor *);
 void death_drop_pickups(Actor *);
 void Reset__15Entity_8032C0F4FP5ActorUc(void *, Actor *, int);
-void fn_8005bd60(void *, Actor *);
+void ActiveCharacters_MoveCorpseToFront(void *, Actor *);
 void fn_80206594(Brain *b);
 }
 static inline u8 IsIdle(Actor *a) {
@@ -39,7 +39,7 @@ void fn_80206594(Brain *b) {
     Actor *actor = b->actor;
     if (!actor->IsDead()) {
         if (!actor->busy) {
-            if (IsIdle(actor)) fn_80049794(actor);
+            if (IsIdle(actor)) Character_SetDeadAllianceGroup(actor);
         }
         fn_80046ad0(b->actor);
     }
@@ -55,5 +55,5 @@ void fn_80206594(Brain *b) {
         b->actor->a7 = 0;
         b->actor->a6 = 0;
     }
-    fn_8005bd60(D_80358f58, b->actor);
+    ActiveCharacters_MoveCorpseToFront(D_80358f58, b->actor);
 }

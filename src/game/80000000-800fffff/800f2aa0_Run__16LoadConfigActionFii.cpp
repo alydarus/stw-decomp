@@ -25,8 +25,8 @@ struct Profile;
 typedef void (*CardDone)(int result);
 extern "C" {
 extern Profile D_803a7ed0;
-void fn_800f31b4(int result);
-void fn_801ad5dc(Profile *, CardDone);
+void MemoryCard_LoadConfigDone(int result);
+void MemoryCard_LoadConfig(Profile *, CardDone);
 }
 static inline void Wait(Action *action, int a, int b) {
     sda_m74e0->answer = action;
@@ -41,5 +41,5 @@ struct LoadConfigAction : Action {
 };
 void LoadConfigAction::Run(int a, int b) {
     Wait(next, a, b);
-    fn_801ad5dc(&D_803a7ed0, fn_800f31b4);
+    MemoryCard_LoadConfig(&D_803a7ed0, MemoryCard_LoadConfigDone);
 }

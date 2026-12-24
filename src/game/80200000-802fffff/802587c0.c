@@ -19,12 +19,12 @@ extern Mgr *sda13_m62a8;
 extern float sda13_m62a4;
 double cos(double);
 double sin(double);
-void fn_80045e44(Unit *, V4 *, int);
+void Character_Teleport(Unit *, V4 *, int);
 void fn_8001e79c(BF *, int);
-void fn_8001edc4(BF *);
+void Activities_StartCombatReady(BF *);
 void fn_80206860(void *);
 void fn_80258c44(BF *, int);
-void fn_80046d04(Unit *, int, int);
+void Character_AddDeathDrop(Unit *, int, int);
 static inline int rnd(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline void rot(V4 *d, float ox, float oy, float oz, float s, float c) {
     d->x = oz * s + ox * c;
@@ -51,7 +51,7 @@ void fn_802587c0(Spawn *s) {
         p.x += d.x;
         p.y += d.y;
         p.z += d.z;
-        fn_80045e44(s->u, &p, 1);
+        Character_Teleport(s->u, &p, 1);
         fn_8001e79c(&s->u->activity_flags, -1);
         s->u->flags236.f2 = 1;
         s->u->flags236.f5 = 0;
@@ -65,8 +65,8 @@ void fn_802587c0(Spawn *s) {
         }
         fn_80258c44(&s->u->activity_flags, 0);
         addslot(sda13_m62a8, s->u);
-        fn_80046d04(s->u, 0x22, 10);
+        Character_AddDeathDrop(s->u, 0x22, 10);
     } else if (s->u->activity_flags.on) {
-        fn_8001edc4(&s->u->activity_flags);
+        Activities_StartCombatReady(&s->u->activity_flags);
     }
 }

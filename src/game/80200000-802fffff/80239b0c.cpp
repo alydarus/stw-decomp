@@ -25,20 +25,20 @@ extern "C" char *sda_m69c0;
 extern "C" void *sda_m6a54;
 extern "C" int sda_m6630;
 extern "C" V *EntityManager_get_entity_mapped(void *, void *);
-extern "C" void fn_800468e0(O *, int, int, int);
+extern "C" void Character_ApplyDamage(O *, int, int, int);
 extern "C" void fn_80020ddc(Sub *, void *);
 extern "C" void Activities_StartDeathStanding_v1(Sub *, int, int);
 extern "C" void fn_80206810(void *);
-extern "C" void fn_80053c74(O *);
+extern "C" void Character_SpawnGibs(O *);
 extern "C" void fn_80223d24(void *, O *, float);
 extern "C" float Rng_float(void *);
-extern "C" u8 fn_801ab124(void *, void *);
-extern "C" void fn_801958f0(void *, O *, int, V3 *, int, C3, int, int);
-extern "C" void fn_8018a8d4(void *, O *, int);
-extern "C" void fn_8018a804(void *, O *, int);
-extern "C" void fn_8018a99c(void *, O *);
-extern "C" void fn_8018a870(void *, O *);
-extern "C" void fn_80054124(void *, O *);
+extern "C" u8 Effects_IsNearCamera(void *, void *);
+extern "C" void SpriteEffectsManager_StartBloodgush_801958f0(void *, O *, int, V3 *, int, C3, int, int);
+extern "C" void WeaponTrails_StartTemporary(void *, O *, int);
+extern "C" void WeaponTrails_Start(void *, O *, int);
+extern "C" void WeaponTrails_StopTemporary(void *, O *);
+extern "C" void WeaponTrails_Stop(void *, O *);
+extern "C" void Character_SpawnBloodCloud(void *, O *);
 extern "C" void Entity_trigger_self(T *);
 static inline void setBits(Sub *s) { s->a.b1 = 1; s->a.b4 = 1; s->b.b3 = 1; }
 static inline float rs(float k) { return k * Rng_float(&sda_m6630); }
@@ -52,7 +52,7 @@ static inline u8 bone(O *o) {
     return i;
 }
 static inline C3 col(O *o) { return o->stats->x3c; }
-static inline void emit(O *o, int b, V3 *v, C3 c) { if (fn_801ab124(sda_m69c0, o->x14)) fn_801958f0(sda_m6a54, o, b, v, 8, c, 1, 0); }
+static inline void emit(O *o, int b, V3 *v, C3 c) { if (Effects_IsNearCamera(sda_m69c0, o->x14)) SpriteEffectsManager_StartBloodgush_801958f0(sda_m6a54, o, b, v, 8, c, 1, 0); }
 extern "C" void fn_80239b0c(T *t) {
     O *o = EntityManager_get_entity_mapped(D_8035b330, t->x14)->get();
     if (o) {
@@ -60,7 +60,7 @@ extern "C" void fn_80239b0c(T *t) {
         default:
             break;
         case 0: case 1: case 2:
-            if (!o->flags233.b1) fn_800468e0(o, o->hp, 0, 0);
+            if (!o->flags233.b1) Character_ApplyDamage(o, o->hp, 0, 0);
             if (o->flags234.b0) {
                 Sub *s = &o->activity;
                 setBits(s);
@@ -77,7 +77,7 @@ extern "C" void fn_80239b0c(T *t) {
     }
         switch (t->x18) {
         case 0:
-            fn_80053c74(o);
+            Character_SpawnGibs(o);
             break;
         case 1:
             break;
@@ -92,20 +92,20 @@ extern "C" void fn_80239b0c(T *t) {
         }
         case 4:
             if (!o->x5d1.b1 && o->x5d1.b0) {
-                if (o->char_type) fn_8018a8d4(D_803c6124, o, 0x3c);
-                else fn_8018a804(D_803c6124, o, 0x3c);
+                if (o->char_type) WeaponTrails_StartTemporary(D_803c6124, o, 0x3c);
+                else WeaponTrails_Start(D_803c6124, o, 0x3c);
                 o->x5d1.b1 = 1;
             }
             break;
         case 5:
             o->x5d1.b1 = 0;
             if (o->x5d1.b0) {
-                if (o->char_type) fn_8018a99c(D_803c6124, o);
-                else fn_8018a870(D_803c6124, o);
+                if (o->char_type) WeaponTrails_StopTemporary(D_803c6124, o);
+                else WeaponTrails_Stop(D_803c6124, o);
             }
             break;
         case 6:
-            fn_80054124(sda_m69c0, o);
+            Character_SpawnBloodCloud(sda_m69c0, o);
             break;
         }
     }

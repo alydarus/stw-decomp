@@ -5,57 +5,62 @@
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
 #include "include/game_enums.h"
-#include "include/shared/character.h"
-#include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
-typedef struct PlayerProgress { char p0[0x10]; float invisible_time; } PlayerProgress;
-typedef struct { char p0[0x1c]; int module_index; char p20[0x28 - 0x20]; CombatManager *manager; Character *host; char p30[0x38 - 0x30]; u16 priority; char p3a[2]; Character *target; char p40[4]; Character *beaten_target; int beaten_target_uid; int state; float timer; u16 taunt_activity; Bits8 flags56; char p57; int order; } O;
+typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
+typedef struct E { int sender; int arg; u8 used; u8 flag; int type; int mask; } E;
+typedef struct Q { E e[10]; int pad; int cmask; int accum; s8 cur; u8 count; s8 start; } Q;
+typedef struct { char p0[0x10]; float invisible_time; } QF;
+typedef struct { char p0[6]; u16 h6; char p8[0xbc - 8]; QF *progress; char pc0[4]; int char_type; char pc8[0x233 - 0xc8]; BF flags233; } T;
+typedef struct { char p0[0x5f]; u8 taunt_interval; } U;
+typedef struct { char p0[0x24c]; BF flags24c; BF flags24d; char p24e[0x30c - 0x24e]; BF state30c; char p30d[3]; U *stats; } P;
+typedef struct { char p0[8]; Q q; char pdc[0x11c - 0xe0]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } W;
+typedef struct { char p0[0x1c]; int module_index; char p20[0x28 - 0x20]; W *manager; P *host; char p30[0x38 - 0x30]; u16 priority; char p3a[2]; T *target; char p40[4]; T *beaten_target; int beaten_target_uid; int state; float timer; u16 taunt_activity; BF flags56; char p57; int order; } O;
 typedef struct { int a, b; } RNG;
 extern RNG sda_m6630;
 float Rng_float(void *);
 void fn_80131fc8(O *);
 void fn_80132f84(O *, int);
-void fn_8001e79c(Bits8 *, int);
-static inline int has(MsgRing *q, int f) { f = q->pump_mask & f; return f; }
-static inline int Cur(MsgRing *q) { return has(q, q->slot[q->cursor].type); }
-static inline MsgSlot *Find(MsgRing *q) {
+void fn_8001e79c(BF *, int);
+static inline int has(Q *q, int f) { f = q->cmask & f; return f; }
+static inline int Cur(Q *q) { return has(q, q->e[q->cur].type); }
+static inline E *Find(Q *q) {
     u8 again;
     do {
         again = 0;
-        while (q->slot[q->cursor].is_free) {
-            if (++q->cursor == 10) q->cursor = 0;
-            if (q->cursor == q->write) return 0;
+        while (q->e[q->cur].used) {
+            if (++q->cur == 10) q->cur = 0;
+            if (q->cur == q->start) return 0;
         }
         {
-            MsgSlot *e = &q->slot[q->cursor];
-            if (e->listeners & q->pump_bit) {
+            E *e = &q->e[q->cur];
+            if (e->mask & q->accum) {
                 again = 1;
-                e->is_free = 1;
+                e->used = 1;
                 e->type = 1;
                 e->flag = 0;
-                q->live--;
+                q->count--;
             } else {
-                e->listeners |= q->pump_bit;
+                e->mask |= q->accum;
                 if (!Cur(q)) {
                     again = 1;
-                    if (++q->cursor == 10) q->cursor = 0;
-                    if (q->cursor == q->write) return 0;
+                    if (++q->cur == 10) q->cur = 0;
+                    if (q->cur == q->start) return 0;
                 }
             }
         }
     } while (again);
-    return &q->slot[q->cursor];
+    return &q->e[q->cur];
 }
-static inline MsgSlot *First(MsgRing *q, int m) {
-    q->cursor = q->write;
-    q->pump_bit = m;
+static inline E *First(Q *q, int m) {
+    q->cur = q->start;
+    q->accum = m;
     return Find(q);
 }
-static inline MsgSlot *Next(MsgRing *q) {
-    if (++q->cursor == 10) q->cursor = 0;
-    if (q->cursor == q->write) return 0;
+static inline E *Next(Q *q) {
+    if (++q->cur == 10) q->cur = 0;
+    if (q->cur == q->start) return 0;
     return Find(q);
 }
 static inline void apply(O *o, int s) {
@@ -63,7 +68,7 @@ static inline void apply(O *o, int s) {
     o->state = s;
     switch (s) {
     case 1: {
-        int v = o->host->health.stats->taunt_interval;
+        int v = o->host->stats->taunt_interval;
         float r = Rng_float(&sda_m6630);
         o->timer = r * (v >> 1) + ((u8)v >> 1);
     }
@@ -96,41 +101,41 @@ static inline void setstate(O *o, int s) {
     apply(o, s);
 }
 static inline void upd(O *o) {
-    Character *p;
+    T *p;
     setstate(o, 3);
     p = o->target;
     o->beaten_target = p;
-    if (p) o->beaten_target_uid = p->uid;
+    if (p) o->beaten_target_uid = p->h6;
 }
 void fn_801327b0(O *o) {
-    MsgSlot *ev;
-    for (ev = First(&o->manager->ring, 1 << o->module_index); ev != 0; ev = Next(&o->manager->ring)) {
+    E *ev;
+    for (ev = First(&o->manager->q, 1 << o->module_index); ev != 0; ev = Next(&o->manager->q)) {
         switch (ev->type) {
         case 2: {
-            Character *t = o->target;
+            T *t = o->target;
             if (t && t->flags233.b1) upd(o);
-            o->target = (Character *)ev->arg.value;
+            o->target = (T *)ev->sender;
             fn_80131fc8(o);
             break;
         }
         case 0x800000:
-            if (ev->arg2.kind == 1) {
+            if (ev->arg == 1) {
                 upd(o);
-            } else if (ev->arg2.kind == 0) {
-                Character *p;
-                o->target = (Character *)ev->arg.value;
+            } else if (ev->arg == 0) {
+                P *p;
+                o->target = (T *)ev->sender;
                 fn_80131fc8(o);
                 p = o->host;
                 if (p->state30c.b4) {
-                    p->activity.data.flags.half.f1 = 1;
-                    p->activity.data.flags.half.f4 = 1;
-                    p->activity.data.flags.half.f11 = 1;
-                    fn_8001e79c(&o->host->activity.data.flags.byte.hi, -1);
+                    p->flags24c.b1 = 1;
+                    p->flags24c.b4 = 1;
+                    p->flags24d.b3 = 1;
+                    fn_8001e79c(&o->host->flags24c, -1);
                 }
             }
             break;
         case 4:
-            if (ev->arg2.kind <= 2) {
+            if (ev->arg <= 2) {
                 o->flags56.b0 = 1;
                 o->order = 0;
                 o->beaten_target = 0;
@@ -157,9 +162,9 @@ void fn_801327b0(O *o) {
             o->flags56.b0 = 1;
             break;
         case 0x100000:
-            if (ev->arg2.kind & 2) {
-                o->order = ev->arg.value;
-                if (ev->arg.value) o->flags56.b0 = 1;
+            if (ev->arg & 2) {
+                o->order = ev->sender;
+                if (ev->sender) o->flags56.b0 = 1;
             }
             break;
         case 0x2000:

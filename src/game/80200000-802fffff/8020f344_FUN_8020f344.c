@@ -9,8 +9,8 @@ typedef struct Item_8020f344 {
     s32 x10;
 } Item_8020f344;
 extern s32 sda13_m6a54;
-s32 fn_80194f60(s32, M2C_UNK, s32, s32);
-u8 neg_minus_one(s32, s32);
+s32 SpriteEffectsManager_StartFireballOnBone(s32, M2C_UNK, s32, s32);
+u8 SpriteEffectsManager_IsValidHandle(s32, s32);
 /* takes the next item of the pool if 80194268 accepts the handle made for it; returns its id or -1 */
 s32 fn_8020f344(PtrPool *pool, s32 arg1, s32 arg2) {
     s32 n;
@@ -20,8 +20,8 @@ s32 fn_8020f344(PtrPool *pool, s32 arg1, s32 arg2) {
     if (n < pool->cap) {
         item = pool->items[n];
         item->x10 = 0;
-        item->x4 = fn_80194f60(sda13_m6a54, arg1, arg2, 3);
-        ok = neg_minus_one(sda13_m6a54, item->x4);
+        item->x4 = SpriteEffectsManager_StartFireballOnBone(sda13_m6a54, arg1, arg2, 3);
+        ok = SpriteEffectsManager_IsValidHandle(sda13_m6a54, item->x4);
         if (ok != 0) {
             item->xc = arg1;
             item->x8 = arg2;

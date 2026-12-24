@@ -13,8 +13,8 @@ typedef struct S8021c694 {
     s8 x20;
 } S8021c694;
 extern s32 sda13_m6a54;
-s32 fn_80197934(s32, s32, s32);
-s32 fn_80197a30(s32, s32, s32);
+s32 SpriteEffectsManager_StartShrineKind0(s32, s32, s32);
+s32 SpriteEffectsManager_StartShrineKind1(s32, s32, s32);
 void fn_8021c694(S8021c694 *arg0, const char *arg1, s32 arg2, s32 arg3) {
     arg0->x20 = 0;
     arg0->x18 = arg2;
@@ -24,8 +24,8 @@ void fn_8021c694(S8021c694 *arg0, const char *arg1, s32 arg2, s32 arg3) {
     arg0->xc = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
     arg0->x1c = (f32) (0.0f);
     if (arg2 == 0) {
-        arg0->x14 = fn_80197934(sda13_m6a54, (s32) arg1, arg3);
+        arg0->x14 = SpriteEffectsManager_StartShrineKind0(sda13_m6a54, (s32) arg1, arg3);
         return;
     }
-    arg0->x14 = fn_80197a30(sda13_m6a54, (s32) arg1, arg3);
+    arg0->x14 = SpriteEffectsManager_StartShrineKind1(sda13_m6a54, (s32) arg1, arg3);
 }

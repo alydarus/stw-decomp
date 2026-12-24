@@ -11,9 +11,9 @@ extern G *sda_m62a8;
 extern void *sda_m7538;
 extern void *sda_m6a54;
 extern void fn_80224024(void *, void *, float);
-extern void fn_800714f0(void *, void *, float, int, V3 *, int, int, int);
+extern void Grid_Blast(void *, void *, float, int, V3 *, int, int, int);
 extern int fn_802638ac(void *, int, float, int);
-extern u8 neg_minus_one(void *, int);
+extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
 extern void fn_80193f64(void *, int, int, float);
 typedef struct { char p0[0x218]; int x218[0x20]; } Ent;
 inline static void fade(G *g, int z)
@@ -23,7 +23,7 @@ inline static void fade(G *g, int z)
   int k = g->xf8;
   for (i = z; i < 0x20; i++)
   {
-    if (!neg_minus_one(sda_m6a54, *((int *) (((char *) e->x218) + (i * 4)))))
+    if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *((int *) (((char *) e->x218) + (i * 4)))))
       return;
     fn_80193f64(sda_m6a54, *((int *) (((char *) e->x218) + (i * 4))), k, 2.5f);
   }
@@ -40,7 +40,7 @@ void fn_8025cf28(O *o) {
     V3 v;
     int k = sda_m62a8->xc8;
     set3(&v, 0.0f, 4.0f, 2.0f);
-    fn_800714f0(sda_m7538, o->x20, 10.0f, 0x64, &v, 1, k, 1);
+    Grid_Blast(sda_m7538, o->x20, 10.0f, 0x64, &v, 1, k, 1);
     }
     o->x3c = 1;
     g = sda_m62a8;

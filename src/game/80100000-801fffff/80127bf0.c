@@ -99,7 +99,7 @@ u8 fn_8012b0ac(O *, T *, float);
 void fn_80125968(O *, T *, int, float);
 u8 attacker_in_front_of(A *, T *, float);
 float Rng_float(int *);
-u8 fn_800a1884(S3 *, T *);
+u8 Tactics_IsInFirstPlace(S3 *, T *);
 T *fn_80127f40(S3 *, u8);
 void fn_80127bf0(O *o, u8 flag)
 {
@@ -146,7 +146,7 @@ void fn_80127bf0(O *o, u8 flag)
         T *c = o->target;
         if (!c) return;
         if (!c->flags430.a0) return;
-        if (fn_800a1884(&o->owner->stats, c)) return;
+        if (Tactics_IsInFirstPlace(&o->owner->stats, c)) return;
     }
     best = fn_80127f40(&o->owner->stats, o->ownerOctant);
     if (best && best != o->target && fn_8012b0ac(o, best, sda2_m6288)) {

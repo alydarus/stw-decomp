@@ -26,8 +26,8 @@ struct Owner : OwnerV {
     struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; } *stats; char pad7[0x4fa - 0x314]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
     void *order_next; void *combat_mgr; char pad7c[0x5d0 - 0x54c]; B8 f5d0; B8 f5d1;
 };
-extern "C" void fn_8007b3ec(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
     Owner *owner; int id;
@@ -37,24 +37,24 @@ struct Activity {
 extern char D_803a871c[];
 extern void *sda13_m7708;
 extern "C" {
-void fn_801edaac(void *, int);
+void PowerState_spend_rage(void *, int);
 void fn_801472a8(void *, int);
-void fn_800404ac(void *);
+void Character_RumbleShort(void *);
 double atan2(double, double);
 u8 Rage_is_active(void *);
-void fn_801ee260(void *);
+void PowerState_end_rage(void *);
 }
 struct D_8033fa34;
 extern "C" void fn_80287a78(D_8033fa34 *);
 extern "C" void fn_80287b88(D_8033fa34 *);
 static inline void Play(Owner *o, int anim, float start_t) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->anim_id = anim;
     o->anim_time = start_t;
     o->anim_rate = 0.0f;
     o->n = (int)(o->anim_time / 0.05f);
     o->f1b0.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void Face(Owner *o, const Owner *at) {
     float yaw = (float)atan2(at->v.x - o->v.x, at->v.z - o->v.z);
@@ -77,15 +77,15 @@ D_8033fa34::D_8033fa34(Owner *o, float f, Owner *t) : Activity(o, 0x2a) {
     f1 = 0;
     f4 = 0;
     b30 = -1;
-    fn_801edaac(o->power, 100);
+    PowerState_spend_rage(o->power, 100);
     target = t;
     if (t) targetId = t->uid;
     x18 = 0.0f;
     x1c = f;
     fn_801472a8(D_803a871c, 7);
-    if (t->v44() || o->v44()) fn_800404ac(sda13_m7708);
+    if (t->v44() || o->v44()) Character_RumbleShort(sda13_m7708);
     Face(o, target);
-    if (Rage_is_active(o->power)) fn_801ee260(o->power);
+    if (Rage_is_active(o->power)) PowerState_end_rage(o->power);
     fn_80287a78(this);
     fn_80287b88(this);
 }

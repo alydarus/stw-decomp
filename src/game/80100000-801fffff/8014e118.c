@@ -28,7 +28,7 @@ extern f32 fabsf_ptr(f32 *);
 extern void fn_8020468c(char *, int, char *);
 extern void fn_80020ddc(F *, f32 *);
 extern int ScaleDamageForDifficulty(Y *, X *, int);
-extern void fn_800468e0(void *, int, X *, int);
+extern void Character_ApplyDamage(void *, int, X *, int);
 extern void *sda_m7708;
 extern char D_803af484[];
 static inline u8 skip(Y *y) {
@@ -88,7 +88,7 @@ void fn_8014e118(A *a, B *b, u8 ev) {
             fn_80020ddc(f, &b->x14);
         }
         x2 = a->x20;
-        fn_800468e0(sda_m7708, ScaleDamageForDifficulty(y, x2, 0x14), x2, 0);
+        Character_ApplyDamage(sda_m7708, ScaleDamageForDifficulty(y, x2, 0x14), x2, 0);
         }
         } else return;
     }

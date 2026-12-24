@@ -10,15 +10,15 @@ typedef struct { char p[0x234]; F8 flags234; char p235[0x24c - 0x235]; F8 activi
 typedef struct { char p[0x28]; A *manager; E *owner; char p30[0x54 - 0x30]; float delay; char p58[0x70 - 0x58]; F8 flags; char p71[0x80 - 0x71]; float charge; char p84[8]; float need, level, level_max; char p98[0xa4 - 0x98]; F8 charge_flags; } O;
 typedef struct { int x; char p[0x40]; } G;
 extern G D_803d5988;
-extern void fn_801f7194(G *);
-extern void fn_801f7164(G *);
+extern void EffectSet_stop_first(G *);
+extern void EffectSet_stop_volley(G *);
 extern void fn_8001e79c(F8 *, int);
 void fn_8024c010(O *o) {
     o->flags.a0 = 0;
     o->flags.a1 = o->manager->battle_mode_b != 5;
     if (o->manager->battle_mode_b == 5) {
-        fn_801f7194(&D_803d5988);
-        fn_801f7164(&D_803d5988);
+        EffectSet_stop_first(&D_803d5988);
+        EffectSet_stop_volley(&D_803d5988);
         if (!(o->level >= o->need) && !(o->charge > 0.0f)) {
             o->level = o->level + o->level_max;
             if (o->level > o->level_max) o->level = o->level_max;

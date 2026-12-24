@@ -13,15 +13,15 @@ extern char D_80318280[];
 extern char D_8031af98[];
 extern char D_80359ce0[];
 extern f32 sda2_m6cb8, sda2_m6c90, sda2_m6ca8;
-extern void fn_8008e79c(CharacterKind *);
-extern void fn_8009799c(void *);
+extern void CharacterKind_ctor(CharacterKind *);
+extern void SharedTextures_ctor(void *);
 extern void idx_8020c7f8(SkinMesh *);
 extern void fn_8020c844(SkinMesh *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
-extern void *fn_8003b85c(void *, int, char *);
+extern void *Skeleton_ctor(void *, int, char *);
 extern P2 *Table_get_word(void *, int);
 extern void fn_802582cc(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
@@ -69,8 +69,8 @@ AresKind *__ct__8AresKindFv(AresKind *o) {
     char buf[0x100];
     void *p;
     int i;
-    fn_8008e79c(&o->base);
-    fn_8009799c(&o->body);
+    CharacterKind_ctor(&o->base);
+    SharedTextures_ctor(&o->body);
     SetVtable(&o->base, D_8031b238);
     o->body.file = 0;
     o->body.buffer = 0;
@@ -118,7 +118,7 @@ AresKind *__ct__8AresKindFv(AresKind *o) {
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "body_standard.CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = fn_8003b85c(p, o->type, buf);
+    if (p) p = Skeleton_ctor(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "body_standard");

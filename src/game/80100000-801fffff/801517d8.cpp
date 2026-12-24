@@ -99,11 +99,11 @@ void fn_8014a9ec(R *, int);
 void fn_8014adc0(R *);
 void fn_8014ad6c(R *, u8);
 void fn_8014aef8(R *);
-void fn_8007b3ec(void *);
-void FUN_800abb38(void *, void *);
+void ActorAnimView_CaptureBlendPose(void *);
+void MatrixBlock_StartClip(void *, void *);
 void fn_802556a0(char *, int);
 void fn_8020468c(char *, int, f32 *);
-void fn_800494d0(A *, int, int);
+void Character_ChangeType(A *, int, int);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 f32 fabsf_ptr(f32 *);
@@ -112,12 +112,12 @@ u16 Rng_int(int *, int);
 double cos(double);
 
 double sin(double);
-void fn_8006a8f0(DB3 *, A *, V4 *, int, int, int, int, int, V4 *);
+void EntityManager_spawn_pickup(DB3 *, A *, V4 *, int, int, int, int, int, V4 *);
 int fn_80247450(void *, A *, int, f32);
 }
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(A *e, int id, u8 loop) {
-    if (e->f1b0.a0) fn_8007b3ec(e->xe0);
+    if (e->f1b0.a0) ActorAnimView_CaptureBlendPose(e->xe0);
     e->anim_id = id;
     e->anim_time = 0.0f;
     e->anim_rate = 1.0f;
@@ -128,7 +128,7 @@ static inline void setanim(A *e, int id, u8 loop) {
         e->anim_frame_end = e->anim_frame + 2;
         e->anim_frame_err = f2t(e->anim_frame_end) - e->anim_time_prev;
     }
-    FUN_800abb38(e->xe0, e->xe0);
+    MatrixBlock_StartClip(e->xe0, e->xe0);
 }
 static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
@@ -256,9 +256,9 @@ D_80323a4c::D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
             fn_802556a0(D_80448bc0, 1);
             if (a->char_type == CT_HYDRA) {
                 fn_8020468c(D_803af484, 0x6b, &a->x14);
-                fn_800494d0(a, 0x44, 0);
+                Character_ChangeType(a, 0x44, 0);
             } else if (a->char_type == CT_HYDRA_MOTHERHEAD) {
-                fn_800494d0(a, 0x27, 0);
+                Character_ChangeType(a, 0x27, 0);
                 fn_8020468c(D_803af484, 0x6c, &a->x14);
             }
         }
@@ -288,7 +288,7 @@ tail:
                 v.y = 0.0f;
                 v.z = 0.75f;
                 rotY(&v, wrap(sprayYaw(a->x50)));
-                fn_8006a8f0(&D_8035b330, a, &pos, 7, 10, 0, 1, 0, &v);
+                EntityManager_spawn_pickup(&D_8035b330, a, &pos, 7, 10, 0, 1, 0, &v);
             }
             cur = sda_m7708->hp + D_8035b330.x3ee8;
             lim = (float)D_803c2e54.x2d1c;
@@ -301,7 +301,7 @@ tail:
                     f32 yaw = a->x50;
                     rotY(&v, wrap(sprayYaw(yaw)));
                 }
-                fn_8006a8f0(&D_8035b330, a, &pos, 1, 10, 0, 1, 0, &v);
+                EntityManager_spawn_pickup(&D_8035b330, a, &pos, 1, 10, 0, 1, 0, &v);
             }
         }
     }

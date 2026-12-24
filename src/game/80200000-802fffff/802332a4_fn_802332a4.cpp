@@ -69,22 +69,22 @@ extern char D_8035b330[];
 extern void *sda_m6a54;
 extern Scene *sda_m69c0;
 void fn_8015a14c(int, V4 *, int);
-void fn_800666e8(Pickup *, Fighter *);
-void fn_80197490(void *, V4 *);
-void fn_80197b2c(void *, const V4 &);
-void fn_8018109c(Effect *);
+void Entity_trigger_target(Pickup *, Fighter *);
+void SpriteEffectsManager_StartDust_80197490(void *, V4 *);
+void SpriteEffectsManager_StartImpact_80197b2c(void *, const V4 &);
+void FxHandle_stop(Effect *);
 void fn_802336ac(Pickup *);
-int fn_8006a8f0(char *, Pickup *, const V4 &, int, int, Fighter *, u8, int, const V4 *);
+int EntityManager_spawn_pickup(char *, Pickup *, const V4 &, int, int, Fighter *, u8, int, const V4 *);
 void fn_8021c71c(Light *, int);
 }
 
 static inline void collect(Pickup *pk, Fighter *who) {
-    fn_800666e8(pk, who);
-    fn_80197490(sda_m6a54, &pk->pos);
+    Entity_trigger_target(pk, who);
+    SpriteEffectsManager_StartDust_80197490(sda_m6a54, &pk->pos);
     V4 up(0.0f, 1.0f, 0.0f);
-    fn_80197b2c(sda_m6a54, pk->pos + up);
+    SpriteEffectsManager_StartImpact_80197b2c(sda_m6a54, pk->pos + up);
     fn_8015a14c(0x3f, &pk->pos, 0);
-    if (pk->effect.x04) fn_8018109c(&pk->effect);
+    if (pk->effect.x04) FxHandle_stop(&pk->effect);
     fn_802336ac(pk);
 }
 
@@ -115,7 +115,7 @@ extern "C" void fn_802332a4(Pickup *pk, Fighter *who) {
     else
         h = 3.0f;
     V4 lift(0.0f, h, 0.0f);
-    fn_8006a8f0(D_8035b330, pk, pk->pos + lift, style, 0, who, 1, 0, 0);
+    EntityManager_spawn_pickup(D_8035b330, pk, pk->pos + lift, style, 0, who, 1, 0, 0);
     if (pk->light != -1) {
         f32 r = 2.0f * ((f32)pk->timer / (f32)pk->duration);
         fn_8021c71c(&sda_m69c0->lights[pk->light], r >= 0.0f ? (int)(0.5f + r) : (int)(r - 0.5f));

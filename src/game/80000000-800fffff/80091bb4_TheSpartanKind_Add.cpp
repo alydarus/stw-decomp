@@ -20,9 +20,9 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, stone;    /* stone: set by 8008e85c when 8005c4a4 turns the kind to stone */
     virtual ~CharacterKind();
 };
-extern "C" void fn_8004423c(Character *, ModelTable *, int type, const f32 *size, f32 scale);
+extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
 extern "C" char D_803C6124[];
-extern "C" void *fn_8018a674(void *, Character *, int);
+extern "C" void *WeaponTrails_Claim(void *, Character *, int);
 struct TheSpartanKind : CharacterKind {
     char p54[0x5400];
     Character *character;    /* only one at a time */
@@ -32,6 +32,6 @@ struct TheSpartanKind : CharacterKind {
 };
 void TheSpartanKind::Add(Character *c) {
     character = c;
-    fn_8004423c(character, this, 0, size, 1.0f);
-    colour_entry = fn_8018a674(D_803C6124, c, 11);
+    Character_AttachToKind(character, this, 0, size, 1.0f);
+    colour_entry = WeaponTrails_Claim(D_803C6124, c, 11);
 }

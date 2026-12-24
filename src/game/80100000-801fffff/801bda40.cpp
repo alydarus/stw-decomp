@@ -45,8 +45,8 @@ int fn_80275374(char *, int, float, Character *, Flags8 *);    /* starts a sound
 int Rng_int(Random *, int top);
 void *fn_8015e8dc(Character *, int);
 void fn_801806ac(Link *, void *);
-void fn_80180b20(Link *, const void *);
-void fn_800e2d24(void *);
+void FxHandle_play(Link *, const void *);
+void Highlight_StartDarken(void *);
 }
 struct Burn {
     Character *who;
@@ -65,7 +65,7 @@ struct Burn {
     void PickTone() { x1a = Rng_int(&sda_m6630, 8); }
     void Light(Character *c) { fn_801806ac(&flame, fn_8015e8dc(c, 0x1d)); }
     void Place(const void *at) {
-        if (flame.x4) fn_80180b20(&flame, at);
+        if (flame.x4) FxHandle_play(&flame, at);
     }
     void SetSound(int s) { sound = s; }
     void SetWho(Character *c) { who = c; }
@@ -155,5 +155,5 @@ void Burns::Light(Character *who, short time, float length, int by) {
     burn[count].Place(who->at);
     count++;
     who->burning = 1;
-    if (who->big) fn_800e2d24(who->burn_slot);
+    if (who->big) Highlight_StartDarken(who->burn_slot);
 }

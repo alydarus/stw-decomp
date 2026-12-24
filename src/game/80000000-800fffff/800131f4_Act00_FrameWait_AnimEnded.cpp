@@ -8,7 +8,7 @@ struct Act00_FrameWait : Activity {
     char p10[0x28 - 0x10]; signed char x28; char p29[3]; int x2c; signed char x30; char p31[3]; int x34; unsigned char x38, x39;
     void AnimEnded();
 };
-extern "C" void fn_80012d64(Act00_FrameWait *, signed char k, int *a, int *b);
+extern "C" void Act00_FrameWait_GetIdleAnimRange(Act00_FrameWait *, signed char k, int *a, int *b);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Activity *, void *);    /* 8001e704 */
 void Act00_FrameWait::AnimEnded() {
     int st = x34;
@@ -20,10 +20,10 @@ void Act00_FrameWait::AnimEnded() {
         if (x2c == 0) {
             unsigned char fl = 1;
             if (x39 && Rng_float(&gRnd) < 0.25f) {
-                fn_80012d64(this, 0xc, &a, &b);
+                Act00_FrameWait_GetIdleAnimRange(this, 0xc, &a, &b);
                 fl = 0;
             } else {
-                fn_80012d64(this, 9, &a, &b);
+                Act00_FrameWait_GetIdleAnimRange(this, 9, &a, &b);
             }
             n = b - a;
             if (x39 != fl) {
@@ -34,7 +34,7 @@ void Act00_FrameWait::AnimEnded() {
                 m = n - 1;
             }
         } else {
-            fn_80012d64(this, x2c, &a, &b);
+            Act00_FrameWait_GetIdleAnimRange(this, x2c, &a, &b);
             n = b - a;
             m = n - 1;
         }

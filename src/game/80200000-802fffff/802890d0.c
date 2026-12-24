@@ -64,7 +64,7 @@ typedef struct
 extern Rnd sda13_m6630;
 extern f32 sda13_m7528;
 f32 Rng_float(Rnd *);
-void fn_8019a710(void *, Q *);
+void PageTable_AddUse(void *, Q *);
 inline static int rr(u32 lo, const u16 *hp)
 {
   f32 x = ((((f32) ((u32) (*hp))) - ((f32) lo)) * Rng_float(&sda13_m6630)) + ((f32) lo);
@@ -107,7 +107,7 @@ void fn_802890d0(Part *p, const V3 *a, const V3 *b, const Prm *prm, char *sys)
     p->b1d = prm->b0;
     p->b1e = prm->b0;
     p->b1f = prm->b18;
-    fn_8019a710(sys + 0xc, p->q);
+    PageTable_AddUse(sys + 0xc, p->q);
     q = p->q;
     n = q->n;
     vb = q->vb;

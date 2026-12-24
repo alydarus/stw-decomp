@@ -12,8 +12,8 @@ struct Anim { int x0[3]; int xc[0x12]; inline void step(); };
 struct E { f32 t; u8 flags; Key *key; Key *obj; int x14; Anim anim; };
 struct L { E a[26]; E &operator[](int i) { return a[i]; } };
 struct O { void *x0; u32 x4; L e; void update(); };
-extern "C" void fn_800808b8(Anim *, int *);
-inline void Anim::step() { fn_800808b8(this, xc); }
+extern "C" void DrawList_AddTransformed(Anim *, int *);
+inline void Anim::step() { DrawList_AddTransformed(this, xc); }
 void O::update() {
     for (u32 i = 0; i < 26; i++) {
         if (e[i].obj) e[i].anim.step();

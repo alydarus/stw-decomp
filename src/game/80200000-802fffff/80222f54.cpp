@@ -48,21 +48,21 @@ extern "C" f32 *D_80339b10[3];
 extern "C" char D_8038d9e0[];
 extern "C" void *sda_m6a54;
 extern "C" char *sda_m69c0;
-extern "C" void fn_80197dd0(void *, const V3 *, int);
+extern "C" void SpriteEffectsManager_StartBang(void *, const V3 *, int);
 extern "C" void fn_800e0124(char *, const V3 *, float);
 extern "C" void fn_8021d4f4(char *, const V3 *, int, int, int, const V3 *);
 extern "C" void fn_8015a14c(int, const V3 *, int);
 extern "C" void fn_80246d60(char *, const V3 *, int);
-extern "C" void fn_80197540(void *, const V3 *);
-extern "C" void fn_8019756c(void *, const V3 *);
-extern "C" void fn_80197598(void *, const V3 *);
-extern "C" void fn_801975c4(void *, const V3 *);
-extern "C" void fn_801975f0(void *, const V3 *);
-extern "C" void fn_8019761c(void *, const V3 *);
+extern "C" void SpriteEffectsManager_StartDust_80197540(void *, const V3 *);
+extern "C" void SpriteEffectsManager_StartDust_8019756c(void *, const V3 *);
+extern "C" void SpriteEffectsManager_StartDust_80197598(void *, const V3 *);
+extern "C" void SpriteEffectsManager_StartDust_801975c4(void *, const V3 *);
+extern "C" void SpriteEffectsManager_StartDust_801975f0(void *, const V3 *);
+extern "C" void SpriteEffectsManager_StartDust_8019761c(void *, const V3 *);
 extern "C" int fn_80211f30(char *, const V3 *, f32);
-extern "C" void fn_80196b90(void *, const V3 *, f32, f32);
-extern "C" void fn_80196c1c(void *, const V3 *, f32, f32);
-extern "C" void fn_80196d2c(void *, const V3 *, f32, f32);
+extern "C" void SpriteEffectsManager_StartImpact_80196b90(void *, const V3 *, f32, f32);
+extern "C" void SpriteEffectsManager_StartImpact_80196c1c(void *, const V3 *, f32, f32);
+extern "C" void SpriteEffectsManager_StartImpact_80196d2c(void *, const V3 *, f32, f32);
 extern "C" const float sda2_m3c10;
 extern "C" const float sda2_m3bf0;
 extern "C" const float sda2_m3bec;
@@ -117,7 +117,7 @@ extern "C" void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f) {
     switch (lvl) {
     case 2:
     case 3:
-        fn_80197dd0(sda_m6a54, p, type);
+        SpriteEffectsManager_StartBang(sda_m6a54, p, type);
         if (mode == 2) {
             fn_80246d60(sda_m69c0, p, sub);
         }
@@ -125,27 +125,27 @@ extern "C" void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f) {
         switch (sub) {
         case 0:
         case 6:
-            fn_80197540(sda_m6a54, p);
+            SpriteEffectsManager_StartDust_80197540(sda_m6a54, p);
             break;
         case 1:
         case 7:
-            fn_8019756c(sda_m6a54, p);
+            SpriteEffectsManager_StartDust_8019756c(sda_m6a54, p);
             break;
         case 2:
         case 8:
-            fn_80197598(sda_m6a54, p);
+            SpriteEffectsManager_StartDust_80197598(sda_m6a54, p);
             break;
         case 3:
         case 9:
-            fn_801975c4(sda_m6a54, p);
+            SpriteEffectsManager_StartDust_801975c4(sda_m6a54, p);
             break;
         case 4:
         case 10:
-            fn_801975f0(sda_m6a54, p);
+            SpriteEffectsManager_StartDust_801975f0(sda_m6a54, p);
             break;
         case 5:
         case 11:
-            fn_8019761c(sda_m6a54, p);
+            SpriteEffectsManager_StartDust_8019761c(sda_m6a54, p);
             break;
         }
     case 1: {
@@ -158,11 +158,11 @@ extern "C" void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f) {
             f32 a = 0.04f * (f32)sub + 0.75f;
             f32 b = 0.3f * (f32)sub + 0.3f;
             if (mode == 1) {
-                fn_80196b90(sda_m6a54, p, b, a);
+                SpriteEffectsManager_StartImpact_80196b90(sda_m6a54, p, b, a);
             } else if (mode == 2) {
-                fn_80196c1c(sda_m6a54, p, b, a);
+                SpriteEffectsManager_StartImpact_80196c1c(sda_m6a54, p, b, a);
             } else if (mode == 3) {
-                fn_80196d2c(sda_m6a54, p, b, a);
+                SpriteEffectsManager_StartImpact_80196d2c(sda_m6a54, p, b, a);
             }
         }
         z.x = 0.0f;

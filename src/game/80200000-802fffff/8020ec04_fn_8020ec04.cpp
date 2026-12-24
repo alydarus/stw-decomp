@@ -39,14 +39,14 @@ struct O {
     f32 x38, x3c, x40;
 };
 
-extern "C" u32 FUN_8019a390(Q *q, int key);
-extern "C" void fn_8019a8f8(const R *t, int n, int *out);
+extern "C" u32 SpriteStore_AllocSprite(Q *q, int key);
+extern "C" void SpriteSheet_GetFrameRect(const R *t, int n, int *out);
 
 extern "C" void fn_8020ec04(O *o, Q *q, const R *r) {
     o->q = q;
-    o->x4 = FUN_8019a390(q, r->x14);
+    o->x4 = SpriteStore_AllocSprite(q, r->x14);
     o->x24 = q->get(o->x4);
-    fn_8019a8f8(r, 0, &o->x24->buf->x100[o->x24->idx]);
+    SpriteSheet_GetFrameRect(r, 0, &o->x24->buf->x100[o->x24->idx]);
     o->x28 = V4(0.0f, 0.0f, 0.0f);
     o->x38 = 0.0f;
     o->x3c = 0.0f;

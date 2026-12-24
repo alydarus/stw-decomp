@@ -65,9 +65,9 @@ double cos(double);
 double sin(double);
 f32 Rng_float(Rng *);
 int Rng_range(Rng *, int, int);
-void fn_80071118(void *, V4 *, V4 *);
-u8 neg_minus_one(void *, int);
-void fn_80194014(void *, int *, int);
+void Grid_PutPointOnGround(void *, V4 *, V4 *);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 }
 static inline int Round(f32 x) { return x >= 0.0f ? (int)(0.5f + x) : (int)(x - 0.5f); }
 static inline void Scale(M *m, f32 x, f32 y, f32 z) {
@@ -96,8 +96,8 @@ static inline void Stop(O *o) {
     o->stopped = 1;
     for (int i = 0; i < 10; i++) {
         int *id = &o->effects[i];
-        if (!neg_minus_one(sda13_m6a54, *id)) break;
-        fn_80194014(sda13_m6a54, id, 1);
+        if (!SpriteEffectsManager_IsValidHandle(sda13_m6a54, *id)) break;
+        SpriteEffectsManager_StopEffect(sda13_m6a54, id, 1);
     }
 }
 extern "C" bool fn_80212bbc(O *o, int unused, f32 dt)
@@ -117,7 +117,7 @@ extern "C" bool fn_80212bbc(O *o, int unused, f32 dt)
                         static MI ident;
                         m = ident;
                         pos->y += 1.0f;
-                        fn_80071118(sda13_m7538, pos, &out);
+                        Grid_PutPointOnGround(sda13_m7538, pos, &out);
                         pos->y += 0.1f;
                         RotY(&m, -3.1415927f + 2.0f * (3.1415927f * Rng_float(&sda13_m6630)));
                         Scale(&m, 2.0f + Rng_float(&sda13_m6630), 0.0f, 2.0f + Rng_float(&sda13_m6630));

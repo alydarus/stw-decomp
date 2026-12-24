@@ -17,7 +17,7 @@ extern u32 sda13_m6800;
 extern char D_8033E328[];
 
 s32 __ct__12LadonManagerFv(s32);
-s32 fn_801e9290(s32, s32, s32, s32, s32);
+s32 LadonManager_add_marker(s32, s32, s32, s32, s32);
 s32 fn_80268b30(s32, s32, s32, s32, s32);
 s32 fn_8027059c(char *arg0, S8027059ca *arg1) {
     s32 var_r31;
@@ -27,13 +27,13 @@ s32 fn_8027059c(char *arg0, S8027059ca *arg1) {
     temp_r3 = sda13_m6800;
     temp_r30 = arg1->x0;
     if (temp_r3 != 0U) {
-        fn_801e9290((s32) temp_r3, arg1->x8, temp_r30->x28, temp_r30->x38, temp_r30->x3c);
+        LadonManager_add_marker((s32) temp_r3, arg1->x8, temp_r30->x28, temp_r30->x38, temp_r30->x3c);
         return 0;
     }
     var_r31 = fn_80268b30(0xBAC, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
         var_r31 = __ct__12LadonManagerFv(var_r31);
     }
-    fn_801e9290(var_r31, arg1->x8, temp_r30->x28, temp_r30->x38, temp_r30->x3c);
+    LadonManager_add_marker(var_r31, arg1->x8, temp_r30->x28, temp_r30->x38, temp_r30->x3c);
     return var_r31;
 }

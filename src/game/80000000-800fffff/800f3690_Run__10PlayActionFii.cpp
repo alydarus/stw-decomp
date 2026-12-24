@@ -16,7 +16,7 @@ struct Effect {
     virtual void v3(float *, int);
 };
 
-extern "C" float *fn_800ff4b8(float *, float, float, float);
+extern "C" float *V3_Set(float *, float, float, float);
 struct PlayAction : Action {
     virtual ~PlayAction();
     char name[0x80];
@@ -27,7 +27,7 @@ struct PlayAction : Action {
 void PlayAction::Run(int a, int b) {
     float position[3];
     if (effects) {
-        effects->v3(fn_800ff4b8(position, 0.0f, 0.0f, 0.0f), 0);
+        effects->v3(V3_Set(position, 0.0f, 0.0f, 0.0f), 0);
     }
     Action::Run(a, b);
 }

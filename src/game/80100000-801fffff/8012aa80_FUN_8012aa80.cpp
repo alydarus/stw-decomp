@@ -27,7 +27,7 @@ struct TargetModule {
 };
 extern "C" {
 extern Character *sda_m7708;
-u8 fn_8004a5fc(Character *, Character *);
+u8 Character_IsBystanderNear(Character *, Character *);
 void fn_8012aa80(TargetModule *m, u32 id, u8 a, u8 b);
 }
 /* wants the character with this id as target; a target that loses its place to sda_m7708 is kept as the old one */
@@ -36,7 +36,7 @@ void fn_8012aa80(TargetModule *m, u32 id, u8 a, u8 b) {
     m->order_flags.b4 = 1;
     m->wanted_check_count = a;
     m->wanted_force = b;
-    if (id && m->target && id != m->target->id && id == sda_m7708->id && fn_8004a5fc(m->target, m->owner)) {
+    if (id && m->target && id != m->target->id && id == sda_m7708->id && Character_IsBystanderNear(m->target, m->owner)) {
         Character *old = m->target;
         m->oldTarget = old;
         if (old) m->oldTargetId = old->id;

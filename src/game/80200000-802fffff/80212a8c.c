@@ -5,8 +5,8 @@ typedef struct { V3 a; V3 b; char p18[0x54 - 0x18]; float f; char p58[4]; } E;
 typedef struct { char p[0xac]; int n; char pb0[0xd8 - 0xb0]; E e[1]; } O;
 typedef struct { char p[0xd8]; E e; } X;
 extern const float sda2_m4058;
-extern void fn_800808b8(V3 *, V3 *);
-static inline void upd(E *e) { fn_800808b8(&e->a, &e->b); }
+extern void DrawList_AddTransformed(V3 *, V3 *);
+static inline void upd(E *e) { DrawList_AddTransformed(&e->a, &e->b); }
 void fn_80212a8c(O *o) {
     float k = sda2_m4058;
     int i, j;

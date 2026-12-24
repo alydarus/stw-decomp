@@ -46,17 +46,17 @@ extern char D_803c76ec[];
 extern M44 D_803a8578;
 extern char D_80448bc0[];
 void fn_801374a0(O *);
-float fn_801b8ed8(void *, E *, W *, void *);
-void fn_8009f744(void *, E *, float);
-void fn_8001f78c(void *);
+float Fireballs_FarthestDistanceSq(void *, E *, W *, void *);
+void Tactics_NotifyNearbyLeaders(void *, E *, float);
+void Activities_StartPowerAttackRadialAxe(void *);
 void fn_80136414(Y *, V4 *, V4 *, int);
 void Stop__10MoveModuleFv(Y *);
 void fn_802556a0(void *, int);
-void fn_8002242c(void *, int);
+void Activities_StartFireThrowTwoPart(void *, int);
 void Navigator_set_flag3c(X *, int);
-void fn_801edaac(C0 *, int);
-void fn_801b8e58(void *, V4 *, E *);
-void fn_80022494(void *, W *);
+void PowerState_spend_rage(C0 *, int);
+void Fireballs_LaunchStationary(void *, V4 *, E *);
+void Activities_StartFireThrow(void *, W *);
 }
 
 static inline void Tick(O *o) {
@@ -121,7 +121,7 @@ static inline struct Slot *Post(struct Ring *r, int type) {
         }
         i += 1; if (i == 10) i = 0;
     } while (i != st);
-    { const char *msg = D_802fb6c8 + 0x172; fn_8007bad8(msg); fn_8007bb7c(); }
+    { const char *msg = D_802fb6c8 + 0x172; Debug_Printf(msg); fn_8007bb7c(); }
     return 0;
 }
 static inline struct Slot *Send(struct Ring *r, int type) {
@@ -152,12 +152,12 @@ extern "C" void fn_8013ad08(O *o) {
     }
     if (o->xbf.a0) {
         char buf[4];
-        float d = fn_801b8ed8(D_803c76ec + 0x9c8, o->x2c, o->x3c, buf);
+        float d = Fireballs_FarthestDistanceSq(D_803c76ec + 0x9c8, o->x2c, o->x3c, buf);
         if (d < 0.0f) {
             o->xbf.a0 = 0;
         } else if (d < 100.0f) {
             o->xbf.a0 = 0;
-            fn_8009f744(o->x3c->x310, o->x2c, 36.0f);
+            Tactics_NotifyNearbyLeaders(o->x3c->x310, o->x2c, 36.0f);
         }
     }
     switch (o->x8c) {
@@ -179,7 +179,7 @@ extern "C" void fn_8013ad08(O *o) {
     case 1:
         Tick(o);
         if (Gone(o->x28->xfc) && o->x2c->x320 < 64.0f) {
-            fn_8001f78c(o->x2c->x24c);
+            Activities_StartPowerAttackRadialAxe(o->x2c->x24c);
             o->x84 = 0.0f;
             o->x8c = 2;
             o->xbf.a1 = 1;
@@ -270,7 +270,7 @@ extern "C" void fn_8013ad08(O *o) {
                 Tell(o, 1);
                 o->x8c = 8;
                 o->xbf.a1 = 0;
-                fn_8002242c(o->x2c->x24c, o->xa8[o->xbd]);
+                Activities_StartFireThrowTwoPart(o->x2c->x24c, o->xa8[o->xbd]);
                 Navigator_set_flag3c(o->x30, 1);
                 o->x88 = 0.0f;
                 o->x28->x128.a5 = 1;
@@ -285,7 +285,7 @@ extern "C" void fn_8013ad08(O *o) {
             o->x88 = 0.0f;
         }
         if (o->x28->xfc->x24c.a2) {
-            fn_8007bad8(D_802fb6c8 + 0x1f2);
+            Debug_Printf(D_802fb6c8 + 0x1f2);
             o->x8c = 6;
         }
         break;
@@ -297,19 +297,19 @@ extern "C" void fn_8013ad08(O *o) {
             o->x88 += o->x28->x118;
             c = o->x2c->power;
             if (c) {
-                fn_801edaac(c, c->power);
+                PowerState_spend_rage(c, c->power);
             }
             e = o->x2c;
             if (e->state30c.a0) {
                 V4 q;
                 Pos(&q, Bone(o->x2c, 9));
                 q.w = w;
-                fn_801b8e58(D_803c76ec + 0x9c8, &q, o->x2c);
+                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->x2c);
                 o->x8c = 0xd;
                 o->x2c->x5cc = 0;
             }
             if (o->x28->xfc->x24c.a2) {
-                fn_80022494(o->x2c->x24c, o->x3c);
+                Activities_StartFireThrow(o->x2c->x24c, o->x3c);
                 o->x8c = 0xb;
             }
             break;
@@ -327,7 +327,7 @@ extern "C" void fn_8013ad08(O *o) {
                 V4 q;
                 Pos(&q, Bone(o->x2c, 9));
                 q.w = w;
-                fn_801b8e58(D_803c76ec + 0x9c8, &q, o->x2c);
+                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->x2c);
                 o->x8c = 0xd;
                 o->x2c->x5cc = 0;
             }

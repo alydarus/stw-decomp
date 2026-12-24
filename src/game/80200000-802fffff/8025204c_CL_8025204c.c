@@ -9,7 +9,7 @@ extern struct Player *sda13_m7708;
 extern float sda13_m8000;
 struct T { char pad0[0x10]; u32 slot; u32 frames; char pad18[4]; u8 v1c; };
 void fn_802562fc(struct T *, u16);
-u8 fn_801ede04(int);
+u8 PowerState_is_meter_over_threshold(int);
 int fn_8025204c(struct T *t) {
     struct G *g;
     fn_802562fc(t, D_80448bc0.v762);
@@ -19,7 +19,7 @@ int fn_8025204c(struct T *t) {
     g = &D_80448bc0;
     if (!((g->v753 >> 3) & 1)) return 0;
     if (g->v740 < 15) return 0;
-    if (!fn_801ede04(sda13_m7708->vc0)) return 0;
+    if (!PowerState_is_meter_over_threshold(sda13_m7708->vc0)) return 0;
     t->frames = t->frames + 1;
     if ((float)t->frames < 10.0f * sda13_m8000) return 0;
     return D_80448bc0.a2;

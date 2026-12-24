@@ -7,7 +7,7 @@ typedef struct { u32 h; char p[0xc]; } A;
 typedef struct { u32 h; char p[0x1c]; } B;
 typedef struct { char p[0xc]; char xc[4]; } Q;
 typedef struct { char p[8]; Q *x8; char pc[0x48 - 0xc]; A a[32]; B b[2]; } O;
-extern void fn_8019a768(void *, P *);
+extern void PageTable_RemoveUse(void *, P *);
 static inline P *hp(u32 h) { return (P *)((h & 0x3fffffff) | 0x80000000); }
 static inline void rel(u32 *h) {
     if (*h & 0x80000000) {
@@ -21,13 +21,13 @@ void fn_8024cfd0(O *o) {
     for (i = 0; i < 32; i++) {
         if (((A *)o->a)[i].h & 0x80000000) {
             rel(&((A *)o->a)[i].h);
-            fn_8019a768(o->x8->xc, hp(((A *)o->a)[i].h));
+            PageTable_RemoveUse(o->x8->xc, hp(((A *)o->a)[i].h));
         }
     }
     for (i = 0; i < 2; i++) {
         if (((B *)o->b)[i].h & 0x80000000) {
             rel(&((B *)o->b)[i].h);
-            fn_8019a768(o->x8->xc, hp(((B *)o->b)[i].h));
+            PageTable_RemoveUse(o->x8->xc, hp(((B *)o->b)[i].h));
         }
     }
 }

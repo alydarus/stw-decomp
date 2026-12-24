@@ -4,10 +4,10 @@ typedef struct { u8 pad[0xe0]; u8 x[1]; u8 pad2[0x194 - 0xe1]; int i194; f32 f19
 typedef struct { int pad0; int st; } T;
 typedef struct { int a, b; O *o; int c[8]; } G;
 extern G D_8035df58;
-void fn_8007b3ec(void *);
-void FUN_800abb38(void *, void *);
+void ActorAnimView_CaptureBlendPose(void *);
+void MatrixBlock_StartClip(void *, void *);
 #define BODY(o) \
-            if (o->fl.a0) fn_8007b3ec(&o->x); \
+            if (o->fl.a0) ActorAnimView_CaptureBlendPose(&o->x); \
             o->st = 0; \
             o->f198 = 0.0f; \
             o->f19c = 1.0f; \
@@ -16,4 +16,4 @@ void FUN_800abb38(void *, void *);
             o->f1a0 = o->f198; \
             o->i1a8 = o->i194 + 2; \
             o->f1a4 = (f32)(0.05f * (f32)o->i1a8) - o->f1a0; \
-            FUN_800abb38(&o->x, &o->x);
+            MatrixBlock_StartClip(&o->x, &o->x);

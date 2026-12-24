@@ -17,11 +17,11 @@ extern void *sda_m6a54;
 extern f32 sda_m7b14;
 extern const f32 sda2_m2c60, sda2_m2c5c, sda2_m2c58;
 int Rng_range(int *, int, int);
-void fn_801971a4(void *, V4 *);
-void fn_801971d0(void *, V4 *);
-void fn_801956b0(void *, V4 *, V4 *);
-u8 neg_minus_one(void *, int);
-void fn_80194014(void *, int *, int);
+void SpriteEffectsManager_StartDust_801971a4(void *, V4 *);
+void SpriteEffectsManager_StartDust_801971d0(void *, V4 *);
+void SpriteEffectsManager_StartLadonDecay(void *, V4 *, V4 *);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 static inline u8 bidx(Q *q, int j) {
     u8 idx;
     s8 c;
@@ -92,8 +92,8 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
                 }
                 for (i = 0; i < n; i++) {
                     if (j == sel) {
-                        if (o->x1100 == 0) fn_801971a4(sda_m6a54, &P);
-                        else fn_801971d0(sda_m6a54, &P);
+                        if (o->x1100 == 0) SpriteEffectsManager_StartDust_801971a4(sda_m6a54, &P);
+                        else SpriteEffectsManager_StartDust_801971d0(sda_m6a54, &P);
                     }
                     if (Rng_range(&sda_m6630, 0, 10) == 0) {
                         V4 v;
@@ -103,7 +103,7 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
                         v.x = vx;
                         v.z = vz;
                         v.y = vy;
-                        fn_801956b0(sda_m6a54, &P, &v);
+                        SpriteEffectsManager_StartLadonDecay(sda_m6a54, &P, &v);
                     }
                     o->pts[c].x = P.x;
                     o->pts[c].y = P.y;
@@ -123,8 +123,8 @@ int fn_8027ec50(O *o, u8 f, f32 dt) {
         if (o->x1104 <= sda2_m2c58) {
             for (i = 0; i < 0x20; i++) {
                 p = &((int *)o->h)[i];
-                if (!neg_minus_one(sda_m6a54, *p)) break;
-                fn_80194014(sda_m6a54, p, 1);
+                if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *p)) break;
+                SpriteEffectsManager_StopEffect(sda_m6a54, p, 1);
             }
             return 0;
         }

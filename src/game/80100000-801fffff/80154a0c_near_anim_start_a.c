@@ -1,12 +1,12 @@
 /* near_anim_start_a @ 80154a0c  EXACT GC/2.7 -O4,s (hand) - worker B */
 #include "match/ctx.h"
 #include "match/ai_character.h"
-void fn_8007b3ec(u8 *);
-void FUN_800abb38(u8 *, u8 *);
+void ActorAnimView_CaptureBlendPose(u8 *);
+void MatrixBlock_StartClip(u8 *, u8 *);
 void fn_80154a0c(AIActivity *p) {
     AIChar *q = p->owner;
     s32 base;
-    if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+    if (q->anim_flags.b0 != 0) ActorAnimView_CaptureBlendPose(q->anim);
     q->anim_id = 0xE6;
     q->anim_time = 0.0f;
     q->anim_rate = 1.0f;
@@ -16,5 +16,5 @@ void fn_80154a0c(AIActivity *p) {
     base = q->anim_frame;
     q->anim_frame_end = base + 2;
     q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
-    FUN_800abb38(q->anim, q->anim);
+    MatrixBlock_StartClip(q->anim, q->anim);
 }

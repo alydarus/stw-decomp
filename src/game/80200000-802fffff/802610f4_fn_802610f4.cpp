@@ -1,5 +1,5 @@
 /* fn_802610f4 @ 802610f4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, reviewed and corrected by GPT-6.2 Astra; from the DOL)
-   AI-generated. Frees entry k of the pool: releases each active channel (0..3, then 4) through fn_8019a768 on
+   AI-generated. Frees entry k of the pool: releases each active channel (0..3, then 4) through PageTable_RemoveUse on
    the host bank, clears its flag and marks the slot word -1, clears the entry's two counters, then removes the
    entry from the live list (swap with the last one).
    Grey call, inlines with a constant start: the first loop starts at the same 0 that is stored to the channel

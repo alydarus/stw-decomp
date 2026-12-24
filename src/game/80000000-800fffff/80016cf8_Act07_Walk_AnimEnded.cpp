@@ -10,7 +10,7 @@ struct AnimPlayer {
     int frame;
     f32 time;
 };
-extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 struct Character {
     char p0[0xe0];
     AnimPlayer anim;
@@ -18,7 +18,7 @@ struct Character {
     void RestartAnim() {
         anim.time = 0.0f;
         anim.frame = 0;
-        FUN_800abb38(&anim, &anim);
+        MatrixBlock_StartClip(&anim, &anim);
     }
 };
 struct Activity {

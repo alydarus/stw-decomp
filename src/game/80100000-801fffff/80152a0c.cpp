@@ -4,9 +4,9 @@
 
 #include "match/FP/bitf1t/act1a.h"
 typedef unsigned char u8;
-extern "C" void fn_80048ac4(Owner *, int);
+extern "C" void Character_SetAllianceGroup(Owner *, int);
 static inline void loopSp(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f + sp;
@@ -15,7 +15,7 @@ static inline void loopSp(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct D_80323a38 : Activity {
     u8 x10;
@@ -39,5 +39,5 @@ D_80323a38::D_80323a38(Owner *o, u8 x) : Activity(o, 0x98) {
         s = 0.2f * Rng_float(&gRnd) - s;
         loopSp(o, 0x7f, s);
     }
-    fn_80048ac4(o, 0x12);
+    Character_SetAllianceGroup(o, 0x12);
 }

@@ -16,7 +16,7 @@ extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
-int fn_8007675c(void *, int, int);
+int TextManager_FindText(void *, int, int);
 void EntityZone_add_entity(Group *, Made *);
 void fn_8002ecd4(Made *, void *, void *);
 Made *fn_802712c4(Loader *o, Spec **pp);
@@ -25,7 +25,7 @@ inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D
 Made *fn_802712c4(Loader *o, Spec **pp) {
     Spec *s = *pp;
     int id = EntityManager_find_text_database(o, s->x78);
-    int sound = fn_8007675c(D_80361bf8, o->x3c + s->x80, id);
+    int sound = TextManager_FindText(D_80361bf8, o->x3c + s->x80, id);
     Made *x = new Made(s->x70, sound);
     Group *g = o->x0c[s->x38];
     EntityZone_add_entity(g, x);

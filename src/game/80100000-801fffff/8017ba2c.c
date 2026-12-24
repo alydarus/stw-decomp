@@ -12,7 +12,7 @@ extern float sda2_m5814;
 extern float sda2_m57a8;
 extern signed char sda_m6b48;
 extern float sda_m6b4c;
-extern void fn_8018072c(char *, O *);
+extern void FxHandle_update(char *, O *);
 extern float fabsf_ptr(float *);
 extern void near2_8017cd40(O *);
 extern void fn_8017c1a8(O *, V4 *);
@@ -49,7 +49,7 @@ void fn_8017ba2c(O *o) {
         v.y = vy;
         v.z = vz;
     }
-    fn_8018072c(o->x3c, o);
+    FxHandle_update(o->x3c, o);
     o->x2c = o->x2c + D_80360434.x4;
     if (fabsf_ptr(&o->x0) >= 320.0f || fabsf_ptr(&o->x8) >= 320.0f) {
         near2_8017cd40(o);

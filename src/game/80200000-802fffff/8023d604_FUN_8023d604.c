@@ -8,13 +8,13 @@ typedef struct S8023d604 {
 } S8023d604;
 extern char sda13_m70d8;
 
-M2C_UNK fn_800dc8c0(s32, s32);
-M2C_UNK fn_800dc984(s32, s32);
+M2C_UNK CollisionGroups_Disable(s32, s32);
+M2C_UNK CollisionGroups_Enable(s32, s32);
 
 void fn_8023d604(S8023d604 *arg0) {
     if ((u8) arg0->xa0 != 0) {
-        fn_800dc8c0(((s32)&sda13_m70d8), arg0->x54);
+        CollisionGroups_Disable(((s32)&sda13_m70d8), arg0->x54);
         return;
     }
-    fn_800dc984(((s32)&sda13_m70d8), arg0->x54);
+    CollisionGroups_Enable(((s32)&sda13_m70d8), arg0->x54);
 }

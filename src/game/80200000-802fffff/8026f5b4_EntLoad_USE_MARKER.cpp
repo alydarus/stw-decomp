@@ -36,12 +36,12 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct D_8032fa20 { char pad0[0xb4]; D_8032fa20(); };
+struct Ent_USE_MARKER { char pad0[0xb4]; Ent_USE_MARKER(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void Ent_TYPE_151_init(D_8032fa20 *, float *, float);
-extern "C" void fn_801cfc58(D_8032fa20 *, int, int);
+extern "C" void Ent_USE_MARKER_init(Ent_USE_MARKER *, float *, float);
+extern "C" void Entity_803301E8_set_x3c_x40(Ent_USE_MARKER *, int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -56,14 +56,14 @@ struct EntityManager {
     char p0[0x38];
     int x38;
 };
-extern "C" D_8032fa20 *fn_8026f5b4(EntityManager *self, Record **argp) {
+extern "C" Ent_USE_MARKER *fn_8026f5b4(EntityManager *self, Record **argp) {
     Record *s = *argp;
-    D_8032fa20 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8032fa20;
+    Ent_USE_MARKER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_USE_MARKER;
     float loc[3];
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    Ent_TYPE_151_init(o, loc, s->x44);
-    fn_801cfc58(o, s->x38, self->x38 + s->x40);
+    Ent_USE_MARKER_init(o, loc, s->x44);
+    Entity_803301E8_set_x3c_x40(o, s->x38, self->x38 + s->x40);
     return o;
 }

@@ -45,7 +45,7 @@ struct Order : Entity {
     Character *owner;
 };
 extern "C" {
-void fn_800440ec(Character *, Order *, u8);     /* gives it the order */
+void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
 }
 /* vtable 0x8033b798 */
 struct OrderTrigger : Entity_8031B858 {
@@ -60,7 +60,7 @@ void OrderTrigger::Trigger(Entity *by) {
         if (c) {
             order->Reset();
             order->owner = c;
-            fn_800440ec(c, order, 1);
+            Character_SetOrder(c, order, 1);
             target = c;
         }
     }

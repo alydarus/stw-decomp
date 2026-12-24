@@ -28,8 +28,8 @@ void fn_80229b48(Item *, char *);
 void fn_801780bc(void *, char *);
 void Entity_set_enabled(void *, int);
 int Rng_range(char *, int, int);
-void fn_8006a8f0(World *, Item *, char *, int, int, int, int, u16, int);
-void fn_800666e8(Item *, Item *);
+void EntityManager_spawn_pickup(World *, Item *, char *, int, int, int, int, u16, int);
+void Entity_trigger_target(Item *, Item *);
 u8 fn_80229ae0(Item *);
 void fn_80066840(Item *);
 void fn_80229214__9Ent_CHESTFv(Item *o);
@@ -46,18 +46,18 @@ void fn_80229214__9Ent_CHESTFv(Item *o) {
             u8 done = 0;
             if (sda_m64c0 > 0) {
                 if (sda_m64c0 < 3 && Rng_range(sda_m6630, 0, sda_m64c0 - 1) == 0) {
-                    fn_8006a8f0(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
+                    EntityManager_spawn_pickup(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
                     done = 1;
                     sda_m64c0 = 0;
                 } else {
                     sda_m64c0--;
                 }
             }
-            if (!done) fn_8006a8f0(&D_8035b330, o, o->position, 14, 10, 0, 0, o->number, 0);
+            if (!done) EntityManager_spawn_pickup(&D_8035b330, o, o->position, 14, 10, 0, 0, o->number, 0);
         } else if (HasEffect(o)) {
-            fn_8006a8f0(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
+            EntityManager_spawn_pickup(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
         }
-        fn_800666e8(o, o);
+        Entity_trigger_target(o, o);
         if (fn_80229ae0(o)) {
             o->time = D_8035b330.time;
             fn_80066840(o);

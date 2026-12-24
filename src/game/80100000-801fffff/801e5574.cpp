@@ -28,7 +28,7 @@ struct Vec4 {
     float x, y, z, w;
     Vec4(float a, float b, float c) { float unset; x = a; y = b; z = c; w = unset; }
 };
-extern "C" void fn_801e5728(void);
+extern "C" void Rage_update_handler(void);
 struct Handler {
     int x0, x4;
     void (*run)(void);
@@ -37,7 +37,7 @@ struct Handler {
 };
 struct Screen : Handler {
     char x10[0x30];   /* object is 0x40 bytes: the next static starts at +0x98 */
-    Screen() : Handler(fn_801e5728) {}
+    Screen() : Handler(Rage_update_handler) {}
     virtual ~Screen();
 };
 /* shared header statics */

@@ -2,7 +2,7 @@
 /* Slot +0xc0 of the Character vtable 803164dc (installed by the constructor 8003fa74, character_generated.h). */
 #include "match/ctx.h"
 struct Character;
-u8 fn_80040bb0(struct Character *);
+u8 Character_IsFriendOfPlayer(struct Character *);
 int Character_vm48(struct Character *c) {
-    return fn_80040bb0(c) == 0;
+    return Character_IsFriendOfPlayer(c) == 0;
 }

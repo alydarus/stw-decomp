@@ -6,7 +6,7 @@ typedef struct { char p[0x14]; unsigned int x14; u8 b18; } O;
 extern G *D_80358f58[];
 extern u8 sda_m7304;
 extern u8 sda_m7eb0;
-extern void fn_800569bc(void *, int);
+extern void PlayerProgress_EnableWeapon(void *, int);
 void fn_80177a24(O *o) {
     G *g;
     o->b18 = 1;
@@ -17,16 +17,16 @@ void fn_80177a24(O *o) {
         sda_m7eb0 = 0;
         break;
     case 3:
-        fn_800569bc(g->xbc, 1);
+        PlayerProgress_EnableWeapon(g->xbc, 1);
         break;
     case 4:
-        fn_800569bc(g->xbc, 2);
+        PlayerProgress_EnableWeapon(g->xbc, 2);
         break;
     case 5:
-        fn_800569bc(g->xbc, 4);
+        PlayerProgress_EnableWeapon(g->xbc, 4);
         break;
     case 6:
-        fn_800569bc(g->xbc, 3);
+        PlayerProgress_EnableWeapon(g->xbc, 3);
         break;
     case 0:
         return;

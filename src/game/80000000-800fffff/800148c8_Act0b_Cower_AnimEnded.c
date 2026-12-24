@@ -11,7 +11,7 @@ void Act0b_Cower_AnimEnded(struct Act *a) {
         struct Owner *o = a->o;
         o->t1 = 0.0f;
         o->n = 0;
-        FUN_800abb38(&o->tm, &o->tm);
+        MatrixBlock_StartClip(&o->tm, &o->tm);
     } else {
         loop(a->o, Rng_range(&gRnd, 1, 2));
     }

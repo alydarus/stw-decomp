@@ -14,10 +14,10 @@ extern void fn_80210020(float, float, O *);
 extern void fn_8020fed8(O *, float);
 extern void Entity_set_enabled(void *, int);
 extern u8 fn_8020f668(void *, float);
-extern u8 neg_minus_one(void *, int);
-extern void fn_80194014(void *, int *, int);
+extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
+extern void SpriteEffectsManager_StopEffect(void *, int *, int);
 extern float Rng_float(void *);
-extern void fn_80197908(void *, V4 *, V3 *, M *, Fl *);
+extern void SpriteEffectsManager_StartMagicDust(void *, V4 *, V3 *, M *, Fl *);
 
 int fn_8020fb50(O *o, int unused, float dt) {
     switch (o->x4) {
@@ -65,7 +65,7 @@ int fn_8020fb50(O *o, int unused, float dt) {
         if (!fn_8020f668(o->x14, dt)) {
             o->x8 = 0.5f;
             o->x4 = 4;
-            if (neg_minus_one(sda_m6a54, o->xc)) fn_80194014(sda_m6a54, &o->xc, 1);
+            if (SpriteEffectsManager_IsValidHandle(sda_m6a54, o->xc)) SpriteEffectsManager_StopEffect(sda_m6a54, &o->xc, 1);
         }
         break;
     case 4:
@@ -97,7 +97,7 @@ int fn_8020fb50(O *o, int unused, float dt) {
             sc.x = 1.0f;
             sc.y = 1.0f;
             sc.z = 1.0f;
-            fn_80197908(sda_m6a54, &o->x1b48, &sc, m, &fl);
+            SpriteEffectsManager_StartMagicDust(sda_m6a54, &o->x1b48, &sc, m, &fl);
         }
         o->x10 = (float)o->x10 - dt;
     }

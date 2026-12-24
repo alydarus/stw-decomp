@@ -7,9 +7,9 @@ struct Tm { float now; float dt; int pad[2]; };
 extern Tm D_80360434;
 extern char D_8035b330[];
 extern char *sda13_m69c0;
-extern "C" void fn_8018072c(H *, void *);
-extern "C" void fn_80180b20(H *, void *);
-extern "C" void init_if_ready_b(H *, int, int);
+extern "C" void FxHandle_update(H *, void *);
+extern "C" void FxHandle_play(H *, void *);
+extern "C" void FxHandle_attach_by_id(H *, int, int);
 extern "C" void Entity_remove_from_update_list(void *);
 extern "C" void Entity_trigger_self(void *);
 extern "C" void Entity_set_enabled(void *, int);
@@ -22,7 +22,7 @@ struct T {
 };
 extern "C" void fn_8022ce64(T *t) {
     t->x70 = t->x70 + D_80360434.dt;
-    fn_8018072c(&t->h, t->x44);
+    FxHandle_update(&t->h, t->x44);
     if (t->x7c) {
         if (t->x70 >= 3.0f) {
             Entity_remove_from_update_list(t);
@@ -31,11 +31,11 @@ extern "C" void fn_8022ce64(T *t) {
             Entity_trigger_self(t);
         } else if (t->x78 == -1) {
             t->x78 = fn_80213198(sda13_m69c0 + 0x188, t->x44, 3, 0, 20.0f, 0.0f);
-            init_if_ready_b(&t->h, 0x3c, 0);
-            fn_80180b20(&t->h, t->x44);
+            FxHandle_attach_by_id(&t->h, 0x3c, 0);
+            FxHandle_play(&t->h, t->x44);
         }
     } else if (t->x70 >= (float)t->x54) {
-        fn_8018109c(&t->h);
+        FxHandle_stop(&t->h);
         Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x58), 0);
         Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x5c), 0);
         Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, t->x60), 0);

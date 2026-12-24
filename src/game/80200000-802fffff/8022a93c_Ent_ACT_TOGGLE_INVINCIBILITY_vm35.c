@@ -10,7 +10,7 @@ typedef struct S8022a93c {
     char p90[0x99 - 0x90];
     s8 x99;
 } S8022a93c;
-M2C_UNK fn_800611e0(s32, u8);
+M2C_UNK Flipbook_PlayOnce(s32, u8);
 M2C_UNK Entity_set_enabled(S8022a93c *, M2C_UNK);    /* Entity_set_enabled */
 M2C_UNK fn_8022b664(S8022a93c *);
 /* reads a little-endian word from the stream; returns the stream after it */
@@ -20,7 +20,7 @@ u8 *fn_8022a93c(S8022a93c *self, u8 *in) {
     self->x34 = self->x34 | (in[2] << 0x10);
     self->x34 = self->x34 | (in[3] << 0x18);
     if (self->x34 == 0) {
-        fn_800611e0(self->x8c, self->x68);
+        Flipbook_PlayOnce(self->x8c, self->x68);
         Entity_set_enabled(self, 0);
         fn_8022b664(self);
         self->x99 = 1;

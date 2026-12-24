@@ -7,8 +7,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
-void fn_8007b3ec(void *);
-void FUN_800abb38(void *, void *);
+void ActorAnimView_CaptureBlendPose(void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 struct Stats { char p0[0x2c]; float speed; };
 struct Mesh { char p0[0x108]; char effects[4]; };
@@ -38,7 +38,7 @@ struct Character {
     char p54c[0x5d0 - 0x54c];
     Bits flags5d0;
     void Loop(int m, float r) {
-        if (anim_flags.b0) fn_8007b3ec(timer);
+        if (anim_flags.b0) ActorAnimView_CaptureBlendPose(timer);
         motion = m;
         time = 0.0f;
         rate = r;
@@ -48,7 +48,7 @@ struct Character {
         loopEnd = frame + 2;
         float end = 0.05f * (float)loopEnd;
         loopTime = end - loopFrom;
-        FUN_800abb38(timer, timer);
+        MatrixBlock_StartClip(timer, timer);
     }
 };
 struct Activity {
@@ -75,13 +75,13 @@ struct Combat : Activity {
     Combat(Character *o, int id, int a, int b);
     Character *Target() const { return target; }
 };
-struct Activity_8002488c : Combat {
+struct Act20_Attack : Combat {
     Bits x70;
     int kind;
     u16 x78;
-    virtual ~Activity_8002488c();
+    virtual ~Act20_Attack();
     int Pick(int motion);
-    Activity_8002488c(Character *o, int a, int b, int motion, int k, int c);
+    Act20_Attack(Character *o, int a, int b, int motion, int k, int c);
 };
 struct Score {
     char p0[0x750];
@@ -94,11 +94,11 @@ extern char noise_8038d9e0[];
 extern Character *sda_m7708;
 extern "C" {
 void fn_800dfe1c(void *, Character *);
-void fn_800574e4(void *, int);
-void fn_8002a10c(void *, Character *);
+void ScoreCounters_AddEvent(void *, int);
+void CombatManager_PostAttacked(void *, Character *);
 }
 /* starts an attack with this motion */
-Activity_8002488c::Activity_8002488c(Character *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
+Act20_Attack::Act20_Attack(Character *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
     o->state30c.b1 = 1;
     first = motion;
     x70.b0 = 0;
@@ -125,7 +125,7 @@ Activity_8002488c::Activity_8002488c(Character *o, int a, int b, int motion, int
     if (target == sda_m7708) {
         score_80448bc0.x753.b0 = 1;
         score_80448bc0.attacks++;
-        fn_800574e4(Target()->mesh->effects, 6);
+        ScoreCounters_AddEvent(Target()->mesh->effects, 6);
     }
-    if (target && target->hand) fn_8002a10c(target->hand, o);
+    if (target && target->hand) CombatManager_PostAttacked(target->hand, o);
 }

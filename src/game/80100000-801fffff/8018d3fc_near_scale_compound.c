@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 /* when the character at +0x2c is nearer than 25: a step of 0.3 * its byte +0x350 (halved when +0x31a is
    negative) is added to the timer at +0x110 (which starts at the global value D_80360434 when negative);
-   once it stays below that value, the target at +0x30 -> +0x2c is taken and fn_8018d4f4 is called with 5 */
+   once it stays below that value, the target at +0x30 -> +0x2c is taken and GrabModule_SetState is called with 5 */
 typedef struct Target8018d3fc {
     u8 x0[6];
     u16 id;
@@ -31,7 +31,7 @@ typedef struct Obj8018d3fc {
     f32 timer;
 } Obj8018d3fc;
 extern char D_80360434[];
-void fn_8018d4f4(Obj8018d3fc *, int);
+void GrabModule_SetState(Obj8018d3fc *, int);
 void fn_8018d3fc(Obj8018d3fc *obj) {
     Char8018d3fc *chr = obj->chr;
     f32 step;
@@ -49,7 +49,7 @@ void fn_8018d3fc(Obj8018d3fc *obj) {
             if (target != 0) {
                 obj->targetId = target->id;
             }
-            fn_8018d4f4(obj, 5);
+            GrabModule_SetState(obj, 5);
         }
     }
 }

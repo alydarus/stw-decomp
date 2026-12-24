@@ -1,4 +1,4 @@
-/* 801c86a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__17Activity_8032FF00Fv */
+/* 801c86a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__20Actbf_ExplosiveDeathFv */
 //CPP
 #include "match/ctx.h"
 
@@ -38,7 +38,7 @@ struct Link {
         return alive;
     }
 };
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Activity {    /* destructor 0x80022bbc */
     Bits flags; u8 x1[3];
     Character *owner;
@@ -48,13 +48,13 @@ struct Activity {    /* destructor 0x80022bbc */
     virtual void AnimEnded() = 0;
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-struct Activity_8032FF00 : Activity {    /* vtable 0x8032FF00, constructor 0x801c7ef0 */
+struct Actbf_ExplosiveDeath : Activity {    /* vtable 0x8032FF00, constructor 0x801c7ef0 */
     char p10[0x24];
     Link sound;
     virtual void Update();    /* 0x801c9668 */
     virtual void AnimEnded();    /* 0x801c9b54 */
-    virtual ~Activity_8032FF00();
+    virtual ~Actbf_ExplosiveDeath();
 };
-Activity_8032FF00::~Activity_8032FF00() {
-    if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
+Actbf_ExplosiveDeath::~Actbf_ExplosiveDeath() {
+    if (sound.kind && sound.IsAlive()) FxHandle_stop(&sound);
 }

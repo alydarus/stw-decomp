@@ -4,8 +4,8 @@ extern char D_8030daf8[];
 extern char D_8033e328[];
 extern char D_80361bf8[];
 int EntityManager_find_text_database(void *, int);
-int fn_8007675c(char *, int, int);
-int __ct__10C_80332440Fccic(int, unsigned char, int, int, int);
+int TextManager_FindText(char *, int, int);
+int __ct__14Ent_HEALTH_BARFccic(int, unsigned char, int, int, int);
 int fn_80268b30(int, char *, char *, int, int);
 typedef struct { char p0[0x38]; int x38; int p3c; int x40; int p44; int x48; int x4c; int x50; } I25;
 typedef struct { char p0[0x3c]; int x3c; } O25;
@@ -20,7 +20,7 @@ int fn_8026d80c(O25 *o, I25 **pp)
     h = fn_80268b30(0x20, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (h) {
         pos = o->x3c + in->x48;
-        h = __ct__10C_80332440Fccic(h, in->x38, in->x4c, fn_8007675c(D_80361bf8, pos, EntityManager_find_text_database(o, in->x40)), fl);
+        h = __ct__14Ent_HEALTH_BARFccic(h, in->x38, in->x4c, TextManager_FindText(D_80361bf8, pos, EntityManager_find_text_database(o, in->x40)), fl);
     }
     return h;
 }

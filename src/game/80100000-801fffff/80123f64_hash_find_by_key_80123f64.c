@@ -9,24 +9,24 @@ typedef struct HashLookup {
     HashStr key;
 } HashLookup;
 u16 *fn_80008ab0(HashStr *);
-int fn_80008d00(HashStr *);
-u8 fn_80008ac0(HashStr *, HashEntry8 *);
+int WString_Length(HashStr *);
+u8 WString_Equals(HashStr *, HashEntry8 *);
 int fn_80123f64(HashLookup *p) {
     HashTable8 *t = p->table;
     u16 h[2]; u16 *data; s32 i; u32 j; u32 start; int *r;
     *(u32 *)h = 0;
     data = fn_80008ab0(&p->key);
-    for (i = (fn_80008d00(&p->key) & 0xffff) - 1; i >= 0; i--) {
+    for (i = (WString_Length(&p->key) & 0xffff) - 1; i >= 0; i--) {
         { u16 *q = &h[i & 1]; *q = *q + data[i]; }
     }
     start = *(u32 *)h % t->size;
     for (j = start; j < t->size; j++) {
-        if (fn_80008ac0(&p->key, &t->ents[j])) { r = &t->ents[j].value; goto out; }
-        if (fn_80008ac0(&t->empty, &t->ents[j])) { r = 0; goto out; }
+        if (WString_Equals(&p->key, &t->ents[j])) { r = &t->ents[j].value; goto out; }
+        if (WString_Equals(&t->empty, &t->ents[j])) { r = 0; goto out; }
     }
     for (j = 0; j < start; j++) {
-        if (fn_80008ac0(&p->key, &t->ents[j])) { r = &t->ents[j].value; goto out; }
-        if (fn_80008ac0(&t->empty, &t->ents[j])) { r = 0; goto out; }
+        if (WString_Equals(&p->key, &t->ents[j])) { r = &t->ents[j].value; goto out; }
+        if (WString_Equals(&t->empty, &t->ents[j])) { r = 0; goto out; }
     }
     r = 0;
 out:

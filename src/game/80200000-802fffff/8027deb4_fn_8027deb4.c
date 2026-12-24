@@ -1,10 +1,10 @@
 /* fn_8027deb4 @ 8027deb4  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review: GPT-6.1 Sol; fixes: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Rewritten from its structural twin 8019f998 (src/game/80100000-801fffff/8019f998.c), in the earlier public revision e42a817.
+ * Rewritten from its structural twin 8019f998 (src/game/80100000-801fffff/8019f998_FireballPool_StartAt.c), in the earlier public revision e42a817.
  * fn_8027df64 copies four floats from its second argument (lfs 0/4/8/0xc(r4)) to
  * +0..+0xc of the element and passes element+0x38, its second, third and fourth
  * arguments to fn_8027e064, which reads three floats through the third
  * (8027e1b0-8027e1c8), uses +0..+0x18 of element+0x38 and passes fourth+0xc to
- * inc_first (8027e194).
+ * PageTable_AddUse (8027e194).
  * Pool layout from its set-up function 8027d904: capacity +4, count +6, an array of item pointers at +0xc and the
  * object set up by 80199fd4 at +0x10 (named Host in the reviewed 80277158). Item +0x14 is the position in the
  * array, stored by 8027dde0. The result is the 12-byte Effect (type, id, system) of 80195584 and 801956f0. */

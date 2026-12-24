@@ -21,10 +21,10 @@ struct Target { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x320 - 0x20]
 struct Place { char p0[0x54]; float target_pos_x, target_pos_y, target_pos_z; };
 struct Figure { char p0[0x310]; int *stats; char p314[0x450 - 0x314]; char path[0x4fb - 0x450]; u8 has_goal; };
 struct Group { char p0[0x234]; u8 b234 : 1; u8 r234 : 7; char p235[0x23a - 0x235]; u8 r23a : 3; u8 b10 : 1; char p23b[0x564 - 0x23b]; void *ladder; char p568[4]; u8 r56c : 2; u8 b20 : 1; char p56d[0x5d1 - 0x56d]; u8 r5d1 : 2; u8 b20b : 1; };
-extern "C" u8 fn_8008cd7c(void *, Vec4 *, float);
+extern "C" u8 Path_Update(void *, Vec4 *, float);
 struct Mover {
     u8 Stopped() const { if (b10) return 1; return owner->has_goal; }
-    u8 Near(Vec4 *p, float r) const { if (b10) return 0; return fn_8008cd7c(owner->path, p, r); }
+    u8 Near(Vec4 *p, float r) const { if (b10) return 0; return Path_Update(owner->path, p, r); }
     char p0[0x24]; Figure *owner; char p28[4]; void *navigator; char p30[0x50 - 0x30]; Group *target; char p54[0x65 - 0x54]; u8 r65 : 6; u8 b02 : 1; u8 r65b : 1; u8 r66 : 2; u8 b20 : 1; u8 b10 : 1; u8 r66b : 4; char p67; float step_length; char p6c[4]; float radius; float near_dist; };
 struct Turner { char p0[0x50]; float yaw; char p54[0x30c - 0x54]; u8 b30c : 1; };
 struct Order { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual Vec4 *get(); };
@@ -45,9 +45,9 @@ double atan2(double, double);
 void fn_8013e3b4(Brain *, int, float);
 float Rng_float(void *);
 void fn_8013d990(Brain *);
-void fn_8008c880(void *, Vec4 *, int);
+void Path_MoveTo(void *, Vec4 *, int);
 void fn_80127174(void *);
-u8 fn_8008cd7c(void *, Vec4 *, float);
+u8 Path_Update(void *, Vec4 *, float);
 }
 typedef struct { int a, b; } RandomState;
 extern RandomState sda_m6630;
@@ -66,7 +66,7 @@ static inline u8 IsBusy(Body *p) {
     do { (SLOT) = &r_->slot[i_]; \
         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##L; } \
         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
-    fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL; \
+    Debug_Printf(MSG); fn_8007bb7c(); (SLOT) = NULL; \
     done_##L:
 #define POST(C, TYPE, L) \
     r_ = (struct Ring *)((C) + 8); \
@@ -88,7 +88,7 @@ static inline void SetGoal(Mover *x, Vec4 *p) {
                     return;
                 }
             }
-            if (g) fn_8008c880(x->owner->path, p, (int)(x->target));
+            if (g) Path_MoveTo(x->owner->path, p, (int)(x->target));
         }
     }
 }

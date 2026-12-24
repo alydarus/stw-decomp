@@ -1,7 +1,7 @@
 /* death_drop_pickups @ 80046b34  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5, GLM-5.3-Flash. Review and header edits by GPT-6.3 Astra)
    Rewrite of a machine-tuned match. With flag 0x40 of +0x239 and a nonzero kill_flag, try the character's
    drop. Unless its type is zero and chance >= 100, also try the player's drop. A further type-1 roll requires
-   no 1, 2 or 3 among the four bytes at +0x5b8 and a health sum below the limit. Always call fn_80046fa0.
+   no 1, 2 or 3 among the four bytes at +0x5b8 and a health sum below the limit. Always call Character_SpawnDeathDrops.
    - Local views of character_generated.h (kill_flag +0x237, flags239, Health +0x310), health_generated.h
      (stats +0, owner +4, signed hp +0xa) and battlestats_generated.h (DEATH_DROP_PICKUP +0x56..58).
    - Inferred Health getters for both sets of rolls. GC 80046b60..ba0 and 80046bc0..c08 follow the same stats
@@ -56,8 +56,8 @@ extern EntityManager D_8035b330;
 extern Rng sda_m6630;
 extern Character *sda_m7708;
 int Rng_int(Rng *r, int n);
-void fn_80046d04(Character *c, int type, u32 count);
-void fn_80046fa0(Character *c);
+void Character_AddDeathDrop(Character *c, int type, u32 count);
+void Character_SpawnDeathDrops(Character *c);
 void death_drop_pickups(Character *c);
 }
 
@@ -67,14 +67,14 @@ void death_drop_pickups(Character *c)
         if (c->health.drop_type() != 0) {
             u8 chance = c->health.drop_chance();
             if (chance == 100 || Rng_int(&sda_m6630, 100) <= chance)
-                fn_80046d04(c, c->health.drop_type(), c->health.drop_count());
+                Character_AddDeathDrop(c, c->health.drop_type(), c->health.drop_count());
         }
         if (c->health.drop_type() != 0 || c->health.drop_chance() < 100) {
             u8 ok, i;
             if (sda_m7708->health.drop_type() != 0) {
                 u8 chance = sda_m7708->health.drop_chance();
                 if (chance == 100 || Rng_int(&sda_m6630, 100) <= chance)
-                    fn_80046d04(c, sda_m7708->health.drop_type(), sda_m7708->health.drop_count());
+                    Character_AddDeathDrop(c, sda_m7708->health.drop_type(), sda_m7708->health.drop_count());
             }
             ok = 1;
             for (i = 0; i < 4; i++) {
@@ -87,9 +87,9 @@ void death_drop_pickups(Character *c)
                 u16 have = sda_m7708->health.hp + D_8035b330.pickup_health;
                 u16 limit = (f32)D_803c2e54.x2d1c;
                 if (have < limit && (u16)Rng_int(&sda_m6630, limit * 3 >> 1) > have)
-                    fn_80046d04(c, 1, sda_m7708->health.drop_count());
+                    Character_AddDeathDrop(c, 1, sda_m7708->health.drop_count());
             }
         }
     }
-    fn_80046fa0(c);
+    Character_SpawnDeathDrops(c);
 }

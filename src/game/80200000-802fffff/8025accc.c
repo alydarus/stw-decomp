@@ -28,8 +28,8 @@ typedef struct {
     Character *owner;
 } Activity;
 
-void fn_8007b3ec(ActorAnimView *);
-void FUN_800abb38(ActorAnimView *, ActorAnimView *);
+void ActorAnimView_CaptureBlendPose(ActorAnimView *);
+void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
 
 void fn_8025accc(Activity *activity)
 {
@@ -39,7 +39,7 @@ void fn_8025accc(Activity *activity)
         f32 loop_end;
 
         if (owner->anim.looping)
-            fn_8007b3ec(&owner->anim);
+            ActorAnimView_CaptureBlendPose(&owner->anim);
         owner->anim.clip_id = 0x1a;
         owner->anim.time = 0.0f;
         owner->anim.speed = 1.0f;
@@ -49,7 +49,7 @@ void fn_8025accc(Activity *activity)
         owner->anim.loop_end_frame = owner->anim.frame + 2;
         loop_end = 0.05f * owner->anim.loop_end_frame;
         owner->anim.loop_duration = loop_end - owner->anim.loop_start;
-        FUN_800abb38(&owner->anim, &owner->anim);
+        MatrixBlock_StartClip(&owner->anim, &owner->anim);
 
         activity->f6 = 1;
         activity->f5 = 1;
@@ -57,6 +57,6 @@ void fn_8025accc(Activity *activity)
     } else {
         owner->anim.time = 0.0f;
         owner->anim.frame = 0;
-        FUN_800abb38(&owner->anim, &owner->anim);
+        MatrixBlock_StartClip(&owner->anim, &owner->anim);
     }
 }

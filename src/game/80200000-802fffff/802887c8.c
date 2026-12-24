@@ -29,10 +29,10 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void add__1VFRC1E(M *, L *);
+extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void fn_80288dac(void *, void *, u8 *);
-extern void FUN_80192334(void *, int, V3 *);
+extern void PointCloud_Init(void *, int, V3 *);
 static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
 void fn_802887c8(O *o, u16 key, const Cfg *cfg) {
     u32 cnt;
@@ -67,7 +67,7 @@ void fn_802887c8(O *o, u16 key, const Cfg *cfg) {
     m.p = 0;
     l.a = o->x40;
     l.b = key * sda2_m2ae8.x4;
-    add__1VFRC1E(&m, &l);
+    Add__8NeedListFRC1E(&m, &l);
     Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x6 = 0;
     o->x4 = key;
@@ -101,21 +101,21 @@ void fn_802887c8(O *o, u16 key, const Cfg *cfg) {
         c.x = sda2_m2ad4;
         c.y = sda2_m2ad0;
         c.z = sda2_m2ad4;
-        FUN_80192334(&sda_m60c0, 1, &c);
+        PointCloud_Init(&sda_m60c0, 1, &c);
     }
     {
         V3 a;
         a.x = sda2_m2ad4;
         a.y = sda2_m2ad4;
         a.z = sda2_m2ad0;
-        FUN_80192334(&sda_m60b8, 1, &a);
+        PointCloud_Init(&sda_m60b8, 1, &a);
     }
     {
         V3 b;
         b.x = sda2_m2ad4;
         b.y = sda2_m2ad4;
         b.z = sda2_m2ad0;
-        FUN_80192334(&sda_m60b0, 1, &b);
+        PointCloud_Init(&sda_m60b0, 1, &b);
     }
     if (m.q) {
         del(m.q);

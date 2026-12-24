@@ -22,40 +22,40 @@ extern HudX *g_hud;                 // r13-0x7504
 struct StatG { unsigned char pad[0x740]; unsigned short hits_landed, blocked_enemy, blocked_player; unsigned char padA[2]; unsigned short hits_taken; unsigned char padB[0x752 - 0x74a]; unsigned char flags; };
 extern StatG g_sg;     // 0x80448bc0: player statistics (+0x740 hits landed, +0x742 blocked by enemy, +0x744 blocked by player, +0x748 hits taken, +0x752 flags)
 extern "C" bool Rage_is_active(void *power);
-extern "C" void fn_80040524(Character *c);
-extern "C" void fn_800404ac(Character *c);
+extern "C" void Character_RumbleLong(Character *c);
+extern "C" void Character_RumbleShort(Character *c);
 extern "C" void fn_8015e46c(Character *c, int id, int arg);
-extern "C" void fn_801cee08(Character *c);            // fn_801cee08
-extern "C" void fn_801cef68(Character *c);            // fn_801cef68
-extern "C" void fn_801ee2f0(void *power, Character *c);
+extern "C" void Speech_react_to_hit(Character *c);
+extern "C" void Speech_say_line5_if_near(Character *c);
+extern "C" void PowerState_record_hit(void *power, Character *c);
 extern "C" void fn_8015a234(Character *a, Character *b);
 extern "C" bool attack_comes_from_front(Character *victim, void *pt);
 extern "C" int Character_GetAttackDamage(Character *attacker, unsigned short *impact, unsigned char *deny, Character *victim);
-extern "C" void fn_80058058(void *score, int a, int dmg, int id, int b, int c, int d);
+extern "C" void Score_AddXp(void *score, int a, int dmg, int id, int b, int c, int d);
 extern "C" int ScaleDamageForDifficulty(Character *victim, Character *attacker, int dmg);
 extern "C" int hit_resolve_block(Character *victim, Character *attacker, void *pt, int *dmg, bool forced);
-extern "C" void fn_800574e4(void *t, int ev);
+extern "C" void ScoreCounters_AddEvent(void *t, int ev);
 extern "C" void fn_800a0288(Health *h);
-extern "C" void fn_801ede80(void *power, int hp);
+extern "C" void PowerState_add_hit_to_meter(void *power, int hp);
 extern "C" int character_peek_damage_result(Character *c, int dmg, Character *by);
-extern "C" void fn_801cf01c(Character *a);         // fn_801cf01c
+extern "C" void Speech_say_line6_if_near(Character *a);
 extern "C" void fn_8004a1ac(Character *c, bool killed);
-extern "C" void *fn_801f5454(Character *c);
+extern "C" void *Ent_CHARACTER_NAME_OVERRIDE_find(Character *c);
 extern "C" void fn_8016226c(void *tbl, void *buf, int type, int uid);
 extern "C" int fn_80049518(Character *c);
-extern "C" void fn_800ccd04(void *hud, int a, void *b, int c, int maxhp, int before, int after);
+extern "C" void HealthBars_QueueHit(void *hud, int a, void *b, int c, int maxhp, int before, int after);
 extern "C" void CountAttack__7TacticsFP9Character(Health *h, Character *a);
 extern "C" void Character_notify_ai_of_hit(Character *v, Character *a, int x);
 extern "C" void Health_break_shield(Health *h, int x);
-extern "C" void fn_80051cc4(Character *v, Character *a);
+extern "C" void Character_SpawnShieldDebris(Character *v, Character *a);
 extern "C" void Score_fatality(void *score, int exp, int maxhp);
-extern "C" void fn_801cebe0(Character *c);
-extern "C" bool fn_8004adf0(Character *c, int dmg, Character *by);
-extern "C" int fn_800468e0(Character *c, int dmg, Character *by, int force);
+extern "C" void Speech_react_to_kill(Character *c);
+extern "C" bool Character_TakeSimpleDamage(Character *c, int dmg, Character *by);
+extern "C" int Character_ApplyDamage(Character *c, int dmg, Character *by, int force);
 extern "C" void fn_80022860(void *act, Character *by);
 extern "C" void Activities_StartExplosiveDeath(void *act, Character *by, int a, int b);
-extern "C" void fn_80050680(Character *v, Character *a, bool killed, float dmg);
-extern "C" void fn_800525c0(Character *v, int impact, Character *a, float *p, int x);
+extern "C" void Character_SpawnHitEffects(Character *v, Character *a, bool killed, float dmg);
+extern "C" void Character_StartImpactReaction(Character *v, int impact, Character *a, float *p, int x);
 extern unsigned char D_803c1e58[];
 
 static inline bool IsImmune(Character *c) { return FB(c->flags5d0)->b10 || c->health.mode == 2 || c->health.mode == 4 || FB(c->flags233)->b80; }
@@ -74,8 +74,8 @@ static inline void ShowHit(Character *hit, Character *by) {
     if (!FB(hit->flags23a)->b02) {
         fn_8015e46c(hit, 0xf, -1);
         if (by) {
-            if (by == g_player) fn_801cee08(hit);
-            else fn_801cef68(by);
+            if (by == g_player) Speech_react_to_hit(hit);
+            else Speech_say_line5_if_near(by);
         }
     }
 }
@@ -84,9 +84,9 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
     if (self->power && Rage_is_active(self->power)) {
         bool shielded = FB(a->flags5d0)->b20 || PowerModeRuns(a);
         if (!shielded) {
-            if (self->char_type == 0) fn_80040524(self);
+            if (self->char_type == 0) Character_RumbleLong(self);
             ShowHit(a, self);
-            fn_801ee2f0(self->power, a);
+            PowerState_record_hit(self->power, a);
             fn_8015a234(a, self);
             return true;
         }
@@ -94,7 +94,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
     if (a->power && Rage_is_active(a->power)) {
         bool shielded = FB(self->flags5d0)->b20 || PowerModeRuns(self);
         if (!shielded) {
-            fn_801ee2f0(a->power, self);
+            PowerState_record_hit(a->power, self);
             ShowHit(self, a);
             fn_8015a234(a, self);
         }
@@ -152,11 +152,11 @@ ret0:
     if (rump > 1.0f && !front) {
         dmg = (int)((float)dmg * rump);
         if (a == g_player && self->char_type != 0x3f && self->char_type != 0x48)
-            fn_80058058(a->progress->score, 0, dmg, 0x2e, 0, 0, -1);
+            Score_AddXp(a->progress->score, 0, dmg, 0x2e, 0, 0, -1);
     }
     if (self->activity.id == 0x20 && front && self->health.attack_state == 2 && a == g_player
         && self->char_type != 0x3f && self->char_type != 0x48)
-        fn_80058058(a->progress->score, 0, dmg, 0x2d, 0, 0, -1);
+        Score_AddXp(a->progress->score, 0, dmg, 0x2d, 0, 0, -1);
     if (a->char_type == 0) {
         if (a->anim_id == 0x45 && ((PowerState *)a->power)->rage_mode) forced = true;
         if (a->weapon_kind == 2 && self->char_type != 0x34) forced = true;
@@ -168,10 +168,10 @@ ret0:
         if (hit_resolve_block(self, a, pt, &dmg, forced) == 0) {
             if (self->char_type == 0) {
                 FB(g_sg.flags)->b20 = 1; g_sg.blocked_player++;
-                fn_800574e4(self->progress->tracker, 5);
+                ScoreCounters_AddEvent(self->progress->tracker, 5);
             } else if (a->char_type == 0) {
                 FB(g_sg.flags)->b40 = 1; g_sg.blocked_enemy++;
-                fn_800574e4(a->progress->tracker, 2);
+                ScoreCounters_AddEvent(a->progress->tracker, 2);
             }
             return 0;
         }
@@ -181,8 +181,8 @@ ret0:
     int hp_before = self->health.hp;
     if (a->char_type == 0) {
         FB(g_sg.flags)->b80 = 1; g_sg.hits_landed++;
-        if (dmg > hp_before) fn_801ede80(g_player->power, hp_before);
-        else fn_801ede80(g_player->power, dmg);
+        if (dmg > hp_before) PowerState_add_hit_to_meter(g_player->power, hp_before);
+        else PowerState_add_hit_to_meter(g_player->power, dmg);
     }
     if (self->char_type == 0x3f || self->char_type == 0x48) {
         ((Order *)self->order_cur)->TakeHit(a, dmg, 0, 0);
@@ -193,11 +193,11 @@ ret0:
     if (!FB(self->flags23a)->b02) {
         if (!killed) {
             fn_8015e46c(self, 0xf, -1);
-            if (a) { if (a == g_player) fn_801cee08(self); else fn_801cef68(a); }
+            if (a) { if (a == g_player) Speech_react_to_hit(self); else Speech_say_line5_if_near(a); }
         } else {
             fn_8015e46c(self, 0x2b, -1);
             if (a) {
-                fn_801cf01c(a);
+                Speech_say_line6_if_near(a);
                 if (a->anim_id == 0x66) fn_8015e46c(self, 0x2f, -1);
                 else fn_8015e46c(self, 0x11, -1);
             } else fn_8015e46c(self, 0x11, -1);
@@ -206,10 +206,10 @@ ret0:
     if (a->char_type == 0) {
         ((Order *)self)->s46();
         fn_8004a1ac(self, killed);
-        void *shownName = fn_801f5454(self);
+        void *shownName = Ent_CHARACTER_NAME_OVERRIDE_find(self);
         unsigned char buf[0x100];
         if (!shownName) { fn_8016226c(D_803c1e58, buf, self->char_type, self->uid); shownName = buf; }
-        fn_800ccd04((char *)g_hud->data, ((SpawnedBy *)self)->spawner, shownName, fn_80049518(self), *(short *)&self->health.stats->max_health, hp_before, hp_after);
+        HealthBars_QueueHit((char *)g_hud->data, ((SpawnedBy *)self)->spawner, shownName, fn_80049518(self), *(short *)&self->health.stats->max_health, hp_before, hp_after);
     }
     bool can_react;
     bool immune;
@@ -225,7 +225,7 @@ ret0:
             unsigned br = FB(((StatsX *)self->health.stats)->flags_79)->b08;
             if (br && !FB(self->health.flags42)->b80) {
                 DamageShield(self, br, ms);
-                fn_80051cc4(self, a);
+                Character_SpawnShieldDebris(self, a);
             }
         }
     }
@@ -241,7 +241,7 @@ ret0:
     if (impact == 10) {
         if (!FB(((StatsX *)self->health.stats)->flags_7b)->b10) return 0;
         if (a->char_type == 0) {
-            fn_801cebe0(self);
+            Speech_react_to_kill(self);
             Score_fatality(a->progress->score, ((StatsX *)self->health.stats)->experience, *(short *)&self->health.stats->max_health);
         }
     }
@@ -255,27 +255,27 @@ react:
     immune = IsImmune(self);
     if (!immune && !can_react) {
         FB(self->flags235)->b04 = 1;
-        if (self->char_type == 0) fn_800404ac(self);
-        else if (a->char_type == 0) fn_800404ac(a);
+        if (self->char_type == 0) Character_RumbleShort(self);
+        else if (a->char_type == 0) Character_RumbleShort(a);
         CountAttack__7TacticsFP9Character(&self->health, a);
     }
-    if (a->char_type == 0) fn_800404ac(a);
-    else if (self->char_type == 0) fn_80040524(self);
+    if (a->char_type == 0) Character_RumbleShort(a);
+    else if (self->char_type == 0) Character_RumbleLong(self);
 after_react:
     if (FB(self->flags23a)->b02 && (!killed || FB(((StatsX *)self->health.stats)->flags_7a)->b02)) {
-        if (fn_8004adf0(self, dmg, a)) return 2;
+        if (Character_TakeSimpleDamage(self, dmg, a)) return 2;
         return 1;
     }
     if (self->char_type == 0x15 && self->anim_id == 0xc9
         && self->anim_time < 0.05f * (float)((AnimEnt *)((int *)((char *)self->skeleton + 0xc))[self->anim_id])->rise_frames) {
-        fn_800468e0(self, dmg, a, 0);
+        Character_ApplyDamage(self, dmg, a, 0);
         EndActivity(self);
         fn_80022860(&self->activity, a);
         { int r = 1; if (killed) r = 2; return r; }
     }
     StatsX *vs = (StatsX *)self->health.stats;
     if (((vs->flags_77 >> 4) & 3) && killed) {
-        fn_800468e0(self, dmg, a, 0);
+        Character_ApplyDamage(self, dmg, a, 0);
         if (!FB(self->flags234)->b40 && !FB(self->flags234)->b80 && self->activity.id != 0xbf) {
             EndActivity(self);
             Activities_StartExplosiveDeath(&self->activity, a, 0, 0);
@@ -288,13 +288,13 @@ after_react:
     }
     if (impact == 0xe) impact = 1;
     if (dmg != 0 && impact != 0xb) {
-        fn_800468e0(self, dmg, a, 0);
-        fn_80050680(self, a, killed, (float)dmg);
+        Character_ApplyDamage(self, dmg, a, 0);
+        Character_SpawnHitEffects(self, a, killed, (float)dmg);
     }
     if (impact != 9) {
         float p[4];
         p[0] = 0.0f; p[1] = 0.0f; p[2] = 0.0f;
-        fn_800525c0(self, impact, a, p, 0x23);
+        Character_StartImpactReaction(self, impact, a, p, 0x23);
     }
     if (self->char_type == 0) {
         if (!killed) {

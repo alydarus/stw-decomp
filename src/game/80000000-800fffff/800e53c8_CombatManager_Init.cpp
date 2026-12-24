@@ -1,0 +1,76 @@
+/* 800e53c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatManager_Init; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* CombatManager in w6_types.h and Character in character_generated.h name the owner, class, ring and module fields. GC 800e55f4 uses the pool at +0x620. */
+//CPP
+#include "match/ctx.h"
+
+/* Character::pool is a bump allocator: 0x81c bytes followed by the number of bytes in use (0xe3c = 0x620 + 0x81c); the limit
+   check compares with 0x81c (0x800e5428). */
+typedef unsigned char u8; typedef signed char s8;
+struct Module { virtual ~Module(); };
+extern "C" void Debug_Printf(const char *, ...);
+extern "C" char D_802f9958[];
+struct Arena {
+    char data[0x81c];
+    int used;
+    void *alloc(int size) {
+        int at = used;
+        used = at + size;
+        if (used >= (int)sizeof(data)) {
+            Debug_Printf(D_802f9958 + 0x172, used);
+            return 0;
+        }
+        return data + at;
+    }
+};
+struct Character {
+    char p0[0xc4];
+    int char_type;
+    char pc8[0x620 - 0xc8];
+    Arena pool;
+    Arena *arena() { return &pool; }
+};
+struct S { u8 x0, x1, x2; char p3; int x4; char p8[0x14 - 8]; };
+struct STab { S s[10]; S &at(int i) { return s[i]; } };
+struct CombatManager {
+    char p0[0x10];
+    STab x10;
+    char pd8[0xdc - 0xd8];
+    u8 ring_cursor, ring_live, ring_write;
+    char pdf[0xfc - 0xdf];
+    Character *owner; int char_class; Module *navigator; Module *steering;
+    void reset() {
+        ring_cursor = 0;
+        ring_live = 0;
+        ring_write = 0;
+        for (s8 i = 0; i < 10; i++) {
+            S &s = x10.at(i);
+            s.x4 = 1;
+            s.x0 = 1;
+            s.x1 = 0;
+            s.x2 = 0;
+        }
+    }
+};
+extern "C" {
+Module *fn_80125414(void *, CombatManager *, Character *);
+Module *fn_80134670(void *, CombatManager *, Character *, Module *);
+void CombatManager_DeleteModules(CombatManager *);
+void Build__13CombatManagerFv(CombatManager *);
+void CombatManager_Init(CombatManager *o, Character *e);
+}
+void CombatManager_Init(CombatManager *o, Character *e) {
+    void *p;
+    o->owner = e;
+    o->char_class = o->owner->char_type;
+    if (o->navigator) delete o->navigator;
+    p = e->arena()->alloc(0xd0);
+    if (p) p = fn_80125414(p, o, o->owner);
+    o->navigator = (Module *)p;
+    if (o->steering) delete o->steering;
+    p = e->arena()->alloc(0xc0);
+    if (p) p = fn_80134670(p, o, o->owner, o->navigator);
+    o->steering = (Module *)p;
+    CombatManager_DeleteModules(o);
+    Build__13CombatManagerFv(o);
+    o->reset();
+}

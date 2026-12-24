@@ -33,7 +33,7 @@ extern Alliances D_8038ca98;
 extern EntityManager D_8035b330;
 void Entity_trigger_self(Trigger *t);
 void Entity_remove_from_update_list(Trigger *t);
-int fn_800ab4c8(Alliances *a, u8 group);
+int AllianceGroups_GetCount(Alliances *a, u8 group);
 Entity *EntityManager_get_entity_mapped(EntityManager *m, int id);
 }
 
@@ -53,12 +53,12 @@ extern "C" void fn_80173628(Trigger *t)
         break;
     }
     case 1:
-        if (fn_800ab4c8(&D_8038ca98, t->arg) <= t->limit) fire(t);
+        if (AllianceGroups_GetCount(&D_8038ca98, t->arg) <= t->limit) fire(t);
         break;
     case 2: {
         u32 sum = 0;
         for (u8 i = 0; i < 0x13; i++) {
-            if ((1 << i) & D_8038ca98.mask[(u8)t->arg]) sum += fn_800ab4c8(&D_8038ca98, i);
+            if ((1 << i) & D_8038ca98.mask[(u8)t->arg]) sum += AllianceGroups_GetCount(&D_8038ca98, i);
         }
         if (sum <= t->limit) fire(t);
         break;

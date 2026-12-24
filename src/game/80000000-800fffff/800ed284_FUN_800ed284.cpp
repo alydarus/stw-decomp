@@ -12,7 +12,7 @@ struct Actor {
     Anim anim;
 };
 extern "C" void fn_8001e79c(Anim *, int);
-extern "C" void fn_8001fe58(Anim *, f32 heading, int);
+extern "C" void Activities_StartSteerBase_v2(Anim *, f32 heading, int);
 struct Walk {
     void Turn(Actor *actor, int kind, f32 heading);
 };
@@ -21,6 +21,6 @@ void Walk::Turn(Actor *actor, int kind, f32 heading) {
     if (heading > 9999.0f) {
         fn_8001e79c(&actor->anim, -1);
     } else if (actor->anim.x0_20) {
-        fn_8001fe58(&actor->anim, heading, kind);
+        Activities_StartSteerBase_v2(&actor->anim, heading, kind);
     }
 }

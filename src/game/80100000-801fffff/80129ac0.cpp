@@ -49,7 +49,7 @@ extern "C" {
 void fn_80129dd4(Guard *);
 void fn_80129c44(Guard *);
 void FUN_8012a0bc(Guard *, Vec4 *);
-float fn_800a026c(void *);
+float Tactics_GetFarthestDistSq(void *);
 void fn_80129ac0(Guard *g);
 }
 void fn_80129ac0(Guard *g) {
@@ -70,7 +70,7 @@ void fn_80129ac0(Guard *g) {
         }
         g->goalDistance = goalDistance;
         g->actor->distance = distance;
-        if (g->actor->hunting && distance > fn_800a026c(g->target->sight)) g->target->hunter = g->actor;
+        if (g->actor->hunting && distance > Tactics_GetFarthestDistSq(g->target->sight)) g->target->hunter = g->actor;
     }
     if (g->alarmed) {
         g->alarmTime += g->clock->elapsed;

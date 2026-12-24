@@ -23,12 +23,12 @@ struct Entity_8032CF1C : Entity_8031B858 {    /* vtable 0x8032CF1C */
     virtual void Trigger(Entity *who);
 };
 extern "C" {
-void fn_80066900(Entity *);
-u8 FUN_800669d8(Entity *);    /* enabled, with its parents */
+void Entity_toggle_active(Entity *);
+u8 Entity_is_enabled(Entity *);    /* enabled, with its parents */
 }
 void Entity_8032CF1C::Trigger(Entity *who) {
-    if (FUN_800669d8(this)) {
+    if (Entity_is_enabled(this)) {
         if (!active) f10();
-        fn_80066900(this);
+        Entity_toggle_active(this);
     }
 }

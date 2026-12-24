@@ -1,6 +1,6 @@
 extern "C" { void fn_8013e860(); void fn_8013e880(); void fn_8013e8a0(); void fn_8013e8c0(); void fn_8013e8e0();
 int sprintf(char *, const char *, ...);
-void *fn_8006a260(void *, char *, int);
+void *EntityManager_find_by_name(void *, char *, int);
 extern char D_8035B330[]; }
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -61,10 +61,10 @@ BeowulfTacticalModule::BeowulfTacticalModule(CombatManager *a, Character *b, int
     for (char i = 0; i < 5; i++) {
         int k = i + 1;
         sprintf(buf, "_POS_brazier_BW0%d", k);
-        arr94[i] = fn_8006a260(D_8035B330, buf, 1);
+        arr94[i] = EntityManager_find_by_name(D_8035B330, buf, 1);
         if (arr94[i]) {
             sprintf(buf, "_POS_brazier0%d", k);
-            arra8[i] = fn_8006a260(D_8035B330, buf, 0);
+            arra8[i] = EntityManager_find_by_name(D_8035B330, buf, 0);
             mbc = k;
         }
     }

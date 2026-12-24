@@ -54,7 +54,7 @@ struct Ent_REPOSITION_CHARACTER {
     f32 x5c;
 };
 extern "C" {
-void fn_800440ec(Character *, int, int);
+void Character_SetOrder(Character *, int, int);
 void Entity_trigger_self(Ent_REPOSITION_CHARACTER *);
 }
 /* the order ends: its owner goes on to the next one */
@@ -63,16 +63,16 @@ static inline void Finish(Ent_REPOSITION_CHARACTER *o) {
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b4 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
+    if (!o->order_flags.b6 && c->order == o) Character_SetOrder(c, c->order_default, 1);
 }
 extern char D_8035b330[];
 extern "C" {
-void fn_8001eb28(Activity *, Place *, f32);
+void Activities_StartMoveIntoPlace(Activity *, Place *, f32);
 Actor *EntityManager_get_entity_mapped(void *, int);
 }
 extern "C" void Ent_REPOSITION_CHARACTER_Think(Ent_REPOSITION_CHARACTER *o) {
     if (!o->entity) o->entity = EntityManager_get_entity_mapped(D_8035b330, o->target);
     o->owner->activity.Restart();
-    fn_8001eb28(&o->owner->activity, o->entity->v36(), o->x5c);
+    Activities_StartMoveIntoPlace(&o->owner->activity, o->entity->v36(), o->x5c);
     Finish(o);
 }

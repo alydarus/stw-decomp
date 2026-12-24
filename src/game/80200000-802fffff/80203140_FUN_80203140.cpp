@@ -12,7 +12,7 @@ struct Bolt { char p0[0x4c]; int x4c; u8 flags; s8 bone, otherBone; };
 struct Pattern { virtual void v08(); };
 /* bolts between the bones of one character; the pattern at +0x32c of the plasma effect (0x802012ac passes its address) */
 struct Pattern_32c : Pattern { Character *owner; u8 delay; };
-extern "C" void fn_800e288c(Highlight *);
+extern "C" void Highlight_StartFlash(Highlight *);
 extern "C" void fn_80203450(Pattern_32c *, s8 bone, s8 otherBone, Bolt *, u8 delay);
 extern "C" void fn_80203140(Pattern_32c *p, Character *owner, u8 delay, Bolt *bolt, u8 unused) {
     p->owner = owner;
@@ -25,5 +25,5 @@ extern "C" void fn_80203140(Pattern_32c *p, Character *owner, u8 delay, Bolt *bo
     fn_80203450(p, 15, 4, &bolt[5], p->delay);
     fn_80203450(p, 3, 4, &bolt[6], p->delay);
     fn_80203450(p, 6, 4, &bolt[7], p->delay);
-    fn_800e288c(&p->owner->highlight);
+    Highlight_StartFlash(&p->owner->highlight);
 }

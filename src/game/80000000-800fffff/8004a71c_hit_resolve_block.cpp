@@ -62,12 +62,12 @@ extern "C" {
 extern u8 sda_m7068[2];
 void Health_break_shield(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
-void fn_80051cc4(Ch *c, Ch *by);
-void fn_800519ac(Ch *c, Ch *by);
-void fn_80053ea4(Ai *ai, int on);
+void Character_SpawnShieldDebris(Ch *c, Ch *by);
+void Character_SpawnBlockSparks(Ch *c, Ch *by);
+void CombatManager_PostBlocked(Ai *ai, int on);
 void fn_80134e9c(void *steering, Ch *by, f32 k);
 void fn_80127128(void *navigator);
-void fn_80040524(Ch *c);
+void Character_RumbleLong(Ch *c);
 void Character_notify_ai_of_hit(Ch *c, Ch *by, int how);
 void fn_800210a4(Activity *a, Ch *by, int impact, int x);
 void fn_80020b5c(Activity *a, Ch *by, int level, int impact, int x);
@@ -109,12 +109,12 @@ extern "C" int hit_resolve_block(Ch *victim, Ch *by, void *at, int *dmg, bool fo
             bool imm = victim->f5d0.b10 || victim->health.mode == 2 || victim->health.mode == 3;
             if (!imm) {
                 hit_shield(victim, breakable, victim->health.stats->max_shield);
-                fn_80051cc4(victim, by);
+                Character_SpawnShieldDebris(victim, by);
             }
         }
         if (victim->char_type == 0xd) {
             Ai *ai;
-            fn_80053ea4(victim->ai, 1);
+            CombatManager_PostBlocked(victim->ai, 1);
             ai = victim->ai;
             if (ai->active && ai->owner->power == NULL) {
                 u8 *dbg = sda_m7068;
@@ -137,9 +137,9 @@ extern "C" int hit_resolve_block(Ch *victim, Ch *by, void *at, int *dmg, bool fo
                 if (by->activity.id == 0x24 || by->activity.id == 0x2e) d = *dmg;
                 else d = *dmg / 8;
                 hit_shield(victim, breakable, d);
-                fn_80051cc4(victim, by);
+                Character_SpawnShieldDebris(victim, by);
             }
-            fn_800519ac(victim, by);
+            Character_SpawnBlockSparks(victim, by);
             if ((!victim->f30c.b40 || by->activity.id == 0x24) && !victim->f235.b08) {
                 if (!victim->health.f42.b80) {
                     set_0812(&victim->activity);
@@ -156,16 +156,16 @@ extern "C" int hit_resolve_block(Ch *victim, Ch *by, void *at, int *dmg, bool fo
             Character_notify_ai_of_hit(victim, by, 0);
             return 0;
         }
-        if (victim->char_type == 0) fn_80040524(victim);
+        if (victim->char_type == 0) Character_RumbleLong(victim);
         break;
     }
     case 1:
         *dmg = 0;
-        fn_800519ac(victim, by);
+        Character_SpawnBlockSparks(victim, by);
         break;
     case 2:
         *dmg >>= 1;
-        if (*dmg == 0) fn_800519ac(victim, by);
+        if (*dmg == 0) Character_SpawnBlockSparks(victim, by);
         break;
     }
     return 1;

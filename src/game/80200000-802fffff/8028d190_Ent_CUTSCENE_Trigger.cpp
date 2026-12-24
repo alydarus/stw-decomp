@@ -24,7 +24,7 @@ struct Cutscene : Class_v803145bc {
 
 extern "C" {
 extern World D_80358f58;
-void fn_80043c9c(Character *, int);
+void Character_Freeze(Character *, int);
 void fn_80066840(Cutscene *);
 void fn_8028d50c(Cutscene *);
 void Ent_CUTSCENE_Trigger(Cutscene *self);
@@ -39,7 +39,7 @@ void Ent_CUTSCENE_Trigger(Cutscene *self) {
     if (World::Player()->flags233.b1 && !self->playing) return;
     if (!self->playing) {
         self->start_waiting = 1;
-        fn_80043c9c(World::Player(), 0);
+        Character_Freeze(World::Player(), 0);
         fn_80066840(self);
         self->vf120();
     } else {

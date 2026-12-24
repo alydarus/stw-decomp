@@ -107,7 +107,7 @@ struct T_8014bad4 {
 
 extern "C" {
 extern S_803c76ec D_803c76ec;
-S_node_801b89a0 *fn_801b89a0(S_803c76ec *, s32 *, f32 *, u8 *, u8 *);
+S_node_801b89a0 *Arrows_GetNext(S_803c76ec *, s32 *, f32 *, u8 *, u8 *);
 void fn_8014cbe8(S_8014cbe8 *);
 }
 
@@ -124,7 +124,7 @@ extern "C" void fn_8014bad4(T_8014bad4 *self, s8 idx, V4 *out) {
     do {
         f32 ang;
         u8 b1, b2;
-        S_node_801b89a0 *n = fn_801b89a0(&D_803c76ec, &iter, &ang, &b1, &b2);
+        S_node_801b89a0 *n = Arrows_GetNext(&D_803c76ec, &iter, &ang, &b1, &b2);
         if (!b2 && b1 && self->x2e3) {
             b1 = 0;
         }

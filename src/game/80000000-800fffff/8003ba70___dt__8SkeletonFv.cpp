@@ -19,7 +19,7 @@ struct Entry { int id; s16 clip; s16 x6; };
 struct Row { Entry *list[4]; };
 struct Pair;
 struct Cache { Pair **items; u8 *uses; };
-extern "C" void fn_8003d874(Cache *, s16);
+extern "C" void AnimDb_Release(Cache *, s16);
 extern "C" Row D_80336fc8[];
 extern "C" Cache sda_m7790;
 struct Body { f32 x, y, z, w; int x10; u8 x14; Body(); };
@@ -52,7 +52,7 @@ inline void Skeleton::Unload() {
         if (list) {
             for (i = 0; list[i].id != 0x184; i++) {
                 if (list[i].clip && !seen[list[i].id]) {
-                    fn_8003d874(&sda_m7790, list[i].clip);
+                    AnimDb_Release(&sda_m7790, list[i].clip);
                 }
                 seen[list[i].id] = true;
             }

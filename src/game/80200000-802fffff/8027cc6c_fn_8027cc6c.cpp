@@ -23,12 +23,12 @@ struct Q { char p0[8]; Blk *x8; Em *get(u32 h) { return x8[h >> 16].at(h & 0xfff
 struct R { char p0[0x14]; u16 key; };
 struct Particle { char p0[0x34]; Em *entry; Q *host; };
 
-extern "C" u32 FUN_8019a390(Q *q, u32 key);
-extern "C" void fn_8019a8f8(const R *t, u16 n, Rect8_8019a8f8 *out);
+extern "C" u32 SpriteStore_AllocSprite(Q *q, u32 key);
+extern "C" void SpriteSheet_GetFrameRect(const R *t, u16 n, Rect8_8019a8f8 *out);
 
 extern "C" void fn_8027cc6c(Particle *particle, Q *q, const R *r) {
     particle->host = q;
-    Em *e = q->get(FUN_8019a390(q, r->key));
-    fn_8019a8f8(r, 0, &e->buf->uv[e->idx]);
+    Em *e = q->get(SpriteStore_AllocSprite(q, r->key));
+    SpriteSheet_GetFrameRect(r, 0, &e->buf->uv[e->idx]);
     particle->entry = e;
 }

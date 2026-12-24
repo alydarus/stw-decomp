@@ -116,16 +116,16 @@ struct BIG { char d[0x106c]; char x106c[0x10]; };
 extern BIG D_8035a138;
 extern "C" {
 void fn_8028bbe0(void *, V4 *, f32);
-void fn_80065f54(void *, V4 *, V4 *, int, f32, f32);
+void FlashLight_Start(void *, V4 *, V4 *, int, f32, f32);
 int fn_80275374(void *, int, f32, O *, LC *);
 void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
 void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
 void fn_800dff4c(void *, f32 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 void fn_80200ee4(void *, O *);
-u8 FUN_800e0354(void *, V4 *, C3 *, int, int, f32, f32);
-u8 fn_801ab124(char *, V4 *);
-void fn_801958f0(void *, O *, int, V4 *, int, C3, int, int);
+u8 LightList_AddTemporary(void *, V4 *, C3 *, int, int, f32, f32);
+u8 Effects_IsNearCamera(char *, V4 *);
+void SpriteEffectsManager_StartBloodgush_801958f0(void *, O *, int, V4 *, int, C3, int, int);
 }
 static inline Mtx *getm(O *o, int j) {
     Mtx *m;
@@ -160,7 +160,7 @@ static inline s8 bidx(O *o) {
 }
 static inline C3 colOf(const O *p) { return p->stats->col; }
 static inline void spawn(O *o, int n, V4 *v, int k, C3 c, int f) {
-    if (fn_801ab124(g_world, &o->pos)) fn_801958f0(g_effects, o, n, v, k, c, f, 0);
+    if (Effects_IsNearCamera(g_world, &o->pos)) SpriteEffectsManager_StartBloodgush_801958f0(g_effects, o, n, v, k, c, f, 0);
 }
 extern "C" void fn_802830ec(T *t) {
     switch (t->o->weapon_kind) {
@@ -175,11 +175,11 @@ extern "C" void fn_802830ec(T *t) {
             {
                 static const C3 kc = {0x80, 0x80, 0xff};
                 C3 c = kc;
-                t->b48 = FUN_800e0354(D_8038d9e0, &a, &c, 0, 0, 6.0f, 0.0f);
+                t->b48 = LightList_AddTemporary(D_8038d9e0, &a, &c, 0, 0, 6.0f, 0.0f);
             }
             {
                 V4 c(200.0f, 200.0f, 250.0f, 128.0f);
-                fn_80065f54(D_8035a138.x106c, &a, &c, 0x1e, 15.0f, 1.5f);
+                FlashLight_Start(D_8035a138.x106c, &a, &c, 0x1e, 15.0f, 1.5f);
             }
         }
         break;

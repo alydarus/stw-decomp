@@ -35,10 +35,10 @@ extern W D_803a871c;
 extern char *sda_m69c0;
 extern u8 fn_80264810(V *);
 extern void fn_8015a14c(int, void *, int);
-extern void init_if_ready_b(void *, int, int);
-extern void fn_80180b20(Snd *, void *);
-extern void fn_8018109c(Snd *);
-extern void fn_8018072c(Snd *, void *);
+extern void FxHandle_attach_by_id(void *, int, int);
+extern void FxHandle_play(Snd *, void *);
+extern void FxHandle_stop(Snd *);
+extern void FxHandle_update(Snd *, void *);
 extern int fn_8021c5fc(void *, void *, int, int);
 extern void fn_8021c9ac(void *, int *);
 }
@@ -78,23 +78,23 @@ extern "C" void fn_80232ed8(O *o) {
             p.y += 2.5f;
             fn_8015a14c(0x33, &p, 0);
             if (o->s58.x4 == 0) {
-                init_if_ready_b(&o->s58, 0x34, 0);
+                FxHandle_attach_by_id(&o->s58, 0x34, 0);
             }
         } else {
             p.y += 3.0f;
             fn_8015a14c(0x35, &p, 0);
             if (o->s58.x4 == 0) {
-                init_if_ready_b(&o->s58, 0x36, 0);
+                FxHandle_attach_by_id(&o->s58, 0x36, 0);
             }
         }
         if (o->s58.x4 && !playing(&o->s58)) {
-            fn_80180b20(&o->s58, &p);
+            FxHandle_play(&o->s58, &p);
         }
         o->x50 = fn_8021c5fc(sda_m69c0 + 0x1e8, &p, o->x30, rnd(2.0f * ((f32)o->x54 / (f32)o->x56)));
     } else if (act && !nr) {
         fn_8021c9ac(sda_m69c0 + 0x1e8, &o->x50);
-        fn_8018109c(&o->s58);
+        FxHandle_stop(&o->s58);
     } else if (act && o->s58.x4) {
-        fn_8018072c(&o->s58, &o->pos);
+        FxHandle_update(&o->s58, &o->pos);
     }
 }

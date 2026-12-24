@@ -11,8 +11,8 @@ typedef struct Pool {
     Host host;
 } Pool;
 
-M2C_UNK fn_80199f00(Host *host);
+M2C_UNK SpriteStore_QueuePages(Host *host);
 
 void fn_8027ddbc(Pool *pool) {
-    fn_80199f00(&pool->host);
+    SpriteStore_QueuePages(&pool->host);
 }

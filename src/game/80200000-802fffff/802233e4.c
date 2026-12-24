@@ -88,16 +88,16 @@ extern void *sda_m6a54;
 extern char *sda_m69c0;
 extern void *sda_m7538;
 extern int sda_m6630;
-extern void fn_80197dd0(void *, V4 *, int);
+extern void SpriteEffectsManager_StartBang(void *, V4 *, int);
 extern void fn_80246d60(char *, V4 *, int);
-extern void fn_801975f0(void *, V4 *);
+extern void SpriteEffectsManager_StartDust_801975f0(void *, V4 *);
 extern void fn_800e0124(void *, V3 *, float);
 extern void fn_80211f30(char *, V3 *, f32);
 extern f32 Rng_float(void *);
-extern void fn_80196c1c(void *, V4 *, f32, f32);
-extern void fn_80196d2c(void *, V4 *, f32, f32);
+extern void SpriteEffectsManager_StartImpact_80196c1c(void *, V4 *, f32, f32);
+extern void SpriteEffectsManager_StartImpact_80196d2c(void *, V4 *, f32, f32);
 extern void fn_8021d4f4(char *, V4 *, int, int, int, V3 *);
-extern void fn_80071118(void *, V4 *, V4 *);
+extern void Grid_PutPointOnGround(void *, V4 *, V4 *);
 extern f32 fabsf_ptr(f32 *);
 extern int fn_80213198(char *, V4 *, int, int, f32, f32);
 inline static void Set3(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
@@ -147,14 +147,14 @@ void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
         case 2:
 
         case 3:
-            fn_80197dd0(sda_m6a54, (V4 *) p, 10);
+            SpriteEffectsManager_StartBang(sda_m6a54, (V4 *) p, 10);
             if (flag)
         {
             fn_80246d60(sda_m69c0, (V4 *) p, 2);
         }
 
         case 0:
-            fn_801975f0(sda_m6a54, (V4 *) p);
+            SpriteEffectsManager_StartDust_801975f0(sda_m6a54, (V4 *) p);
 
         case 1:
             { f32 h = 0.6666666865348816f; AddS((V3 *)&q, (const V3 *)p, 0.0f, h, 0.0f);
@@ -170,12 +170,12 @@ void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
             if (flag)
         {
             f32 t = (0.20000000298023224f * Rng_float(&sda_m6630)) + 0.4000000059604645f;
-            fn_80196c1c(sda_m6a54, (V4 *) p, 1.0f + Rng_float(&sda_m6630), t);
+            SpriteEffectsManager_StartImpact_80196c1c(sda_m6a54, (V4 *) p, 1.0f + Rng_float(&sda_m6630), t);
         }
         else
         {
             f32 t = (0.20000000298023224f * Rng_float(&sda_m6630)) + 0.4000000059604645f;
-            fn_80196d2c(sda_m6a54, (V4 *) p, 1.0f + Rng_float(&sda_m6630), t);
+            SpriteEffectsManager_StartImpact_80196d2c(sda_m6a54, (V4 *) p, 1.0f + Rng_float(&sda_m6630), t);
         }
             z.x = 0.0f;
             z.y = 0.0f;
@@ -185,7 +185,7 @@ void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
             w.x = p->x; w.y = p->y; w.z = p->z; w.w = p->w;
             w.y += 0.10000000149011612f;
         }
-            fn_80071118(sda_m7538, &w, &o);
+            Grid_PutPointOnGround(sda_m7538, &w, &o);
             f = w.y - p->y;
             if (fabsf_ptr(&f) < 0.5f)
         {

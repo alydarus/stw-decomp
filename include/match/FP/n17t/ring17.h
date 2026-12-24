@@ -13,7 +13,7 @@ struct Ring { struct Slot slot[10]; unsigned int pending; unsigned char pad[9]; 
     do { (SLOT) = &r_->slot[i_]; \
         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; } \
         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
-    fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = 0; \
+    Debug_Printf(MSG); fn_8007bb7c(); (SLOT) = 0; \
     done_##SLOT:
 #define RING_POSTM(MGR, TYPE, MSG, SLOT) \
     if ((*(unsigned int *)((MGR) + 0xD0)) & (TYPE)) { RING_REL(TYPE) } \
@@ -21,5 +21,5 @@ struct Ring { struct Slot slot[10]; unsigned int pending; unsigned char pad[9]; 
     do { (SLOT) = &r_->slot[i_]; \
         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; } \
         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
-    fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = 0; \
+    Debug_Printf(MSG); fn_8007bb7c(); (SLOT) = 0; \
     done_##SLOT:

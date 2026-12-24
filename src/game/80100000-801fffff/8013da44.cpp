@@ -65,8 +65,8 @@ typedef struct O {
 extern "C" {
 extern f32 D_804782E0[16];
 extern u8 attacker_in_front_of(Y *, void *, float);
-extern u8 fn_8003af04(A *, float *, float);
-extern void fn_8008cd7c(void *, float *, float);
+extern u8 Character_IsFacingPoint(A *, float *, float);
+extern void Path_Update(void *, float *, float);
 extern u8 fn_80066434(W *);
 extern float fabsf_ptr(float *);
 extern double atan2(double, double);
@@ -152,7 +152,7 @@ extern "C" u8 fn_8013da44(O *o) {
     {
         X *t = o->steering;
         if (flagged(t)) {
-            if (!o->steering->b10) fn_8008cd7c(t->owner->p0 + 0x450, &o->goal_pos_x, 0.1f);
+            if (!o->steering->b10) Path_Update(t->owner->p0 + 0x450, &o->goal_pos_x, 0.1f);
         } else {
             V4 *v = o->goal->get();
             o->goal_pos_x = v->x;
@@ -171,7 +171,7 @@ extern "C" u8 fn_8013da44(O *o) {
         Sq(&l1);
         diff = l1 - My_sqrtf(e2.x * e2.x + e2.y * e2.y + e2.z * e2.z);
     }
-    if (fn_8003af04(o->host, &o->goal_pos_x, 0.9f) && diff > -1.0f) return 0;
+    if (Character_IsFacingPoint(o->host, &o->goal_pos_x, 0.9f) && diff > -1.0f) return 0;
     {
         B *b = o->navigator;
         A *a = o->host;

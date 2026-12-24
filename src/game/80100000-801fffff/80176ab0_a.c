@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct T { char p[0x14]; int st; } T;
-void *fn_80066610(T *); void Entity_set_enabled(void *, int); unsigned char fn_80066434(void *);
+void *Entity_get_target(T *); void Entity_set_enabled(void *, int); unsigned char fn_80066434(void *);
 void fn_80176ab0(T *t) {
-  void *r = fn_80066610(t);
+  void *r = Entity_get_target(t);
   switch (t->st) {
   case 1: Entity_set_enabled(r, 1); break;
   case 0: Entity_set_enabled(r, 0); break;

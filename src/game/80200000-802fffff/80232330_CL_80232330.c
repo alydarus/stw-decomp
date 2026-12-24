@@ -10,13 +10,13 @@ typedef struct S80232330 {
     int xa4;
 } S80232330;
 extern char sda13_m70d8;
-void fn_800dc8c0(char *, int);
-void fn_800dc984(char *, int);
+void CollisionGroups_Disable(char *, int);
+void CollisionGroups_Enable(char *, int);
 void fn_80232330(S80232330 *t) {
     u32 i;
     for (i = 0; i < t->x78; i++) {
         *(u8 *)(t->xa4 + i) = *(u8 *)(t->x9c + i);
-        if (*(u8 *)(t->x9c + i)) fn_800dc8c0(&sda13_m70d8, t->x74 + i);
-        else fn_800dc984(&sda13_m70d8, t->x74 + i);
+        if (*(u8 *)(t->x9c + i)) CollisionGroups_Disable(&sda13_m70d8, t->x74 + i);
+        else CollisionGroups_Enable(&sda13_m70d8, t->x74 + i);
     }
 }

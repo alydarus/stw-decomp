@@ -20,7 +20,7 @@ void fn_8015aa6c(void);
 void fn_80066840(Ent_MOCAP_ENTITY *);
 Class_v80316cf0 *EntityManager_get_entity_mapped(void *, u32);
 void fn_8015a9b8(void);
-void fn_801aef80(void);
+void FileStream_CloseAll(void);
 void Entity_remove_from_update_list(Ent_MOCAP_ENTITY *);
 }
 extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
@@ -44,7 +44,7 @@ extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
             }
         }
         fn_8015a9b8();
-        fn_801aef80();
+        FileStream_CloseAll();
         if (t->effect) t->effect->v5();
         if (sda13_m6040 == t) sda13_m6040 = 0;
         t->b48.a0 = 0;

@@ -11,11 +11,11 @@ typedef struct O_800d1bfc {
 
 typedef struct Texts Texts;
 extern Texts D_80361BF8;
-void fn_800765fc(Texts *texts, int handle, u32 font);
+void TextManager_RemoveText(Texts *texts, int handle, u32 font);
 
 void fn_800d1dec(O_800d1bfc *o) {
-    fn_800765fc(&D_80361BF8, o->firstHandle, 0);
+    TextManager_RemoveText(&D_80361BF8, o->firstHandle, 0);
     o->firstHandle = -1;
-    fn_800765fc(&D_80361BF8, o->secondHandle, 0);
+    TextManager_RemoveText(&D_80361BF8, o->secondHandle, 0);
     o->secondHandle = -1;
 }

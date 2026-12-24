@@ -69,33 +69,33 @@ struct Hud {                        /* 0x800bdf20 */
     char p0[0xd0];
     Hud();
 };
-struct Part0d0 { char p0[0x44]; Part0d0(); };       /* 0x800c4ce8 */
-struct Part188 { char p0[0x3c]; Part188(); };       /* 0x800c248c */
+struct RingTimer { char p0[0x44]; RingTimer(); };       /* 0x800c4ce8 */
+struct PowerBars { char p0[0x3c]; PowerBars(); };       /* 0x800c248c */
 struct Part1c4 { char p0[0x34]; Part1c4(); };       /* 0x800c3190 */
 struct Part1f8 { char p0[0xab8]; Part1f8(); };      /* 0x800c65b4 */
-struct Partcbc { char p0[0x18]; Partcbc(); };       /* 0x800d1624 */
+struct OverlaySprites { char p0[0x18]; OverlaySprites(); };       /* 0x800d1624 */
 struct Partcd4 { char p0[0xdf4]; Partcd4(); };      /* 0x800caca8 */
 struct Messages { char p0[0x158]; Messages(); };    /* 0x800cd2f8 */
-struct Part1c20 { char p0[0x14]; Part1c20(); };     /* 0x800d0e98 */
-struct Part1c34 { char p0[0x10]; Part1c34(); };     /* 0x800d1324 */
-struct Part1c44 { char p0[0x10]; Part1c44(); };     /* 0x800c6084 */
+struct TextPair { char p0[0x14]; TextPair(); };     /* 0x800d0e98 */
+struct Banner { char p0[0x10]; Banner(); };     /* 0x800d1324 */
+struct RoundTimer { char p0[0x10]; RoundTimer(); };     /* 0x800c6084 */
 /* the screen shown over the game */
 struct UserInterface : Hud {
-    Part0d0 x0d0;
+    RingTimer x0d0;
     Gauge gauge[4];
     char p154[0x188 - 0x154];
-    Part188 x188;
+    PowerBars x188;
     Part1c4 x1c4;
     Part1f8 x1f8;
     u8 xcb0;
     char pcb1[7];
     int xcb8;
-    Partcbc xcbc;
+    OverlaySprites xcbc;
     Partcd4 xcd4;
     Messages x1ac8;
-    Part1c20 x1c20;
-    Part1c34 x1c34;
-    Part1c44 x1c44;
+    TextPair x1c20;
+    Banner x1c34;
+    RoundTimer x1c44;
     int x1c54;
     int x1c58;
     char p1c5c[8];
@@ -124,7 +124,7 @@ extern "C" {
 extern Game D_80365d8c;
 extern TextManager D_80361bf8;
 void TextManager_Init(TextManager *, int language);
-int fn_800766cc(TextManager *, TextDatabase *);
+int TextManager_AddDatabase(TextManager *, TextDatabase *);
 extern SlotTable D_803a314c;
 extern LoadLog D_803d843c;
 extern char D_80447ecc[], D_8038b774[], D_803a8210[], D_803c2e54[], D_803c6124[], D_803c1b50[], D_8038d280[], D_80358f58[],
@@ -136,55 +136,55 @@ extern UserInterface *sda_m7504;
 extern InGameMenu *sda_m7500;
 extern void *sda_m602c;
 extern int sda_m6ff8;
-void fn_80006e64();
+void LoadingBar_Init();
 void fn_8023e9d4(void *);
 int fn_8023ebc4(void *);
 void fn_80206090(Random *, int seed);
-void fn_8018c238(void *);
-void idx_800a90cc(void *);
+void LevelPak_LoadForPath(void *);
+void SpriteManager_Init(void *);
 void fn_80124ff0(void *);
 void fn_8016d204(void *);
-void fn_8006c0a8(Environment *);
+void Environment_load_collision(Environment *);
 void Font_CreateSpriteLists(Font *);
 void fn_801aecb4();
 void fn_801586a0();
 void fn_8015aba0();
-void fn_80187d0c();
-void fn_801efbec();
-void fn_8018a2b8(void *);
+void Sound_LoadLevel();
+void AnimStream_reset();
+void WeaponTrails_Init(void *);
 void fn_80161de8(void *);
-void fn_800da324(void *);
+void RigidBodies_Load(void *);
 void Environment_load_waypoint_indices(Environment *);
-void fn_80075524();
+void Waypoints_Load();
 void fn_80006ed4(int);
-void fn_8005b004(void *);
-void fn_80075b58();
+void ActiveCharacters_StartLevel(void *);
+void Waypoints_LoadLinks();
 void fn_802550a4(void *);
-void fn_801bcf2c(void *);
-void fn_801b9844(void *);
-void fn_801f6fc4(void *);
+void Burns_Reset(void *);
+void Projectiles_Reset(void *);
+void EffectSet_reset(void *);
 void fn_8015abc0();
 void fn_8015ac98();
 void fn_80146854(void *);
-void fn_800df2d4(void *);
+void SceneLighting_Init(void *);
 void EntityManager_start(void *);
 void EntityManager_send_queued_triggers(void *, void *);
-void idx_800ebffc(void *);
+void DebugMenu_Init(void *);
 void fn_8024ebfc();
 void fn_80268f30();
 void fn_8018c32c();
-void fn_8018c33c();
+void LevelPak_Close();
 void fn_801aefdc();
-void fn_800737e0(Level *);
+void Level_FinishLoad(Level *);
 }
 void Level::Load() {
-    fn_80006e64();
+    LoadingBar_Init();
     fn_8023e9d4(D_80447ecc);
     fn_80206090(&sda_m6630, fn_8023ebc4(D_80447ecc));
     D_803d843c.Mark("Start of level loading");
     D_803d843c.Mark("Hard reload checkpoint");
-    fn_8018c238(x24);
-    idx_800a90cc(D_8038b774);
+    LevelPak_LoadForPath(x24);
+    SpriteManager_Init(D_8038b774);
     D_803d843c.Mark("After sprite manager init");
     if (!reloaded) {
         fn_80124ff0(D_803a8210);
@@ -199,7 +199,7 @@ void Level::Load() {
         sda_m7504 = new UserInterface;
         D_803d843c.Mark("After loading UI");
     } else {
-        fn_8006c0a8(sda_m7538);
+        Environment_load_collision(sda_m7538);
         Font_CreateSpriteLists(D_80361bf8.font);
         reloaded = 0;
     }
@@ -208,36 +208,36 @@ void Level::Load() {
     fn_801aecb4();
     fn_801586a0();
     fn_8015aba0();
-    fn_80187d0c();
+    Sound_LoadLevel();
     D_803d843c.Mark("After loading level SFX");
-    fn_801efbec();
+    AnimStream_reset();
     D_803a314c.Reset();
-    fn_8018a2b8(D_803c6124);
+    WeaponTrails_Init(D_803c6124);
     fn_80161de8(D_803c1b50);
     D_803d843c.Mark("After setting up weapon trails");
-    fn_800da324(D_8038d280);
+    RigidBodies_Load(D_8038d280);
     D_803d843c.Mark("After initialising big anims");
-    fn_800766cc(&D_80361bf8, new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
+    TextManager_AddDatabase(&D_80361bf8, new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
     D_803d843c.Mark("After installing global text database");
     Environment_load_waypoint_indices(sda_m7538);
     D_803d843c.Mark("After initialising waypoint indices");
-    fn_80075524();
+    Waypoints_Load();
     D_803d843c.Mark("After initialising waypoints");
     fn_80006ed4(0x2222);
-    fn_8005b004(D_80358f58);
+    ActiveCharacters_StartLevel(D_80358f58);
     fn_80006ed4(0x8000);
     D_803d843c.Mark("After active characters initialised");
-    fn_80075b58();
+    Waypoints_LoadLinks();
     D_803d843c.Mark("After initialising entity-related waypoints");
     fn_802550a4(D_80448bc0);
     D_803d843c.Mark("After loading tutorial manager");
-    fn_801bcf2c(D_803c8678);
-    fn_801b9844(D_803c76ec);
-    fn_801f6fc4(D_803d5988);
+    Burns_Reset(D_803c8678);
+    Projectiles_Reset(D_803c76ec);
+    EffectSet_reset(D_803d5988);
     fn_8015abc0();
     fn_8015ac98();
     fn_80146854(D_803a871c);
-    fn_800df2d4(D_8038d9e0);
+    SceneLighting_Init(D_8038d9e0);
     EntityManager_start(D_8035b330);
     sda_m7504->Start();
     D_803d843c.Mark("After initialising UI");
@@ -245,13 +245,13 @@ void Level::Load() {
     D_803d843c.Mark("After initialising in-game menu");
     if (sda_m602c) EntityManager_send_queued_triggers(D_8035b330, sda_m602c);
     D_80365d8c.counter->loads++;
-    idx_800ebffc(D_803a64dc);
+    DebugMenu_Init(D_803a64dc);
     fn_8024ebfc();
     fn_80268f30();
     D_803d843c.Mark("After entire level loaded");
     D_803d843c.Finish();
     fn_8018c32c();
-    fn_8018c33c();
+    LevelPak_Close();
     fn_801aefdc();
-    fn_800737e0(this);
+    Level_FinishLoad(this);
 }

@@ -18,22 +18,22 @@ extern char D_8038d280[];
 extern char D_8035b330[];
 void *EntityManager_get_entity_mapped(void *, void *);
 void Entity_set_enabled(void *, u8);
-void fn_800d8e54(Q *, int);
-void fn_800d906c(Q *);
-void fn_800d9660(Q *);
+void RigidBody_Finish(Q *, int);
+void RigidBody_Pose(Q *);
+void RigidBody_Reset(Q *);
 void fn_8015f5b0(Lis **);
 }
 struct O {
     char p0[0x38]; void *x38; int x3c;
     void A() {
         Q *q = &(*(Q **)D_8038d280)[x3c];
-        fn_800d8e54(q, 1);
+        RigidBody_Finish(q, 1);
         q->x20 = (int)(q->x24 / 0.1f);
-        fn_800d906c(q);
+        RigidBody_Pose(q);
     }
     void B() {
         Q *q = &(*(Q **)D_8038d280)[x3c];
-        fn_800d9660(q);
+        RigidBody_Reset(q);
         q->x54 = 1;
         q->x55 = 1;
         fn_8015f5b0(&q->x8);

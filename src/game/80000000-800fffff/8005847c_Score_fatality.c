@@ -12,20 +12,20 @@ extern void *sda_m7504;
 extern int Score_scale(O *, int);
 extern int Score_unscale(O *, int);
 extern u32 Rng_range(void *, int, int);
-extern void fn_801cf390(u32);
-extern void fn_800bf40c(void *, int, int, int, u32, int, int, int);
+extern void Announcer_play_for_score(u32);
+extern void ScoreDisplay_Show(void *, int, int, int, u32, int, int, int);
 static inline void hit(O *o, int a, int b, u32 c, int d, int e, int f) {
     u32 lim;
     b = Score_scale(o, b);
     lim = o->grade * 25;
-    if (Rng_range(&sda_m6630, 0, 100) < lim) fn_801cf390(c);
+    if (Rng_range(&sda_m6630, 0, 100) < lim) Announcer_play_for_score(c);
     if (c == XP_BOW) c = o->grade + XP_BOW;
     if (c == XP_KILLS) c = o->grade + XP_KILLS;
     if (c == XP_HEAD_SHOT) c = o->grade + XP_HEAD_SHOT;
     if (c == XP_MASS_DEATH) c = o->grade + XP_MASS_DEATH;
     if (c == XP_FATALITIES) c = o->grade + XP_FATALITIES;
     if (c == XP_FAST_KILLS) c = o->grade + XP_FAST_KILLS;
-    fn_800bf40c(sda_m7504, a, b, f, c, d, e, 1);
+    ScoreDisplay_Show(sda_m7504, a, b, f, c, d, e, 1);
     o->total += b;
 }
 void Score_fatality(O *o, int experience, int max_health) {    /* the callers load r4 and r5 from the stats of the victim (8004b98c, 8004bec4, 80050614); not read here */

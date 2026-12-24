@@ -1,0 +1,19 @@
+/* 801e2698 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19SapperSpecialModuleFP13CombatManagerP6AICharP12TargetModuleP14SteeringHelper; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* constructor of the special module of the module set SAPPER (800e55f4). Its handlers are empty; the work is done by the task
+   at +0x44 (801e27d0, 801e2838), whose constructor takes the character. */
+//CPP
+#include "match/ctx.h"
+#include "match/boss_modules.h"
+
+extern "C" void fn_801e2d04(), fn_801e2d24(), fn_801e2d44(), fn_801e2d64();    /* the four handlers stored below */
+struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
+typedef void (*Handler)();
+struct M { Handler update_cb; int late_update_cb; Handler run_cb, release_cb, reset_cb; int module_index; M() { update_cb = fn_801e2d64; late_update_cb = 0; run_cb = fn_801e2d44; release_cb = fn_801e2d24; reset_cb = fn_801e2d04; module_index = 0x18; } };
+struct B_8031ccf0 : A_8031cd00, M {
+    int alt_id; int x24; CombatManager *manager; AIChar *host; TargetModule *navigator; SteeringHelper *steering; short priority; u8 x3a; AIChar *target; int x40;
+    B_8031ccf0(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
+    virtual ~B_8031ccf0();
+};
+struct S { S(AIChar *, AIChar *, TargetModule *, SteeringHelper *); };
+struct SapperSpecialModule : B_8031ccf0 { S s; SapperSpecialModule(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d); virtual ~SapperSpecialModule(); };
+SapperSpecialModule::SapperSpecialModule(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d), s(b, b, c, d) { priority = 0; }

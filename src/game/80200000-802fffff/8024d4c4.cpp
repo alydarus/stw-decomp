@@ -47,7 +47,7 @@ struct Em { Buf *buf; char p4[2]; u16 idx; };
 struct Pt { V3 v; unsigned int xc;
     Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); } };
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
-extern "C" void fn_8019a768(char *, Em *);
+extern "C" void PageTable_RemoveUse(char *, Em *);
 extern "C" u8 fn_8024d4c4(Pt *p, f32 damp, f32 k, f32 t, f32 dt, u8 flag, char *out) {
     if (p->xc & 0x80000000) {
         Em *e = p->em();
@@ -82,7 +82,7 @@ extern "C" u8 fn_8024d4c4(Pt *p, f32 damp, f32 k, f32 t, f32 dt, u8 flag, char *
                     ((int *)p->em()->buf)[p->em()->idx * 4 + 3] = -1;
                     p->xc &= 0x7fffffff;
                 }
-                fn_8019a768(out + 0xc, p->em());
+                PageTable_RemoveUse(out + 0xc, p->em());
                 return 0;
             }
         }

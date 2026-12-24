@@ -12,8 +12,8 @@ typedef struct {
     SpriteStore store;
 } ShrineEffects;
 
-void fn_80199f00(SpriteStore *store);
+void SpriteStore_QueuePages(SpriteStore *store);
 
 void fn_80225828(ShrineEffects *list) {
-    fn_80199f00(&list->store);
+    SpriteStore_QueuePages(&list->store);
 }

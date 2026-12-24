@@ -33,8 +33,8 @@ extern int sda_m743c;
 extern void fn_801bcf08(void);
 extern int fn_802c3060(void *, void (*)(void), int, int, int);
 extern void RenderState_apply(int);
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void fn_8020c2c0(void);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
@@ -51,11 +51,11 @@ extern void fn_8020a18c(Mesh *, M_801bcf08 *, u8);
 static inline void settex(int t) {
     if (sda_m744c != t) {
         if (sda_m744c) {
-            fn_8007d4b0(sda_m744c);
+            RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
         if (t) {
-            fn_8007df54(t);
+            RenderState_SetTextureStages(t);
             sda_m744c = t;
         }
     }

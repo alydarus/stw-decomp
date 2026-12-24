@@ -37,16 +37,16 @@ extern char D_80316CF0[];
 extern char D_8031B858[];
 extern char D_803301E8[];
 extern char D_80330458[];
-void fn_80049c74(List801d0c48 *);
-void fn_8006b834(Handle801d0c48 *);
+void PtrArray_Free_character_b(List801d0c48 *);
+void IndexArray_Free(Handle801d0c48 *);
 void fn_80268d78(Ent_TARGET_ACQUIRE_AREA *);
 static inline void Slot_dtor(Slot801d0c48 *slot) {
     if (slot != 0) {
         if (&slot->handle != 0) {
-            fn_8006b834(&slot->handle);
+            IndexArray_Free(&slot->handle);
         }
         if (&slot->list != 0) {
-            fn_80049c74(&slot->list);
+            PtrArray_Free_character_b(&slot->list);
         }
     }
 }
@@ -57,7 +57,7 @@ Ent_TARGET_ACQUIRE_AREA *Ent_TARGET_ACQUIRE_AREA_dtor(Ent_TARGET_ACQUIRE_AREA *o
         Slot_dtor(&obj->targets);
         if (&obj->characters != 0) {
             if (&obj->characters != 0) {
-                fn_80049c74(&obj->characters);
+                PtrArray_Free_character_b(&obj->characters);
             }
         }
         if (obj != 0) {

@@ -19,7 +19,7 @@ extern float sda_m66bc;
 extern E *sda_m66c0;
 extern double cos(double);
 extern double sin(double);
-extern void fn_800808b8(E *, void *);
+extern void DrawList_AddTransformed(E *, void *);
 void fn_801f73cc(void) {
     C4 c;
     E *e;
@@ -75,7 +75,7 @@ void fn_801f73cc(void) {
                 row2[k] += q->x5c * row3[k];
             }
             q->x10 = m;
-            fn_800808b8(q, q->xc);
+            DrawList_AddTransformed(q, q->xc);
         }
     }
 }

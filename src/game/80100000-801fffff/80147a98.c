@@ -88,8 +88,8 @@ typedef struct T {
 } T;
 
 extern char D_80358f58[];
-extern void fn_8005cf58(void *);
-extern void fn_8005cf34(void *);
+extern void ActiveCharacters_RumbleLong(void *);
+extern void ActiveCharacters_RumbleShort(void *);
 f32 fn_80147a98(T *t, f32 dt, V3 *pos)
 {
   f32 amplitude;
@@ -118,8 +118,8 @@ f32 fn_80147a98(T *t, f32 dt, V3 *pos)
       amplitude = 0.0f;
   }
   if (amplitude > 0.5f)
-    fn_8005cf58(D_80358f58);
+    ActiveCharacters_RumbleLong(D_80358f58);
   else if (amplitude > 0.1f)
-    fn_8005cf34(D_80358f58);
+    ActiveCharacters_RumbleShort(D_80358f58);
   return amplitude;
 }

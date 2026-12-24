@@ -1,7 +1,7 @@
 extern "C" {
-void fn_801e579c(void *);
+void Charge_init(void *);
 int sprintf(char *, const char *, ...);
-void *fn_8006a260(void *, char *, int);
+void *EntityManager_find_by_name(void *, char *, int);
 extern char D_8035B330[];
 }
 static const char *const pre_[] = {
@@ -33,7 +33,7 @@ struct V4 { float x, y, z, w; };
 struct Own { virtual const char *name(); char pad4[0x10]; V4 v14; char pad24[0xa0]; int c4; char pad_c8[0x248]; Sub *s310; };
 struct T { char pad[0x2c]; Own *own; char pad30[0x14]; V4 m44; float m54; char pad58[4]; float m5c, m60; char pad64[4]; short m68, m6a; int m6c; Bits f70; char pad71[3]; int m74; unsigned char m78; char pad79[3]; char sub7c[0x10]; float m8c, m90, m94, m98; float m9c; float ma0; Bits fa4; };
 extern "C" void fn_8024aa4c(T *t) {
-    fn_801e579c(t->sub7c);
+    Charge_init(t->sub7c);
     t->fa4.b6 = 1;
     if (t->own->c4 == 0x11) {
         t->m60 = 3.0f;
@@ -54,7 +54,7 @@ extern "C" void fn_8024aa4c(T *t) {
     for (i = 0; i < 20; i++) {
         char buf[0x30];
         sprintf(buf, "%s_m%d", t->own->name(), i + 1);
-        D_80448804[cnt] = fn_8006a260(D_8035B330, buf, 1);
+        D_80448804[cnt] = EntityManager_find_by_name(D_8035B330, buf, 1);
         if (D_80448804[cnt]) cnt++;
     }
     t->m78 = cnt;

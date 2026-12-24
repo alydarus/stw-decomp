@@ -26,13 +26,13 @@ extern u32 D_804575a0[];
 extern Menus *sda_m7500;
 extern Display *sda_m7504;
 void Hide__7DisplayFv(Display *);
-void fn_800db324(GameState *);
-void fn_800d8290(Menus *);
+void Objectives_FillMenu(GameState *);
+void PauseMenus_Open(Menus *);
 void fn_800dfb8c(Mission *);
-void fn_800bdd98(Display *);
+void Display_Show(Display *);
 void fn_800db564(GameState *);
-void fn_800e9b18(DebugMenu *);
-void fn_800d8450(Menus *);
+void DebugMenu_Close(DebugMenu *);
+void PauseMenus_Close(Menus *);
 void fn_800dfbe8(Mission *);
 }
 /* stops the game for the debug menu */
@@ -45,8 +45,8 @@ struct DebugPause {
     void Pause() {
         if (!paused) {
             Hide__7DisplayFv(sda_m7504);
-            fn_800db324(&D_8038d3c8);
-            fn_800d8290(sda_m7500);
+            Objectives_FillMenu(&D_8038d3c8);
+            PauseMenus_Open(sda_m7500);
             fn_800dfb8c(&D_8038d9e0);
             paused = 1;
         }
@@ -54,10 +54,10 @@ struct DebugPause {
     /* 0x800e832c */
     void Resume() {
         if (paused) {
-            if (!D_804575a0[0] && !D_8038d3c8.IsOver() && !D_803a64dc.toggleUI) fn_800bdd98(sda_m7504);
+            if (!D_804575a0[0] && !D_8038d3c8.IsOver() && !D_803a64dc.toggleUI) Display_Show(sda_m7504);
             fn_800db564(&D_8038d3c8);
-            fn_800e9b18(&D_803a64dc);
-            fn_800d8450(sda_m7500);
+            DebugMenu_Close(&D_803a64dc);
+            PauseMenus_Close(sda_m7500);
             fn_800dfbe8(&D_8038d9e0);
             paused = 0;
         }

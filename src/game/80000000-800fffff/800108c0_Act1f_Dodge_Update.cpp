@@ -6,7 +6,7 @@
  * Table 0x80316cf0 supplies slots +0x98 and +0xb0. The repeated +0xb0 call returns
  * the pointer whose +0xc4 field is loaded at 80010a0c. Calls to cos and sin are at
  * 8001096c and 80010978. The call at 80010a34 goes to 8008a36c. At 80010a84,
- * fn_8004918c receives the float in f1 and calls 8008a36c at 800491c8.
+ * Character_PathCheck receives the float in f1 and calls 8008a36c at 800491c8.
  * The callees use +0xb8 and +0xd0 of the record at object+0xe0.
  * ORIGINAL READS UNSET VALUE. At 800109c4, f31 supplies probe.w without an earlier
  * definition. On switch paths that leave next unset, 80010bcc or 80010ca8 stores r29.
@@ -82,14 +82,14 @@ struct T_4 {
 
 extern "C" {
 extern void *sda_m7538;
-void fn_8007b3ec(S_e0 *a);
-void FUN_800abb38(S_e0 *a, S_e0 *from);
+void ActorAnimView_CaptureBlendPose(S_e0 *a);
+void MatrixBlock_StartClip(S_e0 *a, S_e0 *from);
 double sin(double);
 double cos(double);
 double atan2(double, double);
-u8 fn_8008a36c(void *probe, int a, V *at, int b, int c, f32 h);
-int fn_8004918c(T_4 *w, int a, V *at, f32 h);
-u8 fn_800601dc(void *world, V *from, V *dir, int a, int b, f32 r);
+u8 Path_IsWalkBlocked(void *probe, int a, V *at, int b, int c, f32 h);
+int Character_PathCheck(T_4 *w, int a, V *at, f32 h);
+u8 Grid_SegmentIsBlocked(void *world, V *from, V *dir, int a, int b, f32 r);
 }
 extern f32 sda_m751c;
 
@@ -123,7 +123,7 @@ static inline void set_x50(T_4 *w, f32 v)
 static inline void update_xe0(T_4 *w, int id, f32 rate)
 {
     if (w->anim.flags.bit0)
-        fn_8007b3ec(&w->anim);
+        ActorAnimView_CaptureBlendPose(&w->anim);
     w->anim.clip_id = id;
     w->anim.time = 0.0f;
     w->anim.speed = rate;
@@ -135,7 +135,7 @@ static inline void update_xe0(T_4 *w, int id, f32 rate)
         f32 end = 0.05f * (f32)w->anim.loop_end_frame;
         w->anim.loop_duration = end - w->anim.loop_start;
     }
-    FUN_800abb38(&w->anim, &w->anim);
+    MatrixBlock_StartClip(&w->anim, &w->anim);
 }
 
 struct O_800108c0 {
@@ -182,16 +182,16 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             }
             probe = activity->x4->pos + d;
             if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((T_4 *)activity->x24->vf0b0())->char_type == 0) {
-                if (fn_8008a36c(activity->x4->path, 0, &probe, -2, 1, activity->x4->radius)) {
+                if (Path_IsWalkBlocked(activity->x4->path, 0, &probe, -2, 1, activity->x4->radius)) {
                     res = 1;
                     repeat = 1;
                 } else {
                     res = 0;
                 }
             } else if (d.x * d.x + d.z * d.z < 25.0f) {
-                res = fn_8004918c(activity->x4, 0, &probe, activity->x4->radius);
+                res = Character_PathCheck(activity->x4, 0, &probe, activity->x4->radius);
             } else {
-                if (fn_800601dc(sda_m7538, &activity->x4->pos, &d, 2, 0, 0.0f))
+                if (Grid_SegmentIsBlocked(sda_m7538, &activity->x4->pos, &d, 2, 0, 0.0f))
                     res = 1;
                 else
                     res = 0;

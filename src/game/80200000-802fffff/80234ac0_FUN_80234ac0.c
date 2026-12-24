@@ -9,9 +9,9 @@ typedef struct S80234ac0 {
     s32 x38;
 } S80234ac0;
 extern s32 sda13_m6a54;
-s32 fn_80192a08(s32, char *, s32, s32);
+s32 SpriteEffectsManager_PrepareMidFlow(s32, char *, s32, s32);
 
 void fn_80234ac0(S80234ac0 *arg0, s32 arg1) {
     arg0->x28 = arg1;
-    arg0->x2c = fn_80192a08(sda13_m6a54, arg0->x18, arg0->x28, arg0->x38);
+    arg0->x2c = SpriteEffectsManager_PrepareMidFlow(sda13_m6a54, arg0->x18, arg0->x28, arg0->x38);
 }

@@ -14,16 +14,16 @@ struct Anim { Bits x0; char p1[7]; int x8; };
 struct O;
 struct Unit { char p0[0x1b0]; Bits anim_flags; char p1b1[0x88]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x2e4]; O *order_cur; char p540[0x14]; int order_default; };
 struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int new_char_type; };
-extern "C" void fn_800440ec(Unit *, int, int);
+extern "C" void Character_SetOrder(Unit *, int, int);
 extern "C" void Entity_trigger_self(O *);
 extern "C" void fn_8001e73c(Anim *);
-extern "C" void fn_800494d0(Unit *, int, int);
+extern "C" void Character_ChangeType(Unit *, int, int);
 static inline void Finish(O *o) {
     o->order_flags.b6 = 0;
     Unit *u = o->owner;
     if (o->squad_filter) u->flags239.b4 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && u->order_cur == o) fn_800440ec(u, u->order_default, 1);
+    if (!o->order_flags.b6 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
 extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(O *o) {
     Unit *u = o->owner;
@@ -32,7 +32,7 @@ extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(O *o) {
         if (anim->x8 != 2) {
             fn_8001e73c(anim);
         } else if (!u->anim_flags.b7) {
-            fn_800494d0(u, o->new_char_type, 1);
+            Character_ChangeType(u, o->new_char_type, 1);
             Finish(o);
         }
     }

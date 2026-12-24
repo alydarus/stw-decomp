@@ -42,7 +42,7 @@ struct A { C *b; A(const char *s); };
 struct G { ~G(); };
 struct WStr;
 extern H gz, gc0;
-extern "C" void fn_80007d68(WStr *, const char *);
+extern "C" WStr *fn_80007d68(WStr *, const char *);
 extern "C" void __ct__10UNI_STRINGFPCUsUs(WStr *, u16 *, u16);
 extern "C" u32 sda_m7fe8;
 extern "C" u16 *sda_m786c;

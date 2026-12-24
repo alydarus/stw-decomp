@@ -11,10 +11,10 @@ typedef struct { char p[0x213]; u8 x213; char p214[0x2ec - 0x214]; C *x2ec[8]; v
 typedef struct { char p[0x58]; int x58; u8 x5c; } O;
 typedef struct { void *p; } WP;
 extern char D_80358f58[], D_803a871c[], D_8035b330[];
-extern u8 FUN_800669d8(O *);
+extern u8 Entity_is_enabled(O *);
 extern Q *fn_80155e18(void);
 extern u8 fn_8014caf4(void *);
-extern void fn_8005cf58(void *);
+extern void ActiveCharacters_RumbleLong(void *);
 extern void fn_801472a8(void *, int);
 extern void EntityManager_trigger(void *, int, int);
 static inline u8 isk(int k) {
@@ -39,7 +39,7 @@ void fn_8014c514(O *o, A *a) {
     u8 r;
     B *b;
     C *c;
-    if (!FUN_800669d8(o)) return;
+    if (!Entity_is_enabled(o)) return;
     if (a == 0) return;
     if (o->x5c >= 5) return;
     if (a == 0) return;
@@ -59,7 +59,7 @@ void fn_8014c514(O *o, A *a) {
             else {
                 s8 i = find(q, c);
                 if (fn_8014caf4(((WP *)q->x30c)[i].p)) {
-                    fn_8005cf58(D_80358f58);
+                    ActiveCharacters_RumbleLong(D_80358f58);
                     fn_801472a8(D_803a871c, 3);
                     r = 1;
                 } else r = 0;

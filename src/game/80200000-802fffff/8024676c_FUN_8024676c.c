@@ -17,8 +17,8 @@ typedef struct List {
     Entry **active;
 } List;
 extern void *sda13_m6a54; /* effect table */
-u8 neg_minus_one(void *, int);
-void fn_80194014(void *, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void (*)(void));
 void fn_80246d20(void);
@@ -28,8 +28,8 @@ void fn_8024676c(List *list) {
     int i;
     for (i = zero; i < list->count; i++) {
         e = list->active[i];
-        if (neg_minus_one(sda13_m6a54, e->effect) != 0) {
-            fn_80194014(sda13_m6a54, &e->effect, 1);
+        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->effect) != 0) {
+            SpriteEffectsManager_StopEffect(sda13_m6a54, &e->effect, 1);
         }
         e->character = (void *)zero;
     }

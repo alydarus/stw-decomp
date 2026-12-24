@@ -24,8 +24,8 @@ extern "C" {
 extern Screen *sda_m74e0;
 extern Game D_80365d8c;
 extern Clock D_80360434;
-void fn_80005d34(Game *, int mode);     /* sets the video mode, 1 is 60 Hz */
-void fn_80072fc8(Clock *, int mode);    /* sets the frame rate */
+void Video_SetEuRgb60(Game *, int mode);     /* sets the video mode, 1 is 60 Hz */
+void Video_SetFrameRate(Clock *, int mode);    /* sets the frame rate */
 }
 struct IntTvSystem : FakeInt {
     virtual void Set(u8 v);
@@ -34,12 +34,12 @@ void IntTvSystem::Set(u8 v) {
     switch (v) {
     case 1:
         sda_m74e0->scaleY = 1.0f;
-        fn_80005d34(&D_80365d8c, 1);
-        fn_80072fc8(&D_80360434, 1);
+        Video_SetEuRgb60(&D_80365d8c, 1);
+        Video_SetFrameRate(&D_80360434, 1);
         break;
     case 0:
-        fn_80005d34(&D_80365d8c, 0);
-        fn_80072fc8(&D_80360434, 0);
+        Video_SetEuRgb60(&D_80365d8c, 0);
+        Video_SetFrameRate(&D_80360434, 0);
         sda_m74e0->scaleY = 1.0f;
         break;
     }

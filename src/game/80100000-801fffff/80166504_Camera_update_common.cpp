@@ -10,7 +10,7 @@ struct Cam {
 extern u8 D_803A64DC[];
 extern "C" f32 *fn_80163bd8(A *);
 extern "C" void fn_80166678();
-extern "C" void fn_801f279c(B *);
+extern "C" void LeashEye_draw_debug(B *);
 extern "C" void fn_80166504(Cam *t) {
     V4 sp8;
     t->a->v0();
@@ -51,6 +51,6 @@ extern "C" void fn_80166504(Cam *t) {
     }
     fn_80166678();
     if (t->mode == 5) {
-        fn_801f279c(t->b);
+        LeashEye_draw_debug(t->b);
     }
 }

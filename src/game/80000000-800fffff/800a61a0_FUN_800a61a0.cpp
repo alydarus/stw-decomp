@@ -13,7 +13,7 @@ struct Character {
     char p0[0xe0];
     AnimPlayer anim;
 };
-extern "C" int fn_800495f0(Character *, int);
+extern "C" int Character_SetHeldMissile(Character *, int);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 struct Activity {
     Bits flags; u8 x1[3];
@@ -30,5 +30,5 @@ struct Activity_8031BBD0 : Activity {    /* vtable 0x8031BBD0 */
 };
 void Activity_8031BBD0::Update() {
     static f32 readyTime = FrameTime(10);    /* 0.5, set on the first call */
-    if (owner->anim.id == 222 && owner->anim.time > readyTime) fn_800495f0(owner, 8);
+    if (owner->anim.id == 222 && owner->anim.time > readyTime) Character_SetHeldMissile(owner, 8);
 }

@@ -1,0 +1,14 @@
+/* Frontend_ctor @ 800ee5a4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Constructor of a level (800de878): base class 800f43e4, then its own table. */
+#include "match/ctx.h"
+
+typedef struct Level { char *vtable; char p4[0xa8 - 4]; int xa8; } Level;    /* 800de878 */
+extern char D_80323238[];
+void fn_800f43e4(Level *);
+
+Level *Frontend_ctor(Level *level) {
+    fn_800f43e4(level);
+    level->vtable = D_80323238;
+    level->xa8 = 0;
+    return level;
+}

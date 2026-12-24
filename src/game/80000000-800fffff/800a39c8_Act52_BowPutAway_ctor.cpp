@@ -1,0 +1,49 @@
+/* 800a39c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__16Act52_BowPutAwayFP9Character; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* character_generated.h gives the animation player at +0xe0 and frame/time/rate at +0x194..19c. anim_player.h identifies loop start, duration and end frame. GC 800abb38 reads the clip id at player +0xcc. */
+//CPP
+#include "match/ctx.h"
+
+/* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
+   lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
+struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct Tm { char d[0x10]; };
+struct Character {
+    char p0[0xe0];
+    Tm tm;
+    char pf0[0x194 - 0xf0];
+    int anim_frame;
+    float anim_time, anim_rate, loop_start, loop_duration;
+    int anim_frame_end, anim_id;
+    B8 anim_flags;
+    char p1b1[0x30c - 0x1b1];
+    B8 state30c;
+};
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
+struct Activity {
+    unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
+    Character *owner; int id;
+    virtual void d0(); virtual ~Activity();
+    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+};
+static inline void loop(Character *o, int id) {
+    if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->tm);
+    o->anim_id = id;
+    o->anim_time = 0.0f;
+    o->anim_rate = 1.0f;
+    o->anim_frame = (int)(o->anim_time / 0.05f);
+    o->anim_flags.b0 = 1;
+    o->loop_start = o->anim_time;
+    o->anim_frame_end = o->anim_frame + 2;
+    { float e = 0.05f * (float)o->anim_frame_end; o->loop_duration = e - o->loop_start; }
+    MatrixBlock_StartClip(&o->tm, &o->tm);
+}
+
+struct M1 : Activity { M1(Character *o, int i) : Activity(o, i) {} virtual ~M1(); virtual void d1(); };
+struct Act52_BowPutAway : M1 { Act52_BowPutAway(Character *o); virtual ~Act52_BowPutAway(); virtual void d2(); };
+Act52_BowPutAway::Act52_BowPutAway(Character *o) : M1(o, 0x52) {
+    o->state30c.b5 = 1;
+    f1 = 0;
+    f2 = 0;
+    loop(o, 0x6e);
+}

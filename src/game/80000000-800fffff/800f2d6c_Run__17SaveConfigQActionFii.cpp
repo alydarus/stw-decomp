@@ -25,9 +25,9 @@ struct Profile;
 typedef void (*CardDone)(int result);
 extern "C" {
 extern Profile D_803a7ed0;
-void fn_800f1e80(Screen *);    /* Screen to profile */
-void fn_800f30f8(int result);
-void fn_801ad608(Profile *, CardDone);
+void Frontend_ReadOptions(Screen *);    /* Screen to profile */
+void MemoryCard_ActionDone(int result);
+void MemoryCard_SaveConfig(Profile *, CardDone);
 }
 static inline void Wait(Action *action, int a, int b) {
     sda_m74e0->answer = action;
@@ -42,6 +42,6 @@ struct SaveConfigQAction : Action {
 };
 void SaveConfigQAction::Run(int a, int b) {
     Wait(next, a, b);
-    fn_800f1e80(sda_m74e0);
-    fn_801ad608(&D_803a7ed0, fn_800f30f8);
+    Frontend_ReadOptions(sda_m74e0);
+    MemoryCard_SaveConfig(&D_803a7ed0, MemoryCard_ActionDone);
 }

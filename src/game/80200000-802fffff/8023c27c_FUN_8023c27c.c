@@ -9,7 +9,7 @@ typedef struct Key {
     s32 list;
 } Key;
 
-void fn_800808b8(const Key *key, void *data);
+void DrawList_AddTransformed(const Key *key, void *data);
 
 typedef struct {
     u8 pad0[0x18];
@@ -21,5 +21,5 @@ typedef struct {
 
 void fn_8023c27c(Entry_8023c4e0 *entry)
 {
-    fn_800808b8(&entry->key, entry->colour);
+    DrawList_AddTransformed(&entry->key, entry->colour);
 }

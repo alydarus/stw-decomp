@@ -25,12 +25,12 @@ struct Plane {
     bool hit(const V4 &q, const V4 &d, V4 *out, f32 off) const;
 };
 extern "C" char D_802fdc60[];
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 inline bool Plane::hit(const V4 &q, const V4 &d, V4 *out, f32 off) const
 {
     f32 den = n.dot(d);
     if (0.0f == den) {
-        fn_8007bad8(D_802fdc60 + 0x172);
+        Debug_Printf(D_802fdc60 + 0x172);
         return false;
     }
     f32 t = -(n.dot(q) - (off + n.w)) / den;

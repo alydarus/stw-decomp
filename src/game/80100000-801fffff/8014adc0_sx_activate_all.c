@@ -11,7 +11,7 @@ struct Sx {
 void fn_8014c9a0(void *);
 void fn_8014c924(void *, s32);
 void fn_8014ccc4(void *, s32);
-void fn_8005cf58(s32);
+void ActiveCharacters_RumbleLong(s32);
 extern char D_80358F58[];
 //@ 8014adc0 sx_activate_all
 void fn_8014adc0(struct Sx *p) {

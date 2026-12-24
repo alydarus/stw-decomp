@@ -50,8 +50,8 @@ typedef struct Stable {
     f32 x_in, z_in, x_out, z_out;
 } Stable;
 
-int fn_801d810c(void *list, Rider *r);
-void fn_801d7838(Stable *s, Rider *r);
+int LadderUserArray_Remove(void *list, Rider *r);
+void Ent_LADDER_check_arrival(Stable *s, Rider *r);
 
 /* The success tail at 801d7764 and the failed box test at 801d7978 clear the same fields. */
 static inline void clear_mount(Stable *s, Rider *r)
@@ -67,6 +67,6 @@ static inline void clear_mount(Stable *s, Rider *r)
     r->mount2.b80 = r->mount2.b40 = 0;
     r->ctl.f76.b20 = 1;
     if (r->team == 0) s->fb4.b80 = 0;
-    fn_801d810c(s->list, r);
+    LadderUserArray_Remove(s->list, r);
 }
 #endif

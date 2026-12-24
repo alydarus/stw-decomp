@@ -21,15 +21,15 @@ extern char *sda13_m7504;
 extern void *sda13_m7708;
 extern char D_80361bf8[], D_8035b330[];
 extern "C" {
-int fn_80076740(void *, int, int);
-void fn_800d1348(void *, int);
+int TextManager_GetText(void *, int, int);
+void Banner_SetText(void *, int);
 void fn_8015f5c0(S30 *);
-void fn_80045b0c(void *, void *);
+void Character_SaveSnapshot(void *, void *);
 void EntityManager_save_state(void *, int);
 }
 extern "C" void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t) {
     if (sda13_m6030 != t) {
-        fn_800d1348(sda13_m7504 + 0x1c34, fn_80076740(D_80361bf8, 0x12a, 0));
+        Banner_SetText(sda13_m7504 + 0x1c34, TextManager_GetText(D_80361bf8, 0x12a, 0));
         sda13_m6030 = t;
     }
     fn_8015f5c0(&t->s30);
@@ -38,7 +38,7 @@ extern "C" void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t) {
         v.z = v.y = v.x = 0.0f;
         t->s30.effect->v3(&v, 0);
     }
-    fn_80045b0c(sda13_m7708, D_803a7b14.x34c);
+    Character_SaveSnapshot(sda13_m7708, D_803a7b14.x34c);
     D_803a7b14.x34c[0x65] = 0;
     EntityManager_save_state(D_8035b330, 0);
     {

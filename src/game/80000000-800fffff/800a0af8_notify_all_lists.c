@@ -21,7 +21,7 @@ struct Health {
     struct Group groups[8];
 };
 
-extern void fn_8002a10c(struct CombatManager *, struct Character *);
+extern void CombatManager_PostAttacked(struct CombatManager *, struct Character *);
 
 void fn_800a0af8(struct Health *health, struct Character *sender)
 {
@@ -29,7 +29,7 @@ void fn_800a0af8(struct Health *health, struct Character *sender)
     for (i = 0; i < 8; i++) {
         struct Character *member = health->groups[i].leader;
         for (; member; member = member->next) {
-            fn_8002a10c(member->combat_mgr, sender);
+            CombatManager_PostAttacked(member->combat_mgr, sender);
         }
     }
 }

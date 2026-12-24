@@ -16,7 +16,7 @@ extern u32 sda13_m75f8;
 extern RGBA sda2_m7340;
 struct ActiveCharacters { char p[8]; Character *characters; char pc[4]; u32 count; void think(); };
 extern "C" void Character_think(Character *);
-extern "C" void fn_80088c8c(RGBA *, int);
+extern "C" void Profiler_Mark(RGBA *, int);
 extern "C" void fn_80164564(void);
 void ActiveCharacters::think() {
     u32 i;
@@ -34,7 +34,7 @@ void ActiveCharacters::think() {
         c.r = 0;
         c.g = 255;
         c.b = 255;
-        fn_80088c8c(&c, 0);
+        Profiler_Mark(&c, 0);
     }
     fn_80164564();
     {
@@ -42,6 +42,6 @@ void ActiveCharacters::think() {
         c.r = 0;
         c.g = 200;
         c.b = 0;
-        fn_80088c8c(&c, 0);
+        Profiler_Mark(&c, 0);
     }
 }

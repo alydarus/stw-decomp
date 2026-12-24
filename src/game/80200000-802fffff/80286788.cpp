@@ -44,7 +44,7 @@ struct Msgs {
             k++;
             if (k == 10) k = 0;
         } while (k != start);
-        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+        Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
         fn_8007bb7c();
         return 0;
     }
@@ -190,21 +190,21 @@ extern void *g_effects;
 extern void *sda13_m62a8;
 extern char D_803af484[], D_803a871c[], D_8038d9e0[];
 extern "C" {
-    void fn_8002312c(T *);
-    u8 fn_801edb18(C0 *);
-    u8 fn_80056a70(void *, int);
+    void CombatActivity_FollowTarget(T *);
+    u8 PowerState_is_rage_full(C0 *);
+    u8 PlayerProgress_IsWeaponEnabled(void *, int);
     u8 fn_80282320(T *, f32 *, u8 *);
     void fn_8001f654(Act *, O *, f32);
-    void fn_8001f8b4(Act *);
+    void Activities_StartPowerAttackVictimHeld(Act *);
     void Pause__11Act80286788Fv(T *);
-    void fn_801edaac(C0 *, int);
+    void PowerState_spend_rage(C0 *, int);
     void fn_801472a8(void *, int);
     void fn_80159b1c(int, V3 *);
     void FUN_80281a38(void *, V3 *, int, int);
-    void fn_800df710(void *, u8);
-    void fn_800df73c(void *);
-    void fn_8019740c(void *, V3 *);
-    void fn_80197bb0(void *, V3 *);
+    void SceneLighting_SetAlpha(void *, u8);
+    void SceneLighting_RestoreColour(void *);
+    void SpriteEffectsManager_StartDust_8019740c(void *, V3 *);
+    void SpriteEffectsManager_StartImpact_80197bb0(void *, V3 *);
     void fn_800dfe78(void *, V3 *, f32);
     void fn_80020e54(Act *, O *, V3 *, int);
     void fn_80020b5c(Act *, O *, int, int, int);
@@ -236,10 +236,10 @@ static inline u8 canA(T *t) {
     c = 0;
     if (p->flags5d0.a1 && p->power) c = 1;
     if (c) {
-        if (fn_801edb18(p->power)) b = 1;
+        if (PowerState_is_rage_full(p->power)) b = 1;
     }
     if (b) {
-        if (fn_80056a70(t->victim->progress, t->victim->weapon_kind)) a = 1;
+        if (PlayerProgress_IsWeaponEnabled(t->victim->progress, t->victim->weapon_kind)) a = 1;
     }
     return a;
 }
@@ -263,8 +263,8 @@ static inline u8 grab(T *t) {
     return a;
 }
 static inline void alpha(u8 v) {
-    if (v >= 0x80) fn_800df73c(D_8038d9e0);
-    else fn_800df710(D_8038d9e0, v);
+    if (v >= 0x80) SceneLighting_RestoreColour(D_8038d9e0);
+    else SceneLighting_SetAlpha(D_8038d9e0, v);
 }
 static inline void msg(T *t) {
     Mgr *c;
@@ -288,7 +288,7 @@ extern "C" void fn_80286788(T *t) {
     if (!HasVictim(t)) t->f3a.a0 = 0;
     switch (t->f) {
     case 0: {
-        if (t->f3a.a0) fn_8002312c(t);
+        if (t->f3a.a0) CombatActivity_FollowTarget(t);
         f32 lim;
         lim = 0.0f;
         if (t->victim) {
@@ -296,7 +296,7 @@ extern "C" void fn_80286788(T *t) {
         }
         if (t->o->anim_time >= e->v38 - lim) {
             t->f = 1;
-            fn_801edaac(t->o->power, 100);
+            PowerState_spend_rage(t->o->power, 100);
             if (t->victim) {
                 u8 flag;
                 flag = 1;
@@ -306,7 +306,7 @@ extern "C" void fn_80286788(T *t) {
                     if (flag) fn_8001f654(&t->victim->act, t->o, t->v48);
                     Pause__11Act80286788Fv(t);
                 } else {
-                    fn_8001f8b4(&t->victim->act);
+                    Activities_StartPowerAttackVictimHeld(&t->victim->act);
                 }
             }
             if (!t->b45) {
@@ -335,8 +335,8 @@ extern "C" void fn_80286788(T *t) {
                 V3 *pp;
                 int i;
                 pp = getPos(t->victim);
-                fn_8019740c(g_effects, pp);
-                for (i = 0; i < 2; i++) fn_80197bb0(g_effects, pp);
+                SpriteEffectsManager_StartDust_8019740c(g_effects, pp);
+                for (i = 0; i < 2; i++) SpriteEffectsManager_StartImpact_80197bb0(g_effects, pp);
                 fn_800dfe78(D_8038d9e0, getPos(t->victim), 1.0f);
                 if (t->b45) {
                     msg(t);
@@ -369,7 +369,7 @@ extern "C" void fn_80286788(T *t) {
             t->v40 = 0.25f;
             t->f = 2;
         }
-        fn_800df710(D_8038d9e0, t->b44);
+        SceneLighting_SetAlpha(D_8038d9e0, t->b44);
         break;
     }
 }

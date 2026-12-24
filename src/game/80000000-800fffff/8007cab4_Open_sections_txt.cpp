@@ -25,7 +25,7 @@ struct WStr { char *p; };
 extern "C" {
 void fn_80007d68(WStr *, const char *);
 char *fn_80008ab0(WStr *);
-void fn_80007fb4(WStr *, int);
+void WString_dtor(WStr *, int);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f3608
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -41,7 +41,7 @@ static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
-    fn_80007fb4(&s, -1);
+    WString_dtor(&s, -1);
 }
 /* the DOL opens the same file twelve times, each with its own reader, and closes them in reverse order at the end */
 extern "C" void Open_sections_txt(void) {

@@ -31,8 +31,8 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033D5C8[];
 extern char G_8038B774[];
-extern "C" void fn_8019a8f8(Owner *, int, u8 *);
-extern "C" void fn_800a92fc(char *, QuadHandle *);
+extern "C" void SpriteSheet_GetFrameRect(Owner *, int, u8 *);
+extern "C" void SpriteManager_NewKeySet(char *, QuadHandle *);
 extern "C" void Set__8ItemListFii(char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_80242250(Sprites *t, int amount, const Owner *owner) {
@@ -43,7 +43,7 @@ extern "C" void fn_80242250(Sprites *t, int amount, const Owner *owner) {
     if (t->ready == 0) {
         texture = owner->texture;
         colour[0] = 0; colour[1] = 0; colour[2] = 255; colour[3] = 255;
-        fn_8019a8f8((Owner *)owner, 0, colour);
+        SpriteSheet_GetFrameRect((Owner *)owner, 0, colour);
         t->count = (amount & 0xffff) << 3;
         t->x4 = 0;
         t->x8 = 0;
@@ -59,7 +59,7 @@ extern "C" void fn_80242250(Sprites *t, int amount, const Owner *owner) {
         for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
         quad = 0;
         for (int i = 0; i < t->count; i++) {
-            fn_800a92fc(G_8038B774, &t->blocks[i]);
+            SpriteManager_NewKeySet(G_8038B774, &t->blocks[i]);
             for (int k = 0; (u32)k < 16 && (u32)quad < (u32)(t->count << 4); k++) {
                 const Handle &from = t->blocks[i];
                 Handle local;

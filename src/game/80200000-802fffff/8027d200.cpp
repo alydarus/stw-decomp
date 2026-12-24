@@ -29,7 +29,7 @@ typedef struct S {
     float gravity;
     Em *e;
 } S;
-extern "C" void fn_8019a768(char *, Em *);
+extern "C" void PageTable_RemoveUse(char *, Em *);
 static inline int rnd(float m) { return m >= 0.0f ? (int)(0.5f + m) : (int)(m - 0.5f); }
 extern "C" int fn_8027d200(S *s, u8 en, char *list, float dt) {
     V4 *v = &s->e->buf->pos[s->e->idx];
@@ -80,6 +80,6 @@ extern "C" int fn_8027d200(S *s, u8 en, char *list, float dt) {
         }
     }
     ((int *)s->e->buf)[s->e->idx * 4 + 3] = -1;  /* size word of the position, written as in 8024d4c4 and 801ff21c */
-    fn_8019a768(list + 0xc, s->e);
+    PageTable_RemoveUse(list + 0xc, s->e);
     return 0;
 }

@@ -15,13 +15,13 @@ typedef struct { F8 flags; char p1[7]; int id; } Activity;
 typedef struct { char p0[0x10c]; void *ranged_helper; } CombatManager;
 typedef struct { char p[0x14]; float x; char p18[4]; float z; char p20[0x24c - 0x20]; Activity activity; char p258[0x2d8 - 0x258]; int walk_activity; int walk_state; char p2e0[0x548 - 0x2e0]; CombatManager *combat_mgr; char p54c[0x5fe - 0x54c]; u8 failed_count; } Character;
 typedef struct { char p[0x20]; Character *owner; char p24[0x6c - 0x24]; float post_x; char p70[4]; float post_z; char p78[4]; void *target; void *killzone; int time; } Ent_ACT_KILLZONE;
-extern u8 fn_800edea0(int *, float *, int, float);
+extern u8 Walk_StepToWaypoint(int *, float *, int, float);
 extern u8 fn_8012be0c(void *, int);
-extern void fn_800223bc(Activity *, void **, int);
+extern void Activities_StartGiveOrderToFire(Activity *, void **, int);
 void Ent_ACT_KILLZONE_Think(Ent_ACT_KILLZONE *order) {
     Character *owner = order->owner;
     if (owner->activity.flags.a2 || owner->activity.flags.a1) {
-        if (fn_800edea0(&owner->walk_activity, &order->post_x, 16, 0.3f)) {
+        if (Walk_StepToWaypoint(&owner->walk_activity, &order->post_x, 16, 0.3f)) {
             u8 in;
             float k = 1.0f;
             owner = order->owner;
@@ -33,7 +33,7 @@ void Ent_ACT_KILLZONE_Think(Ent_ACT_KILLZONE *order) {
                     if (!fn_8012be0c(owner->combat_mgr->ranged_helper, 0)) order->owner->failed_count++;
                 } else {
                     Activity *f = &owner->activity;
-                    if (f->flags.a2 && f->id != 0x60) fn_800223bc(f, &order->target, order->time);
+                    if (f->flags.a2 && f->id != 0x60) Activities_StartGiveOrderToFire(f, &order->target, order->time);
                 }
             } else {
                 owner->walk_activity = 0xd3;

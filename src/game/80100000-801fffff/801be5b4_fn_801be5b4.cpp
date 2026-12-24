@@ -62,7 +62,7 @@ struct T_803c8678 {
     E_801bcf0c x0[0xaa];
     u8 x1fe0;
     int x1fe4;
-    void fn_801bcf2c() {
+    void Burns_Reset() {
         for (int i = 0; i < 0xaa; i++) {
             x0[i].x0 = 0;
             x0[i].x4 = 0;
@@ -75,7 +75,7 @@ struct T_803c8678 {
         x1fe0 = 0;
         x1fe4 = 0;
     }
-    T_803c8678() { fn_801bcf2c(); }
+    T_803c8678() { Burns_Reset(); }
     ~T_803c8678() { }
 };
 

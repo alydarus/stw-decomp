@@ -35,8 +35,8 @@ extern "C" void *D_803cc924[4];
 extern "C" u8 fn_80066434(Entity_80339BF0 *);
 extern "C" u32 strlen(const char *);
 typedef int (*Callback_8022643c)(const char *, int, int, Entity_80339BF0 *);
-extern "C" int fn_801aed28(const char *, void *, int, Callback_8022643c, Entity_80339BF0 *, int, int);
-extern "C" void fn_8007bad8(char *, ...);
+extern "C" int FileStream_ReadNext(const char *, void *, int, Callback_8022643c, Entity_80339BF0 *, int, int);
+extern "C" void Debug_Printf(char *, ...);
 extern "C" void Entity_trigger_self(Entity_80339BF0 *);
 extern "C" int fn_8022643c(const char *, int, int, Entity_80339BF0 *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803085e0
@@ -62,9 +62,9 @@ static inline void preload(Entity_80339BF0 *entity, u32 firstBuffer) {
         if (entity->remaining != 0) {
             for (slot = entity->nextPath; slot < 4; slot++) {
                 if (entity->path[slot] && strlen(entity->path[slot])) {
-                    fn_801aed28(entity->path[slot], D_803cc924[buffer], 0x8000,
+                    FileStream_ReadNext(entity->path[slot], D_803cc924[buffer], 0x8000,
                                 fn_8022643c, entity, 0, 0);
-                    fn_8007bad8("Preloading [%s].\n", entity->path[slot]);
+                    Debug_Printf("Preloading [%s].\n", entity->path[slot]);
                     entity->state[slot] = 1;
                     entity->nextPath = slot + 1;
                     entity->bufferIndex[slot] = buffer;

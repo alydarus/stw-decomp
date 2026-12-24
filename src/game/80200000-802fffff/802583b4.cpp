@@ -13,12 +13,12 @@ struct Band {
 extern char D_8030c8d0[];
 extern char D_8035b330[];
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" void *fn_8006a260(void *, char *, int);
+extern "C" void *EntityManager_find_by_name(void *, char *, int);
 extern "C" void *fn_802583b4(Band *band) {
     char buf[0x40];
     if (band->clonerSpawner == 0) {
         sprintf(buf, D_8030c8d0 + 0x18a, band->leader->v0());
-        band->clonerSpawner = fn_8006a260(D_8035b330, buf, 1);
+        band->clonerSpawner = EntityManager_find_by_name(D_8035b330, buf, 1);
     }
     return band->clonerSpawner;
 }

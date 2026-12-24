@@ -1,5 +1,5 @@
 /* 80076140 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WaypointAStarArray_alloc; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
-/* Allocator for "waypoint A* info" array (DOL 0x802efa6d in a_star_load.cpp, DOL 0x80317550), called by 80075524.cpp. */
+/* Allocator for "waypoint A* info" array (DOL 0x802efa6d in a_star_load.cpp, DOL 0x80317550), called by 80075524_Waypoints_Load.cpp. */
 //CPP
 #include "match/ctx.h"
 

@@ -12,15 +12,15 @@ typedef struct O { char p[0x20]; E *owner; char p24[0x54 - 0x24]; int x54; int x
 extern P *sda_m7708;
 extern char *sda_m7504;
 extern void *sda_m6888;
-extern void fn_80048efc(E *, int);
-extern void fn_800498e8(P *);
-extern void fn_800498c0(P *, O *, int);
-extern void fn_800c6998(char *, int);
-extern void fn_800c6bd0(char *, int);
+extern void Character_StartIdleIfNeeded(E *, int);
+extern void Character_ClearUseObject(P *);
+extern void Character_SetUseObject(P *, O *, int);
+extern void Radar_MarkInteraction(char *, int);
+extern void Radar_UnmarkInteraction(char *, int);
 void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
     E *e;
     float dx, dy, dz, d;
-    if (o->owner->f24c.c || o->owner->f24c.b) fn_80048efc(o->owner, o->x54);
+    if (o->owner->f24c.c || o->owner->f24c.b) Character_StartIdleIfNeeded(o->owner, o->x54);
     e = o->owner;
     dz = sda_m7708->z - e->z;
     dy = sda_m7708->y - e->y;
@@ -29,24 +29,24 @@ void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
     if (dy * dy < 9.0f && d < 255.0f && sda_m6888 == 0) {
         if (o->offered) {
             if (d >= 9.0f) {
-                fn_800498e8(sda_m7708);
+                Character_ClearUseObject(sda_m7708);
                 o->offered = 0;
             }
         } else {
             if (!o->shown) {
-                fn_800c6998(sda_m7504 + 0x1f8, e->spawner);
+                Radar_MarkInteraction(sda_m7504 + 0x1f8, e->spawner);
                 o->shown = 1;
             }
             if (d < 9.0f) {
-                fn_800498c0(sda_m7708, o, o->x58);
+                Character_SetUseObject(sda_m7708, o, o->x58);
                 o->offered = 1;
             }
         }
     } else if (o->shown) {
-        fn_800c6bd0(sda_m7504 + 0x1f8, e->spawner);
+        Radar_UnmarkInteraction(sda_m7504 + 0x1f8, e->spawner);
         o->shown = 0;
         if (o->offered) {
-            fn_800498e8(sda_m7708);
+            Character_ClearUseObject(sda_m7708);
             o->offered = 0;
         }
     }

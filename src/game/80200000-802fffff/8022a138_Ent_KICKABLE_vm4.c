@@ -9,13 +9,13 @@ typedef struct S8022a138 {
 } S8022a138;
 extern char sda13_m70d8;
 M2C_UNK Entity_set_enabled(S8022a138 *, u8);    /* Entity_set_enabled */
-M2C_UNK fn_800dc8c0(s32, s32);
-M2C_UNK fn_800dc984(s32, s32);
+M2C_UNK CollisionGroups_Disable(s32, s32);
+M2C_UNK CollisionGroups_Enable(s32, s32);
 void fn_8022a138(S8022a138 *self) {
     if (self->x14 != 0) {
-        fn_800dc984(((s32)&sda13_m70d8), self->x18);
+        CollisionGroups_Enable(((s32)&sda13_m70d8), self->x18);
     } else {
-        fn_800dc8c0(((s32)&sda13_m70d8), self->x18);
+        CollisionGroups_Disable(((s32)&sda13_m70d8), self->x18);
     }
     self->enabled = self->x14;
     Entity_set_enabled(self, self->enabled);

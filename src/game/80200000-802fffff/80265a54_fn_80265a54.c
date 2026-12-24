@@ -23,7 +23,7 @@ extern volatile u8 sda_m6204; // VOLATILE-OK: ARQ completion callback 0x80265a48
 extern int sda_m6210;
 
 extern int fn_80268a34(void);
-extern void fn_80088d7c(void);
+extern void Profiler_AramTransferStarted(void);
 extern int fn_80268964(int size);
 extern void fn_80265a48(u32 task);
 
@@ -35,7 +35,7 @@ void fn_80265a54(void)
     fn_80268a34();
     zero = D_8030d068;
     sda_m6204 = 0;
-    fn_80088d7c();
+    Profiler_AramTransferStarted();
     sda_m6210 = fn_80268964(0x100);
     ARQPostRequest(&task, 0, ARQ_TYPE_MRAM_TO_ARAM, ARQ_PRIORITY_HIGH,
                    (u32)&zero, sda_m6210, 0xa00000, fn_80265a48);

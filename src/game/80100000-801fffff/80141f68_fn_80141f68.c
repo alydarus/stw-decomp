@@ -4,8 +4,8 @@
    pick one. While the squad leader (+0x28 -> +0xfc) is busy (activity bits 0x2000 or 0x4000) it goes on; otherwise
    it only goes on when flag 0x20 of +0x65 is set and its own fighter (+0x2c) has bit 0x80 of +0x30c and a pending
    hit (activity bit 0x0800), then marks the hit with the same three bits as HitActivity::set_0812 of
-   character_hit_800468e0.h (0x4000, 0x0800, 0x0010). It then asks FUN_8008a920 (fighters whose BattleStats +0x77
-   low bit is set) or FUN_80049138 for the attack result: 2 stops, 0 runs fn_8014218c, 1 steps the state machine at
+   character_hit_800468e0.h (0x4000, 0x0800, 0x0010). It then asks Path_IsCharacterBlocked (fighters whose BattleStats +0x77
+   low bit is set) or Character_PathTo for the attack result: 2 stops, 0 runs fn_8014218c, 1 steps the state machine at
    +0x30. Finally set_mode(3) and the next timer = delay + 0.5 * scale * (Rng_float + 1), scale = 0.1 * skill (+0x350)
    or 1.0 when the target's guard (+0x334) is above its own 0.1 * skill; a pending combo (+0x78) is reset.
    The DOL reads +0x24c again before the bit stores: the pending-hit test is a reader over `const Activity *`; with the bit read in place the reread and the dead branch of the else-return go (136 words).
@@ -60,8 +60,8 @@ typedef struct Melee {
 
 extern int sda_m6630;
 void MeleeModule_choose_state(Melee *m);
-u8 fn_8008a920(char *moves, Fighter *target);
-int fn_80049138(Fighter *self, Fighter *target);
+u8 Path_IsCharacterBlocked(char *moves, Fighter *target);
+int Character_PathTo(Fighter *self, Fighter *target);
 void fn_8014218c(Melee *m);
 void fn_8012b8c4(void *sm);
 void fn_80142738(Melee *m, int mode);
@@ -106,9 +106,9 @@ void fn_80141f68(Melee *m)
         Fighter *self = m->self;
         Fighter *target = m->target;
         if (self->stats->f77.instant_collision)
-            res = fn_8008a920(self->moves, target);
+            res = Path_IsCharacterBlocked(self->moves, target);
         else
-            res = fn_80049138(self, target);
+            res = Character_PathTo(self, target);
     }
     if (res == 2) return;
     if (res == 0)

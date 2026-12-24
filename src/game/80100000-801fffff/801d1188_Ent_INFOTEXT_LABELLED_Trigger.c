@@ -13,12 +13,12 @@ typedef struct {
     s8 start_sound;
 } Ent_INFOTEXT_LABELLED;
 
-extern u8 fn_80066998(Ent_INFOTEXT_LABELLED *infotext);
+extern u8 Entity_parent_allows(Ent_INFOTEXT_LABELLED *infotext);
 extern void fn_8015f5b4(Sound **sound);
 extern void Entity_set_enabled(Ent_INFOTEXT_LABELLED *infotext, int enabled);
 
 void Ent_INFOTEXT_LABELLED_Trigger(Ent_INFOTEXT_LABELLED *infotext) {
-    if (fn_80066998(infotext) != 0) {
+    if (Entity_parent_allows(infotext) != 0) {
         infotext->start_sound = 1;
         fn_8015f5b4(&infotext->sound);
         Entity_set_enabled(infotext, 1);

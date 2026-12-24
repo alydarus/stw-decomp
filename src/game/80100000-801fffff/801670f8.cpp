@@ -9,8 +9,8 @@ struct H { V4 v; V4 *x10; };
 struct A { char p[0x18]; float x18; };
 extern "C" void *sda_m7538;
 extern "C" V4 fn_80163650(A *, void *, const V4 *, int);
-extern "C" u8 fn_8005f818(void *, const V4 *, V4 *, H *, int, float);
-static inline bool ray(A *a, const V4 *p, float tx, float ty, float tz, H *h) { V4 d(tx - p->x, ty - p->y, tz - p->z); return fn_8005f818(sda_m7538, p, &d, h, 0, a->x18) != 0; }
+extern "C" u8 Grid_RayFarthestHit(void *, const V4 *, V4 *, H *, int, float);
+static inline bool ray(A *a, const V4 *p, float tx, float ty, float tz, H *h) { V4 d(tx - p->x, ty - p->y, tz - p->z); return Grid_RayFarthestHit(sda_m7538, p, &d, h, 0, a->x18) != 0; }
 extern "C" bool fn_801670f8(A *a, const V4 *p, void *b, V4 *out, V4 *nrm);
 bool fn_801670f8(A *a, const V4 *p, void *b, V4 *out, V4 *nrm) {
     V4 t;

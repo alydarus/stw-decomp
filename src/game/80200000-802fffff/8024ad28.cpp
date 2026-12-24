@@ -15,7 +15,7 @@ extern "C" {
 extern R *D_80448804[];
 extern int sda_m6630;
 int Rng_int(void *, int);
-void fn_800229a8(void *, R *, int, float);
+void Activities_StartTeleport(void *, R *, int, float);
 void fn_8024ad28(O *o);
 }
 struct W4 {
@@ -84,7 +84,7 @@ void fn_8024ad28(O *o) {
             f->a4 = 1;
             f[1].a3 = 1;
         }
-        fn_800229a8(o->owner->activity, o->marker, 0, 0.0f);
+        Activities_StartTeleport(o->owner->activity, o->marker, 0, 0.0f);
     }
     o->flags.a4 = 0;
     o->flags.a5 = 0;

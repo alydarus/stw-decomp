@@ -27,7 +27,7 @@ void *fn_80268b30(u32, char *, char *, int, int);
 O *__ct__13Ent_BALLISTA3Fv(void *);
 int stricmp(char *, u32);
 void fn_8018f648(O *, Desc *);
-void fn_801cfc58(O *, u32, u32);
+void Entity_803301E8_set_x3c_x40(O *, u32, u32);
 }
 extern "C" O *fn_8026f994(A *a, B *b) {
     O *o;
@@ -76,7 +76,7 @@ extern "C" O *fn_8026f994(A *a, B *b) {
         d.xb8 = r->xd4;
         fn_8018f648(o, &d);
     }
-    fn_801cfc58(o, r->x38, a->x38 + r->x40);
+    Entity_803301E8_set_x3c_x40(o, r->x38, a->x38 + r->x40);
     b->x50++;
     return o;
 }

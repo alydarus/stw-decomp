@@ -26,14 +26,14 @@ struct Entity_8032C0F4 {    /* a place where characters come into the world; con
 extern char D_80358f58[];    /* the character manager */
 extern "C" void Entity_set_enabled(Entity_8032C0F4 *, int on);    /* switches the entity on or off */
 extern "C" void fn_80172764(Spawner *, Actor *);           /* the spawner forgets the actor */
-extern "C" void fn_8005c168(void *, Actor *, int type, int);
-extern "C" void fn_8005c25c(void *, Actor *, int type);
+extern "C" void ActiveCharacters_Deactivate(void *, Actor *, int type, int);
+extern "C" void ActiveCharacters_AddCorpse(void *, Actor *, int type);
 void Entity_8032C0F4::RemoveActor(u8 atOnce) {
     if (actor) {
         Entity_set_enabled(this, 0);
         if (spawner) fn_80172764(spawner, actor);
-        if (atOnce) fn_8005c168(D_80358f58, actor, actor->char_type, 1);
-        else fn_8005c25c(D_80358f58, actor, info->type);
+        if (atOnce) ActiveCharacters_Deactivate(D_80358f58, actor, actor->char_type, 1);
+        else ActiveCharacters_AddCorpse(D_80358f58, actor, info->type);
         actor = 0;
     }
 }

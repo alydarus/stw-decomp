@@ -16,7 +16,7 @@ typedef struct { char p0[0x20]; unsigned limit; int kind; int arg; } ET_MAN_COUN
 extern ActiveCharacters D_80358f58;
 extern Alliances D_8038ca98;
 extern char D_8035b330[];
-extern int fn_800ab4c8(Alliances *, u8);
+extern int AllianceGroups_GetCount(Alliances *, u8);
 extern Entity *EntityManager_get_entity_mapped(char *, int);
 
 static inline unsigned ally(int a, int b) { return (1 << a) & D_8038ca98.mask[(u8)b]; }
@@ -29,12 +29,12 @@ unsigned fn_80173858(ET_MAN_COUNTER *o) {
         n = D_80358f58.per_type[(enum CharacterType)o->arg];
         break;
     case 1:
-        n = fn_800ab4c8(&D_8038ca98, o->arg);
+        n = AllianceGroups_GetCount(&D_8038ca98, o->arg);
         break;
     case 2:
         n = 0;
         for (i = 0; i < 0x13; i++) {
-            if (ally(i, o->arg)) n += fn_800ab4c8(&D_8038ca98, i);
+            if (ally(i, o->arg)) n += AllianceGroups_GetCount(&D_8038ca98, i);
         }
         break;
     case 3:

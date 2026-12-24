@@ -42,16 +42,16 @@ struct Entity_803301E8 : Entity_8031B858 {
 };
 extern "C" {
 extern int sda13_m6a94;     /* how many paths exist */
-void fn_801fd2b0(void *);
-void fn_801fd2f4(void *);
+void PointerBuffer_dtor(void *);
+void Vec4Buffer_dtor(void *);
 void fn_80268d78(void *);
 }
 struct Path {
     short count;
     void *point, *line;
     ~Path() {
-        fn_801fd2f4(&point);
-        fn_801fd2b0(&line);
+        Vec4Buffer_dtor(&point);
+        PointerBuffer_dtor(&line);
         point = 0;
         line = 0;
         count = 0;

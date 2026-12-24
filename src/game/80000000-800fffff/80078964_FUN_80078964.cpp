@@ -4,15 +4,15 @@
 
 
 typedef unsigned char u8;
-struct Entry_800789c4 {
+struct FontTableEntry {
     char p0[0xc];
-    Entry_800789c4();     /* 0x800789c4 */
-    ~Entry_800789c4();    /* 0x80078928 */
+    FontTableEntry();     /* 0x800789c4 */
+    ~FontTableEntry();    /* 0x80078928 */
 };
 struct Table {
     u8 x0;
     int x4, x8, xc, x10;
-    Entry_800789c4 entry[32];
+    FontTableEntry entry[32];
     Table();
 };
 Table::Table() {

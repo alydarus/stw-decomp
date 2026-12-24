@@ -15,14 +15,14 @@ typedef struct Entity_8033A1D8 {
 
 extern "C" {
 extern char D_8038CA98[];
-int fn_800ab4d8(void *, int, int);
-int fn_800ab510(void *, int);
+int AllianceGroups_SetLimit(void *, int, int);
+int AllianceGroups_ClearLimit(void *, int);
 
 void fn_80227948(Entity_8033A1D8 *entity) {
     if (!entity->active) {
-        fn_800ab4d8(D_8038CA98, entity->index, entity->value);
+        AllianceGroups_SetLimit(D_8038CA98, entity->index, entity->value);
     } else {
-        fn_800ab510(D_8038CA98, entity->index);
+        AllianceGroups_ClearLimit(D_8038CA98, entity->index);
     }
     entity->active = !entity->active;
 }

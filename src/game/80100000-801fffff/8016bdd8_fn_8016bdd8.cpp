@@ -21,10 +21,10 @@ struct T8016bdd8 {
     virtual ~T8016bdd8();                  /* +08 fn_8000ba74 */
     virtual u8 xc_(u16 *, u8);           /* +0c Open__10PackedFileFPCUs */
     virtual u8 x10_();                   /* +10 FUN_8000bbc8 */
-    virtual u8 x14_();                   /* +14 fn_8000bc7c */
+    virtual u8 x14_();                   /* +14 PackedFile_IsOpen */
     virtual u8 x18_(u8);                 /* +18 fn_8000c120 */
-    virtual u32 x1c_(void *, u32);       /* +1c fn_8000bcac */
-    virtual u8 x20_();                   /* +20 fn_8000bee4 */
+    virtual u32 x1c_(void *, u32);       /* +1c PackedFile_Read */
+    virtual u8 x20_();                   /* +20 PackedFile_FillBuffer */
 
     bool at_end() { return x14 == x10; }
     char next() {

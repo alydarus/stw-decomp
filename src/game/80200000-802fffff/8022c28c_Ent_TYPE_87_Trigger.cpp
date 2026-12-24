@@ -7,11 +7,11 @@ typedef unsigned char u8;
 typedef float f32;
 struct SceneLighting { char p0[0x1186]; u8 fadingOut, fadingIn; f32 fadeLeft, fadeTime; };
 extern "C" SceneLighting D_8038d9e0;
-extern "C" void fn_800df55c(SceneLighting *, f32 seconds);
+extern "C" void SceneLighting_FadeOut(SceneLighting *, f32 seconds);
 /* vtable 0x8033b180 */
 struct FadeTrigger_8033B180 {
     char p0[0x18];
     f32 seconds;
     void Trigger();
 };
-void FadeTrigger_8033B180::Trigger() { fn_800df55c(&D_8038d9e0, seconds); }
+void FadeTrigger_8033B180::Trigger() { SceneLighting_FadeOut(&D_8038d9e0, seconds); }

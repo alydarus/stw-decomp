@@ -1,5 +1,5 @@
 /* find_rec @ 80075fe4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
-/* Waypoint { links @ +0x10, linkCount @ +0x14 } and Link { to @ +0x0, size 0xc } from sibling 80075524.cpp
+/* Waypoint { links @ +0x10, linkCount @ +0x14 } and Link { to @ +0x0, size 0xc } from sibling 80075524_Waypoints_Load.cpp
    and 800760cc_WaypointLinkArray_alloc.cpp in a_star_load.cpp. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

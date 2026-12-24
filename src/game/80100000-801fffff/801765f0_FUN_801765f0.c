@@ -6,11 +6,11 @@
 typedef struct EntCount { EntBase base; u8 x14[0x28 - 0x14]; s32 x28; s32 x2c; } EntCount;
 void Entity_trigger_self(EntCount *);
 void Entity_remove_from_update_list(EntCount *);
-u8 FUN_800669d8(EntCount *);
+u8 Entity_is_enabled(EntCount *);
 void FUN_801766c4(EntCount *);
 void fn_801765f0(EntCount *e) {
     s32 n;
-    if ((FUN_800669d8(e) != 0) && (n = e->x2c - 1, e->x2c = n, ((n == 0) != 0))) {
+    if ((Entity_is_enabled(e) != 0) && (n = e->x2c - 1, e->x2c = n, ((n == 0) != 0))) {
         Entity_trigger_self(e);
         if (e->x28 == 1) {
             Entity_remove_from_update_list(e);

@@ -17,15 +17,15 @@ extern char D_80358f58[];
 extern char D_8035b330[];
 extern char D_8038ca98[];
 extern char D_802fe2b0[];
-u8 fn_8005c600(void *, int);
-u8 fn_800ab524(void *, u8);
+u8 ActiveCharacters_HasFree(void *, int);
+u8 AllianceGroups_IsLimitReached(void *, u8);
 void Entity_set_enabled(P *, int);
-C *fn_8005bf10(void *, void *, void *);
+C *ActiveCharacters_Activate(void *, void *, void *);
 int strcmp(const char *, const char *);
-void fn_80044034(C *, s8, Q **);
-void fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(C *, P *, void *, int);
+void Character_SetOrderQueue(C *, s8, Q **);
+void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(C *, P *, void *, int);
 void EntityManager_trigger(void *, void *, void *);
-u8 FUN_800669d8(A *);
+u8 Entity_is_enabled(A *);
 u8 fn_80066434(A *);
 void Entity_remove_from_update_list(A *);
 }
@@ -61,22 +61,22 @@ static inline u8 spawn(A *a) {
     if (a->x54 == a->x20) return 0;
     if (a->x24 && a->x58 == a->x24) return 0;
     if (!hasFree(a)) return 0;
-    if (!fn_8005c600(D_80358f58, 1)) return 0;
+    if (!ActiveCharacters_HasFree(D_80358f58, 1)) return 0;
     i = firstFree(a);
     p = a->x44[i];
-    if (!fn_800ab524(D_8038ca98, p->x70)) {
+    if (!AllianceGroups_IsLimitReached(D_8038ca98, p->x70)) {
     Entity_set_enabled(p, 1);
     p->x7c = a;
-    p->x84 = fn_8005bf10(D_80358f58, p->x80->x1c, p->x14);
+    p->x84 = ActiveCharacters_Activate(D_80358f58, p->x80->x1c, p->x14);
     found = 0;
     for (j = 0; j < p->x90; j++) {
         Q *q = p->x88[j];
         if (strcmp(q->name(), "") == 0) found = q;
     }
-    if (p->x90) fn_80044034(p->x84, p->x90, p->x88);
+    if (p->x90) Character_SetOrderQueue(p->x84, p->x90, p->x88);
     p->x84->x558 = found;
     p->x84->x4 = p->x4;
-    fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(p->x84, p, p->x14, 0);
+    Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(p->x84, p, p->x14, 0);
     if (p->x78) EntityManager_trigger(D_8035b330, p->x78, p);
     a->x4c[i] = 1;
     a->x54++;
@@ -86,7 +86,7 @@ static inline u8 spawn(A *a) {
     return 0;
 }
 extern "C" void fn_8017315c(A *a) {
-    if (!FUN_800669d8(a)) return;
+    if (!Entity_is_enabled(a)) return;
     if (!fn_80066434(a)) return;
     if (a->x60) a->x60--;
     while (a->x60 == 0) {

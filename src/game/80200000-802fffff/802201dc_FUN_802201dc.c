@@ -15,7 +15,7 @@ typedef struct {
 s32 fn_80220a8c(s32, s16);
 void __destroy_new_array(void *block, s32 (*dtor)(s32, s16));
 void fn_80268d78(void *ptr);
-void fn_80199f24(SpriteStore *store);
+void SpriteStore_Free(SpriteStore *store);
 
 void fn_802201dc(TwinkleEffect *list) {
     if (list->base != NULL) {
@@ -26,5 +26,5 @@ void fn_802201dc(TwinkleEffect *list) {
         fn_80268d78(list->items);
         list->items = NULL;
     }
-    fn_80199f24(&list->store);
+    SpriteStore_Free(&list->store);
 }

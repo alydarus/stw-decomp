@@ -7,14 +7,14 @@ typedef struct { char p[0x14]; u8 b14; char q[0x54 - 0x15]; u32 x54; char r[0x12
 typedef struct { char p[0x28]; F *x28; u32 x2c; } O;
 extern void *sda_m6a54;
 extern u8 fn_8017b204(O *, u32);
-extern void fn_80193e28(void *, int *);
+extern void SpriteEffectsManager_RemoveEffect(void *, int *);
 extern void Entity_set_enabled(F *, int);
 /* [FD2g] the bit mask lives in a function-level local (mm, declared after e) reached through a pointer parameter, and the j loop is its own inline: colour order j, k, e, mask (DOL r25, r24, r23, r22) */
 static inline void clr(F *e, u32 k, int *pm) {
     for (; k < 3; k++) {
         *pm = 1 << k;
         if (e->b14 & *pm) {
-            fn_80193e28(sda_m6a54, (int *)((char *)e->x120 + k * 4));
+            SpriteEffectsManager_RemoveEffect(sda_m6a54, (int *)((char *)e->x120 + k * 4));
             e->b14 &= ~*pm;
         }
     }

@@ -25,8 +25,8 @@ struct Skeleton {
     void *x448;
 };
 extern "C" {
-void fn_8007b3ec(void *);
-void FUN_800abb38(void *, void *);
+void ActorAnimView_CaptureBlendPose(void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
 struct Actor {
@@ -57,7 +57,7 @@ struct Actor {
     char health[4];
     void SetAnim(int id, f32 start, f32 speed, u8 loop)
     {
-        if (anim_flags.b7) fn_8007b3ec(stream);
+        if (anim_flags.b7) ActorAnimView_CaptureBlendPose(stream);
         anim = id;
         anim_time = start;
         anim_rate = speed;
@@ -68,7 +68,7 @@ struct Actor {
             anim_frame_end = anim_frame + 2;
             anim_frame_err = FrameTime(anim_frame_end) - anim_time_prev;
         }
-        FUN_800abb38(stream, stream);
+        MatrixBlock_StartClip(stream, stream);
     }
 };
 struct Activity {
@@ -89,7 +89,7 @@ struct Jump : Activity {
 };
 extern "C" {
 void fn_8015e46c(Actor *, int, int);
-void fn_800a0798(void *, int, int);
+void Tactics_PostNote40000(void *, int, int);
 }
 Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
 {
@@ -113,7 +113,7 @@ Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
         a->SetAnim(0x110, 0.0f, 1.0f, 1);
         x10 = 1;
     }
-    if (a->target->anim_time) fn_800a0798(a->health, 1, 1);
+    if (a->target->anim_time) Tactics_PostNote40000(a->health, 1, 1);
     a->target->x0.b3 = 1;
 }
 void use_d(Actor *a, V4 p) { new Jump(a, p); }

@@ -83,11 +83,11 @@ void Close__10PackedFileFv(PackedFile *);
 void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
 void *fn_80268964(u32);
-int fn_80080d84(const int *, const int *);
+int MaxIntRef(const int *, const int *);
 int fn_802d2168(const char *, const char *, int);
 char *strncpy(char *, const char *, u32);
 void DCFlushRange(void *, u32);
-void fn_80088d7c();
+void Profiler_AramTransferStarted();
 void ARQPostRequest(Request *, u32, u32, u32, void *, void *, u32, void (*)(u32));
 void SPInitSoundTable(int, void *, int);
 void fn_80265488(u32);
@@ -129,7 +129,7 @@ int fn_8026549c(const char *name, int unused) {
     UseBackslashes(soundName);
     int slash = LastOf(name, '/');
     int backslash = LastOf(name, '\\');
-    const char *shortName = name + fn_80080d84(&slash, &backslash) + 1;
+    const char *shortName = name + MaxIntRef(&slash, &backslash) + 1;
     for (int i = 0; i < sda_m6208; i++) {
         if (fn_802d2168(sample_8044acc0[i].name, shortName, 8) == 0) return sample_8044acc0[i].id;
     }
@@ -151,7 +151,7 @@ int fn_8026549c(const char *name, int unused) {
     DCFlushRange(sound, soundFile.Length());
     void *place = fn_80268964(size);
     sda_m620c = 0;
-    fn_80088d7c();
+    Profiler_AramTransferStarted();
     Request request;
     ARQPostRequest(&request, 0, 0, 1, sound, place, size, fn_80265488);
     while (!sda_m620c) {

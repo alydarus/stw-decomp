@@ -33,7 +33,7 @@ struct M44 {
     }
 };
 
-extern "C" void fn_8005dccc(void *list);
+extern "C" void Array8_Free_active_characters(void *list);
 
 struct Obj_80124ad0 {
     void *x0;

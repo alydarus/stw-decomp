@@ -4,5 +4,5 @@
 extern char sda13_m7068;
 extern char D_8038D3C8[];
 void Resume__10DebugPauseFv(char *);
-void fn_800dc2c8(char *, int);
-void fn_800d5f50(void) { (&sda13_m7068)[2] = 0; Resume__10DebugPauseFv(&sda13_m7068); fn_800dc2c8(D_8038D3C8, 1); }
+void GameState_Restart(char *, int);
+void fn_800d5f50(void) { (&sda13_m7068)[2] = 0; Resume__10DebugPauseFv(&sda13_m7068); GameState_Restart(D_8038D3C8, 1); }

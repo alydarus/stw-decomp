@@ -34,9 +34,9 @@ struct M44 {
     }
 };
 
-extern "C" void fn_80072e44(void *list);
-extern "C" void fn_80076088(void *list);
-extern "C" void fn_800761dc(void *list);
+extern "C" void WaypointIndexBlock_Free(void *list);
+extern "C" void LadderIndexArray_Free(void *list);
+extern "C" void WaypointArray_Free(void *list);
 
 struct V4 {
     f32 x, y, z, w;
@@ -47,19 +47,19 @@ struct ListA {
     void *p;
     int n;
     ListA() : p(0), n(0) {}
-    ~ListA() { fn_80072e44(this); }
+    ~ListA() { WaypointIndexBlock_Free(this); }
 };
 struct ListB {
     void *p;
     int n;
     ListB() : p(0), n(0) {}
-    ~ListB() { fn_80076088(this); }
+    ~ListB() { LadderIndexArray_Free(this); }
 };
 struct ListC {
     void *p;
     int n;
     ListC() : p(0), n(0) {}
-    ~ListC() { fn_800761dc(this); }
+    ~ListC() { WaypointArray_Free(this); }
 };
 
 struct Elem_8008d920 {

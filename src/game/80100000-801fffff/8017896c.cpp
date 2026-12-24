@@ -84,25 +84,25 @@ extern char *sda_m69c0;
 extern const float sda2_m5814, sda2_m5810;
 extern "C" void fn_8015a14c(int, V4 *, int);
 extern "C" void fn_80159cc4(int);
-extern "C" void fn_800a22a0(X310 **, int);
+extern "C" void Health_Add(X310 **, int);
 extern "C" void fn_80021b08(void *);
 extern "C" void fn_800e2b00(void *);
-extern "C" void fn_800e2b68(void *);
+extern "C" void Highlight_StartBlueFlash(void *);
 extern "C" void fn_80159b1c(int, V4 *);
 extern "C" void fn_80204340(char *, int, O *);
-extern "C" void fn_801eda30(XC *, u8);
+extern "C" void PowerState_add_rage(XC *, u8);
 extern "C" void fn_80258a8c(O *);
 extern "C" void Character_FlamingArrows(O *);
 extern "C" void Character_RagePickup(O *);
-extern "C" u8 fn_800570d0(XB *);
-extern "C" void fn_8006cfc0(void *);
-extern "C" void fn_800570b0(XB *);
+extern "C" u8 PlayerProgress_GetKeys(XB *);
+extern "C" void GridElement_enter_key_triggers(void *);
+extern "C" void PlayerProgress_AddKey(XB *);
 extern "C" void Character_Invisible(O *);
-extern "C" void FUN_80055c60(O *);
-extern "C" void fn_80055ca4(O *);
-extern "C" void fn_80055cc4(O *);
-extern "C" void fn_80058058(char *, int, int, int, int, int, int);
-extern "C" void fn_800570d8(XB *);
+extern "C" void Character_StartTimer3(O *);
+extern "C" void Character_StartTimer4(O *);
+extern "C" void Character_StartTimer5(O *);
+extern "C" void Score_AddXp(char *, int, int, int, int, int, int);
+extern "C" void PlayerProgress_AddSecret(XB *);
 extern "C" void EntityManager_trigger(char *, u16, Ent *);
 extern "C" void Entity_set_enabled(S *, int);
 extern "C" void fn_80214f50(char *, V4 *, int, float, float);
@@ -124,7 +124,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
                     if (o == sda_m7708 && o->hp + T(s->x18) >= o->stats->max_health) fn_80159cc4(0x4e);
                 }
                 {
-                    fn_800a22a0(&o->stats, (short)T(s->x18));
+                    Health_Add(&o->stats, (short)T(s->x18));
                     fn_80021b08(o->x24c);
                     fn_800e2b00(o->xe50);
                 }
@@ -140,9 +140,9 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
                 if (o == sda_m7708 && o->power->power + T(s->x18) >= o->power->max_power) fn_80159cc4(0x4c);
             }
             {
-                fn_801eda30(o->power, T(s->x18));
+                PowerState_add_rage(o->power, T(s->x18));
                 fn_80021b08(o->x24c);
-                fn_800e2b68(o->xe50);
+                Highlight_StartBlueFlash(o->xe50);
             }
             break;
         case 33: case 34:
@@ -171,8 +171,8 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             break;
         case 24:
             fn_80159b1c(0x6d, &o->x14);
-            if (!fn_800570d0(o->xbc)) fn_8006cfc0(o->x614);
-            fn_800570b0(o->xbc);
+            if (!PlayerProgress_GetKeys(o->xbc)) GridElement_enter_key_triggers(o->x614);
+            PlayerProgress_AddKey(o->xbc);
             break;
         case 25:
             fn_80159b1c(0x6f, &o->x14);
@@ -180,43 +180,43 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             break;
         case 26:
             fn_80159b1c(0x70, &o->x14);
-            FUN_80055c60(o);
+            Character_StartTimer3(o);
             break;
         case 27:
             fn_80159b1c(0x6e, &o->x14);
-            fn_80055ca4(o);
+            Character_StartTimer4(o);
             break;
         case 20:
             fn_80159b1c(0x6e, &o->x14);
-            fn_80055cc4(o);
+            Character_StartTimer5(o);
             break;
         case 29:
             fn_80159b1c(0x66, &pos);
-            fn_80058058(sda_m7708->xbc->xd0, 0, 0x1f4, 0x3d, 0, 0, 0);
+            Score_AddXp(sda_m7708->xbc->xd0, 0, 0x1f4, 0x3d, 0, 0, 0);
             break;
         case 30:
             fn_80159b1c(0x67, &pos);
-            fn_80058058(sda_m7708->xbc->xd0, 1, 0x1f4, 0x3e, 0, 0, 0);
+            Score_AddXp(sda_m7708->xbc->xd0, 1, 0x1f4, 0x3e, 0, 0, 0);
             break;
         case 31:
             fn_80159b1c(0x68, &pos);
-            fn_80058058(sda_m7708->xbc->xd0, 2, 0x1f4, 0x3f, 0, 0, 0);
+            Score_AddXp(sda_m7708->xbc->xd0, 2, 0x1f4, 0x3f, 0, 0, 0);
             break;
         case 32:
             fn_80159b1c(0x69, &pos);
-            fn_80058058(sda_m7708->xbc->xd0, 3, 0x1f4, 0x40, 0, 0, 0);
+            Score_AddXp(sda_m7708->xbc->xd0, 3, 0x1f4, 0x40, 0, 0, 0);
             break;
         case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44:
         case 45: case 46: case 47: case 48: case 49: case 50: case 51: case 52: case 53: case 54:
         case 55: case 56: case 57: case 58: case 59: {
             fn_80159b1c(0x69, &pos);
-            fn_800570d8(sda_m7708->xbc);
+            PlayerProgress_AddSecret(sda_m7708->xbc);
             int k = s->x18 - 35;
             if (D_803a7ed0.x69[k] == 0 || D_803a7ed0.x69[k] == 3) {
                 D_803a7ed0.x69[k] = 3;
-                fn_80058058(sda_m7708->xbc->xd0, 3, 0x1f4, 0x58, 0, 0, 0);
+                Score_AddXp(sda_m7708->xbc->xd0, 3, 0x1f4, 0x58, 0, 0, 0);
             } else {
-                fn_80058058(sda_m7708->xbc->xd0, 3, 0x64, 0x58, 0, 0, 0);
+                Score_AddXp(sda_m7708->xbc->xd0, 3, 0x64, 0x58, 0, 0, 0);
             }
             break;
         }
@@ -224,13 +224,13 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             u8 *q;
             int k;
             fn_80159b1c(0x71, &pos);
-            fn_800570d8(sda_m7708->xbc);
+            PlayerProgress_AddSecret(sda_m7708->xbc);
             k = (sda_m7508 - 1) * 3 + s->x18 - 60;
             if (D_803a7ed0.x82[k] == 0) {
                 D_803a7ed0.x82[k] = 3;
-                fn_80058058(sda_m7708->xbc->xd0, 3, 0x1f4, 0x57, 0, 0, 0);
+                Score_AddXp(sda_m7708->xbc->xd0, 3, 0x1f4, 0x57, 0, 0, 0);
             } else {
-                fn_80058058(sda_m7708->xbc->xd0, 3, 0x64, 0x57, 0, 0, 0);
+                Score_AddXp(sda_m7708->xbc->xd0, 3, 0x64, 0x57, 0, 0, 0);
             }
             break;
         }

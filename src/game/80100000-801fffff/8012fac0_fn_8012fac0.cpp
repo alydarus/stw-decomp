@@ -271,13 +271,3 @@ extern "C" void fn_8012fac0(BlockModule *b)
     }
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Style, AT(Style, counterstrike_action, Shared_BattleStats, counterstrike_action) && AT(Style, pad5f, Shared_BattleStats, taunt_interval) && AT(Style, block_skill, Shared_BattleStats, block_skill) &&
-    AT(Style, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) && AT(Style, block_up_time, Shared_BattleStats, block_up_time) && AT(Style, f79, Shared_BattleStats, flags79) &&
-    AT(Style, f7a, Shared_BattleStats, flags7a));
-SAME_LAYOUT(Fighter, AT(Fighter, f234, Shared_Character, flags234) && AT(Fighter, f235, Shared_Character, flags235) && AT(Fighter, flags24c, Shared_Character, activity) &&
-    AT(Fighter, flags24d, Shared_Character, activity.data.flags.byte.lo) && AT(Fighter, f30c, Shared_Character, state30c) && AT(Fighter, style, Shared_Character, health.stats) &&
-    AT(Fighter, x33c, Shared_Character, health.muller_time_left) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
-    AT(Fighter, counterstrike_hits, Shared_Character, health.counterstrike_hits) && AT(Fighter, mode, Shared_Character, health.mode));

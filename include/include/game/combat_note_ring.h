@@ -22,7 +22,7 @@
 
 #include "match/ctx.h"
 
-extern "C" void fn_8007bad8(const char *fmt, ...);
+extern "C" void Debug_Printf(const char *fmt, ...);
 extern "C" s32 fn_8007bb7c(void);
 
 /* The diagnostic text is the unit's own string-pool copy (+0x172, after the 18 PIXEL_FORMAT names); a unit other
@@ -91,7 +91,7 @@ struct NoteRing {
             if (at == 10)
                 at = 0;
         } while (at != first);
-        fn_8007bad8(NOTE_RING_TEXT);
+        Debug_Printf(NOTE_RING_TEXT);
         fn_8007bb7c();
         return 0; /* ring full: the caller still writes through it (see above) */
     }

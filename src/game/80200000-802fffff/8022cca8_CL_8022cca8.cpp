@@ -12,17 +12,17 @@ extern Ent **D_80392280p;
 extern Gl *g_69c0;
 struct TB { Ent *e; char pad[0x10]; };
 extern TB tbl;
-extern "C" u8 FUN_800669d8(S *);
+extern "C" u8 Entity_is_enabled(S *);
 extern "C" void fn_80066840(S *);
 extern "C" void *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void fn_8015a14c(int, float *, int);
-extern "C" void init_if_ready_b(int *, int, int);
-extern "C" void fn_80180b20(int *, float *);
+extern "C" void FxHandle_attach_by_id(int *, int, int);
+extern "C" void FxHandle_play(int *, float *);
 extern "C" void fn_80213304(char *, int);
 extern "C" int fn_80213198(char *, float *, int, int, float, float);
 void fn_8022cca8(S *s) {
-    if (FUN_800669d8(s)) {
+    if (Entity_is_enabled(s)) {
         if (!s->b1c || s->b7c) {
             if (s->b7c) {
                 s->v70 = 0.0f;
@@ -32,8 +32,8 @@ void fn_8022cca8(S *s) {
                 Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, s->m5c), 1);
                 Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, s->m60), 1);
                 fn_8015a14c(0x3c, &s->pos44, 0);
-                if (!s->cc) init_if_ready_b(&s->c8, 0x3d, 0);
-                if (s->cc) fn_80180b20(&s->c8, &s->pos44);
+                if (!s->cc) FxHandle_attach_by_id(&s->c8, 0x3d, 0);
+                if (s->cc) FxHandle_play(&s->c8, &s->pos44);
                 if (s->m78 != -1) {
                     fn_80213304(g_69c0->sub, s->m78);
                     s->m78 = -1;

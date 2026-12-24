@@ -4,7 +4,7 @@ struct BF30 { char pad[48]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; }
 extern s32 sda13_m69c0;
 extern char D_803AF484[];
 void fn_801806ac(char *, u32);
-void fn_80180b20(char *, char *);
+void FxHandle_play(char *, char *);
 u32 fn_802049ac();
 s32 fn_802197cc();
 
@@ -19,7 +19,7 @@ void fn_8017c8e4(char *arg0, s32 arg1, s32 arg2, char *arg3) {
     temp_r3 = fn_802049ac(((s32)D_803AF484), 0xF);
     if (temp_r3 != 0U) {
         fn_801806ac(arg0 + 0x3C, temp_r3);
-        fn_80180b20(arg0 + 0x3C, arg0);
+        FxHandle_play(arg0 + 0x3C, arg0);
     }
     temp_f0 = (0.0f);
     M2C_FIELD(arg0, f32 *, 0x28) = temp_f0;

@@ -4,7 +4,7 @@
    form the indexed particle and colour addresses before applying the member displacement.
    GC 0x80209eec bounds the particle slots at 120. The handle builder stores indices below 16
    (0x8019a2bc..0x8019a2c8). 0x80209080..0x802090a8 writes RGBA at +0x140 and the byte at +0x180.
-   dec_first takes the handle as its second argument: it forwards r4 at 0x8019a77c and 0x8019a7d0 reads the key at handle +4 (Xbox 0x3c7c4 pushes the handle for the call). */
+   PageTable_RemoveUse takes the handle as its second argument: it forwards r4 at 0x8019a77c and 0x8019a7d0 reads the key at handle +4 (Xbox 0x3c7c4 pushes the handle for the call). */
 #include "refs/tp/libs/dolphin/include/dolphin/gx/GXStruct.h"
 #include "include/game/inl_shared.h"
 
@@ -24,7 +24,7 @@ struct M { Buf *x0; u16 x4; u16 x6; };
 struct Q { f32 x0, x4, x8, xc, x10, x14; GXColor x18; u8 x1c; char p1d[3]; };
 struct O;
 extern "C" void fn_8020902c(O *o, M *m, Q *q, int n, u8 flag);
-extern "C" void fn_8019a768(char *p, M *m);
+extern "C" void PageTable_RemoveUse(char *p, M *m);
 
 struct O {
     u8 x0; char p1[3]; f32 x4; char p8[4]; f32 xc; V3 x10; char p1c[4]; char *x20;
@@ -64,7 +64,7 @@ extern "C" void FUN_80209434(O *t, unsigned int i, f32 dt)
             Vtx *e = &m->x0->v[m->x6];
             if (e->xc != 0xffffffff) {
                 e->xc = -1;
-                fn_8019a768(t->x20 + 0xc, m);
+                PageTable_RemoveUse(t->x20 + 0xc, m);
             }
         }
     } else {

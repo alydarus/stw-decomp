@@ -20,7 +20,7 @@ typedef struct Obj8014a6ec {
     Child8014a6ec *x34c;
 } Obj8014a6ec;
 extern char D_80358F58[];
-void fn_8005cf58(char *);
+void ActiveCharacters_RumbleLong(char *);
 void fn_8014aef8(int);
 void fn_8014ccc4(Child8014a6ec *, int);
 void fn_8014e810(Child8014a6ec *, u8, int);
@@ -41,5 +41,5 @@ void child_list_update(Obj8014a6ec *obj, u8 force) {
     if (obj->x2e3 != 0 && obj->x34c->state == 6) {
         fn_8014ccc4(obj->x34c, 1);
     }
-    fn_8005cf58(D_80358F58);
+    ActiveCharacters_RumbleLong(D_80358F58);
 }

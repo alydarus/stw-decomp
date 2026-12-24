@@ -78,12 +78,12 @@ extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 extern int sda_m7010;
 extern Character *sda_m7708;      /* the player */
 void Draw__13Kind_8031B168Fv(BeowulfKind *);
-void fn_800845c0(void *, int);
-u8 fn_80056a38(PlayerProgress *, int);
+void TextureSet_Bind(void *, int);
+u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
 
-static inline void Bind(TextureRef *texture) { if (texture) fn_800845c0(texture->set, texture->index); }
+static inline void Bind(TextureRef *texture) { if (texture) TextureSet_Bind(texture->set, texture->index); }
 static inline u8 HasPower(PowerState *power) {
     u8 rage = power->rage_mode;
     u8 guard = power->guard;
@@ -98,7 +98,7 @@ void BeowulfKind_Draw(BeowulfKind *kind) {
     Draw__13Kind_8031B168Fv(kind);
     if (!kind->single.character->visible) return;
     if (!kind->single.base.stone) Bind(sda_m7310->ref);
-    if (sda_m7010 == 3 || !fn_80056a38(sda_m7708->progress, 2)) {
+    if (sda_m7010 == 3 || !PlayerProgress_HasWeapon(sda_m7708->progress, 2)) {
         u8 show;
         Character *c;
         show = 1;
@@ -117,7 +117,7 @@ void BeowulfKind_Draw(BeowulfKind *kind) {
         SetColour(&kind->item.colour, orange);
     } else {
         Mtx44 *bones;
-        if (sda_m7010 != 3 && fn_80056a38(sda_m7708->progress, 2)) return;
+        if (sda_m7010 != 3 && PlayerProgress_HasWeapon(sda_m7708->progress, 2)) return;
         bones = kind->single.character->bone_matrices;
         if (kind->axe.standard.count) fn_8020a9b8(&kind->axe.standard, bones, 1, 0);
         if (kind->axe.shiney.count) fn_8020a9b8(&kind->axe.shiney, bones, 1, 0);

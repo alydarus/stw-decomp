@@ -43,7 +43,7 @@ struct Door {
 extern "C" {
 extern RigidBodies D_8038D280;
 u8 fn_80066434(Door *);
-void fn_800d9660(RigidBody *);
+void RigidBody_Reset(RigidBody *);
 }
 
 extern "C" void fn_8023d260(Door *door)
@@ -54,7 +54,7 @@ extern "C" void fn_8023d260(Door *door)
     door->moving = 0;
     door->forceClose = 0;
     door->inside = 0;
-    fn_800d9660(&D_8038D280.body[door->openBody]);
+    RigidBody_Reset(&D_8038D280.body[door->openBody]);
 
     close = &D_8038D280.body[door->closeBody];
     close->active = 0;

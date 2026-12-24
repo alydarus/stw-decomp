@@ -74,8 +74,8 @@ struct Mover {
 struct C { char p0[0x128]; F8 f128; };
 struct S { char p0[0x14]; V4 pos; char p24[0x310 - 0x24]; char health[4]; };
 struct O { char p0[0x28]; C *manager; A *host; char p30[4]; Mover *steering; char p38[4]; S *target; char p40[4]; V4 probe_start; char p54[0x7c - 0x54]; F8 f7c; };
-extern "C" u8 fn_8008a818(Col *, V4 *, V4 *, V4 *);
-extern "C" void fn_8008c880(Col *, V4 *, void *);
+extern "C" u8 Path_ClipMove(Col *, V4 *, V4 *, V4 *);
+extern "C" void Path_MoveTo(Col *, V4 *, void *);
 extern "C" void fn_80127174(void *);
 extern "C" void BlockPlace__7TacticsFUcf(void *, u8, float);
 extern "C" void OpenPlace__7TacticsFUcf(void *, u8, float);
@@ -116,7 +116,7 @@ static inline void Retarget(Mover *x)
     } else if (g && g->f234.a0 && !HasT(g) && !g->f5d1.a2) {
         x->f66.a3 = 1;
     } else if (g) {
-        fn_8008c880(&x->owner->col, p, g);
+        Path_MoveTo(&x->owner->col, p, g);
     }
 }
 extern "C" void fn_80138b04(O *o)
@@ -162,7 +162,7 @@ extern "C" void fn_80138b04(O *o)
         c->f128.a3 = 0;
     }
     {
-        u8 hit = fn_8008a818(&o->host->col, &o->probe_start, &tgt, &res);
+        u8 hit = Path_ClipMove(&o->host->col, &o->probe_start, &tgt, &res);
         V4 d;
         d = o->host->pos - o->steering->path_goal;
         dir = Sector(d);

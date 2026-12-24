@@ -27,11 +27,11 @@ struct Act9d_Hydra157 : Activity {    /* vtable 0x803239E8, constructor 0x80153f
     virtual void AnimEnded();    /* 0x80154124 */
     virtual ~Act9d_Hydra157();
 };
-extern "C" void fn_80048ac4(Character *, int);
+extern "C" void Character_SetAllianceGroup(Character *, int);
 Act9d_Hydra157::~Act9d_Hydra157() {
     owner->flags233.b1 = 1;
     flags.b5 = 1;
     flags.b6 = 1;
     owner->health_mode = 2;
-    fn_80048ac4(owner, 9);
+    Character_SetAllianceGroup(owner, 9);
 }

@@ -33,7 +33,7 @@ struct Mtx44 {
     }
 };
 
-/* the unit's own object: 8028ec88 and 8028ed08 pass it to fn_80045b0c / FUN_80045c2c, which fill +0x0 .. +0x6b;
+/* the unit's own object: 8028ec88 and 8028ed08 pass it to Character_SaveSnapshot / Character_RestoreSnapshot, which fill +0x0 .. +0x6b;
    the constructor only clears the first word (FUN_8028ecd4 clears it again later) */
 struct O_80457414 {
     u32 x0;

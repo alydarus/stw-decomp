@@ -19,7 +19,7 @@ extern Camera D_803849c8;
 extern void *sda_m6a54;
 extern RGB sda2_m3c44;
 extern const RGBA sda2_m3c40;
-extern void fn_80197884(void *, const V3 *, RGB *);
+extern void SpriteEffectsManager_StartImpact_80197884(void *, const V3 *, RGB *);
 extern void fn_80224f5c(char *, E *, RGBA *, f32);
 static inline Mtx *getm(E *o, Q *q, int j) {
     Mtx *m;
@@ -51,7 +51,7 @@ static inline void trig(const V3 *p, RGB *c) {
         set3(pd, p->x - k->x, p->y - k->y, p->z - k->z);
         if (!(mag2(pd) < 1600.0f)) return;
     }
-    fn_80197884(sda_m6a54, p, c);
+    SpriteEffectsManager_StartImpact_80197884(sda_m6a54, p, c);
 }
 typedef struct { char pad0[0x24]; char effect[4]; } Owner;
 void fn_80222760(Owner *o, const E *e) {

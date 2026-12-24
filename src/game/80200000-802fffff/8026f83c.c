@@ -9,7 +9,7 @@ extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *__ct__11L3_8033b2c4Fv(void *);
 extern int __cvt_fp2unsigned(float);
 extern void fn_8022c6c4(void *, S *);
-extern void fn_801cfc58(void *, void *, int);
+extern void Entity_803301E8_set_x3c_x40(void *, void *, int);
 void *fn_8026f83c(O *o, const P **pp) {
     void *x;
     const P *p = *pp;
@@ -31,6 +31,6 @@ void *fn_8026f83c(O *o, const P **pp) {
     s.d = p->x50;
     s.e = o->x3c + p->x4c;
     fn_8022c6c4(x, &s);
-    fn_801cfc58(x, p->x38, o->x38 + p->x40);
+    Entity_803301E8_set_x3c_x40(x, p->x38, o->x38 + p->x40);
     return x;
 }

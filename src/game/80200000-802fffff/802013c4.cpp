@@ -22,12 +22,12 @@ struct H {
         return false;
     }
 };
-extern "C" void fn_8018109c(H *);
+extern "C" void FxHandle_stop(H *);
 /* Plasma effect (fields named as in include/match/plasma.h; target: the object whose +0x14 position the sound follows, 80200dbc) */
 struct T { char p0[0x10]; int kind; char p14[0x738 - 0x14]; int pattern; H sound; int target; };
 extern "C" void fn_802013c4(T *t) {
     t->kind = 9;
     t->pattern = 0;
-    if (t->sound.obj && t->sound.valid()) fn_8018109c(&t->sound);
+    if (t->sound.obj && t->sound.valid()) FxHandle_stop(&t->sound);
     t->target = 0;
 }

@@ -48,8 +48,8 @@ extern u8 fn_80278178(Slot *, V4 *, void *, u8, f32, f32);
 extern void fn_80276b24(Slot *, E *, void *, Tbl *, void *);
 extern void fn_80276c6c(Slot *, E *, Tbl *, void *);
 extern void fn_802769c4(Slot *, E *, void *, Tbl *);
-extern void fn_8019a768(void *, H *);
-extern void fn_8019a710(void *, H *);
+extern void PageTable_RemoveUse(void *, H *);
+extern void PageTable_AddUse(void *, H *);
 }
 
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
@@ -99,7 +99,7 @@ extern "C" u8 fn_802779c0(E *e, char *a, char *b, Tbl *tb, u8 on, f32 dt)
                 s->on = 0;
                 kill(s);
                 e->a0--;
-                fn_8019a768(b + 0xc, e->sa[i].h);
+                PageTable_RemoveUse(b + 0xc, e->sa[i].h);
             }
         }
     }
@@ -119,7 +119,7 @@ extern "C" u8 fn_802779c0(E *e, char *a, char *b, Tbl *tb, u8 on, f32 dt)
                     s->on = 0;
                     kill(s);
                     e->a1--;
-                    fn_8019a768(b + 0xc, e->sb[i].h);
+                    PageTable_RemoveUse(b + 0xc, e->sb[i].h);
                 }
             }
         }
@@ -155,7 +155,7 @@ extern "C" u8 fn_802779c0(E *e, char *a, char *b, Tbl *tb, u8 on, f32 dt)
                 e->sc[i].on = 0;
                 kill(&e->sc[i]);
                 e->a2--;
-                fn_8019a768(b + 0xc, ((S2 *)((char *)e + 0x60 + i * 0x20))->x30);
+                PageTable_RemoveUse(b + 0xc, ((S2 *)((char *)e + 0x60 + i * 0x20))->x30);
             }
         }
     }
@@ -172,7 +172,7 @@ extern "C" u8 fn_802779c0(E *e, char *a, char *b, Tbl *tb, u8 on, f32 dt)
                 if (!v->sa[0].on) {
                 fn_80276b24(s, e, a, tb, e->x14);
                 e->a0++;
-                fn_8019a710(b + 0xc, e->sa[e->b0].h);
+                PageTable_AddUse(b + 0xc, e->sa[e->b0].h);
                 if (++e->b0 >= 2) e->b0 = 0;
                 done = 1;
                 }
@@ -184,7 +184,7 @@ extern "C" u8 fn_802779c0(E *e, char *a, char *b, Tbl *tb, u8 on, f32 dt)
                 if (!v->sb[0].on) {
                 fn_80276c6c(s, e, tb, e->x14);
                 e->a1++;
-                fn_8019a710(b + 0xc, e->sb[e->b1].h);
+                PageTable_AddUse(b + 0xc, e->sb[e->b1].h);
                 if (++e->b1 >= 1) e->b1 = 0;
                 done = 1;
                 }
@@ -196,7 +196,7 @@ extern "C" u8 fn_802779c0(E *e, char *a, char *b, Tbl *tb, u8 on, f32 dt)
                 if (!v->sc[0].on) {
                 fn_802769c4(s, e, a + 0x38, tb);
                 e->a2++;
-                fn_8019a710(b + 0xc, e->sc[e->b2].h);
+                PageTable_AddUse(b + 0xc, e->sc[e->b2].h);
                 if (++e->b2 >= 1) e->b2 = 0;
                 }
             }

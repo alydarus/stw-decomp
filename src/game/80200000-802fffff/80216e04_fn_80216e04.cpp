@@ -1,7 +1,7 @@
 /* fn_80216e04 @ 80216e04  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (no opt_propagation pragma, no char * views; the
    catalogue symbol of this function is the shared name `fn`). Resets the object, then starts it: id c,
-   range lo/hi, mode 3, position from p lifted by 1 before and after fn_80071118; returns 4/3 + hi.
+   range lo/hi, mode 3, position from p lifted by 1 before and after Grid_PutPointOnGround; returns 4/3 + hi.
    - The reset is the Xbox method 0x158610 written inline: clears +0x18/+0x1c/+0xc/+0x8/+0x14, the ten `a` slots, the four
      timers (CL_80217614, an out-of-line call here), the `on` byte of the ten `b` slots and +0x14c/+0x1a8/
      +0x3c/+0x34, in that order.
@@ -45,7 +45,7 @@ struct O {
 };
 extern "C" void *sda_m7538;
 extern "C" void fn_80217614(Timer *);
-extern "C" void fn_80071118(void *, V4 *, V4 *);
+extern "C" void Grid_PutPointOnGround(void *, V4 *, V4 *);
 
 static inline void reset(O *o)
 {
@@ -81,7 +81,7 @@ extern "C" f32 fn_80216e04(O *o, const V4 *p, int c, f32 lo, f32 hi)
     o->mode = 3;
     o->pos = *p;
     o->pos.y += 1.0f;
-    fn_80071118(sda_m7538, &o->pos, &t);
+    Grid_PutPointOnGround(sda_m7538, &o->pos, &t);
     o->pos.y += 1.0f;
     return 1.3333334f + o->x2c;
 }

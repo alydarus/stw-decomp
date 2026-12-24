@@ -11,20 +11,20 @@ typedef struct Font {
     Record records[0x48];
     void *pages;
 } Font;
-extern char fn_800788cc[];
+extern char FontTable_dtor[];
 extern char fn_800789c8[];
-void fn_800746a8(void **);
+void PageArray_Free(void **);
 void fn_80268d78(Font *);
 void __destroy_arr(void *, char *, s32, s32);
 
 Font *__dt__4FontFv(Font *font, s16 del) {
     if (font != 0) {
-        fn_800746a8(&font->pages);
+        PageArray_Free(&font->pages);
         if (&font->pages != 0) {
-            fn_800746a8(&font->pages);
+            PageArray_Free(&font->pages);
         }
         if (font->records != 0) {
-            __destroy_arr(font->records, fn_800788cc, 0x194, 0x48);
+            __destroy_arr(font->records, FontTable_dtor, 0x194, 0x48);
         }
         if (font->slots != 0) {
             __destroy_arr(font->slots, fn_800789c8, 8, 0x48);

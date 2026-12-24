@@ -7,7 +7,7 @@ struct Health {
     short hp; /* 0x00a [D] current health */
     short shield_strength; /* 0x00c [D] breakable shield strength */
     uchar _pad_00e[0x12];
-    float retaliate_f; /* 0x020 [I] 0.1 + 0.1*byte+0x40  (FUN_800a0798) */
+    float retaliate_f; /* 0x020 [I] 0.1 + 0.1*byte+0x40  (Tactics_PostNote40000) */
     uchar _pad_024[0x8];
     int reserved2c; /* 0x02c [I] cleared by FUN_800a0288 */
     uchar muller_count_a; /* 0x030 [D] consecutive-hit counters reset by FUN_800a0288 */

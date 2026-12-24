@@ -2,7 +2,7 @@
    AI-generated. Per-frame update of a fading object (state at 0x14, level 0..100 at 0x18, rate 300 per unit dt):
    1 raises the level and goes to 2 when fn_802158c4 says done; 2 lowers it and returns 0 at zero; 3 raises it and,
    at 100, goes to 4 when fn_802157e0 says done; 4 lowers it and at zero uses the object's position at 0x40
-   (fn_80197438, then fn_80197c34 twice), calls fn_80281a38 on the system at r13-0x69c0 + 0x178, fn_80215534, and
+   (SpriteEffectsManager_StartDust_80197438, then SpriteEffectsManager_StartImpact_80197c34 twice), calls fn_80281a38 on the system at r13-0x69c0 + 0x178, fn_80215534, and
    goes to 5; 5 returns 0 once fn_80215548 reports done. Then it applies the colour from fn_80215c90 through
    fn_802159dc, runs fn_802163ec / fn_802165a0 with dt and returns 1.
    Rewrite of the old register transcription without its optimisation pragmas (same behaviour).
@@ -23,8 +23,8 @@ struct Fader { char p0[0x14]; int state; f32 level; char p1c[0x40 - 0x1c]; V4 x4
 extern "C" {
 extern char *sda13_m69c0;
 extern void *sda13_m6a54;
-void fn_80197438(void *, void *);
-void fn_80197c34(void *, void *);
+void SpriteEffectsManager_StartDust_80197438(void *, void *);
+void SpriteEffectsManager_StartImpact_80197c34(void *, void *);
 int FUN_80281a38(void *, const V4 *, int, u8);
 void fn_80215534(Fader *);
 u8 fn_80215548(Fader *, f32);
@@ -71,9 +71,9 @@ u8 fn_80215300(Fader *f, u8 arg, f32 dt)
             f->level = 0.0f;
             int i;
             char *sys = sda13_m69c0;
-            fn_80197438(sda13_m6a54, &f->x40);
+            SpriteEffectsManager_StartDust_80197438(sda13_m6a54, &f->x40);
             for (i = 0; i < 2; i++)
-                fn_80197c34(sda13_m6a54, &f->x40);
+                SpriteEffectsManager_StartImpact_80197c34(sda13_m6a54, &f->x40);
             FUN_80281a38(sys + 0x178, &f->x40, 2, 1);
             fn_80215534(f);
             f->state = 5;

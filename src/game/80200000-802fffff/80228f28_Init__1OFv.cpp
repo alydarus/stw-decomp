@@ -3,7 +3,7 @@
  * 802290f4..80229138 using the last row for all three translations. 8022907c/88 call cos and sin.
  * 80478347 guards the shared writable identity at 8034c0fc. The allocator at 80228fac takes size 0x10,
  * a heap, the existing filename at 80308c92, line 0x33 and alignment 4. At 80228fc4..cc the ctor reads byte +8 before assigning its top bit.
- * The adjust-to-base test at 8022913c..48 passes this+0x40 in r7. Both model calls target the C symbol fn_800d9fe0:
+ * The adjust-to-base test at 8022913c..48 passes this+0x40 in r7. Both model calls target the C symbol RigidBodies_Create:
  * it compares the name from r5 at 800da024 and returns a model index at 800da0a4. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
@@ -101,7 +101,7 @@ extern "C" SlotTables D_80359ce0;
 extern "C" char D_8035b330[];
 extern "C" char D_8038d280[];
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
-extern "C" void init_if_ready_b(Helper *, int, int);
+extern "C" void FxHandle_attach_by_id(Helper *, int, int);
 
 struct B0 {
     char p0[0x40];
@@ -112,7 +112,7 @@ struct B1 {
     Mtx m;
 };
 
-extern "C" int fn_800d9fe0(void *, int, const char *, int, B1 *, void *, const Mtx *);
+extern "C" int RigidBodies_Create(void *, int, const char *, int, B1 *, void *, const Mtx *);
 
 struct O : B0, B1 {
     char p84[0x98 - 0x84];
@@ -145,15 +145,15 @@ void O::Init()
     xec = EntityManager_get_entity_mapped(D_8035b330, xcc);
     if (fn_80229acc(this)) {
         helper = new (&D_8033a788, D_80308b20 + 0x172, 0x33, 4) Helper;
-        init_if_ready_b(helper, 0x3b, 0);
+        FxHandle_attach_by_id(helper, 0x3b, 0);
     }
     Ident(&m);
     m.SetRotY(rot_y);
     m.Translate(&pos);
-    xe4 = fn_800d9fe0(D_8038d280, xc0, xbc, 4, this, xec, &m);
+    xe4 = RigidBodies_Create(D_8038d280, xc0, xbc, 4, this, xec, &m);
     if (fn_80229ae0(this)) {
         xf0 = EntityManager_get_entity_mapped(D_8035b330, xd0);
-        xe8 = fn_800d9fe0(D_8038d280, xc8, xc4, 4, this, xf0, &m);
+        xe8 = RigidBodies_Create(D_8038d280, xc8, xc4, 4, this, xf0, &m);
     }
     if (xd4)
         xf4 = EntityManager_get_entity_mapped(D_8035b330, xd4);

@@ -49,10 +49,10 @@ struct Ballista3 {
     void *attachedPlayer;
 };
 
-extern "C" void fn_801cf754(Ballista3 *);
+extern "C" void Entity_803301E8_ResetState(Ballista3 *);
 
 extern "C" void fn_8018fc90(Ballista3 *ballista) {
-    fn_801cf754(ballista);
+    Entity_803301E8_ResetState(ballista);
     ballista->child->v35();
     ballista->child->occupant = 0;
     ballista->attachedPlayer = 0;

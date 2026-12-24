@@ -10,7 +10,7 @@ typedef struct S80208ac8 {
 extern char fn_8020a034[];
 s32 fn_80268d78(s32);
 s32 __destroy_new_array(M2C_UNK, s32);
-M2C_UNK fn_80199f24(char *);
+M2C_UNK SpriteStore_Free(char *);
 
 void fn_80208ac8(S80208ac8 *arg0) {
     u32 temp_r3;
@@ -32,5 +32,5 @@ void fn_80208ac8(S80208ac8 *arg0) {
         fn_80268d78((s32) temp_r3_3);
         arg0->x68 = 0U;
     }
-    fn_80199f24(arg0->x10);
+    SpriteStore_Free(arg0->x10);
 }

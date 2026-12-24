@@ -18,8 +18,8 @@ struct AnimPlayer {
 struct Character;
 struct Body { char p0[0x78]; Bits flags78; };
 extern "C" char D_803C8678[];
-extern "C" void fn_8004adf0(Character *, int, int);
-extern "C" void fn_801bd950(void *, Character *);
+extern "C" void Character_TakeSimpleDamage(Character *, int, int);
+extern "C" void Burns_RemoveCharacter(void *, Character *);
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -55,8 +55,8 @@ struct Activity_8031C08C : Activity {    /* vtable 0x8031C08C */
 void Activity_8031C08C::Update() {
     switch (state) {
     case 4:
-        fn_8004adf0(owner, owner->health_hp, 0);
-        if (owner->flags239.b1 && owner->body->flags78.b5) fn_801bd950(D_803C8678, owner);
+        Character_TakeSimpleDamage(owner, owner->health_hp, 0);
+        if (owner->flags239.b1 && owner->body->flags78.b5) Burns_RemoveCharacter(D_803C8678, owner);
         break;
     case 0:
         Enter();

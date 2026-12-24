@@ -3,11 +3,11 @@
 struct DD { char pad[0x14]; int x; };
 extern struct DD D_8038d9e0;
 struct T { char p[4]; u8 b4; };
-void fn_800e0794(void *, int);
+void Lights_TurnOff(void *, int);
 void fn_80217614(struct T *t) {
     u8 h = t->b4;
     if ((s8)h != -1) {
-        fn_800e0794(&D_8038d9e0.x, h);
+        Lights_TurnOff(&D_8038d9e0.x, h);
         *(s8 *)&t->b4 = -1;
     }
 }

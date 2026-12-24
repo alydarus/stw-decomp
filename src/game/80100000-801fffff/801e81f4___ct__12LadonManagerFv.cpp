@@ -33,7 +33,7 @@ struct Entity_8031B858 : Entity {
     virtual ~Entity_8031B858();
 };
 struct LadonManager;
-extern "C" void fn_801e8390(LadonManager *);
+extern "C" void LadonManager_init(LadonManager *);
 extern LadonManager *sda_m6800;
 struct LadonManager : Entity_8031B858 {
     int x20, x24, x28, x2c, x30; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1;
@@ -65,6 +65,6 @@ LadonManager::LadonManager() {
     xb9c = 0.0f;
     xba0 = 0.0f;
     c7 = 0;
-    fn_801e8390(this);
+    LadonManager_init(this);
     sda_m6800 = this;
 }

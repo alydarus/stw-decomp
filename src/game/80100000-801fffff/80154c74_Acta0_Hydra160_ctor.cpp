@@ -6,7 +6,7 @@
 
 #include "match/G2/act3.h"
 static inline void loopN(Owner *o, int st, int k) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;
@@ -15,7 +15,7 @@ static inline void loopN(Owner *o, int st, int k) {
     o->t3 = o->t1;
     o->n2 = o->n + k;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Acta0_Hydra160 : Activity {

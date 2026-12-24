@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Sets up one pool-handle object: handle from fn_8019a390, entry looked up in the bank, then a zero vector and three zeros. */
+/* Sets up one pool-handle object: handle from SpriteStore_AllocSprite, entry looked up in the bank, then a zero vector and three zeros. */
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 typedef struct Model { char p0[0x14]; u16 x14; } Model;
 typedef struct Entry { char p0[8]; } Entry;
@@ -16,12 +16,12 @@ typedef struct O {
     const Model *x64;
     Bank *x68;
 } O;
-extern "C" u32 FUN_8019a390(Bank *, int);
+extern "C" u32 SpriteStore_AllocSprite(Bank *, int);
 extern "C" void fn_8022045c(O *o, Bank *bank, const Model *m)
 {
     o->x68 = bank;
     o->x64 = m;
-    o->x0 = FUN_8019a390(bank, m->x14);
+    o->x0 = SpriteStore_AllocSprite(bank, m->x14);
     {
         u32 h = o->x0;
         o->x4 = (Entry *)(((char **)bank->x8)[(h >> 16) * 8 + 6] + (h & 0xffff) * 8);

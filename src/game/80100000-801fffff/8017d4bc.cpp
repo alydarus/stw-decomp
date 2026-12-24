@@ -29,15 +29,15 @@ struct O {
     u32 x44;
     u32 x48;
 };
-extern "C" u8 FUN_800669d8(O *);
+extern "C" u8 Entity_is_enabled(O *);
 extern "C" void EntityManager_trigger(void *, int, O *);
 extern "C" u32 fn_802060e0(void *);
-extern "C" void fn_8006a8f0(void *, A *, V4 *, int, int, int, int, int, int);
+extern "C" void EntityManager_spawn_pickup(void *, A *, V4 *, int, int, int, int, int, int);
 extern "C" char D_8035b330[];
 extern "C" char sda_m6630;
 extern "C" void fn_8017d4bc(O *o, A *a);
 void fn_8017d4bc(O *o, A *a) {
-    if (FUN_800669d8(o) && o->x44 < o->x1c) {
+    if (Entity_is_enabled(o) && o->x44 < o->x1c) {
         o->x44++;
         if (o->x44 <= o->x18) {
             EntityManager_trigger(D_8035b330, o->x2c, o);
@@ -56,7 +56,7 @@ void fn_8017d4bc(O *o, A *a) {
                 v.y = p->y;
                 v.z = p->z;
                 v.w = p->w;
-                fn_8006a8f0(D_8035b330, a, &v, o->x14, 0, 0, 0, 0, 0);
+                EntityManager_spawn_pickup(D_8035b330, a, &v, o->x14, 0, 0, 0, 0, 0);
                 o->x48++;
                 EntityManager_trigger(D_8035b330, o->x3c, o);
                 if (o->x48 == o->x28) EntityManager_trigger(D_8035b330, o->x40, o);

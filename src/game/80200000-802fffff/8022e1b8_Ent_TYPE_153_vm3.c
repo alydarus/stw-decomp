@@ -5,8 +5,8 @@ typedef struct S8022e1b8 {
     s32 x30;
     s8 x34;
 } S8022e1b8;
-s32 fn_800666e8(s32, s32);
+s32 Entity_trigger_target(s32, s32);
 void fn_8022e1b8__15Ent_IGNITE_AREAFv(S8022e1b8 *arg0) {
-    fn_800666e8((s32) arg0, arg0->x30);
+    Entity_trigger_target((s32) arg0, arg0->x30);
     arg0->x34 = 1;
 }

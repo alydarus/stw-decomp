@@ -28,7 +28,7 @@ typedef struct
   char p10[0xc];
   char x1c[4];
 } O;
-extern void fn_8019a768(void *, X *);
+extern void PageTable_RemoveUse(void *, X *);
 inline static void body(O *o, int k, int z)
 {
   int i;
@@ -37,7 +37,7 @@ inline static void body(O *o, int k, int z)
   if ((*((u32 *) (0xc + (((int) s->x10->data) + (s->x10->h6 << 4))))) != 0xffffffffu)
   {
     *((int *) (0xc + (((int) x->data) + (s->x10->h6 << 4)))) = -1;
-    fn_8019a768(o->x1c, s->x10);
+    PageTable_RemoveUse(o->x1c, s->x10);
   }
   for (i = z; i < o->n; i++)
   {

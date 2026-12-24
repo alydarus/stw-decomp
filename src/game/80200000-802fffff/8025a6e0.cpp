@@ -31,14 +31,14 @@ typedef struct Mg { char p[0x124]; char x124[0x12c - 0x124]; Bk *x12c; } Mg;
 extern "C" Gm *sda_m62a8;
 extern "C" Mg *sda_m69c0;
 extern "C" void *sda_m6a54;
-extern "C" void fn_8007b3ec(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" int fn_802638ac(void *, int, f32, Owner *);
-extern "C" u8 neg_minus_one(void *, void *);
+extern "C" u8 SpriteEffectsManager_IsValidHandle(void *, void *);
 extern "C" void fn_80193f64(void *, void *, int, f32);
 static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop)
 {
-    if (a->f1b0.a0) fn_8007b3ec(a->xe0);
+    if (a->f1b0.a0) ActorAnimView_CaptureBlendPose(a->xe0);
     a->state = s;
     a->anim_time = t;
     a->anim_rate = r;
@@ -52,7 +52,7 @@ static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop)
             a->anim_frame_err = d - a->anim_time_prev;
         }
     }
-    FUN_800abb38(a->xe0, a->xe0);
+    MatrixBlock_StartClip(a->xe0, a->xe0);
 }
 static inline void ensure(Gm *g)
 {
@@ -71,7 +71,7 @@ static inline void setn(Gm *g, int n)
         int i;
         int k = g->xec;
         for (i = 0; i < 0x20; i++) {
-            if (!neg_minus_one(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4)))))
+            if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4)))))
                 return;
             fn_80193f64(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4))), k, 2.5f);
         }
@@ -84,15 +84,15 @@ struct Activity {
     virtual void v0();
     Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
-struct D_8033df90 : Activity {
+struct Actc6_SpawnClones : Activity {
     int x10;
     u8 x14;
     u8 x15;
     u8 x16;
-    D_8033df90(Owner *o, u8 c);
+    Actc6_SpawnClones(Owner *o, u8 c);
     virtual void v0();
 };
-D_8033df90::D_8033df90(Owner *o, u8 c) : Activity(o, 0xc6) {
+Actc6_SpawnClones::Actc6_SpawnClones(Owner *o, u8 c) : Activity(o, 0xc6) {
     Owner *p;
     o->f30c.a6 = 1;
     f2 = 0;
@@ -122,4 +122,4 @@ D_8033df90::D_8033df90(Owner *o, u8 c) : Activity(o, 0xc6) {
     }
     x14 = 0;
 }
-void use_d(Owner *o, u8 c) { new D_8033df90(o, c); }
+void use_d(Owner *o, u8 c) { new Actc6_SpawnClones(o, c); }

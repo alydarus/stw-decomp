@@ -23,12 +23,12 @@ struct S {
     u8 pad10[0xc];
     u8 x1c[4];
 };
-extern "C" void fn_8019a768(void *, Em *);
+extern "C" void PageTable_RemoveUse(void *, Em *);
 static inline void release(E *e, void *pool)
 {
     if (e->em->w() != 0xffffffff) {
         e->em->w() = -1;
-        fn_8019a768(pool, e->em);
+        PageTable_RemoveUse(pool, e->em);
     }
 }
 static inline void remove(S *p, int idx)

@@ -46,8 +46,8 @@ struct Emitter {
 };
 struct DT { float x0, x4; char p8[8]; };
 extern DT D_80360434;
-extern "C" void fn_8018072c(Sound *, const V4 *);
-extern "C" void fn_801b1948(Emitter *, int);
+extern "C" void FxHandle_update(Sound *, const V4 *);
+extern "C" void ProjectileEmitter_UpdateCollisions(Emitter *, int);
 extern "C" void fn_801b1718(Emitter *o) {
     float dt = D_80360434.x4;
     float g = 0.5f * o->gravity;
@@ -75,7 +75,7 @@ extern "C" void fn_801b1718(Emitter *o) {
         m.m[2][3] += p->pos.z;
         o->sprites[o->used].m = m;
         o->used++;
-        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
+        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
     }
-    fn_801b1948(o, 0);
+    ProjectileEmitter_UpdateCollisions(o, 0);
 }

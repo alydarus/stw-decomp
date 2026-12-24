@@ -4,11 +4,11 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-void fn_801e2fa8(CombatManager *, u8 value, u8 on);
+void CombatManager_post_note80000(CombatManager *, u8 value, u8 on);
 
 void fn_801e1128(CrassusTacticalModule *module, BlastEntity *blast) {
     if (module->flags.b0) {
-        fn_801e2fa8(module->base.tactical.base.manager, 8, 0);
+        CombatManager_post_note80000(module->base.tactical.base.manager, 8, 0);
         module->flags.b0 = 0;
     }
     module->base.goal = (Class_v80316cf0 *)blast;

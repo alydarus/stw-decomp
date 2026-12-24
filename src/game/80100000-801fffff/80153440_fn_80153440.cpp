@@ -1,6 +1,6 @@
 /* fn_80153440 @ 80153440  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (no pointer casts): the destructor of an activity whose
-   vtable is 0x80323a24. It sets the owner's flag bits, clears +0x34c, calls fn_80048ac4(owner, 9), then
+   vtable is 0x80323a24. It sets the owner's flag bits, clears +0x34c, calls Character_SetAllianceGroup(owner, 9), then
    through the arena singleton (fn_80155e18) marks the slot's queue entry, sets the slot's two byte flags,
    restores the slot's position and two floats (from the default block for slots 0..6, from slot 15 with 2
    and 100 otherwise), notifies the arena when the owner is its current one, and chains to the base
@@ -42,7 +42,7 @@ extern "C" V4 D_803a8a1c;
 extern "C" f32 sda_m7e24;
 extern "C" f32 sda_m7e28;
 extern "C" Arena *fn_80155e18();
-extern "C" void fn_80048ac4(Owner *, int);
+extern "C" void Character_SetAllianceGroup(Owner *, int);
 extern "C" void fn_8014aef8(Arena *);
 
 struct B {
@@ -68,7 +68,7 @@ struct O : B {
         f0.b1 = 1;
         x4->health_mode = 0;
         x4->flags233.b2 = 0;
-        fn_80048ac4(x4, 9);
+        Character_SetAllianceGroup(x4, 9);
         i = x18;
         q = fn_80155e18()->slot(i);
         q->x54.b2 = 1;

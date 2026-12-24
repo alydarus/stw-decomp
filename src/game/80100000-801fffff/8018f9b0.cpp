@@ -17,19 +17,19 @@ extern char D_8038d280[];
 extern char D_80359ce0[];
 extern char D_8035b330[];
 extern char *sda_m7504;
-void fn_800d9660(Q *);
+void RigidBody_Reset(Q *);
 void fn_8015f5b0(Lis **);
 double cos(double);
 double sin(double);
-void fn_800cc378(void *, void *);
-void fn_80061198(Q2 *);
-void fn_800611d4(Q2 *);
+void HealthBars_Remove(void *, void *);
+void Flipbook_Restart(Q2 *);
+void Flipbook_Pause(Q2 *);
 void *EntityManager_get_entity_mapped(void *, int);
 void Entity_set_enabled(void *, u8);
 }
 static inline void B(unsigned int i) {
     Q *q = &(*(Q **)D_8038d280)[i];
-    fn_800d9660(q);
+    RigidBody_Reset(q);
     q->x54 = 1;
     q->x55 = 1;
     fn_8015f5b0(&q->x8);
@@ -51,7 +51,7 @@ static inline V4 rotY(V4 v, f32 a) {
     return V4(v.x * s + v.z * c, v.y, v.x * -c + v.z * s, v.w);
 }
 struct O;
-extern "C" void fn_8018fe78(O *);
+extern "C" void Ent_BALLISTA3_UpdateLinkedEntity(O *);
 struct O {
     char p0[0x48]; f32 x48, x4c, x50; char p54[4]; f32 x58; char p5c[0x68 - 0x5c]; V4 x68;
     char p78[0xc4 - 0x78]; unsigned int xc4; char pc8[0xd4 - 0xc8]; unsigned int xd4; char pd8[0xe4 - 0xd8]; int xe4; u8 xe8;
@@ -93,7 +93,7 @@ void O::Reset() {
     x1a0 = xc4;
     if (xc4 == 0) x1a0 = 10;
     if (x1b0) {
-        fn_800cc378(sda_m7504 + 0xcd4, this);
+        HealthBars_Remove(sda_m7504 + 0xcd4, this);
         x1b0 = 0;
     }
     if (xe8) {
@@ -103,11 +103,11 @@ void O::Reset() {
     if (xf4) {
         Q2 *q = &(*(Q2 **)(D_80359ce0 + 0x170))[xf8];
         q->x65 = 1;
-        fn_80061198(q);
-        fn_800611d4(q);
+        Flipbook_Restart(q);
+        Flipbook_Pause(q);
     }
     Entity_set_enabled(this, 1);
     x1b1 = 0;
     Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, xe4), 0);
-    fn_8018fe78(this);
+    Ent_BALLISTA3_UpdateLinkedEntity(this);
 }

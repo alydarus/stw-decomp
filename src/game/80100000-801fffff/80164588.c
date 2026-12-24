@@ -13,7 +13,7 @@ extern BIG D_8038f4f4;
 extern void fn_80163dac(O *);
 extern void UpdateTargets__8BodyListFv(O *);
 extern void fn_801348c0(O *);
-extern void fn_800e7630(E *);
+extern void CombatManager_StopTacticalModules(E *);
 static inline void run(E *e) {
     int i;
     for (i = 0; i < 7; i++) {
@@ -49,7 +49,7 @@ static inline void upd(O *o) { E *e;
 static inline void fin(O *o) { E *e;
         for (e = o->x0; e != 0; e = e->x4) {
             e->x0 = 2;
-            fn_800e7630(e);
+            CombatManager_StopTacticalModules(e);
         }
 }
 static inline void cbs(void) { N *n; for (n = sda_m7078; n != 0; n = n->next) n->cb(n); }

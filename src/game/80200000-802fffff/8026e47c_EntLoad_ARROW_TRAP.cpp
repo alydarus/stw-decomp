@@ -56,13 +56,13 @@ public:
     virtual void v0();
 };
 /* vtable 0x80330a50 */
-class Placed_80330a50 : public Entity_8031b858 {
+class Ent_ARROW_TRAP : public Entity_8031b858 {
 public:
     int pad20;
     Vector4 pos;
     float x34;
     u8 x38;
-    Placed_80330a50(const Vector4 &p, float a, u8 b) : pos(p), x34(a), x38(b) {}
+    Ent_ARROW_TRAP(const Vector4 &p, float a, u8 b) : pos(p), x34(a), x38(b) {}
     virtual void v0();
 };
 struct Record {
@@ -72,8 +72,8 @@ struct Record {
     float x38;
     int x3c;
 };
-extern "C" Placed_80330a50 *fn_8026e47c(void *, Record **record) {
+extern "C" Ent_ARROW_TRAP *fn_8026e47c(void *, Record **record) {
     Record *r = *record;
     Vector4 pos(r->pos);
-    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Placed_80330a50(pos, r->x38, r->x3c);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARROW_TRAP(pos, r->x38, r->x3c);
 }

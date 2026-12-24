@@ -12,7 +12,7 @@ typedef struct { char p[0x753]; F8 flags753; } G;
 extern G D_80448bc0;
 extern M44 D_803a8578;
 extern char D_803c76ec[];
-extern void fn_801b8e58(char *, V4 *, E *);
+extern void Fireballs_LaunchStationary(char *, V4 *, E *);
 static inline M44 *getm(E *q, int c) {
     u8 idx;
     if (q->skeleton == 0) return &D_803a8578;
@@ -29,7 +29,7 @@ void fn_8013a3d4(O *o) {
         float w;
         x = getm(o->host, 9);
         set4(&t, x->m[0][3], x->m[1][3], x->m[2][3], w);
-        fn_801b8e58(D_803c76ec + 0x9c8, &t, o->host);
+        Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &t, o->host);
         o->host->loaded = 0;
     }
     o->host->x23c = -6.0f;

@@ -2,13 +2,13 @@
 /* Name (gama20000, PR 186): 8007413c passes the environment stored at 800732ec; the 0x640 cells of 0x110 bytes are those built at 80070d04. */
 #include "match/ctx.h"
 extern char __dt__5WorldFv[];
-M2C_UNK fn_800710b0(s32);
+M2C_UNK Environment_free_cells(s32);
 M2C_UNK fn_80268d78(s32);
 M2C_UNK __destroy_arr(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 Environment_dtor(s32 arg0, s16 arg1) {
     if (arg0 != 0) {
-        fn_800710b0(arg0);
+        Environment_free_cells(arg0);
         __destroy_arr(arg0, ((s32)__dt__5WorldFv), 0x110, 0x640);
         if (arg1 > 0) {
             fn_80268d78(arg0);

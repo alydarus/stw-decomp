@@ -3,8 +3,8 @@
 /* E: 0xa4-byte entry of the table D_8038D280 (as in 8022803c); field names are address names */
 struct E { char pad0[0x20]; int v20; float v24; char pad28[0x7c]; };
 extern char D_8038D280[];
-void fn_800d8e54(struct E *, int);
-void fn_800d906c(struct E *);
+void RigidBody_Finish(struct E *, int);
+void RigidBody_Pose(struct E *);
 void fn_80232044(void *);
 void fn_80232220(void *);
 struct T { char pad0[0x64]; u8 v64; char pad65[3]; int index; char pad6c[0x2c]; u8 state; };
@@ -16,18 +16,18 @@ void fn_8023273c(struct T *t) {
         t->state = 1;
         if (t->v64) {
             e = &(*(struct E **)D_8038D280)[t->index];
-            fn_800d8e54(e, 0);
+            RigidBody_Finish(e, 0);
             f = e->v24;
             e->v20 = (int)(f / 0.1f);
-            fn_800d906c(e);
+            RigidBody_Pose(e);
         }
     case 1:
         if (t->v64) {
             e = &(*(struct E **)D_8038D280)[t->index];
-            fn_800d8e54(e, 0);
+            RigidBody_Finish(e, 0);
             f = e->v24;
             e->v20 = (int)(f / 0.1f);
-            fn_800d906c(e);
+            RigidBody_Pose(e);
         }
         t->state = 2;
         break;

@@ -16,7 +16,7 @@ static inline void CopyPosition(f32 *to, const f32 *from) {
     to[3] = from[3];
 }
 
-void fn_80134670(SteeringHelper *s, struct CombatManager *manager, AIChar *owner, struct TargetModule *navigator) {
+SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, AIChar *owner, struct TargetModule *navigator) {
     s->vtbl = D_8031CD00;
     s->update_cb = 0;
     s->late_update_cb = 0;
@@ -65,4 +65,5 @@ void fn_80134670(SteeringHelper *s, struct CombatManager *manager, AIChar *owner
     }
     s->flags66.b2 = 0;
     s->flags66.b3 = 0;
+    return s;    /* 800e54e0 stores the result */
 }

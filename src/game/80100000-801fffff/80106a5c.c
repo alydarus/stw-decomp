@@ -4,11 +4,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { void *p; } Str;
 extern void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, Str *);
-extern void fn_80007fb4(Str *, int);
+extern void WString_dtor(Str *, int);
 extern u16 *fn_80008ab0(Str *);
 extern u8 fn_80106654(Str *);
 extern u8 fn_80107490(void *, Str *);
-extern void fn_8007bc74(int, const char *, ...);
+extern void Debug_PrintFileMessage(int, const char *, ...);
 extern char D_802fa548[];
 int fn_80106a5c(void *o, Str *name) {
     Str t1;
@@ -17,11 +17,11 @@ int fn_80106a5c(void *o, Str *name) {
     u8 r;
     __ct__10UNI_STRINGFRC10UNI_STRING(&t1, name);
     r = fn_80106654(&t1);
-    fn_80007fb4(&t1, -1);
+    WString_dtor(&t1, -1);
     if (!r) return 0;
     __ct__10UNI_STRINGFRC10UNI_STRING(&t2, name);
     r = fn_80107490(o, &t2);
-    fn_80007fb4(&t2, -1);
+    WString_dtor(&t2, -1);
     if (r) {
         u16 *s = fn_80008ab0(name);
         char *d = buf;
@@ -31,7 +31,7 @@ int fn_80106a5c(void *o, Str *name) {
             d++;
             s++;
         }
-        fn_8007bc74(1, D_802fa548 + 0x211, buf);
+        Debug_PrintFileMessage(1, D_802fa548 + 0x211, buf);
         return 0;
     }
     return 1;

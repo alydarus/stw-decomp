@@ -23,8 +23,8 @@ struct Screen {
 extern "C" Screen *sda_m74e0;
 typedef void (*CardDone)(int result);
 extern "C" {
-void fn_800f30a0(int result);
-void fn_801ad3c8(CardDone);
+void MemoryCard_CheckRemovalDone(int result);
+void MemoryCard_ReadHeaders(CardDone);
 }
 static inline void Wait(Action *action, int a, int b) {
     sda_m74e0->answer = action;
@@ -40,5 +40,5 @@ struct CheckRemovalAction : Action {
 void CheckRemovalAction::Run(int a, int b) {
     sda_m74e0->endCheck = 0;
     Wait(next, a, b);
-    fn_801ad3c8(fn_800f30a0);
+    MemoryCard_ReadHeaders(MemoryCard_CheckRemovalDone);
 }

@@ -153,13 +153,13 @@ typedef struct { char p0[0xc]; int lineBefore; int line; HT t[10]; Ch ch; } O;  
 extern unsigned short sda_m78b8;
 extern "C" void fn_80007d68(Str *, const char *);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(Str *, void *);
-extern "C" void fn_80007fb4(Str *, int);
-extern "C" void fn_800081f0(Str *, Str *);
+extern "C" void WString_dtor(Str *, int);
+extern "C" void WString_Append(Str *, Str *);
 extern "C" void cat(Str *, void *, Str *);
 extern "C" u16 *fn_80008ab0(Str *);
-extern "C" u8 fn_80008ac0(Str *, void *);
-extern "C" u16 fn_80008d00(Str *);
-extern "C" unsigned int fn_800f6cf4(void *);
+extern "C" u8 WString_Equals(Str *, void *);
+extern "C" u16 WString_Length(Str *);
+extern "C" unsigned int StringList_Count(void *);
 extern "C" void *chunkidx(void *, u16);
 static inline int eq(Str *o, const signed char *s) {
     unsigned short *p = (unsigned short *)fn_80008ab0(o);
@@ -173,7 +173,7 @@ static inline int eq(Str *o, const signed char *s) {
 static inline unsigned int hash(Str *key) {
     unsigned int h = 0;
     const u16 *c = fn_80008ab0(key);
-    int n = fn_80008d00(key);
+    int n = WString_Length(key);
     u16 *p = (u16 *)&h;
     int i;
     for (i = n - 1; i >= 0; i--) p[i & 1] += c[i];
@@ -184,12 +184,12 @@ static inline int *find(HT *t, Str *key) {
     unsigned int i;
     unsigned int j;
     for (i = start; i < t->size; i++) {
-        if (fn_80008ac0(key, &t->ents[i])) return &t->ents[i].v;
-        if (fn_80008ac0(&t->empty, &t->ents[i])) return 0;
+        if (WString_Equals(key, &t->ents[i])) return &t->ents[i].v;
+        if (WString_Equals(&t->empty, &t->ents[i])) return 0;
     }
     for (j = 0; j < start; j++) {
-        if (fn_80008ac0(key, &t->ents[j])) return &t->ents[j].v;
-        if (fn_80008ac0(&t->empty, &t->ents[j])) return 0;
+        if (WString_Equals(key, &t->ents[j])) return &t->ents[j].v;
+        if (WString_Equals(&t->empty, &t->ents[j])) return 0;
     }
     return 0;
 }
@@ -251,12 +251,12 @@ extern "C" int FUN_8010a758(O *o) {
         o->lineBefore = o->line;
         o->line = it.p->number;
         fn_80007d68(&line, "\r\n");
-        for (i = 0; (u16)i < fn_800f6cf4(tk); i++) {
+        for (i = 0; (u16)i < StringList_Count(tk); i++) {
             fn_80007d68(&sp, " ");
             cat(&t, chunkidx(tk, i), &sp);
-            fn_800081f0(&line, &t);
-            fn_80007fb4(&t, -1);
-            fn_80007fb4(&sp, -1);
+            WString_Append(&line, &t);
+            WString_dtor(&t, -1);
+            WString_dtor(&sp, -1);
         }
         __ct__10UNI_STRINGFRC10UNI_STRING(&kw, chunkidx(tk, 0));
         s = (const signed char *)"/" "/"; p = (unsigned short *)fn_80008ab0(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
@@ -332,8 +332,8 @@ extern "C" int FUN_8010a758(O *o) {
                                                                                                                                                                                                                                                                                                 s = (const signed char *)"CHECK_REMOVAL"; p = (unsigned short *)fn_80008ab0(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
                                                                                                                                                                                                                                                                                                     s = (const signed char *)"END_CHECK"; p = (unsigned short *)fn_80008ab0(&kw); while (sda_m78b8 != *p && (unsigned short)*s == *p) { p++; s++; } if (*s != *p) {
                                                                                                                                                                                                                                                                                                         if (find(&o->t[2], &kw) == 0) {
-                                                                                                                                                                                                                                                                                                            fn_80007fb4(&kw, -1);
-                                                                                                                                                                                                                                                                                                            fn_80007fb4(&line, -1);
+                                                                                                                                                                                                                                                                                                            WString_dtor(&kw, -1);
+                                                                                                                                                                                                                                                                                                            WString_dtor(&line, -1);
                                                                                                                                                                                                                                                                                                             return 0;
                                                                                                                                                                                                                                                                                                         }
                                                                                                                                                                                                                                                                                                     }
@@ -408,8 +408,8 @@ extern "C" int FUN_8010a758(O *o) {
                 }
             }
         }
-        fn_80007fb4(&kw, -1);
-        fn_80007fb4(&line, -1);
+        WString_dtor(&kw, -1);
+        WString_dtor(&line, -1);
         inc(&it);
     }
     return 1;

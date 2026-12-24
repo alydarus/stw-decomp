@@ -15,15 +15,15 @@ struct Elem_8004a170 {
 struct Slots {
     Elem_8004a170 e[8];
 };
-struct Base_801eddd4 {    /* constructor 801eddd4, no destructor */
+struct PowerMeter {    /* constructor 801eddd4, no destructor */
     char p0[0x18];
 };
 /* layout as in its constructor 801ed858 */
-struct Obj_8004a0f4 : Base_801eddd4 {
+struct PowerState : PowerMeter {
     char p18[0x3c - 0x18];
     Item_80014400 a[5];
     char p64[0x80 - 0x64];
     Slots b;
-    ~Obj_8004a0f4();
+    ~PowerState();
 };
-Obj_8004a0f4::~Obj_8004a0f4() {}
+PowerState::~PowerState() {}

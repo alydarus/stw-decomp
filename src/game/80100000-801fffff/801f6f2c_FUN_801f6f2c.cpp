@@ -6,12 +6,12 @@ inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* three effects made with new; the classes are named after their destructors */
 struct Effect_801F7218 { ~Effect_801F7218(); };
-struct Effect_801F75C4 { ~Effect_801F75C4(); };
-struct Effect_801F7FD4 { ~Effect_801F7FD4(); };
+struct MissileVolley { ~MissileVolley(); };
+struct Beam { ~Beam(); };
 struct EffectSet {
     Effect_801F7218 *x0;
-    Effect_801F75C4 *x4;
-    Effect_801F7FD4 *x8;
+    MissileVolley *x4;
+    Beam *x8;
     ~EffectSet();
 };
 EffectSet::~EffectSet() {

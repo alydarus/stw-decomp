@@ -9,7 +9,7 @@ struct Buf_8006b834;
 struct Buf_8006c930;
 extern "C" {
 void CollisionInstances_free(Buf_8006c974 *);
-void fn_8006b834(Buf_8006b834 *);
+void IndexArray_Free(Buf_8006b834 *);
 void CollisionGridElements_free(Buf_8006c930 *);
 }
 struct Buf_8006c974 {
@@ -20,7 +20,7 @@ struct Buf_8006c974 {
 struct Buf_8006b834 {
     void *p;
     int n;
-    ~Buf_8006b834() { fn_8006b834(this); }
+    ~Buf_8006b834() { IndexArray_Free(this); }
 };
 struct Buf_8006c930 {
     void *p;

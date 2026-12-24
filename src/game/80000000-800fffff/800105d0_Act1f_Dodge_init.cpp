@@ -40,7 +40,7 @@ struct Act1f_Dodge : Activity {
 
 extern char D_803af484[];
 extern char D_803c8678[];
-extern "C" void fn_801be0c4(char *fx, Owner *o, f32 t);
+extern "C" void Burns_ExtinguishSoon(char *fx, Owner *o, f32 t);
 extern "C" void fn_8015e46c(Owner *o, int sound, int a);
 extern "C" void fn_80204340(char *fx, int id, Owner *o);
 
@@ -60,7 +60,7 @@ void Act1f_Dodge::init(u8 side, bool flag, int kind)
     owner->f30c.b2 = 1;
     f14.b0 = flag;
     f14.b2 = kind != 0;
-    if (kind && owner->f239.b6) fn_801be0c4(D_803c8678, owner, 0.5f);
+    if (kind && owner->f239.b6) Burns_ExtinguishSoon(D_803c8678, owner, 0.5f);
     f0.b2 = 0;
     f0.b1 = 0;
     f0.b4 = 0;

@@ -2,10 +2,10 @@
  * Static initialiser of this file's statics. Structural twins: __sinit_b_80012ae8_cpp of the earlier public revision
  * for the per-file statics (two halfwords in small data, a 4x4 matrix with m[3][1] = -2000 and five RGB5A1 colours;
  * shared .bss base 0x8038ca40: matrix, colours at +0x40), and this file's own functions in that revision, all clean
- * there: fn_800ab230 (the 22x22 relation switch), adj_matrix 0x800ab148 (sets or clears the two symmetric bits) and
+ * there: Alliance_GetDefaultRelation (the 22x22 relation switch), adj_matrix 0x800ab148 (sets or clears the two symmetric bits) and
  * fill_s16 0x800ab43c. The global at +0x58 = 0x8038ca98 (22 masks, 22 halfwords, 22 bytes; destructor FUN_800ab880,
  * registered through the chain block at +0x4c) is built by an inline constructor that runs those member functions; here
- * they are inlined because they are defined before the initialiser (adj_matrix calls fn_800ab230 out of line in the DOL
+ * they are inlined because they are defined before the initialiser (adj_matrix calls Alliance_GetDefaultRelation out of line in the DOL
  * because it comes first in the file). The fills read the small-data defaults at 0x80477de0 (s16) and 0x80477de2 (u8).
  * GC .ctors entry 0x802de010 points to 0x800ab55c; the catalogue supplies the unit initialiser name.
  * GC destructor 800ab880 has only the null and signed deletion-flag tests before operator delete.
@@ -53,7 +53,7 @@ struct R_9c {
         t1();
     }
     ~R_9c() { }
-    int fn_800ab230(u8 a, u8 b);
+    int Alliance_GetDefaultRelation(u8 a, u8 b);
     void adj_matrix();
     void fill_s16();
     void t1();
@@ -62,7 +62,7 @@ struct R_9c {
 extern s16 D_80477de0;
 extern u8 D_80477de2;
 
-inline int R_9c::fn_800ab230(u8 x, u8 y)
+inline int R_9c::Alliance_GetDefaultRelation(u8 x, u8 y)
 {
     int k;
     if (x == y && x != 21 && x != 0) return 1;
@@ -97,7 +97,7 @@ inline void R_9c::adj_matrix()
     u8 j;
     for (i = 0; i < 22; i++) {
         for (j = 0; j < 22; j++) {
-            if (fn_800ab230(i, j) == 3) {
+            if (Alliance_GetDefaultRelation(i, j) == 3) {
                 x0[i] |= 1 << j;
                 x0[j] |= 1 << i;
             } else {

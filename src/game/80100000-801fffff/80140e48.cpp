@@ -13,7 +13,7 @@
      return shows in the DOL: the byte at +0x428 stays in r4 and only the difference is cut to a byte (80140e88, 80140e90).
    - When the ring is full the post returns a null slot and it is still written to: the original does that (Xbox 0xc5199, no test). */
 extern "C" {
-void fn_8007bad8(const char *, ...);
+void Debug_Printf(const char *, ...);
 s32 fn_8007bb7c(void);
 extern char D_802fb8f8[];
 }
@@ -73,7 +73,7 @@ struct NoteRing {
             if (at == 10)
                 at = 0;
         } while (at != first);
-        fn_8007bad8(D_802fb8f8 + 0x172);
+        Debug_Printf(D_802fb8f8 + 0x172);
         fn_8007bb7c();
         return 0; /* ring full: the caller still writes through it (see above) */
     }

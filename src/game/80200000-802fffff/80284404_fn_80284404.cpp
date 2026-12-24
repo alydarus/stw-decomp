@@ -1,10 +1,10 @@
 /* fn_80284404 @ 80284404  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review edits by GPT-6.2 Astra and GPT-6.3 Astra) */
-/* Xbox partner 0x82750 (thiscall; found from the calls to 0xd79d0 = fn_80071c04 and the 100-entry limit, alliance
+/* Xbox partner 0x82750 (thiscall; found from the calls to 0xd79d0 = Grid_GetCellsInRadius and the 100-entry limit, alliance
    table 0x30f970, flag mask 9 on +0x20b and the bubble sort). There the distance is operator- 0x1ad760 (returns a new
    vector) followed by mag2 0x1ad530 (x*x + y*y + z*z), as V3 below; holding the difference in v gives the DOL (the
    unnamed expression (a - b).mag2() keeps the temporary on the stack, 240 words).
    Names from include/include (w6_types.h, skeleton_generated.h): skeleton, bone_matrices, anim_id, alliance_group,
-   flags233, weapon_kind, bone_count, bone_map, anim_data, pos (+0x14). fn_80071c04 argument order as on Xbox and in
+   flags233, weapon_kind, bone_count, bone_map, anim_data, pos (+0x14). Grid_GetCellsInRadius argument order as on Xbox and in
    fn_801283a0 (the float takes no GPR). Constants 8.0 and 144.0 from .sdata2. The sort swaps whole 12-byte entries
    (struct copies on Xbox too).
    Xbox 0x22cf0 takes the bone id as a signed char; the s8 conversion sits inside the else branch, where the DOL has the
@@ -66,7 +66,7 @@ extern T80284404 D_80454c0c[100];
 extern void *D_80478748;
 extern void WeaponVolume_world_points_single(const int *, P80284404 *, const f32 *);
 extern void WeaponVolume_world_points(const int *, int, P80284404 *, const f32 *);
-extern void fn_80071c04(void *, const P80284404 *, f32, S_80071c04 **, int, u8 *);
+extern void Grid_GetCellsInRadius(void *, const P80284404 *, f32, S_80071c04 **, int, u8 *);
 }
 
 /* Xbox 0x22cf0 (Character method; null skeleton gives the default matrix) */
@@ -116,7 +116,7 @@ extern "C" void fn_80284404(O80284404 *o) {
     o->x10 = 0;
     a = static_cast<Anim80284404 *>(o->x4->skeleton->anim_data[o->x4->anim_id]);
     weapon_points_80284404(o->x4, pts, a->x30 == 1 ? a->x3c : 0x3c);
-    fn_80071c04(D_80478748, pts, 8.0f, cells, 9, &n);
+    Grid_GetCellsInRadius(D_80478748, pts, 8.0f, cells, 9, &n);
     group = o->x4->alliance_group;
     for (i = 0; i < n; i++) {
         c = cells[i]->x100;

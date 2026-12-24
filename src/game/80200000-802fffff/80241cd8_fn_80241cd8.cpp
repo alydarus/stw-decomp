@@ -114,7 +114,7 @@ typedef struct {
     f32 next_time;
 } O80241cd8;
 
-extern void fn_8018d4f4(O80241cd8 *, u32);
+extern void GrabModule_SetState(O80241cd8 *, u32);
 
 void fn_80241cd8(O80241cd8 *o) {
     Ev *e;
@@ -124,7 +124,7 @@ void fn_80241cd8(O80241cd8 *o) {
         case 2:
             o->target = e->x0.p;
             if (o->target != 0) {
-                fn_8018d4f4(o, 7);
+                GrabModule_SetState(o, 7);
             }
             break;
         case 4:

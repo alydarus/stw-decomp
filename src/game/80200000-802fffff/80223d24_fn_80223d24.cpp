@@ -35,7 +35,7 @@ typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Sk *skeleton; } 
 extern "C" Th *D_80339b10[3];
 
 extern "C" int fn_80211f30(char *, V4 *, float);
-extern "C" void fn_80197dd0(void *, V4 *, int);
+extern "C" void SpriteEffectsManager_StartBang(void *, V4 *, int);
 extern "C" int fn_8021d4f4(char *, V4 *, int, int, int, V4 *);
 extern "C" int fn_80291c64(char *, const P *, int);
 
@@ -77,7 +77,7 @@ extern "C" void fn_80223d24(int unused, const P *p, f32 sp) {
     switch (lvl) {
     case 2:
     case 3:
-        fn_80197dd0(sda_m6a54, pa, 7);
+        SpriteEffectsManager_StartBang(sda_m6a54, pa, 7);
         // fall through
     case 0:
     case 1: {

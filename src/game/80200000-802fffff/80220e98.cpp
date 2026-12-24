@@ -100,8 +100,8 @@ extern "C" {
 double cos(double);
 double sin(double);
 void GXLoadTexObj(int obj, int map);
-void fn_8007d4b0(int);
-void fn_8007df54(int mode);
+void RenderState_SetTevMode(int);
+void RenderState_SetTextureStages(int mode);
 void RenderState_apply(int pal);
 void GXSetCullMode(int);
 void GXSetZCompLoc(int);
@@ -135,10 +135,10 @@ static inline f32 Distance(const V3 &a, const V3 &b) { V4 d; Sub((V3 *)&d, a, b)
 static inline void tevmode(int m) {
     if (sda_m744c != m) {
         if (sda_m744c != 0) {
-            fn_8007d4b0(sda_m744c);
+            RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
-        fn_8007df54(m);
+        RenderState_SetTextureStages(m);
         sda_m744c = m;
     }
 }

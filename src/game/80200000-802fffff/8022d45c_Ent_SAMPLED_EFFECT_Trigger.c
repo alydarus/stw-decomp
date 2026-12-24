@@ -4,8 +4,8 @@ typedef struct S8022d45c {
     char p0[0x14];
     s32 effect;    /* the sampled effect: 80061198 rewinds it, 800611b4 triggers it */
 } S8022d45c;
-M2C_UNK fn_800611b4(s32);
+M2C_UNK Flipbook_Resume(s32);
 
 void fn_8022d45c(S8022d45c *arg0) {
-    fn_800611b4(arg0->effect);
+    Flipbook_Resume(arg0->effect);
 }

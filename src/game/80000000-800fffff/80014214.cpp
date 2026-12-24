@@ -4,12 +4,12 @@
 
 #include "match/G2/act3.h"
 struct X { char p[6]; unsigned short h6; };
-struct D_80311768 : Activity {
+struct Act8f_FollowHost : Activity {
     V4 v; X *x; int h; int a; int b;
     virtual void d0();
-    D_80311768(Owner *o, int a, X *p, int b, V4 *v);
+    Act8f_FollowHost(Owner *o, int a, X *p, int b, V4 *v);
 };
-D_80311768::D_80311768(Owner *o, int aa, X *p, int bb, V4 *pv) : Activity(o, 0x8f) {
+Act8f_FollowHost::Act8f_FollowHost(Owner *o, int aa, X *p, int bb, V4 *pv) : Activity(o, 0x8f) {
     x = 0;
     o->f30c.b6 = 1;
     v.x = pv->x; v.y = pv->y; v.z = pv->z; v.w = pv->w;

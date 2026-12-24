@@ -26,7 +26,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void fn_8004765c(Character *);
+extern "C" void Character_UpdatePoseStatic(Character *);
 struct DummyCollisionKind : CharacterKind {
     char p54[0x21c];
     CharacterList list;
@@ -34,6 +34,6 @@ struct DummyCollisionKind : CharacterKind {
 };
 void DummyCollisionKind::UpdateAll() {
     if (list.count) {
-        for (Character *c = list.first; c; c = c->next) fn_8004765c(c);
+        for (Character *c = list.first; c; c = c->next) Character_UpdatePoseStatic(c);
     }
 }

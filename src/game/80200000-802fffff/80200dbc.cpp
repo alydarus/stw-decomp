@@ -4,12 +4,12 @@
 
 #include "match/G3/hnd.h"
 struct V { virtual u8 f(void *, u8); };
-extern "C" void fn_8018072c(H *, void *);
+extern "C" void FxHandle_update(H *, void *);
 /* Plasma effect (fields named as in include/match/plasma.h; target: the object whose +0x14 position the sound follows, 80200dbc) */
 struct T { char p0[0x10]; int kind; char bolt[0x2b4 - 0x14]; u8 count; char p2[0x738 - 0x2b5]; V *pattern; H sound; char *target; };
 extern "C" void fn_80200dbc(T *t) {
     if (t->kind != 9) {
-        if ((t->kind == 7 || t->kind == 5) && t->sound.obj && t->target) fn_8018072c(&t->sound, t->target + 0x14);
+        if ((t->kind == 7 || t->kind == 5) && t->sound.obj && t->target) FxHandle_update(&t->sound, t->target + 0x14);
         if (t->pattern->f(t->bolt, t->count)) {
             t->kind = 9;
             t->pattern = 0;

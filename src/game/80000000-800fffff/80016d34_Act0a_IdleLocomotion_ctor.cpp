@@ -23,8 +23,8 @@ struct Owner {
     struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; } *stats; char pad7[0x4fa - 0x314]; unsigned char path_last_point, path_active, x4fc; char pad7b[0x544 - 0x4fd];
     void *order_next; void *combat_mgr; char player_input[0x5d0 - 0x54c]; B8 f5d0; B8 f5d1;
 };
-extern "C" void fn_8007b3ec(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
     Owner *owner; int id;
@@ -32,7 +32,7 @@ struct Activity {
     Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 static inline void Play(Owner *o, int anim, float start_t, int ahead) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = anim;
     o->anim_time = start_t;
     o->anim_rate = 1.0f;
@@ -42,7 +42,7 @@ static inline void Play(Owner *o, int anim, float start_t, int ahead) {
     o->n2 = o->n + ahead;
     float end = 0.05f * (float)o->n2;
     o->anim_frame_err = end - o->anim_time_prev;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 /* the state is read again here in the original (lwz 0x1ac at 0x80016f68): a const-pointer accessor */
 static inline bool moving(const Owner *o) { return o->state != 0; }

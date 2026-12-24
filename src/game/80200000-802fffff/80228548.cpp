@@ -39,12 +39,12 @@ struct Data_803C76EC {
 
 extern "C" char D_8035b330[];
 extern "C" Data_803C76EC D_803c76ec;
-extern "C" u8 FUN_800669d8(Entity_8033A428 *);
+extern "C" u8 Entity_is_enabled(Entity_8033A428 *);
 extern "C" Entity *EntityManager_get_entity_mapped(void *, int);
-extern "C" void fn_801b8b2c(MissilePool *, const Vec4 *, Entity_8033A428 *, Entity *, u8, float);
+extern "C" void CatapultShots_LaunchAtEntity(MissilePool *, const Vec4 *, Entity_8033A428 *, Entity *, u8, float);
 
 extern "C" void fn_80228548(Entity_8033A428 *entity) {
-    if (!FUN_800669d8(entity)) return;
+    if (!Entity_is_enabled(entity)) return;
     if (!entity->ready) {
         entity->ready = 1;
         return;
@@ -57,6 +57,6 @@ extern "C" void fn_80228548(Entity_8033A428 *entity) {
     entity->position.w = origin->w;
 
     Entity *target = EntityManager_get_entity_mapped(D_8035b330, entity->targetId);
-    fn_801b8b2c(&D_803c76ec.missiles, &entity->position, entity, target, 1, 0.0f);
+    CatapultShots_LaunchAtEntity(&D_803c76ec.missiles, &entity->position, entity, target, 1, 0.0f);
     entity->launchCount++;
 }

@@ -1,7 +1,7 @@
 /* Ent_VOICEOVER_OnEnable @ 801d1b34  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_801d1bf0(void *);
+M2C_UNK Ent_VOICEOVER_EnabledChanged(void *);
 
 void fn_801d1b34(void *voiceover) {
-    fn_801d1bf0(voiceover);
+    Ent_VOICEOVER_EnabledChanged(voiceover);
 }

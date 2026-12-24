@@ -43,7 +43,7 @@ extern S_803d837c D_803d837c;
 extern S_8038d3c8 D_8038d3c8;
 extern Player *D_80478578;
 void EntityManager_log(EntityManager *m, const char *s);
-void fn_801d32e0(void);
+void KillzoneLinks_clear(void);
 void Reset__12RestartPointFv(S_804575a0 *p);
 void fn_8020599c(S_803d837c *p);
 u8 fn_800dc374(S_8038d3c8 *p);
@@ -107,7 +107,7 @@ struct EntityManager {
 extern "C" void EntityManager_start(EntityManager *m) {
     EntityManager_log(m, &D_802edc2c[0x8e0]);    /* "Starting entity system\n" */
     m->started = 1;
-    fn_801d32e0();
+    KillzoneLinks_clear();
     m->reset_queue();
     m->defer();
     m->in_tick = 0;

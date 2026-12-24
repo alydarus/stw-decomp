@@ -15,7 +15,7 @@ typedef struct
   float radius;
 } O;
 extern void *sda_m7538;
-extern u8 fn_8005fb0c(void *, V4 *, V4 *, V4 *, int, int, float);
+extern u8 Grid_RayNearestHitFiltered(void *, V4 *, V4 *, V4 *, int, int, float);
 int fn_80163434(const O *o, const V4 *p, const V4 *t, V4 *out)
 {
   V4 a;
@@ -55,7 +55,7 @@ int fn_80163434(const O *o, const V4 *p, const V4 *t, V4 *out)
   d.x = dx;
   d.y = dy;
   d.z = dz;
-  if (fn_8005fb0c(sda_m7538, &a, &d, &hit.v, 1, 0, o->radius))
+  if (Grid_RayNearestHitFiltered(sda_m7538, &a, &d, &hit.v, 1, 0, o->radius))
   {
     out->x = hit.v.x;
     out->y = hit.v.y;

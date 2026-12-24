@@ -8,12 +8,12 @@ struct Path {
     s16 x62, x64, x66, x68, x6a;
     void Reset();    /* called by 0x80089ff8 */
 };
-extern "C" void fn_80084cc8(Path *);
+extern "C" void Path_ClearSearch(Path *);
 void Path::Reset() {
     x64 = -1;
     x66 = -1;
     x68 = -1;
     x6a = 0;
     x62 = 0;
-    fn_80084cc8(this);
+    Path_ClearSearch(this);
 }

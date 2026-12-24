@@ -2,7 +2,7 @@
    Externs as the binary shows (issue #14):
    Rng_range(int *, int, int): 0x80206140 passes r3..r5 untouched to 0x8007c218, which updates the seed word at 0(r3),
      reads r4/r5 as the range and returns r3; Xbox 0x107b70 takes the seed in ecx and two stack arguments.
-   inc_first(char *, Em *): 0x8019a710 keeps r4 untouched into 0x8019a7c0, which reads the halfword at +4 of it.
+   PageTable_AddUse(char *, Em *): 0x8019a710 keeps r4 untouched into 0x8019a7c0, which reads the halfword at +4 of it.
    fn_8024d4c4: Xbox pair 0x45100 reads the scale float as its 4th stack argument (+0x14) and the flag byte as the
      5th (+0x18), so the floats come before (flag, out); ABI-equivalent to the published order.
    Xbox partner 0x45c70. key(): both call sites on the Xbox (0x45da6..0x45dc6 and 0x45e7c..0x45e9c) index
@@ -50,7 +50,7 @@ extern int sda_m6630;
 u8 fn_8024d4c4(Pt *p, f32 damp, f32 k, f32 t, f32 dt, u8 flag, char *out);
 int Rng_range(int *seed, int lo, int hi);
 u8 fn_8024d964(O *p, int n, u8 flag, u8 upd, char *out, f32 damp, f32 dt);
-void fn_8019a710(char *p, Em *e);
+void PageTable_AddUse(char *p, Em *e);
 }
 void fn_8024d7a4(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q);
 
@@ -78,7 +78,7 @@ extern "C" u8 fn_8024d0d8(S *s, u8 flag, f32 dt) {
                     Em *pe = p->em();
                     O *e = &s->e2[j];
                     fn_8024d7a4(e, &pe->buf->pos[pe->idx].p, &p->v, key(ke), &c, &s->sprites[1]);
-                    fn_8019a710(s->x8 + 0xc, e->em());
+                    PageTable_AddUse(s->x8 + 0xc, e->em());
                 }
             }
         }

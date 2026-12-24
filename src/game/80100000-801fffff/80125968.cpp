@@ -62,8 +62,8 @@ extern "C" int sda_m6630;
 extern "C" void fn_80126404(O *);
 extern "C" f32 Rng_float(int *);
 extern "C" int Rng_int(int *, int);
-extern "C" void fn_800a13dc(struct S *, int, A *);
-extern "C" f32 fn_800a026c(struct S *);
+extern "C" void Tactics_JoinGroup(struct S *, int, A *);
+extern "C" f32 Tactics_GetFarthestDistSq(struct S *);
 extern "C" void fn_800e7694(Mg *, A *, int);
 
 static inline void Cancel(struct Ring *r, int type) {
@@ -86,7 +86,7 @@ static inline struct Slot *Post(struct Ring *r, int type) {
         }
         i += 1; if (i == 10) i = 0;
     } while (i != st);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); fn_8007bb7c();
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); fn_8007bb7c();
     return 0;
 }
 static inline void SetMode(Mg *m, int v) {
@@ -178,7 +178,7 @@ extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
                 }
             }
         }
-        fn_800a13dc(&o->target->health, dir(dx, dz), o->owner);
+        Tactics_JoinGroup(&o->target->health, dir(dx, dz), o->owner);
     }
     if (o->target->crowd) {
         if (o->owner->crowd) o->target->crowd->h12++;
@@ -189,7 +189,7 @@ extern "C" void fn_80125968(O *o, A *t, u8 flag, f32 f) {
         u8 b = 0;
         f32 g;
         if (flag && t->health.flags120.a1) b = 1;
-        g = fn_800a026c(&t->health);
+        g = Tactics_GetFarthestDistSq(&t->health);
         if (b && t->rival) fn_800e7694(t->rival->combat_mgr, t, 1);
         o->target->health.Gain(o->owner->health.r->effective_attacker_num);
         if (b && o->owner->health.flags42.a4 && (!t->rival || f > g)) o->target->rival = o->owner;

@@ -3,12 +3,12 @@
 #include "match/effect_80234d68.h"
 #include "match/A/ctx_A.h"
 extern s32 sda13_m6a54;
-void fn_80194014(char *a, s32 *b, s32 c);
-void fn_8018109c(void *a);
+void SpriteEffectsManager_StopEffect(char *a, s32 *b, s32 c);
+void FxHandle_stop(void *a);
 void fn_80234e00(Effect_80234d68 *p) {
     if (p->handle != -1) {
-        fn_80194014((char *)sda13_m6a54, &p->handle, 1);
+        SpriteEffectsManager_StopEffect((char *)sda13_m6a54, &p->handle, 1);
         p->handle = -1;
     }
-    if (p->sound != 0) fn_8018109c(p->sound);
+    if (p->sound != 0) FxHandle_stop(p->sound);
 }

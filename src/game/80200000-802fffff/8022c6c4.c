@@ -23,7 +23,7 @@ static const char *pixelFormatName[18] = {
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_8003f838(void);
-extern void fn_80192058(V4 *, Hl *, int, int);
+extern void PointCloud_CentreAndGetOrigin(V4 *, Hl *, int, int);
 void fn_8022c6c4(O *o, const In *s) {
     Hl *h;
     o->v.x = s->v.x; o->v.y = s->v.y; o->v.z = s->v.z; o->v.w = s->v.w;
@@ -52,7 +52,7 @@ void fn_8022c6c4(O *o, const In *s) {
     o->x6c = h;
     {
         V4 t;
-        fn_80192058(&t, o->x6c, 4, 1);
+        PointCloud_CentreAndGetOrigin(&t, o->x6c, 4, 1);
         o->v.x = t.x; o->v.y = t.y; o->v.z = t.z; o->v.w = t.w;
     }
 }

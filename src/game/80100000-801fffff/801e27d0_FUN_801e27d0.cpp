@@ -18,7 +18,7 @@ inline FrameTask::FrameTask(void *owner_, void (*call_)(FrameTask *)) : owner(ow
     next = sda13_m7078;
     sda13_m7078 = this;
 }
-extern "C" void fn_801e2d84(FrameTask *);
+extern "C" void RangeTask_update_handler(FrameTask *);
 /* task with a count and a range of 20 (its work is 0x801e2838) */
 class RangeTask : public FrameTask {
 public:
@@ -28,7 +28,7 @@ private:
     int count;
     float range;
 };
-RangeTask::RangeTask(void *owner) : FrameTask(owner, fn_801e2d84) {
+RangeTask::RangeTask(void *owner) : FrameTask(owner, RangeTask_update_handler) {
     count = 0;
     range = 20.0f;
 }

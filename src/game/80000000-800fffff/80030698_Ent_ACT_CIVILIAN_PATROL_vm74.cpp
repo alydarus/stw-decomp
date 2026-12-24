@@ -14,7 +14,7 @@ struct Ent_ACT_CIVILIAN_PATROL {
     bool chatting;
     Attached *chat_manager;
 };
-extern "C" void fn_801d3194(Attached *);
+extern "C" void Ent_GENERIC_CHAT_MANAGER_clear_state(Attached *);
 extern "C" void Ent_ACT_CIVILIAN_PATROL_vm74(Ent_ACT_CIVILIAN_PATROL *o) {
-    if (o->chat_manager && o->chatting) fn_801d3194(o->chat_manager);
+    if (o->chat_manager && o->chatting) Ent_GENERIC_CHAT_MANAGER_clear_state(o->chat_manager);
 }

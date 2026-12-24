@@ -281,14 +281,14 @@ struct WeaponReverbs {
     Effect *hammerCentre, *hammerRadius;
     void Load();
 };
-extern "C" void fn_8018383c(const char *name, Effect **effects, u32 *on);    /* builds the effects of a named sound */
+extern "C" void Sound_BuildEffectList(const char *name, Effect **effects, u32 *on);    /* builds the effects of a named sound */
 void WeaponReverbs::Load() {
-    fn_8018383c("SPARTAN_SWORD_CENTRE_REVERB", &swordCentre, 0);
-    fn_8018383c("SPARTAN_SWORD_RADIUS_REVERB", &swordRadius, 0);
-    fn_8018383c("SPARTAN_TWIN_SWORD_CENTRE_REVERB", &twinSwordCentre, 0);
-    fn_8018383c("SPARTAN_TWIN_SWORD_RADIUS_REVERB", &twinSwordRadius, 0);
-    fn_8018383c("SPARTAN_SPEAR_CENTRE_REVERB", &spearCentre, 0);
-    fn_8018383c("SPARTAN_SPEAR_RADIUS_REVERB", &spearRadius, 0);
-    fn_8018383c("SPARTAN_HAMMER_CENTRE_REVERB", &hammerCentre, 0);
-    fn_8018383c("SPARTAN_HAMMER_RADIUS_REVERB", &hammerRadius, 0);
+    Sound_BuildEffectList("SPARTAN_SWORD_CENTRE_REVERB", &swordCentre, 0);
+    Sound_BuildEffectList("SPARTAN_SWORD_RADIUS_REVERB", &swordRadius, 0);
+    Sound_BuildEffectList("SPARTAN_TWIN_SWORD_CENTRE_REVERB", &twinSwordCentre, 0);
+    Sound_BuildEffectList("SPARTAN_TWIN_SWORD_RADIUS_REVERB", &twinSwordRadius, 0);
+    Sound_BuildEffectList("SPARTAN_SPEAR_CENTRE_REVERB", &spearCentre, 0);
+    Sound_BuildEffectList("SPARTAN_SPEAR_RADIUS_REVERB", &spearRadius, 0);
+    Sound_BuildEffectList("SPARTAN_HAMMER_CENTRE_REVERB", &hammerCentre, 0);
+    Sound_BuildEffectList("SPARTAN_HAMMER_RADIUS_REVERB", &hammerRadius, 0);
 }

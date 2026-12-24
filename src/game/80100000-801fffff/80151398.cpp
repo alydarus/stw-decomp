@@ -9,7 +9,7 @@
 struct Mt { float m[16]; };
 extern "C" Mt D_803a89d0;
 extern "C" char D_80358f58[], D_803af484[];
-extern "C" void fn_8005cf58(void *);
+extern "C" void ActiveCharacters_RumbleLong(void *);
 extern "C" void fn_80204340(void *, int, Owner *);
 struct Sk { char p[4]; int n; char p8[0x624 - 8]; unsigned char x624; char p625[0x62a - 0x625]; unsigned char x62a; };
 struct Pp { char p[6]; unsigned short uid; char p8[0xc4 - 8]; int char_type; char pc8[0x188 - 0xc8]; Sk *skeleton; Mt *bone_matrices; };
@@ -31,7 +31,7 @@ D_80323a60::D_80323a60(Owner *o, Pp *p) : Activity(o, 0x95), x10(0) {
     loop(o, 0xe5);
     o->f234.b0 = 1;
     o->hang_time = 0;
-    fn_8005cf58(D_80358f58);
+    ActiveCharacters_RumbleLong(D_80358f58);
     {
         Mt *m = mat(p);
         d.z = o->v.z - m->m[11];

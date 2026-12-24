@@ -1,0 +1,82 @@
+/* 80096528 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LadonKind_ctor */
+#include "match/character_kind.h"
+typedef unsigned char u8;
+extern char D_8031b2a0[];
+extern char D_80318280[][64];
+extern char D_803197c0[][64];
+extern char D_8031af98[];
+extern void CharacterKind_ctor(CharacterKind *);
+extern void idx_8020c7f8(SkinMesh *);
+extern char *strcpy(char *, const char *);
+extern char *strcat(char *, const char *);
+extern void *fn_80268b30(int, char *, const char *, int, int);
+extern void *Skeleton_ctor(void *, int, char *);
+extern void fn_8020c844(SkinMesh *, char *, int);
+extern void fn_8020e388(void *, char *);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+/* text of the functions that come before this one in the file, in pool order from 0x802f44a9 */
+static const char *earlierText[20] = {
+    "standard",
+    "shiney",
+    "metallic",
+    "shadow",
+    "body\\",
+    "BONES.CAS",
+    "GC_HW2_Release_Prefix.h",
+    "TEXTURE",
+    "TEXTURE_EXTRAS",
+    "face",
+    "SHA",
+    ".cas",
+    "spear\\variation_2\\",
+    "shield\\variation_2\\",
+    "sword\\variation_2\\",
+    "axe\\variation_1\\",
+    "2.CAS",
+    ".CAS",
+    "%sTYPE%d",
+    "wings",
+};
+LadonKind *LadonKind_ctor(LadonKind *o) {
+    char buf[0x100];
+    void *p;
+    CharacterKind_ctor(&o->base);
+    SetVtable(&o->base, D_8031b2a0);
+    o->textures.file = 0;
+    o->textures.buffer = 0;
+    o->wing_textures.file = 0;
+    o->wing_textures.buffer = 0;
+    idx_8020c7f8(&o->mesh);
+    idx_8020c7f8(&o->wing_mesh);
+    o->character = 0;
+    o->type = 0x39;
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
+    strcat(buf, ".CAS");
+    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (p) p = Skeleton_ctor(p, o->type, buf);
+    o->base.skeletons[0] = p;
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
+    fn_8020c844(&o->mesh, buf, 0);
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, "wings");
+    fn_8020c844(&o->wing_mesh, buf, 0);
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, D_803197c0[o->type]);
+    fn_8020e388(&o->textures, buf);
+    strcpy(buf, D_80318280[o->type]);
+    strcat(buf, "wings");
+    fn_8020e388(&o->wing_textures, buf);
+    return o;
+}

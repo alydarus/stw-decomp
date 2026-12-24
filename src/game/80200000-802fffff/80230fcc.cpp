@@ -13,8 +13,8 @@ struct O { char p[0x2c]; R *x2c; char p30[0x7c - 0x30]; u8 x7c; char p7d[0x84 - 
 struct D { char p[0x40]; float x40; };
 extern "C" E *D_8038d280[];
 extern "C" D D_8035b330;
-extern "C" void fn_800570c0(int);
-extern "C" void fn_800d9660(E *);
+extern "C" void PlayerProgress_UseKey(int);
+extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(X **);
 extern "C" void fn_80066840(O *);
 extern "C" void fn_80230fcc__9Ent_LEVERFv(O *o);
@@ -25,10 +25,10 @@ void fn_80230fcc__9Ent_LEVERFv(O *o) {
         E *e;
         if (o->x2c) {
             R *r = o->x2c->v42();
-            if (r && r->v44()) fn_800570c0(r->xbc);
+            if (r && r->v44()) PlayerProgress_UseKey(r->xbc);
         }
         e = &D_8038d280[0][o->x84];
-        fn_800d9660(e);
+        RigidBody_Reset(e);
         e->x54 = 1;
         e->x55 = 1;
         fn_8015f5b0(&e->x8);

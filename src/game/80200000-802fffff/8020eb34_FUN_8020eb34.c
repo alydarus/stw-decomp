@@ -5,8 +5,8 @@ typedef struct {
     char pool[0x1c];
 } S8020e748;
 
-void fn_80199f00(void *);
+void SpriteStore_QueuePages(void *);
 
 void fn_8020eb34(S8020e748 *p) {
-    fn_80199f00(p->pool);
+    SpriteStore_QueuePages(p->pool);
 }

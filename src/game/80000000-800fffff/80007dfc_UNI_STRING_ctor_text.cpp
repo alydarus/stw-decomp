@@ -6,7 +6,7 @@
 
 struct Text { u16 refs, len, cap, chars[1]; };
 struct Handle { Text *text; };
-extern "C" Handle *fn_800078a0(u16 len); /* takes a block for len characters */
+extern "C" Handle *WString_AllocBuffer(u16 len); /* takes a block for len characters */
 extern "C" u16 sda13_m78b8;              /* the end mark */
 struct UNI_STRING {
     Handle *handle;
@@ -18,7 +18,7 @@ static inline u16 *Copy(u16 *to, const u16 *from, u16 n) {
 }
 
 UNI_STRING::UNI_STRING(const u16 *src, u16 len) {
-    handle = fn_800078a0(len);
+    handle = WString_AllocBuffer(len);
     u16 *end = Copy(handle->text->chars, src, len);
     *end = sda13_m78b8;
     handle->text->len = len;

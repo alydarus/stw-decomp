@@ -21,20 +21,20 @@ typedef struct S { F8 f0; char p1[3]; E *owner; char p8[0x10 - 8]; int x10; unsi
 extern char *sda_m69c0;
 extern E *sda_m7708;
 extern int sda_m6630;
-extern void fn_8007b3ec(void *);
-extern void FUN_800abb38(void *, void *);
-extern void fn_80040524(T2 *);
+extern void ActorAnimView_CaptureBlendPose(void *);
+extern void MatrixBlock_StartClip(void *, void *);
+extern void Character_RumbleLong(T2 *);
 extern void fn_80206810(int);
 extern int fn_8021f290(char *, float *);
 extern int fn_801596c4(int, int);
 extern void fn_801806ac(unsigned int *, int);
 extern u8 fn_80264810(Q *);
-extern void fn_80180b20(unsigned int *, float *);
+extern void FxHandle_play(unsigned int *, float *);
 extern double atan2(double, double);
 extern float Rng_float(int *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
-    if (e->anim_flags.a0) fn_8007b3ec(e->anim);
+    if (e->anim_flags.a0) ActorAnimView_CaptureBlendPose(e->anim);
     e->anim_id = id;
     e->anim_time = start;
     e->anim_rate = spd;
@@ -45,7 +45,7 @@ static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
         e->anim_loop_end_frame = e->anim_frame + 2;
         e->anim_loop_duration = f2t(e->anim_loop_end_frame) - e->anim_loop_start;
     }
-    FUN_800abb38(e->anim, e->anim);
+    MatrixBlock_StartClip(e->anim, e->anim);
 }
 static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
@@ -78,7 +78,7 @@ void fn_800b34b8(S *s, T2 *t, u8 flag) {
     s->f0.a1 = 0;
     if (flag) {
         s->owner->state30c.a0 = 1;
-        if (t && t->xc4 == 0) fn_80040524(t);
+        if (t && t->xc4 == 0) Character_RumbleLong(t);
         e = s->owner;
         if (e->flags233.a1) {
             setanim(e, 0xc9, 0.0f, 0.0f, 0);
@@ -100,7 +100,7 @@ void fn_800b34b8(S *s, T2 *t, u8 flag) {
     if (s->x18 == 0) {
         fn_801806ac(&s->x14, fn_801596c4(0x45, 0));
         if (s->x18 != 0) {
-            if (!playing(s)) fn_80180b20(&s->x14, &s->owner->pos_x);
+            if (!playing(s)) FxHandle_play(&s->x14, &s->owner->pos_x);
         }
     }
     s->owner->state30c.a5 = 1;

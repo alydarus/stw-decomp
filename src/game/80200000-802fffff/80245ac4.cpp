@@ -34,7 +34,7 @@ typedef struct T {
 } T;
 extern "C" char D_8038b774[];
 extern "C" void Set__8ItemListFii(void *, int, int);
-extern "C" void fn_8019a8f8(Sprite *, int, void *);
+extern "C" void SpriteSheet_GetFrameRect(Sprite *, int, void *);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
     if (pl->next != 0xffff) {
@@ -84,7 +84,7 @@ extern "C" void fn_80245ac4(T *t, const Settings &d, Sprite *q0) {
         Set__8ItemListFii(D_8038b774, t->pool->blocks[h].page, qx);
         for (j = 0; j < 16 && n < 16; j++) {
             t->quads[n] = &t->pool->quads[(u16)(h * 16 + j)];
-            fn_8019a8f8(q, 0, &t->quads[n]->block->uv[t->quads[n]->slot]);
+            SpriteSheet_GetFrameRect(q, 0, &t->quads[n]->block->uv[t->quads[n]->slot]);
             n++;
         }
     }

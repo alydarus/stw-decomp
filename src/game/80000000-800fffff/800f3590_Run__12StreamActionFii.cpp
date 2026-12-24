@@ -16,7 +16,7 @@ struct Effect {
     virtual void v3(float *, int);
 };
 
-extern "C" float *fn_800ff4b8(float *, float, float, float);
+extern "C" float *V3_Set(float *, float, float, float);
 extern "C" Action *sda13_m6ff0;
 extern "C" int sda13_m6fec, sda13_m6fe8;
 
@@ -31,7 +31,7 @@ void StreamAction::Run(int a, int b) {
     float position[3];
     sda13_m6ff0 = 0;
     if (effects) {
-        effects->v3(fn_800ff4b8(position, 0.0f, 0.0f, 0.0f), 0);
+        effects->v3(V3_Set(position, 0.0f, 0.0f, 0.0f), 0);
     }
     sda13_m6ff0 = next;
     sda13_m6fec = a;

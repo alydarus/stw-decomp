@@ -7,8 +7,8 @@
 
 typedef struct CrassusKind CrassusKind;
 
-void fn_80098258(CrassusKind *kind);
+void Kind_8031B168_DrawShadow(CrassusKind *kind);
 
 void CrassusKind_DrawShadow(CrassusKind *kind) {
-    fn_80098258(kind);
+    Kind_8031B168_DrawShadow(kind);
 }

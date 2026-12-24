@@ -36,10 +36,10 @@ extern T0 D_80360434;
 extern char D_803af484[];
 extern void *D_80478748;
 extern float D_80477ea8;
-u8 fn_80085eb8(void *, const V4 *, const V4 *, Hit *, int, float);
+u8 HullSet_Sweep(void *, const V4 *, const V4 *, Hit *, int, float);
 void fn_8020468c(void *, int, O *);
 void near2_8017cd40(O *);
-void fn_80071978(void *, O *, float *);
+void Grid_GetHeight(void *, O *, float *);
 }
 
 extern "C" void fn_8017bed0(O *o, void *p) {
@@ -48,7 +48,7 @@ extern "C" void fn_8017bed0(O *o, void *p) {
     float dt = D_80360434.x4;
     V4 a = o->pos - o->vel * dt;
     V4 b = o->vel * D_80477ea8 * dt;
-    if (fn_80085eb8(p, &a, &b, &hit, 1, 0.0f)) {
+    if (HullSet_Sweep(p, &a, &b, &hit, 1, 0.0f)) {
         switch (hit.x1c) {
         case 0:
         case 6:
@@ -71,7 +71,7 @@ extern "C" void fn_8017bed0(O *o, void *p) {
         }
         near2_8017cd40(o);
     }
-    fn_80071978(D_80478748, o, &y);
+    Grid_GetHeight(D_80478748, o, &y);
     if (o->pos.y < y) {
         near2_8017cd40(o);
     }

@@ -25,7 +25,7 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on an
 extern u32 D_804575a0[];
 extern "C" {
 void Entity_remove_from_update_list(Entity *);    /* switches an entity off */
-u8 fn_801bf380(Entity *);
+u8 UseClip_IsCurrentCutscene(Entity *);
 }
 struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     char p20[0x68];
@@ -36,7 +36,7 @@ struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     Entity *marker;
     virtual void OnDisable();
     bool IsIdle() {
-        if (!state || !marker || !D_804575a0[0] || !fn_801bf380(marker)) return true;
+        if (!state || !marker || !D_804575a0[0] || !UseClip_IsCurrentCutscene(marker)) return true;
         return false;
     }
 };

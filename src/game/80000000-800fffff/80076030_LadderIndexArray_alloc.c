@@ -1,5 +1,5 @@
 /* LadderIndexArray_alloc @ 80076030 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
-/* Allocator for "ladder indices" array (DOL 0x802efaea in a_star_load.cpp, DOL 0x80317550), called by 80075b58.c;
+/* Allocator for "ladder indices" array (DOL 0x802efaea in a_star_load.cpp, DOL 0x80317550), called by 80075b58_Waypoints_LoadLinks.c;
    Array { data, count } layout from sibling allocators 800760cc, 80076140, 8007627c. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

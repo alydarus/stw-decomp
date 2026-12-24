@@ -11,10 +11,10 @@ typedef struct {
     Character *character;
 } BeowulfKind;
 
-void fn_800982c4(BeowulfKind *);
+void Kind_8031B168_UpdateAll(BeowulfKind *);
 
 void BeowulfKind_UpdateAll(BeowulfKind *kind) {
     if (kind->character) {
-        fn_800982c4(kind);
+        Kind_8031B168_UpdateAll(kind);
     }
 }

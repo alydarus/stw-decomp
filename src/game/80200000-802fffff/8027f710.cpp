@@ -52,9 +52,9 @@ extern "C" void *sda13_m6a54;
 /* 4.0, a named constant whose value this code did not see: the DOL divides 1.0 by it at run time (loads at
    8027f6c0 and 8027f984); a visible 4.0f is folded to 0.25 by the compiler. Sibling 8027e7c4 also reads its 4.0 from data */
 extern "C" const float sda2_m2c4c;
-extern "C" void fn_8019714c(void *, V4 *, V4 *);
-extern "C" void fn_80197178(void *, V4 *, V4 *);
-extern "C" void fn_80194278(void *, int *);
+extern "C" void SpriteEffectsManager_StartVaporised_8019714c(void *, V4 *, V4 *);
+extern "C" void SpriteEffectsManager_StartVaporised_80197178(void *, V4 *, V4 *);
+extern "C" void SpriteEffectsManager_ClearHandle(void *, int *);
 extern "C" void fn_8027f710(float f, Beam *o, int type, const Player *a);
 void fn_8027f710(float f, Beam *o, int type, const Player *a)
 {
@@ -82,7 +82,7 @@ void fn_8027f710(float f, Beam *o, int type, const Player *a)
                     p += s;
                 }
                 for (int j = 0; j < n; j++) {
-                    fn_8019714c(sda13_m6a54, &p, &pos);
+                    SpriteEffectsManager_StartVaporised_8019714c(sda13_m6a54, &p, &pos);
                     p += s;
                 }
             }
@@ -106,7 +106,7 @@ void fn_8027f710(float f, Beam *o, int type, const Player *a)
                     p += s;
                 }
                 for (int j = 0; j < n; j++) {
-                    fn_80197178(sda13_m6a54, &p, &pos);
+                    SpriteEffectsManager_StartVaporised_80197178(sda13_m6a54, &p, &pos);
                     p += s;
                 }
             }
@@ -114,5 +114,5 @@ void fn_8027f710(float f, Beam *o, int type, const Player *a)
         break;
     }
     }
-    for (int i = 0; i < 0x20; i++) fn_80194278(sda13_m6a54, &o->x218[i]);
+    for (int i = 0; i < 0x20; i++) SpriteEffectsManager_ClearHandle(sda13_m6a54, &o->x218[i]);
 }

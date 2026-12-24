@@ -40,7 +40,7 @@ void fn_802413b4(O *, V4 *, V4 *);
 void fn_80241944(O *, V4 *, V4 *, const V4 *, u8, const V4 *);
 u8 fn_80241714(O *, V4 *, V4 *, u8);
 void fn_8023fa7c(O *, V4 *, V4 *, u8);
-void fn_8018d4f4(O *, u32);
+void GrabModule_SetState(O *, u32);
 void fn_80136414(O34 *, V4 *, V4 *, u8);
 }
 extern "C" double atan2(double, double);
@@ -98,9 +98,9 @@ void FUN_80240d68(O *o)
             if (p && p->x1d) k = 1;
         }
         if (o->x2c->x320 < 49.0f) {
-            fn_8018d4f4(o, 0);
+            GrabModule_SetState(o, 0);
         } else {
-            fn_8018d4f4(o, 0);
+            GrabModule_SetState(o, 0);
             if (o->x2c->x320 < 225.0f || o->x2c->x320 > r * r) k = 1;
             else if (o->x120 <= D_80360434.x0) k = 1;
         }

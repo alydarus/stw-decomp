@@ -4,11 +4,11 @@ typedef struct S8022d3ec {
     char p0[0x14];
     void *x14;
 } S8022d3ec;
-M2C_UNK fn_80061198(char *);
+M2C_UNK Flipbook_Restart(char *);
 
 void fn_8022d3ec(S8022d3ec *arg0, char *arg1, s32 arg2, s8 arg3) {
     arg0->x14 = arg1;
-    fn_80061198(arg0->x14);
+    Flipbook_Restart(arg0->x14);
     M2C_FIELD(arg0->x14, s8 *, 0x66) = arg3;
     M2C_FIELD(arg0->x14, s32 *, 0x58) = arg2;
 }

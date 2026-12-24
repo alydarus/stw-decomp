@@ -91,14 +91,14 @@ struct T : Obj {
     char p74[0x24]; u8 x98; char p99[0x13]; Obj *xac;
 };
 extern "C" S *D_8038d280[];
-extern "C" void fn_800d9660(S *);
+extern "C" void RigidBody_Reset(S *);
 extern "C" void fn_8015f5b0(void *);
 extern "C" void fn_80232044(T *);
 extern "C" void fn_80232220(T *);
 static inline void go(int idx) {
     float w;
     S *s = D_8038d280[0] + idx;
-    fn_800d9660(s);
+    RigidBody_Reset(s);
     s->x54 = 1;
     s->x55 = 1;
     fn_8015f5b0(&s->x8);

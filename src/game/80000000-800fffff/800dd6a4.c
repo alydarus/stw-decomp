@@ -7,7 +7,7 @@ typedef struct { char *base; char p[2]; u16 h; } Q;
 typedef struct { char p[0x14]; Q *x14; char r[0x40 - 0x18]; char x40[4]; float x44, x48; } E;
 typedef struct { char p[5]; u8 n; } Odummy;
 typedef struct { char p[5]; u8 n; char q[6]; E **x0c; } O;
-extern void fn_80199c64(void *, void *, void *);
+extern void DistanceFade_Update(void *, void *, void *);
 void fn_800dd6a4(O *o) {
     int i;
     float a = D_803849c8.x8 * D_803849c8.x8;
@@ -21,6 +21,6 @@ void fn_800dd6a4(O *o) {
         src = q->base + (q->h << 4);
         e->x48 = a;
         e->x44 = b;
-        fn_80199c64(e->x40, src, D_803849c8.x1c);
+        DistanceFade_Update(e->x40, src, D_803849c8.x1c);
     }
 }

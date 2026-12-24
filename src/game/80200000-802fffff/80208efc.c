@@ -15,7 +15,7 @@ typedef struct {
     SpriteId *handles[120];
 } Field;
 
-void fn_8019a768(SpriteList *, SpriteId *);
+void PageTable_RemoveUse(SpriteList *, SpriteId *);
 void fn_802093b4(Field *);
 
 void fn_80208efc(Field *field) {
@@ -25,7 +25,7 @@ void fn_80208efc(Field *field) {
         handle = field->handles[i];
         if (field->handles[i]->data[handle->cell].state != 0xffffffffu) {
             handle->data[handle->cell].state = 0xffffffffu;
-            fn_8019a768(&field->store->all, field->handles[i]);
+            PageTable_RemoveUse(&field->store->all, field->handles[i]);
         }
     }
     fn_802093b4(field);

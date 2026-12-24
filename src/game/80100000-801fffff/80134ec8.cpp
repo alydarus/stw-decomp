@@ -23,10 +23,10 @@ extern f32 sda_m7e38;
 extern char *sda_m7538;
 extern "C" {
 void Navigator_set_flag3c(Ai *, int);
-void fn_8001f190(void *, void *, void *, int, int, int);
-En *fn_80071450(char *, V4 *, int, f32);
+void Activities_StartAttackFull(void *, void *, void *, int, int, int);
+En *Grid_FindThingNear(char *, V4 *, int, f32);
 u8 fn_8012a358(Ai *);
-void fn_8001f218(void *, V4 *, int, int);
+void Activities_StartAttackPoint(void *, V4 *, int, int);
 }
 static inline u8 inl(O *o) { u8 r = 1; Bt *f = &o->manager->owner->f24c; if (!f->b2 && !f->b1) r = 0; return r; }
 extern "C" u8 fn_80134ec8(O *o) {
@@ -41,7 +41,7 @@ extern "C" u8 fn_80134ec8(O *o) {
             f32 dy = o->target->pos.y - c->pos_y;
             if (dy > 0.5f && dy < 1.5f) {
                 Navigator_set_flag3c(o->navigator, 0);
-                fn_8001f190(o->owner->activity, &o->target->pos, o->target, 0x48, 0, 0);
+                Activities_StartAttackFull(o->owner->activity, &o->target->pos, o->target, 0x48, 0, 0);
                 return 1;
             }
         }
@@ -67,7 +67,7 @@ extern "C" u8 fn_80134ec8(O *o) {
             p.x = px;
             p.z = pz;
             p.y += 0.5f;
-            e = fn_80071450(sda_m7538, &p, 10, 0.5f);
+            e = Grid_FindThingNear(sda_m7538, &p, 10, 0.5f);
             if (e && o->owner->skeleton->attack_destructable) {
                 V4 q;
                 if (!inl(o)) {
@@ -79,7 +79,7 @@ extern "C" u8 fn_80134ec8(O *o) {
                 }
                 q = *e->pos();
                 Navigator_set_flag3c(o->navigator, 0);
-                fn_8001f218(o->owner->activity, &q, 0x61, 0);
+                Activities_StartAttackPoint(o->owner->activity, &q, 0x61, 0);
                 return 1;
             }
         }

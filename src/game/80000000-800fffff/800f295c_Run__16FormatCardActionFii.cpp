@@ -23,8 +23,8 @@ struct Screen {
 extern "C" Screen *sda_m74e0;
 typedef void (*CardDone)(int result);
 extern "C" {
-void fn_800f30f8(int result);
-void fn_801ad45c(CardDone);
+void MemoryCard_ActionDone(int result);
+void MemoryCard_Format(CardDone);
 }
 static inline void Wait(Action *action, int a, int b) {
     sda_m74e0->answer = action;
@@ -39,5 +39,5 @@ struct FormatCardAction : Action {
 };
 void FormatCardAction::Run(int a, int b) {
     Wait(next, a, b);
-    fn_801ad45c(fn_800f30f8);
+    MemoryCard_Format(MemoryCard_ActionDone);
 }

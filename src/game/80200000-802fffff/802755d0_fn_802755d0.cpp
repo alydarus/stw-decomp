@@ -1,6 +1,6 @@
 /* fn_802755d0 @ 802755d0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Releases the voice whose index is in *slot (pool of 0x2c0-byte voices at +0xc): clears the pool's playing (+0x8)
- * or queued (+0x9) mark, releases each of its 32 sound handles (+0x218) while neg_minus_one says the handle is live,
+ * or queued (+0x9) mark, releases each of its 32 sound handles (+0x218) while SpriteEffectsManager_IsValidHandle says the handle is live,
  * sets the voice state (+0x204) to 2, removes it from the active list (+0x10, count +0x4) by swapping with the last
  * entry, and sets *slot to -1. Twin of fn_80275488 (same code, stop call 80193e28 and state 3).
  * Grey-area call, Arr<T, N>: the handle is reached as (voice + i*4) and then +0x218 with an update load
@@ -32,17 +32,17 @@ struct Pool_802755d0 {
 };
 
 extern "C" void *sda_m6a54;
-extern "C" u8 neg_minus_one(void *mgr, s32 h);
-extern "C" void fn_80194014(void *mgr, s32 *h, s32 k);
+extern "C" u8 SpriteEffectsManager_IsValidHandle(void *mgr, s32 h);
+extern "C" void SpriteEffectsManager_StopEffect(void *mgr, s32 *h, s32 k);
 
 static inline void stopHandles(Pool_802755d0 *pool, s32 *slot)
 {
     Voice_802755d0 *v = &pool->voices[*slot];
     for (int i = 0; i < 32; i++) {
         s32 *h = &v->handles[i];
-        if (!neg_minus_one(sda_m6a54, *h))
+        if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *h))
             break;
-        fn_80194014(sda_m6a54, h, 1);
+        SpriteEffectsManager_StopEffect(sda_m6a54, h, 1);
     }
     v->state = 2;
 }

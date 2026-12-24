@@ -7,12 +7,12 @@
 typedef struct Slot { u32 x0; u32 x4; u8 pad8[4]; u8 xc[0x48]; f32 x54; u8 active; u8 pad59[0x70 - 0x59]; } Slot;
 /* D_80455130 (Fallers in 80124ff0): an on byte, the owner word +4 (8028509c), ten slots from +0x1c. */
 typedef struct Fallers { u8 on; u8 pad1[3]; void *owner; u8 pad8[0x14]; Slot slots[10]; } Fallers;
-void fn_800808b8(Slot *, u8 *);
+void DrawList_AddTransformed(Slot *, u8 *);
 
 /* runs a slot when it is active: the same test and call as 80124b18 makes on the slot D_804550c8; the DOL tests the
    byte twice (once in the loop, once here) */
 static inline void Slot_Run(Slot *s) {
-    if (s->active) { fn_800808b8(s, s->xc); }
+    if (s->active) { DrawList_AddTransformed(s, s->xc); }
 }
 
 void fn_8028527c(Fallers *p) {

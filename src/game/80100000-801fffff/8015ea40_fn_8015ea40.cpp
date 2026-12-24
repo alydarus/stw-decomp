@@ -196,16 +196,16 @@ void fn_80265314(void);
 u8 fn_80147320(void *);
 void fn_8017fec0(Link *);
 void near2_8017fdf8(Link *);
-void fn_80180180(Link *);
+void FxHandle2D_stop(Link *);
 void fn_802647ec(Voice *);
 void fn_8017fd78(Link *, void *);
 M44 fn_80160700(void *);
-void fn_80181718(void *, const V4 *);
-void fn_801cf374(void);
+void SoundGrid_Update(void *, const V4 *);
+void Speech_tick_cooldown(void);
 void fn_8015c424(void);
 void fn_80204dfc(Obj1c *);
-void fn_8018109c(Link *);
-void fn_8018072c(Link *, const V4 *);
+void FxHandle_stop(Link *);
+void FxHandle_update(Link *, const V4 *);
 int fn_802060e0(int *);
 void fn_8026498c(void *);
 void fn_8017faa4(Stream4 *);
@@ -258,7 +258,7 @@ extern "C" void fn_8015ea40(void) {
                     f32 vol = v->x5c;
                     vol -= 0.01f;
                     if (vol <= 0.0f) {
-                        fn_80180180(sda_m6c94);
+                        FxHandle2D_stop(sda_m6c94);
                     } else {
                         v->x5c = vol;
                         fn_802647ec(v);
@@ -291,13 +291,13 @@ extern "C" void fn_8015ea40(void) {
                 mm.m[1][3] = tr.y;
                 mm.m[2][3] = tr.z;
                 *g = mm;
-                fn_80181718(D_803a92b8, &sda_m7708->pos);
+                SoundGrid_Update(D_803a92b8, &sda_m7708->pos);
             } else {
                 *g = mm;
                 eye.set(g->m[0][3], g->m[1][3], g->m[2][3]);
-                fn_80181718(D_803a92b8, &eye);
+                SoundGrid_Update(D_803a92b8, &eye);
             }
-            fn_801cf374();
+            Speech_tick_cooldown();
             fn_8015c424();
             fn_80204dfc(&D_803a912c[0]);
             fn_80204dfc(&D_803a912c[1]);
@@ -308,12 +308,12 @@ extern "C" void fn_8015ea40(void) {
                 Link &link = D_803a8c10[i].link;
                 if (link.ref && link.on) {
                     if (!link.active()) {
-                        fn_8018109c(&D_803a8c10[i].link);
+                        FxHandle_stop(&D_803a8c10[i].link);
                         D_803a8c10[i].owner = 0;
                     } else {
                         Owner *o = D_803a8c10[i].owner;
                         if (o) D_803a8c10[i].pos = o->pos;
-                        fn_8018072c(&D_803a8c10[i].link, &D_803a8c10[i].pos);
+                        FxHandle_update(&D_803a8c10[i].link, &D_803a8c10[i].pos);
                     }
                 }
             }

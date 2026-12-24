@@ -4,7 +4,7 @@
      handle setup (0x16d1d0, GC 8019a8f8) with Rng_range(seed, 0, 3), stores the V3, clears the word at +0xc of the
      slot, stores Rng_range(seed, 0, 0xff) at x180[idx] and copies the colour byte by byte to base + idx*4 + 0x140.
    Externs as the binary shows (issue #14): Rng_range(int *, int, int): 0x80206140 passes r3..r5 to 0x8007c218,
-     which updates the seed word at 0(r3); fn_8019a8f8 gets the Rng_range result unextended (no clrlwi), so int.
+     which updates the seed word at 0(r3); SpriteSheet_GetFrameRect gets the Rng_range result unextended (no clrlwi), so int.
    Grey call, Arr<T, N>: &x100[idx] is (buf + idx*4) then +0x100 in the same register (8024d40c..8024d418); the same
      template closes 8024d0d8, 8017bdf8 and 801c5274.
    Grey call, w(): the word at +0xc is stored as buf + (idx*16 + 0xc) (8024d464..8024d468); 8024d0d8 reads the same
@@ -33,14 +33,14 @@ struct O { V3 p; u32 xc; };
 
 extern "C" int sda_m6630;
 extern "C" int Rng_range(int *seed, int lo, int hi);
-extern "C" void fn_8019a8f8(void *t, int n, int *out);
+extern "C" void SpriteSheet_GetFrameRect(void *t, int n, int *out);
 
 extern "C" void fn_8024d398(O *o, const V3 *v, const V3 *p, const C4 *c, void *q) {
     o->xc &= 0x3fffffff;
     o->xc |= 0x80000000;
     Em *e = (Em *)((o->xc & 0x3fffffff) | 0x80000000);
     o->p = *p;
-    fn_8019a8f8(q, Rng_range(&sda_m6630, 0, 3), &e->buf->uv[e->idx]);
+    SpriteSheet_GetFrameRect(q, Rng_range(&sda_m6630, 0, 3), &e->buf->uv[e->idx]);
     e->buf->pos[e->idx].p = *v;
     e->w() = 0;
     e->buf->random_byte[e->idx] = Rng_range(&sda_m6630, 0, 0xff);

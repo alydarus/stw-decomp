@@ -2,7 +2,7 @@
    AI-generated. Clean rewrite of the catalogued source (permuter output with volatile padding). Starts a
    particle from its style (passed by value): life = style life * the float at r13-0x7528, sizes, alpha
    (stored twice), kind, velocity = dir * speed, position, two style floats; registers the handle with
-   inc_first, writes the vertex slot (position, packed size in w) and clears the slot's byte at +0x180, then
+   PageTable_AddUse, writes the vertex slot (position, packed size in w) and clears the slot's byte at +0x180, then
    draws each colour channel with Rng_range(rng, lo, hi), keeping alpha in the particle as well.
    - 8019a7c0..7d0 reads the list count at +0xc, the entry table at +4 and the handle kind at +4.
    - Velocity and position go through small vector inlines: the z product is computed first (arguments
@@ -54,7 +54,7 @@ typedef struct { char p0[0xc]; EmitterList em; } System;
 extern f32 sda_m7528;
 typedef struct { int seed; } Rng;
 extern Rng sda_m6630;
-void fn_8019a710(EmitterList *em, Handle *h);
+void PageTable_AddUse(EmitterList *em, Handle *h);
 int Rng_range(Rng *rng, int lo, int hi);
 
 static inline void v3_set(V3 *r, f32 x, f32 y, f32 z) { r->x = x; r->y = y; r->z = z; }
@@ -74,7 +74,7 @@ void fn_8027d060(Mote *m, const V3 *at, V3 pos, V3 dir, Style st, System *sys)
     v3_copy(&m->pos, &pos);
     m->k0c = st.k1c;
     m->k24 = st.k20;
-    fn_8019a710(&sys->em, m->h);
+    PageTable_AddUse(&sys->em, m->h);
     v = &m->h->blk->vert[m->h->idx];
     v->p.x = at->x;
     v->p.y = at->y;

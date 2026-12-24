@@ -10,7 +10,7 @@ extern char D_8035b330[];
 extern float sda2_m3a60, sda2_m3a38;
 extern u8 fn_8022b694(O *);
 extern int fn_8021d4f4(char *, V3 *, int, int, int, V3 *);
-extern void fn_80180b20(void *, float *);
+extern void FxHandle_play(void *, float *);
 static inline void set(V3 *p, float a, float b, float c) { p->x = a; p->y = b; p->z = c; }
 void fn_8022b438(O *o) {
     V3 p;
@@ -22,7 +22,7 @@ void fn_8022b438(O *o) {
             set(&p, o->x24 + c, o->x28 + o->x60, z);
             set(&z4.v, c, c, c);
             o->x3c = fn_8021d4f4(sda_m69c0->x1f8, &p, 0xc, -1, 0, &z4.v);
-            if (o->xa0 != 0) fn_80180b20(o->xa0, &o->x24);
+            if (o->xa0 != 0) FxHandle_play(o->xa0, &o->x24);
         }
     }
     ((G *)D_8035b330)->x3ed4++;

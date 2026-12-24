@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 /* Entity type 66 (vtable 8033fc90): field names as in its Trigger 8028c3ac and Save 8028cdf8 (state, triggersNeeded,
-   triggers); script +0x38 as in 8002f6f4 (fn_8018383c fills it from a name); ten entity ids +0x3c..+0x60. */
+   triggers); script +0x38 as in 8002f6f4 (Sound_BuildEffectList fills it from a name); ten entity ids +0x3c..+0x60. */
 typedef struct Script Script;
 typedef struct Entity_8033FC90 {
     u8 p0[0x20];

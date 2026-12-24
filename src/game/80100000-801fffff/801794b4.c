@@ -16,7 +16,7 @@ typedef struct {
 extern double cos(double);
 extern double sin(double);
 extern u8 fn_801796bc(O *);
-extern void fn_800808b8(void *, void *);
+extern void DrawList_AddTransformed(void *, void *);
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(0.5f + x);
     return (int)(x - 0.5f);
@@ -64,6 +64,6 @@ void fn_801794b4(O *o) {
             trans(m.m[0], row1, row2, row3, x, y, z);
         }
         o->x70 = m;
-        fn_800808b8(o->x5c, o->x68);
+        DrawList_AddTransformed(o->x5c, o->x68);
     }}
 }

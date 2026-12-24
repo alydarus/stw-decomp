@@ -31,8 +31,8 @@ struct CharacterKind {
     }
 };
 extern "C" {
-CharacterKind *fn_8008e79c(CharacterKind *);
-void *fn_8009799c(void *);    /* loads the shared textures ENV.TM2 and STONE once */
+CharacterKind *CharacterKind_ctor(CharacterKind *);
+void *SharedTextures_ctor(void *);    /* loads the shared textures ENV.TM2 and STONE once */
 extern KindTable D_8031b578, D_8031b510;
 extern u8 D_8038b1c4[];
 extern u8 sda_m72f3;    /* set once the counts are cleared */
@@ -45,8 +45,8 @@ struct Kind_8031B578 : CharacterKind {
 };
 struct StoneKind : Kind_8031B578 { StoneKind(int newType); };
 StoneKind::StoneKind(int newType) {
-    fn_8008e79c(this);
-    fn_8009799c(&x54);
+    CharacterKind_ctor(this);
+    SharedTextures_ctor(&x54);
     SetTables(D_8031b578);
     x54 = 0;
     list.last = 0;

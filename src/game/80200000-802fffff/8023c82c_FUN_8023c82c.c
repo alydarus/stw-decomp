@@ -23,7 +23,7 @@ typedef struct Table {
 
 struct EffectTable;
 extern struct EffectTable *sda13_m6a54;
-void fn_80193e28(struct EffectTable *effects, s32 *handle);
+void SpriteEffectsManager_RemoveEffect(struct EffectTable *effects, s32 *handle);
 void fn_80268d78(void *ptr);
 Slot *fn_8023cccc(Slot *slot, s16 flags);
 void __destroy_new_array(void *block, Slot *(*destructor)(Slot *, s16));
@@ -35,7 +35,7 @@ void fn_8023c82c(Table *table)
 
     for (i = 0; i < table->count; i++) {
         slot = table->active[i];
-        fn_80193e28(sda13_m6a54, &slot->handle);
+        SpriteEffectsManager_RemoveEffect(sda13_m6a54, &slot->handle);
         slot->key = 0;
     }
     table->count = 0;

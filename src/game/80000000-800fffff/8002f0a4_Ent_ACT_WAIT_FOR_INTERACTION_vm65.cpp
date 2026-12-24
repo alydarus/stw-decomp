@@ -30,7 +30,7 @@ struct Ent_ACT_WAIT_FOR_INTERACTION {
     u32 squad_filter;
 };
 extern "C" {
-void fn_800440ec(Character *, int, int);
+void Character_SetOrder(Character *, int, int);
 void Entity_trigger_self(Ent_ACT_WAIT_FOR_INTERACTION *);
 }
 /* the order ends: its owner goes on to the next one. Finish() in exact 8002f450 is the same code inlined */
@@ -39,5 +39,5 @@ extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm65(Ent_ACT_WAIT_FOR_INTERACTION *
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b4 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
+    if (!o->order_flags.b6 && c->order == o) Character_SetOrder(c, c->order_default, 1);
 }

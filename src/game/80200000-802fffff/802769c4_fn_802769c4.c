@@ -16,7 +16,7 @@ typedef struct {
 } Particle;
 
 void fn_8027674c(const void *, const void *, KeyResult *, Colour *, const u8 *);
-void fn_8019a8f8(const void *descriptor, u32 channel, UVRect *uv);
+void SpriteSheet_GetFrameRect(const void *descriptor, u32 channel, UVRect *uv);
 
 static inline UVRect *uv_at(Rects16 *rects, u16 i) { return &rects->m[i]; }
 static inline u8 *colour_at(u8 (*colours)[16][4], u16 i) { return (*colours)[i]; }
@@ -38,7 +38,7 @@ void fn_802769c4(Particle *o, const V3 *pos, const void *descriptor, const KeySe
     o->variant = state.attr[3];
     o->level = state.level;
     o->size = state.size;
-    fn_8019a8f8(descriptor, 0, uv_at(&o->slot->buf->x100, o->slot->idx));
+    SpriteSheet_GetFrameRect(descriptor, 0, uv_at(&o->slot->buf->x100, o->slot->idx));
     dst = colour_at(&o->slot->buf->col, o->slot->idx);
     dst[0] = colour.bytes[0];
     dst[1] = colour.bytes[1];

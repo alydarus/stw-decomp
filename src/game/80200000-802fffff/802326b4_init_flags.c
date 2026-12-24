@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char sda13_m70d8;
-void fn_800dc8c0(char *, char *);
+void CollisionGroups_Disable(char *, char *);
 typedef struct S802326b4 {
     char p0[0x74];
     char *x74;
@@ -10,5 +10,5 @@ typedef struct S802326b4 {
     char p7c[0xa4 - 0x7c];
     u8 *xa4;
 } S802326b4;
-static inline void init(S802326b4 *p, int z) { u32 i = z; for (; i < p->count; i++) { p->xa4[i] = z; fn_800dc8c0(&sda13_m70d8, p->x74 + i); } }
+static inline void init(S802326b4 *p, int z) { u32 i = z; for (; i < p->count; i++) { p->xa4[i] = z; CollisionGroups_Disable(&sda13_m70d8, p->x74 + i); } }
 void fn_802326b4(S802326b4 *p) { init(p, 0); }

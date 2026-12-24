@@ -9,8 +9,8 @@ struct Str;
 extern "C" char D_802fa548[];
 extern "C" WC fn_800088c0(Str *, u16);
 extern "C" u16 *fn_80008ab0(Str *);
-extern "C" u16 fn_80008d00(Str *);
-extern "C" int fn_8007bc74(bool, const char *, ...);
+extern "C" u16 WString_Length(Str *);
+extern "C" int Debug_PrintFileMessage(bool, const char *, ...);
 static inline u8 islow(WC w) {
     u8 r = 0;
     if (w.c >= 'a' && w.c <= 'z') r = 1;
@@ -34,17 +34,17 @@ extern "C" u8 fn_80106654(Str *s) {
     if (!islow(fn_800088c0(s, 0))) {
         char buf[0x100];
         narrow(buf, fn_80008ab0(s));
-        fn_8007bc74(true, D_802fa548 + 0x1a1, buf);
+        Debug_PrintFileMessage(true, D_802fa548 + 0x1a1, buf);
         return 0;
     }
-    for (i = 0; i < fn_80008d00(s); i++) {
+    for (i = 0; i < WString_Length(s); i++) {
         if (islow(fn_800088c0(s, i))) continue;
         if (isdig(fn_800088c0(s, i))) continue;
         if (fn_800088c0(s, i).c == 0x5fu) continue;
         {
             char buf[0x100];
             narrow(buf, fn_80008ab0(s));
-            fn_8007bc74(true, D_802fa548 + 0x1c1, buf);
+            Debug_PrintFileMessage(true, D_802fa548 + 0x1c1, buf);
             return 0;
         }
     }

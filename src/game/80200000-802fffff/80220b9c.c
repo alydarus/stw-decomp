@@ -5,14 +5,14 @@ O *lbl_803e05c0[1000]; unsigned lbl_803e1560[1000]; unsigned lbl_803e2500[80];
 void dummy_order(void) { lbl_803e05c0[0] = 0; lbl_803e1560[0] = 0; lbl_803e2500[0] = 0; }
 extern char D_803080d0[];
 extern unsigned sda_m7c68;
-extern void fn_8007bad8(char *, ...);
+extern void Debug_Printf(char *, ...);
 void fn_80220b9c(O *o)
 {
     unsigned n = sda_m7c68;
     unsigned k;
     unsigned j;
     if (n == 1000) {
-        fn_8007bad8(D_803080d0 + 0x172);
+        Debug_Printf(D_803080d0 + 0x172);
         return;
     }
     if (lbl_803e2500[o->x190] == 0xffffffffu) {

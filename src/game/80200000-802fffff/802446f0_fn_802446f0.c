@@ -1,7 +1,7 @@
 /* fn_802446f0 @ 802446f0  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; names reset to offsets/addresses: Claude Sonnet 5.5; review and fixes: GPT-6.1 Sol); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Item of the "dirt plume" effect (type 0x18 in 80193aec; the files are dirt_plume_*.dat, 80243b78).
    quads: the sixteen handles 80244524 collects. size is the fourth word of a quad, -1 when unused (80244830). */
-/* Adapted from structural twin 801c2a50 (src/game/80100000-801fffff/801c2a50_fn801c2a50.c). */
+/* Adapted from structural twin 801c2a50 (src/game/80100000-801fffff/801c2a50_Flamethrower_clear_particles.c). */
 #include "match/ctx.h"
 
 typedef struct {

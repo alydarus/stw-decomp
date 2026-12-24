@@ -62,7 +62,7 @@ typedef struct Ctl {
 extern struct { char p[0x753]; Bits8 f753; } D_80448bc0;
 extern f32 D_80360434[3];
 void Update__6ChargeFi(Charge *a, Ch *c);
-void Activities_StartImpactInAirFrontOnGround(Activity *a, Ch *c, int mode);
+void Activities_StartPowerRecharge(Activity *a, Ch *c, int mode);
 void fn_802556a0(void *a, int on);
 
 static inline void set_0812(Activity *a)
@@ -127,12 +127,12 @@ void fn_8024bbb4(Ctl *o)
         f = &o->move->weapon->flags;
         if (!f->b20 && !f->b40) r = 0;
         if (r) {
-            Activities_StartImpactInAirFrontOnGround(&o->owner->activity, o->target, 0);
+            Activities_StartPowerRecharge(&o->owner->activity, o->target, 0);
         } else {
             p = o->owner;
             if (p->f30c.b80 && o->charge_state.charge > 0.333f * o->charge_state.full) {
                 set_0812(&p->activity);
-                Activities_StartImpactInAirFrontOnGround(&o->owner->activity, o->target, 0);
+                Activities_StartPowerRecharge(&o->owner->activity, o->target, 0);
             }
         }
     }

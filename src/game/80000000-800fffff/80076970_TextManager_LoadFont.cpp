@@ -13,10 +13,10 @@ extern int D_80361bf8[];
 extern const char *D_8031bc8c[];
 extern char D_80365d8c[];
 extern char D_80317560[];
-char *fn_80075154(void *);
+char *Sections_GetCurrent(void *);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
-char *fn_800a9740(char *, const char *);
+char *str_copy_end(char *, const char *);
 void __dt__4FontFv(Font *, int);
 int Find__7PageSetFPCc(char *, const char *);
 void *fn_80268b30(u32 size, const char *file, const char *header, int line, int align);
@@ -59,15 +59,15 @@ int TextManager::LoadFont(const char *name, u32 idx, bool localised)
     int slot;
     bool replace;
     if (localised) {
-        if (fn_80075154(D_80361984)) copy(path, fn_80075154(D_80361984) + 0x24);
+        if (Sections_GetCurrent(D_80361984)) copy(path, Sections_GetCurrent(D_80361984) + 0x24);
         else copy(path, "");
         const char *lang = D_8031bc8c[D_80361bf8[0]];
         strcat(strcat(strcat(path, "text\\"), lang), "\\");
     } else {
         strcpy(path, "DATA\\generic_graphics\\Fonts\\");
     }
-    fn_800a9740(fn_800a9740(fn_800a9740(imageFile, path), name), imageType);
-    fn_800a9740(fn_800a9740(fn_800a9740(sizeFile, path), name), sizeType);
+    str_copy_end(str_copy_end(str_copy_end(imageFile, path), name), imageType);
+    str_copy_end(str_copy_end(str_copy_end(sizeFile, path), name), sizeType);
     replace = false;
     if (idx != 0xffffffff) {
         slot = idx;

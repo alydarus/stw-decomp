@@ -1,8 +1,6 @@
 /* 8025e158 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8025e158 */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/character.h"
-#include "include/shared/battle_stats.h"
 
 /* One step of the object that steers a fighter. When all ten message slots are taken the original writes through a null
    pointer (as in 8025f43c); kept as it is. The names of types and fields are ours. 8025f43c takes the same object
@@ -20,6 +18,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static const char *motionNameFormat = "%s_m%d";    /* 0x8030ccba, the next string of the pool */
+struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Message {
     int what;
     int sender;
@@ -39,44 +38,76 @@ struct MessageRing {
     s8 next;
 };
 /* what a fighter is doing now */
-/* functions of this file on the shared ActivityData */
-struct ActivityDataFns : ActivityData {
+struct Activity {
+    Bits x0;
+    Bits x1;
+    char p2[6];
+    int kind;
+    /* lets the next activity start at once */
     void Release() {
-        flags.half.f1 = 1;
-        flags.half.f4 = 1;
-        flags.half.f11 = 1;
+        x0.b1 = 1;
+        x0.b4 = 1;
+        x1.b3 = 1;
     }
     u8 IsOver() const {
         u8 over = 1;
-        if (!flags.half.f2) {
-            if (!flags.half.f1) over = 0;
+        if (!x0.b2) {
+            if (!x0.b1) over = 0;
         }
         return over;
     }
 };
+struct Stats {
+    char p0[0x52];
+    short maxHealth;
+    char p54[0x5c - 0x54];
+    s8 mullered_block_count;
+    char p5d[0x61 - 0x5d];
+    s8 totally_mullered_block_count;
+};
 /* the 0x310 block of a fighter: its limits, health, distance to its enemy and present levels */
-/* functions of this file on the shared Health */
-struct Target : Health {
+struct Target {
+    Stats *stats;
+    char p4[6];
+    short health;
+    char pc[4];
+    float distance;    /* squared */
+    char p14[0x30 - 0x14];
+    s8 muller_count_a;    /* Health counters (include/include/w6_types.h): Target is a Health */
+    s8 muller_count_b;
+    s8 muller_count_c;
     u8 IsBeaten() const { return muller_count_c > stats->totally_mullered_block_count; }
     u8 IsWorn() const {
         if (muller_count_a >= stats->mullered_block_count || muller_count_b >= stats->totally_mullered_block_count) return 1;
         return 0;
     }
 };
+struct Fighter {
+    char p0[0x50];
+    float heading;
+    char p54[0x23a - 0x54];
+    Bits flags23a;
+    char p23b[0x24c - 0x23b];
+    Activity activity;
+    char p258[0x30c - 0x258];
+    Bits state30c;
+    char p30d[0x310 - 0x30d];
+    Target target;
+};
 struct Mailbox {
     char p0[8];
     MessageRing ring;
     char pe0[0xfc - 0xe0];
-    Character *xfc;
+    Fighter *xfc;
 };
 struct FighterControl {
     char p0[0x28];
     Mailbox *mailbox;
-    Character *fighter;
+    Fighter *fighter;
     char p30[0x38 - 0x30];
     short order;
     char p3a[2];
-    Character *enemy;
+    Fighter *enemy;
     char p40[4];
     float time;
     float until;
@@ -87,13 +118,13 @@ struct FighterControl {
     int x5c;
     int nextStep;
     char p64[0x7c - 0x64];
-    Bits8 x7c;
+    Bits x7c;
     char p7d[3];
     int holds;
 };
 struct Scene { char p0[0x1c]; u8 x1c; char p1d[0x3c - 0x1d]; u8 x3c; };
 struct Crowd {
-    Character *fighter[50];
+    Fighter *fighter[50];
     int xc8;
     int xcc;
     Scene *scene;
@@ -119,18 +150,18 @@ extern Crowd *sda_m62a8;
 extern float sda_m7b68;
 extern u8 sda_m627a;
 extern void *sda_m69c0;
-int fn_8007bad8(const char *, ...);
+int Debug_Printf(const char *, ...);
 void fn_8007bb7c();
-void fn_802229f4(void *, Character *);
-void fn_80258c44(ActivityData *, int);
-void fn_8004adf0(Character *, int, Character *);
+void fn_802229f4(void *, Fighter *);
+void fn_80258c44(Activity *, int);
+void Character_TakeSimpleDamage(Fighter *, int, Fighter *);
 u8 fn_8025f43c(FighterControl *);
 void fn_8025cf28(Scene *);
 float fn_8025f3dc(FighterControl *);
 float fn_8025f37c(FighterControl *);
 void fn_8025f860(FighterControl *);
-void fn_80258d58(ActivityData *);
-void fn_800a0288(Health *);
+void fn_80258d58(Activity *);
+void fn_800a0288(Target *);
 void fn_8025dee4(FighterControl *);
 float fabsf_ptr(float *);
 void fn_8025e158(FighterControl *h);
@@ -171,7 +202,7 @@ static inline Message *Send(Mailbox *box, MessageRing *ring, u32 type) {
         i++;
         if (i == 10) i = 0;
     } while (i != first);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
@@ -197,17 +228,17 @@ static inline int CountAlive() {
     int n = 0;
     int i;
     for (i = 0; i < 50; i++) {
-        if (sda_m62a8->fighter[i] && !sda_m62a8->fighter[i]->flags23a.b1 && sda_m62a8->fighter[i]->health.hp != 0) n++;
+        if (sda_m62a8->fighter[i] && !sda_m62a8->fighter[i]->flags23a.b1 && sda_m62a8->fighter[i]->target.health != 0) n++;
     }
     return n;
 }
 /* is the fighter in a bad way while the enemy is near? */
 static inline u8 IsInTrouble(FighterControl *h) {
-    Character *f = h->fighter;
-    u8 trouble = ((const Target &)f->health).IsBeaten();
-    if (!trouble) trouble = ((const Target &)f->health).IsWorn();
-    if (!trouble) trouble = f->health.hp < h->health - 600;
-    if (trouble) trouble = f->health.dist_sq < 16.0f;
+    Fighter *f = h->fighter;
+    u8 trouble = f->target.IsBeaten();
+    if (!trouble) trouble = f->target.IsWorn();
+    if (!trouble) trouble = f->target.health < h->health - 600;
+    if (trouble) trouble = f->target.distance < 16.0f;
     return trouble;
 }
 /* is the enemy down, has the fighter of the mailbox finished, and is the distance small? */
@@ -216,13 +247,13 @@ static inline u8 MayStepIn(FighterControl *h) {
     u8 step;
     step = 0;
     free = 0;
-    if (h->enemy->state30c.b2 && ((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) free = 1;
-    if (free && h->fighter->health.dist_sq < 16.0f) step = 1;
+    if (h->enemy->state30c.b2 && h->mailbox->xfc->activity.IsOver()) free = 1;
+    if (free && h->fighter->target.distance < 16.0f) step = 1;
     return step;
 }
 static inline void Retreat(FighterControl *h) {
     h->step = 1;
-    fn_800a0288(&h->fighter->health);
+    fn_800a0288(&h->fighter->target);
     fn_8025dee4(h);
 }
 /* sets the order that the fighter gets */
@@ -233,10 +264,10 @@ void fn_8025e158(FighterControl *h) {
                 h->x7c.b6 = 0;
                 if (h->x7c.b0) {
                     fn_802229f4(sda_m69c0, h->fighter);
-                    ((ActivityDataFns &)h->fighter->activity.data).Release();
-                    fn_80258c44(&h->fighter->activity.data, 0);
+                    h->fighter->activity.Release();
+                    fn_80258c44(&h->fighter->activity, 0);
                 } else {
-                    fn_8004adf0(h->fighter, h->fighter->health.hp, h->enemy);
+                    Character_TakeSimpleDamage(h->fighter, h->fighter->target.health, h->enemy);
                 }
             }
         } else {
@@ -265,18 +296,18 @@ void fn_8025e158(FighterControl *h) {
         h->step = 1;
     case 1:
         h->order = 0;
-        if (h->health - 600 > h->fighter->health.hp) {
+        if (h->health - 600 > h->fighter->target.health) {
             h->step = 2;
         } else {
             if (!(h->time <= 0.0f)) break;
             h->step = 2;
         }
     case 2: {
-        Character *f = h->fighter;
-        if (f->health.dist_sq > sda_m7b68) {
+        Fighter *f = h->fighter;
+        if (f->target.distance > sda_m7b68) {
             fn_8025f860(h);
             h->order = 0x4b;
-        } else if (f->health.dist_sq < 25.0f && f->health.hp <= (f->health.stats->max_health * 3) >> 2) {
+        } else if (f->target.distance < 25.0f && f->target.health <= (f->target.stats->maxHealth * 3) >> 2) {
             h->order = 0x4b;
             h->x7c.b2 = 1;
             h->step = 6;
@@ -287,7 +318,7 @@ void fn_8025e158(FighterControl *h) {
         break;
     }
     case 3:
-        if (h->fighter->health.dist_sq > sda_m7b68) {
+        if (h->fighter->target.distance > sda_m7b68) {
             h->order = 0x4b;
         } else if (h->time < -1.0f) {
             h->step = 2;
@@ -297,7 +328,7 @@ void fn_8025e158(FighterControl *h) {
         }
         break;
     case 5:
-        if (h->fighter->health.dist_sq > sda_m7b68) {
+        if (h->fighter->target.distance > sda_m7b68) {
             h->order = 0x4b;
         } else if (h->time < -1.0f) {
             h->step = 2;
@@ -310,9 +341,9 @@ void fn_8025e158(FighterControl *h) {
         Scene *s = sda_m62a8->scene;
         if (s->x1c && !s->x3c) {
             h->order = 0x4b;
-            if (((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) {
-                ActivityData *a = &h->fighter->activity.data;
-                if (a->id != 0xc9) fn_80258d58(a);
+            if (h->mailbox->xfc->activity.IsOver()) {
+                Activity *a = &h->fighter->activity;
+                if (a->kind != 0xc9) fn_80258d58(a);
             }
         } else {
             h->step = 2;
@@ -323,23 +354,23 @@ void fn_8025e158(FighterControl *h) {
     case 16: {
         u8 go = 0;
         h->order = 0x4b;
-        if (h->fighter->activity.data.id != 200) {
+        if (h->fighter->activity.kind != 200) {
             if (sda_m62a8->scene->x1c) go = 1;
             else h->step = 0;
         } else {
-            if (((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) go = 1;
+            if (h->mailbox->xfc->activity.IsOver()) go = 1;
         }
         if (go) {
-            h->health = h->fighter->health.hp;
-            fn_800a0288(&h->fighter->health);
+            h->health = h->fighter->target.health;
+            fn_800a0288(&h->fighter->target);
             h->step = 17;
-            if (((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) fn_80258d58(&h->fighter->activity.data);
+            if (h->mailbox->xfc->activity.IsOver()) fn_80258d58(&h->fighter->activity);
             h->x5c = 4;
         }
         break;
     }
     case 17:
-        if (h->fighter->activity.data.id != 0xc9 || ((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) {
+        if (h->fighter->activity.kind != 0xc9 || h->mailbox->xfc->activity.IsOver()) {
             h->order = 0;
             h->step = 0;
         } else {
@@ -364,10 +395,10 @@ void fn_8025e158(FighterControl *h) {
         break;
     case 13:
         h->order = 0x4b;
-        if (h->fighter->state30c.b0 || ((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) {
+        if (h->fighter->state30c.b0 || h->mailbox->xfc->activity.IsOver()) {
             h->step = 1;
-            Health *t = &h->fighter->health;
-            if (t->dist_sq > 64.0f) {
+            Target *t = &h->fighter->target;
+            if (t->distance > 64.0f) {
                 fn_800a0288(t);
                 fn_8025dee4(h);
             }
@@ -375,10 +406,10 @@ void fn_8025e158(FighterControl *h) {
         break;
     case 14: {
         h->order = 0x4b;
-        Character *f = h->fighter;
+        Fighter *f = h->fighter;
         u8 down = f->state30c.b0;
-        if (down || ((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) {
-            if (f->health.dist_sq > 64.0f) {
+        if (down || h->mailbox->xfc->activity.IsOver()) {
+            if (f->target.distance > 64.0f) {
                 Retreat(h);
             } else if (down) {
                 h->step = 1;
@@ -386,33 +417,33 @@ void fn_8025e158(FighterControl *h) {
             } else {
                 h->step = 7;
             }
-        } else if (h->enemy->activity.data.id == 0xb8) {
+        } else if (h->enemy->activity.kind == 0xb8) {
             h->step = 15;
             D_803a871c.camera->Restart(1);
-            h->heading = h->enemy->yaw;
+            h->heading = h->enemy->heading;
         }
         break;
     }
     case 15: {
         h->order = 0x4b;
-        float turn = h->enemy->yaw - h->heading;
+        float turn = h->enemy->heading - h->heading;
         if (fabsf_ptr(&turn) > 0.01f) {
-            h->heading = h->enemy->yaw;
+            h->heading = h->enemy->heading;
             D_803a871c.camera->Restart(1);
         }
-        if (((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) Retreat(h);
+        if (h->mailbox->xfc->activity.IsOver()) Retreat(h);
         break;
     }
     case 8:
-        if (h->fighter->activity.data.id != 0xc6) {
+        if (h->fighter->activity.kind != 0xc6) {
             h->order = 0;
             h->step = 0;
         } else {
-            if (((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver() || sda_m627a > 2) {
+            if (h->mailbox->xfc->activity.IsOver() || sda_m627a > 2) {
                 h->x5c = 3;
                 h->order = 0;
-                h->health = h->fighter->health.hp;
-                fn_800a0288(&h->fighter->health);
+                h->health = h->fighter->target.health;
+                fn_800a0288(&h->fighter->target);
                 h->time = fn_8025f37c(h);
                 h->step = 10;
                 LetGo(h);
@@ -422,14 +453,14 @@ void fn_8025e158(FighterControl *h) {
         }
         break;
     case 9:
-        if (h->fighter->activity.data.id != 0xc5) {
+        if (h->fighter->activity.kind != 0xc5) {
             h->step = 0;
             h->order = 0;
         } else {
-            if (((const ActivityDataFns &)h->mailbox->xfc->activity.data).IsOver()) {
+            if (h->mailbox->xfc->activity.IsOver()) {
                 h->order = 0;
-                h->health = h->fighter->health.hp;
-                fn_800a0288(&h->fighter->health);
+                h->health = h->fighter->target.health;
+                fn_800a0288(&h->fighter->target);
                 h->time = 5.0f;
                 h->step = 11;
                 fn_8025dee4(h);

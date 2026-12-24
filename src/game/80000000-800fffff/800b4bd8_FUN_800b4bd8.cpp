@@ -17,8 +17,8 @@ struct AnimPlayer {
     char p0[0xa8]; AnimSet *set; char pac[8];
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
-extern "C" void fn_8007b3ec(AnimPlayer *);
-extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 struct Weapon { char p0[6]; u16 number; };
 /* a stream of the sound system and the link of the object that started a sound on it */
@@ -32,7 +32,7 @@ struct Stream {
     u32 id;
 };
 extern "C" u8 fn_80264810(Stream *);
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Link {
     u32 id;
     u32 kind;    /* 0: none */
@@ -58,8 +58,8 @@ struct Clock { f32 now, step, x8; };
 extern Clock D_80360434;
 extern int sda_m6630;
 extern u8 sda_m7249;    /* the next of four animations */
-extern "C" void fn_8018072c(Link *, Vec4 *);
-extern "C" void fn_800e288c(int *);
+extern "C" void FxHandle_update(Link *, Vec4 *);
+extern "C" void Highlight_StartFlash(int *);
 extern "C" f32 Rng_float(int *);
 struct Character {
     char p0[0x14];
@@ -73,7 +73,7 @@ struct Character {
     int health_mode; char p350[0x27c]; int loaded_missile; Bits flags5d0;
     char p5d1[0x87f]; int xe50;
     void Play(int id, f32 speed, bool loop) {
-        if (anim.flags.b7) fn_8007b3ec(&anim);
+        if (anim.flags.b7) ActorAnimView_CaptureBlendPose(&anim);
         anim.id = id;
         anim.time = 0.0f;
         anim.speed = speed;
@@ -84,7 +84,7 @@ struct Character {
             anim.loopEndFrame = anim.frame + 2;
             anim.loopEnd = FrameTime(anim.loopEndFrame) - anim.loopStart;
         }
-        FUN_800abb38(&anim, &anim);
+        MatrixBlock_StartClip(&anim, &anim);
     }
 };
 struct Activity {    /* destructor 0x80022bbc */
@@ -107,17 +107,17 @@ struct Activity_8031C0B4 : Activity {    /* vtable 0x8031C0B4 */
     virtual void Update();
 };
 void Activity_8031C0B4::Update() {
-    if (link.kind) fn_8018072c(&link, &owner->pos);
+    if (link.kind) FxHandle_update(&link, &owner->pos);
     if (weapon && weaponNumber != weapon->number) weapon = 0;
     if (flags.phase == 0) {
         x18 -= D_80360434.step;
         if (x18 < 0.0f) {
-            fn_800e288c(&owner->xe50);
+            Highlight_StartFlash(&owner->xe50);
             x18 = 0.1f * Rng_float(&sda_m6630);
         }
         x1c -= D_80360434.step;
         if (x1c < 0.0f) {
-            if (link.kind && link.IsAlive()) fn_8018109c(&link);
+            if (link.kind && link.IsAlive()) FxHandle_stop(&link);
             flags.phase = 1;
             int anim = sda_m7249++ + 197;
             if (sda_m7249 == 4) sda_m7249 = 0;

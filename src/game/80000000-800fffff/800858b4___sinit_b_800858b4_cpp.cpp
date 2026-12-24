@@ -5,7 +5,7 @@
  * registers it with __register_global_object, using a destructor-chain node it places at +0x4c.
  * GC .ctors entry 0x802ddfd4 points to 0x800858b4; the catalogue supplies the unit initialiser name.
  * GC 8007550c in 800754f0 addresses sda_m73c0 from another function.
- * GC destructor 80085a20 calls FUN_80076198 with this, then conditionally deletes the object.
+ * GC destructor 80085a20 calls WaypointAStarArray_Free with this, then conditionally deletes the object.
  * GC 80085964 lis r3, -0x7ff8 references __dt__10O_804788c0Fv.
  * GC 80085a08 calls __register_global_object at 802c2f24; the call registers an object, its destructor and its chain link.
  */
@@ -37,13 +37,13 @@ struct Mtx44 {
 };
 
 /* two words cleared by the constructor; FUN_80085a20 is the out-of-line destructor */
-extern "C" void FUN_80076198(struct O_804788c0 *);
+extern "C" void WaypointAStarArray_Free(struct O_804788c0 *);
 
 struct O_804788c0 {
     u32 x0;
     u32 x4;
     O_804788c0() : x0(0), x4(0) {}
-    ~O_804788c0() { FUN_80076198(this); }
+    ~O_804788c0() { WaypointAStarArray_Free(this); }
 };
 
 static U16Obj sda_m73c8(0x7fff);

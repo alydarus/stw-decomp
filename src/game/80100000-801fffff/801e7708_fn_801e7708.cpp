@@ -60,9 +60,9 @@ struct CombatModuleBase : Module {
     virtual ~CombatModuleBase() {}
 };
 /* vtable 0x803317c8, constructor 801e6138 */
-struct IdleModule_803317c8 : CombatModuleBase {
+struct PriestessModule : CombatModuleBase {
     char p44[0x70 - 0x44];
     ChargeState charge;
-    virtual ~IdleModule_803317c8();
+    virtual ~PriestessModule();
 };
-IdleModule_803317c8::~IdleModule_803317c8() {}
+PriestessModule::~PriestessModule() {}

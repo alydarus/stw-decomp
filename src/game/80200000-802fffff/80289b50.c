@@ -33,7 +33,7 @@ extern int sda13_m60a0;
 void memset(void *, int, u32);
 void memcpy(void *, void *, u32);
 int DVDOpen(void *, G *);
-int fn_80006b84(G *, void *, int, int);
+int Dvd_ReadBlocking(G *, void *, int, int);
 void DVDClose(G *);
 int strcmp(const char *, const char *);
 int fn_80289b50(void *file) {
@@ -44,7 +44,7 @@ int fn_80289b50(void *file) {
     memset(D_80455800.x80, 0, 0xc);
     memset(D_80455800.x8c, 0, 0x10);
     if (DVDOpen(file, &D_80455800) == 0) return 0;
-    if (fn_80006b84(&D_80455800, D_804559a0, 0x40, 0) < 0) {
+    if (Dvd_ReadBlocking(&D_80455800, D_804559a0, 0x40, 0) < 0) {
         DVDClose(&D_80455800);
         return 0;
     }
@@ -58,7 +58,7 @@ int fn_80289b50(void *file) {
         return 0;
     }
     off = D_80455800.x5c;
-    if (fn_80006b84(&D_80455800, D_804559a0, 0x20, off) < 0) {
+    if (Dvd_ReadBlocking(&D_80455800, D_804559a0, 0x20, off) < 0) {
         DVDClose(&D_80455800);
         return 0;
     }
@@ -68,7 +68,7 @@ int fn_80289b50(void *file) {
     for (i = 0; i < D_80455800.h6c.n; i++) {
         switch (D_80455800.h6c.kind[i]) {
         case 0:
-            if (fn_80006b84(&D_80455800, D_804559a0, 0x20, off) < 0) {
+            if (Dvd_ReadBlocking(&D_80455800, D_804559a0, 0x20, off) < 0) {
                 DVDClose(&D_80455800);
                 return 0;
             }
@@ -76,7 +76,7 @@ int fn_80289b50(void *file) {
             off += 0xc;
             break;
         case 1:
-            if (fn_80006b84(&D_80455800, D_804559a0, 0x20, off) < 0) {
+            if (Dvd_ReadBlocking(&D_80455800, D_804559a0, 0x20, off) < 0) {
                 DVDClose(&D_80455800);
                 return 0;
             }

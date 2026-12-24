@@ -77,7 +77,7 @@ struct M70 { char d[0x14]; M70(int); };
 struct M71 { char d[0x14]; M71(int); };
 struct O;
 struct Section { int x0, x4, x8, xc, x10; char p[0x100 - 0x14]; Section(O *, char *); ~Section(); };
-extern "C" { extern char D_80361984[]; extern char D_802fa2b8[]; void fn_800f4354(char *, char *); void fn_800ff300(char *, const char *); int fn_800f0a80(O *); }
+extern "C" { extern char D_80361984[]; extern char D_802fa2b8[]; void GetCurrentLevelPath(char *, char *); void str_append(char *, const char *); int LoadFrontendText(O *); }
 struct O {
     int x0, x4, x8, xc, x10, x14;
     char p18[0xb8 - 0x18];
@@ -190,11 +190,11 @@ static const char *earlierText[16] = {
 
 O::O(char *name) : x0(0), x8(0), xc(0), x10(0), x14(0), mb8(), mc8(), md8(), me8(), mf8(), m108(), m118(), m128(), m138(), m28c(1), m2a0(0), m2b4(27), m2c8(295), m2dc(55), m2f0(446), m304(55), m318(42), m32c(182), m340(337), m354(352), m368(242), m37c(5), m390(0), m3a4(769), m3b8(6), m3cc(763), m3e0(3), m3f4(25), m408(0), m41c(598), m430(19), m444(8), m458(170), m46c(261), m480(20), m494(12), m4a8(116), m4bc(223), m4d0(64), m4e4(14), m4f8(22), m50c(4), m520(6), m534(0), m548(1), m55c(0), m570(0), m584(20), m598(1009), m5ac(4), m5c0(3), m5d4(5), m5e8(5), m5fc(4), m610(3), m624(5), m638(5), m64c(0), m660(0), m674(0), m688(0), m69c(31), m6b0(297), m6c4(0), m6d8(1), m6ec(25), m700(4), m714(2), m728(1), m73c(1), m750(3), m764(3) {
     char buf[0x100];
-    x288 = fn_800f0a80(this);
-    fn_800f4354(D_80361984, buf);
-    fn_800ff300(buf, "world\\");
-    fn_800ff300(buf, name);
-    fn_800ff300(buf, ".txt");
+    x288 = LoadFrontendText(this);
+    GetCurrentLevelPath(D_80361984, buf);
+    str_append(buf, "world\\");
+    str_append(buf, name);
+    str_append(buf, ".txt");
     Section t(this, buf);
     x0 = t.x0;
     x4 = t.x4;

@@ -8,10 +8,10 @@
 typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Character { char p0[0x234]; Bits flags234; };
-extern "C" void fn_80043c9c(Character *, bool);
-extern "C" void fn_80043d1c(Character *);
+extern "C" void Character_Freeze(Character *, bool);
+extern "C" void Character_Unfreeze(Character *);
 struct Entity;
 extern "C" void Character_Trigger(Character *c, Entity *) {
-    if (!c->flags234.b1) fn_80043c9c(c, true);
-    else fn_80043d1c(c);
+    if (!c->flags234.b1) Character_Freeze(c, true);
+    else Character_Unfreeze(c);
 }

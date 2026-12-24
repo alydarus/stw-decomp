@@ -40,7 +40,7 @@ extern "C" f32 *fn_8021a2c4(M44 *, f32);
 extern "C" f32 *fn_8021a224(M44 *, f32);
 extern "C" f32 fn_8021a120(V4 *);
 extern "C" V3 *fn_80219ff0(V4 *);
-extern "C" void fn_80197908(void *, V3 *, V3 *, C *, B8 *);
+extern "C" void SpriteEffectsManager_StartMagicDust(void *, V3 *, V3 *, C *, B8 *);
 static inline int rndr(int lo, int hi) { return Rng_range(&sda_m6630, lo, hi); }
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline float wrap(float a) {
@@ -218,7 +218,7 @@ extern "C" void fn_80218444(E *o, u8 flag, float dt) {
             v.x = 1.0f;
             v.y = 1.0f;
             v.z = 1.0f;
-            fn_80197908(sda_m6a54, o->xf14, (V3 *)&v, c, &z);
+            SpriteEffectsManager_StartMagicDust(sda_m6a54, o->xf14, (V3 *)&v, c, &z);
         }
     }
     o->x0 = (float)o->x0 - dt;

@@ -41,7 +41,7 @@ struct Act05_SteerBase : Activity {
     int animId;
     u8 x1c, started, noAnim;
     virtual ~Act05_SteerBase();
-    void Begin();    /* 0x800173d8 */
+    void StartTurn();    /* 0x800173d8 */
     void Start(int anim, f32 wait);
 };
 void Act05_SteerBase::Start(int anim, f32 wait) {
@@ -57,6 +57,6 @@ void Act05_SteerBase::Start(int anim, f32 wait) {
     }
     delay = wait;
     owner->flags236.b2 = 1;
-    if (wait <= 0.0f) Begin();
+    if (wait <= 0.0f) StartTurn();
     else started = 0;
 }

@@ -94,7 +94,7 @@ extern void *sda_m6a54;
 extern u8 fn_80066434(E *);
 extern f32 fabsf_ptr(f32 *);
 extern void CL_80214174(void *, int *);
-extern void fn_80193e28(void *, int *);
+extern void SpriteEffectsManager_RemoveEffect(void *, int *);
 extern void fn_8017a974(O *);
 extern void fn_8017b23c(O *, u32);
 }
@@ -110,7 +110,7 @@ static inline void stop(E *e) {
                 int i;
                 for (i = 0; i < 3; i++) {
                     int *s = (int *)e + i;
-                    if (*(s += 0x48) != -1) fn_80193e28(sda_m6a54, s);
+                    if (*(s += 0x48) != -1) SpriteEffectsManager_RemoveEffect(sda_m6a54, s);
                 }
             }
             break;

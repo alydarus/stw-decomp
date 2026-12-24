@@ -12,7 +12,7 @@ typedef struct { char p[6]; u16 h6; } T;
 typedef struct { char p[0x20]; struct F8 f20; char p21[0x38 - 0x21]; int x38; char p3c[0x354 - 0x3c]; int x354; } O;
 extern char D_8035b330[];
 extern char D_802fbc98[];
-extern T *fn_8006a260(void *, char *, int);
+extern T *EntityManager_find_by_name(void *, char *, int);
 extern void EntityManager_trigger(void *, u16, O *);
 extern u8 fn_8014a238(O *);
 void fn_8014a0e0(O *o) {
@@ -41,10 +41,10 @@ void fn_8014a0e0(O *o) {
         if (k != o->x354) {
             switch (k) {
             case 0:
-                t = fn_8006a260(D_8035b330, D_802fbc98 + 0x36e, 1);
+                t = EntityManager_find_by_name(D_8035b330, D_802fbc98 + 0x36e, 1);
                 break;
             case 1:
-                t = fn_8006a260(D_8035b330, D_802fbc98 + 0x387, 1);
+                t = EntityManager_find_by_name(D_8035b330, D_802fbc98 + 0x387, 1);
                 break;
             }
             EntityManager_trigger(D_8035b330, t->h6, o);

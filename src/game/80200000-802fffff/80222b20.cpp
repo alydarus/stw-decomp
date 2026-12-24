@@ -15,11 +15,11 @@ struct V3 {
 };
 extern char sda_m6630;
 extern void *sda_m6a54;
-extern "C" u8 fn_801ab124(void *, void *);
+extern "C" u8 Effects_IsNearCamera(void *, void *);
 extern "C" float Rng_float(void *);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" void fn_801974bc(void *, void *, void *);
+extern "C" void SpriteEffectsManager_StartDust_801974bc(void *, void *, void *);
 static inline float cosf_(float a) { return cos(a); }
 static inline float sinf_(float a) { return sin(a); }
 inline V3 &V3::RotX(float a) {
@@ -41,7 +41,7 @@ inline V3 &V3::RotY(float a) {
 /* ORIGINAL READS UNSET VALUE: V3(x,y,z) leaves w unset and `v = *d * k` copies it into v.w (DOL stfs of the w lane in the first loop) (fix for PC port: set w = 0 in the constructor). */
 extern "C" void fn_80222b20(void *a, void *b, const V3 *d) {
     int i;
-    if (fn_801ab124(a, b)) {
+    if (Effects_IsNearCamera(a, b)) {
         V3 v;
         V3 zero(0.0f, 0.0f, 0.0f);
         if (!(zero == *d)) {
@@ -49,11 +49,11 @@ extern "C" void fn_80222b20(void *a, void *b, const V3 *d) {
                 float k = (float)((i + 1) * 3);
                 v = *d * k;
                 v.RotY(0.5f * (3.1415927f * Rng_float(&sda_m6630)) + -0.7853982f);
-                fn_801974bc(sda_m6a54, b, &v);
+                SpriteEffectsManager_StartDust_801974bc(sda_m6a54, b, &v);
             }
         } else {
             for (i = 0; i < 8; i++) {
-                fn_801974bc(sda_m6a54, b, &V3(0.0f, (float)((i + 1) * 3), (float)((i + 1) * 3))
+                SpriteEffectsManager_StartDust_801974bc(sda_m6a54, b, &V3(0.0f, (float)((i + 1) * 3), (float)((i + 1) * 3))
                     .RotX(2.0f * (3.1415927f * Rng_float(&sda_m6630)) - 3.1415927f)
                     .RotY(2.0f * (3.1415927f * Rng_float(&sda_m6630)) - 3.1415927f));
             }

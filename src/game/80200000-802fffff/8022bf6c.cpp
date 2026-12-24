@@ -17,13 +17,13 @@ extern "C" char D_8035b330[];
 extern "C" char D_803a871c[];
 extern "C" char *sda_m69c0;
 extern "C" void *sda_m7538;
-extern "C" u8 FUN_800669d8(O *);
+extern "C" u8 Entity_is_enabled(O *);
 extern "C" W *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_8022430c(char *, V4 *, void *, float);
 extern "C" void fn_801472cc(char *, int, V4 *);
-extern "C" void fn_800714f0(void *, V4 *, float, int, V4 *, bool, int, int);
+extern "C" void Grid_Blast(void *, V4 *, float, int, V4 *, bool, int, int);
 extern "C" void fn_8022bf6c(O *o) {
-    if (FUN_800669d8(o)) {
+    if (Entity_is_enabled(o)) {
         V4 v;
         V4 s;
         v.x = o->v.x;
@@ -43,6 +43,6 @@ extern "C" void fn_8022bf6c(O *o) {
         s.x = 0.0f;
         s.y = 2.0f;
         s.z = 2.0f;
-        fn_800714f0(sda_m7538, &v, o->x28, o->x24, &s, k, 0, 0);
+        Grid_Blast(sda_m7538, &v, o->x28, o->x24, &s, k, 0, 0);
     }
 }

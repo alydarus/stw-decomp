@@ -1,7 +1,9 @@
 /* 802556d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802556d0 */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/character.h"
+
+#include "match/ctx.h"
+struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 class Tr {
 public:
     virtual void d0();
@@ -13,21 +15,35 @@ public:
     char p14[0x1c - 0x14];
     u8 x1c;
 };
-/* only the virtual functions of Character; its members are in the shared header */
-struct CharacterCalls {
-    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43(); virtual void d44(); virtual void d45(); virtual void d46(); virtual void d47(); virtual void d48(); virtual void d49(); virtual void d50(); virtual void d51(); virtual u8 done();
+class Sh {
+public:
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
+    virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+    virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14();
+    virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24();
+    virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29();
+    virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34();
+    virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43(); virtual void d44();
+    virtual void d45(); virtual void d46(); virtual void d47(); virtual void d48(); virtual void d49();
+    virtual void d50(); virtual void d51();
+    virtual u8 done();
+    u16 x4;
+    u16 x6;
 };
 struct E20 { char p[0x20]; };
 struct O {
     char p0[0xc8]; Tr **xc8; u32 xcc; Tr *xd0; f32 xd4; f32 xd8; f32 xdc; f32 xe0; f32 xe4; char pe8[8];
     u16 xf0; u8 xf2; u8 xf3; u8 xf4; u8 xf5; u8 xf6;
     char pf7[0x738 - 0xf7]; E20 *x738; u32 x73c; char p740[2]; u16 x742; char p744[0x752 - 0x744];
-    Bits8 f752; Bits8 f753; char p754[0x774 - 0x754]; u16 x774;
+    F8 f752; F8 f753; char p754[0x774 - 0x754]; u16 x774;
 };
+struct Pl { char p[0x23a]; F8 f23a; };
 struct Sm { char p[0x28]; void *x28; };
 struct PS { int *x0; int x4; };
 struct G8d { char p[0x20]; PS *x20; };
-struct Pad { Bits8 f0; char p1[0xb]; };
+struct Pad { F8 f0; char p1[0xb]; };
 struct G7ed { char p[0x29]; u8 x29; };
 struct G3c8 { char p[0x7c]; int x7c; };
 struct G330 { char p[0x3ed4]; u32 x3ed4; };
@@ -35,7 +51,7 @@ struct G434 { f32 x0; f32 x4; f32 x8; };
 struct S68 { u8 a; u8 b; };
 extern "C" {
 extern Sm *sda_m7500;
-extern Character *sda_m7708;
+extern Pl *sda_m7708;
 extern void *sda_m7504;
 extern int sda_m7010;
 extern S68 sda_m7068;
@@ -50,26 +66,26 @@ extern u32 D_80449338[];
 extern G434 D_80360434;
 extern char D_8038d9e0[];
 extern char D_8030c6c0[];
-void fn_800d3bd0(void *);
-void fn_800d3bb0(void *, E20 *);
+void MenuScrollBox_Clear(void *);
+void MenuScrollBox_AddItem(void *, E20 *);
 void fn_802553f4(O *);
 u8 fn_80255efc(O *);
-void fn_80047100(Character *, int);
-void fn_800470c0(Character *);
+void Character_ClearVipMode(Pl *, int);
+void Character_SetVipMode(Pl *);
 void fn_800dfb2c(void *);
 void fn_800dfb0c(void *);
-void fn_800bdd98(void *);
+void Display_Show(void *);
 void Hide__7DisplayFv(void *);
 void fn_8015b354(int);
 void fn_80159da8(int);
-Character *fn_8006a260(void *, const char *, int);
+Sh *EntityManager_find_by_name(void *, const char *, int);
 void EntityManager_trigger(void *, u16, int);
 }
 static inline void quit(O *o) {
     if (o->xd0) {
-        fn_80047100(sda_m7708, 0);
+        Character_ClearVipMode(sda_m7708, 0);
         fn_800dfb2c(D_8038d9e0);
-        fn_800bdd98(sda_m7504);
+        Display_Show(sda_m7504);
         o->xd0->stop();
         o->xdc = 0.0f;
         o->xf0 = 0;
@@ -83,8 +99,8 @@ static inline u8 any4() {
     {
         u8 r = 0;
         int i = *s->x0;
-        if ((!D_80385940[i].f0.b7 && D_80385970[i].f0.b7) || (!D_80385940[i].f0.b6 && D_80385970[i].f0.b6) ||
-            (!D_80385940[i].f0.b5 && D_80385970[i].f0.b5) || (!D_80385940[i].f0.b4 && D_80385970[i].f0.b4))
+        if ((!D_80385940[i].f0.a7 && D_80385970[i].f0.a7) || (!D_80385940[i].f0.a6 && D_80385970[i].f0.a6) ||
+            (!D_80385940[i].f0.a5 && D_80385970[i].f0.a5) || (!D_80385940[i].f0.a4 && D_80385970[i].f0.a4))
             r = 1;
         return r;
     }
@@ -98,7 +114,7 @@ static inline u8 pr7() {
     {
         u8 r = 0;
         int i = *s->x0;
-        if (D_80385970[i].f0.b7 && !D_80385940[i].f0.b7) r = 1;
+        if (D_80385970[i].f0.a7 && !D_80385940[i].f0.a7) r = 1;
         return r;
     }
     return 0;
@@ -111,7 +127,7 @@ static inline u8 pr6() {
     {
         u8 r = 0;
         int i = *s->x0;
-        if (D_80385970[i].f0.b6 && !D_80385940[i].f0.b6) r = 1;
+        if (D_80385970[i].f0.a6 && !D_80385940[i].f0.a6) r = 1;
         return r;
     }
     return 0;
@@ -124,7 +140,7 @@ static inline u8 pr5() {
     {
         u8 r = 0;
         int i = *s->x0;
-        if (D_80385970[i].f0.b5 && !D_80385940[i].f0.b5) r = 1;
+        if (D_80385970[i].f0.a5 && !D_80385940[i].f0.a5) r = 1;
         return r;
     }
     return 0;
@@ -135,8 +151,8 @@ extern "C" void fn_802556d0(O *o) {
     u8 i;
     Tr *best;
     if (sda_m7500) {
-        fn_800d3bd0(sda_m7500->x28);
-        for (i = 0; i < o->x73c; i++) fn_800d3bb0(sda_m7500->x28, &o->x738[i]);
+        MenuScrollBox_Clear(sda_m7500->x28);
+        for (i = 0; i < o->x73c; i++) MenuScrollBox_AddItem(sda_m7500->x28, &o->x738[i]);
     }
     if (o->xcc == 0) return;
     fn_802553f4(o);
@@ -149,10 +165,10 @@ extern "C" void fn_802556d0(O *o) {
         if (busy) return;
     }
     if (D_8035b330.x3ed4 != 0) return;
-    if (sda_m7708->flags23a.b1) {
+    if (sda_m7708->f23a.a1) {
         if (o->xf4) return;
         if (o->xd0) quit(o);
-        if (o->f753.b1) o->x774++;
+        if (o->f753.a1) o->x774++;
         o->xf4 = 1;
         return;
     }
@@ -212,12 +228,12 @@ extern "C" void fn_802556d0(O *o) {
         if (ty == 8) lim = 22.5f;
         if (sp || o->xd4 > lim) {
             if (ty == 0x22 && !o->xf6) {
-                Character *s = fn_8006a260(&D_8035b330, D_8030c6c0 + 0x1fc, 1);
-                if (s && !((CharacterCalls *)s)->done()) EntityManager_trigger(&D_8035b330, s->uid, 0);
+                Sh *s = EntityManager_find_by_name(&D_8035b330, D_8030c6c0 + 0x1fc, 1);
+                if (s && !s->done()) EntityManager_trigger(&D_8035b330, s->x6, 0);
                 o->xd0 = best;
                 o->xf6 = 1;
             } else {
-                fn_800470c0(sda_m7708);
+                Character_SetVipMode(sda_m7708);
                 fn_800dfb0c(D_8038d9e0);
                 Hide__7DisplayFv(sda_m7504);
                 o->xd0 = best;
@@ -235,14 +251,14 @@ extern "C" void fn_802556d0(O *o) {
     o->xd4 += D_80360434.x4;
     o->xdc += D_80360434.x4;
     o->xe4 += D_80360434.x4;
-    if (o->f753.b1) o->xe0 += D_80360434.x4;
-    if (o->f752.b0) o->x742 = 0;
-    o->f752.b0 = 0;
-    o->f752.b1 = 0;
-    o->f752.b2 = 0;
-    o->f752.b4 = 0;
-    o->f752.b5 = 0;
-    o->f752.b6 = 0;
-    o->f752.b7 = 0;
-    o->f753.b0 = 0;
+    if (o->f753.a1) o->xe0 += D_80360434.x4;
+    if (o->f752.a0) o->x742 = 0;
+    o->f752.a0 = 0;
+    o->f752.a1 = 0;
+    o->f752.a2 = 0;
+    o->f752.a4 = 0;
+    o->f752.a5 = 0;
+    o->f752.a6 = 0;
+    o->f752.a7 = 0;
+    o->f753.a0 = 0;
 }

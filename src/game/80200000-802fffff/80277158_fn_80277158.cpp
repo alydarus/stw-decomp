@@ -1,6 +1,6 @@
 /* fn_80277158 @ 80277158  EXACT GC/2.7 (88/88 words) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    Clean rewrite of the hacked upstream source (volatile element pointer, machine-tuned). Releases the unit's four
-   channels through fn_8019a768 on the host bank (channel 0x20 bytes from +0x20: flag +0x3a, handle +0x30), then clears
+   channels through PageTable_RemoveUse on the host bank (channel 0x20 bytes from +0x20: flag +0x3a, handle +0x30), then clears
    x10 and the six bit fields of +0x1e as the sibling 80277390 does.
    - Channels as Arr<Chan, 4> with an unsigned index, the representation of the sibling 802610f4 (add base,i*0x20).
    - The handle passed to the call is read through a free inline over the const unit: the DOL forms it as
@@ -39,7 +39,7 @@ struct Bank { char p0[4]; void *entries; char p8[4]; int count; };
 struct Host { char p0[0xc]; Bank bank; };
 
 extern "C" {
-void fn_8019a768(Bank *bank, Handle *h);
+void PageTable_RemoveUse(Bank *bank, Handle *h);
 void fn_80277158(Unit *u, Host *q);
 }
 
@@ -49,7 +49,7 @@ static inline void release(Host *q, Unit *u, int i, int off, int none)
 {
     Chan *c = &u->ch[i];
     if (c->on) {
-        fn_8019a768(&q->bank, handle_of(u, i));
+        PageTable_RemoveUse(&q->bank, handle_of(u, i));
         c->on = off;
         c->h->word() = none;
     }

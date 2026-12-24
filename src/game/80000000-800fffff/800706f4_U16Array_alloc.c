@@ -1,5 +1,5 @@
 /* U16Array_alloc @ 800706f4 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
-/* U16Array { data, count } layout matches sibling 80070680_PlaneArray_alloc.cpp (Array<T>) and caller 800701d4.cpp
+/* U16Array { data, count } layout matches sibling 80070680_PlaneArray_alloc.cpp (Array<T>) and caller 800701d4_HullSet_Read.cpp
    in the same grid_element_load.cpp unit (DOL string 0x803174e8). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"

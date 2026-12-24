@@ -16,9 +16,9 @@ typedef struct {
     char payload[0x74 - 0x28];
 } Entry;
 
-void fn_800808b8(const Key *key, void *payload);
+void DrawList_AddTransformed(const Key *key, void *payload);
 
 void fn_8021f660(Entry *entry)
 {
-    fn_800808b8(&entry->key, entry->payload);
+    DrawList_AddTransformed(&entry->key, entry->payload);
 }

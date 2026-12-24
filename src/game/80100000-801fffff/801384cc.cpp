@@ -37,8 +37,8 @@ struct Obj {
     u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1;
     u8 wantedGroup;
 };
-extern "C" void fn_800a1580(Tactics *, Control *);
-extern "C" u8 fn_800a13dc(Tactics *, int group, Control *);
+extern "C" void Tactics_LeaveGroup(Tactics *, Control *);
+extern "C" u8 Tactics_JoinGroup(Tactics *, int group, Control *);
 
 inline void Weight(Body *b, int group, f32 w)
 {
@@ -56,9 +56,9 @@ extern "C" void fn_801384cc(Obj *o)
     int old = o->manager->group;
     if (old < 8) {
         if (o->manager->slot == 1) Weight(o->body, old, 0.5f);
-        fn_800a1580(&o->body->tactics, o->manager);
+        Tactics_LeaveGroup(&o->body->tactics, o->manager);
     }
-    u8 assignedSlot = fn_800a13dc(&o->body->tactics, o->wantedGroup, o->manager);
+    u8 assignedSlot = Tactics_JoinGroup(&o->body->tactics, o->wantedGroup, o->manager);
     o->f10 = 1;
     if (assignedSlot == 1) Weight(o->body, o->wantedGroup, o->weight);
 }

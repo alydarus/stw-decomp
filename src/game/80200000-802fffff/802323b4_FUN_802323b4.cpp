@@ -13,7 +13,7 @@ struct Sound {
 };
 struct RigidBody;
 extern "C" {
-void fn_800d9660(RigidBody *);      /* back to the start */
+void RigidBody_Reset(RigidBody *);      /* back to the start */
 }
 /* 164 bytes, constructor 0x800dad1c; one of the "rigid body animations" of 0x800da324 */
 struct RigidBody {
@@ -51,6 +51,6 @@ void Breakable::Start() {
     state = 0;
     fn_80232044(this);
     fn_80232220(this);
-    if (hasBody) fn_800d9660(&D_8038d280.body[body]);
-    if (hasBody2) fn_800d9660(&D_8038d280.body[body2]);
+    if (hasBody) RigidBody_Reset(&D_8038d280.body[body]);
+    if (hasBody2) RigidBody_Reset(&D_8038d280.body[body2]);
 }

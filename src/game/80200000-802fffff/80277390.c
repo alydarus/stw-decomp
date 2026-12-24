@@ -9,11 +9,11 @@ typedef struct { char p[0x30]; H *x30; char p34[6]; u8 x3a; } S;
 typedef struct { u16 f : 2, e : 2, d : 2, c : 3, b : 3, a : 3, z : 1; } BF;
 typedef struct { char p[0x10]; int x10; char p14[0x1e - 0x14]; BF x1e; char p20[0x70 - 0x20]; H *x70; char p74[6]; u8 x7a; char p7b[0x90 - 0x7b]; H *x90; char p94[6]; u8 x9a; } E;
 typedef struct { char p[8]; int x8; char *xc; u32 *x10; char p14[0xc]; char x20[4]; } O;
-extern void fn_8019a768(char *, H *);
+extern void PageTable_RemoveUse(char *, H *);
 typedef struct { char p0[0x30]; H *x30; char p34[6]; u8 x3a; } S2;
 static inline void rel(O *o, S2 *s, int z, int m) {
     if (s->x3a) {
-        fn_8019a768(o->x20, s->x30);
+        PageTable_RemoveUse(o->x20, s->x30);
         s->x3a = z;
         *(u32 *)((char *)s->x30->x0 + s->x30->x6 * 16 + 0xc) = m;
     }

@@ -46,7 +46,7 @@ extern void fn_80134b18(Steering *);
 extern void fn_8013622c(Steering *);
 extern void fn_80135100(Steering *);
 extern char D_802fb4f8[];
-extern void fn_8007bad8(char *, ...);
+extern void Debug_Printf(char *, ...);
 extern int fn_8007bb7c(void);
 static inline void cancel(MsgRing *t) {
     int k;
@@ -80,7 +80,7 @@ static inline MsgSlot *allocate(MsgRing *t) {
         k++;
         if (k == 10) k = 0;
     } while (k != start);
-    fn_8007bad8(&D_802fb4f8[0x172]);
+    Debug_Printf(&D_802fb4f8[0x172]);
     fn_8007bb7c();
     return 0;
 }

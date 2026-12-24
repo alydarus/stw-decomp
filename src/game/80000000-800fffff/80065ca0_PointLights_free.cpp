@@ -14,11 +14,11 @@ struct PointLights {
 };
 extern "C" {
 void Array_PointLight_free(Array<PointLight> *);    /* frees the array */
-void fn_800660bc(Array<u8> *);          /* frees the array */
+void Array_byte_free(Array<u8> *);          /* frees the array */
 }
 extern "C" void PointLights_free(PointLights *l) {
     Array_PointLight_free(&l->lights);
-    fn_800660bc(&l->flame_step);
+    Array_byte_free(&l->flame_step);
     l->fixed = 0;
     l->flaming = 0;
 }

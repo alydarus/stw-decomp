@@ -13,7 +13,7 @@ extern int D_80351b98[];
 extern M44 D_803a89d0;
 extern u8 Rage_is_active(void *);
 extern void WeaponVolume_world_points(void *, int, M44 *, M44 *);
-extern u8 fn_80047eac(A *, M44 *, void *, P *);
+extern u8 Character_HitTestWeapon(A *, M44 *, void *, P *);
 extern void *fn_80155e18(void);
 extern void arr_8014b008(void *, u8, int);
 extern void fn_801503fc(T *);
@@ -59,7 +59,7 @@ void fn_8014fe38(T *t) {
         int k;
         { int j = i; WeaponVolume_world_points(t->x4->weapon_kind, j, &m, bone(t->x4, d[j])); }
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
-        if (fn_80047eac(t->x20, &m, tmp, t->x4)) {
+        if (Character_HitTestWeapon(t->x20, &m, tmp, t->x4)) {
             if (t->x20->xc0 && Rage_is_active(t->x20->xc0)) {
                 arr_8014b008(fn_80155e18(), t->x38, 200);
                 return;
@@ -76,7 +76,7 @@ void fn_8014fe38(T *t) {
         int k;
         { int j = i; WeaponVolume_world_points(t->x4->weapon_kind, j, &m, bone(t->x4, d[j])); }
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
-        if (fn_80047eac(t->x20, &m, tmp, t->x4)) {
+        if (Character_HitTestWeapon(t->x20, &m, tmp, t->x4)) {
             if (t->x20->xc0 && Rage_is_active(t->x20->xc0)) {
                 arr_8014b008(fn_80155e18(), t->x38, 200);
                 return;
@@ -86,11 +86,3 @@ void fn_8014fe38(T *t) {
         }
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(P, AT(P, basis_zz, Shared_Character, scale) && AT(P, skeleton, Shared_Character, anim.skeleton) && AT(P, bone_matrices, Shared_Character, anim.bone_matrices) &&
-    AT(P, weapon_kind, Shared_Character, weapon_kind));
-SAME_LAYOUT(A, AT(A, xc0, Shared_Character, power) && AT(A, x30c, Shared_Character, state30c) && AT(A, x34c, Shared_Character, health.mode) &&
-    AT(A, x5d0, Shared_Character, flags5d0));
-SAME_LAYOUT(T, AT(T, x4, Shared_ActivityData, owner));

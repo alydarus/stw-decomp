@@ -9,11 +9,11 @@ struct O {
     char p4[0x20 - 4]; unsigned x20; float *x24; char p28[4]; void **x2c; char p30[4]; unsigned x34; int x38; float x3c; u8 *x40; char p44[4]; u8 b48;
 };
 extern "C" GG D_8035b330;
-extern "C" u8 FUN_800669d8(O *);
+extern "C" u8 Entity_is_enabled(O *);
 extern "C" void EntityManager_trigger(GG *, void *, int);
 extern "C" void fn_80174a0c(O *o) {
     unsigned i;
-    if (!FUN_800669d8(o)) return;
+    if (!Entity_is_enabled(o)) return;
     for (i = 0; i < o->x20; i++) {
         if (o->x3c + o->x24[i] <= D_8035b330.f40 && o->x2c[i] != 0 && !o->x40[i]) {
             u8 done = 0;

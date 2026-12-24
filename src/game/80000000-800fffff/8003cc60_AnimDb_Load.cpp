@@ -60,7 +60,7 @@ struct WStr { char *p; };
 extern "C" {
 void fn_80007d68(WStr *, const char *);
 char *fn_80008ab0(WStr *);
-void fn_80007fb4(WStr *, int);
+void WString_dtor(WStr *, int);
 }
 struct V3 { f32 x, y, z; };
 static inline void operator+=(V3 &a, const V3 &b) {
@@ -115,7 +115,7 @@ char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 char *fn_802cd05c(const char *, const char *);
 void fn_8003f84c(PackedFile *, Rec *);
-int fn_800ab8c8(void *, u32);
+int Aram_Store(void *, u32);
 void fn_8003e6c4(Anim *, char *, int);
 void AnimMeta_parse_impact_time(Anim *, char *, int);
 void AnimMeta_parse_grab(Anim *, char *, int);
@@ -1673,7 +1673,7 @@ static inline u8 OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
-    fn_80007fb4(&s, -1);
+    WString_dtor(&s, -1);
     return f->IsOpen();
 }
 static inline u32 Swap(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
@@ -1759,7 +1759,7 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
                 }
                 CopyBytes(a->keys, buf, bones * 16);
                 CopyBytes(a->keys + (int)bones, buf + bones * 2, bones * 16);
-                a->x60 = fn_800ab8c8(buf, bytes);
+                a->x60 = Aram_Store(buf, bytes);
                 fn_80268d78(buf);
             }
             a->x14.y = a->root[frames - 1].y - a->root[1].y;

@@ -1,8 +1,8 @@
 /* FUN_8022afa8 @ 8022afa8 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) base + i*S + off (left assoc) gives addi+lbzx */
 #include "match/N1/vt.h"
 extern char *sda13_m64a0;
-extern "C" void fn_80061198(int);
-extern "C" void fn_800611d4(int);
+extern "C" void Flipbook_Restart(int);
+extern "C" void Flipbook_Pause(int);
 extern "C" unsigned char fn_80066434(char *);
 extern "C" void Entity_set_enabled(char *, int);
 extern "C" void fn_8022b634(char *);
@@ -11,8 +11,8 @@ void fn_8022afa8(char *arg0) {
     *(int *)(arg0 + 0x34) = *(int *)(sda13_m64a0 + *(int *)(arg0 + 0x44) * 0x1c);
     char *t4 = sda13_m64a0;
     *(float *)(arg0 + 0x94) = *(float *)((char *)t4 + *(int *)(arg0 + 0x44) * 0x1c + 0x14);
-    fn_80061198(*(int *)(arg0 + 0x8C));
-    fn_800611d4(*(int *)(arg0 + 0x8C));
+    Flipbook_Restart(*(int *)(arg0 + 0x8C));
+    Flipbook_Pause(*(int *)(arg0 + 0x8C));
     *(signed char *)(arg0 + 0x98) = 0;
     *(signed char *)(arg0 + 0x99) = 0;
     *(int *)(arg0 + 0x9C) = 0;

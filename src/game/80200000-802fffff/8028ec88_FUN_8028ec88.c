@@ -12,11 +12,11 @@ typedef struct Block {
 extern void *sda13_m7708;
 extern Block D_80457414;
 extern char D_8035B330[];
-void fn_80045b0c(void *, Block *);
+void Character_SaveSnapshot(void *, Block *);
 void EntityManager_save_state(void *, int);
 
 void fn_8028ec88(void) {
-    fn_80045b0c(sda13_m7708, &D_80457414);
+    Character_SaveSnapshot(sda13_m7708, &D_80457414);
     D_80457414.x65 = 0;
     EntityManager_save_state(D_8035B330, 1);
 }

@@ -9,7 +9,7 @@ typedef struct { float m[4][4]; } M44;
 typedef struct { char p[0xc]; C4 c; char p10[4]; M44 m; V4 pos; V3 vel; float spin; float scale; float angle; } O;
 extern float sda_m7528;
 extern const float sda2_m3ba0;   /* DOL sda2 pool constant (0.99 damping) */
-extern void fn_801bcda0(M44 *, float, float, float);
+extern void Matrix_from_euler(M44 *, float, float, float);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 static inline float wrap(float a) { return a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f); }
 inline static void scl(float *row0, float *row1, float *row2, float k)
@@ -44,7 +44,7 @@ void fn_8022499c(O *o, u8 a, float dt) {
         o->pos.z += dz;
     }
     o->angle = wrap(o->angle + w * dt);
-    fn_801bcda0(&m, o->angle, o->angle, o->angle);
+    Matrix_from_euler(&m, o->angle, o->angle, o->angle);
     {
         float *row0, *row1, *row2;
         row1 = m.m[1];

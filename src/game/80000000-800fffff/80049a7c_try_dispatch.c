@@ -10,11 +10,11 @@ typedef struct {
     u8 : 2, b20 : 1, : 5;
 } Character;
 
-extern u8 fn_801d637c(Ladder *, Character *);
+extern u8 Ent_LADDER_dismount(Ladder *, Character *);
 
 int fn_80049a7c(Character *c) {
     if (c->b20 && c->ladder) {
-        fn_801d637c(c->ladder, c);
+        Ent_LADDER_dismount(c->ladder, c);
         return 1;
     }
     return 0;

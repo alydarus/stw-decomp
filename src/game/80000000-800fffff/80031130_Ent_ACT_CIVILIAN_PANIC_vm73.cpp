@@ -32,11 +32,11 @@ struct Ent_ACT_CIVILIAN_PANIC {
 extern char D_8038f4f4[];
 extern "C" {
 void SetActive__4PathFb(CharacterBody *, int);
-void fn_800e309c(void *, CharacterBody *);
+void PathSlots_Release(void *, CharacterBody *);
 }
 /* same block in exact 800456fc */
 static inline void RemoveBody(Character *c) {
-    fn_800e309c(D_8038f4f4, &c->body);
+    PathSlots_Release(D_8038f4f4, &c->body);
     c->path_active = 0;
     c->path_last_point = 0;
     SetActive__4PathFb(&c->body, 0);
@@ -48,9 +48,9 @@ static inline void RemoveBody(Character *c) {
     c->body.x77.b6 = 0;
     c->body.x90 = 0;
 }
-extern "C" void fn_800324d8(Ent_ACT_CIVILIAN_PANIC *);
+extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState6(Ent_ACT_CIVILIAN_PANIC *);
 extern "C" void Ent_ACT_CIVILIAN_PANIC_vm73(Ent_ACT_CIVILIAN_PANIC *o) {
     RemoveBody(o->owner);
     o->state = 6;
-    fn_800324d8(o);
+    Ent_ACT_CIVILIAN_PANIC_SetState6(o);
 }

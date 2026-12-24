@@ -29,10 +29,10 @@ struct Act06_Run : Activity {
     virtual void Update();
     virtual void AnimEnded();
 };
-extern "C" void fn_800436a0(Character *, u8, f32);
+extern "C" void Character_TurnStepSmooth(Character *, u8, f32);
 extern "C" void fn_8015a31c(Character *, int);
 void Act06_Run::Update() {
-    fn_800436a0(owner, 0, 0.0f);
+    Character_TurnStepSmooth(owner, 0, 0.0f);
     if (owner->character == 0) {
         u8 now = 0;
         if (!early && owner->animTime > 0.1f) {

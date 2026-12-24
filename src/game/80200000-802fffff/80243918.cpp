@@ -50,7 +50,7 @@ struct E {
     int x0; u16 x4; u16 x6;
     E &operator=(const E &o) { x0 = o.x0; x4 = o.x4; x6 = o.x6; return *this; }
 };
-extern "C" void fn_800a92fc(void *, E *);
+extern "C" void SpriteManager_NewKeySet(void *, E *);
 struct AE {
     E *p;
     void set(u32 c) {
@@ -78,7 +78,7 @@ void O::init(u16 cnt) {
     x14.set((x0 + 7) >> 3);
     x18.set(x0 * 16);
     for (int i = 0; i < (x0 + 7) >> 3; i++) x14.p[i] = 0;
-    for (int i = 0; i < x0; i++) fn_800a92fc(D_8038b774, &x10.p[i]);
+    for (int i = 0; i < x0; i++) SpriteManager_NewKeySet(D_8038b774, &x10.p[i]);
     int k = 0;
     u16 a1; E *p; int a0; E *d; E *s;
     for (int i = 0; i < x0; i++) {

@@ -65,8 +65,8 @@ s32 CARDReadAsync(CARDFileInfo *, void *buf, s32 length, s32 offset, void *callb
 s32 CARDWriteAsync(CARDFileInfo *, const void *buf, s32 length, s32 offset, void *callback);   /* 0x802b442c */
 s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat *);                               /* 0x802b4934 */
 s32 CARDSetStatusAsync(s32 chan, s32 fileNo, CARDStat *, void *callback);          /* 0x802b4a48 */
-s32 fn_801addf0(s32 result);    /* notes the result and passes it on */
-void fn_8007c284(void *, u32 size);    /* clears memory */
+s32 GcMemoryCard_HandleResult(s32 result);    /* notes the result and passes it on */
+void ZeroBytes(void *, u32 size);    /* clears memory */
 }
 /* the progress record of one part of the game */
 struct Progress {
@@ -120,11 +120,11 @@ static inline void Close() {
 static inline void Take(Progress *to, const Progress *from) {
     *to = *from;
 }
-static inline s32 Result() { return fn_801addf0(CARDGetResultCode(0)); }
+static inline s32 Result() { return GcMemoryCard_HandleResult(CARDGetResultCode(0)); }
 extern "C" int MemoryCardStep() {
     switch (sda_m696c) {
     case LOAD_PROBE:
-        if (fn_801addf0(CARDProbeEx(0, &sda_m6984, &sda_m6980)) == CARD_RESULT_READY) {
+        if (GcMemoryCard_HandleResult(CARDProbeEx(0, &sda_m6984, &sda_m6980)) == CARD_RESULT_READY) {
             sda_m696c = LOAD_MOUNT;
             CARDMountAsync(0, sda_m6974, 0, 0);
         }
@@ -159,7 +159,7 @@ extern "C" int MemoryCardStep() {
         case CARD_RESULT_BUSY:
             break;
         case CARD_RESULT_READY:
-            switch (fn_801addf0(CARDGetStatus(0, D_8032eb58.fileNo, &D_8032eaec))) {
+            switch (GcMemoryCard_HandleResult(CARDGetStatus(0, D_8032eb58.fileNo, &D_8032eaec))) {
             case CARD_RESULT_READY:
                 CARDReadAsync(&D_8032eb58, sda_m6988->chapter, 0x1400, 0x800, 0);
                 sda_m696c = LOAD_READ;
@@ -195,7 +195,7 @@ extern "C" int MemoryCardStep() {
         case CARD_RESULT_BUSY:
             break;
         default:
-            fn_8007c284(sda_m6988->chapter, 0x1400);
+            ZeroBytes(sda_m6988->chapter, 0x1400);
             Close();
             break;
         }
@@ -231,7 +231,7 @@ extern "C" int MemoryCardStep() {
         if (Result() != CARD_RESULT_BUSY) Unmount();
         break;
     case SAVE_PROBE:
-        switch (fn_801addf0(CARDProbeEx(0, &sda_m6984, &sda_m6980))) {
+        switch (GcMemoryCard_HandleResult(CARDProbeEx(0, &sda_m6984, &sda_m6980))) {
         case CARD_RESULT_READY:
             sda_m696c = SAVE_MOUNT;
             CARDMountAsync(0, sda_m6974, 0, 0);
@@ -270,7 +270,7 @@ extern "C" int MemoryCardStep() {
         case CARD_RESULT_BUSY:
             break;
         case CARD_RESULT_READY:
-            switch (fn_801addf0(CARDGetStatus(0, D_8032eb58.fileNo, &D_8032eaec))) {
+            switch (GcMemoryCard_HandleResult(CARDGetStatus(0, D_8032eb58.fileNo, &D_8032eaec))) {
             case CARD_RESULT_NOFILE:
             case CARD_RESULT_EXIST:
             case CARD_RESULT_READY:
@@ -323,7 +323,7 @@ extern "C" int MemoryCardStep() {
         }
         break;
     case SAVE_STATUS:
-        switch (fn_801addf0(CARDGetStatus(0, D_8032eb58.fileNo, &D_8032eaec))) {
+        switch (GcMemoryCard_HandleResult(CARDGetStatus(0, D_8032eb58.fileNo, &D_8032eaec))) {
         case CARD_RESULT_READY: {
             CARDSetBannerFormat(&D_8032eaec, CARD_STAT_BANNER_NONE);
             CARDSetCommentAddress(&D_8032eaec, 0x1b6c);
@@ -333,7 +333,7 @@ extern "C" int MemoryCardStep() {
             CARDSetIconFormat(&D_8032eaec, 0, CARD_STAT_ICON_RGB5A3);
             CARDSetIconSpeed(&D_8032eaec, 1, CARD_STAT_SPEED_END);
             CARDSetStatusAsync(0, D_8032eb58.fileNo, &D_8032eaec, 0);
-            fn_8007c284(sda_m6988->comment, 0x40);
+            ZeroBytes(sda_m6988->comment, 0x40);
             char *to = sda_m6988->comment;
             const char *from = sda_m7d6c;
             while ((*to++ = *from++) != 0) {}

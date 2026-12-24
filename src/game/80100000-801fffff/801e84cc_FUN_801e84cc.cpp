@@ -11,7 +11,7 @@
    read) is called with the result unused: VO::s35 from the shared include/match/N1/vt.h, as the published 8002a10c uses
    VO::s42. D_80360434 has the published type T0 of 8017bed0 (only x4, the frame delta, is read). The six thresholds are
    guarded function statics: guard bytes at r13-0x67f8, -0x67f0, ... set before the first use (801e84e4..801e8580).
-   Externs as the call sites prove them (issue #14): fn_8006a260 gets r5 = 0 at 801e8804, unread by its body (published
+   Externs as the call sites prove them (issue #14): EntityManager_find_by_name gets r5 = 0 at 801e8804, unread by its body (published
    with two parameters); fn_80066f40 gets this object in r5 (801e8850) and passes it on at 80066fb4.
    ORIGINAL READS UNSET VALUES: operator- builds its result with the 3-float constructor, so d.w is never set; d lives in
    memory (fn_80012ad0 takes &d.y) and the DOL stores that unset lane (stfs f7,0x18(r1); f7 is never written in this function). */
@@ -50,8 +50,8 @@ extern "C" Character *sda_m7708;
 extern "C" EntityManager D_8035b330;
 extern "C" char D_80302e90[];
 extern "C" f32 fabsf_ptr(f32 *);
-extern "C" void fn_801ea25c(void *, int, int);
-extern "C" Gun *fn_8006a260(EntityManager *, const char *, int);
+extern "C" void ActRideLadon_set_action(void *, int, int);
+extern "C" Gun *EntityManager_find_by_name(EntityManager *, const char *, int);
 extern "C" void EntityManager_trigger(EntityManager *, int, O *);
 
 extern "C" void FUN_801e84cc(O *o);
@@ -81,13 +81,13 @@ void FUN_801e84cc(O *o) {
                 if (k == 0) k++;
             }
             if (ok && !o->flags.b4 && o->x2c) {
-                fn_801ea25c(o->x2c, 0, k);
+                ActRideLadon_set_action(o->x2c, 0, k);
                 o->xba0 = 0.0f;
             }
             if (o->xb9c > l20) {
                 o->flags.b6 = 0;
                 o->flags.b3 = 1;
-                if (!o->x30) o->x30 = fn_8006a260(&D_8035b330, D_80302e90 + 0x172, 0);
+                if (!o->x30) o->x30 = EntityManager_find_by_name(&D_8035b330, D_80302e90 + 0x172, 0);
                 if (o->x30) {
                     o->x30->s35();
                     if (!o->x30->x1c) EntityManager_trigger(&D_8035b330, o->x30->uid, o);
@@ -115,7 +115,7 @@ void FUN_801e84cc(O *o) {
                 if (d.y < 0.0f || fabsf_ptr(&d.y) > 0.5f * len || len < 40.0f) ok = false;
             }
             if (ok && !o->flags.b4 && o->x2c) {
-                fn_801ea25c(o->x2c, 0, 1);
+                ActRideLadon_set_action(o->x2c, 0, 1);
                 o->xba0 = 0.0f;
             }
             if (o->xb9c > l12) {

@@ -8,7 +8,7 @@ typedef struct S8020e994 {
 extern char fn_8020efb4[];
 s32 fn_80268d78(void *);    /* heap free */
 s32 __destroy_new_array(void *, void *);    /* __destroy_new_array */
-M2C_UNK fn_80199f24(char *);
+M2C_UNK SpriteStore_Free(char *);
 void fn_8020e994(S8020e994 *self) {
     void *p;
     void **q;
@@ -22,5 +22,5 @@ void fn_8020e994(S8020e994 *self) {
         fn_80268d78(q);
         self->pool.items = NULL;
     }
-    fn_80199f24(self->x10);
+    SpriteStore_Free(self->x10);
 }

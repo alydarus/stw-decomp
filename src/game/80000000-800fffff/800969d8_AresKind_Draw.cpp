@@ -37,15 +37,15 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" {
-void fn_800845c0(TextureSet *, int index);
-void fn_800e1fa8(Fade *, int);
+void TextureSet_Bind(TextureSet *, int index);
+void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void fn_8020b398(SkinnedMesh *, Matrix44 *bones, int, u8, u8);
 }
 extern TextureFile *sda_m72d8;
 extern TextureRef *sda_m72d4;
 extern Band *sda_m62a8;
-static inline void Bind(TextureRef *t) { if (t) fn_800845c0(t->set, t->index); }
+static inline void Bind(TextureRef *t) { if (t) TextureSet_Bind(t->set, t->index); }
 struct AresKind : CharacterKind {
     TextureFile textures, extraTextures;    /* files "body" and "extras" (80096ca4) */
     SkinnedMesh bodyStandard, extrasStandard, bodyShiney, extrasShiney, shadow;    /* named after their files */
@@ -66,7 +66,7 @@ void AresKind::Draw() {
                 } else {
                     Bind(textures.texture);
                 }
-                fn_800e1fa8(&c->fade, 0);
+                CharacterLighting_Apply(&c->fade, 0);
                 fn_8020a9b8(&bodyStandard, c->bone_matrices, 1, 0);
                 fn_8020a9b8(&bodyShiney, c->bone_matrices, 1, 0);
                 if (!drawAsStone) Bind(extraTextures.texture);

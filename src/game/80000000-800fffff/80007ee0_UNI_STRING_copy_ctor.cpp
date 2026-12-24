@@ -6,14 +6,14 @@
 
 struct Text { u16 refs, len, cap, chars[1]; };
 struct Handle { Text *text; };
-extern "C" Handle *fn_8000795c(); /* takes a free handle */
+extern "C" Handle *WString_AllocHandle(); /* takes a free handle */
 struct UNI_STRING {
     Handle *handle;
     UNI_STRING(const UNI_STRING &other);
 };
 
 UNI_STRING::UNI_STRING(const UNI_STRING &other) {
-    handle = fn_8000795c();
+    handle = WString_AllocHandle();
     handle->text = other.handle->text;
     handle->text->refs++;
 }

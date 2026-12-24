@@ -18,7 +18,7 @@ struct AnimPlayer {
 };
 struct Character;
 extern "C" char D_803C8678[];
-extern "C" void fn_801bdeac(void *, Character *);
+extern "C" void Burns_Extinguish(void *, Character *);
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -52,7 +52,7 @@ struct Act1f_Dodge : Activity {    /* vtable 0x8031167C */
     virtual ~Act1f_Dodge();
 };
 Act1f_Dodge::~Act1f_Dodge() {
-    if (x14.b5 && owner->flags239.b1) fn_801bdeac(D_803C8678, owner);
+    if (x14.b5 && owner->flags239.b1) Burns_Extinguish(D_803C8678, owner);
     owner->EndLock();
     owner->phys_enabled = 1;
     flags.b5 = 1;

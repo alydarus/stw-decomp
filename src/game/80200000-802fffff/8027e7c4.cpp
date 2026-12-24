@@ -42,7 +42,7 @@ static inline M *bone(Sk *sk, M *base, int idx) {
     return &base[(signed char)b];
 }
 extern "C" void fn_8027e7c4(O *o, int k, A *a, float f);
-extern "C" void fn_80194278(int, int *);
+extern "C" void SpriteEffectsManager_ClearHandle(int, int *);
 void fn_8027e7c4(O *o, int k, A *a, float f) {
     float w;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     Sk *sk;
@@ -83,5 +83,5 @@ void fn_8027e7c4(O *o, int k, A *a, float f) {
             }
         }
     }
-    for (i = 0; i < 32; i++) fn_80194278(sda_m6a54, &o->x1114[i]);
+    for (i = 0; i < 32; i++) SpriteEffectsManager_ClearHandle(sda_m6a54, &o->x1114[i]);
 }

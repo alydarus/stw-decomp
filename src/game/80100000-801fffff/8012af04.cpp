@@ -66,7 +66,7 @@ typedef struct
   char p75[0xa0 - 0x75];
   u32 target_crowd;
 } O;
-extern "C" void fn_800a1580(void *, Pa *);
+extern "C" void Tactics_LeaveGroup(void *, Pa *);
 static inline void release(O *o)
 {
     if (o->target && o->target->crowd) {
@@ -79,7 +79,7 @@ static inline void release(O *o)
     }
     if (o->target) {
         Ch *h;
-        fn_800a1580(&o->target->stats, o->owner);
+        Tactics_LeaveGroup(&o->target->stats, o->owner);
         h = o->target;
         if (h->attacker_num_sum > o->owner->stats->effective_attacker_num) h->attacker_num_sum -= o->owner->stats->effective_attacker_num;
         else h->attacker_num_sum = 0;

@@ -4,10 +4,10 @@
 #include "match/ctx.h"
 
 #include "match/FP/bitf1t/act1a.h"
-extern "C" void fn_80043a44(Owner *);
+extern "C" void Character_FaceSteerPoint(Owner *);
 extern "C" int sda_m6630;
 static inline void loop4(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = sp;
@@ -16,7 +16,7 @@ static inline void loop4(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 4;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct D_803118f4 : Activity { unsigned char x10, x11; D_803118f4(Owner *o, const V4 *p); virtual void d0(); };
 D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
@@ -30,7 +30,7 @@ D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {
     o->f308.b2 = 1;
     if (o->state != 0x14 && o->state != 0x15) {
         int a;
-        fn_80043a44(o);
+        Character_FaceSteerPoint(o);
         a = 0x184;
         while (a == 0x184) {
             a = Rng_int((Rnd *)&sda_m6630, 1) + 0x14;

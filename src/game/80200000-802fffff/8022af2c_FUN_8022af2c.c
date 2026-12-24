@@ -4,8 +4,8 @@ typedef struct S8022af2c {
     char p0[0x8c];
     s32 x8c;
 } S8022af2c;
-M2C_UNK fn_8006135c(s32);
+M2C_UNK PulseColour_Update(s32);
 
 void fn_8022af2c(S8022af2c *arg0) {
-    fn_8006135c(arg0->x8c);
+    PulseColour_Update(arg0->x8c);
 }

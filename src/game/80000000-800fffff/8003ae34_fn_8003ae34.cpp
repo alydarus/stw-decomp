@@ -14,7 +14,7 @@ struct Order : Entity {
 struct Order_803145bc : Order {
     virtual ~Order_803145bc() {}
 };
-struct Order_80314470 : Order_803145bc {
-    virtual ~Order_80314470();
+struct Order_Default : Order_803145bc {
+    virtual ~Order_Default();
 };
-Order_80314470::~Order_80314470() {}
+Order_Default::~Order_Default() {}

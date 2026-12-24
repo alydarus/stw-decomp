@@ -1,6 +1,6 @@
 /* fn_80210ef0 @ 80210ef0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra, clean rewrite of a near/pragma-steered match)
  * Unless the state at +0x4 is 0: in state 7 it passes the four 0x98-byte parts at +0x124 whose +0x78 is positive, and
- * the blocks at +0x64/+0xc4 (by the floats at +0xbc/+0x11c), to fn_800808b8(item, item + 0xc); then for each of the
+ * the blocks at +0x64/+0xc4 (by the floats at +0xbc/+0x11c), to DrawList_AddTransformed(item, item + 0xc); then for each of the
  * 20 slots at +0x384 whose +0x94 is set, that slot and the matching one at +0xf64 (same layout as the 20 records that
  * fn_80210da0/init__1SFi clear at +0x418 = +0x384 + 0x94).
  * Grey decision: the item pointers are taken through a char * view of the array base. Evidence: the DOL adds the
@@ -11,12 +11,12 @@
 
 struct Node { Node *next; Node *previous; int value; };
 struct Item { int value; int index; };
-extern "C" void fn_800808b8(const Item *, Node *);
+extern "C" void DrawList_AddTransformed(const Item *, Node *);
 struct WithNode {
     Item item;
     char pad8[4];
     Node node;
-    void submit() { fn_800808b8(&item, &node); }
+    void submit() { DrawList_AddTransformed(&item, &node); }
 };
 struct Part { WithNode entry; char p18[0x60]; f32 at078; char p7c[0x1c]; };
 struct Slot { WithNode entry; char p18[0x7c]; int at094; };

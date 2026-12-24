@@ -79,8 +79,8 @@ struct Mesh {
     u8 x1b6[1][3];
 };
 extern "C" {
-int fn_8007bc74(bool, const char *, ...);
-void fn_8007c284(void *, u32);
+int Debug_PrintFileMessage(bool, const char *, ...);
+void ZeroBytes(void *, u32);
 void read__1SFPvi(PackedFile *, void *, u32);
 void fn_8020e648(B8 *);
 void fn_8020e660(s16 *);
@@ -142,7 +142,7 @@ void fn_8020c844(Mesh *o, char *file, int unused) {
     u16 id, nstrip, ntri, nidx, cnt, vi, ti, vi2, ti2;
     u16 bv, bt, bb, be, bc, ba, bx;
     if (!IsOpen(&s)) {
-        fn_8007bc74("failed to load %s\n", name);
+        Debug_PrintFileMessage("failed to load %s\n", name);
         return;
     }
     s >> h34 >> nv >> nt >> vfmt >> tfmt >> nm >> nb;
@@ -187,7 +187,7 @@ void fn_8020c844(Mesh *o, char *file, int unused) {
             vs = vfmt != 0 ? vfmt >> 3 : 6;
             o->x104[o->n] = ((nidx + nstrip * 2) * (2 + vs + ts) + ntri * 2 * (2 + vs + ts) + nstrip * 3 + (ntri != 0 ? 3 : 0) + 0x1f) & ~0x1f;
             o->xc4[o->n] = (u8 *)fn_80268b30(o->x104[o->n], D_80339688, FILE_, 0x78, 0x20);
-            fn_8007c284(o->xc4[o->n], o->x104[o->n]);
+            ZeroBytes(o->xc4[o->n], o->x104[o->n]);
             if (o->xc4[o->n] == (u8 *)0x8164c8c0) {
                 o->n++;
                 o->n--;

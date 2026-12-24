@@ -4,7 +4,7 @@ typedef struct { int s; int t; } R;
 typedef struct { char **items; int cnt; } L;
 typedef struct { L *x0[0x55]; L *x154[1]; } A;
 extern char D_802fd758[];
-extern void fn_8007c128(R *);
+extern void Random_next(R *);
 extern int Random_up_to(R *, int);
 extern int sprintf(char *, const char *, ...);
 void fn_8016226c(A *a, char *buf, int idx, int seed) {
@@ -14,8 +14,8 @@ void fn_8016226c(A *a, char *buf, int idx, int seed) {
     char *w;
     int k;
     r.s = seed;
-    fn_8007c128(&r);
-    fn_8007c128(&r);
+    Random_next(&r);
+    Random_next(&r);
     t = a->x154[idx];
     if (t != 0) {
         k = Random_up_to(&r, t->cnt - 1);

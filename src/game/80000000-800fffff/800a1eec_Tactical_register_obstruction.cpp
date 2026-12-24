@@ -1,12 +1,16 @@
 /* 800a1eec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func BlockPlace__7TacticsFUcf */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
+struct Vec4 { f32 x, y, z, w; };
 struct Place { char p0[8]; f32 distance, time; int x10; };    /* layout from 0x8009fc08 */
 extern "C" f32 sda13_m7ea8;
+struct Character {
+    char p0[0x14];
+    Vec4 pos;
+};
 struct Tactics {
     char p0[0x4];
     Character *owner;
@@ -14,7 +18,7 @@ struct Tactics {
     u8 x35, x36;
     char p37[0x2d];
     Place place[8];
-    V4 lastPos;
+    Vec4 lastPos;
     f32 lastTime;
     void BlockPlace(u8 index, f32 distance);
 };

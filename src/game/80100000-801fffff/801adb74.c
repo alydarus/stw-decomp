@@ -1,6 +1,6 @@
 /* 801adb74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801adb74 */
 #include "match/ctx.h"
-extern char fn_801adafc[];
+extern char SaveHeader_Init[];
 extern char D_803C7548[];
 extern char D_803C7588[];
 extern s16 sda13_m69b4;
@@ -25,6 +25,6 @@ void fn_801adb74(void) {
     (*(f32 *)(D_803C7548 + 52)) = (-2000.0f);
     (*(f32 *)(D_803C7548 + 56)) = (0.0f);
     (*(f32 *)(D_803C7548 + 60)) = (1.0f);
-    __construct_array(((int)D_803C7588), ((int)fn_801adafc), 0, 32, 6);
+    __construct_array(((int)D_803C7588), ((int)SaveHeader_Init), 0, 32, 6);
 }
 

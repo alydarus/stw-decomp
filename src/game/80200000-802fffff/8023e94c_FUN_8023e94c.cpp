@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 #include "match/replay.h"
-extern "C" void fn_800660bc(u8 **);    /* called on &frame->data before the frame is freed */
+extern "C" void Array_byte_free(u8 **);    /* called on &frame->data before the frame is freed */
 extern "C" void fn_80268d78(void *);
-static inline void Clear(u8 **p) { if (p) fn_800660bc(p); }
+static inline void Clear(u8 **p) { if (p) Array_byte_free(p); }
 static inline void Destroy(ReplayFrame *n) {
     if (n) {
         Clear(&n->data);

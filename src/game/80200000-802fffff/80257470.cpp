@@ -11,7 +11,7 @@ struct O { char p[4]; float x4; float x8; char pc[0x30 - 0xc]; G *x30; };
 extern "C" void *sda_m7538;
 extern "C" u8 fn_802575f4(O *);
 extern "C" u8 fn_80163224(void *, V4 *, V4 *, V4 *);
-extern "C" void fn_80071978(void *, V4 *, float *);
+extern "C" void Grid_GetHeight(void *, V4 *, float *);
 extern "C" void fn_80257694(O *, void *, const V4 *, u8, V4 *, u8, V4 *);
 extern "C" void fn_80257470(O *o, void *a, const V4 *p);
 void fn_80257470(O *o, void *a, const V4 *p) {
@@ -40,7 +40,7 @@ void fn_80257470(O *o, void *a, const V4 *p) {
     else s.y = s.y - o->x4;
     r2 = fn_80163224(o->x30->x20->x60, &t, &s, &o2);
     if (!r2) {
-        fn_80071978(sda_m7538, &s, &h);
+        Grid_GetHeight(sda_m7538, &s, &h);
         if (s.y <= h) {
             o2.y = s.y;
             r2 = 1;

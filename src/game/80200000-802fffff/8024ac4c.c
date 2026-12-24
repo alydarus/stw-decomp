@@ -6,17 +6,17 @@ typedef struct { char pad0[0x24c]; Flags flags; char pad24e[6]; int activity; } 
 typedef struct { char pad0[0x2c]; E *character; char pad30[0x24]; float v54; char pad58[0x18]; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; char pad71[0xb]; char v7c[0x14]; float value; float limit; } O;
 extern char D_803d5988[];
 
-extern void fn_801e5888(void *);
+extern void Charge_stop(void *);
 extern void fn_801f7188(void *, int);
-extern void fn_801f7194(void *);
-extern void fn_801f7164(void *);
+extern void EffectSet_stop_first(void *);
+extern void EffectSet_stop_volley(void *);
 extern void fn_8001e79c(void *, int);
 void fn_8024ac4c(O *o) {
     E *character;
-    fn_801e5888(o->v7c);
+    Charge_stop(o->v7c);
     fn_801f7188(D_803d5988, 0);
-    fn_801f7194(D_803d5988);
-    fn_801f7164(D_803d5988);
+    EffectSet_stop_first(D_803d5988);
+    EffectSet_stop_volley(D_803d5988);
     o->value = o->value + o->limit;
     if (o->value > o->limit)
         o->value = o->limit;

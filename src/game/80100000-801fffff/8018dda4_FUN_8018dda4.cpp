@@ -26,7 +26,7 @@ struct Handle {
     Handle() { x0 = 0; sound = 0; x8 = 0; xc = 0; }
 };
 extern "C" {
-void fn_8018f0a0(FrameTask *);
+void Rider_Update_callback(FrameTask *);
 void *fn_8015e8dc(Character *, int kind);    /* a sound of the character */
 void fn_801806ac(Handle *, void *sound);     /* plays it */
 }
@@ -40,7 +40,7 @@ struct Rider : FrameTask {    /* vtable 0x8032E478 */
     Rider(Character *c);
     virtual ~Rider();    /* 0x8018dec0 */
 };
-Rider::Rider(Character *c) : FrameTask(c, fn_8018f0a0), x10(0.0f) {
+Rider::Rider(Character *c) : FrameTask(c, Rider_Update_callback), x10(0.0f) {
     xb0a = 0;
     xb0b = 0;
     xb0c = 0;

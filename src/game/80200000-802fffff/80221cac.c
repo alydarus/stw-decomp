@@ -5,7 +5,7 @@ typedef struct { float x, y, z, w; } V4;
 extern unsigned D_804575a0[];
 #include "match/camera.h"
 extern void *sda_m6a54;
-extern void fn_8019735c(void *, const V3 *);
+extern void SpriteEffectsManager_StartDust_8019735c(void *, const V3 *);
 extern void fn_8021d4f4(void *, const V3 *, int, int, int, void *);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline float mag2(const V4 *v) {
@@ -24,7 +24,7 @@ void fn_80221cac(char *o, const V3 *p) {
     }
     {
         V4 s;
-        fn_8019735c(sda_m6a54, p);
+        SpriteEffectsManager_StartDust_8019735c(sda_m6a54, p);
         s.x = 0.0f;
         s.y = 0.0f;
         s.z = 0.0f;

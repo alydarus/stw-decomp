@@ -18,8 +18,8 @@ typedef struct {
 extern const float sda2_m368c, sda2_m36bc;
 extern void fn_80241cd8(O *);
 extern void fn_8023f574(float *);
-extern void fn_8018d4f4(O *, int);
-extern void fn_8018c7e4(O *);
+extern void GrabModule_SetState(O *, int);
+extern void GrabModule_Evaluate(O *);
 static inline s8 act(Q *q) {
     if (q->posted_types & 6) return q->ring_live;
     return 0;
@@ -49,14 +49,14 @@ void fn_80241af4(O *o) {
             E *e = o->navigator->ref;
             if (e) {
                 target(o, e);
-                fn_8018d4f4(o, 2);
+                GrabModule_SetState(o, 2);
                 o->state = 10;
             }
         }
     }
     if (o->mode == 0 || o->mode > 4) {
         if (o->f12f.a2 && o->owner->health.dist_sq < sda2_m36bc) {
-            fn_8018c7e4(o);
+            GrabModule_Evaluate(o);
             o->priority = 100;
         } else {
             switch (o->state) {
@@ -64,7 +64,7 @@ void fn_80241af4(O *o) {
                 o->priority = 100;
                 break;
             case 1: case 5: case 6: case 10:
-                fn_8018c7e4(o);
+                GrabModule_Evaluate(o);
                 if (o->mode == 0) o->priority = 0x2d;
                 break;
             case 0:
@@ -72,7 +72,7 @@ void fn_80241af4(O *o) {
             }
         }
     } else {
-        fn_8018c7e4(o);
+        GrabModule_Evaluate(o);
     }
     o->priority = 100;
 }

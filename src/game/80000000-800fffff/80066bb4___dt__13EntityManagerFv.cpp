@@ -3,22 +3,22 @@
  * loads the "PARTICLES\\" files with it and its unit (8009a848..8009f058) is "particle_system_parser.cpp". */
 #include "match/ctx.h"
 
-extern "C" void fn_80069f20(void *);
-extern "C" void fn_80063de4(void *);
+extern "C" void EntityManager_Free(void *);
+extern "C" void EntityPointerArray_Free(void *);
 extern "C" void fn_80268d78(void *);
 extern "C" void PfLinkers_free(void *);
-extern "C" void fn_8006b834(void *);
+extern "C" void IndexArray_Free(void *);
 extern "C" void EntityTypes_free(void *);
 extern "C" void EntityArray_free(void *);
 extern "C" void Checkpoints_free(void *);
 struct Base { char p[0xc]; ~Base() { Checkpoints_free(this); } };
 struct M0c { char p[0xc]; ~M0c() { EntityArray_free(this); } };
 struct M18 { char p[8]; ~M18() { EntityTypes_free(this); } };
-struct M20 { char p[8]; ~M20() { fn_8006b834(this); } };
+struct M20 { char p[8]; ~M20() { IndexArray_Free(this); } };
 struct M28 { char p[8]; ~M28() { PfLinkers_free(this); } };
 struct Arr { void *p; int a; unsigned n; ~Arr() { while (n != 0) n--; fn_80268d78(p); } };
 struct Parser { char p[0x2c]; ~Parser(); };
-struct B { char p[8]; ~B() { fn_80063de4(this); } };
+struct B { char p[8]; ~B() { EntityPointerArray_Free(this); } };
 struct EntityManager : Base {
     M0c m0c;
     M18 m18;
@@ -34,4 +34,4 @@ struct EntityManager : Base {
     ~EntityManager();
     void operator delete(void *p) { fn_80268d78(p); }
 };
-EntityManager::~EntityManager() { fn_80069f20(this); }
+EntityManager::~EntityManager() { EntityManager_Free(this); }

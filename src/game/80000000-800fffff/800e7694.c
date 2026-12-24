@@ -16,7 +16,7 @@ typedef struct {
 
 extern char D_802F9958[];
 void Stop__10MoveModuleFv(void *);
-void fn_800e786c(CombatManager *, u32, u8, u8);
+void CombatManager_SetTarget(CombatManager *, u32, u8, u8);
 
 void fn_800e7694(CombatManager *manager, int unused, u8 on)
 {
@@ -27,7 +27,7 @@ void fn_800e7694(CombatManager *manager, int unused, u8 on)
 
     if (on) {
         Stop__10MoveModuleFv(manager->steering);
-        fn_800e786c(manager, 0, 0, 1);
+        CombatManager_SetTarget(manager, 0, 0, 1);
     } else if (manager->melee_flag != 0) {
         manager->melee_flag = 0;
         manager->time_in_flag = 0.0f;

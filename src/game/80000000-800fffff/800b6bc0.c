@@ -8,11 +8,11 @@ typedef struct E { char p[0x50]; float yaw; char p54[0xc4 - 0x54]; int char_type
     int anim_frame; float anim_time; float anim_rate; float anim_loop_start; float anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags; char p1b1[0x1c4 - 0x1b1]; u8 yaw_changed;
     char p1c5[0x236 - 0x1c5]; F8 flags236; } E;
 typedef struct { F8 f0; char p1[3]; E *x4; char p8[0x38 - 8]; int x38; char p3c[0x44 - 0x3c]; int x44; F8 f48; } S;
-extern void fn_8007b3ec(void *);
-extern void FUN_800abb38(void *, void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
+extern void MatrixBlock_StartClip(void *, void *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, u8 loop) {
-    if (e->anim_flags.a0) fn_8007b3ec(e->anim);
+    if (e->anim_flags.a0) ActorAnimView_CaptureBlendPose(e->anim);
     e->anim_id = id;
     e->anim_time = 0.0f;
     e->anim_rate = 1.0f;
@@ -23,12 +23,12 @@ static inline void setanim(E *e, int id, u8 loop) {
         e->anim_loop_end_frame = e->anim_frame + 2;
         e->anim_loop_duration = f2t(e->anim_loop_end_frame) - e->anim_loop_start;
     }
-    FUN_800abb38(e->anim, e->anim);
+    MatrixBlock_StartClip(e->anim, e->anim);
 }
 static inline void restart(E *e) {
     e->anim_time = 0.0f;
     e->anim_frame = 0;
-    FUN_800abb38(e->anim, e->anim);
+    MatrixBlock_StartClip(e->anim, e->anim);
 }
 void LeaveEnded__17Activity_8031C08CFv(S *s) {
     E *e = s->x4;

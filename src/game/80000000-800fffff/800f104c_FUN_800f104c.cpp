@@ -1,4 +1,4 @@
-/* 800f104c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5LabelFv */
+/* 800f104c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10TextWidgetFv */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +11,7 @@ struct Widget {
     virtual ~Widget();
 };
 /* a text in a box of the menu (800f124c), vtable 0x80323044 */
-struct Label : Widget {
+struct TextWidget : Widget {
     String *string[2];            /* plain */
     String *chosenString[2];      /* while this label is the chosen one */
     StringNumber *number[2];
@@ -22,10 +22,10 @@ struct Label : Widget {
     f32 scrolled;
     int font;
     int printed;    /* -1: none */
-    Label();
-    virtual ~Label();
+    TextWidget();
+    virtual ~TextWidget();
 };
-Label::Label() {
+TextWidget::TextWidget() {
     scrolled = 0.0f;
     string[0] = 0;
     string[1] = 0;

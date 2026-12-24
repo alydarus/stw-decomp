@@ -24,7 +24,7 @@ typedef struct {
     int va4;
 } D;
 extern char D_80314708[], D_80316cf0[], D_8033e5e0[];
-extern void fn_80049c1c(Vec *, int, const char *);
+extern void PtrArray_Alloc_character_b(Vec *, int, const char *);
 static inline void clear(Vec *v) {
     u32 i;
     v->f = 1;
@@ -47,7 +47,7 @@ D *fn_80272e48(D *o, const V4 *p, float k1, float k2, int a, int b, int c, int d
     clear(&o->v);
     o->v58 = 0;
     o->v9c = 0.7f;
-    fn_80049c1c(&o->v, d, 0);
+    PtrArray_Alloc_character_b(&o->v, d, 0);
     clear(&o->v);
     o->v38.x = p->x;
     o->v38.y = p->y;

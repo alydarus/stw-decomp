@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 struct B { int w[16]; };
-struct B *FUN_800e1d28(struct B *);
-void fn_80160700(struct B *d, struct B *s) { struct B t = *s; *d = *FUN_800e1d28(&t); }
+struct B *M44_InvertAffine(struct B *);
+void fn_80160700(struct B *d, struct B *s) { struct B t = *s; *d = *M44_InvertAffine(&t); }

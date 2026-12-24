@@ -5,9 +5,9 @@ typedef struct E { bool flag; u8 f1; char p[2]; float t; int pad; int h; int k; 
 typedef struct L { int p0; int cnt; int p1; E **items; } L;
 extern int g1_; extern int D_8047922c;
 extern "C" float Rng_float(int *);
-extern "C" u8 neg_minus_one(int, int);
-extern "C" void fn_80194014(int, int *, int);
-extern "C" int fn_80195414(int, int, int);
+extern "C" u8 SpriteEffectsManager_IsValidHandle(int, int);
+extern "C" void SpriteEffectsManager_StopEffect(int, int *, int);
+extern "C" int SpriteEffectsManager_StartCharacterBreath(int, int, int);
 extern "C" void fn_802469fc(L *l, int unused, float dt) {
     int off; E *e; int i; i = 0; off = 0;
     for (; i < l->cnt; i++, off += 4) {
@@ -16,11 +16,11 @@ extern "C" void fn_802469fc(L *l, int unused, float dt) {
         if (e->t <= 0.0f) {
             if (e->flag) {
                 e->t = 0.5f * Rng_float(&g1_) + 2.0f;
-                if (neg_minus_one(D_8047922c, e->h)) fn_80194014(D_8047922c, &e->h, 1);
+                if (SpriteEffectsManager_IsValidHandle(D_8047922c, e->h)) SpriteEffectsManager_StopEffect(D_8047922c, &e->h, 1);
             } else {
                 e->t = 0.20000002f * Rng_float(&g1_) + 0.4f;
-                if (e->f1 == 0) e->h = fn_80195414(D_8047922c, e->k, 0);
-                else e->h = fn_80195414(D_8047922c, e->k, 1);
+                if (e->f1 == 0) e->h = SpriteEffectsManager_StartCharacterBreath(D_8047922c, e->k, 0);
+                else e->h = SpriteEffectsManager_StartCharacterBreath(D_8047922c, e->k, 1);
             }
             e->flag = !e->flag;
         }

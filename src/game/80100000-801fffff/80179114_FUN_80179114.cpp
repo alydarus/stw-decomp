@@ -10,7 +10,7 @@
    - The sum's w is left unset: 80214090 hands the vector to 80213838, which reads +0, +4 and +8 only.
    - The first switch takes ids 59..35 and 32..10 (the same id set as the sibling 8017a408).
    - .sdata2 constants checked in the DOL: 0x8047caec = 0.0f, 0x8047cb00 = 1.25f.
-   - 80214090 reads the effect pool at +0/+4/+0xc. The handle activation function exports fn_8019415c. */
+   - 80214090 reads the effect pool at +0/+4/+0xc. The handle activation function exports SpriteEffectsManager_StartPickupTrail. */
 #include "match/ctx.h"
 
 template <class E, int N> struct Arr {
@@ -42,11 +42,11 @@ struct World {
 extern void *sda_m7708;
 extern M *sda_m6a54;
 extern World *sda_m69c0;
-extern "C" int fn_801967a0(M *m, O *o, V4 *v);
-extern "C" int fn_8019689c(M *m, O *o, V4 *v);
-extern "C" int fn_80196a94(M *m, O *o, V4 *v);
-extern "C" int fn_80196998(M *m, O *o, V4 *v);
-extern "C" void fn_8019415c(M *m, int h);
+extern "C" int SpriteEffectsManager_StartPickupGreen(M *m, O *o, V4 *v);
+extern "C" int SpriteEffectsManager_StartPickupPurple(M *m, O *o, V4 *v);
+extern "C" int SpriteEffectsManager_StartPickupBlue_80196a94(M *m, O *o, V4 *v);
+extern "C" int SpriteEffectsManager_StartPickupBlue_80196998(M *m, O *o, V4 *v);
+extern "C" void SpriteEffectsManager_StartPickupTrail(M *m, int h);
 
 static inline int kind(const O *o) { return o->x18; }
 
@@ -63,22 +63,22 @@ extern "C" void FUN_80179114(O *o)
         return;
     }
     switch (o->x18) {
-    case 3: for (i = 0; i < 3; i++) o->x120[i] = fn_801967a0(sda_m6a54, o, &o->xb4[i]); break;
-    case 2: for (i = 0; i < 2; i++) o->x120[i] = fn_801967a0(sda_m6a54, o, &o->xb4[i]); break;
-    case 1: o->x120[0] = fn_801967a0(sda_m6a54, o, &o->xb4[0]); break;
-    case 6: for (i = 0; i < 3; i++) o->x120[i] = fn_8019689c(sda_m6a54, o, &o->xb4[i]); break;
-    case 5: for (i = 0; i < 2; i++) o->x120[i] = fn_8019689c(sda_m6a54, o, &o->xb4[i]); break;
-    case 4: o->x120[0] = fn_8019689c(sda_m6a54, o, &o->xb4[0]); break;
-    case 9: for (i = 0; i < 3; i++) o->x120[i] = fn_80196a94(sda_m6a54, o, &o->xb4[i]); break;
-    case 8: for (i = 0; i < 2; i++) o->x120[i] = fn_80196a94(sda_m6a54, o, &o->xb4[i]); break;
-    case 7: o->x120[0] = fn_80196a94(sda_m6a54, o, &o->xb4[0]); break;
-    case 0x21: case 0x22: o->x120[0] = fn_80196998(sda_m6a54, o, &o->xb4[0]); break;
+    case 3: for (i = 0; i < 3; i++) o->x120[i] = SpriteEffectsManager_StartPickupGreen(sda_m6a54, o, &o->xb4[i]); break;
+    case 2: for (i = 0; i < 2; i++) o->x120[i] = SpriteEffectsManager_StartPickupGreen(sda_m6a54, o, &o->xb4[i]); break;
+    case 1: o->x120[0] = SpriteEffectsManager_StartPickupGreen(sda_m6a54, o, &o->xb4[0]); break;
+    case 6: for (i = 0; i < 3; i++) o->x120[i] = SpriteEffectsManager_StartPickupPurple(sda_m6a54, o, &o->xb4[i]); break;
+    case 5: for (i = 0; i < 2; i++) o->x120[i] = SpriteEffectsManager_StartPickupPurple(sda_m6a54, o, &o->xb4[i]); break;
+    case 4: o->x120[0] = SpriteEffectsManager_StartPickupPurple(sda_m6a54, o, &o->xb4[0]); break;
+    case 9: for (i = 0; i < 3; i++) o->x120[i] = SpriteEffectsManager_StartPickupBlue_80196a94(sda_m6a54, o, &o->xb4[i]); break;
+    case 8: for (i = 0; i < 2; i++) o->x120[i] = SpriteEffectsManager_StartPickupBlue_80196a94(sda_m6a54, o, &o->xb4[i]); break;
+    case 7: o->x120[0] = SpriteEffectsManager_StartPickupBlue_80196a94(sda_m6a54, o, &o->xb4[0]); break;
+    case 0x21: case 0x22: o->x120[0] = SpriteEffectsManager_StartPickupBlue_80196998(sda_m6a54, o, &o->xb4[0]); break;
     }
     o->x14 = 0;
     for (int j = 0; j < 3; j++) {
         if (o->x120[j] != -1) {
             o->x14 |= 1 << j;
-            fn_8019415c(sda_m6a54, o->x120[j]);
+            SpriteEffectsManager_StartPickupTrail(sda_m6a54, o->x120[j]);
         }
     }
 }

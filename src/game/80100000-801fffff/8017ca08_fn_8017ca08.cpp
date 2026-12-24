@@ -6,7 +6,7 @@
    The only caller (fn_8017b954) passes two integer arguments: the old draft's leading float parameter did not
    exist; the f1 stored to o->x1c is the never-set w of the b - o->pos temporary. operator*= takes the factor by
    const reference: the DOL reloads sda_m7de4 after each component store (aliasing through the reference); the
-   Xbox build passes it by value (same question as 80040bec/801530ec; the upstream clean match fn_80029318
+   Xbox build passes it by value (same question as 80040bec/801530ec; the upstream clean match Actb7_Throw_PredictTarget
    declares V3 operator*(const f32 &k) const). Fields and bits are named by offset.
    V4 is written exactly as in the neighbouring match fn_8017c4ac (same len(), normalize() = *this *= 1 / len(),
    operator*=(const f32 &)), so the two functions agree on the shared class; both still match. */

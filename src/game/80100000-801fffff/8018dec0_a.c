@@ -21,7 +21,7 @@ typedef struct Rider {
 
 extern Rider *gHead_80478c08;
 extern char D_8032E478[], D_8032369C[];
-void fn_8018109c(Handle *);
+void FxHandle_stop(Handle *);
 void f1__1TFv(Rider *);
 
 Rider *__dt__5RiderFv(Rider *rider, short unused) {
@@ -30,7 +30,7 @@ Rider *__dt__5RiderFv(Rider *rider, short unused) {
 
         rider->vtable = D_8032E478;
         if (rider->handle.sound) {
-            fn_8018109c(&rider->handle);
+            FxHandle_stop(&rider->handle);
         }
         f1__1TFv(rider);
         /* The inlined FrameTask destructor tests this again at 8018df00. */

@@ -79,7 +79,7 @@ extern Model D_803debd8;
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 void fn_8020c844(Model *, const char *, int);
-void fn_80084964(char *, TexturePack **);
+void TextureSet_Load(char *, TexturePack **);
 void fn_8020daf8(Character *c, char *name, int few);
 }
 /* loads the models of a character, each for a farther distance, and its textures; the first call also loads the shared shadow */
@@ -112,7 +112,7 @@ void fn_8020daf8(Character *c, char *name, int few) {
     strcpy(textureName, name);
     strcat(textureName, ".tpl");
     pack = 0;
-    fn_80084964(textureName, &pack);
+    TextureSet_Load(textureName, &pack);
     c->texture = *pack->entry;
     if (sda_m65f8 == 0) {
         new (&D_803debd8) Model;

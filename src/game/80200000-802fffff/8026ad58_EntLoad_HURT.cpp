@@ -45,7 +45,7 @@ extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_801cfc58(void *, int, int);
+extern "C" void Entity_803301E8_set_x3c_x40(void *, int, int);
 extern "C" void fn_8022d690(void *, int *, int);
 struct Record {
     char p0[0x38];
@@ -77,6 +77,6 @@ extern "C" L3_8033b640 *fn_8026ad58(EntityManager *self, Record **argp) {
     loc[4] = self->x3c + s->x58;
     loc[5] = s->x5c;
     fn_8022d690(o, loc, self->x3c);
-    fn_801cfc58(o, s->x38, self->x38 + s->x40);
+    Entity_803301E8_set_x3c_x40(o, s->x38, self->x38 + s->x40);
     return o;
 }

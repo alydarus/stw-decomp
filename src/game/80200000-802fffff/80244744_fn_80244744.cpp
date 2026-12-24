@@ -4,9 +4,9 @@
 extern char D_803849c8[];
 struct Box { float corner[3]; float xc; float extent[3]; int view; };
 struct Item { char p0[0x158]; Box box; };
-extern "C" void fn_80081c08(void *, Box *, unsigned);
+extern "C" void View_ClassifyBoxes(void *, Box *, unsigned);
 extern "C" int fn_80244744(Item *item) {
-    fn_80081c08(D_803849c8, &item->box, 1);
+    View_ClassifyBoxes(D_803849c8, &item->box, 1);
     int view = item->box.view;
     return (int)((unsigned char)(view != 0));
 }

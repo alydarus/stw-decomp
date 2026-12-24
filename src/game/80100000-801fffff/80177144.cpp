@@ -10,7 +10,7 @@ struct O { char p0[0x14]; u32 x14; int *x18; int x1c; int x20; u32 x24; };
 struct Mg { int a[4]; };
 extern Mg D_8035b330;
 extern char sda_m6630;
-extern "C" W *fn_8006a38c(void *, int);
+extern "C" W *EntityManager_get_entity_raw(void *, int);
 extern "C" u8 fn_80066434(W *);
 extern "C" void EntityManager_get_entity_mapped(void *, int);
 extern "C" u32 Rng_int(void *, int);
@@ -21,7 +21,7 @@ extern "C" void fn_80177144(O *o) {
     u32 i;
     i = 0;
     for (; i < o->x14; i++) {
-        if (!fn_80066434(fn_8006a38c(&D_8035b330, *(int *)((char *)o->x18 + i * 4)))) fn_8006a38c(&D_8035b330, *(int *)((char *)o->x18 + i * 4))->f();
+        if (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->x18 + i * 4)))) EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->x18 + i * 4))->f();
     }
     }
 
@@ -34,6 +34,6 @@ extern "C" void fn_80177144(O *o) {
             k = Rng_int(&sda_m6630, o->x1c - 1);
             break;
         }
-    } while (!fn_80066434(fn_8006a38c(&D_8035b330, o->x18[k])) && !fn_8006a38c(&D_8035b330, o->x18[k])->f());
+    } while (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, o->x18[k])) && !EntityManager_get_entity_raw(&D_8035b330, o->x18[k])->f());
     EntityManager_get_entity_mapped(&D_8035b330, o->x18[k]);
 }

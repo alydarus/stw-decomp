@@ -8,9 +8,9 @@ typedef struct {
     char host[0x1c];
 } S80260b20;
 
-void fn_80199f00(void *host);
+void SpriteStore_QueuePages(void *host);
 
 void fn_80260f10(S80260b20 *system)
 {
-    fn_80199f00(system->host);
+    SpriteStore_QueuePages(system->host);
 }

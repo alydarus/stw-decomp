@@ -40,7 +40,7 @@ struct Entity_8031B858 : Entity {
     u8 active;
 };
 extern "C" {
-u8 fn_80066998(Entity *);       /* its parents are enabled */
+u8 Entity_parent_allows(Entity *);       /* its parents are enabled */
 void Entity_remove_from_update_list(Entity *);     /* takes it out of the list of active ones */
 void Entity_trigger_self(Entity *);      /* Entity_trigger_self */
 u8 fn_801466ec(Character **);
@@ -54,7 +54,7 @@ struct SquadManager : Entity_8031B858 {
     virtual void Update();
 };
 void SquadManager::Update() {
-    if (!fn_80066998(this)) return;
+    if (!Entity_parent_allows(this)) return;
     bool done = false;
     if (current) {
         current->Update();

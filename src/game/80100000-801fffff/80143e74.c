@@ -21,7 +21,7 @@ typedef struct O {
 extern int sda_m6630;
 extern int Rng_int(int *, int);
 extern T *AttackTable_get(void *);
-extern void fn_8007bad8(const char *, ...);
+extern void Debug_Printf(const char *, ...);
 extern void fn_8007bb7c(void);
 extern f32 sda2_m5f34, sda2_m5f14, sda2_m5f4c;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fbac8
@@ -64,7 +64,7 @@ static inline S *qalloc(Q *q, int k) {
         i++;
         if (i == 10) i = 0;
     } while (i != st);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }

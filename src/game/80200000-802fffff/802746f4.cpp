@@ -91,10 +91,10 @@ extern TB *D_8033f6dc[];
 extern BP4 *sda_m7b38[2];
 extern void *sda_m6a54;
 extern R sda_m6630;
-void fn_80194014(void *, int *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
-u8 neg_minus_one(void *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
 f32 Rng_float(R *);
 int Rng_range(R *, int, int);
 double cos(double);
@@ -340,8 +340,8 @@ extern "C" int fn_802746f4(S *s, int unused, f32 dt) {
         if (s->x20c <= 0.0f) {
             for (i = 0; i < 0x20; i++) {
                 p = &((int *)s->x218)[i];
-                if (!neg_minus_one(sda_m6a54, *p)) break;
-                fn_80194014(sda_m6a54, p, 1);
+                if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *p)) break;
+                SpriteEffectsManager_StopEffect(sda_m6a54, p, 1);
             }
             s->x204.state = 2;
             return 0;

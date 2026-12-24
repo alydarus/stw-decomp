@@ -1,4 +1,4 @@
-/* Activities_StartCower @ 8001ec7c  EXACT with GC/2.7 -O4,s -str pool (clone of template t8.cpp @ 8001ec7c); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* Activities_StartKilledToStone @ 8001ec7c  EXACT with GC/2.7 -O4,s -str pool (clone of template t8.cpp @ 8001ec7c); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: it starts the activity built by 0x800146cc, class table 0x80311754, id 0xb; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slots 1 and 2 are COMMON\cower1 / cower2.
  * The slot layout is the one of the matched siblings 8001ee8c, 8001ef08 and 8001f080: the activity is built in place, and the owner at +0x80 is the character every activity constructor stores at +4. Owner is the character, under the name its constructor (0x800146cc) uses. */
 #include "match/ctx.h"

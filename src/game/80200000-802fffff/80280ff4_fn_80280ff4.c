@@ -8,16 +8,16 @@ typedef struct { u8 pad[0x24]; int handle; u8 pad28[0x10]; } Item;
 typedef struct { int capacity; int used; Item *items; Item **arr; } Pool;
 
 extern void *D_8047922c;
-extern u8 neg_minus_one(void *, int);
-extern void fn_80194014(void *, int *, u8);
+extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
+extern void SpriteEffectsManager_StopEffect(void *, int *, u8);
 
 void fn_80280ff4(Pool *l, int *index) {
     Item *e = &l->items[*index];
     int i;
     Item **a;
     Item *t;
-    if (neg_minus_one(D_8047922c, e->handle)) {
-        fn_80194014(D_8047922c, &e->handle, 1);
+    if (SpriteEffectsManager_IsValidHandle(D_8047922c, e->handle)) {
+        SpriteEffectsManager_StopEffect(D_8047922c, &e->handle, 1);
     }
     for (i = 0; i < l->used; i++) {
         if (l->arr[i] == e) {

@@ -7,7 +7,7 @@ typedef struct S80251e14 {
 extern S80251e14 *sda13_m7708;
 extern char D_80448BC0[];
 extern char D_80449338[];
-u8 fn_801ede04(s32);
+u8 PowerState_is_meter_over_threshold(s32);
 s32 fn_802562fc(s32, u16);
 s32 fn_80251e14(s32 arg0) {
     fn_802562fc(arg0, (*(u16 *)(D_80448BC0 + 1890)));
@@ -35,7 +35,7 @@ s32 fn_80251e14(s32 arg0) {
     if ((u32) (*(u32 *)(D_80449338 + 24)) < 3U) {
         return 0;
     }
-    if (fn_801ede04(sda13_m7708->xc0) != 0) {
+    if (PowerState_is_meter_over_threshold(sda13_m7708->xc0) != 0) {
         return ((u8) (*(u8 *)(D_80448BC0 + 242)) >> 5U) & 1;
     }
     return 0;

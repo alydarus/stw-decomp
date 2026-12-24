@@ -3,7 +3,7 @@
    the distance between them, and clears the flag; otherwise the stored point.
    The length is worked out and not used: the float compare at 801698d8 has no branch after it. That is what the shared
    square root inline leaves when its result is dropped, as in fn_8017c4ac (the Xbox build still makes the call there),
-   fn_8015a14c and fn_801a3ce0.
+   fn_8015a14c and PriestessBall_UpdateParticles.
    ORIGINAL READS UNSET VALUE: 80169914 stores f6 as out->w, which nothing sets: the three-argument Vec4 leaves w out
    (fix for PC port: set w) */
 #include "match/ctx.h"

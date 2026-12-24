@@ -27,8 +27,8 @@ extern int sda_m7458;
 extern f32 D_803848a8[3][4];
 extern char D_80338aa0[];
 extern u8 D_803a64dc[];
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void RenderState_apply(int);
 extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetDstAlpha(int, int);
@@ -64,10 +64,10 @@ void fn_8020b12c(S *s, char *mats, void *cam)
   int i;
   if (sda_m744c != 0x16) {
     if (sda_m744c != 0) {
-      fn_8007d4b0(sda_m744c);
+      RenderState_SetTevMode(sda_m744c);
       sda_m744c = 0;
     }
-    fn_8007df54(0x16);
+    RenderState_SetTextureStages(0x16);
     sda_m744c = 0x16;
   }
   RenderState_apply(sda_m7444);

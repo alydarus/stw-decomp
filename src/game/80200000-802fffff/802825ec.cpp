@@ -34,16 +34,16 @@ struct Base {
 };
 struct Mid_8033fad4 : Base { Mid_8033fad4(Character *o, void *a) : Base(o, 0x27, a, 0) {} virtual ~Mid_8033fad4(); };
 struct D_8033fac0 : Mid_8033fad4 { D_8033fac0(Character *o, void *a); virtual ~D_8033fac0(); };
-extern "C" void fn_801edb58(void *);
+extern "C" void PowerState_enter_rage_mode(void *);
 extern "C" void fn_802827e0(D_8033fac0 *);
-extern "C" void fn_80023b50(D_8033fac0 *);
-extern "C" void fn_8002a10c(void *, Character *);
-extern "C" void fn_8007b3ec(ActorAnimView *);
-extern "C" void FUN_800abb38(ActorAnimView *, ActorAnimView *);
+extern "C" void CombatActivity_SetState2(D_8033fac0 *);
+extern "C" void CombatManager_PostAttacked(void *, Character *);
+extern "C" void ActorAnimView_CaptureBlendPose(ActorAnimView *);
+extern "C" void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
 #include "include/anim_play.h"
 
 D_8033fac0::D_8033fac0(Character *o, void *a) : Mid_8033fad4(o, a) {
-    fn_801edb58(o->power);
+    PowerState_enter_rage_mode(o->power);
     o->b30c.a1 = 1;
     o->b5d0.a3 = 1;
     victim->b5d0.a3 = 1;
@@ -54,12 +54,12 @@ D_8033fac0::D_8033fac0(Character *o, void *a) : Mid_8033fad4(o, a) {
     f4c = 0.0f;
     b50 = 0;
     fn_802827e0(this);
-    fn_80023b50(this);
-    if (victim && victim->combat_mgr) fn_8002a10c(victim->combat_mgr, o);
+    CombatActivity_SetState2(this);
+    if (victim && victim->combat_mgr) CombatManager_PostAttacked(victim->combat_mgr, o);
     play(o, ANIM_POWER_ATTACK_CENTERED_GENERIC, 0.0f, o->stats->attack_speed, 1);
     b3a.a3 = 0;
     b52 = 0;
     b51 = 0;
     f3c = 1.5f;
-    if (victim && victim->combat_mgr) fn_8002a10c(victim->combat_mgr, o);
+    if (victim && victim->combat_mgr) CombatManager_PostAttacked(victim->combat_mgr, o);
 }

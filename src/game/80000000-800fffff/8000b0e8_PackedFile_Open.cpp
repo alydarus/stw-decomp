@@ -59,12 +59,12 @@ struct PackIterator {
 };
 extern "C" int sda_m61a0;
 extern "C" char D_80361984[];
-extern "C" FR *fn_8000af3c(void);
-extern "C" E *fn_8000d31c(void *, K *);
-extern "C" char *fn_8000e8bc(char **, char **);
-extern "C" u32 fn_8000a61c(char *, int, FR *);
+extern "C" FR *FileRecord_Alloc(void);
+extern "C" E *PakMap_Find(void *, K *);
+extern "C" char *min_u32(char **, char **);
+extern "C" u32 File_ReadUnaligned(char *, int, FR *);
 extern "C" void CopyBytes(void *, const void *, int);
-extern "C" char *fn_80075154(void *);
+extern "C" char *Sections_GetCurrent(void *);
 extern "C" int DVDConvertPathToEntrynum(char *);
 extern "C" int DVDFastOpen(int, FR *);
 extern "C" void DVDClose(FR *);
@@ -146,7 +146,7 @@ u8 PackedFile::Open(const u16 *wname) {
         strcpy(name, name + 1);
     }
     if (x0 == 0) {
-        x0 = fn_8000af3c();
+        x0 = FileRecord_Alloc();
     }
     char up[0x100] = "";
     cpyup(up + slen(up), name);
@@ -157,8 +157,8 @@ u8 PackedFile::Open(const u16 *wname) {
     char *n5 = name + 5;
     if (!fn_802cd05c(n5, "CUTSCENE") && !fn_802cd05c(n5, ".PSS") && !fn_802cd05c(n5, ".PAK")) {
         char *lst = path + 9;
-        if (fn_80075154(D_80361984)) {
-            scpy(path, fn_80075154(D_80361984) + 0x24);
+        if (Sections_GetCurrent(D_80361984)) {
+            scpy(path, Sections_GetCurrent(D_80361984) + 0x24);
         } else {
             scpy(path, "");
         }
@@ -179,7 +179,7 @@ u8 PackedFile::Open(const u16 *wname) {
     for (PackIterator it(sda_m7844); it.at; it.Next()) {
         K k;
         k.s = up;
-        E *e = fn_8000d31c(it.at->tab, &k);
+        E *e = PakMap_Find(it.at->tab, &k);
         if (e) {
             setpk(it.at, e->off, e->end);
             x0->length = x0->pack_end - x0->pack_start;
@@ -202,7 +202,7 @@ u8 PackedFile::Open(const u16 *wname) {
                 char *a;
                 a = beg + x0->length;
                 b = beg + x0->buffer_size;
-                end = fn_8000e8bc(&b, &a);
+                end = min_u32(&b, &a);
             }
             fend = base + x0->length;
             PK *s = x0->pack;
@@ -265,10 +265,10 @@ u8 PackedFile::Open(const u16 *wname) {
         char *a;
         a = beg + x0->length;
         b = beg + x0->buffer_size;
-        end = fn_8000e8bc(&b, &a);
+        end = min_u32(&b, &a);
     }
     fend = base + x0->length;
-    if (fn_8000a61c(beg, end - beg, x0) != end - beg) {
+    if (File_ReadUnaligned(beg, end - beg, x0) != end - beg) {
         DVDClose(x0);
         x0->length = 0;
         push(this);

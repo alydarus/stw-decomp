@@ -20,7 +20,7 @@ C g3 = {0};
 extern char sda_m6630[8];
 extern void *sda_m6a54;
 extern float Rng_float(void *);
-extern void fn_80197908(void *, E *, V3 *, C *, B8 *);
+extern void SpriteEffectsManager_StartMagicDust(void *, E *, V3 *, C *, B8 *);
 static inline C *pick(E *e) {
     if (e->x18 == 0) {
         if ((float)e->x20 > 0.0f) return &g1;
@@ -60,7 +60,7 @@ void fn_8021c7bc(L *l, int unused, float dt) {
             v.x = 1.0f;
             v.y = 1.0f;
             v.z = 1.0f;
-            fn_80197908(sda_m6a54, e, &v, c, &z);
+            SpriteEffectsManager_StartMagicDust(sda_m6a54, e, &v, c, &z);
         }
         e->x1c -= dt;
         {

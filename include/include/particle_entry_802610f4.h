@@ -34,12 +34,12 @@ struct Ent {
     int xd0;
 };
 
-extern "C" void fn_8019a768(Bank *, Handle *);
+extern "C" void PageTable_RemoveUse(Bank *, Handle *);
 
 static inline void release(Ent *e, Chan *c, int off, int none)
 {
     if (c->on) {
-        fn_8019a768(&e->host->bank, c->h);
+        PageTable_RemoveUse(&e->host->bank, c->h);
         c->on = off;
         c->h->word() = none;
     }

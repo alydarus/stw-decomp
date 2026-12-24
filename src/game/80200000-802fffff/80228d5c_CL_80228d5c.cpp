@@ -31,7 +31,7 @@ extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033A788[];
 extern "C" double cos(double); extern "C" double sin(double);
-extern "C" void *__ct__10D_80313394FRC2V4fii(void *, float *, int, S1 *, float);
+extern "C" void *__ct__10Order_KickFRC2V4fii(void *, float *, int, S1 *, float);
 extern "C" void setup__10D_8033a7a4FRC5Setup(D *self, const Src *s) {
     self->blk = *s;
     self->v24 = self->blk.a0; self->v28 = self->blk.a1; self->v2c = self->blk.a2; self->v30 = self->blk.a3;
@@ -44,7 +44,7 @@ extern "C" void setup__10D_8033a7a4FRC5Setup(D *self, const Src *s) {
     self->v88 += x;
     self->v8c += x * -cs + z * sn;
     void *o = operator new(0x74, D_8033A788, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (o) o = __ct__10D_80313394FRC2V4fii(o, &self->blk.a0, 0x11a, self, self->blk.a4);
+    if (o) o = __ct__10Order_KickFRC2V4fii(o, &self->blk.a0, 0x11a, self, self->blk.a4);
     self->mf8 = o;
     *(void **)((char *)self->mf8 + 0x14) = self;
 }

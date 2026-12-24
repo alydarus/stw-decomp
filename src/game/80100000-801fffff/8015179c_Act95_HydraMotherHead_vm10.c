@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 /* restarts the owner's animation from frame 0 */
-void FUN_800abb38(u8 *, u8 *);
+void MatrixBlock_StartClip(u8 *, u8 *);
 
 void fn_8015179c(AIActivity *a) {
     u8 *anim;
@@ -12,5 +12,5 @@ void fn_8015179c(AIActivity *a) {
     o->anim_time = 0.0f;
     anim = o->anim;
     o->anim_frame = 0;
-    FUN_800abb38(anim, anim);
+    MatrixBlock_StartClip(anim, anim);
 }

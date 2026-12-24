@@ -10,8 +10,8 @@ double atan2(double, double);
 double cos(double);
 double sin(double);
 float fabsf_ptr(float *);
-void fn_8007b3ec(void *);
-void FUN_800abb38(void *, void *);
+void ActorAnimView_CaptureBlendPose(void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 static inline int RoundToInt(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -78,7 +78,7 @@ struct Fighter {
     char p241[0x310 - 0x241];
     Stats *stats;
     void Play(int motion_, float speed_) {
-        if (playing) fn_8007b3ec(joints);
+        if (playing) ActorAnimView_CaptureBlendPose(joints);
         motion = motion_;
         time = 0.0f;
         speed = speed_;
@@ -87,7 +87,7 @@ struct Fighter {
         start = time;
         end = frame + 2;
         length = FrameTime(end) - start;
-        FUN_800abb38(joints, joints);
+        MatrixBlock_StartClip(joints, joints);
     }
     float Heading() const { return heading; }
     void SetHeading(float a) {

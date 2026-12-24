@@ -29,7 +29,7 @@ typedef struct THPSimple {
 } THPSimple;
 extern THPSimple D_80455800;
 #define SimpleControl D_80455800
-extern s32 fn_80006b84(DVDFileInfo *, void *, u32, u32);   /* reads from the disc and waits */
+extern s32 Dvd_ReadBlocking(DVDFileInfo *, void *, u32, u32);   /* reads from the disc and waits */
 static inline s32 Wrap(s32 index) { return index >= READ_BUFFER_NUM ? 0 : index; }
 /* fills the read buffers of a movie before it starts */
 BOOL fn_8028a250(BOOL loop) {
@@ -38,7 +38,7 @@ BOOL fn_8028a250(BOOL loop) {
         readNum = READ_BUFFER_NUM;
         if (loop == 0 && SimpleControl.header.numFrames < READ_BUFFER_NUM) readNum = SimpleControl.header.numFrames;
         for (i = 0; i < readNum; i++) {
-            if (fn_80006b84(&SimpleControl.fileInfo, SimpleControl.readBuffer[SimpleControl.readIndex].ptr, SimpleControl.readSize, SimpleControl.curOffset) < 0) {
+            if (Dvd_ReadBlocking(&SimpleControl.fileInfo, SimpleControl.readBuffer[SimpleControl.readIndex].ptr, SimpleControl.readSize, SimpleControl.curOffset) < 0) {
                 SimpleControl.dvdError = 1;
                 return 0;
             }

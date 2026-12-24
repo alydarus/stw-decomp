@@ -2,7 +2,7 @@
    MedusaSnakesKind: 8005b5ac makes this class (vtable 0x8031b308) for type 26, CT_MEDUSA_SNAKES (game_enums.h).
    UpdateAll: vtable slot +0x60, as UpdateAll of 80096444. Places the 13 snakes: for each, an identity matrix scaled by
    3.5 on the first three rows, turned by the snake's three fixed angles (x, y, z) and moved by its fixed offset, is
-   passed to fn_800472fc.
+   passed to Character_UpdatePoseWithMatrix.
    Evidence: the two 13 x V3 tables are copied from static tables to the stack on every call (word-copy loop, 0x13
    pairs + 1) = local arrays with initialisers (values read from the DOL at 802f41e8 / 802f4284); the identity
    behind guard r13-0x7939 is the shared identity static (one matrix and guard used by multiple functions); cos/sin at
@@ -51,7 +51,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" {
 double cos(double);
 double sin(double);
-void fn_800472fc(Character *, Matrix44 *);
+void Character_UpdatePoseWithMatrix(Character *, Matrix44 *);
 }
 static inline void turn_a(f32 *p, f32 *q, f32 c, f32 s) {
     int k;
@@ -146,7 +146,7 @@ void MedusaSnakesKind::UpdateAll() {
                 row1[k] += y * row3[k];
                 row2[k] += z * row3[k];
             }
-            fn_800472fc(snake, &m);
+            Character_UpdatePoseWithMatrix(snake, &m);
             n++;
         }
     }

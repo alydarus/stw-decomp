@@ -52,13 +52,13 @@ struct Swarm {
 };
 struct Hit { V4 pos; V4 *n; char p14[0xc]; };
 extern "C" {
-u8 fn_801ef5a8(Swarm *, u8);
-void fn_801ef5e0(Tgt *, V4 *);
-void fn_801ef7b8(Tgt *, V4 *);
+u8 Swarm_prev_index(Swarm *, u8);
+void SwarmSlot_get_position(Tgt *, V4 *);
+void SwarmSlot_set_position(Tgt *, V4 *);
 f32 fabsf_ptr(f32 *);
 f32 Rng_float(void *);
-u8 fn_8005f108(void *, const V4 *, const V4 *, f32, Hit *, int, int);
-f32 fn_8005fef4(void *, V4 *);
+u8 Grid_RayNearestHit(void *, const V4 *, const V4 *, f32, Hit *, int, int);
+f32 Grid_GetFloorHeight(void *, V4 *);
 f32 Random_float(char *);
 void fn_800e0028(char *, V4 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
@@ -102,10 +102,10 @@ extern "C" void fn_801eebd0(Swarm *o)
     V4 z;
     f32 w; /* ORIGINAL READS UNSET VALUE: never set; the DOL stores the unwritten f31 to d.w, dir.w and res.w
               (0x801eec70, 0x801eee1c, 0x801ef1e4; fix for PC port) */
-    u8 cur = fn_801ef5a8(o, o->index);
-    u8 prev = fn_801ef5a8(o, cur);
+    u8 cur = Swarm_prev_index(o, o->index);
+    u8 prev = Swarm_prev_index(o, cur);
     u8 far;
-    fn_801ef5e0(&o->s[cur], &p);
+    SwarmSlot_get_position(&o->s[cur], &p);
     Tg *tg = o->owner;
     far = 0;
     V4 *r = &dir;    /* aim direction */
@@ -118,7 +118,7 @@ extern "C" void fn_801eebd0(Swarm *o)
         if (o->contactFlags.a0 && !o->contactFlags.a1) {
             cp(r, &o->normal);
         } else {
-            fn_801ef5e0(&o->s[prev], &q);
+            SwarmSlot_get_position(&o->s[prev], &q);
             f32 &y = r->y;
             set4(r, p.x - q.x, p.y - q.y, p.z - q.z, w);
             if (o->contactFlags.a1) y = fabsf_ptr(&y);
@@ -152,7 +152,7 @@ extern "C" void fn_801eebd0(Swarm *o)
     Transform(m, &v);
     o->contactFlags.a0 = 0;
     o->contactFlags.a1 = 0;
-    if (!far && fn_8005f108(sda_m7538, &p, &v, 0.0f, &hit, 1, 0)) {
+    if (!far && Grid_RayNearestHit(sda_m7538, &p, &v, 0.0f, &hit, 1, 0)) {
         set4(&res, hit.pos.x, hit.pos.y, hit.pos.z, hit.pos.w);
         V4 *n = hit.n;
         o->normal.x = n->x;
@@ -168,7 +168,7 @@ extern "C" void fn_801eebd0(Swarm *o)
     }
     set4(&t, res.x, res.y, res.z, res.w);
     t.y = p.y;
-    f32 h = fn_8005fef4(sda_m7538, &t);
+    f32 h = Grid_GetFloorHeight(sda_m7538, &t);
     if (h > res.y) {
         res.y = 0.5f + h;
         o->contactFlags.a0 = 1;
@@ -181,5 +181,5 @@ extern "C" void fn_801eebd0(Swarm *o)
         z.z = 0.0f;
         fn_8021d4f4(&sda_m69c0->impacts, &res, 0xd, 1, 0, &z);
     }
-    fn_801ef7b8(&o->s[o->index], &res);
+    SwarmSlot_set_position(&o->s[o->index], &res);
 }

@@ -19,7 +19,7 @@ extern Tab D_803dfc54;
 double cos(double);
 double sin(double);
 f32 Rng_float(Rng *);
-void fn_80197908(void *, void *, V4 *, Tab *, F8 *);
+void SpriteEffectsManager_StartMagicDust(void *, void *, V4 *, Tab *, F8 *);
 }
 static inline f32 cosf_(f32 a) { return cos(a); }
 static inline f32 sinf_(f32 a) { return sin(a); }
@@ -63,7 +63,7 @@ int fn_80214554(T *t, int unused, f32 dt)
                     V4 p = V4(0.0f, 0.0f, 10.0f).RotY(wrap(a, 6.2831855f)).RotX(wrap(b, 6.2831855f));
                     {
                         F8 f;
-                        fn_80197908(sda13_m6a54, t->x4, &p, &D_803dfbf4, &f);
+                        SpriteEffectsManager_StartMagicDust(sda13_m6a54, t->x4, &p, &D_803dfbf4, &f);
                     }
                 }
             }
@@ -78,7 +78,7 @@ int fn_80214554(T *t, int unused, f32 dt)
                     V4 p = V4(0.0f, 0.0f, 10.0f).RotY(wrap(a, 6.2831855f)).RotX(wrap(b, 6.2831855f));
                     {
                         F8 f;
-                        fn_80197908(sda13_m6a54, t->x4, &p, &D_803dfc54, &f);
+                        SpriteEffectsManager_StartMagicDust(sda13_m6a54, t->x4, &p, &D_803dfc54, &f);
                     }
                 }
             }

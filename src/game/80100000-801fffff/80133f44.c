@@ -35,7 +35,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-extern void fn_8007bad8(const char *, ...);
+extern void Debug_Printf(const char *, ...);
 extern s32 fn_8007bb7c(void);
 
 typedef struct {
@@ -161,7 +161,7 @@ void fn_80133f44(Module *module) {
                         at++;
                         if (at == 10) at = 0;
                     } while (at != first);
-                    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+                    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
                     fn_8007bb7c();
                     slot = NULL;
                 found:

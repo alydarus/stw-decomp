@@ -20,9 +20,9 @@ typedef struct T {
 extern float D_80360434[];
 extern char *sda_m7538;
 typedef struct CL { char d[0x110]; } CL;
-extern u8 fn_80085eb8(void *, const V4 *, V4 *, R *, int, float);
-extern void fn_80071978(void *, V4 *, float *);
-extern u8 fn_80086d28(void *, V4 *, V4 *, R *, int, float);
+extern u8 HullSet_Sweep(void *, const V4 *, V4 *, R *, int, float);
+extern void Grid_GetHeight(void *, V4 *, float *);
+extern u8 HullSet_SweepVertical(void *, V4 *, V4 *, R *, int, float);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 void fn_80148be4(T *t, const V4 *p, float dt)
 {
@@ -47,7 +47,7 @@ void fn_80148be4(T *t, const V4 *p, float dt)
     {
         ix = (int)(320.0f + p->x);
         iz = (int)(320.0f + p->z);
-        if (fn_80085eb8(&((CL (*)[40])sda_m7538)[ix >> 4][iz >> 4], p, &v, &r, 1, t->x38->x60->x18)) {
+        if (HullSet_Sweep(&((CL (*)[40])sda_m7538)[ix >> 4][iz >> 4], p, &v, &r, 1, t->x38->x60->x18)) {
             t->xb4.x = r.p.x;
             t->xb4.y = r.p.y;
             t->xb4.z = r.p.z;
@@ -70,7 +70,7 @@ void fn_80148be4(T *t, const V4 *p, float dt)
         if (t->xb4.z < -lim) t->xb4.z = -lim;
         else if (t->xb4.z > lim) t->xb4.z = lim;
     }
-    fn_80071978(sda_m7538, &t->xb4, &h);
+    Grid_GetHeight(sda_m7538, &t->xb4, &h);
     w = t->x38->x58->x28;
     if (h + w > t->xb4.y) t->xb4.y = h + w;
     v2.x = 0.0f;
@@ -79,7 +79,7 @@ void fn_80148be4(T *t, const V4 *p, float dt)
     {
         unsigned jx = (int)(320.0f + t->xb4.x);
         unsigned jz = (int)(320.0f + t->xb4.z);
-        if (fn_80086d28(&((CL (*)[40])sda_m7538)[jx >> 4][jz >> 4], &t->xb4, &v2, &r, 3, 0.0f)) {
+        if (HullSet_SweepVertical(&((CL (*)[40])sda_m7538)[jx >> 4][jz >> 4], &t->xb4, &v2, &r, 3, 0.0f)) {
             t->xb4.y = r.p.y + w;
         }
     }

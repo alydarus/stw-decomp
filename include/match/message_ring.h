@@ -16,7 +16,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void fn_8007bad8(const char *format, ...);
+void Debug_Printf(const char *format, ...);
 s32 fn_8007bb7c(void);
 #ifdef __cplusplus
 }
@@ -116,7 +116,7 @@ static inline MsgSlot *MsgRing_Take(MsgRing *ring, s32 type) {
         i++;
         if (i == 10) i = 0;
     } while (i != start);
-    fn_8007bad8(MSG_RING_FULL);
+    Debug_Printf(MSG_RING_FULL);
     fn_8007bb7c();
     return 0;
 }

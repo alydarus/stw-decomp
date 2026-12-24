@@ -7,8 +7,8 @@ typedef struct S8022b634 {
 } S8022b634;
 extern char sda13_m70d8;
 
-M2C_UNK fn_800dc870(s32, s32, s32);
+M2C_UNK CollisionGroups_EnableRange(s32, s32, s32);
 
 void fn_8022b634(S8022b634 *arg0) {
-    fn_800dc870(((s32)&sda13_m70d8), arg0->x70, arg0->x74);
+    CollisionGroups_EnableRange(((s32)&sda13_m70d8), arg0->x70, arg0->x74);
 }

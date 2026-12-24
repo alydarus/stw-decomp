@@ -13,15 +13,15 @@ struct CombatModule : Module {
     virtual ~CombatModule() {}
 };
 /* vtable 0x803317d8, destructor 0x801e5828 */
-struct State_803317D8 {
-    virtual ~State_803317D8();
+struct Charge {
+    virtual ~Charge();
     int x4[6];
     int handle;     /* -1 = none */
 };
 /* vtable 0x8033d730 */
 struct CombatModule_8033D730 : CombatModule {
     char p4[0x7c - 4];
-    State_803317D8 x7c;
+    Charge x7c;
     virtual ~CombatModule_8033D730();
 };
 CombatModule_8033D730::~CombatModule_8033D730() {}

@@ -44,7 +44,7 @@ extern Clock D_80360434;
 extern char D_8038d9e0[];
 void fn_800e0028(void *, Vec4 *, float);
 void fn_8015a14c(int sound, Vec4 *, int);
-void fn_8004fe54(Actor *, int, int);
+void Character_TurnToStone(Actor *, int, int);
 void fn_80284c68(void *, Vec4 *);
 void fn_80284d90(Faller *f, int harm);
 }
@@ -67,7 +67,7 @@ void fn_80284d90(Faller *f, int harm) {
             if (f->pause < 0.0f) f->done = 1;
         }
         if (f->landed && f->done) {
-            fn_8004fe54(f->victim.actor, harm, f->IsGentle());
+            Character_TurnToStone(f->victim.actor, harm, f->IsGentle());
             f->victim.actor = 0;
             f->active = 0;
         } else {

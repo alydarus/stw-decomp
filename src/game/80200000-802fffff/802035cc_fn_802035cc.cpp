@@ -41,8 +41,8 @@ extern int D_80351c88[];
 extern Mtx44 D_803d67d8;
 void WeaponVolume_world_points_single(const int *kind, V4 *out, const Mtx44 *bone);
 void WeaponVolume_world_points(const int *kind, int anim, V4 *out, const Mtx44 *bone);
-void fn_8005ac38(const WeaponKinds *kinds, V4 *out, const Mtx44 *bone);
-void fn_8005ac68(const WeaponKinds *kinds, int anim, V4 *out, const Mtx44 *bone);
+void ShieldVolume_world_points_single(const WeaponKinds *kinds, V4 *out, const Mtx44 *bone);
+void ShieldVolume_world_points(const WeaponKinds *kinds, int anim, V4 *out, const Mtx44 *bone);
 }
 
 static inline Mtx44 *bone_mtx(struct Skeleton *sk, Ch *c, int v)
@@ -86,8 +86,8 @@ extern "C" void fn_802035cc(Weapon *o, f32 *radius, Trail *tr, u8 n)
         struct Skeleton *sk = p->skeleton;
         AnimData *ad = (AnimData *)sk->anim_data[p->anim_id];
         int id = ad->format == 1 ? ad->weapon_points : 8;
-        if (id == 8) fn_8005ac38(&p->weapons, pts, bone_mtx(sk, p, D_80351c88[p->weapons.secondary]));
-        else fn_8005ac68(&p->weapons, id, pts, bone_mtx(sk, p, D_80351c88[id]));
+        if (id == 8) ShieldVolume_world_points_single(&p->weapons, pts, bone_mtx(sk, p, D_80351c88[p->weapons.secondary]));
+        else ShieldVolume_world_points(&p->weapons, id, pts, bone_mtx(sk, p, D_80351c88[id]));
         if (mode == 0) {
             fixed_base = 1;
             v = pts[0];

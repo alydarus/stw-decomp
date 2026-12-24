@@ -25,8 +25,8 @@ struct MI {
 extern "C" char *sda_m7538;
 extern "C" char *sda_m69c0;
 extern "C" float sda_m7528;
-extern "C" char *fn_80071b28(char *, V4 *, V4 *, float *);
-extern "C" u8 fn_80085eb8(char *, V4 *, V4 *, HT *, int, float);
+extern "C" char *Grid_GetHeightAndNormal(char *, V4 *, V4 *, float *);
+extern "C" u8 HullSet_Sweep(char *, V4 *, V4 *, HT *, int, float);
 extern "C" void fn_8021fbc4(char *, void *, void *, C4 *);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -101,7 +101,7 @@ extern "C" bool fn_80247fb4(O *o, int unused, float dt) {
                         pos.y = p->pos.y;
                         pos.z = p->pos.z;
                         pos.w = p->pos.w;
-                        r = fn_80071b28(sda_m7538, &pos, &tmp, &h);
+                        r = Grid_GetHeightAndNormal(sda_m7538, &pos, &tmp, &h);
                         if (pos.y < h) {
                             hit.x = pos.x;
                             hit.y = h + 0.1f;
@@ -112,7 +112,7 @@ extern "C" bool fn_80247fb4(O *o, int unused, float dt) {
                         } else {
                             cp4(&pos, &o->pieces[i].pos);
                             { float vz = p->velocity.z * dt, vy = p->velocity.y * dt, vx = p->velocity.x * dt; d.x = vx; d.y = vy; d.z = vz; }
-                            if (fn_80085eb8(r, &pos, &d, (HT *)&out, 0, 0.0f)) {
+                            if (HullSet_Sweep(r, &pos, &d, (HT *)&out, 0, 0.0f)) {
                                 cw2 = *(u32 *)&o->pieces[i].start_colour;
                                 fn_8021fbc4(sda_m69c0 + 0x198, &out, (void *)out.x10, (C4 *)&cw2);
                                 o->pieces[i].landed = 1;

@@ -48,7 +48,7 @@ typedef struct C { char p[0x58]; Q *x58; } C;
 typedef struct O { char p[0x10]; f32 x10, x14, x18, x1c; C *x20; } O;
 typedef struct P { char p[0xc]; f32 xc, x10; } P;
 extern char D_80358f58[];
-extern P *fn_8005cf7c(void *);
+extern P *ActiveCharacters_GetPlayerStick(void *);
 extern f32 fn_80147d30(f32, f32);
 static inline u8 held4(int i) { u8 r = 0; if (D_80385970[i].x1.b4 && D_80385940[i].x1.b4) r = 1; return r; }
 static inline u8 held5(int i) { u8 r = 0; if (D_80385970[i].x1.b5 && D_80385940[i].x1.b5) r = 1; return r; }
@@ -94,7 +94,7 @@ void fn_8016a394(O *o, V3 t, V4 *out) {
     ny = ny * inv;
     nz = dz * inv;
     mx = -nx;
-    p = fn_8005cf7c(D_80358f58);
+    p = ActiveCharacters_GetPlayerStick(D_80358f58);
     fw = p->xc;
     sd = p->x10;
     up = 0.0f;

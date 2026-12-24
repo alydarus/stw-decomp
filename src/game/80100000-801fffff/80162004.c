@@ -6,7 +6,7 @@ typedef struct E { char p0[0x14]; float x14[1]; float x18; char p1c[0x236 - 0x1c
 typedef struct O { char p0[0x14]; float v14[1]; float x18; char p1c[0x570 - 0x1c]; E **x570; int p574; float *x578; int x57c; int x580; char p584[0x5a0 - 0x584]; float x5a0; } O;
 extern char D_80358f58[];
 extern float fabsf_ptr(float *);
-extern void fn_8005db14(char *, O *, E *, float *, float *, float *);
+extern void Character_SeparatePair(char *, O *, E *, float *, float *, float *);
 extern float sda2_m5c68;
 void fn_80162004(int a, O *o) {
     float f;
@@ -25,7 +25,7 @@ void fn_80162004(int a, O *o) {
         if (e->f236.b2) {
             d = o->x18 - e->x18;
             if (!(fabsf_ptr(&d) > sda2_m5c68 + o->x5a0))
-                fn_8005db14(D_80358f58, o, e, &f, o->v14, e->x14);
+                Character_SeparatePair(D_80358f58, o, e, &f, o->v14, e->x14);
         }
     }
 }

@@ -2,7 +2,7 @@
  * Static initialiser of this unit. The shared-header statics as in __sinit_b_80012ae8_cpp: two halfwords in small
  * data (r13-0x6b08 = 0x7fff, r13-0x6b04 = 0x4000), a 4x4 matrix (identity with m[3][1] = -2000) at 0x803c60d8 and
  * five RGB5A1 colours after it (+0x40). This unit adds the object D_803c6124 (+0x4c; the clean contexts of 80024138
- * and 80025f8c pass it as `char *` to fn_8018a99c and fn_8018a870). The unit's functions read five pointers at +0x0
+ * and 80025f8c pass it as `char *` to WeaponTrails_StopTemporary and WeaponTrails_Stop). The unit's functions read five pointers at +0x0
  * (each with fields +0x50c/+0x518), five flags at +0x14 and a byte at +0x19, which the initialiser clears at 8018ab48.
  * Linkage as in the published 80156364: the two halfwords are written here (sth at 8018aaec/f0), so they are static; the
  * matrix (read by 80189ac8 at 80189bac) and D_803c6124 (read by 80023018, 80025f8c, 80239b0c and others) are not.

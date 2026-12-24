@@ -15,10 +15,10 @@ struct V { float x, y, z, w; };
 extern "C" {
 struct Plasma { char data[0x750]; };
 extern Plasma D_803d6c24[];
-int fn_801eda30(PowerState *, int);
+int PowerState_add_rage(PowerState *, int);
 void fn_80201118(Plasma *, AIChar *, int);
-void Activities_StartImpactInAirFrontOnGround(AIActivity *, AIChar *, int);
-int fn_800468e0(AIChar *, int, int, int);
+void Activities_StartPowerRecharge(AIActivity *, AIChar *, int);
+int Character_ApplyDamage(AIChar *, int, int, int);
 void fn_80020ddc(AIActivity *, V *);
 void fn_80020d5c(AIActivity *, AIChar *, int, int);
 void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast);
@@ -74,19 +74,19 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         pb->w = pa->w; /* ORIGINAL READS UNSET VALUE: a.w is never set, copied in the stack stores 801e1268-801e129c / 801e1304-801e1334 (DOL 801e1268; fix for PC port) */
         d = lenSq(pb);
         if (d < 4.0f) {
-            if (host->power) fn_801eda30(host->power, 0x32);
+            if (host->power) PowerState_add_rage(host->power, 0x32);
             host = m->base.tactical.base.host;
             host->activity.flags.b1 = 1;
             host->activity.flags.b4 = 1;
             host->activity.flags2.b3 = 1;
             fn_80201118(&D_803d6c24[1], m->base.tactical.base.host, 0xb4);
-            Activities_StartImpactInAirFrontOnGround(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 0);
+            Activities_StartPowerRecharge(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 0);
         }
     } else {
         host->activity.flags.b1 = 1;
         host->activity.flags.b4 = 1;
         host->activity.flags2.b3 = 1;
-        fn_800468e0(m->base.tactical.base.host, 0x32, 0, 1);
+        Character_ApplyDamage(m->base.tactical.base.host, 0x32, 0, 1);
         if (goal) fn_80020ddc(&m->base.tactical.base.host->activity, goal->vf098());
         else fn_80020d5c(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 0xf, 0);
     }

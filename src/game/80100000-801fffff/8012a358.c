@@ -7,7 +7,7 @@
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/B/ringm.h"
-#define RING_POSTN(MGR, TYPE, MSG, SLOT)     r_->pending |= (TYPE); i_ = r_->write; st_ = i_;     do { (SLOT) = &r_->slot[i_];         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; }         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_);     fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL;     done_##SLOT:
+#define RING_POSTN(MGR, TYPE, MSG, SLOT)     r_->pending |= (TYPE); i_ = r_->write; st_ = i_;     do { (SLOT) = &r_->slot[i_];         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; }         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_);     Debug_Printf(MSG); fn_8007bb7c(); (SLOT) = NULL;     done_##SLOT:
 #define CANCEL(MGR, TYPE)         if ((MGR)->ring.pending & (TYPE)) {             for (; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_];                 if (t_->isfree == 0 && t_->type == (TYPE)) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } } }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fab8c
    (a pointer table of the same 18 names survived, at 0x80325728) */

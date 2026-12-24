@@ -26,7 +26,7 @@ static const char *operator_names[10] = { "<", ">", "=", "<=", ">=", "!=", "+", 
 
 extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void fn_80268d78(void *p);
-extern "C" void fn_8007bad8(const char *fmt, ...);
+extern "C" void Debug_Printf(const char *fmt, ...);
 
 inline void *operator new(unsigned long size) { return fn_80268b30(size, D_8033d540, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_8033d540, "GC_HW2_Release_Prefix.h", 0x38, 4); }
@@ -102,7 +102,7 @@ T_80447ecc::T_80447ecc() {
     x22c = new Frame;
     x210 = (u8 *)fn_80268b30(0, D_8033d540, "replayable_controller.cpp", 0xc1, 0x40);
     x21c = (u8 *)fn_80268b30(0, D_8033d540, "replayable_controller.cpp", 0xc2, 0x40);
-    fn_8007bad8("\nReplay system: allocating replay buffer of %d bytes and validation buffer of %d bytes\n\n", 0, 0);
+    Debug_Printf("\nReplay system: allocating replay buffer of %d bytes and validation buffer of %d bytes\n\n", 0, 0);
 }
 
 static U16Obj sda_m6398(0x7fff);

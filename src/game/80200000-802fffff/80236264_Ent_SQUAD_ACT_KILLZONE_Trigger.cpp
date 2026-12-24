@@ -14,21 +14,21 @@ struct Ent {
 };
 
 extern u32 D_8038ca98[];
-extern "C" u8 FUN_800669d8(Ent *e);
-extern "C" int fn_800ab310(u32 *t, int g, int k);
-extern "C" int fn_800ab230(u32 *t, u8 a, u8 b);
+extern "C" u8 Entity_is_enabled(Ent *e);
+extern "C" int Alliance_GetGroupForType(u32 *t, int g, int k);
+extern "C" int Alliance_GetDefaultRelation(u32 *t, u8 a, u8 b);
 extern "C" int fn_800ab3ac(u32 *t, int v);
-extern "C" void fn_800ab3c0(u32 *t, u8 a, u8 b, u8 m);
+extern "C" void Alliance_SetRelation(u32 *t, u8 a, u8 b, u8 m);
 
 extern "C" void Ent_TYPE_45_Trigger(Ent *self, u32 on) {
-    if (FUN_800669d8(self) && on) {
+    if (Entity_is_enabled(self) && on) {
         for (u32 otherGroupId = 1; otherGroupId < 0x12; otherGroupId++) {
-            u8 group = fn_800ab310(D_8038ca98, self->group, 0x55);
-            u8 otherGroup = fn_800ab310(D_8038ca98, otherGroupId, 0x55);
-            u8 relation = fn_800ab230(D_8038ca98, group, otherGroup);
+            u8 group = Alliance_GetGroupForType(D_8038ca98, self->group, 0x55);
+            u8 otherGroup = Alliance_GetGroupForType(D_8038ca98, otherGroupId, 0x55);
+            u8 relation = Alliance_GetDefaultRelation(D_8038ca98, group, otherGroup);
             if (self->relationOverride[otherGroupId])
                 relation = fn_800ab3ac(D_8038ca98, self->relationOverride[otherGroupId]);
-            fn_800ab3c0(D_8038ca98, group, otherGroup, relation);
+            Alliance_SetRelation(D_8038ca98, group, otherGroup, relation);
         }
     }
 }

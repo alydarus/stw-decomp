@@ -14,10 +14,10 @@ struct Activity {    /* destructor 0x80022bbc */
     virtual void AnimEnded();
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-extern "C" void fn_8004965c(Character *, int);
+extern "C" void Character_SetAllianceGroupIfAlive(Character *, int);
 extern "C" void fn_801c8784(Activity *a) {
     Character *owner = a->owner;
     u8 hurt = 0;    /* the same test as in the constructor 0x801c7ef0, which calls this function */
     if (owner->flags233.b6 && !owner->flags233.b4) hurt = 1;
-    if (hurt) fn_8004965c(owner, 21);
+    if (hurt) Character_SetAllianceGroupIfAlive(owner, 21);
 }

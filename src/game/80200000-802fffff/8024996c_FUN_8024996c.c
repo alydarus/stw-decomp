@@ -13,7 +13,7 @@ typedef struct {
 void fn_8024a034(void);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void (*)(void));
-void fn_80199f24(char *);
+void SpriteStore_Free(char *);
 void fn_8024996c(Pool *pool) {
     if (pool->items != 0) {
         __destroy_new_array(pool->items, fn_8024a034);
@@ -23,5 +23,5 @@ void fn_8024996c(Pool *pool) {
         fn_80268d78(pool->active);
         pool->active = 0;
     }
-    fn_80199f24(pool->store);
+    SpriteStore_Free(pool->store);
 }

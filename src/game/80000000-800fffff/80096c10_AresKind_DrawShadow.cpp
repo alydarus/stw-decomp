@@ -28,7 +28,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 struct Mesh { char p0[0x218]; };    /* 0x8020c844 loads one from a .sam file */
-extern "C" int fn_800479a0(Character *, f32 *matrix, u8 *near);
+extern "C" int Character_GetShadowMatrix(Character *, f32 *matrix, u8 *near);
 extern "C" void fn_8020b12c(Mesh *, void *bone_matrices, f32 *matrix);
 struct AresKind : CharacterKind {    /* vtable 0x8031B238 */
     char p54[0x878];
@@ -47,7 +47,7 @@ void AresKind::DrawShadow() {
         for (i = 0; i < 5; i++) {
             c = character[i];
             if (c && c->flags233.b2) {
-                if ((u8)fn_800479a0(c, matrix, &near)) fn_8020b12c(&shadow, c->bone_matrices, matrix);
+                if ((u8)Character_GetShadowMatrix(c, matrix, &near)) fn_8020b12c(&shadow, c->bone_matrices, matrix);
             }
         }
     }

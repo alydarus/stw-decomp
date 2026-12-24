@@ -6,8 +6,8 @@ typedef struct Sys {
     u8 pad0[0x10];
     u8 x10[1];
 } Sys;
-void fn_80199f00(u8 *);
+void SpriteStore_QueuePages(u8 *);
 
 void fn_802935a4(Sys *s) {
-    fn_80199f00(s->x10);
+    SpriteStore_QueuePages(s->x10);
 }

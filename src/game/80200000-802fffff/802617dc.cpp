@@ -21,8 +21,8 @@ typedef struct O {
 } O;
 extern "C" u8 Move__9WaveModelFP4Vec3Ucff(E20 *, V4 *, u8, f32, f32);
 extern "C" u8 fn_802614d4(E24 *, V4 *, char *, u8, f32, f32);
-extern "C" void fn_8019a768(char *, H *);
-extern "C" void fn_8019a710(char *, H *);
+extern "C" void PageTable_RemoveUse(char *, H *);
+extern "C" void PageTable_AddUse(char *, H *);
 extern "C" void fn_80260870(E20 *, V3 *, char *, void *);
 extern "C" void fn_80260964(E24 *, V3 *, void *);
 /* d = a - b; w is left unset */
@@ -68,7 +68,7 @@ extern "C" u8 fn_802617dc(O *o, u8 flag, f32 f) {
                     e->x6 = 0;
                     e->x0->x0[e->x0->x6].id = -1;
                     o->x4--;
-                    fn_8019a768(o->xc8 + 0xc, o->x20.at(i).x0);
+                    PageTable_RemoveUse(o->xc8 + 0xc, o->x20.at(i).x0);
                 }
             }
         }
@@ -85,7 +85,7 @@ extern "C" u8 fn_802617dc(O *o, u8 flag, f32 f) {
                     e->x6 = 0;
                     e->x0->x0[e->x0->x6].id = -1;
                     o->x6--;
-                    fn_8019a768(o->xc8 + 0xc, o->xa0.at(i).x0);
+                    PageTable_RemoveUse(o->xc8 + 0xc, o->xa0.at(i).x0);
                 }
             }
         }
@@ -96,13 +96,13 @@ extern "C" u8 fn_802617dc(O *o, u8 flag, f32 f) {
         if (o->x4 < 4 && !(e = &o->x20.at(o->x8))->x6) {
             fn_80260870(e, &o->x10, o->xcc, o->xd0);
             o->x4++;
-            fn_8019a710(o->xc8 + 0xc, o->x20.at(o->x8).x0);
+            PageTable_AddUse(o->xc8 + 0xc, o->x20.at(o->x8).x0);
             if (++o->x8 >= 4) o->x8 = 0;
         }
         if (o->x6 < 1 && !(g = &o->xa0.at(o->xa))->x6) {
             fn_80260964(g, &o->x10, o->xd0);
             o->x6++;
-            fn_8019a710(o->xc8 + 0xc, o->xa0.at(o->xa).x0);
+            PageTable_AddUse(o->xc8 + 0xc, o->xa0.at(o->xa).x0);
             if (++o->xa >= 1) o->xa = 0;
         }
     }

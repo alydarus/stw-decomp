@@ -43,10 +43,10 @@ struct Character {
 struct Turn;
 extern "C" {
 extern int sda_m7030;
-void fn_80048c18(Character *, int action, Point *to, float speed);    /* starts a move */
+void Character_StartMoveByAct(Character *, int action, Point *to, float speed);    /* starts a move */
 int fn_800ecf7c(int *, Character *, Point *to, int far, float speed);  /* 1 arrived, 2 lost */
 void fn_8001e79c(struct TurnState *, int);
-void fn_8001fe58(struct TurnState *, float heading, int);
+void Activities_StartSteerBase_v2(struct TurnState *, float heading, int);
 float fabsf_ptr(float *);    /* absolute value */
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
@@ -99,11 +99,11 @@ u8 WalkTo::Step(Point *to, int how, float heading, float near, float far) {
         if (now != 0x10 && distance <= 4.0f) {
             c = who;
             c->CheckGoal(to);
-            fn_80048c18(c, 0xe, to, speed);
+            Character_StartMoveByAct(c, 0xe, to, speed);
         } else {
             c = who;
             c->CheckGoal(to);
-            fn_80048c18(c, 0x10, to, speed);
+            Character_StartMoveByAct(c, 0x10, to, speed);
         }
         state = WALKING;
     }
@@ -115,7 +115,7 @@ u8 WalkTo::Step(Point *to, int how, float heading, float near, float far) {
     if (state == TURN) {
         c = who;
         if (heading > 9999.0f) fn_8001e79c(&c->turn, -1);
-        else if (c->turn.turned) fn_8001fe58(&c->turn, heading, how);
+        else if (c->turn.turned) Activities_StartSteerBase_v2(&c->turn, heading, how);
         state = TURNING;
     }
     if (state == TURNING) {

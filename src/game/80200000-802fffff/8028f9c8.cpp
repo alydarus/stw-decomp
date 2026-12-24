@@ -81,9 +81,9 @@ extern C4 sda2_m2988;
 extern "C" float Rng_float(int *);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" void fn_801973b4(int, V4 *);
-extern "C" u8 fn_801ab124(int, const char *);
-extern "C" void fn_80195818(int, const Q *, int, V4 *, short, C3);
+extern "C" void SpriteEffectsManager_StartDust_801973b4(int, V4 *);
+extern "C" u8 Effects_IsNearCamera(int, const char *);
+extern "C" void SpriteEffectsManager_StartBloodgush_80195818(int, const Q *, int, V4 *, short, C3);
 extern "C" const N8 *Table_get_word(char *, int);
 static inline int rnd(float n) {
 return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
@@ -109,7 +109,7 @@ d->a = s->a;
 static inline void setxc(E *e, C4 c) {
 cp(&e->xc, &c);
 }
-static inline void hit(const Q *q, int idx, V4 *d, C3 c) { if (fn_801ab124(sda_m69c0, q->x14)) fn_80195818(sda_m6a54, q, idx, d, 8, c); }
+static inline void hit(const Q *q, int idx, V4 *d, C3 c) { if (Effects_IsNearCamera(sda_m69c0, q->x14)) SpriteEffectsManager_StartBloodgush_80195818(sda_m6a54, q, idx, d, 8, c); }
 static inline float Rand(float hi) { return Rng_float(&sda_m6630) * hi; }
 #define rr(lo, hi) (((hi) - (lo)) * rf() + (lo))
 static inline u8 boneq(const Q *q, int v) { u8 idx; s8 c; if (q->x188 == 0) return 0; c = v; idx = c; if (c < 0x23) idx = q->x188->x624[c]; if (idx >= q->x188->x4) idx = q->x188->x624[0]; return idx; }
@@ -146,7 +146,7 @@ extern "C" void fn_8028f9c8(O *o, const Q *q, int idx, float a) {
     v.y = m.m[7];
     v.z = m.m[11];
     v.w = w;
-    fn_801973b4(sda_m6a54, &v);
+    SpriteEffectsManager_StartDust_801973b4(sda_m6a54, &v);
     ang = 0.0f;
     cnt = 0;
     for (int r = 0; r < 1; r++) {

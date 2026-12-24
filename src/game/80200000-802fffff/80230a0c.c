@@ -51,11 +51,11 @@ typedef struct
 } N;
 extern double sin(double);
 extern double cos(double);
-extern void fn_8018383c(int, char *, int);
+extern void Sound_BuildEffectList(int, char *, int);
 extern void fn_8015f5c4(char *, int);
-extern int fn_800d9fe0(char *, int, int, int, void *, int, M44 *);
+extern int RigidBodies_Create(char *, int, int, int, void *, int, M44 *);
 extern void *fn_80268b30(unsigned, char *, char *, int, int);
-extern N *__ct__10E_8003306cFPC2V4fi(void *, V4 *, f32, O *);
+extern N *__ct__15Order_PullLeverFPC2V4fi(void *, V4 *, f32, O *);
 extern char D_8038d280[];
 extern char D_8033bbc0[];
 extern char D_80309a18[];
@@ -98,16 +98,16 @@ void fn_80230a0c(O *o)
       pc[i] += o->x40 * pd[i];
     }
   }
-  fn_8018383c(o->x74, o->x90, 0);
+  Sound_BuildEffectList(o->x74, o->x90, 0);
   fn_8015f5c4(o->x90, o->x74);
   {
     int k = o->xc;
     void *b = o;
     if (o) b = o->base;
-    o->x78 = fn_800d9fe0(D_8038d280, o->x30, o->x34, 4, b, k, &m);
+    o->x78 = RigidBodies_Create(D_8038d280, o->x30, o->x34, 4, b, k, &m);
   }
   if (o->x68)
-    o->x84 = fn_800d9fe0(D_8038d280, o->x6c, o->x70, 4, 0, o->xc, &m);
+    o->x84 = RigidBodies_Create(D_8038d280, o->x6c, o->x70, 4, 0, o->xc, &m);
   {
     f32 x = o->x48;
     f32 y = o->x4c;
@@ -130,7 +130,7 @@ void fn_80230a0c(O *o)
   }
   {
     void *r = fn_80268b30(0x90, D_8033bbc0, D_80309a18 + 0x172, 0x33, 4);
-    if (r) r = __ct__10E_8003306cFPC2V4fi(r, &p, o->x54, o);
+    if (r) r = __ct__15Order_PullLeverFPC2V4fi(r, &p, o->x54, o);
     o->x28 = r;
   }
   ((N *)o->x28)->x14 = o;

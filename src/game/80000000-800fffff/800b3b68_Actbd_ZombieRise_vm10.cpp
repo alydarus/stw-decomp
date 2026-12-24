@@ -1,17 +1,22 @@
 /* 800b3b68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimEnded__19Activity_ZombieRiseFv */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
+struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+struct Vec4 { f32 x, y, z, w; };
 struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
-struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
-extern "C" void fn_8007b3ec(AnimPlayer *);
-extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
+struct AnimSet { char p0[0xc]; AnimEntry *entries[388]; };
+struct AnimPlayer {
+    char p0[0xa8]; AnimSet *set; char pac[8];
+    int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
+};
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 /* a stream of the sound system and the link of the object that started a sound on it */
 struct Link;
@@ -24,7 +29,7 @@ struct Stream {
     u32 id;
 };
 extern "C" u8 fn_80264810(Stream *);
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Link {
     u32 id;
     u32 kind;    /* 0: none */
@@ -46,22 +51,39 @@ struct Link {
         return alive;
     }
 };
-/* functions of this file on the shared Character */
-struct CharacterFns : Character {
+struct Character {
+    char p0[0x14];
+    Vec4 pos;
+    char p24[0x20]; u8 x44; char p45[0xb]; f32 yaw; char p54[0x68];
+    Bits *progress; char pc0[4]; int char_type; char pc8[0x18];
+    AnimPlayer anim; char p1b4[0x10];
+    u8 yawChanged; char p1c5[0x43]; Vec4 moveGoal; char p218[0x1b];
+    Bits flags233, flags234, flags235, flags236; char p237[2]; Bits flags239, flags23a; char p23b[0xcd];
+    Bits flags308; char p309[3]; Bits state30c; char p30d[0xd]; s16 health_hp; char p31c[0x30];
+    int health_mode; char p350[0x27c]; int x5cc; Bits flags5d0;
     void Play(int id, f32 speed, bool loop) {
-        if (anim.flags.b0) fn_8007b3ec(&anim);
-        anim.clip_id = id;
+        if (anim.flags.b7) ActorAnimView_CaptureBlendPose(&anim);
+        anim.id = id;
         anim.time = 0.0f;
         anim.speed = speed;
         anim.frame = (int)(anim.time / 0.05f);
-        anim.flags.b0 = loop;
+        anim.flags.b7 = loop;
         if (loop) {
-            anim.loop_start = anim.time;
-            anim.loop_end_frame = anim.frame + 2;
-            anim.loop_length = FrameTime(anim.loop_end_frame) - anim.loop_start;
+            anim.loopStart = anim.time;
+            anim.loopEndFrame = anim.frame + 2;
+            anim.loopEnd = FrameTime(anim.loopEndFrame) - anim.loopStart;
         }
-        FUN_800abb38(&anim, &anim);
+        MatrixBlock_StartClip(&anim, &anim);
     }
+};
+struct Activity {    /* destructor 0x80022bbc */
+    Bits flags; u8 x1[3];
+    Character *owner;
+    int id;
+    virtual ~Activity();
+    virtual void Update();
+    virtual void AnimEnded();
+    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
 struct Activity_ZombieRise : Activity {    /* vtable 0x8031C0DC */
     int x10;
@@ -70,10 +92,10 @@ struct Activity_ZombieRise : Activity {    /* vtable 0x8031C0DC */
     virtual void AnimEnded();
 };
 void Activity_ZombieRise::AnimEnded() {
-    ((CharacterFns *)owner)->Play(0, 1.0f, true);
-    byte().hi.b2 = 1;
-    byte().hi.b1 = 1;
-    owner->flags236.b2 = 1;
-    owner->flags236.b5 = 0;
-    owner->flags234.b1 = 0;
+    owner->Play(0, 1.0f, true);
+    flags.b5 = 1;
+    flags.b6 = 1;
+    owner->flags236.b5 = 1;
+    owner->flags236.b2 = 0;
+    owner->flags234.b6 = 0;
 }

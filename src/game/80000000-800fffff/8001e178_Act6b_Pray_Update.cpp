@@ -33,8 +33,8 @@ struct Playback {
     char p1b1[3];
 };
 extern "C" {
-void fn_8007b3ec(Playback *a);
-void FUN_800abb38(Playback *a, const Playback *b);
+void ActorAnimView_CaptureBlendPose(Playback *a);
+void MatrixBlock_StartClip(Playback *a, const Playback *b);
 double atan2(double y, double x);
 extern FrameTime D_80360434;
 }
@@ -53,7 +53,7 @@ struct Ch {
 
     void play(int id, f32 at)
     {
-        if (playback.looping) fn_8007b3ec(&playback);
+        if (playback.looping) ActorAnimView_CaptureBlendPose(&playback);
         playback.anim_id = id;
         playback.time = at;
         playback.speed = 1.0f;
@@ -63,7 +63,7 @@ struct Ch {
         playback.end_frame = playback.frame + 2;
         f32 end = 0.05f * (f32)playback.end_frame;
         playback.length = end - playback.start;
-        FUN_800abb38(&playback, &playback);
+        MatrixBlock_StartClip(&playback, &playback);
     }
 };
 

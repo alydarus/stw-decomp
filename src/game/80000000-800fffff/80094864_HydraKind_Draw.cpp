@@ -6,13 +6,22 @@
    bone_matrices, flags233: character_generated.h. fade: 800e21d8 works on this object. */
 //CPP
 #include "match/ctx.h"
-#include "include/shared/character.h"
-/* notes on members, from the copy that stood here:
- * Character +0xe40 800e21d8
- */
+struct Flags8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Matrix44;
 struct Fade { char p0[4]; };
-struct OwnCharacterList {
+struct Character {    /* include/include/character_generated.h */
+    char p0[0x18c];
+    Matrix44 *bone_matrices;
+    char p190[0xa3];
+    Flags8 flags233;
+    char p234[0x6];
+    Flags8 flags23a;
+    char p23b[0x3cd];
+    Character *next;
+    char p60c[0x834];
+    Fade fade;    /* 800e21d8 */
+};
+struct CharacterList {
     Character *first, *last;
     u32 count;
 };
@@ -35,8 +44,8 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" {
-void fn_800845c0(TextureSet *, int index);
-void fn_800e1fa8(Fade *, int);
+void TextureSet_Bind(TextureSet *, int index);
+void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void *fn_80268b30(int size, const char *file, const char *prefix, int line, int);
 void *__ct__10D_8014904cFv(void *);
@@ -70,7 +79,7 @@ static const char *earlierText[7] = {
 };
 
 struct HydraKind : CharacterKind {
-    OwnCharacterList list;
+    CharacterList list;
     SkinnedMesh mesh;
     int type;
     void Draw();    /* vtable slot +0x54 */
@@ -82,9 +91,9 @@ void HydraKind::Draw() {
         u8 anyStone = 0;
         /* one texture after the other, so that each is bound once */
         for (int k = 0; k < 5; k++) {
-            for (c = list.first; c; c = c->next_free) {
-                if (c->flags233.b5) {
-                    if (!c->flags23a.b6) {
+            for (c = list.first; c; c = c->next) {
+                if (c->flags233.b2) {
+                    if (!c->flags23a.b1) {
                         if (!sda_m6ee8) {
                             void *p = fn_80268b30(0x358, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (p) p = __ct__10D_8014904cFv(p);
@@ -94,11 +103,11 @@ void HydraKind::Draw() {
                         if (k == (s8)fn_8014af84(sda_m6ee8, c)) {
                             if (!bound[k]) {
                                 TextureRef *t = sda_m72f0[k].texture;
-                                if (t) fn_800845c0(t->set, t->index);
+                                if (t) TextureSet_Bind(t->set, t->index);
                                 bound[k] = 1;
                             }
-                            fn_800e1fa8(&(*(Fade *)&c->highlights), 0);
-                            fn_8020a9b8(&mesh, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                            CharacterLighting_Apply(&c->fade, 0);
+                            fn_8020a9b8(&mesh, c->bone_matrices, 1, 0);
                         }
                     } else {
                         anyStone = 1;
@@ -108,11 +117,11 @@ void HydraKind::Draw() {
         }
         if (anyStone) {
             TextureRef *t = sda_m72d8->texture;
-            if (t) fn_800845c0(t->set, t->index);
-            for (c = list.first; c; c = c->next_free) {
-                if (c->flags233.b5 && c->flags23a.b6) {
-                    fn_800e1fa8(&(*(Fade *)&c->highlights), 0);
-                    fn_8020a9b8(&mesh, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+            if (t) TextureSet_Bind(t->set, t->index);
+            for (c = list.first; c; c = c->next) {
+                if (c->flags233.b2 && c->flags23a.b1) {
+                    CharacterLighting_Apply(&c->fade, 0);
+                    fn_8020a9b8(&mesh, c->bone_matrices, 1, 0);
                 }
             }
         }

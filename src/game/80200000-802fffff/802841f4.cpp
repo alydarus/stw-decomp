@@ -14,23 +14,23 @@ struct O {
 struct T { unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4; unsigned short pad; O *o; char pad8[9]; s8 b11; char pad12[2]; f32 v14; };
 extern char D_803d6c24[];
 extern "C" {
-void fn_8007b3ec(Tm *);
-void FUN_800abb38(Tm *, Tm *);
+void ActorAnimView_CaptureBlendPose(Tm *);
+void MatrixBlock_StartClip(Tm *, Tm *);
 void fn_80284404(T *);
-void fn_801edaac(void *, int);
+void PowerState_spend_rage(void *, int);
 void *fn_802847b0(T *, f32);
-void fn_80052efc(void *, O *);
+void Character_TakePowerAttackHit(void *, O *);
 void fn_80201488(void *, void *, f32);
 void fn_802013c4(void *);
 }
 static inline void playAt(O *o, int st, float t) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->animTime = t;
     o->animSpeed = 0.0f;
     o->n = (int)(o->animTime / 0.05f);
     o->f1b0.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 extern "C" void fn_802841f4(T *t) {
     E *e = t->o->tab->a[t->o->state];
@@ -44,7 +44,7 @@ extern "C" void fn_802841f4(T *t) {
             o = t->o;
             playAt(o, o->state, o->animTime);
             t->f = 1;
-            fn_801edaac(t->o->vc0, 100);
+            PowerState_spend_rage(t->o->vc0, 100);
         }
         break;
     case 1:
@@ -54,7 +54,7 @@ extern "C" void fn_802841f4(T *t) {
             if (t->b11 <= 0) {
                 void *r = fn_802847b0(t, t->v14 * t->v14);
                 if (r) {
-                    fn_80052efc(r, t->o);
+                    Character_TakePowerAttackHit(r, t->o);
                     fn_80201488(D_803d6c24, r, t->v14);
                     cnt = 0;
                 } else {

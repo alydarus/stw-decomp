@@ -10,18 +10,18 @@ typedef struct {
 } O;
 extern void *sda_m6a54;
 extern void fn_80193f64(void *, int, int, float);
-extern u8 neg_minus_one(void *, int);
-extern void fn_80194278(void *, int *);
-extern int fn_80195a78(void *, V4 *, int);
-extern int fn_80195b74(void *, V3 *, int);
-extern int fn_80195c74(void *, V3 *, int);
-extern int fn_80195d74(void *, V3 *, V4 *);
-extern int fn_80195e74(void *, V3 *, V4 *);
-extern int fn_80195f74(void *, V3 *, V4 *);
-extern int fn_80196074(void *, V3 *, V4 *);
-extern int fn_80196174(void *, V3 *, int);
-extern int fn_80196274(void *, V3 *, int);
-extern int fn_8019657c(void *, V3 *, int);
+extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
+extern void SpriteEffectsManager_ClearHandle(void *, int *);
+extern int SpriteEffectsManager_StartAresFireAt(void *, V4 *, int);
+extern int SpriteEffectsManager_StartFireKind3(void *, V3 *, int);
+extern int SpriteEffectsManager_StartFireKind4(void *, V3 *, int);
+extern int SpriteEffectsManager_StartFireKind6(void *, V3 *, V4 *);
+extern int SpriteEffectsManager_StartFireKind7(void *, V3 *, V4 *);
+extern int SpriteEffectsManager_StartFireKind8(void *, V3 *, V4 *);
+extern int SpriteEffectsManager_StartFireKind9(void *, V3 *, V4 *);
+extern int SpriteEffectsManager_StartFireKind1(void *, V3 *, int);
+extern int SpriteEffectsManager_StartFireKind2(void *, V3 *, int);
+extern int SpriteEffectsManager_StartFireKind0(void *, V3 *, int);
 extern double cos(double);
 extern double sin(double);
 static inline void s3f_(float *v, float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
@@ -46,26 +46,26 @@ u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
     for (i = 0; i < 10; i++) {
         o->v[i].x = 0.0f; o->v[i].y = 0.0f; o->v[i].z = 0.0f; o->v[i].w = r;
     }
-    for (i = 0; i < 10; i++) fn_80194278(sda_m6a54, (int *)((char *)o->xb0 + i * 4));
+    for (i = 0; i < 10; i++) SpriteEffectsManager_ClearHandle(sda_m6a54, (int *)((char *)o->xb0 + i * 4));
     switch (type) {
     case 0:
-        o->xb0[0] = fn_8019657c(sda_m6a54, pos, k);
+        o->xb0[0] = SpriteEffectsManager_StartFireKind0(sda_m6a54, pos, k);
         break;
     case 1:
-        o->xb0[0] = fn_80196174(sda_m6a54, pos, k);
+        o->xb0[0] = SpriteEffectsManager_StartFireKind1(sda_m6a54, pos, k);
         break;
     case 2:
-        o->xb0[0] = fn_80196274(sda_m6a54, pos, k);
+        o->xb0[0] = SpriteEffectsManager_StartFireKind2(sda_m6a54, pos, k);
         break;
     case 3:
-        o->xb0[0] = fn_80195c74(sda_m6a54, pos, k);
-        if (neg_minus_one(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
+        o->xb0[0] = SpriteEffectsManager_StartFireKind4(sda_m6a54, pos, k);
+        if (SpriteEffectsManager_IsValidHandle(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
         break;
     case 5:
-        o->xb0[0] = fn_80195d74(sda_m6a54, pos, &o->v[0]);
-        o->xb0[1] = fn_80195e74(sda_m6a54, pos, &o->v[1]);
-        o->xb0[2] = fn_80195f74(sda_m6a54, pos, &o->v[2]);
-        o->xb0[3] = fn_80196074(sda_m6a54, pos, &o->v[3]);
+        o->xb0[0] = SpriteEffectsManager_StartFireKind6(sda_m6a54, pos, &o->v[0]);
+        o->xb0[1] = SpriteEffectsManager_StartFireKind7(sda_m6a54, pos, &o->v[1]);
+        o->xb0[2] = SpriteEffectsManager_StartFireKind8(sda_m6a54, pos, &o->v[2]);
+        o->xb0[3] = SpriteEffectsManager_StartFireKind9(sda_m6a54, pos, &o->v[3]);
         break;
     case 6: {
         {
@@ -76,8 +76,8 @@ u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
             rot(pt, a);
             s3f_(&o->v[0].x, pos->x + t.x, pos->y + t.y, pos->z + t.z);
             o->v[0].w = w;
-            o->xb0[0] = fn_80195a78(sda_m6a54, &o->v[0], 0);
-            if (neg_minus_one(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
+            o->xb0[0] = SpriteEffectsManager_StartAresFireAt(sda_m6a54, &o->v[0], 0);
+            if (SpriteEffectsManager_IsValidHandle(sda_m6a54, o->xb0[0])) fn_80193f64(sda_m6a54, o->xb0[0], 0x28, 2.5f);
         }
         {
             V4 t; V3 *pt;
@@ -87,15 +87,15 @@ u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
             rot(pt, a);
             s3f_(&o->v[1].x, pos->x + t.x, pos->y + t.y, pos->z + t.z);
             o->v[1].w = w;
-            o->xb0[1] = fn_80195a78(sda_m6a54, &o->v[1], 0);
-            if (neg_minus_one(sda_m6a54, o->xb0[1])) fn_80193f64(sda_m6a54, o->xb0[1], 0x28, 2.5f);
+            o->xb0[1] = SpriteEffectsManager_StartAresFireAt(sda_m6a54, &o->v[1], 0);
+            if (SpriteEffectsManager_IsValidHandle(sda_m6a54, o->xb0[1])) fn_80193f64(sda_m6a54, o->xb0[1], 0x28, 2.5f);
         }
         break;
     }
     case 7:
-        o->xb0[0] = fn_80195b74(sda_m6a54, pos, k);
+        o->xb0[0] = SpriteEffectsManager_StartFireKind3(sda_m6a54, pos, k);
         break;
     }
-    for (o->xac = 0; neg_minus_one(sda_m6a54, *(int *)((char *)o->xb0 + o->xac * 4)); o->xac++) {}
-    return neg_minus_one(sda_m6a54, o->xb0[0]);
+    for (o->xac = 0; SpriteEffectsManager_IsValidHandle(sda_m6a54, *(int *)((char *)o->xb0 + o->xac * 4)); o->xac++) {}
+    return SpriteEffectsManager_IsValidHandle(sda_m6a54, o->xb0[0]);
 }

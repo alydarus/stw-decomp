@@ -220,7 +220,7 @@ typedef struct Script {
 extern const char *D_8032327c[4];    /* operatorName */
 
 String *chunkidx(const StringList *words, unsigned int index);
-unsigned int fn_800f6cf4(const StringList *words);    /* number of words */
+unsigned int StringList_Count(const StringList *words);    /* number of words */
 unsigned char fn_801067fc(const StringList *words, unsigned int count);    /* has at least count words */
 unsigned char fn_80124890(const String *word, const char *text);    /* equal */
 unsigned char fn_80124820(const String *word, const char *text);    /* different */
@@ -229,7 +229,7 @@ void fn_80124734(char *dst, const unsigned short *src);
 const unsigned short *fn_80008ab0(const String *word);
 void fn_800088c0(unsigned short *out, const String *word, int index);    /* one character */
 void *__ct__10UNI_STRINGFRC10UNI_STRING(void *copy, const String *word);
-void fn_80007fb4(void *string, int freeIt);
+void WString_dtor(void *string, int freeIt);
 int fn_80112164(const void *string);    /* number of the comparison sign */
 
 Widget **fn_8011fab4(NameTable *table, const String *name);
@@ -283,7 +283,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
                 condition->left = *left;
                 __ct__10UNI_STRINGFRC10UNI_STRING(sign, chunkidx(words, pos + 2));
                 condition->comparison = fn_80112164(sign);
-                fn_80007fb4(sign, -1);
+                WString_dtor(sign, -1);
                 if (condition->left == 0) {
                     return 0;
                 }
@@ -323,7 +323,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
                 pos = pos + 3;
                 action->dst = *dst;
                 action->left = *left;
-                if (fn_800f6cf4(words) - pos >= 2) {
+                if (StringList_Count(words) - pos >= 2) {
                     if (fn_80124890(chunkidx(words, pos), D_8032327c[0])) {
                         right = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
                         if (right == 0) {
@@ -1056,7 +1056,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             RunAction *action = (RunAction *)((Pool<Elem_80323380> *)&script->pools->run)->alloc();
             *link = &action->base;
             action->actions = *actions;
-            if (fn_800f6cf4(words) > pos + 1) {
+            if (StringList_Count(words) > pos + 1) {
                 items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
                 if (items) {
                     pos = pos + 1;
@@ -1077,7 +1077,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             return 0;
         }
     }
-    if (pos < fn_800f6cf4(words)) {
+    if (pos < StringList_Count(words)) {
         return FUN_8010c1ec(script, link, words, pos);
     }
     return 1;
