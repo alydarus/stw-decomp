@@ -21,40 +21,38 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-typedef struct Snd Snd;
-typedef struct V { void *x0; char p4[0x78 - 4]; Snd *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } V;
-struct Snd { u32 x0; u32 x4; Bits8 x8; char p9[3]; V **xc; };
+#include "include/sound.h"
 typedef struct P2 { char p0[0x10]; V4 pos; } P2;
 typedef struct W { char p0[0x5c]; P2 *x5c; } W;
 typedef struct O {
-    char p0[0x20]; V4 pos; int x30; char p34[0x50 - 0x34]; int x50; u16 x54, x56; Snd s58;
+    char p0[0x20]; V4 pos; int x30; char p34[0x50 - 0x34]; int x50; u16 x54, x56; FxHandle s58;
 } O;
 extern Character *sda_m7708;
 extern W D_803a871c;
 extern char *sda_m69c0;
-extern u8 fn_80264810(V *);
+extern u8 fn_80264810(SoundVoice *);
 extern void SoundSystem_PlayAt(int, void *, int);
 extern void FxHandle_attach_by_id(void *, int, int);
-extern void FxHandle_play(Snd *, void *);
-extern void FxHandle_stop(Snd *);
-extern void FxHandle_update(Snd *, void *);
+extern void FxHandle_play(FxHandle *, void *);
+extern void FxHandle_stop(FxHandle *);
+extern void FxHandle_update(FxHandle *, void *);
 extern int ShrineEffects_Start(void *, void *, int, int);
 extern void ShrineEffects_Stop(void *, int *);
 }
-static inline u8 vok(Snd *s) {
-    if (s->xc) {
-        V *v = *s->xc;
-        u32 id = s->x0;
+static inline u8 vok(FxHandle *s) {
+    if (s->channel) {
+        SoundVoice *v = s->channel->voice;
+        void *id = s->sample;
         u8 r = 0;
-        if (s == v->x78 && id == v->x84) {
-            if (v->x82 || (v->x0 && fn_80264810(v))) r = 1;
+        if (s == v->owner && id == v->sample) {
+            if (v->delay || (v->ax && fn_80264810(v))) r = 1;
         }
         return r;
     }
     return 0;
 }
-static inline u8 playing(Snd *s) {
-    if (!s->x8.b0) return 0;
+static inline u8 playing(FxHandle *s) {
+    if (!s->active) return 0;
     return vok(s);
 }
 static inline int rnd(f32 f) {
@@ -76,24 +74,24 @@ extern "C" void Ent_SHRINE_Think(O *o) {
         if (o->x30 == 0) {
             p.y += 2.5f;
             SoundSystem_PlayAt(0x33, &p, 0);
-            if (o->s58.x4 == 0) {
+            if (o->s58.def == 0) {
                 FxHandle_attach_by_id(&o->s58, 0x34, 0);
             }
         } else {
             p.y += 3.0f;
             SoundSystem_PlayAt(0x35, &p, 0);
-            if (o->s58.x4 == 0) {
+            if (o->s58.def == 0) {
                 FxHandle_attach_by_id(&o->s58, 0x36, 0);
             }
         }
-        if (o->s58.x4 && !playing(&o->s58)) {
+        if (o->s58.def && !playing(&o->s58)) {
             FxHandle_play(&o->s58, &p);
         }
         o->x50 = ShrineEffects_Start(sda_m69c0 + 0x1e8, &p, o->x30, rnd(2.0f * ((f32)o->x54 / (f32)o->x56)));
     } else if (act && !nr) {
         ShrineEffects_Stop(sda_m69c0 + 0x1e8, &o->x50);
         FxHandle_stop(&o->s58);
-    } else if (act && o->s58.x4) {
+    } else if (act && o->s58.def) {
         FxHandle_update(&o->s58, &o->pos);
     }
 }
