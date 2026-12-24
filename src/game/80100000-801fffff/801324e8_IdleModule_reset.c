@@ -45,4 +45,8 @@ static inline void body(O *o, int s) {
     if (o->target == 0) s = 0;
     if (old != s) set(o, s);
 }
-static inline void w(O *o, int s) { o->target = (T *)s; body(o, s); } void IdleModule_reset(O *o) { w(o, 0); }
+static inline void set_target(O *o, T *target) {
+    o->target = target;
+    body(o, 0);
+}
+void IdleModule_reset(O *o) { set_target(o, 0); }

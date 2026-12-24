@@ -9,13 +9,14 @@ typedef struct {
 } Item;
 typedef struct { Item it[6]; u8 x150; u8 x151; } Menu;
 typedef struct { char p[0x65]; u8 x65; } G;
-typedef struct { char p[0xc]; int font; } TextManager;    /* 800731bc */
+typedef struct Font Font;
+typedef struct { char p[0xc]; Font *font; } TextManager;    /* 800731bc */
 extern TextManager D_80361bf8;
 extern int D_8035b330[];
 extern G D_803a64dc;
 extern void TextManager_RemoveText(void *, int, int);
 extern void Font_SetVerticalClip(f32, f32);
-extern int Font_PrintText(int, char *, V4 *, R *, int *, int, int, f32, f32);
+extern int Font_PrintText(Font *, char *, V4 *, R *, int *, int, int, f32, f32);
 extern void Font_ResetVerticalClip(void);
 static inline void show(Item *e, u8 v) {
     e->shown = v;

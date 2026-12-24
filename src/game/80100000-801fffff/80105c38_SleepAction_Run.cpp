@@ -1,17 +1,42 @@
 /* SleepAction_Run @ 80105c38  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* Runs next after a number of steps: 800f47d4 counts sleep down and runs onSleepEnd with the widget and menu kept here.
+ * Action chain and argument order as in 800f4614 / 80105370. */
 //CPP
 #include "match/ctx.h"
-#include "match/A/ctx_A.h"
 
-struct Base { char p[0xc]; };
-struct Obj : Base { virtual void v0(); virtual void v1(); };
-struct X { char p[0xb0]; int b0, b4; char q[0x14]; Obj *cc; int d0; };
-struct T { X *x; int pad; Obj *o; int pad2; int v; };
-void SleepAction_Run(T *t, int a, int b) {
-  X *x = t->x ? t->x : (X *)a;
-  x->d0 = t->v;
-  if (t->o) {
-    if (x->d0 == 0) { x->cc = 0; t->o->v1(); }
-    else { x->b4 = b; x->b0 = a; x->cc = t->o; }
-  }
+struct Widget;
+struct MenuPage;
+struct ActionData { char p[0xc]; };
+struct Action : ActionData {
+    virtual void v0();
+    virtual void Run(Widget *, MenuPage *);
+};
+struct Widget {
+    char p[0xb0];
+    Widget *widget;
+    MenuPage *menu;
+    char pb8[0xcc - 0xb8];
+    Action *onSleepEnd;
+    int sleep;
+};
+struct SleepAction {
+    Widget *widget;
+    MenuPage *menu;
+    Action *next;
+    int pc;
+    int steps;
+};
+void SleepAction_Run(SleepAction *action, Widget *a, MenuPage *b) {
+    Widget *widget = action->widget ? action->widget : a;
+    widget->sleep = action->steps;
+    if (action->next) {
+        if (widget->sleep == 0) {
+            widget->onSleepEnd = 0;
+            action->next->Run(a, b);
+        } else {
+            widget->menu = b;
+            widget->widget = a;
+            widget->onSleepEnd = action->next;
+        }
+    }
 }

@@ -10,9 +10,9 @@ extern void *sda_m6ca4;
 extern Q *sda_m6d94;
 extern u8 fn_80264810(R *);
 extern void SoundTrigger_Stop(Q *);
-static inline void body(Q *q, int z) {
-    u8 ok = z;
-    sda_m6ca4 = (void *)z;
+static inline void body(Q *q, void *character) {
+    u8 ok = 0;
+    sda_m6ca4 = character;
     if (q == 0) return;
     {
         P *p = q->p;

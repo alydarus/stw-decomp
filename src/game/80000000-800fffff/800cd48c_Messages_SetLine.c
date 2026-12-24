@@ -14,7 +14,8 @@ typedef struct {
 typedef struct { Item it[6]; char p150[4]; u32 x154; } Menu;
 typedef struct { char p[0x65]; u8 x65; } G;
 typedef struct { char p[0x28]; u8 x28; } G2;
-typedef struct { char p[0xc]; int font; } TextManager;    /* 800731bc */
+typedef struct Font Font;
+typedef struct { char p[0xc]; Font *font; } TextManager;    /* 800731bc */
 extern TextManager D_80361bf8;
 extern int D_8035b330[];
 extern G D_803a64dc;
@@ -24,11 +25,11 @@ extern u16 sda_m7ff4;
 extern const R sda2_m67e4;
 extern void TextManager_RemoveText(void *, int, int);
 extern void Font_SetVerticalClip(f32, f32);
-extern int Font_PrintText(int, char *, V4 *, R *, int *, int, int, f32, f32);
+extern int Font_PrintText(Font *, char *, V4 *, R *, int *, int, int, f32, f32);
 extern void Font_ResetVerticalClip(void);
-extern char *Font_FindLineEnd(int, char *, int, int *, f32);
+extern char *Font_FindLineEnd(Font *, char *, u32, u32 *, f32);
 #define REFRESH(E) { Item *e = (E); if (e->handle != -1) { TextManager_RemoveText(&D_80361bf8, e->handle, 0); e->handle = -1; } if (e->text && e->shown && !D_803a64dc.x65) { V4 c; R r; int col; f32 a; c.x = e->c.x; c.y = e->c.y; c.z = e->c.z; c.w = e->c.w; a = (e->size) / 2.0f; Font_SetVerticalClip(1.0f + (c.y - a), c.y + (f32)e->r.h - a - 2.0f); col = D_8035b330[0x3ee0 / 4]; r = e->r; c.y = c.y - e->scroll; r.h = 0x1e0; e->handle = Font_PrintText(D_80361bf8.font, e->text, &c, &r, &col, 0, 2, e->size, 0.0f); Font_ResetVerticalClip(); } }
-#define SETUP(E, Y, H, FS) {     Item *e = (E);     char *q = s;     int tmp;     f32 v;     e->text = q;     e->c.x = 32.0f;     e->c.y = (Y);     e->c.z = 0.0f;     e->c.w = z;     r.h = (H); h = r.h;     e->r = r;     e->size = (FS);     e->x2c = sc;     e->scroll = 0.0f;     e->start = D_80360434[0];     e->lines = 0;     while (*q) {         q = Font_FindLineEnd(D_80361bf8.font, q, sda_m7ff4 - 0x40, &tmp, e->size);         e->lines++;     }     e->visible_lines = 0;     for (v = (f32)h; v > 0.0f; v -= 2.0f) {         v -= (FS);         if (v >= 0.0f) e->visible_lines++;     }     if (e->lines > e->visible_lines) e->lines -= e->visible_lines;     else e->lines = 0;     if (e->handle != -1) {         TextManager_RemoveText(&D_80361bf8, e->handle, 0);         e->handle = -1;     } }
+#define SETUP(E, Y, H, FS) {     Item *e = (E);     char *q = s;     u32 len;     f32 v;     e->text = q;     e->c.x = 32.0f;     e->c.y = (Y);     e->c.z = 0.0f;     e->c.w = z;     r.h = (H); h = r.h;     e->r = r;     e->size = (FS);     e->x2c = sc;     e->scroll = 0.0f;     e->start = D_80360434[0];     e->lines = 0;     while (*q) {         q = Font_FindLineEnd(D_80361bf8.font, q, sda_m7ff4 - 0x40, &len, e->size);         e->lines++;     }     e->visible_lines = 0;     for (v = (f32)h; v > 0.0f; v -= 2.0f) {         v -= (FS);         if (v >= 0.0f) e->visible_lines++;     }     if (e->lines > e->visible_lines) e->lines -= e->visible_lines;     else e->lines = 0;     if (e->handle != -1) {         TextManager_RemoveText(&D_80361bf8, e->handle, 0);         e->handle = -1;     } }
 int Show__8MessagesFPCciUif(Menu *m, char *s, int k, u32 t, f32 sc) {
     u32 h;
     f32 y0 = 408.0f;

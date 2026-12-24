@@ -8,7 +8,7 @@ void FxHandle_play(char *, char *);
 void *SoundEvents_PickSound();
 s32 PriestessesAttacking_Start();
 
-void NegPickupShot_Init(char *arg0, s32 arg1, s32 arg2, char *arg3) {
+void NegPickupShot_Init(char *arg0, void *arg1, void *arg2, char *arg3) {
     f32 temp_f0;
     void *temp_r3;
 
@@ -25,8 +25,8 @@ void NegPickupShot_Init(char *arg0, s32 arg1, s32 arg2, char *arg3) {
     M2C_FIELD(arg0, f32 *, 0x28) = temp_f0;
     ((struct BF30 *)arg0)->b1 = 1;
     ((struct BF30 *)arg0)->b0 = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x24) = arg2;
+    M2C_FIELD(arg0, void **, 0x20) = arg1;
+    M2C_FIELD(arg0, void **, 0x24) = arg2;
     M2C_FIELD(arg0, f32 *, 0x2C) = temp_f0;
     ((struct BF30 *)arg0)->b4 = 0;
     if ((s32) M2C_FIELD(arg0, s32 *, 0x38) == -1) {
