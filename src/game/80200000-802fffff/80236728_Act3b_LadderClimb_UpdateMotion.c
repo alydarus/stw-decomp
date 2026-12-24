@@ -9,41 +9,33 @@
    The 11 switch pointers resolve to 80236824, 80236834, 80236844 and 80236854; 8015e46c uses the ID to select sound data.
    ORIGINAL READS UNSET VALUES: 802368d0 supplies no float; 80237330 stores residual f1 as actor+0x30. */
 #include "match/ctx.h"
-#include "include/shared/character.h"
+#include "match/ladder_climb.h"
 
-typedef struct Clip { char p0[8]; f32 end; } Clip;
-typedef struct Skeleton { char p0[0xc]; Clip *clip[]; } Skeleton;
-typedef struct Ctl {
-    ActivityData base; char p10[0x14 - 0x10];
-    f32 x14;
-    char p18[0x48 - 0x18];
-    Bits8 f48;
-} Ctl;
 
-u8 Act3b_LadderClimb_IsGettingOffTop(Ctl *c);
-u8 Act3b_LadderClimb_IsGettingOffBottom(Ctl *c);
+u8 Act3b_LadderClimb_IsGettingOffTop(Act3b_LadderClimb *c);
+u8 Act3b_LadderClimb_IsGettingOffBottom(Act3b_LadderClimb *c);
 void SoundSystem_PlayCharacterSound(Character *a, u32 sound, int type);
-u8 Act3b_LadderClimb_IsIdle(Ctl *c);
-int Act3b_LadderClimb_PickClip(Ctl *c);
-u8 LadderClips_IsIdle(Ctl *c, int k);
-void Act3b_LadderClimb_PlayClip(Ctl *c, int k, int flag, f32 t);
-void Act3b_LadderClimb_LetGo(Ctl *c);
-u8 Act3b_LadderClimb_IsGettingOnOrOff(Ctl *c);
-void Act3b_LadderClimb_UpdateWeapon(Ctl *c);
-void Act3b_LadderClimb_UpdatePosition(Ctl *c);
+u8 Act3b_LadderClimb_IsIdle(Act3b_LadderClimb *c);
+int Act3b_LadderClimb_PickClip(Act3b_LadderClimb *c);
+u8 LadderClips_IsIdle(Act3b_LadderClimb *c, int k);
+void Act3b_LadderClimb_PlayClip(Act3b_LadderClimb *c, int k, int flag, f32 t);
+void Act3b_LadderClimb_LetGo(Act3b_LadderClimb *c);
+u8 Act3b_LadderClimb_IsGettingOnOrOff(Act3b_LadderClimb *c);
+void Act3b_LadderClimb_UpdateWeapon(Act3b_LadderClimb *c);
+void Act3b_LadderClimb_UpdatePosition(Act3b_LadderClimb *c);
 
 static inline f32 anim_phase(Character *a)
 {
-    return (a->anim.skeleton->clip[a->anim.clip_id]->end - a->anim.time) / a->anim.speed;
+    return (LADDER_CLIP(a, a->anim.clip_id)->length - a->anim.time) / a->anim.speed;
 }
 
-void Act3b_LadderClimb_UpdateMotion(Ctl *c)
+void Act3b_LadderClimb_UpdateMotion(Act3b_LadderClimb *c)
 {
     int k;
     u8 hit;
-    c->x14 = c->base.owner->vel.y;
+    c->climb_speed = c->base.owner->vel.y;
     hit = 0;
-    if (!c->f48.b0) {
+    if (!c->flags48.b0) {
         if (Act3b_LadderClimb_IsGettingOffTop(c) && anim_phase(c->base.owner) <= 0.5f) hit = 1;
         if (Act3b_LadderClimb_IsGettingOffBottom(c) && anim_phase(c->base.owner) <= 0.3f) hit = 1;
         if (hit) {
@@ -64,7 +56,7 @@ void Act3b_LadderClimb_UpdateMotion(Ctl *c)
                 SoundSystem_PlayCharacterSound(c->base.owner, 0x27, -1);
                 break;
             }
-            c->f48.b0 = 1;
+            c->flags48.b0 = 1;
         }
     }
     if (Act3b_LadderClimb_IsIdle(c)) {
