@@ -34,9 +34,9 @@ struct O {
     int count;
     V4 pos;
     char p50[0x14c - 0x50];
-    u8 x14c;
+    u8 ring_on;
     char p14d[0x1a8 - 0x14d];
-    u8 x1a8;
+    u8 ringOn;
     char p1a9[0x1b0 - 0x1a9];
     Arr<Timer, 4> timers;
     char p1d0[0x1f8 - 0x1d0];
@@ -63,8 +63,8 @@ static inline void reset(O *o)
         MedusaBeamLight_Clear(&o->timers[j]);
     for (int k = 0; k < 10; k++)
         o->b[k].on = 0;
-    o->x14c = 0;
-    o->x1a8 = 0;
+    o->ring_on = 0;
+    o->ringOn = 0;
     o->count = 0;
     o->flags = 0;
 }

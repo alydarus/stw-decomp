@@ -9,7 +9,7 @@
    - setUv: all four uv bytes are read before the first store, then stored through one pointer: values passed as arguments.
    - Ang8 is a one-byte struct: the DOL keeps 0x180 in the stb, as 0x100 and 0x140 for the uv and colour entries. The name is ours.
    - GLYPHS drops const: the DOL reads y0 and y1 twice (0x19 and 0x1b of the table, for the height and for the uv) but moves the
-     second pair above the x18 store: const object, non-const pointer. Siblings 800c17d0 and 800d2194 read it the same way. */
+     second pair above the thick store: const object, non-const pointer. Siblings 800c17d0 and 800d2194 read it the same way. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -41,7 +41,7 @@ struct Slot {
 };
 struct Pos { s16 x, y; };
 struct Bar {
-    Slot *slot; u32 idx; f32 x8; f32 xc; char p10[8]; u32 x18; s16 x, y; f32 x20; f32 scale; u8 x28; u8 x29;
+    Slot *slot; u32 idx; f32 x8; f32 xc; char p10[8]; u32 thick; s16 x, y; f32 step; f32 scale; u8 x28; u8 blink;
     Slot *block(u32 row) { return &slot[row]; }
 };
 extern "C" {
@@ -56,14 +56,14 @@ void LifeBar_Init(Bar *o, Slot **tab, int first, u32 idx, u32 w, void *q)
     o->x = D_8038d1b4[0].x;
     o->y = D_8038d1b4[0].y;
     o->y = (f32)o->y - 3.0f;
-    o->x29 = 0;
+    o->blink = 0;
     o->scale = 0.5012531280517578f;
     f32 v = (f32)w * o->scale;
     o->x8 = v;
     o->xc = v;
-    o->x20 = 0.0f;
+    o->step = 0.0f;
     LifeBar_Layout(o, q);
-    o->x18 = D_802f60a8[6].y1 - D_802f60a8[6].y0 + 1;
+    o->thick = D_802f60a8[6].y1 - D_802f60a8[6].y0 + 1;
 
     Slot *s;
     u32 row;

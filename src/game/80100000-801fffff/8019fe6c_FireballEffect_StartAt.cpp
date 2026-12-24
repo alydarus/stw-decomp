@@ -51,9 +51,9 @@ struct V4 {
 };
 struct Settings { char p[0x10]; V4 dir; };
 struct Effect {
-    u8 x0; char p1[7]; int mode; char pc[4]; Settings *settings; int x14; char p18[0x324 - 0x18];
+    u8 x0; char p1[7]; int mode; char pc[4]; Settings *settings; int character; char p18[0x324 - 0x18];
     V4 corner; f32 sizeX, sizeY, sizeZ; char p340[4]; char list[0xc];
-    f32 x350, x354, x358; int x35c; f32 x360, x364, x368; int x36c;
+    f32 fire_x, fire_y, fire_z; int next_fire; f32 smoke_x, smoke_y, smoke_z; int next_smoke;
 };
 extern "C" {
 extern struct Camera { char p0[0x1c]; f32 eye[3]; } D_803849c8;
@@ -72,7 +72,7 @@ void FireballEffect_StartAt(Effect *o, Settings *s, int mode) {
     f32 w;
     o->mode = mode;
     o->settings = s;
-    o->x14 = 0;
+    o->character = 0;
     o->x0 = 0;
     FireballEffect_ClearFireCount(o);
     FireballEffect_ClearSmokeCount(o);
@@ -100,12 +100,12 @@ void FireballEffect_StartAt(Effect *o, Settings *s, int mode) {
     o->sizeX = 8.0f;
     o->sizeY = 8.0f;
     o->sizeZ = 8.0f;
-    o->x350 = px;
-    o->x354 = py;
-    o->x358 = pz - 0.001f;
-    o->x360 = px;
-    o->x364 = py;
-    o->x368 = pz;
-    o->x35c = 0;
-    o->x36c = 0;
+    o->fire_x = px;
+    o->fire_y = py;
+    o->fire_z = pz - 0.001f;
+    o->smoke_x = px;
+    o->smoke_y = py;
+    o->smoke_z = pz;
+    o->next_fire = 0;
+    o->next_smoke = 0;
 }

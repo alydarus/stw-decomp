@@ -77,7 +77,7 @@ struct Ent_SUCK_POWER {
     u8 p54[4];
     Character *other;
     f32 timer;
-    u8 x60;
+    u8 had_no_power;
 
     void release() {
         flags.m40 = 0;
@@ -90,7 +90,7 @@ struct Ent_SUCK_POWER {
 
 extern "C" void Ent_SUCK_POWER_Think(Ent_SUCK_POWER *g)
 {
-    if (g->x60) {
+    if (g->had_no_power) {
         g->release();
     } else if (g->f->engaged()) {
         if (g->other->stats->power <= 0) {

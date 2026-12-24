@@ -21,9 +21,9 @@ typedef struct
   V4 a;
   V4 b;
   char p[0x34 - 0x20];
-  int x34;
-  Character *x38;
-  int x3c;
+  int ticks_left;
+  Character *character;
+  int kind;
 } C;
 extern Mtx D_803e0364;
 extern int D_80351b98[];
@@ -74,7 +74,7 @@ static inline void roty(V4 *v, f32 s, f32 co, f32 x0) { f32 z = v->z; v->x = v->
 int WorldSpark_Update(C *c, u8 f, f32 unused)
 {
   f32 dd[4];
-  switch (c->x3c)
+  switch (c->kind)
   {
     case 0x13:
     {
@@ -84,14 +84,14 @@ int WorldSpark_Update(C *c, u8 f, f32 unused)
       f32 an;
       f32 s;
       f32 co;
-      bone(c->x38, &m[0][0]);
+      bone(c->character, &m[0][0]);
       c->a.x = m[0][0];
       c->a.y = m[0][1];
       c->a.z = m[0][2];
       c->a.w = m[0][3];
       x0 = sda2_m3de0;
       set3(v, x0, x0, 1.0f);
-      an = c->x38->yaw;
+      an = c->character->yaw;
       s = cos(an);
       co = sin(an);
       roty(v, s, co, x0);
@@ -111,7 +111,7 @@ int WorldSpark_Update(C *c, u8 f, f32 unused)
       break;
     }
   }
-  if (!f || c->x34 < 0)
+  if (!f || c->ticks_left < 0)
     return 1;
-  return --c->x34 >= 0;
+  return --c->ticks_left >= 0;
 }

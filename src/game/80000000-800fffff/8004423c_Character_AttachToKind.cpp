@@ -30,7 +30,7 @@ struct ActorAnimView {
 };
 
 struct V3 { f32 x, y, z; };
-struct Tb { Skeleton *e[10]; u8 x28; };
+struct Tb { Skeleton *e[10]; u8 count; };
 struct T98 { u8 p0[0x98]; };
 struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct G { u8 p0[0x4b0]; f32 x4b0; };
@@ -78,7 +78,7 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
         KindCharacterList_Add(D_803c1b50, o);
     }
     o->weapon_anims = t;
-    n = o->weapon_anims->x28;
+    n = o->weapon_anims->count;
     if (n > 1) {
         for (u8 i = 0; i <= n; i++) {
             if (o->weapon_anims->e[i]) {

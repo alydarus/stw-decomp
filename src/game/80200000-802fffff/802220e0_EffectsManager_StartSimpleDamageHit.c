@@ -4,8 +4,8 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct { char p[0x30]; u8 hi30 : 1; u8 x30 : 7; char p31[0xb]; s8 x3c; } Q;
-typedef struct Skeleton { char p0[4]; int x4; char p8[4]; Q *xc[(0x624 - 0xc) / 4]; u8 x624[0x23]; } Skeleton;
+typedef struct { char p[0x30]; u8 hi30 : 1; u8 type : 7; char p31[0xb]; s8 weapon; } Q;
+typedef struct Skeleton { char p0[4]; int x4; char p8[4]; Q *xc[(0x624 - 0xc) / 4]; u8 bone_map[0x23]; } Skeleton;
 typedef struct { char p[0x1c]; f32 x1c, x20, x24; } C;
 extern unsigned D_804575a0[];
 extern struct Camera { char p0[0x1c]; V3 eye; } D_803849c8;
@@ -25,8 +25,8 @@ static inline M44 *bone(Skeleton *t, const Character *a, int v) {
     u8 k;
     if (t == 0) return D_803e2f14;
     k = (s8)v;
-    if ((s8)v < 0x23) k = t->x624[(s8)v];
-    if (k >= t->x4) k = t->x624[0];
+    if ((s8)v < 0x23) k = t->bone_map[(s8)v];
+    if (k >= t->x4) k = t->bone_map[0];
     return &a->anim.bone_matrices[k];
 }
 void EffectsManager_StartSimpleDamageHit(void *unused, Character *p, Character *a) {
@@ -45,7 +45,7 @@ void EffectsManager_StartSimpleDamageHit(void *unused, Character *p, Character *
         Skeleton *t;
         t = a->anim.skeleton;
         q = t->xc[a->anim.clip_id];
-        if (q->x30 == 1) k = q->x3c;
+        if (q->type == 1) k = q->weapon;
         else k = 0x3c;
         if (k == 0x3c) {
             WeaponVolume_world_points_single(&a->weapon_kind, out, bone(t, a, D_80351b98[a->weapon_kind]));
@@ -65,8 +65,8 @@ void EffectsManager_StartSimpleDamageHit(void *unused, Character *p, Character *
         if (t == 0) {
             i = 0;
         } else {
-            i = t->x624[5];
-            if (i >= t->x4) i = t->x624[0];
+            i = t->bone_map[5];
+            if (i >= t->x4) i = t->bone_map[0];
         }
         {
             M44 *bm;

@@ -29,7 +29,7 @@ struct E {
     char p48[0x68 - 0x48];
     Part part[16];
     Spr *spr[16];
-    char *x3a8;
+    char *pool;
 };
 extern "C" {
 extern f32 sda13_m7d90;
@@ -57,7 +57,7 @@ extern "C" u8 ImpactEffect_Update(E *e, u8 spawn, f32 dt) {
                 if (--pp->life <= 0) {
                     pv->w = 0xffffffff;
                     e->count--;
-                    PageTable_RemoveUse(e->x3a8 + 0xc, s);
+                    PageTable_RemoveUse(e->pool + 0xc, s);
                 } else {
                     ImpactParticle_ApplyGravityAndDrag(pp);
                     GXColor *col = s->b->col;

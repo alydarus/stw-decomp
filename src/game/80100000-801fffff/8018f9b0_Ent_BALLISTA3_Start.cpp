@@ -6,12 +6,12 @@ typedef unsigned char u8;
 typedef float f32;
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
 struct Lis { virtual void l0(); virtual void l1(); virtual void l2(); virtual void notify(V4 *, int); };
-struct M { char p[0xc]; f32 xc; char p10[0xc]; f32 x1c; char p20[0xc]; f32 x2c; };
+struct M { char p[0xc]; f32 tx; char p10[0xc]; f32 ty; char p20[0xc]; f32 tz; };
 struct Q {
-    char p0[8]; Lis *x8; u8 xc; char pd[0x14 - 0xd]; M *x14; char p18[0x54 - 0x18]; u8 x54, x55; char p56[0x64 - 0x56];
-    f32 x64; char p68[0xc]; f32 x74; char p78[0xc]; f32 x84; char p88[0x98 - 0x88]; u8 x98; char p99[0xa4 - 0x99];
+    char p0[8]; Lis *x8; u8 xc; char pd[0x14 - 0xd]; M *matrices; char p18[0x54 - 0x18]; u8 visible, moving; char p56[0x64 - 0x56];
+    f32 matrix_tx; char p68[0xc]; f32 matrix_ty; char p78[0xc]; f32 matrix_tz; char p88[0x98 - 0x88]; u8 has_matrix; char p99[0xa4 - 0x99];
 };
-struct Q2 { char p[0x65]; u8 x65; char p66[2]; };
+struct Q2 { char p[0x65]; u8 active; char p66[2]; };
 extern "C" {
 extern char D_8038d280[];
 extern struct ModelTables { char p0[0x170]; Q2 *flipbooks; } D_80359ce0;
@@ -30,17 +30,17 @@ void Entity_set_enabled(void *, u8);
 static inline void B(unsigned int i) {
     Q *q = &(*(Q **)D_8038d280)[i];
     RigidBody_Reset(q);
-    q->x54 = 1;
-    q->x55 = 1;
+    q->visible = 1;
+    q->moving = 1;
     fn_8015f5b0(&q->x8);
     q->xc = 1;
     if (q->x8) {
         V4 v;
         f32 w;
-        if (!q->x98) {
-            v = V4(q->x14->xc, q->x14->x1c, q->x14->x2c, w);
+        if (!q->has_matrix) {
+            v = V4(q->matrices->tx, q->matrices->ty, q->matrices->tz, w);
         } else {
-            v = V4(q->x64, q->x74, q->x84, w);
+            v = V4(q->matrix_tx, q->matrix_ty, q->matrix_tz, w);
         }
         q->x8->notify(&v, 0);
     }
@@ -102,7 +102,7 @@ void Ent_BALLISTA3::Start() {
     }
     if (xf4) {
         Q2 *q = &D_80359ce0.flipbooks[xf8];
-        q->x65 = 1;
+        q->active = 1;
         Flipbook_Restart(q);
         Flipbook_Pause(q);
     }
