@@ -1,4 +1,4 @@
-/* 801bb8e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HomingFireballs_ctor; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801bb8e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15HomingFireballsFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Group of projectiles.cpp: sprite pools (P), then the projectiles (El) and list (Q) of its emitter, named as in 801bb320. */
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -26,7 +26,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-O *__ct__13Part_801bb8e8Fv(O *o) {
+O *__ct__15HomingFireballsFv(O *o) {
     u32 i;
     u32 n;
     o->pool.count = 0x28;

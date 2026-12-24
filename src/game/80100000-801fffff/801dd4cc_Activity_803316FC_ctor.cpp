@@ -66,7 +66,7 @@ extern "C" void CombatActivity_SetState2(Act *);
 extern "C" void CombatManager_PostAttacked(void *, Fighter *);
 #include "include/anim_play.h"
 
-extern "C" Act *__ct__17Activity_801dd4ccFP9Characterf(Act *o, Fighter *e, f32 unused)
+extern "C" Act *__ct__17Activity_803316FCFP9Characterf(Act *o, Fighter *e, f32 unused)
 {
     __ct__10AttackBaseFP9CharacteriP3HitPC5Place(o, e, 0x2c, 0, 0);
     SlowMotion_begin(&o->timer);

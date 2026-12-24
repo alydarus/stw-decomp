@@ -222,6 +222,7 @@ extern "C" void fn_80111e20(Items *, Widget *);
 struct E_8011200c; struct E_80322db0; struct E_80322dbc; struct FlipbookWidget; struct E_803232b0; struct NumberWidget;
 struct Elem_80111e88; struct Elem_80111fd4; struct Elem_80323110; struct SliderWidget; struct SpriteWidget; struct Elem_80323390;
 struct Label;
+struct TextWidget;
 template <class T> struct Pool { T *alloc(); };
 template <class T> struct Pool_8011342c { T *alloc(); };
 template <class T> struct Pool_80114e08 { T *alloc(); };
@@ -554,7 +555,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     WString_dtor(&text, -1);
                     return 0;
                 }
-                newText = (Widget *)((Pool<Label> *)&script->pools->texts)->alloc();
+                newText = (Widget *)((Pool<TextWidget> *)&script->pools->texts)->alloc();
                 __as__7WStringFRC7WString(&newText->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newText);
             } else if (eq(chunkidx(words, 0), (const signed char *)"INT")) {

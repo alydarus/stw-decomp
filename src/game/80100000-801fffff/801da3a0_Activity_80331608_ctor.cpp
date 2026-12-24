@@ -1,4 +1,4 @@
-/* __ct__17Activity_801da3a0FP9Characterii @ 801da3a0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_801da3a0FP9Characterii; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Activity_80331608_ctor @ 801da3a0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_80331608FP9Characterii; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
    activity as in gc_types.h. */
 /* Constructor of the activity that 80021730 builds in the slot of a character; the class name keeps the address. */
@@ -28,8 +28,8 @@ static inline void init(O *o, A *a, int z, int one) {
     o->id = 0xbc;
     o->vtbl = (void *)D_80331608;
 }
-extern "C" O *__ct__17Activity_801da3a0FP9Characterii(O *o, A *a, int c, int d);
-O *__ct__17Activity_801da3a0FP9Characterii(O *o, A *a, int c, int d) {
+extern "C" O *__ct__17Activity_80331608FP9Characterii(O *o, A *a, int c, int d);
+O *__ct__17Activity_80331608FP9Characterii(O *o, A *a, int c, int d) {
     init(o, a, 0, 1);
     ((OB *)o)->b.a2 = 0;
     ((OB *)o)->b.a1 = 0;

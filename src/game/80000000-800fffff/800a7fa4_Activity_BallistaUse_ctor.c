@@ -1,4 +1,4 @@
-/* __ct__17Activity_800a7fa4FP9Characteri @ 800a7fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800a7fa4FP9Characteri */
+/* Activity_BallistaUse_ctor @ 800a7fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_BallistaUseFP9Characteri */
 /* The health mode is kept in the activity while it runs. */
 /* Character fields from character_generated.h. */
 /* Constructor of the activity that 80021a18 builds in the slot of a character; the class name keeps the address. */
@@ -24,7 +24,7 @@ static inline void init(O *o, A *a, int z, int one) {
     o->id = 0xbb;
     o->xc = D_8031bb44;
 }
-O *__ct__17Activity_800a7fa4FP9Characteri(O *o, A *a, int v) {
+O *__ct__20Activity_BallistaUseFP9Characteri(O *o, A *a, int v) {
     init(o, a, 0, 1);
     a->state30c.a6 = 1;
     o->x10 = v;

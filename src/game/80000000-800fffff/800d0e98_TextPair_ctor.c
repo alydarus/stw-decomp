@@ -9,7 +9,7 @@ typedef struct TextPair {
     int first, second;
 } TextPair;
 
-void __ct__8Part1c20Fv(TextPair *pair) {
+void __ct__8TextPairFv(TextPair *pair) {
     pair->text = NULL;
     pair->first = -1;
     pair->second = -1;

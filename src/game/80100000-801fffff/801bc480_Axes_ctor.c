@@ -1,4 +1,4 @@
-/* 801bc480 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Axes_ctor; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801bc480 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4AxesFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Group of projectiles.cpp: sprite pools (P), then the projectiles (El) and list (Q) of its emitter, named as in 801bb320;
    the trail is the one of 801badd0. */
 #include "match/ctx.h"
@@ -30,7 +30,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-O *__ct__13Part_801bc480Fv(O *o) {
+O *__ct__4AxesFv(O *o) {
     u32 i;
     u32 n;
     o->pool.count = 0x28;

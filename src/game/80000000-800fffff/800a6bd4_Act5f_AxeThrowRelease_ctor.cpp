@@ -1,4 +1,4 @@
-/* __ct__17Activity_800a6bd4FP9CharacterPvf @ 800a6bd4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800a6bd4FP9CharacterPvf */
+/* Act5f_AxeThrowRelease_ctor @ 800a6bd4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__21Act5f_AxeThrowReleaseFP9CharacterPvf */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, battlestats_generated.h;
  * loaded_missile is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); shots_fired as in
  * ai_character.h. */
@@ -76,7 +76,7 @@ static inline void init(O *o, E *a, int z, int one) {
     o->id = 0x5f;
     o->xc = D_8031bb94;
 }
-extern "C" O *__ct__17Activity_800a6bd4FP9CharacterPvf(O *o, E *e, Y *y, f32 f) {
+extern "C" O *__ct__21Act5f_AxeThrowReleaseFP9CharacterPvf(O *o, E *e, Y *y, f32 f) {
     init(o, e, 0, 1);
     o->x18 = 0;
     e->state30c.b1 = 1;

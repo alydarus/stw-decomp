@@ -1,4 +1,4 @@
-/* 800c97a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func StopwatchDisplay_HideZero */
+/* 800c97a4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HideZero__16StopwatchDisplayFv */
 /* 80077eb8 draws a text and returns the handle that 800765fc gives back. */
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -15,7 +15,7 @@ extern char D_802f6288[];
 extern const S2 sda2_m6804;
 extern void TextManager_RemoveText(D2 *, int, int);
 extern int Font_PrintText(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
-void Hide__13Part_800c97a4Fv(O *o) {
+void HideZero__16StopwatchDisplayFv(O *o) {
     if (o->text_handle != -1) {
         C4 col;
         S2 sz;

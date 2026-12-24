@@ -1,4 +1,4 @@
-/* __ct__17Activity_800b2828FP9CharacterP9Character @ 800b2828  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800b2828FP9CharacterP9Character */
+/* Activity_SSCenteredVictim_ctor @ 800b2828  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__25Activity_SSCenteredVictimFP9CharacterP9Character */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h; hang_time as in 800431b0;
  * yaw_changed as in 80017ab8 (set when yaw is written with a new value). */
 /* Constructor of the activity that 80021408 builds in the slot of a character; the class name keeps the address. */
@@ -121,7 +121,7 @@ inline static void play(Owner *a, int s, f32 t, f32 r, u8 loop)
     }
     MatrixBlock_StartClip(a->anim, a->anim);
 }
-A *__ct__17Activity_800b2828FP9CharacterP9Character(A *s, Owner *o, Owner *t)
+A *__ct__25Activity_SSCenteredVictimFP9CharacterP9Character(A *s, Owner *o, Owner *t)
 {
     int st;
     float pi;

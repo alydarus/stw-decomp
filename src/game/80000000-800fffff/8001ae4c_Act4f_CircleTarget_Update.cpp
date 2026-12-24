@@ -72,7 +72,7 @@ extern const f32 sda2_m7e78, sda2_m7ea0, sda2_m7e3c;
 extern "C" double atan2(double, double);
 extern "C" void PlayIdle__18Act4f_CircleTargetFv(S *);
 extern "C" u8 Act4f_CircleTarget_TurnTo(S *, f32);
-extern "C" void TryNext__17Activity_80311818FUc(S *, int);
+extern "C" void PickMove__18Act4f_CircleTargetFUc(S *, int);
 extern "C" void Act4f_CircleTarget_Update(S *s)
 {
     s->x48++;
@@ -122,7 +122,7 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
             b = 1;
             break;
         default:
-            TryNext__17Activity_80311818FUc(s, 0);
+            PickMove__18Act4f_CircleTargetFUc(s, 0);
             return;
         }
         if (!a) {
@@ -137,13 +137,13 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
             } else if (s->x4c > 0.0f) {
                 s->x4c -= D_80360434[1];
             }
-            if (st != s->x4->anim_id) TryNext__17Activity_80311818FUc(s, 1);
+            if (st != s->x4->anim_id) PickMove__18Act4f_CircleTargetFUc(s, 1);
         } else {
             s->x4c = 0.0f;
             if (b) {
-                if (s->x38 > s->x34 * s->x34) TryNext__17Activity_80311818FUc(s, 0);
+                if (s->x38 > s->x34 * s->x34) PickMove__18Act4f_CircleTargetFUc(s, 0);
             } else {
-                if (s->x38 < s->x34 * s->x34) TryNext__17Activity_80311818FUc(s, 0);
+                if (s->x38 < s->x34 * s->x34) PickMove__18Act4f_CircleTargetFUc(s, 0);
             }
         }
     }

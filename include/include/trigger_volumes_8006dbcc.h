@@ -11,7 +11,7 @@ struct V3 {
 
 /* 0x1c-byte box: owner, min x/y/z, max x/y/z */
 struct Box {
-    A *owner;
+    Entity_803301E8 *owner;
     f32 min_x, min_y, min_z;
     f32 max_x, max_y, max_z;
 
@@ -23,7 +23,7 @@ struct Box {
 
 /* 0xc-byte vertical band */
 struct Band {
-    A *owner;
+    Entity_803301E8 *owner;
     f32 lo, hi;
 
     u8 spans(f32 y) const { return lo <= y && y <= hi; }

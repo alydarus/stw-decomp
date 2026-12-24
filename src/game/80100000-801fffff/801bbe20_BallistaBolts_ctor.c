@@ -1,4 +1,4 @@
-/* 801bbe20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func BallistaBolts_ctor; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801bbe20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__13BallistaBoltsFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Emitter of projectiles.cpp: sprite pool, projectiles (E) and launch constants, then a second pool, named as in 801bb320. */
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -40,7 +40,7 @@ extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __ct__13Tint_800da704Fv();
 extern void fn_801bb8b4();
 extern void fn_801bc09c();
-T *__ct__13Part_801bbe20Fv(T *t) {
+T *__ct__13BallistaBoltsFv(T *t) {
     u32 i;
     u32 n;
     H *h;

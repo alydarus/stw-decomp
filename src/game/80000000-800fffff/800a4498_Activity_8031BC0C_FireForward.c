@@ -1,4 +1,4 @@
-/* 800a4498 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_8031BC0C_FireForward */
+/* 800a4498 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FireForward__17Activity_8031BC0CFv */
 /* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
  * within 30 degrees of base_yaw (800a461c, 800a4498). */
 /* Character fields from character_generated.h. */
@@ -37,7 +37,7 @@ static inline u8 moving(E *e) {
     if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
     return r;
 }
-void f4498__12Der_8031bc0cFv(O *o) {
+void FireForward__17Activity_8031BC0CFv(O *o) {
     float k;
     float base;
     float w;

@@ -1,4 +1,4 @@
-/* __ct__17Activity_800b51c4FP9Character @ 800b51c4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_800b51c4FP9Character */
+/* Activity_GassedCower_ctor @ 800b51c4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_GassedCowerFP9Character */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 /* Constructor of the activity that 800228d0 builds in the slot of a character; the class name keeps the address. */
 //CPP
@@ -31,7 +31,7 @@ static inline void init(O *o, A *a, int z, int one, int n, char *vt) {
     ((OB *)o)->b.a1 = z;
     ((OB *)o)->b.a4 = z;
 }
-extern "C" O *__ct__17Activity_800b51c4FP9Character(O *o, A *a) {
+extern "C" O *__ct__20Activity_GassedCowerFP9Character(O *o, A *a) {
     int k;
     init(o, a, 0, 1, 0xc4, D_8031c0a0);
     if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);

@@ -80,7 +80,7 @@ extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void Activity_8032FF3C_pick_turn_rate(O *);
 extern "C" void Activity_8032FF3C_push_from_others(O *, V4 *);
-extern "C" void Show__6VolleyFiPvii(O *, int, V4 *, int, int);
+extern "C" void hover_height__17Activity_8032FF50FiPvii(O *, int, V4 *, int, int);
 inline static f32 My_sqrtf(f32 x)
 {
   const double _half = .5;
@@ -333,7 +333,7 @@ void Activity_8032FF3C_Update(O *o)
     o->x34 = nx;
     o->x38 = nz;
   }
-  Show__6VolleyFiPvii(o, 1, &pos, o->x58.b, 0);
+  hover_height__17Activity_8032FF50FiPvii(o, 1, &pos, o->x58.b, 0);
   if (o->x58.b)
   {
     o->x0.c = 0;

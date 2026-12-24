@@ -1,4 +1,4 @@
-/* 801bbbdc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MagicBullets_ctor; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801bbbdc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12MagicBulletsFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Emitter of projectiles.cpp: sprite pool, projectiles (B) and launch constants, named as in 801bb320. */
 #include "match/ctx.h"
 #include "match/ctx.h"
@@ -25,7 +25,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-O *__ct__13Part_801bbbdcFv(O *o) {
+O *__ct__12MagicBulletsFv(O *o) {
     u32 i;
     u32 n;
     o->count = 0x28;

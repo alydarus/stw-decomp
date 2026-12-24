@@ -1,4 +1,4 @@
-/* 800a4300 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_8031BC0C_FireAtTarget */
+/* 800a4300 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FireAtTarget__17Activity_8031BC0CFUi */
 /* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
  * within 30 degrees of base_yaw (800a461c, 800a4498). */
 /* Character fields from character_generated.h. */
@@ -51,9 +51,9 @@ extern s8 sda_m72a9;
 extern u8 sda_m72aa;
 void Arrows_LaunchAtBone(G *, V4 *, E *, void *, int, u8, u8 *, float);
 void Arrows_LaunchAtEntity(G *, V4 *, E *, W *, u8, u8 *, float);
-void f4300__12Der_8031bc0cFUi(O *o, int i);
+void FireAtTarget__17Activity_8031BC0CFUi(O *o, int i);
 }
-void f4300__12Der_8031bc0cFUi(O *o, int i) {
+void FireAtTarget__17Activity_8031BC0CFUi(O *o, int i) {
     float w;
     V4 q;
     if (!sda_m72a9) {

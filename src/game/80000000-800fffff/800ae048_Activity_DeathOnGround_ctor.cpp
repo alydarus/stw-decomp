@@ -1,4 +1,4 @@
-/* 800ae048 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP1AP1AUc */
+/* 800ae048 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__22Activity_DeathOnGroundFP9CharacterP9CharacterUc */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h,
  * battlestats_generated.h; ground as in 800431b0. */
 //CPP
@@ -64,7 +64,7 @@ struct Base_8031c1b8 : Root {
     }
     virtual ~Base_8031c1b8();
 };
-struct D_8031c17c : Base_8031c1b8 { D_8031c17c(Character *a, Character *other, u8 flag); virtual ~D_8031c17c(); };
+struct Activity_DeathOnGround : Base_8031c1b8 { Activity_DeathOnGround(Character *a, Character *other, u8 flag); virtual ~Activity_DeathOnGround(); };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
@@ -101,7 +101,7 @@ static inline u8 up(Mx *m) {
     else c = 0;
     return c;
 }
-D_8031c17c::D_8031c17c(Character *a, Character *other, u8 flag) : Base_8031c1b8(a) {
+Activity_DeathOnGround::Activity_DeathOnGround(Character *a, Character *other, u8 flag) : Base_8031c1b8(a) {
     u8 c;
     int s;
     if (a->char_type == 0x15) Character_Gib(a, other);
