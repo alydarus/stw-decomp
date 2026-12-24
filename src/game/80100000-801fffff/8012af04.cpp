@@ -100,3 +100,10 @@ extern "C" void fn_8012af04(O *o, u32 v, s32 unused) {
     release(o);
     o->owner->crowd->target_crowd = v;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(St, AT(St, ideal_min_attackers, Shared_BattleStats, ideal_min_attackers) && AT(St, effective_attacker_num, Shared_BattleStats, effective_attacker_num));
+SAME_LAYOUT(Ch, AT(Ch, stats, Shared_Character, health.stats) && AT(Ch, f430, Shared_Character, health.flags120) && AT(Ch, attacker_num_sum, Shared_Character, health.attacker_num_sum) &&
+    AT(Ch, rival, Shared_Character, health.rival) && AT(Ch, crowd, Shared_Character, crowd));
+SAME_LAYOUT(Pa, AT(Pa, stats, Shared_Character, health.stats) && AT(Pa, crowd, Shared_Character, crowd));

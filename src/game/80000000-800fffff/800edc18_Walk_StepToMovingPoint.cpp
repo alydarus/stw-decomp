@@ -22,34 +22,21 @@ struct V3 {
         return true;
     }
 };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 enum ActivityId { ACTIVITY_NONE = -1, ACTIVITY_0 };
-struct Anim {
-    u8 x0_80 : 1, x0_40 : 1, x0_20 : 1;
-};
-struct Actor {
-    char p0[0x234];
-    u8 airborne : 1;
-    char p235[0x24c - 0x235];
-    Anim activity;
-    char p24d[0x254 - 0x24d];
-    ActivityId activity_id;
-    char p258[0x4e8 - 0x258];
-    V3 goal;
-    char p4f4[0x4fb - 0x4f4];
-    u8 walking;
-};
 extern "C" {
 extern int sda_m7030;
-void Character_StartMoveByGait(Actor *, int, V3 *, f32);
-int fn_800ed0f0(int *, Actor *, V3 *, bool, f32);
-void fn_8001e79c(Anim *, int);
-void Activities_StartSteerBase_v2(Anim *, f32, int);
-void Character_StartIdle(Actor *, int);
+void Character_StartMoveByGait(Character *, int, V3 *, f32);
+int fn_800ed0f0(int *, Character *, V3 *, bool, f32);
+void fn_8001e79c(ActivityData *, int);
+void Activities_StartSteerBase_v2(ActivityData *, f32, int);
+void Character_StartIdle(Character *, int);
 }
 struct Walk {
     int x0;
     int state;
-    Actor *actor;
+    Character *actor;
     /* the activity changed since the last step */
     u8 Changed(ActivityId now) const
     {
@@ -61,14 +48,14 @@ struct Walk {
 };
 u8 Walk::StepToMovingPoint(V3 *pos, bool stop, int kind, int arg, f32 f)
 {
-    if (actor->airborne) return 0;
-    if (Changed(actor->activity_id)) {
+    if (actor->flags234.b0) return 0;
+    if (Changed((ActivityId)actor->activity.data.id)) {
         if (state == 1) state = 0;
         else if (state == 3) state = 2;
     }
     if (state == 0) {
-        Actor *a = actor;
-        if (a->walking && !a->goal.InBox(*pos, 0.1f)) a->walking = 0;
+        Character *a = actor;
+        if (a->path.has_goal && !(*(V3 *)&a->path.goal_position).InBox(*pos, 0.1f)) a->path.has_goal = 0;
         Character_StartMoveByGait(a, kind, pos, 0.1f);
         state = 1;
     }
@@ -81,18 +68,18 @@ u8 Walk::StepToMovingPoint(V3 *pos, bool stop, int kind, int arg, f32 f)
         if (stop) {
             state = 4;
         } else {
-            Actor *a = actor;
-            if (f > 9999.0f) fn_8001e79c(&a->activity, -1);
-            else if (a->activity.x0_20) Activities_StartSteerBase_v2(&a->activity, f, 0);
+            Character *a = actor;
+            if (f > 9999.0f) fn_8001e79c(&a->activity.data, -1);
+            else if (a->activity.data.flags.half.f2) Activities_StartSteerBase_v2(&a->activity.data, f, 0);
             state = 3;
         }
     }
     if (state == 3) {
-        if (actor->activity.x0_20) {
+        if (actor->activity.data.flags.half.f2) {
             Character_StartIdle(actor, arg);
             state = 4;
         }
     }
-    x0 = actor->activity_id;
+    x0 = (ActivityId)actor->activity.data.id;
     return state == 4;
 }

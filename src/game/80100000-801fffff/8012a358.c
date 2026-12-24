@@ -58,3 +58,9 @@ int fn_8012a358(O *o) {
     }
     return 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(P, AT(P, anim_id, Shared_Character, anim.clip_id) && AT(P, b24c, Shared_Character, activity) && AT(P, b24d, Shared_Character, activity.data.flags.byte.lo) &&
+    AT(P, b30c, Shared_Character, state30c) && AT(P, attack_state, Shared_Character, health.attack_state));
+SAME_LAYOUT(Mgr, AT(Mgr, ring, Shared_CombatManager, ring) && AT(Mgr, script_override, Shared_CombatManager, script_override));

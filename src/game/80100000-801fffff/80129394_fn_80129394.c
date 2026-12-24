@@ -6,59 +6,34 @@
    GC 801295f0/600/608 subtracts y, x, z after scheduling. The source declares dy, dz, dx;
    80129604..610 squares y, accumulates x, then z. Xbox 000c89a0 also walks the candidate list. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct Target Target;
-typedef struct TargetList { Target *first; } TargetList;
-struct Target {
-    char p0[0x14];
-    f32 x, y, z;
-    char p20[0x320 - 0x20];
-    f32 range;
-    char p324[0x520 - 0x324];
-    TargetList *list;
-    char p524[0x52c - 0x524];
-    Target *next;
-};
-typedef struct Item { Target *target; char p68[0x77 - 0x68]; B8 f77; } Item;
-typedef struct Inventory { char p0[0x64]; Item items[8]; char p104[0x119 - 0x104]; u8 count; } Inventory;
-typedef struct Player {
-    char p0[0x14];
-    f32 x, y, z;
-    char p20[0x310 - 0x20];
-    Inventory inv;
-    char p42c[0x588 - 0x42c];
-    Target **near;
-    char p58c[4];
-    f32 *near_dist;
-    char p594[4];
-    int near_count;
-} Player;
-typedef struct Pad { char p0[0x118]; f32 dt; char p11c[0x128 - 0x11c]; B8 f128; } Pad;
+typedef struct Character Character;
+typedef struct Crowd { Character *first; } Crowd;
 typedef struct Lock {
     char p0[0x24];
-    Player *player;
-    Pad *pad;
-    Target *locked;
+    Character *player;
+    CombatManager *pad;
+    Character *locked;
     char p30[0x38 - 0x30];
     f32 timer;
     char p3c[0x74 - 0x3c];
-    B8 f74;
+    Bits8 f74;
     char p75[0xa0 - 0x75];
-    TargetList *list;
+    Crowd *list;
 } Lock;
 
 void fn_801296a8(Lock *l, int a);
-u8 fn_8012b22c(Lock *l, Target *t, int a, int b, f32 d);
-void fn_80125968(Lock *l, Target *t, int a, f32 d);
-u8 fn_8012b0ac(Lock *l, Target *t, f32 d);
+u8 fn_8012b22c(Lock *l, Character *t, int a, int b, f32 d);
+void fn_80125968(Lock *l, Character *t, int a, f32 d);
+u8 fn_8012b0ac(Lock *l, Character *t, f32 d);
 
-static inline Target *held(Inventory *v)
+static inline Character *held(Health *v)
 {
     s8 i;
-    if (v->count == 0) return 0;
+    if (v->flagged_groups == 0) return 0;
     for (i = 0; i < 8; i++) {
-        if (v->items[i].target && v->items[i].f77.b0) return v->items[i].target;
+        if (v->groups[i].leader && v->groups[i].flags.b0) return v->groups[i].leader;
     }
     return 0;
 }
@@ -70,51 +45,51 @@ void fn_80129394(Lock *l)
         fn_801296a8(l, 0);
         return;
     }
-    if (l->f74.b6 || l->pad->f128.b3) {
-        Target *t;
+    if (l->f74.b6 || l->pad->flags128.b3) {
+        Character *t;
         l->timer = 1.0f;
         l->f74.b6 = 0;
-        t = held(&l->player->inv);
-        if (t && t != l->locked && t->list == l->list && fn_8012b22c(l, t, 1, 1, t->range)) {
-            fn_80125968(l, t, 1, t->range);
+        t = held(&l->player->health);
+        if (t && t != l->locked && t->crowd == l->list && fn_8012b22c(l, t, 1, 1, t->health.dist_sq)) {
+            fn_80125968(l, t, 1, t->health.dist_sq);
             return;
         }
         {
             int n;
-            Target *u;
+            Character *u;
             int i;
-            n = l->player->near_count;
+            n = l->player->enemy_count;
             for (i = 0; i < n; i++) {
-                u = l->player->near[i];
-                if (u && u != l->locked && u->list == l->list && fn_8012b0ac(l, u, 144.0f)) {
-                    fn_80125968(l, u, 1, l->player->near_dist[i]);
+                u = l->player->enemies.items[i];
+                if (u && u != l->locked && u->crowd == l->list && fn_8012b0ac(l, u, 144.0f)) {
+                    fn_80125968(l, u, 1, l->player->enemy_dist2.items[i]);
                     return;
                 }
             }
         }
     } else {
-        l->timer = l->timer - l->pad->dt;
+        l->timer = l->timer - l->pad->frame_time;
         if (l->timer <= 0.0f) {
             l->timer = 1.0f;
             l->f74.b6 = 1;
         }
     }
-    if (l->locked == 0 && l->pad->f128.b3) {
-        Pad *p = l->pad;
+    if (l->locked == 0 && l->pad->flags128.b3) {
+        CombatManager *p = l->pad;
         f32 d;
         f32 best;
-        Target *bt;
-        Target *u;
-        p->f128.b4 = 1;
+        Character *bt;
+        Character *u;
+        p->flags128.b4 = 1;
         best = 1e30f;
         bt = 0;
-        p->f128.b3 = 0;
-        for (u = l->list->first; u; u = u->next) {
-            Player *pl = l->player;
+        p->flags128.b3 = 0;
+        for (u = l->list->first; u; u = u->next_in_crowd) {
+            Character *pl = l->player;
             f32 dx, dy, dz;
-            dy = pl->y - u->y;
-            dz = pl->z - u->z;
-            dx = pl->x - u->x;
+            dy = pl->pos.y - u->pos.y;
+            dz = pl->pos.z - u->pos.z;
+            dx = pl->pos.x - u->pos.x;
             d = dx * dx + dy * dy + dz * dz;
             if (d < best && u != l->locked && fn_8012b0ac(l, u, d)) {
                 best = d;
@@ -122,6 +97,6 @@ void fn_80129394(Lock *l)
             }
         }
         if (bt) fn_80125968(l, bt, 1, best);
-        l->pad->f128.b4 = 0;
+        l->pad->flags128.b4 = 0;
     }
 }

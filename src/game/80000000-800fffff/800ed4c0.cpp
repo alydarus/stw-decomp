@@ -1,39 +1,19 @@
-/* 800ed4c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Step__6WalkToFP5Pointifff */
+/* 800ed4c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Step__6WalkToFP2V3ifff */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* Walks a character to a point and turns it to a heading, one step per frame; true when it is done.
    The difference vector goes through a named pointer because the DOL stores it to the stack
    (0xc(r1) to 0x14(r1) from 0x800ed554) though it only uses the registers. */
 typedef unsigned char u8;
-struct Point { float x, y, z; };
-struct Vector { float x, y, z, w; };
 /* turning on the spot (0x8001e79c stops, 0x8001fe58 starts) */
-struct TurnState {
-    u8 x0 : 2, turned : 1, x3 : 5;    /* turned: the turn has finished */
-};
-struct Character {
-    char p0[0x14];
-    Point at;
-    char p20[0x50 - 0x20];
-    float heading;
-    char p54[0x234 - 0x54];
-    u8 gone : 1, x234 : 7;
-    char p235[0x24c - 0x235];
-    TurnState turn;
-    char p24d[0x254 - 0x24d];
-    int action;
-    char p258[0x30c - 0x258];
-    u8 x30ca : 4, running : 1, x30cb : 3;
-    char p30d[0x4e8 - 0x30d];
-    Point goal;
-    char p4f4[0x4fb - 0x4f4];
-    u8 hasGoal;
-    /* drops the goal when it is not near this point */
-    void CheckGoal(const Point *p) {
-        if (hasGoal && !Near(&goal, p, 0.1f)) hasGoal = 0;
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
+    void CheckGoal(const V3 *p) {
+        if (path.has_goal && !Near(&(*(V3 *)&path.goal_position), p, 0.1f)) path.has_goal = 0;
     }
-    static u8 Near(const Point *c, const Point *p, float r) {
+    static u8 Near(const V3 *c, const V3 *p, float r) {
         if (p->x < c->x - r || p->x > c->x + r) return 0;
         if (p->y < c->y - r || p->y > c->y + r) return 0;
         if (p->z < c->z - r || p->z > c->z + r) return 0;
@@ -43,10 +23,10 @@ struct Character {
 struct Turn;
 extern "C" {
 extern int sda_m7030;
-void Character_StartMoveByAct(Character *, int action, Point *to, float speed);    /* starts a move */
-int fn_800ecf7c(int *, Character *, Point *to, int far, float speed);  /* 1 arrived, 2 lost */
-void fn_8001e79c(struct TurnState *, int);
-void Activities_StartSteerBase_v2(struct TurnState *, float heading, int);
+void Character_StartMoveByAct(Character *, int action, V3 *to, float speed);    /* starts a move */
+int fn_800ecf7c(int *, Character *, V3 *to, int far, float speed);  /* 1 arrived, 2 lost */
+void fn_8001e79c(struct ActivityData *, int);
+void Activities_StartSteerBase_v2(struct ActivityData *, float heading, int);
 float fabsf_ptr(float *);    /* absolute value */
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
@@ -56,35 +36,35 @@ struct WalkTo {
     int action;
     int state;
     Character *who;
-    u8 Step(Point *to, int how, float heading, float near, float far);
+    u8 Step(V3 *to, int how, float heading, float near, float far);
 };
-u8 WalkTo::Step(Point *to, int how, float heading, float near, float far) {
+u8 WalkTo::Step(V3 *to, int how, float heading, float near, float far) {
     Character *c = who;
-    Vector d;
+    V4 d;
     float distance;
     float speed;
     u8 running;
     int now;
     u8 changed;
-    if (c->gone) return 0;
+    if (c->flags234.b0) return 0;
     speed = far;
     {
-        Vector *pd = &d;
-        float dz = c->at.z - to->z;
-        float dx = c->at.x - to->x;
-        float dy = c->at.y - to->y;
+        V4 *pd = &d;
+        float dz = c->pos.z - to->z;
+        float dx = c->pos.x - to->x;
+        float dy = c->pos.y - to->y;
         pd->x = dx;
         pd->y = dy;
         pd->z = dz;
-        running = c->running != 0;
-        now = c->action;
+        running = c->state30c.b4 != 0;
+        now = c->activity.data.id;
         float zz = pd->z * pd->z;
         float xx = pd->x * pd->x;
         distance = xx + zz;
     }
     if (running) speed = near;
     if (state != TURNING && !running && distance <= far * far) {
-        float off = Wrap(c->heading - heading);
+        float off = Wrap(c->yaw - heading);
         if (fabsf_ptr(&off) > 0.08726646f) state = TURN;
     } else {
         changed = 0;
@@ -98,11 +78,11 @@ u8 WalkTo::Step(Point *to, int how, float heading, float near, float far) {
         /* the DOL has the goal check in both branches (0x800ed698 and 0x800ed74c) */
         if (now != 0x10 && distance <= 4.0f) {
             c = who;
-            c->CheckGoal(to);
+            ((CharacterFns *)c)->CheckGoal(to);
             Character_StartMoveByAct(c, 0xe, to, speed);
         } else {
             c = who;
-            c->CheckGoal(to);
+            ((CharacterFns *)c)->CheckGoal(to);
             Character_StartMoveByAct(c, 0x10, to, speed);
         }
         state = WALKING;
@@ -114,13 +94,13 @@ u8 WalkTo::Step(Point *to, int how, float heading, float near, float far) {
     }
     if (state == TURN) {
         c = who;
-        if (heading > 9999.0f) fn_8001e79c(&c->turn, -1);
-        else if (c->turn.turned) Activities_StartSteerBase_v2(&c->turn, heading, how);
+        if (heading > 9999.0f) fn_8001e79c(&c->activity.data, -1);
+        else if (c->activity.data.flags.half.f2) Activities_StartSteerBase_v2(&c->activity.data, heading, how);
         state = TURNING;
     }
     if (state == TURNING) {
-        if (who->turn.turned) state = DONE;
+        if (who->activity.data.flags.half.f2) state = DONE;
     }
-    action = who->action;
+    action = who->activity.data.id;
     return state == DONE;
 }

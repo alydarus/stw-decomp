@@ -258,3 +258,7 @@ extern "C" void HealthBars_Update(T *t) {
     }
     if (t->active) { bf4o_12(t); }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(X, AT(X, power, Shared_Character, power));

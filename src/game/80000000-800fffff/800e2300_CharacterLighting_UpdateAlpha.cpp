@@ -21,16 +21,12 @@ struct V3 {
     V3 operator-(const V3 &o) const { return V3(x - o.x, y - o.y, z - o.z); }
     float mag2() const { return x * x + y * y + z * z; }
 };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 
-struct Ent {
-    char x0[0x14];
-    V3 pos;
-    char x20[0x58 - 0x20];
-    V3 lastPosition;
-};
 
 struct O {
-    Ent *object;
+    Character *object;
     u8 running;
     u8 inView;
     char x6[2];
@@ -39,8 +35,8 @@ struct O {
 
 extern "C" void CharacterLighting_UpdateAlpha(O *o)
 {
-    Ent *e = o->object;
-    V3 d = e->pos - e->lastPosition;
+    Character *e = o->object;
+    V3 d = (*(V3 *)&e->pos) - (*(V3 *)&e->prev_pos);
     float r = 0.5f * sda_m7528;
     if (!(d.mag2() > r * r))
         return;

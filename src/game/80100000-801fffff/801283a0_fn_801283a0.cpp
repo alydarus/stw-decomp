@@ -17,18 +17,21 @@ f64 cos(f64);
 f64 sin(f64);
 }
 
-struct P_80071c04 {
+struct V4 {
     f32 x, y, z, w;
-    P_80071c04() {}
-    P_80071c04(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+    V4() {}
+    V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct S_80071c04 {
     u8 pad0[0x100];
     void *first;
 };
-struct V4_801283a0 : P_80071c04 {
+struct V4_801283a0 : V4 {
     V4_801283a0() {}
-    V4_801283a0(f32 vx, f32 vy, f32 vz) : P_80071c04(vx, vy, vz) {}
+    V4_801283a0(f32 vx, f32 vy, f32 vz) : V4(vx, vy, vz) {}
     V4_801283a0 operator-(const V4_801283a0 &o) const { return V4_801283a0(x - o.x, y - o.y, z - o.z); }
     void rotY(f32 a) {
         f32 t = x;
@@ -40,7 +43,7 @@ struct V4_801283a0 : P_80071c04 {
     f32 magXZ2() const { return x * x + z * z; }
 };
 
-struct Character_801283a0;
+struct Character;
 struct Character;
 
 struct Nav_3c {
@@ -49,7 +52,7 @@ struct Nav_3c {
     u8 : 3;
 };
 
-struct T_80125414 {
+struct TargetModule {
     u8 pad0[0x2c];
     Character *target;
     u8 pad30[0x3c - 0x30];
@@ -60,17 +63,7 @@ struct T_80125414 {
     inline void *x2c_x98();
 };
 
-struct CombatManager_801283a0 {
-    u8 pad0[0x104];
-    T_80125414 *navigator;
-    u8 pad108[0x11c - 0x108];
-    s32 melee_flag;
-};
 
-struct BattleStats_801283a0 {
-    u8 pad0[0x52];
-    s16 max_health;
-};
 
 struct Flags233_801283a0 {
     u8 b0 : 1;
@@ -82,37 +75,19 @@ struct Flags233_801283a0 {
     u8 b6_7 : 2;
 };
 
-struct Character_801283a0 {
-    u8 pad0[0x14];
-    V4_801283a0 pos;
-    u8 pad24[0x50 - 0x24];
-    f32 yaw;
-    u8 pad54[0x233 - 0x54];
-    Flags233_801283a0 flags233;
-    u8 pad234[0x310 - 0x234];
-    BattleStats_801283a0 *stats;
-    u8 pad314[0x31a - 0x314];
-    s16 hp;
-    u8 pad31c[0x548 - 0x31c];
-    CombatManager_801283a0 *combat_mgr;
-    u8 pad54c[0x588 - 0x54c];
-    Character_801283a0 **enemies;
-    u8 pad58c[0x598 - 0x58c];
-    s32 enemy_count;
-    u8 pad59c[0x61c - 0x59c];
-    Character_801283a0 *next_in_cell;
-
-    bool dead() const { return flags233.dead; }
+/* functions of this file on the shared Character */
+struct Character_801283a0 : Character {
+    bool dead() const { return flags233.b1; }
 };
 
 
 struct T_801283a0 {
     u8 pad0[0x24];
-    Character_801283a0 *owner;
+    Character *owner;
     u8 pad28[0x2c - 0x28];
-    Character_801283a0 *target;
+    Character *target;
     u8 pad30[0x80 - 0x30];
-    Character_801283a0 *named_target;
+    Character *named_target;
 };
 
 struct EntityManager;
@@ -121,14 +96,14 @@ extern "C" {
 extern EntityManager D_8035b330;
 extern void *D_80478748;
 VO *EntityManager_get_entity_mapped(EntityManager *, u32);
-bool fn_8012b0ac(T_801283a0 *, Character_801283a0 *, f32);
-void fn_80125968(T_801283a0 *, Character_801283a0 *, s32, f32);
-void Speech_say_line8_if_near(Character_801283a0 *);
-void Grid_GetCellsInRadius(void *, const P_80071c04 *, f32, S_80071c04 **, s32, u8 *);
-bool fn_8012b22c(T_801283a0 *, Character_801283a0 *, s32, s32, f32);
+bool fn_8012b0ac(T_801283a0 *, Character *, f32);
+void fn_80125968(T_801283a0 *, Character *, s32, f32);
+void Speech_say_line8_if_near(Character *);
+void Grid_GetCellsInRadius(void *, const V4 *, f32, S_80071c04 **, s32, u8 *);
+bool fn_8012b22c(T_801283a0 *, Character *, s32, s32, f32);
 }
 
-inline void *T_80125414::x2c_x98() {
+inline void *TargetModule::x2c_x98() {
     if (order_flags.b4) {
         if (wantedId != 0) {
             return EntityManager_get_entity_mapped(&D_8035b330, wantedId)->s42();
@@ -139,15 +114,15 @@ inline void *T_80125414::x2c_x98() {
 }
 
 extern "C" void fn_801283a0(T_801283a0 *self) {
-    Character_801283a0 *e = self->named_target;
+    Character *e = self->named_target;
     s32 n = e->enemy_count;
-    if (e->hp < (e->stats->max_health >> 2)) {
+    if (e->health.hp < (e->health.stats->max_health >> 2)) {
         V4_801283a0 f(0.0f, 0.0f, 1.0f);
         f.rotY(e->yaw);
-        Character_801283a0 *r[3] = { 0, 0, 0 };
-        Character_801283a0 *c;
+        Character *r[3] = { 0, 0, 0 };
+        Character *c;
         for (s32 i = 0; i < n; i++) {
-            c = self->named_target->enemies[i];
+            c = self->named_target->enemies.items[i];
             if (c != self->target && c->combat_mgr) {
                 void *t = c->combat_mgr->navigator->x2c_x98();
                 if (t == self->named_target && fn_8012b0ac(self, c, 144.0f)) {
@@ -155,7 +130,7 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
                         r[2] = c;
                     }
                     f32 dz, cx, dx, cz, d;
-                    Character_801283a0 *p = self->named_target;
+                    Character *p = self->named_target;
                     cz = c->pos.z;
                     dz = cz - p->pos.z;
                     cx = c->pos.x;
@@ -163,7 +138,7 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
                     d = dx * f.x + dz * f.z;
                     if (c->combat_mgr->melee_flag == 1) {
                         if (d <= 0.0f) {
-                            Character_801283a0 *q = self->owner;
+                            Character *q = self->owner;
                             fn_80125968(self, c, 1, V4_801283a0(cx - q->pos.x, c->pos.y - q->pos.y, cz - q->pos.z).magXZ2());
                             Speech_say_line8_if_near(self->owner);
                             return;
@@ -180,17 +155,17 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
             }
         }
         if (r[0]) {
-            fn_80125968(self, r[0], 1, (r[0]->pos - self->owner->pos).magXZ2());
+            fn_80125968(self, r[0], 1, ((*(V4_801283a0 *)&r[0]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
             Speech_say_line8_if_near(self->owner);
             return;
         }
         if (r[1]) {
-            fn_80125968(self, r[1], 1, (r[1]->pos - self->owner->pos).magXZ2());
+            fn_80125968(self, r[1], 1, ((*(V4_801283a0 *)&r[1]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
             Speech_say_line8_if_near(self->owner);
             return;
         }
         if (r[2]) {
-            fn_80125968(self, r[2], 1, (r[2]->pos - self->owner->pos).magXZ2());
+            fn_80125968(self, r[2], 1, ((*(V4_801283a0 *)&r[2]->pos) - (*(V4_801283a0 *)&self->owner->pos)).magXZ2());
             Speech_say_line8_if_near(self->owner);
             return;
         }
@@ -198,18 +173,18 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
 
     u8 k;
     S_80071c04 *g[9];
-    Grid_GetCellsInRadius(D_80478748, &self->named_target->pos, 12.0f, g, 9, &k);
-    Character_801283a0 *b2, *b1;
+    Grid_GetCellsInRadius(D_80478748, &(*(V4_801283a0 *)&self->named_target->pos), 12.0f, g, 9, &k);
+    Character *b2, *b1;
     b1 = 0;
     b2 = 0;
     f32 m2, m1;
     m1 = 100000.0f;
     m2 = m1;
     for (u8 i = 0; i < k; i++) {
-        for (Character_801283a0 *c = static_cast<Character_801283a0 *>(g[i]->first); c != 0; c = c->next_in_cell) {
-            if (!c->dead() && !c->flags233.b0 && fn_8012b22c(self, c, 1, 1, -1.0f)) {
+        for (Character *c = static_cast<Character *>(g[i]->first); c != 0; c = c->link.next) {
+            if (!((const Character_801283a0 *)c)->dead() && !c->flags233.b0 && fn_8012b22c(self, c, 1, 1, -1.0f)) {
                 f32 cx, cz, dx, dz, d1;
-                Character_801283a0 *p = self->named_target;
+                Character *p = self->named_target;
                 cz = c->pos.z;
                 dz = cz - p->pos.z;
                 cx = c->pos.x;
@@ -217,7 +192,7 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
                 d1 = dx * dx + dz * dz;
                 if (d1 < 144.0f) {
                     f32 ex, ez;
-                    Character_801283a0 *q = self->owner;
+                    Character *q = self->owner;
                     ez = cz - q->pos.z;
                     ex = cx - q->pos.x;
                     if (c->flags233.b5) {

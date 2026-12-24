@@ -73,3 +73,7 @@ extern "C" void CharacterLighting_Apply(O *o, int a) {
     fn_8020bebc(D_8035a138.x0, &s);
     fn_8020c0c4(arr, r, &p);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(E, AT(E, skeleton, Shared_Character, anim.skeleton) && AT(E, bone_matrices, Shared_Character, anim.bone_matrices) && AT(E, flags233, Shared_Character, flags233));

@@ -4,6 +4,7 @@
  * target. Character position is +0x14 in w6_types.h. GC 8012aecc and 8012af04
  * write the same crowd pointers. The registry stride is 0x20. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct Character Character;
 typedef struct Crowd {
@@ -13,19 +14,6 @@ typedef struct Crowd {
     char p1c[4];
 } Crowd;
 
-struct Character {
-    char p0[0x14];
-    f32 x, y, z;
-    char p20[0x520 - 0x20];
-    Crowd *crowd;
-    char p524[8];
-    Character *next;
-};
-
-typedef struct CombatManager {
-    char p0[0x128];
-    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1;
-} CombatManager;
 
 typedef struct Navigator {
     char p0[0x24];
@@ -54,8 +42,8 @@ void fn_80129238(Navigator *nav)
     f32 best;
 
     manager = nav->manager;
-    manager->b4 = 1;
-    manager->b3 = 0;
+    manager->flags128.b4 = 1;
+    manager->flags128.b3 = 0;
     best = 1e30f;
     closest = NULL;
     for (i = 0; D_803a8674[0].count > i; i++) {
@@ -63,11 +51,11 @@ void fn_80129238(Navigator *nav)
         if (crowd == nav->owner->crowd) continue;
         member = crowd->head;
         if (!member || member == nav->target || !fn_8012b22c(nav, member, 1, 1, -1.0f)) continue;
-        for (; member; member = member->next) {
+        for (; member; member = member->next_in_crowd) {
             f32 dy, dx, dz, distanceSq;
-            dy = nav->owner->y - member->y;
-            dz = nav->owner->z - member->z;
-            dx = nav->owner->x - member->x;
+            dy = nav->owner->pos.y - member->pos.y;
+            dz = nav->owner->pos.z - member->pos.z;
+            dx = nav->owner->pos.x - member->pos.x;
             distanceSq = dx * dx + dy * dy + dz * dz;
             if (distanceSq < best) {
                 best = distanceSq;
@@ -77,5 +65,5 @@ void fn_80129238(Navigator *nav)
     }
     nav->targetCrowd = closest;
     if (nav->owner->crowd) nav->owner->crowd->targetCrowd = closest;
-    nav->manager->b4 = 0;
+    nav->manager->flags128.b4 = 0;
 }

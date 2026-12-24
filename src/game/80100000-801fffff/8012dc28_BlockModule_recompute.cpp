@@ -3,16 +3,13 @@
    GC 8012e348 sets the guard bit at +0x74. GC 8012e9ec stores the muller test in bit 0x10 at +0x75. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
 struct Clock { f32 now, step, x8; };
 extern "C" Clock D_80360434;
-struct Character {
-    char p0[0x352];
-    u8 shield_broken : 1, rest : 7;
-};
 /* the block module of a character (as in 8012de54) */
 struct BlockModule {
     char p0[0x2c];
@@ -30,7 +27,7 @@ struct BlockModule {
     void Stop();
 };
 void BlockModule::Stop() {
-    if (owner->shield_broken && !x75c) {
+    if (owner->health.flags42.b0 && !x75c) {
         if (guarding) Reset();
         state = 3;
         hold = 0;

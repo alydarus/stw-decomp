@@ -6,39 +6,20 @@
    The old target's own target is read through getTarget: the DOL keeps it as a variable (r4, 0x8012ac78). The offset is a 4-float vector filled by 3-float helpers:
    both slots are 16 bytes and only x, y, z are stored (0x8012ad74 - 0x8012ad84). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct V3 { f32 x, y, z; } V3;
-typedef struct V4 { f32 x, y, z, w; } V4;
-typedef struct Z { char p0[0x10]; u8 b10; char p11; u16 h12; } Z;
-typedef struct R { char p0[0x73]; u8 b73; s8 b74; } R;
-typedef struct P {
-    char p0[6];
-    u16 h6;
-    char p8[0xc];
-    V3 pos;
-    char p20[0x224 - 0x20];
-    f32 ground_y;
-    char p228[0x30c - 0x228];
-    u8 state30c;
-    char p30d[3];
-    R *stats;
-    char p314[0x430 - 0x314];
-    u8 g80 : 1, g40 : 1;
-    char p431[3];
-    u32 attacker_num_sum;
-    struct P *rival; char p43c[0x520 - 0x43c]; Z *crowd;
-} P;
-typedef struct B { char p0[0x11c]; int melee_flag; } B;
+typedef struct Crowd { char p0[0x10]; u8 b10; char p11; u16 h12; } Crowd;
 typedef struct O {
     char p0[0x24];
-    P *owner;
-    B *manager;
-    P *target;
-    P *prev_target;
+    Character *owner;
+    CombatManager *manager;
+    Character *target;
+    Character *prev_target;
     char p34[4];
     f32 scan_timer;
     char p3c[4];
@@ -50,33 +31,33 @@ typedef struct O {
     char p75[0x7c - 0x75];
     f32 oldTargetTime;
     char p80[8];
-    P *oldTarget;
+    Character *oldTarget;
     int oldTargetId;
     char p90[0xb8 - 0x90];
     int target_frames;
 } O;
-extern P *sda_m7708;
+extern Character *sda_m7708;
 extern f32 sda_m8000;
 extern const f32 sda2_m6298, sda2_m6290;
-void Tactics_LeaveGroup(R **, P *);
-u8 Character_IsBystanderNear(P *, P *);
-u8 fn_8012b22c(O *, P *, int, int, f32);
-void fn_80125968(O *, P *, int, f32);
+void Tactics_LeaveGroup(BattleStats **, Character *);
+u8 Character_IsBystanderNear(Character *, Character *);
+u8 fn_8012b22c(O *, Character *, int, int, f32);
+void fn_80125968(O *, Character *, int, f32);
 static inline void set(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline void sub(V3 *d, const V3 *a, const V3 *b) { set(d, a->x - b->x, a->y - b->y, a->z - b->z); }
 static inline f32 flatSq(const V3 *v) { return v->x * v->x + v->z * v->z; }
-static inline P *getTarget(P *p) { return p->rival; }
+static inline Character *getTarget(Character *p) { return p->health.rival; }
 /* drop the old target's count of chasers; the DOL tests p again here after the early exit (second beq at 0x8012ab60) */
-static inline void Unlink(O *o, P *p) {
+static inline void Unlink(O *o, Character *p) {
     if (p != 0 && p->crowd != 0) {
-        Z *z = p->crowd;
+        Crowd *z = p->crowd;
         if (o->owner->crowd) z->h12--;
         else z->b10--;
     }
 }
-u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
+u8 fn_8012ab24(O *o, Character *t, int a5, u8 a6, int a7) {
     if (t == 0) {
-        P *p;
+        Character *p;
         p = o->target;
         if (p == 0) goto fail;
         Unlink(o, p);
@@ -85,16 +66,16 @@ u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
             o->f20 = 0;
         }
         if (o->target) {
-            P *q;
-            Tactics_LeaveGroup(&o->target->stats, o->owner);
+            Character *q;
+            Tactics_LeaveGroup(&o->target->health.stats, o->owner);
             q = o->target;
-            if (q->attacker_num_sum > (u32)o->owner->stats->b74) q->attacker_num_sum = q->attacker_num_sum - o->owner->stats->b74;
-            else q->attacker_num_sum = 0;
-            q->g80 = q->attacker_num_sum >= q->stats->b73;
-            q->g40 = q->attacker_num_sum >= q->stats->b73 * 2;
+            if (q->health.attacker_num_sum > (u32)o->owner->health.stats->effective_attacker_num) q->health.attacker_num_sum = q->health.attacker_num_sum - o->owner->health.stats->effective_attacker_num;
+            else q->health.attacker_num_sum = 0;
+            q->health.flags120.b0 = q->health.attacker_num_sum >= q->health.stats->ideal_min_attackers;
+            q->health.flags120.b1 = q->health.attacker_num_sum >= q->health.stats->ideal_min_attackers * 2;
             o->f02 = 1;
             o->scan_timer = sda2_m6298;
-            if (getTarget(o->target) == o->owner) o->target->rival = 0;
+            if (getTarget(o->target) == o->owner) o->target->health.rival = 0;
         }
         o->f80 = 1;
         o->prev_target = o->target;
@@ -115,16 +96,16 @@ u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
         o->target_pos_w = w; /* ORIGINAL READS UNSET VALUE: w is never set, stfs f3 at 0x8012accc (fix for PC port) */
         if (o->target == t) goto fail;
         if (o->target && t == sda_m7708 && Character_IsBystanderNear(o->target, o->owner)) {
-            P *p;
+            Character *p;
             p = o->target;
             o->oldTarget = p;
-            if (p) o->oldTargetId = p->h6;
+            if (p) o->oldTargetId = p->uid;
             o->oldTargetTime = sda2_m6298;
         }
         if (a6 || !o->target || t == sda_m7708) {
             V4 d;
             f32 dist;
-            sub((V3 *)&d, &o->owner->pos, &t->pos);
+            sub((V3 *)&d, &(*(V3 *)&o->owner->pos), &(*(V3 *)&t->pos));
             dist = flatSq((V3 *)&d);
             if (t == o->target) goto fail;
             if (fn_8012b22c(o, t, a5, a7, dist)) {
@@ -132,10 +113,10 @@ u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
                 o->target_frames = 0;
                 return 1;
             }
-        } else if ((f32)o->target_frames > sda2_m6290 * sda_m8000 && o->manager->melee_flag != 1 && !(o->owner->state30c >> 6 & 1)) {
+        } else if ((f32)o->target_frames > sda2_m6290 * sda_m8000 && o->manager->melee_flag != 1 && !(WHOLE_BYTE(o->owner->state30c) >> 6 & 1)) {
             V4 d;
             f32 dist;
-            sub((V3 *)&d, &o->owner->pos, &t->pos);
+            sub((V3 *)&d, &(*(V3 *)&o->owner->pos), &(*(V3 *)&t->pos));
             dist = flatSq((V3 *)&d);
             if (t == o->target) goto fail;
             if (fn_8012b22c(o, t, a5, a7, dist)) {

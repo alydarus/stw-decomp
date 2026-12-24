@@ -7,6 +7,8 @@
  * Shape note: the limit is a separate int divided in its own statement after the stamina pointer and the health
  * are read (one expression swaps r3/r4 at 0x80124d90..0x80124da8). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 struct Cue_80124c84;
 
@@ -53,28 +55,15 @@ struct Cue_80124c84 {
     }
 };
 
-struct Body_80124c84 {
+struct PowerState {
     char p0[0x1a];
     s16 stance;
 };
 
-struct Stamina_80124c84 {
-    char p0[0x52];
-    s16 max;
-};
-
-struct Hero_80124c84 {
-    char p0[0xc0];
-    Body_80124c84 *body;
-    char pc4[0x310 - 0xc4];
-    Stamina_80124c84 *stamina;
-    char p314[0x31a - 0x314];
-    s16 health;
-};
 
 struct World_80124c84 {
     char p0[8];
-    Hero_80124c84 *hero;
+    Character *hero;
 };
 
 struct Menu_80124c84 {
@@ -102,10 +91,10 @@ extern World_80124c84 D_80358f58;
 extern Busy_80124c84 D_804575a0;
 extern Menu_80124c84 D_8038d3c8;
 extern void *sda_m7504;
-extern Hero_80124c84 *sda_m7708;
+extern Character *sda_m7708;
 extern Lock_80124c84 sda_m7068;
 
-extern "C" s32 PowerState_get_meter(Body_80124c84 *b);
+extern "C" s32 PowerState_get_meter(PowerState *b);
 extern "C" void Display_Update(void *t, int a, int b, int c, u8 skip);
 extern "C" void FxHandle2D_stop(Cue_80124c84 *c);
 extern "C" void fn_8017fec0(Cue_80124c84 *c);
@@ -124,18 +113,18 @@ static inline bool locked()
 
 extern "C" void fn_80124c84(Owner_80124c84 *o, u8 skip)
 {
-    Hero_80124c84 *h = D_80358f58.hero;
-    u32 hp = h->health;
-    s16 stance = h->body->stance;
-    s32 lv = PowerState_get_meter(h->body);
+    Character *h = D_80358f58.hero;
+    u32 hp = h->health.hp;
+    s16 stance = h->power->stance;
+    s32 lv = PowerState_get_meter(h->power);
     Display_Update(sda_m7504, hp, stance, lv, skip);
     if (D_804575a0.owner || menuOpen()) {
         if (o->cue.voice && o->cue.playing())
             FxHandle2D_stop(&o->cue);
     }
-    Stamina_80124c84 *st = sda_m7708->stamina;
-    s16 now = sda_m7708->health;
-    int low = st->max;
+    BattleStats *st = sda_m7708->health.stats;
+    s16 now = sda_m7708->health.hp;
+    int low = st->max_health;
     low /= 5;
     if (now <= low) {
         if (hp == 0) {

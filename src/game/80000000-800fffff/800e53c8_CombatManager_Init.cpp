@@ -74,3 +74,11 @@ void CombatManager_Init(CombatManager *o, Character *e) {
     Build__13CombatManagerFv(o);
     o->reset();
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Arena, AT(Arena, data, Shared_ModulePool, data) && AT(Arena, used, Shared_ModulePool, used) && sizeof(Arena) == sizeof(Shared_ModulePool));
+SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, pool, Shared_Character, pool));
+SAME_LAYOUT(CombatManager, AT(CombatManager, ring_cursor, Shared_CombatManager, ring.cursor) && AT(CombatManager, ring_live, Shared_CombatManager, ring.live) && AT(CombatManager, ring_write, Shared_CombatManager, ring.write) &&
+    AT(CombatManager, owner, Shared_CombatManager, owner) && AT(CombatManager, char_class, Shared_CombatManager, char_class) && AT(CombatManager, navigator, Shared_CombatManager, navigator) &&
+    AT(CombatManager, steering, Shared_CombatManager, steering));

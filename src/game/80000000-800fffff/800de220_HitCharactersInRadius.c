@@ -1,28 +1,16 @@
 /* 800de220 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HitCharactersInRadius */
 /* alliance_group: character_generated.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct V3 { float x, y, z; } V3;
-typedef struct V4 { float x, y, z, w; } V4;
-typedef struct E {
-    char p0[0x14];
-    V4 v;
-    char p24[0x232 - 0x24];
-    u8 alliance_group;
-    char p233;
-    B8 f234;
-    char p235[0x61c - 0x235];
-    struct E *next;
-} E;
-typedef struct Cell { char p[0x100]; E *head; char p104[0xc]; } Cell;
+typedef struct Cell { char p[0x100]; Character *head; char p104[0xc]; } Cell;
 typedef struct G G;
 extern char *sda_m69c0;
 extern Cell (*sda_m7538)[40];
 extern unsigned D_8038ca98[];
 extern void FUN_80281a38(char *, V3 *, int, int);
-extern void Character_TakeImpact(E *, int, E *, int, int);
+extern void Character_TakeImpact(Character *, int, Character *, int, int);
 
 static inline void set3(V4 *d, float x, float y, float z)
 {
@@ -51,7 +39,7 @@ static inline unsigned ally(int a, int b)
     return (1 << a) & D_8038ca98[(u8)b];
 }
 
-void HitCharactersInRadius(G *g, const V3 *p, int type, float r, E *src)
+void HitCharactersInRadius(G *g, const V3 *p, int type, float r, Character *src)
 {
     float r2 = r * r;
     unsigned dmg = 0x32;
@@ -67,7 +55,7 @@ void HitCharactersInRadius(G *g, const V3 *p, int type, float r, E *src)
     u32 j1;
     u32 i;
     u32 j;
-    E *e;
+    Character *e;
     float l;
     V4 t, v;
     V4 *pt = &t, *pv = &v;
@@ -94,11 +82,11 @@ void HitCharactersInRadius(G *g, const V3 *p, int type, float r, E *src)
     j1 = (u32)(int)(z1 + 320.0f) >> 4;
     for (i = i0; i <= i1; i++) {
         for (j = j0; j <= j1; j++) {
-            for (e = ((Cell *)((char *)sda_m7538 + i * 0x2a80 + j * 0x110))->head; e != 0; e = e->next) {
-                set3(pt, e->v.x - p->x, e->v.y - p->y, e->v.z - p->z);
+            for (e = ((Cell *)((char *)sda_m7538 + i * 0x2a80 + j * 0x110))->head; e != 0; e = e->link.next) {
+                set3(pt, e->pos.x - p->x, e->pos.y - p->y, e->pos.z - p->z);
                 cpy4(pv, pt);
                 l = len2(pv);
-                if (e != src && l <= r2 && !e->f234.b0) {
+                if (e != src && l <= r2 && !e->flags234.b0) {
                     if (ally(e->alliance_group, src->alliance_group))
                         Character_TakeImpact(e, 4, src, dmg, 0);
                     else if (hit)

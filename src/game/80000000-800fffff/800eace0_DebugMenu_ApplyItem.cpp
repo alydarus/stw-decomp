@@ -570,3 +570,13 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     if (item == Star) menu->on[Star] = 0;
     return 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo));
+SAME_LAYOUT(Health, AT(Health, hp, Shared_Health, hp));
+SAME_LAYOUT(Fighter, AT(Fighter, keys, Shared_Character, progress) && AT(Fighter, power, Shared_Character, power) && AT(Fighter, flags233, Shared_Character, flags233) &&
+    AT(Fighter, flags234, Shared_Character, flags234) && AT(Fighter, p235, Shared_Character, flags235) && AT(Fighter, flags236, Shared_Character, flags236) &&
+    AT(Fighter, activity, Shared_Character, activity) && AT(Fighter, health, Shared_Character, health) && AT(Fighter, brain, Shared_Character, order_cur) &&
+    AT(Fighter, loot, Shared_Character, order_next) && AT(Fighter, level, Shared_Character, link.cell));
+SAME_LAYOUT(Game, AT(Game, x234, Shared_Character, flags234) && AT(Game, damage, Shared_Character, health.mode));

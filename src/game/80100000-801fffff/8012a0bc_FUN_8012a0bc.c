@@ -13,10 +13,9 @@
    - The angle is reduced by wrap() of include/game/inl_shared.h (8012a0c0..8012a130).
    - Octant limits are pi/8, 3pi/8, 5pi/8 and 7pi/8. */
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 x, y, z; } V3;
-typedef struct { char p0[0x50]; f32 yaw; } Character;
 typedef struct {
     char p0[0x2c];
     Character *target;

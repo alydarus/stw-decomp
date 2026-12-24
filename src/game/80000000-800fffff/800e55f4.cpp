@@ -494,3 +494,10 @@ void CombatManager::Build() {
         fflush(D_8034b3c0.x50);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(CharacterType, AT(CharacterType, kind, Shared_BattleStats, combat_module_set) && AFTER(CharacterType, p5a, Shared_BattleStats, flags77));
+SAME_LAYOUT(Character, AT(Character, model, Shared_Character, char_type) && AT(Character, type, Shared_Character, health.stats) && AT(Character, pool, Shared_Character, pool));
+SAME_LAYOUT(CombatManager, AT(CombatManager, mod_positional, Shared_CombatManager, modules) && AT(CombatManager, character, Shared_CombatManager, owner) && AT(CombatManager, range, Shared_CombatManager, char_class) &&
+    AT(CombatManager, navigator, Shared_CombatManager, navigator) && AT(CombatManager, steering, Shared_CombatManager, steering));

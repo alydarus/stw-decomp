@@ -1,6 +1,7 @@
 /* 800ccd04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HealthBars_QueueHit */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 extern "C" {
 typedef unsigned char u8;
@@ -24,10 +25,6 @@ T8 *xc8;
 typedef struct {
 void **vt;
 } Ob;
-typedef struct {
-char p[0x232];
-u8 b232;
-} Gm;
 typedef struct {
 Ob *obj;
 int a;
@@ -68,7 +65,7 @@ char p87a[2];
 Ent ent[5];
 } Hud;
 extern G D_8038d1b4[];
-extern Gm *sda_m7708;
+extern Character *sda_m7708;
 extern unsigned int D_8038ca98[];
 extern int sprintf(char *, const char *, ...);
 extern void HealthBar_Show(Sub *, const char *, u8, u8, int, int, unsigned int);
@@ -195,7 +192,7 @@ void HealthBars_QueueHit(Hud *h, Ob *obj, const char *text, u8 col, int a, int b
         if (c) {
             sel = ((VC1 *)(t))->f() ? 1 : 2;
         } else {
-            sel = ((1 << t->xc8->b70) & mask(sda_m7708->b232)) ? 2 : 1;
+            sel = ((1 << t->xc8->b70) & mask(sda_m7708->alliance_group)) ? 2 : 1;
         }
     } else {
         sel = 2;

@@ -1,21 +1,19 @@
 /* 800e92ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DebugMenu_Open */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct C3 { u8 r, g, b; };
 struct C4 { u8 r, g, b, a; };
 struct Lt { C3 fog; C3 amb; C4 sh; int n; C4 col; };
-struct V4 { f32 x, y, z, w; };
 struct Env { V4 pos; V4 tgt; Lt l; };
 class Nm { public: virtual char *name(); };
 struct Lst { Nm **v; u32 n; int x8; int xc; };
 struct NE { int x0; char s[1]; };
 struct G361 { char p[0x50]; NE *x50[0x20]; u32 xd0; };
 struct CP { char p[0x18]; int x18; };
-struct E { char p[0x352]; F8 f352; };
-struct G58 { char p[8]; E *x8; };
+struct G58 { char p[8]; Character *x8; };
 struct G7b { char p[0x28]; u8 x28; };
 struct O {
     char p0[0x28]; u8 x28[0x7b0 - 0x28]; u32 x7b0; char p7b4[4]; u32 x7b8; u32 x7bc; char p7c0[0x7c8 - 0x7c0]; int x7c8;
@@ -171,7 +169,7 @@ extern "C" void Build__9DebugMenuFv(O *o) {
         }
         {
             u8 r = 0;
-            if (!D_80358f58.x8->f352.a1 || !D_80358f58.x8->f352.a2) r = 1;
+            if (!D_80358f58.x8->health.flags42.b1 || !D_80358f58.x8->health.flags42.b2) r = 1;
             o->x28[0x3a] = r;
         }
         o->x28[0x4c] = o->x28[0x3a];

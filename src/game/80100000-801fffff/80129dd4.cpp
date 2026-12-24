@@ -50,16 +50,12 @@ struct V4 {
     V4 operator+(const V4 &b) const { return V4(x + b.x, y + b.y, z + b.z); }
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
 };
-struct Fl { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct P {
-    char p0[0x14]; V4 pos;        /* 0x14 */
-    char p24[0x58 - 0x24]; V4 old; /* 0x58 */
-    char p68[0x30c - 0x68]; Fl f30c;
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct O {
-    char p0[0x2c]; P *p;          /* 0x2c */
+    char p0[0x2c]; Character *p;          /* 0x2c */
     char p30[0x44 - 0x30]; V4 v;  /* 0x44 */
-    char p54[0x74 - 0x54]; Fl f74;
+    char p54[0x74 - 0x54]; Bits8 f74;
 };
 extern "C" f32 fabsf_ptr(f32 *);
 extern "C" f32 sda13_m7e40;
@@ -68,9 +64,9 @@ extern "C" f32 sda13_m7e3c;
 extern "C" void fn_80129dd4(O *o);
 void fn_80129dd4(O *o)
 {
-    P *p = o->p;
+    Character *p = o->p;
     /* ORIGINAL READS UNSET VALUE: the V4(x, y, z) ctor leaves w unset, s.w stored from never-set f13 (fix for PC port) */
-    V4 s = (p->pos - p->old) * sda13_m7e40 * sda13_m8000 + o->v * sda13_m7e3c;
+    V4 s = (p->pos - p->prev_pos) * sda13_m7e40 * sda13_m8000 + o->v * sda13_m7e3c;
     f32 lim = 0.025f * sda13_m8000;
     static f32 unused = 5.0f;
     if (fabsf_ptr(&s.x) < lim && fabsf_ptr(&s.z) < lim) {
@@ -81,7 +77,7 @@ void fn_80129dd4(O *o)
     } else {
         o->v = s;
         o->f74.b5 = 0;
-        if (o->p->f30c.b1) {
+        if (o->p->state30c.b1) {
             f32 xx = o->v.x * o->v.x;
             f32 zz = o->v.z * o->v.z;
             if (xx + zz > 4.0f) {

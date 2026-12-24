@@ -1,19 +1,18 @@
 /* 8012d4b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8012d4b4; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
+#include "include/shared/combat_manager.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct Y {
     u16 p0[3]; u16 uid; char p8[0x14 - 8]; f32 pos_x, pos_y, pos_z; char p20[0xc4 - 0x20]; int char_type;
     char pc8[0x254 - 0xc8]; int activity_id; char p258[0x30c - 0x258]; u8 f80 : 1, f40 : 1, f20 : 1;
     char p30d[0x5fd - 0x30d]; u8 x5fd;
 } Y;
-typedef struct { char p[0xd0]; u32 pending; u32 pump_mask; char pd8[5]; u8 live; char pde[0x118 - 0xde]; f32 frame_time; } P;
 typedef struct O {
-    char p0[0x28]; P *manager; Y *host; char p30[0x44 - 0x30]; Y *attacker; u32 attacker_uid; f32 block_time_left; f32 next_time;
+    char p0[0x28]; CombatManager *manager; Y *host; char p30[0x44 - 0x30]; Y *attacker; u32 attacker_uid; f32 block_time_left; f32 next_time;
     char p54[0x64 - 0x54]; f32 last_guard_time; char p68[4]; int state;
 } O;
 extern f32 D_80360434[];
@@ -27,9 +26,9 @@ static inline void chk(O *o) {
     Y *h = o->attacker;
     if (h && o->attacker_uid != h->uid) o->attacker = 0;
 }
-static inline s8 flag(P *p, u32 m) {
-    p->pump_mask = m;
-    return (p->pending & m) ? p->live : 0;
+static inline s8 flag(CombatManager *p, u32 m) {
+    p->ring.pump_mask = m;
+    return (p->ring.posted_types & m) ? p->ring.live : 0;
 }
 static inline V4 vsub(Y *a, Y *b) {
     V4 r;

@@ -153,3 +153,14 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
         if (bb) fn_80125968(t, bb, 1, t->owner->enemy_dist2[bi]);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AI, AT(AI, ideal_min_attackers, Shared_BattleStats, ideal_min_attackers));
+SAME_LAYOUT(Slot, AT(Slot, act, Shared_AttackGroup, leader) && AT(Slot, f, Shared_AttackGroup, flags) && sizeof(Slot) == sizeof(Shared_AttackGroup));
+SAME_LAYOUT(Mem, AT(Mem, ai, Shared_Health, stats) && AT(Mem, dist_sq, Shared_Health, dist_sq) && AT(Mem, s, Shared_Health, groups) &&
+    AT(Mem, nslots, Shared_Health, flagged_groups));
+SAME_LAYOUT(E, AT(E, yaw, Shared_Character, yaw) && AT(E, m, Shared_Character, health) && AT(E, flags430, Shared_Character, health.flags120) &&
+    AT(E, attacker_num_sum, Shared_Character, health.attacker_num_sum) && AT(E, crowd, Shared_Character, crowd) && AT(E, enemies, Shared_Character, enemies.items) &&
+    AT(E, enemy_dist2, Shared_Character, enemy_dist2.items) && AT(E, enemy_count, Shared_Character, enemy_count));
+SAME_LAYOUT(Q, AT(Q, steering, Shared_CombatManager, steering) && AT(Q, frame_time, Shared_CombatManager, frame_time) && AT(Q, melee_flag, Shared_CombatManager, melee_flag));

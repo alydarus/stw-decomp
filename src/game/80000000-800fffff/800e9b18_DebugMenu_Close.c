@@ -1,10 +1,9 @@
 /* 800e9b18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DebugMenu_Close */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { char p[0x234]; struct F8 f234; char p235[0x352 - 0x235]; struct F8 f352; } E;
-typedef struct { char p[8]; E *x8; } G;
+typedef struct { char p[8]; Character *x8; } G;
 typedef struct { char p[0x61]; u8 x61; u8 x62; char p63[0x76 - 0x63]; u8 x76; char p77[0x130 - 0x77]; u8 x130; char p131[0x788 - 0x131]; int page; u32 item; char p790[0x795 - 0x790]; u8 x795; u8 x796; u8 x797; char p798[0x7c0 - 0x798]; int x7c0; u8 *x7c4; } O;
 extern u32 D_804575a0[];
 extern G D_80358f58;
@@ -13,7 +12,7 @@ extern Q50 D_803a871c;
 extern char D_8031d160[][64];
 extern u8 sda_m7cc0;
 extern void DebugMenu_ReleaseText(O *);
-extern void Character_Freeze(E *, int);
+extern void Character_Freeze(Character *, int);
 extern void Take__11CameraStateFP11ModeRequest(void *, void *);
 extern void Changed__9DebugMenuFv(O *);
 extern void Apply__9DebugMenuFv(O *);
@@ -50,13 +49,13 @@ void DebugMenu_Close(O *o) {
     o->x797 = 0;
     DebugMenu_ReleaseText(o);
     if (o->x62) {
-        if (D_804575a0[0] == 0) D_80358f58.x8->f352.a1 = 0;
+        if (D_804575a0[0] == 0) D_80358f58.x8->health.flags42.b1 = 0;
     } else {
-        if (D_804575a0[0] == 0) D_80358f58.x8->f352.a1 = 1;
+        if (D_804575a0[0] == 0) D_80358f58.x8->health.flags42.b1 = 1;
     }
     if (o->x61) {
         if (D_804575a0[0] == 0) {
-            if (!D_80358f58.x8->f234.a6) Character_Freeze(D_80358f58.x8, 1);
+            if (!D_80358f58.x8->flags234.b6) Character_Freeze(D_80358f58.x8, 1);
         } else {
             Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
         }

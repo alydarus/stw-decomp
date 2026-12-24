@@ -128,3 +128,12 @@ void fn_80128000(O *o) {
     }
     if (o->target && p->hp > 0x32) fn_80127bf0(o, 0);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(R, AT(R, ideal_min_attackers, Shared_BattleStats, ideal_min_attackers) && AT(R, effective_attacker_num, Shared_BattleStats, effective_attacker_num));
+SAME_LAYOUT(A, AT(A, pos_x, Shared_Character, pos.x) && AT(A, pos_z, Shared_Character, pos.z) && AT(A, flags233, Shared_Character, flags233) &&
+    AT(A, stats, Shared_Character, health.stats) && AT(A, hp, Shared_Character, health.hp) && AT(A, dist_sq, Shared_Character, health.dist_sq) &&
+    AT(A, flags352, Shared_Character, health.flags42) && AT(A, flags430, Shared_Character, health.flags120) && AT(A, attacker_num_sum, Shared_Character, health.attacker_num_sum) &&
+    AT(A, rival, Shared_Character, health.rival) && AT(A, crowd, Shared_Character, crowd));
+SAME_LAYOUT(B, AT(B, flags128, Shared_CombatManager, flags128));

@@ -7,22 +7,17 @@
  * GC 8012cc24 decrements +8 for firing activities. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Character {
-    char p0[0x355];
-    u8 attackers;
-    char p356[0x5c8 - 0x356];
-    u8 missileSkillCount;
-};
 /* who is shot at; counts the attackers of a character */
 struct TargetRef {
     Character *target;
     void Set(Character *c) {
-        if (target) target->attackers--;
+        if (target) target->health.shooter_count--;
         target = c;
-        if (target) target->attackers++;
+        if (target) target->health.shooter_count++;
     }
 };
 struct Shooting {
@@ -35,7 +30,7 @@ struct Shooting {
     void Stop() {
         if (ref.target) {
             ref.Set(0);
-            owner->missileSkillCount = 0;
+            owner->shots_fired = 0;
         }
         shotParam = 0.0f;
         timer = 0;

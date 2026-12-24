@@ -39,7 +39,7 @@ struct Seek {
 extern "C" {
 extern int sda_m7030;
 void Activities_StartCircleTarget(ActivitySlot *anim, int clip, const V4 *slot, f32 speed, f32 blend);
-void Face__4WalkFP5ActorPC2V3if(void *mgr, Character *b, V4 *at, int mode, f32 radius);
+void Face__4WalkFP9CharacterPC2V3if(void *mgr, Character *b, V4 *at, int mode, f32 radius);
 bool fn_80135ffc(Seek *o, u8 quiet);
 }
 
@@ -109,7 +109,7 @@ bool fn_80135ffc(Seek *o, u8 quiet)
             b->steer_radius_sq = 0.1f * 0.1f;
     }
     if (fire) {
-        Face__4WalkFP5ActorPC2V3if(&sda_m7030, o->body, &o->goal, o->mode, o->radius);
+        Face__4WalkFP9CharacterPC2V3if(&sda_m7030, o->body, &o->goal, o->mode, o->radius);
         o->b66.b1 = 0;
     }
     return ok;

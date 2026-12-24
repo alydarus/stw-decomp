@@ -22,3 +22,8 @@ struct Shooting {
     void operator delete(void *) {}    /* the DOL has no delete test: the object lies in the character */
 };
 Shooting::~Shooting() { ref.Release(); }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Shooting, AT(Shooting, ref, Shared_ActivityData, flags) && AT(Shooting, owner, Shared_ActivityData, owner) && AT(Shooting, shots, Shared_ActivityData, id) &&
+    AT(Shooting, xc, Shared_ActivityData, vtbl));

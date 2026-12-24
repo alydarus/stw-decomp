@@ -15,10 +15,11 @@ struct V4 {
     f32 x, y, z, w;
     V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
 };
-struct Ent { char p0[0x14]; V4 pos; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Sub { char p0[0x14]; u8 x14; };
 struct O {
-    Ent *x0;
+    Character *x0;
     u8 x4;
     u8 x5;
     char p6[2];

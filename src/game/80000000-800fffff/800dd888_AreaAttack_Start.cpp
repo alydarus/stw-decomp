@@ -11,17 +11,8 @@
 /* Review (GPT-6.2 Astra): 800ddae0/e4 store and reload the clamped field. 80204360 indexes the table, 80204474..a0 read the player position, and 800ddf6c/78 write the destination list and count.
  * Unset read: 80027434..3c initialize xyz at sp+0x18, and 80027484 passes it as b in case 1. 800dd994/998 copy b->w from sp+0x24 to object+0x1c. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct V4 {
-    f32 x, y, z, w;
-};
-
-struct P {
-    char p0[6];
-    u16 x6;
-    char p8[0x232 - 8];
-    u8 x232;
-};
 
 struct Tab;
 struct Player;
@@ -32,7 +23,7 @@ struct O {
     f32 x20;
     f32 x24;
     f32 x28;
-    P *x2c;
+    Character *x2c;
     int x30;
     int x34;
     int x38;
@@ -50,13 +41,13 @@ void fn_80204340(Tab *t, int idx, Player *p);
 void AreaAttack_MarkHit(O *p, int a);
 }
 
-static inline void set_target(O *o, P *p) {
+static inline void set_target(O *o, Character *p) {
     o->x2c = p;
     if (p)
-        o->x30 = p->x6;
+        o->x30 = p->uid;
 }
 
-extern "C" void AreaAttack_Start(O *o, const V4 *a, P *p, int type, V4 *b, u16 n) {
+extern "C" void AreaAttack_Start(O *o, const V4 *a, Character *p, int type, V4 *b, u16 n) {
     o->b1 = 1;
     o->x0 = *a;
     o->x38 = type;
@@ -110,7 +101,7 @@ extern "C" void AreaAttack_Start(O *o, const V4 *a, P *p, int type, V4 *b, u16 n
     o->x1b1 = 0;
     if (p) {
         set_target(o, p);
-        o->x34 = o->x2c->x232;
+        o->x34 = o->x2c->alliance_group;
         AreaAttack_MarkHit(o, (int)o->x2c);
     } else {
         o->x2c = 0;
