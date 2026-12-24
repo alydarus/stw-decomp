@@ -1,10 +1,14 @@
 /* 800385e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_UseBallista_Fire */
+/* Field names: the order: killzone_id, killzone, target_mode, target_uid, target, time_left and weight as in 801d3c24 (the killzone calls notify,
+   80038f14); by_player = answer of owner->isPlayer (80037208); shooter registers with the killzone and owns the shots; pull_back goes to
+   BallistaCamera_SetPullBack. The ballista: kind 2 has a beam; camera_pos (80146d5c, 80191df8); fov 45 to 15 with the stick (80191d88);
+   muzzle, muzzle_index (80191a80); pitch, yaw (801900dc) */
 //CPP
 #include "match/ctx.h"
 
 
-/* Shakes the direction a little in yaw and pitch (scaled by x88 if set) and starts the effect with it. Names are guesses.
-   Xbox twin 0x92c50: the angle is wrapped here, before the call (0x92cb7-0x92cef, then call 0x1ada20), and x88 is read from the
+/* Shakes the direction a little in yaw and pitch (scaled by weight if set) and starts the effect with it. Names are guesses.
+   Xbox twin 0x92c50: the angle is wrapped here, before the call (0x92cb7-0x92cef, then call 0x1ada20), and weight is read from the
    object each time (0x92c99, 0x92ca5); RotY (0x1ada20) and RotX (0x1ad9b0) are methods that take the wrapped angle.
    wrap, cosf_ and sinf_ return a named result, as FrameT in exact 800b6650 / 801c6e94 / 801dee5c and Per in exact 801a27cc.
    The DOL shows it in the float registers: with a direct return in wrap 6 words of the first turn differ, with a direct return
@@ -55,24 +59,24 @@ struct V4 {
         z = oy * s + z * c;
     }
 };
-typedef struct { char p[0x44]; int x44; char p48[0x174 - 0x48]; char x174[0x1b8 - 0x174]; int x1b8; } S5c;
-typedef struct { char p[0x5c]; S5c *x5c; u8 x60; char p61[0x78 - 0x61]; void *x78; char p7c[0x88 - 0x7c]; float x88; } O;
+typedef struct { char p[0x44]; int kind; char p48[0x174 - 0x48]; char muzzle[0x1b8 - 0x174]; int muzzle_index; } S5c;
+typedef struct { char p[0x5c]; S5c *ballista; u8 by_player; char p61[0x78 - 0x61]; void *shooter; char p7c[0x88 - 0x7c]; float weight; } O;
 extern "C" void ProjectileEmitter_LaunchWithVelocity(void *, void *, void *, V4 *, int, void *);
 extern "C" void Order_UseBallista_Fire(O *o, const V4 *p) {
     V4 v = *p;
-    if (o->x88 > 0.01f) {
-        v.RotY(wrap(0.08f * (o->x88 * Rng_float(&sda_m6630)) - 0.04f * o->x88));
-        v.RotX(wrap(0.08f * (o->x88 * Rng_float(&sda_m6630)) - 0.04f * o->x88));
-    } else if (!o->x60) {
+    if (o->weight > 0.01f) {
+        v.RotY(wrap(0.08f * (o->weight * Rng_float(&sda_m6630)) - 0.04f * o->weight));
+        v.RotX(wrap(0.08f * (o->weight * Rng_float(&sda_m6630)) - 0.04f * o->weight));
+    } else if (!o->by_player) {
         v.RotY(wrap(0.08f * Rng_float(&sda_m6630) - 0.04f));
         v.RotX(wrap(0.08f * Rng_float(&sda_m6630) - 0.04f));
     }
-    switch (o->x5c->x44) {
+    switch (o->ballista->kind) {
     case 0:
-        ProjectileEmitter_LaunchWithVelocity(D_803c76ec + 0xa08, o->x5c->x174 + o->x5c->x1b8 * 16, o->x78, &v, 1, 0);
+        ProjectileEmitter_LaunchWithVelocity(D_803c76ec + 0xa08, o->ballista->muzzle + o->ballista->muzzle_index * 16, o->shooter, &v, 1, 0);
         break;
     case 1:
-        ProjectileEmitter_LaunchWithVelocity(D_803c76ec + 0xa08, o->x5c->x174 + o->x5c->x1b8 * 16, o->x78, &v, 0, 0);
+        ProjectileEmitter_LaunchWithVelocity(D_803c76ec + 0xa08, o->ballista->muzzle + o->ballista->muzzle_index * 16, o->shooter, &v, 0, 0);
         break;
     }
 }

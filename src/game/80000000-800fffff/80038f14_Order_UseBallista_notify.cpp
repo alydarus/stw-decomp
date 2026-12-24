@@ -15,12 +15,12 @@ struct Order_803145bc_fields : CharacterOrder {
 };
 struct Order_UseBallista : Order_803145bc_fields, Interface_80312664 {
     char p58[0x68 - 0x58];
-    int x68, x6c;
+    int mode, uid;
     char p70[4];
-    int x74;
+    int target;
     char p78[0x88 - 0x78];
-    f32 x88;
-    int x8c;
+    f32 weight;
+    int time_left;
     virtual void notify(int a, int b, f32 c);    /* 0x80038f14 */
     virtual int target_mode();                        /* 0x8003a35c */
     virtual int target_uid();                        /* 0x8003a354 */
@@ -34,11 +34,11 @@ struct Order_UseBallista : Order_803145bc_fields, Interface_80312664 {
     virtual int GetBallista();                     /* 0x8003a344 */
 };
 
-void Order_UseBallista::notify(int a, int b, f32 c) {
-    x74 = a;
-    x8c = b;
-    x88 = c;
+void Order_UseBallista::notify(int who, int time, f32 w) {
+    target = who;
+    time_left = time;
+    weight = w;
 }
-int Order_UseBallista::target_mode() { return x68; }
-int Order_UseBallista::target_uid() { return x6c; }
+int Order_UseBallista::target_mode() { return mode; }
+int Order_UseBallista::target_uid() { return uid; }
 int Order_UseBallista::picks_target() { return 1; }

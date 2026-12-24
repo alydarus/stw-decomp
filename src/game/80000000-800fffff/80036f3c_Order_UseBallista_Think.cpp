@@ -11,6 +11,10 @@
    - Ent_BALLISTA3_IsEmpty is declared u8: its result is tested with clrlwi. at 80037140 (#14 ruling).
    - 80021980 reads the activity owner at +0x80. 80167e50 writes shout+0x20. 8047a740/44 hold 0.15f and 0.25f.
    - 80146d5c and 80037584 keep address names: their catalogue labels (a, f__1AFv) are shared by several functions. */
+/* Field names: the order: killzone_id, killzone, target_mode, target_uid, target, time_left and weight as in 801d3c24 (the killzone calls notify,
+   80038f14); by_player = answer of owner->isPlayer (80037208); shooter registers with the killzone and owns the shots; pull_back goes to
+   BallistaCamera_SetPullBack. The ballista: kind 2 has a beam; camera_pos (80146d5c, 80191df8); fov 45 to 15 with the stick (80191d88);
+   muzzle, muzzle_index (80191a80); pitch, yaw (801900dc) */
 /* Field names: progress (character_generated.h); order_default (80044474). */
 #include "include/character_hit_800468e0.h"
 
@@ -91,22 +95,22 @@ struct GrabState {
     u8 p1d[3];
     Fighter *fighter;
     u8 p24[0x50 - 0x24];
-    void *x50;
+    void *squad_filter;
     u8 p54[4];
     int state;
-    Class_v8032e4c4 *victim;
-    u8 x60;
+    Class_v8032e4c4 *ballista;
+    u8 by_player;
     u8 p61[0x98 - 0x61];
     Shout shout;
     Pace pace;
     u8 pc4[4];
-    int xc8;
-    int xcc;
+    int push_count;    /* the PushCounter of 80168534: +0xbc */
+    int push_limit;
 
     void release() {
         flags.f40 = 0;
         Fighter *actor = fighter;
-        if (x50) actor->f239.f10 = 1;
+        if (squad_filter) actor->f239.f10 = 1;
         Entity_trigger_self(this);
         if (!flags.f40 && actor->current_order == this) Character_SetOrder(actor, actor->order_default, 1);
     }
@@ -119,7 +123,7 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
     case 1: {
         React *r = &g->fighter->react;
         if (r->flags.f40 || r->flags.f20) {
-            Activities_StartBallistaGetOn(r, g->victim);
+            Activities_StartBallistaGetOn(r, g->ballista);
             g->state = 2;
         }
         break;
@@ -127,18 +131,18 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
     case 2: {
         React *r = &g->fighter->react;
         if (state_of(r) == 0xb9 && r->flags.f20) {
-            Activities_StartBallistaUse(r, g->victim);
-            if (g->x60) {
-                CameraState_StartBallista(D_803a871c, g->fighter, g->victim);
-                Class_v8032e4c4 *v = g->victim;
+            Activities_StartBallistaUse(r, g->ballista);
+            if (g->by_player) {
+                CameraState_StartBallista(D_803a871c, g->fighter, g->ballista);
+                Class_v8032e4c4 *v = g->ballista;
                 g->shout.kind = 1;
                 g->shout.x99 = 0;
                 g->shout.pos = v->pos;
                 Spring_SetLevel(&g->shout, 4);
                 g->pace.set(0.25f, 0.15f * sda_m7528);
-                g->xcc = (int)(g->pace.len / g->pace.step);
-                if (g->xcc < 0) g->xcc = 0;
-                g->xc8 = 0;
+                g->push_limit = (int)(g->pace.len / g->pace.step);
+                if (g->push_limit < 0) g->push_limit = 0;
+                g->push_count = 0;
                 g->fighter->progress->f20 = 1;
             }
             g->state = 3;
@@ -149,11 +153,11 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
     }
     case 3:
         if (g->fighter->react.state == 0xbb) {
-            if (g->x60)
+            if (g->by_player)
                 Order_UseBallista_UpdatePlayer(g);
             else
                 Order_UseBallista_UpdateAI(g);
-            if (Ent_BALLISTA3_IsEmpty(g->victim) || (g->fighter && !g->victim->CanUse(g->fighter))) g->release();
+            if (Ent_BALLISTA3_IsEmpty(g->ballista) || (g->fighter && !g->ballista->CanUse(g->fighter))) g->release();
         } else {
             g->state = 1;
         }

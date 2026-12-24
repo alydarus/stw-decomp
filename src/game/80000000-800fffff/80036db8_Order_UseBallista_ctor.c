@@ -1,72 +1,74 @@
 /* 80036db8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_UseBallista_ctor */
+/* Field names: type, order_flags, squad_filter (8002eb34); reaction_codes, reaction_params (8002ecd4); ballista, killzone_id, killzone, target,
+   turn_yaw, turn_pitch, push counter and sounds as in 80037584, 80037ec8 and 80038f24; +0x98 is the S90 of 80167e4c */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { int a, b, c; struct F8 f; char p[3]; } C16;
+typedef struct { int sample; void *def; struct F8 flags; char p[3]; void *channel; } Sound;    /* 801806ac */
 typedef struct {
-    char *vt; s16 x4; s16 x6; int x8; int xc; s16 x10; struct F8 f12; char p13; int x14; int x18; struct F8 f1c; char p1d[3];
-    int x20, x24, x28; int x2c[6]; s16 x44[6]; int x50; char *x54; char p58[4]; void *x5c; char p60[4]; int x64; char p68[8]; int x70, x74;
-    char p78[0x90 - 0x78]; float x90, x94; u8 x98, x99; char p9a[0xb4 - 0x9a]; float xb4; char pb8[4]; float xbc, xc0, xc4;
-    int xc8; C16 c[3]; int xfc; float x100;
+    char *vt; s16 target_id; s16 uid; int x8; int parent; s16 set_control_id; struct F8 ent_flags; char p13; int x14; int type; struct F8 order_flags; char p1d[3];
+    int owner, x24, x28; int reaction_codes[6]; s16 reaction_params[6]; int squad_filter; char *listener_vt; char p58[4]; void *ballista; char p60[4]; int killzone_id; char p68[8]; int killzone, target;
+    char p78[0x90 - 0x78]; float turn_yaw, turn_pitch; struct { u8 x0, x1; char p2[0x1a]; float x1c; int level; } shake; float push_len, push_step, push_limit;
+    int push_count, push_max; Sound fire_sound, blocked_sound, turn_sound; float fire_sound_time;
 } O;
 extern char D_80314708[], D_80316cf0[], D_80311d24[], D_803145bc[], D_80312684[], D_80312510[];
 static inline void ct(O *o, void *a, int z) {
     s8 i;
     o->vt = D_80314708;
     o->vt = D_80316cf0;
-    o->x4 = z;
-    o->x6 = z;
+    o->target_id = z;
+    o->uid = z;
     o->x8 = z;
-    o->xc = z;
-    o->x10 = z;
-    o->f12.a0 = 1;
-    o->f12.a1 = 1;
+    o->parent = z;
+    o->set_control_id = z;
+    o->ent_flags.a0 = 1;
+    o->ent_flags.a1 = 1;
     o->vt = D_80311d24;
-    o->x18 = 0x41;
-    o->f1c.a0 = 1;
-    o->f1c.a2 = z;
+    o->type = 0x41;
+    o->order_flags.a0 = 1;
+    o->order_flags.a2 = z;
     o->vt = D_803145bc;
-    o->x20 = z;
+    o->owner = z;
     o->x24 = z;
     o->x28 = z;
     o->x14 = z;
-    o->x50 = z;
+    o->squad_filter = z;
     for (i = z; i < 6; i++) {
-        o->x2c[i] = 1;
-        o->x44[i] = z;
+        o->reaction_codes[i] = 1;
+        o->reaction_params[i] = z;
     }
-    o->x54 = D_80312684;
+    o->listener_vt = D_80312684;
     o->vt = D_80312510;
-    o->x54 = D_80312510 + 0x14c;
-    o->xb4 = 0.009999999776482582f;
-    o->x98 = 0;
-    o->x99 = 0;
-    o->xbc = 0.0f;
-    o->xc0 = 0.0f;
-    o->xc4 = 0.8999999761581421f;
-    o->xc8 = 0;
-    o->c[0].a = 0;
-    o->c[0].b = 0;
-    o->c[0].c = 0;
-    o->c[0].f.a0 = 0;
-    o->c[1].a = 0;
-    o->c[1].b = 0;
-    o->c[1].c = 0;
-    o->c[1].f.a0 = 0;
-    o->c[2].a = 0;
-    o->c[2].b = 0;
-    o->c[2].c = 0;
-    o->c[2].f.a0 = 0;
-    o->xfc = 0;
-    o->x5c = a;
-    o->x64 = 0;
-    o->x70 = 0;
-    o->x74 = 0;
-    o->x100 = 0.0f;
-    o->x90 = 0.0f;
-    o->x94 = 0.0f;
+    o->listener_vt = D_80312510 + 0x14c;
+    o->shake.x1c = 0.009999999776482582f;
+    o->shake.x0 = 0;
+    o->shake.x1 = 0;
+    o->push_len = 0.0f;
+    o->push_step = 0.0f;
+    o->push_limit = 0.8999999761581421f;
+    o->push_count = 0;
+    o->push_max = 0;
+    o->fire_sound.sample = 0;
+    o->fire_sound.def = 0;
+    o->fire_sound.flags.a0 = 0;
+    o->fire_sound.channel = 0;
+    o->blocked_sound.sample = 0;
+    o->blocked_sound.def = 0;
+    o->blocked_sound.flags.a0 = 0;
+    o->blocked_sound.channel = 0;
+    o->turn_sound.sample = 0;
+    o->turn_sound.def = 0;
+    o->turn_sound.flags.a0 = 0;
+    o->turn_sound.channel = 0;
+    o->ballista = a;
+    o->killzone_id = 0;
+    o->killzone = 0;
+    o->target = 0;
+    o->fire_sound_time = 0.0f;
+    o->turn_yaw = 0.0f;
+    o->turn_pitch = 0.0f;
 }
 O *__ct__17Order_UseBallistaFP13Ent_BALLISTA3(O *o, void *a) {
     ct(o, a, 0);
