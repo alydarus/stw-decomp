@@ -77,7 +77,7 @@ still "match". Look for calls whose target name does not fit the callee's addres
 globals declared at the wrong address. `python tools/linkcheck.py ADDR...` checks this for
 the functions you changed. After you rename a function, update every caller and run it with `--undef`: a caller that still
 uses the old name passes `verify.py`, but a real link fails on it.
-Known gap: about 570 names that are used but that no source defines, and that carry no address, are not reported yet.
+`--undef` also lists 9 names of game code that need an alias or nothing at all on PC, and static SDK functions; those are expected.
 
 ## 6. PC port
 
