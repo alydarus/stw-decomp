@@ -4,16 +4,16 @@
 
 typedef struct {
     char p0[0x58];
-    int x58;
-    int x5c;
-    int x60;
+    void *entity;
+    struct Character *character;
+    void *object;
     char p64[0x2c];
-    u8 x90;
+    u8 destroyed;
 } Object_80035cec;
 
 void Ent_ACT_DETECT_DAMAGE_ResetState(Object_80035cec *p) {
-    p->x58 = 0;
-    p->x5c = 0;
-    p->x60 = 0;
-    p->x90 = 0;
+    p->entity = 0;
+    p->character = 0;
+    p->object = 0;
+    p->destroyed = 0;
 }

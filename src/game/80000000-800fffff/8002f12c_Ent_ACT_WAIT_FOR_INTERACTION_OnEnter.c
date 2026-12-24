@@ -4,11 +4,11 @@
 
 typedef struct {
     char p0[0x5c];
-    u8 x5c;
-    u8 x5d;
+    u8 shown;
+    u8 offered;
 } Object_8002f12c;
 
 void Ent_ACT_WAIT_FOR_INTERACTION_OnEnter(Object_8002f12c *p) {
-    p->x5c = 0;
-    p->x5d = 0;
+    p->shown = 0;
+    p->offered = 0;
 }

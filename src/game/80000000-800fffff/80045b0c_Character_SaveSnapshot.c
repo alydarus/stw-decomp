@@ -5,9 +5,9 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef short s16;
-typedef struct PlayerProgress { char p[0x2c]; int arrows; int x30; char p34[0xd0 - 0x34]; char score[4]; } PlayerProgress;
+typedef struct PlayerProgress { char p[0x2c]; int arrows; int previous_weapon; char p34[0xd0 - 0x34]; char score[4]; } PlayerProgress;
 typedef struct PowerState { char p[0x1a]; s16 power; } PowerState;
-typedef struct { int x0; int x4; int x8; char score[0x44 - 0xc]; float power_ups[6]; int x5c; int x60; u8 x64; u8 x65; u8 weapon_owned[6]; } S;
+typedef struct { int x0; int x4; int x8; char score[0x44 - 0xc]; float power_ups[6]; int weapon_kind; int keys; u8 secrets; u8 flag234_b6; u8 weapon_owned[6]; } S;
 typedef struct { char p[0x30]; u8 x30; } P;
 typedef struct { P *p; int x4; char pad[8]; } GG;
 extern GG D_804575a0;
@@ -39,10 +39,10 @@ void Character_SaveSnapshot(Character *o, S *s) {
     s->x8 = (s16)o->progress->arrows;
     PlayerProgress_SaveEnabledWeapons(o->progress, s->weapon_owned);
     v = get();
-    if (v != 6) s->x5c = v;
-    else if (o->weapon_kind == 4) s->x5c = o->progress->x30;
-    else s->x5c = o->weapon_kind;
-    s->x60 = PlayerProgress_GetKeys(o->progress);
-    s->x64 = PlayerProgress_GetSecrets(o->progress);
-    s->x65 = o->flags234.b6 != 0;
+    if (v != 6) s->weapon_kind = v;
+    else if (o->weapon_kind == 4) s->weapon_kind = o->progress->previous_weapon;
+    else s->weapon_kind = o->weapon_kind;
+    s->keys = PlayerProgress_GetKeys(o->progress);
+    s->secrets = PlayerProgress_GetSecrets(o->progress);
+    s->flag234_b6 = o->flags234.b6 != 0;
 }

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x5c];
-    u8 x5c;
+    u8 started;
 } Object_8002f364;
 
 void Ent_ACT_CELEBRATE_OnEnter(Object_8002f364 *p) {
-    p->x5c = 0;
+    p->started = 0;
 }

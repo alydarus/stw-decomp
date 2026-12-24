@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x58];
-    u8 x58;
+    u8 started;
 } Object_80034150;
 
 void Ent_ACTIVITY_SPAWN_ZOMBIE_ResetState(Object_80034150 *p) {
-    p->x58 = 0;
+    p->started = 0;
 }

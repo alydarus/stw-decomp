@@ -1,7 +1,7 @@
 /* 800b9530 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DustEffects_Free */
 #include "match/ctx.h"
 typedef struct { int n; char *p; } H;
-typedef struct { char p[8]; void *x8; void *xc; char x10[4]; } O;
+typedef struct { char p[8]; void *x8; void *xc; char sprites[4]; } O;
 extern int sda_m6a98;
 extern H sda_m7230;
 extern H sda_m7228;
@@ -44,7 +44,7 @@ void DustEffects_Free(O *o) {
         Memory_Free(o->xc);
         o->xc = 0;
     }
-    SpriteStore_Free(o->x10);
+    SpriteStore_Free(o->sprites);
     rel(&sda_m7230);
     rel(&sda_m7228);
     rel(&sda_m7220);

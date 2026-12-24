@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x20];
-    int x20;
+    struct Character *owner;
 } Object_800392e4;
 
 void Order_PrayAtShrine_ResetState(Object_800392e4 *p) {
-    p->x20 = 0;
+    p->owner = 0;
 }

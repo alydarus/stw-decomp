@@ -18,8 +18,8 @@ typedef struct T0 {
 
 typedef struct Obj {
     char pad0[0x98];
-    f32 x98;
-    u8 x9c;
+    f32 talk_delay;
+    u8 gestures_left;
     char pad9d[0xb4 - 0x9d];
     int state;
     char padb8[4];
@@ -37,10 +37,10 @@ void Ent_ACT_CIVILIAN_PATROL_SetState4(Obj *self) {
     self->state = 4;
     if (self->chatting != 0) {
         Ent_GENERIC_CHAT_MANAGER_play_start(self->chat_manager);
-        self->x9c = 0;
+        self->gestures_left = 0;
         sda_m77c0 = D_80360434.x0;
     } else {
-        self->x9c = 2;
+        self->gestures_left = 2;
     }
-    self->x98 = 60.0f + Rng_int(&sda_m6630, 60);
+    self->talk_delay = 60.0f + Rng_int(&sda_m6630, 60);
 }

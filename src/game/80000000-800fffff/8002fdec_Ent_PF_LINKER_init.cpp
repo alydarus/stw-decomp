@@ -14,12 +14,12 @@ struct Order {
     int move_style;
     int end_activity;
     bool fight_while_moving;
-    bool x75;
+    bool starts_over;
 };
 extern "C" void fn_8002fdec(Order *o, int a, int b, int c, int d, int e) {
     o->move_style = b;
     o->end_activity = c;
     o->waypoint_id = a;
     o->fight_while_moving = d != 0;
-    o->x75 = e != 0;
+    o->starts_over = e != 0;
 }

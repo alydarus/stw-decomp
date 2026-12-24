@@ -14,7 +14,7 @@ struct Order {
     int move_style;
     int end_activity;
     bool fight_while_moving;
-    bool x75;
+    bool starts_over;
     char p76[0x90 - 0x76];
     int panic_order_id;
     char p94[0xb8 - 0x94];
@@ -25,7 +25,7 @@ extern "C" void fn_80030554(Order *o, int a, int b, int c) {
     o->end_activity = 0;
     o->waypoint_id = a;
     o->fight_while_moving = false;
-    o->x75 = true;
+    o->starts_over = true;
     o->panic_order_id = c;
     o->chat_manager_id = b;
 }

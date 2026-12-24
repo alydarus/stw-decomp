@@ -23,7 +23,7 @@ typedef struct PlayerProgress {
     Bits8 x1;
     char p2[6];
     f32 timers[7];
-    u8 x24;
+    u8 vip_ending;    /* 80047100 */
     char p25[0x34 - 0x25];
     Level level;
     char p60[0xd0 - 0x60];
@@ -59,7 +59,7 @@ PlayerProgress *PlayerProgress_ctor(PlayerProgress *p, struct Character *owner)
     p->timers[4] = 0.0f;
     p->timers[5] = 0.0f;
     p->timers[6] = 0.0f;
-    p->x24 = 0;
+    p->vip_ending = 0;
     fn_8005697c(p, character);
     p->arrow_effect = -1;
     p->x1.b2 = 0;

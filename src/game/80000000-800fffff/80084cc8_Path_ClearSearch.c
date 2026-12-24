@@ -3,21 +3,21 @@
 #include "match/ctx.h"
 
 typedef struct Heap { u32 count; } Heap;
-typedef struct Ref { char p0[0x94]; s8 x94; } Ref;
+typedef struct Ref { char p0[0x94]; s8 slot; } Ref;
 typedef struct Path {
     Heap *heap;
     char p4[0x60 - 4];
-    s16 x60;
+    s16 link_count;
     char p62[0x70 - 0x62];
-    Ref *x70;
+    Ref *self;
 } Path;
 extern s32 sda13_m7ec8;
 void fn_800856b8(s32);
 
 void Path_ClearSearch(Path *path) {
-    if (path->x70->x94 != -1) {
+    if (path->self->slot != -1) {
         path->heap->count = 0;
         fn_800856b8(sda13_m7ec8);
     }
-    path->x60 = 0;
+    path->link_count = 0;
 }

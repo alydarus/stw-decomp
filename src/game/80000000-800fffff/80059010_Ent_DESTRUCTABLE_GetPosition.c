@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x24];
-    int x24;
+    struct { f32 x, y, z, w; } position;
 } Object_80059010;
 
 void *Ent_DESTRUCTABLE_GetPosition(Object_80059010 *p) {
-    return &p->x24;
+    return &p->position;
 }

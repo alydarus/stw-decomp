@@ -1,4 +1,5 @@
 /* 800ae6fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_BlockImpact_Start */
+/* Field names: impact, damage: 800ae93c deals them to the target */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h; yaw_changed as
  * in 80017ab8 (set when yaw is written with a new value). */
 #include "match/ctx.h"
@@ -6,7 +7,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct Skeleton { char p[0x61c]; int battle_table; } Skeleton;
-typedef struct S { Bits8 f0; char p1[3]; Character *owner; char p8[0x10 - 8]; Character *target; unsigned int target_uid; u16 x18; char p1a[2]; int x1c; } S;
+typedef struct S { Bits8 f0; char p1[3]; Character *owner; char p8[0x10 - 8]; Character *target; unsigned int target_uid; u16 impact; char p1a[2]; int damage; } S;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void Character_RumbleShort(Character *);
@@ -49,8 +50,8 @@ void Start__20Activity_BlockImpactFPC2V4P9Characteriii(S *s, V3 *pos, Character 
     }
     s->target = t;
     if (t) s->target_uid = t->uid;
-    s->x18 = k;
-    s->x1c = m;
+    s->impact = k;
+    s->damage = m;
     if (pos) setang(s->owner, atan2(pos->x - s->owner->pos.x, pos->z - s->owner->pos.z));
     setanim(s->owner, id, 0.0f, 1.0f, 1);
     s->owner->flags5d0.b1 = 1;

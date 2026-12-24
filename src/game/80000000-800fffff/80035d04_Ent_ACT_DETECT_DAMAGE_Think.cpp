@@ -24,6 +24,7 @@
      the Activity, an entity and the address of this+0x68 and forward them to fn_80014214; they read the owner word
      at Activity+0x80 (Character+0x2cc). 
    Review evidence: Slot +0x138 forwards r5 to Character_ApplyDamage (s16) at 8002ec94..9c. The caller loads the last argument from the Character field at 80035e5c. */
+/* Field names: bone: the part of the host that 80014214 follows; hit_count: Health +0x33; destroyed: set when the detector reaches its death activities 0x47 and 0x48 */
 /* Class: the loader switch of 80067ad0 sends entity type 95 to 8026d174, which builds this class (vtable
    803127e8); the Xbox build names type 95 ET_ACT_DETECT_DAMAGE; its think refills the health and reads the last
    hitter. Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has
@@ -83,11 +84,11 @@ struct O {
     void *entity;
     Character *character;
     void *object;
-    u8 x64;
+    u8 bone;
     char p65[3];
     char place[0x8c - 0x68];
-    int x8c;
-    u8 x90;
+    int hit_count;
+    u8 destroyed;
 };
 
 extern Character *sda_m7708;
@@ -130,27 +131,27 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
             o->owner->last_hitter = sda_m7708;
             o->character->order_cur->OnDamage(sda_m7708, 0, 6, o->owner);
             o->owner->health.hp = 1;
-            o->x90 = 1;
+            o->destroyed = 1;
         } else {
             if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x48) {
                 o->owner->last_hitter = sda_m7708;
                 o->character->order_cur->OnDamage(sda_m7708, 0, 5, o->owner);
-                o->x90 = 1;
+                o->destroyed = 1;
             }
             if (o->owner->activity.id != 0x8f) {
                 o->owner->activity.set_0812();
-                Activities_StartFollowHostBone(&o->owner->activity, o->character, o->x64, o->place);
+                Activities_StartFollowHostBone(&o->owner->activity, o->character, o->bone, o->place);
             }
         }
         if (Character_GetAimTarget(sda_m7708) == o->owner) {
             o->character->order_cur->OnDetectorAimedAt();
         }
         if (o->owner->f236.f10 && o->character->char_type != 1 && o->character->char_type != 1) {
-            o->character->order_cur->UpdateDetector(o->owner, o->x64);
+            o->character->order_cur->UpdateDetector(o->owner, o->bone);
         }
     } else if (o->object) {
         Character_SetAllianceGroup(o->owner, 9);
-        o->x8c = o->owner->health.x33;
+        o->hit_count = o->owner->health.x33;
         if (o->owner->activity.id != 0x8f) {
             o->owner->activity.set_0812();
             Activities_StartFollowEntity(&o->owner->activity, o->object, o->place);

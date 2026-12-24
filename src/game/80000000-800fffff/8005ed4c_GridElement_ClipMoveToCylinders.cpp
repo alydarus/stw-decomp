@@ -1,4 +1,5 @@
 /* GridElement_ClipMoveToCylinders @ 8005ed4c  EXACT GC/2.7 - gama20000 (AI-generated: GPT-6.3 Astra; starting draft: upstream context best clean draft) */
+/* Field names: cylinder_count, kind4_start: the list of cylinders and its starts by kind, as in 8006cc64 */
 /* GC 8005edc0, 8005ee54 and 8005ee94 load virtual slots at +0xb8,
  * +0x150 and +0x154. Only these signatures are inferred. Earlier declarations
  * reserve their positions, with two ABI entries preceding the first method.
@@ -66,10 +67,10 @@ struct Entry {
 struct Table {
     char p0[0x44];
     Entry *entries;
-    u32 x48;
+    u32 cylinder_count;
     char p4c[8];
     u32 start[4];
-    u32 x64;
+    u32 kind4_start;
 };
 
 extern "C" u8 SweptCircle_Clip(const V3 *, const XZ *, XZ *, const float *);
@@ -98,8 +99,8 @@ extern "C" u8 GridElement_ClipMoveToCylinders(Table *table, const Character *w, 
     int k = 3;
     if (w->flags234.b0) k = 2;
     start = table->start[k];
-    if (((const CharacterCalls *)w)->v44()) end = table->x48;
-    else end = table->x64;
+    if (((const CharacterCalls *)w)->v44()) end = table->cylinder_count;
+    else end = table->kind4_start;
 
     base = table->entries;
     float y = p->y;

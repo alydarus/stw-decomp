@@ -1,4 +1,5 @@
 /* Ent_ACT_CIVILIAN_PATROL_Think @ 800306d4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: stand_time: how long state 0 keeps the patrol going (80030d44 sets it anew for state 1); talk_delay: no new talk before it is over; gestures_left: gestures still to come in state 4 */
 /* Field names: character_generated.h; neighbour_count, neighbours (8005d27c / 8005d87c: nearest first);
    panic_order_id (8006a218 finds the entity by this number); walk (800ed910 / 800edea0: walk to a place, last
    activity id and step); chat_heading, chat_manager, chat_pos, chatting (801d29f4 / 801d3184:
@@ -67,9 +68,9 @@ typedef struct T
   A *owner;
   char p24[0x90 - 0x24];
   unsigned panic_order_id;
-  f32 x94;
-  f32 x98;
-  u8 x9c;
+  f32 stand_time;
+  f32 talk_delay;
+  u8 gestures_left;
   char p9d[3];
   char chat_pos[0x10];
   f32 chat_heading;
@@ -154,7 +155,7 @@ inline static u8 gone(A *a)
 inline static u8 tryo(T *o, T *t, A *a)
 {
   u8 r;
-  if (((o->x98 != 0.0f) || (o->state != 0)) || o->owner->flags236.a3)
+  if (((o->talk_delay != 0.0f) || (o->state != 0)) || o->owner->flags236.a3)
   {
     r = 0;
   }
@@ -254,10 +255,10 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       a = t->owner;
       if (!a->s.f0.a2 && (a->s.x8 == 0x6d))
         break;
-      if (t->chatting || t->x9c)
+      if (t->chatting || t->gestures_left)
       {
-        if (t->x9c)
-          t->x9c--;
+        if (t->gestures_left)
+          t->gestures_left--;
         fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0x106, 0x10b), 1);
       }
       else
@@ -281,13 +282,13 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       }
       break;
     case 0:
-      if (t->x98 > D_80360434[1])
+      if (t->talk_delay > D_80360434[1])
       {
-        t->x98 -= D_80360434[1];
+        t->talk_delay -= D_80360434[1];
       }
       else
       {
-        t->x98 = 0.0f;
+        t->talk_delay = 0.0f;
         if (!t->owner->flags236.a3)
         {
           for (i = 0; i < count(t->owner); i++)
@@ -305,14 +306,14 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
           }
         }
       }
-      if (t->x94 > D_80360434[1])
+      if (t->stand_time > D_80360434[1])
       {
-        t->x94 -= D_80360434[1];
+        t->stand_time -= D_80360434[1];
         Ent_ACT_PATROL_Think(t);
       }
       else
       {
-        t->x94 = 0.0f;
+        t->stand_time = 0.0f;
         if (t->owner->flags236.a3)
           Ent_ACT_PATROL_Think(t);
         else
@@ -323,7 +324,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       a = t->owner;
       if (!a->s.f0.a2 && (a->s.x8 == 0xcc))
         break;
-      t->x94 = 0.0f;
+      t->stand_time = 0.0f;
       Ent_ACT_CIVILIAN_PATROL_SetState1(t);
       break;
   }

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x20];
-    int x20;
+    struct { f32 x, y, z, w; } position;
 } Object_8009a678;
 
 void *Ent_MEDUSA_BLAST_GetPosition(Object_8009a678 *p) {
-    return &p->x20;
+    return &p->position;
 }

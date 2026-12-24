@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
-typedef struct { char p0[0x20]; Character *owner; char p24[0x5d - 0x24]; u8 x5d; } Order;
+typedef struct { char p0[0x20]; Character *owner; char p24[0x5d - 0x24]; u8 ready; } Order;
 
 void Ent_ACT_USE_OnEnter(Order *o) {
     Character *c = o->owner;
@@ -11,5 +11,5 @@ void Ent_ACT_USE_OnEnter(Order *o) {
         c->walk_activity = 0xd3;
         c->walk_state = 0;
     }
-    o->x5d = o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1;
+    o->ready = o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1;
 }

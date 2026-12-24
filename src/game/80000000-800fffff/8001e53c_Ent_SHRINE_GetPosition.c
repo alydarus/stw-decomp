@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x20];
-    int x20;
+    struct { f32 x, y, z, w; } position;
 } Object_8001e53c;
 
 void *Ent_SHRINE_GetPosition(Object_8001e53c *p) {
-    return &p->x20;
+    return &p->position;
 }

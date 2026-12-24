@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x24];
-    int x24;
+    struct { f32 x, y, z, w; } position;
 } Object_8003b124;
 
 void *Ent_INANIMATE_OBJECT_GetPosition(Object_8003b124 *p) {
-    return &p->x24;
+    return &p->position;
 }

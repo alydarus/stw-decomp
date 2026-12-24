@@ -4,13 +4,13 @@
 
 typedef struct {
     char p0[0x52];
-    s16 x52;
+    s16 max_health;
 } Object_x310_8004059c;
 typedef struct {
     char p0[0x310];
-    Object_x310_8004059c *x310;
+    Object_x310_8004059c *stats;
 } Object_8004059c;
 
 s16 Character_GetMaxHealth(Object_8004059c *p) {
-    return p->x310->x52;
+    return p->stats->max_health;
 }

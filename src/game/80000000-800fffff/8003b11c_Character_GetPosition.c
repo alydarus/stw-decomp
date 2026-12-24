@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x14];
-    int x14;
+    struct { f32 x, y, z, w; } position;
 } Object_8003b11c;
 
 void *Character_GetPosition(Object_8003b11c *p) {
-    return &p->x14;
+    return &p->position;
 }
