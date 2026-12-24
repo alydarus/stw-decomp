@@ -3,11 +3,11 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char p[8]; Character *x8; } G;
-typedef struct { char p[0x61]; u8 x61; u8 x62; char p63[0x76 - 0x63]; u8 x76; char p77[0x130 - 0x77]; u8 x130; char p131[0x788 - 0x131]; int page; u32 item; char p790[0x795 - 0x790]; u8 x795; u8 x796; u8 x797; char p798[0x7c0 - 0x798]; int x7c0; u8 *x7c4; } O;
+typedef struct { char p[8]; Character *characters; } G;
+typedef struct { char p[0x61]; u8 debug_free_camera; u8 sparky_untargettable; char p63[0x76 - 0x63]; u8 cam_finder; char p77[0x130 - 0x77]; u8 avoid_assert; char p131[0x788 - 0x131]; int page; u32 item; char p790[0x795 - 0x790]; u8 ready; u8 x796; u8 wanted; char p798[0x7c0 - 0x798]; int x7c0; u8 *assert_flag;    /* "Select To Avoid seeing this assert again" */ } O;
 extern u32 D_804575a0[];
 extern G D_80358f58;
-typedef struct { char p0[0x50]; char x50[4]; } Q50;
+typedef struct { char p0[0x50]; char current_request[4]; } Q50;
 extern Q50 D_803a871c;
 extern char D_8031d160[][64];
 extern u8 sda_m7cc0;
@@ -46,30 +46,30 @@ static const char *earlierText[14] = {
 };
 
 void DebugMenu_Close(O *o) {
-    o->x797 = 0;
+    o->wanted = 0;
     DebugMenu_ReleaseText(o);
-    if (o->x62) {
-        if (D_804575a0[0] == 0) D_80358f58.x8->health.flags42.b1 = 0;
+    if (o->sparky_untargettable) {
+        if (D_804575a0[0] == 0) D_80358f58.characters->health.flags42.b1 = 0;
     } else {
-        if (D_804575a0[0] == 0) D_80358f58.x8->health.flags42.b1 = 1;
+        if (D_804575a0[0] == 0) D_80358f58.characters->health.flags42.b1 = 1;
     }
-    if (o->x61) {
+    if (o->debug_free_camera) {
         if (D_804575a0[0] == 0) {
-            if (!D_80358f58.x8->flags234.b6) Character_Freeze(D_80358f58.x8, 1);
+            if (!D_80358f58.characters->flags234.b6) Character_Freeze(D_80358f58.characters, 1);
         } else {
-            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
+            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.current_request);
         }
     }
-    if (o->x130 && o->x7c4) {
-        *o->x7c4 = sda_m7cc0;
-        if (o->x76) {
-            o->x76 = 0;
+    if (o->avoid_assert && o->assert_flag) {
+        *o->assert_flag = sda_m7cc0;
+        if (o->cam_finder) {
+            o->cam_finder = 0;
             Changed__9DebugMenuFv(o);
         }
     }
-    o->x7c4 = 0;
+    o->assert_flag = 0;
     Apply__9DebugMenuFv(o);
-    o->x795 = 0;
+    o->ready = 0;
     o->x796 = 0;
     o->x7c0 = 0;
     strcpy(D_8031d160[24], "");

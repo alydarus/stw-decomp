@@ -17,8 +17,8 @@ typedef unsigned char u8;
 typedef struct G { char p[0x24c]; Bits8 flags24c; } G;
 typedef struct M { char p0[0xfc]; G *owner; } M;
 typedef struct O {
-    char p0[0x24]; Character *owner; M *manager; void *navigator; V4 goal_pos; V4 path_goal; Character *target; char p54[4]; u8 x58; char p59[0x65 - 0x59];
-    Bits8 flags65; Bits8 flags66; char p67[0x70 - 0x67]; float radius; float near_dist; int x78; float goal_dist_sq;
+    char p0[0x24]; Character *owner; M *manager; void *navigator; V4 goal_pos; V4 path_goal; Character *target; char p54[4]; u8 pathfind_forced; char p59[0x65 - 0x59];
+    Bits8 flags65; Bits8 flags66; char p67[0x70 - 0x67]; float radius; float near_dist; int move_mode; float goal_dist_sq;
 } O;
 extern int sda_m7030;
 extern "C" {
@@ -180,14 +180,14 @@ void SteeringHelper_move(O *o) {
     t = o->target;
     if (!Busy(o) || o->flags66.b3) {
         if (b7 || t->flags233.b1) r = 0;
-        if ((o->x58 || o->flags66.b3) && r) {
+        if ((o->pathfind_forced || o->flags66.b3) && r) {
             Retarget(o);
-            o->x58 = 0;
+            o->pathfind_forced = 0;
         }
     }
     b5 = Can2(o, r, b7);
     {
-        if (Walk_FollowPathForSteering(0.5f * o->radius, &sda_m7030, o->owner, &o->path_goal, o->x78 == 1, o->target, 0.01f, b5 && !o->target->flags23a.b3) == 2) {
+        if (Walk_FollowPathForSteering(0.5f * o->radius, &sda_m7030, o->owner, &o->path_goal, o->move_mode == 1, o->target, 0.01f, b5 && !o->target->flags23a.b3) == 2) {
             if (o->target->flags23a.b3) o->flags66.b2 = 1;
             else if (b7) o->flags66.b3 = 1;
         }
@@ -203,20 +203,20 @@ void SteeringHelper_move(O *o) {
                 o->flags65.b0 = 1;
             }
         } else {
-            o->flags65.b0 = o->x58;
+            o->flags65.b0 = o->pathfind_forced;
             if (o->flags66.b0) {
                 o->flags65.b1 = 0;
-                if (!o->x58) {
+                if (!o->pathfind_forced) {
                     Tell(o);
                     o->flags66.b0 = 0;
                 }
-            } else if (o->x58) {
+            } else if (o->pathfind_forced) {
                 Tell(o);
                 o->flags66.b0 = 1;
             }
         }
     }
-    if ((o->flags65.b0 | o->x58) && !o->flags66.b0) {
+    if ((o->flags65.b0 | o->pathfind_forced) && !o->flags66.b0) {
         Tell(o);
         o->flags66.b0 = 1;
     }

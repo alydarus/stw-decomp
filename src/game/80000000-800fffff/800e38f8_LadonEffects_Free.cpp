@@ -15,13 +15,13 @@ typedef struct {
 
 typedef struct {
     char pad0[8];
-    void *x8;
-    void *xc;
+    void *effects;    /* 800e3704 */
+    void *slots;
     char pad10[0xc];
-    int x1c;
-    E800e38f8 *x20;
-    void *x24;
-    E800e38f8 *x28;
+    int count;    /* from here on: 800e3310 */
+    E800e38f8 *entries;
+    void *used;
+    E800e38f8 *subs;
 } S800e38f8;
 
 extern char D_8038b774[];
@@ -32,34 +32,34 @@ extern "C" void *__dt__7EmitterFv(void *, s16);
 extern "C" void *__dt__10SpritePageFv(void *, s16);
 
 /* Hands every entry's id at +0x4 to SpriteManager_Free on the table at 0x8038b774. */
-static inline void x20_i1(S800e38f8 *o) {
+static inline void FreeEntries(S800e38f8 *o) {
     int i;
 
-    for (i = 0; i < o->x1c; i++) {
-        SpriteManager_Free(D_8038b774, o->x20[i].x4);
+    for (i = 0; i < o->count; i++) {
+        SpriteManager_Free(D_8038b774, o->entries[i].x4);
     }
 }
 
 extern "C" void LadonEffects_Free(S800e38f8 *o) {
-    if (o->x8) {
-        __destroy_new_array(o->x8, __dt__7EmitterFv);
-        o->x8 = 0;
+    if (o->effects) {
+        __destroy_new_array(o->effects, __dt__7EmitterFv);
+        o->effects = 0;
     }
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    if (o->slots) {
+        Memory_Free(o->slots);
+        o->slots = 0;
     }
-    x20_i1(o);
-    if (o->x20) {
-        __destroy_new_array(o->x20, __dt__10SpritePageFv);
-        o->x20 = 0;
+    FreeEntries(o);
+    if (o->entries) {
+        __destroy_new_array(o->entries, __dt__10SpritePageFv);
+        o->entries = 0;
     }
-    if (o->x28) {
-        __destroy_new_array(o->x28, __dt__10SpritePageFv);
-        o->x28 = 0;
+    if (o->subs) {
+        __destroy_new_array(o->subs, __dt__10SpritePageFv);
+        o->subs = 0;
     }
-    if (o->x24) {
-        Memory_Free(o->x24);
-        o->x24 = 0;
+    if (o->used) {
+        Memory_Free(o->used);
+        o->used = 0;
     }
 }

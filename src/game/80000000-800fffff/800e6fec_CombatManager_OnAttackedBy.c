@@ -8,7 +8,7 @@ typedef int s32;
 typedef float f32;
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
-typedef struct TargetModule { char p0[0x2c]; Character *x2c; } TargetModule;
+typedef struct TargetModule { char p0[0x2c]; Character *target; } TargetModule;
 extern char D_802f9958[];
 extern u32 D_8038ca98[];
 u8 TargetModule_can_attack(TargetModule *, Character *, int, int, float);
@@ -27,7 +27,7 @@ void CombatManager_OnAttackedBy(CombatManager *o, Character *p) {
     }
     if (!((1 << p->alliance_group) & D_8038ca98[(unsigned char)o->owner->alliance_group])) {
         o->x130++;
-    } else if (p == o->navigator->x2c || TargetModule_can_attack(o->navigator, p, 0, 1, -1.0f)) {
+    } else if (p == o->navigator->target || TargetModule_can_attack(o->navigator, p, 0, 1, -1.0f)) {
         DECL(s2)
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 4, D_802f9958 + 0x586, s2)
