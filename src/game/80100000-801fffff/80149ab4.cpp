@@ -8,8 +8,8 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef float f32;
-/* only the virtual functions of Character; its members are in the shared header */
-struct CharacterCalls {
+/* only the virtual functions of an entity; its members are in the shared header */
+struct EntityCalls {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual bool busy();
 };
 struct Y { char p[0x20]; Character *x20; };
@@ -33,7 +33,7 @@ extern "C" void fn_8014a7b0(O *, int);
 extern "C" u8 fn_8014a944(O *);
 extern "C" void fn_8014a830(O *);
 extern "C" u8 fn_8014a8a4(O *);
-extern "C" Character *EntityManager_find_by_name(void *, char *, int);
+extern "C" Entity *EntityManager_find_by_name(void *, char *, int);
 extern "C" void EntityManager_trigger(void *, int, O *);
 extern "C" void fn_8014e3a0(void *);
 extern "C" u8 fn_8014db4c(void *);
@@ -78,8 +78,8 @@ void fn_80149ab4(O *o) {
     case 8:
         o->x30 += D_80360434[1];
         if (o->x30 > 1.5f) {
-            Character *p = EntityManager_find_by_name(D_8035b330, D_802fbc98 + 0x327, 1);
-            if (p && !((CharacterCalls *)p)->busy()) EntityManager_trigger(D_8035b330, p->uid, o);
+            Entity *p = EntityManager_find_by_name(D_8035b330, D_802fbc98 + 0x327, 1);
+            if (p && !((EntityCalls *)p)->busy()) EntityManager_trigger(D_8035b330, p->uid, o);
             o->x38 = 9;
             fn_8014e3a0(o->x34c);
         }

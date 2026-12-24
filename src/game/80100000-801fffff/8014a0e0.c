@@ -10,12 +10,12 @@ extern Character *sda_m7708;
 typedef struct { char p[0x20]; struct Bits8 f20; char p21[0x38 - 0x21]; int x38; char p3c[0x354 - 0x3c]; int x354; } O;
 extern char D_8035b330[];
 extern char D_802fbc98[];
-extern Character *EntityManager_find_by_name(void *, char *, int);
+extern Entity *EntityManager_find_by_name(void *, char *, int);
 extern void EntityManager_trigger(void *, u16, O *);
 extern u8 fn_8014a238(O *);
 void fn_8014a0e0(O *o) {
     int k;
-    Character *t;
+    Entity *t;
     if (D_804575a0.v == 0) {
         if (o->f20.b2 && !sda_m7708->flags234.b0) o->f20.b2 = 0;
         k = o->x354;

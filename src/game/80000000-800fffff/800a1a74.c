@@ -1,15 +1,9 @@
 /* 800a1a74 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800a1a74; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* Full ring: if 8007bb7c returns, GC 800a1c14..20 and 800a1d44..50 store through a null slot. */
-/* GC 800a0130 compares dist_sq at +0x320. health_generated.h gives the counters and reserved2c (float store here). character_generated.h gives combat_mgr and ringm.h gives the slot and ring fields. */
+/* GC 800a0130 compares dist_sq at +0x320. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { union { int i; float f; } x0; u8 x4; char p5[3]; u8 isfree; u8 flag; char pa[2]; int type; int listeners; } Slot;
-typedef struct { Slot e[10]; unsigned int pending; char pcc[0xd5 - 0xcc]; u8 live; signed char write; } Ring;
-typedef struct { u8 x0; char p1[7]; Ring q; } CombatManager;
-
-typedef struct { char p[0x320]; float dist_sq; char p324[0x548 - 0x324]; CombatManager *combat_mgr; } Character;
-typedef struct { Character *t; float a; float b; char pc[8]; } Group;
-typedef struct { char p0[0x2c]; float reserved2c; u8 muller_count_a; u8 muller_count_b; char p32[0x64 - 0x32]; Group s[8]; } Health;
 extern char D_802f54d8[];
 extern void Debug_Printf(char *, ...);
 extern void fn_8007bb7c(void);
@@ -24,15 +18,15 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-static inline Slot *post(CombatManager *x, int type) {
-    Ring *q = &x->q;
+static inline MsgSlot *post(CombatManager *x, int type) {
+    MsgRing *q = &x->ring;
     int i;
     signed char h, st;
-    if (q->pending & type) {
+    if (q->posted_types & type) {
         for (i = 0; i < 10; i++) {
-            Slot *e = &q->e[i];
-            if (e->isfree == 0 && e->type == type) {
-                e->isfree = 1;
+            MsgSlot *e = &q->slot[i];
+            if (e->is_free == 0 && e->type == type) {
+                e->is_free = 1;
                 e->type = 1;
                 e->flag = 0;
                 q->live--;
@@ -40,13 +34,13 @@ static inline Slot *post(CombatManager *x, int type) {
             }
         }
     }
-    q->pending |= type;
+    q->posted_types |= type;
     h = q->write;
     st = h;
     do {
-        Slot *e = &q->e[h];
-        if (e->isfree) {
-            e->isfree = 0;
+        MsgSlot *e = &q->slot[h];
+        if (e->is_free) {
+            e->is_free = 0;
             e->flag = 0;
             e->listeners = 0;
             e->type = type;
@@ -66,26 +60,26 @@ void fn_800a1a74(Health *p, u8 on, float f) {
     int i;
     p->muller_count_a = 0x19;
     p->muller_count_b = 0x19;
-    p->reserved2c = f;
+    p->muller_time_left = f;
     if (!on) return;
     for (i = 0; i < 8; i++) {
-        Character *t = p->s[i].t;
+        Character *t = p->groups[i].leader;
         if (t) {
-            if (p->s[i].a < 2.0f) p->s[i].a = 2.0f;
-            if (t->dist_sq < 0.25f || p->s[i].b < 2.0f) {
-                if (p->s[i].b < 2.0f) {
+            if (p->groups[i].weight < 2.0f) p->groups[i].weight = 2.0f;
+            if (t->health.dist_sq < 0.25f || p->groups[i].distance < 2.0f) {
+                if (p->groups[i].distance < 2.0f) {
                     CombatManager *x = t->combat_mgr;
-                    if (x->x0) {
-                        Slot *e = post(x, 0x10);
-                        e->x0.i = 0x20;
+                    if (x->active) {
+                        MsgSlot *e = post(x, 0x10);
+                        e->arg.value = 0x20;
                         e->flag = 1;
                     }
                 } else {
                     CombatManager *x = t->combat_mgr;
-                    if (x->x0) {
-                        Slot *e = post(x, 0x20);
-                        e->x0.f = 2.0f;
-                        e->x4 = 1;
+                    if (x->active) {
+                        MsgSlot *e = post(x, 0x20);
+                        e->arg.range = 2.0f;
+                        e->arg2.on = 1;
                         e->flag = 1;
                     }
                 }

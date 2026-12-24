@@ -26,6 +26,7 @@ struct V4 {
 #include "include/shared/character.h"
 struct N { char p[0xc]; f32 x; char p10[0xc]; f32 y; char p20[0xc]; f32 z; char p30[0x10]; };
 struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map; char p625[8]; u8 x62d; };
+struct Cell { char p0[0x100]; Character *first; };    /* cell of the collision grid, as in 80071d2c */
 struct B65 { u8 a : 6, f : 1, g : 1; };
 struct SteeringHelper { char p[0x65]; B65 x65; };
 struct F233 { u8 a : 1, f : 1, r : 6; };
@@ -41,7 +42,7 @@ extern int sda_m7538;
 extern u8 sda_m7068[2];
 double cos(double);
 double sin(double);
-void Grid_GetCellsInRadius(int, V4 *, f32, Character **, int, u8 *);
+void Grid_GetCellsInRadius(int, V4 *, f32, Cell **, int, u8 *);
 void fn_80134e9c(SteeringHelper *, void *, f32);
 void fn_80127128(void *);
 void fn_801cad60(O *o);
@@ -113,7 +114,7 @@ void fn_801cad60(O *o) {
         f32 len = My_sqrtf(d.len2());
         Nrm(d, len);
         V4 q;
-        Character *list[9];
+        Cell *list[9];
         CombatManager *cc;
         u8 i, cnt;
         V4 p;
@@ -130,7 +131,7 @@ void fn_801cad60(O *o) {
         Grid_GetCellsInRadius(sda_m7538, &q, 5.5f, list, 9, &cnt);
         for (i = 0; i < cnt; i++) {
             Character *e;
-            for (e = ((Character *)list[i]->anim.request[0]); e != 0; e = e->link.next) {
+            for (e = list[i]->first; e != 0; e = e->link.next) {
                 if (e != o->base.owner && !e->flags233.b1) {
                     V4 v(e->pos.x - p.x, e->pos.y - p.y, e->pos.z - p.z);
                     f32 r = o->x28;

@@ -110,8 +110,8 @@ extern "C" O *Act94_Hydra148_dtor(O *o) {
             v.y = 7.0f;
             v.z = 18.0f;
             if (o->base.owner->char_type == 0x43) v.z = 25.0f;
-            if (!o->base.owner->flags233.b1) ((Character *)o->x20)->flags235.b7 = 0;
-            else ((Character *)o->x20)->flags235.b7 = 1;
+            if (!o->base.owner->flags233.b1) o->x20->flags235.b7 = 0;
+            else o->x20->flags235.b7 = 1;
             fn_80020e54((char *)o->x20 + 0x24c, o->base.owner, &v, 0);
         }
         o->base.owner->health.attack_state = 0;
