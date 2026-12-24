@@ -9,8 +9,8 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct Trk { u8 *buf; u32 cnt; } Trk;
 typedef struct Anim { u32 n; Trk *trk; } Anim;
-typedef struct Pth { V4 *keys; V3 *pos; f32 x8; u16 xc; u16 xe; f32 x10, x14, x18, x1c; } Pth;
-typedef struct Skeleton { char pad[0x620]; u32 *x620; } Skeleton;
+typedef struct Pth { V4 *keys; V3 *pos; f32 duration; u16 frames; u16 flag; f32 distance; f32 move_x, move_y, move_z; } Pth;
+typedef struct Skeleton { char pad[0x620]; u32 *streamed; } Skeleton;
 typedef struct Self { ActivityData base; int idx; char p14[4]; u8 *data; } Self;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -118,9 +118,9 @@ void Actbc_StreamedAnim_start_chunk(Self *self)
         p += 0x18;
         if (n != 0) {
             Character *o = self->base.owner;
-            u32 *q = self->base.owner->anim.skeleton->x620;
+            u32 *q = self->base.owner->anim.skeleton->streamed;
             u32 c = q ? *q : 0;
-            if (c == 0) o->anim.skeleton->x620 = (u32 *)a;
+            if (c == 0) o->anim.skeleton->streamed = (u32 *)a;
         }
         if (len != 0) {
             if (strncmp("ANIM_METADATA_CUTSCENE", p, strlen("ANIM_METADATA_CUTSCENE")) == 0) {
@@ -184,11 +184,11 @@ void Actbc_StreamedAnim_start_chunk(Self *self)
             short id = BattleTable_FindAnimFile(self->base.owner->char_type, CUTSCENE_CLIP + self->idx);
             b = sda13_m7790[id];
         }
-        b->xe = flag & 1;
-        b->xc = frames;
-        b->x14 = 0.0f;
-        b->x18 = 0.0f;
-        b->x1c = 0.0f;
+        b->flag = flag & 1;
+        b->frames = frames;
+        b->move_x = 0.0f;
+        b->move_y = 0.0f;
+        b->move_z = 0.0f;
         memset(cnt, 0, 0xc);
         {
             u32 i;
@@ -223,9 +223,9 @@ void Actbc_StreamedAnim_start_chunk(Self *self)
             CopyV3(&b->pos[f], &t);
             {
                 V3 *s = &b->pos[f];
-                b->x14 += s->x;
-                b->x18 += s->y;
-                b->x1c += s->z;
+                b->move_x += s->x;
+                b->move_y += s->y;
+                b->move_z += s->z;
             }
             p += 0xc;
             for (j = 0; j < m; j++) {
@@ -240,7 +240,7 @@ void Actbc_StreamedAnim_start_chunk(Self *self)
             }
         }
         {
-            u32 have = b->xc;
+            u32 have = b->frames;
             if (have < 4) {
             for (f = have; f < 4; f++) {
                 u32 j;
@@ -249,25 +249,25 @@ void Actbc_StreamedAnim_start_chunk(Self *self)
                     CopyV4(&b->keys[f * m + j], &b->keys[(f - 1) * m + j]);
                     SwapV4(&b->keys[f * m + j]);
                 }
-                b->xc++;
+                b->frames++;
             }
             }
         }
         {
             V3 *pos = b->pos;
-            b->x14 -= pos->x;
-            b->x18 -= pos->y;
-            b->x1c -= pos->z;
+            b->move_x -= pos->x;
+            b->move_y -= pos->y;
+            b->move_z -= pos->z;
         }
         {
             V3 *pos = b->pos;
-            b->x18 = pos[frames - 1].y - pos[1].y;
+            b->move_y = pos[frames - 1].y - pos[1].y;
         }
         {
-            f32 dx2 = b->x14 * b->x14;
-            f32 dz2 = b->x1c * b->x1c;
-            b->x10 = My_sqrtf(dx2 + dz2);
+            f32 dx2 = b->move_x * b->move_x;
+            f32 dz2 = b->move_z * b->move_z;
+            b->distance = My_sqrtf(dx2 + dz2);
         }
-        b->x8 = sda2_m4bf0 * (f32)(b->xc - 1);
+        b->duration = sda2_m4bf0 * (f32)(b->frames - 1);
     }
 }

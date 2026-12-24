@@ -17,7 +17,7 @@ typedef struct { f32 x, y; } V2;
 /* a group of characters with the same activity in neighbouring cells */
 typedef struct {
     BF8 f; char p1[3]; f32 count; f32 priority; f32 x, y, z, w; u8 cells; char p1d[3]; f32 cell_x, cell_z;    /* its first cell */
-    char p28[0x40 - 0x28]; f32 grid_x, grid_z; int event; u8 humans, skeletons, undead, barbarians; u8 size; char p51[3];
+    char p28[0x40 - 0x28]; f32 grid_x, grid_z; int event; u8 humans, barbarians, skeletons, undead; u8 size; char p51[3];
 } Group;
 /* a place where the sound of a group is played */
 typedef struct {
